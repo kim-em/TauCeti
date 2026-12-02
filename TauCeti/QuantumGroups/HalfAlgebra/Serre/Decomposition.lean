@@ -166,8 +166,7 @@ private theorem kerMulPowSpan_eq_top (i : I) : kerMulPowSpan hfac (D := D) (q :=
   refine Submodule.eq_top_iff'.mpr fun y => ?_
   obtain ⟨x, rfl⟩ := halfSerreMk_surjective y
   suffices h : ∀ v ∈ kerMulPowSpan hfac i, halfSerreMk D q x * v ∈ kerMulPowSpan hfac i by
-    simpa using h 1 (Submodule.subset_span ⟨1, 0, by
-      simpa using halfSerreRemoveRight_halfSerreMk hfac i (1 : FreeAlgebra K I), by simp⟩)
+    simpa using h 1 (Submodule.subset_span ⟨1, 0, halfSerreRemoveRight_one hfac i, by simp⟩)
   induction x using FreeAlgebra.induction with
   | grade0 r => intro v hv; simpa [Algebra.algebraMap_eq_smul_one] using Submodule.smul_mem _ r hv
   | grade1 j => intro v hv; simpa using generator_mul_mem_kerMulPowSpan hfac i j hv
