@@ -5,7 +5,7 @@ Authors: The Tau Ceti contributors
 -/
 module
 
-public import TauCeti.QuantumGroups.HalfAlgebra.SerreKernel
+public import TauCeti.QuantumGroups.HalfAlgebra.Serre.Kernel
 
 /-!
 # The decomposition of the Serre half algebra along a simple generator
