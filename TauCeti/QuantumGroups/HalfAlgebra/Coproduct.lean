@@ -61,7 +61,7 @@ open FreeAlgebra BraidedTensorProduct
 
 section Braiding
 
-variable {R I : Type*} [CommSemiring R] (χ : I → I → R)
+variable {R I : Type*} [CommMonoid R] (χ : I → I → R)
 
 /-- The bicharacter of `Q⁺ = I →₀ ℕ` determined by `χ(αᵢ, αⱼ) = χ i j`: its value at
 `(β, γ)` is `∏ᵢ (∏ⱼ χ i j ^ βⱼ) ^ γᵢ`. The outer argument `β` is the degree that is braided past,

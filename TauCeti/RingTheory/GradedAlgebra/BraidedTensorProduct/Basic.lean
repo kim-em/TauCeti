@@ -54,6 +54,9 @@ reduces associativity and unitality to those of `A`, `B`, and `χ`.
   property characterizing `R`-algebra maps out of `BraidedTensorProduct R 𝒜 ℬ χ` as pairs `(f, g)`
   satisfying `g b * f a = χ j i • (f a * g b)` for `a ∈ 𝒜 i` and `b ∈ ℬ j`.
 * `TauCeti.BraidedTensorProduct.map`: functoriality for `GradedAlgHom`s.
+* `TauCeti.BraidedTensorProduct.augmentLeft` and `TauCeti.BraidedTensorProduct.augmentRight`: the
+  `R`-algebra maps `a ⊗ₜ b ↦ ε a • b` and `a ⊗ₜ b ↦ ε b • a` for an augmentation `ε` vanishing in
+  nonzero degrees, the counit maps of a braided bialgebra.
 * `TauCeti.BraidedTensorProduct.trivialAlgEquiv`: the `R`-algebra equivalence with the ordinary
   tensor product `A ⊗[R] B` when `χ = 1`.
 * `TauCeti.BraidedTensorProduct.comm` and `TauCeti.BraidedTensorProduct.commAlgEquiv`: the braided

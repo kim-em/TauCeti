@@ -19,7 +19,8 @@ this rescaling is a graded `R`-algebra endomorphism and depends multiplicatively
 
 For a free abelian grading group `ι →₀ ℤ`, any family of unit scalars `s : ι → Rˣ` determines
 an additive character `TauCeti.GradedAlgebra.rescaleChar s : AddChar (ι →₀ ℤ) R` sending `c` to
-`∏ i ∈ c.support, ((s i ^ c i : Rˣ) : R)`, bundled as a monoid homomorphism in `s`.
+`∏ i ∈ c.support, ((s i ^ c i : Rˣ) : R)`, bundled as a monoid homomorphism in `s`. On the
+positive cone `ι →₀ ℕ` the same formula needs no units.
 
 ## Main definitions
 
@@ -27,6 +28,8 @@ an additive character `TauCeti.GradedAlgebra.rescaleChar s : AddChar (ι →₀ 
   `φ` to the graded `R`-algebra endomorphism acting by `φ i • ·` on `𝒜 i`.
 * `TauCeti.GradedAlgebra.rescaleChar`: the monoid homomorphism `(ι → Rˣ) →* AddChar (ι →₀ ℤ) R`
   induced by a family of unit scalars.
+* `TauCeti.GradedAlgebra.rescaleCharNat`: the monoid homomorphism `(ι → R) →* AddChar (ι →₀ ℕ) R`
+  induced by an arbitrary family of scalars, for gradings by `ι →₀ ℕ`.
 
 ## Main results
 
