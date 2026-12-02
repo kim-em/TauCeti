@@ -28,6 +28,9 @@ which `σᵢ` acts by `t^m`.
 
 ## Main results
 
+* `TauCeti.halfSerreAd_iterate_mul_eq_zero`: if `eᵢ^a` kills `σᵢᵏ x` and `eᵢ^b` kills `σᵢᵏ y` for
+  every `k`, then `eᵢ^(a + b)` kills `x y`; so `eᵢ` is locally nilpotent on the subalgebra generated
+  by elements on which it is nilpotent in this sense.
 * `TauCeti.halfSerreRemove_halfSerreAd`: `Lᵢ (ad θᵢ x) = t² ad θᵢ (Lᵢ x) + x - σᵢ² x`.
 * `TauCeti.halfSerreRemove_halfSerreAd_iterate_succ`: if `Lᵢ x = 0` and `σᵢ x = t^m x`, then
   `Lᵢ (eᵢ^(n + 1) x) = t^n [n + 1]_t (1 - t^(2(m + n))) eᵢ^n x`.
@@ -69,6 +72,53 @@ theorem halfSerreScale_halfSerreAd_of_eq_smul (i : I) {s : K} {x : HalfSerre D q
     halfSerreScale D q (cartanBraiding D q i) (halfSerreAd D q i x) =
       (cartanBraiding D q i i * s) • halfSerreAd D q i x := by
   rw [halfSerreScale_halfSerreAd, hx, map_smul, smul_smul]
+
+/-- Iterating `σᵢ` past the braided adjoint action: `σᵢᵏ (ad θᵢ x) = χᵢᵢᵏ ad θᵢ (σᵢᵏ x)`. -/
+theorem halfSerreScale_iterate_halfSerreAd (i : I) (k : ℕ) (x : HalfSerre D q) :
+    (halfSerreScale D q (cartanBraiding D q i))^[k] (halfSerreAd D q i x) =
+      cartanBraiding D q i i ^ k •
+        halfSerreAd D q i ((halfSerreScale D q (cartanBraiding D q i))^[k] x) := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [Function.iterate_succ_apply', ih, map_smul, halfSerreScale_halfSerreAd, smul_smul,
+      pow_succ, Function.iterate_succ_apply']
+
+/-- **Products of `ad θᵢ`-nilpotent elements are `ad θᵢ`-nilpotent.** If `(ad θᵢ)^a` kills every
+`σᵢᵏ x` and `(ad θᵢ)^b` kills every `σᵢᵏ y`, then `(ad θᵢ)^(a + b)` kills `x y`. This follows from
+the twisted Leibniz rule `ad θᵢ (x y) = ad θᵢ (x) y + σᵢ(x) ad θᵢ (y)`. -/
+theorem halfSerreAd_iterate_mul_eq_zero (i : I) (n : ℕ) :
+    ∀ a b (x y : HalfSerre D q), a + b = n →
+      (∀ k, (halfSerreAd D q i)^[a] ((halfSerreScale D q (cartanBraiding D q i))^[k] x) = 0) →
+      (∀ k, (halfSerreAd D q i)^[b] ((halfSerreScale D q (cartanBraiding D q i))^[k] y) = 0) →
+      (halfSerreAd D q i)^[n] (x * y) = 0 := by
+  set σ := halfSerreScale D q (cartanBraiding D q i)
+  set e := halfSerreAd D q i
+  -- `ad θᵢ` lowers the nilpotency order, and `σᵢ` keeps it.
+  have had : ∀ a (z : HalfSerre D q), (∀ k, e^[a + 1] (σ^[k] z) = 0) →
+      ∀ k, e^[a] (σ^[k] (e z)) = 0 := fun a z hz k => by
+    rw [halfSerreScale_iterate_halfSerreAd, ← pow_apply_eq_iterate, map_smul, pow_apply_eq_iterate,
+      ← Function.iterate_succ_apply, hz, smul_zero]
+  have hσ : ∀ a (z : HalfSerre D q), (∀ k, e^[a] (σ^[k] z) = 0) →
+      ∀ k, e^[a] (σ^[k] (σ z)) = 0 := fun a z hz k => by
+    rw [← Function.iterate_succ_apply]; exact hz (k + 1)
+  induction n with
+  | zero =>
+    intro a b x y hab hx _
+    obtain ⟨rfl, -⟩ : a = 0 ∧ b = 0 := by omega
+    have h0 : x = 0 := by simpa using hx 0
+    simp [h0]
+  | succ n ih =>
+    intro a b x y hab hx hy
+    rcases a with _ | a
+    · have h0 : x = 0 := by simpa using hx 0
+      simp [h0]
+    rcases b with _ | b
+    · have h0 : y = 0 := by simpa using hy 0
+      simp [h0]
+    rw [Function.iterate_succ_apply, halfSerreAd_mul, iterate_map_add]
+    rw [ih a (b + 1) _ _ (by omega) (had a x hx) hy,
+      ih (a + 1) b _ _ (by omega) (hσ _ x hx) (had b y hy), add_zero]
 
 variable [DecidableEq I]
 variable (hfac : ∀ i j, i ≠ j → quantumFactorial (q ^ D.symmetrizer i) (D.serreLength i j) ≠ 0)
