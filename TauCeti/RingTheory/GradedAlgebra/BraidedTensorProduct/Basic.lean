@@ -749,6 +749,40 @@ noncomputable def liftEquiv :
 
 end Lift
 
+section Augment
+
+/-- Applying an augmentation `ε : A →ₐ[R] R` that vanishes in nonzero degrees to the left factor:
+the `R`-algebra homomorphism `BraidedTensorProduct R 𝒜 ℬ χ →ₐ[R] B` sending `a ⊗ₜ b` to
+`ε a • b`. -/
+noncomputable def augmentLeft (ε : A →ₐ[R] R) (hε : ∀ ⦃i : G₁⦄, i ≠ 0 → ∀ a ∈ 𝒜 i, ε a = 0) :
+    BraidedTensorProduct R 𝒜 ℬ χ →ₐ[R] B :=
+  lift 𝒜 ℬ χ ((Algebra.ofId R B).comp ε) (AlgHom.id R B) fun i j a ha b _ ↦ by
+    rcases eq_or_ne i 0 with rfl | hi
+    · simp [AddChar.map_zero_eq_one, Algebra.commutes]
+    · simp [hε hi a ha]
+
+@[simp] theorem augmentLeft_tmul (ε : A →ₐ[R] R)
+    (hε : ∀ ⦃i : G₁⦄, i ≠ 0 → ∀ a ∈ 𝒜 i, ε a = 0) (a : A) (b : B) :
+    augmentLeft 𝒜 ℬ χ ε hε (tmul 𝒜 ℬ χ a b) = ε a • b := by
+  simp [augmentLeft, Algebra.smul_def]
+
+/-- Applying an augmentation `ε : B →ₐ[R] R` that vanishes in nonzero degrees to the right
+factor: the `R`-algebra homomorphism `BraidedTensorProduct R 𝒜 ℬ χ →ₐ[R] A` sending `a ⊗ₜ b` to
+`ε b • a`. -/
+noncomputable def augmentRight (ε : B →ₐ[R] R) (hε : ∀ ⦃j : G₂⦄, j ≠ 0 → ∀ b ∈ ℬ j, ε b = 0) :
+    BraidedTensorProduct R 𝒜 ℬ χ →ₐ[R] A :=
+  lift 𝒜 ℬ χ (AlgHom.id R A) ((Algebra.ofId R A).comp ε) fun i j a _ b hb ↦ by
+    rcases eq_or_ne j 0 with rfl | hj
+    · simp [AddChar.map_zero_eq_one, Algebra.commutes]
+    · simp [hε hj b hb]
+
+@[simp] theorem augmentRight_tmul (ε : B →ₐ[R] R)
+    (hε : ∀ ⦃j : G₂⦄, j ≠ 0 → ∀ b ∈ ℬ j, ε b = 0) (a : A) (b : B) :
+    augmentRight 𝒜 ℬ χ ε hε (tmul 𝒜 ℬ χ a b) = ε b • a := by
+  simp [augmentRight, Algebra.smul_def, Algebra.commutes]
+
+end Augment
+
 section Map
 
 variable {𝒜 ℬ} {A' B' A'' B'' : Type*}

@@ -169,6 +169,29 @@ theorem rescaleChar_neg_single (s : ι → Rˣ) (i : ι) :
   rw [rescaleChar_apply]
   simp
 
+/-- The additive character `c ↦ ∏ i ∈ c.support, s i ^ c i` on `ι →₀ ℕ` induced by an arbitrary
+family of scalars `s : ι → R`, bundled as a monoid homomorphism `(ι → R) →* AddChar (ι →₀ ℕ) R`.
+Unlike `TauCeti.GradedAlgebra.rescaleChar`, the scalars need not be units, since only
+nonnegative exponents occur. -/
+noncomputable def rescaleCharNat : (ι → R) →* AddChar (ι →₀ ℕ) R where
+  toFun s :=
+    { toFun c := c.prod fun i n ↦ s i ^ n
+      map_zero_eq_one' := Finsupp.prod_zero_index
+      map_add_eq_mul' c d := Finsupp.prod_add_index' (fun _ ↦ pow_zero _) fun _ ↦ pow_add _ }
+  map_one' := by ext c; simp [Finsupp.prod]
+  map_mul' s t := by ext c; simp [Finsupp.prod, mul_pow, Finset.prod_mul_distrib]
+
+/-- Evaluating `rescaleCharNat s` at `c : ι →₀ ℕ` gives `∏ i ∈ c.support, s i ^ c i`. -/
+theorem rescaleCharNat_apply (s : ι → R) (c : ι →₀ ℕ) :
+    rescaleCharNat s c = c.prod fun i n ↦ s i ^ n :=
+  (rfl)
+
+/-- On a basis vector `Finsupp.single i 1`, `rescaleCharNat s` evaluates to `s i`. -/
+@[simp]
+theorem rescaleCharNat_single (s : ι → R) (i : ι) :
+    rescaleCharNat s (Finsupp.single i 1) = s i := by
+  simp [rescaleCharNat_apply]
+
 end RescaleChar
 
 end TauCeti.GradedAlgebra
