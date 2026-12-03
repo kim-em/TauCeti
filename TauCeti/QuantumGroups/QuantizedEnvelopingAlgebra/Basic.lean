@@ -297,9 +297,11 @@ inductive Rel (D : CartanDatum ι X Y) (q : K) :
 /-- The `q`-commutator string of length `1 - aᵢⱼ` is `(-1)^(1 - aᵢⱼ)` times the quantum Serre
 combination: at that length the twist exponent `aᵢⱼ + r - 1` vanishes and the sum is reversed. -/
 theorem qCommString_serreLength {A : Type*} [Ring A] [Algebra K A]
-    (D : CartanDatum ι X Y) (q : K) (x : ι → A) {i j : ι} (hij : i ≠ j) :
+    (D : CartanDatum ι X Y) (q : K) (x : ι → A) (i j : ι) :
     qCommString (q ^ D.symmetrizer i) (D.cartan i j) (x i) (x j) (D.serreLength i j) =
       (-1 : K) ^ D.serreLength i j • serreSum D q x i j := by
+  rcases eq_or_ne i j with rfl | hij
+  · simp [serreSum_def]
   have hsl := D.natCast_serreLength hij
   rw [qCommString_def, serreSum_def, smul_sum, ← sum_range_reflect]
   refine sum_congr rfl fun t ht => ?_

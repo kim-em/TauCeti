@@ -222,7 +222,7 @@ theorem adStringE_succ_mul_f_sub {i j : ι} (hij : i ≠ j) (r : ℕ)
 /-- The string of length `1 - aᵢⱼ` is `±` the quantum Serre element, so it vanishes. -/
 theorem adStringE_serreLength_eq_zero {i j : ι} (hij : i ≠ j) :
     adStringE D q i j (D.serreLength i j) = 0 := by
-  rw [adStringE_def, qCommString_serreLength D q (e D q) hij, serreE_eq_zero D q hij, smul_zero]
+  rw [adStringE_def, qCommString_serreLength D q (e D q) i j, serreE_eq_zero D q hij, smul_zero]
 
 theorem simpleKInv_mul_adStringF (i j : ι) (r : ℕ) :
     simpleKInv D q i * adStringF D q i j r =

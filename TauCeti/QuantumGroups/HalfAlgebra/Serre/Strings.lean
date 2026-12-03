@@ -98,7 +98,7 @@ theorem halfSerreAd_halfSerreString (i j : I) {r : ℕ}
 /-- **The strings are cut off by the Serre relations**: `s_(1 - aᵢⱼ) = 0` for `i ≠ j`. -/
 theorem halfSerreString_serreLength {i j : I} (hij : i ≠ j) :
     halfSerreString D q i j (D.serreLength i j) = 0 := by
-  rw [halfSerreString, qCommString_serreLength D q (halfSerreGenerator D q) hij,
+  rw [halfSerreString, qCommString_serreLength D q (halfSerreGenerator D q) i j,
     serreSum_halfSerreGenerator D q hij, smul_zero]
 
 /-- The iterated braided adjoint action on a generator: `(ad θᵢ)^r θⱼ = [r]_(qᵢ)! sᵣ` when
@@ -197,28 +197,27 @@ theorem exists_halfSerreAd_iterate_eq_zero {i : I}
 variable [DecidableEq I]
 variable (hfac : ∀ i j, i ≠ j → quantumFactorial (q ^ D.symmetrizer i) (D.serreLength i j) ≠ 0)
 
-/-- The strings `sᵣ`, `r ≤ 1 - aᵢⱼ`, lie in the kernel of `Rᵢ`. -/
-theorem halfSerreRemoveRight_halfSerreString {i j : I} (hij : i ≠ j) {r : ℕ}
-    (hr : r ≤ D.serreLength i j) :
-    halfSerreRemoveRight D q hfac i (halfSerreString D q i j r) = 0 := by
-  induction r with
-  | zero => simpa using halfSerreRemoveRight_generator_of_ne hfac hij
-  | succ r ih =>
-    have hfr := quantumFactorial_ne_zero_of_le hr (hfac i j hij)
-    have hint : quantumInteger (q ^ D.symmetrizer i) ((r : ℤ) + 1) ≠ 0 := by
-      rw [quantumFactorial_succ] at hfr
-      exact_mod_cast right_ne_zero_of_mul hfr
-    have h := halfSerreRemoveRight_halfSerreAd_eq_zero hfac (ih (by omega))
-    rwa [halfSerreAd_halfSerreString i j hfr, map_smul, smul_eq_zero, or_iff_right hint] at h
-
 /-- `Cᵢ` lies in the kernel of `Rᵢ`. -/
 theorem halfSerreRemoveRight_eq_zero_of_mem_halfSerreStringSubalgebra {i : I}
     {x : HalfSerre D q} (hx : x ∈ halfSerreStringSubalgebra D q i) :
     halfSerreRemoveRight D q hfac i x = 0 := by
+  -- The strings lie in `ker Rᵢ`, since `ad θᵢ` raises them and preserves `ker Rᵢ`.
+  have hstr : ∀ j, i ≠ j → ∀ r ≤ D.serreLength i j,
+      halfSerreRemoveRight D q hfac i (halfSerreString D q i j r) = 0 := by
+    intro j hij r hr
+    induction r with
+    | zero => simpa using halfSerreRemoveRight_generator_of_ne hfac hij
+    | succ r ih =>
+      have hfr := quantumFactorial_ne_zero_of_le hr (hfac i j hij)
+      have hint : quantumInteger (q ^ D.symmetrizer i) ((r : ℤ) + 1) ≠ 0 := by
+        rw [quantumFactorial_succ] at hfr
+        exact_mod_cast right_ne_zero_of_mul hfr
+      have h := halfSerreRemoveRight_halfSerreAd_eq_zero hfac (ih (by omega))
+      rwa [halfSerreAd_halfSerreString i j hfr, map_smul, smul_eq_zero, or_iff_right hint] at h
   induction hx using Algebra.adjoin_induction with
   | mem y hy =>
     obtain ⟨j, hij, r, hr, rfl⟩ := hy
-    exact halfSerreRemoveRight_halfSerreString hfac hij.symm hr.le
+    exact hstr j hij.symm r hr.le
   | algebraMap r => simp [Algebra.algebraMap_eq_smul_one]
   | add y z _ _ hy hz => rw [map_add, hy, hz, add_zero]
   | mul y z _ _ hy hz => exact halfSerreRemoveRight_mul_eq_zero hfac hy hz
