@@ -8,6 +8,7 @@ module
 public import Mathlib.AlgebraicGeometry.ResidueField
 public import TauCeti.AlgebraicGeometry.FunctorOfPoints.Comparison.PointsFunctor
 public import TauCeti.AlgebraicGeometry.FunctorOfPoints.OpenClosedSubfunctor
+public import TauCeti.RingTheory.Spectrum.Prime.BasicOpenCover
 
 /-!
 # Opens of an LRS-scheme are open subfunctors of its points functor
@@ -498,20 +499,6 @@ theorem map_mem_openPoints_iff (U : X.left.Opens) {A B : CommAlgCat.{u} R}
         (PrimeSpectrum.comap φ.hom.toRingHom q) ∈ U :=
   Set.range_subset_iff
 
-/-- If opens `U i` cover a scheme `Y`, then for a morphism `g : Spec A ⟶ Y` the elements `a` of `A`
-with `D(a) ⊆ g⁻¹(U i)` for some `i` generate the unit ideal. -/
-private theorem span_eq_top_of_iSup_eq_top {Y : Scheme.{u}} {ι : Type*} {U : ι → Y.Opens}
-    (hU : iSup U = ⊤) {A : Type u} [CommRing A] (g : Spec (CommRingCat.of A) ⟶ Y) :
-    Ideal.span {a : A | ∃ i, ∀ q : PrimeSpectrum A, a ∉ q.asIdeal → g q ∈ U i} = ⊤ := by
-  by_contra hT
-  obtain ⟨m, hm, hle⟩ := Ideal.exists_le_maximal _ hT
-  obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.1
-    (hU.symm ▸ trivial : g ⟨m, hm.isPrime⟩ ∈ iSup U)
-  obtain ⟨_, ⟨_, ⟨a, rfl⟩, rfl⟩, hma, haU⟩ :=
-    PrimeSpectrum.isBasis_basic_opens.exists_subset_of_mem_open (a := ⟨m, hm.isPrime⟩)
-      (show g ⟨m, hm.isPrime⟩ ∈ U i from hi) (g ⁻¹ᵁ U i).isOpen
-  exact hma (hle (Ideal.subset_span ⟨i, fun q hq ↦ haU hq⟩))
-
 /-- **Open covers in terms of points.** A family of opens `U i` covers `X` iff the corresponding
 open subfunctors are Zariski-jointly surjective: every point `x ∈ X(A)` lands in some `U i` after
 restriction to each member of a principal localization cover of `A`. -/
@@ -521,7 +508,14 @@ theorem iSup_eq_top_iff_jointlySurjectiveZariski {ι : Type*} (U : ι → X.left
   constructor
   · intro hU A x
     let g : Spec (CommRingCat.of A) ⟶ X.left := x.left
-    obtain ⟨s, hsT, hs⟩ := (Ideal.span_eq_top_iff_finite _).1 (span_eq_top_of_iSup_eq_top hU g)
+    obtain ⟨s, hsT, hs⟩ := (Ideal.span_eq_top_iff_finite _).1
+      (PrimeSpectrum.span_setOf_basicOpen_subset_eq_top
+      (V := fun i ↦ ((g ⁻¹ᵁ U i : Set (Spec (CommRingCat.of A))) : Set (PrimeSpectrum A)))
+      (fun i ↦ (g ⁻¹ᵁ U i).isOpen)
+      (Set.iUnion_eq_univ_iff.2 fun q ↦ by
+        obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.1
+          (hU.symm ▸ trivial : g q ∈ iSup U)
+        exact ⟨i, hi⟩))
     refine ⟨_, fun k ↦ (s.equivFin.symm k : A), ?_, fun k ↦ ?_⟩
     · rw [← hs]
       congr 1
@@ -529,7 +523,8 @@ theorem iSup_eq_top_iff_jointlySurjectiveZariski {ι : Type*} (U : ι → X.left
       exact ⟨fun ⟨k, hk⟩ ↦ hk ▸ (s.equivFin.symm k).property,
         fun ha ↦ ⟨s.equivFin ⟨a, ha⟩, by simp⟩⟩
     · obtain ⟨i, hi⟩ := hsT (s.equivFin.symm k).property
-      refine ⟨i, (map_mem_openPoints_iff _ x _).2 fun q ↦ hi _ fun hq ↦ ?_⟩
+      refine ⟨i, (map_mem_openPoints_iff _ x _).2 fun q ↦
+        hi (show _ ∈ PrimeSpectrum.basicOpen _ from fun hq ↦ ?_)⟩
       -- The image of `a` in `A[1/a]` is a unit, so it lies in no prime.
       change (principalLocalizationMap A (s.equivFin.symm k : A)).hom
         (s.equivFin.symm k : A) ∈ q.asIdeal at hq
