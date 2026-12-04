@@ -36,6 +36,8 @@ residue fields of `A` do.
   open subfunctor.
 * `TauCeti.CommAlgCat.iSup_eq_top_iff_jointlySurjectiveZariski`: a family of opens covers `X` iff
   the corresponding open subfunctors are Zariski-jointly surjective.
+* `TauCeti.CommAlgCat.openSubfunctor_eq_preimage_openPoints`: on `Spec A`, the native affine open
+  subfunctor `D(I)` is the subfunctor of points landing in the complement of `V(I)`.
 
 ## References
 
@@ -333,6 +335,28 @@ noncomputable def opensEquivOpenSubfunctor :
 theorem opensEquivOpenSubfunctor_apply_coe (U : X.left.Opens) :
     (opensEquivOpenSubfunctor X U : Subfunctor ((pointsFunctor R).obj X)) = openPoints X U :=
   (rfl)
+
+/-! ### The affine case -/
+
+/-- The open of `Spec A` complementary to the zero locus of an ideal `I`. -/
+def zeroLocusComplOpens (A : CommAlgCat.{u} R) (I : Ideal A) :
+    ((algSpec (CommRingCat.of R)).obj (op A)).left.Opens :=
+  ⟨(PrimeSpectrum.zeroLocus (I : Set A))ᶜ, (PrimeSpectrum.isClosed_zeroLocus _).isOpen_compl⟩
+
+/-- **Affine opens.** Under the identification of the points of `Spec A` with the functor
+represented by `A`, the points landing in the complement of `V(I)` form the native affine open
+subfunctor `D(I)`. -/
+theorem openSubfunctor_eq_preimage_openPoints (A : CommAlgCat.{u} R) (I : Ideal A) :
+    openSubfunctor A I = (openPoints _ (zeroLocusComplOpens A I)).preimage
+      ((pointsFunctorAlgSpecIso R).inv.app (op A)) := by
+  ext ⟨⟨B⟩⟩ φ
+  obtain ⟨ψ, rfl⟩ : ∃ ψ : A ⟶ B, φ = ψ.op := ⟨φ.unop, rfl⟩
+  rw [mem_openSubfunctor_iff, Subfunctor.preimage_obj, Set.mem_preimage,
+    pointsFunctorAlgSpecIso_inv_app_app_apply]
+  change Ideal.map ψ.hom.toRingHom I = ⊤ ↔
+    Set.range ((algSpec (CommRingCat.of R)).map ψ.op).left ⊆ _
+  rw [Set.range_subset_iff, Ideal.map_eq_top_iff_forall_comap_notMem_zeroLocus]
+  rfl
 
 /-! ### Open immersions -/
 
