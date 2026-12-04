@@ -80,6 +80,26 @@ module. -/
 def IsFinitePresentation (M : Module F) : Prop :=
   ∀ ⦃A : CommAlgCat.{u} R⦄ (x : F.obj (op (op A))), _root_.Module.FinitePresentation A (M.obj x)
 
+lemma IsFiniteType.finite {M : Module F} (hM : M.IsFiniteType) {A : CommAlgCat.{u} R}
+    (x : F.obj (op (op A))) : _root_.Module.Finite A (M.obj x) :=
+  hM x
+
+lemma IsFiniteType.of_finite {M : Module F}
+    (h : ∀ ⦃A : CommAlgCat.{u} R⦄ (x : F.obj (op (op A))), _root_.Module.Finite A (M.obj x)) :
+    M.IsFiniteType :=
+  h
+
+lemma IsFinitePresentation.finitePresentation {M : Module F} (hM : M.IsFinitePresentation)
+    {A : CommAlgCat.{u} R} (x : F.obj (op (op A))) :
+    _root_.Module.FinitePresentation A (M.obj x) :=
+  hM x
+
+lemma IsFinitePresentation.of_finitePresentation {M : Module F}
+    (h : ∀ ⦃A : CommAlgCat.{u} R⦄ (x : F.obj (op (op A))),
+      _root_.Module.FinitePresentation A (M.obj x)) :
+    M.IsFinitePresentation :=
+  h
+
 section baseChange
 
 variable (M : Module F) {A B : CommAlgCat.{u} R} (φ : A ⟶ B) (x : F.obj (op (op A)))
