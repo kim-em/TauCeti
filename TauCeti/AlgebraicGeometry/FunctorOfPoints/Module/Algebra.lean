@@ -9,7 +9,20 @@ public import TauCeti.AlgebraicGeometry.FunctorOfPoints.Module.Monoidal
 public import Mathlib.CategoryTheory.Monoidal.Mon
 
 /-!
-# placeholder
+# Algebras over a functor, pointwise
+
+Evaluation `Module.eval x : Module F ⥤ ModuleCat A` at a point `x ∈ F(A)` is a monoidal functor
+with identity structure maps, since the tensor product and unit of `Module F` are pointwise. So a
+monoid object `𝒜` of `Module F` (a quasi-coherent algebra over `F`) has a monoid object of
+`A`-modules `monAt 𝒜 x`, an `A`-algebra, at every point, and its base change isomorphisms are
+isomorphisms of monoid objects.
+
+## Main declarations
+
+* `TauCeti.FunctorOfPoints.Module.eval x`: evaluation at a point, with its `Monoidal` instance.
+* `TauCeti.FunctorOfPoints.Module.monAt 𝒜 x`: the value of a monoid object at a point.
+* `TauCeti.FunctorOfPoints.Module.baseChangeMonIso 𝒜 φ x`: the base change isomorphism
+  `B ⊗_A 𝒜_x ≅ 𝒜_{F(φ) x}` of monoid objects.
 -/
 
 @[expose] public section
