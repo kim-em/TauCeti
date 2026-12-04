@@ -29,7 +29,8 @@ sets on LRS-schemes over `Spec R` and algebraic Zariski sheaves of sets on three
 * `TauCeti.CommAlgCat.zariskiSheafEquivYonedaAffineLineEquiv`,
   `TauCeti.CommAlgCat.zariskiSheafEquivYonedaMultiplicativeGroupEquiv`: the points of `𝔸¹` and
   of `𝔾ₘ`.
-* `TauCeti.CommAlgCat.limitAffineOpensSigmaSpecOverEquiv`: the affine-open limit at `∐ₙ Spec R`.
+* `TauCeti.CommAlgCat.limitAffineOpensSigmaSpecOverEquiv`: the affine-open limit at `∐ₙ Spec R`,
+  which is not quasi-compact for `R ≠ 0` (`TauCeti.CommAlgCat.not_compactSpace_sigmaSpecOver`).
 * `AlgebraicGeometry.Scheme.overOpensFunctorHomEquiv`: morphisms into an open `U` of `X` are
   morphisms into `X` landing in `U`.
 * `AlgebraicGeometry.Scheme.Hom.range_subset_basicOpen_iff`: a morphism from an affine scheme
@@ -54,6 +55,29 @@ noncomputable abbrev specSelfOver : Over (Spec (CommRingCat.of R)) :=
 quasi-compact when `R ≠ 0`. -/
 noncomputable abbrev sigmaSpecOver : Over (Spec (CommRingCat.of R)) :=
   ∐ fun _ : ℕ ↦ specSelfOver R
+
+/-- For `R ≠ 0`, the disjoint union `∐ₙ Spec R` is not quasi-compact: its points over the
+infinitely many summands cannot lie in finitely many of them. -/
+theorem not_compactSpace_sigmaSpecOver [Nontrivial R] : ¬ CompactSpace (sigmaSpecOver R).left := by
+  intro h
+  let g : ℕ → Scheme.{u} := fun _ ↦ Spec (CommRingCat.of R)
+  -- The underlying scheme of the coproduct in `Over (Spec R)` is the coproduct of schemes.
+  have : CompactSpace ↑(∐ g : Scheme.{u}) := by
+    have : CompactSpace ((Over.forget (Spec (CommRingCat.of R))).obj (sigmaSpecOver R)) := h
+    exact (Scheme.homeoOfIso (PreservesCoproduct.iso (Over.forget (Spec (CommRingCat.of R)))
+      (fun _ : ℕ ↦ specSelfOver R))).compactSpace
+  -- Finitely many of the disjoint summands cover it, but a point of another summand is missed.
+  obtain ⟨s, hs⟩ := isCompact_univ.elim_finite_subcover
+    (fun n ↦ ((Sigma.ι g n).opensRange : Set ↑(∐ g : Scheme.{u})))
+    (fun n ↦ (Sigma.ι g n).opensRange.isOpen)
+    fun x _ ↦ by
+      obtain ⟨n, y, rfl⟩ := (sigmaOpenCover g).exists_eq x
+      exact Set.mem_iUnion.2 ⟨n, y, rfl⟩
+  obtain ⟨m, hm⟩ := Infinite.exists_notMem_finset s
+  obtain ⟨x⟩ := (inferInstance : Nonempty (Spec (CommRingCat.of R)))
+  obtain ⟨n, hn, hx⟩ := Set.mem_iUnion₂.1 (hs (Set.mem_univ (Sigma.ι g m x)))
+  have hd := disjoint_opensRange_sigmaι g n m (ne_of_mem_of_not_mem hn hm)
+  exact absurd (hd.le_bot ⟨hx, ⟨x, rfl⟩⟩) (by simp)
 
 variable {R}
 
