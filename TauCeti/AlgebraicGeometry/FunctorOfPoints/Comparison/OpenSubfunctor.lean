@@ -202,7 +202,7 @@ theorem _root_.Ideal.map_eq_top_iff_forall_comap_notMem_zeroLocus {A B : Type*} 
 variable (X) in
 /-- The subfunctor of the points functor of `X` of the points `Spec A ⟶ X` landing in an open
 `U` of `X`. -/
-def openPoints (U : X.left.Opens) : Subfunctor ((pointsFunctor R).obj X) where
+@[expose] def openPoints (U : X.left.Opens) : Subfunctor ((pointsFunctor R).obj X) where
   obj A := {x | Set.range x.left ⊆ U}
   map {A B} φ x hx := by
     let x' : (algSpec (CommRingCat.of R)).obj A.unop ⟶ X := x
