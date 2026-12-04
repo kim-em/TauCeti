@@ -363,8 +363,8 @@ theorem openSubfunctor_eq_preimage_openPoints (A : CommAlgCat.{u} R) (I : Ideal 
 
 /-- Morphisms over `S` into the source of an open immersion `f : Y ⟶ X` are the morphisms into `X`
 landing in its image. -/
-@[expose] noncomputable def _root_.AlgebraicGeometry.Scheme.overHomEquivOfIsOpenImmersion {S : Scheme.{u}}
-    {T Y X : Over S} (f : Y ⟶ X) [IsOpenImmersion f.left] :
+@[expose] noncomputable def _root_.AlgebraicGeometry.Scheme.overHomEquivOfIsOpenImmersion
+    {S : Scheme.{u}} {T Y X : Over S} (f : Y ⟶ X) [IsOpenImmersion f.left] :
     (T ⟶ Y) ≃ { x : T ⟶ X // Set.range x.left ⊆ Set.range f.left } where
   toFun y := ⟨y ≫ f, by
     rw [Over.comp_left, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp]
