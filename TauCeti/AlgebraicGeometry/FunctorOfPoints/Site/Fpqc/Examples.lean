@@ -6,6 +6,7 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.FunctorOfPoints.Site.Fpqc.Basic
+public import TauCeti.AlgebraicGeometry.FunctorOfPoints.Site.Zariski.Basic
 import Mathlib.Data.Nat.Prime.Int
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Localization.AtPrime.Basic
@@ -25,8 +26,8 @@ faithfully flat. So flatness alone does not make a map an fpqc cover: surjectivi
 spectra is needed as well.
 
 For a prime `p`, the pair `{ℤ → ℤ[1/p], ℤ → ℤ_(p)}` is an fpqc cover: both maps are flat, and
-every prime of `ℤ` lies under a prime of one of the two localizations. The second map is not of
-finite presentation, so this family is not of the kind used for the fppf topology.
+every prime of `ℤ` lies under a prime of one of the two localizations. It is not a Zariski cover:
+a principal localization `ℤ → ℤ[1/f]` that factors through `ℤ[1/p]` or `ℤ_(p)` has `p ∣ f`.
 
 ## Main declarations
 
@@ -37,11 +38,14 @@ finite presentation, so this family is not of the kind used for the fppf topolog
 * `TauCeti.CommAlgCat.not_faithfullyFlat_intToRat`: `ℤ → ℚ` is not faithfully flat.
 * `TauCeti.CommAlgCat.generate_awayAtPrime_mem_fpqcTopology`: `{ℤ → ℤ[1/p], ℤ → ℤ_(p)}` is an
   fpqc cover.
+* `TauCeti.CommAlgCat.generate_awayAtPrime_notMem_zariskiTopology`: it is not a Zariski cover.
 -/
 
 public section
 
 open CategoryTheory Opposite
+
+open _root_.CommAlgCat
 
 namespace TauCeti.CommAlgCat
 
@@ -73,6 +77,22 @@ theorem generate_singleton_intToRat_op_notMem_fpqcTopology :
 theorem not_faithfullyFlat_intToRat : ¬ intToRat.hom.toRingHom.FaithfullyFlat := fun h ↦
   generate_singleton_intToRat_op_notMem_fpqcTopology 
     (generate_singleton_op_mem_fpqcTopology _ h)
+
+/-- A prime number that becomes a unit in `ℤ[1/f]` divides `f`. -/
+theorem dvd_of_isUnit_algebraMap_away {q : ℕ} (hq : q.Prime) {f : ℤ}
+    (hu : IsUnit (algebraMap ℤ (Localization.Away f) q)) : (q : ℤ) ∣ f := by
+  by_contra h
+  let P : PrimeSpectrum ℤ := ⟨Ideal.span {(q : ℤ)},
+    (Ideal.span_singleton_prime (by exact_mod_cast hq.ne_zero)).mpr (Nat.prime_iff_prime_int.mp hq)⟩
+  have hP : P ∈ Set.range (PrimeSpectrum.comap (algebraMap ℤ (Localization.Away f))) := by
+    rw [PrimeSpectrum.localization_away_comap_range _ f]
+    exact fun hf ↦ h (Ideal.mem_span_singleton.mp hf)
+  obtain ⟨Q, hQ⟩ := hP
+  have hqQ : algebraMap ℤ (Localization.Away f) q ∈ Q.asIdeal := by
+    have : (q : ℤ) ∈ P.asIdeal := Ideal.subset_span rfl
+    rw [← hQ] at this
+    exact this
+  exact Q.isPrime.ne_top (Ideal.eq_top_of_isUnit_mem _ hqQ hu)
 
 section AwayAtPrime
 
@@ -135,6 +155,63 @@ theorem generate_awayAtPrime_mem_fpqcTopology :
         exact hq
       obtain ⟨q', hq'⟩ := hmem
       exact ⟨true, q', by rw [awayAtPrimeMap_true]; exact hq'⟩
+
+/-- If `ℤ → ℤ[1/f]` factors through `ℤ → ℤ[1/p]` or `ℤ → ℤ_(p)`, then `p` divides `f`. -/
+theorem dvd_of_factors_awayAtPrime {f : ℤ} (b : Bool)
+    (h : _root_.CommAlgCat.of ℤ (awayAtPrimeFamily p b) ⟶
+      _root_.CommAlgCat.of ℤ (Localization.Away f))
+    (hfac : awayAtPrimeMap p b ≫ h =
+      principalLocalizationMap (_root_.CommAlgCat.of ℤ ℤ) f) :
+    (p : ℤ) ∣ f := by
+  have hu (m : ℤ) (hm : IsUnit (awayAtPrimeMap p b m)) :
+      IsUnit (algebraMap ℤ (Localization.Away f) m) := by
+    have := congrArg (fun g ↦ g.hom m) hfac
+    simp only [_root_.CommAlgCat.hom_comp, AlgHom.comp_apply] at this
+    rw [principalLocalizationMap_hom_apply (_root_.CommAlgCat.of ℤ ℤ) f m] at this
+    rw [← this]
+    exact hm.map h.hom
+  cases b with
+  | true =>
+    refine dvd_of_isUnit_algebraMap_away hp.out (hu p ?_)
+    -- Evaluate through the ring map of `awayAtPrimeMap p true`, the algebra map to `ℤ[1/p]`.
+    change IsUnit ((awayAtPrimeMap p true).hom.toRingHom (p : ℤ))
+    rw [awayAtPrimeMap_true]
+    exact IsLocalization.Away.algebraMap_isUnit _
+  | false =>
+    by_contra hpf
+    have hf : f ≠ 0 := fun h0 ↦ hpf (h0 ▸ dvd_zero _)
+    obtain ⟨q, hqle, hq⟩ := Nat.exists_infinite_primes (p * f.natAbs + 1)
+    have hqf : ¬ (q : ℤ) ∣ f := fun hd ↦ by
+      have := Nat.le_of_dvd (Int.natAbs_pos.mpr hf) (Int.natCast_dvd.mp hd)
+      nlinarith [hp.out.one_lt]
+    have hqp : (q : ℤ) ∉ intPrimeIdeal p := fun hd ↦ by
+      -- `p ∣ q` forces `p = q`, but `q > p |f| ≥ p`.
+      have hpq := (Nat.prime_dvd_prime_iff_eq hp.out hq).mp
+        (Int.natCast_dvd_natCast.mp (Ideal.mem_span_singleton.mp hd))
+      have : 1 ≤ f.natAbs := Int.natAbs_pos.mpr hf
+      nlinarith
+    refine hqf (dvd_of_isUnit_algebraMap_away hq (hu q ?_))
+    -- Evaluate through the ring map of `awayAtPrimeMap p false`, the algebra map to `ℤ_(p)`.
+    change IsUnit ((awayAtPrimeMap p false).hom.toRingHom (q : ℤ))
+    rw [awayAtPrimeMap_false]
+    exact IsLocalization.map_units (Localization.AtPrime (intPrimeIdeal p))
+      (⟨q, hqp⟩ : (intPrimeIdeal p).primeCompl)
+
+/-- **`{ℤ → ℤ[1/p], ℤ → ℤ_(p)}` is not a Zariski cover.** A principal localization `ℤ → ℤ[1/f]`
+factoring through `ℤ[1/p]` or `ℤ_(p)` has `p ∣ f`, so no such family of localizations has
+denominators generating the unit ideal. -/
+theorem generate_awayAtPrime_notMem_zariskiTopology :
+    Sieve.generate (Presieve.ofArrows (fun b ↦ op (awayAtPrimeFamily p b))
+      (fun b ↦ (awayAtPrimeMap p b).op)) ∉ zariskiTopology ℤ (op (.of ℤ ℤ)) := by
+  intro hS
+  obtain ⟨n, f, hspan, hmem⟩ := exists_away_of_mem_zariskiTopology hS
+  have hle : Ideal.span (Set.range f) ≤ intPrimeIdeal p := by
+    rw [Ideal.span_le]
+    rintro _ ⟨i, rfl⟩
+    obtain ⟨b, h, hfac⟩ := Sieve.ofArrows.exists (hmem i)
+    exact Ideal.mem_span_singleton.mpr (dvd_of_factors_awayAtPrime p b h.unop
+      (Quiver.Hom.op_inj hfac).symm)
+  exact (inferInstance : (intPrimeIdeal p).IsMaximal).ne_top (top_le_iff.mp (hspan ▸ hle))
 
 end AwayAtPrime
 
