@@ -8,7 +8,24 @@ module
 public import TauCeti.AlgebraicGeometry.FunctorOfPoints.RelativeSpec.Functor
 
 /-!
-# placeholder
+# The relative spectrum is fully faithful
+
+On commutative algebras over `F`, the relative spectrum functor
+`(CommMon (Module F))ᵒᵖ ⥤ Over F` is fully faithful. Every point of `relativeSpec ℬ` is the image
+of a universal point `univPt ℬ x`, with values in the algebra `ℬ_x`, along an algebra map
+(`exists_eq_map_univPt`). So a morphism `g : relativeSpec ℬ ⟶ relativeSpec 𝒜` over `F` is
+determined by the images of the universal points, which are algebra maps `𝒜_x → ℬ_x`; these
+commute with base change by the naturality of `g`, and form the preimage `𝒜 ⟶ ℬ` of `g`.
+
+The algebra maps underlying a point are extracted by `RelativeSpec.Pt.restrict`, which avoids
+transport along equalities of points of `F`.
+
+## Main declarations
+
+* `TauCeti.FunctorOfPoints.RelativeSpec.relativeSpecMap_injective`: faithfulness.
+* `TauCeti.FunctorOfPoints.RelativeSpec.relativeSpecMap_preimage`: fullness.
+* `TauCeti.FunctorOfPoints.fullyFaithfulRelativeSpecCommMonFunctor`: the relative spectrum is fully
+  faithful on commutative algebras.
 -/
 
 @[expose] public section

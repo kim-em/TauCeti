@@ -10,7 +10,19 @@ public import Mathlib.CategoryTheory.Monoidal.CommMon_
 public import TauCeti.AlgebraicGeometry.FunctorOfPoints.RelativeSpec.Basic
 
 /-!
-# placeholder
+# Functoriality of the relative spectrum
+
+A morphism `f : 𝒜 ⟶ ℬ` of monoid objects of `Module F` induces a morphism
+`relativeSpecMap f : relativeSpec ℬ ⟶ relativeSpec 𝒜` over `F`, precomposing the algebra maps
+`ℬ_x → A` with `f_x : 𝒜_x → ℬ_x`. This makes the relative spectrum a functor
+`relativeSpecFunctor F : (Mon (Module F))ᵒᵖ ⥤ Over F`.
+
+## Main declarations
+
+* `TauCeti.FunctorOfPoints.relativeSpecMap`: the morphism of relative spectra induced by a
+  morphism of algebras.
+* `TauCeti.FunctorOfPoints.relativeSpecFunctor`: the relative spectrum as a functor to presheaves
+  over `F`.
 -/
 
 @[expose] public section
