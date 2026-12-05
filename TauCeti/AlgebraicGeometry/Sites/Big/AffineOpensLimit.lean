@@ -22,7 +22,9 @@ is small, unlike the category of all affine schemes over `X`.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.overOpensFunctor`: the opens of `X` as schemes over `S`.
+* `AlgebraicGeometry.Scheme.overOpensFunctor`: the opens of `X` as schemes over `S`, with
+  `AlgebraicGeometry.Scheme.overOpensFunctorHomEquiv`: morphisms into an open `U` of `X` are the
+  morphisms into `X` landing in `U`.
 * `AlgebraicGeometry.Scheme.isSheaf_overOpensFunctor_op_comp`: a big Zariski sheaf restricts to
   a sheaf on the opens of `X`.
 * `AlgebraicGeometry.Scheme.affineOpensCone`,
@@ -46,6 +48,24 @@ composition with the structure morphism of `X`. -/
 @[expose, implicit_reducible, simps! obj_left obj_hom map_left]
 noncomputable def overOpensFunctor : X.left.Opens ⥤ Over S :=
   X.left.restrictFunctor ⋙ Over.map X.hom
+
+/-- Morphisms over `S` into an open `U` of a scheme `X` over `S` are the morphisms into `X` that
+land in `U`. -/
+noncomputable def overOpensFunctorHomEquiv {X T : Over S} (U : X.left.Opens) :
+    (T ⟶ (overOpensFunctor X).obj U) ≃ { x : T ⟶ X // Set.range x.left ⊆ U } where
+  toFun a := ⟨a ≫ Over.homMk U.ι, by
+    rw [Over.comp_left, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp]
+    exact (Set.image_subset_range _ _).trans (Scheme.Opens.range_ι U).subset⟩
+  invFun x :=
+    let l : T.left ⟶ U :=
+      IsOpenImmersion.lift U.ι x.val.left (by rw [Scheme.Opens.range_ι]; exact x.property)
+    -- The structure morphism of `U` is `U.ι ≫ X.hom`.
+    Over.homMk (V := (overOpensFunctor X).obj U) l
+      ((IsOpenImmersion.lift_fac_assoc U.ι x.val.left _ X.hom).trans (Over.w x.val))
+  left_inv a := by
+    ext1
+    exact (IsOpenImmersion.lift_uniq U.ι _ _ a.left rfl).symm
+  right_inv x := Subtype.ext (Over.OverMorphism.ext (IsOpenImmersion.lift_fac U.ι x.val.left _))
 
 variable {X}
 

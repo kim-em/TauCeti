@@ -7,6 +7,7 @@ module
 
 public import Mathlib.AlgebraicGeometry.Limits
 public import TauCeti.AlgebraicGeometry.FunctorOfPoints.Comparison.Zariski.SheafEquivLimit
+import TauCeti.AlgebraicGeometry.Scheme.RangeBasicOpen
 
 /-!
 # Examples for the Zariski sheaf comparison
@@ -29,12 +30,8 @@ sets on LRS-schemes over `Spec R` and algebraic Zariski sheaves of sets on three
 * `TauCeti.CommAlgCat.zariskiSheafEquivYonedaAffineLineEquiv`,
   `TauCeti.CommAlgCat.zariskiSheafEquivYonedaMultiplicativeGroupEquiv`: the points of `𝔸¹` and
   of `𝔾ₘ`.
-* `TauCeti.CommAlgCat.limitAffineOpensSigmaSpecOverEquiv`: the affine-open limit at `∐ₙ Spec R`,
+* `CategoryTheory.Over.limitAffineOpensSigmaSpecOverEquiv`: the affine-open limit at `∐ₙ Spec R`,
   which is not quasi-compact for `R ≠ 0` (`TauCeti.CommAlgCat.not_compactSpace_sigmaSpecOver`).
-* `AlgebraicGeometry.Scheme.overOpensFunctorHomEquiv`: morphisms into an open `U` of `X` are
-  morphisms into `X` landing in `U`.
-* `AlgebraicGeometry.Scheme.Hom.range_subset_basicOpen_iff`: a morphism from an affine scheme
-  lands in `D(t)` exactly when the pullback of `t` is a unit.
 -/
 
 public section
@@ -82,7 +79,8 @@ theorem not_compactSpace_sigmaSpecOver [Nontrivial R] : ¬ CompactSpace (sigmaSp
 variable {R}
 
 /-- Morphisms out of `∐ₙ Spec R` over `Spec R` are sequences of `R`-points. -/
-noncomputable def sigmaSpecOverHomEquiv (Y : Over (Spec (CommRingCat.of R))) :
+noncomputable def _root_.CategoryTheory.Over.sigmaSpecOverHomEquiv
+    (Y : Over (Spec (CommRingCat.of R))) :
     (sigmaSpecOver R ⟶ Y) ≃ (ℕ → ((pointsFunctor R).obj Y).obj (op (op (.of R R)))) where
   toFun f n := Sigma.ι (fun _ : ℕ ↦ specSelfOver R) n ≫ f
   invFun g := Sigma.desc (f := fun _ : ℕ ↦ specSelfOver R) g
@@ -93,7 +91,8 @@ noncomputable def sigmaSpecOverHomEquiv (Y : Over (Spec (CommRingCat.of R))) :
 the limit over the affine opens `U` of `∐ₙ Spec R` of the `Γ(U)`-points of `Y`, which computes the
 inverse of `zariskiSheafEquiv` on the restricted Yoneda sheaf of `Y`, is the infinite product
 `∏ₙ Y(R)` of the `R`-points of `Y`: it agrees with the morphisms `∐ₙ Spec R ⟶ Y` over `Spec R`. -/
-noncomputable def limitAffineOpensSigmaSpecOverEquiv (Y : Over (Spec (CommRingCat.of R))) :
+noncomputable def _root_.CategoryTheory.Over.limitAffineOpensSigmaSpecOverEquiv
+    (Y : Over (Spec (CommRingCat.of R))) :
     limit ((affineOpensAlgΓ (sigmaSpecOver R)).op ⋙ ((zariskiSheafEquiv R).functor.obj
         ((Scheme.zariskiTopology.over (Spec (CommRingCat.of R))).yoneda.obj Y)).obj) ≃
       (ℕ → ((pointsFunctor R).obj Y).obj (op (op (.of R R)))) :=
@@ -101,39 +100,9 @@ noncomputable def limitAffineOpensSigmaSpecOverEquiv (Y : Over (Spec (CommRingCa
       (((sheafToPresheaf _ _).mapIso ((zariskiSheafEquiv R).unitIso.app
         ((Scheme.zariskiTopology.over (Spec (CommRingCat.of R))).yoneda.obj Y))).app
           (op (sigmaSpecOver R))).symm).toEquiv.trans
-    (sigmaSpecOverHomEquiv Y)
+    Y.sigmaSpecOverHomEquiv
 
 section Gm
-
-/-- A morphism from an affine scheme `T` lands in the basic open `D(t)` of a global function `t`
-exactly when the pullback of `t` is a unit. -/
-theorem _root_.AlgebraicGeometry.Scheme.Hom.range_subset_basicOpen_iff {T X : Scheme.{u}}
-    [IsAffine T] (x : T ⟶ X) (t : Γ(X, ⊤)) :
-    Set.range x ⊆ X.basicOpen t ↔ IsUnit (x.appTop t) := by
-  have h := (isAffineOpen_top T).iSup_basicOpen_eq_self_iff (s := {x.appTop t})
-  simp only [Set.mem_singleton_iff, iSup_subtype, iSup_iSup_eq_left,
-    Ideal.span_singleton_eq_top] at h
-  rw [← h, ← Scheme.preimage_basicOpen_top, Set.range_subset_iff, eq_top_iff]
-  exact ⟨fun H y _ ↦ H y, fun H y ↦ H (Set.mem_univ y)⟩
-
-/-- Morphisms over `S` into an open `U` of a scheme `X` over `S` are the morphisms into `X` that
-land in `U`. -/
-noncomputable def _root_.AlgebraicGeometry.Scheme.overOpensFunctorHomEquiv {S : Scheme.{u}}
-    {X T : Over S} (U : X.left.Opens) :
-    (T ⟶ (Scheme.overOpensFunctor X).obj U) ≃ { x : T ⟶ X // Set.range x.left ⊆ U } where
-  toFun a := ⟨a ≫ Over.homMk U.ι, by
-    rw [Over.comp_left, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp]
-    exact (Set.image_subset_range _ _).trans (Scheme.Opens.range_ι U).subset⟩
-  invFun x :=
-    let l : T.left ⟶ U :=
-      IsOpenImmersion.lift U.ι x.val.left (by rw [Scheme.Opens.range_ι]; exact x.property)
-    -- The structure morphism of `U` is `U.ι ≫ X.hom`.
-    Over.homMk (V := (Scheme.overOpensFunctor X).obj U) l
-      ((IsOpenImmersion.lift_fac_assoc U.ι x.val.left _ X.hom).trans (Over.w x.val))
-  left_inv a := by
-    ext1
-    exact (IsOpenImmersion.lift_uniq U.ι _ _ a.left rfl).symm
-  right_inv x := Subtype.ext (Over.OverMorphism.ext (IsOpenImmersion.lift_fac U.ι x.val.left _))
 
 variable (R)
 
@@ -153,20 +122,12 @@ noncomputable abbrev multiplicativeGroupOver : Over (Spec (CommRingCat.of R)) :=
 
 variable {R}
 
-/-- `R`-algebra maps out of `R[X]` are their values on `X`. -/
-noncomputable def polynomialAlgHomEquiv (A : Type u) [CommRing A] [Algebra R A] :
-    (Polynomial R →ₐ[R] A) ≃ A where
-  toFun f := f Polynomial.X
-  invFun a := Polynomial.aeval a
-  left_inv _ := Polynomial.algHom_ext (Polynomial.aeval_X _)
-  right_inv a := Polynomial.aeval_X a
-
 /-- **Points of the affine line.** The `A`-valued points of `𝔸¹` over `Spec R` are the elements
 of `A`. -/
 noncomputable def pointsFunctorAffineLineEquiv (A : _root_.CommAlgCat.{u} R) :
     ((pointsFunctor R).obj (affineLineOver R)).obj (op (op A)) ≃ A :=
   (AlgebraicGeometry.algSpecHomEquivAlgHom (R := CommRingCat.of R) (.of R (Polynomial R)) A).trans
-    (polynomialAlgHomEquiv A)
+    (Polynomial.aevalEquiv R A).symm
 
 /-- The image of the `A`-point `x` of `𝔸¹` is the pullback of the coordinate along `x`. -/
 theorem pointsFunctorAffineLineEquiv_apply (A : _root_.CommAlgCat.{u} R)
