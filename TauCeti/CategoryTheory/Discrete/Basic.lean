@@ -6,6 +6,7 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Discrete.Basic
+public import Mathlib.CategoryTheory.Groupoid
 
 /-!
 # Discrete categories
@@ -17,6 +18,7 @@ between two objects, which then are equal.
 
 * `CategoryTheory.IsDiscrete.nonempty_hom_iff`: in a discrete category there is a morphism
   between two objects if and only if they are equal.
+* `CategoryTheory.IsDiscrete.isGroupoid`: a discrete category is a groupoid.
 * `CategoryTheory.Functor.map_eq_eqToHom_of_isDiscrete`: a functor out of a discrete category
   sends every morphism to an `eqToHom`.
 * `CategoryTheory.IsDiscrete.naturality`, `CategoryTheory.IsDiscrete.natTrans`,
@@ -41,6 +43,14 @@ equal. -/
 lemma IsDiscrete.nonempty_hom_iff {D : Type*} [Category* D] [IsDiscrete D] {x y : D} :
     Nonempty (x ⟶ y) ↔ x = y :=
   ⟨fun ⟨f⟩ ↦ IsDiscrete.eq_of_hom f, fun h ↦ ⟨eqToHom h⟩⟩
+
+/-- A discrete category is a groupoid: its only morphisms are identities. -/
+instance (priority := 100) IsDiscrete.isGroupoid {D : Type*} [Category* D] [IsDiscrete D] :
+    IsGroupoid D where
+  all_isIso f := by
+    obtain rfl := IsDiscrete.eq_of_hom f
+    obtain rfl := Subsingleton.elim f (𝟙 _)
+    infer_instance
 
 /-- Every family of morphisms between two functors out of a discrete category is natural. -/
 lemma IsDiscrete.naturality {D E : Type*} [Category* D] [Category* E] [IsDiscrete D]
