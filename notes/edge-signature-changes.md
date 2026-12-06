@@ -28,3 +28,11 @@ E2 third round 4cc49824b2:
 - New isIso_rowFiltration_abutmentFiltrationι_rowTwo, isIso_rowFiltrationSpectralSequencePageXToEInfty_rowOne, rowFiltrationToRowOne_eq (@[reassoc]).
 
 Main later reindexed abutmentToEInfty: abutmentToEInfty q n : abutment ⟶ EInfty q n with [IsIso (abutmentFiltrationι (q + 1) n)]. E2 now uses abutmentToEInfty (pq.2 + 1). E2 reopened as PR #54571 (supersedes #45740).
+
+E2 rounds on PR #54571 (head 802931fa8d):
+- New general CochainComplex.spectralSequenceFirstPageXIsoCokernel_inv_spectralSequencePageXToEInfty_EInftyToAbutment (Filtered/Edge).
+- rowFiltrationSpectralSequenceFirstPageXIso_inv_rowFiltrationEdge is @[reassoc]; new unconditional columnFiltrationSpectralSequenceFirstPageXIso_inv_columnFiltrationEdge (@[reassoc]).
+- Renamed ..._columnFiltrationEdge_totalAugmentation -> ..._columnFiltrationEdge_homologyMap_totalAugmentation.
+- rowFiltrationEdge / rowFiltrationToRowOne and their _def/_eq/_comp lemmas now transport via (K.rowFiltrationAbutmentIso k).hom/.inv, spectral-object degree -(k : ℤ) instead of pq.1 + pq.2.
+- Removed isIso_rowFiltration_abutmentFiltrationι_rowTwo, isIso_rowFiltrationSpectralSequencePageXToEInfty_rowOne (use the general lemmas at s = 2).
+- Moved to Bicomplex/Basic: isZero_rowFiltrationSpectralObject_EInfty_of_isZero, isIso_rowFiltrationSpectralSequencePageXToEInfty_of_isZero, isIso_rowFiltration_abutmentFiltrationι_of_isZero (hs dropped: (r) (hr : 2 ≤ r) (s n : ℤ) (h)).
