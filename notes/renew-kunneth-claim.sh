@@ -1,7 +1,7 @@
 #!/bin/bash
 # Renew the Tau Ceti task claim for the general-ring Künneth spectral sequence (COORDINATION.md §3).
 set -euo pipefail
-cd /tmp/TauCeti-kunneth2
+cd /tmp/TauCeti-kunneth4
 key=author/AlgebraicTopology/general-ring-kunneth-spectral-sequence
 ref=refs/tauceti-claims/$key
 git fetch -q origin "+$ref:$ref"

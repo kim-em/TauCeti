@@ -26,3 +26,5 @@ E2 generality round ffdcfa8ca3:
 E2 third round 4cc49824b2:
 - Renamed columnFiltrationSpectralSequenceFirstPageXIso_inv_columnFiltrationEdge -> ..._totalAugmentation.
 - New isIso_rowFiltration_abutmentFiltrationι_rowTwo, isIso_rowFiltrationSpectralSequencePageXToEInfty_rowOne, rowFiltrationToRowOne_eq (@[reassoc]).
+
+Main later reindexed abutmentToEInfty: abutmentToEInfty q n : abutment ⟶ EInfty q n with [IsIso (abutmentFiltrationι (q + 1) n)]. E2 now uses abutmentToEInfty (pq.2 + 1). E2 reopened as PR #54571 (supersedes #45740).
