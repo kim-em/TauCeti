@@ -8,24 +8,29 @@ module
 public import Mathlib.Algebra.Algebra.Subalgebra.Centralizer
 import Mathlib.Algebra.Central.TensorProduct
 import TauCeti.Algebra.Group.Center
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Centralizers of subsets of an algebra
 
-* `Subalgebra.mem_centralizer_singleton_iff`: the centralizer of a singleton consists of
+* {forward}`Subalgebra.mem_centralizer_singleton_iff`: the centralizer of a singleton consists of
   the elements commuting with its member.
-* `AlgEquiv.map_centralizer`: an algebra isomorphism `e : A ≃ₐ[R] B` carries the centralizer of a
-  set `s ⊆ A` onto the centralizer of its image `e '' s`. Together with `AlgEquiv.subalgebraMap`,
-  this transports centralizers, and in particular their dimensions, between isomorphic algebras such
-  as matrices and endomorphisms.
-* `Subalgebra.apply_mem_centralizer_range`: every value of a multiplicative homomorphism from a
-  commutative magma into an `R`-algebra lies in the subalgebra centralizer of its range.
-* `Subalgebra.map_centralizer_le_centralizer_image`: an algebra homomorphism maps the centralizer
-  of a set into the centralizer of its image.
-* `AlgHom.centralizerMap`: hence `f : A →ₐ[R] B` restricts to an algebra homomorphism from the
-  centralizer of `s` to the centralizer of any subset `t` of `f '' s`.
-* `Subalgebra.center_tensorProduct_eq_range_of_free`: for a commutative algebra `A` that is free as
-  a module, the center of `A ⊗ B` is the range of `id ⊗ (Z(B) ↪ B)`.
+* {forward}`AlgEquiv.map_centralizer`: an algebra isomorphism $`e` from $`A` to $`B` over $`R` (an
+  {name}`AlgEquiv`) carries the centralizer of a set $`s \subseteq A` onto the centralizer of its
+  image $`e '' s`. Together with {name}`AlgEquiv.subalgebraMap`, this transports centralizers, and
+  in particular their dimensions, between isomorphic algebras such as matrices and endomorphisms.
+* {forward}`Subalgebra.apply_mem_centralizer_range`: every value of a multiplicative homomorphism
+  from a commutative magma into an $`R`-algebra lies in the subalgebra centralizer of its range.
+* {forward}`Subalgebra.map_centralizer_le_centralizer_image`: an algebra homomorphism maps the
+  centralizer of a set into the centralizer of its image.
+* {forward}`AlgHom.centralizerMap`: hence an $`R`-algebra homomorphism $`f` from $`A` to $`B` (an
+  {name}`AlgHom`) restricts to an algebra homomorphism from the centralizer of $`s` to the
+  centralizer of any subset $`t` of $`f '' s`.
+* {forward}`Subalgebra.center_tensorProduct_eq_range_of_free`: for a commutative algebra $`A` that
+  is free as a module, the center of $`A \otimes B` is the range of
+  $`id \otimes (Z(B) \hookrightarrow B)`.
 -/
 
 public section
@@ -36,7 +41,7 @@ namespace AlgEquiv
 
 variable {R A B : Type*} [CommSemiring R] [Semiring A] [Semiring B] [Algebra R A] [Algebra R B]
 
-/-- **Transport of centralizers.** An algebra isomorphism carries the centralizer of a set onto
+/-- *Transport of centralizers.* An algebra isomorphism carries the centralizer of a set onto
 the centralizer of its image. -/
 theorem map_centralizer (e : A ≃ₐ[R] B) (s : Set A) :
     (Subalgebra.centralizer R s).map (e : A →ₐ[R] B) = Subalgebra.centralizer R (e '' s) := by
@@ -57,8 +62,8 @@ theorem mem_centralizer_singleton_iff {R A : Type*} [CommSemiring R] [Semiring A
     {x y : A} : y ∈ centralizer R {x} ↔ Commute x y := by
   rw [← SetLike.mem_coe, coe_centralizer, Set.mem_centralizer_singleton_iff]
 
-/-- If `A` is commutative and free, the center of `A ⊗ B` is `A ⊗ Z(B)`, embedded by
-`id ⊗ (Z(B) ↪ B)`. -/
+/-- If {lean}`A` is commutative and free, the center of $`A \otimes B` is $`A \otimes Z(B)`,
+embedded by $`id \otimes (Z(B) \hookrightarrow B)`. -/
 theorem center_tensorProduct_eq_range_of_free (R A B : Type*) [CommSemiring R] [CommSemiring A]
     [Algebra R A] [Semiring B] [Algebra R B] [Module.Free R A] :
     Subalgebra.center R (A ⊗[R] B) =
@@ -71,8 +76,8 @@ theorem center_tensorProduct_eq_range_of_free (R A B : Type*) [CommSemiring R] [
     exact sup_le (Algebra.TensorProduct.includeLeft_map_center_le R A B)
       (Algebra.TensorProduct.includeRight_map_center_le R A B)
 
-/-- Every value of a multiplicative homomorphism from a commutative magma into an `R`-algebra lies
-in the subalgebra centralizer of its range. -/
+/-- Every value of a multiplicative homomorphism from a commutative magma into an {lean}`R`-algebra
+lies in the subalgebra centralizer of its range. -/
 @[simp]
 theorem apply_mem_centralizer_range (R : Type*) {A B F : Type*} [CommSemiring R]
     [Semiring B] [Algebra R B] [Mul A] [IsMulCommutative A] [FunLike F A B]
@@ -94,8 +99,8 @@ namespace AlgHom
 
 variable {R A B : Type*} [CommSemiring R] [Semiring A] [Semiring B] [Algebra R A] [Algebra R B]
 
-/-- The restriction of `f : A →ₐ[R] B` to an algebra homomorphism from the centralizer of `s` to
-the centralizer of `t`, for any subset `t` of the image `f '' s`. -/
+/-- The restriction of {lean}`f : A →ₐ[R] B` to an algebra homomorphism from the centralizer of
+{lean}`s` to the centralizer of {lean}`t`, for any subset {lean}`t` of the image $`f '' s`. -/
 noncomputable def centralizerMap (f : A →ₐ[R] B) {s : Set A} {t : Set B} (h : t ⊆ f '' s) :
     Subalgebra.centralizer R s →ₐ[R] Subalgebra.centralizer R t :=
   (f.comp (Subalgebra.centralizer R s).val).codRestrict _ fun c ↦

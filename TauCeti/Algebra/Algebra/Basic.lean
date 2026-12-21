@@ -10,32 +10,38 @@ public import Mathlib.Data.Nat.ModEq
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power commutation for scalar-commuting elements of an algebra
 
-Let `A` be an `R`-algebra over a commutative semiring `R`. If two elements satisfy a
-scalar-commutation law `x * u = c • (u * x)`, then `x` moves past `u ^ n` with factor `c ^ n`.
-When `c = r ^ 2`, induction gives `(u * x) ^ n = r ^ (n * (n - 1)) • (u ^ n * x ^ n)`.
+Let $`A` be an $`R`-algebra over a commutative semiring $`R`. If two elements satisfy a
+scalar-commutation law $`x \cdot u = c \cdot (u \cdot x)`, then $`x` moves past $`u^n` with factor
+$`c^n`. When $`c = r^2`, induction gives
+$`(u \cdot x)^n = r^{n \cdot (n - 1)} \cdot (u^n \cdot x^n)`.
 
-A monoid acting on `A` multiplicatively and commuting with the scalars of `R`, for instance by
-`R`-algebra endomorphisms, fixes the image `Algebra.algebraMapSubmonoid A M` of every submonoid `M`
-of `R`.
+A monoid acting on $`A` multiplicatively and commuting with the scalars of $`R`, for instance by
+$`R`-algebra endomorphisms, fixes the image {name}`Algebra.algebraMapSubmonoid` $`A` $`M` of every
+submonoid $`M` of $`R`.
 
 ## Main results
 
-* `TauCeti.mul_pow_of_mul_eq_smul_mul`: `x * u = c • (u * x)` implies
-  `x * u ^ n = c ^ n • (u ^ n * x)`.
-* `TauCeti.mul_pow_of_mul_eq_sq_smul_mul`: `x * u = r ^ 2 • (u * x)` implies
-  `(u * x) ^ n = r ^ (n * (n - 1)) • (u ^ n * x ^ n)`.
-* `TauCeti.exists_pow_eq_algebraMap_mul_pow_of_modEq`: if `x ^ m` is the image of a scalar
-  unit, then powers of `x` with congruent exponents modulo `m` differ by a scalar unit.
-* `TauCeti.Algebra.smul_eq_of_mem_algebraMapSubmonoid`: such an action fixes the elements of
-  `Algebra.algebraMapSubmonoid A M`.
-* `TauCeti.inv_smul_mul_self_of_mul_self`: if `x * x = (s ^ 2 - 1) • x + s ^ 2 • 1` for a scalar
-  unit `s`, then `s⁻¹ • x` satisfies the Hecke quadratic relation `T * T = (s - s⁻¹) • T + 1`.
-* `TauCeti.inv_algebraMap_eq_smul_inv_algebraMap_mul`: in a field `K` that is an `S`-algebra,
-  `1/d = d' • 1/(d d')` when the image of `d'` is nonzero (refining a denominator).
+* {forward}`TauCeti.mul_pow_of_mul_eq_smul_mul`: $`x \cdot u = c \cdot (u \cdot x)` implies
+  $`x \cdot u^n = c^n \cdot (u^n \cdot x)`.
+* {forward}`TauCeti.mul_pow_of_mul_eq_sq_smul_mul`: $`x \cdot u = r^2 \cdot (u \cdot x)` implies
+  $`(u \cdot x)^n = r^{n \cdot (n - 1)} \cdot (u^n \cdot x^n)`.
+* {forward}`TauCeti.exists_pow_eq_algebraMap_mul_pow_of_modEq`: if $`x^m` is the image of a scalar
+  unit, then powers of $`x` with congruent exponents modulo $`m` differ by a scalar unit.
+* {forward}`TauCeti.Algebra.smul_eq_of_mem_algebraMapSubmonoid`: such an action fixes the elements
+  of {name}`Algebra.algebraMapSubmonoid` $`A` $`M`.
+* {forward}`TauCeti.inv_smul_mul_self_of_mul_self`: if
+  $`x \cdot x = (s^2 - 1) \cdot x + s^2 \cdot 1` for a scalar unit $`s`, then $`s^{-1} \cdot x`
+  satisfies the Hecke quadratic relation $`T \cdot T = (s - s^{-1}) \cdot T + 1`.
+* {forward}`TauCeti.inv_algebraMap_eq_smul_inv_algebraMap_mul`: in a field $`K` that is an
+  $`S`-algebra, $`1/d = d' \cdot 1/(d d')` when the image of $`d'` is nonzero (refining a
+  denominator).
 -/
 
 public section
@@ -44,14 +50,15 @@ namespace TauCeti
 
 variable {R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
 
-/-- If `x * u = c • (u * x)` in an `R`-algebra, then `x * u ^ n = c ^ n • (u ^ n * x)`. -/
+/-- If $`x \cdot u = c \cdot (u \cdot x)` in an {lean}`R`-algebra, then
+$`x \cdot u^n = c^n \cdot (u^n \cdot x)`. -/
 theorem mul_pow_of_mul_eq_smul_mul {c : R} {u x : A} (h : x * u = c • (u * x)) (n : ℕ) :
     x * u ^ n = c ^ n • (u ^ n * x) := by
   have hxu : SemiconjBy x u (c • u) := by rw [SemiconjBy, smul_mul_assoc, h]
   simpa only [smul_pow, smul_mul_assoc] using (hxu.pow_right n).eq
 
-/-- If `x * u = r ^ 2 • (u * x)` in an `R`-algebra, then
-`(u * x) ^ n = r ^ (n * (n - 1)) • (u ^ n * x ^ n)`. -/
+/-- If $`x \cdot u = r^2 \cdot (u \cdot x)` in an {lean}`R`-algebra, then
+$`(u \cdot x)^n = r^{n \cdot (n - 1)} \cdot (u^n \cdot x^n)`. -/
 theorem mul_pow_of_mul_eq_sq_smul_mul {r : R} {u x : A} (h : x * u = r ^ 2 • (u * x))
     (n : ℕ) : (u * x) ^ n = r ^ (n * (n - 1)) • (u ^ n * x ^ n) := by
   have hux : SemiconjBy u (r ^ 2 • x) x := by rw [SemiconjBy, mul_smul_comm, h]
@@ -65,8 +72,8 @@ theorem mul_pow_of_mul_eq_sq_smul_mul {r : R} {u x : A} (h : x * u = r ^ 2 • (
       mul_smul_comm, smul_smul, ← pow_mul, ← pow_add, hexp, mul_assoc u (x ^ n) x, ← pow_succ x,
       ← mul_assoc (u ^ n) u, ← pow_succ u, Nat.add_sub_cancel]
 
-/-- If `x ^ m` is the image of a scalar unit, then powers of `x` with congruent exponents
-modulo `m` differ by the image of a scalar unit. -/
+/-- If $`x^m` is the image of a scalar unit, then powers of {lean}`x` with congruent exponents
+modulo {lean}`m` differ by the image of a scalar unit. -/
 theorem exists_pow_eq_algebraMap_mul_pow_of_modEq {x : A} {t : Rˣ} {m i j : ℕ}
     (ht : x ^ m = algebraMap R A t) (hij : i ≡ j [MOD m]) :
     ∃ c : Rˣ, x ^ i = algebraMap R A c * x ^ j := by
@@ -78,9 +85,9 @@ theorem exists_pow_eq_algebraMap_mul_pow_of_modEq {x : A} {t : Rˣ} {m i j : ℕ
   refine ⟨t ^ (i / m) / t ^ (j / m), ?_⟩
   rw [hpow i, hpow j, hrem, ← mul_assoc, ← map_mul, ← Units.val_mul, div_mul_cancel]
 
-/-- **The Hecke normalization.** If `x * x = (s ^ 2 - 1) • x + s ^ 2 • 1` for a unit `s` of a
-commutative ring `R`, then `T = s⁻¹ • x` satisfies the Hecke quadratic relation
-`T * T = (s - s⁻¹) • T + 1`. -/
+/-- *The Hecke normalization.* If $`x \cdot x = (s^2 - 1) \cdot x + s^2 \cdot 1` for a unit
+{lean}`s` of a commutative ring {lean}`R`, then $`T = s^{-1} \cdot x` satisfies the Hecke quadratic
+relation $`T \cdot T = (s - s^{-1}) \cdot T + 1`. -/
 theorem inv_smul_mul_self_of_mul_self {R : Type*} [CommRing R] [Algebra R A] (s : Rˣ) {x : A}
     (hx : x * x = ((s : R) ^ 2 - 1) • x + (s : R) ^ 2 • (1 : A)) :
     ((↑s⁻¹ : R) • x) * ((↑s⁻¹ : R) • x) = ((s : R) - ↑s⁻¹) • ((↑s⁻¹ : R) • x) + 1 := by
@@ -90,24 +97,25 @@ theorem inv_smul_mul_self_of_mul_self {R : Type*} [CommRing R] [Algebra R A] (s 
   · linear_combination ((↑s⁻¹ : R) * s) * hs
   · linear_combination ((↑s⁻¹ : R) * s + 1) * hs
 
-/-- **Refining a denominator**: in a field `K` that is an `S`-algebra, `1/d = d' • 1/(d d')` when
-the image of `d'` in `K` is nonzero. -/
+/-- *Refining a denominator*: in a field {lean}`K` that is an {lean}`S`-algebra,
+$`1/d = d' \cdot 1/(d d')` when the image of {lean}`d'` in {lean}`K` is nonzero. -/
 theorem inv_algebraMap_eq_smul_inv_algebraMap_mul {S K : Type*} [CommSemiring S] [Field K]
     [Algebra S K] {d d' : S} (hd' : algebraMap S K d' ≠ 0) :
     (algebraMap S K d)⁻¹ = d' • (algebraMap S K (d * d'))⁻¹ := by
   rw [Algebra.smul_def, map_mul]
   field_simp
 
-/-- A monoid `G` acting on the `R`-algebra `A` multiplicatively and commuting with the scalars of
-`R`, for instance by `R`-algebra endomorphisms, fixes the image in `A` of a submonoid of `R`. -/
+/-- A monoid {lean}`G` acting on the {lean}`R`-algebra {lean}`A` multiplicatively and commuting with
+the scalars of {lean}`R`, for instance by {lean}`R`-algebra endomorphisms, fixes the image in
+{lean}`A` of a submonoid of {lean}`R`. -/
 theorem Algebra.smul_eq_of_mem_algebraMapSubmonoid {G : Type*} [Monoid G]
     [MulDistribMulAction G A] [SMulCommClass G R A] {M : Submonoid R} (g : G) {a : A}
     (ha : a ∈ Algebra.algebraMapSubmonoid A M) : g • a = a := by
   obtain ⟨m, -, rfl⟩ := ha
   exact smul_algebraMap g m
 
-/-- Suppose `X = a * s` commutes with `s` and `s * P = r • P`.
-Then each power of `X` acts on `P` by the corresponding power of `a` scaled by `r ^ n`. -/
+/-- Suppose $`X = a \cdot s` commutes with {lean}`s` and $`s \cdot P = r \cdot P`. Then each power
+of {lean}`X` acts on {lean}`P` by the corresponding power of {lean}`a` scaled by $`r^n`. -/
 theorem pow_mul_eq_smul_pow_mul_of_commute {R A : Type*} [CommSemiring R]
     [Semiring A] [Algebra R A] {P X a s : A} {r : R}
     (ha : X = a * s) (hc : Commute s X) (hs : s * P = r • P) (n : ℕ) :

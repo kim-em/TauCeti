@@ -6,27 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Algebra.Spectrum.Quasispectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Consequences of nonnegative quasispectra
 
 These results hold in algebras whose nonnegative elements have nonnegative quasispectrum
-(`NonnegSpectrumClass`), for instance the positive elements of a C⋆-algebra.
+({name}`NonnegSpectrumClass`), for instance the positive elements of a C⋆-algebra.
 
-* `TauCeti.spectrum_subset_Icc_of_nonneg_of_le_algebraMap`: if `0 ≤ a ≤ r`, then the spectrum of
-  `a` lies in `[0, r]`, since `r - a` is nonnegative and its spectrum is `r` minus that of `a`.
-* `Unitization.isUnit_algebraMap_add_of_nonneg`: if `0 ≤ a` in a nonunital algebra `A`, then `-r`
-  lies outside the spectrum of `a` in the unitization for every `r > 0`. Hence `r + a` is
-  invertible in `Unitization S A`, which is what lets expressions such as `a (r + a)⁻¹` be formed
-  there.
+* {forward}`TauCeti.spectrum_subset_Icc_of_nonneg_of_le_algebraMap`: if $`0 \le a \le r`, then the
+  spectrum of $`a` lies in $`[0, r]`, since $`r - a` is nonnegative and its spectrum is $`r` minus
+  that of $`a`.
+* {forward}`Unitization.isUnit_algebraMap_add_of_nonneg`: if $`0 \le a` in a nonunital algebra $`A`,
+  then $`-r` lies outside the spectrum of $`a` in the unitization for every $`r > 0`. Hence $`r + a`
+  is invertible in {forward_lean}`Unitization S A`, which is what lets expressions such as
+  $`a (r + a)^{-1}` be formed there.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- If `0 ≤ a ≤ r` in an ordered algebra whose nonnegative elements have nonnegative spectrum,
-then the spectrum of `a` lies in the interval `[0, r]`. -/
+/-- If $`0 \le a \le r` in an ordered algebra whose nonnegative elements have nonnegative spectrum,
+then the spectrum of {lean}`a` lies in the interval $`[0, r]`. -/
 theorem spectrum_subset_Icc_of_nonneg_of_le_algebraMap {R A : Type*} [CommRing R]
     [PartialOrder R] [AddRightMono R] [Ring A] [PartialOrder A] [AddRightMono A] [Algebra R A]
     [NonnegSpectrumClass R A] {a : A} {r : R} (ha₀ : 0 ≤ a) (har : a ≤ algebraMap R A r) :
@@ -38,8 +42,8 @@ end TauCeti
 
 namespace Unitization
 
-/-- If `a ≥ 0` in an algebra with nonnegative quasispectra, then `r + a` is invertible in the
-unitization `Unitization S A` for every `r > 0`. -/
+/-- If $`a \ge 0` in an algebra with nonnegative quasispectra, then $`r + a` is invertible in the
+unitization {lean}`Unitization S A` for every $`r > 0`. -/
 theorem isUnit_algebraMap_add_of_nonneg {R S A : Type*} [Field R] [PartialOrder R]
     [IsOrderedRing R] [Field S] [NonUnitalRing A] [PartialOrder A] [Algebra R S] [Module S A]
     [IsScalarTower S A A] [SMulCommClass S A A] [Module R A] [IsScalarTower R S A]

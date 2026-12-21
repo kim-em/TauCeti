@@ -8,69 +8,78 @@ module
 public import Mathlib.RingTheory.Trace.Defs
 public import TauCeti.Algebra.Module.Injective.SelfInjective
 public import TauCeti.LinearAlgebra.Dual.RightAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius functionals
 
-Let `A` be an algebra over a commutative ring `k`. A linear functional `φ : A →ₗ[k] k` is a
-**Frobenius functional** when the bilinear form `(a, b) ↦ φ (a * b)` is nondegenerate, and a
-**symmetric Frobenius functional** when moreover `φ (a * b) = φ (b * a)`. A finite-dimensional
-algebra over a field carrying a Frobenius functional is a Frobenius algebra; carrying a symmetric
-one, a symmetric algebra. Frobenius algebras are the basic examples of self-injective algebras,
-whose stable module categories are the first examples of stable categories of Frobenius exact
-categories.
+Let $`A` be an algebra over a commutative ring $`k`. A linear functional $`\varphi`, a $`k`-linear
+map from $`A` to $`k`, is a *Frobenius functional* when the bilinear form
+$`(a, b) \mapsto \varphi(a \cdot b)` is nondegenerate, and a *symmetric Frobenius functional* when
+moreover $`\varphi(a \cdot b) = \varphi(b \cdot a)`. A finite-dimensional algebra over a field
+carrying a Frobenius functional is a Frobenius algebra; carrying a symmetric one, a symmetric
+algebra. Frobenius algebras are the basic examples of self-injective algebras, whose stable module
+categories are the first examples of stable categories of Frobenius exact categories.
 
-For `A` finite-dimensional over a field this file proves the standard characterizations.
+For $`A` finite-dimensional over a field this file proves the standard characterizations.
 
 * Nondegeneracy on one side already implies nondegeneracy on the other, and a Frobenius functional
-  makes `(a, b) ↦ φ (a * b)` a perfect pairing.
-* The existence of a Frobenius functional is equivalent to an isomorphism of right `A`-modules
-  `A ≅ A⁺` between the regular module and the `k`-dual `A⁺ = Module.Dual k A`, on which `A` acts on
-  the right by `(ψ · c) b = ψ (c * b)`. That right action is written with Mathlib's domain action
-  `DomMulAct.mk c • ψ`. The isomorphism attached to `φ` is `a ↦ φ (a * ·)`, and conversely an
-  isomorphism `e` recovers the functional `e 1`. These two constructions are inverse to each other,
-  so Frobenius functionals and such isomorphisms correspond one to one.
-* A Frobenius functional determines its **Nakayama automorphism** `ν`, the unique map with
-  `φ (a * b) = φ (b * ν a)`; it is a `k`-algebra automorphism, and it is the identity exactly when
-  `φ` is symmetric.
-* A Frobenius algebra is self-injective on both sides: `A` is injective as a left and as a right
+  makes $`(a, b) \mapsto \varphi(a \cdot b)` a perfect pairing.
+* The existence of a Frobenius functional is equivalent to an isomorphism of right $`A`-modules
+  $`A \cong A^+` between the regular module and the $`k`-dual $`A^+`, that is {name}`Module.Dual`
+  applied to $`k` and $`A`, on which $`A` acts on the right by
+  $`(\psi \cdot c)(b) = \psi(c \cdot b)`. That right action is written with Mathlib's domain action
+  {name}`DomMulAct.mk`, as $`\operatorname{DomMulAct.mk}(c) \cdot \psi`. The isomorphism attached
+  to $`\varphi` is $`a \mapsto \varphi(a \cdot -)`, and conversely an isomorphism $`e` recovers the
+  functional $`e(1)`. These two constructions are inverse to each other, so Frobenius functionals
+  and such isomorphisms correspond one to one.
+* A Frobenius functional determines its *Nakayama automorphism* $`\nu`, the unique map with
+  $`\varphi(a \cdot b) = \varphi(b \cdot \nu(a))`; it is a $`k`-algebra automorphism, and it is the
+  identity exactly when $`\varphi` is symmetric.
+* A Frobenius algebra is self-injective on both sides: $`A` is injective as a left and as a right
   module over itself.
 
-The trace of square matrices is the basic example; see `TauCeti.Algebra.Algebra.Frobenius.Matrix`.
+The trace of square matrices is the basic example; see
+{module -checked}`TauCeti.Algebra.Algebra.Frobenius.Matrix`.
 
 ## Main definitions
 
-* `LinearMap.IsFrobeniusFunctional`: the form `(a, b) ↦ φ (a * b)` is nondegenerate.
-* `LinearMap.IsSymmetricFrobeniusFunctional`: a Frobenius functional with `φ (a * b) = φ (b * a)`.
-* `LinearMap.IsFrobeniusFunctional.toDualEquiv`: the isomorphism `A ≅ A⁺` of right `A`-modules
-  attached to a Frobenius functional on a finite-dimensional algebra.
-* `TauCeti.frobeniusFunctionalEquivDualEquiv`: the resulting bijection between Frobenius
-  functionals and isomorphisms `A ≅ A⁺` of right `A`-modules.
-* `LinearMap.IsFrobeniusFunctional.nakayamaAut`: the Nakayama automorphism of a Frobenius
+* {forward}`LinearMap.IsFrobeniusFunctional`: the form $`(a, b) \mapsto \varphi(a \cdot b)` is
+  nondegenerate.
+* {forward}`LinearMap.IsSymmetricFrobeniusFunctional`: a Frobenius functional with
+  $`\varphi(a \cdot b) = \varphi(b \cdot a)`.
+* {forward}`LinearMap.IsFrobeniusFunctional.toDualEquiv`: the isomorphism $`A \cong A^+` of right
+  $`A`-modules attached to a Frobenius functional on a finite-dimensional algebra.
+* {forward}`TauCeti.frobeniusFunctionalEquivDualEquiv`: the resulting bijection between Frobenius
+  functionals and isomorphisms $`A \cong A^+` of right $`A`-modules.
+* {forward}`LinearMap.IsFrobeniusFunctional.nakayamaAut`: the Nakayama automorphism of a Frobenius
   functional on a finite-dimensional algebra.
 
 ## Main results
 
-* `Algebra.isFrobeniusFunctional_trace_iff`: the ordinary algebra trace is a Frobenius
+* {forward}`Algebra.isFrobeniusFunctional_trace_iff`: the ordinary algebra trace is a Frobenius
   functional exactly when the trace form is nondegenerate.
-* `LinearMap.IsFrobeniusFunctional.of_left`, `LinearMap.IsFrobeniusFunctional.of_right`: in finite
-  dimension one-sided nondegeneracy suffices.
-* `LinearMap.exists_isFrobeniusFunctional_iff`: a Frobenius functional exists if and only if the
-  regular right module is isomorphic to the dual.
-* `LinearMap.IsFrobeniusFunctional.apply_mul_nakayamaAut` and
-  `LinearMap.IsFrobeniusFunctional.coe_nakayamaAut_eq`: the defining identity of the Nakayama
-  automorphism and its uniqueness.
-* `LinearMap.IsFrobeniusFunctional.nakayamaAut_eq_refl_iff`: the Nakayama automorphism is trivial
-  if and only if the functional is symmetric.
-* `LinearMap.IsFrobeniusFunctional.moduleInjective_self` and
-  `LinearMap.IsFrobeniusFunctional.moduleInjective_op_self`: a Frobenius algebra is left and right
-  self-injective.
+* {forward}`LinearMap.IsFrobeniusFunctional.of_left`,
+  {forward}`LinearMap.IsFrobeniusFunctional.of_right`: in finite dimension one-sided nondegeneracy
+  suffices.
+* {forward}`LinearMap.exists_isFrobeniusFunctional_iff`: a Frobenius functional exists if and only
+  if the regular right module is isomorphic to the dual.
+* {forward}`LinearMap.IsFrobeniusFunctional.apply_mul_nakayamaAut` and
+  {forward}`LinearMap.IsFrobeniusFunctional.coe_nakayamaAut_eq`: the defining identity of the
+  Nakayama automorphism and its uniqueness.
+* {forward}`LinearMap.IsFrobeniusFunctional.nakayamaAut_eq_refl_iff`: the Nakayama automorphism is
+  trivial if and only if the functional is symmetric.
+* {forward}`LinearMap.IsFrobeniusFunctional.moduleInjective_self` and
+  {forward}`LinearMap.IsFrobeniusFunctional.moduleInjective_op_self`: a Frobenius algebra is left
+  and right self-injective.
 
 ## References
 
-* T. Y. Lam, *Lectures on modules and rings*, Section 16 (Frobenius and symmetric algebras, the
+* T. Y. Lam, _Lectures on modules and rings_, Section 16 (Frobenius and symmetric algebras, the
   Nakayama automorphism, self-injectivity).
-* A. Skowroński, K. Yamagata, *Frobenius algebras I*, Chapter IV, Section 2.
+* A. Skowroński, K. Yamagata, _Frobenius algebras I_, Chapter IV, Section 2.
 -/
 
 public section
@@ -86,21 +95,22 @@ section CommSemiring
 variable {k : Type v} [CommSemiring k] {A : Type u} [Semiring A] [Algebra k A]
   {φ : A →ₗ[k] k}
 
-/-- A linear functional `φ` on a `k`-algebra `A` is a **Frobenius functional** when the bilinear
-form `(a, b) ↦ φ (a * b)` is nondegenerate: `φ (a * b) = 0` for all `b` forces `a = 0`, and
-`φ (a * b) = 0` for all `a` forces `b = 0`. -/
+/-- A linear functional {lean}`φ` on a {lean}`k`-algebra {lean}`A` is a *Frobenius functional* when
+the bilinear form $`(a, b) \mapsto \varphi(a \cdot b)` is nondegenerate: $`\varphi(a \cdot b) = 0`
+for all $`b` forces $`a = 0`, and $`\varphi(a \cdot b) = 0` for all $`a` forces $`b = 0`. -/
 def IsFrobeniusFunctional (φ : A →ₗ[k] k) : Prop :=
   ((mul k A).compr₂ φ).Nondegenerate
 
-/-- A **symmetric Frobenius functional** is a Frobenius functional `φ` with
-`φ (a * b) = φ (b * a)` for all `a` and `b`. -/
+/-- A *symmetric Frobenius functional* is a Frobenius functional {lean}`φ` with
+$`\varphi(a \cdot b) = \varphi(b \cdot a)` for all $`a` and $`b`. -/
 structure IsSymmetricFrobeniusFunctional (φ : A →ₗ[k] k) : Prop where
   /-- The functional is a Frobenius functional. -/
   isFrobeniusFunctional : φ.IsFrobeniusFunctional
   /-- The functional is symmetric in the factors of a product. -/
   apply_mul_comm : ∀ a b : A, φ (a * b) = φ (b * a)
 
-/-- Unfolding the nondegeneracy of `(a, b) ↦ φ (a * b)` into its two separating conditions. -/
+/-- Unfolding the nondegeneracy of $`(a, b) \mapsto \varphi(a \cdot b)` into its two separating
+conditions. -/
 theorem isFrobeniusFunctional_iff :
     φ.IsFrobeniusFunctional ↔
       (∀ a : A, (∀ b, φ (a * b) = 0) → a = 0) ∧ ∀ b : A, (∀ a, φ (a * b) = 0) → b = 0 := by
@@ -130,7 +140,8 @@ theorem IsFrobeniusFunctional.comp_mulLeft_unit {k A : Type*}
       simpa [← mul_assoc] using
         hb ((↑u⁻¹ : A) * a)
 
-/-- A Frobenius functional on `A` is a Frobenius functional on `Aᵐᵒᵖ`, through `unop`. -/
+/-- A Frobenius functional on {lean}`A` is a Frobenius functional on $`A^{mop}`, through
+{name}`MulOpposite.unop`. -/
 theorem IsFrobeniusFunctional.op (hφ : φ.IsFrobeniusFunctional) :
     (φ ∘ₗ (MulOpposite.opLinearEquiv k (M := A)).symm.toLinearMap).IsFrobeniusFunctional := by
   refine isFrobeniusFunctional_iff.mpr ⟨fun a h => ?_, fun b h => ?_⟩
@@ -158,8 +169,8 @@ section Projective
 variable {k : Type v} [CommSemiring k] {A : Type u} [Semiring A] [Algebra k A]
   [Module.Projective k A]
 
-/-- The value at `1` of an isomorphism of right `A`-modules from `A` to its dual is a Frobenius
-functional. -/
+/-- The value at $`1` of an isomorphism of right {lean}`A`-modules from {lean}`A` to its dual is a
+Frobenius functional. -/
 theorem isFrobeniusFunctional_apply_one {e : A ≃ₗ[k] Module.Dual k A}
     (he : ∀ a c : A, e (a * c) = DomMulAct.mk c • e a) : (e 1).IsFrobeniusFunctional := by
   constructor
@@ -195,25 +206,27 @@ variable {k : Type v} [Field k] {A : Type u} [Ring A] [Algebra k A] [FiniteDimen
 
 namespace LinearMap
 
-/-- In finite dimension, nondegeneracy of `(a, b) ↦ φ (a * b)` in the first variable suffices. -/
+/-- In finite dimension, nondegeneracy of $`(a, b) \mapsto \varphi(a \cdot b)` in the first variable
+suffices. -/
 theorem IsFrobeniusFunctional.of_left
     (h : ∀ a : A, (∀ b, φ (a * b) = 0) → a = 0) : φ.IsFrobeniusFunctional :=
   LinearMap.BilinForm.Nondegenerate.ofSeparatingLeft fun a ha => h a fun b => by simpa using ha b
 
-/-- In finite dimension, nondegeneracy of `(a, b) ↦ φ (a * b)` in the second variable suffices. -/
+/-- In finite dimension, nondegeneracy of $`(a, b) \mapsto \varphi(a \cdot b)` in the second
+variable suffices. -/
 theorem IsFrobeniusFunctional.of_right
     (h : ∀ b : A, (∀ a, φ (a * b) = 0) → b = 0) : φ.IsFrobeniusFunctional :=
   LinearMap.BilinForm.Nondegenerate.ofSeparatingRight fun b hb => h b fun a => by simpa using hb a
 
-/-- A Frobenius functional on a finite-dimensional algebra makes `(a, b) ↦ φ (a * b)` a perfect
-pairing. -/
+/-- A Frobenius functional on a finite-dimensional algebra makes
+$`(a, b) \mapsto \varphi(a \cdot b)` a perfect pairing. -/
 theorem IsFrobeniusFunctional.isPerfPair (hφ : φ.IsFrobeniusFunctional) :
     ((LinearMap.mul k A).compr₂ φ).IsPerfPair :=
   .of_injective (LinearMap.ker_eq_bot.mp (LinearMap.separatingLeft_iff_ker_eq_bot.mp hφ.1))
     (LinearMap.ker_eq_bot.mp (LinearMap.separatingLeft_iff_ker_eq_bot.mp hφ.2))
 
-/-- On a finite-dimensional algebra, `φ` is a Frobenius functional if and only if
-`a ↦ φ (a * ·)` is a bijection from `A` onto its dual. -/
+/-- On a finite-dimensional algebra, {lean}`φ` is a Frobenius functional if and only if
+$`a \mapsto \varphi(a \cdot -)` is a bijection from {lean}`A` onto its dual. -/
 theorem isFrobeniusFunctional_iff_bijective :
     φ.IsFrobeniusFunctional ↔ Bijective ((LinearMap.mul k A).compr₂ φ) :=
   ⟨fun hφ => hφ.isPerfPair.bijective_left,
@@ -221,9 +234,10 @@ theorem isFrobeniusFunctional_iff_bijective :
 
 /-! ### Frobenius functionals and the dual module -/
 
-/-- The isomorphism of right `A`-modules `A ≃ₗ[k] Module.Dual k A` attached to a Frobenius
-functional `φ` on a finite-dimensional algebra: it sends `a` to `b ↦ φ (a * b)`. Its
-right-linearity is `LinearMap.IsFrobeniusFunctional.toDualEquiv_mul`. -/
+/-- The isomorphism of right {lean}`A`-modules {lean}`A ≃ₗ[k] Module.Dual k A` attached to a
+Frobenius functional {lean}`φ` on a finite-dimensional algebra: it sends $`a` to
+$`b \mapsto \varphi(a \cdot b)`. Its right-linearity is
+{forward}`LinearMap.IsFrobeniusFunctional.toDualEquiv_mul`. -/
 noncomputable def IsFrobeniusFunctional.toDualEquiv
     (hφ : φ.IsFrobeniusFunctional) : A ≃ₗ[k] Module.Dual k A :=
   have := hφ.isPerfPair
@@ -234,15 +248,15 @@ theorem IsFrobeniusFunctional.toDualEquiv_apply_apply
     (hφ : φ.IsFrobeniusFunctional) (a b : A) : hφ.toDualEquiv a b = φ (a * b) := by
   simp [IsFrobeniusFunctional.toDualEquiv]
 
-/-- The isomorphism attached to a Frobenius functional is an isomorphism of right `A`-modules,
-where `c : A` acts on the right of a functional `ψ` by `b ↦ ψ (c * b)`, that is by
-`DomMulAct.mk c • ψ`. -/
+/-- The isomorphism attached to a Frobenius functional is an isomorphism of right {lean}`A`-modules,
+where $`c : A` acts on the right of a functional $`\psi` by $`b \mapsto \psi(c \cdot b)`, that is by
+{lean}`fun (c : A) (ψ : Module.Dual k A) => DomMulAct.mk c • ψ`. -/
 theorem IsFrobeniusFunctional.toDualEquiv_mul (hφ : φ.IsFrobeniusFunctional)
     (a c : A) : hφ.toDualEquiv (a * c) = DomMulAct.mk c • hφ.toDualEquiv a := by
   ext b
   simp [DomMulAct.smul_linearMap_apply, mul_assoc]
 
-/-- The isomorphism attached to a Frobenius functional gives it back at `1`. -/
+/-- The isomorphism attached to a Frobenius functional gives it back at $`1`. -/
 @[simp]
 theorem IsFrobeniusFunctional.toDualEquiv_one (hφ : φ.IsFrobeniusFunctional) :
     hφ.toDualEquiv 1 = φ := by
@@ -270,11 +284,12 @@ theorem IsFrobeniusFunctional.exists_unit_apply_eq_apply_mul {k A : Type*}
   obtain ⟨u, hu⟩ := hu
   exact ⟨u, fun x => by rw [hu]; exact (ha x).symm⟩
 
-/-- **Frobenius functionals and the dual module.** A finite-dimensional algebra carries a Frobenius
-functional if and only if its regular right module is isomorphic to the dual `Module.Dual k A`,
-where `c : A` acts on the right of a functional `ψ` by `b ↦ ψ (c * b)`, that is by
-`DomMulAct.mk c • ψ`. The two constructions are inverse to each other, see
-`TauCeti.frobeniusFunctionalEquivDualEquiv`. -/
+/-- *Frobenius functionals and the dual module.* A finite-dimensional algebra carries a Frobenius
+functional if and only if its regular right module is isomorphic to the dual
+{lean}`Module.Dual k A`, where $`c : A` acts on the right of a functional $`\psi` by
+$`b \mapsto \psi(c \cdot b)`, that is by
+{lean}`fun (c : A) (ψ : Module.Dual k A) => DomMulAct.mk c • ψ`. The two constructions are inverse
+to each other, see {forward}`TauCeti.frobeniusFunctionalEquivDualEquiv`. -/
 theorem exists_isFrobeniusFunctional_iff :
     (∃ φ : A →ₗ[k] k, φ.IsFrobeniusFunctional) ↔
       ∃ e : A ≃ₗ[k] Module.Dual k A, ∀ a c : A, e (a * c) = DomMulAct.mk c • e a :=
@@ -286,7 +301,7 @@ end LinearMap
 namespace TauCeti
 
 /-- The isomorphism attached to the Frobenius functional recovered from an isomorphism of right
-`A`-modules is that isomorphism again. -/
+{lean}`A`-modules is that isomorphism again. -/
 theorem toDualEquiv_isFrobeniusFunctional_apply_one {e : A ≃ₗ[k] Module.Dual k A}
     (he : ∀ a c : A, e (a * c) = DomMulAct.mk c • e a) :
     (LinearMap.isFrobeniusFunctional_apply_one he).toDualEquiv = e :=
@@ -295,10 +310,11 @@ theorem toDualEquiv_isFrobeniusFunctional_apply_one {e : A ≃ₗ[k] Module.Dual
     exact (apply_apply_eq_apply_one_mul he a b).symm
 
 variable (k A) in
-/-- **Frobenius functionals are the isomorphisms `A ≅ A⁺` of right modules.** The pointwise form of
-`LinearMap.exists_isFrobeniusFunctional_iff`: a Frobenius functional `φ` on a finite-dimensional
-algebra goes to the isomorphism `a ↦ φ (a * ·)` of the regular right module with the dual, an
-isomorphism `e` goes back to the functional `e 1`, and these are inverse to each other. -/
+/-- *Frobenius functionals are the isomorphisms $`A \cong A^+` of right modules.* The pointwise form
+of {name}`LinearMap.exists_isFrobeniusFunctional_iff`: a Frobenius functional $`\varphi` on a
+finite-dimensional algebra goes to the isomorphism $`a \mapsto \varphi(a \cdot -)` of the regular
+right module with the dual, an isomorphism $`e` goes back to the functional $`e(1)`, and these are
+inverse to each other. -/
 noncomputable def frobeniusFunctionalEquivDualEquiv :
     {φ : A →ₗ[k] k // φ.IsFrobeniusFunctional} ≃
       {e : A ≃ₗ[k] Module.Dual k A // ∀ a c : A, e (a * c) = DomMulAct.mk c • e a} where
@@ -329,7 +345,7 @@ section Nakayama
 variable (hφ : φ.IsFrobeniusFunctional)
 include hφ
 
-/-- The Nakayama map as a linear map: `a` goes to the element pairing from the right as `a` pairs
+/-- The Nakayama map as a linear map: $`a` goes to the element pairing from the right as $`a` pairs
 from the left. -/
 private noncomputable def nakayamaLinearMap : A →ₗ[k] A :=
   (LinearEquiv.ofBijective _ hφ.isPerfPair.bijective_right).symm.toLinearMap ∘ₗ
@@ -344,10 +360,11 @@ private theorem apply_mul_nakayamaLinearMap (a b : A) :
   simp only [LinearMap.flip_apply, LinearMap.compr₂_apply, LinearMap.mul_apply'] at h
   exact h
 
-/-- The **Nakayama automorphism** of a Frobenius functional `φ` on a finite-dimensional algebra:
-the unique map `ν` with `φ (a * b) = φ (b * ν a)` for all `a` and `b`
-(`LinearMap.IsFrobeniusFunctional.apply_mul_nakayamaAut`,
-`LinearMap.IsFrobeniusFunctional.coe_nakayamaAut_eq`). It is a `k`-algebra automorphism. -/
+/-- The *Nakayama automorphism* of a Frobenius functional {lean}`φ` on a finite-dimensional algebra:
+the unique map $`\nu` with $`\varphi(a \cdot b) = \varphi(b \cdot \nu(a))` for all $`a` and $`b`
+({forward}`LinearMap.IsFrobeniusFunctional.apply_mul_nakayamaAut`,
+{forward}`LinearMap.IsFrobeniusFunctional.coe_nakayamaAut_eq`). It is a {lean}`k`-algebra
+automorphism. -/
 noncomputable def IsFrobeniusFunctional.nakayamaAut : A ≃ₐ[k] A :=
   AlgEquiv.ofBijective
     (AlgHom.ofLinearMap (nakayamaLinearMap hφ)
@@ -364,7 +381,8 @@ noncomputable def IsFrobeniusFunctional.nakayamaAut : A ≃ₐ[k] A :=
             ← apply_mul_nakayamaLinearMap hφ y, hxy, sub_self]
       exact ⟨hinj, LinearMap.injective_iff_surjective.mp hinj⟩)
 
-/-- The defining identity of the Nakayama automorphism: `φ (b * ν a) = φ (a * b)`. -/
+/-- The defining identity of the Nakayama automorphism:
+$`\varphi(b \cdot \nu(a)) = \varphi(a \cdot b)`. -/
 @[simp]
 theorem IsFrobeniusFunctional.apply_mul_nakayamaAut (a b : A) :
     φ (b * hφ.nakayamaAut a) = φ (a * b) :=
@@ -376,8 +394,8 @@ theorem IsFrobeniusFunctional.apply_nakayamaAut (a : A) :
     φ (hφ.nakayamaAut a) = φ a := by
   simpa using hφ.apply_mul_nakayamaAut a 1
 
-/-- **Uniqueness of the Nakayama automorphism.** Any map `σ` with `φ (b * σ a) = φ (a * b)` is the
-Nakayama automorphism. -/
+/-- *Uniqueness of the Nakayama automorphism.* Any map {lean}`σ` with
+$`\varphi(b \cdot \sigma(a)) = \varphi(a \cdot b)` is the Nakayama automorphism. -/
 theorem IsFrobeniusFunctional.coe_nakayamaAut_eq {σ : A → A}
     (hσ : ∀ a b, φ (b * σ a) = φ (a * b)) : ⇑hφ.nakayamaAut = σ :=
   funext fun a => hφ.eq_of_forall_apply_mul_eq fun b => by rw [hφ.apply_mul_nakayamaAut, hσ]
@@ -406,14 +424,14 @@ end Nakayama
 
 section SelfInjective
 
-/-- **A Frobenius algebra is left self-injective**: it is an injective left module over itself. -/
+/-- *A Frobenius algebra is left self-injective*: it is an injective left module over itself. -/
 theorem IsFrobeniusFunctional.moduleInjective_self
     (hφ : φ.IsFrobeniusFunctional) : Module.Injective A A :=
   Function.Bijective.moduleInjective_self hφ.isPerfPair.bijective_right fun x y z => by
     simp [mul_assoc]
 
-/-- **A Frobenius algebra is right self-injective**: it is an injective right module over itself,
-that is an injective module over `Aᵐᵒᵖ`. -/
+/-- *A Frobenius algebra is right self-injective*: it is an injective right module over itself,
+that is an injective module over $`A^{mop}`. -/
 theorem IsFrobeniusFunctional.moduleInjective_op_self
     (hφ : φ.IsFrobeniusFunctional) : Module.Injective Aᵐᵒᵖ A := by
   have hB : Module.Baer Aᵐᵒᵖ Aᵐᵒᵖ :=

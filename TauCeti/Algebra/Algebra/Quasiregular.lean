@@ -7,27 +7,32 @@ module
 
 public import Mathlib.Algebra.Algebra.Spectrum.Quasispectrum
 public import Mathlib.Tactic.NoncommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quasi-multiplication of a unital ring
 
-In a nonunital semiring `B`, the operation `x ∘ y = y + x + x * y` makes `PreQuasiregular B` a
-monoid with identity `0`, whose units are the quasiregular elements. When `B` is a ring with
-identity, `(1 + x) * (1 + y) = 1 + (x ∘ y)`, so `x ↦ 1 + x` is an isomorphism of monoids from
-`PreQuasiregular B` onto the multiplicative monoid of `B`. On units it identifies the quasi-units
-with `Bˣ`, which bundles Mathlib's `isQuasiregular_iff_isUnit`.
+In a nonunital semiring $`B`, the operation $`x \circ y = y + x + x \cdot y` makes
+{forward_lean}`PreQuasiregular B` a monoid with identity $`0`, whose units are the quasiregular
+elements. When $`B` is a ring with identity, $`(1 + x) \cdot (1 + y) = 1 + (x \circ y)`, so
+$`x \mapsto 1 + x` is an isomorphism of monoids from {forward_lean}`PreQuasiregular B` onto the
+multiplicative monoid of $`B`. On units it identifies the quasi-units with $`B^x`, which bundles
+Mathlib's {name}`isQuasiregular_iff_isUnit`.
 
-The unbundled form of the inverse map `b ↦ b - 1` turning products into quasi-products is the ring
-identity `a * b - 1 = (a - 1) + (b - 1) + (a - 1) * (b - 1)`.
+The unbundled form of the inverse map $`b \mapsto b - 1` turning products into quasi-products is the
+ring identity $`a \cdot b - 1 = (a - 1) + (b - 1) + (a - 1) \cdot (b - 1)`.
 
 ## Main definitions
 
-* `PreQuasiregular.oneAddMulEquiv`: the monoid isomorphism `PreQuasiregular B ≃* B`,
-  `x ↦ 1 + x`, for a ring `B`.
+* {forward}`PreQuasiregular.oneAddMulEquiv`: the monoid isomorphism
+  $`\operatorname{PreQuasiregular}(B) \simeq_{*} B`, $`x \mapsto 1 + x`, for a ring $`B`.
 
 ## Main results
 
-* `TauCeti.mul_sub_one_eq_add_add_mul`: `a * b - 1 = (a - 1) + (b - 1) + (a - 1) * (b - 1)`.
+* {forward}`TauCeti.mul_sub_one_eq_add_add_mul`:
+  $`a \cdot b - 1 = (a - 1) + (b - 1) + (a - 1) \cdot (b - 1)`.
 -/
 
 public section
@@ -38,9 +43,9 @@ namespace PreQuasiregular
 
 variable (B : Type*) [Ring B]
 
-/-- In a unital ring `B`, the map `x ↦ 1 + x` is a monoid isomorphism from `PreQuasiregular B`,
-with operation `x ∘ y = y + x + x * y`, onto the multiplicative monoid of `B`; its inverse is
-`b ↦ b - 1`. -/
+/-- In a unital ring {lean}`B`, the map $`x \mapsto 1 + x` is a monoid isomorphism from
+{lean}`PreQuasiregular B`, with operation $`x \circ y = y + x + x \cdot y`, onto the multiplicative
+monoid of {lean}`B`; its inverse is $`b \mapsto b - 1`. -/
 def oneAddMulEquiv : PreQuasiregular B ≃* B where
   toFun x := 1 + x.val
   invFun b := equiv (b - 1)
@@ -52,12 +57,12 @@ def oneAddMulEquiv : PreQuasiregular B ≃* B where
 
 variable {B}
 
-/-- `PreQuasiregular.oneAddMulEquiv` sends `x` to `1 + x`. -/
+/-- {name}`PreQuasiregular.oneAddMulEquiv` sends {lean}`x` to $`1 + x`. -/
 @[simp]
 theorem oneAddMulEquiv_apply (x : PreQuasiregular B) : oneAddMulEquiv B x = 1 + x.val :=
   (rfl)
 
-/-- The inverse of `PreQuasiregular.oneAddMulEquiv` sends `b` to `b - 1`. -/
+/-- The inverse of {name}`PreQuasiregular.oneAddMulEquiv` sends {lean}`b` to $`b - 1`. -/
 @[simp]
 theorem val_oneAddMulEquiv_symm_apply (b : B) : ((oneAddMulEquiv B).symm b).val = b - 1 :=
   (rfl)
@@ -66,8 +71,8 @@ end PreQuasiregular
 
 namespace TauCeti
 
-/-- Shifting by `-1` turns a product into a quasi-product:
-`a * b - 1 = (a - 1) + (b - 1) + (a - 1) * (b - 1)` in any ring. -/
+/-- Shifting by $`-1` turns a product into a quasi-product:
+$`a \cdot b - 1 = (a - 1) + (b - 1) + (a - 1) \cdot (b - 1)` in any ring. -/
 theorem mul_sub_one_eq_add_add_mul {B : Type*} [Ring B] (a b : B) :
     a * b - 1 = a - 1 + (b - 1) + (a - 1) * (b - 1) := by
   noncomm_ring

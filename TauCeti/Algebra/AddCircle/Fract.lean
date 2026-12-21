@@ -6,19 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Instances.AddCircle.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Representatives in `[0, 1)` on `AddCircle (1 : 𝕜)` as fractional parts
+# Representatives in $`[0, 1)` on $`\operatorname{AddCircle}(1 : \Bbbk)` as fractional parts
 
-On `AddCircle (1 : 𝕜)` over a linearly ordered floor field, the representative in `[0, 1)` given
-by `AddCircle.equivIco 1 0` is the fractional part of any lift.
+On $`\operatorname{AddCircle}(1 : \Bbbk)` over a linearly ordered floor field, the representative in
+$`[0, 1)` given by {name}`AddCircle.equivIco` applied to $`1` and $`0` is the fractional part of any
+lift.
 
 ## Main declarations
 
-* `AddCircle.coe_equivIco_one_apply_coe`: the representative in `[0, 1)` of the class of `a` is
-  `Int.fract a`.
-* `AddCircle.fract_intCast_mul_equivIco`: the fractional part of `c⟨x⟩` is `⟨c x⟩`, where `⟨y⟩` is
-  the representative of `y`.
+* {forward}`AddCircle.coe_equivIco_one_apply_coe`: the representative in $`[0, 1)` of the class of
+  $`a` is {name}`Int.fract` of $`a`.
+* {forward}`AddCircle.fract_intCast_mul_equivIco`: the fractional part of $`c\langle x\rangle` is
+  $`\langle c x\rangle`, where $`\langle y\rangle` is the representative of $`y`.
 -/
 
 public section
@@ -27,12 +31,14 @@ namespace AddCircle
 
 variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [FloorRing 𝕜]
 
-/-- The representative in `[0, 1)` of the class of `a` in `AddCircle (1 : 𝕜)` is `Int.fract a`. -/
+/-- The representative in $`[0, 1)` of the class of {lean}`a` in {lean}`AddCircle (1 : 𝕜)` is
+{lean}`Int.fract a`. -/
 theorem coe_equivIco_one_apply_coe (a : 𝕜) :
     (equivIco 1 0 (a : AddCircle (1 : 𝕜)) : 𝕜) = Int.fract a := by
   rw [coe_equivIco_mk_apply, div_one, mul_one]
 
-/-- The fractional part of `c` times the representative of `x` is the representative of `c • x`. -/
+/-- The fractional part of {lean}`c` times the representative of {lean}`x` is the representative of
+$`c \cdot x`. -/
 theorem fract_intCast_mul_equivIco (c : ℤ) (x : AddCircle (1 : 𝕜)) :
     Int.fract (c * (equivIco 1 0 x : 𝕜)) = equivIco 1 0 (c • x) := by
   obtain ⟨a, rfl⟩ := QuotientAddGroup.mk_surjective x

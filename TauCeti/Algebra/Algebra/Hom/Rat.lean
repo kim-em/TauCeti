@@ -12,35 +12,39 @@ public import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import TauCeti.Algebra.Algebra.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Ring homomorphisms out of `ℚ`-algebras
+# Ring homomorphisms out of $`\mathbb{Q}`-algebras
 
-A ring homomorphism between `ℚ`-algebras is automatically `ℚ`-linear (`RingHom.equivRatAlgHom`),
-so a finite-dimensional `ℚ`-algebra has only finitely many ring homomorphisms into an integral
-domain that is a `ℚ`-algebra. For instance a finite product of number fields has finitely many
-complex embeddings.
+A ring homomorphism between $`\mathbb{Q}`-algebras is automatically $`\mathbb{Q}`-linear
+({name}`RingHom.equivRatAlgHom`), so a finite-dimensional $`\mathbb{Q}`-algebra has only finitely
+many ring homomorphisms into an integral domain that is a $`\mathbb{Q}`-algebra. For instance a
+finite product of number fields has finitely many complex embeddings.
 
 ## Main declarations
 
-* `Finite.ringHom_of_rat`: `R →+* K` is finite for a finite-dimensional `ℚ`-algebra
-  `R` and an integral domain `K`.
-* `RingEquiv.orderOf_toRatAlgEquiv`: the multiplicative order of a ring automorphism of a
-  `ℚ`-algebra equals the order of its induced `ℚ`-algebra automorphism.
-* `TauCeti.ratTensorProductAlgHomEquiv`: extend ring homomorphisms out of a rational algebra to
-  algebra homomorphisms on its base change, using `RingHom.equivRatAlgHom` and `AlgHom.liftEquiv`.
+* {forward}`Finite.ringHom_of_rat`: a ring homomorphism $`R \to K` is finite for a
+  finite-dimensional $`\mathbb{Q}`-algebra $`R` and an integral domain $`K`.
+* {forward}`RingEquiv.orderOf_toRatAlgEquiv`: the multiplicative order of a ring automorphism of a
+  $`\mathbb{Q}`-algebra equals the order of its induced $`\mathbb{Q}`-algebra automorphism.
+* {forward}`TauCeti.ratTensorProductAlgHomEquiv`: extend ring homomorphisms out of a rational
+  algebra to algebra homomorphisms on its base change, using {name}`RingHom.equivRatAlgHom` and
+  {name}`AlgHom.liftEquiv`.
 -/
 
 public section
 
-/-- A finite-dimensional `ℚ`-algebra has finitely many ring homomorphisms into an integral domain:
-they are its `ℚ`-algebra homomorphisms, which are linearly independent. -/
+/-- A finite-dimensional $`\mathbb{Q}`-algebra has finitely many ring homomorphisms into an integral
+domain: they are its $`\mathbb{Q}`-algebra homomorphisms, which are linearly independent. -/
 instance Finite.ringHom_of_rat {R K : Type*} [Ring R] [Algebra ℚ R] [Module.Finite ℚ R]
     [CommRing K] [IsDomain K] [Algebra ℚ K] : Finite (R →+* K) :=
   .of_equiv _ (RingHom.equivRatAlgHom R K).symm
 
-/-- The multiplicative order of a ring automorphism of a `ℚ`-algebra equals the order of the
-induced `ℚ`-algebra automorphism. -/
+/-- The multiplicative order of a ring automorphism of a $`\mathbb{Q}`-algebra equals the order of
+the induced $`\mathbb{Q}`-algebra automorphism. -/
 @[simp]
 theorem RingEquiv.orderOf_toRatAlgEquiv {R : Type*} [Ring R] [Algebra ℚ R] (σ : R ≃+* R) :
     orderOf σ.toRatAlgEquiv = orderOf σ := by
@@ -53,8 +57,9 @@ namespace TauCeti
 variable (A E B : Type*) [CommSemiring A] [Ring E] [Ring B]
   [Algebra ℚ A] [Algebra ℚ E] [Algebra A B]
 
-/-- For rational algebras `A` and `E` and an `A`-algebra `B`, ring homomorphisms `E →+* B`
-extend uniquely to `A`-algebra homomorphisms on `A ⊗[ℚ] E`. -/
+/-- For rational algebras {lean}`A` and {lean}`E` and an {lean}`A`-algebra {lean}`B`, ring
+homomorphisms {lean}`E →+* B` extend uniquely to {lean}`A`-algebra homomorphisms on
+$`A \otimes_{\mathbb{Q}} E`. -/
 def ratTensorProductAlgHomEquiv : (E →+* B) ≃ (A ⊗[ℚ] E →ₐ[A] B) :=
   letI : Algebra ℚ B := Algebra.compHom B (algebraMap ℚ A)
   haveI : IsScalarTower ℚ A B := IsScalarTower.of_algebraMap_eq' rfl
@@ -69,7 +74,8 @@ theorem ratTensorProductAlgHomEquiv_tmul (f : E →+* B) (a : A) (e : E) :
   simp only [ratTensorProductAlgHomEquiv, Equiv.trans_apply, AlgHom.liftEquiv_tmul,
     RingHom.equivRatAlgHom_apply, RingHom.toRatAlgHom_apply, Algebra.smul_def]
 
-/-- The inverse homomorphism evaluates `f` on tensors of the form `1 ⊗ₜ e`. -/
+/-- The inverse homomorphism evaluates {lean}`f` on tensors of the form {lean}`(1 ⊗ₜ e : A ⊗[ℚ] E)`.
+-/
 @[simp]
 theorem ratTensorProductAlgHomEquiv_symm_apply (f : A ⊗[ℚ] E →ₐ[A] B) (e : E) :
     (ratTensorProductAlgHomEquiv A E B).symm f e = f (1 ⊗ₜ e) := by

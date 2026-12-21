@@ -9,38 +9,42 @@ public import Mathlib.LinearAlgebra.Dual.BaseChange
 public import Mathlib.RingTheory.AdjoinRoot
 public import TauCeti.Algebra.Algebra.Frobenius.Basic
 public import TauCeti.RingTheory.AdjoinRoot.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `R[X]/(g)` is a symmetric Frobenius algebra
+# $`R[X]/(g)` is a symmetric Frobenius algebra
 
-Let `g` be a monic polynomial of degree `d` over a commutative ring `R`. When `d > 0`, the quotient
-`AdjoinRoot g = R[X]/(g)` is free over `R` with power basis `1, x, …, x ^ (d - 1)`, where `x` is
-the class of `X`. This file shows that the last coordinate in that basis, the coefficient of
-`x ^ (d - 1)`, is a symmetric Frobenius functional on `R[X]/(g)`. When `d = 0`, the quotient and
-functional are zero. No hypothesis on `R` (such as being a field, or its characteristic) is needed.
+Let $`g` be a monic polynomial of degree $`d` over a commutative ring $`R`. When $`d > 0`, the
+quotient {name}`AdjoinRoot` $`g = R[X]/(g)` is free over $`R` with power basis
+$`1, x, \ldots, x^{d - 1}`, where $`x` is the class of $`X`. This file shows that the last
+coordinate in that basis, the coefficient of $`x^{d - 1}`, is a symmetric Frobenius functional on
+$`R[X]/(g)`. When $`d = 0`, the quotient and functional are zero. No hypothesis on $`R` (such as
+being a field, or its characteristic) is needed.
 
-The main example is the truncated polynomial algebra `k[x]/(x ^ n)`, where for `n > 0` the
-functional is the coefficient of `x ^ (n - 1)`. Over a field it is the basic example of a symmetric
-Frobenius algebra that is not semisimple (for `n ≥ 2`), and so, being self-injective, the basic
+The main example is the truncated polynomial algebra $`k[x]/(x^n)`, where for $`n > 0` the
+functional is the coefficient of $`x^{n - 1}`. Over a field it is the basic example of a symmetric
+Frobenius algebra that is not semisimple (for $`n \ge 2`), and so, being self-injective, the basic
 example of an algebra whose finite-dimensional modules form a Frobenius exact category with a
 nontrivial stable category.
 
 ## Main definitions
 
-* `AdjoinRoot.lastCoeff`: for `d > 0`, the coefficient of `x ^ (d - 1)` in the power basis of
-  `R[X]/(g)`, as a linear functional; for `d = 0`, the zero functional.
+* {forward}`AdjoinRoot.lastCoeff`: for $`d > 0`, the coefficient of $`x^{d - 1}` in the power basis
+  of $`R[X]/(g)`, as a linear functional; for $`d = 0`, the zero functional.
 
 ## Main results
 
-* `AdjoinRoot.isSymmetricFrobeniusFunctional_lastCoeff`: `AdjoinRoot.lastCoeff` is a symmetric
-  Frobenius functional.
-* `AdjoinRoot.isSymmetricFrobeniusFunctional_lastCoeff_X_pow`: for `n > 0`, the coefficient of
-  `x ^ (n - 1)` is a symmetric Frobenius functional on `R[X]/(X ^ n)`; for `n = 0`, the quotient
-  and functional are zero.
+* {forward}`AdjoinRoot.isSymmetricFrobeniusFunctional_lastCoeff`: {forward}`AdjoinRoot.lastCoeff` is
+  a symmetric Frobenius functional.
+* {forward}`AdjoinRoot.isSymmetricFrobeniusFunctional_lastCoeff_X_pow`: for $`n > 0`, the
+  coefficient of $`x^{n - 1}` is a symmetric Frobenius functional on $`R[X]/(X^n)`; for $`n = 0`,
+  the quotient and functional are zero.
 
 ## References
 
-* A. Skowroński, K. Yamagata, *Frobenius algebras I*, Chapter IV, Section 2 (Frobenius algebras
+* A. Skowroński, K. Yamagata, _Frobenius algebras I_, Chapter IV, Section 2 (Frobenius algebras
   and their examples).
 -/
 
@@ -52,14 +56,14 @@ open Polynomial
 
 variable {R : Type*} [CommRing R] {g : R[X]}
 
-/-- For a monic polynomial `g` of positive degree `d`, the coefficient of `x ^ (d - 1)` in the
-power basis `1, x, …, x ^ (d - 1)` of `R[X]/(g)`, where `x = AdjoinRoot.root g`: it sends the
-class of `p` to the coefficient of `X ^ (d - 1)` in the remainder `p %ₘ g`. For `d = 0`, the
-quotient and functional are zero. -/
+/-- For a monic polynomial {lean}`g` of positive degree $`d`, the coefficient of $`x^{d - 1}` in the
+power basis $`1, x, \ldots, x^{d - 1}` of $`R[X]/(g)`, where $`x` $`=` {lean}`AdjoinRoot.root g`: it
+sends the class of $`p` to the coefficient of $`X^{d - 1}` in the remainder $`p \mathbin{\%_m} g`.
+For $`d = 0`, the quotient and functional are zero. -/
 noncomputable def _root_.AdjoinRoot.lastCoeff (hg : g.Monic) : AdjoinRoot g →ₗ[R] R :=
   lcoeff R (g.natDegree - 1) ∘ₗ AdjoinRoot.modByMonicHom hg
 
-/-- The value of `AdjoinRoot.lastCoeff` on the class of a polynomial `p`. -/
+/-- The value of {name}`AdjoinRoot.lastCoeff` on the class of a polynomial {lean}`p`. -/
 @[simp]
 theorem _root_.AdjoinRoot.lastCoeff_mk (hg : g.Monic) (p : R[X]) :
     AdjoinRoot.lastCoeff hg (AdjoinRoot.mk g p) = (p %ₘ g).coeff (g.natDegree - 1) := by
@@ -95,8 +99,8 @@ theorem _root_.AdjoinRoot.lastCoeff_comp_algebraTensorAlgEquiv (S : Type*)
     AdjoinRoot.algebraTensorAlgEquiv_one_tmul_mk, map_smul, AdjoinRoot.lastCoeff_mk, hp]
   simp [Algebra.smul_def, mul_comm]
 
-/-- On the basis vectors `x ^ i` with `i < d`, `AdjoinRoot.lastCoeff` is `1` at `x ^ (d - 1)`
-and `0` elsewhere. -/
+/-- On the basis vectors $`x^i` with $`i < d`, {name}`AdjoinRoot.lastCoeff` is $`1` at $`x^{d - 1}`
+and $`0` elsewhere. -/
 @[simp]
 theorem _root_.AdjoinRoot.lastCoeff_root_pow (hg : g.Monic) {i : ℕ} (hi : i < g.natDegree) :
     AdjoinRoot.lastCoeff hg (AdjoinRoot.root g ^ i) = if i + 1 = g.natDegree then 1 else 0 := by
@@ -108,7 +112,8 @@ theorem _root_.AdjoinRoot.lastCoeff_root_pow (hg : g.Monic) {i : ℕ} (hi : i < 
     coeff_X_pow]
   grind
 
-/-- `AdjoinRoot.lastCoeff` is the last coordinate in the power basis `AdjoinRoot.powerBasis'`. -/
+/-- {name}`AdjoinRoot.lastCoeff` is the last coordinate in the power basis
+{name}`AdjoinRoot.powerBasis'`. -/
 theorem _root_.AdjoinRoot.lastCoeff_eq_repr (hg : g.Monic) (hd : 0 < g.natDegree)
     (a : AdjoinRoot g) :
     AdjoinRoot.lastCoeff hg a =
@@ -121,7 +126,8 @@ theorem _root_.AdjoinRoot.lastCoeff_eq_repr (hg : g.Monic) (hd : 0 < g.natDegree
   exact (AdjoinRoot.powerBasisAux'_repr_apply_to_fun hg a
     ⟨g.natDegree - 1, Nat.sub_one_lt_of_lt hd⟩).symm
 
-/-- An element `a` with `lastCoeff (a * b) = 0` for every `b` is zero. -/
+/-- An element {lean}`a` with {lean}`∀ b, AdjoinRoot.lastCoeff hg (a * b) = 0` for every $`b` is
+zero. -/
 private theorem eq_zero_of_forall_lastCoeff_mul (hg : g.Monic) {a : AdjoinRoot g}
     (h : ∀ b, AdjoinRoot.lastCoeff hg (a * b) = 0) : a = 0 := by
   obtain ⟨q, rfl⟩ := AdjoinRoot.mk_surjective a
@@ -145,9 +151,9 @@ private theorem eq_zero_of_forall_lastCoeff_mul (hg : g.Monic) {a : AdjoinRoot g
   rw [← map_mul, AdjoinRoot.lastCoeff_mk, hpk, ← hk, coeff_mul_X_pow, coeff_natDegree] at this
   exact leadingCoeff_ne_zero.mpr hp this
 
-/-- For a monic polynomial `g` of positive degree `d` over a commutative ring, the coefficient of
-`x ^ (d - 1)` in the power basis is a symmetric Frobenius functional on `R[X]/(g)`. For `d = 0`,
-the quotient and functional are zero. -/
+/-- For a monic polynomial {lean}`g` of positive degree $`d` over a commutative ring, the
+coefficient of $`x^{d - 1}` in the power basis is a symmetric Frobenius functional on $`R[X]/(g)`.
+For $`d = 0`, the quotient and functional are zero. -/
 theorem _root_.AdjoinRoot.isSymmetricFrobeniusFunctional_lastCoeff (hg : g.Monic) :
     (AdjoinRoot.lastCoeff hg).IsSymmetricFrobeniusFunctional where
   isFrobeniusFunctional := LinearMap.isFrobeniusFunctional_iff.mpr
@@ -155,10 +161,10 @@ theorem _root_.AdjoinRoot.isSymmetricFrobeniusFunctional_lastCoeff (hg : g.Monic
       fun _ h => eq_zero_of_forall_lastCoeff_mul hg fun a => by rw [mul_comm]; exact h a⟩
   apply_mul_comm a b := by rw [mul_comm]
 
-/-! ### The truncated polynomial algebra `R[X]/(X ^ n)` -/
+/-! ### The truncated polynomial algebra $`R[X]/(X^n)` -/
 
-/-- On `R[X]/(X ^ n)` for `n > 0`, `AdjoinRoot.lastCoeff` extracts the coefficient of
-`x ^ (n - 1)`: it is `1` on `x ^ (n - 1)` and `0` on every other power of `x`. For `n = 0`, the
+/-- On $`R[X]/(X^n)` for $`n > 0`, {name}`AdjoinRoot.lastCoeff` extracts the coefficient of
+$`x^{n - 1}`: it is $`1` on $`x^{n - 1}` and $`0` on every other power of $`x`. For $`n = 0`, the
 quotient and functional are zero. -/
 @[simp]
 theorem _root_.AdjoinRoot.lastCoeff_X_pow_root_pow (n i : ℕ) :
@@ -171,8 +177,8 @@ theorem _root_.AdjoinRoot.lastCoeff_X_pow_root_pow (n i : ℕ) :
     rw [pow_add, ← AdjoinRoot.mk_X, ← map_pow, AdjoinRoot.mk_self, zero_mul, map_zero]
     grind
 
-/-- On `R[X]/(X ^ n)` for `n > 0`, `AdjoinRoot.lastCoeff` sends the class of `p` to the
-coefficient of `X ^ (n - 1)` in `p`. -/
+/-- On $`R[X]/(X^n)` for $`n > 0`, {name}`AdjoinRoot.lastCoeff` sends the class of {lean}`p` to the
+coefficient of $`X^{n - 1}` in {lean}`p`. -/
 theorem _root_.AdjoinRoot.lastCoeff_X_pow_mk {n : ℕ} (hn : 0 < n) (p : R[X]) :
     AdjoinRoot.lastCoeff (monic_X_pow n) (AdjoinRoot.mk (X ^ n) p) = p.coeff (n - 1) := by
   nontriviality R
@@ -180,9 +186,9 @@ theorem _root_.AdjoinRoot.lastCoeff_X_pow_mk {n : ℕ} (hn : 0 < n) (p : R[X]) :
   rw [AdjoinRoot.lastCoeff_mk, natDegree_X_pow, coeff_add, coeff_X_pow_mul']
   simp [show ¬n ≤ n - 1 by omega]
 
-/-- **The truncated polynomial algebra `R[X]/(X ^ n)` is a symmetric Frobenius algebra**: for
-`n > 0`, the coefficient of `x ^ (n - 1)` is a symmetric Frobenius functional on it, over any
-commutative ring `R`. For `n = 0`, the quotient and functional are zero. -/
+/-- *The truncated polynomial algebra $`R[X]/(X^n)` is a symmetric Frobenius algebra*: for
+$`n > 0`, the coefficient of $`x^{n - 1}` is a symmetric Frobenius functional on it, over any
+commutative ring {lean}`R`. For $`n = 0`, the quotient and functional are zero. -/
 theorem _root_.AdjoinRoot.isSymmetricFrobeniusFunctional_lastCoeff_X_pow (n : ℕ) :
     (AdjoinRoot.lastCoeff (monic_X_pow n : (X ^ n : R[X]).Monic)).IsSymmetricFrobeniusFunctional :=
   AdjoinRoot.isSymmetricFrobeniusFunctional_lastCoeff _

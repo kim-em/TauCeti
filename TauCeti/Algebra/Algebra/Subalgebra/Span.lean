@@ -6,20 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Algebra.Subalgebra.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spans over a subalgebra
 
-A subalgebra `S` of a commutative algebra `A` acts on `A` by multiplication, so a subset of `A`
-spans an `S`-submodule of `A`. For a unit `δ` of `A`, the `S`-span of `δ` is `δ S`: an element
-`x` lies in it exactly when `δ⁻¹ x ∈ S`. For instance, for the integral adeles `Ô` of a number
-field and a finite idele `δ`, the fractional ideal `δ Ô` consists of the adeles `x` with `δ⁻¹ x`
-integral.
+A subalgebra $`S` of a commutative algebra $`A` acts on $`A` by multiplication, so a subset of $`A`
+spans an $`S`-submodule of $`A`. For a unit $`\delta` of $`A`, the $`S`-span of $`\delta` is
+$`\delta S`: an element $`x` lies in it exactly when $`\delta^{-1} x \in S`. For instance, for the
+integral adeles {forward_lean}`Ô` of a number field and a finite idele $`\delta`, the fractional
+ideal $`\delta \hat{O}` consists of the adeles $`x` with $`\delta^{-1} x` integral.
 
 ## Main results
 
-* `Subalgebra.mem_span_singleton_iff_inv_mul_mem`: `x ∈ S ∙ δ ↔ δ⁻¹ x ∈ S` for a unit `δ`.
-* `Subalgebra.restrictScalars_span_singleton`: the underlying `R`-submodule of `S ∙ x` is `x S`.
+* {forward}`Subalgebra.mem_span_singleton_iff_inv_mul_mem`:
+  $`x \in S \cdot \delta \leftrightarrow \delta^{-1} x \in S` for a unit $`\delta`.
+* {forward}`Subalgebra.restrictScalars_span_singleton`: the underlying $`R`-submodule of
+  $`S \cdot x` is $`x S`.
 -/
 
 public section
@@ -30,15 +35,16 @@ open scoped Pointwise
 
 variable {R A : Type*} [CommSemiring R] [CommSemiring A] [Algebra R A]
 
-/-- Restricting the `S`-span of `x` to `R` gives the pointwise translate of `S` by `x`. -/
+/-- Restricting the {lean}`S`-span of {lean}`x` to {lean}`R` gives the pointwise translate of
+{lean}`S` by {lean}`x`. -/
 theorem restrictScalars_span_singleton (S : Subalgebra R A) (x : A) :
     (Submodule.span S {x}).restrictScalars R = x • S.toSubmodule := by
   rw [← Submodule.smul_one_eq_span, ← restrictScalars_one]
   ext
   simp only [Submodule.restrictScalars_mem, Submodule.mem_smul_pointwise_iff_exists]
 
-/-- For a unit `δ` of a commutative algebra `A` and a subalgebra `S`, an element `x` lies in the
-`S`-span of `δ` exactly when `δ⁻¹ x ∈ S`. -/
+/-- For a unit {lean}`δ` of a commutative algebra {lean}`A` and a subalgebra {lean}`S`, an element
+{lean}`x` lies in the {lean}`S`-span of {lean}`δ` exactly when $`\delta^{-1} x \in S`. -/
 theorem mem_span_singleton_iff_inv_mul_mem (S : Subalgebra R A) (δ : Aˣ) {x : A} :
     x ∈ Submodule.span S {(δ : A)} ↔ ↑δ⁻¹ * x ∈ S := by
   rw [Submodule.mem_span_singleton]

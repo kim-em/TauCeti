@@ -7,18 +7,21 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import TauCeti.Algebra.Algebra.Frobenius.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The matrix trace as a Frobenius functional
 
 The trace of square matrices over a commutative semiring is a symmetric Frobenius functional
-(`Matrix.isSymmetricFrobeniusFunctional_traceLinearMap`), so a matrix algebra over a field is a
-symmetric algebra. This is the basic example of the notions defined in
-`TauCeti.Algebra.Algebra.Frobenius.Basic`.
+({forward}`Matrix.isSymmetricFrobeniusFunctional_traceLinearMap`), so a matrix algebra over a field
+is a symmetric algebra. This is the basic example of the notions defined in
+{module}`TauCeti.Algebra.Algebra.Frobenius.Basic`.
 
 ## References
 
-* T. Y. Lam, *Lectures on modules and rings*, Section 16 (Frobenius and symmetric algebras).
+* T. Y. Lam, _Lectures on modules and rings_, Section 16 (Frobenius and symmetric algebras).
 -/
 
 public section

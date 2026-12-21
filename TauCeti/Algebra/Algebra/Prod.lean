@@ -11,53 +11,60 @@ public import Mathlib.Algebra.GroupWithZero.Idempotent
 public import Mathlib.Basic.Finite.Sum
 public import Mathlib.LinearAlgebra.Prod
 public import Mathlib.Algebra.Ring.Idempotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebra maps into and out of products
 
-An algebra map `φ : A × C →ₐ[F] B` does not restrict to the first factor on the nose, because
-`a ↦ (a, 0)` is not unital and so is not an algebra map.  It does restrict once `φ (1, 0) = 1`:
-that hypothesis supplies exactly the missing unitality, and `a ↦ φ (a, 0)` is then an algebra map
-`A →ₐ[F] B`.
+An $`F`-algebra map $`\varphi : A \times C \to B` does not restrict to the first factor on the
+nose, because $`a \mapsto (a, 0)` is not unital and so is not an algebra map. It does restrict once
+$`\varphi (1, 0) = 1`: that hypothesis supplies exactly the missing unitality, and
+$`a \mapsto \varphi (a, 0)` is then an algebra map from $`A` to $`B` over $`F`.
 
-This is why there is no `AlgHom.inl` upstream to compose with, and what
-`AlgHom.prodFirst` provides instead. The file also records the apply lemmas of Mathlib's
-`AlgHom.prodMap`.
+This is why there is no unital analogue of
+{name (scope := "Mathlib.Algebra.Algebra.NonUnitalHom")}`NonUnitalAlgHom.inl` upstream to compose
+with, and what {forward}`AlgHom.prodFirst` provides instead. The file also records the apply lemmas
+of Mathlib's {name}`AlgHom.prodMap`.
 
-Since `(1, 0)` is idempotent, a ring homomorphism from a product `E₁ × E₂` to a semiring with
-cancellation of nonzero factors (`IsLeftCancelMulZero`) sends it to `0` or `1`, so it factors
-through one of the two projections, and through only one when the target is nontrivial. So
+Since $`(1, 0)` is idempotent, a ring homomorphism from a product $`E_1 \times E_2` to a semiring
+with cancellation of nonzero factors ({name}`IsLeftCancelMulZero`) sends it to $`0` or $`1`, so it
+factors through one of the two projections, and through only one when the target is nontrivial. So
 finitely many homomorphisms out of each factor give finitely many out of the product.
 
-In the other direction, when the structure maps of two `R`-algebras `A` and `B` make
-`R → A × B` surjective, each structure map is surjective, and when `R → A × B` is bijective it is
-an `R`-linear equivalence `R ≃ A × B`.
+In the other direction, when the structure maps of two $`R`-algebras $`A` and $`B` make
+$`R \to A \times B` surjective, each structure map is surjective, and when $`R \to A \times B` is
+bijective it is an $`R`-linear equivalence $`R \simeq A \times B`.
 
 ## Main declarations
 
-* `AlgHom.map_eq_map_fst`: a `φ` with `φ (1, 0) = 1` ignores its second argument.
-* `AlgHom.map_zero_one_eq_zero`: such a `φ` kills the second coordinate unit.
-* `AlgHom.prodFirst`: the first-coordinate algebra map attached to such a `φ`.
-* `AlgHom.prodFirst_comp_fst`: the coordinate map is a factorisation -- precomposing with the first
-  projection returns `φ`.
-* `AlgHom.prodFirst_surjective_iff`: it is surjective exactly when `φ` is.
-* `AlgHom.coe_prodMap`, `AlgHom.prodMap_apply`: `f.prodMap g` acts as `Prod.map f g`.
-* `AlgHom.prodEquivIsIdempotentElem`: `R`-algebra maps `R × R →ₐ[R] A` are the idempotents of
-  `A`, via `φ ↦ φ (1, 0)`.
-* `RingHom.exists_eq_comp_fst_or_snd`: a ring homomorphism out of `E₁ × E₂` factors through a
-  projection.
-* `RingHom.comp_fst_ne_comp_snd`, `RingHom.disjoint_image_comp_fst_image_comp_snd`,
-  `RingHom.comp_fst_mem_union_iff`, `RingHom.comp_snd_mem_union_iff`: over a nontrivial target it
-  factors through only one.
-* `RingHom.instFiniteProd`: finitely many homomorphisms out of each factor give finitely many out of
-  the product.
-* `RingHom.map_algebraMap_of_forall_eq_swap`: a ring endomorphism of `A × A` acting as the swap
-  fixes the image of the scalars.
-* `Algebra.algebraMap_surjective_fst_of_surjective_prod` and
-  `Algebra.algebraMap_surjective_snd_of_surjective_prod`: if `R → A × B` is surjective, so are
-  `R → A` and `R → B`.
-* `Algebra.linearEquivProdOfBijective`: if `R → A × B` is bijective, the `R`-linear equivalence
-  `R ≃ A × B`.
+* {forward}`AlgHom.map_eq_map_fst`: a $`\varphi` with $`\varphi (1, 0) = 1` ignores its second
+  argument.
+* {forward}`AlgHom.map_zero_one_eq_zero`: such a $`\varphi` kills the second coordinate unit.
+* {forward}`AlgHom.prodFirst`: the first-coordinate algebra map attached to such a $`\varphi`.
+* {forward}`AlgHom.prodFirst_comp_fst`: the coordinate map is a factorisation -- precomposing with
+  the first projection returns $`\varphi`.
+* {forward}`AlgHom.prodFirst_surjective_iff`: it is surjective exactly when $`\varphi` is.
+* {forward}`AlgHom.coe_prodMap`, {forward}`AlgHom.prodMap_apply`: {name}`AlgHom.prodMap` of $`f` and
+  $`g` acts as {forward_lean}`Prod.map f g`.
+* {forward}`AlgHom.prodEquivIsIdempotentElem`: $`R`-algebra maps from $`R \times R` to $`A` are the
+  idempotents of $`A`, via $`\varphi \mapsto \varphi (1, 0)`.
+* {forward}`RingHom.exists_eq_comp_fst_or_snd`: a ring homomorphism out of $`E_1 \times E_2` factors
+  through a projection.
+* {forward}`RingHom.comp_fst_ne_comp_snd`,
+  {forward}`RingHom.disjoint_image_comp_fst_image_comp_snd`,
+  {forward}`RingHom.comp_fst_mem_union_iff`, {forward}`RingHom.comp_snd_mem_union_iff`: over a
+  nontrivial target it factors through only one.
+* {forward}`RingHom.instFiniteProd`: finitely many homomorphisms out of each factor give finitely
+  many out of the product.
+* {forward}`RingHom.map_algebraMap_of_forall_eq_swap`: a ring endomorphism of $`A \times A` acting
+  as the swap fixes the image of the scalars.
+* {forward}`Algebra.algebraMap_surjective_fst_of_surjective_prod` and
+  {forward}`Algebra.algebraMap_surjective_snd_of_surjective_prod`: if $`R \to A \times B` is
+  surjective, so are $`R \to A` and $`R \to B`.
+* {forward}`Algebra.linearEquivProdOfBijective`: if $`R \to A \times B` is bijective, the
+  $`R`-linear equivalence $`R \simeq A \times B`.
 -/
 
 public section
@@ -69,26 +76,26 @@ section Semiring
 variable {F A C B : Type*} [CommSemiring F] [Semiring A] [Algebra F A] [Semiring C] [Algebra F C]
   [Semiring B] [Algebra F B]
 
-/-- **`φ` ignores its second argument**, once `φ (1, 0) = 1`: right multiplication by `(1, 0)`
-zeroes the second coordinate, and `φ` sends it to `1`. -/
+/-- *{lean}`φ` ignores its second argument*, once {lean}`φ (1, 0) = 1`: right multiplication by
+$`(1, 0)` zeroes the second coordinate, and {lean}`φ` sends it to $`1`. -/
 theorem map_eq_map_fst (φ : (A × C) →ₐ[F] B) (hu : φ (1, 0) = 1) (p : A × C) :
     φ p = φ (p.1, 0) := by
   rw [← mul_one (φ p), ← hu, ← map_mul]
   simp [Prod.mul_def]
 
-/-- **The second coordinate unit is killed**, once `φ (1, 0) = 1`. The two coordinate units
+/-- *The second coordinate unit is killed*, once {lean}`φ (1, 0) = 1`. The two coordinate units
 annihilate each other in the product, so this holds over an arbitrary semiring and needs no
 additive cancellation. -/
 @[simp]
 theorem map_zero_one_eq_zero (φ : (A × C) →ₐ[F] B) (hu : φ (1, 0) = 1) : φ (0, 1) = 0 := by
   rw [map_eq_map_fst φ hu, Prod.mk_zero_zero, map_zero]
 
-/-- The coordinate map `a ↦ φ (a, 0)` attached to an algebra map out of a product, packaged as an
-algebra map once the image of `(1, 0)` is known to be the unit. It is multiplicative and linear for
-every `φ`; unitality is exactly the hypothesis.
+/-- The coordinate map $`a \mapsto \varphi (a, 0)` attached to an algebra map out of a product,
+packaged as an algebra map once the image of $`(1, 0)` is known to be the unit. It is multiplicative
+and linear for every {lean}`φ`; unitality is exactly the hypothesis.
 
-Note that `a ↦ (a, 0)` is not itself an algebra map -- it does not preserve `1` -- so this cannot
-be obtained by composing `φ` with an inclusion. -/
+Note that $`a \mapsto (a, 0)` is not itself an algebra map -- it does not preserve $`1` -- so this
+cannot be obtained by composing {lean}`φ` with an inclusion. -/
 def prodFirst (φ : (A × C) →ₐ[F] B) (hu : φ (1, 0) = 1) : A →ₐ[F] B where
   __ := φ.toNonUnitalAlgHom.comp (NonUnitalAlgHom.inl F A C)
   map_one' := hu
@@ -98,32 +105,32 @@ def prodFirst (φ : (A × C) →ₐ[F] B) (hu : φ (1, 0) = 1) : A →ₐ[F] B w
     change φ (algebraMap F A r, 0) = algebraMap F B r
     rw [← φ.commutes, map_eq_map_fst φ hu (algebraMap F (A × C) r), Prod.algebraMap_apply]
 
-/-- The first coordinate map is what its name says: `a ↦ φ (a, 0)`. -/
+/-- The first coordinate map is what its name says: $`a \mapsto \varphi (a, 0)`. -/
 @[simp]
 theorem prodFirst_apply (φ : (A × C) →ₐ[F] B) (hu : φ (1, 0) = 1) (a : A) :
     prodFirst φ hu a = φ (a, 0) := (rfl)
 
-/-- **The first coordinate map really is a factorisation of `φ`**: precomposing it with the first
-projection returns `φ`. -/
+/-- *The first coordinate map really is a factorisation of {lean}`φ`*: precomposing it with the
+first projection returns {lean}`φ`. -/
 @[simp]
 theorem prodFirst_comp_fst (φ : (A × C) →ₐ[F] B) (hu : φ (1, 0) = 1) :
     (prodFirst φ hu).comp (AlgHom.fst F A C) = φ :=
   AlgHom.ext fun p => (map_eq_map_fst φ hu p).symm
 
-/-- **The first coordinate map is surjective exactly when `φ` is**, since `φ` factors through it
-along the surjective first projection. -/
+/-- *The first coordinate map is surjective exactly when {lean}`φ` is*, since {lean}`φ` factors
+through it along the surjective first projection. -/
 theorem prodFirst_surjective_iff (φ : (A × C) →ₐ[F] B) (hu : φ (1, 0) = 1) :
     Function.Surjective (prodFirst φ hu) ↔ Function.Surjective φ := by
   conv_rhs => rw [← prodFirst_comp_fst φ hu, AlgHom.coe_comp]
   exact (Function.Surjective.of_comp_iff _ Prod.fst_surjective).symm
 
-/-- The product map `f.prodMap g` is `Prod.map f g` as a function. -/
+/-- The product map {lean}`f.prodMap g` is {lean}`Prod.map f g` as a function. -/
 @[simp]
 theorem coe_prodMap {D : Type*} [Semiring D] [Algebra F D] (f : A →ₐ[F] B) (g : C →ₐ[F] D) :
     ⇑(f.prodMap g) = Prod.map f g :=
   (rfl)
 
-/-- The product map `f.prodMap g` applies `f` and `g` coordinatewise. -/
+/-- The product map {lean}`f.prodMap g` applies {lean}`f` and {lean}`g` coordinatewise. -/
 theorem prodMap_apply {D : Type*} [Semiring D] [Algebra F D] (f : A →ₐ[F] B) (g : C →ₐ[F] D)
     (p : A × C) : f.prodMap g p = (f p.1, g p.2) :=
   (rfl)
@@ -134,9 +141,9 @@ section Idempotent
 
 variable {R : Type*} [CommSemiring R] (A : Type*) [Ring A] [Algebra R A]
 
-/-- **Algebra maps out of `R × R` are idempotents.** An `R`-algebra map `R × R →ₐ[R] A` is
-determined by the idempotent image `e` of `(1, 0)`, and an idempotent `e` gives the algebra map
-`(a, b) ↦ a e + b (1 - e)`. -/
+/-- *Algebra maps out of $`R \times R` are idempotents.* An {lean}`R`-algebra map
+{lean}`R × R →ₐ[R] A` is determined by the idempotent image $`e` of $`(1, 0)`, and an idempotent
+$`e` gives the algebra map $`(a, b) \mapsto a e + b (1 - e)`. -/
 noncomputable def prodEquivIsIdempotentElem : (R × R →ₐ[R] A) ≃ {e : A // IsIdempotentElem e} where
   toFun f := ⟨f (1, 0), by rw [IsIdempotentElem, ← map_mul, Prod.mk_mul_mk, mul_one, mul_zero]⟩
   invFun e :=
@@ -171,13 +178,13 @@ noncomputable def prodEquivIsIdempotentElem : (R × R →ₐ[R] A) ≃ {e : A //
     rw [hp, map_add, map_mul, map_mul, AlgHom.commutes, AlgHom.commutes, h01]
   right_inv e := by ext; simp
 
-/-- `AlgHom.prodEquivIsIdempotentElem` sends an algebra map to the image of `(1, 0)`. -/
+/-- {name}`AlgHom.prodEquivIsIdempotentElem` sends an algebra map to the image of $`(1, 0)`. -/
 @[simp]
 theorem prodEquivIsIdempotentElem_apply_coe (f : R × R →ₐ[R] A) :
     (prodEquivIsIdempotentElem A f : A) = f (1, 0) :=
   (rfl)
 
-/-- The algebra map attached to an idempotent `e` sends `(a, b)` to `a e + b (1 - e)`. -/
+/-- The algebra map attached to an idempotent {lean}`e` sends $`(a, b)` to $`a e + b (1 - e)`. -/
 @[simp]
 theorem prodEquivIsIdempotentElem_symm_apply_apply (e : {e : A // IsIdempotentElem e}) (p : R × R) :
     (prodEquivIsIdempotentElem A).symm e p =
@@ -202,14 +209,14 @@ theorem comp_snd_injective :
     Function.Injective fun ψ : E₂ →+* K ↦ ψ.comp (RingHom.snd E₁ E₂) :=
   fun _ _ h ↦ (RingHom.cancel_right Prod.snd_surjective).mp h
 
-/-- No ring homomorphism from `E₁ × E₂` to a nontrivial semiring factors through both
+/-- No ring homomorphism from $`E_1 \times E_2` to a nontrivial semiring factors through both
 projections. -/
 theorem comp_fst_ne_comp_snd [Nontrivial K] (ψ₁ : E₁ →+* K) (ψ₂ : E₂ →+* K) :
     ψ₁.comp (RingHom.fst E₁ E₂) ≠ ψ₂.comp (RingHom.snd E₁ E₂) := fun h ↦ by
   simpa using congr($h (1, 0))
 
-/-- Homomorphisms factoring through `fst` and homomorphisms factoring through `snd` form disjoint
-sets of ring homomorphisms from `E₁ × E₂` to a nontrivial semiring. -/
+/-- Homomorphisms factoring through {name}`fst` and homomorphisms factoring through {name}`snd` form
+disjoint sets of ring homomorphisms from $`E_1 \times E_2` to a nontrivial semiring. -/
 theorem disjoint_image_comp_fst_image_comp_snd [Nontrivial K] (s₁ : Set (E₁ →+* K))
     (s₂ : Set (E₂ →+* K)) :
     Disjoint ((fun ψ : E₁ →+* K ↦ ψ.comp (RingHom.fst E₁ E₂)) '' s₁)
@@ -217,8 +224,9 @@ theorem disjoint_image_comp_fst_image_comp_snd [Nontrivial K] (s₁ : Set (E₁ 
   Set.disjoint_left.mpr fun _ ⟨ψ₁, _, h₁⟩ ⟨ψ₂, _, h₂⟩ ↦
     comp_fst_ne_comp_snd ψ₁ ψ₂ (h₁.trans h₂.symm)
 
-/-- `ψ ∘ fst` lies in the union of the images of `s₁` under `· ∘ fst` and of `s₂` under `· ∘ snd`
-exactly when `ψ ∈ s₁`. -/
+/-- {lean}`ψ.comp (RingHom.fst E₁ E₂)` lies in the union of the images of {lean}`s₁` under
+$`\cdot \circ \operatorname{fst}` and of {lean}`s₂` under $`\cdot \circ \operatorname{snd}` exactly
+when $`\psi \in s_1`. -/
 theorem comp_fst_mem_union_iff [Nontrivial K] {s₁ : Set (E₁ →+* K)} {s₂ : Set (E₂ →+* K)}
     {ψ : E₁ →+* K} :
     ψ.comp (RingHom.fst E₁ E₂) ∈ (fun ψ : E₁ →+* K ↦ ψ.comp (RingHom.fst E₁ E₂)) '' s₁ ∪
@@ -226,8 +234,9 @@ theorem comp_fst_mem_union_iff [Nontrivial K] {s₁ : Set (E₁ →+* K)} {s₂ 
   simp only [Set.mem_union, Set.mem_image, comp_fst_injective.eq_iff, exists_eq_right]
   exact or_iff_left fun ⟨ψ₂, _, h⟩ ↦ comp_fst_ne_comp_snd ψ ψ₂ h.symm
 
-/-- `ψ ∘ snd` lies in the union of the images of `s₁` under `· ∘ fst` and of `s₂` under `· ∘ snd`
-exactly when `ψ ∈ s₂`. -/
+/-- {lean}`ψ.comp (RingHom.snd E₁ E₂)` lies in the union of the images of {lean}`s₁` under
+$`\cdot \circ \operatorname{fst}` and of {lean}`s₂` under $`\cdot \circ \operatorname{snd}` exactly
+when $`\psi \in s_2`. -/
 theorem comp_snd_mem_union_iff [Nontrivial K] {s₁ : Set (E₁ →+* K)} {s₂ : Set (E₂ →+* K)}
     {ψ : E₂ →+* K} :
     ψ.comp (RingHom.snd E₁ E₂) ∈ (fun ψ : E₁ →+* K ↦ ψ.comp (RingHom.fst E₁ E₂)) '' s₁ ∪
@@ -235,8 +244,8 @@ theorem comp_snd_mem_union_iff [Nontrivial K] {s₁ : Set (E₁ →+* K)} {s₂ 
   simp only [Set.mem_union, Set.mem_image, comp_snd_injective.eq_iff, exists_eq_right]
   exact or_iff_right fun ⟨ψ₁, _, h⟩ ↦ comp_fst_ne_comp_snd ψ₁ ψ h
 
-/-- **A ring homomorphism from a product to a semiring with cancellation of nonzero factors
-(`IsLeftCancelMulZero`) factors through a projection.** -/
+/-- *A ring homomorphism from a product to a semiring with cancellation of nonzero factors
+({name}`IsLeftCancelMulZero`) factors through a projection.* -/
 theorem exists_eq_comp_fst_or_snd [IsLeftCancelMulZero K] (φ : E₁ × E₂ →+* K) :
     (∃ ψ : E₁ →+* K, φ = ψ.comp (RingHom.fst E₁ E₂)) ∨
       ∃ ψ : E₂ →+* K, φ = ψ.comp (RingHom.snd E₁ E₂) := by
@@ -261,7 +270,7 @@ theorem exists_eq_comp_fst_or_snd [IsLeftCancelMulZero K] (φ : E₁ × E₂ →
       RingHom.ext fun x ↦ (DFunLike.congr_fun (φ.toNatAlgHom.prodFirst_comp_fst h) x).symm⟩
 
 /-- A product of semirings with finitely many homomorphisms to a semiring with cancellation of
-nonzero factors (`IsLeftCancelMulZero`) has finitely many. -/
+nonzero factors ({name}`IsLeftCancelMulZero`) has finitely many. -/
 instance instFiniteProd [IsLeftCancelMulZero K] [_root_.Finite (E₁ →+* K)]
     [_root_.Finite (E₂ →+* K)] : _root_.Finite (E₁ × E₂ →+* K) :=
   _root_.Finite.of_surjective
@@ -271,8 +280,8 @@ instance instFiniteProd [IsLeftCancelMulZero K] [_root_.Finite (E₁ →+* K)]
       rcases φ.exists_eq_comp_fst_or_snd with ⟨ψ, rfl⟩ | ⟨ψ, rfl⟩
       exacts [⟨.inl ψ, rfl⟩, ⟨.inr ψ, rfl⟩]
 
-/-- A ring endomorphism of `A × A` acting as the swap `(a, b) ↦ (b, a)` fixes the image
-`(algebraMap R A r, algebraMap R A r)` of the scalars. -/
+/-- A ring endomorphism of $`A \times A` acting as the swap $`(a, b) \mapsto (b, a)` fixes the image
+{lean}`(algebraMap R A r, algebraMap R A r)` of the scalars. -/
 theorem map_algebraMap_of_forall_eq_swap {R A : Type*} [CommSemiring R] [Semiring A]
     [Algebra R A] {σ : A × A →+* A × A} (hσ : ∀ x, σ x = x.swap) (r : R) :
     σ (algebraMap R (A × A) r) = algebraMap R (A × A) r := by
@@ -284,19 +293,20 @@ namespace Algebra
 
 variable {R A B : Type*} [CommSemiring R] [Semiring A] [Semiring B] [Algebra R A] [Algebra R B]
 
-/-- If `R → A × B` is surjective, then so is the structure map `R → A`. -/
+/-- If $`R \to A \times B` is surjective, then so is the structure map $`R \to A`. -/
 theorem algebraMap_surjective_fst_of_surjective_prod
     (h : Function.Surjective ((algebraMap R A).prod (algebraMap R B))) :
     Function.Surjective (algebraMap R A) :=
   Prod.fst_surjective.comp h
 
-/-- If `R → A × B` is surjective, then so is the structure map `R → B`. -/
+/-- If $`R \to A \times B` is surjective, then so is the structure map $`R \to B`. -/
 theorem algebraMap_surjective_snd_of_surjective_prod
     (h : Function.Surjective ((algebraMap R A).prod (algebraMap R B))) :
     Function.Surjective (algebraMap R B) :=
   Prod.snd_surjective.comp h
 
-/-- If `R → A × B` is bijective, it is an `R`-linear equivalence `R ≃ A × B`. -/
+/-- If $`R \to A \times B` is bijective, it is an {lean}`R`-linear equivalence
+$`R \simeq A \times B`. -/
 noncomputable def linearEquivProdOfBijective
     (h : Function.Bijective ((algebraMap R A).prod (algebraMap R B))) : R ≃ₗ[R] A × B :=
   .ofBijective ((Algebra.linearMap R A).prod (Algebra.linearMap R B)) <| by

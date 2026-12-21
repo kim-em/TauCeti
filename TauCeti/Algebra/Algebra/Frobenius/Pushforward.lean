@@ -7,57 +7,66 @@ module
 
 public import TauCeti.Algebra.Algebra.Frobenius.Basic
 public import TauCeti.RingTheory.GradedAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushforward along a map out of a Frobenius algebra
 
-Let `A` be a finite-dimensional algebra over a field `k` with a Frobenius functional `φ`, so that
-`(a, a') ↦ φ (a * a')` is a perfect pairing, and let `B` be any `k`-algebra with a linear
-functional `ψ`. Every linear map `f : A →ₗ[k] B` then has a unique adjoint
-`hφ.pushforward ψ f : B →ₗ[k] A` for the two trace pairings:
+Let $`A` be a finite-dimensional algebra over a field $`k` with a Frobenius functional $`\varphi`,
+so that $`(a, a') \mapsto \varphi(a \cdot a')` is a perfect pairing, and let $`B` be any
+$`k`-algebra with a linear functional $`\psi`. Every linear map $`f` from $`A` to $`B` then has a
+unique adjoint $`f_*`, a $`k`-linear map from $`B` to $`A` given by
+{forward}`LinearMap.IsFrobeniusFunctional.pushforward` for the two trace pairings:
 
-`φ (hφ.pushforward ψ f b * a) = ψ (b * f a)` for all `a : A` and `b : B`.
+$`\varphi(\operatorname{pushforward}(\psi, f, b) \cdot a) = \psi(b \cdot f(a))` for all $`a : A` and
+$`b : B`.
 
-No hypothesis on `ψ` is needed for existence and uniqueness: they come from the perfectness of the
-pairing on `A` alone.
+No hypothesis on $`\psi` is needed for existence and uniqueness: they come from the perfectness of
+the pairing on $`A` alone.
 
-This is the pushforward `π_*` in cohomology, defined by duality from the pullback `π^*`. For a
-proper map `π : X → Y` of spaces whose rational cohomology carries a perfect pairing
-`(α, β) ↦ ∫_Y α ⌣ β`, the pushforward is the adjoint of `f = π^*`, read with
-`A = H^*(Y)`, `B = H^*(X)`, `φ = ∫_Y` and `ψ = ∫_X`. In particular the integrals may be weighted
-integrals of orbifolds, for which the pushforward is the weighted adjoint of the pullback. Its
-standard properties follow from the defining identity alone:
+This is the pushforward $`\pi_*` in cohomology, defined by duality from the pullback $`\pi^*`. For a
+proper map $`\pi : X \to Y` of spaces whose rational cohomology carries a perfect pairing
+$`(\alpha, \beta) \mapsto \int_Y \alpha \smile \beta`, the pushforward is the adjoint of
+$`f = \pi^*`, read with $`A = H^*(Y)`, $`B = H^*(X)`, $`\varphi = \int_Y` and $`\psi = \int_X`. In
+particular the integrals may be weighted integrals of orbifolds, for which the pushforward is the
+weighted adjoint of the pullback. Its standard properties follow from the defining identity alone:
 
-* the projection formula `π_*(b ⌣ π^* a) = π_* b ⌣ a`, for `f` an algebra homomorphism,
-  using only associativity, so graded-commutative algebras such as cohomology rings are included
-  (`LinearMap.IsFrobeniusFunctional.pushforward_mul_map`);
-* functoriality `(π ∘ π')_* = π_* ∘ π'_*` (`LinearMap.IsFrobeniusFunctional.pushforward_comp`) and
-  `id_* = id` (`LinearMap.IsFrobeniusFunctional.pushforward_id`);
+* the projection formula $`\pi_*(b \smile \pi^*(a)) = \pi_*(b) \smile a`, for $`f` an algebra
+  homomorphism, using only associativity, so graded-commutative algebras such as cohomology rings
+  are included ({forward}`LinearMap.IsFrobeniusFunctional.pushforward_mul_map`);
+* functoriality $`(\pi \circ \pi')_* = \pi_* \circ \pi'_*`
+  ({forward}`LinearMap.IsFrobeniusFunctional.pushforward_comp`) and
+  $`\operatorname{id}_* = \operatorname{id}`
+  ({forward}`LinearMap.IsFrobeniusFunctional.pushforward_id`);
 * the pushforward to a point is the integral
-  (`LinearMap.IsFrobeniusFunctional.pushforward_algebraLinearMap`);
-* for gradings in which `φ` and `ψ` vanish off the top degrees `dA` and `dB` and `f` preserves
-  degrees, the pushforward raises degree by `dA - dB`, the dimension of the target minus that of
-  the source (`LinearMap.IsFrobeniusFunctional.pushforward_mem_graded`).
+  ({forward}`LinearMap.IsFrobeniusFunctional.pushforward_algebraLinearMap`);
+* for gradings in which $`\varphi` and $`\psi` vanish off the top degrees $`dA` and $`dB` and $`f`
+  preserves degrees, the pushforward raises degree by $`dA - dB`, the dimension of the target minus
+  that of the source ({forward}`LinearMap.IsFrobeniusFunctional.pushforward_mem_graded`).
 
 ## Main definitions
 
-* `LinearMap.IsFrobeniusFunctional.pushforward`: the adjoint of a linear map out of a Frobenius
-  algebra for the two trace pairings.
+* {forward}`LinearMap.IsFrobeniusFunctional.pushforward`: the adjoint of a linear map out of a
+  Frobenius algebra for the two trace pairings.
 
 ## Main results
 
-* `LinearMap.IsFrobeniusFunctional.apply_pushforward_mul`: the defining adjunction identity.
-* `LinearMap.IsFrobeniusFunctional.eq_pushforward_iff` and
-  `LinearMap.IsFrobeniusFunctional.isAdjointPair_iff_eq_pushforward`: the pushforward is the
-  unique map with this property, in elementwise form and as Mathlib's `LinearMap.IsAdjointPair`.
-* `LinearMap.IsFrobeniusFunctional.pushforward_mul_map`: the projection formula.
-* `LinearMap.IsFrobeniusFunctional.pushforward_comp` and
-  `LinearMap.IsFrobeniusFunctional.pushforward_id`: functoriality.
-* `LinearMap.IsFrobeniusFunctional.pushforward_mem_graded`: the degree of the pushforward.
+* {forward}`LinearMap.IsFrobeniusFunctional.apply_pushforward_mul`: the defining adjunction
+  identity.
+* {forward}`LinearMap.IsFrobeniusFunctional.eq_pushforward_iff` and
+  {forward}`LinearMap.IsFrobeniusFunctional.isAdjointPair_iff_eq_pushforward`: the pushforward is
+  the unique map with this property, in elementwise form and as Mathlib's
+  {name}`LinearMap.IsAdjointPair`.
+* {forward}`LinearMap.IsFrobeniusFunctional.pushforward_mul_map`: the projection formula.
+* {forward}`LinearMap.IsFrobeniusFunctional.pushforward_comp` and
+  {forward}`LinearMap.IsFrobeniusFunctional.pushforward_id`: functoriality.
+* {forward}`LinearMap.IsFrobeniusFunctional.pushforward_mem_graded`: the degree of the pushforward.
 
 ## References
 
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in
   Mathematics 82, Springer (1982), Chapter I, §6, for the pushforward by integration along the
   fibre and its projection formula.
 * M. Kontsevich and Yu. Manin, *Gromov–Witten classes, quantum cohomology, and enumerative
@@ -76,18 +85,21 @@ namespace LinearMap.IsFrobeniusFunctional
 variable {k A B C : Type*} [Field k] [Ring A] [Algebra k A] [FiniteDimensional k A]
   [Ring B] [Algebra k B] [Ring C] [Algebra k C] {φ : A →ₗ[k] k}
 
-/-- The **pushforward** along a linear map `f : A →ₗ[k] B` out of the Frobenius algebra `(A, φ)`:
-the map `B →ₗ[k] A` adjoint to `f` for the trace pairings `(a, a') ↦ φ (a * a')` on `A` and
-`(b, b') ↦ ψ (b * b')` on `B`, characterized by `φ (hφ.pushforward ψ f b * a) = ψ (b * f a)`
-(`LinearMap.IsFrobeniusFunctional.apply_pushforward_mul`). For `f` the pullback `π^*` in
-cohomology and `φ`, `ψ` the integrals, this is the pushforward `π_*`. -/
+/-- The *pushforward* along a linear map {lean}`f : A →ₗ[k] B` out of the Frobenius algebra
+$`(A, \varphi)`: the map {lean}`B →ₗ[k] A` adjoint to {lean}`f` for the trace pairings
+$`(a, a') \mapsto \varphi(a \cdot a')` on {lean}`A` and {lean}`fun b b' : B => ψ (b * b')` on
+{lean}`B`, characterized by
+$`\varphi(\operatorname{pushforward}(\psi, f, b) \cdot a) = \psi(b \cdot f(a))`
+({forward}`LinearMap.IsFrobeniusFunctional.apply_pushforward_mul`). For {lean}`f` the pullback
+$`\pi^*` in cohomology and {lean}`φ`, {lean}`ψ` the integrals, this is the pushforward $`\pi_*`. -/
 def pushforward (hφ : φ.IsFrobeniusFunctional) (ψ : B →ₗ[k] k) (f : A →ₗ[k] B) :
     B →ₗ[k] A :=
   hφ.toDualEquiv.symm.toLinearMap ∘ₗ ((LinearMap.mul k B).compr₂ ψ).compl₂ f
 
 variable (hφ : φ.IsFrobeniusFunctional) (ψ : B →ₗ[k] k) (f : A →ₗ[k] B)
 
-/-- The defining identity of the pushforward: it is adjoint to `f` for the two trace pairings. -/
+/-- The defining identity of the pushforward: it is adjoint to {lean}`f` for the two trace pairings.
+-/
 @[simp]
 theorem apply_pushforward_mul (b : B) (a : A) :
     φ (hφ.pushforward ψ f b * a) = ψ (b * f a) := by
@@ -95,19 +107,22 @@ theorem apply_pushforward_mul (b : B) (a : A) :
     LinearEquiv.apply_symm_apply]
   simp
 
-/-- The pushforward of `b` is the unique element whose pairing with every `a` is `ψ (b * f a)`. -/
+/-- The pushforward of {lean}`b` is the unique element whose pairing with every $`a` is
+$`\psi(b \cdot f(a))`. -/
 theorem eq_pushforward_iff {b : B} {x : A} :
     x = hφ.pushforward ψ f b ↔ ∀ a, φ (x * a) = ψ (b * f a) := by
   refine ⟨by rintro rfl; simp, fun h ↦ hφ.toDualEquiv.injective (LinearMap.ext fun a ↦ ?_)⟩
   simp [h]
 
-/-- The pushforward and `f` form an adjoint pair for the trace pairings of `ψ` and `φ`. -/
+/-- The pushforward and {lean}`f` form an adjoint pair for the trace pairings of {lean}`ψ` and
+{lean}`φ`. -/
 theorem isAdjointPair_pushforward :
     IsAdjointPair ((LinearMap.mul k B).compr₂ ψ) ((LinearMap.mul k A).compr₂ φ)
       (hφ.pushforward ψ f) f :=
   fun b a ↦ by simp
 
-/-- The pushforward is the only map adjoint to `f` for the trace pairings of `ψ` and `φ`. -/
+/-- The pushforward is the only map adjoint to {lean}`f` for the trace pairings of {lean}`ψ` and
+{lean}`φ`. -/
 theorem isAdjointPair_iff_eq_pushforward {g : B →ₗ[k] A} :
     IsAdjointPair ((LinearMap.mul k B).compr₂ ψ) ((LinearMap.mul k A).compr₂ φ) g f ↔
       g = hφ.pushforward ψ f := by
@@ -121,27 +136,27 @@ theorem isAdjointPair_iff_eq_pushforward {g : B →ₗ[k] A} :
 theorem pushforward_id : hφ.pushforward φ LinearMap.id = LinearMap.id :=
   LinearMap.ext fun _ ↦ ((hφ.eq_pushforward_iff φ LinearMap.id).2 fun _ ↦ rfl).symm
 
-/-- **Functoriality of the pushforward**: `(g ∘ f)_* = f_* ∘ g_*`. -/
+/-- *Functoriality of the pushforward*: $`(g \circ f)_* = f_* \circ g_*`. -/
 theorem pushforward_comp [FiniteDimensional k B] {ψ : B →ₗ[k] k}
     (hψ : ψ.IsFrobeniusFunctional) (χ : C →ₗ[k] k) (f : A →ₗ[k] B) (g : B →ₗ[k] C) :
     hφ.pushforward χ (g ∘ₗ f) = hφ.pushforward ψ f ∘ₗ hψ.pushforward χ g :=
   LinearMap.ext fun c ↦ ((hφ.eq_pushforward_iff χ (g ∘ₗ f)).2 fun a ↦ by simp).symm
 
-/-- **The projection formula**: for an algebra homomorphism `f`, the pushforward is a map of right
-`A`-modules, `f_* (b * f a) = f_* b * a`. Only associativity enters, so the algebras need not be
-commutative. -/
+/-- *The projection formula*: for an algebra homomorphism {lean}`f`, the pushforward is a map of
+right {lean}`A`-modules, $`f_*(b \cdot f(a)) = f_*(b) \cdot a`. Only associativity enters, so the
+algebras need not be commutative. -/
 theorem pushforward_mul_map (f : A →ₐ[k] B) (b : B) (a : A) :
     hφ.pushforward ψ f.toLinearMap (b * f a) = hφ.pushforward ψ f.toLinearMap b * a :=
   ((hφ.eq_pushforward_iff ψ f.toLinearMap).2 fun c ↦ by simp [mul_assoc]).symm
 
-/-- The pushforward of a pulled-back element is the pushforward of `1` times that element,
-`f_* (f a) = f_* 1 * a`. -/
+/-- The pushforward of a pulled-back element is the pushforward of $`1` times that element,
+$`f_*(f(a)) = f_*(1) \cdot a`. -/
 theorem pushforward_map (f : A →ₐ[k] B) (a : A) :
     hφ.pushforward ψ f.toLinearMap (f a) = hφ.pushforward ψ f.toLinearMap 1 * a := by
   simpa using hφ.pushforward_mul_map ψ f 1 a
 
-/-- **The pushforward to a point is the integral**: on the base field with the identity as
-Frobenius functional, the pushforward along the structure map `k → B` is `ψ` itself. -/
+/-- *The pushforward to a point is the integral*: on the base field with the identity as
+Frobenius functional, the pushforward along the structure map $`k \to B` is {lean}`ψ` itself. -/
 @[simp]
 theorem pushforward_algebraLinearMap (h : (LinearMap.id : k →ₗ[k] k).IsFrobeniusFunctional) :
     h.pushforward ψ (Algebra.linearMap k B) = ψ :=
@@ -153,10 +168,10 @@ section Grading
 variable {ι : Type*} [AddCommGroup ι] [DecidableEq ι] (𝒜 : ι → Submodule k A) [GradedAlgebra 𝒜]
   (ℬ : ι → Submodule k B) [SetLike.GradedMul ℬ] {dA dB : ι}
 
-/-- **The degree of the pushforward.** If `φ` vanishes off the top degree `dA` of `A`, `ψ`
-vanishes off the top degree `dB` of `B`, and `f` preserves degrees, then the pushforward raises
-degrees by `dA - dB`. For cohomology this is the shift by the dimension of the target minus the
-dimension of the source. -/
+/-- *The degree of the pushforward.* If {lean}`φ` vanishes off the top degree {lean}`dA` of
+{lean}`A`, {lean}`ψ` vanishes off the top degree {lean}`dB` of {lean}`B`, and {lean}`f` preserves
+degrees, then the pushforward raises degrees by {lean}`dA - dB`. For cohomology this is the shift by
+the dimension of the target minus the dimension of the source. -/
 theorem pushforward_mem_graded (hφ0 : ∀ i ≠ dA, ∀ a ∈ 𝒜 i, φ a = 0)
     (hψ0 : ∀ i ≠ dB, ∀ b ∈ ℬ i, ψ b = 0) (hf : ∀ i, ∀ a ∈ 𝒜 i, f a ∈ ℬ i) {j : ι} {b : B}
     (hb : b ∈ ℬ j) : hφ.pushforward ψ f b ∈ 𝒜 (j + (dA - dB)) := by

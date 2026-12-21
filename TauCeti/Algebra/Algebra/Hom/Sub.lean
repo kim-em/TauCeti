@@ -6,15 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Algebra.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebra homomorphisms into semirings and differences of scalars
 
-An `R`-algebra homomorphism `f : A →ₐ[R] B` out of a ring `A` into a semiring `B` need not
-preserve subtraction in any stated form, because `B` has no subtraction. When the operands of a
+An $`R`-algebra homomorphism $`f` from $`A` to $`B` out of a ring $`A` into a semiring $`B` need not
+preserve subtraction in any stated form, because $`B` has no subtraction. When the operands of a
 difference are sent to scalars, however, the image of the difference is the difference of the
-scalars: `f (a - b) = algebraMap R B (y - c)` whenever `f a = algebraMap R B y` and
-`f b = algebraMap R B c` (`AlgHom.map_sub_of_eq_algebraMap`). For a ring `B` this is `map_sub`.
+scalars: $`f(a - b) = \operatorname{algebraMap}(R, B, y - c)` whenever
+$`f(a) = \operatorname{algebraMap}(R, B, y)` and $`f(b) = \operatorname{algebraMap}(R, B, c)`
+({forward}`AlgHom.map_sub_of_eq_algebraMap`). For a ring $`B` this is {name}`map_sub`.
 -/
 
 public section

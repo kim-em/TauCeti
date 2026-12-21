@@ -11,16 +11,19 @@ public import Mathlib.LinearAlgebra.BilinearMap
 import Mathlib.Algebra.Algebra.Bilinear
 import Mathlib.Tactic.NoncommRing
 
+set_option doc.verso true
+
 /-!
 # Dividing associative commutators by a regular element
 
-If every commutator in an algebra is divisible by a left-regular element `h`, division
+If every commutator in an algebra is divisible by a left-regular element $`h`, division
 produces an alternating bilinear map. Its defining equation determines it uniquely.
-Commutation of `h` with the relevant factors gives Leibniz and Jacobi identities; the
-construction itself does not require centrality of `h`.
+Commutation of $`h` with the relevant factors gives Leibniz and Jacobi identities; the
+construction itself does not require centrality of $`h`.
 
 The PBW Rees divided commutator
-`TauCeti.UniversalEnvelopingAlgebra.reesDividedCommutator` is an instance.
+{name (scope := "TauCeti.Algebra.Lie.UniversalEnveloping.Rees.DividedCommutator.Basic")}`TauCeti.UniversalEnvelopingAlgebra.reesDividedCommutator`
+is an instance.
 -/
 
 public section

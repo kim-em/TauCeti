@@ -9,40 +9,57 @@ public import TauCeti.Algebra.AddCircle
 public import TauCeti.Algebra.AddCircle.Fract
 public import TauCeti.Data.ZMod.FinEquiv
 public import Mathlib.Algebra.Order.Floor.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The integer parts `m_c` on `ℚ/ℤ` and their distribution relation
+# The integer parts $`m_c` on $`\mathbb{Q}/\mathbb{Z}` and their distribution relation
 
-For an integer `c` and a point `x` of `AddCircle (1 : 𝕜)`, with representative `⟨x⟩ ∈ [0, 1)`,
-`AddCircle.floorDiff c x` is the integer `m_c(x) = ⌊c⟨x⟩⌋ - ⌊c⟨-x⟩⌋`. Over `𝕜 = ℚ` these are the
-exponents of the Stickelberger-type elements built from quotients of Gauss sums.
+For an integer $`c` and a point $`x` of {name}`AddCircle` with period $`1` in $`\mathbb{k}`, with
+representative $`\langle x\rangle \in [0, 1)`, {forward}`AddCircle.floorDiff` applied to $`c`
+and $`x` is the integer
+$`m_c(x) = \lfloor c\langle x\rangle\rfloor - \lfloor c\langle-x\rangle\rfloor`. Over
+$`\mathbb{k} = \mathbb{Q}` these are the exponents of the Stickelberger-type elements built from
+quotients of Gauss sums.
 
-Hermite's identity for representatives says that the representatives of the `r` translates of
-`x ∈ ℚ/ℤ` by the points `v b / r`, for a unit `v` mod `r`, add up to `⟨r x⟩ + ∑_{b < r} b / r`.
-For `c` prime to `r` it gives the distribution relation `∑_{b mod r} m_c(x + v b / r) = m_c(r x)`.
+Hermite's identity for representatives says that the representatives of the $`r` translates of
+$`x \in \mathbb{Q}/\mathbb{Z}` by the points $`v b / r`, for a unit $`v` mod $`r`, add up to
+$`\langle r x\rangle + \sum_{b < r} b / r`. For $`c` prime to $`r` it gives the distribution
+relation $`\sum_{b \bmod r} m_c(x + v b / r) = m_c(r x)`.
 
 ## Main declarations
 
-* `AddCircle.floorDiff`: the integer `m_c(x) = ⌊c⟨x⟩⌋ - ⌊c⟨-x⟩⌋`.
-* `AddCircle.floorDiff_coe`: `m_c` of the class of `a` is
-  `⌊c * Int.fract a⌋ - ⌊c * Int.fract (-a)⌋`.
-* `AddCircle.floorDiff_neg`: `m_c(-x) = -m_c(x)`.
-* `AddCircle.intCast_floorDiff`: `m_c(x) = (c⟨x⟩ - ⟨c x⟩) - (c⟨-x⟩ - ⟨-c x⟩)`.
-* `AddCircle.sum_equivIco_add_toRatAddCircle`: Hermite's identity for the representatives of the
-  translates `x + v b / r` in `ℚ/ℤ`.
-* `AddCircle.sum_floorDiff_add_toRatAddCircle`: the distribution relation
-  `∑_{b mod r} m_c(x + v b / r) = m_c(r x)` for `c` prime to `r`.
-* `AddCircle.sum_range_floorDiff_add_nsmul`: the same relation along the multiples `b y`,
-  `b < r`, of any `y` of order `r`.
+* {forward}`AddCircle.floorDiff`: the integer
+  $`m_c(x) = \lfloor c\langle x\rangle\rfloor - \lfloor c\langle-x\rangle\rfloor`.
+* {forward}`AddCircle.floorDiff_coe`: $`m_c` of the class of $`a` is
+  {forward_lean}`⌊c * Int.fract a⌋ - ⌊c * Int.fract (-a)⌋`.
+* {forward}`AddCircle.floorDiff_neg`: $`m_c(-x) = -m_c(x)`.
+* {forward}`AddCircle.intCast_floorDiff`:
+  $`m_c(x) = (c\langle x\rangle - \langle c x\rangle) - (c\langle-x\rangle - \langle-c x\rangle)`.
+* {forward}`AddCircle.sum_equivIco_add_toRatAddCircle`: Hermite's identity for the representatives
+  of the translates $`x + v b / r` in $`\mathbb{Q}/\mathbb{Z}`.
+* {forward}`AddCircle.sum_floorDiff_add_toRatAddCircle`: the distribution relation
+  $`\sum_{b \bmod r} m_c(x + v b / r) = m_c(r x)` for $`c` prime to $`r`.
+* {forward}`AddCircle.sum_range_floorDiff_add_nsmul`: the same relation along the multiples $`b y`,
+  $`b < r`, of any $`y` of order $`r`.
 
 ## References
 
-Ported from `New.OddPart.floorDiff` and `New.OddPart.sum_floorDiff` in the file
-`src/Lib/Cyclotomic/Stickelberger.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean). The source works with its own model of `ℚ/ℤ`
-and natural `c`; here `ℚ/ℤ` is `AddCircle (1 : ℚ)`, the points
-`b / r` come from `ZMod.toRatAddCircle`, and `c` is any integer.
+Ported from the source's definition [New.OddPart.floorDiff][Stickelberger-62] and the source's
+lemma [New.OddPart.sum\_floorDiff][Stickelberger-80] in the file
+[src/Lib/Cyclotomic/Stickelberger.lean][Stickelberger] of
+https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean). The source works with its own model of
+$`\mathbb{Q}/\mathbb{Z}` and natural $`c`; here $`\mathbb{Q}/\mathbb{Z}` is
+{lean}`AddCircle (1 : ℚ)`, the points $`b / r` come from {name}`ZMod.toRatAddCircle`, and $`c` is
+any integer.
+
+[Stickelberger]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Cyclotomic/Stickelberger.lean
+[Stickelberger-62]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Cyclotomic/Stickelberger.lean#L62
+[Stickelberger-80]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Cyclotomic/Stickelberger.lean#L80
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -53,38 +70,39 @@ namespace AddCircle
 
 variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [FloorRing 𝕜]
 
-/-- The integer `m_c(x) = ⌊c⟨x⟩⌋ - ⌊c⟨-x⟩⌋`, where `⟨y⟩ ∈ [0, 1)` is the representative of `y`
-in `AddCircle (1 : 𝕜)`. -/
+/-- The integer $`m_c(x) = \lfloor c\langle x\rangle\rfloor - \lfloor c\langle-x\rangle\rfloor`,
+where $`\langle y\rangle \in [0, 1)` is the representative of $`y` in {lean}`AddCircle (1 : 𝕜)`. -/
 noncomputable def floorDiff (c : ℤ) (x : AddCircle (1 : 𝕜)) : ℤ :=
   ⌊c * (equivIco 1 0 x : 𝕜)⌋ - ⌊c * (equivIco 1 0 (-x) : 𝕜)⌋
 
-/-- `m_c(x) = ⌊c⟨x⟩⌋ - ⌊c⟨-x⟩⌋`, where `⟨y⟩` is the representative of `y` in `[0, 1)`. -/
+/-- $`m_c(x) = \lfloor c\langle x\rangle\rfloor - \lfloor c\langle-x\rangle\rfloor`, where
+$`\langle y\rangle` is the representative of $`y` in $`[0, 1)`. -/
 theorem floorDiff_def (c : ℤ) (x : AddCircle (1 : 𝕜)) :
     floorDiff c x = ⌊c * (equivIco 1 0 x : 𝕜)⌋ - ⌊c * (equivIco 1 0 (-x) : 𝕜)⌋ :=
   (rfl)
 
-/-- `m_c` of the class of `a` is `⌊c * Int.fract a⌋ - ⌊c * Int.fract (-a)⌋`. -/
+/-- $`m_c` of the class of {lean}`a` is {lean}`⌊c * Int.fract a⌋ - ⌊c * Int.fract (-a)⌋`. -/
 @[simp]
 theorem floorDiff_coe (c : ℤ) (a : 𝕜) :
     floorDiff c (a : AddCircle (1 : 𝕜)) = ⌊c * Int.fract a⌋ - ⌊c * Int.fract (-a)⌋ := by
   rw [floorDiff_def, ← coe_neg, coe_equivIco_one_apply_coe, coe_equivIco_one_apply_coe]
 
-/-- `m_c` is odd: `m_c(-x) = -m_c(x)`. -/
+/-- $`m_c` is odd: $`m_c(-x) = -m_c(x)`. -/
 @[simp]
 theorem floorDiff_neg (c : ℤ) (x : AddCircle (1 : 𝕜)) : floorDiff c (-x) = -floorDiff c x := by
   rw [floorDiff_def, floorDiff_def, neg_neg, neg_sub]
 
-/-- `m_c(x) = (c⟨x⟩ - ⟨c x⟩) - (c⟨-x⟩ - ⟨-c x⟩)`, where `⟨y⟩` is the representative of `y` in
-`[0, 1)`. -/
+/-- $`m_c(x) = (c\langle x\rangle - \langle c x\rangle) - (c\langle-x\rangle - \langle-c x\rangle)`,
+where $`\langle y\rangle` is the representative of $`y` in $`[0, 1)`. -/
 theorem intCast_floorDiff (c : ℤ) (x : AddCircle (1 : 𝕜)) :
     (floorDiff c x : 𝕜) = c * equivIco 1 0 x - equivIco 1 0 (c • x) -
       (c * equivIco 1 0 (-x) - equivIco 1 0 (-(c • x))) := by
   rw [floorDiff_def, Int.cast_sub, ← smul_neg, ← fract_intCast_mul_equivIco,
     ← fract_intCast_mul_equivIco, Int.self_sub_fract, Int.self_sub_fract]
 
-/-- **Hermite's identity** in `ℚ/ℤ`: for a unit `v` modulo `r ≠ 0`, the representatives in `[0, 1)`
-of the translates `x + v b / r`, `b ∈ ℤ/r`, add up to `∑_{b < r} b / r` plus the representative
-of `r x`. -/
+/-- *Hermite's identity* in $`\mathbb{Q}/\mathbb{Z}`: for a unit {lean}`v` modulo $`r \ne 0`, the
+representatives in $`[0, 1)` of the translates $`x + v b / r`, $`b \in \mathbb{Z}/r`, add up to
+$`\sum_{b < r} b / r` plus the representative of {lean}`r • x`. -/
 theorem sum_equivIco_add_toRatAddCircle {r : ℕ} [NeZero r] (x : AddCircle (1 : ℚ)) {v : ZMod r}
     (hv : IsUnit v) :
     ∑ b : ZMod r, (equivIco 1 0 (x + ZMod.toRatAddCircle r (v * b)) : ℚ) =
@@ -101,8 +119,9 @@ theorem sum_equivIco_add_toRatAddCircle {r : ℕ} [NeZero r] (x : AddCircle (1 :
     Int.sum_floor_add_div]
   ring
 
-/-- **Distribution relation** for `m_c`: for `r ≠ 0`, an integer `c` prime to `r` and a unit `v`
-modulo `r`, `∑_{b ∈ ℤ/r} m_c(x + v b / r) = m_c(r x)` for every `x ∈ ℚ/ℤ`. -/
+/-- *Distribution relation* for $`m_c`: for $`r \ne 0`, an integer {lean}`c` prime to {lean}`r` and
+a unit {lean}`v` modulo {lean}`r`, $`\sum_{b \in \mathbb{Z}/r} m_c(x + v b / r) = m_c(r x)` for
+every $`x \in \mathbb{Q}/\mathbb{Z}`. -/
 theorem sum_floorDiff_add_toRatAddCircle {r : ℕ} [NeZero r] {c : ℤ} (hc : IsUnit (c : ZMod r))
     (x : AddCircle (1 : ℚ)) {v : ZMod r} (hv : IsUnit v) :
     ∑ b : ZMod r, floorDiff c (x + ZMod.toRatAddCircle r (v * b)) = floorDiff c (r • x) := by
@@ -121,9 +140,11 @@ theorem sum_floorDiff_add_toRatAddCircle {r : ℕ} [NeZero r] {c : ℤ} (hc : Is
     sum_equivIco_add_toRatAddCircle _ (hc.mul hv).neg, smul_neg, smul_comm r c x]
   ring
 
-/-- **Distribution relation along a cyclic subgroup.** If `y ∈ ℚ/ℤ` has additive order `r` and the
-integer `c` is prime to `r`, then `∑_{b < r} m_c(x + b y) = m_c(r x)` for every `x ∈ ℚ/ℤ`: the
-points `x + b y`, `b < r`, are the translates of `x` by the `r`-torsion of `ℚ/ℤ`. -/
+/-- *Distribution relation along a cyclic subgroup.* If $`y \in \mathbb{Q}/\mathbb{Z}` has additive
+order {lean}`r` and the integer {lean}`c` is prime to {lean}`r`, then
+$`\sum_{b < r} m_c(x + b y) = m_c(r x)` for every $`x \in \mathbb{Q}/\mathbb{Z}`: the points
+$`x + b y`, $`b < r`, are the translates of {lean}`x` by the {lean}`r`-torsion of
+$`\mathbb{Q}/\mathbb{Z}`. -/
 theorem sum_range_floorDiff_add_nsmul {r : ℕ} {c : ℤ} (hc : IsUnit (c : ZMod r))
     (x : AddCircle (1 : ℚ)) {y : AddCircle (1 : ℚ)} (hy : addOrderOf y = r) :
     ∑ b ∈ range r, floorDiff c (x + b • y) = floorDiff c (r • x) := by

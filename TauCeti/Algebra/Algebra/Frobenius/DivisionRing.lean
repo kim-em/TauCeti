@@ -7,17 +7,19 @@ module
 
 public import TauCeti.Algebra.Algebra.Frobenius.Basic
 
+set_option doc.verso true
+
 /-!
 # Frobenius functionals on division algebras
 
-Every nonzero `K`-linear functional on a division semiring `L` over a commutative semiring
-`K` is a Frobenius functional. For a finite-dimensional division algebra over a field,
-the multiplication pairing identifies `L` with its `K`-dual, and two nonzero functionals
-differ by multiplication by a unique unit of `L`. For a field extension, this unique
+Every nonzero $`K`-linear functional on a division semiring $`L` over a commutative semiring
+$`K` is a Frobenius functional. For a finite-dimensional division algebra over a field,
+the multiplication pairing identifies $`L` with its $`K`-dual, and two nonzero functionals
+differ by multiplication by a unique unit of $`L`. For a field extension, this unique
 scalar is the change of functional in Scharlau transfer.
 
-The functional choice follows Scharlau, *Quadratic and Hermitian Forms*, Chapter 2,
-§5, and Lam, *Introduction to Quadratic Forms over Fields*, Chapter VII, §1.
+The functional choice follows Scharlau, _Quadratic and Hermitian Forms_, Chapter 2,
+§5, and Lam, _Introduction to Quadratic Forms over Fields_, Chapter VII, §1.
 -/
 
 public section
@@ -30,8 +32,9 @@ section DivisionSemiring
 
 variable {K L : Type*} [CommSemiring K] [DivisionSemiring L] [Algebra K L]
 
-/-- On a division semiring `L` over a commutative semiring `K`, a `K`-linear functional is
-Frobenius exactly when it is nonzero. No finite-dimensionality assumption is needed. -/
+/-- On a division semiring {lean}`L` over a commutative semiring {lean}`K`, a {lean}`K`-linear
+functional is Frobenius exactly when it is nonzero. No finite-dimensionality assumption is needed.
+-/
 @[simp]
 theorem isFrobeniusFunctional_iff_ne_zero (s : L →ₗ[K] K) :
     s.IsFrobeniusFunctional ↔ s ≠ 0 := by
@@ -53,7 +56,7 @@ end DivisionSemiring
 
 variable {K L : Type*} [Field K] [DivisionRing L] [Algebra K L]
 
-/-- Two nonzero `K`-linear functionals on a finite-dimensional division algebra differ by
+/-- Two nonzero {lean}`K`-linear functionals on a finite-dimensional division algebra differ by
 multiplication by a unique unit of the algebra. -/
 theorem existsUnique_unit_apply_eq_apply_mul (s t : L →ₗ[K] K)
     [FiniteDimensional K L] (hs : s ≠ 0) (ht : t ≠ 0) :

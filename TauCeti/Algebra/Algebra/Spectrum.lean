@@ -12,45 +12,51 @@ public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
 import Mathlib.FieldTheory.IsAlgClosed.Spectrum
 import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 import TauCeti.RingTheory.Ideal.Quotient.AlgHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Spectra under unit-reflecting algebra homomorphisms, of `1 + k a`, and of integral elements
+# Spectra under unit-reflecting algebra homomorphisms, of $`1 + k a`, and of integral elements
 
-Every algebra homomorphism `φ` satisfies `spectrum R (φ a) ⊆ spectrum R a`
-(`AlgHom.spectrum_apply_subset`). When `φ` also reflects units, the inclusion is an equality.
-This is the algebraic form of spectral permanence: it holds for the inclusion of an
+Every algebra homomorphism $`\varphi` satisfies
+$`\operatorname{spectrum}(R, \varphi(a)) \subseteq \operatorname{spectrum}(R, a)`
+({name}`AlgHom.spectrum_apply_subset`). When $`\varphi` also reflects units, the inclusion is an
+equality. This is the algebraic form of spectral permanence: it holds for the inclusion of an
 inverse-closed subalgebra, and for the complexification of real operators.
 
-More generally, if units in the image of `Φ` lift to source units, an algebra homomorphism `χ`
-killing the kernel of `Φ` satisfies `spectrum R (χ a) ⊆ spectrum R (Φ a)`
-(`AlgHom.spectrum_apply_subset_of_ker_le`); in particular a scalar-valued such `χ` takes values
-in the image spectrum (`AlgHom.apply_mem_spectrum_of_ker_le`). This is the algebraic input to
-extending characters from dense homomorphic images of Banach algebras.
+More generally, if units in the image of $`\Phi` lift to source units, an algebra homomorphism
+$`\chi` killing the kernel of $`\Phi` satisfies
+$`\operatorname{spectrum}(R, \chi(a)) \subseteq \operatorname{spectrum}(R, \Phi(a))`
+({forward}`AlgHom.spectrum_apply_subset_of_ker_le`); in particular a scalar-valued such $`\chi`
+takes values in the image spectrum ({forward}`AlgHom.apply_mem_spectrum_of_ker_le`). This is the
+algebraic input to extending characters from dense homomorphic images of Banach algebras.
 
-Over a field, `1 + k a` is invertible exactly when `1 + k x` does not vanish on the spectrum of
-`a` (`spectrum.isUnit_one_add_smul_iff`): for `k ≠ 0` the spectrum of `1 + k a` is the image of
-that of `a` under `x ↦ 1 + k x`.
+Over a field, $`1 + k a` is invertible exactly when $`1 + k x` does not vanish on the spectrum of
+$`a` ({forward}`spectrum.isUnit_one_add_smul_iff`): for $`k \ne 0` the spectrum of $`1 + k a` is the
+image of that of $`a` under $`x \mapsto 1 + k x`.
 
-A scalar `z` lies outside the spectrum of `a` exactly when `z • 1 - a` is a unit
-(`spectrum.notMem_iff_isUnit_smul_one_sub`).
+A scalar $`z` lies outside the spectrum of $`a` exactly when $`z \cdot 1 - a` is a unit
+({forward}`spectrum.notMem_iff_isUnit_smul_one_sub`).
 
-An integral element over a field has finite spectrum (`IsIntegral.finite_spectrum`): its spectrum
-consists of roots of a monic annihilating polynomial. In particular every element of a
+An integral element over a field has finite spectrum ({forward}`IsIntegral.finite_spectrum`): its
+spectrum consists of roots of a monic annihilating polynomial. In particular every element of a
 finite-dimensional algebra over a field has finite spectrum
-(`spectrum.finite_of_finiteDimensional`).
+({forward}`spectrum.finite_of_finiteDimensional`).
 
-For a commutative algebra `A` over a field `k` whose residue fields at maximal ideals are integral
-over `k` (for instance, `A` integral over `k`), and an algebraically closed extension `K` of `k`,
-the spectrum of `a : A` consists of the scalars `μ` for which some `k`-algebra
-homomorphism `χ : A →ₐ[k] K` has `χ a = μ` (`spectrum.mem_iff_exists_algHom`): a nonunit lies in
-a maximal ideal, and maximal ideals are kernels of such homomorphisms.
+For a commutative algebra $`A` over a field $`k` whose residue fields at maximal ideals are integral
+over $`k` (for instance, $`A` integral over $`k`), and an algebraically closed extension $`K` of
+$`k`, the spectrum of $`a : A` consists of the scalars $`\mu` for which some $`k`-algebra
+homomorphism $`\chi` from $`A` to $`K` has $`\chi a = \mu`
+({forward}`spectrum.mem_iff_exists_algHom`): a nonunit lies in a maximal ideal, and maximal ideals
+are kernels of such homomorphisms.
 
 Over a semifield, the spectrum of zero is contained in the singleton zero even for a trivial
-algebra (`spectrum.zero_subset`).
+algebra ({forward}`spectrum.zero_subset`).
 
 ## References
 
-* G. K. Pedersen, *Analysis Now*, §4.2, Exercises 11–12, for the scalar character argument.
+* G. K. Pedersen, _Analysis Now_, §4.2, Exercises 11–12, for the scalar character argument.
 -/
 
 public section
@@ -68,8 +74,8 @@ theorem spectrum_apply_eq (φ : F) [IsLocalHom φ] (a : A) :
   simp only [spectrum.mem_iff, ← isUnit_map_iff φ (algebraMap R A r - a), map_sub,
     AlgHomClass.commutes]
 
-/-- If units in the image of `Φ` lift to units, then a homomorphism `χ` killing the kernel of `Φ`
-can only shrink spectra relative to `Φ`. -/
+/-- If units in the image of {lean}`Φ` lift to units, then a homomorphism {lean}`χ` killing the
+kernel of {lean}`Φ` can only shrink spectra relative to {lean}`Φ`. -/
 theorem spectrum_apply_subset_of_ker_le {G C : Type*} [Ring C] [Algebra R C] [FunLike G A C]
     [AlgHomClass G R A C] (Φ : F)
     (hUnits : ∀ a : A, IsUnit (Φ a) → ∃ b : A, IsUnit b ∧ Φ b = Φ a)
@@ -119,14 +125,15 @@ theorem zero_subset {R A : Type*} [Semifield R] [Ring A] [Algebra R A] :
   rw [mem_iff, sub_zero] at hx
   exact hx ((isUnit_iff_ne_zero.mpr hx0).map (algebraMap R A))
 
-/-- A scalar is outside the spectrum of an element exactly when `z • 1 - a` is a unit. This is
-`spectrum.notMem_iff` with the scalar acting by `z • 1`, the form that operators come in. -/
+/-- A scalar is outside the spectrum of an element exactly when $`z \cdot 1 - a` is a unit. This is
+{name}`spectrum.notMem_iff` with the scalar acting by $`z \cdot 1`, the form that operators come in.
+-/
 theorem notMem_iff_isUnit_smul_one_sub {R A : Type*} [CommSemiring R] [Ring A] [Algebra R A]
     {a : A} {z : R} : z ∉ spectrum R a ↔ IsUnit (z • (1 : A) - a) := by
   rw [spectrum.notMem_iff, Algebra.algebraMap_eq_smul_one]
 
-/-- Over a field, `1 + k a` is invertible exactly when `1 + k x` does not vanish on the spectrum
-of `a`. -/
+/-- Over a field, $`1 + k a` is invertible exactly when $`1 + k x` does not vanish on the spectrum
+of {lean}`a`. -/
 theorem isUnit_one_add_smul_iff {R A : Type*} [Field R] [Ring A] [Algebra R A] {a : A} {k : R} :
     IsUnit (1 + k • a) ↔ ∀ x ∈ spectrum R a, 1 + k * x ≠ 0 := by
   rcases eq_or_ne k 0 with rfl | hk
@@ -146,9 +153,10 @@ theorem finite_of_finiteDimensional {𝕜 A : Type*} [Field 𝕜] [Ring A] [Alge
     [FiniteDimensional 𝕜 A] (a : A) : (spectrum 𝕜 a).Finite :=
   (IsIntegral.of_finite 𝕜 a).finite_spectrum
 
-/-- For a commutative algebra `A` over a field `k` whose residue fields at maximal ideals are
-integral over `k`, and an algebraically closed extension `K` of `k`, a scalar `μ` lies in the
-spectrum of `a` exactly when `χ a = μ` for some `k`-algebra homomorphism `χ : A →ₐ[k] K`. -/
+/-- For a commutative algebra {lean}`A` over a field {lean}`k` whose residue fields at maximal
+ideals are integral over {lean}`k`, and an algebraically closed extension {lean}`K` of {lean}`k`, a
+scalar {lean}`μ` lies in the spectrum of {lean}`a` exactly when $`\chi a = \mu` for some
+{lean}`k`-algebra homomorphism $`\chi` from $`A` to $`K`. -/
 theorem mem_iff_exists_algHom {k : Type*} (K : Type*) {A : Type*} [Field k] [Field K]
     [IsAlgClosed K] [Algebra k K] [CommRing A] [Algebra k A]
     (hA : ∀ m : Ideal A, m.IsMaximal → Algebra.IsIntegral k (A ⧸ m))

@@ -13,79 +13,82 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.NoncommRing
 import TauCeti.Algebra.Algebra.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A square-zero and a cube-zero element with a nilpotent sum
 
-Let `x` and `y` be elements of an `R`-algebra with `x ^ 2 = 0` and `y ^ 3 = 0`. If moreover
-`(x + y) ^ 3 = 0`, then **every product of six factors from `{x, y}` vanishes**; if instead
-`(x + y) ^ 5 = 0`, then **every product of fifteen factors from `{x, y}` vanishes**. So the sixth,
-respectively fifteenth, power of the span of `{x, y}` is zero.
+Let $`x` and $`y` be elements of an $`R`-algebra with $`x^2 = 0` and $`y^3 = 0`. If moreover
+$`(x + y)^3 = 0`, then *every product of six factors from $`\{x, y\}` vanishes*; if instead
+$`(x + y)^5 = 0`, then *every product of fifteen factors from $`\{x, y\}` vanishes*. So the sixth,
+respectively fifteenth, power of the span of $`\{x, y\}` is zero.
 
-The products of factors from `{x, y}` which survive the relations `x ^ 2 = 0` and `y ^ 3 = 0`
-are the words with no factor `x x` and no factor `y y y`.
+The products of factors from $`\{x, y\}` which survive the relations $`x^2 = 0` and $`y^3 = 0`
+are the words with no factor $`x x` and no factor $`y y y`.
 
-For `(x + y) ^ 3 = 0`, expanding the cube leaves the four such words of length three, so
+For $`(x + y)^3 = 0`, expanding the cube leaves the four such words of length three, so
 
-```text
-y y x = -(y x y + x y y + x y x).
-```
+$$`y y x = -(y x y + x y y + x y x).`
 
-Multiplying this relation by `x` on the left and on the right and comparing gives
-`y x y x = x y x y`. These four rewriting rules `x x ↦ 0`, `y y y ↦ 0`,
-`y y x ↦ -(y x y + x y y + x y x)` and `y x y x ↦ x y x y` lower words in the degree-lexicographic
-order with `x < y`, and every word of length six is rewritten to zero by them.
+Multiplying this relation by $`x` on the left and on the right and comparing gives
+$`y x y x = x y x y`. These four rewriting rules $`x x \mapsto 0`, $`y y y \mapsto 0`,
+$`y y x \mapsto -(y x y + x y y + x y x)` and $`y x y x \mapsto x y x y` lower words in the
+degree-lexicographic order with $`x < y`, and every word of length six is rewritten to zero by them.
 
-For `(x + y) ^ 5 = 0`, use the degree-lexicographic order with `y < x` instead. Expanding the
-fifth power leaves the seven surviving words of length five, which give a rule for `x y x y x`.
-Comparing the ways of rewriting overlapping leading words gives three more rules, for the words
-`x y x y y x`, `x y y x y y x y x y` and `x y y x y y x y y x y y`; all six rules have integer
-coefficients and leading coefficient one. The words containing none of the six leading words are
-at most six in each length, there are none of length fifteen, and every product of a reduced word
-with `x` or `y` is rewritten to an integer combination of reduced words. Hence the products of each
+For $`(x + y)^5 = 0`, use the degree-lexicographic order with $`y < x` instead. Expanding the fifth
+power leaves the seven surviving words of length five, which give a rule for $`x y x y x`. Comparing
+the ways of rewriting overlapping leading words gives three more rules, for the words
+$`x y x y y x`, $`x y y x y y x y x y` and $`x y y x y y x y y x y y`; all six rules have integer
+coefficients and leading coefficient one. The words containing none of the six leading words are at
+most six in each length, there are none of length fifteen, and every product of a reduced word with
+$`x` or $`y` is rewritten to an integer combination of reduced words. Hence the products of each
 length lie in the integer span of the reduced words of that length, and those of length fifteen
 vanish.
 
-For `(x + y) ^ 4 = 0`, use the degree-lexicographic order with `y < x`. Expanding the fourth power
-leaves the five surviving words of length four, which give a rule for `x y x y`; its overlap with
-`y y y` gives one more rule, for `x y y x y y`. The reduced words number `2, 3, 4, 4, 4, 3, 2, 1`
+For $`(x + y)^4 = 0`, use the degree-lexicographic order with $`y < x`. Expanding the fourth power
+leaves the five surviving words of length four, which give a rule for $`x y x y`; its overlap with
+$`y y y` gives one more rule, for $`x y y x y y`. The reduced words number $`2, 3, 4, 4, 4, 3, 2, 1`
 in the lengths one to eight, and there are none of length nine.
 
-These are the relations satisfied at the branch node of the `E₆`, `E₇` and `E₈` diagrams by the
-backtracks into their arms of lengths one and two, in the preprojective algebra: the backtrack into
-the third arm, of length two for `E₆`, three for `E₇` and four for `E₈`, is `-(x + y)`.
+These are the relations satisfied at the branch node of the $`E_6`, $`E_7` and $`E_8` diagrams by
+the backtracks into their arms of lengths one and two, in the preprojective algebra: the backtrack
+into the third arm, of length two for $`E_6`, three for $`E_7` and four for $`E_8`, is $`-(x + y)`.
 
-For `(x + y) ^ 4 = 0` the reduced words also control the cyclic quotient `A / [A, A]` of the
-ambient ring: if `x`, `y`, `y ^ 2`, `(x + y) ^ 2` and `(x + y) ^ 3` are sums of commutators and `2`
-and `3` are units, then so is every product of a positive number of factors from `{x, y}`. Since
-`(x + y) ^ 3 = 0` implies `(x + y) ^ 4 = 0`, this also covers the cube-zero case. This is the step
-at the branch node in the vanishing of the cyclic quotient of the `E₆` and `E₇` preprojective
+For $`(x + y)^4 = 0` the reduced words also control the cyclic quotient $`A / [A, A]` of the
+ambient ring: if $`x`, $`y`, $`y^2`, $`(x + y)^2` and $`(x + y)^3` are sums of commutators and $`2`
+and $`3` are units, then so is every product of a positive number of factors from $`\{x, y\}`. Since
+$`(x + y)^3 = 0` implies $`(x + y)^4 = 0`, this also covers the cube-zero case. This is the step
+at the branch node in the vanishing of the cyclic quotient of the $`E_6` and $`E_7` preprojective
 algebras in positive degrees.
 
-For `(x + y) ^ 5 = 0` the same holds if `x`, `y`, `y ^ 2` and the powers `(x + y) ^ j` for
-`2 ≤ j < 5` are sums of commutators and `2`, `3` and `5` are units. In each length, the commutators
-of `x` and of `y` with the reduced words of the previous length, rewritten into reduced words, and
-in lengths at most four the hypotheses, are integer relations among the reduced words modulo
-`[A, A]`. In every length from one to fourteen they express `1`, `2`, `3` or `5` times each reduced
-word as a sum of commutators: the factor `5` occurs for `x y x y y`, through the expansion of
-`(x + y) ^ 5` itself. This is the step at the branch node for the `E₈` preprojective algebra.
+For $`(x + y)^5 = 0` the same holds if $`x`, $`y`, $`y^2` and the powers $`(x + y)^j` for
+$`2 \le j < 5` are sums of commutators and $`2`, $`3` and $`5` are units. In each length, the
+commutators of $`x` and of $`y` with the reduced words of the previous length, rewritten into
+reduced words, and in lengths at most four the hypotheses, are integer relations among the reduced
+words modulo $`[A, A]`. In every length from one to fourteen they express $`1`, $`2`, $`3` or $`5`
+times each reduced word as a sum of commutators: the factor $`5` occurs for $`x y x y y`, through
+the expansion of $`(x + y)^5` itself. This is the step at the branch node for the $`E_8`
+preprojective algebra.
 
 ## Main results
 
-* `TauCeti.span_pair_pow_six_eq_bot`: if `x ^ 2 = 0`, `y ^ 3 = 0` and `(x + y) ^ 3 = 0`, then the
-  sixth power of the span of `{x, y}` is zero.
-* `TauCeti.mem_commutatorSubmodule_of_mem_span_pair_pow_of_add_pow_four`: if `x ^ 2 = 0`,
-  `y ^ 3 = 0` and `(x + y) ^ 4 = 0`, if `x`, `y`, `y ^ 2`, `(x + y) ^ 2` and `(x + y) ^ 3` are sums
-  of commutators, and if `2` and `3` are units, then every product of a positive number of factors
-  from `{x, y}` is a sum of commutators.
-* `TauCeti.mem_commutatorSubmodule_of_mem_span_pair_pow_of_add_pow_three`: the same conclusion if
-  `(x + y) ^ 3 = 0`, assuming only `x`, `y`, `y ^ 2` and `(x + y) ^ 2` are sums of commutators.
-* `TauCeti.span_pair_pow_fifteen_eq_bot`: if `x ^ 2 = 0`, `y ^ 3 = 0` and `(x + y) ^ 5 = 0`, then
-  the fifteenth power of the span of `{x, y}` is zero.
-* `TauCeti.mem_commutatorSubmodule_of_mem_span_pair_pow_of_add_pow_five`: if moreover `x`, `y`,
-  `y ^ 2`, `(x + y) ^ 2`, `(x + y) ^ 3` and `(x + y) ^ 4` are sums of commutators and `2`, `3` and
-  `5` are units, then every product of a positive number of factors from `{x, y}` is a sum of
+* {forward}`TauCeti.span_pair_pow_six_eq_bot`: if $`x^2 = 0`, $`y^3 = 0` and $`(x + y)^3 = 0`, then
+  the sixth power of the span of $`\{x, y\}` is zero.
+* {forward}`TauCeti.mem_commutatorSubmodule_of_mem_span_pair_pow_of_add_pow_four`: if $`x^2 = 0`,
+  $`y^3 = 0` and $`(x + y)^4 = 0`, if $`x`, $`y`, $`y^2`, $`(x + y)^2` and $`(x + y)^3` are sums
+  of commutators, and if $`2` and $`3` are units, then every product of a positive number of factors
+  from $`\{x, y\}` is a sum of commutators.
+* {forward}`TauCeti.mem_commutatorSubmodule_of_mem_span_pair_pow_of_add_pow_three`: the same
+  conclusion if $`(x + y)^3 = 0`, assuming only $`x`, $`y`, $`y^2` and $`(x + y)^2` are sums of
   commutators.
+* {forward}`TauCeti.span_pair_pow_fifteen_eq_bot`: if $`x^2 = 0`, $`y^3 = 0` and $`(x + y)^5 = 0`,
+  then the fifteenth power of the span of $`\{x, y\}` is zero.
+* {forward}`TauCeti.mem_commutatorSubmodule_of_mem_span_pair_pow_of_add_pow_five`: if moreover $`x`,
+  $`y`, $`y^2`, $`(x + y)^2`, $`(x + y)^3` and $`(x + y)^4` are sums of commutators and $`2`, $`3`
+  and $`5` are units, then every product of a positive number of factors from $`\{x, y\}` is a sum
+  of commutators.
 -/
 
 public section
@@ -97,9 +100,9 @@ open scoped Pointwise
 
 variable {R A : Type*} [CommSemiring R] [Ring A] [Algebra R A] {x y : A}
 
-/-- The reduced words of length `t + 1` for the rewriting rules `x x ↦ 0`, `y y y ↦ 0`,
-`y y x ↦ -(y x y + x y y + x y x)` and `y x y x ↦ x y x y`: the words containing none of the four
-leading words. There are none of length six. -/
+/-- The reduced words of length $`t + 1` for the rewriting rules $`x x \mapsto 0`,
+$`y y y \mapsto 0`, $`y y x \mapsto -(y x y + x y y + x y x)` and $`y x y x \mapsto x y x y`: the
+words containing none of the four leading words. There are none of length six. -/
 private def cubeZeroWords (x y : A) : ℕ → Set A
   | 0 => {x, y}
   | 1 => {x * y, y * x, y * y}
@@ -108,8 +111,8 @@ private def cubeZeroWords (x y : A) : ℕ → Set A
   | 4 => {x * y * x * y * y}
   | _ => ∅
 
-/-- If `x ^ 2 = 0`, `y ^ 3 = 0` and `(x + y) ^ 3 = 0`, every product of `t + 1` factors from
-`{x, y}` is an integer combination of the reduced words of length `t + 1`. -/
+/-- If $`x^2 = 0`, $`y^3 = 0` and $`(x + y)^3 = 0`, every product of $`t + 1` factors from
+$`\{x, y\}` is an integer combination of the reduced words of length $`t + 1`. -/
 private theorem span_pair_pow_succ_le_span_cubeZeroWords (hx : x ^ 2 = 0) (hy : y ^ 3 = 0)
     (hxy : (x + y) ^ 3 = 0) (t : ℕ) :
     span ℤ {x, y} ^ (t + 1) ≤ span ℤ (cubeZeroWords x y t) := by
@@ -149,8 +152,8 @@ private theorem span_pair_pow_succ_le_span_cubeZeroWords (hx : x ^ 2 = 0) (hy : 
       simp [cubeZeroWords]
   exact span_pow_succ_le_span_of_forall_mul_mem subset_span hS t
 
-/-- **A square-zero and a cube-zero element with a cube-zero sum.** If `x ^ 2 = 0`, `y ^ 3 = 0`
-and `(x + y) ^ 3 = 0`, then every product of six factors from `{x, y}` vanishes. -/
+/-- *A square-zero and a cube-zero element with a cube-zero sum.* If $`x^2 = 0`, $`y^3 = 0`
+and $`(x + y)^3 = 0`, then every product of six factors from $`\{x, y\}` vanishes. -/
 theorem span_pair_pow_six_eq_bot (hx : x ^ 2 = 0) (hy : y ^ 3 = 0) (hxy : (x + y) ^ 3 = 0) :
     span R {x, y} ^ 6 = ⊥ := by
   -- There are no reduced words of length six.
@@ -158,10 +161,10 @@ theorem span_pair_pow_six_eq_bot (hx : x ^ 2 = 0) (hy : y ^ 3 = 0) (hxy : (x + y
     le_bot_iff.1 <| (span_pair_pow_succ_le_span_cubeZeroWords hx hy hxy 5).trans_eq span_empty
   simpa only [span_pow, span_eq_bot] using h6
 
-/-- The reduced words of length `t + 1` for the rewriting rules `x x ↦ 0`, `y y y ↦ 0`,
-`x y x y ↦ -(x y y x + y x y x + y x y y + y y x y)` and
-`x y y x y y ↦ y x y y x y - y y x y y x`: the words containing none of the four leading words.
-There are none of length nine. -/
+/-- The reduced words of length $`t + 1` for the rewriting rules $`x x \mapsto 0`,
+$`y y y \mapsto 0`, $`x y x y \mapsto -(x y y x + y x y x + y x y y + y y x y)` and
+$`x y y x y y \mapsto y x y y x y - y y x y y x`: the words containing none of the four leading
+words. There are none of length nine. -/
 private def quarticWords (x y : A) : ℕ → Set A
   | 0 => {x, y}
   | 1 => {x * y, y * x, y * y}
@@ -173,8 +176,8 @@ private def quarticWords (x y : A) : ℕ → Set A
   | 7 => {y * y * x * y * y * x * y * x}
   | _ => ∅
 
-/-- The rewriting rules for `x ^ 2 = 0`, `y ^ 3 = 0` and `(x + y) ^ 4 = 0`, applied after an
-arbitrary left factor `a`. The third is the expansion of `(x + y) ^ 4` and the fourth is an integer
+/-- The rewriting rules for $`x^2 = 0`, $`y^3 = 0` and $`(x + y)^4 = 0`, applied after an
+arbitrary left factor $`a`. The third is the expansion of $`(x + y)^4` and the fourth is an integer
 combination of instances of the first three. -/
 private theorem quartic_rewriting_rules (hx : x ^ 2 = 0) (hy : y ^ 3 = 0) (hxy : (x + y) ^ 4 = 0) :
     (∀ a : A, a * x * x = 0) ∧ (∀ a : A, a * y * y * y = 0) ∧
@@ -197,8 +200,8 @@ private theorem quartic_rewriting_rules (hx : x ^ 2 = 0) (hy : y ^ 3 = 0) (hxy :
   simp only [add_mul, neg_mul, ← mul_assoc, r₁, zero_add, add_zero]
   noncomm_ring
 
-/-- The expansion of `(x + y) ^ 4` for `x ^ 2 = 0` and `y ^ 3 = 0`, with the words containing
-`x x` or `y y y` removed, the left-factor-free case of `quartic_rewriting_rules`. -/
+/-- The expansion of $`(x + y)^4` for $`x^2 = 0` and $`y^3 = 0`, with the words containing
+$`x x` or $`y y y` removed, the left-factor-free case of {name}`quartic_rewriting_rules`. -/
 private theorem quartic_expansion_eq_zero (hx : x ^ 2 = 0) (hy : y ^ 3 = 0)
     (hxy : (x + y) ^ 4 = 0) :
     x * y * x * y + x * y * y * x + y * x * y * x + y * x * y * y + y * y * x * y = 0 := by
@@ -207,8 +210,8 @@ private theorem quartic_expansion_eq_zero (hx : x ^ 2 = 0) (hy : y ^ 3 = 0)
   linear_combination (norm := skip) h
   noncomm_ring
 
-/-- If `x ^ 2 = 0`, `y ^ 3 = 0` and `(x + y) ^ 4 = 0`, every product of `t + 1` factors from
-`{x, y}` is an integer combination of the reduced words of length `t + 1`. -/
+/-- If $`x^2 = 0`, $`y^3 = 0` and $`(x + y)^4 = 0`, every product of $`t + 1` factors from
+$`\{x, y\}` is an integer combination of the reduced words of length $`t + 1`. -/
 private theorem span_pair_pow_succ_le_span_quarticWords (hx : x ^ 2 = 0) (hy : y ^ 3 = 0)
     (hxy : (x + y) ^ 4 = 0) (t : ℕ) :
     span ℤ {x, y} ^ (t + 1) ≤ span ℤ (quarticWords x y t) := by
@@ -240,9 +243,9 @@ private theorem span_pair_pow_succ_le_span_quarticWords (hx : x ^ 2 = 0) (hy : y
       simp [quarticWords]
   exact span_pow_succ_le_span_of_forall_mul_mem subset_span hS t
 
-/-- The reduced words `quarticWords x y` of lengths one to three lie in the commutator submodule,
-given `x ^ 2 = 0`, `y ^ 3 = 0`, that `2` and `3` are units, and that `x`, `y`, `y ^ 2`,
-`(x + y) ^ 2` and `(x + y) ^ 3` lie in the commutator submodule. -/
+/-- The reduced words {lean}`quarticWords x y` of lengths one to three lie in the commutator
+submodule, given $`x^2 = 0`, $`y^3 = 0`, that $`2` and $`3` are units, and that {lean}`x`,
+{lean}`y`, $`y^2`, $`(x + y)^2` and $`(x + y)^3` lie in the commutator submodule. -/
 private theorem forall_mem_commutatorSubmodule_quarticWords_lengths_one_to_three {k : Type*}
     [Semiring k] [Module k A] (hx : x ^ 2 = 0) (hy : y ^ 3 = 0)
     (h2 : IsUnit (2 : k)) (h3 : IsUnit (3 : k)) (hx₀ : x ∈ commutatorSubmodule k A)
@@ -293,8 +296,8 @@ private theorem forall_mem_commutatorSubmodule_quarticWords_lengths_one_to_three
       exact mul_mem_commutatorSubmodule_comm.2 hxyy
     · exact mul_mem_commutatorSubmodule_comm.2 (by rw [← mul_assoc]; exact hxyy)
 
-/-- The reduced words `quarticWords x y` of length four lie in the commutator submodule, given
-`x ^ 2 = 0`, `y ^ 3 = 0`, `(x + y) ^ 4 = 0` and that `2` is a unit. -/
+/-- The reduced words {lean}`quarticWords x y` of length four lie in the commutator submodule, given
+$`x^2 = 0`, $`y^3 = 0`, $`(x + y)^4 = 0` and that $`2` is a unit. -/
 private theorem forall_mem_commutatorSubmodule_quarticWords_length_four {k : Type*} [Semiring k]
     [Module k A] (hx : x ^ 2 = 0) (hy : y ^ 3 = 0) (hxy : (x + y) ^ 4 = 0)
     (h2 : IsUnit (2 : k)) :
@@ -327,8 +330,8 @@ private theorem forall_mem_commutatorSubmodule_quarticWords_length_four {k : Typ
   simp only [quarticWords, Set.forall_mem_insert, Set.forall_mem_singleton]
   exact ⟨hxyyx, hyxyx, hyxyy, hyyxy⟩
 
-/-- The reduced words `quarticWords x y` of lengths five and six lie in the commutator submodule,
-given `x ^ 2 = 0`, `y ^ 3 = 0` and `(x + y) ^ 4 = 0`. -/
+/-- The reduced words {lean}`quarticWords x y` of lengths five and six lie in the commutator
+submodule, given $`x^2 = 0`, $`y^3 = 0` and $`(x + y)^4 = 0`. -/
 private theorem forall_mem_commutatorSubmodule_quarticWords_lengths_five_six {k : Type*}
     [Semiring k] [Module k A] (hx : x ^ 2 = 0) (hy : y ^ 3 = 0) (hxy : (x + y) ^ 4 = 0) :
     (∀ b ∈ quarticWords x y 4, b ∈ commutatorSubmodule k A) ∧
@@ -374,8 +377,8 @@ private theorem forall_mem_commutatorSubmodule_quarticWords_lengths_five_six {k 
   · exact ⟨mul_mem_commutatorSubmodule_comm.2 (by simp only [← mul_assoc, hxx, zero_mul, zero_mem]),
       mul_mem_commutatorSubmodule_comm.2 (by simpa only [mul_assoc] using hyyxyyx), hyyxyyx⟩
 
-/-- The reduced words `quarticWords x y` of lengths seven and eight lie in the commutator submodule,
-given `x ^ 2 = 0`, `y ^ 3 = 0`, `(x + y) ^ 4 = 0` and that `2` is a unit. -/
+/-- The reduced words {lean}`quarticWords x y` of lengths seven and eight lie in the commutator
+submodule, given $`x^2 = 0`, $`y^3 = 0`, $`(x + y)^4 = 0` and that $`2` is a unit. -/
 private theorem forall_mem_commutatorSubmodule_quarticWords_lengths_seven_eight {k : Type*}
     [Semiring k] [Module k A] (hx : x ^ 2 = 0) (hy : y ^ 3 = 0) (hxy : (x + y) ^ 4 = 0)
     (h2 : IsUnit (2 : k)) :
@@ -419,18 +422,18 @@ private theorem forall_mem_commutatorSubmodule_quarticWords_lengths_seven_eight 
       mul_mem_commutatorSubmodule_comm.2 (by simp only [← mul_assoc, hyyy, zero_mul, zero_mem])⟩
   · exact hyyxyyxyx
 
-/-- **Words in a square-zero and a cube-zero element with a fourth-power-zero sum are sums of
-commutators.** Let `x ^ 2 = 0`, `y ^ 3 = 0` and `(x + y) ^ 4 = 0`, and suppose that `x`, `y`,
-`y ^ 2`, `(x + y) ^ 2` and `(x + y) ^ 3` lie in the commutator submodule `[B, B]`. If `2` and `3`
-are units in `k`, then every product of a positive number of factors from `{x, y}` lies in
-`[B, B]`.
+/-- *Words in a square-zero and a cube-zero element with a fourth-power-zero sum are sums of
+commutators.* Let $`x^2 = 0`, $`y^3 = 0` and $`(x + y)^4 = 0`, and suppose that {lean}`x`,
+{lean}`y`, $`y^2`, $`(x + y)^2` and $`(x + y)^3` lie in the commutator submodule $`[B, B]`. If $`2`
+and $`3` are units in {lean}`k`, then every product of a positive number of factors from $`\{x, y\}`
+lies in $`[B, B]`.
 
-Up to rotation, the reduced words not containing `x x` or `y y y` cyclically are the products of
-the blocks `a = x y` and `b = x y y`. Twice `a` is `(x + y) ^ 2 - y ^ 2` up to commutators, three
-times `b` is `(x + y) ^ 3` up to commutators and `x y x`, and twice `a a` is a sum of commutators
-by the expansion of `(x + y) ^ 4`; these are the places where `2` and `3` must be units.
-Multiplying that expansion on the left by `y - x`, `y y`, `x y y` and `x y y x` gives `a b`,
-`b b`, `a a b` and twice `a b b`. -/
+Up to rotation, the reduced words not containing $`x x` or $`y y y` cyclically are the products of
+the blocks $`a = x y` and $`b = x y y`. Twice $`a` is $`(x + y)^2 - y^2` up to commutators, three
+times $`b` is $`(x + y)^3` up to commutators and $`x y x`, and twice $`a a` is a sum of commutators
+by the expansion of $`(x + y)^4`; these are the places where $`2` and $`3` must be units.
+Multiplying that expansion on the left by $`y - x`, $`y y`, $`x y y` and $`x y y x` gives $`a b`,
+$`b b`, $`a a b` and twice $`a b b`. -/
 theorem mem_commutatorSubmodule_of_mem_span_pair_pow_of_add_pow_four {B : Type*} [Ring B]
     {k : Type*} [Semiring k] [Module k B] {x y : B} (h2 : IsUnit (2 : k)) (h3 : IsUnit (3 : k))
     (hx : x ^ 2 = 0) (hy : y ^ 3 = 0) (hxy : (x + y) ^ 4 = 0) (hx₀ : x ∈ commutatorSubmodule k B)
@@ -459,13 +462,13 @@ theorem mem_commutatorSubmodule_of_mem_span_pair_pow_of_add_pow_four {B : Type*}
   | add a b _ _ ha hb => exact add_mem ha hb
   | smul n a _ ha => exact zsmul_mem_commutatorSubmodule ha n
 
-/-- **Words in a square-zero and a cube-zero element with a cube-zero sum are sums of
-commutators.** Let `x ^ 2 = 0`, `y ^ 3 = 0` and `(x + y) ^ 3 = 0`, and suppose that `x`, `y`,
-`y ^ 2` and `(x + y) ^ 2` lie in the commutator submodule `[B, B]`. If `2` and `3` are units in
-`k`, then every product of a positive number of factors from `{x, y}` lies in `[B, B]`.
+/-- *Words in a square-zero and a cube-zero element with a cube-zero sum are sums of commutators.*
+Let $`x^2 = 0`, $`y^3 = 0` and $`(x + y)^3 = 0`, and suppose that {lean}`x`, {lean}`y`, $`y^2` and
+$`(x + y)^2` lie in the commutator submodule $`[B, B]`. If $`2` and $`3` are units in {lean}`k`,
+then every product of a positive number of factors from $`\{x, y\}` lies in $`[B, B]`.
 
-This is the case `(x + y) ^ 3 = 0` of
-`mem_commutatorSubmodule_of_mem_span_pair_pow_of_add_pow_four`. -/
+This is the case $`(x + y)^3 = 0` of
+{name}`mem_commutatorSubmodule_of_mem_span_pair_pow_of_add_pow_four`. -/
 theorem mem_commutatorSubmodule_of_mem_span_pair_pow_of_add_pow_three {B : Type*} [Ring B]
     {k : Type*} [Semiring k] [Module k B] {x y : B} (h2 : IsUnit (2 : k)) (h3 : IsUnit (3 : k))
     (hx : x ^ 2 = 0) (hy : y ^ 3 = 0) (hxy : (x + y) ^ 3 = 0) (hx₀ : x ∈ commutatorSubmodule k B)
@@ -475,9 +478,9 @@ theorem mem_commutatorSubmodule_of_mem_span_pair_pow_of_add_pow_three {B : Type*
   mem_commutatorSubmodule_of_mem_span_pair_pow_of_add_pow_four h2 h3 hx hy
     (by rw [pow_succ, hxy, zero_mul]) hx₀ hy₀ hy₁ hs (hxy ▸ zero_mem _) hw
 
-/-- The rewriting rules for `x ^ 2 = 0`, `y ^ 3 = 0` and `(x + y) ^ 5 = 0` in the
-degree-lexicographic order with `y < x`, applied after an arbitrary left factor `a`. The third is
-the expansion of `(x + y) ^ 5`, and each later rule is an integer combination of instances of the
+/-- The rewriting rules for $`x^2 = 0`, $`y^3 = 0` and $`(x + y)^5 = 0` in the
+degree-lexicographic order with $`y < x`, applied after an arbitrary left factor $`a`. The third is
+the expansion of $`(x + y)^5`, and each later rule is an integer combination of instances of the
 previous ones. -/
 private theorem quintic_rewriting_rules (hx : x ^ 2 = 0) (hy : y ^ 3 = 0)
     (hxy : (x + y) ^ 5 = 0) :
@@ -521,7 +524,7 @@ private theorem quintic_rewriting_rules (hx : x ^ 2 = 0) (hy : y ^ 3 = 0)
   simp only [add_mul, neg_mul, ← mul_assoc, r₁, zero_add, add_zero]
   noncomm_ring
 
-/-- The rewriting rules of `quintic_rewriting_rules` with no left factor. -/
+/-- The rewriting rules of {name}`quintic_rewriting_rules` with no left factor. -/
 private theorem quintic_rewriting_rules_one (hx : x ^ 2 = 0) (hy : y ^ 3 = 0)
     (hxy : (x + y) ^ 5 = 0) :
     x * x = 0 ∧ y * y * y = 0 ∧
@@ -540,10 +543,9 @@ private theorem quintic_rewriting_rules_one (hx : x ^ 2 = 0) (hy : y ^ 3 = 0)
     by simpa only [one_mul] using r₂ 1, by simpa only [one_mul] using r₃ 1,
     by simpa only [one_mul] using r₄ 1, by simpa only [one_mul] using r₅ 1⟩
 
-/-- The reduced words of length `t + 1` for the rewriting rules of
-`quintic_rewriting_rules`: the words containing none of the six leading words `x x`, `y y y`,
-`x y x y x`, `x y x y y x`, `x y y x y y x y x y` and `x y y x y y x y y x y y`. There are none
-of length fifteen. -/
+/-- The reduced words of length $`t + 1` for the rewriting rules of {name}`quintic_rewriting_rules`:
+the words containing none of the six leading words $`x x`, $`y y y`, $`x y x y x`, $`x y x y y x`,
+$`x y y x y y x y x y` and $`x y y x y y x y y x y y`. There are none of length fifteen. -/
 private def quinticWords (x y : A) : ℕ → Set A
   | 0 => {x, y}
   | 1 => {x * y, y * x, y * y}
@@ -574,8 +576,8 @@ private def quinticWords (x y : A) : ℕ → Set A
   | 13 => {y * y * x * y * y * x * y * y * x * y * y * x * y * x}
   | _ => ∅
 
-/-- If `x ^ 2 = 0`, `y ^ 3 = 0` and `(x + y) ^ 5 = 0`, every product of `t + 1` factors from
-`{x, y}` is an integer combination of the reduced words of length `t + 1`. -/
+/-- If $`x^2 = 0`, $`y^3 = 0` and $`(x + y)^5 = 0`, every product of $`t + 1` factors from
+$`\{x, y\}` is an integer combination of the reduced words of length $`t + 1`. -/
 private theorem span_pair_pow_succ_le_span_quinticWords (hx : x ^ 2 = 0) (hy : y ^ 3 = 0)
     (hxy : (x + y) ^ 5 = 0) (t : ℕ) :
     span ℤ {x, y} ^ (t + 1) ≤ span ℤ (quinticWords x y t) := by
@@ -610,8 +612,8 @@ private theorem span_pair_pow_succ_le_span_quinticWords (hx : x ^ 2 = 0) (hy : y
       simp [quinticWords]
   exact span_pow_succ_le_span_of_forall_mul_mem subset_span hS t
 
-/-- **A square-zero and a cube-zero element with a fifth-power-zero sum.** If `x ^ 2 = 0`,
-`y ^ 3 = 0` and `(x + y) ^ 5 = 0`, then every product of fifteen factors from `{x, y}`
+/-- *A square-zero and a cube-zero element with a fifth-power-zero sum.* If $`x^2 = 0`,
+$`y^3 = 0` and $`(x + y)^5 = 0`, then every product of fifteen factors from $`\{x, y\}`
 vanishes. -/
 theorem span_pair_pow_fifteen_eq_bot (hx : x ^ 2 = 0) (hy : y ^ 3 = 0) (hxy : (x + y) ^ 5 = 0) :
     span R {x, y} ^ 15 = ⊥ := by
@@ -620,9 +622,10 @@ theorem span_pair_pow_fifteen_eq_bot (hx : x ^ 2 = 0) (hy : y ^ 3 = 0) (hxy : (x
     le_bot_iff.1 <| (span_pair_pow_succ_le_span_quinticWords hx hy hxy 14).trans_eq span_empty
   simpa only [span_pow, span_eq_bot] using h15
 
-/-- The reduced words `quinticWords x y` of lengths one to three are killed by an additive map `f`
-that is invariant under rotation, given `x ^ 2 = 0` and `y ^ 3 = 0`, that `2` and `3` cancel in
-`f`, and that `f` vanishes on `x`, `y`, `y * y`, `(x + y) ^ 2` and `(x + y) ^ 3`. -/
+/-- The reduced words {lean}`quinticWords x y` of lengths one to three are killed by an additive map
+{lean}`f` that is invariant under rotation, given $`x^2 = 0` and $`y^3 = 0`, that $`2` and $`3`
+cancel in {lean}`f`, and that {lean}`f` vanishes on {lean}`x`, {lean}`y`, $`y \cdot y`, $`(x + y)^2`
+and $`(x + y)^3`. -/
 private theorem map_quinticWords_eq_zero_lengths_one_to_three {Q : Type*} [AddCommGroup Q]
     (f : A →+ Q) (hx : x ^ 2 = 0) (hy : y ^ 3 = 0)
     (hrot : ∀ a b : A, f (a * b) = f (b * a)) (hdiv₂ : ∀ {a : A}, ((2 : ℕ) : ℤ) • f a = 0 → f a = 0)
@@ -668,9 +671,9 @@ private theorem map_quinticWords_eq_zero_lengths_one_to_three {Q : Type*} [AddCo
     exact ⟨w₁, w₂, w₃, w₄⟩
   exact ⟨l₁, l₂, l₃⟩
 
-/-- The reduced words `quinticWords x y` of lengths four and five are killed by an additive map `f`
-that is invariant under rotation, given `x ^ 2 = 0`, `y ^ 3 = 0` and `(x + y) ^ 5 = 0`, that `2` and
-`5` cancel in `f`, and that `f` vanishes on `(x + y) ^ 4`. -/
+/-- The reduced words {lean}`quinticWords x y` of lengths four and five are killed by an additive
+map {lean}`f` that is invariant under rotation, given $`x^2 = 0`, $`y^3 = 0` and $`(x + y)^5 = 0`,
+that $`2` and $`5` cancel in {lean}`f`, and that {lean}`f` vanishes on $`(x + y)^4`. -/
 private theorem map_quinticWords_eq_zero_lengths_four_five {Q : Type*} [AddCommGroup Q] (f : A →+ Q)
     (hx : x ^ 2 = 0) (hy : y ^ 3 = 0) (hxy : (x + y) ^ 5 = 0)
     (hrot : ∀ a b : A, f (a * b) = f (b * a)) (hdiv₂ : ∀ {a : A}, ((2 : ℕ) : ℤ) • f a = 0 → f a = 0)
@@ -716,9 +719,9 @@ private theorem map_quinticWords_eq_zero_lengths_four_five {Q : Type*} [AddCommG
     exact ⟨w₂, w₅, w₃, w₄, w₆, w₁⟩
   exact ⟨l₄, l₅⟩
 
-/-- The reduced words `quinticWords x y` of lengths six and seven are killed by an additive map `f`
-that is invariant under rotation, given `x ^ 2 = 0`, `y ^ 3 = 0` and `(x + y) ^ 5 = 0`; no
-cancellation property or value of `f` is needed. -/
+/-- The reduced words {lean}`quinticWords x y` of lengths six and seven are killed by an additive
+map {lean}`f` that is invariant under rotation, given $`x^2 = 0`, $`y^3 = 0` and $`(x + y)^5 = 0`;
+no cancellation property or value of {lean}`f` is needed. -/
 private theorem map_quinticWords_eq_zero_lengths_six_seven {Q : Type*} [AddCommGroup Q] (f : A →+ Q)
     (hx : x ^ 2 = 0) (hy : y ^ 3 = 0) (hxy : (x + y) ^ 5 = 0)
     (hrot : ∀ a b : A, f (a * b) = f (b * a)) :
@@ -766,9 +769,9 @@ private theorem map_quinticWords_eq_zero_lengths_six_seven {Q : Type*} [AddCommG
     exact ⟨w₅, w₁, w₆, w₂, w₃, w₄⟩
   exact ⟨l₆, l₇⟩
 
-/-- The reduced words `quinticWords x y` of length eight are killed by an additive map `f` that is
-invariant under rotation, given `x ^ 2 = 0`, `y ^ 3 = 0` and `(x + y) ^ 5 = 0`, and that `2` cancels
-in `f`; no value of `f` is needed. -/
+/-- The reduced words {lean}`quinticWords x y` of length eight are killed by an additive map
+{lean}`f` that is invariant under rotation, given $`x^2 = 0`, $`y^3 = 0` and $`(x + y)^5 = 0`, and
+that $`2` cancels in {lean}`f`; no value of {lean}`f` is needed. -/
 private theorem map_quinticWords_eq_zero_length_eight {Q : Type*} [AddCommGroup Q] (f : A →+ Q)
     (hx : x ^ 2 = 0) (hy : y ^ 3 = 0) (hxy : (x + y) ^ 5 = 0)
     (hrot : ∀ a b : A, f (a * b) = f (b * a))
@@ -801,9 +804,9 @@ private theorem map_quinticWords_eq_zero_length_eight {Q : Type*} [AddCommGroup 
     exact ⟨w₂, w₃, w₄, w₅, w₆, w₁⟩
   exact l₈
 
-/-- The reduced words `quinticWords x y` of length nine are killed by an additive map `f` that is
-invariant under rotation, given `x ^ 2 = 0`, `y ^ 3 = 0` and `(x + y) ^ 5 = 0`, and that `3` cancels
-in `f`; no value of `f` is needed. -/
+/-- The reduced words {lean}`quinticWords x y` of length nine are killed by an additive map
+{lean}`f` that is invariant under rotation, given $`x^2 = 0`, $`y^3 = 0` and $`(x + y)^5 = 0`, and
+that $`3` cancels in {lean}`f`; no value of {lean}`f` is needed. -/
 private theorem map_quinticWords_eq_zero_length_nine {Q : Type*} [AddCommGroup Q] (f : A →+ Q)
     (hx : x ^ 2 = 0) (hy : y ^ 3 = 0) (hxy : (x + y) ^ 5 = 0)
     (hrot : ∀ a b : A, f (a * b) = f (b * a))
@@ -836,9 +839,9 @@ private theorem map_quinticWords_eq_zero_length_nine {Q : Type*} [AddCommGroup Q
     exact ⟨w₁, w₅, w₂, w₄, w₃, w₆⟩
   exact l₉
 
-/-- The reduced words `quinticWords x y` of lengths ten and eleven are killed by an additive map `f`
-that is invariant under rotation, given `x ^ 2 = 0`, `y ^ 3 = 0` and `(x + y) ^ 5 = 0`, and that `2`
-cancels in `f`; no value of `f` is needed. -/
+/-- The reduced words {lean}`quinticWords x y` of lengths ten and eleven are killed by an additive
+map {lean}`f` that is invariant under rotation, given $`x^2 = 0`, $`y^3 = 0` and $`(x + y)^5 = 0`,
+and that $`2` cancels in {lean}`f`; no value of {lean}`f` is needed. -/
 private theorem map_quinticWords_eq_zero_lengths_ten_eleven {Q : Type*} [AddCommGroup Q]
     (f : A →+ Q) (hx : x ^ 2 = 0) (hy : y ^ 3 = 0) (hxy : (x + y) ^ 5 = 0)
     (hrot : ∀ a b : A, f (a * b) = f (b * a))
@@ -888,9 +891,9 @@ private theorem map_quinticWords_eq_zero_lengths_ten_eleven {Q : Type*} [AddComm
     exact ⟨w₃, w₄, w₂, w₁⟩
   exact ⟨l₁₀, l₁₁⟩
 
-/-- The reduced words `quinticWords x y` of lengths twelve to fourteen are killed by an additive map
-`f` that is invariant under rotation, given `x ^ 2 = 0`, `y ^ 3 = 0` and `(x + y) ^ 5 = 0`, and that
-`2` cancels in `f`; no value of `f` is needed. -/
+/-- The reduced words {lean}`quinticWords x y` of lengths twelve to fourteen are killed by an
+additive map {lean}`f` that is invariant under rotation, given $`x^2 = 0`, $`y^3 = 0` and
+$`(x + y)^5 = 0`, and that $`2` cancels in {lean}`f`; no value of {lean}`f` is needed. -/
 private theorem map_quinticWords_eq_zero_lengths_twelve_to_fourteen {Q : Type*} [AddCommGroup Q]
     (f : A →+ Q) (hx : x ^ 2 = 0) (hy : y ^ 3 = 0) (hxy : (x + y) ^ 5 = 0)
     (hrot : ∀ a b : A, f (a * b) = f (b * a))
@@ -936,11 +939,11 @@ private theorem map_quinticWords_eq_zero_lengths_twelve_to_fourteen {Q : Type*} 
   exact ⟨l₁₂, l₁₃, l₁₄⟩
 
 
-/-- **Words in a square-zero and a cube-zero element with a fifth-power-zero sum are sums of
-commutators.** Let `x ^ 2 = 0`, `y ^ 3 = 0` and `(x + y) ^ 5 = 0`, and suppose that `x`, `y`,
-`y ^ 2` and the powers `(x + y) ^ j` for `2 ≤ j < 5` lie in the commutator submodule `[B, B]`. If
-`2`, `3` and `5` are units in `k`, then every product of a positive number of factors from
-`{x, y}` lies in `[B, B]`. -/
+/-- *Words in a square-zero and a cube-zero element with a fifth-power-zero sum are sums of
+commutators.* Let $`x^2 = 0`, $`y^3 = 0` and $`(x + y)^5 = 0`, and suppose that {lean}`x`,
+{lean}`y`, $`y^2` and the powers $`(x + y)^j` for $`2 \le j < 5` lie in the commutator submodule
+$`[B, B]`. If $`2`, $`3` and $`5` are units in {lean}`k`, then every product of a positive number of
+factors from $`\{x, y\}` lies in $`[B, B]`. -/
 theorem mem_commutatorSubmodule_of_mem_span_pair_pow_of_add_pow_five {B : Type*} [Ring B]
     {k : Type*} [Semiring k] [Module k B] {x y : B} (h2 : IsUnit (2 : k)) (h3 : IsUnit (3 : k))
     (h5 : IsUnit (5 : k)) (hx : x ^ 2 = 0) (hy : y ^ 3 = 0) (hxy : (x + y) ^ 5 = 0)

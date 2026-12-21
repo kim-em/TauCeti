@@ -13,63 +13,79 @@ public import TauCeti.Algebra.Algebra.PeriodicSequences
 import TauCeti.Algebra.Algebra.Pi
 import TauCeti.Data.Nat.Periodic.Basic
 import TauCeti.RingTheory.RootsOfUnity.NNRat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ring and algebra homomorphisms out of periodic sequences
 
-For a commutative semiring `R`, an `R`-algebra `S`, and the subalgebra
-`TauCeti.periodicSequences R S` of periodic sequences `ℕ → S`, this file studies homomorphisms out
-of `periodicSequences R S` into semirings without zero divisors.
+For a commutative semiring $`R`, an $`R`-algebra $`S`, and the subalgebra
+$`\operatorname{periodicSequences}(R, S)` ({name}`TauCeti.periodicSequences`) of periodic sequences
+$`\mathbb{N} \to S`, this file studies homomorphisms out of
+$`\operatorname{periodicSequences}(R, S)` into semirings without zero divisors.
 
-Any ring homomorphism `ψ` from `periodicSequences R S` to a semiring `D` with no zero divisors
-agrees on every finite family of periodic sequences with evaluation at a single index `k : ℕ`
-followed by the restriction of `ψ` to constants (`TauCeti.periodicSequences.exists_eq_eval`).
-Dually, any sequence of indices `a : ℕ → ℕ` such that, for every `n : ℕ`, `a m ≡ a n [MOD n !]` for
-all sufficiently large `m` defines a limit evaluation `R`-algebra homomorphism
-`TauCeti.periodicSequences.limEval a ha : periodicSequences R S →ₐ[R] S` evaluating each
-`n !`-periodic sequence at `a n` (`TauCeti.periodicSequences.limEval_apply_of_periodic`).
+Any ring homomorphism $`\psi` from $`\operatorname{periodicSequences}(R, S)` to a semiring $`D` with
+no zero divisors agrees on every finite family of periodic sequences with evaluation at a single
+index $`k : \mathbb{N}` followed by the restriction of $`\psi` to constants
+({forward}`TauCeti.periodicSequences.exists_eq_eval`). Dually, any sequence of indices
+$`a : \mathbb{N} \to \mathbb{N}` such that, for every $`n : \mathbb{N}`,
+$`a(m) \equiv a(n) \pmod{n!}` for all sufficiently large $`m` defines a limit evaluation
+$`R`-algebra homomorphism $`\operatorname{limEval}(a, \mathit{ha})` from
+$`\operatorname{periodicSequences}(R, S)` to $`S` evaluating each $`n!`-periodic sequence at $`a(n)`
+({forward}`TauCeti.periodicSequences.limEval_apply_of_periodic`).
 
 Combining these with the character index-sequence construction
-`TauCeti.exists_eventually_mod_of_isPrimitiveRoot` gives the Kummer-torsor universal property:
-given a ring homomorphism `f : S →+* D`, a map `s : D → E` into an integral domain `E`,
-multiplicative characters `ζ, r, u : Multiplicative ℚ≥0 →* E` with `ζ a` a primitive `a.den`-th
-root of unity, `r (ofAdd 1) ≠ 0`, and `u (ofAdd 1) = r (ofAdd 1)`, and periodic sequences `x n`
-lifting `k ↦ (ζ ^ k * r) n` along `s ∘ f`, there is a unique ring homomorphism
-`ϕ : periodicSequences R S →+* D` extending `f` on constants with `s (ϕ (x n)) = u n`
-(`TauCeti.periodicSequences.existsUnique_ringHom`). The same holds for `R`-algebra homomorphisms
-(`TauCeti.periodicSequences.existsUnique_algHom`).
+{name}`TauCeti.exists_eventually_mod_of_isPrimitiveRoot` gives the Kummer-torsor universal property:
+given a ring homomorphism $`f` from $`S` to $`D`, a map $`s : D \to E` into an integral domain $`E`,
+multiplicative characters $`\zeta, r, u` from $`\operatorname{Multiplicative}(\mathbb{Q}_{\ge 0})`
+to $`E` with $`\zeta a` a primitive $`\operatorname{den}(a)`-th root of unity,
+$`r(\operatorname{ofAdd}(1)) \ne 0`, and $`u(\operatorname{ofAdd}(1)) = r(\operatorname{ofAdd}(1))`,
+and periodic sequences $`x(n)` lifting $`k \mapsto (\zeta^k r)(n)` along $`s \circ f`, there is a
+unique ring homomorphism $`\phi` from $`\operatorname{periodicSequences}(R, S)` to $`D` extending
+$`f` on constants with $`s(\phi(x(n))) = u(n)`
+({forward}`TauCeti.periodicSequences.existsUnique_ringHom`). The same holds for $`R`-algebra
+homomorphisms ({forward}`TauCeti.periodicSequences.existsUnique_algHom`).
 
 These results provide the Kummer-torsor universal property of periodic sequences used to identify
-compatible root systems of units with points of `periodicSequences` in the toric-tower argument.
+compatible root systems of units with points of
+{forward_lean (ns := TauCeti.periodicSequences)}`periodicSequences` in the toric-tower argument.
 
 ## Main definitions
 
-* `TauCeti.periodicSequences.limEval`: given `a : ℕ → ℕ` with `a m ≡ a n [MOD n !]` eventually for
-  every `n : ℕ`, the limit evaluation `R`-algebra homomorphism `periodicSequences R S →ₐ[R] S`.
+* {forward}`TauCeti.periodicSequences.limEval`: given $`a : \mathbb{N} \to \mathbb{N}` with
+  $`a(m) \equiv a(n) \pmod{n!}` eventually for every $`n : \mathbb{N}`, the limit evaluation
+  $`R`-algebra homomorphism from $`\operatorname{periodicSequences}(R, S)` to $`S`.
 
 ## Main results
 
-* `TauCeti.periodicSequences.exists_eq_eval`: a ring homomorphism `ψ` from `periodicSequences R S`
-  into a semiring without zero divisors agrees on any finite family of periodic sequences with
-  evaluation at a single index `k : ℕ` followed by the restriction of `ψ` to constants.
-* `TauCeti.periodicSequences.limEval_apply_of_periodic`,
-  `TauCeti.periodicSequences.limEval_const`, `TauCeti.periodicSequences.limEval_comp_const`:
-  evaluation of `limEval a ha` on `n !`-periodic sequences and on constant sequences.
-* `TauCeti.periodicSequences.existsUnique_ringHom`: the Kummer-torsor universal property for ring
-  homomorphisms `periodicSequences R S →+* D`.
-* `TauCeti.periodicSequences.existsUnique_algHom`: the corresponding universal property for
-  `R`-algebra homomorphisms `periodicSequences R S →ₐ[R] D`.
+* {forward}`TauCeti.periodicSequences.exists_eq_eval`: a ring homomorphism $`\psi` from
+  $`\operatorname{periodicSequences}(R, S)` into a semiring without zero divisors agrees on any
+  finite family of periodic sequences with evaluation at a single index $`k : \mathbb{N}` followed
+  by the restriction of $`\psi` to constants.
+* {forward}`TauCeti.periodicSequences.limEval_apply_of_periodic`,
+  {forward}`TauCeti.periodicSequences.limEval_const`,
+  {forward}`TauCeti.periodicSequences.limEval_comp_const`: evaluation of
+  {forward}`TauCeti.periodicSequences.limEval` applied to $`a` and ha on $`n!`-periodic sequences
+  and on constant sequences.
+* {forward}`TauCeti.periodicSequences.existsUnique_ringHom`: the Kummer-torsor universal property
+  for ring homomorphisms from $`\operatorname{periodicSequences}(R, S)` to $`D`.
+* {forward}`TauCeti.periodicSequences.existsUnique_algHom`: the corresponding universal property for
+  $`R`-algebra homomorphisms from $`\operatorname{periodicSequences}(R, S)` to $`D`.
 
 ## References
 
-* P. Scholze, *p-adic Hodge theory for rigid-analytic varieties*, Forum Math. Pi 1 (2013),
+* P. Scholze, _p-adic Hodge theory for rigid-analytic varieties_, Forum Math. Pi 1 (2013),
   Lemmas 4.5 and 5.5.
-* B. Bhatt, M. Morrow, P. Scholze, *Integral p-adic Hodge theory*, Publ. Math. IHÉS 128 (2018),
+* B. Bhatt, M. Morrow, P. Scholze, _Integral p-adic Hodge theory_, Publ. Math. IHÉS 128 (2018),
   Lemma 7.3.
 * Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
   72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-  `src/Lib/PadicComparison/ToricTower.lean` (`New.Variety.periodicSeq.exists_eq_eval`,
-  `New.Variety.periodicSeq.existsUnique_hom`).
+  [src/Lib/PadicComparison/ToricTower.lean][ToricTower] (the source's version of
+  {forward}`TauCeti.periodicSequences.exists_eq_eval`, the source's uniqueness lemma for
+  homomorphisms).
+
+[ToricTower]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/ToricTower.lean
 -/
 
 public section
@@ -84,9 +100,10 @@ variable {R S D F : Type*} {ι : Sort*} [CommSemiring R] [Semiring S] [Algebra R
   [NoZeroDivisors D] [FunLike F (periodicSequences R S) D]
   [RingHomClass F (periodicSequences R S) D]
 
-/-- Any ring homomorphism `ψ` from `periodicSequences R S` into a semiring `D` without zero
-divisors agrees on every finite family `w : ι → periodicSequences R S` with evaluation at a single
-index `k : ℕ` followed by the restriction of `ψ` to constants. -/
+/-- Any ring homomorphism {lean}`ψ` from {lean}`periodicSequences R S` into a semiring {lean}`D`
+without zero divisors agrees on every finite family {lean}`w : ι → periodicSequences R S` with
+evaluation at a single index $`k : \mathbb{N}` followed by the restriction of {lean}`ψ` to
+constants. -/
 theorem exists_eq_eval [Finite ι] (ψ : F) (w : ι → periodicSequences R S) :
     ∃ k : ℕ, ∀ i : ι, ψ (w i) = ψ (const R S ((w i).val k)) := by
   by_cases hD : Nontrivial D
@@ -118,10 +135,11 @@ private theorem eventuallyEq_choose_apply {a : ℕ → ℕ}
     (fun _ ↦ y.val (a (exists_periodic_factorial y).choose)) =ᶠ[atTop] fun m ↦ y.val (a m) :=
   ((exists_periodic_factorial y).choose_spec.eventuallyEq_comp_of_eventually_mod (ha _)).symm
 
-/-- The limit evaluation `R`-algebra homomorphism `periodicSequences R S →ₐ[R] S` associated to a
-sequence of indices `a : ℕ → ℕ` such that, for every `n : ℕ`, `a m ≡ a n [MOD n !]` for all
-sufficiently large `m`. It evaluates each `n !`-periodic sequence at `a n`
-(`TauCeti.periodicSequences.limEval_apply_of_periodic`). -/
+/-- The limit evaluation {lean}`R`-algebra homomorphism {lean}`periodicSequences R S →ₐ[R] S`
+associated to a sequence of indices $`a : \mathbb{N} \to \mathbb{N}` such that, for every
+$`n : \mathbb{N}`, $`a(m) \equiv a(n) \pmod{n!}` for all sufficiently large $`m`. It evaluates each
+{forward_lean}`n !`-periodic sequence at $`a(n)`
+({forward}`TauCeti.periodicSequences.limEval_apply_of_periodic`). -/
 noncomputable def limEval (a : ℕ → ℕ)
     (ha : ∀ n : ℕ, ∀ᶠ m in atTop, a m % n ! = a n % n !) :
     periodicSequences R S →ₐ[R] S where
@@ -136,7 +154,8 @@ noncomputable def limEval (a : ℕ → ℕ)
       ((eventuallyEq_choose_apply ha y).add (eventuallyEq_choose_apply ha y')).symm
   commutes' _ := rfl
 
-/-- For an `n !`-periodic sequence `y`, `limEval a ha y` equals `y.val (a n)`. -/
+/-- For an {lean}`n !`-periodic sequence {lean}`y`, {lean}`limEval a ha y` equals
+{lean}`y.val (a n)`. -/
 theorem limEval_apply_of_periodic (a : ℕ → ℕ)
     (ha : ∀ n : ℕ, ∀ᶠ m in atTop, a m % n ! = a n % n !)
     {y : periodicSequences R S} {n : ℕ} (hn : Function.Periodic y.val n !) :
@@ -163,13 +182,15 @@ section Kummer
 variable {R S D E : Type*} [CommSemiring R] [Semiring S] [Algebra R S] [Semiring D]
   [NoZeroDivisors D] [CommRing E] [IsDomain E]
 
-/-- The Kummer-torsor universal property of `periodicSequences R S` for ring homomorphisms.
-Let `ζ`, `r`, `u` be multiplicative characters of `(ℚ≥0, +)` into an integral domain `E`, with
-`ζ a` a primitive `a.den`-th root of unity for every `a : ℚ≥0`, `r (ofAdd 1) ≠ 0`, and
-`u (ofAdd 1) = r (ofAdd 1)`. Given a ring homomorphism `f : S →+* D` into a semiring `D` without
-zero divisors, any map `s : D → E`, and periodic sequences `x n` satisfying
-`s (f ((x n).val k)) = (ζ ^ k * r) n` for all `n` and `k`, there is a unique ring homomorphism
-`ϕ : periodicSequences R S →+* D` extending `f` on constants with `s (ϕ (x n)) = u n` for all `n`.
+/-- The Kummer-torsor universal property of {lean}`periodicSequences R S` for ring homomorphisms.
+Let {lean}`ζ`, {lean}`r`, {lean}`u` be multiplicative characters of $`(\mathbb{Q}\ge0, +)` into an
+integral domain {lean}`E`, with $`\zeta a` a primitive $`\operatorname{den}(a)`-th root of unity for
+every $`a : \mathbb{Q}\ge0`, {lean}`r (ofAdd 1) ≠ 0`, and {lean}`u (ofAdd 1) = r (ofAdd 1)`. Given a
+ring homomorphism {lean}`f : S →+* D` into a semiring {lean}`D` without zero divisors, any map
+$`s : D \to E`, and periodic sequences $`x(n)` satisfying
+{lean}`∀ n k, s (f ((x n).val k)) = (ζ ^ k * r) n` for all $`n` and $`k`, there is a unique ring
+homomorphism $`\phi` from $`\operatorname{periodicSequences}(R, S)` to $`D` extending {lean}`f` on
+constants with $`s(\phi(x(n))) = u(n)` for all $`n`.
 -/
 theorem existsUnique_ringHom (f : S →+* D) (s : D → E) (ζ r u : Multiplicative ℚ≥0 →* E)
     (x : Multiplicative ℚ≥0 → periodicSequences R S)
@@ -203,10 +224,10 @@ theorem existsUnique_ringHom (f : S →+* D) (s : D → E) (ζ r u : Multiplicat
       rw [limEval_apply_of_periodic a ha_mod hper, h_mod n k h_exp, hper.map_mod_nat]
     simpa [hval] using hk0
 
-/-- The Kummer-torsor universal property of `periodicSequences R S` for `R`-algebra homomorphisms:
-under the hypotheses of `existsUnique_ringHom`, an `R`-algebra homomorphism `f : S →ₐ[R] D` extends
-uniquely to an `R`-algebra homomorphism `ϕ : periodicSequences R S →ₐ[R] D` satisfying
-`s (ϕ (x n)) = u n` for all `n`. -/
+/-- The Kummer-torsor universal property of {lean}`periodicSequences R S` for {lean}`R`-algebra
+homomorphisms: under the hypotheses of {name}`existsUnique_ringHom`, an {lean}`R`-algebra
+homomorphism {lean}`f : S →ₐ[R] D` extends uniquely to an {lean}`R`-algebra homomorphism $`\phi`
+from {lean}`periodicSequences R S` to {lean}`D` satisfying $`s(\phi(x(n))) = u(n)` for all $`n`. -/
 theorem existsUnique_algHom [Algebra R D] (f : S →ₐ[R] D) (s : D → E)
     (ζ r u : Multiplicative ℚ≥0 →* E) (x : Multiplicative ℚ≥0 → periodicSequences R S)
     (hx : ∀ (n : Multiplicative ℚ≥0) (k : ℕ), s (f ((x n).val k)) = (ζ ^ k * r) n)

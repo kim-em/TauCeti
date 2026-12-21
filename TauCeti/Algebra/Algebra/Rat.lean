@@ -6,25 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Algebra.Rat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational algebras
 
-The image of a ring homomorphism `ℚ →+* B` into a semiring is central, because every nonnegative
-rational number is a quotient of natural numbers, whose casts commute with everything, and the
-additive inverse of a central element is central. Hence such a homomorphism makes `B` a
-`ℚ`-algebra, even when `B` is not commutative. This is used, for instance, to view the target of
-a ring homomorphism out of a `ℚ`-algebra as a `ℚ`-algebra.
+The image of a ring homomorphism from $`\mathbb{Q}` to $`B` into a semiring is central, because
+every nonnegative rational number is a quotient of natural numbers, whose casts commute with
+everything, and the additive inverse of a central element is central. Hence such a homomorphism
+makes $`B` a $`\mathbb{Q}`-algebra, even when $`B` is not commutative. This is used, for instance,
+to view the target of a ring homomorphism out of a $`\mathbb{Q}`-algebra as a $`\mathbb{Q}`-algebra.
 
-The file also records that `2` is invertible in every `ℚ`-algebra, as a reducible non-instance
-for arguments that need to halve.
+The file also records that $`2` is invertible in every $`\mathbb{Q}`-algebra, as a reducible
+non-instance for arguments that need to halve.
 
 ## Main declarations
 
-* `RingHom.commute_apply_rat`: the image of a rational number commutes with every element.
-* `RingHom.toRatAlgebra`: the `ℚ`-algebra structure induced by a ring homomorphism `ℚ →+* B`.
-* `RingHom.algebraMap_toRatAlgebra`: its algebra map is the given homomorphism.
-* `TauCeti.invertibleTwoOfAlgebraRat`: `2` is invertible in every `ℚ`-algebra.
+* {forward}`RingHom.commute_apply_rat`: the image of a rational number commutes with every element.
+* {forward}`RingHom.toRatAlgebra`: the $`\mathbb{Q}`-algebra structure induced by a ring
+  homomorphism from $`\mathbb{Q}` to $`B`.
+* {forward}`RingHom.algebraMap_toRatAlgebra`: its algebra map is the given homomorphism.
+* {forward}`TauCeti.invertibleTwoOfAlgebraRat`: $`2` is invertible in every $`\mathbb{Q}`-algebra.
 -/
 
 public section
@@ -55,12 +59,12 @@ theorem commute_apply_rat (g : ℚ →+* B) (q : ℚ) (y : B) : Commute (g q) y 
         rw [mul_add, add_mul, (key (-q) (neg_nonneg.mpr hq)).eq, add_assoc]
       _ = y * g q := by simp [h0]
 
-/-- A ring homomorphism `ℚ →+* B` makes `B` a `ℚ`-algebra, since its image is central.
-See note [reducible non-instances]. -/
+/-- A ring homomorphism {lean}`ℚ →+* B` makes {lean}`B` a $`\mathbb{Q}`-algebra, since its image is
+central. See note \[reducible non-instances\]. -/
 abbrev toRatAlgebra (g : ℚ →+* B) : Algebra ℚ B :=
   g.toAlgebra' fun q y ↦ (g.commute_apply_rat q y).eq
 
-/-- The algebra map of `RingHom.toRatAlgebra g` is `g`. -/
+/-- The algebra map of {lean}`RingHom.toRatAlgebra g` is {lean}`g`. -/
 theorem algebraMap_toRatAlgebra (g : ℚ →+* B) :
     @algebraMap ℚ B _ _ g.toRatAlgebra = g :=
   rfl
@@ -69,8 +73,8 @@ end RingHom
 
 namespace TauCeti
 
-/-- `2` is invertible in a `ℚ`-algebra, being the image of the invertible rational `2`.
-See note [reducible non-instances]. -/
+/-- $`2` is invertible in a $`\mathbb{Q}`-algebra, being the image of the invertible rational $`2`.
+See note \[reducible non-instances\]. -/
 noncomputable abbrev invertibleTwoOfAlgebraRat (k : Type*) [Ring k] [Algebra ℚ k] :
     Invertible (2 : k) :=
   letI : Invertible (2 : ℚ) := invertibleOfNonzero (OfNat.ofNat_ne_zero 2)

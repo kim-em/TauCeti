@@ -17,60 +17,71 @@ import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.Algebra.Group.Pi.Units
 import Mathlib.RingTheory.Finiteness.Basic
 import TauCeti.RingTheory.IntegralClosure.IsIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subalgebras of product algebras
 
-This file collects structural results about subalgebras of product algebras `∀ i, B i` and `ι → K`.
+This file collects structural results about subalgebras of product algebras $`\prod_i B(i)` and
+$`\iota \to K`.
 
 ## Units in subalgebras of finite products
 
-Using `Subalgebra.isUnit_iff_isUnit_val_of_isIntegral` (from
-`TauCeti/RingTheory/IntegralClosure/IsIntegral/Basic.lean`), for a family `B : ι → Type*` of
-commutative `O`-algebras with `∀ i, B i` integral over `O` and `A : Subalgebra O (∀ i, B i)`,
-`y ∈ A` is a unit in `A` if and only if every coordinate `y i` is a unit in `B i`
-(`Subalgebra.isUnit_iff_forall_isUnit_apply_of_isIntegral`). When `ι` is finite and each `B i` is
-a finite `O`-module, the product `∀ i, B i` is finite and hence integral over `O`, yielding the
-finite-product criterion `Subalgebra.isUnit_iff_forall_isUnit_apply` and the homogeneous
-finite-product criterion `Subalgebra.isUnit_iff_isUnit_prod`.
+Using {name}`Subalgebra.isUnit_iff_isUnit_val_of_isIntegral` (from
+{module}`TauCeti.RingTheory.IntegralClosure.IsIntegral.Basic`), for a family
+$`B : \iota \to \operatorname{Type}` of commutative $`O`-algebras with $`\prod_i B(i)` integral over
+$`O` and $`A` an $`O`-subalgebra of $`\prod_i B(i)`, $`y \in A` is a unit in $`A` if and only if
+every coordinate $`y(i)` is a unit in $`B(i)`
+({forward}`Subalgebra.isUnit_iff_forall_isUnit_apply_of_isIntegral`). When $`\iota` is finite and
+each $`B(i)` is a finite $`O`-module, the product $`\prod_i B(i)` is finite and hence integral over
+$`O`, yielding the finite-product criterion {forward}`Subalgebra.isUnit_iff_forall_isUnit_apply` and
+the homogeneous finite-product criterion {forward}`Subalgebra.isUnit_iff_isUnit_prod`.
 
 ## Point-separating subalgebras of a finite product of a field
 
-For a field `K` and a finite type `ι`, a subalgebra of `ι → K` that separates the points of `ι`
-(Mathlib's `Set.SeparatesPoints`) is everything (`Subalgebra.eq_top_of_separatesPoints`). This
-is the finite, purely algebraic form of the Stone–Weierstrass theorem. The proof is Lagrange
-interpolation: for each `j ≠ i` some affine function of an element of the subalgebra is `1` at
-`i` and `0` at `j`, and the product of these is the indicator `Pi.single i 1` of `i`
-(`Subalgebra.single_one_mem_of_separatesPoints`).
+For a field $`K` and a finite type $`\iota`, a subalgebra of $`\iota \to K` that separates the
+points of $`\iota` (Mathlib's {name}`Set.SeparatesPoints`) is everything
+({forward}`Subalgebra.eq_top_of_separatesPoints`). This is the finite, purely algebraic form of the
+Stone–Weierstrass theorem. The proof is Lagrange interpolation: for each $`j \ne i` some affine
+function of an element of the subalgebra is $`1` at $`i` and $`0` at $`j`, and the product of these
+is the indicator {name}`Pi.single` (at $`i`, with value $`1`) of $`i`
+({forward}`Subalgebra.single_one_mem_of_separatesPoints`).
 
 ## Product subalgebras
 
-A subalgebra of a finite product `∀ i, B i` is the product (`Subalgebra.pi`) of its coordinate
-projections exactly when it contains the coordinate idempotents `Pi.single i 1`
-(`Subalgebra.eq_pi_map_evalAlgHom_iff`). For instance the subring `{(a, b) ∈ ℤ² | a ≡ b mod 2}` of
-`ℚ²` is not a product of subrings of the factors, since it does not contain `(1, 0)`.
+A subalgebra of a finite product $`\prod_i B(i)` is the product ({name}`Subalgebra.pi`) of its
+coordinate projections exactly when it contains the coordinate idempotents {name}`Pi.single` (at
+$`i`, with value $`1`) ({forward}`Subalgebra.eq_pi_map_evalAlgHom_iff`). For instance the subring
+$`\{(a, b) \in \mathbb{Z}^2 \mid a \equiv b \bmod 2\}` of $`\mathbb{Q}^2` is not a product of
+subrings of the factors, since it does not contain $`(1, 0)`.
 
 ## Main results
 
-* `Subalgebra.isUnit_iff_forall_isUnit_apply_of_isIntegral`: an element of a subalgebra of an
-  integral product algebra `∀ i, B i` is a unit if and only if all of its coordinates are units.
-* `Subalgebra.isUnit_iff_forall_isUnit_apply`: an element of a subalgebra of a finite product
-  `∀ i, B i` of finite `O`-algebras is a unit if and only if all of its coordinates are units.
-* `Subalgebra.isUnit_iff_isUnit_prod`: product criterion for units in a subalgebra of `ι → B` for
-  a finite `O`-algebra `B` (in particular `ι → O`).
-* `Subalgebra.supportedIdeal`: the ideal of elements of a subalgebra of `ι → R` vanishing off a
-  set `s`, with `Subalgebra.mem_supportedIdeal`, `Subalgebra.supportedIdeal_mono`,
-  `Subalgebra.supportedIdeal_empty`, and `Subalgebra.supportedIdeal_univ`.
-* `Subalgebra.mul_eq_smul_of_support_subset_singleton`: multiplication by an element vanishing off
-  `i` is the scalar action of evaluation at `i`.
-* `Subalgebra.exists_mem_supportedIdeal_singleton_apply_ne_zero`: over a domain, a subalgebra of
-  `ι → O` separating a point `x` of a finite `ι` from the others has an element vanishing off `x`
-  and not at `x`.
-* `Subalgebra.single_one_mem_of_separatesPoints`: a point-separating subalgebra of `ι → K`
-  contains every indicator `Pi.single i 1`.
-* `Subalgebra.eq_top_of_separatesPoints`: finite Stone–Weierstrass theorem.
-* `Subalgebra.eq_pi_map_evalAlgHom_iff`: a subalgebra of a finite product is the product of its
-  coordinate projections exactly when it contains every `Pi.single i 1`.
+* {forward}`Subalgebra.isUnit_iff_forall_isUnit_apply_of_isIntegral`: an element of a subalgebra of
+  an integral product algebra $`\prod_i B(i)` is a unit if and only if all of its coordinates are
+  units.
+* {forward}`Subalgebra.isUnit_iff_forall_isUnit_apply`: an element of a subalgebra of a finite
+  product $`\prod_i B(i)` of finite $`O`-algebras is a unit if and only if all of its coordinates
+  are units.
+* {forward}`Subalgebra.isUnit_iff_isUnit_prod`: product criterion for units in a subalgebra of
+  $`\iota \to B` for a finite $`O`-algebra $`B` (in particular $`\iota \to O`).
+* {forward}`Subalgebra.supportedIdeal`: the ideal of elements of a subalgebra of $`\iota \to R`
+  vanishing off a set $`s`, with {forward}`Subalgebra.mem_supportedIdeal`,
+  {forward}`Subalgebra.supportedIdeal_mono`, {forward}`Subalgebra.supportedIdeal_empty`, and
+  {forward}`Subalgebra.supportedIdeal_univ`.
+* {forward}`Subalgebra.mul_eq_smul_of_support_subset_singleton`: multiplication by an element
+  vanishing off $`i` is the scalar action of evaluation at $`i`.
+* {forward}`Subalgebra.exists_mem_supportedIdeal_singleton_apply_ne_zero`: over a domain, a
+  subalgebra of $`\iota \to O` separating a point $`x` of a finite $`\iota` from the others has an
+  element vanishing off $`x` and not at $`x`.
+* {forward}`Subalgebra.single_one_mem_of_separatesPoints`: a point-separating subalgebra of
+  $`\iota \to K` contains every indicator {name}`Pi.single` (at $`i`, with value $`1`).
+* {forward}`Subalgebra.eq_top_of_separatesPoints`: finite Stone–Weierstrass theorem.
+* {forward}`Subalgebra.eq_pi_map_evalAlgHom_iff`: a subalgebra of a finite product is the product of
+  its coordinate projections exactly when it contains every {name}`Pi.single` (at $`i`, with value
+  $`1`).
 -/
 
 public section
@@ -81,27 +92,27 @@ section IsUnit
 
 variable {O : Type*} [CommRing O]
 
-/-- **Units in a subalgebra of an integral product algebra**: if `∀ i, B i` is integral over `O`
-and `A : Subalgebra O (∀ i, B i)`, an element `y ∈ A` is a unit in `A` if and only if every
-coordinate `y i` is a unit in `B i`. -/
+/-- *Units in a subalgebra of an integral product algebra*: if {lean}`∀ i, B i` is integral over
+{lean}`O` and {lean}`A : Subalgebra O (∀ i, B i)`, an element $`y \in A` is a unit in {lean}`A` if
+and only if every coordinate $`y(i)` is a unit in $`B(i)`. -/
 theorem isUnit_iff_forall_isUnit_apply_of_isIntegral {ι : Type*} {B : ι → Type*}
     [∀ i, CommRing (B i)] [∀ i, Algebra O (B i)] [Algebra.IsIntegral O (∀ i, B i)]
     {A : Subalgebra O (∀ i, B i)} {y : A} :
     IsUnit y ↔ ∀ i : ι, IsUnit ((y : ∀ i, B i) i) :=
   isUnit_iff_isUnit_val_of_isIntegral.trans Pi.isUnit_iff
 
-/-- **Units in a subalgebra of a finite product**: for a finite index type `ι`, finite
-`O`-algebras `B i`, and a subalgebra `A : Subalgebra O (∀ i, B i)`, an element `y ∈ A` is a unit in
-`A` if and only if every coordinate `y i` is a unit in `B i`. -/
+/-- *Units in a subalgebra of a finite product*: for a finite index type {lean}`ι`, finite
+{lean}`O`-algebras $`B(i)`, and a subalgebra {lean}`A : Subalgebra O (∀ i, B i)`, an element
+$`y \in A` is a unit in {lean}`A` if and only if every coordinate $`y(i)` is a unit in $`B(i)`. -/
 theorem isUnit_iff_forall_isUnit_apply [Finite ι] {B : ι → Type*} [∀ i, CommRing (B i)]
     [∀ i, Algebra O (B i)] [∀ i, Module.Finite O (B i)] {A : Subalgebra O (∀ i, B i)} {y : A} :
     IsUnit y ↔ ∀ i : ι, IsUnit ((y : ∀ i, B i) i) := by
   have : Algebra.IsIntegral O (∀ i, B i) := Algebra.IsIntegral.of_finite O (∀ i, B i)
   exact isUnit_iff_forall_isUnit_apply_of_isIntegral
 
-/-- **Product criterion for units in a subalgebra of a finite product**: for a finite index type
-`ι`, a finite `O`-algebra `B`, and `A : Subalgebra O (ι → B)`, `y ∈ A` is a unit in `A` if and only
-if the product `∏ i, y i` is a unit in `B`. -/
+/-- *Product criterion for units in a subalgebra of a finite product*: for a finite index type
+{lean}`ι`, a finite {lean}`O`-algebra {lean}`B`, and {lean}`A : Subalgebra O (ι → B)`, $`y \in A` is
+a unit in {lean}`A` if and only if the product {lean}`∏ i, (y : ι → B) i` is a unit in {lean}`B`. -/
 theorem isUnit_iff_isUnit_prod [Fintype ι] {B : Type*} [CommRing B] [Algebra O B]
     [Module.Finite O B] {A : Subalgebra O (ι → B)} {y : A} :
     IsUnit y ↔ IsUnit (∏ i : ι, (y : ι → B) i) := by
@@ -113,7 +124,8 @@ section SupportedIdeal
 
 variable {R ι : Type*} [CommSemiring R]
 
-/-- The ideal of elements of a subalgebra `A` of `ι → R` that vanish off the set `s`. -/
+/-- The ideal of elements of a subalgebra {lean}`A` of $`\iota \to R` that vanish off the set
+{lean}`s`. -/
 def supportedIdeal (A : Subalgebra R (ι → R)) (s : Set ι) : Ideal A where
   carrier := {f | ∀ i ∉ s, (f : ι → R) i = 0}
   add_mem' {f g} hf hg i hi := by
@@ -162,8 +174,8 @@ theorem supportedIdeal_empty : A.supportedIdeal ∅ = ⊥ := by
 theorem supportedIdeal_univ : A.supportedIdeal Set.univ = ⊤ :=
   eq_top_iff.mpr fun _ _ ↦ mem_supportedIdeal.mpr fun i hi ↦ absurd (Set.mem_univ i) hi
 
-/-- Multiplication by an element of a subalgebra of `ι → R` vanishing off `i` is scalar
-multiplication by evaluation at `i`. -/
+/-- Multiplication by an element of a subalgebra of $`\iota \to R` vanishing off {lean}`i` is scalar
+multiplication by evaluation at {lean}`i`. -/
 theorem mul_eq_smul_of_support_subset_singleton {R ι : Type*} [CommSemiring R]
     (S : Subalgebra R (ι → R)) {i : ι} {b : S} (hb : ∀ j ≠ i, (b : ι → R) j = 0) (g : S) :
     b * g = (g : ι → R) i • b := by
@@ -177,7 +189,7 @@ theorem mul_eq_smul_of_support_subset_singleton {R ι : Type*} [CommSemiring R]
 variable {O X : Type*}
 
 variable [CommSemiring O] {A : Subalgebra O (X → O)} in
-/-- The functions vanishing at `x` form the kernel of evaluation at `x`. -/
+/-- The functions vanishing at {lean}`x` form the kernel of evaluation at {lean}`x`. -/
 theorem supportedIdeal_compl_singleton_eq_ker (x : X) :
     A.supportedIdeal {x}ᶜ =
       RingHom.ker ((Pi.evalAlgHom O (fun _ : X ↦ O) x).comp A.val : A →+* O) := by
@@ -185,8 +197,8 @@ theorem supportedIdeal_compl_singleton_eq_ker (x : X) :
   simp [RingHom.mem_ker]
 
 variable [CommRing O] {A : Subalgebra O (X → O)} in
-/-- If `A` separates `x` from every other point of `X`, the elements of `A` vanishing off `x` are
-exactly the annihilator of the kernel of evaluation at `x`. -/
+/-- If {lean}`A` separates {lean}`x` from every other point of {lean}`X`, the elements of {lean}`A`
+vanishing off {lean}`x` are exactly the annihilator of the kernel of evaluation at {lean}`x`. -/
 theorem supportedIdeal_singleton_eq_annihilator [IsDomain O] {x : X}
     (h : ∀ y ≠ x, ∃ f ∈ A, f x ≠ f y) :
     A.supportedIdeal {x} =
@@ -210,9 +222,9 @@ theorem supportedIdeal_singleton_eq_annihilator [IsDomain O] {x : X}
     exact (mul_eq_zero.mp hy').resolve_right (sub_ne_zero.mpr (Ne.symm hxy))
 
 variable [CommRing O] {A : Subalgebra O (X → O)} in
-/-- If `A` separates the point `x` of the finite type `X` from every other point, then some
-element of `A` vanishes off `x` but not at `x`. Over a field it can be scaled to the indicator of
-`x` (`Subalgebra.single_one_mem_of_separatesPoints`). -/
+/-- If {lean}`A` separates the point {lean}`x` of the finite type {lean}`X` from every other point,
+then some element of {lean}`A` vanishes off {lean}`x` but not at {lean}`x`. Over a field it can be
+scaled to the indicator of {lean}`x` ({forward}`Subalgebra.single_one_mem_of_separatesPoints`). -/
 theorem exists_mem_supportedIdeal_singleton_apply_ne_zero [Finite X] [IsDomain O] {x : X}
     (h : ∀ y ≠ x, ∃ f ∈ A, f x ≠ f y) :
     ∃ e ∈ A.supportedIdeal {x}, (e : X → O) x ≠ 0 := by
@@ -242,8 +254,8 @@ section SeparatesPoints
 
 variable {K ι : Type*} [Field K] [Finite ι] {S : Subalgebra K (ι → K)}
 
-/-- A subalgebra of `ι → K` that separates the points of the finite type `ι` contains the
-indicator function of each point. -/
+/-- A subalgebra of $`\iota \to K` that separates the points of the finite type {lean}`ι` contains
+the indicator function of each point. -/
 theorem single_one_mem_of_separatesPoints [DecidableEq ι]
     (h : (S : Set (ι → K)).SeparatesPoints) (i : ι) : Pi.single i (1 : K) ∈ S := by
   obtain ⟨e, he, hei⟩ := exists_mem_supportedIdeal_singleton_apply_ne_zero (x := i)
@@ -257,8 +269,8 @@ theorem single_one_mem_of_separatesPoints [DecidableEq ι]
     · simp [Pi.single_eq_of_ne hk, mem_supportedIdeal.mp he k hk]
   exact hsingle ▸ S.smul_mem e.property _
 
-/-- **Finite Stone–Weierstrass theorem.** A subalgebra of `ι → K` that separates the points of
-the finite type `ι` is `⊤`. -/
+/-- *Finite Stone–Weierstrass theorem.* A subalgebra of $`\iota \to K` that separates the points of
+the finite type {lean}`ι` is {lean}`(⊤ : Subalgebra K (ι → K))`. -/
 theorem eq_top_of_separatesPoints (h : (S : Set (ι → K)).SeparatesPoints) : S = ⊤ := by
   classical
   have := Fintype.ofFinite ι
@@ -275,9 +287,9 @@ section Product
 variable {R ι : Type*} [CommSemiring R] [Finite ι] {B : ι → Type*} [∀ i, Semiring (B i)]
   [∀ i, Algebra R (B i)]
 
-/-- **Product subalgebras of a finite product.** A subalgebra `S` of a finite product
-`∀ i, B i` is the product of its coordinate projections exactly when it contains the coordinate
-idempotents `Pi.single i 1`. -/
+/-- *Product subalgebras of a finite product.* A subalgebra {lean}`S` of a finite product
+{lean}`∀ i, B i` is the product of its coordinate projections exactly when it contains the
+coordinate idempotents {name}`Pi.single` (at $`i`, with value $`1`). -/
 theorem eq_pi_map_evalAlgHom_iff [DecidableEq ι] {S : Subalgebra R (∀ i, B i)} :
     S = pi Set.univ (fun i ↦ S.map (Pi.evalAlgHom R B i)) ↔ ∀ i, Pi.single i 1 ∈ S := by
   have := Fintype.ofFinite ι

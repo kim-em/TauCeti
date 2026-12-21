@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.Adjoin.FG
 public import TauCeti.Order.WellFounded.Basic
 
+set_option doc.verso true
+
 /-!
 # Natural-number filtrations from well-founded adjoin conditions
 

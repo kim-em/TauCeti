@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Algebra.Frobenius.Basic
 
+set_option doc.verso true
+
 /-!
 # Symmetric algebras and inner Nakayama automorphisms
 
@@ -16,7 +18,7 @@ the given Frobenius functional to a symmetric one.
 
 ## References
 
-* T. Y. Lam, *Lectures on modules and rings*, Section 16.
+* T. Y. Lam, _Lectures on modules and rings_, Section 16.
 -/
 
 public section

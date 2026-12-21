@@ -13,105 +13,122 @@ import Mathlib.Tactic.LinearCombination
 import TauCeti.Data.Fin.Basic
 import TauCeti.LinearAlgebra.Trace.Pi
 import TauCeti.LinearAlgebra.Trace.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The compact Albert algebra
 
-The **compact Albert algebra** is the Jordan algebra `H₃(𝕆)` of `3 × 3` Hermitian matrices over the
-real division octonions `TauCeti.DivisionOctonionReal`,
+The *compact Albert algebra* is the Jordan algebra $`H_3(\mathbb{O})` of $`3 \times 3` Hermitian
+matrices over the real division octonions {name}`TauCeti.DivisionOctonionReal`,
 
-`⟦d, x⟧ = [[d 0, x 2, star (x 1)], [star (x 2), d 1, x 0], [x 1, star (x 0), d 2]]`,
+$`[\![d, x]\!] = \begin{pmatrix} d(0) & x(2) & \operatorname{star}(x(1)) \\ \operatorname{star}(x(2)) & d(1) & x(0) \\ x(1) & \operatorname{star}(x(0)) & d(2) \end{pmatrix}`,
 
-under the symmetrized product `A ∘ B = ½ (A B + B A)`. It is the exceptional **formally real**
-Jordan algebra, the one whose derivation algebra is the compact real form of `F₄`, and it is a
-different real form from the split Albert algebra `TauCeti.AlbertAlgebra ℝ` built on the split
-octonions.
+under the symmetrized product $`A \circ B = \tfrac{1}{2}(A B + B A)`. It is the exceptional
+*formally real* Jordan algebra, the one whose derivation algebra is the compact real form of $`F_4`,
+and it is a different real form from the split Albert algebra
+{name (scope := "TauCeti.Algebra.AlbertAlgebra.Basic")}`TauCeti.AlbertAlgebra` over $`\mathbb{R}`
+built on the split octonions.
 
-The construction makes sense over any commutative ring `R` in which `2` is invertible, with the
-octonions replaced by the Cayley–Dickson double `CayleyDickson ℍ[R]` of Hamilton's quaternions over
-`R`, and it is carried out at that generality as `TauCeti.CompactAlbertAlgebra R`; the compact
-Albert algebra is `CompactAlbertAlgebra ℝ`. A Hermitian matrix is recorded by its scalar diagonal
-`d : Fin 3 → R` and its three octonion entries `x : Fin 3 → CayleyDickson ℍ[R]`, the entry `x i`
-sitting in position `(i + 1, i + 2)`, in the same positions as for `TauCeti.AlbertAlgebra`.
+The construction makes sense over any commutative ring $`R` in which $`2` is invertible, with the
+octonions replaced by the Cayley–Dickson double $`\operatorname{CayleyDickson}(\mathbb{H}[R])` of
+Hamilton's quaternions over $`R`, and it is carried out at that generality as
+{forward}`TauCeti.CompactAlbertAlgebra` over $`R`; the compact Albert algebra is
+{forward_lean (ns := TauCeti.CompactAlbertAlgebra)}`CompactAlbertAlgebra ℝ`. A Hermitian matrix is
+recorded by its scalar diagonal $`d : \operatorname{Fin}(3) \to R` and its three octonion entries
+$`x : \operatorname{Fin}(3) \to \operatorname{CayleyDickson}(\mathbb{H}[R])`, the entry $`x(i)`
+sitting in position $`(i + 1, i + 2)`, in the same positions as for
+{name (scope := "TauCeti.Algebra.AlbertAlgebra.Basic")}`TauCeti.AlbertAlgebra`.
 
-Carrying out `½ (A B + B A)` on that data, every octonion product taken with its two factors
-parenthesized, gives the diagonal entries
-`d i * e i + ½ (T (x (i + 1) * star (y (i + 1))) + T (x (i + 2) * star (y (i + 2))))`, where `T`
-is the octonion trace `TauCeti.CayleyDickson.trace`, and the entries
-`½ ((d (i + 1) + d (i + 2)) • y i + (e (i + 1) + e (i + 2)) • x i
-  + star (x (i + 1) * y (i + 2) + y (i + 1) * x (i + 2)))`. That expression *is* the definition
-below. The product is commutative, `R`-bilinear and unital, and the three diagonal idempotents form
-a complete orthogonal frame with the Peirce relations of a Jordan frame. The trace form
-`T(A ∘ B)` is associative. The **Jordan identity** `(A ∘ B) ∘ A² = A ∘ (B ∘ A²)` is proved in
-`TauCeti/Algebra/AlbertAlgebra/Compact/Jordan.lean` from the cubic equation of
-`TauCeti/Algebra/AlbertAlgebra/Compact/Determinant.lean`.
+Carrying out $`\tfrac{1}{2}(A B + B A)` on that data, every octonion product taken with its two
+factors parenthesized, gives the diagonal entries
+$`d(i) \cdot e(i) + \tfrac{1}{2}\left(T(x(i + 1) \cdot \operatorname{star}(y(i + 1))) + T(x(i + 2) \cdot \operatorname{star}(y(i + 2)))\right)`,
+where $`T` is the octonion trace {name}`TauCeti.CayleyDickson.trace`, and the entries
+$`\tfrac{1}{2}\left((d(i + 1) + d(i + 2))\, y(i) + (e(i + 1) + e(i + 2))\, x(i) + \operatorname{star}(x(i + 1) \cdot y(i + 2) + y(i + 1) \cdot x(i + 2))\right)`.
+That expression _is_ the definition below. The product is commutative, $`R`-bilinear and unital, and
+the three diagonal idempotents form a complete orthogonal frame with the Peirce relations of a
+Jordan frame. The trace form $`T(A \circ B)` is associative. The *Jordan identity*
+$`(A \circ B) \circ A^2 = A \circ (B \circ A^2)` is proved in
+{module -checked}`TauCeti.Algebra.AlbertAlgebra.Compact.Jordan` from the cubic equation of
+{module -checked}`TauCeti.Algebra.AlbertAlgebra.Compact.Determinant`.
 
 Over a linearly ordered ring the trace form is positive definite, since
-`T(A ∘ A) = ∑ dᵢ² + 2 ∑ N(xᵢ)` with `N` the positive definite octonion norm. Consequently a sum of
-squares vanishes only when every term does: `CompactAlbertAlgebra R` is formally real, in the sense
-of Mathlib's `IsFormallyReal`. Over `ℝ` this is what distinguishes it from the split Albert algebra,
-in which the norm of an octonion can vanish.
+$`T(A \circ A) = \sum d_i^2 + 2 \sum N(x_i)` with $`N` the positive definite octonion norm.
+Consequently a sum of squares vanishes only when every term does:
+{forward}`TauCeti.CompactAlbertAlgebra` over $`R` is formally real, in the sense of Mathlib's
+{name}`IsFormallyReal`. Over $`\mathbb{R}` this is what distinguishes it from the split Albert
+algebra, in which the norm of an octonion can vanish.
 
 ## Main definitions
 
-* `TauCeti.CompactAlbertAlgebra`: the Albert algebra of `3 × 3` Hermitian matrices over
-  `CayleyDickson ℍ[R]`, with its `NonAssocCommRing` and `Module R` structure and the
-  `SMulCommClass` and `IsScalarTower` instances that say the product is `R`-bilinear.
-* `TauCeti.CompactAlbertAlgebra.trace`: the trace `d 0 + d 1 + d 2`, an `R`-linear functional.
-* `TauCeti.CompactAlbertAlgebra.traceZero`: the trace-zero subspace, the kernel of the trace.
-* `TauCeti.CompactAlbertAlgebra.diagIdempotent`: the three diagonal idempotents `E₀`, `E₁`, `E₂`.
-* `TauCeti.CompactAlbertAlgebra.offDiagSingle`: the three off-diagonal slots `Fⱼ(a)`, the Hermitian
-  matrix whose only nonzero entries are the octonion `a` in position `(j + 1, j + 2)` and its
-  conjugate `star a` in position `(j + 2, j + 1)`.
+* {forward}`TauCeti.CompactAlbertAlgebra`: the Albert algebra of $`3 \times 3` Hermitian matrices
+  over $`\operatorname{CayleyDickson}(\mathbb{H}[R])`, with its {name}`NonAssocCommRing` and
+  {forward_lean}`Module R` structure and the {name}`SMulCommClass` and {name}`IsScalarTower`
+  instances that say the product is $`R`-bilinear.
+* {forward}`TauCeti.CompactAlbertAlgebra.trace`: the trace $`d(0) + d(1) + d(2)`, an $`R`-linear
+  functional.
+* {forward}`TauCeti.CompactAlbertAlgebra.traceZero`: the trace-zero subspace, the kernel of the
+  trace.
+* {forward}`TauCeti.CompactAlbertAlgebra.diagIdempotent`: the three diagonal idempotents $`E_0`,
+  $`E_1`, $`E_2`.
+* {forward}`TauCeti.CompactAlbertAlgebra.offDiagSingle`: the three off-diagonal slots $`F_j(a)`, the
+  Hermitian matrix whose only nonzero entries are the octonion $`a` in position $`(j + 1, j + 2)`
+  and its conjugate $`\operatorname{star}(a)` in position $`(j + 2, j + 1)`.
 
 ## Main results
 
-* `TauCeti.CompactAlbertAlgebra.finrank_eq_twentySeven` and
-  `TauCeti.CompactAlbertAlgebra.finrank_traceZero`: the algebra is `27`-dimensional and its
-  trace-zero subspace `26`-dimensional.
-* `TauCeti.CompactAlbertAlgebra.mul_self_diag` and `TauCeti.CompactAlbertAlgebra.mul_self_offDiag`:
-  the entries of the Jordan square.
-* `TauCeti.CompactAlbertAlgebra.trace_mul` and `TauCeti.CompactAlbertAlgebra.trace_mul_assoc`: the
-  trace form in coordinates, and its associativity `T((A ∘ B) ∘ C) = T(A ∘ (B ∘ C))`.
-* `TauCeti.CompactAlbertAlgebra.trace_mul_self`, `TauCeti.CompactAlbertAlgebra.trace_mul_self_pos`
-  and `TauCeti.CompactAlbertAlgebra.trace_mul_self_eq_zero_iff`: **the trace form is positive
-  definite** over a linearly ordered ring.
-* the `IsFormallyReal (CompactAlbertAlgebra R)` instance: **a sum of squares vanishes only if each
-  term does**.
-* `TauCeti.CompactAlbertAlgebra.diagIdempotent_mul_diagIdempotent` and
-  `TauCeti.CompactAlbertAlgebra.sum_diagIdempotent`: the diagonal idempotents are orthogonal and sum
-  to `1`.
-* `TauCeti.CompactAlbertAlgebra.diagIdempotent_mul_offDiagSingle`,
-  `TauCeti.CompactAlbertAlgebra.offDiagSingle_mul_offDiagSingle` and
-  `TauCeti.CompactAlbertAlgebra.offDiagSingle_mul_offDiagSingle_add_one`: the **Peirce relations**
-  of the frame with the off-diagonal slots, and the products of the slots.
-* `TauCeti.CompactAlbertAlgebra.eq_sum_smul_diagIdempotent_add_sum_offDiagSingle`: the frame and
-  the slots span the algebra.
-* `TauCeti.CompactAlbertAlgebra.trace_mulLeft`: the multiplication operator `L_A : B ↦ A ∘ B` has
-  trace `9 T(A)`, the ratio of the dimension `27` to the degree `3`.
-* `TauCeti.CompactAlbertAlgebra.trace_map_of_map_mul`: consequently **an automorphism preserves the
-  trace**, once `3` is invertible.
+* {forward}`TauCeti.CompactAlbertAlgebra.finrank_eq_twentySeven` and
+  {forward}`TauCeti.CompactAlbertAlgebra.finrank_traceZero`: the algebra is $`27`-dimensional and
+  its trace-zero subspace $`26`-dimensional.
+* {forward}`TauCeti.CompactAlbertAlgebra.mul_self_diag` and
+  {forward}`TauCeti.CompactAlbertAlgebra.mul_self_offDiag`: the entries of the Jordan square.
+* {forward}`TauCeti.CompactAlbertAlgebra.trace_mul` and
+  {forward}`TauCeti.CompactAlbertAlgebra.trace_mul_assoc`: the trace form in coordinates, and its
+  associativity $`T((A \circ B) \circ C) = T(A \circ (B \circ C))`.
+* {forward}`TauCeti.CompactAlbertAlgebra.trace_mul_self`,
+  {forward}`TauCeti.CompactAlbertAlgebra.trace_mul_self_pos` and
+  {forward}`TauCeti.CompactAlbertAlgebra.trace_mul_self_eq_zero_iff`: *the trace form is positive
+  definite* over a linearly ordered ring.
+* the {forward}`TauCeti.CompactAlbertAlgebra.instIsFormallyReal` instance: *a sum of squares
+  vanishes only if each term does*.
+* {forward}`TauCeti.CompactAlbertAlgebra.diagIdempotent_mul_diagIdempotent` and
+  {forward}`TauCeti.CompactAlbertAlgebra.sum_diagIdempotent`: the diagonal idempotents are
+  orthogonal and sum to $`1`.
+* {forward}`TauCeti.CompactAlbertAlgebra.diagIdempotent_mul_offDiagSingle`,
+  {forward}`TauCeti.CompactAlbertAlgebra.offDiagSingle_mul_offDiagSingle` and
+  {forward}`TauCeti.CompactAlbertAlgebra.offDiagSingle_mul_offDiagSingle_add_one`: the *Peirce
+  relations* of the frame with the off-diagonal slots, and the products of the slots.
+* {forward}`TauCeti.CompactAlbertAlgebra.eq_sum_smul_diagIdempotent_add_sum_offDiagSingle`: the
+  frame and the slots span the algebra.
+* {forward}`TauCeti.CompactAlbertAlgebra.trace_mulLeft`: the multiplication operator
+  $`L_A : B \mapsto A \circ B` has trace $`9\,T(A)`, the ratio of the dimension $`27` to the degree
+  $`3`.
+* {forward}`TauCeti.CompactAlbertAlgebra.trace_map_of_map_mul`: consequently *an automorphism
+  preserves the trace*, once $`3` is invertible.
 
 ## Implementation notes
 
 The additive and module structures are transported along
-`TauCeti.CompactAlbertAlgebra.addEquivProd`, which packages a Hermitian matrix as the pair of its
-diagonal and its octonion entries. The multiplication is read through the projection `simp` lemmas
-`TauCeti.CompactAlbertAlgebra.mul_diag` and `TauCeti.CompactAlbertAlgebra.mul_offDiag`.
+{forward}`TauCeti.CompactAlbertAlgebra.addEquivProd`, which packages a Hermitian matrix as the pair
+of its diagonal and its octonion entries. The multiplication is read through the projection
+{tactic}`simp` lemmas {forward}`TauCeti.CompactAlbertAlgebra.mul_diag` and
+{forward}`TauCeti.CompactAlbertAlgebra.mul_offDiag`.
 
-The octonion entries live in `CayleyDickson ℍ[R]` rather than in the split
-`TauCeti.Octonion R` of `TauCeti.AlbertAlgebra`, so the diagonal of a product is written with the
-octonion trace `T (x * star y)`, twice the symmetric bilinear form of the norm, rather than through
-a quadratic-form API.
+The octonion entries live in $`\operatorname{CayleyDickson}(\mathbb{H}[R])` rather than in the split
+{name (scope := "TauCeti.Algebra.Octonion.Basic")}`TauCeti.Octonion` over $`R` of
+{name (scope := "TauCeti.Algebra.AlbertAlgebra.Basic")}`TauCeti.AlbertAlgebra`, so the diagonal of a
+product is written with the octonion trace $`T(x \cdot \operatorname{star}(y))`, twice the symmetric
+bilinear form of the norm, rather than through a quadratic-form API.
 
 ## References
 
 * P. Jordan, J. von Neumann and E. Wigner, *On an algebraic generalization of the quantum
-  mechanical formalism*, Ann. of Math. **35** (1934), 29–64: the formally real Jordan algebras, and
-  `H₃(𝕆)` as the exceptional one.
-* J. C. Baez, *The octonions*, Bull. Amer. Math. Soc. **39** (2002), 145–205, §3.4: the coordinate
+  mechanical formalism*, Ann. of Math. *35* (1934), 29–64: the formally real Jordan algebras, and
+  $`H_3(\mathbb{O})` as the exceptional one.
+* J. C. Baez, _The octonions_, Bull. Amer. Math. Soc. *39* (2002), 145–205, §3.4: the coordinate
   form of the product.
-* T. A. Springer and F. D. Veldkamp, *Octonions, Jordan Algebras and Exceptional Groups*,
+* T. A. Springer and F. D. Veldkamp, _Octonions, Jordan Algebras and Exceptional Groups_,
   Springer (2000), §5.3: Hermitian matrices over a composition algebra and their Peirce
   decomposition.
 -/
@@ -122,16 +139,18 @@ open scoped Quaternion
 
 namespace TauCeti
 
-/-- The **compact Albert algebra** over `R`: a `3 × 3` Hermitian matrix over the Cayley–Dickson
-double `CayleyDickson ℍ[R]` of the quaternions, recorded as its scalar diagonal together with its
-three octonion entries. Over `ℝ` the octonions are the division octonions
-`TauCeti.DivisionOctonionReal`, and `CompactAlbertAlgebra ℝ` is the formally real Albert algebra. -/
+/-- The *compact Albert algebra* over {lean}`R`: a $`3 \times 3` Hermitian matrix over the
+Cayley–Dickson double {lean}`CayleyDickson ℍ[R]` of the quaternions, recorded as its scalar diagonal
+together with its three octonion entries. Over $`\mathbb{R}` the octonions are the division
+octonions {name}`TauCeti.DivisionOctonionReal`, and {lean}`CompactAlbertAlgebra ℝ` is the formally
+real Albert algebra. -/
 @[ext]
 structure CompactAlbertAlgebra (R : Type*) [Zero R] [One R] [Neg R] where
   /-- The scalar diagonal of the Hermitian matrix. -/
   diag : Fin 3 → R
-  /-- The octonion entries: `offDiag i` is the entry in position `(i + 1, i + 2)`, and the entry in
-  position `(i + 2, i + 1)` is its conjugate. -/
+  /-- The octonion entries: {forward_lean (ns := TauCeti.CompactAlbertAlgebra)}`offDiag i` is the
+  entry in position $`(i + 1, i + 2)`, and the entry in position $`(i + 2, i + 1)` is its conjugate.
+-/
   offDiag : Fin 3 → CayleyDickson ℍ[R]
 
 namespace CompactAlbertAlgebra
@@ -183,7 +202,7 @@ instance [SMul S R] : SMul S (CompactAlbertAlgebra R) :=
 variable (R) in
 /-- The components of a Hermitian matrix, as an additive isomorphism with the pair of its scalar
 diagonal and its octonion entries. The additive and module structures are transported along it, and
-`TauCeti.CompactAlbertAlgebra.linearEquivProd` upgrades it to a linear isomorphism. -/
+{forward}`TauCeti.CompactAlbertAlgebra.linearEquivProd` upgrades it to a linear isomorphism. -/
 def addEquivProd : CompactAlbertAlgebra R ≃+ (Fin 3 → R) × (Fin 3 → CayleyDickson ℍ[R]) where
   toFun A := (A.diag, A.offDiag)
   invFun p := ⟨p.1, p.2⟩
@@ -227,8 +246,8 @@ instance : Module.Finite R (CompactAlbertAlgebra R) :=
   Module.Finite.equiv (linearEquivProd R R).symm
 
 variable (R) in
-/-- **The compact Albert algebra is `27`-dimensional**: three scalars on the diagonal and three
-`8`-dimensional octonion entries. -/
+/-- *The compact Albert algebra is $`27`-dimensional*: three scalars on the diagonal and three
+$`8`-dimensional octonion entries. -/
 theorem finrank_eq_twentySeven [StrongRankCondition R] :
     Module.finrank R (CompactAlbertAlgebra R) = 27 := by
   rw [(linearEquivProd R R).finrank_eq, Module.finrank_prod, Module.finrank_pi,
@@ -240,10 +259,10 @@ theorem finrank_eq_twentySeven [StrongRankCondition R] :
 
 section Product
 
-/-- The symmetrized matrix product `A ∘ B = ½ (A B + B A)`, written out on the diagonal and on the
-octonion entries of a Hermitian matrix. The octonion trace of `x * star y`, twice the symmetric
-bilinear form of the octonion norm, enters on the diagonal, and the conjugate of a symmetrized
-octonion product off it. -/
+/-- The symmetrized matrix product $`A \circ B = \tfrac{1}{2}(A B + B A)`, written out on the
+diagonal and on the octonion entries of a Hermitian matrix. The octonion trace of
+$`x \cdot \operatorname{star}(y)`, twice the symmetric bilinear form of the octonion norm, enters on
+the diagonal, and the conjugate of a symmetrized octonion product off it. -/
 instance [Invertible (2 : R)] : Mul (CompactAlbertAlgebra R) :=
   ⟨fun A B =>
     ⟨fun i => A.diag i * B.diag i
@@ -269,15 +288,15 @@ variable [Invertible (2 : R)]
         + star (A.offDiag (i + 1) * B.offDiag (i + 2) + B.offDiag (i + 1) * A.offDiag (i + 2))) :=
   (rfl)
 
-/-- **The diagonal of the Jordan square**: `(A ∘ A)ᵢᵢ = aᵢ² + N(xᵢ₊₁) + N(xᵢ₊₂)`. -/
+/-- *The diagonal of the Jordan square*: $`(A \circ A)_{ii} = a_i^2 + N(x_{i+1}) + N(x_{i+2})`. -/
 theorem mul_self_diag (A : CompactAlbertAlgebra R) (i : Fin 3) :
     (A * A).diag i = A.diag i ^ 2 + CayleyDickson.normSq (A.offDiag (i + 1))
       + CayleyDickson.normSq (A.offDiag (i + 2)) := by
   rw [mul_diag, CayleyDickson.trace_mul_star_self, CayleyDickson.trace_mul_star_self, sq,
     ← mul_add, ← mul_assoc, invOf_mul_self, one_mul, add_assoc]
 
-/-- **The off-diagonal entries of the Jordan square**:
-`(A ∘ A)ᵢ = (aᵢ₊₁ + aᵢ₊₂) xᵢ + star (xᵢ₊₁ xᵢ₊₂)`. -/
+/-- *The off-diagonal entries of the Jordan square*:
+$`(A \circ A)_i = (a_{i+1} + a_{i+2})\, x_i + \operatorname{star}(x_{i+1} x_{i+2})`. -/
 theorem mul_self_offDiag (A : CompactAlbertAlgebra R) (i : Fin 3) :
     (A * A).offDiag i = (A.diag (i + 1) + A.diag (i + 2)) • A.offDiag i
       + star (A.offDiag (i + 1) * A.offDiag (i + 2)) := by
@@ -337,7 +356,7 @@ end Product
 
 section Trace
 
-/-- **The trace** of a Hermitian octonion matrix: the sum of its three scalar diagonal entries. -/
+/-- *The trace* of a Hermitian octonion matrix: the sum of its three scalar diagonal entries. -/
 def trace : CompactAlbertAlgebra R →ₗ[R] R where
   toFun A := ∑ i, A.diag i
   map_add' _ _ := by simp [Finset.sum_add_distrib]
@@ -345,15 +364,15 @@ def trace : CompactAlbertAlgebra R →ₗ[R] R where
 
 @[simp] theorem trace_apply (A : CompactAlbertAlgebra R) : trace A = ∑ i, A.diag i := (rfl)
 
-/-- The trace of the identity matrix is `3`. Not a `simp` lemma, because
-`TauCeti.CompactAlbertAlgebra.trace_apply` already takes its left-hand side apart. -/
+/-- The trace of the identity matrix is $`3`. Not a {tactic}`simp` lemma, because
+{name}`TauCeti.CompactAlbertAlgebra.trace_apply` already takes its left-hand side apart. -/
 theorem trace_one : trace (1 : CompactAlbertAlgebra R) = 3 := by
   simp
 
 variable (R) in
-/-- **The trace-zero submodule** of the compact Albert algebra, the kernel of the trace. Over a
-ring satisfying `StrongRankCondition` it is `26`-dimensional
-(`TauCeti.CompactAlbertAlgebra.finrank_traceZero`). -/
+/-- *The trace-zero submodule* of the compact Albert algebra, the kernel of the trace. Over a
+ring satisfying {name}`StrongRankCondition` it is $`26`-dimensional
+({forward}`TauCeti.CompactAlbertAlgebra.finrank_traceZero`). -/
 def traceZero : Submodule R (CompactAlbertAlgebra R) := LinearMap.ker trace
 
 @[simp] theorem mem_traceZero {A : CompactAlbertAlgebra R} : A ∈ traceZero R ↔ trace A = 0 :=
@@ -361,7 +380,7 @@ def traceZero : Submodule R (CompactAlbertAlgebra R) := LinearMap.ker trace
 
 /-- The trace-zero matrices are free on the first two diagonal entries and the three octonion
 entries: a vanishing trace forces the last diagonal entry. Private: it exists only to transport the
-dimension count in `TauCeti.CompactAlbertAlgebra.finrank_traceZero`. -/
+dimension count in {forward}`TauCeti.CompactAlbertAlgebra.finrank_traceZero`. -/
 private def traceZeroLinearEquivProd :
     traceZero R ≃ₗ[R] (R × R) × (Fin 3 → CayleyDickson ℍ[R]) where
   toFun A := ((A.val.diag 0, A.val.diag 1), A.val.offDiag)
@@ -378,7 +397,7 @@ private def traceZeroLinearEquivProd :
   right_inv _ := rfl
 
 variable (R) in
-/-- **The trace-zero subspace of the compact Albert algebra is `26`-dimensional**: a vanishing
+/-- *The trace-zero subspace of the compact Albert algebra is $`26`-dimensional*: a vanishing
 trace pins the last diagonal entry to the negative of the sum of the other two. -/
 theorem finrank_traceZero [StrongRankCondition R] :
     Module.finrank R (traceZero R) = 26 := by
@@ -395,8 +414,8 @@ section TraceForm
 
 variable [Invertible (2 : R)]
 
-/-- **The trace form** `T(A ∘ B)` is the sum of the products of the diagonal entries and of the
-octonion trace pairings `T (xᵢ * star yᵢ)` of the octonion entries. -/
+/-- *The trace form* $`T(A \circ B)` is the sum of the products of the diagonal entries and of the
+octonion trace pairings $`T(x_i \cdot \operatorname{star}(y_i))` of the octonion entries. -/
 theorem trace_mul (A B : CompactAlbertAlgebra R) :
     trace (A * B) = ∑ i, A.diag i * B.diag i
       + ∑ i, CayleyDickson.trace (A.offDiag i * star (B.offDiag i)) := by
@@ -408,15 +427,16 @@ theorem trace_mul (A B : CompactAlbertAlgebra R) :
       + CayleyDickson.trace (A.offDiag 2 * star (B.offDiag 2))) *
       (invOf_two_add_invOf_two : (⅟2 : R) + ⅟2 = 1)
 
-/-- **The trace of the Jordan square** is the sum of the squares of the diagonal entries and twice
+/-- *The trace of the Jordan square* is the sum of the squares of the diagonal entries and twice
 the norms of the octonion entries. -/
 theorem trace_mul_self (A : CompactAlbertAlgebra R) :
     trace (A * A) = ∑ i, A.diag i ^ 2 + 2 * ∑ i, CayleyDickson.normSq (A.offDiag i) := by
   rw [trace_mul]
   simp only [CayleyDickson.trace_mul_star_self, sq, Finset.mul_sum]
 
-/-- **The trace form is associative**: `T((A ∘ B) ∘ C) = T(A ∘ (B ∘ C))`. Together with the
-commutativity of the product, `T((A ∘ B) ∘ C)` is a symmetric trilinear form in `A`, `B`, `C`. -/
+/-- *The trace form is associative*: $`T((A \circ B) \circ C) = T(A \circ (B \circ C))`. Together
+with the commutativity of the product, $`T((A \circ B) \circ C)` is a symmetric trilinear form in
+{lean}`A`, {lean}`B`, {lean}`C`. -/
 theorem trace_mul_assoc (A B C : CompactAlbertAlgebra R) :
     trace (A * B * C) = trace (A * (B * C)) := by
   -- In coordinates both sides are the same expression: the scalar terms agree as they stand, and
@@ -443,15 +463,15 @@ section Ordered
 
 variable [LinearOrder R] [IsStrictOrderedRing R] [Invertible (2 : R)]
 
-/-- The trace form is positive semidefinite: `0 ≤ T(A ∘ A)`. -/
+/-- The trace form is positive semidefinite: $`0 \le T(A \circ A)`. -/
 theorem trace_mul_self_nonneg (A : CompactAlbertAlgebra R) : 0 ≤ trace (A * A) := by
   rw [trace_mul_self]
   exact add_nonneg (Finset.sum_nonneg fun _ _ => sq_nonneg _)
     (mul_nonneg zero_le_two (Finset.sum_nonneg fun _ _ => CayleyDickson.normSq_nonneg))
 
-/-- **The trace form is definite**: `T(A ∘ A) = 0` only for `A = 0`, because the octonion norm
-is definite. A pre-order `simp` lemma, so that it fires before
-`TauCeti.CompactAlbertAlgebra.trace_apply` expands the trace into coordinates. -/
+/-- *The trace form is definite*: $`T(A \circ A) = 0` only for $`A = 0`, because the octonion norm
+is definite. A pre-order {tactic}`simp` lemma, so that it fires before
+{name}`TauCeti.CompactAlbertAlgebra.trace_apply` expands the trace into coordinates. -/
 @[simp↓]
 theorem trace_mul_self_eq_zero_iff {A : CompactAlbertAlgebra R} : trace (A * A) = 0 ↔ A = 0 := by
   refine ⟨fun h => ?_, fun h => by simp [h]⟩
@@ -465,7 +485,7 @@ theorem trace_mul_self_eq_zero_iff {A : CompactAlbertAlgebra R} : trace (A * A) 
   · exact CayleyDickson.normSq_eq_zero.mp
       ((hx.resolve_left two_ne_zero) i (Finset.mem_univ i))
 
-/-- **The trace form is positive definite**: `0 < T(A ∘ A)` for `A ≠ 0`. -/
+/-- *The trace form is positive definite*: $`0 < T(A \circ A)` for $`A \ne 0`. -/
 theorem trace_mul_self_pos {A : CompactAlbertAlgebra R} (hA : A ≠ 0) : 0 < trace (A * A) :=
   (trace_mul_self_nonneg A).lt_of_ne fun h => hA (trace_mul_self_eq_zero_iff.mp h.symm)
 
@@ -475,7 +495,7 @@ theorem trace_nonneg_of_isSumSq {s : CompactAlbertAlgebra R} (hs : IsSumSq s) : 
   | zero => simp
   | sq_add a _ ih => rw [map_add]; exact add_nonneg (trace_mul_self_nonneg a) ih
 
-/-- **The compact Albert algebra is formally real**: a sum of squares vanishes only when each of
+/-- *The compact Albert algebra is formally real*: a sum of squares vanishes only when each of
 its terms does, because the trace of a square is positive unless the square root vanishes. -/
 instance : IsFormallyReal (CompactAlbertAlgebra R) :=
   .of_eq_zero_of_mul_self_add fun {_ a} hs h => by
@@ -489,8 +509,8 @@ end Ordered
 /-! ### The diagonal frame of idempotents -/
 
 variable (R) in
-/-- The `i`-th **diagonal idempotent** `Eᵢ`: the Hermitian matrix with a single `1` in
-position `(i, i)`. -/
+/-- The {lean}`i`-th *diagonal idempotent* $`E_i`: the Hermitian matrix with a single $`1` in
+position $`(i, i)`. -/
 def diagIdempotent (i : Fin 3) : CompactAlbertAlgebra R := ⟨Pi.single i 1, 0⟩
 
 @[simp] theorem diagIdempotent_diag (i : Fin 3) :
@@ -498,7 +518,7 @@ def diagIdempotent (i : Fin 3) : CompactAlbertAlgebra R := ⟨Pi.single i 1, 0�
 @[simp] theorem diagIdempotent_offDiag (i : Fin 3) :
     (diagIdempotent R i).offDiag = 0 := (rfl)
 
-/-- **The diagonal idempotents are orthogonal**: `Eᵢ ∘ Eⱼ` is `Eᵢ` when `i = j` and `0`
+/-- *The diagonal idempotents are orthogonal*: $`E_i \circ E_j` is $`E_i` when $`i = j` and $`0`
 otherwise. -/
 @[simp] theorem diagIdempotent_mul_diagIdempotent [Invertible (2 : R)] (i j : Fin 3) :
     diagIdempotent R i * diagIdempotent R j = if i = j then diagIdempotent R i else 0 := by
@@ -518,17 +538,17 @@ otherwise. -/
   simp [map_sum, ← prod_mk_sum, Finset.univ_sum_single]
   rfl
 
-/-- Each diagonal idempotent has trace `1`. -/
+/-- Each diagonal idempotent has trace $`1`. -/
 theorem trace_diagIdempotent (i : Fin 3) : trace (diagIdempotent R i) = 1 := by
   simp [Pi.single_apply]
 
 /-! ### The off-diagonal slots -/
 
-/-- The Hermitian octonion matrix whose only nonzero entries are the octonion `a`, in position
-`(j + 1, j + 2)`, and its conjugate `star a`, in position `(j + 2, j + 1)`: the `j`-th
-**off-diagonal slot** `Fⱼ(a)`. It stores `a` as the coordinate `offDiag j`, every other coordinate
-being zero. Together with the diagonal frame `TauCeti.CompactAlbertAlgebra.diagIdempotent` these
-span the algebra. -/
+/-- The Hermitian octonion matrix whose only nonzero entries are the octonion {lean}`a`, in position
+$`(j + 1, j + 2)`, and its conjugate {lean}`star a`, in position $`(j + 2, j + 1)`: the {lean}`j`-th
+*off-diagonal slot* $`F_j(a)`. It stores {lean}`a` as the coordinate {lean}`offDiag j`, every other
+coordinate being zero. Together with the diagonal frame
+{name}`TauCeti.CompactAlbertAlgebra.diagIdempotent` these span the algebra. -/
 def offDiagSingle (j : Fin 3) (a : CayleyDickson ℍ[R]) : CompactAlbertAlgebra R :=
   ⟨0, Pi.single j a⟩
 
@@ -561,9 +581,9 @@ section Peirce
 
 variable [Invertible (2 : R)]
 
-/-- **The Peirce relation between the diagonal frame and the off-diagonal slots**: the `j`-th slot
-sits in position `(j + 1, j + 2)`, so `Eⱼ` annihilates it, while the two other idempotents halve
-it. -/
+/-- *The Peirce relation between the diagonal frame and the off-diagonal slots*: the {lean}`j`-th
+slot sits in position $`(j + 1, j + 2)`, so $`E_j` annihilates it, while the two other idempotents
+halve it. -/
 @[simp] theorem diagIdempotent_mul_offDiagSingle (i j : Fin 3) (a : CayleyDickson ℍ[R]) :
     diagIdempotent R i * offDiagSingle j a =
       if i = j then 0 else ⅟(2 : R) • offDiagSingle j a := by
@@ -581,9 +601,9 @@ it. -/
         · simp [h]
       · simp [h, Pi.single_eq_of_ne hm]
 
-/-- **The product of two octonions in the same off-diagonal slot**: half the octonion trace pairing
-`T (a * star b)`, the symmetric bilinear form of the norm, multiplies the sum of the two other
-diagonal idempotents. -/
+/-- *The product of two octonions in the same off-diagonal slot*: half the octonion trace pairing
+$`T(a \cdot \operatorname{star}(b))`, the symmetric bilinear form of the norm, multiplies the sum of
+the two other diagonal idempotents. -/
 @[simp] theorem offDiagSingle_mul_offDiagSingle (i : Fin 3) (a b : CayleyDickson ℍ[R]) :
     offDiagSingle i a * offDiagSingle i b =
       (⅟(2 : R) * CayleyDickson.trace (a * star b)) •
@@ -591,8 +611,8 @@ diagonal idempotents. -/
   refine CompactAlbertAlgebra.ext (funext fun k => ?_) (funext fun k => ?_) <;>
     fin_cases i <;> fin_cases k <;> simp
 
-/-- **The product of two cyclically adjacent off-diagonal slots**: half the remaining slot of
-`star (a * b)`. The order of the octonion factors follows the cyclic order of the slots. -/
+/-- *The product of two cyclically adjacent off-diagonal slots*: half the remaining slot of
+{lean}`star (a * b)`. The order of the octonion factors follows the cyclic order of the slots. -/
 @[simp] theorem offDiagSingle_mul_offDiagSingle_add_one (i : Fin 3) (a b : CayleyDickson ℍ[R]) :
     offDiagSingle i a * offDiagSingle (i + 1) b =
       ⅟(2 : R) • offDiagSingle (i + 2) (star (a * b)) := by
@@ -601,7 +621,7 @@ diagonal idempotents. -/
 
 end Peirce
 
-/-- **The diagonal frame and the off-diagonal slots span the compact Albert algebra**: a Hermitian
+/-- *The diagonal frame and the off-diagonal slots span the compact Albert algebra*: a Hermitian
 octonion matrix is the combination of the diagonal idempotents read off its diagonal, plus its three
 off-diagonal slots. -/
 theorem eq_sum_smul_diagIdempotent_add_sum_offDiagSingle (A : CompactAlbertAlgebra R) :
@@ -618,9 +638,9 @@ section MulLeft
 
 variable [Invertible (2 : R)]
 
-/-- **The multiplication operator `L_A : B ↦ A ∘ B` has trace `9 T(A)`**: on the diagonal entry
-`i` it acts by `aᵢ`, and on the octonion entry `j` by `½ (aⱼ₊₁ + aⱼ₊₂)`, eight times; the remaining
-parts of the product land in other entries. -/
+/-- *The multiplication operator $`L_A : B \mapsto A \circ B` has trace $`9\,T(A)`*: on the diagonal
+entry $`i` it acts by $`a_i`, and on the octonion entry $`j` by $`\tfrac{1}{2}(a_{j+1} + a_{j+2})`,
+eight times; the remaining parts of the product land in other entries. -/
 theorem trace_mulLeft (A : CompactAlbertAlgebra R) :
     LinearMap.trace R (CompactAlbertAlgebra R) (LinearMap.mulLeft R A) = 9 * trace A := by
   rcases subsingleton_or_nontrivial R with hR | hR
@@ -647,9 +667,9 @@ theorem trace_mulLeft (A : CompactAlbertAlgebra R) :
   push_cast
   linear_combination (8 * (A.diag 0 + A.diag 1 + A.diag 2)) * (invOf_mul_self (2 : R))
 
-/-- **An automorphism of the compact Albert algebra preserves the trace**, once `3` is invertible:
-it conjugates `L_A` to `L_(e A)`, so `9 T(e A) = 9 T(A)` by
-`TauCeti.CompactAlbertAlgebra.trace_mulLeft`. -/
+/-- *An automorphism of the compact Albert algebra preserves the trace*, once $`3` is invertible:
+it conjugates $`L_A` to $`L_{e A}`, so $`9\,T(e(A)) = 9\,T(A)` by
+{name}`TauCeti.CompactAlbertAlgebra.trace_mulLeft`. -/
 theorem trace_map_of_map_mul [Invertible (3 : R)]
     (e : CompactAlbertAlgebra R ≃ₗ[R] CompactAlbertAlgebra R) (he : ∀ A B, e (A * B) = e A * e B)
     (A : CompactAlbertAlgebra R) : trace (e A) = trace A := by

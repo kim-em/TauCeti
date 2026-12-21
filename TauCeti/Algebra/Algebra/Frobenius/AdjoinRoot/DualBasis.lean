@@ -9,25 +9,27 @@ public import TauCeti.Algebra.Algebra.Frobenius.AdjoinRoot.PerfectPairing
 public import TauCeti.Algebra.Algebra.Frobenius.Coalgebra.Handle
 public import TauCeti.RingTheory.AdjoinRoot.Horner
 
+set_option doc.verso true
+
 /-!
 # Explicit dual bases and coproducts on monic polynomial quotients
 
-For a monic polynomial `g` of degree `d`, the basis dual to `1, x, …, x^(d-1)`
+For a monic polynomial $`g` of degree $`d`, the basis dual to $`1, x, \ldots, x^{d-1}`
 under the last-coefficient pairing consists of the Horner tails
-`g.coeff (i+1) + g.coeff (i+2) * x + ⋯ + x^(d-i-1)`.
+$`\operatorname{coeff}(g, i+1) + \operatorname{coeff}(g, i+2) \cdot x + \cdots + x^{d-i-1}`.
 These formulas give an explicit coproduct formula over every commutative ring, including
 inseparable quotients and rings with zero divisors. No division by a derivative
 or by a scalar is involved.
 
-The construction uses `Polynomial.divX` and its iterates to express the Horner
+The construction uses {name}`Polynomial.divX` and its iterates to express the Horner
 recursion. The coproduct is the unique Frobenius coproduct reconstructed from
-`AdjoinRoot.lastCoeff`, rather than a separately chosen coalgebra structure.
-The handle element is the class of `g.derivative`. Consequently the genus-`k`
-evaluation of a decoration `p` is the last coefficient of `p * g.derivative ^ k`
-modulo `g`. For the relation `X^n`, the dual basis reverses the powers of `x`.
+{name}`AdjoinRoot.lastCoeff`, rather than a separately chosen coalgebra structure.
+The handle element is the class of $`g'`. Consequently the genus-$`k`
+evaluation of a decoration $`p` is the last coefficient of $`p \cdot \operatorname{derivative}(g)^k`
+modulo $`g`. For the relation $`X^n`, the dual basis reverses the powers of $`x`.
 
 For the coefficient-extraction Frobenius structure and its surface interpretation,
-see J. Kock, *Frobenius Algebras and 2D Topological Quantum Field Theories*, Chapter 2.
+see J. Kock, _Frobenius Algebras and 2D Topological Quantum Field Theories_, Chapter 2.
 -/
 
 public section
@@ -73,8 +75,8 @@ This is valid over arbitrary commutative rings, without separability assumptions
       rw [pow_succ', ← mul_assoc, mk_iterate_divX_mul_root]
       simpa [sub_mul, -algebraMap_eq, ← Algebra.smul_def, hk0] using ih i (by omega)
 
-/-- The trace-dual of the `i`-th power-basis vector is the class of the polynomial
-obtained by dropping the lowest `i+1` coefficients of the monic relator.
+/-- The trace-dual of the {lean}`i`-th power-basis vector is the class of the polynomial
+obtained by dropping the lowest $`i+1` coefficients of the monic relator.
 In particular its leading coefficient is one. -/
 @[simp] theorem traceDualBasis_lastCoeff (hg : g.Monic) (i : Fin g.natDegree) :
     (lastCoeff hg).traceDualBasis (powerBasisAux' hg) i = mk g (divX^[i.val + 1] g) := by
@@ -128,8 +130,8 @@ theorem frobeniusCoalgebra_lastCoeff_handleElem (hg : g.Monic) :
       simp only [map_sum, map_mul, map_pow, mk_X]
       exact Fin.sum_univ_eq_sum_range (fun i ↦ root g ^ i * mk g (divX^[i + 1] g)) _
 
-/-- Attaching `k` handles to an element in a monic polynomial quotient multiplies
-it by the `k`-th power of the derivative class. -/
+/-- Attaching {lean}`k` handles to an element in a monic polynomial quotient multiplies
+it by the {lean}`k`-th power of the derivative class. -/
 theorem frobeniusCoalgebra_lastCoeff_iterate_handleOp (hg : g.Monic)
     (k : ℕ) (a : AdjoinRoot g) :
     let := hg.free_adjoinRoot
@@ -143,9 +145,9 @@ theorem frobeniusCoalgebra_lastCoeff_iterate_handleOp (hg : g.Monic)
   have := (lastCoeff hg).frobeniusCoalgebra_isFrobenius
   rw [Coalgebra.iterate_handleOp_apply, frobeniusCoalgebra_lastCoeff_handleElem]
 
-/-- The genus-`k` coefficient-extraction evaluation of a decorated component can
+/-- The genus-{lean}`k` coefficient-extraction evaluation of a decorated component can
 be computed by a single polynomial remainder: multiply the decoration by the
-`k`-th power of the derivative and extract its last coefficient modulo `g`. -/
+{lean}`k`-th power of the derivative and extract its last coefficient modulo {lean}`g`. -/
 theorem lastCoeff_iterate_handleOp_mk (hg : g.Monic) (k : ℕ) (p : R[X]) :
     let := hg.free_adjoinRoot
     let := hg.finite_adjoinRoot

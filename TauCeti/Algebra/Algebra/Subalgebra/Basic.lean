@@ -10,57 +10,61 @@ public import Mathlib.Algebra.Algebra.Subalgebra.Basic
 public import Mathlib.Algebra.Module.Equiv.Defs
 public import Mathlib.LinearAlgebra.Basis.Basic
 public import TauCeti.Algebra.Module.Equiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subalgebras over different base rings, and division by natural numbers
 
-Mathlib's `Subalgebra.equivOfEq` identifies two equal subalgebras of an algebra `A` over one and
-the same base ring `R`. Two subalgebras of `A` over *different* base rings cannot be equal, since
-they live in different types, but they can still have the same underlying set, and then they are
-the same subsemiring of `A`. This file records the resulting ring isomorphism, which is
-`RingEquiv.subsemiringCongr` on the underlying subsemirings, together with the fact that it is
-compatible with the two inclusions into `A`.
+Mathlib's {name}`Subalgebra.equivOfEq` identifies two equal subalgebras of an algebra $`A` over one
+and the same base ring $`R`. Two subalgebras of $`A` over _different_ base rings cannot be equal,
+since they live in different types, but they can still have the same underlying set, and then they
+are the same subsemiring of $`A`. This file records the resulting ring isomorphism, which is
+{name}`RingEquiv.subsemiringCongr` on the underlying subsemirings, together with the fact that it is
+compatible with the two inclusions into $`A`.
 
 Transporting the ambient algebra by an algebra equivalence is semilinear over the induced
 equivalence of a subalgebra with its image.
 
-A subalgebra over `K` is also closed under division by a natural number `m` that is a unit in `K`:
-it contains `m * t` exactly when it contains `t`.
+A subalgebra over $`K` is also closed under division by a natural number $`m` that is a unit in
+$`K`: it contains $`m \cdot t` exactly when it contains $`t`.
 
 An element of a subalgebra which is cancellable in the ambient algebra is cancellable in the
 subalgebra.
 
-Any subalgebra contained in the range of an injective algebra homomorphism lifts uniquely to
-a homomorphism into the source algebra (`Subalgebra.codRestrictOfInjective`).
-An injective algebra homomorphism is an equivalence onto any subalgebra equal to its range
-(`AlgHom.equivOfRangeEq`). Two algebra homomorphisms agree on the range of a homomorphism `f`
-exactly when they agree after composition with `f` (`AlgHom.comp_val_range_eq_iff`).
+Any subalgebra contained in the range of an injective algebra homomorphism lifts uniquely to a
+homomorphism into the source algebra ({forward}`Subalgebra.codRestrictOfInjective`). An injective
+algebra homomorphism is an equivalence onto any subalgebra equal to its range
+({forward}`AlgHom.equivOfRangeEq`). Two algebra homomorphisms agree on the range of a homomorphism
+$`f` exactly when they agree after composition with $`f` ({forward}`AlgHom.comp_val_range_eq_iff`).
 
-Right translates of a basis of a subalgebra `O` span the right translate of `O`.
+Right translates of a basis of a subalgebra $`O` span the right translate of $`O`.
 
 ## Main results
 
-* `Subalgebra.equivMapSemilinear`: ambient semilinear transport over the equivalence of a
+* {forward}`Subalgebra.equivMapSemilinear`: ambient semilinear transport over the equivalence of a
   subalgebra with its image.
 
-* `Subalgebra.ringEquivOfSetEq`: the ring isomorphism between two subalgebras of `A`, over possibly
-  different base rings, with the same underlying set.
-* `Subalgebra.coe_ringEquivOfSetEq_apply` and `Subalgebra.coe_ringEquivOfSetEq_symm_apply`: the
-  isomorphism and its inverse commute with the inclusions into `A`.
-* `Subalgebra.inclusion_comp_inclusion`: successive subalgebra inclusions compose to the
+* {forward}`Subalgebra.ringEquivOfSetEq`: the ring isomorphism between two subalgebras of $`A`, over
+  possibly different base rings, with the same underlying set.
+* {forward}`Subalgebra.coe_ringEquivOfSetEq_apply` and
+  {forward}`Subalgebra.coe_ringEquivOfSetEq_symm_apply`: the isomorphism and its inverse commute
+  with the inclusions into $`A`.
+* {forward}`Subalgebra.inclusion_comp_inclusion`: successive subalgebra inclusions compose to the
   inclusion given by transitivity.
-* `Subalgebra.natCast_mul_mem_iff`: if `(m : K)` is a unit, a `K`-subalgebra contains `m * t`
-  exactly when it contains `t`.
-* `Subalgebra.isSMulRegular_of_coe`: an element of a subalgebra which is regular in the ambient
-  algebra is regular in the subalgebra.
-* `Subalgebra.codRestrictOfInjective`: lift a subalgebra contained in the range of an injective
-  algebra homomorphism into the source algebra.
-* `AlgHom.equivOfRangeEq`: an injective homomorphism gives an equivalence with a specified
+* {forward}`Subalgebra.natCast_mul_mem_iff`: if $`(m : K)` is a unit, a $`K`-subalgebra contains
+  $`m \cdot t` exactly when it contains $`t`.
+* {forward}`Subalgebra.isSMulRegular_of_coe`: an element of a subalgebra which is regular in the
+  ambient algebra is regular in the subalgebra.
+* {forward}`Subalgebra.codRestrictOfInjective`: lift a subalgebra contained in the range of an
+  injective algebra homomorphism into the source algebra.
+* {forward}`AlgHom.equivOfRangeEq`: an injective homomorphism gives an equivalence with a specified
   subalgebra equal to its range.
-* `AlgHom.comp_val_range_eq_iff`: two homomorphisms agree on the range of `f` exactly when
-  they agree after composition with `f`.
-* `Module.Basis.mem_span_range_mul_iff`: for a basis `b` of a subalgebra `O`, the span of the
-  products `b i * μ` is `O * μ`.
+* {forward}`AlgHom.comp_val_range_eq_iff`: two homomorphisms agree on the range of $`f` exactly when
+  they agree after composition with $`f`.
+* {forward}`Module.Basis.mem_span_range_mul_iff`: for a basis $`b` of a subalgebra $`O`, the span of
+  the products $`b(i) \cdot \mu` is $`O \cdot \mu`.
 -/
 
 public section
@@ -126,10 +130,10 @@ end Transport
 variable {R₁ R₂ A : Type*} [CommSemiring R₁] [CommSemiring R₂] [Semiring A] [Algebra R₁ A]
   [Algebra R₂ A]
 
-/-- Two subalgebras of `A`, over possibly different base rings, with the same underlying set are
-isomorphic as rings: the identity of `A` restricted to that set. This is the counterpart of
-`Subalgebra.equivOfEq` for subalgebras over different base rings, and is
-`RingEquiv.subsemiringCongr` on the underlying subsemirings. -/
+/-- Two subalgebras of {lean}`A`, over possibly different base rings, with the same underlying set
+are isomorphic as rings: the identity of {lean}`A` restricted to that set. This is the counterpart
+of {name}`Subalgebra.equivOfEq` for subalgebras over different base rings, and is
+{name}`RingEquiv.subsemiringCongr` on the underlying subsemirings. -/
 def ringEquivOfSetEq (S₁ : Subalgebra R₁ A) (S₂ : Subalgebra R₂ A) (h : (S₁ : Set A) = S₂) :
     S₁ ≃+* S₂ :=
   RingEquiv.subsemiringCongr (s := S₁.toSubsemiring) (t := S₂.toSubsemiring) (SetLike.ext' h)
@@ -144,8 +148,8 @@ theorem coe_ringEquivOfSetEq_symm_apply (S₁ : Subalgebra R₁ A) (S₂ : Subal
     (h : (S₁ : Set A) = S₂) (b : S₂) : ((ringEquivOfSetEq S₁ S₂ h).symm b : A) = b :=
   (rfl)
 
-/-- A subalgebra over `K` contains `m * t` exactly when it contains `t`, provided the natural
-number `m` is invertible in `K`. -/
+/-- A subalgebra over {lean}`K` contains $`m \cdot t` exactly when it contains {lean}`t`, provided
+the natural number {lean}`m` is invertible in {lean}`K`. -/
 theorem natCast_mul_mem_iff {K L : Type*} [CommSemiring K] [Semiring L] [Algebra K L]
     (T : Subalgebra K L) {m : ℕ} (hm : IsUnit (m : K)) {t : L} : (m : L) * t ∈ T ↔ t ∈ T := by
   rw [← nsmul_eq_mul, ← Nat.cast_smul_eq_nsmul K]
@@ -162,13 +166,14 @@ section CodRestrictOfInjective
 variable {R A A' B : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
   [Semiring A'] [Algebra R A'] [Semiring B] [Algebra R B]
 
-/-- Lift a subalgebra `A₀` of `B` into `A` along an injective homomorphism `ι : A →ₐ[R] B`
-whose range contains `A₀`. -/
+/-- Lift a subalgebra {lean}`A₀` of {lean}`B` into {lean}`A` along an injective homomorphism
+{lean}`ι : A →ₐ[R] B` whose range contains {lean}`A₀`. -/
 noncomputable def codRestrictOfInjective (A₀ : Subalgebra R B) (ι : A →ₐ[R] B)
     (hι : Function.Injective ι) (h : A₀ ≤ ι.range) : A₀ →ₐ[R] A :=
   (AlgEquiv.ofInjective ι hι).symm.toAlgHom.comp (Subalgebra.inclusion h)
 
-/-- Post-composing `Subalgebra.codRestrictOfInjective` with `ι` recovers the inclusion into `B`. -/
+/-- Post-composing {name}`Subalgebra.codRestrictOfInjective` with {lean}`ι` recovers the inclusion
+into {lean}`B`. -/
 @[simp]
 theorem codRestrictOfInjective_comp_apply (A₀ : Subalgebra R B) (ι : A →ₐ[R] B)
     (hι : Function.Injective ι) (h : A₀ ≤ ι.range) (x : A₀) :
@@ -176,7 +181,7 @@ theorem codRestrictOfInjective_comp_apply (A₀ : Subalgebra R B) (ι : A →ₐ
   rw [← AlgEquiv.ofInjective_apply ι hι]
   simp [codRestrictOfInjective]
 
-/-- `Subalgebra.codRestrictOfInjective` is injective. -/
+/-- {name}`Subalgebra.codRestrictOfInjective` is injective. -/
 theorem codRestrictOfInjective_injective (A₀ : Subalgebra R B) (ι : A →ₐ[R] B)
     (hι : Function.Injective ι) (h : A₀ ≤ ι.range) :
     Function.Injective (A₀.codRestrictOfInjective ι hι h) := by
@@ -185,8 +190,8 @@ theorem codRestrictOfInjective_injective (A₀ : Subalgebra R B) (ι : A →ₐ[
   have h' := congrArg ι hxy
   simpa only [codRestrictOfInjective_comp_apply] using h'
 
-/-- Any algebra map into `A` lifting the inclusion of `A₀` equals
-`Subalgebra.codRestrictOfInjective`. -/
+/-- Any algebra map into {lean}`A` lifting the inclusion of {lean}`A₀` equals
+{name}`Subalgebra.codRestrictOfInjective`. -/
 theorem eq_codRestrictOfInjective (A₀ : Subalgebra R B) (ι : A →ₐ[R] B)
     (hι : Function.Injective ι) (h : A₀ ≤ ι.range)
     (φ : A₀ →ₐ[R] A) (hφ : ∀ x, ι (φ x) = (x : B)) :
@@ -195,15 +200,16 @@ theorem eq_codRestrictOfInjective (A₀ : Subalgebra R B) (ι : A →ₐ[R] B)
   apply hι
   rw [hφ, codRestrictOfInjective_comp_apply]
 
-/-- An element of `A` whose image under `ι` equals an element of `A₀` is the value of
-`Subalgebra.codRestrictOfInjective` on that element. -/
+/-- An element of {lean}`A` whose image under {lean}`ι` equals an element of {lean}`A₀` is the value
+of {name}`Subalgebra.codRestrictOfInjective` on that element. -/
 theorem codRestrictOfInjective_eq_of_apply_eq (A₀ : Subalgebra R B) (ι : A →ₐ[R] B)
     (hι : Function.Injective ι) (h : A₀ ≤ ι.range)
     {x : A₀} {a : A} (ha : ι a = (x : B)) :
     A₀.codRestrictOfInjective ι hι h x = a :=
   hι ((codRestrictOfInjective_comp_apply A₀ ι hι h x).trans ha.symm)
 
-/-- Lifting `A₀` into `A` and mapping into `A'` agrees with lifting directly into `A'`. -/
+/-- Lifting {lean}`A₀` into {lean}`A` and mapping into {lean}`A'` agrees with lifting directly into
+{lean}`A'`. -/
 theorem comp_codRestrictOfInjective (A₀ : Subalgebra R B) (f : A →ₐ[R] A')
     (hf : Function.Injective f) (ι : A' →ₐ[R] B) (hι : Function.Injective ι)
     (h : A₀ ≤ (ι.comp f).range) :
@@ -233,8 +239,8 @@ theorem coe_equivOfRangeEq_apply (f : A →ₐ[R] B) (hf : Function.Injective f)
     {S : Subalgebra R B} (hS : f.range = S) (x : A) :
     (f.equivOfRangeEq hf hS x : B) = f x := (rfl)
 
-/-- Two algebra homomorphisms agree on the range of an algebra homomorphism `f` exactly when
-they agree after composition with `f`. -/
+/-- Two algebra homomorphisms agree on the range of an algebra homomorphism {lean}`f` exactly when
+they agree after composition with {lean}`f`. -/
 theorem comp_val_range_eq_iff {C : Type*} [Semiring C] [Algebra R C] {f : A →ₐ[R] B}
     {g g' : B →ₐ[R] C} :
     g.comp f.range.val = g'.comp f.range.val ↔ g.comp f = g'.comp f := by
@@ -244,8 +250,8 @@ end AlgHom
 
 namespace Module.Basis
 
-/-- For a basis `b` of a subalgebra `O` and an element `μ`, the span of the products `b i * μ` is
-the set `O * μ` of products `o * μ` with `o ∈ O`. -/
+/-- For a basis {lean}`b` of a subalgebra {lean}`O` and an element {lean}`μ`, the span of the
+products $`b(i) \cdot \mu` is the set $`O \cdot \mu` of products $`o \cdot \mu` with $`o \in O`. -/
 theorem mem_span_range_mul_iff {S A ι : Type*} [CommSemiring S] [Semiring A] [Algebra S A]
     {O : Subalgebra S A} (b : Module.Basis ι S O) {μ x : A} :
     x ∈ Submodule.span S (Set.range fun i => (b i : A) * μ) ↔ ∃ o : O, (o : A) * μ = x := by

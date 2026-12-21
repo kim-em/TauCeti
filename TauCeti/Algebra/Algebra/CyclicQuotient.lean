@@ -9,69 +9,72 @@ public import Mathlib.Algebra.Algebra.NonUnitalHom
 public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.Algebra.Algebra.Pi
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cyclic quotient of an algebra
 
-For a (not necessarily unital or associative) ring `A` which is a module over a semiring `k`, the
-**commutator submodule** of `A` is the `k`-span of the additive commutators `x * y - y * x`.  When
-`k` is a ring, the quotient by this submodule is the **cyclic quotient**
+For a (not necessarily unital or associative) ring $`A` which is a module over a semiring $`k`, the
+*commutator submodule* of $`A` is the $`k`-span of the additive commutators
+$`x \cdot y - y \cdot x`. When $`k` is a ring, the quotient by this submodule is the *cyclic
+quotient*
 
-```text
-A / [A, A].
-```
+$$`A / [A, A].`
 
-Its elements are cyclic classes.  For a path algebra `kQ`, a potential for the three-dimensional
-Ginzburg construction is naturally a cyclic class rather than a chosen representative in `kQ`.
-This file provides the quotient and its elementary universal property; cyclic derivatives of a path
-algebra are descended to it in `TauCeti.RepresentationTheory.Quiver.PathAlgebra.Cyclic.Derivative`.
+Its elements are cyclic classes. For a path algebra $`kQ`, a potential for the three-dimensional
+Ginzburg construction is naturally a cyclic class rather than a chosen representative in $`kQ`. This
+file provides the quotient and its elementary universal property; cyclic derivatives of a path
+algebra are descended to it in
+{module -checked}`TauCeti.RepresentationTheory.Quiver.PathAlgebra.Cyclic.Derivative`.
 
 ## Main definitions
 
-* `TauCeti.commutatorSubmodule`: the span of additive commutators in `A`.
-* `TauCeti.cyclicQuotient`: the quotient `A / [A, A]`.
-* `TauCeti.cyclicQuotientMap`: functoriality of `cyclicQuotient k` in multiplicative `k`-linear
-  maps.
-* `TauCeti.cyclicQuotientRingHomMap`: functoriality of `cyclicQuotient ℤ` in (possibly non-unital)
-  ring homomorphisms.
-* `TauCeti.cyclicQuotientEquivOfComm`: for a (possibly non-unital, non-associative) commutative
-  ring `B`, `B / [B, B] ≃ₗ[k] B`.
+* {forward}`TauCeti.commutatorSubmodule`: the span of additive commutators in $`A`.
+* {forward}`TauCeti.cyclicQuotient`: the quotient $`A / [A, A]`.
+* {forward}`TauCeti.cyclicQuotientMap`: functoriality of
+  {forward_lean (ns := TauCeti)}`cyclicQuotient k` in multiplicative $`k`-linear maps.
+* {forward}`TauCeti.cyclicQuotientRingHomMap`: functoriality of
+  {forward_lean (ns := TauCeti)}`cyclicQuotient ℤ` in (possibly non-unital) ring homomorphisms.
+* {forward}`TauCeti.cyclicQuotientEquivOfComm`: for a (possibly non-unital, non-associative)
+  commutative ring $`B`, a $`k`-linear isomorphism $`B / [B, B] \simeq B`.
 
 ## Main results
 
-* `TauCeti.neg_mem_commutatorSubmodule`, `TauCeti.zsmul_mem_commutatorSubmodule` and
-  `TauCeti.neg_one_pow_mul_mem_commutatorSubmodule`: the commutator submodule is closed under
-  negation, under integer multiples and under multiplication by signs, even over a semiring of
+* {forward}`TauCeti.neg_mem_commutatorSubmodule`, {forward}`TauCeti.zsmul_mem_commutatorSubmodule`
+  and {forward}`TauCeti.neg_one_pow_mul_mem_commutatorSubmodule`: the commutator submodule is closed
+  under negation, under integer multiples and under multiplication by signs, even over a semiring of
   scalars.
-* `TauCeti.mul_mem_commutatorSubmodule_comm`: a product is a sum of commutators exactly when its
-  rotation is.
-* `TauCeti.commutatorSubmodule_induction`: induction on membership in the commutator submodule,
-  with cases for the additive commutators, sums and scalar multiples.
-* `TauCeti.commutatorSubmodule_le_iff`: the commutator submodule lies in a submodule exactly
-  when every additive commutator `x * y - y * x` does.
-* `TauCeti.commutatorSubmodule_le_ker_iff`: a linear map kills the commutator submodule exactly
-  when it takes equal values on `x * y` and `y * x`.
-* `TauCeti.map_mem_commutatorSubmodule`: a multiplicative `k`-linear map carries the commutator
-  submodule over `k` into the commutator submodule over `k` of its target.
-* `TauCeti.map_mem_commutatorSubmodule_of_ringHom`: when `k` acts on `A` associatively and
-  centrally, a non-unital ring homomorphism carries the commutator submodule over `k` into the
+* {forward}`TauCeti.mul_mem_commutatorSubmodule_comm`: a product is a sum of commutators exactly
+  when its rotation is.
+* {forward}`TauCeti.commutatorSubmodule_induction`: induction on membership in the commutator
+  submodule, with cases for the additive commutators, sums and scalar multiples.
+* {forward}`TauCeti.commutatorSubmodule_le_iff`: the commutator submodule lies in a submodule
+  exactly when every additive commutator $`x \cdot y - y \cdot x` does.
+* {forward}`TauCeti.commutatorSubmodule_le_ker_iff`: a linear map kills the commutator submodule
+  exactly when it takes equal values on $`x \cdot y` and $`y \cdot x`.
+* {forward}`TauCeti.map_mem_commutatorSubmodule`: a multiplicative $`k`-linear map carries the
+  commutator submodule over $`k` into the commutator submodule over $`k` of its target.
+* {forward}`TauCeti.map_mem_commutatorSubmodule_of_ringHom`: when $`k` acts on $`A` associatively
+  and centrally, a non-unital ring homomorphism carries the commutator submodule over $`k` into the
   commutator submodule of its target over any semiring of scalars acting on the target.
-* `TauCeti.algEquiv_apply_mem_commutatorSubmodule_iff`: algebra isomorphisms preserve the
+* {forward}`TauCeti.algEquiv_apply_mem_commutatorSubmodule_iff`: algebra isomorphisms preserve the
   commutator submodule.
-* `TauCeti.commutatorSubmodule_quotient_le_map`: the commutators of a quotient algebra are images
-  of commutators.
-* `TauCeti.commutatorSubmodule_pi`: the commutator submodule of a finite product of rings is the
-  product of the commutator submodules.
+* {forward}`TauCeti.commutatorSubmodule_quotient_le_map`: the commutators of a quotient algebra are
+  images of commutators.
+* {forward}`TauCeti.commutatorSubmodule_pi`: the commutator submodule of a finite product of rings
+  is the product of the commutator submodules.
 
 The trace criterion for nonmembership in the commutator submodule (hence, over a ring of scalars,
 for nonvanishing cyclic classes), which needs matrices, is
-`TauCeti.trace_map_eq_zero_of_mem_commutatorSubmodule` in
-`TauCeti.LinearAlgebra.Matrix.Trace.CyclicQuotient`.
+{name (scope := "TauCeti.LinearAlgebra.Matrix.Trace.CyclicQuotient")}`TauCeti.trace_map_eq_zero_of_mem_commutatorSubmodule`
+in {module -checked}`TauCeti.LinearAlgebra.Matrix.Trace.CyclicQuotient`.
 
 ## References
 
-* J.-L. Loday, *Cyclic Homology*, Section 1.1, for the identification
-  `HH₀(A) = A / [A, A]`.
+* J.-L. Loday, _Cyclic Homology_, Section 1.1, for the identification
+  $`HH_0(A) = A / [A, A]`.
 -/
 
 public section
@@ -86,7 +89,8 @@ section Semiring
 
 variable [Semiring k] [Module k A]
 
-/-- The `k`-submodule of `A` spanned by the additive commutators `x * y - y * x`. -/
+/-- The {lean}`k`-submodule of {lean}`A` spanned by the additive commutators
+$`x \cdot y - y \cdot x`. -/
 def commutatorSubmodule : Submodule k A :=
   Submodule.span k (Set.range fun p : A × A => p.1 * p.2 - p.2 * p.1)
 
@@ -97,9 +101,10 @@ theorem mul_sub_mul_mem_commutatorSubmodule (x y : A) :
   Submodule.subset_span ⟨(x, y), rfl⟩
 
 variable {k A} in
-/-- **Induction on the commutator submodule**: a property of elements of the commutator submodule
-holds for all of them if it holds for every additive commutator `x * y - y * x` and is preserved
-by sums and scalar multiples.  No case for `0` is needed, as `0 = 0 * 0 - 0 * 0`. -/
+/-- *Induction on the commutator submodule*: a property of elements of the commutator submodule
+holds for all of them if it holds for every additive commutator $`x \cdot y - y \cdot x` and is
+preserved by sums and scalar multiples. No case for $`0` is needed, as $`0 = 0 \cdot 0 - 0 \cdot 0`.
+-/
 @[elab_as_elim]
 theorem commutatorSubmodule_induction {p : (x : A) → x ∈ commutatorSubmodule k A → Prop}
     (mem : ∀ x y : A, p (x * y - y * x) (mul_sub_mul_mem_commutatorSubmodule k A x y))
@@ -116,16 +121,16 @@ theorem commutatorSubmodule_induction {p : (x : A) → x ∈ commutatorSubmodule
   | smul r y hy py => exact smul r y hy py
 
 variable {k A} in
-/-- The commutator submodule lies in a submodule `S` exactly when every additive commutator
-`x * y - y * x` lies in `S`. -/
+/-- The commutator submodule lies in a submodule {lean}`S` exactly when every additive commutator
+$`x \cdot y - y \cdot x` lies in {lean}`S`. -/
 theorem commutatorSubmodule_le_iff {S : Submodule k A} :
     commutatorSubmodule k A ≤ S ↔ ∀ x y : A, x * y - y * x ∈ S := by
   rw [commutatorSubmodule, Submodule.span_le, Set.range_subset_iff, Prod.forall]
   simp only [SetLike.mem_coe]
 
 variable {k A} in
-/-- The commutator submodule is closed under negation even when `k` is only a semiring: the
-negative of a commutator `x * y - y * x` is the commutator `y * x - x * y`. -/
+/-- The commutator submodule is closed under negation even when {lean}`k` is only a semiring: the
+negative of a commutator $`x \cdot y - y \cdot x` is the commutator $`y \cdot x - x \cdot y`. -/
 theorem neg_mem_commutatorSubmodule {x : A} (hx : x ∈ commutatorSubmodule k A) :
     -x ∈ commutatorSubmodule k A := by
   -- negation, as a `k`-linear map, sends each spanning commutator to a commutator
@@ -134,7 +139,7 @@ theorem neg_mem_commutatorSubmodule {x : A} (hx : x ∈ commutatorSubmodule k A)
   simpa only [LinearMap.neg_apply, LinearMap.id_apply] using Submodule.mem_comap.1 (hle hx)
 
 variable {k A} in
-/-- The commutator submodule is closed under integer multiples even when `k` is only a
+/-- The commutator submodule is closed under integer multiples even when {lean}`k` is only a
 semiring. -/
 theorem zsmul_mem_commutatorSubmodule {x : A} (hx : x ∈ commutatorSubmodule k A) (n : ℤ) :
     n • x ∈ commutatorSubmodule k A := by
@@ -143,8 +148,8 @@ theorem zsmul_mem_commutatorSubmodule {x : A} (hx : x ∈ commutatorSubmodule k 
   · simpa using neg_mem_commutatorSubmodule (nsmul_mem hx m)
 
 variable {k} in
-/-- The commutator submodule is closed under multiplication by a sign `(-1) ^ e`, even when `k` is
-only a semiring. -/
+/-- The commutator submodule is closed under multiplication by a sign $`(-1)^e`, even when {lean}`k`
+is only a semiring. -/
 theorem neg_one_pow_mul_mem_commutatorSubmodule {B : Type*} [Ring B] [Module k B] {x : B}
     (hx : x ∈ commutatorSubmodule k B) (e : ℕ) : (-1 : B) ^ e * x ∈ commutatorSubmodule k B := by
   rcases neg_one_pow_eq_or B e with h | h
@@ -152,8 +157,8 @@ theorem neg_one_pow_mul_mem_commutatorSubmodule {B : Type*} [Ring B] [Module k B
   · simpa [h] using neg_mem_commutatorSubmodule hx
 
 variable {k A} in
-/-- **Rotation**: a product lies in the commutator submodule exactly when the product of its
-factors in the other order does, since the two differ by the commutator `x * y - y * x`. -/
+/-- *Rotation*: a product lies in the commutator submodule exactly when the product of its
+factors in the other order does, since the two differ by the commutator $`x \cdot y - y \cdot x`. -/
 theorem mul_mem_commutatorSubmodule_comm {x y : A} :
     x * y ∈ commutatorSubmodule k A ↔ y * x ∈ commutatorSubmodule k A := by
   constructor <;> intro h
@@ -162,7 +167,7 @@ theorem mul_mem_commutatorSubmodule_comm {x y : A} :
 
 variable {k A} in
 /-- A linear map kills the commutator submodule exactly when it is invariant under exchanging the
-two factors of a product.  The target may be any `k`-module whose additive structure is a
+two factors of a product.  The target may be any {lean}`k`-module whose additive structure is a
 commutative monoid: additive inverses are not needed. -/
 theorem commutatorSubmodule_le_ker_iff {M : Type*} [AddCommMonoid M] [Module k M]
     (f : A →ₗ[k] M) :
@@ -191,9 +196,11 @@ theorem map_mem_commutatorSubmodule {B F : Type*} [NonUnitalNonAssocRing B] [Mod
   simpa only [LinearMap.coe_ofClass] using Submodule.mem_comap.1 (hle hx)
 
 variable {k A} in
-/-- A non-unital ring homomorphism carries the commutator submodule over `k` into the commutator
-submodule over any semiring `l`, whenever `k` acts associatively and centrally on `A`: each scalar
-multiple `r • (a * b - b * a) = (r • a) * b - b * (r • a)` is itself a commutator. -/
+/-- A non-unital ring homomorphism carries the commutator submodule over {lean}`k` into the
+commutator submodule over any semiring {lean}`l`, whenever {lean}`k` acts associatively and
+centrally on {lean}`A`: each scalar multiple
+$`r \cdot (a \cdot b - b \cdot a) = (r \cdot a) \cdot b - b \cdot (r \cdot a)` is itself a
+commutator. -/
 theorem map_mem_commutatorSubmodule_of_ringHom {l B F : Type*} [Semiring l]
     [NonUnitalNonAssocRing B] [IsScalarTower k A A] [SMulCommClass k A A] [Module l B]
     [FunLike F A B] [NonUnitalRingHomClass F A B] (f : F) {x : A}
@@ -228,7 +235,7 @@ theorem commutatorSubmodule_pi {ι : Type*} [Finite ι] (B : ι → Type*)
 
 end Semiring
 
-/-- The **cyclic quotient** `A / [A, A]`.  Its elements are cyclic classes; for a path algebra,
+/-- The *cyclic quotient* $`A / [A, A]`.  Its elements are cyclic classes; for a path algebra,
 cyclic derivatives, and hence the three-dimensional Ginzburg differential, depend only on such a
 class. -/
 abbrev cyclicQuotient [Ring k] [Module k A] := A ⧸ commutatorSubmodule k A
@@ -240,8 +247,8 @@ section Map
 variable (k : Type*) {A B F : Type*} [Ring k] [NonUnitalNonAssocRing A] [NonUnitalNonAssocRing B]
   [Module k A] [Module k B] [FunLike F A B] [MulHomClass F A B] [LinearMapClass F k A B]
 
-/-- The `k`-linear map `A / [A, A] →ₗ[k] B / [B, B]` induced on cyclic quotients by a
-multiplicative `k`-linear map `f : A → B`. -/
+/-- The {lean}`k`-linear map $`A / [A, A] \to B / [B, B]` induced on cyclic quotients by a
+multiplicative {lean}`k`-linear map $`f : A \to B`. -/
 def cyclicQuotientMap (f : F) : cyclicQuotient k A →ₗ[k] cyclicQuotient k B :=
   Submodule.mapQ (commutatorSubmodule k A) (commutatorSubmodule k B) (f : A →ₗ[k] B)
     fun _ hx ↦ map_mem_commutatorSubmodule f hx
@@ -277,8 +284,8 @@ section RingHom
 variable {R S F : Type*} [NonUnitalNonAssocRing R] [NonUnitalNonAssocRing S]
   [FunLike F R S] [NonUnitalRingHomClass F R S]
 
-/-- The additive map `R / [R, R] →ₗ[ℤ] S / [S, S]` induced on integer cyclic quotients by a
-(possibly non-unital) ring homomorphism `φ : R → S`. -/
+/-- The additive map {lean}`cyclicQuotient ℤ R →ₗ[ℤ] cyclicQuotient ℤ S` induced on integer cyclic
+quotients by a (possibly non-unital) ring homomorphism $`\varphi : R \to S`. -/
 def cyclicQuotientRingHomMap (φ : F) : cyclicQuotient ℤ R →ₗ[ℤ] cyclicQuotient ℤ S :=
   cyclicQuotientMap ℤ
     ({ (φ : R →+ S).toIntLinearMap with map_zero' := map_zero φ, map_mul' := map_mul φ } :
@@ -322,8 +329,8 @@ section Equiv
 
 variable (k B : Type*) [Ring k] [NonUnitalNonAssocCommRing B] [Module k B]
 
-/-- For a (possibly non-unital, non-associative) commutative ring `B`, the cyclic quotient
-`B / [B, B]` is canonically isomorphic to `B`. -/
+/-- For a (possibly non-unital, non-associative) commutative ring {lean}`B`, the cyclic quotient
+$`B / [B, B]` is canonically isomorphic to {lean}`B`. -/
 def cyclicQuotientEquivOfComm : cyclicQuotient k B ≃ₗ[k] B :=
   Submodule.quotEquivOfEqBot (commutatorSubmodule k B) (commutatorSubmodule_eq_bot k B)
 
@@ -337,7 +344,8 @@ theorem cyclicQuotientEquivOfComm_symm_apply (x : B) :
 
 end Equiv
 
-/-- Naturality of `cyclicQuotientEquivOfComm` with respect to multiplicative `k`-linear maps. -/
+/-- Naturality of {name}`cyclicQuotientEquivOfComm` with respect to multiplicative {lean}`k`-linear
+maps. -/
 @[simp]
 theorem cyclicQuotientEquivOfComm_cyclicQuotientMap (k : Type*) {A B F : Type*} [Ring k]
     [NonUnitalNonAssocCommRing A] [NonUnitalNonAssocCommRing B] [Module k A] [Module k B]
@@ -347,7 +355,7 @@ theorem cyclicQuotientEquivOfComm_cyclicQuotientMap (k : Type*) {A B F : Type*} 
       f (cyclicQuotientEquivOfComm k A c) := by
   obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective _ c; rfl
 
-/-- Naturality of `cyclicQuotientEquivOfComm` with respect to (possibly non-unital) ring
+/-- Naturality of {name}`cyclicQuotientEquivOfComm` with respect to (possibly non-unital) ring
 homomorphisms. -/
 @[simp]
 theorem cyclicQuotientEquivOfComm_cyclicQuotientRingHomMap {A B F : Type*}
@@ -379,7 +387,7 @@ theorem algEquiv_apply_mem_commutatorSubmodule_iff {B : Type*} [Ring B] [Algebra
   ⟨fun h ↦ by simpa using map_mem_commutatorSubmodule e.symm h, map_mem_commutatorSubmodule e⟩
 
 variable (k) in
-/-- Every commutator sum of a quotient algebra is the image of a commutator sum of `A`. -/
+/-- Every commutator sum of a quotient algebra is the image of a commutator sum of {lean}`A`. -/
 theorem commutatorSubmodule_quotient_le_map (I : Ideal A) [I.IsTwoSided] :
     commutatorSubmodule k (A ⧸ I) ≤
       (commutatorSubmodule k A).map (Ideal.Quotient.mkₐ k I).toLinearMap := by

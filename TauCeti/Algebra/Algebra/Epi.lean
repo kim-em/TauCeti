@@ -9,27 +9,34 @@ public import Mathlib.Algebra.Algebra.Epi
 public import Mathlib.Data.Rat.Cast.Defs
 public import Mathlib.RingTheory.Localization.Away.Basic
 public import Mathlib.RingTheory.Localization.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Epi algebras: localizations, the ring-hom criterion and bilinear maps
 
-A commutative `R`-algebra `A` is epi (`Algebra.IsEpi R A`) when the multiplication map
-`A ⊗[R] A → A` is injective. Every localization of `R` is epi (`IsLocalization.isEpi`), which
-extends Mathlib's instance for fraction rings. On an epi algebra, every `R`-bilinear map
-`Φ : A → A → M` factors through the multiplication of `A`: `Φ x y = Φ 1 (x * y)`
-(`Algebra.IsEpi.linearMap_apply_apply_eq`). For a localization `A = S⁻¹R` this says that
-`Hom_R(S⁻¹R, Hom_R(S⁻¹R, M)) = Hom_R(S⁻¹R, M)`.
+A commutative $`R`-algebra $`A` is epi ({name}`Algebra.IsEpi` for $`R` and $`A`) when the
+multiplication map $`A \otimes_{R} A \to A` is injective. Every localization of $`R` is epi
+({forward}`IsLocalization.isEpi`), which extends Mathlib's instance for fraction rings. On an epi
+algebra, every $`R`-bilinear map $`\Phi : A \to A \to M` factors through the multiplication of $`A`:
+$`\Phi(x, y) = \Phi(1, x \cdot y)` ({forward}`Algebra.IsEpi.linearMap_apply_apply_eq`). For a
+localization $`A = S^{-1}R` this says that
+$`\operatorname{Hom}_R(S^{-1}R, \operatorname{Hom}_R(S^{-1}R, M)) = \operatorname{Hom}_R(S^{-1}R, M)`.
 
-Epi algebras are the epimorphisms of commutative semirings: ring homomorphisms out of an epi
-algebra into a commutative semiring are determined by their restriction along the structure map
-(`Algebra.IsEpi.ringHom_ext`), and for a commutative algebra this characterises being epi
-(`Algebra.isEpi_iff_ringHom_ext`). Equivalently, the codiagonal `A ⊗[R] A → A` is bijective
-(`Algebra.isEpi_iff_bijective_lift_mul`). Epi algebras are stable under composition
-(`Algebra.IsEpi.trans`) and base change (`Algebra.IsEpi.baseChange`). None of this needs additive
-inverses. Epi algebras need not be surjective: `ℕ → ℤ`, `ℕ → ℚ≥0` and `ℕ → ℤ[1/2]` are epi
-(`Int.isEpi_nat`, `NNRat.isEpi_nat`, `Localization.Away.isEpi_nat_two`) and not surjective.
+Epi algebras are the epimorphisms of commutative semirings: ring homomorphisms out of an epi algebra
+into a commutative semiring are determined by their restriction along the structure map
+({forward}`Algebra.IsEpi.ringHom_ext`), and for a commutative algebra this characterises being epi
+({forward}`Algebra.isEpi_iff_ringHom_ext`). Equivalently, the codiagonal $`A \otimes_{R} A \to A` is
+bijective ({forward}`Algebra.isEpi_iff_bijective_lift_mul`). Epi algebras are stable under
+composition ({forward}`Algebra.IsEpi.trans`) and base change ({forward}`Algebra.IsEpi.baseChange`).
+None of this needs additive inverses. Epi algebras need not be surjective:
+$`\mathbb{N} \to \mathbb{Z}`, $`\mathbb{N} \to \mathbb{Q}\ge0` and $`\mathbb{N} \to \mathbb{Z}[1/2]`
+are epi ({forward}`Int.isEpi_nat`, {forward}`NNRat.isEpi_nat`,
+{forward}`Localization.Away.isEpi_nat_two`) and not surjective.
 
-The argument of `Algebra.IsEpi.ringHom_ext` is that of Mathlib's `CommRingCat.epi_iff_epi`.
+The argument of {forward}`Algebra.IsEpi.ringHom_ext` is that of Mathlib's
+{name (scope := "Mathlib.Algebra.Category.Ring.Epi")}`CommRingCat.epi_iff_epi`.
 -/
 
 public section
@@ -44,14 +51,14 @@ variable {R : Type*} [CommSemiring R] (M : Submonoid R) (T : Type*) [CommSemirin
   [Algebra R T] [IsLocalization M T]
 
 include M in
-/-- A localization of `R` is an epimorphism of commutative rings: the multiplication map
-`T ⊗[R] T → T` is injective. -/
+/-- A localization of {lean}`R` is an epimorphism of commutative rings: the multiplication map
+$`T \otimes_{R} T \to T` is injective. -/
 theorem isEpi : Algebra.IsEpi R T :=
   ⟨(bijective_linearMap_mul' M T).injective⟩
 
 end IsLocalization
 
-/-- The localization of `R` at `M` is an epimorphism of commutative rings. -/
+/-- The localization of {lean}`R` at {lean}`M` is an epimorphism of commutative rings. -/
 instance Localization.isEpi {R : Type*} [CommSemiring R] (M : Submonoid R) :
     Algebra.IsEpi R (Localization M) :=
   IsLocalization.isEpi M _
@@ -61,8 +68,8 @@ namespace Algebra.IsEpi
 variable {R A M : Type*} [CommSemiring R] [CommSemiring A] [Algebra R A] [Algebra.IsEpi R A]
   [AddCommMonoid M] [Module R M]
 
-/-- On an epi algebra `A`, an `R`-bilinear map `Φ : A → A → M` factors through the multiplication
-of `A`: `Φ x y = Φ 1 (x * y)`. -/
+/-- On an epi algebra {lean}`A`, an {lean}`R`-bilinear map $`\Phi : A \to A \to M` factors through
+the multiplication of {lean}`A`: {lean}`Φ x y = Φ 1 (x * y)`. -/
 theorem linearMap_apply_apply_eq (Φ : A →ₗ[R] A →ₗ[R] M) (x y : A) : Φ x y = Φ 1 (x * y) := by
   have h : x ⊗ₜ[R] y = 1 ⊗ₜ[R] (x * y) :=
     calc x ⊗ₜ[R] y = (x ⊗ₜ[R] 1) * (1 ⊗ₜ[R] y) := by simp
@@ -74,14 +81,14 @@ end Algebra.IsEpi
 
 namespace Algebra
 
-/-- The codiagonal `A ⊗[R] A → A` is always surjective, so `A` is epi over `R` exactly when it is
-bijective. -/
+/-- The codiagonal $`A \otimes_{R} A \to A` is always surjective, so {lean}`A` is epi over {lean}`R`
+exactly when it is bijective. -/
 theorem isEpi_iff_bijective_lift_mul (R A : Type*) [CommSemiring R] [Semiring A] [Algebra R A] :
     Algebra.IsEpi R A ↔ Function.Bijective (lift (LinearMap.mul R A)) :=
   ⟨fun h ↦ ⟨h.injective_lift_mul, fun a ↦ ⟨a ⊗ₜ 1, by simp⟩⟩, fun h ↦ ⟨h.injective⟩⟩
 
-/-- Two ring homomorphisms from an epi `R`-algebra `A` to a commutative semiring are equal as soon
-as they agree on the image of `R`. -/
+/-- Two ring homomorphisms from an epi {lean}`R`-algebra {lean}`A` to a commutative semiring are
+equal as soon as they agree on the image of {lean}`R`. -/
 theorem IsEpi.ringHom_ext {R A T : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
     [Algebra.IsEpi R A] [CommSemiring T] {f g : A →+* T}
     (h : f.comp (algebraMap R A) = g.comp (algebraMap R A)) : f = g := by
@@ -93,9 +100,9 @@ theorem IsEpi.ringHom_ext {R A T : Type*} [CommSemiring R] [Semiring A] [Algebra
     $((isEpi_iff_forall_one_tmul_eq R A).mp ‹_› a))
   simpa [f', g'] using this.symm
 
-/-- A commutative `R`-algebra `A` is epi exactly when ring homomorphisms from `A` to commutative
-semirings are determined by their restriction to `R`. It suffices to test commutative semirings
-in the universe of `A`. -/
+/-- A commutative {lean}`R`-algebra {lean}`A` is epi exactly when ring homomorphisms from {lean}`A`
+to commutative semirings are determined by their restriction to {lean}`R`. It suffices to test
+commutative semirings in the universe of {lean}`A`. -/
 theorem isEpi_iff_ringHom_ext (R : Type*) (A : Type v) [CommSemiring R] [CommSemiring A]
     [Algebra R A] :
     Algebra.IsEpi R A ↔ ∀ (T : Type v) [CommSemiring T] (f g : A →+* T),
@@ -115,8 +122,8 @@ theorem IsEpi.trans (R A B : Type*) [CommSemiring R] [CommSemiring A] [CommSemir
     IsEpi.ringHom_ext (R := R) <| by
       rw [RingHom.comp_assoc, RingHom.comp_assoc, ← IsScalarTower.algebraMap_eq, h]
 
-/-- Epi algebras are stable under base change: if `A` is epi over `R`, then `B ⊗[R] A` is epi over
-`B`. -/
+/-- Epi algebras are stable under base change: if {lean}`A` is epi over {lean}`R`, then
+$`B \otimes_{R} A` is epi over {lean}`B`. -/
 instance IsEpi.baseChange (R A B : Type*) [CommSemiring R] [CommSemiring A] [CommSemiring B]
     [Algebra R A] [Algebra R B] [Algebra.IsEpi R A] : Algebra.IsEpi B (B ⊗[R] A) := by
   refine (isEpi_iff_ringHom_ext B _).mpr fun _ _ f g h ↦ ?_
@@ -127,31 +134,32 @@ instance IsEpi.baseChange (R A B : Type*) [CommSemiring R] [CommSemiring A] [Com
 
 end Algebra
 
-/-! ### Epi algebras that are not surjective -/
+/-! ## Epi algebras that are not surjective -/
 
-/-- `ℕ → ℤ` is an epimorphism of commutative semirings: a semiring map out of `ℤ` is determined by
-the additive inverse it assigns to `1`. -/
+/-- $`\mathbb{N} \to \mathbb{Z}` is an epimorphism of commutative semirings: a semiring map out of
+$`\mathbb{Z}` is determined by the additive inverse it assigns to $`1`. -/
 instance Int.isEpi_nat : Algebra.IsEpi ℕ ℤ :=
   (Algebra.isEpi_iff_ringHom_ext ℕ ℤ).mpr fun _ _ f g _ ↦ RingHom.ext_int f g
 
-/-- `ℕ → ℚ≥0` is an epimorphism of commutative semirings: a semiring map out of `ℚ≥0` is
-determined by its values on `ℕ`, since it sends `1 / n` to the inverse of the image of `n`. -/
+/-- $`\mathbb{N} \to \mathbb{Q}\ge0` is an epimorphism of commutative semirings: a semiring map out
+of $`\mathbb{Q}\ge0` is determined by its values on $`\mathbb{N}`, since it sends $`1 / n` to the
+inverse of the image of $`n`. -/
 instance NNRat.isEpi_nat : Algebra.IsEpi ℕ ℚ≥0 :=
   (Algebra.isEpi_iff_ringHom_ext ℕ ℚ≥0).mpr fun _ _ f g _ ↦ Subsingleton.elim f g
 
-/-- `ℕ → ℤ[1/2]` is an epimorphism of commutative semirings, as the composite of the
-epimorphisms `ℕ → ℤ` and `ℤ → ℤ[1/2]`. -/
+/-- $`\mathbb{N} \to \mathbb{Z}[1/2]` is an epimorphism of commutative semirings, as the composite
+of the epimorphisms $`\mathbb{N} \to \mathbb{Z}` and $`\mathbb{Z} \to \mathbb{Z}[1/2]`. -/
 theorem Localization.Away.isEpi_nat_two : Algebra.IsEpi ℕ (Localization.Away (2 : ℤ)) :=
   Algebra.IsEpi.trans ℕ ℤ _
 
-/-- The epimorphism `ℕ → ℤ` is not surjective. -/
+/-- The epimorphism $`\mathbb{N} \to \mathbb{Z}` is not surjective. -/
 theorem Int.not_surjective_algebraMap_nat : ¬ Function.Surjective (algebraMap ℕ ℤ) :=
   fun h ↦ by
     obtain ⟨n, hn⟩ := h (-1)
     simp only [eq_natCast] at hn
     omega
 
-/-- The epimorphism `ℕ → ℚ≥0` is not surjective. -/
+/-- The epimorphism $`\mathbb{N} \to \mathbb{Q}\ge0` is not surjective. -/
 theorem NNRat.not_surjective_algebraMap_nat : ¬ Function.Surjective (algebraMap ℕ ℚ≥0) :=
   fun h ↦ by
     obtain ⟨n, hn⟩ := h 2⁻¹
@@ -162,7 +170,7 @@ theorem NNRat.not_surjective_algebraMap_nat : ¬ Function.Surjective (algebraMap
     have : 2 * n = 1 := by exact_mod_cast this
     omega
 
-/-- The epimorphism `ℕ → ℤ[1/2]` is not surjective. -/
+/-- The epimorphism $`\mathbb{N} \to \mathbb{Z}[1/2]` is not surjective. -/
 theorem Localization.Away.not_surjective_algebraMap_nat_two :
     ¬ Function.Surjective (algebraMap ℕ (Localization.Away (2 : ℤ))) :=
   fun h ↦ by

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Algebra.Subalgebra.MulOpposite
 
+set_option doc.verso true
+
 /-!
 # Restrictions of ring anti-homomorphisms to subalgebras
 
@@ -26,7 +28,7 @@ section Restriction
 
 variable (S : Subalgebra R A) {T : Subalgebra R A} (h : S ≤ T)
 
-/-- Restrict an anti-endomorphism of `T` to a subalgebra `S` that it preserves. -/
+/-- Restrict an anti-endomorphism of {lean}`T` to a subalgebra {lean}`S` that it preserves. -/
 def restrictOpHom (f : T →+* Tᵐᵒᵖ)
     (hf : ∀ x : S, ((unop (f (inclusion h x)) : T) : A) ∈ S) : S →+* Sᵐᵒᵖ :=
   S.mopAlgEquivOp.symm.toRingEquiv.toRingHom.comp

@@ -8,32 +8,39 @@ module
 public import Mathlib.Algebra.Algebra.Operations
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of two large subspaces of a division algebra
 
-Let `D` be a division algebra of finite dimension `n` over a field `k`, and let `V` and `W` be
-`k`-subspaces of `D` with `dim V + dim W > n`. Then the products `a * b` with `a ∈ V` and `b ∈ W`
-span `D` over `k`, that is, `V * W = ⊤` (`Submodule.mul_eq_top_of_finrank_lt_add`).
+Let $`D` be a division algebra of finite dimension $`n` over a field $`k`, and let $`V` and $`W` be
+$`k`-subspaces of $`D` with $`\dim V + \dim W > n`. Then the products $`a \cdot b` with $`a \in V`
+and $`b \in W` span $`D` over $`k`, that is, $`V \cdot W = \top`
+({forward}`Submodule.mul_eq_top_of_finrank_lt_add`).
 
-The argument uses the pairing `(a, b) ↦ f (a * b)` attached to a nonzero linear form `f` on `D`,
-not the trace form, so it needs neither separability nor commutativity. If `V * W` were a proper
-subspace, choose `f ≠ 0` vanishing on it. The map `a ↦ (b ↦ f (a * b))` from `D` to its dual is
-injective: for `a ≠ 0` and `f c ≠ 0`, the form at `a` takes the value `f c` at `b = a⁻¹ * c`. It
-sends `V` into the annihilator of `W`, of dimension `n - dim W`, so `dim V + dim W ≤ n`.
+The argument uses the pairing $`(a, b) \mapsto f(a \cdot b)` attached to a nonzero linear form $`f`
+on $`D`, not the trace form, so it needs neither separability nor commutativity. If $`V \cdot W`
+were a proper subspace, choose $`f \ne 0` vanishing on it. The map
+$`a \mapsto (b \mapsto f(a \cdot b))` from $`D` to its dual is injective: for $`a \ne 0` and
+$`f c \ne 0`, the form at $`a` takes the value $`f(c)` at $`b = a^{-1} \cdot c`. It sends $`V` into
+the annihilator of $`W`, of dimension $`n - \dim W`, so $`\dim V + \dim W \le n`.
 
-The bound is sharp: in a quadratic extension `K / k`, the subspace `V = W = k` has
-`dim V + dim W = 2` while `V * W = k ≠ K`. The division hypothesis cannot be dropped either: in
-`k × k × k × k` the subspace `V = W = k × k × k × 0` has `3 + 3 > 4`, while `V * W = V`.
+The bound is sharp: in a quadratic extension $`K / k`, the subspace $`V = W = k` has
+$`\dim V + \dim W = 2` while $`V \cdot W = k \ne K`. The division hypothesis cannot be dropped
+either: in $`k \times k \times k \times k` the subspace $`V = W = k \times k \times k \times 0` has
+$`3 + 3 > 4`, while $`V \cdot W = V`.
 
 ## Main results
 
-* `Submodule.mul_eq_top_of_finrank_lt_add`: if `finrank k D < finrank k V + finrank k W`, then
-  `V * W = ⊤`.
+* {forward}`Submodule.mul_eq_top_of_finrank_lt_add`: if
+  $`\operatorname{finrank}(k, D) < \operatorname{finrank}(k, V) + \operatorname{finrank}(k, W)`,
+  then $`V \cdot W = \top`.
 
 ## References
 
-* J.-M. Couveignes, *Enumerating number fields*, Ann. of Math. (2) **192** (2020), no. 2,
+* J.-M. Couveignes, _Enumerating number fields_, Ann. of Math. (2) *192* (2020), no. 2,
   487–497, §2, the product-span argument before Proposition 1.
 -/
 
@@ -45,9 +52,10 @@ namespace Submodule
 
 variable {k D : Type*} [Field k] [DivisionRing D] [Algebra k D] [FiniteDimensional k D]
 
-/-- **Products of large subspaces span a division algebra.** If `V` and `W` are subspaces of a
-finite-dimensional division algebra `D` over a field `k` with `dim V + dim W > dim D`, then the
-products of elements of `V` and `W` span `D`: `V * W = ⊤`. -/
+/-- *Products of large subspaces span a division algebra.* If {lean}`V` and {lean}`W` are subspaces
+of a finite-dimensional division algebra {lean}`D` over a field {lean}`k` with
+$`\dim V + \dim W > \dim D`, then the products of elements of {lean}`V` and {lean}`W` span
+{lean}`D`: $`V \cdot W = \top`. -/
 theorem mul_eq_top_of_finrank_lt_add {V W : Submodule k D}
     (h : finrank k D < finrank k V + finrank k W) : V * W = ⊤ := by
   by_contra hne

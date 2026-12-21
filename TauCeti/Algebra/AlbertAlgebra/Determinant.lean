@@ -10,81 +10,87 @@ public import TauCeti.Algebra.Jordan.CubicMinimalPolynomial
 
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Data.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant of the split Albert algebra and its cubic equation
 
 A Hermitian octonion matrix
 
-`⟦a, x⟧ = [[a 0, x 2, conj (x 1)], [conj (x 2), a 1, x 0], [x 1, conj (x 0), a 2]]`
+$`[\![a, x]\!] = \begin{pmatrix} a(0) & x(2) & \operatorname{conj}(x(1)) \\ \operatorname{conj}(x(2)) & a(1) & x(0) \\ x(1) & \operatorname{conj}(x(0)) & a(2) \end{pmatrix}`
 
-of the split Albert algebra `H₃(𝕆)` has a **determinant**, the cubic form
+of the split Albert algebra $`H_3(\mathbb{O})` has a *determinant*, the cubic form
 
-`det A = a 0 * a 1 * a 2 - a 0 * N (x 0) - a 1 * N (x 1) - a 2 * N (x 2)
-  + trace ((x 0 * x 1) * x 2)`,
+$`\operatorname{det}(A) = a(0) a(1) a(2) - a(0) N(x(0)) - a(1) N(x(1)) - a(2) N(x(2)) + \operatorname{trace}((x(0) x(1)) x(2))`,
 
-where `N` and `trace` are the norm and the trace of the split octonions. The octonion entry `x i`
-sits opposite the diagonal entry `a i`, in position `(i + 1, i + 2)`, so each diagonal entry is
-paired with the norm of the octonion entry it does not share a row or column with; the last term is
-the trace of the product of the three octonion entries taken around the matrix. That trace does
-not depend on the bracketing of the triple product nor on which entry the cycle starts from
-(`TauCeti.Octonion.trace_mul_assoc` and `TauCeti.Octonion.trace_mul_cycle`), so the determinant
-can be read off starting from any diagonal entry (`TauCeti.AlbertAlgebra.det_eq_rotate`).
+where $`N` and {tactic}`trace` are the norm and the trace of the split octonions. The octonion entry
+$`x(i)` sits opposite the diagonal entry $`a(i)`, in position $`(i + 1, i + 2)`, so each diagonal
+entry is paired with the norm of the octonion entry it does not share a row or column with; the last
+term is the trace of the product of the three octonion entries taken around the matrix. That trace
+does not depend on the bracketing of the triple product nor on which entry the cycle starts from
+({name}`TauCeti.Octonion.trace_mul_assoc` and {name}`TauCeti.Octonion.trace_mul_cycle`), so the
+determinant can be read off starting from any diagonal entry
+({forward}`TauCeti.AlbertAlgebra.det_eq_rotate`).
 
-Together with the trace `T` and the quadratic **spur** `S`, the sum of the principal `2 × 2` minors
+Together with the trace $`T` and the quadratic *spur* $`S`, the sum of the principal $`2 \times 2`
+minors
 
-`spur A = a 0 * a 1 + a 1 * a 2 + a 2 * a 0 - N (x 0) - N (x 1) - N (x 2)`,
+$`\operatorname{spur}(A) = a(0) a(1) + a(1) a(2) + a(2) a(0) - N(x(0)) - N(x(1)) - N(x(2))`,
 
-the determinant is, up to sign, the constant term of the **generic minimal polynomial**
-`t³ - T(A) t² + S(A) t - det A` of `H₃(𝕆)`, and the spur is its coefficient of `t`: every element
-satisfies the cubic equation
+the determinant is, up to sign, the constant term of the *generic minimal polynomial*
+$`t^3 - T(A) t^2 + S(A) t - \det A` of $`H_3(\mathbb{O})`, and the spur is its coefficient of $`t`:
+every element satisfies the cubic equation
 
-`A ∘ (A ∘ A) = T(A) • (A ∘ A) - S(A) • A + det A • 1`
+$`A \circ (A \circ A) = T(A) \cdot (A \circ A) - S(A) \cdot A + \det A \cdot 1`
 
-(`TauCeti.AlbertAlgebra.mul_mul_self`), the Albert-algebra analogue of the rank-two equation
-`TauCeti.Octonion.mul_self` of the octonions, with powers taken in the Jordan product. Taking
-traces in it, and using `2 S(A) = T(A)² - T(A ∘ A)`, gives Newton's formula for the determinant in
-terms of the traces of powers, `6 det A = T(A)³ - 3 T(A) T(A ∘ A) + 2 T(A ∘ (A ∘ A))`.
+({forward}`TauCeti.AlbertAlgebra.mul_mul_self`), the Albert-algebra analogue of the rank-two
+equation {name}`TauCeti.Octonion.mul_self` of the octonions, with powers taken in the Jordan
+product. Taking traces in it, and using $`2 S(A) = T(A)^2 - T(A \circ A)`, gives Newton's formula
+for the determinant in terms of the traces of powers,
+$`6 \det A = T(A)^3 - 3 T(A) T(A \circ A) + 2 T(A \circ (A \circ A))`.
 
 The determinant and the spur are defined over every commutative ring; only the Jordan product, and
-so the cubic equation, needs `2` to be invertible, and dividing Newton's formula by `6` needs `3`
+so the cubic equation, needs $`2` to be invertible, and dividing Newton's formula by $`6` needs $`3`
 to be invertible as well.
 
 ## Main definitions
 
-* `TauCeti.AlbertAlgebra.det`: the determinant, the cubic norm form of `H₃(𝕆)`.
-* `TauCeti.AlbertAlgebra.spur`: the spur, a quadratic form in `A` and the coefficient of `t` in
-  the generic minimal polynomial.
+* {forward}`TauCeti.AlbertAlgebra.det`: the determinant, the cubic norm form of $`H_3(\mathbb{O})`.
+* {forward}`TauCeti.AlbertAlgebra.spur`: the spur, a quadratic form in $`A` and the coefficient of
+  $`t` in the generic minimal polynomial.
 
 ## Main results
 
-* `TauCeti.AlbertAlgebra.det_smul` and `TauCeti.AlbertAlgebra.spur_smul`: the determinant is
-  homogeneous of degree three and the spur homogeneous of degree two.
-* `TauCeti.AlbertAlgebra.two_mul_spur` and `TauCeti.AlbertAlgebra.spur_eq_invOf_two_mul`: the
-  spur is `(T(A)² - T(A ∘ A)) / 2`.
-* `TauCeti.AlbertAlgebra.spur_add` and `TauCeti.AlbertAlgebra.spur_sub`: the polarization of the
-  spur, `S(A + B) = S(A) + S(B) + T(A) T(B) - T(A ∘ B)`.
-* `TauCeti.AlbertAlgebra.det_add_sub_det_sub`: the gradient of the determinant, in polarized
-  form.
-* `TauCeti.AlbertAlgebra.mul_mul_self`: **the cubic equation** satisfied by every element.
-* `TauCeti.AlbertAlgebra.isCubicMinimalPolynomial`: the trace, the spur and the determinant
-  satisfy the hypotheses of `TauCeti.Jordan.IsCubicMinimalPolynomial`, from whose
+* {forward}`TauCeti.AlbertAlgebra.det_smul` and {forward}`TauCeti.AlbertAlgebra.spur_smul`: the
+  determinant is homogeneous of degree three and the spur homogeneous of degree two.
+* {forward}`TauCeti.AlbertAlgebra.two_mul_spur` and
+  {forward}`TauCeti.AlbertAlgebra.spur_eq_invOf_two_mul`: the spur is
+  $`(T(A)^2 - T(A \circ A)) / 2`.
+* {forward}`TauCeti.AlbertAlgebra.spur_add` and {forward}`TauCeti.AlbertAlgebra.spur_sub`: the
+  polarization of the spur, $`S(A + B) = S(A) + S(B) + T(A) T(B) - T(A \circ B)`.
+* {forward}`TauCeti.AlbertAlgebra.det_add_sub_det_sub`: the gradient of the determinant, in
+  polarized form.
+* {forward}`TauCeti.AlbertAlgebra.mul_mul_self`: *the cubic equation* satisfied by every element.
+* {forward}`TauCeti.AlbertAlgebra.isCubicMinimalPolynomial`: the trace, the spur and the determinant
+  satisfy the hypotheses of {name}`TauCeti.Jordan.IsCubicMinimalPolynomial`, from whose
   carrier-independent results the polarization of the spur, the linearized cubic equation and
   Newton's formula are specialized.
-* `TauCeti.AlbertAlgebra.mul_mul_self_add_two_smul_mul_mul`: the linearized cubic equation, the
-  polarization of the cubic equation.
-* `TauCeti.AlbertAlgebra.six_mul_det` and
-  `TauCeti.AlbertAlgebra.det_eq_invOf_two_mul_invOf_three_mul`: **Newton's formula** for the
+* {forward}`TauCeti.AlbertAlgebra.mul_mul_self_add_two_smul_mul_mul`: the linearized cubic equation,
+  the polarization of the cubic equation.
+* {forward}`TauCeti.AlbertAlgebra.six_mul_det` and
+  {forward}`TauCeti.AlbertAlgebra.det_eq_invOf_two_mul_invOf_three_mul`: *Newton's formula* for the
   determinant in terms of the traces of the powers.
 
 ## References
 
-* J. C. Baez, *The octonions*, Bull. Amer. Math. Soc. 39 (2002), §3.4, for the coordinate formula
+* J. C. Baez, _The octonions_, Bull. Amer. Math. Soc. 39 (2002), §3.4, for the coordinate formula
   of the determinant and the trace formula for it.
-* K. McCrimmon, *A Taste of Jordan Algebras*, Springer (2004), the chapter on Jordan algebras of
-  cubic forms, for the generic minimal polynomial `t³ - T t² + S t - N` of a cubic Jordan algebra,
-  its spur form `S`, and the cubic equation.
-* T. A. Springer and F. D. Veldkamp, *Octonions, Jordan Algebras and Exceptional Groups*,
+* K. McCrimmon, _A Taste of Jordan Algebras_, Springer (2004), the chapter on Jordan algebras of
+  cubic forms, for the generic minimal polynomial $`t^3 - T t^2 + S t - N` of a cubic Jordan
+  algebra, its spur form $`S`, and the cubic equation.
+* T. A. Springer and F. D. Veldkamp, _Octonions, Jordan Algebras and Exceptional Groups_,
   Springer (2000), Chapter 5.
 -/
 
@@ -100,9 +106,10 @@ section CommRing
 
 variable [CommRing R]
 
-/-- **The determinant** of a Hermitian octonion matrix, the cubic norm form of the split Albert
-algebra: `a₀ a₁ a₂ - a₀ N(x₀) - a₁ N(x₁) - a₂ N(x₂) + trace ((x₀ x₁) x₂)`, with `aᵢ` the diagonal
-entries and `xᵢ` the octonion entry in position `(i + 1, i + 2)`. -/
+/-- *The determinant* of a Hermitian octonion matrix, the cubic norm form of the split Albert
+algebra:
+$`a_0 a_1 a_2 - a_0 N(x_0) - a_1 N(x_1) - a_2 N(x_2) + \operatorname{trace}((x_0 x_1) x_2)`, with
+$`a_i` the diagonal entries and $`x_i` the octonion entry in position $`(i + 1, i + 2)`. -/
 def det (A : AlbertAlgebra R) : R :=
   A.diag 0 * A.diag 1 * A.diag 2 - A.diag 0 * Octonion.norm (A.offDiag 0)
     - A.diag 1 * Octonion.norm (A.offDiag 1) - A.diag 2 * Octonion.norm (A.offDiag 2)
@@ -114,8 +121,8 @@ theorem det_def (A : AlbertAlgebra R) :
       + Octonion.trace (A.offDiag 0 * A.offDiag 1 * A.offDiag 2) :=
   (rfl)
 
-/-- **The triple-product term of the determinant does not depend on where the cycle starts**:
-the octonion entries can be multiplied in any cyclic order, `xᵢ xᵢ₊₁ xᵢ₊₂`. -/
+/-- *The triple-product term of the determinant does not depend on where the cycle starts*:
+the octonion entries can be multiplied in any cyclic order, $`x_i x_{i+1} x_{i+2}`. -/
 theorem trace_offDiag_mul_offDiag_mul_offDiag (A : AlbertAlgebra R) (i : Fin 3) :
     Octonion.trace (A.offDiag i * A.offDiag (i + 1) * A.offDiag (i + 2)) =
       Octonion.trace (A.offDiag 0 * A.offDiag 1 * A.offDiag 2) := by
@@ -139,7 +146,7 @@ theorem det_eq_rotate (A : AlbertAlgebra R) (i : Fin 3) :
 
 @[simp] theorem det_one : det (1 : AlbertAlgebra R) = 1 := by simp [det_def]
 
-/-- **The determinant is homogeneous of degree three**: `det (r • A) = r ^ 3 * det A`. -/
+/-- *The determinant is homogeneous of degree three*: {lean}`det (r • A) = r ^ 3 * det A`. -/
 @[simp] theorem det_smul (r : R) (A : AlbertAlgebra R) : det (r • A) = r ^ 3 * det A := by
   simp only [det_def, smul_diag, smul_offDiag, Pi.smul_apply, smul_eq_mul, Octonion.norm_smul,
     smul_mul_assoc, mul_smul_comm, smul_smul, map_smul]
@@ -149,11 +156,11 @@ theorem det_eq_rotate (A : AlbertAlgebra R) (i : Fin 3) :
   rw [← neg_one_smul R A, det_smul]
   ring
 
-/-- **The spur** of a Hermitian octonion matrix, the sum of its three principal `2 × 2` minors:
-`a₀ a₁ + a₁ a₂ + a₂ a₀ - N(x₀) - N(x₁) - N(x₂)`. It is a quadratic form in `A` and the coefficient
-of `t` in the generic minimal polynomial of the split Albert algebra
-(`TauCeti.AlbertAlgebra.mul_mul_self`), and equals `(T(A)² - T(A ∘ A)) / 2` when `2` is invertible
-(`TauCeti.AlbertAlgebra.spur_eq_invOf_two_mul`). -/
+/-- *The spur* of a Hermitian octonion matrix, the sum of its three principal $`2 \times 2` minors:
+$`a_0 a_1 + a_1 a_2 + a_2 a_0 - N(x_0) - N(x_1) - N(x_2)`. It is a quadratic form in {lean}`A` and
+the coefficient of $`t` in the generic minimal polynomial of the split Albert algebra
+({forward}`TauCeti.AlbertAlgebra.mul_mul_self`), and equals $`(T(A)^2 - T(A \circ A)) / 2` when $`2`
+is invertible ({forward}`TauCeti.AlbertAlgebra.spur_eq_invOf_two_mul`). -/
 def spur (A : AlbertAlgebra R) : R :=
   A.diag 0 * A.diag 1 + A.diag 1 * A.diag 2 + A.diag 2 * A.diag 0
     - Octonion.norm (A.offDiag 0) - Octonion.norm (A.offDiag 1) - Octonion.norm (A.offDiag 2)
@@ -176,11 +183,11 @@ theorem spur_eq_rotate (A : AlbertAlgebra R) (i : Fin 3) :
 
 @[simp] theorem spur_zero : spur (0 : AlbertAlgebra R) = 0 := by simp [spur_def]
 
-/-- The spur of the identity matrix is `3`, one for each principal `2 × 2` minor. -/
+/-- The spur of the identity matrix is $`3`, one for each principal $`2 \times 2` minor. -/
 @[simp] theorem spur_one : spur (1 : AlbertAlgebra R) = 3 := by
   norm_num [spur_def]
 
-/-- **The spur is homogeneous of degree two**: `spur (r • A) = r ^ 2 * spur A`. -/
+/-- *The spur is homogeneous of degree two*: {lean}`spur (r • A) = r ^ 2 * spur A`. -/
 @[simp] theorem spur_smul (r : R) (A : AlbertAlgebra R) : spur (r • A) = r ^ 2 * spur A := by
   simp only [spur_def, smul_diag, smul_offDiag, Pi.smul_apply, smul_eq_mul, Octonion.norm_smul]
   ring
@@ -197,14 +204,14 @@ section Invertible
 
 variable [CommRing R] [Invertible (2 : R)]
 
-/-- **Twice the spur** is `T(A)² - T(A ∘ A)`. -/
+/-- *Twice the spur* is $`T(A)^2 - T(A \circ A)`. -/
 theorem two_mul_spur (A : AlbertAlgebra R) : 2 * spur A = trace A ^ 2 - trace (A * A) := by
   rw [trace_mul_self, spur_def, trace_apply]
   simp only [Fin.sum_univ_three]
   ring
 
-/-- **The gradient of the determinant**, in polarized form: the part of `det (A + B)` linear in
-`B` is `T(A^# ∘ B) = T(A² ∘ B) - T(A) T(A ∘ B) + S(A) T(B)`. -/
+/-- *The gradient of the determinant*, in polarized form: the part of {lean}`det (A + B)` linear in
+{lean}`B` is $`T(A^\# \circ B) = T(A^2 \circ B) - T(A) T(A \circ B) + S(A) T(B)`. -/
 theorem det_add_sub_det_sub (A B : AlbertAlgebra R) :
     det (A + B) - det (A - B) - 2 * det B =
       2 * (trace (A * A * B) - trace A * trace (A * B) + spur A * trace B) := by
@@ -226,9 +233,9 @@ theorem det_add_sub_det_sub (A B : AlbertAlgebra R) :
     fun x y => (Octonion.trace_mul_cycle (A.offDiag 0) y x).symm]
   ring
 
-/-- **The cubic equation of the split Albert algebra.** Every Hermitian octonion matrix is a root
-of its generic minimal polynomial `t³ - T(A) t² + S(A) t - det A`, with powers taken in the Jordan
-product: `A ∘ (A ∘ A) = T(A) • (A ∘ A) - S(A) • A + det A • 1`. -/
+/-- *The cubic equation of the split Albert algebra.* Every Hermitian octonion matrix is a root of
+its generic minimal polynomial $`t^3 - T(A) t^2 + S(A) t - \det A`, with powers taken in the Jordan
+product: $`A \circ (A \circ A) = T(A) \cdot (A \circ A) - S(A) \cdot A + \det A \cdot 1`. -/
 theorem mul_mul_self (A : AlbertAlgebra R) :
     A * (A * A) = trace A • (A * A) - spur A • A + det A • 1 := by
   -- The products of the octonion entries that occur cancel to norms by conjugate cancellation, and
@@ -271,8 +278,8 @@ theorem mul_mul_self (A : AlbertAlgebra R) :
         Octonion.conj (A.offDiag (i + 1) * A.offDiag (i + 2))
 
 /-- The trace, the spur and the determinant of the split Albert algebra satisfy the hypotheses of
-`TauCeti.Jordan.IsCubicMinimalPolynomial`: the spur formula, the cubic equation, the gradient of the
-determinant and the associativity of the trace form. -/
+{name}`TauCeti.Jordan.IsCubicMinimalPolynomial`: the spur formula, the cubic equation, the gradient
+of the determinant and the associativity of the trace form. -/
 theorem isCubicMinimalPolynomial :
     Jordan.IsCubicMinimalPolynomial (trace : AlbertAlgebra R →ₗ[R] R) spur det where
   two_mul_spur := two_mul_spur
@@ -280,41 +287,41 @@ theorem isCubicMinimalPolynomial :
   det_add_sub_det_sub := det_add_sub_det_sub
   trace_mul_assoc := trace_mul_assoc
 
-/-- **The spur is half of `T(A)² - T(A ∘ A)`**, the usual coefficient of a characteristic
+/-- *The spur is half of $`T(A)^2 - T(A \circ A)`*, the usual coefficient of a characteristic
 polynomial in terms of traces of powers. -/
 theorem spur_eq_invOf_two_mul (A : AlbertAlgebra R) :
     spur A = ⅟2 * (trace A ^ 2 - trace (A * A)) :=
   isCubicMinimalPolynomial.spur_eq_invOf_two_mul A
 
-/-- **The polarization of the spur**: `S(A + B) = S(A) + S(B) + T(A) T(B) - T(A ∘ B)`. -/
+/-- *The polarization of the spur*: $`S(A + B) = S(A) + S(B) + T(A) T(B) - T(A \circ B)`. -/
 theorem spur_add (A B : AlbertAlgebra R) :
     spur (A + B) = spur A + spur B + (trace A * trace B - trace (A * B)) :=
   isCubicMinimalPolynomial.spur_add A B
 
 /-- The polarization of the spur at a difference:
-`S(A - B) = S(A) + S(B) - (T(A) T(B) - T(A ∘ B))`. -/
+$`S(A - B) = S(A) + S(B) - (T(A) T(B) - T(A \circ B))`. -/
 theorem spur_sub (A B : AlbertAlgebra R) :
     spur (A - B) = spur A + spur B - (trace A * trace B - trace (A * B)) :=
   isCubicMinimalPolynomial.spur_sub A B
 
-/-- **The linearized cubic equation** of the split Albert algebra: the part linear in `B` of the
-cubic equation `TauCeti.AlbertAlgebra.mul_mul_self` at `A + B`,
-`B ∘ A² + 2 A ∘ (A ∘ B) = T(B) A² + 2 T(A) A ∘ B - (T(A) T(B) - T(A ∘ B)) A - S(A) B
-  + T(A^# ∘ B) 1`, with `T(A^# ∘ B) = T(A² ∘ B) - T(A) T(A ∘ B) + S(A) T(B)`. -/
+/-- *The linearized cubic equation* of the split Albert algebra: the part linear in {lean}`B` of the
+cubic equation {name}`TauCeti.AlbertAlgebra.mul_mul_self` at $`A + B`,
+$`B \circ A^2 + 2 A \circ (A \circ B) = T(B) A^2 + 2 T(A) A \circ B - (T(A) T(B) - T(A \circ B)) A - S(A) B + T(A^\# \circ B) 1`,
+with $`T(A^\# \circ B) = T(A^2 \circ B) - T(A) T(A \circ B) + S(A) T(B)`. -/
 theorem mul_mul_self_add_two_smul_mul_mul (A B : AlbertAlgebra R) :
     B * (A * A) + (2 : R) • (A * (A * B)) =
       trace B • (A * A) + (2 * trace A) • (A * B) - (trace A * trace B - trace (A * B)) • A
         - spur A • B + (trace (A * A * B) - trace A * trace (A * B) + spur A * trace B) • 1 :=
   isCubicMinimalPolynomial.mul_mul_self_add_two_smul_mul_mul A B
 
-/-- **Newton's formula for the determinant**, without division:
-`6 det A = T(A)³ - 3 T(A) T(A ∘ A) + 2 T(A ∘ (A ∘ A))`. -/
+/-- *Newton's formula for the determinant*, without division:
+$`6 \det A = T(A)^3 - 3 T(A) T(A \circ A) + 2 T(A \circ (A \circ A))`. -/
 theorem six_mul_det (A : AlbertAlgebra R) :
     6 * det A = trace A ^ 3 - 3 * trace A * trace (A * A) + 2 * trace (A * (A * A)) :=
   isCubicMinimalPolynomial.six_mul_det trace_one A
 
-/-- **Newton's formula for the determinant**: when `2` and `3` are invertible,
-`det A = (T(A)³ - 3 T(A) T(A ∘ A) + 2 T(A ∘ (A ∘ A))) / 6`. -/
+/-- *Newton's formula for the determinant*: when $`2` and $`3` are invertible,
+$`\det A = (T(A)^3 - 3 T(A) T(A \circ A) + 2 T(A \circ (A \circ A))) / 6`. -/
 theorem det_eq_invOf_two_mul_invOf_three_mul [Invertible (3 : R)] (A : AlbertAlgebra R) :
     det A = ⅟2 * ⅟3 *
       (trace A ^ 3 - 3 * trace A * trace (A * A) + 2 * trace (A * (A * A))) :=

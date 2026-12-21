@@ -6,20 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Algebra.StrictPositivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Strict positivity of `a a⋆` and `a⋆ a` for a unit `a`
+# Strict positivity of $`a a^{\star}` and $`a^{\star} a` for a unit $`a`
 
-In a star-ordered ring, the products `a a⋆` and `a⋆ a` of a unit `a` with its adjoint are
-nonnegative and invertible, hence strictly positive. In particular the square of an invertible
-self-adjoint element is strictly positive.
+In a star-ordered ring, the products $`a a^{\star}` and $`a^{\star} a` of a unit $`a` with its
+adjoint are nonnegative and invertible, hence strictly positive. In particular the square of an
+invertible self-adjoint element is strictly positive.
 
 ## Main results
 
-* `Units.isStrictlyPositive_mul_star`: `a a⋆` is strictly positive.
-* `Units.isStrictlyPositive_star_mul`: `a⋆ a` is strictly positive.
-* `IsSelfAdjoint.isStrictlyPositive_mul_self`: `a a` is strictly positive for an invertible
-  self-adjoint `a`.
+* {forward}`Units.isStrictlyPositive_mul_star`: $`a a^{\star}` is strictly positive.
+* {forward}`Units.isStrictlyPositive_star_mul`: $`a^{\star} a` is strictly positive.
+* {forward}`IsSelfAdjoint.isStrictlyPositive_mul_self`: $`a a` is strictly positive for an
+  invertible self-adjoint $`a`.
 -/
 
 public section
@@ -30,11 +33,11 @@ namespace Units
 
 variable (a : Aˣ)
 
-/-- The product `a a⋆` of a unit with its adjoint is strictly positive. -/
+/-- The product $`a a^{\star}` of a unit with its adjoint is strictly positive. -/
 theorem isStrictlyPositive_mul_star : IsStrictlyPositive ((a : A) * star (a : A)) :=
   (a.isUnit.mul a.isUnit.star).isStrictlyPositive (mul_star_self_nonneg _)
 
-/-- The product `a⋆ a` of a unit with its adjoint is strictly positive. -/
+/-- The product $`a^{\star} a` of a unit with its adjoint is strictly positive. -/
 theorem isStrictlyPositive_star_mul : IsStrictlyPositive (star (a : A) * a) :=
   (a.isUnit.star.mul a.isUnit).isStrictlyPositive (star_mul_self_nonneg _)
 

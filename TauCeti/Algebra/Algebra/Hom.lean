@@ -9,9 +9,12 @@ module
 public import Mathlib.Algebra.Algebra.Hom
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.RingTheory.Ideal.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Bridging lemmas between `AlgHom` and `RingHom`
+# Bridging lemmas between {name}`AlgHom` and {name}`RingHom`
 
 Two small families of identities relating the bundled homomorphism types, each of which several
 files would otherwise restate inline, together with a few further facts about algebra
@@ -23,99 +26,110 @@ homomorphisms.
 
 ## The structure map of the algebra induced by an algebra homomorphism
 
-An algebra homomorphism `f : A →ₐ[R] B` induces an `A`-algebra structure on `B`, namely
-`f.toRingHom.toAlgebra`. Mathlib's `RingHom.algebraMap_toAlgebra` identifies the structure map of
-that algebra with the homomorphism it was built from, but states it as an equality of *bundled ring
-homomorphisms*. Every consumer that has to feed a hypothesis of the form `∀ z, algebraMap A B z =
-f z` therefore applies it pointwise by hand, through `congrArg DFunLike.coe` and `congrFun`.
+An $`R`-algebra homomorphism $`f : A \to B` induces an $`A`-algebra structure on $`B`, namely
+{name}`RingHom.toAlgebra` applied to the ring homomorphism {name}`AlgHom.toRingHom` of $`f`.
+Mathlib's {name}`RingHom.algebraMap_toAlgebra` identifies the structure map of that algebra with the
+homomorphism it was built from, but states it as an equality of *bundled ring homomorphisms*. Every
+consumer that has to feed a hypothesis of the form
+$`\forall z,\ \operatorname{algebraMap}(A, B, z) = f(z)` therefore applies it pointwise by hand,
+through {name}`congrArg` applied to {name}`DFunLike.coe` and {name}`congrFun`.
 
-This file states the pointwise form once, for an `AlgHom`, which is the shape those consumers want:
-the right-hand side is `f z` rather than `f.toRingHom z`.
+This file states the pointwise form once, for an {name}`AlgHom`, which is the shape those consumers
+want: the right-hand side is $`f(z)` rather than {name}`AlgHom.toRingHom` of $`f` applied to $`z`.
 
-## Functoriality of `RingHom.toIntAlgHom`
+## Functoriality of {name}`RingHom.toIntAlgHom`
 
-Every ring is a `ℤ`-algebra, so a ring homomorphism is a `ℤ`-algebra homomorphism; Mathlib bundles
-that as `RingHom.toIntAlgHom` but carries no *named* identity, composition or round-trip lemma for
-it; the round-trips are reachable only through `RingHom.equivIntAlgHom`, which is not the shape
-`rw` wants. Any file transporting an equality of ring homomorphisms into `AlgHom` needs these, and
-several do.
+Every ring is a $`\mathbb{Z}`-algebra, so a ring homomorphism is a $`\mathbb{Z}`-algebra
+homomorphism; Mathlib bundles that as {name}`RingHom.toIntAlgHom` but carries no _named_ identity,
+composition or round-trip lemma for it; the round-trips are reachable only through
+{name}`RingHom.equivIntAlgHom`, which is not the shape {tactic}`rw` wants. Any file transporting an
+equality of ring homomorphisms into {name}`AlgHom` needs these, and several do.
 
 ## Powers equal to a scalar
 
-A power `α ^ n` of an element of an algebra into which the base ring embeds equals the image of a
-scalar `a ≠ 1` only when `n ≠ 0`.
+A power $`\alpha^n` of an element of an algebra into which the base ring embeds equals the image of
+a scalar $`a \ne 1` only when $`n \ne 0`.
 
 ## Main results
 
-* `AlgHom.algebraMap_toAlgebra_apply`: `algebraMap A B z = f z` for the algebra structure
-  `f.toRingHom.toAlgebra` induced by `f : A →ₐ[R] B`.
-* `Algebra.coe_ofId`: `Algebra.ofId R A` is `algebraMap R A` as a function.
-* `RingHom.toIntAlgHom_id`, `RingHom.toIntAlgHom_comp`: `RingHom.toIntAlgHom` is functorial.
-* `RingHom.toIntAlgHom_toRingHom`, `AlgHom.toRingHom_toIntAlgHom`: it is inverse to
-  `AlgHom.toRingHom` in both directions.
-* `RingHom.toIntAlgHom'`: a ring homomorphism as a `ℤ`-algebra homomorphism for arbitrary
-  `ℤ`-algebra structures on the source and the target.
-* `AlgHom.units_map_units_map_algebraMap`: an algebra homomorphism sends the image of a unit of
-  the base ring to the image of the same unit.
-* `AlgHom.augmentation_surjective`: an augmentation `A →ₐ[R] R` is surjective.
-* `AlgHom.ker_isMaximal`: the kernel of an augmentation `H →ₐ[k] k` to a field is a maximal
-  ideal, for any (not necessarily commutative) `k`-algebra `H`.
-* `AlgHom.apply_eq_of_sub_eq_sum_mul`: determine the value of an algebra homomorphism
+* {forward}`AlgHom.algebraMap_toAlgebra_apply`: $`\operatorname{algebraMap}(A, B, z) = f(z)` for the
+  algebra structure {name}`RingHom.toAlgebra` applied to the ring homomorphism
+  {name}`AlgHom.toRingHom` of $`f` induced by $`f : A \to B` (an $`R`-algebra homomorphism).
+* {forward}`Algebra.coe_ofId`: {name}`Algebra.ofId` for $`R` and $`A` is {name}`algebraMap` for $`R`
+  and $`A` as a function.
+* {forward}`RingHom.toIntAlgHom_id`, {forward}`RingHom.toIntAlgHom_comp`:
+  {name}`RingHom.toIntAlgHom` is functorial.
+* {forward}`RingHom.toIntAlgHom_toRingHom`, {forward}`AlgHom.toRingHom_toIntAlgHom`: it is inverse
+  to {name}`AlgHom.toRingHom` in both directions.
+* {forward}`RingHom.toIntAlgHom'`: a ring homomorphism as a $`\mathbb{Z}`-algebra homomorphism for
+  arbitrary $`\mathbb{Z}`-algebra structures on the source and the target.
+* {forward}`AlgHom.units_map_units_map_algebraMap`: an algebra homomorphism sends the image of a
+  unit of the base ring to the image of the same unit.
+* {forward}`AlgHom.augmentation_surjective`: an augmentation (an $`R`-algebra homomorphism from $`A`
+  to $`R`) is surjective.
+* {forward}`AlgHom.ker_isMaximal`: the kernel of an augmentation $`H \to k` to a field $`k` is a
+  maximal ideal, for any (not necessarily commutative) $`k`-algebra $`H`.
+* {forward}`AlgHom.apply_eq_of_sub_eq_sum_mul`: determine the value of an algebra homomorphism
   from a finite division identity and its values on the generators.
-* `AlgHom.apply_eq_of_ker_eq_span_sub`: an evaluation `R →ₐ[E] E` whose kernel is generated by
-  `t - c` sends `t` to `c`.
-* `AlgHom.bijective_of_finrank_eq`, `AlgHom.algEquivOfFinrankEq`: an algebra homomorphism from a
-  finite-dimensional simple algebra, such as a division algebra, to an algebra of the same finrank
-  is bijective, hence an algebra equivalence. It is the algebra analogue of Mathlib's
-  `LinearMap.linearEquivOfInjective`, with injectivity supplied by the simple source.
-* `AlgHom.instModuleFiniteRange`: the range of an algebra homomorphism out of a finite module is
-  finite.
-* `AlgHom.range_comp_left_of_injective`, `AlgHom.exists_comp_eq_of_range_subset`,
-  `AlgHom.range_comp_left_eq_of_adjoin_eq_top` and
-  `AlgHom.range_comp_right_of_surjective`: ranges of composition maps on algebra homomorphisms,
-  characterized by lifting values and by vanishing on a kernel.
-* `AlgHom.range_comp_left_eq_fixedPoints`: when the image of an injective coefficient map is the
-  fixed ring of an endomorphism `τ`, the homomorphisms lifting through it are those fixed by `τ`.
-* `AlgHom.descend`: an algebra homomorphism constant on the fibres of a surjective algebra
-  homomorphism descends along it, over arbitrary semirings; `AlgHom.descend_unique` says the
-  descent is the only homomorphism factoring it.
-* `Function.Injective.smul_eq_smul_of_mul_eq`: clearing a scalar factor `w₁` from
-  `j b = α * j b'` and `α * w₁ = w₀` along an injective `W`-algebra homomorphism `j : B →ₐ[W] L`.
-* `RingHom.toSemilinearMapOfAlgebra`: views an algebra-compatible ring endomorphism `ψ : K →+* K`
-  as a `φ`-semilinear endomorphism `K →ₛₗ[φ] K`.
+* {forward}`AlgHom.apply_eq_of_ker_eq_span_sub`: an evaluation (an $`E`-algebra homomorphism from
+  $`R` to $`E`) whose kernel is generated by $`t - c` sends $`t` to $`c`.
+* {forward}`AlgHom.bijective_of_finrank_eq`, {forward}`AlgHom.algEquivOfFinrankEq`: an algebra
+  homomorphism from a finite-dimensional simple algebra, such as a division algebra, to an algebra
+  of the same finrank is bijective, hence an algebra equivalence. It is the algebra analogue of
+  Mathlib's {name}`LinearMap.linearEquivOfInjective`, with injectivity supplied by the simple
+  source.
+* {forward}`AlgHom.instModuleFiniteRange`: the range of an algebra homomorphism out of a finite
+  module is finite.
+* {forward}`AlgHom.range_comp_left_of_injective`, {forward}`AlgHom.exists_comp_eq_of_range_subset`,
+  {forward}`AlgHom.range_comp_left_eq_of_adjoin_eq_top` and
+  {forward}`AlgHom.range_comp_right_of_surjective`: ranges of composition maps on algebra
+  homomorphisms, characterized by lifting values and by vanishing on a kernel.
+* {forward}`AlgHom.range_comp_left_eq_fixedPoints`: when the image of an injective coefficient map
+  is the fixed ring of an endomorphism $`\tau`, the homomorphisms lifting through it are those fixed
+  by $`\tau`.
+* {forward}`AlgHom.descend`: an algebra homomorphism constant on the fibres of a surjective algebra
+  homomorphism descends along it, over arbitrary semirings; {forward}`AlgHom.descend_unique` says
+  the descent is the only homomorphism factoring it.
+* {forward}`Function.Injective.smul_eq_smul_of_mul_eq`: clearing a scalar factor $`w_1` from
+  $`j(b) = \alpha \cdot j(b')` and $`\alpha \cdot w_1 = w_0` along an injective $`W`-algebra
+  homomorphism $`j` from $`B` to $`L`.
+* {forward}`RingHom.toSemilinearMapOfAlgebra`: views an algebra-compatible ring endomorphism
+  $`\psi` of $`K` as a $`\varphi`-semilinear endomorphism of $`K`.
 
 ## Implementation notes
 
 ### The structure map
 
-The codomain is a `CommSemiring`, not a `Semiring`. That is forced rather than chosen:
-`RingHom.toAlgebra` is itself stated for `[CommSemiring R] [CommSemiring S]`
-(`Mathlib/Algebra/Algebra/Defs.lean`), so the algebra instance this lemma is about does not exist
-over a bare semiring codomain. The `Semiring` version of the construction is `RingHom.toAlgebra'`,
-which takes a commutation hypothesis `∀ c x, i c * x = x * i c` and is a different instance; a
-lemma about it would not apply to any of the call sites here, all of which build their algebra with
-the unprimed `toAlgebra`.
+The codomain is a {name}`CommSemiring`, not a {name}`Semiring`. That is forced rather than chosen:
+{name}`RingHom.toAlgebra` is itself stated for {name}`CommSemiring` instances on both $`R` and $`S`
+({module}`Mathlib.Algebra.Algebra.Defs`), so the algebra instance this lemma is about does not exist
+over a bare semiring codomain. The {name}`Semiring` version of the construction is
+{name}`RingHom.toAlgebra'`, which takes a commutation hypothesis
+$`\forall c\, x,\ i(c) \cdot x = x \cdot i(c)` and is a different instance; a lemma about it would
+not apply to any of the call sites here, all of which build their algebra with the unprimed
+{name (full := RingHom.toAlgebra)}`toAlgebra`.
 
-This is original work, not ported: Mathlib carries the un-applied `RingHom.algebraMap_toAlgebra`
-but no pointwise `AlgHom` form, though it does carry the analogous `_apply` lemmas for the other
-`AlgHom` coercions (`AlgHom.toLinearMap_apply`, `AlgHom.toLieHom_apply`).
+This is original work, not ported: Mathlib carries the un-applied
+{name}`RingHom.algebraMap_toAlgebra` but no pointwise {name}`AlgHom` form, though it does carry the
+analogous pointwise lemmas for the other {name}`AlgHom` coercions ({name}`AlgHom.toLinearMap_apply`,
+{name (scope := "Mathlib.Algebra.Lie.OfAssociative")}`AlgHom.toLieHom_apply`).
 
-### Functoriality of `RingHom.toIntAlgHom`
+### Functoriality of {name}`RingHom.toIntAlgHom`
 
-The two round-trip lemmas are stated through the coercion rather than `.toRingHom`, because
-Mathlib's `AlgHom.toRingHom_eq_coe` is a `simp` lemma making the coercion the simp-normal form:
-a `.toRingHom` left-hand side is rewritten before the lemma can fire, so the `simp` attribute
-would be dead.
+The two round-trip lemmas are stated through the coercion rather than {name}`AlgHom.toRingHom`,
+because Mathlib's {name}`AlgHom.toRingHom_eq_coe` is a {tactic}`simp` lemma making the coercion the
+simp-normal form: a {name}`AlgHom.toRingHom` left-hand side is rewritten before the lemma can fire,
+so the {tactic}`simp` attribute would be dead.
 -/
 
 public section
 
-/-- **The structure map of `f.toRingHom.toAlgebra` is `f`**, pointwise. Mathlib's
-`RingHom.algebraMap_toAlgebra` is the same fact as an equality of bundled ring homomorphisms; this
-is the applied form, stated for an `AlgHom` so that the right-hand side is `f z`.
+/-- *The structure map of {lean}`f.toRingHom.toAlgebra` is {lean}`f`*, pointwise. Mathlib's
+{name}`RingHom.algebraMap_toAlgebra` is the same fact as an equality of bundled ring homomorphisms;
+this is the applied form, stated for an {name}`AlgHom` so that the right-hand side is {lean}`f z`.
 
-Consumers wanting a hypothesis `∀ z, algebraMap A B z = f z` can pass this lemma directly, since
-`z` is explicit. -/
+Consumers wanting a hypothesis $`\forall z,\ \operatorname{algebraMap}(A, B, z) = f(z)` can pass
+this lemma directly, since {lean}`z` is explicit. -/
 -- Proved from `RingHom.algebraMap_toAlgebra` and `AlgHom.coe_toRingHom` rather than by `rfl`:
 -- both sides are definitionally equal, but `rfl` closes the goal only by reducing through
 -- `toRingHom`, `toAlgebra`, `algebraMap` and two coercions -- exactly the fragile defeq this
@@ -125,57 +139,58 @@ theorem AlgHom.algebraMap_toAlgebra_apply {R A B : Type*} [CommSemiring R] [Comm
     @algebraMap A B _ _ f.toRingHom.toAlgebra z = f z := by
   rw [RingHom.algebraMap_toAlgebra, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom]
 
-/-- **`Algebra.ofId R A` is `algebraMap R A`** as a function. Mathlib's `Algebra.ofId_apply` is
-the pointwise form; this unapplied form rewrites the function itself, for instance inside
-`Matrix.map M ⇑(Algebra.ofId R A)` as produced by `AlgHom.mapMatrix_apply`. -/
+/-- *{lean}`Algebra.ofId R A` is {lean}`algebraMap R A`* as a function. Mathlib's
+{name}`Algebra.ofId_apply` is the pointwise form; this unapplied form rewrites the function itself,
+for instance inside {name}`Matrix.map` $`M` {lean}`⇑(Algebra.ofId R A)` as produced by
+{name}`AlgHom.mapMatrix_apply`. -/
 @[simp]
 theorem Algebra.coe_ofId (R A : Type*) [CommSemiring R] [Semiring A] [Algebra R A] :
     ⇑(Algebra.ofId R A) = algebraMap R A :=
   funext (Algebra.ofId_apply A)
 
-/-! ### Functoriality of `RingHom.toIntAlgHom` -/
+/-! ### Functoriality of {name}`RingHom.toIntAlgHom` -/
 
 section ToIntAlgHom
 
 variable {R : Type*} {S : Type*} {T : Type*} [Ring R] [Ring S] [Ring T]
 
-/-- `RingHom.toIntAlgHom` sends the identity ring homomorphism to the identity `ℤ`-algebra
-homomorphism. -/
+/-- {name}`RingHom.toIntAlgHom` sends the identity ring homomorphism to the identity
+$`\mathbb{Z}`-algebra homomorphism. -/
 @[simp]
 theorem RingHom.toIntAlgHom_id : (RingHom.id R).toIntAlgHom = AlgHom.id ℤ R :=
   AlgHom.ext fun _ ↦ rfl
 
-/-- `RingHom.toIntAlgHom` preserves composition. -/
+/-- {name}`RingHom.toIntAlgHom` preserves composition. -/
 @[simp]
 theorem RingHom.toIntAlgHom_comp (f : S →+* T) (g : R →+* S) :
     (f.comp g).toIntAlgHom = f.toIntAlgHom.comp g.toIntAlgHom :=
   AlgHom.ext fun _ ↦ rfl
 
-/-- Reading a ring homomorphism as a `ℤ`-algebra homomorphism and back recovers it: composing
-`AlgHom.toRingHom` after `RingHom.toIntAlgHom` is the identity, so `RingHom.toIntAlgHom` is a
-right inverse of `AlgHom.toRingHom`.
+/-- Reading a ring homomorphism as a $`\mathbb{Z}`-algebra homomorphism and back recovers it:
+composing {name}`AlgHom.toRingHom` after {name}`RingHom.toIntAlgHom` is the identity, so
+{name}`RingHom.toIntAlgHom` is a right inverse of {name}`AlgHom.toRingHom`.
 
-Stated through the coercion rather than `.toRingHom`, because Mathlib's `AlgHom.toRingHom_eq_coe`
-is a `simp` lemma making the coercion the simp-normal form; a `.toRingHom` left-hand side would
-be rewritten before this could fire. -/
+Stated through the coercion rather than {name}`AlgHom.toRingHom`, because Mathlib's
+{name}`AlgHom.toRingHom_eq_coe` is a {tactic}`simp` lemma making the coercion the simp-normal form;
+a {name}`AlgHom.toRingHom` left-hand side would be rewritten before this could fire. -/
 @[simp]
 theorem RingHom.toIntAlgHom_toRingHom (f : R →+* S) : (f.toIntAlgHom : R →+* S) = f :=
   RingHom.ext fun _ ↦ rfl
 
-/-- Reading a `ℤ`-algebra homomorphism as a ring homomorphism and back recovers it: composing
-`RingHom.toIntAlgHom` after `AlgHom.toRingHom` is the identity, so `RingHom.toIntAlgHom` is a
-left inverse of `AlgHom.toRingHom`.
+/-- Reading a $`\mathbb{Z}`-algebra homomorphism as a ring homomorphism and back recovers it:
+composing {name}`RingHom.toIntAlgHom` after {name}`AlgHom.toRingHom` is the identity, so
+{name}`RingHom.toIntAlgHom` is a left inverse of {name}`AlgHom.toRingHom`.
 
 Stated through the coercion, for the reason given above. -/
 @[simp]
 theorem AlgHom.toRingHom_toIntAlgHom (φ : R →ₐ[ℤ] S) : (φ : R →+* S).toIntAlgHom = φ :=
   AlgHom.ext fun _ ↦ rfl
 
-/-- **A ring homomorphism as a `ℤ`-algebra homomorphism, for arbitrary `ℤ`-algebra structures.**
-Mathlib's `RingHom.toIntAlgHom` uses the canonical structures `algebraInt`; this variant accepts
-any `Algebra ℤ` instances on the source and the target, as arise for instance from a
-localization or a tensor product. All of them agree with the canonical one, since `ℤ`-algebra
-structures are unique. -/
+/-- *A ring homomorphism as a $`\mathbb{Z}`-algebra homomorphism, for arbitrary
+$`\mathbb{Z}`-algebra structures.* Mathlib's {name}`RingHom.toIntAlgHom` uses the canonical
+structures {name}`Ring.toIntAlgebra`; this variant accepts any {lean}`Algebra ℤ` instances on
+the source and the target, as arise for instance from a localization or a tensor product. All of
+them agree with the canonical one, since $`\mathbb{Z}`-algebra structures are unique. -/
 def RingHom.toIntAlgHom' [Algebra ℤ R] [Algebra ℤ S] (f : R →+* S) : R →ₐ[ℤ] S :=
   { f with
     commutes' := fun n => by rw [eq_intCast (algebraMap ℤ R), eq_intCast (algebraMap ℤ S)]; simp }
@@ -189,8 +204,8 @@ theorem RingHom.toIntAlgHom'_apply [Algebra ℤ R] [Algebra ℤ S] (f : R →+* 
     f.toIntAlgHom' x = f x :=
   (rfl)
 
-/-- Reading a ring homomorphism as a `ℤ`-algebra homomorphism for arbitrary `ℤ`-algebra
-structures and back recovers it. -/
+/-- Reading a ring homomorphism as a $`\mathbb{Z}`-algebra homomorphism for arbitrary
+$`\mathbb{Z}`-algebra structures and back recovers it. -/
 @[simp]
 theorem RingHom.toIntAlgHom'_toRingHom [Algebra ℤ R] [Algebra ℤ S] (f : R →+* S) :
     (f.toIntAlgHom' : R →+* S) = f :=
@@ -200,9 +215,9 @@ end ToIntAlgHom
 
 /-! ### Images of units of the base ring -/
 
-/-- An `R`-algebra homomorphism sends the image in `A` of a unit of `R` to its image in `B`. It
-is stated through the ring homomorphism coercion, the form in which `Units.map` of an algebra
-homomorphism arises from constructions over ring homomorphisms. -/
+/-- An {lean}`R`-algebra homomorphism sends the image in {lean}`A` of a unit of {lean}`R` to its
+image in {lean}`B`. It is stated through the ring homomorphism coercion, the form in which
+{name}`Units.map` of an algebra homomorphism arises from constructions over ring homomorphisms. -/
 theorem AlgHom.units_map_units_map_algebraMap {R A B : Type*} [CommSemiring R] [Semiring A]
     [Semiring B] [Algebra R A] [Algebra R B] (f : A →ₐ[R] B) (q : Rˣ) :
     Units.map ((f : A →+* B) : A →* B) (Units.map (algebraMap R A : R →* A) q) =
@@ -211,7 +226,8 @@ theorem AlgHom.units_map_units_map_algebraMap {R A B : Type*} [CommSemiring R] [
 
 /-! ### The kernel of an augmentation -/
 
-/-- An augmentation `φ : A →ₐ[R] R` is surjective, since `φ (algebraMap R A x) = x`. -/
+/-- An augmentation {lean}`φ : A →ₐ[R] R` is surjective, since
+{lean}`∀ x, φ (algebraMap R A x) = x`. -/
 theorem AlgHom.augmentation_surjective {R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
     (φ : A →ₐ[R] R) : Function.Surjective φ :=
   Function.LeftInverse.surjective φ.commutes
@@ -223,8 +239,8 @@ instance AlgHom.ker_isMaximal {k H : Type*} [Field k] [Ring H] [Algebra k H]
   RingHom.ker_isMaximal_of_surjective (f : H →+* k)
     (fun r ↦ ⟨algebraMap k H r, f.commutes r⟩)
 
-/-- An `E`-algebra evaluation `φ : R →ₐ[E] E` sends `t` to `c` when its kernel is generated by
-`t - c`. -/
+/-- An {lean}`E`-algebra evaluation {lean}`φ : R →ₐ[E] E` sends {lean}`t` to {lean}`c` when its
+kernel is generated by $`t - c`. -/
 theorem AlgHom.apply_eq_of_ker_eq_span_sub {E R : Type*} [CommRing E] [Ring R]
     [Algebra E R] {φ : R →ₐ[E] E} {t : R} {c : E}
     (h : RingHom.ker (φ : R →+* E) = Ideal.span {t - algebraMap E R c}) : φ t = c := by
@@ -251,13 +267,14 @@ theorem AlgHom.bijective_of_finrank_eq (f : L →ₐ[K] M)
     (f := f.toLinearMap)).mp f.toRingHom.injective⟩
 
 /-- An algebra homomorphism from a finite-dimensional simple algebra to an algebra of the same
-finrank promotes to an algebra equivalence (`AlgHom.bijective_of_finrank_eq`). This is the
-algebra analogue of Mathlib's `LinearMap.linearEquivOfInjective`. -/
+finrank promotes to an algebra equivalence ({name}`AlgHom.bijective_of_finrank_eq`). This is the
+algebra analogue of Mathlib's {name}`LinearMap.linearEquivOfInjective`. -/
 noncomputable def AlgHom.algEquivOfFinrankEq (f : L →ₐ[K] M)
     (hfin : Module.finrank K L = Module.finrank K M) : L ≃ₐ[K] M :=
   AlgEquiv.ofBijective f (f.bijective_of_finrank_eq hfin)
 
-/-- The algebra equivalence `AlgHom.algEquivOfFinrankEq` acts as the homomorphism it promotes. -/
+/-- The algebra equivalence {name}`AlgHom.algEquivOfFinrankEq` acts as the homomorphism it promotes.
+-/
 @[simp]
 theorem AlgHom.algEquivOfFinrankEq_apply (f : L →ₐ[K] M)
     (hfin : Module.finrank K L = Module.finrank K M) (x : L) :
@@ -274,7 +291,7 @@ variable {k A R S : Type*} [CommSemiring k]
   [Semiring A] [Algebra k A] [Semiring R] [Algebra k R] [Semiring S] [Algebra k S]
 
 /-- The range of an algebra homomorphism out of a finite module is finite. This is the
-`Subalgebra` form of Mathlib's `Module.Finite.range` for linear maps. -/
+{name}`Subalgebra` form of Mathlib's {name}`Module.Finite.range` for linear maps. -/
 instance AlgHom.instModuleFiniteRange [Module.Finite k R] (f : R →ₐ[k] S) :
     Module.Finite k f.range :=
   .of_surjective f.rangeRestrict.toLinearMap f.rangeRestrict_surjective
@@ -290,8 +307,9 @@ theorem AlgHom.range_comp_left_of_injective (ψ : R →ₐ[k] S) (hψ : Function
     AlgHom.ext fun a ↦ ?_⟩
   exact congrArg Subtype.val ((AlgEquiv.ofInjective ψ hψ).apply_symm_apply ⟨x a, hx a⟩)
 
-/-- An equivariant algebra homomorphism `φ : A →ₐ[k] S` whose range lies in the range of an
-injective equivariant `ψ : R →ₐ[k] S` factors as `ψ ∘ χ` for an equivariant `χ : A →ₐ[k] R`. -/
+/-- An equivariant algebra homomorphism {lean}`φ : A →ₐ[k] S` whose range lies in the range of an
+injective equivariant {lean}`ψ : R →ₐ[k] S` factors as $`\psi \circ \chi` for an equivariant
+$`\chi`, a $`k`-algebra homomorphism from $`A` to $`R`. -/
 theorem AlgHom.exists_comp_eq_of_range_subset {G : Type*} [SMul G A] [SMul G R] [SMul G S]
     (ψ : R →ₐ[k] S) (hψ_inj : Function.Injective ψ)
     (hψ : ∀ (g : G) (r : R), g • ψ r = ψ (g • r))
@@ -316,10 +334,11 @@ theorem AlgHom.range_comp_left_eq_of_adjoin_eq_top (ψ : R →ₐ[k] S)
     Algebra.adjoin_le (Set.range_subset_iff.2 hx)
   exact hle (ha ▸ Algebra.mem_top)
 
-/-- When the image of an injective coefficient map `ψ : R → S` is exactly the set of fixed points
-of an endomorphism `τ` of `S`, a homomorphism lifts through `ψ` exactly when it is fixed by
-postcomposition with `τ`: descent of points along an extension of coefficients whose fixed ring is
-the base, such as a field over the fixed field of an automorphism. -/
+/-- When the image of an injective coefficient map $`\psi : R \to S` is exactly the set of fixed
+points of an endomorphism {lean}`τ` of {lean}`S`, a homomorphism lifts through {lean}`ψ` exactly
+when it is fixed by postcomposition with {lean}`τ`: descent of points along an extension of
+coefficients whose fixed ring is the base, such as a field over the fixed field of an automorphism.
+-/
 theorem AlgHom.range_comp_left_eq_fixedPoints (ψ : R →ₐ[k] S) (hψ : Function.Injective ψ)
     {τ : S →ₐ[k] S} (hτ : {s | τ s = s} = Set.range ψ) :
     Set.range (fun x : A →ₐ[k] R ↦ ψ.comp x) = {x : A →ₐ[k] S | τ.comp x = x} := by
@@ -353,9 +372,9 @@ section Descend
 variable {R A B C : Type*} [CommSemiring R] [Semiring A] [Semiring B] [Semiring C]
   [Algebra R A] [Algebra R B] [Algebra R C]
 
-/-- An algebra homomorphism `φ : A →ₐ[R] C` that is constant on the fibres of a surjective
-algebra homomorphism `g : A →ₐ[R] B` descends to `B →ₐ[R] C`. Unlike Mathlib's
-`AlgHom.liftOfSurjective`, which asks for a kernel inclusion, this needs no ring structure. -/
+/-- An algebra homomorphism {lean}`φ : A →ₐ[R] C` that is constant on the fibres of a surjective
+algebra homomorphism {lean}`g : A →ₐ[R] B` descends to {lean}`B →ₐ[R] C`. Unlike Mathlib's
+{name}`AlgHom.liftOfSurjective`, which asks for a kernel inclusion, this needs no ring structure. -/
 noncomputable def AlgHom.descend (g : A →ₐ[R] B) (hg : Function.Surjective g) (φ : A →ₐ[R] C)
     (h : ∀ a b, g a = g b → φ a = φ b) : B →ₐ[R] C where
   toFun x := φ (Function.surjInv hg x)
@@ -367,19 +386,20 @@ noncomputable def AlgHom.descend (g : A →ₐ[R] B) (hg : Function.Surjective g
     Function.surjInv_eq hg])).trans (map_add φ _ _)
   commutes' c := (h _ _ (by rw [Function.surjInv_eq hg, AlgHom.commutes])).trans (φ.commutes c)
 
-/-- The descent of `φ` along `g` sends `g a` to `φ a`. -/
+/-- The descent of {lean}`φ` along {lean}`g` sends {lean}`g a` to {lean}`φ a`. -/
 @[simp]
 theorem AlgHom.descend_apply (g : A →ₐ[R] B) (hg : Function.Surjective g) (φ : A →ₐ[R] C)
     (h : ∀ a b, g a = g b → φ a = φ b) (a : A) : g.descend hg φ h (g a) = φ a :=
   h _ _ (Function.surjInv_eq hg (g a))
 
-/-- The descent of `φ` along `g`, composed with `g`, is `φ`. -/
+/-- The descent of {lean}`φ` along {lean}`g`, composed with {lean}`g`, is {lean}`φ`. -/
 @[simp]
 theorem AlgHom.descend_comp (g : A →ₐ[R] B) (hg : Function.Surjective g) (φ : A →ₐ[R] C)
     (h : ∀ a b, g a = g b → φ a = φ b) : (g.descend hg φ h).comp g = φ :=
   AlgHom.ext (g.descend_apply hg φ h)
 
-/-- The descent of `φ` along `g` is the only homomorphism whose composite with `g` is `φ`. -/
+/-- The descent of {lean}`φ` along {lean}`g` is the only homomorphism whose composite with {lean}`g`
+is {lean}`φ`. -/
 theorem AlgHom.descend_unique (g : A →ₐ[R] B) (hg : Function.Surjective g) (φ : A →ₐ[R] C)
     (h : ∀ a b, g a = g b → φ a = φ b) (ψ : B →ₐ[R] C) (hψ : ψ.comp g = φ) :
     ψ = g.descend hg φ h :=
@@ -392,8 +412,8 @@ section PowEqAlgebraMap
 
 variable {R S : Type*} [CommSemiring R] [Semiring S] [Algebra R S]
 
-/-- A power of an element of an `R`-algebra into which `R` embeds can equal the image of a scalar
-`a ≠ 1` only for a nonzero exponent, since the zeroth power is `1`. -/
+/-- A power of an element of an {lean}`R`-algebra into which {lean}`R` embeds can equal the image of
+a scalar $`a \ne 1` only for a nonzero exponent, since the zeroth power is $`1`. -/
 theorem Algebra.ne_zero_of_pow_eq_algebraMap_of_injective
     (hinj : Function.Injective (algebraMap R S)) {a : R} (ha : a ≠ 1) {α : S} {n : ℕ}
     (hα : α ^ n = algebraMap R S a) : n ≠ 0 := by
@@ -402,8 +422,9 @@ theorem Algebra.ne_zero_of_pow_eq_algebraMap_of_injective
 
 end PowEqAlgebraMap
 
-/-- If `j : B →ₐ[W] L` is an injective `W`-algebra homomorphism with `j b = α * j b'` and
-`α * algebraMap W L w₁ = algebraMap W L w₀`, then `w₁ • b = w₀ • b'`. -/
+/-- If {lean}`j : B →ₐ[W] L` is an injective {lean}`W`-algebra homomorphism with
+{lean}`j b = α * j b'` and {lean}`α * algebraMap W L w₁ = algebraMap W L w₀`, then
+$`w_1 \cdot b = w_0 \cdot b'`. -/
 theorem Function.Injective.smul_eq_smul_of_mul_eq {W B L : Type*} [CommSemiring W] [Semiring B]
     [Semiring L] [Algebra W B] [Algebra W L] {j : B →ₐ[W] L} (hj : Function.Injective j)
     {b b' : B} {α : L} {w₀ w₁ : W} (hab : j b = α * j b')
@@ -415,8 +436,8 @@ theorem Function.Injective.smul_eq_smul_of_mul_eq {W B L : Type*} [CommSemiring 
 
 section Semilinear
 
-/-- View a ring endomorphism `ψ : K →+* K` compatible with `φ : B →+* B` along `algebraMap B K`
-as a `φ`-semilinear endomorphism `K →ₛₗ[φ] K`. -/
+/-- View a ring endomorphism {lean}`ψ : K →+* K` compatible with {lean}`φ : B →+* B` along
+{lean}`algebraMap B K` as a {lean}`φ`-semilinear endomorphism {lean}`K →ₛₗ[φ] K`. -/
 def RingHom.toSemilinearMapOfAlgebra {B K : Type*} [CommSemiring B] [Semiring K] [Algebra B K]
     (ψ : K →+* K) {φ : B →+* B} (hφψ : ∀ b : B, ψ (algebraMap B K b) = algebraMap B K (φ b)) :
     K →ₛₗ[φ] K where
@@ -424,7 +445,8 @@ def RingHom.toSemilinearMapOfAlgebra {B K : Type*} [CommSemiring B] [Semiring K]
   map_add' := map_add ψ
   map_smul' b y := by rw [Algebra.smul_def, map_mul, hφψ, ← Algebra.smul_def]
 
-/-- `RingHom.toSemilinearMapOfAlgebra` agrees pointwise with the underlying ring homomorphism. -/
+/-- {name}`RingHom.toSemilinearMapOfAlgebra` agrees pointwise with the underlying ring homomorphism.
+-/
 @[simp]
 theorem RingHom.toSemilinearMapOfAlgebra_apply {B K : Type*} [CommSemiring B] [Semiring K]
     [Algebra B K] (ψ : K →+* K) {φ : B →+* B}
@@ -433,8 +455,8 @@ theorem RingHom.toSemilinearMapOfAlgebra_apply {B K : Type*} [CommSemiring B] [S
 
 end Semilinear
 
-/-- An algebra homomorphism sends `s` to the scalar `c` if their difference is a finite sum of
-multiples of coordinate differences on which the homomorphism vanishes. -/
+/-- An algebra homomorphism sends {lean}`s` to the scalar {lean}`c` if their difference is a finite
+sum of multiples of coordinate differences on which the homomorphism vanishes. -/
 theorem AlgHom.apply_eq_of_sub_eq_sum_mul {R A B ι : Type*} [CommRing R] [Ring A] [Ring B]
     [Algebra R A] [Algebra R B] (φ : A →ₐ[R] B) {t : Finset ι} {x g : ι → A} {d : ι → R}
     {s : A} {c : R} (hx : ∀ j ∈ t, φ (x j) = algebraMap R B (d j))

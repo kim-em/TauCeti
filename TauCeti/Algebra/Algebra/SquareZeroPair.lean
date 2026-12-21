@@ -8,32 +8,36 @@ module
 public import Mathlib.Algebra.Algebra.Operations
 public import Mathlib.Algebra.Group.Nat.Even
 public import TauCeti.Algebra.Algebra.CyclicQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two square-zero elements with a nilpotent sum
 
-Let `x` and `y` be elements of an `R`-algebra with `x * x = 0` and `y * y = 0`, and write
-`s = x + y`. A product of factors from `{x, y}` vanishes as soon as two neighbouring factors are
-equal, so the only surviving products are the alternating words `x y x ⋯` and `y x y ⋯`. These are
-`x * s ^ t` and `y * s ^ t`, since every other word in the expansion of `s ^ t` has a repeated
-neighbour. Hence the `t + 1`-st power of the span of `{x, y}` is spanned by `x * s ^ t` and
-`y * s ^ t`, and **if `s ^ m = 0` then every product of `m + 1` factors from `{x, y}` vanishes**.
+Let $`x` and $`y` be elements of an $`R`-algebra with $`x \cdot x = 0` and $`y \cdot y = 0`, and
+write $`s = x + y`. A product of factors from $`\{x, y\}` vanishes as soon as two neighbouring
+factors are equal, so the only surviving products are the alternating words $`x y x \cdots` and
+$`y x y \cdots`. These are $`x \cdot s^t` and $`y \cdot s^t`, since every other word in the
+expansion of $`s^t` has a repeated neighbour. Hence the $`t + 1`-st power of the span of $`\{x, y\}`
+is spanned by $`x \cdot s^t` and $`y \cdot s^t`, and *if $`s^m = 0` then every product of $`m + 1`
+factors from $`\{x, y\}` vanishes*.
 
-For the preprojective algebra of a graph, `x` and `y` are the two backtracks from a vertex into
+For the preprojective algebra of a graph, $`x` and $`y` are the two backtracks from a vertex into
 two leaves attached to it, each of which squares to zero by the relation at its leaf. This is
-the step which bounds the length of the nonzero paths through the branch vertex of `Dₙ`.
+the step which bounds the length of the nonzero paths through the branch vertex of $`D_n`.
 
 ## Main results
 
-* `TauCeti.mul_add_eq_add_mul_of_mul_self_eq_zero` and
-  `TauCeti.mul_add_pow_eq_add_pow_mul_of_mul_self_eq_zero`: moving an element of a square-zero
-  pair past a power of their sum preserves or exchanges the element according to parity.
-* `TauCeti.span_pair_pow_succ`: the `t + 1`-st power of the span of `{x, y}` is the span of
-  `x * (x + y) ^ t` and `y * (x + y) ^ t`.
-* `TauCeti.span_pair_pow_succ_eq_bot`: if moreover `(x + y) ^ m = 0`, then the `m + 1`-st power of
-  the span of `{x, y}` is zero.
-* `TauCeti.mul_add_pow_mem_commutatorSubmodule`: if `2` is invertible, and `x` and the positive
-  powers of `s` are sums of commutators, then so is every alternating word `x * s ^ t`.
+* {forward}`TauCeti.mul_add_eq_add_mul_of_mul_self_eq_zero` and
+  {forward}`TauCeti.mul_add_pow_eq_add_pow_mul_of_mul_self_eq_zero`: moving an element of a
+  square-zero pair past a power of their sum preserves or exchanges the element according to parity.
+* {forward}`TauCeti.span_pair_pow_succ`: the $`t + 1`-st power of the span of $`\{x, y\}` is the
+  span of $`x \cdot (x + y)^t` and $`y \cdot (x + y)^t`.
+* {forward}`TauCeti.span_pair_pow_succ_eq_bot`: if moreover $`(x + y)^m = 0`, then the $`m + 1`-st
+  power of the span of $`\{x, y\}` is zero.
+* {forward}`TauCeti.mul_add_pow_mem_commutatorSubmodule`: if $`2` is invertible, and $`x` and the
+  positive powers of $`s` are sums of commutators, then so is every alternating word $`x \cdot s^t`.
 -/
 
 public section
@@ -72,8 +76,8 @@ theorem mul_add_pow_eq_add_pow_mul_of_mul_self_eq_zero (hx : x * x = 0) (hy : y 
 
 variable {R : Type*} [CommSemiring R] [Algebra R A]
 
-/-- If `x` and `y` square to zero, the products of `t + 1` factors from `{x, y}` span exactly
-the two alternating words `x * (x + y) ^ t` and `y * (x + y) ^ t`. -/
+/-- If {lean}`x` and {lean}`y` square to zero, the products of $`t + 1` factors from $`\{x, y\}`
+span exactly the two alternating words $`x \cdot (x + y)^t` and $`y \cdot (x + y)^t`. -/
 theorem span_pair_pow_succ (hx : x * x = 0) (hy : y * y = 0) (t : ℕ) :
     span R {x, y} ^ (t + 1) = span R {x * (x + y) ^ t, y * (x + y) ^ t} := by
   refine le_antisymm ?_ <| span_le.2 <| Set.pair_subset_iff.2 <| by
@@ -102,19 +106,20 @@ theorem span_pair_pow_succ (hx : x * x = 0) (hy : y * y = 0) (t : ℕ) :
     · exact subset_span (by simp [hys])
     · simp [← mul_assoc, hy]
 
-/-- **Two square-zero elements with a nilpotent sum.** If `x * x = 0`, `y * y = 0` and
-`(x + y) ^ m = 0`, then every product of `m + 1` factors from `{x, y}` vanishes. -/
+/-- *Two square-zero elements with a nilpotent sum.* If $`x \cdot x = 0`, $`y \cdot y = 0` and
+$`(x + y)^m = 0`, then every product of $`m + 1` factors from $`\{x, y\}` vanishes. -/
 theorem span_pair_pow_succ_eq_bot (hx : x * x = 0) (hy : y * y = 0) {m : ℕ}
     (hm : (x + y) ^ m = 0) : span R {x, y} ^ (m + 1) = ⊥ := by
   simp [span_pair_pow_succ hx hy, hm]
 
-/-- **Alternating words in a square-zero pair are sums of commutators.** Let `x` and `y` square to
-zero, and suppose that `x` and every positive power of `s = x + y` lie in the commutator submodule
-`[B, B]`. If `2` is a unit in `k`, then so does every alternating word `x * s ^ t`.
+/-- *Alternating words in a square-zero pair are sums of commutators.* Let {lean}`x` and {lean}`y`
+square to zero, and suppose that {lean}`x` and every positive power of $`s = x + y` lie in the
+commutator submodule $`[B, B]`. If $`2` is a unit in {lean}`k`, then so does every alternating word
+$`x \cdot s^t`.
 
-For odd `t` the word `x * s ^ t = s ^ t * y` and its rotation `s ^ t * x` sum to `s ^ (t + 1)`,
-so twice the word is a sum of commutators; this is where `2` must be invertible. For even
-`t ≥ 2` the word ends with `x`, and its rotation begins with `x * x = 0`. -/
+For odd {lean}`t` the word $`x \cdot s^t = s^t \cdot y` and its rotation $`s^t \cdot x` sum to
+$`s^{t + 1}`, so twice the word is a sum of commutators; this is where $`2` must be invertible. For
+even $`t \ge 2` the word ends with {lean}`x`, and its rotation begins with $`x \cdot x = 0`. -/
 theorem mul_add_pow_mem_commutatorSubmodule {B : Type*} [Ring B] {k : Type*} [Semiring k]
     [Module k B] {x y : B} (h2 : IsUnit (2 : k)) (hx : x * x = 0) (hy : y * y = 0)
     (hx₀ : x ∈ commutatorSubmodule k B) (hs : ∀ t, (x + y) ^ (t + 1) ∈ commutatorSubmodule k B)

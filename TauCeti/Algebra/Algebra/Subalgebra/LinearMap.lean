@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Algebra.Subalgebra.Basic
 
+set_option doc.verso true
+
 /-!
 # Restricting linear maps to invariant subalgebras
 

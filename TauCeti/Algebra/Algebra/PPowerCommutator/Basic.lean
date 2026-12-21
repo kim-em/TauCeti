@@ -16,52 +16,57 @@ import Mathlib.Data.List.OfFn
 import Mathlib.GroupTheory.Perm.Fin
 import TauCeti.Algebra.BigOperators.Ring.List
 import TauCeti.GroupTheory.PGroup.FixedPointSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `p`-power commutator subspace
+# The $`p`-power commutator subspace
 
-Let `A` be an algebra over a commutative ring `k` of prime characteristic `p`, and let
-`[A, A] = TauCeti.commutatorSubmodule k A` be the `k`-span of the commutators `a * b - b * a`.
-Modulo `[A, A]` the `p`-th power map is additive:
+Let $`A` be an algebra over a commutative ring $`k` of prime characteristic $`p`, and let
+$`[A, A] =` {forward_lean (ns := TauCeti)}`TauCeti.commutatorSubmodule k A` be the $`k`-span of the
+commutators $`a \cdot b - b \cdot a`. Modulo $`[A, A]` the $`p`-th power map is additive:
 
-```text
+```
 (a + b) ^ p ≡ a ^ p + b ^ p   (mod [A, A]),
 ```
 
-because `(a + b) ^ p` is the sum of the `2 ^ p` products of `p` factors from `{a, b}`, a rotation
+because $`(a + b)^p` is the sum of the $`2^p` products of $`p` factors from $`\{a, b\}`, a rotation
 of the factors changes a product only by a commutator, and the rotations act on the products that
-are not powers of `a` or of `b` in orbits of size `p`. It also maps `[A, A]` into itself, since
-`(x * y - y * x) ^ p ≡ (x * y) ^ p - (y * x) ^ p`, which is a commutator.
+are not powers of $`a` or of $`b` in orbits of size $`p`. It also maps $`[A, A]` into itself, since
+$`(x \cdot y - y \cdot x)^p \equiv (x \cdot y)^p - (y \cdot x)^p`, which is a commutator.
 
-The **`p`-power commutator subspace** `TauCeti.pPowerCommutatorSubmodule p k A` is the set `T(A)`
-of `a ∈ A` with `a ^ (p ^ n) ∈ [A, A]` for some `n`. By the additivity it is a `k`-submodule; it
-contains `[A, A]` and every nilpotent element. This is the subspace of Webb, Lemma 9.3.1, whose
-codimension counts the simple modules of a split finite-dimensional algebra (Webb,
-Proposition 9.3.3); for a group algebra `k[G]` in characteristic `p` this codimension is the
-number of `p`-regular conjugacy classes (Webb, Theorem 9.3.6).
+The *$`p`-power commutator subspace* {forward}`TauCeti.pPowerCommutatorSubmodule` applied to $`p`,
+$`k` and $`A` is the set $`T(A)` of $`a \in A` with $`a^{p^n} \in [A, A]` for some $`n`. By the
+additivity it is a $`k`-submodule; it contains $`[A, A]` and every nilpotent element. This is the
+subspace of Webb, Lemma 9.3.1, whose codimension counts the simple modules of a split
+finite-dimensional algebra (Webb, Proposition 9.3.3); for a group algebra $`k[G]` in characteristic
+$`p` this codimension is the number of $`p`-regular conjugacy classes (Webb, Theorem 9.3.6).
 
 ## Main definitions
 
-* `TauCeti.pPowerCommutatorSubmodule p k A`: the elements some `p`-power power of which is a sum
-  of commutators.
+* {forward}`TauCeti.pPowerCommutatorSubmodule` applied to $`p`, $`k` and $`A`: the elements some
+  $`p`-power power of which is a sum of commutators.
 
 ## Main results
 
-* `TauCeti.add_pow_char_sub_mem_commutatorSubmodule`: `(a + b) ^ p - (a ^ p + b ^ p) ∈ [A, A]`.
-* `TauCeti.pow_char_mem_commutatorSubmodule`: `[A, A]` is closed under `p`-th powers.
-* `TauCeti.sum_pow_char_pow_sub_mem_commutatorSubmodule`: the `p ^ n`-th power of a finite sum is
-  the sum of the `p ^ n`-th powers modulo `[A, A]`.
-* `TauCeti.mem_pPowerCommutatorSubmodule_of_isNilpotent`,
-  `TauCeti.commutatorSubmodule_le_pPowerCommutatorSubmodule`: `T(A)` contains the nilpotent
-  elements and `[A, A]`.
-* `TauCeti.map_pPowerCommutatorSubmodule`: algebra isomorphisms carry `T(A)` onto `T(B)`.
-* `TauCeti.pPowerCommutatorSubmodule_eq_comap_mkₐ`: for a two-sided ideal `I` of nilpotent
-  elements, `T(A)` is the preimage of `T(A / I)`.
-* `TauCeti.pPowerCommutatorSubmodule_pi`: `T` of a finite product is the product of the `T`s.
+* {forward}`TauCeti.add_pow_char_sub_mem_commutatorSubmodule`:
+  $`(a + b)^p - (a^p + b^p) \in [A, A]`.
+* {forward}`TauCeti.pow_char_mem_commutatorSubmodule`: $`[A, A]` is closed under $`p`-th powers.
+* {forward}`TauCeti.sum_pow_char_pow_sub_mem_commutatorSubmodule`: the $`p^n`-th power of a finite
+  sum is the sum of the $`p^n`-th powers modulo $`[A, A]`.
+* {forward}`TauCeti.mem_pPowerCommutatorSubmodule_of_isNilpotent`,
+  {forward}`TauCeti.commutatorSubmodule_le_pPowerCommutatorSubmodule`: $`T(A)` contains the
+  nilpotent elements and $`[A, A]`.
+* {forward}`TauCeti.map_pPowerCommutatorSubmodule`: algebra isomorphisms carry $`T(A)` onto $`T(B)`.
+* {forward}`TauCeti.pPowerCommutatorSubmodule_eq_comap_mkₐ`: for a two-sided ideal $`I` of nilpotent
+  elements, $`T(A)` is the preimage of $`T(A / I)`.
+* {forward}`TauCeti.pPowerCommutatorSubmodule_pi`: $`T` of a finite product is the product of the
+  $`T`s.
 
 ## References
 
-* P. Webb, *A Course in Finite Group Representation Theory*, Cambridge Studies in Advanced
+* P. Webb, _A Course in Finite Group Representation Theory_, Cambridge Studies in Advanced
   Mathematics 161, Cambridge University Press, 2016, Lemmas 9.3.1–9.3.2, Proposition 9.3.3.
 -/
 
@@ -75,11 +80,12 @@ section Words
 
 variable {A : Type*} [Ring A]
 
-/-- The product of the factors `a` or `b` chosen by a word `w : Fin n → Bool`, in order. -/
+/-- The product of the factors {lean}`a` or {lean}`b` chosen by a word {lean}`w : Fin n → Bool`, in
+order. -/
 private def wordProd (a b : A) {n : ℕ} (w : Fin n → Bool) : A :=
   (List.ofFn fun i ↦ cond (w i) a b).prod
 
-/-- Rotation of words, `w ↦ w ∘ finRotate n`. -/
+/-- Rotation of words, {lean}`fun w : Fin n → Bool => w ∘ finRotate n`. -/
 private def rotateWords (n : ℕ) : Equiv.Perm (Fin n → Bool) :=
   (finRotate n).symm.arrowCongr (.refl _)
 
@@ -88,7 +94,7 @@ private theorem rotateWords_apply (n : ℕ) (w : Fin n → Bool) :
   ext i
   rw [rotateWords, Equiv.arrowCongr_apply, Equiv.symm_symm, Equiv.coe_refl, Function.id_comp]
 
-/-- Rotation of words of length `n + 2` has order dividing `n + 2`. -/
+/-- Rotation of words of length $`n + 2` has order dividing $`n + 2`. -/
 private theorem rotateWords_pow_self (n : ℕ) : rotateWords (n + 2) ^ (n + 2) = 1 := by
   have hpow : ∀ (m : ℕ) w, (rotateWords (n + 2) ^ m) w = w ∘ ⇑(finRotate (n + 2) ^ m) := by
     intro m
@@ -139,8 +145,8 @@ variable (p : ℕ) [hp : Fact p.Prime] (k : Type*) [CommRing k] [CharP k p]
 variable {A : Type*} [Ring A] [Algebra k A]
 
 include hp in
-/-- **The `p`-th power map is additive modulo commutators**: in characteristic `p`,
-`(a + b) ^ p - (a ^ p + b ^ p)` is a sum of commutators. -/
+/-- *The {lean}`p`-th power map is additive modulo commutators*: in characteristic {lean}`p`,
+$`(a + b)^p - (a^p + b^p)` is a sum of commutators. -/
 theorem add_pow_char_sub_mem_commutatorSubmodule (a b : A) :
     (a + b) ^ p - (a ^ p + b ^ p) ∈ commutatorSubmodule k A := by
   classical
@@ -171,7 +177,7 @@ private theorem neg_one_pow_char_of_algebra {B : Type*} [Ring B] [Algebra k B] :
   simpa using h
 
 include hp in
-/-- In characteristic `p`, the commutator submodule is closed under `p`-th powers. -/
+/-- In characteristic {lean}`p`, the commutator submodule is closed under {lean}`p`-th powers. -/
 theorem pow_char_mem_commutatorSubmodule {c : A} (hc : c ∈ commutatorSubmodule k A) :
     c ^ p ∈ commutatorSubmodule k A := by
   set C := commutatorSubmodule k A
@@ -195,7 +201,7 @@ theorem pow_char_mem_commutatorSubmodule {c : A} (hc : c ∈ commutatorSubmodule
   | smul r x _ hx => rw [smul_pow]; exact C.smul_mem _ hx
 
 include hp in
-/-- The `p`-th power map is well defined modulo commutators. -/
+/-- The {lean}`p`-th power map is well defined modulo commutators. -/
 theorem pow_char_sub_pow_char_mem_commutatorSubmodule {x y : A}
     (h : x - y ∈ commutatorSubmodule k A) :
     x ^ p - y ^ p ∈ commutatorSubmodule k A := by
@@ -205,7 +211,7 @@ theorem pow_char_sub_pow_char_mem_commutatorSubmodule {x y : A}
   simpa [sub_add_eq_sub_sub] using add_mem h1 h2
 
 include hp in
-/-- The `p ^ n`-th power map is well defined modulo commutators. -/
+/-- The $`p^n`-th power map is well defined modulo commutators. -/
 theorem pow_char_pow_sub_pow_char_pow_mem_commutatorSubmodule {x y : A}
     (h : x - y ∈ commutatorSubmodule k A) (n : ℕ) :
     x ^ p ^ n - y ^ p ^ n ∈ commutatorSubmodule k A := by
@@ -216,7 +222,7 @@ theorem pow_char_pow_sub_pow_char_pow_mem_commutatorSubmodule {x y : A}
     exact pow_char_sub_pow_char_mem_commutatorSubmodule p k ih
 
 include hp in
-/-- `[A, A]` is closed under `p ^ n`-th powers. -/
+/-- $`[A, A]` is closed under $`p^n`-th powers. -/
 theorem pow_char_pow_mem_commutatorSubmodule {c : A} (hc : c ∈ commutatorSubmodule k A)
     (n : ℕ) : c ^ p ^ n ∈ commutatorSubmodule k A := by
   simpa [zero_pow (pow_ne_zero n hp.out.ne_zero)] using
@@ -224,7 +230,7 @@ theorem pow_char_pow_mem_commutatorSubmodule {c : A} (hc : c ∈ commutatorSubmo
       (by simpa using hc) n
 
 include hp in
-/-- The `p ^ n`-th power map is additive modulo commutators. -/
+/-- The $`p^n`-th power map is additive modulo commutators. -/
 theorem add_pow_char_pow_sub_mem_commutatorSubmodule (a b : A) (n : ℕ) :
     (a + b) ^ p ^ n - (a ^ p ^ n + b ^ p ^ n) ∈ commutatorSubmodule k A := by
   induction n with
@@ -236,7 +242,7 @@ theorem add_pow_char_pow_sub_mem_commutatorSubmodule (a b : A) (n : ℕ) :
     simpa using add_mem h1 h2
 
 include hp in
-/-- The `p ^ n`-th power of a finite sum is the sum of the `p ^ n`-th powers, modulo
+/-- The $`p^n`-th power of a finite sum is the sum of the $`p^n`-th powers, modulo
 commutators. -/
 theorem sum_pow_char_pow_sub_mem_commutatorSubmodule {ι : Type*} (s : Finset ι) (f : ι → A)
     (n : ℕ) : (∑ i ∈ s, f i) ^ p ^ n - ∑ i ∈ s, f i ^ p ^ n ∈ commutatorSubmodule k A := by
@@ -250,7 +256,7 @@ theorem sum_pow_char_pow_sub_mem_commutatorSubmodule {ι : Type*} (s : Finset ι
     abel
 
 include hp in
-/-- If `a ^ p ^ m` is a sum of commutators, so is `a ^ p ^ n` for every `n ≥ m`. -/
+/-- If $`a^{p^m}` is a sum of commutators, so is $`a^{p^n}` for every $`n \ge m`. -/
 theorem pow_char_pow_mem_commutatorSubmodule_of_le {a : A} {m n : ℕ} (hmn : m ≤ n)
     (h : a ^ p ^ m ∈ commutatorSubmodule k A) : a ^ p ^ n ∈ commutatorSubmodule k A := by
   obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le hmn
@@ -258,9 +264,10 @@ theorem pow_char_pow_mem_commutatorSubmodule_of_le {a : A} {m n : ℕ} (hmn : m 
   exact pow_char_pow_mem_commutatorSubmodule p k h j
 
 variable (A) in
-/-- The **`p`-power commutator subspace** `T(A)` of an algebra `A` over a commutative ring `k` of
-characteristic `p`: the elements `a` such that `a ^ (p ^ n)` is a sum of commutators for some `n`.
-It is a `k`-submodule because the `p`-th power map is additive modulo commutators. -/
+/-- The *{lean}`p`-power commutator subspace* $`T(A)` of an algebra {lean}`A` over a commutative
+ring {lean}`k` of characteristic {lean}`p`: the elements $`a` such that $`a^{p^n}` is a sum of
+commutators for some $`n`. It is a {lean}`k`-submodule because the {lean}`p`-th power map is
+additive modulo commutators. -/
 def pPowerCommutatorSubmodule : Submodule k A where
   carrier := {a | ∃ n : ℕ, a ^ p ^ n ∈ commutatorSubmodule k A}
   zero_mem' := ⟨0, by simp⟩
@@ -275,18 +282,18 @@ def pPowerCommutatorSubmodule : Submodule k A where
     rintro r a ⟨n, hn⟩
     exact ⟨n, by rw [smul_pow]; exact Submodule.smul_mem _ _ hn⟩
 
-/-- Membership in the `p`-power commutator subspace. -/
+/-- Membership in the {lean}`p`-power commutator subspace. -/
 @[simp]
 theorem mem_pPowerCommutatorSubmodule {a : A} :
     a ∈ pPowerCommutatorSubmodule p k A ↔ ∃ n : ℕ, a ^ p ^ n ∈ commutatorSubmodule k A :=
   Iff.rfl
 
-/-- Every sum of commutators lies in the `p`-power commutator subspace. -/
+/-- Every sum of commutators lies in the {lean}`p`-power commutator subspace. -/
 theorem commutatorSubmodule_le_pPowerCommutatorSubmodule :
     commutatorSubmodule k A ≤ pPowerCommutatorSubmodule p k A :=
   fun a ha ↦ ⟨0, by simpa using ha⟩
 
-/-- Every nilpotent element lies in the `p`-power commutator subspace. -/
+/-- Every nilpotent element lies in the {lean}`p`-power commutator subspace. -/
 theorem mem_pPowerCommutatorSubmodule_of_isNilpotent {a : A} (ha : IsNilpotent a) :
     a ∈ pPowerCommutatorSubmodule p k A := by
   obtain ⟨m, hm⟩ := ha
@@ -298,12 +305,13 @@ section Map
 
 variable {B : Type*} [Ring B] [Algebra k B]
 
-/-- An algebra isomorphism preserves the `p`-power commutator subspace. -/
+/-- An algebra isomorphism preserves the {lean}`p`-power commutator subspace. -/
 theorem algEquiv_apply_mem_pPowerCommutatorSubmodule_iff (e : A ≃ₐ[k] B) {a : A} :
     e a ∈ pPowerCommutatorSubmodule p k B ↔ a ∈ pPowerCommutatorSubmodule p k A := by
   simp only [mem_pPowerCommutatorSubmodule, ← map_pow, algEquiv_apply_mem_commutatorSubmodule_iff]
 
-/-- An algebra isomorphism carries the `p`-power commutator subspace onto that of its target. -/
+/-- An algebra isomorphism carries the {lean}`p`-power commutator subspace onto that of its target.
+-/
 theorem map_pPowerCommutatorSubmodule (e : A ≃ₐ[k] B) :
     (pPowerCommutatorSubmodule p k A).map (e.toLinearEquiv : A →ₗ[k] B) =
       pPowerCommutatorSubmodule p k B := by
@@ -311,7 +319,7 @@ theorem map_pPowerCommutatorSubmodule (e : A ≃ₐ[k] B) :
   rw [Submodule.mem_map_equiv, ← algEquiv_apply_mem_pPowerCommutatorSubmodule_iff p k e]
   simp
 
-/-- An algebra isomorphism induces an isomorphism of the quotients by the `p`-power commutator
+/-- An algebra isomorphism induces an isomorphism of the quotients by the {lean}`p`-power commutator
 subspaces. -/
 noncomputable def quotientPPowerCommutatorEquiv (e : A ≃ₐ[k] B) :
     (A ⧸ pPowerCommutatorSubmodule p k A) ≃ₗ[k] B ⧸ pPowerCommutatorSubmodule p k B :=
@@ -330,7 +338,7 @@ section NilIdeal
 variable (I : Ideal A) [I.IsTwoSided]
 
 include hp in
-/-- For a two-sided ideal `I` of nilpotent elements, `T(A)` is the preimage of `T(A / I)`
+/-- For a two-sided ideal {lean}`I` of nilpotent elements, $`T(A)` is the preimage of $`T(A / I)`
 (Webb, Lemma 9.3.2 for the radical). -/
 theorem pPowerCommutatorSubmodule_eq_comap_mkₐ (hI : ∀ x ∈ I, IsNilpotent x) :
     pPowerCommutatorSubmodule p k A =
@@ -353,8 +361,8 @@ theorem pPowerCommutatorSubmodule_eq_comap_mkₐ (hI : ∀ x ∈ I, IsNilpotent 
     rw [pow_add, pow_mul]
     simpa using add_mem h (pow_char_pow_mem_commutatorSubmodule p k hc N)
 
-/-- For a two-sided ideal `I` of nilpotent elements, `A / T(A)` is isomorphic to
-`(A / I) / T(A / I)`. -/
+/-- For a two-sided ideal {lean}`I` of nilpotent elements, $`A / T(A)` is isomorphic to
+$`(A / I) / T(A / I)`. -/
 noncomputable def quotientPPowerCommutatorEquivOfIsNilpotent (hI : ∀ x ∈ I, IsNilpotent x) :
     (A ⧸ pPowerCommutatorSubmodule p k A) ≃ₗ[k]
       (A ⧸ I) ⧸ pPowerCommutatorSubmodule p k (A ⧸ I) :=
@@ -379,8 +387,8 @@ variable {ι : Type*} [Finite ι] (B : ι → Type*) [∀ i, Ring (B i)]
   [∀ i, Algebra k (B i)]
 
 include hp in
-/-- The `p`-power commutator subspace of a finite product of algebras is the product of the
-`p`-power commutator subspaces. -/
+/-- The {lean}`p`-power commutator subspace of a finite product of algebras is the product of the
+{lean}`p`-power commutator subspaces. -/
 theorem pPowerCommutatorSubmodule_pi :
     pPowerCommutatorSubmodule p k (Π i, B i) =
       Submodule.pi Set.univ fun i ↦ pPowerCommutatorSubmodule p k (B i) := by

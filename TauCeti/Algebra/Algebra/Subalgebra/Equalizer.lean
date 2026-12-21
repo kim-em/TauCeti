@@ -10,35 +10,42 @@ public import Mathlib.Algebra.Algebra.Subalgebra.Operations
 
 import Mathlib.Algebra.Group.Submonoid.Units
 import TauCeti.GroupTheory.GroupAction.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting equalizers along isomorphisms, and invariants as an equalizer
 
-Mathlib's `AlgHom.equalizer f g` is the subalgebra of `A` on which two algebra maps
-`f g : A →ₐ[R] B` agree. Isomorphisms `eA : A ≃ₐ[R] A'` and `eB : B ≃ₐ[R] B'` transport `f` and
-`g` to maps `A' →ₐ[R] B'` (`AlgEquiv.arrowCongr`), and `eA` restricts to an isomorphism between
-the two equalizers (`AlgEquiv.equalizerCongr`). This lets an equalizer be computed after replacing
-the source and the target by isomorphic models.
+Mathlib's {name}`AlgHom.equalizer` of $`f` and $`g` is the subalgebra of $`A` on which two algebra
+maps $`f, g` from $`A` to $`B` over $`R` agree. Isomorphisms $`eA` from $`A` to $`A'` over $`R` and
+$`eB` from $`B` to $`B'` over $`R` transport $`f` and $`g` to maps from $`A'` to $`B'` over $`R`
+({name}`AlgEquiv.arrowCongr`), and $`eA` restricts to an isomorphism between the two equalizers
+({forward}`AlgEquiv.equalizerCongr`). This lets an equalizer be computed after replacing the source
+and the target by isomorphic models.
 
-The invariant subalgebra `FixedPoints.subalgebra R S G` of a monoid `G` acting on `S` by
-`R`-algebra endomorphisms is the equalizer of the diagonal map `S → (ι → S)` and
-`s ↦ (σ i • s)ᵢ`, for any family `σ : ι → G` whose maps `s ↦ σ i • s` generate the monoid of the
-maps `s ↦ g • s` with `g : G`, for instance a family generating `G` as a monoid
-(`TauCeti.FixedPoints.subalgebra_eq_equalizer`, from the fixed-point criterion
-`TauCeti.forall_smul_eq_self_iff_of_closure_toEndHom_eq_top`). Properties of equalizers therefore
-pass to invariant subalgebras.
+The invariant subalgebra {name}`FixedPoints.subalgebra` (for $`R`, $`S` and $`G`) of a monoid $`G`
+acting on $`S` by $`R`-algebra endomorphisms is the equalizer of the diagonal map
+$`S \to (\iota \to S)` and $`s \mapsto (\sigma i \cdot s)_i`, for any family $`\sigma : \iota \to G`
+whose maps $`s \mapsto \sigma i \cdot s` generate the monoid of the maps $`s \mapsto g \cdot s` with
+$`g : G`, for instance a family generating $`G` as a monoid
+({forward}`TauCeti.FixedPoints.subalgebra_eq_equalizer`, from the fixed-point criterion
+{name}`TauCeti.forall_smul_eq_self_iff_of_closure_toEndHom_eq_top`). Properties of equalizers
+therefore pass to invariant subalgebras.
 
-Ring maps that agree on scalars have a subalgebra equalizer (`RingHom.eqLocusSubalgebra`),
+Ring maps that agree on scalars have a subalgebra equalizer ({forward}`RingHom.eqLocusSubalgebra`),
 even when their scalar action is twisted.
 
-For algebra maps `f g : A →ₐ[R] B` and an element `P : B`, the elements `x` of `A` with
-`P * g x = f x * P` form a subalgebra (`TauCeti.intertwiningSubalgebra`): `P` intertwines `g`
-with `f` on it. For `P = 1` this is the equalizer of `g` and `f`
-(`AlgHom.intertwiningSubalgebra_one`). To show that `P` intertwines `g` with `f` on a subalgebra,
-it therefore suffices to check it on generators (`Algebra.adjoin_le`).
+For algebra maps $`f, g` from $`A` to $`B` over $`R` and an element $`P : B`, the elements $`x` of
+$`A` with $`P \cdot g(x) = f(x) \cdot P` form a subalgebra
+({forward}`TauCeti.intertwiningSubalgebra`): $`P` intertwines $`g` with $`f` on it. For $`P = 1`
+this is the equalizer of $`g` and $`f` ({forward}`AlgHom.intertwiningSubalgebra_one`). To show that
+$`P` intertwines $`g` with $`f` on a subalgebra, it therefore suffices to check it on generators
+({name (scope := "Mathlib.RingTheory.Adjoin.Basic")}`Algebra.adjoin_le`).
 
-An element of the equalizer is a unit of the equalizer exactly when it is a unit of `A`
-(`AlgHom.isUnit_equalizer_mk_iff`), so the inclusion of an equalizer is a local homomorphism.
+An element of the equalizer is a unit of the equalizer exactly when it is a unit of $`A`
+({forward}`AlgHom.isUnit_equalizer_mk_iff`), so the inclusion of an equalizer is a local
+homomorphism.
 -/
 
 public section
@@ -68,8 +75,8 @@ open AlgHom
 variable {R A B A' B' : Type*} [CommSemiring R] [Semiring A] [Semiring B] [Semiring A']
   [Semiring B'] [Algebra R A] [Algebra R B] [Algebra R A'] [Algebra R B']
 
-/-- Transport of an equalizer along isomorphisms of the source and the target: `eA` restricts to
-an isomorphism from `equalizer f g` to the equalizer of the transported maps. -/
+/-- Transport of an equalizer along isomorphisms of the source and the target: {lean}`eA` restricts
+to an isomorphism from {lean}`equalizer f g` to the equalizer of the transported maps. -/
 def equalizerCongr (eA : A ≃ₐ[R] A') (eB : B ≃ₐ[R] B') (f g : A →ₐ[R] B) :
     equalizer f g ≃ₐ[R] equalizer (arrowCongr eA eB f) (arrowCongr eA eB g) :=
   (eA.subalgebraMap (equalizer f g)).trans <| Subalgebra.equivOfEq _ _ <| by
@@ -78,13 +85,13 @@ def equalizerCongr (eA : A ≃ₐ[R] A') (eB : B ≃ₐ[R] B') (f g : A →ₐ[R
       AlgEquiv.coe_toAlgHom, EmbeddingLike.apply_eq_iff_eq]
     exact ⟨fun ⟨y, hy, hyx⟩ ↦ hyx ▸ by simpa using hy, fun h ↦ ⟨_, h, by simp⟩⟩
 
-/-- The transport of an equalizer is `eA` on underlying elements. -/
+/-- The transport of an equalizer is {lean}`eA` on underlying elements. -/
 @[simp]
 theorem coe_equalizerCongr_apply (eA : A ≃ₐ[R] A') (eB : B ≃ₐ[R] B') (f g : A →ₐ[R] B)
     (x : equalizer f g) : (equalizerCongr eA eB f g x : A') = eA x := by
   simp [equalizerCongr]
 
-/-- The inverse transport of an equalizer is `eA.symm` on underlying elements. -/
+/-- The inverse transport of an equalizer is {lean}`eA.symm` on underlying elements. -/
 @[simp]
 theorem coe_equalizerCongr_symm_apply (eA : A ≃ₐ[R] A') (eB : B ≃ₐ[R] B') (f g : A →ₐ[R] B)
     (y : equalizer (arrowCongr eA eB f) (arrowCongr eA eB g)) :
@@ -97,8 +104,9 @@ namespace AlgHom
 
 variable {R A B : Type*} [CommSemiring R] [Semiring A] [Semiring B] [Algebra R A] [Algebra R B]
 
-/-- An element of the equalizer of two algebra maps is a unit of the equalizer exactly when it is
-a unit of `A`: the inverse of an element on which `f` and `g` agree is again such an element. -/
+/-- An element of the equalizer of two algebra maps is a unit of the equalizer exactly when it is a
+unit of {lean}`A`: the inverse of an element on which {lean}`f` and {lean}`g` agree is again such an
+element. -/
 theorem isUnit_equalizer_mk_iff (f g : A →ₐ[R] B) {a : A} (ha : f a = g a) :
     IsUnit (⟨a, ha⟩ : equalizer f g) ↔ IsUnit a :=
   -- The submonoid underlying `equalizer f g` is by definition Mathlib's equalizer `eqLocusM` of
@@ -113,10 +121,11 @@ end AlgHom
 
 namespace TauCeti.FixedPoints
 
-/-- Let a monoid `G` act on `S` by `R`-algebra endomorphisms, and let `σ : ι → G` be a family whose
-maps `s ↦ σ i • s` generate the monoid of the maps `s ↦ g • s` with `g : G` (for instance, a family
-generating `G` as a monoid). Then the invariant subalgebra is the equalizer of the diagonal map
-`S → (ι → S)` and the `R`-algebra map `s ↦ (σ i • s)ᵢ`. -/
+/-- Let a monoid {lean}`G` act on {lean}`S` by {lean}`R`-algebra endomorphisms, and let
+$`\sigma : \iota \to G` be a family whose maps $`s \mapsto \sigma i \cdot s` generate the monoid of
+the maps $`s \mapsto g \cdot s` with $`g : G` (for instance, a family generating {lean}`G` as a
+monoid). Then the invariant subalgebra is the equalizer of the diagonal map $`S \to (\iota \to S)`
+and the {lean}`R`-algebra map $`s \mapsto (\sigma i \cdot s)_i`. -/
 theorem subalgebra_eq_equalizer {R S : Type*} [CommSemiring R] [Semiring S] [Algebra R S]
     (G : Type*) [Monoid G] [MulSemiringAction G S] [SMulCommClass G R S] {ι : Type*} {σ : ι → G}
     (hσ : Submonoid.closure
@@ -135,8 +144,8 @@ namespace TauCeti
 
 variable {R A B : Type*} [CommSemiring R] [Semiring A] [Semiring B] [Algebra R A] [Algebra R B]
 
-/-- The subalgebra of the elements `x` with `P * g x = f x * P`, on which `P` intertwines the
-algebra maps `g` and `f`. -/
+/-- The subalgebra of the elements $`x` with $`P \cdot g(x) = f(x) \cdot P`, on which {lean}`P`
+intertwines the algebra maps {lean}`g` and {lean}`f`. -/
 def intertwiningSubalgebra (P : B) (f g : A →ₐ[R] B) : Subalgebra R A where
   carrier := {x | P * g x = f x * P}
   mul_mem' {x y} hx hy := by
@@ -155,7 +164,7 @@ theorem mem_intertwiningSubalgebra {P : B} {f g : A →ₐ[R] B} {x : A} :
     x ∈ intertwiningSubalgebra P f g ↔ P * g x = f x * P :=
   Iff.rfl
 
-/-- For `P = 1`, the intertwining subalgebra is the equalizer of `g` and `f`. -/
+/-- For $`P = 1`, the intertwining subalgebra is the equalizer of {lean}`g` and {lean}`f`. -/
 @[simp]
 theorem _root_.AlgHom.intertwiningSubalgebra_one (f g : A →ₐ[R] B) :
     intertwiningSubalgebra 1 f g = AlgHom.equalizer g f := by

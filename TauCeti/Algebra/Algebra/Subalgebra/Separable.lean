@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import TauCeti.Algebra.Algebra.Subalgebra.Lattice
 import TauCeti.Algebra.Algebra.Subalgebra.MaximalCommutative
 
+set_option doc.verso true
+
 /-!
 # Separable commutative subalgebras of maximal dimension
 
@@ -24,7 +26,7 @@ division algebras. They do not assert that the entire centralizer is already com
 
 ## References
 
-* R. S. Pierce, *Associative Algebras*, GTM 88, Chapter 13.
+* R. S. Pierce, _Associative Algebras_, GTM 88, Chapter 13.
 -/
 
 public section
@@ -58,9 +60,10 @@ variable {K A : Type*} [Field K] [Ring A] [IsDomain A] [Algebra K A]
 /-- A separable commutative subalgebra of maximal dimension consists exactly of the separable
 elements of its centralizer.
 
-Maximality enters as the hypothesis `hmax`: no separable commutative subalgebra of `A` containing
-`L` has larger dimension over `K`. The bound over all separable commutative subalgebras that
-`TauCeti.exists_isMulCommutative_isSeparable_forall_finrank_le` produces implies it. -/
+Maximality enters as the hypothesis {lean}`hmax`: no separable commutative subalgebra of {lean}`A`
+containing {lean}`L` has larger dimension over {lean}`K`. The bound over all separable commutative
+subalgebras that {name}`TauCeti.exists_isMulCommutative_isSeparable_forall_finrank_le` produces
+implies it. -/
 theorem mem_iff_isSeparable_and_mem_centralizer (L : Subalgebra K A)
     [IsMulCommutative L] [Algebra.IsSeparable K L]
     (hmax : ∀ M : Subalgebra K A, L ≤ M → IsMulCommutative M → Algebra.IsSeparable K M →

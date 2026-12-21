@@ -9,12 +9,15 @@ public import Mathlib.Algebra.CharP.Invertible
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.RingTheory.AlgebraTower
 
+set_option doc.verso true
+
 /-!
 # The inverse of two in a complex algebra
 
-The algebra map transports the inverse of two from the complex scalars. Open
-`scoped TauCeti.ComplexAlgebra` for the resulting `Invertible (2 : A)` instance.
-The identity for `⅟(2 : A)` applies to any choice of that instance.
+The algebra map transports the inverse of two from the complex scalars. Use
+{lit}`open scoped TauCeti.ComplexAlgebra` for the resulting {name}`Invertible` instance
+{forward}`TauCeti.ComplexAlgebra.invertibleTwoOfAlgebraComplex` on $`2 \in A`.
+The identity for $`2^{-1} \in A` applies to any choice of that instance.
 -/
 
 public section

@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.Coalgebra.IsFrobenius
 public import TauCeti.Algebra.Coalgebra.Basic
 import TauCeti.Algebra.HopfAlgebra.FiniteDual.Basic
 
+set_option doc.verso true
+
 /-!
 # Reconstructing a Frobenius coalgebra from a perfect trace
 
@@ -18,8 +20,8 @@ unique Frobenius coalgebra with the given counit. The coproduct is the transpose
 of multiplication under the trace pairing. In a finite basis it is the familiar
 sum of basis vectors tensored with their trace-duals times the input.
 
-We reuse the transposed coalgebra on `TauCeti.ConvolutionDual`, Mathlib's perfect
-pairings, and `CoalgEquiv.toCoalgebra` to obtain the coalgebra laws. No field or
+We reuse the transposed coalgebra on {name}`TauCeti.ConvolutionDual`, Mathlib's perfect
+pairings, and {name}`CoalgEquiv.toCoalgebra` to obtain the coalgebra laws. No field or
 characteristic hypothesis is needed.
 
 The trace presentation of commutative Frobenius algebras is the algebraic input
@@ -150,7 +152,7 @@ theorem frobeniusCoalgebra_isFrobenius :
   rw [hl, hr, ← frobeniusCoalgebra_comul_mul_left ε a b,
     ← frobeniusCoalgebra_comul_mul_right ε a b]
 
-/-- The coproduct of any Frobenius coalgebra with counit `ε` is adjoint to
+/-- The coproduct of any Frobenius coalgebra with counit {lean}`ε` is adjoint to
 multiplication for the trace pairing. -/
 theorem traceTensorEquiv_comul_of_isFrobenius (c : Coalgebra R A) (hc : c.counit = ε)
     (hf : letI := c; Coalgebra.IsFrobenius R A) (a x y : A) :
@@ -187,7 +189,7 @@ theorem frobeniusCoalgebra_eq (c : Coalgebra R A) (hc : c.counit = ε)
   exact Coalgebra.ext hcomul hcounit
 
 omit [Module.Finite R A] [Module.Projective R A] in
-/-- The basis dual to `b` for the trace pairing, with the same indexing type. -/
+/-- The basis dual to {lean}`b` for the trace pairing, with the same indexing type. -/
 def traceDualBasis {ι : Type*} [Finite ι] (b : Module.Basis ι R A) : Module.Basis ι R A := by
   classical
   exact b.dualBasis.map (e).symm

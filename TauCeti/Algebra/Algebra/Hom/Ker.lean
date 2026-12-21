@@ -7,20 +7,24 @@ module
 
 public import Mathlib.RingTheory.Ideal.Maps
 import TauCeti.Algebra.Algebra.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernels of algebra homomorphisms to the base ring
 
-Let `B` be an `R`-algebra whose structure map `R → B` is surjective, for instance `R` itself. An
-algebra homomorphism `f : A →ₐ[R] B` is then determined by its kernel: if `f a` is the image of
-`r : R`, then `a - r` lies in the kernel. Over a field `k`, the kernels of distinct homomorphisms
-`A →ₐ[k] k` are distinct maximal ideals, so they are coprime.
+Let $`B` be an $`R`-algebra whose structure map $`R \to B` is surjective, for instance $`R` itself.
+An algebra homomorphism $`f` from $`A` to $`B` is then determined by its kernel: if $`f(a)` is the
+image of $`r : R`, then $`a - r` lies in the kernel. Over a field $`k`, the kernels of distinct
+homomorphisms of $`k`-algebras from $`A` to $`k` are distinct maximal ideals, so they are coprime.
 
 ## Main results
 
-* `AlgHom.ker_injective_of_surjective`: algebra homomorphisms to an algebra onto which the base ring
-  surjects are determined by their kernels.
-* `AlgHom.isCoprime_ker`: distinct algebra homomorphisms to the base field have coprime kernels.
+* {forward}`AlgHom.ker_injective_of_surjective`: algebra homomorphisms to an algebra onto which the
+  base ring surjects are determined by their kernels.
+* {forward}`AlgHom.isCoprime_ker`: distinct algebra homomorphisms to the base field have coprime
+  kernels.
 -/
 
 public section

@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Algebra.Operations
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.LinearAlgebra.Quotient.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A dimension count for relations among algebra generators
@@ -15,16 +18,16 @@ public import Mathlib.LinearAlgebra.Quotient.Pi
 A family of vectors spanning the relations among algebra generators bounds the dimensions of
 quotients by compatible subspaces, provided the relevant quotients are finite-dimensional. This is
 the dimension-counting step of the Golod–Shafarevich inequality, used by
-`TauCeti.card_sq_lt_four_mul_card_of_relations_le_span`.
+{name (scope := "TauCeti.RingTheory.Ideal.GolodShafarevich")}`TauCeti.card_sq_lt_four_mul_card_of_relations_le_span`.
 
 ## Main results
 
-* `TauCeti.card_mul_finrank_quotient_add_le`: a bound on quotient dimensions from generators
-  and vectors spanning their relations.
+* {forward}`TauCeti.card_mul_finrank_quotient_add_le`: a bound on quotient dimensions from
+  generators and vectors spanning their relations.
 
 ## References
 
-* P. Roquette, *On class field towers*, in J. W. S. Cassels and A. Fröhlich (eds.), *Algebraic
+* P. Roquette, _On class field towers_, in J. W. S. Cassels and A. Fröhlich (eds.), *Algebraic
   Number Theory*, Chapter IX, §4.
 -/
 
@@ -36,12 +39,13 @@ open Module Submodule
 
 variable {A : Type*} [Ring A] {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-/-- The dimension count behind the Golod–Shafarevich inequality. Let `W`, `U`, `T`, and `S` be
-subspaces of `A` such that right multiplication by the entries of the vectors `y`
-maps `W` into `U`, every `∑ aᵢ xᵢ` lies in `S`, and every element of `T` is a `U`-combination of
-the `x`. If every relation among the `x` is an `A`-combination of the `y`, and `A ⧸ W` and
-`A ⧸ T` are finite-dimensional, then
-`#ι · dim (A ⧸ U) + dim (A ⧸ S) ≤ dim (A ⧸ T) + #κ · dim (A ⧸ W)`. -/
+/-- The dimension count behind the Golod–Shafarevich inequality. Let {lean}`W`, {lean}`U`,
+{lean}`T`, and {lean}`S` be subspaces of {lean}`A` such that right multiplication by the entries of
+the vectors {lean}`y` maps {lean}`W` into {lean}`U`, every $`\sum a_i x_i` lies in {lean}`S`, and
+every element of {lean}`T` is a {lean}`U`-combination of the {lean}`x`. If every relation among the
+{lean}`x` is an {lean}`A`-combination of the {lean}`y`, and $`A / W` and $`A / T` are
+finite-dimensional, then
+$`\#\iota \cdot \dim(A / U) + \dim(A / S) \le \dim(A / T) + \#\kappa \cdot \dim(A / W)`. -/
 theorem card_mul_finrank_quotient_add_le {k : Type*} [Field k] [Algebra k A]
     (x : ι → A) (y : κ → ι → A)
     (hker : ∀ a : ι → A, ∑ i, a i * x i = 0 → a ∈ span A (Set.range y))

@@ -9,75 +9,84 @@ public import TauCeti.Algebra.AlbertAlgebra.Basic
 public import TauCeti.Algebra.Lie.Derivation.Basic
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Data.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivations of the split Albert algebra
 
-`F₄` is the derivation algebra of the split Albert algebra `J = H₃(𝕆)`, and over a field its
-`26`-dimensional fundamental representation is supposed to be the trace-zero subspace `J₀`. Neither
-statement can be made until one knows that a derivation of `J` lands in `J₀`; that is what this file
-proves.
+$`F_4` is the derivation algebra of the split Albert algebra $`J = H_3(\mathbb{O})`, and over a
+field its $`26`-dimensional fundamental representation is supposed to be the trace-zero subspace
+$`J_0`. Neither statement can be made until one knows that a derivation of $`J` lands in $`J_0`;
+that is what this file proves.
 
-Write `Fⱼ(a)` for the Hermitian matrix whose only nonzero entry is the octonion `a` in position
-`(j + 1, j + 2)` (`TauCeti.AlbertAlgebra.offDiagSingle`). Together with the diagonal frame
-`E₀, E₁, E₂` of `TauCeti/Algebra/AlbertAlgebra/Basic.lean` the slots span `J`
-(`TauCeti.AlbertAlgebra.eq_sum_smul_diagIdempotent_add_sum_offDiagSingle`), and the trace of a
+Write $`F_j(a)` for the Hermitian matrix whose only nonzero entry is the octonion $`a` in position
+$`(j + 1, j + 2)` ({name}`TauCeti.AlbertAlgebra.offDiagSingle`). Together with the diagonal frame
+$`E_0, E_1, E_2` of {module}`TauCeti.Algebra.AlbertAlgebra.Basic` the slots span $`J`
+({name}`TauCeti.AlbertAlgebra.eq_sum_smul_diagIdempotent_add_sum_offDiagSingle`), and the trace of a
 derivation is killed on each kind of generator separately; on a diagonal idempotent more is true,
-`D Eᵢ` has no diagonal at all
-(`TauCeti.AlbertAlgebra.derivation_apply_diagIdempotent_diag_eq_zero`). Only the Peirce calculus of
-the frame enters; the Jordan identity of `J`, proved in `TauCeti/Algebra/AlbertAlgebra/Jordan.lean`,
-is not needed.
+$`D E_i` has no diagonal at all
+({forward}`TauCeti.AlbertAlgebra.derivation_apply_diagIdempotent_diag_eq_zero`). Only the Peirce
+calculus of the frame enters; the Jordan identity of $`J`, proved in
+{module -checked}`TauCeti.Algebra.AlbertAlgebra.Jordan`, is not needed.
 
 The trace-zero subspace is therefore a Lie submodule
-(`TauCeti.AlbertAlgebra.traceZeroLieSubmodule`), the candidate fundamental representation, of
-dimension `26` over a base satisfying `StrongRankCondition`
-(`TauCeti.AlbertAlgebra.finrank_traceZeroLieSubmodule`); `Der J` acts faithfully on it
-(`TauCeti.AlbertAlgebra.isFaithful_traceZeroLieSubmodule`).
+({forward}`TauCeti.AlbertAlgebra.traceZeroLieSubmodule`), the candidate fundamental representation,
+of dimension $`26` over a base satisfying {name}`StrongRankCondition`
+({forward}`TauCeti.AlbertAlgebra.finrank_traceZeroLieSubmodule`); $`\operatorname{Der} J` acts
+faithfully on it ({forward}`TauCeti.AlbertAlgebra.isFaithful_traceZeroLieSubmodule`).
 
 ## Main definitions
 
-* `TauCeti.AlbertAlgebra.traceZeroLieSubmodule`: the trace-zero subspace `J₀` as a Lie submodule of
-  `J` over `Der J`, so that `J₀` is a representation of `Der J`, with
-  `TauCeti.AlbertAlgebra.finrank_traceZeroLieSubmodule` its dimension `26` over a base satisfying
-  `StrongRankCondition`.
+* {forward}`TauCeti.AlbertAlgebra.traceZeroLieSubmodule`: the trace-zero subspace $`J_0` as a Lie
+  submodule of $`J` over $`\operatorname{Der} J`, so that $`J_0` is a representation of
+  $`\operatorname{Der} J`, with {forward}`TauCeti.AlbertAlgebra.finrank_traceZeroLieSubmodule` its
+  dimension $`26` over a base satisfying {name}`StrongRankCondition`.
 
 ## Main results
 
-* `TauCeti.AlbertAlgebra.derivation_apply_diagIdempotent_diag_eq_zero`: the value of a derivation at
-  a diagonal idempotent has vanishing diagonal, and by
-  `TauCeti.AlbertAlgebra.derivation_apply_diagIdempotent_offDiag_self_eq_zero` no entry in the slot
-  opposite the idempotent.
-* `TauCeti.AlbertAlgebra.trace_derivation_apply_eq_zero`: **a derivation of `J` has values of trace
-  `0`**, with `TauCeti.AlbertAlgebra.derivation_apply_mem_traceZero` its membership form.
-* `TauCeti.AlbertAlgebra.isFaithful_traceZeroLieSubmodule`: `Der J` acts faithfully on `J₀`;
-  `TauCeti.AlbertAlgebra.instIsFaithfulTraceZeroLieSubmodule` is its instance form.
+* {forward}`TauCeti.AlbertAlgebra.derivation_apply_diagIdempotent_diag_eq_zero`: the value of a
+  derivation at a diagonal idempotent has vanishing diagonal, and by
+  {forward}`TauCeti.AlbertAlgebra.derivation_apply_diagIdempotent_offDiag_self_eq_zero` no entry in
+  the slot opposite the idempotent.
+* {forward}`TauCeti.AlbertAlgebra.trace_derivation_apply_eq_zero`: *a derivation of $`J` has values
+  of trace $`0`*, with {forward}`TauCeti.AlbertAlgebra.derivation_apply_mem_traceZero` its
+  membership form.
+* {forward}`TauCeti.AlbertAlgebra.isFaithful_traceZeroLieSubmodule`: $`\operatorname{Der} J` acts
+  faithfully on $`J_0`; {forward}`TauCeti.AlbertAlgebra.instIsFaithfulTraceZeroLieSubmodule` is its
+  instance form.
 
 ## Implementation notes
 
-Everything is stated over a commutative ring in which `2` is invertible, the hypothesis the
+Everything is stated over a commutative ring in which $`2` is invertible, the hypothesis the
 symmetrized product already carries; the base is a field nowhere. Faithfulness also holds in
-characteristic `3`, where the identity belongs to `J₀`: the trace-zero diagonal differences and
+characteristic $`3`, where the identity belongs to $`J_0`: the trace-zero diagonal differences and
 their squares determine the action on the diagonal frame.
 
-Derivations are taken in the bundled form `D : TauCeti.derivationLieAlgebra R (AlbertAlgebra R)` of
-`TauCeti/Algebra/Lie/Derivation/Basic.lean`, and are applied through the coercion
-`(D : Module.End R (AlbertAlgebra R))`.
+Derivations are taken in the bundled form $`D` in {name}`TauCeti.derivationLieAlgebra` $`R`
+({name}`TauCeti.AlbertAlgebra` $`R`) of {module}`TauCeti.Algebra.Lie.Derivation.Basic`, and are
+applied through the coercion $`D` as an element of {name}`Module.End` $`R`
+({name}`TauCeti.AlbertAlgebra` $`R`).
 
 ## References
 
-* `TauCeti/Algebra/Octonion/Derivation.lean`, the `G₂ = Der(𝕆)` counterpart of this file, from which
-  the packaging of the invariant subspace is adapted: `TauCeti.Octonion.imaginaryLieSubmodule`,
-  `TauCeti.Octonion.isFaithful_imaginaryLieSubmodule` and
-  `TauCeti.Octonion.instIsFaithfulImaginaryLieSubmodule` — the imaginary octonions as a Lie
-  submodule over `Der 𝕆`, faithful over every commutative ring — are the
-  models for
-  `TauCeti.AlbertAlgebra.traceZeroLieSubmodule`,
-  `TauCeti.AlbertAlgebra.isFaithful_traceZeroLieSubmodule` and
-  `TauCeti.AlbertAlgebra.instIsFaithfulTraceZeroLieSubmodule` here. The trace computation itself is
-  not adapted from it: there the argument is the skewness of a derivation for the norm form, here it
-  is the Peirce calculus of the diagonal frame.
-* T. A. Springer and F. D. Veldkamp, *Octonions, Jordan Algebras and Exceptional Groups*, §5.
-* N. Jacobson, *Structure and Representations of Jordan Algebras*, Ch. IX, where the Peirce calculus
+* {module -checked}`TauCeti.Algebra.Octonion.Derivation`, the
+  $`G_2 = \operatorname{Der}(\mathbb{O})` counterpart of this file, from which the packaging of the
+  invariant subspace is adapted:
+  {name (scope := "TauCeti.Algebra.Octonion.Derivation")}`TauCeti.Octonion.imaginaryLieSubmodule`,
+  {name (scope := "TauCeti.Algebra.Octonion.Derivation")}`TauCeti.Octonion.isFaithful_imaginaryLieSubmodule`
+  and
+  {name (scope := "TauCeti.Algebra.Octonion.Derivation")}`TauCeti.Octonion.instIsFaithfulImaginaryLieSubmodule`
+  — the imaginary octonions as a Lie submodule over $`\operatorname{Der} \mathbb{O}`, faithful over
+  every commutative ring — are the models for
+  {forward}`TauCeti.AlbertAlgebra.traceZeroLieSubmodule`,
+  {forward}`TauCeti.AlbertAlgebra.isFaithful_traceZeroLieSubmodule` and
+  {forward}`TauCeti.AlbertAlgebra.instIsFaithfulTraceZeroLieSubmodule` here. The trace computation
+  itself is not adapted from it: there the argument is the skewness of a derivation for the norm
+  form, here it is the Peirce calculus of the diagonal frame.
+* T. A. Springer and F. D. Veldkamp, _Octonions, Jordan Algebras and Exceptional Groups_, §5.
+* N. Jacobson, _Structure and Representations of Jordan Algebras_, Ch. IX, where the Peirce calculus
   of a complete orthogonal frame of idempotents is developed.
 -/
 
@@ -95,8 +104,8 @@ section Derivation
 
 variable [CommRing R] [Invertible (2 : R)] (D : derivationLieAlgebra R (AlbertAlgebra R))
 
-/-- **The value of a derivation at a diagonal idempotent has no diagonal**: every scalar entry of
-`D Eᵢ` vanishes, so in particular `D Eᵢ` has trace `0`. -/
+/-- *The value of a derivation at a diagonal idempotent has no diagonal*: every scalar entry of
+$`D E_i` vanishes, so in particular $`D E_i` has trace $`0`. -/
 theorem derivation_apply_diagIdempotent_diag_eq_zero (i : Fin 3) :
     ((D : Module.End R (AlbertAlgebra R)) (diagIdempotent R i)).diag = 0 := by
   have hEE : diagIdempotent R i * diagIdempotent R i = diagIdempotent R i := by simp
@@ -114,10 +123,10 @@ theorem derivation_apply_diagIdempotent_diag_eq_zero (i : Fin 3) :
   · rw [Pi.single_eq_of_ne hmi, zero_mul, add_zero] at hm
     exact hm
 
-/-- **The value of a derivation at a diagonal idempotent lies in the two slots touching it**: `D Eᵢ`
-has no entry in the `i`-th slot, and no diagonal by
-`TauCeti.AlbertAlgebra.derivation_apply_diagIdempotent_diag_eq_zero`, so it lies in the slots
-`i + 1` and `i + 2`, the Peirce `½`-space of `Eᵢ`. -/
+/-- *The value of a derivation at a diagonal idempotent lies in the two slots touching it*: $`D E_i`
+has no entry in the {lean}`i`-th slot, and no diagonal by
+{name}`TauCeti.AlbertAlgebra.derivation_apply_diagIdempotent_diag_eq_zero`, so it lies in the slots
+$`i + 1` and $`i + 2`, the Peirce $`\tfrac{1}{2}`-space of $`E_i`. -/
 @[simp]
 theorem derivation_apply_diagIdempotent_offDiag_self_eq_zero (i : Fin 3) :
     ((D : Module.End R (AlbertAlgebra R)) (diagIdempotent R i)).offDiag i = 0 := by
@@ -132,7 +141,7 @@ theorem trace_derivation_apply_diagIdempotent (i : Fin 3) :
     trace ((D : Module.End R (AlbertAlgebra R)) (diagIdempotent R i)) = 0 := by
   simp [derivation_apply_diagIdempotent_diag_eq_zero D i]
 
-/-- **A derivation kills the trace of an off-diagonal slot.** -/
+/-- *A derivation kills the trace of an off-diagonal slot.* -/
 theorem trace_derivation_apply_offDiagSingle (j : Fin 3) (a : Octonion R) :
     trace ((D : Module.End R (AlbertAlgebra R)) (offDiagSingle j a)) = 0 := by
   have h1 : j + 1 ≠ j := add_one_ne_self (by omega) j
@@ -176,7 +185,7 @@ theorem trace_derivation_apply_offDiagSingle (j : Fin 3) (a : Octonion R) :
   linear_combination (2 : R) * e0 - (2 : R) * e1 + (2 : R) * e2 +
     (W.diag (j + 1) - W.diag (j + 2) - W.diag j) * h2
 
-/-- **A derivation of the split Albert algebra has values of trace `0`.** -/
+/-- *A derivation of the split Albert algebra has values of trace $`0`.* -/
 theorem trace_derivation_apply_eq_zero (A : AlbertAlgebra R) :
     trace ((D : Module.End R (AlbertAlgebra R)) A) = 0 := by
   rw [eq_sum_smul_diagIdempotent_add_sum_offDiagSingle A]
@@ -184,8 +193,8 @@ theorem trace_derivation_apply_eq_zero (A : AlbertAlgebra R) :
     trace_derivation_apply_diagIdempotent, trace_derivation_apply_offDiagSingle, mul_zero,
     add_zero]
 
-/-- **A derivation maps `H₃(𝕆)` into its trace-zero subspace**, the membership form of
-`TauCeti.AlbertAlgebra.trace_derivation_apply_eq_zero`. -/
+/-- *A derivation maps $`H_3(\mathbb{O})` into its trace-zero subspace*, the membership form of
+{name}`TauCeti.AlbertAlgebra.trace_derivation_apply_eq_zero`. -/
 theorem derivation_apply_mem_traceZero (A : AlbertAlgebra R) :
     (D : Module.End R (AlbertAlgebra R)) A ∈ traceZero R :=
   mem_traceZero.2 (trace_derivation_apply_eq_zero D A)
@@ -194,10 +203,11 @@ end Derivation
 
 /-! ### The trace-zero subspace as a representation of the derivation algebra -/
 
-/-- **The trace-zero subspace `J₀` as a Lie submodule of `H₃(𝕆)` over `Der H₃(𝕆)`**, so that `J₀` is
-a representation of the derivation algebra. This is the candidate fundamental representation of
-`F₄`; over a base satisfying `StrongRankCondition` its dimension is `26`
-(`TauCeti.AlbertAlgebra.finrank_traceZeroLieSubmodule`). -/
+/-- *The trace-zero subspace $`J_0` as a Lie submodule of $`H_3(\mathbb{O})` over
+$`\operatorname{Der} H_3(\mathbb{O})`*, so that $`J_0` is a representation of the derivation
+algebra. This is the candidate fundamental representation of $`F_4`; over a base satisfying
+{name}`StrongRankCondition` its dimension is $`26`
+({forward}`TauCeti.AlbertAlgebra.finrank_traceZeroLieSubmodule`). -/
 def traceZeroLieSubmodule (R : Type*) [CommRing R] [Invertible (2 : R)] :
     LieSubmodule R (derivationLieAlgebra R (AlbertAlgebra R)) (AlbertAlgebra R) where
   __ := traceZero R
@@ -213,8 +223,8 @@ theorem mem_traceZeroLieSubmodule [CommRing R] [Invertible (2 : R)] {A : AlbertA
     A ∈ traceZeroLieSubmodule R ↔ trace A = 0 := by
   rw [← LieSubmodule.mem_toSubmodule, toSubmodule_traceZeroLieSubmodule, mem_traceZero]
 
-/-- **The trace-zero subspace is `26`-dimensional**, over a base satisfying
-`StrongRankCondition`. -/
+/-- *The trace-zero subspace is $`26`-dimensional*, over a base satisfying
+{name}`StrongRankCondition`. -/
 theorem finrank_traceZeroLieSubmodule (R : Type*) [CommRing R] [Invertible (2 : R)]
     [StrongRankCondition R] : Module.finrank R (traceZeroLieSubmodule R) = 26 :=
   finrank_traceZero R
@@ -223,9 +233,9 @@ section Faithful
 
 variable [CommRing R] [Invertible (2 : R)]
 
-/-- **`Der H₃(𝕆)` acts faithfully on the trace-zero subspace**, so no information is lost by
-restricting the derivation algebra to its candidate fundamental representation, including in
-characteristic `3`. -/
+/-- *$`\operatorname{Der} H_3(\mathbb{O})` acts faithfully on the trace-zero subspace*, so no
+information is lost by restricting the derivation algebra to its candidate fundamental
+representation, including in characteristic $`3`. -/
 theorem isFaithful_traceZeroLieSubmodule :
     LieModule.IsFaithful R (derivationLieAlgebra R (AlbertAlgebra R))
       (traceZeroLieSubmodule R) := by
@@ -255,8 +265,8 @@ theorem isFaithful_traceZeroLieSubmodule :
     (by simp only [map_sub, map_smul, trace_diagIdempotent, smul_eq_mul, mul_one, sub_self])
   simpa [hdiag] using h
 
-/-- **`Der H₃(𝕆)` acts faithfully on the trace-zero subspace**, the typeclass form of
-`TauCeti.AlbertAlgebra.isFaithful_traceZeroLieSubmodule`. -/
+/-- *$`\operatorname{Der} H_3(\mathbb{O})` acts faithfully on the trace-zero subspace*, the
+typeclass form of {name}`TauCeti.AlbertAlgebra.isFaithful_traceZeroLieSubmodule`. -/
 instance instIsFaithfulTraceZeroLieSubmodule :
     LieModule.IsFaithful R (derivationLieAlgebra R (AlbertAlgebra R))
       (traceZeroLieSubmodule R) :=

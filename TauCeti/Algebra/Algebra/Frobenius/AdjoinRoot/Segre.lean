@@ -8,56 +8,66 @@ module
 public import TauCeti.Algebra.Algebra.Frobenius.AdjoinRoot.Basic
 public import TauCeti.Algebra.Polynomial.Chern
 import TauCeti.Algebra.Polynomial.Reverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The last coefficient of a projective-bundle presentation is a Segre coefficient
 
-Let `K` be a complex vector bundle of rank `k` with Chern classes `c₁, …, c_k` over a base `T`, let
-`π : P(K) → T` be its bundle of lines and `ζ = c₁(O(1))`. The cohomology of `P(K)` is presented
-by the projective bundle formula as `R[ζ] / (ζ^k + c₁ ζ^(k-1) + ⋯ + c_k)` over the cohomology `R`
-of `T`, and the Gysin map `π_!` is the coefficient of `ζ^(k-1)` in the basis `1, ζ, …, ζ^(k-1)`.
-In Tau Ceti this presentation is `AdjoinRoot g` for the reflection
-`g = reflect k (TauCeti.chernPolynomial c)` of the total Chern polynomial
-`c(t) = 1 + c₁ t + ⋯ + c_k t^k`, and the coefficient is `AdjoinRoot.lastCoeff`. The coefficient ring
-`R` is an arbitrary commutative ring, for instance the even-degree cohomology of `T`, which
-contains the Chern classes.
+Let $`K` be a complex vector bundle of rank $`k` with Chern classes $`c_1, \ldots, c_k` over a base
+$`T`, let $`\pi : P(K) \to T` be its bundle of lines and $`\zeta = c_1(O(1))`. The cohomology of
+$`P(K)` is presented by the projective bundle formula as
+$`R[\zeta] / (\zeta^k + c_1 \zeta^{k-1} + \cdots + c_k)` over the cohomology $`R` of $`T`, and the
+Gysin map $`\pi_!` is the coefficient of $`\zeta^{k-1}` in the basis
+$`1, \zeta, \ldots, \zeta^{k-1}`. In Tau Ceti this presentation is {name}`AdjoinRoot` $`g` for the
+reflection $`g` = {name}`Polynomial.reflect` $`k` applied to {name}`TauCeti.chernPolynomial` $`c` of
+the total Chern polynomial $`c(t) = 1 + c_1 t + \cdots + c_k t^k`, and the coefficient is
+{name}`AdjoinRoot.lastCoeff`. The coefficient ring $`R` is an arbitrary commutative ring, for
+instance the even-degree cohomology of $`T`, which contains the Chern classes.
 
 This file computes these pushforwards algebraically, in terms of the Segre series
-`s(t) = c(t)⁻¹ = PowerSeries.invOfUnit (chernPolynomial c) 1`:
+$`s(t) = c(t)^{-1}`, that is {name}`PowerSeries.invOfUnit` applied to
+$`\operatorname{chernPolynomial}(c)` and $`1`:
 
-* `π_!(ζ^n) = s_(n+1-k)`, and `0` when `n + 1 < k`
-  (`TauCeti.lastCoeff_root_pow_reflect_chernPolynomial`); in generating-series form, the series
-  `∑ π_!(ζ^n) tⁿ` is `t^(k-1) s(t)` (`TauCeti.mk_lastCoeff_root_pow_reflect_chernPolynomial`).
-  For `n ≤ k - 1` this is `AdjoinRoot.lastCoeff_root_pow`: the fibre degree is one at `n = k - 1`;
-* for a second bundle `W` of rank `w` with Chern classes `d`, the top Chern class
-  `c_top(W ⊗ O(1)) = ∑ⱼ dⱼ ζ^(w-j)` is the reflection of `chernPolynomial d` evaluated at `ζ`, and
-  `π_!(c_top(W ⊗ O(1)) ζ^m)` is the coefficient of index `m - (k - w) + 1` of
-  `c(W)(t) / c(K)(t) = TauCeti.chernQuotientSeries c d`, the Segre series of the virtual bundle
-  `K - W`, and `0` when that index is negative
-  (`TauCeti.lastCoeff_aeval_reflect_chernPolynomial_mul_root_pow`).
+* $`\pi_!(\zeta^n) = s_{n+1-k}`, and $`0` when $`n + 1 < k`
+  ({forward}`TauCeti.lastCoeff_root_pow_reflect_chernPolynomial`); in generating-series form, the
+  series $`\sum_n \pi_!(\zeta^n) t^n` is $`t^{k-1} s(t)`
+  ({forward}`TauCeti.mk_lastCoeff_root_pow_reflect_chernPolynomial`). For $`n \le k - 1` this is
+  {name}`AdjoinRoot.lastCoeff_root_pow`: the fibre degree is one at $`n = k - 1`;
+* for a second bundle $`W` of rank $`w` with Chern classes $`d`, the top Chern class
+  $`c_{\operatorname{top}}(W \otimes O(1)) = \sum_j d_j \zeta^{w-j}` is the reflection of
+  $`\operatorname{chernPolynomial}(d)` evaluated at $`\zeta`, and
+  $`\pi_!(c_{\operatorname{top}}(W \otimes O(1)) \zeta^m)` is the coefficient of index
+  $`m - (k - w) + 1` of $`c(W)(t) / c(K)(t)`, that is {name}`TauCeti.chernQuotientSeries` $`c` $`d`,
+  the Segre series of the virtual bundle $`K - W`, and $`0` when that index is negative
+  ({forward}`TauCeti.lastCoeff_aeval_reflect_chernPolynomial_mul_root_pow`).
 
-Since the answer depends on `K` and `W` only through `c(W)/c(K)`, it is unchanged when both are
-stabilized by a common bundle (`TauCeti.chernQuotientSeries_eq_of_mul_of_mul`). The rank `k` may be
-zero; the presentation is then the zero ring and every pushforward vanishes. A negative virtual
-rank `k - w` needs no projective space of negative rank: the formula holds for all `k` and `w`.
+Since the answer depends on $`K` and $`W` only through $`c(W)/c(K)`, it is unchanged when both are
+stabilized by a common bundle ({name}`TauCeti.chernQuotientSeries_eq_of_mul_of_mul`). The rank $`k`
+may be zero; the presentation is then the zero ring and every pushforward vanishes. A negative
+virtual rank $`k - w` needs no projective space of negative rank: the formula holds for all $`k` and
+$`w`.
 
-The general step is `Polynomial.linearMap_aeval_reflect` applied to `AdjoinRoot.lastCoeff`: pairing
-the reversed coefficients of a polynomial `p` of degree at most `N` with the last coefficients of
-the powers of the root gives the coefficient of `t^N` in `p(t) ∑ lastCoeff(xⁿ) tⁿ`.
+The general step is {name}`Polynomial.linearMap_aeval_reflect` applied to
+{name}`AdjoinRoot.lastCoeff`: pairing the reversed coefficients of a polynomial $`p` of degree at
+most $`N` with the last coefficients of the powers of the root gives the coefficient of $`t^N` in
+$`p(t) \sum_n \operatorname{lastCoeff}(x^n) t^n`.
 
 ## Main results
 
-* `TauCeti.mk_lastCoeff_root_pow_reflect_chernPolynomial`: `∑ π_!(ζ^n) tⁿ = t^(k-1) c(t)⁻¹`.
-* `TauCeti.lastCoeff_root_pow_reflect_chernPolynomial`: `π_!(ζ^n) = s_(n+1-k)`.
-* `TauCeti.lastCoeff_aeval_reflect_chernPolynomial_mul_root_pow`:
-  `π_!(c_top(W ⊗ O(1)) ζ^m) = s_(m-k+w+1)(K - W)`.
+* {forward}`TauCeti.mk_lastCoeff_root_pow_reflect_chernPolynomial`:
+  $`\sum_n \pi_!(\zeta^n) t^n = t^{k-1} c(t)^{-1}`.
+* {forward}`TauCeti.lastCoeff_root_pow_reflect_chernPolynomial`: $`\pi_!(\zeta^n) = s_{n+1-k}`.
+* {forward}`TauCeti.lastCoeff_aeval_reflect_chernPolynomial_mul_root_pow`:
+  $`\pi_!(c_{\operatorname{top}}(W \otimes O(1)) \zeta^m) = s_{m-k+w+1}(K - W)`.
 
 ## References
 
-* W. Fulton, *Intersection Theory*, Second edition, Springer, 1998, §3.1 (Segre classes as
-  pushforwards of powers of `c₁(O(1))` from the bundle of lines) and Remark 3.2.4 (the relation
-  `ζ^k + c₁ ζ^(k-1) + ⋯ + c_k = 0`).
-* C. Okonek and A. Teleman, *Seiberg–Witten invariants for manifolds with `b₊ = 1` and the
+* W. Fulton, _Intersection Theory_, Second edition, Springer, 1998, §3.1 (Segre classes as
+  pushforwards of powers of $`c_1(O(1))` from the bundle of lines) and Remark 3.2.4 (the relation
+  $`\zeta^k + c_1 \zeta^{k-1} + \cdots + c_k = 0`).
+* C. Okonek and A. Teleman, *Seiberg–Witten invariants for manifolds with $`b_+ = 1` and the
   universal wall crossing formula*, Internat. J. Math. 7 (1996), 811–832, Proposition 15.
 -/
 
@@ -71,8 +81,8 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R] {k : ℕ}
 
-/-- The generating series of the pushforwards `π_!(ζⁿ)` satisfies the recurrence of the Segre
-classes: its product with the total Chern polynomial `c(t)` is `t^(k-1)`. -/
+/-- The generating series of the pushforwards $`\pi_!(\zeta^n)` satisfies the recurrence of the
+Segre classes: its product with the total Chern polynomial $`c(t)` is $`t^{k-1}`. -/
 private theorem mk_lastCoeff_root_pow_mul_chernPolynomial (c : Fin k → R) (hk : 0 < k) :
     PowerSeries.mk (fun n ↦ AdjoinRoot.lastCoeff (monic_reflect_chernPolynomial c)
         (AdjoinRoot.root (reflect k (chernPolynomial c)) ^ n)) *
@@ -108,9 +118,9 @@ private theorem mk_lastCoeff_root_pow_mul_chernPolynomial (c : Fin k → R) (hk 
       AdjoinRoot.mk_self, zero_mul, map_zero]
     simp [show k + m ≠ k - 1 by omega]
 
-/-- The generating series of the Gysin pushforwards `π_!(ζⁿ)` from the bundle of lines of a rank
-`k > 0` bundle with Chern classes `c` is `t^(k-1) s(t)`, where `s(t) = c(t)⁻¹` is the Segre
-series. -/
+/-- The generating series of the Gysin pushforwards $`\pi_!(\zeta^n)` from the bundle of lines of a
+rank $`k > 0` bundle with Chern classes {lean}`c` is $`t^{k-1} s(t)`, where $`s(t) = c(t)^{-1}` is
+the Segre series. -/
 theorem mk_lastCoeff_root_pow_reflect_chernPolynomial (c : Fin k → R) (hk : 0 < k) :
     PowerSeries.mk (fun n ↦ AdjoinRoot.lastCoeff (monic_reflect_chernPolynomial c)
         (AdjoinRoot.root (reflect k (chernPolynomial c)) ^ n)) =
@@ -118,19 +128,20 @@ theorem mk_lastCoeff_root_pow_reflect_chernPolynomial (c : Fin k → R) (hk : 0 
   rw [← mk_lastCoeff_root_pow_mul_chernPolynomial c hk, mul_assoc,
     PowerSeries.mul_invOfUnit _ _ (by simp), mul_one]
 
-/-- In the presentation of the cohomology of a bundle of lines `P(K)` with `K` of rank `k`, every
-element vanishes when `k = 0`. -/
+/-- In the presentation of the cohomology of a bundle of lines $`P(K)` with $`K` of rank $`k`, every
+element vanishes when $`k = 0`. -/
 private theorem eq_zero_of_fin_zero (c : Fin 0 → R)
     (a : AdjoinRoot (reflect 0 (chernPolynomial c))) : a = 0 := by
   induction a using AdjoinRoot.induction_on with
   | ih p =>
     exact AdjoinRoot.mk_eq_zero.mpr (by simp [chernPolynomial_fin_zero, reflect_one])
 
-/-- **Pushforward of `c_top(W ⊗ O(1)) ζ^m` from a projective bundle.** Let `K` and `W` be bundles of
-ranks `k` and `w` with Chern classes `c` and `d`. In the presentation of the cohomology of the
-bundle of lines `P(K)`, the top Chern class `∑ⱼ dⱼ ζ^(w-j)` of `W ⊗ O(1)` times `ζ^m` pushes
-forward to the coefficient of index `m - (k - w) + 1` of the Segre series `c(W)(t) / c(K)(t)` of
-the virtual bundle `K - W`, and to `0` when that index is negative. -/
+/-- *Pushforward of $`c_{\operatorname{top}}(W \otimes O(1)) \zeta^m` from a projective bundle.* Let
+$`K` and $`W` be bundles of ranks {lean}`k` and {lean}`w` with Chern classes {lean}`c` and
+{lean}`d`. In the presentation of the cohomology of the bundle of lines $`P(K)`, the top Chern class
+$`\sum_j d_j \zeta^{w-j}` of $`W \otimes O(1)` times $`\zeta^m` pushes forward to the coefficient of
+index $`m - (k - w) + 1` of the Segre series $`c(W)(t) / c(K)(t)` of the virtual bundle $`K - W`,
+and to $`0` when that index is negative. -/
 theorem lastCoeff_aeval_reflect_chernPolynomial_mul_root_pow {w : ℕ} (c : Fin k → R)
     (d : Fin w → R) (m : ℕ) :
     AdjoinRoot.lastCoeff (monic_reflect_chernPolynomial c)
@@ -155,10 +166,10 @@ theorem lastCoeff_aeval_reflect_chernPolynomial_mul_root_pow {w : ℕ} (c : Fin 
       PowerSeries.coeff_X_pow_mul']
     exact if_congr (by omega) (by rw [show w + m - (k - 1) = w + m + 1 - k by omega]) rfl
 
-/-- **Pushforward of powers of `c₁(O(1))` from a projective bundle.** In the presentation of the
-cohomology of the bundle of lines of a rank `k` bundle with Chern classes `c`, the Gysin
-pushforward of `ζⁿ` is the Segre class `s_(n+1-k)`, the coefficient of the inverse
-`c(t)⁻¹` of the total Chern polynomial, and `0` when `n + 1 < k`. -/
+/-- *Pushforward of powers of $`c_1(O(1))` from a projective bundle.* In the presentation of the
+cohomology of the bundle of lines of a rank {lean}`k` bundle with Chern classes {lean}`c`, the Gysin
+pushforward of $`\zeta^n` is the Segre class $`s_{n+1-k}`, the coefficient of the inverse
+$`c(t)^{-1}` of the total Chern polynomial, and $`0` when $`n + 1 < k`. -/
 theorem lastCoeff_root_pow_reflect_chernPolynomial (c : Fin k → R) (n : ℕ) :
     AdjoinRoot.lastCoeff (monic_reflect_chernPolynomial c)
         (AdjoinRoot.root (reflect k (chernPolynomial c)) ^ n) =

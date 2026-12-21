@@ -10,49 +10,54 @@ public import TauCeti.Algebra.AlbertAlgebra.Jordan
 public import TauCeti.Algebra.Jordan.Derivation
 import Mathlib.LinearAlgebra.BilinearForm.Properties
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The derivation algebra of the split Albert algebra has dimension `52`
+# The derivation algebra of the split Albert algebra has dimension $`52`
 
-The derivation algebra `Der J` of the split Albert algebra `J = H₃(𝕆)` is the split Lie algebra of
-type `F₄`. This file proves that it has dimension `52` over every field in which `2` is invertible
-(`TauCeti.AlbertAlgebra.finrank_derivationLieAlgebra`), the dimension of `F₄`. Identifying `Der J`
-with the Serre-presented `LieAlgebra.f₄` needs, in addition, its simplicity and a split Cartan
-subalgebra with its root system, which are not treated here.
+The derivation algebra $`\operatorname{Der} J` of the split Albert algebra $`J = H_3(\mathbb{O})` is
+the split Lie algebra of type $`F_4`. This file proves that it has dimension $`52` over every field
+in which $`2` is invertible ({forward}`TauCeti.AlbertAlgebra.finrank_derivationLieAlgebra`), the
+dimension of $`F_4`. Identifying $`\operatorname{Der} J` with the Serre-presented
+{name (scope := "Mathlib.Algebra.Lie.SerreConstruction")}`LieAlgebra.f₄` needs, in addition, its
+simplicity and a split Cartan subalgebra with its root system, which are not treated here.
 
 ## The argument
 
-Write `E₀, E₁, E₂` for the diagonal idempotents of `J` and `Fⱼ(a)` for the Hermitian matrix with the
-octonion `a` in the `j`-th off-diagonal slot. The count runs through the linear map
-`D ↦ (D E₀, D E₁)` recording the values of a derivation on the diagonal frame.
+Write $`E_0, E_1, E_2` for the diagonal idempotents of $`J` and $`F_j(a)` for the Hermitian matrix
+with the octonion $`a` in the $`j`-th off-diagonal slot. The count runs through the linear map
+$`D \mapsto (D E_0, D E_1)` recording the values of a derivation on the diagonal frame.
 
-* **Its range has dimension `24`.** A derivation sends `Eᵢ` into the two slots touching it
-  (`TauCeti.AlbertAlgebra.derivation_apply_diagIdempotent_diag_eq_zero` and
-  `TauCeti.AlbertAlgebra.derivation_apply_diagIdempotent_offDiag_self_eq_zero`), and kills
-  `1 = E₀ + E₁ + E₂`, so `D E₀` and `D E₁` have opposite entries in their common slot. That leaves
-  three free octonions. All of them occur: since `J` is a Jordan algebra, the commutators
-  `⁅L_{Eᵢ}, L_{Fⱼ(x)}⁆` of multiplication operators are derivations
-  (`TauCeti.lie_mulLeft_mulLeft_mem_derivationLieAlgebra`), and they realize every such pair.
-* **Its kernel has dimension `28`**, the dimension of the orthogonal Lie algebra of the octonion
-  norm. A derivation killing the frame commutes with the multiplications by the `Eᵢ`, so it
-  preserves their joint Peirce spaces, the three slots, acting on them by linear maps `f₀, f₁, f₂`
-  of `𝕆`. Each `fⱼ` is skew for the symmetric bilinear form `β` of the norm, and the products of
-  adjacent slots give the relations of local triality,
-  `f_{i+2} (conj (x y)) = conj (f_i x * y + x * f_{i+1} y)`.
-  These force `f₀` to determine the derivation: if `f₀ = 0`, then `f₁` and `f₂` are multiplications
-  by an octonion in the nucleus of `𝕆`, which is a scalar
-  (`TauCeti.Octonion.forall_mul_mul_eq_iff_exists_eq_smul_one`), and that scalar vanishes.
-  Conversely the derivations `⁅L_{F₀(a)}, L_{F₀(b)}⁆` act on the slot `0` by the skew maps
-  `c ↦ β(b, c) a - β(a, c) b`. In a basis `eₚ` of `𝕆` and the `β`-dual basis
-  (`TauCeti.Octonion.nondegenerate_associated_normQuadraticForm`) the entries `β(f₀ eₚ, e_q)` with
-  `p < q` are therefore coordinates on the kernel, identifying it with `R^28`.
+* *Its range has dimension $`24`.* A derivation sends $`E_i` into the two slots touching it
+  ({name}`TauCeti.AlbertAlgebra.derivation_apply_diagIdempotent_diag_eq_zero` and
+  {name}`TauCeti.AlbertAlgebra.derivation_apply_diagIdempotent_offDiag_self_eq_zero`), and kills
+  $`1 = E_0 + E_1 + E_2`, so $`D E_0` and $`D E_1` have opposite entries in their common slot. That
+  leaves three free octonions. All of them occur: since $`J` is a Jordan algebra, the commutators
+  $`[L_{E_i}, L_{F_j(x)}]` of multiplication operators are derivations
+  ({name}`TauCeti.lie_mulLeft_mulLeft_mem_derivationLieAlgebra`), and they realize every such pair.
+* *Its kernel has dimension $`28`*, the dimension of the orthogonal Lie algebra of the octonion
+  norm. A derivation killing the frame commutes with the multiplications by the $`E_i`, so it
+  preserves their joint Peirce spaces, the three slots, acting on them by linear maps
+  $`f_0, f_1, f_2` of $`\mathbb{O}`. Each $`f_j` is skew for the symmetric bilinear form $`\beta` of
+  the norm, and the products of adjacent slots give the relations of local triality,
+  $`f_{i+2}(\operatorname{conj}(x(y))) = \operatorname{conj}(f_i(x) \cdot y + x \cdot f_{i+1}(y))`.
+  These force $`f_0` to determine the derivation: if $`f_0 = 0`, then $`f_1` and $`f_2` are
+  multiplications by an octonion in the nucleus of $`\mathbb{O}`, which is a scalar
+  ({name}`TauCeti.Octonion.forall_mul_mul_eq_iff_exists_eq_smul_one`), and that scalar vanishes.
+  Conversely the derivations $`[L_{F_0(a)}, L_{F_0(b)}]` act on the slot $`0` by the skew maps
+  $`c \mapsto \beta(b, c) a - \beta(a, c) b`. In a basis $`e_p` of $`\mathbb{O}` and the
+  $`\beta`-dual basis ({name}`TauCeti.Octonion.nondegenerate_associated_normQuadraticForm`) the
+  entries $`\beta(f_0 e_p, e_q)` with $`p < q` are therefore coordinates on the kernel, identifying
+  it with $`R^{28}`.
 
 ## References
 
-* R. D. Schafer, *An Introduction to Nonassociative Algebras*, Academic Press (1966), Chapter III
+* R. D. Schafer, _An Introduction to Nonassociative Algebras_, Academic Press (1966), Chapter III
   for the principle of local triality and Chapter IV for the derivation algebra of the exceptional
   Jordan algebra.
-* N. Jacobson, *Exceptional Lie Algebras*, Lecture Notes in Pure and Applied Mathematics 1,
+* N. Jacobson, _Exceptional Lie Algebras_, Lecture Notes in Pure and Applied Mathematics 1,
   Marcel Dekker (1971).
 -/
 
@@ -73,7 +78,7 @@ variable [CommRing R] [Invertible (2 : R)]
 
 variable (D : derivationLieAlgebra R (AlbertAlgebra R))
 
-/-- A derivation kills the unit, so its values at the three diagonal idempotents sum to `0`. -/
+/-- A derivation kills the unit, so its values at the three diagonal idempotents sum to $`0`. -/
 private theorem sum_derivation_apply_diagIdempotent :
     (D : Module.End R (AlbertAlgebra R)) (diagIdempotent R 0) +
       (D : Module.End R (AlbertAlgebra R)) (diagIdempotent R 1) +
@@ -93,8 +98,8 @@ private def frameMap :
   map_smul' _ _ := rfl
 
 variable (R) in
-/-- The possible values of a derivation at `(E₀, E₁)`: `D E₀` lies in the slots `1` and `2`, `D E₁`
-in the slots `2` and `0`, and their entries in the common slot `2` are opposite. -/
+/-- The possible values of a derivation at $`(E_0, E_1)`: $`D E_0` lies in the slots $`1` and $`2`,
+$`D E_1` in the slots $`2` and $`0`, and their entries in the common slot $`2` are opposite. -/
 private def frameTarget :
     Octonion R × Octonion R × Octonion R →ₗ[R] AlbertAlgebra R × AlbertAlgebra R where
   toFun p := (offDiagSingle 1 p.1 + offDiagSingle 2 p.2.1,
@@ -139,8 +144,8 @@ private theorem range_frameMap_le :
   · simp [frameTarget, frameMap, hV]
   · fin_cases k <;> simp [frameTarget, frameMap, hV1, eq_neg_of_add_eq_zero_right hsum]
 
-/-- The inner derivation of the idempotent `Eᵢ` and an entry `x` of the `j`-th slot, evaluated at
-the idempotent `Eₘ`. -/
+/-- The inner derivation of the idempotent $`E_i` and an entry {lean}`x` of the {lean}`j`-th slot,
+evaluated at the idempotent $`E_m`. -/
 private theorem jordanInnerDerivation_diagIdempotent_offDiagSingle_apply (i j m : Fin 3)
     (x : Octonion R) :
     (jordanInnerDerivation R (diagIdempotent R i) (offDiagSingle j x) :
@@ -170,7 +175,7 @@ private theorem range_frameTarget_le :
 
 variable {D}
 
-/-- A derivation killing `E₀` and `E₁` kills every diagonal idempotent. -/
+/-- A derivation killing $`E_0` and $`E_1` kills every diagonal idempotent. -/
 private theorem derivation_apply_diagIdempotent_eq_zero (hD : frameMap R D = 0) (i : Fin 3) :
     (D : Module.End R (AlbertAlgebra R)) (diagIdempotent R i) = 0 := by
   have h0 : (D : Module.End R (AlbertAlgebra R)) (diagIdempotent R 0) = 0 := congrArg Prod.fst hD
@@ -179,8 +184,8 @@ private theorem derivation_apply_diagIdempotent_eq_zero (hD : frameMap R D = 0) 
   rw [h0, h1, zero_add, zero_add] at h2
   fin_cases i <;> assumption
 
-/-- **A derivation killing the diagonal frame preserves each slot**: it commutes with the
-multiplications by the `Eᵢ`, so it preserves their joint Peirce spaces, which are the slots. -/
+/-- *A derivation killing the diagonal frame preserves each slot*: it commutes with the
+multiplications by the $`E_i`, so it preserves their joint Peirce spaces, which are the slots. -/
 private theorem derivation_apply_offDiagSingle (hD : frameMap R D = 0) (j : Fin 3)
     (a : Octonion R) :
     (D : Module.End R (AlbertAlgebra R)) (offDiagSingle j a) =
@@ -211,7 +216,7 @@ private theorem derivation_apply_offDiagSingle (hD : frameMap R D = 0) (j : Fin 
       simpa [smul_smul] using h'
 
 variable (D) in
-/-- The action of a derivation on the `j`-th slot, read off in that slot. -/
+/-- The action of a derivation on the {lean}`j`-th slot, read off in that slot. -/
 private def slotMap (j : Fin 3) : Octonion R →ₗ[R] Octonion R where
   toFun a := ((D : Module.End R (AlbertAlgebra R)) (offDiagSingle j a)).offDiag j
   map_add' a b := by simp [offDiagSingle_add]
@@ -221,8 +226,9 @@ private theorem slotMap_apply (j : Fin 3) (a : Octonion R) :
     slotMap D j a = ((D : Module.End R (AlbertAlgebra R)) (offDiagSingle j a)).offDiag j :=
   (rfl)
 
-/-- **Local triality**: the slot actions of a derivation killing the frame are related through the
-products of adjacent slots, `f_{i+2} (conj (x y)) = conj (f_i x * y + x * f_{i+1} y)`. -/
+/-- *Local triality*: the slot actions of a derivation killing the frame are related through the
+products of adjacent slots,
+$`f_{i+2}(\operatorname{conj}(x(y))) = \operatorname{conj}(f_i(x) \cdot y + x \cdot f_{i+1}(y))`. -/
 private theorem slotMap_conj_mul (hD : frameMap R D = 0) (i : Fin 3) (x y : Octonion R) :
     slotMap D (i + 2) (Octonion.conj (x * y)) =
       Octonion.conj (slotMap D i x * y + x * slotMap D (i + 1) y) := by
@@ -233,7 +239,7 @@ private theorem slotMap_conj_mul (hD : frameMap R D = 0) (i : Fin 3) (x y : Octo
   have h' := congrArg (fun Y : AlbertAlgebra R => (2 : R) • Y.offDiag (i + 2)) h
   simpa [slotMap, smul_smul, map_add] using h'
 
-/-- **The slot actions are skew** for the symmetric bilinear form of the octonion norm. -/
+/-- *The slot actions are skew* for the symmetric bilinear form of the octonion norm. -/
 private theorem slotMap_skew (hD : frameMap R D = 0) (j : Fin 3) (a b : Octonion R) :
     β (slotMap D j a) b + β a (slotMap D j b) = 0 := by
   have h := derivationLieAlgebra.leibniz D (offDiagSingle j a) (offDiagSingle j b)
@@ -243,8 +249,8 @@ private theorem slotMap_skew (hD : frameMap R D = 0) (j : Fin 3) (a b : Octonion
     simpa [slotMap, offDiagSingle_mul_offDiagSingle, derivation_apply_diagIdempotent_eq_zero hD,
       add_smul] using h'.symm
 
-/-- If a derivation killing the frame acts on the octonion `1` of a slot `j` as the scalar `r`,
-that is `slotMap D j 1 = r • 1`, then `r = 0`. -/
+/-- If a derivation killing the frame acts on the octonion $`1` of a slot {lean}`j` as the scalar
+{lean}`r`, that is {lean}`slotMap D j 1 = r • 1`, then $`r = 0`. -/
 private theorem eq_zero_of_slotMap_one_eq_smul_one (hD : frameMap R D = 0) {j : Fin 3} {r : R}
     (hr : slotMap D j 1 = r • 1) : r = 0 := by
   -- The slot action is skew for `β`, so `2 r β(1, 1) = 0`, and `β(1, 1) = norm 1 = 1`.
@@ -253,10 +259,10 @@ private theorem eq_zero_of_slotMap_one_eq_smul_one (hD : frameMap R D = 0) {j : 
     Octonion.normQuadraticForm_apply, Octonion.norm_one, smul_eq_mul, mul_one, ← two_mul] at h
   simpa using congrArg (⅟(2 : R) * ·) h
 
-/-- **A derivation killing the frame is determined by its action on one slot**: if it kills the
-slot `0`, then the local triality relations force its actions on the two other slots to be
+/-- *A derivation killing the frame is determined by its action on one slot*: if it kills the
+slot $`0`, then the local triality relations force its actions on the two other slots to be
 multiplications by a common octonion in the nucleus, which is a scalar, and then that scalar is
-`0`. -/
+$`0`. -/
 private theorem eq_zero_of_slotMap_zero (hD : frameMap R D = 0) (h0 : slotMap D 0 = 0) :
     D = 0 := by
   -- The relation through the slot `0`: `f₁ x * y + x * f₂ y = 0`.
@@ -290,15 +296,15 @@ private theorem eq_zero_of_slotMap_zero (hD : frameMap R D = 0) (h0 : slotMap D 
   rw [eq_sum_smul_diagIdempotent_add_sum_offDiagSingle A]
   simp [Fin.sum_univ_three, derivation_apply_diagIdempotent_eq_zero hD, hF]
 
-/-- An inner derivation of two entries of the slot `0` kills the diagonal frame. -/
+/-- An inner derivation of two entries of the slot $`0` kills the diagonal frame. -/
 private theorem frameMap_jordanInnerDerivation_offDiagSingle_zero (a b : Octonion R) :
     frameMap R (jordanInnerDerivation R (offDiagSingle 0 a) (offDiagSingle 0 b)) = 0 := by
   refine Prod.ext ?_ ?_ <;>
     simp [frameMap, mul_comm (offDiagSingle 0 _) (diagIdempotent R _), mul_smul_comm,
       mul_comm (offDiagSingle 0 a) (offDiagSingle 0 b)]
 
-/-- **The inner derivation of two entries of the slot `0` acts on that slot by a rank-two skew
-map**: `⁅L_{F₀ a}, L_{F₀ b}⁆ (F₀ c) = β(b, c) F₀ a - β(a, c) F₀ b`. -/
+/-- *The inner derivation of two entries of the slot $`0` acts on that slot by a rank-two skew
+map*: $`[L_{F_0(a)}, L_{F_0(b)}](F_0(c)) = \beta(b, c) F_0(a) - \beta(a, c) F_0(b)`. -/
 private theorem jordanInnerDerivation_offDiagSingle_zero_apply (a b c : Octonion R) :
     (jordanInnerDerivation R (offDiagSingle 0 a) (offDiagSingle 0 b) :
         Module.End R (AlbertAlgebra R)) (offDiagSingle 0 c) =
@@ -314,19 +320,19 @@ section Field
 variable [Field R] [Invertible (2 : R)]
 
 variable (R) in
-/-- A basis of the split octonions, indexed by `Fin 8`. -/
+/-- A basis of the split octonions, indexed by {lean}`Fin 8`. -/
 private noncomputable def octonionBasis : Module.Basis (Fin 8) R (Octonion R) :=
   Module.finBasisOfFinrankEq R (Octonion R) (Octonion.finrank_eq_eight R)
 
 variable (R) in
-/-- The basis dual to `octonionBasis` for the symmetric bilinear form of the norm. -/
+/-- The basis dual to {name}`octonionBasis` for the symmetric bilinear form of the norm. -/
 private noncomputable def octonionDualBasis : Module.Basis (Fin 8) R (Octonion R) :=
   LinearMap.BilinForm.dualBasis β Octonion.nondegenerate_associated_normQuadraticForm
     (octonionBasis R)
 
 variable (R) in
-/-- Coordinates on the derivations killing the frame: the entries `β(f₀ eₚ, e_q)`, `p < q`, of the
-skew action `f₀` on the slot `0`. -/
+/-- Coordinates on the derivations killing the frame: the entries $`\beta(f_0 e_p, e_q)`, $`p < q`,
+of the skew action $`f_0` on the slot $`0`. -/
 private noncomputable def kernelCoord :
     LinearMap.ker (frameMap R) →ₗ[R] ({p : Fin 8 × Fin 8 // p.1 < p.2} → R) where
   toFun D p := β (slotMap D.val 0 (octonionBasis R p.val.1)) (octonionBasis R p.val.2)
@@ -383,8 +389,8 @@ private theorem kernelCoord_surjective : Function.Surjective (kernelCoord R) := 
   have h₀ : ¬(p = t ∧ q = s) := fun ⟨hp, hq⟩ => lt_asymm hst (by rwa [hp, hq] at hpq)
   rw [ite_zero_mul_ite_zero, ite_zero_mul_ite_zero, ite_eq_right h₀, sub_zero, mul_one]
 
-/-- **The derivation algebra of the split Albert algebra has dimension `52`**, over a field of
-characteristic different from `2`: this is the dimension of the Lie algebra of type `F₄`. -/
+/-- *The derivation algebra of the split Albert algebra has dimension $`52`*, over a field of
+characteristic different from $`2`: this is the dimension of the Lie algebra of type $`F_4`. -/
 theorem finrank_derivationLieAlgebra :
     Module.finrank R (derivationLieAlgebra R (AlbertAlgebra R)) = 52 := by
   have hrange : Module.finrank R (LinearMap.range (frameMap R)) = 24 := by

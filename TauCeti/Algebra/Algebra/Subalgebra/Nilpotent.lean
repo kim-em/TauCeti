@@ -7,23 +7,28 @@ module
 
 public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generating an algebra modulo a nilpotent ideal
 
-Let `S` be a subalgebra of `A` and `I` a nilpotent ideal. If `S` maps onto `A/I` and contains
-representatives spanning `I/I²`, then `S = A`. Thus algebra generators can be lifted from the
+Let $`S` be a subalgebra of $`A` and $`I` a nilpotent ideal. If $`S` maps onto $`A/I` and contains
+representatives spanning $`I/I^2`, then $`S = A`. Thus algebra generators can be lifted from the
 quotient and the first ideal layer; this is the step showing that lifts of vertex idempotents and
 of a basis of the first radical layer generate a finite-dimensional basic algebra over an
 algebraically closed field.
 
 The intermediate power estimate records that products of these first-layer lifts span every
-successive ideal layer. No commutativity of `A`, field hypothesis, or finite-dimensionality is
-needed for the nilpotent-ideal criterion, and `I` need only be a left ideal.
+successive ideal layer. No commutativity of $`A`, field hypothesis, or finite-dimensionality is
+needed for the nilpotent-ideal criterion, and $`I` need only be a left ideal.
 
-`AlgHom.surjective_of_nilpotent_ideal` is the corresponding criterion for an algebra map:
-surjectivity modulo `I` and spanning the first ideal layer imply surjectivity. For the radical
-of an Artinian algebra, Mathlib's `IsArtinianRing.isNilpotent_jacobson` supplies nilpotence.
+{forward}`AlgHom.surjective_of_nilpotent_ideal` is the corresponding criterion for an algebra map:
+surjectivity modulo $`I` and spanning the first ideal layer imply surjectivity. For the radical of
+an Artinian algebra, Mathlib's
+{name (scope := "Mathlib.RingTheory.Artinian.Ring")}`IsArtinianRing.isNilpotent_jacobson` supplies
+nilpotence.
 
 ## References
 

@@ -8,36 +8,43 @@ module
 public import TauCeti.Algebra.Algebra.Frobenius.Coalgebra.Transport
 public import TauCeti.Algebra.Coalgebra.Graded.Basic
 public import TauCeti.RingTheory.GradedAlgebra.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded Frobenius coalgebras
 
-Develops the degree theory of `ℤ`-graded Frobenius coalgebras on top of
-`TauCeti.Algebra.Coalgebra.Graded.Basic`. On a `ℤ`-graded Frobenius coalgebra `A` over a commutative
-semiring `R` (without commutativity or projectivity), the counit has degree `-d` into
-`TauCeti.trivialGrading R R` iff the coproduct has degree `d` into the total-degree tensor grading;
-whenever the coproduct has degree `d` (even without associativity), `Coalgebra.handleOp R A` has
-degree `d` and (in the unital graded setting) `Coalgebra.handleElem R A ∈ 𝒜 d`. On a commutative
-`ℤ`-graded `R`-algebra with a homogeneous perfect trace of degree `-d` and a homogeneous finite
-basis `b` (`b i ∈ 𝒜 (deg i)`), the trace-dual basis elements lie in `𝒜 (d - deg i)`. With
-`TauCeti.Algebra.Coalgebra.Graded.Basic`, this gives closure under counit-preserving degree-zero
-algebra equivalences, tensor products, and trivially graded scalar extensions, plus total degree of
-the scalar-extended handle element over `ℤ`-graded bases.
+Develops the degree theory of $`\mathbb{Z}`-graded Frobenius coalgebras on top of
+{module}`TauCeti.Algebra.Coalgebra.Graded.Basic`. On a $`\mathbb{Z}`-graded Frobenius coalgebra $`A`
+over a commutative semiring $`R` (without commutativity or projectivity), the counit has degree
+$`-d` into {name}`TauCeti.trivialGrading` of $`R` over $`R` iff the coproduct has degree $`d` into
+the total-degree tensor grading; whenever the coproduct has degree $`d` (even without
+associativity), {name}`Coalgebra.handleOp` for $`R` and $`A` has degree $`d` and (in the unital
+graded setting) $`\operatorname{handleElem}(R, A) \in \mathcal{A}(d)`. On a commutative
+$`\mathbb{Z}`-graded $`R`-algebra with a homogeneous perfect trace of degree $`-d` and a homogeneous
+finite basis $`b` ($`b(i) \in \mathcal{A}(\deg i)`), the trace-dual basis elements lie in
+$`\mathcal{A}(d - \deg i)`. With {module}`TauCeti.Algebra.Coalgebra.Graded.Basic`, this gives
+closure under counit-preserving degree-zero algebra equivalences, tensor products, and trivially
+graded scalar extensions, plus total degree of the scalar-extended handle element over
+$`\mathbb{Z}`-graded bases.
 
 ## Main results
 
-* `Coalgebra.IsFrobenius.comul_one_mem_graded`,
-  `Coalgebra.IsFrobenius.isHomogeneous_counit_iff_isHomogeneous_comul`.
-* `Coalgebra.isHomogeneous_handleOp`, `Coalgebra.handleElem_mem_graded`,
-  `Coalgebra.IsFrobenius.handleElem_pow_mem_graded`, `LinearMap.traceDualBasis_mem_graded`.
-* `AlgEquiv.isHomogeneous_comul_iff`, `Coalgebra.handleElem_tensorProduct_mem_tensorProduct`,
-  `Coalgebra.handleElem_baseChange_mem_tensorProduct`.
+* {forward}`Coalgebra.IsFrobenius.comul_one_mem_graded`,
+  {forward}`Coalgebra.IsFrobenius.isHomogeneous_counit_iff_isHomogeneous_comul`.
+* {forward}`Coalgebra.isHomogeneous_handleOp`, {forward}`Coalgebra.handleElem_mem_graded`,
+  {forward}`Coalgebra.IsFrobenius.handleElem_pow_mem_graded`,
+  {forward}`LinearMap.traceDualBasis_mem_graded`.
+* {forward}`AlgEquiv.isHomogeneous_comul_iff`,
+  {forward}`Coalgebra.handleElem_tensorProduct_mem_tensorProduct`,
+  {forward}`Coalgebra.handleElem_baseChange_mem_tensorProduct`.
 
 ## References
 
-* F. Goertz, L. Marino, P. Wedrich, *Monoidal 2-categories from foam evaluation*,
-  `arXiv:2602.11120v1`, §§2–3.
-* M. Khovanov, *Link homology and Frobenius extensions*, Fund. Math. 190 (2006), 179–190.
+* F. Goertz, L. Marino, P. Wedrich, _Monoidal 2-categories from foam evaluation_,
+  [arXiv:2602.11120v1](https://arxiv.org/abs/2602.11120v1), §§2–3.
+* M. Khovanov, _Link homology and Frobenius extensions_, Fund. Math. 190 (2006), 179–190.
 -/
 
 public section
@@ -84,8 +91,8 @@ private theorem isHomogeneous_lidCounitMulLeft [CoalgebraStruct R A] {d p : ℤ}
   · simp [((mem_trivialGrading_iff R R).mp (hε.map_mem (SetLike.mul_mem_graded ha hu))).resolve_left
       hpq]
 
-/-- On a `ℤ`-graded Frobenius coalgebra whose counit has degree `-d`, the Casimir tensor
-`comul 1` has total degree `d`. -/
+/-- On a $`\mathbb{Z}`-graded Frobenius coalgebra whose counit has degree $`-d`, the Casimir tensor
+$`\operatorname{comul}(1)` has total degree {lean}`d`. -/
 theorem Coalgebra.IsFrobenius.comul_one_mem_graded [Coalgebra R A] [Coalgebra.IsFrobenius R A]
     {d : ℤ} (hε : LinearMap.IsHomogeneous (Coalgebra.counit (R := R) (A := A)) 𝒜
       (trivialGrading R R) (-d)) :
@@ -112,9 +119,9 @@ theorem Coalgebra.IsFrobenius.comul_one_mem_graded [Coalgebra R A] [Coalgebra.Is
         DirectSum.decompose_of_mem_ne 𝒜 hb' (by omega)]
     simpa [hf_def, lidCounitMulLeft, hzn_def] using DFunLike.congr_fun hF a
 
-/-- **Degree duality for graded Frobenius coalgebras**: on a `ℤ`-graded Frobenius coalgebra `A`
-(without commutativity or projectivity assumptions on `A`), the counit has degree `-d` if and only
-if the coproduct has degree `d`. -/
+/-- *Degree duality for graded Frobenius coalgebras*: on a $`\mathbb{Z}`-graded Frobenius coalgebra
+{lean}`A` (without commutativity or projectivity assumptions on {lean}`A`), the counit has degree
+$`-d` if and only if the coproduct has degree {lean}`d`. -/
 theorem Coalgebra.IsFrobenius.isHomogeneous_counit_iff_isHomogeneous_comul
     [Coalgebra R A] [Coalgebra.IsFrobenius R A] (d : ℤ) :
     LinearMap.IsHomogeneous (Coalgebra.counit (R := R) (A := A)) 𝒜
@@ -132,8 +139,8 @@ theorem Coalgebra.IsFrobenius.isHomogeneous_counit_iff_isHomogeneous_comul
     simpa [add_comm] using (hmulLeft.rTensor G).map_mem (comul_one_mem_graded 𝒜 hε)
   · simpa [G] using Coalgebra.isHomogeneous_counit_of_isHomogeneous_comul G (by simpa [G] using hΔ)
 
-/-- Even-degree specialization (`-2 * c` and `2 * c`) of
-`Coalgebra.IsFrobenius.isHomogeneous_counit_iff_isHomogeneous_comul`. -/
+/-- Even-degree specialization ($`-2 \cdot c` and $`2 \cdot c`) of
+{name}`Coalgebra.IsFrobenius.isHomogeneous_counit_iff_isHomogeneous_comul`. -/
 theorem Coalgebra.IsFrobenius.isHomogeneous_counit_neg_two_mul_iff_isHomogeneous_comul_two_mul
     [Coalgebra R A] [Coalgebra.IsFrobenius R A] (c : ℤ) :
     LinearMap.IsHomogeneous (Coalgebra.counit (R := R) (A := A)) 𝒜
@@ -147,8 +154,9 @@ end Semiring
 
 /-! ### Degrees of the handle operator, handle element, and trace-dual basis -/
 
-/-- When the coproduct of an internally `ℤ`-graded multiplicative `R`-module `A` is homogeneous
-of degree `d`, the handle operator `Coalgebra.handleOp R A` is homogeneous of degree `d`. -/
+/-- When the coproduct of an internally $`\mathbb{Z}`-graded multiplicative {lean}`R`-module
+{lean}`A` is homogeneous of degree {lean}`d`, the handle operator {lean}`Coalgebra.handleOp R A` is
+homogeneous of degree {lean}`d`. -/
 theorem Coalgebra.isHomogeneous_handleOp {R A : Type*} [CommSemiring R]
     [NonUnitalNonAssocSemiring A] [Module R A] [SMulCommClass R A A] [IsScalarTower R A A]
     [CoalgebraStruct R A] (𝒜 : ℤ → Submodule R A) [DirectSum.Decomposition 𝒜]
@@ -160,8 +168,9 @@ theorem Coalgebra.isHomogeneous_handleOp {R A : Type*} [CommSemiring R]
   LinearMap.isHomogeneous_def.mpr fun _ _ ha => by
     simpa [Coalgebra.handleOp_apply] using (TauCeti.isHomogeneous_mul' 𝒜).map_mem (hΔ.map_mem ha)
 
-/-- When the coproduct of a unital internally `ℤ`-graded multiplicative `R`-module `A` is
-homogeneous of degree `d`, the handle element `Coalgebra.handleElem R A` lies in `𝒜 d`. -/
+/-- When the coproduct of a unital internally $`\mathbb{Z}`-graded multiplicative {lean}`R`-module
+{lean}`A` is homogeneous of degree {lean}`d`, the handle element {lean}`Coalgebra.handleElem R A`
+lies in {lean}`𝒜 d`. -/
 theorem Coalgebra.handleElem_mem_graded {R A : Type*} [CommSemiring R] [NonAssocSemiring A]
     [Module R A] [SMulCommClass R A A] [IsScalarTower R A A] [CoalgebraStruct R A]
     (𝒜 : ℤ → Submodule R A) [DirectSum.Decomposition 𝒜] [SetLike.GradedOne 𝒜]
@@ -172,8 +181,8 @@ theorem Coalgebra.handleElem_mem_graded {R A : Type*} [CommSemiring R] [NonAssoc
   simpa [← Coalgebra.handleOp_one] using
     (Coalgebra.isHomogeneous_handleOp 𝒜 hΔ).map_mem (SetLike.one_mem_graded 𝒜)
 
-/-- On a `ℤ`-graded Frobenius coalgebra whose counit has degree `-d`, the handle element lies in
-`𝒜 d`, and its `g`-th power lies in `𝒜 (g • d)`. -/
+/-- On a $`\mathbb{Z}`-graded Frobenius coalgebra whose counit has degree $`-d`, the handle element
+lies in {lean}`𝒜 d`, and its {lean}`g`-th power lies in {lean}`𝒜 (g • d)`. -/
 theorem Coalgebra.IsFrobenius.handleElem_pow_mem_graded {R A : Type*} [CommSemiring R]
     [Semiring A] [Algebra R A] (𝒜 : ℤ → Submodule R A) [GradedAlgebra 𝒜]
     [Coalgebra R A] [Coalgebra.IsFrobenius R A] {d : ℤ}
@@ -182,8 +191,9 @@ theorem Coalgebra.IsFrobenius.handleElem_pow_mem_graded {R A : Type*} [CommSemir
   SetLike.pow_mem_graded g
     (Coalgebra.handleElem_mem_graded 𝒜 ((isHomogeneous_counit_iff_isHomogeneous_comul 𝒜 d).mp hε))
 
-/-- `InternalGrading` form of `Coalgebra.IsFrobenius.isHomogeneous_counit_iff_isHomogeneous_comul`,
-stated directly with `(G.tensorProduct G).piece`. -/
+/-- {name}`InternalGrading` form of
+{name}`Coalgebra.IsFrobenius.isHomogeneous_counit_iff_isHomogeneous_comul`, stated directly with
+{lean}`(G.tensorProduct G).piece`. -/
 theorem Coalgebra.IsFrobenius.isHomogeneous_counit_iff_isHomogeneous_comul_piece {R A : Type*}
     [CommSemiring R] [Semiring A] [Algebra R A] (G : InternalGrading R A ℤ) [GradedAlgebra G.piece]
     [Coalgebra R A] [Coalgebra.IsFrobenius R A] (d : ℤ) :
@@ -194,9 +204,9 @@ theorem Coalgebra.IsFrobenius.isHomogeneous_counit_iff_isHomogeneous_comul_piece
   convert isHomogeneous_counit_iff_isHomogeneous_comul G.piece d using 3
   congr 2 <;> refine InternalGrading.ext fun p => ?_ <;> rw [InternalGrading.ofDecomposition_piece]
 
-/-- For the Frobenius coalgebra reconstructed from a perfect trace `ε` on a finite projective
-commutative graded `R`-algebra, `ε` has degree `-d` if and only if the reconstructed coproduct has
-degree `d`. -/
+/-- For the Frobenius coalgebra reconstructed from a perfect trace {lean}`ε` on a finite projective
+commutative graded {lean}`R`-algebra, {lean}`ε` has degree $`-d` if and only if the reconstructed
+coproduct has degree {lean}`d`. -/
 theorem LinearMap.isHomogeneous_frobeniusCoalgebra_comul_iff {R A : Type*} [CommSemiring R]
     [CommSemiring A] [Algebra R A] [Module.Finite R A] [Module.Projective R A]
     (𝒜 : ℤ → Submodule R A) [GradedAlgebra 𝒜] (ε : A →ₗ[R] R) [((mul R A).compr₂ ε).IsPerfPair]
@@ -209,8 +219,9 @@ theorem LinearMap.isHomogeneous_frobeniusCoalgebra_comul_iff {R A : Type*} [Comm
   rw [← Coalgebra.IsFrobenius.isHomogeneous_counit_iff_isHomogeneous_comul,
     ε.frobeniusCoalgebra_counit]
 
-/-- If `ε : A →ₗ[R] R` is a homogeneous perfect trace of degree `-d` and `b` is a homogeneous
-basis with `b i ∈ 𝒜 (deg i)`, then the `i`-th trace-dual basis element lies in `𝒜 (d - deg i)`. -/
+/-- If {lean}`ε : A →ₗ[R] R` is a homogeneous perfect trace of degree $`-d` and {lean}`b` is a
+homogeneous basis with {lean}`b i ∈ 𝒜 (deg i)`, then the {lean}`i`-th trace-dual basis element lies
+in {lean}`𝒜 (d - deg i)`. -/
 theorem LinearMap.traceDualBasis_mem_graded {R A ι : Type*} [CommSemiring R] [CommSemiring A]
     [Algebra R A] (𝒜 : ℤ → Submodule R A) [GradedAlgebra 𝒜]
     (ε : A →ₗ[R] R) [((mul R A).compr₂ ε).IsPerfPair] [Finite ι]
@@ -246,7 +257,7 @@ section Compatibility
 open TauCeti
 
 /-- A counit-preserving degree-zero algebra equivalence between Frobenius coalgebras with internal
-`ℤ`-gradings preserves homogeneity of the coproduct at any degree `d`. -/
+$`\mathbb{Z}`-gradings preserves homogeneity of the coproduct at any degree {lean}`d`. -/
 theorem AlgEquiv.isHomogeneous_comul_iff {R A B : Type*} [CommSemiring R] [Semiring A]
     [Semiring B] [Algebra R A] [Algebra R B] (𝒜 : ℤ → Submodule R A) (ℬ : ℤ → Submodule R B)
     [DirectSum.Decomposition 𝒜] [DirectSum.Decomposition ℬ] [Coalgebra R A] [Coalgebra R B]
@@ -261,9 +272,10 @@ theorem AlgEquiv.isHomogeneous_comul_iff {R A B : Type*} [CommSemiring R] [Semir
           (InternalGrading.ofDecomposition ℬ)).piece d :=
   (e.toFrobeniusCoalgEquiv he_counit).isHomogeneous_comul_iff 𝒜 ℬ (by simpa using he_hom) d
 
-/-- On a heterogeneous tensor product `A ⊗[R] B`, if `Coalgebra.handleElem S A` has degree `dA` in
-`GA` and `Coalgebra.handleElem R B` has degree `dB` in `GB`, then
-`Coalgebra.handleElem S (A ⊗[R] B)` has total degree `dA + dB` in `(GA.tensorProduct GB).piece`. -/
+/-- On a heterogeneous tensor product $`A \otimes_{R} B`, if {lean}`Coalgebra.handleElem S A` has
+degree {lean}`dA` in {lean}`GA` and {lean}`Coalgebra.handleElem R B` has degree {lean}`dB` in
+{lean}`GB`, then {lean}`Coalgebra.handleElem S (A ⊗[R] B)` has total degree {lean}`dA + dB` in
+{lean}`(GA.tensorProduct GB).piece`. -/
 theorem Coalgebra.handleElem_tensorProduct_mem_tensorProduct {R S A B : Type*} [CommSemiring R]
     [CommSemiring S] [Algebra R S] [NonAssocSemiring A] [Module R A] [Module S A]
     [IsScalarTower R S A] [SMulCommClass R A A] [IsScalarTower R A A] [SMulCommClass S A A]
@@ -278,9 +290,10 @@ theorem Coalgebra.handleElem_tensorProduct_mem_tensorProduct {R S A B : Type*} [
   rw [Coalgebra.handleElem_tensorProduct]
   exact GA.tmul_mem_tensorProduct GB hA hB
 
-/-- On `S ⊗[R] A` over a `ℤ`-graded commutative `R`-algebra `S` with `1 ∈ 𝒮 0`, if
-`Coalgebra.handleElem R A` lies in `𝒜 d`, then `Coalgebra.handleElem S (S ⊗[R] A)` has total degree
-`d` in `((ofDecomposition 𝒮).tensorProduct (ofDecomposition 𝒜)).piece`. -/
+/-- On $`S \otimes_{R} A` over a $`\mathbb{Z}`-graded commutative {lean}`R`-algebra {lean}`S` with
+{lean}`1 ∈ 𝒮 0`, if {lean}`Coalgebra.handleElem R A` lies in {lean}`𝒜 d`, then
+{lean}`Coalgebra.handleElem S (S ⊗[R] A)` has total degree {lean}`d` in
+the pieces of the tensor product of the gradings $`\mathcal{S}` and $`\mathcal{A}`. -/
 theorem Coalgebra.handleElem_baseChange_mem_tensorProduct {R S A : Type*} [CommSemiring R]
     [CommSemiring S] [Algebra R S] [NonAssocSemiring A] [Module R A]
     [SMulCommClass R A A] [IsScalarTower R A A] [CoalgebraStruct R A]

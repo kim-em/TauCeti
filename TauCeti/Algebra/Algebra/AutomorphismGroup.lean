@@ -6,29 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Algebra.NonUnitalSubalgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The automorphism group of a non-associative algebra
 
-An **automorphism** of a unital, not necessarily associative, `R`-algebra `A` is an `R`-linear
-equivalence of `A` that fixes `1` and preserves the product. Mathlib's `A ≃ₐ[R] A` needs `A` to be
-an associative semiring, and it has no bundled equivalences of nonunital algebras, so this file
-builds the automorphisms of a general `A` as a subgroup `TauCeti.automorphismGroup R A` of the
-linear automorphisms of `A`. It is the group counterpart of the derivation Lie algebra
-`TauCeti.derivationLieAlgebra R A`; for the split octonions it is the group of type `G₂`
-(`TauCeti/Algebra/Octonion/Automorphism.lean`).
+An *automorphism* of a unital, not necessarily associative, $`R`-algebra $`A` is an $`R`-linear
+equivalence of $`A` that fixes $`1` and preserves the product. Mathlib's algebra automorphisms
+{name (scope := "Mathlib.Algebra.Algebra.Equiv")}`AlgEquiv` $`R` $`A` $`A` need $`A` to be an
+associative semiring, and it has no bundled equivalences of nonunital algebras, so this file
+builds the automorphisms of a general $`A` as a subgroup {forward}`TauCeti.automorphismGroup` $`R`
+$`A` of the linear automorphisms of $`A`. It is the group counterpart of the derivation Lie algebra
+{name (scope := "TauCeti.Algebra.Lie.Derivation.Basic")}`TauCeti.derivationLieAlgebra` $`R` $`A`;
+for the split octonions it is the group of type $`G_2`
+({module -checked}`TauCeti.Algebra.Octonion.Automorphism`).
 
 ## Main definitions
 
-* `TauCeti.automorphismGroup R A`: the `R`-linear equivalences of `A` that fix `1` and preserve
-  multiplication.
+* {forward}`TauCeti.automorphismGroup` $`R` $`A`: the $`R`-linear equivalences of $`A` that fix $`1`
+  and preserve multiplication.
 
 ## Main results
 
-* `TauCeti.mem_automorphismGroup_iff_map_mul`: a linear equivalence preserving the product
-  automatically fixes `1`.
-* `TauCeti.eq_of_adjoin_eq_top_of_eqOn`: two automorphisms agreeing on a set generating `A` as a
-  nonunital algebra are equal.
+* {forward}`TauCeti.mem_automorphismGroup_iff_map_mul`: a linear equivalence preserving the product
+  automatically fixes $`1`.
+* {forward}`TauCeti.eq_of_adjoin_eq_top_of_eqOn`: two automorphisms agreeing on a set generating
+  $`A` as a nonunital algebra are equal.
 -/
 
 public section
@@ -39,8 +44,8 @@ section Defs
 
 variable (R A : Type*) [CommSemiring R] [NonAssocSemiring A] [Module R A]
 
-/-- **The automorphism group of a non-associative algebra**: the `R`-linear equivalences `g` of `A`
-with `g 1 = 1` and `g (x * y) = g x * g y` for all `x`, `y`. -/
+/-- *The automorphism group of a non-associative algebra*: the {lean}`R`-linear equivalences $`g` of
+{lean}`A` with $`g(1) = 1` and $`g(x \cdot y) = g(x) \cdot g(y)` for all $`x`, $`y`. -/
 def automorphismGroup : Subgroup (A ≃ₗ[R] A) where
   carrier := {g | g 1 = 1 ∧ ∀ x y, g (x * y) = g x * g y}
   one_mem' := ⟨rfl, fun _ _ => rfl⟩
@@ -71,8 +76,8 @@ theorem map_mul_of_mem_automorphismGroup (hg : g ∈ automorphismGroup R A) (x y
     g (x * y) = g x * g y :=
   hg.2 x y
 
-/-- A linear equivalence of `A` preserving multiplication is an automorphism: it automatically
-fixes `1`. -/
+/-- A linear equivalence of {lean}`A` preserving multiplication is an automorphism: it automatically
+fixes $`1`. -/
 theorem mem_automorphismGroup_iff_map_mul :
     g ∈ automorphismGroup R A ↔ ∀ x y, g (x * y) = g x * g y := by
   refine ⟨fun hg => hg.2, fun hmul => ⟨?_, hmul⟩⟩
@@ -87,7 +92,7 @@ section Adjoin
 variable {R A : Type*} [CommSemiring R] [NonAssocSemiring A] [Module R A] [IsScalarTower R A A]
   [SMulCommClass R A A] {g h : A ≃ₗ[R] A}
 
-/-- An automorphism of `A`, as a homomorphism of nonunital algebras. -/
+/-- An automorphism of {lean}`A`, as a homomorphism of nonunital algebras. -/
 private def toNonUnitalAlgHom (hg : g ∈ automorphismGroup R A) : A →ₙₐ[R] A where
   toFun := g
   map_smul' := g.map_smul
@@ -95,9 +100,9 @@ private def toNonUnitalAlgHom (hg : g ∈ automorphismGroup R A) : A →ₙₐ[R
   map_add' := g.map_add
   map_mul' := map_mul_of_mem_automorphismGroup hg
 
-/-- **Two automorphisms of `A` agreeing on a generating set are equal**: if `s` generates `A` as
-a nonunital algebra, in particular if `s` spans `A`, then an automorphism is determined by its
-values on `s`. -/
+/-- *Two automorphisms of {lean}`A` agreeing on a generating set are equal*: if {lean}`s` generates
+{lean}`A` as a nonunital algebra, in particular if {lean}`s` spans {lean}`A`, then an automorphism
+is determined by its values on {lean}`s`. -/
 theorem eq_of_adjoin_eq_top_of_eqOn (hg : g ∈ automorphismGroup R A)
     (hh : h ∈ automorphismGroup R A) {s : Set A} (hs : NonUnitalAlgebra.adjoin R s = ⊤)
     (hgh : Set.EqOn g h s) : g = h := by

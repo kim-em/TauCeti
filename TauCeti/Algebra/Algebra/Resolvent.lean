@@ -7,18 +7,20 @@ module
 
 public import Mathlib.Algebra.Algebra.Spectrum.Basic
 
+set_option doc.verso true
+
 /-!
 # Algebraic identities for the resolvent
 
-For an element `a` of an `R`-algebra `A`, Mathlib's resolvent is `resolvent a r = (r1 - a)⁻¹`,
-with the junk value `0` on the spectrum. This file records algebraic identities used when
-integrating resolvents: on the resolvent set, multiplication by the scalar `r` gives
-`r (r1 - a)⁻¹ = 1 + a (r1 - a)⁻¹`, so that over a field `(r1 - a)⁻¹ - r⁻¹1 = r⁻¹ a (r1 - a)⁻¹`
-for `r ≠ 0`. The first resolvent identity
-`(r1 - a)⁻¹ - (s1 - a)⁻¹ = (s - r) (r1 - a)⁻¹ (s1 - a)⁻¹` turns products of resolvents into
-differences. Every element commuting with `a` commutes with all resolvents of `a`, unital
-algebra homomorphisms preserve the resolvent on the resolvent set, and conjugation by a unit
-conjugates the resolvent.
+For an element $`a` of an $`R`-algebra $`A`, Mathlib's resolvent is
+$`\operatorname{resolvent}(a, r) = (r_1 - a)^{-1}`, with the junk value $`0` on the spectrum. This
+file records algebraic identities used when integrating resolvents: on the resolvent set,
+multiplication by the scalar $`r` gives $`r (r_1 - a)^{-1} = 1 + a (r_1 - a)^{-1}`, so that over a
+field $`(r_1 - a)^{-1} - r^{-1}1 = r^{-1} a (r_1 - a)^{-1}` for $`r \ne 0`. The first resolvent
+identity $`(r_1 - a)^{-1} - (s_1 - a)^{-1} = (s - r) (r_1 - a)^{-1} (s_1 - a)^{-1}` turns products
+of resolvents into differences. Every element commuting with $`a` commutes with all resolvents of
+$`a`, unital algebra homomorphisms preserve the resolvent on the resolvent set, and conjugation by a
+unit conjugates the resolvent.
 -/
 
 public section
@@ -27,15 +29,15 @@ variable {R A : Type*} [CommSemiring R] [Ring A] [Algebra R A]
 
 namespace spectrum
 
-/-- On the resolvent set, `r (r1 - a)⁻¹ = 1 + a (r1 - a)⁻¹`. -/
+/-- On the resolvent set, $`r (r_1 - a)^{-1} = 1 + a (r_1 - a)^{-1}`. -/
 theorem smul_resolvent_eq_one_add_mul_resolvent {a : A} {r : R} (hr : r ∈ resolventSet R a) :
     r • resolvent a r = 1 + a * resolvent a r := by
   have h := Ring.mul_inverse_cancel _ (mem_resolventSet_iff.mp hr)
   rw [← resolvent, sub_mul, ← Algebra.smul_def, sub_eq_iff_eq_add] at h
   exact h
 
-/-- Over a field, on the resolvent set and away from `0`,
-`(r1 - a)⁻¹ - r⁻¹1 = r⁻¹ a (r1 - a)⁻¹`. -/
+/-- Over a field, on the resolvent set and away from $`0`,
+$`(r_1 - a)^{-1} - r^{-1}1 = r^{-1} a (r_1 - a)^{-1}`. -/
 theorem resolvent_sub_inv_smul_one {𝕜 : Type*} [Field 𝕜] [Algebra 𝕜 A] {a : A} {r : 𝕜}
     (hr : r ∈ resolventSet 𝕜 a) (hr0 : r ≠ 0) :
     resolvent a r - r⁻¹ • (1 : A) = r⁻¹ • (a * resolvent a r) := by
@@ -44,8 +46,8 @@ theorem resolvent_sub_inv_smul_one {𝕜 : Type*} [Field 𝕜] [Algebra 𝕜 A] 
     abel
   rw [h, smul_sub, smul_smul, inv_mul_cancel₀ hr0, one_smul]
 
-/-- **The first resolvent identity.** For `r` and `s` in the resolvent set of `a`,
-`(r1 - a)⁻¹ - (s1 - a)⁻¹ = (s - r) (r1 - a)⁻¹ (s1 - a)⁻¹`. -/
+/-- *The first resolvent identity.* For {lean}`r` and {lean}`s` in the resolvent set of {lean}`a`,
+$`(r_1 - a)^{-1} - (s_1 - a)^{-1} = (s - r) (r_1 - a)^{-1} (s_1 - a)^{-1}`. -/
 theorem resolvent_sub_resolvent_eq_smul_mul {S : Type*} [CommRing S] [Algebra S A] {a : A}
     {r s : S} (hr : r ∈ resolventSet S a) (hs : s ∈ resolventSet S a) :
     resolvent a r - resolvent a s = (s - r) • (resolvent a r * resolvent a s) := by
@@ -53,8 +55,9 @@ theorem resolvent_sub_resolvent_eq_smul_mul {S : Type*} [CommRing S] [Algebra S 
       (iff_of_true (mem_resolventSet_iff.mp hr) (mem_resolventSet_iff.mp hs)),
     sub_sub_sub_cancel_right, ← map_sub, Algebra.smul_def, mul_assoc, Algebra.left_comm]
 
-/-- The resolvent of a conjugate `u a u⁻¹` by a unit `u` is the conjugate of the resolvent:
-`(r1 - u a u⁻¹)⁻¹ = u (r1 - a)⁻¹ u⁻¹`, also on the spectrum, where both sides are `0`. -/
+/-- The resolvent of a conjugate $`u a u^{-1}` by a unit {lean}`u` is the conjugate of the
+resolvent: $`(r_1 - u a u^{-1})^{-1} = u (r_1 - a)^{-1} u^{-1}`, also on the spectrum, where both
+sides are $`0`. -/
 @[simp]
 theorem resolvent_units_conjugate (a : A) (u : Aˣ) (r : R) :
     resolvent (↑u * a * ↑u⁻¹) r = ↑u * resolvent a r * ↑u⁻¹ := by
@@ -70,7 +73,7 @@ theorem resolvent_units_conjugate (a : A) (u : Aˣ) (r : R) :
 
 end spectrum
 
-/-- An element commuting with `a` commutes with every resolvent of `a`. -/
+/-- An element commuting with {lean}`a` commutes with every resolvent of {lean}`a`. -/
 theorem Commute.resolvent_right {a b : A} (h : Commute b a) (r : R) :
     Commute b (resolvent a r) := by
   have h' : Commute b (algebraMap R A r - a) := (Algebra.commute_algebraMap_right r b).sub_right h

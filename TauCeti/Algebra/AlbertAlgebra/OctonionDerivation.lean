@@ -16,78 +16,89 @@ public import TauCeti.Algebra.Octonion.Derivation
 -- proof of the rank bound at the end of the file.
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Octonion derivations act on the split Albert algebra
 
-`F₄` is the derivation algebra of the split Albert algebra `J = H₃(𝕆)` and `G₂` is the derivation
-algebra of the split octonions, so the inclusion `G₂ ↪ F₄` ought to be visible before either
-algebra is identified with its Serre-construction namesake. It is: a derivation `D` of `𝕆` applied
-to each off-diagonal entry of a Hermitian matrix, and zero on the scalar diagonal, is a derivation
-of `J`.
+$`F_4` is the derivation algebra of the split Albert algebra $`J = H_3(\mathbb{O})` and $`G_2` is
+the derivation algebra of the split octonions, so the inclusion $`G_2 \hookrightarrow F_4` ought to
+be visible before either algebra is identified with its Serre-construction namesake. It is: a
+derivation $`D` of $`\mathbb{O}` applied to each off-diagonal entry of a Hermitian matrix, and zero
+on the scalar diagonal, is a derivation of $`J`.
 
-Writing a Hermitian matrix as its scalar diagonal `d` together with its three octonion entries `x`,
-the symmetrized product `A ∘ B = ½ (A B + B A)` of `TauCeti/Algebra/AlbertAlgebra/Basic.lean` has
-diagonal `d i e i + β (x (i + 1)) (y (i + 1)) + β (x (i + 2)) (y (i + 2))`, for `β` the symmetric
-bilinear form of the split-octonion norm, and entries
-`½ ((d (i + 1) + d (i + 2)) • y i + (e (i + 1) + e (i + 2)) • x i)` corrected by the conjugate of
-`½ (x (i + 1) * y (i + 2) + y (i + 1) * x (i + 2))`. Both halves of the Leibniz rule are then
-octonion facts already in `TauCeti/Algebra/Octonion/Derivation.lean`: on the diagonal the two
-surviving terms are `β (D x) y + β x (D y)`, which vanishes because a derivation is **skew** for
-the norm form (`TauCeti.Octonion.associated_derivation_add_eq_zero`), and off it the entries are
-differentiated by the octonion Leibniz rule together with the fact that a derivation **commutes
-with conjugation** (`TauCeti.Octonion.derivation_apply_conj`).
+Writing a Hermitian matrix as its scalar diagonal $`d` together with its three octonion entries
+$`x`, the symmetrized product $`A \circ B = \tfrac{1}{2} (A B + B A)` of
+{module}`TauCeti.Algebra.AlbertAlgebra.Basic` has diagonal
+$`d i e i + \beta (x (i + 1)) (y (i + 1)) + \beta (x (i + 2)) (y (i + 2))`, for $`\beta` the
+symmetric bilinear form of the split-octonion norm, and entries
+$`\tfrac{1}{2} ((d(i + 1) + d(i + 2)) \cdot y(i) + (e(i + 1) + e(i + 2)) \cdot x(i))` corrected by
+the conjugate of $`\tfrac{1}{2} (x(i + 1) \, y(i + 2) + y(i + 1) \, x(i + 2))`. Both halves of the
+Leibniz rule are then octonion facts already in {module}`TauCeti.Algebra.Octonion.Derivation`: on
+the diagonal the two surviving terms are $`\beta(D(x), y) + \beta(x, D(y))`, which vanishes because
+a derivation is *skew* for the norm form
+({name}`TauCeti.Octonion.associated_derivation_add_eq_zero`), and off it the entries are
+differentiated by the octonion Leibniz rule together with the fact that a derivation *commutes with
+conjugation* ({name}`TauCeti.Octonion.derivation_apply_conj`).
 
-The assignment is a homomorphism of Lie algebras `Der 𝕆 →ₗ⁅R⁆ Der J`, because applying a derivation
-entrywise is multiplicative for the composition of endomorphisms, and it is injective, because a
-single off-diagonal slot already sees all of `𝕆`. Over a field in which `2` is invertible the
-fourteen independent derivations of `𝕆` counted by
-`TauCeti.Octonion.finrank_derivationLieAlgebra` therefore give
-`14 ≤ finrank (Der J)`, the first instalment of the dimension `52` of `F₄`.
+The assignment is a homomorphism of Lie algebras over $`R` from $`\operatorname{Der} \mathbb{O}` to
+$`\operatorname{Der} J`, because applying a derivation entrywise is multiplicative for the
+composition of endomorphisms, and it is injective, because a single off-diagonal slot already sees
+all of $`\mathbb{O}`. Over a field in which $`2` is invertible the fourteen independent derivations
+of $`\mathbb{O}` counted by {name}`TauCeti.Octonion.finrank_derivationLieAlgebra` therefore give
+$`14 \le \operatorname{finrank}(\operatorname{Der} J)`, the first instalment of the dimension $`52`
+of $`F_4`.
 
 ## Main definitions
 
-* `TauCeti.AlbertAlgebra.offDiagMap`: a linear endomorphism of `𝕆` acting on `H₃(𝕆)` by its
-  off-diagonal entries, as a linear map `End 𝕆 →ₗ[R] End H₃(𝕆)`.
-* `TauCeti.AlbertAlgebra.ofOctonionDerivation`: the induced homomorphism of Lie algebras
-  `Der 𝕆 →ₗ⁅R⁆ Der H₃(𝕆)`, the inclusion `G₂ ↪ F₄` in derivation form.
+* {forward}`TauCeti.AlbertAlgebra.offDiagMap`: a linear endomorphism of $`\mathbb{O}` acting on
+  $`H_3(\mathbb{O})` by its off-diagonal entries, as a linear map over $`R` from
+  $`\operatorname{End} \mathbb{O}` to $`\operatorname{End} H_3(\mathbb{O})`.
+* {forward}`TauCeti.AlbertAlgebra.ofOctonionDerivation`: the induced homomorphism of Lie algebras
+  over $`R` from $`\operatorname{Der} \mathbb{O}` to $`\operatorname{Der} H_3(\mathbb{O})`, the
+  inclusion $`G_2 \hookrightarrow F_4` in derivation form.
 
 ## Main results
 
-* `TauCeti.AlbertAlgebra.offDiagMap_mem_derivationLieAlgebra`: the entrywise action of a derivation
-  of `𝕆` is a derivation of `H₃(𝕆)`.
-* `TauCeti.AlbertAlgebra.offDiagMap_apply_diagIdempotent` and
-  `TauCeti.AlbertAlgebra.offDiagMap_apply_offDiagSingle`: the action kills the diagonal frame and
-  sends the `j`-th off-diagonal slot `Fⱼ(a)` to `Fⱼ(f a)`.
-* `TauCeti.AlbertAlgebra.ofOctonionDerivation_injective`: the inclusion is injective, and
-  `TauCeti.AlbertAlgebra.fourteen_le_finrank_derivationLieAlgebra`: hence `14 ≤ finrank (Der J)`
-  over a field in which `2` is invertible.
+* {forward}`TauCeti.AlbertAlgebra.offDiagMap_mem_derivationLieAlgebra`: the entrywise action of a
+  derivation of $`\mathbb{O}` is a derivation of $`H_3(\mathbb{O})`.
+* {forward}`TauCeti.AlbertAlgebra.offDiagMap_apply_diagIdempotent` and
+  {forward}`TauCeti.AlbertAlgebra.offDiagMap_apply_offDiagSingle`: the action kills the diagonal
+  frame and sends the $`j`-th off-diagonal slot $`F_j(a)` to $`F_j(f a)`.
+* {forward}`TauCeti.AlbertAlgebra.ofOctonionDerivation_injective`: the inclusion is injective, and
+  {forward}`TauCeti.AlbertAlgebra.fourteen_le_finrank_derivationLieAlgebra`: hence
+  $`14 \le \operatorname{finrank}(\operatorname{Der} J)` over a field in which $`2` is invertible.
 
 ## Implementation notes
 
 The entrywise action itself uses nothing but the module structures, so it is stated over a
-commutative semiring; a commutative ring and an invertible `2` are asked for only from the point
+commutative semiring; a commutative ring and an invertible $`2` are asked for only from the point
 where the symmetrized product enters, as they must be for that product to exist at all, and the
 base is a field only in the final rank bound. (A commutative semiring and not a bare one: the
-assignment is an `R`-linear map between modules of `R`-linear endomorphisms, which needs `R` to
+assignment is an $`R`-linear map between modules of $`R`-linear endomorphisms, which needs $`R` to
 commute with itself.)
 
-`TauCeti.AlbertAlgebra.offDiagMap` is built on bare endomorphisms rather than on derivations, so
-that its additivity, its homogeneity and its multiplicativity for composition are available before
-any Leibniz rule is proved; `TauCeti.AlbertAlgebra.ofOctonionDerivation` is then assembled from
-those three facts with no further computation. The skewness of a derivation for the norm form is
-available both as a statement about `QuadraticMap.polar` and, in the half of it that the Hermitian
-product is written with, as `TauCeti.Octonion.associated_derivation_add_eq_zero`; it is the latter
-that the Leibniz rule on the diagonal consumes.
+{forward}`TauCeti.AlbertAlgebra.offDiagMap` is built on bare endomorphisms rather than on
+derivations, so that its additivity, its homogeneity and its multiplicativity for composition are
+available before any Leibniz rule is proved; {forward}`TauCeti.AlbertAlgebra.ofOctonionDerivation`
+is then assembled from those three facts with no further computation. The skewness of a derivation
+for the norm form is available both as a statement about {name}`QuadraticMap.polar` and, in the half
+of it that the Hermitian product is written with, as
+{name}`TauCeti.Octonion.associated_derivation_add_eq_zero`; it is the latter that the Leibniz rule
+on the diagonal consumes.
 
 ## References
 
-* `TauCeti/Algebra/Octonion/Derivation.lean`, which supplies both octonion inputs, and
-  `TauCeti/Algebra/AlbertAlgebra/Derivation/Basic.lean`, which studies `Der H₃(𝕆)` from the other
-  side, through the Peirce calculus of the diagonal frame.
-* T. A. Springer and F. D. Veldkamp, *Octonions, Jordan Algebras and Exceptional Groups*, §5.3,
-  where `Der H₃(𝕆)` is decomposed as `Der 𝕆` plus the traceless anti-Hermitian matrices; only the
-  first summand, and so only the bound `14 ≤ finrank`, is built here.
+* {module}`TauCeti.Algebra.Octonion.Derivation`, which supplies both octonion inputs, and
+  {module -checked}`TauCeti.Algebra.AlbertAlgebra.Derivation.Basic`, which studies
+  $`\operatorname{Der} H_3(\mathbb{O})` from the other side, through the Peirce calculus of the
+  diagonal frame.
+* T. A. Springer and F. D. Veldkamp, _Octonions, Jordan Algebras and Exceptional Groups_, §5.3,
+  where $`\operatorname{Der} H_3(\mathbb{O})` is decomposed as $`\operatorname{Der} \mathbb{O}` plus
+  the traceless anti-Hermitian matrices; only the first summand, and so only the bound
+  $`14 \le \operatorname{finrank}`, is built here.
 -/
 
 public section
@@ -102,10 +113,11 @@ section Endomorphism
 
 variable {R : Type*} [CommSemiring R]
 
-/-- A linear endomorphism `f` of the split octonions acts on `H₃(𝕆)` by applying `f` to each of the
-three off-diagonal entries and sending the scalar diagonal to `0`. The assignment `f ↦ this` is
-itself linear, and multiplicative for composition
-(`TauCeti.AlbertAlgebra.offDiagMap_mul`); killing the diagonal is what makes the latter true. -/
+/-- A linear endomorphism $`f` of the split octonions acts on $`H_3(\mathbb{O})` by applying $`f` to
+each of the three off-diagonal entries and sending the scalar diagonal to $`0`. The assignment
+$`f \mapsto \text{this}` is itself linear, and multiplicative for composition
+({forward}`TauCeti.AlbertAlgebra.offDiagMap_mul`); killing the diagonal is what makes the latter
+true. -/
 def offDiagMap : Module.End R (Octonion R) →ₗ[R] Module.End R (AlbertAlgebra R) where
   toFun f :=
     { toFun := fun A => ⟨0, fun i => f (A.offDiag i)⟩
@@ -126,16 +138,17 @@ def offDiagMap : Module.End R (Octonion R) →ₗ[R] Module.End R (AlbertAlgebra
     (i : Fin 3) : (offDiagMap f A).offDiag i = f (A.offDiag i) :=
   (rfl)
 
-/-- **The action kills the diagonal frame**: the idempotent `Eᵢ` has no off-diagonal entry, and the
-scalar diagonal is sent to `0`. -/
+/-- *The action kills the diagonal frame*: the idempotent $`E_i` has no off-diagonal entry, and the
+scalar diagonal is sent to $`0`. -/
 @[simp] theorem offDiagMap_apply_diagIdempotent (f : Module.End R (Octonion R)) (i : Fin 3) :
     offDiagMap f (diagIdempotent R i) = 0 :=
   AlbertAlgebra.ext (rfl) (funext fun _ => by simp)
 
-/-- **The action sends the `j`-th off-diagonal slot to itself, through `f`**: `Fⱼ(a) ↦ Fⱼ(f a)`.
-Together with `TauCeti.AlbertAlgebra.offDiagMap_apply_diagIdempotent` and
-`TauCeti.AlbertAlgebra.eq_sum_smul_diagIdempotent_add_sum_offDiagSingle`, which says the frame and
-the slots span `H₃(𝕆)`, this determines the action. -/
+/-- *The action sends the {lean}`j`-th off-diagonal slot to itself, through {lean}`f`*:
+$`F_j(a) \mapsto F_j(f a)`. Together with
+{name}`TauCeti.AlbertAlgebra.offDiagMap_apply_diagIdempotent` and
+{name}`TauCeti.AlbertAlgebra.eq_sum_smul_diagIdempotent_add_sum_offDiagSingle`, which says the frame
+and the slots span $`H_3(\mathbb{O})`, this determines the action. -/
 @[simp] theorem offDiagMap_apply_offDiagSingle (f : Module.End R (Octonion R)) (j : Fin 3)
     (a : Octonion R) : offDiagMap f (offDiagSingle j a) = offDiagSingle j (f a) :=
   AlbertAlgebra.ext (by simp) (funext fun i => by
@@ -143,15 +156,15 @@ the slots span `H₃(𝕆)`, this determines the action. -/
     · simp
     · simp [Pi.single_eq_of_ne h])
 
-/-- **Acting on the off-diagonal entries is multiplicative**: the composition of two octonion
+/-- *Acting on the off-diagonal entries is multiplicative*: the composition of two octonion
 endomorphisms acts as the composition of their actions. The scalar diagonal plays no part because
 both sides kill it. -/
 @[simp] theorem offDiagMap_mul (f g : Module.End R (Octonion R)) :
     offDiagMap (f * g) = offDiagMap f * offDiagMap g :=
   LinearMap.ext fun _ => AlbertAlgebra.ext (rfl) (rfl)
 
-/-- **A single off-diagonal slot already sees all of `𝕆`**, so an octonion endomorphism is
-determined by its action on `H₃(𝕆)`. -/
+/-- *A single off-diagonal slot already sees all of $`\mathbb{O}`*, so an octonion endomorphism is
+determined by its action on $`H_3(\mathbb{O})`. -/
 theorem offDiagMap_injective : Function.Injective (offDiagMap (R := R)) := by
   intro f g h
   refine LinearMap.ext fun x => ?_
@@ -187,10 +200,11 @@ section Derivation
 variable {R : Type*} [CommRing R] [Invertible (2 : R)]
   (D : derivationLieAlgebra R (Octonion R))
 
-/-- **A derivation of `𝕆` acts on `H₃(𝕆)` by a derivation.** On the scalar diagonal the Leibniz
-rule is the skewness of `D` for the norm form, and on the octonion entries it is the Leibniz rule
-of `D` together with the fact that `D` commutes with conjugation. No Jordan identity is involved;
-only the coordinate form of the symmetrized product is. -/
+/-- *A derivation of $`\mathbb{O}` acts on $`H_3(\mathbb{O})` by a derivation.* On the scalar
+diagonal the Leibniz rule is the skewness of {lean}`D` for the norm form, and on the octonion
+entries it is the Leibniz rule of {lean}`D` together with the fact that {lean}`D` commutes with
+conjugation. No Jordan identity is involved; only the coordinate form of the symmetrized product is.
+-/
 theorem offDiagMap_mem_derivationLieAlgebra :
     offDiagMap (D : Module.End R (Octonion R)) ∈ derivationLieAlgebra R (AlbertAlgebra R) := by
   refine mem_derivationLieAlgebra.mpr fun A B => ?_
@@ -206,9 +220,10 @@ theorem offDiagMap_mem_derivationLieAlgebra :
     module
 
 variable (R) in
-/-- **Derivations of the split octonions, as derivations of the split Albert algebra.** This is the
-inclusion `G₂ ↪ F₄` in derivation form, before either side is identified with the Serre
-construction; it is injective by `TauCeti.AlbertAlgebra.ofOctonionDerivation_injective`. -/
+/-- *Derivations of the split octonions, as derivations of the split Albert algebra.* This is the
+inclusion $`G_2 \hookrightarrow F_4` in derivation form, before either side is identified with the
+Serre construction; it is injective by
+{forward}`TauCeti.AlbertAlgebra.ofOctonionDerivation_injective`. -/
 def ofOctonionDerivation :
     derivationLieAlgebra R (Octonion R) →ₗ⁅R⁆ derivationLieAlgebra R (AlbertAlgebra R) where
   toFun D := ⟨offDiagMap (D : Module.End R (Octonion R)),
@@ -228,8 +243,10 @@ def ofOctonionDerivation :
   (rfl)
 
 variable (R) in
-/-- **The inclusion `Der 𝕆 ↪ Der H₃(𝕆)` is injective.** Reading off the zeroth off-diagonal slot
-recovers the octonion derivation from the derivation it induces. -/
+/-- *The inclusion
+$`\operatorname{Der} \mathbb{O} \hookrightarrow \operatorname{Der} H_3(\mathbb{O})` is injective.*
+Reading off the zeroth off-diagonal slot recovers the octonion derivation from the derivation it
+induces. -/
 theorem ofOctonionDerivation_injective :
     Function.Injective (ofOctonionDerivation R) := by
   intro D E h
@@ -238,11 +255,12 @@ theorem ofOctonionDerivation_injective :
     ((F : Module.End R (AlbertAlgebra R)) (offDiagSingle 0 x)).offDiag 0) h
   simpa using h'
 
-/-- **`Der H₃(𝕆)` has rank at least `14`.** The fourteen independent derivations of the split
-octonions counted by `TauCeti.Octonion.finrank_derivationLieAlgebra` remain
-independent after being pushed into `Der H₃(𝕆)`. The matching `52`, and with it the identification
-of `Der H₃(𝕆)` with the exceptional Lie algebra `F₄`, needs the traceless anti-Hermitian
-derivations as well and is not proved here. -/
+/-- *$`\operatorname{Der} H_3(\mathbb{O})` has rank at least $`14`.* The fourteen independent
+derivations of the split octonions counted by {name}`TauCeti.Octonion.finrank_derivationLieAlgebra`
+remain independent after being pushed into $`\operatorname{Der} H_3(\mathbb{O})`. The matching
+$`52`, and with it the identification of $`\operatorname{Der} H_3(\mathbb{O})` with the exceptional
+Lie algebra $`F_4`, needs the traceless anti-Hermitian derivations as well and is not proved here.
+-/
 theorem fourteen_le_finrank_derivationLieAlgebra (K : Type*) [Field K] [Invertible (2 : K)] :
     14 ≤ Module.finrank K (derivationLieAlgebra K (AlbertAlgebra K)) :=
   le_trans (Octonion.finrank_derivationLieAlgebra K).ge

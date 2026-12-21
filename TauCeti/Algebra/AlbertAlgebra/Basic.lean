@@ -9,102 +9,116 @@ public import TauCeti.Algebra.Octonion.Basic
 
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Data.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The split Albert algebra
 
-The split Albert algebra `H₃(𝕆)` over a commutative ring `R` in which `2` is invertible is the
-space of `3 × 3` Hermitian matrices over the split octonions `TauCeti.Octonion R`,
+The split Albert algebra $`H_3(\mathbb{O})` over a commutative ring $`R` in which $`2` is invertible
+is the space of $`3 \times 3` Hermitian matrices over the split octonions
+{forward_lean}`TauCeti.Octonion R`,
 
-`⟦d, x⟧ = [[d 0, x 2, conj (x 1)], [conj (x 2), d 1, x 0], [x 1, conj (x 0), d 2]]`,
+$`[\![ d, x ]\!] = \begin{pmatrix} d(0) & x(2) & \operatorname{conj}(x(1)) \\ \operatorname{conj}(x(2)) & d(1) & x(0) \\ x(1) & \operatorname{conj}(x(0)) & d(2) \end{pmatrix}`,
 
-under the symmetrized product `A ∘ B = ½ (A B + B A)`. A Hermitian matrix is recorded here by the
-data it consists of — a scalar diagonal `d : Fin 3 → R` and three octonion entries
-`x : Fin 3 → Octonion R`, the entry `x i` sitting in position `(i + 1, i + 2)` — rather than as a
-`Matrix (Fin 3) (Fin 3) (Octonion R)` cut out by a Hermitian predicate: octonion matrices do not
-form a ring (their entries do not associate), so `Matrix.mul` would carry no algebraic structure to
-inherit, and the subtype would still have to be given its multiplication by hand.
+under the symmetrized product $`A \circ B = \tfrac{1}{2}(A B + B A)`. A Hermitian matrix is recorded
+here by the data it consists of — a scalar diagonal $`d \colon \operatorname{Fin}(3) \to R` and
+three octonion entries $`x \colon \operatorname{Fin}(3) \to \operatorname{Octonion}(R)`, the entry
+$`x(i)` sitting in position $`(i + 1, i + 2)` — rather than as a
+{forward_lean (ns := TauCeti.AlbertAlgebra)}`Matrix (Fin 3) (Fin 3) (Octonion R)` cut out by a
+Hermitian predicate: octonion matrices do not form a ring (their entries do not associate), so
+matrix multiplication would carry no algebraic structure to inherit, and the subtype would still
+have to be given its multiplication by hand.
 
-Carrying out the matrix product `½ (A B + B A)` on that data leaves an expression in the octonion
-multiplication and in the symmetric bilinear form of the split-octonion norm. That form is Mathlib's
-`β = QuadraticMap.associated (TauCeti.Octonion.normQuadraticForm R)` — half the polar form, and the
-scalar `½ (x * conj y + y * conj x)` — so the bilinearity and symmetry the product needs are
-Mathlib's. The diagonal of the product is
-`d i * e i + β (x (i + 1)) (y (i + 1)) + β (x (i + 2)) (y (i + 2))`, and the entries are
-`½ ((d (i + 1) + d (i + 2)) • y i + (e (i + 1) + e (i + 2)) • x i)` corrected by the conjugate of
-`½ (x (i + 1) * y (i + 2) + y (i + 1) * x (i + 2))`. That expression *is* the definition below.
+Carrying out the matrix product $`\tfrac{1}{2}(A B + B A)` on that data leaves an expression in the
+octonion multiplication and in the symmetric bilinear form of the split-octonion norm. That form is
+Mathlib's $`\beta`, that is {name}`QuadraticMap.associated` applied to
+{name}`TauCeti.Octonion.normQuadraticForm` over $`R` — half the polar form, and the scalar
+$`\tfrac{1}{2}(x \cdot \operatorname{conj}(y) + y \cdot \operatorname{conj}(x))` — so the
+bilinearity and symmetry the product needs are Mathlib's. The diagonal of the product is
+$`d(i) \cdot e(i) + \beta(x(i + 1), y(i + 1)) + \beta(x(i + 2), y(i + 2))`, and the entries are
+$`\tfrac{1}{2}\bigl((d(i + 1) + d(i + 2)) \cdot y(i) + (e(i + 1) + e(i + 2)) \cdot x(i)\bigr)`
+corrected by the conjugate of $`\tfrac{1}{2}(x(i + 1) \cdot y(i + 2) + y(i + 1) \cdot x(i + 2))`.
+That expression _is_ the definition below.
 
-The product is commutative, `R`-bilinear, and unital with the identity matrix as its unit, and the
-three diagonal idempotents form a complete orthogonal frame. The trace form `T(A ∘ B)` is
-associative. The **Jordan identity** `(A ∘ B) ∘ A² = A ∘ (B ∘ A²)`, which makes `H₃(𝕆)` an
-exceptional Jordan algebra rather than merely a commutative one, is proved in
-`TauCeti/Algebra/AlbertAlgebra/Jordan.lean` from the cubic equation of
-`TauCeti/Algebra/AlbertAlgebra/Determinant.lean`.
+The product is commutative, $`R`-bilinear, and unital with the identity matrix as its unit, and the
+three diagonal idempotents form a complete orthogonal frame. The trace form $`T(A \circ B)` is
+associative. The *Jordan identity* $`(A \circ B) \circ A^2 = A \circ (B \circ A^2)`, which makes
+$`H_3(\mathbb{O})` an exceptional Jordan algebra rather than merely a commutative one, is proved in
+{module -checked}`TauCeti.Algebra.AlbertAlgebra.Jordan` from the cubic equation of
+{module -checked}`TauCeti.Algebra.AlbertAlgebra.Determinant`.
 
 The coordinate isomorphism works for any semiring acting on coefficients that form an additive
-commutative monoid. The trace, its kernel and the decomposition of a Hermitian matrix into
-the diagonal frame and the off-diagonal slots need only a semiring, while the symmetrized
-product needs a commutative ring in which `2` is invertible: over `ℤ` the halved symmetric
-form of the split-octonion norm is not integral.
-The dimension counts ask for `StrongRankCondition`, over a semiring for `H₃(𝕆)` itself and over a
-ring for the trace-zero subspace.
+commutative monoid. The trace, its kernel and the decomposition of a Hermitian matrix into the
+diagonal frame and the off-diagonal slots need only a semiring, while the symmetrized product needs
+a commutative ring in which $`2` is invertible: over $`\mathbb{Z}` the halved symmetric form of the
+split-octonion norm is not integral. The dimension counts ask for {name}`StrongRankCondition`, over
+a semiring for $`H_3(\mathbb{O})` itself and over a ring for the trace-zero subspace.
 
 ## Main definitions
 
-* `TauCeti.AlbertAlgebra`: the split Albert algebra over `R`, with its `NonAssocCommRing` and
-  `Module R` structure and the `SMulCommClass` and `IsScalarTower` instances that say the product
-  is `R`-bilinear.
-* `TauCeti.AlbertAlgebra.trace`: the trace `d 0 + d 1 + d 2`, an `R`-linear functional.
-* `TauCeti.AlbertAlgebra.traceZero`: the trace-zero subspace `J₀`, the kernel of the trace.
-* `TauCeti.AlbertAlgebra.diagIdempotent`: the three diagonal idempotents `E₀`, `E₁`, `E₂`.
-* `TauCeti.AlbertAlgebra.offDiagSingle`: the three off-diagonal slots `Fⱼ(a)`, the Hermitian
-  matrix whose only nonzero entry is the octonion `a` in position `(j + 1, j + 2)`.
+* {forward}`TauCeti.AlbertAlgebra`: the split Albert algebra over $`R`, with its
+  {name}`NonAssocCommRing` and {forward_lean}`Module R` structure and the {name}`SMulCommClass` and
+  {name}`IsScalarTower` instances that say the product is $`R`-bilinear.
+* {forward}`TauCeti.AlbertAlgebra.trace`: the trace $`d(0) + d(1) + d(2)`, an $`R`-linear
+  functional.
+* {forward}`TauCeti.AlbertAlgebra.traceZero`: the trace-zero subspace $`J_0`, the kernel of the
+  trace.
+* {forward}`TauCeti.AlbertAlgebra.diagIdempotent`: the three diagonal idempotents $`E_0`, $`E_1`,
+  $`E_2`.
+* {forward}`TauCeti.AlbertAlgebra.offDiagSingle`: the three off-diagonal slots $`F_j(a)`, the
+  Hermitian matrix whose only nonzero entry is the octonion $`a` in position $`(j + 1, j + 2)`.
 
 ## Main results
 
-* `TauCeti.AlbertAlgebra.finrank_eq_twentySeven`: `H₃(𝕆)` is `27`-dimensional.
-* `TauCeti.AlbertAlgebra.finrank_traceZero`: the trace-zero subspace is `26`-dimensional.
-* the `NonAssocCommRing` instance: the product is `R`-bilinear and commutative, and the identity
-  matrix is a two-sided unit. It is `NonAssocCommRing` and not `CommRing` because the product is
-  not associative.
-* `TauCeti.AlbertAlgebra.mul_self_diag`, `TauCeti.AlbertAlgebra.mul_self_offDiag` and
-  `TauCeti.AlbertAlgebra.trace_mul_self`: the entries and the trace of the Jordan square.
-* `TauCeti.AlbertAlgebra.trace_mul` and `TauCeti.AlbertAlgebra.trace_mul_assoc`: the trace form
-  `T(A ∘ B)` in coordinates, and its associativity `T((A ∘ B) ∘ C) = T(A ∘ (B ∘ C))`.
-* `TauCeti.AlbertAlgebra.diagIdempotent_mul_diagIdempotent` and
-  `TauCeti.AlbertAlgebra.sum_diagIdempotent`: the diagonal idempotents are orthogonal and sum
-  to `1`.
-* `TauCeti.AlbertAlgebra.diagIdempotent_mul_offDiagSingle`: the **Peirce relation** between the
-  diagonal frame and the off-diagonal slots: `Eᵢ` annihilates its opposite slot and halves the other
-  two. `TauCeti.AlbertAlgebra.diagIdempotent_mul_diag_self`,
-  `TauCeti.AlbertAlgebra.diagIdempotent_mul_offDiag_self_eq_zero` and
-  `TauCeti.AlbertAlgebra.diagIdempotent_mul_offDiag_of_ne` read the same relation off the entries of
-  an arbitrary product `Eᵢ ∘ X`.
-* `TauCeti.AlbertAlgebra.offDiagSingle_mul_offDiagSingle` and
-  `TauCeti.AlbertAlgebra.offDiagSingle_mul_offDiagSingle_add_one`: the off-diagonal **Peirce
-  products**. A same-slot product is the associated norm form times the sum of the other two
-  diagonal idempotents; a cyclic distinct-slot product is half the remaining slot of `conj (a * b)`.
-* `TauCeti.AlbertAlgebra.eq_sum_smul_diagIdempotent_add_sum_offDiagSingle`: the diagonal frame and
-  the off-diagonal slots span `H₃(𝕆)`.
+* {forward}`TauCeti.AlbertAlgebra.finrank_eq_twentySeven`: $`H_3(\mathbb{O})` is $`27`-dimensional.
+* {forward}`TauCeti.AlbertAlgebra.finrank_traceZero`: the trace-zero subspace is $`26`-dimensional.
+* the {name}`NonAssocCommRing` instance: the product is $`R`-bilinear and commutative, and the
+  identity matrix is a two-sided unit. It is {name}`NonAssocCommRing` and not {name}`CommRing`
+  because the product is not associative.
+* {forward}`TauCeti.AlbertAlgebra.mul_self_diag`, {forward}`TauCeti.AlbertAlgebra.mul_self_offDiag`
+  and {forward}`TauCeti.AlbertAlgebra.trace_mul_self`: the entries and the trace of the Jordan
+  square.
+* {forward}`TauCeti.AlbertAlgebra.trace_mul` and {forward}`TauCeti.AlbertAlgebra.trace_mul_assoc`:
+  the trace form $`T(A \circ B)` in coordinates, and its associativity
+  $`T((A \circ B) \circ C) = T(A \circ (B \circ C))`.
+* {forward}`TauCeti.AlbertAlgebra.diagIdempotent_mul_diagIdempotent` and
+  {forward}`TauCeti.AlbertAlgebra.sum_diagIdempotent`: the diagonal idempotents are orthogonal and
+  sum to $`1`.
+* {forward}`TauCeti.AlbertAlgebra.diagIdempotent_mul_offDiagSingle`: the *Peirce relation* between
+  the diagonal frame and the off-diagonal slots: $`E_i` annihilates its opposite slot and halves the
+  other two. {forward}`TauCeti.AlbertAlgebra.diagIdempotent_mul_diag_self`,
+  {forward}`TauCeti.AlbertAlgebra.diagIdempotent_mul_offDiag_self_eq_zero` and
+  {forward}`TauCeti.AlbertAlgebra.diagIdempotent_mul_offDiag_of_ne` read the same relation off the
+  entries of an arbitrary product $`E_i \circ X`.
+* {forward}`TauCeti.AlbertAlgebra.offDiagSingle_mul_offDiagSingle` and
+  {forward}`TauCeti.AlbertAlgebra.offDiagSingle_mul_offDiagSingle_add_one`: the off-diagonal *Peirce
+  products*. A same-slot product is the associated norm form times the sum of the other two diagonal
+  idempotents; a cyclic distinct-slot product is half the remaining slot of
+  $`\operatorname{conj}(a \cdot b)`.
+* {forward}`TauCeti.AlbertAlgebra.eq_sum_smul_diagIdempotent_add_sum_offDiagSingle`: the diagonal
+  frame and the off-diagonal slots span $`H_3(\mathbb{O})`.
 
 ## Implementation notes
 
 The additive and module structures are transported along
-`TauCeti.AlbertAlgebra.addEquivProd`, which packages a Hermitian matrix as the pair of its diagonal
-and its octonion entries; `TauCeti.AlbertAlgebra.linearEquivProd` upgrades it to a linear
-isomorphism over any semiring acting on the coefficients. The `27`-dimensional count uses this
-isomorphism with `R` acting on itself; the trace-zero count uses a separate coordinate isomorphism
-that drops the last diagonal entry, which a vanishing trace determines.
+{forward}`TauCeti.AlbertAlgebra.addEquivProd`, which packages a Hermitian matrix as the pair of its
+diagonal and its octonion entries; {forward}`TauCeti.AlbertAlgebra.linearEquivProd` upgrades it to a
+linear isomorphism over any semiring acting on the coefficients. The $`27`-dimensional count uses
+this isomorphism with $`R` acting on itself; the trace-zero count uses a separate coordinate
+isomorphism that drops the last diagonal entry, which a vanishing trace determines.
 
-The multiplication is deliberately left unexposed: its body does not unfold outside this file, and
-a product is read through the projection `simp` lemmas `TauCeti.AlbertAlgebra.mul_diag` and
-`TauCeti.AlbertAlgebra.mul_offDiag`, which give its two components.
+The multiplication is deliberately left unexposed: its body does not unfold outside this file, and a
+product is read through the projection {tactic}`simp` lemmas
+{forward}`TauCeti.AlbertAlgebra.mul_diag` and {forward}`TauCeti.AlbertAlgebra.mul_offDiag`, which
+give its two components.
 
 ## References
 
 The model is P. Jordan, J. von Neumann and E. Wigner, *On an algebraic generalization of the quantum
 mechanical formalism*, Ann. of Math. 35 (1934); see also T. A. Springer and F. D. Veldkamp,
-*Octonions, Jordan Algebras and Exceptional Groups*, §5.3, and J. C. Baez, *The octonions*, Bull.
+_Octonions, Jordan Algebras and Exceptional Groups_, §5.3, and J. C. Baez, _The octonions_, Bull.
 Amer. Math. Soc. 39 (2002), §3.4, from which the coordinate form of the product above is taken.
 -/
 
@@ -112,14 +126,15 @@ public section
 
 namespace TauCeti
 
-/-- The **split Albert algebra** `H₃(𝕆)` over `R`: a `3 × 3` Hermitian matrix over the split
-octonions, recorded as its scalar diagonal together with its three octonion entries. -/
+/-- The *split Albert algebra* $`H_3(\mathbb{O})` over {lean}`R`: a $`3 \times 3` Hermitian matrix
+over the split octonions, recorded as its scalar diagonal together with its three octonion entries.
+-/
 @[ext]
 structure AlbertAlgebra (R : Type*) where
   /-- The scalar diagonal of the Hermitian matrix. -/
   diag : Fin 3 → R
-  /-- The octonion entries: `offDiag i` is the entry in position `(i + 1, i + 2)`, and the entry in
-  position `(i + 2, i + 1)` is its conjugate. -/
+  /-- The octonion entries: {forward_lean (ns := TauCeti.AlbertAlgebra)}`offDiag i` is the entry in
+  position $`(i + 1, i + 2)`, and the entry in position $`(i + 2, i + 1)` is its conjugate. -/
   offDiag : Fin 3 → Octonion R
 
 namespace AlbertAlgebra
@@ -170,8 +185,8 @@ instance [SMul S R] : SMul S (AlbertAlgebra R) :=
 
 /-- The components of a Hermitian matrix, as an additive isomorphism with the pair of its scalar
 diagonal and its octonion entries. The additive and module structures are transported along it, and
-`TauCeti.AlbertAlgebra.linearEquivProd` upgrades it to a linear isomorphism over any semiring
-acting on the coefficients. -/
+{forward}`TauCeti.AlbertAlgebra.linearEquivProd` upgrades it to a linear isomorphism over any
+semiring acting on the coefficients. -/
 def addEquivProd (R : Type*) [Add R] :
     AlbertAlgebra R ≃+ (Fin 3 → R) × (Fin 3 → Octonion R) where
   toFun A := (A.diag, A.offDiag)
@@ -222,8 +237,8 @@ instance [Semiring R] : Module.Free R (AlbertAlgebra R) :=
 instance [Semiring R] : Module.Finite R (AlbertAlgebra R) :=
   Module.Finite.equiv (linearEquivProd R R).symm
 
-/-- **The split Albert algebra is `27`-dimensional**: three scalars on the diagonal and three
-`8`-dimensional octonion entries. -/
+/-- *The split Albert algebra is $`27`-dimensional*: three scalars on the diagonal and three
+$`8`-dimensional octonion entries. -/
 theorem finrank_eq_twentySeven (R : Type*) [Semiring R] [StrongRankCondition R] :
     Module.finrank R (AlbertAlgebra R) = 27 := by
   rw [(linearEquivProd R R).finrank_eq, Module.finrank_prod, Module.finrank_pi,
@@ -236,10 +251,10 @@ section Product
 
 variable [CommRing R]
 
-/-- The symmetrized matrix product `A ∘ B = ½ (A B + B A)`, written out on the diagonal and on the
-octonion entries of a Hermitian matrix. The symmetric bilinear form associated with the octonion
-norm — Mathlib's `QuadraticMap.associated`, half the polar form — enters on the diagonal, and the
-conjugate of a symmetrized octonion product off it. -/
+/-- The symmetrized matrix product $`A \circ B = \tfrac{1}{2}(A B + B A)`, written out on the
+diagonal and on the octonion entries of a Hermitian matrix. The symmetric bilinear form associated
+with the octonion norm — Mathlib's {name}`QuadraticMap.associated`, half the polar form — enters on
+the diagonal, and the conjugate of a symmetrized octonion product off it. -/
 instance [Invertible (2 : R)] : Mul (AlbertAlgebra R) :=
   ⟨fun A B =>
     ⟨fun i => A.diag i * B.diag i
@@ -271,15 +286,15 @@ instance [Invertible (2 : R)] : Mul (AlbertAlgebra R) :=
               + B.offDiag (i + 1) * A.offDiag (i + 2))) :=
   (rfl)
 
-/-- **The diagonal of the Jordan square**: `(A ∘ A)ᵢᵢ = aᵢ² + N(xᵢ₊₁) + N(xᵢ₊₂)`. -/
+/-- *The diagonal of the Jordan square*: $`(A \circ A)_{ii} = a_i^2 + N(x_{i+1}) + N(x_{i+2})`. -/
 theorem mul_self_diag [Invertible (2 : R)] (A : AlbertAlgebra R) (i : Fin 3) :
     (A * A).diag i = A.diag i ^ 2 + Octonion.norm (A.offDiag (i + 1))
       + Octonion.norm (A.offDiag (i + 2)) := by
   rw [mul_diag, sq, QuadraticMap.associated_eq_self_apply, QuadraticMap.associated_eq_self_apply,
     Octonion.normQuadraticForm_apply, Octonion.normQuadraticForm_apply]
 
-/-- **The off-diagonal entries of the Jordan square**:
-`(A ∘ A)ᵢ = (aᵢ₊₁ + aᵢ₊₂) xᵢ + conj (xᵢ₊₁ xᵢ₊₂)`. -/
+/-- *The off-diagonal entries of the Jordan square*:
+$`(A \circ A)_i = (a_{i+1} + a_{i+2}) x_i + \operatorname{conj}(x_{i+1} x_{i+2})`. -/
 theorem mul_self_offDiag [Invertible (2 : R)] (A : AlbertAlgebra R) (i : Fin 3) :
     (A * A).offDiag i = (A.diag (i + 1) + A.diag (i + 2)) • A.offDiag i
       + Octonion.conj (A.offDiag (i + 1) * A.offDiag (i + 2)) := by
@@ -342,7 +357,7 @@ section Trace
 
 variable [Semiring R]
 
-/-- **The trace** of a Hermitian octonion matrix: the sum of its three scalar diagonal entries. -/
+/-- *The trace* of a Hermitian octonion matrix: the sum of its three scalar diagonal entries. -/
 def trace : AlbertAlgebra R →ₗ[R] R where
   toFun A := ∑ i, A.diag i
   map_add' _ _ := by simp [Finset.sum_add_distrib]
@@ -350,8 +365,8 @@ def trace : AlbertAlgebra R →ₗ[R] R where
 
 @[simp] theorem trace_apply (A : AlbertAlgebra R) : trace A = ∑ i, A.diag i := (rfl)
 
-/-- The trace of the identity matrix is `3`, one for each diagonal entry. Not a `simp` lemma,
-because `TauCeti.AlbertAlgebra.trace_apply` already takes its left-hand side apart. -/
+/-- The trace of the identity matrix is $`3`, one for each diagonal entry. Not a {tactic}`simp`
+lemma, because {name}`TauCeti.AlbertAlgebra.trace_apply` already takes its left-hand side apart. -/
 theorem trace_one : trace (1 : AlbertAlgebra R) = 3 := by
   simp
 
@@ -359,10 +374,10 @@ theorem trace_one : trace (1 : AlbertAlgebra R) = 3 := by
 theorem trace_surjective : Function.Surjective (trace : AlbertAlgebra R →ₗ[R] R) :=
   fun r => ⟨⟨Pi.single 0 r, 0⟩, by simp [Pi.single_apply]⟩
 
-/-- **The trace-zero submodule** `J₀ ⊆ H₃(𝕆)`, the kernel of the trace. Over a ring
-satisfying `StrongRankCondition` it is `26`-dimensional
-(`TauCeti.AlbertAlgebra.finrank_traceZero`). Over a ring in which `3` is invertible, it
-complements the scalar matrices; in characteristic `3`, it contains the identity matrix. -/
+/-- *The trace-zero submodule* $`J_0 \subseteq H_3(\mathbb{O})`, the kernel of the trace. Over a
+ring satisfying {name}`StrongRankCondition` it is $`26`-dimensional
+({forward}`TauCeti.AlbertAlgebra.finrank_traceZero`). Over a ring in which $`3` is invertible, it
+complements the scalar matrices; in characteristic $`3`, it contains the identity matrix. -/
 def traceZero (R : Type*) [Semiring R] : Submodule R (AlbertAlgebra R) := LinearMap.ker trace
 
 @[simp] theorem mem_traceZero {A : AlbertAlgebra R} : A ∈ traceZero R ↔ trace A = 0 :=
@@ -370,7 +385,7 @@ def traceZero (R : Type*) [Semiring R] : Submodule R (AlbertAlgebra R) := Linear
 
 /-- The trace-zero matrices are free on the first two diagonal entries and the three octonion
 entries: a vanishing trace forces the last diagonal entry. Private: it exists only to transport the
-dimension count in `TauCeti.AlbertAlgebra.finrank_traceZero`. -/
+dimension count in {forward}`TauCeti.AlbertAlgebra.finrank_traceZero`. -/
 private def traceZeroLinearEquivProd (R : Type*) [Ring R] :
     traceZero R ≃ₗ[R] (R × R) × (Fin 3 → Octonion R) where
   toFun A := ((A.val.diag 0, A.val.diag 1), A.val.offDiag)
@@ -390,7 +405,7 @@ private def traceZeroLinearEquivProd (R : Type*) [Ring R] :
 
 end Trace
 
-/-- **The trace of the Jordan square** is the sum of the squares of the diagonal entries and twice
+/-- *The trace of the Jordan square* is the sum of the squares of the diagonal entries and twice
 the norms of the octonion entries. -/
 theorem trace_mul_self [CommRing R] [Invertible (2 : R)] (A : AlbertAlgebra R) :
     trace (A * A) = ∑ i, A.diag i ^ 2 + 2 * ∑ i, Octonion.norm (A.offDiag i) := by
@@ -401,7 +416,7 @@ section TraceForm
 
 variable [CommRing R] [Invertible (2 : R)]
 
-/-- **The trace form** `T(A ∘ B)` is the sum of the products of the diagonal entries and of the
+/-- *The trace form* $`T(A \circ B)` is the sum of the products of the diagonal entries and of the
 polar forms of the norm on the octonion entries. -/
 theorem trace_mul (A B : AlbertAlgebra R) :
     trace (A * B) = ∑ i, A.diag i * B.diag i
@@ -415,8 +430,9 @@ theorem trace_mul (A B : AlbertAlgebra R) :
       + QuadraticMap.polar (Octonion.normQuadraticForm R) (A.offDiag 2) (B.offDiag 2)) *
       (invOf_two_add_invOf_two : (⅟2 : R) + ⅟2 = 1)
 
-/-- **The trace form is associative**: `T((A ∘ B) ∘ C) = T(A ∘ (B ∘ C))`. Together with the
-commutativity of the product, `T((A ∘ B) ∘ C)` is a symmetric trilinear form in `A`, `B`, `C`. -/
+/-- *The trace form is associative*: $`T((A \circ B) \circ C) = T(A \circ (B \circ C))`. Together
+with the commutativity of the product, $`T((A \circ B) \circ C)` is a symmetric trilinear form in
+{lean}`A`, {lean}`B`, {lean}`C`. -/
 theorem trace_mul_assoc (A B C : AlbertAlgebra R) :
     trace (A * B * C) = trace (A * (B * C)) := by
   -- In coordinates both sides are the same symmetric expression: the diagonal and polar-form
@@ -437,7 +453,7 @@ theorem trace_mul_assoc (A B C : AlbertAlgebra R) :
 
 end TraceForm
 
-/-- **The trace-zero subspace of the split Albert algebra is `26`-dimensional**: a vanishing trace
+/-- *The trace-zero subspace of the split Albert algebra is $`26`-dimensional*: a vanishing trace
 pins the last diagonal entry to the negative of the sum of the other two. -/
 theorem finrank_traceZero (R : Type*) [Ring R] [StrongRankCondition R] :
     Module.finrank R (traceZero R) = 26 := by
@@ -447,8 +463,8 @@ theorem finrank_traceZero (R : Type*) [Ring R] [StrongRankCondition R] :
 
 /-! ### The diagonal frame of idempotents -/
 
-/-- The `i`-th **diagonal idempotent** `Eᵢ` of `H₃(𝕆)`: the Hermitian matrix with a single `1` in
-position `(i, i)`. -/
+/-- The {lean}`i`-th *diagonal idempotent* $`E_i` of $`H_3(\mathbb{O})`: the Hermitian matrix with a
+single $`1` in position $`(i, i)`. -/
 def diagIdempotent (R : Type*) [Zero R] [One R] (i : Fin 3) : AlbertAlgebra R := ⟨Pi.single i 1, 0⟩
 
 @[simp] theorem diagIdempotent_diag [Zero R] [One R] (i : Fin 3) :
@@ -456,7 +472,7 @@ def diagIdempotent (R : Type*) [Zero R] [One R] (i : Fin 3) : AlbertAlgebra R :=
 @[simp] theorem diagIdempotent_offDiag [Zero R] [One R] (i : Fin 3) :
     (diagIdempotent R i).offDiag = 0 := (rfl)
 
-/-- **The diagonal idempotents are orthogonal**: `Eᵢ ∘ Eⱼ` is `Eᵢ` when `i = j` and `0`
+/-- *The diagonal idempotents are orthogonal*: $`E_i \circ E_j` is $`E_i` when $`i = j` and $`0`
 otherwise. -/
 @[simp] theorem diagIdempotent_mul_diagIdempotent [CommRing R] [Invertible (2 : R)] (i j : Fin 3) :
     diagIdempotent R i * diagIdempotent R j = if i = j then diagIdempotent R i else 0 := by
@@ -476,16 +492,16 @@ otherwise. -/
   simp [map_sum, ← prod_mk_sum, Finset.univ_sum_single]
   rfl
 
-/-- Each diagonal idempotent has trace `1`, so the frame accounts for the whole trace of the
+/-- Each diagonal idempotent has trace $`1`, so the frame accounts for the whole trace of the
 identity. -/
 theorem trace_diagIdempotent [Semiring R] (i : Fin 3) : trace (diagIdempotent R i) = 1 := by
   simp [Pi.single_apply]
 
 /-! ### The off-diagonal slots -/
 
-/-- The Hermitian octonion matrix whose only nonzero entry is the octonion `a`, in position
-`(j + 1, j + 2)`: the `j`-th **off-diagonal slot** `Fⱼ(a)` of `H₃(𝕆)`. Together with the diagonal
-frame `TauCeti.AlbertAlgebra.diagIdempotent` these span the algebra. -/
+/-- The Hermitian octonion matrix whose only nonzero entry is the octonion {lean}`a`, in position
+$`(j + 1, j + 2)`: the {lean}`j`-th *off-diagonal slot* $`F_j(a)` of $`H_3(\mathbb{O})`. Together
+with the diagonal frame {name}`TauCeti.AlbertAlgebra.diagIdempotent` these span the algebra. -/
 def offDiagSingle [Zero R] (j : Fin 3) (a : Octonion R) : AlbertAlgebra R := ⟨0, Pi.single j a⟩
 
 @[simp] theorem offDiagSingle_diag [Zero R] (j : Fin 3) (a : Octonion R) :
@@ -513,9 +529,9 @@ def offDiagSingle [Zero R] (j : Fin 3) (a : Octonion R) : AlbertAlgebra R := ⟨
   AlbertAlgebra.ext (smul_zero (A := Fin 3 → R) s).symm
     (Pi.single_smul (f := fun _ : Fin 3 => Octonion R) j s a)
 
-/-- **The Peirce relation between the diagonal frame and the off-diagonal slots**: the `j`-th slot
-sits in position `(j + 1, j + 2)`, so `Eⱼ` — whose only entry is in position `(j, j)` — annihilates
-it, while the two other idempotents halve it. -/
+/-- *The Peirce relation between the diagonal frame and the off-diagonal slots*: the {lean}`j`-th
+slot sits in position $`(j + 1, j + 2)`, so $`E_j` — whose only entry is in position $`(j, j)` —
+annihilates it, while the two other idempotents halve it. -/
 @[simp] theorem diagIdempotent_mul_offDiagSingle [CommRing R] [Invertible (2 : R)] (i j : Fin 3)
     (a : Octonion R) :
     diagIdempotent R i * offDiagSingle j a =
@@ -534,7 +550,7 @@ it, while the two other idempotents halve it. -/
         · simp [h]
       · simp [h, Pi.single_eq_of_ne hm]
 
-/-- **The product of two octonions in the same off-diagonal slot**: the symmetric bilinear form
+/-- *The product of two octonions in the same off-diagonal slot*: the symmetric bilinear form
 associated with the octonion norm multiplies the sum of the two other diagonal idempotents. -/
 @[simp] theorem offDiagSingle_mul_offDiagSingle [CommRing R] [Invertible (2 : R)]
     (i : Fin 3) (a b : Octonion R) :
@@ -544,8 +560,9 @@ associated with the octonion norm multiplies the sum of the two other diagonal i
   refine AlbertAlgebra.ext (funext fun k => ?_) (funext fun k => ?_) <;>
     fin_cases i <;> fin_cases k <;> simp
 
-/-- **The product of two cyclically adjacent off-diagonal slots**: half the remaining slot of
-`conj (a * b)`. The order of the octonion factors follows the cyclic order of the slots. -/
+/-- *The product of two cyclically adjacent off-diagonal slots*: half the remaining slot of
+$`\operatorname{conj}(a \cdot b)`. The order of the octonion factors follows the cyclic order of the
+slots. -/
 @[simp] theorem offDiagSingle_mul_offDiagSingle_add_one [CommRing R] [Invertible (2 : R)]
     (i : Fin 3) (a b : Octonion R) :
     offDiagSingle i a * offDiagSingle (i + 1) b =
@@ -553,27 +570,27 @@ associated with the octonion norm multiplies the sum of the two other diagonal i
   refine AlbertAlgebra.ext (funext fun k => ?_) (funext fun k => ?_) <;>
     fin_cases i <;> fin_cases k <;> simp
 
-/-- **`Eᵢ` kills the `i`-th slot of a product with it**: the `i`-th slot sits in position
-`(i + 1, i + 2)`, away from the support of `Eᵢ`. -/
+/-- *$`E_i` kills the {lean}`i`-th slot of a product with it*: the {lean}`i`-th slot sits in
+position $`(i + 1, i + 2)`, away from the support of $`E_i`. -/
 theorem diagIdempotent_mul_offDiag_self_eq_zero [CommRing R] [Invertible (2 : R)] (i : Fin 3)
     (X : AlbertAlgebra R) : (diagIdempotent R i * X).offDiag i = 0 := by
   fin_cases i <;> simp
 
-/-- **`Eᵢ` keeps the `i`-th diagonal entry of a product with it.** -/
+/-- *$`E_i` keeps the {lean}`i`-th diagonal entry of a product with it.* -/
 theorem diagIdempotent_mul_diag_self [CommRing R] [Invertible (2 : R)] (i : Fin 3)
     (X : AlbertAlgebra R) : (diagIdempotent R i * X).diag i = X.diag i := by
   fin_cases i <;> simp
 
-/-- **`Eⱼ` halves every slot touching it**: the slots `k ≠ j` are the ones in positions involving
-`j`. -/
+/-- *$`E_j` halves every slot touching it*: the slots $`k \ne j` are the ones in positions involving
+{lean}`j`. -/
 theorem diagIdempotent_mul_offDiag_of_ne [CommRing R] [Invertible (2 : R)] {j k : Fin 3}
     (hkj : k ≠ j) (X : AlbertAlgebra R) :
     (diagIdempotent R j * X).offDiag k = ⅟(2 : R) • X.offDiag k := by
   fin_cases j <;> fin_cases k <;> simp_all
 
-/-- **The diagonal frame and the off-diagonal slots span `H₃(𝕆)`**: a Hermitian octonion matrix is
-the combination of the diagonal idempotents read off its diagonal, plus its three off-diagonal
-slots. -/
+/-- *The diagonal frame and the off-diagonal slots span $`H_3(\mathbb{O})`*: a Hermitian octonion
+matrix is the combination of the diagonal idempotents read off its diagonal, plus its three
+off-diagonal slots. -/
 theorem eq_sum_smul_diagIdempotent_add_sum_offDiagSingle [Semiring R] (A : AlbertAlgebra R) :
     A = (∑ i, A.diag i • diagIdempotent R i) + ∑ i, offDiagSingle i (A.offDiag i) := by
   refine AlbertAlgebra.ext (funext fun m => ?_) (funext fun m => ?_) <;>

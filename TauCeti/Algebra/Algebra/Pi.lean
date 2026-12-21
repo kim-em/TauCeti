@@ -17,85 +17,100 @@ import Mathlib.LinearAlgebra.TensorProduct.Pi
 import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The algebra homomorphisms out of a finite power of the base ring
 
-Let `R` be a nontrivial commutative semiring without zero divisors and `ι` a finite index type.
-Mathlib's `AlgHom.eq_piEvalAlgHom` says that every `R`-algebra homomorphism `(ι → R) →ₐ[R] R` is a
-coordinate evaluation `Pi.evalAlgHom R _ s`. Distinct coordinates give distinct evaluations, since
-they disagree on `Pi.single s 1`, so the evaluations enumerate those homomorphisms **without
-repetition**: `Pi.evalAlgHomEquiv` packages that as an equivalence `ι ≃ ((ι → R) →ₐ[R] R)`.
-More generally, `AlgHom.sigmaEquivPi` identifies algebra maps from a finite product into a
-nontrivial semiring without zero divisors with maps from one factor, precomposed with its
-projection, so a sum over the maps from a finite product splits along the factors
-(`AlgHom.finsum_apply_pi`).
+Let $`R` be a nontrivial commutative semiring without zero divisors and $`\iota` a finite index
+type. Mathlib's {name}`AlgHom.eq_piEvalAlgHom` says that every $`R`-algebra homomorphism from
+$`\iota \to R` to $`R` is a coordinate evaluation {name}`Pi.evalAlgHom` at some $`s`. Distinct
+coordinates give distinct evaluations, since they disagree on the vector {name}`Pi.single` with
+value $`1` at $`s`,
+so the evaluations enumerate those homomorphisms *without repetition*: {forward}`Pi.evalAlgHomEquiv`
+packages that as an equivalence between $`\iota` and the $`R`-algebra homomorphisms from
+$`\iota \to R` to $`R`. More generally, {forward}`AlgHom.sigmaEquivPi` identifies algebra maps from
+a finite product into a nontrivial semiring without zero divisors with maps from one factor,
+precomposed with its projection, so a sum over the maps from a finite product splits along the
+factors ({forward}`AlgHom.finsum_apply_pi`).
 
-The injectivity half, `Pi.evalAlgHom_injective`, is what Mathlib does not record, and it is what
-makes the equivalence useful for counting: a split commutative algebra has exactly as many
+The injectivity half, {forward}`Pi.evalAlgHom_injective`, is what Mathlib does not record, and it is
+what makes the equivalence useful for counting: a split commutative algebra has exactly as many
 characters as it has factors. The Burnside--Dixon--Schneider algorithm consumes it in that form, to
 count the central characters of a group algebra whose centre has been split into coordinates.
 
-For any algebra over a field, `AlgHom.surjective_pi_of_injective` supplies finite
-interpolation at distinct augmentations, without commutativity or finite generation. It follows
-from Mathlib's `linearIndependent_monoidHom` (Dedekind independence) and
-`span_flip_eq_top_iff_linearIndependent` (finite duality). This supplies polynomial interpolation
-on finite Weyl orbits for the Harish-Chandra central-character theorem.
+For any algebra over a field, {forward}`AlgHom.surjective_pi_of_injective` supplies finite
+interpolation at distinct augmentations, without commutativity or finite generation. It follows from
+Mathlib's {name}`linearIndependent_monoidHom` (Dedekind independence) and
+{name}`span_flip_eq_top_iff_linearIndependent` (finite duality). This supplies polynomial
+interpolation on finite Weyl orbits for the Harish-Chandra central-character theorem.
 
-Over any nontrivial commutative semiring, an algebra map `φ : (ι → T) →ₐ[T] (κ → T)` whose matrix
-entries `φ (Pi.single i 1) j` are all `0` or `1` is induced by a map of index sets `κ → ι`
-(`AlgHom.exists_apply_eq_comp_of_entries`). This computes equalizers of algebra maps between split
-algebras.
+Over any nontrivial commutative semiring, an algebra map $`\varphi`, a $`T`-algebra homomorphism
+from $`\iota \to T` to $`\kappa \to T`, whose matrix entries
+$`\varphi(\operatorname{single}_i(1))(j)` are all $`0` or $`1` is induced by a map of index sets
+$`\kappa \to \iota` ({forward}`AlgHom.exists_apply_eq_comp_of_entries`). This computes equalizers of
+algebra maps between split algebras.
 
-For a finite-dimensional algebra over a field, `TauCeti.AlgHom.pi_bijective_of_injective`
-identifies evaluation at a finite family of distinct characters with the function algebra,
-provided those characters separate elements. The same evaluation, at all characters, is bijective
-as soon as there are at least as many characters as the dimension
-(`TauCeti.AlgHom.pi_id_bijective_of_finrank_le_card`): such an algebra is split, a finite product
-of copies of the base field. This is how a finite scheme over a field with as many rational points
-as its degree is shown to be étale. Over any commutative ring `A`, evaluation at sections
-`sᵢ : B →ₐ[A] A` is bijective as soon as their matrix `(sᵢ(bⱼ))` on a basis `(bⱼ)` of `B` has unit
-determinant (`TauCeti.AlgHom.pi_bijective_of_isUnit_det`); for a finite étale algebra or the
-splitting of `R ⊗ 𝓞 L`, that determinant squares to a discriminant.
+For a finite-dimensional algebra over a field, {forward}`TauCeti.AlgHom.pi_bijective_of_injective`
+identifies evaluation at a finite family of distinct characters with the function algebra, provided
+those characters separate elements. The same evaluation, at all characters, is bijective as soon as
+there are at least as many characters as the dimension
+({forward}`TauCeti.AlgHom.pi_id_bijective_of_finrank_le_card`): such an algebra is split, a finite
+product of copies of the base field. This is how a finite scheme over a field with as many rational
+points as its degree is shown to be étale. Over any commutative ring $`A`, evaluation at sections
+$`s_i`, $`A`-algebra homomorphisms from $`B` to $`A`, is bijective as soon as their matrix
+$`(s_i(b_j))` on a basis $`(b_j)` of $`B` has unit determinant
+({forward}`TauCeti.AlgHom.pi_bijective_of_isUnit_det`); for a finite étale algebra or the splitting
+of $`R \otimes \mathcal{O} L`, that determinant squares to a discriminant.
 
-When a family of characters `χ` separates the elements of `C` and a finite family `ψ` of
-characters of `D` identifies `D` with a function algebra,
-`Algebra.TensorProduct.eq_of_pi_injective_of_pi_bijective` says that the products
-`Algebra.TensorProduct.lift (χ i) (ψ j)` separate the elements of `C ⊗[R] D`: they are the
-characters `χ i` applied to the coordinates of `C ⊗[R] D ≅ C ⊗[R] (κ → R) ≅ (κ → C)`.
+When a family of characters $`\chi` separates the elements of $`C` and a finite family $`\psi` of
+characters of $`D` identifies $`D` with a function algebra,
+{forward}`Algebra.TensorProduct.eq_of_pi_injective_of_pi_bijective` says that the products of
+$`\chi(i)` and $`\psi(j)` formed by {name}`Algebra.TensorProduct.lift` separate the elements of
+$`C \otimes_{R} D`: they are the characters $`\chi i` applied to the coordinates of
+$`C \otimes_{R} D \cong C \otimes_{R} (\kappa \to R) \cong (\kappa \to C)`.
 
-A standard basis vector of `ι → A` has its coordinates in the base ring: it is the image of the
-standard basis vector of `ι → R` under `algebraMap R A` (`Pi.single_one_eq_algebraMap_comp`).
+A standard basis vector of $`\iota \to A` has its coordinates in the base ring: it is the image of
+the standard basis vector of $`\iota \to R` under {name}`algebraMap` from $`R` to $`A`
+({forward}`Pi.single_one_eq_algebraMap_comp`).
 
-The linear map `Pi.algebraMap ι R S : (ι → R) →ₗ[R] (ι → S)` applies `algebraMap R S` to each
-coordinate (`TauCeti.piAlgebraMap_apply`). Mathlib's `Pi.algebraMap_apply` is instead about the
-algebra map `R → (ι → A)` of the product algebra.
+The linear map from $`\iota \to R` to $`\iota \to S` over $`R` given by {name}`Pi.algebraMap` for
+$`\iota`, $`R` and $`S` applies {name}`algebraMap` from $`R` to $`S` to each coordinate
+({forward}`TauCeti.piAlgebraMap_apply`). Mathlib's {name}`Pi.algebraMap_apply` is instead about the
+algebra map $`R \to (\iota \to A)` of the product algebra.
 
 ## Main definitions
 
-* `AlgEquiv.mul_symm_single_one`: multiplication by a split algebra element on a coordinate
+* {forward}`AlgEquiv.mul_symm_single_one`: multiplication by a split algebra element on a coordinate
   idempotent is scalar multiplication by its coordinate.
-* `AlgHom.surjective_pi_of_injective`: distinct finitely many augmentations admit arbitrary
+* {forward}`AlgHom.surjective_pi_of_injective`: distinct finitely many augmentations admit arbitrary
   simultaneous values.
-* `AlgHom.exists_apply_eq_comp_of_entries`: an algebra map `(ι → T) →ₐ[T] (κ → T)` whose matrix
-  entries are all `0` or `1` is induced by a map `κ → ι`.
-* `AlgHom.exists_eq_comp_piEvalAlgHom`: an algebra homomorphism from a finite product of algebras
-  into a domain factors through one of the projections.
-* `AlgHom.sigmaEquivPi`: maps from a finite product into a nontrivial semiring without zero divisors
-  are precisely maps from one factor, precomposed with its projection.
-* `AlgHom.finsum_apply_pi`: `∑_{φ : ∏ Aᵢ → B} φ x = ∑ᵢ ∑_{σ : Aᵢ → B} σ (xᵢ)`.
-* `Pi.evalAlgHom_injective`: distinct coordinates give distinct evaluation homomorphisms.
-* `Pi.evalAlgHomEquiv`: the coordinates of `ι → R` are exactly the `R`-algebra homomorphisms
-  `(ι → R) →ₐ[R] R`.
-* `Algebra.TensorProduct.eq_of_pi_injective_of_pi_bijective`: separating characters of `C` and
-  characters identifying `D` with a function algebra give separating characters of `C ⊗[R] D`.
-* `TauCeti.AlgHom.pi_id_bijective_of_finrank_le_card`: a finite-dimensional algebra over a field
-  with at least as many characters as its dimension is the algebra of functions on its characters.
-* `TauCeti.AlgHom.funLeft`: precomposition of a dependent product algebra with an index map.
-* `TauCeti.AlgHom.pi_bijective_of_isUnit_det`: over any commutative ring, evaluation at sections
-  whose matrix on some basis has unit determinant is bijective.
-* `Pi.single_one_eq_algebraMap_comp`: a standard basis vector of `ι → A` is the image of a
-  standard basis vector of `ι → R`.
+* {forward}`AlgHom.exists_apply_eq_comp_of_entries`: an algebra map from $`\iota \to T` to
+  $`\kappa \to T` over $`T` whose matrix entries are all $`0` or $`1` is induced by a map
+  $`\kappa \to \iota`.
+* {forward}`AlgHom.exists_eq_comp_piEvalAlgHom`: an algebra homomorphism from a finite product of
+  algebras into a domain factors through one of the projections.
+* {forward}`AlgHom.sigmaEquivPi`: maps from a finite product into a nontrivial semiring without zero
+  divisors are precisely maps from one factor, precomposed with its projection.
+* {forward}`AlgHom.finsum_apply_pi`:
+  $`\sum_{\varphi : \prod_i A_i \to B} \varphi(x) = \sum_i \sum_{\sigma : A_i \to B} \sigma(x_i)`.
+* {forward}`Pi.evalAlgHom_injective`: distinct coordinates give distinct evaluation homomorphisms.
+* {forward}`Pi.evalAlgHomEquiv`: the coordinates of $`\iota \to R` are exactly the $`R`-algebra
+  homomorphisms from $`\iota \to R` to $`R`.
+* {forward}`Algebra.TensorProduct.eq_of_pi_injective_of_pi_bijective`: separating characters of $`C`
+  and characters identifying $`D` with a function algebra give separating characters of
+  $`C \otimes_{R} D`.
+* {forward}`TauCeti.AlgHom.pi_id_bijective_of_finrank_le_card`: a finite-dimensional algebra over a
+  field with at least as many characters as its dimension is the algebra of functions on its
+  characters.
+* {forward}`TauCeti.AlgHom.funLeft`: precomposition of a dependent product algebra with an index
+  map.
+* {forward}`TauCeti.AlgHom.pi_bijective_of_isUnit_det`: over any commutative ring, evaluation at
+  sections whose matrix on some basis has unit determinant is bijective.
+* {forward}`Pi.single_one_eq_algebraMap_comp`: a standard basis vector of $`\iota \to A` is the
+  image of a standard basis vector of $`\iota \to R`.
 -/
 
 public section
@@ -120,8 +135,8 @@ section AlgebraMap
 
 variable (R : Type*) {A ι : Type*} [CommSemiring R] [Semiring A] [Algebra R A] [DecidableEq ι]
 
-/-- A standard basis vector of `ι → A` has its coordinates in `R`: it is the image of the standard
-basis vector of `ι → R` under `algebraMap R A`. -/
+/-- A standard basis vector of $`\iota \to A` has its coordinates in {lean}`R`: it is the image of
+the standard basis vector of $`\iota \to R` under {lean}`algebraMap R A`. -/
 theorem single_one_eq_algebraMap_comp (k : ι) :
     (Pi.single k 1 : ι → A) = algebraMap R A ∘ Pi.single k 1 := by
   ext l
@@ -132,7 +147,7 @@ end AlgebraMap
 variable (R ι : Type*) [CommSemiring R]
 
 /-- Distinct coordinates give distinct evaluation homomorphisms out of a power of a nontrivial
-`R`-algebra. -/
+{lean}`R`-algebra. -/
 theorem evalAlgHom_injective (A : Type*) [Semiring A] [Algebra R A] [Nontrivial A] :
     Function.Injective (Pi.evalAlgHom R fun _ : ι => A) := by
   classical
@@ -145,9 +160,9 @@ theorem evalAlgHom_injective (A : Type*) [Semiring A] [Algebra R A] [Nontrivial 
 
 variable [NoZeroDivisors R] [Nontrivial R] [Finite ι]
 
-/-- **The `R`-algebra homomorphisms out of `ι → R` are the coordinate evaluations, each occurring
-once.** Surjectivity is Mathlib's `AlgHom.eq_piEvalAlgHom`; injectivity holds because the
-evaluations at two distinct coordinates take the values `1` and `0` on `Pi.single`. -/
+/-- *The {lean}`R`-algebra homomorphisms out of $`\iota \to R` are the coordinate evaluations, each
+occurring once.* Surjectivity is Mathlib's {name}`AlgHom.eq_piEvalAlgHom`; injectivity holds because
+the evaluations at two distinct coordinates take the values $`1` and $`0` on {name}`Pi.single`. -/
 noncomputable def evalAlgHomEquiv : ι ≃ ((ι → R) →ₐ[R] R) :=
   Equiv.ofBijective (Pi.evalAlgHom R fun _ => R)
     ⟨evalAlgHom_injective R ι R,
@@ -177,8 +192,9 @@ theorem surjective_pi_of_injective {K A ι : Type*} [Field K] [Semiring A] [Alge
     simpa only [← LinearMap.coe_range, Submodule.span_eq] using hspan
   exact LinearMap.range_eq_top.mp hr
 
-/-- An algebra map between function algebras whose matrix entries `φ (Pi.single i 1) j` are all `0`
-or `1` is induced by a map of the index sets. -/
+/-- An algebra map between function algebras whose matrix entries
+$`\varphi(\operatorname{single}_i(1))(j)` are all $`0` or $`1` is induced by a map of the index
+sets. -/
 theorem exists_apply_eq_comp_of_entries {T ι κ : Type*} [CommSemiring T] [Nontrivial T]
     [_root_.Finite ι] [DecidableEq ι] (φ : (ι → T) →ₐ[T] (κ → T))
     (hφ : ∀ i j, φ (Pi.single i 1) j = 0 ∨ φ (Pi.single i 1) j = 1) :
@@ -213,10 +229,11 @@ theorem exists_apply_eq_comp_of_entries {T ι κ : Type*} [CommSemiring T] [Nont
   simp [h0]
 
 
-/-- **An algebra homomorphism from a finite product into a domain factors through a projection.**
-For a finite family of `R`-algebras `A i` and an `R`-algebra `B` without zero divisors, every
-`φ : (Π i, A i) →ₐ[R] B` is `ψ ∘ Pi.evalAlgHom R A i` for some `i` and `ψ : A i →ₐ[R] B`. This
-generalises Mathlib's `AlgHom.eq_piEvalAlgHom`, the case `A i = B = R`. -/
+/-- *An algebra homomorphism from a finite product into a domain factors through a projection.* For
+a finite family of {lean}`R`-algebras $`A(i)` and an {lean}`R`-algebra {lean}`B` without zero
+divisors, every {lean}`φ : (Π i, A i) →ₐ[R] B` is $`\psi` composed with {name}`Pi.evalAlgHom` at
+$`R`, $`A`, $`i` for some $`i` and $`\psi`, an $`R`-algebra homomorphism from $`A(i)` to $`B`. This
+generalises Mathlib's {name}`AlgHom.eq_piEvalAlgHom`, the case $`A(i) = B = R`. -/
 theorem exists_eq_comp_piEvalAlgHom {R ι : Type*} [CommSemiring R] [_root_.Finite ι]
     {A : ι → Type*} [∀ i, Semiring (A i)] [∀ i, Algebra R (A i)] {B : Type*} [Semiring B]
     [Algebra R B] [NoZeroDivisors B] [Nontrivial B] (φ : (Π i, A i) →ₐ[R] B) :
@@ -285,9 +302,9 @@ theorem sigmaEquivPi_apply {R ι : Type*} [CommSemiring R] [_root_.Finite ι]
     sigmaEquivPi A B ⟨i, φ⟩ = φ.comp (Pi.evalAlgHom R A i) :=
   (rfl)
 
-/-- **Sums over the maps from a finite product.** The sum of `φ x` over the algebra maps `φ` from a
-finite product into a semiring without zero divisors splits along the factors:
-`∑_{φ : ∏ Aᵢ → B} φ x = ∑ᵢ ∑_{σ : Aᵢ → B} σ (xᵢ)`. -/
+/-- *Sums over the maps from a finite product.* The sum of $`\varphi x` over the algebra maps
+$`\varphi` from a finite product into a semiring without zero divisors splits along the factors:
+$`\sum_{\varphi : \prod_i A_i \to B} \varphi(x) = \sum_i \sum_{\sigma : A_i \to B} \sigma(x_i)`. -/
 theorem finsum_apply_pi {R ι : Type*} [CommSemiring R] [_root_.Finite ι]
     {A : ι → Type*} [∀ i, Semiring (A i)] [∀ i, Algebra R (A i)]
     (B : Type*) [Semiring B] [Algebra R B] [NoZeroDivisors B]
@@ -310,11 +327,12 @@ namespace Algebra.TensorProduct
 variable {R C D ι κ : Type*} [CommSemiring R] [Semiring C] [Algebra R C] [Semiring D]
   [Algebra R D] [_root_.Finite κ]
 
-/-- If a family of characters `χ` separates the elements of `C` and a finite family `ψ` of
-characters of `D` identifies `D` with the function algebra `κ → R`, then the characters
-`lift (χ i) (ψ j)` separate the elements of `C ⊗[R] D`: through
-`C ⊗[R] D ≅ C ⊗[R] (κ → R) ≅ (κ → C)` they are the characters `χ i` applied to the
-coordinates. -/
+/-- If a family of characters {lean}`χ` separates the elements of {lean}`C` and a finite family
+{lean}`ψ` of characters of {lean}`D` identifies {lean}`D` with the function algebra $`\kappa \to R`,
+then the characters obtained from $`\chi(i)` and $`\psi(j)` by {name}`Algebra.TensorProduct.lift`
+separate the elements of $`C \otimes_{R} D`: through
+$`C \otimes_{R} D \cong C \otimes_{R} (\kappa \to R) \cong (\kappa \to C)` they are the characters
+$`\chi i` applied to the coordinates. -/
 theorem eq_of_pi_injective_of_pi_bijective {χ : ι → C →ₐ[R] R} {ψ : κ → D →ₐ[R] R}
     (hχ : Function.Injective (AlgHom.pi χ)) (hψ : Function.Bijective (AlgHom.pi ψ))
     {x y : C ⊗[R] D}
@@ -344,7 +362,7 @@ section PiAlgebraMap
 
 variable {κ R : Type*} (S : Type*) [CommSemiring R] [Semiring S] [Algebra R S]
 
-/-- `Pi.algebraMap` applies `algebraMap` coordinatewise. -/
+/-- {name}`Pi.algebraMap` applies {name}`algebraMap` coordinatewise. -/
 @[simp]
 theorem piAlgebraMap_apply (x : κ → R) (j : κ) :
     Pi.algebraMap κ R S x j = algebraMap R S (x j) :=
@@ -356,9 +374,10 @@ section IsUnitDet
 
 variable {A B ι : Type*} [CommRing A] [Semiring B] [Algebra A B] [Fintype ι] [DecidableEq ι]
 
-/-- Evaluation at a family of sections `sᵢ : B →ₐ[A] A` is bijective when, for a basis `(bⱼ)` of
-`B` indexed by the same type, the evaluation matrix `(sᵢ(bⱼ))` has unit determinant: in that basis
-and the coordinate basis of `ι → A`, evaluation is the invertible matrix `(sᵢ(bⱼ))`. -/
+/-- Evaluation at a family of sections $`s_i`, $`A`-algebra homomorphisms from $`B` to $`A`, is
+bijective when, for a basis $`(b_j)` of {lean}`B` indexed by the same type, the evaluation matrix
+$`(s_i(b_j))` has unit determinant: in that basis and the coordinate basis of $`\iota \to A`,
+evaluation is the invertible matrix $`(s_i(b_j))`. -/
 theorem AlgHom.pi_bijective_of_isUnit_det {s : ι → B →ₐ[A] A} (b : Module.Basis ι A B)
     (h : IsUnit (Matrix.of fun i j ↦ s i (b j)).det) : Function.Bijective (AlgHom.pi s) := by
   let e := b.equivFun.trans (Matrix.toLinearEquiv (Pi.basisFun A ι) _ h)
@@ -396,10 +415,10 @@ theorem AlgHom.pi_bijective_of_finrank_le_natCard (χ : ι → A →ₐ[K] K)
     (_root_.AlgHom.surjective_pi_of_injective χ hχ)
   simpa only [Module.finrank_fintype_fun_eq_card, Nat.card_eq_fintype_card] using h
 
-/-- **A finite-dimensional algebra with as many characters as its dimension is split.** If a
-finite-dimensional algebra `A` over a field `K` has at least `finrank K A` characters
-`A →ₐ[K] K`, then evaluation at all of them identifies `A` with the algebra of `K`-valued functions
-on its characters. -/
+/-- *A finite-dimensional algebra with as many characters as its dimension is split.* If a
+finite-dimensional algebra {lean}`A` over a field {lean}`K` has at least
+$`\operatorname{finrank}(K, A)` characters {lean}`A →ₐ[K] K`, then evaluation at all of them
+identifies {lean}`A` with the algebra of {lean}`K`-valued functions on its characters. -/
 theorem AlgHom.pi_id_bijective_of_finrank_le_card
     (h : Module.finrank K A ≤ Nat.card (A →ₐ[K] K)) :
     Function.Bijective (AlgHom.pi fun χ : A →ₐ[K] K ↦ χ) :=
@@ -410,14 +429,14 @@ section FunLeft
 variable (R : Type*) {ι : Type*} (A : ι → Type*) [CommSemiring R]
   [∀ i, Semiring (A i)] [∀ i, Algebra R (A i)] {ι' : Type*}
 
-/-- Precomposition with an index map `f : ι' → ι` as an `R`-algebra homomorphism
-`(Π i, A i) →ₐ[R] (Π j, A (f j))`. -/
+/-- Precomposition with an index map $`f : \iota' \to \iota` as an {lean}`R`-algebra homomorphism
+{lean}`(Π i, A i) →ₐ[R] (Π j, A (f j))`. -/
 def AlgHom.funLeft (f : ι' → ι) : (Π i, A i) →ₐ[R] (Π j, A (f j)) :=
   AlgHom.pi (fun j ↦ Pi.evalAlgHom R A (f j))
 
 variable {R A}
 
-/-- Precomposition with `f` evaluates at `j` as evaluation at `f j`. -/
+/-- Precomposition with {lean}`f` evaluates at {lean}`j` as evaluation at {lean}`f j`. -/
 @[simp]
 theorem AlgHom.funLeft_apply (f : ι' → ι) (g : Π i, A i) (j : ι') :
     AlgHom.funLeft R A f g j = g (f j) := by

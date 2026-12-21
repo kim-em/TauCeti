@@ -12,48 +12,60 @@ public import Mathlib.Algebra.Regular.SMul
 
 import Mathlib.Algebra.GroupWithZero.Regular
 import TauCeti.Algebra.Divisibility.PowCancel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Left-multiplication centralizer of an endomorphism family
 
-For an algebra `B` over a commutative semiring `R` and a family `ℱ : Set (Module.End R B)`,
-`Subalgebra.lmulCentralizer R ℱ` is the subalgebra of `y : B` whose left multiplication commutes
-with every `G ∈ ℱ` (`G (y * x) = y * G x`).
+For an algebra $`B` over a commutative semiring $`R` and a family
+$`\mathcal{F} \subseteq \operatorname{End}_R(B)`, $`\operatorname{lmulCentralizer}(R, \mathcal{F})`
+is the subalgebra of $`y : B` whose left multiplication commutes with every $`G \in \mathcal{F}`
+($`G(y \cdot x) = y \cdot G(x)`).
 
 ## Main definitions
 
-* `Subalgebra.lmulCentralizer R ℱ`: the `R`-subalgebra of `B` whose left multiplications
-  centralize `ℱ`.
-* `Subalgebra.lmulCentralizerEnd`: an endomorphism `G ∈ ℱ` upgraded to a
-  `(Subalgebra.lmulCentralizer R ℱ)`-linear endomorphism of `B`.
+* $`\operatorname{lmulCentralizer}(R, \mathcal{F})`: the $`R`-subalgebra of $`B` whose left
+  multiplications centralize $`\mathcal{F}`.
+* {forward}`Subalgebra.lmulCentralizerEnd`: an endomorphism $`G \in \mathcal{F}` upgraded to a
+  $`\operatorname{lmulCentralizer}(R, \mathcal{F})`-linear endomorphism of $`B`.
 
 ## Main results
 
-* `Subalgebra.mem_lmulCentralizer_iff`, `Subalgebra.lmulCentralizer_anti`: characterization and
-  antitonicity in `ℱ`.
-* `Subalgebra.apply_eq_mul_apply_one_of_mem_lmulCentralizer`,
-  `Subalgebra.apply_eq_self_of_mem_lmulCentralizer`: `G ∈ ℱ` acts on `lmulCentralizer R ℱ` by
-  right multiplication by `G 1`, fixing it when `G 1 = 1`.
-* `Subalgebra.mem_lmulCentralizer_of_isLeftRegular_mul`, `Subalgebra.inv_mem_lmulCentralizer`,
-  `Subalgebra.isUnit_lmulCentralizer_iff`: closure under left cancellation of left-regular elements
-  and under inverses of units of `B`.
-* `Subalgebra.mem_lmulCentralizer_of_forall_smul_mem`,
-  `Subalgebra.map_mem_lmulCentralizer_of_mapsTo_eq_zero`: regular-multiple and density criteria for
-  membership in `lmulCentralizer R ℱ`.
-* `Subalgebra.exists_pow_mul_eq_pow_mul_mem_lmulCentralizer_iff`: characterizes
-  `E ^ h * a = τ ^ m * y` (`y ∈ lmulCentralizer S ℱ`) as `a = τ ^ m * s` (`s ∈ S`).
+* {forward}`Subalgebra.mem_lmulCentralizer_iff`, {forward}`Subalgebra.lmulCentralizer_anti`:
+  characterization and antitonicity in $`\mathcal{F}`.
+* {forward}`Subalgebra.apply_eq_mul_apply_one_of_mem_lmulCentralizer`,
+  {forward}`Subalgebra.apply_eq_self_of_mem_lmulCentralizer`: $`G \in \mathcal{F}` acts on
+  $`\operatorname{lmulCentralizer}(R, \mathcal{F})` by right multiplication by $`G(1)`, fixing it
+  when $`G(1) = 1`.
+* {forward}`Subalgebra.mem_lmulCentralizer_of_isLeftRegular_mul`,
+  {forward}`Subalgebra.inv_mem_lmulCentralizer`, {forward}`Subalgebra.isUnit_lmulCentralizer_iff`:
+  closure under left cancellation of left-regular elements and under inverses of units of $`B`.
+* {forward}`Subalgebra.mem_lmulCentralizer_of_forall_smul_mem`,
+  {forward}`Subalgebra.map_mem_lmulCentralizer_of_mapsTo_eq_zero`: regular-multiple and density
+  criteria for membership in $`\operatorname{lmulCentralizer}(R, \mathcal{F})`.
+* {forward}`Subalgebra.exists_pow_mul_eq_pow_mul_mem_lmulCentralizer_iff`: characterizes
+  $`E^h \cdot a = \tau^m \cdot y` ($`y \in \operatorname{lmulCentralizer}(S, \mathcal{F})`) as
+  $`a = \tau^m \cdot s` ($`s \in S`).
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicHodge/Kisin/Bicommutant.lean` (`New.Lift.Chart.bicommutant`,
-`New.Lift.Chart.mem_bicommutant_iff`, `New.Lift.Chart.extendToBPlus_mul`,
-`New.Lift.Chart.mem_bicommutant_of_mul`, `New.Lift.Chart.exists_bicommutant_mul_eq_one`,
-`New.Lift.Chart.extendedCoord_oneIndex_eq_self`,
-`New.Lift.Chart.smul_extendToBPlus_mem_bicommutant`), and
-`src/Lib/PadicHodge/RadiusLemma.lean` (`New.Lift.Chart.tau_pow_dvd_of_dvd_E_pow_mul`),
-generalized to arbitrary algebras and endomorphism families.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicHodge/Kisin/Bicommutant.lean][Bicommutant]
+([New.Lift.Chart.bicommutant][Bicommutant-89], its membership characterization, its
+multiplicativity lemma for the extension to the B-plus ring, its lemma on membership via
+multiplication, its lemma on inverses in the bicommutant, its lemma that the extended coordinate at
+the unit index is the identity, its lemma on scalar multiples of extensions lying in the
+bicommutant), and [src/Lib/PadicHodge/RadiusLemma.lean][RadiusLemma] (the
+source's divisibility lemma for powers of tau), generalized to arbitrary algebras and endomorphism
+families.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Bicommutant]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/Bicommutant.lean
+[RadiusLemma]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/RadiusLemma.lean
+[Bicommutant-89]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/Bicommutant.lean#L89
 -/
 
 public section
@@ -65,13 +77,13 @@ section Semiring
 variable (R : Type*) {B : Type*} [CommSemiring R] [Semiring B] [Algebra R B]
   {ℱ : Set (Module.End R B)}
 
-/-- The `R`-subalgebra of `B` consisting of elements whose left multiplication commutes with every
-`R`-linear endomorphism in `ℱ`. -/
+/-- The {lean}`R`-subalgebra of {lean}`B` consisting of elements whose left multiplication commutes
+with every {lean}`R`-linear endomorphism in {lean}`ℱ`. -/
 def lmulCentralizer (ℱ : Set (Module.End R B)) : Subalgebra R B :=
   (centralizer R ℱ).comap (Algebra.lmul R B)
 
-/-- An element `y : B` lies in `lmulCentralizer R ℱ` if and only if `G (y * x) = y * G x` for
-every `G ∈ ℱ` and `x : B`. -/
+/-- An element $`y : B` lies in {lean}`lmulCentralizer R ℱ` if and only if
+$`G(y \cdot x) = y \cdot G(x)` for every $`G \in \mathcal{F}` and $`x : B`. -/
 theorem mem_lmulCentralizer_iff {y : B} :
     y ∈ lmulCentralizer R ℱ ↔ ∀ G ∈ ℱ, ∀ x : B, G (y * x) = y * G x := by
   simp only [lmulCentralizer, mem_comap, mem_centralizer_iff, LinearMap.ext_iff,
@@ -81,31 +93,33 @@ theorem mem_lmulCentralizer_iff {y : B} :
 theorem lmulCentralizer_anti : Antitone (lmulCentralizer R (B := B)) :=
   fun _ _ h _ hy ↦ centralizer_le R _ _ h hy
 
-/-- Every `G ∈ ℱ` acts on `lmulCentralizer R ℱ` by right multiplication by `G 1`. -/
+/-- Every $`G \in \mathcal{F}` acts on {lean}`lmulCentralizer R ℱ` by right multiplication by
+{lean}`G 1`. -/
 theorem apply_eq_mul_apply_one_of_mem_lmulCentralizer {y : B} (hy : y ∈ lmulCentralizer R ℱ)
     {G : Module.End R B} (hG : G ∈ ℱ) : G y = y * G 1 := by
   simpa only [mul_one] using (mem_lmulCentralizer_iff R).mp hy G hG 1
 
-/-- Every `G ∈ ℱ` fixing `1` fixes `lmulCentralizer R ℱ` pointwise. -/
+/-- Every $`G \in \mathcal{F}` fixing $`1` fixes {lean}`lmulCentralizer R ℱ` pointwise. -/
 theorem apply_eq_self_of_mem_lmulCentralizer {y : B} (hy : y ∈ lmulCentralizer R ℱ)
     {G : Module.End R B} (hG : G ∈ ℱ) (hG1 : G 1 = 1) : G y = y := by
   rw [apply_eq_mul_apply_one_of_mem_lmulCentralizer R hy hG, hG1, mul_one]
 
-/-- An endomorphism `G ∈ ℱ` upgraded to a `(lmulCentralizer R ℱ)`-linear endomorphism of `B`. -/
+/-- An endomorphism $`G \in \mathcal{F}` upgraded to a {lean}`(lmulCentralizer R ℱ)`-linear
+endomorphism of {lean}`B`. -/
 def lmulCentralizerEnd {G : Module.End R B} (hG : G ∈ ℱ) :
     Module.End (lmulCentralizer R ℱ) B where
   toFun := G
   map_add' := G.map_add
   map_smul' y x := (mem_lmulCentralizer_iff R).mp y.property G hG x
 
-/-- Evaluating `lmulCentralizerEnd R hG` agrees with `G`. -/
+/-- Evaluating {lean}`lmulCentralizerEnd R hG` agrees with {lean}`G`. -/
 @[simp]
 theorem lmulCentralizerEnd_apply {G : Module.End R B} (hG : G ∈ ℱ) (x : B) :
     lmulCentralizerEnd R hG x = G x :=
   (rfl)
 
-/-- If `v ∈ lmulCentralizer R ℱ` is left-regular and `v * u ∈ lmulCentralizer R ℱ`, then
-`u ∈ lmulCentralizer R ℱ`. -/
+/-- If {lean}`v ∈ lmulCentralizer R ℱ` is left-regular and {lean}`v * u ∈ lmulCentralizer R ℱ`, then
+{lean}`u ∈ lmulCentralizer R ℱ`. -/
 theorem mem_lmulCentralizer_of_isLeftRegular_mul {u v : B} (hv : v ∈ lmulCentralizer R ℱ)
     (hv_reg : IsLeftRegular v) (hvu : v * u ∈ lmulCentralizer R ℱ) :
     u ∈ lmulCentralizer R ℱ := by
@@ -115,14 +129,14 @@ theorem mem_lmulCentralizer_of_isLeftRegular_mul {u v : B} (hv : v ∈ lmulCentr
   dsimp only
   rw [← hv G hG (u * x), ← mul_assoc, hvu G hG x, mul_assoc]
 
-/-- If a unit `u : Bˣ` lies in `lmulCentralizer R ℱ`, then so does its inverse `u⁻¹`. -/
+/-- If a unit $`u : B^x` lies in {lean}`lmulCentralizer R ℱ`, then so does its inverse $`u^{-1}`. -/
 theorem inv_mem_lmulCentralizer {u : Bˣ} (hu : (u : B) ∈ lmulCentralizer R ℱ) :
     (↑u⁻¹ : B) ∈ lmulCentralizer R ℱ :=
   mem_lmulCentralizer_of_isLeftRegular_mul R hu u.isUnit.isRegular.left
     (by simpa only [Units.mul_inv] using one_mem (lmulCentralizer R ℱ))
 
-/-- An element of `lmulCentralizer R ℱ` is a unit of `lmulCentralizer R ℱ` if and only if it is a
-unit of `B`. -/
+/-- An element of {lean}`lmulCentralizer R ℱ` is a unit of {lean}`lmulCentralizer R ℱ` if and only
+if it is a unit of {lean}`B`. -/
 theorem isUnit_lmulCentralizer_iff {y : lmulCentralizer R ℱ} : IsUnit y ↔ IsUnit (y : B) := by
   refine ⟨IsUnit.map (lmulCentralizer R ℱ).val, fun ⟨u, hu⟩ ↦ ?_⟩
   refine ⟨⟨y, ⟨↑u⁻¹, inv_mem_lmulCentralizer R (hu ▸ y.property)⟩,
@@ -130,8 +144,9 @@ theorem isUnit_lmulCentralizer_iff {y : lmulCentralizer R ℱ} : IsUnit y ↔ Is
   · simpa only [MulMemClass.coe_mul, OneMemClass.coe_one, ← hu] using u.mul_inv
   · simpa only [MulMemClass.coe_mul, OneMemClass.coe_one, ← hu] using u.inv_mul
 
-/-- If every `x : B` has an `R`-regular scalar multiple in `A`, then `y ∈ lmulCentralizer R ℱ`
-follows from checking `G (y * w) = y * G w` for all `G ∈ ℱ` and `w ∈ A`. -/
+/-- If every $`x : B` has an {lean}`R`-regular scalar multiple in {lean}`A`, then
+{lean}`y ∈ lmulCentralizer R ℱ` follows from checking $`G(y \cdot w) = y \cdot G(w)` for all
+$`G \in \mathcal{F}` and $`w \in A`. -/
 theorem mem_lmulCentralizer_of_forall_smul_mem {A : Set B}
     (hA : ∀ x : B, ∃ r : R, IsSMulRegular B r ∧ r • x ∈ A) {y : B}
     (hy : ∀ G ∈ ℱ, ∀ w ∈ A, G (y * w) = y * G w) : y ∈ lmulCentralizer R ℱ := by
@@ -149,11 +164,12 @@ section Ring
 variable (R : Type*) {B S : Type*} [CommSemiring R] [Ring B] [Algebra R B]
   [SetLike S B] [MulMemClass S B] [AddSubgroupClass S B]
 
-/-- Density criterion for `lmulCentralizer R ℱ`: let `A` be a subset of `B` closed under
-multiplication and subtraction such that every element of `B` has an `R`-regular scalar multiple in
-`A`, and let `ℱ` consist of `A`-preserving endomorphisms. If an `A`-preserving additive map
-`T : B →+ B` sends a subset `A₀` into `lmulCentralizer R ℱ` and every `A`-preserving additive map
-vanishing on `A₀` vanishes everywhere, then `T` takes all its values in `lmulCentralizer R ℱ`. -/
+/-- Density criterion for {lean}`lmulCentralizer R ℱ`: let {lean}`A` be a subset of {lean}`B` closed
+under multiplication and subtraction such that every element of {lean}`B` has an {lean}`R`-regular
+scalar multiple in {lean}`A`, and let {lean}`ℱ` consist of {lean}`A`-preserving endomorphisms. If an
+{lean}`A`-preserving additive map {lean}`T : B →+ B` sends a subset {lean}`A₀` into
+{lean}`lmulCentralizer R ℱ` and every {lean}`A`-preserving additive map vanishing on {lean}`A₀`
+vanishes everywhere, then {lean}`T` takes all its values in {lean}`lmulCentralizer R ℱ`. -/
 theorem map_mem_lmulCentralizer_of_mapsTo_eq_zero {ℱ : Set (Module.End R B)} {A : S}
     (hA : ∀ x : B, ∃ r : R, IsSMulRegular B r ∧ r • x ∈ A)
     (hℱ : ∀ G ∈ ℱ, Set.MapsTo G (A : Set B) (A : Set B))
@@ -175,12 +191,14 @@ theorem map_mem_lmulCentralizer_of_mapsTo_eq_zero {ℱ : Set (Module.End R B)} {
 
 end Ring
 
-/-- Factorization criterion for `lmulCentralizer S ℱ` in a scalar tower `S → R → B` with `R → B`
-injective (`hinj`), `E ∈ S` and `τ ∈ R` left-regular in `B` (`hE`, `hτ`), single-step divisibility
-descent `τ ∣ E ^ h * x` in `B` implies `τ ∣ x` in `R` (`hdvd_step`), and an endomorphism `P ∈ ℱ`
-(`hP`) fixing `1` (`hP1`) that sends `R` into `S` via `r : R → S` (`hPr`): there exist `h : ℕ` and
-`y ∈ lmulCentralizer S ℱ` with `E ^ h * a = τ ^ m * y` in `B` if and only if `a = τ ^ m * s` in `R`
-for some `s : S`. -/
+/-- Factorization criterion for {lean}`lmulCentralizer S ℱ` in a scalar tower $`S \to R \to B` with
+$`R \to B` injective ({lean}`hinj`), $`E \in S` and $`\tau \in R` left-regular in {lean}`B`
+({lean}`hE`, {lean}`hτ`), single-step divisibility descent $`\tau \mid E^h \cdot x` in {lean}`B`
+implies $`\tau \mid x` in {lean}`R` ({lean}`hdvd_step`), and an endomorphism $`P \in \mathcal{F}`
+({lean}`hP`) fixing $`1` ({lean}`hP1`) that sends {lean}`R` into {lean}`S` via $`r : R \to S`
+({lean}`hPr`): there exist $`h : \mathbb{N}` and
+$`y \in \operatorname{lmulCentralizer}(S, \mathcal{F})` with $`E^h \cdot a = \tau^m \cdot y` in
+{lean}`B` if and only if $`a = \tau^m \cdot s` in {lean}`R` for some $`s : S`. -/
 theorem exists_pow_mul_eq_pow_mul_mem_lmulCentralizer_iff
     {S R B : Type*} [CommSemiring S] [CommSemiring R] [CommSemiring B]
     [Algebra S R] [Algebra S B] [Algebra R B] [IsScalarTower S R B]

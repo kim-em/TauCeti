@@ -8,32 +8,38 @@ module
 public import Mathlib.Algebra.Algebra.Hom
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Polynomial.AlgebraMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elements with prescribed values under finitely many algebra maps
 
-Let `η t : A →ₐ[R] R` (`t ∈ T`, finite) be algebra maps to the base ring and `a ∈ A`. The values
-`η t' (P(a)) = P(η t' a)` of a polynomial in `a` interpolate: if `∏_{t' ≠ t} (η t a - η t' a)`
-divides `C`, a multiple of `∏_{t' ≠ t} (a - η t' a)` takes the value `C` under `η t` and `0` under
-every other `η t'` (`TauCeti.exists_forall_algHom_apply_eq_ite_of_prod_sub_dvd`). In Ribet's
-method these elements of a group algebra cut out one character among several up to the constant
-`C`.
+Let $`\eta t`, an $`R`-algebra homomorphism from $`A` to $`R`, ($`t \in T`, finite) be algebra maps
+to the base ring and $`a \in A`. The values $`\eta t' (P(a)) = P(\eta t' a)` of a polynomial in $`a`
+interpolate: if $`\prod_{t' \ne t} (\eta t a - \eta t' a)` divides $`C`, a multiple of
+$`\prod_{t' \ne t} (a - \eta t' a)` takes the value $`C` under $`\eta t` and $`0` under every other
+$`\eta t'` ({forward}`TauCeti.exists_forall_algHom_apply_eq_ite_of_prod_sub_dvd`). In Ribet's method
+these elements of a group algebra cut out one character among several up to the constant $`C`.
 
 ## Provenance
 
-The statement follows `New.Selmer.exists_apply_eq_ite_of_prod_dvd` in grh-lean
-(https://github.com/lsernau/grh-lean, at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), used in the file
-`src/New/Congruences/FirstOrder/RibetLemma.lean`.
+The statement follows the source's interpolation lemma for algebra maps in grh-lean
+(https://github.com/lsernau/grh-lean, at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), used in the file [src/New/Congruences/FirstOrder/RibetLemma.lean][RibetLemma].
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[RibetLemma]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/RibetLemma.lean
 -/
 
 public section
 
 namespace TauCeti
 
-/-- Let `η t : A →ₐ[R] R` (`t ∈ T`) be finitely many algebra maps and `a ∈ A`. If
-`∏_{t' ≠ t} (η t a - η t' a)` divides `C`, some `q ∈ A` has `η t q = C` and `η t' q = 0` for
-every `t' ≠ t`. -/
+/-- Let {lean}`η t : A →ₐ[R] R` ($`t \in T`) be finitely many algebra maps and $`a \in A`. If
+$`\prod_{t' \ne t} (\eta t a - \eta t' a)` divides {lean}`C`, some $`q \in A` has $`\eta t q = C`
+and $`\eta t' q = 0` for every $`t' \ne t`. -/
 theorem exists_forall_algHom_apply_eq_ite_of_prod_sub_dvd {R A T : Type*} [CommRing R] [Semiring A]
     [Algebra R A] [Fintype T] [DecidableEq T] (η : T → A →ₐ[R] R) (a : A) {t : T} {C : R}
     (h : ∏ t' ∈ {t}ᶜ, (η t a - η t' a) ∣ C) :

@@ -9,16 +9,18 @@ public import Mathlib.RingTheory.IsAdjoinRoot
 public import TauCeti.Algebra.Algebra.Frobenius.AdjoinRoot.DualBasis
 public import TauCeti.Algebra.Algebra.Frobenius.Coalgebra.Transport
 
+set_option doc.verso true
+
 /-!
 # Coefficient pairings for monic root presentations
 
-An `IsAdjoinRootMonic S f` presentation carries the last-coefficient functional of
-`AdjoinRoot f` to `S`. Its multiplication pairing is perfect, and the trace-dual
-power basis consists of the evaluated Horner tails of `f`.
+An {name}`IsAdjoinRootMonic` (for $`S` and $`f`) presentation carries the last-coefficient
+functional of {name}`AdjoinRoot` $`f` to $`S`. Its multiplication pairing is perfect, and the
+trace-dual power basis consists of the evaluated Horner tails of $`f`.
 
 These transports supply relative pairings in towers of monic algebra extensions,
 including extensions of symmetric polynomial rings. The quotient duality is developed in
-`TauCeti.Algebra.Algebra.Frobenius.AdjoinRoot.DualBasis`.
+{module}`TauCeti.Algebra.Algebra.Frobenius.AdjoinRoot.DualBasis`.
 -/
 
 public section

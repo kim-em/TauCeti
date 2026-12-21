@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Algebra.Equiv
 public import Mathlib.Algebra.Ring.Action.ConjAct
 public import Mathlib.GroupTheory.QuotientGroup.Basic
 
+set_option doc.verso true
+
 /-!
 # Outer automorphisms of an algebra
 
@@ -17,8 +19,9 @@ The quotient is the group of outer algebra automorphisms. In particular, an acti
 whose multiplication law holds only up to inner conjugation becomes an ordinary
 action in this quotient, as happens for the endomorphism algebra in Clifford theory.
 
-The inner subgroup uses Mathlib's `MulSemiringAction.toAlgAut` for the conjugation
-action of `ConjAct Aˣ`; the quotient uses the native `QuotientGroup` construction.
+The inner subgroup uses Mathlib's {name}`MulSemiringAction.toAlgAut` for the conjugation action of
+$`\operatorname{ConjAct}(A^\times)`; the quotient uses the native
+{name}`QuotientGroup.Quotient.group` construction.
 -/
 
 public section

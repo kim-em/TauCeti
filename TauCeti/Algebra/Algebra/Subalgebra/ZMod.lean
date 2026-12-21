@@ -7,22 +7,28 @@ module
 
 public import Mathlib.Algebra.Algebra.Subalgebra.Basic
 public import Mathlib.Data.ZMod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Subrings of a `ZMod n`-algebra are subalgebras
+# Subrings of a {forward_lean}`ZMod n`-algebra are subalgebras
 
-Every element of `ZMod n` is the image of an integer, so in a `ZMod n`-algebra `A` the image of
-`ZMod n` consists of integer multiples of `1`, and every subring of `A` is a `ZMod n`-subalgebra.
-This is the analogue for `ZMod n` of Mathlib's `subalgebraOfSubring`, which treats `ℤ`.
+Every element of {forward_lean}`ZMod n` is the image of an integer, so in a
+{forward_lean}`ZMod n`-algebra $`A` the image of {forward_lean}`ZMod n` consists of integer
+multiples of $`1`, and every subring of $`A` is a {forward_lean}`ZMod n`-subalgebra. This is the
+analogue for {forward_lean}`ZMod n` of Mathlib's {name}`subalgebraOfSubring`, which treats
+$`\mathbb{Z}`.
 
 ## Main definitions
 
-* `Subring.toZModSubalgebra`: a subring of a `ZMod n`-algebra, as a `ZMod n`-subalgebra.
+* {forward}`Subring.toZModSubalgebra`: a subring of a {forward_lean}`ZMod n`-algebra, as a
+  {forward_lean}`ZMod n`-subalgebra.
 
 ## Main results
 
-* `Subring.toSubring_toZModSubalgebra`: its underlying subring is the original subring.
-* `Subring.mem_toZModSubalgebra`: it has the same elements.
+* {forward}`Subring.toSubring_toZModSubalgebra`: its underlying subring is the original subring.
+* {forward}`Subring.mem_toZModSubalgebra`: it has the same elements.
 -/
 
 public section
@@ -32,8 +38,8 @@ namespace Subring
 variable {n : ℕ} {A : Type*} [Ring A] [Algebra (ZMod n) A]
 
 variable (n) in
-/-- A subring of a `ZMod n`-algebra, as a `ZMod n`-subalgebra: it contains the image of every
-integer, hence of every element of `ZMod n`. -/
+/-- A subring of a {lean}`ZMod n`-algebra, as a {lean}`ZMod n`-subalgebra: it contains the image of
+every integer, hence of every element of {lean}`ZMod n`. -/
 def toZModSubalgebra (S : Subring A) : Subalgebra (ZMod n) A :=
   { S with
     algebraMap_mem' r := by

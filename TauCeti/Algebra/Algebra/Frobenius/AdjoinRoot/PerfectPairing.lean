@@ -9,19 +9,22 @@ public import TauCeti.Algebra.Algebra.Frobenius.AdjoinRoot.Basic
 public import TauCeti.LinearAlgebra.PerfectPairing.Basis
 import Mathlib.LinearAlgebra.Matrix.Block
 
+set_option doc.verso true
+
 /-!
 # Perfect coefficient-extraction pairings on monic polynomial quotients
 
-For a monic polynomial `g` over any commutative ring, extracting the last coefficient
-of the remainder gives a perfect trace pairing on `AdjoinRoot g`. In the power basis
+For a monic polynomial $`g` over any commutative ring, extracting the last coefficient
+of the remainder gives a perfect trace pairing on {name}`AdjoinRoot` $`g`. In the power basis
 and the reversed power basis its matrix is lower triangular with diagonal entries one.
 This supplies the perfectness needed to reconstruct the Frobenius coalgebra, including
 over the integers and over rings with zero divisors. Nondegeneracy alone would not suffice.
 
-The trace is the existing `AdjoinRoot.lastCoeff` from
-`TauCeti.Algebra.Algebra.Frobenius.AdjoinRoot.Basic`. Its perfectness supplies the hypothesis
-of the trace-to-coalgebra construction `LinearMap.frobeniusCoalgebra`. Its compatibility
-with coefficient maps and base change is proved in the same basic module.
+The trace is the existing {name}`AdjoinRoot.lastCoeff` from
+{module}`TauCeti.Algebra.Algebra.Frobenius.AdjoinRoot.Basic`. Its perfectness supplies the
+hypothesis of the trace-to-coalgebra construction
+{name (scope := "TauCeti.Algebra.Algebra.Frobenius.Coalgebra.Basic")}`LinearMap.frobeniusCoalgebra`.
+Its compatibility with coefficient maps and base change is proved in the same basic module.
 -/
 
 public section

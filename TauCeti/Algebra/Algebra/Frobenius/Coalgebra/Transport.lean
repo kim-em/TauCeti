@@ -12,6 +12,9 @@ public import Mathlib.RingTheory.Coalgebra.TensorProduct
 public import Mathlib.RingTheory.TensorProduct.Finite
 public import TauCeti.Algebra.Algebra.Frobenius.Coalgebra.Handle
 public import TauCeti.Algebra.Coalgebra.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport, tensor products, and scalar extension of Frobenius coalgebras
@@ -19,32 +22,39 @@ public import TauCeti.Algebra.Coalgebra.BaseChange
 Shows that the Frobenius coalgebra interface, reconstructed coproducts, dual bases, and handle
 elements are compatible with multiplicative coalgebra maps, algebra equivalences, tensor products,
 and scalar extensions. Any surjective multiplicative coalgebra homomorphism (preserving counit and
-comultiplication) pushes `Coalgebra.IsFrobenius` forward, any multiplicative coalgebra homomorphism
-intertwines `Coalgebra.handleOp`, any unital multiplicative coalgebra homomorphism preserves
-`Coalgebra.handleElem`, and any counit-preserving `e : A ≃ₐ[R] B` between Frobenius coalgebras
-upgrades to `e.toFrobeniusCoalgEquiv : A ≃ₗc[R] B`. For an `R`-algebra `S`, a Frobenius
-`S`-coalgebra `A`, and a Frobenius `R`-coalgebra `B`, `A ⊗[R] B` satisfies
-`Coalgebra.IsFrobenius S (A ⊗[R] B)` (covering both `S = R` and `A = S`), compatibly with
-`TensorProduct.dualDistrib`, `Module.Dual.baseChange`, `LinearMap.frobeniusCoalgebra`,
-`LinearMap.traceDualBasis`, and `Coalgebra.handleElem`.
+comultiplication) pushes {name}`Coalgebra.IsFrobenius` forward, any multiplicative coalgebra
+homomorphism intertwines {name}`Coalgebra.handleOp`, any unital multiplicative coalgebra
+homomorphism preserves {name}`Coalgebra.handleElem`, and any counit-preserving an $`R`-algebra
+equivalence $`e` from $`A` to $`B` between Frobenius coalgebras upgrades to an $`R`-coalgebra
+equivalence from $`A` to $`B`, {forward}`AlgEquiv.toFrobeniusCoalgEquiv`. For an $`R`-algebra
+$`S`, a Frobenius $`S`-coalgebra $`A`,
+and a Frobenius $`R`-coalgebra $`B`, $`A \otimes_{R} B` satisfies {name}`Coalgebra.IsFrobenius` over
+$`S` for $`A \otimes_{R} B` (covering both $`S = R` and $`A = S`), compatibly with
+{name}`TensorProduct.dualDistrib`, {name}`Module.Dual.baseChange`,
+{name}`LinearMap.frobeniusCoalgebra`, {name}`LinearMap.traceDualBasis`, and
+{name}`Coalgebra.handleElem`.
 
 ## Main definitions and results
 
-* `AlgEquiv.toFrobeniusCoalgEquiv`, `LinearMap.frobeniusCoalgEquivOfAlgEquiv`,
-  `TensorProduct.instIsFrobenius`.
-* `Coalgebra.IsFrobenius.of_surjective`, `Coalgebra.map_handleOp`, `Coalgebra.map_handleElem`,
-  `LinearMap.isPerfPair_mul_compr₂_comp_iff`, `LinearMap.traceDualBasis_map`.
-* `Coalgebra.handleOp_tensorProduct_tmul`, `Coalgebra.handleElem_tensorProduct`,
-  `Coalgebra.handleElem_baseChange`, `LinearMap.isPerfPair_mul_compr₂_dualDistrib_tmul`,
-  `LinearMap.frobeniusCoalgebra_dualDistrib_tmul`, `LinearMap.traceDualBasis_tensorProduct`,
-  `LinearMap.isPerfPair_mul_compr₂_dualBaseChange`, `LinearMap.frobeniusCoalgebra_dualBaseChange`,
-  `LinearMap.traceDualBasis_baseChange`.
+* {forward}`AlgEquiv.toFrobeniusCoalgEquiv`, {forward}`LinearMap.frobeniusCoalgEquivOfAlgEquiv`,
+  {forward}`TensorProduct.instIsFrobenius`.
+* {forward}`Coalgebra.IsFrobenius.of_surjective`, {forward}`Coalgebra.map_handleOp`,
+  {forward}`Coalgebra.map_handleElem`, {forward}`LinearMap.isPerfPair_mul_compr₂_comp_iff`,
+  {forward}`LinearMap.traceDualBasis_map`.
+* {forward}`Coalgebra.handleOp_tensorProduct_tmul`, {forward}`Coalgebra.handleElem_tensorProduct`,
+  {forward}`Coalgebra.handleElem_baseChange`,
+  {forward}`LinearMap.isPerfPair_mul_compr₂_dualDistrib_tmul`,
+  {forward}`LinearMap.frobeniusCoalgebra_dualDistrib_tmul`,
+  {forward}`LinearMap.traceDualBasis_tensorProduct`,
+  {forward}`LinearMap.isPerfPair_mul_compr₂_dualBaseChange`,
+  {forward}`LinearMap.frobeniusCoalgebra_dualBaseChange`,
+  {forward}`LinearMap.traceDualBasis_baseChange`.
 
 ## References
 
-* J. Kock, *Frobenius Algebras and 2D Topological Quantum Field Theories*, §§2.3–2.4.
-* F. Goertz, L. Marino, P. Wedrich, *Monoidal 2-categories from foam evaluation*,
-  `arXiv:2602.11120v1`, §§2–3.
+* J. Kock, _Frobenius Algebras and 2D Topological Quantum Field Theories_, §§2.3–2.4.
+* F. Goertz, L. Marino, P. Wedrich, _Monoidal 2-categories from foam evaluation_,
+  [arXiv:2602.11120v1](https://arxiv.org/abs/2602.11120v1), §§2–3.
 -/
 
 public section
@@ -64,7 +74,7 @@ variable {R A B F : Type*} [CommSemiring R]
   [CoalgHomClass F R A B]
 
 /-- A surjective multiplicative coalgebra homomorphism (preserving counit and comultiplication)
-pushes `Coalgebra.IsFrobenius` forward. -/
+pushes {name}`Coalgebra.IsFrobenius` forward. -/
 theorem Coalgebra.IsFrobenius.of_surjective [Coalgebra.IsFrobenius R A] (f : F)
     (hf : Function.Surjective f) : Coalgebra.IsFrobenius R B := by
   let φ : A →ₗ[R] B := LinearMap.ofClass f
@@ -143,9 +153,9 @@ private theorem toFrobeniusCoalgEquiv_map_comp_comul :
   rw [hmap, Coalgebra.IsFrobenius.lid_rTensor_counit_mulLeft_comul, map_mul, e.apply_symm_apply]
   rfl
 
-/-- **A counit-preserving algebra isomorphism between Frobenius coalgebras is a coalgebra
-isomorphism**: without assuming commutativity of `A` or `B`, preserving multiplication and counit
-forces preservation of comultiplication. -/
+/-- *A counit-preserving algebra isomorphism between Frobenius coalgebras is a coalgebra
+isomorphism*: without assuming commutativity of {lean}`A` or {lean}`B`, preserving multiplication
+and counit forces preservation of comultiplication. -/
 def toFrobeniusCoalgEquiv : A ≃ₗc[R] B :=
   { e.toLinearEquiv with
     counit_comp := LinearMap.ext he, map_comp_comul := toFrobeniusCoalgEquiv_map_comp_comul e he }
@@ -173,7 +183,7 @@ theorem map_handleOp_of_counit_eq (a : A) :
   induction Coalgebra.comul (R := R) a using TensorProduct.inductionOn <;> simp_all [map_mul]
 
 /-- A counit-preserving algebra isomorphism between Frobenius coalgebras maps the handle element of
-`A` to that of `B`. -/
+{lean}`A` to that of {lean}`B`. -/
 theorem map_handleElem_of_counit_eq : e (Coalgebra.handleElem R A) = Coalgebra.handleElem R B := by
   simpa using e.map_handleOp_of_counit_eq he 1
 
@@ -203,7 +213,7 @@ section FiniteProjective
 variable [Module.Finite R B] [Module.Projective R B]
 
 /-- Reconstructing Frobenius coalgebras before and after pulling a perfect trace back along an
-algebra equivalence `e : A ≃ₐ[R] B` makes `e` a coalgebra equivalence. -/
+algebra equivalence {lean}`e : A ≃ₐ[R] B` makes {lean}`e` a coalgebra equivalence. -/
 def frobeniusCoalgEquivOfAlgEquiv :
     letI : Module.Finite R A := .equiv e.symm.toLinearEquiv
     letI : Module.Projective R A := .of_equiv e.symm.toLinearEquiv
@@ -273,10 +283,11 @@ private theorem TensorProduct.isFrobenius_right_tmul [SMulCommClass R S A] (a₁
     induction Coalgebra.comul (R := R) b₂ using TensorProduct.inductionOn <;> simp_all [tmul_add]
   | add u v hu hv => simp only [tmul_add, add_tmul, map_add, hu, hv]
 
-/-- **Heterogeneous tensor product of Frobenius coalgebras.** If `S` is a commutative `R`-algebra,
-`A` is an `S`-Frobenius algebra-coalgebra, and `B` is an `R`-Frobenius algebra-coalgebra, then
-`A ⊗[R] B` satisfies `Coalgebra.IsFrobenius S (A ⊗[R] B)`. Setting `S = R` gives tensor products
-over `R`; setting `A = S` gives scalar extension `S ⊗[R] B`. -/
+/-- *Heterogeneous tensor product of Frobenius coalgebras.* If {lean}`S` is a commutative
+{lean}`R`-algebra, {lean}`A` is an {lean}`S`-Frobenius algebra-coalgebra, and {lean}`B` is an
+{lean}`R`-Frobenius algebra-coalgebra, then $`A \otimes_{R} B` satisfies
+{lean}`Coalgebra.IsFrobenius S (A ⊗[R] B)`. Setting $`S = R` gives tensor products over {lean}`R`;
+setting $`A = S` gives scalar extension $`S \otimes_{R} B`. -/
 instance TensorProduct.instIsFrobenius [Coalgebra.IsFrobenius S A] [Coalgebra.IsFrobenius R B] :
     Coalgebra.IsFrobenius S (A ⊗[R] B) := by
   have : SMulCommClass R S A := IsScalarTower.to_smulCommClass
@@ -290,7 +301,7 @@ instance TensorProduct.instIsFrobenius [Coalgebra.IsFrobenius S A] [Coalgebra.Is
     | add u v hu hv => simp only [tmul_add, map_add, hu, hv]
   | add u v hu hv => simp only [add_tmul, map_add, hu, hv]
 
-/-- The handle operator on `A ⊗[R] B` acts factorwise on pure tensors. -/
+/-- The handle operator on $`A \otimes_{R} B` acts factorwise on pure tensors. -/
 @[simp] theorem Coalgebra.handleOp_tensorProduct_tmul (a : A) (b : B) :
     haveI : SMulCommClass R S A := IsScalarTower.to_smulCommClass
     handleOp S (A ⊗[R] B) (a ⊗ₜ[R] b) = handleOp S A a ⊗ₜ[R] handleOp R B b := by
@@ -305,7 +316,8 @@ end HetNonUnital
 
 namespace Coalgebra
 
-/-- The handle element of `A ⊗[R] B` is the pure tensor of the handle elements of `A` and `B`. -/
+/-- The handle element of $`A \otimes_{R} B` is the pure tensor of the handle elements of {lean}`A`
+and {lean}`B`. -/
 @[simp] theorem handleElem_tensorProduct {R S A B : Type*} [CommSemiring R] [CommSemiring S]
     [Algebra R S] [NonAssocSemiring A] [Module R A] [Module S A] [IsScalarTower R S A]
     [SMulCommClass R A A] [IsScalarTower R A A] [SMulCommClass S A A] [IsScalarTower S A A]
@@ -317,7 +329,8 @@ namespace Coalgebra
   rw [← handleOp_one, Algebra.TensorProduct.one_def, handleOp_tensorProduct_tmul, handleOp_one,
     handleOp_one]
 
-/-- Extending scalars from `R` to `S` maps the handle element of `B` to `1 ⊗ₜ handleElem R B`. -/
+/-- Extending scalars from {lean}`R` to {lean}`S` maps the handle element of {lean}`B` to
+{lean}`(1 ⊗ₜ handleElem R B : S ⊗[R] B)`. -/
 theorem handleElem_baseChange {R S B : Type*} [CommSemiring R] [CommSemiring S] [Algebra R S]
     [NonAssocSemiring B] [Module R B] [SMulCommClass R B B] [IsScalarTower R B B]
     [CoalgebraStruct R B] : handleElem S (S ⊗[R] B) = 1 ⊗ₜ[R] handleElem R B := by
@@ -342,16 +355,17 @@ private theorem counit_tensorProduct_frobeniusCoalgebra :
   let := frobeniusCoalgebra εA; let := frobeniusCoalgebra εB
   simp [TensorProduct.counit_eq_dualDistrib]
 
-/-- The tensor product of two perfect traces on finite projective commutative `R`-algebras gives a
-perfect trace pairing on `A ⊗[R] B`. -/
+/-- The tensor product of two perfect traces on finite projective commutative {lean}`R`-algebras
+gives a perfect trace pairing on $`A \otimes_{R} B`. -/
 instance isPerfPair_mul_compr₂_dualDistrib_tmul :
     ((mul R (A ⊗[R] B)).compr₂ (TensorProduct.dualDistrib R A B (εA ⊗ₜ[R] εB))).IsPerfPair := by
   let := frobeniusCoalgebra εA; let := frobeniusCoalgebra εB
   have := frobeniusCoalgebra_isFrobenius εA; have := frobeniusCoalgebra_isFrobenius εB
   exact counit_tensorProduct_frobeniusCoalgebra εA εB ▸ inferInstance
 
-/-- Reconstructing the Frobenius coalgebra of `A ⊗[R] B` from `dualDistrib R A B (εA ⊗ₜ εB)` yields
-the tensor product of the Frobenius coalgebras reconstructed from `εA` and `εB`. -/
+/-- Reconstructing the Frobenius coalgebra of $`A \otimes_{R} B` from
+{lean}`dualDistrib R A B (εA ⊗ₜ εB)` yields the tensor product of the Frobenius coalgebras
+reconstructed from {lean}`εA` and {lean}`εB`. -/
 theorem frobeniusCoalgebra_dualDistrib_tmul :
     frobeniusCoalgebra (TensorProduct.dualDistrib R A B (εA ⊗ₜ[R] εB)) =
       (letI := frobeniusCoalgebra εA; letI := frobeniusCoalgebra εB
@@ -395,15 +409,16 @@ private theorem counit_baseChange_frobeniusCoalgebra :
       Module.Dual.baseChange S ε := by
   let := frobeniusCoalgebra ε; simp [TensorProduct.counit_baseChange_eq_dualBaseChange]
 
-/-- Extending a perfect trace on a finite projective commutative `R`-algebra `B` along `S` via
-`Module.Dual.baseChange S` gives a perfect trace pairing on `S ⊗[R] B`. -/
+/-- Extending a perfect trace on a finite projective commutative {lean}`R`-algebra {lean}`B` along
+{lean}`S` via {lean}`Module.Dual.baseChange S ε` gives a perfect trace pairing on
+$`S \otimes_{R} B`. -/
 instance isPerfPair_mul_compr₂_dualBaseChange :
     ((mul S (S ⊗[R] B)).compr₂ (Module.Dual.baseChange S ε)).IsPerfPair := by
   let := frobeniusCoalgebra ε; have := frobeniusCoalgebra_isFrobenius ε
   exact counit_baseChange_frobeniusCoalgebra S ε ▸ inferInstance
 
-/-- Reconstructing the Frobenius `S`-coalgebra of `S ⊗[R] B` from `Module.Dual.baseChange S ε`
-yields the scalar extension of `ε.frobeniusCoalgebra`. -/
+/-- Reconstructing the Frobenius {lean}`S`-coalgebra of $`S \otimes_{R} B` from
+{lean}`Module.Dual.baseChange S ε` yields the scalar extension of {lean}`ε.frobeniusCoalgebra`. -/
 theorem frobeniusCoalgebra_dualBaseChange :
     frobeniusCoalgebra (Module.Dual.baseChange S ε) =
       (letI := frobeniusCoalgebra ε; (inferInstance : Coalgebra S (S ⊗[R] B))) := by
@@ -413,7 +428,7 @@ theorem frobeniusCoalgebra_dualBaseChange :
     (counit_baseChange_frobeniusCoalgebra S ε) inferInstance
 
 omit [Module.Finite R B] [Module.Projective R B] in
-/-- Extending a basis along `S` commutes with taking the trace-dual basis. -/
+/-- Extending a basis along {lean}`S` commutes with taking the trace-dual basis. -/
 theorem traceDualBasis_baseChange {ι : Type*} [Finite ι] (b : Module.Basis ι R B) (i : ι) :
     haveI : Module.Finite R B := .of_basis b; haveI : Module.Projective R B := .of_basis b
     traceDualBasis (Module.Dual.baseChange S ε) (b.baseChange S) i =

@@ -6,16 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Algebra.NonUnitalHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonunital homomorphisms
 
-`NonUnitalRingHom.toIntNonUnitalAlgHom` regards a homomorphism of nonunital,
-nonassociative rings as a homomorphism of nonunital `ℤ`-algebras, using their canonical
+{forward}`NonUnitalRingHom.toIntNonUnitalAlgHom` regards a homomorphism of nonunital,
+nonassociative rings as a homomorphism of nonunital $`\mathbb{Z}`-algebras, using their canonical
 integer scalar actions.
 
 The linear map underlying an identity or composite nonunital algebra homomorphism is exposed by
-`NonUnitalAlgHom.toLinearMap_id` and `NonUnitalAlgHom.toLinearMap_comp`.
+{forward}`NonUnitalAlgHom.toLinearMap_id` and {forward}`NonUnitalAlgHom.toLinearMap_comp`.
 -/
 
 public section
@@ -24,7 +27,7 @@ namespace NonUnitalRingHom
 
 variable {R A : Type*} [NonUnitalNonAssocRing R] [NonUnitalNonAssocRing A]
 
-/-- Reinterpret a nonunital ring homomorphism as a nonunital `ℤ`-algebra homomorphism. -/
+/-- Reinterpret a nonunital ring homomorphism as a nonunital $`\mathbb{Z}`-algebra homomorphism. -/
 def toIntNonUnitalAlgHom (f : R →ₙ+* A) : R →ₙₐ[ℤ] A :=
   { f with map_smul' := fun z x ↦ f.map_zsmul z x }
 
