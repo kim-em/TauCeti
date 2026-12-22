@@ -9,32 +9,36 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Tensor
 public import Mathlib.RingTheory.RingHom.FaithfullyFlat
 public import Mathlib.RingTheory.RingHom.FinitePresentation
 import TauCeti.Algebra.TensorProduct.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernels of composite affine group morphisms
 
-For affine group morphisms `G → H → Q`, restriction gives `ker(G → Q) → ker(H → Q)`.
-Its scheme-theoretic kernel is `ker(G → H)`. If `G → H` is faithfully flat and finitely
+For affine group morphisms $`G \to H \to Q`, restriction gives $`\ker(G \to Q) \to \ker(H \to Q)`.
+Its scheme-theoretic kernel is $`\ker(G \to H)`. If $`G \to H` is faithfully flat and finitely
 presented, so is this restriction, giving the short exact sequence of kernels in the fppf
 topology. We construct the restriction in Hopf coordinates and identify its kernel ideal.
 
 All statements hold over an arbitrary commutative base ring, including for nonreduced groups.
 The coordinates of the restriction are obtained by base change along the quotient defining
-`ker(H → Q)`.
+$`\ker(H \to Q)`.
 
-The restriction is also a base change of `G → H` in a second way. In coordinates, let `f : H ⟶ K`
-and `g : K ⟶ L`. The kernel-pair equivalence `TauCeti.CommHopfAlgCat.kernelPairTensorEquiv` of `f`
-base changes along `g` to an equivalence `L ⊗[H] K ≃ₐ[L] L ⊗[R] (K ⧸ kernelHopfIdeal f)`
-(`TauCeti.CommHopfAlgCat.kernelPairMixedEquiv`). Together with the kernel-pair equivalence of
-`f ≫ g` it identifies the base change `L ⊗[H] g` of `g` with the base change to `L` of
-`kernelCompositeMap f g` (`TauCeti.CommHopfAlgCat.kernelPairTensorEquiv_comp_lTensor`). Hence a
-property of `g` that descends along `H → L` can be tested on the restriction to kernels. As a
-first consequence, the restriction is injective on coordinate algebras when `g` is and `L` is flat
-over `H` (`CommHopfAlgCat.Hom.kernelCompositeMap_injective`).
+The restriction is also a base change of $`G \to H` in a second way. In coordinates, let
+$`f : H \longrightarrow K` and $`g : K \longrightarrow L`. The kernel-pair equivalence
+{name}`TauCeti.CommHopfAlgCat.kernelPairTensorEquiv` of $`f` base changes along $`g` to an
+equivalence of $`L`-algebras $`L \otimes_{H} K \simeq L \otimes_{R} (K / \operatorname{kernelHopfIdeal}(f))`
+({forward}`TauCeti.CommHopfAlgCat.kernelPairMixedEquiv`). Together with the kernel-pair equivalence
+of $`f \gg g` it identifies the base change $`L \otimes_{H} g` of $`g` with the base change to $`L`
+of $`\operatorname{kernelCompositeMap}(f, g)` ({forward}`TauCeti.CommHopfAlgCat.kernelPairTensorEquiv_comp_lTensor`).
+Hence a property of $`g` that descends along $`H \to L` can be tested on the restriction to kernels.
+As a first consequence, the restriction is injective on coordinate algebras when $`g` is and $`L` is
+flat over $`H` ({forward}`CommHopfAlgCat.Hom.kernelCompositeMap_injective`).
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §5, exact sequences of affine groups.
+* J. S. Milne, _Algebraic Groups_ (2017), §5, exact sequences of affine groups.
 -/
 
 public section
@@ -50,8 +54,9 @@ universe u v
 
 variable {R : Type u} [CommRing R] {H K L : _root_.CommHopfAlgCat.{v} R}
 
-/-- The coordinate morphism of the restriction `ker(Spec L → Spec H) → ker(Spec K → Spec H)`
-of the group morphism represented by `g`. -/
+/-- The coordinate morphism of the restriction
+$`\ker(\operatorname{Spec} L \to \operatorname{Spec} H) \to \ker(\operatorname{Spec} K \to \operatorname{Spec} H)`
+of the group morphism represented by {lean}`g`. -/
 noncomputable def kernelCompositeMap (f : H ⟶ K) (g : K ⟶ L) :
     quotient K (kernelHopfIdeal f) ⟶ quotient L (kernelHopfIdeal (f ≫ g)) :=
   quotientMap (kernelHopfIdeal f) (kernelHopfIdeal (f ≫ g)) g (kernelHopfIdeal_comp f g).ge
@@ -138,9 +143,10 @@ section KernelPair
 
 variable (f : H ⟶ K) (g : K ⟶ L)
 
-/-- The coordinate algebra of `Spec L ×_{Spec H} Spec K` is the tensor product of `L` with the
-coordinate algebra of the kernel of `Spec K → Spec H`: the base change along `g` of the
-kernel-pair equivalence of `f`. On points it sends `(x, n)` to `(x, g(x) n)`. -/
+/-- The coordinate algebra of $`\operatorname{Spec} L \times_{\operatorname{Spec} H} \operatorname{Spec} K` is the tensor product of {lean}`L` with the
+coordinate algebra of the kernel of $`\operatorname{Spec} K \to \operatorname{Spec} H`: the base
+change along {lean}`g` of the kernel-pair equivalence of {lean}`f`. On points it sends $`(x, n)` to
+$`(x, g(x) n)`. -/
 noncomputable def kernelPairMixedEquiv :
     letI := f.hom.toAlgHom.toAlgebra
     letI := g.hom.toAlgHom.toAlgebra
@@ -155,8 +161,8 @@ noncomputable def kernelPairMixedEquiv :
     (Algebra.TensorProduct.baseChangeTowerAlgEquiv R K (K ⧸ (kernelHopfIdeal f).toIdeal) L)
 
 /-- On pure tensors, the base-changed kernel-pair equivalence multiplies the first factor by the
-image of the comultiplication of the second under `g ⊗ π`, where `π` is the quotient map onto the
-coordinate algebra of the kernel of `f`. -/
+image of the comultiplication of the second under $`g \otimes \pi`, where $`\pi` is the quotient map
+onto the coordinate algebra of the kernel of {lean}`f`. -/
 @[simp]
 theorem kernelPairMixedEquiv_tmul (x : L) (y : K) :
     letI := f.hom.toAlgHom.toAlgebra
@@ -196,8 +202,8 @@ theorem kernelPairMixedEquiv_tmul (x : L) (y : K) :
     one_mul, htower]
   rw [← AlgHom.comp_apply, ← Algebra.TensorProduct.map_comp, AlgHom.comp_id, AlgHom.id_comp]
 
-/-- The kernel-pair equivalences intertwine the base change `L ⊗ g` of `g` along `f ≫ g` with
-the base change to `L` of the restriction of `g` to kernels. -/
+/-- The kernel-pair equivalences intertwine the base change $`L \otimes g` of {lean}`g` along
+$`f \gg g` with the base change to {lean}`L` of the restriction of {lean}`g` to kernels. -/
 theorem kernelPairTensorEquiv_comp_lTensor :
     letI := f.hom.toAlgHom.toAlgebra
     letI := g.hom.toAlgHom.toAlgebra
@@ -230,8 +236,9 @@ theorem kernelPairTensorEquiv_comp_lTensor :
 
 end KernelPair
 
-/-- If `L` is flat over `H` and `g : K ⟶ L` is injective, then the restriction of `g` to the
-kernels of the morphisms to `Spec H` is injective on coordinate algebras. -/
+/-- If {lean}`L` is flat over {lean}`H` and $`g : K \longrightarrow L` is injective, then the
+restriction of {lean}`g` to the kernels of the morphisms to $`\operatorname{Spec} H` is injective on
+coordinate algebras. -/
 theorem _root_.CommHopfAlgCat.Hom.kernelCompositeMap_injective (f : H ⟶ K) (g : K ⟶ L)
     (hfg : (f ≫ g).hom.toAlgHom.toRingHom.Flat) (hg : Function.Injective g.hom) :
     Function.Injective (kernelCompositeMap f g).hom := by

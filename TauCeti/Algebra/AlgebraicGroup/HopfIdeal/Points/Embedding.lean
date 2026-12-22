@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Separation
 public import TauCeti.Algebra.AlgebraicGroup.Smooth.CommHopfAlgCat
 import TauCeti.Algebra.AlgebraicGroup.Smooth.CharZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed subgroups embedded in their geometric point groups
@@ -17,11 +20,11 @@ finite-type closed subgroup determines both the subgroup and its inclusions. The
 Hopf ideals have the opposite order, so the point construction is an order embedding on
 the order dual of the reduced finite-type ideals.
 
-`HopfIdeal.quotientPointsOrderEmbedding` bundles this correspondence. No finite-type
-assumption on the ambient Hopf algebra is needed: only the closed subgroups must be of
-finite type. Smooth closed subgroups give a restricted embedding in every characteristic.
-For a finite-type ambient group in characteristic zero, Cartier's theorem removes the
-restriction altogether.
+{forward (full := TauCeti.HopfIdeal.quotientPointsOrderEmbedding)}`HopfIdeal.quotientPointsOrderEmbedding`
+bundles this correspondence. No finite-type assumption on the ambient Hopf algebra is needed: only
+the closed subgroups must be of finite type. Smooth closed subgroups give a restricted embedding in
+every characteristic. For a finite-type ambient group in characteristic zero, Cartier's theorem
+removes the restriction altogether.
 
 These embeddings do not identify arbitrary abstract subgroups with algebraic subgroups.
 Reducedness is essential in positive characteristic: infinitesimal subgroup schemes can
@@ -29,12 +32,13 @@ have the same geometric points as their reductions.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Sections 1.d and 2.a, and Chapter 3.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Sections 3.2 and 11.4.
+* J. S. Milne, _Algebraic Groups_ (2017), Sections 1.d and 2.a, and Chapter 3.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Sections 3.2 and 11.4.
 
-The construction uses `HopfIdeal.le_of_quotientPointsSubgroup_le` for order reflection,
-`TauCeti.isReduced_of_smooth` for smooth subgroups, and
-`TauCeti.smoothCommHopfAlgProperty_of_charZero` for the characteristic-zero case.
+The construction uses
+{name (full := TauCeti.HopfIdeal.le_of_quotientPointsSubgroup_le)}`HopfIdeal.le_of_quotientPointsSubgroup_le`
+for order reflection, {name}`TauCeti.isReduced_of_smooth` for smooth subgroups, and
+{name}`TauCeti.smoothCommHopfAlgProperty_of_charZero` for the characteristic-zero case.
 -/
 
 public section

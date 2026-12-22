@@ -9,27 +9,30 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Equiv
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Central.Basic
 import TauCeti.Algebra.AlgebraicGroup.BaseChange.CentralPoint
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Central closed subgroups under base change
 
 This file proves that extension of scalars preserves central Hopf ideals (equivalently, central
 closed subgroup schemes), that a faithfully flat extension of scalars also reflects them, and that
-transport of Hopf ideals along a `k`-algebra equivalence preserves and reflects centrality.
+transport of Hopf ideals along a $`k`-algebra equivalence preserves and reflects centrality.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.isCentral_baseChangeHopfIdeal`: base change preserves central Hopf
-  ideals.
-* `TauCeti.CommHopfAlgCat.isCentral_baseChangeHopfIdeal_iff`: a faithfully flat base change
+* {forward}`TauCeti.CommHopfAlgCat.isCentral_baseChangeHopfIdeal`: base change preserves central
+  Hopf ideals.
+* {forward}`TauCeti.CommHopfAlgCat.isCentral_baseChangeHopfIdeal_iff`: a faithfully flat base change
   preserves and reflects centrality of closed subgroup schemes.
-* `TauCeti.CommHopfAlgCat.isCentral_mapBaseChangeHopfIdeal_iff`: transport of Hopf ideals along a
-  `k`-algebra equivalence preserves and reflects centrality.
+* {forward}`TauCeti.CommHopfAlgCat.isCentral_mapBaseChangeHopfIdeal_iff`: transport of Hopf ideals
+  along a $`k`-algebra equivalence preserves and reflects centrality.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§1.k, 2.a.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §16.
+* J. S. Milne, _Algebraic Groups_ (2017), §§1.k, 2.a.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §16.
 -/
 
 public section
@@ -73,8 +76,8 @@ section FaithfullyFlat
 variable {K : Type w} [CommRing K] [Algebra k K] [Module.FaithfullyFlat k K]
 
 /-- Centrality of a closed subgroup scheme is reflected by a faithfully flat base change. Every
-point of the subgroup and every test point extend to the value algebra `K ⊗[k] B`, where they
-commute, and `B` embeds in `K ⊗[k] B`. -/
+point of the subgroup and every test point extend to the value algebra $`K \otimes_{k} B`, where
+they commute, and $`B` embeds in $`K \otimes_{k} B`. -/
 theorem isCentral_of_baseChangeHopfIdeal {J : HopfIdeal k H}
     (hJ : (baseChangeHopfIdeal (K := K) J).IsCentral) : J.IsCentral := by
   rw [isCentral_iff_forall_isCentralPoint]
@@ -108,7 +111,8 @@ theorem isCentral_baseChangeHopfIdeal_iff (J : HopfIdeal k H) :
 
 end FaithfullyFlat
 
-/-- Transport of Hopf ideals along a `k`-algebra equivalence preserves and reflects centrality. -/
+/-- Transport of Hopf ideals along a {lean}`k`-algebra equivalence preserves and reflects
+centrality. -/
 @[simp]
 theorem isCentral_mapBaseChangeHopfIdeal_iff
     {K₁ : Type w} {K₂ : Type x} [CommRing K₁] [CommRing K₂] [Algebra k K₁] [Algebra k K₂]

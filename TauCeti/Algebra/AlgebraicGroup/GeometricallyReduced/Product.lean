@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.FiniteType.Product
 public import TauCeti.Algebra.AlgebraicGroup.Smooth.GeometricallyReduced
 public import TauCeti.Algebra.AlgebraicGroup.Smooth.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric reducedness of products of affine groups
@@ -20,12 +23,12 @@ reduced.
 
 ## Main declarations
 
-* `TauCeti.geometricallyReducedCommHopfAlgProperty.tensorProduct`: finite-type geometrically
-  reduced affine groups are closed under direct products.
+* {forward}`TauCeti.geometricallyReducedCommHopfAlgProperty.tensorProduct`: finite-type
+  geometrically reduced affine groups are closed under direct products.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 1.26 and Corollary 1.27.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 1.26 and Corollary 1.27.
 -/
 
 public section

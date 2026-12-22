@@ -10,21 +10,21 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Conjugation
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.TitsSystem
 import TauCeti.GroupTheory.TitsSystem.Parabolic.Normalizer
 
+set_option doc.verso true
+
 /-!
 # Pointwise normalizers of closed overgroups of the upper-triangular subgroup
 
-A closed subgroup scheme of `GLₙ₊₁` containing the upper-triangular subgroup has no
-additional rational points in its normalizer. More precisely, its defining Hopf ideal
-is fixed by conjugation by `g` exactly when `g` belongs to the subgroup. Equivalently,
-the stabilizer of that ideal under the rational-point conjugation action is the
-subgroup of rational points it cuts out.
+A closed subgroup scheme of $`\operatorname{GL}_{n+1}` containing the upper-triangular subgroup has
+no additional rational points in its normalizer. More precisely, its defining Hopf ideal is fixed by
+conjugation by $`g` exactly when $`g` belongs to the subgroup. Equivalently, the stabilizer of that
+ideal under the rational-point conjugation action is the subgroup of rational points it cuts out.
 
 The point subgroup is self-normalizing by the general-linear Tits system and
-`TitsSystem.normalizer_eq_of_subgroupB_le`. The converse at the level of ideals uses
-conjugation on all value algebras, not point separation. Thus no smoothness or
-reducedness assumption on the closed subgroup is required, even in positive
-characteristic. These are pointwise statements, not assertions about normalizer
-subgroup schemes.
+{name (full := TauCeti.TitsSystem.normalizer_eq_of_subgroupB_le)}`TitsSystem.normalizer_eq_of_subgroupB_le`.
+The converse at the level of ideals uses conjugation on all value algebras, not point separation.
+Thus no smoothness or reducedness assumption on the closed subgroup is required, even in positive
+characteristic. These are pointwise statements, not assertions about normalizer subgroup schemes.
 
 The statements hold over every field, including the field with two elements: the Tits
 system is built from the monomial subgroup, the group of rational points of the scheme
@@ -32,8 +32,8 @@ normalizer of the diagonal torus.
 
 ## References
 
-* T. A. Springer, *Linear Algebraic Groups*, second edition (1998), §8.3.
-* J. S. Milne, *Algebraic Groups* (2017), Corollary 17.49.
+* T. A. Springer, _Linear Algebraic Groups_, second edition (1998), §8.3.
+* J. S. Milne, _Algebraic Groups_ (2017), Corollary 17.49.
 -/
 
 public section

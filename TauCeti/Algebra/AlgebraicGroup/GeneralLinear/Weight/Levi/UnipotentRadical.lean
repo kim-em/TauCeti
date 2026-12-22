@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Levi.StandardComodule
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Faithful
 
+set_option doc.verso true
+
 /-!
 # Normal smooth unipotent subgroups of a weight Levi are trivial
 
@@ -19,9 +21,9 @@ the unipotent radical of their parabolics.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 13 and 19.
-* T. A. Springer, *Linear Algebraic Groups*, §§2.2 and 2.4.
-* Formal source: `TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Reductive.Basic`.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 13 and 19.
+* T. A. Springer, _Linear Algebraic Groups_, §§2.2 and 2.4.
+* Formal source: {module -checked}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Reductive.Basic`.
 -/
 
 public section

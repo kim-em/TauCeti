@@ -16,56 +16,62 @@ import TauCeti.LinearAlgebra.Matrix.Adjugate.UpdateCol
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Subalgebra
 import TauCeti.LinearAlgebra.Matrix.MvPolynomial.Adjugate
 import TauCeti.RingTheory.Localization.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Polynomial representations of `GLₙ` and nonnegative torus weights
+# Polynomial representations of $`\operatorname{GL}_n` and nonnegative torus weights
 
-A rational representation of `GLₙ` over a field `k` is *polynomial* if its coaction takes values
-in the polynomial matrix coordinates `k[xᵢⱼ] ⊆ k[xᵢⱼ][1 / det] = O(GLₙ)`. By
-`TauCeti.GeneralLinear.existsUnique_matrixMonoidComodule_iff` this means that it extends,
-necessarily uniquely, to a rational representation of the monoid of `n × n` matrices. This file
-proves that polynomial representations are detected on the diagonal torus `T`: a rational
-`GLₙ`-module is polynomial if and only if each of its `T`-weights, an element of the character
-lattice `ℤⁿ`, lies in `ℕⁿ`.
+A rational representation of $`\operatorname{GL}_n` over a field $`k` is _polynomial_ if its
+coaction takes values in the polynomial matrix coordinates
+$`k[x_{ij}] \subseteq k[x_{ij}][1 / \det] = O(\operatorname{GL}_n)`. By
+{name}`TauCeti.GeneralLinear.existsUnique_matrixMonoidComodule_iff` this means that it extends,
+necessarily uniquely, to a rational representation of the monoid of $`n \times n` matrices. This
+file proves that polynomial representations are detected on the diagonal torus $`T`: a rational
+$`\operatorname{GL}_n`-module is polynomial if and only if each of its $`T`-weights, an element of
+the character lattice $`\mathbb{Z}^n`, lies in $`\mathbb{N}^n`.
 
-One direction is a computation on the torus. Over the rational functions `k(t)`, the matrix
-`diag(1, …, t, …, 1)` with `t` in position `i` acts on a vector of weight `χ` by `t ^ χᵢ`, while
-a polynomial coefficient function takes a polynomial value at this matrix.
+One direction is a computation on the torus. Over the rational functions $`k(t)`, the matrix
+$`\operatorname{diag}(1, \ldots, t, \ldots, 1)` with $`t` in position $`i` acts on a vector of
+weight $`\chi` by $`t^{\chi}_i`, while a polynomial coefficient function takes a polynomial value at
+this matrix.
 
-For the converse, let `a` be the coefficient matrix of a module with a finite basis and
-nonnegative weights, and let `X` be the generic matrix, with determinant `d` and principal
-cofactors `cᵢ = adj X i i`. By `Matrix.mul_updateCol_one_adjugate`,
-`X = G * diag(1, …, d, …, 1) * W⁻¹` for polynomial matrices `G` and `W` of determinant `cᵢ`. The
-matrix `a` is multiplicative, and `a(diag(1, …, d, …, 1))` is polynomial in `d` because the
-weights are nonnegative in the `i`-th coordinate. So the entries of `a(X)`, which are the entries
-of `a` regarded as fractions, lie in `k[xᵢⱼ][1 / cᵢ]`, and this holds for every `i`. The principal
-cofactors have no common factor (`Matrix.dvd_of_forall_dvd_adjugate_mvPolynomialX_pow_mul`), so
-the entries of `a` are polynomials. Geometrically, the coefficients are regular on `GLₙ` and on
-each open set `cᵢ ≠ 0` of the space of matrices, hence away from a closed subset of codimension
-two. This step needs only that the base ring is a unique factorization domain. Over a field, a
-general module is the union of its finite-dimensional subcomodules, whose weights are weights of
-the module.
+For the converse, let $`a` be the coefficient matrix of a module with a finite basis and nonnegative
+weights, and let $`X` be the generic matrix, with determinant $`d` and principal cofactors
+$`c_i = \operatorname{adj}(X, i, i)`. By {name}`Matrix.mul_updateCol_one_adjugate`,
+$`X = G \cdot \operatorname{diag}(1, \ldots, d, \ldots, 1) \cdot W^{-1}` for polynomial matrices
+$`G` and $`W` of determinant $`c_i`. The matrix $`a` is multiplicative, and
+$`a(\operatorname{diag}(1, \ldots, d, \ldots, 1))` is polynomial in $`d` because the weights are
+nonnegative in the $`i`-th coordinate. So the entries of $`a(X)`, which are the entries of $`a`
+regarded as fractions, lie in $`k[x_{ij}][1 / c_i]`, and this holds for every $`i`. The principal
+cofactors have no common factor ({name}`Matrix.dvd_of_forall_dvd_adjugate_mvPolynomialX_pow_mul`),
+so the entries of $`a` are polynomials. Geometrically, the coefficients are regular on
+$`\operatorname{GL}_n` and on each open set $`c_i \ne 0` of the space of matrices, hence away from a
+closed subset of codimension two. This step needs only that the base ring is a unique factorization
+domain. Over a field, a general module is the union of its finite-dimensional subcomodules, whose
+weights are weights of the module.
 
 The character lattice of the diagonal torus is written multiplicatively, as in
-`TauCeti.GeneralLinear.diagonalTorusCoordinateMap`; `Multiplicative.toAdd χ` is the exponent
-vector of the weight `χ`. All statements hold for every `n`, including `n = 0`, and for the zero
-module.
+{name}`TauCeti.GeneralLinear.diagonalTorusCoordinateMap`; {forward_lean}`Multiplicative.toAdd χ` is
+the exponent vector of the weight $`\chi`. All statements hold for every $`n`, including $`n = 0`,
+and for the zero module.
 
 ## Main results
 
-* `TauCeti.GeneralLinear.coefficientMatrix_mem_range_polynomialCoordinateBialgHom`: over a
+* {forward}`TauCeti.GeneralLinear.coefficientMatrix_mem_range_polynomialCoordinateBialgHom`: over a
   unique factorization domain, if the weights of a module with a finite basis are nonnegative, its
   coefficient matrix has polynomial entries.
-* `TauCeti.GeneralLinear.toAdd_nonneg_of_weightSpace_ne_bot`: the weights of a polynomial
+* {forward}`TauCeti.GeneralLinear.toAdd_nonneg_of_weightSpace_ne_bot`: the weights of a polynomial
   representation are nonnegative.
-* `TauCeti.GeneralLinear.existsUnique_matrixMonoidComodule_iff_forall_weight_nonneg`: **a
-  rational `GLₙ`-module over a field is polynomial exactly when its torus weights are
-  nonnegative.**
+* {forward}`TauCeti.GeneralLinear.existsUnique_matrixMonoidComodule_iff_forall_weight_nonneg`: *a
+  rational $`\operatorname{GL}_n`-module over a field is polynomial exactly when its torus weights
+  are nonnegative.*
 
 ## References
 
-* J. A. Green, *Polynomial Representations of GLₙ*, §§2--3.
-* J. C. Jantzen, *Representations of Algebraic Groups* (2nd ed.), Part II, Chapter A.
+* J. A. Green, _Polynomial Representations of GLₙ_, §§2--3.
+* J. C. Jantzen, _Representations of Algebraic Groups_ (2nd ed.), Part II, Chapter A.
 -/
 
 public section
@@ -81,9 +87,9 @@ section Subalgebra
 variable {R : Type u} [CommRing R] {n : ℕ} {B : Type*} [CommRing B] [Algebra R B]
   (S : Subalgebra R B)
 
-/-- The character of the diagonal torus of `GLₙ` sending a weight to the power of the unit `s`
-given by its `i`-th coordinate: the character through which the diagonal matrix with `s` in
-position `i` and `1` elsewhere acts on a weight space. -/
+/-- The character of the diagonal torus of $`\operatorname{GL}_n` sending a weight to the power of
+the unit {lean}`s` given by its {lean}`i`-th coordinate: the character through which the diagonal
+matrix with {lean}`s` in position {lean}`i` and $`1` elsewhere acts on a weight space. -/
 private noncomputable def coordinateCharacter (i : Fin n) (s : Bˣ) :
     Multiplicative (ULift.{u} (Fin n) →₀ ℤ) →* Bˣ :=
   (zpowersHom Bˣ s).comp
@@ -94,9 +100,9 @@ private theorem coordinateCharacter_apply (i : Fin n) (s : Bˣ)
     coordinateCharacter i s χ = s ^ Multiplicative.toAdd χ (ULift.up i) :=
   rfl
 
-/-- The point of `GLₙ` given by the diagonal matrix with `s` in position `i` and `1` elsewhere
-factors through the diagonal torus, as the point of the torus attached to
-`coordinateCharacter i s`. -/
+/-- The point of $`\operatorname{GL}_n` given by the diagonal matrix with {lean}`s` in position
+{lean}`i` and $`1` elsewhere factors through the diagonal torus, as the point of the torus attached
+to {lean}`coordinateCharacter i s`. -/
 private theorem diagonalPoint_update_one (i : Fin n) (s : Bˣ) :
     (diagonalPoint (R := R) (Function.update (1 : Fin n → Bˣ) i s)).ofConv =
       (DiagonalizableGroup.point (R := R) (coordinateCharacter i s)).comp
@@ -119,9 +125,10 @@ private theorem diagonalPoint_update_one (i : Fin n) (s : Bˣ) :
 variable {M : Type*} [AddCommGroup M] [Module R M] [Comodule R (coordinateHopfAlgebra R n) M]
   {ι : Type*}
 
-/-- If the weights of a comodule are nonnegative in the `i`-th coordinate, the diagonal matrix
-with `s` in position `i` and `1` elsewhere acts by a matrix with entries polynomial in `s`: the
-entries of the coefficient matrix take values in every subalgebra containing `s`. -/
+/-- If the weights of a comodule are nonnegative in the {lean}`i`-th coordinate, the diagonal matrix
+with {lean}`s` in position {lean}`i` and $`1` elsewhere acts by a matrix with entries polynomial in
+{lean}`s`: the entries of the coefficient matrix take values in every subalgebra containing
+{lean}`s`. -/
 private theorem diagonalPoint_update_one_coefficientMatrix_mem (b : Module.Basis ι R M)
     (i : Fin n)
     (hM : ∀ χ, DiagonalizableGroup.weightSpace M
@@ -146,9 +153,9 @@ private theorem diagonalPoint_update_one_coefficientMatrix_mem (b : Module.Basis
   exact hle (DiagonalizableGroup.map_matrixCoefficient_mem_span_single
     (diagonalTorusCoordinateMap (R := R) (N := n)).hom.toCoalgHom (b.coord r) (b c))
 
-/-- On a weight vector, the diagonal matrix with `s` in position `i` and `1` elsewhere acts
-through the `i`-th coordinate of the weight: its value on a matrix coefficient of a vector of
-weight `χ` is the corresponding power of `s`. -/
+/-- On a weight vector, the diagonal matrix with {lean}`s` in position {lean}`i` and $`1` elsewhere
+acts through the {lean}`i`-th coordinate of the weight: its value on a matrix coefficient of a
+vector of weight {lean}`χ` is the corresponding power of {lean}`s`. -/
 private theorem diagonalPoint_update_one_matrixCoefficient (i : Fin n) (s : Bˣ)
     {χ : Multiplicative (ULift.{u} (Fin n) →₀ ℤ)} {v : M}
     (hv : v ∈ DiagonalizableGroup.weightSpace M
@@ -162,8 +169,8 @@ private theorem diagonalPoint_update_one_matrixCoefficient (i : Fin n) (s : Bˣ)
       (diagonalTorusCoordinateMap (R := R) (N := n)).hom.toCoalgHom hv φ)).trans (by
     rw [map_smul, DiagonalizableGroup.point_single_one, coordinateCharacter_apply])
 
-/-- The diagonal matrix with `s` in position `i` and `1` elsewhere has entries in every subalgebra
-containing `s`, so polynomial coordinate functions take values there. -/
+/-- The diagonal matrix with {lean}`s` in position {lean}`i` and $`1` elsewhere has entries in every
+subalgebra containing {lean}`s`, so polynomial coordinate functions take values there. -/
 private theorem diagonalPoint_update_one_coordinateRingMap_mem (i : Fin n) {s : Bˣ}
     (hs : (s : B) ∈ S) (p : MatrixMonoid.CoordinateRing R (Fin n)) :
     (diagonalPoint (R := R) (Function.update (1 : Fin n → Bˣ) i s)).ofConv
@@ -180,12 +187,13 @@ private theorem diagonalPoint_update_one_coordinateRingMap_mem (i : Fin n) {s : 
       exact S.one_mem
   · exact S.zero_mem
 
-/-- **Coefficients along a torus coordinate.** Let `M` be a rational `GLₙ`-module with a finite
-basis whose torus weights are nonnegative in the `i`-th coordinate, and let `g₁` and `g₂` be
-invertible matrices defined over a subalgebra `S`, in the sense that their entries and inverse
-determinants lie in `S`. Then for every unit `s` lying in `S`, the matrix
-`g₁ * diag(1, …, s, …, 1) * g₂` acts on `M` by a matrix with entries in `S`, even though the
-inverse of `s` need not lie in `S`. -/
+/-- *Coefficients along a torus coordinate.* Let {lean}`M` be a rational
+$`\operatorname{GL}_n`-module with a finite basis whose torus weights are nonnegative in the
+{lean}`i`-th coordinate, and let {lean}`g₁` and {lean}`g₂` be invertible matrices defined over a
+subalgebra {lean}`S`, in the sense that their entries and inverse determinants lie in {lean}`S`.
+Then for every unit {lean}`s` lying in {lean}`S`, the matrix
+$`g_1 \cdot \operatorname{diag}(1, \ldots, s, \ldots, 1) \cdot g_2` acts on {lean}`M` by a matrix
+with entries in {lean}`S`, even though the inverse of {lean}`s` need not lie in {lean}`S`. -/
 private theorem generalLinearToPoint_mul_diagGL_mul_coefficientMatrix_mem [Finite ι]
     (b : Module.Basis ι R M) (i : Fin n)
     (hM : ∀ χ, DiagonalizableGroup.weightSpace M
@@ -233,12 +241,14 @@ variable {R : Type u} [CommRing R] {n : ℕ}
 variable {M : Type*} [AddCommGroup M] [Module R M] [Comodule R (coordinateHopfAlgebra R n) M]
   {ι : Type*}
 
-/-- Evaluated at a generic matrix with entries in a field `K`, the coefficients of a rational
-`GLₙ`-module whose weights are nonnegative in the `i`-th coordinate have denominators that are
-powers of the `i`-th principal cofactor: they lie in every subalgebra `S` of `K` that contains the
-values of the evaluation `ev` and the inverse of the value of that cofactor. The generic matrix
-`X` satisfies `X = G * diag(1, …, det X, …, 1) * W⁻¹` with `G` and `W` polynomial matrices whose
-determinant is that cofactor, by `Matrix.mul_updateCol_one_adjugate`. -/
+/-- Evaluated at a generic matrix with entries in a field {lean}`K`, the coefficients of a rational
+$`\operatorname{GL}_n`-module whose weights are nonnegative in the {lean}`i`-th coordinate have
+denominators that are powers of the {lean}`i`-th principal cofactor: they lie in every subalgebra
+{lean}`S` of {lean}`K` that contains the values of the evaluation {lean}`ev` and the inverse of the
+value of that cofactor. The generic matrix $`X` satisfies
+$`X = G \cdot \operatorname{diag}(1, \ldots, \det X, \ldots, 1) \cdot W^{-1}` with $`G` and $`W`
+polynomial matrices whose determinant is that cofactor, by
+{name}`Matrix.mul_updateCol_one_adjugate`. -/
 private theorem genericPoint_coefficientMatrix_mem [Finite ι] (b : Module.Basis ι R M) (i : Fin n)
     (hM : ∀ χ, DiagonalizableGroup.weightSpace M
       (diagonalTorusCoordinateMap (R := R) (N := n)).hom.toCoalgHom χ ≠ ⊥ →
@@ -295,9 +305,9 @@ private theorem genericPoint_coefficientMatrix_mem [Finite ι] (b : Module.Basis
       exact hinv)
     hWinv hWdet (hev _) r c
 
-/-- For a rational `GLₙ`-module whose weights are nonnegative in the `i`-th coordinate, a power of
-the `i`-th principal cofactor of the generic matrix clears the determinant denominator of every
-coefficient. -/
+/-- For a rational $`\operatorname{GL}_n`-module whose weights are nonnegative in the {lean}`i`-th
+coordinate, a power of the {lean}`i`-th principal cofactor of the generic matrix clears the
+determinant denominator of every coefficient. -/
 private theorem exists_det_pow_dvd_adjugate_pow_mul [IsDomain R] [Finite ι]
     (b : Module.Basis ι R M)
     (i : Fin n)
@@ -345,10 +355,10 @@ private theorem exists_det_pow_dvd_adjugate_pow_mul [IsDomain R] [Finite ι]
   rw [map_mul, map_mul, map_pow, map_pow, ← hval, hq, map_pow]
   ring
 
-/-- **Nonnegative weights give polynomial coefficients.** Over a unique factorization domain, if
-every weight of a rational `GLₙ`-module with a finite basis, with respect to the diagonal torus,
-has nonnegative coordinates, then every entry of its coefficient matrix is a polynomial in the
-matrix entries. -/
+/-- *Nonnegative weights give polynomial coefficients.* Over a unique factorization domain, if every
+weight of a rational $`\operatorname{GL}_n`-module with a finite basis, with respect to the diagonal
+torus, has nonnegative coordinates, then every entry of its coefficient matrix is a polynomial in
+the matrix entries. -/
 theorem coefficientMatrix_mem_range_polynomialCoordinateBialgHom [IsDomain R]
     [UniqueFactorizationMonoid R] [Finite ι] (b : Module.Basis ι R M)
     (hM : ∀ χ, DiagonalizableGroup.weightSpace M
@@ -379,11 +389,12 @@ section Field
 variable {k : Type u} [Field k] {n : ℕ} {M : Type*} [AddCommGroup M] [Module k M]
   [Comodule k (coordinateHopfAlgebra k n) M]
 
-/-- **Polynomial representations have nonnegative weights.** If the coaction of a rational
-`GLₙ`-module takes values in polynomial matrix coordinates, then every weight with respect to the
-diagonal torus has nonnegative coordinates: the diagonal matrix `diag(1, …, T, …, 1)` over the
-rational functions in `T` acts on a vector of weight `χ` by the power of `T` given by the `i`-th
-coordinate of `χ`, which must be a polynomial in `T`. No finiteness is assumed. -/
+/-- *Polynomial representations have nonnegative weights.* If the coaction of a rational
+$`\operatorname{GL}_n`-module takes values in polynomial matrix coordinates, then every weight with
+respect to the diagonal torus has nonnegative coordinates: the diagonal matrix
+$`\operatorname{diag}(1, \ldots, T, \ldots, 1)` over the rational functions in $`T` acts on a vector
+of weight {lean}`χ` by the power of $`T` given by the {lean}`i`-th coordinate of {lean}`χ`, which
+must be a polynomial in $`T`. No finiteness is assumed. -/
 theorem toAdd_nonneg_of_weightSpace_ne_bot
     (hM : ∀ m, Comodule.coact (R := k) (C := coordinateHopfAlgebra k n) m ∈
       LinearMap.range ((polynomialCoordinateBialgHom k n).toCoalgHom.toLinearMap.lTensor M))
@@ -429,11 +440,12 @@ theorem toAdd_nonneg_of_weightSpace_ne_bot
   exact hφ (by simpa using (congrArg (Polynomial.eval 0) hpoly).symm)
 
 variable (k n M) in
-/-- **A rational `GLₙ`-module is polynomial exactly when its torus weights are nonnegative.**
-Over a field, a rational representation of `GLₙ` extends to a rational representation of the
-monoid of `n × n` matrices, necessarily uniquely, if and only if every weight with respect to the
-diagonal torus lies in `ℕⁿ ⊆ ℤⁿ`. The module need not be finite-dimensional: it is the union of
-its finite-dimensional subcomodules, whose weights are weights of the whole module. -/
+/-- *A rational $`\operatorname{GL}_n`-module is polynomial exactly when its torus weights are
+nonnegative.* Over a field, a rational representation of $`\operatorname{GL}_n` extends to a
+rational representation of the monoid of $`n \times n` matrices, necessarily uniquely, if and only
+if every weight with respect to the diagonal torus lies in $`\mathbb{N}^n \subseteq \mathbb{Z}^n`.
+The module need not be finite-dimensional: it is the union of its finite-dimensional subcomodules,
+whose weights are weights of the whole module. -/
 theorem existsUnique_matrixMonoidComodule_iff_forall_weight_nonneg :
     (∃! σ : Comodule k (MatrixMonoid.coordinateBialgebra k (Fin n)) M,
       (polynomialCoordinateBialgHom k n).toCoalgHom.toLinearMap.lTensor M ∘ₗ σ.coact =

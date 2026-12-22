@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Center.Tangent
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Tangent
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.RootSpace
 
+set_option doc.verso true
+
 /-!
 # Adjoint weight spaces of central subgroups and kernels
 
@@ -17,17 +19,17 @@ in positive characteristic when the subgroup is infinitesimal. Consequently it l
 trivial weight space for every homomorphism from a diagonalizable group. Its intersection
 with any nontrivial weight space is zero.
 
-This group-level invariance is stronger than belonging to the center of the Lie algebra.
-For homomorphisms with central kernel, the differential is injective on every nontrivial
-weight space even when the kernel is infinitesimal. Accordingly every nontrivial source
-weight occurs in the target after restriction to the same diagonalizable group. These
-conclusions require neither finiteness nor faithful flatness, and do not assert surjectivity
-on weight spaces.
-The proof uses the universal adjoint-invariance characterization in `Center.Tangent`.
+This group-level invariance is stronger than belonging to the center of the Lie algebra. For
+homomorphisms with central kernel, the differential is injective on every nontrivial weight space
+even when the kernel is infinitesimal. Accordingly every nontrivial source weight occurs in the
+target after restriction to the same diagonalizable group. These conclusions require neither
+finiteness nor faithful flatness, and do not assert surjectivity on weight spaces. The proof uses
+the universal adjoint-invariance characterization in
+{module}`TauCeti.Algebra.AlgebraicGroup.Center.Tangent`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§10 and 21.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §§10 and 21.1.
 -/
 
 public section

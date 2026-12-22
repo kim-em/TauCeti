@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.UpperTriangular.Basic
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Parabolic.Tangent
 public import TauCeti.Algebra.Lie.GeneralLinear.Borel
 
+set_option doc.verso true
+
 /-!
 # Solvability of the upper triangular tangent Lie algebra
 
@@ -19,8 +21,10 @@ can be tested in matrix coordinates. The weight-parabolic tangent equivalence al
 the subgroup's own Lie algebra with these matrices. This lets solvability pass to the Lie
 algebra of a group embedded in the upper triangular group, as in the Lie--Kolchin theorem.
 
-The identification uses `GeneralLinear.weightParabolicTangentLieEquiv` with the standard
-strictly decreasing weights, and solvability is `TauCeti.isSolvable_upperTriangular`.
+The identification uses
+{name (full := TauCeti.GeneralLinear.weightParabolicTangentLieEquiv)}`GeneralLinear.weightParabolicTangentLieEquiv`
+with the standard strictly decreasing weights, and solvability is
+{name}`TauCeti.isSolvable_upperTriangular`.
 -/
 
 public section

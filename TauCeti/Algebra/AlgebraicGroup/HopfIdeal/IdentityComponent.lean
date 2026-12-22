@@ -15,30 +15,38 @@ import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.RationalPoint
 import TauCeti.Algebra.AlgebraicGroup.Smooth.PerfectField
 import TauCeti.Algebra.AlgebraicGroup.Smooth.IdentityComponent
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Identity components of closed subgroups
 
-For a closed subgroup `N` of an affine group `G`, `HopfIdeal.identityComponent` cuts out
-`N°` as a closed subgroup of `G`. Its quotient coordinate algebra is canonically isomorphic
-to the coordinate algebra obtained by taking the identity component inside `N`.
+For a closed subgroup $`N` of an affine group $`G`,
+{forward (full := TauCeti.HopfIdeal.identityComponent)}`HopfIdeal.identityComponent` cuts out
+$`N^\circ` as a closed subgroup of $`G`. Its quotient coordinate algebra is canonically isomorphic
+to the coordinate algebra obtained by taking the identity component inside $`N`.
 
-For a reduced closed subgroup its identity component has a prime defining ideal.
-The identity component has the same tangent Lie algebra as `N`, and hence the same dimension
-when `N` is smooth. Conjugating `N` by a rational point `g` conjugates `N°`:
-`(gNg⁻¹)° = gN°g⁻¹`, an equality of closed subgroup schemes. When `G` and `N` are reduced,
-normality of `N` implies normality of `N°` in `G`: the identity component is characteristic
-in `N`, and normality can be tested on rational points. Only this normality statement needs
-the base field to be algebraically closed; no connectedness of the ambient group is required.
+For a reduced closed subgroup its identity component has a prime defining ideal. The identity
+component has the same tangent Lie algebra as $`N`, and hence the same dimension when $`N` is
+smooth. Conjugating $`N` by a rational point $`g` conjugates $`N^\circ`:
+$`(gNg^{-1})^\circ = gN^\circ g^{-1}`, an equality of closed subgroup schemes. When $`G` and $`N`
+are reduced, normality of $`N` implies normality of $`N^\circ` in $`G`: the identity component is
+characteristic in $`N`, and normality can be tested on rational points. Only this normality
+statement needs the base field to be algebraically closed; no connectedness of the ambient group is
+required.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 2.37 and Chapter 10.
-* The conjugation law `HopfIdeal.identityComponent_conjugate` is adapted from the closed
-  Tau Ceti pull request https://github.com/TauCetiProject/TauCeti/pull/24762.
-* The construction uses `CommHopfAlgCat.Hom.quotientIsoOfSurjective`; normality uses
-  `HopfIdeal.IsNormal.comapOfSurjective_of_forall_iso`; conjugation uses
-  `HopfIdeal.quotientConjugationEquiv`.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 2.37 and Chapter 10.
+* The conjugation law
+  {forward (full := TauCeti.HopfIdeal.identityComponent_conjugate)}`HopfIdeal.identityComponent_conjugate`
+  is adapted from the closed Tau Ceti pull request
+  https://github.com/TauCetiProject/TauCeti/pull/24762.
+* The construction uses {name}`CommHopfAlgCat.Hom.quotientIsoOfSurjective`; normality uses
+  {name (full := TauCeti.HopfIdeal.IsNormal.comapOfSurjective_of_forall_iso)}`HopfIdeal.IsNormal.comapOfSurjective_of_forall_iso`;
+  conjugation uses
+  {name (full := TauCeti.HopfIdeal.quotientConjugationEquiv)}`HopfIdeal.quotientConjugationEquiv`.
 -/
 
 public section
@@ -61,8 +69,8 @@ def identityComponent (I : HopfIdeal k H) : HopfIdeal k H :=
     (k := k) (H := FiniteTypeCommHopfAlgCat.quotient H I)).comapOfSurjective
       (CommHopfAlgCat.mkQuotient H.obj I).hom (CommHopfAlgCat.mkQuotient_surjective _ _)
 
-/-- A function vanishes on `N°` exactly when its restriction to `N` vanishes on the identity
-component of `N`. -/
+/-- A function vanishes on $`N^\circ` exactly when its restriction to $`N` vanishes on the identity
+component of $`N`. -/
 @[simp]
 theorem mem_identityComponent (I : HopfIdeal k H) (x : H) :
     x ∈ I.identityComponent ↔
@@ -78,8 +86,8 @@ theorem le_identityComponent (I : HopfIdeal k H) : I ≤ I.identityComponent := 
   rw [mem_identityComponent, (CommHopfAlgCat.mkQuotient_eq_zero_iff _ _ _).mpr hx]
   exact zero_mem _
 
-/-- A connected closed subgroup of a closed subgroup `N` is contained in the identity
-component of `N`. The inequalities are reversed because they compare defining ideals. -/
+/-- A connected closed subgroup of a closed subgroup $`N` is contained in the identity
+component of $`N`. The inequalities are reversed because they compare defining ideals. -/
 theorem identityComponent_le_of_le {I J : HopfIdeal k H} (hIJ : I ≤ J)
     (hJ : geometricallyConnectedCommHopfAlgProperty k
       (FiniteTypeCommHopfAlgCat.quotient H J).obj) :
@@ -93,7 +101,7 @@ theorem identityComponent_le_of_le {I J : HopfIdeal k H} (hIJ : I ≤ J)
   exact CommHopfAlgCat.identityComponentHopfIdeal_toIdeal_le_ker_of_connected f
     (HopfIdeal.mem_toIdeal.mpr ((mem_identityComponent I x).mp hx))
 
-/-- Computing the coordinate algebra of `N°` inside `G` or inside `N` gives isomorphic
+/-- Computing the coordinate algebra of $`N^\circ` inside $`G` or inside $`N` gives isomorphic
 commutative Hopf algebras. -/
 def identityComponentQuotientIso (I : HopfIdeal k H) :
     (FiniteTypeCommHopfAlgCat.quotient H I.identityComponent).obj ≅
@@ -104,7 +112,7 @@ def identityComponentQuotientIso (I : HopfIdeal k H) :
     (HopfAlgebra.identityComponentHopfIdeal
       (k := k) (H := FiniteTypeCommHopfAlgCat.quotient H I))
 
-/-- The comparison of the two coordinate algebras of `N°` respects restriction of functions
+/-- The comparison of the two coordinate algebras of $`N^\circ` respects restriction of functions
 from the ambient group. -/
 @[reassoc (attr := simp)]
 theorem mkQuotient_comp_identityComponentQuotientIso_hom (I : HopfIdeal k H) :
@@ -195,8 +203,8 @@ theorem ringKrullDim_quotient_identityComponent_of_smooth (I : HopfIdeal k H)
   rw [ringKrullDim_quotient_eq_finrank_lieSubalgebra_of_smooth,
     lieSubalgebra_identityComponent, ringKrullDim_quotient_eq_finrank_lieSubalgebra_of_smooth]
 
-/-- **Identity components of conjugate subgroups.** Conjugating a closed subgroup `N` by a
-rational point `g` conjugates its identity component: `(gNg⁻¹)° = gN°g⁻¹`. -/
+/-- *Identity components of conjugate subgroups.* Conjugating a closed subgroup $`N` by a rational
+point {lean}`g` conjugates its identity component: $`(gNg^{-1})^\circ = gN^\circ g^{-1}`. -/
 @[simp]
 theorem identityComponent_conjugate (I : HopfIdeal k H) (g : WithConv (H →ₐ[k] k)) :
     (I.conjugate g).identityComponent = I.identityComponent.conjugate g := by

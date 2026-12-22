@@ -10,6 +10,8 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Coinvariants.Basic
 import Mathlib.RingTheory.FiniteStability
 import TauCeti.RingTheory.FiniteType.PointSeparation
 
+set_option doc.verso true
+
 /-!
 # Detecting invariant idempotents on algebraically closed points
 
@@ -19,11 +21,11 @@ group nor the subgroup needs to be reduced. This permits descent of unions of co
 components along faithfully flat group homomorphisms.
 
 The argument uses the idempotent point-separation theorem in
-`TauCeti.RingTheory.FiniteType.PointSeparation`, applied to the subgroup coaction.
+{module}`TauCeti.RingTheory.FiniteType.PointSeparation`, applied to the subgroup coaction.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §§6.7 and 16.3.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §§6.7 and 16.3.
 -/
 
 public section

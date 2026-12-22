@@ -10,6 +10,9 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Tangent
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Adjoint
 import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Adjoint.Infinitesimal
 public import Mathlib.Algebra.Lie.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lie ideal of a normal closed subgroup
@@ -20,15 +23,15 @@ conjugation by every algebra-valued point. Applying this to a dual-number point 
 under the Lie bracket. This works over commutative rings, without smoothness, reducedness, or
 finite-type assumptions, and retains infinitesimal normal subgroups in positive characteristic.
 
-The resulting `HopfIdeal.IsNormal.lieIdeal` has the same underlying submodule as the existing
-closed-subgroup Lie subalgebra: its elements are exactly the counit-valued derivations vanishing
-on the defining Hopf ideal. It allows normal subgroup constructions to be used in the ideal
-and quotient APIs for Lie algebras.
+The resulting {forward (full := TauCeti.HopfIdeal.IsNormal.lieIdeal)}`HopfIdeal.IsNormal.lieIdeal`
+has the same underlying submodule as the existing closed-subgroup Lie subalgebra: its elements are
+exactly the counit-valued derivations vanishing on the defining Hopf ideal. It allows normal
+subgroup constructions to be used in the ideal and quotient APIs for Lie algebras.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §10, the Lie algebra and adjoint representation.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.7.
+* J. S. Milne, _Algebraic Groups_ (2017), §10, the Lie algebra and adjoint representation.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.7.
 -/
 
 public section
@@ -85,8 +88,8 @@ theorem IsNormal.lie_mem_lieSubalgebra (hI : I.IsNormal)
   rw [Derivation.adDerivation_dualNumber_apply] at hz
   simpa only [snd_add, snd_inl, snd_inr, zero_add, map_zero, snd_zero] using hz
 
-/-- The Lie ideal of the normal closed subgroup defined by `I`, inside the ambient tangent
-Lie algebra with coefficients in `B`. -/
+/-- The Lie ideal of the normal closed subgroup defined by {lean}`I`, inside the ambient tangent
+Lie algebra with coefficients in {lean}`B`. -/
 noncomputable def IsNormal.lieIdeal (hI : I.IsNormal) :
     LieIdeal B (Derivation R H (Bialgebra.CounitAlgebra R H B)) where
   __ := (I.lieSubalgebra (B := B)).toSubmodule
@@ -94,7 +97,7 @@ noncomputable def IsNormal.lieIdeal (hI : I.IsNormal) :
 
 /-- The underlying Lie subalgebra of the normal-subgroup Lie ideal is the closed-subgroup
 Lie subalgebra. To identify their underlying submodules, use
-`rw [← LieIdeal.toLieSubalgebra_toSubmodule, hI.lieIdeal_toLieSubalgebra]`. -/
+{tactic}`rw [← LieIdeal.toLieSubalgebra_toSubmodule, hI.lieIdeal_toLieSubalgebra]`. -/
 @[simp]
 theorem IsNormal.lieIdeal_toLieSubalgebra (hI : I.IsNormal) :
     LieIdeal.toLieSubalgebra B _ (hI.lieIdeal (B := B)) = I.lieSubalgebra (B := B) := by

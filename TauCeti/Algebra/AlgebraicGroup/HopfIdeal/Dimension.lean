@@ -11,13 +11,16 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Tangent
 public import TauCeti.Algebra.AlgebraicGroup.Smooth.CharZero
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Regularity
 import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimensions of closed subgroups
 
 A proper closed subgroup of a reduced geometrically connected affine group of finite type
-has strictly smaller dimension. In coordinate rings, a nonzero Hopf ideal `I` satisfies
-`dim (H ⧸ I) + 1 ≤ dim H`. The subgroup may be disconnected or non-smooth. Reducedness of
+has strictly smaller dimension. In coordinate rings, a nonzero Hopf ideal $`I` satisfies
+$`\dim (H / I) + 1 \le \dim H`. The subgroup may be disconnected or non-smooth. Reducedness of
 the ambient group matters: a proper infinitesimal subgroup can have the same dimension.
 
 A proper smooth closed subgroup of a geometrically connected finite-type affine group has
@@ -28,20 +31,21 @@ ambient smoothness. This provides a measure for induction through proper smooth 
 over any field.
 
 The proof uses irreducibility of geometrically connected affine groups and Mathlib's
-`ringKrullDim_succ_le_of_surjective`: a nonzero function in the defining ideal is a
+{name}`ringKrullDim_succ_le_of_surjective`: a nonzero function in the defining ideal is a
 non-zero-divisor in the ambient coordinate domain.
 
-A smooth closed subgroup has the dimension of its Lie algebra, computed inside the Lie algebra
-of the ambient group (`TauCeti.HopfIdeal.ringKrullDim_quotient_eq_finrank_lieSubalgebra_of_smooth`).
-Over a field of characteristic zero every closed subgroup of a finite-type affine group is smooth,
-by Cartier's theorem, so this applies to all of them
-(`TauCeti.HopfIdeal.ringKrullDim_quotient_eq_finrank_lieSubalgebra`). This turns dimensions of
-stabilizers and centralizers into linear algebra.
+A smooth closed subgroup has the dimension of its Lie algebra, computed inside the Lie algebra of
+the ambient group
+({forward}`TauCeti.HopfIdeal.ringKrullDim_quotient_eq_finrank_lieSubalgebra_of_smooth`). Over a
+field of characteristic zero every closed subgroup of a finite-type affine group is smooth, by
+Cartier's theorem, so this applies to all of them
+({forward}`TauCeti.HopfIdeal.ringKrullDim_quotient_eq_finrank_lieSubalgebra`). This turns dimensions
+of stabilizers and centralizers into linear algebra.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, §11.1 (induction on dimension for Borel conjugacy).
-* J. S. Milne, *Algebraic Groups* (2017), §§1 and 2 (connected groups and dimension).
+* A. Borel, _Linear Algebraic Groups_, §11.1 (induction on dimension for Borel conjugacy).
+* J. S. Milne, _Algebraic Groups_ (2017), §§1 and 2 (connected groups and dimension).
 -/
 
 public section
@@ -120,7 +124,7 @@ theorem ringKrullDim_quotient_eq_finrank_lieSubalgebra_of_smooth (I : HopfIdeal 
   rw [← HopfAlgebra.smooth_iff_finrank_lie_eq_ringKrullDim.mp ‹_›,
     (quotientLieEquiv (B := k) I).toLinearEquiv.finrank_eq]
 
-/-- **The dimension of a closed subgroup in characteristic zero.** Over a field of characteristic
+/-- *The dimension of a closed subgroup in characteristic zero.* Over a field of characteristic
 zero, every closed subgroup of a finite-type affine group has the dimension of its Lie algebra,
 viewed inside the Lie algebra of the ambient group. The closed subgroup need not be connected. -/
 theorem ringKrullDim_quotient_eq_finrank_lieSubalgebra [CharZero k] (I : HopfIdeal k H) :

@@ -9,17 +9,21 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Basic
 public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Augmentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quotient by the augmentation ideal
 
-A Hopf ideal in the coordinate Hopf algebra of an affine group cuts out a closed subgroup, and
-the augmentation ideal cuts out the identity subgroup. This file records the corresponding
+A Hopf ideal in the coordinate Hopf algebra of an affine group cuts out a closed subgroup, and the
+augmentation ideal cuts out the identity subgroup. This file records the corresponding
 identification of coordinate rings: the quotient of a commutative Hopf algebra by its augmentation
-ideal is isomorphic to the base ring, which is the coordinate ring of the trivial affine group.
-In particular, over any commutative ring `R` the quotient is a finite `R`-module, and when `R`
-satisfies `[StrongRankCondition R]` it has rank `1`; for finite-type Hopf algebras this packages
-into the categorical isomorphism `quotientAugmentationIso`.
+ideal is isomorphic to the base ring, which is the coordinate ring of the trivial affine group. In
+particular, over any commutative ring $`R` the quotient is a finite $`R`-module, and when $`R`
+satisfies {name}`StrongRankCondition` (for $`R`) it has rank $`1`; for finite-type Hopf algebras
+this packages into the categorical isomorphism
+{forward (full := TauCeti.HopfIdeal.quotientAugmentationIso)}`quotientAugmentationIso`.
 
 The identification is the first isomorphism theorem for Hopf ideals. The augmentation ideal is
 by definition the kernel Hopf ideal of the counit, and the counit is surjective because the unit
@@ -27,18 +31,18 @@ splits it, so the kernel quotient equivalence applies verbatim.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.quotientAugmentationIso`: the quotient by the augmentation ideal is the
-  trivial finite-type Hopf algebra.
-* `TauCeti.HopfIdeal.moduleFinite_quotient_augmentation`: over any commutative ring, the quotient
-  of a commutative Hopf algebra by its augmentation ideal is a finite module.
-* `TauCeti.HopfIdeal.finrank_quotient_augmentation`: over any commutative ring satisfying
-  `StrongRankCondition`, the quotient of a commutative Hopf algebra by its augmentation ideal has
-  rank `1`.
+* {forward}`TauCeti.HopfIdeal.quotientAugmentationIso`: the quotient by the augmentation ideal is
+  the trivial finite-type Hopf algebra.
+* {forward}`TauCeti.HopfIdeal.moduleFinite_quotient_augmentation`: over any commutative ring, the
+  quotient of a commutative Hopf algebra by its augmentation ideal is a finite module.
+* {forward}`TauCeti.HopfIdeal.finrank_quotient_augmentation`: over any commutative ring satisfying
+  {name}`StrongRankCondition`, the quotient of a commutative Hopf algebra by its augmentation ideal
+  has rank $`1`.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §2.1.
-* J. S. Milne, *Algebraic Groups* (2017), around Proposition 4.1.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §2.1.
+* J. S. Milne, _Algebraic Groups_ (2017), around Proposition 4.1.
 -/
 
 public section
@@ -83,7 +87,7 @@ theorem moduleFinite_quotient_augmentation {R : Type u} [CommRing R]
     Bialgebra.counit_surjective).symm.toAlgEquiv.toLinearEquiv
 
 /-- Over any commutative ring satisfying the strong rank condition, the quotient of a commutative
-Hopf algebra by its augmentation ideal has rank `1`. -/
+Hopf algebra by its augmentation ideal has rank $`1`. -/
 @[simp] theorem finrank_quotient_augmentation {R : Type u} [CommRing R] [StrongRankCondition R]
     (A : _root_.CommHopfAlgCat.{v} R) :
     Module.finrank R (_root_.CommHopfAlgCat.quotient A (augmentation R A)) = 1 := by

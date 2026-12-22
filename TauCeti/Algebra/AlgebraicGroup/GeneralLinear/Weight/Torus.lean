@@ -17,76 +17,81 @@ public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Weight
 public import TauCeti.Algebra.Coalgebra.Comodule.GroupLike
 public import TauCeti.AlgebraicGeometry.GroupScheme.ClosedSubgroup.Basic
 public import TauCeti.LinearAlgebra.Basis.DiagonalTorus.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight tori in the general linear group scheme
 
-Let `wt : Fin N → κ → ℤ` be a finite family of characters of the split torus `𝔾ₘ^κ`. Each
-character gives a diagonal entry, and together they define a group-scheme morphism
+Let $`\operatorname{wt} : \operatorname{Fin}(N) \to \kappa \to \mathbb{Z}` be a finite family of
+characters of the split torus $`\mathbb{G}_m^{\kappa}`. Each character gives a diagonal entry, and
+together they define a group-scheme morphism
 
-```text
+```
 𝔾ₘ^κ → GL_N,     s ↦ diag(∏_j s_j ^ wt(i,j)).
 ```
 
-This file constructs the morphism by factoring it through the diagonal torus of `GL_N`. On
-character lattices, the factorization is the homomorphism sending the `i`-th coordinate character
-to `wt i`; contravariance of diagonalizable groups gives the required map of split tori. The
-scheme-valued point formula then follows from the existing point comparisons for diagonalizable
-groups and the diagonal torus. The file also computes the algebra-valued point map induced by the
-weight-torus coordinate morphism and specializes the construction to the rank-one cocharacter
-attached to an integer weight on each coordinate.
+This file constructs the morphism by factoring it through the diagonal torus of
+$`\operatorname{GL}_N`. On character lattices, the factorization is the homomorphism sending the
+$`i`-th coordinate character to $`\operatorname{wt}(i)`; contravariance of diagonalizable groups
+gives the required map of split tori. The scheme-valued point formula then follows from the existing
+point comparisons for diagonalizable groups and the diagonal torus. The file also computes the
+algebra-valued point map induced by the weight-torus coordinate morphism and specializes the
+construction to the rank-one cocharacter attached to an integer weight on each coordinate.
 
-The construction is the scheme-level realization of `TauCeti.basisWeightTorus`. In particular,
-when `wt` is the weight function of a finite free admissible lattice, it supplies the split-torus
-morphism in the pinned Chevalley--Demazure construction.
-No faithfulness is asserted: an arbitrary weight family may have a common kernel.
+The construction is the scheme-level realization of {name}`TauCeti.basisWeightTorus`. In particular,
+when $`\operatorname{wt}` is the weight function of a finite free admissible lattice, it supplies
+the split-torus morphism in the pinned Chevalley--Demazure construction. No faithfulness is
+asserted: an arbitrary weight family may have a common kernel.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.weightCharacterMap`: the homomorphism on character lattices.
-* `TauCeti.GeneralLinear.weightTorusCoordinateMap`: the coordinate Hopf-algebra morphism of the
-  represented weight torus.
-* `TauCeti.GeneralLinear.weightTorusCoordinateMap_surjective`: spanning weights make the
+* {forward}`TauCeti.GeneralLinear.weightCharacterMap`: the homomorphism on character lattices.
+* {forward}`TauCeti.GeneralLinear.weightTorusCoordinateMap`: the coordinate Hopf-algebra morphism of
+  the represented weight torus.
+* {forward}`TauCeti.GeneralLinear.weightTorusCoordinateMap_surjective`: spanning weights make the
   coordinate morphism surjective.
-* `TauCeti.GeneralLinear.map_genericMatrix_weightTorusCoordinateMap`: the generic matrix
+* {forward}`TauCeti.GeneralLinear.map_genericMatrix_weightTorusCoordinateMap`: the generic matrix
   restricts along the weight torus to the diagonal matrix of the prescribed weight characters.
-* `TauCeti.GeneralLinear.weightTorusCoordinateBialgHom`: its direct diagonal-representation form,
-  allowing the base ring and torus index to live in different universes.
-* `TauCeti.GeneralLinear.corestrict_standardComodule_weightTorusCoordinateBialgHom_eq_ofWeights`:
+* {forward}`TauCeti.GeneralLinear.weightTorusCoordinateBialgHom`: its direct diagonal-representation
+  form, allowing the base ring and torus index to live in different universes.
+* {forward}`TauCeti.GeneralLinear.corestrict_standardComodule_weightTorusCoordinateBialgHom_eq_ofWeights`:
   restriction of the standard comodule to a weight torus is the corresponding weight comodule.
-* `TauCeti.GeneralLinear.weightTorusBaseChangeCoordinateMap`: that morphism base changed along
-  `R → K` and transported into the coordinate Hopf algebras built directly over `K`.
-* `TauCeti.GeneralLinear.hom_weightTorusBaseChangeCoordinateMap`: the transported map's
-  underlying bialgebra morphism is the direct construction over `K`.
-* `TauCeti.GeneralLinear.weightTorusBaseChangeCoordinateMap_eq`: the transported map agrees with
-  the categorical weight-torus coordinate morphism over `K` when all data share one universe.
-* `TauCeti.GeneralLinear.weightTorusBaseChangeCoordinateMap_baseChange`: base change of the
-  transported map along a further extension `A → B` is the transported map over `B`.
-* `TauCeti.GeneralLinear.weightTorus`: the represented morphism `𝔾ₘ^κ → GL_N`.
-* `TauCeti.GeneralLinear.isClosedImmersion_weightTorus`: spanning weights make the represented
-  morphism a closed immersion.
-* `TauCeti.GeneralLinear.weightTorusClosedSubgroup`: the resulting closed subgroup scheme.
-* `TauCeti.GeneralLinear.schemePointsMulEquiv_weightTorus`: its diagonal matrix on
+* {forward}`TauCeti.GeneralLinear.weightTorusBaseChangeCoordinateMap`: that morphism base changed
+  along $`R \to K` and transported into the coordinate Hopf algebras built directly over $`K`.
+* {forward}`TauCeti.GeneralLinear.hom_weightTorusBaseChangeCoordinateMap`: the transported map's
+  underlying bialgebra morphism is the direct construction over $`K`.
+* {forward}`TauCeti.GeneralLinear.weightTorusBaseChangeCoordinateMap_eq`: the transported map agrees
+  with the categorical weight-torus coordinate morphism over $`K` when all data share one universe.
+* {forward}`TauCeti.GeneralLinear.weightTorusBaseChangeCoordinateMap_baseChange`: base change of the
+  transported map along a further extension $`A \to B` is the transported map over $`B`.
+* {forward}`TauCeti.GeneralLinear.weightTorus`: the represented morphism
+  $`\mathbb{G}_m^{\kappa} \to \operatorname{GL}_N`.
+* {forward}`TauCeti.GeneralLinear.isClosedImmersion_weightTorus`: spanning weights make the
+  represented morphism a closed immersion.
+* {forward}`TauCeti.GeneralLinear.weightTorusClosedSubgroup`: the resulting closed subgroup scheme.
+* {forward}`TauCeti.GeneralLinear.schemePointsMulEquiv_weightTorus`: its diagonal matrix on
   scheme-valued points.
-* `TauCeti.GeneralLinear.mapPointsFunctor_weightTorusCoordinateMap_app`: the induced map on
+* {forward}`TauCeti.GeneralLinear.mapPointsFunctor_weightTorusCoordinateMap_app`: the induced map on
   algebra-valued points.
-* `TauCeti.GeneralLinear.diagonalTorusCoordinates_pointsMap_weightCharacterMap`: the diagonal
-  coordinates of that point map are the prescribed characters.
-* `TauCeti.GeneralLinear.diagonalTorusCoordinates_pointsMap_weightCharacterMap_id`: for the
+* {forward}`TauCeti.GeneralLinear.diagonalTorusCoordinates_pointsMap_weightCharacterMap`: the
+  diagonal coordinates of that point map are the prescribed characters.
+* {forward}`TauCeti.GeneralLinear.diagonalTorusCoordinates_pointsMap_weightCharacterMap_id`: for the
   identity point of the group algebra, the coordinates are the monomials of the weights.
-* `TauCeti.GeneralLinear.weightTorusCoordinateMap_reindex`: composing every weight with a
+* {forward}`TauCeti.GeneralLinear.weightTorusCoordinateMap_reindex`: composing every weight with a
   permutation of the torus index relabels the weight-torus coordinate map.
-* `TauCeti.GeneralLinear.pointsMulEquiv_mapPointsFunctor_weightTorusCoordinateMap`: the diagonal
-  matrix the weight torus produces on algebra-valued points.
-* `TauCeti.GeneralLinear.weightCocharacter`: the cocharacter attached to integer coordinate
+* {forward}`TauCeti.GeneralLinear.pointsMulEquiv_mapPointsFunctor_weightTorusCoordinateMap`: the
+  diagonal matrix the weight torus produces on algebra-valued points.
+* {forward}`TauCeti.GeneralLinear.weightCocharacter`: the cocharacter attached to integer coordinate
   weights.
-* `TauCeti.GeneralLinear.mapDomain_weightCocharacter`: its concrete action on algebra-valued
-  points.
+* {forward}`TauCeti.GeneralLinear.mapDomain_weightCocharacter`: its concrete action on
+  algebra-valued points.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§12 and 21.
-* R. W. Carter, *Simple Groups of Lie Type* (1972), §§4.4 and 7.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §§12 and 21.
+* R. W. Carter, _Simple Groups of Lie Type_ (1972), §§4.4 and 7.1.
 -/
 
 public section
@@ -105,8 +110,8 @@ section DirectCoordinateMap
 variable {S : Type u} {sigma : Type v} [CommRing S]
 
 /-- The weight-torus coordinate bialgebra morphism constructed directly as a diagonal
-representation. Unlike the categorical factorization through `diagonalTorusCoordinateMap`, this
-construction permits the base ring and the torus index to live in different universes. -/
+representation. Unlike the categorical factorization through {name}`diagonalTorusCoordinateMap`,
+this construction permits the base ring and the torus index to live in different universes. -/
 noncomputable def weightTorusCoordinateBialgHom [Finite sigma] (wt : Fin N → sigma → ℤ) :
     coordinateHopfAlgebra S N →ₐc[S]
       MonoidAlgebra S (Multiplicative (sigma →₀ ℤ)) := by
@@ -171,8 +176,9 @@ theorem weightTorusCoordinateBialgHom_X [Finite sigma] (wt : Fin N → sigma →
       (fun g => MonoidAlgebra.single g (1 : S)) hweight
   · simp [hij]
 
-/-- Relabelling the torus index along `e` relabels the direct weight-torus coordinate morphism:
-the induced equivalence of character lattices carries each weight `wt i` to `wt i ∘ e.symm`. -/
+/-- Relabelling the torus index along {lean}`e` relabels the direct weight-torus coordinate
+morphism: the induced equivalence of character lattices carries each weight $`\operatorname{wt}(i)`
+to $`\operatorname{wt}(i) \circ e^{-1}`. -/
 theorem domCongrBialgEquiv_comp_weightTorusCoordinateBialgHom [Finite sigma] {tau : Type w}
     [Finite tau] (e : sigma ≃ tau) (wt : Fin N → sigma → ℤ) :
     (MonoidAlgebra.domCongrBialgEquiv S S
@@ -286,11 +292,12 @@ end DirectCoordinateMap
 
 section Construction
 
-/-- The character-lattice map associated to a family of weights. It sends the standard
-character at `i : Fin N` to the finitely supported function corresponding to `wt i`.
+/-- The character-lattice map associated to a family of weights. It sends the standard character at
+$`i \in \operatorname{Fin}(N)` to the finitely supported function corresponding to
+$`\operatorname{wt}(i)`.
 
-Contravariance turns this map into a morphism from the rank-`κ` split torus to the rank-`N`
-diagonal torus. -/
+Contravariance turns this map into a morphism from the rank-{lean}`κ` split torus to the
+rank-{lean}`N` diagonal torus. -/
 noncomputable def weightCharacterMap [Finite κ] (wt : Fin N → κ → ℤ) :
     Multiplicative (ULift.{u} (Fin N) →₀ ℤ) →*
       Multiplicative (κ →₀ ℤ) :=
@@ -308,8 +315,8 @@ theorem weightCharacterMap_ofAdd_single [Finite κ] (wt : Fin N → κ → ℤ) 
   simp
 
 /-- The coordinate Hopf-algebra morphism of the weight torus. It first restricts functions on
-`GL_N` to its diagonal torus, then applies the group-algebra map induced by the prescribed
-weights. Its direction is opposite to the represented group-scheme morphism. -/
+$`\operatorname{GL}_N` to its diagonal torus, then applies the group-algebra map induced by the
+prescribed weights. Its direction is opposite to the represented group-scheme morphism. -/
 noncomputable def weightTorusCoordinateMap [Finite κ] (wt : Fin N → κ → ℤ) :
     coordinateHopfAlgebra R N ⟶
       (DiagonalizableGroup.coordinateRing R (SplitTorus.characterGroup κ)).obj :=
@@ -318,7 +325,7 @@ noncomputable def weightTorusCoordinateMap [Finite κ] (wt : Fin N → κ → �
       (FGCommGrpCat.ofHom (weightCharacterMap wt))).hom
 
 /-- Applying the weight-torus coordinate map first restricts to the diagonal torus and then
-maps each diagonal character along `weightCharacterMap`. -/
+maps each diagonal character along {name}`weightCharacterMap`. -/
 theorem weightTorusCoordinateMap_apply [Finite κ] (wt : Fin N → κ → ℤ)
     (x : coordinateHopfAlgebra R N) :
     (weightTorusCoordinateMap (R := R) wt).hom x =
@@ -370,8 +377,9 @@ theorem weightTorusCoordinateMap_surjective [Finite κ] (wt : Fin N → κ → �
   apply DiagonalizableGroup.surjective_diagonalCoordinateMap
   exact SplitTorus.closure_range_weightCharacter_eq_top wt hwt
 
-/-- The group-scheme morphism from a split torus to `GL_N` prescribed by a family of weights.
-It factors through the diagonal torus: the `i`-th diagonal entry is the character `wt i`. -/
+/-- The group-scheme morphism from a split torus to $`\operatorname{GL}_N` prescribed by a family of
+weights. It factors through the diagonal torus: the $`i`-th diagonal entry is the character
+$`\operatorname{wt}(i)`. -/
 noncomputable def weightTorus [Finite κ] (wt : Fin N → κ → ℤ) :
     SplitTorus.groupScheme R κ ⟶ groupScheme R N :=
   DiagonalizableGroup.groupSchemeMap R
@@ -379,7 +387,7 @@ noncomputable def weightTorus [Finite κ] (wt : Fin N → κ → ℤ) :
     diagonalTorus
 
 /-- The weight torus is relative spectrum applied contravariantly to its coordinate morphism,
-transported across the named presentations of the split torus and `GL_N`. -/
+transported across the named presentations of the split torus and $`\operatorname{GL}_N`. -/
 theorem weightTorus_def [Finite κ] (wt : Fin N → κ → ℤ) :
     weightTorus (R := R) wt =
       eqToHom (DiagonalizableGroup.groupScheme_def R (SplitTorus.characterGroup κ)) ≫
@@ -414,8 +422,8 @@ theorem weightTorus_eq_diagonalGroupSchemeHom [Fintype κ] (wt : Fin N → κ �
     simp [SplitTorus.toAdd_weightCharacter]
   rw [weightTorus_def, DiagonalizableGroup.diagonalGroupSchemeHom_def, hcoordinate]
 
-/-- **A family of weights spanning the character lattice represents the split torus as a closed
-subgroup of `GL_N`.** -/
+/-- *A family of weights spanning the character lattice represents the split torus as a closed
+subgroup of $`\operatorname{GL}_N`.* -/
 theorem isClosedImmersion_weightTorus [Finite κ] (wt : Fin N → κ → ℤ)
     (hwt : Submodule.span ℤ (Set.range wt) = ⊤) :
     IsClosedImmersion (weightTorus (R := R) wt).hom.hom.left := by
@@ -426,7 +434,7 @@ theorem isClosedImmersion_weightTorus [Finite κ] (wt : Fin N → κ → ℤ)
       (SplitTorus.closure_range_weightCharacter_eq_top wt hwt)
 
 /-- The split torus represented by a spanning family of weights, as a closed subgroup scheme of
-`GL_N`. This does not assert maximality in an ambient reductive group. -/
+$`\operatorname{GL}_N`. This does not assert maximality in an ambient reductive group. -/
 noncomputable def weightTorusClosedSubgroup [Finite κ] (wt : Fin N → κ → ℤ)
     (hwt : Submodule.span ℤ (Set.range wt) = ⊤) :
     ClosedSubgroupScheme (groupScheme R N) :=
@@ -451,14 +459,14 @@ section BaseChange
 
 variable [Finite κ]
 
-/-- The base change along `R → K` of the weight-torus coordinate map, transported into the
-coordinate Hopf algebras built directly over `K` by `coordinateHopfAlgebraBaseChangeIso` and
-`DiagonalizableGroup.baseChangeCoordinateHopfAlgebraIso`.
+/-- The base change along $`R \to K` of the weight-torus coordinate map, transported into the
+coordinate Hopf algebras built directly over {lean}`K` by {name}`coordinateHopfAlgebraBaseChangeIso`
+and {name}`DiagonalizableGroup.baseChangeCoordinateHopfAlgebraIso`.
 
-This is a transport of the map over `R`, not a fresh construction over `K`.
-`hom_weightTorusBaseChangeCoordinateMap` identifies its underlying bialgebra morphism with the
-direct construction over `K`; `weightTorusBaseChangeCoordinateMap_eq` gives the categorical
-same-universe form. -/
+This is a transport of the map over {lean}`R`, not a fresh construction over {lean}`K`.
+{forward}`hom_weightTorusBaseChangeCoordinateMap` identifies its underlying bialgebra morphism with
+the direct construction over {lean}`K`; {forward}`weightTorusBaseChangeCoordinateMap_eq` gives the
+categorical same-universe form. -/
 noncomputable def weightTorusBaseChangeCoordinateMap
     (R : Type u) (K : Type max u v) [CommRing R] [CommRing K] [Algebra R K]
     (wt : Fin N → κ → ℤ) :
@@ -470,7 +478,7 @@ noncomputable def weightTorusBaseChangeCoordinateMap
       (SplitTorus.characterGroup κ)).hom
 
 /-- The base-changed weight-torus coordinate map is the stated composite of the two coordinate
-base-change isomorphisms with the scalar extension of the map over `R`.
+base-change isomorphisms with the scalar extension of the map over {lean}`R`.
 
 The module system does not expose a definition's body outside its own module, so this is the
 form in which downstream files can rewrite with the definition. -/
@@ -485,9 +493,9 @@ theorem weightTorusBaseChangeCoordinateMap_def
   unfold weightTorusBaseChangeCoordinateMap
   rfl
 
-/-- **Weight-torus coordinate morphisms commute with base change.** The underlying bialgebra
+/-- *Weight-torus coordinate morphisms commute with base change.* The underlying bialgebra
 morphism of the transported scalar extension is the direct diagonal-representation morphism
-over `K`. This statement allows the extension ring to live in a larger universe. -/
+over {lean}`K`. This statement allows the extension ring to live in a larger universe. -/
 theorem hom_weightTorusBaseChangeCoordinateMap
     (R : Type u) (K : Type max u v) [CommRing R] [CommRing K] [Algebra R K]
     (wt : Fin N → κ → ℤ) :
@@ -511,10 +519,11 @@ theorem weightTorusBaseChangeCoordinateMap_eq
   apply _root_.CommHopfAlgCat.hom_ext
   rw [hom_weightTorusBaseChangeCoordinateMap, hom_weightTorusCoordinateMap]
 
-/-- **The transported weight-torus coordinate map is compatible with towers.** For ring maps
-`R → A → B`, scalar extension along `A → B` of the weight torus transported to `A` is the weight
-torus transported to `B`, once the scalar extensions to `B` of the coordinate Hopf algebras of
-`GL_N` and of the split torus over `A` are identified with those over `B`. -/
+/-- *The transported weight-torus coordinate map is compatible with towers.* For ring maps
+$`R \to A \to B`, scalar extension along $`A \to B` of the weight torus transported to {lean}`A` is
+the weight torus transported to {lean}`B`, once the scalar extensions to {lean}`B` of the coordinate
+Hopf algebras of $`\operatorname{GL}_N` and of the split torus over {lean}`A` are identified with
+those over {lean}`B`. -/
 theorem weightTorusBaseChangeCoordinateMap_baseChange
     (R : Type u) (A : Type max u v) (B : Type max u v w) [CommRing R] [CommRing A] [CommRing B]
     [Algebra R A] [Algebra A B] [Algebra R B] [IsScalarTower R A B] (wt : Fin N → κ → ℤ) :
@@ -534,7 +543,7 @@ end BaseChange
 section PointsFunctor
 
 /-- Precomposition by the weight-torus coordinate morphism first restricts a character along the
-weight map and then embeds the resulting diagonal-torus point into `GL_N`. -/
+weight map and then embeds the resulting diagonal-torus point into $`\operatorname{GL}_N`. -/
 @[simp]
 theorem mapPointsFunctor_weightTorusCoordinateMap_app [Finite κ] (wt : Fin N → κ → ℤ)
     (A : CommAlgCat.{v} R)
@@ -596,7 +605,7 @@ theorem diagonalTorusCoordinates_pointsMap_weightCharacterMap_id [Fintype κ]
   exact (congrArg Units.val hcoordUnits).trans hweight
 
 /-- On algebra-valued points, the weight-torus coordinate morphism is the diagonal matrix whose
-`i`-th entry is the value of the character `wt i`. -/
+$`i`-th entry is the value of the character $`\operatorname{wt}(i)`. -/
 theorem pointsMulEquiv_mapPointsFunctor_weightTorusCoordinateMap [Fintype κ]
     (wt : Fin N → κ → ℤ) (A : CommAlgCat.{v} R)
     (p : HopfAlgebra.points
@@ -686,8 +695,8 @@ section Symmetry
 
 variable [Finite κ]
 
-/-- Composing every weight with a permutation `τ` of the torus index relabels the underlying
-bialgebra morphism of the weight-torus coordinate map by `τ⁻¹`. -/
+/-- Composing every weight with a permutation {lean}`τ` of the torus index relabels the underlying
+bialgebra morphism of the weight-torus coordinate map by $`\tau^{-1}`. -/
 theorem hom_weightTorusCoordinateMap_reindex (τ : Equiv.Perm κ) (wt : Fin N → κ → ℤ) :
     (weightTorusCoordinateMap (R := R) fun i => wt i ∘ τ).hom =
       (MonoidAlgebra.mapDomainBialgHom R
@@ -710,9 +719,10 @@ theorem hom_weightTorusCoordinateMap_reindex (τ : Equiv.Perm κ) (wt : Fin N �
     simp [Finsupp.equivMapDomain_apply, Equiv.Perm.inv_def]
   · simp
 
-/-- **Composing every weight with a permutation `τ` of the torus index relabels the represented
-weight torus by `τ⁻¹`.** The two weight families present the same subgroup of `GL_N`, differing only
-by the automorphism of the split torus which `τ` induces. -/
+/-- *Composing every weight with a permutation {lean}`τ` of the torus index relabels the represented
+weight torus by $`\tau^{-1}`.* The two weight families present the same subgroup of
+$`\operatorname{GL}_N`, differing only by the automorphism of the split torus which {lean}`τ`
+induces. -/
 theorem weightTorusCoordinateMap_reindex (τ : Equiv.Perm κ) (wt : Fin N → κ → ℤ) :
     (weightTorusCoordinateMap (R := R) fun i => wt i ∘ τ) =
       weightTorusCoordinateMap (R := R) wt ≫ SplitTorus.relabelCoordinateMap R τ⁻¹ := by
@@ -724,12 +734,12 @@ end Symmetry
 
 section WeightCocharacter
 
-/-- The diagonal unit family `i ↦ t ^ w i` attached to integer weights. -/
+/-- The diagonal unit family $`i \mapsto t^w i` attached to integer weights. -/
 def weightDiagonalUnits {A : Type v} [CommMonoid A] (w : Fin N → ℤ) :
     Aˣ →* (Fin N → Aˣ) :=
   MonoidHom.pi fun i ↦ zpowGroupHom (w i)
 
-/-- The `i`-th diagonal coordinate of the weight cocharacter is `t ^ w i`. -/
+/-- The {lean}`i`-th diagonal coordinate of the weight cocharacter is {lean}`t ^ w i`. -/
 @[simp]
 theorem weightDiagonalUnits_apply {A : Type v} [CommMonoid A] (w : Fin N → ℤ)
     (t : Aˣ) (i : Fin N) : weightDiagonalUnits w t i = t ^ w i := by
@@ -743,13 +753,14 @@ private noncomputable def rankOneCharacterBialgEquiv :
       (AddEquiv.toMultiplicative (Finsupp.uniqueAddEquiv (ULift.up ())))).trans
     (AddMonoidAlgebra.toMultiplicativeBialgEquiv R R ℤ).symm
 
-/-- The coordinate Hopf-algebra morphism of the cocharacter with weights `w`. -/
+/-- The coordinate Hopf-algebra morphism of the cocharacter with weights {lean}`w`. -/
 private noncomputable def weightCocharacterCoordinateMap (w : Fin N → ℤ) :
     coordinateHopfAlgebra R N ⟶ _root_.CommHopfAlgCat.of R (LaurentPolynomial R) :=
   weightTorusCoordinateMap (R := R) (fun i _ ↦ w i) ≫
     _root_.CommHopfAlgCat.ofHom (rankOneCharacterBialgEquiv (R := R)).toBialgHom
 
-/-- The cocharacter of `GL_N` acting on the `i`-th coordinate with integer weight `w i`. -/
+/-- The cocharacter of $`\operatorname{GL}_N` acting on the $`i`-th coordinate with integer weight
+$`w(i)`. -/
 noncomputable def weightCocharacter (w : Fin N → ℤ) :
     coordinateHopfAlgebra R N →ₐc[R] LaurentPolynomial R :=
   (weightCocharacterCoordinateMap (R := R) w).hom
@@ -765,7 +776,7 @@ noncomputable def weightCocharacterPoints (w : Fin N → ℤ) :
       (weightDiagonalUnits w).comp
         (MultiplicativeGroup.pointsMulEquiv (R := R) (A := A)).toMonoidHom
 
-/-- Reading the weight cocharacter as a matrix gives `diag(t ^ w i)`. -/
+/-- Reading the weight cocharacter as a matrix gives $`\operatorname{diag}(t^{w(i)})`. -/
 theorem pointsMulEquiv_weightCocharacterPoints (w : Fin N → ℤ)
     (f : WithConv (LaurentPolynomial R →ₐ[R] A)) :
     pointsMulEquiv N (weightCocharacterPoints w f) =
@@ -874,8 +885,8 @@ end Finite
 
 variable [Fintype κ]
 
-/-- On scheme-valued points, the weight torus is the diagonal matrix whose `i`-th diagonal entry
-is the value of the character `wt i`. -/
+/-- On scheme-valued points, the weight torus is the diagonal matrix whose $`i`-th diagonal entry
+is the value of the character $`\operatorname{wt}(i)`. -/
 @[simp]
 theorem schemePointsMulEquiv_weightTorus (wt : Fin N → κ → ℤ)
     (p : (Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of R)) ⟶

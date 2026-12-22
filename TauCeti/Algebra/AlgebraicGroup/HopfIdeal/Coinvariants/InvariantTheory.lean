@@ -11,6 +11,8 @@ public import TauCeti.Algebra.Bialgebra.ComoduleAlgebra.Corestrict
 public import TauCeti.Algebra.Bialgebra.ComoduleAlgebra.LinearlyReductive
 import TauCeti.Algebra.Bialgebra.ComoduleAlgebra.StableIdeal
 
+set_option doc.verso true
+
 /-!
 # Invariant rings of linearly reductive closed subgroups
 
@@ -20,13 +22,16 @@ existing notions of coinvariants and applies Hilbert--Nagata finite generation a
 contraction to closed subgroups. Ideal contraction implies surjectivity on prime spectra,
 without finite-type or reducedness assumptions.
 
-The central inputs are `ComoduleAlgebra.finiteType_coinvariants` and
-`ComoduleAlgebra.comap_map_coinvariants`, which use exactness of invariants.
+The central inputs are
+{name (full := TauCeti.ComoduleAlgebra.finiteType_coinvariants)}`ComoduleAlgebra.finiteType_coinvariants`
+and
+{name (full := TauCeti.ComoduleAlgebra.comap_map_coinvariants)}`ComoduleAlgebra.comap_map_coinvariants`,
+which use exactness of invariants.
 
 ## References
 
-* S. Mukai, *An Introduction to Invariants and Moduli* (2003), §4.3.
-* J. S. Milne, *Algebraic Groups* (2017), §12.
+* S. Mukai, _An Introduction to Invariants and Moduli_ (2003), §4.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §12.
 -/
 
 public section

@@ -7,29 +7,34 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Naturality
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Yoneda
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Identifying a Hopf quotient with another Hopf algebra from its points
 
-Let `I` be a Hopf ideal of a commutative Hopf algebra `H`, and let `S` be a family of subgroups
-of the points of `H` whose members are exactly the points killing `I`. A family of group
-isomorphisms `e A : S A ≃* N(A)` with the points of another commutative Hopf algebra `N`, natural
-in the value algebra `A`, identifies the functor of points of `H ⧸ I` with that of `N`. Since the
-functor of points is fully faithful (`TauCeti.CommHopfAlgCat.pointsFunctor`), this comes from an
-isomorphism of Hopf algebras `N ≅ H ⧸ I`.
+Let $`I` be a Hopf ideal of a commutative Hopf algebra $`H`, and let $`S` be a family of subgroups
+of the points of $`H` whose members are exactly the points killing $`I`. A family of group
+isomorphisms $`e(A) : S(A) \simeq_{*} N(A)` with the points of another commutative Hopf algebra
+$`N`, natural in the value algebra $`A`, identifies the functor of points of $`H / I` with that of
+$`N`. Since the functor of points is fully faithful ({name}`TauCeti.CommHopfAlgCat.pointsFunctor`),
+this comes from an isomorphism of Hopf algebras $`N \cong H / I`.
 
-This is the form-independent part of every identification of a closed subgroup scheme with a
-known group scheme by its points: for instance the kernel of the multiplier of a similitude group
-scheme, with `I` the kernel Hopf ideal of the multiplier
-(`TauCeti.CommHopfAlgCat.quotientPointsSubgroup_kernelHopfIdeal_eq_ker_mapPointsFunctor`).
+This is the form-independent part of every identification of a closed subgroup scheme with a known
+group scheme by its points: for instance the kernel of the multiplier of a similitude group scheme,
+with $`I` the kernel Hopf ideal of the multiplier
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Kernel")}`TauCeti.CommHopfAlgCat.quotientPointsSubgroup_kernelHopfIdeal_eq_ker_mapPointsFunctor`).
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.quotientPointsIsoOfMulEquiv`: the natural isomorphism of functors of
-  points `(H ⧸ I)(-) ≅ N(-)`.
-* `TauCeti.CommHopfAlgCat.isoQuotientOfMulEquiv`: the Hopf algebra isomorphism `N ≅ H ⧸ I`,
-  with its maps on points (`mapPointsFunctor_isoQuotientOfMulEquiv_hom` and
-  `mapPointsFunctor_isoQuotientOfMulEquiv_inv`).
+* {forward}`TauCeti.CommHopfAlgCat.quotientPointsIsoOfMulEquiv`: the natural isomorphism of functors
+  of points $`(H / I)(-) \cong N(-)`.
+* {forward}`TauCeti.CommHopfAlgCat.isoQuotientOfMulEquiv`: the Hopf algebra isomorphism
+  $`N \cong H / I`, with its maps on points
+  ({forward (full := TauCeti.CommHopfAlgCat.mapPointsFunctor_isoQuotientOfMulEquiv_hom)}`mapPointsFunctor_isoQuotientOfMulEquiv_hom`
+  and
+  {forward (full := TauCeti.CommHopfAlgCat.mapPointsFunctor_isoQuotientOfMulEquiv_inv)}`mapPointsFunctor_isoQuotientOfMulEquiv_inv`).
 -/
 
 public section
@@ -51,9 +56,9 @@ variable {R : Type u} [CommRing R] (H : _root_.CommHopfAlgCat.{u} R) (I : HopfId
         le_comap_mapValue_of_forall_mem_iff H I S hS φ f.property⟩ =
       HopfAlgebra.mapPoints φ (e A f))
 
-/-- **The points of a Hopf quotient, identified with those of `N`**: if the points killing `I`
-are the members of `S`, and `S` is naturally isomorphic to the functor of points of `N`, then so
-is the functor of points of `H ⧸ I`. -/
+/-- *The points of a Hopf quotient, identified with those of {lean}`N`*: if the points killing
+{lean}`I` are the members of {lean}`S`, and {lean}`S` is naturally isomorphic to the functor of
+points of {lean}`N`, then so is the functor of points of $`H / I`. -/
 noncomputable def quotientPointsIsoOfMulEquiv :
     HopfAlgebra.pointsFunctor (R := R) (H := _root_.CommHopfAlgCat.quotient H I) ≅
       HopfAlgebra.pointsFunctor (R := R) (H := N) :=
@@ -62,8 +67,8 @@ noncomputable def quotientPointsIsoOfMulEquiv :
       ext f
       exact he φ f)
 
-/-- The point of `N` attached to a point `f` of `H ⧸ I` is `e` of its image among the points of
-`H`. -/
+/-- The point of {lean}`N` attached to a point {lean}`f` of $`H / I` is {lean}`e` of its image among
+the points of {lean}`H`. -/
 theorem quotientPointsIsoOfMulEquiv_hom_app_apply (A : CommAlgCat.{u} R)
     (f : HopfAlgebra.points (R := R) (H := _root_.CommHopfAlgCat.quotient H I) A) :
     (quotientPointsIsoOfMulEquiv H I S hS N e he).hom.app A f =
@@ -74,8 +79,8 @@ theorem quotientPointsIsoOfMulEquiv_hom_app_apply (A : CommAlgCat.{u} R)
   congrArg (e A) (Subtype.ext
     (coe_quotientPointsSubgroupRepresentingIso_hom_app_apply H I S hS A f))
 
-/-- The ambient point underlying the point of `H ⧸ I` attached to a point `g` of `N` is the
-member `(e A).symm g` of `S A`. -/
+/-- The ambient point underlying the point of $`H / I` attached to a point {lean}`g` of {lean}`N` is
+the member {lean}`(e A).symm g` of {lean}`S A`. -/
 @[simp]
 theorem quotientPointsHom_quotientPointsIsoOfMulEquiv_inv_app_apply (A : CommAlgCat.{u} R)
     (g : HopfAlgebra.points (R := R) (H := N) A) :
@@ -85,12 +90,12 @@ theorem quotientPointsHom_quotientPointsIsoOfMulEquiv_inv_app_apply (A : CommAlg
   -- isomorphism.
   quotientPointsHom_quotientPointsSubgroupRepresentingIso_inv_app_apply H I S hS A _
 
-/-- **A Hopf quotient identified with `N` by its points**: the isomorphism of Hopf algebras
-`N ≅ H ⧸ I` whose map on points is `quotientPointsIsoOfMulEquiv`. -/
+/-- *A Hopf quotient identified with {lean}`N` by its points*: the isomorphism of Hopf algebras
+$`N \cong H / I` whose map on points is {name}`quotientPointsIsoOfMulEquiv`. -/
 noncomputable def isoQuotientOfMulEquiv : N ≅ _root_.CommHopfAlgCat.quotient H I :=
   (pointsFunctor.preimageIso (quotientPointsIsoOfMulEquiv H I S hS N e he)).unop
 
-/-- On points, `isoQuotientOfMulEquiv` is `quotientPointsIsoOfMulEquiv`. -/
+/-- On points, {name}`isoQuotientOfMulEquiv` is {name}`quotientPointsIsoOfMulEquiv`. -/
 @[simp]
 theorem mapPointsFunctor_isoQuotientOfMulEquiv_hom :
     _root_.CommHopfAlgCat.Hom.mapPointsFunctor.{u, u, u}
@@ -100,8 +105,8 @@ theorem mapPointsFunctor_isoQuotientOfMulEquiv_hom :
   -- points on its opposite, so this is `map_preimage` for that fully faithful functor.
   pointsFunctor.map_preimage (quotientPointsIsoOfMulEquiv H I S hS N e he).hom
 
-/-- On points, the inverse of `isoQuotientOfMulEquiv` is the inverse of
-`quotientPointsIsoOfMulEquiv`. -/
+/-- On points, the inverse of {name}`isoQuotientOfMulEquiv` is the inverse of
+{name}`quotientPointsIsoOfMulEquiv`. -/
 @[simp]
 theorem mapPointsFunctor_isoQuotientOfMulEquiv_inv :
     _root_.CommHopfAlgCat.Hom.mapPointsFunctor.{u, u, u}

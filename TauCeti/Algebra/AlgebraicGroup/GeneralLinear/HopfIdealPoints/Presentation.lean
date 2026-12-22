@@ -35,23 +35,24 @@ value-ring maps.
 
 This API is extracted from the functorial-points interfaces of the seven integral carriers:
 
-* `TauCeti.SlStd` ([#5212](https://github.com/TauCetiProject/TauCeti/pull/5212)) and
-  `TauCeti.SpStd` ([#5172](https://github.com/TauCetiProject/TauCeti/pull/5172));
-* `TauCeti.TypeBSpinCarrier`
+* TauCeti.SlStd ([#5212](https://github.com/TauCetiProject/TauCeti/pull/5212)) and
+  TauCeti.SpStd ([#5172](https://github.com/TauCetiProject/TauCeti/pull/5172));
+* TauCeti.TypeBSpinCarrier
   ([#5552](https://github.com/TauCetiProject/TauCeti/pull/5552)) and
-  `TauCeti.TypeDSpinCarrier`
+  TauCeti.TypeDSpinCarrier
   ([#5353](https://github.com/TauCetiProject/TauCeti/pull/5353));
-* `TauCeti.E6Minuscule` ([#5265](https://github.com/TauCetiProject/TauCeti/pull/5265)),
-  `TauCeti.E6DoubledMinuscule`
+* TauCeti.E6Minuscule ([#5265](https://github.com/TauCetiProject/TauCeti/pull/5265)),
+  TauCeti.E6DoubledMinuscule
   ([#5404](https://github.com/TauCetiProject/TauCeti/pull/5404)), and
-  `TauCeti.E7Minuscule` ([#5471](https://github.com/TauCetiProject/TauCeti/pull/5471)).
+  TauCeti.E7Minuscule ([#5471](https://github.com/TauCetiProject/TauCeti/pull/5471)).
 
-Those interfaces supplied the declaration order and proof templates consolidated here. The
-doubled E₆ and E₇ interfaces followed the E₆ minuscule interface; the E₆ minuscule and type-D
-interfaces followed the type-A and type-C interfaces. The type-B interface followed the type-D
-spin interface. The earlier type-A and type-C interfaces also drew on
-`TauCeti.DynkinType`'s pinned Geck-carrier points API. Their Carter and Jantzen references
-remain in the carrier modules, where they describe the underlying group constructions.
+Those interfaces supplied the declaration order and proof templates consolidated here. The doubled
+E₆ and E₇ interfaces followed the E₆ minuscule interface; the E₆ minuscule and type-D interfaces
+followed the type-A and type-C interfaces. The type-B interface followed the type-D spin interface.
+The earlier type-A and type-C interfaces also drew on
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.DynkinType")}`TauCeti.DynkinType`'s pinned
+Geck-carrier points API. Their Carter and Jantzen references remain in the carrier modules, where
+they describe the underlying group constructions.
 -/
 
 public section

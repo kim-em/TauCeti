@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Conjugation.Basic
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.UpperTriangular.Basic
 
+set_option doc.verso true
+
 /-!
 # Upper-triangular defining ideals after conjugation
 
@@ -26,7 +28,7 @@ universe u v
 
 variable {R : Type u} [CommRing R] {n : ℕ}
 
-/-- A point whose matrix becomes upper triangular after conjugation by `P` kills the defining
+/-- A point whose matrix becomes upper triangular after conjugation by {lean}`P` kills the defining
 ideal pulled back along the inverse coordinate automorphism. -/
 theorem comap_le_ker_of_conjugate
     (P : Matrix.GeneralLinearGroup (Fin n) R) {A : Type v} [CommRing A] [Algebra R A]

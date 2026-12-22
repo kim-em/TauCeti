@@ -15,17 +15,20 @@ import TauCeti.Algebra.AlgebraicGroup.Connected.Descent
 import TauCeti.Algebra.AlgebraicGroup.FiniteType.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Coinvariants.BaseChange
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite étale quotients by subgroups containing the identity component
 
 Over a field, the coinvariants of a closed subgroup containing the identity component of an affine
-group of finite type form a finite étale algebra. For a normal subgroup of a geometrically
-reduced group this is the coordinate algebra of the affine group representing the fppf quotient
-(`TauCeti.CommHopfAlgCat.coinvariantsFppfQuotientIso`); without reducedness of the ambient group
-that representability is not proved here. Neither the ambient group nor the subgroup needs to be
-reduced, the field need not be perfect, and neither finiteness nor étaleness of the invariant
-algebra requires normality.
+group of finite type form a finite étale algebra. For a normal subgroup of a geometrically reduced
+group this is the coordinate algebra of the affine group representing the fppf quotient
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Coinvariants")}`TauCeti.CommHopfAlgCat.coinvariantsFppfQuotientIso`);
+without reducedness of the ambient group that representability is not proved here. Neither the
+ambient group nor the subgroup needs to be reduced, the field need not be perfect, and neither
+finiteness nor étaleness of the invariant algebra requires normality.
 
 Over an algebraically closed field, the identity-component coinvariants are the functions on the
 finite constant group of connected components. Over a general field, the invariant algebra and
@@ -37,18 +40,19 @@ a finite étale Hopf subalgebra of the identity-component invariants.
 
 ## Main declarations
 
-* `TauCeti.FiniteTypeCommHopfAlgCat.coinvariants_identityComponentHopfIdeal_eq_range` and
-  `TauCeti.FiniteTypeCommHopfAlgCat.componentCoinvariantsIso`: over an algebraically closed
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.coinvariants_identityComponentHopfIdeal_eq_range` and
+  {forward}`TauCeti.FiniteTypeCommHopfAlgCat.componentCoinvariantsIso`: over an algebraically closed
   field, the identity-component coinvariants are the functions on the constant component group.
-* `TauCeti.FiniteTypeCommHopfAlgCat.algebraEtale_coinvariants_of_le_identityComponentHopfIdeal`
-  and `TauCeti.FiniteTypeCommHopfAlgCat.moduleFinite_coinvariants_of_le_identityComponentHopfIdeal`:
-  over any field, the invariant algebra of a subgroup containing the identity component is
-  finite étale.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.algebraEtale_coinvariants_of_le_identityComponentHopfIdeal`
+  and
+  {forward}`TauCeti.FiniteTypeCommHopfAlgCat.moduleFinite_coinvariants_of_le_identityComponentHopfIdeal`:
+  over any field, the invariant algebra of a subgroup containing the identity component is finite
+  étale.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §5, quotients and component groups.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §§6.7 and 16.
+* J. S. Milne, _Algebraic Groups_ (2017), §5, quotients and component groups.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §§6.7 and 16.
 -/
 
 public section
@@ -127,9 +131,9 @@ private theorem algebraEtale_coinvariants_of_le_identityComponentHopfIdeal_of_is
     ⟨Module.Finite.of_injective j.toLinearMap (Subalgebra.inclusion_injective hsub),
       isReduced_of_injective j (Subalgebra.inclusion_injective hsub)⟩
 
-/-- **The invariant algebra of a subgroup containing the identity component is étale.** For a
-closed subgroup `N ⊇ G°` of an affine group `G` of finite type over a field, the algebra of
-`N`-invariant functions on `G` is étale. Neither `G` nor `N` needs to be reduced, `N` need not
+/-- *The invariant algebra of a subgroup containing the identity component is étale.* For a closed
+subgroup $`N \supseteq G^\circ` of an affine group $`G` of finite type over a field, the algebra of
+$`N`-invariant functions on $`G` is étale. Neither $`G` nor $`N` needs to be reduced, $`N` need not
 be normal, and the field need not be perfect. -/
 theorem algebraEtale_coinvariants_of_le_identityComponentHopfIdeal
     (H : FiniteTypeCommHopfAlgCat.{u, u} k) (I : HopfIdeal k H)

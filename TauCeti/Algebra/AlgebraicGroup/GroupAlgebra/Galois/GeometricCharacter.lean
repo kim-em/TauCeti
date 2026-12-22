@@ -8,22 +8,24 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GroupAlgebra.Galois.Character
 import TauCeti.Algebra.Bialgebra.GroupLike.ScalarTower
 
+set_option doc.verso true
+
 /-!
 # Geometric characters of a descended group algebra
 
-The characters of a group algebra descended along a finite Galois extension `L/k`
-recover its exponent group over every `L`-algebra `K` with connected prime spectrum. Compatible
-scalar automorphisms of `K` and `L` act on those characters by the prescribed action
-on exponents. In particular, taking `K` to be an algebraic closure recovers the
-absolute-Galois module of geometric characters, not just the characters over `L`.
+The characters of a group algebra descended along a finite Galois extension $`L/k`
+recover its exponent group over every $`L`-algebra $`K` with connected prime spectrum. Compatible
+scalar automorphisms of $`K` and $`L` act on those characters by the prescribed action
+on exponents. In particular, taking $`K` to be an algebraic closure recovers the
+absolute-Galois module of geometric characters, not just the characters over $`L`.
 
-No finite generation or torsion-freeness assumption on the exponent group is needed.
-The comparison uses `groupAlgebraInvariantsCharacterEquiv` over `L` and the
+No finite generation or torsion-freeness assumption on the exponent group is needed. The comparison
+uses {name}`TauCeti.GaloisDescent.groupAlgebraInvariantsCharacterEquiv` over $`L` and the
 scalar-tower equivalence for characters.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.23 and Appendix A.64.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.23 and Appendix A.64.
 -/
 
 public section
@@ -66,8 +68,8 @@ theorem groupAlgebraInvariantsGeometricCharacterEquiv_symm_apply_val (m : Multip
     MulEquiv.symm_symm, val_groupLikeScalarTowerEquiv,
     groupAlgebraInvariantsCharacterEquiv_symm_apply_val]
 
-/-- A geometric character has exponent `m` exactly when it is the extension of the
-splitting-field character indexed by `m`. -/
+/-- A geometric character has exponent {lean}`m` exactly when it is the extension of the
+splitting-field character indexed by {lean}`m`. -/
 @[simp]
 theorem groupAlgebraInvariantsGeometricCharacterEquiv_apply_eq_iff
     (x : GroupLike K (K ⊗[k] groupAlgebraInvariants ρ)) (m : Multiplicative M) :

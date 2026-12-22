@@ -9,42 +9,50 @@ public import TauCeti.Algebra.AlgebraicGroup.Connected.ComponentGroup.Functor
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Conjugation
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.IdentityComponent
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Component groups of closed subgroups
 
-Let `G = Spec H` be an affine group of finite type over an algebraically closed field `k` and
-let `N ⊆ G` be the closed subgroup cut out by a Hopf ideal `I`. Its component group
-`π₀(N)` is the group of connected components of `Spec (H ⧸ I)`, with the group structure
-`TauCeti.FiniteTypeCommHopfAlgCat.instGroupConnectedComponents`. This file describes it through
-the rational points of `N`, viewed inside `G(k)`:
+Let $`G = \operatorname{Spec} H` be an affine group of finite type over an algebraically closed
+field $`k` and let $`N \subseteq G` be the closed subgroup cut out by a Hopf ideal $`I`. Its
+component group $`\pi_0(N)` is the group of connected components of $`\operatorname{Spec} (H / I)`,
+with the group structure {name}`TauCeti.FiniteTypeCommHopfAlgCat.instGroupConnectedComponents`. This
+file describes it through the rational points of $`N`, viewed inside $`G(k)`:
 
-* `TauCeti.HopfIdeal.ComponentGroup I` is `π₀(N)`, a finite group.
-* `TauCeti.HopfIdeal.rationalComponentMap I : N(k) →* π₀(N)` sends a rational point of `N` to
-  its connected component. It is surjective, and its kernel is `N°(k)`, the rational points of
-  the identity component `I.identityComponent`. Hence `π₀(N) ≃* N(k) ⧸ N°(k)`
-  (`TauCeti.HopfIdeal.quotientMulEquivComponentGroup`).
-* `TauCeti.HopfIdeal.componentGroupInclusion I : π₀(N) →* π₀(G)` is induced by the inclusion
-  `N ⊆ G`.
-* `TauCeti.HopfIdeal.componentGroupConjugationEquiv` is the isomorphism `π₀(N) ≃* π₀(gNg⁻¹)`
-  induced by conjugation by a rational point `g`; on rational points it sends the component
-  of `n` to the component of `gng⁻¹`.
-* `TauCeti.HopfIdeal.componentGroupMap I J f h : π₀(N') →* π₀(N)` is induced by a homomorphism
-  `φ : G' → G` mapping the closed subgroup `N'` cut out by `J` into `N`. It is surjective when
-  the coordinate map of `φ` is injective and `N'` is the inverse image of `N`
-  (`TauCeti.HopfIdeal.componentGroupMap_surjective`).
+* {forward}`TauCeti.HopfIdeal.ComponentGroup` of $`I` is $`\pi_0(N)`, a finite group.
+* {forward}`TauCeti.HopfIdeal.rationalComponentMap` of $`I`, a group homomorphism
+  $`N(k) \to \pi_0(N)`, sends a rational point of $`N` to its connected component. It is
+  surjective, and its kernel is $`N^\circ(k)`, the rational points of the identity component
+  {name}`TauCeti.HopfIdeal.identityComponent` of $`I`. Hence
+  $`\pi_0(N) \simeq_{*} N(k) / N^\circ(k)`
+  ({forward}`TauCeti.HopfIdeal.quotientMulEquivComponentGroup`).
+* {forward}`TauCeti.HopfIdeal.componentGroupInclusion` of $`I`, a group homomorphism
+  $`\pi_0(N) \to \pi_0(G)`, is induced by the inclusion $`N \subseteq G`.
+* {forward}`TauCeti.HopfIdeal.componentGroupConjugationEquiv` is the isomorphism
+  $`\pi_0(N) \simeq_{*} \pi_0(gNg^{-1})` induced by conjugation by a rational point $`g`; on
+  rational points it sends the component of $`n` to the component of $`gng^{-1}`.
+* {forward}`TauCeti.HopfIdeal.componentGroupMap` of $`I`, $`J`, $`f` and $`h`, a group
+  homomorphism $`\pi_0(N') \to \pi_0(N)`, is induced by a homomorphism $`\varphi : G' \to G`
+  mapping the closed subgroup $`N'` cut out by $`J` into $`N`. It is surjective when the
+  coordinate map of $`\varphi` is injective and $`N'` is the inverse image of
+  $`N` ({forward}`TauCeti.HopfIdeal.componentGroupMap_surjective`).
 
 These are the maps by which component groups of particular closed subgroups, such as
 centralizers, are compared under inclusion, conjugation and homomorphisms.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 2.37 and Section 5.
-* D. H. Collingwood and W. M. McGovern, *Nilpotent Orbits in Semisimple Lie Algebras*,
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 2.37 and Section 5.
+* D. H. Collingwood and W. M. McGovern, _Nilpotent Orbits in Semisimple Lie Algebras_,
   Van Nostrand Reinhold, 1993, §6.1, for component groups of centralizers.
-* `componentGroupConjugationEquiv_mk` and
-  `componentGroupConjugationEquiv_quotient_rationalComponentMap` are adapted from the closed
-  Tau Ceti pull request https://github.com/TauCetiProject/TauCeti/pull/24762.
+* {forward (full := TauCeti.HopfIdeal.componentGroupConjugationEquiv_mk)}`componentGroupConjugationEquiv_mk`
+  and
+  {forward (full := TauCeti.HopfIdeal.componentGroupConjugationEquiv_quotient_rationalComponentMap)}`componentGroupConjugationEquiv_quotient_rationalComponentMap`
+  are adapted from the closed Tau Ceti pull request
+  https://github.com/TauCetiProject/TauCeti/pull/24762.
 -/
 
 public section
@@ -60,30 +68,31 @@ open FiniteTypeCommHopfAlgCat
 variable {k : Type u} [Field k]
 variable {H : FiniteTypeCommHopfAlgCat.{u, u} k}
 
-/-- The component group `π₀(N)` of the closed subgroup `N` cut out by `I`: the connected
-components of `Spec (H ⧸ I)`. -/
+/-- The component group $`\pi_0(N)` of the closed subgroup $`N` cut out by {lean}`I`: the connected
+components of $`\operatorname{Spec} (H / I)`. -/
 abbrev ComponentGroup (I : HopfIdeal k H) : Type u :=
   ConnectedComponents (PrimeSpectrum (quotient H I))
 
 variable [IsAlgClosed k]
 
-/-- The group structure on `π₀(N)` is that of the component group of the finite-type affine
-group `H ⧸ I`. Instance search does not see through the bundled quotient `quotient H I`, so the
-instance is restated here. -/
+/-- The group structure on $`\pi_0(N)` is that of the component group of the finite-type affine
+group $`H / I`. Instance search does not see through the bundled quotient {lean}`quotient H I`, so
+the instance is restated here. -/
 noncomputable instance (I : HopfIdeal k H) : Group I.ComponentGroup :=
   instGroupConnectedComponents (quotient H I)
 
 section RationalComponentMap
 
-/-- The component map of the closed subgroup `N` cut out by `I`: a rational point of `N`, viewed
-in `G(k)`, goes to the connected component of `Spec (H ⧸ I)` containing it. -/
+/-- The component map of the closed subgroup $`N` cut out by {lean}`I`: a rational point of $`N`,
+viewed in $`G(k)`, goes to the connected component of $`\operatorname{Spec} (H / I)` containing it.
+-/
 noncomputable def rationalComponentMap (I : HopfIdeal k H) :
     CommHopfAlgCat.quotientPointsSubgroup H.obj I (CommAlgCat.of k k) →* I.ComponentGroup :=
   (FiniteTypeCommHopfAlgCat.rationalComponentMap (quotient H I)).comp
     (CommHopfAlgCat.quotientPointsSubgroupIso H.obj I (CommAlgCat.of k k)).inv.hom
 
-/-- The component map of `I` is the rational component map of the finite-type affine group
-`H ⧸ I`, applied to the point of `H ⧸ I` through which `n` factors. -/
+/-- The component map of {lean}`I` is the rational component map of the finite-type affine group
+$`H / I`, applied to the point of $`H / I` through which {lean}`n` factors. -/
 theorem rationalComponentMap_apply (I : HopfIdeal k H)
     (n : CommHopfAlgCat.quotientPointsSubgroup H.obj I (CommAlgCat.of k k)) :
     I.rationalComponentMap n =
@@ -94,8 +103,8 @@ theorem rationalComponentMap_apply (I : HopfIdeal k H)
   congrArg (FiniteTypeCommHopfAlgCat.rationalComponentMap (quotient H I))
     (CommHopfAlgCat.quotientPointsSubgroupIso_inv_apply H.obj I _ n)
 
-/-- On an included point of `H ⧸ I`, the component map of `I` is the rational component map of
-the finite-type affine group `H ⧸ I`. -/
+/-- On an included point of $`H / I`, the component map of {lean}`I` is the rational component map
+of the finite-type affine group $`H / I`. -/
 @[simp]
 theorem rationalComponentMap_quotientPointsHom (I : HopfIdeal k H)
     (f : HopfAlgebra.points (R := k) (H := quotient H I) (CommAlgCat.of k k)) :
@@ -113,8 +122,8 @@ theorem rationalComponentMap_surjective (I : HopfIdeal k H) :
   obtain ⟨f, rfl⟩ := FiniteTypeCommHopfAlgCat.rationalComponentMap_surjective _ c
   exact ⟨_, rationalComponentMap_quotientPointsHom I f⟩
 
-/-- A rational point of the closed subgroup `N` cut out by `I` lies in the identity component of
-`N` exactly when it is a rational point of `N°`. -/
+/-- A rational point of the closed subgroup $`N` cut out by {lean}`I` lies in the identity component
+of $`N` exactly when it is a rational point of $`N^\circ`. -/
 @[simp]
 theorem rationalComponentMap_eq_one_iff (I : HopfIdeal k H)
     (n : CommHopfAlgCat.quotientPointsSubgroup H.obj I (CommAlgCat.of k k)) :
@@ -137,7 +146,7 @@ theorem rationalComponentMap_eq_one_iff (I : HopfIdeal k H)
     exact h x ((mem_identityComponent I x).mpr
       (by rwa [CommHopfAlgCat.mkQuotient_apply, Ideal.Quotient.mkₐ_eq_mk]))
 
-/-- The kernel of the component map of `N` consists of the rational points of `N°`. -/
+/-- The kernel of the component map of $`N` consists of the rational points of $`N^\circ`. -/
 theorem ker_rationalComponentMap (I : HopfIdeal k H) :
     I.rationalComponentMap.ker =
       (CommHopfAlgCat.quotientPointsSubgroup H.obj I.identityComponent
@@ -146,15 +155,15 @@ theorem ker_rationalComponentMap (I : HopfIdeal k H) :
   ext n
   rw [MonoidHom.mem_ker, Subgroup.mem_subgroupOf, rationalComponentMap_eq_one_iff]
 
-/-- The identity-component points `N°(k)` form a normal subgroup of `N(k)`. -/
+/-- The identity-component points $`N^\circ(k)` form a normal subgroup of $`N(k)`. -/
 instance normal_quotientPointsSubgroup_identityComponent_subgroupOf (I : HopfIdeal k H) :
     ((CommHopfAlgCat.quotientPointsSubgroup H.obj I.identityComponent
         (CommAlgCat.of k k)).subgroupOf
         (CommHopfAlgCat.quotientPointsSubgroup H.obj I (CommAlgCat.of k k))).Normal :=
   I.ker_rationalComponentMap ▸ MonoidHom.normal_ker _
 
-/-- **The component group of a closed subgroup on rational points.** The component group of the
-closed subgroup `N` cut out by `I` is `N(k) ⧸ N°(k)`. -/
+/-- *The component group of a closed subgroup on rational points.* The component group of the
+closed subgroup $`N` cut out by {lean}`I` is $`N(k) / N^\circ(k)`. -/
 noncomputable def quotientMulEquivComponentGroup (I : HopfIdeal k H) :
     CommHopfAlgCat.quotientPointsSubgroup H.obj I (CommAlgCat.of k k) ⧸
         (CommHopfAlgCat.quotientPointsSubgroup H.obj I.identityComponent
@@ -164,16 +173,17 @@ noncomputable def quotientMulEquivComponentGroup (I : HopfIdeal k H) :
   (QuotientGroup.quotientMulEquivOfEq I.ker_rationalComponentMap.symm).trans
     (QuotientGroup.quotientKerEquivOfSurjective _ I.rationalComponentMap_surjective)
 
-/-- The isomorphism `N(k) ⧸ N°(k) ≃* π₀(N)` sends the class of `n` to its component. -/
+/-- The isomorphism $`N(k) / N^\circ(k) \simeq_{*} \pi_0(N)` sends the class of {lean}`n` to its
+component. -/
 @[simp]
 theorem quotientMulEquivComponentGroup_mk (I : HopfIdeal k H)
     (n : CommHopfAlgCat.quotientPointsSubgroup H.obj I (CommAlgCat.of k k)) :
     I.quotientMulEquivComponentGroup (QuotientGroup.mk n) = I.rationalComponentMap n :=
   (rfl)
 
-/-- If the coordinate morphism `u : H ⧸ I ⟶ K ⧸ J` is induced by an algebra map `F : H → K`, then
-`π₀(u)` sends the component of a rational point `n` of `J` to the component of the point
-`n ∘ F` of `I`. -/
+/-- If the coordinate morphism $`u : H / I \longrightarrow K / J` is induced by an algebra map
+$`F : H \to K`, then $`\pi_0(u)` sends the component of a rational point {lean}`n` of {lean}`J` to
+the component of the point $`n \circ F` of {lean}`I`. -/
 private theorem mapComponentGroup_rationalComponentMap_of_mk
     {K : FiniteTypeCommHopfAlgCat.{u, u} k} {I : HopfIdeal k H} {J : HopfIdeal k K}
     (u : quotient H I ⟶ quotient K J) (F : H →ₐ[k] K)
@@ -199,14 +209,14 @@ end RationalComponentMap
 
 section Inclusion
 
-/-- The homomorphism `π₀(N) →* π₀(G)` induced by the inclusion of the closed subgroup `N` cut out
-by `I`. It need not be injective. -/
+/-- The homomorphism from $`\pi_0(N)` to $`\pi_0(G)` induced by the inclusion of the closed subgroup
+$`N` cut out by {lean}`I`. It need not be injective. -/
 noncomputable def componentGroupInclusion (I : HopfIdeal k H) :
     I.ComponentGroup →* ConnectedComponents (PrimeSpectrum H) :=
   mapComponentGroup (mkQuotient H I)
 
-/-- The inclusion of components sends the component of a rational point `n` of `N` to the
-component of `n` in `G`. -/
+/-- The inclusion of components sends the component of a rational point {lean}`n` of $`N` to the
+component of {lean}`n` in $`G`. -/
 @[simp]
 theorem componentGroupInclusion_rationalComponentMap (I : HopfIdeal k H)
     (n : CommHopfAlgCat.quotientPointsSubgroup H.obj I (CommAlgCat.of k k)) :
@@ -225,16 +235,16 @@ end Inclusion
 
 section Conjugation
 
-/-- **Conjugation of component groups.** Conjugation by a rational point `g` induces an
-isomorphism `π₀(N) ≃* π₀(gNg⁻¹)`, where `N` is cut out by `I` and `gNg⁻¹` by
-`J = I.conjugate g`. -/
+/-- *Conjugation of component groups.* Conjugation by a rational point {lean}`g` induces an
+isomorphism $`\pi_0(N) \simeq_{*} \pi_0(gNg^{-1})`, where $`N` is cut out by {lean}`I` and
+$`gNg^{-1}` by {lean}`J = I.conjugate g`. -/
 noncomputable def componentGroupConjugationEquiv (I J : HopfIdeal k H)
     (g : HopfAlgebra.points (R := k) (H := H) (CommAlgCat.of k k)) (hJ : J = I.conjugate g) :
     I.ComponentGroup ≃* J.ComponentGroup :=
   mapComponentGroupMulEquiv (I.quotientConjugationIso J g hJ)
 
-/-- On rational points, the conjugation isomorphism sends the component of `n` to the component
-of `gng⁻¹`. -/
+/-- On rational points, the conjugation isomorphism sends the component of {lean}`n` to the
+component of $`gng^{-1}`. -/
 @[simp]
 theorem componentGroupConjugationEquiv_rationalComponentMap (I J : HopfIdeal k H)
     (g : HopfAlgebra.points (R := k) (H := H) (CommAlgCat.of k k)) (hJ : J = I.conjugate g)
@@ -262,8 +272,8 @@ theorem componentGroupConjugationEquiv_mk (I J : HopfIdeal k H)
   exact RingHom.ext (quotientConjugationIso_hom_apply I J g hJ)
 
 /-- The conjugation isomorphism of component groups sends the component of a rational point
-`y` of `N` to the component of the rational point `gyg⁻¹` of `gNg⁻¹`. In coordinates, that point
-is the composite of `y` with the coordinate isomorphism of conjugation. -/
+{lean}`y` of $`N` to the component of the rational point $`gyg^{-1}` of $`gNg^{-1}`. In coordinates,
+that point is the composite of {lean}`y` with the coordinate isomorphism of conjugation. -/
 theorem componentGroupConjugationEquiv_quotient_rationalComponentMap (I J : HopfIdeal k H)
     (g : HopfAlgebra.points (R := k) (H := H) (CommAlgCat.of k k)) (hJ : J = I.conjugate g)
     (y : HopfAlgebra.points (R := k) (H := quotient H I) (CommAlgCat.of k k)) :
@@ -275,7 +285,7 @@ theorem componentGroupConjugationEquiv_quotient_rationalComponentMap (I J : Hopf
   congr 3
   exact BialgHom.ext fun x ↦ quotientConjugationIso_hom_apply I J g hJ x
 
-/-- Conjugation by the identity point induces the identity of `π₀(N)`. -/
+/-- Conjugation by the identity point induces the identity of $`\pi_0(N)`. -/
 @[simp]
 theorem componentGroupConjugationEquiv_one (I : HopfIdeal k H) :
     componentGroupConjugationEquiv I I 1 (conjugate_one I).symm =
@@ -286,7 +296,7 @@ theorem componentGroupConjugationEquiv_one (I : HopfIdeal k H) :
   congr 1
   exact Subtype.ext (by simp)
 
-/-- Conjugating by `g` and then by `g'` is conjugating by `g' * g`. -/
+/-- Conjugating by {lean}`g` and then by {lean}`g'` is conjugating by $`g' \cdot g`. -/
 theorem componentGroupConjugationEquiv_trans (I J L : HopfIdeal k H)
     (g g' : HopfAlgebra.points (R := k) (H := H) (CommAlgCat.of k k))
     (hJ : J = I.conjugate g) (hL : L = J.conjugate g') :
@@ -307,16 +317,17 @@ section Map
 
 variable {K : FiniteTypeCommHopfAlgCat.{u, u} k}
 
-/-- **Component groups under homomorphisms.** Let `φ : G' → G` be a homomorphism of affine
-groups with coordinate arrow `f : H ⟶ K`, mapping the closed subgroup `N'` cut out by `J` into the
-closed subgroup `N` cut out by `I` (that is, `I.map f ≤ J`). Then `φ` induces
-`π₀(N') →* π₀(N)`. -/
+/-- *Component groups under homomorphisms.* Let $`\varphi : G' \to G` be a homomorphism of affine
+groups with coordinate arrow $`f : H \longrightarrow K`, mapping the closed subgroup $`N'` cut out
+by {lean}`J` into the closed subgroup $`N` cut out by {lean}`I` (that is,
+{lean}`I.map (toBialgHom f) ≤ J`). Then $`\varphi` induces the homomorphism from $`\pi_0(N')` to
+$`\pi_0(N)`. -/
 noncomputable def componentGroupMap (I : HopfIdeal k H) (J : HopfIdeal k K) (f : H ⟶ K)
     (h : I.map (toBialgHom f) ≤ J) : J.ComponentGroup →* I.ComponentGroup :=
   mapComponentGroup (quotientMap I J f h)
 
-/-- On rational points, the induced map of component groups sends the component of `c` to the
-component of `φ(c)`. -/
+/-- On rational points, the induced map of component groups sends the component of {lean}`c` to the
+component of $`\varphi(c)`. -/
 @[simp]
 theorem componentGroupMap_rationalComponentMap (I : HopfIdeal k H) (J : HopfIdeal k K)
     (f : H ⟶ K) (h : I.map (toBialgHom f) ≤ J)
@@ -347,10 +358,11 @@ theorem componentGroupMap_comp {L : FiniteTypeCommHopfAlgCat.{u, u} k} (I : Hopf
   rw [componentGroupMap, componentGroupMap, componentGroupMap, ← mapComponentGroup_comp,
     quotientMap_comp]
 
-/-- **Surjectivity of component group maps.** Let `φ : G' → G` be a homomorphism of affine groups
-whose coordinate map is injective, so that `φ` is surjective on rational points, and suppose the
-closed subgroup `N'` cut out by `J` is the scheme-theoretic inverse image of the closed subgroup
-`N` cut out by `I` (that is, `I.map f = J`). Then `π₀(N') →* π₀(N)` is surjective. -/
+/-- *Surjectivity of component group maps.* Let $`\varphi : G' \to G` be a homomorphism of affine
+groups whose coordinate map is injective, so that $`\varphi` is surjective on rational points, and
+suppose the closed subgroup $`N'` cut out by {lean}`J` is the scheme-theoretic inverse image of the
+closed subgroup $`N` cut out by {lean}`I` (that is, {lean}`I.map (toBialgHom f) = J`). Then the
+homomorphism from $`\pi_0(N')` to $`\pi_0(N)` is surjective. -/
 theorem componentGroupMap_surjective (I : HopfIdeal k H) (J : HopfIdeal k K) (f : H ⟶ K)
     (hf : Function.Injective (toBialgHom f)) (h : I.map (toBialgHom f) = J) :
     Function.Surjective (componentGroupMap I J f h.le) := by

@@ -11,25 +11,29 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Base
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Space
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.UpperTriangular.Tangent
 
+set_option doc.verso true
+
 /-!
 # Positive and simple roots of the standard general-linear torus and Borel
 
-For the diagonal torus and upper-triangular Borel of `GL_n`, the intrinsic positive
-adjoint roots are exactly `e_i - e_j` with `i < j`. In `GL_(r+1)` the simple roots are
-exactly the consecutive differences `e_i - e_(i+1)`. The numbered equivalence onto
-these intrinsic simple roots indexes the normalized root-space trivializations of a
-pinning. These results hold over every nontrivial commutative ring, including rings
-with zero divisors; connectedness of the base is not required.
+For the diagonal torus and upper-triangular Borel of $`\operatorname{GL}_n`, the intrinsic positive
+adjoint roots are exactly $`e_i - e_j` with $`i < j`. In $`\operatorname{GL}_{r+1}` the simple roots
+are exactly the consecutive differences $`e_i - e_{i+1}`. The numbered equivalence onto these
+intrinsic simple roots indexes the normalized root-space trivializations of a pinning. These results
+hold over every nontrivial commutative ring, including rings with zero divisors; connectedness of
+the base is not required.
 
-The root-space calculation uses `GeneralLinear.rootSpaceEquiv` and the matrix tangent
-criterion in `GeneralLinear.UpperTriangular.Tangent`. The simple-root comparison follows
-`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Pinning.Basic`, using the indecomposable
-positive-root criterion `TauCeti.mem_support_iff_isPos_and_forall_ne_add`.
+The root-space calculation uses
+{name (full := TauCeti.GeneralLinear.rootSpaceEquiv)}`GeneralLinear.rootSpaceEquiv` and the matrix
+tangent criterion in {module}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.UpperTriangular.Tangent`.
+The simple-root comparison follows
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Pinning.Basic`, using the
+indecomposable positive-root criterion {name}`TauCeti.mem_support_iff_isPos_and_forall_ne_add`.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* J. S. Milne, *Algebraic Groups* (2017), §21.1 and Example 21.2.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.1 and Example 21.2.
 -/
 
 public section
@@ -144,7 +148,7 @@ def diagonalSimpleRootEquiv :
         obtain ⟨i, hi⟩ := (isSimpleRoot_iff_exists_diagonalSimpleRoot α.val).mp α.property
         exact ⟨i, Subtype.ext hi.symm⟩
 
-/-- The intrinsic simple root at number `i` is the consecutive coordinate difference. -/
+/-- The intrinsic simple root at number {lean}`i` is the consecutive coordinate difference. -/
 @[simp]
 theorem diagonalSimpleRootEquiv_apply (i : Fin r) :
     (diagonalSimpleRootEquiv (R := R) i).val =

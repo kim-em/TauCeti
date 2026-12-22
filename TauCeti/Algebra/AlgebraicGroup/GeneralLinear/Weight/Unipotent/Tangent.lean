@@ -9,17 +9,19 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Unipotent.Basi
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Tangent
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Tangent
 
+set_option doc.verso true
+
 /-!
 # Tangent equations of weight-unipotent subgroups
 
-The Lie algebra of the weight-unipotent subgroup of `GL_N` consists of matrices whose
-`(i,j)` entry vanishes whenever `w i ≤ w j`. Thus only strictly positive weight differences
-occur. The inverse-image criterion applies the same equations to the differential of any
-homomorphism into `GL_N`, over arbitrary commutative base and coefficient rings.
+The Lie algebra of the weight-unipotent subgroup of $`\operatorname{GL}_N` consists of matrices
+whose $`(i,j)` entry vanishes whenever $`w i \le w j`. Thus only strictly positive weight
+differences occur. The inverse-image criterion applies the same equations to the differential of any
+homomorphism into $`\operatorname{GL}_N`, over arbitrary commutative base and coefficient rings.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§10 and 13.
+* J. S. Milne, _Algebraic Groups_ (2017), §§10 and 13.
 -/
 
 public section

@@ -7,11 +7,14 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Pinning.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Pinning.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the standard general-linear pinning
 
-The standard pinning of `GL_{r+1}` is compatible with scalar extension between
+The standard pinning of $`\operatorname{GL}_{r+1}` is compatible with scalar extension between
 nontrivial commutative rings with connected spectra. Consecutive numbering identifies
 its simple roots over both rings. The equivalence below identifies the scalar-extended
 simple root spaces with the new simple root spaces and preserves their chosen generators.
@@ -19,23 +22,31 @@ Its ambient equation uses the geometric cotangent-dual base-change comparison, s
 certifies compatibility of the chosen trivializations, not just abstract rank-one freeness.
 
 The other pinning data already commute with base change:
-`GeneralLinear.splitMaximalTorus_baseChange_comapOfIso` treats the parametrized torus,
-and `GeneralLinear.UpperTriangular.map_baseChangeHopfIdeal_definingHopfIdeal` treats
-its Borel. The computation rules `standardPinning_torus` and `standardPinning_borel`
-identify those data in the assembled pinning. Together these results identify the root
-spaces, torus and Borel of the integral pinning after extension to any nontrivial ring with
-connected spectrum. Along an injective map `R → K` they identify the whole pinning:
-`GeneralLinear.comapOfIso_baseChange_standardPinning` shows that the base change
-`Pinning.baseChange` of the standard pinning over `R`, transported along the coordinate
-base-change isomorphism, is the standard pinning over `K`.
+{name (full := TauCeti.GeneralLinear.splitMaximalTorus_baseChange_comapOfIso)}`GeneralLinear.splitMaximalTorus_baseChange_comapOfIso`
+treats the parametrized torus, and
+{name (full := TauCeti.GeneralLinear.UpperTriangular.map_baseChangeHopfIdeal_definingHopfIdeal)}`GeneralLinear.UpperTriangular.map_baseChangeHopfIdeal_definingHopfIdeal`
+treats its Borel. The computation rules
+{name (full := TauCeti.GeneralLinear.standardPinning_torus)}`standardPinning_torus` and
+{name (full := TauCeti.GeneralLinear.standardPinning_borel)}`standardPinning_borel` identify those
+data in the assembled pinning. Together these results identify the root spaces, torus and Borel of
+the integral pinning after extension to any nontrivial ring with connected spectrum. Along an
+injective map $`R \to K` they identify the whole pinning:
+{forward (full := TauCeti.GeneralLinear.comapOfIso_baseChange_standardPinning)}`GeneralLinear.comapOfIso_baseChange_standardPinning`
+shows that the base change {name (full := TauCeti.Pinning.baseChange)}`Pinning.baseChange` of the
+standard pinning over $`R`, transported along the coordinate base-change isomorphism, is the
+standard pinning over $`K`.
 
 ## References
 
-* `SpecialLinear.Pinning.BaseChange`: the corresponding special-linear construction.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* J. S. Milne, *Algebraic Groups* (2017), §21, Example 21.2.
-* The construction uses `GeneralLinear.standardPinning` and its normalized
-  `standardPinning_rootSpaceEquiv_apply_coe` computation rule.
+* {module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Pinning.BaseChange`: the
+  corresponding special-linear construction.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §21, Example 21.2.
+* The construction uses
+  {name (full := TauCeti.GeneralLinear.standardPinning)}`GeneralLinear.standardPinning` and its
+  normalized
+  {name (full := TauCeti.GeneralLinear.standardPinning_rootSpaceEquiv_apply_coe)}`standardPinning_rootSpaceEquiv_apply_coe`
+  computation rule.
 -/
 
 public section
@@ -53,7 +64,7 @@ variable (R : Type u) (K : Type v) [CommRing R] [CommRing K] [Algebra R K]
   [ConnectedSpace (PrimeSpectrum R)] [ConnectedSpace (PrimeSpectrum K)]
 variable (r : ℕ)
 
-/-- Scalar extension of the simple root space numbered `i`, preserving the
+/-- Scalar extension of the simple root space numbered {lean}`i`, preserving the
 trivialization chosen by the standard pinning. -/
 def standardPinningRootSpaceBaseChangeEquiv (i : Fin r) :
     K ⊗[R] Derivation.adjointWeightSpace (standardPinning R r).torus.coordinateMap.hom
@@ -119,9 +130,10 @@ variable (R K : Type u) [CommRing R] [CommRing K] [Algebra R K] [FaithfulSMul R 
   [Nontrivial R] [Nontrivial K]
   [ConnectedSpace (PrimeSpectrum R)] [ConnectedSpace (PrimeSpectrum K)] (r : ℕ)
 
-/-- **The base change of the standard pinning of `GL_{r+1}` is the standard pinning** over the new
-ring: transported along the coordinate base-change isomorphism, the base change
-`Pinning.baseChange` of the standard pinning over `R` is the standard pinning over `K`. -/
+/-- *The base change of the standard pinning of $`\operatorname{GL}_{r+1}` is the standard pinning*
+over the new ring: transported along the coordinate base-change isomorphism, the base change
+{name}`Pinning.baseChange` of the standard pinning over {lean}`R` is the standard pinning over
+{lean}`K`. -/
 theorem comapOfIso_baseChange_standardPinning :
     ((standardPinning R r).baseChange K).comapOfIso
         (coordinateHopfAlgebraBaseChangeIso R K (r + 1)).symm = standardPinning K r := by

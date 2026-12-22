@@ -11,51 +11,58 @@ public import TauCeti.Algebra.AlgebraicGroup.Tangent.Cotangent
 public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Kernel
 import TauCeti.Algebra.AlgebraicGroup.Tangent.Dimension
 import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Augmentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conormal sequence of a closed affine subgroup
 
-Let `I` be a Hopf ideal of a commutative Hopf algebra `H`. The quotient map `H ⟶ H/I` induces a
-surjection on augmentation cotangent spaces. Its kernel is the image of `I` in the ambient
-cotangent space, the conormal space of the corresponding closed subgroup at the identity. Thus
-there is a short exact sequence over any commutative base ring
+Let $`I` be a Hopf ideal of a commutative Hopf algebra $`H`. The quotient map
+$`H \longrightarrow H/I` induces a surjection on augmentation cotangent spaces. Its kernel is the
+image of $`I` in the ambient cotangent space, the conormal space of the corresponding closed
+subgroup at the identity. Thus there is a short exact sequence over any commutative base ring
 
-`N* ⟶ Tₑ*G ⟶ Tₑ*V(I) ⟶ 0`.
+$`N^* \longrightarrow T_e\cdot G \longrightarrow T_e\cdot V(I) \longrightarrow 0`.
 
 Dualizing recovers the injective differential constructed in
-`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Tangent`. In finite dimension, rank-nullity gives
-`dim Lie(V(I)) + dim N* = dim Lie(G)`.
+{module}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Tangent`. In finite dimension, rank-nullity gives
+$`\dim \operatorname{Lie}(V(I)) + \dim N^* = \dim \operatorname{Lie}(G)`.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.conormalSubspace`: the image of the defining Hopf ideal in the ambient
+* {forward}`TauCeti.HopfIdeal.conormalSubspace`: the image of the defining Hopf ideal in the ambient
   augmentation cotangent space.
-* `TauCeti.HopfIdeal.quotientCotangentMap`: the map on cotangent spaces induced by the quotient,
-  the general cotangent map `TauCeti.Bialgebra.cotangentSpaceMap` of the quotient morphism.
-* `TauCeti.HopfIdeal.quotientCotangentMap_toCotangent`: the quotient map on an augmentation-ideal
-  representative.
-* `TauCeti.HopfIdeal.cotangentLinearEquiv_comp_quotientCotangentMap`: dualizing the cotangent map
-  gives the differential of the closed-subgroup inclusion.
-* `TauCeti.HopfIdeal.quotientCotangentMap_surjective`: right exactness of the conormal sequence.
-* `TauCeti.HopfIdeal.ker_quotientCotangentMap`: its kernel is the conormal subspace.
-* `TauCeti.HopfIdeal.quotientLieHom_surjective_iff_conormalSubspace_eq_bot`: the
+* {forward}`TauCeti.HopfIdeal.quotientCotangentMap`: the map on cotangent spaces induced by the
+  quotient, the general cotangent map {name}`TauCeti.Bialgebra.cotangentSpaceMap` of the quotient
+  morphism.
+* {forward}`TauCeti.HopfIdeal.quotientCotangentMap_toCotangent`: the quotient map on an
+  augmentation-ideal representative.
+* {forward}`TauCeti.HopfIdeal.cotangentLinearEquiv_comp_quotientCotangentMap`: dualizing the
+  cotangent map gives the differential of the closed-subgroup inclusion.
+* {forward}`TauCeti.HopfIdeal.quotientCotangentMap_surjective`: right exactness of the conormal
+  sequence.
+* {forward}`TauCeti.HopfIdeal.ker_quotientCotangentMap`: its kernel is the conormal subspace.
+* {forward}`TauCeti.HopfIdeal.quotientLieHom_surjective_iff_conormalSubspace_eq_bot`: the
   closed-subgroup differential is onto exactly when its conormal space vanishes.
-* `TauCeti.HopfIdeal.conormalSubspace_eq_bot_iff_toIdeal_le_sq_augmentationIdeal`: conormal
+* {forward}`TauCeti.HopfIdeal.conormalSubspace_eq_bot_iff_toIdeal_le_sq_augmentationIdeal`: conormal
   vanishing means that the defining ideal has no linear term at the identity.
-* `TauCeti.HopfIdeal.finrank_quotientLie_add_finrank_conormal`: the resulting dimension formula.
-* `TauCeti.HopfIdeal.finrank_quotientLie_le`: the resulting closed-subgroup dimension bound.
-* `TauCeti.HopfIdeal.exists_maximal_finrank_quotientLie`: every nonempty family of closed
+* {forward}`TauCeti.HopfIdeal.finrank_quotientLie_add_finrank_conormal`: the resulting dimension
+  formula.
+* {forward}`TauCeti.HopfIdeal.finrank_quotientLie_le`: the resulting closed-subgroup dimension
+  bound.
+* {forward}`TauCeti.HopfIdeal.exists_maximal_finrank_quotientLie`: every nonempty family of closed
   subgroups contains one of maximal Lie dimension.
-* `TauCeti.HopfIdeal.finrank_quotientLie_antitone`: inclusion of closed subgroups cannot increase
-  Lie dimension.
+* {forward}`TauCeti.HopfIdeal.finrank_quotientLie_antitone`: inclusion of closed subgroups cannot
+  increase Lie dimension.
 
 ## References
 
-J. S. Milne, *Algebraic Groups* (2017), §10.a; the conormal sequence is the cotangent-space
+J. S. Milne, _Algebraic Groups_ (2017), §10.a; the conormal sequence is the cotangent-space
 form of the tangent inclusion of a closed subgroup. The surjectivity and kernel statements are
 the special cases for the quotient morphism of the general
-`TauCeti.Bialgebra.cotangentSpaceMap_surjective` and
-`TauCeti.Bialgebra.ker_cotangentSpaceMap_of_surjective`.
+{name}`TauCeti.Bialgebra.cotangentSpaceMap_surjective` and
+{name}`TauCeti.Bialgebra.ker_cotangentSpaceMap_of_surjective`.
 -/
 
 public section
@@ -81,7 +88,7 @@ private theorem toIdeal_le_augmentationIdeal (I : HopfIdeal k H) :
 
 /-- The image of a closed subgroup's defining Hopf ideal in the ambient augmentation cotangent
 space. This is the conormal space at the identity, equivalently
-`I / (I ∩ (ker ε)²)` embedded in `(ker ε) / (ker ε)²`. -/
+$`I / (I \cap (\ker \varepsilon)^2)` embedded in $`(\ker \varepsilon) / (\ker \varepsilon)^2`. -/
 noncomputable def conormalSubspace (I : HopfIdeal k H) :
     Submodule k (Bialgebra.CotangentSpace k H) :=
   (I.toIdeal.restrictScalars k).map (Bialgebra.cotangentMap k H)
@@ -108,14 +115,14 @@ theorem conormalSubspace_mono {I J : HopfIdeal k H} (hIJ : I ≤ J) :
   exact Submodule.map_mono (Submodule.restrictScalars_mono k
     (HopfIdeal.toIdeal_le_toIdeal.mpr hIJ))
 
-/-- The map on augmentation cotangent spaces induced by the quotient `H ⟶ H/I`: the cotangent
-map of the quotient bialgebra morphism. -/
+/-- The map on augmentation cotangent spaces induced by the quotient $`H \longrightarrow H/I`: the
+cotangent map of the quotient bialgebra morphism. -/
 noncomputable def quotientCotangentMap (I : HopfIdeal k H) :
     Bialgebra.CotangentSpace k H →ₗ[k]
       Bialgebra.CotangentSpace k (H ⧸ I.toIdeal) :=
   Bialgebra.cotangentSpaceMap (Bialgebra.Quotient.mkBialgHom (R := k) I.toIdeal)
 
-/-- The quotient cotangent map sends the first-order displacement of `x` to the first-order
+/-- The quotient cotangent map sends the first-order displacement of {lean}`x` to the first-order
 displacement of its quotient class. -/
 theorem quotientCotangentMap_cotangentMap (I : HopfIdeal k H) (x : H) :
     quotientCotangentMap I (Bialgebra.cotangentMap k H x) =
@@ -320,8 +327,8 @@ theorem exists_maximal_finrank_quotientLie
     ⟨J, hJ, rfl⟩
   simpa only [id_eq, hIn] using hnmax _ hJmem
 
-/-- Lie dimension is antitone in the defining Hopf ideal: if `I ≤ J`, then the closed subgroup
-cut out by `J` is contained in the one cut out by `I`, so its Lie dimension is no larger. -/
+/-- Lie dimension is antitone in the defining Hopf ideal: if $`I \le J`, then the closed subgroup
+cut out by $`J` is contained in the one cut out by $`I`, so its Lie dimension is no larger. -/
 theorem finrank_quotientLie_antitone
     [FiniteDimensional k (Bialgebra.CotangentSpace k H)] :
     Antitone fun I : HopfIdeal k H ↦

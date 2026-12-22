@@ -10,62 +10,68 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Scheme.Basic
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.HopfSpec
 import TauCeti.AlgebraicGeometry.AffineGroupScheme.FiniteType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The general linear group scheme
 
-For a commutative ring `R` and a natural number `n`, the coordinate Hopf algebra of the general
+For a commutative ring $`R` and a natural number $`n`, the coordinate Hopf algebra of the general
 linear group is the determinant localization
 
-`R[Xᵢⱼ][det(X)⁻¹]`.
+$`R[X_{ij}][\det(X)^{-1}]`.
 
-Applying relative spectrum to the bundled coordinate Hopf algebra gives an affine group scheme
-over `Spec R`. This file presents its underlying scheme canonically as the spectrum of the raw
-determinant localization. Under that presentation, the structural morphism is induced
+Applying relative spectrum to the bundled coordinate Hopf algebra gives an affine group scheme over
+$`\operatorname{Spec} R`. This file presents its underlying scheme canonically as the spectrum of
+the raw determinant localization. Under that presentation, the structural morphism is induced
 contravariantly by the algebra structure map.
 
 A Hopf ideal of the coordinate Hopf algebra cuts out a closed subgroup of the group scheme, and
 the file records its inclusion.
 
-For a same-universe commutative `R`-algebra `A`, Mathlib's spectrum-points equivalence followed by
-`GeneralLinear.pointsMulEquiv` identifies scheme-valued points with invertible matrices over `A`.
-The resulting identification computes entries by evaluation on the bundled matrix coordinates and
-is covariantly natural in `A`.
+For a same-universe commutative $`R`-algebra $`A`, Mathlib's spectrum-points equivalence followed by
+{name (full := TauCeti.GeneralLinear.pointsMulEquiv)}`GeneralLinear.pointsMulEquiv` identifies
+scheme-valued points with invertible matrices over $`A`. The resulting identification computes
+entries by evaluation on the bundled matrix coordinates and is covariantly natural in $`A`.
 
-The construction includes rank zero and the zero ring. Mathlib's current `hopfSpec` construction
-and spectrum-points equivalence require the base ring, Hopf-algebra carrier, and value algebra to
-lie in the same universe, so this file uses that same-universe setting.
+The construction includes rank zero and the zero ring. Mathlib's current
+{name}`AlgebraicGeometry.hopfSpec` construction and spectrum-points equivalence require the base
+ring, Hopf-algebra carrier, and value algebra to lie in the same universe, so this file uses that
+same-universe setting.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.groupScheme`: the general linear group scheme over `Spec R`.
-* `TauCeti.GeneralLinear.hopfIdealInclusion`: the inclusion into `GL_n` of the subgroup cut out
-  by a Hopf ideal, a closed immersion by
-  `TauCeti.GeneralLinear.isClosedImmersion_hopfIdealInclusion`.
-* `TauCeti.GeneralLinear.groupSchemeSpecIso`: the canonical raw-coordinate presentation of the
-  group scheme.
-* `TauCeti.GeneralLinear.isAffine_groupScheme` and
-  `TauCeti.GeneralLinear.locallyOfFiniteType_groupScheme`: affineness and local finite type over
-  the base.
-* `TauCeti.GeneralLinear.groupSchemePointMulEquiv`: the canonical passage between algebra points
-  and scheme-valued points.
-* `TauCeti.GeneralLinear.schemePointsMulEquiv` and
-  `TauCeti.GeneralLinear.schemePointsMulEquiv_apply`: scheme-valued points are invertible matrices
-  over the value algebra, with an entrywise coordinate formula.
-* `TauCeti.GeneralLinear.schemePointsMulEquiv_mapValue`: covariance in the value algebra.
+* {forward}`TauCeti.GeneralLinear.groupScheme`: the general linear group scheme over
+  $`\operatorname{Spec} R`.
+* {forward}`TauCeti.GeneralLinear.hopfIdealInclusion`: the inclusion into $`\operatorname{GL}_n` of
+  the subgroup cut out by a Hopf ideal, a closed immersion by
+  {forward}`TauCeti.GeneralLinear.isClosedImmersion_hopfIdealInclusion`.
+* {forward}`TauCeti.GeneralLinear.groupSchemeSpecIso`: the canonical raw-coordinate presentation of
+  the group scheme.
+* {forward}`TauCeti.GeneralLinear.isAffine_groupScheme` and
+  {forward}`TauCeti.GeneralLinear.locallyOfFiniteType_groupScheme`: affineness and local finite type
+  over the base.
+* {forward}`TauCeti.GeneralLinear.groupSchemePointMulEquiv`: the canonical passage between algebra
+  points and scheme-valued points.
+* {forward}`TauCeti.GeneralLinear.schemePointsMulEquiv` and
+  {forward}`TauCeti.GeneralLinear.schemePointsMulEquiv_apply`: scheme-valued points are invertible
+  matrices over the value algebra, with an entrywise coordinate formula.
+* {forward}`TauCeti.GeneralLinear.schemePointsMulEquiv_mapValue`: covariance in the value algebra.
 
 ## References
 
-* J. S. Milne, *Basic Theory of Affine Group Schemes*, Chapter IV, section 1.8, and
-  *Algebraic Groups* (2017), sections 2.8 and 3.3--3.6.
+* J. S. Milne, _Basic Theory of Affine Group Schemes_, Chapter IV, section 1.8, and
+  _Algebraic Groups_ (2017), sections 2.8 and 3.3--3.6.
 * The Stacks Project, Tags
   [022W](https://stacks.math.columbia.edu/tag/022W),
   [022X](https://stacks.math.columbia.edu/tag/022X), and
   [00CM](https://stacks.math.columbia.edu/tag/00CM).
 
 The scheme-valued-points interface follows the spectrum-retyping and value-algebra naturality
-pattern in `TauCetiProject/TauCeti`, revision `1f55a87ca0ca0c64550c374d78dfe8e701a4ccfc`,
-`TauCeti/Algebra/AlgebraicGroup/AdditiveGroup/Scheme.lean` (Apache 2.0).
+pattern in [TauCetiProject/TauCeti](https://github.com/TauCetiProject/TauCeti), revision
+[1f55a87ca0ca0c64550c374d78dfe8e701a4ccfc](https://github.com/TauCetiProject/TauCeti/commit/1f55a87ca0ca0c64550c374d78dfe8e701a4ccfc),
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.Scheme` (Apache 2.0).
 -/
 
 public section
@@ -86,7 +92,8 @@ variable (R : Type u) [CommRing R] (n : ℕ)
 /-- The general linear group scheme obtained by applying relative spectrum to its coordinate
 Hopf algebra.
 
-The same-universe restriction is imposed by Mathlib's current `hopfSpec` construction. -/
+The same-universe restriction is imposed by Mathlib's current
+{name (full := AlgebraicGeometry.hopfSpec)}`hopfSpec` construction. -/
 noncomputable def groupScheme : Grp (Over (Spec (CommRingCat.of R))) :=
   (AlgebraicGeometry.hopfSpec (CommRingCat.of R)).obj
     (Opposite.op (coordinateHopfAlgebra R n))
@@ -99,8 +106,8 @@ lemma groupScheme_def :
   unfold groupScheme
   rfl
 
-/-- The closed subgroup inclusion into `GL_n` cut out by a Hopf ideal of its coordinate
-algebra. -/
+/-- The closed subgroup inclusion into $`\operatorname{GL}_n` cut out by a Hopf ideal of its
+coordinate algebra. -/
 noncomputable def hopfIdealInclusion
     (I : HopfIdeal R (coordinateHopfAlgebra R n)) :
     CommHopfAlgCat.quotientSpec (coordinateHopfAlgebra R n) I ⟶ groupScheme R n :=
@@ -108,7 +115,7 @@ noncomputable def hopfIdealInclusion
     eqToHom (groupScheme_def R n).symm
 
 /-- A Hopf-ideal inclusion is the quotient-spectrum inclusion followed by the named
-identification with `GL_n`. -/
+identification with $`\operatorname{GL}_n`. -/
 theorem hopfIdealInclusion_def (I : HopfIdeal R (coordinateHopfAlgebra R n)) :
     hopfIdealInclusion R n I =
       CommHopfAlgCat.quotientSpecι (coordinateHopfAlgebra R n) I ≫
@@ -126,7 +133,7 @@ theorem hopfIdealInclusion_coordinateMap (I : HopfIdeal R (coordinateHopfAlgebra
     eqToHom_trans, eqToHom_refl, Category.comp_id, Functor.FullyFaithful.preimage_map,
     Quiver.Hom.unop_op]
 
-/-- Every subgroup of `GL_n` cut out by a Hopf ideal is closed. -/
+/-- Every subgroup of $`\operatorname{GL}_n` cut out by a Hopf ideal is closed. -/
 instance isClosedImmersion_hopfIdealInclusion
     (I : HopfIdeal R (coordinateHopfAlgebra R n)) :
     IsClosedImmersion (hopfIdealInclusion R n I).hom.hom.left := by
@@ -217,7 +224,7 @@ variable {R} (A : Type u) [CommRing A] [Algebra R A]
 the general linear group scheme. It sends an algebra point to its contravariant spectrum morphism.
 
 The retyping makes the equivalence usable without unfolding the opaque definition of
-`groupScheme`. -/
+{name}`groupScheme`. -/
 noncomputable def groupSchemePointMulEquiv :
     WithConv (coordinateHopfAlgebra R n →ₐ[R] A) ≃*
       ((Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of R)) ⟶
@@ -241,8 +248,9 @@ lemma groupSchemePointMulEquiv_apply_left
 /-- The group of scheme-valued points of the general linear group scheme is the ordinary general
 linear group over the value algebra.
 
-The source consists of morphisms over `Spec R` from `Spec A` to the underlying object of
-`groupScheme R n`; its multiplication is the pointwise group law induced by that group object. -/
+The source consists of morphisms over $`\operatorname{Spec} R` from $`\operatorname{Spec} A` to the
+underlying object of {lean}`groupScheme R n`; its multiplication is the pointwise group law induced
+by that group object. -/
 noncomputable def schemePointsMulEquiv :
     ((Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of R)) ⟶
       (groupScheme R n).X) ≃* Matrix.GeneralLinearGroup (Fin n) A :=
@@ -263,7 +271,7 @@ lemma schemePointsMulEquiv_apply
     pointToGeneralLinear_apply]
 
 /-- A scheme point presented by an algebra point corresponds to the invertible matrix of that
-algebra point under `schemePointsMulEquiv`. -/
+algebra point under {name}`schemePointsMulEquiv`. -/
 @[simp]
 theorem schemePointsMulEquiv_groupSchemePointMulEquiv
     (q : WithConv (coordinateHopfAlgebra R n →ₐ[R] A)) :
@@ -282,8 +290,8 @@ lemma schemePointsMulEquiv_symm_apply (g : Matrix.GeneralLinearGroup (Fin n) A) 
 variable {B : Type u} [CommRing B] [Algebra R B]
 
 /-- The scheme-valued point identification is covariantly natural in the value algebra. An
-`R`-algebra map `A → B` becomes precomposition by the reversed spectrum map and acts entrywise on
-the corresponding invertible matrix. -/
+{lean}`R`-algebra map $`A \to B` becomes precomposition by the reversed spectrum map and acts
+entrywise on the corresponding invertible matrix. -/
 theorem schemePointsMulEquiv_mapValue (φ : A →ₐ[R] B)
     (p : (Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of R)) ⟶
       (groupScheme R n).X) :

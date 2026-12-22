@@ -13,43 +13,52 @@ public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Coordinate.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.InvariantDerivation
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.DualNumber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tangent Lie algebra of the general linear group
 
-The tangent space at the identity of `GLₙ` is the full matrix algebra.  A tangent vector is a
-counit-valued derivation of the coordinate Hopf algebra `O(GLₙ)`; its matrix is obtained by
-evaluating the derivation on the generic coordinate entries.  We prove that this is a linear
-equivalence and that it identifies the convolution Lie bracket with the matrix commutator.
+The tangent space at the identity of $`\operatorname{GL}_n` is the full matrix algebra. A tangent
+vector is a counit-valued derivation of the coordinate Hopf algebra $`O(\operatorname{GL}_n)`; its
+matrix is obtained by evaluating the derivation on the generic coordinate entries. We prove that
+this is a linear equivalence and that it identifies the convolution Lie bracket with the matrix
+commutator.
 
-The proof uses the functor-of-points description of `GLₙ`.  Over the dual numbers, the matrices
-reducing to the identity are exactly `1 + εX`, with inverse `1 - εX`.  The existing equivalences
-between derivations, tangent-kernel points, and invertible matrices therefore give both injectivity
-and surjectivity without choosing a presentation of derivations on the determinant localization.
+The proof uses the functor-of-points description of $`\operatorname{GL}_n`. Over the dual numbers,
+the matrices reducing to the identity are exactly $`1 + \varepsilon X`, with inverse
+$`1 - \varepsilon X`. The existing equivalences between derivations, tangent-kernel points, and
+invertible matrices therefore give both injectivity and surjectivity without choosing a presentation
+of derivations on the determinant localization.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.tangentMatrix`: evaluate a tangent derivation on the generic entries.
-* `TauCeti.GeneralLinear.trace_tangentMatrix`: the derivative of the determinant is matrix trace.
-* `TauCeti.GeneralLinear.iterate_leftInvariantDerivation_genericMatrix`: the left-invariant vector
-  field of a tangent vector acts on the generic matrix `x` by `Dᵐ x = x Xᵐ`.
-* `TauCeti.GeneralLinear.tangentLinearEquivMatrix`: the tangent space of `GLₙ` is linearly
-  equivalent to `n × n` matrices.
-* `TauCeti.GeneralLinear.cotangentDualMatrixEquiv`: the cotangent-dual Lie algebra of `GLₙ`
-  identified with matrices.
-* `TauCeti.GeneralLinear.tangentLieEquivMatrix`: the same equivalence as an equivalence of Lie
-  algebras, carrying the tangent bracket to the matrix commutator.
+* {forward}`TauCeti.GeneralLinear.tangentMatrix`: evaluate a tangent derivation on the generic
+  entries.
+* {forward}`TauCeti.GeneralLinear.trace_tangentMatrix`: the derivative of the determinant is matrix
+  trace.
+* {forward}`TauCeti.GeneralLinear.iterate_leftInvariantDerivation_genericMatrix`: the left-invariant
+  vector field of a tangent vector acts on the generic matrix $`x` by $`D^m x = x X^m`.
+* {forward}`TauCeti.GeneralLinear.tangentLinearEquivMatrix`: the tangent space of
+  $`\operatorname{GL}_n` is linearly equivalent to $`n \times n` matrices.
+* {forward}`TauCeti.GeneralLinear.cotangentDualMatrixEquiv`: the cotangent-dual Lie algebra of
+  $`\operatorname{GL}_n` identified with matrices.
+* {forward}`TauCeti.GeneralLinear.tangentLieEquivMatrix`: the same equivalence as an equivalence of
+  Lie algebras, carrying the tangent bracket to the matrix commutator.
 
 Scalar extension preserves the matrix description of the tangent Lie algebra.
-`tangentBaseChangeLieEquiv_symm_derivationComp` identifies this matrix comparison with
-restriction along the canonical coordinate-algebra base-change isomorphism, and
-`cotangentDualBaseChangeEquiv` gives the induced comparison on cotangent duals.
-These comparisons follow `SpecialLinear.Tangent.BaseChange`.
+{forward (full := TauCeti.GeneralLinear.tangentBaseChangeLieEquiv_symm_derivationComp)}`tangentBaseChangeLieEquiv_symm_derivationComp`
+identifies this matrix comparison with restriction along the canonical coordinate-algebra
+base-change isomorphism, and
+{forward (full := TauCeti.GeneralLinear.cotangentDualBaseChangeEquiv)}`cotangentDualBaseChangeEquiv`
+gives the induced comparison on cotangent duals. These comparisons follow the corresponding
+base-change comparison for the special linear group.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§10, 14.
-* The first-order determinant computation uses Mathlib's `Matrix.det_one_add_smul`.
+* J. S. Milne, _Algebraic Groups_ (2017), §§10, 14.
+* The first-order determinant computation uses Mathlib's {name}`Matrix.det_one_add_smul`.
 -/
 
 public section
@@ -74,8 +83,8 @@ variable (n : ℕ)
 /-- A local abbreviation for the coordinate Hopf algebra of `GLₙ`. -/
 local notation "H" => coordinateHopfAlgebra
 
-/-- The matrix of a tangent vector to `GLₙ`, obtained by evaluating the derivation on the
-generic coordinate entries. -/
+/-- The matrix of a tangent vector to $`\operatorname{GL}_n`, obtained by evaluating the derivation
+on the generic coordinate entries. -/
 noncomputable def tangentMatrix :
     Derivation R (H (R := R) n)
         (Bialgebra.CounitAlgebra R (H (R := R) n) B) →ₗ[B]
@@ -158,9 +167,9 @@ private theorem tangentPoint_matrix_fst (d : Derivation R (H (R := R) n)
       (Bialgebra.CounitAlgebra R (H (R := R) n) B)) i j
   exact hij
 
-/-- **The differential of the determinant on `GLₙ` is matrix trace.** Evaluating a tangent
-derivation on the generic determinant, then identifying its counit-valued coefficient with `B`,
-equals the trace of its tangent matrix. -/
+/-- *The differential of the determinant on $`\operatorname{GL}_n` is matrix trace.* Evaluating a
+tangent derivation on the generic determinant, then identifying its counit-valued coefficient with
+{lean}`B`, equals the trace of its tangent matrix. -/
 @[simp]
 theorem trace_tangentMatrix (d : Derivation R (H (R := R) n)
     (Bialgebra.CounitAlgebra R (H (R := R) n) B)) :
@@ -243,8 +252,8 @@ private theorem tangentMatrix_surjective :
   rw [coe_firstOrderMatrix, Units.val_one, mul_one, snd_dualNumberMatrix_apply]
   exact (Bialgebra.CounitAlgebra.algEquivSelf R (H (R := R) n) B).apply_symm_apply _
 
-/-- **The tangent space at the identity of `GLₙ` is the full matrix algebra.** The equivalence
-sends a counit-valued derivation to its values on the generic matrix entries. -/
+/-- *The tangent space at the identity of $`\operatorname{GL}_n` is the full matrix algebra.* The
+equivalence sends a counit-valued derivation to its values on the generic matrix entries. -/
 noncomputable def tangentLinearEquivMatrix :
     Derivation R (H (R := R) n)
         (Bialgebra.CounitAlgebra R (H (R := R) n) B) ≃ₗ[B]
@@ -272,9 +281,9 @@ theorem tangentMatrix_lie (d e : Derivation R (H (R := R) n)
   simp [Matrix.mul_apply, tangentMatrix_apply, LieRing.of_associative_ring_bracket]
   rfl
 
-/-- **The tangent Lie algebra of `GLₙ` is the matrix Lie algebra.** The underlying linear
-equivalence evaluates tangent derivations on the generic coordinate entries, and the bracket on
-matrices is the commutator. -/
+/-- *The tangent Lie algebra of $`\operatorname{GL}_n` is the matrix Lie algebra.* The underlying
+linear equivalence evaluates tangent derivations on the generic coordinate entries, and the bracket
+on matrices is the commutator. -/
 noncomputable def tangentLieEquivMatrix :
     LieEquiv B
       (Derivation R (H (R := R) n)
@@ -307,8 +316,8 @@ section InvariantDerivation
 variable (d : Derivation R (coordinateHopfAlgebra R n)
   (Bialgebra.CounitAlgebra R (coordinateHopfAlgebra R n) R))
 
-/-- **The invariant vector field of a tangent vector to `GLₙ` is right multiplication by its
-matrix** on the generic matrix: `D x_ij = ∑ₖ x_ik X_kj`. -/
+/-- *The invariant vector field of a tangent vector to $`\operatorname{GL}_n` is right
+multiplication by its matrix* on the generic matrix: $`D x_{ij} = \sum_k x_{ik} X_{kj}`. -/
 theorem leftInvariantDerivation_genericMatrix (i j : Fin n) :
     Bialgebra.leftInvariantDerivation d (genericMatrix R n i j) =
       ∑ k, tangentMatrix n d k j • genericMatrix R n i k := by
@@ -316,8 +325,9 @@ theorem leftInvariantDerivation_genericMatrix (i j : Fin n) :
     coordinateHopfAlgebra_comul_X, map_sum, LinearMap.tensorComponent_tmul, LinearMap.comp_apply,
     AlgEquiv.toLinearMap_apply, Derivation.coeFn_coe, tangentMatrix_apply]
 
-/-- Iterating the invariant vector field of a tangent vector to `GLₙ` multiplies the generic
-matrix on the right by the powers of its matrix: `Dᵐ x_ij = ∑ₖ x_ik (Xᵐ)_kj`. -/
+/-- Iterating the invariant vector field of a tangent vector to $`\operatorname{GL}_n` multiplies
+the generic matrix on the right by the powers of its matrix:
+$`D^m x_{ij} = \sum_k x_{ik} (X^m)_{kj}`. -/
 theorem iterate_leftInvariantDerivation_genericMatrix (m : ℕ) (i j : Fin n) :
     (Bialgebra.leftInvariantDerivation d)^[m] (genericMatrix R n i j) =
       ∑ k, (tangentMatrix n d ^ m) k j • genericMatrix R n i k := by
@@ -345,7 +355,8 @@ end InvariantDerivation
 
 variable {k : Type u} [CommRing k] {n : ℕ}
 
-/-- The cotangent-dual Lie algebra of `GL_n` identified linearly with `n × n` matrices. -/
+/-- The cotangent-dual Lie algebra of $`\operatorname{GL}_n` identified linearly with $`n \times n`
+matrices. -/
 def cotangentDualMatrixEquiv :
     Module.Dual k (Bialgebra.CotangentSpace k (coordinateHopfAlgebra k n)) ≃ₗ[k]
       Matrix (Fin n) (Fin n) k :=
@@ -365,8 +376,8 @@ theorem cotangentDualMatrixEquiv_apply
   simp only [cotangentDualMatrixEquiv, LinearEquiv.trans_apply,
     tangentLinearEquivMatrix_apply]
 
-/-- The cotangent-dual matrix equivalence carries the Lie bracket of `GLₙ` to the matrix
-commutator. -/
+/-- The cotangent-dual matrix equivalence carries the Lie bracket of $`\operatorname{GL}_n` to the
+matrix commutator. -/
 theorem cotangentDualMatrixEquiv_lie
     (x y : Module.Dual k (Bialgebra.CotangentSpace k (coordinateHopfAlgebra k n))) :
     cotangentDualMatrixEquiv ⁅x, y⁆ =
@@ -425,8 +436,8 @@ universe v
 variable (R : Type u) (K : Type v) [CommRing R] [CommRing K] [Algebra R K]
 variable (n : ℕ)
 
-/-- Coefficient-valued tangent vectors to `GLₙ` identify with tangent vectors over the
-coefficient ring, preserving their matrices and Lie brackets. -/
+/-- Coefficient-valued tangent vectors to $`\operatorname{GL}_n` identify with tangent vectors over
+the coefficient ring, preserving their matrices and Lie brackets. -/
 def tangentCoefficientLieEquiv :
     Derivation R (coordinateHopfAlgebra R n)
         (Bialgebra.CounitAlgebra R (coordinateHopfAlgebra R n) K) ≃ₗ⁅K⁆
@@ -525,9 +536,9 @@ theorem derivationComp_tangentCoefficientLieEquiv
   rw [tangentBaseChangeLieEquiv_symm_derivationComp, LieEquiv.symm_apply_apply,
     LieEquiv.symm_apply_apply]
 
-/-- **The cotangent-dual comparison is geometric base change**: across the canonical coordinate
-base-change isomorphism, `cotangentDualBaseChangeEquiv` is the comparison of Lie algebras
-`Derivation.cotangentDualBaseChangeEquiv` of the coordinate Hopf algebra. -/
+/-- *The cotangent-dual comparison is geometric base change*: across the canonical coordinate
+base-change isomorphism, {name}`cotangentDualBaseChangeEquiv` is the comparison of Lie algebras
+{name}`Derivation.cotangentDualBaseChangeEquiv` of the coordinate Hopf algebra. -/
 theorem dualCotangentMap_coordinateHopfAlgebraBaseChangeIso_inv_cotangentDualBaseChangeEquiv
     (z : K ⊗[R] Module.Dual R (Bialgebra.CotangentSpace R (coordinateHopfAlgebra R n))) :
     Derivation.dualCotangentMap (coordinateHopfAlgebraBaseChangeIso R K n).inv.hom

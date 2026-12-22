@@ -16,26 +16,30 @@ import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Parabolic.TitsSystem
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Separation
 import TauCeti.Algebra.AlgebraicGroup.Smooth.CharZero
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Reduced closed overgroups of the upper-triangular subgroup of `GLₙ₊₁`
+# Reduced closed overgroups of the upper-triangular subgroup of $`\operatorname{GL}_{n+1}`
 
-Over a field `k`, every reduced closed subgroup scheme of `GLₙ₊₁` containing the
-upper-triangular subgroup `B` is a weight parabolic `P(w)` for a decreasing integer weight `w`:
-the subgroup of invertible matrices whose `(i,j)` entry vanishes whenever `w i < w j`. In the
-Hopf-ideal language, a reduced Hopf ideal `I ≤ I_B` is `weightParabolicDefiningHopfIdeal k w`
-for some antitone `w`. Consequently every such subgroup is smooth and parabolic, and in
-characteristic zero, where Cartier's theorem makes every closed subgroup scheme reduced, the
-reducedness hypothesis can be dropped.
+Over a field $`k`, every reduced closed subgroup scheme of $`\operatorname{GL}_{n+1}` containing the
+upper-triangular subgroup $`B` is a weight parabolic $`P(w)` for a decreasing integer weight $`w`:
+the subgroup of invertible matrices whose $`(i,j)` entry vanishes whenever $`w(i) < w(j)`. In the
+Hopf-ideal language, a reduced Hopf ideal $`I \le I_B` is
+$`\operatorname{weightParabolicDefiningHopfIdeal}(k, w)` for some antitone $`w`. Consequently every
+such subgroup is smooth and parabolic, and in characteristic zero, where Cartier's theorem makes
+every closed subgroup scheme reduced, the reducedness hypothesis can be dropped.
 
-The proof passes to points over an algebraic closure `K` of `k`. There the points of `I` form a
-subgroup of `GLₙ₊₁(K)` containing `B(K)`, which by the Tits-system classification
-`exists_antitone_weightParabolicPoints_eq` is the group of `K`-points of a decreasing weight
-parabolic `P(w)`. Both quotients are reduced and of finite type, so point separation over `K`
-recovers the equality of Hopf ideals.
+The proof passes to points over an algebraic closure $`K` of $`k`. There the points of $`I` form a
+subgroup of $`\operatorname{GL}_{n+1}(K)` containing $`B(K)`, which by the Tits-system
+classification
+{name (full := TauCeti.GeneralLinear.exists_antitone_weightParabolicPoints_eq)}`exists_antitone_weightParabolicPoints_eq`
+is the group of $`K`-points of a decreasing weight parabolic $`P(w)`. Both quotients are reduced and
+of finite type, so point separation over $`K` recovers the equality of Hopf ideals.
 
 The reducedness hypothesis cannot be dropped in positive characteristic: the Frobenius inverse
-image of `B` contains `B` and has the same geometric points, but is not reduced.
+image of $`B` contains $`B` and has the same geometric points, but is not reduced.
 
 Over an algebraically closed field the weight can be normalized: a subset of the adjacent
 coordinate pairs specifies which pairs belong to the same block, and the corresponding
@@ -45,24 +49,29 @@ upper-triangular group, as an order isomorphism.
 
 ## Main declarations
 
-All declarations below are in the `TauCeti.GeneralLinear` namespace.
+All declarations below are in the TauCeti.GeneralLinear namespace.
 
-* `exists_antitone_eq_weightParabolicDefiningHopfIdeal`: a reduced Hopf ideal contained in the
-  upper-triangular ideal is the defining ideal of the weight parabolic of a decreasing weight.
-* `isReduced_and_le_upperTriangular_definingHopfIdeal_iff`: the reduced closed subgroups
-  containing `B` are exactly the weight parabolics of decreasing weights.
-* `isParabolic_of_le_upperTriangular_definingHopfIdeal` and
-  `isParabolicOverAlgClosed_of_le_upperTriangular_definingHopfIdeal`: such subgroups are
+* {forward (full := TauCeti.GeneralLinear.exists_antitone_eq_weightParabolicDefiningHopfIdeal)}`exists_antitone_eq_weightParabolicDefiningHopfIdeal`:
+  a reduced Hopf ideal contained in the upper-triangular ideal is the defining ideal of the weight
+  parabolic of a decreasing weight.
+* {forward (full := TauCeti.GeneralLinear.isReduced_and_le_upperTriangular_definingHopfIdeal_iff)}`isReduced_and_le_upperTriangular_definingHopfIdeal_iff`:
+  the reduced closed subgroups containing $`B` are exactly the weight parabolics of decreasing
+  weights.
+* {forward (full := TauCeti.GeneralLinear.isParabolic_of_le_upperTriangular_definingHopfIdeal)}`isParabolic_of_le_upperTriangular_definingHopfIdeal`
+  and
+  {forward (full := TauCeti.GeneralLinear.isParabolicOverAlgClosed_of_le_upperTriangular_definingHopfIdeal)}`isParabolicOverAlgClosed_of_le_upperTriangular_definingHopfIdeal`:
+  such subgroups are parabolic.
+* {forward (full := TauCeti.GeneralLinear.exists_antitone_eq_weightParabolicDefiningHopfIdeal_of_charZero)}`exists_antitone_eq_weightParabolicDefiningHopfIdeal_of_charZero`:
+  in characteristic zero, every closed subgroup scheme containing $`B` is a standard weight
   parabolic.
-* `exists_antitone_eq_weightParabolicDefiningHopfIdeal_of_charZero`: in characteristic zero,
-  every closed subgroup scheme containing `B` is a standard weight parabolic.
-* `exists_unique_standardWeight_eq` and `standardWeightOrderIso`: over an algebraically closed
-  field, normalized standard block weights classify these subgroups.
+* {forward (full := TauCeti.GeneralLinear.exists_unique_standardWeight_eq)}`exists_unique_standardWeight_eq`
+  and {forward (full := TauCeti.GeneralLinear.standardWeightOrderIso)}`standardWeightOrderIso`: over
+  an algebraically closed field, normalized standard block weights classify these subgroups.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §§29.2–29.3 and §30.1.
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 21.91.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§29.2–29.3 and §30.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 21.91.
 -/
 
 public section
@@ -77,10 +86,10 @@ section Field
 
 variable {k : Type u} [Field k]
 
-/-- **Reduced closed overgroups of `B` in `GLₙ₊₁` are standard weight parabolics.** Over a
-field `k`, a reduced closed subgroup scheme of `GLₙ₊₁` containing the upper-triangular
-subgroup is the weight parabolic of a decreasing integer weight. Containment of closed
-subgroups is the reversed inequality of their Hopf ideals. -/
+/-- *Reduced closed overgroups of $`B` in $`\operatorname{GL}_{n+1}` are standard weight
+parabolics.* Over a field {lean}`k`, a reduced closed subgroup scheme of $`\operatorname{GL}_{n+1}`
+containing the upper-triangular subgroup is the weight parabolic of a decreasing integer weight.
+Containment of closed subgroups is the reversed inequality of their Hopf ideals. -/
 theorem exists_antitone_eq_weightParabolicDefiningHopfIdeal
     {I : HopfIdeal k (coordinateHopfAlgebra k (n + 1))}
     (hIB : I ≤ UpperTriangular.definingHopfIdeal k (n + 1))
@@ -103,9 +112,9 @@ theorem exists_antitone_eq_weightParabolicDefiningHopfIdeal
   rwa [mem_hopfIdealPointsSubgroup_iff, pointsMulEquiv_mem_weightParabolicPoints_iff,
     MulEquiv.symm_apply_apply, ← CommHopfAlgCat.mem_quotientPointsSubgroup_iff, Iff.comm] at hg
 
-/-- **Characterization of the reduced closed overgroups of `B` in `GLₙ₊₁`.** A closed subgroup
-scheme of `GLₙ₊₁` is reduced and contains the upper-triangular subgroup exactly when it is the
-weight parabolic of a decreasing integer weight. -/
+/-- *Characterization of the reduced closed overgroups of $`B` in $`\operatorname{GL}_{n+1}`.* A
+closed subgroup scheme of $`\operatorname{GL}_{n+1}` is reduced and contains the upper-triangular
+subgroup exactly when it is the weight parabolic of a decreasing integer weight. -/
 theorem isReduced_and_le_upperTriangular_definingHopfIdeal_iff
     (I : HopfIdeal k (coordinateHopfAlgebra k (n + 1))) :
     (IsReduced (CommHopfAlgCat.quotient (coordinateHopfAlgebra k (n + 1)) I) ∧
@@ -115,8 +124,8 @@ theorem isReduced_and_le_upperTriangular_definingHopfIdeal_iff
   rintro ⟨w, hw, rfl⟩
   exact ⟨inferInstance, weightParabolicDefiningHopfIdeal_le_upperTriangular_definingHopfIdeal k hw⟩
 
-/-- A reduced closed subgroup scheme of `GLₙ₊₁` containing the upper-triangular subgroup is
-parabolic; in particular it is smooth. -/
+/-- A reduced closed subgroup scheme of $`\operatorname{GL}_{n+1}` containing the upper-triangular
+subgroup is parabolic; in particular it is smooth. -/
 theorem isParabolic_of_le_upperTriangular_definingHopfIdeal
     {I : HopfIdeal k (coordinateHopfAlgebra k (n + 1))}
     (hIB : I ≤ UpperTriangular.definingHopfIdeal k (n + 1))
@@ -125,8 +134,8 @@ theorem isParabolic_of_le_upperTriangular_definingHopfIdeal
   obtain ⟨w, -, rfl⟩ := exists_antitone_eq_weightParabolicDefiningHopfIdeal hIB
   exact isParabolic_weightParabolicDefiningHopfIdeal k w
 
-/-- Over an algebraically closed field, a reduced closed subgroup scheme of `GLₙ₊₁` containing
-the upper-triangular subgroup is parabolic. -/
+/-- Over an algebraically closed field, a reduced closed subgroup scheme of
+$`\operatorname{GL}_{n+1}` containing the upper-triangular subgroup is parabolic. -/
 theorem isParabolicOverAlgClosed_of_le_upperTriangular_definingHopfIdeal [IsAlgClosed k]
     {I : HopfIdeal k (coordinateHopfAlgebra k (n + 1))}
     (hIB : I ≤ UpperTriangular.definingHopfIdeal k (n + 1))
@@ -136,9 +145,9 @@ theorem isParabolicOverAlgClosed_of_le_upperTriangular_definingHopfIdeal [IsAlgC
   obtain ⟨w, -, rfl⟩ := exists_antitone_eq_weightParabolicDefiningHopfIdeal hIB
   exact isParabolicOverAlgClosed_weightParabolicDefiningHopfIdeal k w
 
-/-- **In characteristic zero, every closed overgroup of `B` in `GLₙ₊₁` is a standard weight
-parabolic.** By Cartier's theorem the quotient coordinate algebra is smooth, hence reduced, so
-no reducedness hypothesis is needed. -/
+/-- *In characteristic zero, every closed overgroup of $`B` in $`\operatorname{GL}_{n+1}` is a
+standard weight parabolic.* By Cartier's theorem the quotient coordinate algebra is smooth, hence
+reduced, so no reducedness hypothesis is needed. -/
 theorem exists_antitone_eq_weightParabolicDefiningHopfIdeal_of_charZero [CharZero k]
     {I : HopfIdeal k (coordinateHopfAlgebra k (n + 1))}
     (hIB : I ≤ UpperTriangular.definingHopfIdeal k (n + 1)) :

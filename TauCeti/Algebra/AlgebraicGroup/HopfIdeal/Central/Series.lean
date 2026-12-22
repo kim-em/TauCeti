@@ -10,42 +10,46 @@ public import TauCeti.Algebra.AlgebraicGroup.Hopf.Commutator
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Basic
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Order
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.TensorIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Central series of closed subgroups of an affine group
 
-Let `H` be a commutative Hopf algebra, the coordinate ring of an affine group `G`. A Hopf ideal
-`I` cuts out the closed subgroup `V(I)`, and larger ideals cut out smaller subgroups. This file
-defines, in Hopf-algebra coordinates, when a sequence `I 0, I 1, …` of Hopf ideals cuts out a
+Let $`H` be a commutative Hopf algebra, the coordinate ring of an affine group $`G`. A Hopf ideal
+$`I` cuts out the closed subgroup $`V(I)`, and larger ideals cut out smaller subgroups. This file
+defines, in Hopf-algebra coordinates, when a sequence $`I 0, I 1, \ldots` of Hopf ideals cuts out a
 descending central series
 
-`G = V(I 0) ⊇ V(I 1) ⊇ ⋯`, with `[G, V(I n)] ⊆ V(I (n + 1))`.
+$`G = V(I 0) \supseteq V(I 1) \supseteq \cdots`, with $`[G, V(I n)] \subseteq V(I (n + 1))`.
 
 The condition is stated with the coordinate morphism of the commutator,
-`HopfAlgebra.commutatorAlgHom : H → H ⊗ H`, whose two tensor factors are the two commutator
-variables: the commutator morphism `G × V(I n) → G` factors through `V(I (n + 1))` exactly when
-the commutator coordinate map carries `I (n + 1)` into `H ⊗ I n`, the ideal of `G × V(I n)`.
-This is the analogue for Hopf ideals of Mathlib's `Subgroup.IsDescendingCentralSeries`, and it
-is the scheme-theoretic condition: it is equivalent to the commutator inclusion on points
-over every commutative value algebra, not only over fields.
+{name}`TauCeti.HopfAlgebra.commutatorAlgHom` $`: H \to H \otimes H`, whose two tensor factors are
+the two commutator variables: the commutator morphism $`G \times V(I n) \to G` factors through
+$`V(I(n + 1))` exactly when the commutator coordinate map carries $`I(n + 1)` into $`H \otimes I n`,
+the ideal of $`G \times V(I n)`. This is the analogue for Hopf ideals of Mathlib's
+{name}`Subgroup.IsDescendingCentralSeries`, and it is the scheme-theoretic condition: it is
+equivalent to the commutator inclusion on points over every commutative value algebra, not only over
+fields.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.IsDescendingCentralSeries`: a sequence of Hopf ideals cutting out a
+* {forward}`TauCeti.HopfIdeal.IsDescendingCentralSeries`: a sequence of Hopf ideals cutting out a
   descending central series of closed subgroups.
-* `TauCeti.HopfIdeal.isDescendingCentralSeries_iff_forall_commutator_le`: the functor-of-points
-  characterization.
-* `TauCeti.HopfIdeal.IsDescendingCentralSeries.isDescendingCentralSeries_quotientPointsSubgroup`:
-  on points over every commutative value algebra, the subgroups cut out form a descending
-  central series in Mathlib's sense.
-* `TauCeti.HopfIdeal.IsDescendingCentralSeries.isNormal`: the members of a central series are
-  normal.
-* `TauCeti.HopfIdeal.IsDescendingCentralSeries.isNilpotent_points`: if a descending central
+* {forward}`TauCeti.HopfIdeal.isDescendingCentralSeries_iff_forall_commutator_le`: the
+  functor-of-points characterization.
+* {forward}`TauCeti.HopfIdeal.IsDescendingCentralSeries.isDescendingCentralSeries_quotientPointsSubgroup`:
+  on points over every commutative value algebra, the subgroups cut out form a descending central
+  series in Mathlib's sense.
+* {forward}`TauCeti.HopfIdeal.IsDescendingCentralSeries.isNormal`: the members of a central series
+  are normal.
+* {forward}`TauCeti.HopfIdeal.IsDescendingCentralSeries.isNilpotent_points`: if a descending central
   series reaches the trivial subgroup, every group of points is nilpotent.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 6 (nilpotent algebraic groups and their
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 6 (nilpotent algebraic groups and their
   central series) and Proposition 14.21.
 -/
 
@@ -63,14 +67,15 @@ namespace HopfIdeal
 variable {R : Type u} {H : Type v}
 variable [CommSemiring R] [CommSemiring H] [HopfAlgebra R H]
 
-/-- A sequence `I` of Hopf ideals cuts out a descending central series of closed subgroups of
-the affine group represented by `H` when `I 0 = ⊥`, so that the series starts at the whole group,
-and the coordinate morphism of the commutator carries `I (n + 1)` into `H ⊗ I n` for every `n`.
+/-- A sequence {lean}`I` of Hopf ideals cuts out a descending central series of closed subgroups of
+the affine group represented by {lean}`H` when {lean}`I 0 = ⊥`, so that the series starts at the
+whole group, and the coordinate morphism of the commutator carries $`I(n + 1)` into $`H \otimes I n`
+for every $`n`.
 
-The first tensor factor of `HopfAlgebra.commutatorAlgHom` is the unrestricted commutator
-variable, so the right tensor ideal is the ideal of `G × V(I n)` and the condition says
-`[G, V(I n)] ⊆ V(I (n + 1))`. This mirrors Mathlib's `Subgroup.IsDescendingCentralSeries`; as
-there, the terms are not assumed to be nested. -/
+The first tensor factor of {name}`HopfAlgebra.commutatorAlgHom` is the unrestricted commutator
+variable, so the right tensor ideal is the ideal of $`G \times V(I n)` and the condition says
+$`[G, V(I n)] \subseteq V(I (n + 1))`. This mirrors Mathlib's
+{name}`Subgroup.IsDescendingCentralSeries`; as there, the terms are not assumed to be nested. -/
 def IsDescendingCentralSeries (I : ℕ → HopfIdeal R H) : Prop :=
   I 0 = ⊥ ∧ ∀ n,
     Ideal.map (HopfAlgebra.commutatorAlgHom (R := R) (H := H)).toRingHom (I (n + 1)).toIdeal ≤
@@ -84,7 +89,7 @@ theorem isDescendingCentralSeries_def (I : ℕ → HopfIdeal R H) :
   Iff.rfl
 
 /-- A sequence of Hopf ideals is a descending central series exactly when it starts at the zero
-ideal and the coordinate commutator of each element of `I (n + 1)` belongs to `H ⊗ I n`. -/
+ideal and the coordinate commutator of each element of $`I(n + 1)` belongs to $`H \otimes I n`. -/
 theorem isDescendingCentralSeries_iff_commutator_mem (I : ℕ → HopfIdeal R H) :
     IsDescendingCentralSeries I ↔ I 0 = ⊥ ∧ ∀ n, ∀ ⦃x : H⦄, x ∈ I (n + 1) →
       HopfAlgebra.commutatorAlgHom (R := R) (H := H) x ∈
@@ -101,8 +106,8 @@ variable {I : ℕ → HopfIdeal R H}
 theorem zero_eq_bot (hI : IsDescendingCentralSeries I) : I 0 = ⊥ :=
   hI.1
 
-/-- In a descending central series the coordinate commutator of an element of `I (n + 1)`
-belongs to `H ⊗ I n`. -/
+/-- In a descending central series the coordinate commutator of an element of {lean}`I (n + 1)`
+belongs to $`H \otimes I n`. -/
 theorem commutator_mem (hI : IsDescendingCentralSeries I) (n : ℕ) {x : H}
     (hx : x ∈ I (n + 1)) :
     HopfAlgebra.commutatorAlgHom (R := R) (H := H) x ∈
@@ -120,7 +125,7 @@ open _root_.TauCeti.CommHopfAlgCat
 variable {R : Type u} [CommRing R] {H : _root_.CommHopfAlgCat.{v} R} {I : ℕ → HopfIdeal R H}
 
 /-- On points over every commutative value algebra, a descending central series of Hopf ideals
-cuts out subgroups with `[G(A), V(I n)(A)] ≤ V(I (n + 1))(A)`. -/
+cuts out subgroups with $`[G(A), V(I n)(A)] \le V(I (n + 1))(A)`. -/
 theorem IsDescendingCentralSeries.commutator_quotientPointsSubgroup_le
     (hI : IsDescendingCentralSeries I) (n : ℕ) (A : CommAlgCat.{w} R) :
     ⁅(⊤ : Subgroup (HopfAlgebra.points (R := R) (H := H) A)), quotientPointsSubgroup H (I n) A⁆ ≤
@@ -135,7 +140,7 @@ theorem IsDescendingCentralSeries.commutator_quotientPointsSubgroup_le
 variable (I) in
 /-- A sequence of Hopf ideals is a descending central series exactly when it starts at the zero
 ideal and, over every commutative value algebra, commutators of arbitrary points with points of
-`V(I n)` lie in `V(I (n + 1))`. -/
+$`V(I(n))` lie in $`V(I(n + 1))`. -/
 theorem isDescendingCentralSeries_iff_forall_commutator_le :
     IsDescendingCentralSeries I ↔ I 0 = ⊥ ∧ ∀ (n : ℕ) (A : CommAlgCat.{v} R),
       ⁅(⊤ : Subgroup (HopfAlgebra.points (R := R) (H := H) A)),
@@ -165,7 +170,7 @@ theorem IsDescendingCentralSeries.isNormal (hI : IsDescendingCentralSeries I) {n
 
 /-- On points over every commutative value algebra, a descending central series of Hopf ideals
 cuts out a descending central series of subgroups, in the sense of Mathlib's
-`Subgroup.IsDescendingCentralSeries`. -/
+{name}`Subgroup.IsDescendingCentralSeries`. -/
 theorem IsDescendingCentralSeries.isDescendingCentralSeries_quotientPointsSubgroup
     (hI : IsDescendingCentralSeries I) (A : CommAlgCat.{w} R) :
     Subgroup.IsDescendingCentralSeries fun n ↦ quotientPointsSubgroup H (I n) A := by

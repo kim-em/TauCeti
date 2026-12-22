@@ -10,14 +10,16 @@ import TauCeti.Algebra.TensorProduct.BaseChange
 import TauCeti.RepresentationTheory.GaloisDescent.Span
 import TauCeti.RepresentationTheory.GaloisDescent.Injective
 
+set_option doc.verso true
+
 /-!
 # Scalar extension of an invariant group algebra
 
-The natural map from `L ⊗[k] (L[M])^Gal(L/k)` to `L[M]` is surjective when the
-automorphism group of `L/k` is finite. Here the action twists both the coefficients and the
-exponents, with the latter specified by an integral representation on the abelian group `M`.
-The scalar-extension map is Mathlib's `AlgHom.liftEquiv` applied to the invariant-subalgebra
-inclusion; it sends `a ⊗ x` to `a • x`.
+The natural map from $`L \otimes_k (L[M])^{\operatorname{Gal}(L/k)}` to $`L[M]` is surjective when
+the automorphism group of $`L/k` is finite. Here the action twists both the coefficients and the
+exponents, with the latter specified by an integral representation on the abelian group $`M`. The
+scalar-extension map is Mathlib's {name}`AlgHom.liftEquiv` applied to the invariant-subalgebra
+inclusion; it sends $`a \otimes x` to $`a \cdot x`.
 
 For a finite Galois extension this map is an algebra equivalence. This identifies the scalar
 extension of the descended coordinate algebra with the split group algebra, as needed for
@@ -26,7 +28,7 @@ requires the analogous identification on tensor squares.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.23 and Appendix A.64.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.23 and Appendix A.64.
 -/
 
 public section

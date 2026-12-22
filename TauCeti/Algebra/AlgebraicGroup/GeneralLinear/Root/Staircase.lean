@@ -7,44 +7,53 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Base
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Vector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The staircase character of the general linear group
 
-For the diagonal torus of `GL_(n+1)`, with the upper-triangular positive roots `e_i - e_j`
-(`i < j`) of `TauCeti.GeneralLinear.diagonalRootBase`, the half-sum of the positive roots is
+For the diagonal torus of $`\operatorname{GL}_{n+1}`, with the upper-triangular positive roots
+$`e_i - e_j` ($`i < j`) of {name}`TauCeti.GeneralLinear.diagonalRootBase`, the half-sum of the
+positive roots is
 
-```text
+```
 ρ = (n/2, n/2 - 1, …, -n/2),
 ```
 
-which is not a character when `n` is odd. The **staircase** `δ = (n, n - 1, …, 0)` is a character,
-and it pairs to `1` with every simple coroot, as `ρ` does. The two differ by `n/2` times the
-determinant character `(1, …, 1)`, which the Weyl group fixes. This file computes the sum of the
-positive roots, `2ρ = (n, n - 2, …, -n)`, and so `2δ - 2ρ = (n, …, n)`. Consequently the staircase
-moves under the Weyl group exactly as `ρ` does,
-`w δ - δ = -∑_{α > 0, w⁻¹ α < 0} α`, and the shifted Weyl action `x ↦ w (x + δ) - δ` is the dot
-action `x ↦ w (x + ρ) - ρ`, written without fractional characters.
+which is not a character when $`n` is odd. The *staircase* $`\delta = (n, n - 1, \ldots, 0)` is a
+character, and it pairs to $`1` with every simple coroot, as $`\rho` does. The two differ by $`n/2`
+times the determinant character $`(1, \ldots, 1)`, which the Weyl group fixes. This file computes
+the sum of the positive roots, $`2\rho = (n, n - 2, \ldots, -n)`, and so
+$`2\delta - 2\rho = (n, \ldots, n)`. Consequently the staircase moves under the Weyl group exactly
+as $`\rho` does, $`w \delta - \delta = -\sum_{\alpha > 0, w^{-1} \alpha < 0} \alpha`, and the
+shifted Weyl action $`x \mapsto w (x + \delta) - \delta` is the dot action
+$`x \mapsto w (x + \rho) - \rho`, written without fractional characters.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.diagonalStaircase`: the staircase character `δ = (n, n - 1, …, 0)` of the
-  diagonal torus of `GL_(n+1)`.
-* `TauCeti.GeneralLinear.coroot'_diagonalStaircase`: `δ` pairs to `1` with every simple coroot.
-* `TauCeti.GeneralLinear.twoWeylVector_diagonalRootBase_apply`: the sum of the positive roots is
-  `2ρ = (n, n - 2, …, -n)`, so `2δ - 2ρ` is the constant character with value `n`.
-* `TauCeti.GeneralLinear.smul_diagonalStaircase_sub_diagonalStaircase`: a Weyl-group element `w`
-  moves `δ` by `-∑_{α > 0, w⁻¹ α < 0} α`, the shift of `ρ`.
-* `TauCeti.GeneralLinear.smul_add_diagonalStaircase_sub_diagonalStaircase`: the `δ`-shifted Weyl
-  action `w (x + δ) - δ` is `w x - ∑_{α > 0, w⁻¹ α < 0} α`, the integral form of the dot action.
+* {forward}`TauCeti.GeneralLinear.diagonalStaircase`: the staircase character
+  $`\delta = (n, n - 1, \ldots, 0)` of the diagonal torus of $`\operatorname{GL}_{n+1}`.
+* {forward}`TauCeti.GeneralLinear.coroot'_diagonalStaircase`: $`\delta` pairs to $`1` with every
+  simple coroot.
+* {forward}`TauCeti.GeneralLinear.twoWeylVector_diagonalRootBase_apply`: the sum of the positive
+  roots is $`2\rho = (n, n - 2, \ldots, -n)`, so $`2\delta - 2\rho` is the constant character with
+  value $`n`.
+* {forward}`TauCeti.GeneralLinear.smul_diagonalStaircase_sub_diagonalStaircase`: a Weyl-group
+  element $`w` moves $`\delta` by $`-\sum_{\alpha > 0, w^{-1} \alpha < 0} \alpha`, the shift of
+  $`\rho`.
+* {forward}`TauCeti.GeneralLinear.smul_add_diagonalStaircase_sub_diagonalStaircase`: the
+  $`\delta`-shifted Weyl action $`w (x + \delta) - \delta` is
+  $`w x - \sum_{\alpha > 0, w^{-1} \alpha < 0} \alpha`, the integral form of the dot action.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate I, for the positive roots and
-  the half-sum `ρ` in type `A_n`.
-* I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed., Ch. I, §3, for the
-  staircase `δ` and the bialternant formula `s_λ = a_{λ + δ} / a_δ`, in which `δ` plays the role
-  of `ρ`.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate I, for the positive roots and
+  the half-sum $`\rho` in type $`A_n`.
+* I. G. Macdonald, _Symmetric Functions and Hall Polynomials_, 2nd ed., Ch. I, §3, for the staircase
+  $`\delta` and the bialternant formula $`s_\lambda = a_{\lambda + \delta} / a_\delta`, in which
+  $`\delta` plays the role of $`\rho`.
 -/
 
 public section
@@ -57,19 +66,19 @@ universe u
 
 noncomputable section
 
-/-- **The staircase character** `δ = (n, n - 1, …, 0)` of the diagonal torus of `GL_(n+1)`: its
-coordinate at `a` is `n - a`. -/
+/-- *The staircase character* $`\delta = (n, n - 1, \ldots, 0)` of the diagonal torus of
+$`\operatorname{GL}_{n+1}`: its coordinate at $`a` is $`n - a`. -/
 noncomputable def diagonalStaircase (n : ℕ) : ULift.{u} (Fin (n + 1)) →₀ ℤ :=
   Finsupp.equivFunOnFinite.symm fun a ↦ (n : ℤ) - (a.down : ℕ)
 
-/-- The coordinate of the staircase character at `a` is `n - a`. -/
+/-- The coordinate of the staircase character at {lean}`a` is $`n - a`. -/
 @[simp]
 theorem diagonalStaircase_apply (n : ℕ) (a : ULift.{u} (Fin (n + 1))) :
     diagonalStaircase n a = (n : ℤ) - (a.down : ℕ) := by
   rw [diagonalStaircase, Finsupp.coe_equivFunOnFinite_symm]
 
-/-- **The staircase pairs to `1` with every simple coroot**, as the Weyl vector does: consecutive
-coordinates of `δ` differ by `1`. -/
+/-- *The staircase pairs to $`1` with every simple coroot*, as the Weyl vector does: consecutive
+coordinates of $`\delta` differ by $`1`. -/
 theorem coroot'_diagonalStaircase (n : ℕ) {p : DiagonalRootIndex.{u} (n + 1)}
     (hp : p ∈ (diagonalRootBase.{u} n).support) :
     (diagonalRootDatum (n + 1)).coroot' p (diagonalStaircase n) = 1 := by
@@ -92,8 +101,8 @@ private theorem apply_eq_apply_zero_of_forall_coroot'_eq_zero (n : ℕ)
     rw [← ih]
     omega
 
-/-- The coordinates of the sum of the positive roots add up to `0`, since those of each root
-`e_i - e_j` do. -/
+/-- The coordinates of the sum of the positive roots add up to $`0`, since those of each root
+$`e_i - e_j` do. -/
 private theorem sum_twoWeylVector_diagonalRootBase_apply (n : ℕ) :
     ∑ a, twoWeylVector (diagonalRootDatum.{u} (n + 1)) (diagonalRootBase n) a = 0 := by
   classical
@@ -103,7 +112,7 @@ private theorem sum_twoWeylVector_diagonalRootBase_apply (n : ℕ) :
   refine Finset.sum_eq_zero fun p _ ↦ ?_
   simp [diagonalRootDatum_root, diagonalRoot_apply, Finset.sum_sub_distrib]
 
-/-- Twice the sum of the coordinates of the staircase is `n (n + 1)`. -/
+/-- Twice the sum of the coordinates of the staircase is $`n(n + 1)`. -/
 private theorem two_mul_sum_diagonalStaircase_apply (n : ℕ) :
     2 * ∑ a, diagonalStaircase.{u} n a = n * (n + 1) := by
   simp only [diagonalStaircase_apply]
@@ -118,7 +127,7 @@ private theorem two_mul_sum_diagonalStaircase_apply (n : ℕ) :
   linear_combination -h
 
 /-- The staircase and the Weyl vector differ by a multiple of the determinant: every coordinate
-of `2δ - 2ρ` is `n`. -/
+of $`2\delta - 2\rho` is {lean}`n`. -/
 private theorem two_smul_diagonalStaircase_sub_twoWeylVector_apply (n : ℕ)
     (a : ULift.{u} (Fin (n + 1))) :
     ((2 : ℤ) • diagonalStaircase n -
@@ -146,9 +155,10 @@ private theorem two_smul_diagonalStaircase_sub_twoWeylVector_apply (n : ℕ)
   rw [← hsum, hsum']
   ring
 
-/-- **The sum of the positive roots of `GL_(n+1)`** is `2ρ = (n, n - 2, …, -n)`: its coordinate at
-`a` is `n - 2a`. Thus `2δ - 2ρ` is the constant character `(n, …, n)`, and by
-`TauCeti.smul_two_smul_sub_twoWeylVector_of_forall_coroot'_eq_one` it is fixed by the Weyl
+/-- *The sum of the positive roots of $`\operatorname{GL}_{n+1}`* is
+$`2\rho = (n, n - 2, \ldots, -n)`: its coordinate at {lean}`a` is $`n - 2a`. Thus $`2\delta - 2\rho`
+is the constant character $`(n, \ldots, n)`, and by
+{name}`TauCeti.smul_two_smul_sub_twoWeylVector_of_forall_coroot'_eq_one` it is fixed by the Weyl
 group. -/
 theorem twoWeylVector_diagonalRootBase_apply (n : ℕ) (a : ULift.{u} (Fin (n + 1))) :
     twoWeylVector (diagonalRootDatum.{u} (n + 1)) (diagonalRootBase n) a =
@@ -157,8 +167,8 @@ theorem twoWeylVector_diagonalRootBase_apply (n : ℕ) (a : ULift.{u} (Fin (n + 
   rw [sub_apply, smul_apply, diagonalStaircase_apply, smul_eq_mul] at h
   linear_combination -h
 
-/-- **The staircase moves under the Weyl group as the Weyl vector does**:
-`w δ - δ = -∑_{α > 0, w⁻¹ α < 0} α`. -/
+/-- *The staircase moves under the Weyl group as the Weyl vector does*:
+$`w \delta - \delta = -\sum_{\alpha > 0, w^{-1} \alpha < 0} \alpha`. -/
 theorem smul_diagonalStaircase_sub_diagonalStaircase (n : ℕ)
     (w : (diagonalRootDatum.{u} (n + 1)).weylGroup) :
     w • diagonalStaircase n - diagonalStaircase n =
@@ -167,9 +177,9 @@ theorem smul_diagonalStaircase_sub_diagonalStaircase (n : ℕ)
   smul_sub_eq_neg_sum_inversionsFinset_of_forall_coroot'_eq_one _ _
     (fun _ hp ↦ coroot'_diagonalStaircase n hp) (IsSMulRegular.of_ne_zero two_ne_zero) w
 
-/-- **The staircase-shifted Weyl action is the dot action**: `w (x + δ) - δ` is
-`w x - ∑_{α > 0, w⁻¹ α < 0} α`, which is `w (x + ρ) - ρ` computed without leaving the character
-lattice. -/
+/-- *The staircase-shifted Weyl action is the dot action*: $`w (x + \delta) - \delta` is
+$`w x - \sum_{\alpha > 0, w^{-1} \alpha < 0} \alpha`, which is $`w (x + \rho) - \rho` computed
+without leaving the character lattice. -/
 theorem smul_add_diagonalStaircase_sub_diagonalStaircase (n : ℕ)
     (w : (diagonalRootDatum.{u} (n + 1)).weylGroup) (x : ULift.{u} (Fin (n + 1)) →₀ ℤ) :
     w • (x + diagonalStaircase n) - diagonalStaircase n =

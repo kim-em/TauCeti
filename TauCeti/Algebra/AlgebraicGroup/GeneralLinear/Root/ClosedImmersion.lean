@@ -8,24 +8,31 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Subgroup
 public import TauCeti.AlgebraicGeometry.GroupScheme.ClosedSubgroup.Basic
 import TauCeti.AlgebraicGeometry.AffineGroupScheme.ClosedImmersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix root subgroups are closed additive groups
 
-Over any commutative base ring, the root map `xᵢⱼ : 𝔾ₐ → GLₙ` identifies the additive group
-with a closed subgroup scheme. Its coordinate morphism is surjective: the `(i, j)` entry of
-the generic matrix maps to the additive parameter. This is a scheme-theoretic statement,
-including over nonreduced rings, rather than just injectivity on rational points.
+Over any commutative base ring, the root map $`x_{ij} : \mathbb{G}_a \to \operatorname{GL}_n`
+identifies the additive group with a closed subgroup scheme. Its coordinate morphism is surjective:
+the $`(i, j)` entry of the generic matrix maps to the additive parameter. This is a scheme-theoretic
+statement, including over nonreduced rings, rather than just injectivity on rational points.
 
-The closed subgroup `rootSubgroupClosedSubgroup` retains the explicit parametrization by
-`rootSubgroup`; `rootSubgroupClosedSubgroupIso` identifies it with `𝔾ₐ`. These closed additive
-subgroups are the root subgroups used in pinnings of the general and special linear groups.
+The closed subgroup
+{forward (full := TauCeti.GeneralLinear.rootSubgroupClosedSubgroup)}`rootSubgroupClosedSubgroup`
+retains the explicit parametrization by
+{name (full := TauCeti.GeneralLinear.rootSubgroup)}`rootSubgroup`;
+{forward (full := TauCeti.GeneralLinear.rootSubgroupClosedSubgroupIso)}`rootSubgroupClosedSubgroupIso`
+identifies it with $`\mathbb{G}_a`. These closed additive subgroups are the root subgroups used in
+pinnings of the general and special linear groups.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21.
-* R. W. Carter, *Simple Groups of Lie Type* (1972), §11.3.
-* `TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ClosedImmersion`:
+* J. S. Milne, _Algebraic Groups_ (2017), §21.
+* R. W. Carter, _Simple Groups of Lie Type_ (1972), §11.3.
+* {module -checked}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ClosedImmersion`:
   the closed-subgroup construction for Kostant root subgroups.
 -/
 
@@ -39,7 +46,8 @@ universe u
 
 variable {R : Type u} [CommRing R] {N : ℕ} {i j : Fin N}
 
-/-- Every matrix root map identifies `𝔾ₐ` with a closed subscheme of `GLₙ`. -/
+/-- Every matrix root map identifies $`\mathbb{G}_a` with a closed subscheme of
+$`\operatorname{GL}_n`. -/
 instance isClosedImmersion_rootSubgroup (hij : i ≠ j) :
     IsClosedImmersion (rootSubgroup (R := R) hij).hom.hom.left := by
   rw [rootSubgroup_def]
@@ -47,8 +55,8 @@ instance isClosedImmersion_rootSubgroup (hij : i ≠ j) :
     (AdditiveGroup.groupScheme_def R) (groupScheme_def R N) _).mpr
     (rootSubgroupCoordinateMap_surjective hij)
 
-/-- The closed additive root subgroup of `GLₙ` attached to `εᵢ - εⱼ`, parametrized by
-`rootSubgroup hij`. -/
+/-- The closed additive root subgroup of $`\operatorname{GL}_n` attached to
+$`\varepsilon_i - \varepsilon_j`, parametrized by {lean}`rootSubgroup (R := R) hij`. -/
 noncomputable def rootSubgroupClosedSubgroup (hij : i ≠ j) :
     ClosedSubgroupScheme (groupScheme R N) :=
   ClosedSubgroupScheme.mk (rootSubgroup hij)

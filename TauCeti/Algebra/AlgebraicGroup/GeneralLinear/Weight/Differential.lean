@@ -9,11 +9,14 @@ public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Cocharacter
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Tangent
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Torus
 public import TauCeti.Algebra.AlgebraicGroup.MultiplicativeGroup.Tangent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentials of represented weight-torus cocharacters
 
-Suppose a weight representation factors through a commutative bialgebra `H`. A cocharacter
+Suppose a weight representation factors through a commutative bialgebra $`H`. A cocharacter
 of its weight torus differentiates to the diagonal matrix of character–cocharacter pairings,
 multiplied by its tangent parameter. The formula holds over every coefficient algebra and
 requires no smoothness or projectivity assumption.
@@ -21,21 +24,24 @@ requires no smoothness or projectivity assumption.
 This gives the matrix calculation for identifying simple-coroot differentials with Cartan
 vectors in a group defined by generators inside a general linear group.
 
-The weight cocharacter `t ↦ diag(t ^ w a)` of `GL_N` itself, `weightCocharacter w`, is the
-special case read directly off the generic matrix entries: it differentiates to the diagonal
-matrix of its weights. For `w = Pi.single i 1` this is the matrix unit `Eᵢᵢ`, which is how a
-weight vector of a rational representation is seen to be an eigenvector of `Eᵢᵢ`.
+The weight cocharacter $`t \mapsto \operatorname{diag}(t^{w(a)})` of $`\operatorname{GL}_N` itself,
+$`\operatorname{weightCocharacter}(w)`, is the special case read directly off the generic matrix
+entries: it differentiates to the diagonal matrix of its weights. For
+$`w = \operatorname{Pi.single}(i, 1)` this is the matrix unit $`E_{ii}`, which is how a weight
+vector of a rational representation is seen to be an eigenvector of $`E_{ii}`.
 
 ## Main declarations
 
-* `tangentMatrix_derivationComp_cocharacter_of_weightTorus`: the matrix of a represented
-  weight-torus cocharacter differential over any coefficient algebra.
-* `weightCocharacter_apply_X`: the coordinate morphism of the weight cocharacter
-  `t ↦ diag(t ^ w a)` of `GL_N` on the generic matrix entries.
-* `cocharacter_diagonalTorusCoordinateMap`: a cocharacter of the diagonal torus, composed with
-  the inclusion of the torus in `GL_N`, is the weight cocharacter of its weights.
-* `tangentMatrix_derivationComp_weightCocharacter`: its differential, the diagonal matrix of the
-  weights `w a` times the tangent parameter.
+* {forward (full := TauCeti.GeneralLinear.tangentMatrix_derivationComp_cocharacter_of_weightTorus)}`tangentMatrix_derivationComp_cocharacter_of_weightTorus`:
+  the matrix of a represented weight-torus cocharacter differential over any coefficient algebra.
+* {forward (full := TauCeti.GeneralLinear.weightCocharacter_apply_X)}`weightCocharacter_apply_X`:
+  the coordinate morphism of the weight cocharacter $`t \mapsto \operatorname{diag}(t^{w(a)})` of
+  $`\operatorname{GL}_N` on the generic matrix entries.
+* {forward (full := TauCeti.GeneralLinear.cocharacter_diagonalTorusCoordinateMap)}`cocharacter_diagonalTorusCoordinateMap`:
+  a cocharacter of the diagonal torus, composed with the inclusion of the torus in
+  $`\operatorname{GL}_N`, is the weight cocharacter of its weights.
+* {forward (full := TauCeti.GeneralLinear.tangentMatrix_derivationComp_weightCocharacter)}`tangentMatrix_derivationComp_weightCocharacter`:
+  its differential, the diagonal matrix of the weights $`w(a)` times the tangent parameter.
 -/
 
 public section
@@ -53,9 +59,10 @@ variable {N : ℕ} (q : coordinateHopfAlgebra R N →ₐc[R] H)
   (wt : Fin N → sigma → ℤ) (hπ : π.comp q = weightTorusCoordinateBialgHom (S := R) wt)
   (ψ : Multiplicative (sigma →₀ ℤ) →* Multiplicative ℤ)
 
-/-- **The weight cocharacter on the generic matrix entries**: its coordinate morphism sends the
-generic diagonal entry `xₐₐ` to the Laurent monomial `T ^ w a` and every off-diagonal entry to
-zero. This is the coordinate form of `t ↦ diag(t ^ w a)`, read off at the universal point. -/
+/-- *The weight cocharacter on the generic matrix entries*: its coordinate morphism sends the
+generic diagonal entry $`x_{aa}` to the Laurent monomial $`T^w a` and every off-diagonal entry to
+zero. This is the coordinate form of $`t \mapsto \operatorname{diag}(t^{w(a)})`, read off at the
+universal point. -/
 @[simp]
 theorem weightCocharacter_apply_X (w : Fin N → ℤ) (a b : Fin N) :
     weightCocharacter (R := R) w
@@ -69,9 +76,10 @@ theorem weightCocharacter_apply_X (w : Fin N → ℤ) (a b : Fin N) :
     Matrix.GeneralLinearGroup.coe_diagonal_apply_apply, weightDiagonalUnits_apply] at h
   rw [h, ← laurentEval_T (R := R), laurentEval_laurentEvalEquiv_symm, AlgHom.id_apply]
 
-/-- **The cocharacters of the diagonal torus of `GL_N` are the weight cocharacters**: the
-cocharacter `ψ` of the diagonal torus, followed by the inclusion into `GL_N`, is
-`t ↦ diag(t ^ w a)`, where `w a` is the pairing of `ψ` with the `a`-th coordinate character. -/
+/-- *The cocharacters of the diagonal torus of $`\operatorname{GL}_N` are the weight cocharacters*:
+the cocharacter {lean}`ψ` of the diagonal torus, followed by the inclusion into
+$`\operatorname{GL}_N`, is $`t \mapsto \operatorname{diag}(t^{w(a)})`, where $`w(a)` is the pairing
+of {lean}`ψ` with the $`a`-th coordinate character. -/
 @[simp]
 theorem cocharacter_diagonalTorusCoordinateMap
     (ψ : Multiplicative (ULift.{u} (Fin N) →₀ ℤ) →* Multiplicative ℤ) :
@@ -83,8 +91,8 @@ theorem cocharacter_diagonalTorusCoordinateMap
     diagonalTorusCoordinateMap_X]
   split_ifs <;> simp only [BialgHom.cocharacter_id_single, LaurentPolynomial.T, map_zero]
 
-/-- **The differential of the weight cocharacter** `t ↦ diag(t ^ w a)` is the diagonal matrix of
-its weights, multiplied by the tangent parameter. -/
+/-- *The differential of the weight cocharacter* $`t \mapsto \operatorname{diag}(t^{w(a)})` is the
+diagonal matrix of its weights, multiplied by the tangent parameter. -/
 @[simp]
 theorem tangentMatrix_derivationComp_weightCocharacter (w : Fin N → ℤ)
     (d : Derivation R (LaurentPolynomial R)

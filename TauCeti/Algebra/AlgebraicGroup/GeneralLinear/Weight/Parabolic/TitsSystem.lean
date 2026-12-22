@@ -9,42 +9,48 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Parabolic.Basi
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.TitsSystem
 public import TauCeti.GroupTheory.TitsSystem.Parabolic.Classification
 import TauCeti.Order.Fin.Antitone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight parabolics and the standard general-linear Tits system
 
-For decreasing integer weights on the coordinates of `GLₙ₊₁(k)`, the points of the
-weight-parabolic subgroup scheme form the standard parabolic of its Tits system selected
-by adjacent coordinates of equal weight. Thus the block-triangular definition and the
-BN-pair definition give the same subgroup. The comparison holds over every field, as does
-the Tits system, which is defined using the monomial subgroup.
+For decreasing integer weights on the coordinates of $`\operatorname{GL}_{n+1}(k)`, the points of
+the weight-parabolic subgroup scheme form the standard parabolic of its Tits system selected by
+adjacent coordinates of equal weight. Thus the block-triangular definition and the BN-pair
+definition give the same subgroup. The comparison holds over every field, as does the Tits system,
+which is defined using the monomial subgroup.
 
-`weightParabolicPoints` records the matrix image of the existing closed-subgroup points
-over an arbitrary commutative algebra. Its characteristic lemma expresses membership by
-the forbidden matrix entries. Transpositions belong precisely when they exchange equal
-weights; this identifies the selected simple reflections without choosing Bruhat factors.
+{forward_lean (ns := TauCeti.GeneralLinear)}`weightParabolicPoints` records the matrix image of the
+existing closed-subgroup points over an arbitrary commutative algebra. Its characteristic lemma
+expresses membership by the forbidden matrix entries. Transpositions belong precisely when they
+exchange equal weights; this identifies the selected simple reflections without choosing Bruhat
+factors.
 
-The comparison uses `TitsSystem.standardParabolic_eq_of_subgroupB_le`, the classification
-of subgroups containing the upper-triangular group. The final cell criterion transfers
-the Bruhat decomposition to the concrete weight-parabolic subgroup. Conversely, every
-subgroup containing the upper-triangular group is a weight parabolic: choose a decreasing
-weight whose equal adjacent coordinates are those of the transpositions the subgroup contains.
+The comparison uses
+{name (full := TauCeti.TitsSystem.standardParabolic_eq_of_subgroupB_le)}`TitsSystem.standardParabolic_eq_of_subgroupB_le`,
+the classification of subgroups containing the upper-triangular group. The final cell criterion
+transfers the Bruhat decomposition to the concrete weight-parabolic subgroup. Conversely, every
+subgroup containing the upper-triangular group is a weight parabolic: choose a decreasing weight
+whose equal adjacent coordinates are those of the transpositions the subgroup contains.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.bruhatCell_glTitsSystemSimpleRep_subset_iff`: a subgroup containing
-  the upper-triangular group contains a simple Bruhat cell exactly when it contains the
+* {forward}`TauCeti.GeneralLinear.bruhatCell_glTitsSystemSimpleRep_subset_iff`: a subgroup
+  containing the upper-triangular group contains a simple Bruhat cell exactly when it contains the
   corresponding adjacent transposition.
-* `TauCeti.GeneralLinear.standardParabolic_weightParabolicSimple`: the points of a decreasing
-  weight parabolic form the standard parabolic of its equal-weight adjacent transpositions.
-* `TauCeti.GeneralLinear.exists_antitone_weightParabolicPoints_eq`: every subgroup of
-  `GLₙ₊₁(k)` containing the upper-triangular group is the group of points of a decreasing
-  weight parabolic.
+* {forward}`TauCeti.GeneralLinear.standardParabolic_weightParabolicSimple`: the points of a
+  decreasing weight parabolic form the standard parabolic of its equal-weight adjacent
+  transpositions.
+* {forward}`TauCeti.GeneralLinear.exists_antitone_weightParabolicPoints_eq`: every subgroup of
+  $`\operatorname{GL}_{n+1}(k)` containing the upper-triangular group is the group of points of a
+  decreasing weight parabolic.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §§28–29.
-* T. A. Springer, *Linear Algebraic Groups*, second edition, §8.4.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§28–29.
+* T. A. Springer, _Linear Algebraic Groups_, second edition, §8.4.
 -/
 
 public section
@@ -119,9 +125,9 @@ theorem mem_weightParabolicSimple_iff_exists (s : (glTitsSystem k n).simple) :
           QuotientGroup.mk (glTitsSystemSimpleRep k n i) :=
   Iff.rfl
 
-/-- A subgroup of `GLₙ₊₁(k)` containing the upper-triangular group contains the Bruhat cell of
-the `i`-th simple reflection exactly when it contains the permutation matrix of the
-transposition of `i` and `i + 1`. -/
+/-- A subgroup of $`\operatorname{GL}_{n+1}(k)` containing the upper-triangular group contains the
+Bruhat cell of the {lean}`i`-th simple reflection exactly when it contains the permutation matrix of
+the transposition of {lean}`i` and $`i + 1`. -/
 theorem bruhatCell_glTitsSystemSimpleRep_subset_iff {H : Subgroup (GL (Fin (n + 1)) k)}
     (hB : (glTitsSystem k n).subgroupB ≤ H) (i : Fin n) :
     (glTitsSystem k n).bruhatCell (QuotientGroup.mk (glTitsSystemSimpleRep k n i)) ⊆ H ↔
@@ -176,9 +182,9 @@ theorem mem_weightParabolicPoints_iff_of_mem_bruhatCell (hw : Antitone w)
   rw [← standardParabolic_weightParabolicSimple k w hw]
   exact (glTitsSystem k n).mem_standardParabolic_iff_of_mem_bruhatCell hg
 
-/-- **Subgroups of `GLₙ₊₁(k)` containing the upper-triangular group are block triangular.**
-Over every field, every subgroup of `GLₙ₊₁(k)` containing the
-invertible upper-triangular matrices is the group of `k`-points of the weight parabolic of a
+/-- *Subgroups of $`\operatorname{GL}_{n+1}(k)` containing the upper-triangular group are block
+triangular.* Over every field, every subgroup of $`\operatorname{GL}_{n+1}(k)` containing the
+invertible upper-triangular matrices is the group of {lean}`k`-points of the weight parabolic of a
 decreasing integer weight. -/
 theorem exists_antitone_weightParabolicPoints_eq {H : Subgroup (GL (Fin (n + 1)) k)}
     (hH : upperTriangularGroup (Fin (n + 1)) k ≤ H) :

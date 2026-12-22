@@ -10,65 +10,69 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Coinvariants.Conjugation
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Coinvariants
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Naturality
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complements of a normal closed subgroup
 
-Let `G = Spec H` be an affine group over a commutative ring `R` and `N ⊆ G` a normal closed
-subgroup, cut out by a Hopf ideal `I`. A closed subgroup `L ⊆ G`, cut out by a Hopf ideal `J`, is
-a *complement* of `N` when restriction to `L` is bijective on the functions on `G` invariant under
-right translation by `N`, the coinvariants `H^N` of `I`:
+Let $`G = \operatorname{Spec} H` be an affine group over a commutative ring $`R` and
+$`N \subseteq G` a normal closed subgroup, cut out by a Hopf ideal $`I`. A closed subgroup
+$`L \subseteq G`, cut out by a Hopf ideal $`J`, is a _complement_ of $`N` when restriction to $`L`
+is bijective on the functions on $`G` invariant under right translation by $`N`, the coinvariants
+$`H^N` of $`I`:
 
-```text
-H^N → H → H ⧸ J    is bijective.
-```
+$$`H^N \to H \to H / J \quad \text{is bijective.}`
 
-This is `TauCeti.HopfIdeal.IsComplement`. Over a field, `H^N` is the coordinate ring of the
-quotient `G/N`, and the condition says that the composite `L → G → G/N` is an isomorphism. When
-moreover `N` is the unipotent radical of `G`, the complements of `N` are the Levi subgroups of
-`G`: the closed subgroups mapping isomorphically onto the quotient of `G` by its unipotent
+This is {forward}`TauCeti.HopfIdeal.IsComplement`. Over a field, $`H^N` is the coordinate ring of
+the quotient $`G/N`, and the condition says that the composite $`L \to G \to G/N` is an isomorphism.
+When moreover $`N` is the unipotent radical of $`G`, the complements of $`N` are the Levi subgroups
+of $`G`: the closed subgroups mapping isomorphically onto the quotient of $`G` by its unipotent
 radical.
 
 ## Conjugation
 
-Rational points of `G` act on closed subgroups by conjugation, and a conjugate of a complement of
-a normal subgroup is again a complement (`TauCeti.HopfIdeal.IsComplement.conjugate`). So the
-group `N(R)` of rational points of `N` acts on the complements of `N`.
+Rational points of $`G` act on closed subgroups by conjugation, and a conjugate of a complement of a
+normal subgroup is again a complement ({forward}`TauCeti.HopfIdeal.IsComplement.conjugate`). So the
+group $`N(R)` of rational points of $`N` acts on the complements of $`N`.
 
-A complement meets `N` trivially (`TauCeti.HopfIdeal.IsComplement.sup_eq_augmentation`). For any
-closed subgroup `L` meeting the normal subgroup `N` trivially, a rational point of `N` normalizing
-`L` centralizes it (`TauCeti.HopfIdeal.IsNormal.mem_centralizerPoints_of_le_conjugate`). Hence the
-stabilizer of `L` in `N(R)` is the group `C_N(L)(R)` of rational points of `N` centralizing `L`,
-and the orbit of `L` under `N(R)` is in bijection with the cosets `N(R) / C_N(L)(R)`
-(`TauCeti.HopfIdeal.IsNormal.orbitEquivQuotientCentralizerPoints`). A conjugating point is
-therefore unique exactly up to `C_N(L)(R)`, which can be the whole of `N(R)`: for `G = L × N`
-every point of `N` centralizes `L`. Whether two complements are conjugate at all is a separate
-question, not addressed here.
+A complement meets $`N` trivially ({forward}`TauCeti.HopfIdeal.IsComplement.sup_eq_augmentation`).
+For any closed subgroup $`L` meeting the normal subgroup $`N` trivially, a rational point of $`N`
+normalizing $`L` centralizes it
+({forward}`TauCeti.HopfIdeal.IsNormal.mem_centralizerPoints_of_le_conjugate`). Hence the stabilizer
+of $`L` in $`N(R)` is the group $`C_N(L)(R)` of rational points of $`N` centralizing $`L`, and the
+orbit of $`L` under $`N(R)` is in bijection with the cosets $`N(R) / C_N(L)(R)`
+({forward}`TauCeti.HopfIdeal.IsNormal.orbitEquivQuotientCentralizerPoints`). A conjugating point is
+therefore unique exactly up to $`C_N(L)(R)`, which can be the whole of $`N(R)`: for
+$`G = L \times N` every point of $`N` centralizes $`L`. Whether two complements are conjugate at all
+is a separate question, not addressed here.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.IsComplement`: complements of a normal closed subgroup.
-* `CommHopfAlgCat.Hom.isComplement_kernelHopfIdeal_of_leftInverse`: the image of a section of a
-  homomorphism is a complement of its kernel.
-* `CommHopfAlgCat.Hom.isComplement_kernelHopfIdeal_of_bijective`: a closed subgroup mapping
+* {forward}`TauCeti.HopfIdeal.IsComplement`: complements of a normal closed subgroup.
+* {forward}`CommHopfAlgCat.Hom.isComplement_kernelHopfIdeal_of_leftInverse`: the image of a section
+  of a homomorphism is a complement of its kernel.
+* {forward}`CommHopfAlgCat.Hom.isComplement_kernelHopfIdeal_of_bijective`: a closed subgroup mapping
   isomorphically onto the target of a homomorphism is a complement of its kernel.
-* `TauCeti.HopfIdeal.isComplement_augmentation_bot` and
-  `TauCeti.HopfIdeal.isComplement_bot_augmentation`: the whole group is a complement of the
+* {forward}`TauCeti.HopfIdeal.isComplement_augmentation_bot` and
+  {forward}`TauCeti.HopfIdeal.isComplement_bot_augmentation`: the whole group is a complement of the
   trivial subgroup, and the trivial subgroup of the whole group.
-* `TauCeti.HopfIdeal.IsComplement.sup_eq_augmentation`: a complement meets the subgroup trivially.
-* `TauCeti.HopfIdeal.IsComplement.conjugate`: conjugates of complements are complements.
-* `TauCeti.HopfIdeal.IsNormal.mem_centralizerPoints_of_le_conjugate`: a rational point of `N`
-  normalizing a closed subgroup that meets `N` trivially centralizes it.
-* `TauCeti.HopfIdeal.IsNormal.stabilizer_quotientPointsSubgroup_eq`: the stabilizer in `N(R)` of
-  such a subgroup is its centralizer in `N(R)`.
-* `TauCeti.HopfIdeal.IsNormal.orbitEquivQuotientCentralizerPoints`: the orbit under `N(R)` is in
-  bijection with `N(R) / C_N(L)(R)`.
+* {forward}`TauCeti.HopfIdeal.IsComplement.sup_eq_augmentation`: a complement meets the subgroup
+  trivially.
+* {forward}`TauCeti.HopfIdeal.IsComplement.conjugate`: conjugates of complements are complements.
+* {forward}`TauCeti.HopfIdeal.IsNormal.mem_centralizerPoints_of_le_conjugate`: a rational point of
+  $`N` normalizing a closed subgroup that meets $`N` trivially centralizes it.
+* {forward}`TauCeti.HopfIdeal.IsNormal.stabilizer_quotientPointsSubgroup_eq`: the stabilizer in
+  $`N(R)` of such a subgroup is its centralizer in $`N(R)`.
+* {forward}`TauCeti.HopfIdeal.IsNormal.orbitEquivQuotientCentralizerPoints`: the orbit under $`N(R)`
+  is in bijection with $`N(R) / C_N(L)(R)`.
 
 ## References
 
-* B. Conrad, T. Feng, *Reductive groups over fields*, Definition H.1.1, p. 238, for Levi
+* B. Conrad, T. Feng, _Reductive groups over fields_, Definition H.1.1, p. 238, for Levi
   subgroups.
-* G. J. McNinch, *Levi decompositions of a linear algebraic group*, Transform. Groups 15 (2010),
+* G. J. McNinch, _Levi decompositions of a linear algebraic group_, Transform. Groups 15 (2010),
   §3.1, for complements of the unipotent radical.
 -/
 
@@ -83,11 +87,11 @@ universe u v
 variable {R : Type u} [CommRing R] {H : Type v} [CommRing H] [HopfAlgebra R H]
   {I J : HopfIdeal R H}
 
-/-- The closed subgroup `L` cut out by the Hopf ideal `J` is a **complement** of the closed
-subgroup `N` cut out by the Hopf ideal `I`, meant to be normal: restriction to `L` maps the
-functions invariant under right translation by `N` bijectively onto the functions on `L`. Over
-a field, for normal `N`, these invariants are the functions on the quotient `G/N`, and the
-condition says that `L → G → G/N` is an isomorphism. -/
+/-- The closed subgroup $`L` cut out by the Hopf ideal {lean}`J` is a *complement* of the closed
+subgroup $`N` cut out by the Hopf ideal {lean}`I`, meant to be normal: restriction to $`L` maps the
+functions invariant under right translation by $`N` bijectively onto the functions on $`L`. Over
+a field, for normal $`N`, these invariants are the functions on the quotient $`G/N`, and the
+condition says that $`L \to G \to G/N` is an isomorphism. -/
 def IsComplement (I J : HopfIdeal R H) : Prop :=
   Function.Bijective ((Ideal.Quotient.mkₐ R J.toIdeal).comp I.coinvariants.val)
 
@@ -126,9 +130,9 @@ theorem isComplement_bot_augmentation : (⊥ : HopfIdeal R H).IsComplement (augm
       exact Subalgebra.algebraMap_mem _ _
     · rw [AlgHom.comp_apply, hmk, Subalgebra.coe_val, Bialgebra.counit_algebraMap]
 
-/-- If restriction to the closed subgroup `L` cut out by `J` is surjective on the functions
-invariant under the closed subgroup `N` cut out by `I`, then `N` and `L` meet trivially: the Hopf
-ideals `I` and `J` generate the augmentation ideal. -/
+/-- If restriction to the closed subgroup $`L` cut out by {lean}`J` is surjective on the functions
+invariant under the closed subgroup $`N` cut out by {lean}`I`, then $`N` and $`L` meet trivially:
+the Hopf ideals {lean}`I` and {lean}`J` generate the augmentation ideal. -/
 theorem sup_eq_augmentation_of_surjective_mkₐ_comp_val_coinvariants
     (h : Function.Surjective ((Ideal.Quotient.mkₐ R J.toIdeal).comp I.coinvariants.val)) :
     I ⊔ J = augmentation R H := by
@@ -153,8 +157,8 @@ augmentation ideal. -/
 theorem IsComplement.sup_eq_augmentation (h : I.IsComplement J) : I ⊔ J = augmentation R H :=
   sup_eq_augmentation_of_surjective_mkₐ_comp_val_coinvariants (isComplement_iff.mp h).surjective
 
-/-- **Conjugates of complements are complements.** If `L` is a complement of the normal closed
-subgroup `N`, so is `g L g⁻¹` for every rational point `g`. -/
+/-- *Conjugates of complements are complements.* If $`L` is a complement of the normal closed
+subgroup $`N`, so is $`g L g^{-1}` for every rational point {lean}`g`. -/
 theorem IsComplement.conjugate (h : I.IsComplement J) (hI : I.IsNormal)
     (g : WithConv (H →ₐ[R] R)) : I.IsComplement (J.conjugate g) := by
   -- Two functions agree on `g L g⁻¹` exactly when their conjugates by `g` agree on `L`.
@@ -189,10 +193,10 @@ theorem isComplement_conjugate_iff (hI : I.IsNormal) (g : WithConv (H →ₐ[R] 
   ⟨fun h ↦ by simpa only [conjugate_inv_conjugate] using h.conjugate hI g⁻¹,
     fun h ↦ h.conjugate hI g⟩
 
-/-- **A rational point of a normal subgroup normalizing a subgroup it meets trivially centralizes
-it.** Let `N` be a normal closed subgroup and `L` a closed subgroup with `N ∩ L` trivial, cut out
-by `I` and `J`. If a rational point `g` of `N` conjugates `L` into itself, then `g` centralizes
-`L`. -/
+/-- *A rational point of a normal subgroup normalizing a subgroup it meets trivially centralizes
+it.* Let $`N` be a normal closed subgroup and $`L` a closed subgroup with $`N \cap L` trivial, cut
+out by {lean}`I` and {lean}`J`. If a rational point {lean}`g` of $`N` conjugates $`L` into itself,
+then {lean}`g` centralizes $`L`. -/
 theorem IsNormal.mem_centralizerPoints_of_le_conjugate (hI : I.IsNormal)
     (hIJ : I ⊔ J = augmentation R H) {g : WithConv (H →ₐ[R] R)}
     (hg : g ∈ CommHopfAlgCat.quotientPointsSubgroup (_root_.CommHopfAlgCat.of R H) I
@@ -220,10 +224,10 @@ theorem IsNormal.mem_centralizerPoints_of_le_conjugate (hI : I.IsNormal)
     (CommHopfAlgCat.eq_one_of_mem_quotientPointsSubgroup_augmentation
       (_root_.CommHopfAlgCat.of R H) A hc))
 
-/-- **The stabilizer of a complement is its centralizer.** Let `N` be a normal closed subgroup
-and `L` a closed subgroup with `N ∩ L` trivial, cut out by `I` and `J`. Under conjugation by the
-rational points of `N`, the stabilizer of `L` is the group of rational points of `N` centralizing
-`L`. -/
+/-- *The stabilizer of a complement is its centralizer.* Let $`N` be a normal closed subgroup and
+$`L` a closed subgroup with $`N \cap L` trivial, cut out by {lean}`I` and {lean}`J`. Under
+conjugation by the rational points of $`N`, the stabilizer of $`L` is the group of rational points
+of $`N` centralizing $`L`. -/
 theorem IsNormal.stabilizer_quotientPointsSubgroup_eq (hI : I.IsNormal)
     (hIJ : I ⊔ J = augmentation R H) :
     MulAction.stabilizer
@@ -239,10 +243,10 @@ theorem IsNormal.stabilizer_quotientPointsSubgroup_eq (hI : I.IsNormal)
   exact ⟨fun h ↦ hI.mem_centralizerPoints_of_le_conjugate hIJ u.property h.ge,
     conjugate_eq_self_of_mem_centralizerPoints⟩
 
-/-- **The conjugates of a complement by the normal subgroup.** Let `N` be a normal closed
-subgroup and `L` a closed subgroup with `N ∩ L` trivial, cut out by `I` and `J`. The orbit of `L`
-under conjugation by the rational points of `N` is in bijection with the cosets of the rational
-points of `N` centralizing `L`. -/
+/-- *The conjugates of a complement by the normal subgroup.* Let $`N` be a normal closed subgroup
+and $`L` a closed subgroup with $`N \cap L` trivial, cut out by {lean}`I` and {lean}`J`. The orbit
+of $`L` under conjugation by the rational points of $`N` is in bijection with the cosets of the
+rational points of $`N` centralizing $`L`. -/
 noncomputable def IsNormal.orbitEquivQuotientCentralizerPoints (hI : I.IsNormal)
     (hIJ : I ⊔ J = augmentation R H) :
     MulAction.orbit
@@ -255,7 +259,7 @@ noncomputable def IsNormal.orbitEquivQuotientCentralizerPoints (hI : I.IsNormal)
   (MulAction.orbitEquivQuotientStabilizer _ J).trans
     (Subgroup.quotientEquivOfEq (hI.stabilizer_quotientPointsSubgroup_eq hIJ))
 
-/-- The coset of a rational point `u` of `N` corresponds to the conjugate `u L u⁻¹`. -/
+/-- The coset of a rational point {lean}`u` of $`N` corresponds to the conjugate $`u L u^{-1}`. -/
 @[simp]
 theorem IsNormal.coe_orbitEquivQuotientCentralizerPoints_symm_mk (hI : I.IsNormal)
     (hIJ : I ⊔ J = augmentation R H)
@@ -267,8 +271,8 @@ theorem IsNormal.coe_orbitEquivQuotientCentralizerPoints_symm_mk (hI : I.IsNorma
     (Equiv.symm_apply_eq _).mpr (Subgroup.quotientEquivOfEq_mk _ u).symm,
     MulAction.orbitEquivQuotientStabilizer_symm_apply, Subgroup.smul_def, smul_eq_conjugate]
 
-/-- A conjugate of `L` in the orbit corresponds to the coset of a rational point `u` of `N`
-exactly when it is `u L u⁻¹`. -/
+/-- A conjugate of $`L` in the orbit corresponds to the coset of a rational point {lean}`u` of $`N`
+exactly when it is $`u L u^{-1}`. -/
 theorem IsNormal.orbitEquivQuotientCentralizerPoints_eq_mk_iff (hI : I.IsNormal)
     (hIJ : I ⊔ J = augmentation R H)
     (K : MulAction.orbit
@@ -289,11 +293,11 @@ open TauCeti TauCeti.CommHopfAlgCat
 
 universe u v
 
-/-- **The image of a section is a complement of the kernel.** Let `f` be the coordinate map of a
-homomorphism `G → Q` of affine groups and `s` a retraction of `f`, the coordinate map of a section
-of `G → Q`. If the Hopf ideal `J` is the kernel of `s`, so that it cuts out the image of the
-section, then that closed subgroup is a complement of the kernel of `G → Q`. This holds over every
-commutative base ring. -/
+/-- *The image of a section is a complement of the kernel.* Let {lean}`f` be the coordinate map of a
+homomorphism $`G \to Q` of affine groups and {lean}`s` a retraction of {lean}`f`, the coordinate map
+of a section of $`G \to Q`. If the Hopf ideal {lean}`J` is the kernel of {lean}`s`, so that it cuts
+out the image of the section, then that closed subgroup is a complement of the kernel of $`G \to Q`.
+This holds over every commutative base ring. -/
 theorem isComplement_kernelHopfIdeal_of_leftInverse {R : Type u} [CommRing R]
     {H K : CommHopfAlgCat.{v} R} (f : H ⟶ K) {J : HopfIdeal R K} (s : K →+* H)
     (hs : Function.LeftInverse s f.hom) (hker : RingHom.ker s = J.toIdeal) :
@@ -307,10 +311,11 @@ theorem isComplement_kernelHopfIdeal_of_leftInverse {R : Type u} [CommRing R]
   simp only [Function.comp_apply, AlgHom.comp_apply, Ideal.Quotient.mkₐ_eq_mk,
     Ideal.quotEquivOfEq_mk]
 
-/-- **A closed subgroup mapping isomorphically onto the target of a homomorphism is a complement
-of its kernel.** Let `f` be the coordinate map of a homomorphism `G → Q` of affine groups and `L`
-the closed subgroup of `G` cut out by `J`. If the coordinate map of `L → G → Q` is bijective, then
-`L` is a complement of the kernel of `G → Q`. This holds over every commutative base ring. -/
+/-- *A closed subgroup mapping isomorphically onto the target of a homomorphism is a complement of
+its kernel.* Let {lean}`f` be the coordinate map of a homomorphism $`G \to Q` of affine groups and
+$`L` the closed subgroup of $`G` cut out by {lean}`J`. If the coordinate map of $`L \to G \to Q` is
+bijective, then $`L` is a complement of the kernel of $`G \to Q`. This holds over every commutative
+base ring. -/
 theorem isComplement_kernelHopfIdeal_of_bijective {R : Type u} [CommRing R]
     {H K : CommHopfAlgCat.{v} R} (f : H ⟶ K) (J : HopfIdeal R K)
     (hf : Function.Bijective ((Ideal.Quotient.mkₐ R J.toIdeal).comp f.hom.toAlgHom)) :

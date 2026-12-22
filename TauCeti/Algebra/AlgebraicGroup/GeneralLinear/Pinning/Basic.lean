@@ -8,31 +8,37 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Positive
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Reductive.Over
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.UpperTriangular.Borel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard pinning of the general linear group
 
-The diagonal torus, upper-triangular Borel, and consecutive matrix units give a pinning
-of `GL_(r+1)` over every nontrivial commutative ring with connected spectrum. Its torus
-has rank `r+1`, whereas its simple roots are indexed by `Fin r`. In particular, this
-constructs the integral general-linear pinning without restricting the characteristic
-or requiring the base ring to be reduced.
+The diagonal torus, upper-triangular Borel, and consecutive matrix units give a pinning of
+$`\operatorname{GL}_{r+1}` over every nontrivial commutative ring with connected spectrum. Its torus
+has rank $`r+1`, whereas its simple roots are indexed by {forward_lean}`Fin r`. In particular, this
+constructs the integral general-linear pinning without restricting the characteristic or requiring
+the base ring to be reduced.
 
-The simple-root trivializations are normalized by the elementary root subgroups:
-the differential of `x_(i,i+1)` sends the unit additive tangent vector to the chosen
-root vector. The matrix-unit computation rules below, together with
-`GeneralLinear.cotangentDual_rootSubgroup_unit`, identify this differential without
-unfolding the assembled pinning.
+The simple-root trivializations are normalized by the elementary root subgroups: the differential of
+$`x_{i,i+1}` sends the unit additive tangent vector to the chosen root vector. The matrix-unit
+computation rules below, together with
+{name (full := TauCeti.GeneralLinear.cotangentDual_rootSubgroup_unit)}`GeneralLinear.cotangentDual_rootSubgroup_unit`,
+identify this differential without unfolding the assembled pinning.
 
-This assembles `GeneralLinear.splitMaximalTorus`, the upper-triangular Borel,
-`GeneralLinear.diagonalSimpleRootEquiv`, and `GeneralLinear.rootSpaceEquiv`.
-The construction follows `SpecialLinear.Pinning.Basic`, keeping the full rank of the
+This assembles
+{name (full := TauCeti.GeneralLinear.splitMaximalTorus)}`GeneralLinear.splitMaximalTorus`, the
+upper-triangular Borel,
+{name (full := TauCeti.GeneralLinear.diagonalSimpleRootEquiv)}`GeneralLinear.diagonalSimpleRootEquiv`,
+and {name (full := TauCeti.GeneralLinear.rootSpaceEquiv)}`GeneralLinear.rootSpaceEquiv`. The
+construction follows the special-linear pinning construction, keeping the full rank of the
 general-linear torus rather than imposing determinant one.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* J. S. Milne, *Algebraic Groups* (2017), §21.1 and Example 21.2.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.1 and Example 21.2.
 -/
 
 public section
@@ -46,7 +52,7 @@ noncomputable section
 variable {R : Type u} [CommRing R] [Nontrivial R]
   [ConnectedSpace (PrimeSpectrum R)] {r : ℕ}
 
-/-- The standard pinning of `GL_(r+1)` over a connected base: diagonal torus,
+/-- The standard pinning of $`\operatorname{GL}_{r+1}` over a connected base: diagonal torus,
 upper-triangular Borel, and normalized consecutive matrix-unit root vectors. -/
 def standardPinning (R : Type u) [CommRing R] [Nontrivial R]
     [ConnectedSpace (PrimeSpectrum R)] (r : ℕ) :

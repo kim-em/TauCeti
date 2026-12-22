@@ -9,26 +9,29 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Coinvariants.Basic
 public import TauCeti.Algebra.Coalgebra.Subcoalgebra.GroupLike
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Central.Basic
 import TauCeti.Algebra.Coalgebra.Comodule.Weight.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coinvariants of a Hopf ideal in a group-like-spanned Hopf algebra
 
-Let `H` be a commutative Hopf algebra over a field `k` that is spanned by its group-like
-elements, the characters of the affine group `G` it represents. Every Hopf ideal `I` of `H` is
-normal, so its coinvariants form a subcoalgebra of `H`, and a subcoalgebra of a
+Let $`H` be a commutative Hopf algebra over a field $`k` that is spanned by its group-like
+elements, the characters of the affine group $`G` it represents. Every Hopf ideal $`I` of $`H` is
+normal, so its coinvariants form a subcoalgebra of $`H`, and a subcoalgebra of a
 group-like-spanned coalgebra is spanned by the group-like elements it contains. A group-like
-element is coinvariant exactly when it is congruent to `1` modulo `I`. Hence the functions on
-`G` invariant under the closed subgroup `N` cut out by `I` are spanned by the characters of `G`
-that are trivial on `N`.
+element is coinvariant exactly when it is congruent to $`1` modulo $`I`. Hence the functions on
+$`G` invariant under the closed subgroup $`N` cut out by $`I` are spanned by the characters of $`G`
+that are trivial on $`N`.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.toSubmodule_coinvariants_eq_span_groupLike`: the coinvariants of a Hopf
-  ideal `I` are spanned by the group-like elements congruent to `1` modulo `I`.
+* {forward}`TauCeti.HopfIdeal.toSubmodule_coinvariants_eq_span_groupLike`: the coinvariants of a
+  Hopf ideal $`I` are spanned by the group-like elements congruent to $`1` modulo $`I`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.9(c).
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.9(c).
 -/
 
 public section
@@ -41,10 +44,10 @@ namespace HopfIdeal
 
 variable {k : Type u} [Field k] {H : _root_.CommHopfAlgCat.{v} k}
 
-/-- **The functions on a diagonalizable group invariant under a closed subgroup are spanned by
-the characters trivial on that subgroup.** In coordinates, the coinvariants of a Hopf ideal `I`
+/-- *The functions on a diagonalizable group invariant under a closed subgroup are spanned by
+the characters trivial on that subgroup.* In coordinates, the coinvariants of a Hopf ideal {lean}`I`
 in a commutative Hopf algebra spanned by its group-like elements are spanned by the group-like
-elements congruent to `1` modulo `I`. -/
+elements congruent to $`1` modulo {lean}`I`. -/
 theorem toSubmodule_coinvariants_eq_span_groupLike
     (hH : Subcoalgebra.groupLikeSetSpan (R := k) (C := H) Set.univ = ⊤) (I : HopfIdeal k H) :
     Subalgebra.toSubmodule I.coinvariants =

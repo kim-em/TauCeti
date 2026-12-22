@@ -7,45 +7,50 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normalizer
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalizing a reduced closed subgroup is detected on geometric points
 
-Let `G = Spec H` be an affine group over a field `k` and `N ⊆ G` a closed subgroup, cut out by a
-Hopf ideal `I`. A rational point `g` of `G` normalizes the subgroup scheme `N` when conjugation
-by `g` fixes `I`. Such a point normalizes the group `N(A)` of points of `N` with values in every
-commutative `k`-algebra `A`, but normalizing the points with values in one algebra says nothing
-about `N` in general: the rational points of `N` can be too few to see it.
+Let $`G = \operatorname{Spec} H` be an affine group over a field $`k` and $`N \subseteq G` a closed
+subgroup, cut out by a Hopf ideal $`I`. A rational point $`g` of $`G` normalizes the subgroup scheme
+$`N` when conjugation by $`g` fixes $`I`. Such a point normalizes the group $`N(A)` of points of
+$`N` with values in every commutative $`k`-algebra $`A`, but normalizing the points with values in
+one algebra says nothing about $`N` in general: the rational points of $`N` can be too few to see
+it.
 
-When `N` is reduced and of finite type, its points with values in an algebraically closed
-extension `K` of `k` separate its functions, so they do see it: `g` normalizes the subgroup scheme
-`N` exactly when its image in `G(K)` normalizes the group `N(K)`. Over an algebraically closed
-field this identifies the rational points of the scheme normalizer `N_G(N)` with the normalizer of
-`N(k)` in `G(k)`.
+When $`N` is reduced and of finite type, its points with values in an algebraically closed extension
+$`K` of $`k` separate its functions, so they do see it: $`g` normalizes the subgroup scheme $`N`
+exactly when its image in $`G(K)` normalizes the group $`N(K)`. Over an algebraically closed field
+this identifies the rational points of the scheme normalizer $`N_G(N)` with the normalizer of
+$`N(k)` in $`G(k)`.
 
-Neither the algebraically closed field nor reducedness can be dropped. For the diagonal torus `T`
-of `GL₂` over the field with two elements, `T(k)` is trivial and every rational point normalizes
-it, but the upper unitriangular point does not normalize `T`. For the subgroup `μ_p` of `GL₂`
-embedded by `t ↦ diag(t, 1)` over an algebraically closed field of characteristic `p`, the only
-rational point of `μ_p` is the identity, which every point normalizes, while the rational points
-normalizing the subgroup scheme `μ_p` are the diagonal matrices.
+Neither the algebraically closed field nor reducedness can be dropped. For the diagonal torus $`T`
+of $`\operatorname{GL}_2` over the field with two elements, $`T(k)` is trivial and every rational
+point normalizes it, but the upper unitriangular point does not normalize $`T`. For the subgroup
+$`\mu_p` of $`\operatorname{GL}_2` embedded by $`t \mapsto \operatorname{diag}(t, 1)` over an
+algebraically closed field of characteristic $`p`, the only rational point of $`\mu_p` is the
+identity, which every point normalizes, while the rational points normalizing the subgroup scheme
+$`\mu_p` are the diagonal matrices.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.conjugate_eq_self_iff_mapValue_mem_normalizer`: a rational point fixes the
-  ideal of a reduced closed subgroup of finite type exactly when its image normalizes the points
+* {forward}`TauCeti.HopfIdeal.conjugate_eq_self_iff_mapValue_mem_normalizer`: a rational point fixes
+  the ideal of a reduced closed subgroup of finite type exactly when its image normalizes the points
   of the subgroup with values in an algebraically closed extension.
-* `TauCeti.HopfIdeal.conjugate_eq_self_iff_mem_normalizer`: over an algebraically closed field, it
-  fixes the ideal exactly when it normalizes the rational points.
-* `TauCeti.HopfIdeal.stabilizer_eq_normalizer_quotientPointsSubgroup`: the stabilizer of the ideal
-  under conjugation is the normalizer of the rational points.
-* `TauCeti.HopfIdeal.quotientPointsSubgroup_normalizer_eq_normalizer`: the rational points of the
-  scheme normalizer are the normalizer of the rational points.
+* {forward}`TauCeti.HopfIdeal.conjugate_eq_self_iff_mem_normalizer`: over an algebraically closed
+  field, it fixes the ideal exactly when it normalizes the rational points.
+* {forward}`TauCeti.HopfIdeal.stabilizer_eq_normalizer_quotientPointsSubgroup`: the stabilizer of
+  the ideal under conjugation is the normalizer of the rational points.
+* {forward}`TauCeti.HopfIdeal.quotientPointsSubgroup_normalizer_eq_normalizer`: the rational points
+  of the scheme normalizer are the normalizer of the rational points.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 1.83 and §1.j.
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §1.7.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 1.83 and §1.j.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §1.7.
 -/
 
 public section
@@ -59,11 +64,11 @@ universe u v w
 variable {k : Type u} [Field k] {H : _root_.CommHopfAlgCat.{v} k} (I : HopfIdeal k H)
   [Algebra.FiniteType k (CommHopfAlgCat.quotient H I)] [IsReduced (CommHopfAlgCat.quotient H I)]
 
-/-- **Normalizing a reduced closed subgroup is detected on geometric points.** Let `N` be a
-reduced closed subgroup of finite type of an affine group `G` over a field `k`, cut out by the
-Hopf ideal `I`, and let `K` be an algebraically closed extension of `k`. A rational point `g` of
-`G` normalizes the subgroup scheme `N`, that is, conjugation by `g` fixes `I`, exactly when the
-image of `g` in `G(K)` normalizes the group `N(K)`. -/
+/-- *Normalizing a reduced closed subgroup is detected on geometric points.* Let $`N` be a reduced
+closed subgroup of finite type of an affine group $`G` over a field {lean}`k`, cut out by the Hopf
+ideal {lean}`I`, and let {lean}`K` be an algebraically closed extension of {lean}`k`. A rational
+point {lean}`g` of $`G` normalizes the subgroup scheme $`N`, that is, conjugation by {lean}`g` fixes
+{lean}`I`, exactly when the image of {lean}`g` in $`G(K)` normalizes the group $`N(K)`. -/
 theorem conjugate_eq_self_iff_mapValue_mem_normalizer (K : Type w) [Field K] [Algebra k K]
     [IsAlgClosed K] (g : WithConv (H →ₐ[k] k)) :
     I.conjugate g = I ↔
@@ -106,10 +111,10 @@ theorem stabilizer_eq_normalizer_quotientPointsSubgroup :
   ext g
   rw [MulAction.mem_stabilizer_iff, smul_eq_conjugate, conjugate_eq_self_iff_mem_normalizer]
 
-/-- **The rational points of the normalizer are the normalizer of the rational points.** Over an
-algebraically closed field `k`, for a reduced closed subgroup `N` of finite type of an affine
-group `G`, the group of rational points of the scheme normalizer `N_G(N)` is the normalizer of
-`N(k)` in `G(k)`. -/
+/-- *The rational points of the normalizer are the normalizer of the rational points.* Over an
+algebraically closed field {lean}`k`, for a reduced closed subgroup $`N` of finite type of an affine
+group $`G`, the group of rational points of the scheme normalizer $`N_G(N)` is the normalizer of
+$`N(k)` in $`G(k)`. -/
 theorem quotientPointsSubgroup_normalizer_eq_normalizer :
     CommHopfAlgCat.quotientPointsSubgroup H I.normalizer (CommAlgCat.of k k) =
       Subgroup.normalizer

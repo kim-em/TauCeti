@@ -8,32 +8,35 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Image.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.FaithfullyFlat
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unipotence of affine group images
 
-For a morphism `f : H ⟶ K` of commutative Hopf algebras, its scheme-theoretic image has coordinate
-algebra
-`CommHopfAlgCat.image f = H / ker f`; finite type of `K` makes the canonical inclusion
-`CommHopfAlgCat.image f ⟶ K` finite type. If this inclusion is faithfully flat, every
-algebraically closed point of the image lifts to a point of `Spec K`.
+For a morphism $`f : H \longrightarrow K` of commutative Hopf algebras, its scheme-theoretic image
+has coordinate algebra {forward}`CommHopfAlgCat.image` of $`f`, that is $`H / \ker f`; finite type
+of $`K` makes the canonical inclusion {name}`TauCeti.CommHopfAlgCat.imageι`, of type
+$`\operatorname{image} f \longrightarrow K`, finite type. If this inclusion is faithfully flat, every algebraically closed point of the image lifts to a point of
+$`\operatorname{Spec} K`.
 
-There are two ways to descend unipotence from `Spec K` to the image. A faithfully flat inclusion
-lifts every geometric point of the image to the source. More directly, when `K` is reduced and
-finite type, injectivity of the canonical inclusion lets the general reduced descent theorem
-apply to every scheme-theoretic image of a smooth unipotent affine group.
+There are two ways to descend unipotence from $`\operatorname{Spec} K` to the image. A faithfully
+flat inclusion lifts every geometric point of the image to the source. More directly, when $`K` is
+reduced and finite type, injectivity of the canonical inclusion lets the general reduced descent
+theorem apply to every scheme-theoretic image of a smooth unipotent affine group.
 
 ## Main declaration
 
-* `TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty.image_of_reduced`: the image of a
-  reduced finite-type geometrically unipotent affine group is geometrically unipotent.
-* `TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty.image_of_faithfullyFlat`: a
+* {forward}`TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty.image_of_reduced`: the image of
+  a reduced finite-type geometrically unipotent affine group is geometrically unipotent.
+* {forward}`TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty.image_of_faithfullyFlat`: a
   faithfully flat finite-type affine group image has only unipotent geometric points when its
   source does.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, Proposition 14.4, for the unipotent-radical application.
+* A. Borel, _Linear Algebraic Groups_, Proposition 14.4, for the unipotent-radical application.
 
 This is the image-unipotence step for the unipotent radical. In particular, it supplies the
 geometric-unipotence input in the binary-product closure of connected normal smooth unipotent
@@ -64,9 +67,10 @@ theorem image_of_reduced (f : H ⟶ K) [Algebra.FiniteType k K] [IsReduced K]
 /-- The scheme-theoretic image of a finite-type geometrically unipotent affine group is
 geometrically unipotent when the source-to-image morphism is faithfully flat.
 
-The finite-type hypothesis on `K` makes the canonical inclusion of the image coordinate algebra
-into `K` a finite-type algebra map. Faithful flatness then lifts every algebraic-closure-valued
-point of the image to a point of `K`, whose unipotence descends by precomposition. -/
+The finite-type hypothesis on {lean}`K` makes the canonical inclusion of the image coordinate
+algebra into {lean}`K` a finite-type algebra map. Faithful flatness then lifts every
+algebraic-closure-valued point of the image to a point of {lean}`K`, whose unipotence descends by
+precomposition. -/
 theorem image_of_faithfullyFlat (f : H ⟶ K) [Algebra.FiniteType k K]
     (hK : geometricallyUnipotentPointsCommHopfAlgProperty k K)
     (hflat : (CommHopfAlgCat.imageι f).hom.toAlgHom.toRingHom.FaithfullyFlat) :

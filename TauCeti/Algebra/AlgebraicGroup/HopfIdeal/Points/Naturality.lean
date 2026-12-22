@@ -7,20 +7,22 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Basic
 
+set_option doc.verso true
+
 /-!
 # Naturality of Hopf-ideal quotient points
 
-For a Hopf ideal `I` in a commutative Hopf algebra `H`, the quotient Hopf algebra
-`H ⧸ I` represents the closed subgroup whose `A`-points are the ambient `H`-points killing
-`I`. This file records that this description is natural in the value algebra `A`.
+For a Hopf ideal $`I` in a commutative Hopf algebra $`H`, the quotient Hopf algebra
+$`H / I` represents the closed subgroup whose $`A`-points are the ambient $`H`-points killing
+$`I`. This file records that this description is natural in the value algebra $`A`.
 
-The quotient-points inclusion commutes with post-composition along a morphism
-`A ⟶ B` of commutative `R`-algebras. Consequently the subgroup of ambient points cut out by
-`I` is preserved by the functor-of-points map, and the value-algebra map restricts to a
-homomorphism between these subgroups.
+The quotient-points inclusion commutes with post-composition along a morphism $`A \longrightarrow B`
+of commutative $`R`-algebras. Consequently the subgroup of ambient points cut out by $`I` is
+preserved by the functor-of-points map, and the value-algebra map restricts to a homomorphism
+between these subgroups.
 
 This is a prerequisite for the correspondence between Hopf ideals and closed subgroup schemes: the
-closed-subgroup functor represented by `H ⧸ I` must be a subfunctor of the ambient points functor,
+closed-subgroup functor represented by $`H / I` must be a subfunctor of the ambient points functor,
 not just a subgroup at each individual algebra.
 -/
 
@@ -98,9 +100,9 @@ lemma comap_mapValue_quotientPointsSubgroup (H : _root_.CommHopfAlgCat.{v} R)
       quotientPointsSubgroup H I (CommAlgCat.of R A) :=
   Subgroup.ext (mapValue_mem_quotientPointsSubgroup_iff H I hχ)
 
-/-- Along an injective algebra homomorphism `χ : A → B`, the image of the `A`-points of the
-subgroup cut out by a Hopf ideal consists of its `B`-points that come from `A`-points of the
-ambient group: a closed subgroup has no new points over a subalgebra. -/
+/-- Along an injective algebra homomorphism $`\chi : A \to B`, the image of the {lean}`A`-points of
+the subgroup cut out by a Hopf ideal consists of its {lean}`B`-points that come from
+{lean}`A`-points of the ambient group: a closed subgroup has no new points over a subalgebra. -/
 lemma _root_.CommHopfAlgCat.map_mapValue_quotientPointsSubgroup
     (H : _root_.CommHopfAlgCat.{v} R) (I : HopfIdeal R H) {A : Type w} {B : Type w'}
     [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]

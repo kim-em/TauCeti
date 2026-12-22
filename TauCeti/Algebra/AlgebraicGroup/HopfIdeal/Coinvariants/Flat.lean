@@ -15,6 +15,8 @@ import Mathlib.RingTheory.FiniteStability
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.LinearlyReductive
 import TauCeti.RingTheory.FiniteType.FaithfullyFlatPoints
 
+set_option doc.verso true
+
 /-!
 # Faithful flatness over invariants of a linearly reductive subgroup
 
@@ -27,12 +29,14 @@ left translations act transitively on these points; generic flatness therefore p
 to the entire invariant spectrum. Linear reductivity survives extension of the ground field,
 so faithful-flat descent removes the algebraic-closedness hypothesis.
 
-The central formal inputs are `ComoduleAlgebra.comap_map_coinvariants`, Hilbert--Nagata
-finite generation, and `Scheme.Hom.flat_of_transitive_closedPoints_of_finiteType`.
+The central formal inputs are
+{name (full := TauCeti.ComoduleAlgebra.comap_map_coinvariants)}`ComoduleAlgebra.comap_map_coinvariants`,
+Hilbert--Nagata finite generation, and
+{name (full := AlgebraicGeometry.Scheme.Hom.flat_of_transitive_closedPoints_of_finiteType)}`Scheme.Hom.flat_of_transitive_closedPoints_of_finiteType`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7 and 12.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7 and 12.
 -/
 
 public section

@@ -9,35 +9,40 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Coinvariants.Quotient
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Kernel
 public import Mathlib.RingTheory.RingHom.FaithfullyFlat
 public import Mathlib.RingTheory.TensorProduct.IncludeLeftSubRight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functions on a faithfully flat quotient
 
-For a faithfully flat morphism `f : H ⟶ K` of commutative Hopf algebras, the functions on
-`Spec K` invariant under its scheme-theoretic kernel are exactly the functions pulled back
-from `Spec H`. In coordinates, `(kernelHopfIdeal f).coinvariants = f.hom.toAlgHom.range`.
-This is the coordinate exactness statement for a faithfully flat quotient of affine groups.
-No finite presentation or smoothness hypothesis is needed.
+For a faithfully flat morphism $`f : H \longrightarrow K` of commutative Hopf algebras, the
+functions on $`\operatorname{Spec} K` invariant under its scheme-theoretic kernel are exactly the
+functions pulled back from $`\operatorname{Spec} H`. In coordinates,
+$`\operatorname{coinvariants}(\operatorname{kernelHopfIdeal}(f)) = \operatorname{range}(f)`. This is
+the coordinate exactness statement for a faithfully flat quotient of affine groups. No finite
+presentation or smoothness hypothesis is needed.
 
 More generally, the equality holds whenever the coordinate map satisfies
-`Algebra.IsEffective`, for instance when it has a retraction
-(`CommHopfAlgCat.Hom.coinvariants_kernelHopfIdeal_eq_range_of_leftInverse`). In that case the
-image of the section is a complement of the kernel: restriction along the section is bijective
+{name}`Algebra.IsEffective`, for instance when it has a retraction
+({forward}`CommHopfAlgCat.Hom.coinvariants_kernelHopfIdeal_eq_range_of_leftInverse`). In that case
+the image of the section is a complement of the kernel: restriction along the section is bijective
 on the invariant functions
-(`CommHopfAlgCat.Hom.bijective_mkₐ_comp_val_coinvariants_kernelHopfIdeal_of_leftInverse`). The
-kernel-invariance characterization identifies invariant functions with functions constant on
+({forward}`CommHopfAlgCat.Hom.bijective_mkₐ_comp_val_coinvariants_kernelHopfIdeal_of_leftInverse`).
+The kernel-invariance characterization identifies invariant functions with functions constant on
 fibers over every value algebra, connecting the functor-of-points and coordinate-algebra
-descriptions of affine-group quotients. As a consequence, under flatness
-hypotheses a faithfully flat morphism `f : H ⟶ K` satisfies the quotient universal property
-`existsUnique_comp_iff_kernelHopfIdeal_le_of_faithfullyFlat`: a morphism `g : M ⟶ K` factors
-uniquely through `f` iff `kernelHopfIdeal g ≤ kernelHopfIdeal f`.
+descriptions of affine-group quotients. As a consequence, under flatness hypotheses a faithfully
+flat morphism $`f : H \longrightarrow K` satisfies the quotient universal property
+{forward (full := TauCeti.CommHopfAlgCat.existsUnique_comp_iff_kernelHopfIdeal_le_of_faithfullyFlat)}`existsUnique_comp_iff_kernelHopfIdeal_le_of_faithfullyFlat`:
+a morphism $`g : M \longrightarrow K` factors uniquely through $`f` iff
+$`\operatorname{kernelHopfIdeal}(g) \le \operatorname{kernelHopfIdeal}(f)`.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §16.3.
-* J. S. Milne, *Algebraic Groups* (2017), §5.c.
-* Mathlib's `Algebra.IsEffective.eqLocus_includeLeft_includeRight`,
-  `Algebra.IsEffective.of_faithfullyFlat` and `Algebra.IsEffective.of_section`.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §16.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §5.c.
+* Mathlib's {name}`Algebra.IsEffective.eqLocus_includeLeft_includeRight`,
+  {name}`Algebra.IsEffective.of_faithfullyFlat` and {name}`Algebra.IsEffective.of_section`.
 -/
 
 public section
@@ -161,8 +166,8 @@ theorem bijective_liftCoinvariants_of_faithfullyFlat
     exact (coe_liftCoinvariants_apply hI f hker.le y).trans hy
 
 /-- A faithfully flat affine-group morphism satisfies the quotient universal property with respect
-to its scheme-theoretic kernel: a morphism `g : M ⟶ K` factors uniquely through `f : H ⟶ K` iff
-`kernelHopfIdeal g ≤ kernelHopfIdeal f`. -/
+to its scheme-theoretic kernel: a morphism $`g : M \longrightarrow K` factors uniquely through
+$`f : H \longrightarrow K` iff {lean}`kernelHopfIdeal g ≤ kernelHopfIdeal f`. -/
 theorem existsUnique_comp_iff_kernelHopfIdeal_le_of_faithfullyFlat
     {M : _root_.CommHopfAlgCat.{v} R} (f : H ⟶ K) (g : M ⟶ K)
     [Module.Flat R K] [Module.Flat R (kernelHopfIdeal f).coinvariants]
@@ -196,9 +201,9 @@ open TauCeti TauCeti.CommHopfAlgCat
 universe u v
 
 /-- The functions invariant under the kernel of an affine-group morphism with a section are
-precisely the pullbacks of functions on its target: if the coordinate map `f` has a retraction,
-the coinvariants of its kernel Hopf ideal are the range of `f`. This holds over every commutative
-base ring, with no flatness hypothesis. -/
+precisely the pullbacks of functions on its target: if the coordinate map {lean}`f` has a
+retraction, the coinvariants of its kernel Hopf ideal are the range of {lean}`f`. This holds over
+every commutative base ring, with no flatness hypothesis. -/
 theorem coinvariants_kernelHopfIdeal_eq_range_of_leftInverse
     {R : Type u} [CommRing R] {H K : CommHopfAlgCat.{v} R} (f : H ⟶ K) (s : K →+* H)
     (hs : Function.LeftInverse s f.hom) :
@@ -207,10 +212,10 @@ theorem coinvariants_kernelHopfIdeal_eq_range_of_leftInverse
   exact coinvariants_kernelHopfIdeal_eq_range_of_isEffective f
     (Algebra.IsEffective.of_section { s with commutes' := hs })
 
-/-- **The image of a section is a complement of the kernel.** If the coordinate map `f` of an
-affine-group morphism has a retraction `s`, the coordinate map of a section, then restriction
+/-- *The image of a section is a complement of the kernel.* If the coordinate map {lean}`f` of an
+affine-group morphism has a retraction {lean}`s`, the coordinate map of a section, then restriction
 along the section maps the functions invariant under the kernel bijectively onto the functions on
-the image of the section: the composite `K^N → K → K ⧸ ker s` is bijective, where `N` is the
+the image of the section: the composite $`K^N \to K \to K / \ker s` is bijective, where $`N` is the
 kernel of the morphism. This holds over every commutative base ring. -/
 theorem bijective_mkₐ_comp_val_coinvariants_kernelHopfIdeal_of_leftInverse
     {R : Type u} [CommRing R] {H K : CommHopfAlgCat.{v} R} (f : H ⟶ K) (s : K →+* H)

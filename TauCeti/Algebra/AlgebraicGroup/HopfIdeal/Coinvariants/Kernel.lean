@@ -10,30 +10,34 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Coinvariants.Quotient
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Tensor
 public import TauCeti.RingTheory.Flat.TensorProduct
 
+set_option doc.verso true
+
 /-!
 # The kernel criterion for a quotient by normal coinvariants
 
-Let `I` be a normal Hopf ideal of a commutative Hopf algebra `H` over a field, let
-`B = H^{co H/I}` be its algebra of coinvariants, and let `J` be the scheme-theoretic kernel of
-the inclusion `B → H`. There are two natural maps out of `H ⊗[B] H`:
+Let $`I` be a normal Hopf ideal of a commutative Hopf algebra $`H` over a field, let
+$`B = H^{co H/I}` be its algebra of coinvariants, and let $`J` be the scheme-theoretic kernel of
+the inclusion $`B \to H`. There are two natural maps out of $`H \otimes_{B} H`:
 
-* the kernel-pair equivalence identifies it with `H ⊗ H/J`;
-* the canonical map of the proposed quotient has target `H ⊗ H/I`.
+* the kernel-pair equivalence identifies it with $`H \otimes H/J`;
+* the canonical map of the proposed quotient has target $`H \otimes H/I`.
 
-This file proves that the second map is the first followed by the quotient `H/J → H/I`.
-Consequently the canonical map is injective exactly when `J = I`. Since the canonical map is
+This file proves that the second map is the first followed by the quotient $`H/J \to H/I`.
+Consequently the canonical map is injective exactly when $`J = I`. Since the canonical map is
 always surjective, this is also exactly when it is an isomorphism.
 
-Both sides of this criterion hold for every normal Hopf ideal over a field: the equality `J = I`
-is `TauCeti.CommHopfAlgCat.kernelHopfIdeal_coinvariantsι`, and the bijectivity of the canonical
-map is `TauCeti.HopfIdeal.IsNormal.canonicalMap_bijective`. Both are proved in
-`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Coinvariants.Takeuchi.Kernel`.
+Both sides of this criterion hold for every normal Hopf ideal over a field: the equality $`J = I` is
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Coinvariants.Takeuchi.Kernel")}`TauCeti.CommHopfAlgCat.kernelHopfIdeal_coinvariantsι`,
+and the bijectivity of the canonical map is
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Coinvariants.Takeuchi.Kernel")}`TauCeti.HopfIdeal.IsNormal.canonicalMap_bijective`.
+Both are proved in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Coinvariants.Takeuchi.Kernel`.
 
 ## References
 
-* M. Takeuchi, *A correspondence between Hopf ideals and sub-Hopf algebras*, Manuscripta Math.
-  **7** (1972), 251--270.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §16.3.
+* M. Takeuchi, _A correspondence between Hopf ideals and sub-Hopf algebras_, Manuscripta Math.
+  *7* (1972), 251--270.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §16.3.
 -/
 
 public section
@@ -56,13 +60,13 @@ attribute [local instance 1100] Module.Free.of_divisionRing Module.Flat.of_free
 
 /-- The quotient from the scheme-theoretic kernel of the coinvariant projection to the proposed
 normal subgroup. It is induced by the always-valid inclusion
-`kernelHopfIdeal (coinvariantsι hI) ≤ I`. -/
+{lean}`kernelHopfIdeal (coinvariantsι hI) ≤ I`. -/
 noncomputable abbrev coinvariantsKernelQuotientMap (hI : I.IsNormal) :
     quotient H (kernelHopfIdeal (coinvariantsι hI)) ⟶ quotient H I :=
   quotientMapOfLe H (kernelHopfIdeal_coinvariantsι_le hI)
 
 /-- Tensoring the quotient from the scheme-theoretic kernel with the ambient coordinate
-algebra, regarded as a map of `H`-algebras through the left tensor factors. -/
+algebra, regarded as a map of {lean}`H`-algebras through the left tensor factors. -/
 noncomputable def coinvariantsKernelTensorMap (hI : I.IsNormal) :
     H ⊗[k] (H ⧸ (kernelHopfIdeal (coinvariantsι hI)).toIdeal) →ₐ[H]
       H ⊗[k] (H ⧸ I.toIdeal) where
@@ -88,7 +92,7 @@ theorem coinvariantsKernelTensorMap_tmul (hI : I.IsNormal)
   simp [coe_coinvariantsKernelTensorMap]
 
 /-- The kernel-pair equivalence for the coinvariant projection, expressed using the canonical
-subalgebra action of the coinvariants on `H`. -/
+subalgebra action of the coinvariants on {lean}`H`. -/
 noncomputable def coinvariantsKernelPairTensorEquiv (hI : I.IsNormal) :
     H ⊗[I.coinvariants] H ≃ₐ[H]
       H ⊗[k] (H ⧸ (kernelHopfIdeal (coinvariantsι hI)).toIdeal) := by
@@ -110,8 +114,8 @@ theorem coinvariantsKernelPairTensorEquiv_tmul (hI : I.IsNormal) (x y : H) :
   -- definitionally equal algebra instances of the coinvariants on `H`.
   exact kernelPairTensorEquiv_tmul (coinvariantsι hI) x y
 
-/-- The canonical map for `I` factors as the kernel-pair equivalence of the coinvariant
-projection, followed by the quotient from its scheme-theoretic kernel to `I`. -/
+/-- The canonical map for {lean}`I` factors as the kernel-pair equivalence of the coinvariant
+projection, followed by the quotient from its scheme-theoretic kernel to {lean}`I`. -/
 theorem canonicalMap_eq_tensorMap_comp_kernelPairTensorEquiv (hI : I.IsNormal) :
     I.canonicalMap = (coinvariantsKernelTensorMap hI).comp
       (coinvariantsKernelPairTensorEquiv hI).toAlgHom := by
@@ -131,16 +135,16 @@ theorem canonicalMap_eq_tensorMap_comp_kernelPairTensorEquiv (hI : I.IsNormal) :
     coinvariantsKernelPairTensorEquiv_tmul, map_mul, coinvariantsKernelTensorMap_tmul, map_one,
     hmap]
 
-/-- The quotient from the scheme-theoretic kernel of the coinvariant projection to `I` is
-injective exactly when that kernel is `I`. -/
+/-- The quotient from the scheme-theoretic kernel of the coinvariant projection to {lean}`I` is
+injective exactly when that kernel is {lean}`I`. -/
 theorem coinvariantsKernelQuotientMap_injective_iff (hI : I.IsNormal) :
     Function.Injective (coinvariantsKernelQuotientMap hI).hom ↔
       kernelHopfIdeal (coinvariantsι hI) = I :=
   quotientMapOfLe_injective_iff H (kernelHopfIdeal_coinvariantsι_le hI)
 
-/-- **Kernel criterion for normal coinvariants.** The canonical map
-`H ⊗[H^{co H/I}] H → H ⊗ H/I` is injective exactly when the scheme-theoretic kernel
-of the corresponding quotient projection is the original normal subgroup `I`. -/
+/-- *Kernel criterion for normal coinvariants.* The canonical map
+$`H \otimes_{H^{co H/I}} H \to H \otimes H/I` is injective exactly when the scheme-theoretic kernel
+of the corresponding quotient projection is the original normal subgroup {lean}`I`. -/
 theorem canonicalMap_injective_iff_kernelHopfIdeal_coinvariantsι_eq (hI : I.IsNormal) :
     Function.Injective I.canonicalMap ↔ kernelHopfIdeal (coinvariantsι hI) = I := by
   let q := coinvariantsKernelQuotientMap hI

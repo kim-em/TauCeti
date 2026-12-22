@@ -8,13 +8,16 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Basic
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Yoneda
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Normal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal Hopf ideals as categorical normal subgroups
 
-A commutative Hopf algebra is equivalently a group object in the opposite category of
-commutative algebras. Under this equivalence, a Hopf-ideal quotient `H ⟶ H/I` represents the
-closed-subgroup inclusion `Spec(H/I) ⟶ Spec H`.
+A commutative Hopf algebra is equivalently a group object in the opposite category of commutative
+algebras. Under this equivalence, a Hopf-ideal quotient $`H \longrightarrow H/I` represents the
+closed-subgroup inclusion $`\operatorname{Spec}(H/I) \longrightarrow \operatorname{Spec} H`.
 
 This file proves that normality of the Hopf ideal makes this inclusion a normal subgroup object
 in Mathlib's sense. The proof uses the generalized-point criterion for categorical normality and
@@ -25,21 +28,21 @@ The result is the bridge needed to apply the internal semidirect-product constru
 normal closed affine subgroup schemes. Its multiplication map and scheme-theoretic image are the
 binary product used in the maximal-dimension construction of the unipotent radical.
 
-The multiplication bridge used here is `TauCeti.CommHopfAlgCat.grpObjPointsMulEquiv` from
-`TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Yoneda`.
+The multiplication bridge used here is {name}`TauCeti.CommHopfAlgCat.grpObjPointsMulEquiv` from
+{module}`TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Yoneda`.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.quotientGrpObjInclusion_normal_iff`: a Hopf ideal is normal exactly
-  when its categorical inclusion is a normal subgroup object.
+* {forward}`TauCeti.CommHopfAlgCat.quotientGrpObjInclusion_normal_iff`: a Hopf ideal is normal
+  exactly when its categorical inclusion is a normal subgroup object.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §§15–17.
-* J. S. Milne, *Algebraic Groups* (2017), §§6.a and 10.20.
-* Mathlib's `commHopfAlgCatEquivCogrpCommAlgCat` and
-  `CategoryTheory.IsMonHom.normal_iff_normal_monoidHom`; the latter follows Görtz–Wedhorn,
-  *Algebraic Geometry II*, Definition 27.3.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §§15–17.
+* J. S. Milne, _Algebraic Groups_ (2017), §§6.a and 10.20.
+* Mathlib's {name}`commHopfAlgCatEquivCogrpCommAlgCat` and
+  {name}`CategoryTheory.IsMonHom.normal_iff_normal_monoidHom`; the latter follows Görtz–Wedhorn,
+  _Algebraic Geometry II_, Definition 27.3.
 
 This connects the coordinate normality API to the categorical semidirect-product API used to form
 the product of two normal unipotent-radical candidates.

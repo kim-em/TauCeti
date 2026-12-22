@@ -7,29 +7,32 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.DiagonalTorus.Basic
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.UpperTriangular.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The diagonal torus in the upper-triangular group
 
-The standard diagonal torus of `GLₙ` factors through its upper-triangular subgroup scheme. In
-Hopf coordinates, the diagonal-torus morphism kills every generic matrix coordinate strictly
-below the diagonal, so it descends uniquely through the quotient defining the upper-triangular
-group. Applying relative spectrum gives the inclusion `T → B`, whose composite with `B → GLₙ`
-is the standard diagonal torus.
+The standard diagonal torus of $`\operatorname{GL}_n` factors through its upper-triangular subgroup
+scheme. In Hopf coordinates, the diagonal-torus morphism kills every generic matrix coordinate
+strictly below the diagonal, so it descends uniquely through the quotient defining the
+upper-triangular group. Applying relative spectrum gives the inclusion $`T \to B`, whose composite
+with $`B \to \operatorname{GL}_n` is the standard diagonal torus.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.UpperTriangular.diagonalTorusCoordinateMap`: the coordinate morphism
-  from the upper-triangular coordinate algebra to the diagonal-torus coordinate algebra.
-* `TauCeti.GeneralLinear.UpperTriangular.diagonalTorus`: the diagonal torus as a group-scheme
-  morphism into the upper-triangular group.
-* `TauCeti.GeneralLinear.UpperTriangular.diagonalTorus_comp_inclusion`: the factorization recovers
-  the standard diagonal torus in `GLₙ`.
+* {forward}`TauCeti.GeneralLinear.UpperTriangular.diagonalTorusCoordinateMap`: the coordinate
+  morphism from the upper-triangular coordinate algebra to the diagonal-torus coordinate algebra.
+* {forward}`TauCeti.GeneralLinear.UpperTriangular.diagonalTorus`: the diagonal torus as a
+  group-scheme morphism into the upper-triangular group.
+* {forward}`TauCeti.GeneralLinear.UpperTriangular.diagonalTorus_comp_inclusion`: the factorization
+  recovers the standard diagonal torus in $`\operatorname{GL}_n`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 12 and 21.
-* T. A. Springer, *Linear Algebraic Groups*, second edition (1998), Sections 6.2 and 8.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 12 and 21.
+* T. A. Springer, _Linear Algebraic Groups_, second edition (1998), Sections 6.2 and 8.1.
 -/
 
 public section
@@ -112,7 +115,7 @@ theorem diagonalTorus_def :
   (rfl)
 
 /-- Composing the diagonal torus inside the upper-triangular subgroup with its inclusion into
-`GLₙ` gives the standard diagonal torus of `GLₙ`. -/
+$`\operatorname{GL}_n` gives the standard diagonal torus of $`\operatorname{GL}_n`. -/
 @[reassoc (attr := simp)]
 theorem diagonalTorus_comp_inclusion :
     diagonalTorus R n ≫ inclusion R n =

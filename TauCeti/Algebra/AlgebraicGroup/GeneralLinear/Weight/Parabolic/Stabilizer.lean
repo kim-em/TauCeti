@@ -9,50 +9,54 @@ public import Mathlib.LinearAlgebra.Basis.Flag
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.StandardComodule
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Parabolic.BlockWeight
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Stabilizer.Coordinate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weight parabolics of `GL_N` as stabilizers of flags
+# Weight parabolics of $`\operatorname{GL}_N` as stabilizers of flags
 
-Over a field `k`, a weight `w : Fin N → α` filters the column space `kᴺ` by the coordinate
-subspaces spanned by the standard basis vectors of weight at least `r`. The weight parabolic of
-`w` is the stabilizer of this filtration as a closed subgroup scheme of `GL_N`: its defining Hopf
-ideal is the supremum of the stabilizer Hopf ideals of the filtration steps. In particular it is
-the largest closed subgroup stabilizing every step.
+Over a field $`k`, a weight {forward_lean (ns := TauCeti.GeneralLinear)}`fun (w : Fin N → α) => w`
+filters the column space $`k^N` by the coordinate subspaces spanned by the standard basis vectors of
+weight at least $`r`. The weight parabolic of $`w` is the stabilizer of this filtration as a closed
+subgroup scheme of $`\operatorname{GL}_N`: its defining Hopf ideal is the supremum of the stabilizer
+Hopf ideals of the filtration steps. In particular it is the largest closed subgroup stabilizing
+every step.
 
-For the standard block weight of a label `J ⊆ Fin n`, the filtration steps are the subspaces
-`kᵈ` of the standard ascending flag of `k^(n+1)` whose dimensions `d = j + 1` come from the
-indices `j ∉ J`. Thus the standard parabolic `P_J` is the scheme-theoretic stabilizer of the
-standard partial flag with dimensions `{j + 1 | j ∉ J}`. The empty label recovers the
-upper-triangular subgroup as the stabilizer of the full flag, and the complement of a single
-index `j` gives the stabilizer of the single subspace `k^(j+1)`, the maximal parabolic attached
-to a Grassmannian.
+For the standard block weight of a label $`J \subseteq \operatorname{Fin}(n)`, the filtration steps
+are the subspaces $`k^d` of the standard ascending flag of $`k^{n+1}` whose dimensions $`d = j + 1`
+come from the indices $`j \notin J`. Thus the standard parabolic $`P_J` is the scheme-theoretic
+stabilizer of the standard partial flag with dimensions $`\{j + 1 \mid j \notin J\}`. The empty
+label recovers the upper-triangular subgroup as the stabilizer of the full flag, and the complement
+of a single index $`j` gives the stabilizer of the single subspace $`k^{j+1}`, the maximal parabolic
+attached to a Grassmannian.
 
-The stabilizers are the native `Submodule.stabilizerHopfIdeal` of the standard representation,
-so their points with values in any `k`-algebra `A` are the points carrying the scalar extension of
-each flag member to `A` onto itself (`Submodule.stabilizerHopfIdeal_le_ker_iff`).
+The stabilizers are the native {name}`Submodule.stabilizerHopfIdeal` of the standard representation,
+so their points with values in any $`k`-algebra $`A` are the points carrying the scalar extension of
+each flag member to $`A` onto itself ({name}`Submodule.stabilizerHopfIdeal_le_ker_iff`).
 
 ## Main declarations
 
-All declarations below are in the `TauCeti.GeneralLinear` namespace.
+All declarations below are in the TauCeti.GeneralLinear namespace.
 
-* `weightParabolicDefiningHopfIdeal_eq_iSup_stabilizerHopfIdeal`: a weight parabolic is the
-  stabilizer of its weight filtration.
-* `weightParabolicDefiningHopfIdeal_standardWeight_eq_iSup_stabilizerHopfIdeal_flag`: the
-  standard parabolic `P_J` is the stabilizer of the standard partial flag with dimensions
-  `{j + 1 | j ∉ J}`.
-* `UpperTriangular.definingHopfIdeal_eq_iSup_stabilizerHopfIdeal_flag`: the upper-triangular
-  subgroup is the stabilizer of the standard full flag.
-* `weightParabolicDefiningHopfIdeal_standardWeight_compl_singleton`: the maximal standard
-  parabolic omitting `j` is the stabilizer of the single subspace `k^(j+1)`.
-* `stabilizerHopfIdeal_span_single_eq_weightParabolicDefiningHopfIdeal_standardWeight_compl_zero`:
-  the stabilizer of the line `k e₀` of `k^(n+2)` is the standard parabolic `P_({0}ᶜ)`.
-* `UpperTriangular.stabilizerHopfIdeal_span_single_eq_definingHopfIdeal`: the upper-triangular
-  subgroup of `GL₂` is the stabilizer of the line `k e₀`.
+* {forward (full := TauCeti.GeneralLinear.weightParabolicDefiningHopfIdeal_eq_iSup_stabilizerHopfIdeal)}`weightParabolicDefiningHopfIdeal_eq_iSup_stabilizerHopfIdeal`:
+  a weight parabolic is the stabilizer of its weight filtration.
+* {forward (full := TauCeti.GeneralLinear.weightParabolicDefiningHopfIdeal_standardWeight_eq_iSup_stabilizerHopfIdeal_flag)}`weightParabolicDefiningHopfIdeal_standardWeight_eq_iSup_stabilizerHopfIdeal_flag`:
+  the standard parabolic $`P_J` is the stabilizer of the standard partial flag with dimensions
+  $`\{j + 1 \mid j \notin J\}`.
+* {forward (full := TauCeti.GeneralLinear.UpperTriangular.definingHopfIdeal_eq_iSup_stabilizerHopfIdeal_flag)}`UpperTriangular.definingHopfIdeal_eq_iSup_stabilizerHopfIdeal_flag`:
+  the upper-triangular subgroup is the stabilizer of the standard full flag.
+* {forward (full := TauCeti.GeneralLinear.weightParabolicDefiningHopfIdeal_standardWeight_compl_singleton)}`weightParabolicDefiningHopfIdeal_standardWeight_compl_singleton`:
+  the maximal standard parabolic omitting $`j` is the stabilizer of the single subspace $`k^{j+1}`.
+* {forward (full := TauCeti.GeneralLinear.stabilizerHopfIdeal_span_single_eq_weightParabolicDefiningHopfIdeal_standardWeight_compl_zero)}`stabilizerHopfIdeal_span_single_eq_weightParabolicDefiningHopfIdeal_standardWeight_compl_zero`:
+  the stabilizer of the line $`k e_0` of $`k^{n+2}` is the standard parabolic $`P_{\{0\}^c}`.
+* {forward (full := TauCeti.GeneralLinear.UpperTriangular.stabilizerHopfIdeal_span_single_eq_definingHopfIdeal)}`UpperTriangular.stabilizerHopfIdeal_span_single_eq_definingHopfIdeal`:
+  the upper-triangular subgroup of $`\operatorname{GL}_2` is the stabilizer of the line $`k e_0`.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §30.1 (standard parabolics).
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 4 and 10 (stabilizers of subspaces).
+* J. E. Humphreys, _Linear Algebraic Groups_, §30.1 (standard parabolics).
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 4 and 10 (stabilizers of subspaces).
 -/
 
 public section
@@ -91,9 +95,10 @@ private theorem weightParabolicDefiningHopfIdeal_toIdeal_eq_iSup {T : Type*} (w 
     rw [genericMatrix_apply, ← HopfIdeal.mem_toIdeal, weightParabolicDefiningHopfIdeal_toIdeal]
     exact Ideal.subset_span (X_mem_weightParabolicRelationSet k w ((hS i j).mpr ⟨t, hi, hj⟩))
 
-/-- **A weight parabolic is the stabilizer of its weight filtration.** The closed subgroup of
-`GL_N` cut out by the weight parabolic of `w` is the scheme-theoretic stabilizer of the
-coordinate subspaces spanned by the standard basis vectors of weight at least `r`, for all `r`. -/
+/-- *A weight parabolic is the stabilizer of its weight filtration.* The closed subgroup of
+$`\operatorname{GL}_N` cut out by the weight parabolic of {lean}`w` is the scheme-theoretic
+stabilizer of the coordinate subspaces spanned by the standard basis vectors of weight at least
+$`r`, for all $`r`. -/
 theorem weightParabolicDefiningHopfIdeal_eq_iSup_stabilizerHopfIdeal (w : Fin N → α) :
     weightParabolicDefiningHopfIdeal k w =
       ⨆ r, (Submodule.span k (Pi.basisFun k (Fin N) '' {i | r ≤ w i})).stabilizerHopfIdeal
@@ -106,9 +111,9 @@ theorem weightParabolicDefiningHopfIdeal_eq_iSup_stabilizerHopfIdeal (w : Fin N 
 
 variable {n : ℕ}
 
-/-- **The standard parabolic `P_J` is the stabilizer of a partial flag.** The standard block
-parabolic of `GL_{n+1}` with Levi label `J` is the scheme-theoretic stabilizer of the
-subspaces `k^(j+1)` of the standard ascending flag of `k^(n+1)` for `j ∉ J`. -/
+/-- *The standard parabolic $`P_J` is the stabilizer of a partial flag.* The standard block
+parabolic of $`\operatorname{GL}_{n+1}` with Levi label {lean}`J` is the scheme-theoretic stabilizer
+of the subspaces $`k^{j+1}` of the standard ascending flag of $`k^{n+1}` for $`j \notin J`. -/
 theorem weightParabolicDefiningHopfIdeal_standardWeight_eq_iSup_stabilizerHopfIdeal_flag
     (J : Finset (Fin n)) :
     weightParabolicDefiningHopfIdeal k (standardWeight J) =
@@ -128,7 +133,7 @@ theorem weightParabolicDefiningHopfIdeal_standardWeight_eq_iSup_stabilizerHopfId
     simp only [Set.mem_ofPred_eq, Fin.lt_def, Fin.val_castSucc, Fin.val_succ] at hi hj
     exact ⟨a, by omega, by omega, ha⟩
 
-/-- **The upper-triangular subgroup is the stabilizer of the standard full flag.** -/
+/-- *The upper-triangular subgroup is the stabilizer of the standard full flag.* -/
 theorem UpperTriangular.definingHopfIdeal_eq_iSup_stabilizerHopfIdeal_flag :
     UpperTriangular.definingHopfIdeal k (n + 1) =
       ⨆ j : Fin n, ((Pi.basisFun k (Fin (n + 1))).flag j.succ.castSucc).stabilizerHopfIdeal
@@ -139,9 +144,9 @@ theorem UpperTriangular.definingHopfIdeal_eq_iSup_stabilizerHopfIdeal_flag :
     ← HopfIdeal.mem_toIdeal, ← HopfIdeal.mem_toIdeal]
   simp only [HopfIdeal.iSup_toIdeal, Finset.notMem_empty, not_false_eq_true, iSup_pos]
 
-/-- **Maximal standard parabolics are stabilizers of single subspaces.** The standard parabolic
-whose Levi label omits only `j` is the stabilizer of the coordinate subspace `k^(j+1)`, the
-point of the Grassmannian of `(j+1)`-planes fixed by the upper-triangular subgroup. -/
+/-- *Maximal standard parabolics are stabilizers of single subspaces.* The standard parabolic
+whose Levi label omits only {lean}`j` is the stabilizer of the coordinate subspace $`k^{j+1}`, the
+point of the Grassmannian of $`(j+1)`-planes fixed by the upper-triangular subgroup. -/
 theorem weightParabolicDefiningHopfIdeal_standardWeight_compl_singleton (j : Fin n) :
     weightParabolicDefiningHopfIdeal k (standardWeight ({j}ᶜ : Finset (Fin n))) =
       ((Pi.basisFun k (Fin (n + 1))).flag j.succ.castSucc).stabilizerHopfIdeal
@@ -154,9 +159,9 @@ theorem weightParabolicDefiningHopfIdeal_standardWeight_compl_singleton (j : Fin
 
 
 variable {n : ℕ} in
-/-- **The line `k e₀` has stabilizer `P_({0}ᶜ)`.** The scheme-theoretic stabilizer of the line
-spanned by the first standard basis vector of `k^(n+2)` is the maximal standard parabolic of
-`GL_(n+2)` whose Levi label omits only the first simple reflection. -/
+/-- *The line $`k e_0` has stabilizer $`P_{\{0\}^c}`.* The scheme-theoretic stabilizer of the line
+spanned by the first standard basis vector of $`k^{n+2}` is the maximal standard parabolic of
+$`\operatorname{GL}_{n+2}` whose Levi label omits only the first simple reflection. -/
 theorem
     stabilizerHopfIdeal_span_single_eq_weightParabolicDefiningHopfIdeal_standardWeight_compl_zero :
     (k ∙ (Pi.single 0 1 : Fin (n + 2) → k)).stabilizerHopfIdeal
@@ -168,9 +173,9 @@ theorem
   rw [weightParabolicDefiningHopfIdeal_standardWeight_compl_singleton, hidx, Basis.flag_succ]
   simp
 
-/-- **The upper-triangular subgroup of `GL₂` is the stabilizer of a line.** The upper-triangular
-subgroup `B` of `GL₂` is the scheme-theoretic stabilizer of the line `k e₀` of the standard
-representation `k²`. -/
+/-- *The upper-triangular subgroup of $`\operatorname{GL}_2` is the stabilizer of a line.* The
+upper-triangular subgroup $`B` of $`\operatorname{GL}_2` is the scheme-theoretic stabilizer of the
+line $`k e_0` of the standard representation $`k^2`. -/
 theorem UpperTriangular.stabilizerHopfIdeal_span_single_eq_definingHopfIdeal :
     (k ∙ (Pi.single 0 1 : Fin 2 → k)).stabilizerHopfIdeal
         (GeneralLinear.coordinateHopfAlgebra k 2) =

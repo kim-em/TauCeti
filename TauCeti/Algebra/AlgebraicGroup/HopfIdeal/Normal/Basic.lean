@@ -9,44 +9,47 @@ public import TauCeti.Algebra.AlgebraicGroup.Hopf.Conjugation.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.TensorIdeal
 public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal Hopf ideals
 
-A Hopf ideal `I` in a commutative Hopf algebra `H` defines a closed subgroup of the affine
-group represented by `H`. This file defines normality of that closed subgroup in Hopf-algebra
+A Hopf ideal $`I` in a commutative Hopf algebra $`H` defines a closed subgroup of the affine
+group represented by $`H`. This file defines normality of that closed subgroup in Hopf-algebra
 coordinates: the ideal is stable under the coordinate morphism of conjugation,
 
-`c♯ : H → H ⊗[R] H`,
+$`c^\sharp : H \to H \otimes_R H`,
 
-with the first tensor factor carrying the conjugating variable. Thus `I` is normal when
-`c♯(I) ⊆ H ⊗ I`. It also verifies the pointwise meaning of this condition: over every
-commutative value algebra, the subgroup cut out by a normal Hopf ideal is a normal subgroup of
+with the first tensor factor carrying the conjugating variable. Thus $`I` is normal when
+$`c^\sharp(I) \subseteq H \otimes I`. It also verifies the pointwise meaning of this condition: over
+every commutative value algebra, the subgroup cut out by a normal Hopf ideal is a normal subgroup of
 the ambient group of points.
 
 Normal Hopf ideals are closed under arbitrary suprema. Every Hopf ideal has a normal core: the
 largest normal Hopf ideal below it. This normal-core API is the Hopf-ideal analogue of Mathlib's
-`Subgroup.normalCore` at the level of the ideal lattice. Since the ideal-to-subgroup dictionary is
-contravariant, `J.normalCore` cuts out the smallest normal closed subgroup containing the subgroup
-cut out by `J`, namely its normal closure.
+{name}`Subgroup.normalCore` at the level of the ideal lattice. Since the ideal-to-subgroup
+dictionary is contravariant, {forward}`HopfIdeal.normalCore` of $`J` cuts out the smallest normal
+closed subgroup containing the subgroup cut out by $`J`, namely its normal closure.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.IsNormal`: stability under the coordinate conjugation action.
-* `TauCeti.HopfIdeal.isNormal_bot`: the zero Hopf ideal is normal.
-* `TauCeti.HopfIdeal.isNormal_iSup`: arbitrary suprema of normal Hopf ideals are normal.
-* `TauCeti.HopfIdeal.normalCore`: the largest normal Hopf ideal below a given Hopf ideal.
-* `TauCeti.HopfIdeal.IsNormal.map`: normality is preserved by the image of a Hopf ideal.
-* `TauCeti.HopfIdeal.IsNormal.comapOfSurjective_of_bijective`: normality is preserved by
+* {forward}`TauCeti.HopfIdeal.IsNormal`: stability under the coordinate conjugation action.
+* {forward}`TauCeti.HopfIdeal.isNormal_bot`: the zero Hopf ideal is normal.
+* {forward}`TauCeti.HopfIdeal.isNormal_iSup`: arbitrary suprema of normal Hopf ideals are normal.
+* {forward}`TauCeti.HopfIdeal.normalCore`: the largest normal Hopf ideal below a given Hopf ideal.
+* {forward}`TauCeti.HopfIdeal.IsNormal.map`: normality is preserved by the image of a Hopf ideal.
+* {forward}`TauCeti.HopfIdeal.IsNormal.comapOfSurjective_of_bijective`: normality is preserved by
   pullback along a bijective bialgebra morphism.
-* `TauCeti.CommHopfAlgCat.NormalHopfIdeal`: the normal Hopf ideals, ordered by inclusion.
-* `TauCeti.CommHopfAlgCat.quotientPointsSubgroup_normal`: a normal Hopf ideal cuts out a normal
-  subgroup on points over every commutative value algebra.
+* {forward}`TauCeti.CommHopfAlgCat.NormalHopfIdeal`: the normal Hopf ideals, ordered by inclusion.
+* {forward}`TauCeti.CommHopfAlgCat.quotientPointsSubgroup_normal`: a normal Hopf ideal cuts out a
+  normal subgroup on points over every commutative value algebra.
 
 ## References
 
 The coordinate criterion is the usual adjoint-coaction characterization of a normal closed subgroup;
-see J. S. Milne, *Algebraic Groups* (2017), §3.5 and §10.20.
+see J. S. Milne, _Algebraic Groups_ (2017), §3.5 and §10.20.
 -/
 
 public section
@@ -63,8 +66,8 @@ variable {R : Type u} {H : Type v}
 variable [CommSemiring R] [CommSemiring H] [HopfAlgebra R H]
 
 /-- A Hopf ideal is normal when the coordinate morphism of conjugation carries it into
-`H ⊗ I`. The first tensor factor of `HopfAlgebra.conjugationAlgHom` is the conjugating
-variable, so the right tensor ideal is the ideal of `G × V(I)`. -/
+$`H \otimes I`. The first tensor factor of {name}`HopfAlgebra.conjugationAlgHom` is the conjugating
+variable, so the right tensor ideal is the ideal of $`G \times V(I)`. -/
 def IsNormal (I : HopfIdeal R H) : Prop :=
   Ideal.map (HopfAlgebra.conjugationAlgHom (R := R) (H := H)).toRingHom I.toIdeal ≤
     Ideal.rightTensorIdeal (R := R) (A := H) I.toIdeal
@@ -77,7 +80,7 @@ theorem isNormal_def (I : HopfIdeal R H) :
   Iff.rfl
 
 /-- A Hopf ideal is normal exactly when the coordinate conjugation of each of its elements
-belongs to `H ⊗ I`. -/
+belongs to $`H \otimes I`. -/
 theorem isNormal_iff_conjugation_mem (I : HopfIdeal R H) :
     I.IsNormal ↔ ∀ ⦃x : H⦄, x ∈ I →
       HopfAlgebra.conjugationAlgHom (R := R) (H := H) x ∈
@@ -85,7 +88,7 @@ theorem isNormal_iff_conjugation_mem (I : HopfIdeal R H) :
   rw [isNormal_def, Ideal.map_le_iff_le_comap]
   rfl
 
-/-- The coordinate conjugation of an element of a normal Hopf ideal belongs to `H ⊗ I`. -/
+/-- The coordinate conjugation of an element of a normal Hopf ideal belongs to $`H \otimes I`. -/
 theorem IsNormal.conjugation_mem {I : HopfIdeal R H} (hI : I.IsNormal) {x : H} (hx : x ∈ I) :
     HopfAlgebra.conjugationAlgHom (R := R) (H := H) x ∈
       Ideal.rightTensorIdeal (R := R) (A := H) I.toIdeal :=
@@ -138,10 +141,10 @@ theorem isNormal_sSup {s : Set (HopfIdeal R H)} (hs : ∀ I ∈ s, I.IsNormal) :
   rw [sSup_eq_iSup']
   exact isNormal_iSup fun I ↦ hs I I.property
 
-/-- The largest normal Hopf ideal contained in `J`.
+/-- The largest normal Hopf ideal contained in {lean}`J`.
 
 Contravariantly, it cuts out the smallest normal closed subgroup containing the subgroup cut out
-by `J`, namely its normal closure. -/
+by {lean}`J`, namely its normal closure. -/
 noncomputable def normalCore (J : HopfIdeal R H) : HopfIdeal R H :=
   sSup {I | I.IsNormal ∧ I ≤ J}
 
@@ -155,7 +158,8 @@ theorem normalCore_le (J : HopfIdeal R H) : J.normalCore ≤ J := by
   rw [normalCore]
   exact sSup_le fun I hI ↦ hI.2
 
-/-- A normal Hopf ideal lies below the normal core of `J` exactly when it lies below `J`. -/
+/-- A normal Hopf ideal lies below the normal core of {lean}`J` exactly when it lies below
+{lean}`J`. -/
 theorem le_normalCore_iff_of_isNormal (I J : HopfIdeal R H) (hI : I.IsNormal) :
     I ≤ J.normalCore ↔ I ≤ J := by
   constructor
@@ -191,7 +195,7 @@ abbrev NormalHopfIdeal (H : _root_.CommHopfAlgCat.{v} R) : Type v :=
   {I : HopfIdeal R H // I.IsNormal}
 
 /-- A normal Hopf ideal cuts out a normal subgroup of points over every commutative
-`R`-algebra. -/
+{lean}`R`-algebra. -/
 theorem quotientPointsSubgroup_normal (H : _root_.CommHopfAlgCat.{v} R)
     (I : HopfIdeal R H) (hI : I.IsNormal) (A : CommAlgCat.{w} R) :
     (quotientPointsSubgroup H I A).Normal := by

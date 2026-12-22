@@ -17,6 +17,8 @@ import TauCeti.RingTheory.FiniteType.Tensor.PointSeparation
 import TauCeti.RingTheory.Idempotents.Connected.Pi
 import Mathlib.RingTheory.TotallySplit
 
+set_option doc.verso true
+
 /-!
 # Finite étale normal subgroups are central
 
@@ -24,16 +26,17 @@ A finite reduced normal subgroup of a geometrically connected affine group is
 central over any field. Connectedness of the ambient spectrum suffices because the identity
 gives a rational point. This includes every finite étale normal subgroup.
 
-Mathlib’s `Algebra.IsFiniteSplit.nonempty_algEquiv_fun` splits the subgroup over an algebraically
-closed field. The connected-ring constancy input is `AlgHom.eq_algebraMap_comp_of_connected`.
-For each of these points, conjugation by the universal ambient point defines a map from the
-connected ambient group to this disjoint union. It is constant, and evaluation at the identity
-determines its value. Point separation on the finite reduced subgroup yields scheme-theoretic
-centrality. Descent from the algebraic closure gives the result over an arbitrary field.
+Mathlib’s {name}`Algebra.IsFiniteSplit.nonempty_algEquiv_fun` splits the subgroup over an
+algebraically closed field. The connected-ring constancy input is
+{name}`AlgHom.eq_algebraMap_comp_of_connected`. For each of these points, conjugation by the
+universal ambient point defines a map from the connected ambient group to this disjoint union. It is
+constant, and evaluation at the identity determines its value. Point separation on the finite
+reduced subgroup yields scheme-theoretic centrality. Descent from the algebraic closure gives the
+result over an arbitrary field.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Remark 12.39(a).
+* J. S. Milne, _Algebraic Groups_ (2017), Remark 12.39(a).
 -/
 
 public section

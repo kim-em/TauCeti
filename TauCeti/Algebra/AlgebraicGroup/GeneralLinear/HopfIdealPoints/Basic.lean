@@ -9,42 +9,49 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Order
 public import TauCeti.Algebra.Group.Subgroup.Map
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # General-linear points cut out by Hopf ideals
 
 This file transports the algebra-valued points of a quotient of the coordinate Hopf algebra of
-`GLₙ` through `GeneralLinear.pointsMulEquiv`. The resulting matrix subgroup is characterized by
-vanishing on the Hopf ideal and is functorial in the value algebra.
+$`\operatorname{GL}_n` through
+{name (full := TauCeti.GeneralLinear.pointsMulEquiv)}`GeneralLinear.pointsMulEquiv`. The resulting
+matrix subgroup is characterized by vanishing on the Hopf ideal and is functorial in the value
+algebra.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.hopfIdealPointsSubgroup`: the matrix subgroup cut out by a Hopf ideal
-  in the general-linear coordinate ring.
-* `TauCeti.GeneralLinear.map_pointsMulEquiv_quotientPointsSubgroup`: that subgroup is the image
-  under `GeneralLinear.pointsMulEquiv` of the subgroup of points cut out by the ideal.
-* `TauCeti.GeneralLinear.mem_hopfIdealPointsSubgroup_iff`: membership is characterized by
+* {forward}`TauCeti.GeneralLinear.hopfIdealPointsSubgroup`: the matrix subgroup cut out by a Hopf
+  ideal in the general-linear coordinate ring.
+* {forward}`TauCeti.GeneralLinear.map_pointsMulEquiv_quotientPointsSubgroup`: that subgroup is the
+  image under {name (full := TauCeti.GeneralLinear.pointsMulEquiv)}`GeneralLinear.pointsMulEquiv` of
+  the subgroup of points cut out by the ideal.
+* {forward}`TauCeti.GeneralLinear.mem_hopfIdealPointsSubgroup_iff`: membership is characterized by
   vanishing on the Hopf ideal, with
-  `TauCeti.GeneralLinear.mem_hopfIdealPointsSubgroup_iff_generalLinearToPoint` stating it through
-  matrix evaluation and
-  `TauCeti.GeneralLinear.pointToGeneralLinear_mem_hopfIdealPointsSubgroup_iff_toIdeal_le_ker`
+  {forward}`TauCeti.GeneralLinear.mem_hopfIdealPointsSubgroup_iff_generalLinearToPoint` stating it
+  through matrix evaluation and
+  {forward}`TauCeti.GeneralLinear.pointToGeneralLinear_mem_hopfIdealPointsSubgroup_iff_toIdeal_le_ker`
   reading it as a kernel containment for an algebra-valued point.
-* `TauCeti.GeneralLinear.pointsMulEquiv_mem_hopfIdealPointsSubgroup_iff`: a general-linear point
-  has its matrix in that subgroup exactly when it lies in the closed subgroup cut out by the ideal.
-* `TauCeti.GeneralLinear.hopfIdealPointsSubgroup_le_of_le`: larger Hopf ideals cut out smaller
-  point subgroups.
-* `TauCeti.GeneralLinear.hopfIdealPointsSubgroup_sup`: a join of Hopf ideals cuts out the
+* {forward}`TauCeti.GeneralLinear.pointsMulEquiv_mem_hopfIdealPointsSubgroup_iff`: a general-linear
+  point has its matrix in that subgroup exactly when it lies in the closed subgroup cut out by the
+  ideal.
+* {forward}`TauCeti.GeneralLinear.hopfIdealPointsSubgroup_le_of_le`: larger Hopf ideals cut out
+  smaller point subgroups.
+* {forward}`TauCeti.GeneralLinear.hopfIdealPointsSubgroup_sup`: a join of Hopf ideals cuts out the
   intersection of the point subgroups.
-* `TauCeti.GeneralLinear.mapHopfIdealPointsSubgroup`: functoriality of that subgroup in the
+* {forward}`TauCeti.GeneralLinear.mapHopfIdealPointsSubgroup`: functoriality of that subgroup in the
   value algebra.
-* `TauCeti.GeneralLinear.mapHopfIdealPointsSubgroup_injective`: an injective homomorphism of
-  value algebras induces an injective map of point subgroups.
-* `TauCeti.GeneralLinear.map_hopfIdealPointsSubgroup_eq_inf_range_of_injective`: along an
+* {forward}`TauCeti.GeneralLinear.mapHopfIdealPointsSubgroup_injective`: an injective homomorphism
+  of value algebras induces an injective map of point subgroups.
+* {forward}`TauCeti.GeneralLinear.map_hopfIdealPointsSubgroup_eq_inf_range_of_injective`: along an
   injective homomorphism of value algebras, the image of the points over the source is the
   points over the target whose matrices come from the source.
-* `TauCeti.GeneralLinear.map_hopfIdealPointsSubgroup_subalgebra`: the points valued in a
+* {forward}`TauCeti.GeneralLinear.map_hopfIdealPointsSubgroup_subalgebra`: the points valued in a
   subalgebra are the ambient points that descend to it.
-* `TauCeti.GeneralLinear.mapHopfIdealPointsSubgroupCongr`: that functoriality read through
+* {forward}`TauCeti.GeneralLinear.mapHopfIdealPointsSubgroupCongr`: that functoriality read through
   presentations of two subgroups as point subgroups, so that a carrier defined by a Hopf ideal
   states its induced map in its own named API.
 -/
@@ -63,8 +70,8 @@ section HopfIdealPoints
 
 variable {A : Type w} {B : Type w'} [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]
 
-/-- The subgroup of `GLₙ(A)` cut out by a Hopf ideal in the general-linear coordinate Hopf
-algebra. -/
+/-- The subgroup of $`\operatorname{GL}_n(A)` cut out by a Hopf ideal in the general-linear
+coordinate Hopf algebra. -/
 noncomputable def hopfIdealPointsSubgroup
     (I : HopfIdeal R (coordinateHopfAlgebra R n)) (A : Type w)
     [CommRing A] [Algebra R A] : Subgroup (Matrix.GeneralLinearGroup (Fin n) A) :=
@@ -73,7 +80,7 @@ noncomputable def hopfIdealPointsSubgroup
     (pointsMulEquiv n).toMonoidHom
 
 /-- The general-linear point subgroup cut out by a Hopf ideal is the image under
-`pointsMulEquiv` of the subgroup of points of the coordinate Hopf algebra cut out by that
+{name}`pointsMulEquiv` of the subgroup of points of the coordinate Hopf algebra cut out by that
 ideal. -/
 theorem map_pointsMulEquiv_quotientPointsSubgroup
     (I : HopfIdeal R (coordinateHopfAlgebra R n)) (A : Type w) [CommRing A] [Algebra R A] :
@@ -97,7 +104,7 @@ theorem mem_hopfIdealPointsSubgroup_iff
   rw [Subgroup.mem_map_equiv, CommHopfAlgCat.mem_quotientPointsSubgroup_iff]
 
 /-- Membership in the general-linear point subgroup cut out by a Hopf ideal is vanishing on that
-ideal of the point `generalLinearToPoint n g` given by matrix evaluation. -/
+ideal of the point $`\operatorname{generalLinearToPoint}(n, g)` given by matrix evaluation. -/
 theorem mem_hopfIdealPointsSubgroup_iff_generalLinearToPoint
     (I : HopfIdeal R (coordinateHopfAlgebra R n)) (A : Type w)
     [CommRing A] [Algebra R A] (g : Matrix.GeneralLinearGroup (Fin n) A) :
@@ -143,7 +150,7 @@ theorem pointsMulEquiv_mapPointsFunctor_mem_hopfIdealPointsSubgroup
     simpa only [BialgHom.coe_toAlgHom, AlgHom.toRingHom_eq_coe, RingHom.coe_coe] using hx'
   rw [hxmap, map_zero]
 
-/-- An `A`-valued point lies in the subgroup cut out by a Hopf ideal exactly when its algebra
+/-- An {lean}`A`-valued point lies in the subgroup cut out by a Hopf ideal exactly when its algebra
 homomorphism kills that ideal. -/
 theorem pointToGeneralLinear_mem_hopfIdealPointsSubgroup_iff_toIdeal_le_ker
     (I : HopfIdeal R (coordinateHopfAlgebra R n)) (A : Type w) [CommRing A] [Algebra R A]
@@ -234,10 +241,11 @@ theorem mapHopfIdealPointsSubgroup_injective
     (Matrix.GeneralLinearGroup.map_injective (n := Fin n) (f := (φ : A →+* B)) hφ ?_)
   rw [← coe_mapHopfIdealPointsSubgroup, ← coe_mapHopfIdealPointsSubgroup, h]
 
-/-- **The matrix points over a smaller value algebra, read in a larger one.** Along an injective
-homomorphism `φ : A →ₐ[R] B` of value algebras, the image of the `A`-valued points is exactly the
-`B`-valued points that are entrywise images of invertible matrices over `A`: such a matrix kills
-the Hopf ideal over `A` as soon as its image does over `B`, because `φ` is injective. -/
+/-- *The matrix points over a smaller value algebra, read in a larger one.* Along an injective
+homomorphism {lean}`φ : A →ₐ[R] B` of value algebras, the image of the {lean}`A`-valued points is
+exactly the {lean}`B`-valued points that are entrywise images of invertible matrices over {lean}`A`:
+such a matrix kills the Hopf ideal over {lean}`A` as soon as its image does over {lean}`B`, because
+{lean}`φ` is injective. -/
 theorem map_hopfIdealPointsSubgroup_eq_inf_range_of_injective
     (I : HopfIdeal R (coordinateHopfAlgebra R n)) {φ : A →ₐ[R] B} (hφ : Function.Injective φ) :
     (hopfIdealPointsSubgroup n I A).map (Matrix.GeneralLinearGroup.map (φ : A →+* B)) =
@@ -254,10 +262,11 @@ theorem map_hopfIdealPointsSubgroup_eq_inf_range_of_injective
       AlgHom.comp_apply] at h0
     rw [h0, map_zero]
 
-/-- **The matrix points valued in a subalgebra, read in the ambient general linear group.** They
-are exactly the `A`-valued points that are entrywise images of invertible matrices over the
-subalgebra. This is `TauCeti.GeneralLinear.map_hopfIdealPointsSubgroup_eq_inf_range_of_injective`
-for the inclusion of the subalgebra. -/
+/-- *The matrix points valued in a subalgebra, read in the ambient general linear group.* They are
+exactly the {lean}`A`-valued points that are entrywise images of invertible matrices over the
+subalgebra. This is
+{name}`TauCeti.GeneralLinear.map_hopfIdealPointsSubgroup_eq_inf_range_of_injective` for the
+inclusion of the subalgebra. -/
 theorem map_hopfIdealPointsSubgroup_subalgebra
     (I : HopfIdeal R (coordinateHopfAlgebra R n)) (S : Subalgebra R A) :
     (hopfIdealPointsSubgroup n I ↥S).map
@@ -268,13 +277,15 @@ theorem map_hopfIdealPointsSubgroup_subalgebra
 
 /-! ### Transport along a presentation of the point subgroup
 
-A carrier cut out by a Hopf ideal typically carries its own `points A` together with a lemma
-`points_def : points A = hopfIdealPointsSubgroup n I A`. The declarations below read the
-functoriality above through two such presentations, so that a carrier states its induced map in
-its own named API rather than in the presentation that API is defined by. -/
+A carrier cut out by a Hopf ideal typically carries its own $`\operatorname{points}(A)` together
+with a lemma
+$`\operatorname{points\_def} : \operatorname{points}(A) = \operatorname{hopfIdealPointsSubgroup}(n, I, A)`.
+The declarations below read the functoriality above through two such presentations, so that a
+carrier states its induced map in its own named API rather than in the presentation that API is
+defined by. -/
 
-/-- `TauCeti.GeneralLinear.mapHopfIdealPointsSubgroup` read through presentations of two subgroups
-as Hopf-ideal point subgroups of the general linear group. -/
+/-- {name}`TauCeti.GeneralLinear.mapHopfIdealPointsSubgroup` read through presentations of two
+subgroups as Hopf-ideal point subgroups of the general linear group. -/
 noncomputable def mapHopfIdealPointsSubgroupCongr
     (I : HopfIdeal R (coordinateHopfAlgebra R n))
     {PA : Subgroup (Matrix.GeneralLinearGroup (Fin n) A)}
@@ -309,9 +320,10 @@ theorem mapHopfIdealPointsSubgroupCongr_id
 
 /-- The maps induced on presented point subgroups compose.
 
-Not a `simp` lemma: the middle subgroup and its presentation appear only on the right-hand side,
-so `simp` would have to invent them and would rewrite into an unrelated instantiation. Rewrite
-pointwise through `TauCeti.GeneralLinear.coe_mapHopfIdealPointsSubgroupCongr` instead. -/
+Not a {tactic}`simp` lemma: the middle subgroup and its presentation appear only on the right-hand
+side, so {tactic}`simp` would have to invent them and would rewrite into an unrelated instantiation.
+Rewrite pointwise through {name}`TauCeti.GeneralLinear.coe_mapHopfIdealPointsSubgroupCongr` instead.
+-/
 theorem mapHopfIdealPointsSubgroupCongr_comp
     {C : Type*} [CommRing C] [Algebra R C]
     (I : HopfIdeal R (coordinateHopfAlgebra R n))
@@ -345,8 +357,9 @@ theorem hopfIdealPointsSubgroup_le_of_le
   Subgroup.map_mono (CommHopfAlgCat.quotientPointsSubgroup_le_of_le
     (coordinateHopfAlgebra R n) hIJ (CommAlgCat.of R A))
 
-/-- **A join of Hopf ideals cuts out the intersection of the point subgroups.** Scheme-theoretic
-intersection of two closed subgroup schemes of `GLₙ` is intersection of their matrix points. -/
+/-- *A join of Hopf ideals cuts out the intersection of the point subgroups.* Scheme-theoretic
+intersection of two closed subgroup schemes of $`\operatorname{GL}_n` is intersection of their
+matrix points. -/
 theorem hopfIdealPointsSubgroup_sup
     (I J : HopfIdeal R (coordinateHopfAlgebra R n))
     (A : Type w) [CommRing A] [Algebra R A] :

@@ -7,29 +7,38 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.ConjugationWeight
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Datum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The root subgroups of `GLₙ` are normalized by the diagonal torus through the roots
+# The root subgroups of $`\operatorname{GL}_n` are normalized by the diagonal torus through the
+roots
 
-For `i ≠ j` the elementary root subgroup `xᵢⱼ : 𝔾ₐ → GLₙ` is normalized by the diagonal torus
-through the root `εᵢ - εⱼ`: on points, `t · xᵢⱼ(c) = xᵢⱼ((tᵢ tⱼ⁻¹) c) · t`. This file records the
-relation in the form `BialgHom.HasConjugationWeight` on the coordinate morphisms, which makes
-the weight shift of the divided-power operators available on every `GLₙ`-comodule: the operator
-`Eᵢⱼ⁽ᵐ⁾` maps the `χ`-weight submodule into the `χ + m (εᵢ - εⱼ)`-weight submodule.
+For $`i \ne j` the elementary root subgroup $`x_{ij} : \mathbb{G}_a \to \operatorname{GL}_n` is
+normalized by the diagonal torus through the root $`\varepsilon_i - \varepsilon_j`: on points,
+$`t \cdot x_{ij}(c) = x_{ij}((t_i t_j^{-1}) c) \cdot t`. This file records the relation in the form
+{name}`BialgHom.HasConjugationWeight` on the coordinate morphisms, which makes the weight shift of
+the divided-power operators available on every $`\operatorname{GL}_n`-comodule: the operator
+$`E_{ij}^{(m)}` maps the $`\chi`-weight submodule into the
+$`\chi + m (\varepsilon_i - \varepsilon_j)`-weight submodule.
 
 ## Main results
 
-* `TauCeti.GeneralLinear.diagonalTorusPoints_mul_rootSubgroupPoints`: the commutation relation
-  `t · xᵢⱼ(c) = xᵢⱼ((tᵢ tⱼ⁻¹) c) · t` on points, with the factor `tᵢ tⱼ⁻¹` written as the value of
-  the point `t` at the character `matrixUnitWeight i j`.
-* `TauCeti.GeneralLinear.hasConjugationWeight_rootSubgroupCoordinateMap`: the diagonal torus
-  normalizes `xᵢⱼ` through `matrixUnitWeight i j`.
-* `TauCeti.GeneralLinear.dividedPower_rootSubgroupCoordinateMap_mem_weightSpace`: the divided-power
-  operators of `xᵢⱼ` shift diagonal-torus weights by multiples of `εᵢ - εⱼ`.
+* {forward}`TauCeti.GeneralLinear.diagonalTorusPoints_mul_rootSubgroupPoints`: the commutation
+  relation $`t \cdot x_{ij}(c) = x_{ij}((t_i t_j^{-1}) c) \cdot t` on points, with the factor
+  $`t_i t_j^{-1}` written as the value of the point $`t` at the character
+  {forward_lean (ns := TauCeti.GeneralLinear)}`matrixUnitWeight i j`.
+* {forward}`TauCeti.GeneralLinear.hasConjugationWeight_rootSubgroupCoordinateMap`: the diagonal
+  torus normalizes $`x_{ij}` through
+  {forward_lean (ns := TauCeti.GeneralLinear)}`matrixUnitWeight i j`.
+* {forward}`TauCeti.GeneralLinear.dividedPower_rootSubgroupCoordinateMap_mem_weightSpace`: the
+  divided-power operators of $`x_{ij}` shift diagonal-torus weights by multiples of
+  $`\varepsilon_i - \varepsilon_j`.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups* (2nd ed., 2003), II.1.19.
+* J. C. Jantzen, _Representations of Algebraic Groups_ (2nd ed., 2003), II.1.19.
 -/
 
 public section
@@ -47,10 +56,10 @@ section Points
 
 variable {A : Type w} [CommRing A] [Algebra R A]
 
-/-- **A diagonal-torus point commutes with a root-subgroup point up to the root character.**
-On points, `t · xᵢⱼ(c) = xᵢⱼ((tᵢ tⱼ⁻¹) c) · t`, where `tᵢ tⱼ⁻¹` is the value of `t` at the
-character `matrixUnitWeight i j`. This is
-`diagonalTorusPoints_mul_rootSubgroupPoints_mul_inv` without the inverse and with the root
+/-- *A diagonal-torus point commutes with a root-subgroup point up to the root character.* On
+points, $`t \cdot x_{ij}(c) = x_{ij}((t_i t_j^{-1}) c) \cdot t`, where $`t_i t_j^{-1}` is the value
+of {lean}`t` at the character {lean}`matrixUnitWeight i j`. This is
+{name}`diagonalTorusPoints_mul_rootSubgroupPoints_mul_inv` without the inverse and with the root
 character evaluated on the point. -/
 theorem diagonalTorusPoints_mul_rootSubgroupPoints {i j : Fin N} (hij : i ≠ j)
     (t : WithConv (MonoidAlgebra R (Multiplicative (ULift.{u} (Fin N) →₀ ℤ)) →ₐ[R] A))
@@ -77,9 +86,9 @@ theorem diagonalTorusPoints_mul_rootSubgroupPoints {i j : Fin N} (hij : i ≠ j)
 
 end Points
 
-/-- **The diagonal torus of `GLₙ` normalizes the root subgroup `xᵢⱼ` through the root
-`εᵢ - εⱼ`.** Here the root is the character `matrixUnitWeight i j` of the diagonal torus, which
-is `Multiplicative.ofAdd (diagonalRoot i j)`. -/
+/-- *The diagonal torus of $`\operatorname{GL}_n` normalizes the root subgroup $`x_{ij}` through the
+root $`\varepsilon_i - \varepsilon_j`.* Here the root is the character {lean}`matrixUnitWeight i j`
+of the diagonal torus, which is {lean}`Multiplicative.ofAdd (diagonalRoot i j)`. -/
 theorem hasConjugationWeight_rootSubgroupCoordinateMap {i j : Fin N} (hij : i ≠ j) :
     (rootSubgroupCoordinateMap (R := R) (N := N) hij).hom.HasConjugationWeight
       (diagonalTorusCoordinateMap (R := R) (N := N)).hom (matrixUnitWeight i j) := by
@@ -98,9 +107,10 @@ theorem hasConjugationWeight_rootSubgroupCoordinateMap {i j : Fin N} (hij : i �
     mapDomain_rootSubgroupCoordinateMap, ht, diagonalTorusPoints_mul_rootSubgroupPoints]
   simp
 
-/-- **The divided-power operators of the root subgroup `xᵢⱼ` of `GLₙ` shift weights by
-multiples of the root `εᵢ - εⱼ`.** On every `GLₙ`-comodule, `Eᵢⱼ⁽ᵐ⁾` maps the `χ`-weight
-submodule of the diagonal torus into the weight submodule of `χ + m (εᵢ - εⱼ)`, written
+/-- *The divided-power operators of the root subgroup $`x_{ij}` of $`\operatorname{GL}_n` shift
+weights by multiples of the root $`\varepsilon_i - \varepsilon_j`.* On every
+$`\operatorname{GL}_n`-comodule, $`E_{ij}^{(m)}` maps the {lean}`χ`-weight submodule of the diagonal
+torus into the weight submodule of $`\chi + m (\varepsilon_i - \varepsilon_j)`, written
 multiplicatively. -/
 theorem dividedPower_rootSubgroupCoordinateMap_mem_weightSpace {i j : Fin N} (hij : i ≠ j)
     {V : Type*} [AddCommMonoid V] [Module R V] [Comodule R (coordinateHopfAlgebra R N) V] (m : ℕ)

@@ -10,66 +10,78 @@ public import TauCeti.Algebra.AlgebraicGroup.Product
 public import TauCeti.Algebra.Bialgebra.Hom.Representable
 public import TauCeti.RingTheory.Norm.FullSetOfSections.Basic
 public import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Katz–Mazur generators of finite flat group schemes
 
-Let `H` be a commutative `R`-bialgebra, finite and flat as an `R`-module, so that `G = Spec H` is
-a finite flat monoid scheme over `Spec R`; its points with values in `R` form the
-convolution monoid `WithConv (H →ₐ[R] R)`. For a finite monoid `A`, a homomorphism
-`φ : A →* G(R)` is an *`A`-generator* of `G` when the `|A|` points `φ a` form a full set of sections
-of `G` over `R` (`TauCeti.IsFullSetOfSections`). Katz–Mazur §1.10 make this definition for a finite
-abelian group `A`; it uses only the monoid structure of `A`, so we state it for any finite monoid.
-Being a full set of sections means that after every base change, the norm of a function on `G` is
-the product of its values at the points `φ a`. This is how Katz and Mazur say, over an arbitrary
-base and counting multiplicities, that the points `φ a` exhaust `G`;
-they need not be distinct, since in characteristic `p` the identity, taken `p` times, is a full
-set of sections of `μ_p`. The Drinfeld level structures on elliptic curves are of this form: a
-`[Γ(N)]`-structure on `E` is a `(ℤ/N)²`-generator of `E[N]`.
+Let $`H` be a commutative $`R`-bialgebra, finite and flat as an $`R`-module, so that
+$`G = \operatorname{Spec} H` is a finite flat monoid scheme over $`\operatorname{Spec} R`; its
+points with values in $`R` form the convolution monoid {name}`WithConv` of $`R`-algebra maps
+$`H \to R`. For a finite monoid $`A`, a homomorphism $`\varphi \colon A \to G(R)` is an
+_$`A`-generator_ of $`G` when the $`|A|` points $`\varphi a` form a full set of sections of
+$`G` over $`R` ({name}`TauCeti.IsFullSetOfSections`). Katz–Mazur §1.10 make
+this definition for a finite abelian group $`A`; it uses only the monoid structure of $`A`, so we
+state it for any finite monoid. Being a full set of sections means that after every base change,
+the norm of a function on $`G` is the product of its values at the points $`\varphi a`. This is
+how Katz and Mazur say, over an arbitrary base and counting multiplicities,
+that the points $`\varphi a` exhaust $`G`; they need not be
+distinct, since in characteristic $`p` the identity, taken $`p` times, is a full set of sections of
+$`\mu_p`. The Drinfeld level structures on elliptic curves are of this form: a
+$`[\Gamma(N)]`-structure on $`E` is a $`(\mathbb{Z}/N)^2`-generator of $`E[N]`.
 
-The rank and product results also assume that the coordinate algebras are free over `R`.
-The second half of the file likewise assumes that `H` is free over `R` and constructs the scheme of
-`A`-generators of `G`. The scheme of homomorphisms `A_R → G` from the constant monoid
-`A_R = Spec (coordinateRing R A)` is
-`Spec (HomAlgebra R H (coordinateRing R A))`. On it the universal homomorphism provides a universal
-family of `|A|` points of `G`, and the locus where these points form a full set of sections is a
-closed subscheme of finite presentation, `Spec (HomAlgebra R H (coordinateRing R A) ⧸ I)` with
-`I = generatorIdeal R H A`. Its points with values in `T` are the homomorphisms `A_T → G_T` of
-monoid schemes over `T` whose points `A →* G(T)` form an `A`-generator of `G_T`. By the universal
-property of the constant monoid (`TauCeti.ConstantGroup.pointsOfBialgHom_bijective`), a homomorphism
-`A_T → G_T` is the same as a homomorphism `A →* G(T)`, so the scheme of `A`-generators represents
-the functor `T ↦ {φ : A →* G(T) // IsAGenerator φ}`.
+The rank and product results also assume that the coordinate algebras are free over $`R`. The second
+half of the file likewise assumes that $`H` is free over $`R` and constructs the scheme of
+$`A`-generators of $`G`. The scheme of homomorphisms $`A_R \to G` from the constant monoid
+$`A_R = \operatorname{Spec}(\operatorname{coordinateRing}(R, A))` is
+$`\operatorname{Spec}(\operatorname{HomAlgebra}(R, H, \operatorname{coordinateRing}(R, A)))`. On it
+the universal homomorphism provides a universal family of $`|A|` points of $`G`, and the locus where
+these points form a full set of sections is a closed subscheme of finite presentation,
+$`\operatorname{Spec}(\operatorname{HomAlgebra}(R, H, \operatorname{coordinateRing}(R, A)) / I)`
+with $`I = \operatorname{generatorIdeal}(R, H, A)`. Its points with values in $`T` are the
+homomorphisms $`A_T \to G_T` of monoid schemes over $`T` whose points $`A \to G(T)` form an
+$`A`-generator of $`G_T`. By the universal property of the constant monoid
+({name}`TauCeti.ConstantGroup.pointsOfBialgHom_bijective`), a homomorphism $`A_T \to G_T` is the
+same as a homomorphism $`A \to G(T)`, so the scheme of $`A`-generators represents the functor
+$`T \mapsto \{\varphi \colon A \to G(T) \mid \operatorname{IsAGenerator}(\varphi)\}`.
 
 ## Main definitions
 
-* `TauCeti.IsAGenerator φ`: the homomorphism `φ : A →* WithConv (H →ₐ[R] R)` is an `A`-generator.
-* `TauCeti.ConstantGroup.pointsOfBialgHom g`: the homomorphism `A →* G(T)` attached to a
-  homomorphism `g` of monoid schemes `A_T → G_T` over `T`, given as a `T`-bialgebra homomorphism
-  `T ⊗[R] H →ₐc[T] T ⊗[R] coordinateRing R A`.
-* `TauCeti.generatorIdeal R H A`: the ideal of `HomAlgebra R H (coordinateRing R A)` cutting out
-  the scheme of `A`-generators.
+* {forward}`TauCeti.IsAGenerator` $`\varphi`: the homomorphism $`\varphi` from $`A` to the
+  convolution monoid {name}`WithConv` of $`R`-algebra maps from $`H` to $`R` is an $`A`-generator.
+* {name}`TauCeti.ConstantGroup.pointsOfBialgHom` $`g`: the homomorphism $`A \to G(T)` attached to a
+  homomorphism $`g` of monoid schemes $`A_T \to G_T` over $`T`, given as a $`T`-bialgebra
+  homomorphism $`T \otimes_R H \to T \otimes_R \operatorname{coordinateRing}(R, A)`.
+* {forward}`TauCeti.generatorIdeal` applied to $`R`, $`H`, $`A`: the ideal of
+  $`\operatorname{HomAlgebra}(R, H, \operatorname{coordinateRing}(R, A))` cutting out the scheme of
+  $`A`-generators.
 
 ## Main results
 
-* `TauCeti.IsAGenerator.card_eq_finrank`: over a nontrivial ring, if a free `G` has an
-  `A`-generator, the order of `A` is the rank of `G`.
-* `TauCeti.IsAGenerator.baseChange`, `TauCeti.IsAGenerator.of_baseChange` and
-  `TauCeti.isAGenerator_baseChange_iff`: `A`-generators are stable under arbitrary base change and
-  descend along injective ring maps, in particular along faithfully flat ones.
-* `TauCeti.IsAGenerator.prodMap`: for finite free `G₁`, `G₂`, an `A₁`-generator of `G₁` and an
-  `A₂`-generator of `G₂` together give an `A₁ × A₂`-generator of the product `G₁ × G₂`.
-* `TauCeti.ConstantGroup.isAGenerator_toPoints`: the tautological homomorphism from `A` to the
-  points of the constant monoid `A_R` is an `A`-generator.
-* `TauCeti.isAGenerator_pointsOfBialgHom_homEquiv_iff` and
-  `TauCeti.quotientGeneratorIdealHomEquiv`: the universal property of the scheme of
-  `A`-generators. `TauCeti.generatorIdeal_fg` and the accompanying instance show that it is of
-  finite presentation over `R`.
-* `TauCeti.quotientGeneratorIdealHomEquivAGenerators`: the scheme of `A`-generators represents the
-  functor `T ↦ {φ : A →* G(T) // IsAGenerator φ}` of `A`-generators of `G_T`.
+* {forward}`TauCeti.IsAGenerator.card_eq_finrank`: over a nontrivial ring, if a free $`G` has an
+  $`A`-generator, the order of $`A` is the rank of $`G`.
+* {forward}`TauCeti.IsAGenerator.baseChange`, {forward}`TauCeti.IsAGenerator.of_baseChange` and
+  {forward}`TauCeti.isAGenerator_baseChange_iff`: $`A`-generators are stable under arbitrary base
+  change and descend along injective ring maps, in particular along faithfully flat ones.
+* {forward}`TauCeti.IsAGenerator.prodMap`: for finite free $`G_1`, $`G_2`, an $`A_1`-generator of
+  $`G_1` and an $`A_2`-generator of $`G_2` together give an $`A_1 \times A_2`-generator of the
+  product $`G_1 \times G_2`.
+* {forward}`TauCeti.ConstantGroup.isAGenerator_toPoints`: the tautological homomorphism from $`A` to
+  the points of the constant monoid $`A_R` is an $`A`-generator.
+* {forward}`TauCeti.isAGenerator_pointsOfBialgHom_homEquiv_iff` and
+  {forward}`TauCeti.quotientGeneratorIdealHomEquiv`: the universal property of the scheme of
+  $`A`-generators. {forward}`TauCeti.generatorIdeal_fg` and the accompanying instance show that it
+  is of finite presentation over $`R`.
+* {forward}`TauCeti.quotientGeneratorIdealHomEquivAGenerators`: the scheme of $`A`-generators
+  represents the functor
+  $`T \mapsto \{\varphi \colon A \to G(T) \mid \operatorname{IsAGenerator}(\varphi)\}` of
+  $`A`-generators of $`G_T`.
 
 ## References
 
-* N. M. Katz, B. Mazur, *Arithmetic Moduli of Elliptic Curves*, Annals of Mathematics Studies
+* N. M. Katz, B. Mazur, _Arithmetic Moduli of Elliptic Curves_, Annals of Mathematics Studies
   108, Princeton University Press, 1985, §§1.8–1.10.
 -/
 
@@ -86,21 +98,21 @@ section Generator
 variable {R : Type u} {H : Type v} [CommRing R] [CommRing H] [Bialgebra R H]
 variable {A : Type*} [Monoid A] [Fintype A]
 
-/-- A homomorphism `φ : A →* G(R)` from a finite monoid to the points of `G = Spec H` is an
-*`A`-generator* of `G` if the points `φ a`, for `a ∈ A`, form a full set of sections of `G` over
-`R`. This generalizes the definition of Katz–Mazur §1.10, where `A` is a finite abelian group, to
-finite monoids. -/
+/-- A homomorphism $`\varphi \colon A \to G(R)` from a finite monoid to the points of
+$`G = \operatorname{Spec} H` is an _{lean}`A`-generator_ of $`G` if the points $`\varphi a`, for
+$`a \in A`, form a full set of sections of $`G` over {lean}`R`. This generalizes the definition of
+Katz–Mazur §1.10, where {lean}`A` is a finite abelian group, to finite monoids. -/
 def IsAGenerator (φ : A →* WithConv (H →ₐ[R] R)) : Prop :=
   IsFullSetOfSections fun a ↦ (φ a).ofConv
 
 variable {φ : A →* WithConv (H →ₐ[R] R)}
 
-/-- Unfolding `IsAGenerator`. -/
+/-- Unfolding {name}`IsAGenerator`. -/
 theorem isAGenerator_iff : IsAGenerator φ ↔ IsFullSetOfSections fun a ↦ (φ a).ofConv :=
   Iff.rfl
 
-/-- Over a nontrivial ring, if a free `G` has an `A`-generator then the order of `A` is
-the rank of `G`. -/
+/-- Over a nontrivial ring, if a free $`G` has an {lean}`A`-generator then the order of {lean}`A` is
+the rank of $`G`. -/
 theorem IsAGenerator.card_eq_finrank [Module.Free R H] [Nontrivial R] (h : IsAGenerator φ) :
     Fintype.card A = Module.finrank R H :=
   IsFullSetOfSections.card_eq_finrank h
@@ -109,23 +121,23 @@ variable [Module.Finite R H]
 
 variable [Module.Flat R H]
 
-/-- An `A`-generator of a finite flat algebra remains one after an arbitrary base change
-`R → T`. -/
+/-- An {lean}`A`-generator of a finite flat algebra remains one after an arbitrary base change
+$`R \to T`. -/
 theorem IsAGenerator.baseChange (h : IsAGenerator φ) (T : Type w) [CommRing T] [Algebra R T] :
     IsAGenerator ((AlgHom.pointsBaseChange T).comp φ) := by
   simpa [isAGenerator_iff, AlgHom.ofConv_pointsBaseChange] using
     IsFullSetOfSections.baseChange h T
 
-/-- Being an `A`-generator of a finite flat algebra descends along an injective ring map
-`R → T`, in particular along a faithfully flat one. -/
+/-- Being an {lean}`A`-generator of a finite flat algebra descends along an injective ring map
+$`R \to T`, in particular along a faithfully flat one. -/
 theorem IsAGenerator.of_baseChange {T : Type w} [CommRing T] [Algebra R T]
     (hT : Function.Injective (algebraMap R T))
     (h : IsAGenerator ((AlgHom.pointsBaseChange T).comp φ)) : IsAGenerator φ :=
   IsFullSetOfSections.of_baseChange hT <| by
     simpa [isAGenerator_iff, AlgHom.ofConv_pointsBaseChange] using h
 
-/-- Over a base change which is injective, being an `A`-generator can be checked after the base
-change. -/
+/-- Over a base change which is injective, being an {lean}`A`-generator can be checked after the
+base change. -/
 theorem isAGenerator_baseChange_iff {T : Type w} [CommRing T] [Algebra R T]
     (hT : Function.Injective (algebraMap R T)) :
     IsAGenerator ((AlgHom.pointsBaseChange T).comp φ) ↔ IsAGenerator φ :=
@@ -140,10 +152,11 @@ variable {R : Type u} {H₁ H₂ : Type*} [CommRing R] [CommRing H₁] [CommRing
   [Module.Finite R H₂] {A₁ A₂ : Type*} [Monoid A₁] [Fintype A₁] [Monoid A₂] [Fintype A₂]
   {φ₁ : A₁ →* WithConv (H₁ →ₐ[R] R)} {φ₂ : A₂ →* WithConv (H₂ →ₐ[R] R)}
 
-/-- **Products of generators.** For finite free `G₁ = Spec H₁`, `G₂ = Spec H₂`, if `φ₁` is an
-`A₁`-generator of `G₁` and `φ₂` is an `A₂`-generator of `G₂`, then
-`(a₁, a₂) ↦ (φ₁ a₁, φ₂ a₂)` is an `A₁ × A₂`-generator of the product
-`G₁ × G₂ = Spec (H₁ ⊗[R] H₂)`. -/
+/-- *Products of generators.* For finite free $`G_1 = \operatorname{Spec} H_1`,
+$`G_2 = \operatorname{Spec} H_2`, if {lean}`φ₁` is an {lean}`A₁`-generator of $`G_1` and {lean}`φ₂`
+is an {lean}`A₂`-generator of $`G_2`, then $`(a_1, a_2) \mapsto (\varphi_1 a_1, \varphi_2 a_2)` is
+an $`A_1 \times A_2`-generator of the product
+$`G_1 \times G_2 = \operatorname{Spec} (H_1 \otimes_{R} H_2)`. -/
 theorem IsAGenerator.prodMap (h₁ : IsAGenerator φ₁) (h₂ : IsAGenerator φ₂) :
     IsAGenerator ((AffineGroup.Product.pointsMulEquiv (R := R) (H₁ := H₁) (H₂ := H₂)
       (A := R)).symm.toMonoidHom.comp (φ₁.prodMap φ₂)) := by
@@ -155,9 +168,9 @@ namespace ConstantGroup
 
 variable (R : Type u) [CommRing R] (A : Type*) [Monoid A] [Fintype A]
 
-/-- The tautological homomorphism from a finite monoid `A` to the points of its constant monoid
-`A_R` is an `A`-generator: the evaluations at the elements of `A` form a full set of sections of
-`A_R = ⨆_{a ∈ A} Spec R`. -/
+/-- The tautological homomorphism from a finite monoid {lean}`A` to the points of its constant
+monoid $`A_R` is an {lean}`A`-generator: the evaluations at the elements of {lean}`A` form a full
+set of sections of $`A_R = \bigsqcup_{a \in A} \operatorname{Spec} R`. -/
 theorem isAGenerator_toPoints : IsAGenerator (toPoints R A) := by
   have h (a : A) : (toPoints R A a).ofConv =
       (Pi.evalAlgHom R (fun _ : A ↦ R) a).comp (functionAlgEquiv R A).toAlgHom := by
@@ -167,7 +180,7 @@ theorem isAGenerator_toPoints : IsAGenerator (toPoints R A) := by
 
 end ConstantGroup
 
-/-! ### The scheme of `A`-generators -/
+/-! ### The scheme of $`A`-generators -/
 
 section Locus
 
@@ -202,20 +215,23 @@ private theorem liftEquiv_comp_generatorFamily {T : Type w} [CommRing T] [Algebr
 
 variable (R H A)
 
-/-- The ideal of the *scheme of `A`-generators* of `G = Spec H`: the closed subscheme
-`Spec (HomAlgebra R H (coordinateRing R A) ⧸ generatorIdeal R H A)` of the scheme of homomorphisms
-`A_R → G` is the locus over which the points of the universal homomorphism form a full set of
-sections (`isAGenerator_pointsOfBialgHom_homEquiv_iff`). It is the full-set ideal
-`fullSetIdeal` of that universal family of points. -/
+/-- The ideal of the _scheme of {lean}`A`-generators_ of $`G = \operatorname{Spec} H`: the closed
+subscheme
+$`\operatorname{Spec}(\operatorname{HomAlgebra}(R, H, \operatorname{coordinateRing}(R, A)) / \operatorname{generatorIdeal}(R, H, A))`
+of the scheme of homomorphisms $`A_R \to G` is the locus over which the points of the universal
+homomorphism form a full set of sections ({forward}`isAGenerator_pointsOfBialgHom_homEquiv_iff`). It
+is the full-set ideal {name}`fullSetIdeal` of that universal family of points. -/
 noncomputable def generatorIdeal : Ideal (HomAlgebra R H (coordinateRing R A)) :=
   fullSetIdeal (generatorFamily R H A)
 
 variable {R H A}
 
-/-- **The scheme of `A`-generators.** For `φ : HomAlgebra R H (coordinateRing R A) →ₐ[R] T`,
-classifying a homomorphism `A_T → G_T`, the induced homomorphism `A →* G(T)` is an `A`-generator
-if and only if `φ` kills `generatorIdeal R H A`, that is, `Spec T → Spec (HomAlgebra R H _)`
-factors through the scheme of `A`-generators. -/
+/-- *The scheme of {lean}`A`-generators.* For
+{lean}`φ : HomAlgebra R H (coordinateRing R A) →ₐ[R] T`, classifying a homomorphism $`A_T \to G_T`,
+the induced homomorphism $`A \to G(T)` is an {lean}`A`-generator if and only if {lean}`φ` kills
+{lean}`generatorIdeal R H A`, that is,
+$`\operatorname{Spec} T \to \operatorname{Spec}(\operatorname{HomAlgebra}(R, H, \_))` factors
+through the scheme of {lean}`A`-generators. -/
 theorem isAGenerator_pointsOfBialgHom_homEquiv_iff {T : Type w} [CommRing T] [Algebra R T]
     (φ : HomAlgebra R H (coordinateRing R A) →ₐ[R] T) :
     IsAGenerator (pointsOfBialgHom H (HomAlgebra.homEquiv R H _ T φ)) ↔
@@ -224,20 +240,20 @@ theorem isAGenerator_pointsOfBialgHom_homEquiv_iff {T : Type w} [CommRing T] [Al
     liftEquiv_comp_generatorFamily, isAGenerator_iff]
 
 variable (R H A) in
-/-- The ideal of the scheme of `A`-generators is finitely generated. -/
+/-- The ideal of the scheme of {lean}`A`-generators is finitely generated. -/
 theorem generatorIdeal_fg : (generatorIdeal R H A).FG :=
   fullSetIdeal_fg _
 
-/-- The scheme of `A`-generators is of finite presentation over `R`. -/
+/-- The scheme of {lean}`A`-generators is of finite presentation over {lean}`R`. -/
 instance : Algebra.FinitePresentation R
     (HomAlgebra R H (coordinateRing R A) ⧸ generatorIdeal R H A) :=
   .quotient (generatorIdeal_fg R H A)
 
 variable (R H A) in
-/-- **Universal property of the scheme of `A`-generators.** `R`-algebra maps out of
-`HomAlgebra R H (coordinateRing R A) ⧸ generatorIdeal R H A` correspond to the homomorphisms
-`A_T → G_T` of monoid schemes over `T`, given as `T`-bialgebra homomorphisms
-`T ⊗[R] H →ₐc[T] T ⊗[R] coordinateRing R A`, whose points form an `A`-generator. -/
+/-- *Universal property of the scheme of {lean}`A`-generators.* {lean}`R`-algebra maps out of
+{lean}`HomAlgebra R H (coordinateRing R A) ⧸ generatorIdeal R H A` correspond to the homomorphisms
+$`A_T \to G_T` of monoid schemes over {lean}`T`, given as {lean}`T`-bialgebra homomorphisms
+{lean}`T ⊗[R] H →ₐc[T] T ⊗[R] coordinateRing R A`, whose points form an {lean}`A`-generator. -/
 noncomputable def quotientGeneratorIdealHomEquiv (T : Type w) [CommRing T] [Algebra R T] :
     (HomAlgebra R H (coordinateRing R A) ⧸ generatorIdeal R H A →ₐ[R] T) ≃
       {g : T ⊗[R] H →ₐc[T] T ⊗[R] coordinateRing R A // IsAGenerator (pointsOfBialgHom H g)} :=
@@ -246,8 +262,8 @@ noncomputable def quotientGeneratorIdealHomEquiv (T : Type w) [CommRing T] [Alge
       rw [isAGenerator_pointsOfBialgHom_homEquiv_iff, isFullSetOfSections_liftEquiv_comp_iff,
         generatorIdeal]
 
-/-- The homomorphism attached to `g : _ ⧸ generatorIdeal R H A →ₐ[R] T` is the one classified by
-`g` composed with the quotient map. -/
+/-- The homomorphism attached to {lean}`g : _ ⧸ generatorIdeal R H A →ₐ[R] T` is the one classified
+by {lean}`g` composed with the quotient map. -/
 @[simp]
 theorem coe_quotientGeneratorIdealHomEquiv_apply {T : Type w} [CommRing T] [Algebra R T]
     (g : HomAlgebra R H (coordinateRing R A) ⧸ generatorIdeal R H A →ₐ[R] T) :
@@ -255,8 +271,9 @@ theorem coe_quotientGeneratorIdealHomEquiv_apply {T : Type w} [CommRing T] [Alge
       HomAlgebra.homEquiv R H _ T (g.comp (Ideal.Quotient.mkₐ R _)) :=
   congrArg (HomAlgebra.homEquiv R H _ T) (coe_quotientFullSetIdealHomEquiv_apply _ g)
 
-/-- The map out of the scheme of `A`-generators attached to an `A`-generating homomorphism `g` is
-the map induced on the quotient by the `R`-algebra map classifying `g`. -/
+/-- The map out of the scheme of {lean}`A`-generators attached to an {lean}`A`-generating
+homomorphism {lean}`g` is the map induced on the quotient by the {lean}`R`-algebra map classifying
+{lean}`g`. -/
 @[simp]
 theorem quotientGeneratorIdealHomEquiv_symm_apply_mk {T : Type w} [CommRing T] [Algebra R T]
     (g : {g : T ⊗[R] H →ₐc[T] T ⊗[R] coordinateRing R A // IsAGenerator (pointsOfBialgHom H g)})
@@ -266,9 +283,10 @@ theorem quotientGeneratorIdealHomEquiv_symm_apply_mk {T : Type w} [CommRing T] [
   quotientFullSetIdealHomEquiv_symm_apply_mk _ _ x
 
 variable (R H A) in
-/-- **The scheme of `A`-generators represents `A`-generators.** `R`-algebra maps out of
-`HomAlgebra R H (coordinateRing R A) ⧸ generatorIdeal R H A` correspond to the `A`-generators
-`φ : A →* G(T)` of `G_T = Spec (T ⊗[R] H)`, for every `R`-algebra `T`. -/
+/-- *The scheme of {lean}`A`-generators represents {lean}`A`-generators.* {lean}`R`-algebra maps out
+of {lean}`HomAlgebra R H (coordinateRing R A) ⧸ generatorIdeal R H A` correspond to the
+{lean}`A`-generators $`\varphi \colon A \to G(T)` of $`G_T = \operatorname{Spec} (T \otimes_{R} H)`,
+for every {lean}`R`-algebra {lean}`T`. -/
 noncomputable def quotientGeneratorIdealHomEquivAGenerators (T : Type w) [CommRing T]
     [Algebra R T] :
     (HomAlgebra R H (coordinateRing R A) ⧸ generatorIdeal R H A →ₐ[R] T) ≃
@@ -276,9 +294,9 @@ noncomputable def quotientGeneratorIdealHomEquivAGenerators (T : Type w) [CommRi
   (quotientGeneratorIdealHomEquiv R H A T).trans <|
     (pointsOfBialgHomEquiv R H A T).subtypeEquiv fun _ ↦ by rw [pointsOfBialgHomEquiv_apply]
 
-/-- The `A`-generator attached to `g : _ ⧸ generatorIdeal R H A →ₐ[R] T` is the homomorphism
-`A →* G(T)` given by the points of the homomorphism `A_T → G_T` classified by `g` composed with
-the quotient map. -/
+/-- The {lean}`A`-generator attached to {lean}`g : _ ⧸ generatorIdeal R H A →ₐ[R] T` is the
+homomorphism $`A \to G(T)` given by the points of the homomorphism $`A_T \to G_T` classified by
+{lean}`g` composed with the quotient map. -/
 @[simp]
 theorem coe_quotientGeneratorIdealHomEquivAGenerators_apply {T : Type w} [CommRing T]
     [Algebra R T] (g : HomAlgebra R H (coordinateRing R A) ⧸ generatorIdeal R H A →ₐ[R] T) :
@@ -287,9 +305,9 @@ theorem coe_quotientGeneratorIdealHomEquivAGenerators_apply {T : Type w} [CommRi
   (pointsOfBialgHomEquiv_apply _).trans <|
     congrArg (pointsOfBialgHom H) (coe_quotientGeneratorIdealHomEquiv_apply g)
 
-/-- The map out of the scheme of `A`-generators attached to an `A`-generator `φ : A →* G(T)` is
-the map induced on the quotient by the `R`-algebra map classifying the homomorphism `A_T → G_T`
-with points `φ`. -/
+/-- The map out of the scheme of {lean}`A`-generators attached to an {lean}`A`-generator
+$`\varphi \colon A \to G(T)` is the map induced on the quotient by the {lean}`R`-algebra map
+classifying the homomorphism $`A_T \to G_T` with points {lean}`φ`. -/
 @[simp]
 theorem quotientGeneratorIdealHomEquivAGenerators_symm_apply_mk {T : Type w} [CommRing T]
     [Algebra R T] (φ : {φ : A →* WithConv (T ⊗[R] H →ₐ[T] T) // IsAGenerator φ})

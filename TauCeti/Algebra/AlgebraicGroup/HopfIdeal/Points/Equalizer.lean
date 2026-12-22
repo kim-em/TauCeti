@@ -7,24 +7,27 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Equalizer
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points of the equalizer of two homomorphisms of affine group schemes
 
-The quotient by `TauCeti.CommHopfAlgCat.equalizerHopfIdeal` cuts out a subgroup of each point
-group. This file identifies that subgroup: an `A`-point of `K` lies in it exactly when the two
+The quotient by {name}`TauCeti.CommHopfAlgCat.equalizerHopfIdeal` cuts out a subgroup of each point
+group. This file identifies that subgroup: an $`A`-point of $`K` lies in it exactly when the two
 morphisms induce the same map on it, which is the defining condition of the equalizer subfunctor.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.mem_quotientPointsSubgroup_equalizerHopfIdeal_iff`: on points, the
-  subgroup cut out by the equalizer Hopf ideal is where the two induced maps agree.
+* {forward}`TauCeti.CommHopfAlgCat.mem_quotientPointsSubgroup_equalizerHopfIdeal_iff`: on points,
+  the subgroup cut out by the equalizer Hopf ideal is where the two induced maps agree.
 
 ## References
 
 The equalizer of two homomorphisms of group schemes is a closed subgroup scheme, described on points
-by exactly this condition; see [Milne, *Algebraic Groups*][milne2017], §1.h, and Waterhouse,
-*Introduction to Affine Group Schemes*, §15.3.
+by exactly this condition; see {cite "milne2017"}[Milne, _Algebraic Groups_], §1.h, and Waterhouse,
+_Introduction to Affine Group Schemes_, §15.3.
 -/
 
 public section

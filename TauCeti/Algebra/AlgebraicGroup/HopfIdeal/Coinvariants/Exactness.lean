@@ -13,6 +13,8 @@ import TauCeti.Algebra.AlgebraicGroup.Representation.Normal.EquivariantHom
 import TauCeti.Algebra.AlgebraicGroup.Representation.Normal.FamilyInvariant
 import TauCeti.Algebra.AlgebraicGroup.Representation.Normal.WeightSumStabilizer
 
+set_option doc.verso true
+
 /-!
 # Exact kernels of normal affine quotient projections
 
@@ -28,14 +30,15 @@ them and consequently stabilizes the line. Testing at the universal point retain
 the full defining ideal, including infinitesimal structure. The result over an
 arbitrary field follows by scalar extension to an algebraic closure and descent.
 
-This combines `HopfIdeal.IsNormal.exists_finite_weightSum_line_stabilizer`, the
-character-space centralizer criterion, the fixed-vector comparison for coinvariant
-kernels, and `CommHopfAlgCat.kernelHopfIdeal_coinvariantsι_baseChange_eq_iff`.
+This combines
+{name (full := TauCeti.HopfIdeal.IsNormal.exists_finite_weightSum_line_stabilizer)}`HopfIdeal.IsNormal.exists_finite_weightSum_line_stabilizer`,
+the character-space centralizer criterion, the fixed-vector comparison for coinvariant kernels, and
+{name (full := TauCeti.CommHopfAlgCat.kernelHopfIdeal_coinvariantsι_baseChange_eq_iff)}`CommHopfAlgCat.kernelHopfIdeal_coinvariantsι_baseChange_eq_iff`.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §11.5.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §16.3.
+* J. E. Humphreys, _Linear Algebraic Groups_, §11.5.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §16.3.
 -/
 
 public section
@@ -82,7 +85,7 @@ private theorem kernelHopfIdeal_coinvariantsι_eq_of_isAlgClosed
   exact Ideal.Quotient.eq_zero_iff_mem.mp
     ((mem_quotientPointsSubgroup_iff H I A g).mp hg x hx)
 
-/-- **The normal affine quotient has exactly the prescribed scheme-theoretic kernel.**
+/-- *The normal affine quotient has exactly the prescribed scheme-theoretic kernel.*
 For a geometrically reduced finite-type affine group over any field, the kernel of
 the coinvariant projection is the original normal subgroup, including its possibly
 nonreduced structure. -/

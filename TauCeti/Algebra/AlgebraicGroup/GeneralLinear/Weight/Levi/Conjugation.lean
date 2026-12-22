@@ -8,33 +8,40 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Levi.Schur
 public import TauCeti.LinearAlgebra.Matrix.MvPolynomial.Subst
 import TauCeti.Data.Matrix.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The block Schur map and conjugation by a Levi subgroup
 
-A linear form `l` on the polynomials in the entries of the generic `n × n` matrix gives, in each
-degree `d`, the matrix `blockSchurMap τ d l` on the `d`-th tensor power: `l` applied to the
-entries of the Kronecker power of the generic block matrix of the labelling `τ`. This file
-computes this matrix for a form defined on all polynomials.
+A linear form $`l` on the polynomials in the entries of the generic $`n \times n` matrix gives, in
+each degree $`d`, the matrix $`\operatorname{blockSchurMap}(\tau, d, l)` on the $`d`-th tensor
+power: $`l` applied to the entries of the Kronecker power of the generic block matrix of the
+labelling $`\tau`. This file computes this matrix for a form defined on all polynomials.
 
-* `TauCeti.GeneralLinear.blockSchurMap_comp_subtype_apply`: the entry `(a, b)` is `l` at the
-  monomial `∏ k, X (a k, b k)` when `τ (a k) = τ (b k)` for all `k`, and zero otherwise.
-* `TauCeti.GeneralLinear.blockSchurMap_comp_subtype_mulVec_single_eq_zero`: for weights `ρ` of the
-  indices, the column of a basis tensor `b` only involves the values of `l` at the monomials whose
-  column weight is the weight of `b`.
-* `TauCeti.GeneralLinear.trace_blockSchurMap_comp_subtype`: the trace is `l` at the `d`-th power
-  of the trace `∑ i, X (i, i)` of the generic matrix.
-* `TauCeti.GeneralLinear.blockSchurMap_comp_mvPolynomialMatrixRep`: precomposing `l` with the
-  conjugation `X ↦ g⁻¹ * X * g` by a Levi element `g`, the action of `(g, g)` in
-  `TauCeti.mvPolynomialMatrixRep`, conjugates the matrix by the Kronecker power of `g`.
+* {forward}`TauCeti.GeneralLinear.blockSchurMap_comp_subtype_apply`: the entry $`(a, b)` is $`l` at
+  the monomial $`\prod_k X(a(k), b(k))` when $`\tau(a(k)) = \tau(b(k))` for all $`k`, and zero
+  otherwise.
+* {forward}`TauCeti.GeneralLinear.blockSchurMap_comp_subtype_mulVec_single_eq_zero`: for weights
+  $`\rho` of the indices, the column of a basis tensor $`b` only involves the values of $`l` at the
+  monomials whose column weight is the weight of $`b`.
+* {forward}`TauCeti.GeneralLinear.trace_blockSchurMap_comp_subtype`: the trace is $`l` at the
+  $`d`-th power of the trace $`\sum_i X(i, i)` of the generic matrix.
+* {forward}`TauCeti.GeneralLinear.blockSchurMap_comp_mvPolynomialMatrixRep`: precomposing $`l` with
+  the conjugation $`X \mapsto g^{-1} \cdot X \cdot g` by a Levi element $`g`, the action of
+  $`(g, g)` in {name}`TauCeti.mvPolynomialMatrixRep`, conjugates the matrix by the Kronecker power
+  of $`g`.
 
-These are the trace and the transformation rule of the Schur-algebra operators `ψ♯` from which
-the invariant average of `New.Average.exists_isAverage` is built, there for the transposed
-generic block matrix (`New.Average.trace_dualOperator_monomial` and
-`New.Average.dualOperator_conjSubst` in
-`grh/src/New/UpperBound/ElementaryDivisors/InvariantAverage.lean` of
+These are the trace and the transformation rule of the Schur-algebra operators $`\psi^\sharp` from
+which the invariant average of the source's existence theorem for the invariant average is built,
+there for the transposed generic block matrix (the source's lemma on the trace of the dual operator
+at a monomial and the source's lemma on the dual operator under the conjugation substitution in
+[grh/src/New/UpperBound/ElementaryDivisors/InvariantAverage.lean][InvariantAverage] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh),
 Apache 2.0, Copyright 2026 Anthropic, PBC).
+
+[InvariantAverage]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/InvariantAverage.lean
 -/
 
 public section
@@ -51,7 +58,7 @@ section CommSemiring
 
 variable [CommSemiring R]
 
-/-- The generic block matrix of `τ` with entries in the polynomials in all matrix entries. -/
+/-- The generic block matrix of {lean}`τ` with entries in the polynomials in all matrix entries. -/
 private def ambientGeneric : Matrix n n (MvPolynomial (n × n) R) :=
   (weightLeviPolynomialGenericMatrix R τ).map (rename Subtype.val)
 
@@ -67,9 +74,9 @@ private theorem blockSchurMap_comp_subtype (l : Module.Dual R (MvPolynomial (n �
   ext a b
   simp [ambientGeneric, kroneckerPower_apply, map_prod]
 
-/-- The entry `(a, b)` of the block Schur map of a form `l` on all polynomials is `l` at the
-monomial `∏ k, X (a k, b k)` if each pair `(a k, b k)` lies in a block of `τ`, and zero
-otherwise. -/
+/-- The entry $`(a, b)` of the block Schur map of a form {lean}`l` on all polynomials is {lean}`l`
+at the monomial $`\prod_k X(a(k), b(k))` if each pair $`(a(k), b(k))` lies in a block of {lean}`τ`,
+and zero otherwise. -/
 theorem blockSchurMap_comp_subtype_apply (l : Module.Dual R (MvPolynomial (n × n) R))
     (a b : Fin d → n) :
     blockSchurMap τ d (l ∘ₗ (homogeneousSubmodule (n × n) R d).subtype) a b =
@@ -85,9 +92,10 @@ theorem blockSchurMap_comp_subtype_apply (l : Module.Dual R (MvPolynomial (n × 
     obtain ⟨k, hk⟩ := h
     rw [Finset.prod_eq_zero (Finset.mem_univ k) (ite_eq_right hk), map_zero]
 
-/-- Weigh the indices by `ρ`. The column of the basis tensor `b` of the block Schur map of a form
-`l` on all polynomials only involves the values of `l` at the monomials whose column weight
-`∑ γ (i, j) • ρ j` is the weight `∑ k, ρ (b k)` of `b`: it vanishes if `l` vanishes there. -/
+/-- Weigh the indices by {lean}`ρ`. The column of the basis tensor {lean}`b` of the block Schur map
+of a form {lean}`l` on all polynomials only involves the values of {lean}`l` at the monomials whose
+column weight $`\sum_{(i, j)} \gamma(i, j) \cdot \rho(j)` is the weight {lean}`∑ k, ρ (b k)` of
+{lean}`b`: it vanishes if {lean}`l` vanishes there. -/
 theorem blockSchurMap_comp_subtype_mulVec_single_eq_zero [Fintype n] [DecidableEq n]
     {M : Type*} [AddCommMonoid M] (ρ : n → M) (l : Module.Dual R (MvPolynomial (n × n) R))
     {b : Fin d → n}
@@ -100,8 +108,8 @@ theorem blockSchurMap_comp_subtype_mulVec_single_eq_zero [Fintype n] [DecidableE
   · exact hl _ (by simp [map_sum, Finsupp.weight_single])
   · rfl
 
-/-- The trace of the block Schur map of a form `l` on all polynomials is `l` at the `d`-th power of
-the trace `∑ i, X (i, i)` of the generic matrix. -/
+/-- The trace of the block Schur map of a form {lean}`l` on all polynomials is {lean}`l` at the
+{lean}`d`-th power of the trace $`\sum_i X(i, i)` of the generic matrix. -/
 theorem trace_blockSchurMap_comp_subtype [Fintype n]
     (l : Module.Dual R (MvPolynomial (n × n) R)) :
     (blockSchurMap τ d (l ∘ₗ (homogeneousSubmodule (n × n) R d).subtype)).trace =
@@ -118,8 +126,8 @@ section CommRing
 
 variable [Fintype n] [DecidableEq n] [CommRing R]
 
-/-- Conjugating the generic block matrix by a Levi element `g` is conjugation by the constant
-matrix `g`: the entries outside the blocks stay zero. -/
+/-- Conjugating the generic block matrix by a Levi element {lean}`g` is conjugation by the constant
+matrix {lean}`g`: the entries outside the blocks stay zero. -/
 private theorem ambientGeneric_map_mvPolynomialSubst {g : GL n R} (hg : g ∈ leviSubgroup τ R) :
     (ambientGeneric τ).map (mvPolynomialSubst (↑g⁻¹ : Matrix n n R) (g : Matrix n n R)) =
       (↑g⁻¹ : Matrix n n R).map C * ambientGeneric τ * (g : Matrix n n R).map C := by
@@ -156,9 +164,9 @@ private theorem ambientGeneric_map_mvPolynomialSubst {g : GL n R} (hg : g ∈ le
         split_ifs <;> simp only [map_mul, map_zero, zero_mul, mul_zero]
         ring
 
-/-- Precomposing a form with the conjugation `X ↦ g⁻¹ * X * g` by a Levi element `g`, the action
-of `(g, g)` in `TauCeti.mvPolynomialMatrixRep`, conjugates its image under the block Schur map by
-the Kronecker power of `g`. -/
+/-- Precomposing a form with the conjugation $`X \mapsto g^{-1} \cdot X \cdot g` by a Levi element
+{lean}`g`, the action of $`(g, g)` in {name}`TauCeti.mvPolynomialMatrixRep`, conjugates its image
+under the block Schur map by the Kronecker power of {lean}`g`. -/
 theorem blockSchurMap_comp_mvPolynomialMatrixRep {g : GL n R} (hg : g ∈ leviSubgroup τ R)
     (l : Module.Dual R (MvPolynomial (n × n) R)) :
     blockSchurMap τ d (l ∘ₗ mvPolynomialMatrixRep R n (g, g) ∘ₗ

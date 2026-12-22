@@ -7,33 +7,37 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.FiniteType.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of Hopf ideals of finite-type Hopf algebras
 
-A closed subgroup of an affine group of finite type over `k` is cut out by a Hopf ideal `I` of
-its coordinate Hopf algebra `H`, and its coordinate Hopf algebra `H ⧸ I` is again of finite type.
-This file restates, in the full subcategory `FiniteTypeCommHopfAlgCat` of finite-type commutative
-Hopf algebras, the base-change comparisons of
-`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange` that are used for closed subgroups defined
-by a universal property, such as the radicals: there the Hopf ideal over the extension field is
-known only up to an equality with the base change of the Hopf ideal over the ground field.
+A closed subgroup of an affine group of finite type over $`k` is cut out by a Hopf ideal $`I` of its
+coordinate Hopf algebra $`H`, and its coordinate Hopf algebra $`H / I` is again of finite type. This
+file restates, in the full subcategory
+{forward_lean (ns := TauCeti.FiniteTypeCommHopfAlgCat)}`FiniteTypeCommHopfAlgCat` of finite-type
+commutative Hopf algebras, the base-change comparisons of
+{module}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange` that are used for closed subgroups
+defined by a universal property, such as the radicals: there the Hopf ideal over the extension field
+is known only up to an equality with the base change of the Hopf ideal over the ground field.
 
 ## Main declarations
 
-* `TauCeti.FiniteTypeCommHopfAlgCat.quotientBaseChangeIsoOfEq`: if the base change of a Hopf
-  ideal `I` of `H` equals a Hopf ideal `J` of `K ⊗[k] H`, then `K ⊗[k] (H ⧸ I) ≅ (K ⊗[k] H) ⧸ J`,
-  compatibly with the quotient morphisms.
-* `TauCeti.FiniteTypeCommHopfAlgCat.baseChangeHopfIdeal_baseChangeHopfIdeal` and
-  `TauCeti.FiniteTypeCommHopfAlgCat.mapBaseChangeHopfIdeal_eq_comapOfSurjective_baseChangeTowerIso`:
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.quotientBaseChangeIsoOfEq`: if the base change of a
+  Hopf ideal $`I` of $`H` equals a Hopf ideal $`J` of $`K \otimes_{k} H`, then
+  $`K \otimes_{k} (H / I) \cong (K \otimes_{k} H) / J`, compatibly with the quotient morphisms.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.baseChangeHopfIdeal_baseChangeHopfIdeal` and
+  {forward}`TauCeti.FiniteTypeCommHopfAlgCat.mapBaseChangeHopfIdeal_eq_comapOfSurjective_baseChangeTowerIso`:
   base change of Hopf ideals in stages, and transport along an equivalence of extension rings, as
   pullbacks along the finite-type tower comparison
-  `TauCeti.FiniteTypeCommHopfAlgCat.baseChangeTowerIso`.
+  {name}`TauCeti.FiniteTypeCommHopfAlgCat.baseChangeTowerIso`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§1.d, 2.a.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §16.
+* J. S. Milne, _Algebraic Groups_ (2017), §§1.d, 2.a.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §16.
 -/
 
 public section
@@ -52,13 +56,13 @@ section Quotient
 
 variable {H : FiniteTypeCommHopfAlgCat.{u, v} k}
 
-/-- **Base change of a closed subgroup with a prescribed Hopf ideal.** If the base change of the
-Hopf ideal `I` of `H` is the Hopf ideal `J` of `K ⊗[k] H`, then the scalar extension of the
-quotient `H ⧸ I` is canonically isomorphic to `(K ⊗[k] H) ⧸ J`.
+/-- *Base change of a closed subgroup with a prescribed Hopf ideal.* If the base change of the Hopf
+ideal {lean}`I` of {lean}`H` is the Hopf ideal {lean}`J` of $`K \otimes_{k} H`, then the scalar
+extension of the quotient $`H / I` is canonically isomorphic to $`(K \otimes_{k} H) / J`.
 
-Geometrically, the base change of the closed subgroup cut out by `I` is the closed subgroup cut
-out by `J`. This is `CommHopfAlgCat.quotientBaseChangeIsoOfMapEq` for the identity of `K ⊗[k] H`,
-in the finite-type full subcategory. -/
+Geometrically, the base change of the closed subgroup cut out by {lean}`I` is the closed subgroup
+cut out by {lean}`J`. This is {name}`CommHopfAlgCat.quotientBaseChangeIsoOfMapEq` for the identity
+of $`K \otimes_{k} H`, in the finite-type full subcategory. -/
 def quotientBaseChangeIsoOfEq (I : HopfIdeal k H) (J : HopfIdeal K (baseChange (K := K) H))
     (h : CommHopfAlgCat.baseChangeHopfIdeal (K := K) I = J) :
     baseChange (K := K) (quotient H I) ≅ quotient (baseChange (K := K) H) J :=
@@ -67,7 +71,7 @@ def quotientBaseChangeIsoOfEq (I : HopfIdeal k H) (J : HopfIdeal K (baseChange (
       (Iso.refl (CommHopfAlgCat.baseChange (K := K) H.obj))
       (by rw [Iso.refl_hom, CommHopfAlgCat.hom_id_eq_bialgHom_id, HopfIdeal.map_id, h])
 
-/-- The comparison `quotientBaseChangeIsoOfEq` commutes with the quotient morphisms. -/
+/-- The comparison {name}`quotientBaseChangeIsoOfEq` commutes with the quotient morphisms. -/
 @[reassoc (attr := simp)]
 theorem baseChangeMap_mkQuotient_comp_quotientBaseChangeIsoOfEq_hom (I : HopfIdeal k H)
     (J : HopfIdeal K (baseChange (K := K) H))
@@ -80,7 +84,7 @@ theorem baseChangeMap_mkQuotient_comp_quotientBaseChangeIsoOfEq_hom (I : HopfIde
     CommHopfAlgCat.baseChangeMap_mkQuotient_comp_quotientBaseChangeIsoOfMapEq_hom,
     Iso.refl_hom, Category.id_comp]
 
-/-- The inverse of the comparison `quotientBaseChangeIsoOfEq` commutes with the quotient
+/-- The inverse of the comparison {name}`quotientBaseChangeIsoOfEq` commutes with the quotient
 morphisms. -/
 @[reassoc (attr := simp)]
 theorem mkQuotient_comp_quotientBaseChangeIsoOfEq_inv (I : HopfIdeal k H)
@@ -97,10 +101,10 @@ section Tower
 
 variable (k K) {E : Type v} [CommRing E] [Algebra k E] [Algebra E K] [IsScalarTower k E K]
 
-/-- **Base change of Hopf ideals composes in stages.** This is
-`CommHopfAlgCat.baseChangeHopfIdeal_baseChangeHopfIdeal` with the pullback taken along the
-finite-type tower comparison `baseChangeTowerIso`, the form that applies to statements about
-isomorphisms in `FiniteTypeCommHopfAlgCat`. -/
+/-- *Base change of Hopf ideals composes in stages.* This is
+{name}`CommHopfAlgCat.baseChangeHopfIdeal_baseChangeHopfIdeal` with the pullback taken along the
+finite-type tower comparison {name}`baseChangeTowerIso`, the form that applies to statements about
+isomorphisms in {name}`FiniteTypeCommHopfAlgCat`. -/
 theorem baseChangeHopfIdeal_baseChangeHopfIdeal (H : FiniteTypeCommHopfAlgCat.{u, v} k)
     (J : HopfIdeal k H) :
     CommHopfAlgCat.baseChangeHopfIdeal (K := K) (CommHopfAlgCat.baseChangeHopfIdeal (K := E) J) =
@@ -112,10 +116,11 @@ theorem baseChangeHopfIdeal_baseChangeHopfIdeal (H : FiniteTypeCommHopfAlgCat.{u
 
 end Tower
 
-/-- When `K₂` carries a `K₁`-algebra structure agreeing with `e : K₁ ≃ₐ[k] K₂`, transport of a
-Hopf ideal along `e` is the pullback of its base change along the inverse finite-type tower
-comparison. This is `CommHopfAlgCat.mapBaseChangeHopfIdeal_eq_comapOfSurjective_baseChangeTowerIso`
-with the pullback taken along `baseChangeTowerIso` in `FiniteTypeCommHopfAlgCat`. -/
+/-- When {lean}`K₂` carries a {lean}`K₁`-algebra structure agreeing with {lean}`e : K₁ ≃ₐ[k] K₂`,
+transport of a Hopf ideal along {lean}`e` is the pullback of its base change along the inverse
+finite-type tower comparison. This is
+{name}`CommHopfAlgCat.mapBaseChangeHopfIdeal_eq_comapOfSurjective_baseChangeTowerIso` with the
+pullback taken along {name}`baseChangeTowerIso` in {name}`FiniteTypeCommHopfAlgCat`. -/
 theorem mapBaseChangeHopfIdeal_eq_comapOfSurjective_baseChangeTowerIso
     {K₁ : Type v} {K₂ : Type w} [CommRing K₁] [CommRing K₂]
     [Algebra k K₁] [Algebra k K₂] [Algebra K₁ K₂] [IsScalarTower k K₁ K₂]

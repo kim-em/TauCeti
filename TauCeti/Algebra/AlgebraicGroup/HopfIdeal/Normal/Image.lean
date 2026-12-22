@@ -9,39 +9,46 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Basic
 public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Kernel
 
 import TauCeti.RingTheory.Flat.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal scheme-theoretic images
 
-Let `f : H →ₐc[k] K` be a morphism of commutative Hopf algebras over a commutative ring,
-representing a homomorphism from `Spec K` to `Spec H`. Its scheme-theoretic image has coordinate
-algebra `H / ker f`. This file proves that the image is normal when ambient conjugation admits an
-algebra-homomorphic lift along the coordinate map.
+Let $`f`, a $`k`-bialgebra homomorphism from $`H` to $`K`, be a morphism of commutative Hopf
+algebras over a commutative ring, representing a homomorphism from $`\operatorname{Spec} K` to
+$`\operatorname{Spec} H`. Its scheme-theoretic image has coordinate algebra $`H / \ker f`. This file
+proves that the image is normal when ambient conjugation admits an algebra-homomorphic lift along
+the coordinate map.
 
 In coordinate algebras, such a lift is an algebra homomorphism
 
-```text
+```
 α♯ : K →ₐ[k] H ⊗[k] K
 ```
 
-such that `(id ⊗ f) ∘ conj♯ = α♯ ∘ f`. If `f(x) = 0`, equivariance says that
-`(id ⊗ f)(conj♯(x)) = 0`. Flatness of `H` identifies this kernel with `H ⊗ ker f`, which is
-precisely normality of the image Hopf ideal. Flatness of `K` and `H / ker f` supplies that Hopf
-ideal. Over a field all these flatness conditions are automatic.
+such that $`(\operatorname{id} \otimes f) \circ \operatorname{conj}^\sharp = \alpha^\sharp \circ f`.
+If $`f(x) = 0`, equivariance says that
+$`(\operatorname{id} \otimes f)(\operatorname{conj}^\sharp(x)) = 0`. Flatness of $`H` identifies
+this kernel with $`H \otimes \ker f`, which is precisely normality of the image Hopf ideal. Flatness
+of $`K` and $`H / \ker f` supplies that Hopf ideal. Over a field all these flatness conditions are
+automatic.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.IsNormal.comap_of_injective`: inverse image along an injective
+* {forward}`TauCeti.HopfIdeal.IsNormal.comap_of_injective`: inverse image along an injective
   bialgebra morphism preserves normality when the source and the relevant quotients are flat.
-* `TauCeti.HopfIdeal.isNormal_ker_of_conjugation_equivariant`: the scheme-theoretic image of an
-  equivariant affine-group homomorphism is normal.
+* {forward}`TauCeti.HopfIdeal.isNormal_ker_of_conjugation_equivariant`: the scheme-theoretic image
+  of an equivariant affine-group homomorphism is normal.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §5.a and §10.20.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §§16--17.
-* The tensor-kernel identity is `Algebra.TensorProduct.lTensor_ker_of_flat` from
-  `TauCeti.RingTheory.Flat.TensorProduct`, using Mathlib's `Module.Flat.ker_lTensor_eq`.
+* J. S. Milne, _Algebraic Groups_ (2017), §5.a and §10.20.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §§16--17.
+* The tensor-kernel identity is {name}`Algebra.TensorProduct.lTensor_ker_of_flat` from
+  {module}`TauCeti.RingTheory.Flat.TensorProduct`, using Mathlib's
+  {name (scope := "Mathlib.RingTheory.Flat.Equalizer")}`Module.Flat.ker_lTensor_eq`.
 
 Applied to multiplication from the semidirect product of two normal closed subgroups, the lifted
 action is simultaneous ambient conjugation and the image is their normal product.
@@ -139,14 +146,14 @@ theorem IsNormal.comap_of_injective {I : HopfIdeal k K} (hI : I.IsNormal)
     _ = Algebra.TensorProduct.map f.toAlgHom (AlgHom.id k (K ⧸ I.toIdeal)) 0 :=
       (map_zero _).symm
 
-/-- **An equivariant affine-group homomorphism has normal scheme-theoretic image.**
+/-- *An equivariant affine-group homomorphism has normal scheme-theoretic image.*
 
-The morphism `f : H →ₐc[k] K` is contravariant: it represents a homomorphism from the
-affine group with coordinate algebra `K` into the ambient group with coordinate algebra `H`.
-The algebra homomorphism `conjLift` lifts ambient conjugation along `f`; no action-law hypotheses
-are required. Consequently the kernel Hopf ideal, and hence the scheme-theoretic image
-`Spec (H / ker f)`, is normal. The source, codomain, and kernel quotient are assumed flat over
-the base. -/
+The morphism {lean}`f : H →ₐc[k] K` is contravariant: it represents a homomorphism from the affine
+group with coordinate algebra {lean}`K` into the ambient group with coordinate algebra {lean}`H`.
+The algebra homomorphism {lean}`conjLift` lifts ambient conjugation along {lean}`f`; no action-law
+hypotheses are required. Consequently the kernel Hopf ideal, and hence the scheme-theoretic image
+$`\operatorname{Spec}(H / \ker f)`, is normal. The source, codomain, and kernel quotient are assumed
+flat over the base. -/
 theorem isNormal_ker_of_conjugation_equivariant (f : H →ₐc[k] K)
     [Module.Flat k K] [Module.Flat k (H ⧸ RingHom.ker (f.toAlgHom : H →+* K))]
     (conjLift : K →ₐ[k] H ⊗[k] K)

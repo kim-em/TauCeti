@@ -13,16 +13,18 @@ import TauCeti.Algebra.AlgebraicGroup.Solvable.LieKolchin
 import TauCeti.Algebra.Coalgebra.Comodule.Flag.Basic
 import TauCeti.Algebra.Coalgebra.Subcomodule.Corestrict
 
+set_option doc.verso true
+
 /-!
 # Matrix-entry equations from invariant coordinate lines
 
 For a reduced connected solvable subgroup of a general linear group containing a torus with
 pairwise distinct coordinate characters, Lie–Kolchin supplies a coordinate flag. If containment
-of coordinate line `a` in any invariant subspace forces containment of line `b`, and `a ≠ b`,
+of coordinate line $`a` in any invariant subspace forces containment of line $`b`, and $`a \ne b`,
 then the reverse matrix entry vanishes in the subgroup's coordinate algebra.
 
 This is the common flag argument used for the positive E6, E7, and type-B spin subgroups,
-extracted from their `Generated.Positive.SolvableOvergroup` modules.
+extracted from their generated positive solvable-overgroup modules.
 -/
 
 public section
@@ -34,7 +36,8 @@ universe u v
 variable {k : Type u} [Field k] [IsAlgClosed k] {n : ℕ}
 
 /-- Distinct torus characters and propagation of invariant coordinate lines force a universal
-matrix-entry equation in a reduced geometrically connected solvable subgroup of `GL n`. -/
+matrix-entry equation in a reduced geometrically connected solvable subgroup of
+$`\operatorname{GL} n`. -/
 theorem quotient_genericMatrix_eq_zero_of_single_mem
     (J : HopfIdeal k (coordinateHopfAlgebra k n))
     [IsReduced (coordinateHopfAlgebra k n ⧸ J.toIdeal)]

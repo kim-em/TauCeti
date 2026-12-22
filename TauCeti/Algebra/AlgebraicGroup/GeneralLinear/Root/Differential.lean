@@ -10,27 +10,32 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Adjoint.RootSpace
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Subgroup
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Tangent
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential of a matrix root subgroup
 
-The differential of the root subgroup `xᵢⱼ : 𝔾ₐ → GLₙ` at the additive identity sends the
-tangent vector `c` to `c Eᵢⱼ`. In particular, it sends the unit tangent vector to the matrix unit
-which spans the corresponding adjoint root space. The statement works
-over an arbitrary commutative base ring and after extension to any commutative coefficient
-algebra. It identifies the differential of the represented group-scheme morphism, rather than
-only the derivative of an informal matrix formula.
+The differential of the root subgroup $`x_{ij} : \mathbb{G}_a \to \operatorname{GL}_n` at the
+additive identity sends the tangent vector $`c` to $`c E_{ij}`. In particular, it sends the unit
+tangent vector to the matrix unit which spans the corresponding adjoint root space. The statement
+works over an arbitrary commutative base ring and after extension to any commutative coefficient
+algebra. It identifies the differential of the represented group-scheme morphism, rather than only
+the derivative of an informal matrix formula.
 
-The calculation supplies the root vector attached to the standard pinning of `GLₙ`.
+The calculation supplies the root vector attached to the standard pinning of $`\operatorname{GL}_n`.
 
-More generally, `tangentMatrix_derivationComp_eq_smul_of_map_genericMatrix` shows that a
-coordinate morphism `O(GLₙ) → O(𝔾ₐ)` sending the generic matrix to `1 + tX`, for the coordinate
-`t` of `𝔾ₐ` and an integral matrix `X`, has differential `c ↦ cX`. This is the shared entrywise
-calculation for one-parameter subgroups of explicit matrix carriers.
+More generally,
+{forward (full := TauCeti.GeneralLinear.tangentMatrix_derivationComp_eq_smul_of_map_genericMatrix)}`tangentMatrix_derivationComp_eq_smul_of_map_genericMatrix`
+shows that a coordinate morphism $`O(\operatorname{GL}_n) \to O(\mathbb{G}_a)` sending the generic
+matrix to $`1 + tX`, for the coordinate $`t` of $`\mathbb{G}_a` and an integral matrix $`X`, has
+differential $`c \mapsto cX`. This is the shared entrywise calculation for one-parameter subgroups
+of explicit matrix carriers.
 
 ## Reference
 
-J. S. Milne, *Algebraic Groups* (2017), §21.
+J. S. Milne, _Algebraic Groups_ (2017), §21.
 -/
 
 public section
@@ -44,8 +49,8 @@ universe u v
 variable {R : Type u} [CommRing R] {B : Type v} [CommRing B] [Algebra R B]
 variable {n : ℕ} {i j : Fin n}
 
-/-- A one-parameter subgroup whose matrix at the universal additive point is `1 + tX`
-sends the generic matrix to `1 + tX` in the additive coordinate algebra. -/
+/-- A one-parameter subgroup whose matrix at the universal additive point is $`1 + tX`
+sends the generic matrix to $`1 + tX` in the additive coordinate algebra. -/
 theorem map_genericMatrix_eq_of_pointToGeneralLinear
     (φ : coordinateHopfAlgebra R n →ₐc[R] AdditiveGroup.coordinateHopfAlgebra R)
     (X : Matrix (Fin n) (Fin n) ℤ)
@@ -62,8 +67,8 @@ theorem map_genericMatrix_eq_of_pointToGeneralLinear
   simpa only [WithConv.ofConv_toConv, AlgHom.id_comp,
     AdditiveGroup.toAdd_gaPointsMulEquiv, AlgHom.id_apply] using hφ
 
-/-- The differential of the matrix root subgroup sends an additive tangent vector `c` to
-`c Eᵢⱼ`. This holds over every commutative base ring and coefficient algebra. -/
+/-- The differential of the matrix root subgroup sends an additive tangent vector $`c` to
+$`c E_{ij}`. This holds over every commutative base ring and coefficient algebra. -/
 @[simp]
 theorem tangentMatrix_derivationComp_rootSubgroup (hij : i ≠ j)
     (d : Derivation R (AdditiveGroup.coordinateHopfAlgebra R)
@@ -96,10 +101,11 @@ theorem tangentMatrix_derivationComp_rootSubgroup (hij : i ≠ j)
   · simp [Matrix.single, h]
     rfl
 
-/-- **The differential of a one-parameter subgroup with matrix `1 + tX`.** If a coordinate
-morphism `O(GLₙ) → O(𝔾ₐ)` sends the generic matrix to `1 + tX` for the coordinate `t` of `𝔾ₐ`
-and an integral matrix `X`, its differential sends an additive tangent vector `c` to `cX`. This
-holds over every commutative base ring and coefficient algebra. -/
+/-- *The differential of a one-parameter subgroup with matrix $`1 + tX`.* If a coordinate morphism
+$`O(\operatorname{GL}_n) \to O(\mathbb{G}_a)` sends the generic matrix to $`1 + tX` for the
+coordinate $`t` of $`\mathbb{G}_a` and an integral matrix {lean}`X`, its differential sends an
+additive tangent vector $`c` to $`cX`. This holds over every commutative base ring and coefficient
+algebra. -/
 theorem tangentMatrix_derivationComp_eq_smul_of_map_genericMatrix
     (φ : coordinateHopfAlgebra R n →ₐc[R] AdditiveGroup.coordinateHopfAlgebra R)
     (X : Matrix (Fin n) (Fin n) ℤ)
@@ -157,8 +163,8 @@ section Cotangent
 
 variable {k : Type u} [CommRing k] {n : ℕ} {i j : Fin n}
 
-/-- The unit tangent vector of `𝔾ₐ` maps to the matrix unit `Eᵢⱼ` in the fixed cotangent-dual
-model of the Lie algebra of `GLₙ`. -/
+/-- The unit tangent vector of $`\mathbb{G}_a` maps to the matrix unit $`E_{ij}` in the fixed
+cotangent-dual model of the Lie algebra of $`\operatorname{GL}_n`. -/
 @[simp]
 theorem cotangentDual_rootSubgroup_unit (hij : i ≠ j) :
     (Derivation.cotangentLinearEquiv (R := k)
@@ -173,7 +179,7 @@ theorem cotangentDual_rootSubgroup_unit (hij : i ≠ j) :
   simp
 
 /-- The derivative of a root subgroup at the identity lies in the adjoint weight space of
-weight `eᵢ - eⱼ` for the diagonal torus. -/
+weight $`e_i - e_j` for the diagonal torus. -/
 theorem cotangentDual_rootSubgroup_unit_mem_adjointWeightSpace (hij : i ≠ j) :
     (Derivation.cotangentLinearEquiv (R := k)
       (A := coordinateHopfAlgebra k n) (B := k)).symm

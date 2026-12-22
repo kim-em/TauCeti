@@ -7,19 +7,22 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Product.Properties
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Smooth.Dimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximal-dimensional families of closed subgroups
 
-Let `H` be the coordinate Hopf algebra of a finite-type affine group over a field, and let
-`P` be a family of smooth connected closed subgroups. Suppose a normal member `I` of `P` has
-maximal Lie dimension and the scheme-theoretic product of `I` with each member of `P` remains in
-`P`. Then `I` contains every other member.
+Let $`H` be the coordinate Hopf algebra of a finite-type affine group over a field, and let
+$`P` be a family of smooth connected closed subgroups. Suppose a normal member $`I` of $`P` has
+maximal Lie dimension and the scheme-theoretic product of $`I` with each member of $`P` remains in
+$`P`. Then $`I` contains every other member.
 
-Indeed, multiplying a maximal-dimensional member `I` by another member `J` gives a member that
-contains `I`. Dimension maximality then makes the resulting closed immersion an equality, by the
-comparison of `TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Smooth.Dimension`. Since the product also
-contains `J`, the subgroup represented by `I` contains `J`.
+Indeed, multiplying a maximal-dimensional member $`I` by another member $`J` gives a member that
+contains $`I`. Dimension maximality then makes the resulting closed immersion an equality, by the
+comparison of {module}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Smooth.Dimension`. Since the product
+also contains $`J`, the subgroup represented by $`I` contains $`J`.
 
 This argument is independent of the additional property defining the family. It is used for the
 unipotent radical and is also the dimension-comparison step in the construction of the solvable
@@ -27,13 +30,13 @@ radical.
 
 ## Main declaration
 
-* `TauCeti.HopfIdeal.le_of_product_of_finrank_maximal`: a normal maximal-dimensional member of a
-  family of smooth connected closed subgroups, closed under its products, is greatest.
+* {forward}`TauCeti.HopfIdeal.le_of_product_of_finrank_maximal`: a normal maximal-dimensional member
+  of a family of smooth connected closed subgroups, closed under its products, is greatest.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 6.42 and Sections 5.a, 6.a, 10.a.
-* A. Borel, *Linear Algebraic Groups*, Section 11.21.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 6.42 and Sections 5.a, 6.a, 10.a.
+* A. Borel, _Linear Algebraic Groups_, Section 11.21.
 
 This supplies the shared maximal-dimension comparison used to construct the unipotent and solvable
 radicals.
@@ -56,7 +59,7 @@ variable {H : FiniteTypeCommHopfAlgCat.{u, u} k} {I J : HopfIdeal k H}
 every member when its product with each family member remains in the family.
 
 The order on Hopf ideals reverses inclusion of represented closed subgroups, so the conclusion
-`I ≤ J` says that the subgroup cut out by `I` contains the one cut out by `J`. -/
+$`I \le J` says that the subgroup cut out by {lean}`I` contains the one cut out by {lean}`J`. -/
 theorem le_of_product_of_finrank_maximal
     (P : HopfIdeal k H → Prop)
     (hI_normal : I.IsNormal)

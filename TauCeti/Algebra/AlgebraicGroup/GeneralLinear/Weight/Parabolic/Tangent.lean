@@ -9,30 +9,34 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Parabolic.Basi
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Tangent
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Tangent
 
+set_option doc.verso true
+
 /-!
 # Tangent Lie algebras of weight parabolics
 
 The Lie algebra of the general-linear parabolic attached to integer coordinate weights
-consists of matrices preserving the decreasing weight filtration: the `(i,j)` entry
-vanishes whenever `w i < w j`. The tangent equivalence identifies the differential of
+consists of matrices preserving the decreasing weight filtration: the $`(i,j)` entry
+vanishes whenever $`w(i) < w(j)`. The tangent equivalence identifies the differential of
 the closed-subgroup inclusion with the inclusion of these block-triangular matrices.
 It works over arbitrary commutative base rings and coefficient algebras, including at
 rank zero and in positive characteristic.
 
-The inverse-image criterion also computes the Lie algebra of the intersection of any
-represented subgroup of `GL_N` with this parabolic. In particular, self-dual coordinate
-weights give the tangent equations of symplectic flag stabilizers. These equations are
-used to test which root vectors lie in the chosen Borel.
+The inverse-image criterion also computes the Lie algebra of the intersection of any represented
+subgroup of $`\operatorname{GL}_N` with this parabolic. In particular, self-dual coordinate weights
+give the tangent equations of symplectic flag stabilizers. These equations are used to test which
+root vectors lie in the chosen Borel.
 
-The construction uses `GeneralLinear.tangentLieEquivMatrix`,
-`HopfIdeal.quotientLieEquiv`, and Mathlib's `Matrix.blockTriangularSubalgebra` rather
-than constructing a second block-triangular matrix Lie algebra. It follows the restriction
-construction of `SpecialLinear.UpperTriangular.tangentLieEquiv`.
+The construction uses
+{name (full := TauCeti.GeneralLinear.tangentLieEquivMatrix)}`GeneralLinear.tangentLieEquivMatrix`,
+{name (full := TauCeti.HopfIdeal.quotientLieEquiv)}`HopfIdeal.quotientLieEquiv`, and Mathlib's
+{name}`Matrix.blockTriangularSubalgebra` rather than constructing a second block-triangular matrix
+Lie algebra. It follows the restriction construction of
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.SpecialLinear.UpperTriangular.Tangent")}`TauCeti.SpecialLinear.UpperTriangular.tangentLieEquiv`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§10.a and 13 (tangents and parabolics).
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1 (root spaces and pinnings).
+* J. S. Milne, _Algebraic Groups_ (2017), §§10.a and 13 (tangents and parabolics).
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1 (root spaces and pinnings).
 -/
 
 public section
@@ -48,7 +52,7 @@ variable {R : Type u} [CommRing R] {B : Type v} [CommRing B] [Algebra R B]
 
 /-- A tangent vector lies in the weight parabolic exactly when its matrix preserves the
 weight filtration. This is an explicit rewriting rule; the general Hopf-ideal membership
-lemma determines the `simp` normal form. -/
+lemma determines the {tactic}`simp` normal form. -/
 theorem mem_lieSubalgebra_weightParabolicDefiningHopfIdeal_iff (w : Fin N → ℤ)
     (d : Derivation R (coordinateHopfAlgebra R N)
       (Bialgebra.CounitAlgebra R (coordinateHopfAlgebra R N) B)) :

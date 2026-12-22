@@ -17,71 +17,86 @@ import TauCeti.LinearAlgebra.Pi.Kernel
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Conjugation
 import TauCeti.Data.Matrix.Mul
 import TauCeti.RingTheory.RingHom.FaithfullyFlat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `GL_N` modulo the stabilizer of a coordinate subspace is a Grassmannian
+# $`\operatorname{GL}_N` modulo the stabilizer of a coordinate subspace is a Grassmannian
 
-Let `R` be a commutative ring and `S` a set of coordinates of `Rᴺ`. Write `F_S` for the coordinate
-subspace of the vectors supported on `S`, and let `w` be a weight whose weight parabolic `P_w` is
-the stabilizer of `F_S`: `w i < w j` exactly when `i ∉ S` and `j ∈ S`. This file proves that the
-orbit map `g ↦ g · F_S` identifies the fppf homogeneous quotient `GL_N / P_w` with the
-Grassmannian scheme `Module.Grassmannian.scheme R Rᴺ #Sᶜ` of quotients of rank `#Sᶜ` of `Rᴺ`:
+Let $`R` be a commutative ring and $`S` a set of coordinates of $`R^N`. Write $`F_S` for the
+coordinate subspace of the vectors supported on $`S`, and let $`w` be a weight whose weight
+parabolic $`P_w` is the stabilizer of $`F_S`: $`w(i) < w(j)` exactly when $`i \notin S` and
+$`j \in S`. This file proves that the orbit map $`g \mapsto g \cdot F_S` identifies the fppf
+homogeneous quotient $`\operatorname{GL}_N / P_w` with the Grassmannian scheme
+{name}`Module.Grassmannian.scheme` of quotients of rank $`\#S^c` of $`R^N`:
 
-```text
+```
 GL_N / P_w ≅ Gr(#Sᶜ, Rᴺ).
 ```
 
-In particular, the quotient of `GL_(n+1)` by the maximal standard parabolic `P_({a}ᶜ)`, the
-stabilizer of the span of `e₀, …, e_a`, is the Grassmannian of direct summands of rank `a + 1`.
+In particular, the quotient of $`\operatorname{GL}_{n+1}` by the maximal standard parabolic
+$`P_{\{a\}^c}`, the stabilizer of the span of $`e_0, \ldots, e_a`, is the Grassmannian of direct
+summands of rank $`a + 1`.
 
 The isomorphism comes from the recognition criterion
-`TauCeti.CommHopfAlgCat.isIso_fppfHomogeneousQuotientHomEquiv_symm`, not from a bijection on
-points over a field. Over an `R`-algebra `A`, the orbit point `g · F_S` is the kernel of
-`v ↦ (g⁻¹ v)|_(Sᶜ)` (`TauCeti.GeneralLinear.grassmannianOrbitPoint`). Two matrices give the same
-point exactly when they differ by a point of the stabilizer
-(`TauCeti.GeneralLinear.grassmannianOrbitPoint_eq_iff`). The orbit map is not surjective on points:
-a point of the Grassmannian is an orbit point only when its kernel is free with a free complement.
-It is so on each standard chart, the open where the images of `#Sᶜ` standard basis vectors form a
-basis of the quotient. On such a chart, given by a map `φ` with `φ (e_(σ i)) = eᵢ`, an explicit
-automorphism of `Aᴺ` carries `ker φ` onto `F_S`. The standard charts cover `Spec A`
-(`Module.Grassmannian.iSup_chartLocus_eq_top`), so every point becomes an orbit point over the
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Homogeneous.Basic")}`TauCeti.CommHopfAlgCat.isIso_fppfHomogeneousQuotientHomEquiv_symm`,
+not from a bijection on points over a field. Over an $`R`-algebra $`A`, the orbit point
+$`g \cdot F_S` is the kernel of $`v \mapsto (g^{-1} v)|_{S^c}`
+({forward}`TauCeti.GeneralLinear.grassmannianOrbitPoint`). Two matrices give the same point exactly
+when they differ by a point of the stabilizer
+({forward}`TauCeti.GeneralLinear.grassmannianOrbitPoint_eq_iff`). The orbit map is not surjective on
+points: a point of the Grassmannian is an orbit point only when its kernel is free with a free
+complement. It is so on each standard chart, the open where the images of $`\#S^c` standard basis
+vectors form a basis of the quotient. On such a chart, given by a map $`\varphi` with
+$`\varphi (e_{\sigma i}) = e_i`, an explicit automorphism of $`A^N` carries $`\ker \varphi` onto
+$`F_S`. The standard charts cover $`\operatorname{Spec} A`
+({name}`Module.Grassmannian.iSup_chartLocus_eq_top`), so every point becomes an orbit point over the
 product of the localizations of a finite Zariski cover. That extension is faithfully flat and
-finitely presented (`TauCeti.GeneralLinear.exists_faithfullyFlat_grassmannianOrbitPoint_eq`).
+finitely presented
+({forward}`TauCeti.GeneralLinear.exists_faithfullyFlat_grassmannianOrbitPoint_eq`).
 
 The lifting is proved in a relative form, used for flags in
-`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Parabolic.Flag`: given an invertible `g` and
-`U ⊆ S`, a point containing the vectors `g eⱼ`, `j ∈ U`, becomes `g h · F_S` with `h` fixing these
-`eⱼ` (`TauCeti.GeneralLinear.exists_faithfullyFlat_grassmannianOrbitPoint_mul_eq`). The charts
-used are those at the vectors `g e_(σ i)` with `σ i ∉ U`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Parabolic.Flag`: given an
+invertible $`g` and $`U \subseteq S`, a point containing the vectors $`g e_j`, $`j \in U`, becomes
+$`g h \cdot F_S` with $`h` fixing these $`e_j`
+({forward}`TauCeti.GeneralLinear.exists_faithfullyFlat_grassmannianOrbitPoint_mul_eq`). The charts
+used are those at the vectors $`g e_{\sigma i}` with $`\sigma i \notin U`.
 
 ## Main declarations
 
-All declarations below are in the `TauCeti.GeneralLinear` namespace.
+All declarations below are in the TauCeti.GeneralLinear namespace.
 
-* `grassmannianOrbitPoint R S g`: the point `g · F_S` of the Grassmannian over `A`.
-* `grassmannianOrbitPoint_eq_iff`: `g · F_S = g' · F_S` exactly when `g⁻¹ g'` stabilizes `F_S`.
-* `map_grassmannianOrbitPoint`: naturality in the value algebra.
-* `grassmannianOrbitPoint_mono`: `g · F_S ⊆ g · F_T` for `S ⊆ T`.
-* `grassmannianOrbitPoint_mul_of_forall_mulVec_single`: a matrix fixing the `eⱼ`, `j ∈ S`, does
-  not move `F_S`.
-* `exists_faithfullyFlat_grassmannianOrbitPoint_mul_eq`: a point of the Grassmannian containing
-  the vectors `g eⱼ`, `j ∈ U`, becomes `g h · F_S` with `h` fixing these `eⱼ`, after a faithfully
-  flat, finitely presented extension.
-* `exists_faithfullyFlat_grassmannianOrbitPoint_eq`: every point of the Grassmannian becomes an
-  orbit point after a faithfully flat, finitely presented extension.
-* `grassmannianOrbitPoints`: the orbit map on functors of points, locally surjective for the fppf
-  topology (`isLocallySurjective_grassmannianOrbitPoints`).
-* `fppfHomogeneousQuotientIsoGrassmannian`: **`GL_N / P_w` is represented by the Grassmannian
-  scheme.**
-* `fppfHomogeneousQuotientStandardWeightIsoGrassmannian`: `GL_(n+1)/P_({a}ᶜ)` is the Grassmannian
-  of quotients of rank `n - a`.
+* {forward (full := TauCeti.GeneralLinear.grassmannianOrbitPoint)}`grassmannianOrbitPoint` of $`R`,
+  $`S` and $`g`: the point $`g \cdot F_S` of the Grassmannian over $`A`.
+* {forward (full := TauCeti.GeneralLinear.grassmannianOrbitPoint_eq_iff)}`grassmannianOrbitPoint_eq_iff`:
+  $`g \cdot F_S = g' \cdot F_S` exactly when $`g^{-1} g'` stabilizes $`F_S`.
+* {forward (full := TauCeti.GeneralLinear.map_grassmannianOrbitPoint)}`map_grassmannianOrbitPoint`:
+  naturality in the value algebra.
+* {forward (full := TauCeti.GeneralLinear.grassmannianOrbitPoint_mono)}`grassmannianOrbitPoint_mono`:
+  $`g \cdot F_S \subseteq g \cdot F_T` for $`S \subseteq T`.
+* {forward (full := TauCeti.GeneralLinear.grassmannianOrbitPoint_mul_of_forall_mulVec_single)}`grassmannianOrbitPoint_mul_of_forall_mulVec_single`:
+  a matrix fixing the $`e_j`, $`j \in S`, does not move $`F_S`.
+* {forward (full := TauCeti.GeneralLinear.exists_faithfullyFlat_grassmannianOrbitPoint_mul_eq)}`exists_faithfullyFlat_grassmannianOrbitPoint_mul_eq`:
+  a point of the Grassmannian containing the vectors $`g e_j`, $`j \in U`, becomes $`g h \cdot F_S`
+  with $`h` fixing these $`e_j`, after a faithfully flat, finitely presented extension.
+* {forward (full := TauCeti.GeneralLinear.exists_faithfullyFlat_grassmannianOrbitPoint_eq)}`exists_faithfullyFlat_grassmannianOrbitPoint_eq`:
+  every point of the Grassmannian becomes an orbit point after a faithfully flat, finitely presented
+  extension.
+* {forward (full := TauCeti.GeneralLinear.grassmannianOrbitPoints)}`grassmannianOrbitPoints`: the
+  orbit map on functors of points, locally surjective for the fppf topology
+  ({forward (full := TauCeti.GeneralLinear.isLocallySurjective_grassmannianOrbitPoints)}`isLocallySurjective_grassmannianOrbitPoints`).
+* {forward (full := TauCeti.GeneralLinear.fppfHomogeneousQuotientIsoGrassmannian)}`fppfHomogeneousQuotientIsoGrassmannian`:
+  *$`\operatorname{GL}_N / P_w` is represented by the Grassmannian scheme.*
+* {forward (full := TauCeti.GeneralLinear.fppfHomogeneousQuotientStandardWeightIsoGrassmannian)}`fppfHomogeneousQuotientStandardWeightIsoGrassmannian`:
+  $`\operatorname{GL}_{n+1}/P_{\{a\}^c}` is the Grassmannian of quotients of rank $`n - a`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §5.c and Proposition 5.22 for homogeneous quotients.
-* A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique I* (Springer, 1971), 9.7, for
+* J. S. Milne, _Algebraic Groups_ (2017), §5.c and Proposition 5.22 for homogeneous quotients.
+* A. Grothendieck, J. Dieudonné, _Éléments de géométrie algébrique I_ (Springer, 1971), 9.7, for
   the Grassmannian and its standard charts.
-* J. E. Humphreys, *Linear Algebraic Groups*, GTM 21, §30.1, for the standard parabolics.
+* J. E. Humphreys, _Linear Algebraic Groups_, GTM 21, §30.1, for the standard parabolics.
 -/
 
 public section
@@ -97,8 +112,9 @@ section OrbitPoint
 variable (R : Type u) [CommRing R] {N : ℕ} (S : Finset (Fin N)) {A B : Type v} [CommRing A]
   [Algebra R A] [CommRing B] [Algebra R B]
 
-/-- The surjection `A ⊗[R] Rᴺ ≅ Aᴺ → A^(Sᶜ)`, `v ↦ (g⁻¹ v)|_(Sᶜ)`, whose kernel is the image under
-`g` of the coordinate subspace of the vectors supported on `S`. -/
+/-- The surjection $`A \otimes_R R^N \cong A^N \to A^{S^c}`, $`v \mapsto (g^{-1} v)|_{S^c}`, whose
+kernel is the image under {lean}`g` of the coordinate subspace of the vectors supported on
+{lean}`S`. -/
 private noncomputable def orbitQuotientMap (g : GL (Fin N) A) :
     A ⊗[R] (Fin N → R) →ₗ[A] ({i // i ∉ S} → A) :=
   LinearMap.funLeft A A Subtype.val ∘ₗ (↑g⁻¹ : Matrix (Fin N) (Fin N) A).mulVecLin ∘ₗ
@@ -119,10 +135,11 @@ private theorem rankAtStalk_fun_compl (p : PrimeSpectrum A) :
   rw [rankAtStalk_eq_finrank_of_free, Pi.natCast_apply, Module.finrank_fintype_fun_eq_card,
     Fintype.card_subtype_compl, Fintype.card_coe, Finset.card_compl, Nat.cast_id]
 
-/-- **The orbit point `g · F_S`.** For an invertible matrix `g` over `A` and a set `S` of
-coordinates, the image under `g` of the coordinate subspace `F_S ⊆ Aᴺ` of the vectors supported on
-`S`, as a point of the Grassmannian of quotients of rank `#Sᶜ` of `A ⊗[R] Rᴺ ≅ Aᴺ`. It is the
-kernel of `v ↦ (g⁻¹ v)|_(Sᶜ)` (`mem_grassmannianOrbitPoint_iff`). -/
+/-- *The orbit point $`g \cdot F_S`.* For an invertible matrix {lean}`g` over {lean}`A` and a set
+{lean}`S` of coordinates, the image under {lean}`g` of the coordinate subspace $`F_S \subseteq A^N`
+of the vectors supported on {lean}`S`, as a point of the Grassmannian of quotients of rank $`\#S^c`
+of $`A \otimes_R R^N \cong A^N`. It is the kernel of $`v \mapsto (g^{-1} v)|_{S^c}`
+({forward}`mem_grassmannianOrbitPoint_iff`). -/
 noncomputable def grassmannianOrbitPoint (g : GL (Fin N) A) :
     G(Sᶜ.card, A ⊗[R] (Fin N → R); A) :=
   ofSurjective (orbitQuotientMap R S g) (orbitQuotientMap_surjective R S g)
@@ -130,14 +147,15 @@ noncomputable def grassmannianOrbitPoint (g : GL (Fin N) A) :
 
 variable {R S}
 
-/-- A vector lies in `g · F_S` exactly when `g⁻¹` carries it to a vector supported on `S`. -/
+/-- A vector lies in $`g \cdot F_S` exactly when $`g^{-1}` carries it to a vector supported on
+{lean}`S`. -/
 theorem mem_grassmannianOrbitPoint_iff (g : GL (Fin N) A) (x : A ⊗[R] (Fin N → R)) :
     x ∈ (grassmannianOrbitPoint R S g).toSubmodule ↔
       ∀ i ∉ S, ((↑g⁻¹ : Matrix (Fin N) (Fin N) A) *ᵥ
         TensorProduct.piScalarRight R A A (Fin N) x) i = 0 := by
   simp [grassmannianOrbitPoint, orbitQuotientMap, funext_iff]
 
-/-- The vector `g eⱼ` lies in `g · F_S` for `j ∈ S`. -/
+/-- The vector $`g e_j` lies in $`g \cdot F_S` for $`j \in S`. -/
 theorem piScalarRight_symm_mulVec_single_mem_grassmannianOrbitPoint (g : GL (Fin N) A) {j : Fin N}
     (hj : j ∈ S) :
     (TensorProduct.piScalarRight R A A (Fin N)).symm
@@ -147,9 +165,9 @@ theorem piScalarRight_symm_mulVec_single_mem_grassmannianOrbitPoint (g : GL (Fin
     GeneralLinearGroup.inv_mulVec_mulVec]
   exact fun i hi ↦ Pi.single_eq_of_ne (by rintro rfl; exact hi hj) _
 
-/-- **The fibres of the orbit map.** Two invertible matrices `g` and `g'` carry `F_S` to the same
-submodule exactly when `g⁻¹ g'` stabilizes `F_S`, that is, when its `(i, j)` entry vanishes for
-`i ∉ S` and `j ∈ S`. -/
+/-- *The fibres of the orbit map.* Two invertible matrices {lean}`g` and {lean}`g'` carry $`F_S` to
+the same submodule exactly when $`g^{-1} g'` stabilizes $`F_S`, that is, when its $`(i, j)` entry
+vanishes for $`i \notin S` and $`j \in S`. -/
 theorem grassmannianOrbitPoint_eq_iff (g g' : GL (Fin N) A) :
     grassmannianOrbitPoint R S g = grassmannianOrbitPoint R S g' ↔
       ∀ i ∉ S, ∀ j ∈ S, (↑(g⁻¹ * g') : Matrix (Fin N) (Fin N) A) i j = 0 := by
@@ -174,8 +192,8 @@ theorem grassmannianOrbitPoint_eq_iff (g g' : GL (Fin N) A) :
     · rw [h i hi j hj, zero_mul]
     · rw [hx j hj, mul_zero]
 
-/-- **Naturality of the orbit point.** Base change along `f : A →ₐ[R] B` carries `g · F_S` to
-`f(g) · F_S`. -/
+/-- *Naturality of the orbit point.* Base change along {lean}`f : A →ₐ[R] B` carries $`g \cdot F_S`
+to $`f(g) \cdot F_S`. -/
 @[simp]
 theorem map_grassmannianOrbitPoint (f : A →ₐ[R] B) (g : GL (Fin N) A) :
     map f (grassmannianOrbitPoint R S g) =
@@ -196,15 +214,16 @@ theorem map_grassmannianOrbitPoint (f : A →ₐ[R] B) (g : GL (Fin N) A) :
   rw [TensorProduct.piScalarRight_rTensor A, hg]
   exact h.symm
 
-/-- **Orbit points are monotone in the coordinate set.** For `S ⊆ T`, `g · F_S ⊆ g · F_T`. -/
+/-- *Orbit points are monotone in the coordinate set.* For $`S \subseteq T`,
+$`g \cdot F_S \subseteq g \cdot F_T`. -/
 theorem grassmannianOrbitPoint_mono {T : Finset (Fin N)} (hST : S ⊆ T) (g : GL (Fin N) A) :
     (grassmannianOrbitPoint R S g).toSubmodule ≤ (grassmannianOrbitPoint R T g).toSubmodule := by
   intro x hx
   rw [mem_grassmannianOrbitPoint_iff] at hx ⊢
   exact fun i hi ↦ hx i fun h ↦ hi (hST h)
 
-/-- **Matrices fixing a coordinate subspace pointwise do not move it.** If `h` fixes the standard
-basis vectors `eⱼ` for `j ∈ S`, then `g h · F_S = g · F_S`. -/
+/-- *Matrices fixing a coordinate subspace pointwise do not move it.* If {lean}`h` fixes the
+standard basis vectors $`e_j` for $`j \in S`, then $`g h \cdot F_S = g \cdot F_S`. -/
 theorem grassmannianOrbitPoint_mul_of_forall_mulVec_single (g h : GL (Fin N) A)
     (hh : ∀ j ∈ S, (↑h : Matrix (Fin N) (Fin N) A) *ᵥ Pi.single j 1 = Pi.single j 1) :
     grassmannianOrbitPoint R S (g * h) = grassmannianOrbitPoint R S g := by
@@ -222,10 +241,10 @@ section Lift
 variable {R : Type u} [CommRing R] {N : ℕ} {S U : Finset (Fin N)} {A : Type v} [CommRing A]
   [Algebra R A]
 
-/-- **Chart points are translated orbit points, relative to a fixed subspace.** Let `g` be an
-invertible matrix and `U ⊆ S`. A point `W` containing the vectors `g eⱼ` for `j ∈ U`, in the chart
-at vectors `g e_(σ i)`, is `g h · F_S` for some invertible matrix `h` fixing the
-`eⱼ` for `j ∈ U`. -/
+/-- *Chart points are translated orbit points, relative to a fixed subspace.* Let {lean}`g` be an
+invertible matrix and $`U \subseteq S`. A point {lean}`W` containing the vectors $`g e_j` for
+$`j \in U`, in the chart at vectors $`g e_{\sigma i}`, is $`g h \cdot F_S` for some invertible
+matrix $`h` fixing the $`e_j` for $`j \in U`. -/
 theorem exists_grassmannianOrbitPoint_mul_eq_of_mem_chart (hUS : U ⊆ S) (g : GL (Fin N) A)
     (W : G(Sᶜ.card, A ⊗[R] (Fin N → R); A)) (σ : Fin Sᶜ.card → Fin N)
     (hW : W ∈ chart A fun i ↦ (TensorProduct.piScalarRight R A A (Fin N)).symm
@@ -260,10 +279,11 @@ theorem exists_grassmannianOrbitPoint_mul_eq_of_mem_chart (hUS : U ⊆ S) (g : G
     conv_lhs => rw [← hkU j hj, ← hh]
     rw [GeneralLinearGroup.mulVec_inv_mulVec]
 
-/-- **Relative lifts exist Zariski-locally.** Let `g` be an invertible matrix, `U ⊆ S`, and `W` a
-point of the Grassmannian containing the vectors `g eⱼ` for `j ∈ U`. There are finitely many
-elements of `A` generating the unit ideal such that, for each of them `c`, the image of `W` over
-`A[1/c]` is `g h · F_S` for an invertible matrix `h` fixing the `eⱼ` for `j ∈ U`. -/
+/-- *Relative lifts exist Zariski-locally.* Let {lean}`g` be an invertible matrix, $`U \subseteq S`,
+and {lean}`W` a point of the Grassmannian containing the vectors $`g e_j` for $`j \in U`. There are
+finitely many elements of {lean}`A` generating the unit ideal such that, for each of them $`c`, the
+image of {lean}`W` over $`A[1/c]` is $`g h \cdot F_S` for an invertible matrix $`h` fixing the
+$`e_j` for $`j \in U`. -/
 theorem exists_span_eq_top_forall_exists_grassmannianOrbitPoint_mul_eq (hUS : U ⊆ S)
     (g : GL (Fin N) A) (W : G(Sᶜ.card, A ⊗[R] (Fin N → R); A))
     (hU : ∀ j ∈ U, (TensorProduct.piScalarRight R A A (Fin N)).symm
@@ -312,10 +332,11 @@ theorem exists_span_eq_top_forall_exists_grassmannianOrbitPoint_mul_eq (hUS : U 
   exact rTensor_mem_map f (hU j hj)
 
 variable (R S) in
-/-- **Relative lifts exist fppf-locally.** Let `g` be an invertible matrix, `U ⊆ S`, and `W` a
-point of the Grassmannian of quotients of rank `#Sᶜ` of `A ⊗[R] Rᴺ` containing the vectors `g eⱼ`
-for `j ∈ U`. After a faithfully flat, finitely presented extension `φ : A → B`, the point `W`
-becomes `φ(g) h · F_S` for an invertible matrix `h` fixing the `eⱼ` for `j ∈ U`. -/
+/-- *Relative lifts exist fppf-locally.* Let {lean}`g` be an invertible matrix, $`U \subseteq S`,
+and {lean}`W` a point of the Grassmannian of quotients of rank $`\#S^c` of $`A \otimes_R R^N`
+containing the vectors $`g e_j` for $`j \in U`. After a faithfully flat, finitely presented
+extension $`\varphi : A \to B`, the point {lean}`W` becomes $`\varphi(g) h \cdot F_S` for an
+invertible matrix $`h` fixing the $`e_j` for $`j \in U`. -/
 theorem exists_faithfullyFlat_grassmannianOrbitPoint_mul_eq (hUS : U ⊆ S) (g : GL (Fin N) A)
     (W : G(Sᶜ.card, A ⊗[R] (Fin N → R); A))
     (hU : ∀ j ∈ U, (TensorProduct.piScalarRight R A A (Fin N)).symm
@@ -357,10 +378,10 @@ theorem exists_faithfullyFlat_grassmannianOrbitPoint_mul_eq (hUS : U ⊆ S) (g :
     exact he.trans (hc.trans hOne)
 
 variable (R S) in
-/-- **Points of the Grassmannian lift to `GL_N` fppf-locally.** Every point `W` of the
-Grassmannian of quotients of rank `#Sᶜ` of `A ⊗[R] Rᴺ` becomes an orbit point `g · F_S` after a
-faithfully flat, finitely presented extension of `A`: the product of the localizations of a finite
-Zariski cover of `Spec A` by standard charts. -/
+/-- *Points of the Grassmannian lift to $`\operatorname{GL}_N` fppf-locally.* Every point {lean}`W`
+of the Grassmannian of quotients of rank $`\#S^c` of $`A \otimes_R R^N` becomes an orbit point
+$`g \cdot F_S` after a faithfully flat, finitely presented extension of {lean}`A`: the product of
+the localizations of a finite Zariski cover of $`\operatorname{Spec} A` by standard charts. -/
 theorem exists_faithfullyFlat_grassmannianOrbitPoint_eq
     (W : G(Sᶜ.card, A ⊗[R] (Fin N → R); A)) :
     ∃ (B : CommAlgCat.{v} R) (φ : A →ₐ[R] B) (g : GL (Fin N) B),
@@ -379,8 +400,8 @@ open Opposite
 variable (R : Type u) [CommRing R] {N : ℕ} (S : Finset (Fin N))
 
 variable {R} in
-/-- The orbit point `g · F_S` of a point `g` of `GL_N` with values in `A`, as an `A`-valued point
-of the Grassmannian scheme over `Spec R`. -/
+/-- The orbit point $`g \cdot F_S` of a point {lean}`g` of $`\operatorname{GL}_N` with values in
+{lean}`A`, as an {lean}`A`-valued point of the Grassmannian scheme over $`\operatorname{Spec} R`. -/
 private noncomputable def grassmannianOrbitHom {A : CommAlgCat.{u} R}
     (g : HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R N) A) :
     (algSpec (.of R)).obj (op A) ⟶ Over.mk (Grassmannian.toSpec R (Fin N → R) Sᶜ.card) :=
@@ -417,9 +438,9 @@ private theorem grassmannianOrbitHom_eq_iff {α : Type*} [LinearOrder α] {w : F
   · refine congrArg toSchemeHom ((grassmannianOrbitPoint_eq_iff _ _).mpr fun i hi j hj ↦ ?_)
     exact h (OrderDual.toDual_lt_toDual.mpr ((hw i j).mpr ⟨hi, hj⟩))
 
-/-- **The orbit map of `F_S` on functors of points.** A point `g` of `GL_N` with values in an
-`R`-algebra `A` is sent to the point `g · F_S` of the Grassmannian scheme of quotients of rank `#Sᶜ`
-of `Rᴺ`. -/
+/-- *The orbit map of $`F_S` on functors of points.* A point $`g` of $`\operatorname{GL}_N` with
+values in an {lean}`R`-algebra $`A` is sent to the point $`g \cdot F_S` of the Grassmannian scheme
+of quotients of rank $`\#S^c` of $`R^N`. -/
 noncomputable def grassmannianOrbitPoints :
     HopfAlgebra.pointsPresheaf (coordinateHopfAlgebra R N) ⋙ uliftFunctor.{u + 1, u} ⟶
       (CommAlgCat.pointsSheaf (Over.mk (Grassmannian.toSpec R (Fin N → R) Sᶜ.card))).obj where
@@ -428,16 +449,17 @@ noncomputable def grassmannianOrbitPoints :
     ext ⟨g⟩
     exact congrArg ULift.up (grassmannianOrbitHom_mapValue χ.unop.unop g)
 
-/-- The orbit map of `F_S` sends a point `g` of `GL_N` to the morphism classifying `g · F_S`. -/
+/-- The orbit map of $`F_S` sends a point {lean}`g` of $`\operatorname{GL}_N` to the morphism
+classifying $`g \cdot F_S`. -/
 theorem grassmannianOrbitPoints_app_apply (A : ((CommAlgCat.{u} R)ᵒᵖ)ᵒᵖ)
     (g : HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R N) A.unop.unop) :
     ((grassmannianOrbitPoints R S).app A (ULift.up g)).down.left =
       toSchemeHom (grassmannianOrbitPoint R S (pointsMulEquiv N g)) :=
   (rfl)
 
-/-- **The orbit map is an fppf epimorphism.** Every point of the Grassmannian lifts to `GL_N`
-after a faithfully flat, finitely presented extension of its value algebra
-(`exists_faithfullyFlat_grassmannianOrbitPoint_eq`). -/
+/-- *The orbit map is an fppf epimorphism.* Every point of the Grassmannian lifts to
+$`\operatorname{GL}_N` after a faithfully flat, finitely presented extension of its value algebra
+({name}`exists_faithfullyFlat_grassmannianOrbitPoint_eq`). -/
 instance isLocallySurjective_grassmannianOrbitPoints :
     Presheaf.IsLocallySurjective (CommAlgCat.fppfTopology R) (grassmannianOrbitPoints R S) where
   imageSieve_mem {U} y := by
@@ -460,8 +482,8 @@ instance isLocallySurjective_grassmannianOrbitPoints :
 
 variable {α : Type*} [LinearOrder α] (w : Fin N → α) (hw : ∀ i j, w i < w j ↔ i ∉ S ∧ j ∈ S)
 
-/-- The orbit map of `F_S`, descended to the fppf homogeneous quotient `GL_N / P_w` by the
-weight parabolic of a weight `w` cutting out the stabilizer of `F_S`. -/
+/-- The orbit map of $`F_S`, descended to the fppf homogeneous quotient $`\operatorname{GL}_N / P_w`
+by the weight parabolic of a weight {lean}`w` cutting out the stabilizer of $`F_S`. -/
 noncomputable def fppfHomogeneousQuotientToGrassmannian :
     CommHopfAlgCat.fppfHomogeneousQuotient (coordinateHopfAlgebra R N)
         (weightParabolicDefiningHopfIdeal R w) ⟶
@@ -483,11 +505,12 @@ instance isIso_fppfHomogeneousQuotientToGrassmannian :
   CommHopfAlgCat.isIso_fppfHomogeneousQuotientHomEquiv_symm _ _ _ _ _ fun _ g g' h ↦
     (grassmannianOrbitHom_eq_iff hw g g').mp (congrArg ULift.down h)
 
-/-- **`GL_N / P` is the Grassmannian.** Over every commutative ring `R`, let `S` be a set of
-coordinates and `w` a weight whose weight parabolic `P_w` is the stabilizer of the coordinate
-subspace `F_S` spanned by the `e_i` with `i ∈ S`, that is, `w i < w j` exactly when `i ∉ S` and
-`j ∈ S`. Then `g ↦ g · F_S` identifies the fppf homogeneous quotient `GL_N / P_w` with the sheaf
-of points of the Grassmannian scheme of quotients of rank `#Sᶜ` of `Rᴺ`. -/
+/-- *$`\operatorname{GL}_N / P` is the Grassmannian.* Over every commutative ring {lean}`R`, let
+{lean}`S` be a set of coordinates and {lean}`w` a weight whose weight parabolic $`P_w` is the
+stabilizer of the coordinate subspace $`F_S` spanned by the $`e_i` with $`i \in S`, that is,
+$`w(i) < w(j)` exactly when $`i \notin S` and $`j \in S`. Then $`g \mapsto g \cdot F_S` identifies
+the fppf homogeneous quotient $`\operatorname{GL}_N / P_w` with the sheaf of points of the
+Grassmannian scheme of quotients of rank $`\#S^c` of $`R^N`. -/
 noncomputable def fppfHomogeneousQuotientIsoGrassmannian :
     CommHopfAlgCat.fppfHomogeneousQuotient (coordinateHopfAlgebra R N)
         (weightParabolicDefiningHopfIdeal R w) ≅
@@ -501,10 +524,11 @@ theorem fppfHomogeneousQuotientIsoGrassmannian_hom :
   (rfl)
 
 variable {n : ℕ} in
-/-- **`GL_(n+1)/P_({a}ᶜ)` is a Grassmannian.** The maximal standard parabolic `P_({a}ᶜ)`, whose
-Levi label omits only the simple reflection `a`, is the stabilizer of the coordinate subspace
-spanned by `e₀, …, e_a`. So `GL_(n+1)/P_({a}ᶜ)` is the Grassmannian of quotients of `R^(n+1)` of
-rank `#(Iic a)ᶜ = n - a`, that is, of the direct summands of rank `a + 1`. -/
+/-- *$`\operatorname{GL}_{n+1}/P_{\{a\}^c}` is a Grassmannian.* The maximal standard parabolic
+$`P_{\{a\}^c}`, whose Levi label omits only the simple reflection {lean}`a`, is the stabilizer of
+the coordinate subspace spanned by $`e_0, \ldots, e_a`. So $`\operatorname{GL}_{n+1}/P_{\{a\}^c}` is
+the Grassmannian of quotients of $`R^{n+1}` of rank $`\#(\operatorname{Iic}(a))^c = n - a`, that is,
+of the direct summands of rank $`a + 1`. -/
 noncomputable def fppfHomogeneousQuotientStandardWeightIsoGrassmannian (a : Fin n) :
     CommHopfAlgCat.fppfHomogeneousQuotient (coordinateHopfAlgebra R (n + 1))
         (weightParabolicDefiningHopfIdeal R (standardWeight ({a}ᶜ : Finset (Fin n)))) ≅

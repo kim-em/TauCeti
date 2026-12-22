@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Central.Basic
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Tangent
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Adjoint.Infinitesimal
 
+set_option doc.verso true
+
 /-!
 # Central subgroups and the tangent Lie algebra
 
@@ -21,14 +23,14 @@ A universally central point acts trivially on tangent vectors: conjugation fixes
 dual-number points. Applied to a tangent point of a central subgroup, the infinitesimal
 adjoint formula then says that the Lie bracket vanishes.
 
-The dual-number argument uses `Derivation.snd_conjugate_tangentPoint` and
-`Derivation.adDerivation_dualNumber_apply`. The method follows the normal-subgroup
-argument in `TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Tangent`.
+The dual-number argument uses {name}`Derivation.snd_conjugate_tangentPoint` and
+{name}`Derivation.adDerivation_dualNumber_apply`. The method follows the normal-subgroup
+argument in {module -checked}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Tangent`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §10, Lie algebras and the adjoint action.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.7.
+* J. S. Milne, _Algebraic Groups_ (2017), §10, Lie algebras and the adjoint action.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.7.
 -/
 
 public section

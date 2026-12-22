@@ -7,28 +7,32 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.PointConjugation
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Coinvariants.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation on the functions invariant under a normal subgroup
 
-Let `G = Spec H` be an affine group over a commutative ring `R` and `N ⊆ G` a normal closed
-subgroup, cut out by a normal Hopf ideal `I`. Conjugation by a rational point `g` of `G` carries
-`N` to itself, so it carries a function invariant under right translation by `N` to another such
-function: the coordinate automorphism of `x ↦ g x g⁻¹` preserves the coinvariants of `I`.
-Over a field, where `Spec H^N` is the quotient `G/N`, this says that conjugation by `g` descends
-to `G/N`.
+Let $`G = \operatorname{Spec} H` be an affine group over a commutative ring $`R` and
+$`N \subseteq G` a normal closed subgroup, cut out by a normal Hopf ideal $`I`. Conjugation by a
+rational point $`g` of $`G` carries $`N` to itself, so it carries a function invariant under right
+translation by $`N` to another such function: the coordinate automorphism of $`x \mapsto g x g^{-1}`
+preserves the coinvariants of $`I`. Over a field, where $`\operatorname{Spec} H^N` is the quotient
+$`G/N`, this says that conjugation by $`g` descends to $`G/N`.
 
 This is the conjugation counterpart of
-`TauCeti.HopfIdeal.leftTranslationAlgEquiv_mem_coinvariants`, which needs no normality.
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Coinvariants.Translation")}`TauCeti.HopfIdeal.leftTranslationAlgEquiv_mem_coinvariants`,
+which needs no normality.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.IsNormal.pointConjugationAlgHom_mem_coinvariants`: conjugation by a rational
-  point preserves the coinvariants of a normal Hopf ideal.
+* {forward}`TauCeti.HopfIdeal.IsNormal.pointConjugationAlgHom_mem_coinvariants`: conjugation by a
+  rational point preserves the coinvariants of a normal Hopf ideal.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §5.c.
+* J. S. Milne, _Algebraic Groups_ (2017), §5.c.
 -/
 
 public section
@@ -42,9 +46,10 @@ universe u v
 variable {R : Type u} [CommRing R] {H : Type v} [CommRing H] [HopfAlgebra R H]
   {I : HopfIdeal R H}
 
-/-- **Conjugation by a rational point preserves the functions invariant under a normal
-subgroup.** If `I` is a normal Hopf ideal and `x` is a coinvariant of `I`, then the pullback of
-`x` along `y ↦ g y g⁻¹` is again a coinvariant of `I`, for every rational point `g`. -/
+/-- *Conjugation by a rational point preserves the functions invariant under a normal subgroup.* If
+{lean}`I` is a normal Hopf ideal and {lean}`x` is a coinvariant of {lean}`I`, then the pullback of
+{lean}`x` along $`y \mapsto g y g^{-1}` is again a coinvariant of {lean}`I`, for every rational
+point {lean}`g`. -/
 theorem IsNormal.pointConjugationAlgHom_mem_coinvariants (hI : I.IsNormal)
     (g : WithConv (H →ₐ[R] R)) {x : H} (hx : x ∈ I.coinvariants) :
     HopfAlgebra.pointConjugationAlgHom g x ∈ I.coinvariants := by

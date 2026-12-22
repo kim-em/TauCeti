@@ -10,17 +10,20 @@ public import TauCeti.Algebra.AlgebraicGroup.LinearlyReductive.AdditiveSubgroup
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Transvection
 
+set_option doc.verso true
+
 /-!
 # Linear reductivity of general linear groups detects characteristic zero
 
-For `n ≥ 2`, the group `GLₙ` over a field is linearly reductive exactly in characteristic
-zero. Its additive transvection subgroup gives the obstruction in positive characteristic;
-complete reducibility in characteristic zero is proved in `GeneralLinear.LinearlyReductive.Basic`.
-This gives reductive groups that are not linearly reductive in every positive characteristic.
+For $`n \ge 2`, the group $`\operatorname{GL}_n` over a field is linearly reductive exactly in
+characteristic zero. Its additive transvection subgroup gives the obstruction in positive
+characteristic; complete reducibility in characteristic zero is proved in
+{module}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.LinearlyReductive.Basic`. This gives reductive
+groups that are not linearly reductive in every positive characteristic.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §12.g and Chapter 22.
+* J. S. Milne, _Algebraic Groups_ (2017), §12.g and Chapter 22.
 -/
 
 public section
@@ -31,7 +34,8 @@ universe u
 
 variable (k : Type u) [Field k] (n : ℕ)
 
-/-- For `n ≥ 2`, `GLₙ` is linearly reductive exactly when the field has characteristic zero. -/
+/-- For $`n \ge 2`, $`\operatorname{GL}_n` is linearly reductive exactly when the field has
+characteristic zero. -/
 theorem linearlyReductiveCommHopfAlgProperty_coordinateHopfAlgebra_iff (hn : 2 ≤ n) :
     linearlyReductiveCommHopfAlgProperty k (coordinateHopfAlgebra k n) ↔ CharZero k := by
   constructor
@@ -47,7 +51,7 @@ theorem linearlyReductiveCommHopfAlgProperty_coordinateHopfAlgebra_iff (hn : 2 �
     let _ := h
     exact linearlyReductiveCommHopfAlgProperty_coordinateHopfAlgebra k n
 
-/-- In positive characteristic, `GLₙ` is not linearly reductive for `n ≥ 2`. -/
+/-- In positive characteristic, $`\operatorname{GL}_n` is not linearly reductive for $`n \ge 2`. -/
 theorem not_linearlyReductiveCommHopfAlgProperty_coordinateHopfAlgebra
     (p : ℕ) [NeZero p] [CharP k p] (hn : 2 ≤ n) :
     ¬ linearlyReductiveCommHopfAlgProperty k (coordinateHopfAlgebra k n) := by

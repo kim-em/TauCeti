@@ -12,20 +12,22 @@ import TauCeti.Algebra.TensorProduct.Galois
 public import Mathlib.RingTheory.HopfAlgebra.GroupLike
 public import Mathlib.RingTheory.HopfAlgebra.TensorProduct
 
+set_option doc.verso true
+
 /-!
 # Reconstructing a group from its Galois module of characters
 
-Let `H` be a commutative Hopf algebra over `k` which becomes spanned by group-like elements
-over a finite Galois extension `L/k`. Its coordinate algebra is recovered from the invariants
-of the group algebra on its characters over `L`, with the simultaneous Galois action on
-coefficients and characters. In particular this applies to tori split by `L`.
+Let $`H` be a commutative Hopf algebra over $`k` which becomes spanned by group-like elements
+over a finite Galois extension $`L/k`. Its coordinate algebra is recovered from the invariants
+of the group algebra on its characters over $`L`, with the simultaneous Galois action on
+coefficients and characters. In particular this applies to tori split by $`L`.
 
-The comparison is canonical: after extension to `L`, it is inverse to evaluation of formal
+The comparison is canonical: after extension to $`L`, it is inverse to evaluation of formal
 characters at their group-like values.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.23 and Appendix A.64.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.23 and Appendix A.64.
 -/
 
 public section

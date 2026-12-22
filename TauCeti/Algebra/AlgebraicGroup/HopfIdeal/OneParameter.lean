@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.InvariantDerivation
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.OneParameter
 
+set_option doc.verso true
+
 /-!
 # Exponential one-parameter subgroups of closed subgroups
 
@@ -17,13 +19,16 @@ Consequently every algebra-valued parameter gives a point of the subgroup, inclu
 parameters in nonreduced algebras. This strengthens ideal preservation by the exponential
 at parameter one to factorization of the polynomial curve itself.
 
-The argument uses `HopfIdeal.leftInvariantDerivation_mem` to preserve the ideal under
-every iterate, and `Bialgebra.expPointPolynomial` for the polynomial curve.
+The argument uses
+{name (full := TauCeti.HopfIdeal.leftInvariantDerivation_mem)}`HopfIdeal.leftInvariantDerivation_mem`
+to preserve the ideal under every iterate, and
+{name (full := TauCeti.Bialgebra.expPointPolynomial)}`Bialgebra.expPointPolynomial` for the
+polynomial curve.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapters 11 and 12.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 10.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapters 11 and 12.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 10.
 -/
 
 public section
@@ -63,7 +68,7 @@ theorem expPointAt_mem_quotientPointsSubgroup (I : HopfIdeal R H)
   intro x hx
   rw [expPointAt_apply, I.expPointPolynomial_apply_eq_zero hd hD hx, map_zero]
 
-/-- **The exponential point of a subgroup tangent vector lies in the closed subgroup.** -/
+/-- *The exponential point of a subgroup tangent vector lies in the closed subgroup.* -/
 theorem toConv_expPoint_mem_quotientPointsSubgroup (I : HopfIdeal R H)
     {d : Derivation R H (CounitAlgebra R H R)} (hd : d ∈ I.lieSubalgebra (B := R))
     (hD : ∀ h, ∃ n, (leftInvariantDerivation d)^[n] h = 0) :

@@ -8,14 +8,16 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Injective
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Coinvariants.Quotient
 
+set_option doc.verso true
+
 /-!
 # Finite generation of normal coinvariants
 
-For a normal closed subgroup `N` of an affine group `G` of finite type over a field, the
-functions on `G` invariant under `N` form a finite-type Hopf algebra, and the corresponding
-affine quotient projection is faithfully flat and finitely presented. Neither `G` nor `N` needs
+For a normal closed subgroup $`N` of an affine group $`G` of finite type over a field, the
+functions on $`G` invariant under $`N` form a finite-type Hopf algebra, and the corresponding
+affine quotient projection is faithfully flat and finitely presented. Neither $`G` nor $`N` needs
 to be reduced, and the field need not be perfect. Faithful flatness needs no finiteness
-hypothesis on `G`.
+hypothesis on $`G`.
 
 These statements concern the actual coinvariant algebra, rather than a chosen finite-type
 subalgebra of it. Identifying the kernel of this projection with the original normal subgroup
@@ -23,10 +25,10 @@ is a separate assertion, required to identify the quotient with the fppf quotien
 
 ## References
 
-* M. Takeuchi, *A correspondence between Hopf ideals and sub-Hopf algebras*, Manuscripta Math.
-  **7** (1972), 251–270, Theorem 3.1 and Corollary 3.11.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §16.3.
-* J. S. Milne, *Algebraic Groups* (2017), §5.c.
+* M. Takeuchi, _A correspondence between Hopf ideals and sub-Hopf algebras_, Manuscripta Math.
+  *7* (1972), 251–270, Theorem 3.1 and Corollary 3.11.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §16.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §5.c.
 -/
 
 public section

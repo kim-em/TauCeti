@@ -10,37 +10,43 @@ public import Mathlib.RingTheory.Smooth.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Connected.CommHopfAlgCat
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Levi.BaseChange
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.Triangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometry of general-linear weight Levis
 
-For a weight `w : Fin N → ℤ`, the weight Levi in `GL_N` consists of the invertible matrices
-whose entries between distinct weight spaces vanish. Its coordinate algebra is the localization
-at the determinant of the polynomial algebra on the entries within equal-weight blocks.
+For a weight {forward_lean}`(w : Fin N → ℤ)`, the weight Levi in $`\operatorname{GL}_N` consists of
+the invertible matrices whose entries between distinct weight spaces vanish. Its coordinate algebra
+is the localization at the determinant of the polynomial algebra on the entries within equal-weight
+blocks.
 
-This file constructs that presentation directly. The generic block-diagonal matrix supplies the
-map from the determinant localization defining `GL_N`; conversely, its surviving entries in the
-weight-Levi quotient supply the inverse map. The presentation proves smoothness over an arbitrary
-commutative base ring, and that the coordinate algebra is an integral domain when the base ring
-is. Over a field `k`, its base change to every field extension of `k` is again a weight-Levi
+This file constructs that presentation directly. The generic block-diagonal matrix supplies the map
+from the determinant localization defining $`\operatorname{GL}_N`; conversely, its surviving entries
+in the weight-Levi quotient supply the inverse map. The presentation proves smoothness over an
+arbitrary commutative base ring, and that the coordinate algebra is an integral domain when the base
+ring is. Over a field $`k`, its base change to every field extension of $`k` is again a weight-Levi
 coordinate algebra, hence an integral domain, so the weight Levi is geometrically connected.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.WeightLeviIndex`: the matrix entries within equal-weight blocks.
-* `TauCeti.GeneralLinear.weightLeviCoordinateAlgEquiv`: the localized polynomial presentation.
-* `TauCeti.GeneralLinear.instSmoothWeightLeviCoordinateHopfAlgebra`: every weight Levi is smooth.
-* `TauCeti.GeneralLinear.geometricallyConnectedCommHopfAlgProperty_weightLeviCoordinateHopfAlgebra`:
+* {forward}`TauCeti.GeneralLinear.WeightLeviIndex`: the matrix entries within equal-weight blocks.
+* {forward}`TauCeti.GeneralLinear.weightLeviCoordinateAlgEquiv`: the localized polynomial
+  presentation.
+* {forward}`TauCeti.GeneralLinear.instSmoothWeightLeviCoordinateHopfAlgebra`: every weight Levi is
+  smooth.
+* {forward}`TauCeti.GeneralLinear.geometricallyConnectedCommHopfAlgProperty_weightLeviCoordinateHopfAlgebra`:
   every weight Levi over a field is geometrically connected.
 
 ## References
 
-* G. R. Kempf, *Instability in invariant theory*, Annals of Mathematics 108 (1978), §2.
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 12--13.
+* G. R. Kempf, _Instability in invariant theory_, Annals of Mathematics 108 (1978), §2.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 12--13.
 
 The quotient/evaluation equivalence and its inverse-map proofs, together with the smoothness,
 domain, and geometric-connectedness arguments, are adapted from the construction in
-`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Unipotent.Geometry`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Unipotent.Geometry`.
 -/
 
 public section
@@ -182,7 +188,7 @@ theorem isUnit_det_weightLeviLocalizedGenericMatrix (w : Fin N → ℤ) :
   rw [weightLeviLocalizedGenericMatrix, ← AlgHom.mapMatrix_apply, ← AlgHom.map_det]
   exact IsLocalization.Away.algebraMap_isUnit _
 
-/-- Block-diagonal evaluation on the bundled coordinate algebra of `GL_N`. -/
+/-- Block-diagonal evaluation on the bundled coordinate algebra of $`\operatorname{GL}_N`. -/
 private def weightLeviAmbientToCoordinateRing (w : Fin N → ℤ) :
     coordinateHopfAlgebra R N →ₐ[R] WeightLeviCoordinateRing R w :=
   (generalLinearToPoint N (Matrix.GeneralLinearGroup.mk''

@@ -9,23 +9,26 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Coordinate.Polynomial
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Descent
 public import TauCeti.Algebra.Coalgebra.Comodule.PointsAction
 
+set_option doc.verso true
+
 /-!
 # Extending polynomial general-linear representations to the matrix monoid
 
-A rational `GLₙ` representation extends uniquely to a rational matrix-monoid
+A rational $`\operatorname{GL}_n` representation extends uniquely to a rational matrix-monoid
 representation exactly when its coaction factors through polynomial matrix coordinates.
 For a finite-dimensional representation, this is equivalent to every entry of a
 coefficient matrix being polynomial. These are coactions on the actual coordinate
 bialgebras, so the extension satisfies both the unit and multiplication laws; a
-pointwise action of `GLₙ(k)` alone is insufficient, especially over finite fields.
+pointwise action of $`\operatorname{GL}_n(k)` alone is insufficient, especially over finite fields.
 
-The extension criterion uses `CoalgHom.existsUnique_comoduleFactor_iff` and the
-determinant-localization inclusion `GeneralLinear.polynomialCoordinateBialgHom`.
+The extension criterion uses {name}`CoalgHom.existsUnique_comoduleFactor_iff` and the
+determinant-localization inclusion
+{name (full := TauCeti.GeneralLinear.polynomialCoordinateBialgHom)}`GeneralLinear.polynomialCoordinateBialgHom`.
 The point-action comparison applies to every commutative value algebra.
 
 ## References
 
-* J. A. Green, *Polynomial Representations of GLₙ*, §1.
+* J. A. Green, _Polynomial Representations of GLₙ_, §1.
 -/
 
 public section
@@ -40,7 +43,7 @@ variable (k : Type*) [Field k] (n : ℕ)
 variable (M : Type*) [AddCommGroup M] [Module k M]
   [Comodule k (coordinateHopfAlgebra k n) M]
 
-/-- A rational `GLₙ` coaction extends uniquely to the matrix monoid if and only if
+/-- A rational $`\operatorname{GL}_n` coaction extends uniquely to the matrix monoid if and only if
 it takes values in polynomial matrix coordinates. This also applies to infinite modules. -/
 theorem existsUnique_matrixMonoidComodule_iff :
     (∃! σ : Comodule k (MatrixMonoid.coordinateBialgebra k (Fin n)) M,
@@ -50,9 +53,9 @@ theorem existsUnique_matrixMonoidComodule_iff :
         LinearMap.range ((polynomialCoordinateBialgHom k n).toCoalgHom.toLinearMap.lTensor M) :=
   CoalgHom.existsUnique_comoduleFactor_iff _ (polynomialCoordinateBialgHom_injective k n)
 
-/-- A finite rational `GLₙ` representation extends uniquely to the matrix monoid exactly
-when each entry of its coefficient matrix lies in the polynomial coordinate subalgebra.
-The criterion works with any finite basis, over every field and in size zero. -/
+/-- A finite rational $`\operatorname{GL}_n` representation extends uniquely to the matrix monoid
+exactly when each entry of its coefficient matrix lies in the polynomial coordinate subalgebra. The
+criterion works with any finite basis, over every field and in size zero. -/
 theorem existsUnique_matrixMonoidComodule_iff_coefficientMatrix
     {ι : Type*} [Finite ι] (b : Module.Basis ι k M) :
     (∃! σ : Comodule k (MatrixMonoid.coordinateBialgebra k (Fin n)) M,

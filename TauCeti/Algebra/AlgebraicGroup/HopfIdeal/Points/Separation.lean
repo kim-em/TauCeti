@@ -7,34 +7,37 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Order
 public import TauCeti.RingTheory.FiniteType.PointSeparation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recovering reduced closed subgroups from geometric points
 
-Let `H` be a commutative Hopf algebra over a field and fix an algebraically closed extension. A
-Hopf ideal `I` cuts out the subgroup of extension-valued points of `H` that vanish on `I`. If the
-quotient `H/I` is reduced and of finite type, its points separate functions, so this subgroup
-determines `I`.
+Let $`H` be a commutative Hopf algebra over a field and fix an algebraically closed extension. A
+Hopf ideal $`I` cuts out the subgroup of extension-valued points of $`H` that vanish on $`I`. If the
+quotient $`H/I` is reduced and of finite type, its points separate functions, so this subgroup
+determines $`I`.
 
-The order statement is contravariant: if every point cut out by `J` is also cut out by `I`, then
-`I ≤ J`, provided `H/J` is reduced and of finite type. Applying it in both directions shows that
+The order statement is contravariant: if every point cut out by $`J` is also cut out by $`I`, then
+$`I \le J`, provided $`H/J` is reduced and of finite type. Applying it in both directions shows that
 two reduced finite-type closed subgroups with the same points have the same defining Hopf ideal.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.le_of_quotientPointsSubgroup_le`: recover an inclusion of Hopf ideals from
-  the reverse inclusion of their algebraically closed point subgroups.
-* `TauCeti.HopfIdeal.eq_bot_of_quotientPointsSubgroup_eq_top`: a closed subgroup containing
+* {forward}`TauCeti.HopfIdeal.le_of_quotientPointsSubgroup_le`: recover an inclusion of Hopf ideals
+  from the reverse inclusion of their algebraically closed point subgroups.
+* {forward}`TauCeti.HopfIdeal.eq_bot_of_quotientPointsSubgroup_eq_top`: a closed subgroup containing
   all geometric points of a reduced finite-type affine group is the whole group.
-* `TauCeti.HopfIdeal.eq_of_quotientPointsSubgroup_eq`: reduced finite-type closed subgroups are
-  determined by their algebraically closed points.
-* `TauCeti.HopfIdeal.eq_of_le_of_isCocomm_of_maximal_points`: a maximal commutative subgroup
-  of geometric points rules out larger reduced commutative closed subgroups.
+* {forward}`TauCeti.HopfIdeal.eq_of_quotientPointsSubgroup_eq`: reduced finite-type closed subgroups
+  are determined by their algebraically closed points.
+* {forward}`TauCeti.HopfIdeal.eq_of_le_of_isCocomm_of_maximal_points`: a maximal commutative
+  subgroup of geometric points rules out larger reduced commutative closed subgroups.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Sections 1.d and 2.a.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Section 3.2.
+* J. S. Milne, _Algebraic Groups_ (2017), Sections 1.d and 2.a.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Section 3.2.
 
 This is the point-separation input for maximal tori. It allows pointwise centralizer calculations to
 determine reduced closed subgroup schemes.
@@ -57,7 +60,7 @@ variable {H : _root_.CommHopfAlgCat.{v} k} {I J : HopfIdeal k H}
 /-- Recover an inclusion of Hopf ideals from the reverse inclusion of their point subgroups.
 
 Only the quotient by the ideal on the right of the conclusion must be reduced and of finite
-type. Those hypotheses make its `K`-valued points separate functions. -/
+type. Those hypotheses make its {lean}`K`-valued points separate functions. -/
 theorem le_of_quotientPointsSubgroup_le
     [Algebra.FiniteType k (CommHopfAlgCat.quotient H J)]
     [IsReduced (CommHopfAlgCat.quotient H J)]

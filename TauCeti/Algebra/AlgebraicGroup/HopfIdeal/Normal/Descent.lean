@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Naturality
 
+set_option doc.verso true
+
 /-!
 # Descent of normal closed subgroups
 

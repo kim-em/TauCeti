@@ -6,30 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairs of points and the tensor ideal of a closed subgroup
 
-Let `H` be a commutative Hopf algebra, the coordinate ring of an affine group `G`, and let `I`
-be a Hopf ideal, cutting out the closed subgroup `V(I)`. The ideal `H ⊗ I` of `H ⊗ H` is the
-ideal of the closed subscheme `G × V(I)` of `G × G`. This file records that statement on
-points: a function on `G × G` lies in `H ⊗ I` exactly when it vanishes at every pair of points
-`(g, h)` with `h` in `V(I)`, over every commutative value algebra.
+Let $`H` be a commutative Hopf algebra, the coordinate ring of an affine group $`G`, and let $`I` be
+a Hopf ideal, cutting out the closed subgroup $`V(I)`. The ideal $`H \otimes I` of $`H \otimes H` is
+the ideal of the closed subscheme $`G \times V(I)` of $`G \times G`. This file records that
+statement on points: a function on $`G \times G` lies in $`H \otimes I` exactly when it vanishes at
+every pair of points $`(g, h)` with $`h` in $`V(I)`, over every commutative value algebra.
 
-A pair of points `g, h : H →ₐ[R] A` is the single point `Algebra.TensorProduct.productMap g h` of
-`H ⊗ H`, so vanishing at the pair is vanishing under the product map. The value algebra
-`H ⊗ (H ⧸ I)`, with its two universal points, already detects membership.
+A pair of points $`g, h`, two $`R`-algebra homomorphisms from $`H` to $`A`, is the single point
+$`\operatorname{productMap}(g, h)` of $`H \otimes H`, so vanishing at the pair is vanishing under
+the product map. The value algebra $`H \otimes (H / I)`, with its two universal points, already
+detects membership.
 
-This is the tool for translating a coordinate condition of the form `c♯(J) ⊆ H ⊗ I`, for a
-coordinate morphism `c♯ : H → H ⊗ H` such as conjugation or the commutator, into the statement
-that the corresponding operation maps `G × V(I)` into `V(J)` on points.
+This is the tool for translating a coordinate condition of the form
+$`c^\sharp(J) \subseteq H \otimes I`, for a coordinate morphism $`c^\sharp : H \to H \otimes H` such
+as conjugation or the commutator, into the statement that the corresponding operation maps
+$`G \times V(I)` into $`V(J)` on points.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.productMap_apply_eq_zero_of_mem_rightTensorIdeal`: a function in
-  `H ⊗ I` vanishes at every pair of points whose second member lies in `V(I)`.
-* `TauCeti.CommHopfAlgCat.mem_rightTensorIdeal_iff_forall_productMap_apply_eq_zero`: the
-  converse, tested over the value algebras in the universe of `H`.
+* {forward}`TauCeti.CommHopfAlgCat.productMap_apply_eq_zero_of_mem_rightTensorIdeal`: a function in
+  $`H \otimes I` vanishes at every pair of points whose second member lies in $`V(I)`.
+* {forward}`TauCeti.CommHopfAlgCat.mem_rightTensorIdeal_iff_forall_productMap_apply_eq_zero`: the
+  converse, tested over the value algebras in the universe of $`H`.
 -/
 
 public section
@@ -44,8 +49,8 @@ namespace CommHopfAlgCat
 
 variable {R : Type u} [CommRing R]
 
-/-- A function in the ideal `H ⊗ I` of `G × V(I)` vanishes at every pair of points whose second
-member lies in the closed subgroup `V(I)`. -/
+/-- A function in the ideal $`H \otimes I` of $`G \times V(I)` vanishes at every pair of points
+whose second member lies in the closed subgroup $`V(I)`. -/
 theorem productMap_apply_eq_zero_of_mem_rightTensorIdeal (H : _root_.CommHopfAlgCat.{v} R)
     (I : HopfIdeal R H) (A : CommAlgCat.{w} R)
     (g : HopfAlgebra.points (R := R) (H := H) A)
@@ -61,9 +66,9 @@ theorem productMap_apply_eq_zero_of_mem_rightTensorIdeal (H : _root_.CommHopfAlg
     simpa using (mem_quotientPointsSubgroup_iff H I A h).mp hh y (HopfIdeal.mem_toIdeal.mp hy)
   exact RingHom.mem_ker.mp (hker ht)
 
-/-- The ideal `H ⊗ I` of `G × V(I)` consists exactly of the functions that vanish at every pair
-of points whose second member lies in the closed subgroup `V(I)`. The single value algebra
-`H ⊗ (H ⧸ I)`, with its two universal points, already detects membership. -/
+/-- The ideal $`H \otimes I` of $`G \times V(I)` consists exactly of the functions that vanish at
+every pair of points whose second member lies in the closed subgroup $`V(I)`. The single value
+algebra $`H \otimes (H / I)`, with its two universal points, already detects membership. -/
 theorem mem_rightTensorIdeal_iff_forall_productMap_apply_eq_zero
     (H : _root_.CommHopfAlgCat.{v} R) (I : HopfIdeal R H) (t : TensorProduct R H H) :
     t ∈ Ideal.rightTensorIdeal (R := R) (A := H) I.toIdeal ↔

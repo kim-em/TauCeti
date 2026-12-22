@@ -7,18 +7,19 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Image.Properties
 public import TauCeti.Algebra.AlgebraicGroup.Smooth.GeometricallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of affine group images
 
-Let `f : H ⟶ K` be a morphism of commutative Hopf algebras over a field. Contravariantly,
-`f` represents a homomorphism from the affine group with coordinate algebra `K` to the one with
-coordinate algebra `H`. If the target ambient group is of finite type, its scheme-theoretic image
-has coordinate algebra
+Let $`f : H \longrightarrow K` be a morphism of commutative Hopf algebras over a field.
+Contravariantly, $`f` represents a homomorphism from the affine group with coordinate algebra $`K`
+to the one with coordinate algebra $`H`. If the target ambient group is of finite type, its
+scheme-theoretic image has coordinate algebra
 
-```text
-H / ker f.
-```
+$$`H / \ker f.`
 
 When the source group is smooth, its coordinate algebra is geometrically reduced. The image
 coordinate algebra embeds in the source coordinate algebra, so it is geometrically reduced as
@@ -32,13 +33,13 @@ separate quotient-closure argument; it is not asserted here.
 
 ## Main declaration
 
-* `TauCeti.smoothCommHopfAlgProperty.image`: a finite-type affine group image of a smooth affine
-  group is smooth.
+* {forward}`TauCeti.smoothCommHopfAlgProperty.image`: a finite-type affine group image of a smooth
+  affine group is smooth.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Sections 1 and 5.a.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Sections 11 and 16.
+* J. S. Milne, _Algebraic Groups_ (2017), Sections 1 and 5.a.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Sections 11 and 16.
 
 The binary-product step for the unipotent radical uses the scheme-theoretic image of multiplication
 from a semidirect product; this file supplies smoothness of that image once the source product is
@@ -58,12 +59,12 @@ namespace smoothCommHopfAlgProperty
 variable {k : Type u} [Field k]
 variable {H K : CommHopfAlgCat.{u} k}
 
-/-- **The scheme-theoretic image in a finite-type affine group of a smooth affine group is
-smooth.**
+/-- *The scheme-theoretic image in a finite-type affine group of a smooth affine group is
+smooth.*
 
-Here `f : H ⟶ K` is contravariant: `K` is the coordinate algebra of the source group, while
-`H` is the coordinate algebra of the ambient group. The finite-type hypothesis is therefore on
-`H`; it passes to `CommHopfAlgCat.image f = H / ker f`. -/
+Here $`f : H \longrightarrow K` is contravariant: {lean}`K` is the coordinate algebra of the source
+group, while {lean}`H` is the coordinate algebra of the ambient group. The finite-type hypothesis is
+therefore on {lean}`H`; it passes to {lean}`CommHopfAlgCat.image f`, the quotient $`H / \ker f`. -/
 theorem image [Algebra.FiniteType k H] (f : H ⟶ K)
     (hK : smoothCommHopfAlgProperty k K) :
     smoothCommHopfAlgProperty k (CommHopfAlgCat.image f) :=

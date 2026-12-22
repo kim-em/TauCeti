@@ -8,29 +8,37 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Coinvariants.FiniteType
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Exact
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Coinvariants.Takeuchi.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The short exact sequence of normal coinvariants
 
-For an affine group `G` over a field and a normal closed subgroup `N`, the inclusion of
-coinvariants and restriction to `N` form the coordinate Hopf algebra maps of a short exact
-sequence `1 → N → G → G/N → 1`. Neither `G` nor `N` needs to be reduced or of finite type, and
-the field need not be perfect. In characteristic `p` this covers `1 → μ_p → μ_{p²} → μ_p → 1`.
+For an affine group $`G` over a field and a normal closed subgroup $`N`, the inclusion of
+coinvariants and restriction to $`N` form the coordinate Hopf algebra maps of a short exact sequence
+$`1 \to N \to G \to G/N \to 1`. Neither $`G` nor $`N` needs to be reduced or of finite type, and the
+field need not be perfect. In characteristic $`p` this covers
+$`1 \to \mu_p \to \mu_{p^2} \to \mu_p \to 1`.
 
-This combines `faithfullyFlat_coinvariantsι`, `kernelHopfIdeal_coinvariantsι`,
-and `isShortExact_mkQuotient_kernelHopfIdeal`, without using fppf sheaves.
-The projection `G → G/N` is a torsor under `N`: the canonical map
-`H ⊗[H^{co H/I}] H → H ⊗ H/I`, the coordinate map of `G × N → G ×_{G/N} G`, `(g, n) ↦ (g, g n)`,
-is bijective (`TauCeti.HopfIdeal.IsNormal.canonicalMap_bijective`).
-When the subgroup is finite and central, the quotient projection is a central isogeny
-(`isCentralIsogeny_coinvariantsι`).
+This combines
+{name (full := TauCeti.CommHopfAlgCat.faithfullyFlat_coinvariantsι)}`faithfullyFlat_coinvariantsι`,
+{name (full := TauCeti.CommHopfAlgCat.kernelHopfIdeal_coinvariantsι)}`kernelHopfIdeal_coinvariantsι`,
+and
+{name (full := TauCeti.CommHopfAlgCat.isShortExact_mkQuotient_kernelHopfIdeal)}`isShortExact_mkQuotient_kernelHopfIdeal`,
+without using fppf sheaves. The projection $`G \to G/N` is a torsor under $`N`: the canonical map
+$`H \otimes_{H^{co H/I}} H \to H \otimes H/I`, the coordinate map of
+$`G \times N \to G \times_{G/N} G`, $`(g, n) \mapsto (g, g n)`, is bijective
+({name}`TauCeti.HopfIdeal.IsNormal.canonicalMap_bijective`). When the subgroup is finite and
+central, the quotient projection is a central isogeny
+({forward (full := TauCeti.CommHopfAlgCat.isCentralIsogeny_coinvariantsι)}`isCentralIsogeny_coinvariantsι`).
 
 ## References
 
-* M. Takeuchi, *A correspondence between Hopf ideals and sub-Hopf algebras*, Manuscripta Math.
-  **7** (1972), 251–270, Theorem 4.3.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §16.3.
-* J. S. Milne, *Algebraic Groups* (2017), §5.c.
+* M. Takeuchi, _A correspondence between Hopf ideals and sub-Hopf algebras_, Manuscripta Math.
+  *7* (1972), 251–270, Theorem 4.3.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §16.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §5.c.
 -/
 
 public section

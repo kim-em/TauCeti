@@ -9,32 +9,36 @@ public import TauCeti.Algebra.AlgebraicGroup.Connected.CommHopfAlgCat
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Coinvariants.FiniteType
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.ClosedImmersion
 import TauCeti.Algebra.AlgebraicGroup.Smooth.GeometricallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subgroups mapping isomorphically onto a quotient by a normal subgroup
 
-Let `G` be an affine group of finite type over a field `k`, let `N` be a normal closed subgroup,
-cut out by a normal Hopf ideal `I`, and let `T` be a closed subgroup of `G`, cut out by a Hopf
-ideal `J`. If the composite `T → G → G ⧸ N` has trivial scheme-theoretic kernel, then it is a
-closed immersion, by `CommHopfAlgCat.Hom.surjective_of_kernelHopfIdeal_eq_augmentation`. This
-file proves that if moreover `G` is smooth and geometrically connected, `T` is smooth and
-connected, and the Lie algebra of `T` has dimension at least that of `G ⧸ N`, then the composite
+Let $`G` be an affine group of finite type over a field $`k`, let $`N` be a normal closed subgroup,
+cut out by a normal Hopf ideal $`I`, and let $`T` be a closed subgroup of $`G`, cut out by a Hopf
+ideal $`J`. If the composite $`T \to G \to G / N` has trivial scheme-theoretic kernel, then it is a
+closed immersion, by {name}`CommHopfAlgCat.Hom.surjective_of_kernelHopfIdeal_eq_augmentation`. This
+file proves that if moreover $`G` is smooth and geometrically connected, $`T` is smooth and
+connected, and the Lie algebra of $`T` has dimension at least that of $`G / N`, then the composite
 is an isomorphism.
 
-Coordinate rings reverse arrows: `O(G ⧸ N)` is the Hopf subalgebra of right coinvariants, and
-the composite is the coordinate map `coinvariantsι ≫ mkQuotient G J`. The main case is
-`N = R_u(G)`, taking `I := unipotentRadicalDefiningIdeal G` and
-`hI := isNormal_unipotentRadicalDefiningIdeal G`.
+Coordinate rings reverse arrows: $`O(G / N)` is the Hopf subalgebra of right coinvariants, and the
+composite is the coordinate map
+$`\operatorname{coinvariants}\iota \gg \operatorname{mkQuotient}(G, J)`. The main case is
+$`N = R_u(G)`, taking $`I` to be the defining ideal of the unipotent radical of $`G` and $`hI` to be
+the proof that the defining ideal of the unipotent radical of $`G` is normal.
 
 ## Main declarations
 
-* `TauCeti.FiniteTypeCommHopfAlgCat.isIso_coinvariantsι_comp_mkQuotient`: if `G` and a subgroup
-  meeting `N` trivially are smooth and connected and the Lie dimension of the subgroup is at
-  least that of `G ⧸ N`, the subgroup maps isomorphically onto `G ⧸ N`.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.isIso_coinvariantsι_comp_mkQuotient`: if $`G` and a
+  subgroup meeting $`N` trivially are smooth and connected and the Lie dimension of the subgroup is
+  at least that of $`G / N`, the subgroup maps isomorphically onto $`G / N`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 5.34.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 5.34.
 -/
 
 public section
@@ -47,11 +51,12 @@ universe u
 
 variable {k : Type u} [Field k] (G : FiniteTypeCommHopfAlgCat.{u, u} k)
 
-/-- **A smooth connected subgroup meeting a normal subgroup `N` trivially, of Lie dimension at
-least that of `G ⧸ N`, maps isomorphically onto `G ⧸ N`**, for a smooth geometrically connected
-`G` over any field. If the Hopf ideal `J` cuts out a smooth connected subgroup `T`, the normal
-Hopf ideal `I` cuts out `N`, the composite `T → G → G ⧸ N` has trivial kernel, and the Lie
-algebra of `T` has dimension at least that of `G ⧸ N`, then the composite is an isomorphism. -/
+/-- *A smooth connected subgroup meeting a normal subgroup $`N` trivially, of Lie dimension at least
+that of $`G / N`, maps isomorphically onto $`G / N`*, for a smooth geometrically connected {lean}`G`
+over any field. If the Hopf ideal {lean}`J` cuts out a smooth connected subgroup $`T`, the normal
+Hopf ideal {lean}`I` cuts out $`N`, the composite $`T \to G \to G / N` has trivial kernel, and the
+Lie algebra of $`T` has dimension at least that of $`G / N`, then the composite is an isomorphism.
+-/
 theorem isIso_coinvariantsι_comp_mkQuotient [Algebra.Smooth k G]
     (hG : geometricallyConnectedCommHopfAlgProperty k G.obj) {I : HopfIdeal k G}
     (hI : I.IsNormal) {J : HopfIdeal k G}

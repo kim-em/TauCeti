@@ -10,18 +10,20 @@ public import TauCeti.Algebra.AlgebraicGroup.Hopf.ClassFunction.Descent
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Conjugation.Finite
 import TauCeti.Algebra.AlgebraicGroup.Representation.Embedding
 
+set_option doc.verso true
+
 /-!
 # Finiteness of restriction of class functions
 
-Let `G → H` be a morphism of affine groups over a field, with `H` of finite type. Suppose
-that over a field extension there is a diagonalizable group `D → G` on which restriction of
-class functions is injective, and that the composite `D → H` is a closed immersion. Then
-`C(H) → C(G)` is finite. For a maximal torus the injectivity condition is the injective
+Let $`G \to H` be a morphism of affine groups over a field, with $`H` of finite type. Suppose
+that over a field extension there is a diagonalizable group $`D \to G` on which restriction of
+class functions is injective, and that the composite $`D \to H` is a closed immersion. Then
+$`C(H) \to C(G)` is finite. For a maximal torus the injectivity condition is the injective
 half of Chevalley restriction.
 
 The proof uses the affine group embedding theorem
-`TauCeti.Comodule.exists_coordinateBialgHom_surjective` and the weight-integrality theorem
-`TauCeti.GeneralLinear.finite_classFunctionsMap_of_injective`.
+{name}`TauCeti.Comodule.exists_coordinateBialgHom_surjective` and the weight-integrality theorem
+{name}`TauCeti.GeneralLinear.finite_classFunctionsMap_of_injective`.
 
 ## References
 

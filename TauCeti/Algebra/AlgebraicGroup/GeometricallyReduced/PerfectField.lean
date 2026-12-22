@@ -8,26 +8,29 @@ module
 public import Mathlib.FieldTheory.Perfect
 public import TauCeti.Algebra.AlgebraicGroup.GeometricallyReduced.CommHopfAlgCat
 import TauCeti.RingTheory.TensorProduct.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric reducedness of affine groups over perfect fields
 
-Over a perfect field, a reduced algebra stays reduced after every field extension. For a
-commutative Hopf algebra this makes ordinary and geometric reducedness agree, with no finiteness
-or smoothness hypothesis. Over an imperfect field of characteristic `p` the two differ: for
-`a ∈ k` not a `p`-th power, the closed subgroup `x ^ p = a * y ^ p` of the plane `𝔾_a × 𝔾_a` has
-an integral coordinate ring, which acquires the nilpotent `x - b * y` once a `p`-th root `b` of
-`a` is adjoined.
+Over a perfect field, a reduced algebra stays reduced after every field extension. For a commutative
+Hopf algebra this makes ordinary and geometric reducedness agree, with no finiteness or smoothness
+hypothesis. Over an imperfect field of characteristic $`p` the two differ: for $`a \in k` not a
+$`p`-th power, the closed subgroup $`x^p = a \cdot y^p` of the plane
+$`\mathbb{G}_a \times \mathbb{G}_a` has an integral coordinate ring, which acquires the nilpotent
+$`x - b \cdot y` once a $`p`-th root $`b` of $`a` is adjoined.
 
 ## Main declarations
 
-* `TauCeti.geometricallyReducedCommHopfAlgProperty_iff_isReduced_of_perfectField`: over a
+* {forward}`TauCeti.geometricallyReducedCommHopfAlgProperty_iff_isReduced_of_perfectField`: over a
   perfect field, ordinary and geometric reducedness agree for commutative Hopf algebras.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 1.26 and Corollary 1.27.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 6.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 1.26 and Corollary 1.27.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 6.
 -/
 
 public section

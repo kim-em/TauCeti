@@ -13,52 +13,59 @@ public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Weight
 public import TauCeti.Algebra.AlgebraicGroup.UpperUnitriangular.Scheme
 public import TauCeti.RepresentationTheory.ClassicalGroups.DominantWeight
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.HighestWeight.Dominant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The weights of the leading minors on `GLₙ`
+# The weights of the leading minors on $`\operatorname{GL}_n`
 
-Let `B⁻` be the Borel subgroup of lower triangular matrices of `GLₙ`, the weight parabolic of a
-strictly increasing ranking `w` of the indices, let `B⁺` be the subgroup of upper triangular
-matrices and `U⁺` its subgroup of upper unitriangular matrices, over a commutative ring `R`. An
-integer vector `d` gives the character `χ_d : b ↦ ∏ᵢ bᵢᵢ ^ dᵢ` of `B⁻` and of `B⁺`. The module
-induced from `χ_d` is
+Let $`B^-` be the Borel subgroup of lower triangular matrices of $`\operatorname{GL}_n`, the weight
+parabolic of a strictly increasing ranking $`w` of the indices, let $`B^+` be the subgroup of upper
+triangular matrices and $`U^+` its subgroup of upper unitriangular matrices, over a commutative ring
+$`R`. An integer vector $`d` gives the character $`\chi_d : b \mapsto \prod_i b_{ii}^{d_i}` of
+$`B^-` and of $`B^+`. The module induced from $`\chi_d` is
 
-```text
+```
 ∇(d) = {F ∈ O(GLₙ) | F(b g) = χ_d(b) F(g) for b in B⁻},
 ```
 
-on which `GLₙ` acts by right translation (`GroupLike.leftWeightSubcomodule`). The condition is
-an identity of functions on `B⁻ × GLₙ`, the equation `(q ⊗ id) (Δ F) = χ_d ⊗ F` for the
-restriction `q : O(GLₙ) → O(B⁻)`: it holds for the points `b` and `g` with coefficients in every
-commutative `R`-algebra, not only in `R`. The point formulas below are identities of this kind.
+on which $`\operatorname{GL}_n` acts by right translation ({name}`GroupLike.leftWeightSubcomodule`).
+The condition is an identity of functions on $`B^- \times \operatorname{GL}_n`, the equation
+$`(q \otimes id) (\Delta F) = \chi_d \otimes F` for the restriction
+$`q : O(\operatorname{GL}_n) \to O(B^-)`: it holds for the points $`b` and $`g` with coefficients in
+every commutative $`R`-algebra, not only in $`R`. The point formulas below are identities of this
+kind.
 
-For a partition `c` and an integer `e`, the function `F = Δ_c · det ^ e`
-(`TauCeti.GeneralLinear.leadingMinorFunction`) satisfies `F(b g u) = χ_d(b) F(g) χ_d(u)` for
-`b` in `B⁻` and `u` in `B⁺`, where `d = c + e`. So it lies in `∇(d)`, it is a weight vector of
-weight `d` for `B⁺` under right translation, and it is fixed by `U⁺`, over every commutative
-ring. Every weakly decreasing `d` is of the form `c + e`, so over a nonzero ring `∇(d)` is nonzero
-for these `d`.
+For a partition $`c` and an integer $`e`, the function $`F = \Delta_c \cdot \det^e`
+({name}`TauCeti.GeneralLinear.leadingMinorFunction`) satisfies
+$`F(b g u) = \chi_d(b) F(g) \chi_d(u)` for $`b` in $`B^-` and $`u` in $`B^+`, where $`d = c + e`. So
+it lies in $`\nabla(d)`, it is a weight vector of weight $`d` for $`B^+` under right translation,
+and it is fixed by $`U^+`, over every commutative ring. Every weakly decreasing $`d` is of the form
+$`c + e`, so over a nonzero ring $`\nabla(d)` is nonzero for these $`d`.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.leadingMinorFunction_mem_leftWeightSubcomodule`: `F` lies in `∇(d)`.
-* `TauCeti.GeneralLinear.leadingMinorFunction_mem_rightWeightSubcomodule_weightGroupLike` and
-  `TauCeti.GeneralLinear.leadingMinorFunction_mem_rightWeightSubcomodule_one`: `F` has weight
-  `d` for `B⁺`, and it is fixed by `U⁺`.
-* `TauCeti.GeneralLinear.leadingMinorFunction_mem_weightSpace_diagonalTorus`: `F` has weight `d`
-  for the diagonal torus.
-* `TauCeti.DominantWeight.natCast_leadingMinorWeight_detShiftShape_add_detShift`: every dominant
-  weight of `GLₙ` is the weight of a product of leading principal minors, shifted by a constant.
-* `TauCeti.GeneralLinear.leftWeightSubcomodule_weightParabolicWeightGroupLike_ne_bot`: over a
-  nonzero ring, `∇(d)` is nonzero for a weakly decreasing `d`.
+* {forward}`TauCeti.GeneralLinear.leadingMinorFunction_mem_leftWeightSubcomodule`: $`F` lies in
+  $`\nabla(d)`.
+* {forward}`TauCeti.GeneralLinear.leadingMinorFunction_mem_rightWeightSubcomodule_weightGroupLike`
+  and {forward}`TauCeti.GeneralLinear.leadingMinorFunction_mem_rightWeightSubcomodule_one`: $`F` has
+  weight $`d` for $`B^+`, and it is fixed by $`U^+`.
+* {forward}`TauCeti.GeneralLinear.leadingMinorFunction_mem_weightSpace_diagonalTorus`: $`F` has
+  weight $`d` for the diagonal torus.
+* {forward}`TauCeti.DominantWeight.natCast_leadingMinorWeight_detShiftShape_add_detShift`: every
+  dominant weight of $`\operatorname{GL}_n` is the weight of a product of leading principal minors,
+  shifted by a constant.
+* {forward}`TauCeti.GeneralLinear.leftWeightSubcomodule_weightParabolicWeightGroupLike_ne_bot`: over
+  a nonzero ring, $`\nabla(d)` is nonzero for a weakly decreasing $`d`.
 
 ## References
 
-* E. Eischen, M. Harris, J.-S. Li and C. Skinner, *p-adic L-functions for unitary groups*,
-  Forum Math. Pi 8 (2020), Lemma 4.4.8, for the weight of the products `Δ_c` of leading principal
-  minors; the twist by `det ^ e` extends it from partitions to integer weights.
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., II.2.2 to II.2.6.
-* J. S. Milne, *Algebraic Groups* (2017), Definition 22.21 and Proposition 22.27.
+* E. Eischen, M. Harris, J.-S. Li and C. Skinner, _p-adic L-functions for unitary groups_, Forum
+  Math. Pi 8 (2020), Lemma 4.4.8, for the weight of the products $`\Delta_c` of leading principal
+  minors; the twist by $`\det^e` extends it from partitions to integer weights.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., II.2.2 to II.2.6.
+* J. S. Milne, _Algebraic Groups_ (2017), Definition 22.21 and Proposition 22.27.
 -/
 
 public section
@@ -67,10 +74,10 @@ open scoped TensorProduct
 
 namespace TauCeti.DominantWeight
 
-/-- **Dominant weights are weights of leading minors, twisted by the determinant.** A dominant
-weight `l` of `GLₙ` is the weight of the product of leading principal minors whose exponents come
-from the rows of its polynomial part `TauCeti.DominantWeight.detShiftShape`, shifted by its last
-entry `TauCeti.DominantWeight.detShift`. -/
+/-- *Dominant weights are weights of leading minors, twisted by the determinant.* A dominant weight
+{lean}`l` of $`\operatorname{GL}_n` is the weight of the product of leading principal minors whose
+exponents come from the rows of its polynomial part {name}`TauCeti.DominantWeight.detShiftShape`,
+shifted by its last entry {name}`TauCeti.DominantWeight.detShift`. -/
 theorem natCast_leadingMinorWeight_detShiftShape_add_detShift {n : ℕ}
     (l : DominantWeight n) (i : Fin n) :
     (leadingMinorWeight (leadingMinorExponent fun j : Fin n ↦ l.detShiftShape.rowLen j) i : ℤ) +
@@ -88,10 +95,11 @@ universe u
 
 variable (R : Type u) [CommRing R] {n : ℕ} {α : Type*} [LinearOrder α] {w : Fin n → α}
 
-/-- **Leading minors are induced functions.** Let `B⁻` be the Borel subgroup of lower triangular
-matrices of `GLₙ`, the weight parabolic of a strictly increasing ranking `w`. The function
-`F = Δ_c · det ^ e` satisfies `F(b g) = χ_d(b) F(g)` for `b` in `B⁻`, where `d = c + e` and
-`χ_d(b) = ∏ᵢ bᵢᵢ ^ dᵢ`: it lies in the module induced from the character `χ_d` of `B⁻`. -/
+/-- *Leading minors are induced functions.* Let $`B^-` be the Borel subgroup of lower triangular
+matrices of $`\operatorname{GL}_n`, the weight parabolic of a strictly increasing ranking {lean}`w`.
+The function $`F = \Delta_c \cdot \det^e` satisfies $`F(b g) = \chi_d(b) F(g)` for $`b` in $`B^-`,
+where $`d = c + e` and $`\chi_d(b) = \prod_i b_{ii}^{d_i}`: it lies in the module induced from the
+character $`\chi_d` of $`B^-`. -/
 theorem leadingMinorFunction_mem_leftWeightSubcomodule (hw : StrictMono w) (m : Fin n → ℕ)
     (e : ℤ) :
     leadingMinorFunction R m e ∈
@@ -106,10 +114,10 @@ theorem leadingMinorFunction_mem_leftWeightSubcomodule (hw : StrictMono w) (m : 
       (isLowerTriangular_map_weightParabolicCoordinateMap_genericMatrix R hw),
     val_weightParabolicWeightGroupLike_natCast, AlgHom.id_apply, BialgHom.coe_toAlgHom]
 
-/-- **The weight of the leading minors.** The function `F = Δ_c · det ^ e` on `GLₙ` satisfies
-`F(g b) = F(g) χ_d(b)` for `b` in the subgroup of upper triangular matrices, where `d = c + e`
-and `χ_d(b) = ∏ᵢ bᵢᵢ ^ dᵢ`: under right translation it is a weight vector of weight `d` for the
-upper triangular Borel subgroup. -/
+/-- *The weight of the leading minors.* The function $`F = \Delta_c \cdot \det^e` on
+$`\operatorname{GL}_n` satisfies $`F(g b) = F(g) \chi_d(b)` for $`b` in the subgroup of upper
+triangular matrices, where $`d = c + e` and $`\chi_d(b) = \prod_i b_{ii}^{d_i}`: under right
+translation it is a weight vector of weight $`d` for the upper triangular Borel subgroup. -/
 theorem leadingMinorFunction_mem_rightWeightSubcomodule_weightGroupLike (m : Fin n → ℕ) (e : ℤ) :
     leadingMinorFunction R m e ∈
       (UpperTriangular.weightGroupLike R n
@@ -122,9 +130,9 @@ theorem leadingMinorFunction_mem_rightWeightSubcomodule_weightGroupLike (m : Fin
       (UpperTriangular.isUpperTriangular_map_coordinateMap_genericMatrix R n),
     UpperTriangular.val_weightGroupLike_natCast, AlgHom.id_apply, BialgHom.coe_toAlgHom]
 
-/-- **Leading minors are fixed by the upper unitriangular subgroup.** The function
-`F = Δ_c · det ^ e` on `GLₙ` satisfies `F(g u) = F(g)` for `u` in the subgroup `U⁺` of upper
-unitriangular matrices. -/
+/-- *Leading minors are fixed by the upper unitriangular subgroup.* The function
+$`F = \Delta_c \cdot \det^e` on $`\operatorname{GL}_n` satisfies $`F(g u) = F(g)` for $`u` in the
+subgroup $`U^+` of upper unitriangular matrices. -/
 theorem leadingMinorFunction_mem_rightWeightSubcomodule_one (m : Fin n → ℕ) (e : ℤ) :
     leadingMinorFunction R m e ∈
       (1 : GroupLike R (UpperUnitriangular.coordinateHopfAlgebra R (Fin n))).rightWeightSubcomodule
@@ -142,9 +150,10 @@ theorem leadingMinorFunction_mem_rightWeightSubcomodule_one (m : Fin n → ℕ) 
   rwa [map_zpow, UpperUnitriangular.mapGroupLike_coordinateMap_determinantGroupLike, one_zpow,
     mul_one, ← leadingMinorFunction_def] at h'
 
-/-- **Products of leading minors are weight vectors of the diagonal torus.** In the regular
-representation of `GLₙ`, the function `F = Δ_c · det ^ e` has weight `d = c + e` for the diagonal
-torus: `F(g t) = F(g) ∏ᵢ tᵢ ^ dᵢ` for a diagonal matrix `t`. -/
+/-- *Products of leading minors are weight vectors of the diagonal torus.* In the regular
+representation of $`\operatorname{GL}_n`, the function $`F = \Delta_c \cdot \det^e` has weight
+$`d = c + e` for the diagonal torus: $`F(g t) = F(g) \prod_i t_i^{d_i}` for a diagonal matrix $`t`.
+-/
 theorem leadingMinorFunction_mem_weightSpace_diagonalTorus (m : Fin n → ℕ) (e : ℤ) :
     leadingMinorFunction R m e ∈ DiagonalizableGroup.weightSpace (coordinateHopfAlgebra R n)
       (diagonalTorusCoordinateMap (R := R) (N := n)).hom.toCoalgHom
@@ -155,10 +164,10 @@ theorem leadingMinorFunction_mem_weightSpace_diagonalTorus (m : Fin n → ℕ) (
   simp only [SplitTorus.toAdd_weightCharacter]
   exact leadingMinorFunction_mem_rightWeightSubcomodule_weightGroupLike R m e
 
-/-- **Induction from a dominant character is nonzero.** Over a nonzero ring, let `B⁻` be the
-Borel subgroup of lower triangular matrices of `GLₙ`, the weight parabolic of a strictly
-increasing ranking `w`. For a weakly decreasing integer vector `d`, the module induced from the
-character `b ↦ ∏ᵢ bᵢᵢ ^ dᵢ` of `B⁻` is nonzero. -/
+/-- *Induction from a dominant character is nonzero.* Over a nonzero ring, let $`B^-` be the Borel
+subgroup of lower triangular matrices of $`\operatorname{GL}_n`, the weight parabolic of a strictly
+increasing ranking {lean}`w`. For a weakly decreasing integer vector {lean}`d`, the module induced
+from the character $`b \mapsto \prod_i b_{ii}^{d_i}` of $`B^-` is nonzero. -/
 theorem leftWeightSubcomodule_weightParabolicWeightGroupLike_ne_bot [Nontrivial R]
     (hw : StrictMono w) {d : Fin n → ℤ} (hd : Antitone d) :
     (weightParabolicWeightGroupLike R hw.injective d).leftWeightSubcomodule

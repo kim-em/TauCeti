@@ -10,19 +10,22 @@ public import Mathlib.RingTheory.TensorProduct.MvPolynomial
 public import TauCeti.Algebra.AlgebraicGroup.Connected.CommHopfAlgCat
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Unipotent.Basic
 import TauCeti.LinearAlgebra.Matrix.LDU
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometry of weight-unipotent subgroup schemes
 
-For an integer weight `w i` on each coordinate of `GL_N`, the weight-unipotent subgroup has
-matrix entries fixed to the identity whenever `w i ≤ w j`. The remaining entries, indexed by
-pairs with `w j < w i`, are free polynomial coordinates. This file identifies its coordinate
-algebra with the polynomial algebra on those pairs.
+For an integer weight $`w(i)` on each coordinate of $`\operatorname{GL}_N`, the weight-unipotent
+subgroup has matrix entries fixed to the identity whenever $`w i \le w j`. The remaining entries,
+indexed by pairs with $`w(j) < w(i)`, are free polynomial coordinates. This file identifies its
+coordinate algebra with the polynomial algebra on those pairs.
 
-The presentation is obtained directly from the determinant localization defining `GL_N`. The
-generic weight-unipotent matrix is block triangular with identity diagonal blocks, so its
-determinant is one and polynomial evaluation extends across the localization. The defining
-quotient relations then give mutually inverse maps.
+The presentation is obtained directly from the determinant localization defining
+$`\operatorname{GL}_N`. The generic weight-unipotent matrix is block triangular with identity
+diagonal blocks, so its determinant is one and polynomial evaluation extends across the
+localization. The defining quotient relations then give mutually inverse maps.
 
 The polynomial presentation proves that the represented subgroup is smooth over every
 commutative base ring and geometrically connected over a field. A forthcoming pointwise
@@ -31,18 +34,18 @@ dynamic Levi decomposition.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.WeightUnipotentIndex`: the free matrix coordinates `w j < w i`.
-* `TauCeti.GeneralLinear.weightUnipotentCoordinateAlgEquiv`: the polynomial presentation of the
-  weight-unipotent coordinate algebra.
-* `TauCeti.GeneralLinear.instSmoothWeightUnipotentCoordinateHopfAlgebra`: smoothness over the
-  base ring.
-* `geometricallyConnectedCommHopfAlgProperty_weightUnipotentCoordinateHopfAlgebra`: geometric
-  connectedness over a field.
+* {forward}`TauCeti.GeneralLinear.WeightUnipotentIndex`: the free matrix coordinates $`w(j) < w(i)`.
+* {forward}`TauCeti.GeneralLinear.weightUnipotentCoordinateAlgEquiv`: the polynomial presentation of
+  the weight-unipotent coordinate algebra.
+* {forward}`TauCeti.GeneralLinear.instSmoothWeightUnipotentCoordinateHopfAlgebra`: smoothness over
+  the base ring.
+* {forward (full := TauCeti.GeneralLinear.geometricallyConnectedCommHopfAlgProperty_weightUnipotentCoordinateHopfAlgebra)}`geometricallyConnectedCommHopfAlgProperty_weightUnipotentCoordinateHopfAlgebra`:
+  geometric connectedness over a field.
 
 ## References
 
-* G. R. Kempf, *Instability in invariant theory*, Annals of Mathematics 108 (1978), §2.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 13.
+* G. R. Kempf, _Instability in invariant theory_, Annals of Mathematics 108 (1978), §2.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 13.
 -/
 
 public section
@@ -105,7 +108,7 @@ theorem weightUnipotentPolynomialGenericMatrix_det (w : Fin N → ℤ) :
       weightUnipotentPolynomialGenericMatrix_apply_of_le R w (OrderDual.toDual.injective h).le⟩
 
 /-- Polynomial evaluation extended across the determinant localization and the bundled
-coordinate algebra of `GL_N`. -/
+coordinate algebra of $`\operatorname{GL}_N`. -/
 private def weightUnipotentAmbientToPolynomial (w : Fin N → ℤ) :
     coordinateHopfAlgebra R N →ₐ[R] MvPolynomial (WeightUnipotentIndex w) R :=
   (generalLinearToPoint N (Matrix.GeneralLinearGroup.mk''
@@ -210,8 +213,8 @@ private theorem weightUnipotentPolynomialToQuotient_comp_quotientToPolynomial
         (quotient_genericMatrix_apply_of_le R w hle).symm
   exact DFunLike.congr_fun hcomp y
 
-/-- The weight-unipotent coordinate algebra is a polynomial algebra on the entries `X_ij` for
-which `w j < w i`. -/
+/-- The weight-unipotent coordinate algebra is a polynomial algebra on the entries $`X_{ij}` for
+which $`w(j) < w(i)`. -/
 noncomputable def weightUnipotentCoordinateAlgEquiv (w : Fin N → ℤ) :
     weightUnipotentCoordinateHopfAlgebra R w ≃ₐ[R]
       MvPolynomial (WeightUnipotentIndex w) R :=

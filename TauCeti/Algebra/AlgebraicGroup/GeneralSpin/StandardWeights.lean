@@ -10,61 +10,74 @@ public import TauCeti.Algebra.AlgebraicGroup.Symplectic.DiagonalTorus.StandardWe
 public import TauCeti.LinearAlgebra.RootSystem.ClassicalTypeD.StandardWeights
 import TauCeti.Algebra.Group.Pi.Lemmas
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard representations of the dual groups of the general spin groups
 
-The dual group of `GSpin_{2n+1}` is `GSp₂ₙ` (`TauCeti.flip_gspinOddRootDatum`) and that of
-`GSpin_{2n}` is `GSO₂ₙ` (`TauCeti.flip_gspinEvenRootDatum`). Both act on a `2n`-dimensional space
-preserving a form up to the multiplier `ε₀`, and their standard representations have, in the
-coordinates `X = ℤε₁ ⊕ ⋯ ⊕ ℤεₙ ⊕ ℤε₀` of their diagonal tori, the weights
+The dual group of $`\operatorname{GSpin}_{2n+1}` is $`\operatorname{GSp}_{2n}`
+({name}`TauCeti.flip_gspinOddRootDatum`) and that of $`\operatorname{GSpin}_{2n}` is
+$`\operatorname{GSO}_{2n}` ({name}`TauCeti.flip_gspinEvenRootDatum`). Both act on a
+$`2n`-dimensional space preserving a form up to the multiplier $`\varepsilon_0`, and their standard
+representations have, in the coordinates
+$`X = \mathbb{Z}\varepsilon_1 \oplus \cdots \oplus \mathbb{Z}\varepsilon_n \oplus \mathbb{Z}\varepsilon_0`
+of their diagonal tori, the weights
 
-`εᵢ` and `ε₀ - εᵢ`  (`1 ≤ i ≤ n`),
+$`\varepsilon_i` and $`\varepsilon_0 - \varepsilon_i`  ($`1 \le i \le n`),
 
-each once (`TauCeti.gspStandardWeights`, `TauCeti.gsoStandardWeights`). Both are the set
-`TauCeti.similitudeStandardWeights` of the characters `(eₐ, 0)` and `(-eₐ, 1)` of `(ι → ℤ) × ℤ`, on
-which the degree, the determinant and the description by norms are proved once for every finite
-`ι`; for `GSp₂ₙ` it is transported to finitely supported functions. These are cocharacters of
-the diagonal torus of `GSpin`, and `ε₀` is its central cocharacter `e₀∨`. Writing the
-characters of the dual torus as pairs `(y, m)`, the weights are those with `y` of norm one and
-`⟨Υ, (y, m)⟩ = 1`, where `Υ = 2ε₀ + ε₁ + ⋯ + εₙ` is the Clifford norm of `GSpin`
-(`TauCeti.gspinOddUpsilon`, `TauCeti.gspinEvenUpsilon`). The Weyl group permutes them: on the
-first factor it acts as the Weyl group of `Sp₂ₙ` or `SO_{2n}`, which preserves the norm, and
-`Υ` pairs to zero with every coroot of `GSpin`.
+each once ({forward}`TauCeti.gspStandardWeights`, {forward}`TauCeti.gsoStandardWeights`). Both are
+the set {forward}`TauCeti.similitudeStandardWeights` of the characters $`(e_a, 0)` and $`(-e_a, 1)`
+of $`(\iota \to \mathbb{Z}) \times \mathbb{Z}`, on which the degree, the determinant and the
+description by norms are proved once for every finite $`\iota`; for $`\operatorname{GSp}_{2n}` it is
+transported to finitely supported functions. These are cocharacters of the diagonal torus of
+$`\operatorname{GSpin}`, and $`\varepsilon_0` is its central cocharacter $`e_0\lor`. Writing the
+characters of the dual torus as pairs $`(y, m)`, the weights are those with $`y` of norm one and
+$`\langle\Upsilon, (y, m)\rangle = 1`, where
+$`\Upsilon = 2\varepsilon_0 + \varepsilon_1 + \cdots + \varepsilon_n` is the Clifford norm of
+$`\operatorname{GSpin}` ({name}`TauCeti.gspinOddUpsilon`, {name}`TauCeti.gspinEvenUpsilon`). The
+Weyl group permutes them: on the first factor it acts as the Weyl group of $`\operatorname{Sp}_{2n}`
+or $`\operatorname{SO}_{2n}`, which preserves the norm, and $`\Upsilon` pairs to zero with every
+coroot of $`\operatorname{GSpin}`.
 
-There are `2n` weights and they sum to `n ε₀`: the determinant of the standard representation of
-the dual group is the `n`-th power of the multiplier. Read at the Satake parameter of an
-unramified representation `π` of `GSpin`, at which `ε₀ = e₀∨` takes the value of the central
-character of `π` along `e₀∨`, this is the rule that the standard transfer of `π` has determinant
-`χ_π ^ n`; Satake parameters themselves are not constructed here. For `n = 1`, where
-`GSpin₂ = 𝔾ₘ × 𝔾ₘ`, the two weights `ε₁` and `ε₀ - ε₁` give the unordered pair `(σ, σ⁻¹ χ_π)`
-attached to a character of `GSpin₂`.
+There are $`2n` weights and they sum to $`n \varepsilon_0`: the determinant of the standard
+representation of the dual group is the $`n`-th power of the multiplier. Read at the Satake
+parameter of an unramified representation $`\pi` of $`\operatorname{GSpin}`, at which
+$`\varepsilon_0 = e_0\lor` takes the value of the central character of $`\pi` along $`e_0\lor`, this
+is the rule that the standard transfer of $`\pi` has determinant $`\chi_{\pi}^n`; Satake parameters
+themselves are not constructed here. For $`n = 1`, where
+$`\operatorname{GSpin}_2 = \mathbb{G}_m \times \mathbb{G}_m`, the two weights $`\varepsilon_1` and
+$`\varepsilon_0 - \varepsilon_1` give the unordered pair $`(\sigma, \sigma^{-1} \chi_{\pi})`
+attached to a character of $`\operatorname{GSpin}_2`.
 
 ## Main definitions
 
-* `TauCeti.similitudeStandardWeights`: the characters `(eₐ, 0)` and `(-eₐ, 1)` of `(ι → ℤ) × ℤ`.
-* `TauCeti.gspStandardWeights`: the weights `εᵢ`, `ε₀ - εᵢ` of the standard representation of
-  `GSp₂ₙ`.
-* `TauCeti.gsoStandardWeights`: the weights `εᵢ`, `ε₀ - εᵢ` of the standard representation of
-  `GSO₂ₙ`.
+* {forward}`TauCeti.similitudeStandardWeights`: the characters $`(e_a, 0)` and $`(-e_a, 1)` of
+  $`(\iota \to \mathbb{Z}) \times \mathbb{Z}`.
+* {forward}`TauCeti.gspStandardWeights`: the weights $`\varepsilon_i`,
+  $`\varepsilon_0 - \varepsilon_i` of the standard representation of $`\operatorname{GSp}_{2n}`.
+* {forward}`TauCeti.gsoStandardWeights`: the weights $`\varepsilon_i`,
+  $`\varepsilon_0 - \varepsilon_i` of the standard representation of $`\operatorname{GSO}_{2n}`.
 
 ## Main results
 
-* `TauCeti.mem_gspStandardWeights` and `TauCeti.mem_gsoStandardWeights`: the weights are
-  `(εₐ, 0)` and `(-εₐ, 1)`.
-* `TauCeti.mem_gspStandardWeights_iff_dotProduct_self_and_gspinOddUpsilon` and
-  `TauCeti.mem_gsoStandardWeights_iff_dotProduct_self_and_gspinEvenUpsilon`: the weights are the
-  characters whose first coordinate has norm one and which pair to `1` with `Υ`.
-* `TauCeti.weylGroup_smul_mem_gspStandardWeights_iff` and
-  `TauCeti.weylGroup_smul_mem_gsoStandardWeights_iff`: the Weyl groups permute the weights.
-* `TauCeti.card_gspStandardWeights` and `TauCeti.card_gsoStandardWeights`: the degree is `2n`.
-* `TauCeti.sum_gspStandardWeights` and `TauCeti.sum_gsoStandardWeights`: **the determinant is
-  `n ε₀`.**
+* {forward}`TauCeti.mem_gspStandardWeights` and {forward}`TauCeti.mem_gsoStandardWeights`: the
+  weights are $`(\varepsilon_a, 0)` and $`(-\varepsilon_a, 1)`.
+* {forward}`TauCeti.mem_gspStandardWeights_iff_dotProduct_self_and_gspinOddUpsilon` and
+  {forward}`TauCeti.mem_gsoStandardWeights_iff_dotProduct_self_and_gspinEvenUpsilon`: the weights
+  are the characters whose first coordinate has norm one and which pair to $`1` with $`\Upsilon`.
+* {forward}`TauCeti.weylGroup_smul_mem_gspStandardWeights_iff` and
+  {forward}`TauCeti.weylGroup_smul_mem_gsoStandardWeights_iff`: the Weyl groups permute the weights.
+* {forward}`TauCeti.card_gspStandardWeights` and {forward}`TauCeti.card_gsoStandardWeights`: the
+  degree is $`2n`.
+* {forward}`TauCeti.sum_gspStandardWeights` and {forward}`TauCeti.sum_gsoStandardWeights`: *the
+  determinant is $`n \varepsilon_0`.*
 
 ## References
 
-* M. Asgari, *Local L-functions for split spinor groups*, Canad. J. Math. 54 (2002), §2.
-* M. Asgari, F. Shahidi, *Generic transfer for general spin groups*, Duke Math. J. 132 (2006),
+* M. Asgari, _Local L-functions for split spinor groups_, Canad. J. Math. 54 (2002), §2.
+* M. Asgari, F. Shahidi, _Generic transfer for general spin groups_, Duke Math. J. 132 (2006),
   §§2–3.
 * Y. Cai, S. Friedberg, E. Kaplan, *Doubling constructions: local and global theory, with an
   application to global functoriality for non-generic cuspidal representations*, Ann. of Math.,
@@ -79,21 +92,25 @@ namespace TauCeti
 
 universe u
 
-/-! ### The weights `εₐ` and `ε₀ - εₐ` -/
+/-! ### The weights $`\varepsilon_a` and $`\varepsilon_0 - \varepsilon_a` -/
 
 section Similitude
 
 variable (ι : Type*) [Fintype ι] [DecidableEq ι]
 
-/-- The `2 |ι|` characters `(eₐ, 0)` and `(-eₐ, 1)` of `(ι → ℤ) × ℤ`. In the coordinates
-`ε₁, …, εₙ, ε₀` of the diagonal torus of the similitude groups `GSp₂ₙ` and `GSO₂ₙ`, with
-`ι` of size `n`, these are the weights `εₐ` and `ε₀ - εₐ` of the standard representation. -/
+/-- The $`2 |\iota|` characters $`(e_a, 0)` and $`(-e_a, 1)` of
+$`(\iota \to \mathbb{Z}) \times \mathbb{Z}`. In the coordinates
+$`\varepsilon_1, \ldots, \varepsilon_n, \varepsilon_0` of the diagonal torus of the similitude
+groups $`\operatorname{GSp}_{2n}` and $`\operatorname{GSO}_{2n}`, with {lean}`ι` of size $`n`, these
+are the weights $`\varepsilon_a` and $`\varepsilon_0 - \varepsilon_a` of the standard
+representation. -/
 def similitudeStandardWeights : Finset ((ι → ℤ) × ℤ) :=
   univ.image (Pi.single · 1) ×ˢ {0} ∪ univ.image (-Pi.single · 1) ×ˢ {1}
 
 variable {ι}
 
-/-- The weights `εₐ` and `ε₀ - εₐ` are the characters `(eₐ, 0)` and `(-eₐ, 1)`. -/
+/-- The weights $`\varepsilon_a` and $`\varepsilon_0 - \varepsilon_a` are the characters $`(e_a, 0)`
+and $`(-e_a, 1)`. -/
 theorem mem_similitudeStandardWeights {x : (ι → ℤ) × ℤ} :
     x ∈ similitudeStandardWeights ι ↔
       ∃ a, x = (Pi.single a 1, 0) ∨ x = (-Pi.single a 1, 1) := by
@@ -106,8 +123,8 @@ theorem mem_similitudeStandardWeights {x : (ι → ℤ) × ℤ} :
   · rintro ⟨a, ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩⟩
     exacts [.inl ⟨⟨a, rfl⟩, rfl⟩, .inr ⟨⟨a, rfl⟩, rfl⟩]
 
-/-- The weights `εₐ` and `ε₀ - εₐ` are the characters `(y, m)` with `y` of norm one and
-`y₁ + ⋯ + yₙ + 2m = 1`. -/
+/-- The weights $`\varepsilon_a` and $`\varepsilon_0 - \varepsilon_a` are the characters $`(y, m)`
+with $`y` of norm one and $`y_1 + \cdots + y_n + 2m = 1`. -/
 theorem mem_similitudeStandardWeights_iff_dotProduct_self_and_sum {x : (ι → ℤ) × ℤ} :
     x ∈ similitudeStandardWeights ι ↔ x.1 ⬝ᵥ x.1 = 1 ∧ ∑ a, x.1 a + 2 * x.2 = 1 := by
   obtain ⟨y, m⟩ := x
@@ -122,14 +139,14 @@ theorem mem_similitudeStandardWeights_iff_dotProduct_self_and_sum {x : (ι → �
     · simp only [Pi.neg_apply, sum_neg_distrib, Finset.sum_pi_single', mem_univ, ↓reduceIte] at hm
       exact ⟨a, .inr ⟨rfl, by omega⟩⟩
 
-/-- The characters `(eₐ, 0)` and `(-e_b, 1)`, the two halves of
-`TauCeti.similitudeStandardWeights`, are distinct: their second coordinates differ. -/
+/-- The characters $`(e_a, 0)` and $`(-e_b, 1)`, the two halves of
+{name}`TauCeti.similitudeStandardWeights`, are distinct: their second coordinates differ. -/
 private theorem disjoint_image_prod_zero_image_prod_one :
     Disjoint (univ.image (Pi.single · 1) ×ˢ {0} : Finset ((ι → ℤ) × ℤ))
       (univ.image (-Pi.single · 1) ×ˢ {1}) :=
   disjoint_product.2 (.inr (by simp))
 
-/-- There are `2 |ι|` weights `εₐ` and `ε₀ - εₐ`. -/
+/-- There are $`2 |\iota|` weights $`\varepsilon_a` and $`\varepsilon_0 - \varepsilon_a`. -/
 @[simp]
 theorem card_similitudeStandardWeights :
     #(similitudeStandardWeights ι) = 2 * Fintype.card ι := by
@@ -137,7 +154,8 @@ theorem card_similitudeStandardWeights :
   simp [card_image_of_injective _ (Pi.single_left_injective one_ne_zero),
     card_image_of_injective _ (neg_single_left_injective (one_ne_zero (α := ℤ))), two_mul]
 
-/-- The weights `εₐ` and `ε₀ - εₐ` sum to `|ι| ε₀`: the `εₐ` cancel. -/
+/-- The weights $`\varepsilon_a` and $`\varepsilon_0 - \varepsilon_a` sum to
+$`|\iota| \varepsilon_0`: the $`\varepsilon_a` cancel. -/
 @[simp]
 theorem sum_similitudeStandardWeights :
     ∑ x ∈ similitudeStandardWeights ι, x = Fintype.card ι • (0, 1) := by
@@ -150,11 +168,12 @@ end Similitude
 
 variable (n : ℕ)
 
-/-! ### The standard representation of `GSp₂ₙ` -/
+/-! ### The standard representation of $`\operatorname{GSp}_{2n}` -/
 
-/-- The weights `εᵢ` and `ε₀ - εᵢ` of the standard representation of `GSp₂ₙ`, the dual group of
-`GSpin_{2n+1}`, in the character lattice `(ULift (Fin n) →₀ ℤ) × ℤ` of its diagonal torus, the
-second factor being `ℤε₀`: the weights `TauCeti.similitudeStandardWeights`, transported from
+/-- The weights $`\varepsilon_i` and $`\varepsilon_0 - \varepsilon_i` of the standard representation
+of $`\operatorname{GSp}_{2n}`, the dual group of $`\operatorname{GSpin}_{2n+1}`, in the character
+lattice {lean}`(ULift (Fin n) →₀ ℤ) × ℤ` of its diagonal torus, the second factor being
+$`\mathbb{Z}\varepsilon_0`: the weights {name}`TauCeti.similitudeStandardWeights`, transported from
 functions to finitely supported functions. -/
 noncomputable def gspStandardWeights : Finset ((ULift.{u} (Fin n) →₀ ℤ) × ℤ) :=
   (similitudeStandardWeights (ULift.{u} (Fin n))).map
@@ -163,14 +182,15 @@ noncomputable def gspStandardWeights : Finset ((ULift.{u} (Fin n) →₀ ℤ) ×
 
 variable {n}
 
-/-- A character is in `TauCeti.gspStandardWeights` exactly when its coordinate function is in
-`TauCeti.similitudeStandardWeights`. -/
+/-- A character is in {name}`TauCeti.gspStandardWeights` exactly when its coordinate function is in
+{name}`TauCeti.similitudeStandardWeights`. -/
 theorem mem_gspStandardWeights_iff_mem_similitudeStandardWeights
     {x : (ULift.{u} (Fin n) →₀ ℤ) × ℤ} :
     x ∈ gspStandardWeights.{u} n ↔ (⇑x.1, x.2) ∈ similitudeStandardWeights (ULift.{u} (Fin n)) :=
   mem_map_equiv
 
-/-- The standard weights of `GSp₂ₙ` are the characters `(εₐ, 0)` and `(-εₐ, 1)`. -/
+/-- The standard weights of $`\operatorname{GSp}_{2n}` are the characters $`(\varepsilon_a, 0)` and
+$`(-\varepsilon_a, 1)`. -/
 theorem mem_gspStandardWeights {x : (ULift.{u} (Fin n) →₀ ℤ) × ℤ} :
     x ∈ gspStandardWeights.{u} n ↔
       ∃ a, x = (Finsupp.single a 1, 0) ∨ x = (-Finsupp.single a 1, 1) := by
@@ -179,8 +199,10 @@ theorem mem_gspStandardWeights {x : (ULift.{u} (Fin n) →₀ ℤ) × ℤ} :
     mem_similitudeStandardWeights, Prod.mk.injEq, ← DFunLike.coe_fn_eq, FunLike.coe_neg,
     Finsupp.coe_single]
 
-/-- **The standard weights of `GSp₂ₙ`** are the characters `(y, m)` with `y` of norm one that pair
-to `1` with the Clifford norm `Υ = 2ε₀ + ε₁ + ⋯ + εₙ` of `GSpin_{2n+1}`. -/
+/-- *The standard weights of $`\operatorname{GSp}_{2n}`* are the characters $`(y, m)` with $`y` of
+norm one that pair to $`1` with the Clifford norm
+$`\Upsilon = 2\varepsilon_0 + \varepsilon_1 + \cdots + \varepsilon_n` of
+$`\operatorname{GSpin}_{2n+1}`. -/
 theorem mem_gspStandardWeights_iff_dotProduct_self_and_gspinOddUpsilon
     {x : (ULift.{u} (Fin n) →₀ ℤ) × ℤ} :
     x ∈ gspStandardWeights.{u} n ↔
@@ -189,33 +211,35 @@ theorem mem_gspStandardWeights_iff_dotProduct_self_and_gspinOddUpsilon
     mem_similitudeStandardWeights_iff_dotProduct_self_and_sum,
     gspinOddRootDatum_toLinearMap_gspinOddUpsilon]
 
-/-- The character `εₐ` is a standard weight of `GSp₂ₙ`. -/
+/-- The character $`\varepsilon_a` is a standard weight of $`\operatorname{GSp}_{2n}`. -/
 @[simp]
 theorem single_mem_gspStandardWeights (a : ULift.{u} (Fin n)) :
     (Finsupp.single a 1, 0) ∈ gspStandardWeights.{u} n :=
   mem_gspStandardWeights.2 ⟨a, .inl rfl⟩
 
-/-- The character `ε₀ - εₐ` is a standard weight of `GSp₂ₙ`. -/
+/-- The character $`\varepsilon_0 - \varepsilon_a` is a standard weight of
+$`\operatorname{GSp}_{2n}`. -/
 @[simp]
 theorem neg_single_mem_gspStandardWeights (a : ULift.{u} (Fin n)) :
     (-Finsupp.single a 1, 1) ∈ gspStandardWeights.{u} n :=
   mem_gspStandardWeights.2 ⟨a, .inr rfl⟩
 
-/-- **The degree of the standard representation of `GSp₂ₙ` is `2n`.** -/
+/-- *The degree of the standard representation of $`\operatorname{GSp}_{2n}` is $`2n`.* -/
 @[simp]
 theorem card_gspStandardWeights : #(gspStandardWeights.{u} n) = 2 * n := by
   rw [gspStandardWeights, card_map, card_similitudeStandardWeights, Fintype.card_ulift,
     Fintype.card_fin]
 
-/-- **The standard representation of `GSp₂ₙ` has determinant `ε₀ ^ n`**: its weights sum to
-`n ε₀`, the `n`-th power of the multiplier. -/
+/-- *The standard representation of $`\operatorname{GSp}_{2n}` has determinant $`\varepsilon_0^n`*:
+its weights sum to $`n \varepsilon_0`, the {lean}`n`-th power of the multiplier. -/
 @[simp]
 theorem sum_gspStandardWeights : ∑ x ∈ gspStandardWeights.{u} n, x = n • (0, 1) := by
   rw [gspStandardWeights, sum_map, Equiv.coe_toEmbedding, LinearEquiv.coe_toEquiv, ← map_sum,
     sum_similitudeStandardWeights]
   simp
 
-/-- **The Weyl group of `GSp₂ₙ` permutes the weights of its standard representation.** -/
+/-- *The Weyl group of $`\operatorname{GSp}_{2n}` permutes the weights of its standard
+representation.* -/
 @[simp]
 theorem weylGroup_smul_mem_gspStandardWeights_iff (w : (gspRootDatum.{u} n).weylGroup)
     {x : (ULift.{u} (Fin n) →₀ ℤ) × ℤ} :
@@ -228,57 +252,64 @@ theorem weylGroup_smul_mem_gspStandardWeights_iff (w : (gspRootDatum.{u} n).weyl
     gspinOddRootDatum_toLinearMap_gspinOddUpsilon_coreflection]
   exact hx
 
-/-! ### The standard representation of `GSO₂ₙ` -/
+/-! ### The standard representation of $`\operatorname{GSO}_{2n}` -/
 
 variable (n) in
-/-- The weights `εᵢ` and `ε₀ - εᵢ` of the standard representation of `GSO₂ₙ`, the dual group of
-`GSpin_{2n}`, in the character lattice `(Fin n → ℤ) × ℤ` of its diagonal torus, the second factor
-being `ℤε₀`: the weights `TauCeti.similitudeStandardWeights` for `ι = Fin n`. -/
+/-- The weights $`\varepsilon_i` and $`\varepsilon_0 - \varepsilon_i` of the standard representation
+of $`\operatorname{GSO}_{2n}`, the dual group of $`\operatorname{GSpin}_{2n}`, in the character
+lattice {lean}`(Fin n → ℤ) × ℤ` of its diagonal torus, the second factor being
+$`\mathbb{Z}\varepsilon_0`: the weights {name}`TauCeti.similitudeStandardWeights` for
+{forward_lean}`ι = Fin n`. -/
 def gsoStandardWeights : Finset ((Fin n → ℤ) × ℤ) :=
   similitudeStandardWeights (Fin n)
 
 variable (n) in
-/-- The standard weights of `GSO₂ₙ` are the weights `TauCeti.similitudeStandardWeights` for
-`ι = Fin n`. -/
+/-- The standard weights of $`\operatorname{GSO}_{2n}` are the weights
+{name}`TauCeti.similitudeStandardWeights` for {forward_lean}`ι = Fin n`. -/
 theorem gsoStandardWeights_def : gsoStandardWeights n = similitudeStandardWeights (Fin n) :=
   (rfl)
 
-/-- The standard weights of `GSO₂ₙ` are the characters `(εₐ, 0)` and `(-εₐ, 1)`. -/
+/-- The standard weights of $`\operatorname{GSO}_{2n}` are the characters $`(\varepsilon_a, 0)` and
+$`(-\varepsilon_a, 1)`. -/
 theorem mem_gsoStandardWeights {x : (Fin n → ℤ) × ℤ} :
     x ∈ gsoStandardWeights n ↔ ∃ a, x = (Pi.single a 1, 0) ∨ x = (-Pi.single a 1, 1) :=
   mem_similitudeStandardWeights
 
-/-- **The standard weights of `GSO₂ₙ`** are the characters `(y, m)` with `y` of norm one that pair
-to `1` with the Clifford norm `Υ = 2ε₀ + ε₁ + ⋯ + εₙ` of `GSpin_{2n}`. -/
+/-- *The standard weights of $`\operatorname{GSO}_{2n}`* are the characters $`(y, m)` with $`y` of
+norm one that pair to $`1` with the Clifford norm
+$`\Upsilon = 2\varepsilon_0 + \varepsilon_1 + \cdots + \varepsilon_n` of
+$`\operatorname{GSpin}_{2n}`. -/
 theorem mem_gsoStandardWeights_iff_dotProduct_self_and_gspinEvenUpsilon {x : (Fin n → ℤ) × ℤ} :
     x ∈ gsoStandardWeights n ↔
       x.1 ⬝ᵥ x.1 = 1 ∧ (gspinEvenRootDatum n).toLinearMap (gspinEvenUpsilon n) x = 1 := by
   rw [gspinEvenRootDatum_toLinearMap_gspinEvenUpsilon]
   exact mem_similitudeStandardWeights_iff_dotProduct_self_and_sum
 
-/-- The character `εₐ` is a standard weight of `GSO₂ₙ`. -/
+/-- The character $`\varepsilon_a` is a standard weight of $`\operatorname{GSO}_{2n}`. -/
 @[simp]
 theorem single_mem_gsoStandardWeights (a : Fin n) : (Pi.single a 1, 0) ∈ gsoStandardWeights n :=
   mem_gsoStandardWeights.2 ⟨a, .inl rfl⟩
 
-/-- The character `ε₀ - εₐ` is a standard weight of `GSO₂ₙ`. -/
+/-- The character $`\varepsilon_0 - \varepsilon_a` is a standard weight of
+$`\operatorname{GSO}_{2n}`. -/
 @[simp]
 theorem neg_single_mem_gsoStandardWeights (a : Fin n) :
     (-Pi.single a 1, 1) ∈ gsoStandardWeights n :=
   mem_gsoStandardWeights.2 ⟨a, .inr rfl⟩
 
-/-- **The degree of the standard representation of `GSO₂ₙ` is `2n`.** -/
+/-- *The degree of the standard representation of $`\operatorname{GSO}_{2n}` is $`2n`.* -/
 @[simp]
 theorem card_gsoStandardWeights : #(gsoStandardWeights n) = 2 * n := by
   rw [gsoStandardWeights, card_similitudeStandardWeights, Fintype.card_fin]
 
-/-- **The standard representation of `GSO₂ₙ` has determinant `ε₀ ^ n`**: its weights sum to
-`n ε₀`, the `n`-th power of the multiplier. -/
+/-- *The standard representation of $`\operatorname{GSO}_{2n}` has determinant $`\varepsilon_0^n`*:
+its weights sum to $`n \varepsilon_0`, the {lean}`n`-th power of the multiplier. -/
 @[simp]
 theorem sum_gsoStandardWeights : ∑ x ∈ gsoStandardWeights n, x = n • (0, 1) := by
   rw [gsoStandardWeights, sum_similitudeStandardWeights, Fintype.card_fin]
 
-/-- **The Weyl group of `GSO₂ₙ` permutes the weights of its standard representation.** -/
+/-- *The Weyl group of $`\operatorname{GSO}_{2n}` permutes the weights of its standard
+representation.* -/
 @[simp]
 theorem weylGroup_smul_mem_gsoStandardWeights_iff (w : (gsoRootDatum n).weylGroup)
     {x : (Fin n → ℤ) × ℤ} :

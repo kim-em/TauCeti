@@ -14,43 +14,48 @@ import TauCeti.Algebra.AlgebraicGroup.Borel.Conjugation
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Conjugation.Basic
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Dynamic.Weight.Parabolic.Geometry
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.UpperTriangular.Borel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight parabolics of the general linear group are parabolic
 
-For integer weights `w` on the coordinates of `GL_N`, the weight parabolic `P(w)` consists of the
-invertible matrices whose `(i,j)` entry vanishes whenever `w i < w j`. This file shows that
-`P(w)` contains a conjugate of the upper-triangular subgroup by a permutation matrix, and hence
-that `P(w)` is a parabolic subgroup of `GL_N` over every field.
+For integer weights $`w` on the coordinates of $`\operatorname{GL}_N`, the weight parabolic $`P(w)`
+consists of the invertible matrices whose $`(i,j)` entry vanishes whenever $`w(i) < w(j)`. This file
+shows that $`P(w)` contains a conjugate of the upper-triangular subgroup by a permutation matrix,
+and hence that $`P(w)` is a parabolic subgroup of $`\operatorname{GL}_N` over every field.
 
-If `w ∘ τ` is antitone for a permutation `τ` of the coordinates, then conjugating an
-upper-triangular matrix by the permutation matrix of `τ` gives a matrix in `P(w)`. Such a
-permutation always exists: sort the weights in decreasing order. When `w` itself is antitone no
-permutation is needed, and `P(w)` contains the upper-triangular subgroup; these are the standard
-parabolics. Since `P(w)` is smooth, containing a conjugate of the upper-triangular Borel subgroup
+If $`w \circ \tau` is antitone for a permutation $`\tau` of the coordinates, then conjugating an
+upper-triangular matrix by the permutation matrix of $`\tau` gives a matrix in $`P(w)`. Such a
+permutation always exists: sort the weights in decreasing order. When $`w` itself is antitone no
+permutation is needed, and $`P(w)` contains the upper-triangular subgroup; these are the standard
+parabolics. Since $`P(w)` is smooth, containing a conjugate of the upper-triangular Borel subgroup
 makes it parabolic.
 
-By `TauCeti.GeneralLinear.Dynamic.parabolicDefiningHopfIdeal_weightCocharacter`, the weight
-parabolic is the dynamic parabolic `P(λ)` of the diagonal cocharacter `λ(t) = diag(t ^ w i)`, so
-these results say that `P(λ)` is parabolic for every diagonal cocharacter of `GL_N`.
+By {name}`TauCeti.GeneralLinear.Dynamic.parabolicDefiningHopfIdeal_weightCocharacter`, the weight
+parabolic is the dynamic parabolic $`P(\lambda)` of the diagonal cocharacter
+$`\lambda(t) = \operatorname{diag}(t^{w(i)})`, so these results say that $`P(\lambda)` is parabolic
+for every diagonal cocharacter of $`\operatorname{GL}_N`.
 
 ## Main declarations
 
-All declarations below are in the `TauCeti.GeneralLinear` namespace.
+All declarations below are in the TauCeti.GeneralLinear namespace.
 
-* `weightParabolicDefiningHopfIdeal_le_conjugate_upperTriangular_definingHopfIdeal`: if `w ∘ τ`
-  is antitone, the weight parabolic contains the conjugate of the upper-triangular subgroup by the
-  permutation matrix of `τ`.
-* `weightParabolicDefiningHopfIdeal_le_upperTriangular_definingHopfIdeal`: for antitone `w`, the
-  weight parabolic contains the upper-triangular subgroup.
-* `isParabolic_weightParabolicDefiningHopfIdeal` and
-  `isParabolicOverAlgClosed_weightParabolicDefiningHopfIdeal`: every weight parabolic is a
-  parabolic subgroup of `GL_N`.
+* {forward (full := TauCeti.GeneralLinear.weightParabolicDefiningHopfIdeal_le_conjugate_upperTriangular_definingHopfIdeal)}`weightParabolicDefiningHopfIdeal_le_conjugate_upperTriangular_definingHopfIdeal`:
+  if $`w \circ \tau` is antitone, the weight parabolic contains the conjugate of the
+  upper-triangular subgroup by the permutation matrix of $`\tau`.
+* {forward (full := TauCeti.GeneralLinear.weightParabolicDefiningHopfIdeal_le_upperTriangular_definingHopfIdeal)}`weightParabolicDefiningHopfIdeal_le_upperTriangular_definingHopfIdeal`:
+  for antitone $`w`, the weight parabolic contains the upper-triangular subgroup.
+* {forward (full := TauCeti.GeneralLinear.isParabolic_weightParabolicDefiningHopfIdeal)}`isParabolic_weightParabolicDefiningHopfIdeal`
+  and
+  {forward (full := TauCeti.GeneralLinear.isParabolicOverAlgClosed_weightParabolicDefiningHopfIdeal)}`isParabolicOverAlgClosed_weightParabolicDefiningHopfIdeal`:
+  every weight parabolic is a parabolic subgroup of $`\operatorname{GL}_N`.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §11.2.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 13 and §17.c.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §11.2.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 13 and §17.c.
 -/
 
 public section
@@ -65,10 +70,10 @@ noncomputable section
 
 variable (R : Type u) [CommRing R] {N : ℕ}
 
-/-- **Weight parabolics contain conjugates of the upper-triangular subgroup.** If `w ∘ τ` is
-antitone, the closed subgroup cut out by the weight-parabolic ideal of `w` contains the conjugate
-of the upper-triangular subgroup by the permutation matrix of `τ`. Containment of closed
-subgroups is the reversed inequality of Hopf ideals. -/
+/-- *Weight parabolics contain conjugates of the upper-triangular subgroup.* If $`w \circ \tau` is
+antitone, the closed subgroup cut out by the weight-parabolic ideal of {lean}`w` contains the
+conjugate of the upper-triangular subgroup by the permutation matrix of {lean}`τ`. Containment of
+closed subgroups is the reversed inequality of Hopf ideals. -/
 theorem weightParabolicDefiningHopfIdeal_le_conjugate_upperTriangular_definingHopfIdeal
     {w : Fin N → ℤ} {τ : Equiv.Perm (Fin N)} (hτ : Antitone (w ∘ τ)) :
     weightParabolicDefiningHopfIdeal R w ≤
@@ -108,8 +113,8 @@ theorem weightParabolicDefiningHopfIdeal_le_conjugate_upperTriangular_definingHo
       exact this.not_gt hw))
   simpa [g] using HopfIdeal.conjugate_mono g hle
 
-/-- **Standard weight parabolics contain the upper-triangular subgroup.** For an antitone weight
-`w`, every upper-triangular matrix lies in the weight parabolic of `w`. -/
+/-- *Standard weight parabolics contain the upper-triangular subgroup.* For an antitone weight
+{lean}`w`, every upper-triangular matrix lies in the weight parabolic of {lean}`w`. -/
 theorem weightParabolicDefiningHopfIdeal_le_upperTriangular_definingHopfIdeal
     {w : Fin N → ℤ} (hw : Antitone w) :
     weightParabolicDefiningHopfIdeal R w ≤ UpperTriangular.definingHopfIdeal R N := by
@@ -119,8 +124,8 @@ theorem weightParabolicDefiningHopfIdeal_le_upperTriangular_definingHopfIdeal
 
 variable (k : Type u) [Field k]
 
-/-- **Every weight parabolic of `GL_N` is a parabolic subgroup** over every field: it is smooth
-and contains a conjugate of the upper-triangular Borel subgroup. -/
+/-- *Every weight parabolic of $`\operatorname{GL}_N` is a parabolic subgroup* over every field: it
+is smooth and contains a conjugate of the upper-triangular Borel subgroup. -/
 theorem isParabolic_weightParabolicDefiningHopfIdeal (w : Fin N → ℤ) :
     HopfIdeal.IsParabolic k (coordinateHopfAlgebra k N) (weightParabolicDefiningHopfIdeal k w) :=
   ((UpperTriangular.isBorel_definingHopfIdeal k N).conjugate _).isParabolic.of_le
@@ -128,8 +133,8 @@ theorem isParabolic_weightParabolicDefiningHopfIdeal (w : Fin N → ℤ) :
       (Tuple.antitone_sortDesc w))
     (smoothCommHopfAlgProperty_weightParabolicCoordinateHopfAlgebra k w)
 
-/-- Over an algebraically closed field, every weight parabolic of `GL_N` is a parabolic
-subgroup. -/
+/-- Over an algebraically closed field, every weight parabolic of $`\operatorname{GL}_N` is a
+parabolic subgroup. -/
 theorem isParabolicOverAlgClosed_weightParabolicDefiningHopfIdeal [IsAlgClosed k]
     (w : Fin N → ℤ) :
     HopfIdeal.IsParabolicOverAlgClosed k

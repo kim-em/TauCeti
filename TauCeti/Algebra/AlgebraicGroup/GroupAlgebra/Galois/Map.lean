@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GroupAlgebra.Galois.Splitting
 public import TauCeti.Algebra.HopfAlgebra.Basic
 
+set_option doc.verso true
+
 /-!
 # Morphisms of descended group algebras
 
@@ -18,12 +20,12 @@ scalar extension agrees with the usual map of split group algebras under the spl
 isomorphisms. These are the coordinate morphisms needed to recover groups of multiplicative
 type, and in particular tori, functorially from their character groups.
 
-The split map is Mathlib's `MonoidAlgebra.mapDomainBialgHom`; only its descent is constructed
+The split map is Mathlib's {name}`MonoidAlgebra.mapDomainBialgHom`; only its descent is constructed
 here. No finite-generation or torsion-freeness assumption on the exponent groups is needed.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.23 and Appendix A.64.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.23 and Appendix A.64.
 -/
 
 public section
@@ -138,9 +140,9 @@ private theorem invariantsMap_comul (f : Representation.IntertwiningMap rho tau)
     groupAlgebraInvariantsComul_apply, coe_groupAlgebraInvariantsAlgHom]
   exact AlgHom.congr_fun (BialgHom.map_comp_comulAlgHom _) _
 
-/-- An equivariant map of exponent groups descends to a bialgebra morphism.
-Antipode compatibility is given by `BialgHom.map_antipode` and the simp lemma
-`BialgHomClass.map_antipode`. -/
+/-- An equivariant map of exponent groups descends to a bialgebra morphism. Antipode compatibility
+is given by {name (scope := "TauCeti.Algebra.HopfAlgebra.Basic")}`BialgHom.map_antipode` and the
+simp lemma {name}`BialgHomClass.map_antipode`. -/
 noncomputable def groupAlgebraInvariantsBialgHom (f : Representation.IntertwiningMap rho tau) :
     groupAlgebraInvariants rho →ₐc[k] groupAlgebraInvariants tau :=
   BialgHom.ofAlgHom (groupAlgebraInvariantsAlgHom f)

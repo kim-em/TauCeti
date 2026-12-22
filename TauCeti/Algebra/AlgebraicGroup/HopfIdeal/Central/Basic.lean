@@ -12,72 +12,74 @@ public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Augmentation
 import TauCeti.Algebra.Bialgebra.GroupLike.Evaluation
 import TauCeti.Algebra.Coalgebra.Cocommutative
 import TauCeti.RingTheory.Flat.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Central closed subgroup schemes
 
-A closed subgroup of the affine group scheme `Spec H` is cut out by a Hopf ideal `I`, and it is
-**central** when conjugating by its points does nothing. This file states that condition on `I`,
-in the same coordinate style as normality: the coordinate morphism of conjugation agrees with the
-second projection modulo `I ⊗ H`, the ideal of `V(I) × G`.
+A closed subgroup of the affine group scheme $`\operatorname{Spec} H` is cut out by a Hopf ideal
+$`I`, and it is *central* when conjugating by its points does nothing. This file states that
+condition on $`I`, in the same coordinate style as normality: the coordinate morphism of conjugation
+agrees with the second projection modulo $`I \otimes H`, the ideal of $`V(I) \times G`.
 
-The condition is proved equivalent to the functorial one, that every point of `V(I)` is a central
-point of `G` in the sense of `TauCeti.HopfAlgebra.IsCentralPoint`. As for normality, one value
-algebra suffices to detect it, namely `(H ⧸ I) ⊗[R] H`, which carries the tautological point of
-the subgroup together with the tautological point of the ambient group.
+The condition is proved equivalent to the functorial one, that every point of $`V(I)` is a central
+point of $`G` in the sense of {name}`TauCeti.HopfAlgebra.IsCentralPoint`. As for normality, one
+value algebra suffices to detect it, namely $`(H / I) \otimes_{R} H`, which carries the tautological
+point of the subgroup together with the tautological point of the ambient group.
 
 The main consequences record that the notion behaves as expected. Centrality is preserved by
 pullback along a bijective bialgebra morphism, a central Hopf ideal is normal, its closed subgroup
 has commutative point groups and cocommutative coordinate quotient, and the zero Hopf ideal — the
-one cutting out the whole group — is central exactly when `H` is cocommutative, that is, exactly
-when `G` is commutative.
+one cutting out the whole group — is central exactly when $`H` is cocommutative, that is, exactly
+when $`G` is commutative.
 
-Centrality is *upward* closed in the lattice of Hopf ideals, since a larger Hopf ideal cuts out a
+Centrality is _upward_ closed in the lattice of Hopf ideals, since a larger Hopf ideal cuts out a
 smaller closed subgroup. It is not closed downwards, so this file does not construct a smallest
-central Hopf ideal; the center `Z(G)` as a closed subgroup scheme needs the extra work of
-producing a Hopf ideal from the cocommutativity defect of `H`.
+central Hopf ideal; the center $`Z(G)` as a closed subgroup scheme needs the extra work of
+producing a Hopf ideal from the cocommutativity defect of $`H`.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.IsCentral`: centrality of a Hopf ideal, that is, of the closed subgroup
-  scheme it cuts out.
+* {forward}`TauCeti.HopfIdeal.IsCentral`: centrality of a Hopf ideal, that is, of the closed
+  subgroup scheme it cuts out.
 
 ## Main results
 
-* `TauCeti.CommHopfAlgCat.isCentral_iff_forall_isCentralPoint`: **a Hopf ideal is central exactly
-  when the points it cuts out are central points over every value algebra.**
-* `TauCeti.HopfIdeal.IsCentral.comapOfSurjective_of_bijective`: centrality is preserved by
+* {forward}`TauCeti.CommHopfAlgCat.isCentral_iff_forall_isCentralPoint`: *a Hopf ideal is central
+  exactly when the points it cuts out are central points over every value algebra.*
+* {forward}`TauCeti.HopfIdeal.IsCentral.comapOfSurjective_of_bijective`: centrality is preserved by
   pullback along a bijective bialgebra morphism.
-* `TauCeti.HopfIdeal.IsCentral.comap_of_injective`: over a commutative ring, the image of a central
-  closed subgroup under a schematically dominant homomorphism is central in the target when
-  the target coordinate algebra, source subgroup coordinate algebra, and image coordinate
-  algebra are flat. The proof
-  uses the conjugation-defect version of the tensor-kernel argument in
-  `TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Image`.
-* `TauCeti.HopfIdeal.IsCentral.map_of_surjective`: the intersection of a central closed subgroup
-  with a closed subgroup `S` is central in `S`.
-* `TauCeti.HopfIdeal.IsCentral.isNormal`: a central Hopf ideal is normal.
-* `TauCeti.HopfIdeal.isNormal_of_isCocomm`: every Hopf ideal of a cocommutative Hopf algebra is
-  normal.
-* `TauCeti.HopfIdeal.isNormal_of_groupLikeSetSpan_eq_top`: every Hopf ideal of a commutative Hopf
-  algebra spanned by its group-like elements is normal.
-* `TauCeti.HopfIdeal.IsCentral.isCocomm_quotient`: the coordinate Hopf algebra of a central
+* {forward}`TauCeti.HopfIdeal.IsCentral.comap_of_injective`: over a commutative ring, the image of a
+  central closed subgroup under a schematically dominant homomorphism is central in the target when
+  the target coordinate algebra, source subgroup coordinate algebra, and image coordinate algebra
+  are flat. The proof uses the conjugation-defect version of the tensor-kernel argument in
+  {module -checked}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Image`.
+* {forward}`TauCeti.HopfIdeal.IsCentral.map_of_surjective`: the intersection of a central closed
+  subgroup with a closed subgroup $`S` is central in $`S`.
+* {forward}`TauCeti.HopfIdeal.IsCentral.isNormal`: a central Hopf ideal is normal.
+* {forward}`TauCeti.HopfIdeal.isNormal_of_isCocomm`: every Hopf ideal of a cocommutative Hopf
+  algebra is normal.
+* {forward}`TauCeti.HopfIdeal.isNormal_of_groupLikeSetSpan_eq_top`: every Hopf ideal of a
+  commutative Hopf algebra spanned by its group-like elements is normal.
+* {forward}`TauCeti.HopfIdeal.IsCentral.isCocomm_quotient`: the coordinate Hopf algebra of a central
   closed subgroup is cocommutative.
-* `TauCeti.HopfIdeal.IsCentral.map_mkQuotient_comul_eq`: the quotient morphism by a central
+* {forward}`TauCeti.HopfIdeal.IsCentral.map_mkQuotient_comul_eq`: the quotient morphism by a central
   Hopf ideal is cocentral.
-* `TauCeti.HopfIdeal.isCentral_bot_iff_isCocomm`: the whole group is central exactly when the
-  coordinate Hopf algebra is cocommutative.
-* `TauCeti.CommHopfAlgCat.isCentral_augmentation`: the trivial subgroup is central.
+* {forward}`TauCeti.HopfIdeal.isCentral_bot_iff_isCocomm`: the whole group is central exactly when
+  the coordinate Hopf algebra is cocommutative.
+* {forward}`TauCeti.CommHopfAlgCat.isCentral_augmentation`: the trivial subgroup is central.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §1.k and §2.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 2.
+* J. S. Milne, _Algebraic Groups_ (2017), §1.k and §2.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 2.
 
 The coordinate condition is the conjugation-triviality criterion for a central closed subgroup,
 and mirrors the normality criterion of
-`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Basic`. The center `Z(G)`, constructed in
-`TauCeti.Algebra.AlgebraicGroup.Center.Basic`, is central in this sense.
+{module}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Basic`. The center $`Z(G)`, constructed in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Center.Basic`, is central in this sense.
 -/
 
 public section
@@ -93,12 +95,13 @@ namespace HopfIdeal
 variable {R : Type u} {H : Type v}
 variable [CommRing R] [CommRing H] [_root_.HopfAlgebra R H]
 
-/-- A Hopf ideal is **central** when the coordinate morphism of conjugation agrees with the
-inclusion of the acted-on variable modulo `I ⊗ H`.
+/-- A Hopf ideal is *central* when the coordinate morphism of conjugation agrees with the
+inclusion of the acted-on variable modulo $`I \otimes H`.
 
-The first tensor factor of `TauCeti.HopfAlgebra.conjugationAlgHom` is the conjugating variable,
-so the left tensor ideal is the ideal of `V(I) × G`: the condition says that conjugating an
-arbitrary point of `G` by a point of the closed subgroup `V(I)` leaves it unchanged. -/
+The first tensor factor of {name}`TauCeti.HopfAlgebra.conjugationAlgHom` is the conjugating
+variable, so the left tensor ideal is the ideal of $`V(I) \times G`: the condition says that
+conjugating an arbitrary point of $`G` by a point of the closed subgroup $`V(I)` leaves it
+unchanged. -/
 def IsCentral (I : HopfIdeal R H) : Prop :=
   ∀ x : H, HopfAlgebra.conjugationAlgHom (R := R) (H := H) x -
       Algebra.TensorProduct.includeRight x ∈ Ideal.leftTensorIdeal (R := R) (B := H) I.toIdeal
@@ -120,9 +123,9 @@ theorem isCentral_iSup_of_isCentral {ι : Sort*} {I : ι → HopfIdeal R H} {j :
     (hj : (I j).IsCentral) : (⨆ i, I i).IsCentral :=
   hj.mono (le_sSup (Set.mem_range_self j))
 
-/-- **The whole group is central exactly when its coordinate Hopf algebra is cocommutative.**
-The zero Hopf ideal cuts out all of `Spec H`, so its centrality says that conjugation is trivial,
-which for the convolution group of points is commutativity. -/
+/-- *The whole group is central exactly when its coordinate Hopf algebra is cocommutative.* The zero
+Hopf ideal cuts out all of $`\operatorname{Spec} H`, so its centrality says that conjugation is
+trivial, which for the convolution group of points is commutativity. -/
 theorem isCentral_bot_iff_isCocomm :
     (⊥ : HopfIdeal R H).IsCentral ↔ _root_.Coalgebra.IsCocomm R H := by
   rw [IsCentral, ← HopfAlgebra.commute_includeLeft_includeRight_iff_isCocomm R H,
@@ -195,8 +198,8 @@ theorem isCentralPoint_of_mem_quotientPointsSubgroup (H : _root_.CommHopfAlgCat.
     WithConv.ofConv_injective (AlgHom.ext hconj)
   exact (commute_iff_eq _ _).mpr (mul_inv_eq_iff_eq_mul.mp this)
 
-/-- If the points cut out by a Hopf ideal are central over the value algebra `(H ⧸ I) ⊗ H`, the
-Hopf ideal is central. That single test algebra suffices: it carries the tautological point of
+/-- If the points cut out by a Hopf ideal are central over the value algebra $`(H / I) \otimes H`,
+the Hopf ideal is central. That single test algebra suffices: it carries the tautological point of
 the closed subgroup together with the tautological point of the ambient group. -/
 private theorem isCentral_of_isCentralPoint (H : _root_.CommHopfAlgCat.{v} R)
     (I : HopfIdeal R H)
@@ -243,8 +246,8 @@ private theorem isCentral_of_isCentralPoint (H : _root_.CommHopfAlgCat.{v} R)
       Algebra.TensorProduct.productMap_right_apply, ← AlgHom.comp_apply, heval, hcomm]
   rwa [Ideal.ker_tensorProduct_map_quotient_id I.toIdeal] at hmem
 
-/-- **A Hopf ideal is central exactly when it cuts out central points over every value
-algebra.** -/
+/-- *A Hopf ideal is central exactly when it cuts out central points over every value
+algebra.* -/
 theorem isCentral_iff_forall_isCentralPoint (H : _root_.CommHopfAlgCat.{v} R)
     (I : HopfIdeal R H) :
     I.IsCentral ↔
@@ -260,7 +263,7 @@ theorem quotientPointsSubgroup_le_center (H : _root_.CommHopfAlgCat.{v} R)
   fun _ hg ↦ HopfAlgebra.mem_center.mpr
     (isCentralPoint_of_mem_quotientPointsSubgroup H I hI A hg)
 
-/-- **The trivial subgroup is central.** -/
+/-- *The trivial subgroup is central.* -/
 theorem isCentral_augmentation (H : _root_.CommHopfAlgCat.{v} R) :
     (HopfIdeal.augmentation R ↥H).IsCentral := by
   rw [isCentral_iff_forall_isCentralPoint]
@@ -306,7 +309,7 @@ theorem IsCentral.comapOfSurjective_of_bijective {H : Type v} {K : Type w}
   rw [← BialgEquiv.mapDomainMulEquiv_apply e, E.apply_symm_apply] at htransport
   exact htransport
 
-/-- **A central Hopf ideal is normal.** Its points commute with every point of the ambient group
+/-- *A central Hopf ideal is normal.* Its points commute with every point of the ambient group
 over the same value algebra, so they form a normal subgroup there, and normality of a Hopf ideal
 is detected pointwise. -/
 theorem IsCentral.isNormal {H : _root_.CommHopfAlgCat.{v} R} {I : HopfIdeal R H}
@@ -320,7 +323,7 @@ theorem IsCentral.isNormal {H : _root_.CommHopfAlgCat.{v} R} {I : HopfIdeal R H}
     rw [← hcom.eq, mul_assoc, mul_inv_cancel, mul_one]
   rwa [this]
 
-/-- **Every Hopf ideal of a cocommutative commutative Hopf algebra is normal.** Contravariantly,
+/-- *Every Hopf ideal of a cocommutative commutative Hopf algebra is normal.* Contravariantly,
 every closed subgroup of a commutative affine group is normal: the whole group is central, hence
 so is each of its closed subgroups. -/
 theorem isNormal_of_isCocomm {H : _root_.CommHopfAlgCat.{v} R} [_root_.Coalgebra.IsCocomm R H]
@@ -353,12 +356,12 @@ theorem IsCentral.isCocomm_quotient {H : _root_.CommHopfAlgCat.{v} R}
       (CommHopfAlgCat.quotientPointsSubgroup_le_center H I hI A
         (CommHopfAlgCat.quotientPointsHom_mem_quotientPointsSubgroup H I A _))).commute _).eq
 
-/-- **The quotient morphism by a central Hopf ideal is cocentral.** Applying it to the first
+/-- *The quotient morphism by a central Hopf ideal is cocentral.* Applying it to the first
 tensor factor of a comultiplication gives the same result as applying it to the first tensor
 factor of the flipped comultiplication.
 
-Geometrically, `z * g = g * z` for the tautological point `z` of the central closed subgroup and
-the tautological point `g` of the ambient group. -/
+Geometrically, $`z \cdot g = g \cdot z` for the tautological point $`z` of the central closed
+subgroup and the tautological point $`g` of the ambient group. -/
 theorem IsCentral.map_mkQuotient_comul_eq {H : _root_.CommHopfAlgCat.{v} R}
     {I : HopfIdeal R H} (hI : I.IsCentral) (x : H) :
     TensorProduct.map (CommHopfAlgCat.mkQuotient H I).hom.toLinearMap LinearMap.id
@@ -440,9 +443,9 @@ namespace HopfIdeal
 variable {R : Type u} [CommRing R] {H : Type v} {K : Type w}
 variable [CommRing H] [CommRing K] [HopfAlgebra R H] [HopfAlgebra R K]
 
-/-- The intersection of a central closed subgroup with a closed subgroup `S` is central in `S`.
-In coordinates, a closed immersion `S → G` is a surjective morphism of coordinate Hopf algebras,
-`N ∩ S` is cut out by the image of the Hopf ideal of `N`, and the image of a central Hopf ideal
+/-- The intersection of a central closed subgroup with a closed subgroup $`S` is central in $`S`.
+In coordinates, a closed immersion $`S \to G` is a surjective morphism of coordinate Hopf algebras,
+$`N \cap S` is cut out by the image of the Hopf ideal of $`N`, and the image of a central Hopf ideal
 along a surjective morphism of commutative Hopf algebras is central. -/
 theorem IsCentral.map_of_surjective {I : HopfIdeal R H} (hI : I.IsCentral)
     (g : H →ₐc[R] K) (hg : Function.Surjective g) : (I.map g).IsCentral := by

@@ -10,33 +10,38 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.PolynomialFunction
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.MvPolynomial
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Coordinate.Polynomial
 import TauCeti.LinearAlgebra.TensorProduct.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Coordinate functions on `GLₙ` and their values at points
+# Coordinate functions on $`\operatorname{GL}_n` and their values at points
 
-Evaluating at the points of `GL n k` turns an element of the coordinate Hopf algebra `O(GLₙ)`
-over a field `k` into a function `GL n k → k`. This file compares the two descriptions of
-regular functions on `GLₙ`.
+Evaluating at the points of $`\operatorname{GL}(n, k)` turns an element of the coordinate Hopf
+algebra $`O(\operatorname{GL}_n)` over a field $`k` into a function $`\operatorname{GL} n k \to k`.
+This file compares the two descriptions of regular functions on $`\operatorname{GL}_n`.
 
 * The functions obtained this way are exactly the rational functions
-  `TauCeti.Matrix.GeneralLinearGroup.rationalFunctions k n`, those of the form
-  `g ↦ P(g) / det(g)ᵐ` for a polynomial `P` in the matrix entries.
-* Over an infinite field the evaluation is injective: the points of `GL n k` separate the
-  elements of `O(GLₙ)`, and pairs of points separate the elements of `O(GLₙ) ⊗ O(GLₙ)`. This is
-  the Zariski density of the invertible matrices, `MvPolynomial.eq_of_eval_eq_on_gl`, read
-  through the determinant localization.
+  {name}`TauCeti.Matrix.GeneralLinearGroup.rationalFunctions` of $`k` and $`n`, those of the form
+  $`g \mapsto P(g) / \det(g)^m` for a polynomial $`P` in the matrix entries.
+* Over an infinite field the evaluation is injective: the points of $`\operatorname{GL}(n, k)`
+  separate the elements of $`O(\operatorname{GL}_n)`, and pairs of points separate the elements of
+  $`O(\operatorname{GL}_n) \otimes O(\operatorname{GL}_n)`. This is the Zariski density of the
+  invertible matrices, {name}`MvPolynomial.eq_of_eval_eq_on_gl`, read through the determinant
+  localization.
 
 Together these let identities between coordinate functions, such as the comultiplication of the
 matrix coefficients of a representation, be checked on matrices.
 
 ## Main results
 
-* `TauCeti.GeneralLinear.mem_rationalFunctions_iff_exists_generalLinearToPoint_apply_eq`: the
-  rational functions on `GL n k` are the evaluations of coordinate functions.
-* `TauCeti.GeneralLinear.eq_of_forall_generalLinearToPoint_apply_eq`: over an infinite field,
-  points of `GL n k` separate coordinate functions.
-* `TauCeti.GeneralLinear.tensor_eq_of_forall_lift_generalLinearToPoint_eq`: over an infinite
-  field, pairs of points of `GL n k` separate the tensor square of `O(GLₙ)`.
+* {forward}`TauCeti.GeneralLinear.mem_rationalFunctions_iff_exists_generalLinearToPoint_apply_eq`:
+  the rational functions on $`\operatorname{GL}(n, k)` are the evaluations of coordinate functions.
+* {forward}`TauCeti.GeneralLinear.eq_of_forall_generalLinearToPoint_apply_eq`: over an infinite
+  field, points of $`\operatorname{GL}(n, k)` separate coordinate functions.
+* {forward}`TauCeti.GeneralLinear.tensor_eq_of_forall_lift_generalLinearToPoint_eq`: over an
+  infinite field, pairs of points of $`\operatorname{GL}(n, k)` separate the tensor square of
+  $`O(\operatorname{GL}_n)`.
 -/
 
 public section
@@ -50,9 +55,10 @@ namespace GeneralLinear
 
 variable {k : Type*} [Field k] {n : ℕ}
 
-/-- **The rational functions on `GL n k` are the coordinate functions**: a function
-`f : GL n k → k` is a polynomial in the matrix entries divided by a power of the determinant
-exactly when it is evaluation at the points of `GL n k` of an element of `O(GLₙ)`. -/
+/-- *The rational functions on $`\operatorname{GL}(n, k)` are the coordinate functions*: a function
+$`f : \operatorname{GL} n k \to k` is a polynomial in the matrix entries divided by a power of the
+determinant exactly when it is evaluation at the points of $`\operatorname{GL}(n, k)` of an element
+of $`O(\operatorname{GL}_n)`. -/
 theorem mem_rationalFunctions_iff_exists_generalLinearToPoint_apply_eq
     {f : GL (Fin n) k → k} :
     f ∈ Matrix.GeneralLinearGroup.rationalFunctions k n ↔
@@ -78,9 +84,9 @@ theorem mem_rationalFunctions_iff_exists_generalLinearToPoint_apply_eq
       MvPolynomial.aeval_eq_eval] at h
     rw [mul_comm, h]
 
-/-- **Points of `GL n k` separate coordinate functions** over an infinite field: two elements of
-`O(GLₙ)` with the same value at every invertible matrix are equal. This is the Zariski density of
-`GL n k` in `GLₙ`. -/
+/-- *Points of $`\operatorname{GL}(n, k)` separate coordinate functions* over an infinite field: two
+elements of $`O(\operatorname{GL}_n)` with the same value at every invertible matrix are equal. This
+is the Zariski density of $`\operatorname{GL}(n, k)` in $`\operatorname{GL}_n`. -/
 theorem eq_of_forall_generalLinearToPoint_apply_eq [Infinite k]
     {x y : coordinateHopfAlgebra k n}
     (h : ∀ g : GL (Fin n) k,
@@ -96,9 +102,10 @@ theorem eq_of_forall_generalLinearToPoint_apply_eq [Infinite k]
     exact hg.symm
   rwa [hP0, map_zero, map_zero, ((isUnit_det_genericMatrix k n).pow m).mul_left_eq_zero] at hP
 
-/-- **Pairs of points of `GL n k` separate the tensor square of `O(GLₙ)`** over an infinite
-field: two tensors are equal when the pair `(g, g')` of invertible matrices, sending
-`x ⊗ y` to `x(g) y(g')`, takes the same value on both, for every such pair. -/
+/-- *Pairs of points of $`\operatorname{GL}(n, k)` separate the tensor square of
+$`O(\operatorname{GL}_n)`* over an infinite field: two tensors are equal when the pair $`(g, g')` of
+invertible matrices, sending $`x \otimes y` to $`x(g)\, y(g')`, takes the same value on both, for
+every such pair. -/
 theorem tensor_eq_of_forall_lift_generalLinearToPoint_eq [Infinite k]
     {s t : coordinateHopfAlgebra k n ⊗[k] coordinateHopfAlgebra k n}
     (h : ∀ g g' : GL (Fin n) k,

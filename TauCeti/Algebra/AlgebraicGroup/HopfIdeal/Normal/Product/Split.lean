@@ -7,36 +7,41 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Product.Basic
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Split extensions are semidirect products
 
-Let `G = Spec H` be an affine group over a commutative ring `R`, let `N ⊆ G` be the normal closed
-subgroup cut out by a normal Hopf ideal `I`, and let `T ⊆ G` be the closed subgroup cut out by a
-Hopf ideal `J`. Suppose `π : G → Q` is a homomorphism of affine groups (dually, a Hopf-algebra
-morphism `K ⟶ H`) whose kernel is `N`, and suppose that the composite `T → G → Q` is an
-isomorphism. Then multiplication `N ⋊ T → G` is an isomorphism of affine groups:
+Let $`G = \operatorname{Spec} H` be an affine group over a commutative ring $`R`, let
+$`N \subseteq G` be the normal closed subgroup cut out by a normal Hopf ideal $`I`, and let
+$`T \subseteq G` be the closed subgroup cut out by a Hopf ideal $`J`. Suppose $`\pi : G \to Q` is a
+homomorphism of affine groups (dually, a Hopf-algebra morphism $`K \longrightarrow H`) whose kernel
+is $`N`, and suppose that the composite $`T \to G \to Q` is an isomorphism. Then multiplication
+$`N \rtimes T \to G` is an isomorphism of affine groups:
 
-```text
+```
 G ≅ N ⋊ T.
 ```
 
-The proof is on points over every commutative `R`-algebra `A`, followed by Yoneda. If
-`u t = u' t'` with `u, u' ∈ N(A)` and `t, t' ∈ T(A)`, then `π(t) = π(t')`, since `π` kills
-`N(A)`; hence `t = t'` because `T(A) → Q(A)` is injective, and then `u = u'`. Given `g ∈ G(A)`,
-choose `t ∈ T(A)` with `π(t) = π(g)`; then `g t⁻¹` lies in the kernel `N(A)` of `π`, so `g` is
-a product `u t`.
+The proof is on points over every commutative $`R`-algebra $`A`, followed by Yoneda. If
+$`u t = u' t'` with $`u, u' \in N(A)` and $`t, t' \in T(A)`, then $`\pi(t) = \pi(t')`, since $`\pi`
+kills $`N(A)`; hence $`t = t'` because $`T(A) \to Q(A)` is injective, and then $`u = u'`. Given
+$`g \in G(A)`, choose $`t \in T(A)` with $`\pi(t) = \pi(g)`; then $`g t^{-1}` lies in the kernel
+$`N(A)` of $`\pi`, so $`g` is a product $`u t`.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.mapPointsFunctor_productMapOfNormal_app_bijective`: over a commutative
-  algebra `A` with `T(A) → Q(A)` bijective, multiplication `N(A) ⋊ T(A) → G(A)` is bijective.
-* `TauCeti.CommHopfAlgCat.isIso_productMapOfNormal_of_isIso`: multiplication `N ⋊ T → G` is an
-  isomorphism of affine groups.
+* {forward}`TauCeti.CommHopfAlgCat.mapPointsFunctor_productMapOfNormal_app_bijective`: over a
+  commutative algebra $`A` with $`T(A) \to Q(A)` bijective, multiplication
+  $`N(A) \rtimes T(A) \to G(A)` is bijective.
+* {forward}`TauCeti.CommHopfAlgCat.isIso_productMapOfNormal_of_isIso`: multiplication
+  $`N \rtimes T \to G` is an isomorphism of affine groups.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 2 (semidirect products).
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 2 (semidirect products).
 -/
 
 public section
@@ -57,8 +62,8 @@ variable {R : Type u} [CommRing R]
 variable {H K : _root_.CommHopfAlgCat.{u} R} (I J : HopfIdeal R H) (hI : I.IsNormal)
   (π : K ⟶ H)
 
-/-- The composite of multiplication `N ⋊ T → G` with the comparison isomorphism of
-`normalSemidirectProduct` is bijective on points over `A`, when `T(A) → Q(A)` is. -/
+/-- The composite of multiplication $`N \rtimes T \to G` with the comparison isomorphism of
+{name}`normalSemidirectProduct` is bijective on points over {lean}`A`, when $`T(A) \to Q(A)` is. -/
 private theorem mapPointsFunctor_productMapOfNormal_comp_app_bijective
     (hπ : kernelHopfIdeal π = I) (A : CommAlgCat.{u} R)
     (hbij : Function.Bijective ((mapPointsFunctor (π ≫ mkQuotient H J)).app A)) :
@@ -115,11 +120,11 @@ private theorem mapPointsFunctor_productMapOfNormal_comp_app_bijective
     refine ⟨e q, (hmul q).trans ?_⟩
     rw [hq₁, hq₂, MulEquiv.apply_symm_apply, MulEquiv.apply_symm_apply, hu, inv_mul_cancel_right]
 
-/-- **Split extensions are semidirect products, on points.** Let `I` be a normal Hopf ideal of
-`H` and `π : K ⟶ H` a Hopf-algebra morphism with kernel Hopf ideal `I`, so that `π` represents a
-homomorphism `G → Q` with kernel `N`. If the closed subgroup `T` cut out by `J` maps bijectively
-to `Q` on points over a commutative algebra `A`, then multiplication `N(A) ⋊ T(A) → G(A)` is
-bijective. -/
+/-- *Split extensions are semidirect products, on points.* Let {lean}`I` be a normal Hopf ideal of
+{lean}`H` and $`\pi : K \longrightarrow H` a Hopf-algebra morphism with kernel Hopf ideal {lean}`I`,
+so that {lean}`π` represents a homomorphism $`G \to Q` with kernel $`N`. If the closed subgroup $`T`
+cut out by {lean}`J` maps bijectively to $`Q` on points over a commutative algebra {lean}`A`, then
+multiplication $`N(A) \rtimes T(A) \to G(A)` is bijective. -/
 theorem mapPointsFunctor_productMapOfNormal_app_bijective (hπ : kernelHopfIdeal π = I)
     (A : CommAlgCat.{u} R)
     (hbij : Function.Bijective ((mapPointsFunctor (π ≫ mkQuotient H J)).app A)) :
@@ -134,10 +139,11 @@ theorem mapPointsFunctor_productMapOfNormal_app_bijective (hπ : kernelHopfIdeal
   rw [hcomp] at h
   exact (Function.Bijective.of_comp_iff _ hiso).1 h
 
-/-- **Split extensions are semidirect products.** Let `I` be a normal Hopf ideal of `H` and
-`π : K ⟶ H` a Hopf-algebra morphism with kernel Hopf ideal `I`, so that `π` represents a
-homomorphism `G → Q` with kernel `N`. If the closed subgroup `T` cut out by `J` maps
-isomorphically to `Q`, then multiplication `N ⋊ T → G` is an isomorphism of affine groups. -/
+/-- *Split extensions are semidirect products.* Let {lean}`I` be a normal Hopf ideal of {lean}`H`
+and $`\pi : K \longrightarrow H` a Hopf-algebra morphism with kernel Hopf ideal {lean}`I`, so that
+{lean}`π` represents a homomorphism $`G \to Q` with kernel $`N`. If the closed subgroup $`T` cut out
+by {lean}`J` maps isomorphically to $`Q`, then multiplication $`N \rtimes T \to G` is an isomorphism
+of affine groups. -/
 theorem isIso_productMapOfNormal_of_isIso (hπ : kernelHopfIdeal π = I)
     [IsIso (π ≫ mkQuotient H J)] : IsIso (productMapOfNormal H I J hI) := by
   have : IsIso (mapPointsFunctor.{u, u, u} (productMapOfNormal H I J hI)) := by

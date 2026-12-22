@@ -8,11 +8,13 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Naturality
 public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Reduction
 
+set_option doc.verso true
+
 /-!
 # Points of the reduction of an affine group
 
 A closed immersion cut out by nilpotents induces an isomorphism on points with values in
-any reduced algebra. In particular this applies to `TauCeti.HopfIdeal.reduction` whenever
+any reduced algebra. In particular this applies to {name}`TauCeti.HopfIdeal.reduction` whenever
 the reduction is a subgroup scheme. The resulting equivalence is natural in the value algebra.
 -/
 

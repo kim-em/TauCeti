@@ -9,38 +9,44 @@ public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.SemidirectProduct
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Categorical
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Image.Basic
 public import TauCeti.CategoryTheory.Monoidal.SemidirectProduct.Normal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products with a normal closed affine subgroup
 
-Let `I` and `J` be Hopf ideals in a commutative Hopf algebra `H`, with `I` normal. Conjugation
-of the subgroup defined by `J` on the normal subgroup defined by `I` equips their product scheme
-with a semidirect-product group structure, for which multiplication into `Spec H` is a group
-homomorphism. This file packages the corresponding coordinate Hopf-algebra morphism and defines
-the product subgroup as its scheme-theoretic image.
+Let $`I` and $`J` be Hopf ideals in a commutative Hopf algebra $`H`, with $`I` normal. Conjugation
+of the subgroup defined by $`J` on the normal subgroup defined by $`I` equips their product scheme
+with a semidirect-product group structure, for which multiplication into $`\operatorname{Spec} H` is
+a group homomorphism. This file packages the corresponding coordinate Hopf-algebra morphism and
+defines the product subgroup as its scheme-theoretic image.
 
 This is the multiplication-image object required by the maximal-dimension construction of the
 unipotent radical. Containment of both factors and normality are proved in
-`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Product.Properties`; connectedness, smoothness,
-and unipotence of the image remain subsequent steps.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Product.Properties`;
+connectedness, smoothness, and unipotence of the image remain subsequent steps.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.quotientNormalConjugation`: conjugation of one quotient subgroup on
-  a normal quotient subgroup.
-* `TauCeti.CommHopfAlgCat.normalSemidirectProduct`: the coordinate Hopf algebra of the
+* {forward}`TauCeti.CommHopfAlgCat.quotientNormalConjugation`: conjugation of one quotient subgroup
+  on a normal quotient subgroup.
+* {forward}`TauCeti.CommHopfAlgCat.normalSemidirectProduct`: the coordinate Hopf algebra of the
   resulting semidirect product.
-* `TauCeti.CommHopfAlgCat.productMapOfNormal`: the coordinate morphism dual to multiplication.
-  Composed with `normalSemidirectProductIso`, on points it is `(u, t) ↦ u * t`
-  (`TauCeti.CommHopfAlgCat.mapPointsFunctor_productMapOfNormal_comp_hom_app_grpObjPointsMulEquiv`).
-* `TauCeti.CommHopfAlgCat.productOfNormal`: the coordinate Hopf algebra of the product image.
-* `TauCeti.CommHopfAlgCat.productOfNormalGrpObjInclusion`: its categorical closed-subgroup
+* {forward}`TauCeti.CommHopfAlgCat.productMapOfNormal`: the coordinate morphism dual to
+  multiplication. Composed with
+  {forward (full := TauCeti.CommHopfAlgCat.normalSemidirectProductIso)}`normalSemidirectProductIso`,
+  on points it is $`(u, t) \mapsto u \cdot t`
+  ({forward}`TauCeti.CommHopfAlgCat.mapPointsFunctor_productMapOfNormal_comp_hom_app_grpObjPointsMulEquiv`).
+* {forward}`TauCeti.CommHopfAlgCat.productOfNormal`: the coordinate Hopf algebra of the product
+  image.
+* {forward}`TauCeti.CommHopfAlgCat.productOfNormalGrpObjInclusion`: its categorical closed-subgroup
   inclusion.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 6.42 and Sections 5.a, 6.a.
-* A. Borel, *Linear Algebraic Groups*, Proposition 14.4.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 6.42 and Sections 5.a, 6.a.
+* A. Borel, _Linear Algebraic Groups_, Proposition 14.4.
 
 This constructs the multiplication image needed for binary-product closure of connected normal
 smooth unipotent subgroup candidates.
@@ -107,7 +113,7 @@ theorem quotientPointsHom_quotientNormalConjugation_apply
 
 /-- The coordinate Hopf algebra of the semidirect product of a normal closed affine subgroup
 and another closed affine subgroup. Its underlying commutative algebra is
-`(H / I) ⊗[ R ] (H / J)`, and its Hopf structure records conjugation of the second subgroup
+$`(H / I) \otimes_{R} (H / J)`, and its Hopf structure records conjugation of the second subgroup
 on the first. -/
 noncomputable def normalSemidirectProduct
     (H : _root_.CommHopfAlgCat.{u} R) (I J : HopfIdeal R H)
@@ -227,7 +233,7 @@ private theorem grpObjMap_normalSemidirectMultiplicationCoordinateMap
   rw [CommHopfAlgCat.Hom.grpObjMap_unop_hom]
   exact normalSemidirectMultiplicationCoordinateMap_hom_toAlgHom H I J hI
 
-/-- After the canonical comparison, the represented group-object map of `productMapOfNormal`
+/-- After the canonical comparison, the represented group-object map of {name}`productMapOfNormal`
 is normal semidirect multiplication. -/
 theorem grpObjMap_productMapOfNormal
     (H : _root_.CommHopfAlgCat.{u} R) (I J : HopfIdeal R H)
@@ -242,7 +248,7 @@ theorem grpObjMap_productMapOfNormal
   rw [productMapOfNormal_comp_normalSemidirectProductIso_hom]
   exact grpObjMap_normalSemidirectMultiplicationCoordinateMap H I J hI
 
-/-- A Hopf-algebra morphism dual to normal semidirect multiplication sends a point `q` of the
+/-- A Hopf-algebra morphism dual to normal semidirect multiplication sends a point {lean}`q` of the
 semidirect product to the product of the images of its two coordinates under the quotient
 inclusions on points. -/
 theorem mapPointsFunctor_app_grpObjPointsMulEquiv_normalSemidirect
@@ -291,9 +297,9 @@ theorem mapPointsFunctor_app_grpObjPointsMulEquiv_normalSemidirect
           (CommHopfAlgCat.grpObj (quotient H J)))
       simpa only [Category.assoc] using congrArg₂ (· * ·) hleft hright
 
-/-- Multiplication from the normal semidirect product, `productMapOfNormal` composed with
-`normalSemidirectProductIso`, sends a pair `(u, t)` of points of the two factors to the product
-`u * t` of their inclusions into the ambient group. -/
+/-- Multiplication from the normal semidirect product, {name}`productMapOfNormal` composed with
+{name}`normalSemidirectProductIso`, sends a pair $`(u, t)` of points of the two factors to the
+product $`u \cdot t` of their inclusions into the ambient group. -/
 theorem mapPointsFunctor_productMapOfNormal_comp_hom_app_grpObjPointsMulEquiv
     (H : _root_.CommHopfAlgCat.{u} R) (I J : HopfIdeal R H) (hI : I.IsNormal)
     (A : CommAlgCat.{u} R)

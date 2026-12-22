@@ -11,48 +11,53 @@ import TauCeti.Algebra.AlgebraicGroup.BaseChange.Naturality
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Tensor
 import TauCeti.GroupTheory.Coset.Fiber
 import TauCeti.RingTheory.Norm.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generators of an extension of finite flat group schemes
 
-Let `1 → G₁ → G → G₂ → 1` be a short exact sequence of affine group schemes over `Spec R`, with
-`G₁` and `G₂` finite flat over `R` and `G` finite over `R`. In coordinate Hopf algebras it is a pair
-of morphisms `p : O(G₂) ⟶ O(G)` and `i : O(G) ⟶ O(G₁)` with
-`TauCeti.CommHopfAlgCat.IsShortExact p i`. Let
-`1 → A₁ → A → A₂ → 1` be a short exact sequence of finite groups, given by `j : A₁ →* A` and
-`q : A →* A₂`, and let `φ₁ : A₁ →* G₁(R)`, `φ : A →* G(R)` and `φ₂ : A₂ →* G₂(R)` be compatible
-homomorphisms to the points. This file proves Katz–Mazur 1.11.3: if `φ₁` is an `A₁`-generator of
-`G₁` and `φ₂` is an `A₂`-generator of `G₂`, then `φ` is an `A`-generator of `G`
-(`TauCeti.IsAGenerator.of_isShortExact`). No hypothesis is placed on `R`; in particular the orders
-of the groups need not be invertible, which is the case of interest for Drinfeld level structures.
-The converse is false in general (Katz–Mazur 1.11.4–1.11.5,
-`TauCeti.RootsOfUnityGroup.exists_not_isAGenerator`).
+Let $`1 \to G_1 \to G \to G_2 \to 1` be a short exact sequence of affine group schemes over
+$`\operatorname{Spec} R`, with $`G_1` and $`G_2` finite flat over $`R` and $`G` finite over $`R`. In
+coordinate Hopf algebras it is a pair of morphisms $`p : O(G_2) \longrightarrow O(G)` and
+$`i : O(G) \longrightarrow O(G_1)` with {name}`TauCeti.CommHopfAlgCat.IsShortExact` for $`p` and
+$`i`. Let $`1 \to A_1 \to A \to A_2 \to 1` be a short exact sequence of finite groups, given by
+$`j : A_1 \to A` and $`q : A \to A_2`, and let $`\varphi_1 : A_1 \to G_1(R)`,
+$`\varphi : A \to G(R)` and $`\varphi_2 : A_2 \to G_2(R)` be compatible homomorphisms to the points.
+This file proves Katz–Mazur 1.11.3: if $`\varphi_1` is an $`A_1`-generator of $`G_1` and
+$`\varphi_2` is an $`A_2`-generator of $`G_2`, then $`\varphi` is an $`A`-generator of $`G`
+({forward}`TauCeti.IsAGenerator.of_isShortExact`). No hypothesis is placed on $`R`; in particular
+the orders of the groups need not be invertible, which is the case of interest for Drinfeld level
+structures. The converse is false in general (Katz–Mazur 1.11.4–1.11.5,
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.RootsOfUnity.Generator")}`TauCeti.RootsOfUnityGroup.exists_not_isAGenerator`).
 
 ## Main results
 
-* `TauCeti.IsAGenerator.of_isShortExact`: an `A₁`-generator of `G₁` and a compatible
-  `A₂`-generator of `G₂` give an `A`-generator of `G`.
+* {forward}`TauCeti.IsAGenerator.of_isShortExact`: an $`A_1`-generator of $`G_1` and a compatible
+  $`A_2`-generator of $`G_2` give an $`A`-generator of $`G`.
 
 ## Implementation notes
 
-The proof is transitivity of the norm. The quotient map `G → G₂` is finite and faithfully flat,
-hence finite locally free (`TauCeti.CommHopfAlgCat.IsShortExact.moduleProjective`), and
-`Norm_{G/R} = Norm_{G₂/R} ∘ Norm_{G/G₂}`
-(`Algebra.norm_projectiveNorm`). The full set of sections `φ₂` evaluates `Norm_{G₂/R}`. Pulled
-back to `G`, the norm `Norm_{G/G₂}(b)` is the norm along the first projection of the kernel pair
-`G ×_{G₂} G ≅ G × G₁` (`TauCeti.CommHopfAlgCat.kernelPairTensorEquiv`) of the pullback of `b` by
-the second projection, which the full set of sections `φ₁` evaluates as the product of the
-translates of `b` by the points `φ₁ a₁`. Taking
-values at `φ a` for one `a` above each element of `A₂` gives the product of `b` over all the points
-`φ (a * j a₁)`, that is over all of `A`. Since a full set of sections is defined by this identity
-after every base change, the argument is run after an arbitrary base change `R → T`, using
-`TauCeti.CommHopfAlgCat.IsShortExact.baseChange`. Localizing `T` at its maximal ideals makes the
-finite flat coordinate algebras free, so the result does not require global bases. In fact only
-the finiteness of `G` and the finite flatness of `G₁` and `G₂` are needed in the statement.
+The proof is transitivity of the norm. The quotient map $`G \to G_2` is finite and faithfully flat,
+hence finite locally free ({name}`TauCeti.CommHopfAlgCat.IsShortExact.moduleProjective`), and
+$`\operatorname{Norm}_{G/R} = \operatorname{Norm}_{G_2/R} \circ \operatorname{Norm}_{G/G_2}`
+({name}`Algebra.norm_projectiveNorm`). The full set of sections $`\varphi_2` evaluates
+$`\operatorname{Norm}_{G_2/R}`. Pulled back to $`G`, the norm $`\operatorname{Norm}_{G/G_2}(b)` is
+the norm along the first projection of the kernel pair $`G \times_{G_2} G \cong G \times G_1`
+({name}`TauCeti.CommHopfAlgCat.kernelPairTensorEquiv`) of the pullback of $`b` by the second
+projection, which the full set of sections $`\varphi_1` evaluates as the product of the translates
+of $`b` by the points $`\varphi_1 a_1`. Taking values at $`\varphi a` for one $`a` above each
+element of $`A_2` gives the product of $`b` over all the points $`\varphi(a \cdot j(a_1))`, that is
+over all of $`A`. Since a full set of sections is defined by this identity after every base change,
+the argument is run after an arbitrary base change $`R \to T`, using
+{name}`TauCeti.CommHopfAlgCat.IsShortExact.baseChange`. Localizing $`T` at its maximal ideals makes
+the finite flat coordinate algebras free, so the result does not require global bases. In fact only
+the finiteness of $`G` and the finite flatness of $`G_1` and $`G_2` are needed in the statement.
 
 ## References
 
-* N. M. Katz, B. Mazur, *Arithmetic Moduli of Elliptic Curves*, Annals of Mathematics Studies
+* N. M. Katz, B. Mazur, _Arithmetic Moduli of Elliptic Curves_, Annals of Mathematics Studies
   108, Princeton University Press, 1985, 1.11.3.
 -/
 
@@ -68,8 +73,9 @@ universe u v
 
 variable {R : Type u} [CommRing R] {Q G N : _root_.CommHopfAlgCat.{v} R} {p : Q ⟶ G} {i : G ⟶ N}
 
-/-- The value of a point `f` of `G` at the translate of `b` by the point `s ∘ i` of `G` coming from
-a point `s` of `N` is the value of the convolution `f * (s ∘ i)` at `b`. -/
+/-- The value of a point {lean}`f` of {lean}`G` at the translate of {lean}`b` by the point
+$`s \circ i` of {lean}`G` coming from a point {lean}`s` of {lean}`N` is the value of the convolution
+$`f \cdot (s \circ i)` at {lean}`b`. -/
 private theorem apply_sectionBaseChange_map_comul (f : G →ₐ[R] R) (s : N →ₐ[R] R) (b : G) :
     f (s.sectionBaseChange G
         (Algebra.TensorProduct.map (AlgHom.id R G) i.hom.toAlgHom (Coalgebra.comul (R := R) b))) =
@@ -83,8 +89,8 @@ variable {A₁ A A₂ : Type*} [Group A₁] [Group A] [Group A₂] [Fintype A₁
   {j : A₁ →* A} {q : A →* A₂} {φ₁ : A₁ →* WithConv (N →ₐ[R] R)} {φ : A →* WithConv (G →ₐ[R] R)}
   {φ₂ : A₂ →* WithConv (Q →ₐ[R] R)}
 
-/-- Katz–Mazur 1.11.3 without base change: the norm of a function `b` on `G` over `R` is the
-product of its values at the points `φ a`. -/
+/-- Katz–Mazur 1.11.3 without base change: the norm of a function {lean}`b` on {lean}`G` over
+{lean}`R` is the product of its values at the points $`\varphi a`. -/
 private theorem norm_eq_prod_of_isShortExact [Module.Free R Q] [Module.Finite R Q]
     [Module.Free R G] [Module.Finite R G] [Module.Free R N] [Module.Finite R N]
     (h : IsShortExact p i) (hj : Function.Injective j) (hq : Function.Surjective q)
@@ -137,13 +143,15 @@ private theorem norm_eq_prod_of_isShortExact [Module.Free R Q] [Module.Finite R 
   exact Fintype.prod_equiv
     ((MonoidHom.ofInjective hj).trans (MulEquiv.subgroupCongr hjq.symm)).toEquiv _ _ fun _ ↦ rfl
 
-/-- **Generators of an extension** (Katz–Mazur 1.11.3). Let `p : O(G₂) ⟶ O(G)` and
-`i : O(G) ⟶ O(G₁)` be a short exact sequence `1 → G₁ → G → G₂ → 1` of affine group schemes over
-`R`, with `G₁` and `G₂` finite flat over `R` and `G` finite over `R`, and let `j : A₁ →* A` and
-`q : A →* A₂` be a short exact sequence of finite groups. Let `φ₁ : A₁ →* G₁(R)`, `φ : A →* G(R)`
-and `φ₂ : A₂ →* G₂(R)` be compatible with these
-maps: `i ∘ φ₁ = φ ∘ j` and `p ∘ φ = φ₂ ∘ q` on points. If `φ₁` is an `A₁`-generator of `G₁` and
-`φ₂` is an `A₂`-generator of `G₂`, then `φ` is an `A`-generator of `G`. -/
+/-- *Generators of an extension* (Katz–Mazur 1.11.3). Let $`p : O(G_2) \longrightarrow O(G)` and
+$`i : O(G) \longrightarrow O(G_1)` be a short exact sequence $`1 \to G_1 \to G \to G_2 \to 1` of
+affine group schemes over {lean}`R`, with $`G_1` and $`G_2` finite flat over {lean}`R` and {lean}`G`
+finite over {lean}`R`, and let {lean}`j : A₁ →* A` and {lean}`q : A →* A₂` be a short exact sequence
+of finite groups. Let $`\varphi_1 : A_1 \to G_1(R)`, $`\varphi : A \to G(R)` and
+$`\varphi_2 : A_2 \to G_2(R)` be compatible with these maps: $`i \circ \varphi_1 = \varphi \circ j`
+and $`p \circ \varphi = \varphi_2 \circ q` on points. If {lean}`φ₁` is an {lean}`A₁`-generator of
+$`G_1` and {lean}`φ₂` is an {lean}`A₂`-generator of $`G_2`, then {lean}`φ` is an {lean}`A`-generator
+of {lean}`G`. -/
 theorem IsAGenerator.of_isShortExact [Module.Flat R Q] [Module.Finite R Q]
     [Module.Finite R G] [Module.Flat R N] [Module.Finite R N]
     (h : IsShortExact p i) (hj : Function.Injective j) (hq : Function.Surjective q)

@@ -7,59 +7,63 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Coordinate
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.FromMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Coordinate morphisms out of `GLₙ` determined by a multiplicative matrix
+# Coordinate morphisms out of $`\operatorname{GL}_n` determined by a multiplicative matrix
 
-A square matrix `Y` over a commutative Hopf algebra `S` is **multiplicative** when
+A square matrix $`Y` over a commutative Hopf algebra $`S` is *multiplicative* when
 
-```text
+```
 Y.map Δ = (Y ⊗ 1) (1 ⊗ Y),   Y.map ε = 1,
 ```
 
-that is, when each entry comultiplies as `Δ Yᵢⱼ = ∑ₖ Yᵢₖ ⊗ Yₖⱼ` and counits to the corresponding
-entry of the identity matrix. The generic matrix satisfies these identities, and transporting it
-along a bialgebra morphism preserves them. Conversely, a multiplicative matrix determines a
-morphism
-of commutative Hopf algebras
+that is, when each entry comultiplies as $`\Delta(Y_{ij}) = \sum_k Y_{ik} \otimes Y_{kj}` and
+counits to the corresponding entry of the identity matrix. The generic matrix satisfies these
+identities, and transporting it along a bialgebra morphism preserves them. Conversely, a
+multiplicative matrix determines a morphism of commutative Hopf algebras
 
-```text
+```
 O(GLₙ) →ₐc[R] S
 ```
 
-carrying the generic matrix to `Y`. Contravariantly, a multiplicative matrix over the coordinate
-Hopf algebra of an affine group scheme `G` is the same thing as a homomorphism `G → GLₙ`, hence the
-same thing as an `n`-dimensional representation of `G`; the conditions say that the matrix is
-multiplicative and unital on points, functorially in the value algebra.
+carrying the generic matrix to $`Y`. Contravariantly, a multiplicative matrix over the coordinate
+Hopf algebra of an affine group scheme $`G` is the same thing as a homomorphism
+$`G \to \operatorname{GL}_n`, hence the same thing as an $`n`-dimensional representation of $`G`;
+the conditions say that the matrix is multiplicative and unital on points, functorially in the value
+algebra.
 
-The determinant of a multiplicative matrix is automatically invertible — it is a group-like
-element of
-`S` — so no separate hypothesis is needed to land in `GLₙ` rather than in the matrix monoid.
+The determinant of a multiplicative matrix is automatically invertible — it is a group-like element
+of $`S` — so no separate hypothesis is needed to land in $`\operatorname{GL}_n` rather than in the
+matrix monoid.
 
 The matrix-to-comodule construction lives in
-`TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.FromMatrix`. This file applies it to obtain
-the coordinate morphism. The coordinate algebra of `GLₙ` inverts the determinant, and the entries
-of the inverse matrix are received through the antipode, so the target is required to be a Hopf
-algebra.
+{module}`TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.FromMatrix`. This file applies it to
+obtain the coordinate morphism. The coordinate algebra of $`\operatorname{GL}_n` inverts the
+determinant, and the entries of the inverse matrix are received through the antipode, so the target
+is required to be a Hopf algebra.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.coordinateBialgHomOfMultiplicative`: the coordinate morphism of a
+* {forward}`TauCeti.GeneralLinear.coordinateBialgHomOfMultiplicative`: the coordinate morphism of a
   multiplicative matrix, with its evaluation lemmas on the generic entries and their antipodes.
-* `TauCeti.GeneralLinear.coordinateBialgHomOfMultiplicative_map_genericMatrix`: reconstructing a
-  coordinate morphism from its transported generic matrix returns the original morphism.
-* `TauCeti.GeneralLinear.map_comul_map_genericMatrix` and
-  `TauCeti.GeneralLinear.map_counit_map_genericMatrix`: the image of the generic matrix under a
-  morphism of commutative bialgebras is multiplicative.
+* {forward}`TauCeti.GeneralLinear.coordinateBialgHomOfMultiplicative_map_genericMatrix`:
+  reconstructing a coordinate morphism from its transported generic matrix returns the original
+  morphism.
+* {forward}`TauCeti.GeneralLinear.map_comul_map_genericMatrix` and
+  {forward}`TauCeti.GeneralLinear.map_counit_map_genericMatrix`: the image of the generic matrix
+  under a morphism of commutative bialgebras is multiplicative.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes* (1979), §3.2, where representations of
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_ (1979), §3.2, where representations of
   an affine group scheme are matched with comodules through their matrix coefficients.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.8.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.8.
 
-The standard comodule `TauCeti.GeneralLinear.standardComodule` is obtained by specializing this
-construction to the generic matrix.
+The standard comodule {forward}`TauCeti.GeneralLinear.standardComodule` is obtained by specializing
+this construction to the generic matrix.
 -/
 
 public section
@@ -81,8 +85,8 @@ section Transport
 variable [CommRing R] {S : Type v} [Semiring S] [Bialgebra R S] {R n}
 variable (φ : coordinateHopfAlgebra R n →ₐc[R] S)
 
-/-- **The comultiplication condition for the generic matrix transported along a morphism of
-commutative bialgebras.** The image of the generic matrix under any such morphism is
+/-- *The comultiplication condition for the generic matrix transported along a morphism of
+commutative bialgebras.* The image of the generic matrix under any such morphism is
 multiplicative, since the generic matrix is and the morphism respects comultiplication. -/
 @[simp] theorem map_comul_map_genericMatrix :
     (genericMatrix R n).map ((Bialgebra.comulAlgHom R S) ∘ φ) =
@@ -91,8 +95,8 @@ multiplicative, since the generic matrix is and the morphism respects comultipli
   Matrix.map_map.symm.trans
     (Comodule.map_comul_map R (genericMatrix R n) φ (map_comul_genericMatrix R n))
 
-/-- **The counit condition for the generic matrix transported along a morphism of commutative
-bialgebras.** -/
+/-- *The counit condition for the generic matrix transported along a morphism of commutative
+bialgebras.* -/
 @[simp] theorem map_counit_map_genericMatrix :
     (genericMatrix R n).map ((Bialgebra.counitAlgHom R S) ∘ φ) = 1 :=
   Matrix.map_map.symm.trans
@@ -102,8 +106,8 @@ end Transport
 
 /-! ### The coordinate morphism of a multiplicative matrix
 
-The coordinate algebra of `GLₙ` inverts the determinant, so a morphism out of it needs the
-antipode of `S` to receive the entries of the inverse matrix; this part asks for a Hopf
+The coordinate algebra of $`\operatorname{GL}_n` inverts the determinant, so a morphism out of it
+needs the antipode of $`S` to receive the entries of the inverse matrix; this part asks for a Hopf
 algebra. -/
 
 section CoordinateMorphism
@@ -117,8 +121,8 @@ variable (hcomul : Y.map (Bialgebra.comulAlgHom R S) =
 variable (hcounit : Y.map (Bialgebra.counitAlgHom R S) = 1)
 
 include hcomul hcounit in
-/-- **The coordinate morphism of a multiplicative matrix**: the morphism of commutative Hopf
-algebras out of the coordinate algebra of `GL n` sending the generic matrix to `Y`. -/
+/-- *The coordinate morphism of a multiplicative matrix*: the morphism of commutative Hopf algebras
+out of the coordinate algebra of $`\operatorname{GL} n` sending the generic matrix to {lean}`Y`. -/
 noncomputable def coordinateBialgHomOfMultiplicative :
     coordinateHopfAlgebra R n →ₐc[R] S := by
   letI : Comodule R S (Fin n → R) := Comodule.matrixComodule R Y hcomul

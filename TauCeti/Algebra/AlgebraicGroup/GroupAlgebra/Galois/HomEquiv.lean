@@ -8,24 +8,28 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GroupAlgebra.Galois.Map
 public import TauCeti.Algebra.AlgebraicGroup.GroupAlgebra.Galois.Character
 
+set_option doc.verso true
+
 /-!
 # Recovering morphisms from Galois-equivariant characters
 
-For a finite Galois extension `L/k`, descent of group algebras is fully faithful:
+For a finite Galois extension $`L/k`, descent of group algebras is fully faithful:
 Hopf algebra morphisms between the descended coordinate algebras correspond bijectively
 to equivariant homomorphisms of the exponent groups. The inverse takes the map on group-like
 elements after scalar extension and uses the canonical character comparisons.
 
 This supplies the morphism part of the character-group classification of groups of
-multiplicative type split by `L`, including tori. The exponent groups need not be finitely
+multiplicative type split by $`L`, including tori. The exponent groups need not be finitely
 generated or torsion-free.
 
-Under the character comparison of `Galois.Character`, the descended morphisms of
-`Galois.Map` induce the original equivariant maps on exponent groups.
+Under the character comparison of
+{module}`TauCeti.Algebra.AlgebraicGroup.GroupAlgebra.Galois.Character`, the descended morphisms of
+{module}`TauCeti.Algebra.AlgebraicGroup.GroupAlgebra.Galois.Map` induce the original equivariant
+maps on exponent groups.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.23 and Appendix A.64.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.23 and Appendix A.64.
 -/
 
 public section
@@ -178,7 +182,7 @@ namespace Representation
 variable {k L M N : Type*} [Field k] [Field L] [Algebra k L]
 variable [FiniteDimensional k L] [IsGalois k L] [AddCommGroup M] [AddCommGroup N]
 
-/-- **Full faithfulness of finite Galois descent for group algebras.** Equivariant homomorphisms
+/-- *Full faithfulness of finite Galois descent for group algebras.* Equivariant homomorphisms
 of exponent groups correspond bijectively to morphisms of their descended coordinate Hopf
 algebras. No finiteness or torsion-freeness assumption on the exponent groups is needed. -/
 noncomputable def groupAlgebraInvariantsBialgHomEquiv

@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange
 public import TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive
 import TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive.Ascent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linearly reductive closed subgroups under base change
@@ -18,13 +21,13 @@ coalgebra.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.isLinearlyReductive_quotient_baseChangeHopfIdeal`: linear reductivity of a
-  closed subgroup survives every extension of the base field.
+* {forward}`TauCeti.HopfIdeal.isLinearlyReductive_quotient_baseChangeHopfIdeal`: linear reductivity
+  of a closed subgroup survives every extension of the base field.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §12.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §16.
+* J. S. Milne, _Algebraic Groups_ (2017), §12.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §16.
 -/
 
 public section
@@ -35,7 +38,7 @@ universe u
 
 variable {k : Type u} [Field k] {H : _root_.CommHopfAlgCat.{u} k}
 
-/-- Linear reductivity of a closed subgroup survives every extension `K / k` of the base field:
+/-- Linear reductivity of a closed subgroup survives every extension $`K / k` of the base field:
 the quotient by the scalar-extended Hopf ideal is the scalar extension of the quotient
 coalgebra. -/
 theorem isLinearlyReductive_quotient_baseChangeHopfIdeal (I : HopfIdeal k H) (K : Type u)

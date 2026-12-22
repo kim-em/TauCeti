@@ -10,47 +10,52 @@ public import TauCeti.LinearAlgebra.RootSystem.Positive
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Basic
 import Mathlib.LinearAlgebra.Finsupp.Pi
 import TauCeti.Algebra.Group.Submonoid.Telescoping
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A base of the diagonal root datum of the general linear group
 
-For `GL_(n+1)`, the consecutive coordinate differences
+For $`\operatorname{GL}_{n+1}`, the consecutive coordinate differences
 
-```text
+```
 α_i = e_i - e_(i+1),  0 ≤ i < n,
 ```
 
-form a base of the diagonal root datum. Every coordinate root `e_a - e_b` is a sum of these
+form a base of the diagonal root datum. Every coordinate root $`e_a - e_b` is a sum of these
 simple roots or the negative of such a sum, by telescoping. The same statement holds for the
-coroots. The simple roots are linearly independent: summing the first `i + 1` coordinates sends
-`α_i` to the `i`-th standard basis vector.
+coroots. The simple roots are linearly independent: summing the first $`i + 1` coordinates sends
+$`\alpha_i` to the $`i`-th standard basis vector.
 
-The resulting Cartan matrix is `CartanMatrix.A n`. Thus the diagonal root datum already attached
-to the standard maximal torus of `GL_(n+1)` carries the expected Bourbaki-numbered base of type
-`A_n`, providing the positive-root input for standard Borels and Bruhat theory.
+The resulting Cartan matrix is {forward_lean}`CartanMatrix.A n`. Thus the diagonal root datum
+already attached to the standard maximal torus of $`\operatorname{GL}_{n+1}` carries the expected
+Bourbaki-numbered base of type $`A_n`, providing the positive-root input for standard Borels and
+Bruhat theory.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.diagonalSimpleRootIndex`: the root index of `e_i - e_(i+1)`.
-* `TauCeti.GeneralLinear.diagonalRootBase`: the consecutive coordinate roots as a base.
-* `TauCeti.GeneralLinear.bijOn_diagonalSimpleRootIndex`: the consecutive-root indices biject
-  onto the support of this base.
-* `TauCeti.GeneralLinear.diagonalRootBase_isPos_iff`: positive diagonal roots are exactly
-  the coordinate differences `e_i - e_j` with `i < j`.
-* `TauCeti.GeneralLinear.hasCartanType_diagonalRootDatum`: this base has Cartan type `A_n`.
-* `TauCeti.GeneralLinear.diagonalSupportEquiv`: the labelling of the simple roots `e_k - e_(k+1)`
-  by the nodes `k` of the Dynkin diagram `A_n`.
-* `TauCeti.GeneralLinear.cartanMatrix_diagonalRootBase`: in this labelling the Cartan matrix of
-  the base is `CartanMatrix.A n`.
+* {forward}`TauCeti.GeneralLinear.diagonalSimpleRootIndex`: the root index of $`e_i - e_{i+1}`.
+* {forward}`TauCeti.GeneralLinear.diagonalRootBase`: the consecutive coordinate roots as a base.
+* {forward}`TauCeti.GeneralLinear.bijOn_diagonalSimpleRootIndex`: the consecutive-root indices
+  biject onto the support of this base.
+* {forward}`TauCeti.GeneralLinear.diagonalRootBase_isPos_iff`: positive diagonal roots are exactly
+  the coordinate differences $`e_i - e_j` with $`i < j`.
+* {forward}`TauCeti.GeneralLinear.hasCartanType_diagonalRootDatum`: this base has Cartan type
+  $`A_n`.
+* {forward}`TauCeti.GeneralLinear.diagonalSupportEquiv`: the labelling of the simple roots
+  $`e_k - e_{k+1}` by the nodes $`k` of the Dynkin diagram $`A_n`.
+* {forward}`TauCeti.GeneralLinear.cartanMatrix_diagonalRootBase`: in this labelling the Cartan
+  matrix of the base is {forward_lean}`CartanMatrix.A n`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate I.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, Section 12.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate I.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, Section 12.1.
 
 The support and telescoping organization follows
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.A.Basic`, adapted here to the character
-and cocharacter lattices of the diagonal torus in `GL_(n+1)`.
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.A.Basic`, adapted here
+to the character and cocharacter lattices of the diagonal torus in $`\operatorname{GL}_{n+1}`.
 -/
 
 public section
@@ -117,8 +122,8 @@ private lemma linearIndependent_diagonalSimpleRoot (n : ℕ) :
   rw [h]
   exact linearIndependent_diagonalSimpleCoroot n
 
-/-- The index of the `i`-th simple root `e_i - e_(i+1)` in the diagonal root datum of
-`GL_(n+1)`. -/
+/-- The index of the {lean}`i`-th simple root $`e_i - e_{i+1}` in the diagonal root datum of
+$`\operatorname{GL}_{n+1}`. -/
 def diagonalSimpleRootIndex (n : ℕ) (i : Fin n) : DiagonalRootIndex (n + 1) :=
   ⟨(ULift.up i.castSucc, ULift.up i.succ), by
     intro h
@@ -126,13 +131,13 @@ def diagonalSimpleRootIndex (n : ℕ) (i : Fin n) : DiagonalRootIndex (n + 1) :=
     simp only [Fin.val_castSucc, Fin.val_succ] at this
     omega⟩
 
-/-- The first coordinate of the `i`-th diagonal simple-root index is `i`. -/
+/-- The first coordinate of the {lean}`i`-th diagonal simple-root index is {lean}`i`. -/
 @[simp]
 theorem diagonalSimpleRootIndex_fst (n : ℕ) (i : Fin n) :
     (diagonalSimpleRootIndex n i).val.1 = ULift.up i.castSucc := by
   rw [diagonalSimpleRootIndex]
 
-/-- The second coordinate of the `i`-th diagonal simple-root index is `i + 1`. -/
+/-- The second coordinate of the {lean}`i`-th diagonal simple-root index is $`i + 1`. -/
 @[simp]
 theorem diagonalSimpleRootIndex_snd (n : ℕ) (i : Fin n) :
     (diagonalSimpleRootIndex n i).val.2 = ULift.up i.succ := by
@@ -212,8 +217,8 @@ private lemma range_diagonalSimpleCoroot (n : ℕ) :
           diagonalCocharacterCoordinate n ((i : ℕ) + 1)) :=
   congrArg range (funext (diagonalSimpleCoroot_eq_coordinate_sub n))
 
-/-- The root at the `i`-th diagonal simple-root index is the consecutive coordinate root
-`e_i - e_(i+1)`. -/
+/-- The root at the {lean}`i`-th diagonal simple-root index is the consecutive coordinate root
+$`e_i - e_{i+1}`. -/
 theorem diagonalRootDatum_root_diagonalSimpleRootIndex (n : ℕ) (i : Fin n) :
     (diagonalRootDatum (n + 1)).root (diagonalSimpleRootIndex n i) =
       SplitTorus.coordinateRoot (ULift.up i.castSucc) (ULift.up i.succ) := by
@@ -221,8 +226,8 @@ theorem diagonalRootDatum_root_diagonalSimpleRootIndex (n : ℕ) (i : Fin n) :
   simp only [diagonalSimpleRootIndex_fst, diagonalSimpleRootIndex_snd, ULift.down_up]
   exact diagonalRoot_eq_coordinateRoot i.castSucc i.succ
 
-/-- The coroot at the `i`-th diagonal simple-root index is the consecutive coordinate coroot
-`e_i - e_(i+1)`. -/
+/-- The coroot at the {lean}`i`-th diagonal simple-root index is the consecutive coordinate coroot
+$`e_i - e_{i+1}`. -/
 theorem diagonalRootDatum_coroot_diagonalSimpleRootIndex (n : ℕ) (i : Fin n) :
     (diagonalRootDatum (n + 1)).coroot (diagonalSimpleRootIndex n i) =
       SplitTorus.coordinateCoroot (ULift.up i.castSucc) (ULift.up i.succ) := by
@@ -230,7 +235,8 @@ theorem diagonalRootDatum_coroot_diagonalSimpleRootIndex (n : ℕ) (i : Fin n) :
   simp only [diagonalSimpleRootIndex_fst, diagonalSimpleRootIndex_snd, ULift.down_up]
   exact diagonalCoroot_eq_coordinateCoroot i.castSucc i.succ
 
-/-- In coordinates, the coroot at the `i`-th diagonal simple-root index is `e_i - e_(i+1)`. -/
+/-- In coordinates, the coroot at the {lean}`i`-th diagonal simple-root index is $`e_i - e_{i+1}`.
+-/
 theorem diagonalRootDatum_coroot_diagonalSimpleRootIndex_apply (n : ℕ) (i : Fin n)
     (j : Fin (n + 1)) :
     (diagonalRootDatum.{u} (n + 1)).coroot (diagonalSimpleRootIndex n i) (ULift.up j) =
@@ -260,8 +266,8 @@ private lemma image_coroot_diagonalSimpleSupport (n : ℕ) :
   apply congrArg range
   exact funext (diagonalRootDatum_coroot_diagonalSimpleRootIndex n)
 
-/-- The Bourbaki-numbered base of the diagonal root datum of `GL_(n+1)`, supported on the
-consecutive coordinate roots `e_i - e_(i+1)`. -/
+/-- The Bourbaki-numbered base of the diagonal root datum of $`\operatorname{GL}_{n+1}`, supported
+on the consecutive coordinate roots $`e_i - e_{i+1}`. -/
 noncomputable def diagonalRootBase (n : ℕ) : (diagonalRootDatum.{u} (n + 1)).Base where
   support := diagonalSimpleSupport n
   linearIndepOn_root := linearIndepOn_simpleSupport _ _ <| by
@@ -367,7 +373,7 @@ theorem diagonalRootBase_isPos_iff (n : ℕ)
     apply Subtype.ext
     simp [diagonalRootIndexOfNe]
 
-/-- The simple-root pairings in the diagonal root datum are the entries of the type-`A` Cartan
+/-- The simple-root pairings in the diagonal root datum are the entries of the type-$`A` Cartan
 matrix. -/
 theorem diagonalRootDatum_pairing_diagonalSimpleRootIndex (n : ℕ) (i j : Fin n) :
     (diagonalRootDatum (n + 1)).pairing
@@ -377,29 +383,29 @@ theorem diagonalRootDatum_pairing_diagonalSimpleRootIndex (n : ℕ) (i j : Fin n
     Fin.ext_iff]
   split_ifs <;> omega
 
-/-- The diagonal root datum of `GL_(n+1)`, with its consecutive-root base, has Cartan type
-`A_n`. -/
+/-- The diagonal root datum of $`\operatorname{GL}_{n+1}`, with its consecutive-root base, has
+Cartan type $`A_n`. -/
 theorem hasCartanType_diagonalRootDatum (n : ℕ) :
     HasCartanType (diagonalRootDatum.{u} (n + 1)) (diagonalRootBase n) (.A n) :=
   hasCartanType_of_pairing_eq (diagonalSimpleRootIndex_injective n) rfl fun i j => by
     simpa using
       diagonalRootDatum_pairing_diagonalSimpleRootIndex n i j
 
-/-- The labelling of the simple roots `e_k - e_(k+1)` of the diagonal base of `GL_(n+1)` by the
-nodes `k : Fin n` of the Dynkin diagram `A_n`: the inverse of the bijection
-`TauCeti.GeneralLinear.bijOn_diagonalSimpleRootIndex`. -/
+/-- The labelling of the simple roots $`e_k - e_{k+1}` of the diagonal base of
+$`\operatorname{GL}_{n+1}` by the nodes $`k` in {lean}`Fin n` of the Dynkin diagram $`A_n`: the
+inverse of the bijection {name}`TauCeti.GeneralLinear.bijOn_diagonalSimpleRootIndex`. -/
 def diagonalSupportEquiv (n : ℕ) : (diagonalRootBase.{u} n).support ≃ Fin n :=
   ((bijOn_diagonalSimpleRootIndex.{u} n).equiv _).symm.trans (Equiv.Set.univ (Fin n))
 
-/-- The simple root labelled `k` is `e_k - e_(k+1)`. -/
+/-- The simple root labelled {lean}`k` is $`e_k - e_{k+1}`. -/
 @[simp]
 theorem coe_diagonalSupportEquiv_symm (n : ℕ) (k : Fin n) :
     ((diagonalSupportEquiv.{u} n).symm k : DiagonalRootIndex.{u} (n + 1)) =
       diagonalSimpleRootIndex n k := by
   simp [diagonalSupportEquiv, BijOn.equiv]
 
-/-- **The Cartan matrix of the diagonal base of `GL_(n+1)` is that of `A_n`** in the labelling
-`TauCeti.GeneralLinear.diagonalSupportEquiv`. -/
+/-- *The Cartan matrix of the diagonal base of $`\operatorname{GL}_{n+1}` is that of $`A_n`* in the
+labelling {name}`TauCeti.GeneralLinear.diagonalSupportEquiv`. -/
 theorem cartanMatrix_diagonalRootBase (n : ℕ) (i j : (diagonalRootBase.{u} n).support) :
     (diagonalRootBase.{u} n).cartanMatrix i j =
       CartanMatrix.A n (diagonalSupportEquiv n i) (diagonalSupportEquiv n j) := by

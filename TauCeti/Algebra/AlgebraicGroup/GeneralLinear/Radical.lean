@@ -21,19 +21,22 @@ import TauCeti.Algebra.AlgebraicGroup.Representation.Normal.Scalar
 import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.SmoothConnected
 import TauCeti.Algebra.AlgebraicGroup.Smooth.GeometricallyReduced
 import TauCeti.RingTheory.FiniteType.PointSeparation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The solvable radical of the general linear group
 
-The solvable radical of `GLₙ` is its scalar center. A connected reduced normal solvable
-closed subgroup acts by scalars on the simple standard representation. Point separation
-then promotes scalar action on rational points to containment in the scheme-theoretic
-center. In positive rank the center is the multiplicative group, hence smooth, connected,
-and solvable, so the universal property of the radical gives equality.
+The solvable radical of $`\operatorname{GL}_n` is its scalar center. A connected reduced normal
+solvable closed subgroup acts by scalars on the simple standard representation. Point separation
+then promotes scalar action on rational points to containment in the scheme-theoretic center. In
+positive rank the center is the multiplicative group, hence smooth, connected, and solvable, so the
+universal property of the radical gives equality.
 
 Over a perfect field the radical of a reductive group is its reduced connected center, so the
-reduced connected center of `GLₙ` is its whole center
-(`GeneralLinear.reducedConnectedCenterDefiningIdeal_eq_centerDefiningIdeal`).
+reduced connected center of $`\operatorname{GL}_n` is its whole center
+({forward (full := TauCeti.GeneralLinear.reducedConnectedCenterDefiningIdeal_eq_centerDefiningIdeal)}`GeneralLinear.reducedConnectedCenterDefiningIdeal_eq_centerDefiningIdeal`).
 
 The distinction between a subgroup scheme and its rational points matters here: reducedness
 is used explicitly in point separation, and no assertion is made about nonreduced solvable
@@ -41,11 +44,13 @@ normal subgroup schemes.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 6 and 19.
-* J. E. Humphreys, *Linear Algebraic Groups*, §§19 and 27.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 6 and 19.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§19 and 27.
 
-The representation-theoretic input is `HopfIdeal.exists_basePointsRepresentation_eq_smul`;
-the scalar center is represented by `GeneralLinear.centerCoordinateLaurentIso`.
+The representation-theoretic input is
+{name (full := TauCeti.HopfIdeal.exists_basePointsRepresentation_eq_smul)}`HopfIdeal.exists_basePointsRepresentation_eq_smul`;
+the scalar center is represented by
+{name (full := TauCeti.GeneralLinear.centerCoordinateLaurentIso)}`GeneralLinear.centerCoordinateLaurentIso`.
 -/
 
 public section
@@ -66,8 +71,9 @@ section AlgebraicallyClosed
 
 variable [IsAlgClosed k]
 
-/-- A connected reduced normal solvable closed subgroup of `GLₙ` over an algebraically
-closed field is contained in its scheme-theoretic center, in every rank and characteristic. -/
+/-- A connected reduced normal solvable closed subgroup of $`\operatorname{GL}_n` over an
+algebraically closed field is contained in its scheme-theoretic center, in every rank and
+characteristic. -/
 theorem centerDefiningIdeal_le_of_isNormal_of_isSolvable
     (n : ℕ) (I : HopfIdeal k (coordinateHopfAlgebra k n)) (hI : I.IsNormal)
     [IsReduced (CommHopfAlgCat.quotient (coordinateHopfAlgebra k n) I)]
@@ -123,7 +129,8 @@ theorem centerDefiningIdeal_le_of_isNormal_of_isSolvable
 
 end AlgebraicallyClosed
 
-/-- The center of `GLₙ` is a solvable-radical candidate over any field, including rank zero. -/
+/-- The center of $`\operatorname{GL}_n` is a solvable-radical candidate over any field, including
+rank zero. -/
 theorem isSolvableRadicalCandidate_centerDefiningIdeal
     (n : ℕ) :
     HopfIdeal.IsSolvableRadicalCandidate (finiteTypeCoordinateHopfAlgebra k n)
@@ -159,8 +166,8 @@ theorem isSolvableRadicalCandidate_centerDefiningIdeal
     ((smoothCommHopfAlgProperty_iff _).mp
       (smoothCommHopfAlgProperty_of_geometricallyReduced k _ hr))
 
-/-- Every connected normal smooth geometrically solvable closed subgroup of `GLₙ` is
-contained in the scalar center. This holds over arbitrary, possibly imperfect, fields. -/
+/-- Every connected normal smooth geometrically solvable closed subgroup of $`\operatorname{GL}_n`
+is contained in the scalar center. This holds over arbitrary, possibly imperfect, fields. -/
 theorem centerDefiningIdeal_le_of_isSolvableRadicalCandidate
     (n : ℕ) (I : HopfIdeal k (finiteTypeCoordinateHopfAlgebra k n))
     (hI : HopfIdeal.IsSolvableRadicalCandidate (finiteTypeCoordinateHopfAlgebra k n) I) :
@@ -197,7 +204,7 @@ theorem centerDefiningIdeal_le_of_isSolvableRadicalCandidate
     exact HopfIdeal.mem_comapOfSurjective.mpr hx
   exact HopfIdeal.mem_comapOfSurjective.mp (hle hy)
 
-/-- **The solvable radical of `GLₙ` is its center**, over every field, in every rank,
+/-- *The solvable radical of $`\operatorname{GL}_n` is its center*, over every field, in every rank,
 and in every characteristic. The equality is between their defining Hopf ideals. -/
 @[simp]
 theorem solvableRadicalDefiningIdeal_eq_centerDefiningIdeal (n : ℕ) :
@@ -209,8 +216,9 @@ theorem solvableRadicalDefiningIdeal_eq_centerDefiningIdeal (n : ℕ) :
   · exact centerDefiningIdeal_le_of_isSolvableRadicalCandidate n _
       (FiniteTypeCommHopfAlgCat.isSolvableRadicalCandidate_solvableRadicalDefiningIdeal _)
 
-/-- Over a perfect field, the reduced connected center of `GLₙ` is its whole center, in every
-rank and characteristic: both are the radical of `GLₙ`, the group of scalar matrices. -/
+/-- Over a perfect field, the reduced connected center of $`\operatorname{GL}_n` is its whole
+center, in every rank and characteristic: both are the radical of $`\operatorname{GL}_n`, the group
+of scalar matrices. -/
 @[simp]
 theorem reducedConnectedCenterDefiningIdeal_eq_centerDefiningIdeal [PerfectField k] (n : ℕ) :
     FiniteTypeCommHopfAlgCat.reducedConnectedCenterDefiningIdeal

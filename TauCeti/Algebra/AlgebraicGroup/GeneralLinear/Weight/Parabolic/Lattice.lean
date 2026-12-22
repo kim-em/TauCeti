@@ -9,14 +9,16 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Parabolic.Bloc
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Dynamic.Weight.Parabolic.Geometry
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Separation
 
+set_option doc.verso true
+
 /-!
 # Intersections and closed generation of standard block parabolics
 
-For the standard block parabolics of `GLₙ₊₁`, intersecting the Levi labels gives the
-scheme-theoretic intersection of the subgroups. On defining Hopf ideals this is an ideal
-sum. This identity holds over every commutative base ring, so it retains infinitesimal
-structure, rather than merely comparing geometric points. In particular, these
-intersections are again smooth standard block parabolics.
+For the standard block parabolics of $`\operatorname{GL}_{n+1}`, intersecting the Levi labels gives
+the scheme-theoretic intersection of the subgroups. On defining Hopf ideals this is an ideal sum.
+This identity holds over every commutative base ring, so it retains infinitesimal structure, rather
+than merely comparing geometric points. In particular, these intersections are again smooth standard
+block parabolics.
 
 Over a field, the union of two labels gives the smallest closed subgroup scheme containing
 both standard block parabolics. The universal property allows an arbitrary competing
@@ -30,8 +32,8 @@ characteristic of the field.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §§29.3–30.1.
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 21.91.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§29.3–30.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 21.91.
 -/
 
 public section
@@ -134,7 +136,7 @@ variable (k : Type u) [Field k]
 
 /-- The standard block parabolic with union label is the smallest closed subgroup scheme
 containing the two given standard block parabolics. Ideal inclusion reverses geometric
-inclusion. No reducedness hypothesis is imposed on the competing subgroup `I`. -/
+inclusion. No reducedness hypothesis is imposed on the competing subgroup {lean}`I`. -/
 @[simp]
 theorem le_weightParabolicDefiningHopfIdeal_standardWeight_union_iff
     (I : HopfIdeal k (coordinateHopfAlgebra k (n + 1))) (J K : Finset (Fin n)) :

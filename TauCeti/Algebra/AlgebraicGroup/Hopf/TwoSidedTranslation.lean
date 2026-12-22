@@ -7,28 +7,32 @@ module
 
 public import TauCeti.Algebra.Bialgebra.ComoduleAlgebra.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Biregular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-sided translation on an affine group
 
-Let `P` be a commutative Hopf algebra and `B` a commutative bialgebra over a commutative
-semiring `R`. Two bialgebra maps `P →ₐc[R] B` determine the action
-`(t, g) ↦ φ₁(g)⁻¹ * t * φ₂(g)`. Its coordinate map is the corestriction of the biregular
-coaction. The fixed-function criterion expresses bi-invariance on points when the maps
-come from independent projections followed by diagonal embeddings.
+Let $`P` be a commutative Hopf algebra and $`B` a commutative bialgebra over a commutative semiring
+$`R`. Two bialgebra maps from $`P` to $`B` over $`R` determine the action
+$`(t, g) \mapsto \varphi_1(g)^{-1} \cdot t \cdot \varphi_2(g)`. Its coordinate map is the
+corestriction of the biregular coaction. The fixed-function criterion expresses bi-invariance on
+points when the maps come from independent projections followed by diagonal embeddings.
 
 ## Main results
 
-* `BialgHom.twoSidedTranslationCoactAlgHom`: the coordinate map of two-sided translation.
-* `BialgHom.toLinearMap_twoSidedTranslationCoactAlgHom`: the corestriction formula.
-* `BialgHom.twoSidedTranslationComoduleAlgebra`: the corresponding comodule algebra.
-* `BialgHom.twoSidedTranslationCoactAlgHom_eq_tmul_one_iff`: the pointwise invariance criterion.
+* {forward}`BialgHom.twoSidedTranslationCoactAlgHom`: the coordinate map of two-sided translation.
+* {forward}`BialgHom.toLinearMap_twoSidedTranslationCoactAlgHom`: the corestriction formula.
+* {forward}`BialgHom.twoSidedTranslationComoduleAlgebra`: the corresponding comodule algebra.
+* {forward}`BialgHom.twoSidedTranslationCoactAlgHom_eq_tmul_one_iff`: the pointwise invariance
+  criterion.
 
 ## References
 
-* `TauCeti.Comodule.biregular`: the two-sided regular comodule.
-* `TauCeti.Comodule.leftRegularCoactAlgHom`: the left regular algebra map.
-* `TauCeti.Comodule.Corestrict`: the construction that changes the acting coalgebra.
+* {name}`TauCeti.Comodule.biregular`: the two-sided regular comodule.
+* {name}`TauCeti.Comodule.leftRegularCoactAlgHom`: the left regular algebra map.
+* {name}`TauCeti.Comodule.Corestrict`: the construction that changes the acting coalgebra.
 -/
 
 public section
@@ -75,7 +79,7 @@ theorem toConv_comp_twoSidedTranslationCoactAlgHom
         ← mapDomain_mapValue_apply, ← mapDomain_mapValue_apply]
       simp only [AlgHom.mapValue_apply]
 
-/-- Evaluation at `t` and `g` gives `φ₁(g)⁻¹ * t * φ₂(g)`. -/
+/-- Evaluation at {lean}`t` and {lean}`g` gives $`\varphi_1(g)^{-1} \cdot t \cdot \varphi_2(g)`. -/
 @[simp]
 theorem productMap_comp_twoSidedTranslationCoactAlgHom
     {A : Type x} [CommSemiring A] [Algebra R A]
@@ -87,7 +91,7 @@ theorem productMap_comp_twoSidedTranslationCoactAlgHom
     toConv_ofConv]
 
 /-- The first two convolution factors give the left regular coaction followed by
-`id ⊗ φ₁`. The comparison takes place before applying the comultiplication. -/
+$`id \otimes \varphi_1`. The comparison takes place before applying the comultiplication. -/
 private theorem twoSidedTranslation_left :
     let a := (mapDomain φ₁ (toConv (includeRight : B →ₐ[R] P ⊗[R] B)))⁻¹
     let t := toConv (includeLeft : P →ₐ[R] P ⊗[R] B)
@@ -113,7 +117,7 @@ private theorem twoSidedTranslation_left :
     Comodule.leftRegularCoact_apply, d, LinearMap.map_lTensor]
 
 /-- Multiplication of the outer tensor factors implements the coalgebra map
-`p ⊗ q ↦ φ₁ p * φ₂ q` on the two acting factors. -/
+$`p \otimes q \mapsto \varphi_1(p) \cdot \varphi_2(q)` on the two acting factors. -/
 private theorem twoSidedTranslation_tensor :
     let a := (mapDomain φ₁ (toConv (includeRight : B →ₐ[R] P ⊗[R] B)))⁻¹
     let t := toConv (includeLeft : P →ₐ[R] P ⊗[R] B)
@@ -197,7 +201,7 @@ theorem apply_eq_of_twoSidedTranslationCoactAlgHom_eq_tmul_one {f : P}
   simpa using h.symm
 
 /-- The coaction fixes a function exactly when translation preserves its values on points
-over every commutative `R`-algebra in the universe of `P ⊗[R] B`. -/
+over every commutative {lean}`R`-algebra in the universe of $`P \otimes_{R} B`. -/
 theorem twoSidedTranslationCoactAlgHom_eq_tmul_one_iff {f : P} :
     twoSidedTranslationCoactAlgHom φ₁ φ₂ f = f ⊗ₜ[R] 1 ↔
       ∀ (A : Type (max v w)) [CommSemiring A] [Algebra R A]

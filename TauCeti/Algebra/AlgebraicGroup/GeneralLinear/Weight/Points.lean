@@ -7,23 +7,26 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Dynamic.Points
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Torus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points and powers of the weight cocharacters of the general linear group
 
-An integer weight `w i` on each coordinate of `GL_N` defines the cocharacter
-`TauCeti.GeneralLinear.weightCocharacter w`, `t ↦ diag(t ^ w 0, ..., t ^ w (N - 1))`. This file
-reads it through the abstract action `TauCeti.Cocharacter.pointsHom` of a cocharacter on unit
-points, and computes its powers: the `m`-th power `t ↦ λ(t ^ m)`
-(`BialgHom.powCocharacter`) of the weight cocharacter with weights `w` is the weight cocharacter
-with weights `w i * m`.
+An integer weight $`w(i)` on each coordinate of $`\operatorname{GL}_N` defines the cocharacter
+{name}`TauCeti.GeneralLinear.weightCocharacter` $`w`,
+$`t \mapsto \operatorname{diag}(t^{w(0)}, \ldots, t^{w(N - 1)})`. This file reads it through the
+abstract action {name}`TauCeti.Cocharacter.pointsHom` of a cocharacter on unit points, and computes
+its powers: the $`m`-th power $`t \mapsto \lambda(t^{m})` ({name}`BialgHom.powCocharacter`) of the
+weight cocharacter with weights $`w` is the weight cocharacter with weights $`w(i) \cdot m`.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.pointsMulEquiv_pointsHom_weightCocharacter`: the cocharacter with weights
-  `w` sends a unit `t` to `diag(t ^ w i)`.
-* `TauCeti.GeneralLinear.powCocharacter_weightCocharacter`: the `m`-th power of the weight
-  cocharacter with weights `w` is the weight cocharacter with weights `w i * m`.
+* {forward}`TauCeti.GeneralLinear.pointsMulEquiv_pointsHom_weightCocharacter`: the cocharacter with
+  weights $`w` sends a unit $`t` to $`\operatorname{diag}(t^{w(i)})`.
+* {forward}`TauCeti.GeneralLinear.powCocharacter_weightCocharacter`: the $`m`-th power of the weight
+  cocharacter with weights $`w` is the weight cocharacter with weights $`w(i) \cdot m`.
 -/
 
 public section
@@ -49,7 +52,7 @@ theorem pointsHom_weightCocharacter (w : Fin N → ℤ) (t : Aˣ) :
   rw [Cocharacter.pointsHom_apply, mapDomain_weightCocharacter,
     ← MultiplicativeGroup.pointsMulEquiv_symm_apply]
 
-/-- The cocharacter with weights `w` sends `t` to `diag(t ^ w i)`. -/
+/-- The cocharacter with weights {lean}`w` sends {lean}`t` to $`\operatorname{diag}(t^{w(i)})`. -/
 theorem pointsMulEquiv_pointsHom_weightCocharacter (w : Fin N → ℤ) (t : Aˣ) :
     pointsMulEquiv N (Cocharacter.pointsHom A (weightCocharacter (R := R) w) t) =
       Matrix.GeneralLinearGroup.diagonal (weightDiagonalUnits w t) := by
@@ -63,8 +66,8 @@ theorem pointsMulEquiv_pointsHom_weightCocharacter_const (k : ℤ) (t : Aˣ) :
   rw [pointsMulEquiv_pointsHom_weightCocharacter, Matrix.GeneralLinearGroup.coe_diagonal_apply]
   simp only [weightDiagonalUnits_apply]
 
-/-- In the basis `b`, a point of the constant-weight cocharacter acts on coordinates by
-scaling the vector by `t ^ k`. -/
+/-- In the basis {lean}`b`, a point of the constant-weight cocharacter acts on coordinates by
+scaling the vector by $`t^k`. -/
 theorem _root_.Module.Basis.pointsMulEquiv_pointsHom_weightCocharacter_const_mulVec
     {M : Type*} [AddCommMonoid M] [Module A M] (b : Module.Basis (Fin N) A M)
     (k : ℤ) (t : Aˣ) (x : M) :
@@ -74,8 +77,8 @@ theorem _root_.Module.Basis.pointsMulEquiv_pointsHom_weightCocharacter_const_mul
 
 end Points
 
-/-- The `m`-th power `t ↦ λ(t ^ m)` of the weight cocharacter with weights `w` is the weight
-cocharacter with weights `w i * m`. -/
+/-- The {lean}`m`-th power $`t \mapsto \lambda(t^{m})` of the weight cocharacter with weights
+{lean}`w` is the weight cocharacter with weights $`w(i) \cdot m`. -/
 @[simp]
 theorem powCocharacter_weightCocharacter (w : Fin N → ℤ) (m : ℤ) :
     (weightCocharacter (R := R) w).powCocharacter m = weightCocharacter (fun i ↦ w i * m) := by

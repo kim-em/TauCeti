@@ -7,30 +7,35 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.Translation
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.PointConjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Left translations of an affine group
 
-Left translation by a base-valued point is an automorphism of the coordinate algebra.
-Its pullback is convolution of the constant point with the universal point, in that order.
-This is the source translation that intertwines a representation's orbit map with the
-linear action on its target. The formula holds on points over every commutative algebra.
-Equivalently, left translation applies the point to the first tensor factor of the
-comultiplication, and it fixes a point valued in an algebra with injective structure map only
-when the translating point is the identity. Over a field this makes the translation by a
-rational point `g ≠ 1` free: the differences `leftTranslationAlgEquiv g a - a` generate the unit
-ideal (`TauCeti.HopfAlgebra.span_range_leftTranslationAlgEquiv_sub_eq_top`).
+Left translation by a base-valued point is an automorphism of the coordinate algebra. Its pullback
+is convolution of the constant point with the universal point, in that order. This is the source
+translation that intertwines a representation's orbit map with the linear action on its target. The
+formula holds on points over every commutative algebra. Equivalently, left translation applies the
+point to the first tensor factor of the comultiplication, and it fixes a point valued in an algebra
+with injective structure map only when the translating point is the identity. Over a field this
+makes the translation by a rational point $`g \ne 1` free: the differences
+$`\operatorname{leftTranslationAlgEquiv}(g)(a) - a` generate the unit ideal
+({forward}`TauCeti.HopfAlgebra.span_range_leftTranslationAlgEquiv_sub_eq_top`).
 
 Right translation and conjugation by the same point are related by
-`(ρ_g f)(x (g y g⁻¹)) = f((x g) y)`
-(`TauCeti.HopfAlgebra.map_id_pointConjugationAlgHom_comp_comulAlgHom_comp_rightTranslationAlgHom`),
+$`(\rho_g f)(x (g y g^{-1})) = f((x g) y)`
+({forward}`TauCeti.HopfAlgebra.map_id_pointConjugationAlgHom_comp_comulAlgHom_comp_rightTranslationAlgHom`),
 the identity that transports weight functions of a subgroup to those of a conjugate subgroup.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§2 and 7.c.
-* Formal precursors: `HopfAlgebra.rightTranslationAlgAut` and
-  `HopfAlgebra.pointConjugationBialgEquiv`.
+* J. S. Milne, _Algebraic Groups_ (2017), §§2 and 7.c.
+* Formal precursors:
+  {name (full := TauCeti.HopfAlgebra.rightTranslationAlgAut)}`HopfAlgebra.rightTranslationAlgAut`
+  and
+  {name (full := TauCeti.HopfAlgebra.pointConjugationBialgEquiv)}`HopfAlgebra.pointConjugationBialgEquiv`.
 -/
 
 public section
@@ -43,10 +48,10 @@ section RightTranslation
 
 variable {R H : Type*} [CommSemiring R] [CommSemiring H] [_root_.HopfAlgebra R H]
 
-/-- **Right translation and conjugation by the same point.** For a point `g`, the right translate
-`ρ_g f` of a function satisfies `(ρ_g f)(x (g y g⁻¹)) = f((x g) y)`: conjugating the second
-variable of the comultiplication of `ρ_g f` gives the right translate, in the first variable, of
-the comultiplication of `f`. -/
+/-- *Right translation and conjugation by the same point.* For a point {lean}`g`, the right
+translate $`\rho_g f` of a function satisfies $`(\rho_g f)(x (g y g^{-1})) = f((x g) y)`:
+conjugating the second variable of the comultiplication of $`\rho_g f` gives the right translate, in
+the first variable, of the comultiplication of $`f`. -/
 theorem map_id_pointConjugationAlgHom_comp_comulAlgHom_comp_rightTranslationAlgHom
     (g : WithConv (H →ₐ[R] R)) :
     (Algebra.TensorProduct.map (AlgHom.id R H) (pointConjugationAlgHom g)).comp
@@ -65,9 +70,9 @@ theorem map_id_pointConjugationAlgHom_comp_comulAlgHom_comp_rightTranslationAlgH
   simp only [mul_assoc, inv_mul_cancel, mul_one]
 
 /-- The applied form of
-`map_id_pointConjugationAlgHom_comp_comulAlgHom_comp_rightTranslationAlgHom`: conjugating the
-second tensor factor of the comultiplication of a right translate `ρ_g f` gives the right
-translate, in the first tensor factor, of the comultiplication of `f`. -/
+{name}`map_id_pointConjugationAlgHom_comp_comulAlgHom_comp_rightTranslationAlgHom`: conjugating the
+second tensor factor of the comultiplication of a right translate $`\rho_g f` gives the right
+translate, in the first tensor factor, of the comultiplication of {lean}`f`. -/
 theorem lTensor_pointConjugationAlgHom_comul_rightTranslationAlgHom (g : WithConv (H →ₐ[R] R))
     (f : H) :
     (pointConjugationAlgHom g).toLinearMap.lTensor H
@@ -175,8 +180,9 @@ theorem comp_leftTranslationAlgEquiv_eq_self_iff {A : Type*} [CommSemiring A] [A
     ext a
     simp
 
-/-- Over a field `k`, left translation by a rational point `g ≠ 1` fixes no point valued in a
-residue field of `H`: the differences `leftTranslationAlgEquiv g a - a` generate the unit ideal. -/
+/-- Over a field {lean}`k`, left translation by a rational point $`g \ne 1` fixes no point valued in
+a residue field of {lean}`H`: the differences $`\operatorname{leftTranslationAlgEquiv}(g)(a) - a`
+generate the unit ideal. -/
 theorem span_range_leftTranslationAlgEquiv_sub_eq_top {k H : Type*} [Field k] [CommRing H]
     [_root_.HopfAlgebra k H] {g : WithConv (H →ₐ[k] k)} (hg : g ≠ 1) :
     Ideal.span (Set.range fun a : H ↦ leftTranslationAlgEquiv g a - a) = ⊤ := by

@@ -8,16 +8,19 @@ module
 public import Mathlib.FieldTheory.Galois.Infinite
 public import TauCeti.Algebra.AlgebraicGroup.GroupAlgebra.Galois.Descent
 public import TauCeti.Algebra.HopfAlgebra.Antipode
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galois invariants of a group algebra
 
-Let `L/k` be a Galois extension and let `M` be an abelian group carrying an integral
-representation of `Gal(L/k)`. The simultaneous action on coefficients and exponents of
-`L[Multiplicative M]` has a fixed `k`-subalgebra. This file constructs that subalgebra and proves
-that the Hopf operations preserve the corresponding descent data.
+Let $`L/k` be a Galois extension and let $`M` be an abelian group carrying an integral
+representation of $`\operatorname{Gal}(L/k)`. The simultaneous action on coefficients and exponents
+of $`L[\operatorname{Multiplicative}(M)]` has a fixed $`k`-subalgebra. This file constructs that
+subalgebra and proves that the Hopf operations preserve the corresponding descent data.
 
-The counit of an invariant element is fixed by every automorphism of `L/k`, hence belongs to `k`.
+The counit of an invariant element is fixed by every automorphism of $`L/k`, hence belongs to $`k`.
 The antipode preserves the invariant subalgebra. Comultiplication lands in the fixed subalgebra of
 the tensor square for the diagonal semilinear action. The latter is deliberately not identified
 here with the tensor square of the invariant subalgebra: that identification is the faithfully
@@ -25,25 +28,27 @@ flat scalar-extension theorem needed in the next descent step.
 
 ## Main declarations
 
-* `TauCeti.GaloisDescent.groupAlgebraSMul` and
-  `TauCeti.GaloisDescent.groupAlgebraMulSemiringAction`: the simultaneous action as a scalar
-  action and as a multiplicative semiring action, for use as local instances.
-* `TauCeti.GaloisDescent.groupAlgebraInvariants`: the fixed `k`-subalgebra of the split group
-  algebra, which is `FixedPoints.subalgebra` for that action
-  (`TauCeti.GaloisDescent.groupAlgebraInvariants_eq_fixedPoints`).
-* `TauCeti.GaloisDescent.groupAlgebraInvariantsCounit`: its counit with values in `k`.
-* `TauCeti.GaloisDescent.groupAlgebraInvariantsAntipode`: the antipode restricted to invariants.
-* `TauCeti.GaloisDescent.groupAlgebraTensorInvariants`: fixed tensors for the diagonal action.
-* `TauCeti.GaloisDescent.groupAlgebraInvariantsComul`: comultiplication from invariant elements to
-  invariant tensors.
+* {forward}`TauCeti.GaloisDescent.groupAlgebraSMul` and
+  {forward}`TauCeti.GaloisDescent.groupAlgebraMulSemiringAction`: the simultaneous action as a
+  scalar action and as a multiplicative semiring action, for use as local instances.
+* {forward}`TauCeti.GaloisDescent.groupAlgebraInvariants`: the fixed $`k`-subalgebra of the split
+  group algebra, which is {name}`FixedPoints.subalgebra` for that action
+  ({forward}`TauCeti.GaloisDescent.groupAlgebraInvariants_eq_fixedPoints`).
+* {forward}`TauCeti.GaloisDescent.groupAlgebraInvariantsCounit`: its counit with values in $`k`.
+* {forward}`TauCeti.GaloisDescent.groupAlgebraInvariantsAntipode`: the antipode restricted to
+  invariants.
+* {forward}`TauCeti.GaloisDescent.groupAlgebraTensorInvariants`: fixed tensors for the diagonal
+  action.
+* {forward}`TauCeti.GaloisDescent.groupAlgebraInvariantsComul`: comultiplication from invariant
+  elements to invariant tensors.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.23 and Appendix A.64.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.23 and Appendix A.64.
 
 The invariant algebra comes from the semilinear group-algebra action;
-`TauCeti.Algebra.AlgebraicGroup.GroupAlgebra.Galois.BaseChange` identifies its scalar extension with
-the original split coordinate algebra.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.GroupAlgebra.Galois.BaseChange` identifies its
+scalar extension with the original split coordinate algebra.
 -/
 
 public section
@@ -58,36 +63,38 @@ variable {k : Type u_k} {L : Type u_L} {M : Type u_M}
 variable [Field k] [Field L] [Algebra k L]
 variable [AddCommGroup M]
 
-/-- The simultaneous action of `L ≃ₐ[k] L` on coefficients and exponents of
-`L[Multiplicative M]`, `sigma • x = groupAlgebraAction rho sigma x`. It depends on `rho` and
-differs from the coefficientwise action found by instance search, so it is not an instance; it is
-meant to be used as a local instance together with `groupAlgebraMulSemiringAction`. -/
+/-- The simultaneous action of {lean}`L ≃ₐ[k] L` on coefficients and exponents of
+$`L[\operatorname{Multiplicative}(M)]`,
+$`\sigma \bullet x = \operatorname{groupAlgebraAction}(\rho, \sigma, x)`. It depends on {lean}`rho`
+and differs from the coefficientwise action found by instance search, so it is not an instance; it
+is meant to be used as a local instance together with {forward}`groupAlgebraMulSemiringAction`. -/
 noncomputable abbrev groupAlgebraSMul (rho : Representation ℤ (L ≃ₐ[k] L) M) :
     SMul (L ≃ₐ[k] L) (MonoidAlgebra L (Multiplicative M)) :=
   ⟨fun sigma x ↦ groupAlgebraAction rho sigma x⟩
 
 /-- The simultaneous action as a multiplicative semiring action, whose scalar action is
-`groupAlgebraSMul`. -/
+{name}`groupAlgebraSMul`. -/
 noncomputable abbrev groupAlgebraMulSemiringAction (rho : Representation ℤ (L ≃ₐ[k] L) M) :
     MulSemiringAction (L ≃ₐ[k] L) (MonoidAlgebra L (Multiplicative M)) :=
   MulSemiringAction.compHom _ (groupAlgebraAction rho)
 
-/-- Under `groupAlgebraSMul`, the automorphism `sigma` acts by `groupAlgebraAction rho sigma`. -/
+/-- Under {name}`groupAlgebraSMul`, the automorphism {lean}`sigma` acts by
+{lean}`groupAlgebraAction rho sigma`. -/
 theorem groupAlgebraSMul_smul (rho : Representation ℤ (L ≃ₐ[k] L) M)
     (sigma : L ≃ₐ[k] L) (x : MonoidAlgebra L (Multiplicative M)) :
     letI := groupAlgebraSMul rho
     sigma • x = groupAlgebraAction rho sigma x :=
   (rfl)
 
-/-- The action `groupAlgebraSMul` is `k`-linear. -/
+/-- The action {name}`groupAlgebraSMul` is {lean}`k`-linear. -/
 theorem smulCommClass_groupAlgebraSMul (rho : Representation ℤ (L ≃ₐ[k] L) M) :
     letI := groupAlgebraSMul rho
     SMulCommClass (L ≃ₐ[k] L) k (MonoidAlgebra L (Multiplicative M)) :=
   letI := groupAlgebraSMul rho
   ⟨fun sigma r x ↦ map_smul (groupAlgebraAction rho sigma) r x⟩
 
-/-- The fixed `k`-subalgebra of `L[Multiplicative M]` for the simultaneous action on
-coefficients and exponents. -/
+/-- The fixed {lean}`k`-subalgebra of $`L[\operatorname{Multiplicative}(M)]` for the simultaneous
+action on coefficients and exponents. -/
 noncomputable def groupAlgebraInvariants
     (rho : Representation ℤ (L ≃ₐ[k] L) M) :
     Subalgebra k (MonoidAlgebra L (Multiplicative M)) :=
@@ -96,7 +103,7 @@ noncomputable def groupAlgebraInvariants
   haveI := smulCommClass_groupAlgebraSMul rho
   FixedPoints.subalgebra k (MonoidAlgebra L (Multiplicative M)) (L ≃ₐ[k] L)
 
-/-- The invariant algebra is the fixed-point subalgebra of `groupAlgebraMulSemiringAction`. -/
+/-- The invariant algebra is the fixed-point subalgebra of {name}`groupAlgebraMulSemiringAction`. -/
 theorem groupAlgebraInvariants_eq_fixedPoints (rho : Representation ℤ (L ≃ₐ[k] L) M) :
     letI := groupAlgebraSMul rho
     letI := groupAlgebraMulSemiringAction rho
@@ -105,7 +112,7 @@ theorem groupAlgebraInvariants_eq_fixedPoints (rho : Representation ℤ (L ≃�
       FixedPoints.subalgebra k (MonoidAlgebra L (Multiplicative M)) (L ≃ₐ[k] L) :=
   (rfl)
 
-/-- Membership in the invariant subalgebra means being fixed by every automorphism of `L/k`. -/
+/-- Membership in the invariant subalgebra means being fixed by every automorphism of $`L/k`. -/
 @[simp]
 theorem mem_groupAlgebraInvariants_iff
     (rho : Representation ℤ (L ≃ₐ[k] L) M)
@@ -114,8 +121,8 @@ theorem mem_groupAlgebraInvariants_iff
       ∀ sigma, groupAlgebraAction rho sigma x = x :=
   Iff.rfl
 
-/-- Coefficientwise characterization of the invariant group algebra. The coefficient at `m`
-after applying `sigma` is read at the inverse translate of `m`. -/
+/-- Coefficientwise characterization of the invariant group algebra. The coefficient at $`m`
+after applying $`\sigma` is read at the inverse translate of $`m`. -/
 theorem mem_groupAlgebraInvariants_iff_coeff
     (rho : Representation ℤ (L ≃ₐ[k] L) M)
     (x : MonoidAlgebra L (Multiplicative M)) :
@@ -147,8 +154,8 @@ section Galois
 
 variable [IsGalois k L]
 
-/-- The original `L`-valued counit, restricted to invariant elements and with its codomain
-restricted to the copy of `k` inside `L`. -/
+/-- The original {lean}`L`-valued counit, restricted to invariant elements and with its codomain
+restricted to the copy of {lean}`k` inside {lean}`L`. -/
 private noncomputable def groupAlgebraInvariantsCounitToBot
     (rho : Representation ℤ (L ≃ₐ[k] L) M) :
     groupAlgebraInvariants rho →ₐ[k] (⊥ : IntermediateField k L) := by
@@ -171,7 +178,7 @@ private noncomputable def groupAlgebraInvariantsCounitToBot
     map_add' x y := Subtype.ext (f.map_add x y)
     commutes' r := Subtype.ext (f.commutes r) }
 
-/-- The restricted-codomain counit agrees with the ordinary group-algebra counit in `L`. -/
+/-- The restricted-codomain counit agrees with the ordinary group-algebra counit in {lean}`L`. -/
 @[simp]
 private theorem coe_groupAlgebraInvariantsCounitToBot_apply
     (rho : Representation ℤ (L ≃ₐ[k] L) M)
@@ -180,8 +187,9 @@ private theorem coe_groupAlgebraInvariantsCounitToBot_apply
       Coalgebra.counit (R := L) (x : MonoidAlgebra L (Multiplicative M)) :=
   rfl
 
-/-- The counit of the descended invariant algebra. Invariance forces the original `L`-valued
-counit to lie in the image of `k`, and Galois fixed-field descent identifies that image with `k`.
+/-- The counit of the descended invariant algebra. Invariance forces the original {lean}`L`-valued
+counit to lie in the image of {lean}`k`, and Galois fixed-field descent identifies that image with
+{lean}`k`.
 -/
 noncomputable def groupAlgebraInvariantsCounit
     (rho : Representation ℤ (L ≃ₐ[k] L) M) :
@@ -189,7 +197,7 @@ noncomputable def groupAlgebraInvariantsCounit
   (IntermediateField.botEquiv k L).toAlgHom.comp
     (groupAlgebraInvariantsCounitToBot rho)
 
-/-- Extending the descended counit value back to `L` recovers the ordinary group-algebra
+/-- Extending the descended counit value back to {lean}`L` recovers the ordinary group-algebra
 counit. -/
 @[simp]
 theorem algebraMap_groupAlgebraInvariantsCounit
@@ -295,7 +303,8 @@ theorem groupAlgebraInvariantsAntipode_symm
   apply (groupAlgebraInvariantsAntipode rho).injective
   rw [AlgEquiv.apply_symm_apply, groupAlgebraInvariantsAntipode_apply_apply]
 
-/-- The fixed `k`-subalgebra of the tensor square for the diagonal semilinear Galois action. -/
+/-- The fixed {lean}`k`-subalgebra of the tensor square for the diagonal semilinear Galois action.
+-/
 noncomputable def groupAlgebraTensorInvariants
     (rho : Representation ℤ (L ≃ₐ[k] L) M) :
     Subalgebra k
@@ -344,8 +353,8 @@ private theorem comul_mem_groupAlgebraTensorInvariants
 
 /-- Comultiplication from invariant elements to tensors invariant under the diagonal action.
 
-Identifying the codomain with the tensor square of `groupAlgebraInvariants rho` is the subsequent
-faithfully flat descent step. -/
+Identifying the codomain with the tensor square of {lean}`groupAlgebraInvariants rho` is the
+subsequent faithfully flat descent step. -/
 noncomputable def groupAlgebraInvariantsComul
     (rho : Representation ℤ (L ≃ₐ[k] L) M) :
     groupAlgebraInvariants rho →ₐ[k] groupAlgebraTensorInvariants rho :=

@@ -9,34 +9,38 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.HopfIdealPoints.Basic
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.InverseTranspose
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Orthogonal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Inverse transpose on a transpose-stable closed subgroup of `GLₙ`
+# Inverse transpose on a transpose-stable closed subgroup of $`\operatorname{GL}_n`
 
-Let `G ⊆ GLₙ` be a closed subgroup over a commutative ring `R`, cut out by a Hopf ideal `I` of the
-coordinate Hopf algebra of `GLₙ`. Inverse transpose `θ(g) = (g⁻¹)ᵀ` maps `I` onto itself exactly
-when every group of algebra-valued points of `G` is stable under inverse transpose, equivalently
-under transpose. Then `θ` restricts to an automorphism of `G`, an involution whose fixed points are
-the points of `G` with orthogonal matrices.
+Let $`G \subseteq \operatorname{GL}_n` be a closed subgroup over a commutative ring $`R`, cut out by
+a Hopf ideal $`I` of the coordinate Hopf algebra of $`\operatorname{GL}_n`. Inverse transpose
+$`\theta(g) = (g^{-1})^T` maps $`I` onto itself exactly when every group of algebra-valued points of
+$`G` is stable under inverse transpose, equivalently under transpose. Then $`\theta` restricts to an
+automorphism of $`G`, an involution whose fixed points are the points of $`G` with orthogonal
+matrices.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.inverseTransposeQuotientIso`: inverse transpose restricted to a closed
-  subgroup of `GLₙ` that it maps onto itself.
+* {forward}`TauCeti.GeneralLinear.inverseTransposeQuotientIso`: inverse transpose restricted to a
+  closed subgroup of $`\operatorname{GL}_n` that it maps onto itself.
 
 ## Main results
 
-* `TauCeti.GeneralLinear.comapOfSurjective_inverseTransposeCoordinateIso_eq_iff`: the Hopf ideal
-  `I` is stable under inverse transpose exactly when every group of algebra-valued points of the
-  subgroup it cuts out is stable under inverse transpose;
-  `TauCeti.GeneralLinear.comapOfSurjective_inverseTransposeCoordinateIso_eq_iff_transpose_mem` is
-  the same criterion for stability under transpose. Their forward directions, for algebras in
-  any universe, are `TauCeti.GeneralLinear.inverseTranspose_mem_hopfIdealPointsSubgroup` and
-  `TauCeti.GeneralLinear.unop_transposeMulEquiv_mem_hopfIdealPointsSubgroup`; over a ring with
-  trivial star, `TauCeti.GeneralLinear.star_mem_hopfIdealPointsSubgroup` is the same stability
-  under `star`.
-* `TauCeti.GeneralLinear.comp_inverseTransposeQuotientIso_eq_self_iff`: the fixed points of the
-  restricted involution are the points of the subgroup with orthogonal matrices.
+* {forward}`TauCeti.GeneralLinear.comapOfSurjective_inverseTransposeCoordinateIso_eq_iff`: the Hopf
+  ideal $`I` is stable under inverse transpose exactly when every group of algebra-valued points of
+  the subgroup it cuts out is stable under inverse transpose;
+  {forward}`TauCeti.GeneralLinear.comapOfSurjective_inverseTransposeCoordinateIso_eq_iff_transpose_mem`
+  is the same criterion for stability under transpose. Their forward directions, for algebras in any
+  universe, are {forward}`TauCeti.GeneralLinear.inverseTranspose_mem_hopfIdealPointsSubgroup` and
+  {forward}`TauCeti.GeneralLinear.unop_transposeMulEquiv_mem_hopfIdealPointsSubgroup`; over a ring
+  with trivial star, {forward}`TauCeti.GeneralLinear.star_mem_hopfIdealPointsSubgroup` is the same
+  stability under {name}`star`.
+* {forward}`TauCeti.GeneralLinear.comp_inverseTransposeQuotientIso_eq_self_iff`: the fixed points of
+  the restricted involution are the points of the subgroup with orthogonal matrices.
 -/
 
 public section
@@ -49,9 +53,9 @@ universe u v
 
 variable {R : Type u} [CommRing R] {n : ℕ}
 
-/-- If the inverse-transpose coordinate automorphism of `GLₙ` maps the Hopf ideal `I` onto itself,
-then for every commutative `R`-algebra `A` (in any universe) the subgroup of `GLₙ(A)` cut out by `I`
-is stable under inverse transpose. -/
+/-- If the inverse-transpose coordinate automorphism of $`\operatorname{GL}_n` maps the Hopf ideal
+{lean}`I` onto itself, then for every commutative {lean}`R`-algebra {lean}`A` (in any universe) the
+subgroup of $`\operatorname{GL}_n(A)` cut out by {lean}`I` is stable under inverse transpose. -/
 theorem inverseTranspose_mem_hopfIdealPointsSubgroup {I : HopfIdeal R (coordinateHopfAlgebra R n)}
     (hI : I.comapOfSurjective (inverseTransposeCoordinateIso R n).hom.hom
       (ConcreteCategory.bijective_of_isIso (inverseTransposeCoordinateIso R n).hom).2 = I)
@@ -65,9 +69,9 @@ theorem inverseTranspose_mem_hopfIdealPointsSubgroup {I : HopfIdeal R (coordinat
   rw [← hI, HopfIdeal.mem_comapOfSurjective] at hx
   exact hg _ hx
 
-/-- If the inverse-transpose coordinate automorphism of `GLₙ` maps the Hopf ideal `I` onto itself,
-then for every commutative `R`-algebra `A` (in any universe) the subgroup of `GLₙ(A)` cut out by `I`
-is stable under transpose. -/
+/-- If the inverse-transpose coordinate automorphism of $`\operatorname{GL}_n` maps the Hopf ideal
+{lean}`I` onto itself, then for every commutative {lean}`R`-algebra {lean}`A` (in any universe) the
+subgroup of $`\operatorname{GL}_n(A)` cut out by {lean}`I` is stable under transpose. -/
 theorem unop_transposeMulEquiv_mem_hopfIdealPointsSubgroup
     {I : HopfIdeal R (coordinateHopfAlgebra R n)}
     (hI : I.comapOfSurjective (inverseTransposeCoordinateIso R n).hom.hom
@@ -80,9 +84,10 @@ theorem unop_transposeMulEquiv_mem_hopfIdealPointsSubgroup
   rw [Matrix.GeneralLinearGroup.unop_transposeMulEquiv_eq_inverseTranspose_inv]
   exact inverseTranspose_mem_hopfIdealPointsSubgroup hI (inv_mem hg)
 
-/-- If the inverse-transpose coordinate automorphism of `GLₙ` maps the Hopf ideal `I` onto itself,
-then for every commutative `R`-algebra `A` with trivial star, such as `ℝ`, the subgroup of `GLₙ(A)`
-cut out by `I` is stable under `star`, which is the transpose there. -/
+/-- If the inverse-transpose coordinate automorphism of $`\operatorname{GL}_n` maps the Hopf ideal
+{lean}`I` onto itself, then for every commutative {lean}`R`-algebra {lean}`A` with trivial star,
+such as $`\mathbb{R}`, the subgroup of $`\operatorname{GL}_n(A)` cut out by {lean}`I` is stable
+under {name}`star`, which is the transpose there. -/
 theorem star_mem_hopfIdealPointsSubgroup {I : HopfIdeal R (coordinateHopfAlgebra R n)}
     (hI : I.comapOfSurjective (inverseTransposeCoordinateIso R n).hom.hom
       (ConcreteCategory.bijective_of_isIso (inverseTransposeCoordinateIso R n).hom).2 = I)
@@ -95,11 +100,11 @@ theorem star_mem_hopfIdealPointsSubgroup {I : HopfIdeal R (coordinateHopfAlgebra
   rw [hstar]
   exact unop_transposeMulEquiv_mem_hopfIdealPointsSubgroup hI hg
 
-/-- **Stability under inverse transpose, in coordinates and on points.** The inverse-transpose
-coordinate automorphism of `GLₙ` maps the Hopf ideal `I` onto itself exactly when, for every
-commutative `R`-algebra `A`, the subgroup of `GLₙ(A)` cut out by `I` is stable under inverse
-transpose. For stability under transpose, see
-`comapOfSurjective_inverseTransposeCoordinateIso_eq_iff_transpose_mem`. -/
+/-- *Stability under inverse transpose, in coordinates and on points.* The inverse-transpose
+coordinate automorphism of $`\operatorname{GL}_n` maps the Hopf ideal {lean}`I` onto itself exactly
+when, for every commutative {lean}`R`-algebra $`A`, the subgroup of $`\operatorname{GL}_n(A)` cut
+out by {lean}`I` is stable under inverse transpose. For stability under transpose, see
+{forward}`comapOfSurjective_inverseTransposeCoordinateIso_eq_iff_transpose_mem`. -/
 theorem comapOfSurjective_inverseTransposeCoordinateIso_eq_iff
     (I : HopfIdeal R (coordinateHopfAlgebra R n)) :
     I.comapOfSurjective (inverseTransposeCoordinateIso R n).hom.hom
@@ -128,9 +133,10 @@ theorem comapOfSurjective_inverseTransposeCoordinateIso_eq_iff
   exact HopfIdeal.comapOfSurjective_eq_of_hom_le_of_inv_le _ I hle
     (by simpa only [← Iso.symm_hom, inverseTransposeCoordinateIso_symm] using hle)
 
-/-- **Stability under transpose, in coordinates and on points.** The inverse-transpose coordinate
-automorphism of `GLₙ` maps the Hopf ideal `I` onto itself exactly when, for every commutative
-`R`-algebra `A`, the subgroup of `GLₙ(A)` cut out by `I` is stable under transpose. -/
+/-- *Stability under transpose, in coordinates and on points.* The inverse-transpose coordinate
+automorphism of $`\operatorname{GL}_n` maps the Hopf ideal {lean}`I` onto itself exactly when, for
+every commutative {lean}`R`-algebra $`A`, the subgroup of $`\operatorname{GL}_n(A)` cut out by
+{lean}`I` is stable under transpose. -/
 theorem comapOfSurjective_inverseTransposeCoordinateIso_eq_iff_transpose_mem
     (I : HopfIdeal R (coordinateHopfAlgebra R n)) :
     I.comapOfSurjective (inverseTransposeCoordinateIso R n).hom.hom
@@ -152,21 +158,22 @@ variable (I : HopfIdeal R (coordinateHopfAlgebra R n))
   (hI : I.comapOfSurjective (inverseTransposeCoordinateIso R n).hom.hom
     (ConcreteCategory.bijective_of_isIso (inverseTransposeCoordinateIso R n).hom).2 = I)
 
-/-- **Inverse transpose on a transpose-stable closed subgroup of `GLₙ`.** The coordinate
-automorphism of the closed subgroup cut out by a Hopf ideal `I` that is stable under inverse
-transpose, induced by the inverse-transpose coordinate automorphism of `GLₙ`. -/
+/-- *Inverse transpose on a transpose-stable closed subgroup of $`\operatorname{GL}_n`.* The
+coordinate automorphism of the closed subgroup cut out by a Hopf ideal {lean}`I` that is stable
+under inverse transpose, induced by the inverse-transpose coordinate automorphism of
+$`\operatorname{GL}_n`. -/
 noncomputable def inverseTransposeQuotientIso :
     _root_.CommHopfAlgCat.quotient (coordinateHopfAlgebra R n) I ≅
       _root_.CommHopfAlgCat.quotient (coordinateHopfAlgebra R n) I :=
   CommHopfAlgCat.quotientIsoOfComapEq (inverseTransposeCoordinateIso R n) I hI
 
-/-- Unfolding `TauCeti.GeneralLinear.inverseTransposeQuotientIso`. -/
+/-- Unfolding {name}`TauCeti.GeneralLinear.inverseTransposeQuotientIso`. -/
 theorem inverseTransposeQuotientIso_def :
     inverseTransposeQuotientIso I hI =
       CommHopfAlgCat.quotientIsoOfComapEq (inverseTransposeCoordinateIso R n) I hI :=
   (rfl)
 
-/-- The restricted inverse transpose sends the class of `x` to the class of its inverse
+/-- The restricted inverse transpose sends the class of {lean}`x` to the class of its inverse
 transpose. -/
 @[simp↓]
 theorem inverseTransposeQuotientIso_hom_mk (x : coordinateHopfAlgebra R n) :
@@ -193,7 +200,7 @@ theorem inverseTransposeQuotientIso_inv :
     (inverseTransposeQuotientIso I hI).inv = (inverseTransposeQuotientIso I hI).hom :=
   congrArg Iso.hom (inverseTransposeQuotientIso_symm I hI)
 
-/-- The inverse of the restricted inverse transpose sends the class of `y` to the class of its
+/-- The inverse of the restricted inverse transpose sends the class of {lean}`y` to the class of its
 inverse transpose. -/
 @[simp↓]
 theorem inverseTransposeQuotientIso_inv_mk (y : coordinateHopfAlgebra R n) :
@@ -201,9 +208,10 @@ theorem inverseTransposeQuotientIso_inv_mk (y : coordinateHopfAlgebra R n) :
       Ideal.Quotient.mk I.toIdeal ((inverseTransposeCoordinateIso R n).hom.hom y) := by
   rw [inverseTransposeQuotientIso_inv, inverseTransposeQuotientIso_hom_mk]
 
-/-- **The fixed points of the restricted inverse transpose are the orthogonal points.** A point `p`
-of the closed subgroup cut out by `I` is fixed by inverse transpose exactly when the matrix of the
-point `p ∘ (O(GLₙ) → O(GLₙ) ⧸ I)` of `GLₙ` is orthogonal. -/
+/-- *The fixed points of the restricted inverse transpose are the orthogonal points.* A point
+{lean}`p` of the closed subgroup cut out by {lean}`I` is fixed by inverse transpose exactly when the
+matrix of the point $`p \circ (O(\operatorname{GL}_n) \to O(\operatorname{GL}_n) / I)` of
+$`\operatorname{GL}_n` is orthogonal. -/
 theorem comp_inverseTransposeQuotientIso_eq_self_iff (A : Type v) [CommRing A]
     [Algebra R A] (p : coordinateHopfAlgebra R n ⧸ I.toIdeal →ₐ[R] A) :
     p.comp ((inverseTransposeQuotientIso I hI).hom.hom :

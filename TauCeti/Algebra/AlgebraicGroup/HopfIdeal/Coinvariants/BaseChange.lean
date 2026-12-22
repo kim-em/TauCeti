@@ -10,27 +10,31 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange
 public import Mathlib.RingTheory.RingHomProperties
 import Mathlib.RingTheory.Flat.Equalizer
 import TauCeti.RingTheory.TensorProduct.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat base change of coinvariant algebras
 
-For a closed subgroup `N` of an affine group `G`, the algebra of functions invariant under
-right translation by `N` commutes with flat extension of scalars. No normality, finite-type,
-or smoothness assumption is needed. This compares the candidate coordinate algebra of `G/N`
+For a closed subgroup $`N` of an affine group $`G`, the algebra of functions invariant under
+right translation by $`N` commutes with flat extension of scalars. No normality, finite-type,
+or smoothness assumption is needed. This compares the candidate coordinate algebra of $`G/N`
 with the corresponding candidate after extending the ground field.
 
-Two consequences describe the inclusion `O(G)^N ↪ O(G)` after extension of scalars. A property
-of this inclusion that is stable under base change, such as faithful flatness or finite
+Two consequences describe the inclusion $`O(G)^N \hookrightarrow O(G)` after extension of scalars. A
+property of this inclusion that is stable under base change, such as faithful flatness or finite
 presentation, passes to the inclusion of the invariants of the scalar-extended subgroup
-(`TauCeti.CommHopfAlgCat.property_val_coinvariants_baseChangeHopfIdeal`). If `N` is the fibre
-of `G → Spec O(G)^N` over the identity coset, then so is its scalar extension
-(`TauCeti.CommHopfAlgCat.baseChangeHopfIdeal_toIdeal_eq_span_coinvariants_counit_eq_zero`); this
-needs no flatness.
+({forward}`TauCeti.CommHopfAlgCat.property_val_coinvariants_baseChangeHopfIdeal`). If $`N` is the
+fibre of $`G \to \operatorname{Spec} O(G)^N` over the identity coset, then so is its scalar
+extension
+({forward}`TauCeti.CommHopfAlgCat.baseChangeHopfIdeal_toIdeal_eq_span_coinvariants_counit_eq_zero`);
+this needs no flatness.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §16.3.
-* Mathlib's `AlgHom.tensorEqualizerEquiv`.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §16.3.
+* Mathlib's {name}`AlgHom.tensorEqualizerEquiv`.
 -/
 
 public section
@@ -120,7 +124,7 @@ private theorem coinvariants_baseChange_eq_equalizer (I : HopfIdeal R H) :
     coinvariantsTensorComparison_map_comul, coinvariantsTensorComparison_tmul_one]
 
 /-- Flat scalar extension commutes with taking functions invariant under a closed subgroup:
-`S ⊗[R] H^{co H/I} ≃ (S ⊗[R] H)^{co (S ⊗[R] H)/I_S}`. -/
+$`S \otimes_{R} H^{co H/I} \simeq (S \otimes_{R} H)^{co (S \otimes_{R} H)/I_S}`. -/
 def coinvariantsBaseChangeEquiv [Module.Flat R S] (I : HopfIdeal R H) :
     S ⊗[R] I.coinvariants ≃ₐ[S] (baseChangeHopfIdeal (K := S) I).coinvariants :=
   (Algebra.TensorProduct.congr (AlgEquiv.refl : S ≃ₐ[S] S)
@@ -173,9 +177,9 @@ theorem tmul_mem_coinvariants_baseChangeHopfIdeal (I : HopfIdeal R H) (s : S) {h
   rw [coinvariants_baseChange_eq_equalizer, AlgHom.mem_equalizer]
   simpa using congrArg (s ⊗ₜ[R] ·) (HopfIdeal.mem_coinvariants_iff.mp hh)
 
-/-- If a closed subgroup is cut out by its invariant functions vanishing at the identity, then so
-is its scalar extension: the fibre of `G → Spec O(G)^N` over the identity coset commutes with
-extension of scalars. -/
+/-- If a closed subgroup is cut out by its invariant functions vanishing at the identity, then so is
+its scalar extension: the fibre of $`G \to \operatorname{Spec} O(G)^N` over the identity coset
+commutes with extension of scalars. -/
 theorem baseChangeHopfIdeal_toIdeal_eq_span_coinvariants_counit_eq_zero (I : HopfIdeal R H)
     (hI : I.toIdeal = Ideal.span {h | h ∈ I.coinvariants ∧ Coalgebra.counit (R := R) h = 0}) :
     (baseChangeHopfIdeal (K := S) I).toIdeal =

@@ -10,42 +10,48 @@ public import Mathlib.LinearAlgebra.TensorProduct.Map
 public import Mathlib.RepresentationTheory.Intertwining
 public import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
 public import TauCeti.RepresentationTheory.ToMultiplicative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Automorphism actions on group algebras
 
-Let `L` be a `k`-algebra and let its group of `k`-algebra automorphisms act linearly on an
-abelian group `M` through a representation `rho`. The coordinate algebra `L[Multiplicative M]`
-of the diagonalizable group `D(M)` admits a simultaneous action on coefficients and exponents:
+Let $`L` be a $`k`-algebra and let its group of $`k`-algebra automorphisms act linearly on an
+abelian group $`M` through a representation $`\rho`. The coordinate algebra
+$`L[\operatorname{Multiplicative}(M)]` of the diagonalizable group $`D(M)` admits a simultaneous
+action on coefficients and exponents:
 
-```text
+```
 σ ⬝ (a X^m) = σ(a) X^(ρ(σ) m).
 ```
 
-This file constructs that action by `k`-algebra automorphisms and records both its coefficient
-formula and its semilinearity over `L`, together with its compatibility with the counit,
+This file constructs that action by $`k`-algebra automorphisms and records both its coefficient
+formula and its semilinearity over $`L`, together with its compatibility with the counit,
 comultiplication, and antipode. The construction needs no Galois hypothesis. For a finite Galois
-extension `L/k`, it supplies the semilinear descent datum used to descend `D(M)`; when `M` is a
-finite-rank free lattice, `D(M)` is a split torus.
+extension $`L/k`, it supplies the semilinear descent datum used to descend $`D(M)`; when $`M` is a
+finite-rank free lattice, $`D(M)` is a split torus.
 
 ## Main declarations
 
-* `TauCeti.GaloisDescent.groupAlgebraAction`: the automorphism action on the group algebra by
-  `k`-algebra automorphisms.
-* `TauCeti.GaloisDescent.groupAlgebraAction_single`: its value on a monomial.
-* `TauCeti.GaloisDescent.coeff_groupAlgebraAction`: its coefficient formula.
-* `TauCeti.GaloisDescent.groupAlgebraAction_smul`: semilinearity over the coefficient algebra.
-* `Representation.IntertwiningMap.groupAlgebraAction_mapDomainBialgHom`: compatibility with
+* {forward}`TauCeti.GaloisDescent.groupAlgebraAction`: the automorphism action on the group algebra
+  by $`k`-algebra automorphisms.
+* {forward}`TauCeti.GaloisDescent.groupAlgebraAction_single`: its value on a monomial.
+* {forward}`TauCeti.GaloisDescent.coeff_groupAlgebraAction`: its coefficient formula.
+* {forward}`TauCeti.GaloisDescent.groupAlgebraAction_smul`: semilinearity over the coefficient
+  algebra.
+* {forward}`Representation.IntertwiningMap.groupAlgebraAction_mapDomainBialgHom`: compatibility with
   equivariant exponent maps.
-* `TauCeti.GaloisDescent.groupAlgebraActionSemilinearEquiv`: the semilinear action.
-* `TauCeti.GaloisDescent.groupAlgebraTensorActionSemilinearEquiv`: its tensor-square action.
-* `TauCeti.GaloisDescent.counit_groupAlgebraAction`: compatibility with the counit.
-* `TauCeti.GaloisDescent.comul_groupAlgebraAction`: compatibility with comultiplication.
-* `TauCeti.GaloisDescent.antipode_groupAlgebraAction`: compatibility with the antipode.
+* {forward}`TauCeti.GaloisDescent.groupAlgebraActionSemilinearEquiv`: the semilinear action.
+* {forward}`TauCeti.GaloisDescent.groupAlgebraTensorActionSemilinearEquiv`: its tensor-square
+  action.
+* {forward}`TauCeti.GaloisDescent.counit_groupAlgebraAction`: compatibility with the counit.
+* {forward}`TauCeti.GaloisDescent.comul_groupAlgebraAction`: compatibility with comultiplication.
+* {forward}`TauCeti.GaloisDescent.antipode_groupAlgebraAction`: compatibility with the antipode.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.23 and Appendix A.64.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.23 and Appendix A.64.
 
 Taking invariants of this action and identifying their scalar extension with the original
 split coordinate Hopf algebra recovers the descended group.
@@ -81,7 +87,7 @@ private theorem coefficientAction_commute_exponentAction (rho : Representation �
   simp
 
 /-- The simultaneous coefficient and exponent action, bundled as a homomorphism to the group of
-`k`-algebra automorphisms. For finite Galois `L/k`, this is a semilinear descent datum. -/
+{lean}`k`-algebra automorphisms. For finite Galois $`L/k`, this is a semilinear descent datum. -/
 noncomputable def groupAlgebraAction
     (rho : Representation ℤ (L ≃ₐ[k] L) M) :
     (L ≃ₐ[k] L) →* (MonoidAlgebra L (Multiplicative M) ≃ₐ[k]
@@ -111,7 +117,7 @@ theorem coeff_groupAlgebraAction
       sigma (x.coeff (Multiplicative.ofAdd (rho sigma⁻¹ m.toAdd))) := by
   simp [groupAlgebraAction]
 
-/-- The automorphism action is semilinear over `L`: scalars are twisted by the same
+/-- The automorphism action is semilinear over {lean}`L`: scalars are twisted by the same
 automorphism. -/
 @[simp]
 theorem groupAlgebraAction_smul
@@ -122,10 +128,10 @@ theorem groupAlgebraAction_smul
   ext m
   simp
 
-/-- The automorphism action packaged as a semilinear equivalence over its automorphism of `L`.
+/-- The automorphism action packaged as a semilinear equivalence over its automorphism of {lean}`L`.
 
-Consumers stating this type should use `open scoped TauCeti.GaloisDescent` to activate the
-inverse-pair instances associated to a ring equivalence. -/
+Consumers stating this type should use {syntax command}`open scoped TauCeti.GaloisDescent` to
+activate the inverse-pair instances associated to a ring equivalence. -/
 noncomputable def groupAlgebraActionSemilinearEquiv
     (rho : Representation ℤ (L ≃ₐ[k] L) M) (sigma : L ≃ₐ[k] L) :
     MonoidAlgebra L (Multiplicative M) ≃ₛₗ[(sigma.toRingEquiv : L →+* L)]

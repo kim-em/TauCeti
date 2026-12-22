@@ -12,6 +12,8 @@ import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.RingTheory.Etale.Descent
 import TauCeti.Algebra.AlgebraicGroup.Connected.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Multiplicative-type groups from Galois descent
 
@@ -19,7 +21,7 @@ The group algebra descended from a finitely generated character group with finit
 action is of multiplicative type, including when the character group has torsion. For a finite
 character group, its descended coordinate algebra has dimension equal to the group order.
 It is étale exactly when that order is invertible in the base field, and in prime
-characteristic `p` it is geometrically connected exactly when the character group is a `p`-group.
+characteristic $`p` it is geometrically connected exactly when the character group is a $`p`-group.
 
 These properties do not depend on the Galois action. They follow by transporting the split
 group-algebra criteria through the splitting equivalence and descending along the field

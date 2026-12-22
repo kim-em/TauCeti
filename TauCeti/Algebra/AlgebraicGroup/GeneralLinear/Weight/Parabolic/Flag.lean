@@ -9,60 +9,70 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Parabolic.Gras
 public import TauCeti.AlgebraicGeometry.Schubert.AffineFlag.Basic
 import TauCeti.AlgebraicGeometry.AffineGroupScheme.HopfSpec
 import TauCeti.RingTheory.RingHom.FaithfullyFlat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `GL_N` modulo the stabilizer of a coordinate flag is a flag scheme
+# $`\operatorname{GL}_N` modulo the stabilizer of a coordinate flag is a flag scheme
 
-Let `R` be a commutative ring and `S₀ ⊆ S₁ ⊆ ⋯ ⊆ S_(m-1)` an increasing family of sets of
-coordinates of `Rᴺ`. Write `F_S` for the coordinate subspace of the vectors supported on `S`, so
-that `F_(S₀) ⊆ ⋯ ⊆ F_(S_(m-1))` is a flag of free direct summands. Let `w` be a weight whose
-weight parabolic `P_w` is the stabilizer of this flag: `w i < w j` exactly when some `S_l` contains
-`j` but not `i`. This file proves that the orbit map `g ↦ (g · F_(S_l))_l` identifies the fppf
-homogeneous quotient `GL_N / P_w` with the flag scheme
-`TauCeti.AlgebraicGeometry.flagScheme R Rᴺ q` of nested submodules with quotient ranks
-`q l = #(S_l)ᶜ`:
+Let $`R` be a commutative ring and $`S_0 \subseteq S_1 \subseteq \cdots \subseteq S_{m-1}` an
+increasing family of sets of coordinates of $`R^N`. Write $`F_S` for the coordinate subspace of the
+vectors supported on $`S`, so that $`F_{S_0} \subseteq \cdots \subseteq F_{S_{m-1}}` is a flag of
+free direct summands. Let $`w` be a weight whose weight parabolic $`P_w` is the stabilizer of this
+flag: $`w(i) < w(j)` exactly when some $`S_l` contains $`j` but not $`i`. This file proves that the
+orbit map $`g \mapsto (g \cdot F_{S_l})_l` identifies the fppf homogeneous quotient
+$`\operatorname{GL}_N / P_w` with the flag scheme $`\operatorname{flagScheme}(R, R^N, q)` of
+nested submodules with quotient ranks $`q(l) = \#(S_l)^c`:
 
-```text
+```
 GL_N / P_w ≅ Fl(q, Rᴺ).
 ```
 
-In particular, for a label `J` of the simple reflections of `GL_(n+1)`, the quotient by the standard
-parabolic `P_J` is the scheme of partial flags with dimensions `{a + 1 | a ∉ J}`; the empty label
-gives the full flag scheme `GL_(n+1)/B`, and the full label gives the point.
+In particular, for a label $`J` of the simple reflections of $`\operatorname{GL}_{n+1}`, the
+quotient by the standard parabolic $`P_J` is the scheme of partial flags with dimensions
+$`\{a + 1 \mid a \notin J\}`; the empty label gives the full flag scheme
+$`\operatorname{GL}_{n+1}/B`, and the full label gives the point.
 
-As for Grassmannians (`TauCeti.GeneralLinear.fppfHomogeneousQuotientIsoGrassmannian`), the
+As for Grassmannians ({name}`TauCeti.GeneralLinear.fppfHomogeneousQuotientIsoGrassmannian`), the
 isomorphism comes from the recognition criterion
-`TauCeti.CommHopfAlgCat.isIso_fppfHomogeneousQuotientHomEquiv_symm`. Two matrices give the same
-flag exactly when they give the same Grassmannian point at every step, which is the block condition
-cutting out `P_w`. The local surjectivity of the orbit map is proved one step at a time. Suppose
-that `g · F_(S_l) = W_l` for the steps `l < k`, and let `U` be the union of the `S_l`, `l < k`.
-Then `W_k` contains the vectors `g eⱼ`, `j ∈ U`. On a standard chart of `W_k` at vectors
-`g e_(σ i)` with `σ i ∉ U`, an explicit automorphism of `Aᴺ` fixing the `eⱼ`, `j ∈ U`, carries
-`g⁻¹ W_k` onto `F_(S_k)` (`LinearMap.exists_linearEquiv_forall_eq_zero_iff`). The corresponding
-matrix `h` of the inverse automorphism carries `F_(S_k)` onto `g⁻¹ W_k` and fixes the earlier
-steps, so `g h` lifts the first `k + 1` steps. These charts cover
-`Spec A`, so each step needs one faithfully flat, finitely presented extension, the product of
-the localizations of a finite Zariski cover
-(`TauCeti.GeneralLinear.exists_faithfullyFlat_grassmannianOrbitPoint_mul_eq`); the steps compose.
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Homogeneous.Basic")}`TauCeti.CommHopfAlgCat.isIso_fppfHomogeneousQuotientHomEquiv_symm`.
+Two matrices give the same flag exactly when they give the same Grassmannian point at every step,
+which is the block condition cutting out $`P_w`. The local surjectivity of the orbit map is proved
+one step at a time. Suppose that $`g \cdot F_{S_l} = W_l` for the steps $`l < k`, and let $`U` be
+the union of the $`S_l`, $`l < k`. Then $`W_k` contains the vectors $`g e_j`, $`j \in U`. On a
+standard chart of $`W_k` at vectors $`g e_{\sigma i}` with $`\sigma i \notin U`, an explicit
+automorphism of $`A^N` fixing the $`e_j`, $`j \in U`, carries $`g^{-1} W_k` onto $`F_{S_k}`
+({name (scope := "TauCeti.LinearAlgebra.Pi.Kernel")}`LinearMap.exists_linearEquiv_forall_eq_zero_iff`).
+The corresponding matrix $`h` of the inverse automorphism carries $`F_{S_k}` onto $`g^{-1} W_k` and
+fixes the earlier steps, so $`g h` lifts the first $`k + 1` steps. These charts cover
+$`\operatorname{Spec} A`, so each step needs one faithfully flat, finitely presented extension, the
+product of the localizations of a finite Zariski cover
+({name}`TauCeti.GeneralLinear.exists_faithfullyFlat_grassmannianOrbitPoint_mul_eq`); the steps
+compose.
 
 ## Main declarations
 
-All declarations below are in the `TauCeti.GeneralLinear` namespace.
+All declarations below are in the TauCeti.GeneralLinear namespace.
 
-* `exists_faithfullyFlat_grassmannianOrbitPoint_eq_flag`: every flag of the given ranks becomes
-  an orbit flag after a faithfully flat, finitely presented extension.
-* `flagOrbitPoints`: the orbit map on functors of points, locally surjective for the fppf
-  topology (`isLocallySurjective_flagOrbitPoints`).
-* `fppfHomogeneousQuotientIsoFlagScheme`: **`GL_N / P_w` is represented by the flag scheme.**
-* `fppfHomogeneousQuotientStandardWeightIsoFlagScheme`: `GL_(n+1)/P_J` is the scheme of partial
-  flags with dimensions `{a + 1 | a ∉ J}`.
+* {forward (full := TauCeti.GeneralLinear.exists_faithfullyFlat_grassmannianOrbitPoint_eq_flag)}`exists_faithfullyFlat_grassmannianOrbitPoint_eq_flag`:
+  every flag of the given ranks becomes an orbit flag after a faithfully flat, finitely presented
+  extension.
+* {forward (full := TauCeti.GeneralLinear.flagOrbitPoints)}`flagOrbitPoints`: the orbit map on
+  functors of points, locally surjective for the fppf topology
+  ({forward (full := TauCeti.GeneralLinear.isLocallySurjective_flagOrbitPoints)}`isLocallySurjective_flagOrbitPoints`).
+* {forward (full := TauCeti.GeneralLinear.fppfHomogeneousQuotientIsoFlagScheme)}`fppfHomogeneousQuotientIsoFlagScheme`:
+  *$`\operatorname{GL}_N / P_w` is represented by the flag scheme.*
+* {forward (full := TauCeti.GeneralLinear.fppfHomogeneousQuotientStandardWeightIsoFlagScheme)}`fppfHomogeneousQuotientStandardWeightIsoFlagScheme`:
+  $`\operatorname{GL}_{n+1}/P_J` is the scheme of partial flags with dimensions
+  $`\{a + 1 \mid a \notin J\}`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §5.c and Proposition 5.22 for homogeneous quotients.
-* M. Brion, *Lectures on the geometry of flag varieties*, §1.2, for flag varieties as homogeneous
-  spaces of `GL_N`.
-* J. E. Humphreys, *Linear Algebraic Groups*, GTM 21, §30.1, for the standard parabolics.
+* J. S. Milne, _Algebraic Groups_ (2017), §5.c and Proposition 5.22 for homogeneous quotients.
+* M. Brion, _Lectures on the geometry of flag varieties_, §1.2, for flag varieties as homogeneous
+  spaces of $`\operatorname{GL}_N`.
+* J. E. Humphreys, _Linear Algebraic Groups_, GTM 21, §30.1, for the standard parabolics.
 -/
 
 public section
@@ -78,10 +88,12 @@ section Lift
 variable {R : Type u} [CommRing R] {N : ℕ} {A : Type v} [CommRing A] [Algebra R A]
 
 variable (R) in
-/-- **Flags lift to `GL_N` fppf-locally.** Let `S₀ ⊆ ⋯ ⊆ S_(m-1)` be an increasing family of
-coordinate sets and `W₀ ⊆ ⋯ ⊆ W_(m-1)` a flag of points of the Grassmannians of quotients of
-ranks `#(S_l)ᶜ` of `A ⊗[R] Rᴺ`. After a faithfully flat, finitely presented extension `φ : A → B`,
-there is an invertible matrix `g` with `g · F_(S_l) = W_l` for every `l`. -/
+/-- *Flags lift to $`\operatorname{GL}_N` fppf-locally.* Let
+$`S_0 \subseteq \cdots \subseteq S_{m-1}` be an increasing family of coordinate sets and
+$`W_0 \subseteq \cdots \subseteq W_{m-1}` a flag of points of the Grassmannians of quotients of
+ranks $`\#(S_l)^c` of $`A \otimes_R R^N`. After a faithfully flat, finitely presented extension
+$`\varphi : A \to B`, there is an invertible matrix $`g` with $`g \cdot F_{S_l} = W_l` for every
+$`l`. -/
 theorem exists_faithfullyFlat_grassmannianOrbitPoint_eq_flag {m : ℕ}
     (S : Fin m → Finset (Fin N)) (hS : Monotone S)
     (W : ∀ l, G((S l)ᶜ.card, A ⊗[R] (Fin N → R); A))
@@ -137,8 +149,8 @@ open Opposite AlgebraicGeometry
 variable (R : Type u) [CommRing R] {N m : ℕ} (S : Fin m → Finset (Fin N)) (hS : Monotone S)
 
 variable {R S} in
-/-- The orbit flag `(g · F_(S_l))_l` of a point `g` of `GL_N` with values in `A`, as an `A`-valued
-point of the flag scheme over `Spec R`. -/
+/-- The orbit flag $`(g \cdot F_{S_l})_l` of a point {lean}`g` of $`\operatorname{GL}_N` with values
+in {lean}`A`, as an {lean}`A`-valued point of the flag scheme over $`\operatorname{Spec} R`. -/
 private noncomputable def flagOrbitHom {A : CommAlgCat.{u} R}
     (g : HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R N) A) :
     (algSpec (.of R)).obj (op A) ⟶
@@ -200,9 +212,9 @@ private theorem flagOrbitHom_eq_iff {α : Type*} [LinearOrder α] {w : Fin N →
   · intro h l i hi j hj
     exact h (OrderDual.toDual_lt_toDual.mpr ((hw i j).mpr ⟨l, hi, hj⟩))
 
-/-- **The orbit map of a coordinate flag on functors of points.** A point `g` of `GL_N` with values
-in an `R`-algebra `A` is sent to the point `(g · F_(S_l))_l` of the flag scheme of quotient ranks
-`#(S_l)ᶜ` of `Rᴺ`. -/
+/-- *The orbit map of a coordinate flag on functors of points.* A point $`g` of
+$`\operatorname{GL}_N` with values in an {lean}`R`-algebra $`A` is sent to the point
+$`(g \cdot F_{S_l})_l` of the flag scheme of quotient ranks $`\#(S_l)^c` of $`R^N`. -/
 noncomputable def flagOrbitPoints :
     HopfAlgebra.pointsPresheaf (coordinateHopfAlgebra R N) ⋙ uliftFunctor.{u + 1, u} ⟶
       (CommAlgCat.pointsSheaf
@@ -212,7 +224,8 @@ noncomputable def flagOrbitPoints :
     ext ⟨g⟩
     exact congrArg ULift.up (flagOrbitHom_mapValue χ.unop.unop g)
 
-/-- The orbit map of a coordinate flag sends a point `g` of `GL_N` to the flag `(g · F_(S_l))_l`. -/
+/-- The orbit map of a coordinate flag sends a point {lean}`g` of $`\operatorname{GL}_N` to the flag
+$`(g \cdot F_{S_l})_l`. -/
 theorem flagSchemeHomEquiv_flagOrbitPoints_app (A : ((CommAlgCat.{u} R)ᵒᵖ)ᵒᵖ)
     (g : HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R N) A.unop.unop) (l : Fin m) :
     (TauCeti.AlgebraicGeometry.flagSchemeHomEquiv
@@ -220,9 +233,9 @@ theorem flagSchemeHomEquiv_flagOrbitPoints_app (A : ((CommAlgCat.{u} R)ᵒᵖ)�
       grassmannianOrbitPoint R (S l) (pointsMulEquiv N g) :=
   flagSchemeHomEquiv_flagOrbitHom (hS := hS) g l
 
-/-- **The orbit map is an fppf epimorphism.** Every flag of the given ranks lifts to `GL_N` after a
-faithfully flat, finitely presented extension of its value algebra
-(`exists_faithfullyFlat_grassmannianOrbitPoint_eq_flag`). -/
+/-- *The orbit map is an fppf epimorphism.* Every flag of the given ranks lifts to
+$`\operatorname{GL}_N` after a faithfully flat, finitely presented extension of its value algebra
+({name}`exists_faithfullyFlat_grassmannianOrbitPoint_eq_flag`). -/
 instance isLocallySurjective_flagOrbitPoints :
     Presheaf.IsLocallySurjective (CommAlgCat.fppfTopology R) (flagOrbitPoints R S hS) where
   imageSieve_mem {U} y := by
@@ -254,8 +267,9 @@ instance isLocallySurjective_flagOrbitPoints :
 variable {α : Type*} [LinearOrder α] (w : Fin N → α)
   (hw : ∀ i j, w i < w j ↔ ∃ l, i ∉ S l ∧ j ∈ S l)
 
-/-- The orbit map of a coordinate flag, descended to the fppf homogeneous quotient `GL_N / P_w` by
-the weight parabolic of a weight `w` cutting out the stabilizer of the flag. -/
+/-- The orbit map of a coordinate flag, descended to the fppf homogeneous quotient
+$`\operatorname{GL}_N / P_w` by the weight parabolic of a weight {lean}`w` cutting out the
+stabilizer of the flag. -/
 noncomputable def fppfHomogeneousQuotientToFlagScheme :
     CommHopfAlgCat.fppfHomogeneousQuotient (coordinateHopfAlgebra R N)
         (weightParabolicDefiningHopfIdeal R w) ⟶
@@ -278,12 +292,13 @@ instance isIso_fppfHomogeneousQuotientToFlagScheme :
   CommHopfAlgCat.isIso_fppfHomogeneousQuotientHomEquiv_symm _ _ _ _ _ fun _ g g' h ↦
     (flagOrbitHom_eq_iff hS hw g g').mp (congrArg ULift.down h)
 
-/-- **`GL_N / P` is a flag scheme.** Over every commutative ring `R`, let `S₀ ⊆ ⋯ ⊆ S_(m-1)` be an
-increasing family of sets of coordinates and `w` a weight whose weight parabolic `P_w` is the
-stabilizer of the flag of coordinate subspaces `F_(S_l)` spanned by the `eᵢ` with `i ∈ S_l`, that
-is, `w i < w j` exactly when some `S_l` contains `j` but not `i`. Then
-`g ↦ (g · F_(S_l))_l` identifies the fppf homogeneous quotient `GL_N / P_w` with the sheaf of
-points of the flag scheme of quotient ranks `#(S_l)ᶜ` of `Rᴺ`. -/
+/-- *$`\operatorname{GL}_N / P` is a flag scheme.* Over every commutative ring {lean}`R`, let
+$`S_0 \subseteq \cdots \subseteq S_{m-1}` be an increasing family of sets of coordinates and
+{lean}`w` a weight whose weight parabolic $`P_w` is the stabilizer of the flag of coordinate
+subspaces $`F_{S_l}` spanned by the $`e_i` with $`i \in S_l`, that is, $`w(i) < w(j)` exactly when
+some $`S_l` contains $`j` but not $`i`. Then $`g \mapsto (g \cdot F_{S_l})_l` identifies the fppf
+homogeneous quotient $`\operatorname{GL}_N / P_w` with the sheaf of points of the flag scheme of
+quotient ranks $`\#(S_l)^c` of $`R^N`. -/
 noncomputable def fppfHomogeneousQuotientIsoFlagScheme :
     CommHopfAlgCat.fppfHomogeneousQuotient (coordinateHopfAlgebra R N)
         (weightParabolicDefiningHopfIdeal R w) ≅
@@ -298,11 +313,12 @@ theorem fppfHomogeneousQuotientIsoFlagScheme_hom :
   (rfl)
 
 variable {n : ℕ} in
-/-- **`GL_(n+1)/P_J` is a partial flag scheme.** List the indices `a ∉ J` in increasing order as
-`a₀ < a₁ < ⋯`. The standard parabolic `P_J` is the stabilizer of the standard partial flag with
-steps spanned by `e₀, …, e_(a_l)`, so `GL_(n+1)/P_J` is the scheme of flags of `R^(n+1)` with
-quotient ranks `n - a_l`, that is, with steps of ranks `a_l + 1`. The empty label gives the full
-flag scheme `GL_(n+1)/B`, and the full label gives the point. -/
+/-- *$`\operatorname{GL}_{n+1}/P_J` is a partial flag scheme.* List the indices $`a \notin J` in
+increasing order as $`a_0 < a_1 < \cdots`. The standard parabolic $`P_J` is the stabilizer of the
+standard partial flag with steps spanned by $`e_0, \ldots, e_{a_l}`, so
+$`\operatorname{GL}_{n+1}/P_J` is the scheme of flags of $`R^{n+1}` with quotient ranks $`n - a_l`,
+that is, with steps of ranks $`a_l + 1`. The empty label gives the full flag scheme
+$`\operatorname{GL}_{n+1}/B`, and the full label gives the point. -/
 noncomputable def fppfHomogeneousQuotientStandardWeightIsoFlagScheme (J : Finset (Fin n)) :
     CommHopfAlgCat.fppfHomogeneousQuotient (coordinateHopfAlgebra R (n + 1))
         (weightParabolicDefiningHopfIdeal R (standardWeight J)) ≅

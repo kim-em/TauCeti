@@ -9,57 +9,68 @@ public import TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Homogeneous.Scheme.Co
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Conjugation.Basic
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.InverseTranspose
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Parabolic.Equivariant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Duality of partial flag varieties of `GLₙ₊₁`
+# Duality of partial flag varieties of $`\operatorname{GL}_{n+1}`
 
-Let `w₀` be the permutation matrix of the order-reversing permutation `i ↦ n - i` of the
-coordinates of `Rⁿ⁺¹`. The automorphism
+Let $`w_0` be the permutation matrix of the order-reversing permutation $`i \mapsto n - i` of the
+coordinates of $`R^{n+1}`. The automorphism
 
-```text
+```
 θ(g) = w₀ (g⁻¹)ᵀ w₀⁻¹
 ```
 
-of `GLₙ₊₁` preserves the upper-triangular subgroup and reverses the order of the simple roots:
-it carries the standard block parabolic `P_J` onto `P_{J*}`, where `J* = {n - 1 - j | j ∈ J}` is the
-reversed label. Over any commutative ring `R`, `θ` therefore induces an isomorphism of fppf
-homogeneous quotients `GLₙ₊₁/P_J ≅ GLₙ₊₁/P_{J*}`, and of any schemes representing them.
-Classically this is the duality of partial flag varieties sending a flag of subspaces of `Rⁿ⁺¹` to
-the flag of their annihilators in the dual space.
+of $`\operatorname{GL}_{n+1}` preserves the upper-triangular subgroup and reverses the order of the
+simple roots: it carries the standard block parabolic $`P_J` onto $`P_{J^*}`, where
+$`J^* = \{n - 1 - j \mid j \in J\}` is the reversed label. Over any commutative ring $`R`, $`\theta`
+therefore induces an isomorphism of fppf homogeneous quotients
+$`\operatorname{GL}_{n+1}/P_J \cong \operatorname{GL}_{n+1}/P_{J^*}`, and of any schemes
+representing them. Classically this is the duality of partial flag varieties sending a flag of
+subspaces of $`R^{n+1}` to the flag of their annihilators in the dual space.
 
-More generally, `θ` carries the weight parabolic `P_w` onto `P_{w'}` whenever `w'` compares at
-`i` and `j` as `w` compares at `n - j` and `n - i`.
+More generally, $`\theta` carries the weight parabolic $`P_w` onto $`P_{w'}` whenever $`w'` compares
+at $`i` and $`j` as $`w` compares at $`n - j` and $`n - i`.
 
-The duality isomorphism intertwines left translation by `g` with left translation by `θ(g)`.
-Over an algebraically closed field, schemes representing `GLₙ₊₁/P_J` and `GLₙ₊₁/P_{J*}` are
-`GLₙ₊₁`-equivariantly isomorphic only when `J* = J`
-(`TauCeti.GeneralLinear.exists_iso_isModHom_iff_eq_standardWeight`). For `n = 2` the labels `{0}`
-and `{1}` give the projective plane of planes and the projective plane of lines in `k³`: they are
-isomorphic schemes, but no `GL₃`-equivariant isomorphism relates them
-(`TauCeti.GeneralLinear.nonempty_iso_and_not_exists_isModHom_iso_projectivePlanes`).
+The duality isomorphism intertwines left translation by $`g` with left translation by $`\theta(g)`.
+Over an algebraically closed field, schemes representing $`\operatorname{GL}_{n+1}/P_J` and
+$`\operatorname{GL}_{n+1}/P_{J^*}` are $`\operatorname{GL}_{n+1}`-equivariantly isomorphic only when
+$`J^* = J` ({name}`TauCeti.GeneralLinear.exists_iso_isModHom_iff_eq_standardWeight`). For $`n = 2`
+the labels {lean}`({0} : Finset (Fin 2))` and {lean}`({1} : Finset (Fin 2))` give the projective
+plane of planes and the projective plane of lines in $`k^3`: they are isomorphic schemes, but no
+$`\operatorname{GL}_3`-equivariant isomorphism relates them
+({forward}`TauCeti.GeneralLinear.nonempty_iso_and_not_exists_isModHom_iso_projectivePlanes`).
 
 ## Main declarations
 
-All declarations below are in the `TauCeti.GeneralLinear` namespace.
+All declarations below are in the TauCeti.GeneralLinear namespace.
 
-* `reverseInverseTransposeCoordinateIso`: the coordinate automorphism of `θ`.
-* `pointsMulEquiv_toConv_comp_reverseInverseTransposeCoordinateIso`: `θ` on matrices.
-* `comapOfSurjective_reverseInverseTransposeCoordinateIso_weightParabolicDefiningHopfIdeal`: `θ`
-  carries `P_w` onto `P_{w'}` for weights compared in reverse order.
-* `comapOfSurjective_reverseInverseTransposeCoordinateIso_standardWeight`: `θ` carries `P_J`
-  onto `P_{J*}`.
-* `fppfHomogeneousQuotientWeightRevIso`: the isomorphism `GLₙ₊₁/P_w ≅ GLₙ₊₁/P_{w'}`, in
-  particular `GLₙ₊₁/P_J ≅ GLₙ₊₁/P_{J*}`.
-* `nonempty_iso_of_forall_lt_iff_rev`: schemes representing `GLₙ₊₁/P_w` and `GLₙ₊₁/P_{w'}`
-  are isomorphic over `Spec R`.
-* `nonempty_iso_of_standardWeight_map_revPerm`: schemes representing `GLₙ₊₁/P_J` and
-  `GLₙ₊₁/P_{J*}` are isomorphic over `Spec R`.
-* `nonempty_iso_and_not_exists_isModHom_iso_projectivePlanes`: the two projective planes of
-  `GL₃` are isomorphic, but not `GL₃`-equivariantly.
+* {forward (full := TauCeti.GeneralLinear.reverseInverseTransposeCoordinateIso)}`reverseInverseTransposeCoordinateIso`:
+  the coordinate automorphism of $`\theta`.
+* {forward (full := TauCeti.GeneralLinear.pointsMulEquiv_toConv_comp_reverseInverseTransposeCoordinateIso)}`pointsMulEquiv_toConv_comp_reverseInverseTransposeCoordinateIso`:
+  $`\theta` on matrices.
+* {forward (full := TauCeti.GeneralLinear.comapOfSurjective_reverseInverseTransposeCoordinateIso_weightParabolicDefiningHopfIdeal)}`comapOfSurjective_reverseInverseTransposeCoordinateIso_weightParabolicDefiningHopfIdeal`:
+  $`\theta` carries $`P_w` onto $`P_{w'}` for weights compared in reverse order.
+* {forward (full := TauCeti.GeneralLinear.comapOfSurjective_reverseInverseTransposeCoordinateIso_standardWeight)}`comapOfSurjective_reverseInverseTransposeCoordinateIso_standardWeight`:
+  $`\theta` carries $`P_J` onto $`P_{J^*}`.
+* {forward (full := TauCeti.GeneralLinear.fppfHomogeneousQuotientWeightRevIso)}`fppfHomogeneousQuotientWeightRevIso`:
+  the isomorphism $`\operatorname{GL}_{n+1}/P_w \cong \operatorname{GL}_{n+1}/P_{w'}`, in particular
+  $`\operatorname{GL}_{n+1}/P_J \cong \operatorname{GL}_{n+1}/P_{J^*}`.
+* {forward (full := TauCeti.GeneralLinear.nonempty_iso_of_forall_lt_iff_rev)}`nonempty_iso_of_forall_lt_iff_rev`:
+  schemes representing $`\operatorname{GL}_{n+1}/P_w` and $`\operatorname{GL}_{n+1}/P_{w'}` are
+  isomorphic over $`\operatorname{Spec} R`.
+* {forward (full := TauCeti.GeneralLinear.nonempty_iso_of_standardWeight_map_revPerm)}`nonempty_iso_of_standardWeight_map_revPerm`:
+  schemes representing $`\operatorname{GL}_{n+1}/P_J` and $`\operatorname{GL}_{n+1}/P_{J^*}` are
+  isomorphic over $`\operatorname{Spec} R`.
+* {forward (full := TauCeti.GeneralLinear.nonempty_iso_and_not_exists_isModHom_iso_projectivePlanes)}`nonempty_iso_and_not_exists_isModHom_iso_projectivePlanes`:
+  the two projective planes of $`\operatorname{GL}_3` are isomorphic, but not
+  $`\operatorname{GL}_3`-equivariantly.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, GTM 21, §30.1 (standard parabolic subgroups).
+* J. E. Humphreys, _Linear Algebraic Groups_, GTM 21, §30.1 (standard parabolic subgroups).
 -/
 
 public section
@@ -72,8 +83,9 @@ universe u v
 
 variable (R : Type u) [CommRing R] (n : ℕ)
 
-/-- The coordinate Hopf-algebra automorphism of `GLₙ₊₁` over `R` of the group automorphism
-`g ↦ w₀ (g⁻¹)ᵀ w₀⁻¹`, where `w₀` is the permutation matrix reversing the coordinates. -/
+/-- The coordinate Hopf-algebra automorphism of $`\operatorname{GL}_{n+1}` over {lean}`R` of the
+group automorphism $`g \mapsto w_0 (g^{-1})^T w_0^{-1}`, where $`w_0` is the permutation matrix
+reversing the coordinates. -/
 noncomputable def reverseInverseTransposeCoordinateIso :
     coordinateHopfAlgebra R (n + 1) ≅ coordinateHopfAlgebra R (n + 1) :=
   conjCoordinateIso (permutationGL (k := R) (Fin.revPerm : Equiv.Perm (Fin (n + 1)))) ≪≫
@@ -81,9 +93,9 @@ noncomputable def reverseInverseTransposeCoordinateIso :
 
 variable {R n}
 
-/-- **The reversed inverse transpose on matrices.** Precomposing a point of `GLₙ₊₁` with
-`reverseInverseTransposeCoordinateIso` applies inverse transpose to its matrix and reverses the
-order of the rows and of the columns. -/
+/-- *The reversed inverse transpose on matrices.* Precomposing a point of $`\operatorname{GL}_{n+1}`
+with {name}`reverseInverseTransposeCoordinateIso` applies inverse transpose to its matrix and
+reverses the order of the rows and of the columns. -/
 theorem pointsMulEquiv_toConv_comp_reverseInverseTransposeCoordinateIso (A : Type v)
     [CommRing A] [Algebra R A] (f : WithConv (coordinateHopfAlgebra R (n + 1) →ₐ[R] A)) :
     pointsMulEquiv (n + 1)
@@ -105,8 +117,8 @@ theorem pointsMulEquiv_toConv_comp_reverseInverseTransposeCoordinateIso (A : Typ
     pointsMulEquiv_toConv_comp_inverseTransposeCoordinateIso,
     map_permutationGL, permutationGL_mul_mul_inv]
 
-/-- The entries of the reversed inverse transpose: its `(i, j)` entry is the `(n - j, n - i)` entry
-of the inverse matrix. -/
+/-- The entries of the reversed inverse transpose: its $`(i, j)` entry is the $`(n - j, n - i)`
+entry of the inverse matrix. -/
 theorem coe_pointsMulEquiv_toConv_comp_reverseInverseTransposeCoordinateIso_apply (A : Type v)
     [CommRing A] [Algebra R A] (f : WithConv (coordinateHopfAlgebra R (n + 1) →ₐ[R] A))
     (i j : Fin (n + 1)) :
@@ -120,10 +132,11 @@ theorem coe_pointsMulEquiv_toConv_comp_reverseInverseTransposeCoordinateIso_appl
   simp
 
 variable (R) in
-/-- **The reversed inverse transpose on weight parabolics.** Let `w` and `w'` be weights on the
-coordinates of `Rⁿ⁺¹` such that `w'` compares at `i` and `j` as `w` compares at `n - j` and
-`n - i`, for example `w' i = -w (n - i)`. The inverse image of the weight parabolic of `w` under
-the coordinate automorphism of `g ↦ w₀ (g⁻¹)ᵀ w₀⁻¹` is the weight parabolic of `w'`. -/
+/-- *The reversed inverse transpose on weight parabolics.* Let {lean}`w` and {lean}`w'` be weights
+on the coordinates of $`R^{n+1}` such that {lean}`w'` compares at $`i` and $`j` as {lean}`w`
+compares at $`n - j` and $`n - i`, for example $`w'(i) = -w(n - i)`. The inverse image of the weight
+parabolic of {lean}`w` under the coordinate automorphism of $`g \mapsto w_0 (g^{-1})^T w_0^{-1}` is
+the weight parabolic of {lean}`w'`. -/
 theorem comapOfSurjective_reverseInverseTransposeCoordinateIso_weightParabolicDefiningHopfIdeal
     {w w' : Fin (n + 1) → ℤ} (hw : ∀ i j, w' i < w' j ↔ w j.rev < w i.rev) :
     (weightParabolicDefiningHopfIdeal R w).comapOfSurjective
@@ -144,9 +157,10 @@ theorem comapOfSurjective_reverseInverseTransposeCoordinateIso_weightParabolicDe
     exact h _ _ hij
 
 variable (R) in
-/-- **The reversed inverse transpose carries `P_J` onto `P_{J*}`.** The inverse image of the
-standard block parabolic of `J` under the coordinate automorphism of `g ↦ w₀ (g⁻¹)ᵀ w₀⁻¹` is the
-standard block parabolic of the reversed label `J* = {n - 1 - j | j ∈ J}`. -/
+/-- *The reversed inverse transpose carries $`P_J` onto $`P_{J^*}`.* The inverse image of the
+standard block parabolic of {lean}`J` under the coordinate automorphism of
+$`g \mapsto w_0 (g^{-1})^T w_0^{-1}` is the standard block parabolic of the reversed label
+$`J^* = \{n - 1 - j \mid j \in J\}`. -/
 theorem comapOfSurjective_reverseInverseTransposeCoordinateIso_standardWeight
     (J : Finset (Fin n)) :
     (weightParabolicDefiningHopfIdeal R (standardWeight J)).comapOfSurjective
@@ -157,12 +171,13 @@ theorem comapOfSurjective_reverseInverseTransposeCoordinateIso_standardWeight
     (standardWeight_map_revPerm_lt_iff J)
 
 variable (R) in
-/-- **Duality of weight parabolic quotients.** For weights `w` and `w'` with `w'` comparing at
-`i` and `j` as `w` compares at `n - j` and `n - i`, the automorphism `g ↦ w₀ (g⁻¹)ᵀ w₀⁻¹` of
-`GLₙ₊₁` induces an isomorphism of fppf homogeneous quotients `GLₙ₊₁/P_w ≅ GLₙ₊₁/P_{w'}`. It sends
-the class of `g` to the class of `w₀ (g⁻¹)ᵀ w₀⁻¹`. For standard weights, with
-`hw := standardWeight_map_revPerm_lt_iff J`, this is the duality `GLₙ₊₁/P_J ≅ GLₙ₊₁/P_{J*}` of
-partial flag varieties. -/
+/-- *Duality of weight parabolic quotients.* For weights {lean}`w` and {lean}`w'` with {lean}`w'`
+comparing at $`i` and $`j` as {lean}`w` compares at $`n - j` and $`n - i`, the automorphism
+$`g \mapsto w_0 (g^{-1})^T w_0^{-1}` of $`\operatorname{GL}_{n+1}` induces an isomorphism of fppf
+homogeneous quotients $`\operatorname{GL}_{n+1}/P_w \cong \operatorname{GL}_{n+1}/P_{w'}`. It sends
+the class of $`g` to the class of $`w_0 (g^{-1})^T w_0^{-1}`. For standard weights, with
+{lean}`hw` given by {name}`standardWeight_map_revPerm_lt_iff` applied to $`J`, this is the duality
+$`\operatorname{GL}_{n+1}/P_J \cong \operatorname{GL}_{n+1}/P_{J^*}` of partial flag varieties. -/
 noncomputable def fppfHomogeneousQuotientWeightRevIso {w w' : Fin (n + 1) → ℤ}
     (hw : ∀ i j, w' i < w' j ↔ w j.rev < w i.rev) :
     fppfHomogeneousQuotient (coordinateHopfAlgebra R (n + 1))
@@ -182,8 +197,8 @@ theorem fppfHomogeneousQuotientWeightRevIso_def {w w' : Fin (n + 1) → ℤ}
           hw) :=
   (rfl)
 
-/-- The duality isomorphism sends the class of an `A`-point `g` of `GLₙ₊₁` to the class of
-`w₀ (g⁻¹)ᵀ w₀⁻¹`. -/
+/-- The duality isomorphism sends the class of an {lean}`A`-point {lean}`g` of
+$`\operatorname{GL}_{n+1}` to the class of $`w_0 (g^{-1})^T w_0^{-1}`. -/
 @[simp]
 theorem fppfHomogeneousQuotientWeightRevIso_hom_app_projection {w w' : Fin (n + 1) → ℤ}
     (hw : ∀ i j, w' i < w' j ↔ w j.rev < w i.rev) (A : ((CommAlgCat.{u} R)ᵒᵖ)ᵒᵖ)
@@ -195,9 +210,10 @@ theorem fppfHomogeneousQuotientWeightRevIso_hom_app_projection {w w' : Fin (n + 
           coordinateHopfAlgebra R (n + 1) →ₐ[R] coordinateHopfAlgebra R (n + 1))))) :=
   fppfHomogeneousQuotientCongr_hom_app_projection _ _ _ _ A g
 
-/-- **Duality of schemes representing weight parabolic quotients.** For weights `w` and `w'` with
-`w'` comparing at `i` and `j` as `w` compares at `n - j` and `n - i`, schemes over `Spec R`
-representing `GLₙ₊₁/P_w` and `GLₙ₊₁/P_{w'}` are isomorphic over `Spec R`. -/
+/-- *Duality of schemes representing weight parabolic quotients.* For weights {lean}`w` and
+{lean}`w'` with {lean}`w'` comparing at $`i` and $`j` as {lean}`w` compares at $`n - j` and
+$`n - i`, schemes over $`\operatorname{Spec} R` representing $`\operatorname{GL}_{n+1}/P_w` and
+$`\operatorname{GL}_{n+1}/P_{w'}` are isomorphic over $`\operatorname{Spec} R`. -/
 theorem nonempty_iso_of_forall_lt_iff_rev {w w' : Fin (n + 1) → ℤ}
     (hw : ∀ i j, w' i < w' j ↔ w j.rev < w i.rev) {X Y : Over (Spec (CommRingCat.of R))}
     (eX : fppfHomogeneousQuotient (coordinateHopfAlgebra R (n + 1))
@@ -209,8 +225,9 @@ theorem nonempty_iso_of_forall_lt_iff_rev {w w' : Fin (n + 1) → ℤ}
     (comapOfSurjective_reverseInverseTransposeCoordinateIso_weightParabolicDefiningHopfIdeal R hw)
     eX eY⟩
 
-/-- **Dual partial flag varieties are isomorphic.** Schemes over `Spec R` representing
-`GLₙ₊₁/P_J` and `GLₙ₊₁/P_{J*}`, with `J* = {n - 1 - j | j ∈ J}`, are isomorphic over `Spec R`. -/
+/-- *Dual partial flag varieties are isomorphic.* Schemes over $`\operatorname{Spec} R` representing
+$`\operatorname{GL}_{n+1}/P_J` and $`\operatorname{GL}_{n+1}/P_{J^*}`, with
+$`J^* = \{n - 1 - j \mid j \in J\}`, are isomorphic over $`\operatorname{Spec} R`. -/
 theorem nonempty_iso_of_standardWeight_map_revPerm {J : Finset (Fin n)}
     {X Y : Over (Spec (CommRingCat.of R))}
     (eJ : fppfHomogeneousQuotient (coordinateHopfAlgebra R (n + 1))
@@ -223,11 +240,12 @@ theorem nonempty_iso_of_standardWeight_map_revPerm {J : Finset (Fin n)}
 
 attribute [local instance] ModObj.regular
 
-/-- **The two projective planes of `GL₃`.** Over an algebraically closed field `k`, let `X`
-represent `GL₃/P_{0}`, the projective plane of planes in `k³`, and `Y` represent `GL₃/P_{1}`, the
-projective plane of lines, each with an action of `GL₃` for which the projection from `GL₃` is
-equivariant. Then `X` and `Y` are isomorphic over `Spec k`, but no isomorphism between them is
-`GL₃`-equivariant. -/
+/-- *The two projective planes of $`\operatorname{GL}_3`.* Over an algebraically closed field
+{lean}`k`, let {lean}`X` represent $`\operatorname{GL}_3/P_0`, the projective plane of planes in
+$`k^3`, and {lean}`Y` represent $`\operatorname{GL}_3/P_1`, the projective plane of lines, each with
+an action of $`\operatorname{GL}_3` for which the projection from $`\operatorname{GL}_3` is
+equivariant. Then {lean}`X` and {lean}`Y` are isomorphic over $`\operatorname{Spec} k`, but no
+isomorphism between them is $`\operatorname{GL}_3`-equivariant. -/
 theorem nonempty_iso_and_not_exists_isModHom_iso_projectivePlanes {k : Type u} [Field k]
     [IsAlgClosed k] {X Y : Over (Spec (CommRingCat.of k))}
     (eJ : fppfHomogeneousQuotient (coordinateHopfAlgebra k 3)

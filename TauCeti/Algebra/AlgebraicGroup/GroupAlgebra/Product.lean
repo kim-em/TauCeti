@@ -11,38 +11,41 @@ public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 public import TauCeti.Algebra.AlgebraicGroup.Product
 public import TauCeti.Algebra.Bialgebra.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The diagonalizable group of a product
 
 This file records the functor-of-points consequence of
-`TauCeti.MonoidAlgebra.prodTensorBialgEquiv`: for commutative monoids `G` and `H`, points of
-`Spec R[G × H]` split as pairs of points of `Spec R[G]` and `Spec R[H]`. For commutative groups,
-this specializes to the diagonalizable group statement
-`D(G × H)(A) ≃* D(G)(A) × D(H)(A)`.
+{name}`TauCeti.MonoidAlgebra.prodTensorBialgEquiv`: for commutative monoids $`G` and $`H`, points of
+$`\operatorname{Spec} R[G \times H]` split as pairs of points of $`\operatorname{Spec} R[G]` and
+$`\operatorname{Spec} R[H]`. For commutative groups, this specializes to the diagonalizable group
+statement $`D(G \times H)(A) \simeq_{*} D(G)(A) \times D(H)(A)`.
 
-On points this composes with `TauCeti.AffineGroup.Product.pointsMulEquiv`, the tensor-product
-points calculation, through the equiv-version `BialgEquiv.mapDomainMulEquiv` of the contravariant
-functoriality `BialgHom.mapDomain`. When `G` and `H` are commutative groups the group algebras
-are Hopf algebras and these convolution monoids are the convolution groups of points
-(`AlgHom.convGroupOfSemiring`), so the points equivalence is automatically an isomorphism of
-groups: `D(G × H)(A) ≅ D(G)(A) × D(H)(A)`.
+On points this composes with {name}`TauCeti.AffineGroup.Product.pointsMulEquiv`, the tensor-product
+points calculation, through the equiv-version {name}`BialgEquiv.mapDomainMulEquiv` of the
+contravariant functoriality {name}`BialgHom.mapDomain`. When $`G` and $`H` are commutative groups
+the group algebras are Hopf algebras and these convolution monoids are the convolution groups of
+points ({name}`AlgHom.convGroupOfSemiring`), so the points equivalence is automatically an
+isomorphism of groups: $`D(G \times H)(A) \cong D(G)(A) \times D(H)(A)`.
 
 ## Main definitions
 
-* `TauCeti.MonoidAlgebra.prodPointsMulEquiv`: on convolution points,
-  `Spec R[G × H](A) ≃* Spec R[G](A) × Spec R[H](A)`.
-* `TauCeti.DiagonalizableGroup.pointsMulEquiv_prodPointsMulEquiv`: for commutative groups, the
-  character of a point of `D(G × H)` is the coproduct of the characters of its two restrictions.
+* {forward}`TauCeti.MonoidAlgebra.prodPointsMulEquiv`: on convolution points,
+  $`\operatorname{Spec} R[G \times H](A) \simeq_{*} \operatorname{Spec} R[G](A) \times \operatorname{Spec} R[H](A)`.
+* {forward}`TauCeti.DiagonalizableGroup.pointsMulEquiv_prodPointsMulEquiv`: for commutative groups,
+  the character of a point of $`D(G \times H)` is the coproduct of the characters of its two
+  restrictions.
 
 ## References
 
-The tensor-product points calculation `TauCeti.AffineGroup.Product.pointsMulEquiv`, the generic
-monoid-algebra bialgebra product `TauCeti.MonoidAlgebra.prodTensorBialgEquiv`, and the
-contravariant functoriality `BialgHom.mapDomain` are Tau Ceti's existing
-functor-of-points infrastructure, built on Mathlib's tensor-product and monoid-algebra
-bialgebra structures and the Mathlib convolution monoid of Yaël Dillies, Michał Mrugała and
-Yunzhou Xie.
+The tensor-product points calculation {name}`TauCeti.AffineGroup.Product.pointsMulEquiv`, the
+generic monoid-algebra bialgebra product {name}`TauCeti.MonoidAlgebra.prodTensorBialgEquiv`, and the
+contravariant functoriality {name}`BialgHom.mapDomain` are Tau Ceti's existing functor-of-points
+infrastructure, built on Mathlib's tensor-product and monoid-algebra bialgebra structures and the
+Mathlib convolution monoid of Yaël Dillies, Michał Mrugała and Yunzhou Xie.
 -/
 
 public section
@@ -59,19 +62,21 @@ variable {A : Type w'} [CommSemiring A] [Algebra R A]
 
 namespace MonoidAlgebra
 
-/-- **The monoid algebra of a product gives the product functor on convolution points.**
-For commutative monoids `G` and `H` and every commutative `R`-algebra `A`, the convolution
-monoid of `A`-points of `Spec R[G × H]` is the product of the convolution monoids of
-`A`-points of `Spec R[G]` and `Spec R[H]`. -/
+/-- *The monoid algebra of a product gives the product functor on convolution points.* For
+commutative monoids {lean}`G` and {lean}`H` and every commutative {lean}`R`-algebra {lean}`A`, the
+convolution monoid of {lean}`A`-points of $`\operatorname{Spec} R[G \times H]` is the product of the
+convolution monoids of {lean}`A`-points of $`\operatorname{Spec} R[G]` and
+$`\operatorname{Spec} R[H]`. -/
 noncomputable def prodPointsMulEquiv :
     WithConv (MonoidAlgebra R (G × H) →ₐ[R] A) ≃*
       WithConv (MonoidAlgebra R G →ₐ[R] A) × WithConv (MonoidAlgebra R H →ₐ[R] A) :=
   (BialgEquiv.mapDomainMulEquiv (A := A) (MonoidAlgebra.prodTensorBialgEquiv R)).symm.trans
     AffineGroup.Product.pointsMulEquiv
 
-/-- The first component of `prodPointsMulEquiv` restricts an `A`-point of `Spec R[G × H]` to
-the factor `Spec R[G]`: on the generator `single g 1` it evaluates the original point at
-`single (g, 1) 1`, the image of `g` under `G → G × H`. -/
+/-- The first component of {name}`prodPointsMulEquiv` restricts an {lean}`A`-point of
+$`\operatorname{Spec} R[G \times H]` to the factor $`\operatorname{Spec} R[G]`: on the generator
+{lean}`single g 1` it evaluates the original point at {lean}`single (g, 1) 1`, the image of
+{lean}`g` under $`G \to G \times H`. -/
 @[simp]
 theorem prodPointsMulEquiv_fst_ofConv_single
     (f : WithConv (MonoidAlgebra R (G × H) →ₐ[R] A)) (g : G) :
@@ -84,9 +89,10 @@ theorem prodPointsMulEquiv_fst_ofConv_single
   rw [MonoidAlgebra.one_def, MonoidAlgebra.prodTensorBialgEquiv_symm_single_tmul_single,
     mul_one]
 
-/-- The second component of `prodPointsMulEquiv` restricts an `A`-point of `Spec R[G × H]` to
-the factor `Spec R[H]`: on the generator `single h 1` it evaluates the original point at
-`single (1, h) 1`, the image of `h` under `H → G × H`. -/
+/-- The second component of {name}`prodPointsMulEquiv` restricts an {lean}`A`-point of
+$`\operatorname{Spec} R[G \times H]` to the factor $`\operatorname{Spec} R[H]`: on the generator
+{lean}`single h 1` it evaluates the original point at {lean}`single (1, h) 1`, the image of
+{lean}`h` under $`H \to G \times H`. -/
 @[simp]
 theorem prodPointsMulEquiv_snd_ofConv_single
     (f : WithConv (MonoidAlgebra R (G × H) →ₐ[R] A)) (h : H) :
@@ -99,9 +105,10 @@ theorem prodPointsMulEquiv_snd_ofConv_single
   rw [MonoidAlgebra.one_def, MonoidAlgebra.prodTensorBialgEquiv_symm_single_tmul_single,
     mul_one]
 
-/-- The inverse of `prodPointsMulEquiv` assembles an `A`-point of `Spec R[G × H]` from a pair of
-points of `Spec R[G]` and `Spec R[H]`: on the generator `single (g, h) 1` it multiplies the
-value of the first point at `single g 1` and the value of the second at `single h 1`. -/
+/-- The inverse of {name}`prodPointsMulEquiv` assembles an {lean}`A`-point of
+$`\operatorname{Spec} R[G \times H]` from a pair of points of $`\operatorname{Spec} R[G]` and
+$`\operatorname{Spec} R[H]`: on the generator {lean}`single (g, h) 1` it multiplies the value of the
+first point at {lean}`single g 1` and the value of the second at {lean}`single h 1`. -/
 @[simp]
 theorem prodPointsMulEquiv_symm_ofConv_single
     (f₁ : WithConv (MonoidAlgebra R G →ₐ[R] A)) (f₂ : WithConv (MonoidAlgebra R H →ₐ[R] A))
@@ -140,11 +147,12 @@ namespace DiagonalizableGroup
 
 variable {G' : Type v} {H' : Type w} [CommGroup G'] [CommGroup H']
 
-/-- **The diagonalizable group of a product is the product of diagonalizable groups, on
-points.** For commutative groups `G` and `H`, the points equivalence
-`TauCeti.MonoidAlgebra.prodPointsMulEquiv : D(G × H)(A) ≃* D(G)(A) × D(H)(A)` agrees with the
-character description of diagonalizable-group points: the character of a product point is the
-coproduct of the characters of its two restrictions. -/
+/-- *The diagonalizable group of a product is the product of diagonalizable groups, on
+points.* For commutative groups $`G` and $`H`, the points equivalence
+{name}`TauCeti.MonoidAlgebra.prodPointsMulEquiv`, a multiplicative equivalence
+$`D(G \times H)(A) \simeq_{*} D(G)(A) \times D(H)(A)`, agrees with the character description
+of diagonalizable-group points: the character of a product point is the coproduct
+of the characters of its two restrictions. -/
 theorem pointsMulEquiv_prodPointsMulEquiv
     (f : WithConv (MonoidAlgebra R (G' × H') →ₐ[R] A)) :
     pointsMulEquiv (R := R) (A := A) (G := G' × H') f =

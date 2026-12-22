@@ -10,14 +10,16 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Levi.Geometry
 public import TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Coordinate
 
+set_option doc.verso true
+
 /-!
 # The standard representation of a weight Levi
 
-Restricting the standard representation of `GL_N` to the block-diagonal subgroup attached to
-an integer weight gives a faithful, completely reducible comodule over every field. Invariant
-subspaces are sums of whole weight blocks, and the remaining blocks give invariant complements.
-This supplies the representation-theoretic input to reductivity of weight Levis, including
-those with repeated weights.
+Restricting the standard representation of $`\operatorname{GL}_N` to the block-diagonal subgroup
+attached to an integer weight gives a faithful, completely reducible comodule over every field.
+Invariant subspaces are sums of whole weight blocks, and the remaining blocks give invariant
+complements. This supplies the representation-theoretic input to reductivity of weight Levis,
+including those with repeated weights.
 
 The argument uses the localized polynomial presentation of the coordinate algebra: linear
 functionals extracting its surviving matrix entries recover the elementary matrix operators
@@ -26,11 +28,11 @@ need not detect subcomodules.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 4 and 13.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 4 and 13.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
 
-The corestriction and faithfulness construction follows the standard `SL_N` comodule in
-`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.StandardComodule`.
+The corestriction and faithfulness construction follows the standard $`\operatorname{SL}_N` comodule
+in {module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.StandardComodule`.
 -/
 
 public section
@@ -46,7 +48,7 @@ noncomputable section
 
 variable (R : Type u) [CommRing R] {N : ℕ} (w : Fin N → ℤ)
 
-/-- The standard representation of a weight Levi, restricted from `GL_N`. -/
+/-- The standard representation of a weight Levi, restricted from $`\operatorname{GL}_N`. -/
 @[instance_reducible]
 def weightLeviStandardComodule :
     Comodule R (weightLeviCoordinateHopfAlgebra R w) (Fin N → R) :=
@@ -56,8 +58,8 @@ def weightLeviStandardComodule :
 
 attribute [local instance] standardComodule weightLeviStandardComodule
 
-/-- The standard weight-Levi coaction is the standard `GL_N` coaction followed by the
-quotient map on the coordinate factor. -/
+/-- The standard weight-Levi coaction is the standard $`\operatorname{GL}_N` coaction followed by
+the quotient map on the coordinate factor. -/
 @[simp]
 theorem weightLeviStandardComodule_coact :
     Comodule.corestrictCoact
@@ -217,7 +219,7 @@ theorem weightLeviStandardSubcomodule_eq_span
     apply Subcomodule.mem_toSubmodule.mpr
     simpa only [Pi.basisFun_apply, Set.mem_ofPred_eq] using hi
 
-/-- **The standard representation of an arbitrary weight Levi is completely reducible.** -/
+/-- *The standard representation of an arbitrary weight Levi is completely reducible.* -/
 theorem isCompletelyReducible_weightLeviStandardComodule :
     Comodule.IsCompletelyReducible k (weightLeviCoordinateHopfAlgebra k w) (Fin N → k) := by
   classical

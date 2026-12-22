@@ -8,36 +8,39 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.FiniteType.CommHopfAlgCat
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.Conjugation.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation by a rational point
 
-A rational point `g` of an affine group scheme acts on the group by the inner automorphism
-`x ↦ g * x * g⁻¹`. Contravariantly, this file constructs the corresponding automorphism of
-the coordinate Hopf algebra. Its characteristic lemma describes precomposition on points, and
-the bialgebra structure records that inner automorphisms are group homomorphisms.
+A rational point $`g` of an affine group scheme acts on the group by the inner automorphism
+$`x \mapsto g \cdot x \cdot g^{-1}`. Contravariantly, this file constructs the corresponding
+automorphism of the coordinate Hopf algebra. Its characteristic lemma describes precomposition on
+points, and the bialgebra structure records that inner automorphisms are group homomorphisms.
 
 This is the coordinate-algebra operation needed to formulate conjugacy of closed subgroup
 schemes, in particular conjugacy of Borel subgroups and maximal tori.
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.pointConjugationBialgEquiv`: the coordinate Hopf-algebra automorphism
-  induced by conjugation by a rational point.
-* `TauCeti.HopfAlgebra.mapDomain_pointConjugationBialgEquiv`: its action on arbitrary
+* {forward}`TauCeti.HopfAlgebra.pointConjugationBialgEquiv`: the coordinate Hopf-algebra
+  automorphism induced by conjugation by a rational point.
+* {forward}`TauCeti.HopfAlgebra.mapDomain_pointConjugationBialgEquiv`: its action on arbitrary
   algebra-valued points is group-theoretic conjugation.
-* `TauCeti.HopfAlgebra.comp_pointConjugationAlgHom_eq_symm_comp`: an intertwining equation for
-  inverse conjugation by `g` gives the inverse equation for conjugation by `g`.
-* `TauCeti.HopfAlgebra.pointConjugationFiniteTypeIso`: the same automorphism as an isomorphism
-  in the category of finite-type commutative Hopf algebras.
+* {forward}`TauCeti.HopfAlgebra.comp_pointConjugationAlgHom_eq_symm_comp`: an intertwining equation
+  for inverse conjugation by $`g` gives the inverse equation for conjugation by $`g`.
+* {forward}`TauCeti.HopfAlgebra.pointConjugationFiniteTypeIso`: the same automorphism as an
+  isomorphism in the category of finite-type commutative Hopf algebras.
 
-* `LinearMap.apply_pointConjugationAlgHom`: evaluation of point conjugation as contraction of the
-  universal conjugation tensor.
+* {forward}`LinearMap.apply_pointConjugationAlgHom`: evaluation of point conjugation as contraction
+  of the universal conjugation tensor.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Sections 3.5 and 10.20.
-* T. A. Springer, *Linear Algebraic Groups*, Section 6.2.
+* J. S. Milne, _Algebraic Groups_ (2017), Sections 3.5 and 10.20.
+* T. A. Springer, _Linear Algebraic Groups_, Section 6.2.
 -/
 
 public section
@@ -51,7 +54,7 @@ universe u v w
 variable {R : Type u} [CommSemiring R]
 variable {H : Type v} [CommSemiring H] [_root_.HopfAlgebra R H]
 
-/-- Pullback on the coordinate algebra by conjugation by an `R`-valued point. -/
+/-- Pullback on the coordinate algebra by conjugation by an {lean}`R`-valued point. -/
 noncomputable def pointConjugationAlgHom (g : WithConv (H →ₐ[R] R)) : H →ₐ[R] H :=
   (Algebra.TensorProduct.productMap
       (AlgHom.mapValue (H := H) (Algebra.ofId R H) g).ofConv
@@ -82,7 +85,7 @@ theorem comp_pointConjugationAlgHom {A : Type w} [CommSemiring A] [Algebra R A]
   rw [AlgHom.mapValue_mapValue_ofId]
   simp [AlgHom.mapValue_apply]
 
-/-- On rational points, precomposition by point conjugation is conjugation by `g` in the group
+/-- On rational points, precomposition by point conjugation is conjugation by {lean}`g` in the group
 of rational points. -/
 theorem comp_pointConjugationAlgHom_self (g x : WithConv (H →ₐ[R] R)) :
     WithConv.toConv (x.ofConv.comp (pointConjugationAlgHom g)) = g * x * g⁻¹ := by
@@ -135,8 +138,9 @@ theorem pointConjugationAlgHom_apply_pointConjugationAlgHom_inv (g : WithConv (H
     (x : H) : pointConjugationAlgHom g (pointConjugationAlgHom g⁻¹ x) = x :=
   AlgHom.congr_fun (pointConjugationAlgHom_comp_pointConjugationAlgHom_inv g) x
 
-/-- If inverse conjugation by `g` intertwines an algebra map `π` out of `H` with an automorphism
-`e` of its target, then conjugation by `g` intertwines `π` with `e⁻¹`. -/
+/-- If inverse conjugation by {lean}`g` intertwines an algebra map {lean}`π` out of {lean}`H` with
+an automorphism {lean}`e` of its target, then conjugation by {lean}`g` intertwines {lean}`π` with
+$`e^{-1}`. -/
 theorem comp_pointConjugationAlgHom_eq_symm_comp {A : Type w} [Semiring A] [Algebra R A]
     (π : H →ₐ[R] A) (g : WithConv (H →ₐ[R] R)) (e : A ≃ₐ[R] A)
     (hg : π.comp (pointConjugationAlgHom g⁻¹) = e.toAlgHom.comp π) :
@@ -220,7 +224,7 @@ variable {H : Type v} [CommRing H] [_root_.HopfAlgebra R H] [Algebra.FiniteType 
 /-- Conjugation by a rational point as an automorphism of the coordinate Hopf algebra in the
 category of finite-type commutative Hopf algebras.
 
-This is the categorical packaging of `pointConjugationBialgEquiv`, used to transport
+This is the categorical packaging of {name}`pointConjugationBialgEquiv`, used to transport
 isomorphism-invariant properties of closed subgroup schemes along conjugation. -/
 noncomputable def pointConjugationFiniteTypeIso (g : WithConv (H →ₐ[R] R)) :
     FiniteTypeCommHopfAlgCat.of R H ≅ FiniteTypeCommHopfAlgCat.of R H :=

@@ -12,6 +12,9 @@ public import TauCeti.Algebra.Bialgebra.Quotient
 public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Comap
 
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation of closed subgroup schemes
@@ -27,48 +30,50 @@ automorphism identifies the points cut out by an ideal with those cut out by its
 The action is the basic language needed for conjugacy theorems for Borel subgroups and maximal
 tori.
 
-A rational point `g` normalizes the closed subgroup `N` cut out by `I` when conjugation by `g`
-maps `I` into itself; every rational point normalizes a normal closed subgroup. Conjugation by a
-normalizing point then restricts to an endomorphism of `N`, whose coordinate map is the bialgebra
-endomorphism of `H ⧸ I` induced by point conjugation. This is how normalizing points act on the
-characters of `N`. If `I` cuts out `N` and `J = I.conjugate g` cuts out `gNg⁻¹`,
-the coordinate isomorphism goes contravariantly from `H ⧸ J` to `H ⧸ I`. It pulls back functions
-by `x ↦ gxg⁻¹`, so conjugation between these subgroups commutes with their embeddings into the
-ambient group.
+A rational point $`g` normalizes the closed subgroup $`N` cut out by $`I` when conjugation by $`g`
+maps $`I` into itself; every rational point normalizes a normal closed subgroup. Conjugation by a
+normalizing point then restricts to an endomorphism of $`N`, whose coordinate map is the bialgebra
+endomorphism of $`H / I` induced by point conjugation. This is how normalizing points act on the
+characters of $`N`. If $`I` cuts out $`N` and $`J = \operatorname{conjugate}(I, g)` cuts out
+$`gNg^{-1}`, the coordinate isomorphism goes contravariantly from $`H / J` to $`H / I`. It pulls
+back functions by $`x \mapsto gxg^{-1}`, so conjugation between these subgroups commutes with their
+embeddings into the ambient group.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.conjugate`: the Hopf ideal of the conjugated closed subgroup.
-* `TauCeti.HopfIdeal.instMulAction`: rational points act on Hopf ideals by conjugation.
-* `TauCeti.HopfIdeal.IsNormal.le_conjugate`: rational points normalize a normal closed subgroup.
-* `TauCeti.HopfIdeal.quotientConjugationEquiv`: the coordinate isomorphism between
+* {forward}`TauCeti.HopfIdeal.conjugate`: the Hopf ideal of the conjugated closed subgroup.
+* {forward}`TauCeti.HopfIdeal.instMulAction`: rational points act on Hopf ideals by conjugation.
+* {forward}`TauCeti.HopfIdeal.IsNormal.le_conjugate`: rational points normalize a normal closed
+  subgroup.
+* {forward}`TauCeti.HopfIdeal.quotientConjugationEquiv`: the coordinate isomorphism between
   conjugate closed subgroups, with formulas in both directions.
-* `TauCeti.HopfIdeal.quotientConjugationIso`: the same isomorphism in the category of finite-type
-  commutative Hopf algebras.
-* `TauCeti.HopfIdeal.comap_conjugate`: the image of a conjugate is a conjugate of the image.
-* `TauCeti.CommHopfAlgCat.isIso_comp_mkQuotient_conjugate`: if a homomorphism maps a closed subgroup
-  isomorphically onto its target, so does it map the conjugates of this subgroup.
-* `TauCeti.HopfIdeal.quotientPointConjugation`: conjugation by a normalizing point, restricted to
-  the subgroup, as a bialgebra endomorphism of its coordinate algebra.
-* `TauCeti.CommHopfAlgCat.mapDomain_pointConjugation_mem_conjugate_iff`: the pointwise
-  interpretation of the conjugated ideal, and `TauCeti.CommHopfAlgCat.mul_mul_inv_mem_conjugate_iff`
-  its form on rational points.
-* `TauCeti.CommHopfAlgCat.extendPoint_inv_mul_mul_mem_quotientPointsSubgroup_iff_mem_conjugate`:
+* {forward}`TauCeti.HopfIdeal.quotientConjugationIso`: the same isomorphism in the category of
+  finite-type commutative Hopf algebras.
+* {forward}`TauCeti.HopfIdeal.comap_conjugate`: the image of a conjugate is a conjugate of the
+  image.
+* {forward}`TauCeti.CommHopfAlgCat.isIso_comp_mkQuotient_conjugate`: if a homomorphism maps a closed
+  subgroup isomorphically onto its target, so does it map the conjugates of this subgroup.
+* {forward}`TauCeti.HopfIdeal.quotientPointConjugation`: conjugation by a normalizing point,
+  restricted to the subgroup, as a bialgebra endomorphism of its coordinate algebra.
+* {forward}`TauCeti.CommHopfAlgCat.mapDomain_pointConjugation_mem_conjugate_iff`: the pointwise
+  interpretation of the conjugated ideal, and
+  {forward}`TauCeti.CommHopfAlgCat.mul_mul_inv_mem_conjugate_iff` its form on rational points.
+* {forward}`TauCeti.CommHopfAlgCat.extendPoint_inv_mul_mul_mem_quotientPointsSubgroup_iff_mem_conjugate`:
   the same interpretation, read in the opposite direction for a bundled algebra.
-* `TauCeti.HopfIdeal.conjugate_eq_self_of_mem_quotientPointsSubgroup`: a subgroup's own
+* {forward}`TauCeti.HopfIdeal.conjugate_eq_self_of_mem_quotientPointsSubgroup`: a subgroup's own
   rational points fix its defining ideal, without reducedness assumptions.
-* `TauCeti.HopfIdeal.mem_normalizer_quotientPointsSubgroup_of_conjugate_eq_self`: fixing
+* {forward}`TauCeti.HopfIdeal.mem_normalizer_quotientPointsSubgroup_of_conjugate_eq_self`: fixing
   the ideal implies normalizing its rational-point subgroup.
-* `TauCeti.HopfIdeal.conjugate_eq_self_iff_of_normalizer_eq` and
-  `TauCeti.HopfIdeal.stabilizer_eq_quotientPointsSubgroup_of_normalizer_eq`: for a subgroup whose
-  rational points are self-normalizing, those points are exactly the stabilizer of its ideal.
-* `TauCeti.HopfIdeal.eq_conjugate_of_forall_mem_iff`: recognizing a conjugated ideal by its
+* {forward}`TauCeti.HopfIdeal.conjugate_eq_self_iff_of_normalizer_eq` and
+  {forward}`TauCeti.HopfIdeal.stabilizer_eq_quotientPointsSubgroup_of_normalizer_eq`: for a subgroup
+  whose rational points are self-normalizing, those points are exactly the stabilizer of its ideal.
+* {forward}`TauCeti.HopfIdeal.eq_conjugate_of_forall_mem_iff`: recognizing a conjugated ideal by its
   points.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Sections 3.5 and 17.a.
-* T. A. Springer, *Linear Algebraic Groups*, Sections 6.2--6.3.
+* J. S. Milne, _Algebraic Groups_ (2017), Sections 3.5 and 17.a.
+* T. A. Springer, _Linear Algebraic Groups_, Sections 6.2--6.3.
 -/
 
 public section
@@ -84,16 +89,16 @@ variable {H : Type v} [CommRing H] [HopfAlgebra R H]
 
 /-- The Hopf ideal cutting out the conjugate of a closed subgroup by a rational point.
 
-If `I` cuts out `K` and `g` is an `R`-valued point, this ideal cuts out `gKg⁻¹`. Since coordinate
-maps are contravariant, it is the inverse image of `I` under the coordinate automorphism of
-`x ↦ gxg⁻¹`. -/
+If {lean}`I` cuts out $`K` and {lean}`g` is an {lean}`R`-valued point, this ideal cuts out
+$`gKg^{-1}`. Since coordinate maps are contravariant, it is the inverse image of {lean}`I` under the
+coordinate automorphism of $`x \mapsto gxg^{-1}`. -/
 noncomputable def conjugate (I : HopfIdeal R H) (g : WithConv (H →ₐ[R] R)) : HopfIdeal R H :=
   I.comapOfSurjective (HopfAlgebra.pointConjugationBialgEquiv g).toBialgHom
     (HopfAlgebra.pointConjugationBialgEquiv_surjective g)
 
 /-- Conjugation is the inverse image under the bialgebra automorphism of point conjugation.
 
-This is the public interface lemma for `conjugate`: the definition's body is not exposed
+This is the public interface lemma for {name}`conjugate`: the definition's body is not exposed
 outside this module, so downstream files cannot unfold it and rewrite with this instead. -/
 theorem conjugate_eq_comapOfSurjective (I : HopfIdeal R H)
     (g : WithConv (H →ₐ[R] R)) :
@@ -168,8 +173,8 @@ theorem exists_conjugate_eq_comapOfSurjective {K : Type w} [CommRing K] [HopfAlg
   exact ⟨BialgHom.mapDomain π g, by
     rw [BialgHom.mapDomain_apply, conjugate_comapOfSurjective, hg]⟩
 
-/-- If a conjugated point annihilates `J` and the kernel of the original point is contained in
-`I`, then conjugating `J` by the inverse point gives an ideal contained in `I`. -/
+/-- If a conjugated point annihilates {lean}`J` and the kernel of the original point is contained in
+{lean}`I`, then conjugating {lean}`J` by the inverse point gives an ideal contained in {lean}`I`. -/
 theorem conjugate_inv_le_of_mem_quotientPointsSubgroup
     {A : Type w} [CommRing A] [Algebra R A]
     (I J : HopfIdeal R H) (g : WithConv (H →ₐ[R] R))
@@ -184,8 +189,8 @@ theorem conjugate_inv_le_of_mem_quotientPointsSubgroup
     exact hker _ ((CommHopfAlgCat.mem_quotientPointsSubgroup_iff _ _ _ _).mp hmem x hx)
   simpa using conjugate_mono g⁻¹ hle
 
-/-- If the conjugated generic point of the quotient by `I` belongs to the subgroup defined by
-`J`, then `J.conjugate g⁻¹ ≤ I`. -/
+/-- If the conjugated generic point of the quotient by {lean}`I` belongs to the subgroup defined by
+{lean}`J`, then {lean}`J.conjugate g⁻¹ ≤ I`. -/
 theorem conjugate_inv_le_of_mem_quotientPointsSubgroup_mkQuotient
     (I J : HopfIdeal R H) (g : WithConv (H →ₐ[R] R))
     (hmem : WithConv.toConv (((CommHopfAlgCat.mkQuotient
@@ -213,14 +218,15 @@ theorem conjugate_le_conjugate_iff (I J : HopfIdeal R H)
     simpa using h'
   · exact conjugate_mono g
 
-/-- If `I` lies below a rational conjugate of `N`, so does each rational conjugate of `I`. -/
+/-- If {lean}`I` lies below a rational conjugate of {lean}`N`, so does each rational conjugate of
+{lean}`I`. -/
 theorem exists_le_conjugate_conjugate {I N : HopfIdeal R H}
     (h : ∃ a : WithConv (H →ₐ[R] R), I ≤ N.conjugate a) (g : WithConv (H →ₐ[R] R)) :
     ∃ a : WithConv (H →ₐ[R] R), I.conjugate g ≤ N.conjugate a := by
   obtain ⟨a, ha⟩ := h
   exact ⟨g * a, by simpa only [conjugate_mul] using conjugate_mono g ha⟩
 
-/-- Lying below some rational conjugate of `N` is invariant under conjugation. -/
+/-- Lying below some rational conjugate of {lean}`N` is invariant under conjugation. -/
 @[simp]
 theorem exists_le_conjugate_conjugate_iff (I N : HopfIdeal R H) (g : WithConv (H →ₐ[R] R)) :
     (∃ a : WithConv (H →ₐ[R] R), I.conjugate g ≤ N.conjugate a) ↔
@@ -273,9 +279,9 @@ theorem IsNormal.le_conjugate {I : HopfIdeal R H} (hI : I.IsNormal)
   rw [mem_conjugate, hconj, AlgHom.comp_apply, ← mem_toIdeal]
   exact hker (hI.conjugation_mem hx)
 
-/-- Conjugation by a rational point `g` normalizing the closed subgroup `N` cut out by `I`,
-restricted to `N`. This is the bialgebra endomorphism of `H ⧸ I` induced by the coordinate map of
-`x ↦ g x g⁻¹`. -/
+/-- Conjugation by a rational point {lean}`g` normalizing the closed subgroup $`N` cut out by
+{lean}`I`, restricted to $`N`. This is the bialgebra endomorphism of $`H / I` induced by the
+coordinate map of $`x \mapsto g x g^{-1}`. -/
 noncomputable def quotientPointConjugation (I : HopfIdeal R H) (g : WithConv (H →ₐ[R] R))
     (hg : I ≤ I.conjugate g) : H ⧸ I.toIdeal →ₐc[R] H ⧸ I.toIdeal :=
   Bialgebra.Quotient.liftBialgHom I.toIdeal
@@ -286,7 +292,7 @@ noncomputable def quotientPointConjugation (I : HopfIdeal R H) (g : WithConv (H 
       simpa [← HopfAlgebra.pointConjugationBialgEquiv_toAlgHom, Ideal.Quotient.eq_zero_iff_mem]
         using mem_conjugate.mp (hg hx))
 
-/-- Restricted conjugation sends the class of `x` to the class of its conjugate. -/
+/-- Restricted conjugation sends the class of {lean}`x` to the class of its conjugate. -/
 @[simp]
 theorem quotientPointConjugation_mk (I : HopfIdeal R H) (g : WithConv (H →ₐ[R] R))
     (hg : I ≤ I.conjugate g) (x : H) :
@@ -373,15 +379,15 @@ open FiniteTypeCommHopfAlgCat
 
 variable {R : Type u} [CommRing R] {H : FiniteTypeCommHopfAlgCat.{u, v} R}
 
-/-- The coordinate isomorphism `H ⧸ J ≅ H ⧸ I` between a closed subgroup and its conjugate
-`J = I.conjugate g`, in the category of finite-type commutative Hopf algebras. -/
+/-- The coordinate isomorphism $`H / J \cong H / I` between a closed subgroup and its conjugate
+{lean}`J = I.conjugate g`, in the category of finite-type commutative Hopf algebras. -/
 noncomputable def quotientConjugationIso (I J : HopfIdeal R H) (g : WithConv (H →ₐ[R] R))
     (hJ : J = I.conjugate g) : quotient H J ≅ quotient H I :=
   CategoryTheory.ObjectProperty.isoMk _
     (_root_.CommHopfAlgCat.isoMk (I.quotientConjugationEquiv J g hJ))
 
 /-- The finite-type coordinate isomorphism of conjugation acts by the bialgebra equivalence
-`HopfIdeal.quotientConjugationEquiv`. -/
+{name}`HopfIdeal.quotientConjugationEquiv`. -/
 @[simp]
 theorem quotientConjugationIso_hom_apply (I J : HopfIdeal R H) (g : WithConv (H →ₐ[R] R))
     (hJ : J = I.conjugate g) (y : quotient H J) :
@@ -389,7 +395,7 @@ theorem quotientConjugationIso_hom_apply (I J : HopfIdeal R H) (g : WithConv (H 
   (rfl)
 
 /-- The inverse of the finite-type coordinate isomorphism of conjugation acts by the inverse of
-the bialgebra equivalence `HopfIdeal.quotientConjugationEquiv`. -/
+the bialgebra equivalence {name}`HopfIdeal.quotientConjugationEquiv`. -/
 @[simp]
 theorem quotientConjugationIso_inv_apply (I J : HopfIdeal R H) (g : WithConv (H →ₐ[R] R))
     (hJ : J = I.conjugate g) (y : quotient H I) :
@@ -403,8 +409,9 @@ section Image
 
 open CategoryTheory _root_.CommHopfAlgCat
 
-/-- The image of a conjugate of a closed subgroup under a homomorphism `Spec K → Spec H` is the
-conjugate of its image by the image of the conjugating point. -/
+/-- The image of a conjugate of a closed subgroup under a homomorphism
+$`\operatorname{Spec} K \to \operatorname{Spec} H` is the conjugate of its image by the image of the
+conjugating point. -/
 theorem HopfIdeal.comap_conjugate {k : Type u} [Field k] {H : Type v} {K : Type w} [CommRing H]
     [HopfAlgebra k H] [CommRing K] [HopfAlgebra k K] (f : H →ₐc[k] K) (J : HopfIdeal k K)
     (g : WithConv (K →ₐ[k] k)) :
@@ -415,9 +422,10 @@ theorem HopfIdeal.comap_conjugate {k : Type u} [Field k] {H : Type v} {K : Type 
   rw [AlgHom.comp_apply, AlgHom.comp_apply, BialgHom.coe_toAlgHom] at hx
   rw [hx]
 
-/-- If a homomorphism `Spec K → Spec H` maps the closed subgroup cut out by `J` isomorphically onto
-`Spec H`, it maps every conjugate of this subgroup isomorphically onto `Spec H`. In particular, a
-conjugate of a complement of a normal subgroup is a complement. -/
+/-- If a homomorphism $`\operatorname{Spec} K \to \operatorname{Spec} H` maps the closed subgroup
+cut out by {lean}`J` isomorphically onto $`\operatorname{Spec} H`, it maps every conjugate of this
+subgroup isomorphically onto $`\operatorname{Spec} H`. In particular, a conjugate of a complement of
+a normal subgroup is a complement. -/
 theorem CommHopfAlgCat.isIso_comp_mkQuotient_conjugate {R : Type u} [CommRing R]
     {H K : _root_.CommHopfAlgCat.{v} R} (f : H ⟶ K) (J : HopfIdeal R K) [IsIso (f ≫ mkQuotient K J)]
     (g : WithConv (K →ₐ[R] R)) : IsIso (f ≫ mkQuotient K (J.conjugate g)) := by
@@ -451,8 +459,8 @@ theorem mapDomain_pointConjugation_mem_conjugate_iff
   exact BialgHom.mapDomain_mem_quotientPointsSubgroup_comapOfSurjective_iff _
     (HopfAlgebra.pointConjugationBialgEquiv_surjective g) I A x
 
-/-- In explicit pointwise terms, conjugating a point by `g` carries the points of `I` exactly
-onto the points of the conjugated ideal. -/
+/-- In explicit pointwise terms, conjugating a point by {lean}`g` carries the points of {lean}`I`
+exactly onto the points of the conjugated ideal. -/
 theorem pointConjugation_mem_conjugate_iff
     (I : HopfIdeal R H) (g : WithConv (H →ₐ[R] R))
     (A : CommAlgCat.{w} R) (x : HopfAlgebra.points (R := R) (H := H) A) :
@@ -463,8 +471,9 @@ theorem pointConjugation_mem_conjugate_iff
   rw [← HopfAlgebra.mapDomain_pointConjugationBialgEquiv]
   exact mapDomain_pointConjugation_mem_conjugate_iff I g A x
 
-/-- On rational points, conjugation by `g` carries the points of `I` exactly onto the points of
-the conjugated ideal: `gxg⁻¹` lies in `gNg⁻¹` if and only if `x` lies in `N`. -/
+/-- On rational points, conjugation by {lean}`g` carries the points of {lean}`I` exactly onto the
+points of the conjugated ideal: $`gxg^{-1}` lies in $`gNg^{-1}` if and only if {lean}`x` lies in
+$`N`. -/
 theorem mul_mul_inv_mem_conjugate_iff (I : HopfIdeal R H) (g x : WithConv (H →ₐ[R] R)) :
     g * x * g⁻¹ ∈
         quotientPointsSubgroup (_root_.CommHopfAlgCat.of R H) (I.conjugate g) (CommAlgCat.of R R) ↔
@@ -474,9 +483,10 @@ theorem mul_mul_inv_mem_conjugate_iff (I : HopfIdeal R H) (g x : WithConv (H →
     HopfAlgebra.pointConjugationBialgEquiv_toAlgHom,
     HopfAlgebra.comp_pointConjugationAlgHom_self] at h
 
-/-- Conjugation by the inverse of a rational point `g`, extended to `A`-points, carries the points
-of the conjugated ideal `I.conjugate g` exactly onto the points of `I`. This is
-`pointConjugation_mem_conjugate_iff` read in the opposite direction, for a bundled algebra. -/
+/-- Conjugation by the inverse of a rational point {lean}`g`, extended to {lean}`A`-points, carries
+the points of the conjugated ideal {lean}`I.conjugate g` exactly onto the points of {lean}`I`. This
+is {name}`pointConjugation_mem_conjugate_iff` read in the opposite direction, for a bundled algebra.
+-/
 theorem extendPoint_inv_mul_mul_mem_quotientPointsSubgroup_iff_mem_conjugate
     {K : _root_.CommHopfAlgCat.{v} R} (I : HopfIdeal R K) (g : WithConv (K →ₐ[R] R))
     (A : CommAlgCat.{w} R) (x : HopfAlgebra.points (R := R) (H := K) A) :
@@ -491,8 +501,8 @@ theorem extendPoint_inv_mul_mul_mem_quotientPointsSubgroup_iff_mem_conjugate
   rw [← pointConjugation_mem_conjugate_iff I g A]
   simp only [mul_assoc, mul_inv_cancel_left, mul_inv_cancel, mul_one]
 
-/-- A Hopf ideal whose points are the `g`-conjugates of the points of `I` is the conjugate of
-`I` by `g`. -/
+/-- A Hopf ideal whose points are the {lean}`g`-conjugates of the points of {lean}`I` is the
+conjugate of {lean}`I` by {lean}`g`. -/
 theorem _root_.TauCeti.HopfIdeal.eq_conjugate_of_forall_mem_iff {I J : HopfIdeal R H}
     (g : WithConv (H →ₐ[R] R))
     (h : ∀ (A : CommAlgCat.{v} R) (x : WithConv (H →ₐ[R] A)),

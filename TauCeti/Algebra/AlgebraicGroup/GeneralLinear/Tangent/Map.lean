@@ -8,11 +8,13 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Tangent
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Map
 
+set_option doc.verso true
+
 /-!
 # Matrix realizations of differentials of representations
 
-A coordinate bialgebra map out of `O(GLₙ)` gives a matrix-valued tangent Lie homomorphism.
-It is injective when the coordinate map is surjective, over any coefficient algebra.
+A coordinate bialgebra map out of $`O(\operatorname{GL}_n)` gives a matrix-valued tangent Lie
+homomorphism. It is injective when the coordinate map is surjective, over any coefficient algebra.
 -/
 
 public section

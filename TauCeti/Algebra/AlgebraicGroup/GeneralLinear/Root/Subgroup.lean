@@ -14,62 +14,68 @@ public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Yoneda
 -- `TauCeti.transvectionUnit` is the matrix the homomorphism is built from.
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Transvection
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The root subgroups of the general linear group
 
-For a pair of distinct indices `i ≠ j`, the elementary matrices `xᵢⱼ(c) = 1 + c Eᵢⱼ` form a
-one-parameter subgroup of `GLₙ`. This file promotes that family to a homomorphism of affine group
-schemes
+For a pair of distinct indices $`i \ne j`, the elementary matrices $`x_{ij}(c) = 1 + c E_{ij}` form
+a one-parameter subgroup of $`\operatorname{GL}_n`. This file promotes that family to a homomorphism
+of affine group schemes
 
-`xᵢⱼ : 𝔾ₐ → GLₙ`
+$`x_{ij} : \mathbb{G}_a \to \operatorname{GL}_n`
 
-over an arbitrary commutative base ring `R`. On the
-`A`-points of `𝔾ₐ`, which are the additive group of `A`, it is the map `c ↦ xᵢⱼ(c)` into the
-`A`-points of `GLₙ`, which are `GL n A`. The natural family of point maps determines a
-coordinate Hopf-algebra morphism by full faithfulness of the functor of points, and relative
-spectrum gives `TauCeti.GeneralLinear.rootSubgroup` as a morphism of affine group schemes.
+over an arbitrary commutative base ring $`R`. On the $`A`-points of $`\mathbb{G}_a`, which are the
+additive group of $`A`, it is the map $`c \mapsto x_{ij}(c)` into the $`A`-points of
+$`\operatorname{GL}_n`, which are $`\operatorname{GL}(n, A)`. The natural family of point maps
+determines a coordinate Hopf-algebra morphism by full faithfulness of the functor of points, and
+relative spectrum gives {forward}`TauCeti.GeneralLinear.rootSubgroup` as a morphism of affine group
+schemes.
 
-Reading the index pair `(i, j)` as the root `εᵢ - εⱼ` of the diagonal torus of `GLₙ`, this is the
-**root subgroup** of that root. The relations it satisfies — additivity in the parameter, the
-Chevalley commutator relations, and the rescaling of the parameter under conjugation by the torus
-— all hold at the level of the matrices, and are proved in
-`TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/Transvection.lean`; the points equivalences
-`TauCeti.GeneralLinear.pointsMulEquiv` and `TauCeti.AdditiveGroup.gaPointsMulEquiv` transport them
-to any of the three views of the group. Nothing here needs `R` to be a field, and nothing needs the
-base to be reduced or the rank to be positive: the construction is the one over `ℤ` that a
-Chevalley–Demazure group of type `A` base changes from.
+Reading the index pair $`(i, j)` as the root $`\varepsilon_i - \varepsilon_j` of the diagonal torus
+of $`\operatorname{GL}_n`, this is the *root subgroup* of that root. The relations it satisfies —
+additivity in the parameter, the Chevalley commutator relations, and the rescaling of the parameter
+under conjugation by the torus — all hold at the level of the matrices, and are proved in
+{module}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Transvection`; the points equivalences
+{name}`TauCeti.GeneralLinear.pointsMulEquiv` and {name}`TauCeti.AdditiveGroup.gaPointsMulEquiv`
+transport them to any of the three views of the group. Nothing here needs $`R` to be a field, and
+nothing needs the base to be reduced or the rank to be positive: the construction is the one over
+$`\mathbb{Z}` that a Chevalley–Demazure group of type $`A` base changes from.
 
 ## Formal references
 
-* [The integral coordinate-surjectivity argument](https://github.com/TauCetiProject/TauCeti/blob/6a0b39f93cf134d7d6f8ab7b5ee0bfcdbb1ce9ad/TauCeti/Algebra/Lie/SpecialLinear/StandardCarrier/AllRootSubgroups/Basic.lean)
+* [The integral coordinate-surjectivity
+  argument](https://github.com/TauCetiProject/TauCeti/blob/6a0b39f93cf134d7d6f8ab7b5ee0bfcdbb1ce9ad/TauCeti/Algebra/Lie/SpecialLinear/StandardCarrier/AllRootSubgroups/Basic.lean)
   for the type-A full-weight carrier.
 
 ## Main definitions
 
-* `TauCeti.GeneralLinear.rootSubgroupPoints`: the homomorphism on `A`-points, from the additive
-  group of `A` to `GL n A`, read through the two points equivalences.
-* `TauCeti.GeneralLinear.rootSubgroupCoordinateMap`: the corresponding coordinate Hopf-algebra
-  morphism `O(GLₙ) → O(𝔾ₐ)`.
-* `TauCeti.GeneralLinear.rootSubgroup`: the resulting affine group-scheme morphism
-  `𝔾ₐ → GLₙ`.
+* {forward}`TauCeti.GeneralLinear.rootSubgroupPoints`: the homomorphism on $`A`-points, from the
+  additive group of $`A` to $`\operatorname{GL}(n, A)`, read through the two points equivalences.
+* {forward}`TauCeti.GeneralLinear.rootSubgroupCoordinateMap`: the corresponding coordinate
+  Hopf-algebra morphism $`O(\operatorname{GL}_n) \to O(\mathbb{G}_a)`.
+* {forward}`TauCeti.GeneralLinear.rootSubgroup`: the resulting affine group-scheme morphism
+  $`\mathbb{G}_a \to \operatorname{GL}_n`.
 
 ## Main results
 
-* `TauCeti.GeneralLinear.pointsMulEquiv_rootSubgroupPoints`: the homomorphism on points is the
-  elementary matrix of the parameter.
-* `TauCeti.GeneralLinear.rootSubgroupPoints_injective`: the homomorphism on points is injective.
-* `TauCeti.GeneralLinear.mapValue_rootSubgroupPoints`: it is natural in the value algebra.
-* `TauCeti.GeneralLinear.mapDomain_rootSubgroupCoordinateMap`: precomposition by the coordinate
-  morphism is the homomorphism on points.
-* `TauCeti.GeneralLinear.schemePointsMulEquiv_rootSubgroup`: on scheme-valued points, composing
-  with the group-scheme morphism is again the elementary matrix of the parameter.
+* {forward}`TauCeti.GeneralLinear.pointsMulEquiv_rootSubgroupPoints`: the homomorphism on points is
+  the elementary matrix of the parameter.
+* {forward}`TauCeti.GeneralLinear.rootSubgroupPoints_injective`: the homomorphism on points is
+  injective.
+* {forward}`TauCeti.GeneralLinear.mapValue_rootSubgroupPoints`: it is natural in the value algebra.
+* {forward}`TauCeti.GeneralLinear.mapDomain_rootSubgroupCoordinateMap`: precomposition by the
+  coordinate morphism is the homomorphism on points.
+* {forward}`TauCeti.GeneralLinear.schemePointsMulEquiv_rootSubgroup`: on scheme-valued points,
+  composing with the group-scheme morphism is again the elementary matrix of the parameter.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21, where the root subgroups of a split reductive group
+* J. S. Milne, _Algebraic Groups_ (2017), §21, where the root subgroups of a split reductive group
   are characterised by exactly these equations.
-* R. W. Carter, *Simple Groups of Lie Type* (1972), §11.3.
+* R. W. Carter, _Simple Groups of Lie Type_ (1972), §11.3.
 -/
 
 public section
@@ -89,8 +95,9 @@ section Points
 
 variable {A : Type w} [CommRing A] [Algebra R A] {B : Type w} [CommRing B] [Algebra R B]
 
-/-- The root subgroup homomorphism on `A`-points: it sends the `A`-point `c` of `𝔾ₐ` to the
-elementary matrix `xᵢⱼ(c)`, an `A`-point of `GLₙ`. -/
+/-- The root subgroup homomorphism on {lean}`A`-points: it sends the {lean}`A`-point $`c` of
+$`\mathbb{G}_a` to the elementary matrix $`x_{ij}(c)`, an {lean}`A`-point of $`\operatorname{GL}_n`.
+-/
 noncomputable def rootSubgroupPoints (hij : i ≠ j) :
     WithConv (AdditiveGroup.coordinateHopfAlgebra R →ₐ[R] A) →*
       WithConv (coordinateHopfAlgebra R N →ₐ[R] A) :=
@@ -98,9 +105,9 @@ noncomputable def rootSubgroupPoints (hij : i ≠ j) :
     ((transvectionHom hij).comp
       (AdditiveGroup.gaPointsMulEquiv (R := R) (A := A)).toMonoidHom))
 
-/-- On points, the root subgroup homomorphism is the elementary matrix of the parameter. This is
-not a `simp` lemma, since `TauCeti.GeneralLinear.pointsMulEquiv_apply` rewrites its left-hand
-side. -/
+/-- On points, the root subgroup homomorphism is the elementary matrix of the parameter. This is not
+a {tactic}`simp` lemma, since {name}`TauCeti.GeneralLinear.pointsMulEquiv_apply` rewrites its
+left-hand side. -/
 theorem pointsMulEquiv_rootSubgroupPoints (hij : i ≠ j)
     (f : WithConv (AdditiveGroup.coordinateHopfAlgebra R →ₐ[R] A)) :
     pointsMulEquiv N (rootSubgroupPoints hij f) =
@@ -141,8 +148,8 @@ end Points
 
 section Functor
 
-/-- The natural transformation of group-valued functors whose component at an `A`-point sends
-`c` to the elementary matrix `xᵢⱼ(c)`. -/
+/-- The natural transformation of group-valued functors whose component at an $`A`-point sends
+$`c` to the elementary matrix $`x_{ij}(c)`. -/
 noncomputable def rootSubgroupPointsMap (hij : i ≠ j) :
     HopfAlgebra.pointsFunctor (R := R) (H := AdditiveGroup.coordinateHopfAlgebra R) ⟶
       HopfAlgebra.pointsFunctor (R := R) (H := coordinateHopfAlgebra R N) where
@@ -163,8 +170,9 @@ end Functor
 
 section Scheme
 
-/-- The coordinate morphism of the root subgroup, recovered from its natural action on points.
-Its direction is `O(GLₙ) → O(𝔾ₐ)`, opposite to the represented group-scheme morphism. -/
+/-- The coordinate morphism of the root subgroup, recovered from its natural action on points. Its
+direction is $`O(\operatorname{GL}_n) \to O(\mathbb{G}_a)`, opposite to the represented group-scheme
+morphism. -/
 noncomputable def rootSubgroupCoordinateMap (hij : i ≠ j) :
     coordinateHopfAlgebra R N ⟶ AdditiveGroup.coordinateHopfAlgebra R :=
   CommHopfAlgCat.homOfPointsMap (rootSubgroupPointsMap.{u, u} (R := R) (N := N) hij)
@@ -193,8 +201,8 @@ theorem mapPointsFunctor_rootSubgroupCoordinateMap_app (hij : i ≠ j)
   rw [mapPointsFunctor_rootSubgroupCoordinateMap, rootSubgroupPointsMap_app]
   rfl
 
-/-- **Precomposition by the root-subgroup coordinate morphism** sends a point `c` of `𝔾ₐ` to the
-point of `GLₙ` given by the elementary matrix `xᵢⱼ(c)`. -/
+/-- *Precomposition by the root-subgroup coordinate morphism* sends a point $`c` of $`\mathbb{G}_a`
+to the point of $`\operatorname{GL}_n` given by the elementary matrix $`x_{ij}(c)`. -/
 theorem mapDomain_rootSubgroupCoordinateMap (hij : i ≠ j) {A : Type u} [CommRing A]
     [Algebra R A] (f : WithConv (AdditiveGroup.coordinateHopfAlgebra R →ₐ[R] A)) :
     BialgHom.mapDomain (rootSubgroupCoordinateMap (R := R) (N := N) hij).hom f =
@@ -202,7 +210,7 @@ theorem mapDomain_rootSubgroupCoordinateMap (hij : i ≠ j) {A : Type u} [CommRi
   mapPointsFunctor_rootSubgroupCoordinateMap_app hij (CommAlgCat.of R A) f
 
 /-- The root-subgroup coordinate map sends a generic matrix entry to the corresponding entry
-of `1 + X Eᵢⱼ`. -/
+of $`1 + X E_{ij}`. -/
 @[simp]
 theorem rootSubgroupCoordinateMap_apply_X (hij : i ≠ j) (a b : Fin N) :
     (rootSubgroupCoordinateMap (R := R) (N := N) hij).hom
@@ -242,8 +250,9 @@ theorem rootSubgroupCoordinateMap_surjective (hij : i ≠ j) :
       rootSubgroupCoordinateMap_apply_X (R := R) hij i j
   exact f.surjective_of_ι_one_mem_range hgen
 
-/-- **The root subgroup of `GLₙ` attached to the root `εᵢ - εⱼ`**: the affine
-group-scheme morphism `𝔾ₐ → GLₙ` whose value on points is `c ↦ xᵢⱼ(c)`. -/
+/-- *The root subgroup of $`\operatorname{GL}_n` attached to the root
+$`\varepsilon_i - \varepsilon_j`*: the affine group-scheme morphism
+$`\mathbb{G}_a \to \operatorname{GL}_n` whose value on points is $`c \mapsto x_{ij}(c)`. -/
 noncomputable def rootSubgroup (hij : i ≠ j) :
     AdditiveGroup.groupScheme R ⟶ groupScheme R N :=
   eqToHom (AdditiveGroup.groupScheme_def R) ≫
@@ -251,8 +260,9 @@ noncomputable def rootSubgroup (hij : i ≠ j) :
       (rootSubgroupCoordinateMap hij).op ≫
     eqToHom (groupScheme_def R N).symm
 
-/-- The root subgroup is relative spectrum applied contravariantly to its coordinate
-Hopf-algebra morphism, transported across the named presentations of `𝔾ₐ` and `GLₙ`. -/
+/-- The root subgroup is relative spectrum applied contravariantly to its coordinate Hopf-algebra
+morphism, transported across the named presentations of $`\mathbb{G}_a` and $`\operatorname{GL}_n`.
+-/
 theorem rootSubgroup_def (hij : i ≠ j) :
     rootSubgroup (R := R) (N := N) hij =
       eqToHom (AdditiveGroup.groupScheme_def R) ≫
@@ -279,9 +289,9 @@ private lemma groupSchemePointMulEquiv_comp_rootSubgroup (hij : i ≠ j)
       (AdditiveGroup.groupSchemePointMulEquiv_apply_left A)
       (rootSubgroupCoordinateMap hij) q
 
-/-- **The root subgroup on scheme-valued points**: composing an `A`-point of `𝔾ₐ` with the root
-subgroup morphism gives the elementary matrix `xᵢⱼ(c)` of its parameter `c`, as an `A`-point of
-`GLₙ`. -/
+/-- *The root subgroup on scheme-valued points*: composing an {lean}`A`-point of $`\mathbb{G}_a`
+with the root subgroup morphism gives the elementary matrix $`x_{ij}(c)` of its parameter $`c`, as
+an {lean}`A`-point of $`\operatorname{GL}_n`. -/
 @[simp]
 theorem schemePointsMulEquiv_rootSubgroup (hij : i ≠ j)
     (p : (Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of R)) ⟶

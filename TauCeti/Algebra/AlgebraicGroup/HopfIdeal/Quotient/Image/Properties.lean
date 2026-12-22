@@ -10,34 +10,40 @@ public import TauCeti.Algebra.AlgebraicGroup.GeometricallyReduced.CommHopfAlgCat
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Image.Basic
 import TauCeti.RingTheory.Flat.TensorProduct
 import TauCeti.RingTheory.Spectrum.Prime.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric properties of affine group images
 
-Let `f : H ⟶ K` be a morphism of commutative Hopf algebras over a field. Contravariantly,
-`f` represents a homomorphism `Spec K ⟶ Spec H`, whose scheme-theoretic image has coordinate
-Hopf algebra `CommHopfAlgCat.image f = H / ker f`. The canonical map from this image algebra to
-`K` is injective. Tensoring it with any field extension remains injective, so geometric
-connectedness and geometric reducedness descend from the source `Spec K` to the image.
+Let $`f : H \longrightarrow K` be a morphism of commutative Hopf algebras over a field.
+Contravariantly, $`f` represents a homomorphism
+$`\operatorname{Spec} K \longrightarrow \operatorname{Spec} H`, whose scheme-theoretic image has
+coordinate Hopf algebra {name (full := TauCeti.CommHopfAlgCat.image)}`CommHopfAlgCat.image`, the
+quotient $`H / \ker f`. The canonical map from this image algebra to $`K` is injective. Tensoring
+it with any field extension remains injective, so geometric
+connectedness and geometric reducedness descend from the source $`\operatorname{Spec} K` to the
+image.
 
-Finite type of the image whenever the ambient affine group `Spec H` is finite type follows
-directly from Mathlib's finite-type instance for quotient algebras. Together these facts provide
-the image-property part of the subgroup-generation argument used for the unipotent radical. For
-normal subgroups `U` and `V`, this applies after equipping the product scheme `U × V` with the
-appropriate semidirect-product group structure, so that multiplication into the ambient group is
-a group homomorphism.
+Finite type of the image whenever the ambient affine group $`\operatorname{Spec} H` is finite type
+follows directly from Mathlib's finite-type instance for quotient algebras. Together these facts
+provide the image-property part of the subgroup-generation argument used for the unipotent radical.
+For normal subgroups $`U` and $`V`, this applies after equipping the product scheme $`U \times V`
+with the appropriate semidirect-product group structure, so that multiplication into the ambient
+group is a group homomorphism.
 
 ## Main declarations
 
-* `TauCeti.geometricallyConnectedCommHopfAlgProperty.image`: the image of a geometrically
+* {forward}`TauCeti.geometricallyConnectedCommHopfAlgProperty.image`: the image of a geometrically
   connected affine group is geometrically connected.
-* `TauCeti.geometricallyReducedCommHopfAlgProperty.image`: the image of a geometrically reduced
-  affine group is geometrically reduced.
+* {forward}`TauCeti.geometricallyReducedCommHopfAlgProperty.image`: the image of a geometrically
+  reduced affine group is geometrically reduced.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §5.a and §6.a.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §§15--16.
+* J. S. Milne, _Algebraic Groups_ (2017), §5.a and §6.a.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §§15--16.
 
 This is image infrastructure for the unipotent radical. The maximality construction needs the
 scheme-theoretic image of the multiplication homomorphism from an appropriate semidirect product of

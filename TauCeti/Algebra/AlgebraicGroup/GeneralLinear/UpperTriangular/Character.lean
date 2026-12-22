@@ -11,41 +11,47 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.SmoothConnected
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.UpperTriangular.Basic
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Parabolic.Character
 public import TauCeti.Algebra.Coalgebra.Comodule.Induced.LeftRegular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The diagonal characters of the upper-triangular subgroup of `GLₙ`
+# The diagonal characters of the upper-triangular subgroup of $`\operatorname{GL}_n`
 
-Let `B ⊆ GLₙ` be the closed subgroup scheme of upper-triangular matrices, over a commutative ring
-`R`. The `i`-th diagonal entry is a character of `B`: restricted to `B`, the generic matrix is
-upper triangular, so in `Δ xᵢᵢ = ∑ₗ xᵢₗ ⊗ xₗᵢ` only the term `xᵢᵢ ⊗ xᵢᵢ` survives. This file
-records these characters as group-like elements of the coordinate Hopf algebra of `B`, together
-with their monomials: an integer vector `d` gives the character
-`b ↦ ∏ᵢ bᵢᵢ ^ dᵢ` (`TauCeti.GeneralLinear.UpperTriangular.weightGroupLike`). The determinant of
-`GLₙ` restricts to the character of the constant vector `1`.
+Let $`B \subseteq \operatorname{GL}_n` be the closed subgroup scheme of upper-triangular matrices,
+over a commutative ring $`R`. The $`i`-th diagonal entry is a character of $`B`: restricted to $`B`,
+the generic matrix is upper triangular, so in $`\Delta x_{ii} = \sum_l x_{il} \otimes x_{li}` only
+the term $`x_{ii} \otimes x_{ii}` survives. This file records these characters as group-like
+elements of the coordinate Hopf algebra of $`B`, together with their monomials: an integer vector
+$`d` gives the character $`b \mapsto \prod_i b_{ii}^{d_i}`
+({forward}`TauCeti.GeneralLinear.UpperTriangular.weightGroupLike`). The determinant of
+$`\operatorname{GL}_n` restricts to the character of the constant vector $`1`.
 
-A function `f` on `GLₙ` has right weight `χ` for a character `χ` of `B` when
-`f(g b) = χ(b) f(g)` (`GroupLike.rightWeightSubcomodule`). In terms of matrices, such a function
-satisfies `f(g b) = f(g) χ(b)` for every invertible matrix `g` and every invertible
-upper-triangular matrix `b` with entries in a commutative `R`-algebra
-(`TauCeti.GeneralLinear.UpperTriangular.ofConv_mul_of_mem_rightWeightSubcomodule`).
+A function $`f` on $`\operatorname{GL}_n` has right weight $`\chi` for a character $`\chi` of $`B`
+when $`f(g b) = \chi(b) f(g)` ({name}`GroupLike.rightWeightSubcomodule`). In terms of matrices, such
+a function satisfies $`f(g b) = f(g) \chi(b)` for every invertible matrix $`g` and every invertible
+upper-triangular matrix $`b` with entries in a commutative $`R`-algebra
+({forward}`TauCeti.GeneralLinear.UpperTriangular.ofConv_mul_of_mem_rightWeightSubcomodule`).
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.UpperTriangular.diagonalGroupLike`: the `i`-th diagonal entry, as a
-  group-like element of the coordinate Hopf algebra of the upper-triangular subgroup.
-* `TauCeti.GeneralLinear.UpperTriangular.weightGroupLike`: the character
-  `b ↦ ∏ᵢ bᵢᵢ ^ dᵢ` of an integer vector `d`.
-* `TauCeti.GeneralLinear.UpperTriangular.characterValue_weightGroupLike`: its value at a point of
-  the subgroup is the product of the powers of the diagonal entries of the matrix of the point.
-* `TauCeti.GeneralLinear.UpperTriangular.mapGroupLike_determinantGroupLike`: the determinant
-  restricts to the character of the constant vector `1`.
-* `mul_determinantGroupLike_zpow_mem_rightWeightSubcomodule_iff`, in the same namespace:
-  multiplying a function by `det ^ m` shifts its right weight by the constant vector `m`.
+* {forward}`TauCeti.GeneralLinear.UpperTriangular.diagonalGroupLike`: the $`i`-th diagonal entry, as
+  a group-like element of the coordinate Hopf algebra of the upper-triangular subgroup.
+* {forward}`TauCeti.GeneralLinear.UpperTriangular.weightGroupLike`: the character
+  $`b \mapsto \prod_i b_{ii}^{d_i}` of an integer vector $`d`.
+* {forward}`TauCeti.GeneralLinear.UpperTriangular.characterValue_weightGroupLike`: its value at a
+  point of the subgroup is the product of the powers of the diagonal entries of the matrix of the
+  point.
+* {forward}`TauCeti.GeneralLinear.UpperTriangular.mapGroupLike_determinantGroupLike`: the
+  determinant restricts to the character of the constant vector $`1`.
+* {forward (full := TauCeti.GeneralLinear.UpperTriangular.mul_determinantGroupLike_zpow_mem_rightWeightSubcomodule_iff)}`mul_determinantGroupLike_zpow_mem_rightWeightSubcomodule_iff`,
+  in the same namespace: multiplying a function by $`\det^m` shifts its right weight by the constant
+  vector $`m`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Example 21.2 and Definition 22.21.
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., II.1.8 and II.1.18.
+* J. S. Milne, _Algebraic Groups_ (2017), Example 21.2 and Definition 22.21.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., II.1.8 and II.1.18.
 -/
 
 public section
@@ -59,31 +65,31 @@ universe u w
 
 variable (R : Type u) [CommRing R] (n : ℕ)
 
-/-- Restricted to the upper-triangular subgroup of `GLₙ`, the generic matrix is upper
-triangular. -/
+/-- Restricted to the upper-triangular subgroup of $`\operatorname{GL}_n`, the generic matrix is
+upper triangular. -/
 theorem isUpperTriangular_map_coordinateMap_genericMatrix :
     ((genericMatrix R n).map (coordinateMap R n).hom).IsUpperTriangular := fun i j hij ↦
   blockTriangular_map_weightParabolicCoordinateMap_genericMatrix R (weights n)
     (OrderDual.toDual_lt_toDual.mpr ((weights_lt_weights_iff n i j).mpr hij))
 
-/-- The `i`-th diagonal character of the upper-triangular subgroup of `GLₙ`: the image of the
-generic diagonal entry `xᵢᵢ` in the coordinate Hopf algebra of the subgroup, where it is
-group-like. On points it sends an upper-triangular matrix to its `i`-th diagonal entry. It is
-the diagonal character `TauCeti.GeneralLinear.weightParabolicDiagonalGroupLike` of the weight
-parabolic of the strictly decreasing ranking. -/
+/-- The {lean}`i`-th diagonal character of the upper-triangular subgroup of $`\operatorname{GL}_n`:
+the image of the generic diagonal entry $`x_{ii}` in the coordinate Hopf algebra of the subgroup,
+where it is group-like. On points it sends an upper-triangular matrix to its {lean}`i`-th diagonal
+entry. It is the diagonal character {name}`TauCeti.GeneralLinear.weightParabolicDiagonalGroupLike`
+of the weight parabolic of the strictly decreasing ranking. -/
 noncomputable def diagonalGroupLike (i : Fin n) : GroupLike R (coordinateHopfAlgebra R n) :=
   weightParabolicDiagonalGroupLike R (weights_injective n) i
 
-/-- The `i`-th diagonal character is the image of the generic diagonal entry `xᵢᵢ`. -/
+/-- The {lean}`i`-th diagonal character is the image of the generic diagonal entry $`x_{ii}`. -/
 @[simp]
 theorem val_diagonalGroupLike (i : Fin n) :
     (diagonalGroupLike R n i : coordinateHopfAlgebra R n) =
       (coordinateMap R n).hom (genericMatrix R n i i) :=
   val_weightParabolicDiagonalGroupLike R (weights_injective n) i
 
-/-- **The diagonal characters on points.** The value of the `i`-th diagonal character at a point
-of the upper-triangular subgroup of `GLₙ` is the `i`-th diagonal entry of the matrix of the
-point. -/
+/-- *The diagonal characters on points.* The value of the {lean}`i`-th diagonal character at a point
+of the upper-triangular subgroup of $`\operatorname{GL}_n` is the {lean}`i`-th diagonal entry of the
+matrix of the point. -/
 @[simp]
 theorem characterValue_diagonalGroupLike {A : Type w} [CommRing A] [Algebra R A] (i : Fin n)
     (h : HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R n) (CommAlgCat.of R A)) :
@@ -96,20 +102,21 @@ theorem characterValue_diagonalGroupLike {A : Type w} [CommRing A] [Algebra R A]
     CommHopfAlgCat.quotientPointsHom_apply_apply]
   simp [coordinateMap_def]
 
-/-- The character `b ↦ ∏ᵢ bᵢᵢ ^ dᵢ` of the upper-triangular subgroup of `GLₙ` attached to an
-integer vector `d`: the product of the powers `χᵢ ^ dᵢ` of the diagonal characters. -/
+/-- The character $`b \mapsto \prod_i b_{ii}^{d_i}` of the upper-triangular subgroup of
+$`\operatorname{GL}_n` attached to an integer vector {lean}`d`: the product of the powers
+$`\chi_i^{d_i}` of the diagonal characters. -/
 noncomputable def weightGroupLike (d : Fin n → ℤ) : GroupLike R (coordinateHopfAlgebra R n) :=
   weightParabolicWeightGroupLike R (weights_injective n) d
 
-/-- The character of an integer vector `d` on the upper-triangular subgroup of `GLₙ` is its
-character `TauCeti.GeneralLinear.weightParabolicWeightGroupLike` on the weight parabolic of the
-strictly decreasing ranking. -/
+/-- The character of an integer vector {lean}`d` on the upper-triangular subgroup of
+$`\operatorname{GL}_n` is its character {name}`TauCeti.GeneralLinear.weightParabolicWeightGroupLike`
+on the weight parabolic of the strictly decreasing ranking. -/
 theorem weightGroupLike_eq_weightParabolicWeightGroupLike (d : Fin n → ℤ) :
     weightGroupLike R n d = weightParabolicWeightGroupLike R (weights_injective n) d :=
   (rfl)
 
-/-- The character of an integer vector `d` is the product of the powers `χᵢ ^ dᵢ` of the diagonal
-characters. -/
+/-- The character of an integer vector {lean}`d` is the product of the powers $`\chi_i^{d_i}` of the
+diagonal characters. -/
 theorem weightGroupLike_def (d : Fin n → ℤ) :
     weightGroupLike R n d = ∏ i, diagonalGroupLike R n i ^ d i :=
   weightParabolicWeightGroupLike_def R (weights_injective n) d
@@ -134,22 +141,23 @@ theorem weightGroupLike_zsmul (m : ℤ) (d : Fin n → ℤ) :
     weightGroupLike R n (m • d) = weightGroupLike R n d ^ m :=
   weightParabolicWeightGroupLike_zsmul R (weights_injective n) m d
 
-/-- The character of the vector with the single nonzero entry `k`, at the index `i`, is the
-power `χᵢ ^ k` of the `i`-th diagonal character. -/
+/-- The character of the vector with the single nonzero entry {lean}`k`, at the index {lean}`i`, is
+the power $`\chi_i^k` of the {lean}`i`-th diagonal character. -/
 theorem weightGroupLike_single (i : Fin n) (k : ℤ) :
     weightGroupLike R n (Pi.single i k) = diagonalGroupLike R n i ^ k :=
   weightParabolicWeightGroupLike_single R (weights_injective n) i k
 
-/-- The character of a vector `e` of natural numbers is the image of the monomial
-`∏ᵢ xᵢᵢ ^ eᵢ` in the diagonal entries of the generic matrix. -/
+/-- The character of a vector {lean}`e` of natural numbers is the image of the monomial
+$`\prod_i x_{ii}^{e_i}` in the diagonal entries of the generic matrix. -/
 theorem val_weightGroupLike_natCast (e : Fin n → ℕ) :
     (weightGroupLike R n (fun i ↦ (e i : ℤ)) : coordinateHopfAlgebra R n) =
       ∏ i, (coordinateMap R n).hom (genericMatrix R n i i) ^ e i :=
   val_weightParabolicWeightGroupLike_natCast R (weights_injective n) e
 
-/-- **The characters `b ↦ ∏ᵢ bᵢᵢ ^ dᵢ` on points.** The value of the character of an integer
-vector `d` at a point of the upper-triangular subgroup of `GLₙ` is the product of the powers
-`bᵢᵢ ^ dᵢ` of the diagonal entries of the matrix `b` of the point. -/
+/-- *The characters $`b \mapsto \prod_i b_{ii}^{d_i}` on points.* The value of the character of an
+integer vector {lean}`d` at a point of the upper-triangular subgroup of $`\operatorname{GL}_n` is
+the product of the powers $`b_{ii}^{d_i}` of the diagonal entries of the matrix $`b` of the point.
+-/
 @[simp]
 theorem characterValue_weightGroupLike {A : Type w} [CommRing A] [Algebra R A] (d : Fin n → ℤ)
     (h : HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R n) (CommAlgCat.of R A)) :
@@ -159,9 +167,9 @@ theorem characterValue_weightGroupLike {A : Type w} [CommRing A] [Algebra R A] (
   exact Finset.prod_congr rfl fun i _ ↦ by
     rw [GroupLike.characterValue_zpow, characterValue_diagonalGroupLike]
 
-/-- For a vector `e` of natural numbers, the value of its character at a point of the
-upper-triangular subgroup of `GLₙ` is the monomial `∏ᵢ bᵢᵢ ^ eᵢ` in the diagonal entries of the
-matrix `b` of the point. -/
+/-- For a vector {lean}`e` of natural numbers, the value of its character at a point of the
+upper-triangular subgroup of $`\operatorname{GL}_n` is the monomial $`\prod_i b_{ii}^{e_i}` in the
+diagonal entries of the matrix $`b` of the point. -/
 theorem val_characterValue_weightGroupLike_natCast {A : Type w} [CommRing A] [Algebra R A]
     (e : Fin n → ℕ)
     (h : HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R n) (CommAlgCat.of R A)) :
@@ -171,17 +179,17 @@ theorem val_characterValue_weightGroupLike_natCast {A : Type w} [CommRing A] [Al
   rw [characterValue_weightGroupLike, Units.coe_prod]
   exact Finset.prod_congr rfl fun i _ ↦ by simp
 
-/-- **The determinant restricts to the product of the diagonal characters**: on the
-upper-triangular subgroup of `GLₙ` the determinant is the character `b ↦ ∏ᵢ bᵢᵢ` of the constant
-vector `1`. -/
+/-- *The determinant restricts to the product of the diagonal characters*: on the upper-triangular
+subgroup of $`\operatorname{GL}_n` the determinant is the character $`b \mapsto \prod_i b_{ii}` of
+the constant vector $`1`. -/
 theorem mapGroupLike_determinantGroupLike :
     (coordinateMap R n).hom.mapGroupLike (determinantGroupLike R n) = weightGroupLike R n 1 :=
   mapGroupLike_weightParabolicCoordinateMap_determinantGroupLike R (weights_injective n)
 
 variable {R n} in
-/-- **Twisting by the determinant.** Multiplying a function on `GLₙ` by the power `det ^ m` of
-the determinant, for an integer `m`, shifts its right weight for the upper-triangular subgroup by
-the constant vector `m`. -/
+/-- *Twisting by the determinant.* Multiplying a function on $`\operatorname{GL}_n` by the power
+$`\det^m` of the determinant, for an integer {lean}`m`, shifts its right weight for the
+upper-triangular subgroup by the constant vector {lean}`m`. -/
 theorem mul_determinantGroupLike_zpow_mem_rightWeightSubcomodule_iff (d : Fin n → ℤ) (m : ℤ)
     {f : GeneralLinear.coordinateHopfAlgebra R n} :
     f * ((determinantGroupLike R n ^ m : GroupLike R (GeneralLinear.coordinateHopfAlgebra R n)) :
@@ -196,10 +204,10 @@ theorem mul_determinantGroupLike_zpow_mem_rightWeightSubcomodule_iff (d : Fin n 
 
 variable {R n}
 
-/-- **Functions of a right weight on matrices.** A function `f` on `GLₙ` of right weight `χ`, for
-a character `χ` of the upper-triangular subgroup, satisfies `f(g b) = f(g) χ(b)` for every point
-`g` of `GLₙ` and every invertible upper-triangular matrix `b`, with values in a commutative
-`R`-algebra. -/
+/-- *Functions of a right weight on matrices.* A function {lean}`f` on $`\operatorname{GL}_n` of
+right weight {lean}`χ`, for a character {lean}`χ` of the upper-triangular subgroup, satisfies
+$`f(g b) = f(g) \chi(b)` for every point {lean}`g` of $`\operatorname{GL}_n` and every invertible
+upper-triangular matrix {lean}`b`, with values in a commutative {lean}`R`-algebra. -/
 theorem ofConv_mul_of_mem_rightWeightSubcomodule {χ : GroupLike R (coordinateHopfAlgebra R n)}
     {f : GeneralLinear.coordinateHopfAlgebra R n}
     (hf : f ∈ χ.rightWeightSubcomodule (coordinateMap R n).hom) {A : Type w} [CommRing A]

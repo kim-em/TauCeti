@@ -9,16 +9,17 @@ public import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Basic
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Basic
 public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Image factorizations of commutative Hopf-algebra morphisms over a field
 
-For a morphism `f : H ⟶ K` of commutative Hopf algebras over a field, this file packages the
-canonical factorization through the quotient by its kernel Hopf ideal:
+For a morphism $`f : H \longrightarrow K` of commutative Hopf algebras over a field, this file
+packages the canonical factorization through the quotient by its kernel Hopf ideal:
 
-```text
-H ⟶ H / ker f ⟶ K
-```
+$$`H \longrightarrow H / \ker f \longrightarrow K`
 
 The first morphism is surjective and an epimorphism, while the second is injective and a
 monomorphism. Geometrically, this quotient-by-the-ring-kernel construction motivates the
@@ -27,18 +28,22 @@ that geometric compatibility is not formalized here.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.image`: the quotient Hopf algebra by the kernel of a morphism.
-* `TauCeti.CommHopfAlgCat.mkImage`: the quotient morphism onto the image quotient.
-* `TauCeti.CommHopfAlgCat.imageι`: the injective factor from the image quotient.
-* `TauCeti.CommHopfAlgCat.mkImage_comp_imageι`: the factorization identity.
+* {forward}`TauCeti.CommHopfAlgCat.image`: the quotient Hopf algebra by the kernel of a morphism.
+* {forward}`TauCeti.CommHopfAlgCat.mkImage`: the quotient morphism onto the image quotient.
+* {forward}`TauCeti.CommHopfAlgCat.imageι`: the injective factor from the image quotient.
+* {forward}`TauCeti.CommHopfAlgCat.mkImage_comp_imageι`: the factorization identity.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §5.a.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §§15--16.
-* Mathlib's `AlgebraicGeometry.specTargetImage`, `specTargetImageRingHom`, and
-  `specTargetImageFactorization` in `Mathlib.AlgebraicGeometry.AffineScheme`, whose affine
-  scheme-theoretic image construction this Hopf-level quotient factorization mirrors.
+* J. S. Milne, _Algebraic Groups_ (2017), §5.a.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §§15--16.
+* Mathlib's
+  {name (scope := "Mathlib.AlgebraicGeometry.AffineScheme")}`AlgebraicGeometry.specTargetImage`,
+  {name (scope := "Mathlib.AlgebraicGeometry.AffineScheme")}`AlgebraicGeometry.specTargetImageRingHom`,
+  and
+  {name (scope := "Mathlib.AlgebraicGeometry.AffineScheme")}`AlgebraicGeometry.specTargetImageFactorization`
+  in {module -checked}`Mathlib.AlgebraicGeometry.AffineScheme`, whose affine scheme-theoretic image
+  construction this Hopf-level quotient factorization mirrors.
 -/
 
 public section

@@ -11,26 +11,28 @@ public import TauCeti.LinearAlgebra.Matrix.Exponential.Polynomial
 public import TauCeti.Algebra.AlgebraicGroup.OneParameter.Basic
 import TauCeti.Algebra.Group.ForwardDiff
 
+set_option doc.verso true
+
 /-!
 # Polynomial one-parameter subgroups through unipotent matrices
 
-Over a rational algebra, a nilpotent matrix `X` defines the polynomial one-parameter subgroup
-`t ↦ exp(tX)`. Over a rational ring, if `exp X` belongs to a closed subgroup of
-`GLₙ`, the whole polynomial curve factors through that subgroup. In particular, for a unipotent
-matrix `g` in a closed subgroup, the curve `t ↦ exp(t log g)` remains in the subgroup, even on
-points valued in nonreduced algebras.
+Over a rational algebra, a nilpotent matrix $`X` defines the polynomial one-parameter subgroup
+$`t \mapsto \exp(tX)`. Over a rational ring, if $`\exp X` belongs to a closed subgroup of
+$`\operatorname{GL}_n`, the whole polynomial curve factors through that subgroup. In particular, for
+a unipotent matrix $`g` in a closed subgroup, the curve $`t \mapsto \exp(t \log g)` remains in the
+subgroup, even on points valued in nonreduced algebras.
 
-The restriction is scheme-theoretic: every element of the subgroup's defining Hopf ideal is
-sent to the zero polynomial. Natural-number parameters give powers of `exp X`, so each
-pulled-back equation vanishes at every natural number, and over a rational ring such a polynomial
-is zero (`Polynomial.eq_zero_of_eval_natCast_eq_zero`). No smoothness, connectedness or reducedness
-assumption on the subgroup is required. This is the polynomial-curve input to showing that
-`log g` belongs to its tangent Lie algebra.
+The restriction is scheme-theoretic: every element of the subgroup's defining Hopf ideal is sent to
+the zero polynomial. Natural-number parameters give powers of $`\exp X`, so each pulled-back
+equation vanishes at every natural number, and over a rational ring such a polynomial is zero
+({name}`Polynomial.eq_zero_of_eval_natCast_eq_zero`). No smoothness, connectedness or reducedness
+assumption on the subgroup is required. This is the polynomial-curve input to showing that $`\log g`
+belongs to its tangent Lie algebra.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §17.
-* The finite exponential and logarithm are `IsNilpotent.exp` and `IsNilpotent.log`.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §17.
+* The finite exponential and logarithm are {name}`IsNilpotent.exp` and {name}`IsNilpotent.log`.
 -/
 
 public section
@@ -80,8 +82,8 @@ universe u v
 variable {R : Type u} [CommRing R] [Algebra ℚ R] (n : ℕ)
 variable {X : Matrix (Fin n) (Fin n) R}
 
-/-- The polynomial coordinate map of the curve `t ↦ exp(tX)`.
-Its direction is opposite to the morphism from the affine line into `GLₙ`. -/
+/-- The polynomial coordinate map of the curve $`t \mapsto \exp(tX)`.
+Its direction is opposite to the morphism from the affine line into $`\operatorname{GL}_n`. -/
 noncomputable def nilpotentOneParameterCoordinateMap (hX : IsNilpotent X) :
     coordinateHopfAlgebra R n →ₐ[R] R[X] :=
   (generalLinearToPoint n
@@ -110,7 +112,8 @@ theorem nilpotentOneParameterCoordinateMap_apply_X (hX : IsNilpotent X) (i j : F
     (coe_expSMulHom R[X] (hX.map Polynomial.C.mapMatrix)
       (Multiplicative.ofAdd Polynomial.X))
 
-/-- Evaluating the polynomial curve at `t` gives the corresponding one-parameter-group value. -/
+/-- Evaluating the polynomial curve at {lean}`t` gives the corresponding one-parameter-group value.
+-/
 @[simp]
 theorem aeval_comp_nilpotentOneParameterCoordinateMap (hX : IsNilpotent X) (t : R) :
     (Polynomial.aeval t).comp (nilpotentOneParameterCoordinateMap n hX) =
@@ -120,7 +123,7 @@ theorem aeval_comp_nilpotentOneParameterCoordinateMap (hX : IsNilpotent X) (t : 
     Matrix.GeneralLinearGroup.map_aeval_expSMulHom hX t, toConv_ofConv]
   simp only [Algebra.algebraMap_self, RingHom.mapMatrix_id, RingHom.id_apply]
 
-/-- The polynomial curve `t ↦ exp(tX)` passes through the identity at `t = 0`. -/
+/-- The polynomial curve $`t \mapsto \exp(tX)` passes through the identity at $`t = 0`. -/
 theorem aeval_zero_comp_nilpotentOneParameterCoordinateMap (hX : IsNilpotent X) :
     (Polynomial.aeval (0 : R)).comp (nilpotentOneParameterCoordinateMap n hX) =
       Bialgebra.counitAlgHom R (coordinateHopfAlgebra R n) := by
@@ -138,8 +141,9 @@ theorem aeval_comp_nilpotentOneParameterCoordinateMap_add (hX : IsNilpotent X) (
   simp only [aeval_comp_nilpotentOneParameterCoordinateMap, toConv_ofConv]
   simp only [← pointsMulEquiv_symm_apply, ← map_mul, ← ofAdd_add]
 
-/-- A polynomial one-parameter subgroup of `GLₙ` through a unipotent matrix `g` is the
-finite exponential curve of `log g`. The conclusion identifies regular maps, not only points. -/
+/-- A polynomial one-parameter subgroup of $`\operatorname{GL}_n` through a unipotent matrix
+{lean}`g` is the finite exponential curve of $`\log g`. The conclusion identifies regular maps, not
+only points. -/
 theorem eq_nilpotentOneParameterCoordinateMap_log
     (γ : coordinateHopfAlgebra R n →ₐ[R] R[X])
     (hγ : ∀ s t : R, toConv ((Polynomial.aeval (s + t)).comp γ) =
@@ -183,9 +187,9 @@ theorem expSMulHom_ofAdd_X_mem_hopfIdealPointsSubgroup
   simpa only [Polynomial.aeval_def, Polynomial.eval₂_id, Algebra.algebraMap_self,
     AlgHom.comp_apply, pointsMulEquiv_symm_apply] using heval.trans hm
 
-/-- Every algebra-valued parameter of `t ↦ exp(t log g)` stays in a closed subgroup containing
-the unipotent point `g`. The value algebra may be nonreduced; a rational algebra structure
-can always be induced from the base using `Algebra.compHom`. -/
+/-- Every algebra-valued parameter of $`t \mapsto \exp(t \log g)` stays in a closed subgroup
+containing the unipotent point {lean}`g`. The value algebra may be nonreduced; a rational algebra
+structure can always be induced from the base using {name}`Algebra.compHom`. -/
 theorem expSMulHom_log_mem_hopfIdealPointsSubgroup
     (I : HopfIdeal R (coordinateHopfAlgebra R n))
     (g : Matrix.GeneralLinearGroup (Fin n) R)

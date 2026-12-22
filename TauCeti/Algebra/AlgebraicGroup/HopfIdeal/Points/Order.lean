@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Order of Hopf-ideal quotient point subgroups
 
-A Hopf ideal `I` cuts out, on every value algebra `A`, the subgroup of ambient points
-`H(A)` which vanish on `I`. This file records the elementary order behavior of this
-construction: if `I ≤ J`, then every point which kills `J` also kills `I`, so the subgroup
-cut out by `J` is contained in the subgroup cut out by `I`.
+A Hopf ideal $`I` cuts out, on every value algebra $`A`, the subgroup of ambient points
+$`H(A)` which vanish on $`I`. This file records the elementary order behavior of this
+construction: if $`I \le J`, then every point which kills $`J` also kills $`I`, so the subgroup
+cut out by $`J` is contained in the subgroup cut out by $`I`.
 
 This is the point-level order bookkeeping for the correspondence between Hopf ideals and closed
 subgroup schemes. Larger Hopf ideals correspond contravariantly to smaller closed subgroup functors,
@@ -22,28 +25,30 @@ on all value algebras recovers the ideal inclusion, including infinitesimal stru
 
 ## Main declarations
 
-* `CommHopfAlgCat.quotientPointsSubgroup_antitone`: the cut-out point subgroup is antitone in
-  the Hopf ideal.
-* `HopfIdeal.le_iff_forall_quotientPointsSubgroup_le`: recover ideal inclusion from point
-  subgroup inclusion on all value algebras.
-* `HopfIdeal.eq_of_forall_quotientPointsSubgroup_eq`: recover ideal equality from point
-  subgroup equality on all value algebras.
-* `HopfIdeal.inv_mem_comapOfSurjective_iff` and
-  `HopfIdeal.comapOfSurjective_eq_iff_forall_mem_quotientPointsSubgroup`: the inverse image of a
-  Hopf ideal along an isomorphism, on elements and tested on points.
-* `CommHopfAlgCat.quotientPointsSubgroup_sup` and `CommHopfAlgCat.quotientPointsSubgroup_iSup`:
-  the point subgroup cut out by a join or indexed supremum of Hopf ideals is the intersection of
-  the point subgroups cut out by the joinands.
-* `CommHopfAlgCat.quotientPointsSubgroupInclusion`: the bundled natural inclusion between
-  subgroup functors induced by `I ≤ J`.
-* `CommHopfAlgCat.mapQuotientPointsSubgroup_inclusion_apply`: these inclusions commute with
-  post-composition in the value algebra.
+* {forward (full := TauCeti.CommHopfAlgCat.quotientPointsSubgroup_antitone)}`CommHopfAlgCat.quotientPointsSubgroup_antitone`:
+  the cut-out point subgroup is antitone in the Hopf ideal.
+* {forward (full := TauCeti.HopfIdeal.le_iff_forall_quotientPointsSubgroup_le)}`HopfIdeal.le_iff_forall_quotientPointsSubgroup_le`:
+  recover ideal inclusion from point subgroup inclusion on all value algebras.
+* {forward (full := TauCeti.HopfIdeal.eq_of_forall_quotientPointsSubgroup_eq)}`HopfIdeal.eq_of_forall_quotientPointsSubgroup_eq`:
+  recover ideal equality from point subgroup equality on all value algebras.
+* {forward (full := TauCeti.HopfIdeal.inv_mem_comapOfSurjective_iff)}`HopfIdeal.inv_mem_comapOfSurjective_iff`
+  and
+  {forward (full := TauCeti.HopfIdeal.comapOfSurjective_eq_iff_forall_mem_quotientPointsSubgroup)}`HopfIdeal.comapOfSurjective_eq_iff_forall_mem_quotientPointsSubgroup`:
+  the inverse image of a Hopf ideal along an isomorphism, on elements and tested on points.
+* {forward (full := TauCeti.CommHopfAlgCat.quotientPointsSubgroup_sup)}`CommHopfAlgCat.quotientPointsSubgroup_sup`
+  and {forward}`CommHopfAlgCat.quotientPointsSubgroup_iSup`: the point subgroup cut out by a join or
+  indexed supremum of Hopf ideals is the intersection of the point subgroups cut out by the
+  joinands.
+* {forward (full := TauCeti.CommHopfAlgCat.quotientPointsSubgroupInclusion)}`CommHopfAlgCat.quotientPointsSubgroupInclusion`:
+  the bundled natural inclusion between subgroup functors induced by $`I \le J`.
+* {forward (full := TauCeti.CommHopfAlgCat.mapQuotientPointsSubgroup_inclusion_apply)}`CommHopfAlgCat.mapQuotientPointsSubgroup_inclusion_apply`:
+  these inclusions commute with post-composition in the value algebra.
 
 ## References
 
 This uses the vanishing characterization of quotient points from
-`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Basic` and the naturality API from
-`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Naturality`.
+{module}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Basic` and the naturality API from
+{module}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Naturality`.
 -/
 
 public section
@@ -68,8 +73,8 @@ theorem quotientPointsSubgroup_antitone (H : _root_.CommHopfAlgCat.{v} R)
   intro h hh
   exact hg h (hIJ hh)
 
-/-- If `I ≤ J`, then the point subgroup cut out by `J` is contained in the point subgroup
-cut out by `I`. -/
+/-- If $`I \le J`, then the point subgroup cut out by {lean}`J` is contained in the point subgroup
+cut out by {lean}`I`. -/
 theorem quotientPointsSubgroup_le_of_le (H : _root_.CommHopfAlgCat.{v} R)
     {I J : HopfIdeal R H} (hIJ : I ≤ J) (A : CommAlgCat.{w} R) :
     quotientPointsSubgroup H J A ≤ quotientPointsSubgroup H I A :=
@@ -100,8 +105,9 @@ theorem _root_.TauCeti.HopfIdeal.eq_of_forall_quotientPointsSubgroup_eq
     ((I.le_iff_forall_quotientPointsSubgroup_le J).mpr fun A ↦ (h A).ge)
     ((J.le_iff_forall_quotientPointsSubgroup_le I).mpr fun A ↦ (h A).le)
 
-/-- **Inverse images along an isomorphism.** For an isomorphism `e : H' ≅ H` of commutative Hopf
-algebras, `e⁻¹ x` lies in the inverse image of `I` under `e` exactly when `x` lies in `I`. -/
+/-- *Inverse images along an isomorphism.* For an isomorphism $`e : H' \cong H` of commutative Hopf
+algebras, $`e^{-1} x` lies in the inverse image of {lean}`I` under {lean}`e` exactly when {lean}`x`
+lies in {lean}`I`. -/
 theorem _root_.TauCeti.HopfIdeal.inv_mem_comapOfSurjective_iff
     {H H' : _root_.CommHopfAlgCat.{v} R} (e : H' ≅ H) {I : HopfIdeal R H} {x : H} :
     e.inv.hom x ∈ I.comapOfSurjective e.hom.hom (ConcreteCategory.bijective_of_isIso e.hom).2 ↔
@@ -109,10 +115,11 @@ theorem _root_.TauCeti.HopfIdeal.inv_mem_comapOfSurjective_iff
   rw [HopfIdeal.mem_comapOfSurjective]
   exact iff_of_eq (congrArg (· ∈ I) (e.inv_hom_id_apply x))
 
-/-- **Inverse images along an isomorphism, on points.** For an isomorphism `e : H' ≅ H` of
-commutative Hopf algebras, `I'` is the inverse image of `I` under `e` exactly when, over every
-value algebra, a point `g` of `G = Spec H` lies in the closed subgroup cut out by `I` if and only
-if its image `g ∘ e` lies in the closed subgroup cut out by `I'`. -/
+/-- *Inverse images along an isomorphism, on points.* For an isomorphism $`e : H' \cong H` of
+commutative Hopf algebras, {lean}`I'` is the inverse image of {lean}`I` under {lean}`e` exactly
+when, over every value algebra, a point $`g` of $`G = \operatorname{Spec} H` lies in the closed
+subgroup cut out by {lean}`I` if and only if its image $`g \circ e` lies in the closed subgroup cut
+out by {lean}`I'`. -/
 theorem _root_.TauCeti.HopfIdeal.comapOfSurjective_eq_iff_forall_mem_quotientPointsSubgroup
     {H H' : _root_.CommHopfAlgCat.{v} R} (e : H' ≅ H) (I : HopfIdeal R H) (I' : HopfIdeal R H') :
     I.comapOfSurjective e.hom.hom (ConcreteCategory.bijective_of_isIso e.hom).2 = I' ↔
@@ -135,7 +142,7 @@ theorem _root_.TauCeti.HopfIdeal.comapOfSurjective_eq_iff_forall_mem_quotientPoi
     simp
   rw [hx, key, ← h]
 
-/-- Rewriting form of `quotientPointsSubgroup_le_of_le` as a membership implication. -/
+/-- Rewriting form of {name}`quotientPointsSubgroup_le_of_le` as a membership implication. -/
 theorem mem_quotientPointsSubgroup_of_le (H : _root_.CommHopfAlgCat.{v} R)
     {I J : HopfIdeal R H} (hIJ : I ≤ J) (A : CommAlgCat.{w} R)
     {g : HopfAlgebra.points (R := R) (H := H) A}
@@ -143,7 +150,7 @@ theorem mem_quotientPointsSubgroup_of_le (H : _root_.CommHopfAlgCat.{v} R)
     g ∈ quotientPointsSubgroup H I A :=
   quotientPointsSubgroup_le_of_le H hIJ A hg
 
-/-- If `I = J`, then the point subgroups cut out by `I` and `J` are equal. -/
+/-- If $`I = J`, then the point subgroups cut out by {lean}`I` and {lean}`J` are equal. -/
 theorem quotientPointsSubgroup_eq_of_eq (H : _root_.CommHopfAlgCat.{v} R)
     {I J : HopfIdeal R H} (hIJ : I = J) (A : CommAlgCat.{w} R) :
     quotientPointsSubgroup H I A = quotientPointsSubgroup H J A := by
@@ -165,8 +172,8 @@ theorem quotientPointsSubgroup_bot (H : _root_.CommHopfAlgCat.{v} R)
     rw [HopfIdeal.mem_bot.mp hh, map_zero]
 
 /-- The point subgroup cut out by a join of Hopf ideals is the intersection of the point
-subgroups cut out by the joinands: a point vanishes on `I ⊔ J` exactly when it vanishes on
-`I` and on `J`. -/
+subgroups cut out by the joinands: a point vanishes on $`I \sqcup J` exactly when it vanishes on
+{lean}`I` and on {lean}`J`. -/
 theorem quotientPointsSubgroup_sup (H : _root_.CommHopfAlgCat.{v} R)
     (I J : HopfIdeal R H) (A : CommAlgCat.{w} R) :
     quotientPointsSubgroup H (I ⊔ J) A =
@@ -181,8 +188,9 @@ theorem quotientPointsSubgroup_sup (H : _root_.CommHopfAlgCat.{v} R)
   obtain ⟨y, hy, z, hz, rfl⟩ := HopfIdeal.mem_sup.mp hx
   rw [map_add, hI y hy, hJ z hz, add_zero]
 
-/-- On any commutative `R`-algebra `A`, the group homomorphism underlying `quotientPointsHom` is
-`BialgHom.mapDomain (mkQuotient H I).hom`. -/
+/-- On any commutative {lean}`R`-algebra {lean}`A`, the group homomorphism underlying
+{name}`quotientPointsHom` is
+{lean}`BialgHom.mapDomain (A := A) (_root_.CommHopfAlgCat.mkQuotient H I).hom`. -/
 theorem quotientPointsHom_hom {H : _root_.CommHopfAlgCat.{v} R} (I : HopfIdeal R H)
     (A : CommAlgCat.{w} R) :
     (quotientPointsHom H I A).hom =
@@ -208,7 +216,7 @@ theorem _root_.CommHopfAlgCat.quotientPointsSubgroup_iSup (H : _root_.CommHopfAl
       ((mem_quotientPointsSubgroup_iff H (I i) A g).mp (hg i) x (HopfIdeal.mem_toIdeal.mp hx))
   exact fun x hx ↦ RingHom.mem_ker.mp (hle (HopfIdeal.mem_toIdeal.mpr hx))
 
-/-- The subgroup inclusions associated to `I ≤ J` commute with maps of value algebras. -/
+/-- The subgroup inclusions associated to $`I \le J` commute with maps of value algebras. -/
 @[simp]
 theorem mapQuotientPointsSubgroup_inclusion_apply
     (H : _root_.CommHopfAlgCat.{v} R) {I J : HopfIdeal R H} (hIJ : I ≤ J)
@@ -221,7 +229,7 @@ theorem mapQuotientPointsSubgroup_inclusion_apply
   rw [coe_mapQuotientPointsSubgroup_apply, Subgroup.coe_inclusion, Subgroup.coe_inclusion,
     coe_mapQuotientPointsSubgroup_apply]
 
-/-- The natural inclusion of subgroup functors associated to `I ≤ J`. -/
+/-- The natural inclusion of subgroup functors associated to $`I \le J`. -/
 @[expose] noncomputable def quotientPointsSubgroupInclusion
     (H : _root_.CommHopfAlgCat.{v} R) {I J : HopfIdeal R H} (hIJ : I ≤ J) :
     quotientPointsSubgroupFunctor (R := R) H J ⟶
@@ -235,7 +243,7 @@ theorem mapQuotientPointsSubgroup_inclusion_apply
     intro g
     exact mapQuotientPointsSubgroup_inclusion_apply H hIJ χ g
 
-/-- The component of `quotientPointsSubgroupInclusion` is the subgroup inclusion. -/
+/-- The component of {name}`quotientPointsSubgroupInclusion` is the subgroup inclusion. -/
 @[simp]
 lemma quotientPointsSubgroupInclusion_app
     (H : _root_.CommHopfAlgCat.{v} R) {I J : HopfIdeal R H} (hIJ : I ≤ J)

@@ -10,34 +10,38 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Conjugation
 import Mathlib.RingTheory.FiniteStability
 import TauCeti.RingTheory.FiniteType.PointSeparation
 import TauCeti.RingTheory.FiniteType.Tensor.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normality of reduced closed subgroups from rational points
 
-Over an algebraically closed field `k`, let `H` be a reduced finite-type commutative Hopf algebra
-and `I` a Hopf ideal with reduced quotient. Then the closed subgroup cut out by `I` is normal as
+Over an algebraically closed field $`k`, let $`H` be a reduced finite-type commutative Hopf algebra
+and $`I` a Hopf ideal with reduced quotient. Then the closed subgroup cut out by $`I` is normal as
 soon as conjugation by every rational point preserves it.
 
-Normality asks that the coordinate conjugation `c♯ : H → H ⊗ H` send `I` into `H ⊗ I`, the
-kernel of `H ⊗ H → H ⊗ (H ⧸ I)`. The algebra `H ⊗ (H ⧸ I)` is reduced and of finite type, so an
-element of it vanishes once it vanishes at every rational point. A rational point of
-`H ⊗ (H ⧸ I)` is a pair `(g, h)` with `h` a point of the subgroup, and evaluating `c♯ x` at it
-gives `x (g h g⁻¹)`. That value is zero for `x ∈ I` when conjugation by `g` preserves `I`.
+Normality asks that the coordinate conjugation $`c^\sharp : H \to H \otimes H` send $`I` into
+$`H \otimes I`, the kernel of $`H \otimes H \to H \otimes (H / I)`. The algebra $`H \otimes (H / I)`
+is reduced and of finite type, so an element of it vanishes once it vanishes at every rational
+point. A rational point of $`H \otimes (H / I)` is a pair $`(g, h)` with $`h` a point of the
+subgroup, and evaluating $`c^\sharp(x)` at it gives $`x(g h g^{-1})`. That value is zero for
+$`x \in I` when conjugation by $`g` preserves $`I`.
 
 Without reducedness the criterion fails: rational points do not see infinitesimal structure.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.isNormal_of_forall_le_conjugate`: stability under conjugation by rational
-  points gives normality.
-* `TauCeti.HopfIdeal.isNormal_iff_forall_le_conjugate`: the resulting characterization of
+* {forward}`TauCeti.HopfIdeal.isNormal_of_forall_le_conjugate`: stability under conjugation by
+  rational points gives normality.
+* {forward}`TauCeti.HopfIdeal.isNormal_iff_forall_le_conjugate`: the resulting characterization of
   normal reduced closed subgroups.
-* `TauCeti.HopfIdeal.IsNormal.comapOfSurjective_of_forall_iso`: a reduced characteristic
+* {forward}`TauCeti.HopfIdeal.IsNormal.comapOfSurjective_of_forall_iso`: a reduced characteristic
   closed subgroup of a normal closed subgroup is normal in the ambient group.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §1.d, for the rational points of reduced algebraic
+* J. S. Milne, _Algebraic Groups_ (2017), §1.d, for the rational points of reduced algebraic
   schemes, and §3.5, for normal closed subgroups.
 -/
 
@@ -54,7 +58,7 @@ universe u v
 variable {k : Type u} [Field k] [IsAlgClosed k]
 variable {H : Type v} [CommRing H] [HopfAlgebra k H] [Algebra.FiniteType k H] [IsReduced H]
 
-/-- **Normality from rational points.** Over an algebraically closed field, a reduced closed
+/-- *Normality from rational points.* Over an algebraically closed field, a reduced closed
 subgroup of a reduced finite-type affine group is normal when conjugation by every rational
 point maps it into itself. -/
 theorem isNormal_of_forall_le_conjugate (I : HopfIdeal k H) [IsReduced (H ⧸ I.toIdeal)]

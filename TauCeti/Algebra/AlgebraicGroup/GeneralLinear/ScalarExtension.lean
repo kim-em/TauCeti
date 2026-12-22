@@ -10,36 +10,41 @@ public import Mathlib.Algebra.Category.Grp.Basic
 public import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 public import Mathlib.RingTheory.Flat.Basic
 public import TauCeti.LinearAlgebra.End.ScalarExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Automorphisms of scalar extensions
 
-For a module `V` over a commutative ring `R`, this file packages
+For a module $`V` over a commutative ring $`R`, this file packages
 
-`A ↦ Autₐ(A ⊗[R] V)`
+$`A \mapsto \operatorname{Aut}_a(A \otimes_{R} V)`
 
-as a functor from commutative `R`-algebras to groups. A morphism `φ : A ⟶ B` acts by base change of
-the automorphism, `Module.End.mapValueGL`; this file only indexes that operation by the
-bundled category of commutative algebras and packages the result as a functor.
+as a functor from commutative $`R`-algebras to groups. A morphism $`\varphi : A \longrightarrow B`
+acts by base change of the automorphism, {name}`Module.End.mapValueGL`; this file only indexes that
+operation by the bundled category of commutative algebras and packages the result as a functor.
 
-The public characterization uses the canonical map `A ⊗[R] V → B ⊗[R] V`. Scalar
+The public characterization uses the canonical map $`A \otimes_{R} V \to B \otimes_{R} V`. Scalar
 extension of an automorphism commutes with this map, and its value on a pure tensor is consequently
-determined by the original automorphism on `1 ⊗ₜ v`.
+determined by the original automorphism on $`1 \otimes v`.
 
 No finiteness, freeness, projectivity, flatness, or nontriviality hypothesis is used. In particular,
 the construction includes zero rings and the zero module. This is only the fixed-module
-automorphism functor; no representability or functoriality in `V` is asserted.
+automorphism functor; no representability or functoriality in $`V` is asserted.
 
 ## Main declarations
 
-* `GeneralLinear.scalarExtensionAutomorphisms`: the automorphism group at a value algebra.
-* `GeneralLinear.mapScalarExtensionAutomorphisms`: extension of automorphisms along a value-algebra
-  morphism.
-* `GeneralLinear.scalarExtensionAutomorphismsFunctor`: the resulting group-valued functor.
+* {forward (full := TauCeti.GeneralLinear.scalarExtensionAutomorphisms)}`GeneralLinear.scalarExtensionAutomorphisms`:
+  the automorphism group at a value algebra.
+* {forward (full := TauCeti.GeneralLinear.mapScalarExtensionAutomorphisms)}`GeneralLinear.mapScalarExtensionAutomorphisms`:
+  extension of automorphisms along a value-algebra morphism.
+* {forward (full := TauCeti.GeneralLinear.scalarExtensionAutomorphismsFunctor)}`GeneralLinear.scalarExtensionAutomorphismsFunctor`:
+  the resulting group-valued functor.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §2.8 and Chapter 4(a).
+* J. S. Milne, _Algebraic Groups_ (2017), §2.8 and Chapter 4(a).
 * The Stacks Project, Tags [00CV](https://stacks.math.columbia.edu/tag/00CV) and
   [05G3](https://stacks.math.columbia.edu/tag/05G3).
 -/
@@ -58,7 +63,7 @@ universe u v w
 variable {R : Type u} [CommRing R]
 variable {V : Type v} [AddCommMonoid V] [Module R V]
 
-/-- The group of linear automorphisms of the scalar extension `A ⊗[R] V`. -/
+/-- The group of linear automorphisms of the scalar extension $`A \otimes_{R} V`. -/
 abbrev scalarExtensionAutomorphisms (A : CommAlgCat.{w} R) :
     GrpCat.{max v w} :=
   GrpCat.of (LinearMap.GeneralLinearGroup A (A ⊗[R] V))
@@ -117,7 +122,7 @@ lemma scalarExtensionMap_smul {A B : CommAlgCat.{w} R} (φ : A ⟶ B)
 
 /-- Extend a scalar-extension automorphism along a morphism of value algebras.
 
-This is `Module.End.mapValueGL` at the underlying algebra morphism, bundled as a morphism of
+This is {name}`Module.End.mapValueGL` at the underlying algebra morphism, bundled as a morphism of
 groups; all of its computation rules come from there. -/
 noncomputable def mapScalarExtensionAutomorphisms
     {A B : CommAlgCat.{w} R} (φ : A ⟶ B) :
@@ -156,8 +161,8 @@ lemma mapScalarExtensionAutomorphisms_apply_scalarExtensionMap
   rw [val_mapScalarExtensionAutomorphisms, scalarExtensionMap,
     Module.End.mapValue_rTensor_apply]
 
-/-- A target automorphism that intertwines the canonical map with `g` is the scalar extension of
-`g`. -/
+/-- A target automorphism that intertwines the canonical map with {lean}`g` is the scalar extension
+of {lean}`g`. -/
 lemma eq_mapScalarExtensionAutomorphisms_of_apply_scalarExtensionMap_eq
     {A B : CommAlgCat.{w} R} (φ : A ⟶ B)
     (g : scalarExtensionAutomorphisms (V := V) A)
@@ -171,8 +176,8 @@ lemma eq_mapScalarExtensionAutomorphisms_of_apply_scalarExtensionMap_eq
     (h : Module.End B (B ⊗[R] V)) (LinearMap.ext h_apply)
 
 /-- Extension of automorphisms is injective as soon as the canonical map between scalar extensions
-is. An automorphism of `A ⊗[R] V` is determined by its values on the pure tensors `1 ⊗ v`, and
-those values are recorded faithfully by the canonical map. -/
+is. An automorphism of $`A \otimes_{R} V` is determined by its values on the pure tensors
+$`1 \otimes v`, and those values are recorded faithfully by the canonical map. -/
 lemma mapScalarExtensionAutomorphisms_injective
     {A B : CommAlgCat.{w} R} (φ : A ⟶ B)
     (hφ : Function.Injective (scalarExtensionMap (V := V) φ)) :
@@ -205,7 +210,7 @@ lemma mapScalarExtensionAutomorphisms_comp
     ← val_mapScalarExtensionAutomorphisms, ← val_mapScalarExtensionAutomorphisms]
   simp only [GrpCat.hom_comp, MonoidHom.coe_comp, Function.comp_apply]
 
-/-- The group-valued functor of linear automorphisms of scalar extensions of `V`. -/
+/-- The group-valued functor of linear automorphisms of scalar extensions of {lean}`V`. -/
 -- `@[expose]` matches `HopfAlgebra.pointsFunctor`: natural transformations out of
 -- either functor need the object part to unfold cross-module.
 @[expose] noncomputable def scalarExtensionAutomorphismsFunctor :

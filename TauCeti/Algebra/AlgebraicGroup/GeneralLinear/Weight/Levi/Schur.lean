@@ -11,19 +11,22 @@ public import TauCeti.RingTheory.MvPolynomial.Evaluation.Dual
 
 import TauCeti.LinearAlgebra.Matrix.MvPolynomial.Basic
 
+set_option doc.verso true
+
 /-!
 # The Schur map for a weight Levi
 
-The entries of the `d`-fold Kronecker power of the generic block-diagonal matrix are
-homogeneous of degree `d` in the ambient matrix coordinates. Applying a linear functional
+The entries of the $`d`-fold Kronecker power of the generic block-diagonal matrix are
+homogeneous of degree $`d` in the ambient matrix coordinates. Applying a linear functional
 on that homogeneous component to these entries gives the Schur map. Over a local ring
-with residue field of size at least `d + Fintype.card n`, where `n` indexes the matrix,
+with residue field of size at least $`d + \operatorname{card}(n)`, where $`n` indexes the matrix,
 Kronecker powers of the invertible block-diagonal matrices span its image, even after
 mapping the matrices to another coefficient ring.
 
-This is the block-diagonal version of the spanning argument in Benson and Doty,
-*Schur–Weyl duality over finite fields*, and corresponds to
-`New.Average.eq_top_of_schurMap_eq_leviMonomialValues` in lsernau/grh-lean at `72fead1`.
+This is the block-diagonal version of the spanning argument in Benson and Doty, _Schur–Weyl duality
+over finite fields_, and corresponds to the source's spanning theorem for the Schur map and Levi
+monomial values in lsernau/grh-lean at commit
+[72fead1](https://github.com/lsernau/grh-lean/commit/72fead1).
 -/
 
 public noncomputable section
@@ -42,7 +45,7 @@ private theorem rename_kroneckerPower_mem_homogeneousSubmodule (w : n → α) (a
   simpa using (weightLeviPolynomialGenericMatrix R w).isHomogeneous_kroneckerPower
     (isHomogeneous_weightLeviPolynomialGenericMatrix w) a b
 
-/-- Apply a functional on the degree-`d` polynomials in all matrix entries to the entries of
+/-- Apply a functional on the degree-{lean}`d` polynomials in all matrix entries to the entries of
 the generic block-diagonal Kronecker power. -/
 def blockSchurMap (w : n → α) (d : ℕ) :
     Module.Dual R (homogeneousSubmodule (n × n) R d) →ₗ[R] Matrix (Fin d → n) (Fin d → n) R where
@@ -106,9 +109,9 @@ private theorem range_blockSchurMap_aeval (w : n → α) (ι : W →+* R) (d : �
     · simpa only [eval_rename, hy] using z.property
     · rw [hy, hz]
 
-/-- If the residue field of `W` has at least `d + Fintype.card n` elements, a submodule containing
-every form whose Schur image is a Kronecker power of a Levi matrix mapped along `ι` is the
-whole dual of the degree-`d` polynomials in the ambient matrix entries. -/
+/-- If the residue field of {lean}`W` has at least {lean}`d + Fintype.card n` elements, a submodule
+containing every form whose Schur image is a Kronecker power of a Levi matrix mapped along {lean}`ι`
+is the whole dual of the degree-{lean}`d` polynomials in the ambient matrix entries. -/
 theorem eq_top_of_blockSchurMap_eq_kroneckerPower_leviSubgroup [IsLocalRing W]
     (w : n → α) (ι : W →+* R)
     (hcard : ((d + Fintype.card n : ℕ) : Cardinal) ≤ Cardinal.mk (IsLocalRing.ResidueField W))
@@ -132,8 +135,9 @@ theorem eq_top_of_blockSchurMap_eq_kroneckerPower_leviSubgroup [IsLocalRing W]
   obtain ⟨g, hg⟩ := hrange.le (Set.mem_range_self y)
   exact hS _ g hg.symm
 
-/-- Over a local ring `W` with residue field of size at least `d + Fintype.card n`, the `d`-fold
-Kronecker powers of Levi matrices, mapped along `ι`, span the image of the block Schur map. -/
+/-- Over a local ring {lean}`W` with residue field of size at least {lean}`d + Fintype.card n`, the
+{lean}`d`-fold Kronecker powers of Levi matrices, mapped along {lean}`ι`, span the image of the
+block Schur map. -/
 theorem span_kroneckerPower_leviSubgroup_eq_range [IsLocalRing W]
     (w : n → α) (ι : W →+* R)
     (hcard : ((d + Fintype.card n : ℕ) : Cardinal) ≤ Cardinal.mk (IsLocalRing.ResidueField W)) :

@@ -9,22 +9,25 @@ public import Mathlib.RingTheory.RingHom.FaithfullyFlat
 public import Mathlib.RingTheory.TensorProduct.Quotient
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Basic
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of scheme-theoretic kernels
 
-The coordinate ring of the kernel of an affine group-scheme morphism is the quotient by
-the kernel Hopf ideal `K·f(H⁺)`. This file identifies it with the base change
-`K ⊗[H] R`, where `K` is an `H`-algebra through `f` and `R` an `H`-algebra through the
-counit: this is Milne's description of the kernel as the fiber of `Spec K → Spec H` over
-the identity point, `O(ker) = O(G) ⊗_{O(G')} R`, over an arbitrary commutative base ring
-and with no flatness hypotheses.
+The coordinate ring of the kernel of an affine group-scheme morphism is the quotient by the kernel
+Hopf ideal $`K\cdot f(H^+)`. This file identifies it with the base change $`K \otimes_{H} R`, where
+$`K` is an $`H`-algebra through $`f` and $`R` an $`H`-algebra through the counit: this is Milne's
+description of the kernel as the fiber of $`\operatorname{Spec} K \to \operatorname{Spec} H` over
+the identity point, $`O(\ker) = O(G) \otimes_{O(G')} R`, over an arbitrary commutative base ring and
+with no flatness hypotheses.
 
 The identification is assembled from Mathlib's
-`Algebra.TensorProduct.quotIdealMapEquivTensorQuot` (right exactness of the tensor
+{name}`Algebra.TensorProduct.quotIdealMapEquivTensorQuot` (right exactness of the tensor
 product) and the first isomorphism theorem for the counit
-(`Ideal.quotientKerAlgEquivOfSurjective`); the two canonical algebra structures are
-introduced with `letI` in the statement, as they are determined by `f` and the counit
+({name}`Ideal.quotientKerAlgEquivOfSurjective`); the two canonical algebra structures are
+introduced with {tactic}`letI` in the statement, as they are determined by $`f` and the counit
 rather than by instance search.
 
 Two consequences of the identification are recorded here: the kernel coordinate ring is
@@ -37,14 +40,14 @@ its infinitesimal structure.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.quotientKernelHopfIdealAlgEquiv`: the `K`-algebra equivalence
-  from the kernel coordinate ring to `K ⊗[H] R`.
-* `TauCeti.CommHopfAlgCat.moduleFinite_quotient_kernelHopfIdeal`: the kernel coordinate
+* {forward}`TauCeti.CommHopfAlgCat.quotientKernelHopfIdealAlgEquiv`: the $`K`-algebra equivalence
+  from the kernel coordinate ring to $`K \otimes_{H} R`.
+* {forward}`TauCeti.CommHopfAlgCat.moduleFinite_quotient_kernelHopfIdeal`: the kernel coordinate
   ring is finite over the base.
-* `TauCeti.CommHopfAlgCat.moduleFaithfullyFlat_quotient_kernelHopfIdeal`: the kernel coordinate
-  ring is faithfully flat over the base.
-* `TauCeti.CommHopfAlgCat.baseChangeHopfIdeal_kernelHopfIdeal`: the kernel Hopf ideal commutes
-  with scalar extension.
+* {forward}`TauCeti.CommHopfAlgCat.moduleFaithfullyFlat_quotient_kernelHopfIdeal`: the kernel
+  coordinate ring is faithfully flat over the base.
+* {forward}`TauCeti.CommHopfAlgCat.baseChangeHopfIdeal_kernelHopfIdeal`: the kernel Hopf ideal
+  commutes with scalar extension.
 -/
 
 public section
@@ -59,9 +62,10 @@ namespace CommHopfAlgCat
 
 variable {R : Type u} [CommRing R] {H K : _root_.CommHopfAlgCat.{v} R}
 
-/-- The coordinate ring of the kernel of an affine group-scheme morphism is the base
-change of the identity point: `K ⧸ K·f(H⁺) ≃ₐ[K] K ⊗[H] R`, with `K` an `H`-algebra
-through `f` and `R` an `H`-algebra through the counit. -/
+/-- The coordinate ring of the kernel of an affine group-scheme morphism is the base change of the
+identity point: the $`K`-algebra isomorphism $`K \mathbin{/} K\cdot f(H^+) \simeq K \otimes_{H} R`,
+with {lean}`K` an {lean}`H`-algebra through {lean}`f` and {lean}`R` an {lean}`H`-algebra through the
+counit. -/
 noncomputable def quotientKernelHopfIdealAlgEquiv (f : H ⟶ K) :
     letI : Algebra ↥H ↥K := f.hom.toAlgHom.toAlgebra
     letI : Algebra ↥H R := (Bialgebra.counitAlgHom R ↥H).toAlgebra
@@ -89,7 +93,7 @@ noncomputable def quotientKernelHopfIdealAlgEquiv (f : H ⟶ K) :
       rfl
     · exact Bialgebra.counit_surjective
 
-/-- The identification sends a quotient representative to its pure tensor against `1`. -/
+/-- The identification sends a quotient representative to its pure tensor against $`1`. -/
 @[simp]
 lemma quotientKernelHopfIdealAlgEquiv_mk (f : H ⟶ K) (k : ↥K) :
     letI : Algebra ↥H ↥K := f.hom.toAlgHom.toAlgebra
@@ -106,7 +110,9 @@ lemma quotientKernelHopfIdealAlgEquiv_mk (f : H ⟶ K) (k : ↥K) :
     Algebra.TensorProduct.congr_apply, AlgEquiv.refl_toAlgHom, map_one,
     Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq]
 
-/-- The inverse of the identification sends `k ⊗ₜ r` to the class of `r`-scaled `k`. -/
+/-- The inverse of the identification sends
+{lean}`letI : Algebra ↥H ↥K := f.hom.toAlgHom.toAlgebra; letI : Algebra ↥H R := (Bialgebra.counitAlgHom R ↥H).toAlgebra; k ⊗ₜ[↥H] r`
+to the class of {lean}`r`-scaled {lean}`k`. -/
 @[simp]
 lemma quotientKernelHopfIdealAlgEquiv_symm_tmul (f : H ⟶ K) (k : ↥K) (r : R) :
     letI : Algebra ↥H ↥K := f.hom.toAlgHom.toAlgebra

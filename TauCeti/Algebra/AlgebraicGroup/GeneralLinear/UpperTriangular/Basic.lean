@@ -10,39 +10,43 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Subgroup
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Parabolic.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Transvection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The upper-triangular subgroup scheme of the general linear group
 
-For a commutative ring `R`, specialize the weight-parabolic construction for `GL_n` to the
-strictly decreasing weights `i ↦ n - 1 - i`. The resulting finite-type closed subgroup scheme
-represents the group of invertible upper-triangular matrices over every commutative `R`-algebra.
-The pointwise identifications are assembled into a natural isomorphism of group-valued functors.
+For a commutative ring $`R`, specialize the weight-parabolic construction for $`\operatorname{GL}_n`
+to the strictly decreasing weights $`i \mapsto n - 1 - i`. The resulting finite-type closed subgroup
+scheme represents the group of invertible upper-triangular matrices over every commutative
+$`R`-algebra. The pointwise identifications are assembled into a natural isomorphism of group-valued
+functors.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.UpperTriangular.groupScheme`: the finite-type closed subgroup scheme of
-  upper-triangular matrices in `GL_n`.
-* `TauCeti.GeneralLinear.UpperTriangular.pointsMulEquiv`: its points over an `R`-algebra `A` are
-  the group `TauCeti.upperTriangularGroup (Fin n) A`.
-* `TauCeti.GeneralLinear.UpperTriangular.definingHopfIdeal_toIdeal_le_ker` and
-  `TauCeti.GeneralLinear.UpperTriangular.definingHopfIdeal_toIdeal_le_ker_of_isUpperTriangular`:
-  a coordinate morphism kills the defining Hopf ideal as soon as it kills the coordinates below
-  the diagonal, equivalently as soon as its tautological matrix point is upper triangular.
-* `TauCeti.GeneralLinear.UpperTriangular.pointsNatIso`: the corresponding natural isomorphism of
-  group-valued functors.
-* `TauCeti.GeneralLinear.UpperTriangular.rootSubgroup`: the positive root subgroup `x_ij` factored
-  through the upper-triangular subgroup scheme for `i < j`.
-* `TauCeti.GeneralLinear.UpperTriangular.rootSubgroup_comp_inclusion`: this factorization recovers
-  the ambient root subgroup of `GL_n`.
+* {forward}`TauCeti.GeneralLinear.UpperTriangular.groupScheme`: the finite-type closed subgroup
+  scheme of upper-triangular matrices in $`\operatorname{GL}_n`.
+* {forward}`TauCeti.GeneralLinear.UpperTriangular.pointsMulEquiv`: its points over an $`R`-algebra
+  $`A` are the group {name}`TauCeti.upperTriangularGroup` of {lean}`Fin` $`n` over $`A`.
+* {forward}`TauCeti.GeneralLinear.UpperTriangular.definingHopfIdeal_toIdeal_le_ker` and
+  {forward}`TauCeti.GeneralLinear.UpperTriangular.definingHopfIdeal_toIdeal_le_ker_of_isUpperTriangular`:
+  a coordinate morphism kills the defining Hopf ideal as soon as it kills the coordinates below the
+  diagonal, equivalently as soon as its tautological matrix point is upper triangular.
+* {forward}`TauCeti.GeneralLinear.UpperTriangular.pointsNatIso`: the corresponding natural
+  isomorphism of group-valued functors.
+* {forward}`TauCeti.GeneralLinear.UpperTriangular.rootSubgroup`: the positive root subgroup
+  $`x_{ij}` factored through the upper-triangular subgroup scheme for $`i < j`.
+* {forward}`TauCeti.GeneralLinear.UpperTriangular.rootSubgroup_comp_inclusion`: this factorization
+  recovers the ambient root subgroup of $`\operatorname{GL}_n`.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, Sections 2.4 and 6.3.
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 12--13.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, Sections 2.4 and 6.3.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 12--13.
 * The quotient-points equivalence and functor proofs follow the pattern of
-  `TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Basic`.
+  {module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Basic`.
 -/
 
 public section
@@ -55,8 +59,8 @@ universe u w w'
 
 variable (R : Type u) [CommRing R] (n : ℕ)
 
-/-- The strictly decreasing weights defining the standard upper-triangular subgroup of `GL_n`.
-The shift makes the rank-two specialization exactly `(1, 0)`. -/
+/-- The strictly decreasing weights defining the standard upper-triangular subgroup of
+$`\operatorname{GL}_n`. The shift makes the rank-two specialization exactly $`(1, 0)`. -/
 def weights : Fin n → ℤ :=
   fun i ↦ (n : ℤ) - 1 - (i : ℤ)
 
@@ -116,7 +120,8 @@ theorem definingHopfIdeal_toIdeal :
 noncomputable abbrev coordinateHopfAlgebra : _root_.CommHopfAlgCat.{u} R :=
   GeneralLinear.weightParabolicCoordinateHopfAlgebra R (weights n)
 
-/-- The quotient coordinate morphism from `O(GL_n)` to the upper-triangular coordinate algebra. -/
+/-- The quotient coordinate morphism from $`O(\operatorname{GL}_n)` to the upper-triangular
+coordinate algebra. -/
 noncomputable abbrev coordinateMap :
     GeneralLinear.coordinateHopfAlgebra R n ⟶ coordinateHopfAlgebra R n :=
   GeneralLinear.weightParabolicCoordinateMap R (weights n)
@@ -138,7 +143,8 @@ theorem groupScheme_def :
       (GeneralLinear.coordinateHopfAlgebra R n) (definingHopfIdeal R n) := by
   rfl
 
-/-- The closed-subgroup inclusion from the upper-triangular group scheme into `GL_n`. -/
+/-- The closed-subgroup inclusion from the upper-triangular group scheme into
+$`\operatorname{GL}_n`. -/
 noncomputable abbrev inclusion : groupScheme R n ⟶ GeneralLinear.groupScheme R n :=
   GeneralLinear.weightParabolicInclusion R (weights n)
 
@@ -155,8 +161,8 @@ theorem finiteTypeCoordinateHopfAlgebra_obj :
 
 section Points
 
-/-- A morphism out of the coordinate algebra of `GL_n` kills the upper-triangular defining Hopf
-ideal as soon as it kills every matrix coordinate strictly below the diagonal. -/
+/-- A morphism out of the coordinate algebra of $`\operatorname{GL}_n` kills the upper-triangular
+defining Hopf ideal as soon as it kills every matrix coordinate strictly below the diagonal. -/
 theorem definingHopfIdeal_toIdeal_le_ker {A : Type w} [Semiring A]
     (f : GeneralLinear.coordinateHopfAlgebra R n →+* A)
     (hf : ∀ i j, j < i → f (GeneralLinear.coordinateHopfAlgebraAlgEquiv R n
@@ -168,8 +174,8 @@ theorem definingHopfIdeal_toIdeal_le_ker {A : Type w} [Semiring A]
 
 variable {A : Type w} [CommRing A] [Algebra R A]
 
-/-- A morphism out of the coordinate algebra of `GL_n` whose tautological matrix point is upper
-triangular kills the upper-triangular defining Hopf ideal. -/
+/-- A morphism out of the coordinate algebra of $`\operatorname{GL}_n` whose tautological matrix
+point is upper triangular kills the upper-triangular defining Hopf ideal. -/
 theorem definingHopfIdeal_toIdeal_le_ker_of_isUpperTriangular
     (f : GeneralLinear.coordinateHopfAlgebra R n →ₐ[R] A)
     (hf : ((GeneralLinear.pointToGeneralLinear n (toConv f) :
@@ -179,8 +185,8 @@ theorem definingHopfIdeal_toIdeal_le_ker_of_isUpperTriangular
     simpa only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, GeneralLinear.pointToGeneralLinear_apply,
       WithConv.ofConv_toConv] using hf hji
 
-/-- An ambient `GL_n`-point belongs to the upper-triangular closed subgroup exactly when its
-matrix is upper triangular. -/
+/-- An ambient $`\operatorname{GL}_n`-point belongs to the upper-triangular closed subgroup exactly
+when its matrix is upper triangular. -/
 @[simp↓ high]
 theorem mem_definingPointsSubgroup_iff
     (g : HopfAlgebra.points (R := R)
@@ -219,7 +225,7 @@ noncomputable def pointsMulEquiv :
     (MulEquiv.subgroupCongr (hopfIdealPointsSubgroup_eq R n))
 
 /-- Under the upper-triangular and general-linear point equivalences, the quotient-point
-inclusion is the ordinary inclusion of upper-triangular matrices into `GL_n`. -/
+inclusion is the ordinary inclusion of upper-triangular matrices into $`\operatorname{GL}_n`. -/
 @[simp]
 theorem pointsMulEquiv_coe
     (f : HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R n)
@@ -276,12 +282,13 @@ private noncomputable abbrev upperTriangularFunctorUnlifted :
   map_id _ := congrArg GrpCat.ofHom UpperTriangularGroup.map_id
   map_comp _ _ := congrArg GrpCat.ofHom (UpperTriangularGroup.map_comp _ _)
 
-/-- The group-valued functor sending an `R`-algebra to its invertible upper-triangular matrices. -/
+/-- The group-valued functor sending an {lean}`R`-algebra to its invertible upper-triangular
+matrices. -/
 noncomputable def upperTriangularFunctor :
     CommAlgCat.{w} R ⥤ GrpCat.{max u w} :=
   upperTriangularFunctorUnlifted (R := R) n ⋙ GrpCat.uliftFunctor.{u, w}
 
-/-- The object part of `upperTriangularFunctor` is the universe lift of the upper-triangular
+/-- The object part of {name}`upperTriangularFunctor` is the universe lift of the upper-triangular
 matrix group. -/
 theorem upperTriangularFunctor_obj (A : CommAlgCat.{w} R) :
     (upperTriangularFunctor (R := R) n).obj A =
@@ -289,7 +296,7 @@ theorem upperTriangularFunctor_obj (A : CommAlgCat.{w} R) :
   unfold upperTriangularFunctor upperTriangularFunctorUnlifted
   rfl
 
-/-- The morphism part of `upperTriangularFunctor` is entrywise application, transported across
+/-- The morphism part of {name}`upperTriangularFunctor` is entrywise application, transported across
 the universe lift. -/
 theorem upperTriangularFunctor_map {A B : CommAlgCat.{w} R} (phi : A ⟶ B) :
     (upperTriangularFunctor (R := R) n).map phi =
@@ -333,7 +340,7 @@ noncomputable def pointsNatIso :
         (AlgHom.mapValue_apply phi.hom f)).trans
           (pointsMulEquiv_mapValue (R := R) (n := n) phi.hom f))
 
-/-- The forward component of `pointsNatIso` is the pointwise upper-triangular equivalence. -/
+/-- The forward component of {name}`pointsNatIso` is the pointwise upper-triangular equivalence. -/
 -- Not `@[simp]`: `simp` never matches the `eqToHom` applied to an element; use `rw`.
 theorem pointsNatIso_hom_app_apply (A : CommAlgCat.{w} R)
     (f : HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R n) A) :
@@ -342,7 +349,7 @@ theorem pointsNatIso_hom_app_apply (A : CommAlgCat.{w} R)
       pointsMulEquiv (R := R) (n := n) (A := A) f :=
   (rfl)
 
-/-- The inverse component of `pointsNatIso` is the inverse pointwise upper-triangular
+/-- The inverse component of {name}`pointsNatIso` is the inverse pointwise upper-triangular
 equivalence. -/
 -- Not `@[simp]`: `simp` never matches the `eqToHom` applied to an element; use `rw`.
 theorem pointsNatIso_inv_app_apply (A : CommAlgCat.{w} R)
@@ -358,7 +365,7 @@ section RootSubgroup
 
 variable {n} {i j : Fin n}
 
-/-- A root subgroup indexed by `i < j` consists of upper-triangular matrices, so its points lie
+/-- A root subgroup indexed by $`i < j` consists of upper-triangular matrices, so its points lie
 in the standard upper-triangular closed subgroup. -/
 theorem rootSubgroupPoints_mem (hij : i < j)
     {A : Type w} [CommRing A] [Algebra R A]
@@ -371,9 +378,10 @@ theorem rootSubgroupPoints_mem (hij : i < j)
   rw [mem_definingPointsSubgroup_iff, GeneralLinear.pointsMulEquiv_rootSubgroupPoints]
   exact transvectionUnit_mem_upperTriangularGroup hij _
 
-/-- The coordinate morphism `O(B_n) → O(𝔾ₐ)` of the root subgroup `x_ij`, for `i < j`: the ambient
-coordinate morphism `O(GL_n) → O(𝔾ₐ)` descended to the standard upper-triangular coordinate Hopf
-algebra. Its direction is opposite to the represented group-scheme morphism `rootSubgroup`. -/
+/-- The coordinate morphism $`O(B_n) \to O(\mathbb{G}_a)` of the root subgroup $`x_{ij}`, for
+$`i < j`: the ambient coordinate morphism $`O(\operatorname{GL}_n) \to O(\mathbb{G}_a)` descended to
+the standard upper-triangular coordinate Hopf algebra. Its direction is opposite to the represented
+group-scheme morphism {forward}`rootSubgroup`. -/
 noncomputable def rootSubgroupCoordinateMap (hij : i < j) :
     coordinateHopfAlgebra R n ⟶ AdditiveGroup.coordinateHopfAlgebra R :=
   CommHopfAlgCat.liftQuotient (definingHopfIdeal R n)
@@ -415,8 +423,8 @@ theorem pointsMulEquiv_rootSubgroupCoordinateMap (hij : i < j)
     coordinateMap_comp_rootSubgroupCoordinateMap, GeneralLinear.rootSubgroupCoordinateMap_apply_X]
   simp [Matrix.transvection, Matrix.one_apply, Matrix.single_apply, apply_ite f.ofConv]
 
-/-- The positive root subgroup `x_ij : 𝔾ₐ → B_n` inside the standard upper-triangular
-subgroup scheme, for an ordered pair `i < j`. -/
+/-- The positive root subgroup $`x_{ij} : \mathbb{G}_a \to B_n` inside the standard upper-triangular
+subgroup scheme, for an ordered pair $`i < j`. -/
 noncomputable def rootSubgroup (hij : i < j) :
     AdditiveGroup.groupScheme R ⟶ groupScheme R n :=
   eqToHom (AdditiveGroup.groupScheme_def R) ≫
@@ -435,7 +443,7 @@ theorem rootSubgroup_def (hij : i < j) :
   rfl
 
 /-- Composing a positive root subgroup of the standard upper-triangular group with its inclusion
-into `GL_n` recovers the ambient root subgroup `x_ij`. -/
+into $`\operatorname{GL}_n` recovers the ambient root subgroup $`x_{ij}`. -/
 @[simp]
 theorem rootSubgroup_comp_inclusion (hij : i < j) :
     rootSubgroup R hij ≫ inclusion R n = GeneralLinear.rootSubgroup hij.ne := by

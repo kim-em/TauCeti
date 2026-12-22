@@ -12,14 +12,18 @@ public import Mathlib.RingTheory.Ideal.Height
 import TauCeti.Algebra.Coalgebra.Convolution
 import TauCeti.LinearAlgebra.End.Basic
 import TauCeti.LinearAlgebra.End.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translations of an affine group
 
-A `k`-point of an affine group acts on its coordinate algebra by translation. For a
-commutative Hopf algebra `H` over `k`, a point `g : H →ₐ[k] k` defines the algebra endomorphism
+A $`k`-point of an affine group acts on its coordinate algebra by translation. For a
+commutative Hopf algebra $`H` over $`k`, a point $`g`, that is a $`k`-algebra homomorphism
+$`H \to k`, defines the algebra endomorphism
 
-```text
+```
 x ↦ ∑ x₍₁₎ g(x₍₂₎).
 ```
 
@@ -29,34 +33,35 @@ the algebra automorphisms, and identifies its action on the prime spectrum.
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.rightTranslationAlgHom`: pullback by right translation by a point, as a
-  monoid homomorphism from the convolution group of points to algebra endomorphisms.
-* `TauCeti.HopfAlgebra.rightTranslationAlgAut`: right translation as a monoid homomorphism
+* {forward}`TauCeti.HopfAlgebra.rightTranslationAlgHom`: pullback by right translation by a point,
+  as a monoid homomorphism from the convolution group of points to algebra endomorphisms.
+* {forward}`TauCeti.HopfAlgebra.rightTranslationAlgAut`: right translation as a monoid homomorphism
   into the group of algebra automorphisms.
-* `TauCeti.HopfAlgebra.comp_rightTranslationAlgHom`: on points with values in any algebra,
-  precomposition with right translation by `g` is right multiplication by `g`.
-* `TauCeti.HopfAlgebra.map_id_rightTranslationAlgHom_comp_comulAlgHom`: right translation commutes
-  with the comultiplication on the second factor, `(ρ_g f)(x y) = f(x (y g))`.
-* `TauCeti.HopfAlgebra.comul_rightTranslationAlgHom`: the same commutation on elements,
-  `Δ (ρ_g x) = (id ⊗ ρ_g) (Δ x)`.
-* `TauCeti.HopfAlgebra.comap_rightTranslationAlgAut_augmentationPoint`: the translated counit
-  point is the given point.
-* `TauCeti.HopfAlgebra.rightTranslationHomeomorph`: right translation on the prime spectrum.
-* `TauCeti.HopfAlgebra.height_kernel_eq_height_augmentation`: translation preserves the height
-  of the augmentation ideal.
-* `exists_pow_rightTranslationAlgHom_sub_one_apply_eq_zero_of_convolutionAction` in
-  `TauCeti.HopfAlgebra`: if the functionals vanishing at `1` act locally nilpotently on the
-  regular representation, every point is locally unipotent.
-* `BialgHom.exists_pow_rightTranslationAlgHom_mapDomain_sub_one_apply_eq_zero`: a homomorphism of
-  affine groups carries locally unipotent points to locally unipotent points.
-* `BialgHom.exists_pow_rightTranslationAlgHom_sub_one_apply_eq_zero_of_surjective`: a point of a
-  closed subgroup which is locally unipotent in the ambient group is locally unipotent in the
+* {forward}`TauCeti.HopfAlgebra.comp_rightTranslationAlgHom`: on points with values in any algebra,
+  precomposition with right translation by $`g` is right multiplication by $`g`.
+* {forward}`TauCeti.HopfAlgebra.map_id_rightTranslationAlgHom_comp_comulAlgHom`: right translation
+  commutes with the comultiplication on the second factor, $`(\rho_g f)(x y) = f(x (y g))`.
+* {forward}`TauCeti.HopfAlgebra.comul_rightTranslationAlgHom`: the same commutation on elements,
+  $`\Delta(\rho_g x) = (\operatorname{id} \otimes \rho_g)(\Delta x)`.
+* {forward}`TauCeti.HopfAlgebra.comap_rightTranslationAlgAut_augmentationPoint`: the translated
+  counit point is the given point.
+* {forward}`TauCeti.HopfAlgebra.rightTranslationHomeomorph`: right translation on the prime
+  spectrum.
+* {forward}`TauCeti.HopfAlgebra.height_kernel_eq_height_augmentation`: translation preserves the
+  height of the augmentation ideal.
+* {forward (full := TauCeti.HopfAlgebra.exists_pow_rightTranslationAlgHom_sub_one_apply_eq_zero_of_convolutionAction)}`exists_pow_rightTranslationAlgHom_sub_one_apply_eq_zero_of_convolutionAction`
+  in the namespace TauCeti.HopfAlgebra: if the functionals vanishing at $`1` act locally nilpotently
+  on the regular representation, every point is locally unipotent.
+* {forward}`BialgHom.exists_pow_rightTranslationAlgHom_mapDomain_sub_one_apply_eq_zero`: a
+  homomorphism of affine groups carries locally unipotent points to locally unipotent points.
+* {forward}`BialgHom.exists_pow_rightTranslationAlgHom_sub_one_apply_eq_zero_of_surjective`: a point
+  of a closed subgroup which is locally unipotent in the ambient group is locally unipotent in the
   subgroup.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 2.37.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Section 6.7.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 2.37.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Section 6.7.
 -/
 
 public section
@@ -120,8 +125,8 @@ private theorem rightTranslationLinearEquiv_mul
   ext x
   simp [rightTranslationLinearEquiv]
 
-/-- Pullback by right translation by a `k`-point of an affine group, on its coordinate algebra.
-Translation by a convolution product is the composite of the two translations, so this is a
+/-- Pullback by right translation by a {lean}`k`-point of an affine group, on its coordinate
+algebra. Translation by a convolution product is the composite of the two translations, so this is a
 monoid homomorphism from the convolution group of points. -/
 noncomputable def rightTranslationAlgHom : WithConv (H →ₐ[k] k) →* (H →ₐ[k] H) where
   toFun := rightTranslationFun
@@ -149,7 +154,7 @@ theorem rightTranslationAlgHom_apply (g : WithConv (H →ₐ[k] k)) (x : H) :
   rightTranslationFun_apply g x
 
 /-- Right translation by a point contracts the comultiplication against the point:
-`ρ_g x = ∑ x₍₁₎ g(x₍₂₎)`. -/
+$`\rho_g x = \sum x_{(1)} g(x_{(2)})`. -/
 theorem rightTranslationAlgHom_apply_eq_tensorComponent (g : WithConv (H →ₐ[k] k)) (x : H) :
     rightTranslationAlgHom g x =
       LinearMap.tensorComponent g.ofConv.toLinearMap (Coalgebra.comul (R := k) x) := by
@@ -163,9 +168,9 @@ theorem toConv_rightTranslationAlgHom (g : WithConv (H →ₐ[k] k)) :
       WithConv.toConv (AlgHom.id k H) * AlgHom.mapValue (Algebra.ofId k H) g := by
   rw [rightTranslationAlgHom_eq, AlgHom.mapValue_apply]
 
-/-- Precomposition by right translation is right multiplication by the corresponding constant
-point: `(x ∘ ρ_g)(f) = f(x g)` for a point `x` with values in any commutative algebra. For a point
-with values in the base ring this is `toConv_comp_rightTranslationAlgHom`. -/
+/-- Precomposition by right translation is right multiplication by the corresponding constant point:
+$`(x \circ \rho_g)(f) = f(x g)` for a point {lean}`x` with values in any commutative algebra. For a
+point with values in the base ring this is {forward}`toConv_comp_rightTranslationAlgHom`. -/
 theorem comp_rightTranslationAlgHom {A : Type*} [CommSemiring A] [Algebra k A]
     (x : WithConv (H →ₐ[k] A)) (g : WithConv (H →ₐ[k] k)) :
     WithConv.toConv (x.ofConv.comp (rightTranslationAlgHom g)) =
@@ -187,11 +192,12 @@ theorem ofConv_rightTranslationAlgHom (f g : WithConv (H →ₐ[k] k)) (x : H) :
   exact DFunLike.congr_fun
     (congrArg WithConv.ofConv (toConv_comp_rightTranslationAlgHom f g)) x
 
-/-- Pullback by right translation by a `k`-point, as an algebra automorphism of the coordinate
-algebra: the values of the monoid hom `rightTranslationAlgHom` out of a group are units, and
-units of `H →ₐ[k] H` are automorphisms. It sends inverse points to inverse automorphisms
-(`map_inv`), and the points whose translation fixes a function `x` form the subgroup
-`(MulAction.stabilizer (H ≃ₐ[k] H) x).comap rightTranslationAlgAut`. -/
+/-- Pullback by right translation by a {lean}`k`-point, as an algebra automorphism of the coordinate
+algebra: the values of the monoid hom {name}`rightTranslationAlgHom` out of a group are units, and
+units of {lean}`H →ₐ[k] H` are automorphisms. It sends inverse points to inverse automorphisms
+({name}`map_inv`), and the points whose translation fixes a function $`x` form the subgroup the
+preimage under {forward}`TauCeti.HopfAlgebra.rightTranslationAlgAut` of the stabilizer
+{name}`MulAction.stabilizer` of $`x` in the group of algebra automorphisms of $`H`. -/
 noncomputable def rightTranslationAlgAut : WithConv (H →ₐ[k] k) →* (H ≃ₐ[k] H) :=
   (AlgEquiv.algHomUnitsEquiv k H).toMonoidHom.comp rightTranslationAlgHom.toHomUnits
 
@@ -230,16 +236,16 @@ theorem rightTranslationAlgHom_injective (g : WithConv (H →ₐ[k] k)) :
   exact (rightTranslationAlgAut g).injective
 
 /-- Right translation by a point stays injective after tensoring on the right with any module:
-it is the linear equivalence induced by `rightTranslationAlgAut`. -/
+it is the linear equivalence induced by {name}`rightTranslationAlgAut`. -/
 theorem rTensor_rightTranslationAlgHom_injective (M : Type*) [AddCommMonoid M] [Module k M]
     (g : WithConv (H →ₐ[k] k)) :
     Function.Injective ((rightTranslationAlgHom g).toLinearMap.rTensor M) := by
   rw [← rightTranslationAlgAut_toAlgHom, AlgEquiv.toAlgHom_toLinearMap, ← LinearEquiv.coe_rTensor]
   exact (LinearEquiv.rTensor M (rightTranslationAlgAut g).toLinearEquiv).injective
 
-/-- **Right translation commutes with left translation.** The comultiplication of a
+/-- *Right translation commutes with left translation.* The comultiplication of a
 right-translated function is the right translate, in the second variable, of its
-comultiplication: `(ρ_g f)(x y) = f(x (y g))`. -/
+comultiplication: $`(\rho_g f)(x y) = f(x (y g))`. -/
 theorem map_id_rightTranslationAlgHom_comp_comulAlgHom (g : WithConv (H →ₐ[k] k)) :
     (Algebra.TensorProduct.map (AlgHom.id k H) (rightTranslationAlgHom g)).comp
         (_root_.Bialgebra.comulAlgHom k H) =
@@ -251,8 +257,9 @@ theorem map_id_rightTranslationAlgHom_comp_comulAlgHom (g : WithConv (H →ₐ[k
       (x := WithConv.toConv (Algebra.TensorProduct.includeRight : H →ₐ[k] H ⊗[k] H)),
     comp_rightTranslationAlgHom, Bialgebra.comulPoint_eq_include_mul, mul_assoc]
 
-/-- Right translation commutes with left translation, on elements: `Δ (ρ_g x) = (id ⊗ ρ_g) (Δ x)`.
-This is `map_id_rightTranslationAlgHom_comp_comulAlgHom` applied to an element, in the linear form
+/-- Right translation commutes with left translation, on elements:
+$`\Delta(\rho_g x) = (\operatorname{id} \otimes \rho_g)(\Delta x)`. This is
+{name}`map_id_rightTranslationAlgHom_comp_comulAlgHom` applied to an element, in the linear form
 which intertwining arguments consume. -/
 theorem comul_rightTranslationAlgHom (g : WithConv (H →ₐ[k] k)) (x : H) :
     Coalgebra.comul (R := k) (rightTranslationAlgHom g x) =
@@ -309,7 +316,7 @@ theorem height_kernel_eq_height_augmentation (g : WithConv (H →ₐ[k] k)) :
   exact (rightTranslationAlgAut g).toRingEquiv.height_comap _
 
 /-- Right translation on the prime spectrum. The inverse algebra equivalence occurs because
-`Spec` is contravariant. -/
+{name}`Spec` is contravariant. -/
 noncomputable def rightTranslationHomeomorph (g : WithConv (H →ₐ[k] k)) :
     Spec (CommRingCat.of H) ≃ₜ Spec (CommRingCat.of H) :=
   PrimeSpectrum.homeomorphOfRingEquiv (rightTranslationAlgAut g).symm.toRingEquiv
@@ -367,7 +374,7 @@ theorem comp_rightTranslationAlgHom (f : H →ₐc[R] K) (g : WithConv (K →ₐ
     BialgHom.mapDomain_apply, ← _root_.AlgHom.comp_assoc, Algebra.comp_ofId]
 
 /-- A homomorphism of affine groups intertwines right translation by the image of a point with
-right translation by the point: `f ∘ ρ_{f(g)} = ρ_g ∘ f`, pointwise. -/
+right translation by the point: $`f \circ \rho_{f(g)} = \rho_g \circ f`, pointwise. -/
 theorem semiconj_rightTranslationAlgHom_mapDomain (f : H →ₐc[R] K) (g : WithConv (K →ₐ[R] R)) :
     Function.Semiconj f
       (TauCeti.HopfAlgebra.rightTranslationAlgHom (BialgHom.mapDomain f g)).toLinearMap
@@ -379,10 +386,10 @@ end BialgHom
 /-!
 ### Locally unipotent points
 
-A point `g` of an affine group is *locally unipotent* when right translation by `g` is: every
-function is killed by some power of `ρ_g - 1`. Homomorphisms of affine groups preserve locally
+A point $`g` of an affine group is _locally unipotent_ when right translation by $`g` is: every
+function is killed by some power of $`\rho_g - 1`. Homomorphisms of affine groups preserve locally
 unipotent points, and reflect them along closed immersions. Every point is locally unipotent
-when the functionals vanishing at `1` act locally nilpotently on the regular representation.
+when the functionals vanishing at $`1` act locally nilpotently on the regular representation.
 -/
 
 namespace TauCeti.HopfAlgebra
@@ -391,10 +398,11 @@ open WithConv Comodule
 
 variable {R H : Type*} [CommRing R] [CommRing H] [_root_.HopfAlgebra R H]
 
-/-- **Points are locally unipotent when the regular representation is locally unipotent.** Let
-`H` be a commutative Hopf algebra over a commutative ring. If every linear functional on `H`
-vanishing at `1` acts locally nilpotently on the regular representation, then right translation
-by every point `g` is locally unipotent: every function is killed by a power of `ρ_g - 1`. -/
+/-- *Points are locally unipotent when the regular representation is locally unipotent.* Let
+{lean}`H` be a commutative Hopf algebra over a commutative ring. If every linear functional on
+{lean}`H` vanishing at $`1` acts locally nilpotently on the regular representation, then right
+translation by every point {lean}`g` is locally unipotent: every function is killed by a power of
+$`\rho_g - 1`. -/
 theorem exists_pow_rightTranslationAlgHom_sub_one_apply_eq_zero_of_convolutionAction
     (hH : ∀ f : WithConv (H →ₗ[R] R), f.ofConv 1 = 0 →
       ∀ x : H, ∃ n : ℕ, (convolutionAction (R := R) (C := H) (M := H) f ^ n) x = 0)
@@ -418,9 +426,9 @@ open TauCeti TauCeti.HopfAlgebra WithConv
 variable {R H K : Type*} [CommRing R] [CommRing H] [CommRing K] [HopfAlgebra R H]
   [HopfAlgebra R K] (f : H →ₐc[R] K) (g : WithConv (K →ₐ[R] R))
 
-/-- **Homomorphisms preserve locally unipotent points.** If right translation by a point `g` is
-locally unipotent, so is right translation by the image of `g` under a homomorphism of affine
-groups, here a bialgebra homomorphism `f` of coordinate rings in the opposite direction. -/
+/-- *Homomorphisms preserve locally unipotent points.* If right translation by a point {lean}`g` is
+locally unipotent, so is right translation by the image of {lean}`g` under a homomorphism of affine
+groups, here a bialgebra homomorphism {lean}`f` of coordinate rings in the opposite direction. -/
 theorem exists_pow_rightTranslationAlgHom_mapDomain_sub_one_apply_eq_zero
     (hg : ∀ y, ∃ n : ℕ, (((rightTranslationAlgHom g).toLinearMap - 1) ^ n) y = 0) (x : H) :
     ∃ n : ℕ, (((rightTranslationAlgHom (mapDomain f g)).toLinearMap - 1) ^ n) x = 0 := by
@@ -443,7 +451,7 @@ theorem exists_pow_rightTranslationAlgHom_mapDomain_sub_one_apply_eq_zero
   obtain ⟨n, hn⟩ := LinearMap.exists_pow_lTensor_sub_one_apply_eq_zero H hg (j x)
   exact ⟨n, hinj _ (by rw [Module.End.map_pow_sub_one_apply j hj, hn])⟩
 
-/-- **Locally unipotent points of a closed subgroup.** Let `f` be a surjective bialgebra
+/-- *Locally unipotent points of a closed subgroup.* Let {lean}`f` be a surjective bialgebra
 homomorphism, the inclusion of a closed subgroup. A point of the subgroup whose image is locally
 unipotent in the ambient group is locally unipotent in the subgroup. -/
 theorem exists_pow_rightTranslationAlgHom_sub_one_apply_eq_zero_of_surjective

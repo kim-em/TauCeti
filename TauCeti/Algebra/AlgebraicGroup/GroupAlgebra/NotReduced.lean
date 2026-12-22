@@ -7,33 +7,37 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.RootsOfUnity.Basic
 public import TauCeti.Algebra.MonoidAlgebra.NotReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The coordinate ring of `μ_p` is non-reduced in characteristic `p`
+# The coordinate ring of $`\mu_p` is non-reduced in characteristic $`p`
 
-For a commutative group `G`, the diagonalizable group `D(G)` over `R` is `Spec R[G]`, with
-coordinate Hopf algebra the group algebra `R[G]`. By `TauCeti.not_isReduced_monoidAlgebra`,
-`R[G]` fails to be reduced whenever `R` has prime characteristic `p` and `G` has a nontrivial
-element killed by `p`.
+For a commutative group $`G`, the diagonalizable group $`D(G)` over $`R` is
+$`\operatorname{Spec} R[G]`, with coordinate Hopf algebra the group algebra $`R[G]`. By
+{name}`TauCeti.not_isReduced_monoidAlgebra`, $`R[G]` fails to be reduced whenever $`R` has prime
+characteristic $`p` and $`G` has a nontrivial element killed by $`p`.
 
-The headline application is the **non-smooth example `μ_p` in characteristic `p`**: `μ_p = D(ℤ/p)`
-has coordinate Hopf algebra `R[Multiplicative (ZMod p)]`, whose `A`-points are the `p`-th roots of
-unity in `A` (`TauCeti.RootsOfUnityGroup.pointsMulEquiv`), yet which is non-reduced over a base of
-characteristic `p`. Geometric reducedness of the coordinate ring is exactly smoothness for a group
-scheme of finite type over a field, so this exhibits `μ_p` as a non-smooth (non-reduced) affine
+The headline application is the *non-smooth example $`\mu_p` in characteristic $`p`*:
+$`\mu_p = D(\mathbb{Z}/p)` has coordinate Hopf algebra
+$`R[\operatorname{Multiplicative}(\mathbb{Z}/p)]`, whose $`A`-points are the $`p`-th roots of unity
+in $`A` ({name}`TauCeti.RootsOfUnityGroup.pointsMulEquiv`), yet which is non-reduced over a base of
+characteristic $`p`. Geometric reducedness of the coordinate ring is exactly smoothness for a group
+scheme of finite type over a field, so this exhibits $`\mu_p` as a non-smooth (non-reduced) affine
 group scheme.
 
 ## Main declarations
 
-* `TauCeti.RootsOfUnityGroup.coordinateRing_not_isReduced`: the coordinate Hopf algebra of
-  `μ_p = D(ℤ/p)` is not reduced over a base of characteristic `p`.
-* `TauCeti.RootsOfUnityGroup.isNilpotent_single_generator_sub_one`: the explicit nonzero
-  nilpotent `single (ofAdd 1) 1 - 1`.
+* {forward}`TauCeti.RootsOfUnityGroup.coordinateRing_not_isReduced`: the coordinate Hopf algebra of
+  $`\mu_p = D(\mathbb{Z}/p)` is not reduced over a base of characteristic $`p`.
+* {forward}`TauCeti.RootsOfUnityGroup.isNilpotent_single_generator_sub_one`: the explicit nonzero
+  nilpotent $`\operatorname{single}(\operatorname{ofAdd}(1), 1) - 1`.
 
 ## References
 
-The roots-of-unity group `μ_n = D(ℤ/n)` and its standard generator are Tau Ceti's
-`TauCeti.RootsOfUnityGroup`.
+The roots-of-unity group $`\mu_n = D(\mathbb{Z}/n)` and its standard generator are Tau Ceti's
+RootsOfUnityGroup namespace.
 -/
 
 public section
@@ -44,26 +48,28 @@ namespace RootsOfUnityGroup
 
 variable {R : Type*} [CommRing R] (p : ℕ) [hp : Fact p.Prime] [CharP R p]
 
-/-- The standard generator of `μ_p = D(ℤ/p)` is nontrivial: `ofAdd 1 ≠ 1` because `1 ≠ 0` in the
-field `ZMod p`. -/
+/-- The standard generator of $`\mu_p = D(\mathbb{Z}/p)` is nontrivial:
+$`\operatorname{ofAdd}(1) \ne 1` because $`1 \ne 0` in the field {lean}`ZMod p`. -/
 theorem generator_ne_one : generator p ≠ 1 := by
   have : Fact (1 < p) := ⟨hp.out.one_lt⟩
   rw [show generator p = Multiplicative.ofAdd (1 : ZMod p) from rfl, ne_eq, ofAdd_eq_one]
   exact one_ne_zero
 
-/-- **The coordinate Hopf algebra of `μ_p` is non-reduced in characteristic `p`.** Over a
-base `R` of characteristic `p`, the group algebra `R[Multiplicative (ZMod p)]`
-representing `μ_p = D(ℤ/p)` is not reduced: the group-like difference
-`single (ofAdd 1) 1 - 1` is a nonzero nilpotent. Geometrically this exhibits `μ_p` as a
-non-smooth affine group scheme, the canonical non-reduced example admitted by the
-finite-type theory. -/
+/-- *The coordinate Hopf algebra of $`\mu_p` is non-reduced in characteristic {lean}`p`.* Over a
+base {lean}`R` of characteristic {lean}`p`, the group algebra
+{lean}`MonoidAlgebra R (Multiplicative (ZMod p))` representing $`\mu_p = D(\mathbb{Z}/p)` is not
+reduced: the group-like difference
+{lean}`MonoidAlgebra.single (Multiplicative.ofAdd (1 : ZMod p)) (1 : R) - 1` is a nonzero nilpotent.
+Geometrically this exhibits $`\mu_p` as a non-smooth affine group scheme, the canonical non-reduced
+example admitted by the finite-type theory. -/
 theorem coordinateRing_not_isReduced :
     ¬ IsReduced (MonoidAlgebra R (Multiplicative (ZMod p))) :=
   not_isReduced_monoidAlgebra p (n := 1) (generator_ne_one p)
     (by rw [pow_one]; exact generator_pow_eq_one p)
 
-/-- The explicit nonzero nilpotent in the coordinate Hopf algebra of `μ_p`: the difference
-`single (ofAdd 1) 1 - 1` of the group-like generator and the identity. -/
+/-- The explicit nonzero nilpotent in the coordinate Hopf algebra of $`\mu_p`: the difference
+{lean}`MonoidAlgebra.single (Multiplicative.ofAdd (1 : ZMod p)) (1 : R) - 1` of the group-like
+generator and the identity. -/
 theorem isNilpotent_single_generator_sub_one :
     IsNilpotent (MonoidAlgebra.single (generator p) (1 : R) - 1) :=
   isNilpotent_single_sub_one p (n := 1) (by rw [pow_one]; exact generator_pow_eq_one p)

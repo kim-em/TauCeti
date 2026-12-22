@@ -7,28 +7,32 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Basic
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hopf-ideal quotients as categorical subgroup inclusions
 
 A morphism of commutative Hopf algebras represents a morphism in the opposite category of
-commutative algebras. In particular, the quotient map `H ⟶ H/I` represents the closed-subgroup
-inclusion `Spec(H/I) ⟶ Spec H`. This file supplies that normality-free categorical inclusion
-and its monomorphism and monoid-homomorphism instances.
+commutative algebras. In particular, the quotient map $`H \longrightarrow H/I` represents the
+closed-subgroup inclusion $`\operatorname{Spec}(H/I) \longrightarrow \operatorname{Spec} H`. This
+file supplies that normality-free categorical inclusion and its monomorphism and monoid-homomorphism
+instances.
 
 ## Main declarations
 
-* `CommHopfAlgCat.quotientGrpObjInclusion`: the categorical closed-subgroup inclusion
+* {forward}`CommHopfAlgCat.quotientGrpObjInclusion`: the categorical closed-subgroup inclusion
   represented by a Hopf-ideal quotient.
-* `CommHopfAlgCat.quotientGrpObjInclusion_mono`: the inclusion is a monomorphism.
-* `CommHopfAlgCat.quotientGrpObjInclusion_isMonHom`: the inclusion preserves the
+* {forward}`CommHopfAlgCat.quotientGrpObjInclusion_mono`: the inclusion is a monomorphism.
+* {forward}`CommHopfAlgCat.quotientGrpObjInclusion_isMonHom`: the inclusion preserves the
   group-object multiplication.
 
 ## References
 
 This is the categorical form of the Hopf-ideal/closed-subgroup dictionary. It uses Mathlib's
-`commHopfAlgCatEquivCogrpCommAlgCat` and `CategoryTheory.op_mono_of_epi` together with the quotient
-API in `TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Basic`.
+{name}`commHopfAlgCatEquivCogrpCommAlgCat` and {name}`CategoryTheory.op_mono_of_epi` together with
+the quotient API in {module}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Basic`.
 -/
 
 public section
@@ -44,7 +48,7 @@ universe u
 variable {R : Type u} [CommRing R]
 
 /-- The categorical closed-subgroup inclusion represented contravariantly by the quotient map
-`H ⟶ H/I`. -/
+$`H \longrightarrow H/I`. -/
 noncomputable def _root_.CommHopfAlgCat.quotientGrpObjInclusion (H : _root_.CommHopfAlgCat.{u} R)
     (I : HopfIdeal R H) : CommHopfAlgCat.grpObj (quotient H I) ⟶ CommHopfAlgCat.grpObj H :=
   CommHopfAlgCat.Hom.grpObjMap (mkQuotient H I)

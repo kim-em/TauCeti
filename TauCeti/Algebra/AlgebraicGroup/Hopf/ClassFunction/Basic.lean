@@ -8,46 +8,56 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.CentralPoint
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.Conjugation.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.PointConjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular class functions
 
-For a commutative Hopf algebra `H` over a commutative semiring `k`, with affine group scheme
-`G = Spec H`, a regular class function is a function `f ∈ H` with `f(g x g⁻¹) = f(x)` for all
-points `g, x` of `G` with values in every commutative `k`-algebra, nonreduced ones included.
-They form the subalgebra `classFunctions k H`, defined as the equalizer of the coordinate map
-of left conjugation `c* : H → H ⊗[k] H` and the second-factor inclusion `f ↦ 1 ⊗ f`. It is the
-coordinate algebra of the conjugacy quotient `Spec H → Spec (classFunctions k H)`, the algebra
-`O(G)^G` of invariants of the conjugation action of `G` on itself.
+For a commutative Hopf algebra $`H` over a commutative semiring $`k`, with affine group scheme
+$`G = \operatorname{Spec} H`, a regular class function is a function $`f \in H` with
+$`f(g x g^{-1}) = f(x)` for all points $`g, x` of $`G` with values in every commutative
+$`k`-algebra, nonreduced ones included. They form the subalgebra
+{forward}`TauCeti.HopfAlgebra.classFunctions` of $`k` and $`H`, defined as the equalizer of the
+coordinate map of left conjugation $`c^* : H \to H \otimes_{k} H` and the second-factor inclusion
+$`f \mapsto 1 \otimes f`. It is the coordinate algebra of the conjugacy quotient
+$`\operatorname{Spec} H \to \operatorname{Spec}(\operatorname{classFunctions}(k, H))`, the algebra
+$`O(G)^G` of invariants of the conjugation action of $`G` on itself.
 
 The equalizer presentation and the pointwise description agree
-(`TauCeti.HopfAlgebra.mem_classFunctions_iff_forall`): the forward direction evaluates the
-equation `c*(f) = 1 ⊗ f` at a pair of points, and the converse takes the two universal
-tensor-factor points of `H ⊗[k] H`, whose conjugate is `c*` itself.
+({forward}`TauCeti.HopfAlgebra.mem_classFunctions_iff_forall`): the forward direction evaluates the
+equation $`c\cdot(f) = 1 \otimes f` at a pair of points, and the converse takes the two universal
+tensor-factor points of $`H \otimes_{k} H`, whose conjugate is $`c^*` itself.
 
-A bialgebra map `H' → H`, that is a morphism of group schemes `Spec H → Spec H'`, sends class
-functions to class functions (`TauCeti.HopfAlgebra.classFunctionsMap`), functorially. Every
-function is a class function exactly when the group is commutative, that is when `H` is
-cocommutative (`TauCeti.HopfAlgebra.classFunctions_eq_top_iff_isCocomm`); for instance every
-Laurent polynomial is a class function on the multiplicative group.
+A bialgebra map $`H' \to H`, that is a morphism of group schemes
+$`\operatorname{Spec} H \to \operatorname{Spec} H'`, sends class functions to class functions
+({forward}`TauCeti.HopfAlgebra.classFunctionsMap`), functorially. Every function is a class function
+exactly when the group is commutative, that is when $`H` is cocommutative
+({forward}`TauCeti.HopfAlgebra.classFunctions_eq_top_iff_isCocomm`); for instance every Laurent
+polynomial is a class function on the multiplicative group.
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.classFunctions`: the subalgebra of regular class functions.
-* `TauCeti.HopfAlgebra.mem_classFunctions_iff`: the equalizer equation `c*(f) = 1 ⊗ f`.
-* `TauCeti.HopfAlgebra.mem_classFunctions_iff_forall`: invariance under conjugation of points
-  with values in every commutative algebra; `mem_classFunctions_iff_forall_commRing` restricts to
-  commutative rings when `H` is a ring.
-* `TauCeti.HopfAlgebra.pointConjugationAlgHom_apply_of_mem_classFunctions`: conjugation by a
-  rational point fixes class functions.
-* `TauCeti.HopfAlgebra.classFunctionsMap`: the algebra map of class functions induced by a
-  bialgebra map, with `classFunctionsMap_id` and `classFunctionsMap_comp`.
-* `TauCeti.HopfAlgebra.classFunctions_eq_top_iff_isCocomm`: all functions are class functions
-  exactly for commutative group schemes.
+* {forward}`TauCeti.HopfAlgebra.classFunctions`: the subalgebra of regular class functions.
+* {forward}`TauCeti.HopfAlgebra.mem_classFunctions_iff`: the equalizer equation
+  $`c\cdot(f) = 1 \otimes f`.
+* {forward}`TauCeti.HopfAlgebra.mem_classFunctions_iff_forall`: invariance under conjugation of
+  points with values in every commutative algebra;
+  {forward (full := TauCeti.HopfAlgebra.mem_classFunctions_iff_forall_commRing)}`mem_classFunctions_iff_forall_commRing`
+  restricts to commutative rings when $`H` is a ring.
+* {forward}`TauCeti.HopfAlgebra.pointConjugationAlgHom_apply_of_mem_classFunctions`: conjugation by
+  a rational point fixes class functions.
+* {forward}`TauCeti.HopfAlgebra.classFunctionsMap`: the algebra map of class functions induced by a
+  bialgebra map, with
+  {forward (full := TauCeti.HopfAlgebra.classFunctionsMap_id)}`classFunctionsMap_id` and
+  {forward (full := TauCeti.HopfAlgebra.classFunctionsMap_comp)}`classFunctionsMap_comp`.
+* {forward}`TauCeti.HopfAlgebra.classFunctions_eq_top_iff_isCocomm`: all functions are class
+  functions exactly for commutative group schemes.
 
 ## References
 
-* R. Steinberg, *Regular elements of semisimple algebraic groups*, Publ. Math. IHÉS 25 (1965),
+* R. Steinberg, _Regular elements of semisimple algebraic groups_, Publ. Math. IHÉS 25 (1965),
   §6.
 * M. Kisin and R. Zhou, *Independence of ℓ for Frobenius conjugacy classes attached to abelian
   varieties*, arXiv:2103.09945, §5.1.3.
@@ -67,12 +77,12 @@ section Semiring
 
 variable (k : Type u) (H : Type v) [CommSemiring k] [CommSemiring H] [_root_.HopfAlgebra k H]
 
-/-- The algebra of **regular class functions** of a commutative Hopf algebra `H` over `k`: the
-equalizer of the coordinate map of left conjugation `H → H ⊗[k] H` (conjugating point in the first
-factor) and the second-factor inclusion `f ↦ 1 ⊗ f`. An element lies in it exactly when its values
-at `g * x * g⁻¹` and at `x` agree for all points with values in every commutative `k`-algebra
-(`TauCeti.HopfAlgebra.mem_classFunctions_iff_forall`). It is the coordinate algebra of the
-conjugacy quotient of `Spec H`. -/
+/-- The algebra of *regular class functions* of a commutative Hopf algebra {lean}`H` over {lean}`k`:
+the equalizer of the coordinate map of left conjugation $`H \to H \otimes_{k} H` (conjugating point
+in the first factor) and the second-factor inclusion $`f \mapsto 1 \otimes f`. An element lies in it
+exactly when its values at $`g \cdot x \cdot g^{-1}` and at $`x` agree for all points with values in
+every commutative {lean}`k`-algebra ({forward}`TauCeti.HopfAlgebra.mem_classFunctions_iff_forall`).
+It is the coordinate algebra of the conjugacy quotient of $`\operatorname{Spec} H`. -/
 noncomputable def classFunctions : Subalgebra k H :=
   AlgHom.equalizer (conjugationAlgHom (R := k) (H := H))
     (Algebra.TensorProduct.includeRight (R := k) (A := H) (B := H))
@@ -88,29 +98,29 @@ theorem classFunctions_eq_equalizer :
 variable {k H}
 
 /-- An element is a class function exactly when the coordinate map of conjugation sends it to
-`1 ⊗ f`. -/
+$`1 \otimes f`. -/
 @[simp]
 theorem mem_classFunctions_iff {f : H} :
     f ∈ classFunctions k H ↔ conjugationAlgHom (R := k) (H := H) f = 1 ⊗ₜ[k] f :=
   AlgHom.mem_equalizer _ _ f
 
-/-- A class function takes the same value at `g * x * g⁻¹` and at `x`, for points `g` and `x`
-with values in any commutative `k`-algebra. -/
+/-- A class function takes the same value at $`g \cdot x \cdot g^{-1}` and at {lean}`x`, for points
+{lean}`g` and {lean}`x` with values in any commutative {lean}`k`-algebra. -/
 theorem apply_mul_mul_inv_of_mem_classFunctions {f : H} (hf : f ∈ classFunctions k H)
     {A : Type w} [CommSemiring A] [Algebra k A] (g x : WithConv (H →ₐ[k] A)) :
     (g * x * g⁻¹).ofConv f = x.ofConv f := by
   rw [← productMap_comp_conjugationAlgHom g x, AlgHom.comp_apply, mem_classFunctions_iff.mp hf,
     Algebra.TensorProduct.productMap_apply_tmul, map_one, one_mul]
 
-/-- **Conjugation by a rational point fixes every class function.** -/
+/-- *Conjugation by a rational point fixes every class function.* -/
 theorem pointConjugationAlgHom_apply_of_mem_classFunctions {f : H}
     (hf : f ∈ classFunctions k H) (g : WithConv (H →ₐ[k] k)) :
     pointConjugationAlgHom g f = f := by
   simpa [mem_classFunctions_iff.mp hf] using LinearMap.apply_pointConjugationAlgHom LinearMap.id g f
 
 /-- An element is a class function as soon as it is invariant under conjugating the universal
-second-factor point `includeRight` of `H ⊗[k] H` by the universal first-factor point
-`includeLeft`. -/
+second-factor point {name}`Algebra.TensorProduct.includeRight` of $`H \otimes_{k} H` by the
+universal first-factor point {name}`Algebra.TensorProduct.includeLeft`. -/
 theorem mem_classFunctions_of_apply_conj_universal {f : H}
     (h : (toConv (Algebra.TensorProduct.includeLeft : H →ₐ[k] H ⊗[k] H) *
         toConv (Algebra.TensorProduct.includeRight : H →ₐ[k] H ⊗[k] H) *
@@ -121,10 +131,10 @@ theorem mem_classFunctions_of_apply_conj_universal {f : H}
   simp only [AlgHom.id_comp] at hc
   rw [mem_classFunctions_iff, hc, h, Algebra.TensorProduct.includeRight_apply]
 
-/-- **Class functions are the conjugation-invariant functions.** An element `f` is a class
-function exactly when `f(g * x * g⁻¹) = f(x)` for all points `g` and `x` with values in every
-commutative `k`-algebra. Algebras in the universe of `H` suffice: the converse uses only the two
-universal tensor-factor points of `H ⊗[k] H`. -/
+/-- *Class functions are the conjugation-invariant functions.* An element {lean}`f` is a class
+function exactly when $`f(g \cdot x \cdot g^{-1}) = f(x)` for all points $`g` and $`x` with values
+in every commutative {lean}`k`-algebra. Algebras in the universe of {lean}`H` suffice: the converse
+uses only the two universal tensor-factor points of $`H \otimes_{k} H`. -/
 theorem mem_classFunctions_iff_forall {f : H} :
     f ∈ classFunctions k H ↔ ∀ (A : Type v) [CommSemiring A] [Algebra k A]
       (g x : WithConv (H →ₐ[k] A)), (g * x * g⁻¹).ofConv f = x.ofConv f :=
@@ -139,9 +149,9 @@ theorem classFunctions_eq_top_iff :
   refine ⟨fun h ↦ AlgHom.ext fun f ↦ mem_classFunctions_iff.mp (h ▸ Algebra.mem_top),
     fun h ↦ eq_top_iff.mpr fun f _ ↦ mem_classFunctions_iff.mpr (by simp [h])⟩
 
-/-- **Every function is a class function exactly on a commutative group scheme.** The class
-functions of `H` are all of `H` if and only if `H` is cocommutative: the conjugation action is
-trivial exactly when the two universal tensor-factor points commute. -/
+/-- *Every function is a class function exactly on a commutative group scheme.* The class functions
+of {lean}`H` are all of {lean}`H` if and only if {lean}`H` is cocommutative: the conjugation action
+is trivial exactly when the two universal tensor-factor points commute. -/
 theorem classFunctions_eq_top_iff_isCocomm :
     classFunctions k H = ⊤ ↔ _root_.Coalgebra.IsCocomm k H := by
   rw [classFunctions_eq_top_iff, ← commute_includeLeft_includeRight_iff_isCocomm,
@@ -160,8 +170,8 @@ section Ring
 
 variable {k : Type u} {H : Type v} [CommSemiring k] [CommRing H] [_root_.HopfAlgebra k H]
 
-/-- When `H` is a ring, class functions are detected by conjugation of points with values in
-commutative rings, rather than semirings: the universal tensor-factor points of `H ⊗[k] H`
+/-- When {lean}`H` is a ring, class functions are detected by conjugation of points with values in
+commutative rings, rather than semirings: the universal tensor-factor points of $`H \otimes_{k} H`
 already take values in a ring. -/
 theorem mem_classFunctions_iff_forall_commRing {f : H} :
     f ∈ classFunctions k H ↔ ∀ (A : Type v) [CommRing A] [Algebra k A]
@@ -193,9 +203,9 @@ theorem map_classFunctions_le (φ : H₁ →ₐc[k] H₂) :
   rintro _ ⟨f, hf, rfl⟩
   exact map_mem_classFunctions φ hf
 
-/-- The algebra map of class functions induced by a bialgebra map `H₁ → H₂`, the restriction of
+/-- The algebra map of class functions induced by a bialgebra map $`H_1 \to H_2`, the restriction of
 that map. Geometrically it is the map of conjugacy quotients induced by a morphism of group
-schemes `Spec H₂ → Spec H₁`. -/
+schemes $`\operatorname{Spec} H_2 \to \operatorname{Spec} H_1`. -/
 noncomputable def classFunctionsMap (φ : H₁ →ₐc[k] H₂) :
     classFunctions k H₁ →ₐ[k] classFunctions k H₂ :=
   ((φ : H₁ →ₐ[k] H₂).comp (classFunctions k H₁).val).codRestrict _

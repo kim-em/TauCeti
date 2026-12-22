@@ -10,47 +10,53 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free
 public import Mathlib.FieldTheory.Galois.Basic
 import TauCeti.Algebra.TensorProduct.Galois
 public import Mathlib.FieldTheory.Galois.IsGaloisGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent of Hopf ideals
 
-A closed subgroup of an affine group over a field `k` is cut out by a Hopf ideal of the coordinate
-Hopf algebra `H`. This file identifies the Hopf ideals of a scalar extension `L ⊗[k] H` that come
-from Hopf ideals of `H`, that is, the closed subgroups of the base-changed group that are defined
-over `k`.
+A closed subgroup of an affine group over a field $`k` is cut out by a Hopf ideal of the coordinate
+Hopf algebra $`H`. This file identifies the Hopf ideals of a scalar extension $`L \otimes_{k} H`
+that come from Hopf ideals of $`H`, that is, the closed subgroups of the base-changed group that are
+defined over $`k`.
 
 When the ground-field map is surjective, every Hopf ideal after scalar extension comes from a Hopf
 ideal over the original field. The coefficient Hopf ideal for the one-element basis supplies the
 descent. This applies to an algebraic extension of an algebraically closed field and allows
 geometric subgroup conditions to be checked over that field itself.
 
-Let `L / k` be a field extension whose automorphism group `Gal(L / k)` has fixed field `k`
-(`Algebra.IsInvariant k L Gal(L/k)`): a Galois extension, possibly infinite, or for instance an
-algebraically closed field over a perfect subfield, which may be transcendental
-(`TauCeti.IsAlgClosed.isGaloisGroup`). A Hopf ideal of `L ⊗[k] H` descends exactly when it is
-Galois-stable, that is, stable under the action of `Gal(L / k)` on the scalar factor. The descended
-Hopf ideal is unique, consists of the elements `h` with `1 ⊗ h` in the given ideal, and is the
-coefficient Hopf ideal in any basis of `L`. Descent of subspaces along `L / k`
-(`Submodule.baseChange_comap_eq_of_forall_map_mem`) supplies the underlying ideal, and the
+Let $`L / k` be a field extension whose automorphism group $`\operatorname{Gal}(L / k)` has fixed
+field $`k` ({name}`Algebra.IsInvariant` for $`k`, $`L` and $`\operatorname{Gal}(L/k)`): a Galois
+extension, possibly infinite, or for instance an algebraically closed field over a perfect subfield,
+which may be transcendental
+({name (scope := "TauCeti.FieldTheory.IsAlgClosed.Automorphism")}`TauCeti.IsAlgClosed.isGaloisGroup`).
+A Hopf ideal of $`L \otimes_{k} H` descends exactly when it is Galois-stable, that is, stable under
+the action of $`\operatorname{Gal}(L / k)` on the scalar factor. The descended Hopf ideal is unique,
+consists of the elements $`h` with $`1 \otimes h` in the given ideal, and is the coefficient Hopf
+ideal in any basis of $`L`. Descent of subspaces along $`L / k`
+({name}`Submodule.baseChange_comap_eq_of_forall_map_mem`) supplies the underlying ideal, and the
 coefficient Hopf ideal supplies the Hopf structure without rechecking it. This is the descent step
 for closed subgroups characterized geometrically, such as the unipotent radical, over a perfect
 field, whose algebraic closure is Galois.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.baseChangeHopfIdeal_surjective`: every Hopf ideal descends along a
-  surjective map of ground fields.
-* `Module.Basis.baseChangeHopfIdeal_coefficientHopfIdeal_of_forall_map_mem`: a Galois-stable Hopf
-  ideal is the base change of its coefficient Hopf ideal.
-* `Module.Basis.mem_coefficientHopfIdeal_iff_of_forall_map_mem`: that coefficient Hopf ideal
-  consists of the elements `h` with `1 ⊗ h` in the Galois-stable Hopf ideal.
-* `TauCeti.CommHopfAlgCat.existsUnique_baseChangeHopfIdeal_eq_iff`: along such an extension, the
-  base-changed Hopf ideals are exactly the Galois-stable ones, each descending uniquely.
+* {forward}`TauCeti.CommHopfAlgCat.baseChangeHopfIdeal_surjective`: every Hopf ideal descends along
+  a surjective map of ground fields.
+* {forward}`Module.Basis.baseChangeHopfIdeal_coefficientHopfIdeal_of_forall_map_mem`: a
+  Galois-stable Hopf ideal is the base change of its coefficient Hopf ideal.
+* {forward}`Module.Basis.mem_coefficientHopfIdeal_iff_of_forall_map_mem`: that coefficient Hopf
+  ideal consists of the elements $`h` with $`1 \otimes h` in the Galois-stable Hopf ideal.
+* {forward}`TauCeti.CommHopfAlgCat.existsUnique_baseChangeHopfIdeal_eq_iff`: along such an
+  extension, the base-changed Hopf ideals are exactly the Galois-stable ones, each descending
+  uniquely.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §AG.14.
-* J. S. Milne, *Algebraic Groups* (2017), Appendix A.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §AG.14.
+* J. S. Milne, _Algebraic Groups_ (2017), Appendix A.
 -/
 
 public section
@@ -98,8 +104,9 @@ variable {k : Type u} {L : Type w} [Field k] [Field L] [Algebra k L]
 variable [Algebra.IsInvariant k L (L ≃ₐ[k] L)]
 variable {H : _root_.CommHopfAlgCat.{v} k}
 
-/-- For a Hopf ideal `I` of `L ⊗[k] H` stable under the automorphisms of `L / k`, every
-coefficient `c` of an element of `I`, in a basis of `L`, satisfies `1 ⊗ c ∈ I`. -/
+/-- For a Hopf ideal {lean}`I` of $`L \otimes_{k} H` stable under the automorphisms of $`L / k`,
+every coefficient $`c` of an element of {lean}`I`, in a basis of {lean}`L`, satisfies
+$`1 \otimes c \in I`. -/
 private theorem one_tmul_equivFinsuppOfBasisLeft_mem {κ : Type*} [DecidableEq κ]
     (b : Module.Basis κ k L) (I : HopfIdeal L (baseChange (K := L) H))
     (hI : ∀ σ : L ≃ₐ[k] L, ∀ x ∈ I, TensorProduct.map σ.toLinearMap LinearMap.id x ∈ I)
@@ -115,10 +122,10 @@ private theorem one_tmul_equivFinsuppOfBasisLeft_mem {κ : Type*} [DecidableEq �
   have hy := b.equivFinsuppOfBasisLeft_lTensor_apply p.subtype y j
   exact HopfIdeal.mem_toIdeal.mp (hy ▸ (TensorProduct.equivFinsuppOfBasisLeft b y j).property)
 
-/-- **Descent of Hopf ideals.** Along a field extension `L / k` whose automorphism group has fixed
-field `k`, for instance a Galois extension, a Hopf ideal of `L ⊗[k] H` stable under the
-scalar-factor action of the automorphisms is the base change of its coefficient Hopf ideal in any
-basis of `L`. -/
+/-- *Descent of Hopf ideals.* Along a field extension $`L / k` whose automorphism group has fixed
+field {lean}`k`, for instance a Galois extension, a Hopf ideal of $`L \otimes_{k} H` stable under
+the scalar-factor action of the automorphisms is the base change of its coefficient Hopf ideal in
+any basis of {lean}`L`. -/
 theorem _root_.Module.Basis.baseChangeHopfIdeal_coefficientHopfIdeal_of_forall_map_mem
     {κ : Type*} [DecidableEq κ] (b : Module.Basis κ k L)
     (I : HopfIdeal L (baseChange (K := L) H))
@@ -130,9 +137,9 @@ theorem _root_.Module.Basis.baseChangeHopfIdeal_coefficientHopfIdeal_of_forall_m
   intro z hz j
   exact HopfIdeal.mem_toIdeal.mpr (one_tmul_equivFinsuppOfBasisLeft_mem b I hI hz j)
 
-/-- Along a field extension `L / k` whose automorphism group has fixed field `k`, the Hopf ideal
-descended from a Hopf ideal `I` of `L ⊗[k] H` stable under the automorphisms consists of the
-elements `h` of `H` with `1 ⊗ h ∈ I`. -/
+/-- Along a field extension $`L / k` whose automorphism group has fixed field {lean}`k`, the Hopf
+ideal descended from a Hopf ideal {lean}`I` of $`L \otimes_{k} H` stable under the automorphisms
+consists of the elements {lean}`h` of {lean}`H` with $`1 \otimes h \in I`. -/
 theorem _root_.Module.Basis.mem_coefficientHopfIdeal_iff_of_forall_map_mem
     {κ : Type*} [DecidableEq κ] (b : Module.Basis κ k L)
     (I : HopfIdeal L (baseChange (K := L) H))
@@ -141,11 +148,12 @@ theorem _root_.Module.Basis.mem_coefficientHopfIdeal_iff_of_forall_map_mem
   conv_rhs => rw [← b.baseChangeHopfIdeal_coefficientHopfIdeal_of_forall_map_mem I hI,
     one_tmul_mem_baseChangeHopfIdeal_iff]
 
-/-- Along a field extension `L / k` whose automorphism group has fixed field `k`, for instance a
-Galois extension, a Hopf ideal of `L ⊗[k] H` is the base change of a Hopf ideal of `H` exactly when
-it is fixed by the scalar-factor transport `mapBaseChangeHopfIdeal` along every automorphism,
-and that Hopf ideal of `H` is then unique. Geometrically, a closed subgroup of the base-changed
-group is defined over `k` exactly when it is stable under `Gal(L / k)`. -/
+/-- Along a field extension $`L / k` whose automorphism group has fixed field {lean}`k`, for
+instance a Galois extension, a Hopf ideal of $`L \otimes_{k} H` is the base change of a Hopf ideal
+of {lean}`H` exactly when it is fixed by the scalar-factor transport {name}`mapBaseChangeHopfIdeal`
+along every automorphism, and that Hopf ideal of {lean}`H` is then unique. Geometrically, a closed
+subgroup of the base-changed group is defined over {lean}`k` exactly when it is stable under
+$`\operatorname{Gal}(L / k)`. -/
 theorem existsUnique_baseChangeHopfIdeal_eq_iff (I : HopfIdeal L (baseChange (K := L) H)) :
     (∃! J : HopfIdeal k H, baseChangeHopfIdeal (K := L) J = I) ↔
       ∀ σ : L ≃ₐ[k] L, mapBaseChangeHopfIdeal σ I = I := by

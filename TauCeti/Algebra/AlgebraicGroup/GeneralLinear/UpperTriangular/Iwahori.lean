@@ -7,21 +7,26 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.UpperTriangular.Basic
 public import TauCeti.Algebra.AlgebraicGroup.LoopGroup.Preimage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Iwahori subgroup of `GL_n`
+# The Iwahori subgroup of $`\operatorname{GL}_n`
 
-For a commutative ring `k`, a commutative `k`-algebra `R` and the upper triangular subgroup
-`B ⊆ GL_n` (`TauCeti.GeneralLinear.UpperTriangular.definingHopfIdeal`), the preimage of `B(R)`
-under reduction modulo `t`, `TauCeti.HopfAlgebra.positiveLoopPreimage`, is the Iwahori subgroup
-of `GL_n(R⟦t⟧)`: the matrices whose entries strictly below the diagonal are divisible by `t`.
-For `n = 2` these are the matrices of `GL₂(R⟦t⟧)` whose lower left entry lies in `t R⟦t⟧`.
+For a commutative ring $`k`, a commutative $`k`-algebra $`R` and the upper triangular subgroup
+$`B \subseteq \operatorname{GL}_n`
+({name}`TauCeti.GeneralLinear.UpperTriangular.definingHopfIdeal`), the preimage of $`B(R)` under
+reduction modulo $`t`, {name}`TauCeti.HopfAlgebra.positiveLoopPreimage`, is the Iwahori subgroup of
+$`\operatorname{GL}_n(R[[t]])`: the matrices whose entries strictly below the diagonal are divisible
+by $`t`. For $`n = 2` these are the matrices of $`\operatorname{GL}_2(R[[t]])` whose lower left
+entry lies in $`t R[[t]]`.
 
 ## Main results
 
-* `TauCeti.GeneralLinear.UpperTriangular.mem_positiveLoopPreimage_definingHopfIdeal_iff`: a
-  positive loop of `GL_n` lies in the Iwahori subgroup exactly when the entries of its matrix
-  strictly below the diagonal are divisible by `t`.
+* {forward}`TauCeti.GeneralLinear.UpperTriangular.mem_positiveLoopPreimage_definingHopfIdeal_iff`: a
+  positive loop of $`\operatorname{GL}_n` lies in the Iwahori subgroup exactly when the entries of
+  its matrix strictly below the diagonal are divisible by $`t`.
 
 ## References
 
@@ -39,9 +44,9 @@ namespace TauCeti.GeneralLinear.UpperTriangular
 
 variable {k : Type u} [CommRing k] {n : ℕ} {R : Type w} [CommRing R] [Algebra k R]
 
-/-- **The Iwahori subgroup of `GL_n`.** A positive loop `g ∈ GL_n(R⟦t⟧)` reduces modulo `t` into
-the upper triangular subgroup exactly when every entry of its matrix strictly below the diagonal
-is divisible by `t`. -/
+/-- *The Iwahori subgroup of $`\operatorname{GL}_n`.* A positive loop
+$`g \in \operatorname{GL}_n(R[[t]])` reduces modulo $`t` into the upper triangular subgroup exactly
+when every entry of its matrix strictly below the diagonal is divisible by $`t`. -/
 theorem mem_positiveLoopPreimage_definingHopfIdeal_iff
     (g : WithConv (GeneralLinear.coordinateHopfAlgebra k n →ₐ[k] R⟦X⟧)) :
     g ∈ HopfAlgebra.positiveLoopPreimage (GeneralLinear.coordinateHopfAlgebra k n)

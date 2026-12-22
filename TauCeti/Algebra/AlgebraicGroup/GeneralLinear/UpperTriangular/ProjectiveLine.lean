@@ -11,41 +11,48 @@ import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.SmoothConnected
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.UpperTriangular.Borel
 import TauCeti.Algebra.AlgebraicGroup.Parabolic.ProjectiveOrbit
 import TauCeti.Algebra.AlgebraicGroup.Smooth.CharZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The flag variety of `GL₂` is the projective line
+# The flag variety of $`\operatorname{GL}_2` is the projective line
 
-For `GL₂` the Levi label `{0}ᶜ ⊆ Fin 1` is empty, so the maximal standard parabolic `P_({0}ᶜ)`
-is the upper-triangular Borel subgroup `B`, the stabilizer of the line `k e₀` of `k²`. Over an
-algebraically closed field, the representation of `GL_(n+2)/P_({0}ᶜ)` by projective space
-(`GeneralLinear.standardWeightComplZeroIsoProjectiveOrbitPoints`) specializes to the
-representation of `GL₂/B` by the projective line `ℙ¹ = P(k²)`, which is proper over `k`.
+For $`\operatorname{GL}_2` the Levi label $`\{0\}^c \subseteq \operatorname{Fin}(1)` is empty, so
+the maximal standard parabolic $`P_{\{0\}^c}` is the upper-triangular Borel subgroup $`B`, the
+stabilizer of the line $`k e_0` of $`k^2`. Over an algebraically closed field, the representation of
+$`\operatorname{GL}_{n+2}/P_{\{0\}^c}` by projective space
+({name (full := TauCeti.GeneralLinear.standardWeightComplZeroIsoProjectiveOrbitPoints)}`GeneralLinear.standardWeightComplZeroIsoProjectiveOrbitPoints`)
+specializes to the representation of $`\operatorname{GL}_2/B` by the projective line
+$`\mathbb{P}^1 = P(k^2)`, which is proper over $`k`.
 
-By the general criterion `TauCeti.HopfIdeal.isProper_overHom_iff_isParabolicOverAlgClosed`
-applied to the reduced group `GL₂`, every scheme representing `GL₂/H` for a smooth closed subgroup
-`H` is proper over `k` exactly when `H` is parabolic. In characteristic zero every closed subgroup
-is smooth, so the smoothness hypothesis on `H` is not needed.
+By the general criterion {name}`TauCeti.HopfIdeal.isProper_overHom_iff_isParabolicOverAlgClosed`
+applied to the reduced group $`\operatorname{GL}_2`, every scheme representing
+$`\operatorname{GL}_2/H` for a smooth closed subgroup $`H` is proper over $`k` exactly when $`H` is
+parabolic. In characteristic zero every closed subgroup is smooth, so the smoothness hypothesis on
+$`H` is not needed.
 
-The representation of the Borel quotient by `ℙ¹`, its scheme-level projection, and the
+The representation of the Borel quotient by $`\mathbb{P}^1`, its scheme-level projection, and the
 characteristic-zero equivalence adapt the corresponding results of
-`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Borel.ProjectiveLine` from `SL₂` to `GL₂`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Borel.ProjectiveLine` from
+$`\operatorname{SL}_2` to $`\operatorname{GL}_2`.
 
 ## Main declarations
 
-All declarations below are in the `TauCeti.GeneralLinear.UpperTriangular` namespace.
+All declarations below are in the TauCeti.GeneralLinear.UpperTriangular namespace.
 
-* `fppfHomogeneousQuotientIsoProjectiveOrbitPoints`: `GL₂/B` is represented by the projective
-  line.
-* `projectiveOrbitQuotientProjection_fppfHomogeneousQuotientIsoProjectiveOrbitPoints`: the
-  associated quotient projection of schemes is the orbit map of `[e₀]`.
-* `isProper_overHom_iff_isParabolicOverAlgClosed_of_charZero`: in characteristic zero, given a
-  scheme presentation of `GL₂/H` for a closed subgroup `H`, the representing scheme is proper
-  exactly when `H` is parabolic.
+* {forward (full := TauCeti.GeneralLinear.UpperTriangular.fppfHomogeneousQuotientIsoProjectiveOrbitPoints)}`fppfHomogeneousQuotientIsoProjectiveOrbitPoints`:
+  $`\operatorname{GL}_2/B` is represented by the projective line.
+* {forward (full := TauCeti.GeneralLinear.UpperTriangular.projectiveOrbitQuotientProjection_fppfHomogeneousQuotientIsoProjectiveOrbitPoints)}`projectiveOrbitQuotientProjection_fppfHomogeneousQuotientIsoProjectiveOrbitPoints`:
+  the associated quotient projection of schemes is the orbit map of $`[e_0]`.
+* {forward (full := TauCeti.GeneralLinear.UpperTriangular.isProper_overHom_iff_isParabolicOverAlgClosed_of_charZero)}`isProper_overHom_iff_isParabolicOverAlgClosed_of_charZero`:
+  in characteristic zero, given a scheme presentation of $`\operatorname{GL}_2/H` for a closed
+  subgroup $`H`, the representing scheme is proper exactly when $`H` is parabolic.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Example 7.19 and Theorem 17.16.
-* J. E. Humphreys, *Linear Algebraic Groups*, GTM 21, §21.3.
+* J. S. Milne, _Algebraic Groups_ (2017), Example 7.19 and Theorem 17.16.
+* J. E. Humphreys, _Linear Algebraic Groups_, GTM 21, §21.3.
 -/
 
 public section
@@ -62,8 +69,8 @@ variable {k : Type u} [Field k] [IsAlgClosed k]
 
 omit [IsAlgClosed k] in
 variable (k) in
-/-- For `GL₂` the upper-triangular subgroup is the maximal standard parabolic `P_({0}ᶜ)`: both are
-the stabilizer of the line `k e₀`. -/
+/-- For $`\operatorname{GL}_2` the upper-triangular subgroup is the maximal standard parabolic
+$`P_{\{0\}^c}`: both are the stabilizer of the line $`k e_0`. -/
 private theorem definingHopfIdeal_two_eq :
     UpperTriangular.definingHopfIdeal k 2 =
       weightParabolicDefiningHopfIdeal k (standardWeight ({0}ᶜ : Finset (Fin 1))) :=
@@ -72,11 +79,11 @@ private theorem definingHopfIdeal_two_eq :
       (n := 0) k)
 
 variable (k) in
-/-- **`GL₂/B` is the projective line.** Over an algebraically closed field, the fppf homogeneous
-quotient of `GL₂` by its upper-triangular subgroup is isomorphic to the sheaf of points of the
-projective orbit scheme of `[e₀]`, which is all of `ℙ¹ = P(k²)` by `isIso_projectiveOrbitι`. It is
-`standardWeightComplZeroIsoProjectiveOrbitPoints` in rank two, transported along the equality of
-`B` with `P_({0}ᶜ)`. -/
+/-- *$`\operatorname{GL}_2/B` is the projective line.* Over an algebraically closed field, the fppf
+homogeneous quotient of $`\operatorname{GL}_2` by its upper-triangular subgroup is isomorphic to the
+sheaf of points of the projective orbit scheme of $`[e_0]`, which is all of $`\mathbb{P}^1 = P(k^2)`
+by {name}`isIso_projectiveOrbitι`. It is {name}`standardWeightComplZeroIsoProjectiveOrbitPoints` in
+rank two, transported along the equality of $`B` with $`P_{\{0\}^c}`. -/
 noncomputable def fppfHomogeneousQuotientIsoProjectiveOrbitPoints :
     CommHopfAlgCat.fppfHomogeneousQuotient (GeneralLinear.coordinateHopfAlgebra k 2)
         (UpperTriangular.definingHopfIdeal k 2) ≅
@@ -86,8 +93,8 @@ noncomputable def fppfHomogeneousQuotientIsoProjectiveOrbitPoints :
     standardWeightComplZeroIsoProjectiveOrbitPoints k 0
 
 variable (k) in
-/-- The representing isomorphism of `GL₂/B` restricts to the orbit map of `[e₀]` along the
-projection `GL₂ ⟶ GL₂/B`. -/
+/-- The representing isomorphism of $`\operatorname{GL}_2/B` restricts to the orbit map of $`[e_0]`
+along the projection $`\operatorname{GL}_2 \longrightarrow \operatorname{GL}_2/B`. -/
 @[reassoc (attr := simp)]
 theorem fppfHomogeneousQuotientProjection_comp_fppfHomogeneousQuotientIsoProjectiveOrbitPoints_hom :
     CommHopfAlgCat.fppfHomogeneousQuotientProjection (GeneralLinear.coordinateHopfAlgebra k 2)
@@ -101,8 +108,8 @@ theorem fppfHomogeneousQuotientProjection_comp_fppfHomogeneousQuotientIsoProject
     fppfHomogeneousQuotientProjection_comp_standardWeightComplZeroIsoProjectiveOrbitPoints_hom]
 
 variable (k) in
-/-- The quotient projection of schemes `GL₂ ⟶ ℙ¹` attached to the representing isomorphism of
-`GL₂/B` is the orbit map of `[e₀]`. -/
+/-- The quotient projection of schemes $`\operatorname{GL}_2 \longrightarrow \mathbb{P}^1` attached
+to the representing isomorphism of $`\operatorname{GL}_2/B` is the orbit map of $`[e_0]`. -/
 @[simp]
 theorem projectiveOrbitQuotientProjection_fppfHomogeneousQuotientIsoProjectiveOrbitPoints :
     Comodule.projectiveOrbitQuotientProjection (UpperTriangular.definingHopfIdeal k 2)
@@ -115,10 +122,10 @@ theorem projectiveOrbitQuotientProjection_fppfHomogeneousQuotientIsoProjectiveOr
 
 variable {X : Over (Spec (CommRingCat.of k))}
 
-/-- **Proper is parabolic for `GL₂` in characteristic zero.** Over an algebraically closed field
-of characteristic zero, let `H` be any closed subgroup of `GL₂`, cut out by `I`. Every scheme
-representing the fppf quotient `GL₂/H` is proper over `k` exactly when `H` is parabolic.
-Cartier's theorem supplies the smoothness of `H`. -/
+/-- *Proper is parabolic for $`\operatorname{GL}_2` in characteristic zero.* Over an algebraically
+closed field of characteristic zero, let $`H` be any closed subgroup of $`\operatorname{GL}_2`, cut
+out by {lean}`I`. Every scheme representing the fppf quotient $`\operatorname{GL}_2/H` is proper
+over {lean}`k` exactly when $`H` is parabolic. Cartier's theorem supplies the smoothness of $`H`. -/
 theorem isProper_overHom_iff_isParabolicOverAlgClosed_of_charZero [CharZero k]
     (I : HopfIdeal k (GeneralLinear.coordinateHopfAlgebra k 2))
     (e : CommHopfAlgCat.fppfHomogeneousQuotient (GeneralLinear.coordinateHopfAlgebra k 2) I ≅

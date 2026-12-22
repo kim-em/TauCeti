@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.Nilpotent.GeometricallyReduced
 import Mathlib.RingTheory.FiniteStability
 import TauCeti.RingTheory.Spectrum.Prime.Topology
 
+set_option doc.verso true
+
 /-!
 # Faithfully flat homomorphisms to geometrically reduced affine groups
 
@@ -21,8 +23,8 @@ without assuming it as part of the input.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Propositions 1.65(a) and 1.70.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §14.
+* J. S. Milne, _Algebraic Groups_ (2017), Propositions 1.65(a) and 1.70.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §14.
 -/
 
 public section

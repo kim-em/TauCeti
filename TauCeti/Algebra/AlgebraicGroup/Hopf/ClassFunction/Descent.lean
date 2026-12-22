@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 import Mathlib.RingTheory.Finiteness.Descent
 import Mathlib.RingTheory.TensorProduct.Finite
 
+set_option doc.verso true
+
 /-!
 # Descent of finite maps of conjugacy quotients
 

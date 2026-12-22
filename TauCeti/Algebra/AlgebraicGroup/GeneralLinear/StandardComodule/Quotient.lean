@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.StandardComodule
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Basic
 
+set_option doc.verso true
+
 /-!
 # Point actions through Hopf quotients of the general linear group
 
@@ -26,7 +28,8 @@ universe u
 
 variable (R : Type u) [CommRing R] (n : ℕ)
 
-/-- Points of a coordinate map killing `J` preserve subcomodules of the quotient representation. -/
+/-- Points of a coordinate map killing {lean}`J` preserve subcomodules of the quotient
+representation. -/
 theorem quotientStandardComodule_mulVec_mem
     (J : HopfIdeal R (coordinateHopfAlgebra R n))
     {B : CommHopfAlgCat.{u} R} (φ : coordinateHopfAlgebra R n ⟶ B)

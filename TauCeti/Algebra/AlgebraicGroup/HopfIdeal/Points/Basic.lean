@@ -8,50 +8,59 @@ module
 public import Mathlib.RingTheory.Nilpotent.Lemmas
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Basic
 public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Augmentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points of Hopf-ideal quotients
 
-For a Hopf ideal `I` in a commutative Hopf algebra `H`, the quotient coordinate Hopf algebra
-`H ⧸ I` represents a closed subgroup of the affine group represented by `H`. On functors of
+For a Hopf ideal $`I` in a commutative Hopf algebra $`H`, the quotient coordinate Hopf algebra
+$`H / I` represents a closed subgroup of the affine group represented by $`H`. On functors of
 points this is the injective group homomorphism
-`(H ⧸ I →ₐ[R] A) → (H →ₐ[R] A)` obtained by pre-composing with the quotient map
-`H → H ⧸ I`.
+$`\operatorname{Hom}_{R\text{-alg}}(H / I, A) \to \operatorname{Hom}_{R\text{-alg}}(H, A)` obtained
+by pre-composing with the quotient map $`H \to H / I`.
 
 This file records the point-level part of that dictionary. The image is characterized by the
-ordinary algebraic condition that an `A`-point of `H` vanish on the ideal `I`; equivalently,
+ordinary algebraic condition that an $`A`-point of $`H` vanish on the ideal $`I`; equivalently,
 the point factors uniquely through the quotient algebra.
 
 ## Main declarations
 
-* `CommHopfAlgCat.quotientPointsHom`: the group homomorphism from quotient points to
-  ambient points.
-* `CommHopfAlgCat.liftQuotientPoint`: factor an ambient point through `H ⧸ I` when it
-  kills `I`.
-* `CommHopfAlgCat.mem_range_quotientPointsHom_iff`: quotient points are exactly ambient
-  points killing `I`.
-* `CommHopfAlgCat.quotientPointsSubgroup`: the subgroup of ambient points cut out by `I`;
-  membership is containment of `I` in the kernel of the point
-  (`CommHopfAlgCat.mem_quotientPointsSubgroup_iff_toIdeal_le_ker`).
-* `CommHopfAlgCat.eq_one_of_mem_quotientPointsSubgroup_augmentation`: the subgroup cut out by
-  the augmentation ideal consists only of the identity point.
-* `CommHopfAlgCat.instIsMulCommutativeQuotientPointsSubgroup`: when the quotient Hopf algebra is
-  cocommutative, the cut-out point subgroup is commutative.
-* `CommHopfAlgCat.mem_quotientPointsSubgroup_map_iff`: membership in the point subgroup cut out
-  by an ideal mapped along a morphism is detected after pullback, and
-  `CommHopfAlgCat.quotientPointsSubgroup_map_eq_comap` its form for subgroups.
-* `CommHopfAlgCat.Hom.mem_quotientPointsSubgroup_map_iff_of_eq_mkQuotient`: the same along a
-  quotient morphism, with the pullback written through `quotientPointsHom`.
-* `BialgHom.mapDomain_mem_quotientPointsSubgroup_comapOfSurjective_iff`: transport of
+* {forward (full := TauCeti.CommHopfAlgCat.quotientPointsHom)}`CommHopfAlgCat.quotientPointsHom`:
+  the group homomorphism from quotient points to ambient points.
+* {forward (full := TauCeti.CommHopfAlgCat.liftQuotientPoint)}`CommHopfAlgCat.liftQuotientPoint`:
+  factor an ambient point through $`H / I` when it kills $`I`.
+* {forward (full := TauCeti.CommHopfAlgCat.mem_range_quotientPointsHom_iff)}`CommHopfAlgCat.mem_range_quotientPointsHom_iff`:
+  quotient points are exactly ambient points killing $`I`.
+* {forward (full := TauCeti.CommHopfAlgCat.quotientPointsSubgroup)}`CommHopfAlgCat.quotientPointsSubgroup`:
+  the subgroup of ambient points cut out by $`I`; membership is containment of $`I` in the kernel of
+  the point
+  ({forward (full := TauCeti.CommHopfAlgCat.mem_quotientPointsSubgroup_iff_toIdeal_le_ker)}`CommHopfAlgCat.mem_quotientPointsSubgroup_iff_toIdeal_le_ker`).
+* {forward (full := TauCeti.CommHopfAlgCat.eq_one_of_mem_quotientPointsSubgroup_augmentation)}`CommHopfAlgCat.eq_one_of_mem_quotientPointsSubgroup_augmentation`:
+  the subgroup cut out by the augmentation ideal consists only of the identity point.
+* {forward (full := TauCeti.CommHopfAlgCat.instIsMulCommutativeQuotientPointsSubgroup)}`CommHopfAlgCat.instIsMulCommutativeQuotientPointsSubgroup`:
+  when the quotient Hopf algebra is cocommutative, the cut-out point subgroup is commutative.
+* {forward (full := TauCeti.CommHopfAlgCat.mem_quotientPointsSubgroup_map_iff)}`CommHopfAlgCat.mem_quotientPointsSubgroup_map_iff`:
+  membership in the point subgroup cut out by an ideal mapped along a morphism is detected after
+  pullback, and
+  {forward (full := TauCeti.CommHopfAlgCat.quotientPointsSubgroup_map_eq_comap)}`CommHopfAlgCat.quotientPointsSubgroup_map_eq_comap`
+  its form for subgroups.
+* {forward}`CommHopfAlgCat.Hom.mem_quotientPointsSubgroup_map_iff_of_eq_mkQuotient`: the same along
+  a quotient morphism, with the pullback written through
+  {forward (full := TauCeti.CommHopfAlgCat.quotientPointsHom)}`quotientPointsHom`.
+* {forward}`BialgHom.mapDomain_mem_quotientPointsSubgroup_comapOfSurjective_iff`: transport of
   quotient-subgroup membership along a surjective bialgebra morphism.
-* `CommHopfAlgCat.range_mapDomain_mkQuotient`: the image of `(mkQuotient H I).hom` under
-  `BialgHom.mapDomain` on `A`-valued points is `quotientPointsSubgroup H I (CommAlgCat.of R A)`.
+* {forward}`CommHopfAlgCat.range_mapDomain_mkQuotient`: the image of the quotient morphism
+  $`H \to H / I` under {name}`BialgHom.mapDomain` on $`A`-valued points is
+  {forward}`TauCeti.CommHopfAlgCat.quotientPointsSubgroup` for $`H` and $`I`, evaluated at the
+  object {name}`CommAlgCat.of` of $`R` and $`A`.
 
 ## Implementation notes
 
 The file builds on the quotient Hopf algebra API in
-`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Basic` and on Mathlib's algebra quotient
-universal property `Ideal.Quotient.liftₐ`.
+{module}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Basic` and on Mathlib's algebra quotient
+universal property {name}`Ideal.Quotient.liftₐ`.
 -/
 
 public section
@@ -69,10 +78,11 @@ namespace CommHopfAlgCat
 
 variable {R : Type u} [CommRing R]
 
-/-- The map on `A`-points induced by the quotient coordinate morphism `H ⟶ H ⧸ I`.
+/-- The map on {lean}`A`-points induced by the quotient coordinate morphism
+$`H \longrightarrow H / I`.
 
 Contravariantly, this is the closed-subgroup inclusion on points: it sends a point of the
-quotient Hopf algebra to its composite with the quotient map from `H`. -/
+quotient Hopf algebra to its composite with the quotient map from {lean}`H`. -/
 @[expose] noncomputable def quotientPointsHom (H : _root_.CommHopfAlgCat.{v} R)
     (I : HopfIdeal R H) (A : CommAlgCat.{w} R) :
     HopfAlgebra.points (R := R) (H := quotient H I) A ⟶
@@ -87,14 +97,15 @@ lemma quotientPointsHom_apply (H : _root_.CommHopfAlgCat.{v} R) (I : HopfIdeal R
       toConv (f.ofConv.comp ((mkQuotient H I).hom : H →ₐ[R] quotient H I)) :=
   CommHopfAlgCat.Hom.mapPointsFunctor_app_apply (mkQuotient H I) A f
 
-/-- As a function on points, `quotientPointsHom` is precomposition by the quotient bialgebra map. -/
+/-- As a function on points, {name}`quotientPointsHom` is precomposition by the quotient bialgebra
+map. -/
 theorem coe_quotientPointsHom (H : _root_.CommHopfAlgCat.{v} R) (I : HopfIdeal R H)
     (A : CommAlgCat.{w} R) :
     ⇑(quotientPointsHom H I A) = BialgHom.mapDomain (A := A) (mkQuotient H I).hom := by
   funext f
   rw [quotientPointsHom_apply, BialgHom.mapDomain_apply]
 
-/-- Pointwise form of `CommHopfAlgCat.quotientPointsHom_apply`. -/
+/-- Pointwise form of {name}`CommHopfAlgCat.quotientPointsHom_apply`. -/
 @[simp]
 lemma quotientPointsHom_apply_apply (H : _root_.CommHopfAlgCat.{v} R)
     (I : HopfIdeal R H) (A : CommAlgCat.{w} R)
@@ -123,7 +134,7 @@ lemma quotientPointsHom_injective (H : _root_.CommHopfAlgCat.{v} R)
   CommHopfAlgCat.Hom.mapPointsFunctor_app_injective_of_surjective (mkQuotient H I)
     (mkQuotient_surjective H I) A
 
-/-- An ambient `A`-point factors through `H ⧸ I` when it kills the Hopf ideal `I`. -/
+/-- An ambient {lean}`A`-point factors through $`H / I` when it kills the Hopf ideal {lean}`I`. -/
 noncomputable def liftQuotientPoint (H : _root_.CommHopfAlgCat.{v} R)
     (I : HopfIdeal R H) (A : CommAlgCat.{w} R)
     (g : HopfAlgebra.points (R := R) (H := H) A)
@@ -133,7 +144,7 @@ noncomputable def liftQuotientPoint (H : _root_.CommHopfAlgCat.{v} R)
     intro h hh
     exact hg h ((HopfIdeal.mem_toIdeal (I := I)).mp hh)))
 
-/-- The quotient point built from a point killing `I` evaluates on a quotient class by
+/-- The quotient point built from a point killing {lean}`I` evaluates on a quotient class by
 choosing any representative. -/
 @[simp]
 lemma liftQuotientPoint_mk (H : _root_.CommHopfAlgCat.{v} R)
@@ -145,7 +156,7 @@ lemma liftQuotientPoint_mk (H : _root_.CommHopfAlgCat.{v} R)
   AlgHom.congr_fun (Ideal.Quotient.liftₐ_comp I.toIdeal g.ofConv
     fun h hh ↦ hg h ((HopfIdeal.mem_toIdeal (I := I)).mp hh)) h
 
-/-- Factoring a point that kills `I` through the quotient and then including it back in the
+/-- Factoring a point that kills {lean}`I` through the quotient and then including it back in the
 ambient point group recovers the original point. -/
 @[simp]
 lemma quotientPointsHom_liftQuotientPoint (H : _root_.CommHopfAlgCat.{v} R)
@@ -174,8 +185,8 @@ theorem commutator_liftQuotientPoint_apply_mkQuotient
   rw [mkQuotient_apply]
   exact heval.symm
 
-/-- The quotient point factoring an ambient point `g` is `f` exactly when `g` is the inclusion of
-`f`. -/
+/-- The quotient point factoring an ambient point {lean}`g` is {lean}`f` exactly when {lean}`g` is
+the inclusion of {lean}`f`. -/
 lemma liftQuotientPoint_eq_iff (H : _root_.CommHopfAlgCat.{v} R)
     (I : HopfIdeal R H) (A : CommAlgCat.{w} R)
     (g : HopfAlgebra.points (R := R) (H := H) A)
@@ -212,16 +223,16 @@ theorem _root_.CommHopfAlgCat.quotientPointsHom_bijective_of_le_nilradical
   exact (mem_range_quotientPointsHom_iff H I A g).mpr fun x hx ↦
     ((mem_nilradical.mp (hI (HopfIdeal.mem_toIdeal.mpr hx))).map g.ofConv).eq_zero
 
-/-- The subgroup of ambient `A`-points cut out by a Hopf ideal `I`.
+/-- The subgroup of ambient {lean}`A`-points cut out by a Hopf ideal {lean}`I`.
 
-Its elements are exactly those algebra maps `H →ₐ[R] A` that vanish on `I`; this is the
-point-level closed subgroup represented by the quotient coordinate Hopf algebra `H ⧸ I`. -/
+Its elements are exactly those algebra maps {lean}`H →ₐ[R] A` that vanish on {lean}`I`; this is the
+point-level closed subgroup represented by the quotient coordinate Hopf algebra $`H / I`. -/
 @[expose] noncomputable def quotientPointsSubgroup (H : _root_.CommHopfAlgCat.{v} R)
     (I : HopfIdeal R H) (A : CommAlgCat.{w} R) :
     Subgroup (HopfAlgebra.points (R := R) (H := H) A) :=
   (quotientPointsHom H I A).hom.range
 
-/-- The points cut out by `I` form a commutative group whenever the quotient coordinate Hopf
+/-- The points cut out by {lean}`I` form a commutative group whenever the quotient coordinate Hopf
 algebra is cocommutative. -/
 instance instIsMulCommutativeQuotientPointsSubgroup
     (H : _root_.CommHopfAlgCat.{v} R) (I : HopfIdeal R H)
@@ -303,8 +314,8 @@ theorem quotientPointsSubgroup_map_eq_comap {H K : _root_.CommHopfAlgCat.{v} R} 
       (quotientPointsSubgroup H J A).comap (BialgHom.mapDomain (A := A) φ.hom) :=
   Subgroup.ext fun g ↦ mem_quotientPointsSubgroup_map_iff φ J A g
 
-/-- If a morphism `phi` maps the Hopf ideal `I` into `J`, then pulling back along `phi` carries
-the points of `J` into the points of `I`. -/
+/-- If a morphism {lean}`phi` maps the Hopf ideal {lean}`I` into {lean}`J`, then pulling back along
+{lean}`phi` carries the points of {lean}`J` into the points of {lean}`I`. -/
 theorem mapDomain_mem_quotientPointsSubgroup_of_map_le
     {H K : _root_.CommHopfAlgCat.{v} R} (phi : H ⟶ K)
     {I : HopfIdeal R H} {J : HopfIdeal R K} (hIJ : I.map phi.hom ≤ J) (A : CommAlgCat.{w} R)
@@ -315,9 +326,9 @@ theorem mapDomain_mem_quotientPointsSubgroup_of_map_le
   rw [BialgHom.mapDomain_apply_apply]
   exact hf _ (hIJ (HopfIdeal.mem_map_of_mem phi.hom hx))
 
-/-- For the quotient morphism `q : H ⟶ H ⧸ I`, given with `hq : q = mkQuotient H I`, a point of
-`H ⧸ I` vanishes on the image of a Hopf ideal `J` of `H` exactly when the corresponding point of
-`H` vanishes on `J`. -/
+/-- For the quotient morphism $`q : H \longrightarrow H / I`, given with
+{lean}`hq : q = mkQuotient H I`, a point of $`H / I` vanishes on the image of a Hopf ideal {lean}`J`
+of {lean}`H` exactly when the corresponding point of {lean}`H` vanishes on {lean}`J`. -/
 theorem _root_.CommHopfAlgCat.Hom.mem_quotientPointsSubgroup_map_iff_of_eq_mkQuotient
     {H : _root_.CommHopfAlgCat.{v} R} {I : HopfIdeal R H} (q : H ⟶ quotient H I)
     (hq : q = mkQuotient H I) (J : HopfIdeal R H) (A : CommAlgCat.{w} R)
@@ -358,8 +369,9 @@ lemma quotientPointsHom_mem_quotientPointsSubgroup (H : _root_.CommHopfAlgCat.{v
     quotientPointsHom H I A f ∈ quotientPointsSubgroup H I A :=
   ⟨f, rfl⟩
 
-/-- On `A`-valued points, the image of `(mkQuotient H I).hom` under `BialgHom.mapDomain` is the
-underlying set of `quotientPointsSubgroup H I (CommAlgCat.of R A)`. -/
+/-- On {lean}`A`-valued points, the image of {lean}`(mkQuotient H I).hom` under
+{name}`BialgHom.mapDomain` is the underlying set of
+{lean}`quotientPointsSubgroup H I (CommAlgCat.of R A)`. -/
 theorem _root_.CommHopfAlgCat.range_mapDomain_mkQuotient (H : _root_.CommHopfAlgCat.{v} R)
     (I : HopfIdeal R H) {A : Type w} [CommRing A] [Algebra R A] :
     Set.range (BialgHom.mapDomain (A := A) (mkQuotient H I).hom) =

@@ -9,13 +9,15 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.UpperTriangular.Induc
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Coordinate.Translation
 public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.LinearDual
 
+set_option doc.verso true
+
 /-!
 # Equivariance of the polynomial model of induced modules
 
-The comparison from dual Weyl polynomials to right-weight functions sends `p` to
-`p * det ^ (-m)`. This file proves that it intertwines the determinant-twisted row
+The comparison from dual Weyl polynomials to right-weight functions sends $`p` to
+$`p \cdot \det^{-m}`. This file proves that it intertwines the determinant-twisted row
 substitution with left translation. For the point action of the left regular comodule,
-the row substitution uses the inverse matrix, as required by `(g • f)(x) = f(g⁻¹x)`.
+the row substitution uses the inverse matrix, as required by $`(g \cdot f)(x) = f(g^{-1}x)`.
 
 All statements hold over arbitrary commutative rings. In particular, applying them
 with a polynomial or a coordinate algebra as base ring also detects universal points;
@@ -23,8 +25,8 @@ no assumption that rational points separate functions is used.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., I.3.3 and II.2.1.
-* J. A. Green, *Polynomial Representations of GLₙ*, Chapter 4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., I.3.3 and II.2.1.
+* J. A. Green, _Polynomial Representations of GLₙ_, Chapter 4.
 -/
 
 public section
@@ -37,8 +39,8 @@ namespace TauCeti.GeneralLinear.UpperTriangular
 variable {R : Type*} [CommRing R] {n : ℕ}
 
 /-- The polynomial comparison intertwines pullback by left translation with row
-substitution, twisted by the value of the determinant character `det ^ (-m)`.
-The degree shift `e = d + m` allows arbitrary integer weights. -/
+substitution, twisted by the value of the determinant character $`\det^{-m}`.
+The degree shift $`e = d + m` allows arbitrary integer weights. -/
 theorem leftTranslationAlgEquiv_dualWeylModuleEquiv
     {d : Fin n → ℤ} {e : Fin n → ℕ} {m : ℤ} (h : ∀ i, (e i : ℤ) = d i + m)
     (g : WithConv (GeneralLinear.coordinateHopfAlgebra R n →ₐ[R] R))
@@ -58,7 +60,7 @@ theorem leftTranslationAlgEquiv_dualWeylModuleEquiv
     (GroupLike.isGroupLikeElem_val _), mul_smul_comm]
 
 /-- On the left regular comodule, the induced-module comparison carries the action of
-`g` to row substitution by `g⁻¹`, with the determinant twist evaluated at `g⁻¹`. -/
+{lean}`g` to row substitution by $`g^{-1}`, with the determinant twist evaluated at $`g^{-1}`. -/
 theorem lid_endOfPoint_dualWeylModuleEquiv
     {d : Fin n → ℤ} {e : Fin n → ℕ} {m : ℤ} (h : ∀ i, (e i : ℤ) = d i + m)
     (g : WithConv (GeneralLinear.coordinateHopfAlgebra R n →ₐ[R] R))

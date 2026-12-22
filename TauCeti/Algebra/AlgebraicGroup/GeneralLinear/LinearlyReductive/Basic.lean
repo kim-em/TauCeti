@@ -13,33 +13,37 @@ import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Center
 import TauCeti.Algebra.AlgebraicGroup.Representation.Normal.LinearlyReductive
 import TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive.Exact
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complete reducibility for general linear groups in characteristic zero
 
-Every finite-dimensional rational representation of `GLₙ` over a field of characteristic zero
-is completely reducible. This includes rank zero and does not require the field to be
-algebraically closed.
+Every finite-dimensional rational representation of $`\operatorname{GL}_n` over a field of
+characteristic zero is completely reducible. This includes rank zero and does not require the field
+to be algebraically closed.
 
-Over an algebraic closure, taking invariants under the scalar center preserves surjections,
-because the center is a torus. These invariants are ambient subrepresentations. Taking their
-`SLₙ`-invariants again preserves surjections, by complete reducibility for `SLₙ`. Since every
-invertible matrix over an algebraically closed field is a product of a determinant-one matrix
-and a central matrix, the resulting invariant vectors are exactly the `GLₙ`-invariant vectors.
-Exactness of invariants gives complete reducibility, which then descends to the original field.
+Over an algebraic closure, taking invariants under the scalar center preserves surjections, because
+the center is a torus. These invariants are ambient subrepresentations. Taking their
+$`\operatorname{SL}_n`-invariants again preserves surjections, by complete reducibility for
+$`\operatorname{SL}_n`. Since every invertible matrix over an algebraically closed field is a
+product of a determinant-one matrix and a central matrix, the resulting invariant vectors are
+exactly the $`\operatorname{GL}_n`-invariant vectors. Exactness of invariants gives complete
+reducibility, which then descends to the original field.
 
-Unlike `SLₙ`, `GLₙ` does not have a semisimple Lie algebra in positive rank, so the
-nondegenerate-Killing-form criterion alone does not apply.
+Unlike $`\operatorname{SL}_n`, $`\operatorname{GL}_n` does not have a semisimple Lie algebra in
+positive rank, so the nondegenerate-Killing-form criterion alone does not apply.
 
 ## Main declaration
 
-* `TauCeti.GeneralLinear.linearlyReductiveCommHopfAlgProperty_coordinateHopfAlgebra`:
-  `GLₙ` is linearly reductive in characteristic zero.
+* {forward}`TauCeti.GeneralLinear.linearlyReductiveCommHopfAlgProperty_coordinateHopfAlgebra`:
+  $`\operatorname{GL}_n` is linearly reductive in characteristic zero.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §13.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §3.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, §13.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §3.2.
 
 The proof uses the existing special-linear complete-reducibility theorem, the scalar-center
 coordinate isomorphism, and the exactness-of-invariants criterion for comodules.
@@ -100,9 +104,9 @@ variable {N : Type u} [AddCommGroup N] [Module k N]
   [Comodule k (coordinateHopfAlgebra k n) N]
 
 omit [IsAlgClosed k] in
-/-- A `GLₙ`-fixed vector `y` of a subcomodule `F` has, under a surjective comodule map from a
-subcomodule `E`, a preimage in `E` fixed by every point of `SLₙ`, by complete reducibility
-for `SLₙ`. -/
+/-- A $`\operatorname{GL}_n`-fixed vector {lean}`y` of a subcomodule {lean}`F` has, under a
+surjective comodule map from a subcomodule {lean}`E`, a preimage in {lean}`E` fixed by every point
+of $`\operatorname{SL}_n`, by complete reducibility for $`\operatorname{SL}_n`. -/
 private theorem exists_specialLinear_fixed_preimage
     {E : Subcomodule k (coordinateHopfAlgebra k n) M}
     {F : Subcomodule k (coordinateHopfAlgebra k n) N}
@@ -208,8 +212,9 @@ end AlgClosed
 
 public section
 
-/-- **`GLₙ` is linearly reductive in characteristic zero.** Every finite-dimensional rational
-representation is completely reducible, over any field of characteristic zero and in every rank. -/
+/-- *$`\operatorname{GL}_n` is linearly reductive in characteristic zero.* Every finite-dimensional
+rational representation is completely reducible, over any field of characteristic zero and in every
+rank. -/
 theorem linearlyReductiveCommHopfAlgProperty_coordinateHopfAlgebra
     (k : Type u) [Field k] [CharZero k] (n : ℕ) :
     linearlyReductiveCommHopfAlgProperty k (coordinateHopfAlgebra k n) := by

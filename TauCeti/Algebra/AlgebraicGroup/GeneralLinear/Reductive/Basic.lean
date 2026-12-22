@@ -9,37 +9,41 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.StandardComodule
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.SmoothConnected
 public import TauCeti.Algebra.AlgebraicGroup.Reductive.Basic
 import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Faithful
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The general linear group is reductive
 
-The coordinate Hopf algebra of `GL_n` is reductive over every field and in every natural rank.
-The proof uses the geometric definition, so it works in arbitrary characteristic.
+The coordinate Hopf algebra of $`\operatorname{GL}_n` is reductive over every field and in every
+natural rank. The proof uses the geometric definition, so it works in arbitrary characteristic.
 
-First, the determinant localization defining `O(GL_n)` is smooth and geometrically connected.
-For the normal-subgroup condition, work over an algebraically closed field and let `I` cut out a
-normal smooth unipotent closed subgroup. The simple standard `GL_n`-comodule is completely
-reducible, so the general normal-unipotent elimination theorem makes the subgroup act trivially.
-Faithfulness of the standard representation then identifies `I` with the augmentation ideal.
+First, the determinant localization defining $`O(\operatorname{GL}_n)` is smooth and geometrically
+connected. For the normal-subgroup condition, work over an algebraically closed field and let $`I`
+cut out a normal smooth unipotent closed subgroup. The simple standard
+$`\operatorname{GL}_n`-comodule is completely reducible, so the general normal-unipotent elimination
+theorem makes the subgroup act trivially. Faithfulness of the standard representation then
+identifies $`I` with the augmentation ideal.
 
 The final theorem transports this argument across the canonical identification
 
-`AlgebraicClosure k ⊗[k] O(GL_n) ≃ O(GL_n, AlgebraicClosure k)`.
+$`\operatorname{AlgebraicClosure}(k) \otimes_k O(\mathrm{GL}_n) \simeq O(\mathrm{GL}_n, \operatorname{AlgebraicClosure}(k))`.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.eq_augmentation_of_isNormal_of_smoothUnipotent`: a normal smooth
-  unipotent closed subgroup of `GL_n` over an algebraically closed field is trivial.
-* `TauCeti.GeneralLinear.reductiveCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra`:
-  **`GL_n` is reductive.**
+* {forward}`TauCeti.GeneralLinear.eq_augmentation_of_isNormal_of_smoothUnipotent`: a normal smooth
+  unipotent closed subgroup of $`\operatorname{GL}_n` over an algebraically closed field is trivial.
+* {forward}`TauCeti.GeneralLinear.reductiveCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra`:
+  *$`\operatorname{GL}_n` is reductive.*
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§4.a, 5, 19.b, and Chapter 14.
-* T. A. Springer, *Linear Algebraic Groups*, §§2.2 and 2.4.
+* J. S. Milne, _Algebraic Groups_ (2017), §§4.a, 5, 19.b, and Chapter 14.
+* T. A. Springer, _Linear Algebraic Groups_, §§2.2 and 2.4.
 
 For the characteristic-zero complete-reducibility theorem, see
-`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.LinearlyReductive.Basic`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.LinearlyReductive.Basic`.
 -/
 
 public section
@@ -54,8 +58,8 @@ noncomputable section
 
 open HopfIdeal
 
-/-- A normal smooth unipotent closed subgroup of `GL_n` over an algebraically closed field is
-trivial. No positivity hypothesis on `n` is needed. -/
+/-- A normal smooth unipotent closed subgroup of $`\operatorname{GL}_n` over an algebraically closed
+field is trivial. No positivity hypothesis on {lean}`n` is needed. -/
 theorem eq_augmentation_of_isNormal_of_smoothUnipotent
     (k : Type u) [Field k] [IsAlgClosed k] (n : Nat)
     (I : HopfIdeal k (finiteTypeCoordinateHopfAlgebra k n)) (hI : I.IsNormal)
@@ -83,7 +87,7 @@ theorem eq_augmentation_of_isNormal_of_smoothUnipotent
     k H (Fin n → k) (finiteTypeCoordinateHopfAlgebra k n) e hcr
       (isFaithful_standardComodule k n) I hI hU
 
-/-- **The general linear group is reductive over every field.** -/
+/-- *The general linear group is reductive over every field.* -/
 theorem reductiveCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra
     (k : Type u) [Field k] (n : Nat) :
     reductiveCommHopfAlgProperty k (finiteTypeCoordinateHopfAlgebra k n) := by

@@ -9,32 +9,36 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Adjoint.Basic
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Torus
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Tangent
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.RootSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoint weights of a closed subgroup with a weight torus
 
-A torus map to a closed subgroup of `GLₙ` whose ambient map is diagonal with weights `w`
-acts on tangent-matrix entry `(i,j)` through `w i - w j`. Testing the universal torus
-point detects exactly the entries allowed in an adjoint weight space. The derivation
-criterion needs no smoothness assumption; the comodule criterion assumes that the
-augmentation cotangent module is finite projective.
+A torus map to a closed subgroup of $`\operatorname{GL}_n` whose ambient map is diagonal with
+weights $`w` acts on tangent-matrix entry $`(i,j)` through $`w(i) - w(j)`. Testing the universal
+torus point detects exactly the entries allowed in an adjoint weight space. The derivation criterion
+needs no smoothness assumption; the comodule criterion assumes that the augmentation cotangent
+module is finite projective.
 
 The argument factors the matrix computations of
-`TauCeti.SpecialLinear.adDerivation_universalDiagonalTorus_eq_iff` and its comodule
-criterion through the injective closed-subgroup differential. This supplies the common
-entrywise criterion used in classical pinnings.
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Adjoint.RootSpace")}`TauCeti.SpecialLinear.adDerivation_universalDiagonalTorus_eq_iff`
+and its comodule criterion through the injective closed-subgroup differential. This supplies the
+common entrywise criterion used in classical pinnings.
 
 The comodule criterion needs the torus coordinates indexed in the universe of the base ring.
-`mem_adjointWeightSpace_iff_of_weightTorusCoordinateBialgHom` states it for coordinates indexed
-by any finite type over a base ring in any universe, as for the `Fin r` weight tori of the
-explicit Chevalley carriers, and `adjointWeightSpace_eq_bot_of_weightTorusCoordinateBialgHom`
+{forward (full := TauCeti.HopfIdeal.mem_adjointWeightSpace_iff_of_weightTorusCoordinateBialgHom)}`mem_adjointWeightSpace_iff_of_weightTorusCoordinateBialgHom`
+states it for coordinates indexed by any finite type over a base ring in any universe, as for the
+{forward_lean}`Fin r` weight tori of the explicit Chevalley carriers, and
+{forward (full := TauCeti.HopfIdeal.adjointWeightSpace_eq_bot_of_weightTorusCoordinateBialgHom)}`adjointWeightSpace_eq_bot_of_weightTorusCoordinateBialgHom`
 deduces that a weight space vanishes when the generic matrix entries of that weight vanish in the
 quotient.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§21.1 and 24.6.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §§21.1 and 24.6.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
 -/
 
 public section
@@ -210,9 +214,9 @@ section SmallWeights
 
 /-! ### Torus coordinates in any universe
 
-The criterion above indexes the torus coordinates by a type in the universe of the base ring,
-which the universal torus point requires. For a finite index type in any universe, relabelling
-along an equivalence with `ULift (Fin r)` moves the characters into that universe without
+The criterion above indexes the torus coordinates by a type in the universe of the base ring, which
+the universal torus point requires. For a finite index type in any universe, relabelling along an
+equivalence with {forward_lean}`ULift (Fin r)` moves the characters into that universe without
 changing them. -/
 
 noncomputable section
@@ -228,9 +232,10 @@ variable [Module.Finite R
 variable [Module.Projective R
   (Bialgebra.CotangentSpace R (GeneralLinear.coordinateHopfAlgebra R n ⧸ I.toIdeal))]
 
-/-- `mem_adjointWeightSpace_iff_of_weightTorus` for a weight torus with coordinates indexed by
-any finite type, over a base ring in any universe: membership in the adjoint weight space of `α`
-is equivalent to vanishing of every tangent-matrix entry whose weight difference is not `α`. -/
+/-- {name}`mem_adjointWeightSpace_iff_of_weightTorus` for a weight torus with coordinates indexed by
+any finite type, over a base ring in any universe: membership in the adjoint weight space of
+{lean}`α` is equivalent to vanishing of every tangent-matrix entry whose weight difference is not
+{lean}`α`. -/
 theorem mem_adjointWeightSpace_iff_of_weightTorusCoordinateBialgHom (w : Fin n → τ → ℤ)
     (π : (GeneralLinear.coordinateHopfAlgebra R n ⧸ I.toIdeal) →ₐc[R]
       MonoidAlgebra R (Multiplicative (τ →₀ ℤ)))
@@ -259,9 +264,9 @@ theorem mem_adjointWeightSpace_iff_of_weightTorusCoordinateBialgHom (w : Fin n �
     (SplitTorus.toMultiplicative_domCongr_weightCharacter e (w a - w b)).symm
   simp only [hchar, ne_eq, eM.injective.eq_iff]
 
-/-- **Vanishing adjoint weight spaces from vanishing coordinates.** If every generic matrix entry
-whose weight difference is `α` vanishes in the quotient coordinate algebra, the adjoint weight
-space of `α` is zero. -/
+/-- *Vanishing adjoint weight spaces from vanishing coordinates.* If every generic matrix entry
+whose weight difference is {lean}`α` vanishes in the quotient coordinate algebra, the adjoint weight
+space of {lean}`α` is zero. -/
 theorem adjointWeightSpace_eq_bot_of_weightTorusCoordinateBialgHom (w : Fin n → τ → ℤ)
     (π : (GeneralLinear.coordinateHopfAlgebra R n ⧸ I.toIdeal) →ₐc[R]
       MonoidAlgebra R (Multiplicative (τ →₀ ℤ)))
@@ -303,7 +308,7 @@ section
 
 variable {R : Type u} [CommRing R] {n : ℕ} {σ : Type u} [Fintype σ]
 
-/-- For a Hopf algebra presented as a quotient of the coordinate algebra of `GLₙ`,
+/-- For a Hopf algebra presented as a quotient of the coordinate algebra of $`\operatorname{GL}_n`,
 adjoint weight-space membership is equivalent to vanishing of the ambient tangent-matrix
 entries of every other weight. The quotient map may be supplied as a named morphism. -/
 theorem mem_adjointWeightSpace_iff_of_weightTorus_of_eq

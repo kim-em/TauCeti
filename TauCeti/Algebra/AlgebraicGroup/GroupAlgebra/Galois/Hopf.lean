@@ -9,20 +9,22 @@ public import TauCeti.Algebra.AlgebraicGroup.GroupAlgebra.Galois.Tensor
 import TauCeti.Algebra.TensorProduct.BaseChange
 import Mathlib.RingTheory.Flat.Basic
 
+set_option doc.verso true
+
 /-!
 # The Hopf algebra of Galois-invariant group-algebra elements
 
-For a finite Galois extension `L/k`, the invariant algebra of the simultaneous action on
-coefficients and exponents of `L[M]` is a Hopf algebra over `k`. Its comultiplication is
-obtained from the tensor descent equivalence, its counit takes values in `k`, and its
+For a finite Galois extension $`L/k`, the invariant algebra of the simultaneous action on
+coefficients and exponents of $`L[M]` is a Hopf algebra over $`k`. Its comultiplication is
+obtained from the tensor descent equivalence, its counit takes values in $`k`, and its
 antipode is the restriction of the split antipode. These are the coordinate Hopf algebras
-used to construct groups of multiplicative type, and non-split tori when `M` is a lattice.
+used to construct groups of multiplicative type, and non-split tori when $`M` is a lattice.
 
-No finite generation of `M` or restriction on the characteristic is needed.
+No finite generation of $`M` or restriction on the characteristic is needed.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.23 and Appendix A.64.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.23 and Appendix A.64.
 -/
 
 public section
@@ -266,7 +268,7 @@ private theorem descendedAntipode_right :
   rw [← algebraMap_groupAlgebraInvariantsCounit rho]
   exact (IsScalarTower.algebraMap_apply k L A _).symm
 
-/-- The coordinate Hopf algebra descended from the split group algebra along `L/k`. -/
+/-- The coordinate Hopf algebra descended from the split group algebra along $`L/k`. -/
 noncomputable instance groupAlgebraInvariantsHopfAlgebra : HopfAlgebra k B where
   antipode := (groupAlgebraInvariantsAntipode rho).toLinearMap
   mul_antipode_rTensor_comul := by exact descendedAntipode_left rho

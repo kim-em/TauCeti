@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Torus
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Centralizer.Functorial
 import TauCeti.LinearAlgebra.Matrix.MonoidAlgebra
 
+set_option doc.verso true
+
 /-!
 # Schematic centralizers of weight tori
 
@@ -23,11 +25,11 @@ criterion identifies its schematic centralizer with the inverse image of the dia
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §§16 and 26.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§16 and 26.
 * The universal-point coefficient argument is adapted from
-  `TauCeti.Algebra.AlgebraicGroup.GeneralLinear.DiagonalTorus.Centralizer`.
+  {module -checked}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.DiagonalTorus.Centralizer`.
 * The closed-immersion criteria generalize the computation in
-  `TauCeti.Algebra.Lie.E7.Minuscule.Generated.TorusCentralizer`.
+  {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.TorusCentralizer`.
 -/
 
 public section

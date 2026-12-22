@@ -7,21 +7,24 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Generator.Basic
 public import TauCeti.Algebra.Bialgebra.Hom.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of the scheme of generators
 
-For a finite free affine monoid scheme `G` and a finite monoid `A`, the scheme of
-Katz–Mazur `A`-generators of `G` is finite and finitely presented over the base.
-Its coordinate algebra is the existing quotient by `generatorIdeal`. Finiteness follows
-because it is a closed subscheme of the finite scheme of homomorphisms `A → G`.
+For a finite free affine monoid scheme $`G` and a finite monoid $`A`, the scheme of Katz–Mazur
+$`A`-generators of $`G` is finite and finitely presented over the base. Its coordinate algebra is
+the existing quotient by {forward_lean (ns := TauCeti)}`generatorIdeal`. Finiteness follows because
+it is a closed subscheme of the finite scheme of homomorphisms $`A \to G`.
 
-For `A = ℤ/N`, this is finiteness of the generator scheme `Gˣ`. No cyclicity or invertibility
-of `N` is needed, and no flatness assertion about the generator scheme is made.
+For $`A = \mathbb{Z}/N`, this is finiteness of the generator scheme $`G^x`. No cyclicity or
+invertibility of $`N` is needed, and no flatness assertion about the generator scheme is made.
 
 ## References
 
-* N. M. Katz, B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §§1.10 and 6.1.
+* N. M. Katz, B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §§1.10 and 6.1.
 -/
 
 public section
@@ -33,9 +36,9 @@ variable (R H : Type*) [CommRing R] [CommRing H] [Bialgebra R H]
 
 attribute [local instance] Module.finitePresentation_of_projective
 
-/-- The coordinate algebra of the scheme of `A`-generators is module-finite over the base.
+/-- The coordinate algebra of the scheme of {lean}`A`-generators is module-finite over the base.
 Together with its existing finite-presentation instance, this gives a finite scheme of
-finite presentation, including when the order of `A` is not invertible. -/
+finite presentation, including when the order of {lean}`A` is not invertible. -/
 instance : Module.Finite R
     (Bialgebra.HomAlgebra R H (ConstantGroup.coordinateRing R A) ⧸ generatorIdeal R H A) :=
   inferInstance

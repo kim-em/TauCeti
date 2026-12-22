@@ -10,41 +10,46 @@ public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Basic
 import Mathlib.Algebra.Field.ULift
 import Mathlib.RingTheory.Flat.Basic
 import TauCeti.RingTheory.TensorProduct.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric reducedness of commutative Hopf algebras
 
-For a commutative Hopf algebra `H` over a field `k`, geometric reducedness means that every
-field extension `K / k` in their common universe gives a reduced coordinate ring `H ⊗[k] K`.
-The base field and Hopf algebra may live in independent universes.
+For a commutative Hopf algebra $`H` over a field $`k`, geometric reducedness means that every field
+extension $`K / k` in their common universe gives a reduced coordinate ring $`H \otimes_{k} K`. The
+base field and Hopf algebra may live in independent universes.
 
-Mathlib's `Algebra.IsGeometricallyReduced` tests the base change to algebraic closures of residue
-fields. Its source currently lists equivalence with reducedness after arbitrary field extension
-as a TODO. The all-extension condition used here is equivalent to Mathlib's existing algebra
-predicate: it tests in particular an algebraic closure, and conversely Mathlib's predicate is
-stable under arbitrary base change.
+Mathlib's {name}`Algebra.IsGeometricallyReduced` tests the base change to algebraic closures of
+residue fields. Its source currently lists equivalence with reducedness after arbitrary field
+extension as a TODO. The all-extension condition used here is equivalent to Mathlib's existing
+algebra predicate: it tests in particular an algebraic closure, and conversely Mathlib's predicate
+is stable under arbitrary base change.
 
 ## Main declarations
 
-* `TauCeti.geometricallyReducedCommHopfAlgProperty`: geometric reducedness after every field
-  extension.
-* `TauCeti.geometricallyReducedCommHopfAlgProperty.isGeometricallyReduced`: comparison with
+* {forward}`TauCeti.geometricallyReducedCommHopfAlgProperty`: geometric reducedness after every
+  field extension.
+* {forward}`TauCeti.geometricallyReducedCommHopfAlgProperty.isGeometricallyReduced`: comparison with
   Mathlib's algebra predicate.
-* `TauCeti.geometricallyReducedCommHopfAlgProperty.of_isGeometricallyReduced`: the converse
+* {forward}`TauCeti.geometricallyReducedCommHopfAlgProperty.of_isGeometricallyReduced`: the converse
   comparison.
-* `TauCeti.geometricallyReducedCommHopfAlgProperty.isReduced`: reducedness over the base field.
-* `TauCeti.geometricallyReducedCommHopfAlgProperty.of_injective`: descent along injective
+* {forward}`TauCeti.geometricallyReducedCommHopfAlgProperty.isReduced`: reducedness over the base
+  field.
+* {forward}`TauCeti.geometricallyReducedCommHopfAlgProperty.of_injective`: descent along injective
   coordinate maps.
-* The `ObjectProperty.IsClosedUnderIsomorphisms` instance records invariance under Hopf-algebra
-  isomorphisms.
+* The
+  {name (full := CategoryTheory.ObjectProperty.IsClosedUnderIsomorphisms)}`ObjectProperty.IsClosedUnderIsomorphisms`
+  instance records invariance under Hopf-algebra isomorphisms.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), for the geometric-reducedness terminology.
+* J. S. Milne, _Algebraic Groups_ (2017), for the geometric-reducedness terminology.
 
 The object-property organization follows
-`TauCeti.Algebra.AlgebraicGroup.Connected.CommHopfAlgCat` with reducedness replacing
-connectedness.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Connected.CommHopfAlgCat` with reducedness
+replacing connectedness.
 -/
 
 public section
@@ -89,7 +94,7 @@ theorem geometricallyReducedCommHopfAlgProperty.isGeometricallyReduced
 
 /-- Mathlib's geometric reducedness, which tests only the base change to an algebraic closure,
 implies reducedness after every field extension. This is the converse of
-`geometricallyReducedCommHopfAlgProperty.isGeometricallyReduced`. No finiteness hypothesis is
+{name}`geometricallyReducedCommHopfAlgProperty.isGeometricallyReduced`. No finiteness hypothesis is
 needed. -/
 theorem geometricallyReducedCommHopfAlgProperty.of_isGeometricallyReduced
     {k : Type u} [Field k] (H : CommHopfAlgCat.{v} k) [Algebra.IsGeometricallyReduced k H] :
@@ -111,8 +116,9 @@ theorem geometricallyReducedCommHopfAlgProperty.isReduced
 
 /-- Geometric reducedness descends along an injective algebra homomorphism of coordinate rings.
 Contravariantly, the target of a schematically dominant homomorphism from a geometrically reduced
-affine group is geometrically reduced. The coordinate ring of `H'` may live in any universe at
-least that of `H`: a test field for `H` is lifted along `ULift` to one for `H'`. -/
+affine group is geometrically reduced. The coordinate ring of {lean}`H'` may live in any universe at
+least that of {lean}`H`: a test field for {lean}`H` is lifted along {name}`ULift` to one for
+{lean}`H'`. -/
 theorem geometricallyReducedCommHopfAlgProperty.of_injective
     {k : Type u} [Field k] {H : CommHopfAlgCat.{v} k} {H' : CommHopfAlgCat.{max v w} k}
     (f : (H : Type v) →ₐ[k] (H' : Type (max v w))) (hf : Function.Injective f)

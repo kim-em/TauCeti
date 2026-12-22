@@ -7,37 +7,41 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Staircase
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Vector.Parity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The parity of the coweights of the general linear group
 
-For the diagonal torus of `GL_(n+1)`, with the upper-triangular base
-`TauCeti.GeneralLinear.diagonalRootBase n`, the sum of the positive roots is
-`2ρ = (n, n - 2, …, -n)` (`TauCeti.GeneralLinear.twoWeylVector_diagonalRootBase_apply`). So a
-coweight `μ = (μ₀, …, μₙ)` pairs with it to
+For the diagonal torus of $`\operatorname{GL}_{n+1}`, with the upper-triangular base
+{forward_lean}`TauCeti.GeneralLinear.diagonalRootBase n`, the sum of the positive roots is
+$`2\rho = (n, n - 2, \ldots, -n)`
+({name}`TauCeti.GeneralLinear.twoWeylVector_diagonalRootBase_apply`). So a coweight
+$`\mu = (\mu_0, \ldots, \mu_n)` pairs with it to
 
-```text
+```
 ⟨2ρ, μ⟩ = ∑ₐ (n - 2a) μₐ,
 ```
 
-the dimension of the affine Schubert cell of `μ` when `μ` is dominant, and its parity
-`RootPairing.coweightParity` is `n` times the total degree `∑ₐ μₐ` modulo `2`. The total degree
-indexes the connected components of the affine Grassmannian of `GL_(n+1)`. For `GL_2` the parity
-is the degree itself: the minuscule coweight `(1, 0)`, whose Schubert variety is the projective
-line, is odd, and the coweight `(1, 1)`, which lies in its component together with `(2, 0)`, is
-even.
+the dimension of the affine Schubert cell of $`\mu` when $`\mu` is dominant, and its parity
+{name}`RootPairing.coweightParity` is $`n` times the total degree $`\sum_a \mu_a` modulo $`2`. The
+total degree indexes the connected components of the affine Grassmannian of
+$`\operatorname{GL}_{n+1}`. For $`\operatorname{GL}_2` the parity is the degree itself: the
+minuscule coweight $`(1, 0)`, whose Schubert variety is the projective line, is odd, and the
+coweight $`(1, 1)`, which lies in its component together with $`(2, 0)`, is even.
 
 ## Main results
 
-* `TauCeti.GeneralLinear.toLinearMap_twoWeylVector_diagonalRootBase_apply`:
-  `⟨2ρ, μ⟩ = ∑ₐ (n - 2a) μₐ`.
-* `TauCeti.GeneralLinear.coweightParity_diagonalRootBase`: the parity of `μ` is `n ∑ₐ μₐ` modulo
-  `2`.
+* {forward}`TauCeti.GeneralLinear.toLinearMap_twoWeylVector_diagonalRootBase_apply`:
+  $`\langle 2\rho, \mu \rangle = \sum_a (n - 2a) \mu_a`.
+* {forward}`TauCeti.GeneralLinear.coweightParity_diagonalRootBase`: the parity of $`\mu` is
+  $`n \sum_a \mu_a` modulo $`2`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate I, for the positive roots in
-  type `A_n`.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate I, for the positive roots in
+  type $`A_n`.
 -/
 
 public section
@@ -48,8 +52,8 @@ namespace TauCeti.GeneralLinear
 
 universe u
 
-/-- **The pairing of a coweight of `GL_(n+1)` with the sum of the positive roots**:
-`⟨2ρ, μ⟩ = ∑ₐ (n - 2a) μₐ` for the upper-triangular base. -/
+/-- *The pairing of a coweight of $`\operatorname{GL}_{n+1}` with the sum of the positive roots*:
+$`\langle 2\rho, \mu \rangle = \sum_a (n - 2a) \mu_a` for the upper-triangular base. -/
 theorem toLinearMap_twoWeylVector_diagonalRootBase_apply (n : ℕ)
     (μ : ULift.{u} (Fin (n + 1)) → ℤ) :
     (diagonalRootDatum.{u} (n + 1)).toLinearMap
@@ -59,9 +63,10 @@ theorem toLinearMap_twoWeylVector_diagonalRootBase_apply (n : ℕ)
     Finsupp.sum_fintype _ _ fun _ ↦ zero_mul _]
   simp only [twoWeylVector_diagonalRootBase_apply]
 
-/-- **The parity of a coweight of `GL_(n+1)` is `n` times its total degree** modulo `2`. In
-particular every coweight of `GL_1`, or more generally of `GL_(n+1)` with `n` even, has parity `0`,
-and for `GL_2` the parity is the degree. -/
+/-- *The parity of a coweight of $`\operatorname{GL}_{n+1}` is {lean}`n` times its total degree*
+modulo $`2`. In particular every coweight of $`\operatorname{GL}_1`, or more generally of
+$`\operatorname{GL}_{n+1}` with {lean}`n` even, has parity $`0`, and for $`\operatorname{GL}_2` the
+parity is the degree. -/
 theorem coweightParity_diagonalRootBase (n : ℕ) (μ : ULift.{u} (Fin (n + 1)) → ℤ) :
     (diagonalRootDatum.{u} (n + 1)).coweightParity (diagonalRootBase n) μ =
       n * ∑ a, (μ a : ZMod 2) := by

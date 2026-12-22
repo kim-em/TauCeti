@@ -7,15 +7,18 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Basic
 public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Comap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inverse images of Hopf ideals along a quotient morphism
 
-The quotient morphism `H ⟶ H ⧸ I` is surjective, so every Hopf ideal `J` of `H ⧸ I` has an
-inverse image `HopfIdeal.comapOfSurjective J` in `H`. This file records the resulting reflection
-principle: `J` is zero as soon as that inverse image is no larger than the Hopf ideal `I`
-quotiented by. It also describes the inverse image `J.comap f` along a morphism `f` whose composite
-with the quotient by `J` is surjective.
+The quotient morphism $`H \longrightarrow H / I` is surjective, so every Hopf ideal $`J` of $`H / I`
+has an inverse image {forward}`HopfIdeal.comapOfSurjective` $`J` in $`H`. This file records the
+resulting reflection principle: $`J` is zero as soon as that inverse image is no larger than the
+Hopf ideal $`I` quotiented by. It also describes the inverse image $`\operatorname{comap}_f(J)`
+along a morphism $`f` whose composite with the quotient by $`J` is surjective.
 
 Contravariantly, a closed subgroup scheme of a quotient group scheme is the whole quotient
 exactly when its preimage in the ambient group scheme is everything; the statement below is the
@@ -24,10 +27,10 @@ trivial".
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.eq_bot_of_comapOfSurjective_le`: a Hopf ideal of `H ⧸ I` whose
-  inverse image along the quotient morphism lies inside `I` is zero.
-* `TauCeti.CommHopfAlgCat.kerOfSurjective_comp_mkQuotient`: the Hopf ideal of the image of a closed
-  subgroup on which a homomorphism is a closed immersion.
+* {forward}`TauCeti.CommHopfAlgCat.eq_bot_of_comapOfSurjective_le`: a Hopf ideal of $`H / I` whose
+  inverse image along the quotient morphism lies inside $`I` is zero.
+* {forward}`TauCeti.CommHopfAlgCat.kerOfSurjective_comp_mkQuotient`: the Hopf ideal of the image of
+  a closed subgroup on which a homomorphism is a closed immersion.
 
 ## References
 
@@ -64,8 +67,8 @@ theorem eq_bot_of_comapOfSurjective_le {I : HopfIdeal R H} (J : HopfIdeal R (quo
   rw [HopfIdeal.mem_kerOfSurjective]
   exact (mkQuotient_eq_zero_iff H I x).2 (hJ hx)
 
-/-- Over a field, if the restriction of a homomorphism to the closed subgroup cut out by `J` is a
-closed immersion, the Hopf ideal of its image is the inverse image of `J`. -/
+/-- Over a field, if the restriction of a homomorphism to the closed subgroup cut out by {lean}`J`
+is a closed immersion, the Hopf ideal of its image is the inverse image of {lean}`J`. -/
 theorem kerOfSurjective_comp_mkQuotient {k : Type u} [Field k] {H K : _root_.CommHopfAlgCat.{v} k}
     (f : H ⟶ K) (J : HopfIdeal k K) (hJ : Function.Surjective (f ≫ mkQuotient K J).hom) :
     HopfIdeal.kerOfSurjective (f ≫ mkQuotient K J).hom hJ = J.comap f.hom := by

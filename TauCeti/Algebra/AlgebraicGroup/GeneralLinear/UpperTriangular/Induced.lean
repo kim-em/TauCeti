@@ -12,88 +12,98 @@ import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.FullColumns.D
 import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.LeadingTerm
 import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.UpperTriangular.Basic
 import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.UpperTriangular.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Dual Weyl modules are the induced modules of `GLₙ`
+# Dual Weyl modules are the induced modules of $`\operatorname{GL}_n`
 
-Let `B ⊆ GLₙ` be the subgroup scheme of upper-triangular matrices over a commutative ring `R`. An
-integer vector `d` gives the character `χ_d : b ↦ ∏ᵢ bᵢᵢ ^ dᵢ` of `B`
-(`TauCeti.GeneralLinear.UpperTriangular.weightGroupLike`). The functions `f` on `GLₙ` with
+Let $`B \subseteq \operatorname{GL}_n` be the subgroup scheme of upper-triangular matrices over a
+commutative ring $`R`. An integer vector $`d` gives the character
+$`\chi_d : b \mapsto \prod_i b_{ii}^{d_i}` of $`B`
+({name}`TauCeti.GeneralLinear.UpperTriangular.weightGroupLike`). The functions $`f` on
+$`\operatorname{GL}_n` with
 
-```text
+```
 f(g b) = χ_d(b) f(g),        (a • f)(g) = f(a⁻¹ g),
 ```
 
-form the rational `GLₙ`-module induced from the character `χ_d⁻¹` of `B`
-(`GroupLike.rightWeightSubcomodule`, `TauCeti.Comodule.inducedGroupLikeLeftRegularHom`). This file
-computes it for every `d`, over every commutative ring:
+form the rational $`\operatorname{GL}_n`-module induced from the character $`\chi_d^{-1}` of $`B`
+({name}`GroupLike.rightWeightSubcomodule`, {name}`TauCeti.Comodule.inducedGroupLikeLeftRegularHom`).
+This file computes it for every $`d`, over every commutative ring:
 
-* for a vector `e` of natural numbers, the functions of weight `χ_e` are the dual Weyl polynomials
-  of column degrees `e` in the matrix coordinates
-  (`mem_rightWeightSubcomodule_weightGroupLike_natCast_iff`): in particular they are polynomial,
-  and a polynomial has weight `χ_e` exactly when it is homogeneous of degree `eₛ` in each column
-  `s` and invariant under the column operations
-  (`coordinateRingMap_mem_rightWeightSubcomodule_iff`);
-* for an integer vector `d` and an integer `m` with `d + m ≥ 0`, the functions of weight `χ_d`
-  are the dual Weyl polynomials of column degrees `d + m`, divided by `det ^ m`
-  (`mem_rightWeightSubcomodule_weightGroupLike_iff`, `dualWeylModuleEquiv`);
-* there is no nonzero function of weight `χ_d` unless `d` is weakly decreasing
-  (`rightWeightSubcomodule_weightGroupLike_eq_bot_of_not_antitone`), and over a nonzero ring there
-  is one exactly when `d` is weakly decreasing
-  (`rightWeightSubcomodule_weightGroupLike_ne_bot_iff`);
-* for a dominant weight `λ` of `GLₙ` the functions of weight `χ_λ` form the dual Weyl lattice
-  `∇_R(λ)` (`dualWeylLatticeEquiv`): a free module of finite rank, the Weyl dimension of `λ`
-  (`finrank_rightWeightSubcomodule_weightGroupLike`).
+* for a vector $`e` of natural numbers, the functions of weight $`\chi_e` are the dual Weyl
+  polynomials of column degrees $`e` in the matrix coordinates
+  ({forward (full := TauCeti.GeneralLinear.UpperTriangular.mem_rightWeightSubcomodule_weightGroupLike_natCast_iff)}`mem_rightWeightSubcomodule_weightGroupLike_natCast_iff`):
+  in particular they are polynomial, and a polynomial has weight $`\chi_e` exactly when it is
+  homogeneous of degree $`e_s` in each column $`s` and invariant under the column operations
+  ({forward (full := TauCeti.GeneralLinear.UpperTriangular.coordinateRingMap_mem_rightWeightSubcomodule_iff)}`coordinateRingMap_mem_rightWeightSubcomodule_iff`);
+* for an integer vector $`d` and an integer $`m` with $`d + m \ge 0`, the functions of weight
+  $`\chi_d` are the dual Weyl polynomials of column degrees $`d + m`, divided by $`\det^m`
+  ({forward (full := TauCeti.GeneralLinear.UpperTriangular.mem_rightWeightSubcomodule_weightGroupLike_iff)}`mem_rightWeightSubcomodule_weightGroupLike_iff`,
+  {forward (full := TauCeti.GeneralLinear.UpperTriangular.dualWeylModuleEquiv)}`dualWeylModuleEquiv`);
+* there is no nonzero function of weight $`\chi_d` unless $`d` is weakly decreasing
+  ({forward (full := TauCeti.GeneralLinear.UpperTriangular.rightWeightSubcomodule_weightGroupLike_eq_bot_of_not_antitone)}`rightWeightSubcomodule_weightGroupLike_eq_bot_of_not_antitone`),
+  and over a nonzero ring there is one exactly when $`d` is weakly decreasing
+  ({forward (full := TauCeti.GeneralLinear.UpperTriangular.rightWeightSubcomodule_weightGroupLike_ne_bot_iff)}`rightWeightSubcomodule_weightGroupLike_ne_bot_iff`);
+* for a dominant weight $`\lambda` of $`\operatorname{GL}_n` the functions of weight $`\chi_\lambda`
+  form the dual Weyl lattice $`\nabla_R(\lambda)`
+  ({forward (full := TauCeti.GeneralLinear.UpperTriangular.dualWeylLatticeEquiv)}`dualWeylLatticeEquiv`):
+  a free module of finite rank, the Weyl dimension of $`\lambda`
+  ({forward (full := TauCeti.GeneralLinear.UpperTriangular.finrank_rightWeightSubcomodule_weightGroupLike)}`finrank_rightWeightSubcomodule_weightGroupLike`).
 
-Consequently the comodule induced from the character `χ_d` of `B`, in the sense of the cotensor
-product, is zero unless `d` is weakly increasing (`induced_weightGroupLike_eq_bot_of_not_monotone`),
-and over a nonzero ring it is nonzero exactly when `d` is weakly increasing
-(`induced_weightGroupLike_ne_bot_iff`).
+Consequently the comodule induced from the character $`\chi_d` of $`B`, in the sense of the cotensor
+product, is zero unless $`d` is weakly increasing
+({forward (full := TauCeti.GeneralLinear.UpperTriangular.induced_weightGroupLike_eq_bot_of_not_monotone)}`induced_weightGroupLike_eq_bot_of_not_monotone`),
+and over a nonzero ring it is nonzero exactly when $`d` is weakly increasing
+({forward (full := TauCeti.GeneralLinear.UpperTriangular.induced_weightGroupLike_ne_bot_iff)}`induced_weightGroupLike_ne_bot_iff`).
 
-The following comparison with the usual normalization is informal. The roots of `B` are the
-characters `εᵢ - εⱼ` with `i < j`. If they are taken as the negative roots, the dominant weights
-are the weakly increasing vectors, and the last statement is the dominance criterion: the module
-induced from a character of `B` is nonzero exactly for the dominant characters.
+The following comparison with the usual normalization is informal. The roots of $`B` are the
+characters $`\varepsilon_i - \varepsilon_j` with $`i < j`. If they are taken as the negative roots,
+the dominant weights are the weakly increasing vectors, and the last statement is the dominance
+criterion: the module induced from a character of $`B` is nonzero exactly for the dominant
+characters.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.UpperTriangular.coordinateRingMap_mem_rightWeightSubcomodule_iff`: a
-  polynomial function has weight `χ_e` exactly when it is a dual Weyl polynomial of column
-  degrees `e`.
-* `TauCeti.GeneralLinear.UpperTriangular.mem_rightWeightSubcomodule_weightGroupLike_iff`: the
-  functions of weight `χ_d` are the dual Weyl polynomials of column degrees `d + m`, divided by
-  `det ^ m`.
-* `TauCeti.GeneralLinear.UpperTriangular.dualWeylModuleEquiv` and
-  `TauCeti.GeneralLinear.UpperTriangular.dualWeylLatticeEquiv`: the linear equivalences from the
-  dual Weyl module, and from the dual Weyl lattice of a dominant weight, onto the functions of
-  the corresponding weight.
-* `TauCeti.GeneralLinear.UpperTriangular.rightWeightSubcomodule_weightGroupLike_ne_bot_iff` and
-  `TauCeti.GeneralLinear.UpperTriangular.induced_weightGroupLike_ne_bot_iff`: the dominance
-  criteria.
-* `TauCeti.GeneralLinear.UpperTriangular.finrank_rightWeightSubcomodule_weightGroupLike`: the rank
-  of the functions of a dominant weight is its Weyl dimension.
+* {forward}`TauCeti.GeneralLinear.UpperTriangular.coordinateRingMap_mem_rightWeightSubcomodule_iff`:
+  a polynomial function has weight $`\chi_e` exactly when it is a dual Weyl polynomial of column
+  degrees $`e`.
+* {forward}`TauCeti.GeneralLinear.UpperTriangular.mem_rightWeightSubcomodule_weightGroupLike_iff`:
+  the functions of weight $`\chi_d` are the dual Weyl polynomials of column degrees $`d + m`,
+  divided by $`\det^m`.
+* {forward}`TauCeti.GeneralLinear.UpperTriangular.dualWeylModuleEquiv` and
+  {forward}`TauCeti.GeneralLinear.UpperTriangular.dualWeylLatticeEquiv`: the linear equivalences
+  from the dual Weyl module, and from the dual Weyl lattice of a dominant weight, onto the functions
+  of the corresponding weight.
+* {forward}`TauCeti.GeneralLinear.UpperTriangular.rightWeightSubcomodule_weightGroupLike_ne_bot_iff`
+  and {forward}`TauCeti.GeneralLinear.UpperTriangular.induced_weightGroupLike_ne_bot_iff`: the
+  dominance criteria.
+* {forward}`TauCeti.GeneralLinear.UpperTriangular.finrank_rightWeightSubcomodule_weightGroupLike`:
+  the rank of the functions of a dominant weight is its Weyl dimension.
 
 ## Implementation notes
 
-Right translation of a polynomial function by an upper-triangular matrix `b` is the evaluation at
-the product `x * b` with the generic matrix `x`, so a dual Weyl polynomial has weight `χ_e` by
-`TauCeti.DualWeylModule.aeval_mul_of_isUpperTriangular`. Conversely, a polynomial function of
-weight `χ_e` satisfies the semi-invariance identity at the generic point of `GLₙ` and every
-invertible upper-triangular matrix over the Laurent polynomials on its coordinate algebra, which
-detects dual Weyl polynomials
-(`TauCeti.DualWeylModule.mem_dualWeylModule_of_forall_isUnit_det_aeval_mul`). An arbitrary
-function of weight `χ_e` becomes polynomial after multiplication by a power `det ^ k` of the
-determinant, which shifts its weight to `e + k`; a dual Weyl polynomial of column degrees `e + k`
-is divisible by `det ^ k`
-(`TauCeti.DualWeylModule.mem_dualWeylModule_add_iff_exists_eq_det_pow_mul`), so the function was
-polynomial.
+Right translation of a polynomial function by an upper-triangular matrix $`b` is the evaluation at
+the product $`x \cdot b` with the generic matrix $`x`, so a dual Weyl polynomial has weight
+$`\chi_e` by {name}`TauCeti.DualWeylModule.aeval_mul_of_isUpperTriangular`. Conversely, a polynomial
+function of weight $`\chi_e` satisfies the semi-invariance identity at the generic point of
+$`\operatorname{GL}_n` and every invertible upper-triangular matrix over the Laurent polynomials on
+its coordinate algebra, which detects dual Weyl polynomials
+({name}`TauCeti.DualWeylModule.mem_dualWeylModule_of_forall_isUnit_det_aeval_mul`). An arbitrary
+function of weight $`\chi_e` becomes polynomial after multiplication by a power $`\det^k` of the
+determinant, which shifts its weight to $`e + k`; a dual Weyl polynomial of column degrees $`e + k`
+is divisible by $`\det^k`
+({name}`TauCeti.DualWeylModule.mem_dualWeylModule_add_iff_exists_eq_det_pow_mul`), so the function
+was polynomial.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., II.2.1 and Proposition II.2.6.
-* J. A. Green, *Polynomial Representations of GLₙ*, Chapter 4.
-* C. De Concini, D. Eisenbud, C. Procesi, *Young diagrams and determinantal varieties*,
-  Invent. Math. **56** (1980), 129-165.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., II.2.1 and Proposition II.2.6.
+* J. A. Green, _Polynomial Representations of GLₙ_, Chapter 4.
+* C. De Concini, D. Eisenbud, C. Procesi, _Young diagrams and determinantal varieties_,
+  Invent. Math. *56* (1980), 129-165.
 -/
 
 public section
@@ -109,9 +119,9 @@ variable {R : Type u} [CommRing R] {n : ℕ}
 
 /-! ### Polynomial functions of a natural weight -/
 
-/-- **Dual Weyl polynomials are weight functions.** A dual Weyl polynomial of column degrees `e`,
-as a function on `GLₙ`, has right weight the character `b ↦ ∏ᵢ bᵢᵢ ^ eᵢ` of the upper-triangular
-subgroup. -/
+/-- *Dual Weyl polynomials are weight functions.* A dual Weyl polynomial of column degrees
+{lean}`e`, as a function on $`\operatorname{GL}_n`, has right weight the character
+$`b \mapsto \prod_i b_{ii}^{e_i}` of the upper-triangular subgroup. -/
 theorem coordinateRingMap_mem_rightWeightSubcomodule {e : Fin n → ℕ}
     {p : MvPolynomial (Fin n × Fin n) R} (hp : p ∈ dualWeylModule R n e) :
     coordinateHopfAlgebraAlgEquiv R n (coordinateRingMap R n p) ∈
@@ -145,9 +155,10 @@ theorem coordinateRingMap_mem_rightWeightSubcomodule {e : Fin n → ℕ}
   rw [DualWeylModule.aeval_mul_of_isUpperTriangular hp Y hB, hY, hdiag]
   simp
 
-/-- **Polynomial weight functions are dual Weyl polynomials.** If the function on `GLₙ` of a
-polynomial `p` in the matrix coordinates has right weight the character `b ↦ ∏ᵢ bᵢᵢ ^ eᵢ` of the
-upper-triangular subgroup, then `p` is a dual Weyl polynomial of column degrees `e`. -/
+/-- *Polynomial weight functions are dual Weyl polynomials.* If the function on
+$`\operatorname{GL}_n` of a polynomial {lean}`p` in the matrix coordinates has right weight the
+character $`b \mapsto \prod_i b_{ii}^{e_i}` of the upper-triangular subgroup, then {lean}`p` is a
+dual Weyl polynomial of column degrees {lean}`e`. -/
 theorem mem_dualWeylModule_of_coordinateRingMap_mem_rightWeightSubcomodule {e : Fin n → ℕ}
     {p : MvPolynomial (Fin n × Fin n) R}
     (hp : coordinateHopfAlgebraAlgEquiv R n (coordinateRingMap R n p) ∈
@@ -177,10 +188,10 @@ theorem mem_dualWeylModule_of_coordinateRingMap_mem_rightWeightSubcomodule {e : 
       Matrix.GeneralLinearGroup.coe_mul, Matrix.mul_apply, Matrix.mul_apply]
     exact Finset.sum_congr rfl fun k _ ↦ by simp [g, b, hg]
 
-/-- **Dual Weyl polynomials are exactly the polynomial weight functions.** The function on `GLₙ`
-of a polynomial `p` in the matrix coordinates has right weight the character
-`b ↦ ∏ᵢ bᵢᵢ ^ eᵢ` of the upper-triangular subgroup exactly when `p` is a dual Weyl polynomial of
-column degrees `e`. -/
+/-- *Dual Weyl polynomials are exactly the polynomial weight functions.* The function on
+$`\operatorname{GL}_n` of a polynomial {lean}`p` in the matrix coordinates has right weight the
+character $`b \mapsto \prod_i b_{ii}^{e_i}` of the upper-triangular subgroup exactly when {lean}`p`
+is a dual Weyl polynomial of column degrees {lean}`e`. -/
 theorem coordinateRingMap_mem_rightWeightSubcomodule_iff {e : Fin n → ℕ}
     {p : MvPolynomial (Fin n × Fin n) R} :
     coordinateHopfAlgebraAlgEquiv R n (coordinateRingMap R n p) ∈
@@ -191,10 +202,11 @@ theorem coordinateRingMap_mem_rightWeightSubcomodule_iff {e : Fin n → ℕ}
 
 /-! ### The functions of a given weight -/
 
-/-- **The functions of a natural weight are the dual Weyl polynomials.** A function on `GLₙ` has
-right weight the character `b ↦ ∏ᵢ bᵢᵢ ^ eᵢ` of the upper-triangular subgroup, for natural
-numbers `eᵢ`, exactly when it is the function of a dual Weyl polynomial of column degrees `e`. In
-particular it is a polynomial in the matrix coordinates. -/
+/-- *The functions of a natural weight are the dual Weyl polynomials.* A function on
+$`\operatorname{GL}_n` has right weight the character $`b \mapsto \prod_i b_{ii}^{e_i}` of the
+upper-triangular subgroup, for natural numbers $`e_i`, exactly when it is the function of a dual
+Weyl polynomial of column degrees {lean}`e`. In particular it is a polynomial in the matrix
+coordinates. -/
 theorem mem_rightWeightSubcomodule_weightGroupLike_natCast_iff {e : Fin n → ℕ}
     {f : GeneralLinear.coordinateHopfAlgebra R n} :
     f ∈ (weightGroupLike R n fun i ↦ (e i : ℤ)).rightWeightSubcomodule (coordinateMap R n).hom ↔
@@ -215,10 +227,11 @@ theorem mem_rightWeightSubcomodule_weightGroupLike_natCast_iff {e : Fin n → �
   · rintro ⟨p, hp, rfl⟩
     exact coordinateRingMap_mem_rightWeightSubcomodule hp
 
-/-- **The functions of an integer weight.** Let `d` be an integer vector and `m` an integer with
-`dᵢ + m ≥ 0` for all `i`, say `dᵢ + m = eᵢ`. A function on `GLₙ` has right weight the character
-`b ↦ ∏ᵢ bᵢᵢ ^ dᵢ` of the upper-triangular subgroup exactly when it is `p * det ^ (-m)` for a dual
-Weyl polynomial `p` of column degrees `e`. -/
+/-- *The functions of an integer weight.* Let {lean}`d` be an integer vector and {lean}`m` an
+integer with $`d_i + m \ge 0` for all $`i`, say $`d_i + m = e_i`. A function on
+$`\operatorname{GL}_n` has right weight the character $`b \mapsto \prod_i b_{ii}^{d_i}` of the
+upper-triangular subgroup exactly when it is $`p \cdot \det^{-m}` for a dual Weyl polynomial $`p` of
+column degrees {lean}`e`. -/
 theorem mem_rightWeightSubcomodule_weightGroupLike_iff {d : Fin n → ℤ} {e : Fin n → ℕ} {m : ℤ}
     (h : ∀ i, (e i : ℤ) = d i + m) {f : GeneralLinear.coordinateHopfAlgebra R n} :
     f ∈ (weightGroupLike R n d).rightWeightSubcomodule (coordinateMap R n).hom ↔
@@ -239,9 +252,9 @@ theorem mem_rightWeightSubcomodule_weightGroupLike_iff {d : Fin n → ℤ} {e : 
   · rw [hp, mul_assoc, hinv, mul_one]
   · rw [← hp, mul_assoc, mul_comm _ (GroupLike.val _), hinv, mul_one]
 
-/-- **No functions of a non-dominant weight.** If the integer vector `d` is not weakly
-decreasing, the only function on `GLₙ` of right weight the character `b ↦ ∏ᵢ bᵢᵢ ^ dᵢ` of the
-upper-triangular subgroup is zero. -/
+/-- *No functions of a non-dominant weight.* If the integer vector {lean}`d` is not weakly
+decreasing, the only function on $`\operatorname{GL}_n` of right weight the character
+$`b \mapsto \prod_i b_{ii}^{d_i}` of the upper-triangular subgroup is zero. -/
 theorem rightWeightSubcomodule_weightGroupLike_eq_bot_of_not_antitone {d : Fin n → ℤ}
     (hd : ¬Antitone d) :
     (weightGroupLike R n d).rightWeightSubcomodule (coordinateMap R n).hom = ⊥ := by
@@ -267,10 +280,12 @@ theorem rightWeightSubcomodule_weightGroupLike_eq_bot_of_not_antitone {d : Fin n
 
 /-! ### The comparison with the dual Weyl modules -/
 
-/-- **The functions of a given weight form a dual Weyl module.** Let `d` be an integer vector and
-`m` an integer with `dᵢ + m = eᵢ ≥ 0` for all `i`. The dual Weyl module of column degrees `e` is
-linearly equivalent to the functions on `GLₙ` of right weight the character `b ↦ ∏ᵢ bᵢᵢ ^ dᵢ` of
-the upper-triangular subgroup, by `p ↦ p * det ^ (-m)`. -/
+/-- *The functions of a given weight form a dual Weyl module.* Let {lean}`d` be an integer vector
+and {lean}`m` an integer with $`d_i + m = e_i \ge 0` for all $`i`. The dual Weyl module of column
+degrees {lean}`e` is linearly equivalent to the functions on $`\operatorname{GL}_n` of right weight
+the character $`b \mapsto \prod_i b_{ii}^{d_i}` of the upper-triangular subgroup, by
+$`p \mapsto p \cdot \det^{-m}`.
+-/
 noncomputable def dualWeylModuleEquiv {d : Fin n → ℤ} {e : Fin n → ℕ} {m : ℤ}
     (h : ∀ i, (e i : ℤ) = d i + m) :
     dualWeylModule R n e ≃ₗ[R]
@@ -292,8 +307,8 @@ noncomputable def dualWeylModuleEquiv {d : Fin n → ℤ} {e : Fin n → ℕ} {m
         let ⟨p, hp, hpf⟩ := (mem_rightWeightSubcomodule_weightGroupLike_iff h).mp f.property
         ⟨⟨p, hp⟩, Subtype.ext hpf⟩⟩
 
-/-- The comparison `dualWeylModuleEquiv` sends a dual Weyl polynomial `p` to the function
-`p * det ^ (-m)`. -/
+/-- The comparison {name}`dualWeylModuleEquiv` sends a dual Weyl polynomial {lean}`p` to the
+function $`p \cdot \det^{-m}`. -/
 @[simp]
 theorem coe_dualWeylModuleEquiv_apply {d : Fin n → ℤ} {e : Fin n → ℕ} {m : ℤ}
     (h : ∀ i, (e i : ℤ) = d i + m) (p : dualWeylModule R n e) :
@@ -304,8 +319,8 @@ theorem coe_dualWeylModuleEquiv_apply {d : Fin n → ℤ} {e : Fin n → ℕ} {m
             GeneralLinear.coordinateHopfAlgebra R n) :=
   (rfl)
 
-/-- The inverse of the comparison `dualWeylModuleEquiv` sends a function `f` to the polynomial
-whose function is `f * det ^ m`. -/
+/-- The inverse of the comparison {name}`dualWeylModuleEquiv` sends a function {lean}`f` to the
+polynomial whose function is $`f \cdot \det^m`. -/
 @[simp]
 theorem coordinateRingMap_dualWeylModuleEquiv_symm_apply {d : Fin n → ℤ} {e : Fin n → ℕ}
     {m : ℤ} (h : ∀ i, (e i : ℤ) = d i + m)
@@ -319,10 +334,11 @@ theorem coordinateRingMap_dualWeylModuleEquiv_symm_apply {d : Fin n → ℤ} {e 
   rw [← hf, mul_assoc, ← GroupLike.val_mul, ← zpow_add, neg_add_cancel, zpow_zero,
     GroupLike.val_one, mul_one]
 
-/-- **The functions of a dominant weight form its dual Weyl lattice.** For a dominant weight
-`λ` of `GLₙ`, the dual Weyl lattice `∇_R(λ)` is linearly equivalent to the functions on `GLₙ` of
-right weight the character `b ↦ ∏ᵢ bᵢᵢ ^ λᵢ` of the upper-triangular subgroup, by
-`p ↦ p * det ^ λₙ`. -/
+/-- *The functions of a dominant weight form its dual Weyl lattice.* For a dominant weight
+$`\lambda` of $`\operatorname{GL}_n`, the dual Weyl lattice $`\nabla_R(\lambda)` is linearly
+equivalent to the functions on $`\operatorname{GL}_n` of right weight the character
+$`b \mapsto \prod_i b_{ii}^{\lambda_i}` of the upper-triangular subgroup, by
+$`p \mapsto p \cdot \det^{\lambda_n}`. -/
 noncomputable def dualWeylLatticeEquiv (l : DominantWeight n) :
     dualWeylLattice R l ≃ₗ[R]
       (weightGroupLike R n l.val).rightWeightSubcomodule (coordinateMap R n).hom :=
@@ -331,8 +347,8 @@ noncomputable def dualWeylLatticeEquiv (l : DominantWeight n) :
       rw [← sub_eq_add_neg, eq_sub_iff_add_eq]
       exact l.natCast_rowLen_detShiftShape_add_detShift i)
 
-/-- The comparison `dualWeylLatticeEquiv` sends a member `p` of the dual Weyl lattice of `λ` to
-the function `p * det ^ λₙ`. -/
+/-- The comparison {name}`dualWeylLatticeEquiv` sends a member {lean}`p` of the dual Weyl lattice of
+$`\lambda` to the function $`p \cdot \det^{\lambda_n}`. -/
 @[simp]
 theorem coe_dualWeylLatticeEquiv_apply (l : DominantWeight n) (p : dualWeylLattice R l) :
     (dualWeylLatticeEquiv l p : GeneralLinear.coordinateHopfAlgebra R n) =
@@ -343,8 +359,8 @@ theorem coe_dualWeylLatticeEquiv_apply (l : DominantWeight n) (p : dualWeylLatti
   rw [dualWeylLatticeEquiv, LinearEquiv.trans_apply, coe_dualWeylModuleEquiv_apply, neg_neg]
   rfl
 
-/-- The inverse of the comparison `dualWeylLatticeEquiv` sends a function `f` to the polynomial
-whose function is `f * det ^ (-λₙ)`. -/
+/-- The inverse of the comparison {name}`dualWeylLatticeEquiv` sends a function {lean}`f` to the
+polynomial whose function is $`f \cdot \det^{-\lambda_n}`. -/
 @[simp]
 theorem coordinateRingMap_dualWeylLatticeEquiv_symm_apply (l : DominantWeight n)
     (f : (weightGroupLike R n l.val).rightWeightSubcomodule (coordinateMap R n).hom) :
@@ -357,9 +373,9 @@ theorem coordinateRingMap_dualWeylLatticeEquiv_symm_apply (l : DominantWeight n)
   rw [dualWeylLatticeEquiv, LinearEquiv.symm_trans_apply, LinearEquiv.ofEq_symm,
     LinearEquiv.coe_ofEq_apply, coordinateRingMap_dualWeylModuleEquiv_symm_apply]
 
-/-- **Functions of a dominant weight exist.** Over a nonzero ring, for a weakly decreasing
-integer vector `d` there is a nonzero function on `GLₙ` of right weight the character
-`b ↦ ∏ᵢ bᵢᵢ ^ dᵢ` of the upper-triangular subgroup. -/
+/-- *Functions of a dominant weight exist.* Over a nonzero ring, for a weakly decreasing integer
+vector {lean}`d` there is a nonzero function on $`\operatorname{GL}_n` of right weight the character
+$`b \mapsto \prod_i b_{ii}^{d_i}` of the upper-triangular subgroup. -/
 theorem rightWeightSubcomodule_weightGroupLike_ne_bot [Nontrivial R] {d : Fin n → ℤ}
     (hd : Antitone d) :
     (weightGroupLike R n d).rightWeightSubcomodule (coordinateMap R n).hom ≠ ⊥ := by
@@ -372,17 +388,18 @@ theorem rightWeightSubcomodule_weightGroupLike_ne_bot [Nontrivial R] {d : Fin n 
   exact (dualWeylLattice.standardBasis R l).ne_zero _
     ((dualWeylLatticeEquiv l).map_eq_zero_iff.mp (Subtype.ext h0))
 
-/-- **The dominance criterion.** Over a nonzero ring, there is a nonzero function on `GLₙ` of
-right weight the character `b ↦ ∏ᵢ bᵢᵢ ^ dᵢ` of the upper-triangular subgroup exactly when the
-integer vector `d` is weakly decreasing. -/
+/-- *The dominance criterion.* Over a nonzero ring, there is a nonzero function on
+$`\operatorname{GL}_n` of right weight the character $`b \mapsto \prod_i b_{ii}^{d_i}` of the
+upper-triangular subgroup exactly when the integer vector {lean}`d` is weakly decreasing. -/
 theorem rightWeightSubcomodule_weightGroupLike_ne_bot_iff [Nontrivial R] {d : Fin n → ℤ} :
     (weightGroupLike R n d).rightWeightSubcomodule (coordinateMap R n).hom ≠ ⊥ ↔ Antitone d :=
   ⟨fun h ↦ by_contra fun hd ↦
       h (rightWeightSubcomodule_weightGroupLike_eq_bot_of_not_antitone hd),
     rightWeightSubcomodule_weightGroupLike_ne_bot⟩
 
-/-- If the integer vector `d` is not weakly decreasing, the module of the functions on `GLₙ` of
-right weight the character `b ↦ ∏ᵢ bᵢᵢ ^ dᵢ` of the upper-triangular subgroup is trivial. -/
+/-- If the integer vector {lean}`d` is not weakly decreasing, the module of the functions on
+$`\operatorname{GL}_n` of right weight the character $`b \mapsto \prod_i b_{ii}^{d_i}` of the
+upper-triangular subgroup is trivial. -/
 theorem subsingleton_rightWeightSubcomodule_weightGroupLike_of_not_antitone {d : Fin n → ℤ}
     (hd : ¬Antitone d) :
     Subsingleton ((weightGroupLike R n d).rightWeightSubcomodule (coordinateMap R n).hom) := by
@@ -393,8 +410,9 @@ theorem subsingleton_rightWeightSubcomodule_weightGroupLike_of_not_antitone {d :
       (rightWeightSubcomodule_weightGroupLike_eq_bot_of_not_antitone hd) _).mp x.property)
   exact ⟨fun x y ↦ Subtype.ext ((h0 x).trans (h0 y).symm)⟩
 
-/-- The functions on `GLₙ` of right weight the character `b ↦ ∏ᵢ bᵢᵢ ^ dᵢ` of the
-upper-triangular subgroup form a free module, over every commutative ring. -/
+/-- The functions on $`\operatorname{GL}_n` of right weight the character
+$`b \mapsto \prod_i b_{ii}^{d_i}` of the upper-triangular subgroup form a free module, over every
+commutative ring. -/
 instance free_rightWeightSubcomodule_weightGroupLike (d : Fin n → ℤ) :
     Module.Free R ((weightGroupLike R n d).rightWeightSubcomodule (coordinateMap R n).hom) := by
   by_cases hd : Antitone d
@@ -403,8 +421,9 @@ instance free_rightWeightSubcomodule_weightGroupLike (d : Fin n → ℤ) :
   · have := subsingleton_rightWeightSubcomodule_weightGroupLike_of_not_antitone (R := R) hd
     infer_instance
 
-/-- The functions on `GLₙ` of right weight the character `b ↦ ∏ᵢ bᵢᵢ ^ dᵢ` of the
-upper-triangular subgroup form a finitely generated module, over every commutative ring. -/
+/-- The functions on $`\operatorname{GL}_n` of right weight the character
+$`b \mapsto \prod_i b_{ii}^{d_i}` of the upper-triangular subgroup form a finitely generated module,
+over every commutative ring. -/
 instance finite_rightWeightSubcomodule_weightGroupLike (d : Fin n → ℤ) :
     Module.Finite R ((weightGroupLike R n d).rightWeightSubcomodule (coordinateMap R n).hom) := by
   by_cases hd : Antitone d
@@ -413,9 +432,10 @@ instance finite_rightWeightSubcomodule_weightGroupLike (d : Fin n → ℤ) :
   · have := subsingleton_rightWeightSubcomodule_weightGroupLike_of_not_antitone (R := R) hd
     infer_instance
 
-/-- **The Weyl dimension formula for the functions of a dominant weight.** For a dominant weight
-`λ` of `GLₙ`, the rank of the module of the functions on `GLₙ` of right weight the character
-`b ↦ ∏ᵢ bᵢᵢ ^ λᵢ` of the upper-triangular subgroup is the Weyl dimension of `λ`. -/
+/-- *The Weyl dimension formula for the functions of a dominant weight.* For a dominant weight
+$`\lambda` of $`\operatorname{GL}_n`, the rank of the module of the functions on
+$`\operatorname{GL}_n` of right weight the character $`b \mapsto \prod_i b_{ii}^{\lambda_i}` of the
+upper-triangular subgroup is the Weyl dimension of $`\lambda`. -/
 theorem finrank_rightWeightSubcomodule_weightGroupLike [StrongRankCondition R]
     (l : DominantWeight n) :
     Module.finrank R
@@ -425,9 +445,11 @@ theorem finrank_rightWeightSubcomodule_weightGroupLike [StrongRankCondition R]
 
 /-! ### The induced comodules -/
 
-/-- **Induction from a non-dominant character vanishes.** If the integer vector `d` is not weakly
-increasing, the comodule induced from the character `b ↦ ∏ᵢ bᵢᵢ ^ dᵢ` of the upper-triangular
-subgroup of `GLₙ` is zero: its functions satisfy `f(g b) = (∏ᵢ bᵢᵢ ^ dᵢ)⁻¹ f(g)`. -/
+/-- *Induction from a non-dominant character vanishes.* If the integer vector {lean}`d` is not
+weakly increasing, the comodule induced from the character $`b \mapsto \prod_i b_{ii}^{d_i}` of the
+upper-triangular subgroup of $`\operatorname{GL}_n` is zero: its functions satisfy
+$`f(g b) = \left(\prod_i b_{ii}^{d_i}\right)^{-1} f(g)`.
+-/
 theorem induced_weightGroupLike_eq_bot_of_not_monotone {d : Fin n → ℤ} (hd : ¬Monotone d) :
     letI := Comodule.groupLike (R := R) (C := coordinateHopfAlgebra R n) (M := R)
       (weightGroupLike R n d)
@@ -436,9 +458,9 @@ theorem induced_weightGroupLike_eq_bot_of_not_monotone {d : Fin n → ℤ} (hd :
   exact rightWeightSubcomodule_weightGroupLike_eq_bot_of_not_antitone fun h ↦
     hd fun i j hij ↦ neg_le_neg_iff.mp (h hij)
 
-/-- **The dominance criterion for induction.** Over a nonzero ring, the comodule induced from
-the character `b ↦ ∏ᵢ bᵢᵢ ^ dᵢ` of the upper-triangular subgroup of `GLₙ` is nonzero exactly
-when the integer vector `d` is weakly increasing. -/
+/-- *The dominance criterion for induction.* Over a nonzero ring, the comodule induced from the
+character $`b \mapsto \prod_i b_{ii}^{d_i}` of the upper-triangular subgroup of
+$`\operatorname{GL}_n` is nonzero exactly when the integer vector {lean}`d` is weakly increasing. -/
 theorem induced_weightGroupLike_ne_bot_iff [Nontrivial R] {d : Fin n → ℤ} :
     letI := Comodule.groupLike (R := R) (C := coordinateHopfAlgebra R n) (M := R)
       (weightGroupLike R n d)

@@ -9,22 +9,25 @@ public import TauCeti.Algebra.AlgebraicGroup.GroupAlgebra.Galois.Hopf
 public import Mathlib.RingTheory.HopfAlgebra.TensorProduct
 public import TauCeti.Algebra.TensorProduct.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Splitting the descended group algebra
 
-For a finite Galois extension `L/k` and an integral representation on an abelian group `M`,
-scalar extension of the invariant coordinate Hopf algebra recovers `L[M]` as a bialgebra.
-The equivalence sends `a ⊗ x` to `a • x`. Thus it identifies the descended affine group
-after extension to its splitting field with the diagonalizable group of `M`.
+For a finite Galois extension $`L/k` and an integral representation on an abelian group $`M`,
+scalar extension of the invariant coordinate Hopf algebra recovers $`L[M]` as a bialgebra.
+The equivalence sends $`a \otimes x` to $`a \cdot x`. Thus it identifies the descended affine group
+after extension to its splitting field with the diagonalizable group of $`M`.
 
-The underlying algebra equivalence is `groupAlgebraInvariantsBaseChangeEquiv`. We prove
-that it respects the descended counit and comultiplication, using
-`groupAlgebraInvariantsTensorEquiv` to compare the tensor squares. Neither finite generation
-of `M` nor a restriction on the characteristic is needed.
+The underlying algebra equivalence is
+{name}`TauCeti.GaloisDescent.groupAlgebraInvariantsBaseChangeEquiv`. We prove that it respects the
+descended counit and comultiplication, using
+{name}`TauCeti.GaloisDescent.groupAlgebraInvariantsTensorEquiv` to compare the tensor squares.
+Neither finite generation of $`M` nor a restriction on the characteristic is needed.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.23 and Appendix A.64.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.23 and Appendix A.64.
 -/
 
 public section

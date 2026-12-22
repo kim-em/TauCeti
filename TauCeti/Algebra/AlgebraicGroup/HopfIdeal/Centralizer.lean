@@ -8,47 +8,52 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.CentralPoint
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Conjugation
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational points centralizing a closed subgroup
 
-Let `G = Spec H` be an affine group over a commutative ring `R` and `L ⊆ G` a closed subgroup, cut
-out by a Hopf ideal `J`. A rational point `g` of `G` *centralizes* `L` when conjugation by `g`
-restricts to the identity of the scheme `L`: in coordinates, the coordinate automorphism of
-`x ↦ g x g⁻¹` fixes every function modulo `J`. These points form a subgroup
-`TauCeti.HopfIdeal.centralizerPoints` of `G(R)`, the group of rational points of the centralizer
-functor `C_G(L)`.
+Let $`G = \operatorname{Spec} H` be an affine group over a commutative ring $`R` and
+$`L \subseteq G` a closed subgroup, cut out by a Hopf ideal $`J`. A rational point $`g` of $`G`
+_centralizes_ $`L` when conjugation by $`g` restricts to the identity of the scheme $`L`: in
+coordinates, the coordinate automorphism of $`x \mapsto g x g^{-1}` fixes every function modulo
+$`J`. These points form a subgroup {forward}`TauCeti.HopfIdeal.centralizerPoints` of $`G(R)`, the
+group of rational points of the centralizer functor $`C_G(L)`.
 
-The condition is the functorial one: `g` centralizes `L` exactly when its image in `G(A)` commutes
-with every point of `L(A)`, for every commutative `R`-algebra `A`
-(`TauCeti.HopfIdeal.mem_centralizerPoints_iff_forall_commute`). Commuting with the rational points
-of `L` alone is weaker: for `L = μ_p` over a field of characteristic `p` the only rational point
-is the identity. One value algebra decides it, namely `H ⧸ J` with the tautological point of `L`,
-and the subgroup is defined by that single condition.
+The condition is the functorial one: $`g` centralizes $`L` exactly when its image in $`G(A)`
+commutes with every point of $`L(A)`, for every commutative $`R`-algebra $`A`
+({forward}`TauCeti.HopfIdeal.mem_centralizerPoints_iff_forall_commute`). Commuting with the rational
+points of $`L` alone is weaker: for $`L = \mu_p` over a field of characteristic $`p` the only
+rational point is the identity. One value algebra decides it, namely $`H / J` with the tautological
+point of $`L`, and the subgroup is defined by that single condition.
 
 The points centralizing the whole group are the central points
-(`TauCeti.HopfIdeal.centralizerPoints_bot`), and every point centralizes the trivial subgroup. A
-centralizing point normalizes `L` (`TauCeti.HopfIdeal.centralizerPoints_le_stabilizer`), and a
-normalizing point centralizes `L` exactly when the endomorphism of `L` it induces,
-`TauCeti.HopfIdeal.quotientPointConjugation`, is the identity.
+({forward}`TauCeti.HopfIdeal.centralizerPoints_bot`), and every point centralizes the trivial
+subgroup. A centralizing point normalizes $`L`
+({forward}`TauCeti.HopfIdeal.centralizerPoints_le_stabilizer`), and a normalizing point centralizes
+$`L` exactly when the endomorphism of $`L` it induces,
+{name}`TauCeti.HopfIdeal.quotientPointConjugation`, is the identity.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.centralizerPoints`: the subgroup of rational points centralizing the closed
-  subgroup cut out by a Hopf ideal.
-* `TauCeti.HopfIdeal.mem_centralizerPoints_iff_commute_mkₐ`: membership as commuting with the
-  tautological point.
-* `TauCeti.HopfIdeal.mem_centralizerPoints_iff`: membership in coordinates.
-* `TauCeti.HopfIdeal.commute_mapValue_of_mem_centralizerPoints` and
-  `TauCeti.HopfIdeal.mem_centralizerPoints_iff_forall_commute`: membership on points.
-* `TauCeti.HopfIdeal.centralizerPoints_bot`: the centralizer of the whole group is the center.
-* `TauCeti.HopfIdeal.centralizerPoints_le_stabilizer`: centralizing points normalize.
-* `TauCeti.HopfIdeal.quotientPointConjugation_eq_id_iff`: a normalizing point centralizes exactly
-  when it induces the identity of the subgroup.
+* {forward}`TauCeti.HopfIdeal.centralizerPoints`: the subgroup of rational points centralizing the
+  closed subgroup cut out by a Hopf ideal.
+* {forward}`TauCeti.HopfIdeal.mem_centralizerPoints_iff_commute_mkₐ`: membership as commuting with
+  the tautological point.
+* {forward}`TauCeti.HopfIdeal.mem_centralizerPoints_iff`: membership in coordinates.
+* {forward}`TauCeti.HopfIdeal.commute_mapValue_of_mem_centralizerPoints` and
+  {forward}`TauCeti.HopfIdeal.mem_centralizerPoints_iff_forall_commute`: membership on points.
+* {forward}`TauCeti.HopfIdeal.centralizerPoints_bot`: the centralizer of the whole group is the
+  center.
+* {forward}`TauCeti.HopfIdeal.centralizerPoints_le_stabilizer`: centralizing points normalize.
+* {forward}`TauCeti.HopfIdeal.quotientPointConjugation_eq_id_iff`: a normalizing point centralizes
+  exactly when it induces the identity of the subgroup.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §1.k.
+* J. S. Milne, _Algebraic Groups_ (2017), §1.k.
 -/
 
 public section
@@ -61,18 +66,18 @@ universe u v w
 
 variable {R : Type u} [CommRing R] {H : Type v} [CommRing H] [HopfAlgebra R H]
 
-/-- The rational points of an affine group `G = Spec H` centralizing the closed subgroup `L` cut
-out by the Hopf ideal `J`: the points whose image in `G(H ⧸ J)` commutes with the tautological
-point of `L`, the quotient map `H → H ⧸ J`. This is the group of rational points of the
-centralizer functor of `L`. -/
+/-- The rational points of an affine group $`G = \operatorname{Spec} H` centralizing the closed
+subgroup $`L` cut out by the Hopf ideal {lean}`J`: the points whose image in $`G(H / J)` commutes
+with the tautological point of $`L`, the quotient map $`H \to H / J`. This is the group of rational
+points of the centralizer functor of $`L`. -/
 noncomputable def centralizerPoints (J : HopfIdeal R H) : Subgroup (WithConv (H →ₐ[R] R)) :=
   (Subgroup.centralizer {toConv (Ideal.Quotient.mkₐ R J.toIdeal)}).comap
     (AlgHom.mapValue (H := H) (Algebra.ofId R (H ⧸ J.toIdeal)))
 
 variable {J : HopfIdeal R H} {g : WithConv (H →ₐ[R] R)}
 
-/-- A rational point centralizes the closed subgroup `L` cut out by `J` exactly when its image
-commutes with the tautological point of `L`, with values in `H ⧸ J`. -/
+/-- A rational point centralizes the closed subgroup $`L` cut out by {lean}`J` exactly when its
+image commutes with the tautological point of $`L`, with values in $`H / J`. -/
 theorem mem_centralizerPoints_iff_commute_mkₐ :
     g ∈ J.centralizerPoints ↔
       Commute (AlgHom.mapValue (H := H) (Algebra.ofId R (H ⧸ J.toIdeal)) g)
@@ -80,8 +85,8 @@ theorem mem_centralizerPoints_iff_commute_mkₐ :
   rw [centralizerPoints, Subgroup.mem_comap, Subgroup.mem_centralizer_iff, commute_iff_eq]
   simp only [Set.mem_singleton_iff, forall_eq, eq_comm]
 
-/-- A rational point centralizes the closed subgroup cut out by `J` exactly when conjugation by
-it fixes every function modulo `J`. -/
+/-- A rational point centralizes the closed subgroup cut out by {lean}`J` exactly when conjugation
+by it fixes every function modulo {lean}`J`. -/
 theorem mem_centralizerPoints_iff :
     g ∈ J.centralizerPoints ↔ ∀ x, HopfAlgebra.pointConjugationAlgHom g x - x ∈ J := by
   -- Conjugating the tautological point precomposes the quotient map with the coordinate map.
@@ -97,7 +102,7 @@ theorem centralizerPoints_mono {K : HopfIdeal R H} (h : J ≤ K) :
     J.centralizerPoints ≤ K.centralizerPoints :=
   fun _ hg ↦ mem_centralizerPoints_iff.mpr fun x ↦ h (mem_centralizerPoints_iff.mp hg x)
 
-/-- A rational point centralizing a closed subgroup `L` commutes with the points of `L` with
+/-- A rational point centralizing a closed subgroup $`L` commutes with the points of $`L` with
 values in every commutative algebra, in any universe. -/
 theorem commute_mapValue_of_mem_centralizerPoints (hg : g ∈ J.centralizerPoints)
     {A : Type w} [CommRing A] [Algebra R A]
@@ -116,9 +121,9 @@ theorem commute_mapValue_of_mem_centralizerPoints (hg : g ∈ J.centralizerPoint
     rw [← HopfAlgebra.comp_pointConjugationAlgHom g x, hcomp, toConv_ofConv]
   exact mul_inv_eq_iff_eq_mul.mp h.symm
 
-/-- **Centralizing a closed subgroup is the functorial condition.** A rational point `g`
-centralizes the closed subgroup `L` cut out by `J` exactly when its image commutes with every
-point of `L` with values in every commutative algebra. -/
+/-- *Centralizing a closed subgroup is the functorial condition.* A rational point {lean}`g`
+centralizes the closed subgroup $`L` cut out by {lean}`J` exactly when its image commutes with every
+point of $`L` with values in every commutative algebra. -/
 theorem mem_centralizerPoints_iff_forall_commute :
     g ∈ J.centralizerPoints ↔
       ∀ (A : CommAlgCat.{v} R) (x : WithConv (H →ₐ[R] A)),
@@ -170,8 +175,8 @@ theorem centralizerPoints_le_stabilizer (J : HopfIdeal R H) :
     J.centralizerPoints ≤ MulAction.stabilizer (WithConv (H →ₐ[R] R)) J :=
   fun _ hg ↦ MulAction.mem_stabilizer_iff.mpr (conjugate_eq_self_of_mem_centralizerPoints hg)
 
-/-- A rational point normalizing a closed subgroup `L` centralizes it exactly when the
-endomorphism of `L` it induces by conjugation is the identity. -/
+/-- A rational point normalizing a closed subgroup $`L` centralizes it exactly when the
+endomorphism of $`L` it induces by conjugation is the identity. -/
 theorem quotientPointConjugation_eq_id_iff (hg : J ≤ J.conjugate g) :
     J.quotientPointConjugation g hg = BialgHom.id R (H ⧸ J.toIdeal) ↔
       g ∈ J.centralizerPoints := by

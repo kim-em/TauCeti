@@ -9,38 +9,42 @@ public import TauCeti.Algebra.AlgebraicGroup.Dynamic.TwoWeylCocharacter
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Adjoint
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Positive
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Staircase
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The cocharacter `2ρ^∨` of the diagonal torus of the general linear group
+# The cocharacter $`2\rho^\vee` of the diagonal torus of the general linear group
 
-For the diagonal torus of `GL_(n+1)` with the upper-triangular base of its diagonal root datum,
-the sum of the positive coroots is the cocharacter with coordinates
+For the diagonal torus of $`\operatorname{GL}_{n+1}` with the upper-triangular base of its diagonal
+root datum, the sum of the positive coroots is the cocharacter with coordinates
 
-```text
+```
 2ρ^∨ = (n, n - 2, …, -n),   that is   t ↦ diag(t ^ n, t ^ (n - 2), …, t ^ (-n)).
 ```
 
-The roots of `GL_(n+1)` relative to its diagonal torus are exactly its nontrivial adjoint weights,
-so the general description of the dynamic Lie algebras of `2ρ^∨` in
-`TauCeti.Algebra.AlgebraicGroup.Dynamic.TwoWeylCocharacter` applies. The Lie algebra of the dynamic
-unipotent subgroup `U(2ρ^∨)` is the sum of the positive root spaces, spanned by the matrix units
-`E_ij` with `i < j`. The Lie algebra of the dynamic parabolic subgroup `P(2ρ^∨)` is that of the
-upper-triangular Borel subgroup: the trivial weight space consists of the diagonal matrices, and
-the positive root spaces lie in the Lie algebra of the Borel by the definition of positivity.
+The roots of $`\operatorname{GL}_{n+1}` relative to its diagonal torus are exactly its nontrivial
+adjoint weights, so the general description of the dynamic Lie algebras of $`2\rho^\vee` in
+{module}`TauCeti.Algebra.AlgebraicGroup.Dynamic.TwoWeylCocharacter` applies. The Lie algebra of the
+dynamic unipotent subgroup $`U(2\rho^\vee)` is the sum of the positive root spaces, spanned by the
+matrix units $`E_{ij}` with $`i < j`. The Lie algebra of the dynamic parabolic subgroup
+$`P(2\rho^\vee)` is that of the upper-triangular Borel subgroup: the trivial weight space consists
+of the diagonal matrices, and the positive root spaces lie in the Lie algebra of the Borel by the
+definition of positivity.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.cocharEquiv_twoWeylCocharacter_diagonalRootBase_apply`: the coordinates
-  of `2ρ^∨` are `(n, n - 2, …, -n)`.
-* `TauCeti.GeneralLinear.lieSubalgebra_unipotentDefiningHopfIdeal_twoWeylCocharacter`: the Lie
-  algebra of `U(2ρ^∨)` is spanned by the matrix units `E_ij` with `i < j`.
-* `TauCeti.GeneralLinear.lieSubalgebra_parabolicDefiningHopfIdeal_twoWeylCocharacter`: the Lie
-  algebra of `P(2ρ^∨)` is the Lie algebra of the upper-triangular Borel subgroup.
+* {forward}`TauCeti.GeneralLinear.cocharEquiv_twoWeylCocharacter_diagonalRootBase_apply`: the
+  coordinates of $`2\rho^\vee` are $`(n, n - 2, \ldots, -n)`.
+* {forward}`TauCeti.GeneralLinear.lieSubalgebra_unipotentDefiningHopfIdeal_twoWeylCocharacter`: the
+  Lie algebra of $`U(2\rho^\vee)` is spanned by the matrix units $`E_{ij}` with $`i < j`.
+* {forward}`TauCeti.GeneralLinear.lieSubalgebra_parabolicDefiningHopfIdeal_twoWeylCocharacter`: the
+  Lie algebra of $`P(2\rho^\vee)` is the Lie algebra of the upper-triangular Borel subgroup.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate I.
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 13 and 21.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate I.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 13 and 21.
 -/
 
 public section
@@ -51,9 +55,10 @@ namespace TauCeti.GeneralLinear
 
 universe u
 
-/-- **The coordinates of `2ρ^∨` for the diagonal torus of `GL_(n+1)` are `(n, n - 2, …, -n)`.**
-The roots and coroots of the diagonal root datum have the same coordinates, so `2ρ^∨` has the
-coordinates of `2ρ` (`TauCeti.GeneralLinear.twoWeylVector_diagonalRootBase_apply`). -/
+/-- *The coordinates of $`2\rho^\vee` for the diagonal torus of $`\operatorname{GL}_{n+1}` are
+$`(n, n - 2, \ldots, -n)`.* The roots and coroots of the diagonal root datum have the same
+coordinates, so $`2\rho^\vee` has the coordinates of $`2\rho`
+({name}`TauCeti.GeneralLinear.twoWeylVector_diagonalRootBase_apply`). -/
 theorem cocharEquiv_twoWeylCocharacter_diagonalRootBase_apply (n : ℕ)
     (a : ULift.{u} (Fin (n + 1))) :
     SplitTorus.cocharEquiv
@@ -67,8 +72,9 @@ theorem cocharEquiv_twoWeylCocharacter_diagonalRootBase_apply (n : ℕ)
 
 variable {k : Type u} [CommRing k] [Nontrivial k]
 
-/-- **The Lie algebra of the dynamic unipotent subgroup of `2ρ^∨` in `GL_(n+1)` is spanned by the
-matrix units `E_ij` with `i < j`**, the positive root vectors of the upper-triangular base. -/
+/-- *The Lie algebra of the dynamic unipotent subgroup of $`2\rho^\vee` in
+$`\operatorname{GL}_{n+1}` is spanned by the matrix units $`E_{ij}` with $`i < j`*, the positive
+root vectors of the upper-triangular base. -/
 theorem lieSubalgebra_unipotentDefiningHopfIdeal_twoWeylCocharacter (n : ℕ) :
     (((diagonalTorusCoordinateMap (R := k) (N := n + 1)).hom.cocharacter
         ((diagonalRootDatum.{u} (n + 1)).twoWeylCocharacter
@@ -85,8 +91,9 @@ theorem lieSubalgebra_unipotentDefiningHopfIdeal_twoWeylCocharacter (n : ℕ) :
     rw [diagonalRootDatum_root, ofAdd_diagonalRoot,
       adjointWeightSpace_matrixUnitWeight_eq_span_singleton hne]
 
-/-- **The Lie algebra of the dynamic parabolic subgroup of `2ρ^∨` in `GL_(n+1)` is the Lie algebra
-of the upper-triangular Borel subgroup**: both are the upper-triangular matrices. -/
+/-- *The Lie algebra of the dynamic parabolic subgroup of $`2\rho^\vee` in
+$`\operatorname{GL}_{n+1}` is the Lie algebra of the upper-triangular Borel subgroup*: both are the
+upper-triangular matrices. -/
 theorem lieSubalgebra_parabolicDefiningHopfIdeal_twoWeylCocharacter (n : ℕ) :
     ((Cocharacter.parabolicDefiningHopfIdeal
         ((diagonalTorusCoordinateMap (R := k) (N := n + 1)).hom.cocharacter

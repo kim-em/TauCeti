@@ -9,19 +9,23 @@ public import TauCeti.Algebra.AlgebraicGroup.Product
 public import TauCeti.Algebra.Coalgebra.Convolution
 
 import Mathlib.Algebra.Group.End
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation in Hopf-algebra coordinates
 
-For a commutative Hopf algebra `H` over a commutative semiring `R`, this file constructs the
-algebra morphism `H →ₐ[R] H ⊗[R] H` representing the left conjugation action
-`(g, x) ↦ g * x * g⁻¹`. The first tensor factor is the conjugating variable and the second is
-the acted-on variable.
+For a commutative Hopf algebra $`H` over a commutative semiring $`R`, this file constructs the
+algebra morphism from $`H` to $`H \otimes_R H` representing the left conjugation action
+$`(g, x) \mapsto g \cdot x \cdot g^{-1}`. The first tensor factor is the conjugating variable and
+the second is the acted-on variable.
 
-The construction uses the convolution group of points: if `i₁(h) = h ⊗ₜ 1` and
-`i₂(h) = 1 ⊗ₜ h` are the two universal tensor-factor points, then the coordinate morphism
-is the underlying algebra map of `i₁ * i₂ * i₁⁻¹`. Its characteristic theorem says that
-post-composing with `Algebra.TensorProduct.productMap g x` gives the point `g * x * g⁻¹`.
+The construction uses the convolution group of points: if $`i_1(h) = h \otimes 1` and
+$`i_2(h) = 1 \otimes h` are the two universal tensor-factor points, then the coordinate morphism is
+the underlying algebra map of $`i_1 \cdot i_2 \cdot i_1^{-1}`. Its characteristic theorem says that
+post-composing with {name}`Algebra.TensorProduct.productMap` applied to $`g` and $`x` gives the
+point $`g \cdot x \cdot g^{-1}`.
 
 The identity and associativity theorems record that this morphism is the coordinate form of a
 left group action. No bialgebra-morphism structure is asserted: joint conjugation is not generally
@@ -29,20 +33,22 @@ a group homomorphism from the product.
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.conjugationAlgHom`: the coordinate algebra morphism of left conjugation.
-* `TauCeti.HopfAlgebra.tensorProduct_map_comp_conjugationAlgHom`: the coordinate conjugation
-  morphism is natural in the Hopf algebra.
-* `TauCeti.HopfAlgebra.productMap_comp_conjugationAlgHom`: evaluation at arbitrary algebra-valued
-  points.
-* `TauCeti.HopfAlgebra.conjugationAlgHom_counit_left`: the identity element acts trivially.
-* `TauCeti.HopfAlgebra.conjugationAlgHom_counit_right`: conjugation fixes the identity element.
-* `TauCeti.HopfAlgebra.conjugationAlgHom_coassoc`: the coordinate action-associativity law.
+* {forward}`TauCeti.HopfAlgebra.conjugationAlgHom`: the coordinate algebra morphism of left
+  conjugation.
+* {forward}`TauCeti.HopfAlgebra.tensorProduct_map_comp_conjugationAlgHom`: the coordinate
+  conjugation morphism is natural in the Hopf algebra.
+* {forward}`TauCeti.HopfAlgebra.productMap_comp_conjugationAlgHom`: evaluation at arbitrary
+  algebra-valued points.
+* {forward}`TauCeti.HopfAlgebra.conjugationAlgHom_counit_left`: the identity element acts trivially.
+* {forward}`TauCeti.HopfAlgebra.conjugationAlgHom_counit_right`: conjugation fixes the identity
+  element.
+* {forward}`TauCeti.HopfAlgebra.conjugationAlgHom_coassoc`: the coordinate action-associativity law.
 
 ## References
 
-The orientation follows J. S. Milne, *Algebraic Groups* (2017), §3.5 and §10.20, where
-`Ad(g)(x) = g x g⁻¹`. The adjoint-coaction action structure is also described in
-I. Heckenberger and H.-J. Schneider, *Hopf Algebras and Root Systems*, §3.7.
+The orientation follows J. S. Milne, _Algebraic Groups_ (2017), §3.5 and §10.20, where
+$`\operatorname{Ad}(g)(x) = g x g^{-1}`. The adjoint-coaction action structure is also described in
+I. Heckenberger and H.-J. Schneider, _Hopf Algebras and Root Systems_, §3.7.
 -/
 
 public section
@@ -60,9 +66,9 @@ variable [_root_.HopfAlgebra R H]
 
 /-- The coordinate algebra morphism of the left conjugation action.
 
-The first tensor factor is the conjugating variable and the second is the acted-on variable.
-As a universal point, this is `i₁ * i₂ * i₁⁻¹`, so on algebra-valued points it represents
-`(g, x) ↦ g * x * g⁻¹`. -/
+The first tensor factor is the conjugating variable and the second is the acted-on variable. As a
+universal point, this is $`i_1 \cdot i_2 \cdot i_1^{-1}`, so on algebra-valued points it represents
+$`(g, x) \mapsto g \cdot x \cdot g^{-1}`. -/
 noncomputable def conjugationAlgHom : H →ₐ[R] H ⊗[R] H :=
   (toConv (Bialgebra.TensorProduct.includeLeft (R := R) (H₁ := H) (H₂ := H)).toAlgHom *
       toConv (Bialgebra.TensorProduct.includeRight (R := R) (H₁ := H) (H₂ := H)).toAlgHom *
@@ -82,9 +88,9 @@ theorem toConv_conjugationAlgHom :
             (R := R) (H₁ := H) (H₂ := H)).toAlgHom)⁻¹ := by
   rw [conjugationAlgHom, toConv_ofConv]
 
-/-- **Evaluation against an arbitrary algebra map out of the tensor square.** Composing an
-algebra map `φ : H ⊗[R] H →ₐ[R] A` with the conjugation morphism conjugates its second
-restriction by its first. The product-map form is `productMap_comp_conjugationAlgHom`. -/
+/-- *Evaluation against an arbitrary algebra map out of the tensor square.* Composing an algebra map
+$`\varphi` from $`H \otimes_R H` to $`A` with the conjugation morphism conjugates its second
+restriction by its first. The product-map form is {forward}`productMap_comp_conjugationAlgHom`. -/
 theorem comp_conjugationAlgHom {A : Type w} [CommSemiring A] [Algebra R A]
     (phi : H ⊗[R] H →ₐ[R] A) :
     phi.comp (conjugationAlgHom (R := R) (H := H)) =
@@ -101,8 +107,8 @@ theorem comp_conjugationAlgHom {A : Type w} [CommSemiring A] [Algebra R A]
 /-- Evaluating the coordinate morphism of left conjugation at two algebra-valued points gives
 their group-theoretic conjugate.
 
-Here `g` is the conjugating point and `x` is the acted-on point. The product map sends a pure
-tensor `h ⊗ₜ k` to `g(h) * x(k)`. -/
+Here {lean}`g` is the conjugating point and {lean}`x` is the acted-on point. The product map sends a
+pure tensor $`h \otimes k` to $`g(h) \cdot x(k)`. -/
 @[simp]
 theorem productMap_comp_conjugationAlgHom
     {A : Type w} [CommSemiring A] [Algebra R A]
@@ -171,7 +177,7 @@ theorem productMap_id_one_comp_conjugationAlgHom :
 
 /-- Under the canonical left-unit identification, applying the counit to the conjugating
 coordinate makes conjugation the identity. This is the coordinate identity-action law
-`(ε ⊗ id) ∘ c♯ = id`. -/
+$`(\varepsilon \otimes \operatorname{id}) \circ c^\sharp = \operatorname{id}`. -/
 @[simp]
 theorem conjugationAlgHom_counit_left :
     (Algebra.TensorProduct.lid R H).toAlgHom.comp
@@ -209,10 +215,10 @@ theorem conjugationAlgHom_counit_right :
   rw [← AlgHom.comp_assoc, hproduct]
   exact productMap_id_one_comp_conjugationAlgHom (R := R) (H := H)
 
-/-- **Comultiplying the conjugating variable splits it into the first two universal points.**
+/-- *Comultiplying the conjugating variable splits it into the first two universal points.*
 Re-associating after comultiplying the first tensor factor sends the first universal point to the
 convolution product of the first two points of the triple tensor algebra. This is
-`AlgHom.toConv_comp_comulAlgHom` at the tensor associator. -/
+{name}`AlgHom.toConv_comp_comulAlgHom` at the tensor associator. -/
 private theorem toConv_assoc_comp_map_comul_comp_includeLeft :
     toConv
         ((((Algebra.TensorProduct.assoc R R R H H H).toAlgHom.comp

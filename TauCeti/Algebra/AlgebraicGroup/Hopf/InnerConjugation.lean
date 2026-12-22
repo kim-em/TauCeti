@@ -6,31 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.PointsFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inner conjugation on the functor of points
 
-An `R`-valued point of a Hopf algebra acts on its algebra-valued points by conjugation after
+An $`R`-valued point of a Hopf algebra acts on its algebra-valued points by conjugation after
 extension to the value algebra. This action is a group automorphism, natural in the value
 algebra, and respects identity, multiplication, and inversion of the conjugating point.
 
-For conjugation by an arbitrary point over a fixed value algebra, use `MulAut.conj` and
-its application lemmas `MulAut.conj_apply` and `MulAut.conj_symm_apply`. The natural
-automorphism below specializes this group construction to the extensions of one `R`-valued
+For conjugation by an arbitrary point over a fixed value algebra, use {name}`MulAut.conj` and
+its application lemmas {name}`MulAut.conj_apply` and {name}`MulAut.conj_symm_apply`. The natural
+automorphism below specializes this group construction to the extensions of one $`R`-valued
 point, so that its components are compatible with maps of value algebras.
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.innerConjugationPointNatIso`: the natural automorphism of the functor
-  of points, for an arbitrary semiring Hopf algebra.
+* {forward}`TauCeti.HopfAlgebra.innerConjugationPointNatIso`: the natural automorphism of the
+  functor of points, for an arbitrary semiring Hopf algebra.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§3.5 and 10.20.
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §8.
+* J. S. Milne, _Algebraic Groups_ (2017), §§3.5 and 10.20.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §8.
 * The Tau Ceti contributors, prior formalization of inner conjugation,
   [TauCeti#5490](https://github.com/TauCetiProject/TauCeti/pull/5490),
-  commit `8419e7ceed8e87e7a14be030b7a0dda52aea2d41`.
+  commit [8419e7ceed8e87e7a14be030b7a0dda52aea2d41][TauCeti-8419e7c].
+
+[TauCeti-8419e7c]: https://github.com/TauCetiProject/TauCeti/tree/8419e7ceed8e87e7a14be030b7a0dda52aea2d41
 -/
 
 public section
@@ -47,7 +52,7 @@ namespace HopfAlgebra
 
 variable (H : Type w) [Semiring H] [_root_.HopfAlgebra R H]
 
-/-- Conjugation by an `R`-valued point, naturally on the full functor of points. -/
+/-- Conjugation by an {lean}`R`-valued point, naturally on the full functor of points. -/
 noncomputable def innerConjugationPointNatIso
     (g : HopfAlgebra.points (R := R) (H := H) (CommAlgCat.of R R)) :
     HopfAlgebra.pointsFunctor.{u, w, v} (R := R) (H := H) ≅

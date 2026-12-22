@@ -13,52 +13,57 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.Stabilizer
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Naturality
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Order
 import TauCeti.Algebra.TensorProduct.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalizer of a closed subgroup
 
-Let `G = Spec H` be an affine group over a field `k` and `K ⊆ G` a closed subgroup, cut out by
-a Hopf ideal `J`. Its *normalizer* `N_G(K)` is the closed subgroup whose `A`-points, for every
-commutative `k`-algebra `A`, are the points `g ∈ G(A)` that normalize `K` after every extension
-of scalars: for every `A`-algebra `C` and every `h ∈ G(C)`, `h ∈ K(C)` exactly when
-`g h g⁻¹ ∈ K(C)`. This is Milne's definition of the normalizer as a subgroup functor; testing
-after every extension of the value algebra, rather than on `A`-points alone, is what makes it
-the scheme-theoretic normalizer, including its infinitesimal structure.
+Let $`G = \operatorname{Spec} H` be an affine group over a field $`k` and $`K \subseteq G` a closed
+subgroup, cut out by a Hopf ideal $`J`. Its _normalizer_ $`N_G(K)` is the closed subgroup whose
+$`A`-points, for every commutative $`k`-algebra $`A`, are the points $`g \in G(A)` that normalize
+$`K` after every extension of scalars: for every $`A`-algebra $`C` and every $`h \in G(C)`,
+$`h \in K(C)` exactly when $`g h g^{-1} \in K(C)`. This is Milne's definition of the normalizer as a
+subgroup functor; testing after every extension of the value algebra, rather than on $`A`-points
+alone, is what makes it the scheme-theoretic normalizer, including its infinitesimal structure.
 
-The normalizer is constructed as the stabilizer of the subspace `J ⊆ O(G)` under the conjugation
-action of `G` on its own coordinate ring, `(g · f)(x) = f(g⁻¹ x g)`. It is the basic tool for
-comparing a closed subgroup with the subgroups that normalize it, such as the parabolic
-normalizer of a horospherical subgroup.
+The normalizer is constructed as the stabilizer of the subspace $`J \subseteq O(G)` under the
+conjugation action of $`G` on its own coordinate ring, $`(g \cdot f)(x) = f(g^{-1} x g)`. It is the
+basic tool for comparing a closed subgroup with the subgroups that normalize it, such as the
+parabolic normalizer of a horospherical subgroup.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.normalizer`: the Hopf ideal of the normalizer of a closed subgroup.
-* `TauCeti.HopfIdeal.mem_quotientPointsSubgroup_normalizer_iff`: its points are the points
+* {forward}`TauCeti.HopfIdeal.normalizer`: the Hopf ideal of the normalizer of a closed subgroup.
+* {forward}`TauCeti.HopfIdeal.mem_quotientPointsSubgroup_normalizer_iff`: its points are the points
   normalizing the subgroup after every extension of the value algebra.
-* `TauCeti.HopfIdeal.eq_normalizer_of_forall_mem_iff`: the normalizer is the only Hopf ideal
-  with these points.
-* `TauCeti.HopfIdeal.normalizer_le`: a closed subgroup lies in its normalizer.
-* `TauCeti.HopfIdeal.isNormal_map_normalizer`: a closed subgroup is normal in its normalizer.
-* `TauCeti.HopfIdeal.isNormal_map_of_normalizer_le`: a subgroup of the normalizer intersects
-  the normalized subgroup in a normal subgroup.
-* `TauCeti.HopfIdeal.normalizer_le_of_isNormal_map`: the normalizer contains every closed
+* {forward}`TauCeti.HopfIdeal.eq_normalizer_of_forall_mem_iff`: the normalizer is the only Hopf
+  ideal with these points.
+* {forward}`TauCeti.HopfIdeal.normalizer_le`: a closed subgroup lies in its normalizer.
+* {forward}`TauCeti.HopfIdeal.isNormal_map_normalizer`: a closed subgroup is normal in its
+  normalizer.
+* {forward}`TauCeti.HopfIdeal.isNormal_map_of_normalizer_le`: a subgroup of the normalizer
+  intersects the normalized subgroup in a normal subgroup.
+* {forward}`TauCeti.HopfIdeal.normalizer_le_of_isNormal_map`: the normalizer contains every closed
   subgroup in which the given subgroup is normal.
-* `TauCeti.HopfIdeal.mem_quotientPointsSubgroup_normalizer_iff_conjugate_eq`: the rational points
-  of the normalizer are the rational points whose conjugation fixes the subgroup.
-* `TauCeti.HopfIdeal.normalizer_eq_bot_iff`: the normalizer is the whole group exactly when the
-  subgroup is normal.
-* `TauCeti.HopfIdeal.normalizer_bot` and `TauCeti.HopfIdeal.normalizer_augmentation`: the
-  whole group and the trivial subgroup are normalized by the whole group.
+* {forward}`TauCeti.HopfIdeal.mem_quotientPointsSubgroup_normalizer_iff_conjugate_eq`: the rational
+  points of the normalizer are the rational points whose conjugation fixes the subgroup.
+* {forward}`TauCeti.HopfIdeal.normalizer_eq_bot_iff`: the normalizer is the whole group exactly when
+  the subgroup is normal.
+* {forward}`TauCeti.HopfIdeal.normalizer_bot` and
+  {forward}`TauCeti.HopfIdeal.normalizer_augmentation`: the whole group and the trivial subgroup are
+  normalized by the whole group.
 
 ## Implementation notes
 
-The point description of the stabilizer compares the conjugated scalar extension `A ⊗ J` with
-the points of `K`, by testing against the universal point of `K` over `A`, with values in
-`A ⊗ (H ⧸ J)`.
+The point description of the stabilizer compares the conjugated scalar extension $`A \otimes J` with
+the points of $`K`, by testing against the universal point of $`K` over $`A`, with values in
+$`A \otimes (H / J)`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §1.j, pp. 31–33.
+* J. S. Milne, _Algebraic Groups_ (2017), §1.j, pp. 31–33.
 -/
 
 public section
@@ -77,9 +82,9 @@ section Construction
 
 variable {k : Type u} [Field k] {H : Type v} [CommRing H] [HopfAlgebra k H]
 
-/-- The conjugation action `(g · f)(x) = f(g⁻¹ x g)` of the affine group `Spec H` on its own
-coordinate ring, as a comodule structure. It is not an instance: `H` already carries the regular
-comodule structure of right translation. -/
+/-- The conjugation action $`(g \cdot f)(x) = f(g^{-1} x g)` of the affine group
+$`\operatorname{Spec} H` on its own coordinate ring, as a comodule structure. It is not an instance:
+{lean}`H` already carries the regular comodule structure of right translation. -/
 @[implicit_reducible]
 private def conjugationComodule : Comodule k H H :=
   (HopfAlgebra.conjugationComoduleAlgebra (R := k) (H := H)).toComodule
@@ -90,23 +95,24 @@ private theorem conjugationComodule_coact (f : H) :
     Comodule.coact (R := k) (C := H) f = HopfAlgebra.conjugationCoactAlgHom k H f :=
   HopfAlgebra.conjugationComoduleAlgebra_coact_apply f
 
-/-- The Hopf ideal of the **normalizer** `N_G(K)` of the closed subgroup `K` cut out by `J`.
+/-- The Hopf ideal of the *normalizer* $`N_G(K)` of the closed subgroup $`K` cut out by {lean}`J`.
 
-It is the stabilizer of the subspace `J` of the coordinate ring under the conjugation action
-`(g · f)(x) = f(g⁻¹ x g)`. Its points are characterized by
-`TauCeti.HopfIdeal.mem_quotientPointsSubgroup_normalizer_iff`. -/
+It is the stabilizer of the subspace {lean}`J` of the coordinate ring under the conjugation action
+$`(g \cdot f)(x) = f(g^{-1} x g)`. Its points are characterized by
+{forward}`TauCeti.HopfIdeal.mem_quotientPointsSubgroup_normalizer_iff`. -/
 def normalizer (J : HopfIdeal k H) : HopfIdeal k H :=
   (J.toIdeal.restrictScalars k).stabilizerHopfIdeal H
 
-/-- The normalizer is the stabilizer of `J` under the conjugation comodule structure
-`HopfAlgebra.conjugationComoduleAlgebra`. -/
+/-- The normalizer is the stabilizer of {lean}`J` under the conjugation comodule structure
+{name}`HopfAlgebra.conjugationComoduleAlgebra`. -/
 theorem normalizer_def (J : HopfIdeal k H) :
     letI := (HopfAlgebra.conjugationComoduleAlgebra (R := k) (H := H)).toComodule
     J.normalizer = (J.toIdeal.restrictScalars k).stabilizerHopfIdeal H :=
   (rfl)
 
-/-- Evaluating the conjugation action of `g ∈ G(A)` on `1 ⊗ f` at a point `x ∈ G(C)`, over an
-algebra map `φ : A → C`, evaluates `f` at the conjugate `φ(g)⁻¹ x φ(g)`. -/
+/-- Evaluating the conjugation action of $`g \in G(A)` on $`1 \otimes f` at a point $`x \in G(C)`,
+over an algebra map $`\varphi : A \to C`, evaluates {lean}`f` at the conjugate
+$`\varphi(g)^{-1} x \varphi(g)`. -/
 private theorem productMap_endOfPoint_one_tmul {A C : Type*} [CommRing A] [Algebra k A]
     [CommRing C] [Algebra k C] (g : WithConv (H →ₐ[k] A)) (φ : A →ₐ[k] C)
     (x : WithConv (H →ₐ[k] C)) (f : H) :
@@ -133,8 +139,8 @@ variable {k : Type u} [Field k] {H : _root_.CommHopfAlgCat.{v} k}
 
 attribute [local instance high] conjugationComodule
 
-/-- The points `g ∈ G(A)` such that for every algebra map `φ : A → C`, conjugation by `φ(g)⁻¹`
-carries the `C`-points of the subgroup cut out by `J` into themselves. -/
+/-- The points $`g \in G(A)` such that for every algebra map $`\varphi : A \to C`, conjugation by
+$`\varphi(g)^{-1}` carries the $`C`-points of the subgroup cut out by {lean}`J` into themselves. -/
 private def ConjugatesInto (J : HopfIdeal k H) (A : CommAlgCat.{max v w} k)
     (g : HopfAlgebra.points (H := H) A) : Prop :=
   ∀ (C : CommAlgCat.{max v w} k) (φ : A ⟶ C) (x : HopfAlgebra.points (H := H) C),
@@ -142,8 +148,8 @@ private def ConjugatesInto (J : HopfIdeal k H) (A : CommAlgCat.{max v w} k)
       (HopfAlgebra.mapPoints φ g)⁻¹ * x * HopfAlgebra.mapPoints φ g ∈
         CommHopfAlgCat.quotientPointsSubgroup H J C
 
-/-- The conjugation action of `g` preserves the scalar extension `A ⊗ J` exactly when, after
-every extension of scalars, conjugation by `g⁻¹` carries the points of the subgroup into
+/-- The conjugation action of {lean}`g` preserves the scalar extension $`A \otimes J` exactly when,
+after every extension of scalars, conjugation by $`g^{-1}` carries the points of the subgroup into
 themselves. -/
 private theorem mapsTo_endOfPoint_iff_conjugatesInto (J : HopfIdeal k H)
     (A : CommAlgCat.{max v w} k) (g : HopfAlgebra.points (H := H) A) :
@@ -194,9 +200,9 @@ private theorem mapsTo_endOfPoint_iff_conjugatesInto (J : HopfIdeal k H)
     rw [HopfAlgebra.mapPoints_apply, ← productMap_endOfPoint_one_tmul, hproduct] at hconj
     exact hconj
 
-/-- The normalizer, as a vanishing condition: `g` kills the normalizer ideal exactly when
-conjugation by `g` and by `g⁻¹` preserve the points of the subgroup after every extension of
-scalars. -/
+/-- The normalizer, as a vanishing condition: {lean}`g` kills the normalizer ideal exactly when
+conjugation by {lean}`g` and by $`g^{-1}` preserve the points of the subgroup after every extension
+of scalars. -/
 private theorem normalizer_le_ker_iff (J : HopfIdeal k H) (A : CommAlgCat.{max v w} k)
     (g : HopfAlgebra.points (H := H) A) :
     J.normalizer.toIdeal ≤ RingHom.ker (g.ofConv : H →+* A) ↔
@@ -205,10 +211,10 @@ private theorem normalizer_le_ker_iff (J : HopfIdeal k H) (A : CommAlgCat.{max v
     Comodule.map_endOfPoint_eq_iff_mapsTo, mapsTo_endOfPoint_iff_conjugatesInto,
     mapsTo_endOfPoint_iff_conjugatesInto]
 
-/-- **The points of the normalizer.** A point `g ∈ G(A)` lies in the normalizer of the closed
-subgroup `K` cut out by `J` exactly when it normalizes `K` after every extension of the value
-algebra: for every algebra map `φ : A → C` and every `h ∈ G(C)`, `h ∈ K(C)` if and only if
-`φ(g) h φ(g)⁻¹ ∈ K(C)`. -/
+/-- *The points of the normalizer.* A point $`g \in G(A)` lies in the normalizer of the closed
+subgroup $`K` cut out by {lean}`J` exactly when it normalizes $`K` after every extension of the
+value algebra: for every algebra map $`\varphi : A \to C` and every $`h \in G(C)`, $`h \in K(C)` if
+and only if $`\varphi(g) h \varphi(g)^{-1} \in K(C)`. -/
 theorem mem_quotientPointsSubgroup_normalizer_iff (J : HopfIdeal k H)
     (A : CommAlgCat.{max v w} k) (g : HopfAlgebra.points (H := H) A) :
     g ∈ CommHopfAlgCat.quotientPointsSubgroup H J.normalizer A ↔
@@ -224,9 +230,9 @@ theorem mem_quotientPointsSubgroup_normalizer_iff (J : HopfIdeal k H)
   · simpa only [mul_assoc, mul_inv_cancel, mul_one, mul_inv_cancel_left] using hx
   · simpa only [map_inv, inv_inv] using (hN C φ x).mp hx
 
-/-- **Uniqueness of the normalizer.** A Hopf ideal whose points are exactly the points
-normalizing the closed subgroup `K` cut out by `J` after every extension of the value algebra is
-the normalizer of `K`. -/
+/-- *Uniqueness of the normalizer.* A Hopf ideal whose points are exactly the points normalizing the
+closed subgroup $`K` cut out by {lean}`J` after every extension of the value algebra is the
+normalizer of $`K`. -/
 theorem eq_normalizer_of_forall_mem_iff {J N : HopfIdeal k H}
     (hN : ∀ (A : CommAlgCat.{v} k) (g : HopfAlgebra.points (H := H) A),
       g ∈ CommHopfAlgCat.quotientPointsSubgroup H N A ↔
@@ -238,9 +244,9 @@ theorem eq_normalizer_of_forall_mem_iff {J N : HopfIdeal k H}
   eq_of_forall_quotientPointsSubgroup_eq fun A ↦ Subgroup.ext fun g ↦
     (hN A g).trans (mem_quotientPointsSubgroup_normalizer_iff.{u, v, v} J A g).symm
 
-/-- A point `g ∈ G(A)` lies in the normalizer of the closed subgroup `K` cut out by `J` as soon
-as, for every algebra map `φ : A → C`, conjugation by `φ(g)` and by `φ(g)⁻¹` carry `K(C)` into
-itself. -/
+/-- A point $`g \in G(A)` lies in the normalizer of the closed subgroup $`K` cut out by {lean}`J` as
+soon as, for every algebra map $`\varphi : A \to C`, conjugation by $`\varphi(g)` and by
+$`\varphi(g)^{-1}` carry $`K(C)` into itself. -/
 theorem mem_quotientPointsSubgroup_normalizer_of_conj_mem (J : HopfIdeal k H)
     (A : CommAlgCat.{max v w} k) (g : HopfAlgebra.points (H := H) A)
     (hg : ∀ (C : CommAlgCat.{max v w} k) (φ : A ⟶ C) (h : HopfAlgebra.points (H := H) C),
@@ -256,8 +262,8 @@ theorem mem_quotientPointsSubgroup_normalizer_of_conj_mem (J : HopfIdeal k H)
   refine (normalizer_le_ker_iff J A g).mpr ⟨hginv, fun C φ h hh ↦ ?_⟩
   simpa only [map_inv, inv_inv] using hg C φ h hh
 
-/-- A closed subgroup lies in its normalizer: on defining ideals, `N_G(K) ⊇ K` reads
-`J.normalizer ≤ J`. -/
+/-- A closed subgroup lies in its normalizer: on defining ideals, $`N_G(K) \supseteq K` reads
+{lean}`J.normalizer ≤ J`. -/
 theorem normalizer_le (J : HopfIdeal k H) : J.normalizer ≤ J := by
   rw [le_iff_forall_quotientPointsSubgroup_le]
   intro A g hg
@@ -268,8 +274,8 @@ theorem normalizer_le (J : HopfIdeal k H) : J.normalizer ≤ J := by
     (fun C φ _ hh ↦ mul_mem (mul_mem (hφg C φ) hh) (inv_mem (hφg C φ)))
     (fun C φ _ hh ↦ mul_mem (mul_mem (inv_mem (hφg C φ)) hh) (hφg C φ))
 
-/-- **A closed subgroup is normal in its normalizer.** The image of `J` in the coordinate ring
-`H ⧸ J.normalizer` of `N_G(K)` is a normal Hopf ideal. -/
+/-- *A closed subgroup is normal in its normalizer.* The image of {lean}`J` in the coordinate ring
+{lean}`H ⧸ J.normalizer.toIdeal` of $`N_G(K)` is a normal Hopf ideal. -/
 theorem isNormal_map_normalizer (J : HopfIdeal k H) :
     (J.map (CommHopfAlgCat.mkQuotient H J.normalizer).hom).IsNormal := by
   rw [CommHopfAlgCat.isNormal_iff_quotientPointsSubgroup_normal]
@@ -287,7 +293,7 @@ theorem isNormal_map_normalizer (J : HopfIdeal k H) :
   rw [hmem, map_mul, map_mul, map_inv]
   simpa only [HopfAlgebra.mapPoints_id, ConcreteCategory.id_apply] using hg.mp ((hmem n).mp hn)
 
-/-- A closed subgroup of the normalizer of `J` meets the subgroup cut out by `J`
+/-- A closed subgroup of the normalizer of {lean}`J` meets the subgroup cut out by {lean}`J`
 in a normal subgroup. -/
 theorem isNormal_map_of_normalizer_le {I J : HopfIdeal k H} (h : J.normalizer ≤ I) :
     (J.map (CommHopfAlgCat.mkQuotient H I).hom).IsNormal := by
@@ -296,9 +302,9 @@ theorem isNormal_map_of_normalizer_le {I J : HopfIdeal k H} (h : J.normalizer �
   rw [← CommHopfAlgCat.mkQuotient_comp_quotientMapOfLe H h]
   exact hm
 
-/-- **The normalizer is the largest subgroup in which `K` is normal.** If `K` is contained in a
-closed subgroup `L`, cut out by `I ≤ J`, and the image of `J` in `H ⧸ I` is normal, then `L` is
-contained in `N_G(K)`. -/
+/-- *The normalizer is the largest subgroup in which $`K` is normal.* If $`K` is contained in a
+closed subgroup $`L`, cut out by $`I \le J`, and the image of {lean}`J` in $`H / I` is normal, then
+$`L` is contained in $`N_G(K)`. -/
 theorem normalizer_le_of_isNormal_map {I J : HopfIdeal k H} (hIJ : I ≤ J)
     (hJ : (J.map (CommHopfAlgCat.mkQuotient H I).hom).IsNormal) : J.normalizer ≤ I := by
   rw [le_iff_forall_quotientPointsSubgroup_le]
@@ -327,8 +333,8 @@ theorem normalizer_le_of_isNormal_map {I J : HopfIdeal k H} (hIJ : I ≤ J)
     (fun C φ h hh ↦ hconj C _ (hφg C φ) h hh) (fun C φ h hh ↦ ?_)
   simpa only [inv_inv] using hconj C _ (inv_mem (hφg C φ)) h hh
 
-/-- **The rational points of the normalizer.** A rational point `g` lies in the normalizer of
-the closed subgroup cut out by `J` exactly when conjugation by `g` fixes `J`. -/
+/-- *The rational points of the normalizer.* A rational point {lean}`g` lies in the normalizer of
+the closed subgroup cut out by {lean}`J` exactly when conjugation by {lean}`g` fixes {lean}`J`. -/
 theorem mem_quotientPointsSubgroup_normalizer_iff_conjugate_eq (J : HopfIdeal k H)
     (g : WithConv (H →ₐ[k] k)) :
     g ∈ CommHopfAlgCat.quotientPointsSubgroup H J.normalizer (CommAlgCat.of k k) ↔
@@ -364,7 +370,7 @@ theorem mem_quotientPointsSubgroup_normalizer_iff_conjugate_eq (J : HopfIdeal k 
   · intro hg C φ h
     rw [hφ, ← CommHopfAlgCat.pointConjugation_mem_conjugate_iff J g C h, hg]
 
-/-- **The normalizer is the whole group exactly when the subgroup is normal.** -/
+/-- *The normalizer is the whole group exactly when the subgroup is normal.* -/
 theorem normalizer_eq_bot_iff (J : HopfIdeal k H) : J.normalizer = ⊥ ↔ J.IsNormal := by
   rw [CommHopfAlgCat.isNormal_iff_quotientPointsSubgroup_normal]
   constructor
@@ -387,12 +393,12 @@ theorem normalizer_eq_bot_iff (J : HopfIdeal k H) : J.normalizer = ⊥ ↔ J.IsN
 theorem IsNormal.normalizer_eq_bot {J : HopfIdeal k H} (hJ : J.IsNormal) : J.normalizer = ⊥ :=
   (normalizer_eq_bot_iff J).mpr hJ
 
-/-- The whole group is its own normalizer: `N_G(G) = G`. -/
+/-- The whole group is its own normalizer: $`N_G(G) = G`. -/
 @[simp]
 theorem normalizer_bot : (⊥ : HopfIdeal k H).normalizer = ⊥ :=
   isNormal_bot.normalizer_eq_bot
 
-/-- The normalizer of the trivial subgroup is the whole group: `N_G(1) = G`. -/
+/-- The normalizer of the trivial subgroup is the whole group: $`N_G(1) = G`. -/
 @[simp]
 theorem normalizer_augmentation : (augmentation k H).normalizer = ⊥ := by
   refine IsNormal.normalizer_eq_bot ((CommHopfAlgCat.isNormal_iff_quotientPointsSubgroup_normal

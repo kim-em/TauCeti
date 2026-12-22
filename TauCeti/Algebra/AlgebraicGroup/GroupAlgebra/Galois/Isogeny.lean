@@ -13,6 +13,8 @@ import TauCeti.RingTheory.Flat.Descent
 import TauCeti.RingTheory.TensorProduct.Descent
 import Mathlib.RingTheory.Finiteness.Descent
 
+set_option doc.verso true
+
 /-!
 # Isogenies of Galois-descended group algebras
 

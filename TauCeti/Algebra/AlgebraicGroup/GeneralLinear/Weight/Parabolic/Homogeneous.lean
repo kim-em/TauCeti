@@ -10,23 +10,27 @@ public import TauCeti.Algebra.AlgebraicGroup.Parabolic.Homogeneous
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Parabolic.Flag
 public import TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Homogeneous.Scheme.Iso
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.SmoothConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classification of homogeneous general-linear schemes by partial flags
 
-A reduced homogeneous scheme for `GLₙ₊₁` with smooth scheme-theoretic stabilizer is proper
-exactly when the stabilizer is conjugate to a standard block parabolic. The block label is
-unique. Equivalently, the given scheme is equivariantly isomorphic to the partial flag scheme
-of a unique block label. The flag scheme carries the quotient action through
-`fppfHomogeneousQuotientStandardWeightIsoFlagScheme`; properness and projectivity agree here.
+A reduced homogeneous scheme for $`\operatorname{GL}_{n+1}` with smooth scheme-theoretic stabilizer
+is proper exactly when the stabilizer is conjugate to a standard block parabolic. The block label is
+unique. Equivalently, the given scheme is equivariantly isomorphic to the partial flag scheme of a
+unique block label. The flag scheme carries the quotient action through
+{forward_lean (ns := TauCeti.GeneralLinear)}`fppfHomogeneousQuotientStandardWeightIsoFlagScheme`;
+properness and projectivity agree here.
 
 The statement concerns the scheme-theoretic stabilizer of the given action, rather than
 only the abstract stabilizer on rational points. The conjugation convention is
-`P_J.conjugate g = g P_J g⁻¹`.
+$`\operatorname{conjugate}(P_J, g) = g P_J g^{-1}`.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, GTM 21, §§21–23 and §30.1.
+* J. E. Humphreys, _Linear Algebraic Groups_, GTM 21, §§21–23 and §30.1.
 -/
 
 public section
@@ -54,8 +58,8 @@ variable {k : Type u} [Field k] [IsAlgClosed k] {n : ℕ}
 
 include htrans
 
-/-- A homogeneous `GLₙ₊₁`-scheme with smooth stabilizer is proper exactly when the
-scheme-theoretic stabilizer is conjugate to a standard block parabolic of a unique label.
+/-- A homogeneous $`\operatorname{GL}_{n+1}`-scheme with smooth stabilizer is proper exactly when
+the scheme-theoretic stabilizer is conjugate to a standard block parabolic of a unique label.
 Uniqueness is of the label, not of the conjugating rational point. -/
 theorem isProper_iff_exists_unique_conjugate_standardWeight_eq_stabilizerHopfIdeal
     (hsmooth : smoothCommHopfAlgProperty k (FiniteTypeCommHopfAlgCat.quotient
@@ -74,10 +78,11 @@ theorem isProper_iff_exists_unique_conjugate_standardWeight_eq_stabilizerHopfIde
     (isParabolicOverAlgClosed_iff_exists_conjugate_standardWeight_eq _).mpr
       (ExistsUnique.exists h)⟩
 
-/-- **Classification by partial flag varieties.** A reduced homogeneous `GLₙ₊₁`-scheme with
-smooth scheme-theoretic stabilizer is proper exactly when it is equivariantly isomorphic to
-the partial flag scheme of a unique standard block label. The action on each flag scheme is
-the quotient action, transported through its native fppf quotient comparison. -/
+/-- *Classification by partial flag varieties.* A reduced homogeneous
+$`\operatorname{GL}_{n+1}`-scheme with smooth scheme-theoretic stabilizer is proper exactly when it
+is equivariantly isomorphic to the partial flag scheme of a unique standard block label. The action
+on each flag scheme is the quotient action, transported through its native fppf quotient comparison.
+-/
 theorem isProper_iff_exists_unique_iso_isModHom_flagScheme
     (hsmooth : smoothCommHopfAlgProperty k (FiniteTypeCommHopfAlgCat.quotient
       (FiniteTypeCommHopfAlgCat.of k (coordinateHopfAlgebra k (n + 1)))

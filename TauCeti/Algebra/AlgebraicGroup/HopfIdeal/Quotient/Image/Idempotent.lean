@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Image.Basic
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Basic
 
+set_option doc.verso true
+
 /-!
 # Images of idempotent affine-group endomorphisms
 
@@ -18,7 +20,7 @@ projections of commutative affine groups.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §§15–16.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §§15–16.
 -/
 
 public section

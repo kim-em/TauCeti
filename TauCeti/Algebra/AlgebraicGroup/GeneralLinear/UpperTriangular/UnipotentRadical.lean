@@ -7,28 +7,30 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Dynamic.Weight.Unipotent.Radical
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.UpperTriangular.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unipotent radical of the upper-triangular group
 
 The standard upper-triangular group is the dynamic parabolic for the injective weights
-`i ↦ n - 1 - i`. Its weight-unipotent subgroup consists exactly of upper-unitriangular
+$`i \mapsto n - 1 - i`. Its weight-unipotent subgroup consists exactly of upper-unitriangular
 matrices. Specializing the weight-parabolic calculation therefore identifies this subgroup with
 the unipotent radical of the upper-triangular affine group.
 
 ## Main declaration
 
-* `TauCeti.GeneralLinear.UpperTriangular.mem_upperUnitriangularPointsSubgroup_iff`:
+* {forward}`TauCeti.GeneralLinear.UpperTriangular.mem_upperUnitriangularPointsSubgroup_iff`:
   the relative weight-unipotent ideal cuts out exactly the existing upper-unitriangular matrix
   group over every commutative value algebra.
-* `TauCeti.GeneralLinear.UpperTriangular.
-    unipotentRadicalDefiningIdeal_finiteTypeCoordinateHopfAlgebra`:
+* {forward}`TauCeti.GeneralLinear.UpperTriangular.unipotentRadicalDefiningIdeal_finiteTypeCoordinateHopfAlgebra`:
   the relative upper-unitriangular Hopf ideal is the unipotent-radical defining ideal.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 13 and 17.
-* T. A. Springer, *Linear Algebraic Groups*, Sections 6.2--6.3.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 13 and 17.
+* T. A. Springer, _Linear Algebraic Groups_, Sections 6.2--6.3.
 -/
 
 public section
@@ -42,7 +44,7 @@ universe u v
 noncomputable section
 
 /-- The relative weight-unipotent ideal cuts out exactly the existing upper-unitriangular
-matrix group, compatibly with the upper-triangular inclusion into `GL_n`. -/
+matrix group, compatibly with the upper-triangular inclusion into $`\operatorname{GL}_n`. -/
 @[simp↓ high]
 theorem mem_upperUnitriangularPointsSubgroup_iff
     (R : Type u) [CommRing R] (n : ℕ) {A : Type v} [CommRing A] [Algebra R A]
@@ -75,11 +77,11 @@ theorem mem_upperUnitriangularPointsSubgroup_iff
     · have hji : j < i := (weights_lt_weights_iff n i j).mp hij
       simpa [Matrix.one_apply, hji.ne'] using htri hji
 
-/-- **The unipotent radical of the standard upper-triangular group is its
-upper-unitriangular subgroup.** The relative ideal is identified pointwise by
-`mem_upperUnitriangularPointsSubgroup_iff`. This is the weight-parabolic case
-`unipotentRadicalDefiningIdeal_weightParabolicFiniteTypeCoordinateHopfAlgebra` at the weights
-`weights n`. -/
+/-- *The unipotent radical of the standard upper-triangular group is its
+upper-unitriangular subgroup.* The relative ideal is identified pointwise by
+{name}`mem_upperUnitriangularPointsSubgroup_iff`. This is the weight-parabolic case
+{name}`unipotentRadicalDefiningIdeal_weightParabolicFiniteTypeCoordinateHopfAlgebra` at the weights
+{lean}`weights n`. -/
 theorem unipotentRadicalDefiningIdeal_finiteTypeCoordinateHopfAlgebra
     (k : Type u) [Field k] (n : ℕ) :
     FiniteTypeCommHopfAlgCat.unipotentRadicalDefiningIdeal (finiteTypeCoordinateHopfAlgebra k n) =

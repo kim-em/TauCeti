@@ -16,105 +16,113 @@ public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Map
 public import Mathlib.RingTheory.RingHomProperties
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.RingTheory.RingHom.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hopf-ideal quotients of commutative Hopf algebras
 
 This file packages the quotient of a commutative Hopf algebra by a Hopf ideal as an object of
-`CommHopfAlgCat`, with its quotient morphism, the induced morphisms out of it, its kernel, the
+{name}`CommHopfAlgCat`, with its quotient morphism, the induced morphisms out of it, its kernel, the
 maps between quotients by nested Hopf ideals, and its transport along surjective ambient
 morphisms; the quotient by the zero Hopf ideal is the original Hopf algebra. The Hopf algebra
 structure and quotient bialgebra morphism are supplied by Mathlib's quotient instances and
 morphisms.
 
 The same quotient of a finite-type commutative Hopf algebra is again an object of
-`FiniteTypeCommHopfAlgCat`: finite type descends along the surjective quotient algebra map.
+{forward_lean (ns := TauCeti.HopfIdeal)}`FiniteTypeCommHopfAlgCat`: finite type descends along the
+surjective quotient algebra map.
 
 ## Main declarations
 
-* `CommHopfAlgCat.quotient`: the quotient object in `CommHopfAlgCat`.
-* `CommHopfAlgCat.mkQuotient_surjective`: the quotient morphism is surjective.
-* `CommHopfAlgCat.mkQuotient_hom_ext`: morphisms out of a quotient are determined
+* {forward}`CommHopfAlgCat.quotient`: the quotient object in {name}`CommHopfAlgCat`.
+* {forward}`CommHopfAlgCat.mkQuotient_surjective`: the quotient morphism is surjective.
+* {forward}`CommHopfAlgCat.mkQuotient_hom_ext`: morphisms out of a quotient are determined
   after precomposition with the quotient morphism.
-* `TauCeti.FiniteTypeCommHopfAlgCat.quotient`: the quotient object in
-  `FiniteTypeCommHopfAlgCat`.
-* `TauCeti.FiniteTypeCommHopfAlgCat.mkQuotient`: the quotient morphism.
-* `TauCeti.FiniteTypeCommHopfAlgCat.mkQuotient_hom_ext`: morphisms out of a quotient are
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.quotient`: the quotient object in
+  {forward_lean (ns := TauCeti.HopfIdeal)}`FiniteTypeCommHopfAlgCat`.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.mkQuotient`: the quotient morphism.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.mkQuotient_hom_ext`: morphisms out of a quotient are
   determined after precomposition with the quotient morphism.
-* `TauCeti.FiniteTypeCommHopfAlgCat.mkQuotient_ker`: its kernel characterization.
-* `TauCeti.CommHopfAlgCat.liftQuotient`, `TauCeti.CommHopfAlgCat.liftQuotient_unique`: the
-  morphism out of a quotient induced by a morphism killing the Hopf ideal, and its uniqueness.
-* `CommHopfAlgCat.toIdeal_le_ker_of_mkQuotient_comp`: a morphism factoring through
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.mkQuotient_ker`: its kernel characterization.
+* {forward}`TauCeti.CommHopfAlgCat.liftQuotient`,
+  {forward}`TauCeti.CommHopfAlgCat.liftQuotient_unique`: the morphism out of a quotient induced by a
+  morphism killing the Hopf ideal, and its uniqueness.
+* {forward}`CommHopfAlgCat.toIdeal_le_ker_of_mkQuotient_comp`: a morphism factoring through
   the quotient by a Hopf ideal kills that ideal.
-* `CommHopfAlgCat.quotientMapOfLe`: the morphism `H ⧸ I ⟶ H ⧸ J` induced by
-  `I ≤ J`.
-* `CommHopfAlgCat.quotientMapOfLe_surjective`: quotient-to-quotient coordinate maps are
+* {forward}`CommHopfAlgCat.quotientMapOfLe`: the morphism $`H / I \longrightarrow H / J` induced by
+  $`I \le J`.
+* {forward}`CommHopfAlgCat.quotientMapOfLe_surjective`: quotient-to-quotient coordinate maps are
   surjective.
-* `CommHopfAlgCat.quotientMapOfLe_comp_liftQuotient_eq`: a quotient-to-quotient
+* {forward}`CommHopfAlgCat.quotientMapOfLe_comp_liftQuotient_eq`: a quotient-to-quotient
   coordinate map followed by a lift through the larger ideal is identified by its
   precomposition with the quotient morphism.
-* `TauCeti.FiniteTypeCommHopfAlgCat.quotientMapOfLe_surjective`: the finite-type form of
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.quotientMapOfLe_surjective`: the finite-type form of
   quotient-to-quotient surjectivity.
-* `CommHopfAlgCat.quotientMap`, `TauCeti.FiniteTypeCommHopfAlgCat.quotientMap`: the morphism
-  `H ⧸ I ⟶ K ⧸ J` induced by a morphism `f : H ⟶ K` with `I.map f ≤ J`.
-* `CommHopfAlgCat.quotientMap_injective_of_comap_le`: that morphism is injective when `I`
-  contains the preimage of `J`.
-* `CommHopfAlgCat.quotientMap_surjective`: that morphism is surjective when `f` is.
-* `CommHopfAlgCat.kerOfSurjective_quotientMapOfLe`: over a commutative ring, the
-  Hopf ideal `J/I` is the surjective kernel of the induced quotient map.
-* `CommHopfAlgCat.quotientMapOfLe_ker`: the ring-theoretic kernel of the induced quotient
-  map is the ideal `J/I`.
-* `CommHopfAlgCat.ker_quotientMapOfLe`: over a field, the Hopf ideal `J/I` is the
+* {forward}`CommHopfAlgCat.quotientMap`, {forward}`TauCeti.FiniteTypeCommHopfAlgCat.quotientMap`:
+  the morphism $`H / I \longrightarrow K / J` induced by a morphism $`f : H \longrightarrow K` with
+  $`\operatorname{map}(f, I) \le J`.
+* {forward}`CommHopfAlgCat.quotientMap_injective_of_comap_le`: that morphism is injective when $`I`
+  contains the preimage of $`J`.
+* {forward}`CommHopfAlgCat.quotientMap_surjective`: that morphism is surjective when $`f` is.
+* {forward}`CommHopfAlgCat.kerOfSurjective_quotientMapOfLe`: over a commutative ring, the
+  Hopf ideal $`J/I` is the surjective kernel of the induced quotient map.
+* {forward}`CommHopfAlgCat.quotientMapOfLe_ker`: the ring-theoretic kernel of the induced quotient
+  map is the ideal $`J/I`.
+* {forward}`CommHopfAlgCat.ker_quotientMapOfLe`: over a field, the Hopf ideal $`J/I` is the
   kernel of the induced quotient map.
-* `CommHopfAlgCat.Hom.quotientIsoQuotientQuotient`,
-  `CommHopfAlgCat.Hom.mkQuotient_comp_quotientIsoQuotientQuotient_hom`: the third isomorphism
-  theorem `H ⧸ J ≅ (H ⧸ I) ⧸ (J / I)` for `I ≤ J`, compatible with the quotient morphisms.
-* `CommHopfAlgCat.quotientBotIso`: quotienting by the zero Hopf ideal does not
+* {forward}`CommHopfAlgCat.Hom.quotientIsoQuotientQuotient`,
+  {forward}`CommHopfAlgCat.Hom.mkQuotient_comp_quotientIsoQuotientQuotient_hom`: the third
+  isomorphism theorem $`H / J \cong (H / I) / (J / I)` for $`I \le J`, compatible with the quotient
+  morphisms.
+* {forward}`CommHopfAlgCat.quotientBotIso`: quotienting by the zero Hopf ideal does not
   change a commutative Hopf algebra.
-* `CommHopfAlgCat.isReduced_quotient_bot_iff`: hence the quotient by the zero Hopf ideal is
+* {forward}`CommHopfAlgCat.isReduced_quotient_bot_iff`: hence the quotient by the zero Hopf ideal is
   reduced exactly when the Hopf algebra is.
-* `CommHopfAlgCat.Hom.quotientIsoOfSurjective`: a surjective ambient morphism identifies
+* {forward}`CommHopfAlgCat.Hom.quotientIsoOfSurjective`: a surjective ambient morphism identifies
   the source quotient by an inverse-image Hopf ideal with the target quotient.
-* `CommHopfAlgCat.Hom.isReduced_quotient_comapOfSurjective_iff`: reducedness transfers across
-  that identification.
-* `TauCeti.CommHopfAlgCat.quotientIsoOfIso`: the specialization to an ambient isomorphism.
-* `TauCeti.CommHopfAlgCat.comapOfSurjective_inv_hom`: pulling a Hopf ideal back along the inverse
-  of an isomorphism and then along the isomorphism recovers it.
-* `TauCeti.CommHopfAlgCat.comapOfSurjective_inv_eq_map_hom`: pulling a Hopf ideal back along the
-  inverse of an isomorphism is pushing it forward along the isomorphism.
-* `CommHopfAlgCat.Hom.quotientKerOfSurjectiveIso`: the quotient by the kernel of a surjective
-  morphism is its target.
-* `CommHopfAlgCat.Hom.comp_mkQuotient_eq_quotientKerOfSurjectiveIso_inv`: a morphism with a
+* {forward}`CommHopfAlgCat.Hom.isReduced_quotient_comapOfSurjective_iff`: reducedness transfers
+  across that identification.
+* {forward}`TauCeti.CommHopfAlgCat.quotientIsoOfIso`: the specialization to an ambient isomorphism.
+* {forward}`TauCeti.CommHopfAlgCat.comapOfSurjective_inv_hom`: pulling a Hopf ideal back along the
+  inverse of an isomorphism and then along the isomorphism recovers it.
+* {forward}`TauCeti.CommHopfAlgCat.comapOfSurjective_inv_eq_map_hom`: pulling a Hopf ideal back
+  along the inverse of an isomorphism is pushing it forward along the isomorphism.
+* {forward}`CommHopfAlgCat.Hom.quotientKerOfSurjectiveIso`: the quotient by the kernel of a
+  surjective morphism is its target.
+* {forward}`CommHopfAlgCat.Hom.comp_mkQuotient_eq_quotientKerOfSurjectiveIso_inv`: a morphism with a
   retraction is identified with the quotient by the kernel of the retraction.
-* `CommHopfAlgCat.Hom.quotientIsoOfKerOfSurjectiveEq`: the quotient by a Hopf ideal equal to
-  the kernel of a surjective morphism is its target.
-* `TauCeti.CommHopfAlgCat.quotientIsoOfComapEq`: an ambient isomorphism pulling one Hopf ideal
-  back to another induces an isomorphism of the quotients, computed on classes by
-  `TauCeti.CommHopfAlgCat.quotientIsoOfComapEq_hom_mk` and `_inv_mk`; it is an involution when the
-  ambient isomorphism is (`TauCeti.CommHopfAlgCat.quotientIsoOfComapEq_hom_comp_self` and
-  `TauCeti.CommHopfAlgCat.quotientIsoOfComapEq_symm_eq_self`), and an
-  algebra map out of the quotient is fixed by it exactly when its composite with the quotient map
-  is fixed by the ambient automorphism
-  (`TauCeti.CommHopfAlgCat.comp_quotientIsoOfComapEq_eq_self_iff`).
-* `TauCeti.HopfIdeal.comapOfSurjective_eq_of_hom_le_of_inv_le`: two inverse containments under an
-  ambient automorphism imply invariance of a Hopf ideal.
-* `TauCeti.FiniteTypeCommHopfAlgCat.quotientIsoOfIso`: an ambient isomorphism induces an
+* {forward}`CommHopfAlgCat.Hom.quotientIsoOfKerOfSurjectiveEq`: the quotient by a Hopf ideal equal
+  to the kernel of a surjective morphism is its target.
+* {forward}`TauCeti.CommHopfAlgCat.quotientIsoOfComapEq`: an ambient isomorphism pulling one Hopf
+  ideal back to another induces an isomorphism of the quotients, computed on classes by
+  {forward}`TauCeti.CommHopfAlgCat.quotientIsoOfComapEq_hom_mk` and
+  {forward}`TauCeti.CommHopfAlgCat.quotientIsoOfComapEq_inv_mk`; it is an involution when the
+  ambient isomorphism is
+  ({forward}`TauCeti.CommHopfAlgCat.quotientIsoOfComapEq_hom_comp_self` and
+  {forward}`TauCeti.CommHopfAlgCat.quotientIsoOfComapEq_symm_eq_self`), and an algebra map out of
+  the quotient is fixed by it exactly when its composite with the quotient map is fixed by the
+  ambient automorphism ({forward}`TauCeti.CommHopfAlgCat.comp_quotientIsoOfComapEq_eq_self_iff`).
+* {forward}`TauCeti.HopfIdeal.comapOfSurjective_eq_of_hom_le_of_inv_le`: two inverse containments
+  under an ambient automorphism imply invariance of a Hopf ideal.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.quotientIsoOfIso`: an ambient isomorphism induces an
   isomorphism between the corresponding finite-type Hopf-ideal quotients.
-* `TauCeti.FiniteTypeCommHopfAlgCat.minimal_quotientProperty_comapOfIso`: a minimal Hopf ideal
-  among those whose quotient has an isomorphism-closed property pulls back to a minimal one along
-  an ambient isomorphism.
-* `TauCeti.FiniteTypeCommHopfAlgCat.quotientBotIso`: quotienting by the zero Hopf ideal does
-  not change a finite-type commutative Hopf algebra.
-* `TauCeti.HopfIdeal.eq_of_le_of_finrank_quotient_le`: nested Hopf ideals over a field are equal
-  when the smaller ideal has finite-dimensional quotient of dimension at most the larger's.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.minimal_quotientProperty_comapOfIso`: a minimal Hopf
+  ideal among those whose quotient has an isomorphism-closed property pulls back to a minimal one
+  along an ambient isomorphism.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.quotientBotIso`: quotienting by the zero Hopf ideal
+  does not change a finite-type commutative Hopf algebra.
+* {forward}`TauCeti.HopfIdeal.eq_of_le_of_finrank_quotient_le`: nested Hopf ideals over a field are
+  equal when the smaller ideal has finite-dimensional quotient of dimension at most the larger's.
 
 ## References
 
 The quotient Hopf algebra construction is Mathlib's
-(`Mathlib.RingTheory.HopfAlgebra.Quotient`), applied through the instances of
-`TauCeti.Algebra.HopfAlgebra.HopfIdeal.Basic`; see Sweedler, *Hopf Algebras*, Chapter 4, and
-Waterhouse, *Introduction to Affine Group Schemes*, §16. The finite-type descent is Mathlib's
-`Algebra.FiniteType.quotient`.
+({module}`Mathlib.RingTheory.HopfAlgebra.Quotient`), applied through the instances of
+{module}`TauCeti.Algebra.HopfAlgebra.HopfIdeal.Basic`; see Sweedler, _Hopf Algebras_, Chapter 4, and
+Waterhouse, _Introduction to Affine Group Schemes_, §16. The finite-type descent is Mathlib's
+{name}`Algebra.FiniteType.quotient`.
 -/
 
 public section
@@ -140,7 +148,7 @@ noncomputable abbrev quotient
     _root_.CommHopfAlgCat.{v} R :=
   _root_.CommHopfAlgCat.of R (H ⧸ I.toIdeal)
 
-/-- The quotient morphism `H ⟶ H ⧸ I` in `CommHopfAlgCat`. -/
+/-- The quotient morphism $`H \longrightarrow H / I` in {name}`CommHopfAlgCat`. -/
 noncomputable abbrev mkQuotient
     (H : _root_.CommHopfAlgCat.{v} R) (I : HopfIdeal R H) :
     H ⟶ quotient H I :=
@@ -209,7 +217,7 @@ variable {H K : _root_.CommHopfAlgCat.{v} R}
 
 namespace TauCeti.CommHopfAlgCat
 
-/-- A morphism of commutative Hopf algebras out of `H` which kills a Hopf ideal factors
+/-- A morphism of commutative Hopf algebras out of {lean}`H` which kills a Hopf ideal factors
 through the quotient object. -/
 noncomputable abbrev liftQuotient (I : HopfIdeal R H) (f : H ⟶ K)
     (hf : I.toIdeal ≤ RingHom.ker f.hom.toAlgHom.toRingHom) : quotient H I ⟶ K :=
@@ -427,9 +435,9 @@ variable {H K : _root_.CommHopfAlgCat.{v} R}
 
 namespace TauCeti.CommHopfAlgCat
 
-/-- An isomorphism `e : H ≅ K` that pulls the Hopf ideal `I` of `K` back to the Hopf ideal `J`
-of `H` induces an isomorphism of the quotients. For `K = H` and `J = I` this is the automorphism
-of the quotient induced by an ideal-preserving automorphism. -/
+/-- An isomorphism $`e : H \cong K` that pulls the Hopf ideal {lean}`I` of {lean}`K` back to the
+Hopf ideal {lean}`J` of {lean}`H` induces an isomorphism of the quotients. For $`K = H` and $`J = I`
+this is the automorphism of the quotient induced by an ideal-preserving automorphism. -/
 noncomputable def quotientIsoOfComapEq (e : H ≅ K) (I : HopfIdeal R K) {J : HopfIdeal R H}
     (hI : I.comapOfSurjective e.hom.hom (ConcreteCategory.bijective_of_isIso e.hom).2 = J) :
     quotient H J ≅ quotient K I :=
@@ -456,8 +464,8 @@ lemma mkQuotient_comp_quotientIsoOfComapEq_inv (e : H ≅ K) (I : HopfIdeal R K)
   rw [← cancel_mono (quotientIsoOfComapEq e I hI).hom]
   simp
 
-/-- The quotient isomorphism induced by an ideal-matching ambient isomorphism `e` sends the class
-of `x` to the class of `e x`. -/
+/-- The quotient isomorphism induced by an ideal-matching ambient isomorphism {lean}`e` sends the
+class of {lean}`x` to the class of {lean}`e.hom.hom x`. -/
 @[simp↓]
 lemma quotientIsoOfComapEq_hom_mk (e : H ≅ K) (I : HopfIdeal R K) {J : HopfIdeal R H}
     (hI : I.comapOfSurjective e.hom.hom (ConcreteCategory.bijective_of_isIso e.hom).2 = J)
@@ -468,8 +476,8 @@ lemma quotientIsoOfComapEq_hom_mk (e : H ≅ K) (I : HopfIdeal R K) {J : HopfIde
   simp only [_root_.CommHopfAlgCat.hom_comp, BialgHom.coe_comp, Function.comp_apply] at h
   rwa [mkQuotient_apply, mkQuotient_apply] at h
 
-/-- The inverse of the quotient isomorphism induced by an ideal-matching ambient isomorphism `e`
-sends the class of `y` to the class of `e⁻¹ y`. -/
+/-- The inverse of the quotient isomorphism induced by an ideal-matching ambient isomorphism
+{lean}`e` sends the class of {lean}`y` to the class of $`e^{-1} y`. -/
 @[simp↓]
 lemma quotientIsoOfComapEq_inv_mk (e : H ≅ K) (I : HopfIdeal R K) {J : HopfIdeal R H}
     (hI : I.comapOfSurjective e.hom.hom (ConcreteCategory.bijective_of_isIso e.hom).2 = J)
@@ -480,7 +488,8 @@ lemma quotientIsoOfComapEq_inv_mk (e : H ≅ K) (I : HopfIdeal R K) {J : HopfIde
   simp only [_root_.CommHopfAlgCat.hom_comp, BialgHom.coe_comp, Function.comp_apply] at h
   rwa [mkQuotient_apply, mkQuotient_apply] at h
 
-/-- The automorphism of `H ⧸ I` induced by an involution `θ` of `H` is an involution. -/
+/-- The automorphism of $`H / I` induced by an involution {lean}`θ` of {lean}`H` is an involution.
+-/
 lemma quotientIsoOfComapEq_hom_comp_self {θ : H ≅ H} (hθ : θ.hom ≫ θ.hom = 𝟙 H)
     (I : HopfIdeal R H)
     (hI : I.comapOfSurjective θ.hom.hom (ConcreteCategory.bijective_of_isIso θ.hom).2 = I) :
@@ -489,7 +498,8 @@ lemma quotientIsoOfComapEq_hom_comp_self {θ : H ≅ H} (hθ : θ.hom ≫ θ.hom
   ext : 1
   simp [reassoc_of% hθ]
 
-/-- The automorphism of `H ⧸ I` induced by an involution `θ` of `H` is its own inverse. -/
+/-- The automorphism of $`H / I` induced by an involution {lean}`θ` of {lean}`H` is its own inverse.
+-/
 lemma quotientIsoOfComapEq_symm_eq_self {θ : H ≅ H} (hθ : θ.hom ≫ θ.hom = 𝟙 H)
     (I : HopfIdeal R H)
     (hI : I.comapOfSurjective θ.hom.hom (ConcreteCategory.bijective_of_isIso θ.hom).2 = I) :
@@ -498,9 +508,9 @@ lemma quotientIsoOfComapEq_symm_eq_self {θ : H ≅ H} (hθ : θ.hom ≫ θ.hom 
     rw [Iso.symm_hom, ← cancel_epi (quotientIsoOfComapEq θ I hI).hom, Iso.hom_inv_id,
       quotientIsoOfComapEq_hom_comp_self hθ]
 
-/-- **Fixed points pass to a stable quotient.** For an automorphism `θ` of `H` mapping the Hopf
-ideal `I` onto itself, an algebra map `p` out of `H ⧸ I` is fixed by the induced automorphism of
-`H ⧸ I` exactly when its composite with the quotient map is fixed by `θ`. -/
+/-- *Fixed points pass to a stable quotient.* For an automorphism {lean}`θ` of {lean}`H` mapping the
+Hopf ideal {lean}`I` onto itself, an algebra map {lean}`p` out of $`H / I` is fixed by the induced
+automorphism of $`H / I` exactly when its composite with the quotient map is fixed by {lean}`θ`. -/
 lemma comp_quotientIsoOfComapEq_eq_self_iff {θ : H ≅ H} (I : HopfIdeal R H)
     (hI : I.comapOfSurjective θ.hom.hom (ConcreteCategory.bijective_of_isIso θ.hom).2 = I)
     {A : Type*} [CommRing A] [Algebra R A] (p : H ⧸ I.toIdeal →ₐ[R] A) :
@@ -550,7 +560,7 @@ end TauCeti.CommHopfAlgCat
 namespace CommHopfAlgCat
 
 /-- Quotienting a commutative Hopf algebra by the zero Hopf ideal gives an isomorphic object
-of `CommHopfAlgCat`. -/
+of {name}`CommHopfAlgCat`. -/
 noncomputable def quotientBotIso (H : _root_.CommHopfAlgCat.{v} R) :
     quotient H (⊥ : HopfIdeal R H) ≅ H where
   hom := liftQuotient (⊥ : HopfIdeal R H) (𝟙 H) bot_le
@@ -609,9 +619,10 @@ lemma Hom.comp_quotientKerOfSurjectiveIso_inv
       mkQuotient H (HopfIdeal.kerOfSurjective f.hom hf) :=
   (Iso.comp_inv_eq _).mpr (mkQuotient_comp_quotientKerOfSurjectiveIso_hom f hf).symm
 
-/-- If `p ≫ q = 𝟙`, then `p` followed by the quotient by the kernel of `q` is the inverse of the
-identification of that quotient with the target of `q`. Geometrically, a homomorphism with a
-retraction maps isomorphically onto the closed subgroup cut out by the kernel of the retraction. -/
+/-- If $`p \gg q = 𝟙`, then {lean}`p` followed by the quotient by the kernel of {lean}`q` is the
+inverse of the identification of that quotient with the target of {lean}`q`. Geometrically, a
+homomorphism with a retraction maps isomorphically onto the closed subgroup cut out by the kernel of
+the retraction. -/
 lemma Hom.comp_mkQuotient_eq_quotientKerOfSurjectiveIso_inv {p : K ⟶ H} {q : H ⟶ K}
     (hq : p ≫ q = 𝟙 K) :
     p ≫ mkQuotient H (HopfIdeal.kerOfSurjective q.hom (surjective_of_comp_eq_id hq)) =
@@ -645,14 +656,14 @@ lemma Hom.comp_quotientIsoOfKerOfSurjectiveEq_inv (f : H ⟶ K)
     f ≫ (quotientIsoOfKerOfSurjectiveEq f hf hI).inv = mkQuotient H I :=
   (Iso.comp_inv_eq _).mpr (mkQuotient_comp_quotientIsoOfKerOfSurjectiveEq_hom f hf hI).symm
 
-/-- If `I ≤ J`, then the quotient map by `J` kills every element of `I`. -/
+/-- If $`I \le J`, then the quotient map by {lean}`J` kills every element of {lean}`I`. -/
 lemma toIdeal_le_ker_mkQuotient_of_le
     (H : _root_.CommHopfAlgCat.{v} R) {I J : HopfIdeal R H} (hIJ : I ≤ J) :
     I.toIdeal ≤ RingHom.ker (mkQuotient H J).hom.toAlgHom.toRingHom := by
   rw [mkQuotient_ker]
   exact HopfIdeal.toIdeal_le_toIdeal.mpr hIJ
 
-/-- A morphism out of `H` that factors through the quotient by `I` kills `I`. -/
+/-- A morphism out of {lean}`H` that factors through the quotient by {lean}`I` kills {lean}`I`. -/
 lemma toIdeal_le_ker_of_mkQuotient_comp
     {I : HopfIdeal R H} {g : quotient H I ⟶ K}
     {f : H ⟶ K} (hg : mkQuotient H I ≫ g = f) :
@@ -661,17 +672,17 @@ lemma toIdeal_le_ker_of_mkQuotient_comp
     AlgHom.toRingHom_eq_coe, AlgHom.comp_toRingHom, ← RingHom.comap_ker]
   exact (mkQuotient_ker H I).ge.trans (Ideal.ker_le_comap _)
 
-/-- The coordinate morphism `H ⧸ I ⟶ H ⧸ J` induced by an inclusion `I ≤ J` of Hopf
-ideals.
+/-- The coordinate morphism $`H / I \longrightarrow H / J` induced by an inclusion $`I \le J` of
+Hopf ideals.
 
-It is the unique morphism out of `H ⧸ I` whose composite with `H ⟶ H ⧸ I` is the quotient
-map `H ⟶ H ⧸ J`. -/
+It is the unique morphism out of $`H / I` whose composite with $`H \longrightarrow H / I` is the
+quotient map $`H \longrightarrow H / J`. -/
 noncomputable abbrev quotientMapOfLe (H : _root_.CommHopfAlgCat.{v} R)
     {I J : HopfIdeal R H} (hIJ : I ≤ J) : quotient H I ⟶ quotient H J :=
   liftQuotient I (mkQuotient H J) (toIdeal_le_ker_mkQuotient_of_le H hIJ)
 
-/-- The quotient-to-quotient morphism sends the class of `h` modulo `I` to its class
-modulo `J`. -/
+/-- The quotient-to-quotient morphism sends the class of {lean}`h` modulo {lean}`I` to its class
+modulo {lean}`J`. -/
 lemma quotientMapOfLe_mk
     (H : _root_.CommHopfAlgCat.{v} R) {I J : HopfIdeal R H}
     (hIJ : I ≤ J) (h : H) :
@@ -687,8 +698,8 @@ theorem quotientMapOfLe_surjective (H : _root_.CommHopfAlgCat.{v} R)
   liftQuotient_surjective_of_surjective I (mkQuotient H J)
     (toIdeal_le_ker_mkQuotient_of_le H hIJ) (mkQuotient_surjective H J)
 
-/-- The surjective kernel Hopf ideal of the induced map `H ⧸ I ⟶ H ⧸ J` is the image
-of `J` in `H ⧸ I`. -/
+/-- The surjective kernel Hopf ideal of the induced map $`H / I \longrightarrow H / J` is the image
+of {lean}`J` in $`H / I`. -/
 @[simp]
 theorem kerOfSurjective_quotientMapOfLe (H : _root_.CommHopfAlgCat.{v} R)
     {I J : HopfIdeal R H} (hIJ : I ≤ J) :
@@ -707,7 +718,8 @@ theorem kerOfSurjective_quotientMapOfLe (H : _root_.CommHopfAlgCat.{v} R)
   conv_lhs => rw [← HopfIdeal.comapOfSurjective_map_mkBialgHom hIJ]
   rw [HopfIdeal.mem_comapOfSurjective, Bialgebra.Quotient.mkBialgHom_apply]
 
-/-- The kernel of the induced map `H ⧸ I ⟶ H ⧸ J` is the image of `J` in `H ⧸ I`. -/
+/-- The kernel of the induced map $`H / I \longrightarrow H / J` is the image of {lean}`J` in
+$`H / I`. -/
 theorem quotientMapOfLe_ker (H : _root_.CommHopfAlgCat.{v} R)
     {I J : HopfIdeal R H} (hIJ : I ≤ J) :
     RingHom.ker (quotientMapOfLe H hIJ).hom.toAlgHom.toRingHom =
@@ -718,8 +730,8 @@ theorem quotientMapOfLe_ker (H : _root_.CommHopfAlgCat.{v} R)
     hom_liftQuotient, hom_mkQuotient, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
     BialgHom.coe_toAlgHom]
 
-/-- Over a field, the kernel Hopf ideal of the induced map `H ⧸ I ⟶ H ⧸ J` is the
-image of `J` in `H ⧸ I`. -/
+/-- Over a field, the kernel Hopf ideal of the induced map $`H / I \longrightarrow H / J` is the
+image of {lean}`J` in $`H / I`. -/
 @[simp]
 theorem ker_quotientMapOfLe {k : Type u} [Field k]
     (H : _root_.CommHopfAlgCat.{v} k) {I J : HopfIdeal k H} (hIJ : I ≤ J) :
@@ -732,8 +744,8 @@ theorem ker_quotientMapOfLe {k : Type u} [Field k]
   simpa only [HopfIdeal.kerOfSurjective_eq_ker] using
     kerOfSurjective_quotientMapOfLe H hIJ
 
-/-- Composing the quotient map `H ⟶ H ⧸ I` with the quotient-to-quotient morphism for
-`I ≤ J` gives the quotient map `H ⟶ H ⧸ J`. -/
+/-- Composing the quotient map $`H \longrightarrow H / I` with the quotient-to-quotient morphism for
+$`I \le J` gives the quotient map $`H \longrightarrow H / J`. -/
 @[reassoc]
 lemma mkQuotient_comp_quotientMapOfLe (H : _root_.CommHopfAlgCat.{v} R)
     {I J : HopfIdeal R H} (hIJ : I ≤ J) :
@@ -741,11 +753,11 @@ lemma mkQuotient_comp_quotientMapOfLe (H : _root_.CommHopfAlgCat.{v} R)
   mkQuotient_comp_liftQuotient I (mkQuotient H J)
     (toIdeal_le_ker_mkQuotient_of_le H hIJ)
 
-/-- **Third isomorphism theorem.** For Hopf ideals `I ≤ J` of `H`, the quotient of `H` by `J` is
-the quotient of `H ⧸ I` by the image of `J`: it is the inverse of the identification of that
-quotient with `H ⧸ J` along `quotientMapOfLe`. The quotient morphism `q : H ⟶ H ⧸ I` is taken
-together with `hq : q = mkQuotient H I`, so that this applies verbatim to a coordinate map that
-is only propositionally the quotient morphism. -/
+/-- *Third isomorphism theorem.* For Hopf ideals $`I \le J` of {lean}`H`, the quotient of {lean}`H`
+by {lean}`J` is the quotient of $`H / I` by the image of {lean}`J`: it is the inverse of the
+identification of that quotient with $`H / J` along {name}`quotientMapOfLe`. The quotient morphism
+$`q : H \longrightarrow H / I` is taken together with {lean}`hq : q = mkQuotient H I`, so that this
+applies verbatim to a coordinate map that is only propositionally the quotient morphism. -/
 noncomputable def _root_.CommHopfAlgCat.Hom.quotientIsoQuotientQuotient
     {I J : HopfIdeal R H} (q : H ⟶ quotient H I)
     (hq : q = mkQuotient H I) (hIJ : I ≤ J) :
@@ -753,8 +765,8 @@ noncomputable def _root_.CommHopfAlgCat.Hom.quotientIsoQuotientQuotient
   (quotientIsoOfKerOfSurjectiveEq (quotientMapOfLe H hIJ) (quotientMapOfLe_surjective H hIJ)
     (by rw [hq, hom_mkQuotient]; exact kerOfSurjective_quotientMapOfLe H hIJ)).symm
 
-/-- The third isomorphism `H ⧸ J ≅ (H ⧸ I) ⧸ (J / I)` commutes with the quotient morphisms
-from `H`. -/
+/-- The third isomorphism $`H / J \cong (H / I) / (J / I)` commutes with the quotient morphisms
+from {lean}`H`. -/
 @[reassoc (attr := simp)]
 lemma _root_.CommHopfAlgCat.Hom.mkQuotient_comp_quotientIsoQuotientQuotient_hom
     {I J : HopfIdeal R H} (q : H ⟶ quotient H I)
@@ -765,9 +777,10 @@ lemma _root_.CommHopfAlgCat.Hom.mkQuotient_comp_quotientIsoQuotientQuotient_hom
   rw [← mkQuotient_comp_quotientMapOfLe H hIJ, Category.assoc, quotientIsoQuotientQuotient,
     Iso.symm_hom, comp_quotientIsoOfKerOfSurjectiveEq_inv]
 
-/-- **A lift through the larger of two Hopf ideals is recognized by its precomposition with the
-quotient morphism.** Composing `H ⧸ I ⟶ H ⧸ J` with the lift of `f : H ⟶ K` through `H ⧸ J` gives
-the unique morphism `g : H ⧸ I ⟶ K` with `mkQuotient H I ≫ g = f`. -/
+/-- *A lift through the larger of two Hopf ideals is recognized by its precomposition with the
+quotient morphism.* Composing $`H / I \longrightarrow H / J` with the lift of
+$`f : H \longrightarrow K` through $`H / J` gives the unique morphism $`g : H / I \longrightarrow K`
+with {lean}`mkQuotient H I ≫ g = f`. -/
 lemma quotientMapOfLe_comp_liftQuotient_eq (H : _root_.CommHopfAlgCat.{v} R)
     {K : _root_.CommHopfAlgCat.{v} R} {I J : HopfIdeal R H} (hIJ : I ≤ J) (f : H ⟶ K)
     (hf : J.toIdeal ≤ RingHom.ker f.hom.toAlgHom.toRingHom) (g : quotient H I ⟶ K)
@@ -776,7 +789,7 @@ lemma quotientMapOfLe_comp_liftQuotient_eq (H : _root_.CommHopfAlgCat.{v} R)
   apply mkQuotient_hom_ext
   rw [mkQuotient_comp_quotientMapOfLe_assoc, mkQuotient_comp_liftQuotient, hg]
 
-/-- The quotient-to-quotient morphism for `I ≤ I` is the identity morphism. -/
+/-- The quotient-to-quotient morphism for $`I \le I` is the identity morphism. -/
 @[simp]
 lemma quotientMapOfLe_refl
     (H : _root_.CommHopfAlgCat.{v} R) (I : HopfIdeal R H) :
@@ -794,8 +807,8 @@ lemma quotientMapOfLe_comp (H : _root_.CommHopfAlgCat.{v} R)
   rw [mkQuotient_comp_quotientMapOfLe_assoc, mkQuotient_comp_quotientMapOfLe,
     mkQuotient_comp_quotientMapOfLe]
 
-/-- The quotient-to-quotient morphism induced by an inclusion `I ≤ J` of Hopf ideals is
-injective exactly when `I = J`. -/
+/-- The quotient-to-quotient morphism induced by an inclusion $`I \le J` of Hopf ideals is
+injective exactly when $`I = J`. -/
 theorem quotientMapOfLe_injective_iff (H : _root_.CommHopfAlgCat.{v} R)
     {I J : HopfIdeal R H} (hIJ : I ≤ J) :
     Function.Injective (quotientMapOfLe H hIJ).hom ↔ I = J := by
@@ -810,20 +823,21 @@ theorem quotientMapOfLe_injective_iff (H : _root_.CommHopfAlgCat.{v} R)
     rw [quotientMapOfLe_refl]
     exact Function.injective_id
 
-/-- The coordinate morphism `H ⧸ I ⟶ K ⧸ J` induced by a morphism `f : H ⟶ K` with
-`I.map f ≤ J`. If `f` is the coordinate arrow of a homomorphism `φ : G' → G` mapping the closed
-subgroup `N'` cut out by `J` into the closed subgroup `N` cut out by `I`, this is the coordinate
-arrow of the restriction `N' → N`.
+/-- The coordinate morphism $`H / I \longrightarrow K / J` induced by a morphism
+$`f : H \longrightarrow K` with $`\operatorname{map}(f, I) \le J`. If {lean}`f` is the coordinate
+arrow of a homomorphism $`\varphi : G' \to G` mapping the closed subgroup $`N'` cut out by {lean}`J`
+into the closed subgroup $`N` cut out by {lean}`I`, this is the coordinate arrow of the restriction
+$`N' \to N`.
 
-It is the unique morphism out of `H ⧸ I` whose composite with `H ⟶ H ⧸ I` is
-`f ≫ (K ⟶ K ⧸ J)`. -/
+It is the unique morphism out of $`H / I` whose composite with $`H \longrightarrow H / I` is
+$`f \gg (K \longrightarrow K / J)`. -/
 noncomputable def quotientMap (I : HopfIdeal R H) (J : HopfIdeal R K) (f : H ⟶ K)
     (h : I.map f.hom ≤ J) : quotient H I ⟶ quotient K J :=
   liftQuotient I (f ≫ mkQuotient K J) fun _ ha ↦
     (mkQuotient_eq_zero_iff K J _).mpr (HopfIdeal.map_le_iff.mp h ha)
 
-/-- The induced quotient morphism sends the class of `a` modulo `I` to the class of `f a`
-modulo `J`. -/
+/-- The induced quotient morphism sends the class of {lean}`a` modulo {lean}`I` to the class of
+{lean}`f a` modulo {lean}`J`. -/
 @[simp]
 lemma quotientMap_mk (I : HopfIdeal R H) (J : HopfIdeal R K) (f : H ⟶ K)
     (h : I.map f.hom ≤ J) (a : H) :
@@ -839,7 +853,7 @@ lemma mkQuotient_comp_quotientMap (I : HopfIdeal R H) (J : HopfIdeal R K) (f : H
   mkQuotient_comp_liftQuotient _ _ _
 
 /-- A ring-homomorphism property stable under base change passes to the quotient morphism
-induced by `f` when the target Hopf ideal is the extension of the source ideal. -/
+induced by {lean}`f` when the target Hopf ideal is the extension of the source ideal. -/
 theorem quotientMap_property_of_eq_map
     {P : ∀ {A B : Type v} [CommRing A] [CommRing B], (A →+* B) → Prop}
     (hP : RingHom.IsStableUnderBaseChange P) (I : HopfIdeal R H) (J : HopfIdeal R K)
@@ -856,7 +870,7 @@ theorem quotientMap_property_of_eq_map
   exact quotientMap_mk I J f hJ.ge x
 
 /-- Along the identity morphism, the induced quotient morphism is the quotient-to-quotient
-morphism of the inclusion `I ≤ J`. -/
+morphism of the inclusion $`I \le J`. -/
 @[simp]
 lemma quotientMap_id (I J : HopfIdeal R H) (h : I.map (𝟙 H : H ⟶ H).hom ≤ J) :
     quotientMap I J (𝟙 H) h = quotientMapOfLe H (by rwa [← HopfIdeal.map_id I]) := by
@@ -876,10 +890,10 @@ lemma quotientMap_comp {L : _root_.CommHopfAlgCat.{v} R} (I : HopfIdeal R H)
   rw [mkQuotient_comp_quotientMap_assoc, mkQuotient_comp_quotientMap,
     mkQuotient_comp_quotientMap, Category.assoc]
 
-/-- The induced quotient morphism is injective when `I` contains the preimage of `J`. If `f` is
-the coordinate arrow of a homomorphism `φ`, then for `I` the preimage of `J` this says that `φ`
-restricted to the closed subgroup cut out by `J` is schematically dominant onto its
-scheme-theoretic image. -/
+/-- The induced quotient morphism is injective when {lean}`I` contains the preimage of {lean}`J`. If
+{lean}`f` is the coordinate arrow of a homomorphism $`\varphi`, then for {lean}`I` the preimage of
+{lean}`J` this says that $`\varphi` restricted to the closed subgroup cut out by {lean}`J` is
+schematically dominant onto its scheme-theoretic image. -/
 theorem quotientMap_injective_of_comap_le (I : HopfIdeal R H) (J : HopfIdeal R K) (f : H ⟶ K)
     (h : I.map f.hom ≤ J) (hJI : J.toIdeal.comap (f.hom : H →+* K) ≤ I.toIdeal) :
     Function.Injective (quotientMap I J f h).hom := by
@@ -890,9 +904,9 @@ theorem quotientMap_injective_of_comap_le (I : HopfIdeal R H) (J : HopfIdeal R K
   obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective x
   rw [quotientMap_mk, Ideal.quotientMap_mk, RingHom.coe_coe]
 
-/-- The induced quotient morphism is surjective when `f` is. If `f` is the coordinate arrow of a
-closed immersion `φ`, this says that the restriction of `φ` to the closed subgroup cut out by `J`
-is again a closed immersion. -/
+/-- The induced quotient morphism is surjective when {lean}`f` is. If {lean}`f` is the coordinate
+arrow of a closed immersion $`\varphi`, this says that the restriction of $`\varphi` to the closed
+subgroup cut out by {lean}`J` is again a closed immersion. -/
 theorem quotientMap_surjective (I : HopfIdeal R H) (J : HopfIdeal R K) (f : H ⟶ K)
     (h : I.map f.hom ≤ J) (hf : Function.Surjective f.hom) :
     Function.Surjective (quotientMap I J f h).hom :=
@@ -941,12 +955,12 @@ noncomputable def quotientBotIso (H : FiniteTypeCommHopfAlgCat.{u, v} R) :
     quotient H (⊥ : HopfIdeal R H) ≅ H :=
   ObjectProperty.isoMk _ (CommHopfAlgCat.quotientBotIso H.obj)
 
-/-- The quotient morphism `H ⟶ H ⧸ I` in `FiniteTypeCommHopfAlgCat`. -/
+/-- The quotient morphism $`H \longrightarrow H / I` in {name}`FiniteTypeCommHopfAlgCat`. -/
 noncomputable abbrev mkQuotient (H : FiniteTypeCommHopfAlgCat.{u, v} R)
     (I : HopfIdeal R H) : H ⟶ quotient H I :=
   ObjectProperty.homMk (CommHopfAlgCat.mkQuotient H.obj I)
 
-/-- The finite-type quotient morphism forgets to the `CommHopfAlgCat` quotient morphism. -/
+/-- The finite-type quotient morphism forgets to the {name}`CommHopfAlgCat` quotient morphism. -/
 lemma forget₂_commHopfAlgCat_map_mkQuotient (H : FiniteTypeCommHopfAlgCat.{u, v} R)
     (I : HopfIdeal R H) :
     (forget₂ (FiniteTypeCommHopfAlgCat.{u, v} R) (_root_.CommHopfAlgCat.{v} R)).map
@@ -1006,9 +1020,9 @@ noncomputable def quotientIsoOfIso (e : H ≅ K) (I : HopfIdeal R K) :
       ((forget₂ (FiniteTypeCommHopfAlgCat.{u, v} R)
         (_root_.CommHopfAlgCat.{v} R)).mapIso e) I
 
-/-- If `I` is a minimal Hopf ideal of `K` among those whose quotient satisfies the
-isomorphism-closed property `P`, then its inverse image along an isomorphism `e : H ≅ K` is a
-minimal such Hopf ideal of `H`. -/
+/-- If {lean}`I` is a minimal Hopf ideal of {lean}`K` among those whose quotient satisfies the
+isomorphism-closed property {lean}`P`, then its inverse image along an isomorphism $`e : H \cong K`
+is a minimal such Hopf ideal of {lean}`H`. -/
 theorem minimal_quotientProperty_comapOfIso
     (P : ObjectProperty (FiniteTypeCommHopfAlgCat.{u, v} R)) [P.IsClosedUnderIsomorphisms]
     (I : HopfIdeal R K)
@@ -1071,14 +1085,14 @@ lemma mkQuotient_comp_quotientIsoOfIso_inv (e : H ≅ K) (I : HopfIdeal R K) :
     ((forget₂ (FiniteTypeCommHopfAlgCat.{u, v} R)
       (_root_.CommHopfAlgCat.{v} R)).mapIso e) I
 
-/-- The finite-type coordinate morphism `H ⧸ I ⟶ H ⧸ J` induced by an inclusion `I ≤ J` of
-Hopf ideals. -/
+/-- The finite-type coordinate morphism $`H / I \longrightarrow H / J` induced by an inclusion
+$`I \le J` of Hopf ideals. -/
 noncomputable abbrev quotientMapOfLe (H : FiniteTypeCommHopfAlgCat.{u, v} R)
     {I J : HopfIdeal R H} (hIJ : I ≤ J) : quotient H I ⟶ quotient H J :=
   ObjectProperty.homMk (CommHopfAlgCat.quotientMapOfLe H.obj hIJ)
 
-/-- The finite-type quotient-to-quotient morphism sends the class of `h` modulo `I` to its
-class modulo `J`. -/
+/-- The finite-type quotient-to-quotient morphism sends the class of {lean}`h` modulo {lean}`I` to
+its class modulo {lean}`J`. -/
 lemma quotientMapOfLe_mk (H : FiniteTypeCommHopfAlgCat.{u, v} R)
     {I J : HopfIdeal R H} (hIJ : I ≤ J) (h : H) :
     (toBialgHom (quotientMapOfLe H hIJ)) (Ideal.Quotient.mkₐ R I.toIdeal h) =
@@ -1092,8 +1106,8 @@ theorem quotientMapOfLe_surjective (H : FiniteTypeCommHopfAlgCat.{u, v} R)
     Function.Surjective (toBialgHom (quotientMapOfLe H hIJ)) :=
   CommHopfAlgCat.quotientMapOfLe_surjective H.obj hIJ
 
-/-- Composing the finite-type quotient map `H ⟶ H ⧸ I` with the quotient-to-quotient
-morphism for `I ≤ J` gives the quotient map `H ⟶ H ⧸ J`. -/
+/-- Composing the finite-type quotient map $`H \longrightarrow H / I` with the quotient-to-quotient
+morphism for $`I \le J` gives the quotient map $`H \longrightarrow H / J`. -/
 @[reassoc (attr := simp)]
 lemma mkQuotient_comp_quotientMapOfLe (H : FiniteTypeCommHopfAlgCat.{u, v} R)
     {I J : HopfIdeal R H} (hIJ : I ≤ J) :
@@ -1102,7 +1116,7 @@ lemma mkQuotient_comp_quotientMapOfLe (H : FiniteTypeCommHopfAlgCat.{u, v} R)
     (_root_.CommHopfAlgCat.{v} R)).map_injective
   exact CommHopfAlgCat.mkQuotient_comp_quotientMapOfLe H.obj hIJ
 
-/-- The finite-type quotient-to-quotient morphism for `I ≤ I` is the identity morphism. -/
+/-- The finite-type quotient-to-quotient morphism for $`I \le I` is the identity morphism. -/
 @[simp]
 lemma quotientMapOfLe_refl (H : FiniteTypeCommHopfAlgCat.{u, v} R) (I : HopfIdeal R H) :
     quotientMapOfLe H (le_refl I) = 𝟙 (quotient H I) := by
@@ -1120,15 +1134,15 @@ lemma quotientMapOfLe_comp (H : FiniteTypeCommHopfAlgCat.{u, v} R)
     (_root_.CommHopfAlgCat.{v} R)).map_injective
   exact CommHopfAlgCat.quotientMapOfLe_comp H.obj hIJ hJK
 
-/-- The finite-type coordinate morphism `H ⧸ I ⟶ K ⧸ J` induced by a morphism `f : H ⟶ K` with
-`I.map f ≤ J`: the coordinate arrow of the restriction to closed subgroups of the homomorphism
-with coordinate arrow `f`. -/
+/-- The finite-type coordinate morphism $`H / I \longrightarrow K / J` induced by a morphism
+$`f : H \longrightarrow K` with $`\operatorname{map}(f, I) \le J`: the coordinate arrow of the
+restriction to closed subgroups of the homomorphism with coordinate arrow {lean}`f`. -/
 noncomputable def quotientMap (I : HopfIdeal R H) (J : HopfIdeal R K) (f : H ⟶ K)
     (h : I.map (toBialgHom f) ≤ J) : quotient H I ⟶ quotient K J :=
   ObjectProperty.homMk (CommHopfAlgCat.quotientMap I J f.hom h)
 
-/-- The finite-type induced quotient morphism sends the class of `a` modulo `I` to the class of
-`f a` modulo `J`. -/
+/-- The finite-type induced quotient morphism sends the class of {lean}`a` modulo {lean}`I` to the
+class of {lean}`f a` modulo {lean}`J`. -/
 @[simp]
 lemma quotientMap_mk (I : HopfIdeal R H) (J : HopfIdeal R K) (f : H ⟶ K)
     (h : I.map (toBialgHom f) ≤ J) (a : H) :
@@ -1146,7 +1160,7 @@ lemma mkQuotient_comp_quotientMap (I : HopfIdeal R H) (J : HopfIdeal R K) (f : H
   exact CommHopfAlgCat.mkQuotient_comp_quotientMap I J f.hom h
 
 /-- Along the identity morphism, the finite-type induced quotient morphism is the
-quotient-to-quotient morphism of the inclusion `I ≤ J`. -/
+quotient-to-quotient morphism of the inclusion $`I \le J`. -/
 @[simp]
 lemma quotientMap_id (I J : HopfIdeal R H) (h : I.map (toBialgHom (𝟙 H)) ≤ J) :
     quotientMap I J (𝟙 H) h = quotientMapOfLe H (by rwa [← HopfIdeal.map_id I]) := by

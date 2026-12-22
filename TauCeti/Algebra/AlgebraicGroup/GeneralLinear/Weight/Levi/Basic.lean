@@ -8,40 +8,46 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Parabolic.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.Triangular
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight-Levi subgroup schemes of the general linear group
 
-An integer weight `w i` on each coordinate of `GL_N` decomposes the standard representation into
-its weight spaces. The corresponding Levi subgroup consists of the invertible matrices preserving
-every weight space, so its `(i,j)` entry vanishes whenever `w i ≠ w j`.
+An integer weight $`w(i)` on each coordinate of $`\operatorname{GL}_N` decomposes the standard
+representation into its weight spaces. The corresponding Levi subgroup consists of the invertible
+matrices preserving every weight space, so its $`(i,j)` entry vanishes whenever $`w i \ne w j`.
 
 This file represents that subgroup over an arbitrary commutative base ring. Its defining Hopf
-ideal is the join of the weight-parabolic ideals for `w` and `-w`: intersecting the two opposite
+ideal is the join of the weight-parabolic ideals for $`w` and $`-w`: intersecting the two opposite
 block-triangular subgroups leaves precisely the block-diagonal Levi. This construction reuses the
 weight-parabolic Hopf-ideal and closed-subgroup API rather than repeating its comultiplication and
 antipode calculations.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.weightLeviDefiningHopfIdeal`: the join of the two opposite
+* {forward}`TauCeti.GeneralLinear.weightLeviDefiningHopfIdeal`: the join of the two opposite
   weight-parabolic ideals.
-* `TauCeti.GeneralLinear.weightLeviGroupScheme`: the resulting finite-type closed subgroup
-  scheme of `GL_N`.
-* `TauCeti.GeneralLinear.mem_weightLeviDefiningPointsSubgroup_iff_apply_eq_zero`: its
+* {forward}`TauCeti.GeneralLinear.weightLeviGroupScheme`: the resulting finite-type closed subgroup
+  scheme of $`\operatorname{GL}_N`.
+* {forward}`TauCeti.GeneralLinear.mem_weightLeviDefiningPointsSubgroup_iff_apply_eq_zero`: its
   algebra-valued points are exactly the matrices preserving every weight space.
-* `TauCeti.GeneralLinear.hopfIdealPointsSubgroup_weightLeviDefiningHopfIdeal_eq_leviSubgroup`:
-  the points over `W` of the weight Levi of a labelling `τ : Fin k → ℕ` form the Levi subgroup
-  `TauCeti.leviSubgroup τ W`, the matrices with `g i j = 0` whenever `τ i ≠ τ j`.
+* {forward}`TauCeti.GeneralLinear.hopfIdealPointsSubgroup_weightLeviDefiningHopfIdeal_eq_leviSubgroup`:
+  the points over $`W` of the weight Levi of a labelling
+  {forward_lean (ns := TauCeti.GeneralLinear)}`(τ : Fin k → ℕ)` form the Levi subgroup
+  {name}`TauCeti.leviSubgroup` of $`\tau` over $`W`, the matrices with $`g(i, j) = 0`
+  whenever $`\tau i \ne \tau j`.
 
 ## References
 
-* G. R. Kempf, *Instability in invariant theory*, Annals of Mathematics 108 (1978), §2.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 13.
+* G. R. Kempf, _Instability in invariant theory_, Annals of Mathematics 108 (1978), §2.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 13.
 * The closed-subgroup packaging specializes the generic construction of
-  `TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Parabolic.Basic`, which was adapted from
-  the original construction of `TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Borel`, itself
-  adapted from `TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Basic`.
+  {module}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Parabolic.Basic`, which was adapted
+  from the original construction of
+  {module -checked}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Borel`, itself adapted from
+  {module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Basic`.
 -/
 
 public section
@@ -66,8 +72,8 @@ theorem weightLeviDefiningHopfIdeal_def (w : Fin N → ℤ) :
       weightParabolicDefiningHopfIdeal R w ⊔ weightParabolicDefiningHopfIdeal R (-w) := by
   rw [weightLeviDefiningHopfIdeal]
 
-/-- A morphism out of the coordinate algebra of `GL_N` kills the weight-Levi defining Hopf ideal
-as soon as it kills every matrix coordinate between distinct weight blocks. -/
+/-- A morphism out of the coordinate algebra of $`\operatorname{GL}_N` kills the weight-Levi
+defining Hopf ideal as soon as it kills every matrix coordinate between distinct weight blocks. -/
 theorem weightLeviDefiningHopfIdeal_toIdeal_le_ker {A : Type*} [Semiring A]
     (w : Fin N → ℤ) (f : coordinateHopfAlgebra R N →+* A)
     (hf : ∀ i j, w i ≠ w j → f (coordinateHopfAlgebraAlgEquiv R N
@@ -78,7 +84,7 @@ theorem weightLeviDefiningHopfIdeal_toIdeal_le_ker {A : Type*} [Semiring A]
     (weightParabolicDefiningHopfIdeal_toIdeal_le_ker R (-w) f fun i j h ↦
       hf i j fun e ↦ h.ne (by simp [e]))
 
-/-- The coordinate Hopf algebra of the weight Levi attached to `w`. -/
+/-- The coordinate Hopf algebra of the weight Levi attached to {lean}`w`. -/
 noncomputable abbrev weightLeviCoordinateHopfAlgebra (w : Fin N → ℤ) :
     _root_.CommHopfAlgCat.{u} R :=
   CommHopfAlgCat.quotient (coordinateHopfAlgebra R N)
@@ -108,7 +114,7 @@ noncomputable def weightLeviInclusion (w : Fin N → ℤ) :
   hopfIdealInclusion R N (weightLeviDefiningHopfIdeal R w)
 
 /-- The weight-Levi inclusion is the quotient-spectrum inclusion followed by the named
-identification with `GL_N`. -/
+identification with $`\operatorname{GL}_N`. -/
 theorem weightLeviInclusion_def (w : Fin N → ℤ) :
     weightLeviInclusion R w =
       CommHopfAlgCat.quotientSpecι (coordinateHopfAlgebra R N)
@@ -116,7 +122,7 @@ theorem weightLeviInclusion_def (w : Fin N → ℤ) :
         eqToHom (groupScheme_def R N).symm := by
   rw [weightLeviInclusion, hopfIdealInclusion_def]
 
-/-- The weight-Levi inclusion into `GL_N` is a closed immersion. -/
+/-- The weight-Levi inclusion into $`\operatorname{GL}_N` is a closed immersion. -/
 instance isClosedImmersion_weightLeviInclusion (w : Fin N → ℤ) :
     IsClosedImmersion (weightLeviInclusion R w).hom.hom.left := by
   rw [weightLeviInclusion]
@@ -151,9 +157,9 @@ section LeviSubgroup
 
 variable {W : Type*} [CommRing W] {k : ℕ}
 
-/-- The matrix points over `W` of the weight Levi of a labelling `τ : Fin k → ℕ` of the indices
-form the Levi subgroup `TauCeti.leviSubgroup τ W`: the `g ∈ GL_k(W)` with `g i j = 0` whenever
-`τ i ≠ τ j`. -/
+/-- The matrix points over {lean}`W` of the weight Levi of a labelling {lean}`τ : Fin k → ℕ` of the
+indices form the Levi subgroup {lean}`TauCeti.leviSubgroup τ W`: the $`g \in \operatorname{GL}_k(W)`
+with $`g(i, j) = 0` whenever $`\tau i \ne \tau j`. -/
 theorem hopfIdealPointsSubgroup_weightLeviDefiningHopfIdeal_eq_leviSubgroup (τ : Fin k → ℕ) :
     hopfIdealPointsSubgroup k (weightLeviDefiningHopfIdeal ℤ fun i ↦ (τ i : ℤ)) W =
       TauCeti.leviSubgroup τ W := by

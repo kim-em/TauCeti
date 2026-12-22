@@ -10,27 +10,30 @@ public import TauCeti.Analysis.Normed.Algebra.NilpotentExponential
 public import Mathlib.Topology.Instances.Matrix
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 
+set_option doc.verso true
+
 /-!
 # Contractibility of unipotent algebraic matrix groups
 
-Let `K` be a field with a ring topology and continuous real scalar multiplication, for
-example `ℝ` or `ℂ`, and let `I` define a closed subgroup of `GLₙ` over `K`. If every
-`K`-point of the subgroup is unipotent, its point group is contractible, hence simply connected. No
-connectedness or smoothness assumption is needed.
+Let $`K` be a field with a ring topology and continuous real scalar multiplication, for example
+$`\mathbb{R}` or $`\mathbb{C}`, and let $`I` define a closed subgroup of $`\operatorname{GL}_n` over
+$`K`. If every $`K`-point of the subgroup is unipotent, its point group is contractible, hence
+simply connected. No connectedness or smoothness assumption is needed.
 
-The contraction is `g ↦ exp ((1 - t) log g)`. The polynomial one-parameter subgroup
+The contraction is $`g \mapsto \exp ((1 - t) \log g)`. The polynomial one-parameter subgroup
 through a unipotent point stays in the algebraic subgroup, and Cayley–Hamilton gives
 a common nilpotency bound. Thus continuity follows from the finite polynomial formulas
 for exponential and logarithm, including at the identity and for empty matrices.
 
-The algebraic input is `expSMulHom_log_mem_hopfIdealPointsSubgroup`; the topological
-input is `Subgroup.contractibleSpace_of_expSMulHom_log_mem`. The resulting topology is
-the subgroup topology inherited from the units of the matrix algebra.
+The algebraic input is
+{name (full := TauCeti.GeneralLinear.expSMulHom_log_mem_hopfIdealPointsSubgroup)}`expSMulHom_log_mem_hopfIdealPointsSubgroup`;
+the topological input is {name}`Subgroup.contractibleSpace_of_expSMulHom_log_mem`. The resulting
+topology is the subgroup topology inherited from the units of the matrix algebra.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §17.
-* B. C. Hall, *Lie Groups, Lie Algebras, and Representations*, 2nd ed. (2015), §2.3.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §17.
+* B. C. Hall, _Lie Groups, Lie Algebras, and Representations_, 2nd ed. (2015), §2.3.
 -/
 
 public section
@@ -43,8 +46,8 @@ variable {K : Type*} [Field K] [Algebra ℝ K]
   [TopologicalSpace K] [IsTopologicalRing K] [ContinuousSMul ℝ K] (n : ℕ)
 
 /-- Over a field with a ring topology and continuous real scalar multiplication, a closed algebraic
-subgroup of `GLₙ` whose points are all unipotent is contractible. In particular this
-applies to real and complex unipotent algebraic matrix groups. -/
+subgroup of $`\operatorname{GL}_n` whose points are all unipotent is contractible. In particular
+this applies to real and complex unipotent algebraic matrix groups. -/
 theorem contractibleSpace_hopfIdealPointsSubgroup
     (I : HopfIdeal K (coordinateHopfAlgebra K n))
     (hu : ∀ g ∈ hopfIdealPointsSubgroup n I K,

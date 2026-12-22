@@ -10,12 +10,14 @@ import TauCeti.Algebra.TensorProduct.BaseChange
 import TauCeti.RepresentationTheory.GaloisDescent.Range
 import Mathlib.RingTheory.Flat.Basic
 
+set_option doc.verso true
+
 /-!
 # Tensor products of invariant group algebras
 
-For a finite Galois extension `L/k`, the tensor square over `k` of the invariant group algebra
-is the invariant subalgebra of the tensor square over `L` of the split group algebra. The
-comparison sends `x ⊗ y` to the tensor of their inclusions. Its inverse converts the
+For a finite Galois extension $`L/k`, the tensor square over $`k` of the invariant group algebra
+is the invariant subalgebra of the tensor square over $`L` of the split group algebra. The
+comparison sends $`x \otimes y` to the tensor of their inclusions. Its inverse converts the
 invariant-valued comultiplication into a comultiplication with values in the tensor square
 of the descended algebra.
 
@@ -25,7 +27,7 @@ and the compatibility of scalar extension with tensor products.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.23 and Appendix A.64.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.23 and Appendix A.64.
 -/
 
 public section
@@ -36,7 +38,8 @@ namespace TauCeti.GaloisDescent
 
 variable {k L M : Type*} [Field k] [Field L] [Algebra k L] [AddCommGroup M]
 
-/-- The tensor of the invariant-algebra inclusions, with the ambient tensor product over `L`. -/
+/-- The tensor of the invariant-algebra inclusions, with the ambient tensor product over {lean}`L`.
+-/
 private noncomputable def tensorInclusion (rho : Representation ℤ (L ≃ₐ[k] L) M) :
     groupAlgebraInvariants rho ⊗[k] groupAlgebraInvariants rho →ₐ[k]
       MonoidAlgebra L (Multiplicative M) ⊗[L] MonoidAlgebra L (Multiplicative M) :=
@@ -87,7 +90,7 @@ private theorem liftEquiv_tensorInclusion_bijective
   rw [he]
   exact e.bijective
 
-/-- The diagonal semilinear tensor action, regarded as a `k`-linear representation. -/
+/-- The diagonal semilinear tensor action, regarded as a {lean}`k`-linear representation. -/
 private noncomputable def tensorRepresentation
     (rho : Representation ℤ (L ≃ₐ[k] L) M) :
     Representation k (L ≃ₐ[k] L)

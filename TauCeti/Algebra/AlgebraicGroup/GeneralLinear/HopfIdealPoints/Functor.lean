@@ -6,31 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.HopfIdealPoints.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functorial matrix points cut out by a Hopf ideal
 
-For a Hopf ideal `I` in the coordinate ring of `GLₙ` over a commutative ring `R`,
-`TauCeti.GeneralLinear.hopfIdealPointsSubgroup n I A` is the group of `A`-valued points of the
-corresponding closed subgroup scheme, in its matrix realization. This file assembles the existing
-entrywise maps between these groups into a functor on commutative `R`-algebras and proves that the
-quotient coordinate Hopf algebra represents this matrix-valued functor.
+For a Hopf ideal $`I` in the coordinate ring of $`\operatorname{GL}_n` over a commutative ring $`R`,
+{name}`TauCeti.GeneralLinear.hopfIdealPointsSubgroup` applied to $`n`, $`I` and $`A` is the group of
+$`A`-valued points of the corresponding closed subgroup scheme, in its matrix realization. This file
+assembles the existing entrywise maps between these groups into a functor on commutative
+$`R`-algebras and proves that the quotient coordinate Hopf algebra represents this matrix-valued
+functor.
 
-The construction is independent of any particular Chevalley carrier. For a Hopf ideal over `ℤ`
-and value rings of exponential characteristic `p`,
-`TauCeti.GeneralLinear.iterateFrobeniusHopfIdealPoints` supplies the entrywise `p ^ k`-power
-Frobenius endomorphism of these groups and its fixed points.
+The construction is independent of any particular Chevalley carrier. For a Hopf ideal over
+$`\mathbb{Z}` and value rings of exponential characteristic $`p`,
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Frobenius.GeneralLinear")}`TauCeti.GeneralLinear.iterateFrobeniusHopfIdealPoints`
+supplies the entrywise $`p^k`-power Frobenius endomorphism of these groups and its fixed points.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.hopfIdealPointsSubgroupMulEquiv`: the pointwise group equivalence between
-  quotient Hopf-algebra points and the matrix subgroup cut out by the ideal.
-* `TauCeti.GeneralLinear.hopfIdealPointsSubgroupMulEquiv_comp` and
-  `TauCeti.GeneralLinear.quotient_algHom_ext`: the equivalence read for algebra homomorphisms out
-  of the quotient coordinate Hopf algebra, which are determined by their matrices.
-* `TauCeti.GeneralLinear.hopfIdealPointsSubgroupFunctor`: the group-valued functor of matrix points
-  cut out by a fixed Hopf ideal.
-* `TauCeti.GeneralLinear.hopfIdealPointsSubgroupNatIso`: the representing natural isomorphism.
+* {forward}`TauCeti.GeneralLinear.hopfIdealPointsSubgroupMulEquiv`: the pointwise group equivalence
+  between quotient Hopf-algebra points and the matrix subgroup cut out by the ideal.
+* {forward}`TauCeti.GeneralLinear.hopfIdealPointsSubgroupMulEquiv_comp` and
+  {forward}`TauCeti.GeneralLinear.quotient_algHom_ext`: the equivalence read for algebra
+  homomorphisms out of the quotient coordinate Hopf algebra, which are determined by their matrices.
+* {forward}`TauCeti.GeneralLinear.hopfIdealPointsSubgroupFunctor`: the group-valued functor of
+  matrix points cut out by a fixed Hopf ideal.
+* {forward}`TauCeti.GeneralLinear.hopfIdealPointsSubgroupNatIso`: the representing natural
+  isomorphism.
 -/
 
 public section
@@ -69,8 +74,8 @@ private theorem hopfIdealPointsSubgroupMulEquiv_apply_eq (A : CommAlgCat.{w} R)
         ((CommHopfAlgCat.quotientPointsSubgroupIso (coordinateHopfAlgebra R n) I A).hom f) :=
   (rfl)
 
-/-- A quotient point, viewed through `hopfIdealPointsSubgroupMulEquiv`, is its included ambient
-point read as an invertible matrix. -/
+/-- A quotient point, viewed through {name}`hopfIdealPointsSubgroupMulEquiv`, is its included
+ambient point read as an invertible matrix. -/
 @[simp↓]
 theorem coe_hopfIdealPointsSubgroupMulEquiv_apply (A : CommAlgCat.{w} R)
     (f : HopfAlgebra.points
@@ -124,8 +129,9 @@ theorem quotientPointsHom_hopfIdealPointsSubgroupMulEquiv_symm
   rw [MulEquiv.apply_symm_apply, ← coe_hopfIdealPointsSubgroupMulEquiv_apply,
     MulEquiv.apply_symm_apply]
 
-/-- The group-valued functor sending a commutative `R`-algebra to the matrix point group cut out by
-a fixed Hopf ideal, before the universe lift used by `hopfIdealPointsSubgroupFunctor`. -/
+/-- The group-valued functor sending a commutative {lean}`R`-algebra to the matrix point group cut
+out by a fixed Hopf ideal, before the universe lift used by
+{forward}`hopfIdealPointsSubgroupFunctor`. -/
 private abbrev hopfIdealPointsSubgroupFunctorUnlifted :
     CommAlgCat.{w} R ⥤ GrpCat.{w} where
   obj A := GrpCat.of (hopfIdealPointsSubgroup n I A)
@@ -133,9 +139,9 @@ private abbrev hopfIdealPointsSubgroupFunctorUnlifted :
   map_id A := congrArg GrpCat.ofHom (mapHopfIdealPointsSubgroup_id n I A)
   map_comp f g := congrArg GrpCat.ofHom (mapHopfIdealPointsSubgroup_comp n I f.hom g.hom)
 
-/-- The group-valued functor sending a commutative `R`-algebra to the matrix point group cut out by
-a fixed Hopf ideal in the coordinate ring of `GLₙ`. Its values are universe-lifted so that its
-codomain agrees with the generic Hopf-algebra points functor. -/
+/-- The group-valued functor sending a commutative {lean}`R`-algebra to the matrix point group cut
+out by a fixed Hopf ideal in the coordinate ring of $`\operatorname{GL}_n`. Its values are
+universe-lifted so that its codomain agrees with the generic Hopf-algebra points functor. -/
 def hopfIdealPointsSubgroupFunctor :
     CommAlgCat.{w} R ⥤ GrpCat.{max u w} :=
   hopfIdealPointsSubgroupFunctorUnlifted n I ⋙ GrpCat.uliftFunctor.{u, w}
@@ -189,8 +195,8 @@ theorem hopfIdealPointsSubgroupMulEquiv_mapPoints {A B : CommAlgCat.{w} R} (f : 
     (CommHopfAlgCat.quotientPointsHom (coordinateHopfAlgebra R n) I A q)
 
 /-- The matrix of a point, mapped along an algebra homomorphism: the naturality
-`hopfIdealPointsSubgroupMulEquiv_mapPoints`, read for algebra homomorphisms out of the quotient
-coordinate Hopf algebra rather than for points. -/
+{name}`hopfIdealPointsSubgroupMulEquiv_mapPoints`, read for algebra homomorphisms out of the
+quotient coordinate Hopf algebra rather than for points. -/
 theorem hopfIdealPointsSubgroupMulEquiv_comp {A B : Type w} [CommRing A] [Algebra R A]
     [CommRing B] [Algebra R B] (φ : A →ₐ[R] B)
     (f : CommHopfAlgCat.quotient (coordinateHopfAlgebra R n) I →ₐ[R] A) :
@@ -228,7 +234,7 @@ def hopfIdealPointsSubgroupNatIso :
       apply ULift.ext
       exact hopfIdealPointsSubgroupMulEquiv_mapPoints n I f q)
 
-/-- After transport along `hopfIdealPointsSubgroupFunctor_obj`, the forward component of the
+/-- After transport along {name}`hopfIdealPointsSubgroupFunctor_obj`, the forward component of the
 representing natural isomorphism is the pointwise matrix-subgroup equivalence. -/
 -- Not `@[simp]`: `simp` never matches the `eqToHom` applied to an element; use `rw`.
 theorem hopfIdealPointsSubgroupNatIso_hom_app_apply (A : CommAlgCat.{w} R)
@@ -239,8 +245,8 @@ theorem hopfIdealPointsSubgroupNatIso_hom_app_apply (A : CommAlgCat.{w} R)
         hopfIdealPointsSubgroupMulEquiv n I A q :=
   (rfl)
 
-/-- After transport back along `hopfIdealPointsSubgroupFunctor_obj`, the inverse component of the
-representing natural isomorphism is the inverse pointwise matrix-subgroup equivalence. -/
+/-- After transport back along {name}`hopfIdealPointsSubgroupFunctor_obj`, the inverse component of
+the representing natural isomorphism is the inverse pointwise matrix-subgroup equivalence. -/
 -- Not `@[simp]`: `simp` never matches the `eqToHom` applied to an element; use `rw`.
 theorem hopfIdealPointsSubgroupNatIso_inv_app_apply (A : CommAlgCat.{w} R)
     (g : ULift.{u, w} (hopfIdealPointsSubgroup n I A)) :

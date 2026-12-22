@@ -9,17 +9,20 @@ public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.SemidirectProduct
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Image
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Product.Basic
 public import TauCeti.CategoryTheory.Monoidal.SemidirectProduct.Equivariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Containment and normality of normal-subgroup products
 
-Let `I` and `J` be Hopf ideals of a commutative Hopf algebra `H`. If `I` is normal, multiplication
-from the conjugation semidirect product has a scheme-theoretic image in `Spec H`. This file proves
-that the image contains the closed subgroups cut out by both `I` and `J`. If `J` is normal as well,
-then the product image is normal.
+Let $`I` and $`J` be Hopf ideals of a commutative Hopf algebra $`H`. If $`I` is normal,
+multiplication from the conjugation semidirect product has a scheme-theoretic image in
+$`\operatorname{Spec} H`. This file proves that the image contains the closed subgroups cut out by
+both $`I` and $`J`. If $`J` is normal as well, then the product image is normal.
 
 Containment is contravariant: the kernel Hopf ideal of the product coordinate map lies below each
-of `I` and `J`. Normality follows by translating simultaneous-conjugation equivariance of
+of $`I` and $`J`. Normality follows by translating simultaneous-conjugation equivariance of
 semidirect multiplication to coordinate algebras, then applying the general theorem that the
 kernel of an equivariant coordinate morphism is normal.
 
@@ -29,19 +32,19 @@ separate steps.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.productMapOfNormal_comp_coordinateInl` and
-  `TauCeti.CommHopfAlgCat.productMapOfNormal_comp_coordinateInr`: multiplication restricts to the
-  two original closed-subgroup inclusions.
-* `TauCeti.CommHopfAlgCat.ker_productMapOfNormal_le_left` and
-  `TauCeti.CommHopfAlgCat.ker_productMapOfNormal_le_right`: the product image contains both
+* {forward}`TauCeti.CommHopfAlgCat.productMapOfNormal_comp_coordinateInl` and
+  {forward}`TauCeti.CommHopfAlgCat.productMapOfNormal_comp_coordinateInr`: multiplication restricts
+  to the two original closed-subgroup inclusions.
+* {forward}`TauCeti.CommHopfAlgCat.ker_productMapOfNormal_le_left` and
+  {forward}`TauCeti.CommHopfAlgCat.ker_productMapOfNormal_le_right`: the product image contains both
   factors.
-* `TauCeti.CommHopfAlgCat.isNormal_ker_productMapOfNormal`: the product of two normal
+* {forward}`TauCeti.CommHopfAlgCat.isNormal_ker_productMapOfNormal`: the product of two normal
   closed affine subgroups is normal.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 6.42 and Sections 5.a, 6.a.
-* A. Borel, *Linear Algebraic Groups*, Proposition 14.4.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 6.42 and Sections 5.a, 6.a.
+* A. Borel, _Linear Algebraic Groups_, Proposition 14.4.
 
 This proves the containment and normality parts of binary-product closure for unipotent-radical
 candidates.

@@ -8,20 +8,24 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Coordinate.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Levi.Basic
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of general-linear weight Levis
 
-The weight Levi attached to `w : Fin N → ℤ` commutes with arbitrary extension of the
-commutative base ring as an affine group scheme. Its coordinate Hopf algebra is the quotient
-of `O(GL_N)` by the entries between distinct weight blocks. The general-linear base-change
-isomorphism preserves those entries, so the quotient comparison preserves the Hopf structure.
-This permits transporting closed subgroups and their unipotence to the geometric fibre.
+The weight Levi attached to $`w` of type {lean}`∀ N : ℕ, Fin N → ℤ` commutes with arbitrary
+extension of the commutative base ring as an affine group scheme. Its coordinate Hopf algebra is the
+quotient of $`O(\operatorname{GL}_N)` by the entries between distinct weight blocks. The
+general-linear base-change isomorphism preserves those entries, so the quotient comparison preserves
+the Hopf structure. This permits transporting closed subgroups and their unipotence to the geometric
+fibre.
 
 The comparison is compatible with the ambient general-linear coordinate maps, and its action
 on scalar tensors of quotient coordinates is explicit. Repeated weights and rank zero are
 allowed. The universe restriction on the bundled isomorphism is inherited from
-`coordinateHopfAlgebraBaseChangeIso`.
+{forward_lean (ns := TauCeti.GeneralLinear)}`coordinateHopfAlgebraBaseChangeIso`.
 
 The two opposite weight parabolics impose vanishing of entries in opposite strict weight
 directions. Together their relations kill exactly the entries between distinct weight blocks,
@@ -29,8 +33,8 @@ so their intersection is the weight Levi.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 2 and 13.
-* G. R. Kempf, *Instability in invariant theory*, Annals of Mathematics 108 (1978), §2.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 2 and 13.
+* G. R. Kempf, _Instability in invariant theory_, Annals of Mathematics 108 (1978), §2.
 -/
 
 public section

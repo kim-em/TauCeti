@@ -12,44 +12,48 @@ import TauCeti.Algebra.AlgebraicGroup.Representation.ExteriorStabilizer.Characte
 import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.SemiInvariant
 import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Submodule
 import TauCeti.LinearAlgebra.TensorProduct.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal subgroups with only constant invariant functions
 
-Let `H` be a commutative Hopf algebra over a field `k`, the coordinate ring of an affine group
-`G`, and let `I` be a finitely generated normal Hopf ideal, cutting out the normal closed subgroup
-`N`. The coinvariants `H^{co H/I}` are the functions on `G` invariant under right translation by
-`N`. This file proves that `N` is the whole group as soon as the constants are the only such
-functions (`TauCeti.HopfIdeal.IsNormal.eq_bot_of_coinvariants_eq_bot`). Neither `G` nor `N` is
-assumed reduced, and `H` need not be of finite type.
+Let $`H` be a commutative Hopf algebra over a field $`k`, the coordinate ring of an affine group
+$`G`, and let $`I` be a finitely generated normal Hopf ideal, cutting out the normal closed subgroup
+$`N`. The coinvariants $`H^{co H/I}` are the functions on $`G` invariant under right translation by
+$`N`. This file proves that $`N` is the whole group as soon as the constants are the only such
+functions ({forward}`TauCeti.HopfIdeal.IsNormal.eq_bot_of_coinvariants_eq_bot`). Neither $`G` nor
+$`N` is assumed reduced, and $`H` need not be of finite type.
 
-By Chevalley's theorem, `N` is the stabilizer of a line `L` in a finite-dimensional
-representation `V` of `G`, and `N` acts on `L` through a character `χ`. The proof has three
+By Chevalley's theorem, $`N` is the stabilizer of a line $`L` in a finite-dimensional
+representation $`V` of $`G`, and $`N` acts on $`L` through a character $`\chi`. The proof has three
 steps.
 
-* Conjugation by a point of `G` does not change the values of `χ`. The value of `χ` at the
-  conjugate of the universal point of `N` by the universal point of `G` is a function on `G` with
-  values in `H ⧸ I`. It is invariant under right translation by `N`, because a character is
-  constant on conjugacy classes of `N`; so it is constant.
-* For vectors `v`, `w` on which `N` acts through `χ`, and functionals `φ`, `ψ` on `V`, the
-  function `g ↦ φ(g v) ψ(g⁻¹ w)` is therefore invariant under right translation by `N`, hence
-  constant, with value `φ(v) ψ(w)`.
-* Taking `v = w` shows that `g ↦ φ(g w)` vanishes whenever `φ(w) = 0`: every such `w` spans a
-  line stable under `G`. So `G` stabilizes `L`, and the universal point of `G` is a point of `N`.
+* Conjugation by a point of $`G` does not change the values of $`\chi`. The value of $`\chi` at the
+  conjugate of the universal point of $`N` by the universal point of $`G` is a function on $`G` with
+  values in $`H / I`. It is invariant under right translation by $`N`, because a character is
+  constant on conjugacy classes of $`N`; so it is constant.
+* For vectors $`v`, $`w` on which $`N` acts through $`\chi`, and functionals $`\varphi`, $`\psi` on
+  $`V`, the function $`g \mapsto \varphi(g v) \psi(g^{-1} w)` is therefore invariant under right
+  translation by $`N`, hence constant, with value $`\varphi(v) \psi(w)`.
+* Taking $`v = w` shows that $`g \mapsto \varphi(g w)` vanishes whenever $`\varphi(w) = 0`: every
+  such $`w` spans a line stable under $`G`. So $`G` stabilizes $`L`, and the universal point of $`G`
+  is a point of $`N`.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.IsNormal.eq_bot_of_coinvariants_eq_bot`: a finitely generated normal Hopf
-  ideal whose coinvariants are the constants is zero.
-* `TauCeti.HopfIdeal.IsNormal.coinvariants_eq_bot_iff`: the coinvariants are the constants
+* {forward}`TauCeti.HopfIdeal.IsNormal.eq_bot_of_coinvariants_eq_bot`: a finitely generated normal
+  Hopf ideal whose coinvariants are the constants is zero.
+* {forward}`TauCeti.HopfIdeal.IsNormal.coinvariants_eq_bot_iff`: the coinvariants are the constants
   exactly when the ideal is zero.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §§16.1 and 16.3. The argument is a
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §§16.1 and 16.3. The argument is a
   variant of the construction of quotients there, which uses the same semi-invariant line.
-* M. Takeuchi, *A correspondence between Hopf ideals and sub-Hopf algebras*, Manuscripta Math.
-  **7** (1972), 251–270, Theorem 4.3, of which the statement is a special case.
+* M. Takeuchi, _A correspondence between Hopf ideals and sub-Hopf algebras_, Manuscripta Math.
+  *7* (1972), 251–270, Theorem 4.3, of which the statement is a special case.
 -/
 
 public section
@@ -66,9 +70,10 @@ section Conjugation
 variable {R : Type u} [CommRing R] {H : Type v} [CommRing H] [HopfAlgebra R H]
   {I : HopfIdeal R H}
 
-/-- The value of a character of a normal closed subgroup `N` at the conjugate of the universal
-point of `N` by the universal point of the ambient group specializes, along an algebra map
-`θ` out of `H ⊗ (H ⧸ I)`, to its value at the conjugate of the two points that `θ` classifies. -/
+/-- The value of a character of a normal closed subgroup $`N` at the conjugate of the universal
+point of $`N` by the universal point of the ambient group specializes, along an algebra map
+{lean}`θ` out of $`H \otimes (H / I)`, to its value at the conjugate of the two points that
+{lean}`θ` classifies. -/
 private theorem IsNormal.apply_ofConv_conjPoints_includeLeft_includeRight (hI : I.IsNormal)
     {A : Type w} [CommRing A] [Algebra R A] (θ : H ⊗[R] (H ⧸ I.toIdeal) →ₐ[R] A)
     (c : H ⧸ I.toIdeal) :
@@ -87,10 +92,10 @@ section Field
 
 variable {k : Type u} [Field k] {H : _root_.CommHopfAlgCat.{v} k} {I : HopfIdeal k H}
 
-/-- The value of a character `χ` of a normal closed subgroup `N` at the conjugate of the universal
-point of `N` by the universal point of the ambient group is a function on the ambient group with
-values in `H ⧸ I`. Each of its coordinates is invariant under right translation by `N`, because
-characters are constant on conjugacy classes of `N`. -/
+/-- The value of a character {lean}`χ` of a normal closed subgroup $`N` at the conjugate of the
+universal point of $`N` by the universal point of the ambient group is a function on the ambient
+group with values in $`H / I`. Each of its coordinates is invariant under right translation by $`N`,
+because characters are constant on conjugacy classes of $`N`. -/
 private theorem IsNormal.tensorComponent_ofConv_conjPoints_mem_coinvariants (hI : I.IsNormal)
     (χ : GroupLike k (H ⧸ I.toIdeal)) (ℓ : Module.Dual k (H ⧸ I.toIdeal)) :
     LinearMap.tensorComponent ℓ
@@ -133,9 +138,9 @@ private theorem IsNormal.tensorComponent_ofConv_conjPoints_mem_coinvariants (hI 
       (mul_inv_cancel_comm (χ.characterValue _ (e a)) (χ.characterValue _ (e b)))
   exact congrArg (LinearMap.tensorComponent ℓ) (hconj _ _ _)
 
-/-- If the only functions invariant under a normal closed subgroup `N` are the constants, then
-conjugation by a point of the ambient group does not change the value of a character of `N`:
-the value of the character at the conjugate of the universal point of `N` by the universal point
+/-- If the only functions invariant under a normal closed subgroup $`N` are the constants, then
+conjugation by a point of the ambient group does not change the value of a character of $`N`:
+the value of the character at the conjugate of the universal point of $`N` by the universal point
 of the ambient group has invariant coordinates, so it does not depend on the ambient point. -/
 private theorem IsNormal.ofConv_conjPoints_apply_of_coinvariants_eq_bot (hI : I.IsNormal)
     (h : I.coinvariants = ⊥) (χ : GroupLike k (H ⧸ I.toIdeal)) {A : Type w} [CommRing A]
@@ -179,10 +184,11 @@ private theorem IsNormal.ofConv_conjPoints_apply_of_coinvariants_eq_bot (hI : I.
     h₀] at h₁
   exact h₁.symm
 
-/-- If the only functions invariant under a normal closed subgroup `N` are the constants, then
-for vectors `v`, `w` on which `N` acts through the same character the function
-`g ↦ φ(g v) ψ(g⁻¹ w)` is constant. In coordinates, the product of the matrix coefficient of `v`
-with the antipode of the matrix coefficient of `w` is the scalar `φ(v) ψ(w)`. -/
+/-- If the only functions invariant under a normal closed subgroup $`N` are the constants, then for
+vectors {lean}`v`, {lean}`w` on which $`N` acts through the same character the function
+$`g \mapsto \varphi(g v) \psi(g^{-1} w)` is constant. In coordinates, the product of the matrix
+coefficient of {lean}`v` with the antipode of the matrix coefficient of {lean}`w` is the scalar
+$`\varphi(v) \psi(w)`. -/
 private theorem IsNormal.matrixCoefficient_mul_antipode_matrixCoefficient {V : Type w}
     [AddCommGroup V] [Module k V] [Comodule k H V] (hI : I.IsNormal)
     (h : I.coinvariants = ⊥) (χ : GroupLike k (H ⧸ I.toIdeal)) {v w : V}
@@ -227,8 +233,8 @@ private theorem IsNormal.matrixCoefficient_mul_antipode_matrixCoefficient {V : T
     Comodule.counit_matrixCoefficient, Comodule.counit_matrixCoefficient] at hε
   rw [← ha, hε]
 
-/-- If the only functions invariant under a normal closed subgroup `N` are the constants, then
-every vector on which `N` acts through a character spans a line stable under the ambient group:
+/-- If the only functions invariant under a normal closed subgroup $`N` are the constants, then
+every vector on which $`N` acts through a character spans a line stable under the ambient group:
 the matrix coefficient of such a vector against a functional vanishing on it is zero. -/
 private theorem IsNormal.matrixCoefficient_eq_zero_of_mem_weightSpace {V : Type w}
     [AddCommGroup V] [Module k V] [Comodule k H V] (hI : I.IsNormal)
@@ -250,10 +256,11 @@ private theorem IsNormal.matrixCoefficient_eq_zero_of_mem_weightSpace {V : Type 
       _ = 0 := by rw [h₂, zero_mul]
 
 attribute [local instance] Comodule.exteriorPower in
-/-- **A normal closed subgroup with only constant invariant functions is the whole group.** Let
-`I` be a finitely generated normal Hopf ideal of a commutative Hopf algebra `H` over a field,
-cutting out the normal closed subgroup `N` of `G = Spec H`. If every right `N`-invariant function
-on `G` is constant, then `I = ⊥`, that is `N = G`. Neither `G` nor `N` needs to be reduced. -/
+/-- *A normal closed subgroup with only constant invariant functions is the whole group.* Let
+{lean}`I` be a finitely generated normal Hopf ideal of a commutative Hopf algebra {lean}`H` over a
+field, cutting out the normal closed subgroup $`N` of $`G = \operatorname{Spec} H`. If every right
+$`N`-invariant function on $`G` is constant, then $`I = \bot`, that is $`N = G`. Neither $`G` nor
+$`N` needs to be reduced. -/
 theorem IsNormal.eq_bot_of_coinvariants_eq_bot (hI : I.IsNormal) (hfg : I.toIdeal.FG)
     (h : I.coinvariants = ⊥) : I = ⊥ := by
   -- Chevalley: `N` is the stabilizer of a line `L` on which it acts through a character.

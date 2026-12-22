@@ -7,27 +7,32 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Basic
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points of the kernel of an affine group-scheme morphism
 
-For a morphism `f : H ⟶ K` of commutative Hopf algebras, the kernel closed subgroup
-scheme `TauCeti.CommHopfAlgCat.kernelSpec f` is cut out by the kernel Hopf ideal. This
-file records its kernel semantics on functors of points: for every commutative
-`R`-algebra `A`, an `A`-point of the source group scheme maps to the unit point exactly
-when it lies in the subgroup of points cut out by the kernel Hopf ideal — the `A`-points
+For a morphism $`f : H \longrightarrow K` of commutative Hopf algebras, the kernel closed subgroup
+scheme of $`f`
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Scheme.Kernel")}
+`TauCeti.CommHopfAlgCat.kernelSpec`)
+is cut out by the kernel Hopf ideal. This file records its kernel semantics on functors of points: for every commutative
+$`R`-algebra $`A`, an $`A`-point of the source group scheme maps to the unit point exactly
+when it lies in the subgroup of points cut out by the kernel Hopf ideal — the $`A`-points
 of the kernel. Since this holds for all test algebras, by Yoneda the kernel closed
 subgroup scheme represents the kernel of the induced morphism of group-valued points
 functors.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.mapPointsFunctor_app_eq_one_iff`: the points-level kernel
+* {forward}`TauCeti.CommHopfAlgCat.mapPointsFunctor_app_eq_one_iff`: the points-level kernel
   property.
-* `TauCeti.CommHopfAlgCat.quotientPointsSubgroup_kernelHopfIdeal_eq_ker_mapPointsFunctor`: the
-  same property as an equality of subgroups of points.
-* `TauCeti.CommHopfAlgCat.mapDomain_quotientPointsHom_eq_one`: a morphism kills the points of
-  every closed subgroup contained in its kernel.
+* {forward}`TauCeti.CommHopfAlgCat.quotientPointsSubgroup_kernelHopfIdeal_eq_ker_mapPointsFunctor`:
+  the same property as an equality of subgroups of points.
+* {forward}`TauCeti.CommHopfAlgCat.mapDomain_quotientPointsHom_eq_one`: a morphism kills the points
+  of every closed subgroup contained in its kernel.
 -/
 
 public section
@@ -42,11 +47,11 @@ namespace CommHopfAlgCat
 
 variable {R : Type u} [CommRing R] {H K : _root_.CommHopfAlgCat.{v} R}
 
-/-- Kernel semantics on functors of points: for every commutative `R`-algebra `A`, an
-`A`-point of the source is sent to the unit point exactly when it lies in the subgroup of
-points cut out by the kernel Hopf ideal — the `A`-points of `kernelSpec f`. This is the
-universal property of the kernel tested against arbitrary algebras; by Yoneda,
-`kernelSpec f` represents the kernel of the induced morphism of group-valued points
+/-- Kernel semantics on functors of points: for every commutative {lean}`R`-algebra {lean}`A`, an
+{lean}`A`-point of the source is sent to the unit point exactly when it lies in the subgroup of
+points cut out by the kernel Hopf ideal — the {lean}`A`-points of $`\operatorname{kernelSpec}(f)`.
+This is the universal property of the kernel tested against arbitrary algebras; by Yoneda,
+$`\operatorname{kernelSpec}(f)` represents the kernel of the induced morphism of group-valued points
 functors. -/
 @[simp]
 theorem mapPointsFunctor_app_eq_one_iff (f : H ⟶ K) (A : CommAlgCat.{w} R)
@@ -69,8 +74,8 @@ theorem mapPointsFunctor_app_eq_one_iff (f : H ⟶ K) (A : CommAlgCat.{w} R)
     simp only [AlgHom.comp_apply, Algebra.ofId_apply, Bialgebra.counitAlgHom_apply]
     exact (AlgHom.convOne_apply a).symm
 
-/-- For every commutative `R`-algebra `A`, the subgroup of `A`-points cut out by the kernel Hopf
-ideal of `f` is the kernel of the induced map on `A`-points. -/
+/-- For every commutative {lean}`R`-algebra {lean}`A`, the subgroup of {lean}`A`-points cut out by
+the kernel Hopf ideal of {lean}`f` is the kernel of the induced map on {lean}`A`-points. -/
 theorem quotientPointsSubgroup_kernelHopfIdeal_eq_ker_mapPointsFunctor (f : H ⟶ K)
     (A : CommAlgCat.{w} R) :
     quotientPointsSubgroup K (kernelHopfIdeal f) A = ((CommHopfAlgCat.Hom.mapPointsFunctor f).app
@@ -83,8 +88,8 @@ theorem quotientPointsSubgroup_kernelHopfIdeal_eq_ker_mapPointsFunctor (f : H �
   rw [BialgHom.mapDomain_apply]
   exact (mapPointsFunctor_app_eq_one_iff f A g).symm
 
-/-- A morphism `f` kills the points of every closed subgroup contained in its kernel, that is, cut
-out by a Hopf ideal `I` containing the kernel Hopf ideal of `f`. -/
+/-- A morphism {lean}`f` kills the points of every closed subgroup contained in its kernel, that is,
+cut out by a Hopf ideal {lean}`I` containing the kernel Hopf ideal of {lean}`f`. -/
 theorem mapDomain_quotientPointsHom_eq_one {I : HopfIdeal R K} (f : H ⟶ K)
     (hf : kernelHopfIdeal f ≤ I) (A : CommAlgCat.{w} R)
     (u : HopfAlgebra.points (R := R) (H := _root_.CommHopfAlgCat.quotient K I) A) :

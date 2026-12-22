@@ -11,16 +11,19 @@ import Mathlib.Data.Fintype.Fin
 import TauCeti.Data.Fin.PrefixCount
 
 import all TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Parabolic.TitsSystem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Standard block weights for general linear groups
 
-A subset `J` of the adjacent indices of `GLₙ₊₁` specifies which adjacent coordinates
-belong to the same block. The standard weight starts at zero and drops by one at each
-index outside `J`. Its weight-parabolic ideal therefore forbids precisely the matrix
-entries crossing a retained cut below the diagonal.
+A subset $`J` of the adjacent indices of $`\operatorname{GL}_{n+1}` specifies which adjacent
+coordinates belong to the same block. The standard weight starts at zero and drops by one at each
+index outside $`J`. Its weight-parabolic ideal therefore forbids precisely the matrix entries
+crossing a retained cut below the diagonal.
 
-The resulting ideals form an order embedding of the subsets of `Fin n`, with the ideal
+The resulting ideals form an order embedding of the subsets of {forward_lean}`Fin n`, with the ideal
 order reversed. In particular distinct labels give distinct subgroup schemes over any
 nontrivial commutative base ring. The empty label gives the upper-triangular subgroup,
 which is contained in every standard block subgroup, and the full label gives the whole
@@ -29,28 +32,34 @@ classification of closed subgroups.
 
 ## Main declarations
 
-All declarations below are in the `TauCeti.GeneralLinear` namespace.
+All declarations below are in the TauCeti.GeneralLinear namespace.
 
-* `standardWeight`, `standardWeight_antitone`, and `standardWeight_lt_iff`: standard block
-  weights and their decreasing-weight criterion.
-* `standardWeight_compl_singleton_lt_iff`: the label `{a}ᶜ` separates the coordinates `≤ a`
-  from the coordinates `> a`.
-* `standardWeight_lt_iff_exists_orderEmbOfFin`: the weights of `J` drop exactly across a step
-  `{0, …, a}`, `a ∉ J`, of the standard partial flag.
-* `standardWeight_map_revPerm_lt_iff`: reversing the label reverses the order of the weights.
-* `standardWeight_castSucc_eq_succ_iff`: adjacent weights are equal exactly at the selected
-  indices.
-* `standardWeightParabolicOrderEmbedding`: labels embed into the defining Hopf ideals with
-  the ideal order reversed.
-* `weightParabolicSimple_standardWeight` and
-  `glTitsSystemSimple_mem_weightParabolicSimple_standardWeight_iff`: the selected simple reflections
-  are precisely the adjacent transpositions indexed by the label.
+* {forward (full := TauCeti.GeneralLinear.standardWeight)}`standardWeight`,
+  {forward (full := TauCeti.GeneralLinear.standardWeight_antitone)}`standardWeight_antitone`, and
+  {forward (full := TauCeti.GeneralLinear.standardWeight_lt_iff)}`standardWeight_lt_iff`: standard
+  block weights and their decreasing-weight criterion.
+* {forward (full := TauCeti.GeneralLinear.standardWeight_compl_singleton_lt_iff)}`standardWeight_compl_singleton_lt_iff`:
+  the label {forward_lean (ns := TauCeti.GeneralLinear)}`({a}ᶜ : Finset (Fin n))` separates the
+  coordinates $`\le a` from the coordinates $`> a`.
+* {forward (full := TauCeti.GeneralLinear.standardWeight_lt_iff_exists_orderEmbOfFin)}`standardWeight_lt_iff_exists_orderEmbOfFin`:
+  the weights of $`J` drop exactly across a step $`\{0, \ldots, a\}`, $`a \notin J`, of the standard
+  partial flag.
+* {forward (full := TauCeti.GeneralLinear.standardWeight_map_revPerm_lt_iff)}`standardWeight_map_revPerm_lt_iff`:
+  reversing the label reverses the order of the weights.
+* {forward (full := TauCeti.GeneralLinear.standardWeight_castSucc_eq_succ_iff)}`standardWeight_castSucc_eq_succ_iff`:
+  adjacent weights are equal exactly at the selected indices.
+* {forward (full := TauCeti.GeneralLinear.standardWeightParabolicOrderEmbedding)}`standardWeightParabolicOrderEmbedding`:
+  labels embed into the defining Hopf ideals with the ideal order reversed.
+* {forward (full := TauCeti.GeneralLinear.weightParabolicSimple_standardWeight)}`weightParabolicSimple_standardWeight`
+  and
+  {forward (full := TauCeti.GeneralLinear.glTitsSystemSimple_mem_weightParabolicSimple_standardWeight_iff)}`glTitsSystemSimple_mem_weightParabolicSimple_standardWeight_iff`:
+  the selected simple reflections are precisely the adjacent transpositions indexed by the label.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §30.1 (standard parabolics).
+* J. E. Humphreys, _Linear Algebraic Groups_, §30.1 (standard parabolics).
 * The matrix and Tits-system comparison uses
-  `TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Parabolic.TitsSystem`.
+  {module}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Parabolic.TitsSystem`.
 -/
 
 public section
@@ -62,7 +71,7 @@ universe u v
 variable {n : ℕ}
 
 /-- The weight starting at zero and dropping by one at exactly the adjacent indices
-outside `J`. Thus `J` records the simple roots retained in the Levi blocks. -/
+outside {lean}`J`. Thus {lean}`J` records the simple roots retained in the Levi blocks. -/
 def standardWeight (J : Finset (Fin n)) (i : Fin (n + 1)) : ℤ :=
   -((Finset.univ.filter fun j : Fin n ↦ j.val < i.val ∧ j ∉ J).card : ℤ)
 
@@ -118,9 +127,9 @@ theorem standardWeight_lt_iff (J : Finset (Fin n)) (i j : Fin (n + 1)) :
       simp only [Finset.mem_filter, Finset.mem_univ, true_and] at ha
       omega
 
-/-- **Reversing a label reverses the standard weight.** The weights of the reversed label
-`J* = {n - 1 - j | j ∈ J}` compare at `i` and `j` as the weights of `J` compare at `n - j` and
-`n - i`. -/
+/-- *Reversing a label reverses the standard weight.* The weights of the reversed label
+$`J^* = \{n - 1 - j \mid j \in J\}` compare at {lean}`i` and {lean}`j` as the weights of {lean}`J`
+compare at $`n - j` and $`n - i`. -/
 theorem standardWeight_map_revPerm_lt_iff (J : Finset (Fin n)) (i j : Fin (n + 1)) :
     standardWeight (J.map Fin.revPerm.toEmbedding) i <
         standardWeight (J.map Fin.revPerm.toEmbedding) j ↔
@@ -134,9 +143,10 @@ theorem standardWeight_map_revPerm_lt_iff (J : Finset (Fin n)) (i j : Fin (n + 1
     refine ⟨b.rev, by rw [Fin.val_rev]; omega, by rw [Fin.val_rev]; omega, ?_⟩
     rwa [Fin.rev_rev]
 
-/-- **The weight of a maximal standard parabolic.** For the label `{a}ᶜ` omitting only `a`, the
-standard weight takes one value on the coordinates `≤ a` and a smaller one on the coordinates
-`> a`, so its weights drop exactly from the first block to the second. -/
+/-- *The weight of a maximal standard parabolic.* For the label
+{forward_lean (ns := TauCeti.GeneralLinear)}`({a}ᶜ : Finset (Fin n))` omitting only {lean}`a`, the
+standard weight takes one value on the coordinates $`\le a` and a smaller one on the coordinates
+$`> a`, so its weights drop exactly from the first block to the second. -/
 theorem standardWeight_compl_singleton_lt_iff (a : Fin n) (i j : Fin (n + 1)) :
     standardWeight ({a}ᶜ : Finset (Fin n)) i < standardWeight ({a}ᶜ : Finset (Fin n)) j ↔
       i ∉ Finset.Iic a.castSucc ∧ j ∈ Finset.Iic a.castSucc := by
@@ -149,9 +159,10 @@ theorem standardWeight_compl_singleton_lt_iff (a : Fin n) (i j : Fin (n + 1)) :
   · rintro ⟨hi, hj⟩
     exact ⟨a, hj, hi, rfl⟩
 
-/-- **The weight of a standard parabolic separates the steps of its flag.** List the indices
-`a ∉ J` in increasing order as `a₀ < a₁ < ⋯`. The standard weight of `J` drops from `j` to `i`
-exactly when some step `{0, …, a_l}` of the standard partial flag contains `j` but not `i`. -/
+/-- *The weight of a standard parabolic separates the steps of its flag.* List the indices
+$`a \notin J` in increasing order as $`a_0 < a_1 < \cdots`. The standard weight of {lean}`J` drops
+from {lean}`j` to {lean}`i` exactly when some step $`\{0, \ldots, a_l\}` of the standard partial
+flag contains {lean}`j` but not {lean}`i`. -/
 theorem standardWeight_lt_iff_exists_orderEmbOfFin (J : Finset (Fin n)) (i j : Fin (n + 1)) :
     standardWeight J i < standardWeight J j ↔
       ∃ l : Fin Jᶜ.card, i ∉ Finset.Iic (Jᶜ.orderEmbOfFin rfl l).castSucc ∧
@@ -193,7 +204,7 @@ theorem standardWeight_castSucc_eq_succ_iff (J : Finset (Fin n)) (i : Fin n) :
 theorem standardWeight_zero (J : Finset (Fin n)) : standardWeight J 0 = 0 := by
   simp [standardWeight]
 
-/-- Omitting every adjacent index gives the strictly decreasing weight `i ↦ -i`. -/
+/-- Omitting every adjacent index gives the strictly decreasing weight $`i \mapsto -i`. -/
 @[simp]
 theorem standardWeight_empty (i : Fin (n + 1)) :
     standardWeight (∅ : Finset (Fin n)) i = -(i.val : ℤ) := by
@@ -208,7 +219,7 @@ theorem standardWeight_univ (i : Fin (n + 1)) :
 variable (R : Type u) [CommRing R]
 
 /-- A matrix lies in the standard weight parabolic exactly when its entries below every
-retained cut vanish. The cut indices are the complement of the Levi label `J`. -/
+retained cut vanish. The cut indices are the complement of the Levi label {lean}`J`. -/
 theorem mem_weightParabolicPoints_standardWeight_iff (J : Finset (Fin n))
     {A : Type v} [CommRing A] [Algebra R A] (g : GL (Fin (n + 1)) A) :
     g ∈ weightParabolicPoints R (standardWeight J) A ↔
@@ -303,7 +314,7 @@ section Field
 
 variable (k : Type u) [Field k]
 
-/-- The selected simple reflections are those represented by the adjacent indices in `J`. -/
+/-- The selected simple reflections are those represented by the adjacent indices in {lean}`J`. -/
 theorem weightParabolicSimple_standardWeight (J : Finset (Fin n)) :
     weightParabolicSimple k (standardWeight J) =
       {s : (glTitsSystem k n).simple | ∃ i ∈ J, (s : (glTitsSystem k n).WeylGroup) =
@@ -311,8 +322,8 @@ theorem weightParabolicSimple_standardWeight (J : Finset (Fin n)) :
   ext s
   simp only [weightParabolicSimple, Set.mem_ofPred_eq, standardWeight_castSucc_eq_succ_iff]
 
-/-- Under the standard adjacent-transposition indexing, the `i`-th simple reflection is
-selected exactly when `i ∈ J`. -/
+/-- Under the standard adjacent-transposition indexing, the {lean}`i`-th simple reflection is
+selected exactly when $`i \in J`. -/
 @[simp]
 theorem glTitsSystemSimple_mem_weightParabolicSimple_standardWeight_iff (J : Finset (Fin n))
     (i : Fin n) :

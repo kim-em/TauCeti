@@ -7,28 +7,33 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Adjoint
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Differential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral root-space trivializations for the general linear group
 
-Each adjoint root space of the diagonal torus of `GL_n` is a free rank-one module over
-any commutative base ring, including rings with zero divisors. The normalized matrix unit
-`E_ij` trivializes the space of the root `e_i - e_j`; the inverse trivialization reads its
-`(i, j)` matrix entry. These trivializations supply the generators required in a pinning.
+Each adjoint root space of the diagonal torus of $`\operatorname{GL}_n` is a free rank-one module
+over any commutative base ring, including rings with zero divisors. The normalized matrix unit
+$`E_{ij}` trivializes the space of the root $`e_i - e_j`; the inverse trivialization reads its
+$`(i, j)` matrix entry. These trivializations supply the generators required in a pinning.
 
-The differential of the represented root subgroup `x_ij : 𝔾_a → GL_n` sends an additive
-tangent vector to its scalar under this trivialization. Thus the generator is normalized
-by the root subgroup, rather than just chosen up to a unit.
+The differential of the represented root subgroup $`x_{ij} : \mathbb{G}_a \to \operatorname{GL}_n`
+sends an additive tangent vector to its scalar under this trivialization. Thus the generator is
+normalized by the root subgroup, rather than just chosen up to a unit.
 
 The construction uses the matrix-unit classification in
-`GeneralLinear.Adjoint.Classification` and the root-subgroup differential in
-`GeneralLinear.Root.Differential`. Its organization follows the special-linear
-`rootSpaceEquiv` in `TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Adjoint.Comodule`.
+{module}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Adjoint.Classification` and the root-subgroup
+differential in {module}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Differential`. Its
+organization follows the special-linear
+{forward (full := TauCeti.GeneralLinear.rootSpaceEquiv)}`rootSpaceEquiv` in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Adjoint.Comodule`.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* J. S. Milne, *Algebraic Groups* (2017), §21.1.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.1.
 -/
 
 public section
@@ -41,7 +46,7 @@ noncomputable section
 
 variable {R : Type u} [CommRing R] {n : ℕ}
 
-/-- Each adjoint root space of `GL_n` is trivialized by its normalized matrix unit.
+/-- Each adjoint root space of $`\operatorname{GL}_n` is trivialized by its normalized matrix unit.
 The inverse reads the matrix entry indexed by the root. -/
 def rootSpaceEquiv (p : DiagonalRootIndex n) :
     R ≃ₗ[R] Derivation.adjointWeightSpace (diagonalTorusCoordinateMap (R := R) (N := n)).hom

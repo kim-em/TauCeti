@@ -45,9 +45,11 @@ points form the orthogonal group, and its twisted real form is the unitary group
   Example 1.17(b), p. 15.
 
 The passage from a natural automorphism of the functor of points to a coordinate automorphism
-follows `TauCeti.GeneralLinear.typeAGraphCoordinateIso` and
-`TauCeti.HopfAlgebra.innerConjugationPointNatIso`, through
-{name}`TauCeti.CommHopfAlgCat.homOfPointsMap`.
+follows
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.GeneralLinear.GraphAutomorphism")}`TauCeti.GeneralLinear.typeAGraphCoordinateIso`
+and
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Hopf.InnerConjugation")}`TauCeti.HopfAlgebra.innerConjugationPointNatIso`,
+through {name}`TauCeti.CommHopfAlgCat.homOfPointsMap`.
 -/
 
 public section

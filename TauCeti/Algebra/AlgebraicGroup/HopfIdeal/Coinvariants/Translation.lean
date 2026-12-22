@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Coinvariants.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.LeftTranslation
 
+set_option doc.verso true
+
 /-!
 # Left translations on the coinvariant algebra
 
@@ -18,7 +20,7 @@ of the subgroup is needed.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7 and 12.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7 and 12.
 -/
 
 public section

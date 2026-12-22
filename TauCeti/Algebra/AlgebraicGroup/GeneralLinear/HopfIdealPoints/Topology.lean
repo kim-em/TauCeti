@@ -18,9 +18,10 @@ set_option doc.verso true
 
 Let $`I` be a Hopf ideal of the coordinate Hopf algebra of $`\operatorname{GL}_n` over $`k`, cutting
 out a closed subgroup scheme. Over a T1 topological ring $`R`, its points
-`TauCeti.GeneralLinear.hopfIdealPointsSubgroup n I R` form a closed subgroup of `GL (Fin n) R`. The
-homeomorphism {name}`TauCeti.GeneralLinear.pointsContinuousMulEquiv` carries the points vanishing on
-$`I` onto this matrix subgroup. The vanishing locus is closed in the point topology
+{name}`TauCeti.GeneralLinear.hopfIdealPointsSubgroup` applied to $`n`, $`I` and $`R` form a closed
+subgroup of $`\operatorname{GL}(\operatorname{Fin}(n), R)`. The homeomorphism
+{name}`TauCeti.GeneralLinear.pointsContinuousMulEquiv` carries the points vanishing on $`I` onto
+this matrix subgroup. The vanishing locus is closed in the point topology
 ({name}`TauCeti.PointTopology.isClosed_quotientPointsSubgroup`).
 
 The identification of the points of the quotient coordinate ring with this matrix subgroup is a
@@ -38,7 +39,7 @@ edition, Theorem 3.12.
   finiteness transfers from the quotient point space to the matrix subgroup.
 * {forward}`TauCeti.GeneralLinear.isClosed_hopfIdealPointsSubgroup`: over a T1 topological ring, the
   points of a closed subgroup scheme of $`\operatorname{GL}_n` form a closed subgroup of
-  `GL (Fin n) R`.
+  $`\operatorname{GL}(\operatorname{Fin}(n), R)`.
 -/
 
 public section

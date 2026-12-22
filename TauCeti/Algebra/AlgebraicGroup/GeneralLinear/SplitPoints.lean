@@ -8,17 +8,19 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.WeilRestriction
 public import TauCeti.RingTheory.TotallySplit
 
+set_option doc.verso true
+
 /-!
 # Split points of the Weil restriction of the general linear group
 
 Over a separably closed field, a finite étale algebra splits as a product of copies of the
-coefficient field. The points of its Weil restriction of `GLₙ` accordingly form a product of
-general linear groups, with each component obtained by applying the corresponding embedding
-to the matrix entries.
+coefficient field. The points of its Weil restriction of $`\operatorname{GL}_n` accordingly form a
+product of general linear groups, with each component obtained by applying the corresponding
+embedding to the matrix entries.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §2.i.
+* J. S. Milne, _Algebraic Groups_ (2017), §2.i.
 -/
 
 public section
@@ -33,8 +35,9 @@ open TauCeti.Algebra.IsFiniteSplit
 variable (K B Ω : Type*) [Field K] [CommRing B] [Algebra K B] [Module.Finite K B]
   [Algebra.Etale K B] [Field Ω] [Algebra K Ω] [IsSepClosed Ω] (n : ℕ)
 
-/-- The points of `Res_{B/K} GLₙ` over a separably closed field `Ω` form one copy of
-`GLₙ(Ω)` for every `K`-algebra map `B → Ω`. -/
+/-- The points of $`\operatorname{Res}_{B/K} \operatorname{GL}_n` over a separably closed field
+{lean}`Ω` form one copy of $`\operatorname{GL}_n(\Omega)` for every {lean}`K`-algebra map
+$`B \to \Omega`. -/
 noncomputable def generalLinearSplitPoints :
     WithConv (WeilRestriction K B (GeneralLinear.coordinateHopfAlgebra B n) →ₐ[K] Ω) ≃*
       ((B →ₐ[K] Ω) → GL (Fin n) Ω) :=
@@ -46,8 +49,8 @@ noncomputable def generalLinearSplitPoints :
 
 variable {K B Ω n}
 
-/-- The component at `τ` is evaluation of the matrix of tensor-product entries along
-`b ⊗ ω ↦ τ(b)ω`. -/
+/-- The component at {lean}`τ` is evaluation of the matrix of tensor-product entries along
+$`b \otimes \omega \mapsto \tau(b)\omega`. -/
 @[simp]
 theorem generalLinearSplitPoints_apply
     (x : WithConv (WeilRestriction K B (GeneralLinear.coordinateHopfAlgebra B n) →ₐ[K] Ω))

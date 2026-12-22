@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.RingHom.FaithfullyFlat
 import TauCeti.RingTheory.Flat.Descent
 import TauCeti.RingTheory.TensorProduct.Descent
 
+set_option doc.verso true
+
 /-!
 # Descent of faithful flatness over coinvariants
 
@@ -26,9 +28,9 @@ is required by the ring-map descent API; algebraic closure preserves that univer
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §16.3.
-* `TauCeti.CommHopfAlgCat.coinvariantsBaseChangeEquiv` for the comparison of invariant rings.
-* `RingHom.CodescendsAlong.of_tensorProduct_map` for descent of properties of coordinate maps.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §16.3.
+* {name}`TauCeti.CommHopfAlgCat.coinvariantsBaseChangeEquiv` for the comparison of invariant rings.
+* {name}`RingHom.CodescendsAlong.of_tensorProduct_map` for descent of properties of coordinate maps.
 -/
 
 public section

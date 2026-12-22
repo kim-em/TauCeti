@@ -12,69 +12,78 @@ public import TauCeti.Algebra.Coalgebra.Subcoalgebra.Basic
 import Mathlib.RingTheory.Flat.Equalizer
 import TauCeti.Algebra.HopfAlgebra.Antipode
 import TauCeti.LinearAlgebra.TensorProduct.Intersection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coinvariants of a Hopf ideal
 
-Let `H` be a commutative Hopf algebra over `R` and let `I` be a Hopf ideal, cutting out a closed
-subgroup `N` of the affine group `G` represented by `H`. The **coinvariants** of `I` are the
-elements `h` with
+Let $`H` be a commutative Hopf algebra over $`R` and let $`I` be a Hopf ideal, cutting out a closed
+subgroup $`N` of the affine group $`G` represented by $`H`. The *coinvariants* of $`I` are the
+elements $`h` with
 
-```text
+```
 (id ⊗ π) (Δ h) = h ⊗ 1   in H ⊗[R] (H ⧸ I),
 ```
 
-where `π : H → H ⧸ I` is the quotient map. Equivalently `Δ h - h ⊗ 1 ∈ H ⊗ I`. They form a
-subalgebra `H^{co H/I}` of `H`: geometrically, the functions `f` on `G` that are invariant under
-right translation by `N`, `f (g n) = f g`. Over a field, when `N` is normal, this subalgebra is the
-coordinate ring of the quotient `G / N` (Waterhouse, §16.3; Takeuchi); that identification, which
-rests on faithful flatness of `H` over its Hopf subalgebras, is not proved here. The coinvariants
-are therefore the candidate representing object for the fppf quotient sheaf
-`TauCeti.CommHopfAlgCat.fppfQuotientSheaf`.
+where $`\pi : H \to H / I` is the quotient map. Equivalently
+$`\Delta h - h \otimes 1 \in H \otimes I`. They form a subalgebra $`H^{co H/I}` of $`H`:
+geometrically, the functions $`f` on $`G` that are invariant under right translation by $`N`,
+$`f(g n) = f(g)`. Over a field, when $`N` is normal, this subalgebra is the coordinate ring of the
+quotient $`G / N` (Waterhouse, §16.3; Takeuchi); that identification, which rests on faithful
+flatness of $`H` over its Hopf subalgebras, is not proved here. The coinvariants are therefore the
+candidate representing object for the fppf quotient sheaf
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Basic")}`TauCeti.CommHopfAlgCat.fppfQuotientSheaf`.
 
 This file sets up that candidate and proves its Hopf-algebraic closure properties:
 
-* the functor-of-points characterization: `h` is a coinvariant exactly when
-  `(g * n)(h) = g(h)` for all points `g` of `G` and `n` of `N` over every value algebra;
-* every coinvariant is congruent to its counit modulo `I`, so the augmentation ideal of the
-  coinvariants is contained in `I`: `N` lies in the kernel of `G → G / N`;
+* the functor-of-points characterization: $`h` is a coinvariant exactly when
+  $`(g \cdot n)(h) = g(h)` for all points $`g` of $`G` and $`n` of $`N` over every value algebra;
+* every coinvariant is congruent to its counit modulo $`I`, so the augmentation ideal of the
+  coinvariants is contained in $`I`: $`N` lies in the kernel of $`G \to G / N`;
 * the coinvariants of the zero ideal are the scalars and those of the augmentation ideal are
   everything;
-* when `H` is flat, comultiplication maps the coinvariants into `H ⊗ H^{co H/I}`, so they form a
-  left coideal subalgebra;
-* when `I` is normal, the antipode preserves the coinvariants, and comultiplication maps them into
-  `H^{co H/I} ⊗ H^{co H/I}` as soon as `H` and `H ⧸ H^{co H/I}` are flat (for instance over a
-  field). So the coinvariants of a normal Hopf ideal are a Hopf subalgebra.
+* when $`H` is flat, comultiplication maps the coinvariants into $`H \otimes H^{co H/I}`, so they
+  form a left coideal subalgebra;
+* when $`I` is normal, the antipode preserves the coinvariants, and comultiplication maps them into
+  $`H^{co H/I} \otimes H^{co H/I}` as soon as $`H` and $`H / H^{co H/I}` are flat (for instance over
+  a field). So the coinvariants of a normal Hopf ideal are a Hopf subalgebra.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.coinvariants`: the subalgebra of right `N`-invariant functions.
-* `TauCeti.HopfIdeal.mem_coinvariants_iff` and
-  `TauCeti.HopfIdeal.mem_coinvariants_iff_comul_sub_mem_rightTensorIdeal`: membership criteria.
-* `TauCeti.HopfIdeal.ofConv_mul_apply_of_mem_coinvariants` and
-  `TauCeti.HopfIdeal.mem_coinvariants_iff_forall_mul`: the functor-of-points characterization.
-* `TauCeti.HopfIdeal.sub_algebraMap_counit_mem_of_mem_coinvariants` and
-  `TauCeti.HopfIdeal.span_coinvariants_counit_eq_zero_le`: coinvariants are constant on `N`.
-* `IsGroupLikeElem.mem_coinvariants_iff`: a group-like element is coinvariant exactly when it is
-  congruent to `1` modulo `I`.
-* `TauCeti.HopfIdeal.coinvariants_mono`, `TauCeti.HopfIdeal.coinvariants_bot` and
-  `TauCeti.HopfIdeal.coinvariants_augmentation`: dependence on the Hopf ideal.
-* `TauCeti.HopfIdeal.comul_mem_range_lTensor_of_mem_coinvariants`: the left coideal property.
-* `TauCeti.HopfIdeal.mem_coinvariants_ker_iff`: the coinvariants of the kernel of a morphism.
-* `TauCeti.HopfIdeal.inv_mul_mem_quotientPointsSubgroup_iff_comp_val_eq`: when `I` is generated
-  by the coinvariants vanishing at the identity, the coinvariants detect left cosets.
-* `TauCeti.HopfIdeal.IsNormal.antipode_mem_coinvariants`: stability under the antipode.
-* `TauCeti.HopfIdeal.IsNormal.comul_mem_range_rTensor_of_mem_coinvariants`: the right coideal
-  property for a normal Hopf ideal.
-* `TauCeti.HopfIdeal.IsNormal.coinvariantsSubcoalgebra`: the coinvariants of a normal Hopf ideal
-  as a subcoalgebra.
+* {forward}`TauCeti.HopfIdeal.coinvariants`: the subalgebra of right $`N`-invariant functions.
+* {forward}`TauCeti.HopfIdeal.mem_coinvariants_iff` and
+  {forward}`TauCeti.HopfIdeal.mem_coinvariants_iff_comul_sub_mem_rightTensorIdeal`: membership
+  criteria.
+* {forward}`TauCeti.HopfIdeal.ofConv_mul_apply_of_mem_coinvariants` and
+  {forward}`TauCeti.HopfIdeal.mem_coinvariants_iff_forall_mul`: the functor-of-points
+  characterization.
+* {forward}`TauCeti.HopfIdeal.sub_algebraMap_counit_mem_of_mem_coinvariants` and
+  {forward}`TauCeti.HopfIdeal.span_coinvariants_counit_eq_zero_le`: coinvariants are constant on
+  $`N`.
+* {forward}`IsGroupLikeElem.mem_coinvariants_iff`: a group-like element is coinvariant exactly when
+  it is congruent to $`1` modulo $`I`.
+* {forward}`TauCeti.HopfIdeal.coinvariants_mono`, {forward}`TauCeti.HopfIdeal.coinvariants_bot` and
+  {forward}`TauCeti.HopfIdeal.coinvariants_augmentation`: dependence on the Hopf ideal.
+* {forward}`TauCeti.HopfIdeal.comul_mem_range_lTensor_of_mem_coinvariants`: the left coideal
+  property.
+* {forward}`TauCeti.HopfIdeal.mem_coinvariants_ker_iff`: the coinvariants of the kernel of a
+  morphism.
+* {forward}`TauCeti.HopfIdeal.inv_mul_mem_quotientPointsSubgroup_iff_comp_val_eq`: when $`I` is
+  generated by the coinvariants vanishing at the identity, the coinvariants detect left cosets.
+* {forward}`TauCeti.HopfIdeal.IsNormal.antipode_mem_coinvariants`: stability under the antipode.
+* {forward}`TauCeti.HopfIdeal.IsNormal.comul_mem_range_rTensor_of_mem_coinvariants`: the right
+  coideal property for a normal Hopf ideal.
+* {forward}`TauCeti.HopfIdeal.IsNormal.coinvariantsSubcoalgebra`: the coinvariants of a normal Hopf
+  ideal as a subcoalgebra.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §16.3.
-* M. Takeuchi, *A correspondence between Hopf ideals and sub-Hopf algebras*, Manuscripta Math.
-  **7** (1972), 251–270.
-* J. S. Milne, *Algebraic Groups* (2017), §5.c.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §16.3.
+* M. Takeuchi, _A correspondence between Hopf ideals and sub-Hopf algebras_, Manuscripta Math.
+  *7* (1972), 251–270.
+* J. S. Milne, _Algebraic Groups_ (2017), §5.c.
 -/
 
 public section
@@ -92,9 +101,10 @@ section Basic
 
 variable {R : Type u} {H : Type v} [CommSemiring R] [CommRing H] [HopfAlgebra R H]
 
-/-- The **coinvariants** of a Hopf ideal `I`: the elements `h` with `(id ⊗ π) (Δ h) = h ⊗ 1`,
-where `π : H → H ⧸ I` is the quotient map. Geometrically these are the functions on the affine
-group that are invariant under right translation by the closed subgroup cut out by `I`. -/
+/-- The *coinvariants* of a Hopf ideal {lean}`I`: the elements $`h` with
+$`(id \otimes \pi) (\Delta h) = h \otimes 1`, where $`\pi : H \to H / I` is the quotient map.
+Geometrically these are the functions on the affine group that are invariant under right translation
+by the closed subgroup cut out by {lean}`I`. -/
 noncomputable def coinvariants (I : HopfIdeal R H) : Subalgebra R H :=
   AlgHom.equalizer
     ((Algebra.TensorProduct.map (AlgHom.id R H) (Ideal.Quotient.mkₐ R I.toIdeal)).comp
@@ -111,7 +121,7 @@ theorem coinvariants_eq_equalizer (I : HopfIdeal R H) :
 
 variable {I : HopfIdeal R H} {h : H}
 
-/-- Membership in the coinvariants: `(id ⊗ π) (Δ h) = h ⊗ 1`. -/
+/-- Membership in the coinvariants: $`(id \otimes \pi) (\Delta h) = h \otimes 1`. -/
 @[simp]
 theorem mem_coinvariants_iff :
     h ∈ I.coinvariants ↔
@@ -119,8 +129,8 @@ theorem mem_coinvariants_iff :
           (Coalgebra.comul (R := R) h) = h ⊗ₜ[R] (1 : H ⧸ I.toIdeal) :=
   AlgHom.mem_equalizer _ _ h
 
-/-- A coinvariant is congruent modulo `I` to the scalar given by its counit: the functions
-invariant under the subgroup cut out by `I` are constant on that subgroup. -/
+/-- A coinvariant is congruent modulo {lean}`I` to the scalar given by its counit: the functions
+invariant under the subgroup cut out by {lean}`I` are constant on that subgroup. -/
 theorem mk_eq_algebraMap_counit_of_mem_coinvariants (hh : h ∈ I.coinvariants) :
     Ideal.Quotient.mk I.toIdeal h = algebraMap R (H ⧸ I.toIdeal) (Coalgebra.counit (R := R) h) := by
   -- Apply `ε ⊗ id` to the defining equation `(id ⊗ π) (Δ h) = h ⊗ 1`.
@@ -143,11 +153,12 @@ theorem mk_eq_algebraMap_counit_of_mem_coinvariants (hh : h ∈ I.coinvariants) 
     simp [e, Algebra.smul_def]
   rw [← hlhs, mem_coinvariants_iff.mp hh, hrhs]
 
-/-- Coinvariants are functorial: a bialgebra morphism `f : H →ₐc[R] K` that carries the Hopf
-ideal `I` into the Hopf ideal `J` carries the coinvariants of `I` into the coinvariants of `J`.
-Geometrically, `f` is the coordinate map of a homomorphism of affine groups that sends the closed
-subgroup `M` cut out by `J` into the closed subgroup `N` cut out by `I`, and the pullback of a
-function invariant under right translation by `N` is invariant under right translation by `M`. -/
+/-- Coinvariants are functorial: a bialgebra morphism {lean}`f : H →ₐc[R] K` that carries the Hopf
+ideal {lean}`I` into the Hopf ideal {lean}`J` carries the coinvariants of {lean}`I` into the
+coinvariants of {lean}`J`. Geometrically, {lean}`f` is the coordinate map of a homomorphism of
+affine groups that sends the closed subgroup $`M` cut out by {lean}`J` into the closed subgroup $`N`
+cut out by {lean}`I`, and the pullback of a function invariant under right translation by $`N` is
+invariant under right translation by $`M`. -/
 theorem map_mem_coinvariants {K : Type w} [CommRing K] [HopfAlgebra R K] {J : HopfIdeal R K}
     (f : H →ₐc[R] K) (hIJ : I.toIdeal ≤ J.toIdeal.comap f) (hh : h ∈ I.coinvariants) :
     f h ∈ J.coinvariants := by
@@ -176,8 +187,8 @@ theorem coinvariants_mono {I J : HopfIdeal R H} (hIJ : I ≤ J) :
     I.coinvariants ≤ J.coinvariants := fun _ hh ↦
   map_mem_coinvariants (BialgHom.id R H) (toIdeal_le_toIdeal.mpr hIJ) hh
 
-/-- The ideal generated by the coinvariants on which the counit vanishes is contained in `I`:
-the functions on `G / N` vanishing at the identity coset vanish on `N`. -/
+/-- The ideal generated by the coinvariants on which the counit vanishes is contained in {lean}`I`:
+the functions on $`G / N` vanishing at the identity coset vanish on $`N`. -/
 theorem span_coinvariants_counit_eq_zero_le (I : HopfIdeal R H) :
     Ideal.span {h | h ∈ I.coinvariants ∧ Coalgebra.counit (R := R) h = 0} ≤ I.toIdeal :=
   Ideal.span_le.mpr fun h ⟨hh, h0⟩ ↦ by
@@ -191,7 +202,7 @@ section Ring
 variable {R : Type u} {H : Type v} [CommRing R] [CommRing H] [HopfAlgebra R H]
 variable {I : HopfIdeal R H} {h : H}
 
-/-- Membership in the coinvariants: `Δ h - h ⊗ 1` lies in `H ⊗ I`. -/
+/-- Membership in the coinvariants: $`\Delta h - h \otimes 1` lies in $`H \otimes I`. -/
 theorem mem_coinvariants_iff_comul_sub_mem_rightTensorIdeal :
     h ∈ I.coinvariants ↔
       Coalgebra.comul (R := R) h - h ⊗ₜ[R] (1 : H) ∈
@@ -200,17 +211,17 @@ theorem mem_coinvariants_iff_comul_sub_mem_rightTensorIdeal :
   simp [sub_eq_zero]
 
 /-- A coinvariant minus its counit lies in the Hopf ideal: the augmentation ideal of the
-coinvariants is contained in `I`. -/
+coinvariants is contained in {lean}`I`. -/
 theorem sub_algebraMap_counit_mem_of_mem_coinvariants (hh : h ∈ I.coinvariants) :
     h - algebraMap R H (Coalgebra.counit (R := R) h) ∈ I := by
   rw [← mem_toIdeal, ← Ideal.Quotient.eq, mk_eq_algebraMap_counit_of_mem_coinvariants hh,
     Ideal.Quotient.mk_algebraMap]
 
-/-- A group-like element is coinvariant exactly when it is congruent to `1` modulo the Hopf
+/-- A group-like element is coinvariant exactly when it is congruent to $`1` modulo the Hopf
 ideal: a character of the affine group is invariant under right translation by the closed
-subgroup cut out by `I` exactly when it is trivial on that subgroup.
+subgroup cut out by {lean}`I` exactly when it is trivial on that subgroup.
 
-As a simp lemma this has higher priority than `TauCeti.HopfIdeal.mem_coinvariants_iff`, which
+As a simp lemma this has higher priority than {name}`TauCeti.HopfIdeal.mem_coinvariants_iff`, which
 has the same left-hand side and would otherwise unfold the membership first. -/
 @[simp high]
 theorem _root_.IsGroupLikeElem.mem_coinvariants_iff (hh : IsGroupLikeElem R h) :
@@ -229,9 +240,9 @@ theorem coinvariants_bot : (⊥ : HopfIdeal R H).coinvariants = ⊥ := by
   refine eq_bot_iff.mpr fun h hh ↦ Algebra.mem_bot.mpr ⟨Coalgebra.counit (R := R) h, ?_⟩
   exact (sub_eq_zero.mp (mem_bot.mp (sub_algebraMap_counit_mem_of_mem_coinvariants hh))).symm
 
-/-- **Coinvariants form a left coideal.** Over a flat Hopf algebra, comultiplication maps the
-coinvariants of `I` into `H ⊗ H^{co H/I}`: if `f` is right `N`-invariant then so is
-`y ↦ f (x y)` for every `x`. -/
+/-- *Coinvariants form a left coideal.* Over a flat Hopf algebra, comultiplication maps the
+coinvariants of {lean}`I` into $`H \otimes H^{co H/I}`: if $`f` is right $`N`-invariant then so is
+$`y \mapsto f(x y)` for every $`x`. -/
 theorem comul_mem_range_lTensor_of_mem_coinvariants [Module.Flat R H] (hh : h ∈ I.coinvariants) :
     Coalgebra.comul (R := R) h ∈
       LinearMap.range ((Subalgebra.toSubmodule I.coinvariants).subtype.lTensor H) := by
@@ -276,11 +287,11 @@ theorem comul_mem_range_lTensor_of_mem_coinvariants [Module.Flat R H] (hh : h �
   rw [hB]
   exact ⟨y, by rw [← hy, TensorProduct.AlgebraTensorModule.coe_lTensor]⟩
 
-/-- **Coinvariants of a kernel.** If `I` is the kernel of a bialgebra morphism `f : H → K`, then,
-when `H`, `K` and `H ⧸ ker f` are flat over `R` (automatic over a field), an element `h` is a
-coinvariant exactly when `(id ⊗ f) (Δ h) = h ⊗ 1`.
-Geometrically, invariance under right translation by the scheme-theoretic image of the
-homomorphism represented by `f` may be tested on `f` itself. -/
+/-- *Coinvariants of a kernel.* If $`I` is the kernel of a bialgebra morphism $`f : H \to K`, then,
+when {lean}`H`, {lean}`K` and $`H / \ker f` are flat over {lean}`R` (automatic over a field), an
+element {lean}`h` is a coinvariant exactly when $`(id \otimes f) (\Delta h) = h \otimes 1`.
+Geometrically, invariance under right translation by the scheme-theoretic image of the homomorphism
+represented by {lean}`f` may be tested on {lean}`f` itself. -/
 theorem mem_coinvariants_ker_iff [Module.Flat R H] {K : Type w} [Ring K] [HopfAlgebra R K]
     [Module.Flat R K] (f : H →ₐc[R] K)
     [Module.Flat R (H ⧸ RingHom.ker (f.toAlgHom : H →+* K))] :
@@ -309,9 +320,9 @@ section Points
 
 variable {R : Type u} [CommRing R] {H : _root_.CommHopfAlgCat.{v} R} {I : HopfIdeal R H} {h : H}
 
-/-- Evaluating the product of two points `g` and `n` of the affine group factors through the
-quotient map when `n` belongs to the subgroup cut out by `I`: it is the product map of `g` and the
-factored point applied to `(id ⊗ π) (Δ h)`. -/
+/-- Evaluating the product of two points {lean}`g` and {lean}`n` of the affine group factors through
+the quotient map when {lean}`n` belongs to the subgroup cut out by {lean}`I`: it is the product map
+of {lean}`g` and the factored point applied to $`(id \otimes \pi) (\Delta h)`. -/
 private theorem ofConv_mul_apply_eq_lift {A : CommAlgCat.{w} R}
     (g : HopfAlgebra.points (R := R) (H := H) A) (n : HopfAlgebra.points (R := R) (H := H) A)
     (n' : H ⧸ I.toIdeal →ₐ[R] A) (hn : n.ofConv = n'.comp (Ideal.Quotient.mkₐ R I.toIdeal))
@@ -329,7 +340,7 @@ private theorem ofConv_mul_apply_eq_lift {A : CommAlgCat.{w} R}
   exact AlgHom.convMul_apply g n x
 
 /-- A coinvariant is invariant under right translation by the points of the subgroup cut out by
-`I`: `(g * n)(h) = g(h)`. -/
+{lean}`I`: $`(g \cdot n)(h) = g(h)`. -/
 theorem ofConv_mul_apply_of_mem_coinvariants (hh : h ∈ I.coinvariants) {A : CommAlgCat.{w} R}
     (g : HopfAlgebra.points (R := R) (H := H) A) {n : HopfAlgebra.points (R := R) (H := H) A}
     (hn : n ∈ CommHopfAlgCat.quotientPointsSubgroup H I A) :
@@ -339,9 +350,9 @@ theorem ofConv_mul_apply_of_mem_coinvariants (hh : h ∈ I.coinvariants) {A : Co
       (AlgHom.ext fun x ↦ CommHopfAlgCat.quotientPointsHom_apply_apply H I A n' x),
     mem_coinvariants_iff.mp hh, Algebra.TensorProduct.lift_tmul, map_one, mul_one]
 
-/-- **Functor-of-points characterization of the coinvariants.** An element is a coinvariant
+/-- *Functor-of-points characterization of the coinvariants.* An element is a coinvariant
 exactly when it is invariant under right translation by the points of the subgroup cut out by
-`I`, over every commutative value algebra. -/
+{lean}`I`, over every commutative value algebra. -/
 theorem mem_coinvariants_iff_forall_mul :
     h ∈ I.coinvariants ↔
       ∀ (A : CommAlgCat.{v} R) (g n : HopfAlgebra.points (R := R) (H := H) A),
@@ -362,7 +373,7 @@ theorem mem_coinvariants_iff_forall_mul :
   exact mem_coinvariants_iff.mpr key
 
 /-- Points agreeing on the coinvariants still agree there after left multiplication by any point:
-the coinvariants form a left coideal, so `(f * g)(h)` only involves the values of `g` on
+the coinvariants form a left coideal, so $`(f \cdot g)(h)` only involves the values of $`g` on
 coinvariants. -/
 theorem ofConv_mul_apply_eq_of_comp_val_eq [Module.Flat R H] (hh : h ∈ I.coinvariants)
     {A : CommAlgCat.{w} R} (f : HopfAlgebra.points (R := R) (H := H) A)
@@ -378,10 +389,10 @@ theorem ofConv_mul_apply_eq_of_comp_val_eq [Module.Flat R H] (hh : h ∈ I.coinv
     exact congrArg (f.ofConv a * ·) (AlgHom.congr_fun hg b)
   | add y z hy hz => simp only [map_add, hy, hz]
 
-/-- **Cosets are detected by coinvariants.** If `I` is generated by the coinvariants vanishing at
-the identity, two points lie in the same left coset of the subgroup cut out by `I` exactly when
-they agree on the coinvariants. Geometrically, the fibres of `G → Spec H^{co H/I}` are the left
-cosets of that subgroup. -/
+/-- *Cosets are detected by coinvariants.* If {lean}`I` is generated by the coinvariants vanishing
+at the identity, two points lie in the same left coset of the subgroup cut out by {lean}`I` exactly
+when they agree on the coinvariants. Geometrically, the fibres of
+$`G \to \operatorname{Spec} H^{co H/I}` are the left cosets of that subgroup. -/
 theorem inv_mul_mem_quotientPointsSubgroup_iff_comp_val_eq [Module.Flat R H]
     (hI : I.toIdeal = Ideal.span {h | h ∈ I.coinvariants ∧ Coalgebra.counit (R := R) h = 0})
     {A : CommAlgCat.{w} R} (g₁ g₂ : HopfAlgebra.points (R := R) (H := H) A) :
@@ -407,9 +418,9 @@ theorem coinvariants_augmentation : (augmentation R H).coinvariants = ⊤ := by
   refine eq_top_iff.mpr fun h _ ↦ mem_coinvariants_iff_forall_mul.mpr fun A g n hn ↦ ?_
   rw [(CommHopfAlgCat.mem_quotientPointsSubgroup_augmentation_iff H A n).mp hn, mul_one]
 
-/-- **The antipode preserves the coinvariants of a normal Hopf ideal.** If `f` is invariant under
-right translation by a normal subgroup `N`, so is `g ↦ f (g⁻¹)`, because
-`(g n)⁻¹ = g⁻¹ (g n⁻¹ g⁻¹)` and `g n⁻¹ g⁻¹ ∈ N`. -/
+/-- *The antipode preserves the coinvariants of a normal Hopf ideal.* If $`f` is invariant under
+right translation by a normal subgroup $`N`, so is $`g \mapsto f (g^{-1})`, because
+$`(g n)^{-1} = g^{-1} (g n^{-1} g^{-1})` and $`g n^{-1} g^{-1} \in N`. -/
 theorem IsNormal.antipode_mem_coinvariants (hI : I.IsNormal) (hh : h ∈ I.coinvariants) :
     HopfAlgebraStruct.antipode R h ∈ I.coinvariants := by
   rw [mem_coinvariants_iff_forall_mul]
@@ -423,8 +434,8 @@ theorem IsNormal.antipode_mem_coinvariants (hI : I.IsNormal) (hh : h ∈ I.coinv
       _ = (g⁻¹).ofConv h := ofConv_mul_apply_of_mem_coinvariants hh _ hconj
       _ = g.ofConv (HopfAlgebraStruct.antipode R h) := WithConv.algHom_inv_apply _ h
 
-/-- **Coinvariants of a normal Hopf ideal form a right coideal.** Over a flat Hopf algebra,
-comultiplication maps the coinvariants of a normal Hopf ideal into `H^{co H/I} ⊗ H`. -/
+/-- *Coinvariants of a normal Hopf ideal form a right coideal.* Over a flat Hopf algebra,
+comultiplication maps the coinvariants of a normal Hopf ideal into $`H^{co H/I} \otimes H`. -/
 theorem IsNormal.comul_mem_range_rTensor_of_mem_coinvariants [Module.Flat R H] (hI : I.IsNormal)
     (hh : h ∈ I.coinvariants) :
     Coalgebra.comul (R := R) h ∈
@@ -446,10 +457,10 @@ theorem IsNormal.comul_mem_range_rTensor_of_mem_coinvariants [Module.Flat R H] (
   rw [← this, hy, ← TauCeti.HopfAlgebra.antipode_comul_antidistrib_apply,
     TauCeti.HopfAlgebra.antipode_antipode]
 
-/-- **The coinvariants of a normal Hopf ideal form a subcoalgebra**, when `H` and
-`H ⧸ H^{co H/I}` are flat, for instance over a field. Together with
-`TauCeti.HopfIdeal.IsNormal.antipode_mem_coinvariants`, this makes the coinvariants a Hopf
-subalgebra of `H`. -/
+/-- *The coinvariants of a normal Hopf ideal form a subcoalgebra*, when {lean}`H` and
+$`H / H^{co H/I}` are flat, for instance over a field. Together with
+{name}`TauCeti.HopfIdeal.IsNormal.antipode_mem_coinvariants`, this makes the coinvariants a Hopf
+subalgebra of {lean}`H`. -/
 noncomputable def IsNormal.coinvariantsSubcoalgebra [Module.Flat R H]
     [Module.Flat R (H ⧸ Subalgebra.toSubmodule I.coinvariants)] (hI : I.IsNormal) :
     Subcoalgebra R H :=

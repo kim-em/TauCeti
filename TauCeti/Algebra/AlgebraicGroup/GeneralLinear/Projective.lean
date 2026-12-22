@@ -8,31 +8,35 @@ module
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Projective
 public import TauCeti.Algebra.AlgebraicGroup.Center.Quotient
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Center
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projective general linear point functor
 
-The represented center of `GLₙ` maps isomorphically onto the ordinary center of its group of
-points. Consequently, its pointwise center quotient is Mathlib's projective general linear group
-`PGL(n, A)` over every commutative value algebra `A`. This file proves that identification and
-packages it naturally in `A`.
+The represented center of $`\operatorname{GL}_n` maps isomorphically onto the ordinary center of its
+group of points. Consequently, its pointwise center quotient is Mathlib's projective general linear
+group $`\operatorname{PGL}(n, A)` over every commutative value algebra $`A`. This file proves that
+identification and packages it naturally in $`A`.
 
 This is an identification of the presheaf quotient before fppf sheafification.  It does not assert
 that the pointwise quotient is already an fppf sheaf, or construct a representing Hopf algebra.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.map_centerPointsSubgroup_pointsMulEquiv_eq_center`: the represented
+* {name}`TauCeti.GeneralLinear.map_centerPointsSubgroup_pointsMulEquiv_eq_center`: the represented
   center maps onto the ordinary center of the point group.
-* `TauCeti.GeneralLinear.centerPointwiseQuotientIsoPGL`: the objectwise group isomorphism.
-* `TauCeti.GeneralLinear.pglPointsFunctor`: the pointwise-quotient presheaf
-  `A ↦ GLₙ(A) / Z(GLₙ(A))`, with values Mathlib names `PGL(n, A)`.
-* `TauCeti.GeneralLinear.centerPointwiseQuotientNatIsoPGL`: the natural identification of the
-  pointwise center quotient of `GLₙ` with that presheaf.
+* {forward}`TauCeti.GeneralLinear.centerPointwiseQuotientIsoPGL`: the objectwise group isomorphism.
+* {forward}`TauCeti.GeneralLinear.pglPointsFunctor`: the pointwise-quotient presheaf
+  $`A \mapsto \operatorname{GL}_n(A) / Z(\operatorname{GL}_n(A))`, with values Mathlib names
+  $`\operatorname{PGL}(n, A)`.
+* {forward}`TauCeti.GeneralLinear.centerPointwiseQuotientNatIsoPGL`: the natural identification of
+  the pointwise center quotient of $`\operatorname{GL}_n` with that presheaf.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Examples 5.5 and 21.4.
+* J. S. Milne, _Algebraic Groups_ (2017), Examples 5.5 and 21.4.
 -/
 
 public section
@@ -48,8 +52,8 @@ universe u w
 variable {k : Type u} [Field k]
 variable (n : ℕ)
 
-/-- The pointwise quotient of `GLₙ` by its represented center is the projective general linear
-group over the same value algebra. -/
+/-- The pointwise quotient of $`\operatorname{GL}_n` by its represented center is the projective
+general linear group over the same value algebra. -/
 noncomputable def centerPointwiseQuotientIsoPGL (A : CommAlgCat.{u} k) :
     CommHopfAlgCat.centerPointwiseQuotient (coordinateHopfAlgebra k n) A ≅
       GrpCat.of (Matrix.ProjGenLinGroup (Fin n) A) := by
@@ -68,8 +72,8 @@ noncomputable def centerPointwiseQuotientIsoPGL (A : CommAlgCat.{u} k) :
     (pointsMulEquiv (R := k) (A := A) n)
     (map_centerPointsSubgroup_pointsMulEquiv_eq_center n A)).toGrpIso
 
-/-- The quotient equivalence sends the class of a `GLₙ`-point to the class of its associated
-invertible matrix. -/
+/-- The quotient equivalence sends the class of a $`\operatorname{GL}_n`-point to the class of its
+associated invertible matrix. -/
 @[simp]
 theorem centerPointwiseQuotientIsoPGL_hom_mk (A : CommAlgCat.{u} k)
     (q : HopfAlgebra.points (R := k) (H := coordinateHopfAlgebra k n) A) :
@@ -90,7 +94,7 @@ theorem centerPointwiseQuotientIsoPGL_hom_mk (A : CommAlgCat.{u} k)
     (map_centerPointsSubgroup_pointsMulEquiv_eq_center n A) q
 
 /-- The inverse quotient equivalence sends the class of an invertible matrix to the class of its
-associated `GLₙ`-point. -/
+associated $`\operatorname{GL}_n`-point. -/
 @[simp]
 theorem centerPointwiseQuotientIsoPGL_inv_mk (A : CommAlgCat.{u} k)
     (g : Matrix.GeneralLinearGroup (Fin n) A) :
@@ -103,9 +107,10 @@ theorem centerPointwiseQuotientIsoPGL_inv_mk (A : CommAlgCat.{u} k)
   rw [MulEquiv.apply_symm_apply] at h
   rw [← h, Iso.hom_inv_id_apply]
 
-/-- The presheaf `A ↦ GLₙ(A) / Z(GLₙ(A))`, with values given by Mathlib's
-`Matrix.ProjGenLinGroup`, packaged as a group-valued functor. This is not the functor of points of
-the algebraic group `PGLₙ`; obtaining that functor requires fppf sheafification. -/
+/-- The presheaf $`A \mapsto \operatorname{GL}_n(A) / Z(\operatorname{GL}_n(A))`, with values given
+by Mathlib's {name}`Matrix.ProjGenLinGroup`, packaged as a group-valued functor. This is not the
+functor of points of the algebraic group $`\operatorname{PGL}_n`; obtaining that functor requires
+fppf sheafification. -/
 noncomputable def pglPointsFunctor {R : Type u} [CommRing R] :
     CommAlgCat.{w} R ⥤ GrpCat.{w} where
   obj A := GrpCat.of (Matrix.ProjGenLinGroup (Fin n) A)
@@ -117,14 +122,14 @@ noncomputable def pglPointsFunctor {R : Type u} [CommRing R] :
     apply GrpCat.hom_ext
     exact Matrix.ProjGenLinGroup.map_comp φ.hom.toRingHom ψ.hom.toRingHom
 
-/-- The objects of `pglPointsFunctor` are Mathlib's projective general linear groups. -/
+/-- The objects of {name}`pglPointsFunctor` are Mathlib's projective general linear groups. -/
 @[simp]
 theorem pglPointsFunctor_obj {R : Type u} [CommRing R] (A : CommAlgCat.{w} R) :
     (pglPointsFunctor n).obj A =
       GrpCat.of (Matrix.ProjGenLinGroup (Fin n) A) :=
   (rfl)
 
-/-- The maps of `pglPointsFunctor` are induced by entrywise extension of scalars. -/
+/-- The maps of {name}`pglPointsFunctor` are induced by entrywise extension of scalars. -/
 @[simp]
 theorem pglPointsFunctor_map {R : Type u} [CommRing R]
     {A B : CommAlgCat.{w} R} (φ : A ⟶ B) :
@@ -172,9 +177,10 @@ theorem centerPointwiseQuotientIsoPGL_hom_naturality {A B : CommAlgCat.{u} k} (�
     centerPointwiseQuotientIsoPGL_hom_mk, Matrix.ProjGenLinGroup.map_mk]
   exact congrArg Matrix.ProjGenLinGroup.mk (pointsMulEquiv_mapValue n φ.hom q)
 
-/-- The pointwise center quotient of `GLₙ` is naturally isomorphic to the presheaf with values
-Mathlib's projective general linear groups. This is a presheaf-level statement before fppf
-sheafification, not an identification with the functor of points of the algebraic group `PGLₙ`. -/
+/-- The pointwise center quotient of $`\operatorname{GL}_n` is naturally isomorphic to the presheaf
+with values Mathlib's projective general linear groups. This is a presheaf-level statement before
+fppf sheafification, not an identification with the functor of points of the algebraic group
+$`\operatorname{PGL}_n`. -/
 noncomputable def centerPointwiseQuotientNatIsoPGL :
     CommHopfAlgCat.pointwiseQuotientFunctor
         (coordinateHopfAlgebra k n)

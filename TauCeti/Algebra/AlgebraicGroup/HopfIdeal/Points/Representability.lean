@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Basic
 public import Mathlib.RingTheory.Flat.Basic
 import TauCeti.RingTheory.Flat.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A pointwise criterion for an ideal to be a Hopf ideal
@@ -21,14 +24,16 @@ This criterion turns equations representing a subgroup functor into a closed sub
 scheme without separately calculating the comultiplication of each equation.
 
 The comultiplication condition alone can also be tested on a single pair of points, for the kernel
-of an algebra map `p : H → A`: if `A ⊗ A` embeds in an algebra `C` by `ι₁ ⊗ ι₂`, and `A` and
-`H ⧸ ker p` are flat, then `Δ x ∈ ker p ⊗ H + H ⊗ ker p` as soon as the convolution product of
-`ι₁ ∘ p` and `ι₂ ∘ p` kills `x` (`TauCeti.HopfIdeal.comul_mem_of_convMul_comp_eq_zero`). When `p`
-is evaluation at a generic point, the product of two independent copies of it is the test.
+of an algebra map $`p : H \to A`: if $`A \otimes A` embeds in an algebra $`C` by
+$`\iota_1 \otimes \iota_2`, and $`A` and $`H / \ker p` are flat, then
+$`\Delta x \in \ker p \otimes H + H \otimes \ker p` as soon as the convolution product of
+$`\iota_1 \circ p` and $`\iota_2 \circ p` kills $`x`
+({forward}`TauCeti.HopfIdeal.comul_mem_of_convMul_comp_eq_zero`). When $`p` is evaluation at a
+generic point, the product of two independent copies of it is the test.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §3.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §3.
 -/
 
 public section
@@ -107,10 +112,11 @@ section Bialgebra
 
 variable [Bialgebra R H]
 
-/-- **The comultiplication condition tested on two independent points.** Let `p : H → A` be an
-algebra map with `A` and `H ⧸ ker p` flat, and let `ι₁, ι₂ : A → C` be algebra maps whose joint
-map `A ⊗ A → C` is injective. If the convolution product of the points `ι₁ ∘ p` and `ι₂ ∘ p`
-vanishes at `x`, then `Δ x ∈ ker p ⊗ H + H ⊗ ker p`. -/
+/-- *The comultiplication condition tested on two independent points.* Let $`p : H \to A` be an
+algebra map with {lean}`A` and $`H / \ker p` flat, and let $`\iota_1, \iota_2 : A \to C` be algebra
+maps whose joint map $`A \otimes A \to C` is injective. If the convolution product of the points
+$`\iota_1 \circ p` and $`\iota_2 \circ p` vanishes at {lean}`x`, then
+$`\Delta x \in \ker p \otimes H + H \otimes \ker p`. -/
 theorem comul_mem_of_convMul_comp_eq_zero {A : Type*} [CommRing A] [Algebra R A] {C : Type*}
     [CommRing C] [Algebra R C] (p : H →ₐ[R] A) (ι₁ ι₂ : A →ₐ[R] C) [Module.Flat R A]
     [Module.Flat R (H ⧸ RingHom.ker (p : H →+* A))]

@@ -10,31 +10,34 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Coinvariants.Quotient
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Scalar extension of normal affine quotients
 
-For a normal closed subgroup `N` of an affine group `G` over a field, the algebra of
+For a normal closed subgroup $`N` of an affine group $`G` over a field, the algebra of
 coinvariants is a Hopf algebra. Its scalar extension is canonically isomorphic, as a Hopf
 algebra, to the coinvariants of the scalar-extended subgroup. The comparison commutes with
 the coordinate inclusions defining the quotient projections.
 
-The comparison is stated for a flat extension `k → K` of commutative rings, under the flatness
-hypotheses that make the coinvariants over `k` and over `K` Hopf algebras
-(`TauCeti.CommHopfAlgCat.coinvariants`). Over fields these hypotheses hold automatically.
+The comparison is stated for a flat extension $`k \to K` of commutative rings, under the flatness
+hypotheses that make the coinvariants over $`k` and over $`K` Hopf algebras
+({name}`TauCeti.CommHopfAlgCat.coinvariants`). Over fields these hypotheses hold automatically.
 
-Consequently, the assertion that the quotient projection has kernel exactly `N` is preserved
+Consequently, the assertion that the quotient projection has kernel exactly $`N` is preserved
 and reflected by every field extension. This allows the exact-kernel theorem for a normal
 quotient to be proved over an algebraic closure and then descended, without assuming
 smoothness, reducedness, or finite type.
 
-The construction upgrades `coinvariantsBaseChangeEquiv` using the corestriction of the
-scalar-extended Hopf inclusion; it does not construct a second coinvariant algebra.
+The construction upgrades {name}`TauCeti.CommHopfAlgCat.coinvariantsBaseChangeEquiv` using the
+corestriction of the scalar-extended Hopf inclusion; it does not construct a second coinvariant
+algebra.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §§15.1 and 16.3.
-* M. Takeuchi, *A correspondence between Hopf ideals and sub-Hopf algebras*, Manuscripta Math.
-  **7** (1972), 251–270.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §§15.1 and 16.3.
+* M. Takeuchi, _A correspondence between Hopf ideals and sub-Hopf algebras_, Manuscripta Math.
+  *7* (1972), 251–270.
 -/
 
 public section
@@ -89,7 +92,7 @@ private theorem coinvariantsBaseChangeHom_apply (hI : I.IsNormal)
   exact baseChangeMap_coinvariantsι_apply hI z
 
 /-- Scalar extension of the normal affine quotient, as an isomorphism of coordinate Hopf
-algebras. Contravariantly, this identifies `(G/N)_K` with the quotient by `N_K`. -/
+algebras. Contravariantly, this identifies $`(G/N)_K` with the quotient by $`N_K`. -/
 def coinvariantsBaseChangeIso (hI : I.IsNormal) :
     baseChange (K := K) (coinvariants hI) ≅
       coinvariants (isNormal_baseChangeHopfIdeal (K := K) hI) := by
@@ -146,11 +149,11 @@ theorem coinvariantsBaseChangeIso_inv_comp_baseChangeMap (hI : I.IsNormal) :
   rw [← coinvariantsBaseChangeIso_hom_comp_coinvariantsι hI, Iso.inv_hom_id_assoc]
 
 /-- Scalar extension of the normal affine quotient, for a normal subgroup after scalar extension
-that is known only up to equality: if the base change of the normal Hopf ideal `I` is the Hopf
-ideal `J` of `K ⊗[k] H`, the scalar extension of the coinvariants of `I` is canonically isomorphic
-to the coinvariants of `J`. Contravariantly, this identifies `(G/N)_K` with `G_K/N'` when
-`N_K = N'`, as happens for subgroups such as the radicals that are defined by a universal
-property. -/
+that is known only up to equality: if the base change of the normal Hopf ideal {lean}`I` is the Hopf
+ideal {lean}`J` of $`K \otimes_{k} H`, the scalar extension of the coinvariants of {lean}`I` is
+canonically isomorphic to the coinvariants of {lean}`J`. Contravariantly, this identifies $`(G/N)_K`
+with $`G_K/N'` when $`N_K = N'`, as happens for subgroups such as the radicals that are defined by a
+universal property. -/
 def coinvariantsBaseChangeIsoOfEq (hI : I.IsNormal) {J : HopfIdeal K (baseChange (K := K) H)}
     [Module.Flat K J.coinvariants]
     [Module.Flat K (baseChange (K := K) H ⧸ Subalgebra.toSubmodule J.coinvariants)]
@@ -159,7 +162,7 @@ def coinvariantsBaseChangeIsoOfEq (hI : I.IsNormal) {J : HopfIdeal K (baseChange
   coinvariantsBaseChangeIso (K := K) hI ≪≫
     eqToIso (coinvariants_eq_of_eq (isNormal_baseChangeHopfIdeal (K := K) hI) hJ h)
 
-/-- The comparison `coinvariantsBaseChangeIsoOfEq` commutes with the quotient coordinate
+/-- The comparison {name}`coinvariantsBaseChangeIsoOfEq` commutes with the quotient coordinate
 inclusions. -/
 @[reassoc (attr := simp)]
 theorem coinvariantsBaseChangeIsoOfEq_hom_comp_coinvariantsι (hI : I.IsNormal)
@@ -171,7 +174,7 @@ theorem coinvariantsBaseChangeIsoOfEq_hom_comp_coinvariantsι (hI : I.IsNormal)
   rw [coinvariantsBaseChangeIsoOfEq, Iso.trans_hom, eqToIso.hom, Category.assoc,
     eqToHom_comp_coinvariantsι _ hJ h, coinvariantsBaseChangeIso_hom_comp_coinvariantsι]
 
-/-- The inverse of the comparison `coinvariantsBaseChangeIsoOfEq` commutes with the quotient
+/-- The inverse of the comparison {name}`coinvariantsBaseChangeIsoOfEq` commutes with the quotient
 coordinate inclusions. -/
 @[reassoc (attr := simp)]
 theorem coinvariantsBaseChangeIsoOfEq_inv_comp_baseChangeMap (hI : I.IsNormal)

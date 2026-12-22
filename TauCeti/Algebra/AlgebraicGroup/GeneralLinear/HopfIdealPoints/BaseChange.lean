@@ -8,34 +8,39 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Coordinate.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.HopfIdealPoints.Functor
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the matrix points cut out by a Hopf ideal
 
-A closed subgroup scheme of `GLₙ/A` is often built over an extension `A` of `k` by a Hopf ideal
-`J` of `O(GLₙ/A)` together with an isomorphism identifying the quotient it cuts out with the
-scalar extension of the quotient by a Hopf ideal `I` of `O(GLₙ/k)`. The points of such a presented
-quotient are already the points of the quotient over `k` on the value algebra with its scalars
-restricted to `k`, by `CommHopfAlgCat.baseChangeIsoPointsMulEquiv`. This file records that this
-identification preserves the ambient invertible matrix.
+A closed subgroup scheme of $`\operatorname{GL}_n/A` is often built over an extension $`A` of $`k`
+by a Hopf ideal $`J` of $`O(\operatorname{GL}_n/A)` together with an isomorphism identifying the
+quotient it cuts out with the scalar extension of the quotient by a Hopf ideal $`I` of
+$`O(\operatorname{GL}_n/k)`. The points of such a presented quotient are already the points of the
+quotient over $`k` on the value algebra with its scalars restricted to $`k`, by
+{name (full := TauCeti.CommHopfAlgCat.baseChangeIsoPointsMulEquiv)}`CommHopfAlgCat.baseChangeIsoPointsMulEquiv`.
+This file records that this identification preserves the ambient invertible matrix.
 
 The only input is the commuting square relating the two quotient maps through the general-linear
 coordinate base-change isomorphism. Nothing here chooses either ideal, so any carrier presented
 this way — in particular an explicit pinned Chevalley carrier and its scalar extension — can
 instantiate the result below.
 
-The last section treats the canonical such presentation, the scalar extension of `I` itself read
-in `O(GLₙ/A)`. It cuts out the same matrix points as `I` over every `A`-algebra, which transfers
-statements about base-ring points of closed subgroups of `GLₙ` to points in a value algebra.
+The last section treats the canonical such presentation, the scalar extension of $`I` itself read in
+$`O(\operatorname{GL}_n/A)`. It cuts out the same matrix points as $`I` over every $`A`-algebra,
+which transfers statements about base-ring points of closed subgroups of $`\operatorname{GL}_n` to
+points in a value algebra.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.pointsMulEquiv_quotientPointsHom_baseChangeIsoPointsMulEquiv`: the
+* {forward}`TauCeti.GeneralLinear.pointsMulEquiv_quotientPointsHom_baseChangeIsoPointsMulEquiv`: the
   presented base-change point equivalence preserves the ambient invertible matrix.
-* `TauCeti.GeneralLinear.pointsMulEquiv_quotientPointsHom_mapPointsFunctor_of_comp_baseChangeMap`:
+* {forward}`TauCeti.GeneralLinear.pointsMulEquiv_quotientPointsHom_mapPointsFunctor_of_comp_baseChangeMap`:
   the same for the points of a map out of the presented carrier that is a scalar extension.
-* `TauCeti.GeneralLinear.hopfIdealPointsSubgroup_map_baseChangeHopfIdeal`: the scalar extension of
-  a Hopf ideal cuts out the same matrix points.
+* {forward}`TauCeti.GeneralLinear.hopfIdealPointsSubgroup_map_baseChangeHopfIdeal`: the scalar
+  extension of a Hopf ideal cuts out the same matrix points.
 -/
 
 public section
@@ -60,10 +65,10 @@ variable (he : CommHopfAlgCat.mkQuotient (coordinateHopfAlgebra A n) J ≫ e.hom
 
 include he in
 /-- The inverse presenting isomorphism sends an extended generic-matrix coordinate of the quotient
-over `k` to the corresponding coordinate of the quotient formed directly over `A`.
+over {lean}`k` to the corresponding coordinate of the quotient formed directly over {lean}`A`.
 
-This is stated in terms of `CommHopfAlgCat.mkQuotient`, which `simp` unfolds to
-`Ideal.Quotient.mk`, so it is a `rw` lemma rather than a `simp` one. -/
+This is stated in terms of {name}`CommHopfAlgCat.mkQuotient`, which {tactic}`simp` unfolds to
+{name}`Ideal.Quotient.mk`, so it is a {tactic}`rw` lemma rather than a {tactic}`simp` one. -/
 private theorem iso_inv_one_tmul_mkQuotient_X (i j : Fin n) :
     e.inv
         (1 ⊗ₜ[k] (CommHopfAlgCat.mkQuotient (coordinateHopfAlgebra k n) I).hom
@@ -81,9 +86,9 @@ private theorem iso_inv_one_tmul_mkQuotient_X (i j : Fin n) :
   simpa only [Iso.symm_hom, Category.assoc, Iso.hom_inv_id, Category.comp_id] using h
 
 include he in
-/-- **The presented base-change point equivalence preserves the ambient invertible matrix.** Both
-sides read the same matrix over the value algebra, one through the quotient over `k` and one
-through the quotient over `A`. -/
+/-- *The presented base-change point equivalence preserves the ambient invertible matrix.* Both
+sides read the same matrix over the value algebra, one through the quotient over {lean}`k` and one
+through the quotient over {lean}`A`. -/
 theorem pointsMulEquiv_quotientPointsHom_baseChangeIsoPointsMulEquiv (B : CommAlgCat.{w} A)
     (q : HopfAlgebra.points (R := A)
       (H := CommHopfAlgCat.quotient (coordinateHopfAlgebra A n) J) B) :
@@ -101,8 +106,9 @@ theorem pointsMulEquiv_quotientPointsHom_baseChangeIsoPointsMulEquiv (B : CommAl
   exact congrArg q.ofConv (iso_inv_one_tmul_mkQuotient_X n I J e he i j)
 
 include he in
-/-- On points, a map out of the base-changed presented carrier over `A` that is a scalar extension
-of a map `f` out of the presented carrier over `k` has the matrix of `f` at the restricted point. -/
+/-- On points, a map out of the base-changed presented carrier over {lean}`A` that is a scalar
+extension of a map {lean}`f` out of the presented carrier over {lean}`k` has the matrix of {lean}`f`
+at the restricted point. -/
 theorem pointsMulEquiv_quotientPointsHom_mapPointsFunctor_of_comp_baseChangeMap
     {G : CommHopfAlgCat k} {GA : CommHopfAlgCat A}
     (gG : CommHopfAlgCat.baseChange (K := A) G ⟶ GA)
@@ -132,10 +138,11 @@ section ScalarExtension
 variable {k : Type u} [CommRing k] {A : Type max u v} [CommRing A] [Algebra k A]
 variable (n : ℕ) (I : HopfIdeal k (coordinateHopfAlgebra k n))
 
-/-- **The scalar extension of a closed subgroup of `GLₙ` has the same matrix points.** Let `I` be
-a Hopf ideal of `O(GLₙ/k)` and `A` a commutative `k`-algebra. The scalar extension of `I`, read
-in `O(GLₙ/A)`, cuts out in `GLₙ(B)` the same subgroup as `I`, for every commutative `A`-algebra
-`B`. -/
+/-- *The scalar extension of a closed subgroup of $`\operatorname{GL}_n` has the same matrix
+points.* Let {lean}`I` be a Hopf ideal of $`O(\operatorname{GL}_n/k)` and {lean}`A` a commutative
+{lean}`k`-algebra. The scalar extension of {lean}`I`, read in $`O(\operatorname{GL}_n/A)`, cuts out
+in $`\operatorname{GL}_n(B)` the same subgroup as {lean}`I`, for every commutative {lean}`A`-algebra
+{lean}`B`. -/
 @[simp]
 theorem hopfIdealPointsSubgroup_map_baseChangeHopfIdeal
     (B : Type w) [CommRing B] [Algebra A B] [Algebra k B] [IsScalarTower k A B] :

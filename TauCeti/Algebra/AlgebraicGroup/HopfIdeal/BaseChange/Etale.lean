@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange
 public import Mathlib.RingTheory.TotallySplit
 import TauCeti.Algebra.AlgebraicGroup.Tangent.Etale
 
+set_option doc.verso true
+
 /-!
 # Splitting a finite reduced subgroup after base change
 

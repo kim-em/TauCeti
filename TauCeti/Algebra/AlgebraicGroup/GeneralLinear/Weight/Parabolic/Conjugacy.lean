@@ -13,56 +13,66 @@ import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Parabolic.Classificat
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Parabolic.TitsSystem
 import TauCeti.GroupTheory.TitsSystem.Parabolic.Conjugate
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Conjugacy classes of parabolic subgroups of `GLₙ₊₁`
+# Conjugacy classes of parabolic subgroups of $`\operatorname{GL}_{n+1}`
 
-For a subset `J` of the adjacent coordinate pairs `Fin n`, let `P_J` be the standard block
-parabolic of `GLₙ₊₁`, cut out by `weightParabolicDefiningHopfIdeal k (standardWeight J)`: the
-block upper-triangular matrices whose diagonal blocks are the runs of coordinates joined by the
-pairs in `J`. This file classifies the parabolic subgroup schemes of `GLₙ₊₁` up to conjugacy by
-rational points.
+For a subset $`J` of the adjacent coordinate pairs {forward_lean}`Fin n`, let $`P_J` be the standard
+block parabolic of $`\operatorname{GL}_{n+1}`, cut out by
+$`\operatorname{weightParabolicDefiningHopfIdeal}(k, \operatorname{standardWeight}(J))`: the block
+upper-triangular matrices whose diagonal blocks are the runs of coordinates joined by the pairs in
+$`J`. This file classifies the parabolic subgroup schemes of $`\operatorname{GL}_{n+1}` up to
+conjugacy by rational points.
 
-**Conjugate standard parabolics are equal.** Over every field,
-`g P_J g⁻¹ = P_K` holds exactly when `J = K` and `g ∈ P_J(k)`. This is an equality of subgroup
-schemes, not just of rational points. In particular distinct labels give non-conjugate
-parabolics, and each `P_J` is its own pointwise normalizer.
+*Conjugate standard parabolics are equal.* Over every field, $`g P_J g^{-1} = P_K` holds exactly
+when $`J = K` and $`g \in P_J(k)`. This is an equality of subgroup schemes, not just of rational
+points. In particular distinct labels give non-conjugate parabolics, and each $`P_J` is its own
+pointwise normalizer.
 
-**Every parabolic is conjugate to exactly one standard parabolic.** Over an algebraically
-closed field, a closed subgroup scheme of `GLₙ₊₁` is parabolic exactly when it is conjugate to
-some `P_J`, and the label `J` is then unique. Its **type** `GeneralLinear.parabolicType I` is
-this label. The type is invariant under conjugation and, among parabolic subgroups, two have the
-same type exactly when they are conjugate, so `J ↦ P_J` is a bijection from the subsets of
-`Fin n` to the conjugacy classes of parabolic subgroups.
+*Every parabolic is conjugate to exactly one standard parabolic.* Over an algebraically closed
+field, a closed subgroup scheme of $`\operatorname{GL}_{n+1}` is parabolic exactly when it is
+conjugate to some $`P_J`, and the label $`J` is then unique. Its *type*
+{forward}`TauCeti.GeneralLinear.parabolicType` of $`I` is this label. The type is invariant under
+conjugation and, among parabolic subgroups, two have the same type exactly when they are conjugate,
+so $`J \mapsto P_J` is a bijection from the subsets of {forward_lean}`Fin n` to the conjugacy
+classes of parabolic subgroups.
 
-Uniqueness follows from the abstract statement `TitsSystem.conj_standardParabolic_eq_iff` for
-the general-linear Tits system, whose standard parabolics are the rational points of the `P_J`
-(`GeneralLinear.standardParabolic_weightParabolicSimple`). Existence conjugates a parabolic over
-the upper-triangular Borel subgroup and applies the classification of reduced closed subgroups
-containing it, `GeneralLinear.exists_unique_standardWeight_eq`.
+Uniqueness follows from the abstract statement
+{name (full := TauCeti.TitsSystem.conj_standardParabolic_eq_iff)}`TitsSystem.conj_standardParabolic_eq_iff`
+for the general-linear Tits system, whose standard parabolics are the rational points of the $`P_J`
+({name (full := TauCeti.GeneralLinear.standardParabolic_weightParabolicSimple)}`GeneralLinear.standardParabolic_weightParabolicSimple`).
+Existence conjugates a parabolic over the upper-triangular Borel subgroup and applies the
+classification of reduced closed subgroups containing it,
+{name (full := TauCeti.GeneralLinear.exists_unique_standardWeight_eq)}`GeneralLinear.exists_unique_standardWeight_eq`.
 
 ## Main declarations
 
-All declarations below are in the `TauCeti.GeneralLinear` namespace.
+All declarations below are in the TauCeti.GeneralLinear namespace.
 
-* `conjugate_weightParabolicDefiningHopfIdeal_standardWeight_eq_iff`: `g P_J g⁻¹ = P_K` exactly
-  when `J = K` and `g ∈ P_J(k)`.
-* `isParabolicOverAlgClosed_iff_exists_conjugate_standardWeight_eq`: the parabolic subgroups
-  are the conjugates of the standard block parabolics.
-* `exists_unique_conjugate_standardWeight_eq`: a parabolic subgroup is conjugate to exactly one
-  standard block parabolic.
-* `parabolicType`: the label of the standard block parabolic conjugate to a closed subgroup.
-* `parabolicType_conjugate`, `parabolicType_eq_iff` and
-  `exists_conjugate_eq_iff_parabolicType_eq`: the type is a complete conjugacy invariant of
-  parabolic subgroups.
-* `parabolicConjugacyClassEquiv`: the bijection `J ↦ P_J` from the subsets of `Fin n` to the
-  conjugacy classes of parabolic subgroups, with inverse the type.
+* {forward (full := TauCeti.GeneralLinear.conjugate_weightParabolicDefiningHopfIdeal_standardWeight_eq_iff)}`conjugate_weightParabolicDefiningHopfIdeal_standardWeight_eq_iff`:
+  $`g P_J g^{-1} = P_K` exactly when $`J = K` and $`g \in P_J(k)`.
+* {forward (full := TauCeti.GeneralLinear.isParabolicOverAlgClosed_iff_exists_conjugate_standardWeight_eq)}`isParabolicOverAlgClosed_iff_exists_conjugate_standardWeight_eq`:
+  the parabolic subgroups are the conjugates of the standard block parabolics.
+* {forward (full := TauCeti.GeneralLinear.exists_unique_conjugate_standardWeight_eq)}`exists_unique_conjugate_standardWeight_eq`:
+  a parabolic subgroup is conjugate to exactly one standard block parabolic.
+* {forward (full := TauCeti.GeneralLinear.parabolicType)}`parabolicType`: the label of the standard
+  block parabolic conjugate to a closed subgroup.
+* {forward (full := TauCeti.GeneralLinear.parabolicType_conjugate)}`parabolicType_conjugate`,
+  {forward (full := TauCeti.GeneralLinear.parabolicType_eq_iff)}`parabolicType_eq_iff` and
+  {forward (full := TauCeti.GeneralLinear.exists_conjugate_eq_iff_parabolicType_eq)}`exists_conjugate_eq_iff_parabolicType_eq`:
+  the type is a complete conjugacy invariant of parabolic subgroups.
+* {forward (full := TauCeti.GeneralLinear.parabolicConjugacyClassEquiv)}`parabolicConjugacyClassEquiv`:
+  the bijection $`J \mapsto P_J` from the subsets of {forward_lean}`Fin n` to the conjugacy classes
+  of parabolic subgroups, with inverse the type.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, GTM 21, §29.3 and §30.1.
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 21.91.
-* N. Bourbaki, *Groupes et algèbres de Lie*, Ch. IV, §2, nos. 5–6.
+* J. E. Humphreys, _Linear Algebraic Groups_, GTM 21, §29.3 and §30.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 21.91.
+* N. Bourbaki, _Groupes et algèbres de Lie_, Ch. IV, §2, nos. 5–6.
 -/
 
 public section
@@ -75,10 +85,10 @@ universe u
 
 variable {k : Type u} [Field k] {n : ℕ}
 
-/-- **Conjugate standard block parabolics of `GLₙ₊₁` are equal.** Over every field,
-conjugation by a rational point `g` carries `P_J` onto `P_K` exactly when `J = K`
-and `g` is a rational point of `P_J`. With `HopfIdeal.conjugate` cutting out `g P g⁻¹`, this is
-an equality of closed subgroup schemes. -/
+/-- *Conjugate standard block parabolics of $`\operatorname{GL}_{n+1}` are equal.* Over every field,
+conjugation by a rational point {lean}`g` carries $`P_J` onto $`P_K` exactly when $`J = K` and
+{lean}`g` is a rational point of $`P_J`. With {name}`HopfIdeal.conjugate` cutting out $`g P g^{-1}`,
+this is an equality of closed subgroup schemes. -/
 theorem conjugate_weightParabolicDefiningHopfIdeal_standardWeight_eq_iff
     (J K : Finset (Fin n)) (g : WithConv (coordinateHopfAlgebra k (n + 1) →ₐ[k] k)) :
     (weightParabolicDefiningHopfIdeal k (standardWeight J)).conjugate g =
@@ -134,10 +144,10 @@ section AlgClosed
 
 variable [IsAlgClosed k]
 
-/-- **The parabolic subgroups of `GLₙ₊₁` are the conjugates of the standard block
-parabolics.** Over an algebraically closed field, a closed subgroup scheme of `GLₙ₊₁` is
-parabolic exactly when some rational point conjugates a standard block parabolic `P_J` onto
-it. -/
+/-- *The parabolic subgroups of $`\operatorname{GL}_{n+1}` are the conjugates of the standard block
+parabolics.* Over an algebraically closed field, a closed subgroup scheme of
+$`\operatorname{GL}_{n+1}` is parabolic exactly when some rational point conjugates a standard block
+parabolic $`P_J` onto it. -/
 theorem isParabolicOverAlgClosed_iff_exists_conjugate_standardWeight_eq
     (I : HopfIdeal k (coordinateHopfAlgebra k (n + 1))) :
     HopfIdeal.IsParabolicOverAlgClosed k
@@ -159,9 +169,9 @@ theorem isParabolicOverAlgClosed_iff_exists_conjugate_standardWeight_eq
   · rintro ⟨J, g, rfl⟩
     exact (isParabolicOverAlgClosed_weightParabolicDefiningHopfIdeal k _).conjugate g
 
-/-- **Every parabolic subgroup of `GLₙ₊₁` is conjugate to exactly one standard block
-parabolic.** Over an algebraically closed field, the label `J` of a standard block parabolic
-`P_J` conjugate to a parabolic subgroup is unique. -/
+/-- *Every parabolic subgroup of $`\operatorname{GL}_{n+1}` is conjugate to exactly one standard
+block parabolic.* Over an algebraically closed field, the label $`J` of a standard block parabolic
+$`P_J` conjugate to a parabolic subgroup is unique. -/
 theorem exists_unique_conjugate_standardWeight_eq
     {I : HopfIdeal k (coordinateHopfAlgebra k (n + 1))}
     (hI : HopfIdeal.IsParabolicOverAlgClosed k
@@ -177,12 +187,12 @@ end AlgClosed
 section ParabolicType
 
 open Classical in
-/-- The **type** of a closed subgroup scheme `I` of `GLₙ₊₁`: the label `J` of a standard block
-parabolic `P_J` that some rational point conjugates onto `I`. Over every field
-this label is unique (`parabolicType_conjugate_standardWeight`), and over an
-algebraically closed field such a label exists exactly when `I` is parabolic
-(`isParabolicOverAlgClosed_iff_exists_conjugate_standardWeight_eq`). When no such label exists,
-the type is `∅` by convention. -/
+/-- The *type* of a closed subgroup scheme {lean}`I` of $`\operatorname{GL}_{n+1}`: the label $`J`
+of a standard block parabolic $`P_J` that some rational point conjugates onto {lean}`I`. Over every
+field this label is unique ({forward}`parabolicType_conjugate_standardWeight`), and over an
+algebraically closed field such a label exists exactly when {lean}`I` is parabolic
+({name}`isParabolicOverAlgClosed_iff_exists_conjugate_standardWeight_eq`). When no such label
+exists, the type is {lean}`(∅ : Finset (Fin n))` by convention. -/
 noncomputable def parabolicType (I : HopfIdeal k (coordinateHopfAlgebra k (n + 1))) :
     Finset (Fin n) :=
   if h : ∃ J : Finset (Fin n), ∃ g : WithConv (coordinateHopfAlgebra k (n + 1) →ₐ[k] k),
@@ -190,7 +200,7 @@ noncomputable def parabolicType (I : HopfIdeal k (coordinateHopfAlgebra k (n + 1
     h.choose
   else ∅
 
-/-- The type of a conjugate of the standard block parabolic `P_J` is `J`. -/
+/-- The type of a conjugate of the standard block parabolic $`P_J` is {lean}`J`. -/
 theorem parabolicType_conjugate_standardWeight (J : Finset (Fin n))
     (g : WithConv (coordinateHopfAlgebra k (n + 1) →ₐ[k] k)) :
     parabolicType ((weightParabolicDefiningHopfIdeal k (standardWeight J)).conjugate g) = J := by
@@ -201,13 +211,13 @@ theorem parabolicType_conjugate_standardWeight (J : Finset (Fin n))
   obtain ⟨h', hh'⟩ := h.choose_spec
   exact eq_of_conjugate_standardWeight_eq_conjugate hh'
 
-/-- The type of the standard block parabolic `P_J` is `J`. -/
+/-- The type of the standard block parabolic $`P_J` is {lean}`J`. -/
 @[simp]
 theorem parabolicType_standardWeight (J : Finset (Fin n)) :
     parabolicType (weightParabolicDefiningHopfIdeal k (standardWeight J)) = J := by
   simpa only [HopfIdeal.conjugate_one] using parabolicType_conjugate_standardWeight J 1
 
-/-- **The type is invariant under conjugation** by rational points. This holds for every
+/-- *The type is invariant under conjugation* by rational points. This holds for every
 closed subgroup scheme, parabolic or not. -/
 @[simp]
 theorem parabolicType_conjugate (I : HopfIdeal k (coordinateHopfAlgebra k (n + 1)))
@@ -226,7 +236,8 @@ theorem parabolicType_conjugate (I : HopfIdeal k (coordinateHopfAlgebra k (n + 1
 
 variable [IsAlgClosed k]
 
-/-- A parabolic subgroup of `GLₙ₊₁` is conjugate to the standard block parabolic of its type. -/
+/-- A parabolic subgroup of $`\operatorname{GL}_{n+1}` is conjugate to the standard block parabolic
+of its type. -/
 theorem exists_conjugate_standardWeight_parabolicType_eq
     {I : HopfIdeal k (coordinateHopfAlgebra k (n + 1))}
     (hI : HopfIdeal.IsParabolicOverAlgClosed k
@@ -236,8 +247,8 @@ theorem exists_conjugate_standardWeight_parabolicType_eq
   obtain ⟨J, g, rfl⟩ := (isParabolicOverAlgClosed_iff_exists_conjugate_standardWeight_eq I).mp hI
   exact ⟨g, by rw [parabolicType_conjugate_standardWeight]⟩
 
-/-- The type of a parabolic subgroup of `GLₙ₊₁` is `J` exactly when the subgroup is conjugate
-to the standard block parabolic `P_J`. -/
+/-- The type of a parabolic subgroup of $`\operatorname{GL}_{n+1}` is {lean}`J` exactly when the
+subgroup is conjugate to the standard block parabolic $`P_J`. -/
 theorem parabolicType_eq_iff {I : HopfIdeal k (coordinateHopfAlgebra k (n + 1))}
     (hI : HopfIdeal.IsParabolicOverAlgClosed k
       (FiniteTypeCommHopfAlgCat.of k (coordinateHopfAlgebra k (n + 1))) I)
@@ -248,7 +259,8 @@ theorem parabolicType_eq_iff {I : HopfIdeal k (coordinateHopfAlgebra k (n + 1))}
   rintro ⟨g, rfl⟩
   exact parabolicType_conjugate_standardWeight J g
 
-/-- **Parabolic subgroups of `GLₙ₊₁` are conjugate exactly when they have the same type.** -/
+/-- *Parabolic subgroups of $`\operatorname{GL}_{n+1}` are conjugate exactly when they have the same
+type.* -/
 theorem exists_conjugate_eq_iff_parabolicType_eq
     {I I' : HopfIdeal k (coordinateHopfAlgebra k (n + 1))}
     (hI : HopfIdeal.IsParabolicOverAlgClosed k
@@ -264,10 +276,11 @@ theorem exists_conjugate_eq_iff_parabolicType_eq
   rw [← hg, ← hg', hII', ← HopfIdeal.conjugate_mul, mul_assoc, inv_mul_cancel, mul_one]
 
 variable (k n) in
-/-- **Conjugacy classes of parabolic subgroups of `GLₙ₊₁` are labelled by subsets of
-`Fin n`.** Over an algebraically closed field, `J ↦ P_J` is a bijection from the subsets of the
-adjacent coordinate pairs to the orbits, under conjugation by rational points, of the parabolic
-subgroup schemes of `GLₙ₊₁`. The inverse sends a conjugacy class to its type. -/
+/-- *Conjugacy classes of parabolic subgroups of $`\operatorname{GL}_{n+1}` are labelled by subsets
+of {lean}`Fin n`.* Over an algebraically closed field, $`J \mapsto P_J` is a bijection from the
+subsets of the adjacent coordinate pairs to the orbits, under conjugation by rational points, of the
+parabolic subgroup schemes of $`\operatorname{GL}_{n+1}`. The inverse sends a conjugacy class to its
+type. -/
 noncomputable def parabolicConjugacyClassEquiv :
     Finset (Fin n) ≃
       {O : MulAction.orbitRel.Quotient (WithConv (coordinateHopfAlgebra k (n + 1) →ₐ[k] k))
@@ -291,7 +304,8 @@ noncomputable def parabolicConjugacyClassEquiv :
     rw [hg] at hP
     exact Subtype.ext (Quotient.sound' ⟨g⁻¹, (HopfIdeal.smul_eq_conjugate _ _).trans hP⟩)
 
-/-- The conjugacy class labelled by `J` is the class of the standard block parabolic `P_J`. -/
+/-- The conjugacy class labelled by {lean}`J` is the class of the standard block parabolic $`P_J`.
+-/
 @[simp]
 theorem coe_parabolicConjugacyClassEquiv_apply (J : Finset (Fin n)) :
     (parabolicConjugacyClassEquiv k n J :

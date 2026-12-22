@@ -8,28 +8,34 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Polynomial.Basic
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.StandardComodule
 public import TauCeti.Algebra.AlgebraicGroup.MatrixMonoid.StandardComodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Polynomial representations of `GLₙ` as actions of matrices
+# Polynomial representations of $`\operatorname{GL}_n` as actions of matrices
 
-The polynomial coordinates `R[Xᵢⱼ]` include into the coordinate Hopf algebra `R[Xᵢⱼ, 1 / det]` of
-`GLₙ` (`TauCeti.GeneralLinear.polynomialCoordinateBialgHom`); on points this is the inclusion of
+The polynomial coordinates $`R[X_{ij}]` include into the coordinate Hopf algebra
+$`R[X_{ij}, 1 / \det]` of $`\operatorname{GL}_n`
+({name}`TauCeti.GeneralLinear.polynomialCoordinateBialgHom`); on points this is the inclusion of
 invertible matrices among all matrices
-(`TauCeti.GeneralLinear.pointToMatrix_comp_polynomialCoordinateBialgHom`). Consequently, when the
-coaction of a rational `GLₙ`-module extends to the matrix monoid, a point of `GLₙ` acts through
-the extended action of its invertible matrix
-(`TauCeti.GeneralLinear.endOfPoint_eq_matrixRepresentation`): the polynomial representation is
-the restriction to `GLₙ` of an action of all matrices, over every commutative value algebra.
+({forward}`TauCeti.GeneralLinear.pointToMatrix_comp_polynomialCoordinateBialgHom`). Consequently,
+when the coaction of a rational $`\operatorname{GL}_n`-module extends to the matrix monoid, a point
+of $`\operatorname{GL}_n` acts through the extended action of its invertible matrix
+({forward}`TauCeti.GeneralLinear.endOfPoint_eq_matrixRepresentation`): the polynomial representation
+is the restriction to $`\operatorname{GL}_n` of an action of all matrices, over every commutative
+value algebra.
 
-The standard representation of `GLₙ` on `Rⁿ` is polynomial: it is the corestriction of the standard
-representation of the matrix monoid (`TauCeti.GeneralLinear.corestrict_standardComodule`), and
-this is its unique extension (`TauCeti.GeneralLinear.existsUnique_matrixMonoidComodule_standard`).
-This holds over every commutative ring, including `n = 0`.
+The standard representation of $`\operatorname{GL}_n` on $`R^n` is polynomial: it is the
+corestriction of the standard representation of the matrix monoid
+({forward}`TauCeti.GeneralLinear.corestrict_standardComodule`), and this is its unique extension
+({forward}`TauCeti.GeneralLinear.existsUnique_matrixMonoidComodule_standard`). This holds over every
+commutative ring, including $`n = 0`.
 
 ## References
 
-* J. A. Green, *Polynomial Representations of GLₙ*, §§1–2.
-* J. S. Milne, *Algebraic Groups* (2017), §4.a.
+* J. A. Green, _Polynomial Representations of GLₙ_, §§1–2.
+* J. S. Milne, _Algebraic Groups_ (2017), §4.a.
 -/
 
 public section
@@ -43,8 +49,8 @@ universe u
 
 variable {R : Type u} [CommRing R] {n : ℕ}
 
-/-- The matrix of a point of `GLₙ`, viewed as a point of the matrix monoid through the polynomial
-coordinates, is the invertible matrix that the point names. -/
+/-- The matrix of a point of $`\operatorname{GL}_n`, viewed as a point of the matrix monoid through
+the polynomial coordinates, is the invertible matrix that the point names. -/
 @[simp]
 theorem pointToMatrix_comp_polynomialCoordinateBialgHom {A : Type*} [CommRing A] [Algebra R A]
     (g : coordinateHopfAlgebra R n →ₐ[R] A) :
@@ -53,9 +59,10 @@ theorem pointToMatrix_comp_polynomialCoordinateBialgHom {A : Type*} [CommRing A]
   ext i j
   simp [pointToGeneralLinear_apply]
 
-/-- **A polynomial representation is the restriction of an action of all matrices.** If the
-coaction of a rational `GLₙ`-module `M` extends to the matrix monoid through `σ`, then a point of
-`GLₙ` acts on `A ⊗[R] M` as its invertible matrix acts through the extended action. -/
+/-- *A polynomial representation is the restriction of an action of all matrices.* If the coaction
+of a rational $`\operatorname{GL}_n`-module {lean}`M` extends to the matrix monoid through
+{lean}`σ`, then a point of $`\operatorname{GL}_n` acts on $`A \otimes_{R} M` as its invertible
+matrix acts through the extended action. -/
 theorem endOfPoint_eq_matrixRepresentation
     (M : Type*) [AddCommMonoid M] [Module R M] [Comodule R (coordinateHopfAlgebra R n) M]
     (σ : Comodule R (MatrixMonoid.coordinateBialgebra R (Fin n)) M)
@@ -72,8 +79,8 @@ theorem endOfPoint_eq_matrixRepresentation
 
 variable (R n)
 
-/-- The standard matrix-monoid coaction, pushed into the coordinates of `GLₙ`, is the standard
-coaction of `GLₙ`. -/
+/-- The standard matrix-monoid coaction, pushed into the coordinates of $`\operatorname{GL}_n`, is
+the standard coaction of $`\operatorname{GL}_n`. -/
 theorem lTensor_polynomialCoordinateBialgHom_comp_standardComodule_coact :
     (polynomialCoordinateBialgHom R n).toCoalgHom.toLinearMap.lTensor (Fin n → R) ∘ₗ
         (MatrixMonoid.standardComodule R (Fin n)).coact =
@@ -84,8 +91,9 @@ theorem lTensor_polynomialCoordinateBialgHom_comp_standardComodule_coact :
     MatrixMonoid.standardComodule_coact_single, standardCoact_apply_basisFun]
   simp
 
-/-- **The standard representation of `GLₙ` is polynomial**: it is the corestriction of the
-standard representation of the matrix monoid along the inclusion of polynomial coordinates. -/
+/-- *The standard representation of $`\operatorname{GL}_n` is polynomial*: it is the corestriction
+of the standard representation of the matrix monoid along the inclusion of polynomial coordinates.
+-/
 theorem corestrict_standardComodule :
     (letI := MatrixMonoid.standardComodule R (Fin n);
       Comodule.Corestrict (polynomialCoordinateBialgHom R n).toCoalgHom) =
@@ -94,8 +102,8 @@ theorem corestrict_standardComodule :
   exact CoalgHom.corestrict_eq_of_factor _ (MatrixMonoid.standardComodule R (Fin n))
     (lTensor_polynomialCoordinateBialgHom_comp_standardComodule_coact R n)
 
-/-- The standard coaction of `GLₙ` extends uniquely to the matrix monoid, and the extension is the
-standard coaction of the matrix monoid. -/
+/-- The standard coaction of $`\operatorname{GL}_n` extends uniquely to the matrix monoid, and the
+extension is the standard coaction of the matrix monoid. -/
 theorem existsUnique_matrixMonoidComodule_standard :
     ∃! σ : Comodule R (MatrixMonoid.coordinateBialgebra R (Fin n)) (Fin n → R),
       (polynomialCoordinateBialgHom R n).toCoalgHom.toLinearMap.lTensor (Fin n → R) ∘ₗ

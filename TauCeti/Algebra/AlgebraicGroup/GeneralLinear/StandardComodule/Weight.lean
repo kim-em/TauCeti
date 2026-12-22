@@ -8,17 +8,20 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Weight
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.DiagonalTorus.Basic
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.StandardComodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weights of the standard representation of `GL_n`
+# Weights of the standard representation of $`\operatorname{GL}_n`
 
-The diagonal torus of `GL_n` acts on the standard basis vector `e_l` of `kⁿ` through its `l`-th
-coordinate character: `e_l` lies in the weight space of the character `e_l`.
+The diagonal torus of $`\operatorname{GL}_n` acts on the standard basis vector $`e_l` of $`k^n`
+through its $`l`-th coordinate character: $`e_l` lies in the weight space of the character $`e_l`.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.single_mem_weightSpace_diagonalTorus`: the standard basis vector `e_l`
-  has the diagonal-torus weight `e_l`.
+* {forward}`TauCeti.GeneralLinear.single_mem_weightSpace_diagonalTorus`: the standard basis vector
+  $`e_l` has the diagonal-torus weight $`e_l`.
 -/
 
 public section
@@ -31,7 +34,7 @@ variable {k : Type u} [CommRing k] {n : ℕ}
 
 attribute [local instance] standardComodule
 
-/-- The standard basis vector `e_l` of `kⁿ` has the diagonal-torus weight `e_l`. -/
+/-- The standard basis vector $`e_l` of $`k^n` has the diagonal-torus weight $`e_l`. -/
 theorem single_mem_weightSpace_diagonalTorus (l : Fin n) :
     (Pi.single l 1 : Fin n → k) ∈ DiagonalizableGroup.weightSpace (Fin n → k)
       (diagonalTorusCoordinateMap (R := k) (N := n)).hom.toCoalgHom

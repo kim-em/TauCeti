@@ -9,42 +9,50 @@ public import Mathlib.GroupTheory.FreeGroup.Basic
 public import TauCeti.Algebra.AlgebraicGroup.FunctorOfPoints
 public import TauCeti.RingTheory.PiTensorProduct.Equiv
 public import TauCeti.RingTheory.PiTensorProduct.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluation of words on powers of an affine group
 
-Let `B` be a commutative Hopf algebra over `R`, so that `B` represents an affine group `H`.
-A word in the free group on `I` evaluates on a tuple of points of `H` indexed by `I`. The
-universal tuple lives on the tensor power `⨂[R] _ : I, B`: its `i`-th point is the inclusion of
-`B` in the `i`-th factor. For finite `I`, the algebra maps from this tensor power to `A` are the
-`I`-indexed families of `A`-points of `H`. Evaluating a family of words `w : J → FreeGroup I`
-on the universal tuple gives one `⨂[R] _ : I, B`-point of `H` for each `j : J`, hence an
-algebra map `⨂[R] _ : J, B → ⨂[R] _ : I, B`. On points it sends a tuple `(g_i)` to the tuple
-of values `(w_j (g))`. In general it is not a map of Hopf algebras.
+Let $`B` be a commutative Hopf algebra over $`R`, so that $`B` represents an affine group $`H`. A
+word in the free group on $`I` evaluates on a tuple of points of $`H` indexed by $`I`. The universal
+tuple lives on the tensor power $`\bigotimes_{R,\, i : I} B`: its $`i`-th point is the inclusion of
+$`B` in the $`i`-th factor. For finite $`I`, the algebra maps from this tensor power to $`A` are the
+$`I`-indexed families of $`A`-points of $`H`. Evaluating a family of words
+$`w : J \to \operatorname{FreeGroup}(I)` on the universal tuple gives one
+$`\bigotimes_{R,\, i : I} B`-point of $`H` for each $`j : J`, hence an algebra map
+$`\bigotimes_{R,\, j : J} B \to \bigotimes_{R,\, i : I} B`. On points it sends a tuple $`(g_i)` to
+the tuple of values $`(w_j (g))`. In general it is not a map of Hopf algebras.
 
 ## Main definitions
 
-* `TauCeti.HopfAlgebra.universalWordPoint`: the evaluation of a word on the universal tuple of
-  points, as a group homomorphism.
-* `TauCeti.HopfAlgebra.wordEvalAlgHom`: the algebra map induced by a finite family of words.
+* {forward}`TauCeti.HopfAlgebra.universalWordPoint`: the evaluation of a word on the universal tuple
+  of points, as a group homomorphism.
+* {forward}`TauCeti.HopfAlgebra.wordEvalAlgHom`: the algebra map induced by a finite family of
+  words.
 
 ## Main results
 
-* `TauCeti.HopfAlgebra.wordEvalAlgHom_tprod`: the value of `wordEvalAlgHom` on a pure tensor.
-* `TauCeti.HopfAlgebra.wordEvalAlgHom_comp_singleAlgHom`: the restriction of `wordEvalAlgHom`
-  to the `j`-th factor is the evaluation of the `j`-th word.
-* `TauCeti.HopfAlgebra.comp_wordEvalAlgHom_comp_singleAlgHom`: after an algebra map `g` out
-  of the tensor power, the `j`-th factor of the result is the `j`-th word evaluated on the
-  tuple of points given by `g`.
-* `TauCeti.HopfAlgebra.universalWordPoint_lift`: evaluation of a substituted word.
-* `TauCeti.HopfAlgebra.wordEvalAlgHom_of_eq_id`: the family of generators gives the identity.
-* `TauCeti.HopfAlgebra.wordEvalAlgHom_comp_wordEvalAlgHom`: composition of word maps is the word
-  map of the substituted words.
-* `TauCeti.HopfAlgebra.wordEvalAlgHom_of_isEmpty`: the empty family gives the unit map.
+* {forward}`TauCeti.HopfAlgebra.wordEvalAlgHom_tprod`: the value of
+  {forward (full := TauCeti.HopfAlgebra.wordEvalAlgHom)}`wordEvalAlgHom` on a pure tensor.
+* {forward}`TauCeti.HopfAlgebra.wordEvalAlgHom_comp_singleAlgHom`: the restriction of
+  {forward (full := TauCeti.HopfAlgebra.wordEvalAlgHom)}`wordEvalAlgHom` to the $`j`-th factor is
+  the evaluation of the $`j`-th word.
+* {forward}`TauCeti.HopfAlgebra.comp_wordEvalAlgHom_comp_singleAlgHom`: after an algebra map $`g`
+  out of the tensor power, the $`j`-th factor of the result is the $`j`-th word evaluated on the
+  tuple of points given by $`g`.
+* {forward}`TauCeti.HopfAlgebra.universalWordPoint_lift`: evaluation of a substituted word.
+* {forward}`TauCeti.HopfAlgebra.wordEvalAlgHom_of_eq_id`: the family of generators gives the
+  identity.
+* {forward}`TauCeti.HopfAlgebra.wordEvalAlgHom_comp_wordEvalAlgHom`: composition of word maps is the
+  word map of the substituted words.
+* {forward}`TauCeti.HopfAlgebra.wordEvalAlgHom_of_isEmpty`: the empty family gives the unit map.
 
 ## References
 
-L. Fargues and P. Scholze, *Geometrization of the local Langlands correspondence*,
+L. Fargues and P. Scholze, _Geometrization of the local Langlands correspondence_,
 arXiv:2102.13459 (2021), Section VIII.3.
 -/
 
@@ -60,9 +68,9 @@ namespace HopfAlgebra
 variable (R B : Type*) [CommSemiring R] [CommSemiring B] [_root_.HopfAlgebra R B]
   {I J K : Type*} [DecidableEq I]
 
-/-- The evaluation of a word of the free group on `I` on the universal tuple of points of the
-affine group represented by `B`. The `i`-th point of the universal tuple is the inclusion of
-`B` in the `i`-th factor of `⨂[R] _ : I, B`. -/
+/-- The evaluation of a word of the free group on {lean}`I` on the universal tuple of points of the
+affine group represented by {lean}`B`. The $`i`-th point of the universal tuple is the inclusion of
+{lean}`B` in the $`i`-th factor of {lean}`⨂[R] _ : I, B`. -/
 noncomputable def universalWordPoint :
     FreeGroup I →* WithConv (B →ₐ[R] (⨂[R] _i : I, B)) :=
   FreeGroup.lift fun i ↦ toConv (singleAlgHom (R := R) (A := fun _ : I ↦ B) i)
@@ -85,8 +93,8 @@ theorem universalWordPoint_lift (w : J → FreeGroup I) (x : FreeGroup J) :
   exact FreeGroup.lift_unique ((universalWordPoint R B).comp (FreeGroup.lift w)) fun j ↦ by
     rw [MonoidHom.comp_apply, FreeGroup.lift_apply_of]
 
-/-- Change of the value algebra along `g` sends the evaluation of a word on the universal tuple
-to the evaluation of the word on the tuple of points given by `g`. -/
+/-- Change of the value algebra along {lean}`g` sends the evaluation of a word on the universal
+tuple to the evaluation of the word on the tuple of points given by {lean}`g`. -/
 @[simp↓]
 theorem mapValue_universalWordPoint {A : Type*} [CommSemiring A] [Algebra R A]
     (g : (⨂[R] _i : I, B) →ₐ[R] A) (x : FreeGroup I) :
@@ -99,15 +107,15 @@ theorem mapValue_universalWordPoint {A : Type*} [CommSemiring A] [Algebra R A]
         WithConv.ofConv_toConv]
 
 variable (R B) in
-/-- The algebra map `⨂[R] _ : J, B → ⨂[R] _ : I, B` induced by a finite family of words `w` in
-the free group on `I`. Its `j`-th component is the evaluation of `w j` on the universal tuple of
-points. -/
+/-- The algebra map {lean}`⨂[R] _ : J, B → ⨂[R] _ : I, B` induced by a finite family of words
+{lean}`w` in the free group on {lean}`I`. Its $`j`-th component is the evaluation of $`w(j)` on the
+universal tuple of points. -/
 noncomputable def wordEvalAlgHom [Fintype J] (w : J → FreeGroup I) :
     (⨂[R] _j : J, B) →ₐ[R] (⨂[R] _i : I, B) :=
   productMap fun j ↦ (universalWordPoint R B (w j)).ofConv
 
-/-- The value of `wordEvalAlgHom` on a pure tensor is the product of the values of the words on the
-factors. -/
+/-- The value of {name}`wordEvalAlgHom` on a pure tensor is the product of the values of the words
+on the factors. -/
 @[simp]
 theorem wordEvalAlgHom_tprod [Fintype J] (w : J → FreeGroup I) (b : J → B) :
     wordEvalAlgHom R B w (tprod R b) = ∏ j, (universalWordPoint R B (w j)).ofConv (b j) :=
@@ -117,26 +125,26 @@ section Eval
 
 variable [DecidableEq J] [Fintype J]
 
-/-- The restriction of `wordEvalAlgHom` to the `j`-th factor is the evaluation of the `j`-th
-word on the universal tuple. -/
+/-- The restriction of {name}`wordEvalAlgHom` to the {lean}`j`-th factor is the evaluation of the
+{lean}`j`-th word on the universal tuple. -/
 @[simp]
 theorem wordEvalAlgHom_comp_singleAlgHom (w : J → FreeGroup I) (j : J) :
     (wordEvalAlgHom R B w).comp (singleAlgHom (R := R) (A := fun _ : J ↦ B) j) =
       (universalWordPoint R B (w j)).ofConv :=
   productMap_comp_singleAlgHom _ j
 
-/-- The value of `wordEvalAlgHom` on the `j`-th factor is the evaluation of the `j`-th word on
-the universal tuple. -/
+/-- The value of {name}`wordEvalAlgHom` on the {lean}`j`-th factor is the evaluation of the
+{lean}`j`-th word on the universal tuple. -/
 @[simp↓]
 theorem wordEvalAlgHom_apply_singleAlgHom (w : J → FreeGroup I) (j : J) (b : B) :
     wordEvalAlgHom R B w (singleAlgHom (R := R) (A := fun _ : J ↦ B) j b) =
       (universalWordPoint R B (w j)).ofConv b := by
   rw [← AlgHom.comp_apply, wordEvalAlgHom_comp_singleAlgHom]
 
-/-- For an algebra map `g` out of the tensor power `⨂[R] _ : I, B`, the `j`-th factor of
-`g ∘ wordEvalAlgHom w` is the `j`-th word evaluated on the tuple of points
-`i ↦ g ∘ singleAlgHom i`. So `wordEvalAlgHom w` sends a tuple of points to the tuple of the
-values of the words. -/
+/-- For an algebra map {lean}`g` out of the tensor power {lean}`⨂[R] _ : I, B`, the {lean}`j`-th
+factor of $`g \circ \operatorname{wordEvalAlgHom}(w)` is the {lean}`j`-th word evaluated on the
+tuple of points {lean}`fun i ↦ g.comp (singleAlgHom (R := R) (A := fun _ : I ↦ B) i)`. So
+{forward_lean}`wordEvalAlgHom w` sends a tuple of points to the tuple of the values of the words. -/
 theorem comp_wordEvalAlgHom_comp_singleAlgHom {A : Type*} [CommSemiring A] [Algebra R A]
     (g : (⨂[R] _i : I, B) →ₐ[R] A) (w : J → FreeGroup I) (j : J) :
     (g.comp (wordEvalAlgHom R B w)).comp (singleAlgHom (R := R) (A := fun _ : J ↦ B) j) =
@@ -155,10 +163,10 @@ theorem wordEvalAlgHom_of_eq_id :
     rw [wordEvalAlgHom_comp_singleAlgHom, universalWordPoint_of, WithConv.ofConv_toConv,
       AlgHom.id_comp]
 
-/-- Composition of word maps is the word map of the substituted words: the words `v k` in the
-free group on `J` are rewritten by substituting `w j` for each letter `j`. The decidable equality
-of `J` is necessary to form `wordEvalAlgHom R B v`, because the words `v k` have their letters
-in `J`. -/
+/-- Composition of word maps is the word map of the substituted words: the words $`v(k)` in the free
+group on {lean}`J` are rewritten by substituting $`w(j)` for each letter $`j`. The decidable
+equality of {lean}`J` is necessary to form {lean}`wordEvalAlgHom R B v`, because the words $`v(k)`
+have their letters in {lean}`J`. -/
 theorem wordEvalAlgHom_comp_wordEvalAlgHom [Fintype K] (v : K → FreeGroup J)
     (w : J → FreeGroup I) :
     (wordEvalAlgHom R B w).comp (wordEvalAlgHom R B v) =
@@ -174,7 +182,7 @@ theorem wordEvalAlgHom_comp_wordEvalAlgHom [Fintype K] (v : K → FreeGroup J)
 
 omit [DecidableEq J] in
 /-- The empty family of words gives the unit map: the composite of the identification of the
-empty tensor power with `R` and the structure map of `⨂[R] _ : I, B`. -/
+empty tensor power with {lean}`R` and the structure map of {lean}`⨂[R] _ : I, B`. -/
 theorem wordEvalAlgHom_of_isEmpty [IsEmpty J] (w : J → FreeGroup I) :
     wordEvalAlgHom R B w = (Algebra.ofId R (⨂[R] _i : I, B)).comp
       (isEmptyAlgEquiv (R := R) J (fun _ : J ↦ B)).toAlgHom := by

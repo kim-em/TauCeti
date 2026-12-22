@@ -8,39 +8,44 @@ module
 public import Mathlib.GroupTheory.Commutator.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Product
 public import TauCeti.Algebra.Coalgebra.Convolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The commutator morphism in Hopf-algebra coordinates
 
-For a commutative Hopf algebra `H` over a commutative semiring `R`, this file constructs the
+For a commutative Hopf algebra $`H` over a commutative semiring $`R`, this file constructs the
 algebra morphism
 
-```text
+```
 H ⟶ H ⊗[R] H
 ```
 
-representing the group commutator `(g, h) ↦ g * h * g⁻¹ * h⁻¹`. If `i₁` and `i₂` are the
-two universal points with values in `H ⊗[R] H`, the morphism is the algebra map underlying the
-convolution point `i₁ * i₂ * i₁⁻¹ * i₂⁻¹`.
+representing the group commutator $`(g, h) \mapsto g \cdot h \cdot g^{-1} \cdot h^{-1}`. If $`i_1`
+and $`i_2` are the two universal points with values in $`H \otimes_{R} H`, the morphism is the
+algebra map underlying the convolution point $`i_1 \cdot i_2 \cdot i_1^{-1} \cdot i_2^{-1}`.
 
 The commutator is not generally a group homomorphism from the product, so this construction is an
 algebra morphism rather than a bialgebra morphism. Its kernel nevertheless determines the smallest
 closed subgroup scheme containing the image, constructed in
-`TauCeti.Algebra.AlgebraicGroup.Derived.Basic`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Derived.Basic`.
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.commutatorAlgHom`: the coordinate algebra morphism of the commutator.
-* `TauCeti.HopfAlgebra.map_comp_commutatorAlgHom`: commutators commute with a Hopf-algebra
+* {forward}`TauCeti.HopfAlgebra.commutatorAlgHom`: the coordinate algebra morphism of the
+  commutator.
+* {forward}`TauCeti.HopfAlgebra.map_comp_commutatorAlgHom`: commutators commute with a Hopf-algebra
   morphism.
-* `TauCeti.HopfAlgebra.productMap_comp_commutatorAlgHom`: evaluation at two algebra-valued points.
+* {forward}`TauCeti.HopfAlgebra.productMap_comp_commutatorAlgHom`: evaluation at two algebra-valued
+  points.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §6d.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 10.
+* J. S. Milne, _Algebraic Groups_ (2017), §6d.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 10.
 
-This is the coordinate prerequisite for the derived group `G_der`.
+This is the coordinate prerequisite for the derived group $`G_{\mathrm{der}}`.
 -/
 
 public section
@@ -56,7 +61,7 @@ variable {R : Type u} {H : Type v} [CommSemiring R] [CommSemiring H]
 variable [_root_.HopfAlgebra R H]
 
 /-- The coordinate algebra morphism of the group commutator
-`(g, h) ↦ g * h * g⁻¹ * h⁻¹`.
+$`(g, h) \mapsto g \cdot h \cdot g^{-1} \cdot h^{-1}`.
 
 The two tensor factors are the two commutator variables, in that order. -/
 noncomputable def commutatorAlgHom : H →ₐ[R] H ⊗[R] H :=
@@ -82,7 +87,7 @@ theorem toConv_commutatorAlgHom :
 variable {K : Type w} [CommSemiring K] [_root_.HopfAlgebra R K]
 
 /-- The coordinate morphism of the commutator is natural under morphisms of commutative Hopf
-algebras. This is the coordinate form of `f([g, h]) = [f(g), f(h)]`. -/
+algebras. This is the coordinate form of $`f([g, h]) = [f(g), f(h)]`. -/
 theorem map_comp_commutatorAlgHom (f : H →ₐc[R] K) :
     (Bialgebra.TensorProduct.map f f).toAlgHom.comp
         (commutatorAlgHom (R := R) (H := H)) =

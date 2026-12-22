@@ -9,42 +9,46 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Basic
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Tangent
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.InvariantDerivation
 public import TauCeti.RingTheory.Derivation.TaylorExp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant derivations of closed subgroups
 
-Let `I` be the defining Hopf ideal of a closed subgroup of an affine group. A tangent
+Let $`I` be the defining Hopf ideal of a closed subgroup of an affine group. A tangent
 vector at the identity belongs to that subgroup's Lie algebra precisely when its
-left-invariant extension preserves `I`. In that case the induced derivation on the
+left-invariant extension preserves $`I`. In that case the induced derivation on the
 quotient coordinate ring is the invariant extension of the subgroup tangent vector.
 
 The forward implication uses naturality of invariant derivations under the quotient
-bialgebra morphism. Conversely, the counit vanishes on `I`, so preservation by the
-invariant extension forces its value at the identity to vanish on `I`.
+bialgebra morphism. Conversely, the counit vanishes on $`I`, so preservation by the
+invariant extension forces its value at the identity to vanish on $`I`.
 
 This is the differential-ideal input to restricting polynomial exponential maps to
 closed unipotent subgroups. The ideal-preservation results work over arbitrary commutative
 base rings, without smoothness, reducedness, finite type, or a characteristic assumption.
 
-Over a `ℚ`-algebra, if the invariant vector field `D` of a subgroup tangent vector is locally
-nilpotent, its Taylor exponential `∑ Dⁿ / n!` therefore also preserves `I`. Polynomial subgroup
-membership is proved in
-`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.OneParameter`.
+Over a $`\mathbb{Q}`-algebra, if the invariant vector field $`D` of a subgroup tangent vector is
+locally nilpotent, its Taylor exponential $`\sum_n D^n / n!` therefore also preserves $`I`.
+Polynomial subgroup membership is proved in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.OneParameter`.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.mem_lieSubalgebra_iff_leftInvariantDerivation_mem`: a tangent vector lies in
-  the subgroup Lie algebra exactly when its invariant vector field preserves the defining ideal.
-* `TauCeti.HopfIdeal.taylorExp_leftInvariantDerivation_mem`: the Taylor exponential of the
+* {forward}`TauCeti.HopfIdeal.mem_lieSubalgebra_iff_leftInvariantDerivation_mem`: a tangent vector
+  lies in the subgroup Lie algebra exactly when its invariant vector field preserves the defining
+  ideal.
+* {forward}`TauCeti.HopfIdeal.taylorExp_leftInvariantDerivation_mem`: the Taylor exponential of the
   invariant vector field of a subgroup tangent vector preserves the defining ideal.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapters 11 and 12.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 10.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapters 11 and 12.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 10.
 
-The construction uses `TauCeti.Bialgebra.leftInvariantDerivation` and the closed-subgroup
-differential `TauCeti.HopfIdeal.quotientLieHom`.
+The construction uses {name}`TauCeti.Bialgebra.leftInvariantDerivation` and the closed-subgroup
+differential {name}`TauCeti.HopfIdeal.quotientLieHom`.
 -/
 
 public section
@@ -99,7 +103,7 @@ section Exponential
 
 variable [Algebra ℚ H]
 
-/-- **The Taylor exponential preserves closed subgroups.** If a tangent vector lies in the Lie
+/-- *The Taylor exponential preserves closed subgroups.* If a tangent vector lies in the Lie
 algebra of a closed subgroup and its invariant vector field is locally nilpotent, the Taylor
 exponential of that vector field maps the defining Hopf ideal into itself. -/
 theorem taylorExp_leftInvariantDerivation_mem (I : HopfIdeal R H)

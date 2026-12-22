@@ -7,36 +7,39 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Equiv
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal closed subgroups under base change
 
-Let `J` be the Hopf ideal cutting out a normal closed subgroup of the affine group represented
-by a commutative Hopf algebra `H`. This file proves that the extended Hopf ideal in
-`K ⊗[k] H` again cuts out a normal subgroup after an arbitrary extension of commutative base
+Let $`J` be the Hopf ideal cutting out a normal closed subgroup of the affine group represented
+by a commutative Hopf algebra $`H`. This file proves that the extended Hopf ideal in
+$`K \otimes_{k} H` again cuts out a normal subgroup after an arbitrary extension of commutative base
 rings. It also compares extension of the normal core of an ideal with the normal core after
 extension.
 
 The proof uses the pointwise characterization of normal Hopf ideals. A point of the base-changed
-group over a commutative `K`-algebra is the same point of the original group after restriction of
+group over a commutative $`K`-algebra is the same point of the original group after restriction of
 scalars, and membership in the base-changed closed subgroup is detected by that equivalence.
 Conjugation therefore carries subgroup points to subgroup points after base change.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.isNormal_baseChangeHopfIdeal`: extension of scalars preserves normal
-  Hopf ideals.
-* `TauCeti.CommHopfAlgCat.baseChangeHopfIdeal_normalCore_le`: extending the normal core of a Hopf
-  ideal is contained in the normal core of its extension.
-* `TauCeti.CommHopfAlgCat.isNormal_mapBaseChangeHopfIdeal_iff`: transport of Hopf ideals along a
-  `k`-algebra equivalence preserves and reflects normality.
-* `TauCeti.CommHopfAlgCat.mapBaseChangeHopfIdeal_normalCore`: transport of Hopf ideals along a
-  `k`-algebra equivalence commutes with taking the normal core.
+* {forward}`TauCeti.CommHopfAlgCat.isNormal_baseChangeHopfIdeal`: extension of scalars preserves
+  normal Hopf ideals.
+* {forward}`TauCeti.CommHopfAlgCat.baseChangeHopfIdeal_normalCore_le`: extending the normal core of
+  a Hopf ideal is contained in the normal core of its extension.
+* {forward}`TauCeti.CommHopfAlgCat.isNormal_mapBaseChangeHopfIdeal_iff`: transport of Hopf ideals
+  along a $`k`-algebra equivalence preserves and reflects normality.
+* {forward}`TauCeti.CommHopfAlgCat.mapBaseChangeHopfIdeal_normalCore`: transport of Hopf ideals
+  along a $`k`-algebra equivalence commutes with taking the normal core.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§2.a and 10.20.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §16.
+* J. S. Milne, _Algebraic Groups_ (2017), §§2.a and 10.20.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §16.
 
 This is base-change infrastructure for the unipotent radical. Compatibility of the radical with
 scalar extension first requires its defining normal closed subgroup to remain normal after extension
@@ -54,7 +57,7 @@ universe u v w x
 variable {k : Type u} {K : Type w} [CommRing k] [CommRing K] [Algebra k K]
 variable {H : _root_.CommHopfAlgCat.{v} k}
 
-/-- **Base change preserves normal Hopf ideals.** Equivalently, the base change of a normal
+/-- *Base change preserves normal Hopf ideals.* Equivalently, the base change of a normal
 closed subgroup of an affine group scheme is again normal. -/
 theorem isNormal_baseChangeHopfIdeal {J : HopfIdeal k H} (hJ : J.IsNormal) :
     (baseChangeHopfIdeal (K := K) J).IsNormal := by
@@ -96,7 +99,8 @@ private theorem isNormal_mapBaseChangeHopfIdeal
     (EquivLike.surjective
       (TauCeti.Bialgebra.TensorProduct.baseChangeTowerBialgEquiv k K₁ H K₂).symm)
 
-/-- Transport of Hopf ideals along a `k`-algebra equivalence preserves and reflects normality. -/
+/-- Transport of Hopf ideals along a {lean}`k`-algebra equivalence preserves and reflects normality.
+-/
 @[simp]
 theorem isNormal_mapBaseChangeHopfIdeal_iff
     {K₁ : Type w} {K₂ : Type x} [CommRing K₁] [CommRing K₂] [Algebra k K₁] [Algebra k K₂]
@@ -105,7 +109,7 @@ theorem isNormal_mapBaseChangeHopfIdeal_iff
   ⟨fun h ↦ by simpa only [mapBaseChangeHopfIdeal_symm_mapBaseChangeHopfIdeal] using
     isNormal_mapBaseChangeHopfIdeal e.symm h, isNormal_mapBaseChangeHopfIdeal e⟩
 
-/-- Transport along a `k`-algebra equivalence commutes with taking the normal core. -/
+/-- Transport along a {lean}`k`-algebra equivalence commutes with taking the normal core. -/
 @[simp]
 theorem mapBaseChangeHopfIdeal_normalCore
     {K₁ : Type w} {K₂ : Type x} [CommRing K₁] [CommRing K₂] [Algebra k K₁] [Algebra k K₂]

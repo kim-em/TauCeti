@@ -9,22 +9,26 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Subgroup
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Coordinate.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.CoordinateBaseChange
 
+set_option doc.verso true
+
 /-!
 # Base change of general-linear root subgroups
 
-The coordinate-algebra base-change isomorphisms of `GLₙ` and `𝔾ₐ` carry the scalar
-extension of the elementary root map to the elementary root map over the new ring.
-In particular, they preserve its additive parameter, with no invertibility, flatness,
-or reducedness assumption on the base extension. This compatibility is needed to
-transport normalized root subgroups between integral and field-valued constructions.
+The coordinate-algebra base-change isomorphisms of $`\operatorname{GL}_n` and $`\mathbb{G}_a` carry
+the scalar extension of the elementary root map to the elementary root map over the new ring. In
+particular, they preserve its additive parameter, with no invertibility, flatness, or reducedness
+assumption on the base extension. This compatibility is needed to transport normalized root
+subgroups between integral and field-valued constructions.
 
-The calculation uses `rootSubgroupCoordinateMap_apply_X` and the existing coordinate
-base-change isomorphisms, rather than reconstructing either morphism from points.
+The calculation uses
+{name (full := TauCeti.GeneralLinear.rootSubgroupCoordinateMap_apply_X)}`rootSubgroupCoordinateMap_apply_X`
+and the existing coordinate base-change isomorphisms, rather than reconstructing either morphism
+from points.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* J. S. Milne, *Algebraic Groups* (2017), §21, Example 21.2.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §21, Example 21.2.
 -/
 
 public section
@@ -40,7 +44,7 @@ variable (R : Type u) (K : Type max u v) [CommRing R] [CommRing K] [Algebra R K]
 variable {n : ℕ} {i j : Fin n}
 
 /-- The normalized general-linear root map commutes with scalar extension, under
-the canonical coordinate-algebra identifications of `GLₙ` and `𝔾ₐ`. -/
+the canonical coordinate-algebra identifications of $`\operatorname{GL}_n` and $`\mathbb{G}_a`. -/
 -- Supply the ring arguments explicitly when rewriting: the extension ring
 -- lives in a `max` universe, which prevents reliable global simp matching.
 @[reassoc]

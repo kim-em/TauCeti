@@ -8,56 +8,65 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.HopfIdealPoints.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Tangent.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Unipotent.Exponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Exponentials and logarithms of points of a closed subgroup of `GLₙ` in a value algebra
+# Exponentials and logarithms of points of a closed subgroup of $`\operatorname{GL}_n` in a value
+algebra
 
-Let `H` be a closed subgroup of `GLₙ` over a commutative ring `R`, cut out by a Hopf ideal `I` of
-the coordinate Hopf algebra, and let `A` be a commutative `R`-algebra containing `ℚ`. The
-`A`-valued tangent vectors of `H` at the identity form a Lie subalgebra `Lie(H)(A)` of `𝔤𝔩ₙ(A)`,
-the image of `I.lieSubalgebra (B := A)` under `TauCeti.GeneralLinear.tangentLieEquivMatrix`. This
-file proves that, for each such `A`, the finite exponential and logarithm are inverse bijections
-between the nilpotent matrices in `Lie(H)(A)` and the unipotent points of `H(A)`, and that these
-bijections commute with the entrywise maps induced by homomorphisms of value algebras.
+Let $`H` be a closed subgroup of $`\operatorname{GL}_n` over a commutative ring $`R`, cut out by a
+Hopf ideal $`I` of the coordinate Hopf algebra, and let $`A` be a commutative $`R`-algebra
+containing $`\mathbb{Q}`. The $`A`-valued tangent vectors of $`H` at the identity form a Lie
+subalgebra $`\operatorname{Lie}(H)(A)` of $`\mathfrak{gl}_n(A)`, the image of the Lie subalgebra
+{name}`TauCeti.HopfIdeal.lieSubalgebra` of $`I` with values in $`A` under
+{name}`TauCeti.GeneralLinear.tangentLieEquivMatrix`. This file
+proves that, for each such $`A`, the finite exponential and logarithm are inverse bijections between
+the nilpotent matrices in $`\operatorname{Lie}(H)(A)` and the unipotent points of $`H(A)`, and that
+these bijections commute with the entrywise maps induced by homomorphisms of value algebras.
 
-The base-ring statements of `TauCeti.GeneralLinear.nilpotentExpUnit_mem_hopfIdealPointsSubgroup_iff`
-and `TauCeti.GeneralLinear.expEquivHopfIdealPoints` are the case `A = R`. The general case is
-deduced from the former over the base ring `A`, applied to the scalar extension of `I`: that
-extension has the same matrix points and the same matrix Lie algebra as `I`
-(`TauCeti.GeneralLinear.hopfIdealPointsSubgroup_map_baseChangeHopfIdeal` and
-`TauCeti.GeneralLinear.map_tangentLieEquivMatrix_lieSubalgebra_map_baseChangeHopfIdeal`). Only the
-value algebra is assumed rational, and `H` need not be smooth, connected or reduced, so the
+The base-ring statements of
+{name}`TauCeti.GeneralLinear.nilpotentExpUnit_mem_hopfIdealPointsSubgroup_iff` and
+{name}`TauCeti.GeneralLinear.expEquivHopfIdealPoints` are the case $`A = R`. The general case is
+deduced from the former over the base ring $`A`, applied to the scalar extension of $`I`: that
+extension has the same matrix points and the same matrix Lie algebra as $`I`
+({name}`TauCeti.GeneralLinear.hopfIdealPointsSubgroup_map_baseChangeHopfIdeal` and
+{name}`TauCeti.GeneralLinear.map_tangentLieEquivMatrix_lieSubalgebra_map_baseChangeHopfIdeal`). Only
+the value algebra is assumed rational, and $`H` need not be smooth, connected or reduced, so the
 bijection holds on points with values in nonreduced algebras.
 
-When the cotangent space of `H` is finite projective, in particular over a field, `Lie(H)(A)` is
-the `A`-span of the Lie algebra of `H`
-(`TauCeti.GeneralLinear.toSubmodule_map_tangentLieEquivMatrix_lieSubalgebra_eq_span`), so `exp X`
-is then an `A`-point of `H` exactly when the nilpotent matrix `X` lies in that span.
+When the cotangent space of $`H` is finite projective, in particular over a field,
+$`\operatorname{Lie}(H)(A)` is the $`A`-span of the Lie algebra of $`H`
+({name}`TauCeti.GeneralLinear.toSubmodule_map_tangentLieEquivMatrix_lieSubalgebra_eq_span`), so
+$`\exp X` is then an $`A`-point of $`H` exactly when the nilpotent matrix $`X` lies in that span.
 
-This file does not construct the affine scheme of the Lie subspace of `H`, nor an isomorphism of
-schemes with a unipotent `H`; it supplies the bijection on points and its naturality.
+This file does not construct the affine scheme of the Lie subspace of $`H`, nor an isomorphism of
+schemes with a unipotent $`H`; it supplies the bijection on points and its naturality.
 
 ## Main declarations
 
-* `TauCeti.GeneralLinear.nilpotentExpUnit_mem_hopfIdealPointsSubgroup_iff_mem_map_lieSubalgebra`:
-  for a nilpotent matrix `X` over `A`, `exp X ∈ H(A)` exactly when `X ∈ Lie(H)(A)`.
-* `TauCeti.GeneralLinear.log_mem_map_lieSubalgebra_of_mem_hopfIdealPointsSubgroup`: the logarithm
-  of a unipotent point of `H(A)` lies in `Lie(H)(A)`.
-* `TauCeti.GeneralLinear.expEquivHopfIdealValuePoints`: exponential and logarithm identify the
-  nilpotent elements of `Lie(H)(A)` with the unipotent points of `H(A)`.
-* `TauCeti.GeneralLinear.coe_expEquivHopfIdealValuePoints_eq_map` and
-  `TauCeti.GeneralLinear.coe_expEquivHopfIdealValuePoints_symm_eq_mapMatrix`: this identification
-  and its inverse commute with entrywise maps of value algebras.
-* `TauCeti.GeneralLinear.expSMulHom_mem_hopfIdealPointsSubgroup_of_mem_map_lieSubalgebra`: for a
-  nilpotent `X ∈ Lie(H)(A)`, the curve `t ↦ exp(tX)` lies in `H` over every rational `A`-algebra.
-* `TauCeti.GeneralLinear.nilpotentExpUnit_mem_hopfIdealPointsSubgroup_iff_mem_span`: when the
-  cotangent space of `H` is finite projective, `exp X ∈ H(A)` exactly when the nilpotent matrix
-  `X` lies in the `A`-span of the Lie algebra.
+* {forward}`TauCeti.GeneralLinear.nilpotentExpUnit_mem_hopfIdealPointsSubgroup_iff_mem_map_lieSubalgebra`:
+  for a nilpotent matrix $`X` over $`A`, $`\exp X \in H(A)` exactly when
+  $`X \in \operatorname{Lie}(H)(A)`.
+* {forward}`TauCeti.GeneralLinear.log_mem_map_lieSubalgebra_of_mem_hopfIdealPointsSubgroup`: the
+  logarithm of a unipotent point of $`H(A)` lies in $`\operatorname{Lie}(H)(A)`.
+* {forward}`TauCeti.GeneralLinear.expEquivHopfIdealValuePoints`: exponential and logarithm identify
+  the nilpotent elements of $`\operatorname{Lie}(H)(A)` with the unipotent points of $`H(A)`.
+* {forward}`TauCeti.GeneralLinear.coe_expEquivHopfIdealValuePoints_eq_map` and
+  {forward}`TauCeti.GeneralLinear.coe_expEquivHopfIdealValuePoints_symm_eq_mapMatrix`: this
+  identification and its inverse commute with entrywise maps of value algebras.
+* {forward}`TauCeti.GeneralLinear.expSMulHom_mem_hopfIdealPointsSubgroup_of_mem_map_lieSubalgebra`:
+  for a nilpotent $`X \in \operatorname{Lie}(H)(A)`, the curve $`t \mapsto \exp(tX)` lies in $`H`
+  over every rational $`A`-algebra.
+* {forward}`TauCeti.GeneralLinear.nilpotentExpUnit_mem_hopfIdealPointsSubgroup_iff_mem_span`: when
+  the cotangent space of $`H` is finite projective, $`\exp X \in H(A)` exactly when the nilpotent
+  matrix $`X` lies in the $`A`-span of the Lie algebra.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §14.c, 14.31 and Proposition 14.32.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §15.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §14.c, 14.31 and Proposition 14.32.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §15.3.
 -/
 
 public section
@@ -74,8 +83,9 @@ section ValueAlgebra
 
 variable {A : Type v} [CommRing A] [Algebra R A] [Algebra ℚ A] {X : Matrix (Fin n) (Fin n) A}
 
-/-- **A nilpotent matrix over a rational value algebra `A` is an `A`-valued tangent vector of a
-closed subgroup of `GLₙ` exactly when its exponential is an `A`-point of the subgroup.** -/
+/-- *A nilpotent matrix over a rational value algebra {lean}`A` is an {lean}`A`-valued tangent
+vector of a closed subgroup of $`\operatorname{GL}_n` exactly when its exponential is an
+{lean}`A`-point of the subgroup.* -/
 theorem nilpotentExpUnit_mem_hopfIdealPointsSubgroup_iff_mem_map_lieSubalgebra
     (hX : IsNilpotent X) :
     nilpotentExpUnit hX ∈ hopfIdealPointsSubgroup n I A ↔
@@ -110,9 +120,9 @@ theorem nilpotentExpUnit_mem_hopfIdealPointsSubgroup_iff_mem_map_lieSubalgebra
     rw [Matrix.GeneralLinearGroup.map_nilpotentExpUnit] at h'
     simpa only [hψφ] using h'
 
-/-- **The logarithm of a unipotent point of a closed subgroup of `GLₙ` with values in a rational
-algebra `A` is an `A`-valued tangent vector of the subgroup.** Here `g - 1` is nilpotent, so
-`log g` is the finite logarithm series. -/
+/-- *The logarithm of a unipotent point of a closed subgroup of $`\operatorname{GL}_n` with values
+in a rational algebra {lean}`A` is an {lean}`A`-valued tangent vector of the subgroup.* Here
+$`g - 1` is nilpotent, so $`\log g` is the finite logarithm series. -/
 theorem log_mem_map_lieSubalgebra_of_mem_hopfIdealPointsSubgroup
     (g : Matrix.GeneralLinearGroup (Fin n) A)
     (hg : IsNilpotent ((g : Matrix (Fin n) (Fin n) A) - 1))
@@ -122,10 +132,10 @@ theorem log_mem_map_lieSubalgebra_of_mem_hopfIdealPointsSubgroup
   (nilpotentExpUnit_mem_hopfIdealPointsSubgroup_iff_mem_map_lieSubalgebra n I
     (IsNilpotent.isNilpotent_log hg)).mp (by rwa [Units.nilpotentExpUnit_log g hg])
 
-/-- **The finite exponential and logarithm identify the nilpotent `A`-valued tangent vectors of
-a closed subgroup of `GLₙ` with its unipotent `A`-points**, for every rational value algebra `A`.
-This is an equivalence of sets, not of groups. It is natural in `A`, by
-`coe_expEquivHopfIdealValuePoints_eq_map`. -/
+/-- *The finite exponential and logarithm identify the nilpotent {lean}`A`-valued tangent vectors of
+a closed subgroup of $`\operatorname{GL}_n` with its unipotent {lean}`A`-points*, for every rational
+value algebra {lean}`A`. This is an equivalence of sets, not of groups. It is natural in {lean}`A`,
+by {forward}`coe_expEquivHopfIdealValuePoints_eq_map`. -/
 noncomputable def expEquivHopfIdealValuePoints :
     {X : Matrix (Fin n) (Fin n) A // X ∈ (I.lieSubalgebra (B := A)).map
         (tangentLieEquivMatrix (R := R) (B := A) n).toLieHom ∧ IsNilpotent X} ≃
@@ -143,7 +153,7 @@ noncomputable def expEquivHopfIdealValuePoints :
   left_inv X := Subtype.ext (by simpa using IsNilpotent.log_exp X.property.2)
   right_inv g := Subtype.ext (Units.nilpotentExpUnit_log g.val g.property.2)
 
-/-- The forward map of `expEquivHopfIdealValuePoints` is the finite exponential. -/
+/-- The forward map of {name}`expEquivHopfIdealValuePoints` is the finite exponential. -/
 @[simp]
 theorem coe_expEquivHopfIdealValuePoints_apply
     (X : {X : Matrix (Fin n) (Fin n) A // X ∈ (I.lieSubalgebra (B := A)).map
@@ -152,7 +162,7 @@ theorem coe_expEquivHopfIdealValuePoints_apply
         Matrix (Fin n) (Fin n) A) = IsNilpotent.exp (X : Matrix (Fin n) (Fin n) A) := by
   simp only [expEquivHopfIdealValuePoints, Equiv.coe_fn_mk, coe_nilpotentExpUnit]
 
-/-- The inverse map of `expEquivHopfIdealValuePoints` is the finite logarithm. -/
+/-- The inverse map of {name}`expEquivHopfIdealValuePoints` is the finite logarithm. -/
 @[simp]
 theorem coe_expEquivHopfIdealValuePoints_symm_apply
     (g : {g : Matrix.GeneralLinearGroup (Fin n) A //
@@ -163,12 +173,13 @@ theorem coe_expEquivHopfIdealValuePoints_symm_apply
 
 variable {B : Type w} [CommRing B] [Algebra R B] [Algebra ℚ B]
 
-/-- **The exponential identification is natural in the value algebra.** Let `φ : A → B` be a
-homomorphism of rational `R`-algebras. If a nilpotent `B`-valued tangent vector `Y` is the
-entrywise image of a nilpotent `A`-valued tangent vector `X`, then the point of `Y` is the
-entrywise image of the point of `X`. Entrywise images of tangent vectors and of points stay in
-the closed subgroup, by `mapMatrix_mem_map_lieSubalgebra` and `map_mem_hopfIdealPointsSubgroup`,
-so the bijections `expEquivHopfIdealValuePoints` form a commuting square for each `φ`. -/
+/-- *The exponential identification is natural in the value algebra.* Let $`\varphi : A \to B` be a
+homomorphism of rational {lean}`R`-algebras. If a nilpotent {lean}`B`-valued tangent vector
+{lean}`Y` is the entrywise image of a nilpotent {lean}`A`-valued tangent vector {lean}`X`, then the
+point of {lean}`Y` is the entrywise image of the point of {lean}`X`. Entrywise images of tangent
+vectors and of points stay in the closed subgroup, by {name}`mapMatrix_mem_map_lieSubalgebra` and
+{name}`map_mem_hopfIdealPointsSubgroup`, so the bijections {name}`expEquivHopfIdealValuePoints` form
+a commuting square for each {lean}`φ`. -/
 theorem coe_expEquivHopfIdealValuePoints_eq_map (φ : A →ₐ[R] B)
     {X : {X : Matrix (Fin n) (Fin n) A // X ∈ (I.lieSubalgebra (B := A)).map
         (tangentLieEquivMatrix (R := R) (B := A) n).toLieHom ∧ IsNilpotent X}}
@@ -182,10 +193,10 @@ theorem coe_expEquivHopfIdealValuePoints_eq_map (φ : A →ₐ[R] B)
     coe_expEquivHopfIdealValuePoints_apply]
   exact (IsNilpotent.map_exp X.property.2 _).symm
 
-/-- **The logarithm identification is natural in the value algebra.** Let `φ : A → B` be a
-homomorphism of rational `R`-algebras. If a unipotent `B`-point `g'` of the closed subgroup is
-the entrywise image of a unipotent `A`-point `g`, then the tangent vector of `g'` is the
-entrywise image of the tangent vector of `g`. -/
+/-- *The logarithm identification is natural in the value algebra.* Let $`\varphi : A \to B` be a
+homomorphism of rational {lean}`R`-algebras. If a unipotent {lean}`B`-point {lean}`g'` of the closed
+subgroup is the entrywise image of a unipotent {lean}`A`-point {lean}`g`, then the tangent vector of
+{lean}`g'` is the entrywise image of the tangent vector of {lean}`g`. -/
 theorem coe_expEquivHopfIdealValuePoints_symm_eq_mapMatrix (φ : A →ₐ[R] B)
     {g : {g : Matrix.GeneralLinearGroup (Fin n) A //
         g ∈ hopfIdealPointsSubgroup n I A ∧ IsNilpotent ((g : Matrix (Fin n) (Fin n) A) - 1)}}
@@ -204,10 +215,10 @@ theorem coe_expEquivHopfIdealValuePoints_symm_eq_mapMatrix (φ : A →ₐ[R] B)
   rw [Equiv.apply_symm_apply, ← h] at hY
   rw [← Subtype.ext hY, Equiv.symm_apply_apply]
 
-/-- **A nilpotent matrix over a rational value algebra `A` exponentiates into a closed subgroup of
-`GLₙ` exactly when it lies in the scalar extension of the Lie algebra of the subgroup**, the
-`A`-span of the matrices in the Lie algebra. The cotangent space of the subgroup is assumed finite
-projective, as it is over a field. -/
+/-- *A nilpotent matrix over a rational value algebra {lean}`A` exponentiates into a closed subgroup
+of $`\operatorname{GL}_n` exactly when it lies in the scalar extension of the Lie algebra of the
+subgroup*, the {lean}`A`-span of the matrices in the Lie algebra. The cotangent space of the
+subgroup is assumed finite projective, as it is over a field. -/
 theorem nilpotentExpUnit_mem_hopfIdealPointsSubgroup_iff_mem_span
     [Module.Finite R (Bialgebra.CotangentSpace R (coordinateHopfAlgebra R n ⧸ I.toIdeal))]
     [Module.Projective R (Bialgebra.CotangentSpace R (coordinateHopfAlgebra R n ⧸ I.toIdeal))]
@@ -221,10 +232,12 @@ theorem nilpotentExpUnit_mem_hopfIdealPointsSubgroup_iff_mem_span
 
 end ValueAlgebra
 
-/-- **For a nilpotent `A`-valued tangent vector `X` of a closed subgroup `H` of `GLₙ`, the whole
-curve `t ↦ exp(tX)` lies in `H`**, over every rational `A`-algebra `B`. The subgroup is cut out by
-the Hopf ideal `I` over `R`, and its `A`-valued tangent vectors are read inside `𝔤𝔩ₙ(A)` through
-`tangentLieEquivMatrix`. Only `B` is assumed rational, so `A` may for instance be `ℤ`. -/
+/-- *For a nilpotent {lean}`A`-valued tangent vector {lean}`X` of a closed subgroup $`H` of
+$`\operatorname{GL}_n`, the whole curve $`t \mapsto \exp(tX)` lies in $`H`*, over every rational
+{lean}`A`-algebra {lean}`B`. The subgroup is cut out by the Hopf ideal {lean}`I` over {lean}`R`, and
+its {lean}`A`-valued tangent vectors are read inside $`\mathfrak{gl}_n(A)` through
+{name}`tangentLieEquivMatrix`. Only {lean}`B` is assumed rational, so {lean}`A` may for instance be
+$`\mathbb{Z}`. -/
 theorem expSMulHom_mem_hopfIdealPointsSubgroup_of_mem_map_lieSubalgebra
     {A : Type v} [CommRing A] [Algebra R A] {X : Matrix (Fin n) (Fin n) A} (hX : IsNilpotent X)
     (hXI : X ∈ (I.lieSubalgebra (B := A)).map (tangentLieEquivMatrix (R := R) (B := A) n).toLieHom)

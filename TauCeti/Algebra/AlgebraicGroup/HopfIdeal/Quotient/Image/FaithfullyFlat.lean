@@ -8,23 +8,25 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Injective
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Image.Basic
 
+set_option doc.verso true
+
 /-!
 # Faithful flatness of the morphism onto an affine group image
 
 For a homomorphism of affine groups over a field, the morphism from the source to its
 scheme-theoretic image is faithfully flat. In coordinates, the injective factor
-`imageι f : H / ker f ⟶ K` is faithfully flat. Neither group need be reduced or of finite type,
-the field may be imperfect, and the homomorphism need not be finite. For instance the inclusion
-`μ_p → 𝔾_m` in characteristic `p`, with coordinate map `k[t, t⁻¹] → k[t] ⧸ (t ^ p - 1)`, has a
-nonreduced source.
+$`\operatorname{image\iota}(f) : H / \ker f \longrightarrow K` is faithfully flat. Neither group
+need be reduced or of finite type, the field may be imperfect, and the homomorphism need not be
+finite. For instance the inclusion $`\mu_p \to \mathbb{G}_m` in characteristic $`p`, with coordinate
+map $`k[t, t^{-1}] \to k[t] / (t^p - 1)`, has a nonreduced source.
 
 This supplies the flatness needed to identify the image with the fppf quotient by the kernel, and
 to show that a homomorphism with trivial kernel is a closed immersion.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §5.a and Theorem 5.34.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §§14--16.
+* J. S. Milne, _Algebraic Groups_ (2017), §5.a and Theorem 5.34.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §§14--16.
 -/
 
 public section

@@ -7,15 +7,18 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.OneParameter
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Unipotent.Tangent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recognizing exponential curves after a representation
 
-This module proves `TauCeti.GeneralLinear.tangentMatrix_derivationComp_eq_log`: the
+This module proves {forward}`TauCeti.GeneralLinear.tangentMatrix_derivationComp_eq_log`: the
 differential of a represented intrinsic exponential direction is the finite logarithm of
 the represented point whenever that point is unipotent. The underlying polynomial subgroup
-is identified by `TauCeti.GeneralLinear.eq_nilpotentOneParameterCoordinateMap_log`, and its
-velocity is described by `TauCeti.GeneralLinear.tangentMatrix_curveVelocity_eq_log`.
+is identified by {name}`TauCeti.GeneralLinear.eq_nilpotentOneParameterCoordinateMap_log`, and its
+velocity is described by {name}`TauCeti.GeneralLinear.tangentMatrix_curveVelocity_eq_log`.
 The target invariant vector field need not be assumed locally nilpotent.
 This comparison is useful for identifying logarithms computed in different faithful matrix
 realizations. It does not assert that every tangent vector of an arbitrary affine group
@@ -26,8 +29,8 @@ matrix exp/log inverse identities and the coefficient formula for curve velocity
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §17.
-* J. S. Milne, *Algebraic Groups* (2017), §14.c.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §17.
+* J. S. Milne, _Algebraic Groups_ (2017), §14.c.
 -/
 
 public section

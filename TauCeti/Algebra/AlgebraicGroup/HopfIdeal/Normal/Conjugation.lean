@@ -9,43 +9,49 @@ public import TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.Linearity
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Basic
 public import TauCeti.Algebra.Group.Subgroup.Normalizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation on a normal closed subgroup
 
-Let `H` be a commutative Hopf algebra over a commutative ring `R`, the coordinate ring of an
-affine group `G`, and let `I` be a normal Hopf ideal, cutting out the normal closed subgroup `N`
-with coordinate ring `H ⧸ I`. For every commutative `R`-algebra `A`, the points `g ∈ G(A)` act
-on the points `N(A)` by conjugation `n ↦ g * n * g⁻¹`
-(`TauCeti.HopfIdeal.IsNormal.conjPoints`). This is a group homomorphism from `G(A)` to the
-automorphisms of `N(A)`, natural in `A` (`TauCeti.HopfIdeal.IsNormal.mapValue_conjPoints`), and it
-is characterized by its composite with the inclusion `N(A) → G(A)`
-(`TauCeti.HopfIdeal.IsNormal.mapDomain_conjPoints`).
+Let $`H` be a commutative Hopf algebra over a commutative ring $`R`, the coordinate ring of an
+affine group $`G`, and let $`I` be a normal Hopf ideal, cutting out the normal closed subgroup $`N`
+with coordinate ring $`H / I`. For every commutative $`R`-algebra $`A`, the points $`g \in G(A)` act
+on the points $`N(A)` by conjugation $`n \mapsto g \cdot n \cdot g^{-1}`
+({forward}`TauCeti.HopfIdeal.IsNormal.conjPoints`). This is a group homomorphism from $`G(A)` to the
+automorphisms of $`N(A)`, natural in $`A`
+({forward}`TauCeti.HopfIdeal.IsNormal.mapValue_conjPoints`), and it is characterized by its
+composite with the inclusion $`N(A) \to G(A)`
+({forward}`TauCeti.HopfIdeal.IsNormal.mapDomain_conjPoints`).
 
-When `N` is a vector group, that is when `H ⧸ I` is identified with a symmetric algebra
-`SymmetricAlgebra R M` as a bialgebra, the points of `N` are the linear maps `M →ₗ[R] A`. Over a
-`ℚ`-algebra, conjugation then acts on them by `A`-linear automorphisms
-(`TauCeti.HopfIdeal.IsNormal.conjLinearAut`): a natural action on a vector group by group
-automorphisms is linear in characteristic zero (`TauCeti.AdditiveGroup.linearAutOfNaturality`).
-This is how a group acts linearly on a normal vector subgroup, for instance on the centre of its
-unipotent radical.
+When $`N` is a vector group, that is when $`H / I` is identified with a symmetric algebra
+{name}`SymmetricAlgebra` of $`M` over $`R` as a bialgebra, the points of $`N` are the
+$`R`-linear maps $`M \to A`. Over a $`\mathbb{Q}`-algebra, conjugation then acts on them
+by $`A`-linear automorphisms ({forward}`TauCeti.HopfIdeal.IsNormal.conjLinearAut`): a natural
+action on a vector group by group automorphisms is linear in characteristic zero
+({name}`TauCeti.AdditiveGroup.linearAutOfNaturality`). This is how a group acts linearly on a normal
+vector subgroup, for instance on the centre of its unipotent radical.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.IsNormal.conjPoints`: the conjugation action of the points of the ambient
-  group on the points of a normal closed subgroup.
-* `TauCeti.HopfIdeal.IsNormal.mapDomain_conjPoints`: in the ambient group it is `n ↦ g * n * g⁻¹`.
-* `TauCeti.HopfIdeal.IsNormal.conjPoints_mapDomain`: a point of the subgroup acts by conjugation
-  in the subgroup.
-* `TauCeti.HopfIdeal.IsNormal.mapValue_conjPoints`: it is natural in the value algebra.
-* `TauCeti.HopfIdeal.IsNormal.conjLinearAut`: over a `ℚ`-algebra, conjugation on a normal vector
-  subgroup, as `A`-linear automorphisms of its points.
-* `TauCeti.HopfIdeal.IsNormal.conjLinearAut_apply`: these automorphisms are conjugation.
-* `TauCeti.HopfIdeal.IsNormal.conjLinearAut_mapValue`: they are natural in the value algebra.
+* {forward}`TauCeti.HopfIdeal.IsNormal.conjPoints`: the conjugation action of the points of the
+  ambient group on the points of a normal closed subgroup.
+* {forward}`TauCeti.HopfIdeal.IsNormal.mapDomain_conjPoints`: in the ambient group it is
+  $`n \mapsto g \cdot n \cdot g^{-1}`.
+* {forward}`TauCeti.HopfIdeal.IsNormal.conjPoints_mapDomain`: a point of the subgroup acts by
+  conjugation in the subgroup.
+* {forward}`TauCeti.HopfIdeal.IsNormal.mapValue_conjPoints`: it is natural in the value algebra.
+* {forward}`TauCeti.HopfIdeal.IsNormal.conjLinearAut`: over a $`\mathbb{Q}`-algebra, conjugation on
+  a normal vector subgroup, as $`A`-linear automorphisms of its points.
+* {forward}`TauCeti.HopfIdeal.IsNormal.conjLinearAut_apply`: these automorphisms are conjugation.
+* {forward}`TauCeti.HopfIdeal.IsNormal.conjLinearAut_mapValue`: they are natural in the value
+  algebra.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), the proof of Theorem 16.33, where a group acts linearly
+* J. S. Milne, _Algebraic Groups_ (2017), the proof of Theorem 16.33, where a group acts linearly
   on a normal vector subgroup by conjugation.
 -/
 
@@ -62,14 +68,14 @@ variable {R : Type u} [CommRing R] {H : Type v} [CommRing H] [HopfAlgebra R H]
 
 section Conjugation
 
-/-- Restriction of points along the quotient map `H → H ⧸ I` is injective. -/
+/-- Restriction of points along the quotient map $`H \to H / I` is injective. -/
 private theorem mapDomain_mkBialgHom_injective {A : Type w} [CommRing A] [Algebra R A] :
     Function.Injective
       (BialgHom.mapDomain (A := A) (Bialgebra.Quotient.mkBialgHom (R := R) I.toIdeal)) :=
   BialgHom.mapDomain_injective_of_surjective _ Ideal.Quotient.mk_surjective
 
-/-- `CommHopfAlgCat.quotientPointsSubgroup_normal`, stated for the image of restriction along
-`H → H ⧸ I`, the form `MonoidHom.conjNormal` takes. -/
+/-- {name}`CommHopfAlgCat.quotientPointsSubgroup_normal`, stated for the image of restriction along
+$`H \to H / I`, the form {name}`MonoidHom.conjNormal` takes. -/
 private theorem IsNormal.range_mapDomain_mkBialgHom_normal (hI : I.IsNormal) (A : Type w)
     [CommRing A] [Algebra R A] :
     (BialgHom.mapDomain (A := A)
@@ -77,20 +83,20 @@ private theorem IsNormal.range_mapDomain_mkBialgHom_normal (hI : I.IsNormal) (A 
   CommHopfAlgCat.quotientPointsSubgroup_normal (_root_.CommHopfAlgCat.of R H) I hI
     (CommAlgCat.of R A)
 
-/-- **Conjugation on a normal closed subgroup.** For a normal Hopf ideal `I`, the points
-`g ∈ G(A)` of the ambient group act on the points of the normal closed subgroup `N` cut out by
-`I`, the algebra maps `H ⧸ I →ₐ[R] A`, by conjugation `n ↦ g * n * g⁻¹`
-(`TauCeti.HopfIdeal.IsNormal.mapDomain_conjPoints`). It is `MonoidHom.conjNormal` for the
-injective restriction map `N(A) → G(A)`, whose image is the normal subgroup
-`CommHopfAlgCat.quotientPointsSubgroup`. -/
+/-- *Conjugation on a normal closed subgroup.* For a normal Hopf ideal {lean}`I`, the points
+$`g \in G(A)` of the ambient group act on the points of the normal closed subgroup $`N` cut out by
+{lean}`I`, the algebra maps {lean}`H ⧸ I.toIdeal →ₐ[R] A`, by conjugation
+$`n \mapsto g \cdot n \cdot g^{-1}` ({forward}`TauCeti.HopfIdeal.IsNormal.mapDomain_conjPoints`). It
+is {name}`MonoidHom.conjNormal` for the injective restriction map $`N(A) \to G(A)`, whose image is
+the normal subgroup {name}`CommHopfAlgCat.quotientPointsSubgroup`. -/
 noncomputable def IsNormal.conjPoints (hI : I.IsNormal) (A : Type w) [CommRing A] [Algebra R A] :
     WithConv (H →ₐ[R] A) →* MulAut (WithConv ((H ⧸ I.toIdeal) →ₐ[R] A)) :=
   (BialgHom.mapDomain (Bialgebra.Quotient.mkBialgHom I.toIdeal)).conjNormal
     mapDomain_mkBialgHom_injective (hN := hI.range_mapDomain_mkBialgHom_normal A)
 
-/-- The conjugation action on a normal closed subgroup is conjugation `n ↦ g * n * g⁻¹` in the
-ambient group. Since restriction along `H → H ⧸ I` is injective on points, this characterizes
-`TauCeti.HopfIdeal.IsNormal.conjPoints`. -/
+/-- The conjugation action on a normal closed subgroup is conjugation
+$`n \mapsto g \cdot n \cdot g^{-1}` in the ambient group. Since restriction along $`H \to H / I` is
+injective on points, this characterizes {name}`TauCeti.HopfIdeal.IsNormal.conjPoints`. -/
 -- Not `@[simp]`: `BialgHom.mapDomain_apply` rewrites the left-hand side first.
 theorem IsNormal.mapDomain_conjPoints (hI : I.IsNormal) {A : Type w} [CommRing A]
     [Algebra R A] (g : WithConv (H →ₐ[R] A)) (n : WithConv ((H ⧸ I.toIdeal) →ₐ[R] A)) :
@@ -98,8 +104,8 @@ theorem IsNormal.mapDomain_conjPoints (hI : I.IsNormal) {A : Type w} [CommRing A
       g * BialgHom.mapDomain (Bialgebra.Quotient.mkBialgHom I.toIdeal) n * g⁻¹ :=
   MonoidHom.apply_conjNormal (hN := hI.range_mapDomain_mkBialgHom_normal A) _ _ g n
 
-/-- Pointwise form of `TauCeti.HopfIdeal.IsNormal.mapDomain_conjPoints`: the conjugate point
-takes at the class of `x` the value of `g * n * g⁻¹` at `x`. -/
+/-- Pointwise form of {name}`TauCeti.HopfIdeal.IsNormal.mapDomain_conjPoints`: the conjugate point
+takes at the class of {lean}`x` the value of $`g \cdot n \cdot g^{-1}` at {lean}`x`. -/
 @[simp]
 theorem IsNormal.conjPoints_apply_mk (hI : I.IsNormal) {A : Type w} [CommRing A]
     [Algebra R A] (g : WithConv (H →ₐ[R] A)) (n : WithConv ((H ⧸ I.toIdeal) →ₐ[R] A)) (x : H) :
@@ -109,8 +115,8 @@ theorem IsNormal.conjPoints_apply_mk (hI : I.IsNormal) {A : Type w} [CommRing A]
     Bialgebra.Quotient.mkBialgHom_apply]
 
 /-- On the points of the normal closed subgroup itself, the conjugation action is conjugation
-in the group of points of the subgroup: a point `m` of `N` acts on `N(A)` by
-`n ↦ m * n * m⁻¹`. -/
+in the group of points of the subgroup: a point {lean}`m` of $`N` acts on $`N(A)` by
+$`n \mapsto m \cdot n \cdot m^{-1}`. -/
 theorem IsNormal.conjPoints_mapDomain (hI : I.IsNormal) {A : Type w} [CommRing A]
     [Algebra R A] (m n : WithConv ((H ⧸ I.toIdeal) →ₐ[R] A)) :
     hI.conjPoints A (BialgHom.mapDomain (Bialgebra.Quotient.mkBialgHom I.toIdeal) m) n =
@@ -118,7 +124,7 @@ theorem IsNormal.conjPoints_mapDomain (hI : I.IsNormal) {A : Type w} [CommRing A
   apply mapDomain_mkBialgHom_injective
   rw [hI.mapDomain_conjPoints, map_mul, map_mul, map_inv]
 
-/-- **Conjugation on a normal closed subgroup is natural in the value algebra.** -/
+/-- *Conjugation on a normal closed subgroup is natural in the value algebra.* -/
 theorem IsNormal.mapValue_conjPoints (hI : I.IsNormal) {A : Type w} [CommRing A]
     [Algebra R A] {B : Type x} [CommRing B] [Algebra R B] (φ : A →ₐ[R] B) (g : WithConv (H →ₐ[R] A))
     (n : WithConv ((H ⧸ I.toIdeal) →ₐ[R] A)) :
@@ -134,8 +140,8 @@ section VectorGroup
 
 variable {M : Type w} [AddCommMonoid M] [Module R M]
 
-/-- Conjugation on a normal closed subgroup, transported along an identification `e` of the
-subgroup with the vector group `V(M)` to the points of `V(M)`. -/
+/-- Conjugation on a normal closed subgroup, transported along an identification {lean}`e` of the
+subgroup with the vector group $`V(M)` to the points of $`V(M)`. -/
 private noncomputable def vectorConjPoints (hI : I.IsNormal)
     (e : SymmetricAlgebra R M ≃ₐc[R] H ⧸ I.toIdeal) (A : Type x) [CommRing A] [Algebra R A] :
     WithConv (H →ₐ[R] A) →* MulAut (WithConv (SymmetricAlgebra R M →ₐ[R] A)) :=
@@ -160,20 +166,21 @@ private theorem vectorConjPoints_mapValue (hI : I.IsNormal)
 
 variable [Algebra ℚ R]
 
-/-- **Conjugation on a normal vector subgroup is linear in characteristic zero.** Let the normal
-closed subgroup `N` cut out by `I` be identified by `e` with the vector group `V(M)`, whose points
-over `A` are the linear maps `M →ₗ[R] A`. Over a `ℚ`-algebra `R`, each point `g ∈ G(A)` acts on
-them by an `A`-linear automorphism, the conjugation `n ↦ g * n * g⁻¹`
-(`TauCeti.HopfIdeal.IsNormal.conjLinearAut_apply`), naturally in `A`
-(`TauCeti.HopfIdeal.IsNormal.conjLinearAut_mapValue`). -/
+/-- *Conjugation on a normal vector subgroup is linear in characteristic zero.* Let the normal
+closed subgroup $`N` cut out by {lean}`I` be identified by {lean}`e` with the vector group $`V(M)`,
+whose points over {lean}`A` are the linear maps {lean}`M →ₗ[R] A`. Over a $`\mathbb{Q}`-algebra
+{lean}`R`, each point $`g \in G(A)` acts on them by an {lean}`A`-linear automorphism, the
+conjugation $`n \mapsto g \cdot n \cdot g^{-1}`
+({forward}`TauCeti.HopfIdeal.IsNormal.conjLinearAut_apply`), naturally in {lean}`A`
+({forward}`TauCeti.HopfIdeal.IsNormal.conjLinearAut_mapValue`). -/
 noncomputable def IsNormal.conjLinearAut (hI : I.IsNormal)
     (e : SymmetricAlgebra R M ≃ₐc[R] H ⧸ I.toIdeal) (A : Type x) [CommRing A] [Algebra R A] :
     WithConv (H →ₐ[R] A) →* ((M →ₗ[R] A) ≃ₗ[A] (M →ₗ[R] A)) :=
   AdditiveGroup.linearAutOfNaturality (vectorConjPoints hI e) (vectorConjPoints_mapValue hI e) A
 
-/-- The linear automorphism through which a point `g` acts sends the linear map
-`m ↦ n (e (ι m))` of a point `n` of `N`, read in `V(M)`, to the linear map of its conjugate
-`g * n * g⁻¹`. -/
+/-- The linear automorphism through which a point {lean}`g` acts sends the linear map
+{lean}`fun m => n.ofConv (e (SymmetricAlgebra.ι R M m))` of a point {lean}`n` of $`N`, read in
+$`V(M)`, to the linear map of its conjugate $`g \cdot n \cdot g^{-1}`. -/
 -- Not `@[simp]`: `BialgHom.mapDomain_apply` rewrites the left-hand side first.
 theorem IsNormal.conjLinearAut_apply (hI : I.IsNormal)
     (e : SymmetricAlgebra R M ≃ₐc[R] H ⧸ I.toIdeal) (A : Type x) [CommRing A] [Algebra R A]

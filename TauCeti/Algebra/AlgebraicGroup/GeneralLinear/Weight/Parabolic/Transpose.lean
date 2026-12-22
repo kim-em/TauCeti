@@ -11,54 +11,62 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Parabolic.Char
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Induced.LeftRegular
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Transposition exchanges opposite weight parabolics of `GLₙ`
+# Transposition exchanges opposite weight parabolics of $`\operatorname{GL}_n`
 
-Let `w` be a ranking of the indices `Fin n` in a linear order, over a commutative ring `R`. The
-weight parabolic `P_w` of `GLₙ` consists of the matrices `g` with `gᵢⱼ = 0` whenever `w i < w j`.
-A ranking `w'` is *opposite* to `w` when `w' i < w' j ↔ w j < w i`, for instance the ranking `w`
-with values in the order dual: then `P_{w'}` is the parabolic subgroup opposite to `P_w`, the
-transposes of the matrices of `P_w`. For a strictly decreasing `w` and a strictly increasing `w'`
-these are the Borel subgroups `B⁺` of upper triangular and `B⁻` of lower triangular matrices.
+Let $`w` be a ranking of the indices {forward_lean}`Fin n` in a linear order, over a commutative
+ring $`R`. The weight parabolic $`P_w` of $`\operatorname{GL}_n` consists of the matrices $`g` with
+$`g_{ij} = 0` whenever $`w(i) < w(j)`. A ranking $`w'` is _opposite_ to $`w` when
+$`w' i < w' j \leftrightarrow w j < w i`, for instance the ranking $`w` with values in the order
+dual: then $`P_{w'}` is the parabolic subgroup opposite to $`P_w`, the transposes of the matrices of
+$`P_w`. For a strictly decreasing $`w` and a strictly increasing $`w'` these are the Borel subgroups
+$`B^+` of upper triangular and $`B^-` of lower triangular matrices.
 
-Inverse transpose `θ(g) = (g⁻¹)ᵀ` is an involutive automorphism of `GLₙ` which exchanges `P_w`
-and `P_{w'}` (`TauCeti.GeneralLinear.weightParabolicInverseTransposeIso`). When the rankings are
+Inverse transpose $`\theta(g) = (g^{-1})^T` is an involutive automorphism of $`\operatorname{GL}_n`
+which exchanges $`P_w` and $`P_{w'}`
+({forward}`TauCeti.GeneralLinear.weightParabolicInverseTransposeIso`). When the rankings are
 injective, so that both are Borel subgroups containing the diagonal torus, it inverts the diagonal
-characters: `θ(b)ᵢᵢ = bᵢᵢ⁻¹`.
+characters: $`\theta(b)_{ii} = b_{ii}^{-1}`.
 
-Transposition `τ(g) = gᵀ` is `θ` followed by inversion, an anti-automorphism of `GLₙ`. So for an
-integer vector `d` and the character `χ_d : b ↦ ∏ᵢ bᵢᵢ ^ dᵢ` of both Borel subgroups, composition
-with `τ` exchanges the functions `F` on `GLₙ` with `F(b g) = χ_d(b) F(g)` for `b` in `B_{w'}` and
-the functions `f` with `f(g b) = χ_d(b) f(g)` for `b` in `B_w`
-(`TauCeti.GeneralLinear.transposeCoordinateAlgEquiv_mem_rightWeightSubcomodule_iff`). The first
-are the module induced from `χ_d` on `B_{w'}`, on which `GLₙ` acts by right translation, and the
-second form a module under left translation. The bijection `F ↦ F ∘ τ` between them is linear; it
-is not in general a morphism of comodules for these two actions, since it carries right
-translation by `a` to left translation by `θ(a)`: `F((a⁻¹ g)ᵀ) = F(gᵀ θ(a))`. This file proves the
-criterion for membership only.
+Transposition $`\tau(g) = g^T` is $`\theta` followed by inversion, an anti-automorphism of
+$`\operatorname{GL}_n`. So for an integer vector $`d` and the character
+$`\chi_d : b \mapsto \prod_i b_{ii}^{d_i}` of both Borel subgroups, composition with $`\tau`
+exchanges the functions $`F` on $`\operatorname{GL}_n` with $`F(b g) = \chi_d(b) F(g)` for $`b` in
+$`B_{w'}` and the functions $`f` with $`f(g b) = \chi_d(b) f(g)` for $`b` in $`B_w`
+({forward}`TauCeti.GeneralLinear.transposeCoordinateAlgEquiv_mem_rightWeightSubcomodule_iff`). The
+first are the module induced from $`\chi_d` on $`B_{w'}`, on which $`\operatorname{GL}_n` acts by
+right translation, and the second form a module under left translation. The bijection
+$`F \mapsto F \circ \tau` between them is linear; it is not in general a morphism of comodules for
+these two actions, since it carries right translation by $`a` to left translation by $`\theta(a)`:
+$`F((a^{-1} g)^T) = F(g^T \theta(a))`. This file proves the criterion for membership only.
 
 ## Main declarations
 
-All declarations below are in the `TauCeti.GeneralLinear` namespace.
+All declarations below are in the TauCeti.GeneralLinear namespace.
 
-* `comapOfSurjective_inverseTransposeCoordinateIso_weightParabolicDefiningHopfIdeal`: inverse
-  transpose carries a weight parabolic onto the opposite one.
-* `weightParabolicInverseTransposeIso`: the induced isomorphism of the coordinate Hopf algebras of
-  opposite weight parabolics.
-* `weightParabolicInverseTransposeIso_symm`: its inverse is the isomorphism for the swapped
-  rankings.
-* `mapGroupLike_weightParabolicInverseTransposeIso_hom_weightParabolicWeightGroupLike`: it
-  carries the character `χ_d` to `χ_{-d}`.
-* `inverseTransposeCoordinateIso_hom_mem_rightWeightSubcomodule_iff`: `f ∘ θ` has right weight
-  `χ_{-d}` for `B_w` exactly when `f` has right weight `χ_d` for `B_{w'}`.
-* `transposeCoordinateAlgEquiv_mem_rightWeightSubcomodule_iff`: `F ∘ τ` has right weight `χ_d` for
-  `B_w` exactly when `F` has left weight `χ_d` for `B_{w'}`.
+* {forward (full := TauCeti.GeneralLinear.comapOfSurjective_inverseTransposeCoordinateIso_weightParabolicDefiningHopfIdeal)}`comapOfSurjective_inverseTransposeCoordinateIso_weightParabolicDefiningHopfIdeal`:
+  inverse transpose carries a weight parabolic onto the opposite one.
+* {forward (full := TauCeti.GeneralLinear.weightParabolicInverseTransposeIso)}`weightParabolicInverseTransposeIso`:
+  the induced isomorphism of the coordinate Hopf algebras of opposite weight parabolics.
+* {forward (full := TauCeti.GeneralLinear.weightParabolicInverseTransposeIso_symm)}`weightParabolicInverseTransposeIso_symm`:
+  its inverse is the isomorphism for the swapped rankings.
+* {forward (full := TauCeti.GeneralLinear.mapGroupLike_weightParabolicInverseTransposeIso_hom_weightParabolicWeightGroupLike)}`mapGroupLike_weightParabolicInverseTransposeIso_hom_weightParabolicWeightGroupLike`:
+  it carries the character $`\chi_d` to $`\chi_{-d}`.
+* {forward (full := TauCeti.GeneralLinear.inverseTransposeCoordinateIso_hom_mem_rightWeightSubcomodule_iff)}`inverseTransposeCoordinateIso_hom_mem_rightWeightSubcomodule_iff`:
+  $`f \circ \theta` has right weight $`\chi_{-d}` for $`B_w` exactly when $`f` has right weight
+  $`\chi_d` for $`B_{w'}`.
+* {forward (full := TauCeti.GeneralLinear.transposeCoordinateAlgEquiv_mem_rightWeightSubcomodule_iff)}`transposeCoordinateAlgEquiv_mem_rightWeightSubcomodule_iff`:
+  $`F \circ \tau` has right weight $`\chi_d` for $`B_w` exactly when $`F` has left weight $`\chi_d`
+  for $`B_{w'}`.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed. (2003), Part II, §1.16 for the
-  anti-automorphism `τ`, and §2.1 for the modules induced from a Borel subgroup.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed. (2003), Part II, §1.16 for the
+  anti-automorphism $`\tau`, and §2.1 for the modules induced from a Borel subgroup.
 -/
 
 public section
@@ -73,10 +81,10 @@ universe u
 variable (R : Type u) [CommRing R] {n : ℕ} {α β : Type*} [LinearOrder α] [LinearOrder β]
   {w : Fin n → α} {w' : Fin n → β}
 
-/-- **Inverse transpose exchanges opposite weight parabolics.** Let `w` and `w'` be opposite
-rankings of the indices: `w' i < w' j` exactly when `w j < w i`. The inverse image of the weight
-parabolic of `w` under the coordinate automorphism of `g ↦ (g⁻¹)ᵀ` is the weight parabolic of
-`w'`. -/
+/-- *Inverse transpose exchanges opposite weight parabolics.* Let {lean}`w` and {lean}`w'` be
+opposite rankings of the indices: $`w'(i) < w'(j)` exactly when $`w(j) < w(i)`. The inverse image of
+the weight parabolic of {lean}`w` under the coordinate automorphism of $`g \mapsto (g^{-1})^T` is
+the weight parabolic of {lean}`w'`. -/
 theorem comapOfSurjective_inverseTransposeCoordinateIso_weightParabolicDefiningHopfIdeal
     (h : ∀ i j, w' i < w' j ↔ w j < w i) :
     (weightParabolicDefiningHopfIdeal R w).comapOfSurjective
@@ -95,19 +103,20 @@ theorem comapOfSurjective_inverseTransposeCoordinateIso_weightParabolicDefiningH
 
 variable {R}
 
-/-- **Inverse transpose between opposite weight parabolics.** For opposite rankings `w` and `w'`
-of the indices, the isomorphism of the coordinate Hopf algebras of the weight parabolics of `w'`
-and of `w` induced by the coordinate automorphism of `g ↦ (g⁻¹)ᵀ` of `GLₙ`: inverse transpose
-maps the weight parabolic of `w` isomorphically onto that of `w'`, and this is its coordinate
-map. -/
+/-- *Inverse transpose between opposite weight parabolics.* For opposite rankings {lean}`w` and
+{lean}`w'` of the indices, the isomorphism of the coordinate Hopf algebras of the weight parabolics
+of {lean}`w'` and of {lean}`w` induced by the coordinate automorphism of $`g \mapsto (g^{-1})^T` of
+$`\operatorname{GL}_n`: inverse transpose maps the weight parabolic of {lean}`w` isomorphically onto
+that of {lean}`w'`, and this is its coordinate map. -/
 noncomputable def weightParabolicInverseTransposeIso (h : ∀ i j, w' i < w' j ↔ w j < w i) :
     weightParabolicCoordinateHopfAlgebra R w' ≅ weightParabolicCoordinateHopfAlgebra R w :=
   CommHopfAlgCat.quotientIsoOfComapEq (inverseTransposeCoordinateIso R n)
     (weightParabolicDefiningHopfIdeal R w)
     (comapOfSurjective_inverseTransposeCoordinateIso_weightParabolicDefiningHopfIdeal R h)
 
-/-- Unfolding `TauCeti.GeneralLinear.weightParabolicInverseTransposeIso`: it is the isomorphism of
-quotients `TauCeti.CommHopfAlgCat.quotientIsoOfComapEq` induced by inverse transpose. -/
+/-- Unfolding {name}`TauCeti.GeneralLinear.weightParabolicInverseTransposeIso`: it is the
+isomorphism of quotients {name}`TauCeti.CommHopfAlgCat.quotientIsoOfComapEq` induced by inverse
+transpose. -/
 theorem weightParabolicInverseTransposeIso_def (h : ∀ i j, w' i < w' j ↔ w j < w i) :
     weightParabolicInverseTransposeIso h =
       CommHopfAlgCat.quotientIsoOfComapEq (inverseTransposeCoordinateIso R n)
@@ -138,9 +147,9 @@ theorem weightParabolicCoordinateMap_comp_weightParabolicInverseTransposeIso_inv
     CommHopfAlgCat.mkQuotient_comp_quotientIsoOfComapEq_inv, ← Iso.symm_hom,
     inverseTransposeCoordinateIso_symm]
 
-/-- **The isomorphisms between opposite weight parabolics are mutually inverse.** Inverse
-transpose is an involution, so the inverse of the isomorphism from the weight parabolic of `w'` to
-that of `w` is the isomorphism from the weight parabolic of `w` to that of `w'`. -/
+/-- *The isomorphisms between opposite weight parabolics are mutually inverse.* Inverse transpose is
+an involution, so the inverse of the isomorphism from the weight parabolic of {lean}`w'` to that of
+{lean}`w` is the isomorphism from the weight parabolic of {lean}`w` to that of {lean}`w'`. -/
 @[simp]
 theorem weightParabolicInverseTransposeIso_symm (h : ∀ i j, w' i < w' j ↔ w j < w i) :
     (weightParabolicInverseTransposeIso h).symm =
@@ -159,8 +168,9 @@ theorem weightParabolicInverseTransposeIso_inv (h : ∀ i j, w' i < w' j ↔ w j
       (weightParabolicInverseTransposeIso (R := R) fun i j ↦ (h j i).symm).hom :=
   congrArg Iso.hom (weightParabolicInverseTransposeIso_symm h)
 
-/-- The isomorphism between opposite weight parabolics sends the restriction of a function `a`
-on `GLₙ` to the restriction of `a ∘ θ`, for `θ` inverse transpose. -/
+/-- The isomorphism between opposite weight parabolics sends the restriction of a function {lean}`a`
+on $`\operatorname{GL}_n` to the restriction of $`a \circ \theta`, for $`\theta` inverse transpose.
+-/
 @[simp↓]
 theorem weightParabolicInverseTransposeIso_hom_weightParabolicCoordinateMap
     (h : ∀ i j, w' i < w' j ↔ w j < w i) (a : coordinateHopfAlgebra R n) :
@@ -169,7 +179,8 @@ theorem weightParabolicInverseTransposeIso_hom_weightParabolicCoordinateMap
   congr($(weightParabolicCoordinateMap_comp_weightParabolicInverseTransposeIso_hom h).hom a)
 
 /-- The inverse of the isomorphism between opposite weight parabolics sends the restriction of a
-function `a` on `GLₙ` to the restriction of `a ∘ θ`, for `θ` inverse transpose. -/
+function {lean}`a` on $`\operatorname{GL}_n` to the restriction of $`a \circ \theta`, for $`\theta`
+inverse transpose. -/
 @[simp↓]
 theorem weightParabolicInverseTransposeIso_inv_weightParabolicCoordinateMap
     (h : ∀ i j, w' i < w' j ↔ w j < w i) (a : coordinateHopfAlgebra R n) :
@@ -180,10 +191,11 @@ theorem weightParabolicInverseTransposeIso_inv_weightParabolicCoordinateMap
 
 /-! ### The diagonal characters -/
 
-/-- **Inverse transpose inverts the diagonal characters.** For opposite injective rankings `w`
-and `w'`, the isomorphism between the Borel subgroups `B_{w'}` and `B_w` induced by inverse
-transpose carries the `i`-th diagonal character of `B_{w'}` to the inverse of the `i`-th diagonal
-character of `B_w`: the `i`-th diagonal entry of `(b⁻¹)ᵀ` is `bᵢᵢ⁻¹`. -/
+/-- *Inverse transpose inverts the diagonal characters.* For opposite injective rankings {lean}`w`
+and {lean}`w'`, the isomorphism between the Borel subgroups $`B_{w'}` and $`B_w` induced by inverse
+transpose carries the {lean}`i`-th diagonal character of $`B_{w'}` to the inverse of the
+{lean}`i`-th diagonal character of $`B_w`: the {lean}`i`-th diagonal entry of $`(b^{-1})^T` is
+$`b_{ii}^{-1}`. -/
 theorem mapGroupLike_weightParabolicInverseTransposeIso_hom_weightParabolicDiagonalGroupLike
     (h : ∀ i j, w' i < w' j ↔ w j < w i) (hw : Function.Injective w)
     (hw' : Function.Injective w') (i : Fin n) :
@@ -198,10 +210,10 @@ theorem mapGroupLike_weightParabolicInverseTransposeIso_hom_weightParabolicDiago
     val_weightParabolicDiagonalGroupLike, ← BialgHomClass.map_antipode,
     ← antipode_transposeCoordinateAlgEquiv, genericMatrix_apply, transposeCoordinateAlgEquiv_X]
 
-/-- **Inverse transpose negates the weights of the diagonal characters.** For opposite injective
-rankings `w` and `w'`, the isomorphism between the Borel subgroups `B_{w'}` and `B_w` induced by
-inverse transpose carries the character `b ↦ ∏ᵢ bᵢᵢ ^ dᵢ` of `B_{w'}` to the character
-`b ↦ ∏ᵢ bᵢᵢ ^ (-dᵢ)` of `B_w`. -/
+/-- *Inverse transpose negates the weights of the diagonal characters.* For opposite injective
+rankings {lean}`w` and {lean}`w'`, the isomorphism between the Borel subgroups $`B_{w'}` and $`B_w`
+induced by inverse transpose carries the character $`b \mapsto \prod_i b_{ii}^{d_i}` of $`B_{w'}` to
+the character $`b \mapsto \prod_i b_{ii}^{-d_i}` of $`B_w`. -/
 theorem mapGroupLike_weightParabolicInverseTransposeIso_hom_weightParabolicWeightGroupLike
     (h : ∀ i j, w' i < w' j ↔ w j < w i) (hw : Function.Injective w)
     (hw' : Function.Injective w') (d : Fin n → ℤ) :
@@ -217,11 +229,12 @@ theorem mapGroupLike_weightParabolicInverseTransposeIso_hom_weightParabolicWeigh
 
 /-! ### Weight functions -/
 
-/-- **Inverse transpose negates right weights.** Let `w` and `w'` be opposite injective rankings
-of the indices, with Borel subgroups `B_w` and `B_{w'}` of `GLₙ`, and let
-`χ_d : b ↦ ∏ᵢ bᵢᵢ ^ dᵢ` for an integer vector `d`. A function `f` on `GLₙ` satisfies
-`f(g b) = χ_d(b) f(g)` for `b` in `B_{w'}` exactly when `f ∘ θ`, for `θ` inverse transpose,
-satisfies the same equation for `b` in `B_w` and the character `χ_{-d}`. -/
+/-- *Inverse transpose negates right weights.* Let {lean}`w` and {lean}`w'` be opposite injective
+rankings of the indices, with Borel subgroups $`B_w` and $`B_{w'}` of $`\operatorname{GL}_n`, and
+let $`\chi_d : b \mapsto \prod_i b_{ii}^{d_i}` for an integer vector {lean}`d`. A function {lean}`f`
+on $`\operatorname{GL}_n` satisfies $`f(g b) = \chi_d(b) f(g)` for $`b` in $`B_{w'}` exactly when
+$`f \circ \theta`, for $`\theta` inverse transpose, satisfies the same equation for $`b` in $`B_w`
+and the character $`\chi_{-d}`. -/
 theorem inverseTransposeCoordinateIso_hom_mem_rightWeightSubcomodule_iff
     (h : ∀ i j, w' i < w' j ↔ w j < w i) (hw : Function.Injective w)
     (hw' : Function.Injective w') {d : Fin n → ℤ} {f : coordinateHopfAlgebra R n} :
@@ -249,11 +262,12 @@ theorem inverseTransposeCoordinateIso_hom_mem_rightWeightSubcomodule_iff
     rwa [mapGroupLike_weightParabolicInverseTransposeIso_hom_weightParabolicWeightGroupLike h hw
       hw'] at hf'
 
-/-- **Transposition exchanges left and right weight functions of opposite Borel subgroups.** Let
-`w` and `w'` be opposite injective rankings of the indices, with Borel subgroups `B_w` and
-`B_{w'}` of `GLₙ`, and let `χ_d : b ↦ ∏ᵢ bᵢᵢ ^ dᵢ` for an integer vector `d`. A function `F` on
-`GLₙ` satisfies `F(b g) = χ_d(b) F(g)` for `b` in `B_{w'}` exactly when `f = F ∘ τ`, for `τ` the
-transposition, satisfies `f(g b) = χ_d(b) f(g)` for `b` in `B_w`. -/
+/-- *Transposition exchanges left and right weight functions of opposite Borel subgroups.* Let
+{lean}`w` and {lean}`w'` be opposite injective rankings of the indices, with Borel subgroups $`B_w`
+and $`B_{w'}` of $`\operatorname{GL}_n`, and let $`\chi_d : b \mapsto \prod_i b_{ii}^{d_i}` for an
+integer vector {lean}`d`. A function {lean}`F` on $`\operatorname{GL}_n` satisfies
+$`F(b g) = \chi_d(b) F(g)` for $`b` in $`B_{w'}` exactly when $`f = F \circ \tau`, for $`\tau` the
+transposition, satisfies $`f(g b) = \chi_d(b) f(g)` for $`b` in $`B_w`. -/
 theorem transposeCoordinateAlgEquiv_mem_rightWeightSubcomodule_iff
     (h : ∀ i j, w' i < w' j ↔ w j < w i) (hw : Function.Injective w)
     (hw' : Function.Injective w') {d : Fin n → ℤ} {F : coordinateHopfAlgebra R n} :
