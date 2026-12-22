@@ -11,19 +11,25 @@ public import Mathlib.Algebra.Order.Group.PosPart
 public import Mathlib.Algebra.Order.Monoid.OrderDual
 public import Mathlib.Algebra.Tropical.Basic
 public import Mathlib.Data.Finsupp.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Infimum-tropical exponents
 
-`InfTropical A` is the tropicalization of an inf-semilattice-ordered additive commutative group.
-Auxiliary addition is infimum, and multiplication is addition of exponents. Taking the
-order dual of the exponent group gives supremum as auxiliary addition.
+{forward_lean (ns := TauCeti.InfTropical)}`InfTropical A` is the tropicalization of an
+inf-semilattice-ordered additive commutative group. Auxiliary addition is infimum, and
+multiplication is addition of exponents. Taking the order dual of the exponent group gives supremum
+as auxiliary addition.
 
-`InfTropical.reindex` transports exponent vectors along an equivalence of index sets. For
-linearly ordered exponents, the comparisons `equivMinTropical` and `equivMaxTropical` identify
-this construction with Mathlib's min- and max-tropical types. The file also records the
-natural-number cast characterization in `MinTropical` and `MaxTropical`.
-`MinTropical.withZeroEquiv` identifies adjoining an absorbing zero with adjoining a top
+{forward (full := TauCeti.InfTropical.reindex)}`InfTropical.reindex` transports exponent vectors
+along an equivalence of index sets. For linearly ordered exponents, the comparisons
+{forward (full := TauCeti.InfTropical.equivMinTropical)}`equivMinTropical` and
+{forward (full := TauCeti.InfTropical.equivMaxTropical)}`equivMaxTropical` identify this
+construction with Mathlib's min- and max-tropical types. The file also records the natural-number
+cast characterization in {name}`MinTropical` and {name}`MaxTropical`.
+{forward}`MinTropical.withZeroEquiv` identifies adjoining an absorbing zero with adjoining a top
 exponent.
 -/
 
@@ -41,12 +47,12 @@ namespace InfTropical
 variable {A : Type*}
 
 /-- Reinterpret an exponent as a min-tropical element.
-See `ofAddEquiv` for the equivalence. -/
+See {forward}`ofAddEquiv` for the equivalence. -/
 @[expose]
 def ofAdd (a : A) : InfTropical A := Multiplicative.ofAdd a
 
 /-- Reinterpret a min-tropical element as an exponent.
-See `toAddEquiv` for the equivalence. -/
+See {forward}`toAddEquiv` for the equivalence. -/
 @[expose]
 def toAdd (a : InfTropical A) : A := Multiplicative.toAdd a
 
@@ -270,8 +276,8 @@ theorem reindex_symm (e : J ≃ J') : (reindex (A := A) e).symm = reindex e.symm
 
 end Finsupp
 
-/-- Infimum addition and multiplication by addition on `InfTropical A` agree with the
-corresponding operations on `MinTropical A` when `A` is linearly ordered. -/
+/-- Infimum addition and multiplication by addition on {lean}`InfTropical A` agree with the
+corresponding operations on {lean}`MinTropical A` when {lean}`A` is linearly ordered. -/
 def equivMinTropical [Add A] [LinearOrder A] : InfTropical A ≃+* MinTropical A where
   toEquiv := toAddEquiv.trans MinTropical.tropEquiv
   map_mul' a b := by apply MinTropical.untrop_injective; simp
@@ -285,8 +291,9 @@ theorem equivMinTropical_apply [Add A] [LinearOrder A] (a : InfTropical A) :
 theorem equivMinTropical_symm_apply [Add A] [LinearOrder A] (a : MinTropical A) :
     equivMinTropical.symm a = ofAdd (MinTropical.untrop a) := (rfl)
 
-/-- Supremum addition (via `Aᵒᵈ`) and multiplication by addition on `InfTropical Aᵒᵈ` agree
-with the corresponding operations on `MaxTropical A` when `A` is linearly ordered. -/
+/-- Supremum addition (via $`A^{od}`) and multiplication by addition on {lean}`InfTropical Aᵒᵈ`
+agree with the corresponding operations on {lean}`MaxTropical A` when {lean}`A` is linearly ordered.
+-/
 def equivMaxTropical [Add A] [LinearOrder A] : InfTropical Aᵒᵈ ≃+* MaxTropical A :=
   equivMinTropical.trans MinTropical.equivMaxTropical
 
@@ -301,7 +308,7 @@ theorem equivMaxTropical_symm_apply [Add A] [LinearOrder A] (a : MaxTropical A) 
   rw [RingEquiv.apply_symm_apply, equivMaxTropical_apply]
   rfl
 
-/-- For finite `J`, finitely supported exponents are arbitrary tuples of tropical exponents.
+/-- For finite {lean}`J`, finitely supported exponents are arbitrary tuples of tropical exponents.
 Both operations are componentwise. -/
 noncomputable def equivFun [AddZeroClass A] [SemilatticeInf A] [Finite J] :
     InfTropical (J →₀ A) ≃+* (J → InfTropical A) where
@@ -321,7 +328,8 @@ theorem equivFun_apply [AddZeroClass A] [SemilatticeInf A] [Finite J]
 theorem toAdd_equivFun_symm [AddZeroClass A] [SemilatticeInf A] [Finite J]
     (a : J → InfTropical A) (j : J) : toAdd (equivFun.symm a) j = toAdd (a j) := (rfl)
 
-/-- For finite `J`, finitely supported exponents are also arbitrary tuples in `MinTropical A`. -/
+/-- For finite {lean}`J`, finitely supported exponents are also arbitrary tuples in
+{lean}`MinTropical A`. -/
 noncomputable def equivMinTropicalFun [AddZeroClass A] [LinearOrder A] [Finite J] :
     InfTropical (J →₀ A) ≃+* (J → MinTropical A) where
   toEquiv := equivFun.toEquiv.trans
@@ -351,13 +359,13 @@ section NatCast
 
 variable {R : Type*} [LinearOrder R] [OrderTop R] [Zero R]
 
-/-- A natural number casts to `0` if it is zero and to `1` otherwise in `MinTropical R`. -/
+/-- A natural number casts to $`0` if it is zero and to $`1` otherwise in {lean}`MinTropical R`. -/
 @[to_dual
   /-- A natural number casts to `0` if it is zero and to `1` otherwise in `MaxTropical R`. -/]
 theorem natCast_def (n : ℕ) : (n : MinTropical R) = if n = 0 then 0 else 1 :=
   (rfl)
 
-/-- Every nonzero natural number casts to `1` in `MinTropical R`. -/
+/-- Every nonzero natural number casts to $`1` in {lean}`MinTropical R`. -/
 @[to_dual (attr := simp)
   /-- Every nonzero natural number casts to `1` in `MaxTropical R`. -/]
 theorem natCast_eq_one {n : ℕ} (hn : n ≠ 0) : (n : MinTropical R) = 1 := by

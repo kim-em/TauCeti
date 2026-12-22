@@ -13,30 +13,37 @@ public import TauCeti.Algebra.BrauerGroup.ULift
 public import TauCeti.Algebra.Quaternion.BrauerClass
 public import TauCeti.FieldTheory.SquareClassGroup.Multiplicative
 import Mathlib.LinearAlgebra.TensorProduct.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of quaternion algebras
 
 Extending scalars in a quaternion algebra amounts to applying the algebra map to its three
-parameters. The equivalence `TauCeti.QuaternionAlgebra.baseChange` identifies
-`S ⊗[R] ℍ[R,a,b,c]` with `ℍ[S,algebraMap R S a,algebraMap R S b,algebraMap R S c]`.
-It lets quaternion algebras and their splitting isomorphisms be transported along extensions.
-The construction works over arbitrary commutative rings, including in characteristic two.
+parameters. The equivalence {forward}`TauCeti.QuaternionAlgebra.baseChange` identifies
+$`S \otimes_{R} \mathbb{H}[R,a,b,c]` with
+$`\mathbb{H}[S,\operatorname{algebraMap}(a),\operatorname{algebraMap}(b),\operatorname{algebraMap}(c)]`.
+It lets quaternion algebras and their splitting isomorphisms be transported along extensions. The
+construction works over arbitrary commutative rings, including in characteristic two.
 
-The formula `baseChange_tmul` sends a pure tensor to the scalar multiple of the coefficientwise
-image `TauCeti.QuaternionAlgebra.map`. The inverse formula `baseChange_symm_mk` expands a
-quaternion in the basis `1, i, j, k`.
-For the two-parameter notation, `baseChangeTwoParams` gives the equivalence directly with
-`ℍ[S,algebraMap R S a,algebraMap R S b]`.
+The formula {forward (full := TauCeti.QuaternionAlgebra.baseChange_tmul)}`baseChange_tmul` sends a
+pure tensor to the scalar multiple of the coefficientwise image
+{name}`TauCeti.QuaternionAlgebra.map`. The inverse formula
+{forward (full := TauCeti.QuaternionAlgebra.baseChange_symm_mk)}`baseChange_symm_mk` expands a
+quaternion in the basis $`1, i, j, k`. For the two-parameter notation,
+{forward (full := TauCeti.QuaternionAlgebra.baseChangeTwoParams)}`baseChangeTwoParams` gives the
+equivalence directly with
+$`\mathbb{H}[S,\operatorname{algebraMap}(a),\operatorname{algebraMap}(b)]`.
 
-Over fields in which `2` is invertible, the Brauer class of a quaternion algebra is therefore
+Over fields in which $`2` is invertible, the Brauer class of a quaternion algebra is therefore
 carried by scalar extension to the class with the same parameters
-(`TauCeti.BrauerGroup.baseChange_quaternionClass`), and the quaternion pairing on square classes
-is carried to the pairing of the pushed-forward square classes
-(`TauCeti.BrauerGroup.baseChange_quaternionClassOnSquareClasses`). The same holds for the
-identification of the Brauer group of `K` with that of its universe lift `ULift K`
-(`TauCeti.BrauerGroup.uliftEquiv_quaternionClass` and
-`TauCeti.BrauerGroup.uliftEquiv_quaternionClassOnSquareClasses`).
+({forward}`TauCeti.BrauerGroup.baseChange_quaternionClass`), and the quaternion pairing on square
+classes is carried to the pairing of the pushed-forward square classes
+({forward}`TauCeti.BrauerGroup.baseChange_quaternionClassOnSquareClasses`). The same holds for the
+identification of the Brauer group of $`K` with that of its universe lift {forward_lean}`ULift K`
+({forward}`TauCeti.BrauerGroup.uliftEquiv_quaternionClass` and
+{forward}`TauCeti.BrauerGroup.uliftEquiv_quaternionClassOnSquareClasses`).
 -/
 
 public section
@@ -95,7 +102,7 @@ theorem baseChange_tmul (s : S) (q : ℍ[R,a,b,c]) :
     baseChange R S a b c (s ⊗ₜ[R] q) = s • map a b c (algebraMap R S) rfl rfl rfl q := by
   rw [← AlgEquiv.coe_toAlgHom, baseChange_toAlgHom, baseChangeHom_tmul]
 
-/-- The inverse base-change equivalence expands a quaternion in the basis `1, i, j, k`. -/
+/-- The inverse base-change equivalence expands a quaternion in the basis $`1, i, j, k`. -/
 @[simp]
 theorem baseChange_symm_mk (w x y z : S) :
     (baseChange R S a b c).symm ⟨w, x, y, z⟩ =
@@ -128,7 +135,7 @@ theorem baseChangeTwoParams_tmul (s : S) (q : ℍ[R,a,b]) :
   cases h
   rfl
 
-/-- The inverse two-parameter base change expands a quaternion in the basis `1, i, j, k`. -/
+/-- The inverse two-parameter base change expands a quaternion in the basis $`1, i, j, k`. -/
 @[simp]
 theorem baseChangeTwoParams_symm_mk (w x y z : S) :
     (baseChangeTwoParams R S a b).symm ⟨w, x, y, z⟩ =
@@ -143,8 +150,8 @@ theorem baseChangeTwoParams_symm_mk (w x y z : S) :
 
 variable {R S a b} {c d : R}
 
-/-- Isomorphic quaternion algebras `ℍ[R,a,b] ≃ ℍ[R,c,d]` stay isomorphic after extending scalars
-to any commutative `R`-algebra `S`. -/
+/-- Isomorphic quaternion algebras $`\mathbb{H}[R,a,b] \simeq \mathbb{H}[R,c,d]` stay isomorphic
+after extending scalars to any commutative {lean}`R`-algebra {lean}`S`. -/
 theorem nonempty_algEquiv_baseChangeTwoParams (h : Nonempty (ℍ[R,a,b] ≃ₐ[R] ℍ[R,c,d])) :
     Nonempty (ℍ[S,algebraMap R S a,algebraMap R S b] ≃ₐ[S]
       ℍ[S,algebraMap R S c,algebraMap R S d]) :=
@@ -160,7 +167,7 @@ universe u
 variable {K L : Type u} [Field K] [Field L] [Algebra K L]
   [Invertible (2 : K)] [Invertible (2 : L)]
 
-/-- **Scalar extension of a quaternion symbol**: the Brauer class of a quaternion algebra is
+/-- *Scalar extension of a quaternion symbol*: the Brauer class of a quaternion algebra is
 carried to the class with the same parameters viewed in the extension field. -/
 @[simp]
 theorem baseChange_quaternionClass (a b : Kˣ) :
@@ -170,7 +177,7 @@ theorem baseChange_quaternionClass (a b : Kˣ) :
   rw [quaternionClass_def, baseChange_mk, quaternionClass_def]
   exact mk_eq_mk_of_algEquiv (QuaternionAlgebra.baseChangeTwoParams K L a b)
 
-/-- **Scalar extension of the quaternion pairing on square classes**: the pairing of two square
+/-- *Scalar extension of the quaternion pairing on square classes*: the pairing of two square
 classes is carried to the pairing of their images in the square-class group of the extension. -/
 @[simp]
 theorem baseChange_quaternionClassOnSquareClasses (x y : SquareClassGroup K) :
@@ -187,9 +194,9 @@ universe w
 
 variable (K : Type u) [Field K] [Invertible (2 : K)] [Invertible (2 : ULift.{w} K)]
 
-/-- **A quaternion symbol in the Brauer group of a universe lift**: the identification
-`TauCeti.BrauerGroup.uliftEquiv` carries the class of `(a, b)_K` to the class of the quaternion
-algebra over `ULift K` with the same parameters. -/
+/-- *A quaternion symbol in the Brauer group of a universe lift*: the identification
+{name}`TauCeti.BrauerGroup.uliftEquiv` carries the class of $`(a, b)_K` to the class of the
+quaternion algebra over {lean}`ULift K` with the same parameters. -/
 @[simp]
 theorem uliftEquiv_quaternionClass (a b : Kˣ) :
     uliftEquiv.{u, w} K (quaternionClass a b) =
@@ -198,9 +205,9 @@ theorem uliftEquiv_quaternionClass (a b : Kˣ) :
   rw [quaternionClass_def, uliftEquiv_mk, quaternionClass_def]
   exact mk_eq_mk_of_algEquiv (QuaternionAlgebra.baseChangeTwoParams K (ULift.{w} K) a b)
 
-/-- **The quaternion pairing on square classes in the Brauer group of a universe lift**: the
-identification `TauCeti.BrauerGroup.uliftEquiv` carries the pairing of two square classes to the
-pairing of their images in the square-class group of `ULift K`. -/
+/-- *The quaternion pairing on square classes in the Brauer group of a universe lift*: the
+identification {name}`TauCeti.BrauerGroup.uliftEquiv` carries the pairing of two square classes to
+the pairing of their images in the square-class group of {lean}`ULift K`. -/
 @[simp]
 theorem uliftEquiv_quaternionClassOnSquareClasses (x y : SquareClassGroup K) :
     uliftEquiv.{u, w} K (quaternionClassOnSquareClasses x y) =

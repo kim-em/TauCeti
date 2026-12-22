@@ -9,14 +9,17 @@ public import TauCeti.Algebra.PositiveDegrees.Basic
 public import Mathlib.Algebra.Group.Submonoid.Operations
 public import Mathlib.Order.PartialSups
 import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps of positive degree data
 
-A `PositiveDegreeMap` is an additive map preserving allowed and nonzero degrees,
-with a monotone cutoff modulus. The modulus bounds source degrees of elements
-whose images survive a target cutoff; this is the direction needed to induce
-maps on graded truncations and their inverse limits.
+A {forward (full := TauCeti.PositiveDegreeMap)}`PositiveDegreeMap` is an additive map preserving
+allowed and nonzero degrees, with a monotone cutoff modulus. The modulus bounds source degrees of
+elements whose images survive a target cutoff; this is the direction needed to induce maps on graded
+truncations and their inverse limits.
 
 Identity maps have identity modulus, and successive moduli compose in reverse
 order to the underlying maps. We construct maps from arbitrary cutoff bounds,
@@ -26,9 +29,12 @@ image of a target cutoff. In particular, changing the positive degree function
 on a fixed monoid admits cutoff bounds in both directions, and so does an additive
 isomorphism carrying one allowed monoid onto the other.
 
-Adapted from `Mei/Algebra/PositiveDegrees/Map.lean` in
+Adapted from [Mei/Algebra/PositiveDegrees/Map.lean][Map] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`7f1e4c7714fb020473694755ad8748c8f15d0e7f`, released under Apache 2.0.
+[7f1e4c7714fb020473694755ad8748c8f15d0e7f][Mei-7f1e4c7], released under Apache 2.0.
+
+[Map]: https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/Algebra/PositiveDegrees/Map.lean
+[Mei-7f1e4c7]: https://github.com/yuma-mizuno-lean/Mei/tree/7f1e4c7714fb020473694755ad8748c8f15d0e7f
 -/
 
 public section
@@ -91,7 +97,7 @@ theorem ext {T U : PositiveDegreeMap d e} (h : ∀ n, T n = U n)
   cases hm
   rfl
 
-/-- An image surviving order `k` comes from the source cutoff given by the modulus. -/
+/-- An image surviving order {lean}`k` comes from the source cutoff given by the modulus. -/
 theorem degree_le (T : PositiveDegreeMap d e) {n : N} (k : ℕ)
     (hn : n ∈ d.monoid) (h : e.degree (T n) ≤ k) :
     d.degree n ≤ T.modulus k := by
@@ -121,7 +127,7 @@ theorem id_apply (n : N) : id d n = n := (rfl)
 @[simp]
 theorem id_modulus (k : ℕ) : (id d).modulus k = k := (rfl)
 
-/-- Composition of positive degree maps. The modulus is `T.modulus ∘ U.modulus`. -/
+/-- Composition of positive degree maps. The modulus is {lean}`T.modulus ∘ U.modulus`. -/
 def comp (U : PositiveDegreeMap e f) (T : PositiveDegreeMap d e) :
     PositiveDegreeMap d f where
   toAddMonoidHom := U.toAddMonoidHom.comp T.toAddMonoidHom
@@ -212,7 +218,7 @@ theorem ofModulus_apply (T : N →+ M) (hmem) (μ) (hμ) (n : N) :
 theorem ofModulus_modulus (T : N →+ M) (hmem) (μ) (hμ) :
     (ofModulus (d := d) (e := e) T hmem μ hμ).modulus = partialSups μ := (rfl)
 
-/-- A linear source-degree bound gives modulus `k ↦ c * k`.
+/-- A linear source-degree bound gives modulus $`k \mapsto c \cdot k`.
 The bound must control the source degree by the image degree. -/
 def ofBound (T : N →+ M) (hmem : ∀ n ∈ d.monoid, T n ∈ e.monoid)
     (c : ℕ)
@@ -275,8 +281,8 @@ noncomputable def ofFinitePreimage (T : N →+ M)
 theorem ofFinitePreimage_apply (T : N →+ M) (hmem) (hfin) (n : N) :
     ofFinitePreimage (d := d) (e := e) T hmem hfin n = T n := (rfl)
 
-/-- The modulus is the finite supremum of the source degrees in the inverse cutoff.
-Source degrees are nonnegative on the allowed monoid, so `toNat` loses no information. -/
+/-- The modulus is the finite supremum of the source degrees in the inverse cutoff. Source degrees
+are nonnegative on the allowed monoid, so {name (full := Int.toNat)}`toNat` loses no information. -/
 @[simp]
 theorem ofFinitePreimage_modulus (T : N →+ M) (hmem) (hfin) (k : ℕ) :
     (ofFinitePreimage (d := d) (e := e) T hmem hfin).modulus k =
@@ -326,10 +332,10 @@ theorem changeDegree_modulus_le_iff (d e : PositiveDegrees N) (hP) (k l : ℕ) :
       ∀ n ∈ d.monoid, e.degree n ≤ k → d.degree n ≤ l :=
   ofInjectiveOn_modulus_le_iff _ _ _ _ _
 
-/-- An additive isomorphism carrying the source allowed monoid into the target allowed monoid
-is a positive degree map. Its modulus is the maximum source degree over each inverse target
-cutoff, as for `ofInjectiveOn`. When the isomorphism carries one allowed monoid onto the other,
-`ofAddEquiv T.symm` gives the positive degree map in the reverse direction. -/
+/-- An additive isomorphism carrying the source allowed monoid into the target allowed monoid is a
+positive degree map. Its modulus is the maximum source degree over each inverse target cutoff, as
+for {name}`ofInjectiveOn`. When the isomorphism carries one allowed monoid onto the other,
+{lean}`ofAddEquiv T.symm` gives the positive degree map in the reverse direction. -/
 noncomputable def ofAddEquiv (T : N ≃+ M) (hT : d.monoid.map T ≤ e.monoid) :
     PositiveDegreeMap d e :=
   ofInjectiveOn T (fun _ hn => hT (AddSubmonoid.mem_map_of_mem T hn)) T.injective.injOn

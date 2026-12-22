@@ -7,12 +7,16 @@ module
 
 public import TauCeti.Algebra.Vertex.VertexOperator
 
-/-! The regularity convention is adapted from `PreVertexAlgebra.regularity` in
-[the maintained Lean_VOA source](https://github.com/jcguu95/Lean_VOA/blob/72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1/VOA/Maintained/Foundations/Core/VertexAlgebra.lean).
-The coefficient dictionary below is our comparison with the existing native field carrier.
-We deeply thank Fedor K. Popov and Leonardo Rastelli for their foundational work.
-Tau Ceti integration by Jin-Cheng Guu, aided by Muse Spark and Codex.
-Original author and Apache-2.0 notices are retained. -/
+set_option doc.verso true
+
+/-! The regularity convention is adapted from the pre-vertex algebra regularity axiom in
+[the maintained
+Lean\_VOA
+source](https://github.com/jcguu95/Lean_VOA/blob/72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1/VOA/Maintained/Foundations/Core/VertexAlgebra.lean).
+The coefficient dictionary below is our comparison with the existing native field carrier. We deeply
+thank Fedor K. Popov and Leonardo Rastelli for their foundational work. Tau Ceti integration by
+Jin-Cheng Guu, aided by Muse Spark and Codex. Original author and Apache-2.0 notices are retained.
+-/
 
 /-!
 # Exponent coefficients and native Laurent fields
@@ -55,7 +59,8 @@ theorem isRegular_iff (Y : StateCoefficients R V M) :
     IsRegular Y ↔ ∀ (a : V) (b : M), ∃ N : ℤ,
       ∀ n : ℤ, N ≤ n → (Y a (-n - 1)) b = 0 := Iff.rfl
 
-/-- Source mode truncation gives exactly the bounded-pole condition of `of_coeff`. -/
+/-- Source mode truncation gives exactly the bounded-pole condition of
+{name}`VertexOperator.of_coeff`. -/
 theorem support_bddBelow (Y : StateCoefficients R V M) (h : IsRegular Y) (a : V) (b : M) :
     BddBelow (Function.support fun j : ℤ => (Y a j) b) := by
   obtain ⟨N, hN⟩ := h a b

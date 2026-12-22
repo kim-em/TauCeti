@@ -9,30 +9,34 @@ public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.Algebra.QuadraticAlgebra.Basic
 
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quadratic involution as an algebra automorphism
 
-The quadratic involution `star` of `QuadraticAlgebra R a b`, sending `x + yω` to
-`(x + by) - yω`, fixes `R`. Mathlib bundles it as the `R`-algebra automorphism
-`QuadraticAlgebra.starAlgEquiv`. This file records that it sends `ω` to `b - ω`, that the bundled
-automorphism is its own inverse, that it commutes with evaluating polynomials over `R`, so that
-the roots of such a polynomial are closed under conjugation, and that two `R`-algebra maps from
-`QuadraticAlgebra R a b` into a commutative `R`-algebra without zero divisors agree up to
-conjugation.
+The quadratic involution {name}`star` of {forward_lean}`QuadraticAlgebra R a b`, sending
+$`x + y\omega` to $`(x + by) - y\omega`, fixes $`R`. Mathlib bundles it as the $`R`-algebra
+automorphism {name}`QuadraticAlgebra.starAlgEquiv`. This file records that it sends $`\omega` to
+$`b - \omega`, that the bundled automorphism is its own inverse, that it commutes with evaluating
+polynomials over $`R`, so that the roots of such a polynomial are closed under conjugation, and that
+two $`R`-algebra maps from {forward_lean}`QuadraticAlgebra R a b` into a commutative $`R`-algebra
+without zero divisors agree up to conjugation.
 
 ## Main results
 
-* `QuadraticAlgebra.star_omega`: `star ω = b - ω`.
-* `QuadraticAlgebra.aeval_star`: `p(star z) = star (p(z))` for a polynomial `p` over `R`.
-* `QuadraticAlgebra.star_mem_aroots`: the roots of a polynomial over `R` are closed under
+* {forward}`QuadraticAlgebra.star_omega`: $`\operatorname{star}(\omega) = b - \omega`.
+* {forward}`QuadraticAlgebra.aeval_star`: $`p(\operatorname{star}(z)) = \operatorname{star}(p(z))`
+  for a polynomial $`p` over $`R`.
+* {forward}`QuadraticAlgebra.star_mem_aroots`: the roots of a polynomial over $`R` are closed under
   conjugation.
-* `AlgHom.eq_or_eq_comp_starAlgEquiv`: two `R`-algebra maps from `QuadraticAlgebra R a b` into a
-  commutative `R`-algebra without zero divisors agree, or agree after precomposing one of them
-  with conjugation.
-* `AlgHom.eq_id_or_eq_starAlgEquiv`: when `QuadraticAlgebra R a b` has no zero divisors (for
-  instance the quadratic field `K(√r)` over a field `K`, for `r` not a square), the identity and
-  conjugation are its only `R`-algebra endomorphisms.
+* {forward}`AlgHom.eq_or_eq_comp_starAlgEquiv`: two $`R`-algebra maps from
+  {forward_lean}`QuadraticAlgebra R a b` into a commutative $`R`-algebra without zero divisors
+  agree, or agree after precomposing one of them with conjugation.
+* {forward}`AlgHom.eq_id_or_eq_starAlgEquiv`: when {forward_lean}`QuadraticAlgebra R a b` has no
+  zero divisors (for instance the quadratic field $`K(\sqrt{r})` over a field $`K`, for $`r` not a
+  square), the identity and conjugation are its only $`R`-algebra endomorphisms.
 -/
 
 public section
@@ -41,8 +45,8 @@ namespace QuadraticAlgebra
 
 variable {R : Type*} [CommRing R] {a b : R}
 
-/-- Conjugation sends the generator `ω` to the conjugate root `b - ω` of `X ^ 2 - b X - a`, which
-may coincide with `ω`. -/
+/-- Conjugation sends the generator $`\omega` to the conjugate root $`b - \omega` of
+$`X^2 - b X - a`, which may coincide with $`\omega`. -/
 @[simp] theorem star_omega : star (ω : QuadraticAlgebra R a b) = algebraMap R _ b - ω := by
   rw [star_eq, trace_omega]
 
@@ -52,14 +56,14 @@ may coincide with `ω`. -/
   AlgEquiv.ext fun _ ↦ by simp
 
 open Polynomial in
-/-- Conjugation commutes with evaluating a polynomial with coefficients in `R`. -/
+/-- Conjugation commutes with evaluating a polynomial with coefficients in {lean}`R`. -/
 theorem aeval_star (z : QuadraticAlgebra R a b) (p : R[X]) :
     aeval (star z) p = star (aeval z p) := by
   rw [← starAlgEquiv_apply, aeval_algHom_apply, starAlgEquiv_apply]
 
 open Polynomial in
-/-- The roots in `QuadraticAlgebra R a b` of a polynomial with coefficients in `R` are closed
-under conjugation. -/
+/-- The roots in {lean}`QuadraticAlgebra R a b` of a polynomial with coefficients in {lean}`R` are
+closed under conjugation. -/
 theorem star_mem_aroots [IsDomain (QuadraticAlgebra R a b)] {p : R[X]}
     {z : QuadraticAlgebra R a b} (hz : z ∈ p.aroots (QuadraticAlgebra R a b)) :
     star z ∈ p.aroots (QuadraticAlgebra R a b) := by
@@ -74,8 +78,9 @@ open QuadraticAlgebra
 
 variable {R : Type*} [CommRing R] {a b : R}
 
-/-- Two `R`-algebra maps from `QuadraticAlgebra R a b` into a commutative `R`-algebra without
-zero divisors are equal, or equal after precomposing one of them with conjugation. -/
+/-- Two {lean}`R`-algebra maps from {lean}`QuadraticAlgebra R a b` into a commutative
+{lean}`R`-algebra without zero divisors are equal, or equal after precomposing one of them with
+conjugation. -/
 theorem eq_or_eq_comp_starAlgEquiv {B : Type*} [CommRing B]
     [Algebra R B] [NoZeroDivisors B] (f g : QuadraticAlgebra R a b →ₐ[R] B) :
     f = g ∨ f = g.comp (starAlgEquiv : QuadraticAlgebra R a b ≃ₐ[R] _).toAlgHom := by
@@ -91,8 +96,8 @@ theorem eq_or_eq_comp_starAlgEquiv {B : Type*} [CommRing B]
   · exact .inl (algHom_ext (sub_eq_zero.mp h))
   · exact .inr (algHom_ext (by simpa using sub_eq_zero.mp h))
 
-/-- If `QuadraticAlgebra R a b` has no zero divisors, an `R`-algebra endomorphism of it is the
-identity or conjugation. -/
+/-- If {lean}`QuadraticAlgebra R a b` has no zero divisors, an {lean}`R`-algebra endomorphism of it
+is the identity or conjugation. -/
 theorem eq_id_or_eq_starAlgEquiv [NoZeroDivisors (QuadraticAlgebra R a b)]
     (f : QuadraticAlgebra R a b →ₐ[R] QuadraticAlgebra R a b) :
     f = AlgHom.id R _ ∨ f = (starAlgEquiv : QuadraticAlgebra R a b ≃ₐ[R] _).toAlgHom := by

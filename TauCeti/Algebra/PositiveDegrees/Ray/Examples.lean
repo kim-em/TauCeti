@@ -8,40 +8,44 @@ module
 public import TauCeti.Algebra.PositiveDegrees.Ray.Basic
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Examples of supported rays
 
-Two computations in `ℤ × ℤ` show that supported rays are measured on actual allowed degrees.
+Two computations in $`\mathbb{Z} \times \mathbb{Z}` show that supported rays are measured on actual
+allowed degrees.
 
-* For the monoid `2ℕ e₁ + ℕ e₂` with coordinate-sum degree, the primitive vector `e₁` spans a
-  supported ray whose degrees are the positive even multiples of `e₁`, although `e₁` itself is
-  not an allowed degree.
-* For the parabolic monoid `{0} ∪ {(a, b) | 1 ≤ a, |b| ≤ a²}` with degree `δ(a, b) = a`, the
-  cutoffs are finite, yet every `(1, b)` is a supported primitive generator, of degree one. So
-  infinitely many supported generators have degree one, while only finitely many supported rays
-  carry an allowed degree of degree at most one (`TauCeti.PositiveDegrees.finite_raysAtOrder`).
+* For the monoid $`2\mathbb{N} e_1 + \mathbb{N} e_2` with coordinate-sum degree, the primitive
+  vector $`e_1` spans a supported ray whose degrees are the positive even multiples of $`e_1`,
+  although $`e_1` itself is not an allowed degree.
+* For the parabolic monoid $`\{0\} \cup \{(a, b) \mid 1 \le a,\ |b| \le a^2\}` with degree
+  $`\delta(a, b) = a`, the cutoffs are finite, yet every $`(1, b)` is a supported primitive
+  generator, of degree one. So infinitely many supported generators have degree one, while only
+  finitely many supported rays carry an allowed degree of degree at most one
+  ({name}`TauCeti.PositiveDegrees.finite_raysAtOrder`).
 -/
 
 public section
 
 namespace TauCeti.PositiveDegrees.Examples
 
-/-! ### A supported ray whose generator is not allowed -/
+/-! ## A supported ray whose generator is not allowed -/
 
-/-- The monoid `2ℕ e₁ + ℕ e₂`: pairs with even nonnegative first and nonnegative second
-coordinate. -/
+/-- The monoid $`2\mathbb{N} e_1 + \mathbb{N} e_2`: pairs with even nonnegative first and
+nonnegative second coordinate. -/
 def evenFstMonoid : AddSubmonoid (ℤ × ℤ) where
   carrier := {n | 0 ≤ n.1 ∧ Even n.1 ∧ 0 ≤ n.2}
   zero_mem' := ⟨le_rfl, Even.zero, le_rfl⟩
   add_mem' := fun ⟨ha, hea, hb⟩ ⟨hc, hec, hd⟩ =>
     ⟨add_nonneg ha hc, hea.add hec, add_nonneg hb hd⟩
 
-/-- Membership in `2ℕ e₁ + ℕ e₂`. -/
+/-- Membership in $`2\mathbb{N} e_1 + \mathbb{N} e_2`. -/
 @[simp]
 theorem mem_evenFstMonoid {n : ℤ × ℤ} :
     n ∈ evenFstMonoid ↔ 0 ≤ n.1 ∧ Even n.1 ∧ 0 ≤ n.2 := Iff.rfl
 
-/-- The monoid `2ℕ e₁ + ℕ e₂` graded by the coordinate sum. -/
+/-- The monoid $`2\mathbb{N} e_1 + \mathbb{N} e_2` graded by the coordinate sum. -/
 def evenFstDegrees : PositiveDegrees (ℤ × ℤ) where
   monoid := evenFstMonoid
   degree := AddMonoidHom.fst ℤ ℤ + AddMonoidHom.snd ℤ ℤ
@@ -64,7 +68,8 @@ theorem evenFstDegrees_monoid : evenFstDegrees.monoid = evenFstMonoid := (rfl)
 @[simp]
 theorem evenFstDegrees_degree (n : ℤ × ℤ) : evenFstDegrees.degree n = n.1 + n.2 := (rfl)
 
-/-- The supported ray of `2ℕ e₁ + ℕ e₂` spanned by the primitive vector `e₁ = (1, 0)`. -/
+/-- The supported ray of $`2\mathbb{N} e_1 + \mathbb{N} e_2` spanned by the primitive vector
+$`e_1 = (1, 0)`. -/
 def evenFstRay : SupportedRay evenFstDegrees where
   generator := (1, 0)
   isPrimitive := isPrimitive_def.mpr ⟨LinearMap.fst ℤ ℤ ℤ, rfl⟩
@@ -73,11 +78,11 @@ def evenFstRay : SupportedRay evenFstDegrees where
 @[simp]
 theorem evenFstRay_generator : evenFstRay.generator = (1, 0) := (rfl)
 
-/-- The generator `e₁` of the supported ray is not an allowed degree. -/
+/-- The generator $`e_1` of the supported ray is not an allowed degree. -/
 theorem evenFstRay_generator_notMem : evenFstRay.generator ∉ evenFstDegrees.monoid := by
   simp
 
-/-- The degrees on the ray spanned by `e₁` are the positive even multiples of `e₁`. -/
+/-- The degrees on the ray spanned by $`e_1` are the positive even multiples of $`e_1`. -/
 theorem evenFstRay_rayDegrees :
     evenFstRay.rayDegrees = {n | 0 < n.1 ∧ Even n.1 ∧ n.2 = 0} := by
   ext ⟨a, b⟩
@@ -92,7 +97,7 @@ theorem evenFstRay_rayDegrees :
 
 /-! ### Infinitely many supported generators of degree one -/
 
-/-- The parabolic monoid `{0} ∪ {(a, b) | 1 ≤ a, |b| ≤ a²}`. -/
+/-- The parabolic monoid $`\{0\} \cup \{(a, b) \mid 1 \le a,\ |b| \le a^2\}`. -/
 def parabolicMonoid : AddSubmonoid (ℤ × ℤ) where
   carrier := {n | n = 0 ∨ 1 ≤ n.1 ∧ |n.2| ≤ n.1 ^ 2}
   zero_mem' := Or.inl rfl
@@ -112,7 +117,7 @@ theorem mem_parabolicMonoid {n : ℤ × ℤ} :
     n ∈ parabolicMonoid ↔ n = 0 ∨ 1 ≤ n.1 ∧ |n.2| ≤ n.1 ^ 2 := Iff.rfl
 
 /-- The parabolic monoid graded by the first coordinate. Each cutoff lies in a finite box, since
-`|b| ≤ a²` bounds the second coordinate. -/
+$`|b| \le a^2` bounds the second coordinate. -/
 def parabolicDegrees : PositiveDegrees (ℤ × ℤ) where
   monoid := parabolicMonoid
   degree := AddMonoidHom.fst ℤ ℤ
@@ -135,8 +140,8 @@ theorem parabolicDegrees_monoid : parabolicDegrees.monoid = parabolicMonoid := (
 @[simp]
 theorem parabolicDegrees_degree (n : ℤ × ℤ) : parabolicDegrees.degree n = n.1 := (rfl)
 
-/-- For every integer `b`, the primitive vector `(1, b)` spans a supported ray of the parabolic
-monoid: its multiple `(a, a b)` is allowed as soon as `|b| ≤ a`. -/
+/-- For every integer {lean}`b`, the primitive vector $`(1, b)` spans a supported ray of the
+parabolic monoid: its multiple $`(a, a b)` is allowed as soon as $`|b| \le a`. -/
 def parabolicRay (b : ℤ) : SupportedRay parabolicDegrees where
   generator := (1, b)
   isPrimitive := isPrimitive_def.mpr ⟨LinearMap.fst ℤ ℤ ℤ, rfl⟩

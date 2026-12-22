@@ -9,27 +9,30 @@ public import TauCeti.Algebra.Algebra.DividedCommutator
 public import TauCeti.Algebra.Subalgebra.Center.Basic
 import Mathlib.Algebra.Lie.OfAssociative
 
+set_option doc.verso true
+
 /-!
 # Divided commutators on the center of a specialization
 
-Let `π : A →ₐ[R] B` be a surjective specialization of associative rings over a
-commutative semiring. A central, left-regular parameter `h` divides every actual kernel element
-of `π`: if `π z = 0`, then `z = h * a` for some ambient `a : A`.
+Let $`\pi : A \to B` be a surjective specialization of associative rings over a
+commutative semiring $`R`, that is, a surjective $`R`-algebra homomorphism ({name}`AlgHom`). A
+central, left-regular parameter $`h` divides every actual kernel element of $`\pi`: if
+$`\pi(z) = 0`, then $`z = h a` for some ambient $`a \in A`.
 
-The commutator of elements with central specializations is divisible by `h`. Its division
+The commutator of elements with central specializations is divisible by $`h`. Its division
 witness again has central specialization, and changing either lift leaves that
 specialization unchanged. The canonical center preimage therefore uses the existing
-`TauCeti.Algebra.dividedCommutator`; its bilinear operation descends through the canonical
-surjection to `Subalgebra.center R B`. The resulting bracket is alternating, satisfies
-Jacobi and both Leibniz rules, and vanishes on scalar elements.
+{name}`TauCeti.Algebra.dividedCommutator`; its bilinear operation descends through the canonical
+surjection to the center {name}`Subalgebra.center` of $`B`. The resulting bracket is
+alternating, satisfies Jacobi and both Leibniz rules, and vanishes on scalar elements.
 
-`centerDividedCommutator_apply_of_commutator_eq` computes the bracket from any ambient
-commutator equation. Its uniqueness theorem applies to an ordinary curried operation,
+{forward}`AlgHom.centerDividedCommutator_apply_of_commutator_eq` computes the bracket from any
+ambient commutator equation. Its uniqueness theorem applies to an ordinary curried operation,
 without requiring a bilinear structure in advance. The kernel hypothesis concerns ambient
-multiples, and assumes neither its converse nor `π h = 0`.
+multiples, and assumes neither its converse nor $`\pi(h) = 0`.
 
 The PBW Rees zero-fiber bracket is an application. This construction is motivated by
-Fedor Popov's formalization and Leonardo Rastelli's informal mathematics at Lean_VOA revision
+Fedor Popov's formalization and Leonardo Rastelli's informal mathematics at Lean\_VOA revision
 faedf8eb9e3fe275d3ac09e645aac694e496e965.
 -/
 
@@ -91,7 +94,7 @@ theorem map_mem_center_of_mul_eq_commutator (h : A)
   exact (sub_eq_zero.mp hp).symm
 
 /-- Divided commutators have equal specializations when the first lifts have equal
-specializations and the fixed second lift has central specialization and commutes with `h`. -/
+specializations and the fixed second lift has central specialization and commutes with {lean}`h`. -/
 theorem map_eq_map_of_mul_eq_commutator_of_map_eq (h : A)
     (hregular : IsLeftRegular h)
     (hkernel : ∀ z : A, π z = 0 → ∃ a : A, h * a = z)

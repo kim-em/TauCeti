@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Vertex.Module.ModeQuotient.Basic
 import TauCeti.Algebra.Vertex.SkewSymmetry
 
+set_option doc.verso true
+
 /-!
 # State skew symmetry on mode generators
 

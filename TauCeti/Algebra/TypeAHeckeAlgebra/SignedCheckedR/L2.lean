@@ -12,57 +12,65 @@ public import TauCeti.Analysis.Normed.Lp.Diagonal.Basic
 public import TauCeti.Analysis.Normed.Lp.Finsupp
 import Mathlib.Tactic.Module
 import TauCeti.Logic.Equiv.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The signed checked R-matrix on `ℓ²`
+# The signed checked R-matrix on $`\mathcal{l}^2`
 
-Let `ι` be a linearly ordered alphabet whose letters are designated positive or negative by a
-predicate `pos`, and let `s` be a scalar in `𝕜 = ℝ` or `ℂ`, with `Q = s ^ 2`. The signed checked
-R-matrix `TauCeti.signedCheckedR pos s j k` acts on the finitely supported vectors of the word
-space. This file extends it to a bounded operator `TauCeti.l2SignedCheckedR pos s j k` on the
-Hilbert space `ℓ²(Fin n → ι, 𝕜)` of square-summable functions of words, a model of the Hilbert
-tensor power `ℓ²(ι)^(⊗ n)` in which the words form an orthonormal basis. The alphabet may be
-infinite. In this basis
-the operator is given by the same formula as the algebraic one: on a word `w` whose letters at the
-strands `j` and `k` are `a` and `b`, writing `w'` for the word with these two letters exchanged,
+Let $`\iota` be a linearly ordered alphabet whose letters are designated positive or negative by a
+predicate $`\operatorname{pos}`, and let $`s` be a scalar in $`\mathbb{k} = \mathbb{R}` or
+$`\mathbb{C}`, with $`Q = s^2`. The signed checked R-matrix {name}`TauCeti.signedCheckedR` applied
+to $`\operatorname{pos}`, $`s`, $`j` and $`k` acts on the finitely supported vectors of the word
+space. This file extends it to a bounded operator {forward}`TauCeti.l2SignedCheckedR` applied to
+$`\operatorname{pos}`, $`s`, $`j` and $`k` on the Hilbert space
+$`\ell^2(\operatorname{Fin}(n) \to \iota, \mathbb{k})` of square-summable functions of words, a
+model of the Hilbert tensor power $`\mathcal{l}^2(\iota)^{\otimes n}` in which the words form an
+orthonormal basis. The alphabet may be infinite. In this basis the operator is given by the same
+formula as the algebraic one: on a word $`w` whose letters at the strands $`j` and $`k` are $`a` and
+$`b`, writing $`w'` for the word with these two letters exchanged,
 
-* if `a = b`, it multiplies `w` by `Q` when `a` is positive and by `-1` when `a` is negative;
-* if `a < b`, it sends `w` to `(Q - 1) • w - s • w'`;
-* if `b < a`, it sends `w` to `-(s • w')`.
+* if $`a = b`, it multiplies $`w` by $`Q` when $`a` is positive and by $`-1` when $`a` is negative;
+* if $`a < b`, it sends $`w` to $`(Q - 1) \cdot w - s \cdot w'`;
+* if $`b < a`, it sends $`w` to $`-(s \cdot w')`.
 
-It is the sum of a diagonal operator and of a diagonal operator composed with the unitary
-exchanging the letters at `j` and `k`, so it is bounded, and it agrees with the algebraic operator
-on the finitely supported vectors (`TauCeti.l2SignedCheckedR_toLp`). These vectors are dense, so
-every identity between the algebraic operators passes to `ℓ²`: the quadratic relation, the braid
-relation and the commutation of operators on disjoint pairs of strands. For real `s` the operator
-is self-adjoint, since its matrix in the basis of words is real and symmetric. Its norm is at
-most `max Q 1`: the space is the orthogonal sum of the lines of the words with `a = b` and of the
-planes spanned by `w` and `w'` for `a < b`, on which it acts by the symmetric matrix
-`[[Q - 1, -s], [-s, 0]]` with eigenvalues `Q` and `-1`. By the quadratic relation,
-`(1 + Q)⁻¹ • (X + 1)` is then an orthogonal projection; it is the image of the eigenprojection
-`(T + s⁻¹) / (s + s⁻¹)` of the Hecke generator `T = s⁻¹ • X`.
+It is the sum of a diagonal operator and of a diagonal operator composed with the unitary exchanging
+the letters at $`j` and $`k`, so it is bounded, and it agrees with the algebraic operator on the
+finitely supported vectors ({forward}`TauCeti.l2SignedCheckedR_toLp`). These vectors are dense, so
+every identity between the algebraic operators passes to $`\mathcal{l}^2`: the quadratic relation,
+the braid relation and the commutation of operators on disjoint pairs of strands. For real $`s` the
+operator is self-adjoint, since its matrix in the basis of words is real and symmetric. Its norm is
+at most {forward_lean}`max Q 1`: the space is the orthogonal sum of the lines of the words with
+$`a = b` and of the planes spanned by $`w` and $`w'` for $`a < b`, on which it acts by the symmetric
+matrix $`[[Q - 1, -s], [-s, 0]]` with eigenvalues $`Q` and $`-1`. By the quadratic relation,
+$`(1 + Q)^{-1} \cdot (X + 1)` is then an orthogonal projection; it is the image of the
+eigenprojection $`(T + s^{-1}) / (s + s^{-1})` of the Hecke generator $`T = s^{-1} \cdot X`.
 
 ## Main definitions
 
-* `TauCeti.l2SignedCheckedR`: the signed checked R-matrix as a bounded operator on `ℓ²`.
+* {forward}`TauCeti.l2SignedCheckedR`: the signed checked R-matrix as a bounded operator on
+  $`\mathcal{l}^2`.
 
 ## Main results
 
-* `TauCeti.l2SignedCheckedR_apply`: the coefficient of a word in the image of a vector.
-* `TauCeti.l2SignedCheckedR_toLp`: the operator extends the algebraic signed checked R-matrix.
-* `TauCeti.l2SignedCheckedR_single_one`, `TauCeti.inner_single_l2SignedCheckedR_single`: its value
-  on a basis word and its matrix coefficients in the basis of words.
-* `TauCeti.l2SignedCheckedR_mul_self`, `TauCeti.l2SignedCheckedR_mul_comm` and
-  `TauCeti.l2SignedCheckedR_braid`: the quadratic relation, distant commutation and the braid
-  relation.
-* `TauCeti.isSelfAdjoint_l2SignedCheckedR`: for real `s` the operator is self-adjoint.
-* `TauCeti.norm_l2SignedCheckedR_le`: for real `s` its norm is at most `max (s ^ 2) 1`.
-* `TauCeti.isStarProjection_smul_l2SignedCheckedR_add_one`: for real `s`, the operator
-  `(1 + s ^ 2)⁻¹ • (X + 1)` is an orthogonal projection.
+* {forward}`TauCeti.l2SignedCheckedR_apply`: the coefficient of a word in the image of a vector.
+* {forward}`TauCeti.l2SignedCheckedR_toLp`: the operator extends the algebraic signed checked
+  R-matrix.
+* {forward}`TauCeti.l2SignedCheckedR_single_one`,
+  {forward}`TauCeti.inner_single_l2SignedCheckedR_single`: its value on a basis word and its matrix
+  coefficients in the basis of words.
+* {forward}`TauCeti.l2SignedCheckedR_mul_self`, {forward}`TauCeti.l2SignedCheckedR_mul_comm` and
+  {forward}`TauCeti.l2SignedCheckedR_braid`: the quadratic relation, distant commutation and the
+  braid relation.
+* {forward}`TauCeti.isSelfAdjoint_l2SignedCheckedR`: for real $`s` the operator is self-adjoint.
+* {forward}`TauCeti.norm_l2SignedCheckedR_le`: for real $`s` its norm is at most $`\max (s^2) 1`.
+* {forward}`TauCeti.isStarProjection_smul_l2SignedCheckedR_add_one`: for real $`s`, the operator
+  $`(1 + s^2)^{-1} \cdot (X + 1)` is an orthogonal projection.
 
 ## References
 
-* Yu. A. Neretin, *Some remarks on traces on the infinite-dimensional Iwahori–Hecke algebra*,
+* Yu. A. Neretin, _Some remarks on traces on the infinite-dimensional Iwahori–Hecke algebra_,
   arXiv:2101.02133, §§1.6–1.7 and §3.1, for the signed product model.
 -/
 
@@ -76,11 +84,12 @@ namespace TauCeti
 variable {𝕜 : Type*} [RCLike 𝕜] {ι : Type*} [LinearOrder ι] (pos : ι → Prop) [DecidablePred pos]
   {n : ℕ}
 
-/-- The signed checked R-matrix on the strands `j` and `k`, as a bounded operator on the Hilbert
-space `ℓ²(Fin n → ι, 𝕜)` with the orthonormal basis of words. It is the diagonal operator with
-entries `Q` or `-1` on the words whose letters at `j` and `k` agree (as that letter is positive or
-negative), `Q - 1` on the words with `w j < w k`, and `0` otherwise, plus `-s` times the exchange
-of the letters at `j` and `k` on the words where they differ; here `Q = s ^ 2`. -/
+/-- The signed checked R-matrix on the strands {lean}`j` and {lean}`k`, as a bounded operator on the
+Hilbert space {lean}`ℓ²(Fin n → ι, 𝕜)` with the orthonormal basis of words. It is the diagonal
+operator with entries $`Q` or $`-1` on the words whose letters at {lean}`j` and {lean}`k` agree (as
+that letter is positive or negative), $`Q - 1` on the words with $`w(j) < w(k)`, and $`0` otherwise,
+plus $`-s` times the exchange of the letters at {lean}`j` and {lean}`k` on the words where they
+differ; here $`Q = s^2`. -/
 noncomputable def l2SignedCheckedR (s : 𝕜) (j k : Fin n) :
     ℓ²(Fin n → ι, 𝕜) →L[𝕜] ℓ²(Fin n → ι, 𝕜) :=
   lp.diagonalCLM ⟨fun w ↦ if w j = w k then (if pos (w j) then s ^ 2 else -1)
@@ -97,10 +106,10 @@ noncomputable def l2SignedCheckedR (s : 𝕜) (j k : Fin n) :
       (LinearIsometryEquiv.lpCongrLeft 2 𝕜 𝕜
         ((Equiv.swap j k).arrowCongr (Equiv.refl ι))).toContinuousLinearEquiv.toContinuousLinearMap
 
-/-- The coefficient of a word `u` in the image of a vector `v` under the signed checked R-matrix
-on `ℓ²`. It only involves the coefficients of `v` at `u` and at the word `u ∘ Equiv.swap j k`
-exchanging the letters at `j` and `k`, as for the algebraic operator
-(`TauCeti.signedCheckedR_apply`). -/
+/-- The coefficient of a word {lean}`u` in the image of a vector {lean}`v` under the signed checked
+R-matrix on $`\mathcal{l}^2`. It only involves the coefficients of {lean}`v` at {lean}`u` and at the
+word {lean}`u ∘ Equiv.swap j k` exchanging the letters at {lean}`j` and {lean}`k`, as for the
+algebraic operator ({name}`TauCeti.signedCheckedR_apply`). -/
 theorem l2SignedCheckedR_apply (s : 𝕜) (j k : Fin n) (v : ℓ²(Fin n → ι, 𝕜)) (u : Fin n → ι) :
     l2SignedCheckedR pos s j k v u =
       if u j = u k then (if pos (u j) then s ^ 2 else -1) * v u
@@ -112,16 +121,16 @@ theorem l2SignedCheckedR_apply (s : 𝕜) (j k : Fin n) (v : ℓ²(Fin n → ι,
     Equiv.arrowCongr_symm, Equiv.refl_symm, Equiv.symm_swap, Equiv.arrowCongr_refl_right_apply]
   split_ifs <;> ring
 
-/-- **The signed checked R-matrix on `ℓ²` extends the algebraic one**: on a finitely supported
-vector it agrees with `TauCeti.signedCheckedR`. -/
+/-- *The signed checked R-matrix on $`\mathcal{l}^2` extends the algebraic one*: on a finitely
+supported vector it agrees with {name}`TauCeti.signedCheckedR`. -/
 @[simp]
 theorem l2SignedCheckedR_toLp (s : 𝕜) (j k : Fin n) (f : (Fin n → ι) →₀ 𝕜) :
     l2SignedCheckedR pos s j k (toLp 2 f) = toLp 2 (signedCheckedR pos s j k f) := by
   ext u
   simp only [l2SignedCheckedR_apply, coeFn_toLp, signedCheckedR_apply]
 
-/-- The value of the signed checked R-matrix on `ℓ²` on a basis word, as for the algebraic
-operator (`TauCeti.signedCheckedR_single_one`). -/
+/-- The value of the signed checked R-matrix on $`\mathcal{l}^2` on a basis word, as for the
+algebraic operator ({name}`TauCeti.signedCheckedR_single_one`). -/
 @[simp]
 theorem l2SignedCheckedR_single_one (s : 𝕜) (j k : Fin n) (w : Fin n → ι) :
     l2SignedCheckedR pos s j k (lp.single 2 w 1) =
@@ -133,8 +142,8 @@ theorem l2SignedCheckedR_single_one (s : 𝕜) (j k : Fin n) (w : Fin n → ι) 
   rw [← toLp_single, l2SignedCheckedR_toLp, signedCheckedR_single_one]
   split_ifs <;> simp only [map_sub, map_neg, toLp_smul, toLp_single]
 
-/-- The matrix coefficients of the signed checked R-matrix on `ℓ²` in the orthonormal basis of
-words are those of the algebraic operator. -/
+/-- The matrix coefficients of the signed checked R-matrix on $`\mathcal{l}^2` in the orthonormal
+basis of words are those of the algebraic operator. -/
 theorem inner_single_l2SignedCheckedR_single (s : 𝕜) (j k : Fin n) (u w : Fin n → ι) :
     ⟪lp.single 2 u (1 : 𝕜), l2SignedCheckedR pos s j k (lp.single 2 w 1)⟫_𝕜 =
       signedCheckedR pos s j k (single w 1) u := by
@@ -142,8 +151,8 @@ theorem inner_single_l2SignedCheckedR_single (s : 𝕜) (j k : Fin n) (u w : Fin
   rw [lp.inner_single_left, ← toLp_single, l2SignedCheckedR_toLp, toLp_apply]
   simp
 
-/-- The quadratic relation `X * X = (Q - 1) • X + Q • 1`, `Q = s ^ 2`, of the signed checked
-R-matrix on `ℓ²`, that is `(X - Q) (X + 1) = 0`. -/
+/-- The quadratic relation $`X \cdot X = (Q - 1) \cdot X + Q \cdot 1`, $`Q = s^2`, of the signed
+checked R-matrix on $`\mathcal{l}^2`, that is $`(X - Q)(X + 1) = 0`. -/
 theorem l2SignedCheckedR_mul_self (s : 𝕜) (j k : Fin n) :
     l2SignedCheckedR pos s j k * l2SignedCheckedR pos s j k =
       (s ^ 2 - 1) • l2SignedCheckedR pos s j k + s ^ 2 • 1 := by
@@ -155,7 +164,7 @@ theorem l2SignedCheckedR_mul_self (s : 𝕜) (j k : Fin n) :
     _root_.smul_apply, one_apply_eq_self, l2SignedCheckedR_toLp, h,
     map_add, toLp_smul]
 
-/-- Signed checked R-matrices on `ℓ²` on disjoint pairs of strands commute. -/
+/-- Signed checked R-matrices on $`\mathcal{l}^2` on disjoint pairs of strands commute. -/
 theorem l2SignedCheckedR_mul_comm (s : 𝕜) {j k l m : Fin n} (h : [j, k, l, m].Nodup) :
     l2SignedCheckedR pos s j k * l2SignedCheckedR pos s l m =
       l2SignedCheckedR pos s l m * l2SignedCheckedR pos s j k := by
@@ -164,8 +173,8 @@ theorem l2SignedCheckedR_mul_comm (s : 𝕜) {j k l m : Fin n} (h : [j, k, l, m]
   simp only [mul_apply_eq_comp] at h
   simp only [mul_apply_eq_comp, l2SignedCheckedR_toLp, h]
 
-/-- The braid relation for signed checked R-matrices on `ℓ²` on two pairs of strands sharing the
-strand `k`. -/
+/-- The braid relation for signed checked R-matrices on $`\mathcal{l}^2` on two pairs of strands
+sharing the strand {lean}`k`. -/
 theorem l2SignedCheckedR_braid (s : 𝕜) {j k l : Fin n} (hjk : j ≠ k) (hkl : k ≠ l) (hjl : j ≠ l) :
     l2SignedCheckedR pos s j k * l2SignedCheckedR pos s k l * l2SignedCheckedR pos s j k =
       l2SignedCheckedR pos s k l * l2SignedCheckedR pos s j k * l2SignedCheckedR pos s k l := by
@@ -174,8 +183,8 @@ theorem l2SignedCheckedR_braid (s : 𝕜) {j k l : Fin n} (hjk : j ≠ k) (hkl :
   simp only [mul_apply_eq_comp] at h
   simp only [mul_apply_eq_comp, l2SignedCheckedR_toLp, h]
 
-/-- For self-adjoint `s` (a real scalar), **the signed checked R-matrix on `ℓ²` is self-adjoint**:
-its matrix in the orthonormal basis of words is real and symmetric. -/
+/-- For self-adjoint {lean}`s` (a real scalar), *the signed checked R-matrix on $`\mathcal{l}^2` is
+self-adjoint*: its matrix in the orthonormal basis of words is real and symmetric. -/
 theorem isSelfAdjoint_l2SignedCheckedR {s : 𝕜} (hs : IsSelfAdjoint s) (j k : Fin n) :
     IsSelfAdjoint (l2SignedCheckedR pos s j k) := by
   classical
@@ -201,8 +210,8 @@ theorem isSelfAdjoint_l2SignedCheckedR {s : 𝕜} (hs : IsSelfAdjoint s) (j k : 
       _ = X (lp.single 2 w 1) u := by simp [lp.inner_single_left]
 
 /-- The two-dimensional estimate behind the norm bound: on the plane spanned by a word with
-`w j < w k` and the word with these letters exchanged, the signed checked R-matrix acts by the
-symmetric matrix `[[Q - 1, -s], [-s, 0]]`, whose eigenvalues are `Q` and `-1`. -/
+$`w(j) < w(k)` and the word with these letters exchanged, the signed checked R-matrix acts by the
+symmetric matrix $`[[Q - 1, -s], [-s, 0]]`, whose eigenvalues are $`Q` and $`-1`. -/
 private theorem norm_sq_add_norm_sq_le {s : 𝕜} (hs : IsSelfAdjoint s) (x y : 𝕜) :
     ‖(s ^ 2 - 1) * x - s * y‖ ^ 2 + ‖-(s * x)‖ ^ 2 ≤
       max (‖s‖ ^ 2) 1 ^ 2 * (‖x‖ ^ 2 + ‖y‖ ^ 2) := by
@@ -220,8 +229,9 @@ private theorem norm_sq_add_norm_sq_le {s : 𝕜} (hs : IsSelfAdjoint s) (x y : 
     nlinarith [mul_nonneg (sub_nonneg.2 hr) (sq_nonneg (RCLike.re x + r * RCLike.re y)),
       mul_nonneg (sub_nonneg.2 hr) (sq_nonneg (RCLike.im x + r * RCLike.im y))]
 
-/-- For self-adjoint `s` (a real scalar), the norm of the signed checked R-matrix on `ℓ²` is at
-most `max (s ^ 2) 1`, the larger absolute value of its eigenvalues `Q = s ^ 2` and `-1`. -/
+/-- For self-adjoint {lean}`s` (a real scalar), the norm of the signed checked R-matrix on
+$`\mathcal{l}^2` is at most $`\max (s^2) 1`, the larger absolute value of its eigenvalues $`Q = s^2`
+and $`-1`. -/
 theorem norm_l2SignedCheckedR_le {s : 𝕜} (hs : IsSelfAdjoint s) (j k : Fin n) :
     ‖l2SignedCheckedR pos s j k‖ ≤ max (‖s‖ ^ 2) 1 := by
   set M := max (‖s‖ ^ 2) 1
@@ -263,9 +273,10 @@ theorem norm_l2SignedCheckedR_le {s : 𝕜} (hs : IsSelfAdjoint s) (j k : Fin n)
   have hle := hasSum_le hpair (hsum (R v)) ((hsum v).mul_left (M ^ 2))
   exact le_of_sq_le_sq (by nlinarith) (by positivity)
 
-/-- For self-adjoint `s` (a real scalar), `(1 + Q)⁻¹ • (X + 1)`, `Q = s ^ 2`, is an orthogonal
-projection, where `X` is the signed checked R-matrix on `ℓ²`. For a unit `s` it is the image of
-the eigenprojection `(T + s⁻¹) / (s + s⁻¹)` of the Hecke generator `T = s⁻¹ • X`. -/
+/-- For self-adjoint {lean}`s` (a real scalar), $`(1 + Q)^{-1} \cdot (X + 1)`, $`Q = s^2`, is an
+orthogonal projection, where $`X` is the signed checked R-matrix on $`\mathcal{l}^2`. For a unit
+{lean}`s` it is the image of the eigenprojection $`(T + s^{-1}) / (s + s^{-1})` of the Hecke
+generator $`T = s^{-1} \cdot X`. -/
 theorem isStarProjection_smul_l2SignedCheckedR_add_one {s : 𝕜} (hs : IsSelfAdjoint s)
     (j k : Fin n) :
     IsStarProjection ((1 + s ^ 2)⁻¹ • (l2SignedCheckedR pos s j k + 1)) := by

@@ -15,57 +15,62 @@ import TauCeti.Algebra.BigOperators.Finset.Fiber.Basic
 import TauCeti.Algebra.TemperleyLieb.Dimension
 import TauCeti.Algebra.TemperleyLieb.TypeA
 import TauCeti.Combinatorics.SimpleGraph.PathGraph.Counting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The image of the path model on a path graph
 
-On the Dynkin graph `A_(k+1)`, realized as `SimpleGraph.pathGraph (k + 1)`, take the end vertex `0`
-as base vertex and nonzero vertex weights satisfying the eigenvector equation up to depth `n`
-(`TauCeti.TemperleyLieb.IsPathEigenvectorUpTo`). This file proves that the path representation on
-walks (`TauCeti.TemperleyLieb.walkRep`) of the Temperley–Lieb algebra on `n` strands maps onto the
-*path algebra*: the matrices on the walks from `0` with `n` steps whose entries between walks with
-different endpoints vanish, that is, the direct sum over the vertices `v` of the full matrix
-algebras on the walks ending at `v`. For self-adjoint weights in a star-ordered field (such as
-real weights over `ℂ`), together with `TauCeti.TemperleyLieb.ker_walkRep`, this identifies the
-quotient of the Temperley–Lieb algebra by the trace radical with the path algebra.
+On the Dynkin graph $`A_{k+1}`, realized as {forward_lean}`SimpleGraph.pathGraph (k + 1)`, take the
+end vertex $`0` as base vertex and nonzero vertex weights satisfying the eigenvector equation up to
+depth $`n` ({name}`TauCeti.TemperleyLieb.IsPathEigenvectorUpTo`). This file proves that the path
+representation on walks ({name}`TauCeti.TemperleyLieb.walkRep`) of the Temperley–Lieb algebra on
+$`n` strands maps onto the _path algebra_: the matrices on the walks from $`0` with $`n` steps whose
+entries between walks with different endpoints vanish, that is, the direct sum over the vertices
+$`v` of the full matrix algebras on the walks ending at $`v`. For self-adjoint weights in a
+star-ordered field (such as real weights over $`\mathbb{C}`), together with
+{name}`TauCeti.TemperleyLieb.ker_walkRep`, this identifies the quotient of the Temperley–Lieb
+algebra by the trace radical with the path algebra.
 
 The proof is an induction on the number of strands. Adding a strand extends walks by one step
-(`TauCeti.TemperleyLieb.walkRep_strandIncl_apply`), so a diagonal matrix unit on `n + 1` steps
-becomes the projection onto the one-step extensions of a walk. Compressing the last generator
-(`TauCeti.TemperleyLieb.walkRep_e_last_apply_snoc_snoc`) by this projection isolates the extension
-that turns back. On a path graph every vertex has at most two neighbours, so the other extension is
-the difference, and every diagonal matrix unit is in the image. Compressions of strand inclusions
-of off-diagonal matrix units then join walks with the same last two vertices. Two walks that end at
-`z` from different penultimate vertices arrive from `z - 1` and from `z + 1`, so some walk with one
-step fewer ends at `z`, and the last generator joins its two extensions through `z - 1` and `z + 1`.
+({name}`TauCeti.TemperleyLieb.walkRep_strandIncl_apply`), so a diagonal matrix unit on $`n + 1`
+steps becomes the projection onto the one-step extensions of a walk. Compressing the last generator
+({name}`TauCeti.TemperleyLieb.walkRep_e_last_apply_snoc_snoc`) by this projection isolates the
+extension that turns back. On a path graph every vertex has at most two neighbours, so the other
+extension is the difference, and every diagonal matrix unit is in the image. Compressions of strand
+inclusions of off-diagonal matrix units then join walks with the same last two vertices. Two walks
+that end at $`z` from different penultimate vertices arrive from $`z - 1` and from $`z + 1`, so some
+walk with one step fewer ends at $`z`, and the last generator joins its two extensions through
+$`z - 1` and $`z + 1`.
 
-When the path graph has at least `n + 1` vertices, the walks from `0` with `n` steps never try to
+When the path graph has at least $`n + 1` vertices, the walks from $`0` with $`n` steps never try to
 step past the top vertex, so it never restricts them. Their endpoint multiplicities are ballot
-numbers, and the pairs of walks with a common endpoint number `catalan n`. So the image has
-dimension at least `catalan n`, and the Catalan bound on the Temperley–Lieb algebra makes the path
-representation injective. With positive weights
-`√[t + 1]`, this shows that the trace radical of every Markov trace on `n` strands vanishes whenever
-the quantum integers `[1], …, [n + 1]` are positive, in particular for `δ ≥ 2`.
+numbers, and the pairs of walks with a common endpoint number {forward_lean}`catalan n`. So the
+image has dimension at least {forward_lean}`catalan n`, and the Catalan bound on the Temperley–Lieb
+algebra makes the path representation injective. With positive weights $`\sqrt{[}t + 1]`, this shows
+that the trace radical of every Markov trace on $`n` strands vanishes whenever the quantum integers
+$`[1], \ldots, [n + 1]` are positive, in particular for $`\delta \ge 2`.
 
 ## Main results
 
-* `TauCeti.TemperleyLieb.mem_range_walkRep_pathGraph_iff`: the image of the path representation on
-  walks in the path graph is the path algebra.
-* `TauCeti.TemperleyLieb.walkRep_pathGraph_injective`: on a path graph with at least `n + 1`
-  vertices, the path representation on walks with `n` steps is injective.
-* `TauCeti.TemperleyLieb.IsMarkovTrace.traceRadical_eq_bot_of_qInt_pos`,
-  `TauCeti.TemperleyLieb.IsMarkovTrace.traceRadical_eq_bot_of_two_le`: the trace radical of a
-  Markov trace vanishes on `n` strands when `[1], …, [n + 1]` are positive, and on every number of
-  strands when `δ ≥ 2`.
+* {forward}`TauCeti.TemperleyLieb.mem_range_walkRep_pathGraph_iff`: the image of the path
+  representation on walks in the path graph is the path algebra.
+* {forward}`TauCeti.TemperleyLieb.walkRep_pathGraph_injective`: on a path graph with at least
+  $`n + 1` vertices, the path representation on walks with $`n` steps is injective.
+* {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.traceRadical_eq_bot_of_qInt_pos`,
+  {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.traceRadical_eq_bot_of_two_le`: the trace radical of
+  a Markov trace vanishes on $`n` strands when $`[1], \ldots, [n + 1]` are positive, and on every
+  number of strands when $`\delta \ge 2`.
 
 ## References
 
-* F. M. Goodman, P. de la Harpe and V. F. R. Jones, *Coxeter graphs and towers of algebras*,
+* F. M. Goodman, P. de la Harpe and V. F. R. Jones, _Coxeter graphs and towers of algebras_,
   MSRI Publications 14, Springer, 1989 (path algebras of graphs and their Temperley–Lieb
   representations).
-* D. Penneys, *Unitary Quantum Symmetries Lite*, Part I, Chapter 4, §4.4 (the tree basis
-  (TB1)–(TB7) for `δ ≥ 2`) and §4.5 (paths on `A_(m-1)` at `δ = 2 cos (π / m)`).
-* H. Wenzl, *Hecke algebras of type `A_n` and subfactors*, Invent. Math. 92 (1988), 349–383.
+* D. Penneys, _Unitary Quantum Symmetries Lite_, Part I, Chapter 4, §4.4 (the tree basis
+  (TB1)–(TB7) for $`\delta \ge 2`) and §4.5 (paths on $`A_{m-1}` at $`\delta = 2 \cos (\pi / m)`).
+* H. Wenzl, _Hecke algebras of type $`A_n` and subfactors_, Invent. Math. 92 (1988), 349–383.
 -/
 
 public section
@@ -76,7 +81,7 @@ namespace TauCeti.TemperleyLieb
 
 variable {k : ℕ}
 
-/-- On the path graph, there is at most one walk from `0` with at most one step. -/
+/-- On the path graph, there is at most one walk from $`0` with at most one step. -/
 private theorem subsingleton_walk_pathGraph {m : ℕ} (hm : m ≤ 1) :
     Subsingleton {s : Fin (m + 1) → Fin (k + 1) // (pathGraph (k + 1)).IsWalkFrom 0 s} := by
   refine ⟨fun u v ↦ Subtype.ext (funext fun i ↦ ?_)⟩
@@ -95,7 +100,7 @@ section Range
 variable {K : Type*} [Field K] {r : Fin (k + 1) → K} (hr : ∀ v, r v ≠ 0) {δ : K} {n : ℕ}
 
 /-- The strand inclusion of an element acting by a matrix unit on the walks with one step fewer
-acts by the matrix with entry `1` at the walks extending its two indices by the same vertex. -/
+acts by the matrix with entry $`1` at the walks extending its two indices by the same vertex. -/
 private theorem exists_mem_range_walkRep_apply_eq_of_single_mem
     (hδ : IsPathEigenvectorUpTo (pathGraph (k + 1)) 0 r δ (n + 2))
     {a b : {s : Fin (n + 2) → Fin (k + 1) // (pathGraph (k + 1)).IsWalkFrom 0 s}}
@@ -109,8 +114,8 @@ private theorem exists_mem_range_walkRep_apply_eq_of_single_mem
   simp only [single_apply, Subtype.ext_iff, eq_comm (a := a.val), eq_comm (a := b.val)]
   split_ifs <;> tauto
 
-/-- The strand inclusion of an element acting by the diagonal matrix unit at a walk `w` with
-`n + 1` steps acts by the diagonal projection onto the one-step extensions of `w`. -/
+/-- The strand inclusion of an element acting by the diagonal matrix unit at a walk {lean}`w` with
+$`n + 1` steps acts by the diagonal projection onto the one-step extensions of {lean}`w`. -/
 private theorem diagonal_mem_range_walkRep_of_single_mem
     (hδ : IsPathEigenvectorUpTo (pathGraph (k + 1)) 0 r δ (n + 2))
     {w : {s : Fin (n + 2) → Fin (k + 1) // (pathGraph (k + 1)).IsWalkFrom 0 s}}
@@ -128,8 +133,8 @@ private theorem diagonal_mem_range_walkRep_of_single_mem
     rw [← Fin.snoc_init_self u.val, ← Fin.snoc_init_self v.val, hu, hv, hl]
 
 /-- Compressing the last generator by the diagonal projection onto the one-step extensions of the
-walk `p a` leaves a nonzero multiple of the diagonal matrix unit at the extension `p a p'` that
-turns back to the endpoint `p' = p (Fin.last n)` of `p`. -/
+walk $`p\,a` leaves a nonzero multiple of the diagonal matrix unit at the extension $`p\,a\,p'` that
+turns back to the endpoint $`p'` = {lean}`p (Fin.last n)` of {lean}`p`. -/
 private theorem diagonal_mul_walkRep_e_last_mul_diagonal
     (hδ : IsPathEigenvectorUpTo (pathGraph (k + 1)) 0 r δ (n + 2))
     {p : Fin (n + 1) → Fin (k + 1)} {a : Fin (k + 1)}
@@ -151,8 +156,9 @@ private theorem diagonal_mul_walkRep_e_last_mul_diagonal
   simp only [single_apply, Fin.init_snoc, Fin.snoc_inj, Subtype.mk.injEq, smul_eq_mul]
   split_ifs <;> grind
 
-/-- On the path graph, the one-step extensions of the walk `p a` are the extension `p a b` and the
-extension that turns back to the endpoint `p (Fin.last n)` of `p`, when these differ. -/
+/-- On the path graph, the one-step extensions of the walk $`p\,a` are the extension $`p\,a\,b` and
+the extension that turns back to the endpoint {lean}`p (Fin.last n)` of {lean}`p`, when these
+differ. -/
 private theorem single_eq_diagonal_sub_single
     {p : Fin (n + 1) → Fin (k + 1)} {a b : Fin (k + 1)}
     (hs : (pathGraph (k + 1)).IsWalkFrom 0
@@ -189,8 +195,8 @@ private theorem single_eq_diagonal_sub_single
     rw [ite_eq_right_iff.2 fun h ↦ (huv (h.1.symm.trans h.2)).elim,
       ite_eq_right_iff.2 fun h ↦ (huv (h.1.symm.trans h.2)).elim, sub_zero]
 
-/-- Every diagonal matrix unit at the walks with `n + 2` steps lies in the image of the path
-representation, given the diagonal matrix units at the walks with `n + 1` steps. -/
+/-- Every diagonal matrix unit at the walks with $`n + 2` steps lies in the image of the path
+representation, given the diagonal matrix units at the walks with $`n + 1` steps. -/
 private theorem single_self_mem_range_walkRep
     (hδ : IsPathEigenvectorUpTo (pathGraph (k + 1)) 0 r δ (n + 2))
     (ih : ∀ a : {s : Fin (n + 2) → Fin (k + 1) // (pathGraph (k + 1)).IsWalkFrom 0 s},
@@ -221,8 +227,8 @@ private theorem single_self_mem_range_walkRep
   rw [single_eq_diagonal_sub_single hs hs' hb]
   exact A.sub_mem hD hs'mem
 
-/-- Given the matrix units at the walks with `n + 1` steps, the matrix unit between two walks
-with `n + 2` steps and the same last two vertices lies in the image of the path representation. -/
+/-- Given the matrix units at the walks with $`n + 1` steps, the matrix unit between two walks
+with $`n + 2` steps and the same last two vertices lies in the image of the path representation. -/
 private theorem single_mem_range_walkRep_of_apply_eq
     (hδ : IsPathEigenvectorUpTo (pathGraph (k + 1)) 0 r δ (n + 2))
     (ih : ∀ a b : {s : Fin (n + 2) → Fin (k + 1) // (pathGraph (k + 1)).IsWalkFrom 0 s},
@@ -239,9 +245,9 @@ private theorem single_mem_range_walkRep_of_apply_eq
   have h := A.mul_mem (A.mul_mem (hdiag u) hM) (hdiag v)
   rwa [single_mul_mul_single, hMapp, ite_eq_left ⟨h₁, rfl, rfl⟩, one_mul, mul_one] at h
 
-/-- Given the diagonal matrix units at the walks with `n + 2` steps, the last generator joins the
-two extensions `p x z` and `p y z` of a walk `p` with `n` steps ending at `z` through neighbours
-`x` and `y` of `z`. -/
+/-- Given the diagonal matrix units at the walks with $`n + 2` steps, the last generator joins the
+two extensions $`p\,x\,z` and $`p\,y\,z` of a walk {lean}`p` with {lean}`n` steps ending at
+{lean}`z` through neighbours {lean}`x` and {lean}`y` of {lean}`z`. -/
 private theorem single_snoc_snoc_mem_range_walkRep
     (hδ : IsPathEigenvectorUpTo (pathGraph (k + 1)) 0 r δ (n + 2))
     (hdiag : ∀ s : {s : Fin (n + 3) → Fin (k + 1) // (pathGraph (k + 1)).IsWalkFrom 0 s},
@@ -261,8 +267,8 @@ private theorem single_snoc_snoc_mem_range_walkRep
     ite_eq_left ⟨rfl, hpz, rfl⟩, one_mul, mul_one, smul_single, smul_eq_mul,
     inv_mul_cancel₀ hc] at h
 
-/-- The inductive step: if the image of the path representation on `n + 1` strands contains every
-matrix unit between walks with a common endpoint, then so does its image on `n + 2` strands. -/
+/-- The inductive step: if the image of the path representation on $`n + 1` strands contains every
+matrix unit between walks with a common endpoint, then so does its image on $`n + 2` strands. -/
 private theorem single_mem_range_walkRep_succ
     (hδ : IsPathEigenvectorUpTo (pathGraph (k + 1)) 0 r δ (n + 2))
     (ih : ∀ a b : {s : Fin (n + 2) → Fin (k + 1) // (pathGraph (k + 1)).IsWalkFrom 0 s},
@@ -308,7 +314,7 @@ private theorem single_mem_range_walkRep_succ
       (by simp [← hst, hz]) (by simp [hy]))
   rwa [single_mul_single_same, single_mul_single_same, one_mul, one_mul] at h
 
-/-- When there is at most one walk with `n` steps, its matrix unit is the identity. -/
+/-- When there is at most one walk with {lean}`n` steps, its matrix unit is the identity. -/
 private theorem single_mem_range_walkRep_of_subsingleton
     (hδ : IsPathEigenvectorUpTo (pathGraph (k + 1)) 0 r δ n)
     [Subsingleton {s : Fin (n + 1) → Fin (k + 1) // (pathGraph (k + 1)).IsWalkFrom 0 s}]
@@ -336,8 +342,8 @@ private theorem single_mem_range_walkRep_pathGraph : ∀ {n : ℕ}
   | _ + 2, hδ, _, _, hst =>
     single_mem_range_walkRep_succ hr hδ (fun _ _ hab ↦ single_mem_range_walkRep_pathGraph _ hab) hst
 
-/-- **The image of the path representation on the path graph is the path algebra.** On the walks
-from the end vertex `0` of the path graph, a matrix is the image of an element of the
+/-- *The image of the path representation on the path graph is the path algebra.* On the walks
+from the end vertex $`0` of the path graph, a matrix is the image of an element of the
 Temperley–Lieb algebra exactly when it preserves endpoints: its entries between walks with
 different endpoints vanish. -/
 theorem mem_range_walkRep_pathGraph_iff (hδ : IsPathEigenvectorUpTo (pathGraph (k + 1)) 0 r δ n)
@@ -358,11 +364,11 @@ theorem mem_range_walkRep_pathGraph_iff (hδ : IsPathEigenvectorUpTo (pathGraph 
 
 end Range
 
-/-- **The path representation on a long enough path graph is faithful.** On the path graph with
-`N + 1 ≥ n + 1` vertices, the path representation of the Temperley–Lieb algebra on `n` strands
-on the walks from `0` is injective, for any nonzero weights satisfying the eigenvector equation up
-to depth `n`. Its image contains the `catalan n` matrix units between walks with a common
-endpoint. -/
+/-- *The path representation on a long enough path graph is faithful.* On the path graph with
+$`N + 1 \ge n + 1` vertices, the path representation of the Temperley–Lieb algebra on {lean}`n`
+strands on the walks from $`0` is injective, for any nonzero weights satisfying the eigenvector
+equation up to depth {lean}`n`. Its image contains the {lean}`catalan n` matrix units between walks
+with a common endpoint. -/
 theorem walkRep_pathGraph_injective {K : Type*} [Field K] {δ : K} {n N : ℕ} (hn : n ≤ N)
     {r : Fin (N + 1) → K} (hr : ∀ v, r v ≠ 0)
     (hδ : IsPathEigenvectorUpTo (pathGraph (N + 1)) 0 r δ n) :
@@ -404,10 +410,10 @@ open scoped ComplexOrder
 
 variable {δ : ℝ} {tr : ∀ n : ℕ, TemperleyLieb ℂ (δ : ℂ) n →ₗ[ℂ] ℂ}
 
-/-- **The trace radical vanishes when the quantum integers are positive.** If `[1], …, [n + 1]`
-are positive at `δ : ℝ`, the trace radical of every Markov trace on `n` strands is zero, so the
-Temperley–Lieb algebra on `n` strands embeds in the path algebra of the path graph with `n + 1`
-vertices. -/
+/-- *The trace radical vanishes when the quantum integers are positive.* If $`[1], \ldots, [n + 1]`
+are positive at $`\delta : \mathbb{R}`, the trace radical of every Markov trace on {lean}`n` strands
+is zero, so the Temperley–Lieb algebra on {lean}`n` strands embeds in the path algebra of the path
+graph with $`n + 1` vertices. -/
 theorem IsMarkovTrace.traceRadical_eq_bot_of_qInt_pos (htr : IsMarkovTrace ℂ (δ : ℂ) tr) {n : ℕ}
     (hq : ∀ j ∈ Finset.Icc 1 (n + 1), 0 < qInt ℝ δ j) :
     (tr n).traceRadical (htr.map_mul_comm n) = ⊥ := by
@@ -420,8 +426,8 @@ theorem IsMarkovTrace.traceRadical_eq_bot_of_qInt_pos (htr : IsMarkovTrace ℂ (
   rw [← htr.ker_walkRep hr (fun t ↦ Complex.conj_ofReal _) hδ]
   exact (RingHom.injective_iff_ker_eq_bot _).1 (walkRep_pathGraph_injective le_rfl hr hδ)
 
-/-- **The trace radical vanishes for `δ ≥ 2`.** For `δ ≥ 2`, the trace radical of every Markov
-trace is zero on every number of strands. -/
+/-- *The trace radical vanishes for $`\delta \ge 2`.* For $`\delta \ge 2`, the trace radical of
+every Markov trace is zero on every number of strands. -/
 theorem IsMarkovTrace.traceRadical_eq_bot_of_two_le (htr : IsMarkovTrace ℂ (δ : ℂ) tr)
     (hδ : 2 ≤ δ) (n : ℕ) : (tr n).traceRadical (htr.map_mul_comm n) = ⊥ :=
   htr.traceRadical_eq_bot_of_qInt_pos fun _ hj ↦

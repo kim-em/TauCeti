@@ -10,24 +10,25 @@ public import TauCeti.Algebra.BigOperators.Finprod
 public import TauCeti.Algebra.Vertex.FormalDistribution
 public import TauCeti.RingTheory.Binomial.PascalSum
 
-/-!
-# Substitution `z ↦ z + w` in formal distributions
+set_option doc.verso true
 
-The coefficient convention is that `c p q` multiplies `z^(-p-1) w^(-q-1)`.
-The coefficient of `z^(-p-1) w^(-q-1)` in `c(z+w, w)`, expanded in
-nonnegative powers of `w`, is `∑ᶠ k, (-1)^k * choose p k • c (p-k) (q+k)`.
+/-!
+# Substitution $`z \mapsto z + w` in formal distributions
+
+The coefficient convention is that $`c(p, q)` multiplies $`z^{-p-1} w^{-q-1}`.
+The coefficient of $`z^{-p-1} w^{-q-1}` in $`c(z+w, w)`, expanded in
+nonnegative powers of $`w`, is $`\sum_{k} (-1)^k \binom{p}{k} \, c(p-k, q+k)` (a finite sum).
 The definition is total, but its additive and shift laws retain finite-support
 hypotheses along the relevant antidiagonal. No additive map on unrestricted
-coefficient families is asserted. These laws turn multiplication by `(z-w)^N`
+coefficient families is asserted. These laws turn multiplication by $`(z-w)^N`
 into coefficient shifts, for change-of-variables arguments in formal locality.
 
-The substitution coefficient formula (`VOA.subst`) and all-power multiplicativity
-(`VOA.subst_mulBySubPow`) follow Fedor
-K. Popov’s formalization in [Lean_VOA Substitution]
-(https://github.com/jcguu95/Lean_VOA/blob/72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1/VOA/Maintained/Foundations/Foundations/Substitution.lean),
-with its IteratedLaurent, Locality, FormalCalculus and FormalSeries dependencies.
-We deeply thank Fedor K. Popov for this formalization and Leonardo Rastelli for
-the underlying mathematics.
+The substitution coefficient formula (the source's substitution definition (VOA.subst in Lean\_VOA))
+and all-power multiplicativity (the source's lemma on multiplication by powers of the difference)
+follow Fedor K. Popov’s formalization in
+[Lean\_VOA Substitution](https://github.com/jcguu95/Lean_VOA/blob/72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1/VOA/Maintained/Foundations/Foundations/Substitution.lean),
+with its IteratedLaurent, Locality, FormalCalculus and FormalSeries dependencies. We deeply thank
+Fedor K. Popov for this formalization and Leonardo Rastelli for the underlying mathematics.
 -/
 
 public section

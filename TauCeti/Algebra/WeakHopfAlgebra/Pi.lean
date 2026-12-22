@@ -8,25 +8,27 @@ module
 public import TauCeti.Algebra.WeakBialgebra.Pi
 public import TauCeti.Algebra.WeakHopfAlgebra.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite products of weak Hopf algebras
 
-If every `A i` is a weak Hopf algebra, then the finite product weak bialgebra `Π i, A i` is a weak
-Hopf algebra, with the antipode applied componentwise. In particular the algebra `n → R` of
-functions on a finite type, the algebra of the discrete groupoid with object set `n`, is a weak
+If every $`A_i` is a weak Hopf algebra, then the finite product weak bialgebra $`\prod_i A_i` is a weak
+Hopf algebra, with the antipode applied componentwise. In particular the algebra $`n \to R` of
+functions on a finite type, the algebra of the discrete groupoid with object set $`n`, is a weak
 Hopf algebra whose antipode is the identity.
 
 ## Main results
 
-* `TauCeti.WeakHopfAlgebra.instPi`: the weak Hopf algebra structure on a finite product.
-* `TauCeti.WeakHopfAlgebra.antipode_pi_apply`: the antipode of a finite product is computed
+* {forward}`TauCeti.WeakHopfAlgebra.instPi`: the weak Hopf algebra structure on a finite product.
+* {forward}`TauCeti.WeakHopfAlgebra.antipode_pi_apply`: the antipode of a finite product is computed
   componentwise.
-* `TauCeti.WeakHopfAlgebra.antipode_fun_apply`: the antipode of `n → R` is the identity.
+* {forward}`TauCeti.WeakHopfAlgebra.antipode_fun_apply`: the antipode of $`n \to R` is the identity.
 
 ## References
 
-* [G. Böhm, F. Nill and K. Szlachányi, *Weak Hopf algebras I: Integral theory and
-  C*-structure*, J. Algebra 221 (1999), §2]
+* \[G. Böhm, F. Nill and K. Szlachányi, _Weak Hopf algebras I: Integral theory and
+  C\*-structure_, J. Algebra 221 (1999), §2\]
 -/
 
 public section
@@ -69,7 +71,7 @@ theorem antipode_pi_apply (f : Π i, A i) (j : ι) : antipode R f j = antipode R
 
 end Pi
 
-/-- The antipode of the functions `n → R` on a finite type is the identity. -/
+/-- The antipode of the functions $`n \to R` on a finite type is the identity. -/
 @[simp]
 theorem antipode_fun_apply {n : Type*} [Fintype n] [DecidableEq n] (f : n → R) :
     antipode R f = f := by

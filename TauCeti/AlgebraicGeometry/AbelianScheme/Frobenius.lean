@@ -8,14 +8,20 @@ module
 public import TauCeti.AlgebraicGeometry.AbelianScheme.Basic
 public import TauCeti.AlgebraicGeometry.Frobenius.GroupScheme
 public import TauCeti.FieldTheory.Finite.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius of abelian schemes over finite fields
 
-We lift the group-scheme endomorphism `AlgebraicGeometry.Scheme.qPowerFrobeniusGrpHom` to
-`AbelianScheme.frobenius`. Its underlying scheme morphism is given by
-`AbelianScheme.frobenius_toOverHom_left`, and `AbelianScheme.frobenius_naturality` shows it
-commutes with homomorphisms.
+We lift the group-scheme endomorphism {name}`AlgebraicGeometry.Scheme.qPowerFrobeniusGrpHom` to
+{forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.frobenius)}`AbelianScheme.frobenius`. Its
+underlying scheme morphism is given by
+{forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.frobenius_toOverHom_left)}`AbelianScheme.frobenius_toOverHom_left`,
+and
+{forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.frobenius_naturality)}`AbelianScheme.frobenius_naturality`
+shows it commutes with homomorphisms.
 -/
 
 public section
@@ -28,12 +34,13 @@ variable {k : Type*} [Field k] [Finite k] (A B : AbelianScheme (Spec (CommRingCa
 
 local instance : Fact (ringChar k).Prime := ⟨CharP.prime_ringChar k⟩
 
-/-- The `Nat.card k`-power Frobenius endomorphism of an abelian scheme over a finite field `k`. -/
+/-- The {lean}`Nat.card k`-power Frobenius endomorphism of an abelian scheme over a finite field
+{lean}`k`. -/
 noncomputable def frobenius : A ⟶ A :=
   InducedCategory.homMk
     (Scheme.qPowerFrobeniusGrpHom k _ (FiniteField.natCard_eq_ringChar_pow_log k) (Grp.mk A.toOver))
 
-/-- The image of `frobenius` under `toGrpFunctor` is the group-scheme Frobenius. -/
+/-- The image of {name}`frobenius` under {name}`toGrpFunctor` is the group-scheme Frobenius. -/
 @[simp]
 lemma toGrpFunctor_map_frobenius :
     toGrpFunctor.map A.frobenius =
@@ -41,7 +48,7 @@ lemma toGrpFunctor_map_frobenius :
         (Grp.mk A.toOver) := by
   rfl
 
-/-- The scheme morphism underlying `frobenius` is the `Nat.card k`-power Frobenius. -/
+/-- The scheme morphism underlying {name}`frobenius` is the {lean}`Nat.card k`-power Frobenius. -/
 @[simp]
 lemma frobenius_toOverHom_left :
     (toOverHom A.frobenius).left =
@@ -53,7 +60,7 @@ lemma frobenius_toOverHom_left :
 variable {A B}
 
 /-- Every homomorphism of abelian schemes over a finite field commutes with their
-`Nat.card k`-power Frobenius endomorphisms. -/
+{lean}`Nat.card k`-power Frobenius endomorphisms. -/
 @[reassoc]
 lemma frobenius_naturality (f : A ⟶ B) : A.frobenius ≫ f = f ≫ B.frobenius :=
   InducedCategory.hom_ext

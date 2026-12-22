@@ -8,30 +8,34 @@ module
 public import Mathlib.Algebra.QuadraticAlgebra.Discriminant
 public import Mathlib.Algebra.QuaternionBasis
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of generators in a quaternion algebra
 
-This file proves the quaternion-symbol rescaling relations by changing the standard
-generators. `TauCeti.QuaternionAlgebra.normMulEquiv` identifies `ℍ[R,a,b,N(z) c]` with
-`ℍ[R,a,b,c]` for a unit `z = x + y ω` of `QuadraticAlgebra R a b`, by sending `j` to
-`(x + y i) j`. For a scalar unit `u`, whose norm is `u²`, this gives
-`TauCeti.QuaternionAlgebra.rescaleJEquiv`, identifying `ℍ[R,a,b,u²c]` with `ℍ[R,a,b,c]` by
-sending `j` to `u j`. Its first-parameter counterpart `TauCeti.QuaternionAlgebra.rescaleIEquiv`
-is obtained from it using Mathlib's `QuaternionAlgebra.swapEquiv`, whose formulas on the
-standard generators are recorded here as well.
+This file proves the quaternion-symbol rescaling relations by changing the standard generators.
+{forward}`TauCeti.QuaternionAlgebra.normMulEquiv` identifies $`\mathbb{H}[R,a,b,N(z) c]` with
+$`\mathbb{H}[R,a,b,c]` for a unit $`z = x + y \omega` of {forward_lean}`QuadraticAlgebra R a b`, by
+sending $`j` to $`(x + y i) j`. For a scalar unit $`u`, whose norm is $`u^2`, this gives
+{forward}`TauCeti.QuaternionAlgebra.rescaleJEquiv`, identifying $`\mathbb{H}[R,a,b,u^2c]` with
+$`\mathbb{H}[R,a,b,c]` by sending $`j` to $`u j`. Its first-parameter counterpart
+{forward}`TauCeti.QuaternionAlgebra.rescaleIEquiv` is obtained from it using Mathlib's
+{name}`QuaternionAlgebra.swapEquiv`, whose formulas on the standard generators are recorded here as
+well.
 
 Completing the square gives the general change of generators
-`TauCeti.QuaternionAlgebra.completeSquareEquiv`, identifying `ℍ[R,a,b,c]` with
-`ℍ[R,QuadraticAlgebra.discr a b,0,c]` when `2` is invertible.
+{forward}`TauCeti.QuaternionAlgebra.completeSquareEquiv`, identifying $`\mathbb{H}[R,a,b,c]` with
+$`\mathbb{H}[R,\operatorname{discr}(a, b),0,c]` when $`2` is invertible.
 
-These equivalences are defined through `QuaternionAlgebra.Basis.liftHom`, Mathlib's universal
-property for quaternion algebras.  The formulas on `i`, `j`, and `k` are exposed as simplification
+These equivalences are defined through {name}`QuaternionAlgebra.Basis.liftHom`, Mathlib's universal
+property for quaternion algebras. The formulas on $`i`, $`j`, and $`k` are exposed as simplification
 lemmas, so later proofs can use these equivalences without unfolding their construction.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields*, Chapter III, §2.11.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_, Chapter III, §2.11.
 -/
 
 public section
@@ -81,46 +85,46 @@ private def completeSquareInvBasis (a b c : R) :
     ext <;> simp
     ring
 
-/-- **Completing the square in a quaternion algebra.** The change of generators
-`i ↦ ⅟ 2 * (b + i)` identifies `ℍ[R,a,b,c]` with the zero-linear-term presentation
-`ℍ[R,QuadraticAlgebra.discr a b,0,c]`. -/
+/-- *Completing the square in a quaternion algebra.* The change of generators
+$`i \mapsto 2^{-1}(b + i)` identifies $`\mathbb{H}[R,a,b,c]` with the zero-linear-term presentation
+{lean}`ℍ[R,QuadraticAlgebra.discr a b,0,c]`. -/
 def QuaternionAlgebra.completeSquareEquiv (a b c : R) :
     ℍ[R,a,b,c] ≃ₐ[R] ℍ[R,QuadraticAlgebra.discr a b,0,c] :=
   AlgEquiv.ofAlgHom (completeSquareBasis a b c).liftHom (completeSquareInvBasis a b c).liftHom
     (by ext <;> simp [completeSquareBasis, completeSquareInvBasis, QuaternionAlgebra.Basis.lift])
     (by ext <;> simp [completeSquareBasis, completeSquareInvBasis, QuaternionAlgebra.Basis.lift])
 
-/-- The image of the standard generator `i` under the completing-square equivalence. -/
+/-- The image of the standard generator $`i` under the completing-square equivalence. -/
 @[simp]
 theorem QuaternionAlgebra.completeSquareEquiv_apply_i (a b c : R) :
     completeSquareEquiv a b c ⟨0, 1, 0, 0⟩ = ⟨⅟ (2 : R) * b, ⅟ (2 : R), 0, 0⟩ := by
   simp [completeSquareEquiv, completeSquareBasis, QuaternionAlgebra.Basis.lift]
 
-/-- The image of the standard generator `j` under the completing-square equivalence. -/
+/-- The image of the standard generator $`j` under the completing-square equivalence. -/
 @[simp]
 theorem QuaternionAlgebra.completeSquareEquiv_apply_j (a b c : R) :
     completeSquareEquiv a b c ⟨0, 0, 1, 0⟩ = ⟨0, 0, 1, 0⟩ := by
   simp [completeSquareEquiv, completeSquareBasis, QuaternionAlgebra.Basis.lift]
 
-/-- The image of the standard generator `k` under the completing-square equivalence. -/
+/-- The image of the standard generator $`k` under the completing-square equivalence. -/
 @[simp]
 theorem QuaternionAlgebra.completeSquareEquiv_apply_k (a b c : R) :
     completeSquareEquiv a b c ⟨0, 0, 0, 1⟩ = ⟨0, 0, ⅟ (2 : R) * b, ⅟ (2 : R)⟩ := by
   simp [completeSquareEquiv, completeSquareBasis, QuaternionAlgebra.Basis.lift]
 
-/-- The image of the standard generator `i` under the inverse completing-square equivalence. -/
+/-- The image of the standard generator $`i` under the inverse completing-square equivalence. -/
 @[simp]
 theorem QuaternionAlgebra.completeSquareEquiv_symm_apply_i (a b c : R) :
     (completeSquareEquiv a b c).symm ⟨0, 1, 0, 0⟩ = ⟨-b, 2, 0, 0⟩ := by
   simp [completeSquareEquiv, completeSquareInvBasis, QuaternionAlgebra.Basis.lift]
 
-/-- The image of the standard generator `j` under the inverse completing-square equivalence. -/
+/-- The image of the standard generator $`j` under the inverse completing-square equivalence. -/
 @[simp]
 theorem QuaternionAlgebra.completeSquareEquiv_symm_apply_j (a b c : R) :
     (completeSquareEquiv a b c).symm ⟨0, 0, 1, 0⟩ = ⟨0, 0, 1, 0⟩ := by
   simp [completeSquareEquiv, completeSquareInvBasis, QuaternionAlgebra.Basis.lift]
 
-/-- The image of the standard generator `k` under the inverse completing-square equivalence. -/
+/-- The image of the standard generator $`k` under the inverse completing-square equivalence. -/
 @[simp]
 theorem QuaternionAlgebra.completeSquareEquiv_symm_apply_k (a b c : R) :
     (completeSquareEquiv a b c).symm ⟨0, 0, 0, 1⟩ = ⟨0, 0, -b, 2⟩ := by
@@ -131,8 +135,9 @@ end CompleteSquare
 
 section Norm
 
-/-- The basis of `ℍ[R,a,b,c]` of type `(a, b, d)` obtained by multiplying `j` and `k` on the left
-by the image of `w` under `ω ↦ i`, for `w : QuadraticAlgebra R a b` with `N(w) c = d`. -/
+/-- The basis of $`\mathbb{H}[R,a,b,c]` of type $`(a, b, d)` obtained by multiplying $`j` and $`k`
+on the left by the image of {lean}`w` under $`\omega \mapsto i`, for
+{lean}`w : QuadraticAlgebra R a b` with $`N(w) c = d`. -/
 private def normMulBasis (a b c d : R) (w : QuadraticAlgebra R a b) (h : w.norm * c = d) :
     QuaternionAlgebra.Basis ℍ[R,a,b,c] a b d where
   i := ⟨0, 1, 0, 0⟩
@@ -145,7 +150,7 @@ private def normMulBasis (a b c d : R) (w : QuadraticAlgebra R a b) (h : w.norm 
   i_mul_j := by ext <;> simp
   j_mul_i := by ext <;> simp
 
-/-- The lift of `normMulBasis` in coordinates. -/
+/-- The lift of {name}`normMulBasis` in coordinates. -/
 private theorem normMulBasis_liftHom_apply {a b c d : R} {w : QuadraticAlgebra R a b}
     (h : w.norm * c = d) (x : ℍ[R,a,b,d]) :
     (normMulBasis a b c d w h).liftHom x =
@@ -153,8 +158,8 @@ private theorem normMulBasis_liftHom_apply {a b c d : R} {w : QuadraticAlgebra R
         x.imJ * w.im + x.imK * (w.re + b * w.im)⟩ := by
   ext <;> simp [normMulBasis, QuaternionAlgebra.Basis.lift]
 
-/-- Multiplying `j` first by `w'` and then by `w` multiplies it by `w' w`, so the two lifts are
-mutually inverse when `w' w = 1`. -/
+/-- Multiplying $`j` first by {lean}`w'` and then by {lean}`w` multiplies it by {lean}`w' * w`, so
+the two lifts are mutually inverse when {lean}`w' * w = 1`. -/
 private theorem normMulBasis_liftHom_comp_liftHom {a b c d : R} {w w' : QuadraticAlgebra R a b}
     (h : w.norm * c = d) (h' : w'.norm * d = c) (hw : w' * w = 1) :
     (normMulBasis a b c d w h).liftHom.comp (normMulBasis a b d c w' h').liftHom =
@@ -167,7 +172,7 @@ private theorem normMulBasis_liftHom_comp_liftHom {a b c d : R} {w w' : Quadrati
       QuaternionAlgebra.Basis.i_self, QuaternionAlgebra.Basis.j_self] <;>
     first | ring1 | linear_combination hre | linear_combination him
 
-/-- The norm-rescaling equivalence, with the last parameter `d = N(z) c` of its source given
+/-- The norm-rescaling equivalence, with the last parameter $`d = N(z) c` of its source given
 up to propositional equality. -/
 private def normMulEquivOfEq (a b c d : R) (z : (QuadraticAlgebra R a b)ˣ)
     (h : (z : QuadraticAlgebra R a b).norm * c = d) : ℍ[R,a,b,d] ≃ₐ[R] ℍ[R,a,b,c] :=
@@ -177,7 +182,7 @@ private def normMulEquivOfEq (a b c d : R) (z : (QuadraticAlgebra R a b)ˣ)
     (normMulBasis_liftHom_comp_liftHom _ _ z.inv_mul)
     (normMulBasis_liftHom_comp_liftHom _ _ z.mul_inv)
 
-/-- `normMulEquivOfEq` in coordinates. -/
+/-- {name}`normMulEquivOfEq` in coordinates. -/
 private theorem normMulEquivOfEq_apply {a b c d : R} {z : (QuadraticAlgebra R a b)ˣ}
     (h : (z : QuadraticAlgebra R a b).norm * c = d) (x : ℍ[R,a,b,d]) :
     normMulEquivOfEq a b c d z h x =
@@ -187,7 +192,7 @@ private theorem normMulEquivOfEq_apply {a b c d : R} {z : (QuadraticAlgebra R a 
           x.imK * ((z : QuadraticAlgebra R a b).re + b * (z : QuadraticAlgebra R a b).im)⟩ :=
   normMulBasis_liftHom_apply h x
 
-/-- The inverse of `normMulEquivOfEq` in coordinates. -/
+/-- The inverse of {name}`normMulEquivOfEq` in coordinates. -/
 private theorem normMulEquivOfEq_symm_apply {a b c d : R} {z : (QuadraticAlgebra R a b)ˣ}
     (h : (z : QuadraticAlgebra R a b).norm * c = d) (x : ℍ[R,a,b,c]) :
     (normMulEquivOfEq a b c d z h).symm x =
@@ -199,32 +204,36 @@ private theorem normMulEquivOfEq_symm_apply {a b c d : R} {z : (QuadraticAlgebra
 
 variable (a b c : R) (z : (QuadraticAlgebra R a b)ˣ)
 
-/-- **Norm rescaling of the last quaternion parameter.** For a unit `z = x + y ω` of the
-quadratic algebra `QuadraticAlgebra R a b`, where `ω² = a + b ω`, sending `j` to `(x + y i) j`
-gives an `R`-algebra equivalence `ℍ[R,a,b,N(z) c] ≃ₐ[R] ℍ[R,a,b,c]`. In particular, the
-quaternion symbol `(a, c) = ℍ[R,a,0,c]` depends on `c` only up to norms of units of
-`R[√a] = QuadraticAlgebra R a 0`. Its special case for a scalar unit, whose norm is its square,
-is `TauCeti.QuaternionAlgebra.rescaleJEquiv`. -/
+/-- *Norm rescaling of the last quaternion parameter.* For a unit $`z = x + y \omega` of the
+quadratic algebra {lean}`QuadraticAlgebra R a b`, where $`\omega^2 = a + b \omega`, sending $`j` to
+$`(x + y i) j` gives an {lean}`R`-algebra equivalence
+$`\mathbb{H}[R,a,b,N(z) c] \simeq_{R\text{-alg}} \mathbb{H}[R,a,b,c]`. In particular, the quaternion
+symbol $`(a, c) = \mathbb{H}[R,a,0,c]` depends on {lean}`c` only up to norms of units of
+$`R[\sqrt{a}]` = {lean}`QuadraticAlgebra R a 0`. Its special case for a scalar unit, whose norm is
+its square, is {forward}`TauCeti.QuaternionAlgebra.rescaleJEquiv`. -/
 def QuaternionAlgebra.normMulEquiv :
     ℍ[R,a,b,(z : QuadraticAlgebra R a b).norm * c] ≃ₐ[R] ℍ[R,a,b,c] :=
   normMulEquivOfEq a b c _ z rfl
 
-/-- The norm-rescaling equivalence `ℍ[R,a,b,N(z) c] ≃ₐ[R] ℍ[R,a,b,c]` fixes `i`. -/
+/-- The norm-rescaling equivalence
+$`\mathbb{H}[R,a,b,N(z) c] \simeq_{R\text{-alg}} \mathbb{H}[R,a,b,c]` fixes $`i`. -/
 @[simp]
 theorem QuaternionAlgebra.normMulEquiv_apply_i :
     normMulEquiv a b c z ⟨0, 1, 0, 0⟩ = ⟨0, 1, 0, 0⟩ := by
   simp [normMulEquiv, normMulEquivOfEq_apply]
 
-/-- The norm-rescaling equivalence `ℍ[R,a,b,N(z) c] ≃ₐ[R] ℍ[R,a,b,c]` sends `j` to
-`(x + y i) j`, where `z = x + y ω`. -/
+/-- The norm-rescaling equivalence
+$`\mathbb{H}[R,a,b,N(z) c] \simeq_{R\text{-alg}} \mathbb{H}[R,a,b,c]` sends $`j` to $`(x + y i) j`,
+where $`z = x + y \omega`. -/
 @[simp]
 theorem QuaternionAlgebra.normMulEquiv_apply_j :
     normMulEquiv a b c z ⟨0, 0, 1, 0⟩ =
       ⟨0, 0, (z : QuadraticAlgebra R a b).re, (z : QuadraticAlgebra R a b).im⟩ := by
   simp [normMulEquiv, normMulEquivOfEq_apply]
 
-/-- The norm-rescaling equivalence `ℍ[R,a,b,N(z) c] ≃ₐ[R] ℍ[R,a,b,c]` sends `k` to
-`(x + y i) k`, where `z = x + y ω`. -/
+/-- The norm-rescaling equivalence
+$`\mathbb{H}[R,a,b,N(z) c] \simeq_{R\text{-alg}} \mathbb{H}[R,a,b,c]` sends $`k` to $`(x + y i) k`,
+where $`z = x + y \omega`. -/
 @[simp]
 theorem QuaternionAlgebra.normMulEquiv_apply_k :
     normMulEquiv a b c z ⟨0, 0, 0, 1⟩ =
@@ -232,23 +241,25 @@ theorem QuaternionAlgebra.normMulEquiv_apply_k :
         (z : QuadraticAlgebra R a b).re + b * (z : QuadraticAlgebra R a b).im⟩ := by
   simp [normMulEquiv, normMulEquivOfEq_apply]
 
-/-- The inverse of the norm-rescaling equivalence `ℍ[R,a,b,N(z) c] ≃ₐ[R] ℍ[R,a,b,c]` fixes
-`i`. -/
+/-- The inverse of the norm-rescaling equivalence
+$`\mathbb{H}[R,a,b,N(z) c] \simeq_{R\text{-alg}} \mathbb{H}[R,a,b,c]` fixes $`i`. -/
 @[simp]
 theorem QuaternionAlgebra.normMulEquiv_symm_apply_i :
     (normMulEquiv a b c z).symm ⟨0, 1, 0, 0⟩ = ⟨0, 1, 0, 0⟩ := by
   simp [normMulEquiv, normMulEquivOfEq_symm_apply]
 
-/-- The inverse of the norm-rescaling equivalence `ℍ[R,a,b,N(z) c] ≃ₐ[R] ℍ[R,a,b,c]` sends `j`
-to `(x' + y' i) j`, where `z⁻¹ = x' + y' ω`. -/
+/-- The inverse of the norm-rescaling equivalence
+$`\mathbb{H}[R,a,b,N(z) c] \simeq_{R\text{-alg}} \mathbb{H}[R,a,b,c]` sends $`j` to
+$`(x' + y' i) j`, where $`z^{-1} = x' + y' \omega`. -/
 @[simp]
 theorem QuaternionAlgebra.normMulEquiv_symm_apply_j :
     (normMulEquiv a b c z).symm ⟨0, 0, 1, 0⟩ =
       ⟨0, 0, (↑z⁻¹ : QuadraticAlgebra R a b).re, (↑z⁻¹ : QuadraticAlgebra R a b).im⟩ := by
   simp [normMulEquiv, normMulEquivOfEq_symm_apply]
 
-/-- The inverse of the norm-rescaling equivalence `ℍ[R,a,b,N(z) c] ≃ₐ[R] ℍ[R,a,b,c]` sends `k`
-to `(x' + y' i) k`, where `z⁻¹ = x' + y' ω`. -/
+/-- The inverse of the norm-rescaling equivalence
+$`\mathbb{H}[R,a,b,N(z) c] \simeq_{R\text{-alg}} \mathbb{H}[R,a,b,c]` sends $`k` to
+$`(x' + y' i) k`, where $`z^{-1} = x' + y' \omega`. -/
 @[simp]
 theorem QuaternionAlgebra.normMulEquiv_symm_apply_k :
     (normMulEquiv a b c z).symm ⟨0, 0, 0, 1⟩ =
@@ -260,119 +271,127 @@ end Norm
 
 section Rescale
 
-/-- **Square rescaling of the last quaternion parameter.** If `u` is a unit, rescaling the
-standard generators `j` and `k` by `u` gives an `R`-algebra equivalence
-`ℍ[R,a,b,u²c] ≃ₐ[R] ℍ[R,a,b,c]`. This is `TauCeti.QuaternionAlgebra.normMulEquiv` for the
-scalar unit `u` of `QuadraticAlgebra R a b`, whose norm is `u²`. -/
+/-- *Square rescaling of the last quaternion parameter.* If {lean}`u` is a unit, rescaling the
+standard generators $`j` and $`k` by {lean}`u` gives an {lean}`R`-algebra equivalence
+$`\mathbb{H}[R,a,b,u^2c] \simeq_{R\text{-alg}} \mathbb{H}[R,a,b,c]`. This is
+{name}`TauCeti.QuaternionAlgebra.normMulEquiv` for the scalar unit {lean}`u` of
+{lean}`QuadraticAlgebra R a b`, whose norm is $`u^2`. -/
 def QuaternionAlgebra.rescaleJEquiv (a b c : R) (u : Rˣ) :
     ℍ[R,a,b,(u : R) ^ 2 * c] ≃ₐ[R] ℍ[R,a,b,c] :=
   normMulEquivOfEq a b c _ (Units.map (algebraMap R (QuadraticAlgebra R a b)).toMonoidHom u)
     (by simp [QuadraticAlgebra.norm_algebraMap])
 
-/-- The square-rescaling equivalence `ℍ[R,a,b,u²c] ≃ₐ[R] ℍ[R,a,b,c]` fixes `i`. -/
+/-- The square-rescaling equivalence
+$`\mathbb{H}[R,a,b,u^2c] \simeq_{R\text{-alg}} \mathbb{H}[R,a,b,c]` fixes $`i`. -/
 @[simp]
 theorem QuaternionAlgebra.rescaleJEquiv_apply_i (a b c : R) (u : Rˣ) :
     rescaleJEquiv a b c u ⟨0, 1, 0, 0⟩ = ⟨0, 1, 0, 0⟩ := by
   simp [rescaleJEquiv, normMulEquivOfEq_apply]
 
-/-- The square-rescaling equivalence `ℍ[R,a,b,u²c] ≃ₐ[R] ℍ[R,a,b,c]` sends `j` to `u j`. -/
+/-- The square-rescaling equivalence
+$`\mathbb{H}[R,a,b,u^2c] \simeq_{R\text{-alg}} \mathbb{H}[R,a,b,c]` sends $`j` to $`u j`. -/
 @[simp]
 theorem QuaternionAlgebra.rescaleJEquiv_apply_j (a b c : R) (u : Rˣ) :
     rescaleJEquiv a b c u ⟨0, 0, 1, 0⟩ = ⟨0, 0, u, 0⟩ := by
   simp [rescaleJEquiv, normMulEquivOfEq_apply]
 
-/-- The square-rescaling equivalence `ℍ[R,a,b,u²c] ≃ₐ[R] ℍ[R,a,b,c]` sends `k` to `u k`. -/
+/-- The square-rescaling equivalence
+$`\mathbb{H}[R,a,b,u^2c] \simeq_{R\text{-alg}} \mathbb{H}[R,a,b,c]` sends $`k` to $`u k`. -/
 @[simp]
 theorem QuaternionAlgebra.rescaleJEquiv_apply_k (a b c : R) (u : Rˣ) :
     rescaleJEquiv a b c u ⟨0, 0, 0, 1⟩ = ⟨0, 0, 0, u⟩ := by
   simp [rescaleJEquiv, normMulEquivOfEq_apply]
 
-/-- The inverse of the square-rescaling equivalence `ℍ[R,a,b,u²c] ≃ₐ[R] ℍ[R,a,b,c]` fixes
-`i`. -/
+/-- The inverse of the square-rescaling equivalence
+$`\mathbb{H}[R,a,b,u^2c] \simeq_{R\text{-alg}} \mathbb{H}[R,a,b,c]` fixes $`i`. -/
 @[simp]
 theorem QuaternionAlgebra.rescaleJEquiv_symm_apply_i (a b c : R) (u : Rˣ) :
     (rescaleJEquiv a b c u).symm ⟨0, 1, 0, 0⟩ = ⟨0, 1, 0, 0⟩ := by
   simp [rescaleJEquiv, normMulEquivOfEq_symm_apply]
 
-/-- The inverse of the square-rescaling equivalence `ℍ[R,a,b,u²c] ≃ₐ[R] ℍ[R,a,b,c]` sends `j`
-to `u⁻¹ j`. -/
+/-- The inverse of the square-rescaling equivalence
+$`\mathbb{H}[R,a,b,u^2c] \simeq_{R\text{-alg}} \mathbb{H}[R,a,b,c]` sends $`j` to $`u^{-1} j`. -/
 @[simp]
 theorem QuaternionAlgebra.rescaleJEquiv_symm_apply_j (a b c : R) (u : Rˣ) :
     (rescaleJEquiv a b c u).symm ⟨0, 0, 1, 0⟩ = ⟨0, 0, ↑u⁻¹, 0⟩ := by
   simp [rescaleJEquiv, normMulEquivOfEq_symm_apply]
 
-/-- The inverse of the square-rescaling equivalence `ℍ[R,a,b,u²c] ≃ₐ[R] ℍ[R,a,b,c]` sends `k`
-to `u⁻¹ k`. -/
+/-- The inverse of the square-rescaling equivalence
+$`\mathbb{H}[R,a,b,u^2c] \simeq_{R\text{-alg}} \mathbb{H}[R,a,b,c]` sends $`k` to $`u^{-1} k`. -/
 @[simp]
 theorem QuaternionAlgebra.rescaleJEquiv_symm_apply_k (a b c : R) (u : Rˣ) :
     (rescaleJEquiv a b c u).symm ⟨0, 0, 0, 1⟩ = ⟨0, 0, 0, ↑u⁻¹⟩ := by
   simp [rescaleJEquiv, normMulEquivOfEq_symm_apply]
 
-/-- Mathlib's `QuaternionAlgebra.swapEquiv` sends `i` to `j`. -/
+/-- Mathlib's {name}`QuaternionAlgebra.swapEquiv` sends $`i` to $`j`. -/
 @[simp]
 theorem QuaternionAlgebra.swapEquiv_apply_i (a b : R) :
     QuaternionAlgebra.swapEquiv a b ⟨0, 1, 0, 0⟩ = ⟨0, 0, 1, 0⟩ := by
   ext <;> simp
 
-/-- Mathlib's `QuaternionAlgebra.swapEquiv` sends `j` to `i`. -/
+/-- Mathlib's {name}`QuaternionAlgebra.swapEquiv` sends $`j` to $`i`. -/
 @[simp]
 theorem QuaternionAlgebra.swapEquiv_apply_j (a b : R) :
     QuaternionAlgebra.swapEquiv a b ⟨0, 0, 1, 0⟩ = ⟨0, 1, 0, 0⟩ := by
   ext <;> simp
 
-/-- The inverse of Mathlib's `QuaternionAlgebra.swapEquiv` sends `i` to `j`. -/
+/-- The inverse of Mathlib's {name}`QuaternionAlgebra.swapEquiv` sends $`i` to $`j`. -/
 @[simp]
 theorem QuaternionAlgebra.swapEquiv_symm_apply_i (a b : R) :
     (QuaternionAlgebra.swapEquiv a b).symm ⟨0, 1, 0, 0⟩ = ⟨0, 0, 1, 0⟩ := by
   ext <;> simp
 
-/-- The inverse of Mathlib's `QuaternionAlgebra.swapEquiv` sends `j` to `i`. -/
+/-- The inverse of Mathlib's {name}`QuaternionAlgebra.swapEquiv` sends $`j` to $`i`. -/
 @[simp]
 theorem QuaternionAlgebra.swapEquiv_symm_apply_j (a b : R) :
     (QuaternionAlgebra.swapEquiv a b).symm ⟨0, 0, 1, 0⟩ = ⟨0, 1, 0, 0⟩ := by
   ext <;> simp
 
-/-- **Square rescaling of the first quaternion parameter.** This is the first-parameter version
-of `TauCeti.QuaternionAlgebra.rescaleJEquiv`, obtained by exchanging `i` and `j` before and after
-rescaling. -/
+/-- *Square rescaling of the first quaternion parameter.* This is the first-parameter version of
+{name}`TauCeti.QuaternionAlgebra.rescaleJEquiv`, obtained by exchanging $`i` and $`j` before and
+after rescaling. -/
 def QuaternionAlgebra.rescaleIEquiv (a b : R) (c : Rˣ) :
     ℍ[R,(c : R) ^ 2 * a,b] ≃ₐ[R] ℍ[R,a,b] :=
   (QuaternionAlgebra.swapEquiv ((c : R) ^ 2 * a) b).trans <|
     (rescaleJEquiv b 0 a c).trans (QuaternionAlgebra.swapEquiv b a)
 
-/-- The square-rescaling equivalence `ℍ[R,c²a,b] ≃ₐ[R] ℍ[R,a,b]` sends `i` to `c i`. -/
+/-- The square-rescaling equivalence $`\mathbb{H}[R,c^2a,b] \simeq_{R\text{-alg}} \mathbb{H}[R,a,b]`
+sends $`i` to $`c i`. -/
 @[simp]
 theorem QuaternionAlgebra.rescaleIEquiv_apply_i (a b : R) (c : Rˣ) :
     rescaleIEquiv a b c ⟨0, 1, 0, 0⟩ = ⟨0, c, 0, 0⟩ := by
   ext <;> simp [rescaleIEquiv]
 
-/-- The square-rescaling equivalence `ℍ[R,c²a,b] ≃ₐ[R] ℍ[R,a,b]` fixes `j`. -/
+/-- The square-rescaling equivalence $`\mathbb{H}[R,c^2a,b] \simeq_{R\text{-alg}} \mathbb{H}[R,a,b]`
+fixes $`j`. -/
 @[simp]
 theorem QuaternionAlgebra.rescaleIEquiv_apply_j (a b : R) (c : Rˣ) :
     rescaleIEquiv a b c ⟨0, 0, 1, 0⟩ = ⟨0, 0, 1, 0⟩ := by
   simp [rescaleIEquiv]
 
-/-- The square-rescaling equivalence `ℍ[R,c²a,b] ≃ₐ[R] ℍ[R,a,b]` sends `k` to `c k`. -/
+/-- The square-rescaling equivalence $`\mathbb{H}[R,c^2a,b] \simeq_{R\text{-alg}} \mathbb{H}[R,a,b]`
+sends $`k` to $`c k`. -/
 @[simp]
 theorem QuaternionAlgebra.rescaleIEquiv_apply_k (a b : R) (c : Rˣ) :
     rescaleIEquiv a b c ⟨0, 0, 0, 1⟩ = ⟨0, 0, 0, c⟩ := by
   ext <;> simp [rescaleIEquiv, rescaleJEquiv, normMulEquivOfEq_apply]
 
-/-- The inverse of the square-rescaling equivalence `ℍ[R,c²a,b] ≃ₐ[R] ℍ[R,a,b]` sends `i` to
-`c⁻¹ i`. -/
+/-- The inverse of the square-rescaling equivalence
+$`\mathbb{H}[R,c^2a,b] \simeq_{R\text{-alg}} \mathbb{H}[R,a,b]` sends $`i` to $`c^{-1} i`. -/
 @[simp]
 theorem QuaternionAlgebra.rescaleIEquiv_symm_apply_i (a b : R) (c : Rˣ) :
     (rescaleIEquiv a b c).symm ⟨0, 1, 0, 0⟩ = ⟨0, ↑c⁻¹, 0, 0⟩ := by
   ext <;> simp [rescaleIEquiv]
 
-/-- The inverse of the square-rescaling equivalence `ℍ[R,c²a,b] ≃ₐ[R] ℍ[R,a,b]` fixes `j`. -/
+/-- The inverse of the square-rescaling equivalence
+$`\mathbb{H}[R,c^2a,b] \simeq_{R\text{-alg}} \mathbb{H}[R,a,b]` fixes $`j`. -/
 @[simp]
 theorem QuaternionAlgebra.rescaleIEquiv_symm_apply_j (a b : R) (c : Rˣ) :
     (rescaleIEquiv a b c).symm ⟨0, 0, 1, 0⟩ = ⟨0, 0, 1, 0⟩ := by
   simp [rescaleIEquiv]
 
-/-- The inverse of the square-rescaling equivalence `ℍ[R,c²a,b] ≃ₐ[R] ℍ[R,a,b]` sends `k` to
-`c⁻¹ k`. -/
+/-- The inverse of the square-rescaling equivalence
+$`\mathbb{H}[R,c^2a,b] \simeq_{R\text{-alg}} \mathbb{H}[R,a,b]` sends $`k` to $`c^{-1} k`. -/
 @[simp]
 theorem QuaternionAlgebra.rescaleIEquiv_symm_apply_k (a b : R) (c : Rˣ) :
     (rescaleIEquiv a b c).symm ⟨0, 0, 0, 1⟩ = ⟨0, 0, 0, ↑c⁻¹⟩ := by

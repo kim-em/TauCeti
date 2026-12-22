@@ -7,41 +7,52 @@ module
 
 public import TauCeti.Algebra.Vertex.Axioms
 public import Mathlib.Algebra.Group.IsApply
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of formal vertex algebras
 
-A morphism of formal vertex algebras `f : A.Hom B`, from a formal vertex algebra `A` on `V` to a
-formal vertex algebra `B` on `W`, is an `R`-linear map `f : V → W` which preserves the vacuum and
-every mode:
+A morphism of formal vertex algebras (a term of {forward}`TauCeti.FormalVertexAxioms.Hom`) from a
+formal vertex algebra $`A` on $`V` to a formal vertex algebra $`B` on $`W` is an $`R`-linear map
+$`f : V \to W` which preserves the vacuum and every mode:
 
-`f |0⟩ = |0⟩` and `f (a₍ₙ₎ b) = (f a)₍ₙ₎ (f b)` for all states `a`, `b` and all `n : ℤ`.
+$`f |0\rangle = |0\rangle` and $`f (a_{(n)} b) = (f a)_{(n)} (f b)` for all states $`a`, $`b` and
+all $`n : \mathbb{Z}`.
 
-Equivalently `f ∘ Y(a,z) = Y(f a, z) ∘ f` coefficientwise. Compatibility with the translation
-operators is then automatic, since `T a = a₍₋₂₎|0⟩`
-(`TauCeti.FormalVertexAxioms.Hom.map_translation`). An equivalence `A.Equiv B` is a linear
-equivalence with the same two properties; the inverse of a bijective morphism is again a morphism
-(`TauCeti.FormalVertexAxioms.Equiv.ofBijective`), and the self-equivalences of `A` form its
-automorphism group.
+Equivalently $`f \circ Y(a,z) = Y(f a, z) \circ f` coefficientwise. Compatibility with the
+translation operators is then automatic, since $`T a = a_{(-2)}|0\rangle`
+({forward}`TauCeti.FormalVertexAxioms.Hom.map_translation`). An equivalence (a term of
+{forward}`TauCeti.FormalVertexAxioms.Equiv` from $`A` to $`B`) is a linear equivalence with the same
+two properties; the inverse of a bijective morphism is again a morphism
+({forward}`TauCeti.FormalVertexAxioms.Equiv.ofBijective`), and the self-equivalences of $`A` form
+its automorphism group.
 
 ## Main definitions
 
-* `TauCeti.FormalVertexAxioms.Hom`: morphisms of formal vertex algebras, with `Hom.id` and
-  `Hom.comp`.
-* `TauCeti.FormalVertexAxioms.Equiv`: equivalences of formal vertex algebras, with `Equiv.refl`,
-  `Equiv.symm`, `Equiv.trans`, `Equiv.ofHom` (from mutually inverse morphisms) and
-  `Equiv.ofBijective`; `Equiv.aut` is the group structure on `A.Equiv A`.
+* {forward}`TauCeti.FormalVertexAxioms.Hom`: morphisms of formal vertex algebras, with
+  {forward (full := TauCeti.FormalVertexAxioms.Hom.id)}`Hom.id` and
+  {forward (full := TauCeti.FormalVertexAxioms.Hom.comp)}`Hom.comp`.
+* {forward}`TauCeti.FormalVertexAxioms.Equiv`: equivalences of formal vertex algebras, with
+  {name}`Equiv.refl`, {name}`Equiv.symm`, {name}`Equiv.trans`,
+  {forward (full := TauCeti.FormalVertexAxioms.Equiv.ofHom)}`Equiv.ofHom` (from mutually inverse
+  morphisms) and {name}`Equiv.ofBijective`;
+  {forward (full := TauCeti.FormalVertexAxioms.Equiv.aut)}`Equiv.aut` is the group structure on the
+  self-equivalences of $`A` (terms of {forward}`TauCeti.FormalVertexAxioms.Equiv` from $`A` to
+  $`A`).
 
 ## Main results
 
-* `TauCeti.FormalVertexAxioms.Hom.map_translation`: morphisms intertwine the translation
+* {forward}`TauCeti.FormalVertexAxioms.Hom.map_translation`: morphisms intertwine the translation
   operators.
-* `TauCeti.FormalVertexAxioms.Hom.comp_ncoeff_field`: `f ∘ a₍ₙ₎ = (f a)₍ₙ₎ ∘ f`.
+* {forward}`TauCeti.FormalVertexAxioms.Hom.comp_ncoeff_field`:
+  $`f \circ a_{(n)} = (f a)_{(n)} \circ f`.
 
 ## References
 
-* V. Kac, *Vertex Algebras for Beginners*, 2nd ed.
-* E. Frenkel, D. Ben-Zvi, *Vertex Algebras and Algebraic Curves*, 2nd ed., §1.3.
+* V. Kac, _Vertex Algebras for Beginners_, 2nd ed.
+* E. Frenkel, D. Ben-Zvi, _Vertex Algebras and Algebraic Curves_, 2nd ed., §1.3.
 -/
 
 public section
@@ -60,12 +71,12 @@ variable {R V W U X : Type*} [CommRing R]
 
 /-! ### Morphisms -/
 
-/-- A morphism of formal vertex algebras from `A` to `B`: an `R`-linear map preserving the vacuum
-and all modes, `f (a₍ₙ₎ b) = (f a)₍ₙ₎ (f b)`. -/
+/-- A morphism of formal vertex algebras from {lean}`A` to {lean}`B`: an {lean}`R`-linear map
+preserving the vacuum and all modes, $`f (a_{(n)} b) = (f a)_{(n)} (f b)`. -/
 structure Hom (A : FormalVertexAxioms R V) (B : FormalVertexAxioms R W) extends V →ₗ[R] W where
   /-- A morphism preserves the vacuum. -/
   map_vacuum' : toFun A.vacuum = B.vacuum
-  /-- A morphism preserves every mode: `f (a₍ₙ₎ b) = (f a)₍ₙ₎ (f b)`. -/
+  /-- A morphism preserves every mode: $`f (a_{(n)} b) = (f a)_{(n)} (f b)`. -/
   map_ncoeff_field_apply' : ∀ (a b : V) (n : ℤ),
     toFun (((A.field a)[[n]]) b) = ((B.field (toFun a))[[n]]) (toFun b)
 
@@ -107,18 +118,18 @@ theorem ext {f g : A.Hom B} (h : ∀ v, f v = g v) : f = g :=
 theorem map_vacuum (f : A.Hom B) : f A.vacuum = B.vacuum :=
   f.map_vacuum'
 
-/-- A morphism preserves every mode: `f (a₍ₙ₎ b) = (f a)₍ₙ₎ (f b)`. -/
+/-- A morphism preserves every mode: $`f (a_{(n)} b) = (f a)_{(n)} (f b)`. -/
 @[simp]
 theorem map_ncoeff_field_apply (f : A.Hom B) (a b : V) (n : ℤ) :
     f (((A.field a)[[n]]) b) = ((B.field (f a))[[n]]) (f b) :=
   f.map_ncoeff_field_apply' a b n
 
-/-- A morphism intertwines the modes: `f ∘ a₍ₙ₎ = (f a)₍ₙ₎ ∘ f`. -/
+/-- A morphism intertwines the modes: $`f \circ a_{(n)} = (f a)_{(n)} \circ f`. -/
 theorem comp_ncoeff_field (f : A.Hom B) (a : V) (n : ℤ) :
     (f : V →ₗ[R] W) ∘ₗ (A.field a)[[n]] = (B.field (f a))[[n]] ∘ₗ (f : V →ₗ[R] W) :=
   LinearMap.ext fun b ↦ f.map_ncoeff_field_apply a b n
 
-/-- A morphism intertwines the translation operators: `f (T a) = T (f a)`. -/
+/-- A morphism intertwines the translation operators: $`f(T(a)) = T(f(a))`. -/
 @[simp]
 theorem map_translation (f : A.Hom B) (a : V) : f (A.translation a) = B.translation (f a) := by
   rw [A.translation_apply, B.translation_apply, map_ncoeff_field_apply, map_vacuum]
@@ -175,12 +186,12 @@ end Hom
 
 /-! ### Equivalences -/
 
-/-- An equivalence of formal vertex algebras from `A` to `B`: an `R`-linear equivalence preserving
-the vacuum and all modes. -/
+/-- An equivalence of formal vertex algebras from {lean}`A` to {lean}`B`: an {lean}`R`-linear
+equivalence preserving the vacuum and all modes. -/
 structure Equiv (A : FormalVertexAxioms R V) (B : FormalVertexAxioms R W) extends V ≃ₗ[R] W where
   /-- An equivalence preserves the vacuum. -/
   map_vacuum' : toFun A.vacuum = B.vacuum
-  /-- An equivalence preserves every mode: `e (a₍ₙ₎ b) = (e a)₍ₙ₎ (e b)`. -/
+  /-- An equivalence preserves every mode: $`e (a_{(n)} b) = (e a)_{(n)} (e b)`. -/
   map_ncoeff_field_apply' : ∀ (a b : V) (n : ℤ),
     toFun (((A.field a)[[n]]) b) = ((B.field (toFun a))[[n]]) (toFun b)
 

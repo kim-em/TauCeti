@@ -9,14 +9,16 @@ public import TauCeti.Algebra.TypeAHeckeAlgebra.CanonicalTrace
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Symmetrizer.Basic
 import Mathlib.Tactic.Group
 
+set_option doc.verso true
+
 /-!
 # Nonvanishing of parabolic Hecke sandwiches
 
-For standard parabolics `W_J` and `W_K` and a distinguished double-coset representative `d`,
-the coefficient of `T_d` in `C_J(a) T_d C_K(b)` is a weighted sum over the pairs
-`(x, y) ∈ W_J × W_K` with `x d y = d`. If `W_J ∩ d W_K d⁻¹` is trivial, this coefficient is `1`.
-Consequently the sandwich generates a free rank-one submodule over every commutative coefficient
-ring, for arbitrary weights `a` and `b`.
+For standard parabolics $`W_J` and $`W_K` and a distinguished double-coset representative $`d`, the
+coefficient of $`T_d` in $`C_J(a) T_d C_K(b)` is a weighted sum over the pairs
+$`(x, y) \in W_J \times W_K` with $`x d y = d`. If $`W_J \cap d W_K d^{-1}` is trivial, this
+coefficient is $`1`. Consequently the sandwich generates a free rank-one submodule over every
+commutative coefficient ring, for arbitrary weights $`a` and $`b`.
 
 For a row symmetrizer and column antisymmetrizer, the trivial-intersection condition means that
 no row meets a column twice. The coefficient calculation supplies integral nonvanishing for the
@@ -25,9 +27,9 @@ a quantum integer nor semisimplicity. Only the two parabolic subgroups must be f
 
 ## References
 
-* R. Dipper and G. James, *Representations of Hecke algebras of general linear groups*,
+* R. Dipper and G. James, _Representations of Hecke algebras of general linear groups_,
   Proc. London Math. Soc. (3) 52 (1986), 20–52, Section 3.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Chapter 3.
 -/
 
@@ -72,7 +74,7 @@ theorem basisTw_repr_parabolicEigenSum_mul_Tw_mul_parabolicEigenSum
     hright]
   split_ifs <;> simp [mul_comm]
 
-/-- A collision-free parabolic sandwich has distinguished PBW coefficient `1`, over every
+/-- A collision-free parabolic sandwich has distinguished PBW coefficient $`1`, over every
 commutative coefficient ring and at every unit Hecke parameter. -/
 theorem basisTw_repr_parabolicEigenSum_mul_Tw_mul_parabolicEigenSum_of_disjoint
     (J K : Set (Fin (n - 1))) [Finite (cs.parabolic J)] [Finite (cs.parabolic K)]

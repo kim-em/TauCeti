@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Vertex.Module.ModeQuotient.Lie.Derivative.Left
 import TauCeti.RingTheory.Binomial.Finsupp
 import TauCeti.Algebra.Vertex.Truncation
 
+set_option doc.verso true
+
 /-!
 # Right derivative descent of the mode bracket
 
@@ -76,7 +78,7 @@ theorem rawBracket_single_modeDerivation_right (A : FormalVertexAxioms 𝕜 V)
     TauCeti.Ring.sum_range_add_one_mul_choose_add_one_smul_single_add
       (R := ℤ) m k (fun i ↦ ((A.field a)[[(i : ℤ)]]) b) N (hb N le_rfl)
 
-/-- The full right derivative relation: [x,Dy]=D[x,y] on the raw canonical mode space. -/
+/-- The full right derivative relation: \[x,Dy\]=D\[x,y\] on the raw canonical mode space. -/
 theorem rawBracket_modeDerivation_right (A : FormalVertexAxioms 𝕜 V)
     (x y : ℤ →₀ V) :
     rawBracket A x (A.modeDerivation y) = A.modeDerivation (rawBracket A x y) := by

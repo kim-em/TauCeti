@@ -12,29 +12,31 @@ import TauCeti.RingTheory.Jacobson.Basic
 import TauCeti.RingTheory.Idempotents.Jacobson
 import Mathlib.RingTheory.Nilpotent.Basic
 
+set_option doc.verso true
+
 /-!
 # Full Hecke symmetrizers in the Jacobson radical
 
-For a root `a` of the Hecke quadratic relation, the full weighted symmetrizer `C(a)` spans
+For a root $`a` of the Hecke quadratic relation, the full weighted symmetrizer $`C(a)` spans
 a central line in the finite Hecke algebra.
-Its quasi-idempotence scalar is `P(a) = ∑ w, a ^ (2 * length w)`. When this scalar
+Its quasi-idempotence scalar is $`P(a) = \sum_{w} a^{2 \operatorname{length}(w)}`. When this scalar
 vanishes, the line is square-zero and lies in the Jacobson radical, over any commutative
-coefficient ring. Over a field the converse holds: if `P(a)` is nonzero, the normalized
+coefficient ring. Over a field the converse holds: if $`P(a)` is nonzero, the normalized
 symmetrizer is an idempotent and its line meets the radical only at zero.
 
 Thus at a singular parameter this entire central line disappears in the quotient by the
-Jacobson radical, despite its coefficient at `T_1` in the standard `T_w` basis being one.
+Jacobson radical, despite its coefficient at $`T_1` in the standard $`T_w` basis being one.
 For the row symmetrizer the vanishing condition is exactly the vanishing of the quantum
-factorial at `q²`. These statements also apply to the other Hecke root `a = -q⁻¹`, and
-require neither distinct roots nor characteristic zero. On two strands with `q² = -1`,
-the row criterion makes `T₀ - q` vanish modulo the radical. The resulting quotient is
+factorial at $`q^2`. These statements also apply to the other Hecke root $`a = -q^{-1}`, and
+require neither distinct roots nor characteristic zero. On two strands with $`q^2 = -1`,
+the row criterion makes $`T_0 - q` vanish modulo the radical. The resulting quotient is
 isomorphic as an algebra to the coefficient field, via the scalar map and index character.
 
 ## References
 
-* R. Dipper and G. James, *Representations of Hecke algebras of general linear groups*,
+* R. Dipper and G. James, _Representations of Hecke algebras of general linear groups_,
   Proc. London Math. Soc. (3) 52 (1986), 20–52, Section 3.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Chapter 3.
 -/
 
@@ -94,7 +96,7 @@ theorem smul_parabolicEigenSum_univ_mem_jacobson_iff
   rw [hmem, parabolicEigenSum_univ_mem_jacobson_iff ha, mul_eq_zero, or_iff_right hr]
 
 /-- Over a field, the full weighted symmetrizer at a root of the Hecke quadratic relation
-belongs to the Jacobson radical exactly when the quantum factorial at `a²` vanishes. -/
+belongs to the Jacobson radical exactly when the quantum factorial at $`a^2` vanishes. -/
 theorem parabolicEigenSum_univ_perm_mem_jacobson_iff
     (ha : a * a = ((q : K) - ↑q⁻¹) * a + 1) :
     parabolicEigenSum (q := q) (permCoxeterSystem n) Set.univ a ∈
@@ -114,7 +116,7 @@ theorem parabolicEigenSum_univ_q_mem_jacobson_iff (q : Kˣ) (n : ℕ) :
   exact parabolicEigenSum_univ_perm_mem_jacobson_iff (by simp [sub_mul])
 
 /-- The full sign symmetrizer belongs to the Jacobson radical exactly when the quantum
-factorial at `q⁻²` vanishes. -/
+factorial at $`q^{-2}` vanishes. -/
 @[simp]
 theorem parabolicEigenSum_univ_neg_inv_mem_jacobson_iff (q : Kˣ) (n : ℕ) :
     parabolicEigenSum (q := q) (permCoxeterSystem n) Set.univ (-(q : K)⁻¹) ∈
@@ -124,8 +126,8 @@ theorem parabolicEigenSum_univ_neg_inv_mem_jacobson_iff (q : Kˣ) (n : ℕ) :
     (parabolicEigenSum_univ_perm_mem_jacobson_iff (n := n) (a := -(q : K)⁻¹)
       (by simp [sub_mul]))
 
-/-- At the repeated-root parameter `q² = -1`, the two-strand Hecke algebra modulo its
-Jacobson radical is isomorphic as a `K`-algebra to the coefficient field. -/
+/-- At the repeated-root parameter $`q^2 = -1`, the two-strand Hecke algebra modulo its
+Jacobson radical is isomorphic as a {lean}`K`-algebra to the coefficient field. -/
 theorem nonempty_quotient_jacobson_two_algEquiv_of_sq_eq_neg_one (q : Kˣ)
     (hq : (q : K) ^ 2 = -1) :
     Nonempty ((TypeAHeckeAlgebra K q 2 ⧸

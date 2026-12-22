@@ -7,26 +7,33 @@ module
 
 public import TauCeti.Algebra.Polynomial.Sturm.SignedRemainders
 public import TauCeti.Algebra.Polynomial.Sturm.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Sturm–Tarski over an arbitrary real closed ordered field
 
-`IsTarskiSeed` relates the second chain entry to `f * p'` modulo `p`.
-`sum_sign` identifies the variation difference of a signed remainder chain
-with the sum of query signs at the distinct roots in an open interval. Positive
-pseudo-remainder scalings and a nonconstant terminal common factor are allowed,
-and the head polynomial need not be squarefree. `IsTarskiSeed.sign_eq_of_mul`,
-`IsTarskiSeed.eval_eq_zero_of_mul`, `IsTarskiSeed.derivative_eval_ne_zero_of_mul` and
-`IsTarskiSeed.sign_mul_eq_of_mul` describe the query at the roots of a seed from which a
-common factor of the head and second entry has been removed; `IsTarskiSeed.sign_eq` and
-`IsTarskiSeed.eval_eq_zero` are the forms without a common factor.
-The concrete `Polynomial.sturmSeq` specialization supplies sign sums and root
-counts, and is the finite-interval basis for the infinite-endpoint formulas.
+{forward (full := TauCeti.Sturm.IsTarskiSeed)}`IsTarskiSeed` relates the second chain entry to
+$`f \cdot p'` modulo $`p`. {forward (full := TauCeti.Sturm.sum_sign)}`sum_sign` identifies the
+variation difference of a signed remainder chain with the sum of query signs at the distinct roots
+in an open interval. Positive pseudo-remainder scalings and a nonconstant terminal common factor are
+allowed, and the head polynomial need not be squarefree.
+{forward (full := TauCeti.Sturm.IsTarskiSeed.sign_eq_of_mul)}`IsTarskiSeed.sign_eq_of_mul`,
+{forward (full := TauCeti.Sturm.IsTarskiSeed.eval_eq_zero_of_mul)}`IsTarskiSeed.eval_eq_zero_of_mul`,
+{forward (full := TauCeti.Sturm.IsTarskiSeed.derivative_eval_ne_zero_of_mul)}`IsTarskiSeed.derivative_eval_ne_zero_of_mul`
+and
+{forward (full := TauCeti.Sturm.IsTarskiSeed.sign_mul_eq_of_mul)}`IsTarskiSeed.sign_mul_eq_of_mul`
+describe the query at the roots of a seed from which a common factor of the head and second entry
+has been removed; {forward (full := TauCeti.Sturm.IsTarskiSeed.sign_eq)}`IsTarskiSeed.sign_eq` and
+{forward (full := TauCeti.Sturm.IsTarskiSeed.eval_eq_zero)}`IsTarskiSeed.eval_eq_zero` are the forms
+without a common factor. The concrete {name}`Polynomial.sturmSeq` specialization supplies sign sums
+and root counts, and is the finite-interval basis for the infinite-endpoint formulas.
 
 ## References
 
-For the classical sign-sum identity, see S. Basu, R. Pollack, and M.-F. Roy,
-[Algorithms in Real Algebraic Geometry](https://mariefrancoiseroy.pages.math.cnrs.fr/bpr-ed2-posted3.pdf),
-revised second edition, §2.2.2, Theorem 2.73 (Tarski’s theorem).
+For the classical sign-sum identity, see S. Basu, R. Pollack, and M.-F. Roy, [Algorithms in Real
+Algebraic Geometry](https://mariefrancoiseroy.pages.math.cnrs.fr/bpr-ed2-posted3.pdf), revised
+second edition, §2.2.2, Theorem 2.73 (Tarski’s theorem).
 -/
 
 public section
@@ -37,8 +44,8 @@ open Polynomial
 
 variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- The positive-scaled seed congruence between the second entry and `f * p'`
-modulo `p`. Both scalings are explicit to cover signed pseudo-remainders.
+/-- The positive-scaled seed congruence between the second entry and $`f \cdot p'`
+modulo {lean}`p`. Both scalings are explicit to cover signed pseudo-remainders.
 A degree bound identifies the actual remainder, but is unnecessary for soundness. -/
 def IsTarskiSeed (p f q : Polynomial R) : Prop :=
   IsRemainder (f * p.derivative) p (-q)
@@ -71,9 +78,9 @@ theorem mod (p f : R[X]) : IsTarskiSeed p f ((f * p.derivative) % p) := by
   rw [map_one, one_mul, one_mul]
   exact (EuclideanDomain.mod_add_div (f * p.derivative) p).symm.trans (by ring)
 
-/-- Clearing every factor `X - C r` of a common factor `d` from the seed identity of
-`d * p` and `d * q`. The scalar `k` is the multiplicity of `r` as a root of `d`, and `e` is the
-cofactor of `(X - C r) ^ k` in `d`. -/
+/-- Clearing every factor {lean}`X - C r` of a common factor {lean}`d` from the seed identity of
+$`d \cdot p` and $`d \cdot q`. The scalar $`k` is the multiplicity of {lean}`r` as a root of
+{lean}`d`, and $`e` is the cofactor of $`(X - C r)^k` in {lean}`d`. -/
 private theorem exists_identity_X_sub_C {d p f q : R[X]} (h : IsTarskiSeed (d * p) f (d * q))
     (hd : d ≠ 0) (r : R) :
     ∃ a b : R, ∃ u e : R[X], ∃ k : ℕ, 0 < a ∧ 0 < b ∧ e.eval r ≠ 0 ∧
@@ -99,9 +106,10 @@ private theorem exists_identity_X_sub_C {d p f q : R[X]} (h : IsTarskiSeed (d * 
   apply mul_left_cancel₀ (pow_ne_zero (rootMultiplicity r d) (X_sub_C_ne_zero r))
   linear_combination (X - C r) * heq - C a * f * hd'
 
-/-- If `q` is a Tarski seed for the head `d * p` and query `f` after the common factor `d` is
-removed from it, then at every root `r` of `p` the sign of `p' r * f r` is the sign of `q r`.
-The point `r` may be a multiple root of `d * p`. -/
+/-- If {lean}`q` is a Tarski seed for the head $`d \cdot p` and query {lean}`f` after the common
+factor {lean}`d` is removed from it, then at every root {lean}`r` of {lean}`p` the sign of
+$`p'(r) \cdot f(r)` is the sign of $`q(r)`. The point {lean}`r` may be a multiple root of
+$`d \cdot p`. -/
 theorem sign_eq_of_mul {d p f q : R[X]} (h : IsTarskiSeed (d * p) f (d * q)) (hd : d ≠ 0) {r : R}
     (hr : p.eval r = 0) :
     SignType.sign (p.derivative.eval r * f.eval r) = SignType.sign (q.eval r) := by
@@ -121,8 +129,8 @@ theorem sign_eq_of_mul {d p f q : R[X]} (h : IsTarskiSeed (d * p) f (d * q)) (hd
   rw [sign_mul, sign_mul (a * (k + 1)), sign_pos hb, sign_pos hk, one_mul, one_mul] at hs
   simpa [derivative_mul] using hs.symm
 
-/-- A root of the removed common factor `d` that is not a root of the reduced head `p` is a
-zero of the query. -/
+/-- A root of the removed common factor {lean}`d` that is not a root of the reduced head {lean}`p`
+is a zero of the query. -/
 theorem eval_eq_zero_of_mul {d p f q : R[X]} (h : IsTarskiSeed (d * p) f (d * q)) (hd : d ≠ 0)
     {r : R} (hdr : d.eval r = 0) (hp : p.eval r ≠ 0) : f.eval r = 0 := by
   obtain ⟨a, b, u, e, k, ha, _, he, hk, heq⟩ := exists_identity_X_sub_C h hd r
@@ -130,8 +138,9 @@ theorem eval_eq_zero_of_mul {d p f q : R[X]} (h : IsTarskiSeed (d * p) f (d * q)
   simp only [eval_mul, eval_add, eval_sub, eval_C, eval_X, sub_self, zero_mul, add_zero] at hev
   simpa [ha.ne', hk hdr, he, hp] using hev
 
-/-- At a root `r` of the reduced head `p` at which the reduced second entry `q` does not
-vanish, `r` is a simple root of `p`. This holds even if `r` is a multiple root of `d * p`. -/
+/-- At a root {lean}`r` of the reduced head {lean}`p` at which the reduced second entry {lean}`q`
+does not vanish, {lean}`r` is a simple root of {lean}`p`. This holds even if {lean}`r` is a multiple
+root of $`d \cdot p`. -/
 theorem derivative_eval_ne_zero_of_mul {d p f q : R[X]} (h : IsTarskiSeed (d * p) f (d * q))
     (hd : d ≠ 0) {r : R} (hr : p.eval r = 0) (hq : q.eval r ≠ 0) :
     p.derivative.eval r ≠ 0 := by
@@ -140,8 +149,8 @@ theorem derivative_eval_ne_zero_of_mul {d p f q : R[X]} (h : IsTarskiSeed (d * p
   rw [hz, zero_mul, sign_zero] at hs
   exact hq (sign_eq_zero_iff.mp hs.symm)
 
-/-- At a root `r` of the reduced head `p` at which the reduced second entry `q` does not
-vanish, the sign of `p' r * q r` is the sign of the query `f r`. -/
+/-- At a root {lean}`r` of the reduced head {lean}`p` at which the reduced second entry {lean}`q`
+does not vanish, the sign of $`p'(r) \cdot q(r)` is the sign of the query $`f(r)`. -/
 theorem sign_mul_eq_of_mul {d p f q : R[X]} (h : IsTarskiSeed (d * p) f (d * q)) (hd : d ≠ 0)
     {r : R} (hr : p.eval r = 0) (hq : q.eval r ≠ 0) :
     SignType.sign (p.derivative.eval r * q.eval r) = SignType.sign (f.eval r) := by
@@ -151,8 +160,8 @@ theorem sign_mul_eq_of_mul {d p f q : R[X]} (h : IsTarskiSeed (d * p) f (d * q))
   rw [sign_mul, ← h.sign_eq_of_mul hd hr, sign_mul]
   exact numeric _ _ hd'
 
-/-- At every root `r` of the head `p` of a Tarski seed, the sign of `p' r * f r` is the sign
-of `q r`. The point `r` may be a multiple root of `p`. -/
+/-- At every root {lean}`r` of the head {lean}`p` of a Tarski seed, the sign of $`p'(r) \cdot f(r)`
+is the sign of $`q(r)`. The point {lean}`r` may be a multiple root of {lean}`p`. -/
 theorem sign_eq {p f q : R[X]} (h : IsTarskiSeed p f q) {r : R} (hr : p.eval r = 0) :
     SignType.sign (p.derivative.eval r * f.eval r) = SignType.sign (q.eval r) :=
   IsTarskiSeed.sign_eq_of_mul (d := 1) (by simpa using h) one_ne_zero hr
@@ -213,7 +222,7 @@ theorem IsTarskiSeed.sum_sign_eq_zero {p f : Polynomial R} (hseed : IsTarskiSeed
 
 variable [IsRealClosed R]
 
-/-- **Sturm–Tarski**, for a positively scaled signed remainder chain. The last
+/-- *Sturm–Tarski*, for a positively scaled signed remainder chain. The last
 entry may be a nonconstant common factor. Roots at which the query vanishes
 contribute zero, and roots of interior entries at the endpoints are allowed.
 The roots of the head polynomial may be multiple. -/
@@ -264,7 +273,7 @@ private theorem sum_sign_cons {p f q : Polynomial R} {cs : List (Polynomial R)}
           rw [hseed.sign_mul_eq_of_mul hd0 hr0 (hreg.second_eval_ne_zero hr0)]
         _ = _ := hseed.sum_roots_mul hd0 hp0 _
 
-/-- **Sturm–Tarski** for any nonempty signed remainder chain, including a singleton.
+/-- *Sturm–Tarski* for any nonempty signed remainder chain, including a singleton.
 The seed is the second entry, or zero when the chain has only its head.
 The head polynomial may have multiple roots. -/
 theorem sum_sign {p f : Polynomial R} {cs : List (Polynomial R)}
@@ -295,7 +304,7 @@ theorem sum_sign_sturmSeq (p f : R[X]) {a b : R} (hab : a < b) (ha : p.eval a �
   rw [sturmSeq_cons hp] at hsigned hseed ⊢
   exact sum_sign hsigned hseed hab ha hb
 
-/-- Classical Sturm counting of distinct roots in `(a, b)`, counted without
+/-- Classical Sturm counting of distinct roots in $`(a, b)`, counted without
 multiplicity. Neither endpoint may be a root. -/
 theorem card_roots_toFinset (p : R[X]) {a b : R} (hab : a < b) (ha : p.eval a ≠ 0)
     (hb : p.eval b ≠ 0) :

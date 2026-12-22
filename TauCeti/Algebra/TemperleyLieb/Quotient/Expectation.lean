@@ -8,11 +8,13 @@ module
 public import TauCeti.Algebra.TemperleyLieb.Positivity
 public import TauCeti.Algebra.TemperleyLieb.Trace.Expectation
 
+set_option doc.verso true
+
 /-!
 # Trace expectation in the positive Jones quotient tower
 
 For the normalized Markov trace at an admissible loop parameter, expectation onto
-the image of the preceding stage closes the last strand, scales by `δ⁻¹` and
+the image of the preceding stage closes the last strand, scales by $`\delta^{-1}` and
 includes the result back into the larger quotient.
 -/
 
@@ -24,7 +26,8 @@ variable {δ : ℝ} {tr : ∀ n : ℕ, TemperleyLieb ℂ (δ : ℂ) n →ₗ[ℂ
   (htr : IsMarkovTrace ℂ (δ : ℂ) tr)
 
 /-- The trace expectation onto the preceding positive Jones quotient applies
-`quotientExpectation` (last-strand closure scaled by `δ⁻¹`) and reincludes the result. -/
+{name}`quotientExpectation` (last-strand closure scaled by $`\delta^{-1}`) and reincludes the
+result. -/
 @[simp]
 theorem traceExpectation_range_quotientStrandIncl (hδ : δ ∈ jonesLoopParameters)
     (n : ℕ) (x : htr.Quotient (n + 1)) :

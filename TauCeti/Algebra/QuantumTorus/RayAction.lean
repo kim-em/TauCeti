@@ -16,30 +16,36 @@ import TauCeti.RingTheory.PowerSeries.Log.Basic
 import TauCeti.RingTheory.PowerSeries.Rescale
 import TauCeti.RingTheory.PowerSeries.Jet
 import TauCeti.RingTheory.PowerSeries.Trunc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantum ray automorphisms and the quantum dilogarithm
 
-For a based quantum torus `TauCeti.QuantumTorus R L u β` with `β` alternating, a ray exponent `n`,
-a power series `G` with constant coefficient one, `q = u` and `r = β(n, p)`, conjugation by `G(z^n)`
-is expected to satisfy the formal identity `G(z^n) z^p G(z^n)⁻¹ = z^p G(q^{2r} z^n) G(z^n)⁻¹`.
-The full torus has no infinite sums, so this file makes it precise in two ways:
+For a based quantum torus {name}`TauCeti.QuantumTorus` R L u β with $`\beta` alternating, a ray
+exponent $`n`, a power series $`G` with constant coefficient one, $`q = u` and $`r = \beta(n, p)`,
+conjugation by $`G(z^n)` is expected to satisfy the formal identity
+$`G(z^n) z^p G(z^n)^{-1} = z^p G(q^{2r} z^n) G(z^n)^{-1}`. The full torus has no infinite sums, so
+this file makes it precise in two ways:
 
-* for every `p : L`, the product `rayTrunc G * z^p * rayTrunc G⁻¹` of truncated factors vanishes
-  off the points `p + j • n`, `j ≤ 2 k`, and, when the natural multiples of `n` are pairwise
-  distinct, has the predicted coefficients at `p + j • n` for `j ≤ k`;
-* for `n ≠ 0` in a positive monoid, `TauCeti.QuantumTorus.evalCompletion` evaluates power series
-  at `z^n` in the completed positive subalgebra, the domain of the actual action, where the
-  identity holds exactly for positive `p`; over `ℚ`-algebras, conjugation by `G(z^n)` is the
-  completed BCH action of `TauCeti.QuantumTorus.rayBCHElement` at `log G`.
+* for every $`p : L`, the product
+  $`\operatorname{rayTrunc}(G) \, z^p \, \operatorname{rayTrunc}(G^{-1})` of truncated factors
+  vanishes off the points $`p + j n`, $`j \le 2k`, and, when the natural multiples of $`n` are
+  pairwise distinct, has the predicted coefficients at $`p + j n` for $`j \le k`;
+* for $`n \ne 0` in a positive monoid, {forward}`TauCeti.QuantumTorus.evalCompletion` evaluates
+  power series at $`z^n` in the completed positive subalgebra, the domain of the actual action,
+  where the identity holds exactly for positive $`p`; over $`\mathbb{Q}`-algebras, conjugation by
+  $`G(z^n)` is the completed BCH action of {forward}`TauCeti.QuantumTorus.rayBCHElement` at
+  $`\log G`.
 
-The factor `G(q^{2r} T) G(T)⁻¹` is `TauCeti.QuantumTorus.quantumRayMultiplier`. For the quantum
-dilogarithm `PowerSeries.quantumDilog` it is `∏_{j < r} (1 + q^{2j+1} T)` for `r ≥ 0`, and the
-inverse of `∏_{j < -r} (1 + q^{-(2j+1)} T)` for `r < 0`.
+The factor $`G(q^{2r} T) G(T)^{-1}` is {forward}`TauCeti.QuantumTorus.quantumRayMultiplier`. For
+the quantum dilogarithm {name}`PowerSeries.quantumDilog` it is $`\prod_{j < r} (1 + q^{2j+1} T)`
+for $`r \ge 0`, and the inverse of $`\prod_{j < -r} (1 + q^{-(2j+1)} T)` for $`r < 0`.
 
 ## References
 
-* T. Nakanishi, *Cluster algebras and scattering diagrams*, §2.3, equations (2.14) and (2.21).
+* T. Nakanishi, _Cluster algebras and scattering diagrams_, §2.3, equations (2.14) and (2.21).
 -/
 
 public section
@@ -50,9 +56,10 @@ section Multiplier
 
 variable {R S L : Type*} [CommRing R] [CommRing S] [AddCommGroup L]
 
-/-- The power series `G(q^{2r} T) * G.invOfUnit 1`. When `G` has constant coefficient one,
-`G.invOfUnit 1` is the inverse of `G`, and this is the factor `G(q^{2r} T) G(T)⁻¹` describing
-conjugation of a monomial `z^p` with pairing `r = β(n, p)` by `G(z^n)`. -/
+/-- The power series $`G(q^{2r} T)` times {lean}`G.invOfUnit 1`. When {lean}`G` has constant
+coefficient one, {lean}`G.invOfUnit 1` is the inverse of {lean}`G`, and this is the factor
+$`G(q^{2r} T) G(T)^{-1}` describing conjugation of a monomial $`z^p` with pairing $`r = \beta(n, p)`
+by $`G(z^n)`. -/
 noncomputable def quantumRayMultiplier (u : Rˣ) (r : ℤ) (G : PowerSeries R) : PowerSeries R :=
   PowerSeries.rescale ((u ^ (2 * r) : Rˣ) : R) G * G.invOfUnit 1
 
@@ -65,7 +72,7 @@ theorem constantCoeff_quantumRayMultiplier (u : Rˣ) (r : ℤ) {G : PowerSeries 
     PowerSeries.coeff_rescale, pow_zero, one_mul, PowerSeries.coeff_zero_eq_constantCoeff_apply,
     hG, PowerSeries.constantCoeff_invOfUnit, inv_one, Units.val_one, mul_one]
 
-/-- With zero pairing, the multiplier of a series with constant coefficient one is `1`. -/
+/-- With zero pairing, the multiplier of a series with constant coefficient one is $`1`. -/
 @[simp]
 theorem quantumRayMultiplier_zero (u : Rˣ) {G : PowerSeries R}
     (hG : PowerSeries.constantCoeff G = 1) :
@@ -73,7 +80,8 @@ theorem quantumRayMultiplier_zero (u : Rˣ) {G : PowerSeries R}
   rw [quantumRayMultiplier, mul_zero, zpow_zero, Units.val_one, PowerSeries.rescale_one,
     RingHom.id_apply, PowerSeries.mul_invOfUnit G 1 hG]
 
-/-- For `G ∈ 1 + T R⟦T⟧`, the multipliers of `G` and of its inverse `G⁻¹` are mutually inverse. -/
+/-- For $`G \in 1 + T R[[T]]`, the multipliers of {lean}`G` and of its inverse $`G^{-1}` are
+mutually inverse. -/
 theorem quantumRayMultiplier_mul_quantumRayMultiplier_invOfUnit (u : Rˣ) (r : ℤ)
     {G : PowerSeries R} (hG : PowerSeries.constantCoeff G = 1) :
     quantumRayMultiplier u r G * quantumRayMultiplier u r (G.invOfUnit 1) = 1 := by
@@ -82,24 +90,26 @@ theorem quantumRayMultiplier_mul_quantumRayMultiplier_invOfUnit (u : Rˣ) (r : �
   rw [quantumRayMultiplier, quantumRayMultiplier, hinv, mul_mul_mul_comm, ← map_mul,
     PowerSeries.mul_invOfUnit G 1 hG, map_one, one_mul, PowerSeries.invOfUnit_mul G 1 hG]
 
-/-- Coefficient ring maps intertwine `quantumRayMultiplier`. -/
+/-- Coefficient ring maps intertwine {name}`quantumRayMultiplier`. -/
 theorem map_quantumRayMultiplier (φ : R →+* S) {u : Rˣ} {u' : Sˣ} (hφ : φ (u : R) = u')
     (r : ℤ) (G : PowerSeries R) :
     (quantumRayMultiplier u r G).map φ = quantumRayMultiplier u' r (G.map φ) := by
   rw [quantumRayMultiplier, map_mul, ← PowerSeries.rescale_map, Units.map_val_zpow hφ,
     PowerSeries.map_invOfUnit_ringHom, map_one, quantumRayMultiplier]
 
-/-- The scalar `q^{-j β(n, p)} * coeff j (quantumRayMultiplier u (β n p) G)`. For an alternating
-form `β` and a ray exponent `n` with injective natural multiples, it is the coefficient of
-`z^{p + j • n}` in the product of the order-`k` ray truncations of `G`, `z^p` and `G.invOfUnit 1`,
-for any `k ≥ j` (`TauCeti.QuantumTorus.basis_repr_rayTrunc_mul_monomial_mul_rayTrunc_invOfUnit`).
-When `G` has constant coefficient one, this product is the truncated conjugate of `z^p` by
-`G(z^n)`. -/
+/-- The scalar $`q^{-j \beta(n, p)}` times
+{lean}`PowerSeries.coeff j (quantumRayMultiplier u (β n p) G)`. For an alternating form {lean}`β`
+and a ray exponent {lean}`n` with injective natural multiples, it is the coefficient of
+$`z^{p + j \cdot n}` in the product of the order-$`k` ray truncations of {lean}`G`, $`z^p` and
+{lean}`G.invOfUnit 1`, for any $`k \ge j`
+({forward}`TauCeti.QuantumTorus.basis_repr_rayTrunc_mul_monomial_mul_rayTrunc_invOfUnit`). When
+{lean}`G` has constant coefficient one, this product is the truncated conjugate of $`z^p` by
+$`G(z^n)`. -/
 noncomputable def quantumRayCoeff (u : Rˣ) (β : LinearMap.BilinForm ℤ L) (n p : L)
     (G : PowerSeries R) (j : ℕ) : R :=
   ((u ^ (-(j : ℤ) * β n p) : Rˣ) : R) * PowerSeries.coeff j (quantumRayMultiplier u (β n p) G)
 
-/-- Unfolding `quantumRayCoeff` into the twist factor and the multiplier coefficient. -/
+/-- Unfolding {name}`quantumRayCoeff` into the twist factor and the multiplier coefficient. -/
 theorem quantumRayCoeff_def (u : Rˣ) (β : LinearMap.BilinForm ℤ L) (n p : L)
     (G : PowerSeries R) (j : ℕ) :
     quantumRayCoeff u β n p G j =
@@ -107,7 +117,7 @@ theorem quantumRayCoeff_def (u : Rˣ) (β : LinearMap.BilinForm ℤ L) (n p : L)
         PowerSeries.coeff j (quantumRayMultiplier u (β n p) G) :=
   (rfl)
 
-/-- The leading ray coefficient of a series with constant coefficient one is `1`. -/
+/-- The leading ray coefficient of a series with constant coefficient one is $`1`. -/
 @[simp]
 theorem quantumRayCoeff_zero (u : Rˣ) (β : LinearMap.BilinForm ℤ L) (n p : L)
     {G : PowerSeries R} (hG : PowerSeries.constantCoeff G = 1) :
@@ -115,7 +125,7 @@ theorem quantumRayCoeff_zero (u : Rˣ) (β : LinearMap.BilinForm ℤ L) (n p : L
   rw [quantumRayCoeff, Nat.cast_zero, neg_zero, zero_mul, zpow_zero, Units.val_one, one_mul,
     PowerSeries.coeff_zero_eq_constantCoeff_apply, constantCoeff_quantumRayMultiplier u _ hG]
 
-/-- Coefficient ring maps preserve `quantumRayCoeff`. -/
+/-- Coefficient ring maps preserve {name}`quantumRayCoeff`. -/
 theorem map_quantumRayCoeff (φ : R →+* S) {u : Rˣ} {u' : Sˣ} (hφ : φ (u : R) = u')
     (β : LinearMap.BilinForm ℤ L) (n p : L) (G : PowerSeries R) (j : ℕ) :
     φ (quantumRayCoeff u β n p G j) = quantumRayCoeff u' β n p (G.map φ) j := by
@@ -129,15 +139,16 @@ section FullLatticeTrunc
 variable {R S L : Type*} [CommSemiring R] [CommSemiring S] [AddCommGroup L] {u : Rˣ}
   {β : LinearMap.BilinForm ℤ L}
 
-/-- The ray truncation `∑_{j ≤ k} coeff j G • z^{j • n}` of a power series `G` in the full quantum
-torus `QuantumTorus R L u β`, using the normalized monomials `z^{j • n}`. For an alternating form
-these are the powers `(z^n) ^ j`, and the ray truncation is the value at `z^n` of the truncation
-of `G` below degree `k + 1` (`TauCeti.QuantumTorus.rayTrunc_eq_aeval`). -/
+/-- The ray truncation $`\sum_{j \le k} \operatorname{coeff}(j, G) \cdot z^{j \cdot n}` of a power
+series {lean}`G` in the full quantum torus {lean}`QuantumTorus R L u β`, using the normalized
+monomials $`z^{j \cdot n}`. For an alternating form these are the powers $`(z^n)^j`, and the ray
+truncation is the value at $`z^n` of the truncation of {lean}`G` below degree $`k + 1`
+({forward}`TauCeti.QuantumTorus.rayTrunc_eq_aeval`). -/
 noncomputable def rayTrunc (u : Rˣ) (β : LinearMap.BilinForm ℤ L) (n : L) (k : ℕ)
     (G : PowerSeries R) : QuantumTorus R L u β :=
   ∑ j ∈ Finset.range (k + 1), PowerSeries.coeff j G • monomial u β (j • n)
 
-/-- For an alternating form, the ray truncation is polynomial evaluation at `z^n`. -/
+/-- For an alternating form, the ray truncation is polynomial evaluation at $`z^n`. -/
 theorem rayTrunc_eq_aeval (hβ : β.IsAlt) (n : L) (k : ℕ) (G : PowerSeries R) :
     rayTrunc u β n k G = Polynomial.aeval (monomial u β n) (G.trunc (k + 1)) := by
   rw [rayTrunc, PowerSeries.aeval_trunc]
@@ -150,9 +161,9 @@ theorem mapRingHom_rayTrunc {u' : Sˣ} (φ : R →+* S) (hφ : φ (u : R) = u') 
     mapRingHom β φ hφ (rayTrunc u β n k G) = rayTrunc u' β n k (G.map φ) := by
   simp only [rayTrunc, map_sum, mapRingHom_smul, mapRingHom_monomial, PowerSeries.coeff_map]
 
-/-- For an alternating form, left multiplication by `z^p` twists the degree-`j` term of the
-ray truncation `H(z^n)` by `q^{-j β(n, p)}`:
-`z^p H(z^n) = ∑_{j ≤ k} q^{-j β(n, p)} coeff j H • z^{p + j n}`. -/
+/-- For an alternating form, left multiplication by $`z^p` twists the degree-$`j` term of the
+ray truncation $`H(z^n)` by $`q^{-j \beta(n, p)}`:
+$`z^p H(z^n) = \sum_{j \le k} q^{-j \beta(n, p)} \operatorname{coeff}(j, H) \cdot z^{p + j n}`. -/
 theorem monomial_mul_rayTrunc (hβ : β.IsAlt) (n p : L) (k : ℕ) (H : PowerSeries R) :
     monomial u β p * rayTrunc u β n k H =
       ∑ j ∈ Finset.range (k + 1),
@@ -163,8 +174,8 @@ theorem monomial_mul_rayTrunc (hβ : β.IsAlt) (n p : L) (k : ℕ) (H : PowerSer
   rw [Algebra.mul_smul_comm, monomial_mul_monomial, smul_smul, mul_comm (PowerSeries.coeff j H),
     hβ.apply_nsmul_eq_neg_mul_swap]
 
-/-- For an alternating form, moving `z^p` from the right to the left of a ray truncation
-rescales the variable: `G(z^n) z^p = z^p G(q^{2 β(n, p)} z^n)` at every finite order `k`. -/
+/-- For an alternating form, moving $`z^p` from the right to the left of a ray truncation rescales
+the variable: $`G(z^n) z^p = z^p G(q^{2 \beta(n, p)} z^n)` at every finite order {lean}`k`. -/
 theorem rayTrunc_mul_monomial (hβ : β.IsAlt) (n p : L) (k : ℕ) (G : PowerSeries R) :
     rayTrunc u β n k G * monomial u β p =
       monomial u β p *
@@ -203,8 +214,8 @@ private theorem basis_repr_monomial_mul_aeval (hβ : β.IsAlt) {n : L}
       simp [hβ.apply_nsmul_eq_neg_mul_swap, mul_comm]
     · simp [Polynomial.coeff_monomial, h]
 
-/-- Every coefficient outside `{p + j • n | j ≤ 2 * k}` vanishes in the product
-`rayTrunc u β n k G * monomial u β p * rayTrunc u β n k H`. -/
+/-- Every coefficient outside {lean}`{p + j • n | j ≤ 2 * k}` vanishes in the product
+{lean}`rayTrunc u β n k G * monomial u β p * rayTrunc u β n k H`. -/
 theorem basis_repr_rayTrunc_mul_monomial_mul_rayTrunc_eq_zero_of_forall_ne (n p q : L) (k : ℕ)
     (G H : PowerSeries R) (hq : ∀ j ≤ k + k, q ≠ p + j • n) :
     (basis u β).repr (rayTrunc u β n k G * monomial u β p * rayTrunc u β n k H) q = 0 := by
@@ -232,12 +243,13 @@ section FullLatticeConjugation
 
 variable {R L : Type*} [CommRing R] [AddCommGroup L] {u : Rˣ} {β : LinearMap.BilinForm ℤ L}
 
-/-- For an alternating form, every `p : L` and `j ≤ k`, when `n` has injective natural multiples,
-the `p + j • n` coefficient of the product of the order-`k` ray truncations of `G`, `z^p` and
-`G.invOfUnit 1` equals `quantumRayCoeff u β n p G j`. When `G` has constant coefficient one, this
-is the truncated conjugate `G(z^n) z^p G(z^n)⁻¹`. For a nonzero `n` in a positive monoid,
-`TauCeti.PositiveDegrees.nsmul_injective` supplies `hinj`. Only coefficients through order `k`
-are determined by this product of separately truncated factors. -/
+/-- For an alternating form, every $`p : L` and $`j \le k`, when {lean}`n` has injective natural
+multiples, the $`p + j \cdot n` coefficient of the product of the order-{lean}`k` ray truncations of
+{lean}`G`, $`z^p` and {lean}`G.invOfUnit 1` equals {lean}`quantumRayCoeff u β n p G j`. When
+{lean}`G` has constant coefficient one, this is the truncated conjugate $`G(z^n) z^p G(z^n)^{-1}`.
+For a nonzero {lean}`n` in a positive monoid, {name}`TauCeti.PositiveDegrees.nsmul_injective`
+supplies {lean}`hinj`. Only coefficients through order {lean}`k` are determined by this product of
+separately truncated factors. -/
 theorem basis_repr_rayTrunc_mul_monomial_mul_rayTrunc_invOfUnit (hβ : β.IsAlt) {n : L}
     (hinj : Function.Injective fun j : ℕ ↦ j • n) (p : L) (k : ℕ) (G : PowerSeries R)
     {j : ℕ} (hj : j ≤ k) :
@@ -257,8 +269,8 @@ section PositiveRayTrunc
 variable {R S L : Type*} [CommSemiring R] [CommSemiring S] [AddCommGroup L]
   (P : AddSubmonoid L) (u : Rˣ) (β : LinearMap.BilinForm ℤ L)
 
-/-- The ray truncation `∑_{j ≤ k} coeff j G • z^{j • n}` as an element of the positive
-subalgebra, for `n ∈ P`. -/
+/-- The ray truncation $`\sum_{j \le k} \operatorname{coeff}(j, G) \cdot z^{j \cdot n}` as an
+element of the positive subalgebra, for $`n \in P`. -/
 noncomputable def positiveRayTrunc (n : L) (hn : n ∈ P) (k : ℕ)
     (G : PowerSeries R) : positiveSubalgebra P u β :=
   ∑ j ∈ Finset.range (k + 1),
@@ -272,7 +284,7 @@ theorem coe_positiveRayTrunc (n : L) (hn : n ∈ P) (k : ℕ) (G : PowerSeries R
     coe_positiveMonomial]
 
 /-- For an alternating form, the positive ray truncation is polynomial evaluation at the
-positive monomial `z^n`. -/
+positive monomial $`z^n`. -/
 theorem positiveRayTrunc_eq_aeval {β : LinearMap.BilinForm ℤ L} (hβ : β.IsAlt) (n : L)
     (hn : n ∈ P) (k : ℕ) (G : PowerSeries R) :
     positiveRayTrunc P u β n hn k G =
@@ -321,8 +333,8 @@ private theorem factor_evalQuotient {n : L} (hn : n ∈ d.monoid) (hn0 : n ≠ 0
   rw [PowerSeries.aevalOfPowEqZero_congr _ (mk_positiveMonomial_pow_eq_zero d u β hn hn0 k)]
   rfl
 
-/-- Evaluate a power series continuously at `z^n` in the completed positive subalgebra. At each
-finite order it is evaluation at the nilpotent class of `z^n`. -/
+/-- Evaluate a power series continuously at $`z^n` in the completed positive subalgebra. At each
+finite order it is evaluation at the nilpotent class of $`z^n`. -/
 noncomputable def evalCompletion (n : L) (hn : n ∈ d.monoid) (hn0 : n ≠ 0) :
     PowerSeries R →ₐ[R] (positiveFiltration d u β).completion :=
   (positiveFiltration d u β).liftₐ (evalQuotient d u β hn hn0)
@@ -334,8 +346,8 @@ private theorem projection_evalCompletion_eq_evalQuotient (n : L) (hn : n ∈ d.
       evalQuotient d u β hn hn0 k G :=
   (positiveFiltration d u β).projection_liftₐ _ _ k G
 
-/-- For an alternating form, the order-`k` projection of `G(z^n)` is the class of the positive ray
-truncation of `G` through power `k`, modulo the order-`(k + 1)` ideal. -/
+/-- For an alternating form, the order-{lean}`k` projection of $`G(z^n)` is the class of the
+positive ray truncation of {lean}`G` through power {lean}`k`, modulo the order-$`(k + 1)` ideal. -/
 @[simp]
 theorem projection_evalCompletion (hβ : β.IsAlt) (n : L) (hn : n ∈ d.monoid) (hn0 : n ≠ 0)
     (k : ℕ) (G : PowerSeries R) :
@@ -346,7 +358,7 @@ theorem projection_evalCompletion (hβ : β.IsAlt) (n : L) (hn : n ∈ d.monoid)
     positiveRayTrunc_eq_aeval _ _ hβ, ← Ideal.Quotient.mkₐ_eq_mk R,
     ← Polynomial.aeval_algHom_apply]
 
-/-- `evalCompletion` sends the variable `X` to the completed positive monomial `z^n`. -/
+/-- {name}`evalCompletion` sends the variable $`X` to the completed positive monomial $`z^n`. -/
 @[simp]
 theorem evalCompletion_X (n : L) (hn : n ∈ d.monoid) (hn0 : n ≠ 0) :
     evalCompletion d u β n hn hn0 PowerSeries.X =
@@ -355,8 +367,8 @@ theorem evalCompletion_X (n : L) (hn : n ∈ d.monoid) (hn0 : n ≠ 0) :
   rw [projection_evalCompletion_eq_evalQuotient, evalQuotient, PowerSeries.aevalOfPowEqZero_X,
     AlgFiltration.projection_toCompletion]
 
-/-- An `R`-algebra homomorphism from power series to the completed positive subalgebra is
-`evalCompletion` as soon as it sends `X` to the completed positive monomial `z^n`. -/
+/-- An {lean}`R`-algebra homomorphism from power series to the completed positive subalgebra is
+{name}`evalCompletion` as soon as it sends $`X` to the completed positive monomial $`z^n`. -/
 theorem eq_evalCompletion_of_apply_X {n : L} (hn : n ∈ d.monoid) (hn0 : n ≠ 0)
     {f : PowerSeries R →ₐ[R] (positiveFiltration d u β).completion}
     (hf : f PowerSeries.X =
@@ -372,19 +384,21 @@ theorem eq_evalCompletion_of_apply_X {n : L} (hn : n ∈ d.monoid) (hn0 : n ≠ 
       (hX ▸ mk_positiveMonomial_pow_eq_zero d u β hn hn0 k)]
   simp only [hX]
 
-/-- For `G ∈ 1 + T R⟦T⟧`, `G(z^n) * G(z^n)⁻¹ = 1` in the completed positive subalgebra. -/
+/-- For $`G \in 1 + T R[[T]]`, $`G(z^n) \cdot G(z^n)^{-1} = 1` in the completed positive subalgebra.
+-/
 theorem evalCompletion_mul_evalCompletion_invOfUnit (n : L) (hn : n ∈ d.monoid) (hn0 : n ≠ 0)
     {G : PowerSeries R} (hG : PowerSeries.constantCoeff G = 1) :
     evalCompletion d u β n hn hn0 G * evalCompletion d u β n hn hn0 (G.invOfUnit 1) = 1 := by
   rw [← map_mul, PowerSeries.mul_invOfUnit G 1 hG, map_one]
 
-/-- For `G ∈ 1 + T R⟦T⟧`, `G(z^n)⁻¹ * G(z^n) = 1` in the completed positive subalgebra. -/
+/-- For $`G \in 1 + T R[[T]]`, $`G(z^n)^{-1} \cdot G(z^n) = 1` in the completed positive subalgebra.
+-/
 theorem evalCompletion_invOfUnit_mul_evalCompletion (n : L) (hn : n ∈ d.monoid) (hn0 : n ≠ 0)
     {G : PowerSeries R} (hG : PowerSeries.constantCoeff G = 1) :
     evalCompletion d u β n hn hn0 (G.invOfUnit 1) * evalCompletion d u β n hn hn0 G = 1 := by
   rw [← map_mul, PowerSeries.invOfUnit_mul G 1 hG, map_one]
 
-/-- Coefficient ring homomorphisms intertwine `evalCompletion`. -/
+/-- Coefficient ring homomorphisms intertwine {name}`evalCompletion`. -/
 theorem mapCompletionRingHom_evalCompletion (φ : R →+* S)
     {u' : Sˣ} (hφ : φ (u : R) = u') (n : L) (hn : n ∈ d.monoid) (hn0 : n ≠ 0)
     (G : PowerSeries R) :
@@ -401,9 +415,11 @@ theorem mapCompletionRingHom_evalCompletion (φ : R →+* S)
   ext r
   simp [mapPositiveRingHom_algebraMap]
 
-/-- For a positive monomial `z^p`, `G(z^n) * z^p * G.invOfUnit 1 (z^n)` equals `z^p` times
-`quantumRayMultiplier u (β n p) G` evaluated at `z^n` in the completed positive subalgebra. When
-`G` has constant coefficient one, the left side is the conjugate of `z^p` by `G(z^n)`. -/
+/-- For a positive monomial $`z^p`, $`G(z^n) \cdot z^p` times {lean}`G.invOfUnit 1` evaluated at
+$`z^n` equals $`z^p` times {lean}`quantumRayMultiplier u (β n p) G` evaluated at $`z^n` in the
+completed positive subalgebra. When {lean}`G` has constant coefficient one, the left side is the
+conjugate of $`z^p` by $`G(z^n)`.
+-/
 theorem evalCompletion_mul_toCompletion_mul_evalCompletion_invOfUnit (hβ : β.IsAlt)
     (n p : L) (hn : n ∈ d.monoid) (hn0 : n ≠ 0) (hp : p ∈ d.monoid) (G : PowerSeries R) :
     evalCompletion d u β n hn hn0 G *
@@ -436,9 +452,9 @@ variable {R L : Type*} [CommRing R] [Algebra ℚ R] [AddCommGroup L]
 
 open scoped TauCeti.QuantumTorus
 
-/-- The truncation `∑_{1 ≤ j ≤ k} coeff j Lseries • z^{j n}` of `Lseries` along the ray of `n`, as
-an element of the strictly positive Lie algebra. The constant coefficient of `Lseries` is
-discarded. -/
+/-- The truncation $`\sum_{1 \le j \le k} \operatorname{coeff}(j, \mathit{Lseries}) \cdot z^{j n}`
+of {lean}`Lseries` along the ray of {lean}`n`, as an element of the strictly positive Lie algebra.
+The constant coefficient of {lean}`Lseries` is discarded. -/
 noncomputable def rayLieTrunc (n : L) (hn : n ∈ d.monoid) (hn0 : n ≠ 0) (k : ℕ)
     (Lseries : PowerSeries R) : strictlyPositiveSubmodule d u β :=
   ∑ j ∈ (Finset.Icc 1 k).attach,
@@ -447,8 +463,8 @@ noncomputable def rayLieTrunc (n : L) (hn : n ∈ d.monoid) (hn0 : n ≠ 0) (k :
         (d.nsmul_ne_zero hn hn0 (Finset.mem_Icc.mp j.property).1)
 
 omit [Algebra ℚ R] in
-/-- When `Lseries` has zero constant coefficient, `rayLieTrunc` is the positive ray truncation of
-`Lseries`. -/
+/-- When {lean}`Lseries` has zero constant coefficient, {name}`rayLieTrunc` is the positive ray
+truncation of {lean}`Lseries`. -/
 theorem val_rayLieTrunc {n : L} (hn : n ∈ d.monoid) (hn0 : n ≠ 0) (k : ℕ)
     {Lseries : PowerSeries R} (hL : PowerSeries.constantCoeff Lseries = 0) :
     (rayLieTrunc d u β n hn hn0 k Lseries).val =
@@ -493,11 +509,12 @@ private theorem rayLieTrunc_sub_mem_degreeIdeal [DecidableEq L] {n : L} (hn : n 
   exact Submodule.smul_mem _ _ (positiveLieMonomial_mem_strictlyPositiveGrading
     (d.monoid.nsmul_mem hn j.val) (hinj j.val j.property))
 
-/-- The coherent element of the completed BCH group whose order-`k` component is the BCH
-exponential of the class of `rayLieTrunc d u β n hn hn0 k Lseries`, the evaluation at `z^n` of the
-positive-degree part of `Lseries`. For an alternating form and `Lseries = PowerSeries.logOf G`
-with `PowerSeries.constantCoeff G = 1`, it acts by conjugation by `G(z^n)`
-(`TauCeti.QuantumTorus.completedConjugationAction_rayBCHElement_eq`). -/
+/-- The coherent element of the completed BCH group whose order-$`k` component is the BCH
+exponential of the class of {lean}`rayLieTrunc d u β n hn hn0` applied to $`k` and {lean}`Lseries`,
+the evaluation at $`z^n` of the positive-degree part of {lean}`Lseries`. For an alternating form and
+{lean}`Lseries` equal to {name}`PowerSeries.logOf` of $`G` with
+{forward_lean}`PowerSeries.constantCoeff G = 1`, it acts by conjugation by $`G(z^n)`
+({forward}`TauCeti.QuantumTorus.completedConjugationAction_rayBCHElement_eq`). -/
 noncomputable def rayBCHElement [DecidableEq L] (n : L) (hn : n ∈ d.monoid) (hn0 : n ≠ 0)
     (Lseries : PowerSeries R) :
     d.completedBCHGroup (fun m ↦ (strictlyPositiveGrading d u β m).restrictScalars ℚ) :=
@@ -510,8 +527,8 @@ noncomputable def rayBCHElement [DecidableEq L] (n : L) (hn : n ∈ d.monoid) (h
       rw [← sub_eq_zero, ← Submodule.Quotient.mk_sub, Submodule.Quotient.mk_eq_zero]
       exact rayLieTrunc_sub_mem_degreeIdeal d u β hn hn0 hkl Lseries⟩
 
-/-- At order `k`, `rayBCHElement` is the BCH exponential of the class of `rayLieTrunc` at order
-`k`. -/
+/-- At order {lean}`k`, {name}`rayBCHElement` is the BCH exponential of the class of
+{name}`rayLieTrunc` at order {lean}`k`. -/
 @[simp]
 theorem projection_rayBCHElement [DecidableEq L] (n : L) (hn : n ∈ d.monoid) (hn0 : n ≠ 0)
     (Lseries : PowerSeries R) (k : ℕ) :
@@ -544,9 +561,9 @@ private theorem projection_evalCompletion_eq_exp_rayLieTrunc (hβ : β.IsAlt)
   rw [PowerSeries.coeff_trunc, ite_eq_left_iff.mpr fun h ↦ (h (Finset.mem_range.mp hj)).elim,
     PowerSeries.coeff_exp, one_div, algebraMap_smul]
 
-/-- On the completed positive subalgebra over a `ℚ`-algebra, for an alternating form and `G` with
-constant coefficient one, the completed BCH action of
-`rayBCHElement d u β n hn hn0 (PowerSeries.logOf G)` is conjugation by `G(z^n)`. -/
+/-- On the completed positive subalgebra over a $`\mathbb{Q}`-algebra, for an alternating form and
+{lean}`G` with constant coefficient one, the completed BCH action of
+{lean}`rayBCHElement d u β n hn hn0 (PowerSeries.logOf G)` is conjugation by $`G(z^n)`. -/
 theorem completedConjugationAction_rayBCHElement_eq [DecidableEq L] (hβ : β.IsAlt)
     {n : L} (hn : n ∈ d.monoid) (hn0 : n ≠ 0) {G : PowerSeries R}
     (hG : PowerSeries.constantCoeff G = 1) (a : (positiveFiltration d u β).completion) :
@@ -575,9 +592,9 @@ theorem completedConjugationAction_rayBCHElement_eq [DecidableEq L] (hβ : β.Is
     (positiveFiltration d u β).mk_pow_eq_zero_of_mem_ideal_one
       (val_mem_positiveFiltration_ideal_one _) (k + 1)⟩) hmul]
 
-/-- For an alternating form and `G` with constant coefficient one, on a positive monomial `z^p`
-the completed BCH action of `rayBCHElement d u β n hn hn0 (PowerSeries.logOf G)` multiplies on the
-right by `quantumRayMultiplier u (β n p) G` evaluated at `z^n`. -/
+/-- For an alternating form and {lean}`G` with constant coefficient one, on a positive monomial
+$`z^p` the completed BCH action of {lean}`rayBCHElement d u β n hn hn0 (PowerSeries.logOf G)`
+multiplies on the right by {lean}`quantumRayMultiplier u (β n p) G` evaluated at $`z^n`. -/
 theorem completedConjugationAction_rayBCHElement_monomial [DecidableEq L] (hβ : β.IsAlt)
     {n p : L} (hn : n ∈ d.monoid) (hn0 : n ≠ 0) (hp : p ∈ d.monoid) {G : PowerSeries R}
     (hG : PowerSeries.constantCoeff G = 1) :
@@ -595,7 +612,8 @@ section QuantumDilog
 
 variable {R : Type*} [CommRing R]
 
-/-- For `r : ℕ`, `Ψ_q(q^{2r} T) Ψ_q(T)⁻¹ = ∏_{j=0}^{r-1} (1 + q^{2j+1} T)`. -/
+/-- For $`r : \mathbb{N}`, $`\Psi_q(q^{2r} T) \Psi_q(T)^{-1} = \prod_{j=0}^{r-1} (1 + q^{2j+1} T)`.
+-/
 theorem quantumRayMultiplier_quantumDilog_nat (u : Rˣ)
     (hq : ∀ j : ℕ, 0 < j → IsUnit (((u ^ (j : ℤ) : Rˣ) : R) - ((u ^ (-(j : ℤ)) : Rˣ) : R)))
     (r : ℕ) :
@@ -615,7 +633,8 @@ theorem quantumRayMultiplier_quantumDilog_nat (u : Rˣ)
     push_cast at h ih ⊢
     rw [h, ih, Finset.prod_range_succ, mul_assoc, mul_left_comm]
 
-/-- For `-(r : ℤ)`, `Ψ_q(q^{-2r} T) Ψ_q(T)⁻¹ = ∏_{j=0}^{r-1} (1 + q^{-(2j+1)} T)⁻¹`. -/
+/-- For $`-(r : \mathbb{Z})`,
+$`\Psi_q(q^{-2r} T) \Psi_q(T)^{-1} = \prod_{j=0}^{r-1} (1 + q^{-(2j+1)} T)^{-1}`. -/
 theorem quantumRayMultiplier_quantumDilog_neg_nat (u : Rˣ)
     (hq : ∀ j : ℕ, 0 < j → IsUnit (((u ^ (j : ℤ) : Rˣ) : R) - ((u ^ (-(j : ℤ)) : Rˣ) : R)))
     (r : ℕ) :

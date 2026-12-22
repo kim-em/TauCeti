@@ -7,28 +7,33 @@ module
 
 public import TauCeti.Algebra.Ring.QPochhammer.Basic
 public import Mathlib.LinearAlgebra.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bailey pairs
 
-For parameters `a` and `q` in a commutative ring, the Bailey transform sends the sequence
-`α` to the sequence whose `n`th term is the sum of `α r / ((q;q)_{n-r} (a*q;q)_{n+r})`
-over `r ≤ n`. The two families of denominators are supplied as units. Bailey pairs are
+For parameters $`a` and $`q` in a commutative ring, the Bailey transform sends the sequence
+$`\alpha` to the sequence whose $`n`th term is the sum of $`\alpha(r) / ((q;q)_{n-r} (aq;q)_{n+r})`
+over $`r \le n`. The two families of denominators are supplied as units. Bailey pairs are
 the graph of this linear map, and projection to the first sequence is a linear equivalence.
 
-The parameter `q` can be zero. The first coefficient of the transform is always `α 0`,
+The parameter $`q` can be zero. The first coefficient of the transform is always $`\alpha 0`,
 so normalization is an independent condition.
 
 ## Main definitions
 
-* `TauCeti.BaileyUnits`: specified units for the two families of denominator products.
-* `TauCeti.baileyTransform`: the finite triangular linear transform.
-* `TauCeti.baileyPair`: the graph of the transform, with projection `TauCeti.baileyPairEquiv`.
+* {forward}`TauCeti.BaileyUnits`: specified units for the two families of denominator products.
+* {forward}`TauCeti.baileyTransform`: the finite triangular linear transform.
+* {forward}`TauCeti.baileyPair`: the graph of the transform, with projection
+  {forward}`TauCeti.baileyPairEquiv`.
 
 ## References
 
-* G. E. Andrews, *The fifth and seventh order mock theta functions*, equation (2.3).
-* Axiom Math, *QSeriesLib*, `Bailey.IsBaileyPair` in `QSeriesLib.NumberTheory.QTheory.Bailey`.
+* G. E. Andrews, _The fifth and seventh order mock theta functions_, equation (2.3).
+* Axiom Math, _QSeriesLib_, the Bailey pair predicate Bailey.IsBaileyPair in the module
+  QSeriesLib.NumberTheory.QTheory.Bailey.
 -/
 
 public section
@@ -39,11 +44,11 @@ open Finset
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-/-- Specified units for the products `(q;q)ₙ` and `(a*q;q)ₙ` in the Bailey relation. -/
+/-- Specified units for the products $`(q;q)_n` and $`(aq;q)_n` in the Bailey relation. -/
 structure BaileyUnits (a q : R) where
-  /-- The products `(q;q)ₙ`, as units. -/
+  /-- The products $`(q;q)_n`, as units. -/
   base : ℕ → Rˣ
-  /-- The products `(a*q;q)ₙ`, as units. -/
+  /-- The products $`(aq;q)_n`, as units. -/
   shifted : ℕ → Rˣ
   /-- The base units have the prescribed values. -/
   coe_base : ∀ n, (base n : R) = qPochhammer q q n
@@ -132,7 +137,7 @@ end BaileyUnits
 
 variable {a q : R} (u : BaileyUnits a q)
 
-/-- The finite Bailey transform relative to the specified units for `(a,q)`. -/
+/-- The finite Bailey transform relative to the specified units for $`(a,q)`. -/
 def baileyTransform : (ℕ → R) →ₗ[R] (ℕ → R) where
   toFun α n := ∑ r ∈ range (n + 1), α r * ↑((u.base (n - r) * u.shifted (n + r))⁻¹)
   map_add' α γ := by
@@ -142,7 +147,7 @@ def baileyTransform : (ℕ → R) →ₗ[R] (ℕ → R) where
     funext n
     simp only [RingHom.id_apply, Pi.smul_apply, smul_eq_mul, mul_sum, mul_assoc]
 
-/-- The `n`th term of a Bailey transform is the finite sum over `0 ≤ r ≤ n`. -/
+/-- The {lean}`n`th term of a Bailey transform is the finite sum over $`0 \le r \le n`. -/
 theorem baileyTransform_apply (α : ℕ → R) (n : ℕ) :
     baileyTransform u α n =
       ∑ r ∈ range (n + 1), α r * ↑((u.base (n - r) * u.shifted (n + r))⁻¹) :=
@@ -205,7 +210,7 @@ theorem map_mem_baileyPair (f : R →+* S) {α β : ℕ → R} (h : (α, β) ∈
   funext n
   rw [Function.comp_apply, h, map_baileyTransform]
 
-/-- The impulse at zero transforms to the reciprocal of the two length-`n` products. -/
+/-- The impulse at zero transforms to the reciprocal of the two length-{lean}`n` products. -/
 theorem baileyTransform_single_zero (n : ℕ) :
     baileyTransform u (Pi.single 0 1) n = ↑((u.base n * u.shifted n)⁻¹) := by
   rw [baileyTransform_apply, sum_eq_single 0]

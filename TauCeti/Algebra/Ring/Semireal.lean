@@ -6,23 +6,26 @@ Authors: Kim Morrison
 module
 
 public import Mathlib.Algebra.Ring.Semireal.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Square obstructions in semireal rings
 
-Semireality excludes `-1` from the squares. The `Fact` instance supplies this obstruction
-when constructing a field by adjoining a square root of `-1`.
+Semireality excludes $`-1` from the squares. The {name}`Fact` instance supplies this obstruction
+when constructing a field by adjoining a square root of $`-1`.
 
-Ring homomorphisms send sums of squares to sums of squares (`IsSumSq.map`), so semireality pulls
-back along any ring homomorphism (`IsSemireal.of_ringHom`): a subring of a semireal ring, for
-instance a subfield of a real closed field, is semireal.
+Ring homomorphisms send sums of squares to sums of squares ({forward}`IsSumSq.map`), so semireality
+pulls back along any ring homomorphism ({forward}`IsSemireal.of_ringHom`): a subring of a semireal
+ring, for instance a subfield of a real closed field, is semireal.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- In a semireal additive group with multiplication and a distinguished `1`, `-1` is not a square.
-This supplies the square obstruction used by quadratic-algebra field instances. -/
+/-- In a semireal additive group with multiplication and a distinguished $`1`, $`-1` is not a
+square. This supplies the square obstruction used by quadratic-algebra field instances. -/
 instance {R : Type*} [AddGroup R] [One R] [Mul R] [IsSemireal R] :
     Fact (¬ IsSquare (-1 : R)) :=
   ⟨fun h => IsSemireal.not_isSumSq_neg_one R h.isSumSq⟩
@@ -37,8 +40,8 @@ theorem IsSumSq.map {R S F : Type*} [NonUnitalNonAssocSemiring R]
   | zero => simp
   | sq_add a _ ih => simpa using IsSumSq.sq_add (f a) ih
 
-/-- Semireality pulls back along ring homomorphisms: if `-1` is not a sum of squares in `S`, it is
-not one in `R` either. -/
+/-- Semireality pulls back along ring homomorphisms: if $`-1` is not a sum of squares in {lean}`S`,
+it is not one in {lean}`R` either. -/
 theorem IsSemireal.of_ringHom {R S F : Type*} [NonAssocSemiring R] [NonAssocSemiring S]
     [IsSemireal S] [FunLike F R S] [RingHomClass F R S] (f : F) : IsSemireal R :=
   ⟨fun hs h ↦ IsSumSq.one_add_ne_zero (hs.map f) (by simpa using congrArg f h)⟩

@@ -9,11 +9,13 @@ public import Mathlib.Algebra.Symmetrized
 public import TauCeti.Algebra.Algebra.Complex
 public import TauCeti.Algebra.Star.SelfAdjoint.LinearMap
 
+set_option doc.verso true
+
 /-!
 # Self-adjoint squares and symmetrized multiplication
 
 For complex algebras, the self-adjoint square law for a complex linear map is equivalent
-to multiplicativity on Mathlib's `SymAlg`. The inverse of two identifies each symmetrized
+to multiplicativity on Mathlib's {name}`SymAlg`. The inverse of two identifies each symmetrized
 product with half its anticommutator.
 -/
 

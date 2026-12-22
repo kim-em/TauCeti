@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Star.Projection.Basic
 import Mathlib.Algebra.GroupWithZero.Prod
 import TauCeti.Algebra.Group.Idempotent
 
+set_option doc.verso true
+
 /-!
 # Star projections in products
 
@@ -18,10 +20,10 @@ and the two coordinate projections exactly when the projections in each factor a
 In monoids with zero, an antimultiplicative involution and nonzero left cancellation imply
 this classification.
 
-The absence of zero divisors alone is insufficient. On the chain `0 < m < 1`, take addition
+The absence of zero divisors alone is insufficient. On the chain $`0 < m < 1`, take addition
 to be maximum, multiplication to be minimum, and star to be the identity. This gives a semiring
-with no zero divisors, since the minimum of two nonzero elements is nonzero. The element `m`
-is a self-adjoint idempotent, so `(m, 0)` is a star projection distinct from zero, one, and
+with no zero divisors, since the minimum of two nonzero elements is nonzero. The element $`m`
+is a self-adjoint idempotent, so $`(m, 0)` is a star projection distinct from zero, one, and
 the two coordinate projections.
 -/
 

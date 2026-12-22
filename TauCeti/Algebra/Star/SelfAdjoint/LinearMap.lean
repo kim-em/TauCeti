@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Complex.Module
 import TauCeti.Algebra.Star.SelfAdjoint
 
+set_option doc.verso true
+
 /-!
 # Polarization for complex linear maps on star modules
 

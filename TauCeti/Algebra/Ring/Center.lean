@@ -6,12 +6,15 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Ring.Center
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differences of central elements
 
-The center of a ring is closed under subtraction (`Set.sub_mem_center`), complementing Mathlib's
-`Set.add_mem_center` and `Set.neg_mem_center`.
+The center of a ring is closed under subtraction ({forward}`Set.sub_mem_center`), complementing
+Mathlib's {name}`Set.add_mem_center` and {name}`Set.neg_mem_center`.
 -/
 
 public section

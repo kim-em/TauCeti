@@ -15,50 +15,55 @@ import TauCeti.RingTheory.MvPolynomial.RestrictSupport
 import TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous
 import TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous.Derivation
 
+set_option doc.verso true
+
 /-!
 # Gradings of the beta-gamma vertex algebra
 
-The polynomial beta-gamma Fock space `TauCeti.BetaGamma.formalVertexAxioms` is graded by
+The polynomial beta-gamma Fock space {name}`TauCeti.BetaGamma.formalVertexAxioms` is graded by
 conformal degree and by the charges of its pairs. Both gradings, and every combination of them,
-are weighted gradings of the polynomial carrier: for an additive group `M`, a unit degree
-`s : M` and beta weights `b : ι → M`, the creation variable of `β_(a,-k-1)` gets the weight
-`b a + k • s` and that of `γ_(a,-k)` the weight `(k + 1) • s - b a`
-(`TauCeti.BetaGamma.weight`). The beta field of the pair `a` then has weight `b a` and the gamma
-field the weight `s - b a`; the beta modes `β_(a,n)` shift weights by `b a - (n + 1) • s`, the
-physical gamma modes `γ_(a,n)` by `(1 - n) • s - b a`, and translation by `s`.
+are weighted gradings of the polynomial carrier: for an additive group $`M`, a unit degree
+$`s \in M` and beta weights $`b : \iota \to M`, the creation variable of $`\beta_{a,-k-1}` gets
+the weight $`b(a) + k \cdot s` and that of $`\gamma_{a,-k}` the weight $`(k + 1) \cdot s - b(a)`
+({forward}`TauCeti.BetaGamma.weight`). The beta field of the pair $`a` then has weight $`b(a)` and
+the gamma field the weight $`s - b(a)`; the beta modes $`\beta_{a,n}` shift weights by
+$`b(a) - (n + 1) \cdot s`, the physical gamma modes $`\gamma_{a,n}` by $`(1 - n) \cdot s - b(a)`,
+and translation by $`s`.
 
-The main result, `TauCeti.BetaGamma.isHomogeneous_ncoeff_formalVertexAxioms_field`, says that the
-field of every state of weight `m` has modes `v₍ₙ₎` homogeneous of degree `m - (n + 1) • s`.
-The usual specializations are:
+The main result, {forward}`TauCeti.BetaGamma.isHomogeneous_ncoeff_formalVertexAxioms_field`, says
+that the field of every state of weight $`m` has modes $`v_{(n)}` homogeneous of degree
+$`m - (n + 1) \cdot s`. The usual specializations are:
 
-* the conformal degree, `M = ℤ`, `s = 1`, `b = 1`: `β_(a,-k-1)` has degree `k + 1` and
-  `γ_(a,-k)` degree `k`, and every field is graded in the sense of
-  `VertexOperator.HasWeight` (`TauCeti.BetaGamma.hasWeight_formalVertexAxioms_field`);
-* the charge, `M = ι →₀ ℤ`, `s = 0`, `b a = Finsupp.single a 1`: beta of the pair `a` has
-  charge `+e_a` and gamma `-e_a`. A map `ι → Λ` to a weight lattice, for instance sending each
-  positive root to itself, turns charges into root weights;
-* the bigrading by degree and charge, `M = ℤ × (ι →₀ ℤ)`, `s = (1, 0)` and
-  `b a = (1, Finsupp.single a 1)`.
+* the conformal degree, $`M = \mathbb{Z}`, $`s = 1`, $`b = 1`: $`\beta_{a,-k-1}` has degree
+  $`k + 1` and $`\gamma_{a,-k}` degree $`k`, and every field is graded in the sense of
+  {name}`VertexOperator.HasWeight`
+  ({forward}`TauCeti.BetaGamma.hasWeight_formalVertexAxioms_field`);
+* the charge, $`M = \iota \to_0 \mathbb{Z}`, $`s = 0`, $`b(a) = \operatorname{single}(a, 1)`: beta
+  of the pair $`a` has charge $`+e_a` and gamma $`-e_a`. A map $`\iota \to \Lambda` to a weight
+  lattice, for instance sending each positive root to itself, turns charges into root weights;
+* the bigrading by degree and charge, $`M = \mathbb{Z} \times (\iota \to_0 \mathbb{Z})`,
+  $`s = (1, 0)` and $`b(a) = (1, \operatorname{single}(a, 1))`.
 
-The gamma zero modes have conformal degree zero (`TauCeti.BetaGamma.degree`), so the
-degree-zero space is the polynomial algebra on the states `γ_(a,0) 1`
-(`TauCeti.BetaGamma.weightedHomogeneousSubmodule_degree_zero_eq_range_rename`) and is not a
-finitely generated module once there is a pair
-(`TauCeti.BetaGamma.not_finite_weightedHomogeneousSubmodule_degree_zero`): no finite unrefined
-graded dimension exists. With finitely many pairs the pieces of the bigrading by degree and
-charge (`TauCeti.BetaGamma.degreeCharge`) are finite free modules, of rank the number of exponent
-vectors of that bidegree (`TauCeti.BetaGamma.finrank_weightedHomogeneousSubmodule_degreeCharge`).
+The gamma zero modes have conformal degree zero ({forward}`TauCeti.BetaGamma.degree`), so the
+degree-zero space is the polynomial algebra on the states $`\gamma_{a,0}\,1`
+({forward}`TauCeti.BetaGamma.weightedHomogeneousSubmodule_degree_zero_eq_range_rename`) and is not
+a finitely generated module once there is a pair
+({forward}`TauCeti.BetaGamma.not_finite_weightedHomogeneousSubmodule_degree_zero`): no finite
+unrefined graded dimension exists. With finitely many pairs the pieces of the bigrading by degree
+and charge ({forward}`TauCeti.BetaGamma.degreeCharge`) are finite free modules, of rank the number
+of exponent vectors of that bidegree
+({forward}`TauCeti.BetaGamma.finrank_weightedHomogeneousSubmodule_degreeCharge`).
 The two-variable character of the beta-gamma system is the generating function of these ranks.
 
 The induction over monomials that grades every field follows the Heisenberg case
-(`TauCeti.Algebra.Lie.Heisenberg.VertexAlgebra.Graded`), which adapts the field-degree theorem
-`HeisenbergNVertex.YN_gradedField_of_mem` of Fedor K. Popov's
-[Lean_VOA](https://github.com/Fedor-Popov/Lean_VOA), revision
+({module -checked}`TauCeti.Algebra.Lie.Heisenberg.VertexAlgebra.Graded`), which adapts the
+field-degree theorem for the Heisenberg vertex algebra in Fedor K. Popov's
+[Lean\_VOA](https://github.com/Fedor-Popov/Lean_VOA), revision
 faedf8eb9e3fe275d3ac09e645aac694e496e965.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, Cambridge University Press (2007),
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, Cambridge University Press (2007),
   §5.4.1, for the beta-gamma Fock module, its grading and its translation operator.
 -/
 
@@ -76,11 +81,12 @@ variable {ι R M : Type*} [CommRing R] [AddCommGroup M]
 
 /-! ### The weights of the creation variables -/
 
-/-- The weight of a creation variable of the beta-gamma Fock space for the unit degree `s` and
-the beta weights `b`: the variable of `β_(a,-k-1)` has weight `b a + k • s` and the variable of
-`γ_(a,-k)` has weight `(k + 1) • s - b a`. These are the weighted gradings for which the beta
-field of the pair `a` has weight `b a`, the gamma field has weight `s - b a`, and the `n`-th mode
-of the field of a state of weight `m` shifts weights by `m - (n + 1) • s`. -/
+/-- The weight of a creation variable of the beta-gamma Fock space for the unit degree {lean}`s` and
+the beta weights {lean}`b`: the variable of $`\beta_{a,-k-1}` has weight $`b a + k \cdot s` and the
+variable of $`\gamma_{a,-k}` has weight $`(k + 1) \cdot s - b a`. These are the weighted gradings
+for which the beta field of the pair $`a` has weight $`b a`, the gamma field has weight $`s - b a`,
+and the $`n`-th mode of the field of a state of weight $`m` shifts weights by
+$`m - (n + 1) \cdot s`. -/
 def weight (s : M) (b : ι → M) (i : ι × (ℕ ⊕ ℕ)) : M :=
   Sum.elim (fun k ↦ b i.1 + k • s) (fun k ↦ (k + 1) • s - b i.1) i.2
 
@@ -101,8 +107,8 @@ theorem weight_map_succ (s : M) (b : ι → M) (i : ι × (ℕ ⊕ ℕ)) :
     weight s b (i.1, Sum.map Nat.succ Nat.succ i.2) = weight s b i + s := by
   obtain ⟨a, k | k⟩ := i <;> simp [succ_nsmul] <;> abel
 
-/-- The conformal degree of a creation variable: `β_(a,-k-1)` has degree `k + 1` and `γ_(a,-k)`
-has degree `k`. -/
+/-- The conformal degree of a creation variable: $`\beta_{a,-k-1}` has degree $`k + 1` and
+$`\gamma_{a,-k}` has degree $`k`. -/
 abbrev degree : ι × (ℕ ⊕ ℕ) → ℤ :=
   weight 1 1
 
@@ -139,19 +145,21 @@ theorem degree_eq_zero_iff (i : ι × (ℕ ⊕ ℕ)) : degree i = 0 ↔ i = (i.1
 
 /-! ### Homogeneity of the modes and of translation -/
 
-/-- The negative beta mode `β_(a,-k-1)` multiplies by the creation variable of level `k`. -/
+/-- The negative beta mode $`\beta_{a,-k-1}` multiplies by the creation variable of level {lean}`k`.
+-/
 private theorem betaMode_neg_natCast_sub_one {R : Type*} [CommSemiring R] (a : ι) (k : ℕ)
     (p : MvPolynomial (ι × (ℕ ⊕ ℕ)) R) :
     betaMode a (-(k : ℤ) - 1) p = X (a, Sum.inl k) * p := by
   rw [betaMode_apply_of_neg a (by omega), neg_sub, sub_neg_eq_add, add_sub_cancel_left,
     Int.toNat_natCast]
 
-/-- The nonpositive gamma mode `γ_(a,-k)` multiplies by the creation variable of level `k`. -/
+/-- The nonpositive gamma mode $`\gamma_{a,-k}` multiplies by the creation variable of level
+{lean}`k`. -/
 private theorem gammaMode_neg_natCast (a : ι) (k : ℕ) (p : MvPolynomial (ι × (ℕ ⊕ ℕ)) R) :
     gammaMode a (-(k : ℤ)) p = X (a, Sum.inr k) * p := by
   rw [gammaMode_apply_of_nonpos a (by omega), neg_neg, Int.toNat_natCast]
 
-/-- The beta mode `β_(a,n)` shifts weights by `b a - (n + 1) • s`. -/
+/-- The beta mode $`\beta_{a,n}` shifts weights by {lean}`b a - (n + 1) • s`. -/
 theorem isHomogeneous_betaMode {R : Type*} [CommSemiring R] (s : M) (b : ι → M) (a : ι)
     (n : ℤ) :
     (betaMode (R := R) a n).IsHomogeneous (weightedHomogeneousSubmodule R (weight s b))
@@ -170,7 +178,7 @@ theorem isHomogeneous_betaMode {R : Type*} [CommSemiring R] (s : M) (b : ι → 
     simp only [weight_inr, ← natCast_zsmul, Nat.cast_add, Nat.cast_one]
     abel
 
-/-- The physical gamma mode `γ_(a,n)` shifts weights by `(1 - n) • s - b a`. -/
+/-- The physical gamma mode $`\gamma_{a,n}` shifts weights by {lean}`(1 - n) • s - b a`. -/
 theorem isHomogeneous_gammaMode (s : M) (b : ι → M) (a : ι) (n : ℤ) :
     (gammaMode (R := R) a n).IsHomogeneous (weightedHomogeneousSubmodule R (weight s b))
       (weightedHomogeneousSubmodule R (weight s b)) ((1 - n) • s - b a) := by
@@ -189,7 +197,7 @@ theorem isHomogeneous_gammaMode (s : M) (b : ι → M) (a : ι) (n : ℤ) :
     rw [weight_inl, ← natCast_zsmul]
     module
 
-/-- Translation raises weights by the unit degree `s`. -/
+/-- Translation raises weights by the unit degree {lean}`s`. -/
 theorem isHomogeneous_translation {R : Type*} [CommSemiring R] (s : M) (b : ι → M) :
     (translation (R := R) (ι := ι)).toLinearMap.IsHomogeneous
       (weightedHomogeneousSubmodule R (weight s b))
@@ -199,14 +207,15 @@ theorem isHomogeneous_translation {R : Type*} [CommSemiring R] (s : M) (b : ι �
   rw [translation_X, ← weight_map_succ, ← mem_weightedHomogeneousSubmodule]
   exact nsmul_mem (isWeightedHomogeneous_X R (weight s b) _) _
 
-/-- The modes of the beta field of the pair `a` are those of a field of weight `b a`. -/
+/-- The modes of the beta field of the pair {lean}`a` are those of a field of weight {lean}`b a`. -/
 theorem isHomogeneous_ncoeff_betaField (s : M) (b : ι → M) (a : ι) (n : ℤ) :
     ((betaField (R := R) a)[[n]]).IsHomogeneous (weightedHomogeneousSubmodule R (weight s b))
       (weightedHomogeneousSubmodule R (weight s b)) (b a - (n + 1) • s) := by
   rw [ncoeff_betaField]
   exact isHomogeneous_betaMode s b a n
 
-/-- The modes of the gamma field of the pair `a` are those of a field of weight `s - b a`. -/
+/-- The modes of the gamma field of the pair {lean}`a` are those of a field of weight
+{lean}`s - b a`. -/
 theorem isHomogeneous_ncoeff_gammaField (s : M) (b : ι → M) (a : ι) (n : ℤ) :
     ((gammaField (R := R) a)[[n]]).IsHomogeneous (weightedHomogeneousSubmodule R (weight s b))
       (weightedHomogeneousSubmodule R (weight s b)) (s - b a - (n + 1) • s) := by
@@ -221,7 +230,7 @@ section VertexAlgebra
 variable [HasUniqueDiv (MvPolynomial (ι × (ℕ ⊕ ℕ)) R)]
 
 /-- Multiplying by a beta creation variable is a negative beta mode, so its field is an
-`n`-th product with the beta field. -/
+$`n`-th product with the beta field. -/
 private theorem formalVertexAxioms_field_X_inl_mul (a : ι) (k : ℕ)
     (p : MvPolynomial (ι × (ℕ ⊕ ℕ)) R) :
     (formalVertexAxioms (R := R)).field (X (a, Sum.inl k) * p) =
@@ -230,7 +239,7 @@ private theorem formalVertexAxioms_field_X_inl_mul (a : ι) (k : ℕ)
   rw [← formalVertexAxioms_field_betaMode_apply, betaMode_neg_natCast_sub_one]
 
 /-- Multiplying by a gamma creation variable is a nonpositive gamma mode, so its field is an
-`n`-th product with the gamma field. -/
+$`n`-th product with the gamma field. -/
 private theorem formalVertexAxioms_field_X_inr_mul (a : ι) (k : ℕ)
     (p : MvPolynomial (ι × (ℕ ⊕ ℕ)) R) :
     (formalVertexAxioms (R := R)).field (X (a, Sum.inr k) * p) =
@@ -264,9 +273,9 @@ private theorem isHomogeneous_ncoeff_formalVertexAxioms_field_monomial (s : M) (
         one_smul]
       abel
 
-/-- **The fields of the beta-gamma vertex algebra are graded** by every weight
-`TauCeti.BetaGamma.weight s b`: if the state `v` has weight `m`, then its mode `v₍ₙ₎` is
-homogeneous of degree `m - (n + 1) • s`. -/
+/-- *The fields of the beta-gamma vertex algebra are graded* by every weight
+{lean}`TauCeti.BetaGamma.weight s b`: if the state {lean}`v` has weight {lean}`m`, then its mode
+$`v_{(n)}` is homogeneous of degree $`m - (n + 1) \cdot s`. -/
 theorem isHomogeneous_ncoeff_formalVertexAxioms_field (s : M) (b : ι → M) {m : M}
     {v : MvPolynomial (ι × (ℕ ⊕ ℕ)) R} (hv : v ∈ weightedHomogeneousSubmodule R (weight s b) m)
     (n : ℤ) :
@@ -280,9 +289,9 @@ theorem isHomogeneous_ncoeff_formalVertexAxioms_field (s : M) (b : ι → M) {m 
     rw [← hd]
     exact isHomogeneous_ncoeff_formalVertexAxioms_field_monomial s b d r n
 
-/-- **The beta-gamma vertex algebra is graded by conformal degree**: in the grading where
-`β_(a,-k-1)` has degree `k + 1` and `γ_(a,-k)` has degree `k`, a state of degree `d` has a field
-of weight `d`. -/
+/-- *The beta-gamma vertex algebra is graded by conformal degree*: in the grading where
+$`\beta_{a,-k-1}` has degree $`k + 1` and $`\gamma_{a,-k}` has degree $`k`, a state of degree
+{lean}`d` has a field of weight {lean}`d`. -/
 theorem hasWeight_formalVertexAxioms_field {d : ℤ} {v : MvPolynomial (ι × (ℕ ⊕ ℕ)) R}
     (hv : v ∈ weightedHomogeneousSubmodule R degree d) :
     VertexOperator.HasWeight (weightedHomogeneousSubmodule R degree) d
@@ -295,8 +304,8 @@ end VertexAlgebra
 
 /-! ### The degree-zero space -/
 
-/-- **The degree-zero space is the polynomial algebra of the gamma zero modes**: a state has
-conformal degree zero exactly when it is a polynomial in the states `γ_(a,0) 1`. -/
+/-- *The degree-zero space is the polynomial algebra of the gamma zero modes*: a state has
+conformal degree zero exactly when it is a polynomial in the states $`\gamma_{a,0} 1`. -/
 theorem weightedHomogeneousSubmodule_degree_zero_eq_range_rename {R : Type*} [CommSemiring R] :
     weightedHomogeneousSubmodule R (degree (ι := ι)) 0 =
       LinearMap.range (rename (R := R) fun a : ι ↦ (a, (Sum.inr 0 : ℕ ⊕ ℕ))).toLinearMap := by
@@ -338,8 +347,8 @@ theorem not_finite_weightedHomogeneousSubmodule_degree_zero {R : Type*} [CommSem
 
 /-! ### Finite pieces of the bigrading by degree and charge -/
 
-/-- The bigrading by conformal degree and charge: `β_(a,-k-1)` has bidegree `(k + 1, e_a)` and
-`γ_(a,-k)` has bidegree `(k, -e_a)`. -/
+/-- The bigrading by conformal degree and charge: $`\beta_{a,-k-1}` has bidegree $`(k + 1, e_a)` and
+$`\gamma_{a,-k}` has bidegree $`(k, -e_a)`. -/
 abbrev degreeCharge : ι × (ℕ ⊕ ℕ) → ℤ × (ι →₀ ℤ) :=
   weight (1, 0) fun a ↦ (1, Finsupp.single a 1)
 
@@ -366,12 +375,12 @@ private def twiceDegreeSubCharge : ℤ × (ι →₀ ℤ) →+ ℤ :=
   2 • AddMonoidHom.fst ℤ (ι →₀ ℤ) -
     (Finsupp.liftAddHom fun _ ↦ AddMonoidHom.id ℤ).comp (AddMonoidHom.snd ℤ (ι →₀ ℤ))
 
-/-- The positive natural weight `2 k + 1` of a creation variable at level `k`. -/
+/-- The positive natural weight $`2 k + 1` of a creation variable at level $`k`. -/
 private def levelWeight (i : ι × (ℕ ⊕ ℕ)) : ℕ :=
   2 * Sum.elim id id i.2 + 1
 
-/-- Twice the degree minus the total charge is the positive natural weight `2 k + 1` of the
-creation variable at level `k`. -/
+/-- Twice the degree minus the total charge is the positive natural weight $`2 k + 1` of the
+creation variable at level $`k`. -/
 private theorem twiceDegreeSubCharge_comp_degreeCharge :
     (Nat.castAddMonoidHom ℤ) ∘ levelWeight = twiceDegreeSubCharge ∘ degreeCharge (ι := ι) := by
   funext i
@@ -407,8 +416,8 @@ instance {R : Type*} [CommSemiring R] [Finite ι] (m : ℤ × (ι →₀ ℤ)) :
 
 /-- The rank of a piece of the bigrading by degree and charge is the number of exponent vectors of
 that bidegree, which is finite when there are finitely many pairs
-(`TauCeti.BetaGamma.finite_setOf_weight_degreeCharge_eq`): these ranks are the coefficients of the
-beta-gamma character. -/
+({name}`TauCeti.BetaGamma.finite_setOf_weight_degreeCharge_eq`): these ranks are the coefficients of
+the beta-gamma character. -/
 theorem finrank_weightedHomogeneousSubmodule_degreeCharge {R : Type*} [CommSemiring R]
     [StrongRankCondition R] (m : ℤ × (ι →₀ ℤ)) :
     Module.finrank R (weightedHomogeneousSubmodule R (degreeCharge (ι := ι)) m) =

@@ -11,25 +11,36 @@ public import TauCeti.Algebra.TemperleyLieb.Quotient.Positivity
 public import TauCeti.Analysis.CStarAlgebra.ConditionalExpectation.CompletelyPositive
 public import TauCeti.Analysis.StarAlgebra.GNS.FiniteDimensional
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Instances
+import scripts.DocRoles
+
+set_option doc.verso true
 /-! # The C⋆-tower of positive Jones quotients and its conditional expectations
 
-For `δ ∈ jonesLoopParameters`, `htr.Quotient n` forms a unital C⋆-algebra tower equipped with
-faithful tracial states (`normalizedQuotientTrace`), isometric `⋆`-inclusions
-(`quotientStrandIncl` / `quotientStrandStarAlgHom`), Jones projections (`jonesProjection`), and
-unique trace-compatible completely positive conditional expectations (`quotientExpectation`,
-`cstarConditionalExpectation`, intertwined with `pathAlgebraExpect` by
-`quotientPathAlgebraEquiv_quotientExpectation`, `discreteQuotientEquiv_quotientExpectation`, and
-`genericQuotientEquiv_quotientExpectation`).
+For {forward_lean (ns := TauCeti.TemperleyLieb.IsMarkovTrace.JonesModel)}`δ ∈ jonesLoopParameters`,
+{name}`TauCeti.TemperleyLieb.IsMarkovTrace.Quotient` of $`htr` at level $`n` forms a unital
+C⋆-algebra tower equipped with faithful tracial states
+({forward_lean (ns := TauCeti.TemperleyLieb.IsMarkovTrace.JonesModel)}`normalizedQuotientTrace`),
+isometric $`\star`-inclusions ({forward}`TauCeti.TemperleyLieb.IsMarkovTrace.quotientStrandIncl` /
+{forward}`TauCeti.TemperleyLieb.IsMarkovTrace.quotientStrandStarAlgHom`), Jones projections
+({forward (full := TauCeti.TemperleyLieb.IsMarkovTrace.jonesProjection)}`jonesProjection`), and
+unique trace-compatible completely positive conditional expectations
+({forward}`TauCeti.TemperleyLieb.IsMarkovTrace.quotientExpectation`,
+{forward (full := TauCeti.TemperleyLieb.IsMarkovTrace.cstarConditionalExpectation)}`cstarConditionalExpectation`,
+intertwined with {name (full := TauCeti.TemperleyLieb.pathAlgebraExpect)}`pathAlgebraExpect` by
+{forward (full := TauCeti.TemperleyLieb.IsMarkovTrace.quotientPathAlgebraEquiv_quotientExpectation)}`quotientPathAlgebraEquiv_quotientExpectation`,
+{forward (full := TauCeti.TemperleyLieb.IsMarkovTrace.discreteQuotientEquiv_quotientExpectation)}`discreteQuotientEquiv_quotientExpectation`,
+and
+{forward (full := TauCeti.TemperleyLieb.IsMarkovTrace.genericQuotientEquiv_quotientExpectation)}`genericQuotientEquiv_quotientExpectation`).
 
-The first-strand shift `quotientShift` preserves the normalized quotient trace and
-the GNS norm. It takes each Jones projection to the next one.
+The first-strand shift {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.quotientShift` preserves the
+normalized quotient trace and the GNS norm. It takes each Jones projection to the next one.
 
 ## References
 
-* V. F. R. Jones, *Index for subfactors*, Invent. Math. 72 (1983), 1–25 (tower of positive
+* V. F. R. Jones, _Index for subfactors_, Invent. Math. 72 (1983), 1–25 (tower of positive
   Temperley–Lieb quotients, Jones projections, normalized Markov trace, and trace-preserving
   conditional expectations).
-* F. M. Goodman, P. de la Harpe, V. F. R. Jones, *Coxeter Graphs and Towers of Algebras*, MSRI
+* F. M. Goodman, P. de la Harpe, V. F. R. Jones, _Coxeter Graphs and Towers of Algebras_, MSRI
   Publications 14, Springer (1989) (path-algebra conditional expectations and multimatrix tower
   models). -/
 public section
@@ -73,11 +84,13 @@ private def jonesModel {δ : ℝ} (hδ : δ ∈ jonesLoopParameters) : JonesMode
       f := id, hf := Function.injective_id, hf₀ := rfl, hadj := fun h ↦ hasse_nat_adj.1 h }
 variable {δ : ℝ} [Fact (IsSelfAdjoint (δ : ℂ))]
   {tr : ∀ n : ℕ, TemperleyLieb ℂ (δ : ℂ) n →ₗ[ℂ] ℂ} (htr : IsMarkovTrace ℂ (δ : ℂ) tr)
-/-- The **Jones projection** `p_n = δ⁻¹ • mk (e δ (Fin.last n))` in `htr.Quotient (n + 2)`. -/
+/-- The *Jones projection* $`p_n` =
+{lean}`(δ : ℂ)⁻¹ • Ideal.Quotient.mk (htr.traceRadical (n + 2)) (e (δ : ℂ) (Fin.last n))` in
+{lean}`htr.Quotient (n + 2)`. -/
 def jonesProjection (n : ℕ) : htr.Quotient (n + 2) :=
   (δ : ℂ)⁻¹ • Ideal.Quotient.mk (htr.traceRadical (n + 2)) (e (δ : ℂ) (Fin.last n))
 omit [Fact (IsSelfAdjoint (δ : ℂ))] in
-/-- Unfolding equation for `jonesProjection`. -/
+/-- Unfolding equation for {name}`jonesProjection`. -/
 theorem jonesProjection_def (n : ℕ) :
     htr.jonesProjection n =
       (δ : ℂ)⁻¹ • Ideal.Quotient.mk (htr.traceRadical (n + 2)) (e (δ : ℂ) (Fin.last n)) :=
@@ -95,7 +108,7 @@ theorem isSelfAdjoint_jonesProjection (n : ℕ) :
   rw [IsSelfAdjoint, jonesProjection_def, star_smul, Ideal.Quotient.star_mk, star_e, star_inv₀,
     IsSelfAdjoint.star_eq (Complex.conj_ofReal _)]
 omit [Fact (IsSelfAdjoint (δ : ℂ))] in
-/-- For `δ ≠ 0`, every Jones projection is idempotent. -/
+/-- For $`\delta \ne 0`, every Jones projection is idempotent. -/
 theorem isIdempotentElem_jonesProjection (hδ : δ ≠ 0) (n : ℕ) :
     IsIdempotentElem (htr.jonesProjection n) := by
   rw [IsIdempotentElem, jonesProjection_def, ← Ideal.Quotient.mkₐ_eq_mk ℂ, smul_mul_smul_comm,
@@ -105,16 +118,16 @@ private abbrev jonesEquiv (hδ : δ ∈ jonesLoopParameters) (n : ℕ) :=
   let M := jonesModel hδ
   htr.quotientPathAlgebraEquiv M.G M.v₀ M.hr M.hrs (.of_forall M.hδ n) M.hf M.hf₀ M.hadj
 omit [Fact (IsSelfAdjoint (δ : ℂ))] in
-/-- Trace compatibility of `quotientExpectation` with the unnormalized
-`quotientStarPositiveFunctional`. -/
+/-- Trace compatibility of {name}`quotientExpectation` with the unnormalized
+{name}`quotientStarPositiveFunctional`. -/
 @[simp] theorem quotientStarPositiveFunctional_quotientExpectation
     (hδ : δ ∈ jonesLoopParameters) {n : ℕ} (y : htr.Quotient (n + 1)) :
     htr.quotientStarPositiveFunctional hδ n (htr.quotientExpectation n y) =
       (δ : ℂ)⁻¹ * htr.quotientStarPositiveFunctional hδ (n + 1) y := by
   simp [htr.quotientStarPositiveFunctional_apply]
 omit [Fact (IsSelfAdjoint (δ : ℂ))] in
-/-- **Uniqueness of `quotientExpectation`**: left `quotientStrandIncl`-module maps compatible with
-`quotientStarPositiveFunctional` agree with `quotientExpectation`. -/
+/-- *Uniqueness of {name}`quotientExpectation`*: left {name}`quotientStrandIncl`-module maps
+compatible with {name}`quotientStarPositiveFunctional` agree with {name}`quotientExpectation`. -/
 theorem quotientExpectation_unique (hδ : δ ∈ jonesLoopParameters) {n : ℕ}
     (F : htr.Quotient (n + 1) →ₗ[ℂ] htr.Quotient n)
     (hmul : ∀ x y, F (htr.quotientStrandIncl n x * y) = x * F y)
@@ -164,8 +177,8 @@ private theorem quotientTrace_graphExpect
     ← htr.pathAlgebraTrace_quotientPathAlgebraEquiv G v₀ hr hrs hGδ hf hf₀ hadj]
   rw [graphExpect_apply, StarAlgEquiv.apply_symm_apply, pathAlgebraTrace_pathAlgebraExpect hr]
 
-/-- `quotientPathAlgebraEquiv` intertwines the two expectations from level `n + 1` to `n`
-under the eigenvector equation up to depth `n + 1`. -/
+/-- {name}`quotientPathAlgebraEquiv` intertwines the two expectations from level $`n + 1` to
+{lean}`n` under the eigenvector equation up to depth $`n + 1`. -/
 theorem quotientPathAlgebraEquiv_quotientExpectation
     (y : htr.Quotient (n + 1)) :
     htr.quotientPathAlgebraEquiv G v₀ hr hrs (hGδ.mono (Nat.le_succ n)) hf hf₀ hadj
@@ -188,7 +201,8 @@ private theorem jonesEquiv_quotientExpectation (hδ : δ ∈ jonesLoopParameters
   htr.quotientPathAlgebraEquiv_quotientExpectation (jonesModel hδ).G (jonesModel hδ).v₀
     (jonesModel hδ).hr (jonesModel hδ).hrs (.of_forall (jonesModel hδ).hδ (n + 1))
     (jonesModel hδ).hf (jonesModel hδ).hf₀ (jonesModel hδ).hadj y
-/-- Algebraic positivity: `quotientExpectation (star y * y)` is a finite sum of squares. -/
+/-- Algebraic positivity: $`\operatorname{quotientExpectation}(\operatorname{star}(y) \cdot y)` is a
+finite sum of squares. -/
 theorem exists_sum_star_mul_self_quotientExpectation_star_mul_self
     (hδ : δ ∈ jonesLoopParameters) {n : ℕ} (y : htr.Quotient (n + 1)) :
     ∃ (m : ℕ) (z : Fin m → htr.Quotient n),
@@ -198,8 +212,8 @@ theorem exists_sum_star_mul_self_quotientExpectation_star_mul_self
   refine ⟨m, fun i ↦ (htr.jonesEquiv hδ n).symm (Z i), EquivLike.injective (htr.jonesEquiv hδ n) ?_⟩
   rw [htr.jonesEquiv_quotientExpectation hδ, map_mul, StarHomClass.map_star, hZ, map_sum]
   simp_rw [map_mul, StarHomClass.map_star, StarAlgEquiv.apply_symm_apply]
-/-- On the discrete `A_(m-1)` path algebra, `quotientExpectation` computes as
-`pathAlgebraExpect`. -/
+/-- On the discrete $`A_{m-1}` path algebra, {name}`quotientExpectation` computes as
+{name}`pathAlgebraExpect`. -/
 theorem discreteQuotientEquiv_quotientExpectation {m : ℕ} (hm : 2 ≤ m)
     (hmδ : δ = 2 * cos (π / m)) {n : ℕ} (y : htr.Quotient (n + 1)) :
     htr.discreteQuotientEquiv hm hmδ n (htr.quotientExpectation n y) =
@@ -211,7 +225,8 @@ theorem discreteQuotientEquiv_quotientExpectation {m : ℕ} (hm : 2 ≤ m)
     (isSelfAdjoint_discretePathWeight m)
     (.of_forall (fun v ↦ by rw [hmδ]; exact sum_neighborFinset_discretePathWeight_sq v) (n + 1))
     Fin.val_injective rfl (fun h ↦ pathGraph_adj.1 h) y
-/-- On the generic `A_∞` path algebra, `quotientExpectation` computes as `pathAlgebraExpect`. -/
+/-- On the generic $`A_{\infty}` path algebra, {name}`quotientExpectation` computes as
+{name}`pathAlgebraExpect`. -/
 theorem genericQuotientEquiv_quotientExpectation (hδ2 : 2 ≤ δ) {n : ℕ} (y : htr.Quotient (n + 1)) :
     htr.genericQuotientEquiv hδ2 n (htr.quotientExpectation n y) =
       pathAlgebraExpect (hasse ℕ) 0 (genericPathWeight δ) (δ : ℂ)
@@ -222,12 +237,14 @@ theorem genericQuotientEquiv_quotientExpectation (hδ2 : 2 ≤ δ) {n : ℕ} (y 
     (.of_forall (sum_neighborFinset_genericPathWeight_sq hδ2) (n + 1)) Function.injective_id rfl
     (fun h ↦ hasse_nat_adj.1 h) y
 omit [Fact (IsSelfAdjoint (δ : ℂ))] in
-/-- Conditional expectation of the Jones projection `p_n` is `(δ⁻¹ ^ 2) • 1` (inverse index). -/
+/-- Conditional expectation of the Jones projection $`p_n` is $`({\delta^{-1}}^2) \cdot 1` (inverse
+index). -/
 @[simp] theorem quotientExpectation_jonesProjection (n : ℕ) :
     htr.quotientExpectation (n + 1) (htr.jonesProjection n) = ((δ : ℂ)⁻¹ ^ 2) • 1 := by
   rw [jonesProjection_def, map_smul, htr.quotientExpectation_mk_e_last, smul_smul, sq]
 omit [Fact (IsSelfAdjoint (δ : ℂ))] in
-/-- Unnormalized Markov property: multiplying by `jonesProjection` scales the trace by `δ⁻¹`. -/
+/-- Unnormalized Markov property: multiplying by {name}`jonesProjection` scales the trace by
+$`\delta^{-1}`. -/
 @[simp] theorem quotientStarPositiveFunctional_quotientStrandIncl_mul_jonesProjection
     (hδ : δ ∈ jonesLoopParameters) {n : ℕ} (x : htr.Quotient (n + 1)) :
     htr.quotientStarPositiveFunctional hδ (n + 2)
@@ -236,8 +253,9 @@ omit [Fact (IsSelfAdjoint (δ : ℂ))] in
   obtain ⟨_, rfl⟩ := Ideal.Quotient.mk_surjective x
   simp [jonesProjection_def, ← map_mul, htr.map_strandIncl_mul_e_last]
 omit [Fact (IsSelfAdjoint (δ : ℂ))] in
-/-- **Jones compression identity:** sandwiching `quotientStrandIncl (n + 1) x` between copies of
-`jonesProjection n` projects it onto `quotientExpectation n x`. -/
+/-- *Jones compression identity:* sandwiching $`\operatorname{quotientStrandIncl}(n + 1, x)` between
+copies of {forward_lean}`jonesProjection n` projects it onto
+$`\operatorname{quotientExpectation}(n, x)`. -/
 theorem jonesProjection_mul_quotientStrandIncl_mul_jonesProjection (hδ : δ ≠ 0) {n : ℕ}
     (x : htr.Quotient (n + 1)) :
     htr.jonesProjection n * htr.quotientStrandIncl (n + 1) x * htr.jonesProjection n =
@@ -248,7 +266,7 @@ theorem jonesProjection_mul_quotientStrandIncl_mul_jonesProjection (hδ : δ ≠
   simp only [jonesProjection_def, smul_mul_assoc, mul_smul_comm]
   rw [hmk, smul_mul_assoc, smul_smul, smul_smul, mul_assoc, inv_mul_cancel₀ hδne, mul_one]
 omit [Fact (IsSelfAdjoint (δ : ℂ))] in
-/-- `quotientExpectation` preserves `normalizedQuotientTrace`. -/
+/-- {name}`quotientExpectation` preserves {name}`normalizedQuotientTrace`. -/
 @[simp] theorem normalizedQuotientTrace_quotientExpectation (hδ : δ ∈ jonesLoopParameters) {n : ℕ}
     (y : htr.Quotient (n + 1)) :
     htr.normalizedQuotientTrace hδ n (htr.quotientExpectation n y) =
@@ -256,7 +274,8 @@ omit [Fact (IsSelfAdjoint (δ : ℂ))] in
   rw [normalizedQuotientTrace_apply, htr.quotientStarPositiveFunctional_quotientExpectation,
     normalizedQuotientTrace_apply, pow_succ]; ring
 omit [Fact (IsSelfAdjoint (δ : ℂ))] in
-/-- Normalized Markov property: multiplying by `p_n` scales the tracial state by `δ⁻¹ ^ 2`. -/
+/-- Normalized Markov property: multiplying by $`p_n` scales the tracial state by
+$`{\delta^{-1}}^2`. -/
 @[simp] theorem normalizedQuotientTrace_quotientStrandIncl_mul_jonesProjection
     (hδ : δ ∈ jonesLoopParameters) {n : ℕ} (x : htr.Quotient (n + 1)) :
     htr.normalizedQuotientTrace hδ (n + 2)
@@ -269,25 +288,25 @@ end JonesTower
 section CStarTower
 variable {δ : ℝ} [Fact (IsSelfAdjoint (δ : ℂ))]
   {tr : ∀ n : ℕ, TemperleyLieb ℂ (δ : ℂ) n →ₗ[ℂ] ℂ} (htr : IsMarkovTrace ℂ (δ : ℂ) tr)
-/-- The GNS C⋆-algebra structure on `htr.Quotient n` (`δ ∈ jonesLoopParameters`). -/
+/-- The GNS C⋆-algebra structure on {lean}`htr.Quotient n` ({lean}`δ ∈ jonesLoopParameters`). -/
 @[expose, implicit_reducible]
 def cstarAlgebraQuotient (hδ : δ ∈ jonesLoopParameters) (n : ℕ) : CStarAlgebra (htr.Quotient n) :=
   (htr.quotientStarPositiveFunctional hδ n).cstarAlgebra
     (htr.nullSubmodule_quotientStarPositiveFunctional hδ n)
 variable [hδ : Fact (δ ∈ jonesLoopParameters)]
-/-- The GNS C⋆-algebra instance on `htr.Quotient n` using the GNS C⋆-norm of
-`quotientStarPositiveFunctional`, activated by `Fact (δ ∈ jonesLoopParameters)`. -/
+/-- The GNS C⋆-algebra instance on {lean}`htr.Quotient n` using the GNS C⋆-norm of
+{name}`quotientStarPositiveFunctional`, activated by {lean}`Fact (δ ∈ jonesLoopParameters)`. -/
 noncomputable instance instCStarAlgebraQuotient (n : ℕ) : CStarAlgebra (htr.Quotient n) :=
   htr.cstarAlgebraQuotient hδ.out n
-/-- The `CStarAlgebra.spectralOrder` partial order on `htr.Quotient n`, activated by
-`Fact (δ ∈ jonesLoopParameters)`. -/
+/-- The {name}`CStarAlgebra.spectralOrder` partial order on {lean}`htr.Quotient n`, activated by
+{lean}`Fact (δ ∈ jonesLoopParameters)`. -/
 noncomputable instance instPartialOrderQuotient (n : ℕ) : PartialOrder (htr.Quotient n) :=
   CStarAlgebra.spectralOrder (htr.Quotient n)
-/-- The `CStarAlgebra.spectralOrderedRing` star-ordered-ring instance on `htr.Quotient n`,
-activated by `Fact (δ ∈ jonesLoopParameters)`. -/
+/-- The {name}`CStarAlgebra.spectralOrderedRing` star-ordered-ring instance on
+{lean}`htr.Quotient n`, activated by {lean}`Fact (δ ∈ jonesLoopParameters)`. -/
 instance instStarOrderedRingQuotient (n : ℕ) : StarOrderedRing (htr.Quotient n) :=
   CStarAlgebra.spectralOrderedRing (htr.Quotient n)
-/-- Each tower inclusion `quotientStrandIncl` is an isometry for the GNS C⋆-norms. -/
+/-- Each tower inclusion {name}`quotientStrandIncl` is an isometry for the GNS C⋆-norms. -/
 theorem isometry_quotientStrandIncl (n : ℕ) : Isometry (htr.quotientStrandIncl n) := by
   have hiso : Isometry (htr.quotientStrandStarAlgHom n) :=
     NonUnitalStarAlgHom.isometry (htr.quotientStrandStarAlgHom n) fun _ _ h ↦
@@ -296,7 +315,7 @@ theorem isometry_quotientStrandIncl (n : ℕ) : Isometry (htr.quotientStrandIncl
         (by simpa [quotientStrandStarAlgHom_apply] using h)
   intro x y
   simpa only [quotientStrandStarAlgHom_apply] using hiso x y
-/-- Each tower inclusion `quotientStrandIncl` preserves the GNS C⋆-norm. -/
+/-- Each tower inclusion {name}`quotientStrandIncl` preserves the GNS C⋆-norm. -/
 @[simp] theorem norm_quotientStrandIncl (n : ℕ) (x : htr.Quotient n) :
     ‖htr.quotientStrandIncl n x‖ = ‖x‖ := by
   simpa [dist_zero_right] using (htr.isometry_quotientStrandIncl n).dist_eq x 0
@@ -314,7 +333,7 @@ theorem isometry_quotientShift (n : ℕ) : Isometry (htr.quotientShift n) := by
 theorem norm_quotientShift (n : ℕ) (x : htr.Quotient n) : ‖htr.quotientShift n x‖ = ‖x‖ :=
   (htr.isometry_quotientShift n).norm_map_of_map_zero (map_zero _) x
 
-/-- `quotientExpectation` preserves positivity in the C⋆-algebra spectral order. -/
+/-- {name}`quotientExpectation` preserves positivity in the C⋆-algebra spectral order. -/
 theorem quotientExpectation_nonneg {n : ℕ} {y : htr.Quotient (n + 1)} (hy : 0 ≤ y) :
     0 ≤ htr.quotientExpectation n y := by
   let _ : NonUnitalContinuousFunctionalCalculus ℝ (htr.Quotient (n + 1)) IsSelfAdjoint :=
@@ -323,7 +342,7 @@ theorem quotientExpectation_nonneg {n : ℕ} {y : htr.Quotient (n + 1)} (hy : 0 
   obtain ⟨r, rfl⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp hy
   obtain ⟨_, z, hz⟩ := htr.exists_sum_star_mul_self_quotientExpectation_star_mul_self hδ.out r
   rw [hz]; exact Finset.sum_nonneg fun i _ ↦ star_mul_self_nonneg (z i)
-/-- **C⋆-conditional expectation on the positive Jones quotient tower.** -/
+/-- *C⋆-conditional expectation on the positive Jones quotient tower.* -/
 def cstarConditionalExpectation (n : ℕ) :
     CStarConditionalExpectation (htr.quotientStrandStarAlgHom n) where
   toPositiveLinearMap :=
@@ -334,7 +353,7 @@ def cstarConditionalExpectation (n : ℕ) :
     rw [quotientStrandStarAlgHom_apply]; exact htr.quotientExpectation_quotientStrandIncl_mul n a b
   map_mul_right' a b := by
     rw [quotientStrandStarAlgHom_apply]; exact htr.quotientExpectation_mul_quotientStrandIncl n a b
-/-- Evaluating `cstarConditionalExpectation` agrees with `quotientExpectation`. -/
+/-- Evaluating {name}`cstarConditionalExpectation` agrees with {name}`quotientExpectation`. -/
 @[simp] theorem cstarConditionalExpectation_apply (n : ℕ) (y : htr.Quotient (n + 1)) :
     cstarConditionalExpectation htr n y = htr.quotientExpectation n y := (rfl)
 end CStarTower

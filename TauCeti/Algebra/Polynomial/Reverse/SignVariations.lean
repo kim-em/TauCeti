@@ -16,8 +16,8 @@ set_option doc.verso true
 /-!
 # Sign variations of reversed polynomials
 
-The number of sign variations `Polynomial.signVariations p` of the coefficients of $`p` does not see
-the order in which the coefficients are read, nor zero coefficients at either end. So it is
+The number of sign variations {name}`Polynomial.signVariations` of the coefficients of $`p` does
+not see the order in which the coefficients are read, nor zero coefficients at either end. So it is
 unchanged by multiplication by a power of $`X`, by the reversal {name}`Polynomial.reverse`, by the
 mirror {name}`Polynomial.mirror`, and by the reflection {name}`Polynomial.reflect` (with parameter
 $`N`) at any bound $`N` on the degree.

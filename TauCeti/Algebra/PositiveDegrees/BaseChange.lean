@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.PositiveDegrees.Grading
 public import Mathlib.LinearAlgebra.TensorProduct.Tower
 
+set_option doc.verso true
+
 /-!
 # Extension of scalars for positive gradings
 
@@ -15,9 +17,12 @@ Positive support is preserved by extension of scalars, and extending the sum of
 pieces above a cutoff gives the sum of the extended pieces above that cutoff.
 These statements require neither flatness nor a direct-sum decomposition.
 
-Adapted from `Mei/Algebra/PositiveDegrees/BaseChange.lean` in
+Adapted from [Mei/Algebra/PositiveDegrees/BaseChange.lean][BaseChange] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
+
+[BaseChange]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Algebra/PositiveDegrees/BaseChange.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section

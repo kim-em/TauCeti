@@ -8,20 +8,24 @@ module
 public import TauCeti.RingTheory.Polynomial.GaussianBinomial.Basic
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # The terminating q-Pfaff–Saalschütz identity
 
-`TauCeti.sum_gaussianBinomial_mul_qPochhammer_saalschutz` gives the denominator-free identity
-with native Gaussian binomials and finite q-Pochhammer products over any commutative ring.
-It evaluates the inner sum in `TauCeti.mem_baileyPair_baileyStepAlpha_baileyStepBeta`.
+{forward}`TauCeti.sum_gaussianBinomial_mul_qPochhammer_saalschutz` gives the denominator-free
+identity with native Gaussian binomials and finite q-Pochhammer products over any commutative ring.
+It evaluates the inner sum in
+{name (scope := "TauCeti.Algebra.Ring.QPochhammer.Bailey.Transformation")}`TauCeti.mem_baileyPair_baileyStepAlpha_baileyStepBeta`.
 
 ## References
 
 * [NIST DLMF, (17.7.4)](https://dlmf.nist.gov/17.7.E4) gives the terminating
   q-Pfaff–Saalschütz sum in quotient form.
-* Axiom Math, [denominator-free q-Pfaff–Saalschütz
-  identity](https://github.com/AxiomMath/RogersRamanujan-artifacts/blob/c85c657fdcf7f523b0686f815bf6d92da370f36e/pfaff-saalschuetz/solution.lean#L151-L308)
+* Axiom Math, [denominator-free q-Pfaff–Saalschütz identity][AxiomMath-151]
   (MIT-licensed telescoping proof adapted to the native Gaussian and Pochhammer products).
+
+[AxiomMath-151]: https://github.com/AxiomMath/RogersRamanujan-artifacts/blob/c85c657fdcf7f523b0686f815bf6d92da370f36e/pfaff-saalschuetz/solution.lean#L151-L308
 -/
 
 public section

@@ -14,49 +14,52 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.RingTheory.Noetherian.Basic
 
 import Mathlib.Algebra.Algebra.Subalgebra.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting and decomposing the center of an algebra
 
-Constructions on `Subalgebra.center` that Mathlib states only as an equality of subalgebras,
+Constructions on {name}`Subalgebra.center` that Mathlib states only as an equality of subalgebras,
 and that are needed whenever a structure theorem presents an algebra up to an algebra equivalence,
 together with the criterion for a commutative algebra to be central and the ring of scalars a
 central subalgebra provides. Transport of the center along an algebra equivalence is Mathlib's
-`Subalgebra.centerCongr`.
+{name}`Subalgebra.centerCongr`.
 
-* `Subalgebra.centerEquivSelf` identifies the center of a commutative algebra with
+* {forward}`Subalgebra.centerEquivSelf` identifies the center of a commutative algebra with
   the whole algebra.
-* `Subalgebra.map_center_val` identifies the center of a subalgebra with its intersection
+* {forward}`Subalgebra.map_center_val` identifies the center of a subalgebra with its intersection
   with its centralizer in the ambient algebra.
-* `TauCeti.bijective_algebraMap_center_of_bijective`: an algebra whose structure map is bijective
-  has the same property for its center.
-* `TauCeti.centerPiAlgEquiv` splits the center of a product of algebras as the product of the
-  centers, upgrading Mathlib's `Subalgebra.center_pi` from an equality of subalgebras of
-  `Π i, S i` to an algebra equivalence with `Π i, Subalgebra.center R (S i)`.
-  `TauCeti.centerProdAlgEquiv` is the same splitting for a binary product `A × B`, upgrading
-  `Subalgebra.center_prod`.
-* `TauCeti.centerAlgEquivOfIsCentral` identifies the center of a central algebra with its base
-  semiring when the scalar action is faithful. Its dimension is therefore one
-  (`TauCeti.finrank_center_of_isCentral`), and over any `k` below the base `Z` the center has
-  the dimension of `Z` (`TauCeti.finrank_center_eq_of_isCentral`). For a
-  product of two such algebras the center is the split algebra `K × K`
-  (`TauCeti.centerProdAlgEquivOfIsCentral`).
-* `TauCeti.isCentral_iff_surjective_algebraMap` records that a commutative algebra is central
-  exactly when its structure map is surjective, the precise sense in which centrality is a strong
-  condition on a field extension.
-* `Subalgebra.centerAlgebra` gives the whole center its canonical scalar action by inclusion,
-  and `Subalgebra.centerAlgebraIsCentral` records that the resulting algebra is central.
-  `Subalgebra.finite_centerAlgebra_of_finite` transfers module finiteness from the original base
-  ring to the center. Through Mathlib's `Subalgebra.toAlgebra`, this instance also makes every
-  subalgebra of the center a ring of scalars for the ambient algebra, so that finiteness and
-  integrality over it can be stated.
-  `Subalgebra.finite_over_center_of_finite` transfers module finiteness from a central
-  subalgebra to the center. `Subalgebra.finite_center_of_isNoetherian` makes the center finite
-  over that subalgebra when the ambient algebra is Noetherian as a module; together with
-  `Subalgebra.isNoetherianRing_center_of_finite`, this supplies a Noetherian center for
+* {forward}`TauCeti.bijective_algebraMap_center_of_bijective`: an algebra whose structure map is
+  bijective has the same property for its center.
+* {forward}`TauCeti.centerPiAlgEquiv` splits the center of a product of algebras as the product of
+  the centers, upgrading Mathlib's {name}`Subalgebra.center_pi` from an equality of subalgebras of
+  $`\Pi i, S i` to an algebra equivalence with $`\Pi i,` {name}`Subalgebra.center` $`R` $`(S i)`.
+  {forward}`TauCeti.centerProdAlgEquiv` is the same splitting for a binary product $`A \times B`,
+  upgrading {name}`Subalgebra.center_prod`.
+* {forward}`TauCeti.centerAlgEquivOfIsCentral` identifies the center of a central algebra with its
+  base semiring when the scalar action is faithful. Its dimension is therefore one
+  ({forward}`TauCeti.finrank_center_of_isCentral`), and over any $`k` below the base $`Z` the center
+  has the dimension of $`Z` ({forward}`TauCeti.finrank_center_eq_of_isCentral`). For a product of
+  two such algebras the center is the split algebra $`K \times K`
+  ({forward}`TauCeti.centerProdAlgEquivOfIsCentral`).
+* {forward}`TauCeti.isCentral_iff_surjective_algebraMap` records that a commutative algebra is
+  central exactly when its structure map is surjective, the precise sense in which centrality is a
+  strong condition on a field extension.
+* {forward}`Subalgebra.centerAlgebra` gives the whole center its canonical scalar action by
+  inclusion, and {forward}`Subalgebra.centerAlgebraIsCentral` records that the resulting algebra is
+  central. {forward}`Subalgebra.finite_centerAlgebra_of_finite` transfers module finiteness from the
+  original base ring to the center. Through Mathlib's {name}`Subalgebra.toAlgebra`, this instance
+  also makes every subalgebra of the center a ring of scalars for the ambient algebra, so that
+  finiteness and integrality over it can be stated.
+  {forward}`Subalgebra.finite_over_center_of_finite` transfers module finiteness from a central
+  subalgebra to the center. {forward}`Subalgebra.finite_center_of_isNoetherian` makes the center
+  finite over that subalgebra when the ambient algebra is Noetherian as a module; together with
+  {forward}`Subalgebra.isNoetherianRing_center_of_finite`, this supplies a Noetherian center for
   applications of the generalized Krull intersection theorem.
-* `Subalgebra.instFieldCenter` makes the center of a division algebra a field, transferring
-  Mathlib's field structure on `Subring.center`.
+* {forward}`Subalgebra.instFieldCenter` makes the center of a division algebra a field, transferring
+  Mathlib's field structure on {name}`Subring.center`.
 -/
 
 public section
@@ -124,8 +127,9 @@ theorem finite_centerAlgebra_of_finite [Module.Finite R A] : Module.Finite (cent
 
 section CentralSubalgebra
 
-/-! A subalgebra `S` of the center acts on the ambient algebra through Mathlib's
-`Subalgebra.toAlgebra` instance, applied to the instance `Subalgebra.centerAlgebra`. -/
+/-! A subalgebra $`S` of the center acts on the ambient algebra through Mathlib's
+{name}`Subalgebra.toAlgebra` instance, applied to the instance {forward}`Subalgebra.centerAlgebra`.
+-/
 
 variable (S : Subalgebra R (center R A))
 
@@ -152,8 +156,8 @@ theorem isNoetherianRing_center_of_finite {R A : Type*} [CommRing R] [Ring A] [A
   have := finite_center_of_isNoetherian S
   IsNoetherianRing.of_finite S (center R A)
 
-/-- The center of a division algebra is a field. Mathlib states this only for `Subring.center`
-(`Subring.instField`); the two centers have the same underlying ring, so the field structure
+/-- The center of a division algebra is a field. Mathlib states this only for {name}`Subring.center`
+({name}`Subring.instField`); the two centers have the same underlying ring, so the field structure
 transfers unchanged. -/
 instance instFieldCenter {R D : Type*} [CommSemiring R] [DivisionRing D] [Algebra R D] :
     Field (center R D) :=
@@ -199,7 +203,7 @@ def centerPiAlgEquiv :
 theorem centerPiAlgEquiv_apply_coe (x : Subalgebra.center R (Π i, S i)) (i : ι) :
     (centerPiAlgEquiv x i : S i) = (x : Π i, S i) i := (rfl)
 
-/-- The inverse of `centerPiAlgEquiv` assembles a tuple of central elements componentwise. -/
+/-- The inverse of {name}`centerPiAlgEquiv` assembles a tuple of central elements componentwise. -/
 @[simp]
 theorem centerPiAlgEquiv_symm_apply_coe (y : Π i, Subalgebra.center R (S i)) (i : ι) :
     (centerPiAlgEquiv.symm y : Π i, S i) i = (y i : S i) := (rfl)
@@ -225,7 +229,7 @@ theorem coe_fst_centerProdAlgEquiv (x : Subalgebra.center R (A × B)) :
 theorem coe_snd_centerProdAlgEquiv (x : Subalgebra.center R (A × B)) :
     ((centerProdAlgEquiv x).2 : B) = (x : A × B).2 := (rfl)
 
-/-- The inverse of `centerProdAlgEquiv` pairs a central element of each factor. -/
+/-- The inverse of {name}`centerProdAlgEquiv` pairs a central element of each factor. -/
 @[simp]
 theorem coe_centerProdAlgEquiv_symm (y : Subalgebra.center R A × Subalgebra.center R B) :
     (centerProdAlgEquiv.symm y : A × B) = ((y.1 : A), (y.2 : B)) := (rfl)
@@ -242,13 +246,13 @@ noncomputable def centerAlgEquivOfIsCentral : Subalgebra.center K D ≃ₐ[K] K 
   (Subalgebra.equivOfEq _ _ (Algebra.IsCentral.center_eq_bot K D)).trans
     (Algebra.botEquivOfInjective (FaithfulSMul.algebraMap_injective K D))
 
-/-- The inverse of `centerAlgEquivOfIsCentral` is the structure map of the algebra. -/
+/-- The inverse of {name}`centerAlgEquivOfIsCentral` is the structure map of the algebra. -/
 @[simp]
 theorem coe_centerAlgEquivOfIsCentral_symm (r : K) :
     ((centerAlgEquivOfIsCentral K D).symm r : D) = algebraMap K D r := by
   simpa using congrArg Subtype.val ((centerAlgEquivOfIsCentral K D).symm.commutes r)
 
-/-- `centerAlgEquivOfIsCentral` sends a central element to the scalar it is the image of. -/
+/-- {name}`centerAlgEquivOfIsCentral` sends a central element to the scalar it is the image of. -/
 @[simp]
 theorem algebraMap_centerAlgEquivOfIsCentral (x : Subalgebra.center K D) :
     algebraMap K D (centerAlgEquivOfIsCentral K D x) = (x : D) := by
@@ -266,20 +270,21 @@ variable (K D₁ D₂ : Type*) [CommSemiring K] [Semiring D₁] [Semiring D₂] 
   [Algebra.IsCentral K D₂]
 
 /-- The center of a product of two central algebras with faithful scalars is the split algebra
-`K × K`. Its two coordinate idempotents are the units of the two factors. -/
+$`K \times K`. Its two coordinate idempotents are the units of the two factors. -/
 noncomputable def centerProdAlgEquivOfIsCentral : Subalgebra.center K (D₁ × D₂) ≃ₐ[K] K × K :=
   centerProdAlgEquiv.trans
     ((centerAlgEquivOfIsCentral K D₁).prodCongr (centerAlgEquivOfIsCentral K D₂))
 
-/-- The inverse of `centerProdAlgEquivOfIsCentral` applies the structure map in each factor. -/
+/-- The inverse of {name}`centerProdAlgEquivOfIsCentral` applies the structure map in each factor.
+-/
 @[simp]
 theorem coe_centerProdAlgEquivOfIsCentral_symm (r : K × K) :
     ((centerProdAlgEquivOfIsCentral K D₁ D₂).symm r : D₁ × D₂) =
       (algebraMap K D₁ r.1, algebraMap K D₂ r.2) := by
   simp [centerProdAlgEquivOfIsCentral]
 
-/-- `centerProdAlgEquivOfIsCentral` sends a central element to the pair of scalars it is the image
-of. -/
+/-- {name}`centerProdAlgEquivOfIsCentral` sends a central element to the pair of scalars it is the
+image of. -/
 @[simp]
 theorem algebraMap_centerProdAlgEquivOfIsCentral (x : Subalgebra.center K (D₁ × D₂)) :
     (algebraMap K D₁ (centerProdAlgEquivOfIsCentral K D₁ D₂ x).1,
@@ -290,12 +295,12 @@ end Prod
 
 end IsCentral
 
-/-- A commutative `K`-algebra is central over `K` exactly when its structure map is surjective: the
-center of a commutative algebra is all of it, so demanding that the center be the image of `K`
-demands that everything be in the image of `K`.
+/-- A commutative {lean}`K`-algebra is central over {lean}`K` exactly when its structure map is
+surjective: the center of a commutative algebra is all of it, so demanding that the center be the
+image of {lean}`K` demands that everything be in the image of {lean}`K`.
 
-This is the precise sense in which centrality is a strong condition on a field extension: `L / K` is
-central only when `L = K`. -/
+This is the precise sense in which centrality is a strong condition on a field extension: $`L / K`
+is central only when $`L = K`. -/
 theorem isCentral_iff_surjective_algebraMap (K D : Type*) [CommSemiring K] [CommSemiring D]
     [Algebra K D] : Algebra.IsCentral K D ↔ Function.Surjective (algebraMap K D) := by
   refine ⟨fun _ x ↦ ?_, fun h ↦ ⟨fun x _ ↦ ?_⟩⟩
@@ -305,8 +310,8 @@ theorem isCentral_iff_surjective_algebraMap (K D : Type*) [CommSemiring K] [Comm
   · obtain ⟨a, rfl⟩ := h x
     exact Algebra.mem_bot.mpr ⟨a, rfl⟩
 
-/-- **Centrality transports along an algebra equivalence between algebras in different
-universes.** This is `Algebra.IsCentral.of_algEquiv` with the two algebras allowed to live in
+/-- *Centrality transports along an algebra equivalence between algebras in different
+universes.* This is {name}`Algebra.IsCentral.of_algEquiv` with the two algebras allowed to live in
 different universes, which that statement does not allow. -/
 theorem _root_.Algebra.IsCentral.of_algEquiv' (K : Type*) {D D' : Type*} [CommSemiring K]
     [Semiring D] [Semiring D'] [Algebra K D] [Algebra K D'] [Algebra.IsCentral K D]
@@ -316,8 +321,9 @@ theorem _root_.Algebra.IsCentral.of_algEquiv' (K : Type*) {D D' : Type*} [CommSe
       ((MulEquivClass.apply_mem_center_iff e.symm).mpr hx)
     ⟨k, by simpa [Algebra.ofId] using congr(e $hk)⟩
 
-/-- A central algebra `B` over `Z` with faithful scalar action has centre `Z`: for any `k` below
-`Z`, the centre of `B` over `k` has the dimension of `Z` over `k`. -/
+/-- A central algebra {lean}`B` over {lean}`Z` with faithful scalar action has centre {lean}`Z`: for
+any {lean}`k` below {lean}`Z`, the centre of {lean}`B` over {lean}`k` has the dimension of {lean}`Z`
+over {lean}`k`. -/
 theorem finrank_center_eq_of_isCentral (k : Type*) [CommSemiring k] {B : Type*} [Semiring B]
     [Algebra k B] (Z : Type*) [CommSemiring Z] [Algebra k Z] [Algebra Z B] [IsScalarTower k Z B]
     [FaithfulSMul Z B] [Algebra.IsCentral Z B] :

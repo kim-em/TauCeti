@@ -9,52 +9,55 @@ public import Mathlib.RingTheory.PowerSeries.Basic
 public import TauCeti.Algebra.TypeAHeckeAlgebra.AtomicModel.Basic
 public import TauCeti.Algebra.TypeAHeckeAlgebra.CycleWord
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Atomic traces of cycle words
 
-Let `ι` be a finite linearly ordered alphabet of positive and negative letters with weights
-`p : ι → R`, and write `Q = q ^ 2` and `gᵢ = q • T i`. This file computes the atomic trace
-`TauCeti.TypeAHeckeAlgebra.atomicTrace pos q p m` of the cycle word
-`ζₘ = g_(m-2) * ⋯ * g_0` (`TauCeti.TypeAHeckeAlgebra.cycleWord`). The answer is the generating
-identity
+Let $`\iota` be a finite linearly ordered alphabet of positive and negative letters with weights
+$`p : \iota \to R`, and write $`Q = q^2` and $`g_i = q \cdot T i`. This file computes the atomic
+trace {name}`TauCeti.TypeAHeckeAlgebra.atomicTrace` (with arguments $`\mathrm{pos}`, $`q`, $`p` and
+$`m`) of the cycle word $`\zeta_m = g_{m-2} \cdot \cdots \cdot g_0`
+({name}`TauCeti.TypeAHeckeAlgebra.cycleWord`). The answer is the generating identity
 
-`1 + (Q - 1) * ∑ (m ≥ 1), tr (ζₘ) * X ^ m = ∏ (a positive), (1 - p a * X) / (1 - Q * p a * X) *
-  ∏ (a negative), (1 + Q * p a * X) / (1 + p a * X)`
+$`1 + (Q - 1) \cdot \sum_{m \ge 1} \operatorname{tr}(\zeta_m) \cdot X^m = \prod_{a \text{ positive}} \frac{1 - p(a) \cdot X}{1 - Q \cdot p(a) \cdot X} \cdot \prod_{a \text{ negative}} \frac{1 + Q \cdot p(a) \cdot X}{1 + p(a) \cdot X}`
 
-in the power series ring `R⟦X⟧`, stated with the denominators cleared
-(`TauCeti.TypeAHeckeAlgebra.atomicTrace_cycleWord_generating_function`). The weights are
-arbitrary: they need not sum to `1` and need not satisfy the scalar slice condition under which
+in the power series ring $`R[\![X]\!]`, stated with the denominators cleared
+({forward}`TauCeti.TypeAHeckeAlgebra.atomicTrace_cycleWord_generating_function`). The weights are
+arbitrary: they need not sum to $`1` and need not satisfy the scalar slice condition under which
 the atomic trace is a Markov trace.
 
-The computation rests on the shape of the diagonal coefficients of `ζₘ` in the word basis. Since
-`ζₘ₊₂ = g_m * ζₘ₊₁` and `ζₘ₊₁` does not move the last letter, the diagonal coefficient of `ζₘ₊₂`
-at a word `w` is that of `ζₘ₊₁` at `w` with its last letter removed, times the diagonal
-coefficient of the signed checked R-matrix at the last two letters `b = w m` and `c = w (m + 1)`:
-`Q` or `-1` if `b = c` is positive or negative, `Q - 1` if `b < c`, and `0` if `b > c`. Hence only
-weakly increasing words contribute. Grouping words by their last letter `c` turns this into a
-recursion over the ordered alphabet: if `G c` is the generating series of the weighted diagonal
-coefficients of words ending in `c`, then
+The computation rests on the shape of the diagonal coefficients of $`\zeta_m` in the word basis.
+Since $`\zeta_{m+2} = g_m \cdot \zeta_{m+1}` and $`\zeta_{m+1}` does not move the last letter, the
+diagonal coefficient of $`\zeta_{m+2}` at a word $`w` is that of $`\zeta_{m+1}` at $`w` with its
+last letter removed, times the diagonal coefficient of the signed checked R-matrix at the last two
+letters $`b = w(m)` and $`c = w(m + 1)`: $`Q` or $`-1` if $`b = c` is positive or negative, $`Q - 1`
+if $`b < c`, and $`0` if $`b > c`. Hence only weakly increasing words contribute. Grouping words by
+their last letter $`c` turns this into a recursion over the ordered alphabet: if $`G(c)` is the
+generating series of the weighted diagonal coefficients of words ending in $`c`, then
 
-`G c * (1 - ε c * p c * X) = p c * (1 + (Q - 1) * X * ∑ (b < c), G b)`,
+$`G(c) \cdot (1 - \varepsilon(c) \cdot p(c) \cdot X) = p(c) \cdot \left(1 + (Q - 1) \cdot X \cdot \sum_{b < c} G(b)\right)`,
 
-with `ε c = Q` or `-1` according to the sign of `c`. Adding the letters in increasing order
-multiplies `1 + (Q - 1) * X * ∑ G b` by one factor `(1 + (Q - 1 - ε c) * p c * X) /
-(1 - ε c * p c * X)` at a time.
+with $`\varepsilon c = Q` or $`-1` according to the sign of $`c`. Adding the letters in increasing
+order multiplies $`1 + (Q - 1) \cdot X \cdot \sum G(b)` by one factor
+$`\frac{1 + (Q - 1 - \varepsilon(c)) \cdot p(c) \cdot X}{1 - \varepsilon(c) \cdot p(c) \cdot X}` at
+a time.
 
 ## Main results
 
-* `TauCeti.TypeAHeckeAlgebra.atomicTrace_cycleWord_generating_function`: **the cycle-trace
-  generating identity** for atomic traces.
-* `TauCeti.TypeAHeckeAlgebra.map_atomicTrace_cycleWord`: cycle traces commute with coefficient
-  specialization, including at `q² = 1`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.atomicTrace_cycleWord_generating_function`: *the cycle-trace
+  generating identity* for atomic traces.
+* {forward}`TauCeti.TypeAHeckeAlgebra.map_atomicTrace_cycleWord`: cycle traces commute with
+  coefficient specialization, including at $`q^2 = 1`.
 
 ## References
 
-* Yu. A. Neretin, *Some remarks on traces on the infinite-dimensional Iwahori–Hecke algebra*,
+* Yu. A. Neretin, _Some remarks on traces on the infinite-dimensional Iwahori–Hecke algebra_,
   arXiv:2101.02133, §§1.6–1.7 and §3.1, for the signed product model.
-* A. Ram, *A Frobenius formula for the characters of the Hecke algebras*, Invent. Math. 106
-  (1991), 461–488, for the cycle words `g_(m-1) ⋯ g_1`.
+* A. Ram, _A Frobenius formula for the characters of the Hecke algebras_, Invent. Math. 106
+  (1991), 461–488, for the cycle words $`g_{m-1} \cdots g_1`.
 -/
 
 public section
@@ -67,13 +70,13 @@ variable {R : Type*} [CommRing R] {ι : Type*} [LinearOrder ι] (pos : ι → Pr
   (q : Rˣ) {n : ℕ}
 
 /-- The diagonal coefficient of the signed checked R-matrix on two strands carrying the letters
-`b` and `c`. -/
+{lean}`b` and {lean}`c`. -/
 private def crossingDiag (b c : ι) : R :=
   if b = c then (if pos c then (q : R) ^ 2 else -1) else if b < c then (q : R) ^ 2 - 1 else 0
 
-/-- In the diagonal coefficient of `T n * x`, for `x` on the first `n + 1` strands, at a word
-ending in the letters `w (Fin.last n)` and `c`, only the colour-preserving part of the last
-crossing survives. -/
+/-- In the diagonal coefficient of $`T(n) \cdot x`, for {lean}`x` on the first $`n + 1` strands, at
+a word ending in the letters {lean}`w (Fin.last n)` and {lean}`c`, only the colour-preserving part
+of the last crossing survives. -/
 private theorem signedChecked_T_last_mul_strandIncl_single_snoc_apply
     (x : TypeAHeckeAlgebra R q (n + 1)) (w : Fin (n + 1) → ι) (c : ι) :
     signedChecked pos q (T q (Fin.last n) * strandIncl R q (n + 1) x)
@@ -121,8 +124,8 @@ private theorem sum_crossingDiag_mul (c : ι) (f : ι → R) :
 
 variable (p : ι → R)
 
-/-- The weighted sum of the diagonal coefficients of the cycle word on `m + 1` strands over the
-words ending in the letter `c`. -/
+/-- The weighted sum of the diagonal coefficients of the cycle word on $`m + 1` strands over the
+words ending in the letter {lean}`c`. -/
 private noncomputable def lastLetterSum (m : ℕ) (c : ι) : R :=
   ∑ w : Fin m → ι, signedChecked pos q (cycleWord q (m + 1))
     (single (Fin.snoc w c : Fin (m + 1) → ι) 1) (Fin.snoc w c) * (∏ i, p (w i)) * p c
@@ -134,12 +137,12 @@ private theorem atomicTrace_cycleWord_eq_sum_lastLetterSum (m : ℕ) :
   simp only [Fin.snocEquiv, Equiv.coe_fn_mk, Fintype.sum_prod_type, Fin.prod_univ_castSucc,
     Fin.snoc_castSucc, Fin.snoc_last, lastLetterSum, mul_assoc]
 
-/-- On one strand only the one-letter word ending in `c` contributes, with its weight. -/
+/-- On one strand only the one-letter word ending in {lean}`c` contributes, with its weight. -/
 private theorem lastLetterSum_zero (c : ι) : lastLetterSum pos q p 0 c = p c := by
   simp [lastLetterSum]
 
-/-- The recursion of the contributions by last letter: a word on `m + 2` strands contributes the
-contribution of its first `m + 1` letters times the diagonal coefficient of the last crossing and
+/-- The recursion of the contributions by last letter: a word on $`m + 2` strands contributes the
+contribution of its first $`m + 1` letters times the diagonal coefficient of the last crossing and
 the weight of the last letter. -/
 private theorem lastLetterSum_succ (m : ℕ) (c : ι) :
     lastLetterSum pos q p (m + 1) c =
@@ -157,7 +160,7 @@ private theorem lastLetterSum_succ (m : ℕ) (c : ι) :
 omit [Fintype ι] in
 /-- Applying a coefficient homomorphism to a cycle trace on a finite alphabet changes the
 parameter and every letter weight by that homomorphism. This holds without normalization or
-regularity hypotheses, including at `q² = 1`. -/
+regularity hypotheses, including at $`q^2 = 1`. -/
 @[simp]
 theorem map_atomicTrace_cycleWord [Finite ι] {S : Type*} [CommRing S]
     (f : R →+* S) (m : ℕ) :
@@ -179,7 +182,8 @@ theorem map_atomicTrace_cycleWord [Finite ι] {S : Type*} [CommRing S]
 
 open PowerSeries
 
-/-- The generating series `∑ m, lastLetterSum m c * X ^ m` of the contributions by last letter. -/
+/-- The generating series $`\sum_m \operatorname{lastLetterSum}(m, c) \cdot X^m` of the
+contributions by last letter. -/
 private noncomputable def lastLetterSeries (c : ι) : R⟦X⟧ :=
   PowerSeries.mk fun m ↦ lastLetterSum pos q p m c
 
@@ -203,7 +207,7 @@ private theorem lastLetterSeries_mul (c : ι) :
     split_ifs <;> ring
 
 /-- Adding the letters of a lower set of the alphabet in increasing order: the series
-`1 + (Q - 1) * X * ∑ G b` over a lower set times its denominators is the product of its
+$`1 + (Q - 1) \cdot X \cdot \sum G(b)` over a lower set times its denominators is the product of its
 numerators. -/
 private theorem lastLetterSeries_prod (s : Finset ι) (hs : ∀ a ∈ s, ∀ b < a, b ∈ s) :
     (1 + C ((q : R) ^ 2 - 1) * X * ∑ b ∈ s, lastLetterSeries pos q p b) *
@@ -232,11 +236,11 @@ private theorem lastLetterSeries_prod (s : Finset ι) (hs : ∀ a ∈ s, ∀ b <
       (C ((q : R) ^ 2) - 1) * X * (∏ b ∈ s, (1 - C (if pos b then (q : R) ^ 2 else -1) *
         C (p b) * X)) * ha
 
-/-- **The cycle-trace generating identity for atomic traces.** With `Q = q ^ 2`, the generating
-series `1 + (Q - 1) * ∑ (m ≥ 1), tr (ζₘ) * X ^ m` of the atomic traces of the cycle words, times
-the factor `1 - Q * p a * X` of each positive letter and `1 + p a * X` of each negative letter,
-is the product of the factors `1 - p a * X` of the positive letters and `1 + Q * p a * X` of the
-negative letters. -/
+/-- *The cycle-trace generating identity for atomic traces.* With $`Q = q^2`, the generating series
+$`1 + (Q - 1) \cdot \sum_{m \ge 1} \operatorname{tr}(\zeta_m) \cdot X^m` of the atomic traces of the
+cycle words, times the factor $`1 - Q \cdot p(a) \cdot X` of each positive letter and
+$`1 + p(a) \cdot X` of each negative letter, is the product of the factors $`1 - p(a) \cdot X` of
+the positive letters and $`1 + Q \cdot p(a) \cdot X` of the negative letters. -/
 theorem atomicTrace_cycleWord_generating_function :
     PowerSeries.mk (fun m ↦
         if m = 0 then 1 else ((q : R) ^ 2 - 1) * atomicTrace pos q p m (cycleWord q m)) *

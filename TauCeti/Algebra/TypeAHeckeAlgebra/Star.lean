@@ -9,32 +9,40 @@ public import Mathlib.Algebra.Star.Subalgebra
 public import Mathlib.Algebra.Star.SelfAdjoint
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Embedding
 
+set_option doc.verso true
+
 /-!
 # The real-parameter involution on type-A Hecke algebras
 
-For a star-fixed unit parameter in a commutative star ring, `InfiniteTypeAHeckeAlgebra` has an
+For a star-fixed unit parameter in a commutative star ring,
+{name (full := TauCeti.InfiniteTypeAHeckeAlgebra)}`InfiniteTypeAHeckeAlgebra` has an
 involution fixing every generator and conjugating scalars. In particular, real nonzero parameters
 give complex star algebras. The construction descends to the relation quotient by checking the
 quadratic relation and the reversed braid and distant-commutation relations in the opposite
 algebra. Its finite stages are invariant under the involution, and strand shifts and the index/sign
 characters commute with it.
 
-The finite presentation `TypeAHeckeAlgebra` inherits its involution through `toInfinite` and
-`stageEquiv`. The lemmas `TypeAHeckeAlgebra.star_T` and `TypeAHeckeAlgebra.star_Tw` describe its
-action on generators and PBW vectors; `TypeAHeckeAlgebra.toInfinite_star` and
-`TypeAHeckeAlgebra.strandIncl_star` show that the embedding and tower maps preserve star.
+The finite presentation {name (full := TauCeti.TypeAHeckeAlgebra)}`TypeAHeckeAlgebra` inherits its
+involution through {name (full := TauCeti.TypeAHeckeAlgebra.toInfinite)}`toInfinite` and
+{name (full := TauCeti.TypeAHeckeAlgebra.stageEquiv)}`stageEquiv`. The lemmas
+{forward}`TauCeti.TypeAHeckeAlgebra.star_T` and {forward}`TauCeti.TypeAHeckeAlgebra.star_Tw`
+describe its action on generators and PBW vectors;
+{forward}`TauCeti.TypeAHeckeAlgebra.toInfinite_star` and
+{forward}`TauCeti.TypeAHeckeAlgebra.strandIncl_star` show that the embedding and tower maps
+preserve star.
 
 This supplies the algebraic star structure needed to discuss positive traces and
-self-adjoint elements; no positivity or C*-completion is asserted. The unit-circle convention, in
+self-adjoint elements; no positivity or C⋆-completion is asserted. The unit-circle convention, in
 which the generators are unitary rather than self-adjoint, is a different involution and is not
 constructed here.
 
-The conjugate-opposite construction follows the same `Algebra.compHom` strategy as
-`TauCeti.QuantumGroups.UqSl2.Star`, without importing its quantum-group presentation.
+The conjugate-opposite construction follows the same {name}`Algebra.compHom` strategy as
+{module -checked}`TauCeti.QuantumGroups.UqSl2.Star`, without importing its quantum-group
+presentation.
 
 ## References
 
-* V. F. R. Jones, *Hecke algebra representations of braid groups and link polynomials*,
+* V. F. R. Jones, _Hecke algebra representations of braid groups and link polynomials_,
   Ann. of Math. 126 (1987), 335–388, Sections 4 and 11.
 -/
 
@@ -84,8 +92,8 @@ private theorem conjugateReverse_involutive (x : InfiniteTypeAHeckeAlgebra R q) 
   | add x y _ _ hx hy => simp [map_add, hx, hy]
   | mul x y _ _ hx hy => simp [map_mul, hx, hy]
 
-/-- The real-parameter star ring structure: generators are self-adjoint and scalars are
-conjugated. Requires `Fact (IsSelfAdjoint (q : R))`, i.e. a star-fixed (e.g. real) parameter. -/
+/-- The real-parameter star ring structure: generators are self-adjoint and scalars are conjugated.
+Requires {lean}`Fact (IsSelfAdjoint (q : R))`, i.e. a star-fixed (e.g. real) parameter. -/
 @[no_expose]
 instance instStarRing : StarRing (InfiniteTypeAHeckeAlgebra R q) where
   star x := unop (conjugateReverse x)
@@ -152,13 +160,13 @@ theorem shift_star (k : ℕ) (x : InfiniteTypeAHeckeAlgebra R q) :
     shift R q k (star x) = star (shift R q k x) :=
   map_star_iff.mpr (fun i ↦ by simp [IsSelfAdjoint]) x
 
-/-- The scalar character sending every generator to `q` preserves the involution. -/
+/-- The scalar character sending every generator to {lean}`q` preserves the involution. -/
 @[simp]
 theorem indexCharacter_star (x : InfiniteTypeAHeckeAlgebra R q) :
     indexCharacter R q (star x) = star (indexCharacter R q x) :=
   map_star_iff.mpr (fun i ↦ by simp [IsSelfAdjoint, hq.out.star_eq]) x
 
-/-- The scalar character sending every generator to `-q⁻¹` preserves the involution. -/
+/-- The scalar character sending every generator to $`-q^{-1}` preserves the involution. -/
 @[simp]
 theorem signCharacter_star (x : InfiniteTypeAHeckeAlgebra R q) :
     signCharacter R q (star x) = star (signCharacter R q x) :=
@@ -224,7 +232,7 @@ theorem strandIncl_star (x : TypeAHeckeAlgebra R q n) :
   apply toInfinite_injective R q (n + 1)
   simp [toInfinite_strandIncl]
 
-/-- The real-parameter involution sends the PBW vector `T_w` to `T_(w⁻¹)`. -/
+/-- The real-parameter involution sends the PBW vector $`T_w` to $`T_{w^{-1}}`. -/
 @[simp]
 theorem star_Tw {W : Type*} [Group W]
     (cs : CoxeterSystem (CoxeterMatrix.A (n - 1)) W) (w : W) :

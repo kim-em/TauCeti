@@ -8,23 +8,26 @@ module
 public import TauCeti.Algebra.QuantumTorus.Basic
 
 import TauCeti.Algebra.Group.Units.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functorial maps on based quantum tori
 
 This module supplies the lattice and coefficient homomorphisms for
-`TauCeti.QuantumTorus R L u Λ`:
+{name}`TauCeti.QuantumTorus` over $`R` with lattice $`L`, parameter $`u` and form Λ:
 
-* A form-preserving additive homomorphism `f : L →+ L'` induces an `R`-algebra homomorphism
-  `TauCeti.QuantumTorus.mapLattice`, and an additive equivalence induces
-  `TauCeti.QuantumTorus.mapLatticeEquiv`.
-* A ring homomorphism `φ : R →+* S` sending `u` to `u'` induces a ring homomorphism
-  `TauCeti.QuantumTorus.mapRingHom` acting coefficientwise in the monomial basis and commuting with
-  `mapLattice`.
+* A form-preserving additive homomorphism $`f` from $`L` to $`L'` induces an $`R`-algebra
+  homomorphism {forward}`TauCeti.QuantumTorus.mapLattice`, and an additive equivalence induces
+  {forward}`TauCeti.QuantumTorus.mapLatticeEquiv`.
+* A ring homomorphism $`\varphi` from $`R` to $`S` sending $`u` to $`u'` induces a ring homomorphism
+  {forward}`TauCeti.QuantumTorus.mapRingHom` acting coefficientwise in the monomial basis and
+  commuting with {forward (full := TauCeti.QuantumTorus.mapLattice)}`mapLattice`.
 
 ## References
 
-* T. Mandel, *Scattering diagrams, theta functions, and refined tropical curve counts*,
+* T. Mandel, _Scattering diagrams, theta functions, and refined tropical curve counts_,
   Example 2.1(iii), for the twisted group algebra.
 -/
 
@@ -45,7 +48,7 @@ noncomputable def mapLattice (f : L →+ L') (hf : ∀ a b, Λ' (f a) (f b) = Λ
   lift u Λ (fun a ↦ monomial u Λ' (f a)) (by simp) fun a b ↦ by
     rw [monomial_mul_monomial, map_add, hf]
 
-/-- The lattice map sends the normalized monomial `z^a` to `z^(f a)`. -/
+/-- The lattice map sends the normalized monomial $`z^a` to $`z^{f a}`. -/
 @[simp]
 theorem mapLattice_monomial (f : L →+ L') (hf : ∀ a b, Λ' (f a) (f b) = Λ a b) (a : L) :
     mapLattice u f hf (monomial u Λ a) = monomial u Λ' (f a) :=
@@ -66,8 +69,9 @@ theorem mapLattice_comp (g : L' →+ L'') (hg : ∀ a b, Λ'' (g a) (g b) = Λ' 
   ext a
   simp
 
-/-- The basis coefficients of `mapLattice u f hf x` are those of `x` pushed forward along `f`:
-the coefficient at `b` is the sum of the coefficients of `x` at the exponents mapped to `b`. -/
+/-- The basis coefficients of {lean}`mapLattice u f hf x` are those of {lean}`x` pushed forward
+along {lean}`f`: the coefficient at $`b` is the sum of the coefficients of {lean}`x` at the
+exponents mapped to $`b`. -/
 theorem basis_repr_mapLattice (f : L →+ L') (hf : ∀ a b, Λ' (f a) (f b) = Λ a b)
     (x : QuantumTorus R L u Λ) :
     (basis u Λ').repr (mapLattice u f hf x) = Finsupp.mapDomain f ((basis u Λ).repr x) := by
@@ -81,15 +85,15 @@ theorem basis_repr_mapLattice (f : L →+ L') (hf : ∀ a b, Λ' (f a) (f b) = �
       map_smul, mapLattice_monomial, basis_repr_monomial, Finsupp.smul_single, smul_eq_mul,
       mul_one, Finsupp.mapDomain_single]
 
-/-- When the lattice map is injective, the basis coefficient at `f a` is the source coefficient
-at `a`. -/
+/-- When the lattice map is injective, the basis coefficient at {lean}`f a` is the source
+coefficient at {lean}`a`. -/
 @[simp]
 theorem basis_repr_mapLattice_apply {f : L →+ L'} (hf : ∀ a b, Λ' (f a) (f b) = Λ a b)
     (hfinj : Function.Injective f) (x : QuantumTorus R L u Λ) (a : L) :
     (basis u Λ').repr (mapLattice u f hf x) (f a) = (basis u Λ).repr x a := by
   rw [basis_repr_mapLattice, Finsupp.mapDomain_apply_of_injective hfinj]
 
-/-- Every coefficient outside the range of `f` vanishes in the image of `mapLattice`. -/
+/-- Every coefficient outside the range of {lean}`f` vanishes in the image of {name}`mapLattice`. -/
 theorem basis_repr_mapLattice_of_notMem_range {f : L →+ L'}
     (hf : ∀ a b, Λ' (f a) (f b) = Λ a b) (x : QuantumTorus R L u Λ) {b : L'}
     (hb : b ∉ Set.range f) :
@@ -127,13 +131,13 @@ theorem toAlgHom_mapLatticeEquiv (e : L ≃+ L') (he : ∀ a b, Λ' (e a) (e b) 
     (mapLatticeEquiv u e he).toAlgHom = mapLattice u e.toAddMonoidHom he :=
   (rfl)
 
-/-- The lattice equivalence sends the normalized monomial `z^a` to `z^(e a)`. -/
+/-- The lattice equivalence sends the normalized monomial $`z^a` to $`z^{e a}`. -/
 @[simp]
 theorem mapLatticeEquiv_monomial (e : L ≃+ L') (he : ∀ a b, Λ' (e a) (e b) = Λ a b) (a : L) :
     mapLatticeEquiv u e he (monomial u Λ a) = monomial u Λ' (e a) :=
   mapLattice_monomial u e.toAddMonoidHom he a
 
-/-- The inverse lattice equivalence sends the normalized monomial `z^b` to `z^(e⁻¹ b)`. -/
+/-- The inverse lattice equivalence sends the normalized monomial $`z^b` to $`z^{e^{-1} b}`. -/
 @[simp]
 theorem mapLatticeEquiv_symm_monomial (e : L ≃+ L') (he : ∀ a b, Λ' (e a) (e b) = Λ a b)
     (b : L') :
@@ -165,13 +169,13 @@ private noncomputable def mapAlgHom (Λ : LinearMap.BilinForm ℤ L) (φ : R →
     ← Units.map_val_zpow hφ (Λ a b)]
   rfl
 
-/-- A coefficient ring homomorphism sending `u` to `u'` induces a ring homomorphism on based
-quantum tori, acting coefficientwise in the normalized monomial basis. -/
+/-- A coefficient ring homomorphism sending {lean}`u` to {lean}`u'` induces a ring homomorphism on
+based quantum tori, acting coefficientwise in the normalized monomial basis. -/
 noncomputable def mapRingHom (Λ : LinearMap.BilinForm ℤ L) (φ : R →+* S) (hφ : φ (u : R) = u') :
     QuantumTorus R L u Λ →+* QuantumTorus S L u' Λ :=
   @AlgHom.toRingHom _ _ _ _ _ _ _ (coeffMapAlgebra φ u' Λ) (mapAlgHom Λ φ hφ)
 
-/-- The coefficient map preserves normalized monomials: `z^a ↦ z^a`. -/
+/-- The coefficient map preserves normalized monomials: $`z^a \mapsto z^a`. -/
 @[simp]
 theorem mapRingHom_monomial (Λ : LinearMap.BilinForm ℤ L) (φ : R →+* S) (hφ : φ (u : R) = u')
     (a : L) :
@@ -180,7 +184,7 @@ theorem mapRingHom_monomial (Λ : LinearMap.BilinForm ℤ L) (φ : R →+* S) (h
   unfold mapRingHom mapAlgHom
   exact lift_monomial (B := QuantumTorus S L u' Λ) (fun b ↦ monomial u' Λ b) _ _ a
 
-/-- The coefficient map applies `φ` to scalars. -/
+/-- The coefficient map applies {lean}`φ` to scalars. -/
 @[simp]
 theorem mapRingHom_algebraMap (Λ : LinearMap.BilinForm ℤ L) (φ : R →+* S) (hφ : φ (u : R) = u')
     (r : R) :
@@ -189,13 +193,13 @@ theorem mapRingHom_algebraMap (Λ : LinearMap.BilinForm ℤ L) (φ : R →+* S) 
   let _ : Algebra R (QuantumTorus S L u' Λ) := coeffMapAlgebra φ u' Λ
   exact (mapAlgHom Λ φ hφ).commutes r
 
-/-- Coefficient maps are `φ`-semilinear. -/
+/-- Coefficient maps are {lean}`φ`-semilinear. -/
 theorem mapRingHom_smul (Λ : LinearMap.BilinForm ℤ L) (φ : R →+* S) (hφ : φ (u : R) = u')
     (r : R) (x : QuantumTorus R L u Λ) :
     mapRingHom Λ φ hφ (r • x) = φ r • mapRingHom Λ φ hφ x := by
   rw [Algebra.smul_def, map_mul, mapRingHom_algebraMap, Algebra.smul_def]
 
-/-- The basis coefficients of `mapRingHom` are the images under `φ` of the input
+/-- The basis coefficients of {name}`mapRingHom` are the images under {lean}`φ` of the input
 coefficients. -/
 @[simp]
 theorem basis_repr_mapRingHom (Λ : LinearMap.BilinForm ℤ L) (φ : R →+* S) (hφ : φ (u : R) = u')
@@ -209,7 +213,8 @@ theorem basis_repr_mapRingHom (Λ : LinearMap.BilinForm ℤ L) (φ : R →+* S) 
     classical
     simp [mapRingHom_smul, Finsupp.single_apply, apply_ite φ]
 
-/-- The basis coordinates of `mapRingHom` are obtained by applying `φ` to each coordinate. -/
+/-- The basis coordinates of {name}`mapRingHom` are obtained by applying {lean}`φ` to each
+coordinate. -/
 theorem basis_repr_mapRingHom_eq_mapRange (Λ : LinearMap.BilinForm ℤ L) (φ : R →+* S)
     (hφ : φ (u : R) = u') (x : QuantumTorus R L u Λ) :
     (basis u' Λ).repr (mapRingHom Λ φ hφ x) =

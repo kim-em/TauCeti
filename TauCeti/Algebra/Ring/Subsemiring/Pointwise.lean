@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Ring.Action.ConjAct
 public import Mathlib.Algebra.Ring.Subsemiring.Pointwise
 
+set_option doc.verso true
+
 /-!
 # Pointwise conjugation actions on subsemirings
 

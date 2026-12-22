@@ -9,6 +9,8 @@ public import TauCeti.Algebra.PositiveDegrees.Grading
 public import TauCeti.Algebra.Category.ModuleCat.Tower.Quotient
 import TauCeti.Algebra.DirectSum.Internal
 
+set_option doc.verso true
+
 /-!
 # Degree completions as products of homogeneous pieces
 
@@ -18,19 +20,23 @@ reconstruct each quotient from an arbitrary family of homogeneous coefficients.
 Conversely, a coefficient of a
 compatible quotient family is read at any cutoff containing its degree.
 
-The construction uses Mathlib's internal direct-sum decomposition and the existing
-compatible-family limit `ModuleTower.lim` of the degree-submodule quotients. The
-submodule family is supplied with its identification with the degree submodules,
-so the comparison applies to existing completion carriers. No basis or finiteness
-assumption on the homogeneous modules is needed.
+The construction uses Mathlib's internal direct-sum decomposition and the existing compatible-family
+limit {name (full := TauCeti.ModuleTower.lim)}`ModuleTower.lim` of the degree-submodule quotients.
+The submodule family is supplied with its identification with the degree submodules, so the
+comparison applies to existing completion carriers. No basis or finiteness assumption on the
+homogeneous modules is needed.
 
-Adapted from `Mei/Algebra/PositiveDegrees/Completion.lean` in
+Adapted from [Mei/Algebra/PositiveDegrees/Completion.lean][Completion] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
 
 The component formulas for maps are adapted from
-`Mei/Algebra/PositiveDegrees/Naturality.lean` in the same repository, commit
-`bf3986029ff4d3eb4025d4067489511b0724374e` (Apache 2.0).
+the file Mei/Algebra/PositiveDegrees/Naturality.lean in the same repository, commit
+[bf3986029ff4d3eb4025d4067489511b0724374e][Mei-bf39860] (Apache 2.0).
+
+[Completion]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Algebra/PositiveDegrees/Completion.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
+[Mei-bf39860]: https://github.com/yuma-mizuno-lean/Mei/tree/bf3986029ff4d3eb4025d4067489511b0724374e
 -/
 
 public section
@@ -90,7 +96,7 @@ theorem quotient_ext {k : ℕ} {x y : (ModuleTower.quotients J hJ).obj (Opposite
   simpa only [quotientComponent_mk, decompose_sub, DirectSum.sub_apply,
     Submodule.coe_sub, sub_eq_zero] using he
 
-/-- The degree-`n` coefficient of a completed module element. -/
+/-- The degree-{lean}`n` coefficient of a completed module element. -/
 def completionComponent (n : N) : (ModuleTower.quotients J hJ).lim →ₗ[R] ℳ n :=
   (d.quotientComponent ℳ J hJ hJd (d.degree n).toNat n (Int.self_le_toNat _)).comp
     ((ModuleTower.quotients J hJ).limπ (d.degree n).toNat)
@@ -112,8 +118,8 @@ theorem completionComponent_of (n : N) (x : M) :
   rw [completionComponent, LinearMap.comp_apply, ModuleTower.limπ_apply,
     ModuleTower.coe_toLimQuotients_apply, quotientComponent_mk]
 
-/-- A completed element has order at least `k + 1` exactly when its coefficients
-through order `k` vanish. -/
+/-- A completed element has order at least $`k + 1` exactly when its coefficients
+through order {lean}`k` vanish. -/
 theorem mem_ker_limπ_iff (x : (ModuleTower.quotients J hJ).lim) (k : ℕ) :
     x ∈ LinearMap.ker ((ModuleTower.quotients J hJ).limπ k) ↔
       ∀ n, d.degree n ≤ k → d.completionComponent ℳ J hJ hJd n x = 0 := by
@@ -214,7 +220,7 @@ theorem completionComponent_completionEquivPi_symm (x : ∀ n, ℳ n) (n : N) :
     d.completionComponent ℳ J hJ hJd n ((d.completionEquivPi ℳ J hJ hJd hℳ).symm x) = x n :=
   d.completionComponent_piToCompletion ℳ J hJ hJd hℳ n x
 
-/-- At order `k`, the inverse product comparison is the class of the finite sum
+/-- At order {lean}`k`, the inverse product comparison is the class of the finite sum
 of coefficients in the degree cutoff. -/
 theorem projection_completionEquivPi_symm (x : ∀ n, ℳ n) (k : ℕ) :
     (ModuleTower.quotients J hJ).limπ k ((d.completionEquivPi ℳ J hJ hJd hℳ).symm x) =

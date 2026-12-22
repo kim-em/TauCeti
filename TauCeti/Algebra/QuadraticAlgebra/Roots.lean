@@ -11,22 +11,26 @@ public import TauCeti.Algebra.Ring.Semireal
 import Mathlib.RingTheory.Polynomial.Tower
 import TauCeti.Algebra.QuadraticAlgebra.Star
 import TauCeti.Data.Finset.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real and conjugate-pair root counts in a quadratic algebra
 
-Over an ordered field `R`, the distinct roots of a polynomial in
-`R[i] = QuadraticAlgebra R (-1) 0` with zero imaginary part correspond to its roots in `R`.
+Over an ordered field $`R`, the distinct roots of a polynomial in $`R[i]` (that is,
+{forward_lean}`QuadraticAlgebra R (-1) 0`) with zero imaginary part correspond to its roots in $`R`.
 Conjugation pairs roots in the lower and upper half planes. These correspondences preserve
-nonvanishing of another polynomial, giving the root counts used to compute the inertia of
-Hermite's matrix.
+nonvanishing of another polynomial, giving the root counts used to compute the inertia of Hermite's
+matrix.
 
 ## Main results
 
-* `Polynomial.card_filter_roots_map_im_eq_zero`: the real-root correspondence preserves counts.
-* `Polynomial.card_filter_roots_map_im_neg`: the lower and upper half plane counts agree.
-* `Polynomial.card_filter_roots_map_quadraticAlgebra`: the total count is the real-root count
-  plus twice the upper half plane count.
+* {forward}`Polynomial.card_filter_roots_map_im_eq_zero`: the real-root correspondence preserves
+  counts.
+* {forward}`Polynomial.card_filter_roots_map_im_neg`: the lower and upper half plane counts agree.
+* {forward}`Polynomial.card_filter_roots_map_quadraticAlgebra`: the total count is the real-root
+  count plus twice the upper half plane count.
 -/
 
 public section
@@ -37,8 +41,9 @@ namespace Polynomial
 
 variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- The number of distinct roots of `f` in `R[i]` with zero imaginary part at which `g` does not
-vanish equals the number of distinct roots of `f` in `R` at which `g` does not vanish. -/
+/-- The number of distinct roots of {lean}`f` in $`R[i]` with zero imaginary part at which {lean}`g`
+does not vanish equals the number of distinct roots of {lean}`f` in {lean}`R` at which {lean}`g`
+does not vanish. -/
 theorem card_filter_roots_map_im_eq_zero (f g : R[X]) :
     ((f.map (algebraMap R (QuadraticAlgebra R (-1) 0))).roots.toFinset.filter fun β ↦
         aeval β g ≠ 0 ∧ β.im = 0).card =
@@ -61,8 +66,9 @@ theorem card_filter_roots_map_im_eq_zero (f g : R[X]) :
     refine ⟨mem_aroots.2 ⟨hf, by rw [hι, hfa.eq_zero, map_zero]⟩, ?_, algebraMap_im a⟩
     rwa [hι, ne_eq, map_eq_zero_iff ι hinj]
 
-/-- The number of distinct roots of `f` in `R[i]` in the lower half plane at which `g` does not
-vanish equals the number of those in the upper half plane, since conjugation exchanges them. -/
+/-- The number of distinct roots of {lean}`f` in $`R[i]` in the lower half plane at which {lean}`g`
+does not vanish equals the number of those in the upper half plane, since conjugation exchanges
+them. -/
 theorem card_filter_roots_map_im_neg (f g : R[X]) :
     ((f.map (algebraMap R (QuadraticAlgebra R (-1) 0))).roots.toFinset.filter fun β ↦
         β.im < 0 ∧ aeval β g ≠ 0).card =
@@ -87,9 +93,10 @@ theorem card_filter_roots_map_im_neg (f g : R[X]) :
     obtain ⟨hroot', hg'⟩ := Finset.mem_filter.1 (hmem (Finset.mem_filter.2 ⟨hroot, hg⟩))
     exact ⟨hroot', by rwa [im_star, neg_lt_zero], hg'⟩
 
-/-- **Real and non-real roots.** The number of distinct roots of `f` in `R[i]` at which `g` does
-not vanish is the number of distinct roots `a` of `f` in `R` with `g(a) ≠ 0` plus twice the number
-of distinct roots `β` of `f` in `R[i]` with `Im β > 0` and `g(β) ≠ 0`. -/
+/-- *Real and non-real roots.* The number of distinct roots of {lean}`f` in $`R[i]` at which
+{lean}`g` does not vanish is the number of distinct roots $`a` of {lean}`f` in {lean}`R` with
+$`g(a) \ne 0` plus twice the number of distinct roots $`\beta` of {lean}`f` in $`R[i]` with
+$`\operatorname{Im} \beta > 0` and $`g(\beta) \ne 0`. -/
 theorem card_filter_roots_map_quadraticAlgebra (f g : R[X]) :
     ((f.map (algebraMap R (QuadraticAlgebra R (-1) 0))).roots.toFinset.filter fun β ↦
         aeval β g ≠ 0).card =

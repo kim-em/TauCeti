@@ -7,47 +7,52 @@ module
 
 public import Mathlib.Algebra.SkewPolynomial.Basic
 public import TauCeti.Algebra.Polynomial.AdditivePolynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted evaluation of skew polynomials
 
-Let `R` be a commutative ring and `p` a prime with `p = 0` in `R`. The ring `R{F}` of twisted
-polynomials is Mathlib's `SkewPolynomial R` for an action of `Multiplicative ℕ` on `R` whose
-generator acts by `a ↦ a ^ p`, so that `F * a = a ^ p * F`. Its element `f = ∑ aᵢ Fⁱ` acts on
-every commutative `R`-algebra `A` by the *twisted evaluation*
-`x ↦ ∑ aᵢ x ^ p ^ i`, and at the variable of `R[X]` it gives the one-variable `p`-polynomial
-`∑ aᵢ X ^ p ^ i`.
+Let $`R` be a commutative ring and $`p` a prime with $`p = 0` in $`R`. The ring $`R\{F\}` of twisted
+polynomials is Mathlib's {name}`SkewPolynomial` over $`R` for an action of {lean}`Multiplicative ℕ`
+on $`R` whose generator acts by $`a \mapsto a^p`, so that $`F \cdot a = a^p \cdot F`. Its element
+$`f = \sum a_i F^i` acts on every commutative $`R`-algebra $`A` by the _twisted evaluation_
+$`x \mapsto \sum a_i x^{p^i}`, and at the variable of $`R[X]` it gives the one-variable
+$`p`-polynomial $`\sum a_i X^{p^i}`.
 
-This file develops this evaluation. When `p = 0` in `A` the map `x ↦ f(x)` is additive, and the
-product of `R{F}` is composition: `(f * g)(x) = f(g(x))`. The evaluation at the variable is
-injective, and its image is the `R`-span of the powers `X ^ p ^ i`, which in turn are exactly the
-additive polynomials `f(X + Y) = f(X) + f(Y)`. This identifies `R{F}` with the additive polynomials
-in one variable, under addition and composition.
+This file develops this evaluation. When $`p = 0` in $`A` the map $`x \mapsto f(x)` is additive, and
+the product of $`R\{F\}` is composition: $`(f \cdot g)(x) = f(g(x))`. The evaluation at the variable
+is injective, and its image is the $`R`-span of the powers $`X^{p^i}`, which in turn are exactly the
+additive polynomials $`f(X + Y) = f(X) + f(Y)`. This identifies $`R\{F\}` with the additive
+polynomials in one variable, under addition and composition.
 
 ## Main definitions
 
-* `SkewPolynomial.twistedEval p f x`: the value `∑ aᵢ x ^ p ^ i` of `f = ∑ aᵢ Fⁱ` at `x`.
+* {forward}`SkewPolynomial.twistedEval` applied to $`p`, $`f` and $`x`: the value
+  $`\sum a_i x^{p^i}` of $`f = \sum a_i F^i` at $`x`.
 
 ## Main statements
 
-* `SkewPolynomial.twistedEval_add_right`: in an algebra in which `p = 0`,
-  `f(x + y) = f(x) + f(y)`.
-* `SkewPolynomial.twistedEval_mul`: the product of `R{F}` is composition,
-  `(f * g)(x) = f(g(x))`.
-* `SkewPolynomial.twistedEval_X_right_injective`: the evaluation at the variable of `R[X]` is
-  injective.
-* `SkewPolynomial.range_twistedEval_X_right`: its image is the span of the powers `X ^ p ^ i`.
-* `SkewPolynomial.twistedEval_mul_X_right`: the evaluation at the variable sends products to
-  composition of polynomials.
-* `Polynomial.aeval_C_X_add_Y_eq_iff_exists_twistedEval_X_right_eq`: when `p = 0` in `R`, the
-  additive polynomials in one variable are the twisted evaluations at the variable.
+* {forward}`SkewPolynomial.twistedEval_add_right`: in an algebra in which $`p = 0`,
+  $`f(x + y) = f(x) + f(y)`.
+* {forward}`SkewPolynomial.twistedEval_mul`: the product of $`R\{F\}` is composition,
+  $`(f \cdot g)(x) = f(g(x))`.
+* {forward}`SkewPolynomial.twistedEval_X_right_injective`: the evaluation at the variable of $`R[X]`
+  is injective.
+* {forward}`SkewPolynomial.range_twistedEval_X_right`: its image is the span of the powers
+  $`X^{p^i}`.
+* {forward}`SkewPolynomial.twistedEval_mul_X_right`: the evaluation at the variable sends products
+  to composition of polynomials.
+* {forward}`Polynomial.aeval_C_X_add_Y_eq_iff_exists_twistedEval_X_right_eq`: when $`p = 0` in $`R`,
+  the additive polynomials in one variable are the twisted evaluations at the variable.
 
 ## References
 
-* B. Conrad, *The structure of solvable groups over general fields*, Autour des schémas en
+* B. Conrad, _The structure of solvable groups over general fields_, Autour des schémas en
   groupes II, Panoramas et Synthèses 46 (2015), Exercise U.2.
-* J. S. Milne, *Algebraic Groups*, course notes iAG, version 2.00 (2015), Example 15.40.
-* P. Russell, *Forms of the affine line and its additive group*, Pacific J. Math. 32 (1970),
+* J. S. Milne, _Algebraic Groups_, course notes iAG, version 2.00 (2015), Example 15.40.
+* P. Russell, _Forms of the affine line and its additive group_, Pacific J. Math. 32 (1970),
   §2.
 -/
 
@@ -65,10 +70,10 @@ section Semiring
 variable {R A B : Type*} [CommSemiring R] [CommSemiring A] [Algebra R A] [CommSemiring B]
   [Algebra R B] (p : ℕ) {f g : SkewPolynomial R} {x : A}
 
-/-- The **twisted evaluation** of the skew polynomial `f = ∑ aᵢ Fⁱ` at an element `x` of a
-commutative `R`-algebra: the value `∑ aᵢ x ^ p ^ i`. When `F` acts on `R` by `a ↦ a ^ p` and
-`p = 0` in the algebra, the product of skew polynomials acts as the composition
-(`SkewPolynomial.twistedEval_mul`). -/
+/-- The *twisted evaluation* of the skew polynomial $`f = \sum a_i F^i` at an element {lean}`x` of a
+commutative {lean}`R`-algebra: the value $`\sum a_i x^{p^i}`. When $`F` acts on {lean}`R` by
+$`a \mapsto a^p` and $`p = 0` in the algebra, the product of skew polynomials acts as the
+composition ({forward}`SkewPolynomial.twistedEval_mul`). -/
 def twistedEval (f : SkewPolynomial R) (x : A) : A :=
   SkewMonoidAlgebra.liftNC (algebraMap R A : R →+ A) (fun n ↦ x ^ p ^ toAdd n) f
 
@@ -118,7 +123,7 @@ theorem twistedEval_one : twistedEval p (1 : SkewPolynomial R) x = x := by
 theorem twistedEval_X : twistedEval p (X : SkewPolynomial R) x = x ^ p := by
   rw [← monomial_one_one_eq_X, twistedEval_monomial, map_one, one_mul, pow_one]
 
-/-- The value of a twisted polynomial at `0` is `0`. -/
+/-- The value of a twisted polynomial at $`0` is $`0`. -/
 @[simp]
 theorem twistedEval_zero_right [NeZero p] : twistedEval p f (0 : A) = 0 := by
   simp [twistedEval_def, zero_pow (pow_ne_zero _ (NeZero.ne p))]
@@ -128,8 +133,8 @@ theorem twistedEval_algHom_apply (φ : A →ₐ[R] B) :
     twistedEval p f (φ x) = φ (twistedEval p f x) := by
   simp [twistedEval_def]
 
-/-- The polynomial `∑ aᵢ X ^ p ^ i` obtained by evaluating `f = ∑ aᵢ Fⁱ` at the variable of
-`R[X]` takes the value `∑ aᵢ x ^ p ^ i` at `x`. -/
+/-- The polynomial $`\sum a_i X^{p^i}` obtained by evaluating $`f = \sum a_i F^i` at the variable of
+$`R[X]` takes the value $`\sum a_i x^{p^i}` at {lean}`x`. -/
 @[simp]
 theorem aeval_twistedEval_X_right (x : A) :
     Polynomial.aeval x (twistedEval p f (Polynomial.X : R[X])) = twistedEval p f x := by
@@ -140,7 +145,8 @@ theorem twistedEval_X_right_eq_sum :
       ∑ n ∈ f.support, Polynomial.monomial (p ^ n) (f.coeff n) := by
   simp [twistedEval_def, Polynomial.C_mul_X_pow_eq_monomial]
 
-/-- The coefficient of `X ^ m` in `∑ aᵢ X ^ p ^ i` vanishes when `m` is not a power of `p`. -/
+/-- The coefficient of $`X^m` in $`\sum a_i X^{p^i}` vanishes when {lean}`m` is not a power of
+{lean}`p`. -/
 theorem coeff_twistedEval_X_right_eq_zero {m : ℕ} (hm : ∀ n, p ^ n ≠ m) :
     (twistedEval p f (Polynomial.X : R[X])).coeff m = 0 := by
   rw [twistedEval_X_right_eq_sum, Polynomial.finsetSum_coeff]
@@ -148,7 +154,7 @@ theorem coeff_twistedEval_X_right_eq_zero {m : ℕ} (hm : ∀ n, p ^ n ≠ m) :
     rw [Polynomial.coeff_monomial, Finsupp.single_apply, ite_eq_right_iff]
     exact fun h ↦ absurd h.symm (hm n)
 
-/-- The coefficient of `X ^ p ^ n` in `∑ aᵢ X ^ p ^ i` is `aₙ`. -/
+/-- The coefficient of $`X^{p^n}` in $`\sum a_i X^{p^i}` is $`a_n`. -/
 theorem coeff_twistedEval_X_right_pow (hp : 1 < p) (n : ℕ) :
     (twistedEval p f (Polynomial.X : R[X])).coeff (p ^ n) = f.coeff n := by
   rw [twistedEval_X_right_eq_sum, Polynomial.finsetSum_coeff]
@@ -158,8 +164,8 @@ theorem coeff_twistedEval_X_right_pow (hp : 1 < p) (n : ℕ) :
   · rfl
   · exact (notMem_support_iff.1 h).symm
 
-/-- **Twisted evaluation at the variable is injective.** For `p > 1`, the skew polynomial
-`∑ aᵢ Fⁱ` is determined by the polynomial `∑ aᵢ X ^ p ^ i`. -/
+/-- *Twisted evaluation at the variable is injective.* For $`p > 1`, the skew polynomial
+$`\sum a_i F^i` is determined by the polynomial $`\sum a_i X^{p^i}`. -/
 theorem twistedEval_X_right_injective (hp : 1 < p) :
     Function.Injective fun f : SkewPolynomial R ↦ twistedEval p f (Polynomial.X : R[X]) := by
   intro f g h
@@ -168,8 +174,8 @@ theorem twistedEval_X_right_injective (hp : 1 < p) :
   rw [← coeff_twistedEval_X_right_pow p hp, ← coeff_twistedEval_X_right_pow p hp]
   exact congrArg (fun q : R[X] ↦ q.coeff (p ^ n)) h
 
-/-- **The image of twisted evaluation at the variable.** The polynomials `∑ aᵢ X ^ p ^ i` are
-exactly the `R`-linear combinations of the powers `X ^ p ^ i`. -/
+/-- *The image of twisted evaluation at the variable.* The polynomials $`\sum a_i X^{p^i}` are
+exactly the {lean}`R`-linear combinations of the powers $`X^{p^i}`. -/
 theorem range_twistedEval_X_right :
     Set.range (fun f : SkewPolynomial R ↦ twistedEval p f (Polynomial.X : R[X])) =
       Submodule.span R (Set.range fun i ↦ (Polynomial.X : R[X]) ^ p ^ i) := by
@@ -202,8 +208,8 @@ variable [MulSemiringAction (Multiplicative ℕ) R]
 theorem twistedEval_X_pow (n : ℕ) : twistedEval p (X ^ n : SkewPolynomial R) x = x ^ p ^ n := by
   rw [← monomial_one_right_eq_X_pow, twistedEval_monomial, map_one, one_mul]
 
-/-- If the generator of `Multiplicative ℕ` acts on `R` by `a ↦ a ^ p`, the `n`-th iterate of the
-twist `φ` is `a ↦ a ^ p ^ n`. -/
+/-- If the generator of {lean}`Multiplicative ℕ` acts on {lean}`R` by $`a \mapsto a^p`, the
+{lean}`n`-th iterate of the twist {name}`φ` is $`a \mapsto a^{p^n}`. -/
 theorem φ_iterate_apply_eq_pow (hF : ∀ a : R, (ofAdd 1 : Multiplicative ℕ) • a = a ^ p)
     (n : ℕ) (b : R) : φ^[n] b = b ^ p ^ n := by
   have hφ : ⇑(φ : R →+* R) = (· ^ p) :=
@@ -215,8 +221,8 @@ end Action
 
 variable [Fact p.Prime]
 
-/-- **Twisted evaluation is additive in the point.** If `p` is a prime with `p = 0` in `A`, then
-`f(x + y) = f(x) + f(y)`. -/
+/-- *Twisted evaluation is additive in the point.* If {lean}`p` is a prime with $`p = 0` in
+{lean}`A`, then $`f(x + y) = f(x) + f(y)`. -/
 theorem twistedEval_add_right (hpA : (p : A) = 0) (f : SkewPolynomial R) (x y : A) :
     twistedEval p f (x + y) = twistedEval p f x + twistedEval p f y := by
   have hadd (n : ℕ) : (x + y) ^ p ^ n = x ^ p ^ n + y ^ p ^ n := by
@@ -226,8 +232,9 @@ theorem twistedEval_add_right (hpA : (p : A) = 0) (f : SkewPolynomial R) (x y : 
 
 variable [MulSemiringAction (Multiplicative ℕ) R]
 
-/-- **The product of twisted polynomials is composition.** If `F` acts on `R` by `a ↦ a ^ p`, so
-that `F * a = a ^ p * F`, and `p = 0` in `A`, then `(f * g)(x) = f(g(x))`. -/
+/-- *The product of twisted polynomials is composition.* If $`F` acts on {lean}`R` by
+$`a \mapsto a^p`, so that $`F \cdot a = a^p \cdot F`, and $`p = 0` in {lean}`A`, then
+$`(f \cdot g)(x) = f(g(x))`. -/
 theorem twistedEval_mul (hF : ∀ a : R, (ofAdd 1 : Multiplicative ℕ) • a = a ^ p)
     (hpA : (p : A) = 0) (f g : SkewPolynomial R) (x : A) :
     twistedEval p (f * g) x = twistedEval p f (twistedEval p g x) := by
@@ -248,9 +255,9 @@ theorem twistedEval_mul (hF : ∀ a : R, (ofAdd 1 : Multiplicative ℕ) • a = 
   | h0 => simp
   | ha n a f _ _ ihf => rw [add_mul, twistedEval_add, twistedEval_add, ihf, hmon]
 
-/-- **Twisted evaluation at the variable sends products to composition.** If `F` acts on `R` by
-`a ↦ a ^ p` and `p = 0` in `R`, the polynomial of `f * g` is the composite of those of `f` and
-`g`. -/
+/-- *Twisted evaluation at the variable sends products to composition.* If $`F` acts on {lean}`R` by
+$`a \mapsto a^p` and $`p = 0` in {lean}`R`, the polynomial of $`f \cdot g` is the composite of those
+of {lean}`f` and {lean}`g`. -/
 theorem twistedEval_mul_X_right (hF : ∀ a : R, (ofAdd 1 : Multiplicative ℕ) • a = a ^ p)
     (hpR : (p : R) = 0) (f g : SkewPolynomial R) :
     twistedEval p (f * g) (Polynomial.X : R[X]) =
@@ -283,10 +290,10 @@ open Bivariate
 
 variable {R : Type*} [CommRing R]
 
-/-- **The additive polynomials are the twisted evaluations.** If `p` is a prime with `p = 0` in
-`R`, a polynomial satisfies `f(X + Y) = f(X) + f(Y)` exactly when it is `∑ aᵢ X ^ p ^ i` for a
-skew polynomial `∑ aᵢ Fⁱ`, which is then unique
-(`SkewPolynomial.twistedEval_X_right_injective`). -/
+/-- *The additive polynomials are the twisted evaluations.* If {lean}`p` is a prime with $`p = 0` in
+{lean}`R`, a polynomial satisfies $`f(X + Y) = f(X) + f(Y)` exactly when it is $`\sum a_i X^{p^i}`
+for a skew polynomial $`\sum a_i F^i`, which is then unique
+({name}`SkewPolynomial.twistedEval_X_right_injective`). -/
 theorem aeval_C_X_add_Y_eq_iff_exists_twistedEval_X_right_eq (p : ℕ) [Fact p.Prime]
     (hR : (p : R) = 0) {f : R[X]} :
     aeval (C X + Y : R[X][Y]) f = C f + f.map C ↔

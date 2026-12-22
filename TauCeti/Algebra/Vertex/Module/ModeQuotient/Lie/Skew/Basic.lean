@@ -11,6 +11,8 @@ import TauCeti.RingTheory.Binomial.Convolution
 import TauCeti.Algebra.BigOperators.Finset.Range
 import TauCeti.Algebra.Vertex.Truncation
 
+set_option doc.verso true
+
 /-!
 # Skew symmetry of the quotient bracket
 

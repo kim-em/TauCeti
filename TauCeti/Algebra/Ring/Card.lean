@@ -13,41 +13,45 @@ import Mathlib.Algebra.Ring.Basic
 import Mathlib.Algebra.GroupWithZero.Basic
 import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.Tactic.Abel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cardinality of a ring
 
-A ring with four elements is a field as soon as it has an element `x` such that `x` and `1 - x`
-are units (`TauCeti.isField_of_natCard_eq_four`): its elements are then `0`, `1`, `x` and `1 - x`.
+A ring with four elements is a field as soon as it has an element $`x` such that $`x` and $`1 - x`
+are units ({forward}`TauCeti.isField_of_natCard_eq_four`): its elements are then $`0`, $`1`, $`x`
+and $`1 - x`.
 
-A nontrivial ring with a square root of `-1` and an element outside `{0, 1}` has at least four
-elements (`TauCeti.four_le_enatCard_of_sq_eq_neg_one`): if `-1 = 1` then `0, 1, x, x + 1` are
-distinct, and otherwise `0, 1, -1, i` are. Both hypotheses are needed: `𝔽₃` has no square root
-of `-1`, and `𝔽₂` has no element outside `{0, 1}`.
+A nontrivial ring with a square root of $`-1` and an element outside $`\{0, 1\}` has at least four
+elements ({forward}`TauCeti.four_le_enatCard_of_sq_eq_neg_one`): if $`-1 = 1` then $`0, 1, x, x + 1`
+are distinct, and otherwise $`0, 1, -1, i` are. Both hypotheses are needed: $`\mathbb{F}_3` has no
+square root of $`-1`, and $`\mathbb{F}_2` has no element outside $`\{0, 1\}`.
 
-A root of `t² - t + 1` in a nontrivial ring supplies such an element
-(`TauCeti.ne_zero_and_ne_one_of_sq_sub_add_one`).
+A root of $`t^2 - t + 1` in a nontrivial ring supplies such an element
+({forward}`TauCeti.ne_zero_and_ne_one_of_sq_sub_add_one`).
 
-Conversely, a ring without zero divisors and with at least four elements has a nonzero element
-whose square is not one (`TauCeti.exists_ne_zero_sq_ne_one_of_four_le_enatCard`), since only `1`
-and `-1` square to one. The rings `𝔽₂` and `𝔽₃` have no such element.
+Conversely, a ring without zero divisors and with at least four elements has a nonzero element whose
+square is not one ({forward}`TauCeti.exists_ne_zero_sq_ne_one_of_four_le_enatCard`), since only $`1`
+and $`-1` square to one. The rings $`\mathbb{F}_2` and $`\mathbb{F}_3` have no such element.
 
-A prime that does not divide `Nat.card R` of a nontrivial ring `R` is nonzero in `R`
-(`TauCeti.natCast_ne_zero_of_not_dvd_natCard`). In particular, `3 ≠ 0` in a ring whose order is
-two modulo three (`TauCeti.three_ne_zero_of_card_mod_three_eq_two`).
+A prime that does not divide {forward_lean}`Nat.card R` of a nontrivial ring $`R` is nonzero in $`R`
+({forward}`TauCeti.natCast_ne_zero_of_not_dvd_natCard`). In particular, $`3 \ne 0` in a ring whose
+order is two modulo three ({forward}`TauCeti.three_ne_zero_of_card_mod_three_eq_two`).
 -/
 
 public section
 
 namespace TauCeti
 
-/-- In a nontrivial ring, a root of `t² - t + 1` lies outside `{0, 1}`. -/
+/-- In a nontrivial ring, a root of $`t^2 - t + 1` lies outside $`\{0, 1\}`. -/
 theorem ne_zero_and_ne_one_of_sq_sub_add_one {R : Type*} [Ring R] [Nontrivial R] {ζ : R}
     (hζ : ζ ^ 2 - ζ + 1 = 0) : ζ ≠ 0 ∧ ζ ≠ 1 := by
   constructor <;> rintro rfl <;> simp at hζ
 
-/-- A ring with four elements is a field if it has an element `x` such that `x` and `1 - x` are
-units: its elements are then `0`, `1`, `x` and `1 - x`. -/
+/-- A ring with four elements is a field if it has an element {lean}`x` such that {lean}`x` and
+$`1 - x` are units: its elements are then $`0`, $`1`, {lean}`x` and $`1 - x`. -/
 theorem isField_of_natCard_eq_four {A : Type*} [Ring A] (hA : Nat.card A = 4) {x : A}
     (hx : IsUnit x) (hx1 : IsUnit (1 - x)) : IsField A := by
   classical
@@ -82,8 +86,8 @@ theorem isField_of_natCard_eq_four {A : Type*} [Ring A] (hA : Nat.card A = 4) {x
   · rcases hmem y with rfl | rfl | rfl | rfl
     exacts [absurd rfl hy, ⟨1, mul_one 1⟩, hx.exists_right_inv, hx1.exists_right_inv]
 
-/-- A nontrivial ring with a square root of `-1` and an element outside `{0, 1}` has at least four
-elements. -/
+/-- A nontrivial ring with a square root of $`-1` and an element outside $`\{0, 1\}` has at least
+four elements. -/
 theorem four_le_enatCard_of_sq_eq_neg_one {R : Type*} [Ring R] [Nontrivial R] {i x : R}
     (hi : i ^ 2 = -1) (hx0 : x ≠ 0) (hx1 : x ≠ 1) : 4 ≤ ENat.card R := by
   classical
@@ -105,8 +109,8 @@ theorem four_le_enatCard_of_sq_eq_neg_one {R : Type*} [Ring R] [Nontrivial R] {i
   exact_mod_cast this ▸ Finset.card_le_enatCard ({0, 1, a, b} : Finset R)
 
 /-- A ring without zero divisors and with at least four elements, finite or not, has a nonzero
-element whose square is not one: only `1` and `-1` square to one, so any element outside
-`{0, 1, -1}` works. -/
+element whose square is not one: only $`1` and $`-1` square to one, so any element outside
+$`\{0, 1, -1\}` works. -/
 theorem exists_ne_zero_sq_ne_one_of_four_le_enatCard {R : Type*} [Ring R] [NoZeroDivisors R]
     (hR : 4 ≤ ENat.card R) : ∃ a : R, a ≠ 0 ∧ a ^ 2 ≠ 1 := by
   classical
@@ -117,8 +121,9 @@ theorem exists_ne_zero_sq_ne_one_of_four_le_enatCard {R : Type*} [Ring R] [NoZer
 
 section NatCast
 
-/-- **A prime that does not divide `Nat.card R` of a nontrivial ring `R` is nonzero in it.** The
-hypothesis makes `R` finite, because `Nat.card R = 0` for an infinite `R`. -/
+/-- *A prime that does not divide {lean}`Nat.card R` of a nontrivial ring {lean}`R` is nonzero in
+it.* The hypothesis makes {lean}`R` finite, because {lean}`Nat.card R = 0` for an infinite
+{lean}`R`. -/
 theorem natCast_ne_zero_of_not_dvd_natCard {R : Type*} [NonAssocRing R] [Nontrivial R]
     {p : ℕ} (hp : p.Prime) (h : ¬p ∣ Nat.card R) : (p : R) ≠ 0 := by
   have : Finite R := Nat.finite_of_card_ne_zero fun h0 ↦ h (by rw [h0]; exact dvd_zero p)

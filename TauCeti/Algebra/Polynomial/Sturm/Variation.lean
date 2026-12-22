@@ -8,12 +8,14 @@ module
 public import Mathlib.Algebra.Polynomial.Sturm.Sequence
 public import TauCeti.Algebra.Polynomial.Sturm.Signs
 
+set_option doc.verso true
+
 /-!
 # Variations of a Sturm sequence at a point
 
 The variation of a signed Euclidean remainder sequence is the number used in
-Sturm's root-counting formula. Mathlib's `Polynomial.sturmSeq` supplies the
-sequence and `TauCeti.Sturm.signVariationsAt` counts its evaluated sign changes.
+Sturm's root-counting formula. Mathlib's {name}`Polynomial.sturmSeq` supplies the
+sequence and {name}`TauCeti.Sturm.signVariationsAt` counts its evaluated sign changes.
 At a zero of the nonzero second polynomial where the first is nonzero, the first and third
 values are opposite, so deleting the zero reveals exactly one sign change. This file
 records that local calculation alongside the sequence recurrence. The existing
@@ -21,8 +23,8 @@ empty-list and singleton variation lemmas supply the zero cases. The calculation
 any ordered field; it does not require real closedness.
 Negating both inputs or multiplying them by a polynomial nonzero at the
 evaluation point leaves the variation unchanged, while a common root makes it zero.
-The evaluated variation uses the existing `TauCeti.Sturm.signVariationsAt` API
-on `Polynomial.sturmSeq p q`.
+The evaluated variation uses the existing {name}`TauCeti.Sturm.signVariationsAt` API
+on {name}`Polynomial.sturmSeq` applied to $`p` and $`q`.
 -/
 
 public section

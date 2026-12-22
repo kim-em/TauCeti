@@ -12,13 +12,15 @@ import TauCeti.RepresentationTheory.Symmetric.YoungSubgroup.Distinguished
 import TauCeti.GroupTheory.Perm.Parabolic.Intersection
 import TauCeti.Algebra.Polynomial.Laurent.Units
 
+set_option doc.verso true
+
 /-!
 # The equal-shape row-column sandwich
 
-For a Young diagram `μ`, let `x` be the row symmetrizer in row-reading order and `y` the
-column antisymmetrizer in column-reading order. Write `d` for the permutation carrying
-column reading to row reading. Every product `x h y` is a scalar multiple of `x T_d y`.
-Its scalar is its PBW coordinate at `d`, since that coordinate of `x T_d y` is one.
+For a Young diagram $`\mu`, let $`x` be the row symmetrizer in row-reading order and $`y` the
+column antisymmetrizer in column-reading order. Write $`d` for the permutation carrying
+column reading to row reading. Every product $`x h y` is a scalar multiple of $`x T_d y`.
+Its scalar is its PBW coordinate at $`d`, since that coordinate of $`x T_d y` is one.
 
 This integral rank-one calculation is the sandwich input to the Specht submodule theorem.
 It holds over arbitrary commutative rings, even when the two Hecke roots coincide. The
@@ -28,9 +30,9 @@ integer or difference of eigenvalues is inverted in the resulting identity.
 
 ## References
 
-* R. Dipper and G. James, *Representations of Hecke algebras of general linear groups*,
+* R. Dipper and G. James, _Representations of Hecke algebras of general linear groups_,
   Proc. London Math. Soc. (3) 52 (1986), 20–52, Section 3.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Chapter 3.
 -/
 

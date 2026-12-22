@@ -7,18 +7,27 @@ module
 
 public import Mathlib.Algebra.Algebra.Opposite
 public import Mathlib.Algebra.Star.NonUnitalSubalgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Multiplicative opposites of `⋆`-algebra homomorphisms and `⋆`-subalgebras
+# Multiplicative opposites of $`\star`-algebra homomorphisms and $`\star`-subalgebras
 
-Applying `MulOpposite.op` on both domain and codomain reverses multiplication twice, inducing
-opposite equivalences on nonunital and unital `⋆`-algebra homomorphisms and nonunital
-`⋆`-subalgebras, mirroring `AlgHom.op` and `Subalgebra.op`:
+Applying {name}`MulOpposite.op` on both domain and codomain reverses multiplication twice, inducing
+opposite equivalences on nonunital and unital $`\star`-algebra homomorphisms and nonunital
+$`\star`-subalgebras, mirroring {name}`AlgHom.op` and
+{name (scope := "Mathlib.Algebra.Algebra.Subalgebra.MulOpposite")}`Subalgebra.op`:
 
-* `NonUnitalStarAlgHom.op`, `NonUnitalStarAlgHom.unop`: `(A →⋆ₙₐ[R] B) ≃ (Aᵐᵒᵖ →⋆ₙₐ[R] Bᵐᵒᵖ)`.
-* `StarAlgHom.op`, `StarAlgHom.unop`: `(A →⋆ₐ[R] B) ≃ (Aᵐᵒᵖ →⋆ₐ[R] Bᵐᵒᵖ)`.
-* `NonUnitalStarSubalgebra.op`, `NonUnitalStarSubalgebra.unop`, `NonUnitalStarSubalgebra.opEquiv`:
-  `NonUnitalStarSubalgebra R A ≃o NonUnitalStarSubalgebra R Aᵐᵒᵖ`.
+* {forward}`NonUnitalStarAlgHom.op`, {forward}`NonUnitalStarAlgHom.unop`: an equivalence between
+  nonunital $`\star`-algebra homomorphisms over $`R` from $`A` to $`B` and those from $`A^{mop}` to
+  $`B^{mop}`.
+* {forward}`StarAlgHom.op`, {forward}`StarAlgHom.unop`: an equivalence between unital
+  $`\star`-algebra homomorphisms over $`R` from $`A` to $`B` and those from $`A^{mop}` to
+  $`B^{mop}`.
+* {forward}`NonUnitalStarSubalgebra.op`, {forward}`NonUnitalStarSubalgebra.unop`,
+  {forward}`NonUnitalStarSubalgebra.opEquiv`: an order isomorphism between the nonunital
+  $`\star`-subalgebras over $`R` of $`A` and those of $`A^{mop}`.
 -/
 
 public section
@@ -30,7 +39,8 @@ namespace NonUnitalStarAlgHom
 variable {R A B : Type*} [Monoid R] [NonUnitalNonAssocSemiring A] [DistribMulAction R A] [Star A]
   [NonUnitalNonAssocSemiring B] [DistribMulAction R B] [Star B]
 
-/-- A nonunital `⋆`-algebra homomorphism `A →⋆ₙₐ[R] B` equivalently gives `Aᵐᵒᵖ →⋆ₙₐ[R] Bᵐᵒᵖ`. -/
+/-- A nonunital $`\star`-algebra homomorphism {lean}`A →⋆ₙₐ[R] B` equivalently gives
+{lean}`Aᵐᵒᵖ →⋆ₙₐ[R] Bᵐᵒᵖ`. -/
 protected def op : (A →⋆ₙₐ[R] B) ≃ (Aᵐᵒᵖ →⋆ₙₐ[R] Bᵐᵒᵖ) where
   toFun f :=
     { toFun a := op (f a.unop), map_smul' _ _ := unop_injective (by simp),
@@ -43,7 +53,7 @@ protected def op : (A →⋆ₙₐ[R] B) ≃ (Aᵐᵒᵖ →⋆ₙₐ[R] Bᵐᵒ
   left_inv _ := by ext; rfl
   right_inv _ := by ext; rfl
 
-/-- The unopposite of a nonunital `⋆`-algebra homomorphism `Aᵐᵒᵖ →⋆ₙₐ[R] Bᵐᵒᵖ`. -/
+/-- The unopposite of a nonunital $`\star`-algebra homomorphism {lean}`Aᵐᵒᵖ →⋆ₙₐ[R] Bᵐᵒᵖ`. -/
 abbrev unop : (Aᵐᵒᵖ →⋆ₙₐ[R] Bᵐᵒᵖ) ≃ (A →⋆ₙₐ[R] B) := NonUnitalStarAlgHom.op.symm
 
 @[simp] theorem op_apply_apply (f : A →⋆ₙₐ[R] B) (a : Aᵐᵒᵖ) : f.op a = op (f a.unop) := (rfl)
@@ -68,14 +78,15 @@ namespace StarAlgHom
 variable {R A B : Type*} [CommSemiring R] [Semiring A] [Algebra R A] [Star A]
   [Semiring B] [Algebra R B] [Star B]
 
-/-- A unital `⋆`-algebra homomorphism `A →⋆ₐ[R] B` equivalently gives `Aᵐᵒᵖ →⋆ₐ[R] Bᵐᵒᵖ`. -/
+/-- A unital $`\star`-algebra homomorphism {lean}`A →⋆ₐ[R] B` equivalently gives
+{lean}`Aᵐᵒᵖ →⋆ₐ[R] Bᵐᵒᵖ`. -/
 protected def op : (A →⋆ₐ[R] B) ≃ (Aᵐᵒᵖ →⋆ₐ[R] Bᵐᵒᵖ) where
   toFun f := { f.toAlgHom.op with map_star' _ := unop_injective <| by simp [map_star] }
   invFun f := { f.toAlgHom.unop with map_star' _ := by simp [op_star, map_star] }
   left_inv _ := by ext; rfl
   right_inv _ := by ext; rfl
 
-/-- The unopposite of a unital `⋆`-algebra homomorphism `Aᵐᵒᵖ →⋆ₐ[R] Bᵐᵒᵖ`. -/
+/-- The unopposite of a unital $`\star`-algebra homomorphism {lean}`Aᵐᵒᵖ →⋆ₐ[R] Bᵐᵒᵖ`. -/
 abbrev unop : (Aᵐᵒᵖ →⋆ₐ[R] Bᵐᵒᵖ) ≃ (A →⋆ₐ[R] B) := StarAlgHom.op.symm
 
 @[simp] theorem op_apply_apply (f : A →⋆ₐ[R] B) (a : Aᵐᵒᵖ) : f.op a = op (f a.unop) := (rfl)
@@ -104,13 +115,16 @@ namespace NonUnitalStarSubalgebra
 
 variable {R A : Type*} [CommSemiring R] [NonUnitalNonAssocSemiring A] [Module R A] [Star A]
 
-/-- Pull a nonunital `⋆`-subalgebra of `A` back along `MulOpposite.unop` to `Aᵐᵒᵖ`. -/
+/-- Pull a nonunital $`\star`-subalgebra of {lean}`A` back along {name}`MulOpposite.unop` to
+$`A^{mop}`.
+-/
 protected def op (S : NonUnitalStarSubalgebra R A) : NonUnitalStarSubalgebra R Aᵐᵒᵖ :=
   { carrier := MulOpposite.unop ⁻¹' (S : Set A), mul_mem' ha hb := S.mul_mem hb ha,
     zero_mem' := S.zero_mem, add_mem' := S.add_mem, smul_mem' c _ := S.smul_mem c,
     star_mem' := star_mem }
 
-/-- Pull a nonunital `⋆`-subalgebra of `Aᵐᵒᵖ` back along `MulOpposite.op` to `A`. -/
+/-- Pull a nonunital $`\star`-subalgebra of $`A^{mop}` back along {name}`MulOpposite.op` to
+{lean}`A`. -/
 protected def unop (S : NonUnitalStarSubalgebra R Aᵐᵒᵖ) : NonUnitalStarSubalgebra R A :=
   { carrier := MulOpposite.op ⁻¹' (S : Set Aᵐᵒᵖ), mul_mem' ha hb := S.mul_mem hb ha,
     zero_mem' := S.zero_mem, add_mem' := S.add_mem, smul_mem' c _ := S.smul_mem c,
@@ -134,7 +148,7 @@ theorem op_mem_op {S : NonUnitalStarSubalgebra R A} {x : A} : MulOpposite.op x �
 @[simp] theorem unop_le_unop_iff {S₁ S₂ : NonUnitalStarSubalgebra R Aᵐᵒᵖ} :
     S₁.unop ≤ S₂.unop ↔ S₁ ≤ S₂ := MulOpposite.unop_surjective.forall
 
-/-- Order isomorphism between nonunital `⋆`-subalgebras of `A` and of `Aᵐᵒᵖ`. -/
+/-- Order isomorphism between nonunital $`\star`-subalgebras of {lean}`A` and of $`A^{mop}`. -/
 def opEquiv : NonUnitalStarSubalgebra R A ≃o NonUnitalStarSubalgebra R Aᵐᵒᵖ :=
   { toFun := NonUnitalStarSubalgebra.op, invFun := NonUnitalStarSubalgebra.unop,
     left_inv := unop_op, right_inv := op_unop, map_rel_iff' := op_le_op_iff }

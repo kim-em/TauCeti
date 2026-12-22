@@ -9,31 +9,35 @@ public import TauCeti.Algebra.Vertex.NthProduct
 import TauCeti.Algebra.BigOperators.Finprod
 import TauCeti.Data.Int.PascalRecurrence
 import TauCeti.RingTheory.Binomial.PascalSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Field-level Borcherds identity
 
-For any two mutually local vertex operators `A` and `B` over an arbitrary commutative ring `R`
-(requiring neither `TauCeti.FormalVertexAxioms` nor `[HasUniqueDiv V]`), their `n`-th products
-`VertexOperator.nthProduct` satisfy the three-parameter **Borcherds identity**:
-`∑ᶠ i : ℕ, (m choose i) • ((A_{(n+i)} B)_{(m+r-i)}) v =`
-`∑ᶠ i : ℕ, (-1)ⁱ (n choose i) • (A_{(m+n-i)} (B_{(r+i)} v) - (-1)ⁿ B_{(n+r-i)} (A_{(m+i)} v))`.
+For any two mutually local vertex operators $`A` and $`B` over an arbitrary commutative ring $`R`
+(requiring neither {name (scope := "TauCeti.Algebra.Vertex.Axioms")}`TauCeti.FormalVertexAxioms` nor
+a {name}`HasUniqueDiv` instance on $`V`), their $`n`-th products {name}`VertexOperator.nthProduct`
+satisfy the three-parameter *Borcherds identity*:
+$`\sum_{i \in \mathbb{N}} \binom{m}{i} \cdot \left(A_{(n+i)} B\right)_{(m+r-i)}(v) =`
+$`\sum_{i \in \mathbb{N}} (-1)^i \binom{n}{i} \cdot \left(A_{(m+n-i)}(B_{(r+i)}(v)) - (-1)^n B_{(n+r-i)}(A_{(m+i)}(v))\right)`.
 
-The proof follows from the Pascal recurrence on `(m, n, r)` via
-`TauCeti.eq_zero_of_pascal_recurrence`, with the `m = 0` iterate formula
-(`VertexOperator.ncoeff_nthProduct_apply_eq_finsum`) and the `n = 0` commutator formula
-(`VertexOperator.IsLocalOfOrder.lie_ncoeff_eq_sum_nthProduct`) as base cases.
+The proof follows from the Pascal recurrence on $`(m, n, r)` via
+{name}`TauCeti.eq_zero_of_pascal_recurrence`, with the $`m = 0` iterate formula
+({name}`VertexOperator.ncoeff_nthProduct_apply_eq_finsum`) and the $`n = 0` commutator formula
+({name}`VertexOperator.IsLocalOfOrder.lie_ncoeff_eq_sum_nthProduct`) as base cases.
 
 ## Main results
 
-* `VertexOperator.IsLocalOfOrder.borcherds_finsum`: the field-level Borcherds identity in
-  `finsum` form over any commutative ring.
+* {forward}`VertexOperator.IsLocalOfOrder.borcherds_finsum`: the field-level Borcherds identity in
+  {name}`finsum` form over any commutative ring.
 
 ## References
 
-* H. Li, *Local systems of vertex operators, vertex superalgebras and modules*, J. Pure Appl.
+* H. Li, _Local systems of vertex operators, vertex superalgebras and modules_, J. Pure Appl.
   Algebra 109 (1996), 143–195, §2.
-* V. Kac, *Vertex Algebras for Beginners*, 2nd ed., §4.8.
+* V. Kac, _Vertex Algebras for Beginners_, 2nd ed., §4.8.
 -/
 
 public section
@@ -195,10 +199,12 @@ private theorem borcherds_eq {A B : VertexOperator R V} {N : ℕ}
         simp only [zero_add, LinearMap.smul_apply, borcherdsLHSTerm]
     simpa [borcherdsRHSTerm₁, borcherdsRHSTerm₂, Ring.lie_def, mul_apply_eq_comp] using hL
 
-/-- **Field-level Borcherds identity** in `finsum` form, over any commutative ring: for mutually
-local fields `A, B` (local of order `N`), any `v : V`, and all integers `m, n, r : ℤ`,
-`∑ᶠ i : ℕ, (m choose i) ((A_{(n+i)} B)_{(m+r-i)}) v =`
-`∑ᶠ i : ℕ, (-1)ⁱ (n choose i) (A₍ₘ₊ₙ₋ᵢ₎ (B₍ᵣ₊ᵢ₎ v) - (-1)ⁿ B₍ₙ₊ᵣ₋ᵢ₎ (A₍ₘ₊ᵢ₎ v))`. -/
+/-- *Field-level Borcherds identity* in {name}`finsum` form, over any commutative ring: for mutually
+local fields $`A, B` (local of order {lean}`N`), any $`v : V`, and all integers
+$`m, n, r : \mathbb{Z}`,
+$`\sum_{i \in \mathbb{N}} \binom{m}{i} \left(A_{(n+i)} B\right)_{(m+r-i)}(v) =`
+$`\sum_{i \in \mathbb{N}} (-1)^i \binom{n}{i} \left(A_{(m+n-i)}(B_{(r+i)}(v)) - (-1)^n B_{(n+r-i)}(A_{(m+i)}(v))\right)`.
+-/
 theorem IsLocalOfOrder.borcherds_finsum {A B : VertexOperator R V} {N : ℕ}
     (h : A.IsLocalOfOrder B N) (v : V) (m n r : ℤ) :
     (∑ᶠ i : ℕ, Ring.choose m i • ((nthProduct (n + i) A B)[[m + r - i]]) v) =

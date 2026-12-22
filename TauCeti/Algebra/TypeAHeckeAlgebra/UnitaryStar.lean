@@ -8,43 +8,51 @@ module
 public import Mathlib.Algebra.Star.Subalgebra
 public import TauCeti.Algebra.Star.Unitary.Basic
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Complement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unit-circle involution on the infinite type-A Hecke algebra
 
-For a unitary unit parameter `q` in a commutative star ring, so `star q = q⁻¹` (for example a
-complex number of modulus one), the type-A Hecke algebra has an involution sending every
-generator `T i` to its inverse `T i - (q - q⁻¹)` and conjugating scalars. The construction
+For a unitary unit parameter $`q` in a commutative star ring, so
+$`\operatorname{star}(q) = q^{-1}` (for example a complex number of modulus one), the type-A
+Hecke algebra has an involution sending every generator $`T_i` to its inverse
+$`T_i - (q - q^{-1})` and conjugating scalars. The construction
 descends to the relation quotient: the inverses satisfy the quadratic relation with the
-conjugated parameter `q⁻¹ - q`, and the reversed braid and distant-commutation relations, in
+conjugated parameter $`q^{-1} - q`, and the reversed braid and distant-commutation relations, in
 the opposite algebra.
 
-In this fiber every generator, every rescaled generator `q • T i`, and the image of every braid
-are unitary. Finite stages are invariant under the involution, and strand shifts, the
+In this fiber every generator, every rescaled generator $`q \cdot T_i`, and the image of every
+braid are unitary. Finite stages are invariant under the involution, and strand shifts, the
 complement automorphism and the index/sign characters commute with it. This is the algebraic
 star structure on which positive traces at unit-circle parameters are stated; no positivity or
-C*-completion is asserted.
+C\*-completion is asserted.
 
-The real-parameter involution of `TauCeti.Algebra.TypeAHeckeAlgebra.Star`, in which the
-generators are self-adjoint, is a different structure on a different parameter fiber. The two
-fibers meet only where `q = q⁻¹`; there `T i⁻¹ = T i`, so both involutions fix the generators
-and agree. To keep the two APIs apart, the declarations here live in the namespace
-`TauCeti.InfiniteTypeAHeckeAlgebra.UnitCircle`.
+The real-parameter involution of {module -checked}`TauCeti.Algebra.TypeAHeckeAlgebra.Star`, in which
+the generators are self-adjoint, is a different structure on a different parameter fiber. The two
+fibers meet only where $`q = q^{-1}`; there $`T_i^{-1} = T_i`, so both involutions fix the
+generators and agree. To keep the two APIs apart, the declarations here live in the namespace
+{forward}`TauCeti.InfiniteTypeAHeckeAlgebra.UnitCircle`.
 
 ## Main definitions and results
 
-* `UnitCircle.instStarRing`: the unit-circle star ring structure, for `Fact (q ∈ unitary R)`.
-* `UnitCircle.star_T`: the involution sends `T i` to its inverse.
-* `UnitCircle.T_mem_unitary`, `UnitCircle.braidHom_mem_unitary`: generators and braid images
-  are unitary.
-* `UnitCircle.map_star_iff`: the star-algebra universal property, in terms of unitary images
-  of the generators.
+* {forward (full := TauCeti.InfiniteTypeAHeckeAlgebra.UnitCircle.instStarRing)}`UnitCircle.instStarRing`:
+  the unit-circle star ring structure, given a {name}`Fact` instance for
+  $`q \in \operatorname{unitary}(R)`.
+* {forward (full := TauCeti.InfiniteTypeAHeckeAlgebra.UnitCircle.star_T)}`UnitCircle.star_T`:
+  the involution sends $`T_i` to its inverse.
+* {forward (full := TauCeti.InfiniteTypeAHeckeAlgebra.UnitCircle.T_mem_unitary)}`UnitCircle.T_mem_unitary`,
+  {forward (full := TauCeti.InfiniteTypeAHeckeAlgebra.UnitCircle.braidHom_mem_unitary)}`UnitCircle.braidHom_mem_unitary`:
+  generators and braid images are unitary.
+* {forward (full := TauCeti.InfiniteTypeAHeckeAlgebra.UnitCircle.map_star_iff)}`UnitCircle.map_star_iff`:
+  the star-algebra universal property, in terms of unitary images of the generators.
 
 ## References
 
-* V. F. R. Jones, *Hecke algebra representations of braid groups and link polynomials*,
+* V. F. R. Jones, _Hecke algebra representations of braid groups and link polynomials_,
   Ann. of Math. 126 (1987), 335–388, Sections 4 and 11.
-* H. Wenzl, *Hecke algebras of type A_n and subfactors*, Invent. Math. 92 (1988),
+* H. Wenzl, _Hecke algebras of type $`A_n` and subfactors_, Invent. Math. 92 (1988),
   349–383, Section 3 (the unit-circle parameters).
 -/
 
@@ -99,7 +107,8 @@ private theorem conjugateInverse_involutive (x : InfiniteTypeAHeckeAlgebra R q) 
   | mul x y _ _ hx hy => simp [map_mul, hx, hy]
 
 /-- The unit-circle star ring structure: each generator is sent to its inverse and scalars are
-conjugated. Requires `Fact (q ∈ unitary R)`, i.e. a unitary (e.g. modulus-one) parameter. -/
+conjugated. Requires {lean}`Fact ((q : R) ∈ unitary R)`, i.e. a unitary (e.g. modulus-one)
+parameter. -/
 @[no_expose]
 instance instStarRing : StarRing (InfiniteTypeAHeckeAlgebra R q) where
   star x := unop (conjugateInverse x)
@@ -131,12 +140,12 @@ theorem T_mem_unitary (i : ℕ) : T q i ∈ unitary (InfiniteTypeAHeckeAlgebra R
   Unitary.mem_iff.mpr ⟨by rw [star_T, ← val_unitT (q := q) i, Units.inv_mul],
     by rw [star_T, ← val_unitT (q := q) i, Units.mul_inv]⟩
 
-/-- In the `g i = q • T i` convention, the rescaled generators are unitary as well. -/
+/-- In the $`g i = q \cdot T i` convention, the rescaled generators are unitary as well. -/
 theorem smul_T_mem_unitary (i : ℕ) :
     (q : R) • T q i ∈ unitary (InfiniteTypeAHeckeAlgebra R q) :=
   Unitary.smul_mem_of_mem hq.out (T_mem_unitary i)
 
-/-- The braid representation is unitary in the unit-circle convention: every braid on `n`
+/-- The braid representation is unitary in the unit-circle convention: every braid on {lean}`n`
 strands is sent to a unitary element. -/
 theorem braidHom_mem_unitary {n : ℕ} (b : BraidGroup n) :
     (braidHom R q n b : InfiniteTypeAHeckeAlgebra R q) ∈
@@ -203,7 +212,8 @@ theorem shift_star (k : ℕ) (x : InfiniteTypeAHeckeAlgebra R q) :
     shift R q k (star x) = star (shift R q k x) :=
   map_star_iff.mpr (fun i ↦ by simpa using T_mem_unitary (i + k)) x
 
-/-- The complement automorphism `T i ↦ -T i⁻¹` commutes with the unit-circle involution. -/
+/-- The complement automorphism $`T i \mapsto -T i^{-1}` commutes with the unit-circle involution.
+-/
 @[simp]
 theorem complementEquiv_star (x : InfiniteTypeAHeckeAlgebra R q) :
     complementEquiv q (star x) = star (complementEquiv q x) :=
@@ -212,13 +222,14 @@ theorem complementEquiv_star (x : InfiniteTypeAHeckeAlgebra R q) :
       Unitary.coe_neg, Unitary.coe_star] using
       (-star ⟨T q i, T_mem_unitary i⟩ : unitary (InfiniteTypeAHeckeAlgebra R q)).prop) x
 
-/-- The scalar character sending every generator to `q` preserves the unit-circle involution. -/
+/-- The scalar character sending every generator to {lean}`q` preserves the unit-circle involution.
+-/
 @[simp]
 theorem indexCharacter_star (x : InfiniteTypeAHeckeAlgebra R q) :
     indexCharacter R q (star x) = star (indexCharacter R q x) :=
   map_star_iff.mpr (fun i ↦ by simpa using hq.out) x
 
-/-- The scalar character sending every generator to `-q⁻¹` preserves the unit-circle
+/-- The scalar character sending every generator to $`-q^{-1}` preserves the unit-circle
 involution. -/
 @[simp]
 theorem signCharacter_star (x : InfiniteTypeAHeckeAlgebra R q) :

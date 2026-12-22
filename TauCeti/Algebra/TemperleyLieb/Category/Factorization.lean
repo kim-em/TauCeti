@@ -7,24 +7,27 @@ module
 
 public import TauCeti.Algebra.TemperleyLieb.Category
 public import TauCeti.Combinatorics.PlanarMatching.Factorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Glued diagrams in the linear Temperley–Lieb category
 
-A planar matching of `n + m` points glued from half-diagrams `t` on `n` points and `s` on `m`
-points with `k` defects factors through its `k` through strands
-(`TauCeti.TLDiagram.mk_glue_id_comp_mk_id_glue`). This file reads that factorization in the
-linear Temperley–Lieb category `TauCeti.TLCat R δ`.
+A planar matching of $`n + m` points glued from half-diagrams $`t` on $`n` points and $`s` on $`m`
+points with $`k` defects factors through its $`k` through strands
+({name}`TauCeti.TLDiagram.mk_glue_id_comp_mk_id_glue`). This file reads that factorization in the
+linear Temperley–Lieb category {forward_lean}`TauCeti.TLCat R δ`.
 
 ## Main results
 
-* `TauCeti.TLCat.diagBasis_glue_id_comp_diagBasis_id_glue`: the glued basis morphism is the
+* {forward}`TauCeti.TLCat.diagBasis_glue_id_comp_diagBasis_id_glue`: the glued basis morphism is the
   string-surjective basis morphism of the bottom half followed by the string-injective basis
   morphism of the top half.
-* `TauCeti.TLCat.diagBasis_glue_comp_linearize_map`: stacking a diagram on a glued basis morphism
-  keeps its bottom half when the through strands survive.
-* `TauCeti.TLCat.diagBasis_glue_comp_linearize_map_mem_span`: otherwise the stack lies in the
-  span of the diagrams with fewer through strands.
+* {forward}`TauCeti.TLCat.diagBasis_glue_comp_linearize_map`: stacking a diagram on a glued basis
+  morphism keeps its bottom half when the through strands survive.
+* {forward}`TauCeti.TLCat.diagBasis_glue_comp_linearize_map_mem_span`: otherwise the stack lies in
+  the span of the diagrams with fewer through strands.
 -/
 
 public section
@@ -39,8 +42,8 @@ namespace TLCat
 
 variable {R : Type u} [CommRing R] {δ : R} {n m p k : ℕ}
 
-/-- The basis morphism of a diagram glued from half-diagrams, stacked under a diagram `D`, is the
-linearized composite of the two diagrams. -/
+/-- The basis morphism of a diagram glued from half-diagrams, stacked under a diagram {lean}`D`, is
+the linearized composite of the two diagrams. -/
 private theorem diagBasis_glue_comp_linearize_map_eq (t : HalfDiagram n k) (s : HalfDiagram m k)
     (D : TLDiagram m p) :
     diagBasis (of n) (of m) (t.glue s) ≫
@@ -50,10 +53,11 @@ private theorem diagBasis_glue_comp_linearize_map_eq (t : HalfDiagram n k) (s : 
   rw [diagBasis_eq_linearize_map, ← Functor.map_comp]
   exact congrArg _ (TLDiagCat.hom_ext (TLDiagCat.diagram_comp _ _))
 
-/-- **Stacking on a glued diagram keeps its bottom half.** Let `t` and `s` be half-diagrams with
-`k` defects. If the reflection `s† : k → m` of `s` followed by the diagram `D : m → p` is
-`δ ^ e` times the reflection of a half-diagram `u`, then the diagram glued from `t` below and `s`
-above, followed by `D`, is `δ ^ e` times the diagram glued from `t` below and `u` above. -/
+/-- *Stacking on a glued diagram keeps its bottom half.* Let {lean}`t` and {lean}`s` be
+half-diagrams with {lean}`k` defects. If the reflection $`s^\dagger : k \to m` of {lean}`s` followed
+by the diagram $`D : m \to p` is $`\delta^e` times the reflection of a half-diagram {lean}`u`, then
+the diagram glued from {lean}`t` below and {lean}`s` above, followed by {lean}`D`, is $`\delta^e`
+times the diagram glued from {lean}`t` below and {lean}`u` above. -/
 theorem diagBasis_glue_comp_linearize_map (t : HalfDiagram n k) (s : HalfDiagram m k)
     {D : TLDiagram m p} {u : HalfDiagram p k} {e : ℕ}
     (h : (⟨(HalfDiagram.id k).glue s, 0⟩ : TLDiagram k m).comp D =
@@ -64,10 +68,11 @@ theorem diagBasis_glue_comp_linearize_map (t : HalfDiagram n k) (s : HalfDiagram
   rw [diagBasis_glue_comp_linearize_map_eq, ← TLDiagram.mk_glue_id_comp_mk_id_glue_zero t s,
     TLDiagram.comp_assoc, h, TLDiagram.mk_glue_id_comp_mk_id_glue, zero_add, linearize_map_mk]
 
-/-- **Stacking on a glued diagram lowers the through strands.** Let `t` and `s` be half-diagrams
-with `k` defects. If the reflection `s† : k → m` of `s` followed by the diagram `D : m → p` has
-fewer than `k` through strands, then the diagram glued from `t` below and `s` above, followed by
-`D`, lies in the span of the diagrams with fewer than `k` through strands. -/
+/-- *Stacking on a glued diagram lowers the through strands.* Let {lean}`t` and {lean}`s` be
+half-diagrams with {lean}`k` defects. If the reflection $`s^\dagger : k \to m` of {lean}`s` followed
+by the diagram $`D : m \to p` has fewer than {lean}`k` through strands, then the diagram glued from
+{lean}`t` below and {lean}`s` above, followed by {lean}`D`, lies in the span of the diagrams with
+fewer than {lean}`k` through strands. -/
 theorem diagBasis_glue_comp_linearize_map_mem_span (t : HalfDiagram n k) (s : HalfDiagram m k)
     {D : TLDiagram m p}
     (h : ((⟨(HalfDiagram.id k).glue s, 0⟩ : TLDiagram k m).comp D).through < k) :
@@ -85,8 +90,9 @@ theorem diagBasis_glue_comp_linearize_map_mem_span (t : HalfDiagram n k) (s : Ha
   refine (TLDiagram.through_eq_of_matching_eq ?_).trans_lt (hle.trans_lt h)
   rfl
 
-/-- The basis morphism glued from half-diagrams `B` below and `T` above is the string-surjective
-basis morphism with bottom half `B` followed by the string-injective one with top half `T`. -/
+/-- The basis morphism glued from half-diagrams {lean}`B` below and {lean}`T` above is the
+string-surjective basis morphism with bottom half {lean}`B` followed by the string-injective one
+with top half {lean}`T`. -/
 theorem diagBasis_glue_id_comp_diagBasis_id_glue (B : HalfDiagram n k) (T : HalfDiagram m k) :
     diagBasis (of n : TLCat R δ) (of k) (B.glue (HalfDiagram.id k)) ≫
         diagBasis (of k) (of m) ((HalfDiagram.id k).glue T) =

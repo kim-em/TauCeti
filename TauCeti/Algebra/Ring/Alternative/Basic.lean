@@ -9,46 +9,53 @@ public import Mathlib.Algebra.Ring.Associator
 public import Mathlib.Algebra.Ring.Subring.Basic
 import Mathlib.Tactic.Abel
 import TauCeti.Algebra.Ring.Associator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Alternative rings and the associative nucleus
 
-An **alternative ring** is a not necessarily associative ring satisfying the left and right
-alternative laws `x * x * y = x * (x * y)` and `y * x * x = y * (x * x)`. In any such ring,
-the associator `associator x y z = x * y * z - x * (y * z)` is alternating: it vanishes whenever
-two of its arguments coincide and changes sign when two arguments are swapped.
+An *alternative ring* is a not necessarily associative ring satisfying the left and right
+alternative laws $`x \cdot x \cdot y = x \cdot (x \cdot y)` and
+$`y \cdot x \cdot x = y \cdot (x \cdot x)`. In any such ring, the associator
+$`\operatorname{associator}(x, y, z) = x \cdot y \cdot z - x \cdot (y \cdot z)` is alternating: it
+vanishes whenever two of its arguments coincide and changes sign when two arguments are swapped.
 
 This file provides the basic definitions and identities for alternative rings and the associative
 nucleus of a magma or non-associative ring.
 
 ## Main definitions
 
-* `TauCeti.AlternativeLaws`: the left and right alternative laws `x * x * y = x * (x * y)` and
-  `y * x * x = y * (x * x)`.
-* `TauCeti.associativeNucleus`: the set of elements `n` that associate with every pair of
+* {forward}`TauCeti.AlternativeLaws`: the left and right alternative laws
+  $`x \cdot x \cdot y = x \cdot (x \cdot y)` and $`y \cdot x \cdot x = y \cdot (x \cdot x)`.
+* {forward}`TauCeti.associativeNucleus`: the set of elements $`n` that associate with every pair of
   elements in all three positions.
-* `TauCeti.associativeNucleusSubring`: the associative nucleus as a bundled `Subring R`.
+* {forward}`TauCeti.associativeNucleusSubring`: the associative nucleus as a bundled {name}`Subring`
+  of $`R`.
 
 ## Main results
 
-* `TauCeti.AlternativeLaws.associator_swap_left`, `TauCeti.AlternativeLaws.associator_swap_right`,
-  `TauCeti.AlternativeLaws.associator_self_outer`, `TauCeti.AlternativeLaws.flexible`,
-  `TauCeti.AlternativeLaws.associator_rev`, `TauCeti.AlternativeLaws.associator_cyclic`:
-  alternating properties of the associator and the flexible law in an alternative ring.
-* `TauCeti.AlternativeLaws.associator_self_mul_middle`,
-  `TauCeti.AlternativeLaws.associator_mul_middle_eq_zero_of_associator_eq_zero`,
-  `TauCeti.AlternativeLaws.mul_associator_add_associator_mul_middle_eq_zero`,
-  `TauCeti.AlternativeLaws.mul_associator_add_mul_associator_add_associator_mul_middle_eq_zero`:
+* {forward}`TauCeti.AlternativeLaws.associator_swap_left`,
+  {forward}`TauCeti.AlternativeLaws.associator_swap_right`,
+  {forward}`TauCeti.AlternativeLaws.associator_self_outer`,
+  {forward}`TauCeti.AlternativeLaws.flexible`, {forward}`TauCeti.AlternativeLaws.associator_rev`,
+  {forward}`TauCeti.AlternativeLaws.associator_cyclic`: alternating properties of the associator and
+  the flexible law in an alternative ring.
+* {forward}`TauCeti.AlternativeLaws.associator_self_mul_middle`,
+  {forward}`TauCeti.AlternativeLaws.associator_mul_middle_eq_zero_of_associator_eq_zero`,
+  {forward}`TauCeti.AlternativeLaws.mul_associator_add_associator_mul_middle_eq_zero`,
+  {forward}`TauCeti.AlternativeLaws.mul_associator_add_mul_associator_add_associator_mul_middle_eq_zero`:
   linearization identities in an alternative ring.
-* `TauCeti.AlternativeLaws.associator_mul_left_outer_eq_zero_of_mem_associativeNucleus`,
-  `TauCeti.AlternativeLaws.associator_mul_right_outer_eq_zero_of_mem_associativeNucleus`,
-  `TauCeti.AlternativeLaws.associator_self_mul_middle_eq_zero_of_mem_associativeNucleus`:
+* {forward}`TauCeti.AlternativeLaws.associator_mul_left_outer_eq_zero_of_mem_associativeNucleus`,
+  {forward}`TauCeti.AlternativeLaws.associator_mul_right_outer_eq_zero_of_mem_associativeNucleus`,
+  {forward}`TauCeti.AlternativeLaws.associator_self_mul_middle_eq_zero_of_mem_associativeNucleus`:
   vanishing of associators pairing repeated elements with a product by the associative nucleus.
 
 ## References
 
-* T. Banakh, *Linear Geometry and Algebra*, arXiv:2506.14060v16, §30.2.
-* R. D. Schafer, *An Introduction to Nonassociative Algebras*, Academic Press (1966), Chapter III.
+* T. Banakh, _Linear Geometry and Algebra_, arXiv:2506.14060v16, §30.2.
+* R. D. Schafer, _An Introduction to Nonassociative Algebras_, Academic Press (1966), Chapter III.
 -/
 
 public section
@@ -57,51 +64,51 @@ namespace TauCeti
 
 /-! ### Alternative laws and the associative nucleus -/
 
-/-- A magma satisfies the **alternative laws** if `x * x * y = x * (x * y)` and
-`y * x * x = y * (x * x)` for all `x, y`. -/
+/-- A magma satisfies the *alternative laws* if $`x \cdot x \cdot y = x \cdot (x \cdot y)` and
+$`y \cdot x \cdot x = y \cdot (x \cdot x)` for all $`x, y`. -/
 def AlternativeLaws (R : Type*) [Mul R] : Prop :=
   ∀ x y : R, x * x * y = x * (x * y) ∧ y * x * x = y * (x * x)
 
-/-- Characterization of `AlternativeLaws`. -/
+/-- Characterization of {name}`AlternativeLaws`. -/
 theorem alternativeLaws_iff {R : Type*} [Mul R] :
     AlternativeLaws R ↔ ∀ x y : R, x * x * y = x * (x * y) ∧ y * x * x = y * (x * x) :=
   (Iff.rfl)
 
-/-- The **associative nucleus** of a magma `R` is the set of elements `n` that associate with
-every pair of elements of `R` in all three positions. -/
+/-- The *associative nucleus* of a magma {lean}`R` is the set of elements $`n` that associate with
+every pair of elements of {lean}`R` in all three positions. -/
 def associativeNucleus (R : Type*) [Mul R] : Set R :=
   {n | ∀ x y : R,
     n * x * y = n * (x * y) ∧ x * n * y = x * (n * y) ∧ x * y * n = x * (y * n)}
 
 section Nucleus
 
-/-- In a magma, `n` belongs to the associative nucleus iff it associates with every pair of
+/-- In a magma, {lean}`n` belongs to the associative nucleus iff it associates with every pair of
 elements in all three positions. -/
 theorem mem_associativeNucleus {R : Type*} [Mul R] {n : R} :
     n ∈ associativeNucleus R ↔
       ∀ x y : R, n * x * y = n * (x * y) ∧ x * n * y = x * (n * y) ∧ x * y * n = x * (y * n) :=
   (Iff.rfl)
 
-/-- In a non-unital non-associative ring, `n` belongs to the associative nucleus iff the
-associator vanishes whenever `n` appears in any of the three positions. -/
+/-- In a non-unital non-associative ring, {lean}`n` belongs to the associative nucleus iff the
+associator vanishes whenever {lean}`n` appears in any of the three positions. -/
 theorem mem_associativeNucleus_iff_associator {R : Type*} [NonUnitalNonAssocRing R] {n : R} :
     n ∈ associativeNucleus R ↔
       ∀ x y : R, associator n x y = 0 ∧ associator x n y = 0 ∧ associator x y n = 0 := by
   simp only [mem_associativeNucleus, associator_apply, sub_eq_zero]
 
-/-- `0` lies in the associative nucleus. -/
+/-- $`0` lies in the associative nucleus. -/
 @[simp]
 theorem zero_mem_associativeNucleus {R : Type*} [MulZeroClass R] :
     (0 : R) ∈ associativeNucleus R :=
   mem_associativeNucleus.2 fun x y => by simp
 
-/-- `1` lies in the associative nucleus. -/
+/-- $`1` lies in the associative nucleus. -/
 @[simp]
 theorem one_mem_associativeNucleus {R : Type*} [MulOneClass R] :
     (1 : R) ∈ associativeNucleus R :=
   mem_associativeNucleus.2 fun x y => by simp [one_mul, mul_one]
 
-/-- Scalar multiples of `1` lie in the associative nucleus. -/
+/-- Scalar multiples of $`1` lie in the associative nucleus. -/
 theorem smul_one_mem_associativeNucleus {R A : Type*} [SMul R A] [MulOneClass A]
     [IsScalarTower R A A] [SMulCommClass R A A] (r : R) :
     r • (1 : A) ∈ associativeNucleus A :=
@@ -139,7 +146,7 @@ theorem mul_mem_associativeNucleus {R : Type*} [Mul R] {m n : R}
     · rw [← (hm' x n).2.1, (hn' (x * m) y).2.1, (hm' x (n * y)).2.1, ← (hm' n y).1]
     · rw [← (hm' (x * y) n).2.1, (hm' x y).2.2, (hn' x (y * m)).2.2, (hm' y n).2.1]
 
-/-- The associative nucleus of a non-associative ring as a bundled `Subring`. -/
+/-- The associative nucleus of a non-associative ring as a bundled {name}`Subring`. -/
 def associativeNucleusSubring (R : Type*) [NonAssocRing R] : Subring R where
   carrier := associativeNucleus R
   zero_mem' := zero_mem_associativeNucleus
@@ -148,20 +155,20 @@ def associativeNucleusSubring (R : Type*) [NonAssocRing R] : Subring R where
   neg_mem' := neg_mem_associativeNucleus
   mul_mem' := mul_mem_associativeNucleus
 
-/-- The underlying set of `associativeNucleusSubring R` is `associativeNucleus R`. -/
+/-- The underlying set of {lean}`associativeNucleusSubring R` is {lean}`associativeNucleus R`. -/
 @[simp]
 theorem coe_associativeNucleusSubring {R : Type*} [NonAssocRing R] :
     (associativeNucleusSubring R : Set R) = associativeNucleus R :=
   (rfl)
 
-/-- Membership in `associativeNucleusSubring R` agrees with `associativeNucleus R`. -/
+/-- Membership in {lean}`associativeNucleusSubring R` agrees with {lean}`associativeNucleus R`. -/
 @[simp]
 theorem mem_associativeNucleusSubring {R : Type*} [NonAssocRing R] {n : R} :
     n ∈ associativeNucleusSubring R ↔ n ∈ associativeNucleus R :=
   (Iff.rfl)
 
 /-- Shifting an element of the associative nucleus across the middle multiplication of an
-associator: `associator x (y * n) z = associator x y (n * z)`. -/
+associator: {lean}`associator x (y * n) z = associator x y (n * z)`. -/
 theorem associator_mul_middle_of_mem_associativeNucleus {R : Type*} [NonUnitalNonAssocRing R]
     {n : R} (hn : n ∈ associativeNucleus R) (x y z : R) :
     associator x (y * n) z = associator x y (n * z) := by
@@ -211,7 +218,7 @@ theorem associator_self_outer (hR : AlternativeLaws R) (x y : R) :
     associator x y x = 0 := by
   rw [hR.associator_swap_right, hR.associator_self_left, neg_zero]
 
-/-- **The flexible law**: `x * y * x = x * (y * x)`. -/
+/-- *The flexible law*: $`x \cdot y \cdot x = x \cdot (y \cdot x)`. -/
 theorem flexible (hR : AlternativeLaws R) (x y : R) : x * y * x = x * (y * x) :=
   sub_eq_zero.1 (hR.associator_self_outer x y)
 
@@ -227,7 +234,7 @@ theorem associator_cyclic (hR : AlternativeLaws R) (x y z : R) :
   rw [hR.associator_swap_left y x z, hR.associator_swap_right y z x, neg_neg]
 
 /-- Left multiplication identity for the associator in an alternative ring:
-`associator a (a * b) d = associator (a * a) b d - a * associator a b d`. -/
+{lean}`associator a (a * b) d = associator (a * a) b d - a * associator a b d`. -/
 theorem associator_self_mul_middle (hR : AlternativeLaws R) (a b d : R) :
     associator a (a * b) d = associator (a * a) b d - a * associator a b d := by
   have hc := associator_cocycle a a b d
@@ -236,7 +243,7 @@ theorem associator_self_mul_middle (hR : AlternativeLaws R) (a b d : R) :
   rw [← hc]
   abel
 
-/-- **First linearization identity**: `a * associator b a d + associator a (b * a) d = 0`. -/
+/-- *First linearization identity*: {lean}`a * associator b a d + associator a (b * a) d = 0`. -/
 theorem mul_associator_add_associator_mul_middle_eq_zero (hR : AlternativeLaws R) (a b d : R) :
     a * associator b a d + associator a (b * a) d = 0 := by
   -- In `associator_cocycle a b a d`, `associator a b a = 0` by the flexible law; swapping `(a * b)`
@@ -257,16 +264,16 @@ theorem mul_associator_add_associator_mul_middle_eq_zero (hR : AlternativeLaws R
   simp only [h0, h1, h2, h3, h4, h5, h6, zero_mul, mul_neg]
   abel
 
-/-- From `mul_associator_add_associator_mul_middle_eq_zero`, if `associator s m d = 0` then
-`associator m (s * m) d = 0`. -/
+/-- From {name}`mul_associator_add_associator_mul_middle_eq_zero`, if {lean}`associator s m d = 0`
+then {lean}`associator m (s * m) d = 0`. -/
 theorem associator_mul_middle_eq_zero_of_associator_eq_zero (hR : AlternativeLaws R) {s m d : R}
     (h : associator s m d = 0) : associator m (s * m) d = 0 := by
   have hlin := hR.mul_associator_add_associator_mul_middle_eq_zero m s d
   rwa [h, mul_zero, zero_add] at hlin
 
-/-- **Second linearization identity**:
-`a * associator b c d + c * associator b a d + associator a (b * c) d + associator c (b * a) d = 0`,
-the linearization of `mul_associator_add_associator_mul_middle_eq_zero` in `a`. -/
+/-- *Second linearization identity*:
+{lean}`a * associator b c d + c * associator b a d + associator a (b * c) d + associator c (b * a) d = 0`,
+the linearization of {name}`mul_associator_add_associator_mul_middle_eq_zero` in {lean}`a`. -/
 theorem mul_associator_add_mul_associator_add_associator_mul_middle_eq_zero
     (hR : AlternativeLaws R) (a b c d : R) :
     a * associator b c d + c * associator b a d +
@@ -280,8 +287,8 @@ theorem mul_associator_add_mul_associator_add_associator_mul_middle_eq_zero
   rw [← h']
   abel
 
-/-- An element of the form `x * n` (`n` in the associative nucleus) in an alternative ring
-satisfies `associator (x * n) y x = 0`. -/
+/-- An element of the form $`x \cdot n` ({lean}`n` in the associative nucleus) in an alternative
+ring satisfies {lean}`associator (x * n) y x = 0`. -/
 theorem associator_mul_left_outer_eq_zero_of_mem_associativeNucleus
     (hR : AlternativeLaws R) {n : R}
     (hn : n ∈ associativeNucleus R) (x y : R) : associator (x * n) y x = 0 := by
@@ -290,16 +297,16 @@ theorem associator_mul_left_outer_eq_zero_of_mem_associativeNucleus
   rw [(hn y x).1, (hn x (y * x)).2.1, (hn x y).2.1, hR.associator_self_outer x (n * y)] at hc
   simpa using hc
 
-/-- An element of the form `n * x` (`n` in the associative nucleus) in an alternative ring
-satisfies `associator x y (n * x) = 0`. -/
+/-- An element of the form $`n \cdot x` ({lean}`n` in the associative nucleus) in an alternative
+ring satisfies {lean}`associator x y (n * x) = 0`. -/
 theorem associator_mul_right_outer_eq_zero_of_mem_associativeNucleus
     (hR : AlternativeLaws R) {n : R}
     (hn : n ∈ associativeNucleus R) (x y : R) : associator x y (n * x) = 0 :=
   (associator_mul_middle_of_mem_associativeNucleus hn x y x).symm.trans
     (hR.associator_self_outer x (y * n))
 
-/-- An element of the form `x * n` (`n` in the associative nucleus) in an alternative ring
-satisfies `associator x (x * n) y = 0`. -/
+/-- An element of the form $`x \cdot n` ({lean}`n` in the associative nucleus) in an alternative
+ring satisfies {lean}`associator x (x * n) y = 0`. -/
 theorem associator_self_mul_middle_eq_zero_of_mem_associativeNucleus
     (hR : AlternativeLaws R) {n : R}
     (hn : n ∈ associativeNucleus R) (x y : R) : associator x (x * n) y = 0 :=

@@ -7,26 +7,30 @@ module
 
 public import Mathlib.Data.Nat.Choose.Sum
 public import TauCeti.Algebra.Ring.Commutator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moving powers across powers under an additive shift
 
-If `a * x = x * (a + c)` and `c` commutes with `x`, then moving `a ^ m` across `x ^ n` accumulates
-`n` copies of the shift: `a ^ m * x ^ n = x ^ n * (a + n • c) ^ m`. When the shift is a central
-scalar `h` of an algebra, the binomial theorem expands the right-hand side in the ordered products
-`x ^ n * a ^ k`.
+If $`a \cdot x = x \cdot (a + c)` and $`c` commutes with $`x`, then moving $`a^m` across $`x^n`
+accumulates $`n` copies of the shift: $`a^m \cdot x^n = x^n \cdot (a + n \cdot c)^m`. When the shift
+is a central scalar $`h` of an algebra, the binomial theorem expands the right-hand side in the
+ordered products $`x^n \cdot a^k`.
 
 ## Main results
 
-* `TauCeti.Associative.pow_mul_pow_eq_pow_mul_add_nsmul_pow`: moving a power across a power.
-* `TauCeti.Associative.pow_mul_pow_eq_sum_smul`: the binomial expansion of `x ^ b * y ^ c` in
-  ordered products when `x * y = y * (x + h)` for a scalar `h`.
-* `TauCeti.Associative.pow_mul_eq_sum_of_mul_eq_add`: the binomial expansion for a sequence
+* {forward}`TauCeti.Associative.pow_mul_pow_eq_pow_mul_add_nsmul_pow`: moving a power across a
+  power.
+* {forward}`TauCeti.Associative.pow_mul_pow_eq_sum_smul`: the binomial expansion of $`x^b \cdot y^c`
+  in ordered products when $`x \cdot y = y \cdot (x + h)` for a scalar $`h`.
+* {forward}`TauCeti.Associative.pow_mul_eq_sum_of_mul_eq_add`: the binomial expansion for a sequence
   whose consecutive terms satisfy a commutation recurrence.
-* `TauCeti.Associative.pow_mul_pow_eq_sum_smul_of_mul_eq_add`: normal ordering for powers under
-  a central scalar commutator.
-* `TauCeti.Associative.pow_mul_pow_eq_sum_of_commutator_eq`: ordering powers under a central
-  commutator relation.
+* {forward}`TauCeti.Associative.pow_mul_pow_eq_sum_smul_of_mul_eq_add`: normal ordering for powers
+  under a central scalar commutator.
+* {forward}`TauCeti.Associative.pow_mul_pow_eq_sum_of_commutator_eq`: ordering powers under a
+  central commutator relation.
 -/
 
 open Finset
@@ -35,16 +39,17 @@ public section
 
 namespace TauCeti.Associative
 
-/-- **Moving a power across a power accumulates the additive shift.** If `a * x = x * (a + c)`
-and `c` commutes with `x`, then `a ^ m * x ^ n = x ^ n * (a + n • c) ^ m`. -/
+/-- *Moving a power across a power accumulates the additive shift.* If
+$`a \cdot x = x \cdot (a + c)` and {lean}`c` commutes with {lean}`x`, then
+$`a^m \cdot x^n = x^n \cdot (a + n \cdot c)^m`. -/
 theorem pow_mul_pow_eq_pow_mul_add_nsmul_pow {A : Type*} [Semiring A] {a x c : A}
     (h : a * x = x * (a + c)) (hc : Commute c x) (m n : ℕ) :
     a ^ m * x ^ n = x ^ n * (a + n • c) ^ m := by
   have hsc : SemiconjBy (x ^ n) (a + n • c) a := (mul_pow_eq_pow_mul_add_nsmul h hc n).symm
   exact (hsc.pow_right m).eq.symm
 
-/-- **Ordered expansion of `x ^ b y ^ c`.** If `x y = y (x + h)` in an `S`-algebra, then
-`x ^ b y ^ c` is the combination `∑ n ∈ [0, b], (b choose n) c ^ n h ^ n y ^ c x ^ (b - n)` of
+/-- *Ordered expansion of $`x^b y^c`.* If $`x y = y (x + h)` in an {lean}`S`-algebra, then
+$`x^b y^c` is the combination $`\sum_{n=0}^{b} \binom{b}{n} c^n h^n y^c x^{b-n}` of
 ordered products. -/
 theorem pow_mul_pow_eq_sum_smul {S A : Type*} [CommSemiring S] [Semiring A] [Algebra S A]
     {x y : A} {h : S} (hxy : x * y = y * (x + algebraMap S A h)) (b c : ℕ) :
@@ -60,8 +65,8 @@ theorem pow_mul_pow_eq_sum_smul {S A : Type*} [CommSemiring S] [Semiring A] [Alg
   congr 1
   ring
 
-/-- If left multiplication by `d` sends each `f i` to `f i * d + f (i + 1)`,
-then left multiplication of `f 0` by `d ^ n` has the corresponding binomial expansion. -/
+/-- If left multiplication by {lean}`d` sends each $`f(i)` to $`f(i) \cdot d + f(i + 1)`,
+then left multiplication of {lean}`f 0` by $`d^n` has the corresponding binomial expansion. -/
 theorem pow_mul_eq_sum_of_mul_eq_add {A : Type*} [Semiring A] {d : A} {f : ℕ → A}
     (h : ∀ i, d * f i = f i * d + f (i + 1)) (n : ℕ) :
     d ^ n * f 0 = ∑ ij ∈ antidiagonal n, n.choose ij.1 • (f ij.1 * d ^ ij.2) := by
@@ -77,11 +82,11 @@ theorem pow_mul_eq_sum_of_mul_eq_add {A : Type*} [Semiring A] {d : A} {f : ℕ �
       exact sum_congr rfl fun ij hij ↦ by
         rw [Nat.choose_symm_of_eq_add (mem_antidiagonal.1 hij).symm]
 
-/-- Normal ordering for powers under the Weyl relation `d * x = x * d + c • 1`.
-The coefficient at `i` is `n.choose i * m.descFactorial i` times the scalar `c ^ i`;
-the natural factor is also `n.choose i * m.choose i * i.factorial`.
-Taking `c = π⁻¹` gives the formula in Kedlaya, *Fourier transforms and p-adic Weil II*,
-Lemma 4.1.2, without a condition on the powers of `π`. -/
+/-- Normal ordering for powers under the Weyl relation $`d \cdot x = x \cdot d + c \cdot 1`. The
+coefficient at $`i` is $`\binom{n}{i} \cdot \operatorname{descFactorial}(m, i)` times the scalar
+$`c^i`; the natural factor is also $`\binom{n}{i} \cdot \binom{m}{i} \cdot i!`. Taking
+$`c = \pi^{-1}` gives the formula in Kedlaya, _Fourier transforms and p-adic Weil II_, Lemma 4.1.2,
+without a condition on the powers of $`\pi`. -/
 theorem pow_mul_pow_eq_sum_smul_of_mul_eq_add {K A : Type*}
     [CommSemiring K] [Semiring A] [Algebra K A]
     {d x : A} {c : K} (h : d * x = x * d + c • 1) (n m : ℕ) :
@@ -110,10 +115,11 @@ theorem pow_mul_pow_eq_sum_smul_of_mul_eq_add {K A : Type*}
   have hm : m < i := lt_of_not_ge fun hmi ↦ hmin (le_min hi hmi)
   rw [Nat.descFactorial_eq_zero_iff_lt.mpr hm, Nat.mul_zero, zero_smul]
 
-/-- If `d * x = x * d + c` and `c` commutes with both factors, then `d ^ n * x ^ m` can be
-written with `x` before `d`. The coefficient of the term with `i` contractions is
-`n.choose i * m.descFactorial i`; it vanishes for `i > m`. Taking `c` to be the scalar `π⁻¹`
-gives the formula of Kedlaya, *Fourier transforms and p-adic Weil II*, Lemma 4.1.2. -/
+/-- If $`d \cdot x = x \cdot d + c` and {lean}`c` commutes with both factors, then $`d^n \cdot x^m`
+can be written with {lean}`x` before {lean}`d`. The coefficient of the term with $`i` contractions
+is $`\binom{n}{i} \cdot \operatorname{descFactorial}(m, i)`; it vanishes for $`i > m`. Taking
+{lean}`c` to be the scalar $`\pi^{-1}` gives the formula of Kedlaya, _Fourier transforms and p-adic
+Weil II_, Lemma 4.1.2. -/
 theorem pow_mul_pow_eq_sum_of_commutator_eq {A : Type*} [Semiring A] {d x c : A}
     (hdx : d * x = x * d + c) (hdc : Commute d c) (hxc : Commute x c) (n m : ℕ) :
     d ^ n * x ^ m =

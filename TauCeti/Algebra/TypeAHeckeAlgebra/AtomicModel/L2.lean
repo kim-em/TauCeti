@@ -9,34 +9,41 @@ public import TauCeti.Algebra.TypeAHeckeAlgebra.AtomicModel.Basic
 public import TauCeti.Algebra.TypeAHeckeAlgebra.SignedCheckedR.L2
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Star
 import TauCeti.Algebra.Algebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The atomic tensor representation of the type-A Hecke algebra on `ℓ²`
+# The atomic tensor representation of the type-A Hecke algebra on $`\mathcal{l}^2`
 
-Let `ι` be a linearly ordered alphabet whose letters are designated positive or negative by a
-predicate `pos`, and let `q` be a unit of `𝕜 = ℝ` or `ℂ`. The rescaled signed checked R-matrices
-`q⁻¹ • TauCeti.l2SignedCheckedR pos q` on adjacent strands satisfy the relations of the type-A
-Hecke algebra on `ℓ²(Fin n → ι, 𝕜)`, so they give its representation
-`TauCeti.TypeAHeckeAlgebra.l2SignedChecked pos q` by bounded operators. It extends the algebraic
-representation `TauCeti.TypeAHeckeAlgebra.signedChecked pos q` on the finitely supported vectors.
-For real `q` it is a star representation: the self-adjoint generators `T i` act by self-adjoint
-operators. These are the operators of the atomic tensor models of the positive Markov traces on
-the Hecke algebras, on countable alphabets of positive and negative letters.
+Let $`\iota` be a linearly ordered alphabet whose letters are designated positive or negative by a
+predicate $`\operatorname{pos}`, and let $`q` be a unit of $`\mathbb{k} = \mathbb{R}` or
+$`\mathbb{C}`. The rescaled signed checked R-matrices $`q^{-1}` times
+{name}`TauCeti.l2SignedCheckedR` applied to $`\operatorname{pos}` and $`q` on adjacent strands
+satisfy the relations of the type-A Hecke algebra on
+$`\ell^2(\operatorname{Fin}(n) \to \iota, \mathbb{k})`, so they give its representation
+{forward}`TauCeti.TypeAHeckeAlgebra.l2SignedChecked` for $`\operatorname{pos}` and $`q` by bounded
+operators. It extends the algebraic representation {name}`TauCeti.TypeAHeckeAlgebra.signedChecked`
+for $`\operatorname{pos}` and $`q` on the finitely supported vectors. For real $`q` it is a star
+representation: the self-adjoint generators $`T(i)` act by self-adjoint operators. These are the
+operators of the atomic tensor models of the positive Markov traces on the Hecke algebras, on
+countable alphabets of positive and negative letters.
 
 ## Main definitions
 
-* `TauCeti.TypeAHeckeAlgebra.l2SignedChecked`: the representation of the type-A Hecke algebra on
-  `ℓ²` by the rescaled operators on adjacent strands.
+* {forward}`TauCeti.TypeAHeckeAlgebra.l2SignedChecked`: the representation of the type-A Hecke
+  algebra on $`\mathcal{l}^2` by the rescaled operators on adjacent strands.
 
 ## Main results
 
-* `TauCeti.TypeAHeckeAlgebra.l2SignedChecked_toLp`: the `ℓ²` representation extends the algebraic
-  one.
-* `TauCeti.TypeAHeckeAlgebra.l2SignedChecked_star`: for real `q` it is a star representation.
+* {forward}`TauCeti.TypeAHeckeAlgebra.l2SignedChecked_toLp`: the $`\mathcal{l}^2` representation
+  extends the algebraic one.
+* {forward}`TauCeti.TypeAHeckeAlgebra.l2SignedChecked_star`: for real $`q` it is a star
+  representation.
 
 ## References
 
-* Yu. A. Neretin, *Some remarks on traces on the infinite-dimensional Iwahori–Hecke algebra*,
+* Yu. A. Neretin, _Some remarks on traces on the infinite-dimensional Iwahori–Hecke algebra_,
   arXiv:2101.02133, §§1.6–1.7 and §3.1, for the signed product model.
 -/
 
@@ -54,10 +61,11 @@ namespace TypeAHeckeAlgebra
 
 variable (q : 𝕜ˣ)
 
-/-- The representation of the type-A Hecke algebra on `n` strands on the Hilbert space
-`ℓ²(Fin n → ι, 𝕜)` in which the generator `T i` acts by `q⁻¹` times the signed checked R-matrix on
-the strands `i` and `i + 1`. It extends the algebraic representation
-`TauCeti.TypeAHeckeAlgebra.signedChecked pos q` (`TauCeti.TypeAHeckeAlgebra.l2SignedChecked_toLp`).
+/-- The representation of the type-A Hecke algebra on {lean}`n` strands on the Hilbert space
+{lean}`ℓ²(Fin n → ι, 𝕜)` in which the generator $`T(i)` acts by $`q^{-1}` times the signed checked
+R-matrix on the strands $`i` and $`i + 1`. It extends the algebraic representation
+{lean}`TauCeti.TypeAHeckeAlgebra.signedChecked pos q`
+({forward}`TauCeti.TypeAHeckeAlgebra.l2SignedChecked_toLp`).
 -/
 noncomputable def l2SignedChecked :
     TypeAHeckeAlgebra 𝕜 q n →ₐ[𝕜] ℓ²(Fin n → ι, 𝕜) →L[𝕜] ℓ²(Fin n → ι, 𝕜) :=
@@ -79,8 +87,8 @@ noncomputable def l2SignedChecked :
       simp only [mul_apply_eq_comp] at hR
       simp only [mul_apply_eq_comp, _root_.smul_apply, map_smul, hR])
 
-/-- In the representation on `ℓ²`, the generator `T i` acts by `q⁻¹` times the signed checked
-R-matrix on the strands `i` and `i + 1`. -/
+/-- In the representation on $`\mathcal{l}^2`, the generator $`T(i)` acts by $`q^{-1}` times the
+signed checked R-matrix on the strands {lean}`i` and $`i + 1`. -/
 @[simp]
 theorem l2SignedChecked_T (i : Fin (n - 1)) :
     l2SignedChecked pos q (T q i) =
@@ -88,8 +96,9 @@ theorem l2SignedChecked_T (i : Fin (n - 1)) :
         (BraidGroup.strandSucc i) := by
   rw [l2SignedChecked, lift_T]
 
-/-- **The representation on `ℓ²` extends the algebraic one**: on a finitely supported vector,
-every element of the Hecke algebra acts as in `TauCeti.TypeAHeckeAlgebra.signedChecked pos q`. -/
+/-- *The representation on $`\mathcal{l}^2` extends the algebraic one*: on a finitely supported
+vector, every element of the Hecke algebra acts as in
+{lean}`TauCeti.TypeAHeckeAlgebra.signedChecked pos q`. -/
 @[simp]
 theorem l2SignedChecked_toLp (x : TypeAHeckeAlgebra 𝕜 q n) (f : (Fin n → ι) →₀ 𝕜) :
     l2SignedChecked pos q x (toLp 2 f) = toLp 2 (signedChecked pos q x f) := by
@@ -104,8 +113,8 @@ theorem l2SignedChecked_toLp (x : TypeAHeckeAlgebra 𝕜 q n) (f : (Fin n → ι
   | add y z _ _ hy hz => simp only [map_add, _root_.add_apply, LinearMap.add_apply, hy, hz]
   | mul y z _ _ hy hz => simp only [map_mul, mul_apply_eq_comp, hy, hz]
 
-/-- **The representation on `ℓ²` is a star representation** for a self-adjoint (real) parameter
-`q`: the self-adjoint generators `T i` act by self-adjoint operators. -/
+/-- *The representation on $`\mathcal{l}^2` is a star representation* for a self-adjoint (real)
+parameter {lean}`q`: the self-adjoint generators $`T(i)` act by self-adjoint operators. -/
 theorem l2SignedChecked_star [hq : Fact (IsSelfAdjoint (q : 𝕜))] (x : TypeAHeckeAlgebra 𝕜 q n) :
     l2SignedChecked pos q (star x) = star (l2SignedChecked pos q x) := by
   have hx : x ∈ Algebra.adjoin 𝕜 (Set.range (T (n := n) q)) := by

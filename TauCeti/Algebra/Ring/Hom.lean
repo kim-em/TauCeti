@@ -12,102 +12,114 @@ import Mathlib.Algebra.Ring.Subsemiring.Basic
 import Mathlib.Data.Int.Cast.Lemmas
 import Mathlib.Data.Nat.Cast.Basic
 import Mathlib.Tactic.Abel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicative maps, ring homomorphisms, and ring equivalences
 
-The element `-1` squares to `1`. A multiplicative map into a ring without zero divisors
-therefore sends it to `1` or `-1`. This applies to ordinary ring-valued maps as well as to
+The element $`-1` squares to $`1`. A multiplicative map into a ring without zero divisors
+therefore sends it to $`1` or $`-1`. This applies to ordinary ring-valued maps as well as to
 unit-valued characters after composing with the coercion homomorphism.
-Similarly, a ring homomorphism sends a square root of an integer `D` to a square root of `D`, and
-a square root of `-1` to a square root of `-1`.
+Similarly, a ring homomorphism sends a square root of an integer $`D` to a square root of $`D`, and
+a square root of $`-1` to a square root of $`-1`.
 
-Any multiplicative map `f` from a unital magma into a (possibly non-associative) ring sends `1` to
-an idempotent `f 1`, and the complementary idempotent `1 - f 1` annihilates every image `f a` on
-both sides (`TauCeti.one_sub_map_one_mul_apply` and `TauCeti.apply_mul_one_sub_map_one`).
-In a monoid-to-ring map, `a ↦ f a + (1 - f 1)` is a monoid homomorphism (`MulHom.unitize`): it
-acts as `f` on the range of `f 1` and as the identity on the range of `1 - f 1`. This is how a
-nonunital representation of a unital algebra still lets its invertible elements act by invertible
-operators.
+Any multiplicative map $`f` from a unital magma into a (possibly non-associative) ring sends $`1` to
+an idempotent $`f(1)`, and the complementary idempotent $`1 - f(1)` annihilates every image $`f(a)`
+on both sides ({forward}`TauCeti.one_sub_map_one_mul_apply` and
+{forward}`TauCeti.apply_mul_one_sub_map_one`). In a monoid-to-ring map, $`a \mapsto f a + (1 - f 1)`
+is a monoid homomorphism ({forward}`MulHom.unitize`): it acts as $`f` on the range of $`f(1)` and as
+the identity on the range of $`1 - f(1)`. This is how a nonunital representation of a unital algebra
+still lets its invertible elements act by invertible operators.
 
 A ring homomorphism fixes natural number casts, so it preserves membership statements of the form
-`n ^ k * x ∈ A`: if it maps `A` into `B`, then `n ^ k * x ∈ A` implies `n ^ k * f x ∈ B`. This
-controls denominators under ring endomorphisms that preserve a subring, as in integrality arguments
-for Hazewinkel's functional equation.
+$`n^k \cdot x \in A`: if it maps $`A` into $`B`, then $`n^k \cdot x \in A` implies
+$`n^k \cdot f(x) \in B`. This controls denominators under ring endomorphisms that preserve a
+subring, as in integrality arguments for Hazewinkel's functional equation.
 
-A ring equivalence `e : R ≃+* S` transports polynomial equations in both directions by applying
-`e` and `e.symm`. In particular, it preserves solvability of the binary quadratic norm equation
-`b = x² - a y²`, which transports Hilbert symbols and local and global quadratic norm equations
-along field and completion isomorphisms.
+A ring equivalence $`e : R \simeq_{+*} S` transports polynomial equations in both directions by
+applying $`e` and {name}`RingEquiv.symm` of $`e`. In particular, it preserves solvability of the
+binary quadratic norm equation $`b = x^2 - a y^2`, which transports Hilbert symbols and local and
+global quadratic norm equations along field and completion isomorphisms.
 
-A ring homomorphism `χ : R →+* L` whose image lies in the range of an injective ring homomorphism
-`ι : K →+* L` restricts uniquely across `ι` to a ring homomorphism `R →+* K`
-(`RingHom.codRestrictOfInjective`).
+A ring homomorphism $`\chi` from $`R` to $`L` whose image lies in the range of an injective ring
+homomorphism $`\iota` from $`K` to $`L` restricts uniquely across $`\iota` to a ring homomorphism
+from $`R` to $`K` ({forward}`RingHom.codRestrictOfInjective`).
 
 ## Main results
 
-* `AddHomClass.map_mul_add_mul_of_map_mul_self`: for products distributive on both sides in
-  source and target, preserving the squares of `x`, `y`, and `x + y` suffices to preserve their
+* {forward}`AddHomClass.map_mul_add_mul_of_map_mul_self`: for products distributive on both sides in
+  source and target, preserving the squares of $`x`, $`y`, and $`x + y` suffices to preserve their
   anticommutator when target addition is associative and cancellative.
-* `AddHomClass.map_mul_of_map_mul_self`: for commutative products distributive on both sides in
-  source and target, a square-preserving additive map preserves multiplication when target
+* {forward}`AddHomClass.map_mul_of_map_mul_self`: for commutative products distributive on both
+  sides in source and target, a square-preserving additive map preserves multiplication when target
   addition is a cancellative commutative monoid and doubling is injective. In particular, a
-  real-linear map between real Jordan algebras preserves the Jordan product if it preserves
-  squares.
-* `TauCeti.map_neg_one_eq_one_or_eq_neg_one`: the image of `-1` is `1` or `-1`.
-* `TauCeti.sq_map_of_sq_eq_intCast`: the image of a square root of an integer `D` is a square
-  root of `D`.
-* `TauCeti.mul_self_map_of_mul_self_eq_neg_one`: the image of a square root of `-1` is a square
-  root of `-1`.
-* `TauCeti.one_sub_map_one_mul_apply` and `TauCeti.apply_mul_one_sub_map_one`: `1 - f 1`
-  annihilates `f a` on the left and right for any multiplicative map `f`.
-* `MulHom.unitize`: the unitization `a ↦ f a + (1 - f 1)` of a multiplicative map from a monoid
-  to a ring, which is a monoid homomorphism.
-* `NonUnitalRingHom.unitsMap`: the induced group homomorphism `Kˣ →* Rˣ` (`Units.map
-  f.toMulHom.unitize`) sending `u ↦ f u + (1 - f 1)` (equal to `1 + f (u - 1)` when `K` is a ring),
-  with evaluation (`val_unitsMap`, `val_unitsMap_inv`, `val_unitsMap_eq_one_add_sub`),
-  functoriality (`unitsMap_id`, `unitsMap_comp`), unital compatibility
-  (`RingHom.unitsMap_toNonUnitalRingHom`), and injectivity (`unitsMap_injective`).
-* `TauCeti.val_inv_add_map_val_inv`: for a ring endomorphism `σ` of a commutative semiring,
-  `z⁻¹ + σ z⁻¹ = (z + σ z) * (z⁻¹ * σ z⁻¹)` for every unit `z`.
-* `TauCeti.apply_eq_iterate_of_eq_pow`: a ring endomorphism equal to `σ ^ n` acts as the
-  `n`-th iterate of `σ`.
-* `Set.MapsTo.natCast_pow_mul_apply_mem`: if a ring homomorphism `f` maps `A` into `B`, then
-  `n ^ k * x ∈ A` implies `n ^ k * f x ∈ B`.
-* `Set.MapsTo.ringHom_pow`: if a ring endomorphism `f` maps `A` into itself, so does `f ^ n`.
-* `RingEquiv.exists_eq_sq_sub_mul_sq_map_iff`: a ring equivalence preserves solvability of
-  `b = x² - a y²`.
-* `RingHom.toMonoidHom_comp`: converting a composite ring homomorphism to a monoid homomorphism
-  gives the composite of the converted monoid homomorphisms.
-* `RingHom.comp_symm_eq_symm_comp`: if ring homomorphisms `f` and `g` intertwine ring
-  isomorphisms `σ` and `τ` (`g ∘ σ = τ ∘ f`), they also intertwine the inverses
-  (`f ∘ σ⁻¹ = τ⁻¹ ∘ g`).
-* `RingHom.isDomain_of_forall_map_pow_mul_map_pow_eq_one`: a nontrivial ring admitting two
-  homomorphisms into a nontrivial commutative semiring satisfying `g x ^ d * g' x ^ n = 1`
-  (`d ≠ 0 ∨ n ≠ 0`) on nonzero elements is a domain.
-* `RingHom.codRestrictOfInjective`, `RingHom.codRestrictOfInjective_comp_apply`,
-  `RingHom.codRestrictOfInjective_comp`, `RingHom.eq_codRestrictOfInjective`: unique codomain
-  restriction of a ring homomorphism across an injective ring homomorphism whose range contains
-  its image.
+  real-linear map between real Jordan algebras preserves the Jordan product if it preserves squares.
+* {forward}`TauCeti.map_neg_one_eq_one_or_eq_neg_one`: the image of $`-1` is $`1` or $`-1`.
+* {forward}`TauCeti.sq_map_of_sq_eq_intCast`: the image of a square root of an integer $`D` is a
+  square root of $`D`.
+* {forward}`TauCeti.mul_self_map_of_mul_self_eq_neg_one`: the image of a square root of $`-1` is a
+  square root of $`-1`.
+* {forward}`TauCeti.one_sub_map_one_mul_apply` and {forward}`TauCeti.apply_mul_one_sub_map_one`:
+  $`1 - f(1)` annihilates $`f(a)` on the left and right for any multiplicative map $`f`.
+* {forward}`MulHom.unitize`: the unitization $`a \mapsto f a + (1 - f 1)` of a multiplicative map
+  from a monoid to a ring, which is a monoid homomorphism.
+* {forward}`NonUnitalRingHom.unitsMap`: the induced group homomorphism from $`K^\times` to
+  $`R^\times` ({name}`Units.map` of {forward}`MulHom.unitize` applied to
+  {name}`NonUnitalRingHom.toMulHom` of $`f`) sending $`u \mapsto f u + (1 - f 1)` (equal to
+  $`1 + f(u - 1)` when $`K` is a ring), with evaluation
+  ({forward (full := NonUnitalRingHom.val_unitsMap)}`val_unitsMap`,
+  {forward (full := NonUnitalRingHom.val_unitsMap_inv)}`val_unitsMap_inv`,
+  {forward (full := NonUnitalRingHom.val_unitsMap_eq_one_add_sub)}`val_unitsMap_eq_one_add_sub`),
+  functoriality ({forward (full := NonUnitalRingHom.unitsMap_id)}`unitsMap_id`,
+  {forward (full := NonUnitalRingHom.unitsMap_comp)}`unitsMap_comp`), unital compatibility
+  ({forward}`RingHom.unitsMap_toNonUnitalRingHom`), and injectivity
+  ({forward (full := NonUnitalRingHom.unitsMap_injective)}`unitsMap_injective`).
+* {forward}`TauCeti.val_inv_add_map_val_inv`: for a ring endomorphism $`\sigma` of a commutative
+  semiring, $`z^{-1} + \sigma(z^{-1}) = (z + \sigma(z)) \cdot (z^{-1} \cdot \sigma(z^{-1}))` for
+  every unit $`z`.
+* {forward}`TauCeti.apply_eq_iterate_of_eq_pow`: a ring endomorphism equal to $`\sigma^n` acts as
+  the $`n`-th iterate of $`\sigma`.
+* {forward}`Set.MapsTo.natCast_pow_mul_apply_mem`: if a ring homomorphism $`f` maps $`A` into $`B`,
+  then $`n^k \cdot x \in A` implies $`n^k \cdot f(x) \in B`.
+* {forward}`Set.MapsTo.ringHom_pow`: if a ring endomorphism $`f` maps $`A` into itself, so does
+  $`f^n`.
+* {forward}`RingEquiv.exists_eq_sq_sub_mul_sq_map_iff`: a ring equivalence preserves solvability of
+  $`b = x^2 - a y^2`.
+* {forward}`RingHom.toMonoidHom_comp`: converting a composite ring homomorphism to a monoid
+  homomorphism gives the composite of the converted monoid homomorphisms.
+* {forward}`RingHom.comp_symm_eq_symm_comp`: if ring homomorphisms $`f` and $`g` intertwine ring
+  isomorphisms $`\sigma` and $`\tau` ($`g \circ \sigma = \tau \circ f`), they also intertwine the
+  inverses ($`f \circ \sigma^{-1} = \tau^{-1} \circ g`).
+* {forward}`RingHom.isDomain_of_forall_map_pow_mul_map_pow_eq_one`: a nontrivial ring admitting two
+  homomorphisms into a nontrivial commutative semiring satisfying $`g(x)^d \cdot g'(x)^n = 1`
+  ($`d \ne 0 \lor n \ne 0`) on nonzero elements is a domain.
+* {forward}`RingHom.codRestrictOfInjective`, {forward}`RingHom.codRestrictOfInjective_comp_apply`,
+  {forward}`RingHom.codRestrictOfInjective_comp`, {forward}`RingHom.eq_codRestrictOfInjective`:
+  unique codomain restriction of a ring homomorphism across an injective ring homomorphism whose
+  range contains its image.
 
 ## Provenance
 
-`NonUnitalRingHom.unitsMap` is adapted from `New.unitsMapNonUnital` in
-`grh/src/Lib/General/Measure/HaarModulus.lean`
-(https://github.com/lsernau/grh-lean/blob/main/grh/src/Lib/General/Measure/HaarModulus.lean)
-of `grh-lean` (Apache 2.0, Copyright 2026 Anthropic, PBC), generalized to semiring sources and
-expressed via `MulHom.unitize`.
+{forward}`NonUnitalRingHom.unitsMap` is adapted from the source's non-unital units map definition in
+[grh/src/Lib/General/Measure/HaarModulus.lean](https://github.com/lsernau/grh-lean/blob/main/grh/src/Lib/General/Measure/HaarModulus.lean)
+of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic, PBC),
+generalized to semiring sources and expressed via {forward}`MulHom.unitize`.
 -/
 
 public section
 
 namespace AddHomClass
 
-/-- An additive map preserves the anticommutator of `x` and `y` if it preserves the squares
-of `x`, `y`, and `x + y`, multiplication is distributive on both sides in the source and target,
-and the target has associative, cancellative addition.
+/-- An additive map preserves the anticommutator of {lean}`x` and {lean}`y` if it preserves the
+squares of {lean}`x`, {lean}`y`, and $`x + y`, multiplication is distributive on both sides in the
+source and target, and the target has associative, cancellative addition.
 
-This generalizes the polarization argument of `AddMonoidHom.map_mul_add_mul_of_isSelfAdjoint`. -/
+This generalizes the polarization argument of
+{name (scope := "TauCeti.Algebra.Star.SelfAdjoint")}`AddMonoidHom.map_mul_add_mul_of_isSelfAdjoint`.
+-/
 theorem map_mul_add_mul_of_map_mul_self {F A B : Type*}
     [Add A] [Mul A] [LeftDistribClass A] [RightDistribClass A]
     [AddSemigroup B] [IsCancelAdd B] [Mul B] [LeftDistribClass B] [RightDistribClass B]
@@ -121,11 +133,11 @@ theorem map_mul_add_mul_of_map_mul_self {F A B : Type*}
   simp only [map_add, add_mul] at hxy
   simpa only [mul_add, map_add, hx, hy, add_assoc] using hxy
 
-/-- A square-preserving additive map between commutative products, each distributive on both
-sides, preserves multiplication if codomain addition is a cancellative commutative monoid and
-doubling is injective.
-This uses the polarization argument of `AddMonoidHom.map_mul_add_mul_of_isSelfAdjoint`
-in the form of `AddHomClass.map_mul_add_mul_of_map_mul_self`. -/
+/-- A square-preserving additive map between commutative products, each distributive on both sides,
+preserves multiplication if codomain addition is a cancellative commutative monoid and doubling is
+injective. This uses the polarization argument of
+{name (scope := "TauCeti.Algebra.Star.SelfAdjoint")}`AddMonoidHom.map_mul_add_mul_of_isSelfAdjoint`
+in the form of {name}`AddHomClass.map_mul_add_mul_of_map_mul_self`. -/
 theorem map_mul_of_map_mul_self {F A B : Type*}
     [Add A] [CommMagma A] [LeftDistribClass A]
     [AddCommMonoid B] [IsLeftCancelAdd B] [CommMagma B] [LeftDistribClass B]
@@ -144,7 +156,7 @@ end AddHomClass
 
 namespace TauCeti
 
-/-- A multiplicative map into a ring without zero divisors sends `-1` to `1` or `-1`.
+/-- A multiplicative map into a ring without zero divisors sends $`-1` to $`1` or $`-1`.
 Only distributive negation and a multiplicative identity are required in the source; the target
 ring need not be associative. -/
 theorem map_neg_one_eq_one_or_eq_neg_one {F M R : Type*} [MulOneClass M] [HasDistribNeg M]
@@ -152,35 +164,36 @@ theorem map_neg_one_eq_one_or_eq_neg_one {F M R : Type*} [MulOneClass M] [HasDis
     f (-1) = 1 ∨ f (-1) = -1 :=
   mul_self_eq_one_iff.mp (by rw [← map_mul]; simp)
 
-/-- A ring homomorphism sends a square root of an integer `D` to a square root of `D`. -/
+/-- A ring homomorphism sends a square root of an integer {lean}`D` to a square root of {lean}`D`.
+-/
 theorem sq_map_of_sq_eq_intCast {R S F : Type*} [Ring R] [Ring S] [FunLike F R S]
     [RingHomClass F R S] (f : F) {D : ℤ} {δ : R} (hδ : δ ^ 2 = (D : R)) : f δ ^ 2 = (D : S) := by
   rw [← map_pow, hδ, map_intCast]
 
-/-- A ring homomorphism sends a square root of `-1` to a square root of `-1`. -/
+/-- A ring homomorphism sends a square root of $`-1` to a square root of $`-1`. -/
 theorem mul_self_map_of_mul_self_eq_neg_one {R S F : Type*} [NonAssocRing R] [NonAssocRing S]
     [FunLike F R S] [RingHomClass F R S] (f : F) {i : R} (hi : i * i = -1) : f i * f i = -1 := by
   rw [← map_mul, hi, map_neg, map_one]
 
-/-- For any multiplicative map `f` from a unital magma into a (possibly non-associative) ring,
-the complementary idempotent `1 - f 1` annihilates `f a` on the left. -/
+/-- For any multiplicative map {lean}`f` from a unital magma into a (possibly non-associative) ring,
+the complementary idempotent {lean}`1 - f 1` annihilates {lean}`f a` on the left. -/
 @[simp]
 theorem one_sub_map_one_mul_apply {F M R : Type*} [MulOneClass M] [NonAssocRing R]
     [FunLike F M R] [MulHomClass F M R] (f : F) (a : M) :
     (1 - f 1) * f a = 0 := by
   rw [sub_mul, one_mul, ← map_mul, one_mul, sub_self]
 
-/-- For any multiplicative map `f` from a unital magma into a (possibly non-associative) ring,
-the complementary idempotent `1 - f 1` annihilates `f a` on the right. -/
+/-- For any multiplicative map {lean}`f` from a unital magma into a (possibly non-associative) ring,
+the complementary idempotent {lean}`1 - f 1` annihilates {lean}`f a` on the right. -/
 @[simp]
 theorem apply_mul_one_sub_map_one {F M R : Type*} [MulOneClass M] [NonAssocRing R]
     [FunLike F M R] [MulHomClass F M R] (f : F) (a : M) :
     f a * (1 - f 1) = 0 := by
   rw [mul_sub, mul_one, ← map_mul, mul_one, sub_self]
 
-/-- For any ring endomorphism `σ` of a commutative semiring, the trace `z⁻¹ + σ z⁻¹` of a unit's
-inverse equals the trace `z + σ z` of the unit multiplied by the norm `z⁻¹ * σ z⁻¹` of its
-inverse. -/
+/-- For any ring endomorphism {lean}`σ` of a commutative semiring, the trace
+$`z^{-1} + \sigma z^{-1}` of a unit's inverse equals the trace {lean}`z + σ z` of the unit
+multiplied by the norm $`z^{-1} \cdot \sigma(z^{-1})` of its inverse. -/
 theorem val_inv_add_map_val_inv {R F : Type*} [CommSemiring R] [FunLike F R R]
     [RingHomClass F R R] (σ : F) (z : Rˣ) :
     ((z⁻¹ : Rˣ) : R) + σ ((z⁻¹ : Rˣ) : R) =
@@ -199,7 +212,7 @@ theorem val_inv_add_map_val_inv {R F : Type*} [CommSemiring R] [FunLike F R R]
   rw [add_mul, hs1, hs2]
   ac_rfl
 
-/-- A ring endomorphism equal to `σ ^ n` acts as the `n`-th iterate of `σ`. -/
+/-- A ring endomorphism equal to $`\sigma^n` acts as the {lean}`n`-th iterate of {lean}`σ`. -/
 theorem apply_eq_iterate_of_eq_pow {R : Type*} [NonAssocSemiring R] {τ σ : R →+* R} {n : ℕ}
     (h : τ = σ ^ n) (a : R) : τ a = σ^[n] a := by
   rw [h, RingHom.coe_pow]
@@ -208,16 +221,16 @@ end TauCeti
 
 namespace Set.MapsTo
 
-/-- If a ring endomorphism `f` maps `A` into itself, then so does its power `f ^ n`, which is the
-`n`-th iterate of `f`. -/
+/-- If a ring endomorphism {lean}`f` maps {lean}`A` into itself, then so does its power $`f^n`,
+which is the {lean}`n`-th iterate of {lean}`f`. -/
 theorem ringHom_pow {R : Type*} [NonAssocSemiring R] {f : R →+* R} {A : Set R}
     (hf : MapsTo f A A) (n : ℕ) : MapsTo (f ^ n) A A := by
   rw [RingHom.coe_pow]
   exact hf.iterate n
 
-/-- If a ring homomorphism `f` maps `A` into `B`, then `n ^ k * x ∈ A` implies `n ^ k * f x ∈ B`
-for all natural numbers `n` and `k`, since `f` fixes `n ^ k`. No closure properties of `A` or `B`
-are needed. -/
+/-- If a ring homomorphism {lean}`f` maps {lean}`A` into {lean}`B`, then $`n^k \cdot x \in A`
+implies {lean}`n ^ k * f x ∈ B` for all natural numbers {lean}`n` and {lean}`k`, since {lean}`f`
+fixes $`n^k`. No closure properties of {lean}`A` or {lean}`B` are needed. -/
 theorem natCast_pow_mul_apply_mem {R S F : Type*} [Semiring R] [Semiring S]
     [FunLike F R S] [RingHomClass F R S] {f : F} {A : Set R} {B : Set S} (hf : MapsTo f A B)
     {n k : ℕ} {x : R} (hx : (n : R) ^ k * x ∈ A) : (n : S) ^ k * f x ∈ B := by
@@ -229,9 +242,10 @@ namespace MulHom
 
 variable {M R : Type*} [MulOneClass M] [NonAssocRing R]
 
-/-- The **unitization** `a ↦ f a + (1 - f 1)` of a multiplicative map `f` from a monoid to a
-ring: it agrees with `f` on the range of the idempotent `f 1` and is the identity on the range of
-`1 - f 1`, so it is multiplicative and unital even when `f` does not preserve `1`. -/
+/-- The *unitization* $`a \mapsto f a + (1 - f 1)` of a multiplicative map {lean}`f` from a monoid
+to a ring: it agrees with {lean}`f` on the range of the idempotent {lean}`f 1` and is the identity
+on the range of {lean}`1 - f 1`, so it is multiplicative and unital even when {lean}`f` does not
+preserve $`1`. -/
 def unitize (f : M →ₙ* R) : M →* R where
   toFun a := f a + (1 - f 1)
   map_one' := add_sub_cancel _ _
@@ -242,7 +256,7 @@ def unitize (f : M →ₙ* R) : M →* R where
     simp only [map_mul, mul_add, add_mul, mul_sub, sub_mul, mul_one, one_mul, h₁, h₂, h₃]
     abel
 
-/-- The unitization of `f` sends `a` to `f a + (1 - f 1)`. -/
+/-- The unitization of {lean}`f` sends {lean}`a` to {lean}`f a + (1 - f 1)`. -/
 @[simp]
 theorem unitize_apply (f : M →ₙ* R) (a : M) : f.unitize a = f a + (1 - f 1) :=
   (rfl)
@@ -255,18 +269,19 @@ section Semiring
 
 variable {K R S : Type*} [Semiring K] [Ring R] [Ring S]
 
-/-- For a non-unital ring homomorphism `f : K →ₙ+* R` from a semiring to a ring, the induced group
-homomorphism `Kˣ →* Rˣ` obtained from `MulHom.unitize`, sending `u` to `f u + (1 - f 1)`. -/
+/-- For a non-unital ring homomorphism {lean}`f : K →ₙ+* R` from a semiring to a ring, the induced
+group homomorphism {lean}`Kˣ →* Rˣ` obtained from {name}`MulHom.unitize`, sending $`u` to
+{lean}`fun u => f u + (1 - f 1)`. -/
 def unitsMap (f : K →ₙ+* R) : Kˣ →* Rˣ :=
   Units.map f.toMulHom.unitize
 
-/-- The underlying ring element of `f.unitsMap u` is `f u + (1 - f 1)`. -/
+/-- The underlying ring element of {lean}`f.unitsMap u` is {lean}`f u + (1 - f 1)`. -/
 @[simp]
 theorem val_unitsMap (f : K →ₙ+* R) (u : Kˣ) :
     ((f.unitsMap u : Rˣ) : R) = f (u : K) + (1 - f 1) := by
   rw [unitsMap, Units.coe_map, MulHom.unitize_apply, NonUnitalRingHom.coe_toMulHom]
 
-/-- The underlying ring element of `(f.unitsMap u)⁻¹` is `f ↑u⁻¹ + (1 - f 1)`. -/
+/-- The underlying ring element of {lean}`(f.unitsMap u)⁻¹` is {lean}`f ↑u⁻¹ + (1 - f 1)`. -/
 @[simp]
 theorem val_unitsMap_inv (f : K →ₙ+* R) (u : Kˣ) :
     (((f.unitsMap u)⁻¹ : Rˣ) : R) = f ((u⁻¹ : Kˣ) : K) + (1 - f 1) := by
@@ -283,7 +298,8 @@ theorem unitsMap_comp (g : R →ₙ+* S) (f : K →ₙ+* R) :
     NonUnitalRingHom.comp_apply, map_add, map_sub]
   abel
 
-/-- Injectivity of `f` implies injectivity of the induced homomorphism `f.unitsMap` on units. -/
+/-- Injectivity of {lean}`f` implies injectivity of the induced homomorphism {lean}`f.unitsMap` on
+units. -/
 theorem unitsMap_injective {f : K →ₙ+* R} (hf : Function.Injective f) :
     Function.Injective f.unitsMap := by
   rw [unitsMap]
@@ -298,14 +314,15 @@ section Ring
 
 variable {K R : Type*} [Ring K] [Ring R]
 
-/-- When `K` is a ring, the underlying ring element of `f.unitsMap u` equals `1 + f (u - 1)`. -/
+/-- When {lean}`K` is a ring, the underlying ring element of {lean}`f.unitsMap u` equals
+{lean}`1 + f (u - 1)`. -/
 theorem val_unitsMap_eq_one_add_sub (f : K →ₙ+* R) (u : Kˣ) :
     ((f.unitsMap u : Rˣ) : R) = 1 + f ((u : K) - 1) := by
   rw [val_unitsMap, map_sub]
   abel
 
-/-- When `K` is a ring, the underlying ring element of `(f.unitsMap u)⁻¹` equals
-`1 + f (↑u⁻¹ - 1)`. -/
+/-- When {lean}`K` is a ring, the underlying ring element of {lean}`(f.unitsMap u)⁻¹` equals
+{lean}`1 + f (↑u⁻¹ - 1)`. -/
 theorem val_unitsMap_inv_eq_one_add_sub (f : K →ₙ+* R) (u : Kˣ) :
     (((f.unitsMap u)⁻¹ : Rˣ) : R) = 1 + f (((u⁻¹ : Kˣ) : K) - 1) := by
   rw [← map_inv, val_unitsMap_eq_one_add_sub]
@@ -327,7 +344,7 @@ namespace RingEquiv
 
 -- Not `@[simp]`: the left-hand side is headed by `Exists`, which would index under a wildcard key.
 /-- A ring isomorphism preserves solvability of the binary quadratic norm equation
-`b = x² - a y²`. -/
+$`b = x^2 - a y^2`. -/
 theorem exists_eq_sq_sub_mul_sq_map_iff {R S : Type*} [Ring R] [Ring S] (e : R ≃+* S)
     (a b : R) :
     (∃ x y : S, e b = x ^ 2 - e a * y ^ 2) ↔ ∃ x y : R, b = x ^ 2 - a * y ^ 2 := by
@@ -341,8 +358,9 @@ end RingEquiv
 
 namespace RingHom
 
-/-- For a unital ring homomorphism `f : K →+* R` from a semiring to a ring, `unitsMap` on
-`f.toNonUnitalRingHom` agrees with `Units.map f.toMonoidHom`. -/
+/-- For a unital ring homomorphism {lean}`f : K →+* R` from a semiring to a ring,
+{name (full := NonUnitalRingHom.unitsMap)}`unitsMap` on {lean}`f.toNonUnitalRingHom` agrees with
+{lean}`Units.map f.toMonoidHom`. -/
 @[simp]
 theorem unitsMap_toNonUnitalRingHom {K R : Type*} [Semiring K] [Ring R] (f : K →+* R) :
     f.toNonUnitalRingHom.unitsMap = Units.map f.toMonoidHom := by
@@ -358,8 +376,9 @@ theorem toMonoidHom_comp {R S T : Type*} [NonAssocSemiring R] [NonAssocSemiring 
     (g.comp f).toMonoidHom = g.toMonoidHom.comp f.toMonoidHom :=
   MonoidHom.ext fun _ ↦ by simp [RingHom.toMonoidHom_eq_coe]
 
-/-- If ring homomorphisms `f` and `g` intertwine ring isomorphisms `σ` and `τ`, that is
-`g ∘ σ = τ ∘ f`, then they also intertwine the inverses: `f ∘ σ⁻¹ = τ⁻¹ ∘ g`. -/
+/-- If ring homomorphisms {lean}`f` and {lean}`g` intertwine ring isomorphisms {lean}`σ` and
+{lean}`τ`, that is $`g \circ \sigma = \tau \circ f`, then they also intertwine the inverses:
+$`f \circ \sigma^{-1} = \tau^{-1} \circ g`. -/
 theorem comp_symm_eq_symm_comp {R R' S S' : Type*} [NonAssocSemiring R] [NonAssocSemiring R']
     [NonAssocSemiring S] [NonAssocSemiring S'] {f : R →+* S} {g : R' →+* S'} {σ : R ≃+* R'}
     {τ : S ≃+* S'} (h : g.comp (σ : R →+* R') = (τ : S →+* S').comp f) :
@@ -374,9 +393,9 @@ theorem comp_intertwines {R S T : Type*} [NonAssocSemiring R] [NonAssocSemiring 
     (g.comp f).comp σ = υ.comp (g.comp f) := by
   rw [comp_assoc, hf, ← comp_assoc f τ g, hg, comp_assoc]
 
-/-- If two ring homomorphisms `g, g' : R →+* S` into a nontrivial commutative semiring satisfy
-`g x ^ d * g' x ^ n = 1` (`d ≠ 0 ∨ n ≠ 0`) on every nonzero element `x` of a nontrivial ring `R`,
-then `R` is a domain. -/
+/-- If two ring homomorphisms {lean}`g` and {lean}`g'` from {lean}`R` to {lean}`S` into a nontrivial
+commutative semiring satisfy $`g(x)^d \cdot g'(x)^n = 1` ($`d \ne 0 \lor n \ne 0`) on every nonzero
+element $`x` of a nontrivial ring {lean}`R`, then {lean}`R` is a domain. -/
 theorem isDomain_of_forall_map_pow_mul_map_pow_eq_one {R S : Type*} [Ring R]
     [Nontrivial R] [CommSemiring S] [Nontrivial S] (g g' : R →+* S) {d n : ℕ}
     (hdn : d ≠ 0 ∨ n ≠ 0) (h : ∀ x : R, x ≠ 0 → g x ^ d * g' x ^ n = 1) : IsDomain R :=
@@ -391,16 +410,17 @@ theorem isDomain_of_forall_map_pow_mul_map_pow_eq_one {R S : Type*} [Ring R]
     · rw [zero_pow hn, mul_zero] at h1; exact zero_ne_one h1⟩
   NoZeroDivisors.to_isDomain R
 
-/-- Given a ring homomorphism `χ : R →+* L` whose image lies in the range of an injective ring
-homomorphism `ι : K →+* L`, the unique ring homomorphism `R →+* K` factoring `χ` through `ι`. -/
+/-- Given a ring homomorphism {lean}`χ : R →+* L` whose image lies in the range of an injective ring
+homomorphism {lean}`ι : K →+* L`, the unique ring homomorphism {lean}`R →+* K` factoring {lean}`χ`
+through {lean}`ι`. -/
 noncomputable def codRestrictOfInjective {R K L : Type*} [NonAssocSemiring R] [NonAssocSemiring K]
     [NonAssocSemiring L] (χ : R →+* L) (ι : K →+* L) (hι : Function.Injective ι)
     (h : ∀ x, ∃ y, ι y = χ x) : R →+* K :=
   (RingEquiv.ofLeftInverseS (Function.leftInverse_invFun hι)).symm.toRingHom.comp
     (χ.codRestrict ι.rangeS h)
 
-/-- Pointwise defining property of `RingHom.codRestrictOfInjective`:
-`ι (χ.codRestrictOfInjective ι hι h x) = χ x`. -/
+/-- Pointwise defining property of {name}`RingHom.codRestrictOfInjective`:
+{lean}`ι (χ.codRestrictOfInjective ι hι h x) = χ x`. -/
 @[simp]
 theorem codRestrictOfInjective_comp_apply {R K L : Type*} [NonAssocSemiring R] [NonAssocSemiring K]
     [NonAssocSemiring L] (χ : R →+* L) (ι : K →+* L) (hι : Function.Injective ι)
@@ -410,8 +430,8 @@ theorem codRestrictOfInjective_comp_apply {R K L : Type*} [NonAssocSemiring R] [
     RingHom.coe_coe, RingEquiv.ofLeftInverseS_symm_apply]
   exact Function.invFun_eq (h x)
 
-/-- Bundled factoring property of `RingHom.codRestrictOfInjective`:
-`ι.comp (χ.codRestrictOfInjective ι hι h) = χ`. -/
+/-- Bundled factoring property of {name}`RingHom.codRestrictOfInjective`:
+{lean}`ι.comp (χ.codRestrictOfInjective ι hι h) = χ`. -/
 @[simp]
 theorem codRestrictOfInjective_comp {R K L : Type*} [NonAssocSemiring R] [NonAssocSemiring K]
     [NonAssocSemiring L] (χ : R →+* L) (ι : K →+* L) (hι : Function.Injective ι)
@@ -419,8 +439,8 @@ theorem codRestrictOfInjective_comp {R K L : Type*} [NonAssocSemiring R] [NonAss
     ι.comp (χ.codRestrictOfInjective ι hι h) = χ :=
   RingHom.ext (codRestrictOfInjective_comp_apply χ ι hι h)
 
-/-- Uniqueness of `RingHom.codRestrictOfInjective`: any ring homomorphism `φ : R →+* K` satisfying
-`ι.comp φ = χ` equals `χ.codRestrictOfInjective ι hι h`. -/
+/-- Uniqueness of {name}`RingHom.codRestrictOfInjective`: any ring homomorphism {lean}`φ : R →+* K`
+satisfying {lean}`ι.comp φ = χ` equals {lean}`χ.codRestrictOfInjective ι hι h`. -/
 theorem eq_codRestrictOfInjective {R K L : Type*} [NonAssocSemiring R] [NonAssocSemiring K]
     [NonAssocSemiring L] (χ : R →+* L) (ι : K →+* L) (hι : Function.Injective ι)
     (h : ∀ x, ∃ y, ι y = χ x) (φ : R →+* K) (hφ : ι.comp φ = χ) :

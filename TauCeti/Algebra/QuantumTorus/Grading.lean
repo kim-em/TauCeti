@@ -7,18 +7,23 @@ module
 
 public import TauCeti.Algebra.QuantumTorus.Map
 public import TauCeti.Algebra.MonoidAlgebra.Twisted.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponent gradings on based quantum tori
 
-The based quantum torus `TauCeti.QuantumTorus R L u Λ` carries an internal `L`-grading whose
-degree-`p` piece is `R • z^p` (`TauCeti.QuantumTorus.grade`), obtained directly from
-`TauCeti.TwistedMonoidAlgebra.gradeByAddHom`. Lattice maps, coefficient maps, and the untwisting
-equivalence `TauCeti.QuantumTorus.untwistedEquiv` are all compatible with this grading.
+The based quantum torus {name}`TauCeti.QuantumTorus` over $`R`, $`L`, $`u`, $`\Lambda` carries an
+internal $`L`-grading whose degree-$`p` piece is $`R \cdot z^p`
+({forward}`TauCeti.QuantumTorus.grade`), obtained directly from
+{name}`TauCeti.TwistedMonoidAlgebra.gradeByAddHom`. Lattice maps, coefficient maps, and the
+untwisting equivalence {name}`TauCeti.QuantumTorus.untwistedEquiv` are all compatible with this
+grading.
 
 ## References
 
-* T. Mandel, *Scattering diagrams, theta functions, and refined tropical curve counts*,
+* T. Mandel, _Scattering diagrams, theta functions, and refined tropical curve counts_,
   Example 2.1(iii), for the Laurent grading on the twisted group algebra.
 -/
 
@@ -31,13 +36,15 @@ section Grading
 variable (R L : Type*) [CommSemiring R] [AddCommGroup L]
   (u : Rˣ) (Λ : LinearMap.BilinForm ℤ L)
 
-/-- The `L`-grading of `QuantumTorus R L u Λ`, whose degree-`p` piece is `R ∙ monomial u Λ p`. -/
+/-- The {lean}`L`-grading of {lean}`QuantumTorus R L u Λ`, whose degree-$`p` piece is
+$`R \cdot \operatorname{monomial}(u, \Lambda, p)`. -/
 noncomputable abbrev grade : L → Submodule R (QuantumTorus R L u Λ) :=
   TwistedMonoidAlgebra.gradeByAddHom R L (factorSet u Λ) (AddMonoidHom.id L)
 
 variable {R L u Λ}
 
-/-- An element has degree `p` if and only if its basis support is contained in `{p}`. -/
+/-- An element has degree {lean}`p` if and only if its basis support is contained in
+{lean}`({p} : Set L)`. -/
 theorem mem_grade_iff (p : L) (x : QuantumTorus R L u Λ) :
     x ∈ grade R L u Λ p ↔ ∀ a ∈ ((basis u Λ).repr x).support, a = p := by
   rw [grade, TwistedMonoidAlgebra.gradeByAddHom_eq, TwistedMonoidAlgebra.mem_gradeBy_iff]
@@ -52,7 +59,7 @@ theorem mem_grade_iff (p : L) (x : QuantumTorus R L u Λ) :
       simpa only [Finsupp.mem_support_iff, basis_repr_apply, ofAdd_toAdd] using hg
     exact h g.toAdd hg'
 
-/-- The degree-`p` piece of the quantum torus is the span of `monomial u Λ p`. -/
+/-- The degree-{lean}`p` piece of the quantum torus is the span of {lean}`monomial u Λ p`. -/
 theorem grade_eq_span_singleton (p : L) :
     grade R L u Λ p = R ∙ monomial u Λ p := by
   ext x
@@ -71,7 +78,7 @@ theorem smul_monomial_mem_grade (r : R) (p : L) :
     r • monomial u Λ p ∈ grade R L u Λ p :=
   Submodule.smul_mem _ r (monomial_mem_grade p)
 
-/-- Homogeneous projection onto grade `p` keeps only the `p`-coefficient in the monomial
+/-- Homogeneous projection onto grade {lean}`p` keeps only the {lean}`p`-coefficient in the monomial
 basis. -/
 @[simp]
 theorem basis_repr_decompose_grade [DecidableEq L] (x : QuantumTorus R L u Λ) (p a : L) :
@@ -107,7 +114,7 @@ theorem mapRingHom_mem_grade {R S L : Type*} [CommSemiring R] [CommSemiring S]
   exact smul_monomial_mem_grade (φ r) p
 
 /-- Untwisting identifies each homogeneous piece of the quantum torus with the corresponding
-homogeneous piece of the ordinary group algebra `AddMonoidAlgebra R L`. -/
+homogeneous piece of the ordinary group algebra {lean}`AddMonoidAlgebra R L`. -/
 @[simp]
 theorem map_grade_untwistedEquiv {R L : Type*} [CommSemiring R] [AddCommGroup L] (u : Rˣ)
     (Λ : LinearMap.BilinForm ℤ L) (h : ∀ a b, u ^ Λ a b = 1) (p : L) :
@@ -119,7 +126,7 @@ theorem map_grade_untwistedEquiv {R L : Type*} [CommSemiring R] [AddCommGroup L]
   simp only [Submodule.mem_span_singleton, LinearMap.mem_range,
     AddMonoidAlgebra.lsingle_apply, AddMonoidAlgebra.smul_single, smul_eq_mul, mul_one, eq_comm]
 
-/-- Membership in a homogeneous piece is preserved and reflected by `untwistedEquiv`. -/
+/-- Membership in a homogeneous piece is preserved and reflected by {name}`untwistedEquiv`. -/
 theorem untwistedEquiv_mem_grade_iff {R L : Type*} [CommSemiring R] [AddCommGroup L] {u : Rˣ}
     {Λ : LinearMap.BilinForm ℤ L} (h : ∀ a b, u ^ Λ a b = 1) (p : L)
     (x : QuantumTorus R L u Λ) :

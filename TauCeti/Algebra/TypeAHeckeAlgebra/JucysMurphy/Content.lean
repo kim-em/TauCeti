@@ -13,32 +13,39 @@ public import Mathlib.Algebra.Ring.GeomSum
 public import Mathlib.Topology.Algebra.Field
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additive quantum contents
 
-The additive content `[c]_Q` is the Laurent polynomial extending
-`(Q ^ c - 1) / (Q - 1)` to `Q = 1`, where its value is the ordinary integer
-content `c`. Negative contents use negative powers of `Q`. These are the scalar
+The additive content $`[c]_Q` is the Laurent polynomial extending
+$`(Q^c - 1) / (Q - 1)` to $`Q = 1`, where its value is the ordinary integer
+content $`c`. Negative contents use negative powers of $`Q`. These are the scalar
 values associated with the rescaled Jucys–Murphy elements, in the convention
-`g_i = q T_i` and `Q = q²`.
+$`g_i = q T_i` and $`Q = q^2`.
 
-The ring-valued `unitAdditiveContent Q c` gives `[c]_Q` over every ring
-at a unit `Q`, without division by `Q - 1`. It commutes with coefficient change
-(`map_unitAdditiveContent`) and agrees with `additiveContent` over fields
-(`unitAdditiveContent_eq_additiveContent`).
+The ring-valued
+{forward (full := TauCeti.TypeAHeckeAlgebra.unitAdditiveContent)}`unitAdditiveContent` applied to
+$`Q` and $`c` gives $`[c]_Q` over every ring at a unit $`Q`, without division by $`Q - 1`. It
+commutes with coefficient change
+({forward (full := TauCeti.TypeAHeckeAlgebra.map_unitAdditiveContent)}`map_unitAdditiveContent`) and
+agrees with {forward (full := TauCeti.TypeAHeckeAlgebra.additiveContent)}`additiveContent` over
+fields
+({forward (full := TauCeti.TypeAHeckeAlgebra.unitAdditiveContent_eq_additiveContent)}`unitAdditiveContent_eq_additiveContent`).
 
-For positive real `Q`, additive contents are strictly increasing in `c`, including
-at `Q = 1`. Consequently they separate the addable boxes of each fixed Young
+For positive real $`Q`, additive contents are strictly increasing in $`c`, including
+at $`Q = 1`. Consequently they separate the addable boxes of each fixed Young
 diagram, and the inverse differences used in Lagrange interpolation are continuous
 on the entire positive half-line. This supplies the scalar denominators for
-continuous path projectors without dividing by `Q - 1`. No tableau eigenvalue
+continuous path projectors without dividing by $`Q - 1`. No tableau eigenvalue
 theorem is assumed or asserted here. The one-row and one-column values are
 identified with the existing scalar characters of the actual Hecke algebra.
 
 ## References
 
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Chapter 3.
 -/
 
@@ -47,7 +54,7 @@ public section
 namespace TauCeti.TypeAHeckeAlgebra
 
 /-- The additive quantum content at a unit parameter, over any ring.
-Finite geometric sums give `[c]_Q` without division by `Q - 1`, including at `Q = 1`. -/
+Finite geometric sums give $`[c]_Q` without division by $`Q - 1`, including at $`Q = 1`. -/
 def unitAdditiveContent {R : Type*} [Ring R] (Q : Rˣ) : ℤ → R
   | .ofNat n => ∑ i ∈ Finset.range n, (Q : R) ^ i
   | .negSucc n => -∑ i ∈ Finset.range (n + 1), (↑Q⁻¹ : R) ^ (i + 1)
@@ -115,8 +122,8 @@ theorem map_unitAdditiveContent_of_eq {R S G : Type*} [Ring R] [Ring S]
 
 variable {R : Type*} [Field R]
 
-/-- The additive quantum content `[c]_Q`, defined by finite geometric sums so
-that it is regular at `Q = 1`. The parameter must be nonzero when negative
+/-- The additive quantum content $`[c]_Q`, defined by finite geometric sums so
+that it is regular at $`Q = 1`. The parameter must be nonzero when negative
 contents are used. -/
 def additiveContent (Q : R) : ℤ → R
   | .ofNat n => ∑ i ∈ Finset.range n, Q ^ i
@@ -162,8 +169,8 @@ theorem ne_zero_of_additiveContent_ne_zero {Q : R} {c : ℤ} (h : additiveConten
 theorem additiveContent_one_right (Q : R) : additiveContent Q 1 = 1 := by
   simpa using additiveContent_natCast Q 1
 
-/-- If the quantum integer `[2]_Q` at `Q = q ^ 2` is nonzero, then so is `q + q⁻¹`, since
-`[2]_Q = 1 + q ^ 2 = q * (q + q⁻¹)`. -/
+/-- If the quantum integer $`[2]_Q` at $`Q = q^2` is nonzero, then so is $`q + q^{-1}`, since
+$`[2]_Q = 1 + q^2 = q \cdot (q + q^{-1})`. -/
 theorem val_add_val_inv_ne_zero_of_additiveContent_two_ne_zero {q : Rˣ}
     (h : additiveContent ((q : R) ^ 2) 2 ≠ 0) : (q : R) + ↑q⁻¹ ≠ 0 := by
   intro h0
@@ -173,13 +180,13 @@ theorem val_add_val_inv_ne_zero_of_additiveContent_two_ne_zero {q : Rˣ}
   have hq : (q : R) * ↑q⁻¹ = 1 := q.mul_inv
   linear_combination (q : R) * h0 - hq
 
-/-- At `Q = 1` the additive content is the ordinary integer content. -/
+/-- At $`Q = 1` the additive content is the ordinary integer content. -/
 @[simp]
 theorem additiveContent_one (c : ℤ) : additiveContent (1 : R) c = c := by
   cases c <;> simp [additiveContent, Int.cast_negSucc]
 
-/-- At `Q = 1` the split-semisimplicity criterion `[d]_Q ≠ 0`, `0 < d ≤ n`, is implied by
-`n!` being nonzero. -/
+/-- At $`Q = 1` the split-semisimplicity criterion $`[d]_Q \ne 0`, $`0 < d \le n`, is implied by
+$`n!` being nonzero. -/
 theorem additiveContent_ne_zero_of_factorial_ne_zero {Q : R} (hQ : Q = 1) {n : ℕ}
     (hn : (n.factorial : R) ≠ 0) : ∀ d : ℕ, 0 < d → d ≤ n → additiveContent Q d ≠ 0 := by
   intro d hd hdn h
@@ -187,8 +194,8 @@ theorem additiveContent_ne_zero_of_factorial_ne_zero {Q : R} (hQ : Q = 1) {n : �
   obtain ⟨c, hc⟩ := Nat.dvd_factorial hd hdn
   exact hn (by rw [hc, Nat.cast_mul, h, zero_mul])
 
-/-- At `Q = 1` the split-semisimplicity criterion `[d]_Q ≠ 0`, `0 < d ≤ n`, implies that `n!` is
-nonzero. -/
+/-- At $`Q = 1` the split-semisimplicity criterion $`[d]_Q \ne 0`, $`0 < d \le n`, implies that
+$`n!` is nonzero. -/
 theorem factorial_ne_zero_of_additiveContent_ne_zero {Q : R} (hQ : Q = 1) {n : ℕ}
     (hn : ∀ d : ℕ, 0 < d → d ≤ n → additiveContent Q d ≠ 0) : (n.factorial : R) ≠ 0 := by
   rw [Nat.factorial_eq_prod_range_add_one, Nat.cast_prod]
@@ -196,8 +203,8 @@ theorem factorial_ne_zero_of_additiveContent_ne_zero {Q : R} (hQ : Q = 1) {n : �
   have h := hn (i + 1) i.succ_pos (Finset.mem_range.mp hi)
   rwa [hQ, additiveContent_one, Int.cast_natCast] at h
 
-/-- Consecutive additive contents differ by `Q ^ c`. This identity also holds
-at `Q = 1`, unlike a computation using division by `Q - 1`. -/
+/-- Consecutive additive contents differ by $`Q^c`. This identity also holds
+at $`Q = 1`, unlike a computation using division by $`Q - 1`. -/
 theorem additiveContent_add_one (Q : R) (c : ℤ) :
     additiveContent Q (c + 1) = additiveContent Q c + Q ^ c := by
   cases c with
@@ -241,8 +248,8 @@ theorem additiveContent_ne_zero_of_isGenericQuantumParameter {Q : R}
   rw [hz, mul_zero, zpow_natCast] at h
   exact hQ.pow_ne_one hd (sub_eq_zero.mp h.symm)
 
-/-- The cocycle identity `[a + b]_Q = [a]_Q + Q ^ a * [b]_Q` of additive contents. Like
-`additiveContent_add_one`, it holds also at `Q = 1`. -/
+/-- The cocycle identity $`[a + b]_Q = [a]_Q + Q^a \cdot [b]_Q` of additive contents. Like
+{name}`additiveContent_add_one`, it holds also at $`Q = 1`. -/
 theorem additiveContent_add {Q : R} (hQ : Q ≠ 0) (a b : ℤ) :
     additiveContent Q (a + b) = additiveContent Q a + Q ^ a * additiveContent Q b := by
   induction b using Int.induction_on with
@@ -258,7 +265,7 @@ theorem additiveContent_add {Q : R} (hQ : Q ≠ 0) (a b : ℤ) :
     rw [h₂] at h₁
     linear_combination -h₁
 
-/-- Negating the content: `[-c]_Q = -Q ^ (-c) * [c]_Q`. -/
+/-- Negating the content: $`[-c]_Q = -Q^{-c} \cdot [c]_Q`. -/
 theorem additiveContent_neg {Q : R} (hQ : Q ≠ 0) (c : ℤ) :
     additiveContent Q (-c) = -(Q ^ (-c) * additiveContent Q c) := by
   have h := additiveContent_add hQ (-c) c
@@ -270,8 +277,8 @@ theorem additiveContent_neg_eq_zero_iff {Q : R} (hQ : Q ≠ 0) (c : ℤ) :
     additiveContent Q (-c) = 0 ↔ additiveContent Q c = 0 := by
   rw [additiveContent_neg hQ, neg_eq_zero, mul_eq_zero, or_iff_right (zpow_ne_zero _ hQ)]
 
-/-- Additive contents separate contents less than `n` apart as soon as the `Q`-integers
-`[d]_Q`, `0 < d < n`, are nonzero: `[x]_Q - [y]_Q = Q ^ y [x - y]_Q`. -/
+/-- Additive contents separate contents less than {lean}`n` apart as soon as the {lean}`Q`-integers
+$`[d]_Q`, $`0 < d < n`, are nonzero: $`[x]_Q - [y]_Q = Q^y [x - y]_Q`. -/
 theorem additiveContent_inj {Q : R} (hQ : Q ≠ 0) {n : ℕ}
     (hn : ∀ d : ℕ, 0 < d → d < n → additiveContent Q d ≠ 0) {x y : ℤ} (hxy : |x - y| < n) :
     additiveContent Q x = additiveContent Q y ↔ x = y := by
@@ -288,14 +295,14 @@ theorem additiveContent_inj {Q : R} (hQ : Q ≠ 0) {n : ℕ}
     rw [hm, abs_neg] at hxy
     exact hn m (by omega) (by simpa using hxy) hzero
 
-/-- Away from `Q = 1`, the additive content is the usual quotient. -/
+/-- Away from $`Q = 1`, the additive content is the usual quotient. -/
 theorem additiveContent_eq_div {Q : R} (hQ : Q ≠ 0) (hQ1 : Q ≠ 1) (c : ℤ) :
     additiveContent Q c = (Q ^ c - 1) / (Q - 1) := by
   apply (eq_div_iff (sub_ne_zero.mpr hQ1)).mpr
   simpa only [mul_comm] using sub_one_mul_additiveContent hQ c
 
 /-- Each additive content varies continuously on the nonzero parameters; in
-particular `Q = 1` is not removed from its domain. -/
+particular $`Q = 1` is not removed from its domain. -/
 @[fun_prop]
 theorem continuousOn_additiveContent [TopologicalSpace R] [IsTopologicalDivisionRing R]
     (c : ℤ) : ContinuousOn (fun Q : R => additiveContent Q c) {Q | Q ≠ 0} := by
@@ -308,7 +315,7 @@ theorem continuousOn_additiveContent [TopologicalSpace R] [IsTopologicalDivision
       (continuousOn_id.inv₀ fun _ h => h).pow (i + 1)).neg
 
 /-- On a positive parameter, additive contents increase strictly with the integer
-content. This includes the ordinary symmetric-group parameter `Q = 1`. -/
+content. This includes the ordinary symmetric-group parameter $`Q = 1`. -/
 theorem strictMono_additiveContent [LinearOrder R] [IsStrictOrderedRing R]
     {Q : R} (hQ : 0 < Q) : StrictMono (additiveContent Q) := by
   apply strictMono_int_of_lt_succ
@@ -328,7 +335,7 @@ theorem additiveContent_sq_ne_zero [LinearOrder R] [IsStrictOrderedRing R]
     ∀ d : ℕ, 0 < d → d ≤ m → additiveContent (q ^ 2) d ≠ 0 :=
   fun _ hd _ => additiveContent_natCast_ne_zero_of_pos (sq_pos_of_pos hq) hd
 
-/-- The positive-real additive content family is continuous through `Q = 1`. -/
+/-- The positive-real additive content family is continuous through $`Q = 1`. -/
 @[fun_prop]
 theorem continuousOn_additiveContent_pos (c : ℤ) :
     ContinuousOn (fun Q : ℝ => additiveContent Q c) (Set.Ioi 0) :=
@@ -341,7 +348,7 @@ namespace YoungDiagram
 open TauCeti.TypeAHeckeAlgebra
 
 /-- Additive contents separate the addable cells when the quantum integers through
-`μ.card + 1` are nonzero. -/
+{lean}`μ.card + 1` are nonzero. -/
 theorem injOn_additiveContent_cellContent_of_forall_ne_zero (μ : YoungDiagram)
     {R : Type*} [Field R] {Q : R} (hQ : Q ≠ 0)
     (hQint : ∀ d : ℕ, 0 < d → d ≤ μ.card + 1 → additiveContent Q d ≠ 0) :
@@ -357,14 +364,14 @@ theorem injOn_additiveContent_cellContent_of_forall_ne_zero (μ : YoungDiagram)
     ((additiveContent_inj hQ (fun e he' he'' => hQint e he' (by omega)) habs).mp he))
 
 /-- Additive contents separate the addable cells of a fixed diagram at every
-positive parameter, including `Q = 1`. No bound on the diagram size is needed. -/
+positive parameter, including $`Q = 1`. No bound on the diagram size is needed. -/
 theorem injOn_additiveContent_cellContent (μ : YoungDiagram) {R : Type*} [Field R]
     [LinearOrder R] [IsStrictOrderedRing R] {Q : R} (hQ : 0 < Q) :
     Set.InjOn (fun c => additiveContent Q (cellContent c)) {c | IsAddable μ c} :=
   (strictMono_additiveContent hQ).injective.comp_injOn μ.injOn_cellContent
 
 /-- The inverse content differences appearing in one-box Lagrange interpolation
-are continuous across the entire positive-real parameter family, including at `1`. -/
+are continuous across the entire positive-real parameter family, including at $`1`. -/
 @[fun_prop]
 theorem continuousOn_inv_sub_additiveContent_cellContent {μ : YoungDiagram}
     {c d : ℕ × ℕ} (hc : IsAddable μ c) (hd : IsAddable μ d) (hne : c ≠ d) :

@@ -13,6 +13,8 @@ import Mathlib.Algebra.Group.Idempotent
 import Mathlib.Data.ZMod.Basic
 import Mathlib.RingTheory.Int.Basic
 
+set_option doc.verso true
+
 /-!
 # Power traces of a quadratic generator
 
@@ -26,8 +28,8 @@ public section
 
 namespace QuadraticAlgebra
 
-/-- If `x` and `y` have sum `b` and product `-a` after mapping into `R`, the trace of
-`ω ^ j` maps to `x ^ j + y ^ j`. -/
+/-- If {lean}`x` and {lean}`y` have sum {lean}`b` and product $`-a` after mapping into {lean}`R`,
+the trace of $`\omega^j` maps to $`x^j + y^j`. -/
 theorem algebraMap_trace_omega_pow {A R : Type*} [CommRing A] [CommRing R] [Algebra A R]
     {a b : A} {x y : R} (hadd : x + y = algebraMap A R b)
     (hmul : x * y = -algebraMap A R a) (j : ℕ) :
@@ -71,8 +73,8 @@ end QuadraticAlgebra
 
 namespace TauCeti
 
-/-- If `x + y = 1` and `xy = N`, the sum of their positive `j`th powers is the cast of
-an integer coprime to any `n` whose prime divisors divide `N`. -/
+/-- If $`x + y = 1` and $`xy = N`, the sum of their positive {lean}`j`th powers is the cast of
+an integer coprime to any {lean}`n` whose prime divisors divide {lean}`N`. -/
 theorem exists_isCoprime_pow_add_pow {R : Type*} [CommRing R] {n : ℕ} {N : ℤ}
     (hN : ∀ p : ℕ, p.Prime → p ∣ n → (p : ℤ) ∣ N) {x y : R}
     (hadd : x + y = 1) (hmul : x * y = (N : R)) {j : ℕ} (hj : 0 < j) :

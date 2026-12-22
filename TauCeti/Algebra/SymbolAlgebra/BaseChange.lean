@@ -7,13 +7,17 @@ module
 
 public import TauCeti.Algebra.SymbolAlgebra.Basic
 public import TauCeti.Algebra.TensorProduct.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of symbol algebras
 
-Using the universal property in `TauCeti.Algebra.SymbolAlgebra.Basic`, `baseChangeAlgEquiv`
-identifies the tensor product with the symbol algebra on the transported parameters.
-It preserves the monomial basis and is compatible with identity extensions and towers.
+Using the universal property in {module}`TauCeti.Algebra.SymbolAlgebra.Basic`,
+{forward (full := TauCeti.SymbolAlgebra.baseChangeAlgEquiv)}`baseChangeAlgEquiv` identifies the
+tensor product with the symbol algebra on the transported parameters. It preserves the monomial
+basis and is compatible with identity extensions and towers.
 -/
 
 public section
@@ -32,7 +36,7 @@ local notation "Sym[" K "]" =>
   SymbolAlgebra n (algebraMap R K ζ) (algebraMap R K a) (algebraMap R K b)
 
 /-- Two algebra maps from a scalar-extended symbol algebra agree if they agree on the images of
-`x` and `y`. -/
+{name}`x` and {name}`y`. -/
 @[ext]
 theorem tensor_algHom_ext {B : Type*} [Semiring B] [Algebra S B]
     {f g : S ⊗[R] Sym →ₐ[S] B}
@@ -63,27 +67,27 @@ noncomputable def baseChangeAlgEquiv (S : Type*) [CommSemiring S] [Algebra R S] 
     (by apply algHom_ext <;> simp [f, g, r, t])
     (by apply tensor_algHom_ext <;> simp [f, g, r, t])
 
-/-- The inverse sends the extended generator `x` to `1 ⊗ x`. -/
+/-- The inverse sends the extended generator {name}`x` to $`1 \otimes x`. -/
 @[simp]
 theorem baseChangeAlgEquiv_symm_x : (baseChangeAlgEquiv S).symm x = (1 ⊗ₜ[R] (x : Sym)) :=
   lift_x _ _ _ _ _
 
-/-- The inverse sends the extended generator `y` to `1 ⊗ y`. -/
+/-- The inverse sends the extended generator {name}`y` to $`1 \otimes y`. -/
 @[simp]
 theorem baseChangeAlgEquiv_symm_y : (baseChangeAlgEquiv S).symm y = (1 ⊗ₜ[R] (y : Sym)) :=
   lift_y _ _ _ _ _
 
-/-- The scalar extension equivalence sends `1 ⊗ x` to the extended generator `x`. -/
+/-- The scalar extension equivalence sends $`1 \otimes x` to the extended generator {name}`x`. -/
 @[simp]
 theorem baseChangeAlgEquiv_one_tmul_x : baseChangeAlgEquiv S (1 ⊗ₜ[R] (x : Sym)) = x :=
   ((baseChangeAlgEquiv S).symm_apply_eq.mp baseChangeAlgEquiv_symm_x).symm
 
-/-- The scalar extension equivalence sends `1 ⊗ y` to the extended generator `y`. -/
+/-- The scalar extension equivalence sends $`1 \otimes y` to the extended generator {name}`y`. -/
 @[simp]
 theorem baseChangeAlgEquiv_one_tmul_y : baseChangeAlgEquiv S (1 ⊗ₜ[R] (y : Sym)) = y :=
   ((baseChangeAlgEquiv S).symm_apply_eq.mp baseChangeAlgEquiv_symm_y).symm
 
-/-- Over commutative rings, assuming `n ≠ 0` and `ζ ^ n = 1`, scalar extension carries each
+/-- Over commutative rings, assuming $`n \ne 0` and $`\zeta^n = 1`, scalar extension carries each
 monomial basis vector to the vector with the same index. -/
 theorem baseChangeAlgEquiv_one_tmul_basis {F L : Type*} [CommRing F] [CommRing L]
     [Algebra F L] {ζ a b : F} [NeZero n] (hζ : ζ ^ n = 1)
@@ -120,7 +124,7 @@ theorem baseChangeAlgEquiv_refl :
       baseChangeAlgEquiv_one_tmul_x, baseChangeAlgEquiv_one_tmul_y]
 
 /-- In a tower, successive extensions agree with direct extension after the canonical tensor
-identifications and transport of the three parameters by `IsScalarTower.algebraMap_apply`. -/
+identifications and transport of the three parameters by {name}`IsScalarTower.algebraMap_apply`. -/
 theorem baseChangeAlgEquiv_trans (T : Type*) [CommSemiring T] [Algebra R T] [Algebra S T]
     [IsScalarTower R S T] :
     ((TauCeti.Algebra.TensorProduct.baseChangeTowerAlgEquiv R S Sym T).symm.trans

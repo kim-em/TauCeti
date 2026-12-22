@@ -16,16 +16,21 @@ set_option doc.verso true
 
 /-! # Polynomial signs between roots in a real closed field
 
-Signs are constant on root-free intervals, so a polynomial without roots has the sign of its
-leading coefficient everywhere. A polynomial without roots in $`[b, \infty)` has at $`b` the sign
-of its leading coefficient, and one without roots in $`(-\infty, b]` has at $`b` the sign of
-{name (full := Polynomial.leadingCoeff)}`leadingCoeff` times $`(-1)` to the power {name (full := Polynomial.natDegree)}`natDegree`. Up to the next root on either side of a point,
-a polynomial has the algebraic one-sided signs {name (full := Polynomial.derivSignLeft)}`derivSignLeft` and {name (full := Polynomial.derivSignRight)}`derivSignRight` of that point.
-Consequently a polynomial changes sign across an isolated root exactly when the root has odd
-multiplicity, and at a simple root the signs on either side are determined by the sign of the
-derivative. Between two nonroots, the change of sign is the sum of the jumps
-{name (full := Polynomial.derivSignRight)}`derivSignRight` minus {name (full := Polynomial.derivSignLeft)}`derivSignLeft` of the one-sided signs at the roots in between. A polynomial has
-constant sign on any set that none of its roots of odd multiplicity separates
+Signs are constant on root-free intervals, so a polynomial without roots has the sign of its leading
+coefficient everywhere. A polynomial without roots in $`[b, \infty)` has at $`b` the sign of its
+leading coefficient, and one without roots in $`(-\infty, b]` has at $`b` the sign of
+{name (full := Polynomial.leadingCoeff)}`leadingCoeff` times $`(-1)` to the power
+{name (full := Polynomial.natDegree)}`natDegree`. Up to the next root on either side of a point, a
+polynomial has the algebraic one-sided signs
+{name (full := Polynomial.derivSignLeft)}`derivSignLeft` and
+{name (full := Polynomial.derivSignRight)}`derivSignRight` of that point. Consequently a polynomial
+changes sign across an isolated root exactly when the root has odd multiplicity, and at a simple
+root the signs on either side are determined by the sign of the derivative. Between two nonroots,
+the change of sign is the sum of the jumps
+{name (full := Polynomial.derivSignRight)}`derivSignRight` minus
+{name (full := Polynomial.derivSignLeft)}`derivSignLeft` of the one-sided signs at the roots in
+between. A polynomial has constant sign on any set that none of its roots of odd multiplicity
+separates
 ({forward}`Polynomial.forall_eval_nonneg_or_forall_eval_nonpos_of_forall_odd_rootMultiplicity`).
 
 ## References
@@ -183,10 +188,13 @@ theorem sign_eval_sub_sign_eval_eq_sum (p : R[X]) {a b : R} (hab : a < b) (ha : 
 /-- A polynomial has constant sign on a set {lean}`S` if each of its roots of odd multiplicity lies
 on one side of {lean}`S`: below every point of {lean}`S` or above every point of {lean}`S`. For
 {lean}`S = Set.univ` this says that a polynomial whose roots all have even multiplicity does not
-change sign, and for $`S = [a, b]` that the roots of odd multiplicity lie outside {lean}`Set.Ioo a b`.
+change sign, and for $`S = [a, b]` that the roots of odd multiplicity lie outside $`(a, b)`.
 
-Generalizes the source's lemma that a polynomial without roots of odd multiplicity has constant sign from B. Braams, [bjbraams/lean-DLMF](https://github.com/bjbraams/lean-DLMF)
-({url}`https://github.com/bjbraams/lean-DLMF`), file [DLMF/OrthogonalPolynomials/General.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/OrthogonalPolynomials/General.lean). -/
+Generalizes the source's lemma that a polynomial without roots of odd multiplicity has constant sign
+from B. Braams, [bjbraams/lean-DLMF](https://github.com/bjbraams/lean-DLMF)
+({url}`https://github.com/bjbraams/lean-DLMF`), file
+[DLMF/OrthogonalPolynomials/General.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/OrthogonalPolynomials/General.lean).
+-/
 theorem forall_eval_nonneg_or_forall_eval_nonpos_of_forall_odd_rootMultiplicity
     {p : R[X]} {S : Set R}
     (hodd : ∀ r, Odd (p.rootMultiplicity r) → (∀ t ∈ S, r ≤ t) ∨ ∀ t ∈ S, t ≤ r) :

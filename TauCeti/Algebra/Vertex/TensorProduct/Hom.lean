@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Vertex.TensorProduct.Basic
 public import TauCeti.Algebra.Vertex.Hom
 
+set_option doc.verso true
+
 /-!
 # Factor morphisms of ordinary tensor-product vertex algebras
 
@@ -17,7 +19,7 @@ tensor-product algebra to either factor. For the adjoint module, their fields ar
 the two lifted factor fields.
 
 The factor-field formulas follow Popov's formalization of Rastelli's mathematics in
-`VOA/Core/TensorFieldLift.lean` at revision faedf8eb9e3fe275d3ac09e645aac694e496e965.
+the file VOA/Core/TensorFieldLift.lean at revision faedf8eb9e3fe275d3ac09e645aac694e496e965.
 The morphisms and their module restrictions are derived extensions using the destination's
 canonical tensor product, vertex morphisms and weak-module pullback.
 -/

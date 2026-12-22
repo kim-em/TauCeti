@@ -9,40 +9,49 @@ public import Mathlib.Algebra.Module.End
 public import Mathlib.Algebra.Ring.Subring.Defs
 public import TauCeti.Algebra.Group.Action.MulDistribMulAction
 public import TauCeti.Algebra.SkewMonoidAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The action of a skew monoid algebra on equivariant modules
 
-If a monoid `G` acts on a semiring `k` by ring automorphisms and `M` is a `k`-module with a
-distributive action of `G` satisfying `g • (a • x) = (g • a) • (g • x)`, the skew monoid algebra
-`SkewMonoidAlgebra k G` acts on `M`: the element `single g a` sends `x` to `a • g • x`. This is a
-ring homomorphism `SkewMonoidAlgebra.toAddMonoidEnd M` to the additive endomorphisms of `M`,
-because the twisted product `single g a * single h b = single (g * h) (a * g • b)` matches
-composition. It is the action of `A ⋊ Γ` on an object of `TauCeti.EquivariantModuleCat A Γ`.
+If a monoid $`G` acts on a semiring $`k` by ring automorphisms and $`M` is a $`k`-module with a
+distributive action of $`G` satisfying $`g \cdot (a \cdot x) = (g \cdot a) \cdot (g \cdot x)`, the
+skew monoid algebra {name}`SkewMonoidAlgebra` $`k` $`G` acts on $`M`: the element
+$`\operatorname{single}(g, a)` sends $`x` to $`a \cdot g \cdot x`. This is a ring homomorphism
+{forward}`SkewMonoidAlgebra.toAddMonoidEnd` (for $`M`) to the additive endomorphisms of $`M`,
+because the twisted product
+$`\operatorname{single}(g, a) \cdot \operatorname{single}(h, b) = \operatorname{single}(g h, a \cdot (g \cdot b))`
+matches composition. It is the action of $`A \rtimes \Gamma` on an object of
+{name (scope := "TauCeti.Algebra.Category.EquivariantModuleCat.Basic")}`TauCeti.EquivariantModuleCat`
+$`A` $`\Gamma`.
 
-The ring `k` is itself such a module (`TauCeti.smulDistribClass_self`), with `single g a` acting
-by `x ↦ a * (g • x)`. When `k` is a field of rational functions and `G` acts by affine
-substitutions, these are the difference operators with rational coefficients of Beuzart-Plessis,
-Liu, Zhang and Zhu, acting on rational functions.
+The ring $`k` is itself such a module ({name}`TauCeti.smulDistribClass_self`), with
+$`\operatorname{single}(g, a)` acting by $`x \mapsto a \cdot (g \cdot x)`. When $`k` is a field of
+rational functions and $`G` acts by affine substitutions, these are the difference operators with
+rational coefficients of Beuzart-Plessis, Liu, Zhang and Zhu, acting on rational functions.
 
-For a subring `A` of `k`, `SkewMonoidAlgebra.preservingSubring A` consists of the elements whose
-action maps `A` into itself. When `A` is stable under `G`, every element with coefficients in `A`
-belongs to it. Over a division ring, the divided difference
-`SkewMonoidAlgebra.dividedDifference g c`, acting as `x ↦ c⁻¹ * (x - g • x)`, belongs to it as
-soon as `c` divides `a - g • a` in `A` for every `a ∈ A`; this is how the operators `(1 - s) / ℓ`
-attached to affine reflections preserve polynomials.
+For a subring $`A` of $`k`, {forward}`SkewMonoidAlgebra.preservingSubring` $`A` consists of the
+elements whose action maps $`A` into itself. When $`A` is stable under $`G`, every element with
+coefficients in $`A` belongs to it. Over a division ring, the divided difference
+{forward}`SkewMonoidAlgebra.dividedDifference` $`g` $`c`, acting as
+$`x \mapsto c^{-1} \cdot (x - g \cdot x)`, belongs to it as soon as $`c` divides $`a - g \cdot a` in
+$`A` for every $`a \in A`; this is how the operators $`(1 - s) / \mathcal{l}` attached to affine
+reflections preserve polynomials.
 
 ## Main definitions
 
-* `SkewMonoidAlgebra.toAddMonoidEnd`: the action of `SkewMonoidAlgebra k G` on an equivariant
-  `k`-module.
-* `SkewMonoidAlgebra.preservingSubring`: the elements whose action on `k` preserves a subring.
-* `SkewMonoidAlgebra.dividedDifference`: the element `c⁻¹ (1 - g)`.
+* {forward}`SkewMonoidAlgebra.toAddMonoidEnd`: the action of {name}`SkewMonoidAlgebra` $`k` $`G` on
+  an equivariant $`k`-module.
+* {forward}`SkewMonoidAlgebra.preservingSubring`: the elements whose action on $`k` preserves a
+  subring.
+* {forward}`SkewMonoidAlgebra.dividedDifference`: the element $`c^{-1} (1 - g)`.
 
 ## References
 
 * R. Beuzart-Plessis, Y. Liu, W. Zhang, X. Zhu, *Isolation of cuspidal spectrum, with application
-  to the Gan–Gross–Prasad conjecture*, Ann. of Math. (2) **194** (2021), §2.4, the notation
+  to the Gan–Gross–Prasad conjecture*, Ann. of Math. (2) *194* (2021), §2.4, the notation
   before Lemma 2.20.
 -/
 
@@ -61,22 +70,23 @@ section Module
 variable (M : Type*) [AddCommMonoid M] [Module k M] [DistribMulAction G M]
   [SMulDistribClass G k M]
 
-/-- The compatibility `(g • a) • (g • x) = g • (a • x)`, as the commutation hypothesis of
-`SkewMonoidAlgebra.liftNCRingHom`. -/
+/-- The compatibility $`(g \cdot a) \cdot (g \cdot x) = g \cdot (a \cdot x)`, as the commutation
+hypothesis of {name}`SkewMonoidAlgebra.liftNCRingHom`. -/
 private theorem toAddMonoidEnd_comm (a : k) (g : G) :
     Module.toAddMonoidEnd k M (g • a) * DistribMulAction.toAddMonoidEnd G M g =
       DistribMulAction.toAddMonoidEnd G M g * Module.toAddMonoidEnd k M a :=
   AddMonoid.End.ext _ fun x ↦ (smul_distrib_smul g a x).symm
 
-/-- The action of `SkewMonoidAlgebra k G` on an equivariant `k`-module `M`, as a ring homomorphism
-to the additive endomorphisms of `M`: `single g a` acts by `x ↦ a • g • x`. -/
+/-- The action of {lean}`SkewMonoidAlgebra k G` on an equivariant {lean}`k`-module {lean}`M`, as a
+ring homomorphism to the additive endomorphisms of {lean}`M`: $`\operatorname{single}(g, a)` acts by
+$`x \mapsto a \cdot g \cdot x`. -/
 noncomputable def toAddMonoidEnd : SkewMonoidAlgebra k G →+* AddMonoid.End M :=
   liftNCRingHom (Module.toAddMonoidEnd k M) (DistribMulAction.toAddMonoidEnd G M)
     (toAddMonoidEnd_comm M _ _)
 
 variable {M}
 
-/-- The element `single g a` acts by `x ↦ a • g • x`. -/
+/-- The element {lean}`single g a` acts by $`x \mapsto a \cdot g \cdot x`. -/
 @[simp]
 theorem toAddMonoidEnd_single (g : G) (a : k) (x : M) :
     toAddMonoidEnd M (single g a) x = a • g • x := by
@@ -109,7 +119,7 @@ theorem toAddMonoidEnd_mul_apply (D D' : SkewMonoidAlgebra k G) (x : M) :
     toAddMonoidEnd M (D * D') x = toAddMonoidEnd M D (toAddMonoidEnd M D' x) := by
   rw [map_mul, AddMonoid.End.coe_mul, Function.comp_apply]
 
-/-- An element `D` acts by `x ↦ ∑ g, D g • g • x`. -/
+/-- An element {lean}`D` acts by $`x \mapsto \sum_g D(g) \cdot g \cdot x`. -/
 theorem toAddMonoidEnd_apply (D : SkewMonoidAlgebra k G) (x : M) :
     toAddMonoidEnd M D x = D.coeff.sum fun g a ↦ a • g • x := by
   conv_lhs => rw [← sum_coeff_single D]
@@ -138,8 +148,8 @@ theorem toAddMonoidEnd_sub_apply {M : Type*} [AddCommGroup M] [Module k M] [Dist
     toAddMonoidEnd M (D - D') x = toAddMonoidEnd M D x - toAddMonoidEnd M D' x := by
   rw [sub_eq_add_neg, toAddMonoidEnd_add_apply, toAddMonoidEnd_neg_apply, sub_eq_add_neg]
 
-/-- The elements of `SkewMonoidAlgebra k G` whose action on `k` maps the subring `A` into
-itself. -/
+/-- The elements of {lean}`SkewMonoidAlgebra k G` whose action on {lean}`k` maps the subring
+{lean}`A` into itself. -/
 def preservingSubring (A : Subring k) : Subring (SkewMonoidAlgebra k G) where
   carrier := {D | ∀ a ∈ A, toAddMonoidEnd k D a ∈ A}
   mul_mem' {D D'} hD hD' a ha := by
@@ -161,14 +171,15 @@ theorem mem_preservingSubring {A : Subring k} {D : SkewMonoidAlgebra k G} :
     D ∈ preservingSubring A ↔ ∀ a ∈ A, toAddMonoidEnd k D a ∈ A :=
   Iff.rfl
 
-/-- If `A` is stable under `g`, the element `single g a` with coefficient `a ∈ A` preserves
-`A`. -/
+/-- If {lean}`A` is stable under {lean}`g`, the element {lean}`single g a` with coefficient
+$`a \in A` preserves {lean}`A`. -/
 theorem single_mem_preservingSubring {A : Subring k} {g : G} {a : k} (ha : a ∈ A)
     (hg : ∀ x ∈ A, g • x ∈ A) : single g a ∈ preservingSubring A := fun x hx ↦ by
   rw [toAddMonoidEnd_single, smul_eq_mul]
   exact A.mul_mem ha (hg x hx)
 
-/-- If `A` is stable under `G`, every element with coefficients in `A` preserves `A`. -/
+/-- If {lean}`A` is stable under {lean}`G`, every element with coefficients in {lean}`A` preserves
+{lean}`A`. -/
 theorem mem_preservingSubring_of_forall_coeff_mem {A : Subring k} (hA : ∀ g : G, ∀ x ∈ A, g • x ∈ A)
     {D : SkewMonoidAlgebra k G} (hD : ∀ g, D.coeff g ∈ A) : D ∈ preservingSubring A := by
   rw [← sum_coeff_single D, Finsupp.sum]
@@ -180,13 +191,14 @@ section DivisionRing
 
 variable [DivisionRing k] [MulSemiringAction G k]
 
-/-- The divided difference `c⁻¹ (1 - g)`, acting on `k` by `x ↦ c⁻¹ * (x - g • x)`
-(`SkewMonoidAlgebra.toAddMonoidEnd_dividedDifference`). -/
+/-- The divided difference $`c^{-1} (1 - g)`, acting on {lean}`k` by
+$`x \mapsto c^{-1} \cdot (x - g \cdot x)`
+({forward}`SkewMonoidAlgebra.toAddMonoidEnd_dividedDifference`). -/
 noncomputable def dividedDifference (g : G) (c : k) : SkewMonoidAlgebra k G :=
   single 1 c⁻¹ - single g c⁻¹
 
 omit [MulSemiringAction G k] in
-/-- The divided difference `c⁻¹ (1 - g)` as an element of the skew monoid algebra. -/
+/-- The divided difference $`c^{-1} (1 - g)` as an element of the skew monoid algebra. -/
 theorem dividedDifference_def (g : G) (c : k) :
     dividedDifference g c = single 1 c⁻¹ - single g c⁻¹ :=
   (rfl)
@@ -197,8 +209,8 @@ theorem toAddMonoidEnd_dividedDifference (g : G) (c x : k) :
   rw [dividedDifference_def, toAddMonoidEnd_sub_apply, toAddMonoidEnd_single, toAddMonoidEnd_single,
     one_smul, smul_eq_mul, smul_eq_mul, mul_sub]
 
-/-- The divided difference `c⁻¹ (1 - g)` preserves a subring `A` as soon as `c` divides
-`a - g • a` in `A` for every `a ∈ A`. -/
+/-- The divided difference $`c^{-1} (1 - g)` preserves a subring {lean}`A` as soon as {lean}`c`
+divides $`a - g \cdot a` in {lean}`A` for every $`a \in A`. -/
 theorem dividedDifference_mem_preservingSubring {A : Subring k} {g : G} {c : k}
     (h : ∀ a ∈ A, ∃ b ∈ A, a - g • a = c * b) : dividedDifference g c ∈ preservingSubring A :=
   fun a ha ↦ by

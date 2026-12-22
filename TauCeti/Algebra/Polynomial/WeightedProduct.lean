@@ -8,40 +8,44 @@ module
 public import Mathlib.Algebra.Polynomial.Eval.Degree
 public import Mathlib.Algebra.Polynomial.Coeff
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The twisted product of two polynomials
 
-For polynomials `P Q : R[X]` and a unit `u : Rˣ`, the twisted product
-`Polynomial.weightedProduct P Q u = P(u⁻¹ X) · Q(u X)` scales the two factors by opposite
-powers of `u`. Comparing it with the plain product `P · Q` separates the two factors: this is
-the character-twist computation by which a Levi factor of a determinant is separated from its
-dual (Scholze, *On torsion in the cohomology of locally symmetric varieties*, Ann. of Math. 182
-(2015), proof of Lemma 5.3.4).
+For polynomials $`P, Q : R[X]` and a unit $`u : R^x`, the twisted product
+{forward_lean}`Polynomial.weightedProduct P Q u`, that is $`P(u^{-1} X) \cdot Q(u X)`, scales the
+two factors by opposite powers of $`u`. Comparing it with the plain product $`P \cdot Q`
+separates the two factors: this is the character-twist computation by which a Levi factor of a
+determinant is separated from its dual (Scholze, _On torsion in the cohomology of locally
+symmetric varieties_, Ann. of Math. 182 (2015), proof of Lemma 5.3.4).
 
-The coefficient of `X ^ j` of the twisted product is `∑_{a + b = j} P_a Q_b u^(b - a)`
-(`Polynomial.coeff_weightedProduct`). If the coefficients of two factorisations agree below
-degree `j` and all four factors have constant term `1`, the coefficients of `X ^ j` of the
-products and of the twisted products give `δP_j + δQ_j = 0` and `u^(-j) δP_j + u^j δQ_j = 0`
-for the differences, hence `(1 - u^(2j)) δQ_j = 0`. When every `1 - u^(2j)` is a unit, an
-induction on `j` shows that the factors agree.
+The coefficient of $`X^j` of the twisted product is $`\sum_{a + b = j} P_a Q_b u^{b - a}`
+({forward}`Polynomial.coeff_weightedProduct`). If the coefficients of two factorisations agree below
+degree $`j` and all four factors have constant term $`1`, the coefficients of $`X^j` of the products
+and of the twisted products give $`\delta P_j + \delta Q_j = 0` and
+$`u^{-j} \delta P_j + u^j \delta Q_j = 0` for the differences, hence $`(1 - u^{2j}) \delta Q_j = 0`.
+When every $`1 - u^{2j}` is a unit, an induction on $`j` shows that the factors agree.
 
-No domain or characteristic hypothesis is needed: the separation hypothesis is invertibility of
-each `1 - u^(2j)`, not `u^(2j) ≠ 1`. Over `ZMod 9` with `u = 2`, the pairs `(1 + 3X, 1)` and
-`(1, 1 + 3X)` have the same product and the same twisted product, while `1 - u^2 = 6` is nonzero
-but not a unit.
+No domain or characteristic hypothesis is needed: the separation hypothesis is invertibility of each
+$`1 - u^{2j}`, not $`u^{2j} \ne 1`. Over $`\mathbb{Z}/9\mathbb{Z}` with $`u = 2`, the pairs
+$`(1 + 3X, 1)` and $`(1, 1 + 3X)` have the same product and the same twisted product, while
+$`1 - u^2 = 6` is nonzero but not a unit.
 
 ## Main definitions
 
-* `Polynomial.weightedProduct P Q u`: the twisted product `P(u⁻¹ X) · Q(u X)`.
+* {forward}`Polynomial.weightedProduct` applied to $`P`, $`Q`, $`u`: the twisted product
+  $`P(u^{-1} X) \cdot Q(u X)`.
 
 ## Main results
 
-* `Polynomial.weightedProduct_one`: at `u = 1` the twisted product is `P * Q`.
-* `Polynomial.coeff_zero_weightedProduct`: the constant coefficient is `P(0) · Q(0)`.
-* `Polynomial.map_weightedProduct`: compatibility with coefficient change along a ring map.
-* `Polynomial.weightedProduct_inv`: exchanging the factors inverts the unit.
-* `Polynomial.eq_and_eq_of_mul_eq_of_weightedProduct_eq`: twisted-product separation.
+* {forward}`Polynomial.weightedProduct_one`: at $`u = 1` the twisted product is $`P \cdot Q`.
+* {forward}`Polynomial.coeff_zero_weightedProduct`: the constant coefficient is $`P(0) \cdot Q(0)`.
+* {forward}`Polynomial.map_weightedProduct`: compatibility with coefficient change along a ring map.
+* {forward}`Polynomial.weightedProduct_inv`: exchanging the factors inverts the unit.
+* {forward}`Polynomial.eq_and_eq_of_mul_eq_of_weightedProduct_eq`: twisted-product separation.
 -/
 
 public section
@@ -52,8 +56,8 @@ section CommSemiring
 
 variable {R S : Type*} [CommSemiring R] [CommSemiring S]
 
-/-- The twisted product `P(u⁻¹ X) · Q(u X)` of two polynomials, scaling the variable of the two
-factors by opposite powers of the unit `u`. -/
+/-- The twisted product $`P(u^{-1} X) \cdot Q(u X)` of two polynomials, scaling the variable of the
+two factors by opposite powers of the unit {lean}`u`. -/
 noncomputable def weightedProduct (P Q : R[X]) (u : Rˣ) : R[X] :=
   P.comp (C (↑u⁻¹ : R) * X) * Q.comp (C (u : R) * X)
 
@@ -61,12 +65,12 @@ theorem weightedProduct_def (P Q : R[X]) (u : Rˣ) :
     P.weightedProduct Q u = P.comp (C (↑u⁻¹ : R) * X) * Q.comp (C (u : R) * X) :=
   (rfl)
 
-/-- At `u = 1` the twisted product is the ordinary product. -/
+/-- At $`u = 1` the twisted product is the ordinary product. -/
 @[simp]
 theorem weightedProduct_one (P Q : R[X]) : P.weightedProduct Q 1 = P * Q := by
   simp [weightedProduct_def]
 
-/-- The coefficient of `X ^ n` of the twisted product is `∑_{a + b = n} P_a Q_b u^(-a) u^b`. -/
+/-- The coefficient of $`X^n` of the twisted product is $`\sum_{a + b = n} P_a Q_b u^{-a} u^b`. -/
 theorem coeff_weightedProduct (P Q : R[X]) (u : Rˣ) (n : ℕ) :
     (P.weightedProduct Q u).coeff n =
       ∑ x ∈ Finset.antidiagonal n,
@@ -74,7 +78,7 @@ theorem coeff_weightedProduct (P Q : R[X]) (u : Rˣ) (n : ℕ) :
   simp only [weightedProduct_def, coeff_mul, comp_C_mul_X_coeff]
   exact Finset.sum_congr rfl fun _ _ => by ring
 
-/-- The constant coefficient of the twisted product is `P(0) · Q(0)`. -/
+/-- The constant coefficient of the twisted product is $`P(0) \cdot Q(0)`. -/
 @[simp]
 theorem coeff_zero_weightedProduct (P Q : R[X]) (u : Rˣ) :
     (P.weightedProduct Q u).coeff 0 = P.coeff 0 * Q.coeff 0 := by
@@ -98,9 +102,9 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- If two pairs of polynomials with constant term `1` have the same coefficients below degree
-`j ≠ 0`, the weighted sum over `a + b = j` of the differences `P_a Q_b - P'_a Q'_b` only sees
-the two extreme terms `(j, 0)` and `(0, j)`. -/
+/-- If two pairs of polynomials with constant term $`1` have the same coefficients below degree
+$`j \ne 0`, the weighted sum over $`a + b = j` of the differences $`P_a Q_b - P'_a Q'_b` only sees
+the two extreme terms $`(j, 0)` and $`(0, j)`. -/
 private theorem sum_antidiagonal_coeff_sub_mul {P Q P' Q' : R[X]} {j : ℕ} (hj : j ≠ 0)
     (hcP : P.coeff 0 = 1) (hcQ : Q.coeff 0 = 1) (hcP' : P'.coeff 0 = 1) (hcQ' : Q'.coeff 0 = 1)
     (hlt : ∀ i < j, P.coeff i = P'.coeff i ∧ Q.coeff i = Q'.coeff i) (w : ℕ × ℕ → R) :
@@ -113,10 +117,10 @@ private theorem sum_antidiagonal_coeff_sub_mul {P Q P' Q' : R[X]} {j : ℕ} (hj 
     simp only [ne_eq, Prod.mk.injEq] at ha hb
     rw [(hlt a (by omega)).1, (hlt b (by omega)).2, sub_self, zero_mul]
 
-/-- **Twisted-product separation.** Let `P, Q, P', Q'` be polynomials of degree at most `n` with
-constant term `1` over any commutative ring. If `P * Q = P' * Q'`, the twisted products by a unit
-`u` agree, and `1 - u ^ (2 * j)` is a unit for every `1 ≤ j ≤ n`, then `P = P'` and `Q = Q'`
-(Scholze, proof of Lemma 5.3.4). -/
+/-- *Twisted-product separation.* Let $`P, Q, P', Q'` be polynomials of degree at most {lean}`n`
+with constant term $`1` over any commutative ring. If $`P \cdot Q = P' \cdot Q'`, the twisted
+products by a unit {lean}`u` agree, and $`1 - u^{2 \cdot j}` is a unit for every $`1 \le j \le n`,
+then $`P = P'` and $`Q = Q'` (Scholze, proof of Lemma 5.3.4). -/
 theorem eq_and_eq_of_mul_eq_of_weightedProduct_eq {n : ℕ} {u : Rˣ} {P Q P' Q' : R[X]}
     (hP : P.natDegree ≤ n) (hQ : Q.natDegree ≤ n) (hP' : P'.natDegree ≤ n)
     (hQ' : Q'.natDegree ≤ n) (hcP : P.coeff 0 = 1) (hcQ : Q.coeff 0 = 1)

@@ -10,23 +10,29 @@ public import Mathlib.Algebra.QuadraticAlgebra.Basic
 public import Mathlib.RingTheory.Nilpotent.Defs
 public import TauCeti.Algebra.DualNumber.Basic
 import Mathlib.RingTheory.DualNumber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic algebras with a repeated root
 
-The quadratic algebra `QuadraticAlgebra R 0 0` is `R[X]/(X²)`, which is Mathlib's ring of
-dual numbers `R[ε]`. Mathlib's equivalence `QuadraticAlgebra.algEquivDualNumber` sends the
-generator `ω` to `ε`; it is the lift at `ε`, with inverse `DualNumber.lift` at `ω`. This file
-records its coordinates.
+The quadratic algebra $`\operatorname{QuadraticAlgebra}(R, 0, 0)` is $`R[X]/(X^2)`, which is
+Mathlib's ring of dual numbers $`R[\varepsilon]`. Mathlib's equivalence
+{name}`QuadraticAlgebra.algEquivDualNumber` sends the generator $`\omega` to $`\varepsilon`; it is
+the lift at $`\varepsilon`, with inverse {name}`DualNumber.lift` at $`\omega`. This file records its
+coordinates.
 
-More generally, when the defining polynomial `X² - bX - a` of `QuadraticAlgebra R a b` is
-the square `(X - r)²`, that is `a = -r²` and `b = 2r`, the change of generator `ω ↦ ω - r`
-identifies the algebra with the dual numbers (`algEquivDualNumberOfDoubleRoot`).
+More generally, when the defining polynomial $`X^2 - bX - a` of
+{forward_lean}`QuadraticAlgebra R a b` is the square $`(X - r)^2`, that is $`a = -r^2` and
+$`b = 2r`, the change of generator $`\omega \mapsto \omega - r` identifies the algebra with the dual
+numbers
+({forward (full := QuadraticAlgebra.algEquivDualNumberOfDoubleRoot)}`algEquivDualNumberOfDoubleRoot`).
 
-In such an algebra the norm of `x + yω` is `(x + ry)²`, and over a reduced ring the
-nilpotent elements are exactly those with `x + ry = 0`. In particular the algebra is not
-reduced over a nontrivial ring, since the dual numbers are not. Whenever `b = 0`, the trace of
-`x + yω` is `2x`.
+In such an algebra the norm of $`x + y\omega` is $`(x + ry)^2`, and over a reduced ring the
+nilpotent elements are exactly those with $`x + ry = 0`. In particular the algebra is not
+reduced over a nontrivial ring, since the dual numbers are not. Whenever $`b = 0`, the trace of
+$`x + y\omega` is $`2x`.
 -/
 
 public section
@@ -52,15 +58,15 @@ theorem algEquivDualNumber_symm_eps :
     (algEquivDualNumber R).symm ε = ω := by
   rw [AlgEquiv.symm_apply_eq, algEquivDualNumber_omega]
 
-/-- The inverse of `algEquivDualNumber` reads off the two coordinates of a dual number. -/
+/-- The inverse of {name}`algEquivDualNumber` reads off the two coordinates of a dual number. -/
 @[simp]
 theorem algEquivDualNumber_symm_apply (x : R[ε]) :
     (algEquivDualNumber R).symm x = ⟨x.fst, x.snd⟩ := by
   rw [AlgEquiv.symm_apply_eq]
   ext <;> simp
 
-/-- A quadratic algebra whose defining polynomial is `(X - r)²` is the ring of dual numbers,
-with `ω ↦ r + ε`. -/
+/-- A quadratic algebra whose defining polynomial is $`(X - r)^2` is the ring of dual numbers,
+with $`\omega \mapsto r + \varepsilon`. -/
 def algEquivDualNumberOfDoubleRoot {a b : R} (r : R) (ha : a = -r ^ 2) (hb : b = 2 * r) :
     QuadraticAlgebra R a b ≃ₐ[R] R[ε] :=
   (changeGeneratorEquiv 0 0 1 r (by simp [ha]) (by simp [hb])).trans (algEquivDualNumber R)
@@ -82,7 +88,8 @@ theorem algEquivDualNumberOfDoubleRoot_omega {a b : R} (r : R) (ha : a = -r ^ 2)
     algEquivDualNumberOfDoubleRoot r ha hb (ω : QuadraticAlgebra R a b) = inl r + ε := by
   ext <;> simp
 
-/-- The inverse of `algEquivDualNumberOfDoubleRoot` sends `x + yε` to `(x - ry) + yω`. -/
+/-- The inverse of {name}`algEquivDualNumberOfDoubleRoot` sends $`x + y\varepsilon` to
+$`(x - ry) + y\omega`. -/
 @[simp]
 theorem algEquivDualNumberOfDoubleRoot_symm_apply {a b : R} (r : R) (ha : a = -r ^ 2)
     (hb : b = 2 * r) (x : R[ε]) :
@@ -90,21 +97,21 @@ theorem algEquivDualNumberOfDoubleRoot_symm_apply {a b : R} (r : R) (ha : a = -r
   rw [AlgEquiv.symm_apply_eq]
   ext <;> simp
 
-/-- When the defining polynomial is `(X - r)²`, the norm of `x + yω` is `(x + ry)²`. -/
+/-- When the defining polynomial is $`(X - r)^2`, the norm of $`x + y\omega` is $`(x + ry)^2`. -/
 theorem norm_eq_sq_of_double_root {a b : R} (r : R) (ha : a = -r ^ 2) (hb : b = 2 * r)
     (z : QuadraticAlgebra R a b) : norm z = (z.re + r * z.im) ^ 2 := by
   subst ha hb
   rw [norm_def]
   ring
 
-/-- When `b = 0`, so in particular in `QuadraticAlgebra R 0 0`, the trace of `x + yω` is
-`2x`. -/
+/-- When $`b = 0`, so in particular in {lean}`QuadraticAlgebra R 0 0`, the trace of $`x + y\omega`
+is $`2x`. -/
 theorem trace_eq_two_mul_re {a : R} (z : QuadraticAlgebra R a 0) : trace z = 2 * z.re := by
   simp [trace_def]
 
-/-- Over a reduced ring, when the defining polynomial is `(X - r)²`, an element `x + yω` is
-nilpotent exactly when `x + ry = 0`. For `QuadraticAlgebra R 0 0` (take `r = 0`) the
-nilpotent elements form the line `R ω`. -/
+/-- Over a reduced ring, when the defining polynomial is $`(X - r)^2`, an element $`x + y\omega` is
+nilpotent exactly when $`x + ry = 0`. For {lean}`QuadraticAlgebra R 0 0` (take $`r = 0`) the
+nilpotent elements form the line $`R \omega`. -/
 theorem isNilpotent_iff_of_double_root [IsReduced R] {a b : R} (r : R) (ha : a = -r ^ 2)
     (hb : b = 2 * r) {z : QuadraticAlgebra R a b} :
     IsNilpotent z ↔ z.re + r * z.im = 0 := by
@@ -112,7 +119,7 @@ theorem isNilpotent_iff_of_double_root [IsReduced R] {a b : R} (r : R) (ha : a =
     isNilpotent_iff_isNilpotent_fst, isNilpotent_iff_eq_zero,
     fst_algEquivDualNumberOfDoubleRoot]
 
-/-- Over a nontrivial ring, a quadratic algebra whose defining polynomial is `(X - r)²` is not
+/-- Over a nontrivial ring, a quadratic algebra whose defining polynomial is $`(X - r)^2` is not
 reduced, since the dual numbers are not. -/
 theorem not_isReduced_of_double_root [Nontrivial R] {a b : R} (r : R) (ha : a = -r ^ 2)
     (hb : b = 2 * r) : ¬IsReduced (QuadraticAlgebra R a b) := fun _ ↦

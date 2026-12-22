@@ -11,55 +11,64 @@ public import TauCeti.Algebra.TypeAHeckeAlgebra.Seminormal.Induction
 import TauCeti.Algebra.TypeAHeckeAlgebra.Seminormal.PathIdeal
 import TauCeti.Algebra.TypeAHeckeAlgebra.Seminormal.AddableBranching
 
+set_option doc.verso true
+
 /-!
 # Branching and one-box induction of Murphy's Specht modules
 
-Let `K` be a field, `q : Kˣ` and `Q = q²`, and suppose that the `Q`-integers `[d]_Q`,
-`0 < d ≤ n + 1`, are nonzero, the split-semisimplicity criterion of `H_(n+1)(q)`. This file proves
-the branching rule and the one-box induction rule for the Specht modules `S^p`, the cell modules
-of Murphy's cellular basis (`TauCeti.TypeAHeckeAlgebra.murphyCellularBasis`), along the tower map
-`TauCeti.TypeAHeckeAlgebra.strandIncl : H_n(q) → H_(n+1)(q)`, which adds an uncrossed last strand:
+Let $`K` be a field, $`q \in K^\times` and $`Q = q^2`, and suppose that the $`Q`-integers $`[d]_Q`,
+$`0 < d \le n + 1`, are nonzero, the split-semisimplicity criterion of $`H_{n+1}(q)`. This file
+proves the branching rule and the one-box induction rule for the Specht modules $`S^p`, the cell
+modules of Murphy's cellular basis ({name}`TauCeti.TypeAHeckeAlgebra.murphyCellularBasis`), along
+the tower map {name}`TauCeti.TypeAHeckeAlgebra.strandIncl` : $`H_n(q) \to H_{n+1}(q)`, which adds
+an uncrossed last strand:
 
-* restriction: for a partition `p` of `n + 1`, the restriction of `S^p` to `H_n(q)` is isomorphic
-  to the direct sum of the Specht modules `S^ν` over the partitions `ν` of `n` whose Young diagram
-  is contained in that of `p`, that is, those obtained from `p` by removing one box
-  (`TauCeti.TypeAHeckeAlgebra.exists_linearEquiv_cellModule_murphyCellularBasis_strandIncl`);
-* induction: for a partition `p` of `n`, the induced module `H_(n+1)(q) ⊗_(H_n(q)) S^p`, the
-  balanced extension of scalars along `strandIncl`, is isomorphic as an `H_(n+1)(q)`-module to the
-  direct sum of the Specht modules `S^ν` over the partitions `ν` of `n + 1` whose Young diagram
-  contains that of `p`, that is, those obtained from `p` by adding one box
-  (`nonempty_balancedExtension_cellModule_murphyCellularBasis_linearEquiv`).
+* restriction: for a partition $`p` of $`n + 1`, the restriction of $`S^p` to $`H_n(q)` is
+  isomorphic to the direct sum of the Specht modules $`S^{\nu}` over the partitions $`\nu` of $`n`
+  whose Young diagram is contained in that of $`p`, that is, those obtained from $`p` by removing
+  one box
+  ({forward}`TauCeti.TypeAHeckeAlgebra.exists_linearEquiv_cellModule_murphyCellularBasis_strandIncl`);
+* induction: for a partition $`p` of $`n`, the induced module $`H_{n+1}(q) \otimes_{H_n(q)} S^p`,
+  the balanced extension of scalars along
+  {name (full := TauCeti.TypeAHeckeAlgebra.strandIncl)}`strandIncl`, is isomorphic as an
+  $`H_{n+1}(q)`-module to the direct sum of the Specht modules $`S^{\nu}` over the partitions
+  $`\nu` of $`n + 1` whose Young diagram contains that of $`p`, that is, those obtained from $`p`
+  by adding one box
+  ({forward}`TauCeti.TypeAHeckeAlgebra.nonempty_balancedExtension_cellModule_murphyCellularBasis_linearEquiv`).
 
 The summands are indexed by partitions, so each appears with multiplicity one. Both rules are
-transported from the seminormal model: under the criterion `S^p` is isomorphic to the seminormal
-module of `p` (`exists_linearEquiv_cellModule_murphyCellularBasis_seminormal`), whose restriction
-splits over the corners of `p` along the tableau bases
-(`TauCeti.TypeAHeckeAlgebra.seminormalRep_cast_strandIncl_cornerFunEquiv`). For induction, `S^p`
-is realized as the left ideal `H_n(q) e_t` of a seminormal path idempotent `e_t`, for any standard
-`p`-tableau `t` (`nonempty_cellModule_murphyCellularBasis_linearEquiv_span`), and the induced
-ideal splits over the one-box extensions of the path `t`
-(`TauCeti.TypeAHeckeAlgebra.seminormalPathIdealInductionEquiv`). The summands are reindexed by
-partitions through `YoungDiagram.cornersEquivPartition`, which erases a corner, and
-`TauCeti.TypeAHeckeAlgebra.successorShapeEquiv`, which reads off the shape of a one-box extension.
+transported from the seminormal model: under the criterion $`S^p` is isomorphic to the seminormal
+module of $`p`
+({name (full := TauCeti.TypeAHeckeAlgebra.exists_linearEquiv_cellModule_murphyCellularBasis_seminormal)}`exists_linearEquiv_cellModule_murphyCellularBasis_seminormal`),
+whose restriction splits over the corners of $`p` along the tableau bases
+({name}`TauCeti.TypeAHeckeAlgebra.seminormalRep_cast_strandIncl_cornerFunEquiv`). For induction,
+$`S^p` is realized as the left ideal $`H_n(q) e_t` of a seminormal path idempotent $`e_t`, for any
+standard $`p`-tableau $`t`
+({forward}`TauCeti.TypeAHeckeAlgebra.nonempty_cellModule_murphyCellularBasis_linearEquiv_span`),
+and the induced ideal splits over the one-box extensions of the path $`t`
+({name}`TauCeti.TypeAHeckeAlgebra.seminormalPathIdealInductionEquiv`). The summands are reindexed
+by partitions through {name}`YoungDiagram.cornersEquivPartition`, which erases a corner, and
+{name}`TauCeti.TypeAHeckeAlgebra.successorShapeEquiv`, which reads off the shape of a one-box
+extension.
 
 The isomorphisms are not claimed to be compatible with the tableau bases of the Specht modules,
 and nothing is asserted away from the criterion.
 
 ## Main results
 
-* `TauCeti.TypeAHeckeAlgebra.nonempty_cellModule_murphyCellularBasis_linearEquiv_span`: the
-  Specht module `S^p` is isomorphic to the left ideal `H_n(q) e_t` for every standard
-  `p`-tableau `t`.
-* `TauCeti.TypeAHeckeAlgebra.exists_linearEquiv_cellModule_murphyCellularBasis_strandIncl`: the
-  branching rule.
-* `nonempty_balancedExtension_cellModule_murphyCellularBasis_linearEquiv`: the one-box induction
-  rule.
+* {forward}`TauCeti.TypeAHeckeAlgebra.nonempty_cellModule_murphyCellularBasis_linearEquiv_span`:
+  the Specht module $`S^p` is isomorphic to the left ideal $`H_n(q) e_t` for every standard
+  $`p`-tableau $`t`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.exists_linearEquiv_cellModule_murphyCellularBasis_strandIncl`:
+  the branching rule.
+* {forward}`TauCeti.TypeAHeckeAlgebra.nonempty_balancedExtension_cellModule_murphyCellularBasis_linearEquiv`:
+  the one-box induction rule.
 
 ## References
 
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Chapter 3.
-* H. Wenzl, *Hecke algebras of type A_n and subfactors*, Invent. Math. 92 (1988), 349–383,
+* H. Wenzl, _Hecke algebras of type $`A_n` and subfactors_, Invent. Math. 92 (1988), 349–383,
   Section 2.
 -/
 
@@ -73,12 +82,12 @@ open scoped TauCeti.PartitionLex
 
 variable {K : Type*} [Field K] {q : Kˣ} {n : ℕ}
 
-/-! ### Specht modules as path ideals -/
+/-! # Specht modules as path ideals -/
 
-/-- **Specht modules are path ideals.** Over a field, when the `Q`-integers `[d]_Q`, `0 < d ≤ n`,
-are nonzero with `Q = q²`, the Specht module `S^p` of Murphy's cellular basis is isomorphic, as an
-`H_n(q)`-module, to the left ideal `H_n(q) e_t` generated by the seminormal path idempotent `e_t`
-of any standard tableau `t` of shape `p`. -/
+/-- *Specht modules are path ideals.* Over a field, when the $`Q`-integers $`[d]_Q`, $`0 < d \le n`,
+are nonzero with $`Q = q^2`, the Specht module $`S^p` of Murphy's cellular basis is isomorphic, as
+an $`H_n(q)`-module, to the left ideal $`H_n(q) e_t` generated by the seminormal path idempotent
+$`e_t` of any standard tableau {lean}`t` of shape $`p`. -/
 theorem nonempty_cellModule_murphyCellularBasis_linearEquiv_span
     (hn : ∀ d : ℕ, 0 < d → d ≤ n → additiveContent ((q : K) ^ 2) d ≠ 0)
     (t : Σ p : n.Partition, StandardYoungTableau (ofPartition p)) :
@@ -95,7 +104,7 @@ theorem nonempty_cellModule_murphyCellularBasis_linearEquiv_span
         LinearMap.coe_toAddHom, LinearEquiv.coe_toLinearMap, LinearEquiv.trans_apply,
         LinearEquiv.apply_symm_apply, he, seminormalBlockRep_apply] }⟩
 
-/-! ### Restriction -/
+/-! # Restriction -/
 
 /-- The functions on the standard tableaux of two equal Young diagrams. -/
 private def tableauFunCongr {ν ν' : YoungDiagram} (h : ν = ν') :
@@ -116,12 +125,12 @@ private theorem tableauFunCongr_seminormalRep
   -- Once the diagrams agree, both identifications of tableaux are the identity.
   rfl
 
-/-- **The branching rule for Murphy's Specht modules.** Over a field, when the `Q`-integers
-`[d]_Q`, `0 < d ≤ n + 1`, are nonzero with `Q = q²`, the restriction of the Specht module `S^p` of
-a partition `p` of `n + 1` along the tower map `strandIncl : H_n(q) → H_(n+1)(q)` is the direct
-sum of the Specht modules `S^ν` over the partitions `ν` of `n` whose diagram is contained in that
-of `p`, each once: there is a linear equivalence intertwining `strandIncl x` on `S^p` with `x` on
-the sum. -/
+/-- *The branching rule for Murphy's Specht modules.* Over a field, when the $`Q`-integers $`[d]_Q`,
+$`0 < d \le n + 1`, are nonzero with $`Q = q^2`, the restriction of the Specht module $`S^p` of a
+partition {lean}`p` of $`n + 1` along the tower map {name}`strandIncl` : $`H_n(q) \to H_{n+1}(q)` is
+the direct sum of the Specht modules $`S^{\nu}` over the partitions $`\nu` of {lean}`n` whose
+diagram is contained in that of {lean}`p`, each once: there is a linear equivalence intertwining
+$`\operatorname{strandIncl}(x)` on $`S^p` with $`x` on the sum. -/
 theorem exists_linearEquiv_cellModule_murphyCellularBasis_strandIncl
     (hn : ∀ d : ℕ, 0 < d → d ≤ n + 1 → additiveContent ((q : K) ^ 2) d ≠ 0)
     (p : ((n + 1).Partition)ᵒᵈ) :
@@ -171,13 +180,14 @@ theorem exists_linearEquiv_cellModule_murphyCellularBasis_strandIncl
   -- Reindexing the summands is linear over `H_n(q)`.
   exact (LinearEquiv.piCongrLeft (TypeAHeckeAlgebra K q n) φ σ).map_smul x _
 
-/-! ### Induction -/
+/-! # Induction -/
 
-/-- **The one-box induction rule for Murphy's Specht modules.** Over a field, when the
-`Q`-integers `[d]_Q`, `0 < d ≤ n + 1`, are nonzero with `Q = q²`, inducing the Specht module `S^p`
-of a partition `p` of `n` along the tower map `strandIncl : H_n(q) → H_(n+1)(q)`, by the balanced
-extension of scalars `H_(n+1)(q) ⊗_(H_n(q)) S^p`, gives the direct sum of the Specht modules `S^ν`
-over the partitions `ν` of `n + 1` whose diagram contains that of `p`, each once. -/
+/-- *The one-box induction rule for Murphy's Specht modules.* Over a field, when the $`Q`-integers
+$`[d]_Q`, $`0 < d \le n + 1`, are nonzero with $`Q = q^2`, inducing the Specht module $`S^p` of a
+partition {lean}`p` of {lean}`n` along the tower map {name}`strandIncl` : $`H_n(q) \to H_{n+1}(q)`,
+by the balanced extension of scalars $`H_{n+1}(q) \otimes_{H_n(q)} S^p`, gives the direct sum of the
+Specht modules $`S^{\nu}` over the partitions $`\nu` of $`n + 1` whose diagram contains that of
+{lean}`p`, each once. -/
 theorem nonempty_balancedExtension_cellModule_murphyCellularBasis_linearEquiv
     (hn : ∀ d : ℕ, 0 < d → d ≤ n + 1 → additiveContent ((q : K) ^ 2) d ≠ 0)
     (p : (n.Partition)ᵒᵈ) :

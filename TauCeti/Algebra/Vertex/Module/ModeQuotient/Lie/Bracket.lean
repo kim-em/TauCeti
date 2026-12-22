@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Vertex.Module.ModeQuotient.Lie.Derivative.Right
 import Mathlib.LinearAlgebra.Quotient.Bilinear
 
+set_option doc.verso true
+
 /-!
 # The bilinear bracket on the derivative quotient
 
@@ -53,8 +55,8 @@ theorem bracket_mk (A : FormalVertexAxioms 𝕜 V) (x y : ℤ →₀ V) :
       Submodule.Quotient.mk (rawBracket A x y) := by
   simp only [bracket, LinearMap.liftQ₂_mk, LinearMap.compr₂_apply, Submodule.mkQ_apply]
 
-/-- Under a cutoff `N` on the state products `a_(i) b`, the bracket of the generators
-`a_m` and `b_k` is the finite sum `Σ_{i<N} choose(m,i) • (a_(i) b)_{m+k-i}`
+/-- Under a cutoff {lean}`N` on the state products $`a_i b`, the bracket of the generators
+$`a_m` and $`b_k` is the finite sum $`\sum_{i<N} \binom{m}{i} \cdot (a_{(i)} b)_{m+k-i}`
 with integer binomial coefficients. -/
 theorem bracket_generator_eq_sum (A : FormalVertexAxioms 𝕜 V)
     (a b : V) (m k : ℤ) {N : ℕ}

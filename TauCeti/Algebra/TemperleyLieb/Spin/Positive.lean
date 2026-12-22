@@ -10,30 +10,32 @@ public import TauCeti.LinearAlgebra.Matrix.Trace.Positive
 public import Mathlib.Analysis.Matrix.Order
 import Mathlib.Analysis.SpecialFunctions.Arcosh
 
+set_option doc.verso true
+
 /-!
 # Positive spin models for Temperley–Lieb algebras
 
-For a negative real spin parameter `q`, the spin generator matrices are Hermitian and the
-configuration weights are strictly positive. Thus the weighted matrix trace is a faithful
-positive functional; its pullback along `spinRep` is the Markov trace. It is tracial on the
-represented algebra, not in general on the entire matrix algebra.
+For a negative real spin parameter $`q`, the spin generator matrices are Hermitian and the
+configuration weights are strictly positive. Thus the weighted matrix trace is a faithful positive
+functional; its pullback along {name (full := TauCeti.TemperleyLieb.spinRep)}`spinRep` is the Markov
+trace. It is tracial on the represented algebra, not in general on the entire matrix algebra.
 
-Every real loop parameter `δ ≥ 2`, including the boundary `δ = 2`, admits such a spin parameter.
-This gives positive receiving matrix models for the continuous range of loop parameters,
-without requiring a star structure on the presented Temperley–Lieb algebra. No injectivity of
-the spin representation is asserted.
+Every real loop parameter $`\delta \ge 2`, including the boundary $`\delta = 2`, admits such a spin
+parameter. This gives positive receiving matrix models for the continuous range of loop parameters,
+without requiring a star structure on the presented Temperley–Lieb algebra. No injectivity of the
+spin representation is asserted.
 
-Use `open scoped ComplexOrder MatrixOrder` for the scalar and positive-semidefinite matrix
-orders when applying the positive functional.
+Use {syntax command}`open scoped ComplexOrder MatrixOrder` for the scalar and
+positive-semidefinite matrix orders when applying the positive functional.
 
 ## References
 
-* V. G. Turaev, *The Yang-Baxter equation and invariants of links*, Invent. Math. 92 (1988),
+* V. G. Turaev, _The Yang-Baxter equation and invariants of links_, Invent. Math. 92 (1988),
   527–553 (weighted traces of vertex models).
-* V. F. R. Jones, *Hecke algebra representations of braid groups and link polynomials*,
+* V. F. R. Jones, _Hecke algebra representations of braid groups and link polynomials_,
   Ann. of Math. 126 (1987), 335–388.
 
-The spin matrices and trace are those of `TauCeti.Algebra.TemperleyLieb.MarkovTrace`.
+The spin matrices and trace are those of {module}`TauCeti.Algebra.TemperleyLieb.MarkovTrace`.
 -/
 
 public section
@@ -75,7 +77,7 @@ theorem spinWeight_pos (hq : (q : 𝕜) < 0) (s : Fin n → Bool) : 0 < spinWeig
   exact Finset.prod_pos fun i _ ↦ markovWeight_pos q hq (s i)
 
 /-- The positive weighted matrix functional of the spin model at a negative spin parameter.
-It is tracial on the image of `spinRep`, but need not be tracial on all matrices. -/
+It is tracial on the image of {name}`spinRep`, but need not be tracial on all matrices. -/
 noncomputable def spinPositiveLinearMap (hq : (q : 𝕜) < 0) :
     Matrix (Fin n → Bool) (Fin n → Bool) 𝕜 →ₚ[𝕜] 𝕜 :=
   PositiveLinearMap.mk₀
@@ -120,8 +122,8 @@ theorem spinPositiveLinearMap_spinRep_mul_comm (hq : (q : 𝕜) < 0) {δ : 𝕜}
       spinPositiveLinearMap q hq (spinRep q hδ y * spinRep q hδ x) := by
   simp only [← map_mul, spinPositiveLinearMap_spinRep, markovTrace_mul_comm]
 
-/-- Every real loop parameter `δ ≥ 2`, including `δ = 2`, has a negative spin parameter `q`
-with `δ = -(q + q⁻¹)`. -/
+/-- Every real loop parameter $`\delta \ge 2`, including $`\delta = 2`, has a negative spin
+parameter $`q` with $`\delta = -(q + q^{-1})`. -/
 theorem exists_neg_spinParameter {δ : ℝ} (hδ : 2 ≤ δ) :
     ∃ q : 𝕜ˣ, (q : 𝕜) < 0 ∧ (δ : 𝕜) = -((q : 𝕜) + ((q⁻¹ : 𝕜ˣ) : 𝕜)) := by
   let r := δ / 2 + Real.sqrt ((δ / 2) ^ 2 - 1)

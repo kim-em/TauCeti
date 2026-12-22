@@ -6,67 +6,75 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Vertex.StateFieldProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reconstruction theorem for formal vertex algebras
 
-Let `V` be a module with unique divisibility (for instance a `ℚ`-module) over a commutative ring
-`R`, with a vector `vac`, an endomorphism `T` with `T vac = 0`, and a family of fields
-`F i : VertexOperator R V` that are
+Let $`V` be a module with unique divisibility (for instance a $`\mathbb{Q}`-module) over a
+commutative ring $`R`, with a vector $`\mathrm{vac}`, an endomorphism $`T` with
+$`T(\mathrm{vac}) = 0`, and a family of fields $`F i`, vertex operators ({name}`VertexOperator`)
+over $`R` on $`V` that are
 
-* translation covariant: `⁅T, (F i)₍ₙ₎⁆ = (∂ F i)₍ₙ₎`;
+* translation covariant: $`[T, (F i)_{(n)}] = (\partial F i)_{(n)}`;
 * pairwise mutually local;
-* generating: every submodule containing `vac` and stable under all modes `(F i)₍ₙ₎` is `V`.
+* generating: every submodule containing $`\mathrm{vac}` and stable under all modes $`(F i)_{(n)}`
+  is $`V`.
 
-The **reconstruction theorem** (Kac's extension theorem) says that there is a unique formal vertex
-algebra on `V` with vacuum `vac`, translation `T` and `Y((F i)₍₋₁₎ vac, z) = F i`
-(`TauCeti.FormalVertexAxioms.ofGeneratingFields`, `TauCeti.existsUnique_formalVertexAxioms`). Its
-fields are computed by iterated `n`-th products: `Y((F i)₍ₙ₎ b, z) = (F i)₍ₙ₎ Y(b, z)`
-(`TauCeti.FormalVertexAxioms.ofGeneratingFields_field_ncoeff_apply`). The theorem puts vertex
-algebra structures on modules generated from a vacuum by local fields, such as the vacuum modules
-of affine and Heisenberg Lie algebras.
+The *reconstruction theorem* (Kac's extension theorem) says that there is a unique formal vertex
+algebra on $`V` with vacuum $`\mathrm{vac}`, translation $`T` and
+$`Y((F i)_{(-1)} \mathrm{vac}, z) = F i` ({forward}`TauCeti.FormalVertexAxioms.ofGeneratingFields`,
+{forward}`TauCeti.existsUnique_formalVertexAxioms`). Its fields are computed by iterated $`n`-th
+products: $`Y((F i)_{(n)} b, z) = (F i)_{(n)} Y(b, z)`
+({forward}`TauCeti.FormalVertexAxioms.ofGeneratingFields_field_ncoeff_apply`). The theorem puts
+vertex algebra structures on modules generated from a vacuum by local fields, such as the vacuum
+modules of affine and Heisenberg Lie algebras.
 
-Lower truncation and covariance already force `(F i)₍ₙ₎ vac = 0` for `n ≥ 0`
-(`VertexOperator.ncoeff_apply_of_nonneg`), so no creation hypothesis is needed. The vacuum may be
-zero, in which case generation forces `V = 0`.
+Lower truncation and covariance already force $`(F i)_{(n)} \mathrm{vac} = 0` for $`n \ge 0`
+({name}`VertexOperator.ncoeff_apply_of_nonneg`), so no creation hypothesis is needed. The vacuum may
+be zero, in which case generation forces $`V = 0`.
 
 ## Implementation notes
 
-Call a field *admissible* if it is local with every `F i`, translation covariant, and its
-nonnegative modes kill `vac`. Admissible fields form a submodule, containing the identity field
-and closed under `B ↦ (F i)₍ₙ₎ B` (Dong's lemma, `VertexOperator.IsLocalOfOrder.nthProduct_left`)
-and under `∂`. The linear map `B ↦ B₍₋₁₎ vac` is
+Call a field _admissible_ if it is local with every $`F i`, translation covariant, and its
+nonnegative modes kill $`\mathrm{vac}`. Admissible fields form a submodule, containing the identity
+field and closed under $`B \mapsto (F i)_{(n)} B` (Dong's lemma,
+{name}`VertexOperator.IsLocalOfOrder.nthProduct_left`) and under $`\partial`. The linear map
+$`B \mapsto B_{(-1)} \mathrm{vac}` is
 
-* injective on admissible fields: covariance gives `k! • B₍₋ₖ₋₁₎ vac = Tᵏ (B₍₋₁₎ vac)`, and a field
-  local with every `F i` whose modes all kill `vac` kills a generating, hence the whole, space
-  (`VertexOperator.IsLocalOfOrder.ncoeff_apply_ncoeff_apply_eq_zero`);
-* surjective already on the span of the iterated products `(F i₁)₍ₙ₁₎ ⋯ (F iₖ)₍ₙₖ₎ 1`, whose
-  image is generated from `vac` by the modes of the `F i`.
+* injective on admissible fields: covariance gives
+  $`k! \cdot B_{(-k-1)} \mathrm{vac} = T^k(B_{(-1)} \mathrm{vac})`, and a field local with every
+  $`F i` whose modes all kill $`\mathrm{vac}` kills a generating, hence the whole, space
+  ({name}`VertexOperator.IsLocalOfOrder.ncoeff_apply_ncoeff_apply_eq_zero`);
+* surjective already on the span of the iterated products $`(F i_1)_{(n1)} \cdots (F i_k)_{(nk)} 1`,
+  whose image is generated from $`\mathrm{vac}` by the modes of the $`F i`.
 
-The state–field map `Y` is its inverse. The iterated products are mutually local by Dong's lemma,
-which gives locality of `Y`; the other axioms are checked on the vacuum through injectivity.
+The state–field map $`Y` is its inverse. The iterated products are mutually local by Dong's lemma,
+which gives locality of $`Y`; the other axioms are checked on the vacuum through injectivity.
 
 ## Main definitions
 
-* `TauCeti.FormalVertexAxioms.ofGeneratingFields`: the formal vertex algebra reconstructed from
-  generating fields.
+* {forward}`TauCeti.FormalVertexAxioms.ofGeneratingFields`: the formal vertex algebra reconstructed
+  from generating fields.
 
 ## Main results
 
-* `TauCeti.FormalVertexAxioms.ofGeneratingFields_field_ncoeff_neg_one_apply_vacuum`:
-  `Y((F i)₍₋₁₎ vac, z) = F i`.
-* `TauCeti.FormalVertexAxioms.ofGeneratingFields_field_ncoeff_apply`:
-  `Y((F i)₍ₙ₎ b, z) = (F i)₍ₙ₎ Y(b, z)`.
-* `TauCeti.FormalVertexAxioms.eq_ofGeneratingFields`: any formal vertex algebra with vacuum `vac`,
-  translation `T` and these generating fields is the reconstructed one.
-* `TauCeti.existsUnique_formalVertexAxioms`: the reconstruction theorem.
+* {forward}`TauCeti.FormalVertexAxioms.ofGeneratingFields_field_ncoeff_neg_one_apply_vacuum`:
+  $`Y((F i)_{(-1)} \mathrm{vac}, z) = F i`.
+* {forward}`TauCeti.FormalVertexAxioms.ofGeneratingFields_field_ncoeff_apply`:
+  $`Y((F i)_{(n)} b, z) = (F i)_{(n)} Y(b, z)`.
+* {forward}`TauCeti.FormalVertexAxioms.eq_ofGeneratingFields`: any formal vertex algebra with vacuum
+  $`\mathrm{vac}`, translation $`T` and these generating fields is the reconstructed one.
+* {forward}`TauCeti.existsUnique_formalVertexAxioms`: the reconstruction theorem.
 
 ## References
 
 * V. Kac, *Introduction to vertex algebras, Poisson vertex algebras, and integrable Hamiltonian
   PDE*, Theorem 1.1 (the extension theorem).
-* V. Kac, *Vertex Algebras for Beginners*, 2nd ed., Theorem 4.5.
-* E. Frenkel, D. Ben-Zvi, *Vertex Algebras and Algebraic Curves*, 2nd ed., Theorem 2.3.11.
+* V. Kac, _Vertex Algebras for Beginners_, 2nd ed., Theorem 4.5.
+* E. Frenkel, D. Ben-Zvi, _Vertex Algebras and Algebraic Curves_, 2nd ed., Theorem 2.3.11.
 -/
 
 public section
@@ -87,7 +95,7 @@ variable {ι : Type*} {vac : V} {T : Module.End R V} {F : ι → VertexOperator 
 
 variable (vac T F) in
 /-- The admissible fields: local with every generating field, translation covariant, and with
-nonnegative modes killing `vac`. -/
+nonnegative modes killing {lean}`vac`. -/
 private def admissible : Submodule R (VertexOperator R V) where
   carrier := {B | (∀ i, ∃ N, B.IsLocalOfOrder (F i) N) ∧
     (∀ k : ℤ, ⁅T, B[[k]]⁆ = (derivative B)[[k]]) ∧ ∀ n : ℤ, 0 ≤ n → (B[[n]]) vac = 0}
@@ -113,7 +121,8 @@ private def admissible : Submodule R (VertexOperator R V) where
     · simp [hB.2.2 n hn]
 
 variable (vac) in
-/-- The `(-1)`-st mode on the vacuum, `B ↦ B₍₋₁₎ vac`, which inverts the state–field map. -/
+/-- The $`(-1)`-st mode on the vacuum, $`B \mapsto B_{(-1)} \mathrm{vac}`, which inverts the
+state–field map. -/
 private def vacuumCoeff : VertexOperator R V →ₗ[R] V :=
   (LinearMap.applyₗ vac).comp ((LinearMap.proj (-1 : ℤ)).comp ncoeff)
 
@@ -138,7 +147,7 @@ private theorem mem_admissible [HasUniqueDiv V] (hT : T vac = 0)
     F i ∈ admissible vac T F :=
   ⟨hloc i, hcov i, fun _ hn ↦ ncoeff_apply_of_nonneg hT (hcov i) hn⟩
 
-/-- Admissible fields are closed under `B ↦ (F i)₍ₙ₎ B`. -/
+/-- Admissible fields are closed under $`B \mapsto (F i)_{(n)} B`. -/
 private theorem nthProduct_mem_admissible [HasUniqueDiv V] (hT : T vac = 0)
     (hcov : ∀ i (n : ℤ), ⁅T, (F i)[[n]]⁆ = (derivative (F i))[[n]])
     (hloc : ∀ i j, ∃ N, (F i).IsLocalOfOrder (F j) N) {B : VertexOperator R V}
@@ -152,7 +161,7 @@ private theorem nthProduct_mem_admissible [HasUniqueDiv V] (hT : T vac = 0)
   · exact ncoeff_nthProduct_apply_of_nonneg (fun k hk ↦ ncoeff_apply_of_nonneg hT (hcov i) hk)
       hB.2.2 n hm
 
-/-- Admissible fields are closed under `∂`. -/
+/-- Admissible fields are closed under $`\partial`. -/
 private theorem derivative_mem_admissible {B : VertexOperator R V}
     (hB : B ∈ admissible vac T F) : derivative B ∈ admissible vac T F := by
   refine ⟨fun i ↦ ?_, fun k ↦ ?_, fun n hn ↦ ?_⟩
@@ -164,14 +173,15 @@ private theorem derivative_mem_admissible {B : VertexOperator R V}
     · simp
     · rw [ncoeff_derivative, LinearMap.smul_apply, hB.2.2 (n - 1) (by omega), smul_zero]
 
-/-- `T` acts on `B₍₋₁₎ vac` through `∂`: `T (B₍₋₁₎ vac) = (∂B)₍₋₁₎ vac`. -/
+/-- {lean}`T` acts on $`B_{(-1)} \mathrm{vac}` through $`\partial`:
+$`T(B_{(-1)} \mathrm{vac}) = (\partial B)_{(-1)} \mathrm{vac}`. -/
 private theorem vacuumCoeff_derivative (hT : T vac = 0) {B : VertexOperator R V}
     (hB : B ∈ admissible vac T F) :
     vacuumCoeff vac (derivative B) = T (vacuumCoeff vac B) := by
   rw [vacuumCoeff_apply, vacuumCoeff_apply, apply_ncoeff_apply_of_lie hT hB.2.1, ncoeff_derivative,
     LinearMap.smul_apply]
 
-/-- **Uniqueness.** An admissible field `B` with `B₍₋₁₎ vac = 0` vanishes. -/
+/-- *Uniqueness.* An admissible field {lean}`B` with $`B_{(-1)} \mathrm{vac} = 0` vanishes. -/
 private theorem eq_zero_of_mem_admissible [HasUniqueDiv V] (hT : T vac = 0)
     (hgen : ∀ W : Submodule R V, vac ∈ W →
       (∀ i (n : ℤ), ∀ v ∈ W, ((F i)[[n]]) v ∈ W) → W = ⊤)
@@ -214,7 +224,7 @@ private theorem span_range_nthProductWord_le_admissible [HasUniqueDiv V] (hT : T
     Submodule.span R (Set.range (nthProductWord F)) ≤ admissible vac T F :=
   Submodule.span_le.2 <| Set.range_subset_iff.2 (nthProductWord_mem_admissible hT hcov hloc)
 
-/-- The `(-1)`-st modes on the vacuum of the iterated products exhaust `V`. -/
+/-- The $`(-1)`-st modes on the vacuum of the iterated products exhaust {lean}`V`. -/
 private theorem map_vacuumCoeff_span_range_nthProductWord [HasUniqueDiv V] (hT : T vac = 0)
     (hcov : ∀ i (n : ℤ), ⁅T, (F i)[[n]]⁆ = (derivative (F i))[[n]])
     (hloc : ∀ i j, ∃ N, (F i).IsLocalOfOrder (F j) N)
@@ -233,8 +243,8 @@ private theorem map_vacuumCoeff_span_range_nthProductWord [HasUniqueDiv V] (hT :
   rw [vacuumCoeff_apply, vacuumCoeff_apply, ncoeff_neg_one_nthProduct_apply
     (fun k hk ↦ ncoeff_apply_of_nonneg hT (hcov i) hk) (hS hB).2.2]
 
-/-- The inverse of the state–field map: admissible fields are identified with `V` by
-`B ↦ B₍₋₁₎ vac`. -/
+/-- The inverse of the state–field map: admissible fields are identified with {lean}`V` by
+$`B \mapsto B_{(-1)} \mathrm{vac}`. -/
 private def admissibleEquiv [HasUniqueDiv V] (hT : T vac = 0)
     (hcov : ∀ i (n : ℤ), ⁅T, (F i)[[n]]⁆ = (derivative (F i))[[n]])
     (hloc : ∀ i j, ∃ N, (F i).IsLocalOfOrder (F j) N)
@@ -257,8 +267,8 @@ variable [HasUniqueDiv V] (hT : T vac = 0)
   (hloc : ∀ i j, ∃ N, (F i).IsLocalOfOrder (F j) N)
   (hgen : ∀ W : Submodule R V, vac ∈ W → (∀ i (n : ℤ), ∀ v ∈ W, ((F i)[[n]]) v ∈ W) → W = ⊤)
 
-/-- The reconstructed state–field map: `Y(a, z)` is the unique admissible field `B` with
-`B₍₋₁₎ vac = a`. -/
+/-- The reconstructed state–field map: $`Y(a, z)` is the unique admissible field $`B` with
+$`B_{(-1)} \mathrm{vac} = a`. -/
 private def reconstructField : V →ₗ[R] VertexOperator R V :=
   (admissible vac T F).subtype.comp (admissibleEquiv hT hcov hloc hgen).symm.toLinearMap
 
@@ -270,7 +280,7 @@ private theorem vacuumCoeff_reconstructField (a : V) :
     vacuumCoeff vac (reconstructField hT hcov hloc hgen a) = a :=
   (admissibleEquiv hT hcov hloc hgen).apply_symm_apply a
 
-/-- An admissible field is the reconstructed field of its `(-1)`-st mode on the vacuum. -/
+/-- An admissible field is the reconstructed field of its $`(-1)`-st mode on the vacuum. -/
 private theorem reconstructField_vacuumCoeff {B : VertexOperator R V}
     (hB : B ∈ admissible vac T F) :
     reconstructField hT hcov hloc hgen (vacuumCoeff vac B) = B :=
@@ -284,9 +294,10 @@ private theorem reconstructField_mem_span (a : V) :
   rwa [reconstructField_vacuumCoeff hT hcov hloc hgen
     (span_range_nthProductWord_le_admissible hT hcov hloc hB)]
 
-/-- **Reconstruction.** The formal vertex algebra generated by mutually local, translation
-covariant fields `F i` from a vacuum `vac` killed by `T`, with `Y((F i)₍₋₁₎ vac, z) = F i`
-(`ofGeneratingFields_field_ncoeff_neg_one_apply_vacuum`). -/
+/-- *Reconstruction.* The formal vertex algebra generated by mutually local, translation covariant
+fields $`F i` from a vacuum {lean}`vac` killed by {lean}`T`, with
+$`Y((F i)_{(-1)} \mathrm{vac}, z) = F i`
+({forward}`ofGeneratingFields_field_ncoeff_neg_one_apply_vacuum`). -/
 def ofGeneratingFields : FormalVertexAxioms R V where
   field := reconstructField hT hcov hloc hgen
   vacuum := vac
@@ -309,32 +320,33 @@ def ofGeneratingFields : FormalVertexAxioms R V where
       exact exists_isLocalOfOrder_nthProductWord F hloc l l')
     (reconstructField_mem_span hT hcov hloc hgen a) (reconstructField_mem_span hT hcov hloc hgen b)
 
-/-- The vacuum of the reconstructed formal vertex algebra is `vac`. -/
+/-- The vacuum of the reconstructed formal vertex algebra is {lean}`vac`. -/
 @[simp]
 theorem ofGeneratingFields_vacuum : (ofGeneratingFields hT hcov hloc hgen).vacuum = vac :=
   (rfl)
 
-/-- The translation operator of the reconstructed formal vertex algebra is `T`. -/
+/-- The translation operator of the reconstructed formal vertex algebra is {lean}`T`. -/
 @[simp]
 theorem ofGeneratingFields_translation : (ofGeneratingFields hT hcov hloc hgen).translation = T :=
   (rfl)
 
-/-- The reconstructed field of the state `(F i)₍₋₁₎ vac` is the generating field `F i`. -/
+/-- The reconstructed field of the state $`(F i)_{(-1)} \mathrm{vac}` is the generating field
+{lean}`F i`. -/
 @[simp]
 theorem ofGeneratingFields_field_ncoeff_neg_one_apply_vacuum (i : ι) :
     (ofGeneratingFields hT hcov hloc hgen).field (((F i)[[-1]]) vac) = F i :=
   reconstructField_vacuumCoeff hT hcov hloc hgen (mem_admissible hT hcov hloc i)
 
 /-- The reconstructed fields are iterated products of the generating fields:
-`Y((F i)₍ₙ₎ b, z) = (F i)₍ₙ₎ Y(b, z)`. -/
+$`Y((F i)_{(n)} b, z) = (F i)_{(n)} Y(b, z)`. -/
 theorem ofGeneratingFields_field_ncoeff_apply (i : ι) (n : ℤ) (b : V) :
     (ofGeneratingFields hT hcov hloc hgen).field (((F i)[[n]]) b) =
       nthProduct n (F i) ((ofGeneratingFields hT hcov hloc hgen).field b) := by
   conv_lhs => rw [← ofGeneratingFields_field_ncoeff_neg_one_apply_vacuum hT hcov hloc hgen i]
   rw [field_ncoeff_apply, ofGeneratingFields_field_ncoeff_neg_one_apply_vacuum]
 
-/-- **Uniqueness in the reconstruction theorem.** A formal vertex algebra with vacuum `vac`,
-translation `T` and `Y((F i)₍₋₁₎ vac, z) = F i` is `ofGeneratingFields`. -/
+/-- *Uniqueness in the reconstruction theorem.* A formal vertex algebra with vacuum {lean}`vac`,
+translation {lean}`T` and $`Y((F i)_{(-1)} \mathrm{vac}, z) = F i` is {name}`ofGeneratingFields`. -/
 theorem eq_ofGeneratingFields {A : FormalVertexAxioms R V} (hvac : A.vacuum = vac)
     (htr : A.translation = T) (hF : ∀ i, A.field (((F i)[[-1]]) vac) = F i) :
     A = ofGeneratingFields hT hcov hloc hgen := by
@@ -352,10 +364,10 @@ end Reconstruction
 
 end FormalVertexAxioms
 
-/-- **The reconstruction theorem** (Kac's extension theorem). If `V` has unique divisibility,
-`T vac = 0`, and the fields `F i` are translation covariant, pairwise mutually local and generate
-`V` from `vac`, then there is a unique formal vertex algebra on `V` with vacuum `vac`, translation
-`T` and `Y((F i)₍₋₁₎ vac, z) = F i`. -/
+/-- *The reconstruction theorem* (Kac's extension theorem). If {lean}`V` has unique divisibility,
+{lean}`T vac = 0`, and the fields $`F i` are translation covariant, pairwise mutually local and
+generate {lean}`V` from {lean}`vac`, then there is a unique formal vertex algebra on {lean}`V` with
+vacuum {lean}`vac`, translation {lean}`T` and $`Y((F i)_{(-1)} \mathrm{vac}, z) = F i`. -/
 theorem existsUnique_formalVertexAxioms {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V]
     [HasUniqueDiv V] {ι : Type*} {vac : V} {T : Module.End R V} {F : ι → VertexOperator R V}
     (hT : T vac = 0) (hcov : ∀ i (n : ℤ), ⁅T, (F i)[[n]]⁆ = (derivative (F i))[[n]])

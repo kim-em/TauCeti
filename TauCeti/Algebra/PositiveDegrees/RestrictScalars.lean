@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.PositiveDegrees.Grading
 public import Mathlib.Algebra.Module.Submodule.RestrictScalars
 
+set_option doc.verso true
+
 /-!
 # Scalar restriction of positive gradings
 
@@ -15,9 +17,12 @@ Restricting scalars preserves positive support and the submodules above each deg
 cutoff. These statements do not require a direct-sum decomposition: positive support
 is a condition on the pieces, and scalar restriction preserves their sums.
 
-Adapted from `Mei/Algebra/PositiveDegrees/RestrictScalars.lean` in
+Adapted from [Mei/Algebra/PositiveDegrees/RestrictScalars.lean][RestrictScalars] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
+
+[RestrictScalars]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Algebra/PositiveDegrees/RestrictScalars.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section

@@ -6,15 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Ring.Aut
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Permutations of ring homomorphisms by postcomposition
 
-`RingAut.toPermRingHom` turns the action of the target ring's automorphisms on ring
-homomorphisms into a monoid homomorphism. Its range gives a finite quotient of the
-automorphism group whenever there are finitely many ring homomorphisms. The lemmas
-`RingAut.coe_mul_comp`, `RingAut.coe_one_comp` and `RingAut.coe_inv_comp_eq_iff` describe the
-postcomposition action itself.
+{forward}`RingAut.toPermRingHom` turns the action of the target ring's automorphisms on ring
+homomorphisms into a monoid homomorphism. Its range gives a finite quotient of the automorphism
+group whenever there are finitely many ring homomorphisms. The lemmas
+{forward}`RingAut.coe_mul_comp`, {forward}`RingAut.coe_one_comp` and
+{forward}`RingAut.coe_inv_comp_eq_iff` describe the postcomposition action itself.
 -/
 
 public section
@@ -23,7 +26,8 @@ namespace RingAut
 
 variable (R S : Type*) [NonAssocSemiring R] [NonAssocSemiring S]
 
-/-- Automorphisms of `S` permute the homomorphisms from `R` to `S` by postcomposition. -/
+/-- Automorphisms of {lean}`S` permute the homomorphisms from {lean}`R` to {lean}`S` by
+postcomposition. -/
 def toPermRingHom : RingAut S →* Equiv.Perm (R →+* S) where
   toFun σ :=
     { toFun f := σ.toRingHom.comp f
@@ -35,13 +39,15 @@ def toPermRingHom : RingAut S →* Equiv.Perm (R →+* S) where
   map_one' := Equiv.ext fun f ↦ RingHom.ext fun x ↦ by simp
   map_mul' σ τ := Equiv.ext fun f ↦ RingHom.ext fun x ↦ (rfl)
 
-/-- Evaluating the permutation associated to `σ` postcomposes the input homomorphism with `σ`. -/
+/-- Evaluating the permutation associated to {lean}`σ` postcomposes the input homomorphism with
+{lean}`σ`. -/
 @[simp]
 theorem toPermRingHom_apply (σ : RingAut S) (f : R →+* S) :
     toPermRingHom R S σ f = σ.toRingHom.comp f := (rfl)
 
 variable {R S} in
-/-- An automorphism acting trivially on the homomorphisms from `R` to `S` fixes each of them. -/
+/-- An automorphism acting trivially on the homomorphisms from {lean}`R` to {lean}`S` fixes each of
+them. -/
 theorem comp_eq_of_toPermRingHom_eq_one {σ : RingAut S} (h : toPermRingHom R S σ = 1)
     (f : R →+* S) : (σ : S →+* S).comp f = f :=
   DFunLike.congr_fun h f
@@ -61,8 +67,8 @@ theorem coe_one_comp (f : R →+* S) : ((1 : RingAut S) : S →+* S).comp f = f 
   ext
   simp
 
-/-- Postcomposing with `σ⁻¹` sends `f` to `g` exactly when postcomposing with `σ` sends `g`
-to `f`. -/
+/-- Postcomposing with $`\sigma^{-1}` sends {lean}`f` to {lean}`g` exactly when postcomposing with
+{lean}`σ` sends {lean}`g` to {lean}`f`. -/
 theorem coe_inv_comp_eq_iff (σ : RingAut S) {f g : R →+* S} :
     ((σ⁻¹ : RingAut S) : S →+* S).comp f = g ↔ f = (σ : S →+* S).comp g := by
   constructor

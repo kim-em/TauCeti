@@ -11,83 +11,97 @@ public import Mathlib.Algebra.Ring.GeomSum
 public import Mathlib.Data.Nat.Factorial.BigOperators
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # q-factorials and q-Pochhammer products
 
-For a parameter `q` in a commutative semiring, the q-integer `[n]_q = ∑_{i < n} q ^ i` is
-Mathlib's finite geometric sum; `mul_neg_geom_sum` gives `(1 - q) [n]_q = 1 - q ^ n` and
-`one_geom_sum` gives `[n]_1 = n`. This file defines the two products built from it,
+For a parameter $`q` in a commutative semiring, the q-integer $`[n]_q = \sum_{i < n} q^i` is
+Mathlib's finite geometric sum; {name}`mul_neg_geom_sum` gives $`(1 - q) [n]_q = 1 - q^n` and
+{name}`one_geom_sum` gives $`[n]_1 = n`. This file defines the two products built from it,
 
-* the q-factorial `[n]_q! = ∏_{i = 1}^{n} [i]_q`, and
-* the finite q-Pochhammer product `(x; q)_n = ∏_{i < n} (1 - x q ^ i)`,
+* the q-factorial $`[n]_q! = \prod_{i = 1}^n [i]_q`, and
+* the finite q-Pochhammer product $`(x; q)_n = \prod_{i < n} (1 - x q^i)`,
 
 and proves the elementary identities relating them. Everything is an identity of ring
 elements, with no division, so it holds in positive characteristic and at roots of unity, and
-with coefficient ring `R[q]` and `q = X` it gives polynomial identities. In particular
-`(q; q)_N = ∏_{i = 1}^{N} (1 - q ^ i)` is the factorial polynomial whose multiples define the
-cyclotomic (Habiro) completion of `R[q]`.
+with coefficient ring $`R[q]` and $`q = X` it gives polynomial identities. In particular
+$`(q; q)_N = \prod_{i = 1}^{N} (1 - q^i)` is the factorial polynomial whose multiples define the
+cyclotomic (Habiro) completion of $`R[q]`.
 
-For a unit `q` the product also extends to integer indices, by
-`(a; q)_{-n} = 1 / ((1 - a q⁻¹) ⋯ (1 - a q⁻ⁿ)) = 1 / (a q⁻ⁿ; q)_n`. This is defined only on an
-explicit domain, the indices for which every such factor is a unit, so the inverse of a non-unit
-is never given a junk value. The integer-indexed products are the coefficients of bilateral basic
-hypergeometric series and of the regular quotients `(a; q)_j / (b; q)_j` at negative `j`.
+For a unit $`q` the product also extends to integer indices, by
+$`(a; q)_{-n} = 1 / ((1 - a q^{-1}) \cdots (1 - a q^{-n})) = 1 / (a q^{-n}; q)_n`. This is defined
+only on an explicit domain, the indices for which every such factor is a unit, so the inverse of a
+non-unit is never given a junk value. The integer-indexed products are the coefficients of bilateral
+basic hypergeometric series and of the regular quotients $`(a; q)_j / (b; q)_j` at negative $`j`.
 
-These are the asymmetric (Gaussian) conventions of basic hypergeometric series. The q-integers
-here are not the symmetric quantum integers `TauCeti.qInt` (at a loop parameter) or
-`TauCeti.quantumInteger`, and `TauCeti.qFactorial` is not built from them; see
-`TauCeti.quantumFactorial` and `TauCeti.laurentQuantumFactorial` for the symmetric quantum
-factorial.
+These are the asymmetric (Gaussian) conventions of basic hypergeometric series. The q-integers here
+are not the symmetric quantum integers
+{name (scope := "TauCeti.QuantumGroups.QuantumInteger.Chebyshev")}`TauCeti.qInt` (at a loop
+parameter) or
+{name (scope := "TauCeti.QuantumGroups.QuantumInteger.Basic")}`TauCeti.quantumInteger`, and
+{forward}`TauCeti.qFactorial` is not built from them; see
+{name (scope := "TauCeti.QuantumGroups.QuantumInteger.Factorial")}`TauCeti.quantumFactorial` and
+{name (scope := "TauCeti.QuantumGroups.QuantumInteger.Factorial")}`TauCeti.laurentQuantumFactorial`
+for the symmetric quantum factorial.
 
 ## Main definitions
 
-* `TauCeti.qFactorial q n`: the q-factorial `[n]_q! = ∏_{i < n} ∑_{j ≤ i} q ^ j`.
-* `TauCeti.qPochhammer x q n`: the finite q-Pochhammer product `(x; q)_n`.
-* `TauCeti.qPochhammerIntDomain a q`: for a unit `q`, the integers `j` at which `(a; q)_j` is
-  defined, namely those for which `1 - a q ^ i` is a unit whenever `j ≤ i < 0`.
-* `TauCeti.qPochhammerInt a q j hj`: the integer-indexed q-Pochhammer product `(a; q)_j` for
-  `j` in that domain.
+* {forward}`TauCeti.qFactorial` applied to $`q` and $`n`: the q-factorial
+  $`[n]_q! = \prod_{i < n} \sum_{j \le i} q^j`.
+* {forward}`TauCeti.qPochhammer` applied to $`x`, $`q` and $`n`: the finite q-Pochhammer product
+  $`(x; q)_n`.
+* {forward}`TauCeti.qPochhammerIntDomain` applied to $`a` and $`q`: for a unit $`q`, the integers
+  $`j` at which $`(a; q)_j` is defined, namely those for which $`1 - a q^i` is a unit whenever
+  $`j \le i < 0`.
+* {forward}`TauCeti.qPochhammerInt` applied to $`a`, $`q`, $`j` and a proof that $`j` lies in that
+  domain: the integer-indexed q-Pochhammer product $`(a; q)_j`.
 
 ## Main results
 
-* `TauCeti.qFactorial_base_one`: `[n]_1! = n!`.
-* `TauCeti.map_qFactorial`, `TauCeti.map_qPochhammer`: both products commute with ring
-  homomorphisms; `Polynomial.map_qFactorial`, `Polynomial.map_qPochhammer` and the `eval`
-  versions are the coefficient-change and evaluation forms on `R[X]`.
-* `TauCeti.qPochhammer_add`: concatenation, `(x; q)_{m + n} = (x; q)_m (x q ^ m; q)_n`, with
-  the shift law `TauCeti.qPochhammer_succ'`: `(x; q)_{n + 1} = (1 - x) (x q; q)_n`.
-* `TauCeti.sum_range_mul_pow_mul_qPochhammer`: the telescoping sum
-  `∑_{n < N} x q ^ n (x; q)_n = 1 - (x; q)_N`.
-* `TauCeti.one_sub_pow_mul_qFactorial`: `(1 - q) ^ n [n]_q! = (q; q)_n`.
-* `TauCeti.qPochhammer_base_one`: at base `q = 1`, `(x; 1)_n = (1 - x) ^ n`.
-* `TauCeti.qPochhammer_eq_zero_iff`: without zero divisors, `(x; q)_n = 0` exactly when
-  `x q ^ i = 1` for some `i < n`.
-* `TauCeti.qPochhammer_ne_zero_of_pow_ne_one`: without zero divisors, if `q ^ n = 1` and
-  `x ^ n ≠ 1`, then no `(x; q)_k` vanishes.
-* `TauCeti.qFactorial_base_zero`, `TauCeti.qFactorial_dvd_of_le`, `TauCeti.isUnit_qFactorial_iff`:
-  `q = 0` specialization, divisibility by index, and unit characterization for `[n]_q!`.
-* `TauCeti.qPochhammer_base_zero`, `TauCeti.qPochhammer_dvd_of_le`,
-  `TauCeti.isUnit_qPochhammer_iff`, `TauCeti.isUnit_qPochhammer_self_iff`: `q = 0` specialization,
-  divisibility by index, and unit characterizations for `(x; q)_n` and `(q; q)_n`.
-* `TauCeti.qPochhammer_inv`, `TauCeti.qPochhammer_inv_self`: for units `x` and `q`,
-  `(x⁻¹; q⁻¹)_n = (-1) ^ n x⁻ⁿ q^{-n(n-1)/2} (x; q)_n`, and in particular
-  `(q⁻¹; q⁻¹)_n = (-1) ^ n q^{-n(n+1)/2} (q; q)_n`.
-* `TauCeti.prod_div_pow_sub_one_eq`: in a field, with `t = x⁻¹`,
-  `∏_{j = 1}^{d} x / (x ^ j - 1) = t^{d(d-1)/2} / (t; t)_d`.
-* `TauCeti.qPochhammerInt_natCast`: on natural indices `(a; q)_j` is the finite product.
-* `TauCeti.qPochhammerInt_neg_natCast_mul_qPochhammer`: `(a; q)_{-n} (a q⁻ⁿ; q)_n = 1`.
-* `TauCeti.qPochhammerInt_add`: concatenation `(a; q)_{i + j} = (a; q)_i (a q ^ i; q)_j` for all
-  integers `i`, `j` with the three products defined.
-* `TauCeti.mul_qPochhammer_eq_of_add_one_mul`: if `r (i + 1) (1 - a q ^ i) = r i (1 - b q ^ i)` for
-  all integers `i`, then `r (j + m) (a q ^ j; q)_m = r j (b q ^ j; q)_m`.
-* `TauCeti.map_qPochhammerInt`: ring homomorphisms preserve the integer-indexed product.
+* {forward}`TauCeti.qFactorial_base_one`: $`[n]_1! = n!`.
+* {forward}`TauCeti.map_qFactorial`, {forward}`TauCeti.map_qPochhammer`: both products commute with
+  ring homomorphisms; {forward}`Polynomial.map_qFactorial`, {forward}`Polynomial.map_qPochhammer`
+  and the {name}`Polynomial.eval` versions are the coefficient-change and evaluation forms on
+  $`R[X]`.
+* {forward}`TauCeti.qPochhammer_add`: concatenation, $`(x; q)_{m + n} = (x; q)_m (x q^m; q)_n`,
+  with the shift law {forward}`TauCeti.qPochhammer_succ'`: $`(x; q)_{n + 1} = (1 - x) (x q; q)_n`.
+* {forward}`TauCeti.sum_range_mul_pow_mul_qPochhammer`: the telescoping sum
+  $`\sum_{n < N} x q^n (x; q)_n = 1 - (x; q)_N`.
+* {forward}`TauCeti.one_sub_pow_mul_qFactorial`: $`(1 - q)^n [n]_q! = (q; q)_n`.
+* {forward}`TauCeti.qPochhammer_base_one`: at base $`q = 1`, $`(x; 1)_n = (1 - x)^n`.
+* {forward}`TauCeti.qPochhammer_eq_zero_iff`: without zero divisors, $`(x; q)_n = 0` exactly when
+  $`x q^i = 1` for some $`i < n`.
+* {forward}`TauCeti.qPochhammer_ne_zero_of_pow_ne_one`: without zero divisors, if $`q^n = 1` and
+  $`x^n \ne 1`, then no $`(x; q)_k` vanishes.
+* {forward}`TauCeti.qFactorial_base_zero`, {forward}`TauCeti.qFactorial_dvd_of_le`,
+  {forward}`TauCeti.isUnit_qFactorial_iff`: $`q = 0` specialization, divisibility by index, and unit
+  characterization for $`[n]_q!`.
+* {forward}`TauCeti.qPochhammer_base_zero`, {forward}`TauCeti.qPochhammer_dvd_of_le`,
+  {forward}`TauCeti.isUnit_qPochhammer_iff`, {forward}`TauCeti.isUnit_qPochhammer_self_iff`:
+  $`q = 0` specialization, divisibility by index, and unit characterizations for $`(x; q)_n` and
+  $`(q; q)_n`.
+* {forward}`TauCeti.qPochhammer_inv`, {forward}`TauCeti.qPochhammer_inv_self`: for units $`x` and
+  $`q`, $`(x^{-1}; q^{-1})_n = (-1)^n x^{-n} q^{-n(n-1)/2} (x; q)_n`, and in particular
+  $`(q^{-1}; q^{-1})_n = (-1)^n q^{-n(n+1)/2} (q; q)_n`.
+* {forward}`TauCeti.prod_div_pow_sub_one_eq`: in a field, with $`t = x^{-1}`,
+  $`\prod_{j = 1}^{d} x / (x^j - 1) = t^{d(d-1)/2} / (t; t)_d`.
+* {forward}`TauCeti.qPochhammerInt_natCast`: on natural indices $`(a; q)_j` is the finite product.
+* {forward}`TauCeti.qPochhammerInt_neg_natCast_mul_qPochhammer`: $`(a; q)_{-n} (a q^{-n}; q)_n = 1`.
+* {forward}`TauCeti.qPochhammerInt_add`: concatenation $`(a; q)_{i + j} = (a; q)_i (a q^i; q)_j`
+  for all integers $`i`, $`j` with the three products defined.
+* {forward}`TauCeti.mul_qPochhammer_eq_of_add_one_mul`: if
+  $`r(i + 1) (1 - a q^i) = r(i) (1 - b q^i)` for all integers $`i`, then
+  $`r(j + m) (a q^j; q)_m = r(j) (b q^j; q)_m`.
+* {forward}`TauCeti.map_qPochhammerInt`: ring homomorphisms preserve the integer-indexed product.
 
 ## References
 
-* G. Gasper, M. Rahman, *Basic Hypergeometric Series*, 2nd ed., Encyclopedia of Mathematics and
+* G. Gasper, M. Rahman, _Basic Hypergeometric Series_, 2nd ed., Encyclopedia of Mathematics and
   its Applications 96, Cambridge University Press, 2004, §1.2 and Appendix I.
-* W. J. G. Ong, notes of P. Scholze's course *V5A2 – The Habiro Ring of a Number Field*, Bonn,
+* W. J. G. Ong, notes of P. Scholze's course _V5A2 – The Habiro Ring of a Number Field_, Bonn,
   winter 2024/25 (6 March 2025 version,
   https://wgabrielong.github.io/academic-writing/notes/bonn-winter-24-25/V5A2-Habiro-Rings/Habiro_Rings_Notes.pdf),
   Definition 1.1, Table 1 and Proposition 2.1.
@@ -105,9 +119,11 @@ section CommSemiring
 
 variable {R S : Type*} [CommSemiring R] [CommSemiring S]
 
-/-- The q-factorial `[n]_q! = [1]_q [2]_q ⋯ [n]_q`, where `[i]_q = ∑_{j < i} q ^ j` is the
-q-integer. This is the asymmetric (Gaussian) q-factorial; it is not built from the symmetric
-quantum integer `TauCeti.qInt`, and `TauCeti.quantumFactorial` is the symmetric convention. -/
+/-- The q-factorial $`[n]_q! = [1]_q [2]_q \cdots [n]_q`, where $`[i]_q = \sum_{j < i} q^j` is the
+q-integer. This is the asymmetric (Gaussian) q-factorial; it is not built from the symmetric quantum
+integer {name (scope := "TauCeti.QuantumGroups.QuantumInteger.Chebyshev")}`TauCeti.qInt`, and
+{name (scope := "TauCeti.QuantumGroups.QuantumInteger.Factorial")}`TauCeti.quantumFactorial` is the
+symmetric convention. -/
 def qFactorial (q : R) (n : ℕ) : R :=
   ∏ i ∈ range n, ∑ j ∈ range (i + 1), q ^ j
 
@@ -116,29 +132,29 @@ theorem qFactorial_def (q : R) (n : ℕ) :
     qFactorial q n = ∏ i ∈ range n, ∑ j ∈ range (i + 1), q ^ j :=
   (rfl)
 
-/-- `[0]_q! = 1`. -/
+/-- $`[0]_q! = 1`. -/
 @[simp]
 theorem qFactorial_zero (q : R) : qFactorial q 0 = 1 := by
   simp [qFactorial_def]
 
-/-- `[n + 1]_q! = [n]_q! [n + 1]_q`. -/
+/-- $`[n + 1]_q! = [n]_q! [n + 1]_q`. -/
 theorem qFactorial_succ (q : R) (n : ℕ) :
     qFactorial q (n + 1) = qFactorial q n * ∑ j ∈ range (n + 1), q ^ j := by
   simp [qFactorial_def, prod_range_succ]
 
-/-- The q-factorial as the product `[n]_q! = ∏_{d = 1}^{n} [d]_q` over `Icc 1 n`. -/
+/-- The q-factorial as the product $`[n]_q! = \prod_{d = 1}^n [d]_q` over {lean}`Icc 1 n`. -/
 theorem qFactorial_eq_prod_Icc (q : R) (n : ℕ) :
     qFactorial q n = ∏ d ∈ Icc 1 n, ∑ j ∈ range d, q ^ j := by
   induction n with
   | zero => simp
   | succ n ih => rw [qFactorial_succ, ih, prod_Icc_succ_top (by omega)]
 
-/-- `[1]_q! = 1`. -/
+/-- $`[1]_q! = 1`. -/
 @[simp]
 theorem qFactorial_one (q : R) : qFactorial q 1 = 1 := by
   simp [qFactorial_def]
 
-/-- At `q = 1` the q-factorial is the ordinary factorial: `[n]_1! = n!`. -/
+/-- At $`q = 1` the q-factorial is the ordinary factorial: $`[n]_1! = n!`. -/
 @[simp]
 theorem qFactorial_base_one (n : ℕ) : qFactorial (1 : R) n = n ! := by
   simp [qFactorial_def, ← prod_range_add_one_eq_factorial]
@@ -149,17 +165,17 @@ theorem map_qFactorial {F : Type*} [FunLike F R S] [RingHomClass F R S] (f : F) 
     (n : ℕ) : f (qFactorial q n) = qFactorial (f q) n := by
   simp [qFactorial_def, map_prod, map_sum]
 
-/-- Specializing the `q`-factorial at `q = 0` gives `1`. -/
+/-- Specializing the $`q`-factorial at $`q = 0` gives $`1`. -/
 @[simp] theorem qFactorial_base_zero (n : ℕ) : qFactorial (0 : R) n = 1 := by
   simp [qFactorial_def, zero_geom_sum]
 
-/-- If `m ≤ n`, then `[m]_q!` divides `[n]_q!`. -/
+/-- If $`m \le n`, then $`[m]_q!` divides $`[n]_q!`. -/
 theorem qFactorial_dvd_of_le (q : R) {m n : ℕ} (h : m ≤ n) :
     qFactorial q m ∣ qFactorial q n := by
   rw [qFactorial_def, qFactorial_def]
   exact prod_dvd_prod_of_subset _ _ _ (range_mono h)
 
-/-- `[n]_q!` is a unit if and only if `[k]_q` is a unit for all `1 ≤ k ≤ n`. -/
+/-- $`[n]_q!` is a unit if and only if $`[k]_q` is a unit for all $`1 \le k \le n`. -/
 theorem isUnit_qFactorial_iff (q : R) (n : ℕ) :
     IsUnit (qFactorial q n) ↔ ∀ k < n, IsUnit (∑ j ∈ range (k + 1), q ^ j) := by
   simp [qFactorial_def, IsUnit.prod_iff]
@@ -170,8 +186,8 @@ section CommRing
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-/-- The finite q-Pochhammer product `(x; q)_n = (1 - x) (1 - x q) ⋯ (1 - x q ^ (n - 1))` with
-base `q`. -/
+/-- The finite q-Pochhammer product $`(x; q)_n = (1 - x) (1 - x q) \cdots (1 - x q^{n - 1})` with
+base {lean}`q`. -/
 def qPochhammer (x q : R) (n : ℕ) : R :=
   ∏ i ∈ range n, (1 - x * q ^ i)
 
@@ -180,23 +196,23 @@ theorem qPochhammer_def (x q : R) (n : ℕ) :
     qPochhammer x q n = ∏ i ∈ range n, (1 - x * q ^ i) :=
   (rfl)
 
-/-- The empty q-Pochhammer product is one: `(x; q)_0 = 1`. -/
+/-- The empty q-Pochhammer product is one: $`(x; q)_0 = 1`. -/
 @[simp]
 theorem qPochhammer_zero (x q : R) : qPochhammer x q 0 = 1 := by
   simp [qPochhammer_def]
 
-/-- `(x; q)_1 = 1 - x`. -/
+/-- $`(x; q)_1 = 1 - x`. -/
 @[simp]
 theorem qPochhammer_one (x q : R) : qPochhammer x q 1 = 1 - x := by
   simp [qPochhammer_def]
 
-/-- Splitting off the last factor: `(x; q)_{n + 1} = (x; q)_n (1 - x q ^ n)`. -/
+/-- Splitting off the last factor: $`(x; q)_{n + 1} = (x; q)_n (1 - x q^n)`. -/
 theorem qPochhammer_succ (x q : R) (n : ℕ) :
     qPochhammer x q (n + 1) = qPochhammer x q n * (1 - x * q ^ n) := by
   simp [qPochhammer_def, prod_range_succ]
 
-/-- Telescoping sum of q-Pochhammer products: `∑_{n < N} x q ^ n (x; q)_n = 1 - (x; q)_N`, since
-`x q ^ n (x; q)_n = (x; q)_n - (x; q)_{n + 1}`. -/
+/-- Telescoping sum of q-Pochhammer products: $`\sum_{n < N} x q^n (x; q)_n = 1 - (x; q)_N`, since
+$`x q^n (x; q)_n = (x; q)_n - (x; q)_{n + 1}`. -/
 theorem sum_range_mul_pow_mul_qPochhammer (x q : R) (N : ℕ) :
     ∑ n ∈ range N, x * q ^ n * qPochhammer x q n = 1 - qPochhammer x q N := by
   induction N with
@@ -205,7 +221,7 @@ theorem sum_range_mul_pow_mul_qPochhammer (x q : R) (N : ℕ) :
     rw [sum_range_succ, ih, qPochhammer_succ]
     ring
 
-/-- Concatenation of q-Pochhammer products: `(x; q)_{m + n} = (x; q)_m (x q ^ m; q)_n`. -/
+/-- Concatenation of q-Pochhammer products: $`(x; q)_{m + n} = (x; q)_m (x q^m; q)_n`. -/
 theorem qPochhammer_add (x q : R) (m n : ℕ) :
     qPochhammer x q (m + n) = qPochhammer x q m * qPochhammer (x * q ^ m) q n := by
   simp [qPochhammer_def, prod_range_add, pow_add, mul_assoc]
@@ -216,35 +232,35 @@ theorem qPochhammer_add_mul_inv (x q : R) (m n : ℕ) (u : Rˣ)
     qPochhammer x q (m + n) * ↑(u⁻¹) = qPochhammer (x * q ^ m) q n := by
   rw [Units.mul_inv_eq_iff_eq_mul, hu, qPochhammer_add, mul_comm]
 
-/-- The shift law, splitting off the first factor: `(x; q)_{n + 1} = (1 - x) (x q; q)_n`. -/
+/-- The shift law, splitting off the first factor: $`(x; q)_{n + 1} = (1 - x) (x q; q)_n`. -/
 theorem qPochhammer_succ' (x q : R) (n : ℕ) :
     qPochhammer x q (n + 1) = (1 - x) * qPochhammer (x * q) q n := by
   rw [add_comm, qPochhammer_add, qPochhammer_one, pow_one]
 
-/-- With `x = 0` every factor is one: `(0; q)_n = 1`. -/
+/-- With $`x = 0` every factor is one: $`(0; q)_n = 1`. -/
 @[simp]
 theorem qPochhammer_zero_left (q : R) (n : ℕ) : qPochhammer 0 q n = 1 := by
   simp [qPochhammer_def]
 
-/-- With `x = 1`, the first factor of every nonempty q-Pochhammer product vanishes. -/
+/-- With $`x = 1`, the first factor of every nonempty q-Pochhammer product vanishes. -/
 @[simp]
 theorem qPochhammer_one_left (q : R) (n : ℕ) : qPochhammer 1 q (n + 1) = 0 := by
   rw [qPochhammer_succ']
   simp
 
-/-- At `q = 1` the q-Pochhammer product is a power: `(x; 1)_n = (1 - x) ^ n`. -/
+/-- At $`q = 1` the q-Pochhammer product is a power: $`(x; 1)_n = (1 - x)^n`. -/
 @[simp]
 theorem qPochhammer_base_one (x : R) (n : ℕ) : qPochhammer x 1 n = (1 - x) ^ n := by
   simp [qPochhammer_def]
 
-/-- `(q; q)_n = ∏_{i = 1}^{n} (1 - q ^ i)`, the form in which `(q; q)_n` is the factorial
+/-- $`(q; q)_n = \prod_{i = 1}^{n} (1 - q^i)`, the form in which $`(q; q)_n` is the factorial
 polynomial. -/
 theorem qPochhammer_self (q : R) (n : ℕ) :
     qPochhammer q q n = ∏ i ∈ range n, (1 - q ^ (i + 1)) := by
   simp [qPochhammer_def, pow_succ']
 
-/-- Grouping the factors of `(q; q)_{d*N}` by exponent modulo `d` gives `d` products
-of length `N` with common base `q ^ d`. -/
+/-- Grouping the factors of $`(q; q)_{d N}` by exponent modulo {lean}`d` gives {lean}`d` products
+of length {lean}`N` with common base $`q^d`. -/
 theorem prod_qPochhammer_progressions (q : R) (d N : ℕ) :
     (∏ r ∈ range d, qPochhammer (q ^ (r + 1)) (q ^ d) N) =
       qPochhammer q q (d * N) := by
@@ -258,7 +274,7 @@ theorem prod_qPochhammer_progressions (q : R) (d N : ℕ) :
       refine prod_congr rfl fun r _ ↦ ?_
       rw [← pow_mul, ← pow_add, add_comm (r + 1), add_assoc]
 
-/-- The factors of `(a q; q)_n` use the powers of `q` from `1` through `n`. -/
+/-- The factors of $`(a q; q)_n` use the powers of {lean}`q` from $`1` through {lean}`n`. -/
 theorem qPochhammer_mul_eq_prod_Icc (a q : R) (n : ℕ) :
     qPochhammer (a * q) q n = ∏ i ∈ Icc 1 n, (1 - a * q ^ i) := by
   rw [qPochhammer_def, ← Ico_add_one_right_eq_Icc, prod_Ico_eq_prod_range, Nat.add_sub_cancel]
@@ -271,7 +287,7 @@ theorem map_qPochhammer {F : Type*} [FunLike F R S] [RingHomClass F R S] (f : F)
   simp [qPochhammer_def, map_prod]
 
 /-- The q-factorial and the q-Pochhammer product are related by
-`(1 - q) ^ n [n]_q! = (q; q)_n`. -/
+$`(1 - q)^n [n]_q! = (q; q)_n`. -/
 theorem one_sub_pow_mul_qFactorial (q : R) (n : ℕ) :
     (1 - q) ^ n * qFactorial q n = qPochhammer q q n := by
   induction n with
@@ -280,18 +296,18 @@ theorem one_sub_pow_mul_qFactorial (q : R) (n : ℕ) :
     rw [qFactorial_succ, qPochhammer_succ, ← ih, ← pow_succ', ← mul_neg_geom_sum]
     ring
 
-/-- A q-Pochhammer product vanishes as soon as one of its factors does: if `x q ^ i = 1` for
-some `i < n`, then `(x; q)_n = 0`. -/
+/-- A q-Pochhammer product vanishes as soon as one of its factors does: if $`x q^i = 1` for
+some $`i < n`, then $`(x; q)_n = 0`. -/
 theorem qPochhammer_eq_zero_of_mul_pow_eq_one {x q : R} {n i : ℕ} (hi : i < n)
     (h : x * q ^ i = 1) : qPochhammer x q n = 0 :=
   prod_eq_zero (mem_range.mpr hi) (by rw [h, sub_self])
 
-/-- Without zero divisors, `(x; q)_n = 0` exactly when `x q ^ i = 1` for some `i < n`. -/
+/-- Without zero divisors, $`(x; q)_n = 0` exactly when $`x q^i = 1` for some $`i < n`. -/
 theorem qPochhammer_eq_zero_iff [NoZeroDivisors R] [Nontrivial R] {x q : R} {n : ℕ} :
     qPochhammer x q n = 0 ↔ ∃ i < n, x * q ^ i = 1 := by
   simp [qPochhammer_def, prod_eq_zero_iff, sub_eq_zero, eq_comm (a := (1 : R))]
 
-/-- If `q ^ n = 1` and `x ^ n ≠ 1`, no q-Pochhammer product `(x; q)_k` vanishes in a ring without
+/-- If $`q^n = 1` and $`x^n \ne 1`, no q-Pochhammer product $`(x; q)_k` vanishes in a ring without
 zero divisors. -/
 theorem qPochhammer_ne_zero_of_pow_ne_one [NoZeroDivisors R] {x q : R} {n : ℕ} (hq : q ^ n = 1)
     (hx : x ^ n ≠ 1) (k : ℕ) : qPochhammer x q k ≠ 0 := by
@@ -303,8 +319,8 @@ theorem qPochhammer_ne_zero_of_pow_ne_one [NoZeroDivisors R] {x q : R} {n : ℕ}
     _ = (x * q ^ i) ^ n := by ring
     _ = 1 := by rw [hi, one_pow]
 
-/-- The inverse-parameter formula: for units `x` and `q`,
-`(x⁻¹; q⁻¹)_n = (-1) ^ n x⁻ⁿ q^{-n(n-1)/2} (x; q)_n`. -/
+/-- The inverse-parameter formula: for units {lean}`x` and {lean}`q`,
+$`(x^{-1}; q^{-1})_n = (-1)^n x^{-n} q^{-n(n-1)/2} (x; q)_n`. -/
 theorem qPochhammer_inv (x q : Rˣ) (n : ℕ) :
     qPochhammer (↑x⁻¹ : R) ↑q⁻¹ n =
       (-1) ^ n * (↑x⁻¹ : R) ^ n * (↑q⁻¹ : R) ^ (n * (n - 1) / 2) * qPochhammer (x : R) q n := by
@@ -317,8 +333,8 @@ theorem qPochhammer_inv (x q : Rˣ) (n : ℕ) :
   simp only [qPochhammer_def, hfactor, prod_mul_distrib, prod_const, card_range]
   rw [prod_pow_eq_pow_sum (range n) (fun i ↦ i), sum_range_id]
 
-/-- The inverse-parameter formula for `(q; q)_n`: for a unit `q`,
-`(q⁻¹; q⁻¹)_n = (-1) ^ n q^{-n(n+1)/2} (q; q)_n`. -/
+/-- The inverse-parameter formula for $`(q; q)_n`: for a unit {lean}`q`,
+$`(q^{-1}; q^{-1})_n = (-1)^n q^{-n(n+1)/2} (q; q)_n`. -/
 theorem qPochhammer_inv_self (q : Rˣ) (n : ℕ) :
     qPochhammer (↑q⁻¹ : R) ↑q⁻¹ n =
       (-1) ^ n * (↑q⁻¹ : R) ^ (n * (n + 1) / 2) * qPochhammer (q : R) q n := by
@@ -326,28 +342,28 @@ theorem qPochhammer_inv_self (q : Rˣ) (n : ℕ) :
     simpa [mul_comm, add_comm] using Nat.triangle_succ n
   rw [qPochhammer_inv, hexp, pow_add, mul_assoc ((-1 : R) ^ n)]
 
-/-- At `q = 0`, `(x; 0)_{n + 1} = 1 - x`. -/
+/-- At $`q = 0`, $`(x; 0)_{n + 1} = 1 - x`. -/
 @[simp]
 theorem qPochhammer_base_zero_succ (x : R) (n : ℕ) : qPochhammer x (0 : R) (n + 1) = 1 - x := by
   simp [qPochhammer_succ']
 
-/-- At `q = 0` and `n ≠ 0`, `(x; 0)_n = 1 - x`. -/
+/-- At $`q = 0` and $`n \ne 0`, $`(x; 0)_n = 1 - x`. -/
 theorem qPochhammer_base_zero (x : R) {n : ℕ} (hn : n ≠ 0) : qPochhammer x (0 : R) n = 1 - x := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn
   exact qPochhammer_base_zero_succ x k
 
-/-- If `m ≤ n`, then `(x; q)_m` divides `(x; q)_n`. -/
+/-- If $`m \le n`, then $`(x; q)_m` divides $`(x; q)_n`. -/
 theorem qPochhammer_dvd_of_le (x q : R) {m n : ℕ} (h : m ≤ n) :
     qPochhammer x q m ∣ qPochhammer x q n := by
   rw [qPochhammer_def, qPochhammer_def]
   exact prod_dvd_prod_of_subset _ _ _ (range_mono h)
 
-/-- `(x; q)_n` is a unit if and only if each factor `1 - x q ^ i` (`i < n`) is a unit. -/
+/-- $`(x; q)_n` is a unit if and only if each factor $`1 - x q^i` ($`i < n`) is a unit. -/
 theorem isUnit_qPochhammer_iff (x q : R) (n : ℕ) :
     IsUnit (qPochhammer x q n) ↔ ∀ i < n, IsUnit (1 - x * q ^ i) := by
   simp [qPochhammer_def, IsUnit.prod_iff]
 
-/-- `(q; q)_n` is a unit if and only if each `1 - q ^ (i + 1)` (`i < n`) is a unit. -/
+/-- $`(q; q)_n` is a unit if and only if each $`1 - q^{i + 1}` ($`i < n`) is a unit. -/
 theorem isUnit_qPochhammer_self_iff (q : R) (n : ℕ) :
     IsUnit (qPochhammer q q n) ↔ ∀ i < n, IsUnit (1 - q ^ (i + 1)) := by
   simp [qPochhammer_self, IsUnit.prod_iff]
@@ -358,8 +374,8 @@ section Field
 
 variable {K : Type*} [Field K]
 
-/-- With `t = x⁻¹`, `x / (x ^ (j + 1) - 1) = tʲ / (1 - t tʲ)`; when `x ^ (j + 1) = 1` both sides
-are `0`. -/
+/-- With $`t = x^{-1}`, $`x / (x^{j + 1} - 1) = t^j / (1 - t t^j)`; when $`x^{j + 1} = 1` both sides
+are $`0`. -/
 theorem div_pow_succ_sub_one_eq {x : K} (hx : x ≠ 0) (j : ℕ) :
     x / (x ^ (j + 1) - 1) = x⁻¹ ^ j / (1 - x⁻¹ * x⁻¹ ^ j) := by
   rw [← pow_succ']
@@ -370,7 +386,7 @@ theorem div_pow_succ_sub_one_eq {x : K} (hx : x ≠ 0) (j : ℕ) :
     field_simp
     ring
 
-/-- With `t = x⁻¹`, `∏_{j = 1}^{d} x / (x ^ j - 1) = t^{d(d-1)/2} / (t; t)_d`. -/
+/-- With $`t = x^{-1}`, $`\prod_{j = 1}^{d} x / (x^j - 1) = t^{d(d-1)/2} / (t; t)_d`. -/
 theorem prod_div_pow_sub_one_eq {x : K} (hx : x ≠ 0) (d : ℕ) :
     ∏ j ∈ range d, x / (x ^ (j + 1) - 1) = x⁻¹ ^ d.choose 2 / qPochhammer x⁻¹ x⁻¹ d := by
   rw [prod_congr rfl fun j _ ↦ div_pow_succ_sub_one_eq hx j, prod_div_distrib, prod_pow_eq_pow_sum,
@@ -380,22 +396,22 @@ end Field
 
 /-! ### Integer-indexed q-Pochhammer products
 
-For a unit `q`, the finite product extends to negative indices by
-`(a; q)_{-n} = 1 / ((1 - a q⁻¹) (1 - a q⁻²) ⋯ (1 - a q⁻ⁿ))`, the reciprocal of
-`(a q⁻ⁿ; q)_n`. This is defined only when every displayed factor is a unit; the domain is kept
+For a unit $`q`, the finite product extends to negative indices by
+$`(a; q)_{-n} = 1 / ((1 - a q^{-1}) (1 - a q^{-2}) \cdots (1 - a q^{-n}))`, the reciprocal of
+$`(a q^{-n}; q)_n`. This is defined only when every displayed factor is a unit; the domain is kept
 explicit, so no inverse of a non-unit is ever assigned a value. -/
 
 section Int
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-/-- The domain of the integer-indexed q-Pochhammer product `(a; q)_j` for a unit `q`: the
-integers `j` such that every factor `1 - a q ^ i` with `j ≤ i < 0` is a unit. Every `j ≥ 0` lies
-in it. -/
+/-- The domain of the integer-indexed q-Pochhammer product $`(a; q)_j` for a unit {lean}`q`: the
+integers $`j` such that every factor $`1 - a q^i` with $`j \le i < 0` is a unit. Every $`j \ge 0`
+lies in it. -/
 def qPochhammerIntDomain (a : R) (q : Rˣ) : Set ℤ :=
   {j | ∀ i : ℤ, j ≤ i → i < 0 → IsUnit (1 - a * ↑(q ^ i))}
 
-/-- Membership in the domain of `(a; q)_j`, unfolded. -/
+/-- Membership in the domain of $`(a; q)_j`, unfolded. -/
 theorem mem_qPochhammerIntDomain {a : R} {q : Rˣ} {j : ℤ} :
     j ∈ qPochhammerIntDomain a q ↔ ∀ i : ℤ, j ≤ i → i < 0 → IsUnit (1 - a * ↑(q ^ i)) :=
   Iff.rfl
@@ -416,13 +432,13 @@ theorem mem_qPochhammerIntDomain_of_le {a : R} {q : Rˣ} {j k : ℤ} (hjk : j �
     (hj : j ∈ qPochhammerIntDomain a q) : k ∈ qPochhammerIntDomain a q :=
   fun i hi hi₀ ↦ hj i (hjk.trans hi) hi₀
 
-/-- `(↑(q ^ j) : R) * ↑q ^ m = ↑(q ^ (j + m))` for a unit `q`. -/
+/-- {lean}`(↑(q ^ j) : R) * ↑q ^ m = ↑(q ^ (j + m))` for a unit {lean}`q`. -/
 private theorem val_zpow_mul_pow (q : Rˣ) (j : ℤ) (m : ℕ) :
     (↑(q ^ j) : R) * ↑q ^ m = ↑(q ^ (j + m)) := by
   rw [zpow_add, zpow_natCast, Units.val_mul, Units.val_pow_eq_pow_val]
 
-/-- An index `j` lies in the domain of `(a; q)_j` exactly when `(a q ^ j; q)_{-j}` is a unit,
-where `-j` is truncated at zero; for `j = -n` this is the denominator `(a q⁻ⁿ; q)_n`. -/
+/-- An index {lean}`j` lies in the domain of $`(a; q)_j` exactly when $`(a q^j; q)_{-j}` is a unit,
+where $`-j` is truncated at zero; for $`j = -n` this is the denominator $`(a q^{-n}; q)_n`. -/
 theorem mem_qPochhammerIntDomain_iff_isUnit {a : R} {q : Rˣ} {j : ℤ} :
     j ∈ qPochhammerIntDomain a q ↔ IsUnit (qPochhammer (a * ↑(q ^ j)) q (-j).toNat) := by
   simp only [mem_qPochhammerIntDomain, qPochhammer_def, IsUnit.prod_iff, mem_range, mul_assoc,
@@ -431,14 +447,14 @@ theorem mem_qPochhammerIntDomain_iff_isUnit {a : R} {q : Rˣ} {j : ℤ} :
   have := h (i - j).toNat (by omega)
   rwa [Int.toNat_of_nonneg (by omega), add_sub_cancel] at this
 
-/-- `-n` lies in the domain of `(a; q)_{-n}` exactly when `(a q⁻ⁿ; q)_n` is a unit. -/
+/-- $`-n` lies in the domain of $`(a; q)_{-n}` exactly when $`(a q^{-n}; q)_n` is a unit. -/
 theorem neg_natCast_mem_qPochhammerIntDomain_iff {a : R} {q : Rˣ} {n : ℕ} :
     -(n : ℤ) ∈ qPochhammerIntDomain a q ↔ IsUnit (qPochhammer (a * ↑(q ^ (-(n : ℤ)))) q n) := by
   rw [mem_qPochhammerIntDomain_iff_isUnit, neg_neg, Int.toNat_natCast]
 
-/-- The **integer-indexed q-Pochhammer product** `(a; q)_j` for a unit `q` and an index `j` in
-its domain. For `j ≥ 0` it is the finite product `(a; q)_j`; for `j = -n < 0` it is
-`1 / ((1 - a q⁻¹) ⋯ (1 - a q⁻ⁿ)) = 1 / (a q⁻ⁿ; q)_n`, the inverse of a unit. -/
+/-- The *integer-indexed q-Pochhammer product* $`(a; q)_j` for a unit {lean}`q` and an index
+{lean}`j` in its domain. For $`j \ge 0` it is the finite product $`(a; q)_j`; for $`j = -n < 0` it
+is $`1 / ((1 - a q^{-1}) \cdots (1 - a q^{-n})) = 1 / (a q^{-n}; q)_n`, the inverse of a unit. -/
 noncomputable def qPochhammerInt (a : R) (q : Rˣ) (j : ℤ) (hj : j ∈ qPochhammerIntDomain a q) :
     R :=
   if 0 ≤ j then qPochhammer a q j.toNat
@@ -457,12 +473,12 @@ theorem qPochhammerInt_natCast (n : ℕ) (hn : (n : ℤ) ∈ qPochhammerIntDomai
     qPochhammerInt a q n hn = qPochhammer a q n := by
   rw [qPochhammerInt_of_nonneg n.cast_nonneg, Int.toNat_natCast]
 
-/-- `(a; q)_0 = 1`, for every `a`. -/
+/-- $`(a; q)_0 = 1`, for every {lean}`a`. -/
 theorem qPochhammerInt_zero (h : (0 : ℤ) ∈ qPochhammerIntDomain a q) :
     qPochhammerInt a q 0 h = 1 :=
   qPochhammerInt_natCast 0 h
 
-/-- `(a; q)_1 = 1 - a`. -/
+/-- $`(a; q)_1 = 1 - a`. -/
 theorem qPochhammerInt_one (h : (1 : ℤ) ∈ qPochhammerIntDomain a q) :
     qPochhammerInt a q 1 h = 1 - a := by
   simpa using qPochhammerInt_natCast 1 h
@@ -474,8 +490,8 @@ theorem qPochhammerInt_ofNat (n : ℕ)
     qPochhammerInt a q ofNat(n) h = qPochhammer a q ofNat(n) :=
   qPochhammerInt_natCast n h
 
-/-- For `j ≤ 0`, `(a; q)_j (a q ^ j; q)_{-j} = 1`: a nonpositive-index product is the inverse of
-the finite product `(a q ^ j; q)_{-j}`. -/
+/-- For $`j \le 0`, $`(a; q)_j (a q^j; q)_{-j} = 1`: a nonpositive-index product is the inverse of
+the finite product $`(a q^j; q)_{-j}`. -/
 theorem qPochhammerInt_mul_qPochhammer_of_nonpos {j : ℤ} (hj₀ : j ≤ 0)
     (hj : j ∈ qPochhammerIntDomain a q) :
     qPochhammerInt a q j hj * qPochhammer (a * ↑(q ^ j)) q (-j).toNat = 1 := by
@@ -483,21 +499,21 @@ theorem qPochhammerInt_mul_qPochhammer_of_nonpos {j : ℤ} (hj₀ : j ≤ 0)
   · rw [qPochhammerInt, ite_eq_right hj₀.not_ge, IsUnit.val_inv_mul]
   · simp
 
-/-- `(a; q)_{-n} (a q⁻ⁿ; q)_n = 1`. -/
+/-- $`(a; q)_{-n} (a q^{-n}; q)_n = 1`. -/
 theorem qPochhammerInt_neg_natCast_mul_qPochhammer (n : ℕ)
     (hn : -(n : ℤ) ∈ qPochhammerIntDomain a q) :
     qPochhammerInt a q (-n) hn * qPochhammer (a * ↑(q ^ (-(n : ℤ)))) q n = 1 := by
   simpa using qPochhammerInt_mul_qPochhammer_of_nonpos (by omega) hn
 
-/-- The value of the integer-indexed product at a negative index:
-`(a; q)_{-n} = Ring.inverse ((a q⁻ⁿ; q)_n)`, the inverse of a unit on the domain. -/
+/-- The value of the integer-indexed product at a negative index: $`(a; q)_{-n}` equals
+{name}`Ring.inverse` of $`(a q^{-n}; q)_n`, the inverse of a unit on the domain. -/
 theorem qPochhammerInt_neg_natCast (n : ℕ) (hn : -(n : ℤ) ∈ qPochhammerIntDomain a q) :
     qPochhammerInt a q (-n) hn = Ring.inverse (qPochhammer (a * ↑(q ^ (-(n : ℤ)))) q n) := by
   rw [← one_mul (Ring.inverse _),
     Ring.eq_mul_inverse_iff_mul_eq _ _ _ (neg_natCast_mem_qPochhammerIntDomain_iff.mp hn)]
   exact qPochhammerInt_neg_natCast_mul_qPochhammer n hn
 
-/-- `(a; q)_j (a q ^ j; q)_N = (a; q)_{j + N}` when `j + N ≥ 0`. -/
+/-- $`(a; q)_j (a q^j; q)_N = (a; q)_{j + N}` when $`j + N \ge 0`. -/
 private theorem qPochhammerInt_mul_qPochhammer_of_nonneg {j : ℤ}
     (hj : j ∈ qPochhammerIntDomain a q) (N : ℕ) (hjN : 0 ≤ j + N) :
     qPochhammerInt a q j hj * qPochhammer (a * ↑(q ^ j)) q N = qPochhammer a q (j + N).toNat := by
@@ -512,8 +528,8 @@ private theorem qPochhammerInt_mul_qPochhammer_of_nonneg {j : ℤ}
     rw [qPochhammer_add, ← mul_assoc, qPochhammerInt_neg_natCast_mul_qPochhammer, one_mul, hshift,
       show (-(n : ℤ) + ↑(n + k)).toNat = k by omega]
 
-/-- **Concatenation with a natural second index**: `(a; q)_{i + N} = (a; q)_i (a q ^ i; q)_N`
-for every integer `i` and natural `N` with both products defined. -/
+/-- *Concatenation with a natural second index*: $`(a; q)_{i + N} = (a; q)_i (a q^i; q)_N`
+for every integer {lean}`i` and natural {lean}`N` with both products defined. -/
 theorem qPochhammerInt_add_natCast {i : ℤ} (N : ℕ) (hi : i ∈ qPochhammerIntDomain a q)
     (hiN : i + N ∈ qPochhammerIntDomain a q) :
     qPochhammerInt a q (i + N) hiN = qPochhammerInt a q i hi * qPochhammer (a * ↑(q ^ i)) q N := by
@@ -527,23 +543,24 @@ theorem qPochhammerInt_add_natCast {i : ℤ} (N : ℕ) (hi : i ∈ qPochhammerIn
     rw [qPochhammerInt_mul_qPochhammer_of_nonpos h₀.le, mul_assoc, ← hshift, ← qPochhammer_add,
       hlen, qPochhammerInt_mul_qPochhammer_of_nonpos (by omega)]
 
-/-- The recursion `(a; q)_{j + 1} = (a; q)_j (1 - a q ^ j)`, for every integer `j` with both
+/-- The recursion $`(a; q)_{j + 1} = (a; q)_j (1 - a q^j)`, for every integer {lean}`j` with both
 products defined. -/
 theorem qPochhammerInt_add_one {j : ℤ} (hj : j ∈ qPochhammerIntDomain a q)
     (hj₁ : j + 1 ∈ qPochhammerIntDomain a q) :
     qPochhammerInt a q (j + 1) hj₁ = qPochhammerInt a q j hj * (1 - a * ↑(q ^ j)) := by
   simpa using qPochhammerInt_add_natCast 1 hj (by simpa using hj₁)
 
-/-- If `q ^ n = 1`, shifting a parameter by an integer power of `q` does not change its `n`-th
-power: `(a q ^ j) ^ n = a ^ n`. -/
+/-- If $`q^n = 1`, shifting a parameter by an integer power of {lean}`q` does not change its
+{lean}`n`-th power: $`(a q^j)^n = a^n`. -/
 theorem mul_zpow_pow_eq_pow_of_pow_eq_one {n : ℕ} (hq : (q : R) ^ n = 1) (j : ℤ) :
     (a * ↑(q ^ j)) ^ n = a ^ n := by
   have hqn : q ^ n = 1 := Units.ext (by simpa using hq)
   have hqj : (q ^ j) ^ n = 1 := by rw [← zpow_natCast, zpow_comm, zpow_natCast, hqn, one_zpow]
   rw [mul_pow, ← Units.val_pow_eq_pow_val, hqj, Units.val_one, mul_one]
 
-/-- If `r (i + 1) (1 - a q ^ i) = r i (1 - b q ^ i)` for every integer `i`, then
-`r (j + m) (a q ^ j; q)_m = r j (b q ^ j; q)_m` for every integer `j` and natural `m`. -/
+/-- If $`r(i + 1) (1 - a q^i) = r(i) (1 - b q^i)` for every integer $`i`, then
+$`r(j + m) (a q^j; q)_m = r(j) (b q^j; q)_m` for every integer {lean}`j` and natural {lean}`m`.
+-/
 theorem mul_qPochhammer_eq_of_add_one_mul {b : R} {r : ℤ → R}
     (h : ∀ i : ℤ, r (i + 1) * (1 - a * ↑(q ^ i)) = r i * (1 - b * ↑(q ^ i))) (j : ℤ) (m : ℕ) :
     r (j + m) * qPochhammer (a * ↑(q ^ j)) q m = r j * qPochhammer (b * ↑(q ^ j)) q m := by
@@ -561,9 +578,9 @@ theorem mul_qPochhammer_eq_of_add_one_mul {b : R} {r : ℤ → R}
         rw [ih]
         ring
 
-/-- **Concatenation of integer-indexed q-Pochhammer products**:
-`(a; q)_{i + j} = (a; q)_i (a q ^ i; q)_j` for all integers `i` and `j` such that the three
-products are defined. -/
+/-- *Concatenation of integer-indexed q-Pochhammer products*:
+$`(a; q)_{i + j} = (a; q)_i (a q^i; q)_j` for all integers {lean}`i` and {lean}`j` such that the
+three products are defined. -/
 theorem qPochhammerInt_add {i j : ℤ} (hi : i ∈ qPochhammerIntDomain a q)
     (hj : j ∈ qPochhammerIntDomain (a * ↑(q ^ i)) q) (hij : i + j ∈ qPochhammerIntDomain a q) :
     qPochhammerInt a q (i + j) hij =
@@ -582,14 +599,14 @@ theorem qPochhammerInt_add {i j : ℤ} (hi : i ∈ qPochhammerIntDomain a q)
     congr 1
     omega
 
-/-- A ring homomorphism `f` maps the domain of `(a; q)_j` into that of `(f a; f q)_j`. -/
+/-- A ring homomorphism {lean}`f` maps the domain of $`(a; q)_j` into that of $`(f(a); f(q))_j`. -/
 theorem map_mem_qPochhammerIntDomain {F : Type*} [FunLike F R S] [RingHomClass F R S] (f : F)
     {j : ℤ} (h : j ∈ qPochhammerIntDomain a q) :
     j ∈ qPochhammerIntDomain (f a) (Units.map (f : R →* S) q) := fun i hi hi₀ ↦ by
   simpa [← map_zpow] using (h i hi hi₀).map f
 
 /-- The integer-indexed q-Pochhammer product commutes with ring homomorphisms, which carry the
-unit `q` to the unit `f q`. -/
+unit {lean}`q` to the unit {lean}`f q`. -/
 @[simp]
 theorem map_qPochhammerInt {F : Type*} [FunLike F R S] [RingHomClass F R S] (f : F) {j : ℤ}
     (h : j ∈ qPochhammerIntDomain a q) :
@@ -607,8 +624,8 @@ end Int
 
 /-! ### Polynomial coefficients
 
-With coefficient ring `R[X]` these give the coefficient-change and evaluation behaviour of the
-polynomial products such as `(X; X)_n`. -/
+With coefficient ring $`R[X]` these give the coefficient-change and evaluation behaviour of the
+polynomial products such as $`(X; X)_n`. -/
 
 section Polynomial
 
@@ -626,8 +643,8 @@ theorem _root_.Polynomial.eval_qFactorial {R : Type*} [CommSemiring R] (a : R) (
     (n : ℕ) : (qFactorial q n).eval a = qFactorial (q.eval a) n :=
   TauCeti.map_qFactorial (evalRingHom a) q n
 
-/-- Over a nontrivial commutative semiring the q-factorial `[n]_X!` of the variable is a nonzero
-polynomial: its value at `0` is `1`. -/
+/-- Over a nontrivial commutative semiring the q-factorial $`[n]_X!` of the variable is a nonzero
+polynomial: its value at $`0` is $`1`. -/
 theorem qFactorial_X_ne_zero {R : Type*} [CommSemiring R] [Nontrivial R] (n : ℕ) :
     qFactorial (X : R[X]) n ≠ 0 := fun h ↦ by
   simpa using congrArg (eval 0) h

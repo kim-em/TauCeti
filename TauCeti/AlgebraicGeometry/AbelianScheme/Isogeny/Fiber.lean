@@ -8,17 +8,19 @@ module
 public import TauCeti.AlgebraicGeometry.AbelianScheme.Isogeny.Basic
 public import TauCeti.AlgebraicGeometry.Fibers.MorphismProperties
 
+set_option doc.verso true
+
 /-!
 # Isogenies on the fibres of abelian schemes
 
-A homomorphism of abelian schemes over `S` is an isogeny if and only if each of its residue-field
+A homomorphism of abelian schemes over $`S` is an isogeny if and only if each of its residue-field
 base changes is an isogeny. The same holds for étale isogenies. These criteria allow one to pass
 from multiplication isogenies over fields to multiplication isogenies over a general base.
 
 Properness of the homomorphism lets finiteness be tested on the fibres. Fibrewise surjectivity
 then makes it an isogeny by the finite-surjective criterion. For étaleness, formal unramifiedness
 is likewise detected on the fibres, and flatness comes from the isogeny criterion.
-The residue-fibre rank criterion in `CategoryTheory.Over.Hom` then applies to the isogeny.
+The residue-fibre rank criterion in {name}`CategoryTheory.Over.Hom` then applies to the isogeny.
 -/
 
 public section

@@ -9,15 +9,19 @@ public import TauCeti.Algebra.Vertex.Borcherds.Basic
 public import TauCeti.Algebra.Vertex.SkewSymmetry
 public import Mathlib.RingTheory.Derivation.Basic
 
+set_option doc.verso true
+
 /-!
 # The center of a formal vertex algebra
 
 The center consists of states killed by all nonnegative products. Its multiplication is the
 negative-one product and translation is a derivation. The finite-sum proofs follow the
-commutative vertex algebra arguments in Fedor K. Popov and Leonardo Rastelli's Lean_VOA,
-`VOA/Core/Commutativity.lean`, revision faedf8eb9e3fe275d3ac09e645aac694e496e965.
+commutative vertex algebra arguments in Fedor K. Popov and Leonardo Rastelli's Lean\_VOA,
+[VOA/Core/Commutativity.lean][Commutativity], revision faedf8eb9e3fe275d3ac09e645aac694e496e965.
 The native statements retain the arbitrary commutative scalar ring and use unique divisibility
 only for the state-level Borcherds and skew identities. No CFT positivity is required.
+
+[Commutativity]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Core/Commutativity.lean
 -/
 
 public section

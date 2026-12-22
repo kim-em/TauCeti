@@ -8,41 +8,51 @@ module
 public import TauCeti.Algebra.TemperleyLieb.Category.Rigid
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Linear
 public import TauCeti.Combinatorics.PlanarMatching.Pivotal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pivotal structure of the linear Temperley–Lieb category
 
-Every object of the linear Temperley–Lieb category `TauCeti.TLCat R δ` is its own dual, by nested
-cups and caps, the images under the linearization functor `TauCeti.TLCat.linearize R δ` of those
-of the diagram category `TauCeti.TLDiagCat`. This file shows that the identities form a pivotal
-structure on `TLCat R δ`, for every commutative ring `R` and every loop value `δ : R`
-(`TauCeti.TLCat.instPivotalCategory`).
+Every object of the linear Temperley–Lieb category {forward_lean}`TauCeti.TLCat R δ` is its own
+dual, by nested cups and caps, the images under the linearization functor
+{forward_lean (ns := TauCeti.TLCat)}`linearize R δ` of those of the diagram category
+{name}`TauCeti.TLDiagCat`. This file shows that the identities form a pivotal structure on
+{forward_lean (ns := TauCeti.TLCat)}`TLCat R δ`, for every commutative ring $`R` and every loop
+value $`\delta : R` ({forward}`TauCeti.TLCat.instPivotalCategory`).
 
 Linearization sends right adjoint mates to right adjoint mates
-(`TauCeti.TLCat.linearize_map_rightAdjointMate`), so the right dual of a basis morphism is the basis
-morphism of the half-turn of its matching (`TauCeti.TLCat.rightAdjointMate_diagBasis`), as in
-`TLDiagCat`. The double dual of every morphism is therefore the morphism itself
-(`TauCeti.TLCat.rightAdjointMate_rightAdjointMate`), both sides being `R`-linear in it. The tensor
-comparisons of the double right dual functor of `TLCat R δ` are identities
-(`TauCeti.TLCat.doubleRightDualFunctor_μ_eq_id`): the comparison `(X ⊗ Y)ᘁ ≅ Yᘁ ⊗ Xᘁ` of
-`TLCat R δ` is the image of that of `TLDiagCat`, where it is the identity because every
-automorphism in `TLDiagCat` is. Compatibility with the unit comparison then follows
-(`CategoryTheory.NatTrans.IsMonoidal.of_tensor`).
+({name}`TauCeti.TLCat.linearize_map_rightAdjointMate`), so the right dual of a basis morphism is the
+basis morphism of the half-turn of its matching
+({forward}`TauCeti.TLCat.rightAdjointMate_diagBasis`), as in
+{forward_lean (ns := TauCeti.TLCat)}`TLDiagCat`. The double dual of every morphism is therefore the
+morphism itself ({forward}`TauCeti.TLCat.rightAdjointMate_rightAdjointMate`), both sides being
+$`R`-linear in it. The tensor comparisons of the double right dual functor of
+{forward_lean (ns := TauCeti.TLCat)}`TLCat R δ` are identities
+({forward}`TauCeti.TLCat.doubleRightDualFunctor_μ_eq_id`): the comparison
+$`(X \otimes Y)^{\vee} \cong Y^{\vee} \otimes X^{\vee}` of
+{forward_lean (ns := TauCeti.TLCat)}`TLCat R δ` is the image of that of
+{forward_lean (ns := TauCeti.TLCat)}`TLDiagCat`, where it is the identity because every automorphism
+in {forward_lean (ns := TauCeti.TLCat)}`TLDiagCat` is. Compatibility with the unit comparison then
+follows ({name}`CategoryTheory.NatTrans.IsMonoidal.of_tensor`).
 
 ## Main results
 
-* `TauCeti.TLCat.rightAdjointMate_diagBasis`: the right dual of a basis morphism is the basis
-  morphism of the half-turn of its matching.
-* `TauCeti.TLCat.rightAdjointMate_rightAdjointMate`: the double dual of every morphism is itself.
-* `TauCeti.TLCat.rightAdjointMate_cup`: the right dual of the cup is the cap.
-* `TauCeti.TLCat.doubleRightDualFunctor_μ_eq_id`: the tensor comparisons of the double right dual
-  functor of `TLCat R δ` are identities.
-* `TauCeti.TLCat.instPivotalCategory`: the identities form a pivotal structure on `TLCat R δ`,
-  with components `TauCeti.TLCat.pivotalIsoApp_hom` and `TauCeti.TLCat.pivotalIsoApp_inv`.
+* {forward}`TauCeti.TLCat.rightAdjointMate_diagBasis`: the right dual of a basis morphism is the
+  basis morphism of the half-turn of its matching.
+* {forward}`TauCeti.TLCat.rightAdjointMate_rightAdjointMate`: the double dual of every morphism is
+  itself.
+* {forward}`TauCeti.TLCat.rightAdjointMate_cup`: the right dual of the cup is the cap.
+* {forward}`TauCeti.TLCat.doubleRightDualFunctor_μ_eq_id`: the tensor comparisons of the double
+  right dual functor of {forward_lean (ns := TauCeti.TLCat)}`TLCat R δ` are identities.
+* {forward}`TauCeti.TLCat.instPivotalCategory`: the identities form a pivotal structure on
+  {forward_lean (ns := TauCeti.TLCat)}`TLCat R δ`, with components
+  {forward}`TauCeti.TLCat.pivotalIsoApp_hom` and {forward}`TauCeti.TLCat.pivotalIsoApp_inv`.
 
 ## References
 
-* J. Chen, *The Temperley–Lieb categories and skein modules*, arXiv:1502.06845, §2 and §5.1.
+* J. Chen, _The Temperley–Lieb categories and skein modules_, arXiv:1502.06845, §2 and §5.1.
 -/
 
 public section
@@ -57,9 +67,9 @@ namespace TLCat
 
 variable {R : Type u} [CommRing R] {δ : R}
 
-/-- **The right dual of a basis morphism is the basis morphism of its half-turn**: the right
-adjoint mate of the basis morphism of a matching `x` is the basis morphism of `x` mirrored left to
-right and turned upside down. -/
+/-- *The right dual of a basis morphism is the basis morphism of its half-turn*: the right adjoint
+mate of the basis morphism of a matching {lean}`x` is the basis morphism of {lean}`x` mirrored left
+to right and turned upside down. -/
 @[simp]
 theorem rightAdjointMate_diagBasis {X Y : TLCat R δ} (x : PlanarMatching (X.as + Y.as)) :
     (diagBasis X Y x)ᘁ = diagBasis Y X (TLDiagram.verticalReflect X.as Y.as
@@ -73,7 +83,7 @@ theorem rightAdjointMate_diagBasis {X Y : TLCat R δ} (x : PlanarMatching (X.as 
   -- points (structure eta).
   rfl
 
-/-- **The double dual of a morphism of `TLCat R δ` is the morphism itself.** -/
+/-- *The double dual of a morphism of {lean}`TLCat R δ` is the morphism itself.* -/
 @[simp]
 theorem rightAdjointMate_rightAdjointMate {X Y : TLCat R δ} (f : X ⟶ Y) : fᘁᘁ = f := by
   induction f using hom_induction with
@@ -84,14 +94,14 @@ theorem rightAdjointMate_rightAdjointMate {X Y : TLCat R δ} (f : X ⟶ Y) : f�
     rw [diagBasis_eq_linearize_map, ← linearize_map_rightAdjointMate,
       ← linearize_map_rightAdjointMate, TLDiagCat.rightAdjointMate_rightAdjointMate]
 
-/-- **The right dual of the cup is the cap.** -/
+/-- *The right dual of the cup is the cap.* -/
 @[simp]
 theorem rightAdjointMate_cup : (cup : (of 0 : TLCat R δ) ⟶ of 2)ᘁ = cap := by
   rw [← linearize_map_cup, ← linearize_map_rightAdjointMate, TLDiagCat.rightAdjointMate_cup,
     linearize_map_cap]
 
-/-- Linearization sends the comparison `(X ⊗ Y)ᘁ ≅ Yᘁ ⊗ Xᘁ` of `TLDiagCat` to that of
-`TLCat R δ`. -/
+/-- Linearization sends the comparison {lean}`(X ⊗ Y)ᘁ ≅ Yᘁ ⊗ Xᘁ` of {name}`TLDiagCat` to that of
+{lean}`TLCat R δ`. -/
 private theorem rightDualTensorIso_linearize (X Y : TLDiagCat) :
     rightDualTensorIso ((linearize R δ).obj X) ((linearize R δ).obj Y) =
       (linearize R δ).mapIso (rightDualTensorIso X Y) := by
@@ -114,7 +124,8 @@ private theorem rightDualTensorIso_linearize (X Y : TLDiagCat) :
   -- As above, `Category.comp_id` applies only after unfolding `linearize` on objects.
   exact Category.comp_id _
 
-/-- **The tensor comparison of the double right dual functor of `TLCat R δ` is the identity.** -/
+/-- *The tensor comparison of the double right dual functor of {lean}`TLCat R δ` is the identity.*
+-/
 theorem doubleRightDualFunctor_μ_eq_id (X Y : TLCat R δ) :
     μ (doubleRightDualFunctor (TLCat R δ)) X Y = 𝟙 (X ⊗ Y) := by
   have hD : μ (doubleRightDualFunctor TLDiagCat) (.of X.as) (.of Y.as) = 𝟙 _ :=
@@ -135,8 +146,8 @@ theorem doubleRightDualFunctor_μ_eq_id (X Y : TLCat R δ) :
     ← Functor.map_comp, hD]
   exact (linearize R δ).map_id _
 
-/-- **The linear Temperley–Lieb category is pivotal**: the identities `X ⟶ Xᘁᘁ` form a monoidal
-natural isomorphism from the identity functor to the double right dual functor. -/
+/-- *The linear Temperley–Lieb category is pivotal*: the identities $`X \to X^{\vee\vee}` form a
+monoidal natural isomorphism from the identity functor to the double right dual functor. -/
 noncomputable instance instPivotalCategory : PivotalCategory (TLCat R δ) where
   pivotalIso := NatIso.ofComponents (fun X => Iso.refl X) fun f => by
     simp only [Functor.id_map, doubleRightDualFunctor_map, Iso.refl_hom,
@@ -151,13 +162,13 @@ noncomputable instance instPivotalCategory : PivotalCategory (TLCat R δ) where
     -- The two sides now differ only in how the endpoints of `≫` are written.
     rfl
 
-/-- The components of the pivotal structure of `TLCat R δ` are identities. -/
+/-- The components of the pivotal structure of {lean}`TLCat R δ` are identities. -/
 @[simp]
 theorem pivotalIsoApp_hom (X : TLCat R δ) : (pivotalIsoApp X).hom = 𝟙 X := by
   rw [← pivotalIso_hom_app]
   rfl
 
-/-- The inverse components of the pivotal structure of `TLCat R δ` are identities. -/
+/-- The inverse components of the pivotal structure of {lean}`TLCat R δ` are identities. -/
 @[simp]
 theorem pivotalIsoApp_inv (X : TLCat R δ) : (pivotalIsoApp X).inv = 𝟙 X := by
   rw [← pivotalIso_inv_app]

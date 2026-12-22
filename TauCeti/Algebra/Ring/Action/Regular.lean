@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Ring.Action.Basic
 
+set_option doc.verso true
+
 /-!
 # Regular elements under semiring actions
 

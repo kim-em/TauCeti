@@ -8,26 +8,28 @@ module
 public import Mathlib.RingTheory.TwoSidedIdeal.Operations
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Symmetrizer.Basic
 
+set_option doc.verso true
+
 /-!
 # Conjugation of parabolic symmetrizers
 
-Suppose that `d` conjugates the standard parabolic subgroup `W_J` onto `W_K` and is minimal
-in its coset `d W_J`. Then its inverse is minimal in `d⁻¹ W_K`, conjugation preserves the
-lengths of elements of `W_J`, and the weighted Hecke sums satisfy
-`T_d C_J(a) = C_K(a) T_d`. Since `T_d` is a unit, the two sums generate the same two-sided
+Suppose that $`d` conjugates the standard parabolic subgroup $`W_J` onto $`W_K` and is minimal
+in its coset $`d W_J`. Then its inverse is minimal in $`d^{-1} W_K`, conjugation preserves the
+lengths of elements of $`W_J`, and the weighted Hecke sums satisfy
+$`T_d C_J(a) = C_K(a) T_d`. Since $`T_d` is a unit, the two sums generate the same two-sided
 ideal. For an arbitrary conjugator, choosing a minimal representative in its parabolic coset
 gives the same ideal equality, without a minimality hypothesis on the given conjugator.
 
 These integral identities transport symmetrizer ideal membership when rearranging the
 consecutive blocks of a Young subgroup. In particular they supply the ideal transport needed
-after a row Garnir shuffle has produced a symmetrizer with reordered blocks. The weight `a`
+after a row Garnir shuffle has produced a symmetrizer with reordered blocks. The weight $`a`
 need not satisfy the Hecke quadratic relation, and no quantum factorial is inverted.
 
 ## References
 
-* R. Dipper and G. James, *Representations of Hecke algebras of general linear groups*,
+* R. Dipper and G. James, _Representations of Hecke algebras of general linear groups_,
   Proc. London Math. Soc. (3) 52 (1986), 20–52, Section 3.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Chapter 3.
 -/
 

@@ -11,21 +11,23 @@ public import Mathlib.Algebra.Category.ModuleCat.Projective
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.CategoryTheory.Abelian.Projective.Dimension
 
+set_option doc.verso true
+
 /-!
 # The two-term resolution of a skew Laurent module
 
-For a left module `M` over the skew Laurent operator ring `D = R[Φ, Φ⁻¹; σ]`,
-the induced module `D ⊗[R] M` uses right multiplication by coefficients on `D`.
-The differential sends `d ⊗ m` to `dΦ ⊗ Φ⁻¹m - d ⊗ m` and the augmentation sends
-`d ⊗ m` to `dm`. In Laurent degree `n`, weighting the right coefficient by its
-action on `M` turns these maps into the shift minus the identity and the sum of coefficients.
-This gives a projective presentation when the restricted module is projective. A basis of
-the restricted module induces the basis of pure tensors `1 ⊗ b i` in each resolution term via
-`BalancedExtension.basis`.
+For a left module $`M` over the skew Laurent operator ring $`D = R[\Phi, \Phi^{-1}; \sigma]`, the
+induced module $`D \otimes_{R} M` uses right multiplication by coefficients on $`D`. The
+differential sends $`d \otimes m` to $`d\Phi \otimes \Phi^{-1}m - d \otimes m` and the augmentation
+sends $`d \otimes m` to $`dm`. In Laurent degree $`n`, weighting the right coefficient by its action
+on $`M` turns these maps into the shift minus the identity and the sum of coefficients. This gives a
+projective presentation when the restricted module is projective. A basis of the restricted module
+induces the basis of pure tensors $`1 \otimes b i` in each resolution term via
+{name (full := TauCeti.BalancedExtension.basis)}`BalancedExtension.basis`.
 
 Under the scalar-extension adjunction, precomposing with the differential is conjugation by
 the shift minus the identity. Compare the difference-cohomology calculation in Ramis, Sauloy
-and Zhang, *Local analytic classification of q-difference equations*, Appendix A.7.
+and Zhang, _Local analytic classification of q-difference equations_, Appendix A.7.
 -/
 
 public noncomputable section
@@ -110,7 +112,7 @@ abbrev skewLaurentShortComplex : ShortComplex (ModuleCat.{max u v} D) :=
     (skewLaurentDifferential_comp_augmentation M)
 
 /-- On coefficient-module maps, precomposition by the differential acts by
-`f ↦ Φ_N f Φ_M⁻¹ - f`. -/
+$`f \mapsto \Phi_N f \Phi_M^{-1} - f`. -/
 theorem homEquiv_skewLaurentDifferential_comp_homEquiv_symm_apply {N : ModuleCat.{max u v} D}
     (f : (res).obj M ⟶ (res).obj N) (m : (res).obj M) :
     ((adj).homEquiv _ N) (skewLaurentDifferential M ≫ ((adj).homEquiv _ N).symm f) m =

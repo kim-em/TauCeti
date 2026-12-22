@@ -8,40 +8,46 @@ module
 public import TauCeti.Algebra.Vertex.StateFieldProduct
 public import TauCeti.Algebra.Vertex.Borcherds.Field
 import TauCeti.Algebra.BigOperators.Finprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integer field products and the Borcherds identity
 
-Let `A : FormalVertexAxioms R V` be a formal vertex algebra over a commutative ring `R`. Under
-unique divisibility `[HasUniqueDiv V]` (satisfied in particular by every `ℚ`-module),
-`TauCeti.FormalVertexAxioms.field_ncoeff_apply` (from `TauCeti.Algebra.Vertex.StateFieldProduct`)
-identifies the state–field map on every integer mode product `(a₍ₙ₎ b)` (`n : ℤ`) with the `n`-th
-field product `VertexOperator.nthProduct n (A.field a) (A.field b)`. From this and the
-field-level Borcherds identity (`TauCeti.Algebra.Vertex.Borcherds.Field`), we deduce the Borcherds
-commutator and iterate formulas and the state-level Borcherds identity.
+Let $`A` of type {name}`TauCeti.FormalVertexAxioms` over $`R` and $`V` be a formal vertex algebra
+over a commutative ring $`R`. Under unique divisibility {name}`HasUniqueDiv` $`V` (satisfied in
+particular by every $`\mathbb{Q}`-module), {name}`TauCeti.FormalVertexAxioms.field_ncoeff_apply`
+(from {module}`TauCeti.Algebra.Vertex.StateFieldProduct`) identifies the state–field map on every
+integer mode product $`(a_{(n)} b)` ($`n : \mathbb{Z}`) with the $`n`-th field product
+$`\operatorname{nthProduct}(n, \operatorname{field}_A(a), \operatorname{field}_A(b))`. From this and
+the field-level Borcherds identity ({module}`TauCeti.Algebra.Vertex.Borcherds.Field`), we deduce the
+Borcherds commutator and iterate formulas and the state-level Borcherds identity.
 
 ## Main results
 
-* `TauCeti.FormalVertexAxioms.lie_ncoeff_field_eq_sum`: the Borcherds commutator formula
-  `⁅a₍ₘ₎, b₍ₙ₎⁆ = ∑_{j < N} (m choose j) (a₍ⱼ₎ b)₍ₘ₊ₙ₋ⱼ₎`, its `m = 0` specialization
-  `TauCeti.FormalVertexAxioms.lie_ncoeff_zero_field` (`⁅a₍₀₎, b₍ₙ₎⁆ = (a₍₀₎ b)₍ₙ₎`), and the
-  derivation identity `TauCeti.FormalVertexAxioms.ncoeff_zero_field_ncoeff_apply`.
-* `TauCeti.FormalVertexAxioms.ncoeff_field_ncoeff_apply_apply_eq_sum`: the Borcherds iterate
-  formula for `((a₍ₙ₎ b)₍q₎) c`.
-* `TauCeti.FormalVertexAxioms.borcherds_finsum`, `TauCeti.FormalVertexAxioms.borcherds`, and
-  `TauCeti.FormalVertexAxioms.exists_borcherds`: the full three-parameter Borcherds identity for
-  all `m, n, q : ℤ` under `[HasUniqueDiv V]`, deduced from the field-level identity
-  `VertexOperator.IsLocalOfOrder.borcherds_finsum`.
+* {forward}`TauCeti.FormalVertexAxioms.lie_ncoeff_field_eq_sum`: the Borcherds commutator formula
+  $`[a_{(m)}, b_{(n)}] = \sum_{j < N} \binom{m}{j} (a_{(j)} b)_{(m+n-j)}`, its $`m = 0`
+  specialization {forward}`TauCeti.FormalVertexAxioms.lie_ncoeff_zero_field`
+  ($`[a_{(0)}, b_{(n)}] = (a_{(0)} b)_{(n)}`), and the derivation identity
+  {forward}`TauCeti.FormalVertexAxioms.ncoeff_zero_field_ncoeff_apply`.
+* {forward}`TauCeti.FormalVertexAxioms.ncoeff_field_ncoeff_apply_apply_eq_sum`: the Borcherds
+  iterate formula for $`((a_{(n)} b)_(q_)) c`.
+* {forward}`TauCeti.FormalVertexAxioms.borcherds_finsum`,
+  {forward}`TauCeti.FormalVertexAxioms.borcherds`, and
+  {forward}`TauCeti.FormalVertexAxioms.exists_borcherds`: the full three-parameter Borcherds
+  identity for all $`m, n, q : \mathbb{Z}` under {name}`HasUniqueDiv` $`V`, deduced from the
+  field-level identity {name}`VertexOperator.IsLocalOfOrder.borcherds_finsum`.
 
 ## References
 
-* R. E. Borcherds, *Vertex algebras, Kac-Moody algebras, and the Monster*, Proc. Nat. Acad. Sci.
+* R. E. Borcherds, _Vertex algebras, Kac-Moody algebras, and the Monster_, Proc. Nat. Acad. Sci.
   U.S.A. 83 (1986), 3068–3071, §4.
-* V. Kac, *Vertex Algebras for Beginners*, 2nd ed., §4.5 (Theorem 4.5, state–field correspondence
-  for `n`-th products) and §4.8 (Theorem 4.8, the Borcherds identity).
-* H. Li, *Local systems of vertex operators, vertex superalgebras and modules*, J. Pure Appl.
+* V. Kac, _Vertex Algebras for Beginners_, 2nd ed., §4.5 (Theorem 4.5, state–field correspondence
+  for $`n`-th products) and §4.8 (Theorem 4.8, the Borcherds identity).
+* H. Li, _Local systems of vertex operators, vertex superalgebras and modules_, J. Pure Appl.
   Algebra 109 (1996), 143–195, Proposition 3.2.7.
-* E. Frenkel, D. Ben-Zvi, *Vertex Algebras and Algebraic Curves*, 2nd ed., §3.2–3.3.
+* E. Frenkel, D. Ben-Zvi, _Vertex Algebras and Algebraic Curves_, 2nd ed., §3.2–3.3.
 -/
 
 public section
@@ -60,8 +66,8 @@ variable (A : FormalVertexAxioms R V)
 
 /-! ### Borcherds commutator and iterate formulas -/
 
-/-- **Borcherds commutator formula.** For any cutoff `N : ℕ` above which `a₍ⱼ₎ b = 0`,
-`⁅a₍ₘ₎, b₍ₙ₎⁆ = ∑_{j < N} (m choose j) (a₍ⱼ₎ b)₍ₘ₊ₙ₋ⱼ₎`. -/
+/-- *Borcherds commutator formula.* For any cutoff $`N : \mathbb{N}` above which $`a_{(j)} b = 0`,
+$`[a_{(m)}, b_{(n)}] = \sum_{j < N} \binom{m}{j} (a_{(j)} b)_{(m+n-j)}`. -/
 theorem lie_ncoeff_field_eq_sum [HasUniqueDiv V] (a b : V) (m n : ℤ) {N : ℕ}
     (hN : ∀ j : ℕ, N ≤ j → ((A.field a)[[(j : ℤ)]]) b = 0) :
     ⁅(A.field a)[[m]], (A.field b)[[n]]⁆ =
@@ -73,7 +79,9 @@ theorem lie_ncoeff_field_eq_sum [HasUniqueDiv V] (a b : V) (m n : ℤ) {N : ℕ}
   refine sum_subset (range_mono (le_max_left N L)) fun j _ hj ↦ ?_
   simp [hN j (by simp only [mem_range] at hj; omega)]
 
-/-- The commutator of the `0`-th mode `a₍₀₎` with `b₍ₙ₎` is `⁅a₍₀₎, b₍ₙ₎⁆ = (a₍₀₎ b)₍ₙ₎`. -/
+/-- The commutator of the $`0`-th mode $`a_{(0)}` with $`b_{(n)}` is
+$`[a_{(0)}, b_{(n)}] = (a_{(0)} b)_{(n)}`.
+-/
 @[simp]
 theorem lie_ncoeff_zero_field [HasUniqueDiv V] (a b : V) (n : ℤ) :
     ⁅(A.field a)[[0]], (A.field b)[[n]]⁆ = (A.field (((A.field a)[[0]]) b))[[n]] := by
@@ -81,9 +89,9 @@ theorem lie_ncoeff_zero_field [HasUniqueDiv V] (a b : V) (n : ℤ) :
   rw [A.lie_ncoeff_field_eq_sum a b 0 n (N := N + 1) (fun j hj ↦ hN j (by omega)), sum_range_succ']
   simp
 
-/-- The `0`-th mode `a₍₀₎` is a derivation of every `n`-th product (`n : ℤ`):
-`a₍₀₎ (b₍ₙ₎ c) = (a₍₀₎ b)₍ₙ₎ c + b₍ₙ₎ (a₍₀₎ c)`. At `n = 0` this is the Leibniz identity for
-`₍₀₎`. -/
+/-- The $`0`-th mode $`a_{(0)}` is a derivation of every {lean}`n`-th product ($`n : \mathbb{Z}`):
+$`a_{(0)} (b_{(n)} c) = (a_{(0)} b)_{(n)} c + b_{(n)} (a_{(0)} c)`. At $`n = 0` this is the Leibniz
+identity for $`{}_{(0)}`. -/
 theorem ncoeff_zero_field_ncoeff_apply [HasUniqueDiv V] (a b c : V) (n : ℤ) :
     ((A.field a)[[0]]) (((A.field b)[[n]]) c) =
       ((A.field (((A.field a)[[0]]) b))[[n]]) c +
@@ -92,7 +100,8 @@ theorem ncoeff_zero_field_ncoeff_apply [HasUniqueDiv V] (a b c : V) (n : ℤ) :
   rwa [Ring.lie_def, LinearMap.sub_apply, mul_apply_eq_comp, mul_apply_eq_comp,
     sub_eq_iff_eq_add] at h
 
-/-- **Borcherds iterate formula.** Mode expansion of `((a₍ₙ₎ b)₍q₎) c` for any `n, q : ℤ`. -/
+/-- *Borcherds iterate formula.* Mode expansion of $`((a_{(n)} b)_(q_)) c` for any
+$`n, q : \mathbb{Z}`. -/
 theorem ncoeff_field_ncoeff_apply_apply_eq_sum [HasUniqueDiv V] (a b c : V) (n q : ℤ) {K : ℕ}
     (ha : ∀ j : ℕ, K ≤ j → ((A.field a)[[(j : ℤ)]]) c = 0)
     (hb : ∀ j : ℕ, K ≤ j → ((A.field b)[[q + j]]) c = 0) :
@@ -104,9 +113,10 @@ theorem ncoeff_field_ncoeff_apply_apply_eq_sum [HasUniqueDiv V] (a b c : V) (n q
 
 /-! ### The full Borcherds identity -/
 
-/-- **The Borcherds identity** in `finsum` form: for all states `a, b, c : V` and `m, n, r : ℤ`,
-`∑ᶠ i : ℕ, (m choose i) (a₍ₙ₊ᵢ₎ b)₍ₘ₊ᵣ₋ᵢ₎ c =`
-`∑ᶠ i : ℕ, (-1)ⁱ (n choose i) (a₍ₘ₊ₙ₋ᵢ₎ (b₍ᵣ₊ᵢ₎ c) - (-1)ⁿ b₍ₙ₊ᵣ₋ᵢ₎ (a₍ₘ₊ᵢ₎ c))`. -/
+/-- *The Borcherds identity* in {name}`finsum` form: for all states $`a, b, c : V` and
+$`m, n, r : \mathbb{Z}`, $`\sum_{i \in \mathbb{N}} \binom{m}{i} (a_{(n+i)} b)_{(m+r-i)} c =`
+$`\sum_{i \in \mathbb{N}} (-1)^i \binom{n}{i} \left(a_{(m+n-i)} (b_{(r+i)} c) - (-1)^n b_{(n+r-i)} (a_{(m+i)} c)\right)`.
+-/
 theorem borcherds_finsum [HasUniqueDiv V] (a b c : V) (m n r : ℤ) :
     (∑ᶠ i : ℕ, Ring.choose m i • ((A.field (((A.field a)[[n + i]]) b))[[m + r - i]]) c) =
       ∑ᶠ i : ℕ, ((-1 : ℤ) ^ i * Ring.choose n i) •
@@ -115,11 +125,11 @@ theorem borcherds_finsum [HasUniqueDiv V] (a b c : V) (m n r : ℤ) :
   let ⟨_, h⟩ := A.exists_isLocalOfOrder a b
   by simpa only [A.field_ncoeff_apply] using h.borcherds_finsum c m n r
 
-/-- **The Borcherds identity.** For any states `a, b, c : V`, any modes `m, n, q : ℤ`, and any
-cutoffs `K, L : ℕ` with `a₍ₘ₊ⱼ₎ c = 0` and `b₍q₊ⱼ₎ c = 0` for `K ≤ j` and `a₍ₙ₊ⱼ₎ b = 0` for
-`L ≤ j`,
-`∑_{j < K} (-1)ʲ (n choose j) (a₍ₘ₊ₙ₋ⱼ₎ (b₍q₊ⱼ₎ c) - (-1)ⁿ b₍ₙ₊q₋ⱼ₎ (a₍ₘ₊ⱼ₎ c)) =
-  ∑_{j < L} (m choose j) ((a₍ₙ₊ⱼ₎ b)₍ₘ₊q₋ⱼ₎ c)`. -/
+/-- *The Borcherds identity.* For any states $`a, b, c : V`, any modes $`m, n, q : \mathbb{Z}`, and
+any cutoffs $`K, L : \mathbb{N}` with $`a_{(m+j)} c = 0` and $`b_(q_{+j)} c = 0` for $`K \le j` and
+$`a_{(n+j)} b = 0` for $`L \le j`,
+$`\sum_{j < K} (-1)^j \binom{n}{j} \left(a_{(m+n-j)} (b_{(q+j)} c) - (-1)^n b_{(n+q-j)} (a_{(m+j)} c)\right) = \sum_{j < L} \binom{m}{j} \left((a_{(n+j)} b)_{(m+q-j)} c\right)`.
+-/
 theorem borcherds [HasUniqueDiv V] (a b c : V) (m n q : ℤ) {K L : ℕ}
     (ha : ∀ j : ℕ, K ≤ j → ((A.field a)[[m + j]]) c = 0)
     (hb : ∀ j : ℕ, K ≤ j → ((A.field b)[[q + j]]) c = 0)
@@ -136,8 +146,8 @@ theorem borcherds [HasUniqueDiv V] (a b c : V) (m n q : ℤ) {K L : ℕ}
   refine sum_congr rfl fun j _ ↦ ?_
   rw [mul_smul, Units.smul_def]
 
-/-- **Existence form of the Borcherds identity**, producing a common finite cutoff `K : ℕ` for all
-three mode sequences from field truncation. -/
+/-- *Existence form of the Borcherds identity*, producing a common finite cutoff $`K : \mathbb{N}`
+for all three mode sequences from field truncation. -/
 theorem exists_borcherds [HasUniqueDiv V] (a b c : V) (m n q : ℤ) :
     ∃ K : ℕ,
       (∀ j : ℕ, K ≤ j → ((A.field a)[[m + j]]) c = 0) ∧

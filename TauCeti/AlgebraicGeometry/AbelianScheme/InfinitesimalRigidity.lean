@@ -10,6 +10,8 @@ import TauCeti.AlgebraicGeometry.Morphisms.Flat.StructureSheaf
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.GeometricallyIntegral
 import TauCeti.AlgebraicGeometry.Rigidity.SurjectiveBaseChange
 
+set_option doc.verso true
+
 /-!
 # Infinitesimal rigidity of abelian scheme homomorphisms
 

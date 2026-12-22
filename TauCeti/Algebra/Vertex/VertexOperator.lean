@@ -8,60 +8,67 @@ module
 public import Mathlib.Algebra.Vertex.VertexOperator
 public import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensionality and locality of vertex operators
 
-A vertex operator `A(z) = ∑ₙ A₍ₙ₎ z^{-n-1}` on an `R`-module `V` (Mathlib's `VertexOperator R V`)
-is determined by its normalized coefficients `A₍ₙ₎ = A[[n]]`
-(`VertexOperator.ext_ncoeff`).
+A vertex operator $`A(z) = \sum_n A_{(n)} z^{-n-1}` on an $`R`-module $`V` (Mathlib's
+{name}`VertexOperator` over $`R` and $`V`) is determined by its normalized coefficients
+$`A_{(n)} = A[[n]]` ({forward}`VertexOperator.ext_ncoeff`).
 
-Two vertex operators `A` and `B` are *mutually local of order at most `N`* if
+Two vertex operators $`A` and $`B` are _mutually local of order at most $`N`_ if
 
-`(z - w)ᴺ [A(z), B(w)] = 0`
+$`(z - w)^N [A(z), B(w)] = 0`
 
-as a formal distribution in two variables. Expanding `(z - w)ᴺ` by the binomial theorem and taking
-the coefficient of `z^{-m-1} w^{-n-1}`, this says that for all integers `m` and `n`
+as a formal distribution in two variables. Expanding $`(z - w)^N` by the binomial theorem and taking
+the coefficient of $`z^{-m-1} w^{-n-1}`, this says that for all integers $`m` and $`n`
 
-`∑_{i + j = N} (-1)ʲ (N choose i) [A₍ₘ₊ᵢ₎, B₍ₙ₊ⱼ₎] = 0`
+$`\sum_{i + j = N} (-1)^j \binom{N}{i} [A_{(m+i)}, B_{(n+j)}] = 0`
 
-in `Module.End R V` (`VertexOperator.IsLocalOfOrder`). This coefficientwise form needs no product
-of formal distributions in two variables, which for `A(z) B(w)` and `B(w) A(z)` live in Hahn series
-over the two opposite lexicographic orders on `ℤ × ℤ`. Locality is the defining property of the
-fields of a vertex algebra and of its modules. Locality of order `N` implies locality of every
-larger order (`VertexOperator.IsLocalOfOrder.mono`), and it is symmetric in `A` and `B`
-(`VertexOperator.IsLocalOfOrder.symm`).
+in {name}`Module.End` of the $`R`-module $`V` ({forward}`VertexOperator.IsLocalOfOrder`). This
+coefficientwise form needs no product of formal distributions in two variables, which for
+$`A(z) B(w)` and $`B(w) A(z)` live in Hahn series over the two opposite lexicographic orders on
+$`\mathbb{Z} \times \mathbb{Z}`. Locality is the defining property of the fields of a vertex algebra
+and of its modules. Locality of order $`N` implies locality of every larger order
+({forward}`VertexOperator.IsLocalOfOrder.mono`), and it is symmetric in $`A` and $`B`
+({forward}`VertexOperator.IsLocalOfOrder.symm`).
 
 ## Main definitions
 
-* `VertexOperator.IsLocalOfOrder`: mutual locality of order at most `N`.
-* `VertexOperator.idField`: the identity field, with `id₍₋₁₎ = 1` and all other modes zero.
+* {forward}`VertexOperator.IsLocalOfOrder`: mutual locality of order at most $`N`.
+* {forward}`VertexOperator.idField`: the identity field, with $`id_{(-1)} = 1` and all other modes
+  zero.
 
 ## Main results
 
-* `VertexOperator.ext_ncoeff`: vertex operators with the same normalized coefficients are equal.
-* `VertexOperator.IsLocalOfOrder.mono`, `VertexOperator.IsLocalOfOrder.symm`: locality is
-  monotone in the order and symmetric.
-* `VertexOperator.IsLocalOfOrder.add_left`, `VertexOperator.IsLocalOfOrder.smul_left` and
-  `VertexOperator.exists_isLocalOfOrder_of_mem_span`: locality is compatible with the linear
-  structure, so it passes from generating families to their spans.
-* `VertexOperator.IsLocalOfOrder.ncoeff_apply_ncoeff_apply_eq_zero`: if all modes of `A` kill
-  `v` and `A` is local with `B`, then they kill every `B₍ₘ₎ v`.
-* `VertexOperator.isLocalOfOrder_idField`: the identity field is local of order `0` with every
-  field.
-* `VertexOperator.eq_of_ncoeff_apply_vacuum_eq`: for a creating family `F`, fields `A` and `B`
-  that are each local with every `F a` and agree in all integer vacuum coefficients are equal;
-  no preassembled formal vertex algebra or translation premise is required.
+* {forward}`VertexOperator.ext_ncoeff`: vertex operators with the same normalized coefficients are
+  equal.
+* {forward}`VertexOperator.IsLocalOfOrder.mono`, {forward}`VertexOperator.IsLocalOfOrder.symm`:
+  locality is monotone in the order and symmetric.
+* {forward}`VertexOperator.IsLocalOfOrder.add_left`,
+  {forward}`VertexOperator.IsLocalOfOrder.smul_left` and
+  {forward}`VertexOperator.exists_isLocalOfOrder_of_mem_span`: locality is compatible with the
+  linear structure, so it passes from generating families to their spans.
+* {forward}`VertexOperator.IsLocalOfOrder.ncoeff_apply_ncoeff_apply_eq_zero`: if all modes of $`A`
+  kill $`v` and $`A` is local with $`B`, then they kill every $`B_{(m)} v`.
+* {forward}`VertexOperator.isLocalOfOrder_idField`: the identity field is local of order $`0` with
+  every field.
+* {forward}`VertexOperator.eq_of_ncoeff_apply_vacuum_eq`: for a creating family $`F`, fields $`A`
+  and $`B` that are each local with every $`F(a)` and agree in all integer vacuum coefficients are
+  equal; no preassembled formal vertex algebra or translation premise is required.
 
 ## References
 
-* V. Kac, *Vertex Algebras for Beginners*, 2nd ed., §2.1 and §2.3, for formal distributions and
+* V. Kac, _Vertex Algebras for Beginners_, 2nd ed., §2.1 and §2.3, for formal distributions and
   locality.
-* E. Frenkel, D. Ben-Zvi, *Vertex Algebras and Algebraic Curves*, 2nd ed., §1.2.
+* E. Frenkel, D. Ben-Zvi, _Vertex Algebras and Algebraic Curves_, 2nd ed., §1.2.
 * S. Carnahan, leanprover-community/mathlib4#25822, a prospective Mathlib development of vertex
-  algebras, whose order-bounded locality predicate `IsLocalToOrderLeq`, stated through
+  algebras, whose order-bounded locality predicate IsLocalToOrderLeq, stated through
   compositions of two-variable Hahn series, is mirrored coefficientwise by
-  `VertexOperator.IsLocalOfOrder`.
+  {forward}`VertexOperator.IsLocalOfOrder`.
 -/
 
 public section
@@ -87,7 +94,7 @@ namespace VertexOperator
 
 variable {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V]
 
-/-- **Extensionality.** Vertex operators with the same normalized coefficients are equal. -/
+/-- *Extensionality.* Vertex operators with the same normalized coefficients are equal. -/
 theorem ext_ncoeff {A B : VertexOperator R V} (h : ∀ n : ℤ, A[[n]] = B[[n]]) : A = B := by
   refine HVertexOperator.coeff_inj (funext fun n ↦ ?_)
   rw [coeff_eq_ncoeff, coeff_eq_ncoeff, h]
@@ -103,21 +110,21 @@ theorem exists_forall_ncoeff_apply_eq_zero (A : VertexOperator R V) (v : V) :
   apply ncoeff_eq_zero_of_lt_order
   omega
 
-/-- Every vector is killed by all sufficiently high shifted normalized coefficients `A[[s + i]]`
-(`i : ℕ`) of a field. -/
+/-- Every vector is killed by all sufficiently high shifted normalized coefficients $`A[[s + i]]`
+($`i : \mathbb{N}`) of a field. -/
 theorem exists_forall_ncoeff_add_apply_eq_zero (A : VertexOperator R V) (v : V) (s : ℤ) :
     ∃ K : ℕ, ∀ i : ℕ, K ≤ i → (A[[s + i]]) v = 0 :=
   let ⟨P, hP⟩ := A.exists_forall_ncoeff_apply_eq_zero v
   ⟨(P - s).toNat, fun i hi ↦ hP (s + i) (by omega)⟩
 
-/-- `A` and `B` are **mutually local of order at most `N`**: `(z - w)ᴺ [A(z), B(w)] = 0`. In
-normalized coefficients, for all integers `m` and `n`,
-`∑_{i + j = N} (-1)ʲ (N choose i) [A₍ₘ₊ᵢ₎, B₍ₙ₊ⱼ₎] = 0`. -/
+/-- {lean}`A` and {lean}`B` are *mutually local of order at most {lean}`N`*:
+$`(z - w)^N [A(z), B(w)] = 0`. In normalized coefficients, for all integers $`m` and $`n`,
+$`\sum_{i + j = N} (-1)^j \binom{N}{i} [A_{(m+i)}, B_{(n+j)}] = 0`. -/
 def IsLocalOfOrder (A B : VertexOperator R V) (N : ℕ) : Prop :=
   ∀ m n : ℤ, ∑ ij ∈ antidiagonal N, N.choose ij.1 • (-1 : ℤ) ^ ij.2 •
     (A[[m + ij.1]] * B[[n + ij.2]] - B[[n + ij.2]] * A[[m + ij.1]]) = 0
 
-/-- Unfolding mutual locality of order at most `N` into normalized coefficients. -/
+/-- Unfolding mutual locality of order at most {lean}`N` into normalized coefficients. -/
 theorem isLocalOfOrder_iff {A B : VertexOperator R V} {N : ℕ} :
     A.IsLocalOfOrder B N ↔ ∀ m n : ℤ, ∑ ij ∈ antidiagonal N, N.choose ij.1 • (-1 : ℤ) ^ ij.2 •
       (A[[m + ij.1]] * B[[n + ij.2]] - B[[n + ij.2]] * A[[m + ij.1]]) = 0 :=
@@ -127,8 +134,8 @@ namespace IsLocalOfOrder
 
 variable {A B : VertexOperator R V} {N : ℕ}
 
-/-- Locality of order `N` implies locality of order `N + 1`: the sum for `N + 1` at `(m, n)` is
-the sum for `N` at `(m + 1, n)` minus the sum for `N` at `(m, n + 1)`. -/
+/-- Locality of order {lean}`N` implies locality of order $`N + 1`: the sum for $`N + 1` at
+$`(m, n)` is the sum for {lean}`N` at $`(m + 1, n)` minus the sum for {lean}`N` at $`(m, n + 1)`. -/
 theorem succ (h : A.IsLocalOfOrder B N) : A.IsLocalOfOrder B (N + 1) := by
   intro m n
   rw [sum_antidiagonal_choose_succ_nsmul
@@ -158,8 +165,8 @@ theorem mono (h : A.IsLocalOfOrder B N) {N' : ℕ} (hN : N ≤ N') : A.IsLocalOf
   | refl => exact h
   | step _ ih => exact ih.succ
 
-/-- Locality is symmetric: if `A` is local to `B` of order `N`, then `B` is local to `A` of the
-same order. -/
+/-- Locality is symmetric: if {lean}`A` is local to {lean}`B` of order {lean}`N`, then {lean}`B` is
+local to {lean}`A` of the same order. -/
 theorem symm (h : A.IsLocalOfOrder B N) : B.IsLocalOfOrder A N := by
   intro n m
   rw [← Nat.sum_antidiagonal_swap]
@@ -211,9 +218,10 @@ theorem smul_left (h : A.IsLocalOfOrder B N) (r : R) : (r • A).IsLocalOfOrder 
 theorem smul_right (h : A.IsLocalOfOrder B N) (r : R) : A.IsLocalOfOrder (r • B) N :=
   (h.symm.smul_left r).symm
 
-/-- If all modes of `A` kill `v` and `A` is local with `B`, then all modes of `A` kill every
-`B₍ₘ₎ v`. This is the step behind Goddard's uniqueness theorem: the vectors killed by every mode
-of `A` form a subspace stable under the modes of every field local with `A`. -/
+/-- If all modes of {lean}`A` kill {lean}`v` and {lean}`A` is local with {lean}`B`, then all modes
+of {lean}`A` kill every $`B_{(m)} v`. This is the step behind Goddard's uniqueness theorem: the
+vectors killed by every mode of {lean}`A` form a subspace stable under the modes of every field
+local with {lean}`A`. -/
 theorem ncoeff_apply_ncoeff_apply_eq_zero (h : A.IsLocalOfOrder B N) {v : V}
     (hv : ∀ n : ℤ, (A[[n]]) v = 0) (n m : ℤ) : (A[[n]]) ((B[[m]]) v) = 0 := by
   obtain ⟨P, hP⟩ := B.exists_forall_ncoeff_apply_eq_zero v
@@ -236,26 +244,26 @@ theorem ncoeff_apply_ncoeff_apply_eq_zero (h : A.IsLocalOfOrder B N) {v : V}
 
 end IsLocalOfOrder
 
-/-- Locality of order `0` says that all modes of the two fields commute. -/
+/-- Locality of order $`0` says that all modes of the two fields commute. -/
 theorem isLocalOfOrder_zero_iff {A B : VertexOperator R V} :
     A.IsLocalOfOrder B 0 ↔ ∀ m n : ℤ, Commute (A[[m]]) (B[[n]]) := by
   simp [isLocalOfOrder_iff, commute_iff_eq, sub_eq_zero]
 
-/-- The identity field `Y(|0⟩, z) = id`, with `id₍₋₁₎ = 1` and all other modes zero. -/
+/-- The identity field $`Y(|0\rangle, z) = id`, with $`id_{(-1)} = 1` and all other modes zero. -/
 def idField : VertexOperator R V :=
   of_coeff (fun m ↦ if m = 0 then 1 else 0) fun _ ↦
     ((Set.finite_singleton (0 : ℤ)).subset fun m hm ↦ by
       by_contra h
       exact hm (by simp_all)).bddBelow
 
-/-- The only nonzero mode of the identity field is `id₍₋₁₎ = 1`. -/
+/-- The only nonzero mode of the identity field is $`id_{(-1)} = 1`. -/
 @[simp]
 theorem ncoeff_idField (n : ℤ) :
     (idField : VertexOperator R V)[[n]] = if n = -1 then 1 else 0 := by
   rw [idField, ncoeff_of_coeff]
   exact if_congr (by omega) rfl rfl
 
-/-- The identity field is local of order `0` with every field. -/
+/-- The identity field is local of order $`0` with every field. -/
 theorem isLocalOfOrder_idField (B : VertexOperator R V) :
     (idField : VertexOperator R V).IsLocalOfOrder B 0 :=
   isLocalOfOrder_zero_iff.2 fun m n ↦ by
@@ -263,8 +271,8 @@ theorem isLocalOfOrder_idField (B : VertexOperator R V) :
     split_ifs
     exacts [Commute.one_left _, Commute.zero_left _]
 
-/-- If every field of `s` is local, of some order, with every field of `t`, then so is every field
-in the span of `s` with every field in the span of `t`. -/
+/-- If every field of {lean}`s` is local, of some order, with every field of {lean}`t`, then so is
+every field in the span of {lean}`s` with every field in the span of {lean}`t`. -/
 theorem exists_isLocalOfOrder_of_mem_span {s t : Set (VertexOperator R V)}
     (h : ∀ A ∈ s, ∀ B ∈ t, ∃ N, A.IsLocalOfOrder B N) {A B : VertexOperator R V}
     (hA : A ∈ Submodule.span R s) (hB : B ∈ Submodule.span R t) : ∃ N, A.IsLocalOfOrder B N :=
@@ -278,9 +286,9 @@ theorem exists_isLocalOfOrder_of_mem_span {s t : Set (VertexOperator R V)}
     (fun r _ _ _ _ ⟨N, hN⟩ ↦ ⟨N, hN.smul_left r⟩) (fun r _ _ _ _ ⟨N, hN⟩ ↦ ⟨N, hN.smul_right r⟩)
     hA hB
 
-/-- For a family `F` with creation `(F a)[[-1]] vac = a`, two fields each local with every
-`F a` and agreeing in all vacuum coefficients are equal.
-No translation assumption is needed when the entire vacuum series is compared. -/
+/-- For a family {lean}`F` with creation $`F(a)_{(-1)}\, \mathrm{vac} = a`, two fields each local
+with every $`F(a)` and agreeing in all vacuum coefficients are equal. No translation assumption is
+needed when the entire vacuum series is compared. -/
 theorem eq_of_ncoeff_apply_vacuum_eq
     (F : V → VertexOperator R V) (vac : V)
     (hc : ∀ a : V, ((F a)[[-1]]) vac = a)

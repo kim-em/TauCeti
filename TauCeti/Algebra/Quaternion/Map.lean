@@ -7,24 +7,30 @@ module
 
 public import Mathlib.Algebra.Quaternion
 public import TauCeti.Algebra.Quaternion.NormForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficientwise maps of quaternion algebras
 
-A ring homomorphism `f : R →+* S` acts on quaternions coordinatewise.
+A ring homomorphism $`f` from $`R` to $`S` acts on quaternions coordinatewise.
 
 ## Main definitions
 
-* `TauCeti.QuaternionAlgebra.map`: the ring homomorphism `ℍ[R,a,b,c] →+* ℍ[S,a',b',c']` applying
-  `f` to each coordinate, for any target parameters with `f a = a'`, `f b = b'` and `f c = c'`.
-* `Quaternion.map`: its instance `ℍ[R] →+* ℍ[S]` for the Hamilton quaternions.
+* {forward}`TauCeti.QuaternionAlgebra.map`: the ring homomorphism from $`\mathbb{H}[R,a,b,c]` to
+  $`\mathbb{H}[S,a',b',c']` applying $`f` to each coordinate, for any target parameters with
+  $`f(a) = a'`, $`f(b) = b'` and $`f(c) = c'`.
+* {forward}`Quaternion.map`: its instance from $`\mathbb{H}[R]` to $`\mathbb{H}[S]` for the Hamilton
+  quaternions.
 
 ## Main results
 
-* `TauCeti.QuaternionAlgebra.mem_range_map`: a quaternion lies in the range of `map` exactly when
-  its four coordinates lie in the range of `f`.
-* `TauCeti.QuaternionAlgebra.normForm_map`: the coefficientwise map carries the reduced norm to
-  the image of the reduced norm.
+* {forward}`TauCeti.QuaternionAlgebra.mem_range_map`: a quaternion lies in the range of
+  {forward}`TauCeti.QuaternionAlgebra.map` exactly when its four coordinates lie in the range of
+  $`f`.
+* {forward}`TauCeti.QuaternionAlgebra.normForm_map`: the coefficientwise map carries the reduced
+  norm to the image of the reduced norm.
 -/
 
 public section
@@ -35,9 +41,10 @@ namespace TauCeti.QuaternionAlgebra
 
 variable {R S : Type*} [CommRing R] [CommRing S] {a' b' c' : S}
 
-/-- Apply a ring homomorphism to the coefficients of a quaternion. The target parameters are
-any `a' b' c'` with `f a = a'`, `f b = b'` and `f c = c'`, so that the map can land, for example,
-in `ℍ[S]` itself rather than in `ℍ[S,f (-1),f 0,f (-1)]`. -/
+/-- Apply a ring homomorphism to the coefficients of a quaternion. The target parameters are any
+{lean}`a'`, {lean}`b'`, {lean}`c'` with {lean}`f a = a'`, {lean}`f b = b'` and {lean}`f c = c'`, so
+that the map can land, for example, in $`\mathbb{H}[S]` itself rather than in
+{lean}`ℍ[S,f (-1),f 0,f (-1)]`. -/
 def map (a b c : R) (f : R →+* S) (ha : f a = a') (hb : f b = b') (hc : f c = c') :
     ℍ[R,a,b,c] →+* ℍ[S,a',b',c'] where
   toFun q := ⟨f q.re, f q.imI, f q.imJ, f q.imK⟩
@@ -64,8 +71,8 @@ theorem imJ_map (q : ℍ[R,a,b,c]) : (map a b c f ha hb hc q).imJ = f q.imJ := (
 @[simp]
 theorem imK_map (q : ℍ[R,a,b,c]) : (map a b c f ha hb hc q).imK = f q.imK := (rfl)
 
-/-- A quaternion lies in the range of `map` exactly when its four coordinates lie in the range
-of `f`. -/
+/-- A quaternion lies in the range of {name}`map` exactly when its four coordinates lie in the range
+of {lean}`f`. -/
 theorem mem_range_map {q : ℍ[S,a',b',c']} :
     q ∈ (map a b c f ha hb hc).range ↔
       q.re ∈ f.range ∧ q.imI ∈ f.range ∧ q.imJ ∈ f.range ∧ q.imK ∈ f.range := by
@@ -109,8 +116,9 @@ namespace Quaternion
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-/-- Apply a ring homomorphism to the coefficients of a quaternion in `ℍ[R]`, landing in `ℍ[S]`:
-the instance of `TauCeti.QuaternionAlgebra.map` at the parameters `-1, 0, -1`. -/
+/-- Apply a ring homomorphism to the coefficients of a quaternion in $`\mathbb{H}[R]`, landing in
+$`\mathbb{H}[S]`: the instance of {name}`TauCeti.QuaternionAlgebra.map` at the parameters
+$`-1, 0, -1`. -/
 def map (f : R →+* S) : ℍ[R] →+* ℍ[S] :=
   TauCeti.QuaternionAlgebra.map (-1) 0 (-1) f (by rw [map_neg, map_one]) (map_zero f)
     (by rw [map_neg, map_one])

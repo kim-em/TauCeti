@@ -7,24 +7,27 @@ module
 
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Young.Polytabloid
 
+set_option doc.verso true
+
 /-!
 # Sign change of integral Young polytabloid modules
 
-Building on `TauCeti.TypeAHeckeAlgebra.youngPermutationModuleNegEquiv` from
-`TauCeti.Algebra.TypeAHeckeAlgebra.Young.PermutationModule`, this module restricts the parameter
-change `q ↦ -q`, `T_i ↦ -T_i` to the cyclic polytabloid submodules. The generating polytabloid
-acquires the length sign of the column-reading conjugator, a unit over any commutative ring.
+Building on {name}`TauCeti.TypeAHeckeAlgebra.youngPermutationModuleNegEquiv` from
+{module}`TauCeti.Algebra.TypeAHeckeAlgebra.Young.PermutationModule`, this module restricts the
+parameter change $`q \mapsto -q`, $`T_i \mapsto -T_i` to the cyclic polytabloid submodules. The
+generating polytabloid acquires the length sign of the column-reading conjugator, a unit over any
+commutative ring.
 
 Composing the inverse comparison at parameter one with the classical specialization gives
 a linear equivalence from the parameter-minus-one polytabloid module to the classical Specht
-module. Under the direct specialization `T_i ↦ s_i`, its action is the sign twist of the
+module. Under the direct specialization $`T_i \mapsto s_i`, its action is the sign twist of the
 classical Specht action. No semisimplicity or division by quantum integers is used.
 
 ## References
 
-* R. Dipper and G. James, *Representations of Hecke algebras of general linear groups*,
+* R. Dipper and G. James, _Representations of Hecke algebras of general linear groups_,
   Proc. London Math. Soc. (3) 52 (1986), 20–52, Section 3.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Chapter 3.
 -/
 
@@ -80,7 +83,7 @@ theorem map_youngPolytabloidSubmodule_neg (μ : YoungDiagram) :
       smul_smul, hε, one_smul]
 
 /-- The sign change restricts to a coefficient-linear equivalence of the actual cyclic
-polytabloid modules. Its Hecke semilinearity is along `negEquiv`. -/
+polytabloid modules. Its Hecke semilinearity is along {name}`negEquiv`. -/
 noncomputable def youngPolytabloidNegEquiv (μ : YoungDiagram) :
     youngPolytabloidSubmodule (R := R) q μ ≃ₗ[R] youngPolytabloidSubmodule (-q) μ :=
   (youngPermutationModuleNegEquiv q (shapePartition μ)).ofSubmodules _ _
@@ -145,7 +148,7 @@ theorem youngPolytabloidNegOneEquiv_symm_apply (μ : YoungDiagram)
       youngPolytabloidNegEquiv (1 : Rˣ) μ ((youngPolytabloidSubmoduleEquiv μ).symm v) :=
   (rfl)
 
-/-- Through the direct specialization `T_i ↦ s_i`, the minus-one module has the
+/-- Through the direct specialization $`T_i \mapsto s_i`, the minus-one module has the
 sign-twisted classical Specht action. -/
 theorem youngPolytabloidNegOneEquiv_smul (μ : YoungDiagram)
     (a : TypeAHeckeAlgebra R (-1 : Rˣ) μ.card)

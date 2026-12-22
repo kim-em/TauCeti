@@ -8,21 +8,24 @@ module
 public import Mathlib.Algebra.QuaternionBasis
 public import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quaternion symbols with a square parameter
 
 This file constructs the explicit splitting of a quaternion symbol one of whose parameters is
-a square, starting with the second parameter. For units `a` and `b` over a commutative ring in
+a square, starting with the second parameter. For units $`a` and $`b` over a commutative ring in
 which two is invertible, the equivalence
 
-```text
+```
 QuaternionAlgebra R a 0 b² ≃ₐ[R] Matrix (Fin 2) (Fin 2) R
 ```
 
 sends its standard generators to
 
-```text
+```
 i ↦ !![0, a; 1, 0],   j ↦ !![b, 0; 0, -b].
 ```
 
@@ -31,14 +34,14 @@ relations can use the splitting without unfolding the quaternion-basis implement
 
 ## Main definitions
 
-* `TauCeti.QuaternionAlgebra.secondSquareEquivMatrix`: the equivalence from the quaternion
-  symbol `(a,b²)` to `Matrix (Fin 2) (Fin 2) R` for units `a` and `b`.
-* `TauCeti.QuaternionAlgebra.firstSquareEquivMatrix`: the same for the symbol `(a²,b)`,
+* {forward}`TauCeti.QuaternionAlgebra.secondSquareEquivMatrix`: the equivalence from the quaternion
+  symbol $`(a,b^2)` to {forward_lean}`Matrix (Fin 2) (Fin 2) R` for units $`a` and $`b`.
+* {forward}`TauCeti.QuaternionAlgebra.firstSquareEquivMatrix`: the same for the symbol $`(a^2,b)`,
   obtained by exchanging the two generators.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields*, Chapter III, Section 2.11.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_, Chapter III, Section 2.11.
 -/
 
 public section
@@ -81,9 +84,9 @@ private theorem secondSquareMatrixBasis_liftHom_apply (a b : R) (q : ℍ[R,a,b ^
 
 variable [Invertible (2 : R)]
 
-/-- The explicit splitting of the symbol `(a,b²)` as `M₂(R)` for units `a` and `b` over a
-commutative ring in which two is invertible. It sends the quaternion generators `i` and `j`
-to `!![0, a; 1, 0]` and `!![b, 0; 0, -b]`, respectively. -/
+/-- The explicit splitting of the symbol $`(a,b^2)` as $`M_2(R)` for units {lean}`a` and {lean}`b`
+over a commutative ring in which two is invertible. It sends the quaternion generators $`i` and $`j`
+to {forward_lean}`!![0, a; 1, 0]` and {forward_lean}`!![b, 0; 0, -b]`, respectively. -/
 noncomputable def secondSquareEquivMatrix (a b : Rˣ) :
     ℍ[R,(a : R),(b : R) ^ 2] ≃ₐ[R] Matrix (Fin 2) (Fin 2) R where
   __ := (secondSquareMatrixBasis (a : R) (b : R)).liftHom
@@ -120,10 +123,11 @@ theorem secondSquareEquivMatrix_symm_apply (a b : Rˣ) (M : Matrix (Fin 2) (Fin 
           (M 1 0 - ((a⁻¹ : Rˣ) : R) * M 0 1))⟩ :=
   (rfl)
 
-/-- The explicit splitting of the symbol `(a²,b)` as `M₂(R)` for units `a` and `b` over a
-commutative ring in which two is invertible: exchange the two generators with
-`QuaternionAlgebra.swapEquiv` and apply `secondSquareEquivMatrix`. It sends the quaternion
-generators `i` and `j` to `!![a, 0; 0, -a]` and `!![0, b; 1, 0]`, respectively. -/
+/-- The explicit splitting of the symbol $`(a^2,b)` as $`M_2(R)` for units {lean}`a` and {lean}`b`
+over a commutative ring in which two is invertible: exchange the two generators with
+{name}`QuaternionAlgebra.swapEquiv` and apply {name}`secondSquareEquivMatrix`. It sends the
+quaternion generators $`i` and $`j` to {forward_lean}`!![a, 0; 0, -a]` and
+{forward_lean}`!![0, b; 1, 0]`, respectively. -/
 noncomputable def firstSquareEquivMatrix (a b : Rˣ) :
     ℍ[R,(a : R) ^ 2,(b : R)] ≃ₐ[R] Matrix (Fin 2) (Fin 2) R :=
   (_root_.QuaternionAlgebra.swapEquiv ((a : R) ^ 2) (b : R)).trans (secondSquareEquivMatrix b a)

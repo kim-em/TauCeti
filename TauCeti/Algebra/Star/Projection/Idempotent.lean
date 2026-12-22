@@ -10,16 +10,18 @@ public import TauCeti.Algebra.Star.SelfAdjoint
 import Mathlib.Tactic.NoncommRing
 import TauCeti.Algebra.Ring.Invertible
 
+set_option doc.verso true
+
 /-!
 # The range projection of an idempotent: algebraic identities
 
-The self-adjoint element `1 - (e - star e)²` commutes with an idempotent `e`.
-When it is invertible, it gives a projection with the same range as `e` by multiplying
-its inverse by `e * star e`. The invertibility and continuity in C⋆-algebras are in
-`TauCeti.Analysis.CStarAlgebra.Idempotent`.
+The self-adjoint element $`1 - (e - \operatorname{star}(e))^2` commutes with an idempotent $`e`.
+When it is invertible, it gives a projection with the same range as $`e` by multiplying its inverse
+by $`e \cdot \operatorname{star}(e)`. The invertibility and continuity in C⋆-algebras are in
+{module -checked}`TauCeti.Analysis.CStarAlgebra.Idempotent`.
 
 The identities follow the idempotent-to-projection construction in Blackadar,
-*K-Theory for Operator Algebras*, second edition, Proposition 4.6.2.
+_K-Theory for Operator Algebras_, second edition, Proposition 4.6.2.
 -/
 
 public section
@@ -49,7 +51,7 @@ theorem idempotentProjectionDenom_star (e : A) :
   simp only [idempotentProjectionDenom, star_star, pow_two]
   noncomm_ring
 
-/-- The denominator is one plus an element of the form `x * star x`. -/
+/-- The denominator is one plus an element of the form $`x \cdot \operatorname{star}(x)`. -/
 theorem idempotentProjectionDenom_eq (e : A) :
     idempotentProjectionDenom e = 1 + (e - star e) * star (e - star e) := by
   simp only [idempotentProjectionDenom, star_sub, star_star, pow_two]
@@ -68,8 +70,8 @@ theorem star_idempotentProjectionDenom (e : A) :
     star (idempotentProjectionDenom e) = idempotentProjectionDenom e :=
   (isSelfAdjoint_idempotentProjectionDenom e).star_eq
 
-/-- The range projection formula for an idempotent. Here `Ring.inverse` is the inverse on units,
-not a choice of a generalized inverse for a noninvertible element. -/
+/-- The range projection formula for an idempotent. Here {name}`Ring.inverse` is the inverse on
+units, not a choice of a generalized inverse for a noninvertible element. -/
 noncomputable def idempotentRangeProjection (e : A) : A :=
   e * star e * Ring.inverse (idempotentProjectionDenom e)
 

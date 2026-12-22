@@ -7,18 +7,21 @@ module
 
 public import Mathlib.RingTheory.QuadraticAlgebra
 
+set_option doc.verso true
+
 /-!
 # Quadratic multiplication in period coordinates
 
 The native regular representation of a quadratic algebra uses column coordinates in the basis
-`(1, ω)`. This file reverses the basis and transposes to row coordinates in `(ω, 1)`, as used for
-complex period lattices and their division points. The construction preserves multiplication;
-its determinant is the quadratic norm, so invertible matrices correspond to actual units.
-It works over every commutative ring, including the residue rings used for finite-level actions.
+$`(1, \omega)`. This file reverses the basis and transposes to row coordinates in $`(\omega, 1)`, as
+used for complex period lattices and their division points. The construction preserves
+multiplication; its determinant is the quadratic norm, so invertible matrices correspond to actual
+units. It works over every commutative ring, including the residue rings used for finite-level
+actions.
 
 ## References
 
-* D. H. Shin, *Generation of class fields by Siegel-Ramachandra invariants*, §2, for the
+* D. H. Shin, _Generation of class fields by Siegel-Ramachandra invariants_, §2, for the
   multiplication matrices in the row-coordinate convention.
 -/
 
@@ -32,7 +35,7 @@ namespace QuadraticAlgebra
 
 variable {R : Type*} [CommRing R] {a b : R}
 
-/-- The regular multiplication matrix in row coordinates ordered as `(ω, 1)`. -/
+/-- The regular multiplication matrix in row coordinates ordered as $`(\omega, 1)`. -/
 def periodMulMatrix (z : QuadraticAlgebra R a b) : Matrix (Fin 2) (Fin 2) R :=
   (Algebra.leftMulMatrix (basis a b) z).transpose.submatrix Fin.revPerm Fin.revPerm
 

@@ -11,6 +11,8 @@ public import TauCeti.AlgebraicGeometry.GroupScheme.Isogeny.BaseChange
 import TauCeti.AlgebraicGeometry.GroupScheme.FaithfullyFlat
 import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
 
+set_option doc.verso true
+
 /-!
 # Isogenies of abelian schemes
 
@@ -22,8 +24,9 @@ equivalence.
 Since homomorphisms of abelian schemes are proper, Zariski's main theorem upgrades this to a
 locally-quasi-finite-surjective criterion.
 
-The predicate uses `GroupScheme.isogenies` via the forgetful functor to group schemes, so
-isogenies of abelian schemes can be used directly with group-scheme constructions.
+The predicate uses {name (full := TauCeti.GroupScheme.isogenies)}`GroupScheme.isogenies` via the
+forgetful functor to group schemes, so isogenies of abelian schemes can be used directly with
+group-scheme constructions.
 -/
 
 public section
@@ -40,7 +43,7 @@ noncomputable section
 
 variable {S T : Scheme.{u}} {A B C : AbelianScheme S}
 
-/-- The morphism property of being an isogeny of abelian schemes over `S`. -/
+/-- The morphism property of being an isogeny of abelian schemes over {lean}`S`. -/
 def isogenies (S : Scheme.{u}) : MorphismProperty (AbelianScheme S) :=
   (GroupScheme.isogenies S).inverseImage toGrpFunctor
 

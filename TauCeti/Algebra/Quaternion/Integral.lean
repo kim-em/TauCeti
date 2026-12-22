@@ -10,39 +10,45 @@ public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 public import TauCeti.Algebra.Quaternion.NormForm
 import Mathlib.FieldTheory.Minpoly.Field
 import Mathlib.RingTheory.Polynomial.IsIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral elements of a quaternion algebra
 
-Every quaternion `x ∈ ℍ[S,c₁,c₂,c₃]` is a root of its reduced characteristic polynomial
-`X² - trd(x) X + nrd(x)`, whose coefficients are the reduced trace `trd(x) = x + star x =
-2 x.re + c₂ x.imI` and the reduced norm `nrd(x) = x * star x`, the norm form
-`QuaternionAlgebra.normForm`.
+Every quaternion $`x \in \mathbb{H}[S,c_1,c_2,c_3]` is a root of its reduced characteristic
+polynomial $`X^2 - \operatorname{trd}(x) X + \operatorname{nrd}(x)`, whose coefficients are the
+reduced trace
+$`\operatorname{trd}(x) = x + \operatorname{star}(x) = 2 \operatorname{re}(x) + c_2 \operatorname{imI}(x)`
+and the reduced norm $`\operatorname{nrd}(x) = x \cdot \operatorname{star}(x)`, the norm form
+{name}`QuaternionAlgebra.normForm`.
 
-Over a field `F` this polynomial controls integrality: for any ring `R` with an algebra map to `F`,
-a quaternion `x ∈ ℍ[F,c₁,c₂,c₃]` is integral over `R` exactly when its reduced trace and reduced
-norm are. If `x` is not a scalar, the reduced characteristic polynomial is the minimal polynomial of
-`x` over `F`, so it divides every monic polynomial over `R` killing `x`, and its coefficients are
-then integral. When `R` is integrally closed with fraction field `F`, this says that `x` is
-integral exactly when `trd(x)` and `nrd(x)` lie in `R`. This is the criterion behind orders in
-quaternion algebras: their elements have integral reduced trace and norm, and they are stable under
-the involution `star x = trd(x) - x`.
+Over a field $`F` this polynomial controls integrality: for any ring $`R` with an algebra map to
+$`F`, a quaternion $`x \in \mathbb{H}[F,c_1,c_2,c_3]` is integral over $`R` exactly when its reduced
+trace and reduced norm are. If $`x` is not a scalar, the reduced characteristic polynomial is the
+minimal polynomial of $`x` over $`F`, so it divides every monic polynomial over $`R` killing $`x`,
+and its coefficients are then integral. When $`R` is integrally closed with fraction field $`F`,
+this says that $`x` is integral exactly when $`\operatorname{trd}(x)` and $`\operatorname{nrd}(x)`
+lie in $`R`. This is the criterion behind orders in quaternion algebras: their elements have
+integral reduced trace and norm, and they are stable under the involution
+$`\operatorname{star}(x) = \operatorname{trd}(x) - x`.
 
 ## Main results
 
-* `QuaternionAlgebra.aeval_X_sq_sub_C_mul_X_add_C_eq_zero`: every quaternion is a root of
-  `X² - trd(x) X + nrd(x)`.
-* `TauCeti.QuaternionAlgebra.minpoly_eq_of_notMem_range`: the minimal polynomial of a non-scalar
-  quaternion over a field is `X² - trd(x) X + nrd(x)`.
-* `TauCeti.QuaternionAlgebra.isIntegral_iff`: a quaternion over a field is integral over `R`
-  exactly when its reduced trace and reduced norm are.
-* `TauCeti.QuaternionAlgebra.isIntegral_iff_mem_range`: over an integrally closed domain with
-  fraction field `F`, a quaternion is integral exactly when its reduced trace and reduced norm lie
-  in `R`.
+* {forward}`QuaternionAlgebra.aeval_X_sq_sub_C_mul_X_add_C_eq_zero`: every quaternion is a root of
+  $`X^2 - \operatorname{trd}(x) X + \operatorname{nrd}(x)`.
+* {forward}`TauCeti.QuaternionAlgebra.minpoly_eq_of_notMem_range`: the minimal polynomial of a
+  non-scalar quaternion over a field is $`X^2 - \operatorname{trd}(x) X + \operatorname{nrd}(x)`.
+* {forward}`TauCeti.QuaternionAlgebra.isIntegral_iff`: a quaternion over a field is integral over
+  $`R` exactly when its reduced trace and reduced norm are.
+* {forward}`TauCeti.QuaternionAlgebra.isIntegral_iff_mem_range`: over an integrally closed domain
+  with fraction field $`F`, a quaternion is integral exactly when its reduced trace and reduced norm
+  lie in $`R`.
 
 ## References
 
-* J. Voight, *Quaternion algebras*, Lemma 10.3.3 and Corollary 10.3.6.
+* J. Voight, _Quaternion algebras_, Lemma 10.3.3 and Corollary 10.3.6.
 -/
 
 public section
@@ -57,9 +63,10 @@ section CommRing
 
 variable {S : Type*} [CommRing S] {c₁ c₂ c₃ : S}
 
-/-- **The reduced characteristic polynomial.** Every quaternion `x` is a root of
-`X² - trd(x) X + nrd(x)`, where `trd(x) = 2 x.re + c₂ x.imI` is the reduced trace and
-`nrd(x) = normForm c₁ c₂ c₃ x` the reduced norm. -/
+/-- *The reduced characteristic polynomial.* Every quaternion {lean}`x` is a root of
+$`X^2 - \operatorname{trd}(x) X + \operatorname{nrd}(x)`, where $`\operatorname{trd}(x)` =
+{lean}`2 * x.re + c₂ * x.imI` is the reduced trace and
+$`\operatorname{nrd}(x) = \operatorname{normForm}(c_1, c_2, c_3, x)` the reduced norm. -/
 theorem aeval_X_sq_sub_C_mul_X_add_C_eq_zero (x : ℍ[S,c₁,c₂,c₃]) :
     aeval x (X ^ 2 - C (2 * x.re + c₂ * x.imI) * X + C (normForm c₁ c₂ c₃ x)) = 0 := by
   -- `x² - (x + star x) x + nrd(x) = nrd(x) - star x * x`, and `star x * x = nrd(x)`
@@ -79,7 +86,7 @@ section Field
 
 variable {R F : Type*} [CommRing R] [Field F] [Algebra R F] {c₁ c₂ c₃ : F}
 
-/-- A scalar quaternion `r` has reduced trace `2 r` and reduced norm `r²`. -/
+/-- A scalar quaternion $`r` has reduced trace $`2 r` and reduced norm $`r^2`. -/
 private theorem isIntegral_of_mem_range {x : ℍ[F,c₁,c₂,c₃]} (hint : IsIntegral R x)
     (hx : x ∈ (algebraMap F ℍ[F,c₁,c₂,c₃]).range) :
     IsIntegral R (2 * x.re + c₂ * x.imI) ∧ IsIntegral R (normForm c₁ c₂ c₃ x) := by
@@ -89,9 +96,9 @@ private theorem isIntegral_of_mem_range {x : ℍ[F,c₁,c₂,c₃]} (hint : IsIn
   rw [coe_algebraMap, re_coe, imI_coe, mul_zero, add_zero, normForm_coe]
   exact ⟨two_mul r ▸ hr.add hr, hr.pow 2⟩
 
-/-- **The minimal polynomial of a quaternion.** If a quaternion `x` over a field `F` is not a
-scalar, its minimal polynomial over `F` is its reduced characteristic polynomial
-`X² - trd(x) X + nrd(x)`. -/
+/-- *The minimal polynomial of a quaternion.* If a quaternion {lean}`x` over a field {lean}`F` is
+not a scalar, its minimal polynomial over {lean}`F` is its reduced characteristic polynomial
+$`X^2 - \operatorname{trd}(x) X + \operatorname{nrd}(x)`. -/
 theorem minpoly_eq_of_notMem_range {x : ℍ[F,c₁,c₂,c₃]}
     (hx : x ∉ (algebraMap F ℍ[F,c₁,c₂,c₃]).range) :
     minpoly F x = X ^ 2 - C (2 * x.re + c₂ * x.imI) * X + C (normForm c₁ c₂ c₃ x) := by
@@ -101,8 +108,9 @@ theorem minpoly_eq_of_notMem_range {x : ℍ[F,c₁,c₂,c₃]}
   calc _ = 2 := by compute_degree!
     _ ≤ _ := (minpoly.two_le_natDegree_iff hxF).2 hx
 
-/-- **Integral quaternions.** A quaternion `x` over a field `F` is integral over a ring `R` exactly
-when its reduced trace `2 x.re + c₂ x.imI` and its reduced norm `normForm c₁ c₂ c₃ x` are. -/
+/-- *Integral quaternions.* A quaternion {lean}`x` over a field {lean}`F` is integral over a ring
+{lean}`R` exactly when its reduced trace {lean}`2 * x.re + c₂ * x.imI` and its reduced norm
+{lean}`normForm c₁ c₂ c₃ x` are. -/
 theorem isIntegral_iff {x : ℍ[F,c₁,c₂,c₃]} :
     IsIntegral R x ↔ IsIntegral R (2 * x.re + c₂ * x.imI) ∧ IsIntegral R (normForm c₁ c₂ c₃ x) := by
   set q : F[X] := X ^ 2 - C (2 * x.re + c₂ * x.imI) * X + C (normForm c₁ c₂ c₃ x)
@@ -129,10 +137,11 @@ theorem isIntegral_iff {x : ℍ[F,c₁,c₂,c₃]} :
     rw [← aeval_def]
     simpa [q, Subalgebra.algebraMap_eq] using hqx
 
-/-- **Integral quaternions over an integrally closed domain.** If `R` is integrally closed with
-fraction field `F`, a quaternion `x ∈ ℍ[F,c₁,c₂,c₃]` is integral over `R` exactly when its reduced
-trace `2 x.re + c₂ x.imI` and its reduced norm `normForm c₁ c₂ c₃ x` lie in `R`. The `R`-algebra
-structure may be any one compatible with the `F`-algebra structure. -/
+/-- *Integral quaternions over an integrally closed domain.* If {lean}`R` is integrally closed with
+fraction field {lean}`F`, a quaternion $`x \in \mathbb{H}[F,c_1,c_2,c_3]` is integral over {lean}`R`
+exactly when its reduced trace {lean}`2 * x.re + c₂ * x.imI` and its reduced norm
+{lean}`normForm c₁ c₂ c₃ x` lie in {lean}`R`. The {lean}`R`-algebra structure may be any one
+compatible with the {lean}`F`-algebra structure. -/
 theorem isIntegral_iff_mem_range [IsFractionRing R F] [IsIntegrallyClosed R]
     [alg : Algebra R ℍ[F,c₁,c₂,c₃]]
     [tower : @IsScalarTower R F ℍ[F,c₁,c₂,c₃] _ _ alg.toSMul]

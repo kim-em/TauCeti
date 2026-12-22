@@ -7,10 +7,12 @@ module
 
 public import Mathlib.Algebra.WithConv
 
+set_option doc.verso true
+
 /-!
 # Scalar towers on the convolution type synonym, and its finiteness
 
-The scalar actions on `WithConv` are transported pointwise. They preserve scalar towers,
+The scalar actions on {name}`WithConv` are transported pointwise. They preserve scalar towers,
 independently of any convolution multiplication. The synonym of a finite type is finite; for
 example the group of points of an affine group of finite type with values in a finite algebra is
 finite.

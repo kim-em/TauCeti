@@ -7,24 +7,35 @@ module
 
 public import Mathlib.Algebra.Star.StarAlgHom
 public import Mathlib.Order.DirectedInverseSystem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sequential directed systems of non-unital star algebras
 
-Given a sequence of non-unital `⋆`-algebras `A : ℕ → Type*` over `R` connected by step
-`⋆`-homomorphisms `α : ∀ n, A n →⋆ₙₐ[R] A (n + 1)`, iterating composition produces composite
-transition `⋆`-homomorphisms `seqTransHom α h : A m →⋆ₙₐ[R] A n` for `m ≤ n` satisfying the
-directed-system laws (`seqTransHom_self`, `seqTransHom_comp`), propagating compatible cocones
-(`comp_seqTransHom_of_comp_eq`), and preserving any family of subsets invariant under each single
-step (`seqTransHom_mem`).
+Given a sequence of non-unital $`\star`-algebras $`A : \mathbb{N} \to \operatorname{Type}^*` over
+$`R` connected by step $`\star`-homomorphisms $`\alpha`, where each $`\alpha(n)` is a non-unital
+$`\star`-algebra homomorphism over $`R` from $`A(n)` to $`A(n + 1)`, iterating composition produces
+composite transition $`\star`-homomorphisms {forward (full := TauCeti.seqTransHom)}`seqTransHom`
+applied to $`\alpha` and a proof $`h` of $`m \le n`, each a non-unital $`\star`-algebra
+homomorphism over $`R` from $`A(m)` to $`A(n)`, satisfying the directed-system laws
+({forward (full := TauCeti.seqTransHom_self)}`seqTransHom_self`,
+{forward (full := TauCeti.seqTransHom_comp)}`seqTransHom_comp`), propagating compatible cocones
+({forward (full := TauCeti.comp_seqTransHom_of_comp_eq)}`comp_seqTransHom_of_comp_eq`), and
+preserving any family of subsets invariant under each single step
+({forward (full := TauCeti.seqTransHom_mem)}`seqTransHom_mem`).
 
 ## Main definitions and results
 
-* `TauCeti.seqTransHom`: composite connecting `⋆`-homomorphism `A m →⋆ₙₐ[R] A n` for `m ≤ n`.
-* `TauCeti.directedSystem_seqTransHom`: `DirectedSystem` instance on `A` given by `seqTransHom α`.
-* `TauCeti.comp_seqTransHom_of_comp_eq`: propagation of step-compatible cocones along
-  `seqTransHom`.
-* `TauCeti.seqTransHom_mem`: propagation of step-invariant subsets `F n ⊆ A n` along `seqTransHom`.
+* {forward}`TauCeti.seqTransHom`: composite connecting $`\star`-homomorphism (non-unital, over $`R`)
+  from $`A(m)` to $`A(n)` for $`m \le n`.
+* {forward}`TauCeti.directedSystem_seqTransHom`: {name}`DirectedSystem` instance on $`A` given by
+  {forward (full := TauCeti.seqTransHom)}`seqTransHom` applied to $`\alpha`.
+* {forward}`TauCeti.comp_seqTransHom_of_comp_eq`: propagation of step-compatible cocones along
+  {forward (full := TauCeti.seqTransHom)}`seqTransHom`.
+* {forward}`TauCeti.seqTransHom_mem`: propagation of step-invariant subsets $`F n \subseteq A n`
+  along {forward (full := TauCeti.seqTransHom)}`seqTransHom`.
 -/
 
 public section
@@ -36,8 +47,8 @@ section NonUnital
 variable {R : Type*} [Monoid R] {A : ℕ → Type*}
   [∀ n, NonUnitalNonAssocSemiring (A n)] [∀ n, DistribMulAction R (A n)] [∀ n, Star (A n)]
 
-/-- The composite connecting `⋆`-homomorphism `A m →⋆ₙₐ[R] A n` for `m ≤ n` obtained by iterating
-a sequential system `α : ∀ k, A k →⋆ₙₐ[R] A (k + 1)`. -/
+/-- The composite connecting $`\star`-homomorphism {lean}`A m →⋆ₙₐ[R] A n` for $`m \le n` obtained
+by iterating a sequential system {lean}`α : ∀ k, A k →⋆ₙₐ[R] A (k + 1)`. -/
 def seqTransHom (α : ∀ n, A n →⋆ₙₐ[R] A (n + 1)) {m n : ℕ} (h : m ≤ n) : A m →⋆ₙₐ[R] A n :=
   Nat.leRecOn (motive := fun k ↦ A m →⋆ₙₐ[R] A k) h (fun {k} f ↦ (α k).comp f) (.id R (A m))
 
@@ -107,7 +118,7 @@ theorem step_comp_step_apply (α : ∀ n, A n →⋆ₙₐ[R] A (n + 1)) (n : �
     α (n + 1) (α n a) = seqTransHom α (Nat.le_add_right n 2) a :=
   DFunLike.congr_fun (step_comp_step α n) a
 
-/-- Applying a dependent family `ξ : ∀ n, A n → B` to `seqTransHom α` is invariant under
+/-- Applying a dependent family {lean}`ξ : ∀ n, A n → B` to {lean}`seqTransHom α` is invariant under
 replacing the target index by an equal index. -/
 theorem apply_seqTransHom_congr {B : Type*} (ξ : ∀ n, A n → B)
     (α : ∀ n, A n →⋆ₙₐ[R] A (n + 1)) {m p q : ℕ} (hp : m ≤ p) (hq : m ≤ q) (hpq : p = q)
@@ -115,14 +126,17 @@ theorem apply_seqTransHom_congr {B : Type*} (ξ : ∀ n, A n → B)
   subst hpq
   rfl
 
-/-- Iterating step `⋆`-homomorphisms `α n : A n →⋆ₙₐ[R] A (n + 1)` forms a `DirectedSystem`. -/
+/-- Iterating step $`\star`-homomorphisms {lean}`α : ∀ n, A n →⋆ₙₐ[R] A (n + 1)` forms a
+{name}`DirectedSystem`.
+-/
 instance directedSystem_seqTransHom (α : ∀ n, A n →⋆ₙₐ[R] A (n + 1)) :
     DirectedSystem (F := A) (fun _ _ h ↦ ⇑(seqTransHom α h)) where
   map_self _ a := by simp
   map_map _ _ _ hij hjk a := seqTransHom_comp_apply α hij hjk a
 
-/-- If a family of `⋆`-homomorphisms `ξ n : A n →⋆ₙₐ[R] B` is compatible with each step map
-`α n`, then it is compatible with all composite transition maps `seqTransHom α h`. -/
+/-- If a family of $`\star`-homomorphisms {lean}`ξ n : A n →⋆ₙₐ[R] B` is compatible with each step
+map {lean}`α n`, then it is compatible with all composite transition maps {lean}`seqTransHom α h`.
+-/
 theorem comp_seqTransHom_of_comp_eq {B : Type*} [NonUnitalNonAssocSemiring B]
     [DistribMulAction R B] [Star B] {α : ∀ n, A n →⋆ₙₐ[R] A (n + 1)}
     {ξ : ∀ n, A n →⋆ₙₐ[R] B} (hξ : ∀ n, (ξ (n + 1)).comp (α n) = ξ n) {m n : ℕ} (h : m ≤ n) :
@@ -132,16 +146,16 @@ theorem comp_seqTransHom_of_comp_eq {B : Type*} [NonUnitalNonAssocSemiring B]
   | succ k hmk ih =>
     rw [seqTransHom_succ α hmk, ← NonUnitalStarAlgHom.comp_assoc, hξ k, ih]
 
-/-- Elementwise form of `comp_seqTransHom_of_comp_eq`: a step-compatible family of
-`⋆`-homomorphisms is invariant along composite transition maps `seqTransHom α h`. -/
+/-- Elementwise form of {name}`comp_seqTransHom_of_comp_eq`: a step-compatible family of
+$`\star`-homomorphisms is invariant along composite transition maps {lean}`seqTransHom α h`. -/
 theorem comp_seqTransHom_apply_of_comp_eq {B : Type*} [NonUnitalNonAssocSemiring B]
     [DistribMulAction R B] [Star B] {α : ∀ n, A n →⋆ₙₐ[R] A (n + 1)}
     {ξ : ∀ n, A n →⋆ₙₐ[R] B} (hξ : ∀ n, (ξ (n + 1)).comp (α n) = ξ n) {m n : ℕ} (h : m ≤ n)
     (a : A m) : ξ n (seqTransHom α h a) = ξ m a :=
   DFunLike.congr_fun (comp_seqTransHom_of_comp_eq hξ h) a
 
-/-- If a family of subsets `F n ⊆ A n` is preserved by each step map `α n`, then it is preserved
-by all composite transition maps `seqTransHom α h`. -/
+/-- If a family of subsets $`F n \subseteq A n` is preserved by each step map {lean}`α n`, then it
+is preserved by all composite transition maps {lean}`seqTransHom α h`. -/
 theorem seqTransHom_mem {α : ∀ n, A n →⋆ₙₐ[R] A (n + 1)} {F : ∀ n, Set (A n)}
     (hF : ∀ n, ∀ a ∈ F n, α n a ∈ F (n + 1)) {m n : ℕ} (h : m ≤ n) {a : A m} (ha : a ∈ F m) :
     seqTransHom α h a ∈ F n := by

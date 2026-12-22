@@ -11,12 +11,14 @@ import Mathlib.Algebra.Polynomial.OfFn
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Companion
 import TauCeti.LinearAlgebra.Matrix.WeightedShift
 
+set_option doc.verso true
+
 /-!
 # Companion matrices of skew polynomials
 
-The companion matrix of size `n` has ones on the subdiagonal and the negatives of the
-first `n` coefficients in its last column. Over a commutative ring, comparison with
-`Polynomial.companion` gives the determinant in positive size. A unit constant
+The companion matrix of size $`n` has ones on the subdiagonal and the negatives of the
+first $`n` coefficients in its last column. Over a commutative ring, comparison with
+{name}`Polynomial.companion` gives the determinant in positive size. A unit constant
 coefficient then gives an invertible matrix.
 -/
 
@@ -28,7 +30,7 @@ section Ring
 
 variable {R : Type*} [Ring R] {n : ℕ}
 
-/-- The size-`n` companion matrix of the first `n` coefficients of a skew polynomial. -/
+/-- The size-{lean}`n` companion matrix of the first {lean}`n` coefficients of a skew polynomial. -/
 def companion (p : SkewPolynomial R) : (n : ℕ) → Matrix (Fin n) (Fin n) R
   | 0 => 0
   | n + 1 => (Matrix.weightedShift (n + 1) 0).updateCol (Fin.last n) fun i ↦ -p.coeff i
@@ -52,7 +54,7 @@ theorem companion_apply (p : SkewPolynomial R) (i j : Fin n) :
   rw [companion_apply, Fin.val_castSucc, ite_eq_right hj]
   simp [Fin.ext_iff, Fin.val_succ, eq_comm]
 
-/-- The last column is the negative of the first `n + 1` coefficients. -/
+/-- The last column is the negative of the first $`n + 1` coefficients. -/
 @[simp] theorem companion_apply_last (p : SkewPolynomial R) {n : ℕ}
     (i : Fin (n + 1)) : p.companion (n + 1) i (Fin.last n) = -p.coeff i := by
   have hi : (i : ℕ) ≠ n + 1 := by omega

@@ -9,58 +9,63 @@ public import TauCeti.Algebra.TypeAHeckeAlgebra.Young.Murphy.Cellular
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Seminormal.Split
 import TauCeti.Order.WellFounded.Injective
 import TauCeti.RepresentationTheory.Symmetric.TableauSubgroupConjugacy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Murphy's Specht modules are the seminormal modules
 
-Let `K` be a field, `q : Kˣ` and `Q = q²`, and suppose that the `Q`-integers `[d]_Q`, `0 < d ≤ n`,
-are nonzero, the split-semisimplicity criterion of `H_n(q)`. For a partition `p` of `n` there are
-two `H_n(q)`-modules of dimension `f^p` attached to `p`:
+Let $`K` be a field, $`q : K^x` and $`Q = q^2`, and suppose that the $`Q`-integers $`[d]_Q`,
+$`0 < d \le n`, are nonzero, the split-semisimplicity criterion of $`H_n(q)`. For a partition $`p`
+of $`n` there are two $`H_n(q)`-modules of dimension $`f^p` attached to $`p`:
 
-* the Specht module `S^p`, the cell module of Murphy's cellular basis
-  (`TauCeti.TypeAHeckeAlgebra.murphyCellularBasis`), free on the standard `p`-tableaux and defined
-  over every commutative ring and at every parameter;
-* the seminormal module `V^p`, the functions on the standard `p`-tableaux with Hoefsmit's
-  seminormal action (`TauCeti.TypeAHeckeAlgebra.seminormalBlockRep`), on which the Jucys–Murphy
-  elements act diagonally.
+* the Specht module $`S^p`, the cell module of Murphy's cellular basis
+  ({name}`TauCeti.TypeAHeckeAlgebra.murphyCellularBasis`), free on the standard $`p`-tableaux and
+  defined over every commutative ring and at every parameter;
+* the seminormal module $`V^p`, the functions on the standard $`p`-tableaux with Hoefsmit's
+  seminormal action ({name}`TauCeti.TypeAHeckeAlgebra.seminormalBlockRep`), on which the
+  Jucys–Murphy elements act diagonally.
 
-This file proves that they are isomorphic, for every `p`
-(`TauCeti.TypeAHeckeAlgebra.exists_linearEquiv_cellModule_murphyCellularBasis_seminormal`). In
-matrix form, the cell representation of `S^p` in its tableau basis is conjugate to the seminormal
-matrices (`TauCeti.TypeAHeckeAlgebra.exists_isUnit_mul_cellRep_murphyCellularBasis_eq`). This
-file does not itself state the Wedderburn decomposition, branching or Jucys–Murphy eigenvalues for
-`S^p`; the corresponding results for `V^p` can be transported to `S^p` along this isomorphism.
+This file proves that they are isomorphic, for every $`p`
+({forward}`TauCeti.TypeAHeckeAlgebra.exists_linearEquiv_cellModule_murphyCellularBasis_seminormal`).
+In matrix form, the cell representation of $`S^p` in its tableau basis is conjugate to the
+seminormal matrices
+({forward}`TauCeti.TypeAHeckeAlgebra.exists_isUnit_mul_cellRep_murphyCellularBasis_eq`). This file
+does not itself state the Wedderburn decomposition, branching or Jucys–Murphy eigenvalues for
+$`S^p`; the corresponding results for $`V^p` can be transported to $`S^p` along this isomorphism.
 
-The argument compares the two classifications of the simple modules. Both families consist of
-simple modules, and every simple module is isomorphic to exactly one `S^μ`, so `V^p ≅ S^(σ p)` for
-a map `σ` on the partitions of `n`. It is injective, because the central idempotent of the
-seminormal block of `p` acts as the identity on `V^p` and by zero on `V^p'` for `p' ≠ p`. The
-generators of the Young subgroup of `p` act on the vector of the row-reading tableau of `V^p` by
-`q`, so the Young symmetrizer `x_p` acts on it by `∏_i [p_i]_Q! ≠ 0`
-(`TauCeti.TypeAHeckeAlgebra.seminormalBlockRep_youngRowSymmetrizer_single_rowSuperstandard`).
-Since `x_p` is Murphy's basis vector at the row-reading tableau of shape `p`, it acts by zero on
-`S^μ` unless the cell of `μ` lies below that of `p`, that is, unless `μ` is lexicographically at
-least `p`. Hence `σ p ≥ p` for every `p`, and an injective map of a finite linear order moving no
-point down is the identity.
+The argument compares the two classifications of the simple modules. Both families consist of simple
+modules, and every simple module is isomorphic to exactly one $`S^{\mu}`, so
+$`V^p \cong S^{\sigma p}` for a map $`\sigma` on the partitions of $`n`. It is injective, because
+the central idempotent of the seminormal block of $`p` acts as the identity on $`V^p` and by zero on
+$`V^{p'}` for $`p' \ne p`. The generators of the Young subgroup of $`p` act on the vector of the
+row-reading tableau of $`V^p` by $`q`, so the Young symmetrizer $`x_p` acts on it by
+$`\prod_i [p_i]_Q! \ne 0`
+({forward}`TauCeti.TypeAHeckeAlgebra.seminormalBlockRep_youngRowSymmetrizer_single_rowSuperstandard`).
+Since $`x_p` is Murphy's basis vector at the row-reading tableau of shape $`p`, it acts by zero on
+$`S^{\mu}` unless the cell of $`\mu` lies below that of $`p`, that is, unless $`\mu` is
+lexicographically at least $`p`. Hence $`\sigma p \ge p` for every $`p`, and an injective map of a
+finite linear order moving no point down is the identity.
 
 ## Main results
 
-* `TauCeti.TypeAHeckeAlgebra.seminormalBlockRep_T_single_rowSuperstandard`: the generators of the
-  Young subgroup of `p` act on the seminormal vector of the row-reading tableau by `q`.
-* `TauCeti.TypeAHeckeAlgebra.seminormalBlockRep_youngRowSymmetrizer_single_rowSuperstandard`: the
-  Young symmetrizer `x_p` acts on it by `∏_i [p_i]_Q!`.
-* `TauCeti.TypeAHeckeAlgebra.exists_linearEquiv_cellModule_murphyCellularBasis_seminormal`: the
-  Specht module `S^p` is isomorphic to the seminormal module `V^p`.
-* `TauCeti.TypeAHeckeAlgebra.exists_isUnit_mul_cellRep_murphyCellularBasis_eq`: the cell
-  representation of `S^p` is conjugate to the seminormal representation of `p`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.seminormalBlockRep_T_single_rowSuperstandard`: the generators
+  of the Young subgroup of $`p` act on the seminormal vector of the row-reading tableau by $`q`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.seminormalBlockRep_youngRowSymmetrizer_single_rowSuperstandard`:
+  the Young symmetrizer $`x_p` acts on it by $`\prod_i [p_i]_Q!`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.exists_linearEquiv_cellModule_murphyCellularBasis_seminormal`:
+  the Specht module $`S^p` is isomorphic to the seminormal module $`V^p`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.exists_isUnit_mul_cellRep_murphyCellularBasis_eq`: the cell
+  representation of $`S^p` is conjugate to the seminormal representation of $`p`.
 
 ## References
 
-* G. E. Murphy, *The representations of Hecke algebras of type `A_n`*, J. Algebra 173 (1995),
+* G. E. Murphy, _The representations of Hecke algebras of type $`A_n`_, J. Algebra 173 (1995),
   97–121.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Chapter 3.
-* A. Mathas, *Seminormal forms and Gram determinants for cellular algebras*, J. Reine Angew. Math.
+* A. Mathas, _Seminormal forms and Gram determinants for cellular algebras_, J. Reine Angew. Math.
   619 (2008), 141–173.
 -/
 
@@ -84,9 +89,9 @@ private theorem val_youngBlock_cast {m n : ℕ} (h : m = n) {p : m.Partition} {p
   obtain rfl := Nat.Partition.ext hp
   rfl
 
-/-- **The row-reading vector.** In the seminormal module of a partition `p`, every generator of
-the Young parabolic subgroup of `p` acts on the vector of the row-reading tableau by `q`: the two
-labels it exchanges lie next to each other in a row, at axial distance `1`. -/
+/-- *The row-reading vector.* In the seminormal module of a partition {lean}`p`, every generator of
+the Young parabolic subgroup of {lean}`p` acts on the vector of the row-reading tableau by
+{lean}`q`: the two labels it exchanges lie next to each other in a row, at axial distance $`1`. -/
 theorem seminormalBlockRep_T_single_rowSuperstandard
     (hn : ∀ d : ℕ, 0 < d → d ≤ n → additiveContent ((q : K) ^ 2) d ≠ 0) (p : n.Partition)
     {i : Fin (n - 1)} (hi : i ∈ youngParabolicSet p) :
@@ -111,9 +116,10 @@ theorem seminormalBlockRep_T_single_rowSuperstandard
   simp only [Fin.val_cast, hax, seminormalDiag_one, Units.val_inv_eq_inv_val]
   rw [inv_mul_eq_div, pow_two, mul_div_cancel_left₀ _ q.ne_zero]
 
-/-- **The Young symmetrizer on the row-reading vector.** In the seminormal module of a partition
-`p`, the Young `q`-symmetrizer `x_p` acts on the vector of the row-reading tableau by
-`∏_i [p_i]_Q!`, the product over the parts of `p` of their quantum factorials at `Q = q²`. -/
+/-- *The Young symmetrizer on the row-reading vector.* In the seminormal module of a partition
+{lean}`p`, the Young {lean}`q`-symmetrizer $`x_p` acts on the vector of the row-reading tableau by
+$`\prod_i [p_i]_Q!`, the product over the parts of {lean}`p` of their quantum factorials at
+$`Q = q^2`. -/
 theorem seminormalBlockRep_youngRowSymmetrizer_single_rowSuperstandard
     (hn : ∀ d : ℕ, 0 < d → d ≤ n → additiveContent ((q : K) ^ 2) d ≠ 0) (p : n.Partition) :
     seminormalBlockRep hn p (youngRowSymmetrizer q p)
@@ -126,8 +132,8 @@ theorem seminormalBlockRep_youngRowSymmetrizer_single_rowSuperstandard
   congr 1
   simpa only [pow_mul] using sum_pow_length_parabolic_youngParabolicSet ((q : K) ^ 2) p
 
-/-- Under the criterion, the product of the quantum factorials of the parts of a partition of `n`
-is nonzero. -/
+/-- Under the criterion, the product of the quantum factorials of the parts of a partition of
+{lean}`n` is nonzero. -/
 private theorem prod_qFactorial_parts_ne_zero
     (hn : ∀ d : ℕ, 0 < d → d ≤ n → additiveContent ((q : K) ^ 2) d ≠ 0) (p : n.Partition) :
     (p.parts.map fun r ↦ ∏ d ∈ Finset.Icc 1 r, ∑ j ∈ Finset.range d, (q : K) ^ (2 * j)).prod ≠
@@ -139,8 +145,8 @@ private theorem prod_qFactorial_parts_ne_zero
   apply hn d hd1 (hdr.trans (Nat.Partition.le_of_mem_parts hr))
   simpa only [additiveContent_natCast, pow_mul] using hd0
 
-/-- A Specht module `S^μ` isomorphic to the seminormal module of `p` has its cell below that of
-`p`: the Young symmetrizer `x_p` does not act by zero on it. -/
+/-- A Specht module $`S^{\mu}` isomorphic to the seminormal module of {lean}`p` has its cell below
+that of {lean}`p`: the Young symmetrizer $`x_p` does not act by zero on it. -/
 private theorem toDual_le_of_map_smul
     (hn : ∀ d : ℕ, 0 < d → d ≤ n → additiveContent ((q : K) ^ 2) d ≠ 0) {p μ : n.Partition}
     (e : (murphyCellularBasis q n).CellModule (toDual μ) ≃ₗ[K]
@@ -162,8 +168,8 @@ private theorem toDual_le_of_map_smul
     (Pi.single_ne_zero_iff.mpr one_ne_zero) h0
 
 /-- Two seminormal modules isomorphic to the same Specht module belong to the same partition: the
-central idempotent of the seminormal block of `p` acts as the identity on the seminormal module of
-`p` and by zero on that of any other partition. -/
+central idempotent of the seminormal block of {lean}`p` acts as the identity on the seminormal
+module of {lean}`p` and by zero on that of any other partition. -/
 private theorem eq_of_map_smul
     (hn : ∀ d : ℕ, 0 < d → d ≤ n → additiveContent ((q : K) ^ 2) d ≠ 0)
     {p p' μ μ' : n.Partition} (hμ : μ = μ')
@@ -186,7 +192,7 @@ private theorem eq_of_map_smul
       Pi.single_eq_of_ne' hne, Matrix.zero_mulVec, map_zero]
   exact ((murphyCellularBasis q n).cellBasis (toDual μ)).ne_zero _ (h1.symm.trans h2)
 
-/-- The seminormal module of every partition `p` is isomorphic to some Specht module. -/
+/-- The seminormal module of every partition {lean}`p` is isomorphic to some Specht module. -/
 private theorem exists_map_smul
     (hn : ∀ d : ℕ, 0 < d → d ≤ n → additiveContent ((q : K) ^ 2) d ≠ 0) (p : n.Partition) :
     ∃ μ : n.Partition, ∃ e : (murphyCellularBasis q n).CellModule (toDual μ) ≃ₗ[K]
@@ -205,11 +211,11 @@ private theorem exists_map_smul
     ⟨fun k a v ↦ (congrArg (· v) (map_smul (seminormalBlockRep hn p) k a) :)⟩
   exact ⟨ofDual μ, e.restrictScalars K, fun a x ↦ e.map_smul a x⟩
 
-/-- **Murphy's Specht modules are the seminormal modules.** Over a field, when the `Q`-integers
-`[d]_Q`, `0 < d ≤ n`, are nonzero with `Q = q²`, the Specht module `S^p` of a partition `p` of `n`,
-the cell module of Murphy's cellular basis, is isomorphic as an `H_n(q)`-module to the seminormal
-module of `p`: there is a linear equivalence intertwining the action of `H_n(q)` on `S^p` with
-the seminormal action `seminormalBlockRep`. -/
+/-- *Murphy's Specht modules are the seminormal modules.* Over a field, when the $`Q`-integers
+$`[d]_Q`, $`0 < d \le n`, are nonzero with $`Q = q^2`, the Specht module $`S^p` of a partition
+{lean}`p` of {lean}`n`, the cell module of Murphy's cellular basis, is isomorphic as an
+$`H_n(q)`-module to the seminormal module of {lean}`p`: there is a linear equivalence intertwining
+the action of $`H_n(q)` on $`S^p` with the seminormal action {name}`seminormalBlockRep`. -/
 theorem exists_linearEquiv_cellModule_murphyCellularBasis_seminormal
     (hn : ∀ d : ℕ, 0 < d → d ≤ n → additiveContent ((q : K) ^ 2) d ≠ 0) (p : (n.Partition)ᵒᵈ) :
     ∃ e : (murphyCellularBasis q n).CellModule p ≃ₗ[K]
@@ -229,10 +235,10 @@ theorem exists_linearEquiv_cellModule_murphyCellularBasis_seminormal
   subst hμ
   exact ⟨f, hf⟩
 
-/-- **The cell representation is the seminormal representation.** Over a field, when the
-`Q`-integers `[d]_Q`, `0 < d ≤ n`, are nonzero with `Q = q²`, the matrices by which `H_n(q)` acts
-on the tableau basis of the Specht module `S^p` are simultaneously conjugate, by one invertible
-matrix, to the seminormal matrices of `p`. -/
+/-- *The cell representation is the seminormal representation.* Over a field, when the $`Q`-integers
+$`[d]_Q`, $`0 < d \le n`, are nonzero with $`Q = q^2`, the matrices by which $`H_n(q)` acts on the
+tableau basis of the Specht module $`S^p` are simultaneously conjugate, by one invertible matrix, to
+the seminormal matrices of {lean}`p`. -/
 theorem exists_isUnit_mul_cellRep_murphyCellularBasis_eq
     (hn : ∀ d : ℕ, 0 < d → d ≤ n → additiveContent ((q : K) ^ 2) d ≠ 0) (p : (n.Partition)ᵒᵈ) :
     ∃ P : Matrix (StandardYoungTableau (ofPartition (ofDual p)))

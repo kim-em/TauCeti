@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.Bialgebra.Basic
 public import TauCeti.Algebra.Coalgebra.Basic
 
+set_option doc.verso true
+
 /-!
 # Weak bialgebras
 
@@ -50,9 +52,9 @@ comultiplication `Δ²(1)` is `comul.lTensor A (comul 1)`, and `Δ(1) ⊗ 1` is 
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor categories*, Definition 7.23.1]
-* [G. Böhm, F. Nill and K. Szlachányi, *Weak Hopf algebras I: Integral theory and
-  C*-structure*, J. Algebra 221 (1999), Definition 2.1 and §2.2]
+* \[P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, _Tensor categories_, Definition 7.23.1\]
+* \[G. Böhm, F. Nill and K. Szlachányi, _Weak Hopf algebras I: Integral theory and
+  $`C^*`-structure_, J. Algebra 221 (1999), Definition 2.1 and §2.2\]
 -/
 
 public section
@@ -63,26 +65,29 @@ open Coalgebra TensorProduct
 
 namespace TauCeti
 
-/-- A weak bialgebra over a commutative semiring `R` is an `R`-algebra and an `R`-coalgebra whose
-comultiplication is multiplicative, and which satisfies the weak counit axioms
-`ε(abc) = ε(ab₁) ε(b₂c) = ε(ab₂) ε(b₁c)` and the weak unit axioms
-`Δ²(1) = (Δ(1) ⊗ 1)(1 ⊗ Δ(1)) = (1 ⊗ Δ(1))(Δ(1) ⊗ 1)`. -/
+/-- A weak bialgebra over a commutative semiring {lean}`R` is an {lean}`R`-algebra and an
+{lean}`R`-coalgebra whose comultiplication is multiplicative, and which satisfies the weak counit
+axioms
+$`\varepsilon(abc) = \varepsilon(ab_1) \varepsilon(b_2c) = \varepsilon(ab_2) \varepsilon(b_1c)` and
+the weak unit axioms
+$`\Delta^2(1) = (\Delta(1) \otimes 1)(1 \otimes \Delta(1)) = (1 \otimes \Delta(1))(\Delta(1) \otimes 1)`.
+-/
 class WeakBialgebra (R : Type u) (A : Type v) [CommSemiring R] [Semiring A] extends
     Algebra R A, Coalgebra R A where
-  /-- The comultiplication is multiplicative: `Δ(ab) = Δ(a) Δ(b)`. -/
+  /-- The comultiplication is multiplicative: $`\Delta(ab) = \Delta(a) \Delta(b)`. -/
   comul_mul (a b : A) : comul (a * b) = comul a * comul b
-  /-- The weak counit axiom `ε(abc) = ε(ab₁) ε(b₂c)`. -/
+  /-- The weak counit axiom $`\varepsilon(abc) = \varepsilon(ab_1) \varepsilon(b_2c)`. -/
   counit_mul_mul (a b c : A) : counit (a * b * c) =
     LinearMap.mul' R R (map (counit ∘ₗ LinearMap.mulLeft R a) (counit ∘ₗ LinearMap.mulRight R c)
       (comul b))
-  /-- The weak counit axiom `ε(abc) = ε(ab₂) ε(b₁c)`. -/
+  /-- The weak counit axiom $`\varepsilon(abc) = \varepsilon(ab_2) \varepsilon(b_1c)`. -/
   counit_mul_mul_swap (a b c : A) : counit (a * b * c) =
     LinearMap.mul' R R (map (counit ∘ₗ LinearMap.mulRight R c) (counit ∘ₗ LinearMap.mulLeft R a)
       (comul b))
-  /-- The weak unit axiom `Δ²(1) = (Δ(1) ⊗ 1)(1 ⊗ Δ(1))`. -/
+  /-- The weak unit axiom $`\Delta^2(1) = (\Delta(1) \otimes 1)(1 \otimes \Delta(1))`. -/
   lTensor_comul_comul_one : comul.lTensor A (comul 1) =
     TensorProduct.assoc R A A A (comul 1 ⊗ₜ 1) * (1 ⊗ₜ comul 1)
-  /-- The weak unit axiom `Δ²(1) = (1 ⊗ Δ(1))(Δ(1) ⊗ 1)`. -/
+  /-- The weak unit axiom $`\Delta^2(1) = (1 \otimes \Delta(1))(\Delta(1) \otimes 1)`. -/
   lTensor_comul_comul_one_swap : comul.lTensor A (comul 1) =
     (1 ⊗ₜ comul 1) * TensorProduct.assoc R A A A (comul 1 ⊗ₜ 1)
 
@@ -123,13 +128,13 @@ section WeakBialgebra
 variable [WeakBialgebra R A]
 
 variable (R) in
-/-- The target counital map `ε_t(a) = ε(1₁ a) 1₂` of a weak bialgebra. -/
+/-- The target counital map $`\varepsilon_t(a) = \varepsilon(1_1 a) 1_2` of a weak bialgebra. -/
 def targetCounit : A →ₗ[R] A :=
   TensorProduct.lift (LinearMap.lsmul R A ∘ₗ counit) ∘ₗ
     LinearMap.mulLeft R (comul (R := R) (1 : A)) ∘ₗ (TensorProduct.mk R A A).flip 1
 
 variable (R) in
-/-- The source counital map `ε_s(a) = 1₁ ε(a 1₂)` of a weak bialgebra. -/
+/-- The source counital map $`\varepsilon_s(a) = 1_1 \varepsilon(a 1_2)` of a weak bialgebra. -/
 def sourceCounit : A →ₗ[R] A :=
   (TensorProduct.rid R A).toLinearMap ∘ₗ counit.lTensor A ∘ₗ
     LinearMap.mulRight R (comul (R := R) (1 : A)) ∘ₗ TensorProduct.mk R A A 1
@@ -144,19 +149,20 @@ theorem sourceCounit_apply (a : A) :
       TensorProduct.rid R A (counit.lTensor A ((1 ⊗ₜ[R] a) * comul (R := R) 1)) :=
   (rfl)
 
-/-- The target counital map is unital: `ε_t(1) = 1`. -/
+/-- The target counital map is unital: $`\varepsilon_t(1) = 1`. -/
 @[simp]
 theorem targetCounit_one : targetCounit R (1 : A) = 1 := by
   rw [targetCounit_apply, ← Algebra.TensorProduct.one_def, mul_one, ← LinearMap.comp_apply,
     lift_lsmul_comp_counit_comp_comul, LinearMap.id_apply]
 
-/-- The source counital map is unital: `ε_s(1) = 1`. -/
+/-- The source counital map is unital: $`\varepsilon_s(1) = 1`. -/
 @[simp]
 theorem sourceCounit_one : sourceCounit R (1 : A) = 1 := by
   rw [sourceCounit_apply, ← Algebra.TensorProduct.one_def, one_mul, lTensor_counit_comul]
   simp
 
-/-- The counit is invariant under the target counital map: `ε(ε_t(a)) = ε(a)`. -/
+/-- The counit is invariant under the target counital map:
+$`\varepsilon(\varepsilon_t(a)) = \varepsilon(a)`. -/
 @[simp]
 theorem counit_targetCounit (a : A) : counit (R := R) (targetCounit R a) = counit a := by
   have h (x : A ⊗[R] A) : counit (R := R) (TensorProduct.lift (LinearMap.lsmul R A ∘ₗ counit)
@@ -167,7 +173,8 @@ theorem counit_targetCounit (a : A) : counit (R := R) (targetCounit R a) = couni
     | add x y hx hy => simp [add_mul, hx, hy]
   rw [targetCounit_apply, h, ← counit_mul_mul_swap, one_mul, one_mul]
 
-/-- The counit is invariant under the source counital map: `ε(ε_s(a)) = ε(a)`. -/
+/-- The counit is invariant under the source counital map:
+$`\varepsilon(\varepsilon_s(a)) = \varepsilon(a)`. -/
 @[simp]
 theorem counit_sourceCounit (a : A) : counit (R := R) (sourceCounit R a) = counit a := by
   have h (x : A ⊗[R] A) : counit (R := R) (TensorProduct.rid R A (counit.lTensor A
@@ -178,8 +185,8 @@ theorem counit_sourceCounit (a : A) : counit (R := R) (sourceCounit R a) = couni
     | add x y hx hy => simp [mul_add, hx, hy]
   rw [sourceCounit_apply, h, ← counit_mul_mul_swap, mul_one, mul_one]
 
-/-- The second tensor factor of `Δ(1)` lies in the image of the target counital map:
-`1₁ ⊗ ε_t(1₂) = 1₁ ⊗ 1₂`. -/
+/-- The second tensor factor of $`\Delta(1)` lies in the image of the target counital map:
+$`1_1 \otimes \varepsilon_t(1_2) = 1_1 \otimes 1_2`. -/
 theorem lTensor_targetCounit_comul_one :
     (targetCounit R).lTensor A (comul (R := R) (1 : A)) = comul 1 := by
   have h (u : A ⊗[R] A) : (TensorProduct.lift (LinearMap.lsmul R A ∘ₗ counit)).lTensor A
@@ -190,8 +197,8 @@ theorem lTensor_targetCounit_comul_one :
     | add x y hx hy => simp only [add_tmul, map_add, mul_add, hx, hy]
   conv_rhs => rw [comul_eq_lTensor_lift_lTensor_comul, lTensor_comul_comul_one_swap, h]
 
-/-- The first tensor factor of `Δ(1)` lies in the image of the source counital map:
-`ε_s(1₁) ⊗ 1₂ = 1₁ ⊗ 1₂`. -/
+/-- The first tensor factor of $`\Delta(1)` lies in the image of the source counital map:
+$`\varepsilon_s(1_1) \otimes 1_2 = 1_1 \otimes 1_2`. -/
 theorem rTensor_sourceCounit_comul_one :
     (sourceCounit R).rTensor A (comul (R := R) (1 : A)) = comul 1 := by
   have h (v : A ⊗[R] A) : (TensorProduct.lift (LinearMap.lsmul R A ∘ₗ counit)).lTensor A
@@ -259,26 +266,28 @@ theorem comul_one_eq_one_iff_counit_mul :
       rTensor_counit_comul]
     simp [Algebra.TensorProduct.one_def]
 
-/-- If the comultiplication of a weak bialgebra is unital, then `ε(1) • 1 = 1`. -/
+/-- If the comultiplication of a weak bialgebra is unital, then $`\varepsilon(1) \cdot 1 = 1`. -/
 theorem algebraMap_counit_one_of_comul_one (h : comul (R := R) (1 : A) = 1) :
     algebraMap R A (counit (R := R) (1 : A)) = 1 := by
   have := congr(TensorProduct.lid R A $(rTensor_counit_comul (R := R) (1 : A)))
   rw [h, Algebra.TensorProduct.one_def] at this
   simpa [Algebra.algebraMap_eq_smul_one] using this
 
-/-- If the comultiplication of a weak bialgebra is unital and the structure map `R → A` is
+/-- If the comultiplication of a weak bialgebra is unital and the structure map $`R \to A` is
 injective, then the counit is unital. -/
 theorem counit_one_of_comul_one [FaithfulSMul R A] (h : comul (R := R) (1 : A) = 1) :
     counit (R := R) (1 : A) = 1 :=
   FaithfulSMul.algebraMap_injective R A (by rw [algebraMap_counit_one_of_comul_one h, map_one])
 
-/-- When the comultiplication is unital, the target counital map is `a ↦ ε(a) 1`. -/
+/-- When the comultiplication is unital, the target counital map is $`a \mapsto \varepsilon(a) 1`.
+-/
 theorem targetCounit_eq_of_comul_one (h : comul (R := R) (1 : A) = 1) :
     targetCounit R = Algebra.linearMap R A ∘ₗ counit := by
   ext a
   simp [targetCounit_apply, h, Algebra.TensorProduct.one_def, Algebra.algebraMap_eq_smul_one]
 
-/-- When the comultiplication is unital, the source counital map is `a ↦ ε(a) 1`. -/
+/-- When the comultiplication is unital, the source counital map is $`a \mapsto \varepsilon(a) 1`.
+-/
 theorem sourceCounit_eq_of_comul_one (h : comul (R := R) (1 : A) = 1) :
     sourceCounit R = Algebra.linearMap R A ∘ₗ counit := by
   ext a
@@ -298,13 +307,15 @@ section Bialgebra
 
 variable [Bialgebra R A]
 
-/-- In a bialgebra, viewed as a weak bialgebra, the target counital map is `a ↦ ε(a) 1`. -/
+/-- In a bialgebra, viewed as a weak bialgebra, the target counital map is
+$`a \mapsto \varepsilon(a) 1`. -/
 @[simp]
 theorem targetCounit_eq_algebraMap_counit (a : A) :
     targetCounit R a = algebraMap R A (counit a) := by
   simp [targetCounit_eq_of_comul_one (R := R) (A := A) Bialgebra.comul_one]
 
-/-- In a bialgebra, viewed as a weak bialgebra, the source counital map is `a ↦ ε(a) 1`. -/
+/-- In a bialgebra, viewed as a weak bialgebra, the source counital map is
+$`a \mapsto \varepsilon(a) 1`. -/
 @[simp]
 theorem sourceCounit_eq_algebraMap_counit (a : A) :
     sourceCounit R a = algebraMap R A (counit a) := by

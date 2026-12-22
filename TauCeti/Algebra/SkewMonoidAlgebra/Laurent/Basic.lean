@@ -10,25 +10,29 @@ public import Mathlib.Algebra.Group.Int.TypeTags
 public import Mathlib.Algebra.Group.Units.Hom
 public import Mathlib.Algebra.SkewPolynomial.Basic
 import TauCeti.Data.Nat.Cast.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The universal property of skew Laurent operators
 
-For an action of `Multiplicative ℤ` on a semiring `R`, the skew monoid algebra is the
+For an action of {lean}`Multiplicative ℤ` on a semiring $`R`, the skew monoid algebra is the
 semiring of finite Laurent operators. The generator is a unit and satisfies
-`Φ * C r = C (Multiplicative.ofAdd 1 • r) * Φ`. A coefficient homomorphism extends
-uniquely once the image of `Φ` is specified as a unit satisfying this single relation.
+$`\Phi \, C(r) = C(\operatorname{ofAdd}(1) \bullet r) \, \Phi`. A coefficient homomorphism extends
+uniquely once the image of $`\Phi` is specified as a unit satisfying this single relation.
 In particular, the relation for negative powers is a consequence, not additional data.
 
-For a ring automorphism `σ`, supply the action
-`MulSemiringAction.compHom R (zpowersHom (RingAut R) σ)` explicitly. This realizes
-`R[Φ, Φ⁻¹; σ]` without a second carrier or a competing multiplication. The nonnegative
-operators embed by the inclusion of natural exponents in integer exponents. To use this
-`SkewPolynomial` API downstream, enable the restricted action with
-`attribute [local instance] TauCeti.skewLaurentNatAction`.
+For a ring automorphism $`\sigma`, supply the action
+{lean}`fun (R : Type) [Semiring R] (σ : RingAut R) =>
+  MulSemiringAction.compHom R (zpowersHom (RingAut R) σ)` explicitly. This realizes
+$`R[\Phi, \Phi^{-1}; \sigma]` without a second carrier or a competing multiplication. The
+nonnegative operators embed by the inclusion of natural exponents in integer exponents. To use this
+{name}`SkewPolynomial` API downstream, enable the restricted action with
+{lit}`attribute [local instance] TauCeti.skewLaurentNatAction`.
 
-The construction uses Mathlib's `SkewMonoidAlgebra.liftNCRingHom` and its native
-`SkewPolynomial` carrier.
+The construction uses Mathlib's {name}`SkewMonoidAlgebra.liftNCRingHom` and its native
+{name}`SkewPolynomial` carrier.
 -/
 
 public section
@@ -38,8 +42,8 @@ noncomputable section
 open Multiplicative
 
 /-- The natural-number shift action obtained by restricting the integer action.
-Enable it with `attribute [local instance] TauCeti.skewLaurentNatAction` before using
-`SkewPolynomial.toLaurent` or `RingHom.skewLaurentExtend`. -/
+Enable it with {lit}`attribute [local instance] TauCeti.skewLaurentNatAction` before using
+{forward}`SkewPolynomial.toLaurent` or {forward}`RingHom.skewLaurentExtend`. -/
 @[instance_reducible]
 def TauCeti.skewLaurentNatAction (R : Type*) [Semiring R]
     [MulSemiringAction (Multiplicative ℤ) R] : MulSemiringAction (Multiplicative ℕ) R :=
@@ -125,7 +129,7 @@ theorem skewLaurent_rel_zpow (f : R →+* B) (u : Bˣ)
     rw [sub_eq_add_neg]
     exact hadd ih (by simpa only [zpow_neg_one] using f.skewLaurent_rel_inv u h) r
 
-/-- Extend a coefficient homomorphism to skew Laurent operators by sending the shift to `u`.
+/-- Extend a coefficient homomorphism to skew Laurent operators by sending the shift to {lean}`u`.
 Only the skew relation for the generator is required. -/
 def skewLaurentLift (f : R →+* B) (u : Bˣ)
     (h : ∀ r, f (ofAdd (1 : ℤ) • r) * u = u * f r) :
@@ -196,8 +200,8 @@ end RingHom
 
 namespace SkewPolynomial
 
-/-- The coefficient of a sum of monomials indexed by `Fin n` is the corresponding entry
-below `n` and zero at all other exponents. -/
+/-- The coefficient of a sum of monomials indexed by {lean}`Fin n` is the corresponding entry
+below {lean}`n` and zero at all other exponents. -/
 theorem coeff_sum_monomial_fin {R : Type*} [Semiring R] {n : ℕ} (c : Fin n → R) (j : ℕ) :
     (∑ i : Fin n, monomial (i : ℕ) (c i) : SkewPolynomial R).coeff j =
       if hj : j < n then c ⟨j, hj⟩ else 0 := by
@@ -227,8 +231,9 @@ def toLaurent : SkewPolynomial R →+* SkewMonoidAlgebra R (Multiplicative ℤ) 
 
 variable {R}
 
-/-- The inclusion of skew polynomials into skew Laurent operators acts by `mapDomain`
-along the inclusion `ℕ → ℤ`. -/
+/-- The inclusion of skew polynomials into skew Laurent operators acts by
+{name (full := SkewMonoidAlgebra.mapDomain)}`mapDomain` along the inclusion
+$`\mathbb{N} \to \mathbb{Z}`. -/
 theorem toLaurent_apply (p : SkewPolynomial R) :
     toLaurent R p = SkewMonoidAlgebra.mapDomain (Nat.castAddMonoidHom ℤ).toMultiplicative p := by
   unfold toLaurent
@@ -311,7 +316,7 @@ open SkewPolynomial
 variable {R B : Type*} [Semiring R] [Semiring B]
   [MulSemiringAction (Multiplicative ℤ) R]
 
-/-- Extend a skew-polynomial homomorphism to Laurent operators, sending the shift to `u`. -/
+/-- Extend a skew-polynomial homomorphism to Laurent operators, sending the shift to {lean}`u`. -/
 def skewLaurentExtend (f : SkewPolynomial R →+* B) (u : Bˣ) (hu : f X = u) :
     SkewMonoidAlgebra R (Multiplicative ℤ) →+* B :=
   (f.comp CRingHom).skewLaurentLift u (by
@@ -349,7 +354,7 @@ theorem skewLaurentExtend_toLaurent (f : SkewPolynomial R →+* B) (u : Bˣ)
   RingHom.congr_fun (f.skewLaurentExtend_comp_toLaurent u hu) p
 
 /-- A homomorphism on skew polynomials extends uniquely to skew Laurent operators if its
-value on `X` is a unit. This is the universal property of adjoining the inverse shift. -/
+value on {name}`X` is a unit. This is the universal property of adjoining the inverse shift. -/
 theorem existsUnique_skewLaurent_extension (f : SkewPolynomial R →+* B) (u : Bˣ)
     (hu : f X = u) :
     ∃! F : SkewMonoidAlgebra R (Multiplicative ℤ) →+* B,

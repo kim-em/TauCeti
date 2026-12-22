@@ -9,26 +9,30 @@ public import TauCeti.Algebra.TypeAHeckeAlgebra.Shuffle.Basic
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Star
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.InnerProductSpace.Symmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orthonormal-mask Hilbert carrier of a Hecke shuffle module
 
-The shuffle representation acts on `PiLp 2 (fun _ : ShuffleMask k l => U)`, with its
-ordinary sum inner product, not a norm transported from an induced module. If the rest
-module's generators are symmetric and the parameter is real, the shuffle generators are
-symmetric too. If the rest generators act continuously, every algebra element acts
-continuously, without requiring completeness or a real parameter.
+The shuffle representation acts on
+{forward_lean (ns := TauCeti.TypeAHeckeAlgebra)}`PiLp 2 (fun _ : ShuffleMask k l => U)`, with its
+ordinary sum inner product, not a norm transported from an induced module. If the rest module's
+generators are symmetric and the parameter is real, the shuffle generators are symmetric too. If the
+rest generators act continuously, every algebra element acts continuously, without requiring
+completeness or a real parameter.
 
 A unitary intertwiner of rest modules extends coordinatewise by identity on masks. This is
-the native `LinearIsometryEquiv.piLpCongrRight`; it is a linear isometry equivalence that
+the native {name}`LinearIsometryEquiv.piLpCongrRight`; it is a linear isometry equivalence that
 intertwines the shuffle actions.
 The statements include empty selected and empty rest blocks.
 
 ## References
 
-* R. Dipper and G. James, *Representations of Hecke algebras of general linear groups*,
+* R. Dipper and G. James, _Representations of Hecke algebras of general linear groups_,
   Proc. London Math. Soc. (3) 52 (1986), 20–52, for induction from parabolic subalgebras.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Chapter 3.
 -/
 
@@ -43,7 +47,7 @@ variable {U : Type*} [NormedAddCommGroup U] [InnerProductSpace 𝕜 U]
 variable (k) (ρ : TypeAHeckeAlgebra 𝕜 q l →ₐ[𝕜] Module.End 𝕜 U)
 
 /-- The shuffle representation on the ordinary orthonormal-mask carrier. Its inner product
-is `∑ S, ⟪f S, g S⟫`, as given by `PiLp.inner_apply`. -/
+is $`\sum_S \langle f(S), g(S) \rangle`, as given by {name}`PiLp.inner_apply`. -/
 noncomputable def shuffleHilbertRep :
     TypeAHeckeAlgebra 𝕜 q (k + l) →ₐ[𝕜]
       Module.End 𝕜 (PiLp 2 fun _ : ShuffleMask k l => U) :=
@@ -85,7 +89,7 @@ private theorem sum_inner_shuffleRep_T (hq : star (q : 𝕜) = q)
   rw [Equiv.sum_comp e h, sub_self, add_zero]
 
 /-- Real parameters and symmetric rest generators give symmetric shuffle generators in the
-specified sum inner product. In particular this applies to `q = √Q` for `Q > 0`. -/
+specified sum inner product. In particular this applies to $`q = \sqrt{Q}` for $`Q > 0`. -/
 theorem isSymmetric_shuffleHilbertRep_T (hq : star (q : 𝕜) = q)
     (hρ : ∀ i, (ρ (T q i)).IsSymmetric) (i : Fin (k + l - 1)) :
     (shuffleHilbertRep k ρ (T q i)).IsSymmetric := by
@@ -128,8 +132,8 @@ theorem continuous_shuffleHilbertRep (hρ : ∀ i, Continuous (ρ (T q i)))
   | add x y _ _ hx hy => simpa using hx.add hy
   | mul x y _ _ hx hy => simpa using hx.comp hy
 
-/-- The whole shuffle action respects the real-parameter involution: the action of `star x`
-is adjoint to that of `x` in the ordinary mask inner product. -/
+/-- The whole shuffle action respects the real-parameter involution: the action of {lean}`star x`
+is adjoint to that of {lean}`x` in the ordinary mask inner product. -/
 theorem inner_shuffleHilbertRep_star [Fact (IsSelfAdjoint (q : 𝕜))]
     (hρ : ∀ i, (ρ (T q i)).IsSymmetric) (x : TypeAHeckeAlgebra 𝕜 q (k + l))
     (f g : PiLp 2 fun _ : ShuffleMask k l => U) :

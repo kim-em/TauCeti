@@ -9,22 +9,25 @@ public import Mathlib.Algebra.Star.StarProjection
 import Mathlib.Tactic.Abel
 import TauCeti.Algebra.Ring.Idempotent.Basic
 import TauCeti.Algebra.Star.SelfAdjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal summands of star projections
 
-If `e`, `e + x` and `e + y` are star projections with `x y = 0`, then so is `e + x + y`
-(`IsStarProjection.add_add_of_mul_eq_zero`); since `x` and `y` are self-adjoint, also `y x = 0`.
-The idempotent part follows from the identities
-`e x + x e + x x = x` and `e y + y e + y y = y` (`IsIdempotentElem.mul_add_mul_add_mul_eq`).
+If $`e`, $`e + x` and $`e + y` are star projections with $`x y = 0`, then so is $`e + x + y`
+({forward}`IsStarProjection.add_add_of_mul_eq_zero`); since $`x` and $`y` are self-adjoint, also
+$`y x = 0`. The idempotent part follows from the identities $`e x + x e + x x = x` and
+$`e y + y e + y y = y` ({name}`IsIdempotentElem.mul_add_mul_add_mul_eq`).
 -/
 
 public section
 
 variable {R : Type*} [NonUnitalNonAssocRing R] [StarRing R] {e x y : R}
 
-/-- If `e`, `e + x` and `e + y` are star projections and `x y = 0`, then `e + x + y` is a star
-projection. -/
+/-- If {lean}`e`, $`e + x` and $`e + y` are star projections and $`x y = 0`, then $`e + x + y` is a
+star projection. -/
 theorem IsStarProjection.add_add_of_mul_eq_zero (he : IsStarProjection e)
     (hex : IsStarProjection (e + x)) (hey : IsStarProjection (e + y)) (hxy : x * y = 0) :
     IsStarProjection (e + x + y) := by

@@ -10,29 +10,34 @@ public import TauCeti.Algebra.TypeAHeckeAlgebra.Star
 public import Mathlib.Analysis.InnerProductSpace.Defs
 
 import TauCeti.RingTheory.TraceFunctional.Star
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The positive regular form of the type-A Hecke algebra
 
-For a real nonzero Hecke parameter over `ℝ` or `ℂ`, the canonical trace defines the positive
-definite form `⟨x,y⟩ = τ(x* y)`. The PBW basis `T_w` is orthonormal, so the rescaled basis
-`g_w = q ^ length w • T_w` has squared length `(q²) ^ length w`. Left and right multiplication
-have adjoints given by multiplication on the same side by the involution. In particular both
-simple multiplication operators are self-adjoint, and the two actions commute.
+For a real nonzero Hecke parameter over $`\mathbb{R}` or $`\mathbb{C}`, the canonical trace defines
+the positive definite form $`\langle x,y\rangle = \tau(x^* y)`. The PBW basis $`T_w` is orthonormal,
+so the rescaled basis $`g_w = q^{\operatorname{length}(w)} \cdot T_w` has squared length
+$`(q^2)^{\operatorname{length}(w)}`. Left and right multiplication have adjoints given by
+multiplication on the same side by the involution. In particular both simple multiplication
+operators are self-adjoint, and the two actions commute.
 
-`regularInnerProductCore` packages this form as an `InnerProductSpace.Core`, from which Mathlib
-constructs its norm and inner product space. It does not install a global norm instance. This
-is the regular Hilbert carrier used for orthogonal decompositions of positive-real Hecke
-modules. It is distinct from an arbitrary-parameter Markov trace or its positive quotient.
+{forward (full := TauCeti.TypeAHeckeAlgebra.regularInnerProductCore)}`regularInnerProductCore`
+packages this form as an {name}`InnerProductSpace.Core`, from which Mathlib constructs its norm and
+inner product space. It does not install a global norm instance. This is the regular Hilbert carrier
+used for orthogonal decompositions of positive-real Hecke modules. It is distinct from an
+arbitrary-parameter Markov trace or its positive quotient.
 
 The coordinate pairing is proved over every commutative star ring with star-fixed parameter;
 only positivity needs real or complex coefficients.
 
 ## References
 
-* M. Geck and G. Pfeiffer, *Characters of Finite Coxeter Groups and Iwahori-Hecke Algebras*,
+* M. Geck and G. Pfeiffer, _Characters of Finite Coxeter Groups and Iwahori-Hecke Algebras_,
   OUP (2000), Section 8.1, for the canonical symmetrizing trace.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999).
 -/
 
@@ -84,8 +89,8 @@ theorem canonicalTrace_star_mul_right (a x y : TypeAHeckeAlgebra R q n) :
   rw [star_mul, mul_assoc, canonicalTrace_mul_comm cs, mul_assoc]
 
 open Classical in
-/-- In the `g_w = q ^ length w • T_w` normalization, the diagonal entry of the trace form is
-`(q²) ^ length w`, and all off-diagonal entries vanish. -/
+/-- In the $`g_w = q^{\operatorname{length}(w)} \cdot T_w` normalization, the diagonal entry of the
+trace form is $`(q^2)^{\operatorname{length}(w)}`, and all off-diagonal entries vanish. -/
 theorem canonicalTrace_star_rescaled_Tw_mul_rescaled_Tw (v w : W) :
     canonicalTrace cs (star (((q : R) ^ cs.length v) • Tw q cs v) *
       ((q : R) ^ cs.length w) • Tw q cs w) =
@@ -109,14 +114,15 @@ theorem re_canonicalTrace_star_mul_self [Fintype W] (x : TypeAHeckeAlgebra 𝕜 
     RCLike.re (canonicalTrace cs (star x * x)) = ∑ w, ‖(basisTw q cs).repr x w‖ ^ 2 := by
   simp [canonicalTrace_star_mul, RCLike.conj_mul]
 
-/-- The real part of `τ(x* x)` is nonnegative for every real nonzero parameter. -/
+/-- The real part of $`\tau(x^* x)` is nonnegative for every real nonzero parameter. -/
 theorem re_canonicalTrace_star_mul_self_nonneg [Finite W] (x : TypeAHeckeAlgebra 𝕜 q n) :
     0 ≤ RCLike.re (canonicalTrace cs (star x * x)) := by
   let := Fintype.ofFinite W
   rw [re_canonicalTrace_star_mul_self]
   exact Finset.sum_nonneg fun _ _ => sq_nonneg _
 
-/-- The canonical trace form is definite: `τ(x* x) = 0` only for `x = 0`, including at `q = ±1`. -/
+/-- The canonical trace form is definite: $`\tau(x^* x) = 0` only for $`x = 0`, including at
+$`q = \pm1`. -/
 @[simp]
 theorem canonicalTrace_star_mul_self_eq_zero_iff [Finite W] (x : TypeAHeckeAlgebra 𝕜 q n) :
     canonicalTrace cs (star x * x) = 0 ↔ x = 0 := by
@@ -134,14 +140,14 @@ theorem canonicalTrace_star_mul_self_eq_zero_iff [Finite W] (x : TypeAHeckeAlgeb
   · rintro rfl
     simp
 
-/-- The real-parameter involution is proper: `x* x = 0` forces `x = 0`. -/
+/-- The real-parameter involution is proper: {forward_lean}`x* x = 0` forces $`x = 0`. -/
 instance : IsProperStar (TypeAHeckeAlgebra 𝕜 q n) where
   eq_zero_of_star_mul_self_eq_zero {x} hx :=
     (canonicalTrace_star_mul_self_eq_zero_iff (permCoxeterSystem n) x).mp
       (by rw [hx, map_zero])
 
-/-- The positive definite regular inner product `⟨x,y⟩ = τ(x* y)`. This core supplies the
-normed and inner product space structures without choosing a global norm instance. -/
+/-- The positive definite regular inner product $`\langle x,y\rangle = \tau(x^* y)`. This core
+supplies the normed and inner product space structures without choosing a global norm instance. -/
 @[instance_reducible]
 noncomputable def regularInnerProductCore [Finite W] :
     InnerProductSpace.Core 𝕜 (TypeAHeckeAlgebra 𝕜 q n) where

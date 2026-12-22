@@ -12,13 +12,15 @@ public import TauCeti.Algebra.TemperleyLieb.CubicTorus.Trace
 public import TauCeti.Analysis.StarAlgebra.GNS.Basic
 import TauCeti.Algebra.Group.Fin.Tuple
 
+set_option doc.verso true
+
 /-!
 # The adjoint on the cubic quantum torus
 
 The cubic quantum torus `G_N = CubicTorus N` of `TauCeti.Algebra.TemperleyLieb.CubicTorus.Basic`
 has basis `W(a)`, `a : Fin N → ZMod 3`, with `W(a) W(b) = α(a, b) W(a + b)` for the factor set
 `α(a, b) = ω ^ (2 B(a, b))`, where `B` is the alternating chain form and `ω = exp (2 π i / 3)`.
-This file equips `G_N` with its *adjoint*, the conjugate-linear map
+This file equips `G_N` with its _adjoint_, the conjugate-linear map
 `(Σ z_a W(a))⋆ = Σ conj(z_a) W(-a)`. It is the adjoint of a twisted group algebra from
 `TauCeti.Algebra.MonoidAlgebra.Twisted.Star`, which applies because
 `conj (α(a, b)) = ω ^ (-2 B(a, b)) = α(-b, -a)`, so `G_N` is a star algebra in which every `W(a)`,
@@ -60,10 +62,10 @@ with the trace radical, in `TauCeti.Algebra.TemperleyLieb.CubicTorus.Quotient`.
 
 ## References
 
-* V. F. R. Jones, *A polynomial invariant for knots via von Neumann algebras*, Bull. Amer. Math.
+* V. F. R. Jones, _A polynomial invariant for knots via von Neumann algebras_, Bull. Amer. Math.
   Soc. 12 (1985), 103–111, p. 107.
-* E. C. Rowell and H. Wenzl, *SO(N)_2 braid group representations are Gaussian*, Quantum Topol. 8
-  (2017), §4.
+* E. C. Rowell and H. Wenzl, _$`\mathrm{SO}(N)_2` braid group representations are Gaussian_,
+  Quantum Topol. 8 (2017), §4.
 -/
 
 public section
@@ -85,27 +87,28 @@ private theorem star_cubicFactor (g h : Multiplicative (Fin N → ZMod 3)) :
   simp [cubicFactor_apply, chainForm_swap g.toAdd h.toAdd]
 
 /-- Conjugating the factor set reverses and inverts its arguments:
-`conj (α(g, h)) = α(h⁻¹, g⁻¹)`. So the cubic quantum torus carries the adjoint
-`(Σ z_a W(a))⋆ = Σ conj(z_a) W(-a)` of `TauCeti.Algebra.MonoidAlgebra.Twisted.Star`. -/
+$`\operatorname{conj}(\alpha(g, h)) = \alpha(h^{-1}, g^{-1})`. So the cubic quantum torus carries
+the adjoint $`\left(\sum z_a W(a)\right)^\star = \sum \operatorname{conj}(z_a) W(-a)` of
+{module}`TauCeti.Algebra.MonoidAlgebra.Twisted.Star`. -/
 instance instIsStarFactorSetCubicFactor : IsStarFactorSet (cubicFactor N) where
   star_apply := star_cubicFactor
 
-/-- The adjoint on the basis: `W(a)⋆ = W(-a)`. -/
+/-- The adjoint on the basis: $`W(a)^\star = W(-a)`. -/
 @[simp]
 theorem star_weyl (a : Fin N → ZMod 3) : star (weyl N a) = weyl N (-a) := by
   rw [weyl_def, star_of, weyl_def, ofAdd_neg]
 
-/-- Every basis element `W(a)` is unitary. -/
+/-- Every basis element $`W(a)` is unitary. -/
 theorem weyl_mem_unitary (a : Fin N → ZMod 3) : weyl N a ∈ unitary (CubicTorus N) := by
   rw [weyl_def]
   exact of_mem_unitary (cubicFactor_inv_self _)
 
-/-- The adjoint of a site unitary is its inverse `U_j ^ 2`. -/
+/-- The adjoint of a site unitary is its inverse $`U_j^2`. -/
 @[simp]
 theorem star_cubicSite (j : Fin N) : star (cubicSite N j) = cubicSite N j ^ 2 := by
   rw [← cubicInversion_cubicSite, cubicSite_def, star_weyl, cubicInversion_weyl]
 
-/-- Every site unitary `U_j` is unitary. -/
+/-- Every site unitary $`U_j` is unitary. -/
 theorem cubicSite_mem_unitary (j : Fin N) : cubicSite N j ∈ unitary (CubicTorus N) := by
   rw [cubicSite_def]
   exact weyl_mem_unitary _
@@ -128,14 +131,14 @@ theorem cubicInversion_star (x : CubicTorus N) :
   map_star_of_map_of_inv (cubicInversion N).toLinearMap
     (fun g ↦ by simp [of_eq_weyl, cubicInversion_weyl]) x
 
-/-- The inversion-fixed subalgebra `C_N` is closed under the adjoint. -/
+/-- The inversion-fixed subalgebra $`C_N` is closed under the adjoint. -/
 theorem star_mem_cubicFixed {x : CubicTorus N} (hx : x ∈ cubicFixed N) :
     star x ∈ cubicFixed N := by
   rw [mem_cubicFixed] at hx ⊢
   rw [cubicInversion_star, hx]
 
 variable (N) in
-/-- The inversion-fixed subalgebra `C_N`, as a star subalgebra of the cubic quantum torus. -/
+/-- The inversion-fixed subalgebra $`C_N`, as a star subalgebra of the cubic quantum torus. -/
 noncomputable def cubicFixedStarSubalgebra : StarSubalgebra ℂ (CubicTorus N) where
   toSubalgebra := cubicFixed N
   star_mem' := star_mem_cubicFixed
@@ -150,7 +153,7 @@ theorem mem_cubicFixedStarSubalgebra {x : CubicTorus N} :
     x ∈ cubicFixedStarSubalgebra N ↔ x ∈ cubicFixed N :=
   Iff.rfl
 
-/-- The inclusion `I_N : W(a) ↦ W(a, 0)` of cubic quantum tori commutes with the adjoints. -/
+/-- The inclusion $`I_N : W(a) \mapsto W(a, 0)` of cubic quantum tori commutes with the adjoints. -/
 @[simp]
 theorem cubicIncl_star (x : CubicTorus N) : cubicIncl N (star x) = star (cubicIncl N x) :=
   map_star_of_map_of_inv (cubicIncl N).toLinearMap
@@ -162,7 +165,8 @@ end Adjoint
 
 section ScalarCoefficient
 
-/-- The scalar coefficient commutes with the adjoint: `s_N(x⋆) = conj (s_N(x))`. -/
+/-- The scalar coefficient commutes with the adjoint: $`s_N(x^\star) = \operatorname{conj}(s_N(x))`.
+-/
 @[simp]
 theorem cubicScalarCoefficient_star (x : CubicTorus N) :
     cubicScalarCoefficient N (star x) = star (cubicScalarCoefficient N x) :=
@@ -170,8 +174,8 @@ theorem cubicScalarCoefficient_star (x : CubicTorus N) :
     simp only [of_eq_weyl, toAdd_inv, cubicScalarCoefficient_weyl, neg_eq_zero]
     split_ifs <;> simp) x
 
-/-- **The Parseval identity**: `s_N(x⋆ x)` is the sum of the squared moduli `conj(x_g) x_g` of the
-coefficients of `x`. -/
+/-- *The Parseval identity*: $`s_N(x^\star x)` is the sum of the squared moduli
+$`\operatorname{conj}(x_g) x_g` of the coefficients of {lean}`x`. -/
 theorem cubicScalarCoefficient_star_mul_self (x : CubicTorus N) :
     cubicScalarCoefficient N (star x * x) =
       ∑ g, star ((basis ℂ _ (cubicFactor N)).repr x g) * (basis ℂ _ (cubicFactor N)).repr x g := by
@@ -184,14 +188,14 @@ theorem cubicScalarCoefficient_star_mul_self_nonneg (x : CubicTorus N) :
   rw [cubicScalarCoefficient_eq_repr_one]
   exact repr_star_mul_self_apply_one_nonneg cubicFactor_inv_self x
 
-/-- **The scalar coefficient is faithful**: `s_N(x⋆ x) = 0` only for `x = 0`. -/
+/-- *The scalar coefficient is faithful*: $`s_N(x^\star x) = 0` only for $`x = 0`. -/
 @[simp]
 theorem cubicScalarCoefficient_star_mul_self_eq_zero_iff (x : CubicTorus N) :
     cubicScalarCoefficient N (star x * x) = 0 ↔ x = 0 := by
   rw [cubicScalarCoefficient_eq_repr_one]
   exact repr_star_mul_self_apply_one_eq_zero_iff cubicFactor_inv_self x
 
-/-- The inclusion `I_N : G_N → G_(N+1)` is injective, since it preserves the adjoint and the
+/-- The inclusion $`I_N : G_N \to G_{N+1}` is injective, since it preserves the adjoint and the
 faithful scalar coefficient. -/
 theorem cubicIncl_injective : Function.Injective (cubicIncl N) := by
   refine (injective_iff_map_eq_zero _).2 fun x hx ↦ ?_
@@ -199,7 +203,7 @@ theorem cubicIncl_injective : Function.Injective (cubicIncl N) := by
     map_mul, cubicIncl_star, hx, mul_zero, map_zero]
 
 variable (N) in
-/-- The scalar coefficient `s_N` of the cubic quantum torus, as a positive functional. -/
+/-- The scalar coefficient $`s_N` of the cubic quantum torus, as a positive functional. -/
 noncomputable def cubicStarPositiveFunctional : StarPositiveFunctional (CubicTorus N) where
   toLinearMap := cubicScalarCoefficient N
   square_nonneg := cubicScalarCoefficient_star_mul_self_nonneg
@@ -214,7 +218,7 @@ theorem cubicStarPositiveFunctional_apply (x : CubicTorus N) :
     cubicStarPositiveFunctional N x = cubicScalarCoefficient N x :=
   (rfl)
 
-/-- The positive functional `s_N` has trivial null space. -/
+/-- The positive functional $`s_N` has trivial null space. -/
 theorem nullSubmodule_cubicStarPositiveFunctional :
     (cubicStarPositiveFunctional N).nullSubmodule = ⊥ := by
   ext x

@@ -10,6 +10,9 @@ public import TauCeti.Algebra.TypeAHeckeAlgebra.WenzlParam.RootOfUnity
 import TauCeti.Algebra.TypeAHeckeAlgebra.Hyperbolic.ExceptionalLine
 import TauCeti.Analysis.SpecialFunctions.Hyperbolic.Bounds
 import Mathlib.Tactic.FieldSimp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root-of-unity hyperbolic Markov trace parameters
@@ -50,8 +53,8 @@ points `θ = π * I / l` and `α = (k / l + 1 / 2) * π * I = k * θ + π * I / 
 
 ## References
 
-* H. Wenzl, *Hecke algebras of type A_n and subfactors*, Invent. Math. 92 (1988), 349–383, §§2–3.
-* V. F. R. Jones, *Hecke algebra representations of braid groups and link polynomials*,
+* H. Wenzl, _Hecke algebras of type $`A_n` and subfactors_, Invent. Math. 92 (1988), 349–383, §§2–3.
+* V. F. R. Jones, _Hecke algebra representations of braid groups and link polynomials_,
   Ann. of Math. 126 (1987), 335–388, §§5–6, 11.
 -/
 
@@ -62,9 +65,10 @@ open scoped Real
 
 namespace TauCeti
 
-/-- **Squared-cosine Jones parameter at `θ = π * I / l`.** For
-`q = hyperbolicHeckeParam (π * I / l)` (so `Q = q ^ 2 = exp (-2 * π * I / l)`), the Jones parameter
-`a_(-2)(Q)` is `(4 * cos (π / l) ^ 2)⁻¹` for every `l : ℕ`. -/
+/-- *Squared-cosine Jones parameter at $`\theta = \pi \cdot I / l`.* For
+{forward_lean}`q = hyperbolicHeckeParam (π * I / l)` (so
+$`Q = q^2 = \exp (-2 \cdot \pi \cdot I / l)`), the Jones parameter $`a_{-2}(Q)` is
+{lean}`(4 * cos (π / l) ^ 2)⁻¹` for every $`l : \mathbb{N}`. -/
 theorem wenzlParam_neg_two_hyperbolicHeckeParam_rootOfUnity_sq (l : ℕ) :
     wenzlParam (-2) ((hyperbolicHeckeParam (π * I / l) : ℂ) ^ 2) =
       (((4 * Real.cos (π / l) ^ 2)⁻¹ : ℝ) : ℂ) := by
@@ -91,10 +95,11 @@ private theorem rootOfUnity_sinh_ne_zero {l k : ℕ} (hk₀ : 0 < k) (hkl : k < 
     sinh ((k : ℤ) * (π * I / l)) ≠ 0 := by
   simpa using sinh_ofReal_mul_pi_mul_I_div_ne_zero (Nat.cast_pos.2 hk₀) (Nat.cast_lt.2 hkl)
 
-/-- **Native projection parameter at the root-of-unity exceptional points.** For `l ≥ 3` and
-`0 < k < l`, at `θ = π * I / l` and `α = (k / l + 1 / 2) * π * I = k * θ + π * I / 2`,
-specializing `hyperbolicProjParam_mul_add_pi_mul_I_div_two` identifies the native parameter
-`hyperbolicProjParam α θ` with `a_(-k)(exp (-2 * π * I / l))`. -/
+/-- *Native projection parameter at the root-of-unity exceptional points.* For $`l \ge 3` and
+$`0 < k < l`, at $`\theta = \pi \cdot I / l` and
+$`\alpha = (k / l + 1 / 2) \cdot \pi \cdot I = k \cdot \theta + \pi \cdot I / 2`, specializing
+{name}`hyperbolicProjParam_mul_add_pi_mul_I_div_two` identifies the native parameter
+{forward_lean}`hyperbolicProjParam α θ` with $`a_{-k}(\exp (-2 \cdot \pi \cdot I / l))`. -/
 theorem hyperbolicProjParam_rootOfUnity {l k : ℕ} (hl : 3 ≤ l) (hk₀ : 0 < k) (hkl : k < l) :
     hyperbolicProjParam (((k : ℂ) / l + 1 / 2) * π * I) (π * I / l) =
       wenzlParam (-(k : ℤ)) (exp (-(2 * π * I / l))) := by
@@ -103,10 +108,10 @@ theorem hyperbolicProjParam_rootOfUnity {l k : ℕ} (hl : 3 ≤ l) (hk₀ : 0 < 
       (rootOfUnity_sinh_ne_zero hk₀ hkl),
     neg_two_mul_pi_mul_I_div]
 
-/-- **Wenzl projection parameter at the root-of-unity exceptional points.** For `l ≥ 3` and
-`0 < k < l`, at `θ = π * I / l` and `α = (k / l + 1 / 2) * π * I`, Wenzl's parameter
-`hyperbolicWenzlProjParam α θ = 1 - hyperbolicProjParam α θ` equals
-`a_k(exp (-2 * π * I / l))`. -/
+/-- *Wenzl projection parameter at the root-of-unity exceptional points.* For $`l \ge 3` and
+$`0 < k < l`, at $`\theta = \pi \cdot I / l` and $`\alpha = (k / l + 1 / 2) \cdot \pi \cdot I`,
+Wenzl's parameter {forward_lean}`hyperbolicWenzlProjParam α θ = 1 - hyperbolicProjParam α θ` equals
+$`a_k(\exp (-2 \cdot \pi \cdot I / l))`. -/
 theorem hyperbolicWenzlProjParam_rootOfUnity {l k : ℕ} (hl : 3 ≤ l) (hk₀ : 0 < k) (hkl : k < l) :
     hyperbolicWenzlProjParam (((k : ℂ) / l + 1 / 2) * π * I) (π * I / l) =
       wenzlParam (k : ℤ) (exp (-(2 * π * I / l))) := by
@@ -115,8 +120,9 @@ theorem hyperbolicWenzlProjParam_rootOfUnity {l k : ℕ} (hl : 3 ≤ l) (hk₀ :
       (rootOfUnity_sinh_ne_zero hk₀ hkl),
     neg_two_mul_pi_mul_I_div]
 
-/-- **Complementary state `l - k` at the roots of unity (Wenzl convention).** Replacing `k` by
-`l - k` in `{1, ..., l - 1}` exchanges Wenzl's parameter with the native parameter at `k`. -/
+/-- *Complementary state $`l - k` at the roots of unity (Wenzl convention).* Replacing {lean}`k` by
+$`l - k` in $`\{1, \ldots, l - 1\}` exchanges Wenzl's parameter with the native parameter at
+{lean}`k`. -/
 theorem hyperbolicWenzlProjParam_rootOfUnity_sub {l k : ℕ} (hl : 3 ≤ l) (hk₀ : 0 < k)
     (hkl : k < l) :
     hyperbolicWenzlProjParam ((((l - k : ℕ) : ℂ) / l + 1 / 2) * π * I) (π * I / l) =
@@ -125,8 +131,9 @@ theorem hyperbolicWenzlProjParam_rootOfUnity_sub {l k : ℕ} (hl : 3 ≤ l) (hk�
     hyperbolicProjParam_rootOfUnity hl hk₀ hkl,
     wenzlParam_sub_exp_neg_two_pi_mul_I_div (by omega) hkl.le]
 
-/-- **Complementary state `l - k` at the roots of unity (native convention).** Replacing `k` by
-`l - k` in `{1, ..., l - 1}` exchanges the native parameter with Wenzl's parameter at `k`. -/
+/-- *Complementary state $`l - k` at the roots of unity (native convention).* Replacing {lean}`k` by
+$`l - k` in $`\{1, \ldots, l - 1\}` exchanges the native parameter with Wenzl's parameter at
+{lean}`k`. -/
 theorem hyperbolicProjParam_rootOfUnity_sub {l k : ℕ} (hl : 3 ≤ l) (hk₀ : 0 < k) (hkl : k < l) :
     hyperbolicProjParam ((((l - k : ℕ) : ℂ) / l + 1 / 2) * π * I) (π * I / l) =
       hyperbolicWenzlProjParam (((k : ℂ) / l + 1 / 2) * π * I) (π * I / l) := by
@@ -135,8 +142,8 @@ theorem hyperbolicProjParam_rootOfUnity_sub {l k : ℕ} (hl : 3 ≤ l) (hk₀ : 
   rw [Nat.sub_sub_self hkl.le] at h
   exact h.symm
 
-/-- **Middle value at even `l = 2 * m`.** For every `m : ℕ`, the native root-of-unity
-exceptional parameter at `l = 2 * m` and `k = m` is `1 / 2`. -/
+/-- *Middle value at even $`l = 2 \cdot m`.* For every $`m : \mathbb{N}`, the native root-of-unity
+exceptional parameter at $`l = 2 \cdot m` and $`k = m` is $`1 / 2`. -/
 theorem hyperbolicProjParam_rootOfUnity_middle (m : ℕ) :
     hyperbolicProjParam (((m : ℂ) / (2 * m : ℕ) + 1 / 2) * π * I) (π * I / (2 * m : ℕ)) =
       1 / 2 := by
@@ -153,17 +160,17 @@ theorem hyperbolicProjParam_rootOfUnity_middle (m : ℕ) :
       simpa using tanh_add_pi_mul_I 0
     rw [hα, htanh, zero_mul, sub_zero]
 
-/-- **Middle value at even `l = 2 * m` (Wenzl convention).** For every `m : ℕ`, Wenzl's
-root-of-unity exceptional parameter at `l = 2 * m` and `k = m` is `1 / 2`. -/
+/-- *Middle value at even $`l = 2 \cdot m` (Wenzl convention).* For every $`m : \mathbb{N}`, Wenzl's
+root-of-unity exceptional parameter at $`l = 2 \cdot m` and $`k = m` is $`1 / 2`. -/
 theorem hyperbolicWenzlProjParam_rootOfUnity_middle (m : ℕ) :
     hyperbolicWenzlProjParam (((m : ℂ) / (2 * m : ℕ) + 1 / 2) * π * I) (π * I / (2 * m : ℕ)) =
       1 / 2 := by
   rw [hyperbolicWenzlProjParam_eq_one_sub, hyperbolicProjParam_rootOfUnity_middle m]
   norm_num
 
-/-- **Nontrivial `(0, 1)` interior characterization at the roots of unity (Wenzl convention).**
-For `l ≥ 3` and `0 < k < l`, Wenzl's root-of-unity parameter lies strictly in `(0, 1)` if and only
-if `2 ≤ k` and `k + 2 ≤ l`. -/
+/-- *Nontrivial $`(0, 1)` interior characterization at the roots of unity (Wenzl convention).* For
+$`l \ge 3` and $`0 < k < l`, Wenzl's root-of-unity parameter lies strictly in $`(0, 1)` if and only
+if $`2 \le k` and $`k + 2 \le l`. -/
 theorem exists_mem_Ioo_hyperbolicWenzlProjParam_rootOfUnity_iff {l k : ℕ} (hl : 3 ≤ l)
     (hk₀ : 0 < k) (hkl : k < l) :
     (∃ η ∈ Set.Ioo (0 : ℝ) 1,
@@ -172,9 +179,9 @@ theorem exists_mem_Ioo_hyperbolicWenzlProjParam_rootOfUnity_iff {l k : ℕ} (hl 
   rw [hyperbolicWenzlProjParam_rootOfUnity hl hk₀ hkl, wenzlParam_exp_neg,
     exists_mem_Ioo_wenzlParam_exp_two_pi_mul_I_div_iff hl hk₀ hkl]
 
-/-- **Nontrivial `(0, 1)` interior characterization at the roots of unity (native convention).**
-For `l ≥ 3` and `0 < k < l`, the native root-of-unity parameter lies strictly in `(0, 1)` if and
-only if `2 ≤ k` and `k + 2 ≤ l` (hence `l ≥ 4`). -/
+/-- *Nontrivial $`(0, 1)` interior characterization at the roots of unity (native convention).* For
+$`l \ge 3` and $`0 < k < l`, the native root-of-unity parameter lies strictly in $`(0, 1)` if and
+only if $`2 \le k` and $`k + 2 \le l` (hence $`l \ge 4`). -/
 theorem exists_mem_Ioo_hyperbolicProjParam_rootOfUnity_iff {l k : ℕ} (hl : 3 ≤ l) (hk₀ : 0 < k)
     (hkl : k < l) :
     (∃ η ∈ Set.Ioo (0 : ℝ) 1,
@@ -184,9 +191,9 @@ theorem exists_mem_Ioo_hyperbolicProjParam_rootOfUnity_iff {l k : ℕ} (hl : 3 �
     exists_mem_Ioo_hyperbolicWenzlProjParam_rootOfUnity_iff hl (by omega) (by omega)]
   omega
 
-/-- **Scalar-endpoint `{0, 1}` characterization at the roots of unity (Wenzl convention).** For
-`l ≥ 3` and `0 < k < l`, Wenzl's root-of-unity parameter belongs to `{0, 1}` if and only if
-`k = 1` or `k + 1 = l`. -/
+/-- *Scalar-endpoint {lean}`({0, 1} : Set ℂ)` characterization at the roots of unity (Wenzl
+convention).* For $`l \ge 3` and $`0 < k < l`, Wenzl's root-of-unity parameter belongs to
+{lean}`({0, 1} : Set ℂ)` if and only if $`k = 1` or $`k + 1 = l`. -/
 theorem hyperbolicWenzlProjParam_rootOfUnity_mem_pair_iff {l k : ℕ} (hl : 3 ≤ l) (hk₀ : 0 < k)
     (hkl : k < l) :
     hyperbolicWenzlProjParam (((k : ℂ) / l + 1 / 2) * π * I) (π * I / l) ∈ ({0, 1} : Set ℂ) ↔
@@ -194,9 +201,10 @@ theorem hyperbolicWenzlProjParam_rootOfUnity_mem_pair_iff {l k : ℕ} (hl : 3 �
   rw [hyperbolicWenzlProjParam_rootOfUnity hl hk₀ hkl, wenzlParam_exp_neg,
     wenzlParam_exp_two_pi_mul_I_div_mem_pair_iff hl hk₀ hkl]
 
-/-- **Scalar-endpoint `{0, 1}` characterization at the roots of unity (native convention).** For
-`l ≥ 3` and `0 < k < l`, the native root-of-unity parameter belongs to `{0, 1}` if and only if
-`k = 1` or `k + 1 = l` (which covers every `0 < k < 3` when `l = 3`). -/
+/-- *Scalar-endpoint {lean}`({0, 1} : Set ℂ)` characterization at the roots of unity (native
+convention).* For $`l \ge 3` and $`0 < k < l`, the native root-of-unity parameter belongs to
+{lean}`({0, 1} : Set ℂ)` if and only if $`k = 1` or $`k + 1 = l` (which covers every $`0 < k < 3`
+when $`l = 3`). -/
 theorem hyperbolicProjParam_rootOfUnity_mem_pair_iff {l k : ℕ} (hl : 3 ≤ l) (hk₀ : 0 < k)
     (hkl : k < l) :
     hyperbolicProjParam (((k : ℂ) / l + 1 / 2) * π * I) (π * I / l) ∈ ({0, 1} : Set ℂ) ↔
@@ -207,10 +215,11 @@ theorem hyperbolicProjParam_rootOfUnity_mem_pair_iff {l k : ℕ} (hl : 3 ≤ l) 
 
 namespace InfiniteTypeAHeckeAlgebra
 
-/-- **Markov trace characterization at the root-of-unity exceptional points (native convention).**
-For `l ≥ 3` and `0 < k < l`, on the Hecke algebra at `θ = π * I / l` (`Q = exp (-2 * π * I / l)`),
-a Markov trace with native projection parameter `η` has equal stabilization constants at
-`α = (k / l + 1 / 2) * π * I` if and only if `η = a_(-k)(Q)`. -/
+/-- *Markov trace characterization at the root-of-unity exceptional points (native convention).* For
+$`l \ge 3` and $`0 < k < l`, on the Hecke algebra at $`\theta = \pi \cdot I / l`
+($`Q = \exp (-2 \cdot \pi \cdot I / l)`), a Markov trace with native projection parameter {lean}`η`
+has equal stabilization constants at $`\alpha = (k / l + 1 / 2) \cdot \pi \cdot I` if and only if
+$`\eta = a_{-k}(Q)`. -/
 theorem IsMarkovTrace.map_hyperbolicGen_rootOfUnity_eq_iff {l k : ℕ} (hl : 3 ≤ l) (hk₀ : 0 < k)
     (hkl : k < l) {z η : ℂ}
     {τ : InfiniteTypeAHeckeAlgebra ℂ (hyperbolicHeckeParam (π * I / l)) →ₗ[ℂ] ℂ}
@@ -224,10 +233,11 @@ theorem IsMarkovTrace.map_hyperbolicGen_rootOfUnity_eq_iff {l k : ℕ} (hl : 3 �
       (rootOfUnity_sinh_ne_zero hk₀ hkl) n,
     neg_two_mul_pi_mul_I_div]
 
-/-- **Markov trace characterization at the root-of-unity exceptional points (Wenzl convention).**
-For `l ≥ 3` and `0 < k < l`, a Markov trace with Wenzl projection parameter `η_W` has equal
-stabilization constants at `θ = π * I / l`, `α = (k / l + 1 / 2) * π * I` if and only if
-`η_W = a_k(exp (-2 * π * I / l))`. -/
+/-- *Markov trace characterization at the root-of-unity exceptional points (Wenzl convention).* For
+$`l \ge 3` and $`0 < k < l`, a Markov trace with Wenzl projection parameter $`\eta_W` has equal
+stabilization constants at $`\theta = \pi \cdot I / l`,
+$`\alpha = (k / l + 1 / 2) \cdot \pi \cdot I` if and only if
+$`\eta_W = a_k(\exp (-2 \cdot \pi \cdot I / l))`. -/
 theorem IsMarkovTrace.map_hyperbolicGen_rootOfUnity_eq_iff_wenzl {l k : ℕ} (hl : 3 ≤ l)
     (hk₀ : 0 < k) (hkl : k < l) {z ηW : ℂ}
     {τ : InfiniteTypeAHeckeAlgebra ℂ (hyperbolicHeckeParam (π * I / l)) →ₗ[ℂ] ℂ}

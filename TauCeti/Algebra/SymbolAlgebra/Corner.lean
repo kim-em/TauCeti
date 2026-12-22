@@ -8,14 +8,20 @@ module
 public import TauCeti.Algebra.SymbolAlgebra.MatrixCorner
 public import TauCeti.RingTheory.Idempotents.Matrix
 import TauCeti.LinearAlgebra.Matrix.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The selected corner of a symbol algebra
 
-The inverse images of matrix units under `algEquivMatrixOfPow` form matrix units, whose diagonal
-elements form a complete orthogonal family of idempotents. The zeroth idempotent corresponds to
-the factor `X ^ d - c`, as expressed by `x_pow_mul_cornerIdempotentOfPow`. The selected corner has
-its own unit, the selected idempotent, and is an algebra isomorphic to the smaller symbol algebra.
+The inverse images of matrix units under
+{name (full := TauCeti.SymbolAlgebra.algEquivMatrixOfPow)}`algEquivMatrixOfPow` form matrix units,
+whose diagonal elements form a complete orthogonal family of idempotents. The zeroth idempotent
+corresponds to the factor $`X^d - c`, as expressed by
+{forward (full := TauCeti.SymbolAlgebra.x_pow_mul_cornerIdempotentOfPow)}`x_pow_mul_cornerIdempotentOfPow`.
+The selected corner has its own unit, the selected idempotent, and is an algebra isomorphic to the
+smaller symbol algebra.
 -/
 
 public section
@@ -51,7 +57,7 @@ theorem matrixUnitOfPow_completeOrthogonalIdempotents :
     (algEquivMatrixOfPow d s hζ hc hb).symm.toRingHom
     Matrix.completeOrthogonalIdempotents_single_one
 
-/-- The selected idempotent, corresponding to the factor `X ^ d - c`. -/
+/-- The selected idempotent, corresponding to the factor $`X^d - c`. -/
 noncomputable def cornerIdempotentOfPow : SymbolAlgebra (d * s) ζ (c ^ s) b :=
   matrixUnitOfPow d s hζ hc hb 0 0
 
@@ -68,8 +74,8 @@ theorem isIdempotentElem_cornerIdempotentOfPow :
   (Matrix.isIdempotentElem_single_one (α := SymbolAlgebra d (ζ ^ s) c b) (0 : Fin s)).map
     (algEquivMatrixOfPow d s hζ hc hb).symm.toRingEquiv
 
-/-- Powers of the unit `y` recover the specified matrix units from the selected idempotent.
-The statement accepts the caller's chosen unit representing `y`. -/
+/-- Powers of the unit {name}`y` recover the specified matrix units from the selected idempotent.
+The statement accepts the caller's chosen unit representing {name}`y`. -/
 theorem matrixUnitOfPow_eq_y_pow_mul_cornerIdempotentOfPow
     (u : (SymbolAlgebra (d * s) ζ (c ^ s) b)ˣ) (hu : (u : SymbolAlgebra (d * s) ζ (c ^ s) b) = y)
     (i j : Fin s) :
@@ -89,7 +95,7 @@ theorem matrixUnitOfPow_eq_y_pow_mul_cornerIdempotentOfPow
   convert Matrix.weightedShift_pow_single_zero_mul_inv_pow s
     (y : SymbolAlgebra d (ζ ^ s) c b) (Units.map f.toMonoidHom u) hu' i j using 1; simp
 
-/-- On the selected idempotent, `x ^ d` has the eigenvalue `c`. -/
+/-- On the selected idempotent, $`x^d` has the eigenvalue {lean}`c`. -/
 theorem x_pow_mul_cornerIdempotentOfPow :
     (x : SymbolAlgebra (d * s) ζ (c ^ s) b) ^ d * cornerIdempotentOfPow d s hζ hc hb =
       c • cornerIdempotentOfPow d s hζ hc hb := by
@@ -165,7 +171,7 @@ theorem cornerAlgEquivOfPow_compress_x :
   rw [cornerAlgEquivOfPow_compress]
   simp
 
-/-- The compressed `s`-th power of the second generator is the smaller second generator. -/
+/-- The compressed {lean}`s`-th power of the second generator is the smaller second generator. -/
 @[simp]
 theorem cornerAlgEquivOfPow_compress_y_pow :
     cornerAlgEquivOfPow d s hζ hc hb
@@ -182,7 +188,7 @@ theorem cornerIdempotentOfPow_commute_x :
   rw [single_mul_diagonal, diagonal_mul_single]
   simp
 
-/-- The selected idempotent commutes with the `s`-th power of the second generator. -/
+/-- The selected idempotent commutes with the {lean}`s`-th power of the second generator. -/
 theorem cornerIdempotentOfPow_commute_y_pow :
     Commute (cornerIdempotentOfPow d s hζ hc hb) (y ^ s) := by
   apply (algEquivMatrixOfPow d s hζ hc hb).injective
@@ -191,20 +197,20 @@ theorem cornerIdempotentOfPow_commute_y_pow :
   rw [single_mul_diagonal, diagonal_mul_single]
   simp
 
-/-- The ambient image of the first corner generator is `e * x`. -/
+/-- The ambient image of the first corner generator is $`e \cdot x`. -/
 theorem val_compress_x :
     ((isIdempotentElem_cornerIdempotentOfPow d s hζ hc hb).compress x).val =
       cornerIdempotentOfPow d s hζ hc hb * x :=
   IsIdempotentElem.val_compress_of_commute _ (cornerIdempotentOfPow_commute_x d s hζ hc hb)
 
-/-- The ambient image of the second corner generator is `e * y ^ s`. -/
+/-- The ambient image of the second corner generator is $`e \cdot y^s`. -/
 theorem val_compress_y_pow :
     ((isIdempotentElem_cornerIdempotentOfPow d s hζ hc hb).compress (y ^ s)).val =
       cornerIdempotentOfPow d s hζ hc hb * y ^ s :=
   IsIdempotentElem.val_compress_of_commute _ (cornerIdempotentOfPow_commute_y_pow d s hζ hc hb)
 
 
-/-- The selected corner has dimension `d ^ 2`. -/
+/-- The selected corner has dimension $`d^2`. -/
 theorem finrank_cornerOfPow :
     Module.finrank F (isIdempotentElem_cornerIdempotentOfPow d s hζ hc hb).Corner = d ^ 2 := by
   rw [(cornerAlgEquivOfPow d s hζ hc hb).toLinearEquiv.finrank_eq]
@@ -212,14 +218,14 @@ theorem finrank_cornerOfPow :
   rw [← pow_mul, Nat.mul_comm s d]
   exact hζ.pow_eq_one
 
-/-- The first generator of the corner has `d`-th power equal to its scalar `c`. -/
+/-- The first generator of the corner has {lean}`d`-th power equal to its scalar {lean}`c`. -/
 theorem compress_x_pow :
     ((isIdempotentElem_cornerIdempotentOfPow d s hζ hc hb).compress x) ^ d =
       algebraMap F _ c := by
   apply (cornerAlgEquivOfPow d s hζ hc hb).injective
   simp
 
-/-- The second generator of the corner has `d`-th power equal to its scalar `b`. -/
+/-- The second generator of the corner has {lean}`d`-th power equal to its scalar {lean}`b`. -/
 theorem compress_y_pow_pow :
     ((isIdempotentElem_cornerIdempotentOfPow d s hζ hc hb).compress (y ^ s)) ^ d =
       algebraMap F _ b := by

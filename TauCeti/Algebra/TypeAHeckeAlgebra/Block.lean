@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.TypeAHeckeAlgebra.CosetBasis
 import Mathlib.LinearAlgebra.TensorProduct.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Disjoint blocks embed in the Hecke tower
@@ -16,10 +19,11 @@ proves that it is injective over every commutative coefficient ring and at every
 Thus the two coefficient algebras embed as their tensor product, including at singular
 parameters, as required for induction from disjoint blocks.
 
-The proof reuses `cosetEquiv` and `shift_cosetRep` from the coset-basis construction. The coset
-representatives for the second block become the representatives with indices shifted by the
-size of the first block, so uniqueness of the larger stage's coset coordinates recovers every
-tensor coefficient.
+The proof reuses {forward_lean (ns := TauCeti.InfiniteTypeAHeckeAlgebra)}`cosetEquiv` and
+{name (full := TauCeti.InfiniteTypeAHeckeAlgebra.shift_cosetRep)}`shift_cosetRep` from the
+coset-basis construction. The coset representatives for the second block become the representatives
+with indices shifted by the size of the first block, so uniqueness of the larger stage's coset
+coordinates recovers every tensor coefficient.
 -/
 
 public section

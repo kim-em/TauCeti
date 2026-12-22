@@ -13,16 +13,17 @@ set_option doc.verso true
 
 /-! # Sign variations of a polynomial list change only at zeros
 
-Over a real closed field the sign variations `TauCeti.Sturm.signVariationsAt cs x` of a list of
-polynomials are constant on every interval on which no nonzero entry vanishes, so they change only
-at the finitely many zeros of the entries. At a point $`r` the change splits into the jump
-$`V(r^-) - V(r)` from the left-hand variations `TauCeti.Sturm.signVariationsLeft cs r` to the
-variations at $`r`, and the jump $`V(r) - V(r^+)` from those to the right-hand variations
-`TauCeti.Sturm.signVariationsRight cs r`. This file sums these jumps: for $`a \le b` and every
-finite set $`S` containing the roots in $`[a, b]` of the entries ({name}`Polynomial.roots`, so the
-zero polynomial has none), $`V(a) - V(b)` is the sum of the right jumps $`V(r) - V(r^+)` over
-$`r \in S \cap [a, b)` plus the sum of the left jumps $`V(r^-) - V(r)` over $`r \in S \cap (a, b]`,
-and similarly on half-lines with the variations at $`\pm\infty`.
+Over a real closed field the sign variations $`V(x)` ({name}`TauCeti.Sturm.signVariationsAt` of
+$`cs` at $`x`) of a list $`cs` of polynomials are constant on every interval on which no nonzero
+entry vanishes, so they change only at the finitely many zeros of the entries. At a point $`r` the
+change splits into the jump $`V(r^-) - V(r)` from the left-hand variations
+{name}`TauCeti.Sturm.signVariationsLeft` (of $`cs` at $`r`) to the variations at $`r`, and the jump
+$`V(r) - V(r^+)` from those to the right-hand variations {name}`TauCeti.Sturm.signVariationsRight`
+(of $`cs` at $`r`). This file sums these jumps: for $`a \le b` and every finite set $`S` containing
+the roots in $`[a, b]` of the entries ({name}`Polynomial.roots`, so the zero polynomial has none),
+$`V(a) - V(b)` is the sum of the right jumps $`V(r) - V(r^+)` over $`r \in S \cap [a, b)` plus the
+sum of the left jumps $`V(r^-) - V(r)` over $`r \in S \cap (a, b]`, and similarly on half-lines with
+the variations at $`\pm\infty`.
 
 Nothing is assumed of the list: it may contain zero polynomials, and its entries need not form
 a Sturm chain. The decomposition reduces a count of sign variations along an interval to the

@@ -10,20 +10,22 @@ public import TauCeti.Algebra.TypeAHeckeAlgebra.Seminormal.Reverse
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Seminormal.PathIdeal
 public import Mathlib.LinearAlgebra.Matrix.Rank
 
+set_option doc.verso true
+
 /-!
 # Continuous right path projections on the regular Hecke carrier
 
 Inversion of permutation indices conjugates a left path projection into right multiplication
 by the same path idempotent. These right projections are symmetric, form a complete orthogonal
-family, commute with the left regular generators, and vary continuously for all positive `Q`,
-including `Q = 1`. Their ranges are the PBW coordinate images of the simple left ideals `H e_t`.
+family, commute with the left regular generators, and vary continuously for all positive $`Q`,
+including $`Q = 1`. Their ranges are the PBW coordinate images of the simple left ideals $`H e_t`.
 They select the simple rest modules needed in the regular shuffle representation.
 
 ## References
 
-* A. Mathas, *Seminormal forms and Gram determinants for cellular algebras*,
+* A. Mathas, _Seminormal forms and Gram determinants for cellular algebras_,
   J. Reine Angew. Math. 619 (2008), 141–173, Section 3.
-* H. Wenzl, *Hecke algebras of type A and subfactors*, Invent. Math. 92 (1988),
+* H. Wenzl, _Hecke algebras of type A and subfactors_, Invent. Math. 92 (1988),
   349–383, Section 2.
 -/
 
@@ -130,7 +132,7 @@ theorem commute_regularRightPathProjector_heckeLeftMatrix (Q : ℝ)
   rw [he] at h
   exact h
 
-/-- The range of the right projection is precisely the PBW coordinate image of `H e_t`. -/
+/-- The range of the right projection is precisely the PBW coordinate image of $`H e_t`. -/
 theorem mem_range_regularRightPathProjector_iff (q : ℝˣ) (hq : 0 < (q : ℝ))
     (hn : ∀ d : ℕ, 0 < d → d ≤ n + 1 → additiveContent ((q : ℝ) ^ 2) d ≠ 0)
     (t : Σ μ : (n + 1).Partition, StandardYoungTableau (YoungDiagram.ofPartition μ))

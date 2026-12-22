@@ -8,14 +8,18 @@ module
 public import Mathlib.Algebra.Ring.Subring.Defs
 public import Mathlib.Algebra.SkewMonoidAlgebra.Basic
 
+set_option doc.verso true
+
 /-!
 # Skew subrings of a skew monoid algebra
 
-Let a monoid `G` act on a ring `k` by ring endomorphisms, let `H` be a submonoid of `G` and `A`
-a subring of `k` stable under `H`. The elements of `SkewMonoidAlgebra k G` supported in `H`
-with all coefficients in `A` form a subring `SkewMonoidAlgebra.skewSubring A H hA`, the copy of
-`A ⋊ H` inside `k ⋊ G`: the twisted product `single g a * single h b = single (g * h) (a * g • b)`
-stays in it because `g • b ∈ A` for `g ∈ H`.
+Let a monoid $`G` act on a ring $`k` by ring endomorphisms, let $`H` be a submonoid of $`G` and $`A`
+a subring of $`k` stable under $`H`. The elements of {name}`SkewMonoidAlgebra` over $`k` and $`G`
+supported in $`H` with all coefficients in $`A` form a subring
+{forward}`SkewMonoidAlgebra.skewSubring`, the copy of $`A \rtimes H` inside $`k \rtimes G`: the
+twisted product
+$`\operatorname{single}(g, a) \cdot \operatorname{single}(h, b) = \operatorname{single}(g h, a (g \cdot b))`
+stays in it because $`g \cdot b \in A` for $`g \in H`.
 
 For difference operators with rational coefficients this cuts out the operators built from a
 prescribed group of affine substitutions with coefficients in a prescribed localization of the
@@ -29,8 +33,8 @@ namespace SkewMonoidAlgebra
 variable {k G : Type*} [Ring k] [Monoid G] [MulSemiringAction G k]
 
 omit [MulSemiringAction G k] in
-/-- The element `single g a` with `g ∈ H` and `a ∈ A` is supported in `H` with all coefficients
-in `A`. -/
+/-- The element {lean}`single g a` with $`g \in H` and $`a \in A` is supported in {lean}`H` with all
+coefficients in {lean}`A`. -/
 private theorem single_mem_skewSubring_carrier {A : Subring k} {H : Submonoid G} {g : G} {a : k}
     (hg : g ∈ H) (ha : a ∈ A) :
     (∀ g', (single g a).coeff g' ∈ A) ∧ ∀ g', (single g a).coeff g' ≠ 0 → g' ∈ H := by
@@ -44,8 +48,9 @@ private theorem single_mem_skewSubring_carrier {A : Subring k} {H : Submonoid G}
     · exact h ▸ hg
     · exact absurd rfl hg'
 
-/-- The elements of `SkewMonoidAlgebra k G` supported in the submonoid `H` with all coefficients
-in the subring `A`, for `A` stable under `H`: the copy of `A ⋊ H` inside `k ⋊ G`. -/
+/-- The elements of {lean}`SkewMonoidAlgebra k G` supported in the submonoid {lean}`H` with all
+coefficients in the subring {lean}`A`, for {lean}`A` stable under {lean}`H`: the copy of
+$`A \rtimes H` inside $`k \rtimes G`. -/
 def skewSubring (A : Subring k) (H : Submonoid G) (hA : ∀ g ∈ H, ∀ a ∈ A, g • a ∈ A) :
     Subring (SkewMonoidAlgebra k G) where
   carrier := {D | (∀ g, D.coeff g ∈ A) ∧ ∀ g, D.coeff g ≠ 0 → g ∈ H}
@@ -85,14 +90,15 @@ def skewSubring (A : Subring k) (H : Submonoid G) (hA : ∀ g ∈ H, ∀ a ∈ A
 
 variable {A : Subring k} {H : Submonoid G} {hA : ∀ g ∈ H, ∀ a ∈ A, g • a ∈ A}
 
-/-- An element lies in the skew subring of `A` and `H` exactly when all its coefficients lie in
-`A` and it is supported in `H`. -/
+/-- An element lies in the skew subring of {lean}`A` and {lean}`H` exactly when all its coefficients
+lie in {lean}`A` and it is supported in {lean}`H`. -/
 @[simp]
 theorem mem_skewSubring {D : SkewMonoidAlgebra k G} :
     D ∈ skewSubring A H hA ↔ (∀ g, D.coeff g ∈ A) ∧ ∀ g, D.coeff g ≠ 0 → g ∈ H :=
   Iff.rfl
 
-/-- The element `single g a` with `g ∈ H` and `a ∈ A` lies in the skew subring of `A` and `H`. -/
+/-- The element {lean}`single g a` with $`g \in H` and $`a \in A` lies in the skew subring of
+{lean}`A` and {lean}`H`. -/
 theorem single_mem_skewSubring {g : G} {a : k} (hg : g ∈ H) (ha : a ∈ A) :
     single g a ∈ skewSubring A H hA :=
   single_mem_skewSubring_carrier hg ha

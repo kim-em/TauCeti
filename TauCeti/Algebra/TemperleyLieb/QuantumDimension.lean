@@ -9,22 +9,25 @@ public import TauCeti.Algebra.TemperleyLieb.JonesWenzl
 public import TauCeti.Algebra.TemperleyLieb.MarkovTrace
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # Quantum dimensions of Jones–Wenzl projections
 
-Every unnormalized Markov trace takes the value `qInt R δ (n + 1)` on the Jones–Wenzl
-projection on `n` strands, whenever `[1], …, [n]` are units. In particular the next quantum
-integer may vanish: this is the quantum-dimension calculation used to detect negligible
-projections. The result also applies to any normalized element annihilated by the generators,
-by uniqueness of the projection, and specializes to the spin-model trace `markovTrace`.
+Every unnormalized Markov trace takes the value $`\operatorname{qInt}(R, \delta, n + 1)` on the
+Jones–Wenzl projection on $`n` strands, whenever $`[1], \ldots, [n]` are units. In particular the
+next quantum integer may vanish: this is the quantum-dimension calculation used to detect negligible
+projections. The result also applies to any normalized element annihilated by the generators, by
+uniqueness of the projection, and specializes to the spin-model trace
+{name}`TauCeti.TemperleyLieb.markovTrace`.
 
 ## References
 
-* H. Wenzl, *On sequences of projections*, C. R. Math. Rep. Acad. Sci. Canada 9 (1987), 5–9.
+* H. Wenzl, _On sequences of projections_, C. R. Math. Rep. Acad. Sci. Canada 9 (1987), 5–9.
 * L. H. Kauffman and S. L. Lins, *Temperley–Lieb Recoupling Theory and Invariants of
   3-Manifolds*, Annals of Mathematics Studies 134, Princeton University Press, 1994.
 
-The calculation uses `TauCeti.TemperleyLieb.jonesWenzl_add_two` and its idempotence theorem.
+The calculation uses {name}`TauCeti.TemperleyLieb.jonesWenzl_add_two` and its idempotence theorem.
 -/
 
 public section
@@ -36,8 +39,8 @@ variable {R : Type*} [CommRing R] {δ : R}
 
 namespace IsMarkovTrace
 
-/-- Every Markov trace takes the value `[n + 1]` on the Jones–Wenzl projection on `n`
-strands, provided `[1], …, [n]` are units. No assumption on `[n + 1]` is needed. -/
+/-- Every Markov trace takes the value $`[n + 1]` on the Jones–Wenzl projection on {lean}`n`
+strands, provided $`[1], \ldots, [n]` are units. No assumption on $`[n + 1]` is needed. -/
 @[simp]
 theorem map_jonesWenzl (htr : IsMarkovTrace R δ tr) :
     ∀ n, (∀ k ∈ Finset.Icc 1 n, IsUnit (qInt R δ k)) →
@@ -54,7 +57,7 @@ theorem map_jonesWenzl (htr : IsMarkovTrace R δ tr) :
     linear_combination -(qInt R δ (m + 1)) *
       Ring.inverse_mul_cancel _ (h (m + 2) (by simp))
 
-/-- The quantum-dimension formula for any element of augmentation `1` annihilated on the
+/-- The quantum-dimension formula for any element of augmentation $`1` annihilated on the
 left by the generators. One-sided annihilation already characterizes the Jones–Wenzl projection.
 -/
 theorem apply_jonesWenzl (htr : IsMarkovTrace R δ tr) {n : ℕ}

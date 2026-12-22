@@ -8,26 +8,27 @@ module
 public import TauCeti.Algebra.Vertex.Derivative
 public import Mathlib.Algebra.BigOperators.Finprod
 
+set_option doc.verso true
+
 /-!
 # Normal ordering of fields
 
 The normal-ordered product places negative modes of the first field on the left and
-nonnegative modes on the right. For fields `A` and `B`, its normalized coefficients are
+nonnegative modes on the right. For fields $`A` and $`B`, its normalized coefficients are
 
-`(:AB:)[[n]] v = ∑ᶠ i : ℕ, A[[-i-1]] (B[[n+i]] v) +
-                 ∑ᶠ i : ℕ, B[[n-i-1]] (A[[i]] v)`.
+$$`{:}AB{:}_{[n]}\, v = \sum_{i \in \mathbb{N}} A_{[-i-1]} \bigl(B_{[n+i]}\, v\bigr) + \sum_{i \in \mathbb{N}} B_{[n-i-1]} \bigl(A_{[i]}\, v\bigr).`
 
 Both sums are finite on each vector, though generally not finite as sums of endomorphisms.
 We prove that these coefficients again define a field, without assuming mutual locality, and that
-formal differentiation is a derivation of normal ordering (`VertexOperator.derivative_normalOrder`).
+formal differentiation is a derivation of normal ordering ({forward}`VertexOperator.derivative_normalOrder`).
 This is the binary operation needed to form quadratic current fields.
 
 ## References
 
-* V. Kac, *Vertex Algebras for Beginners*, 2nd ed., §2.3, for normal ordering.
-* E. Frenkel, D. Ben-Zvi, *Vertex Algebras and Algebraic Curves*, 2nd ed., §2.4.
+* V. Kac, _Vertex Algebras for Beginners_, 2nd ed., §2.3, for normal ordering.
+* E. Frenkel, D. Ben-Zvi, _Vertex Algebras and Algebraic Curves_, 2nd ed., §2.4.
 * The identity-field law adapts the vacuum-collapse argument from Popov and Rastelli's
-  Lean_VOA `VOA/Modules/Translation.lean`, revision
+  [Lean\_VOA](https://github.com/Fedor-Popov/Lean_VOA), VOA/Modules/Translation.lean, revision
   faedf8eb9e3fe275d3ac09e645aac694e496e965.
 -/
 
@@ -93,8 +94,8 @@ private theorem normalOrder_sums_smul (r : R) (A B : VertexOperator R V) (n : �
   rw [← smul_finsum' r (finite_support_normalOrder_left A B n v),
     ← smul_finsum' r (finite_support_normalOrder_right A B n v), smul_add]
 
-/-- The normalized coefficient of the normal-ordered product. The sums are finite on each
-vector, with negative modes of `A` on the left and nonnegative modes of `A` on the right. -/
+/-- The normalized coefficient of the normal-ordered product. The sums are finite on each vector,
+with negative modes of {lean}`A` on the left and nonnegative modes of {lean}`A` on the right. -/
 def normalOrderCoeff (A B : VertexOperator R V) (n : ℤ) : Module.End R V where
   toFun v := (∑ᶠ i : ℕ, (A[[-(i : ℤ) - 1]]) ((B[[n + i]]) v)) +
     ∑ᶠ i : ℕ, (B[[n - i - 1]]) ((A[[(i : ℤ)]]) v)
@@ -110,8 +111,9 @@ theorem normalOrderCoeff_apply (A B : VertexOperator R V) (n : ℤ) (v : V) :
       (∑ᶠ i : ℕ, (A[[-(i : ℤ) - 1]]) ((B[[n + i]]) v)) +
         ∑ᶠ i : ℕ, (B[[n - i - 1]]) ((A[[(i : ℤ)]]) v) := (rfl)
 
-/-- Cutoffs for `B` on `v` and for `A` on `v` turn normal ordering into two explicit finite
-sums. The first cutoff controls `B[[n+i]] v`; the second controls `A[[i]] v`. -/
+/-- Cutoffs for {lean}`B` on {lean}`v` and for {lean}`A` on {lean}`v` turn normal ordering into two
+explicit finite sums. The first cutoff controls {lean}`fun i : ℕ ↦ (B[[n + i]]) v`; the second
+controls {lean}`fun i : ℕ ↦ (A[[(i : ℤ)]]) v`. -/
 theorem normalOrderCoeff_eq_sum (A B : VertexOperator R V) (n : ℤ) (v : V)
     {P Q : ℕ} (hP : ∀ i : ℕ, P ≤ i → (B[[n + i]]) v = 0)
     (hQ : ∀ i : ℕ, Q ≤ i → (A[[(i : ℤ)]]) v = 0) :
@@ -300,7 +302,7 @@ theorem normalOrder_sum_right {ι : Type*} (A : VertexOperator R V) (s : Finset 
   map_sum (normalOrderₗ A) B s
 
 /-- Formal differentiation is a derivation of normal ordering:
-`∂(:AB:) = :(∂A)B: + :A(∂B):`. -/
+$`\partial(:AB:) = :(\partial A)B: + :A(\partial B):`. -/
 theorem derivative_normalOrder (A B : VertexOperator R V) :
     derivative (normalOrder A B) =
       normalOrder (derivative A) B + normalOrder A (derivative B) := by

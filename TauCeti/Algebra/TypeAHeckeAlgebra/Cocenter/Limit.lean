@@ -7,35 +7,39 @@ module
 
 public import Mathlib.Topology.Algebra.Monoid
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Cocenter.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of block-multiplicative traces on the finite Hecke algebras
 
-The elements `ζ_λ` (`TauCeti.InfiniteTypeAHeckeAlgebra.cycleBlock`), for `λ` a partition of `n`,
-span the cocenter of the Hecke algebra `Hₙ` on `n` strands. So every `x : Hₙ` is congruent modulo
-commutators to a combination `∑ λ, c λ • ζ_λ`, with coefficients that do not depend on any trace
-(`TauCeti.TypeAHeckeAlgebra.exists_sub_sum_mem_commutatorSubmodule`, in
-`TauCeti.Algebra.TypeAHeckeAlgebra.Cocenter.Basic`). A trace `τ` then takes the value
-`∑ λ, c λ • τ ζ_λ` on `x`.
+The elements $`\zeta_\lambda` ({name}`TauCeti.InfiniteTypeAHeckeAlgebra.cycleBlock`), for $`\lambda`
+a partition of $`n`, span the cocenter of the Hecke algebra $`H_n` on $`n` strands. So every
+$`x : H_n` is congruent modulo commutators to a combination
+$`\sum_\lambda c(\lambda) \cdot \zeta_\lambda`, with coefficients that do not depend on any trace
+({name}`TauCeti.TypeAHeckeAlgebra.exists_sub_sum_mem_commutatorSubmodule`, in
+{module}`TauCeti.Algebra.TypeAHeckeAlgebra.Cocenter.Basic`). A trace $`\tau` then takes the value
+$`\sum_\lambda c(\lambda) \cdot \tau(\zeta_\lambda)` on $`x`.
 
-For a family of traces multiplicative on disjoint blocks of strands, the value on `ζ_λ` is the
-product of the values on the cycle words `ζ_(λᵢ)`. Hence convergence on the cycle words implies
-convergence everywhere: if block-multiplicative traces `φ a` on the finite Hecke algebras have cycle
-values tending to those of a block-multiplicative trace `ψ`, then `φ a x` tends to `ψ x` for every
-`x` on any number of strands
-(`TauCeti.TypeAHeckeAlgebra.tendsto_apply_of_tendsto_cycleWord`). This is the topological form of
-`TauCeti.TypeAHeckeAlgebra.trace_eq_of_cycleWord_values`, which is its case of a constant family.
-It lets a trace be approximated by traces of finite models whose cycle values are only
-asymptotically correct, as for truncations of infinite product models.
+For a family of traces multiplicative on disjoint blocks of strands, the value on $`\zeta_\lambda`
+is the product of the values on the cycle words $`\zeta_{\lambda_i}`. Hence convergence on the cycle
+words implies convergence everywhere: if block-multiplicative traces $`\varphi a` on the finite
+Hecke algebras have cycle values tending to those of a block-multiplicative trace $`\psi`, then
+$`\varphi a x` tends to $`\psi x` for every $`x` on any number of strands
+({forward}`TauCeti.TypeAHeckeAlgebra.tendsto_apply_of_tendsto_cycleWord`). This is the topological
+form of {name}`TauCeti.TypeAHeckeAlgebra.trace_eq_of_cycleWord_values`, which is its case of a
+constant family. It lets a trace be approximated by traces of finite models whose cycle values are
+only asymptotically correct, as for truncations of infinite product models.
 
 ## Main results
 
-* `TauCeti.TypeAHeckeAlgebra.tendsto_apply_of_tendsto_cycleWord`: convergence of
+* {forward}`TauCeti.TypeAHeckeAlgebra.tendsto_apply_of_tendsto_cycleWord`: convergence of
   block-multiplicative traces on the cycle words implies convergence on every element.
 
 ## References
 
-* Yu. A. Neretin, *Some remarks on traces on the infinite-dimensional Iwahori–Hecke algebra*,
+* Yu. A. Neretin, _Some remarks on traces on the infinite-dimensional Iwahori–Hecke algebra_,
   arXiv:2101.02133, §§1.6–1.7, for the comparison of traces through their cycle values.
 -/
 
@@ -49,11 +53,12 @@ open InfiniteTypeAHeckeAlgebra (cycleBlock cycleBlock_mem_stage)
 
 variable {R : Type*} [CommRing R] {q : Rˣ}
 
-/-- **Convergence of block-multiplicative traces is detected on the cycle words.** Let `φ a` be
+/-- *Convergence of block-multiplicative traces is detected on the cycle words.* Let $`\varphi a` be
 families of trace functionals on the finite Hecke algebras, multiplicative along the block maps
-`(x, y) ↦ castAdd x * natAdd y`, and let `ψ` be another such family. If the value of `φ a` on every
-cycle word `ζₘ` tends to that of `ψ`, then `φ a x` tends to `ψ x` for every element `x` of the
-Hecke algebra on any number of strands. -/
+$`(x, y) \mapsto \operatorname{castAdd}(x) \cdot \operatorname{natAdd}(y)`, and let {lean}`ψ` be
+another such family. If the value of $`\varphi a` on every cycle word $`\zeta_m` tends to that of
+{lean}`ψ`, then $`\varphi a x` tends to $`\psi x` for every element {lean}`x` of the Hecke algebra
+on any number of strands. -/
 theorem tendsto_apply_of_tendsto_cycleWord [TopologicalSpace R] [IsTopologicalRing R] {α : Type*}
     {l : Filter α} {φ : α → ∀ n, TypeAHeckeAlgebra R q n →ₗ[R] R}
     {ψ : ∀ n, TypeAHeckeAlgebra R q n →ₗ[R] R}

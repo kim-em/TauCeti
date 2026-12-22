@@ -14,80 +14,103 @@ import TauCeti.Analysis.Complex.Sqrt
 import TauCeti.LinearAlgebra.CliffordAlgebra.Functoriality
 import TauCeti.LinearAlgebra.CliffordAlgebra.Grading
 import TauCeti.LinearAlgebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Jones quotient at `δ = √2` as an even Clifford algebra
+# The Jones quotient at $`\delta = \sqrt{2}` as an even Clifford algebra
 
-Building on the surjective star-compatible comparison homomorphism
-`F_m = evenCliffordHom m : TemperleyLieb ℂ (√2 : ℂ) m →ₐ[ℂ] EvenClifford m` from
-`TauCeti.Algebra.TemperleyLieb.EvenClifford.Basic`, this file equips the even complex Clifford
-tower `Cl_m⁰` with coordinate inclusions, identifies the Markov trace at `δ = √2` with `(√2) ^ m`
-times `s_m = CliffordAlgebra.scalarTrace (cliffordForm m)`, establishes positivity of the Markov
-Hermitian form at `δ = √2`, and identifies the `m`-strand Temperley–Lieb trace-radical quotient
-(the Jones quotient at index `δ² = 2`) with `EvenClifford m`.
+Building on the surjective star-compatible comparison homomorphism $`F_m`, that is
+{forward_lean (ns := TauCeti.TemperleyLieb)}`(evenCliffordHom m : TemperleyLieb ℂ (√2 : ℂ) m →ₐ[ℂ] EvenClifford m)`
+from {module}`TauCeti.Algebra.TemperleyLieb.EvenClifford.Basic`, this file equips the even complex
+Clifford tower $`\operatorname{Cl}_m^0` with coordinate inclusions, identifies the Markov trace at
+$`\delta = \sqrt{2}` with $`(\sqrt{2})^m` times $`s_m`, that is
+{forward_lean (ns := TauCeti.TemperleyLieb)}`CliffordAlgebra.scalarTrace (cliffordForm m)`,
+establishes positivity of the Markov Hermitian form at $`\delta = \sqrt{2}`, and identifies the
+$`m`-strand Temperley–Lieb trace-radical quotient (the Jones quotient at index $`\delta^2 = 2`) with
+{forward_lean (ns := TauCeti.TemperleyLieb.IsMarkovTrace)}`EvenClifford m`.
 
-* **Coordinate inclusions and Markov trace identity**: extending `ℂ^m → ℂ^(m + 1)` by zero induces
-  injective algebra maps `cliffordIncl m` and `evenCliffordIncl m` that intertwine `strandIncl` and
-  `cliffordAdjoint`, preserve `CliffordAlgebra.scalarTrace`, and send
-  `cliffordIncl (n + 1) a * cliffordProjection (n + 2) (Fin.last n)` to
-  `2⁻¹ • cliffordIncl (n + 1) a` plus a term ending in the orthogonal generator `c_{n + 1}`, whose
-  scalar part vanishes by `CliffordAlgebra.scalarTrace_map_mul_ι_eq_zero`. Hence
-  `evenCliffordTrace m x = (√2) ^ m * s_m (F_m x)` satisfies `IsMarkovTrace`, and Markov uniqueness
-  identifies every Markov trace at `√2` with it.
-* **Positivity and the trace radical**: Parseval positivity and faithfulness of `s_m (a† * a)` show
-  that at `δ = √2` the Markov Hermitian form `tr m (star x * x)` is positive semidefinite (the
-  `m = 4` discrete-series point `2 cos (π / 4)` of Jones's positivity theorem), and nondegeneracy of
-  the scalar-trace pairing on `EvenClifford m` identifies both the Hermitian null space and
-  `(tr m).traceRadical` with `RingHom.ker (evenCliffordHom m)`.
-* **Jones quotient equivalence and three-strand Jones–Wenzl vanishing**: passing to the quotient
-  yields `IsMarkovTrace.quotientEvenCliffordEquiv` of complex dimension `2 ^ (m - 1)` intertwining
-  `quotientStrandIncl` and `quotientTrace`. In particular, at three strands (`dim TL_3 = 5`,
-  `dim Cl_3⁰ = 4`), `evenCliffordHom 3` annihilates the negligible Jones–Wenzl projection
-  `jonesWenzl (√2 : ℂ) 3`.
+* *Coordinate inclusions and Markov trace identity*: extending
+  $`\mathbb{C}^m \to \mathbb{C}^{m + 1}` by zero induces injective algebra maps
+  {forward_lean (ns := TauCeti.TemperleyLieb.IsMarkovTrace)}`cliffordIncl m` and
+  {forward_lean (ns := TauCeti.TemperleyLieb.IsMarkovTrace)}`evenCliffordIncl m` that intertwine
+  {name (full := TauCeti.TemperleyLieb.strandIncl)}`strandIncl` and
+  {forward_lean (ns := TauCeti.TemperleyLieb.IsMarkovTrace)}`cliffordAdjoint`, preserve
+  {name}`CliffordAlgebra.scalarTrace`, and send
+  {forward_lean (ns := TauCeti.TemperleyLieb.IsMarkovTrace)}`cliffordIncl (n + 1) a * cliffordProjection (n + 2) (Fin.last n)`
+  to $`2^{-1} \cdot \operatorname{cliffordIncl}(n + 1, a)` plus a term ending in the orthogonal
+  generator $`c_{n + 1}`, whose scalar part vanishes by
+  {name}`CliffordAlgebra.scalarTrace_map_mul_ι_eq_zero`. Hence
+  $`\operatorname{evenCliffordTrace}(m, x) = (\sqrt{2})^m \cdot s_m(F_m(x))` satisfies
+  {forward_lean (ns := TauCeti.TemperleyLieb.IsMarkovTrace)}`IsMarkovTrace`, and Markov uniqueness
+  identifies every Markov trace at $`\sqrt{2}` with it.
+* *Positivity and the trace radical*: Parseval positivity and faithfulness of
+  $`s_m(a^\dagger \cdot a)` show that at $`\delta = \sqrt{2}` the Markov Hermitian form
+  $`\operatorname{tr}(m, \operatorname{star}(x) \cdot x)` is positive semidefinite (the $`m = 4`
+  discrete-series point $`2 \cos (\pi / 4)` of Jones's positivity theorem), and nondegeneracy of the
+  scalar-trace pairing on {forward_lean (ns := TauCeti.TemperleyLieb.IsMarkovTrace)}`EvenClifford m`
+  identifies both the Hermitian null space and {name}`LinearMap.traceRadical` of
+  $`\operatorname{tr}(m)` with $`\ker(\operatorname{evenCliffordHom}(m))`.
+* *Jones quotient equivalence and three-strand Jones–Wenzl vanishing*: passing to the quotient
+  yields
+  {forward (full := TauCeti.TemperleyLieb.IsMarkovTrace.quotientEvenCliffordEquiv)}`IsMarkovTrace.quotientEvenCliffordEquiv`
+  of complex dimension $`2^{m - 1}` intertwining
+  {name (full := TauCeti.TemperleyLieb.IsMarkovTrace.quotientStrandIncl)}`quotientStrandIncl` and
+  {name (full := LinearMap.quotientTrace)}`quotientTrace`. In particular, at three strands
+  ($`\dim \operatorname{TL}_3 = 5`, $`\dim \operatorname{Cl}_3^0 = 4`),
+  {forward_lean (ns := TauCeti.TemperleyLieb.IsMarkovTrace)}`evenCliffordHom 3` annihilates the
+  negligible Jones–Wenzl projection
+  {forward_lean (ns := TauCeti.TemperleyLieb.IsMarkovTrace)}`jonesWenzl (√2 : ℂ) 3`.
 
 ## Main definitions
 
-* `TauCeti.TemperleyLieb.cliffordExtendIsometry`, `TauCeti.TemperleyLieb.cliffordIncl`, and
-  `TauCeti.TemperleyLieb.evenCliffordIncl`: the coordinate inclusions extending `Fin m → ℂ` by zero.
-* `TauCeti.TemperleyLieb.evenCliffordTrace`: the unnormalized Markov trace at `√2` induced by
-  `CliffordAlgebra.scalarTrace`.
-* `TauCeti.TemperleyLieb.IsMarkovTrace.quotientEvenCliffordEquiv`: the algebra isomorphism between
-  the `m`-strand Temperley–Lieb trace quotient at `√2` and `EvenClifford m`.
+* {forward}`TauCeti.TemperleyLieb.cliffordExtendIsometry`,
+  {forward}`TauCeti.TemperleyLieb.cliffordIncl`, and
+  {forward}`TauCeti.TemperleyLieb.evenCliffordIncl`: the coordinate inclusions extending
+  {forward_lean}`Fin m → ℂ` by zero.
+* {forward}`TauCeti.TemperleyLieb.evenCliffordTrace`: the unnormalized Markov trace at $`\sqrt{2}`
+  induced by {name}`CliffordAlgebra.scalarTrace`.
+* {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.quotientEvenCliffordEquiv`: the algebra isomorphism
+  between the $`m`-strand Temperley–Lieb trace quotient at $`\sqrt{2}` and
+  {forward_lean (ns := TauCeti.TemperleyLieb.IsMarkovTrace)}`EvenClifford m`.
 
 ## Main results
 
-* `TauCeti.TemperleyLieb.cliffordIncl_injective`,
-  `TauCeti.TemperleyLieb.evenCliffordIncl_injective`, and
-  `TauCeti.TemperleyLieb.evenCliffordHom_strandIncl`: injectivity and tower compatibility of the
-  coordinate inclusions.
-* `TauCeti.TemperleyLieb.isMarkovTrace_evenCliffordTrace`,
-  `TauCeti.TemperleyLieb.IsMarkovTrace.apply_eq_mul_scalarTrace_evenCliffordHom`, and
-  `TauCeti.TemperleyLieb.markovTrace_eq_mul_scalarTrace_evenCliffordHom`: the Markov-trace formula
-  `tr m x = (√2) ^ m * scalarTrace (cliffordForm m) (evenCliffordHom m x)`.
-* `TauCeti.TemperleyLieb.IsMarkovTrace.map_star_mul_self_nonneg_sqrt_two` and
-  `TauCeti.TemperleyLieb.IsMarkovTrace.traceRadical_eq_ker_evenCliffordHom`: positivity of the
-  Markov Hermitian form at `δ = √2` and identification of the trace radical with
-  `RingHom.ker (evenCliffordHom m)`.
-* `TauCeti.TemperleyLieb.IsMarkovTrace.quotientEvenCliffordEquiv_quotientStrandIncl`,
-  `TauCeti.TemperleyLieb.IsMarkovTrace.quotientTrace_eq_mul_scalarTrace_quotientEvenCliffordEquiv`,
-  and `TauCeti.TemperleyLieb.IsMarkovTrace.finrank_quotient_traceRadical_sqrt_two`: tower, trace,
-  and dimension (`2 ^ (m - 1)`) properties of the Jones quotient equivalence.
-* `TauCeti.TemperleyLieb.exists_evenCliffordModel` and
-  `TauCeti.TemperleyLieb.evenCliffordHom_jonesWenzl_three`: packaged existence theorem for the even
-  Clifford model at `δ = √2` and vanishing of the three-strand Jones–Wenzl projection.
+* {forward}`TauCeti.TemperleyLieb.cliffordIncl_injective`,
+  {forward}`TauCeti.TemperleyLieb.evenCliffordIncl_injective`, and
+  {forward}`TauCeti.TemperleyLieb.evenCliffordHom_strandIncl`: injectivity and tower compatibility
+  of the coordinate inclusions.
+* {forward}`TauCeti.TemperleyLieb.isMarkovTrace_evenCliffordTrace`,
+  {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.apply_eq_mul_scalarTrace_evenCliffordHom`, and
+  {forward}`TauCeti.TemperleyLieb.markovTrace_eq_mul_scalarTrace_evenCliffordHom`: the Markov-trace
+  formula $`\operatorname{tr}(m, x) = (\sqrt{2})^m \cdot`
+  {forward_lean (ns := TauCeti.TemperleyLieb)}`CliffordAlgebra.scalarTrace (cliffordForm m) (evenCliffordHom m x)`.
+* {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.map_star_mul_self_nonneg_sqrt_two` and
+  {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.traceRadical_eq_ker_evenCliffordHom`: positivity of
+  the Markov Hermitian form at $`\delta = \sqrt{2}` and identification of the trace radical with
+  $`\ker(\operatorname{evenCliffordHom}(m))`.
+* {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.quotientEvenCliffordEquiv_quotientStrandIncl`,
+  {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.quotientTrace_eq_mul_scalarTrace_quotientEvenCliffordEquiv`,
+  and {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.finrank_quotient_traceRadical_sqrt_two`: tower,
+  trace, and dimension ($`2^{m - 1}`) properties of the Jones quotient equivalence.
+* {forward}`TauCeti.TemperleyLieb.exists_evenCliffordModel` and
+  {forward}`TauCeti.TemperleyLieb.evenCliffordHom_jonesWenzl_three`: packaged existence theorem for
+  the even Clifford model at $`\delta = \sqrt{2}` and vanishing of the three-strand Jones–Wenzl
+  projection.
 
 ## References
 
-* V. F. R. Jones, *Index for subfactors*, Invent. Math. 72 (1983), 1–25.
-* V. F. R. Jones, *A polynomial invariant for knots via von Neumann algebras*, Bull. Amer. Math.
+* V. F. R. Jones, _Index for subfactors_, Invent. Math. 72 (1983), 1–25.
+* V. F. R. Jones, _A polynomial invariant for knots via von Neumann algebras_, Bull. Amer. Math.
   Soc. 12 (1985), 103–111.
-* F. M. Goodman, P. de la Harpe and V. F. R. Jones, *Coxeter graphs and towers of algebras*,
+* F. M. Goodman, P. de la Harpe and V. F. R. Jones, _Coxeter graphs and towers of algebras_,
   MSRI Publications 14, Springer, 1989.
-* K. Iohara, G. I. Lehrer and R. B. Zhang, *The Jones quotients of the Temperley–Lieb algebras*,
+* K. Iohara, G. I. Lehrer and R. B. Zhang, _The Jones quotients of the Temperley–Lieb algebras_,
   arXiv:1702.08128, §5.3, Theorem 5.4 and §5.4, Proposition 5.5.
 * K. Iohara, G. I. Lehrer and R. B. Zhang, *Temperley–Lieb at roots of unity, a fusion category and
   the Jones quotient*, Math. Res. Lett. 26 (2019), no. 1, 121–158.
-* D. Penneys, *Unitary Quantum Symmetries Lite*, Chapter 4.
+* D. Penneys, _Unitary Quantum Symmetries Lite_, Chapter 4.
 -/
 
 public section
@@ -98,8 +121,8 @@ namespace TauCeti.TemperleyLieb
 
 /-! ### Coordinate inclusions and the Markov trace identity -/
 
-/-- Extending a coordinate vector `v : Fin m → ℂ` by `0` in the last coordinate gives a quadratic
-isometry `cliffordForm m →qᵢ cliffordForm (m + 1)`. -/
+/-- Extending a coordinate vector $`v` of type {lean}`Fin m → ℂ` by $`0` in the last coordinate
+gives a quadratic isometry {lean}`cliffordForm m →qᵢ cliffordForm (m + 1)`. -/
 noncomputable def cliffordExtendIsometry (m : ℕ) :
     cliffordForm m →qᵢ cliffordForm (m + 1) where
   toLinearMap :=
@@ -108,7 +131,8 @@ noncomputable def cliffordExtendIsometry (m : ℕ) :
   map_app' v := by
     simp [cliffordForm_apply, Fin.sum_univ_castSucc]
 
-/-- Evaluation of `cliffordExtendIsometry` as `Fin.snoc · 0`. -/
+/-- Evaluation of {name}`cliffordExtendIsometry` as
+{lean}`(Fin.snoc · 0 : (Fin m → ℂ) → Fin (m + 1) → ℂ)`. -/
 @[simp]
 theorem cliffordExtendIsometry_apply (m : ℕ) (v : Fin m → ℂ) :
     cliffordExtendIsometry m v = Fin.snoc v 0 := by
@@ -116,63 +140,66 @@ theorem cliffordExtendIsometry_apply (m : ℕ) (v : Fin m → ℂ) :
   simp [cliffordExtendIsometry]
 
 /-- The algebra inclusion
-`CliffordAlgebra (cliffordForm m) →ₐ[ℂ] CliffordAlgebra (cliffordForm (m + 1))` induced by
-extending `Fin m → ℂ` by zero. -/
+{lean}`CliffordAlgebra (cliffordForm m) →ₐ[ℂ] CliffordAlgebra (cliffordForm (m + 1))` induced by
+extending {lean}`Fin m → ℂ` by zero. -/
 noncomputable def cliffordIncl (m : ℕ) :
     CliffordAlgebra (cliffordForm m) →ₐ[ℂ] CliffordAlgebra (cliffordForm (m + 1)) :=
   CliffordAlgebra.map (cliffordExtendIsometry m)
 
-/-- Unfolding `cliffordIncl` as `CliffordAlgebra.map (cliffordExtendIsometry m)`. -/
+/-- Unfolding {name}`cliffordIncl` as {lean}`CliffordAlgebra.map (cliffordExtendIsometry m)`. -/
 theorem cliffordIncl_def (m : ℕ) :
     cliffordIncl m = CliffordAlgebra.map (cliffordExtendIsometry m) :=
   (rfl)
 
-/-- `cliffordIncl` acts on vectors by extending `Fin m → ℂ` by `0` in the last coordinate. -/
+/-- {name}`cliffordIncl` acts on vectors by extending {lean}`Fin m → ℂ` by $`0` in the last
+coordinate. -/
 @[simp]
 theorem cliffordIncl_ι (m : ℕ) (v : Fin m → ℂ) :
     cliffordIncl m (CliffordAlgebra.ι (cliffordForm m) v) =
       CliffordAlgebra.ι (cliffordForm (m + 1)) (Fin.snoc v 0) := by
   simp [cliffordIncl_def]
 
-/-- `cliffordIncl` commutes with the Clifford grade involution. -/
+/-- {name}`cliffordIncl` commutes with the Clifford grade involution. -/
 @[simp]
 theorem cliffordIncl_involute (m : ℕ) (a : CliffordAlgebra (cliffordForm m)) :
     cliffordIncl m (CliffordAlgebra.involute a) =
       CliffordAlgebra.involute (cliffordIncl m a) :=
   CliffordAlgebra.map_involute (cliffordExtendIsometry m) a
 
-/-- `cliffordIncl` commutes with Clifford reversal. -/
+/-- {name}`cliffordIncl` commutes with Clifford reversal. -/
 @[simp]
 theorem cliffordIncl_reverse (m : ℕ) (a : CliffordAlgebra (cliffordForm m)) :
     cliffordIncl m (CliffordAlgebra.reverse a) =
       CliffordAlgebra.reverse (cliffordIncl m a) :=
   CliffordAlgebra.map_reverse (cliffordExtendIsometry m) a
 
-/-- `cliffordIncl` commutes with complex-linear Clifford conjugation `star`. -/
+/-- {name}`cliffordIncl` commutes with complex-linear Clifford conjugation {name}`star`. -/
 @[simp]
 theorem cliffordIncl_star (m : ℕ) (a : CliffordAlgebra (cliffordForm m)) :
     cliffordIncl m (star a) = star (cliffordIncl m a) :=
   CliffordAlgebra.map_star (cliffordExtendIsometry m) a
 
-/-- The coordinate inclusion maps `EvenClifford m` into `EvenClifford (m + 1)`. -/
+/-- The coordinate inclusion maps {lean}`EvenClifford m` into {lean}`EvenClifford (m + 1)`. -/
 theorem cliffordIncl_mem_even (m : ℕ) {a : CliffordAlgebra (cliffordForm m)}
     (ha : a ∈ EvenClifford m) :
     cliffordIncl m a ∈ EvenClifford (m + 1) :=
   CliffordAlgebra.map_mem_even (cliffordExtendIsometry m) ha
 
-/-- The restricted coordinate inclusion `EvenClifford m →ₐ[ℂ] EvenClifford (m + 1)`. -/
+/-- The restricted coordinate inclusion {lean}`EvenClifford m →ₐ[ℂ] EvenClifford (m + 1)`. -/
 noncomputable def evenCliffordIncl (m : ℕ) :
     EvenClifford m →ₐ[ℂ] EvenClifford (m + 1) :=
   ((cliffordIncl m).comp (EvenClifford m).val).codRestrict (EvenClifford (m + 1)) fun x ↦
     cliffordIncl_mem_even m x.property
 
-/-- Coercing `evenCliffordIncl` to the ambient Clifford algebra recovers `cliffordIncl`. -/
+/-- Coercing {name}`evenCliffordIncl` to the ambient Clifford algebra recovers {name}`cliffordIncl`.
+-/
 @[simp]
 theorem coe_evenCliffordIncl (m : ℕ) (x : EvenClifford m) :
     (evenCliffordIncl m x : CliffordAlgebra (cliffordForm (m + 1))) = cliffordIncl m x := by
   rfl
 
-/-- `cliffordIncl` maps the `j`-th Majorana generator to `majorana (m + 1) j.castSucc`. -/
+/-- {name}`cliffordIncl` maps the {lean}`j`-th Majorana generator to
+{lean}`majorana (m + 1) j.castSucc`. -/
 @[simp]
 theorem cliffordIncl_majorana (m : ℕ) (j : Fin m) :
     cliffordIncl m (majorana m j) = majorana (m + 1) j.castSucc := by
@@ -184,8 +211,8 @@ theorem cliffordIncl_majorana (m : ℕ) (j : Fin m) :
     · simp [Pi.single_apply]
   simp [majorana_def, hsnoc]
 
-/-- `cliffordIncl` maps the `j`-th Clifford projection to the `j`-th projection on `m + 1`
-coordinates. -/
+/-- {name}`cliffordIncl` maps the {lean}`j`-th Clifford projection to the {lean}`j`-th projection on
+$`m + 1` coordinates. -/
 @[simp]
 theorem cliffordIncl_cliffordProjection (m : ℕ) (j : Fin (m - 1)) :
     cliffordIncl m (cliffordProjection m j) =
@@ -194,7 +221,7 @@ theorem cliffordIncl_cliffordProjection (m : ℕ) (j : Fin (m - 1)) :
   have h1 : (⟨j.val + 1, by omega⟩ : Fin m).castSucc = ⟨j.val + 1, by omega⟩ := Fin.ext (by simp)
   simp [cliffordProjection_def, h0, h1]
 
-/-- `cliffordIncl` intertwines `cliffordAdjoint` across adjacent dimensions. -/
+/-- {name}`cliffordIncl` intertwines {name}`cliffordAdjoint` across adjacent dimensions. -/
 @[simp]
 theorem cliffordIncl_cliffordAdjoint (m : ℕ) (a : CliffordAlgebra (cliffordForm m)) :
     cliffordIncl m (cliffordAdjoint m a) = cliffordAdjoint (m + 1) (cliffordIncl m a) := by
@@ -209,7 +236,7 @@ theorem cliffordIncl_cliffordAdjoint (m : ℕ) (a : CliffordAlgebra (cliffordFor
   | add a b ha hb =>
     simp [ha, hb]
 
-/-- `evenCliffordIncl` intertwines `evenCliffordAdjoint` across adjacent dimensions. -/
+/-- {name}`evenCliffordIncl` intertwines {name}`evenCliffordAdjoint` across adjacent dimensions. -/
 @[simp]
 theorem evenCliffordIncl_evenCliffordAdjoint (m : ℕ) (x : EvenClifford m) :
     evenCliffordIncl m (evenCliffordAdjoint m x) =
@@ -223,15 +250,15 @@ theorem scalarTrace_cliffordIncl (m : ℕ) (a : CliffordAlgebra (cliffordForm m)
       CliffordAlgebra.scalarTrace (cliffordForm m) a :=
   CliffordAlgebra.scalarTrace_map (cliffordExtendIsometry m) a
 
-/-- The coordinate inclusion `cliffordIncl m` is injective. -/
+/-- The coordinate inclusion {lean}`cliffordIncl m` is injective. -/
 theorem cliffordIncl_injective (m : ℕ) : Function.Injective (cliffordIncl m) := by
   rw [injective_iff_map_eq_zero]
   intro a ha
   apply (scalarTrace_cliffordAdjoint_mul_self_eq_zero_iff m).mp
   rw [← scalarTrace_cliffordIncl m, map_mul, cliffordIncl_cliffordAdjoint, ha, mul_zero, map_zero]
 
-/-- `cliffordIncl m a` lies in `EvenClifford (m + 1)` if and only if `a` lies in
-`EvenClifford m`. -/
+/-- {lean}`cliffordIncl m a` lies in {lean}`EvenClifford (m + 1)` if and only if {lean}`a` lies in
+{lean}`EvenClifford m`. -/
 @[simp]
 theorem cliffordIncl_mem_even_iff (m : ℕ) {a : CliffordAlgebra (cliffordForm m)} :
     cliffordIncl m a ∈ EvenClifford (m + 1) ↔ a ∈ EvenClifford m := by
@@ -243,13 +270,14 @@ theorem cliffordIncl_mem_even_iff (m : ℕ) {a : CliffordAlgebra (cliffordForm m
   simpa [← CliffordAlgebra.even_toSubmodule] using
     CliffordAlgebra.involute_eq_self_iff.mp (cliffordIncl_injective m hinv)
 
-/-- The even coordinate inclusion `evenCliffordIncl m` is injective. -/
+/-- The even coordinate inclusion {lean}`evenCliffordIncl m` is injective. -/
 theorem evenCliffordIncl_injective (m : ℕ) : Function.Injective (evenCliffordIncl m) := by
   intro x y hxy
   apply Subtype.ext
   exact cliffordIncl_injective m (congrArg Subtype.val hxy)
 
-/-- `evenCliffordHom` intertwines Temperley–Lieb `strandIncl` with `evenCliffordIncl`. -/
+/-- {name}`evenCliffordHom` intertwines Temperley–Lieb {name}`strandIncl` with
+{name}`evenCliffordIncl`. -/
 @[simp]
 theorem evenCliffordHom_strandIncl (n : ℕ)
     (x : TemperleyLieb ℂ (Real.sqrt 2 : ℂ) (n + 1)) :
@@ -265,8 +293,8 @@ theorem evenCliffordHom_strandIncl (n : ℕ)
       map_smul, cliffordIncl_cliffordProjection, hi]
   exact AlgHom.congr_fun hhom x
 
-/-- `evenCliffordHom` intertwines Temperley–Lieb `strandInclAll` with `evenCliffordIncl` at every
-level `n ≥ 0`. -/
+/-- {name}`evenCliffordHom` intertwines Temperley–Lieb {name}`strandInclAll` with
+{name}`evenCliffordIncl` at every level $`n \ge 0`. -/
 @[simp]
 theorem evenCliffordHom_strandInclAll (n : ℕ) (x : TemperleyLieb ℂ (Real.sqrt 2 : ℂ) n) :
     evenCliffordHom (n + 1) (strandInclAll n x) = evenCliffordIncl n (evenCliffordHom n x) := by
@@ -275,7 +303,7 @@ theorem evenCliffordHom_strandInclAll (n : ℕ) (x : TemperleyLieb ℂ (Real.sqr
   | succ n => rw [strandInclAll_succ]; exact evenCliffordHom_strandIncl n x
 
 /-- Multiplying an included Clifford element on the right by the last Clifford projection scales its
-scalar trace by `2⁻¹`: the term containing `c_{n + 1}` vanishes by orthogonality. -/
+scalar trace by $`2^{-1}`: the term containing $`c_{n + 1}` vanishes by orthogonality. -/
 theorem scalarTrace_cliffordIncl_mul_cliffordProjection_last (n : ℕ)
     (a : CliffordAlgebra (cliffordForm (n + 1))) :
     CliffordAlgebra.scalarTrace (cliffordForm (n + 2))
@@ -303,22 +331,23 @@ theorem scalarTrace_cliffordIncl_mul_cliffordProjection_last (n : ℕ)
   rw [cliffordProjection_def, hcast, hlast]
   simp [mul_add, hterm]
 
-/-- The unnormalized Markov trace on `TemperleyLieb ℂ (√2 : ℂ) m` obtained by pulling back
-`(√2) ^ m` times `CliffordAlgebra.scalarTrace (cliffordForm m)` along `evenCliffordHom m`. -/
+/-- The unnormalized Markov trace on {lean}`TemperleyLieb ℂ (√2 : ℂ) m` obtained by pulling back
+$`(\sqrt{2})^m` times {lean}`CliffordAlgebra.scalarTrace (cliffordForm m)` along
+{lean}`evenCliffordHom m`. -/
 noncomputable def evenCliffordTrace (m : ℕ) :
     TemperleyLieb ℂ (Real.sqrt 2 : ℂ) m →ₗ[ℂ] ℂ :=
   ((Real.sqrt 2 : ℂ) ^ m) •
     (CliffordAlgebra.scalarTrace (cliffordForm m) ∘ₗ
       (EvenClifford m).val.toLinearMap ∘ₗ (evenCliffordHom m).toLinearMap)
 
-/-- Evaluation formula for `evenCliffordTrace`. -/
+/-- Evaluation formula for {name}`evenCliffordTrace`. -/
 theorem evenCliffordTrace_apply (m : ℕ) (x : TemperleyLieb ℂ (Real.sqrt 2 : ℂ) m) :
     evenCliffordTrace m x =
       (Real.sqrt 2 : ℂ) ^ m *
         CliffordAlgebra.scalarTrace (cliffordForm m) (evenCliffordHom m x) := by
   simp [evenCliffordTrace]
 
-/-- **The Clifford scalar trace defines a Markov trace at `δ = √2`.** -/
+/-- *The Clifford scalar trace defines a Markov trace at $`\delta = \sqrt{2}`.* -/
 theorem isMarkovTrace_evenCliffordTrace :
     IsMarkovTrace ℂ (Real.sqrt 2 : ℂ) evenCliffordTrace where
   map_one m := by simp [evenCliffordTrace_apply]
@@ -352,13 +381,16 @@ namespace IsMarkovTrace
 
 variable {tr : ∀ n : ℕ, TemperleyLieb ℂ (Real.sqrt 2 : ℂ) n →ₗ[ℂ] ℂ}
 
-/-- Every Markov trace on `TemperleyLieb ℂ (√2 : ℂ)` coincides with `evenCliffordTrace`. -/
+/-- Every Markov trace on {lean}`TemperleyLieb ℂ (√2 : ℂ)` coincides with {name}`evenCliffordTrace`.
+-/
 theorem eq_evenCliffordTrace (htr : IsMarkovTrace ℂ (Real.sqrt 2 : ℂ) tr) :
     tr = evenCliffordTrace :=
   htr.unique isMarkovTrace_evenCliffordTrace
 
-/-- **The Markov trace at `δ = √2` as the Clifford scalar trace**: for every Markov trace `tr`,
-`tr m x = (√2 : ℂ) ^ m * scalarTrace (cliffordForm m) (evenCliffordHom m x)`. -/
+/-- *The Markov trace at $`\delta = \sqrt{2}` as the Clifford scalar trace*: for every Markov trace
+{lean}`tr`,
+{lean}`tr m x = (√2 : ℂ) ^ m * CliffordAlgebra.scalarTrace (cliffordForm m) (evenCliffordHom m x)`.
+-/
 theorem apply_eq_mul_scalarTrace_evenCliffordHom
     (htr : IsMarkovTrace ℂ (Real.sqrt 2 : ℂ) tr) (m : ℕ)
     (x : TemperleyLieb ℂ (Real.sqrt 2 : ℂ) m) :
@@ -367,8 +399,8 @@ theorem apply_eq_mul_scalarTrace_evenCliffordHom
         CliffordAlgebra.scalarTrace (cliffordForm m) (evenCliffordHom m x) := by
   rw [htr.eq_evenCliffordTrace, evenCliffordTrace_apply]
 
-/-- **Positivity of the Markov trace at `δ = √2`** (the `m = 4` discrete-series point
-`2 cos (π / 4)` of Jones's positivity theorem): `0 ≤ tr m (star x * x)` on every number of
+/-- *Positivity of the Markov trace at $`\delta = \sqrt{2}`* (the $`m = 4` discrete-series point
+$`2 \cos (\pi / 4)` of Jones's positivity theorem): {lean}`0 ≤ tr m (star x * x)` on every number of
 strands. -/
 theorem map_star_mul_self_nonneg_sqrt_two
     (htr : IsMarkovTrace ℂ (Real.sqrt 2 : ℂ) tr) {m : ℕ}
@@ -384,7 +416,8 @@ theorem map_star_mul_self_nonneg_sqrt_two
     ← Complex.ofReal_pow, ← Complex.ofReal_mul, Complex.zero_le_real]
   exact mul_nonneg (by positivity) (Complex.nonneg_iff.mp hz).1
 
-/-- At `δ = √2`, `tr m (star x * x) = 0` if and only if `evenCliffordHom m x = 0`. -/
+/-- At $`\delta = \sqrt{2}`, {lean}`tr m (star x * x) = 0` if and only if
+{lean}`evenCliffordHom m x = 0`. -/
 theorem map_star_mul_self_eq_zero_iff_evenCliffordHom_eq_zero
     (htr : IsMarkovTrace ℂ (Real.sqrt 2 : ℂ) tr) {m : ℕ}
     {x : TemperleyLieb ℂ (Real.sqrt 2 : ℂ) m} :
@@ -393,7 +426,7 @@ theorem map_star_mul_self_eq_zero_iff_evenCliffordHom_eq_zero
 
 /-! ### Kernel = trace radical and the Jones quotient equivalence -/
 
-/-- **The trace radical at `δ = √2` is the kernel of `evenCliffordHom`.** -/
+/-- *The trace radical at $`\delta = \sqrt{2}` is the kernel of {name}`evenCliffordHom`.* -/
 theorem traceRadical_eq_ker_evenCliffordHom
     (htr : IsMarkovTrace ℂ (Real.sqrt 2 : ℂ) tr) (m : ℕ) :
     htr.traceRadical m =
@@ -407,7 +440,8 @@ theorem traceRadical_eq_ker_evenCliffordHom
   exact (evenCliffordHom_surjective m).forall.symm.trans
     (CliffordAlgebra.forall_even_scalarTrace_mul_eq_zero_iff (nondegenerate_cliffordForm m))
 
-/-- At `δ = √2`, the null vectors of `x ↦ tr m (star x * x)` are precisely the trace radical. -/
+/-- At $`\delta = \sqrt{2}`, the null vectors of {lean}`fun x ↦ tr m (star x * x)` are precisely the
+trace radical. -/
 theorem map_star_mul_self_eq_zero_iff_mem_traceRadical_sqrt_two
     (htr : IsMarkovTrace ℂ (Real.sqrt 2 : ℂ) tr) {m : ℕ}
     {x : TemperleyLieb ℂ (Real.sqrt 2 : ℂ) m} :
@@ -415,15 +449,16 @@ theorem map_star_mul_self_eq_zero_iff_mem_traceRadical_sqrt_two
   rw [htr.map_star_mul_self_eq_zero_iff_evenCliffordHom_eq_zero,
     htr.traceRadical_eq_ker_evenCliffordHom, RingHom.mem_ker, RingHom.coe_coe]
 
-/-- **The Jones quotient at `δ = √2` is isomorphic to the even Clifford algebra**
-`EvenClifford m`. -/
+/-- *The Jones quotient at $`\delta = \sqrt{2}` is isomorphic to the even Clifford algebra*
+{lean}`EvenClifford m`. -/
 noncomputable def quotientEvenCliffordEquiv
     (htr : IsMarkovTrace ℂ (Real.sqrt 2 : ℂ) tr) (m : ℕ) :
     htr.Quotient m ≃ₐ[ℂ] EvenClifford m :=
   (Ideal.quotientEquivAlgOfEq ℂ (htr.traceRadical_eq_ker_evenCliffordHom m)).trans
     (Ideal.quotientKerAlgEquivOfSurjective (evenCliffordHom_surjective m))
 
-/-- `quotientEvenCliffordEquiv` evaluates on a quotient representative via `evenCliffordHom`. -/
+/-- {name}`quotientEvenCliffordEquiv` evaluates on a quotient representative via
+{name}`evenCliffordHom`. -/
 @[simp]
 theorem quotientEvenCliffordEquiv_mk
     (htr : IsMarkovTrace ℂ (Real.sqrt 2 : ℂ) tr) (m : ℕ)
@@ -432,8 +467,8 @@ theorem quotientEvenCliffordEquiv_mk
       evenCliffordHom m x := by
   simp [quotientEvenCliffordEquiv, Ideal.quotientEquivAlgOfEq_mk]
 
-/-- `quotientEvenCliffordEquiv` intertwines the Temperley–Lieb quotient strand map
-`quotientStrandIncl` with the even Clifford coordinate inclusion `evenCliffordIncl`. -/
+/-- {name}`quotientEvenCliffordEquiv` intertwines the Temperley–Lieb quotient strand map
+{name}`quotientStrandIncl` with the even Clifford coordinate inclusion {name}`evenCliffordIncl`. -/
 @[simp]
 theorem quotientEvenCliffordEquiv_quotientStrandIncl
     (htr : IsMarkovTrace ℂ (Real.sqrt 2 : ℂ) tr) (n : ℕ) (q : htr.Quotient n) :
@@ -442,8 +477,8 @@ theorem quotientEvenCliffordEquiv_quotientStrandIncl
   obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective q
   simp
 
-/-- `(quotientEvenCliffordEquiv m).symm` maps `evenCliffordHom m x` back to the quotient class
-of `x`. -/
+/-- {lean}`(htr.quotientEvenCliffordEquiv m).symm` maps {lean}`evenCliffordHom m x` back to the
+quotient class of {lean}`x`. -/
 @[simp]
 theorem quotientEvenCliffordEquiv_symm_evenCliffordHom
     (htr : IsMarkovTrace ℂ (Real.sqrt 2 : ℂ) tr) (m : ℕ)
@@ -452,8 +487,8 @@ theorem quotientEvenCliffordEquiv_symm_evenCliffordHom
       Ideal.Quotient.mk (htr.traceRadical m) x :=
   (htr.quotientEvenCliffordEquiv m).injective (by simp)
 
-/-- `(quotientEvenCliffordEquiv _).symm` intertwines `evenCliffordIncl` with
-`quotientStrandIncl`. -/
+/-- {lean}`(htr.quotientEvenCliffordEquiv _).symm` intertwines {name}`evenCliffordIncl` with
+{name}`quotientStrandIncl`. -/
 @[simp]
 theorem quotientEvenCliffordEquiv_symm_evenCliffordIncl
     (htr : IsMarkovTrace ℂ (Real.sqrt 2 : ℂ) tr) (n : ℕ) (y : EvenClifford n) :
@@ -463,8 +498,9 @@ theorem quotientEvenCliffordEquiv_symm_evenCliffordIncl
     rw [AlgEquiv.apply_symm_apply, htr.quotientEvenCliffordEquiv_quotientStrandIncl,
       AlgEquiv.apply_symm_apply])
 
-/-- The induced trace on the `m`-strand Temperley–Lieb quotient at `δ = √2` is `(√2 : ℂ) ^ m` times
-`CliffordAlgebra.scalarTrace` under `quotientEvenCliffordEquiv`. -/
+/-- The induced trace on the {lean}`m`-strand Temperley–Lieb quotient at $`\delta = \sqrt{2}` is
+$`(\sqrt{2} : \mathbb{C})^m` times {name}`CliffordAlgebra.scalarTrace` under
+{name}`quotientEvenCliffordEquiv`. -/
 theorem quotientTrace_eq_mul_scalarTrace_quotientEvenCliffordEquiv
     (htr : IsMarkovTrace ℂ (Real.sqrt 2 : ℂ) tr) (m : ℕ) (q : htr.Quotient m) :
     (tr m).quotientTrace (htr.map_mul_comm m) q =
@@ -473,8 +509,9 @@ theorem quotientTrace_eq_mul_scalarTrace_quotientEvenCliffordEquiv
   obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective q
   simp [htr.apply_eq_mul_scalarTrace_evenCliffordHom]
 
-/-- Transporting `quotientTrace` across `(quotientEvenCliffordEquiv m).symm` gives `(√2 : ℂ) ^ m`
-times `CliffordAlgebra.scalarTrace`. -/
+/-- Transporting {name (full := LinearMap.quotientTrace)}`quotientTrace` across
+{lean}`(htr.quotientEvenCliffordEquiv m).symm` gives $`(\sqrt{2} : \mathbb{C})^m` times
+{name}`CliffordAlgebra.scalarTrace`. -/
 @[simp]
 theorem quotientTrace_quotientEvenCliffordEquiv_symm
     (htr : IsMarkovTrace ℂ (Real.sqrt 2 : ℂ) tr) (m : ℕ) (x : EvenClifford m) :
@@ -482,7 +519,8 @@ theorem quotientTrace_quotientEvenCliffordEquiv_symm
       (Real.sqrt 2 : ℂ) ^ m * CliffordAlgebra.scalarTrace (cliffordForm m) x := by
   simp [htr.quotientTrace_eq_mul_scalarTrace_quotientEvenCliffordEquiv]
 
-/-- The `m`-strand Temperley–Lieb trace quotient at `δ = √2` has complex dimension `2 ^ (m - 1)`. -/
+/-- The {lean}`m`-strand Temperley–Lieb trace quotient at $`\delta = \sqrt{2}` has complex dimension
+$`2^{m - 1}`. -/
 @[simp]
 theorem finrank_quotient_traceRadical_sqrt_two
     (htr : IsMarkovTrace ℂ (Real.sqrt 2 : ℂ) tr) (m : ℕ) :
@@ -491,8 +529,9 @@ theorem finrank_quotient_traceRadical_sqrt_two
 
 end IsMarkovTrace
 
-/-- Specialization of `IsMarkovTrace.apply_eq_mul_scalarTrace_evenCliffordHom` to the spin-model
-`markovTrace` at any unit `q : ℂˣ` satisfying `(√2 : ℂ) = -(q + q⁻¹)`. -/
+/-- Specialization of {name}`IsMarkovTrace.apply_eq_mul_scalarTrace_evenCliffordHom` to the
+spin-model {name}`markovTrace` at any unit $`q : \mathbb{C}^x` satisfying
+$`(\sqrt{2} : \mathbb{C}) = -(q + q^{-1})`. -/
 theorem markovTrace_eq_mul_scalarTrace_evenCliffordHom (q : ℂˣ)
     (hq : (Real.sqrt 2 : ℂ) = -((q : ℂ) + ((q⁻¹ : ℂˣ) : ℂ))) {m : ℕ}
     (x : TemperleyLieb ℂ (Real.sqrt 2 : ℂ) m) :
@@ -503,12 +542,13 @@ theorem markovTrace_eq_mul_scalarTrace_evenCliffordHom (q : ℂˣ)
 
 /-! ### Packaged even Clifford model and vanishing of the three-strand Jones–Wenzl projection -/
 
-/-- **The even Clifford model of `TemperleyLieb ℂ (√2 : ℂ) m`.** For every Markov trace `tr` at
-loop value `√2` and every `m : ℕ`, there is a surjective `ℂ`-algebra homomorphism
-`F : TemperleyLieb ℂ (√2 : ℂ) m →ₐ[ℂ] EvenClifford m` sending each generator `e j` to
-`(√2 : ℂ) • cliffordProjection m j`, intertwining `star` with `cliffordAdjoint m`, expressing
-`tr m` as `(√2 : ℂ) ^ m` times `CliffordAlgebra.scalarTrace (cliffordForm m)`, and having kernel
-equal to the trace radical `htr.traceRadical m`. -/
+/-- *The even Clifford model of {lean}`TemperleyLieb ℂ (√2 : ℂ) m`.* For every Markov trace
+{lean}`tr` at loop value $`\sqrt{2}` and every $`m : \mathbb{N}`, there is a surjective
+$`\mathbb{C}`-algebra homomorphism $`F` in {lean}`TemperleyLieb ℂ (√2 : ℂ) m →ₐ[ℂ] EvenClifford m`
+sending each generator {name}`e` $`j` to {forward_lean}`(√2 : ℂ) • cliffordProjection m j`,
+intertwining {name}`star` with {lean}`cliffordAdjoint m`, expressing {lean}`tr m` as
+$`(\sqrt{2} : \mathbb{C})^m` times {lean}`CliffordAlgebra.scalarTrace (cliffordForm m)`, and having
+kernel equal to the trace radical {lean}`htr.traceRadical m`. -/
 theorem exists_evenCliffordModel
     {tr : ∀ n : ℕ, TemperleyLieb ℂ (Real.sqrt 2 : ℂ) n →ₗ[ℂ] ℂ}
     (htr : IsMarkovTrace ℂ (Real.sqrt 2 : ℂ) tr) (m : ℕ) :
@@ -533,8 +573,8 @@ theorem exists_evenCliffordModel
     htr.apply_eq_mul_scalarTrace_evenCliffordHom m,
     (htr.traceRadical_eq_ker_evenCliffordHom m).symm⟩
 
-/-- At `δ = √2`, `evenCliffordHom 3` maps the three-strand Jones–Wenzl projection
-`jonesWenzl (√2 : ℂ) 3` to `0`. -/
+/-- At $`\delta = \sqrt{2}`, {lean}`evenCliffordHom 3` maps the three-strand Jones–Wenzl projection
+{lean}`jonesWenzl (√2 : ℂ) 3` to $`0`. -/
 @[simp]
 theorem evenCliffordHom_jonesWenzl_three :
     evenCliffordHom 3 (jonesWenzl (Real.sqrt 2 : ℂ) 3) = 0 := by

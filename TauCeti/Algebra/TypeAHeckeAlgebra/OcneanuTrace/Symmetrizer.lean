@@ -12,46 +12,50 @@ public import TauCeti.Algebra.TypeAHeckeAlgebra.WenzlParam.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.Algebra.Order.BigOperators.Ring.Finset
 
+set_option doc.verso true
+
 /-!
 # Markov traces of the q-symmetrizers and the necessity of Wenzl's positivity condition
 
-Let `χ` be a character of the infinite type-A Hecke algebra `H∞(q)` sending every generator `T i`
-to the same scalar `a`, a root of the quadratic relation `a ^ 2 = (q - q⁻¹) * a + 1`: the index
-character (`a = q`) or the sign character (`a = -q⁻¹`). Put `Z₀ = 1` and
-`Zₙ₊₁ = Zₙ * ∑ m ≤ n, a ^ (n - m) • T (n - 1) ⋯ T m`, a sum over the minimal coset representatives
-of the first `n` strands in the first `n + 1`
-(`TauCeti.InfiniteTypeAHeckeAlgebra.cosetRep`). This is the coset factorization of the
-`a`-symmetrizer `∑ w ∈ Sₙ, a ^ ℓ(w) • T_w`, but only two of its properties are used here. First,
-by the quadratic and braid relations, `Zₙ` absorbs the stage of the first `n` strands on the
-right, `Zₙ * y = χ y • Zₙ`. Second, the Markov rule then evaluates a Markov trace with parameter
-`z` on it as
+Let $`\chi` be a character of the infinite type-A Hecke algebra $`H_\infty(q)` sending every
+generator $`T_i` to the same scalar $`a`, a root of the quadratic relation
+$`a^2 = (q - q^{-1}) a + 1`: the index character ($`a = q`) or the sign character
+($`a = -q^{-1}`). Put $`Z_0 = 1` and
+$`Z_{n+1} = Z_n \cdot \sum_{m \le n} a^{n - m} \cdot T_{n - 1} \cdots T_m`, a sum over the minimal
+coset representatives of the first $`n` strands in the first $`n + 1`
+({name}`TauCeti.InfiniteTypeAHeckeAlgebra.cosetRep`). This is the coset factorization of the
+$`a`-symmetrizer $`\sum_{w \in S_n} a^{\ell(w)} \cdot T_w`, but only two of its properties are used
+here. First, by the quadratic and braid relations, $`Z_n` absorbs the stage of the first $`n`
+strands on the right, $`Z_n y = \chi(y) \cdot Z_n`. Second, the Markov rule then evaluates a Markov
+trace with parameter $`z` on it as
 
-`τ (Zₙ) = ∏ k < n, (1 + a * z * [k]_(a ^ 2))`, where `[k]_x = ∑ j < k, x ^ j`.
+$`\tau(Z_n) = \prod_{k < n} (1 + a z [k]_{a^2})`, where $`[k]_x = \sum_{j < k} x^j`.
 
-For a real nonzero parameter `q` over `ℂ` with the real-parameter involution, absorption and the
-trace property give `τ (star Zₙ * Zₙ) = χ (Zₙ) * τ (Zₙ)` with `χ (Zₙ) > 0`. So a positive Markov
-trace makes all these products nonnegative, for `a = q` and for `a = -q⁻¹`. Writing `s = q * z`
-and `Q = q ^ 2`, the factors are `1 + s * [k]_Q` and, after multiplication by `Q ^ k > 0`,
-`Q ^ k - s * [k]_Q`. If no factor vanishes, every factor is positive, and letting `k → ∞` confines
-`s` to the closed interval between `0` and `Q - 1`. If a factor vanishes, then `s = -1 / [k]_Q`
-or `s = Q ^ k / [k]_Q`, and the projection parameter `η = (1 + s) / (1 + Q)` is Wenzl's discrete
-value `a_(-k)(Q)` or `a_k(Q)` (`TauCeti.wenzlParam`). This is the necessity half of Wenzl's
-classification of the positive Markov traces at real parameters: the projection parameter of a
-positive Ocneanu trace lies in `TauCeti.positiveMarkovSet Q`. The argument also covers `Q = 1`,
-where the interval is the single point `1 / 2`.
+For a real nonzero parameter $`q` over $`\mathbb{C}` with the real-parameter involution, absorption
+and the trace property give $`\tau(Z_n^* Z_n) = \chi(Z_n) \, \tau(Z_n)` with $`\chi(Z_n) > 0`. So a
+positive Markov trace makes all these products nonnegative, for $`a = q` and for $`a = -q^{-1}`.
+Writing $`s = q z` and $`Q = q^2`, the factors are $`1 + s [k]_Q` and, after multiplication by
+$`Q^k > 0`, $`Q^k - s [k]_Q`. If no factor vanishes, every factor is positive, and letting
+$`k \to \infty` confines $`s` to the closed interval between $`0` and $`Q - 1`. If a factor
+vanishes, then $`s = -1 / [k]_Q` or $`s = Q^k / [k]_Q`, and the projection parameter
+$`\eta = (1 + s) / (1 + Q)` is Wenzl's discrete value $`a_{-k}(Q)` or $`a_k(Q)`
+({name}`TauCeti.wenzlParam`). This is the necessity half of Wenzl's classification of the positive
+Markov traces at real parameters: the projection parameter of a positive Ocneanu trace lies in
+$`\operatorname{positiveMarkovSet}(Q)` ({name}`TauCeti.positiveMarkovSet`). The argument also
+covers $`Q = 1`, where the interval is the single point $`1 / 2`.
 
-The elements `Zₙ` and their trace values serve only this proof and are private.
+The elements $`Z_n` and their trace values serve only this proof and are private.
 
 ## Main results
 
-* `TauCeti.InfiniteTypeAHeckeAlgebra.exists_mem_positiveMarkovSet_of_ocneanuTrace_nonneg`: if the
-  Ocneanu trace with parameter `z` is positive for the real-parameter involution at a real
-  nonzero `q`, then its projection parameter `η = (z + q⁻¹) / (q + q⁻¹)` is a real number in
-  `TauCeti.positiveMarkovSet (q ^ 2)`.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.exists_mem_positiveMarkovSet_of_ocneanuTrace_nonneg`:
+  if the Ocneanu trace with parameter $`z` is positive for the real-parameter involution at a real
+  nonzero $`q`, then its projection parameter $`\eta = (z + q^{-1}) / (q + q^{-1})` is a real
+  number in $`\operatorname{positiveMarkovSet}(q^2)` ({name}`TauCeti.positiveMarkovSet`).
 
 ## References
 
-* H. Wenzl, *Hecke algebras of type A_n and subfactors*, Invent. Math. 92 (1988), 349–383, §3
+* H. Wenzl, _Hecke algebras of type $`A_n` and subfactors_, Invent. Math. 92 (1988), 349–383, §3
   (Theorem 3.6(a)), for the classification of the positive Markov traces.
 -/
 
@@ -65,12 +69,12 @@ namespace InfiniteTypeAHeckeAlgebra
 
 variable {R : Type*} [CommRing R] {q : Rˣ}
 
-/-! ### Symmetrizers along the minimal coset representatives -/
+/-! # Symmetrizers along the minimal coset representatives -/
 
 section Symmetrizer
 
 variable (q) in
-/-- The weighted sum `∑ m ≤ n, a ^ (n - m) • T (n - 1) ⋯ T m` of the minimal coset
+/-- The weighted sum $`\sum_{m \le n} a^{n - m} \cdot T(n - 1) \cdots T(m)` of the minimal coset
 representatives. -/
 private def descSum (a : R) (n : ℕ) : InfiniteTypeAHeckeAlgebra R q :=
   ∑ m ∈ range (n + 1), a ^ (n - m) • cosetRep q n m
@@ -78,7 +82,7 @@ private def descSum (a : R) (n : ℕ) : InfiniteTypeAHeckeAlgebra R q :=
 private theorem descSum_zero (a : R) : descSum q a 0 = 1 := by
   simp [descSum]
 
-/-- The recursion `Eₙ₊₁ = 1 + a • (T n * Eₙ)`. -/
+/-- The recursion $`E_{n+1} = 1 + a \cdot (T(n) \cdot E_n)`. -/
 private theorem descSum_succ (a : R) (n : ℕ) :
     descSum q a (n + 1) = 1 + a • (T q n * descSum q a n) := by
   -- The top term `m = n + 1` is `1`; every other term gains a factor `a • T n` on the left.
@@ -91,7 +95,7 @@ private theorem descSum_succ (a : R) (n : ℕ) :
     cosetRep_self, ← smul_sum, ← mul_sum, add_comm]
 
 variable (q) in
-/-- The `a`-symmetrizer of the first `n` strands, `Zₙ₊₁ = Zₙ * Eₙ`. -/
+/-- The {lean}`a`-symmetrizer of the first $`n` strands, $`Z_{n+1} = Z_n \cdot E_n`. -/
 private def symmetrizer (a : R) : ℕ → InfiniteTypeAHeckeAlgebra R q
   | 0 => 1
   | n + 1 => symmetrizer a n * descSum q a n
@@ -106,8 +110,8 @@ private theorem symmetrizer_mem_stage (a : R) (n : ℕ) : symmetrizer q a n ∈ 
 
 variable (χ : InfiniteTypeAHeckeAlgebra R q →ₐ[R] R) {a : R}
 
-/-- The subalgebra of the elements `y` that `x` absorbs on the right through `χ`,
-`x * y = χ y • x`. -/
+/-- The subalgebra of the elements $`y` that {lean}`x` absorbs on the right through {lean}`χ`,
+$`x \cdot y = \chi(y) \cdot x`. -/
 private def rightEigen (x : InfiniteTypeAHeckeAlgebra R q) :
     Subalgebra R (InfiniteTypeAHeckeAlgebra R q) where
   carrier := {y | x * y = χ y • x}
@@ -127,16 +131,17 @@ private theorem mem_rightEigen {x y : InfiniteTypeAHeckeAlgebra R q} :
 
 variable {χ}
 
-/-- An element absorbing the generators of the stage `n` on the right absorbs the whole stage. -/
+/-- An element absorbing the generators of the stage {lean}`n` on the right absorbs the whole stage.
+-/
 private theorem mul_eq_smul_of_mem_stage (hχ : ∀ i, χ (T q i) = a)
     {x : InfiniteTypeAHeckeAlgebra R q} {n : ℕ} (hx : ∀ i, i + 1 < n → x * T q i = a • x)
     {y : InfiniteTypeAHeckeAlgebra R q} (hy : y ∈ stage R q n) : x * y = χ y • x :=
   (mem_rightEigen χ).1 <| stage_le_iff.2
     (fun i hi ↦ (mem_rightEigen χ).2 (by rw [hχ]; exact hx i hi)) hy
 
-/-- If `x` absorbs the generators of the stage `n` on the right, then `x * Eₙ` absorbs every
-`T i`, `i < n`: term by term away from `m = i, i + 1`, and by the quadratic relation on those two
-terms. -/
+/-- If {lean}`x` absorbs the generators of the stage {lean}`n` on the right, then $`x \cdot E_n`
+absorbs every {lean}`T q i`, $`i < n`: term by term away from $`m = i, i + 1`, and by the quadratic
+relation on those two terms. -/
 private theorem mul_descSum_mul_T (ha : a * a = ((q : R) - ↑q⁻¹) * a + 1) {n : ℕ}
     {x : InfiniteTypeAHeckeAlgebra R q} (hx : ∀ i, i + 1 < n → x * T q i = a • x) {i : ℕ}
     (hi : i < n) : x * descSum q a n * T q i = a • (x * descSum q a n) := by
@@ -204,8 +209,8 @@ private theorem map_symmetrizer (hχ : ∀ i, χ (T q i) = a) (n : ℕ) :
   | zero => simp [symmetrizer]
   | succ n ih => rw [symmetrizer, map_mul, ih, map_descSum hχ, prod_range_succ]
 
-/-- **The Markov trace of the symmetrizer**:
-`τ (Zₙ) = ∏ k < n, (1 + a * z * [k]_(a ^ 2))`. -/
+/-- *The Markov trace of the symmetrizer*:
+$`\tau(Z_n) = \prod_{k < n} (1 + a \cdot z \cdot [k]_{a^2})`. -/
 private theorem IsMarkovTrace.map_symmetrizer {z : R}
     {τ : InfiniteTypeAHeckeAlgebra R q →ₗ[R] R} (hτ : IsMarkovTrace z τ)
     (hχ : ∀ i, χ (T q i) = a) (ha : a * a = ((q : R) - ↑q⁻¹) * a + 1) (n : ℕ) :
@@ -232,8 +237,8 @@ private theorem IsMarkovTrace.map_symmetrizer {z : R}
       rw [hsplit, hT, map_descSum hχ]
       ring
 
-/-- Over a star ring with `χ` compatible with the involution, the trace of `star Zₙ * Zₙ` is
-`star (χ Zₙ) * τ Zₙ`. -/
+/-- Over a star ring with {lean}`χ` compatible with the involution, the trace of
+$`\operatorname{star}(Z_n) \cdot Z_n` is $`\operatorname{star}(\chi(Z_n)) \cdot \tau(Z_n)`. -/
 private theorem map_star_symmetrizer_mul_self [StarRing R] [Fact (IsSelfAdjoint (q : R))]
     {z : R} {τ : InfiniteTypeAHeckeAlgebra R q →ₗ[R] R} (hτ : IsMarkovTrace z τ)
     (hχ : ∀ i, χ (T q i) = a) (hχs : ∀ x, χ (star x) = star (χ x))
@@ -245,7 +250,7 @@ private theorem map_star_symmetrizer_mul_self [StarRing R] [Fact (IsSelfAdjoint 
 
 end Symmetrizer
 
-/-! ### Positivity forces the products to be nonnegative -/
+/-! # Positivity forces the products to be nonnegative -/
 
 section Complex
 
@@ -253,7 +258,7 @@ open scoped ComplexOrder
 
 variable {q : ℂˣ} [hq : Fact (IsSelfAdjoint (q : ℂ))] {z : ℂ}
 
-/-- If the Ocneanu trace is positive, its values on the symmetrizers of a real root `a` are
+/-- If the Ocneanu trace is positive, its values on the symmetrizers of a real root {lean}`a` are
 nonnegative. -/
 private theorem prod_nonneg_of_ocneanuTrace_nonneg
     (h : ∀ x : InfiniteTypeAHeckeAlgebra ℂ q, 0 ≤ ocneanuTrace ℂ q z (star x * x))
@@ -278,12 +283,12 @@ private theorem prod_nonneg_of_ocneanuTrace_nonneg
 
 end Complex
 
-/-! ### From nonnegative products to Wenzl's set -/
+/-! # From nonnegative products to Wenzl's set -/
 
 section Real
 
-/-- If `1 + s * [k]_Q` and `Q ^ k - s * [k]_Q` are positive for every `k`, then `s` lies between
-`0` and `Q - 1`. -/
+/-- If $`1 + s \cdot [k]_Q` and $`Q^k - s \cdot [k]_Q` are positive for every $`k`, then {lean}`s`
+lies between $`0` and $`Q - 1`. -/
 private theorem mem_uIcc_of_forall_pos {Q s : ℝ} (hQ : 0 < Q)
     (h₁ : ∀ k, 0 < 1 + s * ∑ j ∈ range k, Q ^ j)
     (h₂ : ∀ k, 0 < Q ^ k - s * ∑ j ∈ range k, Q ^ j) :
@@ -332,8 +337,8 @@ private theorem mem_uIcc_of_forall_pos {Q s : ℝ} (hQ : 0 < Q)
     rw [Set.uIcc_of_le (by linarith)]
     exact ⟨hlo, by linarith⟩
 
-/-- Multiplying the `k`-th factor `1 - s * Q⁻¹ * [k]_(Q⁻¹)` of the sign symmetrizers by
-`Q ^ k > 0`, where `Q = r ^ 2`, gives `Q ^ k - s * [k]_Q`. -/
+/-- Multiplying the $`k`-th factor $`1 - s \cdot Q^{-1} \cdot [k]_{Q^{-1}}` of the sign symmetrizers
+by $`Q^k > 0`, where $`Q = r^2`, gives $`Q^k - s \cdot [k]_Q`. -/
 private theorem prod_pow_sub_nonneg {r s : ℝ} (hr : r ≠ 0) {n : ℕ}
     (h : 0 ≤ ∏ k ∈ range n, (1 + -(s * (-r⁻¹) ^ 2) * ∑ j ∈ range k, ((-r⁻¹) ^ 2) ^ j)) :
     0 ≤ ∏ k ∈ range n, ((r ^ 2) ^ k - s * ∑ j ∈ range k, (r ^ 2) ^ j) := by
@@ -350,8 +355,8 @@ private theorem prod_pow_sub_nonneg {r s : ℝ} (hr : r ≠ 0) {n : ℕ}
   rw [← prod_congr rfl fun k _ ↦ hfac k, prod_mul_distrib]
   exact mul_nonneg (prod_nonneg fun k _ ↦ by positivity) h
 
-/-- **The real step of the necessity argument.** If the partial products of `1 + s * [k]_Q` and
-of `Q ^ k - s * [k]_Q` are nonnegative, then `(1 + s) / (1 + Q)` lies in Wenzl's set. -/
+/-- *The real step of the necessity argument.* If the partial products of $`1 + s \cdot [k]_Q` and
+of $`Q^k - s \cdot [k]_Q` are nonnegative, then $`(1 + s) / (1 + Q)` lies in Wenzl's set. -/
 private theorem mem_positiveMarkovSet_of_prod_nonneg {Q s : ℝ} (hQ : 0 < Q)
     (h₁ : ∀ n, 0 ≤ ∏ k ∈ range n, (1 + s * ∑ j ∈ range k, Q ^ j))
     (h₂ : ∀ n, 0 ≤ ∏ k ∈ range n, (Q ^ k - s * ∑ j ∈ range k, Q ^ j)) :
@@ -383,17 +388,17 @@ private theorem mem_positiveMarkovSet_of_prod_nonneg {Q s : ℝ} (hQ : 0 < Q)
 
 end Real
 
-/-! ### The necessity theorem -/
+/-! # The necessity theorem -/
 
 open scoped ComplexOrder in
-/-- **Necessity in Wenzl's classification of the positive Markov traces at real parameters**
-(Wenzl, Theorem 3.6(a), for `Q ≠ 1`; the same argument covers `Q = 1`). Let `q` be a real nonzero
-parameter, `Q = q ^ 2`, and give the infinite type-A Hecke algebra over `ℂ` the involution
-fixing every generator and conjugating scalars. If the Ocneanu trace with parameter `z` is
-positive, `0 ≤ τ (x* x)` for every `x`, then its projection parameter
-`η = (z + q⁻¹) / (q + q⁻¹)` is a real number in `TauCeti.positiveMarkovSet Q`: it lies in the
-closed interval between `1 / (1 + Q)` and `Q / (1 + Q)` or equals `a_d(Q)` for an integer
-`d ≠ 0`. -/
+/-- *Necessity in Wenzl's classification of the positive Markov traces at real parameters* (Wenzl,
+Theorem 3.6(a), for $`Q \ne 1`; the same argument covers $`Q = 1`). Let {lean}`q` be a real nonzero
+parameter, $`Q = q^2`, and give the infinite type-A Hecke algebra over $`\mathbb{C}` the involution
+fixing every generator and conjugating scalars. If the Ocneanu trace with parameter {lean}`z` is
+positive, $`0 \le \tau (x^* x)` for every $`x`, then its projection parameter
+$`\eta = (z + q^{-1}) / (q + q^{-1})` is a real number in {name}`TauCeti.positiveMarkovSet` of $`Q`:
+it lies in the closed interval between $`1 / (1 + Q)` and $`Q / (1 + Q)` or equals $`a_d(Q)` for an
+integer $`d \ne 0`. -/
 theorem exists_mem_positiveMarkovSet_of_ocneanuTrace_nonneg (q : ℂˣ)
     [hq : Fact (IsSelfAdjoint (q : ℂ))] (z : ℂ)
     (h : ∀ x : InfiniteTypeAHeckeAlgebra ℂ q, 0 ≤ ocneanuTrace ℂ q z (star x * x)) :

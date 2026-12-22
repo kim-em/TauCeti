@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Submonoid.BigOperators
 public import Mathlib.Data.Nat.Choose.Sum
 
+set_option doc.verso true
+
 /-!
 # Additive submonoids of semirings
 
@@ -18,8 +20,8 @@ This applies to additive subgroups as well, without requiring multiplicative clo
 
 public section
 
-/-- If every product `a ^ k * b ^ (n - k)` lies in an additive submonoid and `a` commutes with
-`b`, then `(a + b) ^ n` lies in the submonoid. -/
+/-- If every product $`a^k \cdot b^{n - k}` lies in an additive submonoid and {lean}`a` commutes
+with {lean}`b`, then $`(a + b)^n` lies in the submonoid. -/
 theorem Commute.add_pow_mem_of_mul_pow_mem {R S : Type*} [Semiring R] [SetLike S R]
     [AddSubmonoidClass S R] {G : S} {a b : R} (hab : Commute a b) {n : ℕ}
     (h : ∀ k ≤ n, a ^ k * b ^ (n - k) ∈ G) : (a + b) ^ n ∈ G := by

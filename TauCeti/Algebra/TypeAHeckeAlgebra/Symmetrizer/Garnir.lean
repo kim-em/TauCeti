@@ -9,18 +9,20 @@ public import Mathlib.RingTheory.TwoSidedIdeal.Operations
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Symmetrizer.Eigenspace
 public import TauCeti.GroupTheory.Coxeter.Parabolic.Product
 
+set_option doc.verso true
+
 /-!
 # The parabolic shuffle identity for Garnir relations
 
-For two standard parabolic subgroups `W_J` and `W_K`, the weighted sum over the set product
-`W_J W_K` can be expanded from either side. Consequently, multiplying the weighted parabolic sum
-`C_J(a)` by the weighted shuffle sum in `W_K` is a left multiple of `C_K(a)`. For the row and
+For two standard parabolic subgroups $`W_J` and $`W_K`, the weighted sum over the set product
+$`W_J W_K` can be expanded from either side. Consequently, multiplying the weighted parabolic sum
+$`C_J(a)` by the weighted shuffle sum in $`W_K` is a left multiple of $`C_K(a)`. For the row and
 belt subgroups this is the algebraic identity used in Murphy's Garnir straightening argument.
 
 The subgroups need not be nested. The shuffle representatives are minimal for the other
 parabolic subgroup, and all products in the expansions are length additive. Thus the identity
-holds for every weight `a`, over every commutative coefficient ring, without dividing by a
-quantum factorial or assuming the Hecke quadratic equation for `a`. In particular it remains
+holds for every weight $`a`, over every commutative coefficient ring, without dividing by a
+quantum factorial or assuming the Hecke quadratic equation for $`a`. In particular it remains
 valid at singular parameters. The PBW coefficient formula records that each element of the
 set product occurs exactly once.
 
@@ -32,7 +34,7 @@ straightening step.
 
 ## References
 
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), proof of Lemma 3.12.
 -/
 
@@ -47,7 +49,7 @@ variable {R : Type*} [CommRing R] {q : Rˣ} {n : ℕ} {W : Type*} [Group W]
   [Finite (cs.parabolic J)]
   [Fintype {v : cs.parabolic K // ∀ i ∈ J, ¬ cs.IsLeftDescent (v : W) i}]
 
-/-- Expanding the row shuffle gives the weighted PBW sum over the set product `W_J W_K`.
+/-- Expanding the row shuffle gives the weighted PBW sum over the set product $`W_J W_K`.
 Each element occurs once because the parabolic factorization is unique and length additive. -/
 theorem parabolicEigenSum_mul_sum_eq_sum_parabolic_mul_parabolic
     [Fintype {w : W // w ∈ (cs.parabolic J : Set W) * (cs.parabolic K : Set W)}]
@@ -71,8 +73,8 @@ theorem parabolicEigenSum_mul_sum_eq_sum_parabolic_mul_parabolic
     (fun z ↦ a ^ cs.length (z : W) • Tw q cs z) (fun p ↦ by simp)
   simpa only [Fintype.sum_prod_type] using h
 
-/-- The parabolic shuffle identity: both sides are the weighted PBW sum over `W_J W_K`.
-At `a = q`, row and belt subgroups give the algebraic Garnir identity. -/
+/-- The parabolic shuffle identity: both sides are the weighted PBW sum over $`W_J W_K`.
+At $`a = q`, row and belt subgroups give the algebraic Garnir identity. -/
 theorem parabolicEigenSum_mul_sum_eq_sum_mul_parabolicEigenSum [Finite (cs.parabolic K)]
     [Fintype {u : cs.parabolic J // cs.IsMinimalCosetRep K (u : W)}] (a : R) :
     parabolicEigenSum (q := q) cs J a *
@@ -96,8 +98,8 @@ theorem parabolicEigenSum_mul_sum_eq_sum_mul_parabolicEigenSum [Finite (cs.parab
     (fun z ↦ a ^ cs.length (z : W) • Tw q cs z) (fun p ↦ by simp)
   simpa only [Fintype.sum_prod_type] using h.symm
 
-/-- Each PBW element in the row shuffle product occurs once, with coefficient `a ^ length w`;
-all coefficients outside `W_J W_K` vanish. -/
+/-- Each PBW element in the row shuffle product occurs once, with coefficient
+{lean}`a ^ cs.length w`; all coefficients outside $`W_J W_K` vanish. -/
 @[simp]
 theorem basisTw_repr_parabolicEigenSum_mul_sum (a : R) (w : W)
     [Decidable (w ∈ (cs.parabolic J : Set W) * (cs.parabolic K : Set W))] :
@@ -135,9 +137,9 @@ variable {R : Type*} [CommRing R] {q : Rˣ} {n : ℕ} {W : Type*} [Group W]
   [Finite (cs.parabolic J)]
   [Fintype {v : cs.parabolic K // ∀ i ∈ J, ¬ cs.IsLeftDescent (v : W) i}]
 
-/-- A Garnir shuffle retains the row factors supported away from the belt. More generally,
-if every generator of `L` is either in `K` or in `J` and distant from `K`, the row shuffle
-product is a left multiple of `C_L(a)`. This holds integrally for either Hecke root. -/
+/-- A Garnir shuffle retains the row factors supported away from the belt. More generally, if every
+generator of {lean}`L` is either in {lean}`K` or in {lean}`J` and distant from {lean}`K`, the row
+shuffle product is a left multiple of $`C_L(a)`. This holds integrally for either Hecke root. -/
 theorem exists_mul_parabolicEigenSum_eq_parabolicEigenSum_mul_sum
     [Finite (cs.parabolic K)] (L : Set (Fin (n - 1))) [Finite (cs.parabolic L)]
     {a : R} (ha : a * a = ((q : R) - ↑q⁻¹) * a + 1)

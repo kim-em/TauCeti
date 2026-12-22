@@ -9,27 +9,29 @@ public import TauCeti.Algebra.TypeAHeckeAlgebra.Parabolic.Basic
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Reverse
 public import TauCeti.Algebra.Ring.QuadraticPow
 
+set_option doc.verso true
+
 /-!
 # Parabolic q-symmetrizers
 
-For a standard parabolic subgroup `W_J`, define the weighted sum
-`C_J(a) = ∑ w ∈ W_J, a ^ length w • T_w`. If `a² = (q - q⁻¹)a + 1`, every generator
-indexed by `J` acts on this sum on either side by `a`. The choices `a = q` and
-`a = -q⁻¹` give the row symmetrizer and column antisymmetrizer, respectively. These are the
+For a standard parabolic subgroup $`W_J`, define the weighted sum
+$`C_J(a) = \sum_{w \in W_J} a^{\operatorname{length}(w)} T_w`. If $`a^2 = (q - q^{-1})a + 1`, every
+generator indexed by $`J` acts on this sum on either side by $`a`. The choices $`a = q` and
+$`a = -q^{-1}` give the row symmetrizer and column antisymmetrizer, respectively. These are the
 parabolic sums used to construct Hecke permutation modules and Specht modules.
 
-The identity coefficient is always `1`, even when the parameter is a root of unity. The sum
-is a quasi-idempotent with scalar `∑ w ∈ W_J, a ^ (2 * length w)`. Dividing by this scalar
-produces an idempotent only when it is a unit; no division is made in the definition. Since `W_J`
-is closed under inversion and `length w⁻¹ = length w`, the sum is fixed by the reversal
-anti-involution `T_w ↦ T_(w⁻¹)`.
-Only the parabolic subgroup being summed over needs to be finite.
+The identity coefficient is always $`1`, even when the parameter is a root of unity. The sum is a
+quasi-idempotent with scalar $`\sum_{w \in W_J} a^{2 \operatorname{length}(w)}`. Dividing by this
+scalar produces an idempotent only when it is a unit; no division is made in the definition. Since
+$`W_J` is closed under inversion and $`\operatorname{length}(w^{-1}) = \operatorname{length}(w)`,
+the sum is fixed by the reversal anti-involution $`T_w \mapsto T_{w^{-1}}`. Only the parabolic
+subgroup being summed over needs to be finite.
 
 ## References
 
-* R. Dipper and G. James, *Representations of Hecke algebras of general linear groups*,
+* R. Dipper and G. James, _Representations of Hecke algebras of general linear groups_,
   Proc. London Math. Soc. (3) 52 (1986), 20–52, Section 3.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Chapter 3.
 -/
 
@@ -48,9 +50,9 @@ section Module
 variable {V : Type*} [AddCommMonoid V] [Module (TypeAHeckeAlgebra R q n) V] [Module R V]
   [IsScalarTower R (TypeAHeckeAlgebra R q n) V]
 
-/-- If every generator indexed by `J` acts on a vector of a Hecke module by `b`, then every
-PBW element of the parabolic subgroup acts on it by `b ^ length w`. No quadratic relation for
-`b` is assumed. -/
+/-- If every generator indexed by {lean}`J` acts on a vector of a Hecke module by {lean}`b`, then
+every PBW element of the parabolic subgroup acts on it by {lean}`b ^ cs.length w`. No quadratic
+relation for {lean}`b` is assumed. -/
 theorem Tw_smul_of_forall_T_smul_eq {b : R} {v : V} (hv : ∀ i ∈ J, T q i • v = b • v)
     {w : W} (hw : w ∈ cs.parabolic J) :
     Tw q cs w • v = b ^ cs.length w • v := by
@@ -69,8 +71,8 @@ section Finite
 
 variable [Finite (cs.parabolic J)]
 
-/-- The parabolic weighted sum `C_J(a) = ∑ w ∈ W_J, a ^ length w • T_w`.
-At `a = q` this is the q-symmetrizer, and at `a = -q⁻¹` the q-antisymmetrizer. -/
+/-- The parabolic weighted sum $`C_J(a) = \sum_{w \in W_J} a^{\operatorname{length}(w)} T_w`.
+At $`a = q` this is the q-symmetrizer, and at $`a = -q^{-1}` the q-antisymmetrizer. -/
 noncomputable def parabolicEigenSum (a : R) : TypeAHeckeAlgebra R q n :=
   letI := Fintype.ofFinite (cs.parabolic J)
   ∑ w : cs.parabolic J, a ^ cs.length w • Tw q cs w
@@ -135,8 +137,8 @@ theorem linearIndependent_Tw_mul_parabolicEigenSum (a : R) :
   ext d
   simp [F, f, c]
 
-/-- A parabolic weighted sum is fixed by the reversal anti-involution `T_w ↦ T_(w⁻¹)`, since the
-parabolic subgroup is closed under inversion and inversion preserves length. -/
+/-- A parabolic weighted sum is fixed by the reversal anti-involution $`T_w \mapsto T_{w^{-1}}`,
+since the parabolic subgroup is closed under inversion and inversion preserves length. -/
 @[simp]
 theorem reverse_parabolicEigenSum (a : R) :
     reverse q (parabolicEigenSum (q := q) cs J a) = parabolicEigenSum cs J a := by
@@ -152,7 +154,7 @@ theorem parabolicEigenSum_ne_zero [Nontrivial R] (a : R) :
   have := basisTw_repr_parabolicEigenSum (q := q) cs J a 1
   simp [h] at this
 
-/-- Every parabolic generator acts on the weighted sum on the left by `a`. -/
+/-- Every parabolic generator acts on the weighted sum on the left by {lean}`a`. -/
 theorem T_mul_parabolicEigenSum {a : R} (ha : a * a = ((q : R) - ↑q⁻¹) * a + 1)
     {i : Fin (n - 1)} (hi : i ∈ J) :
     T q i * parabolicEigenSum cs J a = a • parabolicEigenSum cs J a := by
@@ -173,7 +175,7 @@ theorem T_mul_parabolicEigenSum {a : R} (ha : a * a = ((q : R) - ↑q⁻¹) * a 
     · rw [ite_eq_right hd, zero_add, cs.not_isLeftDescent_iff.mp hd, pow_succ, mul_comm]
   · simp [hw, hmem]
 
-/-- Every parabolic generator acts on the weighted sum on the right by `a`. -/
+/-- Every parabolic generator acts on the weighted sum on the right by {lean}`a`. -/
 theorem parabolicEigenSum_mul_T {a : R} (ha : a * a = ((q : R) - ↑q⁻¹) * a + 1)
     {i : Fin (n - 1)} (hi : i ∈ J) :
     parabolicEigenSum cs J a * T q i = a • parabolicEigenSum cs J a := by
@@ -194,7 +196,7 @@ theorem parabolicEigenSum_mul_T {a : R} (ha : a * a = ((q : R) - ↑q⁻¹) * a 
     · rw [ite_eq_right hd, zero_add, cs.not_isRightDescent_iff.mp hd, pow_succ, mul_comm]
   · simp [hw, hmem]
 
-/-- A parabolic PBW element acts on the weighted sum on the left by `a ^ length w`. -/
+/-- A parabolic PBW element acts on the weighted sum on the left by {lean}`a ^ cs.length w`. -/
 theorem Tw_mul_parabolicEigenSum {a : R} (ha : a * a = ((q : R) - ↑q⁻¹) * a + 1)
     {w : W} (hw : w ∈ cs.parabolic J) :
     Tw q cs w * parabolicEigenSum cs J a = a ^ cs.length w • parabolicEigenSum cs J a := by
@@ -220,7 +222,7 @@ theorem Tw_mul_parabolicEigenSum_eq_smul_minimalCosetRep {a : R}
     ← Tw_mul_Tw cs (cs.length_mul_of_isMinimalCosetRep d.property v.property),
     mul_assoc, Tw_mul_parabolicEigenSum cs J ha v.property, mul_smul_comm]
 
-/-- A parabolic PBW element acts on the weighted sum on the right by `a ^ length w`. -/
+/-- A parabolic PBW element acts on the weighted sum on the right by {lean}`a ^ cs.length w`. -/
 theorem parabolicEigenSum_mul_Tw {a : R} (ha : a * a = ((q : R) - ↑q⁻¹) * a + 1)
     {w : W} (hw : w ∈ cs.parabolic J) :
     parabolicEigenSum cs J a * Tw q cs w = a ^ cs.length w • parabolicEigenSum cs J a := by
@@ -253,8 +255,8 @@ section Fintype
 
 variable [Fintype (cs.parabolic J)]
 
-/-- **Quasi-idempotence.** The scalar is the parabolic length generating function evaluated
-at `a²`. This identity remains valid when that scalar vanishes. -/
+/-- *Quasi-idempotence.* The scalar is the parabolic length generating function evaluated
+at $`a^2`. This identity remains valid when that scalar vanishes. -/
 theorem parabolicEigenSum_mul_self {a : R}
     (ha : a * a = ((q : R) - ↑q⁻¹) * a + 1) :
     parabolicEigenSum (q := q) cs J a * parabolicEigenSum cs J a =
@@ -273,7 +275,8 @@ theorem isIdempotentElem_smul_parabolicEigenSum {a : R}
   rw [IsIdempotentElem, smul_mul_assoc, mul_smul_comm, parabolicEigenSum_mul_self cs J ha,
     smul_smul, smul_smul, mul_assoc, h.val_inv_mul, mul_one]
 
-/-- The row q-symmetrizer has quasi-idempotence scalar `∑ w ∈ W_J, q ^ (2 * length w)`. -/
+/-- The row q-symmetrizer has quasi-idempotence scalar
+$`\sum_{w \in W_J} q^{2 \operatorname{length}(w)}`. -/
 theorem parabolicEigenSum_q_mul_self :
     parabolicEigenSum cs J (q : R) * parabolicEigenSum cs J (q : R) =
       (∑ w : cs.parabolic J, (q : R) ^ (2 * cs.length w)) •
@@ -282,7 +285,7 @@ theorem parabolicEigenSum_q_mul_self :
   simp [sub_mul]
 
 /-- The column q-antisymmetrizer has quasi-idempotence scalar
-`∑ w ∈ W_J, q⁻¹ ^ (2 * length w)`. -/
+$`\sum_{w \in W_J} (q^{-1})^{2 \operatorname{length}(w)}`. -/
 theorem parabolicEigenSum_neg_inv_mul_self :
     parabolicEigenSum cs J (-(↑q⁻¹ : R)) * parabolicEigenSum cs J (-(↑q⁻¹ : R)) =
       (∑ w : cs.parabolic J, (↑q⁻¹ : R) ^ (2 * cs.length w)) •
@@ -292,9 +295,10 @@ theorem parabolicEigenSum_neg_inv_mul_self :
   rw [parabolicEigenSum_mul_self cs J ha]
   simp [pow_mul]
 
-/-- **The weighted sum on a common eigenvector.** In a representation `ρ` of `H_n(q)`, if every
-generator indexed by `J` acts on a vector `v` by the scalar `a`, then the parabolic weighted sum
-`C_J(a)` acts on `v` by its quasi-idempotence scalar `∑ w ∈ W_J, a ^ (2 * length w)`. -/
+/-- *The weighted sum on a common eigenvector.* In a representation {lean}`ρ` of $`H_n(q)`, if every
+generator indexed by {lean}`J` acts on a vector {lean}`v` by the scalar {lean}`a`, then the
+parabolic weighted sum $`C_J(a)` acts on {lean}`v` by its quasi-idempotence scalar
+$`\sum_{w \in W_J} a^{2 \operatorname{length}(w)}`. -/
 theorem parabolicEigenSum_apply_of_forall_T_apply_eq {M : Type*} [AddCommMonoid M] [Module R M]
     (ρ : TypeAHeckeAlgebra R q n →ₐ[R] Module.End R M) {a : R} {v : M}
     (hv : ∀ i ∈ J, ρ (T q i) v = a • v) :
@@ -322,9 +326,10 @@ section Module
 variable {V : Type*} [AddCommMonoid V] [Module (TypeAHeckeAlgebra R q n) V] [Module R V]
   [IsScalarTower R (TypeAHeckeAlgebra R q n) V]
 
-/-- A parabolic weighted sum with weight `a` acts on a simultaneous `b`-eigenvector of the
-generators indexed by `J` by the scalar `∑ w ∈ W_J, (a * b) ^ length w`. With `a = b` a root of
-the Hecke quadratic this is the quasi-idempotence scalar of `parabolicEigenSum_mul_self`. -/
+/-- A parabolic weighted sum with weight {lean}`a` acts on a simultaneous {lean}`b`-eigenvector of
+the generators indexed by {lean}`J` by the scalar
+$`\sum_{w \in W_J} (a b)^{\operatorname{length}(w)}`. With $`a = b` a root of the Hecke quadratic
+this is the quasi-idempotence scalar of {name}`parabolicEigenSum_mul_self`. -/
 theorem parabolicEigenSum_smul_of_forall_T_smul_eq [Fintype (cs.parabolic J)] {a b : R} {v : V}
     (hv : ∀ i ∈ J, T q i • v = b • v) :
     parabolicEigenSum (q := q) cs J a • v =

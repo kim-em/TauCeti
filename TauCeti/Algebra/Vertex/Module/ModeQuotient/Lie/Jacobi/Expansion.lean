@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Vertex.Module.ModeQuotient.Lie.Bracket
 public import TauCeti.Algebra.Vertex.Truncation
 import TauCeti.Algebra.BigOperators.Finset.Range
 
+set_option doc.verso true
+
 /-!
 # Nested finite sums from weighted quotient support
 

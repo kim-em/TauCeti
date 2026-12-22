@@ -11,61 +11,71 @@ public import TauCeti.RepresentationTheory.Symmetric.Symmetrizer
 public import TauCeti.RepresentationTheory.Symmetric.TableauSubgroupConjugacy
 public import TauCeti.RepresentationTheory.Symmetric.YoungSubgroup.Parabolic
 public import TauCeti.RingTheory.TwoSidedIdeal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Young `q`-symmetrizers and `q`-antisymmetrizers in type-`A` Hecke algebras
+# Young $`q`-symmetrizers and $`q`-antisymmetrizers in type-$`A` Hecke algebras
 
-For a partition `μ` of `n`, `TauCeti.youngParabolicSet μ` presents the Young subgroup
-`TauCeti.youngSubgroup μ` as a standard parabolic subgroup of `permCoxeterSystem n`. Specializing
-`TauCeti.TypeAHeckeAlgebra.parabolicEigenSum` to `youngParabolicSet μ` at the two roots `q` and
-`-q⁻¹` of the Hecke quadratic relation defines:
+For a partition $`\mu` of $`n`, {forward_lean}`TauCeti.youngParabolicSet μ` presents the Young
+subgroup {forward_lean}`TauCeti.youngSubgroup μ` as a standard parabolic subgroup of
+{forward_lean (ns := TauCeti.TypeAHeckeAlgebra)}`permCoxeterSystem n`. Specializing
+{name}`TauCeti.TypeAHeckeAlgebra.parabolicEigenSum` to
+{forward_lean (ns := TauCeti.TypeAHeckeAlgebra)}`youngParabolicSet μ` at the two roots $`q` and
+$`-q^{-1}` of the Hecke quadratic relation defines:
 
-* `TauCeti.TypeAHeckeAlgebra.youngRowSymmetrizer q μ`: the Young `q`-symmetrizer
-  `x_μ = ∑_{w ∈ S_μ} q^{ℓ(w)} T_w`, and
-* `TauCeti.TypeAHeckeAlgebra.youngAntisymmetrizer q μ`: the Young `q`-antisymmetrizer
-  `y_μ = ∑_{w ∈ S_μ} (-q⁻¹)^{ℓ(w)} T_w` (summing over `S_μ`; column antisymmetrization for a
-  Young diagram `D` uses the transpose shape `shapePartition D.transpose`).
+* {forward_lean (ns := TauCeti.TypeAHeckeAlgebra)}`youngRowSymmetrizer q μ`: the Young
+  $`q`-symmetrizer $`x_{\mu} = \sum_{w \in S_{\mu}} q^{\mathcal{l}(w)} T_w`, and
+* {forward_lean (ns := TauCeti.TypeAHeckeAlgebra)}`youngAntisymmetrizer q μ`: the Young
+  $`q`-antisymmetrizer $`y_{\mu} = \sum_{w \in S_{\mu}} (-q^{-1})^{\mathcal{l}(w)} T_w` (summing
+  over $`S_{\mu}`; column antisymmetrization for a Young diagram $`D` uses the transpose shape
+  {name}`TauCeti.shapePartition` of {name}`YoungDiagram.transpose` $`D`).
 
-Both elements are defined integrally over any commutative ring `R` and any unit `q : Rˣ`, with
-identity PBW coefficient `1` and without inverting quantum factorials. Using the Young parabolic
-Poincaré polynomial (`TauCeti.sum_pow_length_parabolic_youngParabolicSet`), this file proves their
-quantum-factorial quasi-idempotence identities over arbitrary commutative rings (including at roots
-of unity where the scalar vanishes), records the normalized idempotents when the quantum-factorial
-product is a unit, evaluates the extreme partitions `(1ⁿ)` and `(n)`, and proves that at `q = 1`
-`groupAlgebraEquiv` sends `youngRowSymmetrizer` to the classical row symmetrizer of the
-row-superstandard tableau.
+Both elements are defined integrally over any commutative ring $`R` and any unit $`q : R^x`, with
+identity PBW coefficient $`1` and without inverting quantum factorials. Using the Young parabolic
+Poincaré polynomial ({name}`TauCeti.sum_pow_length_parabolic_youngParabolicSet`), this file proves
+their quantum-factorial quasi-idempotence identities over arbitrary commutative rings (including at
+roots of unity where the scalar vanishes), records the normalized idempotents when the
+quantum-factorial product is a unit, evaluates the extreme partitions $`(1^n)` and $`(n)`, and
+proves that at $`q = 1`
+{name (full := TauCeti.TypeAHeckeAlgebra.groupAlgebraEquiv)}`groupAlgebraEquiv` sends
+{forward (full := TauCeti.TypeAHeckeAlgebra.youngRowSymmetrizer)}`youngRowSymmetrizer` to the
+classical row symmetrizer of the row-superstandard tableau.
 
 ## Main definitions
 
-* `TauCeti.TypeAHeckeAlgebra.youngRowSymmetrizer`: the Young `q`-symmetrizer `x_μ`.
-* `TauCeti.TypeAHeckeAlgebra.youngAntisymmetrizer`: the Young `q`-antisymmetrizer `y_μ`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.youngRowSymmetrizer`: the Young $`q`-symmetrizer $`x_{\mu}`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.youngAntisymmetrizer`: the Young $`q`-antisymmetrizer
+  $`y_{\mu}`.
 
 ## Main results
 
-* `TauCeti.TypeAHeckeAlgebra.Tw_mul_youngRowSymmetrizer`,
-  `TauCeti.TypeAHeckeAlgebra.youngRowSymmetrizer_mul_Tw`,
-  `TauCeti.TypeAHeckeAlgebra.Tw_mul_youngAntisymmetrizer`,
-  `TauCeti.TypeAHeckeAlgebra.youngAntisymmetrizer_mul_Tw`: left and right absorption of PBW
-  elements of `youngSubgroup μ`.
-* `TauCeti.TypeAHeckeAlgebra.youngRowSymmetrizer_mul_self` and
-  `TauCeti.TypeAHeckeAlgebra.youngAntisymmetrizer_mul_self`: quantum-factorial
+* {forward}`TauCeti.TypeAHeckeAlgebra.Tw_mul_youngRowSymmetrizer`,
+  {forward}`TauCeti.TypeAHeckeAlgebra.youngRowSymmetrizer_mul_Tw`,
+  {forward}`TauCeti.TypeAHeckeAlgebra.Tw_mul_youngAntisymmetrizer`,
+  {forward}`TauCeti.TypeAHeckeAlgebra.youngAntisymmetrizer_mul_Tw`: left and right absorption of PBW
+  elements of {forward_lean (ns := TauCeti.TypeAHeckeAlgebra)}`youngSubgroup μ`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.youngRowSymmetrizer_mul_self` and
+  {forward}`TauCeti.TypeAHeckeAlgebra.youngAntisymmetrizer_mul_self`: quantum-factorial
   quasi-idempotence.
-* `TauCeti.TypeAHeckeAlgebra.reverse_youngRowSymmetrizer` and
-  `TauCeti.TypeAHeckeAlgebra.reverse_youngAntisymmetrizer`: both are fixed by the reversal
-  anti-involution `T_w ↦ T_(w⁻¹)`, so the two-sided ideal generated by any family of Young
+* {forward}`TauCeti.TypeAHeckeAlgebra.reverse_youngRowSymmetrizer` and
+  {forward}`TauCeti.TypeAHeckeAlgebra.reverse_youngAntisymmetrizer`: both are fixed by the reversal
+  anti-involution $`T_w \mapsto T_{w^{-1}}`, so the two-sided ideal generated by any family of Young
   symmetrizers, or of Young antisymmetrizers, is reversal-stable
-  (`TauCeti.TypeAHeckeAlgebra.reverse_mem_span_image_youngRowSymmetrizer_iff`,
-  `TauCeti.TypeAHeckeAlgebra.reverse_mem_span_image_youngAntisymmetrizer_iff`).
-* `TauCeti.TypeAHeckeAlgebra.cast_mem_span_image_youngRowSymmetrizer_iff`: these ideals are
+  ({forward}`TauCeti.TypeAHeckeAlgebra.reverse_mem_span_image_youngRowSymmetrizer_iff`,
+  {forward}`TauCeti.TypeAHeckeAlgebra.reverse_mem_span_image_youngAntisymmetrizer_iff`).
+* {forward}`TauCeti.TypeAHeckeAlgebra.cast_mem_span_image_youngRowSymmetrizer_iff`: these ideals are
   compatible with the transport along an equality of strand counts.
-* `TauCeti.TypeAHeckeAlgebra.groupAlgebraEquiv_youngRowSymmetrizer_shapePartition`: classical
-  `q = 1` specialization to `YoungTableau.rowSymmetrizer`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.groupAlgebraEquiv_youngRowSymmetrizer_shapePartition`:
+  classical $`q = 1` specialization to
+  {name (full := TauCeti.YoungTableau.rowSymmetrizer)}`YoungTableau.rowSymmetrizer`.
 
 ## References
 
-* R. Dipper and G. James, *Representations of Hecke algebras of general linear groups*,
+* R. Dipper and G. James, _Representations of Hecke algebras of general linear groups_,
   Proc. London Math. Soc. (3) 52 (1986), 20–52, Section 3.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Sections 3.1–3.2.
 -/
 
@@ -79,12 +89,13 @@ variable {R : Type*} [CommRing R]
 
 /-! ### Definitions, PBW coordinates, and subgroup sums -/
 
-/-- **The Young `q`-symmetrizer** `x_μ = ∑_{w ∈ S_μ} q^{ℓ(w)} T_w` in `TypeAHeckeAlgebra R q n`. -/
+/-- *The Young {lean}`q`-symmetrizer* $`x_{\mu} = \sum_{w \in S_{\mu}} q^{\mathcal{l}(w)} T_w` in
+{lean}`TypeAHeckeAlgebra R q n`. -/
 noncomputable def youngRowSymmetrizer (q : Rˣ) {n : ℕ} (μ : n.Partition) :
     TypeAHeckeAlgebra R q n :=
   parabolicEigenSum (q := q) (permCoxeterSystem n) (youngParabolicSet μ) (q : R)
 
-/-- Unfolding equation for `youngRowSymmetrizer` in terms of `parabolicEigenSum`. -/
+/-- Unfolding equation for {name}`youngRowSymmetrizer` in terms of {name}`parabolicEigenSum`. -/
 theorem youngRowSymmetrizer_def (q : Rˣ) {n : ℕ} (μ : n.Partition) :
     youngRowSymmetrizer q μ =
       parabolicEigenSum (q := q) (permCoxeterSystem n) (youngParabolicSet μ) (q : R) :=
@@ -96,37 +107,41 @@ theorem negEquiv_youngRowSymmetrizer (q : Rˣ) {n : ℕ} (ν : n.Partition) :
     negEquiv R q n (youngRowSymmetrizer q ν) = youngRowSymmetrizer (-q) ν := by
   simp only [youngRowSymmetrizer_def, negEquiv_parabolicEigenSum, Units.val_neg]
 
-/-- **The Young `q`-antisymmetrizer** `y_μ = ∑_{w ∈ S_μ} (-q⁻¹)^{ℓ(w)} T_w` in
-`TypeAHeckeAlgebra R q n`. It sums over `youngSubgroup μ` (`S_μ`); column antisymmetrization for a
-Young diagram `D` uses the transpose partition `shapePartition D.transpose`. -/
+/-- *The Young {lean}`q`-antisymmetrizer*
+$`y_{\mu} = \sum_{w \in S_{\mu}} (-q^{-1})^{\mathcal{l}(w)} T_w` in {lean}`TypeAHeckeAlgebra R q n`.
+It sums over {lean}`youngSubgroup μ` ($`S_{\mu}`); column antisymmetrization for a Young diagram
+$`D` uses the transpose partition {name}`shapePartition` of {name}`YoungDiagram.transpose` $`D`. -/
 noncomputable def youngAntisymmetrizer (q : Rˣ) {n : ℕ} (μ : n.Partition) :
     TypeAHeckeAlgebra R q n :=
   parabolicEigenSum (q := q) (permCoxeterSystem n) (youngParabolicSet μ) (-(↑q⁻¹ : R))
 
-/-- Unfolding equation for `youngAntisymmetrizer` in terms of `parabolicEigenSum`. -/
+/-- Unfolding equation for {name}`youngAntisymmetrizer` in terms of {name}`parabolicEigenSum`. -/
 theorem youngAntisymmetrizer_def (q : Rˣ) {n : ℕ} (μ : n.Partition) :
     youngAntisymmetrizer q μ =
       parabolicEigenSum (q := q) (permCoxeterSystem n) (youngParabolicSet μ) (-(↑q⁻¹ : R)) :=
   (rfl)
 
-/-- The Young `q`-symmetrizer belongs to the parabolic Hecke subalgebra of `youngParabolicSet μ`. -/
+/-- The Young {lean}`q`-symmetrizer belongs to the parabolic Hecke subalgebra of
+{lean}`youngParabolicSet μ`. -/
 theorem youngRowSymmetrizer_mem_parabolic (q : Rˣ) {n : ℕ} (μ : n.Partition) :
     youngRowSymmetrizer q μ ∈ parabolic q (youngParabolicSet μ) :=
   parabolicEigenSum_mem_parabolic (permCoxeterSystem n) (youngParabolicSet μ) (q : R)
 
-/-- The Young `q`-antisymmetrizer belongs to the parabolic Hecke subalgebra of
-`youngParabolicSet μ`. -/
+/-- The Young {lean}`q`-antisymmetrizer belongs to the parabolic Hecke subalgebra of
+{lean}`youngParabolicSet μ`. -/
 theorem youngAntisymmetrizer_mem_parabolic (q : Rˣ) {n : ℕ} (μ : n.Partition) :
     youngAntisymmetrizer q μ ∈ parabolic q (youngParabolicSet μ) :=
   parabolicEigenSum_mem_parabolic (permCoxeterSystem n) (youngParabolicSet μ) (-(↑q⁻¹ : R))
 
-/-- The Young `q`-symmetrizer is fixed by the reversal anti-involution `T_w ↦ T_(w⁻¹)`. -/
+/-- The Young {lean}`q`-symmetrizer is fixed by the reversal anti-involution
+$`T_w \mapsto T_{w^{-1}}`. -/
 @[simp]
 theorem reverse_youngRowSymmetrizer (q : Rˣ) {n : ℕ} (μ : n.Partition) :
     reverse q (youngRowSymmetrizer (R := R) q μ) = youngRowSymmetrizer q μ :=
   reverse_parabolicEigenSum _ _ _
 
-/-- The Young `q`-antisymmetrizer is fixed by the reversal anti-involution `T_w ↦ T_(w⁻¹)`. -/
+/-- The Young {lean}`q`-antisymmetrizer is fixed by the reversal anti-involution
+$`T_w \mapsto T_{w^{-1}}`. -/
 @[simp]
 theorem reverse_youngAntisymmetrizer (q : Rˣ) {n : ℕ} (μ : n.Partition) :
     reverse q (youngAntisymmetrizer (R := R) q μ) = youngAntisymmetrizer q μ :=
@@ -144,9 +159,10 @@ private theorem reverse_mem_span_iff_of_forall_reverse_eq (q : Rˣ) {n : ℕ}
     rwa [Set.image_congr hS, Set.image_id'] at hz'
   exact ⟨fun hx ↦ reverse_reverse x ▸ h _ hx, h x⟩
 
-/-- The two-sided ideal generated by any family of Young `q`-symmetrizers is stable under the
-reversal anti-involution, since each `x_ν` is fixed by it. This is not a `simp` lemma: `simp`
-unfolds membership in `TwoSidedIdeal.span` through `TwoSidedIdeal.mem_ofRingCon`. -/
+/-- The two-sided ideal generated by any family of Young {lean}`q`-symmetrizers is stable under the
+reversal anti-involution, since each $`x_{\nu}` is fixed by it. This is not a {tactic}`simp` lemma:
+{tactic}`simp` unfolds membership in {name}`TwoSidedIdeal.span` through
+{name}`TwoSidedIdeal.mem_ofRingCon`. -/
 theorem reverse_mem_span_image_youngRowSymmetrizer_iff (q : Rˣ) {n : ℕ} {s : Set n.Partition}
     {x : TypeAHeckeAlgebra R q n} :
     reverse q x ∈ TwoSidedIdeal.span (youngRowSymmetrizer q '' s) ↔
@@ -155,10 +171,10 @@ theorem reverse_mem_span_image_youngRowSymmetrizer_iff (q : Rˣ) {n : ℕ} {s : 
     rintro _ ⟨ν, -, rfl⟩
     exact reverse_youngRowSymmetrizer q ν
 
-/-- The two-sided ideal generated by any family of Young `q`-antisymmetrizers is stable under the
-reversal anti-involution, since each `y_ν` is fixed by it. Like
-`TauCeti.TypeAHeckeAlgebra.reverse_mem_span_image_youngRowSymmetrizer_iff`, it is not a `simp`
-lemma. -/
+/-- The two-sided ideal generated by any family of Young {lean}`q`-antisymmetrizers is stable under
+the reversal anti-involution, since each $`y_{\nu}` is fixed by it. Like
+{name}`TauCeti.TypeAHeckeAlgebra.reverse_mem_span_image_youngRowSymmetrizer_iff`, it is not a
+{tactic}`simp` lemma. -/
 theorem reverse_mem_span_image_youngAntisymmetrizer_iff (q : Rˣ) {n : ℕ} {s : Set n.Partition}
     {x : TypeAHeckeAlgebra R q n} :
     reverse q x ∈ TwoSidedIdeal.span (youngAntisymmetrizer q '' s) ↔
@@ -167,8 +183,8 @@ theorem reverse_mem_span_image_youngAntisymmetrizer_iff (q : Rˣ) {n : ℕ} {s :
     rintro _ ⟨ν, -, rfl⟩
     exact reverse_youngAntisymmetrizer q ν
 
-/-- Transport along an equality `m = n` of strand counts preserves the two-sided ideal generated
-by the Young `q`-symmetrizers of a set of partitions, the partitions being matched by their
+/-- Transport along an equality $`m = n` of strand counts preserves the two-sided ideal generated
+by the Young {lean}`q`-symmetrizers of a set of partitions, the partitions being matched by their
 parts. -/
 theorem cast_mem_span_image_youngRowSymmetrizer_iff (q : Rˣ) {m n : ℕ} (h : m = n)
     {s : Set m.Partition} {s' : Set n.Partition}
@@ -180,8 +196,8 @@ theorem cast_mem_span_image_youngRowSymmetrizer_iff (q : Rˣ) {m n : ℕ} (h : m
   obtain rfl := Set.image_injective.mpr (fun _ _ ↦ Nat.Partition.ext) hs
   rw [AlgEquiv.cast_apply, cast_eq]
 
-/-- Transport along an equality `m = n` of strand counts sends the Young `q`-symmetrizer of a
-partition of `m` to that of the partition of `n` with the same parts. -/
+/-- Transport along an equality $`m = n` of strand counts sends the Young {lean}`q`-symmetrizer of a
+partition of {lean}`m` to that of the partition of {lean}`n` with the same parts. -/
 theorem cast_youngRowSymmetrizer (q : Rˣ) {m n : ℕ} (h : m = n) {μ : m.Partition}
     {ν : n.Partition} (hμν : μ.parts = ν.parts) :
     AlgEquiv.cast (R := R) (A := TypeAHeckeAlgebra R q) h (youngRowSymmetrizer q μ) =
@@ -191,8 +207,8 @@ theorem cast_youngRowSymmetrizer (q : Rˣ) {m n : ℕ} (h : m = n) {μ : m.Parti
   rw [AlgEquiv.cast_apply, cast_eq]
 
 open scoped Classical in
-/-- The PBW coefficient of `w` in `youngRowSymmetrizer q μ` is `q ^ ℓ(w)` on `youngSubgroup μ` and
-`0` outside it. -/
+/-- The PBW coefficient of {lean}`w` in {lean}`youngRowSymmetrizer q μ` is $`q^{\mathcal{l}}(w)` on
+{lean}`youngSubgroup μ` and $`0` outside it. -/
 @[simp]
 theorem basisTw_repr_youngRowSymmetrizer (q : Rˣ) {n : ℕ} (μ : n.Partition)
     (w : Equiv.Perm (Fin n)) :
@@ -202,8 +218,8 @@ theorem basisTw_repr_youngRowSymmetrizer (q : Rˣ) {n : ℕ} (μ : n.Partition)
   simp only [parabolic_youngParabolicSet_eq_youngSubgroup]
 
 open scoped Classical in
-/-- The PBW coefficient of `w` in `youngAntisymmetrizer q μ` is `(-q⁻¹) ^ ℓ(w)` on
-`youngSubgroup μ` and `0` outside it. -/
+/-- The PBW coefficient of {lean}`w` in {lean}`youngAntisymmetrizer q μ` is
+$`(-q^{-1})^{\mathcal{l}}(w)` on {lean}`youngSubgroup μ` and $`0` outside it. -/
 @[simp]
 theorem basisTw_repr_youngAntisymmetrizer (q : Rˣ) {n : ℕ} (μ : n.Partition)
     (w : Equiv.Perm (Fin n)) :
@@ -212,7 +228,7 @@ theorem basisTw_repr_youngAntisymmetrizer (q : Rˣ) {n : ℕ} (μ : n.Partition)
   rw [youngAntisymmetrizer_def, basisTw_repr_parabolicEigenSum]
   simp only [parabolic_youngParabolicSet_eq_youngSubgroup]
 
-/-- Sum expansion of `youngRowSymmetrizer q μ` directly over `youngSubgroup μ`. -/
+/-- Sum expansion of {lean}`youngRowSymmetrizer q μ` directly over {lean}`youngSubgroup μ`. -/
 theorem youngRowSymmetrizer_eq_sum (q : Rˣ) {n : ℕ} (μ : n.Partition)
     [Fintype (youngSubgroup μ)] :
     youngRowSymmetrizer q μ =
@@ -225,7 +241,7 @@ theorem youngRowSymmetrizer_eq_sum (q : Rˣ) {n : ℕ} (μ : n.Partition)
   rw [youngRowSymmetrizer_def, parabolicEigenSum_eq_sum]
   exact Fintype.sum_equiv e _ _ fun _ => rfl
 
-/-- Sum expansion of `youngAntisymmetrizer q μ` directly over `youngSubgroup μ`. -/
+/-- Sum expansion of {lean}`youngAntisymmetrizer q μ` directly over {lean}`youngSubgroup μ`. -/
 theorem youngAntisymmetrizer_eq_sum (q : Rˣ) {n : ℕ} (μ : n.Partition)
     [Fintype (youngSubgroup μ)] :
     youngAntisymmetrizer q μ =
@@ -238,34 +254,35 @@ theorem youngAntisymmetrizer_eq_sum (q : Rˣ) {n : ℕ} (μ : n.Partition)
   rw [youngAntisymmetrizer_def, parabolicEigenSum_eq_sum]
   exact Fintype.sum_equiv e _ _ fun _ => rfl
 
-/-- Over any nontrivial commutative ring, `youngRowSymmetrizer q μ` is nonzero. -/
+/-- Over any nontrivial commutative ring, {lean}`youngRowSymmetrizer q μ` is nonzero. -/
 theorem youngRowSymmetrizer_ne_zero [Nontrivial R] (q : Rˣ) {n : ℕ} (μ : n.Partition) :
     youngRowSymmetrizer q μ ≠ 0 :=
   parabolicEigenSum_ne_zero (permCoxeterSystem n) (youngParabolicSet μ) (q : R)
 
-/-- Over any nontrivial commutative ring, `youngAntisymmetrizer q μ` is nonzero. -/
+/-- Over any nontrivial commutative ring, {lean}`youngAntisymmetrizer q μ` is nonzero. -/
 theorem youngAntisymmetrizer_ne_zero [Nontrivial R] (q : Rˣ) {n : ℕ} (μ : n.Partition) :
     youngAntisymmetrizer q μ ≠ 0 :=
   parabolicEigenSum_ne_zero (permCoxeterSystem n) (youngParabolicSet μ) (-(↑q⁻¹ : R))
 
-/-! ### Eigenvalue absorption on `youngParabolicSet μ` and `youngSubgroup μ` -/
+/-! ### Eigenvalue absorption on {forward_lean}`youngParabolicSet μ` and
+{forward_lean}`youngSubgroup μ` -/
 
-/-- Left multiplication by `T q i` for `i ∈ youngParabolicSet μ` scales `youngRowSymmetrizer q μ`
-by `q`. -/
+/-- Left multiplication by {lean}`T q i` for {lean}`i ∈ youngParabolicSet μ` scales
+{lean}`youngRowSymmetrizer q μ` by {lean}`q`. -/
 theorem T_mul_youngRowSymmetrizer (q : Rˣ) {n : ℕ} (μ : n.Partition) {i : Fin (n - 1)}
     (hi : i ∈ youngParabolicSet μ) :
     T q i * youngRowSymmetrizer q μ = (q : R) • youngRowSymmetrizer q μ :=
   T_mul_parabolicEigenSum (permCoxeterSystem n) (youngParabolicSet μ) (by simp [sub_mul]) hi
 
-/-- Right multiplication by `T q i` for `i ∈ youngParabolicSet μ` scales `youngRowSymmetrizer q μ`
-by `q`. -/
+/-- Right multiplication by {lean}`T q i` for {lean}`i ∈ youngParabolicSet μ` scales
+{lean}`youngRowSymmetrizer q μ` by {lean}`q`. -/
 theorem youngRowSymmetrizer_mul_T (q : Rˣ) {n : ℕ} (μ : n.Partition) {i : Fin (n - 1)}
     (hi : i ∈ youngParabolicSet μ) :
     youngRowSymmetrizer q μ * T q i = (q : R) • youngRowSymmetrizer q μ :=
   parabolicEigenSum_mul_T (permCoxeterSystem n) (youngParabolicSet μ) (by simp [sub_mul]) hi
 
-/-- Left multiplication by `Tw q (permCoxeterSystem n) w` for `w ∈ youngSubgroup μ` scales
-`youngRowSymmetrizer q μ` by `q ^ ℓ(w)`. -/
+/-- Left multiplication by {lean}`Tw q (permCoxeterSystem n) w` for {lean}`w ∈ youngSubgroup μ`
+scales {lean}`youngRowSymmetrizer q μ` by $`q^{\mathcal{l}}(w)`. -/
 theorem Tw_mul_youngRowSymmetrizer (q : Rˣ) {n : ℕ} (μ : n.Partition) {w : Equiv.Perm (Fin n)}
     (hw : w ∈ youngSubgroup μ) :
     Tw q (permCoxeterSystem n) w * youngRowSymmetrizer q μ =
@@ -273,8 +290,8 @@ theorem Tw_mul_youngRowSymmetrizer (q : Rˣ) {n : ℕ} (μ : n.Partition) {w : E
   rw [← parabolic_youngParabolicSet_eq_youngSubgroup] at hw
   exact Tw_mul_parabolicEigenSum (permCoxeterSystem n) (youngParabolicSet μ) (by simp [sub_mul]) hw
 
-/-- Right multiplication by `Tw q (permCoxeterSystem n) w` for `w ∈ youngSubgroup μ` scales
-`youngRowSymmetrizer q μ` by `q ^ ℓ(w)`. -/
+/-- Right multiplication by {lean}`Tw q (permCoxeterSystem n) w` for {lean}`w ∈ youngSubgroup μ`
+scales {lean}`youngRowSymmetrizer q μ` by $`q^{\mathcal{l}}(w)`. -/
 theorem youngRowSymmetrizer_mul_Tw (q : Rˣ) {n : ℕ} (μ : n.Partition) {w : Equiv.Perm (Fin n)}
     (hw : w ∈ youngSubgroup μ) :
     youngRowSymmetrizer q μ * Tw q (permCoxeterSystem n) w =
@@ -282,22 +299,22 @@ theorem youngRowSymmetrizer_mul_Tw (q : Rˣ) {n : ℕ} (μ : n.Partition) {w : E
   rw [← parabolic_youngParabolicSet_eq_youngSubgroup] at hw
   exact parabolicEigenSum_mul_Tw (permCoxeterSystem n) (youngParabolicSet μ) (by simp [sub_mul]) hw
 
-/-- Left multiplication by `T q i` for `i ∈ youngParabolicSet μ` scales
-`youngAntisymmetrizer q μ` by `-q⁻¹`. -/
+/-- Left multiplication by {lean}`T q i` for {lean}`i ∈ youngParabolicSet μ` scales
+{lean}`youngAntisymmetrizer q μ` by $`-q^{-1}`. -/
 theorem T_mul_youngAntisymmetrizer (q : Rˣ) {n : ℕ} (μ : n.Partition) {i : Fin (n - 1)}
     (hi : i ∈ youngParabolicSet μ) :
     T q i * youngAntisymmetrizer q μ = (-(↑q⁻¹ : R)) • youngAntisymmetrizer q μ :=
   T_mul_parabolicEigenSum (permCoxeterSystem n) (youngParabolicSet μ) (by simp [sub_mul]) hi
 
-/-- Right multiplication by `T q i` for `i ∈ youngParabolicSet μ` scales
-`youngAntisymmetrizer q μ` by `-q⁻¹`. -/
+/-- Right multiplication by {lean}`T q i` for {lean}`i ∈ youngParabolicSet μ` scales
+{lean}`youngAntisymmetrizer q μ` by $`-q^{-1}`. -/
 theorem youngAntisymmetrizer_mul_T (q : Rˣ) {n : ℕ} (μ : n.Partition) {i : Fin (n - 1)}
     (hi : i ∈ youngParabolicSet μ) :
     youngAntisymmetrizer q μ * T q i = (-(↑q⁻¹ : R)) • youngAntisymmetrizer q μ :=
   parabolicEigenSum_mul_T (permCoxeterSystem n) (youngParabolicSet μ) (by simp [sub_mul]) hi
 
-/-- Left multiplication by `Tw q (permCoxeterSystem n) w` for `w ∈ youngSubgroup μ` scales
-`youngAntisymmetrizer q μ` by `(-q⁻¹) ^ ℓ(w)`. -/
+/-- Left multiplication by {lean}`Tw q (permCoxeterSystem n) w` for {lean}`w ∈ youngSubgroup μ`
+scales {lean}`youngAntisymmetrizer q μ` by $`(-q^{-1})^{\mathcal{l}}(w)`. -/
 theorem Tw_mul_youngAntisymmetrizer (q : Rˣ) {n : ℕ} (μ : n.Partition) {w : Equiv.Perm (Fin n)}
     (hw : w ∈ youngSubgroup μ) :
     Tw q (permCoxeterSystem n) w * youngAntisymmetrizer q μ =
@@ -305,8 +322,8 @@ theorem Tw_mul_youngAntisymmetrizer (q : Rˣ) {n : ℕ} (μ : n.Partition) {w : 
   rw [← parabolic_youngParabolicSet_eq_youngSubgroup] at hw
   exact Tw_mul_parabolicEigenSum (permCoxeterSystem n) (youngParabolicSet μ) (by simp [sub_mul]) hw
 
-/-- Right multiplication by `Tw q (permCoxeterSystem n) w` for `w ∈ youngSubgroup μ` scales
-`youngAntisymmetrizer q μ` by `(-q⁻¹) ^ ℓ(w)`. -/
+/-- Right multiplication by {lean}`Tw q (permCoxeterSystem n) w` for {lean}`w ∈ youngSubgroup μ`
+scales {lean}`youngAntisymmetrizer q μ` by $`(-q^{-1})^{\mathcal{l}}(w)`. -/
 theorem youngAntisymmetrizer_mul_Tw (q : Rˣ) {n : ℕ} (μ : n.Partition) {w : Equiv.Perm (Fin n)}
     (hw : w ∈ youngSubgroup μ) :
     youngAntisymmetrizer q μ * Tw q (permCoxeterSystem n) w =
@@ -316,10 +333,10 @@ theorem youngAntisymmetrizer_mul_Tw (q : Rˣ) {n : ℕ} (μ : n.Partition) {w : 
 
 /-! ### Quantum-factorial quasi-idempotence and unit-scalar idempotents -/
 
-/-- **Quantum-factorial quasi-idempotence on `youngParabolicSet μ`.** At any root `a` of the Hecke
-quadratic relation, the parabolic weighted sum on `youngParabolicSet μ` squares to the product of
-the quantum factorials of the parts of `μ` at `a²` times itself, including when that scalar is
-zero. -/
+/-- *Quantum-factorial quasi-idempotence on {lean}`youngParabolicSet μ`.* At any root {lean}`a` of
+the Hecke quadratic relation, the parabolic weighted sum on {lean}`youngParabolicSet μ` squares to
+the product of the quantum factorials of the parts of {lean}`μ` at $`a^2` times itself, including
+when that scalar is zero. -/
 theorem parabolicEigenSum_youngParabolicSet_mul_self (q : Rˣ) {n : ℕ} (μ : n.Partition) {a : R}
     (ha : a * a = ((q : R) - ↑q⁻¹) * a + 1) :
     parabolicEigenSum (permCoxeterSystem n) (youngParabolicSet μ) a *
@@ -331,16 +348,18 @@ theorem parabolicEigenSum_youngParabolicSet_mul_self (q : Rˣ) {n : ℕ} (μ : n
   congr 1
   simpa only [pow_mul] using sum_pow_length_parabolic_youngParabolicSet (a ^ 2) μ
 
-/-- **Quantum-factorial quasi-idempotence of `youngRowSymmetrizer`:** `x_μ²` equals
-`(∏_i [μ_i]_{q²}!) • x_μ` over every commutative ring `R`, without invertibility assumptions. -/
+/-- *Quantum-factorial quasi-idempotence of {name}`youngRowSymmetrizer`:* $`x_{\mu}^2` equals
+$`(\prod_i [\mu_i]_{q^2}!) \cdot x_{\mu}` over every commutative ring {lean}`R`, without
+invertibility assumptions. -/
 theorem youngRowSymmetrizer_mul_self (q : Rˣ) {n : ℕ} (μ : n.Partition) :
     youngRowSymmetrizer q μ * youngRowSymmetrizer q μ =
       (μ.parts.map fun p => ∏ d ∈ Finset.Icc 1 p, ∑ j ∈ Finset.range d, (q : R) ^ (2 * j)).prod •
         youngRowSymmetrizer q μ :=
   parabolicEigenSum_youngParabolicSet_mul_self q μ (by simp [sub_mul])
 
-/-- **Quantum-factorial quasi-idempotence of `youngAntisymmetrizer`:** `y_μ²` equals
-`(∏_i [μ_i]_{q⁻²}!) • y_μ` over every commutative ring `R`, without invertibility assumptions. -/
+/-- *Quantum-factorial quasi-idempotence of {name}`youngAntisymmetrizer`:* $`y_{\mu}^2` equals
+$`(\prod_i [\mu_i]_{q^{-2}}!) \cdot y_{\mu}` over every commutative ring {lean}`R`, without
+invertibility assumptions. -/
 theorem youngAntisymmetrizer_mul_self (q : Rˣ) {n : ℕ} (μ : n.Partition) :
     youngAntisymmetrizer q μ * youngAntisymmetrizer q μ =
       (μ.parts.map fun p => ∏ d ∈ Finset.Icc 1 p, ∑ j ∈ Finset.range d, (↑q⁻¹ : R) ^ (2 * j)).prod •
@@ -351,7 +370,8 @@ theorem youngAntisymmetrizer_mul_self (q : Rˣ) {n : ℕ} (μ : n.Partition) :
   congr 1
   simpa only [pow_mul] using sum_pow_length_parabolic_youngParabolicSet ((↑q⁻¹ : R) ^ 2) μ
 
-/-- Dividing `youngRowSymmetrizer q μ` by a unit quantum-factorial product yields an idempotent. -/
+/-- Dividing {lean}`youngRowSymmetrizer q μ` by a unit quantum-factorial product yields an
+idempotent. -/
 theorem isIdempotentElem_smul_youngRowSymmetrizer (q : Rˣ) {n : ℕ} (μ : n.Partition)
     (h : IsUnit
       (μ.parts.map fun p => ∏ d ∈ Finset.Icc 1 p, ∑ j ∈ Finset.range d, (q : R) ^ (2 * j)).prod) :
@@ -359,7 +379,7 @@ theorem isIdempotentElem_smul_youngRowSymmetrizer (q : Rˣ) {n : ℕ} (μ : n.Pa
   rw [IsIdempotentElem, smul_mul_assoc, mul_smul_comm, youngRowSymmetrizer_mul_self,
     smul_smul, smul_smul, mul_assoc, h.val_inv_mul, mul_one]
 
-/-- Dividing `youngAntisymmetrizer q μ` by a unit quantum-factorial product yields an
+/-- Dividing {lean}`youngAntisymmetrizer q μ` by a unit quantum-factorial product yields an
 idempotent. -/
 theorem isIdempotentElem_smul_youngAntisymmetrizer (q : Rˣ) {n : ℕ} (μ : n.Partition)
     (h : IsUnit
@@ -369,9 +389,9 @@ theorem isIdempotentElem_smul_youngAntisymmetrizer (q : Rˣ) {n : ℕ} (μ : n.P
   rw [IsIdempotentElem, smul_mul_assoc, mul_smul_comm, youngAntisymmetrizer_mul_self,
     smul_smul, smul_smul, mul_assoc, h.val_inv_mul, mul_one]
 
-/-! ### Extreme partitions and classical `q = 1` specialization -/
+/-! ### Extreme partitions and classical $`q = 1` specialization -/
 
-/-- On the single-column partition `(1ⁿ)`, the Young `q`-symmetrizer is `1`. -/
+/-- On the single-column partition $`(1^n)`, the Young {lean}`q`-symmetrizer is $`1`. -/
 @[simp]
 theorem youngRowSymmetrizer_ones (q : Rˣ) (n : ℕ) :
     youngRowSymmetrizer q (Nat.Partition.ones n) = 1 := by
@@ -381,7 +401,7 @@ theorem youngRowSymmetrizer_ones (q : Rˣ) (n : ℕ) :
     ← Tw_one (permCoxeterSystem n), ← coe_basisTw, Module.Basis.repr_self_apply]
   by_cases hw : w = 1 <;> simp [hw, eq_comm]
 
-/-- On the single-column partition `(1ⁿ)`, the Young `q`-antisymmetrizer is `1`. -/
+/-- On the single-column partition $`(1^n)`, the Young {lean}`q`-antisymmetrizer is $`1`. -/
 @[simp]
 theorem youngAntisymmetrizer_ones (q : Rˣ) (n : ℕ) :
     youngAntisymmetrizer q (Nat.Partition.ones n) = 1 := by
@@ -391,8 +411,8 @@ theorem youngAntisymmetrizer_ones (q : Rˣ) (n : ℕ) :
     ← Tw_one (permCoxeterSystem n), ← coe_basisTw, Module.Basis.repr_self_apply]
   by_cases hw : w = 1 <;> simp [hw, eq_comm]
 
-/-- On the single-row partition `(n)`, the Young `q`-symmetrizer is the full `S_n`
-`q`-symmetrizer. -/
+/-- On the single-row partition $`(n)`, the Young {lean}`q`-symmetrizer is the full $`S_n`
+{lean}`q`-symmetrizer. -/
 theorem youngRowSymmetrizer_indiscrete (q : Rˣ) (n : ℕ) :
     youngRowSymmetrizer q (Nat.Partition.indiscrete n) =
       parabolicEigenSum (q := q) (permCoxeterSystem n) Set.univ (q : R) := by
@@ -401,8 +421,8 @@ theorem youngRowSymmetrizer_indiscrete (q : Rˣ) (n : ℕ) :
   rw [basisTw_repr_youngRowSymmetrizer, basisTw_repr_parabolicEigenSum, youngSubgroup_indiscrete,
     CoxeterSystem.parabolic_univ]
 
-/-- On the single-row partition `(n)`, the Young `q`-antisymmetrizer is the full `S_n`
-`q`-antisymmetrizer. -/
+/-- On the single-row partition $`(n)`, the Young {lean}`q`-antisymmetrizer is the full $`S_n`
+{lean}`q`-antisymmetrizer. -/
 theorem youngAntisymmetrizer_indiscrete (q : Rˣ) (n : ℕ) :
     youngAntisymmetrizer q (Nat.Partition.indiscrete n) =
       parabolicEigenSum (q := q) (permCoxeterSystem n) Set.univ (-(↑q⁻¹ : R)) := by
@@ -411,9 +431,9 @@ theorem youngAntisymmetrizer_indiscrete (q : Rˣ) (n : ℕ) :
   rw [basisTw_repr_youngAntisymmetrizer, basisTw_repr_parabolicEigenSum,
     youngSubgroup_indiscrete, CoxeterSystem.parabolic_univ]
 
-/-- **Classical `q = 1` specialization:** `groupAlgebraEquiv` carries `youngRowSymmetrizer` of the
-shape partition of `D` to the classical row symmetrizer `YoungTableau.rowSymmetrizer` of the
-row-superstandard tableau of `D`. -/
+/-- *Classical $`q = 1` specialization:* {name}`groupAlgebraEquiv` carries
+{name}`youngRowSymmetrizer` of the shape partition of {lean}`D` to the classical row symmetrizer
+{name}`YoungTableau.rowSymmetrizer` of the row-superstandard tableau of {lean}`D`. -/
 theorem groupAlgebraEquiv_youngRowSymmetrizer_shapePartition (D : YoungDiagram) :
     groupAlgebraEquiv (permCoxeterSystem D.card) inv_one.symm
         (youngRowSymmetrizer (R := R) (1 : Rˣ) (shapePartition D)) =

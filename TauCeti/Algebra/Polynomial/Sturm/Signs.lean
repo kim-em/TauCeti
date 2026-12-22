@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Polynomial.RealClosed.Sign
 public import TauCeti.Data.List.SignVariations.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Sign bookkeeping for abstract Sturm chains
 
@@ -14,8 +17,8 @@ Zero-skipping variations are unchanged when an interior zero has neighbors of
 opposite signs. This bookkeeping works over a strictly ordered ring. The closing
 constancy lemma uses the intermediate value property of a real closed field.
 
-The variations `TauCeti.Sturm.signVariationsAt` of a polynomial list at a point inherit the
-append, negation, scaling and zero-deletion laws of `List.signVariations`: they split at any
+The variations {forward}`TauCeti.Sturm.signVariationsAt` of a polynomial list at a point inherit the
+append, negation, scaling and zero-deletion laws of {name}`List.signVariations`: they split at any
 entry that does not vanish at the point, and are unchanged by negating every entry, by
 multiplying every entry by a polynomial that does not vanish at the point, and by deleting the
 entries that do.
@@ -33,8 +36,8 @@ variable {R : Type*} [Zero R] [LinearOrder R]
 
 /-- A local sign-pattern relation between two lists: they agree entry by
 entry except that a nonzero entry flanked by two opposite-sign neighbours may
-collapse to `0`. Such a collapse is variation-neutral, so `List.signVariations` and
-the leading sign are preserved (`SignRelation.signVariations_eq`). -/
+collapse to $`0`. Such a collapse is variation-neutral, so {name}`List.signVariations` and
+the leading sign are preserved ({forward}`TauCeti.Sturm.SignRelation.signVariations_eq`). -/
 private inductive SignRelation : List R → List R → Prop
   | nil : SignRelation [] []
   | same {x y : R} {l m : List R} (hx : x ≠ 0) (hy : y ≠ 0)
@@ -52,7 +55,7 @@ private theorem sign_changes_of_opposite (u v w : SignType) (huw : u * w = -1) (
     (if u * v = -1 then (1 : ℕ) else 0) + (if v * w = -1 then 1 else 0) = 1 := by
   revert huw hv; revert u v w; decide
 
-/-- Lists related by `SignRelation` have equal sign variations and equal leading signs. -/
+/-- Lists related by {name}`SignRelation` have equal sign variations and equal leading signs. -/
 private theorem SignRelation.signVariations_eq {L M : List R} (h : SignRelation L M) :
     List.signVariations L = List.signVariations M ∧ firstSign L = firstSign M := by
   induction h with
@@ -122,7 +125,7 @@ theorem signVariationsAt_map {S : Type*} [Semiring S] [LinearOrder S]
   simp only [List.map_map, Function.comp_def]
   exact List.map_congr_left fun p _ ↦ p.sign_eval_map f hf x
 
-/-- The variations at `x` of a concatenation are those of the two parts, plus one exactly when
+/-- The variations at {lean}`x` of a concatenation are those of the two parts, plus one exactly when
 the last nonzero value of the first part and the first nonzero value of the second part have
 opposite signs. -/
 theorem signVariationsAt_append (cs ds : List (Polynomial R)) (x : R) :
@@ -133,7 +136,7 @@ theorem signVariationsAt_append (cs ds : List (Polynomial R)) (x : R) :
         signVariationsAt ds x := by
   simp only [signVariationsAt_def, List.map_append, List.signVariations_append]
 
-/-- The variations at `x` split at any entry that does not vanish at `x`. -/
+/-- The variations at {lean}`x` split at any entry that does not vanish at {lean}`x`. -/
 theorem signVariationsAt_append_cons_of_eval_ne_zero (cs ds : List (Polynomial R))
     {p : Polynomial R} {x : R} (hp : p.eval x ≠ 0) :
     signVariationsAt (cs ++ p :: ds) x =
@@ -141,7 +144,7 @@ theorem signVariationsAt_append_cons_of_eval_ne_zero (cs ds : List (Polynomial R
   simpa only [signVariationsAt_def, List.map_append, List.map_cons, List.map_nil] using
     List.signVariations_append_cons_of_ne_zero _ _ hp
 
-/-- Deleting the entries that vanish at `x` does not change the variations at `x`. -/
+/-- Deleting the entries that vanish at {lean}`x` does not change the variations at {lean}`x`. -/
 @[simp]
 theorem signVariationsAt_filter_eval_ne_zero (cs : List (Polynomial R)) (x : R) :
     signVariationsAt (cs.filter fun p ↦ !decide (p.eval x = 0)) x = signVariationsAt cs x := by
@@ -193,7 +196,7 @@ section OrderedRing
 variable {R : Type*} [Ring R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- Evaluation hypotheses that persist when entries are removed from the front.
-Nonvanishing of the first entry at `r` is supplied separately to the induction. -/
+Nonvanishing of the first entry at {lean}`r` is supplied separately to the induction. -/
 private structure EvalSigns (a r : R) (cs : List (Polynomial R)) : Prop where
   nonzero : ∀ q ∈ cs, q.eval a ≠ 0
   last : ∀ q, cs.getLast? = some q → q.eval r ≠ 0
@@ -255,8 +258,8 @@ private theorem signRelation_eval (a r : R) :
         simp only [List.map_cons] at ih ⊢
         exact SignRelation.same ha0 hr0 (h.same q0 (by simp) hr0) ih
 
-/-- Evaluations at `a` and `r` have the same variation count if no entry
-vanishes at `a`, the first and last entries do not vanish at `r`, zeros at `r`
+/-- Evaluations at {lean}`a` and {lean}`r` have the same variation count if no entry
+vanishes at {lean}`a`, the first and last entries do not vanish at {lean}`r`, zeros at {lean}`r`
 have nonvanishing opposite-sign neighbours, and the surviving signs agree. -/
 theorem signVariationsAt_eq_of_alternate (cs : List (Polynomial R)) (a r : R)
     (hne : ∀ q ∈ cs, q.eval a ≠ 0)

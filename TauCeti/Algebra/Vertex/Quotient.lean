@@ -8,15 +8,19 @@ module
 public import TauCeti.Algebra.Vertex.VertexOperator
 public import Mathlib.LinearAlgebra.Quotient.Basic
 
+set_option doc.verso true
+
 /-!
 # Fields on quotient modules
 
 A field whose modes preserve a submodule descends to its canonical linear quotient.
 Lower truncation follows from the ambient field on a representative of each class.
 This is the field construction used by quotient weak modules, following Popov and
-Rastelli's Lean_VOA `YMquotCoeff` and `YMquot` in
-`VOA/Modules/ZhuVermaAnArchVModQuot.lean` at revision
+Rastelli's Lean\_VOA quotient-coefficient and quotient-field definitions in
+[VOA/Modules/ZhuVermaAnArchVModQuot.lean][ZhuVermaQuot] at revision
 faedf8eb9e3fe275d3ac09e645aac694e496e965.
+
+[ZhuVermaQuot]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Modules/ZhuVermaAnArchVModQuot.lean
 -/
 
 public section

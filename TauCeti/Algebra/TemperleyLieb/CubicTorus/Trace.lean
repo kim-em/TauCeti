@@ -10,50 +10,63 @@ public import TauCeti.Algebra.TemperleyLieb.MarkovTrace
 import TauCeti.Algebra.Group.Fin.Tuple
 import TauCeti.Analysis.Complex.Sqrt
 
+set_option doc.verso true
+
 /-!
-# The Markov trace at `δ = √3` through the cubic quantum torus
+# The Markov trace at $`\delta = \sqrt{3}` through the cubic quantum torus
 
-Building on the cubic comparison map `F_m = cubicHom m : TemperleyLieb ℂ (√3 : ℂ) m →ₐ[ℂ] C_(m-1)`
-of `TauCeti.Algebra.TemperleyLieb.CubicTorus.Basic`, this file equips the cubic quantum tori with
-their tower inclusions and identifies every Markov trace at `δ = √3` with `(√3) ^ m s_(m-1) ∘ F_m`,
-where `s_N = cubicScalarCoefficient N` is the coefficient of `1`.
+Building on the cubic comparison map $`F_m`, the ℂ-algebra map
+{name (full := TauCeti.TemperleyLieb.cubicHom)}`cubicHom` from the Temperley–Lieb algebra
+$`\operatorname{TemperleyLieb}(\mathbb{C}, \sqrt{3}, m)` to $`C_{m-1}`, of
+{module}`TauCeti.Algebra.TemperleyLieb.CubicTorus.Basic`, this file equips the cubic quantum tori
+with their tower inclusions and identifies every Markov trace at $`\delta = \sqrt{3}` with
+$`(\sqrt{3})^m \, s_{m-1} \circ F_m`, where $`s_N` is
+{name (full := TauCeti.TemperleyLieb.cubicScalarCoefficient)}`cubicScalarCoefficient`, the
+coefficient of $`1`.
 
-Extending `a : Fin N → ZMod 3` by a zero last coordinate preserves the chain form, so
-`W(a) ↦ W(a, 0)` defines an algebra map `I_N = cubicIncl N : G_N →ₐ[ℂ] G_(N+1)`. It sends `U_j` to
-`U_j`, commutes with the inversions, preserves `s`, and intertwines the strand inclusion of the
-Temperley–Lieb tower with `F`. For `x ∈ G_N` the products `I_N(x) U_N` and `I_N(x) U_N ^ 2` involve
-only basis elements with nonzero last coordinate, so `s_(N+1)(I_N(x) p_N) = s_N(x) / 3`. With
-`(√3) ^ 2 = 3` this is the Markov property, and `x ↦ (√3) ^ m s_(m-1)(F_m x)` is a Markov trace
-(`isMarkovTrace_cubicTrace`). By uniqueness of Markov traces, every Markov trace at `δ = √3`, in
-particular the spin-model `markovTrace`, is this one.
+Extending $`a \colon \operatorname{Fin} N \to \mathbb{Z}/3\mathbb{Z}` by a zero last coordinate
+preserves the chain form, so $`W(a) \mapsto W(a, 0)` defines a ℂ-algebra map
+$`I_N \colon G_N \to G_{N+1}`, {forward}`TauCeti.TemperleyLieb.cubicIncl`. It sends $`U_j` to
+$`U_j`, commutes with the inversions, preserves $`s`, and intertwines the strand inclusion of the
+Temperley–Lieb tower with $`F`. For $`x \in G_N` the products $`I_N(x)\,U_N` and
+$`I_N(x)\,U_N^2` involve only basis elements with nonzero last coordinate, so
+$`s_{N+1}(I_N(x)\,p_N) = s_N(x) / 3`. With $`(\sqrt{3})^2 = 3` this is the Markov property, and
+$`x \mapsto (\sqrt{3})^m \, s_{m-1}(F_m(x))` is a Markov trace
+({forward}`TauCeti.TemperleyLieb.isMarkovTrace_cubicTrace`). By uniqueness of Markov traces, every
+Markov trace at $`\delta = \sqrt{3}`, in particular the spin-model
+{name (full := TauCeti.TemperleyLieb.markovTrace)}`markovTrace`, is this one.
 
 ## Main definitions
 
-* `TauCeti.TemperleyLieb.cubicIncl`: the inclusion `G_N →ₐ[ℂ] G_(N+1)`, `W(a) ↦ W(a, 0)`.
-* `TauCeti.TemperleyLieb.cubicTrace`: the Markov trace `x ↦ (√3) ^ m s_(m-1)(F_m x)`.
+* {forward}`TauCeti.TemperleyLieb.cubicIncl`: the ℂ-algebra inclusion $`G_N \to G_{N+1}`,
+  $`W(a) \mapsto W(a, 0)`.
+* {forward}`TauCeti.TemperleyLieb.cubicTrace`: the Markov trace
+  $`x \mapsto (\sqrt{3})^m \, s_{m-1}(F_m(x))`.
 
 ## Main results
 
-* `TauCeti.TemperleyLieb.cubicHom_strandIncl`: `F_(n+2) ∘ strandIncl = I_n ∘ F_(n+1)`.
-* `TauCeti.TemperleyLieb.cubicScalarCoefficient_cubicIncl_mul_cubicProjection_last`:
-  `s_(N+1)(I_N(x) p_N) = 3⁻¹ s_N(x)`.
-* `TauCeti.TemperleyLieb.isMarkovTrace_cubicTrace`,
-  `TauCeti.TemperleyLieb.IsMarkovTrace.apply_eq_mul_cubicScalarCoefficient_cubicHom` and
-  `TauCeti.TemperleyLieb.markovTrace_eq_mul_cubicScalarCoefficient_cubicHom`: the Markov trace at
-  `δ = √3` is `(√3) ^ m s_(m-1) ∘ F_m`.
+* {forward}`TauCeti.TemperleyLieb.cubicHom_strandIncl`:
+  $`F_{n+2} \circ \operatorname{strandIncl} = I_n \circ F_{n+1}`.
+* {forward}`TauCeti.TemperleyLieb.cubicScalarCoefficient_cubicIncl_mul_cubicProjection_last`:
+  $`s_{N+1}(I_N(x)\,p_N) = 3^{-1} s_N(x)`.
+* {forward}`TauCeti.TemperleyLieb.isMarkovTrace_cubicTrace`,
+  {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.apply_eq_mul_cubicScalarCoefficient_cubicHom` and
+  {forward}`TauCeti.TemperleyLieb.markovTrace_eq_mul_cubicScalarCoefficient_cubicHom`: the Markov
+  trace at $`\delta = \sqrt{3}` is $`(\sqrt{3})^m \, s_{m-1} \circ F_m`.
 
 ## Implementation notes
 
-`F_m` takes values in `C_(m-1)`, so at `m = n + 1` and `m = n + 2` its codomain is indexed by
-`n + 1 - 1` and `n + 2 - 1`, which are `n` and `n + 1` only after unfolding `Nat.sub`. The tower
-statements are therefore phrased through `Subtype.val` at the indices `n` and `n + 1`.
+$`F_m` takes values in $`C_{m-1}`, so at $`m = n + 1` and $`m = n + 2` its codomain is indexed by
+$`n + 1 - 1` and $`n + 2 - 1`, which are $`n` and $`n + 1` only after unfolding {name}`Nat.sub`.
+The tower statements are therefore phrased through {name}`Subtype.val` at the indices $`n` and
+$`n + 1`.
 
 ## References
 
-* V. F. R. Jones, *A polynomial invariant for knots via von Neumann algebras*, Bull. Amer. Math.
+* V. F. R. Jones, _A polynomial invariant for knots via von Neumann algebras_, Bull. Amer. Math.
   Soc. 12 (1985), 103–111, p. 107.
-* E. C. Rowell and H. Wenzl, *SO(N)_2 braid group representations are Gaussian*, Quantum Topol. 8
-  (2017), §4.
+* E. C. Rowell and H. Wenzl, _$`\mathrm{SO}(N)_2` braid group representations are Gaussian_,
+  Quantum Topol. 8 (2017), §4.
 -/
 
 public section
@@ -62,14 +75,15 @@ namespace TauCeti.TemperleyLieb
 
 open TwistedMonoidAlgebra
 
-/-! ### The tower inclusions -/
+/-! # The tower inclusions -/
 
 section Inclusion
 
 variable (N : ℕ)
 
-/-- The **inclusion** `I_N : G_N →ₐ[ℂ] G_(N+1)` of cubic quantum tori, `W(a) ↦ W(a, 0)`: extending
-by a zero last coordinate preserves the chain form (`chainForm_snoc_zero`). -/
+/-- The *inclusion* $`I_N : G_N \to G_{N+1}`, a $`\mathbb{C}`-algebra homomorphism from $`G_N` to
+$`G_{N+1}`, of cubic quantum tori, $`W(a) \mapsto W(a, 0)`: extending by a zero last coordinate
+preserves the chain form ({name}`chainForm_snoc_zero`). -/
 noncomputable def cubicIncl : CubicTorus N →ₐ[ℂ] CubicTorus (N + 1) :=
   TwistedMonoidAlgebra.lift (fun g ↦ weyl (N + 1) (Fin.snoc g.toAdd 0))
     (by
@@ -130,8 +144,8 @@ theorem cubicScalarCoefficient_cubicIncl (x : CubicTorus N) :
       simp [hzero]
   exact LinearMap.congr_fun h x
 
-/-- Multiplying an included element by a nontrivial power of the new site unitary `U_N` kills its
-scalar coefficient: every basis element in the product has last coordinate `n ≠ 0`. -/
+/-- Multiplying an included element by a nontrivial power of the new site unitary $`U_N` kills its
+scalar coefficient: every basis element in the product has last coordinate $`n \ne 0`. -/
 theorem cubicScalarCoefficient_cubicIncl_mul_cubicSite_last_pow (x : CubicTorus N) {n : ℕ}
     (hn : (n : ZMod 3) ≠ 0) :
     cubicScalarCoefficient (N + 1) (cubicIncl N x * cubicSite (N + 1) (Fin.last N) ^ n) = 0 := by
@@ -143,8 +157,8 @@ theorem cubicScalarCoefficient_cubicIncl_mul_cubicSite_last_pow (x : CubicTorus 
       simp [of_eq_weyl, cubicSite_pow, hne]
   exact LinearMap.congr_fun h x
 
-/-- **The Markov property of the scalar coefficient**: multiplying an included element by the last
-cubic projection divides its scalar coefficient by `3`. -/
+/-- *The Markov property of the scalar coefficient*: multiplying an included element by the last
+cubic projection divides its scalar coefficient by $`3`. -/
 theorem cubicScalarCoefficient_cubicIncl_mul_cubicProjection_last (x : CubicTorus N) :
     cubicScalarCoefficient (N + 1) (cubicIncl N x * cubicProjection (N + 1) (Fin.last N)) =
       (3 : ℂ)⁻¹ * cubicScalarCoefficient N x := by
@@ -155,11 +169,11 @@ theorem cubicScalarCoefficient_cubicIncl_mul_cubicProjection_last (x : CubicToru
 
 end Inclusion
 
-/-! ### The Markov trace -/
+/-! # The Markov trace -/
 
 section MarkovTrace
 
-/-- The cubic comparison maps intertwine the strand inclusion with `cubicIncl`. -/
+/-- The cubic comparison maps intertwine the strand inclusion with {name}`cubicIncl`. -/
 theorem cubicHom_strandIncl (n : ℕ) (x : TemperleyLieb ℂ (Real.sqrt 3 : ℂ) (n + 1)) :
     ((cubicHom (n + 2) (strandIncl x)).val : CubicTorus (n + 1)) =
       cubicIncl n (cubicHom (n + 1) x).val := by
@@ -175,8 +189,8 @@ theorem cubicHom_strandIncl (n : ℕ) (x : TemperleyLieb ℂ (Real.sqrt 3 : ℂ)
         cubicIncl n ((Real.sqrt 3 : ℂ) • cubicProjection n i))
   exact AlgHom.congr_fun hhom x
 
-/-- The unnormalized Markov trace on `TemperleyLieb ℂ (√3 : ℂ) m` obtained by pulling back
-`(√3) ^ m` times the scalar coefficient along the cubic comparison map. -/
+/-- The unnormalized Markov trace on {lean}`TemperleyLieb ℂ (√3 : ℂ) m` obtained by pulling back
+$`(\sqrt{3})^m` times the scalar coefficient along the cubic comparison map. -/
 noncomputable def cubicTrace (m : ℕ) : TemperleyLieb ℂ (Real.sqrt 3 : ℂ) m →ₗ[ℂ] ℂ :=
   ((Real.sqrt 3 : ℂ) ^ m) •
     (cubicScalarCoefficient (m - 1) ∘ₗ (cubicFixed (m - 1)).val.toLinearMap ∘ₗ
@@ -186,7 +200,8 @@ theorem cubicTrace_apply (m : ℕ) (x : TemperleyLieb ℂ (Real.sqrt 3 : ℂ) m)
     cubicTrace m x = (Real.sqrt 3 : ℂ) ^ m * cubicScalarCoefficient (m - 1) (cubicHom m x) := by
   simp [cubicTrace]
 
-/-- **The scalar coefficient of the cubic quantum torus defines a Markov trace at `δ = √3`.** -/
+/-- *The scalar coefficient of the cubic quantum torus defines a Markov trace at
+$`\delta = \sqrt{3}`.* -/
 theorem isMarkovTrace_cubicTrace : IsMarkovTrace ℂ (Real.sqrt 3 : ℂ) cubicTrace where
   map_one m := by simp [cubicTrace_apply]
   map_mul_comm m x y := by
@@ -221,12 +236,13 @@ namespace IsMarkovTrace
 
 variable {tr : ∀ n : ℕ, TemperleyLieb ℂ (Real.sqrt 3 : ℂ) n →ₗ[ℂ] ℂ}
 
-/-- Every Markov trace on `TemperleyLieb ℂ (√3 : ℂ)` coincides with `cubicTrace`. -/
+/-- Every Markov trace on {lean}`TemperleyLieb ℂ (√3 : ℂ)` coincides with {name}`cubicTrace`. -/
 theorem eq_cubicTrace (htr : IsMarkovTrace ℂ (Real.sqrt 3 : ℂ) tr) : tr = cubicTrace :=
   htr.unique isMarkovTrace_cubicTrace
 
-/-- **The Markov trace at `δ = √3` through the cubic quantum torus**: for every Markov trace `tr`,
-`tr m x = (√3) ^ m * s_(m-1)(cubicHom m x)`. -/
+/-- *The Markov trace at $`\delta = \sqrt{3}` through the cubic quantum torus*: for every Markov
+trace {lean}`tr`,
+$`\operatorname{tr}(m, x) = (\sqrt{3})^m \cdot s_{m-1}(\operatorname{cubicHom}(m, x))`. -/
 theorem apply_eq_mul_cubicScalarCoefficient_cubicHom
     (htr : IsMarkovTrace ℂ (Real.sqrt 3 : ℂ) tr) (m : ℕ)
     (x : TemperleyLieb ℂ (Real.sqrt 3 : ℂ) m) :
@@ -235,8 +251,9 @@ theorem apply_eq_mul_cubicScalarCoefficient_cubicHom
 
 end IsMarkovTrace
 
-/-- Specialization of `IsMarkovTrace.apply_eq_mul_cubicScalarCoefficient_cubicHom` to the
-spin-model `markovTrace` at any unit `q : ℂˣ` with `(√3 : ℂ) = -(q + q⁻¹)`. -/
+/-- Specialization of {name}`IsMarkovTrace.apply_eq_mul_cubicScalarCoefficient_cubicHom` to the
+spin-model {name}`markovTrace` at any unit $`q : \mathbb{C}^x` with
+$`(\sqrt{3} : \mathbb{C}) = -(q + q^{-1})`. -/
 theorem markovTrace_eq_mul_cubicScalarCoefficient_cubicHom (q : ℂˣ)
     (hq : (Real.sqrt 3 : ℂ) = -((q : ℂ) + ((q⁻¹ : ℂˣ) : ℂ))) {m : ℕ}
     (x : TemperleyLieb ℂ (Real.sqrt 3 : ℂ) m) :

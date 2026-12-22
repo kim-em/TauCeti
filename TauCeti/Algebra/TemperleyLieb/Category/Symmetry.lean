@@ -7,35 +7,43 @@ module
 
 public import TauCeti.Algebra.TemperleyLieb.Category
 import Mathlib.LinearAlgebra.Basis.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Symmetries and corner-dragging on morphisms of `TLCat R δ`
+# Symmetries and corner-dragging on morphisms of {forward_lean (ns := TauCeti.TLCat)}`TLCat R δ`
 
 This file lifts the planar-matching symmetries of Temperley–Lieb diagrams linearly to morphism
-modules of the linear Temperley–Lieb category `TauCeti.TLCat R δ` over a commutative ring `R` at
-loop value `δ : R`:
+modules of the linear Temperley–Lieb category {forward_lean}`TauCeti.TLCat R δ` over a commutative
+ring $`R` at loop value $`\delta : R`:
 
-* `TauCeti.TLCat.dragRight`, `TauCeti.TLCat.dragLeft`: dragging the bottom-right or bottom-left
-  boundary point up to the top boundary, yielding linear equivalences
-  `((of (n + 1) : TLCat R δ) ⟶ of m) ≃ₗ[R] (of n ⟶ of (m + 1))`.
-* `TauCeti.TLCat.rotateHom`: counterclockwise rotation of the `n + m` boundary points as a linear
-  automorphism of `(of n : TLCat R δ) ⟶ of m` of order dividing `n + m`
-  (`TauCeti.TLCat.rotateHom_iterate_self`).
-* `TauCeti.TLCat.verticalReflectHom`: vertical reflection (turning a diagram upside down) as a
-  linear equivalence `((of n : TLCat R δ) ⟶ of m) ≃ₗ[R] (of m ⟶ of n)`, swapping `cup` and `cap`
-  and fixing `𝟙 (of n)`. The composition law `TauCeti.TLCat.verticalReflectHom_comp` lifts
-  `TauCeti.TLDiagram.verticalReflect_comp` using Mathlib’s `LinearMap.ext_basis` on
-  `TauCeti.TLCat.diagBasis`.
-* `TauCeti.TLCat.reflectHom`: horizontal (left–right) reflection as a linear involution of
-  `(of n : TLCat R δ) ⟶ of m`, commuting with `verticalReflectHom` and intertwining `dragRight`
-  with `dragLeft`.
+* {forward}`TauCeti.TLCat.dragRight`, {forward}`TauCeti.TLCat.dragLeft`: dragging the bottom-right
+  or bottom-left boundary point up to the top boundary, yielding linear equivalences
+  {forward_lean (ns := TauCeti.TLCat)}`((of (n + 1) : TLCat R δ) ⟶ of m) ≃ₗ[R] (of n ⟶ of (m + 1))`.
+* {forward}`TauCeti.TLCat.rotateHom`: counterclockwise rotation of the $`n + m` boundary points as a
+  linear automorphism of $`\operatorname{Hom}(n, m)` of order dividing $`n + m`
+  ({forward}`TauCeti.TLCat.rotateHom_iterate_self`).
+* {forward}`TauCeti.TLCat.verticalReflectHom`: vertical reflection (turning a diagram upside down)
+  as a linear equivalence $`R`-linear equivalences between $`\operatorname{Hom}(n, m)` and
+  $`\operatorname{Hom}(m, n)`, swapping {name (full := TauCeti.TLCat.cup)}`cup` and
+  {name (full := TauCeti.TLCat.cap)}`cap` and fixing
+  {forward_lean (ns := TauCeti.TLCat)}`CategoryTheory.CategoryStruct.id (of n : TLCat R δ)`. The
+  composition law {forward}`TauCeti.TLCat.verticalReflectHom_comp` lifts
+  {name}`TauCeti.TLDiagram.verticalReflect_comp` using Mathlib’s {name}`LinearMap.ext_basis` on
+  {name}`TauCeti.TLCat.diagBasis`.
+* {forward}`TauCeti.TLCat.reflectHom`: horizontal (left–right) reflection as a linear involution of
+  $`\operatorname{Hom}(n, m)`, commuting with
+  {forward (full := TauCeti.TLCat.verticalReflectHom)}`verticalReflectHom` and intertwining
+  {forward (full := TauCeti.TLCat.dragRight)}`dragRight` with
+  {forward (full := TauCeti.TLCat.dragLeft)}`dragLeft`.
 
-All five equivalences are compatible with `TauCeti.TLCat.linearize R δ` and the underlying diagram
-operations on `TauCeti.TLDiagram`.
+All five equivalences are compatible with {forward_lean}`TauCeti.TLCat.linearize R δ` and the
+underlying diagram operations on {name}`TauCeti.TLDiagram`.
 
 ## References
 
-* J. Chen, *The Temperley–Lieb categories and skein modules*, arXiv:1502.06845, §2.
+* J. Chen, _The Temperley–Lieb categories and skein modules_, arXiv:1502.06845, §2.
 -/
 
 public section
@@ -50,7 +58,8 @@ variable {R : Type u} [CommRing R] {δ : R}
 
 /-! ### Corner-dragging and rotation linear equivalences -/
 
-/-- **Dragging the bottom-right corner up**, lifted linearly to morphism modules of `TLCat R δ`. -/
+/-- *Dragging the bottom-right corner up*, lifted linearly to morphism modules of {lean}`TLCat R δ`.
+-/
 noncomputable def dragRight (n m : ℕ) :
     ((of (n + 1) : TLCat R δ) ⟶ of m) ≃ₗ[R] ((of n : TLCat R δ) ⟶ of (m + 1)) :=
   (diagBasis (of (n + 1)) (of m)).equiv (diagBasis (of n) (of (m + 1)))
@@ -82,7 +91,8 @@ theorem dragRight_symm_linearize_map (n m : ℕ) (g : TLDiagCat.of n ⟶ .of (m 
   rw [LinearEquiv.symm_apply_eq, dragRight_linearize_map]
   simp
 
-/-- **Dragging the bottom-left corner up**, lifted linearly to morphism modules of `TLCat R δ`. -/
+/-- *Dragging the bottom-left corner up*, lifted linearly to morphism modules of {lean}`TLCat R δ`.
+-/
 noncomputable def dragLeft (n m : ℕ) :
     ((of (n + 1) : TLCat R δ) ⟶ of m) ≃ₗ[R] ((of n : TLCat R δ) ⟶ of (m + 1)) :=
   (diagBasis (of (n + 1)) (of m)).equiv (diagBasis (of n) (of (m + 1)))
@@ -119,8 +129,8 @@ theorem dragLeft_symm_linearize_map (n m : ℕ) (g : TLDiagCat.of n ⟶ .of (m +
   rw [LinearEquiv.symm_apply_eq, dragLeft_linearize_map]
   simp
 
-/-- **Counterclockwise rotation** of boundary points, lifted linearly to a module automorphism of
-`(of n : TLCat R δ) ⟶ of m`. -/
+/-- *Counterclockwise rotation* of boundary points, lifted linearly to a module automorphism of
+{lean}`(of n : TLCat R δ) ⟶ of m`. -/
 noncomputable def rotateHom (n m : ℕ) :
     ((of n : TLCat R δ) ⟶ of m) ≃ₗ[R] ((of n : TLCat R δ) ⟶ of m) :=
   (diagBasis (of n) (of m)).equiv (diagBasis (of n) (of m)) (PlanarMatching.rotate (n + m))
@@ -179,7 +189,7 @@ private theorem rotateHom_iterate_eq_equiv (n m k : ℕ) (f : (of n : TLCat R δ
       simp [pow_succ', Equiv.Perm.mul_apply]
     exact LinearEquiv.congr_fun heq f
 
-/-- Rotating `n + m` times around the boundary of `of n ⟶ of m` is the identity. -/
+/-- Rotating $`n + m` times around the boundary of $`of n \longrightarrow of m` is the identity. -/
 @[simp]
 theorem rotateHom_iterate_self (n m : ℕ) (f : (of n : TLCat R δ) ⟶ of m) :
     (rotateHom n m)^[n + m] f = f := by
@@ -206,8 +216,8 @@ theorem dragRight_symm_id_one :
 
 /-! ### Vertical and horizontal reflection linear equivalences -/
 
-/-- **Vertical reflection** (turning a diagram upside down), lifted linearly to morphism modules
-`((of n : TLCat R δ) ⟶ of m) ≃ₗ[R] (of m ⟶ of n)`. -/
+/-- *Vertical reflection* (turning a diagram upside down), lifted linearly to morphism modules
+$`R`-linear equivalences between $`\operatorname{Hom}(n, m)` and $`\operatorname{Hom}(m, n)`. -/
 noncomputable def verticalReflectHom (n m : ℕ) :
     ((of n : TLCat R δ) ⟶ of m) ≃ₗ[R] ((of m : TLCat R δ) ⟶ of n) :=
   (diagBasis (of n) (of m)).equiv (diagBasis (of m) (of n))
@@ -300,8 +310,8 @@ theorem verticalReflectHom_cap :
   rw [TLDiagram.matching_verticalReflect] at h
   exact congrArg (diagBasis (of 0 : TLCat R δ) (of 2)) h
 
-/-- **Horizontal (left–right) reflection**, lifted linearly to a module involution of
-`(of n : TLCat R δ) ⟶ of m`. -/
+/-- *Horizontal (left–right) reflection*, lifted linearly to a module involution of
+{lean}`(of n : TLCat R δ) ⟶ of m`. -/
 noncomputable def reflectHom (n m : ℕ) :
     ((of n : TLCat R δ) ⟶ of m) ≃ₗ[R] ((of n : TLCat R δ) ⟶ of m) :=
   (diagBasis (of n) (of m)).equiv (diagBasis (of n) (of m))

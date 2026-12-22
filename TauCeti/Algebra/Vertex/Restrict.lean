@@ -6,26 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Vertex.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting fields to stable submodules
 
-If every mode `A₍ₙ₎` of a field `A(z)` on `V` maps a submodule `p` into itself, the restricted
-modes are again the modes of a field on `p` (`VertexOperator.restrict`): lower truncation on a
-vector of `p` is lower truncation in `V`. Restriction commutes with the formal derivative and
-preserves mutual locality of every order. These are the facts needed to give a submodule closed
-under all modes, such as a vertex subalgebra, its own fields.
+If every mode $`A_{(n)}` of a field $`A(z)` on $`V` maps a submodule $`p` into itself, the
+restricted modes are again the modes of a field on $`p` ({forward}`VertexOperator.restrict`): lower
+truncation on a vector of $`p` is lower truncation in $`V`. Restriction commutes with the formal
+derivative and preserves mutual locality of every order. These are the facts needed to give a
+submodule closed under all modes, such as a vertex subalgebra, its own fields.
 
 ## Main definitions
 
-* `VertexOperator.restrict`: the restriction of a field to a submodule stable under its modes.
+* {forward}`VertexOperator.restrict`: the restriction of a field to a submodule stable under its
+  modes.
 
 ## Main results
 
-* `VertexOperator.coe_ncoeff_restrict_apply`: the modes of the restriction act as the original
-  modes.
-* `VertexOperator.derivative_restrict`: restriction commutes with differentiation.
-* `VertexOperator.IsLocalOfOrder.restrict`: restriction preserves locality.
+* {forward}`VertexOperator.coe_ncoeff_restrict_apply`: the modes of the restriction act as the
+  original modes.
+* {forward}`VertexOperator.derivative_restrict`: restriction commutes with differentiation.
+* {forward}`VertexOperator.IsLocalOfOrder.restrict`: restriction preserves locality.
 -/
 
 public section
@@ -40,8 +44,9 @@ namespace VertexOperator
 variable {R V S : Type*} [CommRing R] [AddCommGroup V] [Module R V] [SetLike S V]
   [AddSubgroupClass S V] [SMulMemClass S R V] {p : S}
 
-/-- The restriction of a field `A(z)` on `V` to a submodule `p` stable under every mode `A₍ₙ₎`.
-The submodule may be given by any `SetLike` type of submodules, such as `Submodule R V`. -/
+/-- The restriction of a field $`A(z)` on {lean}`V` to a submodule {lean}`p` stable under every mode
+$`A_{(n)}`. The submodule may be given by any {name}`SetLike` type of submodules, such as
+{lean}`Submodule R V`. -/
 def restrict (A : VertexOperator R V) (hA : ∀ n : ℤ, ∀ v ∈ p, (A[[n]]) v ∈ p) :
     VertexOperator R p :=
   of_coeff
@@ -55,7 +60,7 @@ def restrict (A : VertexOperator R V) (hA : ∀ n : ℤ, ∀ v ∈ p, (A[[n]]) v
       ext
       simpa using hN (-m - 1) (by omega)
 
-/-- The modes of a restricted field act on `p` as the original modes. -/
+/-- The modes of a restricted field act on {lean}`p` as the original modes. -/
 @[simp]
 theorem coe_ncoeff_restrict_apply (A : VertexOperator R V)
     (hA : ∀ n : ℤ, ∀ v ∈ p, (A[[n]]) v ∈ p) (n : ℤ) (v : p) :
@@ -63,7 +68,7 @@ theorem coe_ncoeff_restrict_apply (A : VertexOperator R V)
   simp [restrict]
 
 omit [SMulMemClass S R V] in
-/-- A submodule stable under every mode of `A` is stable under every mode of `∂A`. -/
+/-- A submodule stable under every mode of {lean}`A` is stable under every mode of $`\partial A`. -/
 theorem ncoeff_derivative_apply_mem {A : VertexOperator R V}
     (hA : ∀ n : ℤ, ∀ v ∈ p, (A[[n]]) v ∈ p) (n : ℤ) (v : V) (hv : v ∈ p) :
     ((derivative A)[[n]]) v ∈ p := by

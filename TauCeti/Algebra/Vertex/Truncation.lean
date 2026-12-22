@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Vertex.Axioms
 import TauCeti.Data.Finset.JointCutoff
 
+set_option doc.verso true
+
 /-!
 # Joint lower truncation of state-product families
 

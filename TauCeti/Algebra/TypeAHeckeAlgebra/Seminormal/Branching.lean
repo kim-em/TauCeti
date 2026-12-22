@@ -8,54 +8,60 @@ module
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Seminormal
 public import TauCeti.Combinatorics.Young.StandardTableau.Corner.Fun
 
+set_option doc.verso true
+
 /-!
 # Branching of the seminormal representations
 
-Let `K` be a field, `q : Kˣ` and `Q = q ^ 2`, and let `μ` be a Young diagram with `n + 1` cells
-whose seminormal representation `TauCeti.TypeAHeckeAlgebra.seminormalRep` is defined, that is,
-with the additive contents `[d]_Q`, `0 < d ≤ n`, nonzero. This file proves the **branching rule**:
-restricting the seminormal representation of `μ` along the tower map
-`TauCeti.TypeAHeckeAlgebra.strandIncl : H_n(q) → H_(n+1)(q)`, which adds an uncrossed last strand,
-gives the direct sum of the seminormal representations of the diagrams `erase μ c` obtained by
-removing one corner `c` of `μ`, one summand for each corner. The splitting is explicit on the
-tableau bases:
+Let $`K` be a field, $`q \in K^\times` and $`Q = q^2`, and let $`\mu` be a Young diagram with
+$`n + 1` cells whose seminormal representation {name}`TauCeti.TypeAHeckeAlgebra.seminormalRep` is
+defined, that is, with the additive contents $`[d]_Q`, $`0 < d \le n`, nonzero. This file proves the
+_branching rule_: restricting the seminormal representation of $`\mu` along the tower map
+{name}`TauCeti.TypeAHeckeAlgebra.strandIncl`, $`H_n(q) \to H_{n+1}(q)`, which adds an uncrossed last
+strand, gives the direct sum of the seminormal representations of the diagrams
+{forward_lean (ns := YoungDiagram)}`erase μ c` obtained by removing one corner $`c` of $`\mu`, one
+summand for each corner. The splitting is explicit on the tableau bases:
 
-* for a corner `c`, extending a function on the standard tableaux of shape `erase μ c` by zero
-  to the standard tableaux of shape `μ` along `TauCeti.StandardYoungTableau.extend`, which gives
-  the corner `c` the largest label `n`, intertwines the two representations
-  (`TauCeti.TypeAHeckeAlgebra.seminormalRep_cast_strandIncl_comp_extendByZero`), so the basis
-  vectors of the tableaux carrying `n` at `c` span a copy of the seminormal representation of
-  `erase μ c`;
+* for a corner $`c`, extending a function on the standard tableaux of shape
+  {forward_lean (ns := YoungDiagram)}`erase μ c` by zero to the standard tableaux of shape $`\mu`
+  along {name}`TauCeti.StandardYoungTableau.extend`, which gives the corner $`c` the largest label
+  $`n`, intertwines the two representations
+  ({forward}`TauCeti.TypeAHeckeAlgebra.seminormalRep_cast_strandIncl_comp_extendByZero`), so the
+  basis vectors of the tableaux carrying $`n` at $`c` span a copy of the seminormal representation
+  of {forward_lean (ns := YoungDiagram)}`erase μ c`;
 * since every standard tableau carries its largest label at exactly one corner
-  (`TauCeti.StandardYoungTableau.sigmaCornerEquiv`), these copies give a linear equivalence
-  `TauCeti.StandardYoungTableau.cornerFunEquiv` from the product over the corners of the
+  ({name}`TauCeti.StandardYoungTableau.sigmaCornerEquiv`), these copies give a linear equivalence
+  {name}`TauCeti.StandardYoungTableau.cornerFunEquiv` from the product over the corners of the
   representation spaces of the smaller diagrams, which intertwines the restricted action of
-  `H_n(q)` (`TauCeti.TypeAHeckeAlgebra.seminormalRep_cast_strandIncl_cornerFunEquiv`).
+  $`H_n(q)` ({forward}`TauCeti.TypeAHeckeAlgebra.seminormalRep_cast_strandIncl_cornerFunEquiv`).
 
-The diagrams `erase μ c` are distinct for distinct corners `c`
-(`YoungDiagram.erase_inj`), so each appears once. The hypothesis on `μ` carries over to the
-diagrams `erase μ c` (`TauCeti.TypeAHeckeAlgebra.additiveContent_ne_zero_of_card_le`), and it is
-the split-semisimplicity criterion for these diagrams with `n` cells, so every summand is a
-simple module (`TauCeti.TypeAHeckeAlgebra.isSimpleModule_seminormalRep`).
+The diagrams {forward_lean (ns := YoungDiagram)}`erase μ c` are distinct for distinct corners $`c`
+({name}`YoungDiagram.erase_inj`), so each appears once. The hypothesis on $`\mu` carries over to the
+diagrams {forward_lean (ns := YoungDiagram)}`erase μ c`
+({name}`TauCeti.TypeAHeckeAlgebra.additiveContent_ne_zero_of_card_le`), and it is the
+split-semisimplicity criterion for these diagrams with $`n` cells, so every summand is a simple
+module
+({name (scope := "TauCeti.Algebra.TypeAHeckeAlgebra.Seminormal.Irreducible")}`TauCeti.TypeAHeckeAlgebra.isSimpleModule_seminormalRep`).
 
 ## Main results
 
-* `TauCeti.TypeAHeckeAlgebra.seminormalRep_cast_strandIncl_comp_extendByZero`: extension by zero
-  from the tableaux with the largest label at a corner intertwines the restricted action.
-* `TauCeti.TypeAHeckeAlgebra.seminormalRep_cast_strandIncl_cornerFunEquiv`: the branching rule.
+* {forward}`TauCeti.TypeAHeckeAlgebra.seminormalRep_cast_strandIncl_comp_extendByZero`: extension by
+  zero from the tableaux with the largest label at a corner intertwines the restricted action.
+* {forward}`TauCeti.TypeAHeckeAlgebra.seminormalRep_cast_strandIncl_cornerFunEquiv`: the branching
+  rule.
 
 ## Implementation notes
 
-The intertwining is checked on the generators: `T_i`, `i < n - 1`, acts through the contents of the
-labels `i` and `i + 1` and exchanges them, and restoring a corner keeps these contents and commutes
-with the exchange (`TauCeti.StandardYoungTableau.axialDistance_extend`,
-`TauCeti.StandardYoungTableau.extend_swap`).
+The intertwining is checked on the generators: $`T_i`, $`i < n - 1`, acts through the contents of
+the labels $`i` and $`i + 1` and exchanges them, and restoring a corner keeps these contents and
+commutes with the exchange ({name}`TauCeti.StandardYoungTableau.axialDistance_extend`,
+{name}`TauCeti.StandardYoungTableau.extend_swap`).
 
 ## References
 
-* A. Ram, *Seminormal representations of Weyl groups and Iwahori-Hecke algebras*, Proc. London
+* A. Ram, _Seminormal representations of Weyl groups and Iwahori-Hecke algebras_, Proc. London
   Math. Soc. 75 (1997), 99–133.
-* H. Wenzl, *Hecke algebras of type A_n and subfactors*, Invent. Math. 92 (1988), 349–383,
+* H. Wenzl, _Hecke algebras of type $`A_n` and subfactors_, Invent. Math. 92 (1988), 349–383,
   Section 2.
 -/
 
@@ -100,10 +106,10 @@ private theorem seminormalRep_cast_strandIncl_T_extendByZero (hc : YoungDiagram.
         mt (swap_mem_range_extend_iff hc U i hi h).mp hU
       rw [linearMap_apply_of_notMem_range K _ hs, mul_zero, mul_zero]
 
-/-- **The branching rule at a corner.** For a corner `c` of `μ`, extending a function on the
-standard tableaux of shape `erase μ c` by zero, along the map giving the corner `c` the largest
-label, intertwines the seminormal representation of `erase μ c` with the restriction of the
-seminormal representation of `μ` along the tower map `strandIncl`. -/
+/-- *The branching rule at a corner.* For a corner {lean}`c` of {lean}`μ`, extending a function on
+the standard tableaux of shape {lean}`μ.erase c` by zero, along the map giving the corner {lean}`c`
+the largest label, intertwines the seminormal representation of {lean}`μ.erase c` with the
+restriction of the seminormal representation of {lean}`μ` along the tower map {name}`strandIncl`. -/
 theorem seminormalRep_cast_strandIncl_comp_extendByZero (hc : YoungDiagram.IsCorner μ c)
     (x : TypeAHeckeAlgebra K q (μ.erase c).card) :
     seminormalRep q μ hμ
@@ -127,11 +133,11 @@ theorem seminormalRep_cast_strandIncl_comp_extendByZero (hc : YoungDiagram.IsCor
     simp only [map_mul, Module.End.mul_eq_comp]
     rw [LinearMap.comp_assoc, hy, ← LinearMap.comp_assoc, hx, LinearMap.comp_assoc]
 
-/-- **The branching rule for the seminormal representations.** Let `μ` have `n + 1` cells. The
-restriction of the seminormal representation of `μ` along the tower map
-`strandIncl : H_n(q) → H_(n+1)(q)` is the direct sum, over the corners `c` of `μ`, of the
-seminormal representations of the diagrams `erase μ c`: the branching decomposition
-`TauCeti.StandardYoungTableau.cornerFunEquiv` intertwines the two actions of `H_n(q)`. -/
+/-- *The branching rule for the seminormal representations.* Let {lean}`μ` have $`n + 1` cells. The
+restriction of the seminormal representation of {lean}`μ` along the tower map {name}`strandIncl`
+$`: H_n(q) \to H_{n+1}(q)` is the direct sum, over the corners $`c` of {lean}`μ`, of the seminormal
+representations of the diagrams $`\operatorname{erase}(\mu, c)`: the branching decomposition
+{name}`TauCeti.StandardYoungTableau.cornerFunEquiv` intertwines the two actions of $`H_n(q)`. -/
 theorem seminormalRep_cast_strandIncl_cornerFunEquiv {n : ℕ} (h : n + 1 = μ.card)
     (x : TypeAHeckeAlgebra K q n)
     (φ : Π c : {c : ℕ × ℕ // c ∈ μ.corners}, StandardYoungTableau (μ.erase c.val) → K) :

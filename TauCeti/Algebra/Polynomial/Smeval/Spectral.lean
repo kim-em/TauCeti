@@ -32,15 +32,15 @@ the element of the Lagrange basis polynomial $`\prod_{\nu \ne \mu} (X - \nu) / (
 eigenvalues ({forward}`TauCeti.NatPowAssoc.spectralIdempotent`). For a split squarefree minimal
 polynomial:
 
-* {forward}`TauCeti.NatPowAssoc.smevalRingHom_eq_sum`: `f(x) = ∑ μ, f(μ) • p μ` for every polynomial
-  $`f`;
-* {forward}`TauCeti.NatPowAssoc.sum_smul_spectralIdempotent`: `∑ μ, μ • p μ = x`;
+* {forward}`TauCeti.NatPowAssoc.smevalRingHom_eq_sum`: $`f(x) = \sum_{\mu} f(\mu) \cdot p(\mu)` for
+  every polynomial $`f`;
+* {forward}`TauCeti.NatPowAssoc.sum_smul_spectralIdempotent`: $`\sum_{\mu} \mu \cdot p(\mu) = x`;
 * {forward}`TauCeti.NatPowAssoc.spectralIdempotent_eq_zero_iff`: $`p \mu` vanishes exactly off the
   eigenvalues.
 
 A unital multiplicative linear map $`f`, such as a unital Jordan homomorphism, sends the spectral
-idempotents of $`x` to those of `f x` ({forward}`TauCeti.NatPowAssoc.map_spectralIdempotent`), and
-the eigenvalues of `f x` are those of $`x` whose spectral idempotents $`f` does not kill
+idempotents of $`x` to those of $`f(x)` ({forward}`TauCeti.NatPowAssoc.map_spectralIdempotent`), and
+the eigenvalues of $`f(x)` are those of $`x` whose spectral idempotents $`f` does not kill
 ({forward}`TauCeti.NatPowAssoc.mem_eigenvalues_map_iff`).
 
 ## References
@@ -141,8 +141,9 @@ variable (K) in
 polynomial $`\prod_{\nu \ne \mu} (X - \nu) / (\mu - \nu)`, the product over the eigenvalues $`\nu`
 of {lean}`x` other than {lean}`μ`. When the minimal polynomial of {lean}`x` splits and is
 squarefree, the spectral idempotents at the eigenvalues form a complete system
-(`TauCeti.Jordan.isCompleteSystem_spectralIdempotent`), `x = ∑ μ, μ • spectralIdempotent K x μ`, and
-the spectral idempotent vanishes exactly at the scalars that are not eigenvalues
+({name (scope := "TauCeti.Algebra.Jordan.Spectral")}`TauCeti.Jordan.isCompleteSystem_spectralIdempotent`),
+$`x = \sum_{\mu} \mu \cdot \operatorname{spectralIdempotent}(K, x, \mu)`, and the spectral
+idempotent vanishes exactly at the scalars that are not eigenvalues
 ({forward}`TauCeti.NatPowAssoc.spectralIdempotent_eq_zero_iff`). -/
 noncomputable def spectralIdempotent (μ : K) : S :=
   smevalRingHom K x (Lagrange.basis (eigenvalues K x) id μ)
@@ -156,8 +157,8 @@ theorem spectralIdempotent_def (μ : K) :
 variable {x}
 
 /-- *Polynomial functional calculus*: when the minimal polynomial of {lean}`x` splits and is
-squarefree, `f(x) = ∑ μ, f(μ) • p μ`, the sum over the eigenvalues $`\mu` of {lean}`x` with spectral
-idempotents $`p \mu`. -/
+squarefree, $`f(x) = \sum_{\mu} f(\mu) \cdot p(\mu)`, the sum over the eigenvalues $`\mu` of
+{lean}`x` with spectral idempotents $`p \mu`. -/
 theorem smevalRingHom_eq_sum (hs : (minpoly K x).Splits) (hq : Squarefree (minpoly K x))
     (f : K[X]) :
     smevalRingHom K x f = ∑ μ ∈ eigenvalues K x, f.eval μ • spectralIdempotent K x μ := by

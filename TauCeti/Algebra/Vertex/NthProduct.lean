@@ -15,6 +15,8 @@ import TauCeti.RingTheory.Binomial
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Integer residue products of vertex operators
 
@@ -62,9 +64,9 @@ products (`lie_ncoeff_nthProduct`).
 
 ## References
 
-* V. Kac, *Vertex Algebras for Beginners*, 2nd ed., §3.1 and §4.4.
-* E. Frenkel, D. Ben-Zvi, *Vertex Algebras and Algebraic Curves*, 2nd ed., §2.3–§2.4 and §3.1.
-* H. Li, *Local systems of vertex operators, vertex superalgebras and modules*, J. Pure Appl.
+* V. Kac, _Vertex Algebras for Beginners_, 2nd ed., §3.1 and §4.4.
+* E. Frenkel, D. Ben-Zvi, _Vertex Algebras and Algebraic Curves_, 2nd ed., §2.3–§2.4 and §3.1.
+* H. Li, _Local systems of vertex operators, vertex superalgebras and modules_, J. Pure Appl.
   Algebra 109 (1996), §2.
 * Identity-field products use the vacuum-collapse law adapted from Popov and Rastelli's
   Lean_VOA `VOA/Modules/Translation.lean`, revision
@@ -82,8 +84,9 @@ namespace VertexOperator
 
 variable {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V]
 
-/-- The `R`-bilinear `n`-th product `A₍ₙ₎ B` of two fields for any `n : ℤ`: the nonnegative residue
-product for `0 ≤ n`, and `normalOrder (hasseDeriv (-n - 1).toNat A) B` for `n < 0`. -/
+/-- The {lean}`R`-bilinear {lean}`n`-th product $`A_{(n)} B` of two fields for any
+$`n : \mathbb{Z}`: the nonnegative residue product for $`0 \le n`, and
+$`\operatorname{normalOrder}(\operatorname{hasseDeriv}_{(-n-1)}(A), B)` for $`n < 0`. -/
 def nthProduct (n : ℤ) :
     VertexOperator R V →ₗ[R] VertexOperator R V →ₗ[R] VertexOperator R V :=
   if 0 ≤ n then
@@ -91,24 +94,27 @@ def nthProduct (n : ℤ) :
   else
     normalOrderₗ.comp (hasseDeriv (-n - 1).toNat)
 
-/-- For `0 ≤ n`, `nthProduct n` is `nonnegResidueProduct n.toNat`. -/
+/-- For $`0 \le n`, {lean}`nthProduct (R := R) (V := V) n` is
+{lean}`nonnegResidueProduct (R := R) (V := V) n.toNat`. -/
 theorem nthProduct_of_nonneg {n : ℤ} (hn : 0 ≤ n) :
     nthProduct (R := R) (V := V) n = nonnegResidueProduct n.toNat := by
   simp [nthProduct, hn]
 
-/-- On natural numbers, `nthProduct ↑n` is `nonnegResidueProduct n`. -/
+/-- On natural numbers, {lean}`nthProduct (R := R) (V := V) ↑n` is
+$`\operatorname{nonnegResidueProduct}(n)`. -/
 @[simp]
 theorem nthProduct_natCast (n : ℕ) :
     nthProduct (R := R) (V := V) (n : ℤ) = nonnegResidueProduct n := by
   rw [nthProduct_of_nonneg (Nat.cast_nonneg n), Int.toNat_natCast]
 
-/-- On nonnegative integer numerals, `nthProduct ofNat(n)` is `nonnegResidueProduct n`. -/
+/-- On nonnegative integer numerals, {lean}`nthProduct (R := R) (V := V) ofNat(n)` is
+$`\operatorname{nonnegResidueProduct}(n)`. -/
 @[simp]
 theorem nthProduct_ofNat (n : ℕ) :
     nthProduct (R := R) (V := V) ofNat(n) = nonnegResidueProduct (OfNat.ofNat n) :=
   nthProduct_natCast n
 
-/-- At `0`, `nthProduct 0` is `nonnegResidueProduct 0`. -/
+/-- At $`0`, {lean}`nthProduct (R := R) (V := V) 0` is $`\operatorname{nonnegResidueProduct}(0)`. -/
 theorem nthProduct_zero :
     nthProduct (R := R) (V := V) 0 = nonnegResidueProduct 0 :=
   nthProduct_natCast 0
@@ -118,23 +124,25 @@ theorem ncoeff_nthProduct_zero (A B : VertexOperator R V) (n : ℤ) :
     (nthProduct 0 A B)[[n]] = ⁅A[[0]], B[[n]]⁆ := by
   simp [ncoeff_nonnegResidueProduct, Ring.lie_def]
 
-/-- At `1`, `nthProduct 1` is `nonnegResidueProduct 1`. -/
+/-- At $`1`, {lean}`nthProduct (R := R) (V := V) 1` is $`\operatorname{nonnegResidueProduct}(1)`. -/
 theorem nthProduct_one :
     nthProduct (R := R) (V := V) 1 = nonnegResidueProduct 1 :=
   nthProduct_natCast 1
 
-/-- For `n < 0`, `nthProduct n A B` is `normalOrder (hasseDeriv (-n - 1).toNat A) B`. -/
+/-- For $`n < 0`, {lean}`nthProduct n A B` is {lean}`normalOrder (hasseDeriv (-n - 1).toNat A) B`.
+-/
 theorem nthProduct_of_neg {n : ℤ} (hn : n < 0) (A B : VertexOperator R V) :
     nthProduct n A B = normalOrder (hasseDeriv (-n - 1).toNat A) B := by
   simp [nthProduct, hn.not_ge]
 
-/-- At `-1`, `nthProduct (-1)` is `normalOrderₗ`. -/
+/-- At $`-1`, {lean}`nthProduct (R := R) (V := V) (-1)` is {name}`normalOrderₗ`. -/
 @[simp]
 theorem nthProduct_neg_one :
     nthProduct (R := R) (V := V) (-1) = normalOrderₗ := by
   simp [nthProduct]
 
-/-- At `-k - 1` for `k : ℕ`, `nthProduct (-k - 1) A B = normalOrder (hasseDeriv k A) B`. -/
+/-- At $`-k - 1` for $`k : \mathbb{N}`,
+{lean}`nthProduct (-k - 1) A B = normalOrder (hasseDeriv k A) B`. -/
 theorem nthProduct_neg_natCast_sub_one (k : ℕ) (A B : VertexOperator R V) :
     nthProduct (-(k : ℤ) - 1) A B = normalOrder (hasseDeriv k A) B := by
   rw [nthProduct_of_neg (by omega)]
@@ -147,7 +155,7 @@ theorem nthProduct_neg_natCast_sub_one_idField (F : VertexOperator R V) (k : ℕ
     nthProduct (-(k : ℤ) - 1) F idField = hasseDeriv k F := by
   rw [nthProduct_neg_natCast_sub_one, normalOrder_idField]
 
-/-- The product of index `-2` with the identity field is the formal derivative. -/
+/-- The product of index $`-2` with the identity field is the formal derivative. -/
 @[simp]
 theorem nthProduct_neg_two_idField (F : VertexOperator R V) :
     nthProduct (-2) F idField = derivative F := by
@@ -156,15 +164,16 @@ theorem nthProduct_neg_two_idField (F : VertexOperator R V) :
 
 namespace IsLocalOfOrder
 
-/-- Mutual locality of order `N` kills every `n`-th product with `N ≤ n`. -/
+/-- Mutual locality of order {lean}`N` kills every {lean}`n`-th product with $`N \le n`. -/
 theorem nthProduct_eq_zero {A B : VertexOperator R V} {N : ℕ}
     (h : A.IsLocalOfOrder B N) {n : ℤ} (hn : (N : ℤ) ≤ n) :
     nthProduct n A B = 0 := by
   rw [nthProduct_of_nonneg (by omega)]
   exact h.nonnegResidueProduct_eq_zero (by omega)
 
-/-- **Operator product commutator formula.** If `A` and `B` are local of order `N`, the commutator
-of their modes is `⁅A₍ₘ₎, B₍ₙ₎⁆ = ∑ j < N, (m choose j) (A₍ⱼ₎ B)₍ₘ₊ₙ₋ⱼ₎`. -/
+/-- *Operator product commutator formula.* If {lean}`A` and {lean}`B` are local of order {lean}`N`,
+the commutator of their modes is
+$`[A_{(m)}, B_{(n)}] = \sum_{j < N} \binom{m}{j} (A_{(j)} B)_{(m+n-j)}`. -/
 theorem lie_ncoeff_eq_sum_nthProduct {A B : VertexOperator R V} {N : ℕ}
     (h : A.IsLocalOfOrder B N) (m n : ℤ) :
     ⁅A[[m]], B[[n]]⁆ =
@@ -197,9 +206,9 @@ private theorem ncoeff_nonnegResidueProduct_apply_eq_sum (p : ℕ) (A B : Vertex
     sum_sub_distrib]
   rw [hL, hR, ← sum_sub_distrib]
 
-/-- **Unified mode expansion of `nthProduct`.** For any `n, m : ℤ` and any cutoff `K` beyond which
-`A[[i]] v = 0` and `B[[m + i]] v = 0`, the mode `(nthProduct n A B)[[m]] v` is given by the single
-finite binomial sum over `range K`. -/
+/-- *Unified mode expansion of {name}`nthProduct`.* For any $`n, m : \mathbb{Z}` and any cutoff
+{lean}`K` beyond which $`A_{(i)}(v) = 0` and $`B_{(m+i)}(v) = 0`, the mode $`(A_{(n)} B)_{(m)}(v)`
+is given by the single finite binomial sum over {lean}`range K`. -/
 theorem ncoeff_nthProduct_apply_eq_sum (n : ℤ) (A B : VertexOperator R V) (m : ℤ) (v : V)
     {K : ℕ} (hA : ∀ i : ℕ, K ≤ i → (A[[(i : ℤ)]]) v = 0)
     (hB : ∀ i : ℕ, K ≤ i → (B[[m + i]]) v = 0) :
@@ -239,9 +248,10 @@ theorem ncoeff_nthProduct_apply_eq_sum (n : ℤ) (A B : VertexOperator R V) (m :
         Units.neg_smul, Units.smul_def, Int.coe_negOnePow_natCast]
       module
 
-/-- **Naturality of `nthProduct`.** A linear map `f` which intertwines the modes of `A` with
-those of `A'` and the modes of `B` with those of `B'` intertwines the modes of their `n`-th
-products: `f ∘ (A₍ₙ₎ B)₍ₘ₎ = (A'₍ₙ₎ B')₍ₘ₎ ∘ f`. -/
+/-- *Naturality of {name}`nthProduct`.* A linear map {lean}`f` which intertwines the modes of
+{lean}`A` with those of {lean}`A'` and the modes of {lean}`B` with those of {lean}`B'` intertwines
+the modes of their {lean}`n`-th products:
+$`f \circ (A_{(n)} B)_{(m)} = (A'_{(n)} B')_{(m)} \circ f`. -/
 theorem comp_ncoeff_nthProduct {W : Type*} [AddCommGroup W] [Module R W] (f : V →ₗ[R] W)
     {A B : VertexOperator R V} {A' B' : VertexOperator R W}
     (hA : ∀ k : ℤ, f ∘ₗ A[[k]] = A'[[k]] ∘ₗ f) (hB : ∀ k : ℤ, f ∘ₗ B[[k]] = B'[[k]] ∘ₗ f)
@@ -261,8 +271,9 @@ theorem comp_ncoeff_nthProduct {W : Type*} [AddCommGroup W] [Module R W] (f : V 
 
 /-! ### Derivatives and translation covariance -/
 
-/-- Differentiating the first factor of an `n`-th product gives `(∂A)₍ₙ₎ B = -n • A₍ₙ₋₁₎ B`,
-for all `n : ℤ` and over any commutative ring. -/
+/-- Differentiating the first factor of an {lean}`n`-th product gives
+$`(\partial A)_{(n)} B = -n \cdot A_{(n-1)} B`, for all $`n : \mathbb{Z}` and over any commutative
+ring. -/
 theorem nthProduct_derivative_left (n : ℤ) (A B : VertexOperator R V) :
     nthProduct n (derivative A) B = (-n) • nthProduct (n - 1) A B := by
   by_cases hn : 0 ≤ n
@@ -357,8 +368,8 @@ private theorem ncoeff_nonnegResidueProduct_derivative_right_succ (k : ℕ)
   rw [sum_congr rfl hsplit, sum_sub_distrib, ← smul_sum,
     sum_antidiagonal_choose_succ_tail, sub_neg_eq_add, natCast_zsmul]
 
-/-- **Leibniz rule for `nthProduct`.** Formal differentiation is a derivation of every integer
-`n`-th product: `∂(A₍ₙ₎ B) = (∂A)₍ₙ₎ B + A₍ₙ₎ (∂B)`. -/
+/-- *Leibniz rule for {name}`nthProduct`.* Formal differentiation is a derivation of every integer
+{lean}`n`-th product: $`\partial(A_{(n)} B) = (\partial A)_{(n)} B + A_{(n)} (\partial B)`. -/
 theorem derivative_nthProduct (n : ℤ) (A B : VertexOperator R V) :
     derivative (nthProduct n A B) =
       nthProduct n (derivative A) B + nthProduct n A (derivative B) := by
@@ -385,18 +396,18 @@ theorem derivative_nthProduct (n : ℤ) (A B : VertexOperator R V) :
       nthProduct_neg_natCast_sub_one, derivative_normalOrder, derivative_hasseDeriv,
       hasseDeriv_derivative]
 
-/-- Differentiating the second factor of an `n`-th product gives
-`A₍ₙ₎ (∂B) = ∂(A₍ₙ₎ B) + n • A₍ₙ₋₁₎ B`. -/
+/-- Differentiating the second factor of an {lean}`n`-th product gives
+$`A_{(n)} (\partial B) = \partial(A_{(n)} B) + n \cdot A_{(n-1)} B`. -/
 theorem nthProduct_derivative_right (n : ℤ) (A B : VertexOperator R V) :
     nthProduct n A (derivative B) =
       derivative (nthProduct n A B) + n • nthProduct (n - 1) A B := by
   rw [derivative_nthProduct, nthProduct_derivative_left, neg_zsmul]
   abel
 
-/-- **Derivation rule for `nthProduct` under mode commutators.** If an endomorphism `T` acts on
-the modes of `A` and `B` by `⁅T, A[[k]]⁆ = A'[[k]]` and `⁅T, B[[k]]⁆ = B'[[k]]` for fields `A'`
-and `B'`, then
-`⁅T, (nthProduct n A B)[[m]]⁆ = (nthProduct n A' B)[[m]] + (nthProduct n A B')[[m]]`. -/
+/-- *Derivation rule for {name}`nthProduct` under mode commutators.* If an endomorphism {lean}`T`
+acts on the modes of {lean}`A` and {lean}`B` by {lean}`∀ k : ℤ, ⁅T, A[[k]]⁆ = A'[[k]]` and
+{lean}`∀ k : ℤ, ⁅T, B[[k]]⁆ = B'[[k]]` for fields {lean}`A'` and {lean}`B'`, then
+{lean}`⁅T, (nthProduct n A B)[[m]]⁆ = (nthProduct n A' B)[[m]] + (nthProduct n A B')[[m]]`. -/
 theorem lie_ncoeff_nthProduct_eq_add {T : Module.End R V} {A A' B B' : VertexOperator R V}
     (hA : ∀ k : ℤ, ⁅T, A[[k]]⁆ = A'[[k]]) (hB : ∀ k : ℤ, ⁅T, B[[k]]⁆ = B'[[k]]) (n m : ℤ) :
     ⁅T, (nthProduct n A B)[[m]]⁆ =
@@ -434,8 +445,9 @@ theorem lie_ncoeff_nthProduct_eq_add {T : Module.End R V} {A A' B B' : VertexOpe
   rw [map_sub, map_zsmul, sub_sub_sub_comm, h₁, ← smul_sub, h₂, smul_add]
   abel
 
-/-- **Translation covariance of `nthProduct`.** If an endomorphism `T` acts as `∂_z` on `A` and
-`B` by commutation, it acts as `∂_z` on every `n`-th product `nthProduct n A B`. -/
+/-- *Translation covariance of {name}`nthProduct`.* If an endomorphism {lean}`T` acts as
+$`\partial_z` on {lean}`A` and {lean}`B` by commutation, it acts as $`\partial_z` on every
+{lean}`n`-th product {lean}`nthProduct n A B`. -/
 theorem lie_ncoeff_nthProduct {T : Module.End R V} {A B : VertexOperator R V}
     (hA : ∀ k : ℤ, ⁅T, A[[k]]⁆ = (derivative A)[[k]])
     (hB : ∀ k : ℤ, ⁅T, B[[k]]⁆ = (derivative B)[[k]]) (n m : ℤ) :
@@ -444,8 +456,8 @@ theorem lie_ncoeff_nthProduct {T : Module.End R V} {A B : VertexOperator R V}
 
 /-! ### Action on a vacuum vector -/
 
-/-- If all nonnegative modes of `A` and `B` annihilate `vac`, then so do all nonnegative modes of
-`nthProduct n A B`. -/
+/-- If all nonnegative modes of {lean}`A` and {lean}`B` annihilate {lean}`vac`, then so do all
+nonnegative modes of {lean}`nthProduct n A B`. -/
 theorem ncoeff_nthProduct_apply_of_nonneg {A B : VertexOperator R V} {vac : V}
     (hA : ∀ k : ℤ, 0 ≤ k → (A[[k]]) vac = 0) (hB : ∀ k : ℤ, 0 ≤ k → (B[[k]]) vac = 0)
     (n : ℤ) {m : ℤ} (hm : 0 ≤ m) :
@@ -454,8 +466,8 @@ theorem ncoeff_nthProduct_apply_of_nonneg {A B : VertexOperator R V} {vac : V}
     (fun i _ ↦ hA i (Nat.cast_nonneg i)) (fun i _ ↦ hB (m + i) (by omega))]
   simp
 
-/-- If all nonnegative modes of `A` and `B` annihilate `vac`, then the `(-1)`-st mode of
-`nthProduct n A B` on `vac` is `A₍ₙ₎ (B₍₋₁₎ vac)`. -/
+/-- If all nonnegative modes of {lean}`A` and {lean}`B` annihilate {lean}`vac`, then the $`(-1)`-st
+mode of {lean}`nthProduct n A B` on {lean}`vac` is $`A_{(n)}(B_{(-1)}(\mathrm{vac}))`. -/
 theorem ncoeff_neg_one_nthProduct_apply {A B : VertexOperator R V} {vac : V}
     (hA : ∀ k : ℤ, 0 ≤ k → (A[[k]]) vac = 0) (hB : ∀ k : ℤ, 0 ≤ k → (B[[k]]) vac = 0)
     (n : ℤ) :
@@ -464,10 +476,10 @@ theorem ncoeff_neg_one_nthProduct_apply {A B : VertexOperator R V} {vac : V}
     (fun i _ ↦ hA i (Nat.cast_nonneg i)) (fun i hi ↦ hB (-1 + i) (by omega))]
   simp [hA 0 le_rfl]
 
-/-- **Mode iterate formula** (`m = 0` case of the Borcherds identity) for any two vertex operators
-over a commutative ring, in `finsum` form:
-`((A_{(n)} B)_{(r)}) v = ∑ᶠ i : ℕ, (-1)ⁱ (n choose i) (A₍ₙ₋ᵢ₎ (B₍ᵣ₊ᵢ₎ v) - (-1)ⁿ B₍ₙ₊ᵣ₋ᵢ₎ (A₍ᵢ₎ v))`
-for all `A, B : VertexOperator R V`, `n, r : ℤ`, and `v : V`. -/
+/-- *Mode iterate formula* ($`m = 0` case of the Borcherds identity) for any two vertex operators
+over a commutative ring, in {name}`finsum` form:
+$`((A_{(n)} B)_{(r)})(v) = \sum_{i \in \mathbb{N}} (-1)^i \binom{n}{i} \left(A_{(n-i)}(B_{(r+i)}(v)) - (-1)^n B_{(n+r-i)}(A_{(i)}(v))\right)`
+for all $`A, B` in {lean}`VertexOperator R V`, $`n, r : \mathbb{Z}`, and $`v : V`. -/
 theorem ncoeff_nthProduct_apply_eq_finsum (A B : VertexOperator R V) (n r : ℤ) (v : V) :
     ((nthProduct n A B)[[r]]) v =
       ∑ᶠ i : ℕ, ((-1 : ℤ) ^ i * Ring.choose n i) •

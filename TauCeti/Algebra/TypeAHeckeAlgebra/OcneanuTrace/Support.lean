@@ -10,6 +10,8 @@ public import TauCeti.Algebra.TypeAHeckeAlgebra.Seminormal.Split
 import TauCeti.Algebra.Ring.Units
 import TauCeti.Algebra.TypeAHeckeAlgebra.AtomicModel.Support
 
+set_option doc.verso true
+
 /-!
 # Row and column support of the discrete Markov traces
 
@@ -59,9 +61,9 @@ All in the namespace `TauCeti.TypeAHeckeAlgebra`:
 
 ## References
 
-* H. Wenzl, *Hecke algebras of type A_n and subfactors*, Invent. Math. 92 (1988), 349–383, §3,
+* H. Wenzl, _Hecke algebras of type $`A_n` and subfactors_, Invent. Math. 92 (1988), 349–383, §3,
   for the support of the discrete Markov traces.
-* Yu. A. Neretin, *Some remarks on traces on the infinite-dimensional Iwahori–Hecke algebra*,
+* Yu. A. Neretin, _Some remarks on traces on the infinite-dimensional Iwahori–Hecke algebra_,
   arXiv:2101.02133, §§1.6–1.7, for the atomic models.
 -/
 
@@ -73,7 +75,7 @@ namespace TauCeti.TypeAHeckeAlgebra
 
 open YoungTableau StandardYoungTableau
 
-/-! ### Support of the discrete Ocneanu traces -/
+/-! # Support of the discrete Ocneanu traces -/
 
 section Trace
 
@@ -81,7 +83,7 @@ variable {K : Type*} [Field K] {q : Kˣ} {n : ℕ}
   (hn : ∀ d : ℕ, 0 < d → d ≤ n → additiveContent ((q : K) ^ 2) d ≠ 0)
 
 include hn in
-/-- Normalization for a discrete trace on fewer than `n` letters. -/
+/-- Normalization for a discrete trace on fewer than {lean}`n` letters. -/
 private theorem discreteTrace_normalization {r : ℕ} (hr : r + 1 < n) :
     1 + (q : K) ^ 2 ≠ 0 ∧ ∃ c : K, c * ∑ a ∈ Finset.range (r + 1), ((q : K) ^ 2) ^ a = 1 := by
   have hq :=
@@ -93,10 +95,10 @@ private theorem discreteTrace_normalization {r : ℕ} (hr : r + 1 < n) :
     simpa only [additiveContent_natCast] using hn (r + 1) (by omega) hr.le
   exact ⟨hQ, _, inv_mul_cancel₀ hZ⟩
 
-/-- **The trace `a_k` is supported on at most `k` rows.** Let `k > 0` and let the Ocneanu trace
-have native projection parameter `a_k(Q)`, `Q = q ^ 2`, that is Markov parameter
-`z = q * a_k(Q) - q⁻¹ * (1 - a_k(Q))`. In a split Hecke algebra on `n` strands it vanishes on the
-block of every partition `μ` of `n` with more than `k` rows. -/
+/-- *The trace $`a_k` is supported on at most {lean}`k` rows.* Let $`k > 0` and let the Ocneanu
+trace have native projection parameter $`a_k(Q)`, $`Q = q^2`, that is Markov parameter
+$`z = q \cdot a_k(Q) - q^{-1} \cdot (1 - a_k(Q))`. In a split Hecke algebra on {lean}`n` strands it
+vanishes on the block of every partition {lean}`μ` of {lean}`n` with more than {lean}`k` rows. -/
 theorem ocneanuTrace_toInfinite_mul_seminormalCentralIdempotent_eq_zero_of_lt_colLen
     {k : ℕ} (hk : k ≠ 0) {z : K}
     (hz : z = q * wenzlParam (k : ℤ) ((q : K) ^ 2) -
@@ -116,10 +118,11 @@ theorem ocneanuTrace_toInfinite_mul_seminormalCentralIdempotent_eq_zero_of_lt_co
     signedChecked_seminormalCentralIdempotent_eq_zero_of_card_lt_colLen hn _ (fun _ ↦ trivial)
       (by simpa using hμ), mul_zero, zero_mul, map_zero]
 
-/-- **The trace `a_(-k)` is supported on at most `k` columns.** Let `k > 0` and let the Ocneanu
-trace have native projection parameter `a_(-k)(Q)`, `Q = q ^ 2`, that is Markov parameter
-`z = q * a_(-k)(Q) - q⁻¹ * (1 - a_(-k)(Q))`. In a split Hecke algebra on `n` strands it vanishes
-on the block of every partition `μ` of `n` with more than `k` columns. -/
+/-- *The trace $`a_{-k}` is supported on at most {lean}`k` columns.* Let $`k > 0` and let the
+Ocneanu trace have native projection parameter $`a_{-k}(Q)`, $`Q = q^2`, that is Markov parameter
+$`z = q \cdot a_{-k}(Q) - q^{-1} \cdot (1 - a_{-k}(Q))`. In a split Hecke algebra on {lean}`n`
+strands it vanishes on the block of every partition {lean}`μ` of {lean}`n` with more than {lean}`k`
+columns. -/
 theorem ocneanuTrace_toInfinite_mul_seminormalCentralIdempotent_eq_zero_of_lt_rowLen
     {k : ℕ} (hk : k ≠ 0) {z : K}
     (hz : z = q * wenzlParam (-(k : ℤ)) ((q : K) ^ 2) -

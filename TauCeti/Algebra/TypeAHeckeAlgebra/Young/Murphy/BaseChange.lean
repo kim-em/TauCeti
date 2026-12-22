@@ -9,49 +9,54 @@ public import TauCeti.Algebra.Cellular.BaseChange
 public import TauCeti.Algebra.TypeAHeckeAlgebra.BaseChange
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Young.BaseChange
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Young.Murphy.Cellular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Specialization of Murphy's cellular basis
 
-Let `S` be a commutative `R`-algebra in which the Hecke parameter `q : Rˣ` maps to `q' : Sˣ`.
-Murphy's cellular basis of `H_n(q')` over `S` is the extension of scalars of Murphy's cellular
-basis of `H_n(q)` over `R`, transported along the base-change isomorphism
-`S ⊗[R] H_n(q) ≃ H_n(q')` (`TauCeti.TypeAHeckeAlgebra.algebraTensorAlgEquiv`). Consequently the
-cell representations, the Gram matrices and the Gram determinants of the Specht modules over `S`
-are the images under `algebraMap R S` of those over `R`, and the Specht module `S^p` over `S` is
-the extension of scalars `S ⊗[R] S^p` of the Specht module over `R`, compatibly with the Hecke
-actions and the cell forms.
+Let $`S` be a commutative $`R`-algebra in which the Hecke parameter $`q : R^x` maps to $`q' : S^x`.
+Murphy's cellular basis of $`H_n(q')` over $`S` is the extension of scalars of Murphy's cellular
+basis of $`H_n(q)` over $`R`, transported along the base-change isomorphism
+$`S \otimes_{R} H_n(q) \simeq H_n(q')` ({name}`TauCeti.TypeAHeckeAlgebra.algebraTensorAlgEquiv`).
+Consequently the cell representations, the Gram matrices and the Gram determinants of the Specht
+modules over $`S` are the images under {name}`algebraMap` from $`R` to $`S` of those over $`R`, and
+the Specht module $`S^p` over $`S` is the extension of scalars $`S \otimes_{R} S^p` of the Specht
+module over $`R`, compatibly with the Hecke actions and the cell forms.
 
-Taking for `R` a generic coefficient ring such as the Laurent polynomials `ℤ[v, v⁻¹]` with
-`q = v`, this describes the Specht modules, their bilinear forms and their Gram determinants at
-every specialization of the parameter, roots of unity included, as reductions of the generic
-ones: a Gram determinant computed generically specializes to the Gram determinant at `q'`, and
-the head `D^p = S^p / rad S^p` at `q'` is computed from the reduction of the generic Specht module
-and its reduced form. No quantum integer is inverted.
+Taking for $`R` a generic coefficient ring such as the Laurent polynomials $`\mathbb{Z}[v, v^{-1}]`
+with $`q = v`, this describes the Specht modules, their bilinear forms and their Gram determinants
+at every specialization of the parameter, roots of unity included, as reductions of the generic
+ones: a Gram determinant computed generically specializes to the Gram determinant at $`q'`, and the
+head $`D^p = S^p / \operatorname{rad} S^p` at $`q'` is computed from the reduction of the generic
+Specht module and its reduced form. No quantum integer is inverted.
 
 ## Main results
 
-* `TauCeti.TypeAHeckeAlgebra.map_murphyFamily`: coefficient change maps each standard Murphy
-  element to the standard Murphy element with the same indices.
-* `TauCeti.TypeAHeckeAlgebra.map_baseChange_murphyCellularBasis`: Murphy's cellular basis over `S`
-  is the base change of Murphy's cellular basis over `R`.
-* `TauCeti.TypeAHeckeAlgebra.cellRep_murphyCellularBasis_map`,
-  `TauCeti.TypeAHeckeAlgebra.gramMatrix_murphyCellularBasis_eq_map`,
-  `TauCeti.TypeAHeckeAlgebra.det_gramMatrix_murphyCellularBasis_eq_algebraMap`: the cell
-  representations, Gram matrices and Gram determinants specialize along `algebraMap R S`.
-* `TauCeti.TypeAHeckeAlgebra.murphyCellModuleBaseChangeEquiv`: the `S`-linear equivalence
-  `S ⊗[R] S^p ≃ S^p` from the extended integral Specht module to the Specht module over `S`, with
-  `TauCeti.TypeAHeckeAlgebra.map_smul_murphyCellModuleBaseChangeEquiv_tmul` (it intertwines the
-  Hecke actions) and `TauCeti.TypeAHeckeAlgebra.cellForm_murphyCellModuleBaseChangeEquiv` (it
-  carries the extended cell form to the cell form).
+* {forward}`TauCeti.TypeAHeckeAlgebra.map_murphyFamily`: coefficient change maps each standard
+  Murphy element to the standard Murphy element with the same indices.
+* {forward}`TauCeti.TypeAHeckeAlgebra.map_baseChange_murphyCellularBasis`: Murphy's cellular basis
+  over $`S` is the base change of Murphy's cellular basis over $`R`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.cellRep_murphyCellularBasis_map`,
+  {forward}`TauCeti.TypeAHeckeAlgebra.gramMatrix_murphyCellularBasis_eq_map`,
+  {forward}`TauCeti.TypeAHeckeAlgebra.det_gramMatrix_murphyCellularBasis_eq_algebraMap`: the cell
+  representations, Gram matrices and Gram determinants specialize along {name}`algebraMap` from $`R`
+  to $`S`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.murphyCellModuleBaseChangeEquiv`: the $`S`-linear equivalence
+  $`S \otimes_{R} S^p \simeq S^p` from the extended integral Specht module to the Specht module over
+  $`S`, with {forward}`TauCeti.TypeAHeckeAlgebra.map_smul_murphyCellModuleBaseChangeEquiv_tmul` (it
+  intertwines the Hecke actions) and
+  {forward}`TauCeti.TypeAHeckeAlgebra.cellForm_murphyCellModuleBaseChangeEquiv` (it carries the
+  extended cell form to the cell form).
 
 ## References
 
-* G. E. Murphy, *The representations of Hecke algebras of type `A_n`*, J. Algebra 173 (1995),
+* G. E. Murphy, _The representations of Hecke algebras of type $`A_n`_, J. Algebra 173 (1995),
   97–121.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Sections 3.2–3.3 and 6.1.
-* J. J. Graham and G. I. Lehrer, *Cellular algebras*, Invent. Math. 123 (1996), 1–34,
+* J. J. Graham and G. I. Lehrer, _Cellular algebras_, Invent. Math. 123 (1996), 1–34,
   Section 1.8.
 -/
 
@@ -68,7 +73,7 @@ open scoped TauCeti.PartitionLex
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 variable {q : Rˣ} {q' : Sˣ} (h : algebraMap R S q = q') (n : ℕ)
 
-/-- Coefficient change maps each standard Murphy element `m_st` to the standard Murphy element
+/-- Coefficient change maps each standard Murphy element $`m_{st}` to the standard Murphy element
 with the same shape and tableaux. -/
 @[simp]
 theorem map_murphyFamily (x : Σ p : n.Partition,
@@ -77,18 +82,18 @@ theorem map_murphyFamily (x : Σ p : n.Partition,
   obtain ⟨p, s, t⟩ := x
   rw [murphyFamily_apply, murphyFamily_apply, map_cast, map_murphyElement]
 
-/-- **Specialization of Murphy's cellular basis.** Extending the scalars of Murphy's cellular
-basis of `H_n(q)` from `R` to `S` and transporting it along the base-change isomorphism
-`S ⊗[R] H_n(q) ≃ H_n(q')` gives Murphy's cellular basis of `H_n(q')`. -/
+/-- *Specialization of Murphy's cellular basis.* Extending the scalars of Murphy's cellular
+basis of $`H_n(q)` from {lean}`R` to {lean}`S` and transporting it along the base-change isomorphism
+$`S \otimes_{R} H_n(q) \simeq H_n(q')` gives Murphy's cellular basis of $`H_n(q')`. -/
 theorem map_baseChange_murphyCellularBasis :
     ((murphyCellularBasis q n).baseChange S).map (algebraTensorAlgEquiv n h) =
       murphyCellularBasis q' n := by
   ext ⟨p, s, t⟩
   simp
 
-/-- The cell representations of Murphy's cellular basis specialize: the matrix of `map h a` on the
-Specht module `S^p` over `S` is the image under `algebraMap R S` of the matrix of `a` on `S^p`
-over `R`. -/
+/-- The cell representations of Murphy's cellular basis specialize: the matrix of {lean}`map n h a`
+on the Specht module $`S^p` over {lean}`S` is the image under {lean}`algebraMap R S` of the matrix
+of {lean}`a` on $`S^p` over {lean}`R`. -/
 @[simp]
 theorem cellRep_murphyCellularBasis_map (p : (n.Partition)ᵒᵈ) (a : TypeAHeckeAlgebra R q n) :
     (murphyCellularBasis q' n).cellRep p (map n h a) =
@@ -98,7 +103,8 @@ theorem cellRep_murphyCellularBasis_map (p : (n.Partition)ᵒᵈ) (a : TypeAHeck
 
 include h in
 /-- The Gram matrices of Murphy's cellular basis specialize: the Gram matrix of the Specht module
-`S^p` over `S` is the image under `algebraMap R S` of the Gram matrix over `R`. -/
+$`S^p` over {lean}`S` is the image under {lean}`algebraMap R S` of the Gram matrix over {lean}`R`.
+-/
 theorem gramMatrix_murphyCellularBasis_eq_map (p : (n.Partition)ᵒᵈ) :
     (murphyCellularBasis q' n).gramMatrix p =
       ((murphyCellularBasis q n).gramMatrix p).map (algebraMap R S) := by
@@ -106,20 +112,21 @@ theorem gramMatrix_murphyCellularBasis_eq_map (p : (n.Partition)ᵒᵈ) :
     CellularBasis.gramMatrix_baseChange]
 
 include h in
-/-- The Gram determinants of Murphy's cellular basis specialize: the Gram determinant of the
-Specht module `S^p` over `S` is the image under `algebraMap R S` of the Gram determinant over
-`R`. -/
+/-- The Gram determinants of Murphy's cellular basis specialize: the Gram determinant of the Specht
+module $`S^p` over {lean}`S` is the image under {lean}`algebraMap R S` of the Gram determinant over
+{lean}`R`. -/
 theorem det_gramMatrix_murphyCellularBasis_eq_algebraMap (p : (n.Partition)ᵒᵈ) :
     ((murphyCellularBasis q' n).gramMatrix p).det =
       algebraMap R S ((murphyCellularBasis q n).gramMatrix p).det := by
   rw [← map_baseChange_murphyCellularBasis h, CellularBasis.gramMatrix_map,
     CellularBasis.det_gramMatrix_baseChange]
 
-/-- **Specialization of the Specht modules.** The `S`-linear equivalence from the extension of
-scalars `S ⊗[R] S^p` of the Specht module over `R` to the Specht module `S^p` over `S`. It is the
-base change of cell modules `TauCeti.CellularBasis.baseChangeCellModuleEquiv` followed by the
-transport along the base-change isomorphism `S ⊗[R] H_n(q) ≃ H_n(q')`, and it sends `s ⊗ v_t` to
-`s • v_t` on the standard basis vectors of the standard tableaux `t`. -/
+/-- *Specialization of the Specht modules.* The {lean}`S`-linear equivalence from the extension of
+scalars $`S \otimes_{R} S^p` of the Specht module over {lean}`R` to the Specht module $`S^p` over
+{lean}`S`. It is the base change of cell modules
+{name}`TauCeti.CellularBasis.baseChangeCellModuleEquiv` followed by the transport along the
+base-change isomorphism $`S \otimes_{R} H_n(q) \simeq H_n(q')`, and it sends $`s \otimes v_t` to
+$`s \cdot v_t` on the standard basis vectors of the standard tableaux $`t`. -/
 noncomputable def murphyCellModuleBaseChangeEquiv (p : (n.Partition)ᵒᵈ) :
     S ⊗[R] (murphyCellularBasis q n).CellModule p ≃ₗ[S]
       (murphyCellularBasis q' n).CellModule p :=
@@ -129,8 +136,8 @@ noncomputable def murphyCellModuleBaseChangeEquiv (p : (n.Partition)ᵒᵈ) :
         (CellularBasis.cellModuleEquiv _ p).trans
           ((murphyCellularBasis q' n).cellModuleEquiv p).symm
 
-/-- In standard coordinates, `murphyCellModuleBaseChangeEquiv` is the base change of cell modules
-followed by the transport along the base-change isomorphism. -/
+/-- In standard coordinates, {name}`murphyCellModuleBaseChangeEquiv` is the base change of cell
+modules followed by the transport along the base-change isomorphism. -/
 private theorem cellModuleEquiv_murphyCellModuleBaseChangeEquiv (p : (n.Partition)ᵒᵈ)
     (x : S ⊗[R] (murphyCellularBasis q n).CellModule p) :
     (murphyCellularBasis q' n).cellModuleEquiv p (murphyCellModuleBaseChangeEquiv h n p x) =
@@ -139,7 +146,7 @@ private theorem cellModuleEquiv_murphyCellModuleBaseChangeEquiv (p : (n.Partitio
           ((murphyCellularBasis q n).baseChangeCellModuleEquiv S p x)) := by
   simp [murphyCellModuleBaseChangeEquiv]
 
-/-- `murphyCellModuleBaseChangeEquiv` sends `s ⊗ v_t` to `s • v_t`. -/
+/-- {name}`murphyCellModuleBaseChangeEquiv` sends $`s \otimes v_t` to $`s \cdot v_t`. -/
 @[simp]
 theorem murphyCellModuleBaseChangeEquiv_tmul_cellBasis (p : (n.Partition)ᵒᵈ) (s : S)
     (t : StandardYoungTableau (ofPartition (ofDual p))) :
@@ -149,7 +156,7 @@ theorem murphyCellModuleBaseChangeEquiv_tmul_cellBasis (p : (n.Partition)ᵒᵈ)
   apply ((murphyCellularBasis q' n).cellModuleEquiv p).injective
   simp [cellModuleEquiv_murphyCellModuleBaseChangeEquiv]
 
-/-- The inverse of `murphyCellModuleBaseChangeEquiv` sends `v_t` to `1 ⊗ v_t`. -/
+/-- The inverse of {name}`murphyCellModuleBaseChangeEquiv` sends $`v_t` to $`1 \otimes v_t`. -/
 @[simp]
 theorem murphyCellModuleBaseChangeEquiv_symm_cellBasis (p : (n.Partition)ᵒᵈ)
     (t : StandardYoungTableau (ofPartition (ofDual p))) :
@@ -157,9 +164,10 @@ theorem murphyCellModuleBaseChangeEquiv_symm_cellBasis (p : (n.Partition)ᵒᵈ)
       1 ⊗ₜ (murphyCellularBasis q n).cellBasis p t := by
   rw [LinearEquiv.symm_apply_eq, murphyCellModuleBaseChangeEquiv_tmul_cellBasis, one_smul]
 
-/-- **The specialized Specht module is the reduction of the integral one.**
-`murphyCellModuleBaseChangeEquiv` intertwines the action of `a` on `S^p` over `R`, extended to
-`S ⊗[R] S^p`, with the action of its specialization `map h a` on `S^p` over `S`. -/
+/-- *The specialized Specht module is the reduction of the integral one.*
+{name}`murphyCellModuleBaseChangeEquiv` intertwines the action of {lean}`a` on $`S^p` over
+{lean}`R`, extended to $`S \otimes_{R} S^p`, with the action of its specialization {lean}`map n h a`
+on $`S^p` over {lean}`S`. -/
 @[simp]
 theorem map_smul_murphyCellModuleBaseChangeEquiv_tmul (p : (n.Partition)ᵒᵈ)
     (a : TypeAHeckeAlgebra R q n) (s : S) (x : (murphyCellularBasis q n).CellModule p) :
@@ -183,9 +191,9 @@ theorem map_smul_murphyCellModuleBaseChangeEquiv_tmul (p : (n.Partition)ᵒᵈ)
           CellularBasis.tmul_smul_baseChangeCellModuleEquiv_tmul, one_mul,
           cellModuleEquiv_murphyCellModuleBaseChangeEquiv]
 
-/-- **The specialized cell form is the extended integral cell form.**
-`murphyCellModuleBaseChangeEquiv` carries the extension of scalars of the bilinear form of `S^p`
-over `R` to the bilinear form of `S^p` over `S`. -/
+/-- *The specialized cell form is the extended integral cell form.*
+{name}`murphyCellModuleBaseChangeEquiv` carries the extension of scalars of the bilinear form of
+$`S^p` over {lean}`R` to the bilinear form of $`S^p` over {lean}`S`. -/
 @[simp]
 theorem cellForm_murphyCellModuleBaseChangeEquiv (p : (n.Partition)ᵒᵈ)
     (x y : S ⊗[R] (murphyCellularBasis q n).CellModule p) :

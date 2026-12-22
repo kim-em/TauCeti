@@ -7,39 +7,43 @@ module
 
 public import Mathlib.Algebra.Prime.Defs
 import Mathlib.Algebra.Regular.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divisibility by a prime is unchanged by a power factor prime to it
 
-If a prime `p` does not divide `u`, then multiplying `a` by any power of `u` does not change
-whether `p` divides it. For example, replacing an integer radicand `a` by `a * u ^ 2` with
-`p ∤ u` keeps it in the same square class without changing whether `p` divides it.
+If a prime $`p` does not divide $`u`, then multiplying $`a` by any power of $`u` does not change
+whether $`p` divides it. For example, replacing an integer radicand $`a` by $`a \cdot u^2` with
+$`p \nmid u` keeps it in the same square class without changing whether $`p` divides it.
 
-Dually, if `p` is a left nonzerodivisor and does not divide `a`, then multiplying `b` by a power
-of `p` does not change whether `a` divides it, and `p ^ n ∣ a * b` implies `p ^ n ∣ b`.
+Dually, if $`p` is a left nonzerodivisor and does not divide $`a`, then multiplying $`b` by a power
+of $`p` does not change whether $`a` divides it, and $`p^n \mid a \cdot b` implies $`p^n \mid b`.
 
 ## Main results
 
-* `Prime.dvd_mul_pow_iff`: for a prime `p` with `p ∤ u`, `p ∣ a * u ^ n ↔ p ∣ a`.
-* `Prime.dvd_of_dvd_pow_mul_of_not_dvd`: dually, for a prime left nonzerodivisor `p` with
-  `p ∤ a`, `a ∣ p ^ n * b` implies `a ∣ b`.
-* `Prime.pow_dvd_of_dvd_mul_left_of_isLeftRegular`: for a prime left nonzerodivisor `p` with
-  `p ∤ a`, `p ^ n ∣ a * b` implies `p ^ n ∣ b`.
+* {forward}`Prime.dvd_mul_pow_iff`: for a prime $`p` with $`p \nmid u`,
+  $`p \mid a \cdot u^n \leftrightarrow p \mid a`.
+* {forward}`Prime.dvd_of_dvd_pow_mul_of_not_dvd`: dually, for a prime left nonzerodivisor $`p` with
+  $`p \nmid a`, $`a \mid p^n \cdot b` implies $`a \mid b`.
+* {forward}`Prime.pow_dvd_of_dvd_mul_left_of_isLeftRegular`: for a prime left nonzerodivisor $`p`
+  with $`p \nmid a`, $`p^n \mid a \cdot b` implies $`p^n \mid b`.
 -/
 
 public section
 
 variable {M : Type*} [CommMonoidWithZero M] {p a u : M}
 
-/-- If a prime `p` does not divide `u`, then `p` divides `a * u ^ n` exactly when it
-divides `a`. -/
+/-- If a prime {lean}`p` does not divide {lean}`u`, then {lean}`p` divides $`a \cdot u^n` exactly
+when it divides {lean}`a`. -/
 @[simp]
 theorem Prime.dvd_mul_pow_iff (hp : Prime p) (hu : ¬ p ∣ u) {n : ℕ} :
     p ∣ a * u ^ n ↔ p ∣ a := by
   rw [hp.dvd_mul, or_iff_left (mt hp.dvd_of_dvd_pow hu)]
 
-/-- If a prime `p` is a left nonzerodivisor and does not divide `a`, then `a ∣ p ^ n * b`
-implies `a ∣ b`. -/
+/-- If a prime {lean}`p` is a left nonzerodivisor and does not divide {lean}`a`, then
+$`a \mid p^n \cdot b` implies $`a \mid b`. -/
 theorem Prime.dvd_of_dvd_pow_mul_of_not_dvd (hp : Prime p) (hreg : IsLeftRegular p)
     (ha : ¬ p ∣ a) {b : M} : ∀ {n : ℕ}, a ∣ p ^ n * b → a ∣ b
   | 0, h => by simpa using h
@@ -49,8 +53,10 @@ theorem Prime.dvd_of_dvd_pow_mul_of_not_dvd (hp : Prime p) (hreg : IsLeftRegular
     refine hp.dvd_of_dvd_pow_mul_of_not_dvd hreg ha (n := n) (hreg.dvd_cancel_left.mp ⟨w, ?_⟩)
     rw [hy, mul_left_comm, ← mul_assoc]
 
-/-- A left-regular prime `p` not dividing `a` cancels `a` from `p ^ n ∣ a * b`. This is
-`Prime.pow_dvd_of_dvd_mul_left` with left-regularity of `p` in place of global cancellation. -/
+/-- A left-regular prime {lean}`p` not dividing {lean}`a` cancels {lean}`a` from
+$`p^n \mid a \cdot b`. This is
+{name (scope := "Mathlib.Algebra.Prime.Lemmas")}`Prime.pow_dvd_of_dvd_mul_left` with left-regularity
+of {lean}`p` in place of global cancellation. -/
 theorem Prime.pow_dvd_of_dvd_mul_left_of_isLeftRegular {b : M} (hp : Prime p)
     (hreg : IsLeftRegular p) (n : ℕ) (h : ¬ p ∣ a) (h' : p ^ n ∣ a * b) : p ^ n ∣ b := by
   induction n with

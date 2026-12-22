@@ -14,26 +14,31 @@ import Mathlib.Topology.Algebra.OpenSubgroup
 public import TauCeti.Algebra.TensorProduct.BaseChange
 import TauCeti.LinearAlgebra.TensorProduct.Basis
 import TauCeti.LinearAlgebra.TensorProduct.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariants of a scalar extension under the automorphisms of the extension field
 
-Let `L / k` be a field extension whose automorphism group `Gal(L/k)` has fixed field `k`, that
-is, `Algebra.IsInvariant k L Gal(L/k)`. Galois extensions, finite or infinite, satisfy this
-(`IsGaloisGroup.of_isGalois`), and so do some transcendental extensions, for instance an
-algebraically closed field over a perfect subfield (`TauCeti.IsAlgClosed.isGaloisGroup`). The
-extension is not assumed algebraic.
+Let $`L / k` be a field extension whose automorphism group $`\operatorname{Gal}(L/k)` has fixed
+field $`k`, that is, {name}`Algebra.IsInvariant` applied to $`k`, $`L` and
+$`\operatorname{Gal}(L/k)`. Galois extensions, finite or infinite, satisfy this
+({name}`IsGaloisGroup.of_isGalois`), and so do some transcendental extensions, for instance an
+algebraically closed field over a perfect subfield
+({name (scope := "TauCeti.FieldTheory.IsAlgClosed.Automorphism")}`TauCeti.IsAlgClosed.isGaloisGroup`).
+The extension is not assumed algebraic.
 
-For such an extension, the elements of `L ⊗[k] A` fixed by the scalar-factor action are precisely
-the tensors `1 ⊗ a`. This identifies the original vector space inside its scalar extension, in
-arbitrary characteristic.
+For such an extension, the elements of $`L \otimes_{k} A` fixed by the scalar-factor action are
+precisely the tensors $`1 \otimes a`. This identifies the original vector space inside its scalar
+extension, in arbitrary characteristic.
 
-More generally, a subspace of `L ⊗[k] V` stable under the scalar-factor action is the scalar
-extension of a unique subspace of `V`, namely of the vectors `v` with `1 ⊗ v` in it. The proof
-reduces to the case of a stable subspace meeting the original space trivially, by passing to the
-quotient; such a subspace is zero, because a nonzero element with fewest nonzero coordinates can be
-normalized to be fixed. No finiteness of `L / k` or of `V` is required. Closed subgroups of an
-affine group over `k` are recovered from their scalar extensions in this way.
+More generally, a subspace of $`L \otimes_{k} V` stable under the scalar-factor action is the scalar
+extension of a unique subspace of $`V`, namely of the vectors $`v` with $`1 \otimes v` in it. The
+proof reduces to the case of a stable subspace meeting the original space trivially, by passing to
+the quotient; such a subspace is zero, because a nonzero element with fewest nonzero coordinates can
+be normalized to be fixed. No finiteness of $`L / k` or of $`V` is required. Closed subgroups of an
+affine group over $`k` are recovered from their scalar extensions in this way.
 
 A linear map between scalar extensions, and likewise an algebra morphism, therefore descends
 uniquely if and only if it commutes with the scalar-factor action.
@@ -43,22 +48,22 @@ For integral extensions, each tensor also has an open stabilizer in the Krull to
 
 ## Main declarations
 
-* `TauCeti.ScalarAut.stabilizer_isOpen_of_isIntegral`: tensors have open stabilizers.
-* `TauCeti.GaloisDescent.tensorProduct_forall_map_eq_self_iff_exists_one_tmul_eq`: the fixed
-  tensors are exactly those coming from the original vector space.
-* `Submodule.baseChange_comap_eq_of_forall_map_mem`: a stable subspace of a scalar
+* {forward}`TauCeti.ScalarAut.stabilizer_isOpen_of_isIntegral`: tensors have open stabilizers.
+* {forward}`TauCeti.GaloisDescent.tensorProduct_forall_map_eq_self_iff_exists_one_tmul_eq`: the
+  fixed tensors are exactly those coming from the original vector space.
+* {forward}`Submodule.baseChange_comap_eq_of_forall_map_mem`: a stable subspace of a scalar
   extension is the scalar extension of its intersection with the original space.
-* `Submodule.existsUnique_baseChange_eq_iff_forall_map_mem`: the subspaces arising by scalar
-  extension are exactly the stable ones, and each arises from a unique subspace.
-* `LinearMap.existsUnique_baseChange_eq_iff`: a linear map between scalar extensions descends
-  uniquely exactly when it is equivariant.
-* `AlgHom.galoisDescend`: descent of an equivariant algebra morphism.
-* `AlgHom.existsUnique_map_eq_iff`: equivariance characterizes unique descent.
+* {forward}`Submodule.existsUnique_baseChange_eq_iff_forall_map_mem`: the subspaces arising by
+  scalar extension are exactly the stable ones, and each arises from a unique subspace.
+* {forward}`LinearMap.existsUnique_baseChange_eq_iff`: a linear map between scalar extensions
+  descends uniquely exactly when it is equivariant.
+* {forward}`AlgHom.galoisDescend`: descent of an equivariant algebra morphism.
+* {forward}`AlgHom.existsUnique_map_eq_iff`: equivariance characterizes unique descent.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Appendix A.64.
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §AG.14.
+* J. S. Milne, _Algebraic Groups_ (2017), Appendix A.64.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §AG.14.
 -/
 
 public section
@@ -94,7 +99,7 @@ namespace TauCeti.GaloisDescent
 variable {k L A : Type*} [Field k] [Field L] [Algebra k L]
 variable [AddCommGroup A] [Module k A] [Algebra.IsInvariant k L (L ≃ₐ[k] L)]
 
-/-- Along a field extension `L / k` whose automorphism group has fixed field `k`, the fixed
+/-- Along a field extension $`L / k` whose automorphism group has fixed field {lean}`k`, the fixed
 elements of a scalar extension are exactly the image of the original vector space. -/
 theorem tensorProduct_forall_map_eq_self_iff_exists_one_tmul_eq (x : L ⊗[k] A) :
     (∀ σ : L ≃ₐ[k] L, TensorProduct.map σ.toLinearMap LinearMap.id x = x) ↔
@@ -130,7 +135,7 @@ variable {k L V : Type*} [Field k] [Field L] [Algebra k L]
 variable [AddCommGroup V] [Module k V] [Algebra.IsInvariant k L (L ≃ₐ[k] L)]
 
 /-- A subspace of a scalar extension that is stable under the automorphisms of the extension field
-and contains no nonzero tensor `1 ⊗ v` is zero. -/
+and contains no nonzero tensor $`1 \otimes v` is zero. -/
 private theorem eq_bot_of_forall_map_mem (W : Submodule L (L ⊗[k] V))
     (hW : ∀ σ : L ≃ₐ[k] L, ∀ x ∈ W, TensorProduct.map σ.toLinearMap LinearMap.id x ∈ W)
     (h : ∀ v : V, 1 ⊗ₜ[k] v ∈ W → v = 0) : W = ⊥ := by
@@ -176,10 +181,10 @@ private theorem eq_bot_of_forall_map_mem (W : Submodule L (L ⊗[k] V))
   rw [h v (hv ▸ hu), TensorProduct.tmul_zero] at hv
   simp [← hv] at hui
 
-/-- **Descent of subspaces.** Along a field extension `L / k` whose automorphism group has fixed
-field `k`, for instance a Galois extension, a subspace of `L ⊗[k] V` stable under the scalar-factor
-action of the automorphisms is the scalar extension of the subspace of `V` consisting of the
-vectors `v` with `1 ⊗ v` in it. -/
+/-- *Descent of subspaces.* Along a field extension $`L / k` whose automorphism group has fixed
+field {lean}`k`, for instance a Galois extension, a subspace of $`L \otimes_{k} V` stable under the
+scalar-factor action of the automorphisms is the scalar extension of the subspace of {lean}`V`
+consisting of the vectors $`v` with $`1 \otimes v` in it. -/
 theorem baseChange_comap_eq_of_forall_map_mem (W : Submodule L (L ⊗[k] V))
     (hW : ∀ σ : L ≃ₐ[k] L, ∀ x ∈ W, TensorProduct.map σ.toLinearMap LinearMap.id x ∈ W) :
     ((W.restrictScalars k).comap (TensorProduct.mk k L V 1)).baseChange L = W := by
@@ -214,9 +219,10 @@ theorem baseChange_comap_eq_of_forall_map_mem (W : Submodule L (L ⊗[k] V))
   rw [hbot, Submodule.mem_bot] at hfx
   exact hker hfx
 
-/-- Along a field extension `L / k` whose automorphism group has fixed field `k`, a subspace of
-`L ⊗[k] V` is the scalar extension of a subspace of `V` exactly when it is stable under the
-scalar-factor action of the automorphisms, and that subspace of `V` is then unique. -/
+/-- Along a field extension $`L / k` whose automorphism group has fixed field {lean}`k`, a subspace
+of $`L \otimes_{k} V` is the scalar extension of a subspace of {lean}`V` exactly when it is stable
+under the scalar-factor action of the automorphisms, and that subspace of {lean}`V` is then unique.
+-/
 theorem existsUnique_baseChange_eq_iff_forall_map_mem (W : Submodule L (L ⊗[k] V)) :
     (∃! p : Submodule k V, p.baseChange L = W) ↔
       ∀ σ : L ≃ₐ[k] L, ∀ x ∈ W, TensorProduct.map σ.toLinearMap LinearMap.id x ∈ W := by
@@ -231,9 +237,10 @@ end Submodule
 
 namespace LinearMap
 
-/-- Along a field extension `L / k` whose automorphism group has fixed field `k`, an `L`-linear map
-between scalar extensions descends uniquely exactly when it commutes with the scalar-factor action
-of the automorphisms. No finiteness of `L / k`, `V` or `W` is required. -/
+/-- Along a field extension $`L / k` whose automorphism group has fixed field {lean}`k`, an
+{lean}`L`-linear map between scalar extensions descends uniquely exactly when it commutes with the
+scalar-factor action of the automorphisms. No finiteness of $`L / k`, {lean}`V` or {lean}`W` is
+required. -/
 theorem existsUnique_baseChange_eq_iff {k L V W : Type*} [Field k] [Field L] [Algebra k L]
     [Algebra.IsInvariant k L (L ≃ₐ[k] L)] [AddCommGroup V] [Module k V] [AddCommGroup W]
     [Module k W] (F : L ⊗[k] V →ₗ[L] L ⊗[k] W) :
@@ -279,7 +286,7 @@ private theorem galoisDescend_mem_range (a : A) :
   simpa using (hF σ (1 ⊗ₜ[k] a)).symm
 
 /-- Descent of an algebra morphism commuting with the scalar-factor action of the automorphisms
-of `L`, along a field extension `L / k` whose automorphism group has fixed field `k`.
+of {lean}`L`, along a field extension $`L / k` whose automorphism group has fixed field {lean}`k`.
 Its scalar extension is the original morphism. -/
 noncomputable def galoisDescend : A →ₐ[k] B := by
   letI := Module.addCommMonoidToAddCommGroup k (M := B)
@@ -312,7 +319,7 @@ theorem map_galoisDescend :
     TensorProduct.tmul_eq_smul_one_tmul l a, map_smul,
     ← one_tmul_galoisDescend F hF, TensorProduct.smul_tmul', smul_eq_mul, mul_one]
 
-/-- Along a field extension `L / k` whose automorphism group has fixed field `k`, an algebra
+/-- Along a field extension $`L / k` whose automorphism group has fixed field {lean}`k`, an algebra
 morphism between scalar extensions descends uniquely exactly when it commutes with the
 scalar-factor action of the automorphisms. -/
 theorem existsUnique_map_eq_iff :

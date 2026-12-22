@@ -9,25 +9,29 @@ public import Mathlib.Algebra.Ring.Action.ConjAct
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Embedding
 public import TauCeti.Algebra.TypeAHeckeAlgebra.CosetBasis
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Reverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prefix and shifted-tail inclusions of finite Hecke algebras
 
-The map `tailIncl : Hₙ → Hₙ₊₁` adds an uncrossed first strand, sending `T i` to
-`T (i + 1)`. It differs from `strandIncl`, which adds the last strand. The positive
-cycle word `strandCycle q n = T 0 * ⋯ * T (n - 1)` is a unit of `Hₙ₊₁`, and
-conjugation by it carries the prefix inclusion to the shifted-tail inclusion.
-Consequently the two restrictions of any representation are intertwined by an
-invertible operator. This comparison keeps the actual generator labels, as needed
+The map $`\operatorname{tailIncl} : H_n \to H_{n+1}` adds an uncrossed first strand, sending $`T(i)`
+to $`T(i + 1)`. It differs from {forward_lean (ns := TauCeti.TypeAHeckeAlgebra)}`strandIncl`, which
+adds the last strand. The positive cycle word {forward}`TauCeti.TypeAHeckeAlgebra.strandCycle` $`q`
+$`n` $`= T(0) \cdots T(n - 1)` is a unit of $`H_{n+1}`, and conjugation by it carries the prefix
+inclusion to the shifted-tail inclusion. Consequently the two restrictions of any representation are
+intertwined by an invertible operator. This comparison keeps the actual generator labels, as needed
 when a tensor representation distinguishes its first site from its tail.
 
 The proof uses the descending coset-word identity
-`InfiniteTypeAHeckeAlgebra.cosetRep_mul_T_succ` and the linear word-reversal
-anti-involution. No semisimplicity or restriction on the unit parameter is needed.
+{name (full := TauCeti.InfiniteTypeAHeckeAlgebra.cosetRep_mul_T_succ)}`InfiniteTypeAHeckeAlgebra.cosetRep_mul_T_succ`
+and the linear word-reversal anti-involution. No semisimplicity or restriction on the unit parameter
+is needed.
 
 ## References
 
-* C. Kassel and V. Turaev, *Braid Groups*, Springer GTM 247 (2008), Section 4.2.
+* C. Kassel and V. Turaev, _Braid Groups_, Springer GTM 247 (2008), Section 4.2.
 -/
 
 public section
@@ -36,8 +40,8 @@ namespace TauCeti.TypeAHeckeAlgebra
 
 variable {R : Type*} [CommRing R] (q : Rˣ)
 
-/-- The positive cycle word on `n + 1` strands, as a unit:
-`T 0 * T 1 * ⋯ * T (n - 1)`. For `n = 0` it is the empty product. -/
+/-- The positive cycle word on $`n + 1` strands, as a unit:
+$`T(0) \cdot T(1) \cdot \cdots \cdot T(n - 1)`. For $`n = 0` it is the empty product. -/
 def strandCycle : (n : ℕ) → (TypeAHeckeAlgebra R q (n + 1))ˣ
   | 0 => 1
   | n + 1 => Units.map (strandIncl R q (n + 1)).toMonoidHom (strandCycle n) *
@@ -67,7 +71,7 @@ theorem toInfinite_strandCycle (n : ℕ) :
     simp
 
 /-- The positive cycle intertwines a prefix generator with the corresponding tail generator.
-Here `i` counts crossings from zero. -/
+Here {lean}`i` counts crossings from zero. -/
 theorem strandCycle_mul_T {n : ℕ} (i : Fin n) :
     (strandCycle q (n + 1) : TypeAHeckeAlgebra R q (n + 2)) * T q i.castSucc =
       T (n := n + 2) q i.succ * (strandCycle q (n + 1) :

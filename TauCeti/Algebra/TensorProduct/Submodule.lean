@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Module.Bimodule
 
+set_option doc.verso true
+
 /-!
 # Submodules over tensor-product algebras
 
@@ -40,7 +42,7 @@ theorem mem_restrictScalars_toSubmodule (S : Type*) [Semiring S] [Module S M] [S
 end Subbimodule
 
 /-- To prove an additive predicate throughout the span over the enveloping algebra of
-`A ⊗[k] B`, it suffices to treat generators multiplied on both sides by pure tensors. -/
+$`A \otimes_{k} B`, it suffices to treat generators multiplied on both sides by pure tensors. -/
 @[elab_as_elim]
 theorem Submodule.span_induction_on_tensorProduct_enveloping
     {k A B X : Type*} [CommSemiring k] [Semiring A] [Algebra k A] [Semiring B] [Algebra k B]

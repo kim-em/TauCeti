@@ -8,54 +8,63 @@ module
 public import TauCeti.AlgebraicGeometry.AbelianScheme.Isogeny.Basic
 public import TauCeti.AlgebraicGeometry.AbelianVariety.Hom.Degree
 public import TauCeti.AlgebraicGeometry.GroupScheme.Kernel.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degree of an isogeny of abelian schemes
 
-Let `f : A ⟶ B` be an isogeny of abelian schemes over an arbitrary base `S`. Its
-scheme-theoretic kernel is a finite locally free closed subgroup scheme of `A`, and the
-**degree** of `f` is the rank of this kernel, the function `S → ℕ` given by
-`TauCeti.GroupScheme.degree (toGrpFunctor.map f)`. This file specializes the group-scheme
-degree theory of `TauCeti.AlgebraicGeometry.GroupScheme.Degree` to abelian schemes and compares
-it with the degree `TauCeti.AlgebraicGeometry.AbelianVariety.deg` of isogenies of abelian
-varieties.
+Let $`f : A \longrightarrow B` be an isogeny of abelian schemes over an arbitrary base $`S`. Its
+scheme-theoretic kernel is a finite locally free closed subgroup scheme of $`A`, and the *degree* of
+$`f` is the rank of this kernel, the function $`S \to \mathbb{N}` given by
+{forward_lean (ns := TauCeti.AlgebraicGeometry.AbelianScheme.IsIsogeny)}`TauCeti.GroupScheme.degree (toGrpFunctor.map f)`.
+This file specializes the group-scheme degree theory of
+{module}`TauCeti.AlgebraicGeometry.GroupScheme.Degree` to abelian schemes and compares it with the
+degree {name}`TauCeti.AlgebraicGeometry.AbelianVariety.deg` of isogenies of abelian varieties.
 
-The degree counts inseparable degree: it is the rank of the finite locally free morphism
-underlying `f` (`Scheme.Hom.finrank`) at any point over `s`, not a count of geometric points of
-the kernel. It is locally constant on `S` but need not be constant when `S` is disconnected; it
-is multiplicative under composition and stable under arbitrary base change, and `f` is an
-isomorphism exactly when its degree is `1`.
+The degree counts inseparable degree: it is the rank of the finite locally free morphism underlying
+$`f` ({name (full := AlgebraicGeometry.Scheme.Hom.finrank)}`Scheme.Hom.finrank`) at any point over
+$`s`, not a count of geometric points of the kernel. It is locally constant on $`S` but need not be
+constant when $`S` is disconnected; it is multiplicative under composition and stable under
+arbitrary base change, and $`f` is an isomorphism exactly when its degree is $`1`.
 
 Over a field the degree is the degree of the corresponding isogeny of abelian varieties
-(`IsIsogeny.degree_eq_deg`). Combined with base change, the degree of `f` at `s` is the degree
-of the isogeny of abelian varieties that `f` induces on the fibres over `s`
-(`IsIsogeny.degree_eq_deg_baseChange_fromSpecResidueField`), so degrees over a base can be
-computed fibre by fibre.
+({forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.IsIsogeny.degree_eq_deg)}`IsIsogeny.degree_eq_deg`).
+Combined with base change, the degree of $`f` at $`s` is the degree of the isogeny of abelian
+varieties that $`f` induces on the fibres over $`s`
+({forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.IsIsogeny.degree_eq_deg_baseChange_fromSpecResidueField)}`IsIsogeny.degree_eq_deg_baseChange_fromSpecResidueField`),
+so degrees over a base can be computed fibre by fibre.
 
 ## Main results
 
-* `IsIsogeny.isFinite_kernel_hom` and `IsIsogeny.flat_kernel_hom`: the kernel of an isogeny is
-  finite and flat over the base. It is locally of finite presentation
-  (`TauCeti.GroupScheme.locallyOfFinitePresentation_kernel_hom`), so finite locally free, and a
-  closed subscheme of the source (`TauCeti.GroupScheme.isClosedImmersion_kernel_ι_hom_hom_left`),
-  both by instance search.
-* `IsIsogeny.finrank_left_eq_degree`: the rank of `f` at a point of `B` over `s` is the degree
-  of `f` at `s`.
-* `IsIsogeny.isLocallyConstant_degree`: the degree is locally constant on `S`, and positive
-  (`IsIsogeny.degree_pos`).
-* `IsIsogeny.degree_comp`: the degree is multiplicative.
-* `IsIsogeny.degree_baseChange`: the degree commutes with base change.
-* `IsIsogeny.isIso_iff_degree_eq_one`: an isogeny is an isomorphism exactly when its degree
-  is `1`.
-* `IsIsogeny.degree_eq_deg`: over a field, the degree is that of the isogeny of abelian
-  varieties.
-* `IsIsogeny.degree_eq_deg_baseChange_fromSpecResidueField`: the degree at `s` is the degree of
-  the isogeny induced on the fibres over `s`.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.IsIsogeny.isFinite_kernel_hom)}`IsIsogeny.isFinite_kernel_hom`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.IsIsogeny.flat_kernel_hom)}`IsIsogeny.flat_kernel_hom`:
+  the kernel of an isogeny is finite and flat over the base. It is locally of finite presentation
+  ({name}`TauCeti.GroupScheme.locallyOfFinitePresentation_kernel_hom`), so finite locally free, and
+  a closed subscheme of the source
+  ({name}`TauCeti.GroupScheme.isClosedImmersion_kernel_ι_hom_hom_left`), both by instance search.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.IsIsogeny.finrank_left_eq_degree)}`IsIsogeny.finrank_left_eq_degree`:
+  the rank of $`f` at a point of $`B` over $`s` is the degree of $`f` at $`s`.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.IsIsogeny.isLocallyConstant_degree)}`IsIsogeny.isLocallyConstant_degree`:
+  the degree is locally constant on $`S`, and positive
+  ({forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.IsIsogeny.degree_pos)}`IsIsogeny.degree_pos`).
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.IsIsogeny.degree_comp)}`IsIsogeny.degree_comp`:
+  the degree is multiplicative.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.IsIsogeny.degree_baseChange)}`IsIsogeny.degree_baseChange`:
+  the degree commutes with base change.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.IsIsogeny.isIso_iff_degree_eq_one)}`IsIsogeny.isIso_iff_degree_eq_one`:
+  an isogeny is an isomorphism exactly when its degree is $`1`.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.IsIsogeny.degree_eq_deg)}`IsIsogeny.degree_eq_deg`:
+  over a field, the degree is that of the isogeny of abelian varieties.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.IsIsogeny.degree_eq_deg_baseChange_fromSpecResidueField)}`IsIsogeny.degree_eq_deg_baseChange_fromSpecResidueField`:
+  the degree at $`s` is the degree of the isogeny induced on the fibres over $`s`.
 
 ## References
 
-* G. Faltings and C.-L. Chai, *Degeneration of Abelian Varieties*, Chapter I, §1.
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §1.12 and §2.4.
+* G. Faltings and C.-L. Chai, _Degeneration of Abelian Varieties_, Chapter I, §1.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §1.12 and §2.4.
 -/
 
 public section
@@ -83,15 +92,15 @@ theorem flat_kernel_hom (hf : IsIsogeny f) : Flat (kernel (toGrpFunctor.map f)).
   have := hf.toGrpFunctor_map.flat
   inferInstance
 
-/-- **The rank of an isogeny is its degree.** The rank of the finite locally free morphism
-underlying an isogeny `f : A ⟶ B` at a point `x` of `B` is the degree of `f` at the image of `x`
-in `S`. -/
+/-- *The rank of an isogeny is its degree.* The rank of the finite locally free morphism underlying
+an isogeny $`f : A \longrightarrow B` at a point {lean}`x` of {lean}`B` is the degree of {lean}`f`
+at the image of {lean}`x` in {lean}`S`. -/
 theorem finrank_left_eq_degree (hf : IsIsogeny f) (x : B.toScheme) :
     (toOverHom f).left.finrank x = GroupScheme.degree (toGrpFunctor.map f) (B.toOver.hom x) := by
   obtain ⟨_, _, _⟩ := (GroupScheme.isIsogeny_iff _).mp hf.toGrpFunctor_map
   exact GroupScheme.finrank_hom_hom_left (toGrpFunctor.map f) x
 
-/-- **The degree of an isogeny is locally constant** on the base. Over a disconnected base it
+/-- *The degree of an isogeny is locally constant* on the base. Over a disconnected base it
 need not be constant. -/
 theorem isLocallyConstant_degree (hf : IsIsogeny f) :
     IsLocallyConstant (GroupScheme.degree (toGrpFunctor.map f)) := by
@@ -103,7 +112,7 @@ theorem degree_pos (hf : IsIsogeny f) (s : S) : 0 < GroupScheme.degree (toGrpFun
   obtain ⟨_, _, _⟩ := (GroupScheme.isIsogeny_iff _).mp hf.toGrpFunctor_map
   exact GroupScheme.degree_pos _ s
 
-/-- **The degree is multiplicative.** The degree of a composite of isogenies of abelian schemes
+/-- *The degree is multiplicative.* The degree of a composite of isogenies of abelian schemes
 is the product of their degrees. -/
 theorem degree_comp {g : B ⟶ C} (hf : IsIsogeny f) (hg : IsIsogeny g) (s : S) :
     GroupScheme.degree (toGrpFunctor.map (f ≫ g)) s =
@@ -113,8 +122,8 @@ theorem degree_comp {g : B ⟶ C} (hf : IsIsogeny f) (hg : IsIsogeny g) (s : S) 
   rw [CategoryTheory.Functor.map_comp]
   exact GroupScheme.degree_comp _ _ s
 
-/-- **The degree commutes with base change.** For `p : T ⟶ S`, the degree of the base change of
-an isogeny `f` at `t` is the degree of `f` at `p t`. -/
+/-- *The degree commutes with base change.* For $`p : T \longrightarrow S`, the degree of the base
+change of an isogeny {lean}`f` at {lean}`t` is the degree of {lean}`f` at {lean}`p t`. -/
 theorem degree_baseChange (hf : IsIsogeny f) (p : T ⟶ S) (t : T) :
     GroupScheme.degree (toGrpFunctor.map ((baseChangeFunctor p).map f)) t =
       GroupScheme.degree (toGrpFunctor.map f) (p t) := by
@@ -122,8 +131,8 @@ theorem degree_baseChange (hf : IsIsogeny f) (p : T ⟶ S) (t : T) :
   rw [toGrpFunctor_map_baseChangeFunctor_map]
   exact GroupScheme.degree_pullback_mapGrp_map (toGrpFunctor.map f) p t
 
-/-- **An isogeny of degree one is an isomorphism.** An isogeny of abelian schemes is an
-isomorphism exactly when its degree is `1` at every point of the base. -/
+/-- *An isogeny of degree one is an isomorphism.* An isogeny of abelian schemes is an
+isomorphism exactly when its degree is $`1` at every point of the base. -/
 theorem isIso_iff_degree_eq_one (hf : IsIsogeny f) :
     IsIso f ↔ GroupScheme.degree (toGrpFunctor.map f) = 1 := by
   obtain ⟨_, _, _⟩ := (GroupScheme.isIsogeny_iff _).mp hf.toGrpFunctor_map
@@ -132,8 +141,8 @@ theorem isIso_iff_degree_eq_one (hf : IsIsogeny f) :
   exact (isIso_iff_of_reflects_iso f toGrpFunctor).symm.trans
     (GroupScheme.isIso_iff_degree_eq_one _)
 
-/-- **Field comparison.** Over a field `K`, the degree of an isogeny of abelian schemes over
-`Spec K` is the degree of the corresponding isogeny of abelian varieties. -/
+/-- *Field comparison.* Over a field {lean}`K`, the degree of an isogeny of abelian schemes over
+$`\operatorname{Spec} K` is the degree of the corresponding isogeny of abelian varieties. -/
 theorem degree_eq_deg {K : Type u} [Field K] {A B : AbelianScheme (Spec (.of K))} {f : A ⟶ B}
     (hf : IsIsogeny f) (s : Spec (.of K)) :
     GroupScheme.degree (toGrpFunctor.map f) s =
@@ -151,9 +160,9 @@ theorem degree_eq_deg {K : Type u} [Field K] {A B : AbelianScheme (Spec (.of K))
   -- to unfolding the field adapter, so it is applied under `congrArg` rather than by `rw`.
   exact congrArg (fun g ↦ Scheme.Hom.finrank g (B.zeroSection s)) h.symm
 
-/-- **The degree is computed on fibres.** The degree at `s` of an isogeny of abelian schemes over
-`S` is the degree of the isogeny of abelian varieties over the residue field `κ(s)` that it
-induces on the fibres over `s`. -/
+/-- *The degree is computed on fibres.* The degree at {lean}`s` of an isogeny of abelian schemes
+over {lean}`S` is the degree of the isogeny of abelian varieties over the residue field $`\kappa(s)`
+that it induces on the fibres over {lean}`s`. -/
 theorem degree_eq_deg_baseChange_fromSpecResidueField (hf : IsIsogeny f) (s : S) :
     GroupScheme.degree (toGrpFunctor.map f) s =
       AbelianVariety.deg

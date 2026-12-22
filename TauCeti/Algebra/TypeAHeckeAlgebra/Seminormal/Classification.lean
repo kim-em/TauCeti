@@ -9,48 +9,54 @@ public import TauCeti.Algebra.TypeAHeckeAlgebra.Seminormal.PathIdeal
 public import TauCeti.Combinatorics.Young.StandardTableau.Reading
 public import TauCeti.RingTheory.Idempotents.Hom
 public import TauCeti.RingTheory.Idempotents.Primitive.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classification of the simple modules of a split type-A Hecke algebra
 
-Let `K` be a field and `q : Kˣ` with the additive contents `[d]_Q`, `0 < d ≤ n`, nonzero at
-`Q = q ^ 2`, so that `H_n(q)` splits as a product of full matrix algebras over the partitions of
-`n` (`TauCeti.TypeAHeckeAlgebra.seminormalPiEquiv`). For a standard tableau `t` of shape `μ`, the
-left ideal `H e_t` of the tableau path idempotent `e_t` is a simple module of dimension
-`standardCount μ`, a concrete copy of the seminormal module of shape `μ`
-(`TauCeti.TypeAHeckeAlgebra.seminormalPathIdealModuleEquiv`). This file proves that these modules
-classify the simple `H_n(q)`-modules:
+Let $`K` be a field and $`q \in K^\times` with the additive contents $`[d]_Q`, $`0 < d \le n`,
+nonzero at $`Q = q^2`, so that $`H_n(q)` splits as a product of full matrix algebras over the
+partitions of $`n` ({name}`TauCeti.TypeAHeckeAlgebra.seminormalPiEquiv`). For a standard tableau
+$`t` of shape $`\mu`, the left ideal $`H e_t` of the tableau path idempotent $`e_t` is a simple
+module of dimension $`\operatorname{standardCount}(\mu)`, a concrete copy of the seminormal module
+of shape $`\mu` ({name}`TauCeti.TypeAHeckeAlgebra.seminormalPathIdealModuleEquiv`). This file
+proves that these modules classify the simple $`H_n(q)`-modules:
 
-* the left ideals `H e_s` and `H e_t` are isomorphic exactly when `s` and `t` have the same shape;
-* a simple module is isomorphic to `H e_t` exactly when `e_t` does not act on it by zero;
-* every simple module is isomorphic to `H e_t` for every standard tableau `t` of exactly one
+* the left ideals $`H e_s` and $`H e_t` are isomorphic exactly when $`s` and $`t` have the same
+  shape;
+* a simple module is isomorphic to $`H e_t` exactly when $`e_t` does not act on it by zero;
+* every simple module is isomorphic to $`H e_t` for every standard tableau $`t` of exactly one
   shape.
 
-So the isomorphism classes of simple `H_n(q)`-modules are in bijection with the partitions of `n`.
-The class of a simple module is read off from the path idempotents that do not kill it, and these
-are the joint spectral projectors of the additive Jucys–Murphy elements. The key calculation is
-that the sandwich `e_s a e_t` vanishes when the shapes of `s` and `t` differ
-(`seminormalPathIdempotent_mul_mul_seminormalPathIdempotent_eq_zero_of_fst_ne`).
+So the isomorphism classes of simple $`H_n(q)`-modules are in bijection with the partitions of
+$`n`. The class of a simple module is read off from the path idempotents that do not kill it, and
+these are the joint spectral projectors of the additive Jucys–Murphy elements. The key calculation
+is that the sandwich $`e_s a e_t` vanishes when the shapes of $`s` and $`t` differ
+({name}`TauCeti.TypeAHeckeAlgebra.seminormalPathIdempotent_mul_mul_seminormalPathIdempotent_eq_zero_of_fst_ne`).
 The detection and existence statements specialise general facts about idempotents
-(`IsIdempotentElem.nonempty_linearEquiv_span_singleton_iff_exists_smul_ne_zero` and
-`TauCeti.exists_nonempty_linearEquiv_span_singleton_of_sum_eq_one`).
+({name}`IsIdempotentElem.nonempty_linearEquiv_span_singleton_iff_exists_smul_ne_zero` and
+{name}`TauCeti.exists_nonempty_linearEquiv_span_singleton_of_sum_eq_one`).
 
 ## Main results
 
-All in the namespace `TauCeti.TypeAHeckeAlgebra`:
+All in the namespace {name}`TauCeti.TypeAHeckeAlgebra`:
 
-* `nonempty_linearEquiv_span_singleton_seminormalPathIdempotent_iff`: path ideals are isomorphic
-  if and only if their tableaux have the same shape.
-* `nonempty_linearEquiv_span_singleton_seminormalPathIdempotent_iff_exists_smul_ne_zero`: a simple
-  module is isomorphic to the path ideal of `t` if and only if `e_t` does not act on it by zero.
-* `existsUnique_nonempty_linearEquiv_span_singleton_seminormalPathIdempotent`: every simple module
-  is isomorphic to the path ideals of exactly one shape.
+* {forward (full := TauCeti.TypeAHeckeAlgebra.nonempty_linearEquiv_span_singleton_seminormalPathIdempotent_iff)}`nonempty_linearEquiv_span_singleton_seminormalPathIdempotent_iff`:
+  path ideals are isomorphic if and only if their tableaux have the same shape.
+* {forward (full := TauCeti.TypeAHeckeAlgebra.nonempty_linearEquiv_span_singleton_seminormalPathIdempotent_iff_exists_smul_ne_zero)}`nonempty_linearEquiv_span_singleton_seminormalPathIdempotent_iff_exists_smul_ne_zero`:
+  a simple module is isomorphic to the path ideal of $`t` if and only if $`e_t` does not act on it
+  by zero.
+* {forward (full := TauCeti.TypeAHeckeAlgebra.existsUnique_nonempty_linearEquiv_span_singleton_seminormalPathIdempotent)}`existsUnique_nonempty_linearEquiv_span_singleton_seminormalPathIdempotent`:
+  every simple module is isomorphic to the path ideals of exactly one shape.
 
 ## References
 
-* H. Wenzl, *Hecke algebras of type A_n and subfactors*, Invent. Math. 92 (1988), 349–383,
-  Theorem 2.2, for the irreducibility and pairwise non-isomorphism of the tableau representations.
-* A. Mathas, *Seminormal forms and Gram determinants for cellular algebras*,
+* H. Wenzl, _Hecke algebras of type $`A_n` and subfactors_, Invent. Math. 92 (1988), 349–383,
+  Theorem 2.2, for the irreducibility and pairwise non-isomorphism of the tableau
+  representations.
+* A. Mathas, _Seminormal forms and Gram determinants for cellular algebras_,
   J. Reine Angew. Math. 619 (2008), 141–173, Section 3, for the tableau idempotents.
 -/
 
@@ -88,8 +94,8 @@ theorem nonempty_linearEquiv_span_singleton_seminormalPathIdempotent_iff
 variable {M : Type*} [AddCommGroup M] [Module (TypeAHeckeAlgebra K q n) M]
   [IsSimpleModule (TypeAHeckeAlgebra K q n) M]
 
-/-- A simple Hecke module is isomorphic to the path ideal `H e_t` exactly when the path
-idempotent `e_t` does not act on it by zero. -/
+/-- A simple Hecke module is isomorphic to the path ideal $`H e_t` exactly when the path
+idempotent $`e_t` does not act on it by zero. -/
 theorem nonempty_linearEquiv_span_singleton_seminormalPathIdempotent_iff_exists_smul_ne_zero
     (t : Σ μ : n.Partition, StandardYoungTableau (YoungDiagram.ofPartition μ)) :
     Nonempty (Ideal.span {seminormalPathIdempotent hn t} ≃ₗ[TypeAHeckeAlgebra K q n] M) ↔
@@ -107,9 +113,9 @@ theorem exists_nonempty_linearEquiv_span_singleton_seminormalPathIdempotent :
   exists_nonempty_linearEquiv_span_singleton_of_sum_eq_one (sum_seminormalPathIdempotent hn) M
 
 variable (M) in
-/-- **Classification of the simple modules.** Every simple module of the split type-A Hecke
-algebra is isomorphic to the path ideal `H e_t` of every standard tableau `t` of exactly one shape
-`μ`. -/
+/-- *Classification of the simple modules.* Every simple module of the split type-A Hecke
+algebra is isomorphic to the path ideal $`H e_t` of every standard tableau $`t` of exactly one shape
+$`\mu`. -/
 theorem existsUnique_nonempty_linearEquiv_span_singleton_seminormalPathIdempotent :
     ∃! μ : n.Partition, ∀ U : StandardYoungTableau (YoungDiagram.ofPartition μ),
       Nonempty

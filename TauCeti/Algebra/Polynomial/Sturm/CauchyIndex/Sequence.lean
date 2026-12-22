@@ -16,7 +16,7 @@ set_option doc.verso true
 /-! # Computing Cauchy indices by Sturm sequences
 
 The Cauchy index of an arbitrary quotient $`q / p` is the difference of the
-sign variations of `Polynomial.sturmSeq p q` at the two endpoints. On the
+sign variations of {forward_lean}`Polynomial.sturmSeq p q` at the two endpoints. On the
 whole line these variations depend only on leading coefficients and degree
 parities. The numerator need not be a multiple of the derivative of the
 denominator, and common factors and multiple roots are allowed.
@@ -36,7 +36,7 @@ coefficient formulas for the sequences can compute indices and Tarski queries.
 In particular, one Euclidean step changes the whole-line index of $`q / p` only
 by the contribution of the leading coefficients of $`p` and $`q`
 ({forward}`Polynomial.cauchyIndex_univ_eq_add_cauchyIndex_neg_mod`), and the Tarski query
-`TaQ(q, p)` is the drop in variations at infinity of the Sturm sequence of $`p` and
+$`\operatorname{TaQ}(q, p)` is the drop in variations at infinity of the Sturm sequence of $`p` and
 $`p' \cdot q` ({forward}`Polynomial.tarskiQuery_eq_signVariationsAtBot_sub_signVariationsAtTop`).
 
 ## References

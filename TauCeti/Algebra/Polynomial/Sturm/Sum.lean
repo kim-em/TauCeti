@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Polynomial.Sturm.Local
 public import TauCeti.Data.Finset.Jumps
 
+set_option doc.verso true
+
 /-! # Signed root sums for alternating Sturm chains
 
 The local jumps of a alternating chain telescope to a signed sum over the roots

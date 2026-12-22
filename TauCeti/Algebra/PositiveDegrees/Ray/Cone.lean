@@ -8,12 +8,14 @@ module
 public import TauCeti.Algebra.PositiveDegrees.Cone
 public import TauCeti.Algebra.PositiveDegrees.Ray.Basic
 
+set_option doc.verso true
+
 /-!
 # Supported rays of lattice points of rational cones
 
-For positive degree data on the lattice points `σ ∩ N` of a lattice-rational cone
-(`TauCeti.PositiveDegrees.ofCone`), the allowed monoid is saturated
-(`TauCeti.PositiveDegrees.nsmulSaturated_ofCone_monoid`): a lattice vector with a positive
+For positive degree data on the lattice points $`\sigma \cap N` of a lattice-rational cone
+({name}`TauCeti.PositiveDegrees.ofCone`), the allowed monoid is saturated
+({name}`TauCeti.PositiveDegrees.nsmulSaturated_ofCone_monoid`): a lattice vector with a positive
 multiple in the cone lies in the cone.
 Consequently every supported primitive generator is itself an allowed degree, and the degrees on
 a supported ray are exactly the positive multiples of its generator. For a general positive

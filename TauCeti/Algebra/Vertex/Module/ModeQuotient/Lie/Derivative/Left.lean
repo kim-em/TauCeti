@@ -9,18 +9,20 @@ public import TauCeti.Algebra.Vertex.Module.ModeQuotient.Lie.LoopBracket
 import TauCeti.RingTheory.Binomial.Finsupp
 import TauCeti.Algebra.Vertex.Truncation
 
+set_option doc.verso true
+
 /-!
 # Left derivative descent of the mode bracket
 
 The raw bracket vanishes when its first argument belongs to the image of
 the translation-plus-loop derivative.
 
-`TauCeti.Ring.sum_range_succ_choose_smul_single_natCast_smul_eq_sum_range`
+{name}`TauCeti.Ring.sum_range_succ_choose_smul_single_natCast_smul_eq_sum_range`
 handles the binomial-weighted
 index shift, including its zero endpoint.
-`TauCeti.Ring.sum_range_add_one_mul_choose_add_one_smul_single_add` handles successor-weighted
+{name}`TauCeti.Ring.sum_range_add_one_mul_choose_add_one_smul_single_add` handles successor-weighted
 recombination. These identities are imported from
-`TauCeti.RingTheory.Binomial.Finsupp` and used by left and right derivative descent.
+{module}`TauCeti.RingTheory.Binomial.Finsupp` and used by left and right derivative descent.
 
 Popov formalized the source; Leonardo Rastelli supplied its informal mathematics.
 -/

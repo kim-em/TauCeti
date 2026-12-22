@@ -9,33 +9,36 @@ public import Mathlib.Algebra.GroupWithZero.Units.Basic
 public import Mathlib.Algebra.Ring.Defs
 public import Mathlib.Data.Nat.Cast.Basic
 import Mathlib.Algebra.Module.NatInt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Square-zero elements: powers of `x + y` and the inverse of `1 + x`
+# Square-zero elements: powers of $`x + y` and the inverse of $`1 + x`
 
-In any semiring, if `x * x = 0` and `x` commutes with `y`, then only the terms of degree at most
-one in `x` survive in the binomial expansion:
-`(x + y) ^ (n + 1) = y ^ (n + 1) + (n + 1) • (x * y ^ n)`. In particular an element `x` with
-`x ^ 2 = 0` satisfies `(1 + x) ^ n = 1 + n • x`. Hence, in a ring, `1 + x` has order dividing `n`
-only when `n • x = 0`, so `x = 0` whenever `n` is invertible. For an endomorphism `1 + N` with
-`N ∘ N = 0`, this says that a unipotent element of order invertible in the base field is the
-identity.
+In any semiring, if $`x \cdot x = 0` and $`x` commutes with $`y`, then only the terms of degree at
+most one in $`x` survive in the binomial expansion:
+$`(x + y)^{n + 1} = y^{n + 1} + (n + 1) \cdot (x \cdot y^n)`. In particular an element $`x` with
+$`x^2 = 0` satisfies $`(1 + x)^n = 1 + n \cdot x`. Hence, in a ring, $`1 + x` has order dividing
+$`n` only when $`n \cdot x = 0`, so $`x = 0` whenever $`n` is invertible. For an endomorphism
+$`1 + N` with $`N \circ N = 0`, this says that a unipotent element of order invertible in the base
+field is the identity.
 
-Also, in a ring, `1 + x` is a unit with inverse `1 - x` when `x * x = 0`, and its integer powers
-are `(1 + x) ^ n = 1 + n • x`.
+Also, in a ring, $`1 + x` is a unit with inverse $`1 - x` when $`x \cdot x = 0`, and its integer
+powers are $`(1 + x)^n = 1 + n \cdot x`.
 
 ## Main results
 
-* `Commute.add_pow_succ_of_mul_self_eq_zero`: if `x` commutes with `y` and `x * x = 0`, then
-  `(x + y) ^ (n + 1) = y ^ (n + 1) + (n + 1) • (x * y ^ n)`.
-* `TauCeti.one_add_pow_of_sq_eq_zero`: `(1 + x) ^ n = 1 + n • x` when `x ^ 2 = 0`.
-* `TauCeti.eq_zero_of_one_add_pow_eq_one_of_sq_eq_zero`: if `x ^ 2 = 0`, `(1 + x) ^ n = 1` and
-  `n` is a unit, then `x = 0`.
-* `TauCeti.one_sub_mul_one_add_of_mul_self_eq_zero`,
-  `TauCeti.one_add_mul_one_sub_of_mul_self_eq_zero`: `(1 ∓ x) (1 ± x) = 1` when `x * x = 0`, so
-  `1 + x` is a unit with inverse `1 - x`.
-* `TauCeti.val_zpow_of_val_eq_one_add_of_sq_eq_zero`: a unit `u = 1 + x` with `x ^ 2 = 0` has
-  integer powers `u ^ n = 1 + n • x`.
+* {forward}`Commute.add_pow_succ_of_mul_self_eq_zero`: if $`x` commutes with $`y` and
+  $`x \cdot x = 0`, then $`(x + y)^{n + 1} = y^{n + 1} + (n + 1) \cdot (x \cdot y^n)`.
+* {forward}`TauCeti.one_add_pow_of_sq_eq_zero`: $`(1 + x)^n = 1 + n \cdot x` when $`x^2 = 0`.
+* {forward}`TauCeti.eq_zero_of_one_add_pow_eq_one_of_sq_eq_zero`: if $`x^2 = 0`, $`(1 + x)^n = 1`
+  and $`n` is a unit, then $`x = 0`.
+* {forward}`TauCeti.one_sub_mul_one_add_of_mul_self_eq_zero`,
+  {forward}`TauCeti.one_add_mul_one_sub_of_mul_self_eq_zero`: $`(1 \mp x) (1 \pm x) = 1` when
+  $`x \cdot x = 0`, so $`1 + x` is a unit with inverse $`1 - x`.
+* {forward}`TauCeti.val_zpow_of_val_eq_one_add_of_sq_eq_zero`: a unit $`u = 1 + x` with $`x^2 = 0`
+  has integer powers $`u^n = 1 + n \cdot x`.
 -/
 
 public section
@@ -46,8 +49,8 @@ namespace Commute
 
 variable [Semiring A] {x y : A}
 
-/-- If `x` commutes with `y` and `x * x = 0`, then only the terms of degree at most one in `x`
-survive in the binomial expansion of `(x + y) ^ (n + 1)`. -/
+/-- If {lean}`x` commutes with {lean}`y` and $`x \cdot x = 0`, then only the terms of degree at most
+one in {lean}`x` survive in the binomial expansion of $`(x + y)^{n + 1}`. -/
 theorem add_pow_succ_of_mul_self_eq_zero (h : Commute x y) (hx : x * x = 0) (n : ℕ) :
     (x + y) ^ (n + 1) = y ^ (n + 1) + (n + 1) • (x * y ^ n) := by
   induction n with
@@ -65,7 +68,7 @@ end Commute
 
 namespace TauCeti
 
-/-- If `x ^ 2 = 0`, then `(1 + x) ^ n = 1 + n • x`. -/
+/-- If $`x^2 = 0`, then $`(1 + x)^n = 1 + n \cdot x`. -/
 theorem one_add_pow_of_sq_eq_zero [Semiring A] {x : A} (hx : x ^ 2 = 0) (n : ℕ) :
     (1 + x) ^ n = 1 + n • x := by
   cases n with
@@ -74,23 +77,24 @@ theorem one_add_pow_of_sq_eq_zero [Semiring A] {x : A} (hx : x ^ 2 = 0) (n : ℕ
     rw [add_comm, (Commute.one_right x).add_pow_succ_of_mul_self_eq_zero (by rw [← sq, hx])]
     simp
 
-/-- If `x ^ 2 = 0` and `(1 + x) ^ n = 1` for some `n` invertible in `A`, then `x = 0`. -/
+/-- If $`x^2 = 0` and $`(1 + x)^n = 1` for some {lean}`n` invertible in {lean}`A`, then $`x = 0`. -/
 theorem eq_zero_of_one_add_pow_eq_one_of_sq_eq_zero [Ring A] {x : A} (hx : x ^ 2 = 0) {n : ℕ}
     (hn : IsUnit (n : A)) (h : (1 + x) ^ n = 1) : x = 0 := by
   rw [one_add_pow_of_sq_eq_zero hx, add_eq_left, nsmul_eq_mul] at h
   exact hn.mul_right_eq_zero.1 h
 
-/-- `1 - x` is a left inverse of `1 + x` when `x * x = 0`. -/
+/-- $`1 - x` is a left inverse of $`1 + x` when $`x \cdot x = 0`. -/
 theorem one_sub_mul_one_add_of_mul_self_eq_zero [Ring A] {x : A} (hx : x * x = 0) :
     (1 - x) * (1 + x) = 1 := by
   rw [← (Commute.one_left x).mul_self_sub_mul_self_eq', one_mul, hx, sub_zero]
 
-/-- `1 - x` is a right inverse of `1 + x` when `x * x = 0`. -/
+/-- $`1 - x` is a right inverse of $`1 + x` when $`x \cdot x = 0`. -/
 theorem one_add_mul_one_sub_of_mul_self_eq_zero [Ring A] {x : A} (hx : x * x = 0) :
     (1 + x) * (1 - x) = 1 := by
   rw [← (Commute.one_left x).mul_self_sub_mul_self_eq, one_mul, hx, sub_zero]
 
-/-- If a unit `u` is `1 + x` with `x ^ 2 = 0`, then `u ^ n = 1 + n • x` for every integer `n`. -/
+/-- If a unit {lean}`u` is $`1 + x` with $`x^2 = 0`, then $`u^n = 1 + n \cdot x` for every integer
+{lean}`n`. -/
 theorem val_zpow_of_val_eq_one_add_of_sq_eq_zero [Ring A] {u : Aˣ} {x : A}
     (hu : (u : A) = 1 + x) (hx : x ^ 2 = 0) (n : ℤ) : ((u ^ n : Aˣ) : A) = 1 + n • x := by
   have hinv : ((u⁻¹ : Aˣ) : A) = 1 + -x :=

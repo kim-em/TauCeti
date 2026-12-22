@@ -15,7 +15,7 @@ set_option doc.verso true
 {forward (full := TauCeti.Sturm.IsAlternating)}`IsAlternating` records the sign conditions of a
 chain whose last entry has no roots. Interior zeros preserve sign variations. Crossing a simple root
 of the first entry changes the variation by the sign of its derivative times the second entry. These
-local identities supply the signed root sum in `Sturm.Sum`.
+local identities supply the signed root sum in the Sturm sum module.
 -/
 
 public section

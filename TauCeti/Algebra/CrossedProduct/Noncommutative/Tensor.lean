@@ -8,14 +8,19 @@ module
 public import TauCeti.Algebra.CrossedProduct.Noncommutative.Free
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Basis
 public import Mathlib.LinearAlgebra.Dimension.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor coordinates for subgroup crossed products
 
-Extension of scalars from a subgroup crossed product has one copy of the original
-module for each left coset. The equivalence `subgroupTensorEquiv` uses the actual
-subgroup algebra inclusion and the right basis `rightSubgroupBasis`. Its inverse
-sends the coefficient at a coset to the tensor with the chosen representative.
+Extension of scalars from a subgroup crossed product has one copy of the original module for each
+left coset. The equivalence
+{forward (full := TauCeti.CrossedSystem.Algebra.subgroupTensorEquiv)}`subgroupTensorEquiv` uses the
+actual subgroup algebra inclusion and the right basis
+{forward (full := TauCeti.CrossedSystem.Algebra.rightSubgroupBasis)}`rightSubgroupBasis`. Its
+inverse sends the coefficient at a coset to the tensor with the chosen representative.
 
 At finite subgroup index, extension of scalars preserves ground-ring finite generation.
 The natural-number rank is the index times the original natural-number rank,
@@ -26,7 +31,7 @@ modules; no comparison with induction of group representations is asserted here.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985).
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985).
 -/
 
 public noncomputable section
@@ -45,7 +50,7 @@ variable (N : Type*) [AddCommGroup N] [Module k N]
   [IsScalarTower k (Algebra (c.comap H.subtype)) N]
 
 /-- Extension of scalars from a subgroup crossed product, in left-coset coordinates.
-The right subgroup action on the ambient algebra is `rightSubgroupModule`. -/
+The right subgroup action on the ambient algebra is {name}`rightSubgroupModule`. -/
 def subgroupTensorEquiv :
     BalancedTensorProduct k (Algebra (c.comap H.subtype)) (Algebra c) N ≃ₗ[k]
       (G ⧸ H →₀ N) :=

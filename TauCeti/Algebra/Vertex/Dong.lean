@@ -8,48 +8,56 @@ module
 public import TauCeti.Algebra.Vertex.NthProduct
 import TauCeti.Algebra.BigOperators.Finprod
 import TauCeti.Algebra.Module.NilpotentAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dong's lemma for vertex operators
 
 Dong's lemma states that mutual locality of fields is preserved under all integer residue products:
-if `A`, `B`, `C : VertexOperator R V` are pairwise mutually local, then `nthProduct n A B` is
-mutually local with `C` for every `n : ℤ`.
+if $`A`, $`B`, $`C` (of type {name}`VertexOperator` $`R` $`V`) are pairwise mutually local, then
+$`\operatorname{nthProduct}(n, A, B)` is mutually local with $`C` for every $`n : \mathbb{Z}`.
 
-We prove Dong's lemma over an arbitrary commutative ring `R`, without dividing by factorials:
+We prove Dong's lemma over an arbitrary commutative ring $`R`, without dividing by factorials:
 
-1. For `n : ℕ`, `nonnegResidueProduct n A B` has locality order `r₀ + r₁ + r₂` with `C` whenever
-   `(A, B)`, `(A, C)`, `(B, C)` have locality orders `r₀`, `r₁`, `r₂`. This is proved directly on
-   three-variable endomorphism distributions via the Jacobi identity and the commuting difference
-   operators `z₁ - z₂`, `z₁ - z₃`, `z₂ - z₃`.
-2. For `normalOrder A B`, decomposing `[(:AB:)₍ₘ₎, C₍ₙ₎]` via the derivation property of `[·, C₍ₙ₎]`
-   gives one sum killed by `(w - z)^r₂` and a split Cauchy-kernel sum whose `(w - z)` differences
-   telescope in `r₁` steps to commutators `[B₍ₘ₎, (A₍ⱼ₎ C)₍ₙ₎]`, which are killed by
-   `(w - z)^(r₀ + r₁ + r₂)` by step 1. Thus `normalOrder A B` has locality order
-   `r₀ + 2 * r₁ + r₂` with `C`.
-3. Combining step 2 with `IsLocalOfOrder.hasseDeriv_left` gives locality order
-   `r₀ + 2 * r₁ + r₂ + 3 * (-n - 1).toNat` for `nthProduct n A B` at every integer `n : ℤ`.
+1. For $`n : \mathbb{N}`, $`\operatorname{nonnegResidueProduct}(n, A, B)` has locality order
+   $`r_0 + r_1 + r_2` with $`C` whenever $`(A, B)`, $`(A, C)`, $`(B, C)` have locality orders
+   $`r_0`, $`r_1`, $`r_2`. This is proved directly on three-variable endomorphism distributions via
+   the Jacobi identity and the commuting difference operators $`z_1 - z_2`, $`z_1 - z_3`,
+   $`z_2 - z_3`.
+2. For $`\operatorname{normalOrder}(A, B)`, decomposing $`[(:AB:)_{(m)}, C_{(n)}]` via the
+   derivation property of $`[\cdot, C_{(n)}]` gives one sum killed by $`(w - z)^r_2` and a split
+   Cauchy-kernel sum whose $`(w - z)` differences telescope in $`r_1` steps to commutators
+   $`[B_{(m)}, (A_{(j)} C)_{(n)}]`, which are killed by $`(w - z)^{r_0 + r_1 + r_2}` by step 1. Thus
+   $`\operatorname{normalOrder}(A, B)` has locality order $`r_0 + 2 \cdot r_1 + r_2` with $`C`.
+3. Combining step 2 with
+   {name (full := VertexOperator.IsLocalOfOrder.hasseDeriv_left)}`IsLocalOfOrder.hasseDeriv_left`
+   gives locality order {forward_lean}`r₀ + 2 * r₁ + r₂ + 3 * (-n - 1).toNat` for
+   $`\operatorname{nthProduct}(n, A, B)` at every integer $`n : \mathbb{Z}`.
 
 ## Main results
 
-* `VertexOperator.IsLocalOfOrder.nonnegResidueProduct_left`,
-  `VertexOperator.IsLocalOfOrder.nonnegResidueProduct_right`: locality of nonnegative residue
+* {forward}`VertexOperator.IsLocalOfOrder.nonnegResidueProduct_left`,
+  {forward}`VertexOperator.IsLocalOfOrder.nonnegResidueProduct_right`: locality of nonnegative
+  residue products.
+* {forward}`VertexOperator.IsLocalOfOrder.normalOrder_left`,
+  {forward}`VertexOperator.IsLocalOfOrder.normalOrder_right`: locality of normal-ordered products.
+* {forward}`VertexOperator.IsLocalOfOrder.nthProduct_left`,
+  {forward}`VertexOperator.IsLocalOfOrder.nthProduct_right`: *Dong's lemma* for all integer
   products.
-* `VertexOperator.IsLocalOfOrder.normalOrder_left`,
-  `VertexOperator.IsLocalOfOrder.normalOrder_right`: locality of normal-ordered products.
-* `VertexOperator.IsLocalOfOrder.nthProduct_left`,
-  `VertexOperator.IsLocalOfOrder.nthProduct_right`: **Dong's lemma** for all integer products.
-* `VertexOperator.nthProductWord`, `VertexOperator.exists_isLocalOfOrder_nthProductWord`:
-  finite integer residue words in pairwise local generating fields are mutually local.
+* {forward}`VertexOperator.nthProductWord`,
+  {forward}`VertexOperator.exists_isLocalOfOrder_nthProductWord`: finite integer residue words in
+  pairwise local generating fields are mutually local.
 
 ## References
 
-* C. Dong, J. Lepowsky, *Generalized Vertex Algebras and Relative Vertex Operators*, Progress in
+* C. Dong, J. Lepowsky, _Generalized Vertex Algebras and Relative Vertex Operators_, Progress in
   Mathematics 112, Birkhäuser, 1993, Chapter 3 (for Dong's lemma).
-* V. Kac, *Vertex Algebras for Beginners*, 2nd ed., Lemma 3.2.
-* H. Li, *Local systems of vertex operators, vertex superalgebras and modules*, J. Pure Appl.
+* V. Kac, _Vertex Algebras for Beginners_, 2nd ed., Lemma 3.2.
+* H. Li, _Local systems of vertex operators, vertex superalgebras and modules_, J. Pure Appl.
   Algebra 109 (1996), Proposition 2.2.4.
-* E. Frenkel, D. Ben-Zvi, *Vertex Algebras and Algebraic Curves*, 2nd ed., §2.3.4 and §3.2.1.
+* E. Frenkel, D. Ben-Zvi, _Vertex Algebras and Algebraic Curves_, 2nd ed., §2.3.4 and §3.2.1.
 -/
 
 public section
@@ -302,9 +310,10 @@ private theorem δ₂₃_pow_jacobi_eq_zero {A B C : VertexOperator R V} {r₀ r
   rwa [δ₁₃_sub_δ₁₂, ← AddMonoid.End.smul_def _ w, ← mul_smul, ← pow_add, hr,
     AddMonoid.End.smul_def] at hsub
 
-/-- **Dong's lemma for nonnegative residue products.** If `(A, B)`, `(A, C)`, `(B, C)` are mutually
-local of orders `r₀`, `r₁`, `r₂`, then `nonnegResidueProduct n A B` is local with `C` of order
-`r₀ + r₁ + r₂` for every `n : ℕ`. -/
+/-- *Dong's lemma for nonnegative residue products.* If $`(A, B)`, $`(A, C)`, $`(B, C)` are mutually
+local of orders {lean}`r₀`, {lean}`r₁`, {lean}`r₂`, then
+$`\operatorname{nonnegResidueProduct}(n, A, B)` is local with {lean}`C` of order $`r_0 + r_1 + r_2`
+for every $`n : \mathbb{N}`. -/
 theorem nonnegResidueProduct_left {A B C : VertexOperator R V} {r₀ r₁ r₂ : ℕ}
     (hAB : A.IsLocalOfOrder B r₀) (hAC : A.IsLocalOfOrder C r₁) (hBC : B.IsLocalOfOrder C r₂)
     (n : ℕ) :
@@ -323,7 +332,7 @@ theorem nonnegResidueProduct_left {A B C : VertexOperator R V} {r₀ r₁ r₂ :
     AddMonoid.End.coe_mul, Function.comp_apply, δ₂₃_pow_jacobi_eq_zero hAB hAC hBC, map_zero]
   rfl
 
-/-- Symmetric form of `nonnegResidueProduct_left` in the second factor. -/
+/-- Symmetric form of {name}`nonnegResidueProduct_left` in the second factor. -/
 theorem nonnegResidueProduct_right {A B C : VertexOperator R V} {r₀ r₁ r₂ : ℕ}
     (hBC : B.IsLocalOfOrder C r₀) (hAB : A.IsLocalOfOrder B r₁) (hAC : A.IsLocalOfOrder C r₂)
     (n : ℕ) :
@@ -472,8 +481,9 @@ private theorem mulSub_pow_normalOrder_ac_eq_zero {A B C : VertexOperator R V} {
   rw [mulSub_pow_apply_end, hloc]
   simp only [Pi.zero_apply, LinearMap.zero_apply]
 
-/-- **Dong's lemma for normal ordering.** If `(A, B)`, `(A, C)`, `(B, C)` are mutually local of
-orders `r₀`, `r₁`, `r₂`, then `normalOrder A B` is local with `C` of order `r₀ + 2 * r₁ + r₂`. -/
+/-- *Dong's lemma for normal ordering.* If $`(A, B)`, $`(A, C)`, $`(B, C)` are mutually local of
+orders {lean}`r₀`, {lean}`r₁`, {lean}`r₂`, then {lean}`normalOrder A B` is local with {lean}`C` of
+order $`r_0 + 2 \cdot r_1 + r_2`. -/
 theorem normalOrder_left {A B C : VertexOperator R V} {r₀ r₁ r₂ : ℕ}
     (hAB : A.IsLocalOfOrder B r₀) (hAC : A.IsLocalOfOrder C r₁) (hBC : B.IsLocalOfOrder C r₂) :
     (normalOrder A B).IsLocalOfOrder C (r₀ + 2 * r₁ + r₂) := by
@@ -497,14 +507,14 @@ theorem normalOrder_left {A B C : VertexOperator R V} {r₀ r₁ r₂ : ℕ}
       Pi.zero_apply]
   rw [h₁, mulSub_pow_normalOrder_ac_eq_zero hAB hAC hBC v, Pi.zero_apply, Pi.zero_apply, add_zero]
 
-/-- Symmetric form of `normalOrder_left` in the second factor. -/
+/-- Symmetric form of {name}`normalOrder_left` in the second factor. -/
 theorem normalOrder_right {A B C : VertexOperator R V} {r₀ r₁ r₂ : ℕ}
     (hBC : B.IsLocalOfOrder C r₀) (hAB : A.IsLocalOfOrder B r₁) (hAC : A.IsLocalOfOrder C r₂) :
     A.IsLocalOfOrder (normalOrder B C) (r₀ + 2 * r₁ + r₂) :=
   (hBC.normalOrder_left hAB.symm hAC.symm).symm
 
-/-- **Dong's lemma.** Mutual locality of fields is preserved by every integer residue product
-`nthProduct n A B` (`n : ℤ`), over any commutative ring. -/
+/-- *Dong's lemma.* Mutual locality of fields is preserved by every integer residue product
+{lean}`nthProduct n A B` ($`n : \mathbb{Z}`), over any commutative ring. -/
 theorem nthProduct_left {A B C : VertexOperator R V} {r₀ r₁ r₂ : ℕ}
     (hAB : A.IsLocalOfOrder B r₀) (hAC : A.IsLocalOfOrder C r₁) (hBC : B.IsLocalOfOrder C r₂)
     (n : ℤ) :
@@ -517,7 +527,7 @@ theorem nthProduct_left {A B C : VertexOperator R V} {r₀ r₁ r₂ : ℕ}
       show r₀ + 2 * r₁ + r₂ + 3 * k = (r₀ + k) + 2 * (r₁ + k) + r₂ by omega]
     exact (hAB.hasseDeriv_left k).normalOrder_left (hAC.hasseDeriv_left k) hBC
 
-/-- Symmetric form of `nthProduct_left` (**Dong's lemma** in the second factor). -/
+/-- Symmetric form of {name}`nthProduct_left` (*Dong's lemma* in the second factor). -/
 theorem nthProduct_right {A B C : VertexOperator R V} {r₀ r₁ r₂ : ℕ}
     (hBC : B.IsLocalOfOrder C r₀) (hAB : A.IsLocalOfOrder B r₁) (hAC : A.IsLocalOfOrder C r₂)
     (n : ℤ) :

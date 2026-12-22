@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.MonoidAlgebra.Filtration.Basic
 public import TauCeti.Algebra.PositiveDegrees.Basic
 
+set_option doc.verso true
+
 /-!
 # Coefficient filtrations from positive degrees
 
@@ -16,10 +18,14 @@ coefficient monoid. For the positive monoid algebra itself, membership is a degr
 on the support.
 
 Adapted from [Mei](https://github.com/yuma-mizuno-lean/Mei),
-`Mei/Algebra/MonoidAlgebra/Filtration.lean` at commit `b8e87a259d4a511370e5f8365cc9bc604614d979`
-(Apache 2.0). Original notice: Copyright (c) 2026 Mei contributors. All rights reserved.
-Authors: Codex. See T. Mandel, *Scattering diagrams, theta functions, and refined tropical
-curve counts*, Example 2.1(i), for the application to logarithmic fields.
+[Mei/Algebra/MonoidAlgebra/Filtration.lean][Filtration] at commit
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0). Original notice: Copyright (c)
+2026 Mei contributors. All rights reserved. Authors: Codex. See T. Mandel, *Scattering diagrams,
+theta functions, and refined tropical curve counts*, Example 2.1(i), for the application to
+logarithmic fields.
+
+[Filtration]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Algebra/MonoidAlgebra/Filtration.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -41,8 +47,9 @@ theorem coefficientFiltration_def (R : Type*) [Semiring R] :
     d.coefficientFiltration Q R =
       (d.monoid.comap Q.subtype).monomialFiltration (d.degree.comp Q.subtype) R := (rfl)
 
-/-- A coefficient lies in the filtration exactly when each supported exponent is the sum of
-an exponent in `Q` and an increment in `Q` lying in the positive monoid of degree at least `k`. -/
+/-- A coefficient lies in the filtration exactly when each supported exponent is the sum of an
+exponent in {lean}`Q` and an increment in {lean}`Q` lying in the positive monoid of degree at least
+{lean}`k`. -/
 theorem mem_coefficientFiltration_ideal_iff {R : Type*} [Semiring R] {k : ℕ} {f : R[Q]} :
     f ∈ (d.coefficientFiltration Q R).ideal k ↔
       ∀ p ∈ f.coeff.support, ∃ n : Q, n.val ∈ d.monoid ∧ (k : ℤ) ≤ d.degree n.val ∧
@@ -51,7 +58,7 @@ theorem mem_coefficientFiltration_ideal_iff {R : Type*} [Semiring R] {k : ℕ} {
   exact (d.monoid.comap Q.subtype).mem_monomialFiltration_ideal_iff (d.degree.comp Q.subtype)
 
 /-- A single monomial lies in the coefficient filtration if its coefficient is zero or its
-exponent has a positive-monoid increment of degree at least `k`. -/
+exponent has a positive-monoid increment of degree at least {lean}`k`. -/
 @[simp]
 theorem single_mem_coefficientFiltration_ideal_iff {R : Type*} [Semiring R] {k : ℕ} {p : Q}
     {r : R} :
@@ -61,7 +68,7 @@ theorem single_mem_coefficientFiltration_ideal_iff {R : Type*} [Semiring R] {k :
   exact (d.monoid.comap Q.subtype).single_mem_monomialFiltration_ideal_iff
     (d.degree.comp Q.subtype)
 
-/-- When `Q` is the positive monoid, filtration membership is equivalent to a lower bound
+/-- When $`Q` is the positive monoid, filtration membership is equivalent to a lower bound
 on the degree of every supported exponent. -/
 theorem mem_coefficientFiltration_ideal_self_iff {R : Type*} [Semiring R] {k : ℕ}
     {f : R[d.monoid]} :

@@ -10,6 +10,8 @@ public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Algebra.Prime.Defs
 public import Mathlib.RingTheory.Ideal.Maps
 
+set_option doc.verso true
+
 /-! # Subsemiring membership and finite patching
 
 For a subsemiring containing the kernel of a ring homomorphism, membership can be
@@ -40,11 +42,11 @@ theorem mem_map_iff_mem_of_ker_subset {f : A →+* B} {P : Subsemiring A}
   ext x
   exact mem_map_iff_mem_of_ker_subset hker
 
-/-- An element is in the subsemiring if a power of a prime regular in the ambient semiring
-clears it into the subsemiring and another clearing factor is not divisible by that prime.
-This is the prime-clearing argument from Fomin, Williams and Zelevinsky's
-*Introduction to Cluster Algebras*, Chapter 3, adapted from AxiomMath's
-`ClusterAlgebras/LaurentPhenomenon/StepOne.lean` at `c597eceb9b394614005208ea9c62fd4cfff7b589`. -/
+/-- An element is in the subsemiring if a power of a prime regular in the ambient semiring clears it
+into the subsemiring and another clearing factor is not divisible by that prime. This is the
+prime-clearing argument from Fomin, Williams and Zelevinsky's _Introduction to Cluster Algebras_,
+Chapter 3, adapted from AxiomMath's ClusterAlgebras/LaurentPhenomenon/StepOne.lean at commit
+c597eceb9b394614005208ea9c62fd4cfff7b589. -/
 theorem mem_of_mul_prime_pow_mem_of_mul_mem {D : Type*} [CommSemiring D]
     (A : Subsemiring D) {p q : A} (hp : Prime p) (hregular : IsRightRegular (p : D))
     (hn : ¬ p ∣ q) {x : D} {n : ℕ} (hpow : x * (p : D) ^ n ∈ A)
@@ -71,8 +73,8 @@ namespace NonUnitalSubsemiringClass
 
 variable {R S ι : Type*} [Semiring R] [SetLike S R] [NonUnitalSubsemiringClass S R]
 
-/-- A certificate `∑ aᵢ uᵢ = 1`, with `uᵢ` and `f aᵢ` in `H`, implies `f ∈ H`.
-The individual `aᵢ` need not belong to `H`. -/
+/-- A certificate $`\sum_i a_i u_i = 1`, with $`u_i` and $`f a_i` in {lean}`H`, implies $`f \in H`.
+The individual $`a_i` need not belong to {lean}`H`. -/
 theorem mem_of_sum_mul_eq_one (H : S) (s : Finset ι) (a u : ι → R) {f : R}
     (h1 : ∑ i ∈ s, a i * u i = 1) (hu : ∀ i ∈ s, u i ∈ H)
     (hf : ∀ i ∈ s, f * a i ∈ H) : f ∈ H := by
@@ -81,8 +83,8 @@ theorem mem_of_sum_mul_eq_one (H : S) (s : Finset ι) (a u : ι → R) {f : R}
     rw [← mul_assoc]
     exact mul_mem (hf i hi) (hu i hi)
 
-/-- A certificate `∑ uᵢ aᵢ = 1`, with `uᵢ` and `aᵢ f` in `H`, implies `f ∈ H`.
-The individual `aᵢ` need not belong to `H`. -/
+/-- A certificate $`\sum_i u_i a_i = 1`, with $`u_i` and $`a_i f` in {lean}`H`, implies $`f \in H`.
+The individual $`a_i` need not belong to {lean}`H`. -/
 theorem mem_of_sum_mul_eq_one_left (H : S) (s : Finset ι) (u a : ι → R) {f : R}
     (h1 : ∑ i ∈ s, u i * a i = 1) (hu : ∀ i ∈ s, u i ∈ H)
     (hf : ∀ i ∈ s, a i * f ∈ H) : f ∈ H := by
@@ -95,12 +97,20 @@ end NonUnitalSubsemiringClass
 
 namespace RingHom
 
-/-- If `ι u * ι p = 1` with `u ∈ S` and `ι p ^ m * b = ι w` with `w ∈ S`, then `b` lifts to `S`.
+/-- If {lean}`ι u * ι p = 1` with $`u \in S` and {lean}`ι p ^ m * b = ι w` with $`w \in S`, then
+{lean}`b` lifts to {lean}`S`.
 
-Adapted and generalized from `New.Lift.Chart.IsChartOf.exists_mem_bicommutant_of_fixed` in
-`src/Lib/PadicHodge/Kisin/PeriodMatrixBasis.lean` in `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC). -/
+Adapted and generalized from
+[New.Lift.Chart.IsChartOf.exists_mem_bicommutant_of_fixed][PeriodMatrixBasis-826] in
+[src/Lib/PadicHodge/Kisin/PeriodMatrixBasis.lean][PeriodMatrixBasis] in grh-lean
+(https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[PeriodMatrixBasis]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/PeriodMatrixBasis.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[PeriodMatrixBasis-826]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/PeriodMatrixBasis.lean#L826
+-/
 theorem exists_mem_subsemiring_of_pow_mul_eq {A B : Type*} [Semiring A] [Semiring B]
     (ι : A →+* B) {S : Subsemiring A} {p u w : A} {b : B} {m : ℕ} (hu : u ∈ S) (hw : w ∈ S)
     (hup : ι u * ι p = 1) (hb : ι p ^ m * b = ι w) : ∃ s ∈ S, ι s = b :=

@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Convex.Cone.Chamber
 public import TauCeti.Geometry.Toric.Algebraic.Lattice.Basic
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
+set_option doc.verso true
+
 /-!
 # Distinguished points of positive-degree chambers
 
@@ -17,17 +19,20 @@ An integral lattice identifies an integral degree functional with a point of its
 dual. Strict positivity of the degree puts this point in the positive chamber and its
 negative in the negative chamber. Thus both chambers are nonempty and, for a finitely generated
 monoid, are open neighborhoods of these distinguished points
-(`AddSubmonoid.isOpen_positiveChamber`).
+({name}`AddSubmonoid.isOpen_positiveChamber`).
 
 The distinguished point is the continuous form of
-`TauCeti.Toric.IsIntegralLattice.realCharacter`. Finite dimensionality is supplied by the
+{name}`TauCeti.Toric.IsIntegralLattice.realCharacter`. Finite dimensionality is supplied by the
 lattice itself.
 
 ## Provenance
 
-Adapted from `Mei/Algebra/PositiveDegrees/Chamber.lean` in
+Adapted from [Mei/Algebra/PositiveDegrees/Chamber.lean][Chamber] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca` (Apache 2.0).
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8] (Apache 2.0).
+
+[Chamber]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Algebra/PositiveDegrees/Chamber.lean
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section

@@ -10,19 +10,26 @@ public import TauCeti.Algebra.QuadraticAlgebra.Basic
 import Mathlib.Tactic.NormNum
 import TauCeti.Algebra.QuadraticAlgebra.Discriminant
 import TauCeti.RingTheory.RootsOfUnity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Units in quadratic algebras
 
-`QuadraticAlgebra.omegaUnit` is the distinguished generator `ω` of `QuadraticAlgebra R (-1) b`
-as a unit; `omegaUnit_coe_inv` computes its inverse as `star ω`.
-If `2 ≠ 0` in the base ring,
-`isPrimitiveRoot_omegaUnit_zero` and `isPrimitiveRoot_omegaUnit_one` give its orders
-at `b = 0` and `b = 1`, respectively, using the `IsPrimitiveRoot` API.
+{name}`QuadraticAlgebra.omegaUnit` is the distinguished generator $`\omega` of
+$`\operatorname{QuadraticAlgebra}(R, -1, b)` as a unit;
+{forward (full := TauCeti.QuadraticAlgebra.omegaUnit_coe_inv)}`omegaUnit_coe_inv` computes its
+inverse as $`\operatorname{star}(\omega)`. If $`2 \ne 0` in the base ring,
+{forward (full := TauCeti.QuadraticAlgebra.isPrimitiveRoot_omegaUnit_zero)}`isPrimitiveRoot_omegaUnit_zero`
+and
+{forward (full := TauCeti.QuadraticAlgebra.isPrimitiveRoot_omegaUnit_one)}`isPrimitiveRoot_omegaUnit_one`
+give its orders at $`b = 0` and $`b = 1`, respectively, using the {name}`IsPrimitiveRoot` API.
 
-Over `ℤ`, the negative-discriminant unit classification gives
-`Units.exists_pow_omegaUnit_zero` and `Units.exists_pow_omegaUnit_one`: every unit of the
-Gaussian and of the Eisenstein order is a power of `omegaUnit`.
+Over $`\mathbb{Z}`, the negative-discriminant unit classification gives
+{forward}`Units.exists_pow_omegaUnit_zero` and {forward}`Units.exists_pow_omegaUnit_one`: every unit
+of the Gaussian and of the Eisenstein order is a power of
+{name (full := QuadraticAlgebra.omegaUnit)}`omegaUnit`.
 -/
 
 public section
@@ -33,24 +40,25 @@ open _root_.QuadraticAlgebra
 
 variable {R : Type*} [CommRing R]
 
-/-- The inverse of `omegaUnit b` coerces to the conjugate `star ω`. Not a `simp` lemma: the
-simp normal form of the left side is `⟨b, -1⟩`, by `QuadraticAlgebra.val_inv_omegaUnit`. -/
+/-- The inverse of {lean}`omegaUnit b` coerces to the conjugate $`\operatorname{star}(\omega)`. Not
+a {tactic}`simp` lemma: the simp normal form of the left side is $`\langle b, -1\rangle`, by
+{name}`QuadraticAlgebra.val_inv_omegaUnit`. -/
 theorem omegaUnit_coe_inv (b : R) : (↑((omegaUnit b)⁻¹) : QuadraticAlgebra R (-1) b) = star ω := by
   rw [val_inv_omegaUnit]
   ext <;> simp
 
-/-- The Gaussian coordinate generator as a unit squares to `-1`. -/
+/-- The Gaussian coordinate generator as a unit squares to $`-1`. -/
 @[simp] theorem omegaUnit_zero_sq : omegaUnit (0 : R) ^ 2 = -1 := by
   apply Units.ext
   simp [omega_pow_two_eq_add]
 
-/-- The Eisenstein coordinate generator as a unit cubes to `-1`. -/
+/-- The Eisenstein coordinate generator as a unit cubes to $`-1`. -/
 @[simp] theorem omegaUnit_one_pow_three : omegaUnit (1 : R) ^ 3 = -1 := by
   apply Units.ext
   simpa only [Units.val_pow_eq_pow_val, val_omegaUnit, Units.val_neg, Units.val_one] using
     (omega_one_pow_three (R := R))
 
-/-- If `2 ≠ 0` in the base ring, the unit `ω` with `ω² = -1` has order four. -/
+/-- If $`2 \ne 0` in the base ring, the unit $`\omega` with $`\omega^2 = -1` has order four. -/
 theorem isPrimitiveRoot_omegaUnit_zero [NeZero (2 : R)] :
     IsPrimitiveRoot (omegaUnit (0 : R)) 4 := by
   rw [← IsPrimitiveRoot.coe_units_iff, val_omegaUnit, IsPrimitiveRoot.iff_orderOf]
@@ -66,7 +74,8 @@ theorem isPrimitiveRoot_omegaUnit_zero [NeZero (2 : R)] :
       (NeZero.ne (2 : QuadraticAlgebra R (-1) 0))).ne_one (by decide)
   exact orderOf_eq_prime_pow (p := 2) (n := 1) hnot hfour
 
-/-- If `2 ≠ 0` in the base ring, the unit `ω` with `ω² = ω - 1` has order six. -/
+/-- If $`2 \ne 0` in the base ring, the unit $`\omega` with $`\omega^2 = \omega - 1` has order six.
+-/
 theorem isPrimitiveRoot_omegaUnit_one [NeZero (2 : R)] : IsPrimitiveRoot (omegaUnit (1 : R)) 6 := by
   rw [← IsPrimitiveRoot.coe_units_iff, val_omegaUnit]
   let w : QuadraticAlgebra R (-1) 1 := ω
@@ -90,7 +99,7 @@ namespace Units
 open QuadraticAlgebra
 open TauCeti.QuadraticAlgebra (omegaUnit_zero_sq omegaUnit_one_pow_three)
 
-/-- Each unit in the Gaussian order is a power of `omegaUnit 0`. -/
+/-- Each unit in the Gaussian order is a power of $`\operatorname{omegaUnit}(0)`. -/
 theorem exists_pow_omegaUnit_zero (u : (QuadraticAlgebra ℤ (-1) 0)ˣ) :
     ∃ n : ℕ, omegaUnit (0 : ℤ) ^ n = u := by
   have hd : discr (-1 : ℤ) 0 < 0 := by norm_num [discr_def]
@@ -108,7 +117,7 @@ theorem exists_pow_omegaUnit_zero (u : (QuadraticAlgebra ℤ (-1) 0)ˣ) :
     rw [pow_succ, omegaUnit_zero_sq, neg_one_mul]
     ext <;> norm_num [hr, hi]
 
-/-- Each unit in the Eisenstein order is a power of `omegaUnit 1`. -/
+/-- Each unit in the Eisenstein order is a power of $`\operatorname{omegaUnit}(1)`. -/
 theorem exists_pow_omegaUnit_one (u : (QuadraticAlgebra ℤ (-1) 1)ˣ) :
     ∃ n : ℕ, omegaUnit (1 : ℤ) ^ n = u := by
   have hd : discr (-1 : ℤ) 1 < 0 := by norm_num [discr_def]

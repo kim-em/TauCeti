@@ -15,111 +15,119 @@ import Mathlib.Tactic.WLOG
 import TauCeti.Data.Int.Progression
 import TauCeti.Data.Int.Round
 import Mathlib.Algebra.Ring.Divisibility.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Non-negativity of a binary quadratic form and its discriminant
 
-Mathlib's `discrim_le_zero` shows that a quadratic polynomial over a linearly ordered field which
-is non-negative at every point of the field has non-positive discriminant. This file supplies two
-facts about the homogeneous two-variable form `a * x ^ 2 + b * x * y + c * y ^ 2` that it does not
-give: the reverse implication, and an integral version whose hypothesis is much weaker. It also
-records two elementary facts about discriminants used for positive definite integral forms: a
-negative discriminant together with `0 ≤ a` forces `0 < a`, and an integral discriminant is `0` or
-`1` modulo `4`.
+Mathlib's {name}`discrim_le_zero` shows that a quadratic polynomial over a linearly ordered field
+which is non-negative at every point of the field has non-positive discriminant. This file supplies
+two facts about the homogeneous two-variable form $`a \cdot x^2 + b \cdot x \cdot y + c \cdot y^2`
+that it does not give: the reverse implication, and an integral version whose hypothesis is much
+weaker. It also records two elementary facts about discriminants used for positive definite integral
+forms: a negative discriminant together with $`0 \le a` forces $`0 < a`, and an integral
+discriminant is $`0` or $`1` modulo $`4`.
 
 The integral version is the substantial one, and it is worth being precise about what makes it
-substantial. Over a *field*, non-negativity along a single line `y = y₀ ≠ 0` already forces
-`discrim a b c ≤ 0`: the restriction is a quadratic in `x`, so `discrim_le_zero` applies and the
-resulting `y₀ ^ 2 * discrim a b c ≤ 0` may be divided by `y₀ ^ 2`. Over `ℤ` the same hypothesis
-with `x` ranging over the *integers* is strictly weaker, and is genuinely not enough: the map
-`x ↦ x ^ 2 - x` is non-negative at every integer, yet `discrim 1 (-1) 0 = 1 > 0`, which is
-`forall_int_nonneg_and_discrim_pos` below. `Int.discrim_le_zero_of_nonneg_of_lt_abs` says that one
-extra condition — that `|y₀|` exceed the leading coefficient — repairs this, with no further
-quantification needed.
+substantial. Over a _field_, non-negativity along a single line $`y = y_0 \ne 0` already forces
+$`\operatorname{discrim}(a, b, c) \le 0`: the restriction is a quadratic in $`x`, so
+{name}`discrim_le_zero` applies and the resulting
+$`y_0^2 \cdot \operatorname{discrim}(a, b, c) \le 0` may be divided by $`y_0^2`. Over $`\mathbb{Z}`
+the same hypothesis with $`x` ranging over the _integers_ is strictly weaker, and is genuinely not
+enough: the map $`x \mapsto x^2 - x` is non-negative at every integer, yet
+$`\operatorname{discrim}(1, -1, 0) = 1 > 0`, which is {forward}`forall_int_nonneg_and_discrim_pos`
+below. {forward}`Int.discrim_le_zero_of_nonneg_of_lt_abs` says that one extra condition — that
+$`|y_0|` exceed the leading coefficient — repairs this, with no further quantification needed.
 
 Together with the reverse implication this gives the upgrade that motivates the file: a form known
-to be non-negative only on some sparse subset of `ℤ × ℤ` — the locus where a fixed prime divides
-neither coordinate — is non-negative everywhere.
-`Int.discrim_le_zero_of_nonneg_of_not_dvd_of_not_dvd` pins the discriminant from that locus alone,
-and `nonneg_of_discrim_le_zero` then propagates the conclusion to every `(x, y)`.
+to be non-negative only on some sparse subset of $`\mathbb{Z} \times \mathbb{Z}` — the locus where a
+fixed prime divides neither coordinate — is non-negative everywhere.
+{forward}`Int.discrim_le_zero_of_nonneg_of_not_dvd_of_not_dvd` pins the discriminant from that locus
+alone, and {forward}`nonneg_of_discrim_le_zero` then propagates the conclusion to every $`(x, y)`.
 
 ## Main results
 
-* `nonneg_of_discrim_le_zero`: `0 < a` and `discrim a b c ≤ 0` give `0 ≤ a x² + b x y + c y²`.
-* `TauCeti.nonneg_of_forall_quadratic_nonneg`: a quadratic polynomial over a linearly ordered
-  field which is non-negative everywhere has `0 ≤ a`.
-* `TauCeti.four_mul_mul_mul_le_sq_sub_mul_of_forall_quadratic_le`: Cleveland's comparison
+* {forward}`nonneg_of_discrim_le_zero`: $`0 < a` and $`\operatorname{discrim}(a, b, c) \le 0` give
+  $`0 \le a x^2 + b x y + c y^2`.
+* {forward}`TauCeti.nonneg_of_forall_quadratic_nonneg`: a quadratic polynomial over a linearly
+  ordered field which is non-negative everywhere has $`0 \le a`.
+* {forward}`TauCeti.four_mul_mul_mul_le_sq_sub_mul_of_forall_quadratic_le`: Cleveland's comparison
   inequality for quadratic polynomials over a linearly ordered field.
-* `discrim_pos_of_exists_pos_of_exists_neg`: representing both signs forces positive discriminant;
-  conversely, by `exists_neg_of_discrim_pos`, a form of positive discriminant takes a negative
-  value.
-* `pos_of_discrim_lt_zero`: `0 < a` and `discrim a b c < 0` give `0 < a x² + b x y + c y²` away
-  from the origin.
-* `TauCeti.add_mul_sq_add_mul_sq_pos_of_quadratic_lower_bound`: sufficiently large quadratic
-  penalties make an expression with a quadratic lower bound positive away from the origin.
-* `Int.discrim_le_zero_of_nonneg_of_lt_abs`: for `a < |y|`, and with no sign condition on `a`,
-  non-negativity of `a x² + b x y + c y²` in `x` alone forces `discrim a b c ≤ 0`.
-* `Int.discrim_le_zero_of_nonneg_of_not_dvd_of_not_dvd`: the same conclusion from non-negativity
-  on `{(x, y) : d ∤ x ∧ d ∤ y}`, for any non-unit `d`.
-* `pos_of_nonneg_of_discrim_lt_zero`: a quadratic of negative discriminant with `0 ≤ a` has
-  `0 < a`.
-* `Int.discrim_emod_four`: `discrim a b c % 4 = b % 2`, so an integral discriminant is `0` or `1`
-  modulo `4`.
-* `Int.abs_le_discrim_of_mul_pos_of_mul_neg`: an integral quadratic with `0 < a c` and
-  `a (a + b + c) < 0`, such as one with a root greater than `1` and a root in `(0, 1)`, has
+* {forward}`discrim_pos_of_exists_pos_of_exists_neg`: representing both signs forces positive
+  discriminant; conversely, by {forward}`exists_neg_of_discrim_pos`, a form of positive discriminant
+  takes a negative value.
+* {forward}`pos_of_discrim_lt_zero`: $`0 < a` and $`\operatorname{discrim}(a, b, c) < 0` give
+  $`0 < a x^2 + b x y + c y^2` away from the origin.
+* {forward}`TauCeti.add_mul_sq_add_mul_sq_pos_of_quadratic_lower_bound`: sufficiently large
+  quadratic penalties make an expression with a quadratic lower bound positive away from the origin.
+* {forward}`Int.discrim_le_zero_of_nonneg_of_lt_abs`: for $`a < |y|`, and with no sign condition on
+  $`a`, non-negativity of $`a x^2 + b x y + c y^2` in $`x` alone forces
+  $`\operatorname{discrim}(a, b, c) \le 0`.
+* {forward}`Int.discrim_le_zero_of_nonneg_of_not_dvd_of_not_dvd`: the same conclusion from
+  non-negativity on $`\{(x, y) : d \nmid x \land d \nmid y\}`, for any non-unit $`d`.
+* {forward}`pos_of_nonneg_of_discrim_lt_zero`: a quadratic of negative discriminant with $`0 \le a`
+  has $`0 < a`.
+* {forward}`Int.discrim_emod_four`: {forward_lean (ns := Int)}`discrim (a : ℤ) b c % 4 = b % 2`, so
+  an integral discriminant is $`0` or $`1` modulo $`4`.
+* {forward}`Int.abs_le_discrim_of_mul_pos_of_mul_neg`: an integral quadratic with $`0 < a c` and
+  $`a(a + b + c) < 0`, such as one with a root greater than $`1` and a root in $`(0, 1)`, has
   coefficients bounded in absolute value by its discriminant.
-* `TauCeti.vieta_formula_quadratic_of_ne`: Vieta's formulas `a (x + y) = -b`, `a x y = c` for two
-  distinct roots of a not necessarily monic quadratic.
-* `TauCeti.exists_add_eq_and_mul_eq_of_isSquare_discrim`: in characteristic not `2`, a pair
-  `(s, p)` whose discriminant `s² - 4 p` is a square is the sum and product of two elements.
-* `Int.exists_dvd_sq_add_mul_sub_iff`: the monic quadratic `x² + b x − c` has a root modulo `n`
-  exactly when its discriminant `b² + 4 c` is a square modulo `4 n`.
-* `TauCeti.not_dvd_two_mul_mul_add_of_not_dvd_discrim`: a root modulo `p` of a quadratic whose
-  discriminant is not divisible by `p` is simple, that is `p ∤ 2 a x + b`;
-  `TauCeti.not_dvd_two_mul_add_of_not_dvd_sq_add_four_mul` is the case of the monic quadratic
-  `x² + b x − c`.
+* {forward}`TauCeti.vieta_formula_quadratic_of_ne`: Vieta's formulas $`a(x + y) = -b`, $`a x y = c`
+  for two distinct roots of a not necessarily monic quadratic.
+* {forward}`TauCeti.exists_add_eq_and_mul_eq_of_isSquare_discrim`: in characteristic not $`2`, a
+  pair $`(s, p)` whose discriminant $`s^2 - 4 p` is a square is the sum and product of two elements.
+* {forward}`Int.exists_dvd_sq_add_mul_sub_iff`: the monic quadratic $`x^2 + b x - c` has a root
+  modulo $`n` exactly when its discriminant $`b^2 + 4 c` is a square modulo $`4 n`.
+* {forward}`TauCeti.not_dvd_two_mul_mul_add_of_not_dvd_discrim`: a root modulo $`p` of a quadratic
+  whose discriminant is not divisible by $`p` is simple, that is $`p \nmid 2 a x + b`;
+  {forward}`TauCeti.not_dvd_two_mul_add_of_not_dvd_sq_add_four_mul` is the case of the monic
+  quadratic $`x^2 + b x - c`.
 
-The two `Int.discrim_le_zero_…` results are proved from a common lemma in which `x` runs over an
-arithmetic progression rather than all of `ℤ`. Only one `x` is ever used — the member of the
-progression nearest the minimum of the restricted form — so thinning the line to gap `m` costs
-exactly a factor `m` in the height hypothesis, which the choice of `y` absorbs; `m = 1` is the full
-line.
+The two results {forward}`Int.discrim_le_zero_of_nonneg_of_lt_abs` and
+{forward}`Int.discrim_le_zero_of_nonneg_of_not_dvd_of_not_dvd` are proved from a common lemma in
+which $`x` runs over an arithmetic progression rather than all of $`\mathbb{Z}`. Only one $`x` is
+ever used — the member of the progression nearest the minimum of the restricted form — so thinning
+the line to gap $`m` costs exactly a factor $`m` in the height hypothesis, which the choice of $`y`
+absorbs; $`m = 1` is the full line.
 
-The variant whose hypothesis constrains only `y` is not stated separately: that hypothesis is
-strictly stronger than the one above, so a caller holding it applies the same theorem through
-`fun x y _ hy => h x y hy`.
+The variant whose hypothesis constrains only $`y` is not stated separately: that hypothesis is
+strictly stronger than the one above, so a caller holding it applies the same theorem after
+discarding the hypothesis on $`x`, as the docstring of
+{forward}`Int.discrim_le_zero_of_nonneg_of_not_dvd_of_not_dvd` spells out.
 
 ## Provenance
 
-Ported from the AINTLIB `HasseWeil` project (Apache-2.0), revision `513e83879e2f`, file
-`HasseWeil/WeilPairing/Discriminant.lean`, declarations `exists_int_balanced`,
-`qf_nonneg_of_nonneg_on_coprime` and `qf_nonneg_of_nonneg_on_coprime_both`. The statements here
-are strictly stronger: the form is arbitrary rather than `q r² − t r s + s²`, no primality is
-assumed, and a single `y` replaces an infinite family of prime powers.
+Ported from the AINTLIB HasseWeil project (Apache-2.0), revision 513e83879e2f, file
+HasseWeil/WeilPairing/Discriminant.lean, declarations exists\_int\_balanced,
+qf\_nonneg\_of\_nonneg\_on\_coprime and qf\_nonneg\_of\_nonneg\_on\_coprime\_both. The statements
+here are strictly stronger: the form is arbitrary rather than $`q r^2 - t r s + s^2`, no primality
+is assumed, and a single $`y` replaces an infinite family of prime powers.
 
-The source proves its two locus results independently, the `d ∤ y` one by an infinite family of
-prime powers together with a balanced-remainder lemma. Neither is reproduced. The `d ∤ y`
-statement is not carried at all: it follows from the `d ∤ x ∧ d ∤ y` one in a line, its hypothesis
-being the stronger of the two. The balanced remainder it needed is
-`Int.exists_two_mul_abs_sub_mul_le`.
+The source proves its two locus results independently, the $`d \nmid y` one by an infinite family of
+prime powers together with a balanced-remainder lemma. Neither is reproduced. The $`d \nmid y`
+statement is not carried at all: it follows from the $`d \nmid x \land d \nmid y` one in a line, its
+hypothesis being the stronger of the two. The balanced remainder it needed is
+{name}`Int.exists_two_mul_abs_sub_mul_le`.
 
 Cleveland's quadratic comparison inequality is adapted from
-`MSSS/Geostatistics/Equivalence.lean` in B. Braams, `lean-MSSS`
-(<https://github.com/bjbraams/lean-MSSS>), following Stein, *Interpolation of Spatial Data*,
+MSSS/Geostatistics/Equivalence.lean in B. Braams, [lean-MSSS](https://github.com/bjbraams/lean-MSSS)
+({url}`https://github.com/bjbraams/lean-MSSS`), following Stein, _Interpolation of Spatial Data_,
 §3.2, Theorem 1, pp. 60–61.
 
 ## References
 
-* Silverman, *The Arithmetic of Elliptic Curves*, V.1.2 — the Cauchy–Schwarz step that turns
+* Silverman, _The Arithmetic of Elliptic Curves_, V.1.2 — the Cauchy–Schwarz step that turns
   positivity of the degree form on a rank-two lattice into the Hasse inequality of V.1.1.
 -/
 
 public section
 
 /-- A binary quadratic form with positive leading coefficient and non-positive discriminant is
-non-negative. This is the implication opposite to Mathlib's `discrim_le_zero`, stated for the
-homogeneous two-variable form and over a linearly ordered commutative ring rather than a field.
-The hypothesis `0 < a` cannot be dropped: `discrim 0 0 (-1) = 0`, while `- y ^ 2` is negative. -/
+non-negative. This is the implication opposite to Mathlib's {name}`discrim_le_zero`, stated for the
+homogeneous two-variable form and over a linearly ordered commutative ring rather than a field. The
+hypothesis $`0 < a` cannot be dropped: {lean}`discrim 0 0 (-1) = 0`, while $`- y^2` is negative. -/
 theorem nonneg_of_discrim_le_zero {R : Type*} [CommRing R] [LinearOrder R]
     [IsStrictOrderedRing R] {a b c : R} (ha : 0 < a) (hd : discrim a b c ≤ 0) (x y : R) :
     0 ≤ a * x ^ 2 + b * x * y + c * y ^ 2 := by
@@ -163,7 +171,7 @@ theorem pos_of_discrim_lt_zero {R : Type*} [CommRing R] [LinearOrder R]
   nlinarith [sq_nonneg (2 * a * x + b * y), mul_pos (neg_pos.2 hd) hy2]
 
 /-- A binary quadratic form of positive discriminant takes a negative value. With
-`discrim_neg`, it also takes a positive one. -/
+{name}`discrim_neg`, it also takes a positive one. -/
 theorem exists_neg_of_discrim_pos {R : Type*} [CommRing R] [LinearOrder R]
     [IsStrictOrderedRing R] {a b c : R} (hd : 0 < discrim a b c) :
     ∃ x y, a * x ^ 2 + b * x * y + c * y ^ 2 < 0 := by
@@ -174,18 +182,18 @@ theorem exists_neg_of_discrim_pos {R : Type*} [CommRing R] [LinearOrder R]
   · exact ⟨b, -(2 * a), by nlinarith [mul_pos ha hd]⟩
 
 /-- A quadratic of negative discriminant with a non-negative leading coefficient has a positive
-one: at `a = 0` the discriminant is `b ^ 2`, which is not negative. -/
+one: at $`a = 0` the discriminant is $`b^2`, which is not negative. -/
 theorem pos_of_nonneg_of_discrim_lt_zero {R : Type*} [Ring R] [LinearOrder R]
     [IsOrderedRing R] {a b c : R} (ha : 0 ≤ a) (hd : discrim a b c < 0) : 0 < a :=
   ha.lt_of_ne' fun ha ↦ hd.not_ge <| by simp [discrim, ha, sq_nonneg]
 
-/-- **An arithmetic progression of large enough height pins the discriminant.** If a binary
-quadratic form over `ℤ` with positive leading coefficient `a` is non-negative at `(x, y)` for a
-fixed `y` and every `x` in the progression `x₀ + m * ℤ`, and `a * m < |y|`, then
-`discrim a b c ≤ 0`.
+/-- *An arithmetic progression of large enough height pins the discriminant.* If a binary quadratic
+form over $`\mathbb{Z}` with positive leading coefficient {lean}`a` is non-negative at $`(x, y)` for
+a fixed {lean}`y` and every $`x` in the progression $`x_0 + m \cdot \mathbb{Z}`, and
+$`a \cdot m < |y|`, then {lean}`discrim a b c ≤ 0`.
 
-The height hypothesis carries a factor `m` that the single-line version does not; `m = 1` is the
-full line. -/
+The height hypothesis carries a factor {lean}`m` that the single-line version does not; $`m = 1` is
+the full line. -/
 private theorem discrim_le_zero_of_pos_of_nonneg_on_progression {a b c m x₀ y : ℤ} (ha : 0 < a)
     (hm : 0 < m) (hy : a * m < |y|)
     (h : ∀ k : ℤ, 0 ≤ a * (x₀ + m * k) ^ 2 + b * (x₀ + m * k) * y + c * y ^ 2) :
@@ -233,7 +241,8 @@ private theorem not_forall_nonneg_on_progression_of_neg {a b c m x₀ y : ℤ} (
   nlinarith [h k, le_abs_self (c * y ^ 2), sq_nonneg x]
 
 /-- A form with zero leading coefficient is linear along a progression, so non-negativity there
-forces the slope `b * y * m` to vanish; with `y ≠ 0` and `0 < m` that makes `b = 0`. -/
+forces the slope $`b \cdot y \cdot m` to vanish; with $`y \ne 0` and $`0 < m` that makes $`b = 0`.
+-/
 private theorem eq_zero_of_forall_nonneg_on_progression_of_ne {b c m x₀ y : ℤ} (hy : y ≠ 0)
     (hm : 0 < m)
     (h : ∀ k : ℤ, 0 ≤ 0 * (x₀ + m * k) ^ 2 + b * (x₀ + m * k) * y + c * y ^ 2) : b = 0 := by
@@ -250,8 +259,8 @@ private theorem eq_zero_of_forall_nonneg_on_progression_of_ne {b c m x₀ y : �
   nlinarith [mul_nonneg (by linarith : (0 : ℤ) ≤ |C| + 1)
     (by linarith : (0 : ℤ) ≤ (b * y * m) ^ 2 - 1)]
 
-/-- **A progression of large enough height pins the discriminant, whatever the sign of `a`.** No
-sign hypothesis on `a` is needed; this is the form both public theorems specialise. -/
+/-- *A progression of large enough height pins the discriminant, whatever the sign of {lean}`a`.* No
+sign hypothesis on {lean}`a` is needed; this is the form both public theorems specialise. -/
 private theorem discrim_le_zero_of_nonneg_on_progression {a b c m x₀ y : ℤ} (hm : 0 < m)
     (hy : a * m < |y|)
     (h : ∀ k : ℤ, 0 ≤ a * (x₀ + m * k) ^ 2 + b * (x₀ + m * k) * y + c * y ^ 2) :
@@ -266,25 +275,25 @@ private theorem discrim_le_zero_of_nonneg_on_progression {a b c m x₀ y : ℤ} 
     simp
   · exact discrim_le_zero_of_pos_of_nonneg_on_progression ha hm hy h
 
-/-- **A single line of large enough height pins the discriminant.** If a binary quadratic form
-over `ℤ` is non-negative at `(x, y)` for a fixed `y` with `a < |y|` and every integer `x`, then
-`discrim a b c ≤ 0`, that is `b ^ 2 ≤ 4 * a * c`.
+/-- *A single line of large enough height pins the discriminant.* If a binary quadratic form over
+$`\mathbb{Z}` is non-negative at $`(x, y)` for a fixed {lean}`y` with $`a < |y|` and every integer
+$`x`, then {lean}`discrim a b c ≤ 0`, that is $`b^2 \le 4 \cdot a \cdot c`.
 
-No sign hypothesis on `a` is needed. A negative leading coefficient makes the hypothesis
-unsatisfiable, and a zero one collapses the form to a linear function of `x`, forcing `b = 0`.
+No sign hypothesis on {lean}`a` is needed. A negative leading coefficient makes the hypothesis
+unsatisfiable, and a zero one collapses the form to a linear function of $`x`, forcing $`b = 0`.
 
-The height hypothesis `a < |y|` is necessary, not an artefact of the proof: without it the
+The height hypothesis $`a < |y|` is necessary, not an artefact of the proof: without it the
 integer-valued hypothesis is strictly weaker than its field counterpart, as
-`forall_int_nonneg_and_discrim_pos` witnesses. -/
+{forward}`forall_int_nonneg_and_discrim_pos` witnesses. -/
 theorem Int.discrim_le_zero_of_nonneg_of_lt_abs {a b c y : ℤ} (hy : a < |y|)
     (h : ∀ x : ℤ, 0 ≤ a * x ^ 2 + b * x * y + c * y ^ 2) : discrim a b c ≤ 0 :=
   -- The whole line is the progression of gap `1` through `0`.
   discrim_le_zero_of_nonneg_on_progression (x₀ := 0) one_pos (by simpa using hy)
     fun k => by simpa using h k
 
-/-- The height hypothesis of `Int.discrim_le_zero_of_nonneg_of_lt_abs` cannot be dropped:
-`x ↦ x ^ 2 - x` is non-negative at every integer, yet its discriminant is positive. Here the
-leading coefficient and `|y|` are both `1`, so `a < |y|` fails by exactly one. -/
+/-- The height hypothesis of {name}`Int.discrim_le_zero_of_nonneg_of_lt_abs` cannot be dropped:
+$`x \mapsto x^2 - x` is non-negative at every integer, yet its discriminant is positive. Here the
+leading coefficient and $`|y|` are both $`1`, so $`a < |y|` fails by exactly one. -/
 private theorem forall_int_nonneg_and_discrim_pos :
     (∀ x : ℤ, 0 ≤ 1 * x ^ 2 + (-1) * x * 1 + 0 * 1 ^ 2) ∧ 0 < discrim (1 : ℤ) (-1) 0 := by
   refine ⟨fun x => ?_, by norm_num [discrim]⟩
@@ -292,18 +301,18 @@ private theorem forall_int_nonneg_and_discrim_pos :
   · nlinarith
   · nlinarith [Int.add_one_le_iff.mpr hx]
 
-/-- **The locus where `d` divides neither coordinate pins the discriminant.** If a binary
-quadratic form over `ℤ` is non-negative at every `(x, y)` with `d ∤ x` and `d ∤ y`, for a non-unit
-`d`, then `discrim a b c ≤ 0`.
+/-- *The locus where {lean}`d` divides neither coordinate pins the discriminant.* If a binary
+quadratic form over $`\mathbb{Z}` is non-negative at every $`(x, y)` with $`d \nmid x` and
+$`d \nmid y`, for a non-unit {lean}`d`, then {lean}`discrim a b c ≤ 0`.
 
-The one-coordinate variant, constraining only `y`, is not stated separately: its hypothesis holds
-on a strictly larger set of points, so it is the stronger of the two and a caller holding it
-applies this theorem through `fun x y _ hy => h x y hy`. The implication does not run the other
-way, and it is this form that an elliptic curve supplies, the pencil `r π − s` being known to be
-an isogeny only away from both coordinates.
+The one-coordinate variant, constraining only $`y`, is not stated separately: its hypothesis holds
+on a strictly larger set of points, so it is the stronger of the two and a caller holding it applies
+this theorem through {lean}`fun x y _ hy => h x y hy`. The implication does not run the other way,
+and it is this form that an elliptic curve supplies, the pencil $`r \pi - s` being known to be an
+isogeny only away from both coordinates.
 
-`d = 0` is allowed, the hypothesis then being non-negativity at every `(x, y)` with `x ≠ 0` and
-`y ≠ 0`. -/
+$`d = 0` is allowed, the hypothesis then being non-negativity at every $`(x, y)` with $`x \ne 0` and
+$`y \ne 0`. -/
 theorem Int.discrim_le_zero_of_nonneg_of_not_dvd_of_not_dvd {a b c d : ℤ} (hd : ¬ IsUnit d)
     (h : ∀ x y : ℤ, ¬ d ∣ x → ¬ d ∣ y → 0 ≤ a * x ^ 2 + b * x * y + c * y ^ 2) :
     discrim a b c ≤ 0 := by
@@ -319,15 +328,15 @@ theorem Int.discrim_le_zero_of_nonneg_of_not_dvd_of_not_dvd {a b c d : ℤ} (hd 
     nlinarith [le_abs_self a]
   exact discrim_le_zero_of_nonneg_on_progression (by omega) hheight fun k => h _ _ (hdm k) (hdm _)
 
-/-- The discriminant `b² - 4 a c` of integers `a`, `b`, `c` leaves the remainder `b % 2` on
-division by `4`, so it is `0` or `1` modulo `4`. -/
+/-- The discriminant $`b^2 - 4 a c` of integers {lean}`a`, {lean}`b`, {lean}`c` leaves the remainder
+{lean}`b % 2` on division by $`4`, so it is $`0` or $`1` modulo $`4`. -/
 @[simp]
 theorem Int.discrim_emod_four (a b c : ℤ) : discrim a b c % 4 = b % 2 := by
   rw [discrim, mul_assoc, Int.sub_mul_emod_self_left, Int.sq_emod_four]
 
-/-- If `0 < a c` and `a (a + b + c) < 0`, the coefficients of the integral quadratic
-`a x² + b x + c` are bounded in absolute value by its discriminant. These are the sign conditions
-of an integral quadratic with one root greater than `1` and the other in `(0, 1)`. -/
+/-- If $`0 < a c` and $`a(a + b + c) < 0`, the coefficients of the integral quadratic
+$`a x^2 + b x + c` are bounded in absolute value by its discriminant. These are the sign conditions
+of an integral quadratic with one root greater than $`1` and the other in $`(0, 1)`. -/
 theorem Int.abs_le_discrim_of_mul_pos_of_mul_neg {a b c : ℤ} (h₁ : 0 < a * c)
     (h₂ : a * (a + b + c) < 0) :
     |a| ≤ discrim a b c ∧ |b| ≤ discrim a b c ∧ |c| ≤ discrim a b c := by
@@ -350,9 +359,10 @@ theorem Int.abs_le_discrim_of_mul_pos_of_mul_neg {a b c : ℤ} (h₁ : 0 < a * c
   rw [abs_of_pos ha, abs_of_pos hc, abs_of_neg (by omega : b < 0)]
   omega
 
-/-- **A monic integral quadratic has a root modulo `n` exactly when its discriminant is a square
-modulo `4 n`.** The quadratic `x² + b x − c` has discriminant `b² + 4 c`, and it has a root modulo
-`n` if and only if `b² + 4 c ≡ s² (mod 4 n)` for some integer `s`. -/
+/-- *A monic integral quadratic has a root modulo {lean}`n` exactly when its discriminant is a
+square modulo $`4 n`.* The quadratic $`x^2 + b x - c` has discriminant $`b^2 + 4 c`, and it has a
+root modulo {lean}`n` if and only if $`b^2 + 4 c \equiv s^2(\operatorname{mod}(4, n))` for some
+integer $`s`. -/
 theorem Int.exists_dvd_sq_add_mul_sub_iff {n b c : ℤ} :
     (∃ x, n ∣ x ^ 2 + b * x - c) ↔ ∃ s, 4 * n ∣ s ^ 2 - (b ^ 2 + 4 * c) := by
   -- A root `x` gives `s = 2 x + b`; conversely `s ≡ b (mod 2)` and `x = (s - b) / 2` is a root.
@@ -374,8 +384,8 @@ theorem Int.exists_dvd_sq_add_mul_sub_iff {n b c : ℤ} :
 
 namespace TauCeti
 
-/-- If `q` is bounded below by `-C * w ^ 2 - C * u * w`, a positive coefficient `δ`
-on `u ^ 2` and a coefficient `α > C + C ^ 2 / (4 * δ)` on `w ^ 2` make the sum
+/-- If {lean}`q` is bounded below by $`-C \cdot w^2 - C \cdot u \cdot w`, a positive coefficient
+{lean}`δ` on $`u^2` and a coefficient $`\alpha > C + C^2 / (4 \cdot \delta)` on $`w^2` make the sum
 strictly positive whenever at least one of the two variables is nonzero. -/
 theorem add_mul_sq_add_mul_sq_pos_of_quadratic_lower_bound
     {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
@@ -391,8 +401,8 @@ theorem add_mul_sq_add_mul_sq_pos_of_quadratic_lower_bound
   nlinarith only [hpositive, hlower]
 
 /-- A quadratic polynomial over a linearly ordered field which is non-negative at every point has
-a non-negative leading coefficient. Together with Mathlib's `discrim_le_zero` this gives the
-necessary conditions `0 ≤ a` and `discrim a b c ≤ 0`. -/
+a non-negative leading coefficient. Together with Mathlib's {name}`discrim_le_zero` this gives the
+necessary conditions $`0 \le a` and {lean}`discrim a b c ≤ 0`. -/
 theorem nonneg_of_forall_quadratic_nonneg {K : Type*} [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] {a b c : K} (h : ∀ x : K, 0 ≤ a * (x * x) + b * x + c) : 0 ≤ a := by
   by_contra! ha
@@ -404,10 +414,10 @@ theorem nonneg_of_forall_quadratic_nonneg {K : Type*} [Field K] [LinearOrder K]
     ((add_nonneg (abs_nonneg c) zero_le_one).trans h2)
   linarith [h (max 1 ((|c| + 1) / -a)), h (-max 1 ((|c| + 1) / -a)), le_abs_self c]
 
-/-- **Cleveland's inequality for quadratic polynomials.** If
-`a (Q + D t²) ≤ α − 2 β t + β t² ≤ b (Q + D t²)` for every `t` in a linearly ordered field,
-with `D > 0`, then
-`4 a b D ≤ (b − a)² Q`. No sign condition on `a` and `b` is needed. -/
+/-- *Cleveland's inequality for quadratic polynomials.* If
+$`a(Q + D t^2) \le \alpha - 2 \beta t + \beta t^2 \le b(Q + D t^2)` for every $`t` in a linearly
+ordered field, with $`D > 0`, then $`4 a b D \le (b - a)^2 Q`. No sign condition on {lean}`a` and
+{lean}`b` is needed. -/
 theorem four_mul_mul_mul_le_sq_sub_mul_of_forall_quadratic_le {K : Type*} [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] {a b Q D α β : K} (hD : 0 < D)
     (h : ∀ t : K, a * (Q + D * (t * t)) ≤ α - 2 * β * t + β * (t * t) ∧
@@ -458,9 +468,9 @@ theorem four_mul_mul_mul_le_sq_sub_mul_of_forall_quadratic_le {K : Type*} [Field
 
 variable {R : Type*} [CommRing R]
 
-/-- **Vieta's formulas** for two distinct roots `x ≠ y` of `a t² + b t + c` over a commutative
-ring without zero divisors: `a (x + y) = -b` and `a x y = c`. Unlike Mathlib's
-`vieta_formula_quadratic`, the quadratic need not be monic and both roots are given. -/
+/-- *Vieta's formulas* for two distinct roots $`x \ne y` of $`a t^2 + b t + c` over a commutative
+ring without zero divisors: $`a(x + y) = -b` and $`a x y = c`. Unlike Mathlib's
+{name}`vieta_formula_quadratic`, the quadratic need not be monic and both roots are given. -/
 theorem vieta_formula_quadratic_of_ne [NoZeroDivisors R] {a b c x y : R} (hxy : x ≠ y)
     (hx : a * x ^ 2 + b * x + c = 0) (hy : a * y ^ 2 + b * y + c = 0) :
     a * (x + y) = -b ∧ a * (x * y) = c := by
@@ -468,19 +478,20 @@ theorem vieta_formula_quadratic_of_ne [NoZeroDivisors R] {a b c x y : R} (hxy : 
     (mul_eq_zero.1 (by linear_combination hx - hy)).resolve_left (sub_ne_zero.2 hxy)
   exact ⟨by linear_combination h, by linear_combination x * h - hx⟩
 
-/-- Over a field of characteristic not `2`, a pair `(s, p)` is the sum and product of two
-elements, the roots of `X² - s X + p`, as soon as its discriminant `discrim 1 (-s) p = s² - 4 p`
-is a square. Over an algebraically closed field `IsAlgClosed.isSquare` supplies the hypothesis,
-so every pair is a sum and product. -/
+/-- Over a field of characteristic not $`2`, a pair $`(s, p)` is the sum and product of two
+elements, the roots of $`X^2 - s X + p`, as soon as its discriminant
+$`\operatorname{discrim}(1, -s, p) = s^2 - 4 p` is a square. Over an algebraically closed field
+{name (scope := "Mathlib.FieldTheory.IsAlgClosed.Basic")}`IsAlgClosed.isSquare` supplies the
+hypothesis, so every pair is a sum and product. -/
 theorem exists_add_eq_and_mul_eq_of_isSquare_discrim {K : Type*} [Field K] [NeZero (2 : K)]
     {s p : K} (h : IsSquare (discrim 1 (-s) p)) : ∃ x y : K, x + y = s ∧ x * y = p := by
   obtain ⟨x, hx⟩ := exists_quadratic_eq_zero one_ne_zero h
   obtain ⟨y, -, h⟩ := vieta_formula_quadratic (b := s) (c := p) (x := x) (by linear_combination hx)
   exact ⟨x, y, h⟩
 
-/-- A root modulo `p` of a quadratic whose discriminant is not divisible by `p` is simple: the
-derivative `2 a x + b` is not divisible by `p`, since
-`(2 a x + b)² = 4 a (a x² + b x + c) + discrim a b c`. -/
+/-- A root modulo {lean}`p` of a quadratic whose discriminant is not divisible by {lean}`p` is
+simple: the derivative {lean}`2 * a * x + b` is not divisible by {lean}`p`, since
+$`(2 a x + b)^2 = 4 a (a x^2 + b x + c) + \operatorname{discrim}(a, b, c)`. -/
 theorem not_dvd_two_mul_mul_add_of_not_dvd_discrim {p a b c x : R}
     (hd : ¬ p ∣ discrim a b c) (hx : p ∣ a * (x * x) + b * x + c) : ¬ p ∣ 2 * a * x + b :=
   fun h ↦ hd <| by
@@ -488,10 +499,10 @@ theorem not_dvd_two_mul_mul_add_of_not_dvd_discrim {p a b c x : R}
       rw [discrim]; ring]
     exact dvd_sub (dvd_pow h two_ne_zero) (hx.mul_left _)
 
-/-- A root modulo `p` of the monic quadratic `x² + b x − c` is simple when `p ∤ b² + 4 c`: the
-derivative `2 x + b` is not divisible by `p`. This is
-`TauCeti.not_dvd_two_mul_mul_add_of_not_dvd_discrim` for the monic quadratic, whose discriminant
-is `b² + 4 c`. -/
+/-- A root modulo {lean}`p` of the monic quadratic $`x^2 + b x - c` is simple when
+$`p \nmid b^2 + 4 c`: the derivative {lean}`2 * x + b` is not divisible by {lean}`p`. This is
+{name}`TauCeti.not_dvd_two_mul_mul_add_of_not_dvd_discrim` for the monic quadratic, whose
+discriminant is $`b^2 + 4 c`. -/
 theorem not_dvd_two_mul_add_of_not_dvd_sq_add_four_mul {p b c x : R} (hd : ¬ p ∣ b ^ 2 + 4 * c)
     (hx : p ∣ x ^ 2 + b * x - c) : ¬ p ∣ 2 * x + b := by
   simpa using not_dvd_two_mul_mul_add_of_not_dvd_discrim (a := 1) (c := -c)

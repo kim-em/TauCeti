@@ -9,20 +9,25 @@ public import TauCeti.Algebra.SymbolAlgebra.CentralSimple
 public import TauCeti.LinearAlgebra.Matrix.WeightedShift
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import TauCeti.Algebra.Algebra.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix corners of symbol algebras
 
-Over a field `F`, `toMatrixOfPow` represents the degree `d * s` symbol algebra with first
-parameter `a = c ^ s` by `s` by `s` matrices over the degree `d` symbol algebra with parameters
-`ζ ^ s`, `c`, and `b`. It requires `ζ ^ (d * s) = 1` and `ζ ≠ 0`. The generator images are a
-diagonal matrix and a forward shift whose wrap entry is the smaller algebra's second generator.
-For positive `d` and `s`, a primitive `(d * s)`-th root of unity `ζ`, and nonzero `c` and `b`,
-`algEquivMatrixOfPow` gives this representation as an `F`-algebra equivalence.
+Over a field $`F`, {forward (full := TauCeti.SymbolAlgebra.toMatrixOfPow)}`toMatrixOfPow` represents
+the degree $`d \cdot s` symbol algebra with first parameter $`a = c^s` by $`s` by $`s` matrices over
+the degree $`d` symbol algebra with parameters $`\zeta^s`, $`c`, and $`b`. It requires
+$`\zeta^{d \cdot s} = 1` and $`\zeta \ne 0`. The generator images are a diagonal matrix and a
+forward shift whose wrap entry is the smaller algebra's second generator. For positive $`d` and
+$`s`, a primitive $`(d \cdot s)`-th root of unity $`\zeta`, and nonzero $`c` and $`b`,
+{forward (full := TauCeti.SymbolAlgebra.algEquivMatrixOfPow)}`algEquivMatrixOfPow` gives this
+representation as an $`F`-algebra equivalence.
 
 ## References
 
-* C. A. Weibel, *The K-book*, III.6.9 and Remark 6.10.4.
+* C. A. Weibel, _The K-book_, III.6.9 and Remark 6.10.4.
 -/
 
 public section
@@ -92,8 +97,8 @@ private theorem matrixCornerY_mul_matrixCornerX (hζ : ζ ≠ 0) :
     rw [hz]
   · simp
 
-/-- The diagonal-and-shift representation associated to a power `a = c ^ s`.
-Its defining relations only require `ζ ^ (d * s) = 1` and `ζ ≠ 0`. -/
+/-- The diagonal-and-shift representation associated to a power $`a = c^s`.
+Its defining relations only require $`\zeta^{d \cdot s} = 1` and $`\zeta \ne 0`. -/
 noncomputable def toMatrixOfPow (hζ : ζ ^ (d * s) = 1) (hζ₀ : ζ ≠ 0) :
     SymbolAlgebra (d * s) ζ (c ^ s) b →ₐ[F]
       Matrix (Fin s) (Fin s) (SymbolAlgebra d (ζ ^ s) c b) :=
@@ -107,7 +112,7 @@ theorem toMatrixOfPow_x (hζ : ζ ^ (d * s) = 1) (hζ₀ : ζ ≠ 0) :
     toMatrixOfPow d s (c := c) (b := b) hζ hζ₀ x = matrixCornerX s ζ x :=
   lift_x ..
 
-/-- The representation sends the second generator to the forward shift with wrap `y`. -/
+/-- The representation sends the second generator to the forward shift with wrap {name}`y`. -/
 @[simp]
 theorem toMatrixOfPow_y (hζ : ζ ^ (d * s) = 1) (hζ₀ : ζ ≠ 0) :
     toMatrixOfPow d s (c := c) (b := b) hζ hζ₀ y = Matrix.weightedShift s y :=
@@ -115,8 +120,8 @@ theorem toMatrixOfPow_y (hζ : ζ ^ (d * s) = 1) (hζ₀ : ζ ≠ 0) :
 
 variable [NeZero d] [NeZero s]
 
-/-- The diagonal-and-shift representation is bijective for positive `d` and `s` when `ζ`
-is a primitive `(d * s)`-th root of unity and `c` and `b` are nonzero. -/
+/-- The diagonal-and-shift representation is bijective for positive {lean}`d` and {lean}`s` when
+{lean}`ζ` is a primitive $`(d \cdot s)`-th root of unity and {lean}`c` and {lean}`b` are nonzero. -/
 theorem bijective_toMatrixOfPow (hζ : IsPrimitiveRoot ζ (d * s)) (hc : c ≠ 0)
     (hb : b ≠ 0) :
     Function.Bijective (toMatrixOfPow d s (c := c) (b := b) hζ.pow_eq_one
@@ -132,25 +137,25 @@ theorem bijective_toMatrixOfPow (hζ : IsPrimitiveRoot ζ (d * s)) (hc : c ≠ 0
   simp only [Fintype.card_fin]
   ring
 
-/-- For positive `d` and `s`, a primitive `(d * s)`-th root of unity `ζ`, and nonzero
-`c` and `b`, the diagonal-and-shift representation is an equivalence from the degree
-`d * s` symbol algebra with first parameter `c ^ s` to the `s` by `s` matrix algebra
-over the degree `d` symbol algebra with root `ζ ^ s`. This includes both the split
-case `d = 1` and the unchanged case `s = 1`. -/
+/-- For positive {lean}`d` and {lean}`s`, a primitive $`(d \cdot s)`-th root of unity {lean}`ζ`, and
+nonzero {lean}`c` and {lean}`b`, the diagonal-and-shift representation is an equivalence from the
+degree $`d \cdot s` symbol algebra with first parameter $`c^s` to the {lean}`s` by {lean}`s` matrix
+algebra over the degree {lean}`d` symbol algebra with root $`\zeta^s`. This includes both the split
+case $`d = 1` and the unchanged case $`s = 1`. -/
 noncomputable def algEquivMatrixOfPow (hζ : IsPrimitiveRoot ζ (d * s)) (hc : c ≠ 0)
     (hb : b ≠ 0) :
     SymbolAlgebra (d * s) ζ (c ^ s) b ≃ₐ[F]
       Matrix (Fin s) (Fin s) (SymbolAlgebra d (ζ ^ s) c b) :=
   AlgEquiv.ofBijective _ (bijective_toMatrixOfPow d s hζ hc hb)
 
-/-- The first generator has diagonal entries `ζ⁻¹ ^ i • x` in the smaller algebra. -/
+/-- The first generator has diagonal entries $`{\zeta^{-1}}^i \cdot x` in the smaller algebra. -/
 @[simp]
 theorem algEquivMatrixOfPow_x (hζ : IsPrimitiveRoot ζ (d * s)) (hc : c ≠ 0)
     (hb : b ≠ 0) :
     algEquivMatrixOfPow d s hζ hc hb x = matrixCornerX s ζ x :=
   toMatrixOfPow_x ..
 
-/-- The second generator is the forward shift whose wrap entry is the smaller `y`. -/
+/-- The second generator is the forward shift whose wrap entry is the smaller {name}`y`. -/
 @[simp]
 theorem algEquivMatrixOfPow_y (hζ : IsPrimitiveRoot ζ (d * s)) (hc : c ≠ 0)
     (hb : b ≠ 0) :

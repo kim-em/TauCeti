@@ -7,38 +7,43 @@ module
 
 public import TauCeti.Algebra.Ring.GeomSum
 public import TauCeti.Combinatorics.Young.Addable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Split semisimplicity separates the Jucys–Murphy eigenvalues
 
-On the semisimple Hecke algebra `Hₙ(q)` with `Q = q²` the Jucys–Murphy elements act on the new box
-of a one-box branching `μ ⊂ μ + c` by the eigenvalue `Q ^ content c`, and
-`YoungDiagram.injOn_zpow_cellContent_iff` says that these eigenvalues separate the addable cells of
-every diagram of size less than `n` exactly when `Q ^ d ≠ 1` for `2 ≤ d ≤ n`. This file derives
-that condition from the split-semisimplicity criterion: over a commutative ring without zero
-divisors, it holds whenever `Q ≠ 1` and the product `∏_{d=1}^{n} [d]_Q` of `Q`-integers is
-nonzero.
+On the semisimple Hecke algebra $`H_n(q)` with $`Q = q^2` the Jucys–Murphy elements act on the new
+box of a one-box branching $`\mu \subset \mu + c` by the eigenvalue
+$`Q^{\operatorname{content}(c)}`, and {name}`YoungDiagram.injOn_zpow_cellContent_iff` says that
+these eigenvalues separate the addable cells of every diagram of size less than $`n` exactly when
+$`Q^d \ne 1` for $`2 \le d \le n`. This file derives that condition from the split-semisimplicity
+criterion: over a commutative ring without zero divisors, it holds whenever $`Q \ne 1` and the
+product $`\prod_{d=1}^n [d]_Q` of $`Q`-integers is nonzero.
 
 ## Main results
 
-* `YoungDiagram.injOn_zpow_cellContent_of_prod_geom_sum_ne_zero`: without zero divisors, the
-  split-semisimplicity criterion `∏_{d=1}^{n} [d]_Q ≠ 0` together with `Q ≠ 1` makes the powers
-  `Q ^ content c` separate the addable cells of every diagram of size less than `n`.
+* {forward}`YoungDiagram.injOn_zpow_cellContent_of_prod_geom_sum_ne_zero`: without zero divisors,
+  the split-semisimplicity criterion $`\prod_{d=1}^n [d]_Q \ne 0` together with $`Q \ne 1` makes the
+  powers $`Q^{\operatorname{content}(c)}` separate the addable cells of every diagram of size less
+  than $`n`.
 
 ## References
 
-* A. Ram, *Seminormal representations of Weyl groups and Iwahori-Hecke algebras*, Proc. London
-  Math. Soc. 75 (1997), 99–133, for the Hecke eigenvalues `Q ^ content`.
+* A. Ram, _Seminormal representations of Weyl groups and Iwahori-Hecke algebras_, Proc. London
+  Math. Soc. 75 (1997), 99–133, for the Hecke eigenvalues $`Q^{\operatorname{content}}`.
 -/
 
 public section
 
 namespace YoungDiagram
 
-/-- **Split semisimplicity separates the Jucys–Murphy eigenvalues.** Over a commutative ring
-without zero divisors, if the unit `Q` is not `1` and the product `∏_{d=1}^{n} [d]_Q` of the
-`Q`-integers `[d]_Q = 1 + Q + ⋯ + Q ^ (d - 1)` is nonzero, then on every Young diagram of size
-less than `n` the powers `Q ^ content c` of distinct addable cells are distinct. -/
+/-- *Split semisimplicity separates the Jucys–Murphy eigenvalues.* Over a commutative ring without
+zero divisors, if the unit {lean}`Q` is not $`1` and the product $`\prod_{d=1}^n [d]_Q` of the
+{lean}`Q`-integers $`[d]_Q = 1 + Q + \cdots + Q^{d - 1}` is nonzero, then on every Young diagram of
+size less than {lean}`n` the powers $`Q^{\operatorname{content}(c)}` of distinct addable cells are
+distinct. -/
 theorem injOn_zpow_cellContent_of_prod_geom_sum_ne_zero {μ : YoungDiagram} {R : Type*}
     [CommRing R] [NoZeroDivisors R] {Q : Rˣ} {n : ℕ} (hQ : (Q : R) ≠ 1)
     (hprod : ∏ d ∈ Finset.Icc 1 n, ∑ i ∈ Finset.range d, (Q : R) ^ i ≠ 0) (hμ : μ.card < n) :

@@ -9,43 +9,52 @@ public import TauCeti.AlgebraicGeometry.AbelianScheme.RelativeDimension
 public import TauCeti.AlgebraicGeometry.AbelianVariety.Hom.Basic
 public import TauCeti.AlgebraicGeometry.Morphisms.Smooth.GeometricallyIntegral
 import TauCeti.AlgebraicGeometry.AbelianVariety.DimensionZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Abelian schemes over a field are abelian varieties
 
-Over `Spec K` for a field `K`, the abelian schemes of `TauCeti.AlgebraicGeometry.AbelianScheme`
-and Tau Ceti's abelian varieties `TauCeti.AlgebraicGeometry.AbelianVariety K` are the same objects.
-An abelian variety is a proper geometrically integral group scheme; it is smooth by the
-group-scheme smoothness theorem and geometrically connected because it is geometrically
-irreducible. Conversely a smooth morphism with geometrically connected fibres is geometrically
-integral (`TauCeti.AlgebraicGeometry.Smooth.geometricallyIntegral`): after base change to a field
-its local rings are regular, hence domains, and a connected locally Noetherian scheme with domain
-local rings is irreducible.
+Over $`\operatorname{Spec} K` for a field $`K`, the abelian schemes of
+{name}`TauCeti.AlgebraicGeometry.AbelianScheme` and Tau Ceti's abelian varieties
+`TauCeti.AlgebraicGeometry.AbelianVariety K` are the same objects. An abelian variety is a proper
+geometrically integral group scheme; it is smooth by the group-scheme smoothness theorem and
+geometrically connected because it is geometrically irreducible. Conversely a smooth morphism with
+geometrically connected fibres is geometrically integral
+({name}`TauCeti.AlgebraicGeometry.Smooth.geometricallyIntegral`): after base change to a field its
+local rings are regular, hence domains, and a connected locally Noetherian scheme with domain local
+rings is irreducible.
 
 ## Main declarations
 
-* `AbelianScheme.ofAbelianVariety`: an abelian variety over `K` as an abelian scheme over
-  `Spec K`.
-* `AbelianScheme.toAbelianVariety`: an abelian scheme over `Spec K` as an abelian variety.
-* `AbelianScheme.equivAbelianVariety`: the two adapters are inverse bijections; both keep the
-  underlying group scheme `toOver` and its group law.
-* `AbelianScheme.grpMk_toAbelianVariety_toOver` and
-  `AbelianVariety.grpMk_ofAbelianVariety_toOver`: the adapters preserve the bundled group objects,
-  including their units (the zero sections).
-* `AbelianScheme.ofAbelianVariety_baseChange`: the adapters commute with base change along a field
-  extension.
-* `AbelianScheme.fieldEquivalence`: the adapters extend to an equivalence between the category of
-  abelian schemes over `Spec K` and the category of abelian varieties over `K`; both categories
-  have the homomorphisms of the underlying group schemes as morphisms.
-* `AbelianVariety.isIso_toOver_hom_iff_relativeDimension_closedPoint_eq_zero`: the structure
-  morphism of an abelian variety is invertible exactly when its relative dimension at the closed
-  point of `Spec K` is zero.
-* `AbelianScheme.dim_toAbelianVariety_eq_zero_iff`: an abelian scheme over `Spec K` has dimension
-  zero as an abelian variety exactly when its relative dimension vanishes.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.ofAbelianVariety)}`AbelianScheme.ofAbelianVariety`:
+  an abelian variety over $`K` as an abelian scheme over $`\operatorname{Spec} K`.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.toAbelianVariety)}`AbelianScheme.toAbelianVariety`:
+  an abelian scheme over $`\operatorname{Spec} K` as an abelian variety.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.equivAbelianVariety)}`AbelianScheme.equivAbelianVariety`:
+  the two adapters are inverse bijections; both keep the underlying group scheme
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.AbelianScheme)}`toOver` and its group law.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.grpMk_toAbelianVariety_toOver)}`AbelianScheme.grpMk_toAbelianVariety_toOver`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.grpMk_ofAbelianVariety_toOver)}`AbelianVariety.grpMk_ofAbelianVariety_toOver`:
+  the adapters preserve the bundled group objects, including their units (the zero sections).
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.ofAbelianVariety_baseChange)}`AbelianScheme.ofAbelianVariety_baseChange`:
+  the adapters commute with base change along a field extension.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.fieldEquivalence)}`AbelianScheme.fieldEquivalence`:
+  the adapters extend to an equivalence between the category of abelian schemes over
+  $`\operatorname{Spec} K` and the category of abelian varieties over $`K`; both categories have the
+  homomorphisms of the underlying group schemes as morphisms.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianVariety.isIso_toOver_hom_iff_relativeDimension_closedPoint_eq_zero)}`AbelianVariety.isIso_toOver_hom_iff_relativeDimension_closedPoint_eq_zero`:
+  the structure morphism of an abelian variety is invertible exactly when its relative dimension at
+  the closed point of $`\operatorname{Spec} K` is zero.
+* {forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.dim_toAbelianVariety_eq_zero_iff)}`AbelianScheme.dim_toAbelianVariety_eq_zero_iff`:
+  an abelian scheme over $`\operatorname{Spec} K` has dimension zero as an abelian variety exactly
+  when its relative dimension vanishes.
 
 ## References
 
-* G. Faltings and C.-L. Chai, *Degeneration of abelian varieties*, Chapter I, §1.
+* G. Faltings and C.-L. Chai, _Degeneration of abelian varieties_, Chapter I, §1.
 -/
 
 public section
@@ -62,8 +71,8 @@ universe u
 
 variable {K : Type u} [Field K]
 
-/-- An abelian variety over `K` as an abelian scheme over `Spec K`: the same group scheme, which
-is smooth and geometrically connected. -/
+/-- An abelian variety over {lean}`K` as an abelian scheme over $`\operatorname{Spec} K`: the same
+group scheme, which is smooth and geometrically connected. -/
 @[expose] noncomputable def ofAbelianVariety (A : AbelianVariety K) :
     AbelianScheme (Spec (.of K)) where
   toOver := A.toOver
@@ -76,8 +85,9 @@ is smooth and geometrically connected. -/
 lemma ofAbelianVariety_toOver (A : AbelianVariety K) : (ofAbelianVariety A).toOver = A.toOver :=
   (rfl)
 
-/-- An abelian scheme over `Spec K` as an abelian variety over `K`: the same group scheme, which
-is geometrically integral because it is smooth with geometrically connected fibres. -/
+/-- An abelian scheme over $`\operatorname{Spec} K` as an abelian variety over {lean}`K`: the same
+group scheme, which is geometrically integral because it is smooth with geometrically connected
+fibres. -/
 @[expose] noncomputable def toAbelianVariety (A : AbelianScheme (Spec (.of K))) :
     AbelianVariety K where
   toOver := A.toOver
@@ -100,7 +110,8 @@ lemma ofAbelianVariety_toAbelianVariety (A : AbelianScheme (Spec (.of K))) :
     ofAbelianVariety A.toAbelianVariety = A :=
   (rfl)
 
-/-- Abelian schemes over `Spec K` are the same as abelian varieties over `K`. -/
+/-- Abelian schemes over $`\operatorname{Spec} K` are the same as abelian varieties over {lean}`K`.
+-/
 noncomputable def equivAbelianVariety : AbelianScheme (Spec (.of K)) ≃ AbelianVariety K where
   toFun := toAbelianVariety
   invFun := ofAbelianVariety
@@ -117,13 +128,14 @@ lemma equivAbelianVariety_symm_apply (A : AbelianVariety K) :
     equivAbelianVariety.symm A = ofAbelianVariety A :=
   (rfl)
 
-/-- The adapter `toAbelianVariety` preserves the bundled group object, including its unit. -/
+/-- The adapter {name}`toAbelianVariety` preserves the bundled group object, including its unit. -/
 @[simp]
 lemma grpMk_toAbelianVariety_toOver (A : AbelianScheme (Spec (.of K))) :
     Grp.mk A.toAbelianVariety.toOver = Grp.mk A.toOver :=
   (rfl)
 
-/-- The adapter `ofAbelianVariety` commutes with base change along a field extension `L / K`. -/
+/-- The adapter {name}`ofAbelianVariety` commutes with base change along a field extension $`L / K`.
+-/
 lemma ofAbelianVariety_baseChange (A : AbelianVariety K) (L : Type u) [Field L] [Algebra K L] :
     ofAbelianVariety (A.baseChange L) =
       (ofAbelianVariety A).baseChange (Spec.map (CommRingCat.ofHom (algebraMap K L))) :=
@@ -132,7 +144,8 @@ lemma ofAbelianVariety_baseChange (A : AbelianVariety K) (L : Type u) [Field L] 
   -- `CommGrp.toGrp` of `mapCommGrp.obj` is by definition `mapGrp.obj` of `CommGrp.toGrp`.
   ext (congrArg CommGrp.toGrp (A.commGrpMk_baseChange_toOver L))
 
-/-- The adapter `toAbelianVariety` commutes with base change along a field extension `L / K`. -/
+/-- The adapter {name}`toAbelianVariety` commutes with base change along a field extension $`L / K`.
+-/
 lemma toAbelianVariety_baseChange (A : AbelianScheme (Spec (.of K))) (L : Type u) [Field L]
     [Algebra K L] :
     (A.baseChange (Spec.map (CommRingCat.ofHom (algebraMap K L)))).toAbelianVariety =
@@ -148,8 +161,8 @@ below act as the identity on underlying morphisms. -/
 
 noncomputable section
 
-/-- The functor from abelian schemes over `Spec K` to abelian varieties over `K`, the identity on
-underlying group-scheme homomorphisms. -/
+/-- The functor from abelian schemes over $`\operatorname{Spec} K` to abelian varieties over
+{lean}`K`, the identity on underlying group-scheme homomorphisms. -/
 @[expose] def toAbelianVarietyFunctor : AbelianScheme (Spec (.of K)) ⥤ AbelianVariety K where
   obj := toAbelianVariety
   map f := AbelianVariety.Hom.mk' (toOverHom f) (one_hom f) (mul_hom f)
@@ -169,14 +182,14 @@ lemma toAbelianVarietyFunctor_obj (A : AbelianScheme (Spec (.of K))) :
     toAbelianVarietyFunctor.obj A = A.toAbelianVariety :=
   (rfl)
 
-/-- `toAbelianVarietyFunctor` does not change the underlying morphism of a homomorphism. -/
+/-- {name}`toAbelianVarietyFunctor` does not change the underlying morphism of a homomorphism. -/
 @[simp]
 lemma toOverHom_toAbelianVarietyFunctor_map {A B : AbelianScheme (Spec (.of K))} (f : A ⟶ B) :
     AbelianVariety.Hom.toOverHom (toAbelianVarietyFunctor.map f) = toOverHom f :=
   AbelianVariety.Hom.toOverHom_mk' _ _ _
 
-/-- The functor from abelian varieties over `K` to abelian schemes over `Spec K`, the identity on
-underlying group-scheme homomorphisms. -/
+/-- The functor from abelian varieties over {lean}`K` to abelian schemes over
+$`\operatorname{Spec} K`, the identity on underlying group-scheme homomorphisms. -/
 @[expose] def ofAbelianVarietyFunctor : AbelianVariety K ⥤ AbelianScheme (Spec (.of K)) where
   obj := ofAbelianVariety
   map g := homMk (AbelianVariety.Hom.toOverHom g) (AbelianVariety.Hom.one_hom g)
@@ -195,30 +208,31 @@ lemma ofAbelianVarietyFunctor_obj (A : AbelianVariety K) :
     ofAbelianVarietyFunctor.obj A = ofAbelianVariety A :=
   (rfl)
 
-/-- `ofAbelianVarietyFunctor` does not change the underlying morphism of a homomorphism. -/
+/-- {name}`ofAbelianVarietyFunctor` does not change the underlying morphism of a homomorphism. -/
 @[simp]
 lemma toOverHom_ofAbelianVarietyFunctor_map {A B : AbelianVariety K} (g : A ⟶ B) :
     toOverHom (ofAbelianVarietyFunctor.map g) = AbelianVariety.Hom.toOverHom g :=
   toOverHom_homMk _ _ _
 
-/-- `ofAbelianVarietyFunctor` undoes `toAbelianVarietyFunctor` on homomorphisms: both keep the
-underlying morphism, and the source and target objects agree by definition. -/
+/-- {name}`ofAbelianVarietyFunctor` undoes {name}`toAbelianVarietyFunctor` on homomorphisms: both
+keep the underlying morphism, and the source and target objects agree by definition. -/
 private lemma ofAbelianVarietyFunctor_map_toAbelianVarietyFunctor_map
     {A B : AbelianScheme (Spec (.of K))} (f : A ⟶ B) :
     ofAbelianVarietyFunctor.map (toAbelianVarietyFunctor.map f) = f :=
   toOverHom_injective <| (toOverHom_ofAbelianVarietyFunctor_map _).trans
     (toOverHom_toAbelianVarietyFunctor_map f)
 
-/-- `toAbelianVarietyFunctor` undoes `ofAbelianVarietyFunctor` on homomorphisms: both keep the
-underlying morphism, and the source and target objects agree by definition. -/
+/-- {name}`toAbelianVarietyFunctor` undoes {name}`ofAbelianVarietyFunctor` on homomorphisms: both
+keep the underlying morphism, and the source and target objects agree by definition. -/
 private lemma toAbelianVarietyFunctor_map_ofAbelianVarietyFunctor_map {A B : AbelianVariety K}
     (g : A ⟶ B) : toAbelianVarietyFunctor.map (ofAbelianVarietyFunctor.map g) = g :=
   AbelianVariety.Hom.toOverHom_injective <| (toOverHom_toAbelianVarietyFunctor_map _).trans
     (toOverHom_ofAbelianVarietyFunctor_map g)
 
-/-- **Field boundary of abelian schemes.** Over `Spec K` the adapters `toAbelianVariety` and
-`ofAbelianVariety` form an equivalence between the category of abelian schemes over `Spec K` and
-the category of abelian varieties over `K`, each with group-scheme homomorphisms as morphisms. -/
+/-- *Field boundary of abelian schemes.* Over $`\operatorname{Spec} K` the adapters
+{name}`toAbelianVariety` and {name}`ofAbelianVariety` form an equivalence between the category of
+abelian schemes over $`\operatorname{Spec} K` and the category of abelian varieties over {lean}`K`,
+each with group-scheme homomorphisms as morphisms. -/
 def fieldEquivalence : AbelianScheme (Spec (.of K)) ≌ AbelianVariety K where
   functor := toAbelianVarietyFunctor
   inverse := ofAbelianVarietyFunctor
@@ -248,15 +262,16 @@ namespace AbelianVariety
 
 variable {K : Type u} [Field K]
 
-/-- The adapter `AbelianScheme.ofAbelianVariety` preserves the bundled group object, including
+/-- The adapter {name}`AbelianScheme.ofAbelianVariety` preserves the bundled group object, including
 its unit. -/
 @[simp]
 lemma grpMk_ofAbelianVariety_toOver (A : AbelianVariety K) :
     Grp.mk (AbelianScheme.ofAbelianVariety A).toOver = Grp.mk A.toOver :=
   (rfl)
 
-/-- The structure morphism of an abelian variety `A` is an isomorphism exactly when the
-relative dimension of its associated abelian scheme at the closed point of `Spec K` is zero. -/
+/-- The structure morphism of an abelian variety {lean}`A` is an isomorphism exactly when the
+relative dimension of its associated abelian scheme at the closed point of $`\operatorname{Spec} K`
+is zero. -/
 lemma isIso_toOver_hom_iff_relativeDimension_closedPoint_eq_zero (A : AbelianVariety K) :
     IsIso A.toOver.hom ↔
       (AbelianScheme.ofAbelianVariety A).relativeDimension (IsLocalRing.closedPoint K) = 0 := by

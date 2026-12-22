@@ -8,26 +8,28 @@ module
 public import TauCeti.Algebra.TemperleyLieb.JonesWenzl
 public import TauCeti.Algebra.TemperleyLieb.NormalForm
 
+set_option doc.verso true
+
 /-!
 # The single-clasp recursion
 
-The linear Jones–Wenzl recursion expands `f_(n+2)` as the included `f_(n+1)` multiplied by
-the sum of `1` and weighted descending generator words `e_n … e_i`
-(`TauCeti.TemperleyLieb.descBlock`). Thus every summand contains only one copy of the smaller
+The linear Jones–Wenzl recursion expands $`f_{n+2}` as the included $`f_{n+1}` multiplied by
+the sum of $`1` and weighted descending generator words $`e_n \ldots e_i`
+({name}`TauCeti.TemperleyLieb.descBlock`). Thus every summand contains only one copy of the smaller
 projection, in contrast to Wenzl's quadratic recursion. This is the form used to compute
 coefficients by removing one cap at a time.
 
-The coefficients are `(-1)^(n+1-i) [i+1] / [n+2]`, with zero-based generator indices.
-Division means `Ring.inverse`. Only `[1], …, [n+1]` need to be units for the identity;
+The coefficients are $`(-1)^{n+1-i} [i+1] / [n+2]`, with zero-based generator indices.
+Division means {name}`Ring.inverse`. Only $`[1], \ldots, [n+1]` need to be units for the identity;
 the last denominator is not cancelled in its proof. When it is a unit as well, the
 resulting element has the usual Jones–Wenzl projection properties.
 
 ## References
 
-* S. Morrison, *A formula for the Jones–Wenzl projections*, arXiv:1503.00384,
-  Proposition 3.3. Morrison uses loop value `-[2]`, whereas our generators satisfy
-  `e_i² = δ e_i` with `δ = [2]`. Replacing his quantum integer `[k]` by
-  `(-1)^(k+1) [k]` gives the alternating signs in the formula here.
+* S. Morrison, _A formula for the Jones–Wenzl projections_, arXiv:1503.00384,
+  Proposition 3.3. Morrison uses loop value $`-[2]`, whereas our generators satisfy
+  $`e_i^2 = \delta e_i` with $`\delta = [2]`. Replacing his quantum integer $`[k]` by
+  $`(-1)^{k+1} [k]` gives the alternating signs in the formula here.
 -/
 
 public section
@@ -110,9 +112,9 @@ private theorem jonesWenzl_add_two_eq_add_smul_aux :
     rw [hcoeff]
     module
 
-/-- **The single-clasp recursion:** the next Jones–Wenzl element is the included smaller
-element multiplied by the sum of `1` and weighted once-capped descending words. Only the quantum
-integers through `[n + 1]` need to be units; division by `[n + 2]` is `Ring.inverse`. -/
+/-- *The single-clasp recursion:* the next Jones–Wenzl element is the included smaller
+element multiplied by the sum of $`1` and weighted once-capped descending words. Only the quantum
+integers through $`[n + 1]` need to be units; division by $`[n + 2]` is {name}`Ring.inverse`. -/
 theorem jonesWenzl_add_two_eq_strandIncl_mul (n : ℕ)
     (h : ∀ k ∈ Finset.Icc 1 (n + 1), IsUnit (qInt R δ k)) :
     jonesWenzl δ (n + 2) = strandIncl (jonesWenzl δ (n + 1)) *

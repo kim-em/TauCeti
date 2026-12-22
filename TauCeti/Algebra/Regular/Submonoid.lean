@@ -10,19 +10,22 @@ public import Mathlib.Algebra.Ring.NonZeroDivisors
 import Mathlib.Algebra.Group.Equiv.Opposite
 import Mathlib.Algebra.Regular.Opposite
 import TauCeti.Algebra.Regular.SMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The submonoid of regular elements
 
 An element of a monoid is regular when multiplication by it, on either side, is injective. The
-regular elements form the submonoid `TauCeti.regulars M`. Localizing a commutative semiring at
-it gives its total quotient semiring.
+regular elements form the submonoid {forward}`TauCeti.regulars` of $`M`. Localizing a commutative
+semiring at it gives its total quotient semiring.
 
-Every regular element of a monoid with zero is a non-zero-divisor, and in a ring the two
-notions agree (`TauCeti.regulars_eq_nonZeroDivisors`). In a semiring they can differ, which is
-why localizations of semirings use regular elements. In a nontrivial monoid with zero whose
-multiplication cancels nonzero elements, such as a semiring domain, the regular elements are
-exactly the nonzero ones.
+Every regular element of a monoid with zero is a non-zero-divisor, and in a ring the two notions
+agree ({forward}`TauCeti.regulars_eq_nonZeroDivisors`). In a semiring they can differ, which is why
+localizations of semirings use regular elements. In a nontrivial monoid with zero whose
+multiplication cancels nonzero elements, such as a semiring domain, the regular elements are exactly
+the nonzero ones.
 
 The name follows the terminology proposed in Mathlib issue 22997, on non-zero-divisors, regular
 elements and localization.
@@ -34,8 +37,8 @@ open scoped nonZeroDivisors
 
 namespace TauCeti
 
-/-- The submonoid of regular elements of a monoid: those `a` for which both `(a * ·)` and
-`(· * a)` are injective. -/
+/-- The submonoid of regular elements of a monoid: those $`a` for which both $`(a \cdot \cdot)` and
+$`(\cdot \cdot a)` are injective. -/
 def regulars (M : Type*) [Monoid M] : Submonoid M where
   carrier := {a | IsRegular a}
   one_mem' := isRegular_one

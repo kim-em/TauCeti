@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Polynomial.Sturm.Sequence
 public import TauCeti.Algebra.Polynomial.ExtendedEuclid
 import TauCeti.Algebra.Polynomial.FieldDivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Entries of a Sturm sequence
 
@@ -18,10 +21,11 @@ decrease. These facts let results about one Euclidean step be propagated along t
 sequence.
 
 The Sturm sequence is the Euclidean remainder sequence with signs
-(`Polynomial.IsXgcdLength.sturmSeq_eq`): if `ℓ` is the length of the Euclidean remainder sequence
-`r₀ = f, r₁ = g, rᵢ₊₂ = rᵢ % rᵢ₊₁` (`Polynomial.IsXgcdLength f g ℓ`), then `sturmSeq f g` consists
-of exactly the signed remainders `(-1) ^ ⌊i / 2⌋ rᵢ` at the indices `0 ≤ i ≤ ℓ`, so it stops
-before the first zero remainder.
+({forward}`Polynomial.IsXgcdLength.sturmSeq_eq`): if $`\mathcal{l}` is the length of the Euclidean
+remainder sequence $`r_0 = f,\ r_1 = g,\ r_{i+2} = r_i \bmod r_{i+1}`
+({name}`Polynomial.IsXgcdLength` of $`f`, $`g` and $`ℓ`), then $`\operatorname{sturmSeq}(f, g)`
+consists of exactly the signed remainders $`(-1)^{\lfloor i / 2 \rfloor} r_i` at the indices
+$`0 \le i \le \mathcal{l}`, so it stops before the first zero remainder.
 -/
 
 public section
@@ -134,9 +138,10 @@ theorem natDegree_le_of_mem_sturmSeq {p q s : K[X]} (hs : s ∈ sturmSeq p q)
       · simp [hq0] at hs
       · exact (ih hs (natDegree_le_natDegree (degree_mod_lt _ hq0).le)).trans hq
 
-/-! ### The Euclidean remainder sequence with signs -/
+/-! ## The Euclidean remainder sequence with signs -/
 
-/-- The tail of the Sturm sequence from the signed remainders `±rᵢ, ±rᵢ₊₁` on, for `i ≤ ℓ`. -/
+/-- The tail of the Sturm sequence from the signed remainders $`\pm r_i, \pm r_{i+1}` on, for
+$`i \le \mathcal{l}`. -/
 private theorem IsXgcdLength.sturmSeq_eq_map_range' {f g : K[X]} {ℓ : ℕ}
     (h : IsXgcdLength f g ℓ) (n i : ℕ) (hi : i + n = ℓ) :
     sturmSeq ((-1) ^ (i / 2) * xgcdRemainder f g i)
@@ -164,9 +169,10 @@ private theorem IsXgcdLength.sturmSeq_eq_map_range' {f g : K[X]} {ℓ : ℕ}
     simp only [hC, hmod]
     simp only [hsign, pow_succ, mul_neg_one, map_neg, neg_mul]
 
-/-- **Signed remainders.** If `ℓ` is the length of the Euclidean remainder sequence of `f` and
-`g`, the Sturm sequence `sturmSeq f g` is the list of the signed remainders `(-1) ^ ⌊i / 2⌋ rᵢ` for
-`0 ≤ i ≤ ℓ`, with the signs `+, +, -, -, +, +, …`. It ends at the last nonzero remainder `r_ℓ`. -/
+/-- *Signed remainders.* If {lean}`ℓ` is the length of the Euclidean remainder sequence of {lean}`f`
+and {lean}`g`, the Sturm sequence {lean}`sturmSeq f g` is the list of the signed remainders
+$`(-1)^{\lfloor i / 2 \rfloor} r_i` for $`0 \le i \le \mathcal{l}`, with the signs
+$`+, +, -, -, +, +, \ldots`. It ends at the last nonzero remainder $`r_{\mathcal{l}}`. -/
 theorem IsXgcdLength.sturmSeq_eq {f g : K[X]} {ℓ : ℕ} (h : IsXgcdLength f g ℓ) :
     sturmSeq f g = (List.range (ℓ + 1)).map fun i => (-1) ^ (i / 2) * xgcdRemainder f g i := by
   simpa [List.range_eq_range'] using h.sturmSeq_eq_map_range' ℓ 0 (zero_add ℓ)

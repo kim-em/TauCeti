@@ -8,13 +8,15 @@ module
 public import TauCeti.Algebra.SkewMonoidAlgebra.Laurent.Basic
 public import TauCeti.Algebra.SkewMonoidAlgebra.Reversal
 
+set_option doc.verso true
+
 /-!
 # Reversal of skew Laurent operators
 
-Inverting the generator of the coefficient action identifies the two skew Laurent operator
-semirings by negating all exponents. The equivalence `SkewMonoidAlgebra.invReverse`
-sends the original shift `shiftUnit R` to the inverse shift for the reversed action.
-Its coefficient formula lets one reflect the Newton polygon of an operator.
+Inverting the generator of the coefficient action identifies the two skew Laurent operator semirings
+by negating all exponents. The equivalence {name}`SkewMonoidAlgebra.invReverse` sends the original
+shift $`\operatorname{shiftUnit}(R)` to the inverse shift for the reversed action. Its coefficient
+formula lets one reflect the Newton polygon of an operator.
 -/
 
 public noncomputable section

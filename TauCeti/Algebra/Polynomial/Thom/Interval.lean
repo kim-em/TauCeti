@@ -10,23 +10,27 @@ public import TauCeti.Algebra.Polynomial.Thom.Basic
 import TauCeti.Algebra.Polynomial.Derivative
 import TauCeti.Algebra.Polynomial.RealClosed.Sign
 import TauCeti.FieldTheory.RealClosure.AbstractRolle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Thom's lemma: sign conditions on all derivatives are empty, a point, or an open interval
 
-Over a real closed ordered field, fix signs for every formal derivative of a polynomial `p`,
-including `p` itself. The set of points realizing these signs is empty, a single point, or an
-open interval whose endpoints are points of the field or infinite
-(`Polynomial.preimage_derivativeSign_subsingleton_or_eq_Ioo`). The finite Thom sign conditions,
-on the derivatives of orders `1, …, natDegree p`, have the same shape
-(`Polynomial.preimage_thomEncoding_subsingleton_or_eq_Ioo`).
+Over a real closed ordered field, fix signs for every formal derivative of a polynomial $`p`,
+including $`p` itself. The set of points realizing these signs is empty, a single point, or an open
+interval whose endpoints are points of the field or infinite
+({forward}`Polynomial.preimage_derivativeSign_subsingleton_or_eq_Ioo`). The finite Thom sign
+conditions, on the derivatives of orders $`1, \ldots, \operatorname{natDegree}(p)`, have the same
+shape ({forward}`Polynomial.preimage_thomEncoding_subsingleton_or_eq_Ioo`).
 
-`Polynomial.ordConnected_preimage_derivativeSign` already shows that these sets are
-order-convex. Over a non-Archimedean real closed field an order-convex set need not have
-endpoints in the field, so the existence of the endpoints is the additional content here: when
-the condition is realized at two points, the realizing set is a whole open interval, whose
-endpoints the theorems provide. Endpoints are written in `WithBot R` and `WithTop R`, so that
-`⊥` and `⊤` stand for the two infinities. No assumption on `p` is needed: the zero polynomial
-realizes only the zero condition, on the whole line.
+{name}`Polynomial.ordConnected_preimage_derivativeSign` already shows that these sets are
+order-convex. Over a non-Archimedean real closed field an order-convex set need not have endpoints
+in the field, so the existence of the endpoints is the additional content here: when the condition
+is realized at two points, the realizing set is a whole open interval, whose endpoints the theorems
+provide. Endpoints are written in {forward_lean}`WithBot R` and {forward_lean}`WithTop R`, so that
+{forward_lean}`(⊥ : WithBot R)` and {forward_lean}`(⊤ : WithTop R)` stand for the two infinities. No
+assumption on $`p` is needed: the zero polynomial realizes only the zero condition, on the whole
+line.
 
 ## References
 
@@ -45,8 +49,8 @@ namespace Polynomial
 
 variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R] [IsRealClosed R]
 
-/-- If no nonzero derivative of `p`, of any order, has a root between `a` and `b`, then every
-derivative of `p` has the same sign at `a` as at `b`. -/
+/-- If no nonzero derivative of {lean}`p`, of any order, has a root between {lean}`a` and {lean}`b`,
+then every derivative of {lean}`p` has the same sign at {lean}`a` as at {lean}`b`. -/
 theorem derivativeSign_eq_of_forall_eval_ne_zero (p : R[X]) {a b : R}
     (h : ∀ z ∈ uIcc a b, ∀ k, derivative^[k] p ≠ 0 → (derivative^[k] p).eval z ≠ 0) :
     derivativeSign p a = derivativeSign p b := by
@@ -56,9 +60,10 @@ theorem derivativeSign_eq_of_forall_eval_ne_zero (p : R[X]) {a b : R}
   · simp [hk]
   exact sign_eval_eq_of_forall_mem_uIcc _ fun z hz ↦ h z hz k hk
 
-/-- **Thom's lemma.** For any signs `σ k` prescribed for the derivatives of every order of `p`,
-including order zero, the set of points where `p` realizes them is empty, a single point, or an
-open interval with endpoints `a ∈ WithBot R` and `b ∈ WithTop R`. -/
+/-- *Thom's lemma.* For any signs $`\sigma k` prescribed for the derivatives of every order of
+{lean}`p`, including order zero, the set of points where {lean}`p` realizes them is empty, a single
+point, or an open interval with endpoints $`a` in {lean}`WithBot R` and $`b` in {lean}`WithTop R`.
+-/
 theorem preimage_derivativeSign_subsingleton_or_eq_Ioo (p : R[X]) (σ : ℕ → SignType) :
     (derivativeSign p ⁻¹' {σ}).Subsingleton ∨
       ∃ (a : WithBot R) (b : WithTop R), derivativeSign p ⁻¹' {σ} = {x : R | a < x ∧ x < b} := by
@@ -89,9 +94,10 @@ theorem preimage_derivativeSign_subsingleton_or_eq_Ioo (p : R[X]) (σ : ℕ → 
   · exact (mem_uIcc.1 hz).elim (fun h ↦ h.1.not_gt (hlo z hzZ hzx)) fun h ↦ h.1.not_gt hzx
   · exact (mem_uIcc.1 hz).elim (fun h ↦ h.2.not_gt hxz) fun h ↦ h.2.not_gt (hhi z hzZ hxz)
 
-/-- **Thom's lemma for finite Thom encodings.** For any signs `τ` prescribed for the
-derivatives of orders `1, …, natDegree p`, the set of points where `p` realizes them is empty,
-a single point, or an open interval with endpoints `a ∈ WithBot R` and `b ∈ WithTop R`. -/
+/-- *Thom's lemma for finite Thom encodings.* For any signs {lean}`τ` prescribed for the derivatives
+of orders $`1, \ldots, \operatorname{natDegree}(p)`, the set of points where {lean}`p` realizes them
+is empty, a single point, or an open interval with endpoints $`a` in {lean}`WithBot R` and $`b` in
+{lean}`WithTop R`. -/
 theorem preimage_thomEncoding_subsingleton_or_eq_Ioo (p : R[X])
     (τ : Fin p.natDegree → SignType) :
     (thomEncoding p ⁻¹' {τ}).Subsingleton ∨

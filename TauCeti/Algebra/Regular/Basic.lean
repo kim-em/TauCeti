@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Divisibility.Basic
 public import Mathlib.Algebra.Regular.Basic
 
+set_option doc.verso true
+
 /-!
 # Regular elements and divisibility
 

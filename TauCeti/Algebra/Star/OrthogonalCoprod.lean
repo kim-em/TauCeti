@@ -6,24 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Star.StarAlgHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coproducts of orthogonal non-unital ⋆-algebra homomorphisms
 
-Two non-unital ⋆-algebra homomorphisms `φ : A → B` and `ψ : A' → B` are orthogonal when
-`φ a * ψ b = 0` for all `a, b`. Since they preserve the star, this forces `ψ b * φ a = 0` as well,
-so `(a, b) ↦ φ a + ψ b` is multiplicative: it is a non-unital ⋆-algebra homomorphism `A × A' → B`,
-which restricts to `φ` and `ψ` on the two factors.
+Two non-unital ⋆-algebra homomorphisms $`\varphi : A \to B` and $`\psi : A' \to B` are orthogonal
+when $`\varphi(a) \cdot \psi(b) = 0` for all $`a, b`. Since they preserve the star, this forces
+$`\psi(b) \cdot \varphi(a) = 0` as well, so $`(a, b) \mapsto \varphi a + \psi b` is multiplicative:
+it is a non-unital ⋆-algebra homomorphism $`A \times A' \to B`, which restricts to $`\varphi` and
+$`\psi` on the two factors.
 
 ## Main definitions
 
-* `NonUnitalStarAlgHom.orthogonalCoprod φ ψ h`: the homomorphism `(a, b) ↦ φ a + ψ b` on `A × A'`.
+* {forward}`NonUnitalStarAlgHom.orthogonalCoprod` applied to φ, ψ and h: the homomorphism
+  $`(a, b) \mapsto \varphi a + \psi b` on $`A \times A'`.
 
 ## Main statements
 
-* `NonUnitalStarAlgHom.mul_eq_zero_swap`: orthogonality is symmetric.
-* `NonUnitalStarAlgHom.orthogonalCoprod_comp_inl`, `NonUnitalStarAlgHom.orthogonalCoprod_comp_inr`:
-  the orthogonal coproduct restricts to `φ` and `ψ` on the factors.
+* {forward}`NonUnitalStarAlgHom.mul_eq_zero_swap`: orthogonality is symmetric.
+* {forward}`NonUnitalStarAlgHom.orthogonalCoprod_comp_inl`,
+  {forward}`NonUnitalStarAlgHom.orthogonalCoprod_comp_inr`: the orthogonal coproduct restricts to
+  $`\varphi` and $`\psi` on the factors.
 -/
 
 public section
@@ -38,14 +44,14 @@ section Star
 
 variable [Star A] [Star A']
 
-/-- If `φ a * ψ b = 0` for all `a, b`, then also `ψ b * φ a = 0`. -/
+/-- If {lean}`φ a * ψ b = 0` for all $`a, b`, then also {lean}`ψ b * φ a = 0`. -/
 theorem mul_eq_zero_swap {φ : A →⋆ₙₐ[R] B} {ψ : A' →⋆ₙₐ[R] B} (hφψ : ∀ a b, φ a * ψ b = 0)
     (a : A) (b : A') :
     ψ b * φ a = 0 :=
   star_eq_zero.mp <| by rw [star_mul, ← map_star, ← map_star, hφψ]
 
-/-- The non-unital ⋆-algebra homomorphism `(a, b) ↦ φ a + ψ b` of `A × A'`, for `φ` and `ψ` with
-`φ a * ψ b = 0` for all `a, b`. -/
+/-- The non-unital ⋆-algebra homomorphism $`(a, b) \mapsto \varphi a + \psi b` of $`A \times A'`,
+for {lean}`φ` and {lean}`ψ` with $`\varphi(a) \cdot \psi(b) = 0` for all $`a, b`. -/
 def orthogonalCoprod (φ : A →⋆ₙₐ[R] B) (ψ : A' →⋆ₙₐ[R] B) (hφψ : ∀ a b, φ a * ψ b = 0) :
     A × A' →⋆ₙₐ[R] B where
   toFun p := φ p.1 + ψ p.2
@@ -71,14 +77,16 @@ section InlInr
 
 variable [StarAddMonoid A] [StarAddMonoid A']
 
-/-- The orthogonal coproduct of `φ` and `ψ` restricts to `φ` on the first factor. -/
+/-- The orthogonal coproduct of {lean}`φ` and {lean}`ψ` restricts to {lean}`φ` on the first factor.
+-/
 @[simp]
 theorem orthogonalCoprod_comp_inl (φ : A →⋆ₙₐ[R] B) (ψ : A' →⋆ₙₐ[R] B)
     (hφψ : ∀ a b, φ a * ψ b = 0) : (orthogonalCoprod φ ψ hφψ).comp (inl R A A') = φ := by
   ext
   simp
 
-/-- The orthogonal coproduct of `φ` and `ψ` restricts to `ψ` on the second factor. -/
+/-- The orthogonal coproduct of {lean}`φ` and {lean}`ψ` restricts to {lean}`ψ` on the second factor.
+-/
 @[simp]
 theorem orthogonalCoprod_comp_inr (φ : A →⋆ₙₐ[R] B) (ψ : A' →⋆ₙₐ[R] B)
     (hφψ : ∀ a b, φ a * ψ b = 0) : (orthogonalCoprod φ ψ hφψ).comp (inr R A A') = ψ := by

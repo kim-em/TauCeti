@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Vertex.Module.Hom
 public import TauCeti.Algebra.Vertex.Module.Restrict
 
+set_option doc.verso true
+
 /-!
 # Vacuum generation of the adjoint weak module
 
@@ -16,7 +18,7 @@ from the adjoint weak module is determined by its vacuum value, and a stable sub
 of the adjoint action containing the vacuum is the whole state space.
 
 The stable-submodule proof adapts `VOA.LogTensor.generates_adjoint_vacuum` from
-`VOA/Modules/LogTensorUnit.lean` in Leonardo Rastelli and Fedor K. Popov's Lean_VOA, at
+`VOA/Modules/LogTensorUnit.lean` in Leonardo Rastelli and Fedor K. Popov's Lean\_VOA, at
 faedf8eb9e3fe275d3ac09e645aac694e496e965. That lemma supplies the generation step for its
 logarithmic tensor unit. The evaluation results are consequences of the source creation law
 `VOA.PreVertexAlgebra.smul_vacuum_neg_one` in `VOA/Core/VertexAlgebra.lean` and the

@@ -8,31 +8,40 @@ module
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Basis
 public import TauCeti.Algebra.TypeAHeckeAlgebra.MarkovTrace
 public import TauCeti.RingTheory.TraceFunctional.Radical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite trace radicals of Hecke traces
 
-Restrict a tracial functional on the infinite Hecke algebra to the independently presented
-finite algebra through `TypeAHeckeAlgebra.toInfinite`. Its multiplication pairing has a two-sided
-radical `finiteRadical`. Membership can be checked against the standard basis `T_w`
-(`TypeAHeckeAlgebra.basisTw`). The quotient functional `finiteQuotientTrace` is tracial and
-algebraically nondegenerate, and is normalized for a Markov trace; this makes no positivity
-assertion.
+Restrict a tracial functional on the infinite Hecke algebra to the independently presented finite
+algebra through {name (full := TauCeti.TypeAHeckeAlgebra.toInfinite)}`TypeAHeckeAlgebra.toInfinite`.
+Its multiplication pairing has a two-sided radical
+{forward (full := TauCeti.InfiniteTypeAHeckeAlgebra.finiteRadical)}`finiteRadical`. Membership can
+be checked against the standard basis $`T_w`
+({name (full := TauCeti.TypeAHeckeAlgebra.basisTw)}`TypeAHeckeAlgebra.basisTw`). The quotient
+functional
+{forward (full := TauCeti.InfiniteTypeAHeckeAlgebra.finiteQuotientTrace)}`finiteQuotientTrace` is
+tracial and algebraically nondegenerate, and is normalized for a Markov trace; this makes no
+positivity assertion.
 
-Under a tower map, the preimage of the later radical is contained in the earlier radical.
-Trace compatibility alone gives only this inclusion. For a Markov trace the two radicals
-correspond exactly: an element of the finite radical pairs to zero with the whole infinite
-algebra (`IsMarkovTrace.finiteRadical_eq_comap_traceRadical`), because the Markov rule
-`τ (x * (a * T n * b)) = z * τ (x * (a * b))` propagates the vanishing along the decomposition
-`Hₙ₊₂ = Hₙ₊₁ + Hₙ₊₁ Tₙ Hₙ₊₁`. Hence the finite radical is the preimage of the next one
-(`IsMarkovTrace.comap_finiteRadical_strandIncl`), and the tower maps descend to injective
-algebra maps of the quotients (`finiteQuotientStrandIncl`) compatible with the quotient traces.
-At the two scalar-character parameters, the finite radicals are exactly the kernels of the
-corresponding characters.
+Under a tower map, the preimage of the later radical is contained in the earlier radical. Trace
+compatibility alone gives only this inclusion. For a Markov trace the two radicals correspond
+exactly: an element of the finite radical pairs to zero with the whole infinite algebra
+({forward (full := TauCeti.InfiniteTypeAHeckeAlgebra.IsMarkovTrace.finiteRadical_eq_comap_traceRadical)}`IsMarkovTrace.finiteRadical_eq_comap_traceRadical`),
+because the Markov rule $`\tau(x \cdot (a \cdot T(n) \cdot b)) = z \cdot \tau(x \cdot (a \cdot b))`
+propagates the vanishing along the decomposition $`H_{n+2} = H_{n+1} + H_{n+1} T_n H_{n+1}`. Hence
+the finite radical is the preimage of the next one
+({forward (full := TauCeti.InfiniteTypeAHeckeAlgebra.IsMarkovTrace.comap_finiteRadical_strandIncl)}`IsMarkovTrace.comap_finiteRadical_strandIncl`),
+and the tower maps descend to injective algebra maps of the quotients
+({forward (full := TauCeti.InfiniteTypeAHeckeAlgebra.finiteQuotientStrandIncl)}`finiteQuotientStrandIncl`)
+compatible with the quotient traces. At the two scalar-character parameters, the finite radicals are
+exactly the kernels of the corresponding characters.
 
 ## References
 
-* V. F. R. Jones, *Hecke algebra representations of braid groups and link polynomials*,
+* V. F. R. Jones, _Hecke algebra representations of braid groups and link polynomials_,
   Ann. of Math. 126 (1987), 335–388, Section 5.
 -/
 
@@ -45,7 +54,7 @@ open TypeAHeckeAlgebra
 variable {R : Type*} [CommRing R] {q : Rˣ} {z : R}
   {τ : InfiniteTypeAHeckeAlgebra R q →ₗ[R] R}
 
-/-- The two-sided trace radical on the finite `n`-strand presentation. -/
+/-- The two-sided trace radical on the finite {lean}`n`-strand presentation. -/
 def finiteRadical (hτ : ∀ x y, τ (x * y) = τ (y * x)) (n : ℕ) :
     Ideal (TypeAHeckeAlgebra R q n) :=
   (τ ∘ₗ (toInfinite R q n).toLinearMap).traceRadical
@@ -69,7 +78,7 @@ instance (hτ : ∀ x y, τ (x * y) = τ (y * x)) (n : ℕ) :
     (finiteRadical hτ n).IsTwoSided :=
   inferInstanceAs ((τ ∘ₗ (toInfinite R q n).toLinearMap).traceRadical _).IsTwoSided
 
-/-- It suffices to test the finite trace pairing on the standard basis `T_w`. -/
+/-- It suffices to test the finite trace pairing on the standard basis $`T_w`. -/
 theorem mem_finiteRadical_iff_Tw (hτ : ∀ x y, τ (x * y) = τ (y * x)) {n : ℕ}
     {W : Type*} [Group W] (cs : CoxeterSystem (CoxeterMatrix.A (n - 1)) W)
     {x : TypeAHeckeAlgebra R q n} :
@@ -130,8 +139,8 @@ theorem finiteQuotientTrace_nondegenerate (hτ : ∀ x y, τ (x * y) = τ (y * x
   exact (τ ∘ₗ (toInfinite R q n).toLinearMap).quotientTrace_nondegenerate
     (τ.comp_algHom_mul_comm hτ (toInfinite R q n)) x hx
 
-/-- For a Markov trace, an element of the stage of the first `n` strands that pairs to zero with
-that stage lies in the trace radical: it pairs to zero with the whole infinite algebra. -/
+/-- For a Markov trace, an element of the stage of the first {lean}`n` strands that pairs to zero
+with that stage lies in the trace radical: it pairs to zero with the whole infinite algebra. -/
 theorem IsMarkovTrace.mem_traceRadical_of_mem_stage (hτ : IsMarkovTrace z τ) {n : ℕ}
     {x : InfiniteTypeAHeckeAlgebra R q} (hx : x ∈ stage R q n)
     (h : ∀ y ∈ stage R q n, τ (x * y) = 0) : x ∈ τ.traceRadical hτ.map_mul_comm := by
@@ -155,7 +164,7 @@ theorem IsMarkovTrace.mem_traceRadical_of_mem_stage (hτ : IsMarkovTrace z τ) {
   exact key (max n m) (le_max_left n m) y (stage_mono (le_max_right n m) hy)
 
 /-- For a Markov trace, the finite radical is the preimage of the trace radical of the infinite
-algebra. For an arbitrary tracial functional only the inclusion `⊇` holds. -/
+algebra. For an arbitrary tracial functional only the inclusion $`\supseteq` holds. -/
 theorem IsMarkovTrace.finiteRadical_eq_comap_traceRadical (hτ : IsMarkovTrace z τ) (n : ℕ) :
     finiteRadical hτ.map_mul_comm n =
       Ideal.comap (toInfinite R q n) (τ.traceRadical hτ.map_mul_comm) := by
@@ -181,14 +190,14 @@ theorem IsMarkovTrace.comap_finiteRadical_strandIncl (hτ : IsMarkovTrace z τ) 
     RingHom.coe_coe, toInfinite_strandIncl]
 
 /-- For a Markov trace, the tower map descends to an algebra map of the finite trace-radical
-quotients. It is injective (`finiteQuotientStrandIncl_injective`) and preserves the quotient
-traces (`finiteQuotientTrace_finiteQuotientStrandIncl`). -/
+quotients. It is injective ({forward}`finiteQuotientStrandIncl_injective`) and preserves the
+quotient traces ({forward}`finiteQuotientTrace_finiteQuotientStrandIncl`). -/
 def finiteQuotientStrandIncl (hτ : IsMarkovTrace z τ) (n : ℕ) :
     TypeAHeckeAlgebra R q n ⧸ finiteRadical hτ.map_mul_comm n →ₐ[R]
       TypeAHeckeAlgebra R q (n + 1) ⧸ finiteRadical hτ.map_mul_comm (n + 1) :=
   Ideal.quotientMapₐ _ (strandIncl R q n) (hτ.comap_finiteRadical_strandIncl n).ge
 
-/-- The descended tower map sends the class of `x` to the class of its image under the tower
+/-- The descended tower map sends the class of {lean}`x` to the class of its image under the tower
 map. -/
 @[simp]
 theorem finiteQuotientStrandIncl_mk (hτ : IsMarkovTrace z τ) (n : ℕ)

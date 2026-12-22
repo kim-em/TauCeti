@@ -8,6 +8,8 @@ module
 public import Mathlib.GroupTheory.OrderOfElement
 public import TauCeti.LinearAlgebra.BilinearForm.Flip
 
+set_option doc.verso true
+
 /-!
 # Central exponents for a bilinear twist
 
@@ -17,7 +19,7 @@ alternating integral form it is the radical when the parameter square has infini
 
 ## Reference
 
-* A. Berenstein and A. Zelevinsky, *Quantum cluster algebras*, Proposition 11.2.
+* A. Berenstein and A. Zelevinsky, _Quantum cluster algebras_, Proposition 11.2.
 -/
 
 public section

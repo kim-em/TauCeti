@@ -11,52 +11,59 @@ import TauCeti.Algebra.BrauerGroup.Splitting
 import TauCeti.Algebra.CrossedProduct.Cyclic
 import TauCeti.Algebra.SymbolAlgebra.Split
 import TauCeti.FieldTheory.Kummer.Cyclic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclic algebras as crossed products
 
-Let `L` be a commutative `K`-algebra, and let `s ∈ L` and an automorphism `g` of `L/K` satisfy
-`s ^ d = c` and `g s = ζ s` for some `c, ζ ∈ K`. If `z` is a `2`-cocycle of `Aut_K(L)` whose
-crossed product `(L, Aut_K(L), z)` has `u_g ^ d = b` for some `b ∈ K`, then `s` and `u_g` satisfy
-`s ^ d = c`, `u_g ^ d = b` and `u_g s = g(s) u_g = ζ s u_g`, the relations of the symbol algebra
-`(c, b)_ζ`. So `x ↦ s`, `y ↦ u_g` defines an algebra map `(c, b)_ζ → (L, Aut_K(L), z)`
-(`TauCeti.SymbolAlgebra.toCrossedProduct`).
+Let $`L` be a commutative $`K`-algebra, and let $`s \in L` and an automorphism $`g` of $`L/K`
+satisfy $`s^d = c` and $`g s = \zeta s` for some $`c, \zeta \in K`. If $`z` is a $`2`-cocycle of
+$`\operatorname{Aut}_K(L)` whose crossed product $`(L, \operatorname{Aut}_K(L), z)` has $`u_g^d = b`
+for some $`b \in K`, then $`s` and $`u_g` satisfy $`s^d = c`, $`u_g^d = b` and
+$`u_g s = g(s) u_g = \zeta s u_g`, the relations of the symbol algebra $`(c, b)_{\zeta}`. So
+$`x \mapsto s`, $`y \mapsto u_g` defines an algebra map
+$`(c, b)_{\zeta} \to (L, \operatorname{Aut}_K(L), z)`
+({forward}`TauCeti.SymbolAlgebra.toCrossedProduct`).
 
-Now let `L/K` be a field extension of degree `d > 0`, let `ζ ∈ K` be a primitive `d`-th root of
-unity, and let `c ≠ 0`. Then `L/K` is finite, and Galois (`TauCeti.isGalois_of_apply_eq_mul`),
-`b ≠ 0` because `u_g` is invertible, and since `(c, b)_ζ` is simple and both algebras have
-dimension `d²`, the map is an isomorphism (`TauCeti.SymbolAlgebra.algEquivCrossedProduct`).
+Now let $`L/K` be a field extension of degree $`d > 0`, let $`\zeta \in K` be a primitive $`d`-th
+root of unity, and let $`c \ne 0`. Then $`L/K` is finite, and Galois
+({name}`TauCeti.isGalois_of_apply_eq_mul`), $`b \ne 0` because $`u_g` is invertible, and since
+$`(c, b)_{\zeta}` is simple and both algebras have dimension $`d^2`, the map is an isomorphism
+({forward}`TauCeti.SymbolAlgebra.algEquivCrossedProduct`).
 
-As `g ^ d = 1`, the relation `u_g ^ d = b` holds for `d > 1` when `z` has the carry values of `b`
-at `g` (`TauCeti.CrossedProduct.basis_pow_eq_algebraMap`). Since `g` generates `Gal(L/K)`
-(`TauCeti.forall_mem_zpowers_of_apply_eq_mul`), the cyclic cocycle `TauCeti.TwoCocycle.cyclic` of
-`b` at `g` is such a cocycle:
+As $`g^d = 1`, the relation $`u_g^d = b` holds for $`d > 1` when $`z` has the carry values of $`b`
+at $`g` ({name}`TauCeti.CrossedProduct.basis_pow_eq_algebraMap`). Since $`g` generates
+$`\operatorname{Gal}(L/K)` ({name}`TauCeti.forall_mem_zpowers_of_apply_eq_mul`), the cyclic cocycle
+{name}`TauCeti.TwoCocycle.cyclic` of $`b` at $`g` is such a cocycle:
 
-`z(gⁱ, gʲ) = b` if `i + j ≥ d`, and `1` otherwise, for `0 ≤ i, j < d`.
+$`z(g^i, g^j) = b` if $`i + j \ge d`, and $`1` otherwise, for $`0 \le i, j < d`.
 
-Then the cyclic algebra `(c, b)_ζ` is the cyclic crossed product `(L/K, g, b)`, and in the Brauer
-group the class of `(c, b)_ζ` is the class of the crossed product of `z`
-(`TauCeti.SymbolAlgebra.brauerClass_eq_crossedProductClass`); for `d = 1` both algebras have
-dimension one, so both classes are trivial. For `K L : Type`, the class of `z.toCocycles₂` in
-Mathlib's group cohomology is then the class `TauCeti.cyclicClass` of `b` at `g`
-(`TauCeti.H2π_eq_cyclicClass`), which is how a cyclic algebra meets Galois cohomology.
+Then the cyclic algebra $`(c, b)_{\zeta}` is the cyclic crossed product $`(L/K, g, b)`, and in the
+Brauer group the class of $`(c, b)_{\zeta}` is the class of the crossed product of $`z`
+({forward}`TauCeti.SymbolAlgebra.brauerClass_eq_crossedProductClass`); for $`d = 1` both algebras
+have dimension one, so both classes are trivial. For $`K` and $`L` of type {lean}`Type`, the class
+of $`z`, viewed as a 2-cocycle, in Mathlib's group cohomology is then the class
+{name}`TauCeti.cyclicClass` of $`b` at $`g` ({name}`TauCeti.H2π_eq_cyclicClass`), which is how a
+cyclic algebra meets Galois cohomology.
 
 ## Main definitions
 
-* `TauCeti.SymbolAlgebra.toCrossedProduct`: the algebra map `(c, b)_ζ → (L, Aut_K(L), z)`,
-  `x ↦ s`, `y ↦ u_g`.
-* `TauCeti.SymbolAlgebra.algEquivCrossedProduct`: the same map as an algebra equivalence.
+* {forward}`TauCeti.SymbolAlgebra.toCrossedProduct`: the algebra map
+  $`(c, b)_{\zeta} \to (L, \operatorname{Aut}_K(L), z)`, $`x \mapsto s`, $`y \mapsto u_g`.
+* {forward}`TauCeti.SymbolAlgebra.algEquivCrossedProduct`: the same map as an algebra equivalence.
 
 ## Main results
 
-* `TauCeti.SymbolAlgebra.bijective_toCrossedProduct`: the map is bijective.
-* `TauCeti.SymbolAlgebra.brauerClass_eq_crossedProductClass`: the Brauer class of `(c, b)_ζ` is
-  the class of the crossed product of the carry cocycle of `b` at `g`.
+* {forward}`TauCeti.SymbolAlgebra.bijective_toCrossedProduct`: the map is bijective.
+* {forward}`TauCeti.SymbolAlgebra.brauerClass_eq_crossedProductClass`: the Brauer class of
+  $`(c, b)_{\zeta}` is the class of the crossed product of the carry cocycle of $`b` at $`g`.
 
 ## References
 
-* P. Gille and T. Szamuely, *Central Simple Algebras and Galois Cohomology* (2006), §2.5 and §4.7.
-* C. A. Weibel, *The K-book*, III.6.9.
+* P. Gille and T. Szamuely, _Central Simple Algebras and Galois Cohomology_ (2006), §2.5 and §4.7.
+* C. A. Weibel, _The K-book_, III.6.9.
 -/
 
 public section
@@ -74,19 +81,19 @@ variable {K : Type u} [CommSemiring K] {L : Type v} [CommRing L] [Algebra K L] {
   (hs : s ^ d = algebraMap K L c) (hgs : g s = algebraMap K L ζ * s)
   (hb : CrossedProduct.basis z g ^ d = algebraMap K (CrossedProduct z) b)
 
-/-- **The symbol algebra `(c, b)_ζ` maps to a crossed product.** If `s ∈ L` has `s ^ d = c` and
-`g s = ζ s`, and `u_g ^ d = b` in the crossed product of `z`, then `x ↦ s`, `y ↦ u_g` defines an
-algebra map `(c, b)_ζ → (L, Aut_K(L), z)`. -/
+/-- *The symbol algebra $`(c, b)_{\zeta}` maps to a crossed product.* If $`s \in L` has $`s^d = c`
+and $`g s = \zeta s`, and $`u_g^d = b` in the crossed product of {lean}`z`, then $`x \mapsto s`,
+$`y \mapsto u_g` defines an algebra map $`(c, b)_{\zeta} \to (L, \operatorname{Aut}_K(L), z)`. -/
 noncomputable def toCrossedProduct : SymbolAlgebra d ζ c b →ₐ[K] CrossedProduct z :=
   lift (inc z s) (CrossedProduct.basis z g) (by rw [← map_pow, hs, AlgHom.commutes]) hb
     (by rw [basis_mul_inc, hgs, map_mul, AlgHom.commutes, Algebra.smul_def, mul_assoc])
 
-/-- `toCrossedProduct` sends `x` to `s`. -/
+/-- {name}`toCrossedProduct` sends {name}`x` to {lean}`s`. -/
 @[simp]
 theorem toCrossedProduct_x : toCrossedProduct hs hgs hb x = inc z s := by
   rw [toCrossedProduct, lift_x]
 
-/-- `toCrossedProduct` sends `y` to `u_g`. -/
+/-- {name}`toCrossedProduct` sends {name}`y` to $`u_g`. -/
 @[simp]
 theorem toCrossedProduct_y : toCrossedProduct hs hgs hb y = CrossedProduct.basis z g := by
   rw [toCrossedProduct, lift_y]
@@ -100,9 +107,9 @@ variable {K : Type u} [Field K] {L : Type v} [Field L] [Algebra K L] {d : ℕ} {
   (hs : s ^ d = algebraMap K L c) (hgs : g s = algebraMap K L ζ * s)
   (hb : CrossedProduct.basis z g ^ d = algebraMap K (CrossedProduct z) b)
 
-/-- `toCrossedProduct` is bijective when `ζ` is a primitive `d`-th root of unity, `c ≠ 0` and
-`[L : K] = d ≠ 0`: then `L/K` is Galois, `b ≠ 0` because `u_g` is invertible, the cyclic algebra
-`(c, b)_ζ` is simple, and both algebras have dimension `d²`. -/
+/-- {name}`toCrossedProduct` is bijective when {lean}`ζ` is a primitive {lean}`d`-th root of unity,
+$`c \ne 0` and $`[L : K] = d \ne 0`: then $`L/K` is Galois, $`b \ne 0` because $`u_g` is invertible,
+the cyclic algebra $`(c, b)_{\zeta}` is simple, and both algebras have dimension $`d^2`. -/
 theorem bijective_toCrossedProduct [NeZero d] (hζ : IsPrimitiveRoot ζ d) (hc : c ≠ 0)
     (hL : finrank K L = d) : Function.Bijective (toCrossedProduct hs hgs hb) := by
   have hs0 : s ≠ 0 := ne_zero_pow (NeZero.ne d) (hs ▸ (map_ne_zero _).2 hc)
@@ -117,27 +124,29 @@ theorem bijective_toCrossedProduct [NeZero d] (hζ : IsPrimitiveRoot ζ d) (hc :
   exact AlgHom.bijective_of_finrank_eq _ (by
     rw [finrank_eq hζ.pow_eq_one, CrossedProduct.finrank_eq_finrank_sq, hL])
 
-/-- **The cyclic algebra `(c, b)_ζ` is a crossed product**: for `s ∈ L` with `s ^ d = c ≠ 0` and
-`g s = ζ s`, where `ζ` is a primitive `d`-th root of unity and `0 < d = [L : K]`, and a cocycle `z`
-with `u_g ^ d = b`, the map `toCrossedProduct`, `x ↦ s`, `y ↦ u_g`, is an algebra isomorphism. -/
+/-- *The cyclic algebra $`(c, b)_{\zeta}` is a crossed product*: for $`s \in L` with
+$`s^d = c \ne 0` and $`g s = \zeta s`, where {lean}`ζ` is a primitive {lean}`d`-th root of unity and
+$`0 < d = [L : K]`, and a cocycle {lean}`z` with $`u_g^d = b`, the map {name}`toCrossedProduct`,
+$`x \mapsto s`, $`y \mapsto u_g`, is an algebra isomorphism. -/
 noncomputable def algEquivCrossedProduct [NeZero d] (hζ : IsPrimitiveRoot ζ d) (hc : c ≠ 0)
     (hL : finrank K L = d) : SymbolAlgebra d ζ c b ≃ₐ[K] CrossedProduct z :=
   AlgEquiv.ofBijective _ (bijective_toCrossedProduct hs hgs hb hζ hc hL)
 
-/-- The algebra homomorphism underlying `algEquivCrossedProduct` is `toCrossedProduct`. -/
+/-- The algebra homomorphism underlying {name}`algEquivCrossedProduct` is {name}`toCrossedProduct`.
+-/
 @[simp]
 theorem algEquivCrossedProduct_toAlgHom [NeZero d] (hζ : IsPrimitiveRoot ζ d) (hc : c ≠ 0)
     (hL : finrank K L = d) :
     (algEquivCrossedProduct hs hgs hb hζ hc hL).toAlgHom = toCrossedProduct hs hgs hb := by
   rw [algEquivCrossedProduct, AlgEquiv.toAlgHom_ofBijective]
 
-/-- `algEquivCrossedProduct` sends `x` to `s`. -/
+/-- {name}`algEquivCrossedProduct` sends {name}`x` to {lean}`s`. -/
 @[simp]
 theorem algEquivCrossedProduct_x [NeZero d] (hζ : IsPrimitiveRoot ζ d) (hc : c ≠ 0)
     (hL : finrank K L = d) : algEquivCrossedProduct hs hgs hb hζ hc hL x = inc z s := by
   rw [algEquivCrossedProduct, AlgEquiv.ofBijective_apply, toCrossedProduct_x]
 
-/-- `algEquivCrossedProduct` sends `y` to `u_g`. -/
+/-- {name}`algEquivCrossedProduct` sends {name}`y` to $`u_g`. -/
 @[simp]
 theorem algEquivCrossedProduct_y [NeZero d] (hζ : IsPrimitiveRoot ζ d) (hc : c ≠ 0)
     (hL : finrank K L = d) :
@@ -146,11 +155,12 @@ theorem algEquivCrossedProduct_y [NeZero d] (hζ : IsPrimitiveRoot ζ d) (hc : c
 
 end Field
 
-/-- **The Brauer class of the cyclic algebra `(c, b)_ζ` is the class of the carry cocycle of `b`
-at `g`**, for `s ∈ L` with `s ^ d = c ≠ 0` and `g s = ζ s`, where `ζ` is a primitive `d`-th root
-of unity and `d = [L : K]`. For `d > 1` the two algebras are isomorphic
-(`algEquivCrossedProduct`, with `u_g ^ d = b` by `TauCeti.CrossedProduct.basis_pow_eq_algebraMap`);
-for `d = 1` both algebras are one-dimensional, so both classes are trivial. -/
+/-- *The Brauer class of the cyclic algebra $`(c, b)_{\zeta}` is the class of the carry cocycle of
+{lean}`b` at {lean}`g`*, for $`s \in L` with $`s^d = c \ne 0` and $`g s = \zeta s`, where {lean}`ζ`
+is a primitive {lean}`d`-th root of unity and $`d = [L : K]`. For $`d > 1` the two algebras are
+isomorphic ({name}`algEquivCrossedProduct`, with $`u_g^d = b` by
+{name}`TauCeti.CrossedProduct.basis_pow_eq_algebraMap`); for $`d = 1` both algebras are
+one-dimensional, so both classes are trivial. -/
 theorem brauerClass_eq_crossedProductClass {K L : Type u} [Field K] [Field L] [Algebra K L]
     [FiniteDimensional K L] [IsGalois K L] {d : ℕ} [NeZero d] {ζ c : K} {b : Kˣ} {s : L}
     {g : L ≃ₐ[K] L} {z : TwoCocycle K L} (hs : s ^ d = algebraMap K L c)

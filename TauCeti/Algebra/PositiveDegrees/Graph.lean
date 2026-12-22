@@ -10,17 +10,22 @@ public import TauCeti.Algebra.PositiveDegrees.Map
 import TauCeti.Algebra.Group.Submonoid.Membership
 import TauCeti.Data.Set.Prod
 
+set_option doc.verso true
+
 /-!
 # Positive degrees on swapped graphs
 
-The image of an allowed exponent `n` under `n ↦ (f n, n)` has the same numerical
-degree as `n`. The cutoffs are the images of the original cutoffs, and both
+The image of an allowed exponent $`n` under $`n \mapsto (f n, n)` has the same numerical
+degree as $`n`. The cutoffs are the images of the original cutoffs, and both
 inclusion and second-coordinate projection have identity cutoff modulus.
-The second coordinate retains the original exponent even when `f` has a kernel.
+The second coordinate retains the original exponent even when $`f` has a kernel.
 
-Adapted from `Mei/Algebra/PositiveDegrees/Graph.lean` in
+Adapted from [Mei/Algebra/PositiveDegrees/Graph.lean][Graph] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`bf3986029ff4d3eb4025d4067489511b0724374e`, released under Apache 2.0.
+[bf3986029ff4d3eb4025d4067489511b0724374e][Mei-bf39860], released under Apache 2.0.
+
+[Graph]: https://github.com/yuma-mizuno-lean/Mei/blob/bf3986029ff4d3eb4025d4067489511b0724374e/Mei/Algebra/PositiveDegrees/Graph.lean
+[Mei-bf39860]: https://github.com/yuma-mizuno-lean/Mei/tree/bf3986029ff4d3eb4025d4067489511b0724374e
 -/
 
 public section
@@ -30,7 +35,7 @@ namespace TauCeti.PositiveDegrees
 variable {N M : Type*} [AddCommMonoid N] [AddCommMonoid M]
   (d : PositiveDegrees N) (f : N →+ M)
 
-/-- Positive degrees on the image of `n ↦ (f n, n)`, with degree read from
+/-- Positive degrees on the image of $`n \mapsto (f n, n)`, with degree read from
 the second coordinate. -/
 def swappedGraph : PositiveDegrees (M × N) where
   monoid := d.monoid.map (f.prod (AddMonoidHom.id N))

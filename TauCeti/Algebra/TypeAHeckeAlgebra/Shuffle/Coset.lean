@@ -12,77 +12,98 @@ import Mathlib.LinearAlgebra.Pi
 import Mathlib.RingTheory.Nilpotent.Basic
 import TauCeti.Algebra.Ring.NegOnePow
 import TauCeti.Algebra.Ring.Parity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shuffle masks as minimal coset representatives, coset bases, and the sign gauge
 
-Let `H_l = TypeAHeckeAlgebra R q l` act on an `R`-module `U` through `ρ`, and let
-`Sh_k(U) = (ShuffleMask k l → U)` be the shuffle module of `H = TypeAHeckeAlgebra R q (k + l)`
-(`TauCeti.TypeAHeckeAlgebra.shuffleRep k ρ`). This file connects the mask combinatorics and
-triangularity of `TauCeti.Algebra.TypeAHeckeAlgebra.Shuffle.Basic` to the Coxeter parabolic theory
-of `S_k × S_l ≤ S_(k+l)` (`TauCeti.blockParabolicSet k l`):
+Let $`H_l = \operatorname{TypeAHeckeAlgebra}(R, q, l)` act on an $`R`-module $`U` through $`\rho`,
+and let $`\operatorname{Sh}_k(U) = (\operatorname{ShuffleMask}(k, l) \to U)` be the shuffle module
+of $`H = \operatorname{TypeAHeckeAlgebra}(R, q, k + l)` ($`\operatorname{shuffleRep}(k, \rho)`).
+This file connects the mask combinatorics and triangularity of
+{module}`TauCeti.Algebra.TypeAHeckeAlgebra.Shuffle.Basic` to the Coxeter parabolic theory of
+$`S_k \times S_l \le S_{k+l}` ({forward_lean}`TauCeti.blockParabolicSet k l`):
 
-1. **Masks and minimal coset representatives.** Permutations of `Fin (k + l)` act on
-   `ShuffleMask k l` (`TauCeti.TypeAHeckeAlgebra.ShuffleMask.perm`), with stabilizer of the initial
-   mask `{0, …, k - 1}` equal to `(Equiv.Perm.finSumPermHom k l).range`. Evaluating any shuffle path
-   to a mask `S` in `TauCeti.permCoxeterSystem (k + l)` produces a well-defined `(k, l)`-shuffle
-   `S.toPerm` (`TauCeti.TypeAHeckeAlgebra.ShuffleMask.toPerm`) of Coxeter length `S.length` and sign
-   `(-1) ^ S.length`, and `TauCeti.TypeAHeckeAlgebra.ShuffleMask.minimalCosetRepEquiv` identifies
-   `ShuffleMask k l` with the minimal left coset representatives of `S_k × S_l` in `S_(k+l)`.
-   Consequently every shuffle path is a reduced word, whose Hecke generator product is
-   `Tw q (permCoxeterSystem (k + l)) S.toPerm`.
-2. **The coset basis of `Sh_k(U)`.** Sending the vector `u` at `S` to
-   `T_(S.toPerm) • (Pi.single initial u)` defines an `R`-linear automorphism
-   `TauCeti.TypeAHeckeAlgebra.shuffleCosetEquiv` of `Sh_k(U)` over every commutative ring `R`, unit
-   `q : Rˣ`, and `H_l`-module `U`: after rescaling by `(-1) ^ S.length`, the operator is `1 - N`
-   where `N` strictly lowers mask lengths and so satisfies `N ^ (k * l + 1) = 0`. Mapping a basis
-   `b` of `U` across this automorphism produces the PBW coset basis
-   `TauCeti.TypeAHeckeAlgebra.shuffleCosetBasis` of `Sh_k(U)`, indexed by `ShuffleMask k l × ι`.
-3. **The mask-length sign gauge.** Multiplying the value at each mask `S` by `(-1) ^ S.length`
-   (`TauCeti.TypeAHeckeAlgebra.shuffleSignEquiv`) conjugates `shuffleRep k ρ` to an isomorphic
-   Hecke representation `TauCeti.TypeAHeckeAlgebra.unsignedShuffleRep k ρ` in which mixed exchanges
-   carry positive signs `[[q - q⁻¹, 1], [1, 0]]`, inverse shuffle words act without signs on the
-   initial mask, and `T_(S.toPerm)` has leading coefficient `+1` at `S`.
+1. *Masks and minimal coset representatives.* Permutations of {forward_lean}`Fin (k + l)` act on
+   {forward_lean (ns := TauCeti.TypeAHeckeAlgebra.ShuffleMask.IsShufflePath)}`ShuffleMask k l`
+   ({forward}`TauCeti.TypeAHeckeAlgebra.ShuffleMask.perm`), with stabilizer of the initial mask
+   $`\{0, \ldots, k - 1\}` equal to {forward_lean}`(Equiv.Perm.finSumPermHom k l).range`. Evaluating
+   any shuffle path to a mask $`S` in {forward_lean}`TauCeti.permCoxeterSystem (k + l)` produces a
+   well-defined $`(k, l)`-shuffle
+   {forward_lean (ns := TauCeti.TypeAHeckeAlgebra)}`(S : ShuffleMask k l).toPerm`
+   ({forward}`TauCeti.TypeAHeckeAlgebra.ShuffleMask.toPerm`) of Coxeter length
+   {forward_lean (ns := TauCeti.TypeAHeckeAlgebra)}`(S : ShuffleMask k l).length` and sign
+   $`(-1)^{\operatorname{length}(S)}`, and
+   {forward}`TauCeti.TypeAHeckeAlgebra.ShuffleMask.minimalCosetRepEquiv` identifies
+   {forward_lean (ns := TauCeti.TypeAHeckeAlgebra.ShuffleMask.IsShufflePath)}`ShuffleMask k l` with
+   the minimal left coset representatives of $`S_k \times S_l` in $`S_{k+l}`. Consequently every
+   shuffle path is a reduced word, whose Hecke generator product is
+   $`\operatorname{Tw}(q, \operatorname{permCoxeterSystem}(k + l), \operatorname{toPerm}(S))`.
+2. *The coset basis of $`\operatorname{Sh}_k(U)`.* Sending the vector $`u` at $`S` to
+   $`T_{\operatorname{toPerm}(S)} \cdot \operatorname{Pi.single}(\operatorname{initial}, u)`
+   defines an $`R`-linear automorphism {forward}`TauCeti.TypeAHeckeAlgebra.shuffleCosetEquiv` of
+   $`\operatorname{Sh}_k(U)` over every commutative ring $`R`, unit $`q : R^x`, and $`H_l`-module
+   $`U`: after rescaling by $`(-1)^{\operatorname{length}(S)}`, the operator is $`1 - N`
+   where $`N` strictly lowers mask lengths and so satisfies $`N^{k \cdot l + 1} = 0`. Mapping a
+   basis $`b` of $`U` across this automorphism produces the PBW coset basis
+   {forward}`TauCeti.TypeAHeckeAlgebra.shuffleCosetBasis` of $`\operatorname{Sh}_k(U)`, indexed by
+   {forward_lean (ns := TauCeti.TypeAHeckeAlgebra.ShuffleMask.IsShufflePath)}`ShuffleMask k l × ι`.
+3. *The mask-length sign gauge.* Multiplying the value at each mask $`S` by
+   $`(-1)^{\operatorname{length}(S)}` ({forward}`TauCeti.TypeAHeckeAlgebra.shuffleSignEquiv`)
+   conjugates $`\operatorname{shuffleRep}(k, \rho)` to an isomorphic Hecke representation
+   $`\operatorname{unsignedShuffleRep}(k, \rho)` in which mixed exchanges carry positive signs
+   $`[[q - q^{-1}, 1], [1, 0]]`, inverse shuffle words act without signs on the initial mask, and
+   $`T_{\operatorname{toPerm}(S)}` has leading coefficient $`+1` at $`S`.
 
 ## Main definitions
 
-* `TauCeti.TypeAHeckeAlgebra.ShuffleMask.perm`: the action of `Equiv.Perm (Fin (k + l))` on masks.
-* `TauCeti.TypeAHeckeAlgebra.ShuffleMask.toPerm`: the minimal coset representative of `S_k × S_l`
-  associated to a mask.
-* `TauCeti.TypeAHeckeAlgebra.ShuffleMask.minimalCosetRepEquiv`: the equivalence between
-  `ShuffleMask k l` and minimal left coset representatives for `TauCeti.blockParabolicSet k l`.
-* `TauCeti.TypeAHeckeAlgebra.shuffleCosetEquiv`: the `R`-linear automorphism of `Sh_k(U)` sending
-  `Pi.single S u` to `T_(S.toPerm) • Pi.single initial u`.
-* `TauCeti.TypeAHeckeAlgebra.shuffleCosetBasis`: the resulting basis of `Sh_k(U)` from a basis of
-  `U`.
-* `TauCeti.TypeAHeckeAlgebra.shuffleSignEquiv`: the involutive linear equivalence multiplying the
-  value at `S` by `(-1) ^ S.length`.
-* `TauCeti.TypeAHeckeAlgebra.unsignedShuffleRep`: `shuffleRep` conjugated by `shuffleSignEquiv`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.ShuffleMask.perm`: the action of
+  {forward_lean}`Equiv.Perm (Fin (k + l))` on masks.
+* {forward}`TauCeti.TypeAHeckeAlgebra.ShuffleMask.toPerm`: the minimal coset representative of
+  $`S_k \times S_l` associated to a mask.
+* {forward}`TauCeti.TypeAHeckeAlgebra.ShuffleMask.minimalCosetRepEquiv`: the equivalence between
+  {forward_lean (ns := TauCeti.TypeAHeckeAlgebra.ShuffleMask.IsShufflePath)}`ShuffleMask k l` and
+  minimal left coset representatives for {forward_lean}`TauCeti.blockParabolicSet k l`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.shuffleCosetEquiv`: the $`R`-linear automorphism of
+  $`\operatorname{Sh}_k(U)` sending $`\operatorname{Pi.single}(S, u)` to
+  $`T_{\operatorname{toPerm}(S)} \cdot \operatorname{Pi.single}(\operatorname{initial}, u)`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.shuffleCosetBasis`: the resulting basis of
+  $`\operatorname{Sh}_k(U)` from a basis of $`U`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.shuffleSignEquiv`: the involutive linear equivalence
+  multiplying the value at $`S` by $`(-1)^{\operatorname{length}(S)}`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.unsignedShuffleRep`:
+  {forward_lean (ns := TauCeti.TypeAHeckeAlgebra.ShuffleMask.IsShufflePath)}`shuffleRep` conjugated
+  by {forward (full := TauCeti.TypeAHeckeAlgebra.shuffleSignEquiv)}`shuffleSignEquiv`.
 
 ## Main results
 
-* `TauCeti.TypeAHeckeAlgebra.ShuffleMask.isMinimalCosetRep_toPerm`,
-  `TauCeti.TypeAHeckeAlgebra.ShuffleMask.length_toPerm`,
-  `TauCeti.TypeAHeckeAlgebra.ShuffleMask.sign_toPerm`, and
-  `TauCeti.TypeAHeckeAlgebra.ShuffleMask.IsShufflePath.isReduced`.
-* `TauCeti.TypeAHeckeAlgebra.ShuffleMask.toPerm_perm_initial`: the minimal coset representative of
-  any `π : Equiv.Perm (Fin (k + l))` is `(initial.perm π).toPerm`.
-* `TauCeti.TypeAHeckeAlgebra.shuffleCosetEquiv_single`,
-  `TauCeti.TypeAHeckeAlgebra.shuffleCosetEquiv_symm_Tw_toPerm_single_initial`,
-  `TauCeti.TypeAHeckeAlgebra.shuffleCosetBasis_apply`, and
-  `TauCeti.TypeAHeckeAlgebra.shuffleCosetBasis_repr_apply`.
-* `TauCeti.TypeAHeckeAlgebra.unsignedShuffleRep_T_apply_of_mem_of_notMem` and
-  `TauCeti.TypeAHeckeAlgebra.unsignedShuffleRep_T_apply_of_notMem_of_mem`: the sign-free generator
-  formulas on mixed pairs.
-* `TauCeti.TypeAHeckeAlgebra.unsignedShuffleRep_shuffleInvWord_single_initial`: in
-  `unsignedShuffleRep`, `shuffleInvWord q S` sends `Pi.single initial u` directly to
-  `Pi.single S u`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.ShuffleMask.isMinimalCosetRep_toPerm`,
+  {forward}`TauCeti.TypeAHeckeAlgebra.ShuffleMask.length_toPerm`,
+  {forward}`TauCeti.TypeAHeckeAlgebra.ShuffleMask.sign_toPerm`, and
+  {forward}`TauCeti.TypeAHeckeAlgebra.ShuffleMask.IsShufflePath.isReduced`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.ShuffleMask.toPerm_perm_initial`: the minimal coset
+  representative of any {forward_lean}`(π : Equiv.Perm (Fin (k + l)))` is
+  {forward_lean (ns := TauCeti.TypeAHeckeAlgebra.ShuffleMask.IsShufflePath)}`(initial.perm π).toPerm`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.shuffleCosetEquiv_single`,
+  {forward}`TauCeti.TypeAHeckeAlgebra.shuffleCosetEquiv_symm_Tw_toPerm_single_initial`,
+  {forward}`TauCeti.TypeAHeckeAlgebra.shuffleCosetBasis_apply`, and
+  {forward}`TauCeti.TypeAHeckeAlgebra.shuffleCosetBasis_repr_apply`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.unsignedShuffleRep_T_apply_of_mem_of_notMem` and
+  {forward}`TauCeti.TypeAHeckeAlgebra.unsignedShuffleRep_T_apply_of_notMem_of_mem`: the sign-free
+  generator formulas on mixed pairs.
+* {forward}`TauCeti.TypeAHeckeAlgebra.unsignedShuffleRep_shuffleInvWord_single_initial`: in
+  {forward (full := TauCeti.TypeAHeckeAlgebra.unsignedShuffleRep)}`unsignedShuffleRep`,
+  $`\operatorname{shuffleInvWord}(q, S)` sends
+  $`\operatorname{Pi.single}(\operatorname{initial}, u)` directly to
+  $`\operatorname{Pi.single}(S, u)`.
 
 ## References
 
-* R. Dipper and G. James, *Representations of Hecke algebras of general linear groups*,
+* R. Dipper and G. James, _Representations of Hecke algebras of general linear groups_,
   Proc. London Math. Soc. (3) 52 (1986), 20–52.
-* M. Geck and G. Pfeiffer, *Characters of Finite Coxeter Groups and Iwahori-Hecke Algebras*,
+* M. Geck and G. Pfeiffer, _Characters of Finite Coxeter Groups and Iwahori-Hecke Algebras_,
   OUP (2000), Section 2.1.
 -/
 
@@ -98,11 +119,11 @@ variable {k l : ℕ}
 
 /-! ### Permuting masks -/
 
-/-- The image of a mask under a permutation of `Fin (k + l)`. -/
+/-- The image of a mask under a permutation of {lean}`Fin (k + l)`. -/
 def perm (π : Equiv.Perm (Fin (k + l))) (S : ShuffleMask k l) : ShuffleMask k l :=
   ⟨S.val.map π.toEmbedding, by rw [card_map, S.property]⟩
 
-/-- A position lies in `S.perm π` exactly when `π⁻¹` carries it into `S`. -/
+/-- A position lies in {lean}`S.perm π` exactly when $`\pi^{-1}` carries it into {lean}`S`. -/
 @[simp]
 theorem mem_perm {π : Equiv.Perm (Fin (k + l))} {S : ShuffleMask k l} {x : Fin (k + l)} :
     x ∈ (S.perm π).val ↔ π⁻¹ x ∈ S.val := by
@@ -113,29 +134,30 @@ theorem mem_perm {π : Equiv.Perm (Fin (k + l))} {S : ShuffleMask k l} {x : Fin 
 theorem perm_one (S : ShuffleMask k l) : S.perm 1 = S :=
   Subtype.ext <| Finset.ext fun x ↦ by simp
 
-/-- Permutations act on masks from the left: `(S.perm π₂).perm π₁ = S.perm (π₁ * π₂)`. -/
+/-- Permutations act on masks from the left: {lean}`(S.perm π₂).perm π₁ = S.perm (π₁ * π₂)`. -/
 theorem perm_mul (π₁ π₂ : Equiv.Perm (Fin (k + l))) (S : ShuffleMask k l) :
     S.perm (π₁ * π₂) = (S.perm π₂).perm π₁ :=
   Subtype.ext <| Finset.ext fun x ↦ by simp
 
-/-- Permuting a mask by a 2-cycle is `ShuffleMask.swap`. -/
+/-- Permuting a mask by a 2-cycle is {name}`ShuffleMask.swap`. -/
 @[simp]
 theorem perm_swap_eq (a b : Fin (k + l)) (S : ShuffleMask k l) :
     S.perm (Equiv.swap a b) = S.swap a b :=
   Subtype.ext <| Finset.ext fun x ↦ by simp
 
-/-- Permuting a mask by an adjacent transposition exchanges `strand i` and `strandSucc i`. -/
+/-- Permuting a mask by an adjacent transposition exchanges $`\operatorname{strand}(i)` and
+$`\operatorname{strandSucc}(i)`. -/
 theorem perm_transposition (i : Fin (k + l - 1)) (S : ShuffleMask k l) :
     S.perm (BraidGroup.transposition i) =
       S.swap (BraidGroup.strand i) (BraidGroup.strandSucc i) := by
   rw [BraidGroup.transposition_eq_swap, perm_swap_eq]
 
-/-- Permuting masks by a fixed `π` is injective. -/
+/-- Permuting masks by a fixed {lean}`π` is injective. -/
 theorem perm_injective (π : Equiv.Perm (Fin (k + l))) :
     Function.Injective (perm π : ShuffleMask k l → ShuffleMask k l) := fun S₁ S₂ h ↦ by
   simpa [← perm_mul] using congrArg (perm π⁻¹) h
 
-/-- **The stabilizer of the initial mask is `S_k × S_l`.** -/
+/-- *The stabilizer of the initial mask is $`S_k \times S_l`.* -/
 @[simp]
 theorem perm_initial_eq_initial_iff {π : Equiv.Perm (Fin (k + l))} :
     (initial : ShuffleMask k l).perm π = initial ↔ π ∈ (Equiv.Perm.finSumPermHom k l).range := by
@@ -143,7 +165,7 @@ theorem perm_initial_eq_initial_iff {π : Equiv.Perm (Fin (k + l))} :
   simp
 
 /-- Two permutations send the initial mask to the same mask exactly when they lie in the same left
-coset of `S_k × S_l`. -/
+coset of $`S_k \times S_l`. -/
 theorem perm_initial_eq_perm_initial_iff {π₁ π₂ : Equiv.Perm (Fin (k + l))} :
     (initial : ShuffleMask k l).perm π₁ = initial.perm π₂ ↔
       π₁⁻¹ * π₂ ∈ (Equiv.Perm.finSumPermHom k l).range := by
@@ -152,13 +174,15 @@ theorem perm_initial_eq_perm_initial_iff {π₁ π₂ : Equiv.Perm (Fin (k + l))
 
 /-! ### Minimal coset representatives from masks -/
 
-/-- The `(k, l)`-shuffle permutation attached to a mask `S`: the product in
-`TauCeti.permCoxeterSystem (k + l)` of the simple reflections along a shuffle path to `S`. It does
-not depend on the chosen path (`ShuffleMask.IsShufflePath.wordProd_eq_toPerm`). -/
+/-- The $`(k, l)`-shuffle permutation attached to a mask {lean}`S`: the product in
+{lean}`TauCeti.permCoxeterSystem (k + l)` of the simple reflections along a shuffle path to
+{lean}`S`. It does not depend on the chosen path
+({forward}`ShuffleMask.IsShufflePath.wordProd_eq_toPerm`). -/
 noncomputable def toPerm (S : ShuffleMask k l) : Equiv.Perm (Fin (k + l)) :=
   (permCoxeterSystem (k + l)).wordProd (exists_isShufflePath S).choose
 
-/-- Every shuffle path to `S` spells `S.toPerm` in `TauCeti.permCoxeterSystem (k + l)`. -/
+/-- Every shuffle path to {lean}`S` spells {lean}`S.toPerm` in
+{lean}`TauCeti.permCoxeterSystem (k + l)`. -/
 theorem IsShufflePath.wordProd_eq_toPerm {w : List (Fin (k + l - 1))} {S : ShuffleMask k l}
     (h : IsShufflePath w S) :
     (permCoxeterSystem (k + l)).wordProd w = S.toPerm := by
@@ -171,8 +195,9 @@ theorem IsShufflePath.wordProd_eq_toPerm {w : List (Fin (k + l - 1))} {S : Shuff
 theorem toPerm_initial : (initial : ShuffleMask k l).toPerm = 1 := by
   simp [← IsShufflePath.nil.wordProd_eq_toPerm]
 
-/-- Moving a selected position `strand i` past the rest position `strandSucc i` left-multiplies
-`toPerm` by `transposition i`. -/
+/-- Moving a selected position $`\operatorname{strand}(i)` past the rest position
+$`\operatorname{strandSucc}(i)` left-multiplies {name}`toPerm` by
+$`\operatorname{transposition}(i)`. -/
 theorem toPerm_swap {i : Fin (k + l - 1)} {S : ShuffleMask k l}
     (ha : BraidGroup.strand i ∈ S.val) (hb : BraidGroup.strandSucc i ∉ S.val) :
     (S.swap (BraidGroup.strand i) (BraidGroup.strandSucc i)).toPerm =
@@ -181,7 +206,7 @@ theorem toPerm_swap {i : Fin (k + l - 1)} {S : ShuffleMask k l}
   rw [← (hw.cons ha hb).wordProd_eq_toPerm, ← hw.wordProd_eq_toPerm,
     CoxeterSystem.wordProd_cons, permCoxeterSystem_simple]
 
-/-- Applying `S.toPerm` to the initial mask recovers `S`. -/
+/-- Applying {lean}`S.toPerm` to the initial mask recovers {lean}`S`. -/
 @[simp]
 theorem perm_toPerm_initial (S : ShuffleMask k l) :
     (initial : ShuffleMask k l).perm S.toPerm = S := by
@@ -192,18 +217,20 @@ theorem perm_toPerm_initial (S : ShuffleMask k l) :
   | cons _ _ _ ih =>
     rw [CoxeterSystem.wordProd_cons, permCoxeterSystem_simple, perm_mul, ih, perm_transposition]
 
-/-- A position `x` is selected in `S` exactly when `S.toPerm⁻¹ x` lies in `{0, …, k - 1}`. -/
+/-- A position {lean}`x` is selected in {lean}`S` exactly when {lean}`S.toPerm⁻¹ x` lies in
+$`\{0, \ldots, k - 1\}`. -/
 theorem mem_iff_toPerm_inv_lt {S : ShuffleMask k l} {x : Fin (k + l)} :
     x ∈ S.val ↔ (S.toPerm⁻¹ x : ℕ) < k := by
   conv_lhs => rw [← S.perm_toPerm_initial]
   rw [mem_perm, mem_initial]
 
-/-- `ShuffleMask.toPerm` is injective. -/
+/-- {name}`ShuffleMask.toPerm` is injective. -/
 theorem toPerm_injective :
     Function.Injective (toPerm : ShuffleMask k l → Equiv.Perm (Fin (k + l))) := fun S₁ S₂ h ↦ by
   rw [← S₁.perm_toPerm_initial, ← S₂.perm_toPerm_initial, h]
 
-/-- **Every mask's permutation is a minimal coset representative of `S_k × S_l` in `S_(k+l)`.** -/
+/-- *Every mask's permutation is a minimal coset representative of $`S_k \times S_l` in $`S_{k+l}`.*
+-/
 theorem isMinimalCosetRep_toPerm (S : ShuffleMask k l) :
     (permCoxeterSystem (k + l)).IsMinimalCosetRep (blockParabolicSet k l) S.toPerm := by
   obtain ⟨w, hw⟩ := exists_isShufflePath S
@@ -227,7 +254,7 @@ theorem isMinimalCosetRep_toPerm (S : ShuffleMask k l) :
     rw [hperm] at hmem_s
     exact hb hmem_s
 
-/-- **The Coxeter length of `S.toPerm` equals the mask length `S.length`.** -/
+/-- *The Coxeter length of {lean}`S.toPerm` equals the mask length {lean}`S.length`.* -/
 @[simp]
 theorem length_toPerm (S : ShuffleMask k l) :
     (permCoxeterSystem (k + l)).length (B := Fin (k + l - 1)) S.toPerm = S.length := by
@@ -245,20 +272,20 @@ theorem length_toPerm (S : ShuffleMask k l) :
       (permCoxeterSystem (k + l)).not_isLeftDescent_iff.mp hnd, ih,
       length_swap_of_mem_of_notMem (by simp) ha hb]
 
-/-- **Every shuffle path is a reduced word in `TauCeti.permCoxeterSystem (k + l)`.** -/
+/-- *Every shuffle path is a reduced word in {lean}`TauCeti.permCoxeterSystem (k + l)`.* -/
 theorem IsShufflePath.isReduced {w : List (Fin (k + l - 1))} {S : ShuffleMask k l}
     (h : IsShufflePath w S) :
     (permCoxeterSystem (k + l)).IsReduced w := by
   rw [CoxeterSystem.IsReduced, h.wordProd_eq_toPerm, S.length_toPerm, h.length_eq]
 
-/-- **The sign of `S.toPerm` is `(-1) ^ S.length`.** -/
+/-- *The sign of {lean}`S.toPerm` is {lean}`(-1) ^ S.length`.* -/
 @[simp]
 theorem sign_toPerm (S : ShuffleMask k l) :
     Equiv.Perm.sign S.toPerm = (-1 : ℤˣ) ^ S.length := by
   rw [← lengthPowHom_neg_one_permCoxeterSystem (k + l), CoxeterSystem.lengthPowHom_apply,
     S.length_toPerm]
 
-/-- **The minimal coset representative of `π` is `(initial.perm π).toPerm`.** -/
+/-- *The minimal coset representative of {lean}`π` is {lean}`(initial.perm π).toPerm`.* -/
 theorem toPerm_perm_initial (π : Equiv.Perm (Fin (k + l))) :
     ((initial : ShuffleMask k l).perm π).toPerm =
       (permCoxeterSystem (k + l)).minimalCosetRep (blockParabolicSet k l) π := by
@@ -267,7 +294,7 @@ theorem toPerm_perm_initial (π : Equiv.Perm (Fin (k + l))) :
   rw [permCoxeterSystem_parabolic_blockParabolicSet, ← perm_initial_eq_perm_initial_iff,
     perm_toPerm_initial]
 
-/-- **Masks biject with minimal left coset representatives of `S_k × S_l` in `S_(k+l)`.** -/
+/-- *Masks biject with minimal left coset representatives of $`S_k \times S_l` in $`S_{k+l}`.* -/
 noncomputable def minimalCosetRepEquiv (k l : ℕ) :
     ShuffleMask k l ≃
       {d : Equiv.Perm (Fin (k + l)) //
@@ -278,14 +305,14 @@ noncomputable def minimalCosetRepEquiv (k l : ℕ) :
   right_inv d := Subtype.ext <|
     (toPerm_perm_initial d.val).trans (d.property.minimalCosetRep_eq (permCoxeterSystem (k + l)))
 
-/-- `ShuffleMask.minimalCosetRepEquiv` sends a mask `S` to `S.toPerm`. -/
+/-- {name}`ShuffleMask.minimalCosetRepEquiv` sends a mask {lean}`S` to {lean}`S.toPerm`. -/
 @[simp]
 theorem coe_minimalCosetRepEquiv_apply (S : ShuffleMask k l) :
     (minimalCosetRepEquiv k l S : Equiv.Perm (Fin (k + l))) = S.toPerm :=
   (rfl)
 
-/-- The inverse of `ShuffleMask.minimalCosetRepEquiv` sends a minimal coset representative `d` to
-`initial.perm d`. -/
+/-- The inverse of {name}`ShuffleMask.minimalCosetRepEquiv` sends a minimal coset representative
+{lean}`d` to {forward_lean}`initial.perm d`. -/
 @[simp]
 theorem minimalCosetRepEquiv_symm_apply
     (d : {d : Equiv.Perm (Fin (k + l)) //
@@ -295,22 +322,23 @@ theorem minimalCosetRepEquiv_symm_apply
 
 end ShuffleMask
 
-/-! ### The PBW coset isomorphism and coset basis of `Sh_k(U)` -/
+/-! ### The PBW coset isomorphism and coset basis of $`\operatorname{Sh}_k(U)` -/
 
 section CosetBasis
 
 variable {R : Type*} [CommRing R] {q : Rˣ} {k l : ℕ}
 variable {U : Type*} [AddCommGroup U] [Module R U]
 
-/-- Along any shuffle path to `S`, the product of the Hecke generators `T i` equals
-`Tw q (permCoxeterSystem (k + l)) S.toPerm`. -/
+/-- Along any shuffle path to {lean}`S`, the product of the Hecke generators $`T_i` equals
+{lean}`Tw q (permCoxeterSystem (k + l)) S.toPerm`. -/
 theorem ShuffleMask.IsShufflePath.prod_map_T_eq_Tw_toPerm {w : List (Fin (k + l - 1))}
     {S : ShuffleMask k l} (h : ShuffleMask.IsShufflePath w S) :
     (w.map (T (R := R) q)).prod = Tw q (permCoxeterSystem (k + l)) S.toPerm := by
   rw [← h.wordProd_eq_toPerm, Tw_wordProd (permCoxeterSystem (k + l)) h.isReduced]
 
-/-- **Leading coefficient of `T_(S.toPerm)` on the initial mask**: `T_(S.toPerm)` sends `u` at the
-initial mask to a function whose value at `S` is `(-1) ^ S.length • u`. -/
+/-- *Leading coefficient of $`T_{\operatorname{toPerm}(S)}` on the initial mask*:
+$`T_{\operatorname{toPerm}(S)}` sends {lean}`u` at the initial mask to a function whose value at
+{lean}`S` is {lean}`(-1) ^ S.length • u`. -/
 theorem shuffleRep_Tw_toPerm_single_initial_apply_self
     (ρ : TypeAHeckeAlgebra R q l →ₐ[R] Module.End R U) (S : ShuffleMask k l) (u : U) :
     shuffleRep k ρ (Tw q (permCoxeterSystem (k + l)) S.toPerm)
@@ -319,8 +347,9 @@ theorem shuffleRep_Tw_toPerm_single_initial_apply_self
   obtain ⟨w, hw⟩ := ShuffleMask.exists_isShufflePath S
   rw [← hw.prod_map_T_eq_Tw_toPerm, hw.shuffleRep_prod_T_single_initial_apply_self]
 
-/-- **Lower terms of `T_(S.toPerm)` on the initial mask**: `T_(S.toPerm)` sends `u` at the initial
-mask to a function vanishing at every mask `M ≠ S` with `S.length ≤ M.length`. -/
+/-- *Lower terms of $`T_{\operatorname{toPerm}(S)}` on the initial mask*:
+$`T_{\operatorname{toPerm}(S)}` sends {lean}`u` at the initial mask to a function vanishing at every
+mask $`M \ne S` with {lean}`S.length ≤ M.length`. -/
 theorem shuffleRep_Tw_toPerm_single_initial_apply_of_length_le
     (ρ : TypeAHeckeAlgebra R q l →ₐ[R] Module.End R U) (S : ShuffleMask k l) (u : U)
     {M : ShuffleMask k l} (hM : S.length ≤ M.length) (hne : M ≠ S) :
@@ -331,8 +360,8 @@ theorem shuffleRep_Tw_toPerm_single_initial_apply_of_length_le
     hw.shuffleRep_prod_T_single_initial_apply_of_length_le ρ u hM hne]
 
 variable (R k l U) in
-/-- The **mask-length sign gauge** on `Sh_k(U)`: the involutive `R`-linear equivalence multiplying
-the value at each mask `S` by `(-1) ^ S.length`. -/
+/-- The *mask-length sign gauge* on $`\operatorname{Sh}_k(U)`: the involutive {lean}`R`-linear
+equivalence multiplying the value at each mask $`S` by $`(-1)^{\operatorname{length}(S)}`. -/
 def shuffleSignEquiv : (ShuffleMask k l → U) ≃ₗ[R] (ShuffleMask k l → U) :=
   LinearEquiv.ofInvolutive
     { toFun f S := (-1 : R) ^ S.length • f S
@@ -340,26 +369,27 @@ def shuffleSignEquiv : (ShuffleMask k l → U) ≃ₗ[R] (ShuffleMask k l → U)
       map_smul' c f := funext fun S ↦ smul_comm ((-1 : R) ^ S.length) c (f S) }
     fun f ↦ funext fun S ↦ neg_one_pow_smul_neg_one_pow_smul S.length (f S)
 
-/-- `TauCeti.TypeAHeckeAlgebra.shuffleSignEquiv` multiplies the value at `S` by
-`(-1) ^ S.length`. -/
+/-- {name}`TauCeti.TypeAHeckeAlgebra.shuffleSignEquiv` multiplies the value at {lean}`S` by
+{lean}`(-1) ^ S.length`. -/
 @[simp]
 theorem shuffleSignEquiv_apply (f : ShuffleMask k l → U) (S : ShuffleMask k l) :
     shuffleSignEquiv R k l U f S = (-1 : R) ^ S.length • f S :=
   (rfl)
 
-/-- `TauCeti.TypeAHeckeAlgebra.shuffleSignEquiv` is equal to its own inverse. -/
+/-- {name}`TauCeti.TypeAHeckeAlgebra.shuffleSignEquiv` is equal to its own inverse. -/
 @[simp]
 theorem shuffleSignEquiv_symm :
     (shuffleSignEquiv R k l U).symm = shuffleSignEquiv R k l U :=
   LinearEquiv.ext fun _ ↦ rfl
 
-/-- Applying `TauCeti.TypeAHeckeAlgebra.shuffleSignEquiv` twice is the identity. -/
+/-- Applying {name}`TauCeti.TypeAHeckeAlgebra.shuffleSignEquiv` twice is the identity. -/
 @[simp]
 theorem shuffleSignEquiv_shuffleSignEquiv (f : ShuffleMask k l → U) :
     shuffleSignEquiv R k l U (shuffleSignEquiv R k l U f) = f :=
   (shuffleSignEquiv R k l U).symm_apply_apply f
 
-/-- `TauCeti.TypeAHeckeAlgebra.shuffleSignEquiv` scales `Pi.single S u` by `(-1) ^ S.length`. -/
+/-- {name}`TauCeti.TypeAHeckeAlgebra.shuffleSignEquiv` scales
+{lean}`(Pi.single S u : ShuffleMask k l → U)` by {lean}`(-1) ^ S.length`. -/
 @[simp]
 theorem shuffleSignEquiv_single (S : ShuffleMask k l) (u : U) :
     shuffleSignEquiv R k l U (Pi.single S u) = (-1 : R) ^ S.length • Pi.single S u := by
@@ -369,7 +399,8 @@ theorem shuffleSignEquiv_single (S : ShuffleMask k l) (u : U) :
     simp
   · simp [Pi.single_eq_of_ne hM]
 
-/-- `TauCeti.TypeAHeckeAlgebra.shuffleSignEquiv` fixes vectors supported on the initial mask. -/
+/-- {name}`TauCeti.TypeAHeckeAlgebra.shuffleSignEquiv` fixes vectors supported on the initial mask.
+-/
 theorem shuffleSignEquiv_single_initial (u : U) :
     shuffleSignEquiv R k l U (Pi.single ShuffleMask.initial u) =
       Pi.single ShuffleMask.initial u := by
@@ -394,9 +425,11 @@ private theorem shuffleCosetMap_apply
   rw [shuffleCosetMap, LinearMap.lsum_piSingle, LinearMap.comp_apply, LinearMap.single_apply]
 
 variable (k) in
-/-- **The PBW coset isomorphism of the shuffle module.** Over every commutative ring `R`, unit
-`q : Rˣ`, and `H_l`-module `U`, the `R`-linear map sending `f : ShuffleMask k l → U` to
-`∑ S, T_(S.toPerm) • Pi.single initial (f S)` is an isomorphism of `R`-modules. -/
+/-- *The PBW coset isomorphism of the shuffle module.* Over every commutative ring {lean}`R`, unit
+$`q : R^x`, and $`H_l`-module {lean}`U`, the {lean}`R`-linear map sending $`f` of type
+{lean}`ShuffleMask k l → U` to
+$`\sum_S T_{\operatorname{toPerm}(S)} \cdot \operatorname{Pi.single}(\operatorname{initial}, f(S))`
+is an isomorphism of {lean}`R`-modules. -/
 noncomputable def shuffleCosetEquiv
     (ρ : TypeAHeckeAlgebra R q l →ₐ[R] Module.End R U) :
     (ShuffleMask k l → U) ≃ₗ[R] (ShuffleMask k l → U) :=
@@ -440,8 +473,8 @@ noncomputable def shuffleCosetEquiv
     rw [mul_assoc, hD, mul_one]
   LinearEquiv.ofBijective (shuffleCosetMap ρ) ((Module.End.isUnit_iff _).mp (hmul ▸ hBD.mul hD))
 
-/-- `TauCeti.TypeAHeckeAlgebra.shuffleCosetEquiv` expands `f` as
-`∑ S, T_(S.toPerm) • Pi.single initial (f S)`. -/
+/-- {name}`TauCeti.TypeAHeckeAlgebra.shuffleCosetEquiv` expands {lean}`f` as
+$`\sum_S T_{\operatorname{toPerm}(S)} \cdot \operatorname{Pi.single}(\operatorname{initial}, f(S))`. -/
 theorem shuffleCosetEquiv_apply
     (ρ : TypeAHeckeAlgebra R q l →ₐ[R] Module.End R U) (f : ShuffleMask k l → U) :
     shuffleCosetEquiv k ρ f =
@@ -450,8 +483,9 @@ theorem shuffleCosetEquiv_apply
           (Pi.single ShuffleMask.initial (f S)) :=
   shuffleCosetMap_apply ρ f
 
-/-- `TauCeti.TypeAHeckeAlgebra.shuffleCosetEquiv` sends `Pi.single S u` to
-`T_(S.toPerm) • Pi.single initial u`. -/
+/-- {name}`TauCeti.TypeAHeckeAlgebra.shuffleCosetEquiv` sends
+{lean}`(Pi.single S u : ShuffleMask k l → U)` to
+$`T_{\operatorname{toPerm}(S)} \cdot \operatorname{Pi.single}(\operatorname{initial}, u)`. -/
 @[simp]
 theorem shuffleCosetEquiv_single
     (ρ : TypeAHeckeAlgebra R q l →ₐ[R] Module.End R U) (S : ShuffleMask k l) (u : U) :
@@ -461,8 +495,9 @@ theorem shuffleCosetEquiv_single
   rw [shuffleCosetEquiv, LinearEquiv.ofBijective_apply, shuffleCosetMap, LinearMap.lsum_piSingle,
     LinearMap.comp_apply, LinearMap.single_apply]
 
-/-- The inverse of `TauCeti.TypeAHeckeAlgebra.shuffleCosetEquiv` sends the coset vector
-`T_(S.toPerm) • Pi.single initial u` back to `Pi.single S u`. -/
+/-- The inverse of {name}`TauCeti.TypeAHeckeAlgebra.shuffleCosetEquiv` sends the coset vector
+$`T_{\operatorname{toPerm}(S)} \cdot \operatorname{Pi.single}(\operatorname{initial}, u)` back to
+{lean}`(Pi.single S u : ShuffleMask k l → U)`. -/
 @[simp]
 theorem shuffleCosetEquiv_symm_Tw_toPerm_single_initial
     (ρ : TypeAHeckeAlgebra R q l →ₐ[R] Module.End R U) (S : ShuffleMask k l) (u : U) :
@@ -472,8 +507,8 @@ theorem shuffleCosetEquiv_symm_Tw_toPerm_single_initial
       Pi.single S u := by
   rw [← shuffleCosetEquiv_single, LinearEquiv.symm_apply_apply]
 
-/-- The inverse of `TauCeti.TypeAHeckeAlgebra.shuffleCosetEquiv` fixes vectors supported on the
-initial mask. -/
+/-- The inverse of {name}`TauCeti.TypeAHeckeAlgebra.shuffleCosetEquiv` fixes vectors supported on
+the initial mask. -/
 @[simp]
 theorem shuffleCosetEquiv_symm_single_initial
     (ρ : TypeAHeckeAlgebra R q l →ₐ[R] Module.End R U) (u : U) :
@@ -482,17 +517,18 @@ theorem shuffleCosetEquiv_symm_single_initial
   simpa using shuffleCosetEquiv_symm_Tw_toPerm_single_initial (k := k) ρ ShuffleMask.initial u
 
 variable (k) in
-/-- **The PBW coset basis of `Sh_k(U)`** associated to a basis `b` of `U`: the vectors
-`T_(S.toPerm) • Pi.single initial (b i)` for `(S, i) : ShuffleMask k l × ι` form an `R`-basis of
-`Sh_k(U)`. -/
+/-- *The PBW coset basis of $`\operatorname{Sh}_k(U)`* associated to a basis {lean}`b` of {lean}`U`:
+the vectors
+$`T_{\operatorname{toPerm}(S)} \cdot \operatorname{Pi.single}(\operatorname{initial}, b(i))` for
+$`(S, i)` in {lean}`ShuffleMask k l × ι` form an {lean}`R`-basis of $`\operatorname{Sh}_k(U)`. -/
 noncomputable def shuffleCosetBasis {ι : Type*}
     (ρ : TypeAHeckeAlgebra R q l →ₐ[R] Module.End R U) (b : Module.Basis ι R U) :
     Module.Basis (ShuffleMask k l × ι) R (ShuffleMask k l → U) :=
   ((Pi.basis fun _ : ShuffleMask k l ↦ b).reindex
     (Equiv.sigmaEquivProd (ShuffleMask k l) ι)).map (shuffleCosetEquiv k ρ)
 
-/-- At `(S, i)`, `TauCeti.TypeAHeckeAlgebra.shuffleCosetBasis` is
-`T_(S.toPerm) • Pi.single initial (b i)`. -/
+/-- At $`(S, i)`, {name}`TauCeti.TypeAHeckeAlgebra.shuffleCosetBasis` is
+$`T_{\operatorname{toPerm}(S)} \cdot \operatorname{Pi.single}(\operatorname{initial}, b(i))`. -/
 @[simp]
 theorem shuffleCosetBasis_apply {ι : Type*}
     (ρ : TypeAHeckeAlgebra R q l →ₐ[R] Module.End R U) (b : Module.Basis ι R U)
@@ -502,8 +538,8 @@ theorem shuffleCosetBasis_apply {ι : Type*}
         (Pi.single ShuffleMask.initial (b p.2)) := by
   simp [shuffleCosetBasis]
 
-/-- Coordinates in `TauCeti.TypeAHeckeAlgebra.shuffleCosetBasis` are the coordinates of the
-inverse coset image in `b`. -/
+/-- Coordinates in {name}`TauCeti.TypeAHeckeAlgebra.shuffleCosetBasis` are the coordinates of the
+inverse coset image in {lean}`b`. -/
 @[simp]
 theorem shuffleCosetBasis_repr_apply {ι : Type*}
     (ρ : TypeAHeckeAlgebra R q l →ₐ[R] Module.End R U) (b : Module.Basis ι R U)
@@ -521,18 +557,18 @@ variable {R : Type*} [CommRing R] {q : Rˣ} {k l : ℕ}
 variable {U : Type*} [AddCommGroup U] [Module R U]
 
 variable (k) in
-/-- **The unsigned shuffle module**: `TauCeti.TypeAHeckeAlgebra.shuffleRep k ρ` conjugated by the
-mask-length sign gauge `TauCeti.TypeAHeckeAlgebra.shuffleSignEquiv`. Adjacent masks differ in
-length by `1`, so conjugating by `(-1) ^ S.length` flips the off-diagonal signs `-1` of
-`shuffleRep` to `+1`, turning the mixed block `[[q - q⁻¹, -1], [-1, 0]]` into
-`[[q - q⁻¹, 1], [1, 0]]`. -/
+/-- *The unsigned shuffle module*: {lean}`TauCeti.TypeAHeckeAlgebra.shuffleRep k ρ` conjugated by
+the mask-length sign gauge {name}`TauCeti.TypeAHeckeAlgebra.shuffleSignEquiv`. Adjacent masks differ
+in length by $`1`, so conjugating by $`(-1)^{\operatorname{length}(S)}` flips the off-diagonal signs
+$`-1` of {name}`shuffleRep` to $`+1`, turning the mixed block $`[[q - q^{-1}, -1], [-1, 0]]` into
+$`[[q - q^{-1}, 1], [1, 0]]`. -/
 noncomputable def unsignedShuffleRep
     (ρ : TypeAHeckeAlgebra R q l →ₐ[R] Module.End R U) :
     TypeAHeckeAlgebra R q (k + l) →ₐ[R] Module.End R (ShuffleMask k l → U) :=
   (shuffleSignEquiv R k l U).conjAlgEquiv R |>.toAlgHom.comp (shuffleRep k ρ)
 
-/-- `TauCeti.TypeAHeckeAlgebra.unsignedShuffleRep` conjugates `shuffleRep` by
-`shuffleSignEquiv`. -/
+/-- {name}`TauCeti.TypeAHeckeAlgebra.unsignedShuffleRep` conjugates {name}`shuffleRep` by
+{name}`shuffleSignEquiv`. -/
 theorem unsignedShuffleRep_apply
     (ρ : TypeAHeckeAlgebra R q l →ₐ[R] Module.End R U)
     (x : TypeAHeckeAlgebra R q (k + l)) :
@@ -542,7 +578,8 @@ theorem unsignedShuffleRep_apply
   refine LinearMap.ext fun f ↦ funext fun S ↦ ?_
   simp [unsignedShuffleRep, LinearEquiv.conjAlgEquiv_apply]
 
-/-- Pointwise evaluation of `TauCeti.TypeAHeckeAlgebra.unsignedShuffleRep` at a mask `S`. -/
+/-- Pointwise evaluation of {name}`TauCeti.TypeAHeckeAlgebra.unsignedShuffleRep` at a mask
+{lean}`S`. -/
 theorem unsignedShuffleRep_apply_apply
     (ρ : TypeAHeckeAlgebra R q l →ₐ[R] Module.End R U)
     (x : TypeAHeckeAlgebra R q (k + l)) (f : ShuffleMask k l → U) (S : ShuffleMask k l) :
@@ -550,8 +587,8 @@ theorem unsignedShuffleRep_apply_apply
       (-1 : R) ^ S.length • shuffleRep k ρ x (shuffleSignEquiv R k l U f) S := by
   simp [unsignedShuffleRep_apply]
 
-/-- `TauCeti.TypeAHeckeAlgebra.shuffleSignEquiv` intertwines `shuffleRep` and
-`unsignedShuffleRep`. -/
+/-- {name}`TauCeti.TypeAHeckeAlgebra.shuffleSignEquiv` intertwines {name}`shuffleRep` and
+{name}`unsignedShuffleRep`. -/
 theorem shuffleSignEquiv_comp_shuffleRep
     (ρ : TypeAHeckeAlgebra R q l →ₐ[R] Module.End R U)
     (x : TypeAHeckeAlgebra R q (k + l)) :
@@ -561,8 +598,8 @@ theorem shuffleSignEquiv_comp_shuffleRep
   rw [unsignedShuffleRep_apply]
   simp
 
-/-- When both `i` and `i + 1` are selected in `S`, `T q i` acts by `q` at `S` in
-`unsignedShuffleRep`. -/
+/-- When both {lean}`i` and $`i + 1` are selected in {lean}`S`, {lean}`T q i` acts by {lean}`q` at
+{lean}`S` in {name}`unsignedShuffleRep`. -/
 @[simp]
 theorem unsignedShuffleRep_T_apply_of_mem_of_mem
     (ρ : TypeAHeckeAlgebra R q l →ₐ[R] Module.End R U) {i : Fin (k + l - 1)}
@@ -571,8 +608,9 @@ theorem unsignedShuffleRep_T_apply_of_mem_of_mem
     unsignedShuffleRep k ρ (T q i) f S = (q : R) • f S := by
   simp [unsignedShuffleRep_apply_apply, ha, hb, smul_comm ((-1 : R) ^ S.length) (q : R)]
 
-/-- When `i` is selected and `i + 1` is not, `T q i` acts at `S` in `unsignedShuffleRep` by
-`(q - q⁻¹) • f S + f (S.swap i (i + 1))`, with a `+` sign on the exchange term. -/
+/-- When {lean}`i` is selected and $`i + 1` is not, {lean}`T q i` acts at {lean}`S` in
+{name}`unsignedShuffleRep` by $`(q - q^{-1}) \cdot f(S) + f(\operatorname{swap}(S, i, i + 1))`, with
+a $`+` sign on the exchange term. -/
 @[simp]
 theorem unsignedShuffleRep_T_apply_of_mem_of_notMem
     (ρ : TypeAHeckeAlgebra R q l →ₐ[R] Module.End R U) {i : Fin (k + l - 1)}
@@ -584,8 +622,8 @@ theorem unsignedShuffleRep_T_apply_of_mem_of_notMem
     ShuffleMask.length_swap_of_mem_of_notMem (by simp) ha hb, pow_succ, smul_add,
     smul_comm ((-1 : R) ^ S.length) ((q : R) - ↑q⁻¹)]
 
-/-- When `i` is not selected and `i + 1` is selected, `T q i` acts at `S` in `unsignedShuffleRep`
-by `f (S.swap i (i + 1))`, with no `-` sign. -/
+/-- When {lean}`i` is not selected and $`i + 1` is selected, {lean}`T q i` acts at {lean}`S` in
+{name}`unsignedShuffleRep` by $`f(\operatorname{swap}(S, i, i + 1))`, with no $`-` sign. -/
 @[simp]
 theorem unsignedShuffleRep_T_apply_of_notMem_of_mem
     (ρ : TypeAHeckeAlgebra R q l →ₐ[R] Module.End R U) {i : Fin (k + l - 1)}
@@ -597,8 +635,9 @@ theorem unsignedShuffleRep_T_apply_of_notMem_of_mem
     ← ShuffleMask.length_swap_add_one_of_notMem_of_mem (by simp) ha hb]
   simp [pow_succ]
 
-/-- When neither `i` nor `i + 1` is selected in `S`, `T q i` acts at `S` in `unsignedShuffleRep`
-by the compressed `H_l`-generator `T q (S.restIndex i)`. -/
+/-- When neither {lean}`i` nor $`i + 1` is selected in {lean}`S`, {lean}`T q i` acts at {lean}`S` in
+{name}`unsignedShuffleRep` by the compressed $`H_l`-generator
+$`T(q, \operatorname{restIndex}(S, i))`. -/
 @[simp]
 theorem unsignedShuffleRep_T_apply_of_notMem_of_notMem
     (ρ : TypeAHeckeAlgebra R q l →ₐ[R] Module.End R U) {i : Fin (k + l - 1)}
@@ -609,16 +648,19 @@ theorem unsignedShuffleRep_T_apply_of_notMem_of_notMem
         ShuffleMask.restIndex_lt_sub_one (by simp [Fin.lt_def]) ha hb⟩) (f S) := by
   simp [unsignedShuffleRep_apply_apply, ha, hb]
 
-/-- **Sign-free monomial action of inverse shuffle words**: in `unsignedShuffleRep`, the inverse
-shuffle word of `S` sends `Pi.single initial u` directly to `Pi.single S u`, with no `(-1)` sign. -/
+/-- *Sign-free monomial action of inverse shuffle words*: in {name}`unsignedShuffleRep`, the inverse
+shuffle word of {lean}`S` sends {lean}`(Pi.single ShuffleMask.initial u : ShuffleMask k l → U)`
+directly to {lean}`(Pi.single S u : ShuffleMask k l → U)`, with no $`(-1)` sign. -/
 theorem unsignedShuffleRep_shuffleInvWord_single_initial
     (ρ : TypeAHeckeAlgebra R q l →ₐ[R] Module.End R U) (S : ShuffleMask k l) (u : U) :
     unsignedShuffleRep k ρ (shuffleInvWord q S) (Pi.single ShuffleMask.initial u) =
       Pi.single S u := by
   simp [unsignedShuffleRep_apply, shuffleRep_shuffleInvWord_single_initial]
 
-/-- **Sign-free leading coefficient of `T_(S.toPerm)`**: in `unsignedShuffleRep`, `T_(S.toPerm)`
-sends `Pi.single initial u` to a function with value `u` at `S`. -/
+/-- *Sign-free leading coefficient of $`T_{\operatorname{toPerm}(S)}`*: in
+{name}`unsignedShuffleRep`, $`T_{\operatorname{toPerm}(S)}` sends
+{lean}`(Pi.single ShuffleMask.initial u : ShuffleMask k l → U)` to a function with value {lean}`u`
+at {lean}`S`. -/
 theorem unsignedShuffleRep_Tw_toPerm_single_initial_apply_self
     (ρ : TypeAHeckeAlgebra R q l →ₐ[R] Module.End R U) (S : ShuffleMask k l) (u : U) :
     unsignedShuffleRep k ρ (Tw q (permCoxeterSystem (k + l)) S.toPerm)

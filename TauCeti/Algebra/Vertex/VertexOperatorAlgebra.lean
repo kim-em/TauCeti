@@ -12,6 +12,8 @@ public import TauCeti.LinearAlgebra.Eigenspace.Separation
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Vertex operator algebras on an existing native state space
 
@@ -22,7 +24,7 @@ zero and no negative degrees. Both structures retain the native formal vertex al
 the same state space, hence its full Borcherds identity and its adjoint weak module.
 
 The mathematical fields and the two-layer distinction follow Fedor Popov's
-`VOA/Core/VertexOperatorAlgebra.lean`, revision faedf8eb9e3fe275d3ac09e645aac694e496e965.
+VOA/Core/VertexOperatorAlgebra.lean file, revision faedf8eb9e3fe275d3ac09e645aac694e496e965.
 General graded VOAs follow Frenkel–Lepowsky–Meurman, Section 8.10, and
 Lepowsky–Li, Definition 3.1.22, as cited by the source. CFT type follows Gannon,
 Definition 5.1.3(b), page 318. Leonardo Rastelli supplied the informal mathematics.
@@ -132,7 +134,7 @@ theorem grading_eq_eigenspace_L_zero (d : ℤ) :
     (fun j v hv ↦ Module.End.mem_eigenspace_iff.mpr (A.L_zero_apply hv))
     A.isInternal_grading.submodule_iSup_eq_top Int.cast_injective d).symm
 
-/-- The Virasoro mode `L(-1)` equals the translation operator. -/
+/-- The Virasoro mode $`L(-1)` equals the translation operator. -/
 @[simp]
 theorem L_neg_one_eq_translation : A.L (-1) = A.translation := by
   apply LinearMap.ext
@@ -213,7 +215,7 @@ private theorem grading_eq_bot_of_neg_of_naturalPieces (B : GradedFormalVertexAx
     (Module.End.mem_eigenspace_iff.mpr (hf hv))
 
 omit [Field K] charZeroK in
-/-- The `(0, -2)` Virasoro identity on the vacuum forces conformal weight two. -/
+/-- The $`(0, -2)` Virasoro identity on the vacuum forces conformal weight two. -/
 private theorem conformal_eigenvalue_of_virasoro {R W : Type*} [CommRing R]
     [AddCommGroup W] [Module R W] (B : FormalVertexAxioms R W) (ω : W)
     (hmode : ⁅(B.field ω)[[1]], (B.field ω)[[-1]]⁆ = (2 : R) • (B.field ω)[[-1]]) :
@@ -403,13 +405,13 @@ variable {K V : Type*} [Field K] [CharZero K]
 
 namespace VertexOperatorAlgebraAxioms
 
-/-- The `(2, -2)` Virasoro commutator in a form shared by charge comparisons. -/
+/-- The $`(2, -2)` Virasoro commutator in a form shared by charge comparisons. -/
 private theorem lie_L_two_neg_two (A : VertexOperatorAlgebraAxioms K V) :
     ⁅A.L 2, A.L (-2)⁆ = (4 : K) • A.L 0 +
       ((2 : K)⁻¹ * A.centralCharge) • (1 : Module.End K V) := by
   convert A.lie_L 2 (-2) using 2 <;> norm_num
 
-/-- Equal Virasoro modes `L(2)`, `L(-2)` and `L(0)` imply equal central charges. -/
+/-- Equal Virasoro modes $`L(2)`, $`L(-2)` and $`L(0)` imply equal central charges. -/
 theorem centralCharge_eq_of_same_L (A B : VertexOperatorAlgebraAxioms K V)
     (h2 : A.L 2 = B.L 2) (hneg2 : A.L (-2) = B.L (-2))
     (h0 : A.L 0 = B.L 0) : A.centralCharge = B.centralCharge := by

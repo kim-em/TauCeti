@@ -7,19 +7,22 @@ module
 
 public import Mathlib.Algebra.Ring.NonZeroDivisors
 public import TauCeti.Algebra.GroupWithZero.NonZeroDivisors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divisibility of powers by nonzerodivisors in commutative rings
 
-In a commutative ring `R`, if `w ^ n` (`n ≠ 0`) is a nonzerodivisor and divisibility by `w ^ n` is
-detected on `n`-th powers, then divisibility by `w` is also detected on `n`-th powers: multiplying
-`w ^ n ∣ z ^ n` by `(w ^ n) ^ (n - 1)` gives `(w ^ n) ^ n ∣ (z * w ^ (n - 1)) ^ n`, hence
-`w ^ n ∣ z * w ^ (n - 1)`, and cancelling the nonzerodivisor `w ^ (n - 1)` gives `w ∣ z`.
+In a commutative ring $`R`, if $`w^n` ($`n \ne 0`) is a nonzerodivisor and divisibility by $`w^n` is
+detected on $`n`-th powers, then divisibility by $`w` is also detected on $`n`-th powers:
+multiplying $`w^n \mid z^n` by $`(w^n)^{n - 1}` gives $`(w^n)^n \mid (z \cdot w^{n - 1})^n`, hence
+$`w^n \mid z \cdot w^{n - 1}`, and cancelling the nonzerodivisor $`w^{n - 1}` gives $`w \mid z`.
 
 ## Main results
 
-* `TauCeti.dvd_of_pow_dvd_pow`: if `w ^ n ∈ R⁰` (`n ≠ 0`) and `(w ^ n) ^ n ∣ u ^ n → w ^ n ∣ u`
-  for all `u`, then `w ^ n ∣ z ^ n → w ∣ z`.
+* {forward}`TauCeti.dvd_of_pow_dvd_pow`: if $`w^n \in R^0` ($`n \ne 0`) and
+  $`(w^n)^n \mid u^n \to w^n \mid u` for all $`u`, then $`w^n \mid z^n \to w \mid z`.
 -/
 
 public section
@@ -28,8 +31,9 @@ open scoped nonZeroDivisors
 
 namespace TauCeti
 
-/-- In a commutative ring `R`, if `w ^ n` (`n ≠ 0`) is a nonzerodivisor and divisibility by `w ^ n`
-is detected on `n`-th powers, then divisibility by `w` is also detected on `n`-th powers. -/
+/-- In a commutative ring {lean}`R`, if $`w^n` ($`n \ne 0`) is a nonzerodivisor and divisibility by
+$`w^n` is detected on {lean}`n`-th powers, then divisibility by {lean}`w` is also detected on
+{lean}`n`-th powers. -/
 theorem dvd_of_pow_dvd_pow {R : Type*} [CommRing R] {w z : R} {n : ℕ} (hn : n ≠ 0)
     (hw : w ^ n ∈ R⁰) (hinj : ∀ u : R, (w ^ n) ^ n ∣ u ^ n → w ^ n ∣ u) (hz : w ^ n ∣ z ^ n) :
     w ∣ z := by

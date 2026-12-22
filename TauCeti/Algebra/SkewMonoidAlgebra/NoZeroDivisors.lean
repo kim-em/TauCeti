@@ -7,29 +7,36 @@ module
 
 public import Mathlib.Algebra.Group.UniqueProds.Basic
 public import Mathlib.Algebra.SkewMonoidAlgebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Unique-product coefficient extraction and `NoZeroDivisors` for skew monoid algebras
+# Unique-product coefficient extraction and {name}`NoZeroDivisors` for skew monoid algebras
 
-If a product exponent `a * b` in `SkewMonoidAlgebra R G` can be reached in at most one way from
-the supports of `P` and `Q`, then `(P * Q).coeff (a * b) = P.coeff a * a • Q.coeff b`
-(`SkewMonoidAlgebra.coeff_mul_mul_of_uniqueMul`). Consequently, a skew monoid algebra over a
-multiplication with `UniqueProds`, coefficients without zero divisors, and a left-cancellative
-zero-preserving action has no zero divisors (`SkewMonoidAlgebra.instNoZeroDivisors`).
+If a product exponent $`a \cdot b` in {name}`SkewMonoidAlgebra` $`R` $`G` can be reached in at most
+one way from the supports of $`P` and $`Q`, then
+$`\operatorname{coeff}(P \cdot Q, a \cdot b) = \operatorname{coeff}(P, a) \cdot (a \bullet \operatorname{coeff}(Q, b))`
+({forward}`SkewMonoidAlgebra.coeff_mul_mul_of_uniqueMul`). Consequently, a skew monoid algebra over
+a multiplication with {name}`UniqueProds`, coefficients without zero divisors, and a
+left-cancellative zero-preserving action has no zero divisors
+({forward}`SkewMonoidAlgebra.instNoZeroDivisors`).
 
 ## References
 
-* D. Testa, `Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors`
-  (`MonoidAlgebra.coeff_mul_mul_of_uniqueMul` and its companion `NoZeroDivisors` instance),
-  adapted here to the twisted multiplication of `SkewMonoidAlgebra`.
+* D. Testa, {module -checked}`Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors`
+  ({name (scope := "Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors")}`MonoidAlgebra.coeff_mul_mul_of_uniqueMul`
+  and its companion {name}`NoZeroDivisors` instance), adapted here to the twisted multiplication of
+  {name}`SkewMonoidAlgebra`.
 -/
 
 public section
 
 namespace SkewMonoidAlgebra
 
-/-- The coefficient of a monomial in a product `P * Q` that can be reached in at most one way
-as a product of monomials in the supports of `P` and `Q` is `P.coeff a * a • Q.coeff b`. -/
+/-- The coefficient of a monomial in a product $`P \cdot Q` that can be reached in at most one way
+as a product of monomials in the supports of {lean}`P` and {lean}`Q` is
+{lean}`P.coeff a * a • Q.coeff b`. -/
 theorem coeff_mul_mul_of_uniqueMul {G R : Type*} [Mul G] [Semiring R] [SMulZeroClass G R]
     {P Q : SkewMonoidAlgebra R G} {a b : G}
     (h : UniqueMul P.support Q.support a b) :

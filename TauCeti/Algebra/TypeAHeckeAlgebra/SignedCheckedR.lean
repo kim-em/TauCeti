@@ -13,72 +13,84 @@ import TauCeti.Data.Fin.Tuple.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The signed checked R-matrix on word spaces
 
-Let `ι` be a linearly ordered alphabet in which every letter is designated positive or negative
-(by a decidable predicate `pos`), and let `s` be an element of a commutative ring `R`; put
-`Q = s ^ 2`, so that in the positive-real setting `s = √Q`. The *signed checked R-matrix* acts on
-two strands `j` and `k` of a basis word `w` of the word space `(Fin n → ι) →₀ R`, depending only on
-the letters `a = w j` and `b = w k`:
+Let $`\iota` be a linearly ordered alphabet in which every letter is designated positive or negative
+(by a decidable predicate $`\operatorname{pos}`), and let $`s` be an element of a commutative ring
+$`R`; put $`Q = s^2`, so that in the positive-real setting $`s = \sqrt{Q}`. The _signed checked
+R-matrix_ acts on two strands $`j` and $`k` of a basis word $`w` of the word space of finitely
+supported functions from $`\operatorname{Fin}(n) \to \iota` to $`R`, depending only on the letters
+$`a = w(j)` and $`b = w(k)`:
 
-* if `a = b`, the word is multiplied by `Q` when `a` is positive and by `-1` when `a` is negative;
-* if `a < b`, it is sent to `(Q - 1) • w - s • w'`, where `w'` exchanges the two letters;
-* if `b < a`, it is sent to `-(s • w')`.
+* if $`a = b`, the word is multiplied by $`Q` when $`a` is positive and by $`-1` when $`a` is
+  negative;
+* if $`a < b`, it is sent to $`(Q - 1) \cdot w - s \cdot w'`, where $`w'` exchanges the two letters;
+* if $`b < a`, it is sent to $`-(s \cdot w')`.
 
-On a two-letter block `{a ⊗ b, b ⊗ a}` with `a < b` its matrix is `[[Q - 1, -s], [-s, 0]]`. Write
-`X = TauCeti.signedCheckedR pos s j k`. It satisfies the quadratic relation `(X - Q) (X + 1) = 0`,
-so over a field its eigenvalues lie among `Q` and `-1`; operators on disjoint pairs of strands
-commute; and operators on two pairs sharing a strand satisfy the braid relation. These identities
-hold for every `s`, so the adjacent operators satisfy the defining relations of the type-A Hecke
-algebra in the normalization `gᵢ = s Tᵢ`, `(gᵢ - Q) (gᵢ + 1) = 0`. When `s` is a unit they are
-invertible and define a braid group representation `TauCeti.signedCheckedRep`, and the rescaled
-operators `s⁻¹ • X` satisfy the quadratic relation `T * T = (s - s⁻¹) • T + 1` in the convention
-`(Tᵢ - s) (Tᵢ + s⁻¹) = 0`.
+On a two-letter block $`\{a \otimes b, b \otimes a\}` with $`a < b` its matrix is
+$`[[Q - 1, -s], [-s, 0]]`. Write $`X` =
+{forward_lean (ns := TauCeti)}`TauCeti.signedCheckedR pos s j k`. It satisfies the quadratic
+relation $`(X - Q)(X + 1) = 0`, so over a field its eigenvalues lie among $`Q` and $`-1`; operators
+on disjoint pairs of strands commute; and operators on two pairs sharing a strand satisfy the braid
+relation. These identities hold for every $`s`, so the adjacent operators satisfy the defining
+relations of the type-A Hecke algebra in the normalization $`g_i = s T_i`,
+$`(g_i - Q) (g_i + 1) = 0`. When $`s` is a unit they are invertible and define a braid group
+representation {forward}`TauCeti.signedCheckedRep`, and the rescaled operators $`s^{-1} \cdot X`
+satisfy the quadratic relation $`T \cdot T = (s - s^{-1}) \cdot T + 1` in the convention
+$`(T_i - s) (T_i + s^{-1}) = 0`.
 
 The matrix of the operator in the word basis is symmetric, the algebraic form of its
-self-adjointness for real `s` on the Hilbert space with this orthonormal basis. The atomic tensor
+self-adjointness for real $`s` on the Hilbert space with this orthonormal basis. The atomic tensor
 models of Markov traces on the Hecke algebras with a positive real parameter are built from these
 operators, on ordered alphabets of positive and negative letters that also carry weights.
 
-If every letter is positive, reversing the order of the alphabet turns the operator into a
-rescaled Jimbo R-matrix at the parameter `-s`: `X = (-s) • T_{-s}` on `ιᵒᵈ`
-(`TauCeti.signedCheckedR_eq_jimboGenerator`). Negative letters have no such description; signed
-alphabets of this kind arise from the vector representation of the quantum supergroup
-`U_q(gl(m|n))`.
+If every letter is positive, reversing the order of the alphabet turns the operator into a rescaled
+Jimbo R-matrix at the parameter $`-s`: $`X = (-s) \cdot T_{-s}` on $`\iota^{od}`
+({forward}`TauCeti.signedCheckedR_eq_jimboGenerator`). Negative letters have no such description;
+signed alphabets of this kind arise from the vector representation of the quantum supergroup
+$`U_q(gl(m|n))`.
 
 ## Main definitions
 
-* `TauCeti.signedCheckedR`: the signed checked R-matrix acting on two strands of the word space.
-* `TauCeti.signedCheckedRUnit`: for a unit `s`, the operator on two adjacent strands, as a unit.
-* `TauCeti.signedCheckedRep`: the braid group representation on the word space.
+* {forward}`TauCeti.signedCheckedR`: the signed checked R-matrix acting on two strands of the word
+  space.
+* {forward}`TauCeti.signedCheckedRUnit`: for a unit $`s`, the operator on two adjacent strands, as a
+  unit.
+* {forward}`TauCeti.signedCheckedRep`: the braid group representation on the word space.
 
 ## Main results
 
-* `TauCeti.signedCheckedR_mul_self`: the quadratic relation `X * X = (Q - 1) • X + Q • 1`.
-* `TauCeti.signedCheckedR_mul_comm`: operators on disjoint pairs of strands commute.
-* `TauCeti.signedCheckedR_braid`: the braid relation.
-* `TauCeti.signedCheckedR_single_apply_comm`: the matrix in the word basis is symmetric.
-* `TauCeti.signedCheckedR_apply`: the coefficient of a word in the image of an arbitrary vector.
-* `TauCeti.isSelfAdjoint_signedCheckedR_single_apply`: for self-adjoint `s` the coefficients in
-  the word basis are self-adjoint.
-* `TauCeti.signedCheckedR_comp_lmapDomain`: the operators are local, so an embedding of words
-  along a map of strands intertwines the operators on corresponding strands. Special cases are
-  `TauCeti.signedCheckedR_comp_lmapDomain_snoc`, appending a letter, and
-  `TauCeti.signedCheckedR_castAdd_comp_lmapDomain_append` and
-  `TauCeti.signedCheckedR_natAdd_comp_lmapDomain_append`, appending a word on either side.
-* `TauCeti.commute_productDensity_signedCheckedR`: the operators commute with every product
+* {forward}`TauCeti.signedCheckedR_mul_self`: the quadratic relation
+  $`X \cdot X = (Q - 1) \cdot X + Q \cdot 1`.
+* {forward}`TauCeti.signedCheckedR_mul_comm`: operators on disjoint pairs of strands commute.
+* {forward}`TauCeti.signedCheckedR_braid`: the braid relation.
+* {forward}`TauCeti.signedCheckedR_single_apply_comm`: the matrix in the word basis is symmetric.
+* {forward}`TauCeti.signedCheckedR_apply`: the coefficient of a word in the image of an arbitrary
+  vector.
+* {forward}`TauCeti.isSelfAdjoint_signedCheckedR_single_apply`: for self-adjoint $`s` the
+  coefficients in the word basis are self-adjoint.
+* {forward}`TauCeti.signedCheckedR_comp_lmapDomain`: the operators are local, so an embedding of
+  words along a map of strands intertwines the operators on corresponding strands. Special cases are
+  {forward}`TauCeti.signedCheckedR_comp_lmapDomain_snoc`, appending a letter, and
+  {forward}`TauCeti.signedCheckedR_castAdd_comp_lmapDomain_append` and
+  {forward}`TauCeti.signedCheckedR_natAdd_comp_lmapDomain_append`, appending a word on either side.
+* {forward}`TauCeti.commute_productDensity_signedCheckedR`: the operators commute with every product
   density, since they only permute the letters of a word.
-* `TauCeti.inv_smul_signedCheckedR_mul_self`: the Hecke quadratic relation for `s⁻¹ • X`.
-* `TauCeti.signedCheckedR_eq_jimboGenerator`: the comparison with the Jimbo R-matrix for an
+* {forward}`TauCeti.inv_smul_signedCheckedR_mul_self`: the Hecke quadratic relation for
+  $`s^{-1} \cdot X`.
+* {forward}`TauCeti.signedCheckedR_eq_jimboGenerator`: the comparison with the Jimbo R-matrix for an
   alphabet of positive letters.
 
 ## References
 
-* Yu. A. Neretin, *Some remarks on traces on the infinite-dimensional Iwahori–Hecke algebra*,
+* Yu. A. Neretin, _Some remarks on traces on the infinite-dimensional Iwahori–Hecke algebra_,
   arXiv:2101.02133, §§1.6–1.7 and §3.1, for the signed product model.
-* M. Jimbo, *A q-analogue of U(gl(N+1)), Hecke algebra, and the Yang-Baxter equation*, Lett.
+* M. Jimbo, _A q-analogue of U(gl(N+1)), Hecke algebra, and the Yang-Baxter equation_, Lett.
   Math. Phys. 11 (1986), 247–252.
 -/
 
@@ -91,11 +103,11 @@ namespace TauCeti
 variable {R : Type*} [CommRing R] {ι : Type*} [LinearOrder ι] (pos : ι → Prop) [DecidablePred pos]
   {n : ℕ}
 
-/-- The signed checked R-matrix acting on the strands `j` and `k` of the word space
-`(Fin n → ι) →₀ R`, with `Q = s ^ 2`. On a basis word `w` it multiplies `w` by `Q` if
-`w j = w k` is positive and by `-1` if it is negative; it sends `w` to `(Q - 1) • w - s • w'` if
-`w j < w k`, and to `-(s • w')` if `w k < w j`, where `w'` exchanges the letters at `j` and
-`k`. -/
+/-- The signed checked R-matrix acting on the strands {lean}`j` and {lean}`k` of the word space
+{lean}`(Fin n → ι) →₀ R`, with $`Q = s^2`. On a basis word $`w` it multiplies $`w` by $`Q` if
+$`w(j) = w(k)` is positive and by $`-1` if it is negative; it sends $`w` to
+$`(Q - 1) \cdot w - s \cdot w'` if $`w(j) < w(k)`, and to $`-(s \cdot w')` if $`w(k) < w(j)`, where
+$`w'` exchanges the letters at {lean}`j` and {lean}`k`. -/
 noncomputable def signedCheckedR (s : R) (j k : Fin n) : Module.End R ((Fin n → ι) →₀ R) :=
   linearCombination R fun w ↦
     if w j = w k then (if pos (w j) then s ^ 2 else -1) • single w 1
@@ -111,8 +123,8 @@ theorem signedCheckedR_single_one (s : R) (j k : Fin n) (w : Fin n → ι) :
       else -(s • single (w ∘ Equiv.swap j k) 1) := by
   simp [signedCheckedR]
 
-/-- The value of the signed checked R-matrix on the strands `j` and `k` on a basis word whose
-letters at `j` and `k` are `x` and `y`. -/
+/-- The value of the signed checked R-matrix on the strands {lean}`j` and {lean}`k` on a basis word
+whose letters at {lean}`j` and {lean}`k` are {lean}`x` and {lean}`y`. -/
 theorem signedCheckedR_single_update_update (s : R) {j k : Fin n} (hjk : j ≠ k)
     (w : Fin n → ι) (x y : ι) :
     signedCheckedR pos s j k (single (update (update w j x) k y) 1) =
@@ -127,8 +139,9 @@ theorem signedCheckedR_single_update_update (s : R) {j k : Fin n} (hjk : j ≠ k
   rw [signedCheckedR_single_one, hswap]
   simp only [update_of_ne hjk, Function.update_self]
 
-/-- The quadratic relation `X * X = (Q - 1) • X + Q • 1`, `Q = s ^ 2`, of the signed checked
-R-matrix, that is `(X - Q) (X + 1) = 0`; over a field its eigenvalues lie among `Q` and `-1`. -/
+/-- The quadratic relation $`X \cdot X = (Q - 1) \cdot X + Q \cdot 1`, $`Q = s^2`, of the signed
+checked R-matrix, that is $`(X - Q)(X + 1) = 0`; over a field its eigenvalues lie among $`Q` and
+$`-1`. -/
 theorem signedCheckedR_mul_self (s : R) (j k : Fin n) :
     signedCheckedR pos s j k * signedCheckedR pos s j k =
       (s ^ 2 - 1) • signedCheckedR pos s j k + s ^ 2 • 1 := by
@@ -183,7 +196,7 @@ theorem signedCheckedR_mul_comm (s : R) {j k l m : Fin n} (h : [j, k, l, m].Nodu
     (try split_ifs) <;> module
 
 /-- The braid relation for signed checked R-matrices on two pairs of strands sharing the strand
-`k`, the Yang-Baxter equation for the signed checked R-matrix. -/
+{lean}`k`, the Yang-Baxter equation for the signed checked R-matrix. -/
 theorem signedCheckedR_braid (s : R) {j k l : Fin n} (hjk : j ≠ k) (hkl : k ≠ l) (hjl : j ≠ l) :
     signedCheckedR pos s j k * signedCheckedR pos s k l * signedCheckedR pos s j k =
       signedCheckedR pos s k l * signedCheckedR pos s j k * signedCheckedR pos s k l := by
@@ -215,8 +228,9 @@ theorem signedCheckedR_braid (s : R) {j k l : Fin n} (hjk : j ≠ k) (hkl : k �
     (try split_ifs) <;> module
 
 /-- The matrix of the signed checked R-matrix in the word basis is symmetric: the coefficient of
-`v` in the image of `w` is the coefficient of `w` in the image of `v`. For real `s` this is the
-self-adjointness of the operator for the inner product in which the words are orthonormal. -/
+{lean}`v` in the image of {lean}`w` is the coefficient of {lean}`w` in the image of {lean}`v`. For
+real {lean}`s` this is the self-adjointness of the operator for the inner product in which the words
+are orthonormal. -/
 theorem signedCheckedR_single_apply_comm (s : R) (j k : Fin n) (v w : Fin n → ι) :
     signedCheckedR pos s j k (single w 1) v = signedCheckedR pos s j k (single v 1) w := by
   by_cases hvw : v = w
@@ -244,9 +258,10 @@ theorem signedCheckedR_single_apply_comm (s : R) (j k : Fin n) (v w : Fin n → 
     have hw' : v ∘ Equiv.swap j k ≠ w := fun h ↦ hw h.symm
     split_ifs <;> simp [hvw, Ne.symm hvw, hv', hw']
 
-/-- The coefficient of a word `u` in the image of an arbitrary vector `v` under the signed
-checked R-matrix. Since the matrix is symmetric, it only involves the coefficients of `v` at `u`
-and at the word `u ∘ Equiv.swap j k` exchanging the letters at `j` and `k`. -/
+/-- The coefficient of a word {lean}`u` in the image of an arbitrary vector {lean}`v` under the
+signed checked R-matrix. Since the matrix is symmetric, it only involves the coefficients of
+{lean}`v` at {lean}`u` and at the word {lean}`u ∘ Equiv.swap j k` exchanging the letters at
+{lean}`j` and {lean}`k`. -/
 theorem signedCheckedR_apply (s : R) (j k : Fin n) (v : (Fin n → ι) →₀ R) (u : Fin n → ι) :
     signedCheckedR pos s j k v u =
       if u j = u k then (if pos (u j) then s ^ 2 else -1) * v u
@@ -263,8 +278,8 @@ theorem signedCheckedR_apply (s : R) (j k : Fin n) (v : (Fin n → ι) →₀ R)
     split_ifs <;> simp only [sub_apply, smul_apply, neg_apply, single_apply,
       smul_eq_mul, eq_comm (a := w)] <;> split_ifs <;> ring
 
-/-- For self-adjoint `s`, the coefficients of the signed checked R-matrix in the word basis are
-self-adjoint. -/
+/-- For self-adjoint {lean}`s`, the coefficients of the signed checked R-matrix in the word basis
+are self-adjoint. -/
 theorem isSelfAdjoint_signedCheckedR_single_apply [StarRing R] {s : R} (hs : IsSelfAdjoint s)
     (j k : Fin n) (w u : Fin n → ι) :
     IsSelfAdjoint (signedCheckedR pos s j k (single w 1) u) := by
@@ -280,11 +295,12 @@ theorem isSelfAdjoint_signedCheckedR_single_apply [StarRing R] {s : R} (hs : IsS
     | exact hs.neg
     | exact (hQ.sub (.one R)).sub hs
 
-/-- **Locality of the signed checked R-matrix.** Let `E` embed the words on `m` strands into the
-words on `n` strands along the strand map `f`, so that `E u` carries the letter `u i` at the
-strand `f i`, and suppose that `E` intertwines the exchange of the strands `j` and `k` with that
-of `f j` and `f k`. Then `E` intertwines the signed checked R-matrix on the strands `j` and `k`
-with the one on the strands `f j` and `f k`. -/
+/-- *Locality of the signed checked R-matrix.* Let {lean}`E` embed the words on {lean}`m` strands
+into the words on {lean}`n` strands along the strand map {lean}`f`, so that $`E(u)` carries the
+letter $`u(i)` at the strand $`f(i)`, and suppose that {lean}`E` intertwines the exchange of the
+strands {lean}`j` and {lean}`k` with that of {lean}`f j` and {lean}`f k`. Then {lean}`E` intertwines
+the signed checked R-matrix on the strands {lean}`j` and {lean}`k` with the one on the strands
+{lean}`f j` and {lean}`f k`. -/
 theorem signedCheckedR_comp_lmapDomain {m : ℕ} (s : R) {f : Fin m → Fin n}
     (E : (Fin m → ι) → Fin n → ι) (hE : ∀ u i, E u (f i) = u i) (j k : Fin m)
     (hswap : ∀ u, E u ∘ Equiv.swap (f j) (f k) = E (u ∘ Equiv.swap j k)) :
@@ -305,8 +321,8 @@ theorem signedCheckedR_comp_lmapDomain_snoc (s : R) (j k : Fin n) (a : ι) :
   signedCheckedR_comp_lmapDomain pos s _ (fun _ _ ↦ Fin.snoc_castSucc ..) j k
     (fun _ ↦ Fin.snoc_comp_swap_castSucc ..)
 
-/-- Appending a word of `n` letters on the right intertwines the signed checked R-matrix on two
-strands with the one on the same two strands of the longer words. -/
+/-- Appending a word of {lean}`n` letters on the right intertwines the signed checked R-matrix on
+two strands with the one on the same two strands of the longer words. -/
 theorem signedCheckedR_castAdd_comp_lmapDomain_append {m : ℕ} (s : R) (j k : Fin m)
     (v : Fin n → ι) :
     (signedCheckedR pos s (Fin.castAdd n j) (Fin.castAdd n k)).comp
@@ -315,8 +331,8 @@ theorem signedCheckedR_castAdd_comp_lmapDomain_append {m : ℕ} (s : R) (j k : F
   signedCheckedR_comp_lmapDomain pos s _ (fun _ _ ↦ Fin.append_left ..) j k
     (fun _ ↦ Fin.append_comp_swap_castAdd ..)
 
-/-- Prepending a word of `m` letters on the left intertwines the signed checked R-matrix on two
-strands with the one on the corresponding two strands of the longer words. -/
+/-- Prepending a word of {lean}`m` letters on the left intertwines the signed checked R-matrix on
+two strands with the one on the corresponding two strands of the longer words. -/
 theorem signedCheckedR_natAdd_comp_lmapDomain_append {m : ℕ} (s : R) (j k : Fin n)
     (u : Fin m → ι) :
     (signedCheckedR pos s (Fin.natAdd m j) (Fin.natAdd m k)).comp
@@ -343,8 +359,8 @@ section Unit
 
 variable (s : Rˣ)
 
-/-- The signed checked R-matrix is invertible when `s` is a unit, with right inverse
-`s⁻¹ ^ 2 • (X + (1 - Q) • 1)`. -/
+/-- The signed checked R-matrix is invertible when {lean}`s` is a unit, with right inverse
+$`{s^{-1}}^2 \cdot (X + (1 - Q) \cdot 1)`. -/
 theorem signedCheckedR_mul_smul_add (j k : Fin n) :
     signedCheckedR pos (s : R) j k * ((((s⁻¹ : Rˣ) : R) ^ 2) •
       (signedCheckedR pos (s : R) j k + (1 - (s : R) ^ 2) • 1)) = 1 := by
@@ -355,8 +371,8 @@ theorem signedCheckedR_mul_smul_add (j k : Fin n) :
   · ring
   · linear_combination hs
 
-/-- The signed checked R-matrix is invertible when `s` is a unit, with left inverse
-`s⁻¹ ^ 2 • (X + (1 - Q) • 1)`. -/
+/-- The signed checked R-matrix is invertible when {lean}`s` is a unit, with left inverse
+$`{s^{-1}}^2 \cdot (X + (1 - Q) \cdot 1)`. -/
 theorem smul_add_mul_signedCheckedR (j k : Fin n) :
     ((((s⁻¹ : Rˣ) : R) ^ 2) • (signedCheckedR pos (s : R) j k + (1 - (s : R) ^ 2) • 1)) *
       signedCheckedR pos (s : R) j k = 1 := by
@@ -367,17 +383,17 @@ theorem smul_add_mul_signedCheckedR (j k : Fin n) :
   · ring
   · linear_combination hs
 
-/-- **The Hecke normalization.** For a unit `s`, the rescaled operator `T = s⁻¹ • X` satisfies the
-type-A Hecke quadratic relation `T * T = (s - s⁻¹) • T + 1`, equivalently
-`(T - s) * (T + s⁻¹) = 0`. -/
+/-- *The Hecke normalization.* For a unit {lean}`s`, the rescaled operator $`T = s^{-1} \cdot X`
+satisfies the type-A Hecke quadratic relation $`T \cdot T = (s - s^{-1}) \cdot T + 1`, equivalently
+$`(T - s) \cdot (T + s^{-1}) = 0`. -/
 theorem inv_smul_signedCheckedR_mul_self (j k : Fin n) :
     (((s⁻¹ : Rˣ) : R) • signedCheckedR pos (s : R) j k) *
         (((s⁻¹ : Rˣ) : R) • signedCheckedR pos (s : R) j k) =
       ((s : R) - ((s⁻¹ : Rˣ) : R)) • (((s⁻¹ : Rˣ) : R) • signedCheckedR pos (s : R) j k) + 1 :=
   inv_smul_mul_self_of_mul_self s (signedCheckedR_mul_self pos _ j k)
 
-/-- The signed checked R-matrix on the two strands crossed by the elementary braid `σ i`, as a
-unit, with inverse `s⁻¹ ^ 2 • (X + (1 - Q) • 1)`. -/
+/-- The signed checked R-matrix on the two strands crossed by the elementary braid $`\sigma i`, as a
+unit, with inverse $`{s^{-1}}^2 \cdot (X + (1 - Q) \cdot 1)`. -/
 noncomputable def signedCheckedRUnit (i : Fin (n - 1)) : (Module.End R ((Fin n → ι) →₀ R))ˣ where
   val := signedCheckedR pos (s : R) (BraidGroup.strand i) (BraidGroup.strandSucc i)
   inv := (((s⁻¹ : Rˣ) : R) ^ 2) •
@@ -386,14 +402,14 @@ noncomputable def signedCheckedRUnit (i : Fin (n - 1)) : (Module.End R ((Fin n �
   val_inv := signedCheckedR_mul_smul_add pos s _ _
   inv_val := smul_add_mul_signedCheckedR pos s _ _
 
-/-- The value of the unit `TauCeti.signedCheckedRUnit`. -/
+/-- The value of the unit {name}`TauCeti.signedCheckedRUnit`. -/
 @[simp]
 theorem signedCheckedRUnit_val (i : Fin (n - 1)) :
     ((signedCheckedRUnit pos s i : (Module.End R ((Fin n → ι) →₀ R))ˣ) :
       Module.End R ((Fin n → ι) →₀ R)) =
       signedCheckedR pos (s : R) (BraidGroup.strand i) (BraidGroup.strandSucc i) := (rfl)
 
-/-- The value of the inverse of the unit `TauCeti.signedCheckedRUnit`. -/
+/-- The value of the inverse of the unit {name}`TauCeti.signedCheckedRUnit`. -/
 @[simp]
 theorem signedCheckedRUnit_inv_val (i : Fin (n - 1)) :
     (((signedCheckedRUnit pos s i : (Module.End R ((Fin n → ι) →₀ R))ˣ)⁻¹ :
@@ -402,8 +418,9 @@ theorem signedCheckedRUnit_inv_val (i : Fin (n - 1)) :
         (signedCheckedR pos (s : R) (BraidGroup.strand i) (BraidGroup.strandSucc i) +
           (1 - (s : R) ^ 2) • 1) := (rfl)
 
-/-- The signed checked representation of the braid group on the word space `(Fin n → ι) →₀ R`:
-the elementary braid `σ i` acts by the signed checked R-matrix on the strands `i` and `i + 1`. -/
+/-- The signed checked representation of the braid group on the word space {lean}`(Fin n → ι) →₀ R`:
+the elementary braid $`\sigma i` acts by the signed checked R-matrix on the strands $`i` and
+$`i + 1`. -/
 noncomputable def signedCheckedRep : BraidGroup n →* (Module.End R ((Fin n → ι) →₀ R))ˣ :=
   BraidGroup.lift (signedCheckedRUnit pos s)
     (fun h ↦ Units.ext <| by
@@ -424,17 +441,17 @@ noncomputable def signedCheckedRep : BraidGroup n →* (Module.End R ((Fin n →
           (BraidGroup.strandSucc_ne_strandSucc hij.symm)
           (BraidGroup.strand_ne_strandSucc_of_succ h)).symm)
 
-/-- The signed checked representation takes the elementary braid `σ i` to the signed checked
-R-matrix on the strands `i` and `i + 1`. -/
+/-- The signed checked representation takes the elementary braid $`\sigma i` to the signed checked
+R-matrix on the strands {lean}`i` and $`i + 1`. -/
 @[simp]
 theorem signedCheckedRep_sigma (i : Fin (n - 1)) :
     signedCheckedRep pos s (BraidGroup.sigma i) = signedCheckedRUnit (n := n) pos s i :=
   BraidGroup.lift_sigma _ _ _ i
 
-/-- **Comparison with the Jimbo R-matrix.** If every letter is positive, the signed checked
-R-matrix is the Jimbo R-matrix at the parameter `-s`, rescaled by `-s`, on the alphabet with the
-reversed order: it is the conjugate of `(-s) • T_{-s}` on `(Fin n → ιᵒᵈ) →₀ R` by the relabelling
-of words along `ι ≃ ιᵒᵈ`. -/
+/-- *Comparison with the Jimbo R-matrix.* If every letter is positive, the signed checked R-matrix
+is the Jimbo R-matrix at the parameter $`-s`, rescaled by $`-s`, on the alphabet with the reversed
+order: it is the conjugate of $`(-s) \cdot T_{-s}` on {lean}`(Fin n → ιᵒᵈ) →₀ R` by the relabelling
+of words along $`\iota \simeq \iota^{od}`. -/
 theorem signedCheckedR_eq_jimboGenerator (hpos : ∀ a, pos a) (j k : Fin n) :
     signedCheckedR pos (s : R) j k =
       (Finsupp.domLCongr (Equiv.arrowCongr (Equiv.refl (Fin n)) OrderDual.toDual) :

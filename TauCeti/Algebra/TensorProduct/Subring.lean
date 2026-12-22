@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.Flat.Domain
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import TauCeti.Algebra.TensorProduct.Subalgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor squares of subrings
@@ -17,17 +20,19 @@ to the tensor square of the ambient algebra, together with its range and basic m
 
 ## Main definitions and results
 
-* `Subring.tensorSquareMap`: the canonical map from the integral tensor square, the
-  `Subalgebra.tensorSquareMap` of `subalgebraOfSubring S` (`Subring.tensorSquareMap_def`).
-* `Subring.tensorSquareMap_injective_of_flat`: the canonical map is injective when the subring is
-  flat over `ℤ` and the base ring acts compatibly on the integral tensor square.
-* `Subring.tensorSquareMap_injective`: over a rational algebra, the canonical map is
+* {forward}`Subring.tensorSquareMap`: the canonical map from the integral tensor square, the
+  {name}`Subalgebra.tensorSquareMap` of $`\operatorname{subalgebraOfSubring}(S)`
+  ({forward}`Subring.tensorSquareMap_def`).
+* {forward}`Subring.tensorSquareMap_injective_of_flat`: the canonical map is injective when the
+  subring is flat over $`\mathbb{Z}` and the base ring acts compatibly on the integral tensor
+  square.
+* {forward}`Subring.tensorSquareMap_injective`: over a rational algebra, the canonical map is
   injective.
-* `Subring.tensorSquareRange`: the range of the canonical map.
-* `Subring.tensorSquareEquivRange`: over a rational algebra, the canonical equivalence
+* {forward}`Subring.tensorSquareRange`: the range of the canonical map.
+* {forward}`Subring.tensorSquareEquivRange`: over a rational algebra, the canonical equivalence
   onto that range.
-* `Subring.mem_tensorSquareRange_iff`: membership in the range in terms of a preimage.
-* `Subring.tmul_mem_tensorSquareRange`: pure tensors of subring elements lie in the range.
+* {forward}`Subring.mem_tensorSquareRange_iff`: membership in the range in terms of a preimage.
+* {forward}`Subring.tmul_mem_tensorSquareRange`: pure tensors of subring elements lie in the range.
 -/
 
 public section
@@ -42,11 +47,13 @@ variable (R : Type u) {A : Type v} [CommRing R] [Ring A] [Algebra R A]
 
 /-- The canonical map from the integral tensor square of a subring to the tensor square of the
 ambient algebra. On pure tensors, it applies the subring inclusion in both factors. It is
-`Subalgebra.tensorSquareMap` for the `ℤ`-subalgebra `subalgebraOfSubring S`. -/
+{name}`Subalgebra.tensorSquareMap` for the $`\mathbb{Z}`-subalgebra {lean}`subalgebraOfSubring S`.
+-/
 noncomputable def _root_.Subring.tensorSquareMap (S : Subring A) : S ⊗[ℤ] S →ₐ[ℤ] A ⊗[R] A :=
   Subalgebra.tensorSquareMap R (subalgebraOfSubring S)
 
-/-- The canonical tensor-square map of a subring is that of the corresponding `ℤ`-subalgebra. -/
+/-- The canonical tensor-square map of a subring is that of the corresponding
+$`\mathbb{Z}`-subalgebra. -/
 theorem _root_.Subring.tensorSquareMap_def (S : Subring A) :
     Subring.tensorSquareMap R S = Subalgebra.tensorSquareMap R (subalgebraOfSubring S) :=
   (rfl)
@@ -59,10 +66,11 @@ theorem _root_.Subring.tensorSquareMap_tmul (S : Subring A) (x y : S) :
   rw [Subring.tensorSquareMap_def]
   exact Subalgebra.tensorSquareMap_tmul (subalgebraOfSubring S) x y
 
-/-- If a subring `S` of an `R`-algebra `A` is flat over `ℤ`, and `R`-scalars can be moved across
-`A ⊗[ℤ] A`, then the canonical map from the integral tensor square of `S` to `A ⊗[R] A` is
-injective. The second condition holds when `R` is `ℤ` or `ℚ`, and for a localization of `ℤ` by
-`IsLocalization.tensorProduct_compatibleSMul`. -/
+/-- If a subring {lean}`S` of an {lean}`R`-algebra {lean}`A` is flat over $`\mathbb{Z}`, and
+{lean}`R`-scalars can be moved across $`A \otimes_{\mathbb{Z}} A`, then the canonical map from the
+integral tensor square of {lean}`S` to $`A \otimes_{R} A` is injective. The second condition holds
+when {lean}`R` is $`\mathbb{Z}` or $`\mathbb{Q}`, and for a localization of $`\mathbb{Z}` by
+{name}`IsLocalization.tensorProduct_compatibleSMul`. -/
 theorem _root_.Subring.tensorSquareMap_injective_of_flat {R : Type u} [CommRing R] [Algebra R A]
     [TensorProduct.CompatibleSMul ℤ R A A] (S : Subring A) [Module.Flat ℤ S] :
     Function.Injective (Subring.tensorSquareMap R S) := by

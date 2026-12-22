@@ -6,13 +6,16 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.SkewMonoidAlgebra.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inversion of the exponent group of a skew monoid algebra
 
-Mathlib's `SkewMonoidAlgebra.domCongrAlg` reindexes by inversion when the exponent group
+Mathlib's {name}`SkewMonoidAlgebra.domCongrAlg` reindexes by inversion when the exponent group
 is commutative and the target coefficient action is pulled back along inversion
-(`SkewMonoidAlgebra.reverseAction` and `SkewMonoidAlgebra.reverseMul`).
+({forward}`SkewMonoidAlgebra.reverseAction` and {forward}`SkewMonoidAlgebra.reverseMul`).
 -/
 
 public noncomputable section
@@ -24,7 +27,8 @@ abbrev reverseAction (G R : Type*) [CommGroup G] [Semiring R] [MulSemiringAction
     MulSemiringAction G R :=
   MulSemiringAction.compHom R (invMonoidHom (α := G))
 
-/-- The multiplication on `SkewMonoidAlgebra R G` induced by `SkewMonoidAlgebra.reverseAction`. -/
+/-- The multiplication on {lean}`SkewMonoidAlgebra R G` induced by
+{name}`SkewMonoidAlgebra.reverseAction`. -/
 abbrev reverseMul (G R : Type*) [CommGroup G] [Semiring R] [MulSemiringAction G R] :
     Mul (SkewMonoidAlgebra R G) :=
   @NonUnitalNonAssocSemiring.toMul (SkewMonoidAlgebra R G)
@@ -36,8 +40,8 @@ variable {G : Type*} [CommGroup G] (R : Type*) [Semiring R] [action : MulSemirin
 
 local notation "D" => SkewMonoidAlgebra R G
 
-/-- Invert the exponents and pull back the coefficient action along inversion.
-This sends `single j a` to `single j⁻¹ a`. -/
+/-- Invert the exponents and pull back the coefficient action along inversion. This sends
+{lean}`∀ (j : G) (a : R), single j a = single j a` to $`\operatorname{single}(j^{-1}, a)`. -/
 def invReverse : @RingEquiv D D _ (reverseMul G R) _ _ :=
   @AlgEquiv.toRingEquiv ℕ D D _ _ _ (reverseMul G R) _ _
     (@domCongrAlg ℕ G G R _ _ _ _ _ action (reverseAction G R) (MulEquiv.inv G)

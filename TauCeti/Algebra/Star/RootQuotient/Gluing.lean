@@ -7,31 +7,39 @@ module
 
 public import TauCeti.Algebra.Star.RootQuotient
 import TauCeti.Algebra.Polynomial.Star
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing root quotients from local self-adjointness
 
-Let `A` be a star algebra over a commutative semiring `R` and `γ : A`. This file provides a gluing
-principle for transferring `Polynomial.IsRootQuotient` relations at `γ` from a family of local
-algebra homomorphisms `θ i : R[X] →ₐ[R] B i` into star `R`-algebras, together with its
-specialization when the adjoint on polynomials is represented via a polynomial inverse of `γ`.
+Let $`A` be a star algebra over a commutative semiring $`R` and $`\gamma : A`. This file provides a
+gluing principle for transferring {name}`Polynomial.IsRootQuotient` relations at $`\gamma` from a
+family of local algebra homomorphisms $`\theta(i)`, an $`R`-algebra homomorphism from $`R[X]` to
+$`B(i)`, into star $`R`-algebras, together with its specialization when the adjoint on polynomials
+is represented via a polynomial inverse of $`\gamma`.
 
 ## Main results
 
-* `TauCeti.isUnit_and_isRootQuotient_of_isSelfAdjoint`: if a family of `R`-algebra
-  homomorphisms `θ i : R[X] →ₐ[R] B i` into star `R`-algebras detects equality at `γ`,
-  `βx` and `βc` represent the adjoints of `x` and `c` both at `γ` and under every `θ i`,
-  `x` has a right inverse `x'` under every `θ i`, and `star (θ i c) * θ i x` is self-adjoint
-  for every `i`, then `aeval γ x` is a unit and every root quotient of `x` at `γ` is a root
-  quotient of `c` at `γ`.
-* `TauCeti.isUnit_and_isRootQuotient_of_isSelfAdjoint_comp`: specialization of the preceding
-  theorem to the polynomial adjoint `f ↦ (f.map (starRingEnd R)).comp v`.
+* {forward}`TauCeti.isUnit_and_isRootQuotient_of_isSelfAdjoint`: if a family of $`R`-algebra
+  homomorphisms $`\theta(i)`, an $`R`-algebra homomorphism from $`R[X]` to $`B(i)`, into star
+  $`R`-algebras detects equality at $`\gamma`, $`\beta x` and $`\beta c` represent the adjoints of
+  $`x` and $`c` both at $`\gamma` and under every $`\theta i`, $`x` has a right inverse $`x'` under
+  every $`\theta i`, and $`\operatorname{star}(\theta(i, c)) \cdot \theta(i, x)` is self-adjoint for
+  every $`i`, then $`\operatorname{aeval}(\gamma, x)` is a unit and every root quotient of $`x` at
+  $`\gamma` is a root quotient of $`c` at $`\gamma`.
+* {forward}`TauCeti.isUnit_and_isRootQuotient_of_isSelfAdjoint_comp`: specialization of the
+  preceding theorem to the polynomial adjoint
+  $`f \mapsto \operatorname{comp}(\operatorname{map}(\operatorname{starRingEnd}(R), f), v)`.
 
 ## Provenance
 
-Adapted from `New.isUnit_and_isRootQuotient_of_isSelfAdjoint` in
-`src/Lib/GaloisRep/BaseChange/GlobalRoot.lean` of `grh-lean`
-(<https://github.com/lsernau/grh-lean>, commit `647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`,
+Adapted from the source's corresponding gluing theorem in
+[src/Lib/GaloisRep/BaseChange/GlobalRoot.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/GaloisRep/BaseChange/GlobalRoot.lean)
+of [lsernau/grh-lean](https://github.com/lsernau/grh-lean)
+({url}`https://github.com/lsernau/grh-lean`, commit
+[647eeedb4f0aad9f7b0068b7d46818b5e505f4fe](https://github.com/lsernau/grh-lean/commit/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe),
 Apache 2.0, Copyright 2026 Anthropic, PBC), generalized from unitary matrices over a commutative
 star ring to arbitrary star algebras.
 -/
@@ -42,10 +50,12 @@ open Polynomial
 
 namespace TauCeti
 
-/-- Let `θ i : R[X] →ₐ[R] B i` detect equality of polynomial values at `γ`, and let `βx`, `βc`
-represent the adjoints of `x`, `c` both at `γ` and under every `θ i`. If `θ i x * θ i x' = 1`
-and `star (θ i c) * θ i x` is self-adjoint for every `i`, then `aeval γ x` is a unit and every
-root quotient of `x` at `γ` is a root quotient of `c` at `γ`. -/
+/-- Let $`\theta(i)`, an $`R`-algebra homomorphism from $`R[X]` to $`B(i)`, detect equality of
+polynomial values at {lean}`γ`, and let {lean}`βx`, {lean}`βc` represent the adjoints of {lean}`x`,
+{lean}`c` both at {lean}`γ` and under every $`\theta i`. If $`\theta(i, x) \cdot \theta(i, x') = 1`
+and $`\operatorname{star}(\theta(i, c)) \cdot \theta(i, x)` is self-adjoint for every $`i`, then
+{lean}`aeval γ x` is a unit and every root quotient of {lean}`x` at {lean}`γ` is a root quotient of
+{lean}`c` at {lean}`γ`. -/
 theorem isUnit_and_isRootQuotient_of_isSelfAdjoint {R A ι : Type*} [CommSemiring R] [Semiring A]
     [Algebra R A] [StarRing A] {B : ι → Type*} [∀ i, Semiring (B i)] [∀ i, StarRing (B i)]
     [∀ i, Algebra R (B i)] {γ : A} (θ : ∀ i, R[X] →ₐ[R] B i)
@@ -72,9 +82,9 @@ theorem isUnit_and_isRootQuotient_of_isSelfAdjoint {R A ι : Type*} [CommSemirin
     _ = aeval γ (c * (x * x')) := by rw [ha, ← map_mul, mul_left_comm]
     _ = aeval γ c := by rw [map_mul, map_mul, h_inv_γ, mul_one]
 
-/-- Specialization of `TauCeti.isUnit_and_isRootQuotient_of_isSelfAdjoint` when the adjoint
-on polynomials is given by coefficient conjugation composed with a polynomial inverse `v` of
-`γ`. -/
+/-- Specialization of {name}`TauCeti.isUnit_and_isRootQuotient_of_isSelfAdjoint` when the adjoint
+on polynomials is given by coefficient conjugation composed with a polynomial inverse {lean}`v` of
+{lean}`γ`. -/
 theorem isUnit_and_isRootQuotient_of_isSelfAdjoint_comp {R A ι : Type*} [CommSemiring R]
     [StarRing R] [Semiring A] [Algebra R A] [StarRing A] [StarModule R A] {B : ι → Type*}
     [∀ i, Semiring (B i)] [∀ i, StarRing (B i)] [∀ i, Algebra R (B i)] {γ : A} {v : R[X]}

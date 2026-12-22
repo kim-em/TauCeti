@@ -7,34 +7,41 @@ module
 
 public import TauCeti.AlgebraicGeometry.AbelianScheme.Product
 public import Mathlib.Algebra.Category.Grp.EquivalenceGroupAddGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Abelian schemes as presheaves of groups of points
 
-An abelian scheme `A` over `S` determines the presheaf of groups `T ↦ A(T) = Hom_S(T, A)` on
-`S`-schemes, written additively, and a homomorphism of abelian schemes acts on points by
-postcomposition. This gives a fully faithful functor `yonedaAddGrp` from abelian schemes over `S`
-to presheaves of additive groups on `S`-schemes, so an abelian scheme is determined up to unique
-isomorphism by its presheaf of points.
+An abelian scheme $`A` over $`S` determines the presheaf of groups
+$`T \mapsto A(T) = \operatorname{Hom}_S(T, A)` on $`S`-schemes, written additively, and a
+homomorphism of abelian schemes acts on points by postcomposition. This gives a fully faithful
+functor {forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.yonedaAddGrp)}`yonedaAddGrp` from
+abelian schemes over $`S` to presheaves of additive groups on $`S`-schemes, so an abelian scheme is
+determined up to unique isomorphism by its presheaf of points.
 
-The presheaf `T ↦ A(T)ⁿ` of `n`-tuples of points is represented by the `n`-fold fibre power `Aⁿ`
-of `A`, built from `A` and the identity abelian scheme `S` by iterated products: a point of `Aⁿ`
-goes to the tuple of its projections (`powPointsIso`).
+The presheaf $`T \mapsto A(T)^n` of $`n`-tuples of points is represented by the $`n`-fold fibre
+power $`A^n` of $`A`, built from $`A` and the identity abelian scheme $`S` by iterated products: a
+point of $`A^n` goes to the tuple of its projections
+({forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.powPointsIso)}`powPointsIso`).
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.AbelianScheme.yonedaAddGrp`: the functor sending an abelian scheme to
-  its presheaf of additive groups of points, with `yonedaAddGrpFullyFaithful` its full
-  faithfulness.
-* `TauCeti.AlgebraicGeometry.AbelianScheme.powPoints`: the presheaf `T ↦ A(T)ⁿ` of `n`-tuples of
-  points.
-* `TauCeti.AlgebraicGeometry.AbelianScheme.powPointsIso`: the points of the fibre power `Aⁿ` are
-  the `n`-tuples of points of `A`.
+* {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.yonedaAddGrp`: the functor sending an abelian
+  scheme to its presheaf of additive groups of points, with
+  {forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.yonedaAddGrpFullyFaithful)}`yonedaAddGrpFullyFaithful`
+  its full faithfulness.
+* {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.powPoints`: the presheaf $`T \mapsto A(T)^n` of
+  $`n`-tuples of points.
+* {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.powPointsIso`: the points of the fibre power
+  $`A^n` are the $`n`-tuples of points of $`A`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.AbelianScheme.powPoints_mem_essImage`: the presheaf of `n`-tuples of
-  points of `A` is represented by an abelian scheme, the `n`-fold fibre power of `A`.
+* {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.powPoints_mem_essImage`: the presheaf of
+  $`n`-tuples of points of $`A` is represented by an abelian scheme, the $`n`-fold fibre power of
+  $`A`.
 -/
 
 public section
@@ -52,15 +59,15 @@ variable {S : Scheme.{u}}
 
 /-! ### Abelian schemes as presheaves of groups -/
 
-/-- The points of abelian schemes over `S`: an abelian scheme `A` goes to the presheaf of
-additive groups `T ↦ Hom_S(T, A)` on `S`-schemes, the group of points written additively, and a
-homomorphism acts by postcomposition. -/
+/-- The points of abelian schemes over {lean}`S`: an abelian scheme $`A` goes to the presheaf of
+additive groups $`T \mapsto \operatorname{Hom}_S(T, A)` on {lean}`S`-schemes, the group of points
+written additively, and a homomorphism acts by postcomposition. -/
 -- Exposed so that consumers see that the values are the groups of points.
 @[expose] noncomputable def yonedaAddGrp : AbelianScheme S ⥤ (Over S)ᵒᵖ ⥤ AddGrpCat.{u} :=
   toGrpFunctor ⋙ yonedaGrp ⋙ (Functor.whiskeringRight _ _ _).obj GrpCat.toAddGrp
 
-/-- The points functor `yonedaAddGrp` is fully faithful: homomorphisms of abelian schemes are the
-natural additive maps between their groups of points. -/
+/-- The points functor {name}`yonedaAddGrp` is fully faithful: homomorphisms of abelian schemes are
+the natural additive maps between their groups of points. -/
 noncomputable def yonedaAddGrpFullyFaithful : (yonedaAddGrp (S := S)).FullyFaithful :=
   (fullyFaithfulInducedFunctor _).comp
     (yonedaGrpFullyFaithful.comp
@@ -70,12 +77,13 @@ instance : (yonedaAddGrp (S := S)).Full := yonedaAddGrpFullyFaithful.full
 
 instance : (yonedaAddGrp (S := S)).Faithful := yonedaAddGrpFullyFaithful.faithful
 
-/-- The points of `A` with values in `T` form the group `Hom_S(T, A)`, written additively. -/
+/-- The points of {lean}`A` with values in {lean}`T` form the group $`\operatorname{Hom}_S(T, A)`,
+written additively. -/
 theorem yonedaAddGrp_obj_obj (A : AbelianScheme S) (T : (Over S)ᵒᵖ) :
     (yonedaAddGrp.obj A).obj T = AddGrpCat.of (Additive (T.unop ⟶ A.toOver)) :=
   (rfl)
 
-/-- A morphism of `S`-schemes acts on points by precomposition. -/
+/-- A morphism of {lean}`S`-schemes acts on points by precomposition. -/
 @[simp]
 theorem toMul_yonedaAddGrp_obj_map_apply (A : AbelianScheme S) {T T' : (Over S)ᵒᵖ} (f : T ⟶ T')
     (x : (yonedaAddGrp.obj A).obj T) :
@@ -91,29 +99,31 @@ theorem toMul_yonedaAddGrp_map_app_apply {A B : AbelianScheme S} (φ : A ⟶ B) 
 
 /-! ### Tuples of points -/
 
-/-- The presheaf of `n`-tuples of points of `A`, `T ↦ Hom_S(T, A)ⁿ`, on which a morphism of
-`S`-schemes acts entrywise by precomposition. -/
+/-- The presheaf of {lean}`n`-tuples of points of {lean}`A`,
+$`T \mapsto \operatorname{Hom}_S(T, A)^n`, on which a morphism of {lean}`S`-schemes acts entrywise
+by precomposition. -/
 -- Exposed so that consumers see that the values are the groups of `n`-tuples of points.
 @[expose] noncomputable def powPoints (A : AbelianScheme S) (n : ℕ) :
     (Over S)ᵒᵖ ⥤ AddGrpCat.{u} where
   obj T := AddGrpCat.of (Fin n → (yonedaAddGrp.obj A).obj T)
   map f := AddGrpCat.ofHom (((yonedaAddGrp.obj A).map f).hom.compLeft (Fin n))
 
-/-- The value of `powPoints A n` at `T` is the group of `n`-tuples of points with values in
-`T`. -/
+/-- The value of {lean}`powPoints A n` at {lean}`T` is the group of {lean}`n`-tuples of points with
+values in {lean}`T`. -/
 theorem powPoints_obj (A : AbelianScheme S) (n : ℕ) (T : (Over S)ᵒᵖ) :
     (powPoints A n).obj T = AddGrpCat.of (Fin n → (yonedaAddGrp.obj A).obj T) :=
   (rfl)
 
-/-- A morphism of `S`-schemes acts on `n`-tuples of points entrywise. -/
+/-- A morphism of {lean}`S`-schemes acts on {lean}`n`-tuples of points entrywise. -/
 @[simp]
 theorem powPoints_map_apply (A : AbelianScheme S) (n : ℕ) {T T' : (Over S)ᵒᵖ}
     (f : T ⟶ T') (v : Fin n → (yonedaAddGrp.obj A).obj T) (i : Fin n) :
     ((powPoints A n).map f).hom v i = ((yonedaAddGrp.obj A).map f).hom (v i) :=
   (rfl)
 
-/-- The points of `A ×_S B` are the `(n + 1)`-tuples of points of `A`, when those of `B` are the
-`n`-tuples: the first entry is the first projection, and the others come from the second. -/
+/-- The points of `A ×_S B` are the $`(n + 1)`-tuples of points of {lean}`A`, when those of
+{lean}`B` are the {lean}`n`-tuples: the first entry is the first projection, and the others come
+from the second. -/
 private noncomputable def powSuccAddEquiv (A B : AbelianScheme S) {n : ℕ}
     (e : yonedaAddGrp.obj B ≅ powPoints A n) (T : (Over S)ᵒᵖ) :
     (yonedaAddGrp.obj (A.prod B)).obj T ≃+ (powPoints A (n + 1)).obj T :=
@@ -122,8 +132,9 @@ private noncomputable def powSuccAddEquiv (A B : AbelianScheme S) {n : ℕ}
       { Fin.consEquiv fun _ : Fin (n + 1) ↦ (yonedaAddGrp.obj A).obj T with
         map_add' := fun _ _ ↦ (Matrix.cons_add_cons _ _ _ _).symm })
 
-/-- The identification `powSuccAddEquiv` sends a point of `A ×_S B` to the tuple whose first entry
-is the first projection and whose other entries are the image under `e` of the second. -/
+/-- The identification {name}`powSuccAddEquiv` sends a point of `A ×_S B` to the tuple whose first
+entry is the first projection and whose other entries are the image under {lean}`e` of the second.
+-/
 private theorem powSuccAddEquiv_apply (A B : AbelianScheme S) {n : ℕ}
     (e : yonedaAddGrp.obj B ≅ powPoints A n) (T : (Over S)ᵒᵖ)
     (x : (yonedaAddGrp.obj (A.prod B)).obj T) :
@@ -137,7 +148,7 @@ private theorem powSuccAddEquiv_apply (A B : AbelianScheme S) {n : ℕ}
       Fin.cons (α := fun _ ↦ (yonedaAddGrp.obj A).obj T) p.1 ((e.hom.app T).hom p.2))
     (prodPointsAddEquiv_apply A B T.unop x)
 
-/-- The identification `powSuccAddEquiv` is natural in `T`. -/
+/-- The identification {name}`powSuccAddEquiv` is natural in {lean}`T`. -/
 private theorem powSuccAddEquiv_naturality (A B : AbelianScheme S) {n : ℕ}
     (e : yonedaAddGrp.obj B ≅ powPoints A n) {T T' : (Over S)ᵒᵖ} (f : T ⟶ T')
     (x : (yonedaAddGrp.obj (A.prod B)).obj T) :
@@ -156,8 +167,8 @@ private theorem powSuccAddEquiv_naturality (A B : AbelianScheme S) {n : ℕ}
       (Category.assoc f.unop (Additive.toMul x) (snd A.toOver B.toOver)))).trans <|
         congr_fun congr($(e.hom.naturality f) (.ofMul (Additive.toMul x ≫ snd A.toOver B.toOver))) j
 
-/-- **The `n`-tuples of points of `A` are the points of the fibre power `Aⁿ`**: a point of `Aⁿ`
-goes to the tuple of its projections (`toMul_powPointsIso_hom_app_apply`). -/
+/-- *The {lean}`n`-tuples of points of {lean}`A` are the points of the fibre power $`A^n`*: a point
+of $`A^n` goes to the tuple of its projections ({forward}`toMul_powPointsIso_hom_app_apply`). -/
 noncomputable def powPointsIso (A : AbelianScheme S) :
     (n : ℕ) → (yonedaAddGrp.obj (A.pow n) ≅ powPoints A n)
   | 0 =>
@@ -175,7 +186,8 @@ noncomputable def powPointsIso (A : AbelianScheme S) :
     NatIso.ofComponents (fun T ↦ (powSuccAddEquiv A (A.pow n) (powPointsIso A n) T).toAddGrpIso)
       fun f ↦ AddGrpCat.ext (powSuccAddEquiv_naturality A (A.pow n) (powPointsIso A n) f)
 
-/-- The `i`-th entry of the tuple attached to a point of `Aⁿ` is its `i`-th projection. -/
+/-- The {lean}`i`-th entry of the tuple attached to a point of $`A^n` is its {lean}`i`-th
+projection. -/
 @[simp]
 theorem toMul_powPointsIso_hom_app_apply (A : AbelianScheme S) {n : ℕ} (T : (Over S)ᵒᵖ)
     (x : (yonedaAddGrp.obj (A.pow n)).obj T) (i : Fin n) :
@@ -197,8 +209,8 @@ theorem toMul_powPointsIso_hom_app_apply (A : AbelianScheme S) {n : ℕ} (T : (O
             ((Category.assoc _ _ _).trans
               (congrArg (Additive.toMul x ≫ ·) (toOverHom_powProj_succ A j).symm)))
 
-/-- **The `n`-tuples of points of an abelian scheme are represented by an abelian scheme**, the
-`n`-fold fibre power. -/
+/-- *The {lean}`n`-tuples of points of an abelian scheme are represented by an abelian scheme*, the
+{lean}`n`-fold fibre power. -/
 theorem powPoints_mem_essImage (A : AbelianScheme S) (n : ℕ) :
     yonedaAddGrp.essImage (powPoints A n) :=
   ⟨A.pow n, ⟨powPointsIso A n⟩⟩

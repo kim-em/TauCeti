@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.HopfAlgebra.Basic
 public import TauCeti.Algebra.WeakBialgebra.Basic
 
+set_option doc.verso true
+
 /-!
 # Weak Hopf algebras
 
@@ -29,9 +31,9 @@ both `a ↦ ε(a) 1` and these become the antipode axioms of a Hopf algebra.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor categories*, Definition 7.23.1]
-* [G. Böhm, F. Nill and K. Szlachányi, *Weak Hopf algebras I: Integral theory and
-  C*-structure*, J. Algebra 221 (1999), Definition 2.1]
+* \[P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, _Tensor categories_, Definition 7.23.1\]
+* \[G. Böhm, F. Nill and K. Szlachányi, _Weak Hopf algebras I: Integral theory and
+  C\*-structure_, J. Algebra 221 (1999), Definition 2.1\]
 -/
 
 public section
@@ -44,19 +46,20 @@ namespace TauCeti
 
 open WeakBialgebra
 
-/-- A weak Hopf algebra over a commutative semiring `R` is a weak bialgebra with an `R`-linear
-antipode `S` satisfying `a₁ S(a₂) = ε_t(a)`, `S(a₁) a₂ = ε_s(a)` and `S(a₁) a₂ S(a₃) = S(a)`. -/
+/-- A weak Hopf algebra over a commutative semiring {lean}`R` is a weak bialgebra with an
+{lean}`R`-linear antipode $`S` satisfying $`a_1 S(a_2) = \varepsilon_t(a)`,
+$`S(a_1) a_2 = \varepsilon_s(a)` and $`S(a_1) a_2 S(a_3) = S(a)`. -/
 class WeakHopfAlgebra (R : Type u) (A : Type v) [CommSemiring R] [Semiring A] extends
     WeakBialgebra R A where
   /-- The antipode of the weak Hopf algebra. -/
   antipode (R) : A →ₗ[R] A
-  /-- The antipode axiom `a₁ S(a₂) = ε_t(a)`. -/
+  /-- The antipode axiom $`a_1 S(a_2) = \varepsilon_t(a)`. -/
   mul_antipode_lTensor_comul :
     LinearMap.mul' R A ∘ₗ antipode.lTensor A ∘ₗ comul = targetCounit R
-  /-- The antipode axiom `S(a₁) a₂ = ε_s(a)`. -/
+  /-- The antipode axiom $`S(a_1) a_2 = \varepsilon_s(a)`. -/
   mul_antipode_rTensor_comul :
     LinearMap.mul' R A ∘ₗ antipode.rTensor A ∘ₗ comul = sourceCounit R
-  /-- The antipode axiom `S(a₁) a₂ S(a₃) = S(a)`. -/
+  /-- The antipode axiom $`S(a_1) a_2 S(a_3) = S(a)`. -/
   antipode_mul_mul_antipode :
     LinearMap.mul' R A ∘ₗ map (LinearMap.mul' R A ∘ₗ antipode.rTensor A ∘ₗ comul) antipode ∘ₗ
       comul = antipode
@@ -98,25 +101,26 @@ end HopfAlgebra
 
 variable [WeakHopfAlgebra R A]
 
-/-- The antipode axiom `a₁ S(a₂) = ε_t(a)`, elementwise. -/
+/-- The antipode axiom $`a_1 S(a_2) = \varepsilon_t(a)`, elementwise. -/
 @[simp]
 theorem mul_antipode_lTensor_comul_apply (a : A) :
     LinearMap.mul' R A ((antipode R).lTensor A (comul a)) = targetCounit R a :=
   congr($mul_antipode_lTensor_comul a)
 
-/-- The antipode axiom `S(a₁) a₂ = ε_s(a)`, elementwise. -/
+/-- The antipode axiom $`S(a_1) a_2 = \varepsilon_s(a)`, elementwise. -/
 @[simp]
 theorem mul_antipode_rTensor_comul_apply (a : A) :
     LinearMap.mul' R A ((antipode R).rTensor A (comul a)) = sourceCounit R a :=
   congr($mul_antipode_rTensor_comul a)
 
-/-- The antipode axiom `S(a₁) a₂ S(a₃) = S(a)`, elementwise. -/
+/-- The antipode axiom $`S(a_1) a_2 S(a_3) = S(a)`, elementwise. -/
 theorem antipode_mul_mul_antipode_apply (a : A) :
     LinearMap.mul' R A (map (LinearMap.mul' R A ∘ₗ (antipode R).rTensor A ∘ₗ comul)
       (antipode R) (comul a)) = antipode R a :=
   congr($antipode_mul_mul_antipode a)
 
-/-- `ε_s(a₁) S(a₂) = S(a)`: the third antipode axiom written with the source counital map. -/
+/-- $`\varepsilon_s(a_1) S(a_2) = S(a)`: the third antipode axiom written with the source counital
+map. -/
 theorem mul_map_sourceCounit_antipode_comul_apply (a : A) :
     LinearMap.mul' R A (map (sourceCounit R) (antipode R) (comul a)) = antipode R a := by
   rw [← mul_antipode_rTensor_comul, antipode_mul_mul_antipode_apply]

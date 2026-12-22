@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Coalgebra.Pi
 public import TauCeti.Algebra.WeakBialgebra.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite products of weak bialgebras
 
@@ -32,8 +34,8 @@ such `n` and `R` this comultiplication does not make `n → R` a bialgebra. Both
 
 ## References
 
-* [G. Böhm, F. Nill and K. Szlachányi, *Weak Hopf algebras I: Integral theory and
-  C*-structure*, J. Algebra 221 (1999), §2]
+* \[G. Böhm, F. Nill and K. Szlachányi, _Weak Hopf algebras I: Integral theory and
+  C\*-structure_, J. Algebra 221 (1999), §2\]
 -/
 
 public section
@@ -99,13 +101,13 @@ end Pi
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- On the functions `n → R` on a finite type, the target counital map is the identity. -/
+/-- On the functions $`n \to R` on a finite type, the target counital map is the identity. -/
 @[simp]
 theorem targetCounit_fun (f : n → R) : targetCounit R f = f := by
   ext k
   simp
 
-/-- On the functions `n → R` on a finite type, the source counital map is the identity. -/
+/-- On the functions $`n \to R` on a finite type, the source counital map is the identity. -/
 @[simp]
 theorem sourceCounit_fun (f : n → R) : sourceCounit R f = f := by
   ext k

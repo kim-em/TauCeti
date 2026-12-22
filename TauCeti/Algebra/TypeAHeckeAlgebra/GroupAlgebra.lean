@@ -9,32 +9,37 @@ public import Mathlib.Algebra.MonoidAlgebra.Module
 public import Mathlib.RepresentationTheory.Basic
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Complement
 public import TauCeti.RepresentationTheory.Symmetric.SignCharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Group-algebra specializations of the type-A Hecke algebra
 
-When `q = q⁻¹`, the quadratic relation is `T i * T i = 1`. For any Coxeter system `cs`
-of type `A_(n-1)` on `W`, `TauCeti.TypeAHeckeAlgebra.groupAlgebraEquiv` identifies the Hecke
-algebra with `MonoidAlgebra R W`, sending `T i` to the simple reflection and `T_w` to the
-standard group-algebra basis vector at `w`. Its inverse sends `single w r` to `r • T_w`.
-In particular, both parameters `q = 1` and `q = -1` give the ordinary group algebra with
-the same generator convention, over every commutative ring, including characteristic two.
+When $`q = q^{-1}`, the quadratic relation is $`T(i) \cdot T(i) = 1`. For any Coxeter system $`cs`
+of type $`A_{n-1}` on $`W`, {forward}`TauCeti.TypeAHeckeAlgebra.groupAlgebraEquiv` identifies the
+Hecke algebra with {name}`MonoidAlgebra` of $`W` over $`R` (spelled MonoidAlgebra R W), sending
+$`T(i)` to the simple reflection and $`T_w` to the standard group-algebra basis vector at $`w`. Its
+inverse sends {name}`MonoidAlgebra.single` $`w` $`r` (single w r) to $`r \cdot T_w`. In particular,
+both parameters $`q = 1` and $`q = -1` give the ordinary group algebra with the same generator
+convention, over every commutative ring, including characteristic two.
 
-Consequently, at `q = q⁻¹`, `T_v * T_w = T_(v * w)` for all `v, w : W`, and algebra maps
-`TypeAHeckeAlgebra R q n →ₐ[R] Module.End R V` correspond bijectively to `R`-linear
-representations of `W` (`TauCeti.TypeAHeckeAlgebra.groupRepresentationEquiv`).
+Consequently, at $`q = q^{-1}`, $`T_v \cdot T_w = T_{v \cdot w}` for all $`v, w : W`, and
+$`R`-algebra maps from {name}`TauCeti.TypeAHeckeAlgebra` to {name}`Module.End` (that is,
+$`\mathcal{H}_n(R, q) \to_{R\text{-alg}} \operatorname{End}_R(V)`) correspond bijectively to
+$`R`-linear representations of $`W` ({forward}`TauCeti.TypeAHeckeAlgebra.groupRepresentationEquiv`).
 
 For the symmetric-group Coxeter system, complementation becomes the sign automorphism.
-The direct comparisons at `q` and `-q`, transported through the parameter sign twist,
+The direct comparisons at $`q` and $`-q`, transported through the parameter sign twist,
 also differ by this sign automorphism.
 
 The construction uses the universal property of the Hecke presentation and the basis theorem.
-No finiteness, semisimplicity, or invertibility of the order of `W` is required. The Coxeter
+No finiteness, semisimplicity, or invertibility of the order of $`W` is required. The Coxeter
 system parameter allows a concrete group model to be used without changing the comparison.
 
 ## References
 
-* M. Geck and G. Pfeiffer, *Characters of Finite Coxeter Groups and Iwahori-Hecke Algebras*,
+* M. Geck and G. Pfeiffer, _Characters of Finite Coxeter Groups and Iwahori-Hecke Algebras_,
   OUP (2000), Section 4.4.
 -/
 
@@ -46,8 +51,8 @@ open CoxeterSystem
 
 variable {R : Type*} [CommRing R] {q : Rˣ} {n : ℕ}
 
-/-- At a group-algebra parameter `q = q⁻¹`, the inverse Hecke generator `(unitT q i)⁻¹` equals
-`T q i`. -/
+/-- At a group-algebra parameter $`q = q^{-1}`, the inverse Hecke generator {lean}`(unitT q i)⁻¹`
+equals {lean}`T q i`. -/
 theorem val_inv_unitT_of_eq_inv (hq : q = q⁻¹) (i : Fin (n - 1)) :
     (↑(unitT q i)⁻¹ : TypeAHeckeAlgebra R q n) = T q i := by
   rw [val_inv_unitT, ← hq, sub_self, map_zero, sub_zero]
@@ -95,9 +100,10 @@ private theorem toGroupAlgebra_bijective (hq : q = q⁻¹) :
   rw [hf]
   exact e.bijective
 
-/-- At any unit parameter with `q = q⁻¹`, in particular at both `1` and `-1`, the type-A
-Hecke algebra is the group algebra of any Coxeter system of the corresponding type.
-The generator `T i` maps to `single (cs.simple i) 1` without a sign change. -/
+/-- At any unit parameter with $`q = q^{-1}`, in particular at both $`1` and $`-1`, the type-A Hecke
+algebra is the group algebra of any Coxeter system of the corresponding type. The generator $`T(i)`
+maps to {name}`MonoidAlgebra.single` with coefficient $`1` at the simple reflection
+{lean}`cs.simple` $`i` (single (cs.simple i) 1) without a sign change. -/
 noncomputable def groupAlgebraEquiv (hq : q = q⁻¹) :
     TypeAHeckeAlgebra R q n ≃ₐ[R] MonoidAlgebra R W :=
   AlgEquiv.ofBijective (toGroupAlgebra cs hq) (toGroupAlgebra_bijective cs hq)
@@ -108,7 +114,7 @@ theorem groupAlgebraEquiv_T (hq : q = q⁻¹) (i : Fin (n - 1)) :
     groupAlgebraEquiv cs hq (T q i) = MonoidAlgebra.single (cs.simple i) 1 :=
   toGroupAlgebra_T cs hq i
 
-/-- The group-algebra comparison sends `T_w` to the standard basis vector at `w`. -/
+/-- The group-algebra comparison sends $`T_w` to the standard basis vector at {lean}`w`. -/
 @[simp]
 theorem groupAlgebraEquiv_Tw (hq : q = q⁻¹) (w : W) :
     groupAlgebraEquiv cs hq (Tw q cs w) = MonoidAlgebra.single w 1 :=
@@ -132,7 +138,7 @@ theorem _root_.CoxeterSystem.basisTw_repr_eq_coeff_groupAlgebraEquiv (hq : q = q
   exact LinearMap.congr_fun h x
 
 /-- The inverse comparison sends a group-algebra monomial to the corresponding multiple of
-`T_w`. -/
+$`T_w`. -/
 @[simp]
 theorem groupAlgebraEquiv_symm_single (hq : q = q⁻¹) (w : W) (r : R) :
     (groupAlgebraEquiv cs hq).symm (MonoidAlgebra.single w r) = r • Tw q cs w := by
@@ -173,15 +179,16 @@ theorem groupAlgebraEquiv_strandIncl (hq : q = q⁻¹) {W' : Type*} [Group W']
     simp [hf]
   exact DFunLike.congr_fun h x
 
-/-- At a group-algebra parameter `q = q⁻¹`, the elements `T_w` multiply as in `W`, without any
-length-additivity hypothesis. -/
+/-- At a group-algebra parameter $`q = q^{-1}`, the elements $`T_w` multiply as in {lean}`W`,
+without any length-additivity hypothesis. -/
 theorem Tw_mul_Tw_of_eq_inv (hq : q = q⁻¹) (v w : W) :
     Tw q cs v * Tw q cs w = (Tw q cs (v * w) : TypeAHeckeAlgebra R q n) :=
   (groupAlgebraEquiv cs hq).injective (by simp)
 
-/-- At any unit parameter with `q = q⁻¹`, representations of `TypeAHeckeAlgebra R q n` on an
-`R`-module `V` correspond bijectively to `R`-linear representations of `W`, by transporting algebra
-maps along `TauCeti.TypeAHeckeAlgebra.groupAlgebraEquiv` and `MonoidAlgebra.lift`. -/
+/-- At any unit parameter with $`q = q^{-1}`, representations of {lean}`TypeAHeckeAlgebra R q n` on
+an {lean}`R`-module {lean}`V` correspond bijectively to {lean}`R`-linear representations of
+{lean}`W`, by transporting algebra maps along {name}`TauCeti.TypeAHeckeAlgebra.groupAlgebraEquiv`
+and {name}`MonoidAlgebra.lift`. -/
 noncomputable def groupRepresentationEquiv {V : Type*} [AddCommMonoid V] [Module R V]
     (hq : q = q⁻¹) :
     (TypeAHeckeAlgebra R q n →ₐ[R] Module.End R V) ≃ Representation R W V where
@@ -196,39 +203,41 @@ noncomputable def groupRepresentationEquiv {V : Type*} [AddCommMonoid V] [Module
     ext w v
     simp [Representation.asAlgebraHom_def]
 
-/-- Under `TauCeti.TypeAHeckeAlgebra.groupRepresentationEquiv`, a Hecke module `φ` acts at `w : W`
-by `φ (Tw q cs w)`. -/
+/-- Under {name}`TauCeti.TypeAHeckeAlgebra.groupRepresentationEquiv`, a Hecke module {lean}`φ` acts
+at $`w : W` by {lean}`φ (Tw q cs w)`. -/
 @[simp]
 theorem groupRepresentationEquiv_apply {V : Type*} [AddCommMonoid V] [Module R V]
     (hq : q = q⁻¹) (φ : TypeAHeckeAlgebra R q n →ₐ[R] Module.End R V) (w : W) :
     groupRepresentationEquiv cs hq φ w = φ (Tw q cs w) := by
   simp [groupRepresentationEquiv]
 
-/-- The inverse of `TauCeti.TypeAHeckeAlgebra.groupRepresentationEquiv` sends `T_w` to `ρ w`. -/
+/-- The inverse of {name}`TauCeti.TypeAHeckeAlgebra.groupRepresentationEquiv` sends $`T_w` to
+{lean}`ρ w`. -/
 @[simp]
 theorem groupRepresentationEquiv_symm_apply_Tw {V : Type*} [AddCommMonoid V] [Module R V]
     (hq : q = q⁻¹) (ρ : Representation R W V) (w : W) :
     (groupRepresentationEquiv cs hq).symm ρ (Tw q cs w) = ρ w := by
   simp [groupRepresentationEquiv]
 
-/-- The inverse of `TauCeti.TypeAHeckeAlgebra.groupRepresentationEquiv` sends `T i` to the action
-of the simple reflection `cs.simple i`. -/
+/-- The inverse of {name}`TauCeti.TypeAHeckeAlgebra.groupRepresentationEquiv` sends $`T(i)` to the
+action of the simple reflection {lean}`cs.simple i`. -/
 @[simp]
 theorem groupRepresentationEquiv_symm_apply_T {V : Type*} [AddCommMonoid V] [Module R V]
     (hq : q = q⁻¹) (ρ : Representation R W V) (i : Fin (n - 1)) :
     (groupRepresentationEquiv cs hq).symm ρ (T q i) = ρ (cs.simple i) := by
   simp [groupRepresentationEquiv]
 
-/-- The group-algebra action of `TauCeti.TypeAHeckeAlgebra.groupRepresentationEquiv` applied to a
-Hecke module `φ` is `φ` transported along `TauCeti.TypeAHeckeAlgebra.groupAlgebraEquiv`. -/
+/-- The group-algebra action of {name}`TauCeti.TypeAHeckeAlgebra.groupRepresentationEquiv` applied
+to a Hecke module {lean}`φ` is {lean}`φ` transported along
+{name}`TauCeti.TypeAHeckeAlgebra.groupAlgebraEquiv`. -/
 @[simp]
 theorem asAlgebraHom_groupRepresentationEquiv {V : Type*} [AddCommMonoid V] [Module R V]
     (hq : q = q⁻¹) (φ : TypeAHeckeAlgebra R q n →ₐ[R] Module.End R V) (a : MonoidAlgebra R W) :
     (groupRepresentationEquiv cs hq φ).asAlgebraHom a = φ ((groupAlgebraEquiv cs hq).symm a) := by
   simp [Representation.asAlgebraHom_def, groupRepresentationEquiv]
 
-/-- A linear map intertwines two representations of `TypeAHeckeAlgebra R q n` at `q = q⁻¹`
-exactly when it intertwines the corresponding representations of `W`. -/
+/-- A linear map intertwines two representations of {lean}`TypeAHeckeAlgebra R q n` at $`q = q^{-1}`
+exactly when it intertwines the corresponding representations of {lean}`W`. -/
 theorem forall_comp_groupRepresentationEquiv_iff {V V' : Type*}
     [AddCommMonoid V] [Module R V] [AddCommMonoid V'] [Module R V'] (hq : q = q⁻¹)
     (φ : TypeAHeckeAlgebra R q n →ₐ[R] Module.End R V)
@@ -242,10 +251,11 @@ theorem forall_comp_groupRepresentationEquiv_iff {V V' : Type*}
       (f₂ := (LinearMap.lcomp R V' f).comp ψ.toLinearMap)
       fun w ↦ by simpa [LinearMap.llcomp_apply', LinearMap.lcomp_apply'] using h w) x
 
-/-- At a group-algebra parameter `q = q⁻¹`, a linear map from a module over
-`TypeAHeckeAlgebra R q n` to a representation `ρ` of `W` intertwines the Hecke action with the
-action of the group algebra through `TauCeti.TypeAHeckeAlgebra.groupAlgebraEquiv` as soon as it
-carries the action of each generator `T i` to the action of the simple reflection `cs.simple i`. -/
+/-- At a group-algebra parameter $`q = q^{-1}`, a linear map from a module over
+{lean}`TypeAHeckeAlgebra R q n` to a representation {lean}`ρ` of {lean}`W` intertwines the Hecke
+action with the action of the group algebra through
+{name}`TauCeti.TypeAHeckeAlgebra.groupAlgebraEquiv` as soon as it carries the action of each
+generator $`T(i)` to the action of the simple reflection {lean}`cs.simple` applied to $`i`. -/
 theorem map_smul_eq_asAlgebraHom_groupAlgebraEquiv {M V : Type*} [AddCommMonoid M] [Module R M]
     [Module (TypeAHeckeAlgebra R q n) M] [IsScalarTower R (TypeAHeckeAlgebra R q n) M]
     [AddCommMonoid V] [Module R V] (hq : q = q⁻¹) (ρ : Representation R W V) (f : M →ₗ[R] V)
@@ -282,9 +292,9 @@ theorem groupAlgebraEquiv_complementEquiv (hq : q = q⁻¹)
       Equiv.Perm.sign_swap (BraidGroup.strand_ne_strandSucc i)]
   exact DFunLike.congr_fun h x
 
-/-- The direct group-algebra specializations at `q` and `-q` differ by the sign twist
-when compared through `negEquiv`. In particular this specifies the sign in the
-comparison of the parameter `-1` with the parameter `1`. -/
+/-- The direct group-algebra specializations at {lean}`q` and $`-q` differ by the sign twist
+when compared through {name}`negEquiv`. In particular this specifies the sign in the
+comparison of the parameter $`-1` with the parameter $`1`. -/
 theorem groupAlgebraEquiv_negEquiv (hq : q = q⁻¹)
     (x : TypeAHeckeAlgebra R q n) :
     groupAlgebraEquiv (permCoxeterSystem n) (by simp only [inv_neg, ← hq])

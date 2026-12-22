@@ -10,39 +10,49 @@ public import TauCeti.RingTheory.MvPolynomial.Symmetric.PowerSum.Ram
 import Mathlib.RingTheory.PowerSeries.Inverse
 import TauCeti.Algebra.Polynomial.Laurent.Basic
 import TauCeti.Algebra.Polynomial.Laurent.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Atomic traces of the cycle-block elements on positive letters
 
-Let `ι` be a finite linearly ordered alphabet of positive letters with weights `p : ι → R`, and
-let `atomicTrace (fun _ ↦ True) q p n` be the atomic trace `x ↦ tr (ρ(x) * D)` on the Hecke algebra
-on `n` strands, where `ρ` is the signed checked representation on the word space
-`(Fin n → ι) →₀ R` and `D` is the product density of the weights. With `Q = q ^ 2`, its values on
-the cycle words `ζₘ` and on the cycle-block elements `ζ_μ` are Ram's deformed power sums `q_m` and
-their products `q_μ` (`TauCeti.ramPsum`, `TauCeti.ramPsumPart`), evaluated at the weights:
+Let $`\iota` be a finite linearly ordered alphabet of positive letters with weights
+$`p : \iota \to R`, and let {name}`TauCeti.TypeAHeckeAlgebra.atomicTrace`, taken at $`q`, $`p`
+and $`n` with every letter positive, be the atomic trace $`x \mapsto tr (\rho(x) \cdot D)` on the
+Hecke algebra on $`n` strands, where $`\rho` is the signed
+checked representation on the word space of finitely supported functions from
+$`\operatorname{Fin}(n) \to \iota` to $`R` and $`D` is the product density of the weights. With
+$`Q = q^2`, its values on the cycle words $`\zeta_m` and on the cycle-block elements $`\zeta_{\mu}`
+are Ram's deformed power sums $`q_m` and their products $`q_{\mu}` ({name}`TauCeti.ramPsum`,
+{name}`TauCeti.ramPsumPart`), evaluated at the weights:
 
-`tr (ζₘ) = q_m(p)` for `m > 0`, and `tr (ζ_μ) = q_μ(p)` for every partition `μ`.
+$`tr (\zeta_m) = q_m(p)` for $`m > 0`, and $`tr (\zeta_{\mu}) = q_{\mu}(p)` for every partition
+$`\mu`.
 
-This is the computation of the character of the tensor space in Ram's proof of the Frobenius
-formula for the characters of the Hecke algebras. The first identity compares two generating
-functions. The cycle-trace generating identity
-(`TauCeti.TypeAHeckeAlgebra.atomicTrace_cycleWord_generating_function`) and the generating
-function of the `q_m` (`TauCeti.ramPsum_generating_function`) say that
-`1 + (Q - 1) ∑ tr (ζₘ) tᵐ` and `1 + (Q - 1) ∑ q_m(p) tᵐ` are both `∏ₐ (1 - pₐ t) / (1 - Q pₐ t)`.
-This identifies `(Q - 1) tr (ζₘ)` with `(Q - 1) q_m(p)`. At the universal Laurent parameter `u`
-the factor `u ^ 2 - 1` is regular and cancels, and specializing `u` to `q` gives the identity over
-every commutative ring and at every unit parameter, `Q = 1` included. The second identity follows
-because the atomic trace is multiplicative on disjoint blocks of strands
-(`TauCeti.TypeAHeckeAlgebra.atomicTrace_castAdd_mul_natAdd`).
+This is the computation of the character of the tensor space in Ram's proof of the Frobenius formula
+for the characters of the Hecke algebras. The first identity compares two generating functions. The
+cycle-trace generating identity
+({name}`TauCeti.TypeAHeckeAlgebra.atomicTrace_cycleWord_generating_function`) and the generating
+function of the $`q_m` ({name}`TauCeti.ramPsum_generating_function`) say that
+$`1 + (Q - 1) \sum tr (\zeta_m) t^m` and $`1 + (Q - 1) \sum q_m(p) t^m` are both
+$`\prod_a (1 - p_a t) / (1 - Q p_a t)`. This identifies $`(Q - 1) tr (\zeta_m)` with
+$`(Q - 1) q_m(p)`. At the universal Laurent parameter $`u` the factor $`u^2 - 1` is regular and
+cancels, and specializing $`u` to $`q` gives the identity over every commutative ring and at every
+unit parameter, $`Q = 1` included. The second identity follows because the atomic trace is
+multiplicative on disjoint blocks of strands
+({name}`TauCeti.TypeAHeckeAlgebra.atomicTrace_castAdd_mul_natAdd`).
 
 ## Main results
 
-* `TauCeti.TypeAHeckeAlgebra.atomicTrace_cycleWord_eq_aeval_ramPsum`: `tr (ζₘ) = q_m(p)`.
-* `TauCeti.TypeAHeckeAlgebra.atomicTrace_cycleBlock_eq_aeval_ramPsumPart`: `tr (ζ_μ) = q_μ(p)`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.atomicTrace_cycleWord_eq_aeval_ramPsum`:
+  $`tr (\zeta_m) = q_m(p)`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.atomicTrace_cycleBlock_eq_aeval_ramPsumPart`:
+  $`tr (\zeta_{\mu}) = q_{\mu}(p)`.
 
 ## References
 
-* A. Ram, *A Frobenius formula for the characters of the Hecke algebras*, Invent. Math. 106
+* A. Ram, _A Frobenius formula for the characters of the Hecke algebras_, Invent. Math. 106
   (1991), 461–488, Theorem 4.13 and its proof.
 -/
 
@@ -55,8 +65,8 @@ namespace TauCeti.TypeAHeckeAlgebra
 variable {R : Type*} [CommRing R] {ι : Type*} [LinearOrder ι] [Fintype ι]
 
 open PowerSeries in
-/-- If `q ^ 2 - 1` is left-regular, the atomic trace of `ζₘ`, `m ≠ 0`, on an alphabet of positive
-letters is `q_m` at the weights. -/
+/-- If $`q^2 - 1` is left-regular, the atomic trace of $`\zeta_m`, $`m \ne 0`, on an alphabet of
+positive letters is $`q_m` at the weights. -/
 private theorem atomicTrace_cycleWord_eq_aeval_ramPsum_of_regular (q : Rˣ)
     (hq : IsLeftRegular ((q : R) ^ 2 - 1)) (p : ι → R) {m : ℕ} (hm : m ≠ 0) :
     atomicTrace (fun _ ↦ True) q p m (cycleWord q m) =
@@ -78,9 +88,9 @@ private theorem atomicTrace_cycleWord_eq_aeval_ramPsum_of_regular (q : Rˣ)
     PowerSeries.coeff_map, RingHom.coe_coe] at hcoeff
   exact hq (by linear_combination hcoeff)
 
-/-- **The atomic trace of a cycle word on positive letters is Ram's deformed power sum.** Over any
-commutative ring and for any unit `q`, the atomic trace of `ζₘ`, `m ≠ 0`, on an alphabet of
-positive letters with weights `p` is `q_m(p)` for `Q = q ^ 2`. -/
+/-- *The atomic trace of a cycle word on positive letters is Ram's deformed power sum.* Over any
+commutative ring and for any unit {lean}`q`, the atomic trace of $`\zeta_m`, $`m \ne 0`, on an
+alphabet of positive letters with weights {lean}`p` is $`q_m(p)` for $`Q = q^2`. -/
 theorem atomicTrace_cycleWord_eq_aeval_ramPsum (q : Rˣ) (p : ι → R) {m : ℕ} (hm : m ≠ 0) :
     atomicTrace (fun _ ↦ True) q p m (cycleWord q m) =
       MvPolynomial.aeval p (ramPsum ι R ((q : R) ^ 2) m) := by
@@ -101,10 +111,10 @@ theorem atomicTrace_cycleWord_eq_aeval_ramPsum (q : Rˣ) (p : ι → R) {m : ℕ
   rw [map_atomicTrace_cycleWord, hu, hf, map_ramPsum] at h
   simpa [f, u, LaurentPolynomial.eval₂_T, LaurentPolynomial.eval₂_C] using h
 
-/-- **The atomic trace of a cycle-block element on positive letters is a product of Ram's
-deformed power sums.** Over any commutative ring and for any unit `q`, the atomic trace on an
-alphabet of positive letters with weights `p` of the element `ζ_μ` of a partition `μ` of `n`,
-viewed in the Hecke algebra on `n` strands, is `q_μ(p)` for `Q = q ^ 2`. -/
+/-- *The atomic trace of a cycle-block element on positive letters is a product of Ram's deformed
+power sums.* Over any commutative ring and for any unit {lean}`q`, the atomic trace on an alphabet
+of positive letters with weights {lean}`p` of the element $`\zeta_{\mu}` of a partition {lean}`μ` of
+{lean}`n`, viewed in the Hecke algebra on {lean}`n` strands, is $`q_{\mu}(p)` for $`Q = q^2`. -/
 theorem atomicTrace_cycleBlock_eq_aeval_ramPsumPart (q : Rˣ) (p : ι → R) {n : ℕ}
     (μ : n.Partition) :
     atomicTrace (fun _ ↦ True) q p n ((stageEquiv R q n).symm

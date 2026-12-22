@@ -19,11 +19,11 @@ set_option doc.verso true
 /-! # Roots over a real closed field under embeddings into formally real domains
 
 A ring homomorphism $`f \colon R \to S` from a real closed field into a formally real domain
-creates no new roots: new roots: the roots of {name}`Polynomial.map` $`f` $`p` in $`S` are exactly the images of the roots
-of $`p` in $`R`, with the same multiplicities. Indeed, every irreducible factor of $`p` over $`R` is
-linear or a quadratic whose discriminant is minus a nonzero square, and such a quadratic stays
-root-free in $`S`. The formal reality of $`S` is needed: $`X^2 + 1` over $`\mathbb{R}` acquires
-roots in $`\mathbb{C}`.
+creates no new roots: the roots of {name}`Polynomial.map` $`f` $`p` in $`S` are exactly the
+images of the roots of $`p` in $`R`, with the same multiplicities. Indeed, every irreducible factor
+of $`p` over $`R` is linear or a quadratic whose discriminant is minus a nonzero square, and such a
+quadratic stays root-free in $`S`. The formal reality of $`S` is needed: $`X^2 + 1` over
+$`\mathbb{R}` acquires roots in $`\mathbb{C}`.
 
 When $`R` and $`S` are ordered, $`f` is automatically strictly monotone
 ({name}`RingHom.strictMono_of_isRealClosed`). Consequently the root-based invariants of univariate

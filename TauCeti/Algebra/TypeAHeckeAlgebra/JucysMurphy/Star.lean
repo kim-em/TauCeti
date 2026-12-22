@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.TypeAHeckeAlgebra.JucysMurphy.Finite
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Star
 
+set_option doc.verso true
+
 /-!
 # Self-adjoint Jucys–Murphy elements
 
@@ -16,13 +18,13 @@ self-adjoint, in the infinite algebra and in every finite presentation. Together
 pairwise commutation, this gives the algebraic input for joint orthogonal spectral
 decompositions in real-parameter Hecke modules.
 
-The additive assertion holds also at `q² = 1`; it does not follow by division by `q² - 1`.
-These results use the involution fixing `T_i`, not the distinct unit-circle involution
-sending `T_i` to its inverse. No assertion about positivity of a trace is made here.
+The additive assertion holds also at $`q^2 = 1`; it does not follow by division by $`q^2 - 1`.
+These results use the involution fixing $`T_i`, not the distinct unit-circle involution
+sending $`T_i` to its inverse. No assertion about positivity of a trace is made here.
 
 ## References
 
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999).
 -/
 
@@ -46,7 +48,7 @@ theorem isSelfAdjoint_jucysMurphy (k : ℕ) : IsSelfAdjoint (jucysMurphy q k) :=
 theorem star_jucysMurphy (k : ℕ) : star (jucysMurphy q k) = jucysMurphy q k :=
   (isSelfAdjoint_jucysMurphy k).star_eq
 
-/-- Additive Jucys–Murphy elements are self-adjoint, including at `q² = 1`. -/
+/-- Additive Jucys–Murphy elements are self-adjoint, including at $`q^2 = 1`. -/
 theorem isSelfAdjoint_additiveJucysMurphy (k : ℕ) :
     IsSelfAdjoint (additiveJucysMurphy q k) := by
   have hqinv : IsSelfAdjoint (↑q⁻¹ : R) := by
@@ -87,7 +89,7 @@ theorem star_additiveJucysMurphy (i : Fin n) :
   apply toInfinite_injective R q n
   simp
 
-/-- Finite additive Jucys–Murphy elements are self-adjoint, including at `q² = 1`. -/
+/-- Finite additive Jucys–Murphy elements are self-adjoint, including at $`q^2 = 1`. -/
 theorem isSelfAdjoint_additiveJucysMurphy (i : Fin n) :
     IsSelfAdjoint (additiveJucysMurphy q i) :=
   star_additiveJucysMurphy i

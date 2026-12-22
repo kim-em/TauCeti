@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.TensorProduct.Opposite
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 public import Mathlib.RingTheory.SimpleModule.Basic
 
+set_option doc.verso true
+
 /-!
 # External tensor products of bimodules
 
@@ -62,7 +64,7 @@ scoped instance (priority := 1200) rightSMul : SMul Cᵐᵒᵖ (M ⊗[k] L) :=
   (rightAction k A B M L).toDistribMulAction.toDistribSMul.toSMul
 
 /-- The external scalar action of this scope is evaluation of the tensor-product
-representation `TauCeti.BialgebraModule.tensorPairAction`. -/
+representation {name}`TauCeti.BialgebraModule.tensorPairAction`. -/
 theorem _root_.TauCeti.BialgebraModule.smul_eq_tensorPairAction (c : C) (v : N ⊗[k] P) :
     c • v = BialgebraModule.tensorPairAction k N P c v := rfl
 

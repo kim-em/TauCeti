@@ -10,28 +10,33 @@ public import Mathlib.RingTheory.Ideal.Span
 import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.Polynomial.Div
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Factors of `X ^ N - 1` when `N` is not a zero divisor
+# Factors of $`X^N - 1` when $`N` is not a zero divisor
 
-Over a commutative ring `R`, differentiating `F = X ^ N - 1` gives `N = X F' - N F`. If
-`F = f g Q`, then `F' = f' (g Q) + f (g Q)'`, so the constant `N` lies in the ideal `(f, g)`
-whenever `f * g` divides `X ^ N - 1`.
+Over a commutative ring $`R`, differentiating $`F = X^N - 1` gives $`N = X F' - N F`. If
+$`F = f g Q`, then $`F' = f' (g Q) + f (g Q)'`, so the constant $`N` lies in the ideal $`(f, g)`
+whenever $`f \cdot g` divides $`X^N - 1`.
 
-When `N` is a unit, `f` and `g` are therefore coprime; this also follows from the separability of
-`X ^ N - 1` (`Polynomial.separable_X_pow_sub_C_unit`). When `N` is only assumed not to be a zero
-divisor of `R`, for instance for `N ≥ 1` over a ring that is torsion-free as a `ℤ`-module, the
-factors still behave like pairwise coprime polynomials for divisibility: if each factor of a
-product dividing `X ^ N - 1` divides `x`, so does the product.
-Over `ℤ` the factors `X - 1` and `X + 1` of `X ^ 2 - 1` generate the ideal `(2, X - 1)`, so they
-are not coprime, but a common multiple of them is still a multiple of `X ^ 2 - 1`.
+When $`N` is a unit, $`f` and $`g` are therefore coprime; this also follows from the separability of
+$`X^N - 1`
+({name (scope := "Mathlib.FieldTheory.Separable")}`Polynomial.separable_X_pow_sub_C_unit`). When
+$`N` is only assumed not to be a zero divisor of $`R`, for instance for $`N \ge 1` over a ring that
+is torsion-free as a $`\mathbb{Z}`-module, the factors still behave like pairwise coprime
+polynomials for divisibility: if each factor of a product dividing $`X^N - 1` divides $`x`, so does
+the product. Over $`\mathbb{Z}` the factors $`X - 1` and $`X + 1` of $`X^2 - 1` generate the ideal
+$`(2, X - 1)`, so they are not coprime, but a common multiple of them is still a multiple of
+$`X^2 - 1`.
 
 ## Main results
 
-* `Polynomial.C_natCast_mem_span_pair_of_mul_dvd_X_pow_sub_one`: if `f * g` divides
-  `X ^ N - 1`, then `N ∈ (f, g)`.
-* `Polynomial.prod_dvd_of_prod_dvd_X_pow_sub_one`: if `N` is not a zero divisor, factors `f i`
-  with `∏ f i ∣ X ^ N - 1` all dividing `x` have their product dividing `x`.
+* {forward}`Polynomial.C_natCast_mem_span_pair_of_mul_dvd_X_pow_sub_one`: if $`f \cdot g` divides
+  $`X^N - 1`, then $`N \in (f, g)`.
+* {forward}`Polynomial.prod_dvd_of_prod_dvd_X_pow_sub_one`: if $`N` is not a zero divisor, factors
+  $`f(i)` with $`\prod_i f(i) \mid X^N - 1` all dividing $`x` have their product dividing $`x`.
 -/
 
 public section
@@ -40,7 +45,7 @@ namespace Polynomial
 
 variable {R : Type*} [CommRing R]
 
-/-- If `f * g` divides `X ^ N - 1`, then the constant `N` lies in the ideal `(f, g)`. -/
+/-- If $`f \cdot g` divides $`X^N - 1`, then the constant {lean}`N` lies in the ideal $`(f, g)`. -/
 theorem C_natCast_mem_span_pair_of_mul_dvd_X_pow_sub_one {f g : R[X]} {N : ℕ}
     (h : f * g ∣ X ^ N - 1) : C (N : R) ∈ Ideal.span {f, g} := by
   -- Writing `X ^ N - 1 = f g Q`, the identity `N = X (X ^ N - 1)' - N (X ^ N - 1)` expresses `N`
@@ -55,10 +60,10 @@ theorem C_natCast_mem_span_pair_of_mul_dvd_X_pow_sub_one {f g : R[X]} {N : ℕ}
   exact Ideal.mem_span_pair.2 ⟨X * derivative (g * Q) - C (N : R) * (g * Q),
     X * derivative f * Q, by linear_combination (-X) * hd + C (N : R) * hQ⟩
 
-/-- **Factors of `X ^ N - 1` divide jointly.** If `N` is not a zero divisor of `R` and the
-polynomials `f i`, `i ∈ s`, have a product dividing `X ^ N - 1`, then the product divides every
-common multiple of the `f i`. The factors need not be coprime: over `ℤ`, the ideal
-`(X - 1, X + 1)` is `(2, X - 1)`. -/
+/-- *Factors of $`X^N - 1` divide jointly.* If {lean}`N` is not a zero divisor of {lean}`R` and the
+polynomials $`f(i)`, $`i \in s`, have a product dividing $`X^N - 1`, then the product divides every
+common multiple of the $`f(i)`. The factors need not be coprime: over $`\mathbb{Z}`, the ideal
+$`(X - 1, X + 1)` is $`(2, X - 1)`. -/
 theorem prod_dvd_of_prod_dvd_X_pow_sub_one {ι : Type*} {s : Finset ι} {f : ι → R[X]} {N : ℕ}
     {x : R[X]} (hN : IsLeftRegular (N : R)) (hs : ∏ i ∈ s, f i ∣ X ^ N - 1)
     (hx : ∀ i ∈ s, f i ∣ x) : ∏ i ∈ s, f i ∣ x := by

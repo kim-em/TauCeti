@@ -10,28 +10,32 @@ public import Mathlib.RingTheory.TensorProduct.Free
 
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.RingTheory.Flat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Multiplying pure tensors in `A ⊗[K] B`
+# Multiplying pure tensors in $`A \otimes_{K} B`
 
-Multiplication formulas and anticommutation criteria for `A ⊗[K] B` over a commutative
+Multiplication formulas and anticommutation criteria for $`A \otimes_{K} B` over a commutative
 semiring. The anticommutation criteria need only nonunital, nonassociative semirings whose
-multiplication is bilinear over `K`. The formulas for multiplication by `a ⊗ₜ 1` use a
-`K`-algebra `A` and a possibly nonassociative semiring `B` with `K`-bilinear multiplication.
+multiplication is bilinear over $`K`. The formulas for multiplication by $`a \otimes 1` use a
+$`K`-algebra $`A` and a possibly nonassociative semiring $`B` with $`K`-bilinear multiplication.
 
 ## Main results
 
-* `Algebra.TensorProduct.isSMulRegular_one_tmul_iff_lTensor_mulLeft_injective`: regularity of
-  `1 ⊗ g` is injectivity of tensored multiplication by `g`.
+* {forward}`Algebra.TensorProduct.isSMulRegular_one_tmul_iff_lTensor_mulLeft_injective`: regularity
+  of $`1 \otimes g` is injectivity of tensored multiplication by $`g`.
 
-* `Algebra.TensorProduct.tmul_one_mul_eq_smul`: multiplying on the left by `a ⊗ₜ 1` is the left
-  `A`-module action on `A ⊗[K] B`.
-* `Algebra.TensorProduct.basis_repr_mul_tmul_one`: multiplying on the right by `a ⊗ₜ 1` multiplies
-  each coordinate against `Algebra.TensorProduct.basis` by `a` on the right.
-* `Algebra.TensorProduct.tmul_anticommute_of_left` and
-  `Algebra.TensorProduct.tmul_anticommute_of_right`: pure tensors anticommute when the factors
-  on one side anticommute and the factors on the other side commute.
-* `TauCeti.injective_factors_of_injective_tensor_mul`: if ordered multiplication from
+* {forward}`Algebra.TensorProduct.tmul_one_mul_eq_smul`: multiplying on the left by $`a \otimes 1`
+  is the left $`A`-module action on $`A \otimes_{K} B`.
+* {forward}`Algebra.TensorProduct.basis_repr_mul_tmul_one`: multiplying on the right by
+  $`a \otimes 1` multiplies each coordinate against {name}`Algebra.TensorProduct.basis` by $`a` on
+  the right.
+* {forward}`Algebra.TensorProduct.tmul_anticommute_of_left` and
+  {forward}`Algebra.TensorProduct.tmul_anticommute_of_right`: pure tensors anticommute when the
+  factors on one side anticommute and the factors on the other side commute.
+* {forward}`TauCeti.injective_factors_of_injective_tensor_mul`: if ordered multiplication from
   a threefold tensor product of nontrivial algebras over a field is injective, so are the
   factor maps.
 -/
@@ -42,8 +46,8 @@ open scoped TensorProduct
 
 namespace Algebra.TensorProduct
 
-/-- Multiplication by `1 ⊗ g` is injective exactly when the tensor of multiplication by `g`
-with the identity on the coefficient algebra is injective. -/
+/-- Multiplication by $`1 \otimes g` is injective exactly when the tensor of multiplication by
+{lean}`g` with the identity on the coefficient algebra is injective. -/
 theorem isSMulRegular_one_tmul_iff_lTensor_mulLeft_injective
     {R B : Type*} [CommRing R] [CommRing B] [Algebra R B]
     (S : Type*) [Semiring S] [Algebra R S] (g : B) :
@@ -79,9 +83,9 @@ section Semiring
 variable [Semiring A] [Algebra K A]
   [NonAssocSemiring B] [Module K B] [SMulCommClass K B B] [IsScalarTower K B B]
 
-/-- Left multiplication by `a ⊗ₜ 1` on `A ⊗[K] B` is the left `A`-module action, the one that
-`Algebra.TensorProduct.basis` is a basis for. This identifies `a ⊗ₜ 1` with `a • 1` in
-`smul_one_mul`, and does not require `A` to be commutative. -/
+/-- Left multiplication by $`a \otimes 1` on $`A \otimes_{K} B` is the left {lean}`A`-module action,
+the one that {name}`Algebra.TensorProduct.basis` is a basis for. This identifies $`a \otimes 1` with
+$`a \cdot 1` in {name}`smul_one_mul`, and does not require {lean}`A` to be commutative. -/
 @[simp]
 theorem tmul_one_mul_eq_smul (a : A) (x : A ⊗[K] B) :
     (a ⊗ₜ[K] (1 : B)) * x = a • x := by
@@ -89,11 +93,12 @@ theorem tmul_one_mul_eq_smul (a : A) (x : A ⊗[K] B) :
 
 variable (𝓑 : Module.Basis ι K B)
 
-/-- Multiplying by `a ⊗ₜ 1` on the right multiplies each coordinate of `x` by `a` on the right.
+/-- Multiplying by $`a \otimes 1` on the right multiplies each coordinate of {lean}`x` by {lean}`a`
+on the right.
 
-Unlike the left-handed `Algebra.TensorProduct.tmul_one_mul_eq_smul` this is not an instance of the
-generic scalar-action API, since right multiplication is not the module action
-`Algebra.TensorProduct.basis` is a basis for. -/
+Unlike the left-handed {name}`Algebra.TensorProduct.tmul_one_mul_eq_smul` this is not an instance of
+the generic scalar-action API, since right multiplication is not the module action
+{name}`Algebra.TensorProduct.basis` is a basis for. -/
 @[simp]
 theorem basis_repr_mul_tmul_one (a : A) (x : A ⊗[K] B) (j : ι) :
     (basis A 𝓑).repr (x * (a ⊗ₜ[K] (1 : B))) j = (basis A 𝓑).repr x j * a := by

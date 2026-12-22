@@ -7,27 +7,33 @@ module
 
 public import TauCeti.Algebra.Ring.Commutator
 import Mathlib.GroupTheory.GroupAction.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ring identities for G₂ root strings
 
-The short pair and the full string share the three brackets linking `x, z, w, v, s`.
-For the full string one also has `[x,y] = z`. The Jacobi identity relates the two
-descriptions of the highest root via `[y,v]` and `[w,z]`. The commutation arguments
+The short pair and the full string share the three brackets linking $`x, z, w, v, s`.
+For the full string one also has $`[x,y] = z`. The Jacobi identity relates the two
+descriptions of the highest root via $`[y,v]` and $`[w,z]`. The commutation arguments
 work without a unit and use only injectivity of the indicated scalar actions.
 
 ## Main results
 
-* `TauCeti.Associative.commute_of_g2_short_pair` gives the commutations of a short pair.
-* `TauCeti.Associative.commutator_eq_three_nsmul_of_commute` relates the highest-root brackets.
-* `TauCeti.Associative.commute_of_g2_root_string` gives the commutations of the full string.
-* `TauCeti.Associative.pow_eq_zero_of_g2_short_pair` bounds the three correction powers.
-* `TauCeti.Associative.pow_eq_zero_of_g2_root_string` bounds all four powers in the full string.
+* {forward}`TauCeti.Associative.commute_of_g2_short_pair` gives the commutations of a short pair.
+* {forward}`TauCeti.Associative.commutator_eq_three_nsmul_of_commute` relates the highest-root
+  brackets.
+* {forward}`TauCeti.Associative.commute_of_g2_root_string` gives the commutations of the full
+  string.
+* {forward}`TauCeti.Associative.pow_eq_zero_of_g2_short_pair` bounds the three correction powers.
+* {forward}`TauCeti.Associative.pow_eq_zero_of_g2_root_string` bounds all four powers in the full
+  string.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §4.2 and Theorem 5.2.2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§25--26.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.2 and Theorem 5.2.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§25--26.
 -/
 
 public section
@@ -36,9 +42,9 @@ namespace TauCeti.Associative
 
 variable {B : Type*} [NonUnitalRing B]
 
-/-- In the G₂ short-pair relations the three correction terms commute pairwise.
-The second input also commutes with the first cubic correction. Both normalizations
-`(m, n, k) = (2, 3, 3)` and `(1, 2, 2)` work whenever the first two multipliers act injectively. -/
+/-- In the G₂ short-pair relations the three correction terms commute pairwise. The second input
+also commutes with the first cubic correction. Both normalizations $`(m, n, k) = (2, 3, 3)` and
+$`(1, 2, 2)` work whenever the first two multipliers act injectively. -/
 theorem commute_of_g2_short_pair {x y z w s : B} {m n k : ℕ}
     (hxy : x * y = y * x + m • z)
     (hxz : x * z = z * x + n • w) (hzy : z * y = y * z + k • s)
@@ -66,7 +72,7 @@ private theorem lie_three_nsmul_eq_lie {x y z w v : B}
   have hskew : -⁅z, w⁆ = ⁅w, z⁆ := by rw [Ring.lie_def, Ring.lie_def, neg_sub]
   simpa only [h, neg_neg] using hskew
 
-/-- In a G₂ string the bracket `[y,v] = s` forces `[w,z] = 3s` by Jacobi. -/
+/-- In a G₂ string the bracket $`[y,v] = s` forces $`[w,z] = 3s` by Jacobi. -/
 theorem commutator_eq_three_nsmul_of_commute {x y z w v s : B}
     (hxy : x * y = y * x + z) (hxw : x * w = w * x + 3 • v) (hyw : Commute y w)
     (hyv : y * v = v * y + s) :
@@ -114,8 +120,8 @@ private theorem commute_highest_root :
   have hzs := hxs.of_commutator_eq hys hxy
   exact ⟨hxs, hyw, hys, hzs⟩
 
-/-- The four G₂ root-string brackets `[x,y] = z`, `[x,z] = 2w`, `[x,w] = 3v`, `[w,z] = 3s`
-and the end commutations `[x,v] = [y,z] = 0` force the remaining commutations when
+/-- The four G₂ root-string brackets $`[x,y] = z`, $`[x,z] = 2w`, $`[x,w] = 3v`, $`[w,z] = 3s`
+and the end commutations $`[x,v] = [y,z] = 0` force the remaining commutations when
 multiplication by two and three is injective. -/
 theorem commute_of_g2_root_string :
     Commute x s ∧ Commute y w ∧ Commute y s ∧ Commute z v ∧ Commute z s ∧
@@ -126,9 +132,9 @@ theorem commute_of_g2_root_string :
 
 end RootString
 
-/-- For a G₂ short pair with `x ^ k = y ^ i = 0`, the cubic corrections `w` and `s`
-are killed by the same respective powers. The quadratic correction `z` is killed by
-the power `i * (k + 1)` when two, three and both factorials act injectively. -/
+/-- For a G₂ short pair with $`x^k = y^i = 0`, the cubic corrections {lean}`w` and {lean}`s`
+are killed by the same respective powers. The quadratic correction {lean}`z` is killed by
+the power $`i \cdot (k + 1)` when two, three and both factorials act injectively. -/
 theorem pow_eq_zero_of_g2_short_pair {A : Type*} [Ring A] {x y z w s : A}
     (hxy : x * y = y * x + 2 • z) (hxz : x * z = z * x + 3 • w)
     (hzy : z * y = y * z + 3 • s) (hxw : Commute x w) (hxs : Commute x s)
@@ -151,8 +157,9 @@ theorem pow_eq_zero_of_g2_short_pair {A : Type*} [Ring A] {x y z w s : A}
     ((hxs.smul_right 3).smul_right 2) ((hys.smul_right 3).smul_right 2) hk
     (by rw [smul_pow, smul_pow, hs, smul_zero, smul_zero]) hk'
 
-/-- In the full G₂ string, if `x ^ k = 0`, then the same power kills `z`, `v` and `s`,
-and the power `k * (k + 1)` kills `w`, provided two, three and `k!` act injectively. -/
+/-- In the full G₂ string, if $`x^k = 0`, then the same power kills {lean}`z`, {lean}`v` and
+{lean}`s`, and the power $`k \cdot (k + 1)` kills {lean}`w`, provided two, three and $`k!` act
+injectively. -/
 theorem pow_eq_zero_of_g2_root_string {A : Type*} [Ring A] {x y z w v s : A}
     (hxy : x * y = y * x + z) (hxz : x * z = z * x + 2 • w)
     (hxw : x * w = w * x + 3 • v) (hwz : w * z = z * w + 3 • s)

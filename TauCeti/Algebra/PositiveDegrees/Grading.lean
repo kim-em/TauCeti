@@ -7,23 +7,31 @@ module
 
 public import TauCeti.Algebra.PositiveDegrees.Map
 public import TauCeti.Algebra.DirectSum.DegreeTail
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive gradings and degree submodules
 
-A positive grading is supported on the nonzero degrees of positive degree data.
-For any internal module grading, the pieces of degree above a cutoff span a homogeneous
-submodule `PositiveDegrees.degreeSubmodule`, characterized by the vanishing of all components of
-degree at most the cutoff. For a positive grading, the zero cutoff submodule is the whole module.
+A positive grading is supported on the nonzero degrees of positive degree data. For any internal
+module grading, the pieces of degree above a cutoff span a homogeneous submodule
+{forward (full := TauCeti.PositiveDegrees.degreeSubmodule)}`PositiveDegrees.degreeSubmodule`,
+characterized by the vanishing of all components of degree at most the cutoff. For a positive
+grading, the zero cutoff submodule is the whole module.
 
 These submodules provide degree filtrations without requiring freeness or finite rank of the
 homogeneous pieces. Homogeneous linear maps preserve them at the cutoffs prescribed by a
 positive degree map, without a decomposition or positive support on the target.
 
-Adapted from `Mei/Algebra/PositiveDegrees/Grading.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca` and
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7`, released under Apache 2.0.
+Adapted from
+[Mei/Algebra/PositiveDegrees/Grading.lean](https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Algebra/PositiveDegrees/Grading.lean)
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8] and
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571], released under Apache 2.0.
+
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section
@@ -46,7 +54,7 @@ namespace PositiveDegrees
 
 variable (d : PositiveDegrees N) (ℒ : N → Submodule R M)
 
-/-- The sum of the homogeneous pieces of degree strictly greater than `k`. -/
+/-- The sum of the homogeneous pieces of degree strictly greater than {lean}`k`. -/
 def degreeSubmodule (k : ℕ) : Submodule R M :=
   DirectSum.degreeTail ℒ d.degree (k + 1)
 

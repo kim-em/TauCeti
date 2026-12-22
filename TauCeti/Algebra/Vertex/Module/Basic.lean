@@ -7,33 +7,35 @@ module
 
 public import TauCeti.Algebra.Vertex.Borcherds.Basic
 
+set_option doc.verso true
+
 /-!
 # Weak modules of formal vertex algebras
 
 A weak module has a linear state–field map on its underlying module, the vacuum identity,
-and the full module Jacobi identity. Its fields use Mathlib's native `VertexOperator` carrier,
+and the full module Jacobi identity. Its fields use Mathlib's native {name}`VertexOperator` carrier,
 so lower truncation is automatic. No translation operator on the module, conformal vector,
 or grading is required.
 
-The definition follows `VOA.WeakModule` in Fedor K. Popov and Leonardo Rastelli's
-`Lean_VOA` project,
-`VOA/Modules/WeakModule.lean`, revision faedf8eb9e3fe275d3ac09e645aac694e496e965.
-The coefficient convention is unchanged: the mode indexed by `n` is the coefficient of
-`z^(-n-1)`. We use the destination's integer binomial coefficients and sums over natural
-indices. Crucially, the axiom is the full Jacobi identity, rather than merely locality.
+The definition follows the weak-module definition (VOA.WeakModule) in Fedor K. Popov and Leonardo
+Rastelli's Lean\_VOA project, file VOA/Modules/WeakModule.lean, revision
+faedf8eb9e3fe275d3ac09e645aac694e496e965. The coefficient convention is unchanged: the mode indexed
+by $`n` is the coefficient of $`z^{-n-1}`. We use the destination's integer binomial coefficients
+and sums over natural indices. Crucially, the axiom is the full Jacobi identity, rather than merely
+locality.
 
 The adjoint weak module is the vertex algebra acting on itself; its Jacobi identity is the
 already proved vertex-algebra Borcherds identity. This construction requires injectivity of
-multiplication by each nonzero natural number on the additive group (`HasUniqueDiv V`)
+multiplication by each nonzero natural number on the additive group ({name}`HasUniqueDiv` on $`V`)
 for the destination's locality-based formal vertex axioms; over arbitrary
 characteristic those axioms alone need not imply the full state Jacobi identity.
 
 ## References
 
-* H. Li, *Local systems of vertex operators, vertex superalgebras and modules*.
+* H. Li, _Local systems of vertex operators, vertex superalgebras and modules_.
 * I. Frenkel, Y.-Z. Huang, J. Lepowsky, *On axiomatic approaches to vertex operator algebras
   and modules*.
-* J. Lepowsky, H. Li, *Introduction to Vertex Operator Algebras and Their Representations*.
+* J. Lepowsky, H. Li, _Introduction to Vertex Operator Algebras and Their Representations_.
 -/
 
 public section
@@ -47,7 +49,7 @@ namespace TauCeti.FormalVertexAxioms
 variable {R V M : Type*} [CommRing R] [AddCommGroup V] [Module R V]
   [AddCommGroup M] [Module R M]
 
-/-- A weak module of a formal vertex algebra: a linear state–field correspondence on `M`
+/-- A weak module of a formal vertex algebra: a linear state–field correspondence on {lean}`M`
 satisfying the vacuum identity and the full module Jacobi identity. Lower truncation is
 encoded by the native field carrier. -/
 structure WeakModule (A : FormalVertexAxioms R V) (M : Type*)
@@ -83,7 +85,7 @@ theorem ext_ncoeff {B C : A.WeakModule M}
   intro a
   exact VertexOperator.ext_ncoeff fun n ↦ LinearMap.ext (h a n)
 
-/-- The vacuum modes act by the identity at index `-1` and by zero at every other index. -/
+/-- The vacuum modes act by the identity at index $`-1` and by zero at every other index. -/
 @[simp]
 theorem ncoeff_field_vacuum (n : ℤ) :
     (B.field A.vacuum)[[n]] = if n = -1 then 1 else 0 := by

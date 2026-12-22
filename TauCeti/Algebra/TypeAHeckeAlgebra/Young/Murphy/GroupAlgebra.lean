@@ -10,35 +10,40 @@ public import TauCeti.Algebra.TypeAHeckeAlgebra.Young.Polytabloid
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Young.Seminormal
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Seminormal.Transpose
 public import TauCeti.Combinatorics.Enumerative.Partition.Conjugate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Murphy's Specht modules at `q = 1` and `q = -1`
+# Murphy's Specht modules at $`q = 1` and $`q = -1`
 
-Let `K` be a field and `p` a partition of `n`. The Specht module `S^p` of the type-`A` Hecke
-algebra `H_n(q)` is the cell module of Murphy's cellular basis
-(`TauCeti.TypeAHeckeAlgebra.murphyCellularBasis`), free on the standard `p`-tableaux. When
-`q = q⁻¹`, that is at `q = 1` and at `q = -1`, the Hecke algebra is the group algebra of the
-symmetric group, `T_i ↦ s_i` (`TauCeti.TypeAHeckeAlgebra.groupAlgebraEquiv`), so `S^p` becomes a
-representation of `Sₙ`. This file identifies that representation with a Specht module of the
-symmetric group, the span of the polytabloids (`TauCeti.spechtModule`), when `n!` is nonzero in
-`K`, in particular over every field of characteristic zero:
+Let $`K` be a field and $`p` a partition of $`n`. The Specht module $`S^p` of the type-$`A` Hecke
+algebra $`H_n(q)` is the cell module of Murphy's cellular basis
+({name}`TauCeti.TypeAHeckeAlgebra.murphyCellularBasis`), free on the standard $`p`-tableaux. When
+$`q = q^{-1}`, that is at $`q = 1` and at $`q = -1`, the Hecke algebra is the group algebra of the
+symmetric group, $`T_i \mapsto s_i` ({name}`TauCeti.TypeAHeckeAlgebra.groupAlgebraEquiv`), so $`S^p`
+becomes a representation of $`S_n`. This file identifies that representation with a Specht module of
+the symmetric group, the span of the polytabloids ({name}`TauCeti.spechtModule`), when $`n!` is
+nonzero in $`K`, in particular over every field of characteristic zero:
 
-* at `q = 1`, `S^p` is the Specht module `S^p` of `Sₙ`;
-* at `q = -1`, where the index character `T_i ↦ q` of the Hecke algebra is the sign character of
-  `Sₙ`, `S^p` is the Specht module `S^(p′)` of the conjugate partition. Over `ℚ` this is in turn
-  the sign twist `S^p ⊗ sgn` of `S^p` (`TauCeti.spechtModuleTensorSignIso`, which is stated over
-  `ℚ` only).
+* at $`q = 1`, $`S^p` is the Specht module $`S^p` of $`S_n`;
+* at $`q = -1`, where the index character $`T_i \mapsto q` of the Hecke algebra is the sign
+  character of $`S_n`, $`S^p` is the Specht module $`S^{p'}` of the conjugate partition. Over
+  $`\mathbb{Q}` this is in turn the sign twist $`S^p \otimes \operatorname{sgn}` of $`S^p`
+  ({name (scope := "TauCeti.RepresentationTheory.Symmetric.Specht.SignTranspose")}`TauCeti.spechtModuleTensorSignIso`,
+  which is stated over $`\mathbb{Q}` only).
 
 The route is through the polytabloid Specht modules of the Hecke algebra
-(`TauCeti.TypeAHeckeAlgebra.youngPolytabloidSubmodule`). Under the split-semisimplicity
-criterion `[d]_Q ≠ 0` for `0 < d ≤ n`, `Q = q²`, Murphy's Specht module and the polytabloid
-Specht module of `p` are both isomorphic to the seminormal module of `p`, so they are isomorphic
-to each other at every such `q`. At `q = 1` the polytabloid Specht module is the classical one
-(`TauCeti.TypeAHeckeAlgebra.youngPolytabloidSubmoduleEquiv`). At `q = -1` the seminormal module
-of `p` is carried to the seminormal module of the transposed diagram at `q = 1` by the
+({name}`TauCeti.TypeAHeckeAlgebra.youngPolytabloidSubmodule`). Under the split-semisimplicity
+criterion $`[d]_Q \ne 0` for $`0 < d \le n`, $`Q = q^2`, Murphy's Specht module and the polytabloid
+Specht module of $`p` are both isomorphic to the seminormal module of $`p`, so they are isomorphic
+to each other at every such $`q`. At $`q = 1` the polytabloid Specht module is the classical one
+({name}`TauCeti.TypeAHeckeAlgebra.youngPolytabloidSubmoduleEquiv`). At $`q = -1` the seminormal
+module of $`p` is carried to the seminormal module of the transposed diagram at $`q = 1` by the
 transposition map of the seminormal tableau bases
-(`TauCeti.TypeAHeckeAlgebra.seminormalTransposeMap`). At `Q = 1` the criterion holds when `n!` is
-nonzero in `K` (`TauCeti.TypeAHeckeAlgebra.additiveContent_ne_zero_of_factorial_ne_zero`).
+({name}`TauCeti.TypeAHeckeAlgebra.seminormalTransposeMap`). At $`Q = 1` the criterion holds when
+$`n!` is nonzero in $`K`
+({name}`TauCeti.TypeAHeckeAlgebra.additiveContent_ne_zero_of_factorial_ne_zero`).
 
 The isomorphisms are not canonical: the comparison of Murphy's Specht modules with the seminormal
 modules goes through the classification of the simple modules, so the results are stated as
@@ -46,25 +51,27 @@ existence of an equivariant linear equivalence.
 
 ## Main results
 
-* `exists_linearEquiv_cellModule_murphyCellularBasis_youngPolytabloidSubmodule`:
-  under the split-semisimplicity criterion, Murphy's Specht module `S^p` is isomorphic to the
-  polytabloid Specht module of the diagram of `p`.
-* `exists_linearEquiv_cellModule_murphyCellularBasis_spechtModule`:
-  at `q = 1`, with `n!` nonzero, `S^p` is carried by `groupAlgebraEquiv` to the Specht module
-  `S^p` of the symmetric group.
-* `exists_linearEquiv_cellModule_murphyCellularBasis_neg_one_spechtModule_conjugate`:
-  at `q = -1`, with `n!` nonzero, `S^p` is carried by `groupAlgebraEquiv` to the Specht module
-  `S^(p′)` of the symmetric group.
+* {forward (full := TauCeti.TypeAHeckeAlgebra.exists_linearEquiv_cellModule_murphyCellularBasis_youngPolytabloidSubmodule)}`exists_linearEquiv_cellModule_murphyCellularBasis_youngPolytabloidSubmodule`:
+  under the split-semisimplicity criterion, Murphy's Specht module $`S^p` is isomorphic to the
+  polytabloid Specht module of the diagram of $`p`.
+* {forward (full := TauCeti.TypeAHeckeAlgebra.exists_linearEquiv_cellModule_murphyCellularBasis_spechtModule)}`exists_linearEquiv_cellModule_murphyCellularBasis_spechtModule`:
+  at $`q = 1`, with $`n!` nonzero, $`S^p` is carried by
+  {name (full := TauCeti.TypeAHeckeAlgebra.groupAlgebraEquiv)}`groupAlgebraEquiv` to the Specht
+  module $`S^p` of the symmetric group.
+* {forward (full := TauCeti.TypeAHeckeAlgebra.exists_linearEquiv_cellModule_murphyCellularBasis_neg_one_spechtModule_conjugate)}`exists_linearEquiv_cellModule_murphyCellularBasis_neg_one_spechtModule_conjugate`:
+  at $`q = -1`, with $`n!` nonzero, $`S^p` is carried by
+  {name (full := TauCeti.TypeAHeckeAlgebra.groupAlgebraEquiv)}`groupAlgebraEquiv` to the Specht
+  module $`S^{p'}` of the symmetric group.
 
 ## References
 
-* G. E. Murphy, *The representations of Hecke algebras of type `A_n`*, J. Algebra 173 (1995),
+* G. E. Murphy, _The representations of Hecke algebras of type $`A_n`_, J. Algebra 173 (1995),
   97–121.
-* R. Dipper and G. James, *Representations of Hecke algebras of general linear groups*,
+* R. Dipper and G. James, _Representations of Hecke algebras of general linear groups_,
   Proc. London Math. Soc. (3) 52 (1986), 20–52, Section 3.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Chapter 3.
-* G. D. James, *The Representation Theory of the Symmetric Groups*, Lecture Notes in Math. 682,
+* G. D. James, _The Representation Theory of the Symmetric Groups_, Lecture Notes in Math. 682,
   Springer (1978), Chapter 4, for the Specht modules of the symmetric group.
 -/
 
@@ -78,12 +85,13 @@ open scoped TauCeti.PartitionLex
 
 variable {K : Type*} [Field K] {n : ℕ}
 
-/-- **Murphy's Specht modules are the polytabloid Specht modules.** Over a field, when the
-`Q`-integers `[d]_Q`, `0 < d ≤ n`, are nonzero with `Q = q²`, the Specht module `S^p` of a partition
-`p` of `n`, the cell module of Murphy's cellular basis, is isomorphic to the polytabloid Specht
-module of the diagram of `p`: there is a linear equivalence intertwining the action of `H_n(q)`
-on `S^p` with its action on the polytabloid module, the Hecke algebra on the cells of the diagram
-being identified with `H_n(q)` along `YoungDiagram.card_ofPartition`. -/
+/-- *Murphy's Specht modules are the polytabloid Specht modules.* Over a field, when the
+$`Q`-integers $`[d]_Q`, $`0 < d \le n`, are nonzero with $`Q = q^2`, the Specht module $`S^p` of a
+partition {lean}`p` of {lean}`n`, the cell module of Murphy's cellular basis, is isomorphic to the
+polytabloid Specht module of the diagram of {lean}`p`: there is a linear equivalence intertwining
+the action of $`H_n(q)` on $`S^p` with its action on the polytabloid module, the Hecke algebra on
+the cells of the diagram being identified with $`H_n(q)` along
+{name}`YoungDiagram.card_ofPartition`. -/
 theorem exists_linearEquiv_cellModule_murphyCellularBasis_youngPolytabloidSubmodule {q : Kˣ}
     (hn : ∀ d : ℕ, 0 < d → d ≤ n → additiveContent ((q : K) ^ 2) d ≠ 0) (p : (n.Partition)ᵒᵈ) :
     ∃ e : (murphyCellularBasis q n).CellModule p ≃ₗ[K]
@@ -101,11 +109,12 @@ theorem exists_linearEquiv_cellModule_murphyCellularBasis_youngPolytabloidSubmod
     seminormalBlockRep_apply_eq_seminormalRep, youngPolytabloidSeminormalEquiv_smul,
     LinearEquiv.trans_apply, LinearEquiv.apply_symm_apply]
 
-/-- **Murphy's Specht modules at `q = 1`.** Over a field in which `n!` is nonzero, at `q = 1` the
-Specht module `S^p` of a partition `p` of `n`, the cell module of Murphy's cellular basis, is
-carried by `TauCeti.TypeAHeckeAlgebra.groupAlgebraEquiv`, `T_i ↦ s_i`, to the Specht module `S^p`
-of the symmetric group: there is a linear equivalence intertwining the action of `H_n(1)` on
-`S^p` with the action of the group algebra on `TauCeti.spechtModule p`. -/
+/-- *Murphy's Specht modules at $`q = 1`.* Over a field in which $`n!` is nonzero, at $`q = 1` the
+Specht module $`S^p` of a partition {lean}`p` of {lean}`n`, the cell module of Murphy's cellular
+basis, is carried by {name}`TauCeti.TypeAHeckeAlgebra.groupAlgebraEquiv`, $`T_i \mapsto s_i`, to the
+Specht module $`S^p` of the symmetric group: there is a linear equivalence intertwining the action
+of $`H_n(1)` on $`S^p` with the action of the group algebra on
+{lean}`TauCeti.spechtModule (R := K) (ofDual p)`. -/
 theorem exists_linearEquiv_cellModule_murphyCellularBasis_spechtModule
     (hn : (n.factorial : K) ≠ 0) (p : (n.Partition)ᵒᵈ) :
     ∃ e : (murphyCellularBasis (1 : Kˣ) n).CellModule p ≃ₗ[K] spechtModule (R := K) (ofDual p),
@@ -121,12 +130,12 @@ theorem exists_linearEquiv_cellModule_murphyCellularBasis_spechtModule
   rw [he, cast_T, youngPolytabloidSubmoduleEquiv_T_smul, permCoxeterSystem_simple,
     spechtModule_ρ_apply, BraidGroup.permCongr_finCongr_transposition]
 
-/-- **Murphy's Specht modules at `q = -1`.** Over a field in which `n!` is nonzero, at `q = -1`
-the Specht module `S^p` of a partition `p` of `n`, the cell module of Murphy's cellular basis, is
-carried by `TauCeti.TypeAHeckeAlgebra.groupAlgebraEquiv`, `T_i ↦ s_i`, to the Specht module
-`S^(p′)` of the symmetric group for the conjugate partition `p′`: there is a linear equivalence
-intertwining the action of `H_n(-1)` on `S^p` with the action of the group algebra on
-`TauCeti.spechtModule p.conjugate`. -/
+/-- *Murphy's Specht modules at $`q = -1`.* Over a field in which $`n!` is nonzero, at $`q = -1` the
+Specht module $`S^p` of a partition {lean}`p` of {lean}`n`, the cell module of Murphy's cellular
+basis, is carried by {name}`TauCeti.TypeAHeckeAlgebra.groupAlgebraEquiv`, $`T_i \mapsto s_i`, to the
+Specht module $`S^{p'}` of the symmetric group for the conjugate partition $`p'`: there is a linear
+equivalence intertwining the action of $`H_n(-1)` on $`S^p` with the action of the group algebra on
+{lean}`TauCeti.spechtModule (R := K) (ofDual p).conjugate`. -/
 theorem exists_linearEquiv_cellModule_murphyCellularBasis_neg_one_spechtModule_conjugate
     (hn : (n.factorial : K) ≠ 0) (p : (n.Partition)ᵒᵈ) :
     ∃ e : (murphyCellularBasis (-1 : Kˣ) n).CellModule p ≃ₗ[K]

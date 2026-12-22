@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Vertex.Module.ModeQuotient.Lie.Basic
 public import TauCeti.Algebra.Vertex.Module.ModeQuotient.Lie.Action
 public import Mathlib.Algebra.Lie.OfAssociative
 
+set_option doc.verso true
+
 /-!
 # Weak-module representations of the mode Lie algebra
 
@@ -37,7 +39,7 @@ def actionLieHom (A : FormalVertexAxioms 𝕜 V) (B : A.WeakModule M) :
   letI := lieAlgebra A
   { action A B with map_lie' := fun {q r} ↦ action_bracket A B q r }
 
-/-- The underlying linear map of `actionLieHom A B` is `ModeQuotient.action A B`. -/
+/-- The underlying linear map of {lean}`actionLieHom A B` is {lean}`ModeQuotient.action A B`. -/
 @[simp]
 theorem coe_actionLieHom (A : FormalVertexAxioms 𝕜 V) (B : A.WeakModule M) :
     letI := lieRing A

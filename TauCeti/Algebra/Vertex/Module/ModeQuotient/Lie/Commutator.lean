@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Vertex.Module.ModeQuotient.Lie.LoopBracket
 import TauCeti.Algebra.Vertex.Borcherds.Basic
 public import Mathlib.Algebra.Module.Rat
 
+set_option doc.verso true
+
 /-!
 # The vector commutator on mode generators
 

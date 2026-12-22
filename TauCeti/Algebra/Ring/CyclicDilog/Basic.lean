@@ -11,54 +11,67 @@ import Mathlib.RingTheory.RootsOfUnity.Lemmas
 import TauCeti.Algebra.BigOperators.Finset.Range
 import TauCeti.Algebra.BigOperators.Intervals
 import TauCeti.RingTheory.RootsOfUnity.PrimitiveRoots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral cyclic dilogarithm
 
-At a primitive `n`-th root of unity `ζ`, `cyclicDilog n ζ x` is the cyclic dilogarithm
-`D_ζ(x) = ∏ k ∈ Finset.range n, (1 - ζ ^ k * x) ^ k` of Calegari–Garoufalidis–Zagier.
-It enters the Kashaev–Mangazeev–Stroganov identity and the study of finite regulators, which are
-built from the quotients `D_ζ(x) / D_ζ(1)` taken modulo `n`-th powers.
+At a primitive $`n`-th root of unity $`\zeta`, $`\operatorname{cyclicDilog}(n, \zeta, x)` is the
+cyclic dilogarithm $`D_{\zeta}(x) = \prod_{k=0}^{n-1} (1 - \zeta^k x)^k` of
+Calegari–Garoufalidis–Zagier. It enters the Kashaev–Mangazeev–Stroganov identity and the study of
+finite regulators, which are built from the quotients $`D_{\zeta}(x) / D_{\zeta}(1)` taken modulo
+$`n`-th powers.
 
-The product and its polynomial form `cyclicDilogPolynomial` are defined for arbitrary `ζ`
-in a commutative ring. They commute with coefficient maps (`map_cyclicDilog` and
-`Polynomial.map_cyclicDilogPolynomial`) and evaluation (`Polynomial.eval_cyclicDilogPolynomial`).
+The product and its polynomial form
+{forward (full := TauCeti.cyclicDilogPolynomial)}`cyclicDilogPolynomial` are defined for arbitrary
+$`\zeta` in a commutative ring. They commute with coefficient maps ({forward}`map_cyclicDilog` and
+{forward}`Polynomial.map_cyclicDilogPolynomial`) and evaluation
+({forward}`Polynomial.eval_cyclicDilogPolynomial`).
 
-In a ring without zero divisors, `D_ζ(x)` at an `n`-th root of unity `ζ` vanishes only where
-`x ^ n = 1`. For a primitive `n`-th root of unity `ζ` in a domain, quasi-periodicity compares the
-values at `x` and at `ζ ^ s * x`; it is stated with denominators cleared, so it also holds where
-`x ^ n = 1`. At such `ζ` the value at one is nonzero, its square is
-`(-1) ^ (n (n - 1) / 2) * ζ ^ (n (n - 1) (2 n - 1) / 6) * n ^ n`, and its twelfth power is
-`n ^ (6 n)`. For odd `n` and any `n`-th root of unity `ζ`, `D_ζ(1)` is an `n`-th power up to the
-factor `ζ ^ (n / 3)`, which occurs only when `3 ∣ n`.
+In a ring without zero divisors, $`D_{\zeta}(x)` at an $`n`-th root of unity $`\zeta` vanishes only
+where $`x^n = 1`. For a primitive $`n`-th root of unity $`\zeta` in a domain, quasi-periodicity
+compares the values at $`x` and at $`\zeta^s \cdot x`; it is stated with denominators cleared, so it
+also holds where $`x^n = 1`. At such $`\zeta` the value at one is nonzero, its square is
+$`(-1)^{n (n - 1) / 2} \cdot \zeta^{n (n - 1) (2 n - 1) / 6} \cdot n^n`, and its twelfth power is
+$`n^{6 n}`. For odd $`n` and any $`n`-th root of unity $`\zeta`, $`D_{\zeta}(1)` is an $`n`-th power
+up to the factor $`\zeta^{n / 3}`, which occurs only when $`3 \mid n`.
 
-Two further laws hold at any `n`-th root of unity `ζ`. The inversion law computes
-`x ^ (n (n - 1) / 2) * D_ζ(x) * D_ζ(x⁻¹)` as the same sign and power of `ζ` as `D_ζ(1) ^ 2` times
-an `n`-th power; its cleared form holds in every commutative ring. Replacing `ζ` by `ζ ^ a` with
-`a * b ≡ 1 [MOD n]` changes `D_ζ(x) ^ b` by an `n`-th power. These are the inversion and
-cyclotomic laws of the Kummer values in `TauCeti.Algebra.Ring.CyclicDilog.KummerValue`.
+Two further laws hold at any $`n`-th root of unity $`\zeta`. The inversion law computes
+$`x^{n (n - 1) / 2} \cdot D_{\zeta}(x) \cdot D_{\zeta}(x^{-1})` as the same sign and power of
+$`\zeta` as $`D_{\zeta}(1)^2` times an $`n`-th power; its cleared form holds in every commutative
+ring. Replacing $`\zeta` by $`\zeta^a` with {forward_lean}`a * b ≡ 1 [MOD n]` changes
+$`D_{\zeta}(x)^b` by an $`n`-th power. These are the inversion and cyclotomic laws of the Kummer
+values in {module -checked}`TauCeti.Algebra.Ring.CyclicDilog.KummerValue`.
 
 ## Main definitions
 
-* `TauCeti.cyclicDilog`: the finite product `∏ k ∈ Finset.range n, (1 - ζ ^ k * x) ^ k`.
-* `TauCeti.cyclicDilogPolynomial`: the same product as a polynomial in `X`.
+* {forward}`TauCeti.cyclicDilog`: the finite product
+  {forward_lean}`∏ k ∈ Finset.range n, (1 - ζ ^ k * x) ^ k`.
+* {forward}`TauCeti.cyclicDilogPolynomial`: the same product as a polynomial in $`X`.
 
 ## Main results
 
-* `TauCeti.cyclicDilog_ne_zero`: `D_ζ(x) ≠ 0` when `ζ ^ n = 1` and `x ^ n ≠ 1`, in a ring
-  without zero divisors.
-* `TauCeti.cyclicDilog_quasiPeriodicity`: for a primitive `n`-th root `ζ` and every `s`,
-  `(1 - x ^ n) ^ s * D_ζ(ζ ^ s * x) = D_ζ(x) * (∏ k ∈ Finset.range s, (1 - ζ ^ k * x)) ^ n`.
-* `TauCeti.cyclicDilog_mul_prod_sub_pow_pow`, `TauCeti.cyclicDilog_mul_cyclicDilog_inv`: the
-  inversion law, with denominators cleared and over a field.
-* `TauCeti.exists_cyclicDilog_pow_eq_mul_pow`: changing the root of unity `ζ` to `ζ ^ a`.
-* `TauCeti.cyclicDilog_one_ne_zero`: `D_ζ(1) ≠ 0` for a primitive `n`-th root of unity `ζ`;
-  `TauCeti.cyclicDilog_one_eq_zero`: `D_ζ(1) = 0` at the other `n`-th roots of unity, for `0 < n`.
-* `TauCeti.cyclicDilog_one_sq`: the signed value of `D_ζ(1) ^ 2`, at every order `n`.
-* `TauCeti.cyclicDilog_one_pow_twelve`, `TauCeti.cyclicDilog_one_pow_twentyFour`:
-  `D_ζ(1) ^ 12 = n ^ (6 * n)` and `D_ζ(1) ^ 24 = n ^ (12 * n)`.
-* `TauCeti.exists_cyclicDilog_one_eq_pow`, `TauCeti.exists_cyclicDilog_one_eq_pow_mul_pow`: the
-  class of `D_ζ(1)` modulo `n`-th powers for odd `n`.
+* {forward}`TauCeti.cyclicDilog_ne_zero`: $`D_{\zeta}(x) \ne 0` when $`\zeta^n = 1` and
+  $`x^n \ne 1`, in a ring without zero divisors.
+* {forward}`TauCeti.cyclicDilog_quasiPeriodicity`: for a primitive $`n`-th root $`\zeta` and every
+  $`s`,
+  $`(1 - x^n)^s \cdot D_{\zeta}(\zeta^s x) = D_{\zeta}(x) \cdot \left(\prod_{k=0}^{s-1} (1 - \zeta^k x)\right)^n`.
+* {forward}`TauCeti.cyclicDilog_mul_prod_sub_pow_pow`,
+  {forward}`TauCeti.cyclicDilog_mul_cyclicDilog_inv`: the inversion law, with denominators cleared
+  and over a field.
+* {forward}`TauCeti.exists_cyclicDilog_pow_eq_mul_pow`: changing the root of unity $`\zeta` to
+  $`\zeta^a`.
+* {forward}`TauCeti.cyclicDilog_one_ne_zero`: $`D_{\zeta}(1) \ne 0` for a primitive $`n`-th root of
+  unity $`\zeta`; {forward}`TauCeti.cyclicDilog_one_eq_zero`: $`D_{\zeta}(1) = 0` at the other
+  $`n`-th roots of unity, for $`0 < n`.
+* {forward}`TauCeti.cyclicDilog_one_sq`: the signed value of $`D_{\zeta}(1)^2`, at every order $`n`.
+* {forward}`TauCeti.cyclicDilog_one_pow_twelve`, {forward}`TauCeti.cyclicDilog_one_pow_twentyFour`:
+  $`D_{\zeta}(1)^{12} = n^{6 \cdot n}` and $`D_{\zeta}(1)^{24} = n^{12 \cdot n}`.
+* {forward}`TauCeti.exists_cyclicDilog_one_eq_pow`,
+  {forward}`TauCeti.exists_cyclicDilog_one_eq_pow_mul_pow`: the class of $`D_{\zeta}(1)` modulo
+  $`n`-th powers for odd $`n`.
 
 ## References
 
@@ -77,66 +90,68 @@ open Polynomial
 
 variable {R : Type*} [CommRing R]
 
-/-- The integral cyclic dilogarithm as a polynomial in `X`, with coefficients generated by `ζ`.
-At `n = 0` the product is empty and equals `1`. -/
+/-- The integral cyclic dilogarithm as a polynomial in {name}`X`, with coefficients generated by
+{lean}`ζ`. At $`n = 0` the product is empty and equals $`1`. -/
 noncomputable def cyclicDilogPolynomial (n : ℕ) (ζ : R) : R[X] :=
   ∏ k ∈ Finset.range n, (1 - C (ζ ^ k) * X) ^ k
 
-/-- The integral cyclic dilogarithm `∏ k ∈ Finset.range n, (1 - ζ ^ k * x) ^ k`.
-The product is `1` at `n = 0` and does not require `ζ` to be a root of unity. -/
+/-- The integral cyclic dilogarithm {lean}`∏ k ∈ Finset.range n, (1 - ζ ^ k * x) ^ k`.
+The product is $`1` at $`n = 0` and does not require {lean}`ζ` to be a root of unity. -/
 def cyclicDilog (n : ℕ) (ζ x : R) : R :=
   ∏ k ∈ Finset.range n, (1 - ζ ^ k * x) ^ k
 
-/-- The factors of `cyclicDilogPolynomial` are `(1 - C (ζ ^ k) * X) ^ k` for `k < n`. -/
+/-- The factors of {name}`cyclicDilogPolynomial` are $`(1 - C(\zeta^k) \cdot X)^k` for $`k < n`. -/
 theorem cyclicDilogPolynomial_eq_prod (n : ℕ) (ζ : R) :
     cyclicDilogPolynomial n ζ = ∏ k ∈ Finset.range n, (1 - C (ζ ^ k) * X) ^ k := by
   rfl
 
-/-- At index zero, `cyclicDilogPolynomial` is the empty product. -/
+/-- At index zero, {name}`cyclicDilogPolynomial` is the empty product. -/
 @[simp] theorem cyclicDilogPolynomial_zero (ζ : R) : cyclicDilogPolynomial 0 ζ = 1 := by
   simp only [cyclicDilogPolynomial_eq_prod, Finset.range_zero, Finset.prod_empty]
 
-/-- Increasing the index appends the factor `(1 - C (ζ ^ n) * X) ^ n`. -/
+/-- Increasing the index appends the factor {lean}`(1 - C (ζ ^ n) * X) ^ n`. -/
 theorem cyclicDilogPolynomial_succ (n : ℕ) (ζ : R) :
     cyclicDilogPolynomial (n + 1) ζ = cyclicDilogPolynomial n ζ * (1 - C (ζ ^ n) * X) ^ n := by
   simp only [cyclicDilogPolynomial_eq_prod, Finset.prod_range_succ]
 
-/-- At index one, the only factor in `cyclicDilogPolynomial` has exponent zero. -/
+/-- At index one, the only factor in {name}`cyclicDilogPolynomial` has exponent zero. -/
 @[simp] theorem cyclicDilogPolynomial_one (ζ : R) : cyclicDilogPolynomial 1 ζ = 1 := by
   simp only [cyclicDilogPolynomial_succ, cyclicDilogPolynomial_zero, pow_zero, mul_one]
 
-/-- The factors of `cyclicDilog` are `(1 - ζ ^ k * x) ^ k` for `k < n`. -/
+/-- The factors of {name}`cyclicDilog` are $`(1 - \zeta^k \cdot x)^k` for $`k < n`. -/
 theorem cyclicDilog_eq_prod (n : ℕ) (ζ x : R) :
     cyclicDilog n ζ x = ∏ k ∈ Finset.range n, (1 - ζ ^ k * x) ^ k := by
   rfl
 
-/-- At index zero, `cyclicDilog` is the empty product. -/
+/-- At index zero, {name}`cyclicDilog` is the empty product. -/
 @[simp] theorem cyclicDilog_zero (ζ x : R) : cyclicDilog 0 ζ x = 1 := by
   simp only [cyclicDilog_eq_prod, Finset.range_zero, Finset.prod_empty]
 
-/-- Increasing the index appends the factor `(1 - ζ ^ n * x) ^ n`. -/
+/-- Increasing the index appends the factor $`(1 - \zeta^n \cdot x)^n`. -/
 theorem cyclicDilog_succ (n : ℕ) (ζ x : R) :
     cyclicDilog (n + 1) ζ x = cyclicDilog n ζ x * (1 - ζ ^ n * x) ^ n := by
   simp only [cyclicDilog_eq_prod, Finset.prod_range_succ]
 
-/-- At index one, the only factor in `cyclicDilog` has exponent zero. -/
+/-- At index one, the only factor in {name}`cyclicDilog` has exponent zero. -/
 @[simp] theorem cyclicDilog_one (ζ x : R) : cyclicDilog 1 ζ x = 1 := by
   simp only [cyclicDilog_succ, cyclicDilog_zero, pow_zero, mul_one]
 
-/-- Mapping the coefficients of `cyclicDilogPolynomial` sends the parameter `ζ` to `f ζ`. -/
+/-- Mapping the coefficients of {name}`cyclicDilogPolynomial` sends the parameter {lean}`ζ` to
+{lean}`f ζ`. -/
 @[simp] theorem _root_.Polynomial.map_cyclicDilogPolynomial {S : Type*} [CommRing S]
     (f : R →+* S) (n : ℕ) (ζ : R) :
     (cyclicDilogPolynomial n ζ).map f = cyclicDilogPolynomial n (f ζ) := by
   simp only [cyclicDilogPolynomial_eq_prod, Polynomial.map_prod, Polynomial.map_pow,
     Polynomial.map_sub, Polynomial.map_one, Polynomial.map_mul, map_C, map_pow, map_X]
 
-/-- A ring homomorphism sends `cyclicDilog` to the product with both arguments mapped. -/
+/-- A ring homomorphism sends {name}`cyclicDilog` to the product with both arguments mapped. -/
 @[simp] theorem _root_.map_cyclicDilog {S F : Type*} [CommRing S] [FunLike F R S]
     [RingHomClass F R S] (f : F) (n : ℕ) (ζ x : R) :
     f (cyclicDilog n ζ x) = cyclicDilog n (f ζ) (f x) := by
   simp only [cyclicDilog_eq_prod, map_prod, map_pow, map_sub, map_one, map_mul]
 
-/-- Evaluating `cyclicDilogPolynomial` at `x` gives the finite product `cyclicDilog`. -/
+/-- Evaluating {name}`cyclicDilogPolynomial` at {lean}`x` gives the finite product
+{name}`cyclicDilog`. -/
 @[simp] theorem _root_.Polynomial.eval_cyclicDilogPolynomial (n : ℕ) (ζ x : R) :
     (cyclicDilogPolynomial n ζ).eval x = cyclicDilog n ζ x := by
   simp only [cyclicDilogPolynomial_eq_prod, cyclicDilog_eq_prod, eval_prod, eval_pow, eval_sub,
@@ -148,8 +163,8 @@ open Finset
 
 variable {n : ℕ} {ζ : R}
 
-/-- At an `n`-th root of unity `ζ`, the cyclic dilogarithm has no zero `x` with `x ^ n ≠ 1` in a
-ring without zero divisors. -/
+/-- At an {lean}`n`-th root of unity {lean}`ζ`, the cyclic dilogarithm has no zero {lean}`x` with
+$`x^n \ne 1` in a ring without zero divisors. -/
 theorem cyclicDilog_ne_zero [NoZeroDivisors R] {x : R} (hζ : ζ ^ n = 1) (hx : x ^ n ≠ 1) :
     cyclicDilog n ζ x ≠ 0 := by
   have : Nontrivial R := nontrivial_of_ne _ _ hx
@@ -159,7 +174,7 @@ theorem cyclicDilog_ne_zero [NoZeroDivisors R] {x : R} (hζ : ζ ^ n = 1) (hx : 
     _ = (ζ ^ k * x) ^ n := by ring
     _ = 1 := by rw [← sub_eq_zero.mp h, one_pow]
 
-/-- The case `s = 1` of `cyclicDilog_quasiPeriodicity`. -/
+/-- The case $`s = 1` of {forward}`cyclicDilog_quasiPeriodicity`. -/
 private theorem one_sub_pow_mul_cyclicDilog_mul [IsDomain R] (hζ : IsPrimitiveRoot ζ n)
     (hn : 0 < n) (x : R) :
     (1 - x ^ n) * cyclicDilog n ζ (ζ * x) = cyclicDilog n ζ x * (1 - x) ^ n := by
@@ -176,9 +191,10 @@ private theorem one_sub_pow_mul_cyclicDilog_mul [IsDomain R] (hζ : IsPrimitiveR
   rw [hsplit]
   ring
 
-/-- **Quasi-periodicity of the cyclic dilogarithm.** For a primitive `n`-th root of unity `ζ` in a
-domain and every `s`, `(1 - x ^ n) ^ s * D_ζ(ζ ^ s * x) = D_ζ(x) * (∏ k < s, (1 - ζ ^ k * x)) ^ n`.
-The identity has no denominators, so it also holds where `x ^ n = 1`. -/
+/-- *Quasi-periodicity of the cyclic dilogarithm.* For a primitive {lean}`n`-th root of unity
+{lean}`ζ` in a domain and every {lean}`s`,
+$`(1 - x^n)^s \cdot D_{\zeta}(\zeta^s x) = D_{\zeta}(x) \cdot \left(\prod_{k < s} (1 - \zeta^k x)\right)^n`.
+The identity has no denominators, so it also holds where $`x^n = 1`. -/
 theorem cyclicDilog_quasiPeriodicity [IsDomain R] (hζ : IsPrimitiveRoot ζ n) (hn : 0 < n)
     (s : ℕ) (x : R) :
     (1 - x ^ n) ^ s * cyclicDilog n ζ (ζ ^ s * x) =
@@ -196,15 +212,15 @@ theorem cyclicDilog_quasiPeriodicity [IsDomain R] (hζ : IsPrimitiveRoot ζ n) (
       _ = cyclicDilog n ζ x * (∏ k ∈ range (s + 1), (1 - ζ ^ k * x)) ^ n := by
         rw [ih, prod_range_succ, mul_pow, mul_assoc]
 
-/-- At order `m + 1`, the value at one is the product of its factors at `1, …, m`. -/
+/-- At order $`m + 1`, the value at one is the product of its factors at $`1, \ldots, m`. -/
 private theorem cyclicDilog_succ_one (m : ℕ) :
     cyclicDilog (m + 1) ζ 1 = ∏ k ∈ range m, (1 - ζ ^ (k + 1)) ^ (k + 1) := by
   rw [cyclicDilog_eq_prod, prod_range_succ']
   simp
 
-/-- Pairing the factor `(x - ζ ^ (k + 1)) ^ (k + 1)` with `(1 - ζ ^ (c - k) * x) ^ (c - k)`, for
-`k < h ≤ c`, when `ζ ^ (c + 1) = 1`. At `x = 1` these are the factors of `D_ζ(1)` at `k + 1` and at
-`c - k`. -/
+/-- Pairing the factor $`(x - \zeta^{k + 1})^{k + 1}` with $`(1 - \zeta^{c - k} \cdot x)^{c - k}`,
+for $`k < h \le c`, when $`\zeta^{c + 1} = 1`. At $`x = 1` these are the factors of $`D_{\zeta}(1)`
+at $`k + 1` and at $`c - k`. -/
 private theorem prod_sub_pow_pow_mul_one_sub_pow_mul_pow {c h : ℕ} (hζ : ζ ^ (c + 1) = 1)
     (hh : h ≤ c) (x : R) :
     ∏ k ∈ range h, (x - ζ ^ (k + 1)) ^ (k + 1) * (1 - ζ ^ (c - k) * x) ^ (c - k) =
@@ -222,11 +238,12 @@ private theorem prod_sub_pow_pow_mul_one_sub_pow_mul_pow {c h : ℕ} (hζ : ζ ^
     prod_pow_eq_pow_sum, prod_pow, sum_range_succ' _ h, sum_range_succ' (fun i ↦ i ^ 2) h]
   simp
 
-/-- **The inversion law of the cyclic dilogarithm**, with denominators cleared. If `ζ ^ n = 1`,
-then `D_ζ(x) * ∏ k < n, (x - ζ ^ k) ^ k` is
-`(-1) ^ (n (n - 1) / 2) * ζ ^ (n (n - 1) (2 n - 1) / 6) * (∏ k < n - 1, (1 - ζ ^ (k + 1) * x)) ^ n`.
-For invertible `x` the second factor on the left is `x ^ (n (n - 1) / 2) * D_ζ(x⁻¹)`, which gives
-`TauCeti.cyclicDilog_mul_cyclicDilog_inv`; at `x = 1` it is `D_ζ(1)`. -/
+/-- *The inversion law of the cyclic dilogarithm*, with denominators cleared. If $`\zeta^n = 1`,
+then $`D_{\zeta}(x) \cdot \prod_{k < n} (x - \zeta^k)^k` is
+$`(-1)^{n (n - 1) / 2} \cdot \zeta^{n (n - 1) (2 n - 1) / 6} \cdot \left(\prod_{k < n - 1} (1 - \zeta^{k + 1} x)\right)^n`.
+For invertible {lean}`x` the second factor on the left is
+$`x^{n (n - 1) / 2} \cdot D_{\zeta}(x^{-1})`, which gives
+{forward}`TauCeti.cyclicDilog_mul_cyclicDilog_inv`; at $`x = 1` it is $`D_{\zeta}(1)`. -/
 theorem cyclicDilog_mul_prod_sub_pow_pow (hζ : ζ ^ n = 1) (x : R) :
     cyclicDilog n ζ x * ∏ k ∈ range n, (x - ζ ^ k) ^ k =
       (-1) ^ (n * (n - 1) / 2) * ζ ^ (n * (n - 1) * (2 * n - 1) / 6) *
@@ -243,10 +260,10 @@ theorem cyclicDilog_mul_prod_sub_pow_pow (hζ : ζ ^ n = 1) (x : R) :
     prod_sub_pow_pow_mul_one_sub_pow_mul_pow hζ le_rfl, hrev', ← sum_range_id_sq, ← sum_range_id]
   simp
 
-/-- **The inversion law of the cyclic dilogarithm.** If `ζ ^ n = 1` in a field and `x ≠ 0`, then
-`x ^ (n (n - 1) / 2) * D_ζ(x) * D_ζ(x⁻¹)` is
-`(-1) ^ (n (n - 1) / 2) * ζ ^ (n (n - 1) (2 n - 1) / 6) * (∏ k < n - 1, (1 - ζ ^ (k + 1) * x)) ^ n`.
-At `x = 1` this is `TauCeti.cyclicDilog_one_sq` before the product is evaluated. -/
+/-- *The inversion law of the cyclic dilogarithm.* If $`\zeta^n = 1` in a field and $`x \ne 0`, then
+$`x^{n (n - 1) / 2} \cdot D_{\zeta}(x) \cdot D_{\zeta}(x^{-1})` is
+$`(-1)^{n (n - 1) / 2} \cdot \zeta^{n (n - 1) (2 n - 1) / 6} \cdot \left(\prod_{k < n - 1} (1 - \zeta^{k + 1} x)\right)^n`.
+At $`x = 1` this is {forward}`TauCeti.cyclicDilog_one_sq` before the product is evaluated. -/
 theorem cyclicDilog_mul_cyclicDilog_inv {K : Type*} [Field K] {ζ x : K} (hζ : ζ ^ n = 1)
     (hx : x ≠ 0) :
     x ^ (n * (n - 1) / 2) * cyclicDilog n ζ x * cyclicDilog n ζ x⁻¹ =
@@ -259,9 +276,10 @@ theorem cyclicDilog_mul_cyclicDilog_inv {K : Type*} [Field K] {ζ x : K} (hζ : 
     prod_pow_eq_pow_sum, sum_range_id, ← cyclicDilog_eq_prod]
   ring
 
-/-- **Changing the root of unity.** If `ζ ^ n = 1` and `a * b ≡ 1 [MOD n]`, then `D_ζ(x) ^ b` is
-`D_{ζ ^ a}(x)` times an `n`-th power. Thus modulo `n`-th powers, replacing `ζ` by `ζ ^ a` raises
-the cyclic dilogarithm to the power inverse to `a` modulo `n`. -/
+/-- *Changing the root of unity.* If $`\zeta^n = 1` and {lean}`a * b ≡ 1 [MOD n]`, then
+$`D_{\zeta}(x)^b` is $`D_{\zeta^a}(x)` times an {lean}`n`-th power. Thus modulo {lean}`n`-th powers,
+replacing {lean}`ζ` by $`\zeta^a` raises the cyclic dilogarithm to the power inverse to {lean}`a`
+modulo {lean}`n`. -/
 theorem exists_cyclicDilog_pow_eq_mul_pow (hζ : ζ ^ n = 1) {a b : ℕ} (hab : a * b ≡ 1 [MOD n])
     (x : R) : ∃ v : R, cyclicDilog n ζ x ^ b = cyclicDilog n (ζ ^ a) x * v ^ n := by
   -- `k ↦ a * k % n` permutes `range n` with inverse `j ↦ b * j % n`, and it carries the exponent
@@ -287,7 +305,8 @@ theorem exists_cyclicDilog_pow_eq_mul_pow (hζ : ζ ^ n = 1) {a b : ℕ} (hab : 
     conv_rhs => rw [← pow_eq_pow_mod _ hζ, ← pow_mul, hexp, pow_add, pow_mul]
     ring
 
-/-- `D_ζ(1)` does not vanish at a primitive `n`-th root of unity `ζ` in a domain. -/
+/-- $`D_{\zeta}(1)` does not vanish at a primitive {lean}`n`-th root of unity {lean}`ζ` in a domain.
+-/
 theorem cyclicDilog_one_ne_zero [IsDomain R] (hζ : IsPrimitiveRoot ζ n) :
     cyclicDilog n ζ 1 ≠ 0 := by
   rw [cyclicDilog_eq_prod]
@@ -298,8 +317,8 @@ theorem cyclicDilog_one_ne_zero [IsDomain R] (hζ : IsPrimitiveRoot ζ n) :
     rw [mul_one]
     exact (hζ.pow_ne_one_of_pos_of_lt hk0.ne' (mem_range.mp hk)).symm
 
-/-- At an `n`-th root of unity `ζ` that is not primitive, with `0 < n`, `D_ζ(1) = 0`: some factor
-`1 - ζ ^ k` with `0 < k < n` vanishes. -/
+/-- At an {lean}`n`-th root of unity {lean}`ζ` that is not primitive, with $`0 < n`,
+$`D_{\zeta}(1) = 0`: some factor $`1 - \zeta^k` with $`0 < k < n` vanishes. -/
 theorem cyclicDilog_one_eq_zero (hζ : ζ ^ n = 1) (hn : 0 < n) (h : ¬IsPrimitiveRoot ζ n) :
     cyclicDilog n ζ 1 = 0 := by
   obtain ⟨k, hk0, hkn, hk⟩ : ∃ k, 0 < k ∧ k < n ∧ ζ ^ k = 1 := by
@@ -308,8 +327,9 @@ theorem cyclicDilog_one_eq_zero (hζ : ζ ^ n = 1) (hn : 0 < n) (h : ¬IsPrimiti
   rw [cyclicDilog_eq_prod]
   exact prod_eq_zero (mem_range.mpr hkn) (by rw [mul_one, hk, sub_self, zero_pow hk0.ne'])
 
-/-- **The square of the cyclic dilogarithm at one.** For a primitive `n`-th root of unity `ζ` in
-a domain, `D_ζ(1) ^ 2 = (-1) ^ (n (n - 1) / 2) * ζ ^ (n (n - 1) (2 n - 1) / 6) * n ^ n`. -/
+/-- *The square of the cyclic dilogarithm at one.* For a primitive {lean}`n`-th root of unity
+{lean}`ζ` in a domain,
+$`D_{\zeta}(1)^2 = (-1)^{n (n - 1) / 2} \cdot \zeta^{n (n - 1) (2 n - 1) / 6} \cdot n^n`. -/
 theorem cyclicDilog_one_sq [IsDomain R] (hζ : IsPrimitiveRoot ζ n) :
     cyclicDilog n ζ 1 ^ 2 =
       (-1) ^ (n * (n - 1) / 2) * ζ ^ (n * (n - 1) * (2 * n - 1) / 6) * (n : R) ^ n := by
@@ -325,8 +345,8 @@ theorem cyclicDilog_one_sq [IsDomain R] (hζ : IsPrimitiveRoot ζ n) :
   push_cast
   ring
 
-/-- **The twelfth power of the cyclic dilogarithm at one.** For a primitive `n`-th root of unity
-`ζ` in a domain, `D_ζ(1) ^ 12 = n ^ (6 * n)`. -/
+/-- *The twelfth power of the cyclic dilogarithm at one.* For a primitive {lean}`n`-th root of unity
+{lean}`ζ` in a domain, $`D_{\zeta}(1)^{12} = n^{6 \cdot n}`. -/
 theorem cyclicDilog_one_pow_twelve [IsDomain R] (hζ : IsPrimitiveRoot ζ n) :
     cyclicDilog n ζ 1 ^ 12 = (n : R) ^ (6 * n) := by
   have hsign : ((-1 : R) ^ (n * (n - 1) / 2)) ^ 6 = 1 := by
@@ -337,14 +357,15 @@ theorem cyclicDilog_one_pow_twelve [IsDomain R] (hζ : IsPrimitiveRoot ζ n) :
   rw [(by norm_num : (12 : ℕ) = 2 * 6), pow_mul, cyclicDilog_one_sq hζ, mul_pow, mul_pow, hsign,
     hphase, one_mul, one_mul, ← pow_mul, mul_comm n 6]
 
-/-- The twenty-fourth power of the cyclic dilogarithm at one: `D_ζ(1) ^ 24 = n ^ (12 * n)` for a
-primitive `n`-th root of unity `ζ` in a domain. -/
+/-- The twenty-fourth power of the cyclic dilogarithm at one: $`D_{\zeta}(1)^{24} = n^{12 \cdot n}`
+for a primitive {lean}`n`-th root of unity {lean}`ζ` in a domain. -/
 theorem cyclicDilog_one_pow_twentyFour [IsDomain R] (hζ : IsPrimitiveRoot ζ n) :
     cyclicDilog n ζ 1 ^ 24 = (n : R) ^ (12 * n) := by
   rw [(by norm_num : (24 : ℕ) = 12 * 2), pow_mul, cyclicDilog_one_pow_twelve hζ, ← pow_mul]
   ring
 
-/-- At odd order `2 h + 1`, `D_ζ(1)` is `ζ ^ (∑ i ≤ h, i ^ 2)` times a `(2 h + 1)`-th power. -/
+/-- At odd order $`2 h + 1`, $`D_{\zeta}(1)` is {lean}`ζ ^ (∑ i ≤ h, i ^ 2)` times a $`(2 h + 1)`-th
+power. -/
 private theorem exists_cyclicDilog_two_mul_add_one_one_eq {h : ℕ} (hζ : ζ ^ (2 * h + 1) = 1) :
     ∃ u : R, cyclicDilog (2 * h + 1) ζ 1 =
       ζ ^ (∑ i ∈ range (h + 1), i ^ 2) * u ^ (2 * h + 1) := by
@@ -360,8 +381,8 @@ private theorem exists_cyclicDilog_two_mul_add_one_one_eq {h : ℕ} (hζ : ζ ^ 
     (Odd.neg_one_pow ⟨h, rfl⟩ : (-1 : R) ^ (2 * h + 1) = -1)]
   ring
 
-/-- **The class of `D_ζ(1)` at odd orders prime to `3`.** If `ζ ^ n = 1` with `n` odd and not
-divisible by `3`, then `D_ζ(1)` is an `n`-th power. -/
+/-- *The class of $`D_{\zeta}(1)` at odd orders prime to $`3`.* If $`\zeta^n = 1` with {lean}`n` odd
+and not divisible by $`3`, then $`D_{\zeta}(1)` is an {lean}`n`-th power. -/
 theorem exists_cyclicDilog_one_eq_pow (hζ : ζ ^ n = 1) (hn : Odd n) (h3 : ¬3 ∣ n) :
     ∃ u : R, cyclicDilog n ζ 1 = u ^ n := by
   obtain ⟨h, rfl⟩ := hn
@@ -375,8 +396,8 @@ theorem exists_cyclicDilog_one_eq_pow (hζ : ζ ^ n = 1) (hn : Odd n) (h3 : ¬3 
     ring
   exact ⟨u, by rw [hu, hq, pow_mul, hζ, one_pow, one_mul]⟩
 
-/-- **The class of `D_ζ(1)` at odd orders divisible by `3`.** If `ζ ^ n = 1` with `n` odd and
-divisible by `3`, then `D_ζ(1)` is `ζ ^ (n / 3)` times an `n`-th power. -/
+/-- *The class of $`D_{\zeta}(1)` at odd orders divisible by $`3`.* If $`\zeta^n = 1` with {lean}`n`
+odd and divisible by $`3`, then $`D_{\zeta}(1)` is $`\zeta^{n / 3}` times an {lean}`n`-th power. -/
 theorem exists_cyclicDilog_one_eq_pow_mul_pow (hζ : ζ ^ n = 1) (hn : Odd n) (h3 : 3 ∣ n) :
     ∃ u : R, cyclicDilog n ζ 1 = ζ ^ (n / 3) * u ^ n := by
   obtain ⟨h, rfl⟩ := hn

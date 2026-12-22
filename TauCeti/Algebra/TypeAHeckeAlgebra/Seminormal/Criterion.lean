@@ -13,11 +13,13 @@ import TauCeti.Algebra.TypeAHeckeAlgebra.Symmetrizer.Eigenline
 import TauCeti.GroupTheory.Perm.Poincare
 import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 
+set_option doc.verso true
+
 /-!
 # The semisimplicity criterion for the type-A Hecke algebra
 
 Over any field, the type-A Hecke algebra is semisimple exactly when its quantum factorial
-at `q²` is nonzero. Necessity uses Tau Ceti's full symmetrizer eigenline obstruction and
+at $`q^2` is nonzero. Necessity uses Tau Ceti's full symmetrizer eigenline obstruction and
 the symmetric-group Poincaré product formula. Sufficiency uses Tau Ceti's split seminormal
 decomposition and semisimplicity of finite products of full matrix algebras.
 
@@ -32,7 +34,7 @@ public section
 namespace TauCeti.TypeAHeckeAlgebra
 
 /-- The type-A Hecke algebra over a field is semisimple if and only if the product of
-its quantum integers at `q²` is nonzero. -/
+its quantum integers at $`q^2` is nonzero. -/
 theorem isSemisimpleRing_typeAHeckeAlgebra_iff {K : Type*} [Field K] (q : Kˣ) (n : ℕ) :
     IsSemisimpleRing (TypeAHeckeAlgebra K q n) ↔
       (∏ r ∈ Finset.range n, ∑ j ∈ Finset.range (r + 1), ((q : K) ^ 2) ^ j) ≠ 0 := by

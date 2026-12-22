@@ -7,28 +7,33 @@ module
 
 public import Mathlib.Algebra.SkewMonoidAlgebra.Basic
 public import Mathlib.LinearAlgebra.Dimension.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic lemmas on the skew monoid algebra
 
-This file records `SkewMonoidAlgebra.liftNCRingHom_single`, the value of the ring homomorphism
-`SkewMonoidAlgebra.liftNCRingHom f g h : SkewMonoidAlgebra k G →+* R` on `single a b`. It is the
-skew counterpart of Mathlib's `MonoidAlgebra.liftNCRingHom_single`.
+This file records {forward}`SkewMonoidAlgebra.liftNCRingHom_single`, the value of the ring
+homomorphism {name}`SkewMonoidAlgebra.liftNCRingHom` $`f` $`g` $`h` from
+{name}`SkewMonoidAlgebra` $`k` $`G` to $`R` on {name}`SkewMonoidAlgebra.single` $`a` $`b`. It is the
+skew counterpart of Mathlib's {name}`MonoidAlgebra.liftNCRingHom_single`.
 
 It also provides ring-homomorphism extensionality with an arbitrary target semiring,
-coefficient-support filtering (`SkewMonoidAlgebra.filter`,
-`SkewMonoidAlgebra.filter_add_filter_not`), and the instances saying that scalars `R` acting on the
-coefficients commute with, and form a scalar tower over, multiplication in
-`SkewMonoidAlgebra k G` (`SkewMonoidAlgebra.smulCommClass_self` and
-`SkewMonoidAlgebra.isScalarTower_self_of_isScalarTower`), generalizing Mathlib's
-`SkewMonoidAlgebra.isScalarTower_self` from `R = k`. For a `k`-algebra `A` with an action of `G`
-commuting with scalars, they are the hypotheses on the module structure of `A ⋊ G` under which a
-corner of `A ⋊ G` is a `k`-algebra (`IsIdempotentElem.Corner.instAlgebra`).
-Monomials with unit exponent and unit coefficient are units (`SkewMonoidAlgebra.isUnit_single`),
-and equivariant coefficient ring homomorphisms lift entrywise
-(`SkewMonoidAlgebra.mapRingHom`).
-A skew monoid algebra over an infinite monoid is infinite-dimensional over its coefficients, so
-its `Module.finrank` is zero (`SkewMonoidAlgebra.finrank_eq_zero_of_infinite`).
+coefficient-support filtering ({forward}`SkewMonoidAlgebra.filter`,
+{forward}`SkewMonoidAlgebra.filter_add_filter_not`), and the instances saying that scalars $`R`
+acting on the coefficients commute with, and form a scalar tower over, multiplication in
+{name}`SkewMonoidAlgebra` $`k` $`G` ({forward}`SkewMonoidAlgebra.smulCommClass_self` and
+{forward}`SkewMonoidAlgebra.isScalarTower_self_of_isScalarTower`), generalizing Mathlib's
+{name}`SkewMonoidAlgebra.isScalarTower_self` from $`R = k`. For a $`k`-algebra $`A` with an action
+of $`G` commuting with scalars, they are the hypotheses on the module structure of $`A \rtimes G`
+under which a corner of $`A \rtimes G` is a $`k`-algebra
+({name (scope := "TauCeti.RingTheory.Idempotents.Corner.Basic")}`IsIdempotentElem.Corner.instAlgebra`).
+Monomials with unit exponent and unit coefficient are units
+({forward}`SkewMonoidAlgebra.isUnit_single`), and equivariant coefficient ring homomorphisms lift
+entrywise ({forward}`SkewMonoidAlgebra.mapRingHom`). A skew monoid algebra over an infinite monoid
+is infinite-dimensional over its coefficients, so its {name}`Module.finrank` is zero
+({forward}`SkewMonoidAlgebra.finrank_eq_zero_of_infinite`).
 -/
 
 public section
@@ -38,7 +43,7 @@ namespace SkewMonoidAlgebra
 variable {k G R : Type*} [Semiring k] [Monoid G] [MulSemiringAction G k] [Semiring R]
 
 /-- Ring homomorphisms from a skew monoid algebra to any semiring agree if they agree
-on all `single 1 b` and all `single a 1`. -/
+on all $`\operatorname{single}(1, b)` and all {forward_lean}`single a 1`. -/
 theorem ringHom_ext_of {f g : SkewMonoidAlgebra k G →+* R}
     (h₁ : ∀ b, f (single 1 b) = g (single 1 b))
     (h_of : ∀ a, f (single a 1) = g (single a 1)) : f = g := by
@@ -49,28 +54,29 @@ theorem ringHom_ext_of {f g : SkewMonoidAlgebra k G →+* R}
     simp [single_mul_single]
   simp only [AddMonoidHom.coe_ofClass, hs, map_mul, h₁, h_of]
 
-/-- `SkewMonoidAlgebra.liftNCRingHom f g h` sends `single a b` to `f b * g a`. -/
+/-- {name}`SkewMonoidAlgebra.liftNCRingHom` applied to {lean}`f`, {lean}`g` and $`h` sends
+{lean}`single a b` to {lean}`f b * g a`. -/
 @[simp]
 theorem liftNCRingHom_single (f : k →+* R) (g : G →* R)
     (h_comm : ∀ {x y}, f (y • x) * g y = g y * f x) (a : G) (b : k) :
     liftNCRingHom f g h_comm (single a b) = f b * g a :=
   liftNC_single _ _ _ _
 
-/-- Restrict a skew monoid algebra element to the exponents satisfying `p`. -/
+/-- Restrict a skew monoid algebra element to the exponents satisfying {lean}`p`. -/
 def filter {k G : Type*} [Zero k] (p : G → Prop) [DecidablePred p]
     (f : SkewMonoidAlgebra k G) : SkewMonoidAlgebra k G :=
   ofCoeff (f.coeff.filter p)
 
-/-- The coefficient of a filtered skew monoid algebra element agrees with `f.coeff` where `p`
-holds and vanishes elsewhere. -/
+/-- The coefficient of a filtered skew monoid algebra element agrees with {lean}`f.coeff` where
+{lean}`p` holds and vanishes elsewhere. -/
 @[simp]
 theorem coeff_filter {k G : Type*} [Zero k] (p : G → Prop) [DecidablePred p]
     (f : SkewMonoidAlgebra k G) (a : G) :
     (f.filter p).coeff a = if p a then f.coeff a else 0 :=
   Finsupp.filter_apply p f.coeff a
 
-/-- Splitting a skew monoid algebra element along a predicate `p` and its negation recovers the
-original element. -/
+/-- Splitting a skew monoid algebra element along a predicate {lean}`p` and its negation recovers
+the original element. -/
 theorem filter_add_filter_not {k G : Type*} [AddCommMonoid k] (p : G → Prop) [DecidablePred p]
     (f : SkewMonoidAlgebra k G) :
     f.filter p + f.filter (fun a ↦ ¬ p a) = f := by
@@ -79,7 +85,7 @@ theorem filter_add_filter_not {k G : Type*} [AddCommMonoid k] (p : G → Prop) [
   exact Finsupp.filter_add_filter_not f.coeff p
 
 /-- A skew monoid algebra over an infinite monoid is infinite-dimensional over its coefficients,
-so its `Module.finrank` is zero. -/
+so its {name}`Module.finrank` is zero. -/
 theorem finrank_eq_zero_of_infinite {k G : Type*} [Semiring k] [Nontrivial k] [Infinite G] :
     Module.finrank k (SkewMonoidAlgebra k G) = 0 :=
   (basisSingleOne (k := k) (G := G)).linearIndependent.finrank_eq_zero_of_infinite
@@ -88,8 +94,9 @@ section ScalarTower
 
 variable {R : Type*} [DistribSMul R k]
 
-/-- If scalars `R` form a scalar tower over multiplication in the coefficient semiring `k`, they
-form one over multiplication in `SkewMonoidAlgebra k G`: `(r • x) * y = r • (x * y)`. -/
+/-- If scalars {lean}`R` form a scalar tower over multiplication in the coefficient semiring
+{lean}`k`, they form one over multiplication in {lean}`SkewMonoidAlgebra k G`:
+$`(r \cdot x) \cdot y = r \cdot (x \cdot y)`. -/
 instance isScalarTower_self_of_isScalarTower [IsScalarTower R k k] :
     IsScalarTower R (SkewMonoidAlgebra k G) (SkewMonoidAlgebra k G) where
   smul_assoc r x y := by
@@ -102,9 +109,9 @@ instance isScalarTower_self_of_isScalarTower [IsScalarTower R k k] :
       | add y y' hy hy' => simp only [smul_eq_mul, mul_add, smul_add] at hy hy' ⊢; rw [hy, hy']
     | add x x' hx hx' => simp only [smul_eq_mul, add_mul, smul_add] at hx hx' ⊢; rw [hx, hx']
 
-/-- If scalars `R` commute with multiplication in the coefficient semiring `k` and with the action
-of `G` on `k`, they commute with multiplication in `SkewMonoidAlgebra k G`:
-`x * (r • y) = r • (x * y)`. -/
+/-- If scalars {lean}`R` commute with multiplication in the coefficient semiring {lean}`k` and with
+the action of {lean}`G` on {lean}`k`, they commute with multiplication in
+{lean}`SkewMonoidAlgebra k G`: $`x \cdot (r \cdot y) = r \cdot (x \cdot y)`. -/
 instance smulCommClass_self [SMulCommClass R k k] [SMulCommClass G R k] :
     SMulCommClass R (SkewMonoidAlgebra k G) (SkewMonoidAlgebra k G) where
   smul_comm r x y := by
@@ -135,7 +142,7 @@ noncomputable def mapRingHom {R S G : Type*} [Semiring R] [Semiring S] [Monoid G
   liftNCRingHom (singleOneRingHom.comp (f : R →+* S)) (of S G) fun {x y} ↦ by
     simp [singleOneRingHom, single_mul_single]
 
-/-- `SkewMonoidAlgebra.mapRingHom` applies the coefficient map to a monomial. -/
+/-- {name}`SkewMonoidAlgebra.mapRingHom` applies the coefficient map to a monomial. -/
 @[simp]
 theorem mapRingHom_single {R S G : Type*} [Semiring R] [Semiring S] [Monoid G]
     [MulSemiringAction G R] [MulSemiringAction G S]
@@ -146,7 +153,7 @@ theorem mapRingHom_single {R S G : Type*} [Semiring R] [Semiring S] [Monoid G]
   · intro x y
     simp [singleOneRingHom, single_mul_single]
 
-/-- `SkewMonoidAlgebra.mapRingHom` acts entrywise on coefficients. -/
+/-- {name}`SkewMonoidAlgebra.mapRingHom` acts entrywise on coefficients. -/
 @[simp]
 theorem coeff_mapRingHom {R S G : Type*} [Semiring R] [Semiring S] [Monoid G]
     [MulSemiringAction G R] [MulSemiringAction G S]

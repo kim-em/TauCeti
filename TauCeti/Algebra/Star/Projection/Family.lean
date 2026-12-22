@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Star.BigOperators
 public import Mathlib.Algebra.Star.StarProjection
 public import Mathlib.RingTheory.Idempotents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complete orthogonal projection families
@@ -16,13 +19,13 @@ A complete orthogonal projection family is a complete family of orthogonal idemp
 members are self-adjoint. For endomorphisms of a Hilbert space, these families describe orthogonal
 decompositions of the identity.
 
-The matched overlap `∑ i, Q i * P i` has algebraic block formulas requiring only orthogonal
+The matched overlap $`\sum_i Q(i) \cdot P(i)` has algebraic block formulas requiring only orthogonal
 idempotents. These formulas support simultaneous intertwining of projection families, without
 requiring the spectral or polar-decomposition API here.
 
 In a star ring with a proper star, self-adjoint elements with an idempotent sum and with pairwise
 zero products are orthogonal idempotents
-(`TauCeti.orthogonalIdempotents_of_isIdempotentElem_sum`).
+({forward}`TauCeti.orthogonalIdempotents_of_isIdempotentElem_sum`).
 -/
 
 public section
@@ -97,8 +100,8 @@ section IsProperStar
 
 variable {R ι : Type*} [Ring R] [StarRing R] [IsProperStar R] [Fintype ι] {b : ι → R}
 
-/-- In a star ring with a proper star, self-adjoint elements `b i` with an idempotent sum and with
-`b i * b j = 0` for `i ≠ j` are orthogonal idempotents. -/
+/-- In a star ring with a proper star, self-adjoint elements $`b(i)` with an idempotent sum and with
+$`b(i) \cdot b(j) = 0` for $`i \ne j` are orthogonal idempotents. -/
 theorem orthogonalIdempotents_of_isIdempotentElem_sum (hb : ∀ i, IsSelfAdjoint (b i))
     (hsum : IsIdempotentElem (∑ i, b i)) (hbb : Pairwise fun i j ↦ b i * b j = 0) :
     OrthogonalIdempotents b := by

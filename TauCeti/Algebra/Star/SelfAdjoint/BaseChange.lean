@@ -15,40 +15,47 @@ import Mathlib.LinearAlgebra.Dimension.Constructions
 import TauCeti.Algebra.Star.Basic
 import TauCeti.Algebra.Star.SelfAdjoint
 import TauCeti.RingTheory.Norm.Quadratic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Self-adjoint parts over a quadratic algebra with involution
 
-Let `E` be a commutative algebra over a field `F` with an involution `star`, such that `F` is
-exactly the fixed ring of `star` and `E` contains a unit `t` with `star t = -t`. Over a field of
-characteristic different from `2` this describes a quadratic étale algebra `E / F` with its
-nontrivial involution, such as `ℂ / ℝ` with `t = i`, a quadratic field extension `F(√d) / F`
-with `t = √d`, or the split algebra `F × F` with `t = (1, -1)`. (For the split algebra the
-involution is the swap of the two factors; Mathlib's `star` on a product acts factorwise, so this
-case needs a carrier whose `star` is the swap.)
+Let $`E` be a commutative algebra over a field $`F` with an involution {name}`star`, such that $`F`
+is exactly the fixed ring of {name}`star` and $`E` contains a unit $`t` with
+{forward_lean}`star t = -t`. Over a field of characteristic different from $`2` this describes a
+quadratic étale algebra $`E / F` with its nontrivial involution, such as $`\mathbb{C} / \mathbb{R}`
+with $`t = i`, a quadratic field extension $`F(\sqrt{d}) / F` with $`t = \sqrt{d}`, or the split
+algebra $`F \times F` with $`t = (1, -1)`. (For the split algebra the involution is the swap of the
+two factors; Mathlib's {name}`star` on a product acts factorwise, so this case needs a carrier whose
+{name}`star` is the swap.)
 
-For an `E`-module `A` with a compatible conjugate-linear involution `star`, such as the matrices
-over `E` with conjugate transposition, the self-adjoint elements form an `F`-structure on `A`:
+For an $`E`-module $`A` with a compatible conjugate-linear involution {name}`star`, such as the
+matrices over $`E` with conjugate transposition, the self-adjoint elements form an $`F`-structure on
+$`A`:
 
-* every scalar is `a + b t` with `a b : F` (`TauCeti.exists_algebraMap_add_algebraMap_mul_eq`),
-  so `E` is a quadratic algebra over `F` (`TauCeti.isQuadraticExtension_of_mem_skewAdjoint`),
-  hence artinian (`TauCeti.isArtinianRing_of_mem_skewAdjoint`), with norm `N c = star c * c`
-  (`TauCeti.algebraMap_norm_eq_star_mul_self`);
-* multiplication by `t` identifies the skew-adjoint elements of `A` with the self-adjoint ones
-  (`TauCeti.skewAdjointEquivSelfAdjoint`);
-* `c ⊗ₜ x ↦ c • x` identifies `E ⊗[F] selfAdjoint A` with `A`
-  (`TauCeti.selfAdjointBaseChangeEquiv`), so the `F`-dimension of the self-adjoint part is the
-  `E`-dimension of `A` (`TauCeti.finrank_selfAdjoint_submodule_eq`);
-* an `E`-linear map `f` commuting with `star` restricts to `F`-linear maps of the self-adjoint and
-  skew-adjoint parts, and both restrictions have determinant `det f`
-  (`LinearMap.algebraMap_det_restrictSelfAdjoint`, `LinearMap.det_restrictSkewAdjoint`).
+* every scalar is $`a + b t` with $`a, b \in F`
+  ({forward}`TauCeti.exists_algebraMap_add_algebraMap_mul_eq`), so $`E` is a quadratic algebra over
+  $`F` ({forward}`TauCeti.isQuadraticExtension_of_mem_skewAdjoint`), hence artinian
+  ({forward}`TauCeti.isArtinianRing_of_mem_skewAdjoint`), with norm
+  $`N(c) = \operatorname{star}(c) \cdot c` ({forward}`TauCeti.algebraMap_norm_eq_star_mul_self`);
+* multiplication by $`t` identifies the skew-adjoint elements of $`A` with the self-adjoint ones
+  ({forward}`TauCeti.skewAdjointEquivSelfAdjoint`);
+* $`c \otimes x \mapsto c \cdot x` identifies $`E \otimes_{F} \operatorname{selfAdjoint}(A)` with
+  $`A` ({forward}`TauCeti.selfAdjointBaseChangeEquiv`), so the $`F`-dimension of the self-adjoint
+  part is the $`E`-dimension of $`A` ({forward}`TauCeti.finrank_selfAdjoint_submodule_eq`);
+* an $`E`-linear map $`f` commuting with {name}`star` restricts to $`F`-linear maps of the
+  self-adjoint and skew-adjoint parts, and both restrictions have determinant $`\det f`
+  ({forward}`LinearMap.algebraMap_det_restrictSelfAdjoint`,
+  {forward}`LinearMap.det_restrictSkewAdjoint`).
 
 The determinant statement is what computes the modulus of a Siegel parabolic subgroup of a
 unitary group: its unipotent radical is a space of hermitian (or skew-hermitian) matrices, and the
-Levi factor acts on it through an `E`-linear map commuting with conjugate transposition.
+Levi factor acts on it through an $`E`-linear map commuting with conjugate transposition.
 
-For `ℂ / ℝ` and an arbitrary conjugation in place of `star`, the descent statement is
-`TauCeti.realPointsEquiv`.
+For $`\mathbb{C} / \mathbb{R}` and an arbitrary conjugation in place of {name}`star`, the descent
+statement is {name (scope := "TauCeti.LinearAlgebra.Complex.Conjugation")}`TauCeti.realPointsEquiv`.
 -/
 
 public section
@@ -65,8 +72,9 @@ variable {F E : Type*} [CommRing F] [StarMul F] [TrivialStar F] [CommRing E] [St
   [Algebra F E] {t : Eˣ}
 
 variable [Invertible (2 : F)] in
-/-- Splitting off the self-adjoint part with the help of a skew-adjoint unit `t`: every element
-is `re x + t • re (t⁻¹ • x)`, where `re` is the self-adjoint part `(x + star x) / 2`. -/
+/-- Splitting off the self-adjoint part with the help of a skew-adjoint unit {lean}`t`: every
+element is $`re x + t \cdot re (t^{-1} \cdot x)`, where $`\operatorname{re}` is the self-adjoint
+part {forward_lean}`(x + star x) / 2`. -/
 theorem selfAdjointPart_add_smul_selfAdjointPart_inv_smul {A : Type*} [AddCommGroup A]
     [Module F A] [Module E A] [IsScalarTower F E A] [StarAddMonoid A] [StarModule F A]
     [StarModule E A] (ht : (t : E) ∈ skewAdjoint E) (x : A) :
@@ -77,8 +85,8 @@ theorem selfAdjointPart_add_smul_selfAdjointPart_inv_smul {A : Type*} [AddCommGr
   rw [add_add_add_comm, smul_neg, add_neg_cancel, add_zero, invOf_two_smul_add_invOf_two_smul]
 
 variable [StarModule F E] [Invertible (2 : F)] in
-/-- If `F` is the fixed ring of the involution of `E` and `t` is a skew-adjoint unit, every
-element of `E` is `a + b t` with `a b : F`. -/
+/-- If {lean}`F` is the fixed ring of the involution of {lean}`E` and {lean}`t` is a skew-adjoint
+unit, every element of {lean}`E` is $`a + b t` with $`a, b \in F`. -/
 theorem exists_algebraMap_add_algebraMap_mul_eq
     (hfix : ∀ c : E, IsSelfAdjoint c → c ∈ Set.range (algebraMap F E))
     (ht : (t : E) ∈ skewAdjoint E) (c : E) :
@@ -93,8 +101,9 @@ theorem exists_algebraMap_add_algebraMap_mul_eq
 variable {A : Type*} [AddCommGroup A] [Module F A] [Module E A] [IsScalarTower F E A]
   [StarAddMonoid A] [StarModule F A] [StarModule E A]
 
-/-- **Hermitian coordinates on skew-adjoint elements**: multiplication by a skew-adjoint unit `t`
-of `E` identifies the skew-adjoint elements of `A` with the self-adjoint ones. -/
+/-- *Hermitian coordinates on skew-adjoint elements*: multiplication by a skew-adjoint unit
+{lean}`t` of {lean}`E` identifies the skew-adjoint elements of {lean}`A` with the self-adjoint ones.
+-/
 noncomputable def skewAdjointEquivSelfAdjoint (t : Eˣ) (ht : (t : E) ∈ skewAdjoint E) :
     skewAdjoint.submodule F A ≃ₗ[F] selfAdjoint.submodule F A where
   toFun x := ⟨(t : E) • (x : A), isSelfAdjoint_smul_of_mem_skewAdjoint ht x.property⟩
@@ -124,8 +133,8 @@ section Field
 variable {F E : Type*} [Field F] [StarMul F] [TrivialStar F] [CommRing E] [StarRing E]
   [Algebra F E] [StarModule F E] [Invertible (2 : F)] {t : Eˣ}
 
-/-- If `F` is the fixed ring of the involution of `E` and `t` is a skew-adjoint unit, then `E` is
-a quadratic algebra over `F`, with basis `1, t`. -/
+/-- If {lean}`F` is the fixed ring of the involution of {lean}`E` and {lean}`t` is a skew-adjoint
+unit, then {lean}`E` is a quadratic algebra over {lean}`F`, with basis $`1, t`. -/
 theorem isQuadraticExtension_of_mem_skewAdjoint [Nontrivial E]
     (hfix : ∀ c : E, IsSelfAdjoint c → c ∈ Set.range (algebraMap F E))
     (ht : (t : E) ∈ skewAdjoint E) : Algebra.IsQuadraticExtension F E := by
@@ -147,7 +156,7 @@ theorem isQuadraticExtension_of_mem_skewAdjoint [Nontrivial E]
   exact { toFree := .of_basis B
           finrank_eq_two' := by rw [Module.finrank_eq_card_basis B, Fintype.card_fin] }
 
-/-- A quadratic algebra over a field, as in `isQuadraticExtension_of_mem_skewAdjoint`, is
+/-- A quadratic algebra over a field, as in {name}`isQuadraticExtension_of_mem_skewAdjoint`, is
 artinian. -/
 theorem isArtinianRing_of_mem_skewAdjoint [Nontrivial E]
     (hfix : ∀ c : E, IsSelfAdjoint c → c ∈ Set.range (algebraMap F E))
@@ -157,8 +166,8 @@ theorem isArtinianRing_of_mem_skewAdjoint [Nontrivial E]
     Module.finite_of_finrank_eq_succ (Algebra.IsQuadraticExtension.finrank_eq_two F E)
   exact IsArtinianRing.of_finite F E
 
-/-- **The norm of a quadratic algebra with involution** is `N c = star c * c`, when `F` is the
-fixed ring of the involution and there is a skew-adjoint unit. -/
+/-- *The norm of a quadratic algebra with involution* is $`N(c) = \operatorname{star}(c) \cdot c`,
+when {lean}`F` is the fixed ring of the involution and there is a skew-adjoint unit. -/
 theorem algebraMap_norm_eq_star_mul_self
     (hfix : ∀ c : E, IsSelfAdjoint c → c ∈ Set.range (algebraMap F E))
     (ht : (t : E) ∈ skewAdjoint E) (c : E) :
@@ -180,7 +189,7 @@ variable {A : Type*} [AddCommGroup A] [Module F A] [Module E A] [IsScalarTower F
 
 
 omit [Module E A] [IsScalarTower F E A] [StarModule E A] in
-/-- Every element of `E ⊗[F] selfAdjoint A` is `1 ⊗ₜ p + t ⊗ₜ q`. -/
+/-- Every element of {lean}`E ⊗[F] selfAdjoint A` is $`1 \otimes p + t \otimes q`. -/
 private theorem exists_one_tmul_add_tmul_eq
     (hfix : ∀ c : E, IsSelfAdjoint c → c ∈ Set.range (algebraMap F E))
     (ht : (t : E) ∈ skewAdjoint E) (z : E ⊗[F] selfAdjoint.submodule F A) :
@@ -196,7 +205,7 @@ private theorem exists_one_tmul_add_tmul_eq
     obtain ⟨p', q', rfl⟩ := hy
     exact ⟨p + p', q + q', by simp only [TensorProduct.tmul_add]; abel⟩
 
-/-- `c ⊗ₜ x ↦ c • x` is injective on `E ⊗[F] selfAdjoint A`. -/
+/-- $`c \otimes x \mapsto c \cdot x` is injective on {lean}`E ⊗[F] selfAdjoint A`. -/
 private theorem liftBaseChange_subtype_selfAdjoint_injective
     (hfix : ∀ c : E, IsSelfAdjoint c → c ∈ Set.range (algebraMap F E))
     (ht : (t : E) ∈ skewAdjoint E) :
@@ -209,8 +218,8 @@ private theorem liftBaseChange_subtype_selfAdjoint_injective
     TensorProduct.tmul_zero, add_zero]
 
 omit [StarModule F E] in
-/-- `c ⊗ₜ x ↦ c • x` is surjective onto `A`, by
-`TauCeti.selfAdjointPart_add_smul_selfAdjointPart_inv_smul`. -/
+/-- $`c \otimes x \mapsto c \cdot x` is surjective onto {lean}`A`, by
+{name}`TauCeti.selfAdjointPart_add_smul_selfAdjointPart_inv_smul`. -/
 private theorem liftBaseChange_subtype_selfAdjoint_surjective (ht : (t : E) ∈ skewAdjoint E) :
     Function.Surjective ((selfAdjoint.submodule F A).subtype.liftBaseChange E) := fun x ↦
   ⟨(1 : E) ⊗ₜ ⟨_, (selfAdjointPart F x).property⟩ +
@@ -219,9 +228,9 @@ private theorem liftBaseChange_subtype_selfAdjoint_surjective (ht : (t : E) ∈ 
     exact selfAdjointPart_add_smul_selfAdjointPart_inv_smul ht x⟩
 
 variable (A) in
-/-- **The self-adjoint elements form an `F`-structure**: if `F` is the fixed ring of the
-involution of `E` and `E` has a skew-adjoint unit, then `c ⊗ₜ x ↦ c • x` is an isomorphism
-`E ⊗[F] selfAdjoint A ≃ₗ[E] A`. -/
+/-- *The self-adjoint elements form an {lean}`F`-structure*: if {lean}`F` is the fixed ring of the
+involution of {lean}`E` and {lean}`E` has a skew-adjoint unit, then $`c \otimes x \mapsto c \cdot x`
+is an isomorphism {lean}`E ⊗[F] selfAdjoint A ≃ₗ[E] A`. -/
 noncomputable def selfAdjointBaseChangeEquiv
     (hfix : ∀ c : E, IsSelfAdjoint c → c ∈ Set.range (algebraMap F E))
     (ht : (t : E) ∈ skewAdjoint E) :
@@ -238,9 +247,9 @@ theorem selfAdjointBaseChangeEquiv_tmul
   (rfl)
 
 variable (F A) in
-/-- **The self-adjoint part has the dimension of the whole module**: the `F`-dimension of the
-self-adjoint elements of `A` is the `E`-dimension of `A`. For the `n × n` matrices over a
-quadratic algebra `E / F` this is `n ^ 2`. -/
+/-- *The self-adjoint part has the dimension of the whole module*: the {lean}`F`-dimension of the
+self-adjoint elements of {lean}`A` is the {lean}`E`-dimension of {lean}`A`. For the $`n \times n`
+matrices over a quadratic algebra $`E / F` this is $`n^2`. -/
 theorem finrank_selfAdjoint_submodule_eq [Nontrivial E]
     (hfix : ∀ c : E, IsSelfAdjoint c → c ∈ Set.range (algebraMap F E))
     (ht : (t : E) ∈ skewAdjoint E) :
@@ -263,8 +272,8 @@ variable {F : Type*} [CommRing F] [StarMul F] [TrivialStar F] [Algebra F E] [Mod
   [IsScalarTower F E A] [StarModule F A]
 
 variable (F) in
-/-- An `E`-linear map commuting with `star`, restricted to an `F`-linear endomorphism of the
-self-adjoint elements. -/
+/-- An {lean}`E`-linear map commuting with {name}`star`, restricted to an {lean}`F`-linear
+endomorphism of the self-adjoint elements. -/
 def restrictSelfAdjoint (f : A →ₗ[E] A) (hf : ∀ x, f (star x) = star (f x)) :
     selfAdjoint.submodule F A →ₗ[F] selfAdjoint.submodule F A :=
   (f.restrictScalars F).restrict fun x hx ↦
@@ -276,8 +285,8 @@ theorem coe_restrictSelfAdjoint_apply (f : A →ₗ[E] A) (hf : ∀ x, f (star x
   (rfl)
 
 variable (F) in
-/-- An `E`-linear map commuting with `star`, restricted to an `F`-linear endomorphism of the
-skew-adjoint elements. -/
+/-- An {lean}`E`-linear map commuting with {name}`star`, restricted to an {lean}`F`-linear
+endomorphism of the skew-adjoint elements. -/
 def restrictSkewAdjoint (f : A →ₗ[E] A) (hf : ∀ x, f (star x) = star (f x)) :
     skewAdjoint.submodule F A →ₗ[F] skewAdjoint.submodule F A :=
   (f.restrictScalars F).restrict fun x hx ↦
@@ -291,9 +300,9 @@ theorem coe_restrictSkewAdjoint_apply (f : A →ₗ[E] A) (hf : ∀ x, f (star x
 
 variable [StarRing E] [StarModule E A]
 
-/-- **The determinant of the skew-adjoint restriction**: an `E`-linear map commuting with `star`
-has the same determinant on the skew-adjoint elements as on the self-adjoint ones, because
-multiplication by a skew-adjoint unit of `E` intertwines the two restrictions. -/
+/-- *The determinant of the skew-adjoint restriction*: an {lean}`E`-linear map commuting with
+{name}`star` has the same determinant on the skew-adjoint elements as on the self-adjoint ones,
+because multiplication by a skew-adjoint unit of {lean}`E` intertwines the two restrictions. -/
 theorem det_restrictSkewAdjoint {t : Eˣ} (ht : (t : E) ∈ skewAdjoint E) (f : A →ₗ[E] A)
     (hf : ∀ x, f (star x) = star (f x)) :
     LinearMap.det (f.restrictSkewAdjoint F hf) = LinearMap.det (f.restrictSelfAdjoint F hf) := by
@@ -310,10 +319,11 @@ variable {F : Type*} [Field F] [StarMul F] [TrivialStar F] [Algebra F E] [Module
   [IsScalarTower F E A] [StarModule F A] [StarRing E] [StarModule E A] [StarModule F E]
   [Invertible (2 : F)]
 
-/-- **The determinant of the self-adjoint restriction**: if `F` is the fixed ring of the
-involution of `E` and `E` has a skew-adjoint unit, an `E`-linear map `f` commuting with `star`
-has the same determinant as its restriction to the self-adjoint elements. Indeed `f` is the base
-change of that restriction along `TauCeti.selfAdjointBaseChangeEquiv`. -/
+/-- *The determinant of the self-adjoint restriction*: if {lean}`F` is the fixed ring of the
+involution of {lean}`E` and {lean}`E` has a skew-adjoint unit, an {lean}`E`-linear map {lean}`f`
+commuting with {name}`star` has the same determinant as its restriction to the self-adjoint
+elements. Indeed {lean}`f` is the base change of that restriction along
+{name}`TauCeti.selfAdjointBaseChangeEquiv`. -/
 theorem algebraMap_det_restrictSelfAdjoint
     (hfix : ∀ c : E, IsSelfAdjoint c → c ∈ Set.range (algebraMap F E)) {t : Eˣ}
     (ht : (t : E) ∈ skewAdjoint E) (f : A →ₗ[E] A) (hf : ∀ x, f (star x) = star (f x)) :

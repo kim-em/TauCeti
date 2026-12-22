@@ -28,8 +28,8 @@ coefficients.
   separable split polynomial of degree at least two has two distinct roots.
 * An irreducible quartic is separable away from characteristic $`2`, by Mathlib's
   {name}`Irreducible.separable_of_natCast_natDegree_ne_zero`: its degree $`4` is then nonzero.
-* A monic quadratic $`X^2 + aX + b` divides a depressed quartic $`X^4 + pX^2 + qX + r` exactly when the
-  two coefficients of the remainder of the division vanish. Over $`\mathbb{Z}` this reduces the
+* A monic quadratic $`X^2 + aX + b` divides a depressed quartic $`X^4 + pX^2 + qX + r` exactly when
+  the two coefficients of the remainder of the division vanish. Over $`\mathbb{Z}` this reduces the
   search for a quadratic factor of an explicit quartic to two Diophantine equations, which a
   reduction modulo a small prime can rule out. The analogous criterion for $`X^5 + cX + d` supports
   finite-field irreducibility tests for quintics: in degree at most five a polynomial with no root

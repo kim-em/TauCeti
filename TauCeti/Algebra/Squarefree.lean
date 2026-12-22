@@ -16,6 +16,9 @@ import Mathlib.RingTheory.Int.Basic
 import Mathlib.RingTheory.PrincipalIdealDomain
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Data.Nat.Squarefree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Squarefree elements, squares, and modular arithmetic
@@ -27,47 +30,51 @@ natural numbers, and integers that Mathlib does not provide directly.
 
 ### General monoids and unique factorization monoids
 
-* `Squarefree.not_isSquare`: a squarefree non-unit of a monoid is not a square.
-* `TauCeti.squarefree_neg_iff` and `Squarefree.neg`: negation preserves and reflects squarefreeness
-  in any monoid with distributive negation.
-* `TauCeti.squarefree_map_iff`: a multiplicative equivalence preserves and reflects squarefreeness.
-* `TauCeti.squarefree_mul_iff`: in any commutative decomposition monoid, a product `x * y` is
-  squarefree iff `x` and `y` are relatively prime and individually squarefree, generalizing
-  Mathlib's `squarefree_mul_iff` without zero or cancellation.
-* `Finset.squarefree_prod_iff`: in any commutative decomposition monoid, a finite product is
-  squarefree iff its factors are pairwise relatively prime and individually squarefree,
-  generalizing Mathlib's `Finset.squarefree_prod_of_pairwise_isCoprime` (in both directions)
+* {forward}`Squarefree.not_isSquare`: a squarefree non-unit of a monoid is not a square.
+* {forward}`TauCeti.squarefree_neg_iff` and {forward}`Squarefree.neg`: negation preserves and
+  reflects squarefreeness in any monoid with distributive negation.
+* {forward}`TauCeti.squarefree_map_iff`: a multiplicative equivalence preserves and reflects
+  squarefreeness.
+* {forward}`TauCeti.squarefree_mul_iff`: in any commutative decomposition monoid, a product
+  $`x \cdot y` is squarefree iff $`x` and $`y` are relatively prime and individually squarefree,
+  generalizing Mathlib's {name}`squarefree_mul_iff` without zero or cancellation.
+* {forward}`Finset.squarefree_prod_iff`: in any commutative decomposition monoid, a finite product
+  is squarefree iff its factors are pairwise relatively prime and individually squarefree,
+  generalizing Mathlib's {name}`Finset.squarefree_prod_of_pairwise_isCoprime` (in both directions)
   without zero or cancellation.
-* `Squarefree.associated_of_associated_sq_mul`: in a unique factorization monoid, the factors of a
-  square times squarefree decomposition are unique up to associates, the uniqueness half of
-  Mathlib's `exists_sq_mul_squarefree`.
+* {forward}`Squarefree.associated_of_associated_sq_mul`: in a unique factorization monoid, the
+  factors of a square times squarefree decomposition are unique up to associates, the uniqueness
+  half of Mathlib's {name}`exists_sq_mul_squarefree`.
 
 ### Natural numbers and integers
 
-* `Int.squarefree_and_forall_odd_prime_not_dvd_iff`: a squarefree integer has no odd prime factor
-  iff it lies in `{1, -1, 2, -2}`. The natural number case is in `TauCeti.Data.Nat.Squarefree`.
-* `Squarefree.isSquare_int_iff_eq_one` and `Squarefree.isSquare_intCast_rat_iff_eq_one`:
-  a squarefree integer is an integer square (or a rational square) iff it equals `1`.
-* `Nat.four_dvd_or_exists_odd_prime_and_dvd_of_squarefree`: squarefreeness of *every* prime
-  divisor of an `n > 2`, read in any ring, yields the single branch that Mathlib's
-  `Nat.four_dvd_or_exists_odd_prime_and_dvd_of_two_lt` splits into.
+* {forward}`Int.squarefree_and_forall_odd_prime_not_dvd_iff`: a squarefree integer has no odd prime
+  factor iff it lies in $`\{1, -1, 2, -2\}`. The natural number case is in
+  {module}`TauCeti.Data.Nat.Squarefree`.
+* {forward}`Squarefree.isSquare_int_iff_eq_one` and
+  {forward}`Squarefree.isSquare_intCast_rat_iff_eq_one`: a squarefree integer is an integer square
+  (or a rational square) iff it equals $`1`.
+* {forward}`Nat.four_dvd_or_exists_odd_prime_and_dvd_of_squarefree`: squarefreeness of _every_ prime
+  divisor of an $`n > 2`, read in any ring, yields the single branch that Mathlib's
+  {name}`Nat.four_dvd_or_exists_odd_prime_and_dvd_of_two_lt` splits into.
 
 ### Modular arithmetic of squarefree integers
 
-* `TauCeti.Int.not_four_dvd_of_squarefree` and
-  `TauCeti.Int.emod_four_eq_two_or_three_of_squarefree`: the modulo-four restrictions on
+* {forward}`TauCeti.Int.not_four_dvd_of_squarefree` and
+  {forward}`TauCeti.Int.emod_four_eq_two_or_three_of_squarefree`: the modulo-four restrictions on
   squarefree integers.
-* `TauCeti.Int.not_dvd_two_mul_and_sq_dvd_sq_sub_of_squarefree` and
-  `TauCeti.Int.not_dvd_two_mul_sub_one_and_sq_dvd_sq_sub_sub_of_squarefree`: the integer
-  arithmetic behind Dedekind's criterion for `ℤ[√d]` (`d ≢ 1 (mod 4)`) and for
-  `ℤ[(1 + √d)/2]` (`d ≡ 1 (mod 4)`), with `d` squarefree and `p` any non-unit.
-* `TauCeti.Int.emod_eight_eq_of_eq_mul_sq_of_not_four_dvd`: removing a square factor
+* {forward}`TauCeti.Int.not_dvd_two_mul_and_sq_dvd_sq_sub_of_squarefree` and
+  {forward}`TauCeti.Int.not_dvd_two_mul_sub_one_and_sq_dvd_sq_sub_sub_of_squarefree`: the integer
+  arithmetic behind Dedekind's criterion for $`\mathbb{Z}[\sqrt{d}]`
+  ($`d \not\equiv 1 (\operatorname{mod}(4))`) and for $`\mathbb{Z}[(1 + \sqrt{d})/2]`
+  ($`d \equiv 1 (\operatorname{mod}(4))`), with $`d` squarefree and $`p` any non-unit.
+* {forward}`TauCeti.Int.emod_eight_eq_of_eq_mul_sq_of_not_four_dvd`: removing a square factor
   preserves residues modulo eight when the original integer is not divisible by four.
-* `TauCeti.Int.exists_eq_emod_eight_mul_sq_iff_exists_squarefree_emod_eight_mul_sq`:
-  for any residue `r` not divisible by four, membership in the rational square class of an integer
-  congruent to `r` modulo eight can be tested on an integer squarefree part.
-* `TauCeti.Int.emod_eight_eq_iff_exists_eq_mul_sq`: if the integer itself is not divisible by
-  four, its own residue suffices.
+* {forward}`TauCeti.Int.exists_eq_emod_eight_mul_sq_iff_exists_squarefree_emod_eight_mul_sq`:
+  for any residue $`r` not divisible by four, membership in the rational square class of an integer
+  congruent to $`r` modulo eight can be tested on an integer squarefree part.
+* {forward}`TauCeti.Int.emod_eight_eq_iff_exists_eq_mul_sq`: if the integer itself is not divisible
+  by four, its own residue suffices.
 -/
 
 public section
@@ -101,9 +108,9 @@ theorem TauCeti.squarefree_map_iff {F M N : Type*} [Monoid M] [Monoid N] [EquivL
   rw [← map_mul, map_dvd_iff] at hy
   exact (h x hy).map f
 
-/-- In a commutative decomposition monoid, `x * y` is squarefree if and only if `x` and `y` are
-relatively prime and each is squarefree. This drops the zero and cancellation assumptions of
-Mathlib's `squarefree_mul_iff`. -/
+/-- In a commutative decomposition monoid, $`x \cdot y` is squarefree if and only if {lean}`x` and
+{lean}`y` are relatively prime and each is squarefree. This drops the zero and cancellation
+assumptions of Mathlib's {name}`squarefree_mul_iff`. -/
 theorem TauCeti.squarefree_mul_iff {M : Type*} [CommMonoid M] [DecompositionMonoid M] {x y : M} :
     Squarefree (x * y) ↔ IsRelPrime x y ∧ Squarefree x ∧ Squarefree y := by
   refine ⟨fun h ↦ ⟨IsRelPrime.of_squarefree_mul h, h.of_mul_left, h.of_mul_right⟩,
@@ -120,7 +127,7 @@ theorem TauCeti.squarefree_mul_iff {M : Type*} [CommMonoid M] [DecompositionMono
 open scoped Function in
 /-- In a commutative decomposition monoid, a finite product is squarefree if and only if its factors
 are pairwise relatively prime and individually squarefree. The backward direction generalizes
-Mathlib's `Finset.squarefree_prod_of_pairwise_isCoprime` by dropping zero and cancellation. -/
+Mathlib's {name}`Finset.squarefree_prod_of_pairwise_isCoprime` by dropping zero and cancellation. -/
 theorem Finset.squarefree_prod_iff {ι M : Type*} [CommMonoid M] [DecompositionMonoid M]
     {s : Finset ι} {f : ι → M} :
     Squarefree (∏ i ∈ s, f i) ↔
@@ -135,10 +142,11 @@ theorem Finset.squarefree_prod_iff {ι M : Type*} [CommMonoid M] [DecompositionM
       fun ⟨⟨hp, hrel⟩, ha', hs⟩ ↦
         ⟨fun i hi ↦ (hrel i hi fun h ↦ ha (h ▸ hi)).1, ha', hp, hs⟩⟩
 
-/-- **Uniqueness of the square times squarefree factorization.** In a unique factorization monoid,
-if `e₁ ^ 2 * d₁` and `e₂ ^ 2 * d₂` are associated with `e₁ ≠ 0` and `d₁`, `d₂` squarefree, then the
-square roots `e₁` and `e₂` are associated, and so are the squarefree parts `d₁` and `d₂`. This is
-the uniqueness complementing Mathlib's existence statement `exists_sq_mul_squarefree`. -/
+/-- *Uniqueness of the square times squarefree factorization.* In a unique factorization monoid, if
+$`e_1^2 \cdot d_1` and $`e_2^2 \cdot d_2` are associated with $`e_1 \ne 0` and {lean}`d₁`,
+{lean}`d₂` squarefree, then the square roots {lean}`e₁` and {lean}`e₂` are associated, and so are
+the squarefree parts {lean}`d₁` and {lean}`d₂`. This is the uniqueness complementing Mathlib's
+existence statement {name}`exists_sq_mul_squarefree`. -/
 theorem Squarefree.associated_of_associated_sq_mul {R : Type*} [CommMonoidWithZero R]
     [UniqueFactorizationMonoid R] {e₁ e₂ d₁ d₂ : R} (hd₁ : Squarefree d₁) (hd₂ : Squarefree d₂)
     (he₁ : e₁ ≠ 0) (h : Associated (e₁ ^ 2 * d₁) (e₂ ^ 2 * d₂)) :
@@ -163,8 +171,8 @@ theorem Squarefree.associated_of_associated_sq_mul {R : Type*} [CommMonoidWithZe
 
 /-! ### Natural numbers and integers -/
 
-/-- An integer is squarefree with no odd prime factor if and only if it is `1`, `-1`, `2`,
-or `-2`. -/
+/-- An integer is squarefree with no odd prime factor if and only if it is $`1`, $`-1`, $`2`,
+or $`-2`. -/
 theorem Int.squarefree_and_forall_odd_prime_not_dvd_iff (a : ℤ) :
     (Squarefree a ∧ ∀ p : ℕ, p.Prime → Odd p → ¬ (p : ℤ) ∣ a) ↔
       a = 1 ∨ a = -1 ∨ a = 2 ∨ a = -2 := by
@@ -172,14 +180,14 @@ theorem Int.squarefree_and_forall_odd_prime_not_dvd_iff (a : ℤ) :
     Nat.squarefree_and_forall_odd_prime_not_dvd_iff, Int.natAbs_eq_iff]
   tauto
 
-/-- A squarefree integer is an integer square if and only if it equals `1`. -/
+/-- A squarefree integer is an integer square if and only if it equals $`1`. -/
 @[simp]
 theorem Squarefree.isSquare_int_iff_eq_one {n : ℤ} (hn : Squarefree n) : IsSquare n ↔ n = 1 :=
   ⟨fun hs ↦ Int.eq_of_squarefree_of_isSquare_mul hn squarefree_one (by simpa using hs),
     by rintro rfl; exact IsSquare.one⟩
 
 -- Reduce directly before Rat.isSquare_intCast_iff removes the cast.
-/-- A squarefree integer is a rational square if and only if it equals `1`. -/
+/-- A squarefree integer is a rational square if and only if it equals $`1`. -/
 @[simp high]
 theorem Squarefree.isSquare_intCast_rat_iff_eq_one {n : ℤ} (hn : Squarefree n) :
     IsSquare ((n : ℤ) : ℚ) ↔ n = 1 :=
@@ -187,20 +195,20 @@ theorem Squarefree.isSquare_intCast_rat_iff_eq_one {n : ℤ} (hn : Squarefree n)
 
 namespace Nat
 
-/-- **From uniform squarefreeness to the sharp branch.** If every prime dividing `n > 2` is
-squarefree in `R`, then either `4 ∣ n` and `2` is squarefree there, or some *odd* prime divides
-`n` and is squarefree there.
+/-- *From uniform squarefreeness to the sharp branch.* If every prime dividing $`n > 2` is
+squarefree in {lean}`R`, then either $`4 \mid n` and $`2` is squarefree there, or some _odd_ prime
+divides {lean}`n` and is squarefree there.
 
-Mathlib's `Nat.four_dvd_or_exists_odd_prime_and_dvd_of_two_lt` supplies the dichotomy on `n`; what
-this adds is carrying the squarefreeness through it. The point of stating it is that the two
-hypotheses differ in usability: the uniform one can be established with no knowledge of `n` — over
-`ℤ` it is free, since every rational prime is squarefree — while the branch-dependent one is what a
-proof consumes. Anything proved from the sharp form is therefore available from the uniform form
-through this lemma.
+Mathlib's {name}`Nat.four_dvd_or_exists_odd_prime_and_dvd_of_two_lt` supplies the dichotomy on
+{lean}`n`; what this adds is carrying the squarefreeness through it. The point of stating it is that
+the two hypotheses differ in usability: the uniform one can be established with no knowledge of
+{lean}`n` — over $`\mathbb{Z}` it is free, since every rational prime is squarefree — while the
+branch-dependent one is what a proof consumes. Anything proved from the sharp form is therefore
+available from the uniform form through this lemma.
 
-The ambient ring may be noncommutative. `Squarefree` is a `Monoid` notion and the integer casts
-need `AddGroupWithOne`; `Ring` is the bundled class supplying both with a single `1`, which is
-the unit `IsUnit` refers to inside `Squarefree`. -/
+The ambient ring may be noncommutative. {name}`Squarefree` is a {name}`Monoid` notion and the
+integer casts need {name}`AddGroupWithOne`; {name}`Ring` is the bundled class supplying both with a
+single $`1`, which is the unit {name}`IsUnit` refers to inside {name}`Squarefree`. -/
 theorem four_dvd_or_exists_odd_prime_and_dvd_of_squarefree {R : Type*} [Ring R] {n : ℕ}
     (hn : 2 < n) (hsf : ∀ p : ℕ, p.Prime → p ∣ n → Squarefree ((p : ℤ) : R)) :
     (4 ∣ n ∧ Squarefree (2 : R)) ∨
@@ -226,10 +234,10 @@ theorem emod_four_eq_two_or_three_of_squarefree {n : ℤ} (hn : Squarefree n)
   have := not_four_dvd_of_squarefree hn
   omega
 
-/-- For a squarefree integer `d ≢ 1 (mod 4)` and a non-unit integer `p`, no `r` has both
-`p ∣ 2r` and `p² ∣ r² - d`: a prime factor of `|p|` must divide `2` or `r`. The former forces
-`d ≡ r² (mod 4)`, and the latter contradicts squarefreeness. This is Dedekind's criterion for
-`ℤ[√d]`. -/
+/-- For a squarefree integer $`d \not\equiv 1 (\operatorname{mod}(4))` and a non-unit integer
+{lean}`p`, no {lean}`r` has both $`p \mid 2r` and $`p^2 \mid r^2 - d`: a prime factor of $`|p|` must
+divide $`2` or {lean}`r`. The former forces $`d \equiv r^2(\operatorname{mod}(4))`, and the latter
+contradicts squarefreeness. This is Dedekind's criterion for $`\mathbb{Z}[\sqrt{d}]`. -/
 theorem not_dvd_two_mul_and_sq_dvd_sq_sub_of_squarefree {p d : ℤ} (hp : ¬ IsUnit p)
     (hd : Squarefree d) (hd4 : d % 4 ≠ 1) (r : ℤ) :
     ¬ (p ∣ 2 * r ∧ p ^ 2 ∣ r ^ 2 - d) := by
@@ -249,9 +257,10 @@ theorem not_dvd_two_mul_and_sq_dvd_sq_sub_of_squarefree {p d : ℤ} (hp : ¬ IsU
     rw [sub_sub_cancel, sq] at hqd
     exact hq'.not_isUnit (hd _ hqd)
 
-/-- For a squarefree integer `d ≡ 1 (mod 4)` and a non-unit integer `p`, no `r` has both
-`p ∣ 2r - 1` and `p² ∣ r² - r - (d - 1)/4`: since `d = (2r - 1)² - 4 (r² - r - (d - 1)/4)`, both
-would force `p² ∣ d`. This is Dedekind's criterion for `ℤ[(1 + √d)/2]`. -/
+/-- For a squarefree integer $`d \equiv 1 (\operatorname{mod}(4))` and a non-unit integer {lean}`p`,
+no {lean}`r` has both $`p \mid 2r - 1` and $`p^2 \mid r^2 - r - (d - 1)/4`: since
+$`d = (2r - 1)^2 - 4 (r^2 - r - (d - 1)/4)`, both would force $`p^2 \mid d`. This is Dedekind's
+criterion for $`\mathbb{Z}[(1 + \sqrt{d})/2]`. -/
 theorem not_dvd_two_mul_sub_one_and_sq_dvd_sq_sub_sub_of_squarefree {p d : ℤ} (hp : ¬ IsUnit p)
     (hd : Squarefree d) (hd4 : d % 4 = 1) (r : ℤ) :
     ¬ (p ∣ 2 * r - 1 ∧ p ^ 2 ∣ r ^ 2 - r - (d - 1) / 4) := by
@@ -280,9 +289,9 @@ theorem emod_eight_eq_of_eq_mul_sq_of_not_four_dvd {n s b : ℤ} (h : n = s * b 
     omega
   rw [h, Int.mul_emod, hsq, mul_one, Int.emod_emod]
 
-/-- For any residue `r` not divisible by four, an integer lies in the rational square class of an
-integer congruent to `r` modulo eight if and only if its squarefree part is congruent to `r` modulo
-eight. The nonzero square factor excludes zero, which has no squarefree part. -/
+/-- For any residue {lean}`r` not divisible by four, an integer lies in the rational square class of
+an integer congruent to {lean}`r` modulo eight if and only if its squarefree part is congruent to
+{lean}`r` modulo eight. The nonzero square factor excludes zero, which has no squarefree part. -/
 theorem exists_eq_emod_eight_mul_sq_iff_exists_squarefree_emod_eight_mul_sq
     {n r : ℤ} (hr : ¬ (4 : ℤ) ∣ r) :
     (∃ (c : ℤ) (q : ℚ), c % 8 = r ∧ q ≠ 0 ∧ (n : ℚ) = c * q ^ 2) ↔
@@ -308,8 +317,8 @@ theorem exists_eq_emod_eight_mul_sq_iff_exists_squarefree_emod_eight_mul_sq
   · rintro ⟨s, b, -, hb, hn, hs⟩
     exact ⟨s, b, hs, by exact_mod_cast hb, by exact_mod_cast hn⟩
 
-/-- If neither `n` nor `r` is divisible by four, `n % 8 = r` holds if and only if `n` lies in the
-rational square class of an integer congruent to `r` modulo eight. -/
+/-- If neither {lean}`n` nor {lean}`r` is divisible by four, {lean}`n % 8 = r` holds if and only if
+{lean}`n` lies in the rational square class of an integer congruent to {lean}`r` modulo eight. -/
 theorem emod_eight_eq_iff_exists_eq_mul_sq {n r : ℤ} (hn : ¬ (4 : ℤ) ∣ n)
     (hr : ¬ (4 : ℤ) ∣ r) :
     n % 8 = r ↔ ∃ (c : ℤ) (q : ℚ), c % 8 = r ∧ (n : ℚ) = c * q ^ 2 := by

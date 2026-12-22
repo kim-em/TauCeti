@@ -8,21 +8,24 @@ module
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Basis
 import TauCeti.GroupTheory.Coxeter.Length
 
+set_option doc.verso true
+
 /-!
 # The canonical symmetrizing trace of the type-A Hecke algebra
 
-The coefficient of `T_1` in the PBW basis is a normalized trace. Its multiplication pairing
-satisfies `τ(T_v T_w) = δ_(v,w⁻¹)`, so the bases indexed by `w` and `w⁻¹` are dual and the
-pairing is nondegenerate over every commutative coefficient ring, including at roots of unity.
-For the rescaled basis `g_w = q ^ length w • T_w`, the pairing satisfies
-`τ(g_(w⁻¹) g_w) = (q²) ^ length w` and vanishes on pairs whose indices do not multiply to `1`.
+The coefficient of $`T_1` in the PBW basis is a normalized trace. Its multiplication pairing
+satisfies $`\tau(T_v T_w) = \delta_{v,w^{-1}}`, so the bases indexed by $`w` and $`w^{-1}` are dual
+and the pairing is nondegenerate over every commutative coefficient ring, including at roots of
+unity. For the rescaled basis $`g_w = q^{\operatorname{length}(w)} \cdot T_w`, the pairing satisfies
+$`\tau(g_{w^{-1}} g_w) = (q^2)^{\operatorname{length}(w)}` and vanishes on pairs whose indices do
+not multiply to $`1`.
 
-Here the Coxeter system can be any realization of type `A_(n-1)`. No semisimplicity,
+Here the Coxeter system can be any realization of type $`A_{n-1}`. No semisimplicity,
 positivity, or arbitrary-parameter Markov trace existence is assumed or asserted.
 
 ## References
 
-* M. Geck and G. Pfeiffer, *Characters of Finite Coxeter Groups and Iwahori-Hecke Algebras*,
+* M. Geck and G. Pfeiffer, _Characters of Finite Coxeter Groups and Iwahori-Hecke Algebras_,
   OUP (2000), Section 8.1, for the canonical symmetrizing trace.
 -/
 
@@ -116,7 +119,7 @@ theorem canonicalTrace_mul_comm (x y : TypeAHeckeAlgebra R q n) :
       _ = canonicalTrace cs (y * (a * b)) := by rw [mul_assoc, hb, mul_assoc]
 
 open Classical in
-/-- **PBW orthogonality.** The basis vectors `T_v` and `T_(v⁻¹)` are dual for the
+/-- *PBW orthogonality.* The basis vectors $`T_v` and $`T_{v^{-1}}` are dual for the
 multiplication pairing of the canonical trace. -/
 @[simp]
 theorem canonicalTrace_Tw_mul_Tw (v w : W) :
@@ -153,8 +156,8 @@ theorem canonicalTrace_Tw_mul_Tw (v w : W) :
     · rw [Tw_mul_T_of_not_isRightDescent cs hd, ih _ hu u _ rfl, heq]
 
 open Classical in
-/-- For `g_w = q ^ length w • T_w`, the trace `τ(g_v g_w)` equals
-`(q²) ^ length w` if `v * w = 1`, and `0` otherwise. -/
+/-- For $`g_w = q^{\operatorname{length}(w)} \cdot T_w`, the trace $`\tau(g_v g_w)` equals
+$`(q^2)^{\operatorname{length}(w)}` if $`v \cdot w = 1`, and $`0` otherwise. -/
 theorem canonicalTrace_rescaled_Tw_mul_rescaled_Tw (v w : W) :
     canonicalTrace cs (((q : R) ^ cs.length v) • Tw q cs v *
       ((q : R) ^ cs.length w) • Tw q cs w) =
@@ -166,8 +169,8 @@ theorem canonicalTrace_rescaled_Tw_mul_rescaled_Tw (v w : W) :
     simp [hv, cs.length_inv, smul_eq_mul, ← pow_add, ← pow_mul, two_mul]
   · simp
 
-/-- Left multiplication by `T_(w⁻¹)` followed by the canonical trace extracts the `w`-coordinate.
-This lets consumers use the dual PBW basis without expanding products. -/
+/-- Left multiplication by $`T_{w^{-1}}` followed by the canonical trace extracts the
+{lean}`w`-coordinate. This lets consumers use the dual PBW basis without expanding products. -/
 theorem canonicalTrace_Tw_inv_mul (w : W) (x : TypeAHeckeAlgebra R q n) :
     canonicalTrace cs (Tw q cs w⁻¹ * x) = (basisTw q cs).repr x w := by
   classical
@@ -182,9 +185,9 @@ theorem canonicalTrace_Tw_inv_mul (w : W) (x : TypeAHeckeAlgebra R q n) :
   exact LinearMap.congr_fun h x
 
 open scoped Classical in
-/-- If the two indicated products add Coxeter lengths, the coefficient at `d` in
-`T_x T_d T_y` is `1` when `x d y = d`, and `0` otherwise. No length-additivity hypothesis on
-the full triple product is needed. -/
+/-- If the two indicated products add Coxeter lengths, the coefficient at {lean}`d` in
+$`T_x T_d T_y` is $`1` when {lean}`x * d * y = d`, and $`0` otherwise. No length-additivity
+hypothesis on the full triple product is needed. -/
 theorem basisTw_repr_Tw_mul_Tw_mul_Tw {d x y : W}
     (hxd : cs.length (x * d) = cs.length x + cs.length d)
     (hyd : cs.length (y * d⁻¹) = cs.length y + cs.length d⁻¹) :

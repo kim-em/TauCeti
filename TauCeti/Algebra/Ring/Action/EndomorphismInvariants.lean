@@ -8,39 +8,48 @@ module
 public import Mathlib.Algebra.Ring.Action.Subobjects
 public import Mathlib.Algebra.Ring.Subring.Basic
 public import TauCeti.Algebra.Ring.Action.Invariant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Group-invariant subrings under a range-factoring endomorphism
 
-Let `ι : R →+* S` be an injective `G`-equivariant ring homomorphism intertwined with ring
-endomorphisms `φR : R →+* R` and `φS : S →+* S` (`φS.comp ι = ι.comp φR`) such that `φS` is
-injective, `G`-equivariant, and satisfies `Set.range φS ⊆ Set.range ι` (for example, the inclusion
-`ι : B_cris →+* B_max` of Fontaine's and Colmez's `p`-adic period rings intertwined with Frobenius,
-where `φ(B_max) ⊆ ι(B_cris)`).
+Let $`\iota \colon R \to S` be an injective $`G`-equivariant ring homomorphism intertwined with ring
+endomorphisms $`\varphi_R \colon R \to R` and $`\varphi_S \colon S \to S`
+($`\varphi_S \circ \iota = \iota \circ \varphi_R`) such that $`\varphi_S` is injective,
+$`G`-equivariant, and satisfies
+$`\operatorname{range}(\varphi_S) \subseteq \operatorname{range}(\iota)` (for example, the inclusion
+$`\iota \colon B_{\mathrm{cris}} \to B_{\mathrm{max}}` of Fontaine's and Colmez's $`p`-adic period
+rings intertwined with Frobenius, where
+$`\varphi(B_{\mathrm{max}}) \subseteq \iota(B_{\mathrm{cris}})`).
 
-Whenever `φR` maps `FixedPoints.subring R G` surjectively onto itself (for instance, the
-Witt-vector Frobenius automorphism on `K_0 = B_cris^{G_K}`),
-`RingHom.map_fixedPoints_subring_eq_of_range_subset` identifies `FixedPoints.subring S G` with
-`(FixedPoints.subring R G).map ι`, yielding the canonical ring isomorphism
-`RingHom.fixedPointsSubringEquivOfRangeSubset` from `FixedPoints.subring R G` to
-`FixedPoints.subring S G`.
+Whenever $`\varphi_R` maps {name}`FixedPoints.subring` of $`R` and $`G` surjectively onto itself
+(for instance, the Witt-vector Frobenius automorphism on $`K_0 = B_{\mathrm{cris}}^{G_K}`),
+{forward}`RingHom.map_fixedPoints_subring_eq_of_range_subset` identifies {name}`FixedPoints.subring`
+of $`S` and $`G` with the image under $`\iota` (via {name}`Subring.map`) of
+{name}`FixedPoints.subring` of $`R` and $`G`, yielding the canonical ring isomorphism
+{forward}`RingHom.fixedPointsSubringEquivOfRangeSubset` from {name}`FixedPoints.subring` of $`R` and
+$`G` to {name}`FixedPoints.subring` of $`S` and $`G`.
 
 ## Main definitions
 
-* `RingHom.fixedPointsSubringEquivOfRangeSubset`: the canonical ring isomorphism
-  `FixedPoints.subring R G ≃+* FixedPoints.subring S G`.
+* {forward}`RingHom.fixedPointsSubringEquivOfRangeSubset`: the canonical ring isomorphism
+  $`R^G \simeq_{+*} S^G`, where $`R^G` and $`S^G` denote {name}`FixedPoints.subring` of $`R` and of
+  $`S` under $`G`.
 
 ## Main results
 
-* `RingHom.map_fixedPoints_subring_eq_of_range_subset`:
-  `(FixedPoints.subring R G).map ι = FixedPoints.subring S G`.
+* {forward}`RingHom.map_fixedPoints_subring_eq_of_range_subset`: $`\iota(R^G) = S^G` (image under
+  {name}`Subring.map`), where $`R^G` and $`S^G` denote {name}`FixedPoints.subring` of $`R` and of
+  $`S` under $`G`.
 
 ## References
 
-* J.-M. Fontaine, *Le corps des périodes `p`-adiques*, Astérisque 223 (1994).
-* P. Colmez, *Théorie d'Iwasawa des représentations de de Rham d'un corps local*, Ann. of Math.
+* J.-M. Fontaine, _Le corps des périodes $`p`-adiques_, Astérisque 223 (1994).
+* P. Colmez, _Théorie d'Iwasawa des représentations de de Rham d'un corps local_, Ann. of Math.
   148 (1998), §III.
-* X. Caruso, *An introduction to `p`-adic period rings*, arXiv:1908.08424 (2019).
+* X. Caruso, _An introduction to $`p`-adic period rings_, arXiv:1908.08424 (2019).
 -/
 
 public section
@@ -50,10 +59,11 @@ namespace RingHom
 variable {G R S : Type*} [Monoid G] [Ring R] [Ring S] [MulSemiringAction G R]
   [MulSemiringAction G S]
 
-/-- If `ι : R →+* S` is injective and `G`-equivariant, `φS : S →+* S` is injective, `G`-equivariant,
-intertwines `φR` via `φS.comp ι = ι.comp φR` with `Set.range φS ⊆ Set.range ι`, and `φR` maps
-`FixedPoints.subring R G` surjectively onto itself, then `FixedPoints.subring S G` equals the image
-of `FixedPoints.subring R G` under `ι`. -/
+/-- If {lean}`ι : R →+* S` is injective and {lean}`G`-equivariant, {lean}`φS : S →+* S` is
+injective, {lean}`G`-equivariant, intertwines {lean}`φR` via {lean}`φS.comp ι = ι.comp φR` with
+{lean}`Set.range φS ⊆ Set.range ι`, and {lean}`φR` maps {lean}`FixedPoints.subring R G` surjectively
+onto itself, then {lean}`FixedPoints.subring S G` equals the image of
+{lean}`FixedPoints.subring R G` under {lean}`ι`. -/
 theorem map_fixedPoints_subring_eq_of_range_subset (ι : R →+* S) (hι : Function.Injective ι)
     (hι_smul : ∀ (g : G) (r : R), ι (g • r) = g • ι r)
     {φR : R →+* R} {φS : S →+* S} (hcomm : φS.comp ι = ι.comp φR)
@@ -74,9 +84,9 @@ theorem map_fixedPoints_subring_eq_of_range_subset (ι : R →+* S) (hι : Funct
     refine ⟨y, hyG, hφS_inj ?_⟩
     simpa [hy, hr] using RingHom.congr_fun hcomm y
 
-/-- The canonical ring isomorphism `FixedPoints.subring R G ≃+* FixedPoints.subring S G` induced by
-`ι` when a `G`-equivariant injective endomorphism `φS` factors through `ι` and `φR` is surjective
-on `FixedPoints.subring R G`. -/
+/-- The canonical ring isomorphism {lean}`FixedPoints.subring R G ≃+* FixedPoints.subring S G`
+induced by {lean}`ι` when a {lean}`G`-equivariant injective endomorphism {lean}`φS` factors through
+{lean}`ι` and {lean}`φR` is surjective on {lean}`FixedPoints.subring R G`. -/
 noncomputable def fixedPointsSubringEquivOfRangeSubset (ι : R →+* S) (hι : Function.Injective ι)
     (hι_smul : ∀ (g : G) (r : R), ι (g • r) = g • ι r)
     {φR : R →+* R} {φS : S →+* S} (hcomm : φS.comp ι = ι.comp φR)
@@ -88,7 +98,9 @@ noncomputable def fixedPointsSubringEquivOfRangeSubset (ι : R →+* S) (hι : F
     (RingEquiv.subringCongr
       (ι.map_fixedPoints_subring_eq_of_range_subset hι hι_smul hcomm hφS_inj hφS_smul hrange hsurj))
 
-/-- Coercing `ι.fixedPointsSubringEquivOfRangeSubset ... x` to `S` gives `ι x`. -/
+/-- Coercing the image of {lean}`x` under
+{name}`RingHom.fixedPointsSubringEquivOfRangeSubset`
+to {lean}`S` gives {lean}`ι x`. -/
 @[simp]
 theorem coe_fixedPointsSubringEquivOfRangeSubset_apply (ι : R →+* S) (hι : Function.Injective ι)
     (hι_smul : ∀ (g : G) (r : R), ι (g • r) = g • ι r)
@@ -101,8 +113,9 @@ theorem coe_fixedPointsSubringEquivOfRangeSubset_apply (ι : R →+* S) (hι : F
       S) = ι x := by
   rfl
 
-/-- Applying `ι` to the inverse of `ι.fixedPointsSubringEquivOfRangeSubset` recovers the element of
-`S`. -/
+/-- Applying {lean}`ι` to the inverse of
+{name}`RingHom.fixedPointsSubringEquivOfRangeSubset`
+recovers the element of {lean}`S`. -/
 @[simp]
 theorem map_fixedPointsSubringEquivOfRangeSubset_symm_apply (ι : R →+* S)
     (hι : Function.Injective ι) (hι_smul : ∀ (g : G) (r : R), ι (g • r) = g • ι r)

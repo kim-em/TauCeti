@@ -6,42 +6,47 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.WordFiltration.AssociatedGraded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of word-filtration associated gradeds
 
-Let `f : M →ₗ[R] A` and `f' : N →ₗ[R] B` generate word filtrations of two `R`-algebras. An algebra
-homomorphism `g : A →ₐ[R] B` sending every generator `f m` into the first target step
-`wordFiltration f' 1` preserves every filtration step (`TauCeti.Algebra.map_mem_wordFiltration`),
-and also every preceding step (`TauCeti.Algebra.map_mem_wordFiltrationPrevious`). It therefore
-induces linear maps of the successive quotients and an algebra homomorphism of associated gradeds.
-This file constructs them and proves that they respect identities, composition and the graded
-multiplication.
+Let the $`R`-linear map $`f` from $`M` to $`A` and the $`R`-linear map $`f'` from $`N` to $`B` generate word filtrations of two $`R`-algebras. An algebra
+homomorphism $`g` from $`A` to $`B` over $`R` sending every generator $`f(m)` into the first target step
+$`\operatorname{wordFiltration}(f', 1)` preserves every filtration step
+({name}`TauCeti.Algebra.map_mem_wordFiltration`), and also every preceding step
+({name}`TauCeti.Algebra.map_mem_wordFiltrationPrevious`). It therefore induces linear maps of the
+successive quotients and an algebra homomorphism of associated gradeds. This file constructs them
+and proves that they respect identities, composition and the graded multiplication.
 
-The hypothesis on `g` is the one of `TauCeti.Algebra.map_wordFiltration_le`. Two instances are an
-isometry of quadratic forms acting on Clifford algebras, and a Lie algebra homomorphism acting on
-universal enveloping algebras.
+The hypothesis on $`g` is the one of {name}`TauCeti.Algebra.map_wordFiltration_le`. Two instances
+are an isometry of quadratic forms acting on Clifford algebras, and a Lie algebra homomorphism
+acting on universal enveloping algebras.
 
 The construction generalizes the one first written for universal enveloping algebras in
-`TauCeti/Algebra/Lie/UniversalEnveloping/PBW/Functoriality.lean`;
-`TauCeti.UniversalEnvelopingAlgebra.mapGradedPiece` and
-`TauCeti.UniversalEnvelopingAlgebra.mapAssociatedGraded` are now its specializations.
+{module -checked}`TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Functoriality`;
+{name (scope := "TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Functoriality")}`TauCeti.UniversalEnvelopingAlgebra.mapGradedPiece` and
+{name (scope := "TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Functoriality")}`TauCeti.UniversalEnvelopingAlgebra.mapAssociatedGraded` are now its specializations.
 
 ## Main definitions
 
-* `TauCeti.Algebra.wordFiltration.mapGradedPiece`: the linear map of degree-`k` graded pieces
-  induced by a filtered algebra homomorphism.
-* `TauCeti.Algebra.wordFiltration.mapAssociatedGraded`: the induced algebra homomorphism of
+* {forward}`TauCeti.Algebra.wordFiltration.mapGradedPiece`: the linear map of degree-$`k` graded
+  pieces induced by a filtered algebra homomorphism.
+* {forward}`TauCeti.Algebra.wordFiltration.mapAssociatedGraded`: the induced algebra homomorphism of
   associated gradeds.
 
 ## Main results
 
-* `TauCeti.Algebra.wordFiltration.mapGradedPiece_mk`: on representatives the induced map is `g`.
-* `TauCeti.Algebra.wordFiltration.mapGradedPiece_gradedMul` and
-  `TauCeti.Algebra.wordFiltration.mapGradedPiece_gradedOne`: the piece maps respect the graded
-  multiplication and unit.
-* `TauCeti.Algebra.wordFiltration.mapAssociatedGraded_id` and
-  `TauCeti.Algebra.wordFiltration.mapAssociatedGraded_comp`: the construction is functorial.
+* {forward}`TauCeti.Algebra.wordFiltration.mapGradedPiece_mk`: on representatives the induced map is
+  $`g`.
+* {forward}`TauCeti.Algebra.wordFiltration.mapGradedPiece_gradedMul` and
+  {forward}`TauCeti.Algebra.wordFiltration.mapGradedPiece_gradedOne`: the piece maps respect the
+  graded multiplication and unit.
+* {forward}`TauCeti.Algebra.wordFiltration.mapAssociatedGraded_id` and
+  {forward}`TauCeti.Algebra.wordFiltration.mapAssociatedGraded_comp`: the construction is
+  functorial.
 -/
 
 public section
@@ -58,8 +63,8 @@ variable (f : M →ₗ[R] A) (f' : N →ₗ[R] B) (f'' : P →ₗ[R] C)
 
 namespace wordFiltration
 
-/-- The linear map on degree-`k` graded pieces induced by an algebra homomorphism that sends each
-generator into the first target filtration step. -/
+/-- The linear map on degree-{lean}`k` graded pieces induced by an algebra homomorphism that sends
+each generator into the first target filtration step. -/
 noncomputable def mapGradedPiece (g : A →ₐ[R] B) (h : ∀ m, g (f m) ∈ wordFiltration f' 1)
     (k : ℕ) : GradedPiece f k →ₗ[R] GradedPiece f' k :=
   (previousRestricted f k).mapQ (previousRestricted f' k)

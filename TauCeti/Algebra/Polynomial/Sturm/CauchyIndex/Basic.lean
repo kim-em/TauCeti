@@ -15,21 +15,22 @@ set_option doc.verso true
 
 /-! # The Cauchy index of a quotient of polynomials
 
-`Polynomial.cauchyJump p q a` is the jump of the rational function $`q / p` at $`a`. It is zero
-unless $`a` is a pole of $`q / p` of odd order. At such a pole it is $`+1` for a jump from
-$`-\infty` to $`+\infty` and $`-1` for a jump from $`+\infty` to $`-\infty`. The sign of $`q / p`
-immediately to the right of $`a` is the right-hand sign of $`p \cdot q`, so the jump is defined
-algebraically from root multiplicities and {name}`Polynomial.derivSignRight`. It needs no topology
-and makes sense over any ordered field. The jump is $`1` exactly at a pole across which the sign of
-$`p \cdot q` changes from negative to positive, and $`-1` exactly at a pole where it changes from
-positive to negative. Over an ordered field with its order topology, these are the poles at which
-$`q / p` jumps from $`-\infty` to $`+\infty`, and from $`+\infty` to $`-\infty`
+{forward}`Polynomial.cauchyJump` of $`p`, $`q` and $`a` is the jump of the rational function
+$`q / p` at $`a`. It is zero unless $`a` is a pole of $`q / p` of odd order. At such a pole it is
+$`+1` for a jump from $`-\infty` to $`+\infty` and $`-1` for a jump from $`+\infty` to $`-\infty`.
+The sign of $`q / p` immediately to the right of $`a` is the right-hand sign of $`p \cdot q`, so the
+jump is defined algebraically from root multiplicities and {name}`Polynomial.derivSignRight`. It
+needs no topology and makes sense over any ordered field. The jump is $`1` exactly at a pole across
+which the sign of $`p \cdot q` changes from negative to positive, and $`-1` exactly at a pole where
+it changes from positive to negative. Over an ordered field with its order topology, these are the
+poles at which $`q / p` jumps from $`-\infty` to $`+\infty`, and from $`+\infty` to $`-\infty`
 ({module -checked}`TauCeti.Analysis.Polynomial.CauchyJump`).
 
-`Polynomial.cauchyIndex p q s` sums these jumps over a set $`s`. Only roots of $`p` contribute, so
-the sum is finite. As for `Polynomial.tarskiQuery p q`, the first argument supplies the
-denominator, and hence the roots. With this convention the index of $`p' / p` counts distinct
-roots, and the index of $`p' \cdot q / p` on the whole line is the Tarski query `TaQ(q, p)`.
+{forward}`Polynomial.cauchyIndex` of $`p`, $`q` and $`s` sums these jumps over a set $`s`. Only
+roots of $`p` contribute, so the sum is finite. As for {name}`Polynomial.tarskiQuery` of $`p` and
+$`q`, the first argument supplies the denominator, and hence the roots. With this convention the
+index of $`p' / p` counts distinct roots, and the index of $`p' \cdot q / p` on the whole line is
+the Tarski query $`\operatorname{TaQ}(q, p)`.
 
 The index depends only on the rational function $`q / p`: cancelling a common factor does not
 change it, and neither does reducing $`q` modulo $`p`. Negating the numerator or the denominator
@@ -39,7 +40,7 @@ monotone ring homomorphism. The inversion formula and Euclidean recurrence, incl
 roots, are in {module -checked}`TauCeti.Algebra.Polynomial.Sturm.CauchyIndex.Inversion`.
 
 Over an ordered field, the jump is Mathlib's {name}`RatFunc.jump` of $`q / p` and the index on an
-open interval `Ioo a b` is Mathlib's `RatFunc.cauchyIndex (q / p) a b`
+open interval $`(a, b)` is Mathlib's {name}`RatFunc.cauchyIndex` of $`q / p` between $`a` and $`b`
 ({forward}`Polynomial.cauchyJump_eq_jump_div`,
 {forward}`Polynomial.cauchyIndex_Ioo_eq_cauchyIndex_div`). The definitions here keep the pair
 $`(p, q)` rather than the rational function, so that they apply over commutative rings that need not

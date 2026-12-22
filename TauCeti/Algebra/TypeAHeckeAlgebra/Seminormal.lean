@@ -11,79 +11,91 @@ public import TauCeti.Algebra.TypeAHeckeAlgebra.JucysMurphy.Finite
 public import TauCeti.Combinatorics.Young.StandardTableau.Content
 public import TauCeti.GroupTheory.Perm.Parabolic
 import TauCeti.LinearAlgebra.ExtendByZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Seminormal representations of the type-A Hecke algebra
 
-Let `K` be a field, `q : Kˣ`, `Q = q ^ 2` and `g_i = q T_i`, so that `(g_i - Q) (g_i + 1) = 0`. For
-a Young diagram `μ` with `n` cells, this file constructs Hoefsmit's seminormal representation
-`TauCeti.TypeAHeckeAlgebra.seminormalRep` of `H_n(q) = TypeAHeckeAlgebra K q n` on the functions
-on the standard Young tableaux of shape `μ`, with basis the vectors `v_U = Pi.single U 1`. Labels
-start at `0`, and `T q i` exchanges the labels `i` and `i + 1`. For a standard tableau `U` let
-`d = content (i + 1) - content i` be the *axial distance* of these labels and `s_i U` the tableau
-with them exchanged (`TauCeti.StandardYoungTableau.swap`). Then
+Let $`K` be a field, $`q \in K^\times`, $`Q = q^2` and $`g_i = q T_i`, so that
+$`(g_i - Q)(g_i + 1) = 0`. For a Young diagram $`\mu` with $`n` cells, this file constructs
+Hoefsmit's seminormal representation {forward}`TauCeti.TypeAHeckeAlgebra.seminormalRep` of
+$`H_n(q)` ({forward_lean (ns := TauCeti)}`TypeAHeckeAlgebra K q n`) on the functions on the
+standard Young tableaux of shape $`\mu`, with basis the vectors $`v_U`
+({name}`Pi.single` at $`U` with value $`1`). Labels start at $`0`, and
+{forward_lean (ns := TauCeti.TypeAHeckeAlgebra)}`T q i` exchanges the labels $`i` and $`i + 1`.
+For a standard tableau $`U` let $`d = \operatorname{content}(i + 1) - \operatorname{content}(i)`
+be the _axial distance_ of these labels and $`s_i U` the tableau with them exchanged
+({name}`TauCeti.StandardYoungTableau.swap`). Then
 
-* `g_i v_U = Q v_U` if `d = 1`, that is, `i + 1` lies immediately right of `i`;
-* `g_i v_U = -v_U` if `d = -1`, that is, `i + 1` lies immediately below `i`;
-* `g_i v_U = A(d) v_U + v_(s_i U)` if `d > 1`;
-* `g_i v_U = A(d) v_U + (Q + A(d) A(-d)) v_(s_i U)` if `d < -1`,
+* $`g_i v_U = Q v_U` if $`d = 1`, that is, $`i + 1` lies immediately right of $`i`;
+* $`g_i v_U = -v_U` if $`d = -1`, that is, $`i + 1` lies immediately below $`i`;
+* $`g_i v_U = A(d) v_U + v_{s_i U}` if $`d > 1`;
+* $`g_i v_U = A(d) v_U + (Q + A(d) A(-d)) v_{s_i U}` if $`d < -1`,
 
-where `A(d) = Q ^ d / [d]_Q` is `TauCeti.TypeAHeckeAlgebra.seminormalDiag`, with `[d]_Q` the
-additive content, and `Q + A(d) A(-d) = Q [d + 1]_Q [d - 1]_Q / [d]_Q ^ 2`. The off-diagonal
-coefficients are packaged as `TauCeti.TypeAHeckeAlgebra.seminormalOffDiag`. At `Q = 1` this is
-Young's seminormal form of the symmetric group, with coefficients `1 / d` and `1 - 1 / d ^ 2`. The
-construction needs the additive contents `[d]_Q`, `0 < d < n`, to be nonzero; this is implied by
-the split-semisimplicity criterion and includes `Q = 1` in characteristic zero.
+where $`A(d) = Q^d / [d]_Q` is {forward}`TauCeti.TypeAHeckeAlgebra.seminormalDiag`, with $`[d]_Q`
+the additive content, and $`Q + A(d) A(-d) = Q [d + 1]_Q [d - 1]_Q / [d]_Q^2`. The off-diagonal
+coefficients are packaged as {forward}`TauCeti.TypeAHeckeAlgebra.seminormalOffDiag`. At $`Q = 1`
+this is Young's seminormal form of the symmetric group, with coefficients $`1 / d` and
+$`1 - 1 / d^2`. The construction needs the additive contents $`[d]_Q`, $`0 < d < n`, to be
+nonzero; this is implied by the split-semisimplicity criterion and includes $`Q = 1` in
+characteristic zero.
 
-The vectors `v_U` diagonalize the Jucys–Murphy elements: the additive element `L_i` acts by
-`L_i v_U = [content i]_Q * v_U`, and the normalized element `J_i = 1 + (Q - 1) L_i` by
-`J_i v_U = Q ^ content i * v_U`, where `content i` is the column minus the row of the label `i`
-in `U`. The additive eigenvalues remain informative at `Q = 1`, where `J_i = 1`. Under the
-split-semisimplicity criterion `[d]_Q ≠ 0` for `0 < d ≤ n` these modules are absolutely
-irreducible (`TauCeti.Algebra.TypeAHeckeAlgebra.Seminormal.Irreducible`); under the weaker
+The vectors $`v_U` diagonalize the Jucys–Murphy elements: the additive element $`L_i` acts by
+$`L_i v_U = [\operatorname{content}(i)]_Q \, v_U`, and the normalized element
+$`J_i = 1 + (Q - 1) L_i` by $`J_i v_U = Q^{\operatorname{content}(i)} v_U`, where
+$`\operatorname{content}(i)` is the column minus the row of the label $`i` in $`U`. The additive
+eigenvalues remain informative at $`Q = 1`, where $`J_i = 1`. Under the split-semisimplicity
+criterion $`[d]_Q \neq 0` for $`0 < d \le n` these modules are absolutely irreducible
+({module -checked}`TauCeti.Algebra.TypeAHeckeAlgebra.Seminormal.Irreducible`); under the weaker
 hypothesis above they need not be. Their comparison with other constructions of the Specht
 modules is not treated.
 
 ## Main definitions
 
-* `TauCeti.TypeAHeckeAlgebra.seminormalDiag`, `TauCeti.TypeAHeckeAlgebra.seminormalOffDiag`: the
-  coefficients of the seminormal form as functions of the axial distance.
-* `TauCeti.TypeAHeckeAlgebra.seminormalRep`: the seminormal representation.
+* {forward}`TauCeti.TypeAHeckeAlgebra.seminormalDiag`,
+  {forward}`TauCeti.TypeAHeckeAlgebra.seminormalOffDiag`: the coefficients of the seminormal form
+  as functions of the axial distance.
+* {forward}`TauCeti.TypeAHeckeAlgebra.seminormalRep`: the seminormal representation.
 
 ## Main results
 
-* `TauCeti.TypeAHeckeAlgebra.seminormalRep_T_apply`: the action of a generator.
-* `TauCeti.TypeAHeckeAlgebra.seminormalRep_T_single_of_abs_ne_one` and
-  `TauCeti.TypeAHeckeAlgebra.seminormalRep_T_single_of_abs_eq_one`: the action of a generator on
-  a basis vector.
-* `TauCeti.TypeAHeckeAlgebra.seminormalRep_T_single_of_mem_levelParabolicSet_rowIndex` and
-  `TauCeti.TypeAHeckeAlgebra.seminormalRep_T_single_of_mem_levelParabolicSet_colIndex`: the
-  eigenvalues `q` and `-q⁻¹` when `i` and `i + 1` share a row or a column.
-* `TauCeti.TypeAHeckeAlgebra.seminormalRep_additiveJucysMurphy_single`: the basis vectors are
-  eigenvectors of the additive Jucys–Murphy elements, with eigenvalues `[content]_Q`.
-* `TauCeti.TypeAHeckeAlgebra.seminormalRep_jucysMurphy_single`: the basis vectors are
-  eigenvectors of the normalized Jucys–Murphy elements, with eigenvalues `Q ^ content`.
-* `TauCeti.TypeAHeckeAlgebra.additiveContent_ne_zero_of_card_le`: the hypothesis on `μ` carries
-  over to every diagram with at most as many cells.
+* {forward}`TauCeti.TypeAHeckeAlgebra.seminormalRep_T_apply`: the action of a generator.
+* {forward}`TauCeti.TypeAHeckeAlgebra.seminormalRep_T_single_of_abs_ne_one` and
+  {forward}`TauCeti.TypeAHeckeAlgebra.seminormalRep_T_single_of_abs_eq_one`: the action of a
+  generator on a basis vector.
+* {forward}`TauCeti.TypeAHeckeAlgebra.seminormalRep_T_single_of_mem_levelParabolicSet_rowIndex`
+  and {forward}`TauCeti.TypeAHeckeAlgebra.seminormalRep_T_single_of_mem_levelParabolicSet_colIndex`:
+  the eigenvalues $`q` and $`-q^{-1}` when $`i` and $`i + 1` share a row or a column.
+* {forward}`TauCeti.TypeAHeckeAlgebra.seminormalRep_additiveJucysMurphy_single`: the basis vectors
+  are eigenvectors of the additive Jucys–Murphy elements, with eigenvalues
+  $`[\operatorname{content}]_Q`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.seminormalRep_jucysMurphy_single`: the basis vectors are
+  eigenvectors of the normalized Jucys–Murphy elements, with eigenvalues
+  $`Q^{\operatorname{content}}`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.additiveContent_ne_zero_of_card_le`: the hypothesis on
+  $`\mu` carries over to every diagram with at most as many cells.
 
 ## Implementation notes
 
-The operators are first defined, in the pull form `(g_i φ) t = A(d) φ t + E(d) φ (s_i t)`, on the
-functions on *all* tableaux of shape `μ`, where exchanging two labels is always defined. Extension
-by zero from the standard tableaux intertwines them with the operators on standard tableaux,
-because the off-diagonal coefficient vanishes when `|d| = 1`, which is exactly when exchanging the
-labels of a standard tableau does not give a standard tableau. The relations are then checked at
-each standard tableau, where the contents of nearby labels are distinct: the braid relation
-reduces to identities among the coefficients at the three contents of the labels `i`, `i + 1`,
-`i + 2`, which follow from the cocycle identity `[a + b]_Q = [a]_Q + Q ^ a [b]_Q`.
+The operators are first defined, in the pull form
+$`(g_i \varphi)(t) = A(d) \varphi(t) + E(d) \varphi(s_i t)`, on the functions on _all_ tableaux of
+shape $`\mu`, where exchanging two labels is always defined. Extension by zero from the standard
+tableaux intertwines them with the operators on standard tableaux, because the off-diagonal
+coefficient vanishes when $`|d| = 1`, which is exactly when exchanging the labels of a standard
+tableau does not give a standard tableau. The relations are then checked at each standard tableau,
+where the contents of nearby labels are distinct: the braid relation reduces to identities among
+the coefficients at the three contents of the labels $`i`, $`i + 1`, $`i + 2`, which follow from
+the cocycle identity $`[a + b]_Q = [a]_Q + Q^a [b]_Q`.
 
 ## References
 
 * P. N. Hoefsmit, *Representations of Hecke algebras of finite groups with BN-pairs of classical
   type*, PhD thesis, University of British Columbia (1974).
-* A. Ram, *Seminormal representations of Weyl groups and Iwahori-Hecke algebras*, Proc. London
+* A. Ram, _Seminormal representations of Weyl groups and Iwahori-Hecke algebras_, Proc. London
   Math. Soc. 75 (1997), 99–133.
-* H. Wenzl, *Hecke algebras of type A_n and subfactors*, Invent. Math. 92 (1988), 349–383,
+* H. Wenzl, _Hecke algebras of type $`A_n` and subfactors_, Invent. Math. 92 (1988), 349–383,
   for the tableau representations.
 -/
 
@@ -95,24 +107,24 @@ open YoungTableau
 
 variable {K : Type*} [Field K]
 
-/-! ### The seminormal coefficients -/
+/-! # The seminormal coefficients -/
 
 section Coefficients
 
-/-- The diagonal coefficient `Q ^ d / [d]_Q` of the seminormal form at axial distance `d`, with
-`[d]_Q` the additive content: the coefficient of a tableau vector in its image under `g = q T`.
-At `Q = 1` it is Young's coefficient `1 / d`. -/
+/-- The diagonal coefficient $`Q^d / [d]_Q` of the seminormal form at axial distance {lean}`d`, with
+$`[d]_Q` the additive content: the coefficient of a tableau vector in its image under $`g = q T`.
+At $`Q = 1` it is Young's coefficient $`1 / d`. -/
 def seminormalDiag (Q : K) (d : ℤ) : K :=
   Q ^ d / additiveContent Q d
 
 theorem seminormalDiag_def (Q : K) (d : ℤ) : seminormalDiag Q d = Q ^ d / additiveContent Q d :=
   (rfl)
 
-/-- The off-diagonal coefficient of the seminormal form: `g = q T` sends the vector of a tableau
-of axial distance `-d` to `seminormalDiag Q (-d)` times itself plus `seminormalOffDiag Q d` times
-the vector of the exchanged tableau, whose axial distance is `d`. It is `1` for `d < -1`,
-`Q + seminormalDiag Q d * seminormalDiag Q (-d)` for `1 < d`, and `0` for `|d| ≤ 1`, where the
-exchanged tableau is not standard. -/
+/-- The off-diagonal coefficient of the seminormal form: $`g = q T` sends the vector of a tableau of
+axial distance $`-d` to {lean}`seminormalDiag Q (-d)` times itself plus
+{lean}`seminormalOffDiag Q d` times the vector of the exchanged tableau, whose axial distance is
+{lean}`d`. It is $`1` for $`d < -1`, {lean}`Q + seminormalDiag Q d * seminormalDiag Q (-d)` for
+$`1 < d`, and $`0` for $`|d| \le 1`, where the exchanged tableau is not standard. -/
 def seminormalOffDiag (Q : K) (d : ℤ) : K :=
   if d < -1 then 1 else if 1 < d then Q + seminormalDiag Q d * seminormalDiag Q (-d) else 0
 
@@ -137,30 +149,30 @@ theorem map_seminormalOffDiag {L F : Type*} [Field L] [FunLike F K L] [RingHomCl
 
 variable {Q : K}
 
-/-- At axial distance `0` the diagonal coefficient is the junk value `0`, since `[0]_Q = 0`. -/
+/-- At axial distance $`0` the diagonal coefficient is the junk value $`0`, since $`[0]_Q = 0`. -/
 @[simp]
 theorem seminormalDiag_zero : seminormalDiag Q 0 = 0 := by
   simp [seminormalDiag]
 
-/-- At `Q = 1` the diagonal coefficient is Young's coefficient `1 / d`. -/
+/-- At $`Q = 1` the diagonal coefficient is Young's coefficient $`1 / d`. -/
 @[simp]
 theorem seminormalDiag_one_left (d : ℤ) : seminormalDiag (1 : K) d = (d : K)⁻¹ := by
   simp [seminormalDiag]
 
-/-- At axial distance `1`, the label `k + 1` immediately to the right of `k`, the diagonal
-coefficient is `Q`. -/
+/-- At axial distance $`1`, the label $`k + 1` immediately to the right of $`k`, the diagonal
+coefficient is {lean}`Q`. -/
 @[simp]
 theorem seminormalDiag_one : seminormalDiag Q 1 = Q := by
   rw [seminormalDiag, additiveContent_one_right, zpow_one, div_one]
 
-/-- At axial distance `-1`, the label `k + 1` immediately below `k`, the diagonal coefficient
-is `-1`. -/
+/-- At axial distance $`-1`, the label $`k + 1` immediately below $`k`, the diagonal coefficient
+is $`-1`. -/
 @[simp]
 theorem seminormalDiag_neg_one (hQ : Q ≠ 0) : seminormalDiag Q (-1) = -1 := by
   rw [seminormalDiag, additiveContent_neg hQ, additiveContent_one_right, mul_one, div_neg,
     div_self (zpow_ne_zero _ hQ)]
 
-/-- The diagonal coefficient at a negative axial distance is `-[d]_Q⁻¹`. -/
+/-- The diagonal coefficient at a negative axial distance is $`-[d]_Q^{-1}`. -/
 theorem seminormalDiag_neg (hQ : Q ≠ 0) (d : ℤ) :
     seminormalDiag Q (-d) = -(additiveContent Q d)⁻¹ := by
   have h := zpow_ne_zero (-d) hQ
@@ -169,8 +181,8 @@ theorem seminormalDiag_neg (hQ : Q ≠ 0) (d : ℤ) :
   · simp [hd]
   · field_simp
 
-/-- The two diagonal coefficients at opposite axial distances add up to the trace `Q - 1` of
-`g` on a two-dimensional block. -/
+/-- The two diagonal coefficients at opposite axial distances add up to the trace $`Q - 1` of
+$`g` on a two-dimensional block. -/
 theorem seminormalDiag_add_seminormalDiag_neg (hQ : Q ≠ 0) {d : ℤ}
     (hd : additiveContent Q d ≠ 0) : seminormalDiag Q d + seminormalDiag Q (-d) = Q - 1 := by
   have h := sub_one_mul_additiveContent hQ d
@@ -178,8 +190,8 @@ theorem seminormalDiag_add_seminormalDiag_neg (hQ : Q ≠ 0) {d : ℤ}
   field_simp
   linear_combination -h
 
-/-- The identity behind the additive Jucys–Murphy recursion, for a label of content `x` and an
-axial distance `d`; it reduces to the cocycle identity `[x + d]_Q = [x]_Q + Q ^ x [d]_Q`. This
+/-- The identity behind the additive Jucys–Murphy recursion, for a label of content {lean}`x` and an
+axial distance {lean}`d`; it reduces to the cocycle identity $`[x + d]_Q = [x]_Q + Q^x [d]_Q`. This
 makes the vector of a tableau an eigenvector of the additive Jucys–Murphy elements. -/
 private theorem additiveContent_mul_seminormalDiag_add (hQ : Q ≠ 0) (x : ℤ) {d : ℤ}
     (hd : additiveContent Q d ≠ 0) :
@@ -191,7 +203,7 @@ private theorem additiveContent_mul_seminormalDiag_add (hQ : Q ≠ 0) (x : ℤ) 
   field_simp
   linear_combination -additiveContent Q x * hd' + additiveContent Q d * hx
 
-/-- The off-diagonal coefficient vanishes when the axial distance is at most `1` in absolute
+/-- The off-diagonal coefficient vanishes when the axial distance is at most $`1` in absolute
 value. -/
 theorem seminormalOffDiag_of_abs_le_one {d : ℤ} (hd : |d| ≤ 1) : seminormalOffDiag Q d = 0 := by
   rw [abs_le] at hd
@@ -210,17 +222,17 @@ theorem seminormalOffDiag_one : seminormalOffDiag Q 1 = 0 :=
 theorem seminormalOffDiag_neg_one : seminormalOffDiag Q (-1) = 0 :=
   seminormalOffDiag_of_abs_le_one (by simp)
 
-/-- The off-diagonal coefficient is `1` at axial distances below `-1`. -/
+/-- The off-diagonal coefficient is $`1` at axial distances below $`-1`. -/
 theorem seminormalOffDiag_of_lt_neg_one {d : ℤ} (hd : d < -1) : seminormalOffDiag Q d = 1 := by
   rw [seminormalOffDiag, ite_eq_left hd]
 
-/-- The off-diagonal coefficient at axial distances above `1`. -/
+/-- The off-diagonal coefficient at axial distances above $`1`. -/
 theorem seminormalOffDiag_of_one_lt {d : ℤ} (hd : 1 < d) :
     seminormalOffDiag Q d = Q + seminormalDiag Q d * seminormalDiag Q (-d) := by
   rw [seminormalOffDiag, ite_eq_right (by omega), ite_eq_left hd]
 
-/-- The factored form `Q [d + 1]_Q [d - 1]_Q / [d]_Q ^ 2` of the product of the off-diagonal
-coefficients at opposite axial distances. At `Q = 1` it is `1 - 1 / d ^ 2`. -/
+/-- The factored form $`Q [d + 1]_Q [d - 1]_Q / [d]_Q^2` of the product of the off-diagonal
+coefficients at opposite axial distances. At $`Q = 1` it is $`1 - 1 / d^2`. -/
 theorem add_seminormalDiag_mul_seminormalDiag_neg {d : ℤ} (hd : additiveContent Q d ≠ 0) :
     Q + seminormalDiag Q d * seminormalDiag Q (-d) =
       Q * additiveContent Q (d + 1) * additiveContent Q (d - 1) / additiveContent Q d ^ 2 := by
@@ -237,9 +249,9 @@ theorem add_seminormalDiag_mul_seminormalDiag_neg {d : ℤ} (hd : additiveConten
   linear_combination Q * (additiveContent Q d + Q ^ d) * h₂ - Q ^ d * h₃ -
     (additiveContent Q d + Q ^ d) * h₄
 
-/-- The off-diagonal coefficient at an axial distance `d` with `1 < |d| < n` is nonzero when
-`Q ≠ 0` and the `Q`-integers `[d]_Q`, `0 < d ≤ n`, are nonzero: it is `1` for `d < -1`, and
-`Q [d + 1]_Q [d - 1]_Q / [d]_Q ^ 2` for `1 < d`. -/
+/-- The off-diagonal coefficient at an axial distance {lean}`d` with $`1 < |d| < n` is nonzero when
+$`Q \ne 0` and the {lean}`Q`-integers $`[d]_Q`, $`0 < d \le n`, are nonzero: it is $`1` for
+$`d < -1`, and $`Q [d + 1]_Q [d - 1]_Q / [d]_Q^2` for $`1 < d`. -/
 theorem seminormalOffDiag_ne_zero (hQ : Q ≠ 0) {n : ℕ}
     (hn : ∀ d : ℕ, 0 < d → d ≤ n → additiveContent Q d ≠ 0) {d : ℤ} (hd : 1 < |d|)
     (hdn : |d| < n) : seminormalOffDiag Q d ≠ 0 := by
@@ -257,8 +269,8 @@ theorem seminormalOffDiag_ne_zero (hQ : Q ≠ 0) {n : ℕ}
     exact one_ne_zero
 
 /-- The product of the off-diagonal coefficients at opposite axial distances is
-`Q + seminormalDiag Q d * seminormalDiag Q (-d)`, the value forced by the determinant `-Q` of
-`g` on a two-dimensional block. At `d = ±1` both sides vanish. -/
+{lean}`Q + seminormalDiag Q d * seminormalDiag Q (-d)`, the value forced by the determinant $`-Q` of
+$`g` on a two-dimensional block. At $`d = \pm1` both sides vanish. -/
 theorem seminormalOffDiag_mul_seminormalOffDiag_neg {d : ℤ} (hd : d ≠ 0) :
     seminormalOffDiag Q d * seminormalOffDiag Q (-d) =
       Q + seminormalDiag Q d * seminormalDiag Q (-d) := by
@@ -276,7 +288,8 @@ theorem seminormalOffDiag_mul_seminormalOffDiag_neg {d : ℤ} (hd : d ≠ 0) :
   split_ifs <;> first | omega | ring
 
 /-- The identity among diagonal coefficients behind the braid relation: for axial distances
-`u`, `v` and `v + u`, it reduces to the cocycle identity `[v + u]_Q = [v]_Q + Q ^ v * [u]_Q`. -/
+{lean}`u`, {lean}`v` and $`v + u`, it reduces to the cocycle identity
+$`[v + u]_Q = [v]_Q + Q^v \cdot [u]_Q`. -/
 private theorem diag_braid_core (hQ : Q ≠ 0) {u v : ℤ} (hu : additiveContent Q u ≠ 0)
     (hv : additiveContent Q v ≠ 0) (huv : additiveContent Q (v + u) ≠ 0) :
     seminormalDiag Q u * seminormalDiag Q v + seminormalDiag Q (v + u) * seminormalDiag Q (-u) =
@@ -291,7 +304,8 @@ private theorem diag_braid_core (hQ : Q ≠ 0) {u v : ℤ} (hu : additiveContent
   field_simp
   ring
 
-/-- Two-point form of `TauCeti.TypeAHeckeAlgebra.diag_braid_core`, for contents `x`, `y`, `z`. -/
+/-- Two-point form of {name}`TauCeti.TypeAHeckeAlgebra.diag_braid_core`, for contents {lean}`x`,
+{lean}`y`, {lean}`z`. -/
 private theorem diag_braid_left (hQ : Q ≠ 0) {x y z : ℤ} (hxy : additiveContent Q (y - x) ≠ 0)
     (hyz : additiveContent Q (z - y) ≠ 0) (hxz : additiveContent Q (z - x) ≠ 0) :
     seminormalDiag Q (y - x) * seminormalDiag Q (z - y) +
@@ -300,7 +314,7 @@ private theorem diag_braid_left (hQ : Q ≠ 0) {x y z : ℤ} (hxy : additiveCont
   have h := diag_braid_core hQ (u := y - x) (v := z - y) hxy hyz (by rwa [sub_add_sub_cancel])
   rwa [sub_add_sub_cancel, neg_sub] at h
 
-/-- The mirror image of `TauCeti.TypeAHeckeAlgebra.diag_braid_left`. -/
+/-- The mirror image of {name}`TauCeti.TypeAHeckeAlgebra.diag_braid_left`. -/
 private theorem diag_braid_right (hQ : Q ≠ 0) {x y z : ℤ} (hxy : additiveContent Q (y - x) ≠ 0)
     (hyz : additiveContent Q (z - y) ≠ 0) (hxz : additiveContent Q (z - x) ≠ 0) :
     seminormalDiag Q (z - y) * seminormalDiag Q (y - x) +
@@ -312,7 +326,7 @@ private theorem diag_braid_right (hQ : Q ≠ 0) {x y z : ℤ} (hxy : additiveCon
 
 end Coefficients
 
-/-! ### The seminormal operators on all tableaux -/
+/-! # The seminormal operators on all tableaux -/
 
 section Operators
 
@@ -320,12 +334,12 @@ open Function.ExtendByZero
 
 variable {μ : YoungDiagram}
 
-/-- The transposition of the labels `k` and `k + 1`. -/
+/-- The transposition of the labels {lean}`k` and $`k + 1`. -/
 private abbrev labelSwap (k : ℕ) (hk : k + 1 < μ.card) : Equiv.Perm (Fin μ.card) :=
   Equiv.swap ⟨k, by omega⟩ ⟨k + 1, hk⟩
 
-/-- The seminormal operator of `g = q T_k` on functions on *all* tableaux, in pull form: the
-value at `t` combines the values at `t` and at `t` with `k` and `k + 1` exchanged. -/
+/-- The seminormal operator of $`g = q T_k` on functions on _all_ tableaux, in pull form: the
+value at $`t` combines the values at $`t` and at $`t` with {lean}`k` and $`k + 1` exchanged. -/
 private def seminormalAux (Q : K) (k : ℕ) (hk : k + 1 < μ.card) :
     Module.End K (YoungTableau μ → K) :=
   LinearMap.mulLeft K (fun t => seminormalDiag Q (axialDistance t k hk)) +
@@ -343,7 +357,7 @@ variable (K) in
 private noncomputable abbrev extendSYT : (StandardYoungTableau μ → K) →ₗ[K] YoungTableau μ → K :=
   Function.ExtendByZero.linearMap K K StandardYoungTableau.toTableau
 
-/-- The seminormal operator of `g = q T_k` on functions on the standard tableaux. -/
+/-- The seminormal operator of $`g = q T_k` on functions on the standard tableaux. -/
 private noncomputable def seminormalGen (Q : K) (k : ℕ) (hk : k + 1 < μ.card) :
     Module.End K (StandardYoungTableau μ → K) :=
   LinearMap.funLeft K K StandardYoungTableau.toTableau ∘ₗ seminormalAux Q k hk ∘ₗ extendSYT K
@@ -353,9 +367,9 @@ private theorem seminormalGen_apply (Q : K) (k : ℕ) (hk : k + 1 < μ.card)
     seminormalGen Q k hk ψ T = seminormalAux Q k hk (extendSYT K ψ) T.toTableau := by
   rw [seminormalGen, LinearMap.comp_apply, LinearMap.comp_apply, LinearMap.funLeft_apply]
 
-/-- Extension by zero intertwines the seminormal operators on standard tableaux and on all
-tableaux. At a nonstandard tableau `u` whose exchange is the standard tableau `T`, the labels
-`k` and `k + 1` lie next to each other in `T`, so the off-diagonal coefficient vanishes. -/
+/-- Extension by zero intertwines the seminormal operators on standard tableaux and on all tableaux.
+At a nonstandard tableau $`u` whose exchange is the standard tableau {name}`T`, the labels {lean}`k`
+and $`k + 1` lie next to each other in {name}`T`, so the off-diagonal coefficient vanishes. -/
 private theorem extendSYT_seminormalGen (Q : K) (k : ℕ) (hk : k + 1 < μ.card)
     (ψ : StandardYoungTableau μ → K) :
     extendSYT K (seminormalGen Q k hk ψ) = seminormalAux Q k hk (extendSYT K ψ) := by
@@ -379,7 +393,7 @@ private theorem extendSYT_seminormalGen (Q : K) (k : ℕ) (hk : k + 1 < μ.card)
 
 variable {Q : K}
 
-/-- The quadratic relation `g² = (Q - 1) g + Q` at a tableau of nonzero axial distance. -/
+/-- The quadratic relation $`g^2 = (Q - 1) g + Q` at a tableau of nonzero axial distance. -/
 private theorem seminormalAux_sq_apply (hQ : Q ≠ 0) (k : ℕ) (hk : k + 1 < μ.card)
     (φ : YoungTableau μ → K) {t : YoungTableau μ}
     (hd : additiveContent Q (axialDistance t k hk) ≠ 0) :
@@ -409,8 +423,8 @@ private theorem labelSwap_mul_comm {k l : ℕ} (hk : k + 1 < μ.card) (hl : l + 
   rw [Equiv.mul_swap_eq_swap_mul, labelSwap_apply_of_ne hk _ (by omega) (by omega),
     labelSwap_apply_of_ne hk _ (by omega) (by omega)]
 
-/-- The braid relation among adjacent exchanges of labels: both sides exchange `k` and
-`k + 2`. -/
+/-- The braid relation among adjacent exchanges of labels: both sides exchange {lean}`k` and
+$`k + 2`. -/
 private theorem labelSwap_braid {k : ℕ} (hk : k + 1 + 1 < μ.card) :
     labelSwap k (by omega) * (labelSwap (k + 1) hk * labelSwap k (by omega)) =
       labelSwap (k + 1) hk * (labelSwap k (by omega) * labelSwap (k + 1) hk) := by
@@ -433,8 +447,8 @@ private theorem seminormalAux_comm_apply (Q : K) {k l : ℕ} (hk : k + 1 < μ.ca
   simp only [seminormalAux_apply, relabel_relabel, h₁, h₂, labelSwap_mul_comm hk hl hkl]
   ring
 
-/-- The braid relation `g_k g_(k+1) g_k = g_(k+1) g_k g_(k+1)` at a tableau whose labels `k`,
-`k + 1` and `k + 2` have contents with nonzero additive differences. -/
+/-- The braid relation $`g_k g_{k+1} g_k = g_{k+1} g_k g_{k+1}` at a tableau whose labels {lean}`k`,
+$`k + 1` and $`k + 2` have contents with nonzero additive differences. -/
 private theorem seminormalAux_braid_apply (hQ : Q ≠ 0) {k : ℕ} (hk : k + 1 + 1 < μ.card)
     (φ : YoungTableau μ → K) {t : YoungTableau μ}
     (hxy : additiveContent Q (labelContent t ⟨k + 1, by omega⟩ - labelContent t ⟨k, by omega⟩) ≠ 0)
@@ -487,8 +501,8 @@ private theorem seminormalAux_braid_apply (hQ : Q ≠ 0) {k : ℕ} (hk : k + 1 +
     φ (relabel (labelSwap k hk₁) t) * seminormalOffDiag Q (y - x) * hB₁ -
     φ (relabel (labelSwap (k + 1) hk) t) * seminormalOffDiag Q (z - y) * hB₂
 
-/-- Multiplication by the additive content `[labelContent t i]_Q` at the tableau `t`, the
-expected action of the additive Jucys–Murphy element of strand `i`. -/
+/-- Multiplication by the additive content $`[\operatorname{labelContent}(t, i)]_Q` at the tableau
+$`t`, the expected action of the additive Jucys–Murphy element of strand {lean}`i`. -/
 private def contentMul (Q : K) (i : Fin μ.card) : Module.End K (YoungTableau μ → K) :=
   LinearMap.mulLeft K (fun t => additiveContent Q (labelContent t i))
 
@@ -496,9 +510,10 @@ private theorem contentMul_apply (Q : K) (i : Fin μ.card) (φ : YoungTableau μ
     (t : YoungTableau μ) : contentMul Q i φ t = additiveContent Q (labelContent t i) * φ t := by
   simp [contentMul]
 
-/-- The additive Jucys–Murphy recursion `Q L_(k+1) = g_k L_k g_k + g_k` on a tableau vector:
-conjugating multiplication by `[content k]_Q` with the seminormal operator of `g_k` and adding
-that operator gives `Q` times the multiplication by `[content (k + 1)]_Q`. -/
+/-- The additive Jucys–Murphy recursion $`Q L_{k+1} = g_k L_k g_k + g_k` on a tableau vector:
+conjugating multiplication by $`[\operatorname{content}(k)]_Q` with the seminormal operator of
+$`g_k` and adding that operator gives {lean}`Q` times the multiplication by
+$`[\operatorname{content}(k + 1)]_Q`. -/
 private theorem seminormalAux_contentMul_seminormalAux_apply (hQ : Q ≠ 0) (k : ℕ)
     (hk : k + 1 < μ.card) (φ : YoungTableau μ → K) {t : YoungTableau μ}
     (hd : additiveContent Q (axialDistance t k hk) ≠ 0) :
@@ -521,7 +536,7 @@ private theorem seminormalAux_contentMul_seminormalAux_apply (hQ : Q ≠ 0) (k :
 
 end Operators
 
-/-! ### The seminormal representation -/
+/-! # The seminormal representation -/
 
 section Representation
 
@@ -529,9 +544,9 @@ open Function.ExtendByZero
 
 variable {μ : YoungDiagram} {Q : K}
 
-/-- Under the hypothesis of `TauCeti.TypeAHeckeAlgebra.seminormalRep` on `Q`, the additive
-content of the difference of the contents of two labels of a standard tableau that differ by at
-most two is nonzero. -/
+/-- Under the hypothesis of {forward}`TauCeti.TypeAHeckeAlgebra.seminormalRep` on {lean}`Q`, the
+additive content of the difference of the contents of two labels of a standard tableau that differ
+by at most two is nonzero. -/
 theorem additiveContent_labelContent_sub_ne_zero (hQ : Q ≠ 0)
     (hμ : ∀ d : ℕ, 0 < d → d < μ.card → additiveContent Q d ≠ 0) (T : StandardYoungTableau μ)
     {a b : Fin μ.card} (hab : a < b) (hba : (b : ℕ) ≤ a + 2) :
@@ -544,8 +559,8 @@ theorem additiveContent_labelContent_sub_ne_zero (hQ : Q ≠ 0)
   rw [ne_eq, ← additiveContent_zero Q, additiveContent_inj hQ hμ hlt]
   exact hne
 
-/-- Under the hypothesis of `TauCeti.TypeAHeckeAlgebra.seminormalRep` on `Q`, the additive
-content of an axial distance of a standard tableau is nonzero. -/
+/-- Under the hypothesis of {forward}`TauCeti.TypeAHeckeAlgebra.seminormalRep` on {lean}`Q`, the
+additive content of an axial distance of a standard tableau is nonzero. -/
 theorem additiveContent_axialDistance_ne_zero (hQ : Q ≠ 0)
     (hμ : ∀ d : ℕ, 0 < d → d < μ.card → additiveContent Q d ≠ 0) (T : StandardYoungTableau μ)
     (k : ℕ) (hk : k + 1 < μ.card) : additiveContent Q (axialDistance T.toTableau k hk) ≠ 0 := by
@@ -553,9 +568,9 @@ theorem additiveContent_axialDistance_ne_zero (hQ : Q ≠ 0)
   exact additiveContent_labelContent_sub_ne_zero hQ hμ T (Fin.mk_lt_mk.mpr (Nat.lt_add_one k))
     (by simp only; omega)
 
-/-- The hypothesis of `TauCeti.TypeAHeckeAlgebra.seminormalRep` on `μ` carries over to every
-diagram `ν` with at most as many cells, such as the diagram obtained by removing a corner of
-`μ`. -/
+/-- The hypothesis of {forward}`TauCeti.TypeAHeckeAlgebra.seminormalRep` on {lean}`μ` carries over
+to every diagram {lean}`ν` with at most as many cells, such as the diagram obtained by removing a
+corner of {lean}`μ`. -/
 theorem additiveContent_ne_zero_of_card_le {ν : YoungDiagram} (hνμ : ν.card ≤ μ.card)
     (hμ : ∀ d : ℕ, 0 < d → d < μ.card → additiveContent Q d ≠ 0) :
     ∀ d : ℕ, 0 < d → d < ν.card → additiveContent Q d ≠ 0 :=
@@ -592,19 +607,20 @@ private theorem seminormalGen_comm (Q : K) {k l : ℕ} (hk : k + 1 < μ.card) (h
   rw [seminormalGen_apply, extendSYT_seminormalGen, seminormalGen_apply, extendSYT_seminormalGen]
   exact seminormalAux_comm_apply Q hk hl hkl _ _
 
-/-- **Hoefsmit's seminormal representation** of the Hecke algebra `H_n(q)`, `n = μ.card`, on the
-functions on the standard Young tableaux of shape `μ`. Let `Q = q ^ 2`, `g_i = q T_i`, and let
-`d` be the axial distance of the labels `i` and `i + 1` in a standard tableau `U`. The value of
-`g_i ψ` at `U` combines the values of `ψ` at `U` and at `U` with `i` and `i + 1` exchanged, by the
-coefficients `seminormalDiag Q d` and `seminormalOffDiag Q d`
-(`TauCeti.TypeAHeckeAlgebra.seminormalRep_T_apply`). Dually, `g_i` sends the vector of `U` to
-`seminormalDiag Q d` times itself plus `seminormalOffDiag Q (-d)` times the vector of the
-exchanged tableau (`TauCeti.TypeAHeckeAlgebra.seminormalRep_T_single_of_abs_ne_one`). The
-hypothesis that the additive contents `[d]_Q` with `0 < d < n` are nonzero makes every coefficient
-well defined. At `Q = 1` it says
-that the characteristic of `K` is zero or at least `n`; for `Q ≠ 1` it says that `Q` is not a
-root of unity of order less than `n`. It follows from the split-semisimplicity criterion
-`∏_(d=1)^n [d]_Q ≠ 0`. -/
+/-- *Hoefsmit's seminormal representation* of the Hecke algebra $`H_n(q)`, $`n` = {lean}`μ.card`, on
+the functions on the standard Young tableaux of shape {lean}`μ`. Let $`Q = q^2`, $`g_i = q T_i`, and
+let $`d` be the axial distance of the labels $`i` and $`i + 1` in a standard tableau $`U`. The value
+of $`g_i \psi` at $`U` combines the values of $`\psi` at $`U` and at $`U` with $`i` and $`i + 1`
+exchanged, by the coefficients $`\operatorname{seminormalDiag}(Q, d)` and
+$`\operatorname{seminormalOffDiag}(Q, d)`
+({forward}`TauCeti.TypeAHeckeAlgebra.seminormalRep_T_apply`). Dually, $`g_i` sends the vector of
+$`U` to {name}`TauCeti.TypeAHeckeAlgebra.seminormalDiag` at $`Q` and $`d` times itself plus
+{name}`TauCeti.TypeAHeckeAlgebra.seminormalOffDiag` at $`Q` and $`-d` times the vector of the
+exchanged tableau ({forward}`TauCeti.TypeAHeckeAlgebra.seminormalRep_T_single_of_abs_ne_one`). The
+hypothesis that the additive contents $`[d]_Q` with $`0 < d < n` are nonzero makes every coefficient
+well defined. At $`Q = 1` it says that the characteristic of {lean}`K` is zero or at least $`n`; for
+$`Q \ne 1` it says that $`Q` is not a root of unity of order less than $`n`. It follows from the
+split-semisimplicity criterion $`\prod_{d=1}^n [d]_Q \ne 0`. -/
 noncomputable def seminormalRep (q : Kˣ) (μ : YoungDiagram)
     (hμ : ∀ d : ℕ, 0 < d → d < μ.card → additiveContent ((q : K) ^ 2) d ≠ 0) :
     TypeAHeckeAlgebra K q μ.card →ₐ[K] Module.End K (StandardYoungTableau μ → K) :=
@@ -635,10 +651,10 @@ private theorem seminormalRep_T (i : Fin (μ.card - 1)) :
     seminormalRep q μ hμ (T q i) = (↑q⁻¹ : K) • seminormalGen ((q : K) ^ 2) i (by omega) :=
   lift_T _ _ _ _ i
 
-/-- **The seminormal action of a generator.** With `Q = q ^ 2` and `d` the axial distance of the
-labels `i` and `i + 1` in the standard tableau `U`, the value of `T_i ψ` at `U` combines the
-values of `ψ` at `U` and, when `|d| ≠ 1`, at the tableau `U.swap i _ h` with `i` and `i + 1`
-exchanged. -/
+/-- *The seminormal action of a generator.* With $`Q = q^2` and $`d` the axial distance of the
+labels {lean}`i` and $`i + 1` in the standard tableau {lean}`U`, the value of $`T_i \psi` at
+{lean}`U` combines the values of {lean}`ψ` at {lean}`U` and, when $`|d| \ne 1`, at the tableau
+$`\operatorname{swap}(U, i, h)` with {lean}`i` and $`i + 1` exchanged. -/
 theorem seminormalRep_T_apply (i : Fin (μ.card - 1)) (ψ : StandardYoungTableau μ → K)
     (U : StandardYoungTableau μ) :
     seminormalRep q μ hμ (T q i) ψ U = (↑q⁻¹ : K) *
@@ -653,10 +669,10 @@ theorem seminormalRep_T_apply (i : Fin (μ.card - 1)) (ψ : StandardYoungTableau
   · rw [← StandardYoungTableau.toTableau_swap U i (by omega) h,
       linearMap_apply_of_injective K StandardYoungTableau.toTableau_injective]
 
-/-- **The seminormal representation under the sign twist.** The seminormal representations at
-`q` and at `-q` have the same parameter `Q = q²`: the seminormal representation at `-q`,
-precomposed with the sign twist `TauCeti.TypeAHeckeAlgebra.negEquiv`, `T_i ↦ -T_i`, is the
-seminormal representation at `q`. -/
+/-- *The seminormal representation under the sign twist.* The seminormal representations at
+{lean}`q` and at $`-q` have the same parameter $`Q = q^2`: the seminormal representation at $`-q`,
+precomposed with the sign twist {name}`TauCeti.TypeAHeckeAlgebra.negEquiv`, $`T_i \mapsto -T_i`, is
+the seminormal representation at {lean}`q`. -/
 theorem seminormalRep_neg_negEquiv
     {hμ' : ∀ d : ℕ, 0 < d → d < μ.card → additiveContent (((-q : Kˣ) : K) ^ 2) d ≠ 0}
     (x : TypeAHeckeAlgebra K q μ.card) :
@@ -667,9 +683,9 @@ theorem seminormalRep_neg_negEquiv
     simp [seminormalRep_T]
   exact AlgHom.congr_fun h x
 
-/-- **The seminormal form on a basis vector**, when the labels `i` and `i + 1` of `U` do not lie
-next to each other in a row or a column: `T_i` sends the vector of `U` to a combination of the
-vectors of `U` and of `U` with `i` and `i + 1` exchanged. -/
+/-- *The seminormal form on a basis vector*, when the labels {lean}`i` and $`i + 1` of {lean}`U` do
+not lie next to each other in a row or a column: $`T_i` sends the vector of {lean}`U` to a
+combination of the vectors of {lean}`U` and of {lean}`U` with {lean}`i` and $`i + 1` exchanged. -/
 theorem seminormalRep_T_single_of_abs_ne_one (i : Fin (μ.card - 1)) (U : StandardYoungTableau μ)
     (h : |axialDistance U.toTableau i (by omega)| ≠ 1) :
     seminormalRep q μ hμ (T q i) (Pi.single U 1) =
@@ -700,9 +716,9 @@ theorem seminormalRep_T_single_of_abs_ne_one (i : Fin (μ.card - 1)) (U : Standa
       subst hVU
       exact hV' (StandardYoungTableau.swap_swap _ _ _ _ _).symm
 
-/-- **The seminormal form on a basis vector**, when the labels `i` and `i + 1` of `U` lie next to
-each other in a row (axial distance `1`, where `T_i` acts by `q`) or in a column (axial distance
-`-1`, where `T_i` acts by `-q⁻¹`). -/
+/-- *The seminormal form on a basis vector*, when the labels {lean}`i` and $`i + 1` of {lean}`U` lie
+next to each other in a row (axial distance $`1`, where $`T_i` acts by {lean}`q`) or in a column
+(axial distance $`-1`, where $`T_i` acts by $`-q^{-1}`). -/
 theorem seminormalRep_T_single_of_abs_eq_one (i : Fin (μ.card - 1)) (U : StandardYoungTableau μ)
     (h : |axialDistance U.toTableau i (by omega)| = 1) :
     seminormalRep q μ hμ (T q i) (Pi.single U 1) =
@@ -724,8 +740,9 @@ theorem seminormalRep_T_single_of_abs_eq_one (i : Fin (μ.card - 1)) (U : Standa
       rw [StandardYoungTableau.axialDistance_swap, abs_neg] at h
       exact h' h
 
-/-- If the labels `i` and `i + 1` lie in the same row of a standard tableau `U`, then `T_i` acts
-on the vector of `U` in the seminormal representation by the eigenvalue `q`. -/
+/-- If the labels {lean}`i` and $`i + 1` lie in the same row of a standard tableau {lean}`U`, then
+$`T_i` acts on the vector of {lean}`U` in the seminormal representation by the eigenvalue {lean}`q`.
+-/
 theorem seminormalRep_T_single_of_mem_levelParabolicSet_rowIndex (U : StandardYoungTableau μ)
     {i : Fin (μ.card - 1)} (hi : i ∈ levelParabolicSet (rowIndex U.toTableau)) :
     seminormalRep q μ hμ (T q i) (Pi.single U 1) = (q : K) • Pi.single U 1 := by
@@ -736,8 +753,9 @@ theorem seminormalRep_T_single_of_mem_levelParabolicSet_rowIndex (U : StandardYo
   congr 1
   field_simp
 
-/-- If the labels `i` and `i + 1` lie in the same column of a standard tableau `U`, then `T_i`
-acts on the vector of `U` in the seminormal representation by the eigenvalue `-q⁻¹`. -/
+/-- If the labels {lean}`i` and $`i + 1` lie in the same column of a standard tableau {lean}`U`,
+then $`T_i` acts on the vector of {lean}`U` in the seminormal representation by the eigenvalue
+$`-q^{-1}`. -/
 theorem seminormalRep_T_single_of_mem_levelParabolicSet_colIndex (U : StandardYoungTableau μ)
     {i : Fin (μ.card - 1)} (hi : i ∈ levelParabolicSet (colIndex U.toTableau)) :
     seminormalRep q μ hμ (T q i) (Pi.single U 1) = (-(↑q⁻¹ : K)) • Pi.single U 1 := by
@@ -747,7 +765,7 @@ theorem seminormalRep_T_single_of_mem_levelParabolicSet_colIndex (U : StandardYo
     seminormalDiag_neg_one (pow_ne_zero 2 q.ne_zero), mul_neg_one]
 
 /-- The additive Jucys–Murphy elements act on extensions by zero of tableau functions by the
-content multiplications; the induction behind `seminormalRep_additiveJucysMurphy_apply`. -/
+content multiplications; the induction behind {forward}`seminormalRep_additiveJucysMurphy_apply`. -/
 private theorem extendSYT_seminormalRep_additiveJucysMurphy (k : ℕ) (hk : k < μ.card)
     (ψ : StandardYoungTableau μ → K) :
     extendSYT K (seminormalRep q μ hμ (additiveJucysMurphy q ⟨k, hk⟩) ψ) =
@@ -781,11 +799,12 @@ private theorem extendSYT_seminormalRep_additiveJucysMurphy (k : ℕ) (hk : k < 
     · rw [contentMul_apply, linearMap_apply_of_notMem_range K _ hu,
         linearMap_apply_of_notMem_range K _ hu, mul_zero]
 
-/-- **The additive Jucys–Murphy eigenvalues of the seminormal basis.** The additive Jucys–Murphy
-element `L_i` acts on a function on the standard tableaux by multiplying its value at `U` by the
-additive content `[content i]_Q`, with `Q = q ^ 2` and `content i = column - row` of the cell
-carrying the label `i` in `U`. Unlike the normalized eigenvalues, these distinguish the tableaux
-also at `Q = 1`. -/
+/-- *The additive Jucys–Murphy eigenvalues of the seminormal basis.* The additive Jucys–Murphy
+element $`L_i` acts on a function on the standard tableaux by multiplying its value at {lean}`U` by
+the additive content $`[\operatorname{content}(i)]_Q`, with $`Q = q^2` and
+$`\operatorname{content}(i) = \operatorname{column} - \operatorname{row}` of the cell carrying the
+label {lean}`i` in {lean}`U`. Unlike the normalized eigenvalues, these distinguish the tableaux also
+at $`Q = 1`. -/
 theorem seminormalRep_additiveJucysMurphy_apply (i : Fin μ.card)
     (ψ : StandardYoungTableau μ → K) (U : StandardYoungTableau μ) :
     seminormalRep q μ hμ (additiveJucysMurphy q i) ψ U =
@@ -795,8 +814,8 @@ theorem seminormalRep_additiveJucysMurphy_apply (i : Fin μ.card)
   rwa [linearMap_apply_of_injective K StandardYoungTableau.toTableau_injective, contentMul_apply,
     linearMap_apply_of_injective K StandardYoungTableau.toTableau_injective] at h
 
-/-- The vector of a standard tableau `U` is an eigenvector of the additive Jucys–Murphy element
-`L_i`, of eigenvalue `[content i]_Q`. -/
+/-- The vector of a standard tableau {lean}`U` is an eigenvector of the additive Jucys–Murphy
+element $`L_i`, of eigenvalue $`[\operatorname{content}(i)]_Q`. -/
 theorem seminormalRep_additiveJucysMurphy_single (i : Fin μ.card) (U : StandardYoungTableau μ) :
     seminormalRep q μ hμ (additiveJucysMurphy q i) (Pi.single U 1) =
       additiveContent ((q : K) ^ 2) (labelContent U.toTableau i) • Pi.single U 1 := by
@@ -807,10 +826,11 @@ theorem seminormalRep_additiveJucysMurphy_single (i : Fin μ.card) (U : Standard
     rfl
   · rw [Pi.single_eq_of_ne hV, mul_zero, mul_zero]
 
-/-- **The Jucys–Murphy eigenvalues of the seminormal basis.** The normalized Jucys–Murphy
-element `J_i = 1 + (Q - 1) L_i` acts on a function on the standard tableaux by multiplying its
-value at `U` by `Q ^ content i`, with `Q = q ^ 2` and `content i = column - row` of the cell
-carrying the label `i` in `U`. -/
+/-- *The Jucys–Murphy eigenvalues of the seminormal basis.* The normalized Jucys–Murphy element
+$`J_i = 1 + (Q - 1) L_i` acts on a function on the standard tableaux by multiplying its value at
+{lean}`U` by $`Q^{\operatorname{content}(i)}`, with $`Q = q^2` and
+$`\operatorname{content}(i) = \operatorname{column} - \operatorname{row}` of the cell carrying the
+label {lean}`i` in {lean}`U`. -/
 theorem seminormalRep_jucysMurphy_apply (i : Fin μ.card) (ψ : StandardYoungTableau μ → K)
     (U : StandardYoungTableau μ) :
     seminormalRep q μ hμ (jucysMurphy q i) ψ U =
@@ -821,8 +841,8 @@ theorem seminormalRep_jucysMurphy_apply (i : Fin μ.card) (ψ : StandardYoungTab
     seminormalRep_additiveJucysMurphy_apply, smul_eq_mul]
   linear_combination ψ U * h
 
-/-- The vector of a standard tableau `U` is an eigenvector of the Jucys–Murphy element `J_i`,
-of eigenvalue `Q ^ content i`. -/
+/-- The vector of a standard tableau {lean}`U` is an eigenvector of the Jucys–Murphy element $`J_i`,
+of eigenvalue $`Q^{\operatorname{content}(i)}`. -/
 theorem seminormalRep_jucysMurphy_single (i : Fin μ.card) (U : StandardYoungTableau μ) :
     seminormalRep q μ hμ (jucysMurphy q i) (Pi.single U 1) =
       (((q : K) ^ 2) ^ labelContent U.toTableau i) • Pi.single U 1 := by

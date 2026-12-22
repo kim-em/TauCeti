@@ -16,8 +16,8 @@ set_option doc.verso true
 
 /-! # Polynomial Rolle and mean value
 
-{forward}`TauCeti.PolynomialRolle` for $`R` states that equal polynomial values at distinct endpoints give an
-interior root of the formal derivative. From this explicit hypothesis,
+{forward}`TauCeti.PolynomialRolle` for $`R` states that equal polynomial values at distinct
+endpoints give an interior root of the formal derivative. From this explicit hypothesis,
 {forward (full := TauCeti.PolynomialRolle.exists_eval_sub_eq_derivative_eval_mul)}`PolynomialRolle.exists_eval_sub_eq_derivative_eval_mul`
 derives polynomial mean value; over an ordered field,
 {forward (full := TauCeti.PolynomialRolle.monotoneOn)}`PolynomialRolle.monotoneOn`,
@@ -42,12 +42,15 @@ differentiable functions. Consequently the derivatives of a split polynomial spl
 ({forward (full := TauCeti.PolynomialRolle.splits_derivative)}`PolynomialRolle.splits_derivative`,
 {forward (full := TauCeti.PolynomialRolle.splits_iterate_derivative)}`PolynomialRolle.splits_iterate_derivative`).
 
-{module -checked}`TauCeti.FieldTheory.RealClosure.AbstractRolle` supplies this hypothesis from
-real closedness as {name (scope := "TauCeti.FieldTheory.RealClosure.AbstractRolle")}`TauCeti.RealClosure.polynomialRolle_of_isRealClosed`, and exports direct
-{name}`Polynomial` versions of the mean value and monotonicity results for real closed ordered
-fields. Over a real closed field, the root counts are applied as, for instance,
-{forward}`TauCeti.PolynomialRolle.card_roots_le_derivative` applied to {name (scope := "TauCeti.FieldTheory.RealClosure.AbstractRolle")}`TauCeti.RealClosure.polynomialRolle_of_isRealClosed`. The `IsRealClosed ℝ` instance
-specializes those statements to the real numbers.
+{module -checked}`TauCeti.FieldTheory.RealClosure.AbstractRolle` supplies this hypothesis from real
+closedness as
+{name (scope := "TauCeti.FieldTheory.RealClosure.AbstractRolle")}`TauCeti.RealClosure.polynomialRolle_of_isRealClosed`,
+and exports direct {name}`Polynomial` versions of the mean value and monotonicity results for real
+closed ordered fields. Over a real closed field, the root counts are applied as, for instance,
+{forward}`TauCeti.PolynomialRolle.card_roots_le_derivative` applied to
+{name (scope := "TauCeti.FieldTheory.RealClosure.AbstractRolle")}`TauCeti.RealClosure.polynomialRolle_of_isRealClosed`.
+The {name (scope := "Mathlib.FieldTheory.IsRealClosed.Basic")}`IsRealClosed` instance on
+$`\mathbb{R}` specializes those statements to the real numbers.
 -/
 
 public section

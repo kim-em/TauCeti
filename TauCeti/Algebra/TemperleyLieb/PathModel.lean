@@ -15,109 +15,116 @@ public import Mathlib.Combinatorics.SimpleGraph.Finite
 public import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Algebra.BigOperators.Field
 import TauCeti.Data.Fintype.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Path models of the Temperley–Lieb algebras
 
-Let `G` be a finite simple graph with a base vertex `v₀`, and let `r` be a weighting of its
-vertices by nonzero scalars whose squares satisfy the adjacency eigenvector equation with
-eigenvalue `δ`: the squared weights of the neighbours of `v` add up to `δ * r v ^ 2`. When this
-holds at every vertex, this file builds a representation of the Temperley–Lieb tower with loop
-value `δ` on walks in `G` starting at `v₀`, together with a Markov trace, and proves that the trace
-is positive when the weights are self-adjoint. More generally, on `n` strands the generator
-relations and Markov trace axioms up to `n` strands only inspect the eigenvector equation at
-endpoints of walks from `v₀` of fewer than `n` steps
-(`TauCeti.TemperleyLieb.IsPathEigenvectorUpTo`). Combined with bounded uniqueness
-(`TauCeti.TemperleyLieb.IsMarkovTraceUpTo.unique`), this proves positivity on `n` strands of every
-global Markov trace whenever a finite graph carries positive weights satisfying the recurrence up to
-depth `n`—even at loop parameters where no finite graph carries a global positive eigenvector; see
-`TauCeti.Algebra.TemperleyLieb.Positivity`.
+Let $`G` be a finite simple graph with a base vertex $`v_0`, and let $`r` be a weighting of its
+vertices by nonzero scalars whose squares satisfy the adjacency eigenvector equation with eigenvalue
+$`\delta`: the squared weights of the neighbours of $`v` add up to $`\delta \cdot r(v)^2`. When this
+holds at every vertex, this file builds a representation of the Temperley–Lieb tower with loop value
+$`\delta` on walks in $`G` starting at $`v_0`, together with a Markov trace, and proves that the
+trace is positive when the weights are self-adjoint. More generally, on $`n` strands the generator
+relations and Markov trace axioms up to $`n` strands only inspect the eigenvector equation at
+endpoints of walks from $`v_0` of fewer than $`n` steps
+({forward}`TauCeti.TemperleyLieb.IsPathEigenvectorUpTo`). Combined with bounded uniqueness
+({name}`TauCeti.TemperleyLieb.IsMarkovTraceUpTo.unique`), this proves positivity on $`n` strands of
+every global Markov trace whenever a finite graph carries positive weights satisfying the recurrence
+up to depth $`n`—even at loop parameters where no finite graph carries a global positive
+eigenvector; see {module -checked}`TauCeti.Algebra.TemperleyLieb.Positivity`.
 
 The bounded eigenvector equation makes sense on any locally finite graph. The generic
-generator `TauCeti.TemperleyLieb.walkGenerator` works with an arbitrary index type `W` of
+generator {forward}`TauCeti.TemperleyLieb.walkGenerator` works with an arbitrary index type $`W` of
 vertex sequences, which may start at different vertices. The representations and traces work
 over semifields. Only the comparison with the trace radical requires a field.
 
-For finite `W`, the zigzag and commutation relations require no local finiteness of `G`.
+For finite $`W`, the zigzag and commutation relations require no local finiteness of $`G`.
 On a locally finite graph, the quadratic relation
-(`TauCeti.TemperleyLieb.walkGenerator_mul_self`) allows zero vertex weights.
+({forward}`TauCeti.TemperleyLieb.walkGenerator_mul_self`) allows zero vertex weights.
 
-The algebra on `n` strands acts on functions of vertex sequences `s : Fin (n + 1) → V`, among
-which the walks from `v₀` (`SimpleGraph.IsWalkFrom`) are the states of the model. The
-generator `e i` acts on the vertex at position `b = i + 1`, between the positions `a = i` and
-`c = i + 2`: on a walk `s` with `s a = s c` it is the rank-one matrix
-`(r (s a) ^ 2)⁻¹ • w wᵀ` on the vertex at `b`, where `w` is the vector of weights `r x` of the
-neighbours `x` of `s a`, and it vanishes on the other rows
-(`TauCeti.TemperleyLieb.pathGenerator`). Since `a < n`, `s a` is the endpoint of a prefix walk of
-fewer than `n` steps, so the quadratic relation is the bounded eigenvector equation
-`wᵀ w = δ * r (s a) ^ 2`; the zigzag relations hold because the walk returns to the vertex it
-left; and generators at distant positions move independent vertices. Every generator preserves
-the walks and their endpoints, and on rows of walks adding a straight strand acts as
-`Matrix.extendLast`.
+The algebra on $`n` strands acts on functions of vertex sequences
+$`s : \operatorname{Fin}(n + 1) \to V`, among which the walks from $`v_0`
+({name}`SimpleGraph.IsWalkFrom`) are the states of the model. The generator $`e(i)` acts on the
+vertex at position $`b = i + 1`, between the positions $`a = i` and $`c = i + 2`: on a walk $`s`
+with $`s(a) = s(c)` it is the rank-one matrix $`(r (s a)^2)^{-1} \cdot w w^T` on the vertex at $`b`,
+where $`w` is the vector of weights $`r(x)` of the neighbours $`x` of $`s(a)`, and it vanishes on
+the other rows ({forward}`TauCeti.TemperleyLieb.pathGenerator`). Since $`a < n`, $`s(a)` is the
+endpoint of a prefix walk of fewer than $`n` steps, so the quadratic relation is the bounded
+eigenvector equation $`w^T w = \delta \cdot r(s(a))^2`; the zigzag relations hold because the walk
+returns to the vertex it left; and generators at distant positions move independent vertices. Every
+generator preserves the walks and their endpoints, and on rows of walks adding a straight strand
+acts as {name}`Matrix.extendLast`.
 
-The trace (`TauCeti.TemperleyLieb.pathTrace`) is the matrix trace weighted by
-`(r v / r v₀) ^ 2` on the walks ending at `v`. Extending walks of fewer than `n` steps by one step
-multiplies the total weight by `δ`, which gives the normalization and the strand inclusion
-compatibility up to `n` strands; capping the last step with the previous one forces the walk to
+The trace ({forward}`TauCeti.TemperleyLieb.pathTrace`) is the matrix trace weighted by
+$`(r v / r v_0)^2` on the walks ending at $`v`. Extending walks of fewer than $`n` steps by one step
+multiplies the total weight by $`\delta`, which gives the normalization and the strand inclusion
+compatibility up to $`n` strands; capping the last step with the previous one forces the walk to
 return to its penultimate vertex, which gives the Markov property. For self-adjoint weights the
 generator matrices are self-adjoint, so the representation carries the analytic adjoint to the
-conjugate transpose, and the trace of `x⋆ * x` is a sum of absolute squares with nonnegative
-weights.
+conjugate transpose, and the trace of $`x^\star \cdot x` is a sum of absolute squares with
+nonnegative weights.
 
 The functions supported on the walks form an invariant subspace, and the restriction of the
-representation to it (`TauCeti.TemperleyLieb.walkRep`) carries the trace as a weighted matrix trace
-whose weights `(r v / r v₀) ^ 2` are nonzero. For self-adjoint weights the image of this
-restriction is closed under the conjugate transpose, and over an ordered star field the weighted
-trace is faithful on squares: the trace of `x * y`, for `y` acting by the conjugate transpose of
-`walkRep x`, vanishes only when `walkRep x` does. So the kernel of the representation on walks is
-exactly the trace radical; by `Ideal.kerLiftAlg`, the quotient of the Temperley–Lieb algebra by the
-trace radical of the Markov trace is then isomorphic to the image of the path representation on
-walks.
+representation to it ({forward}`TauCeti.TemperleyLieb.walkRep`) carries the trace as a weighted
+matrix trace whose weights $`(r v / r v_0)^2` are nonzero. For self-adjoint weights the image of
+this restriction is closed under the conjugate transpose, and over an ordered star field the
+weighted trace is faithful on squares: the trace of $`x \cdot y`, for $`y` acting by the conjugate
+transpose of {forward}`TauCeti.TemperleyLieb.walkRep` applied to $`x`, vanishes only when
+{forward}`TauCeti.TemperleyLieb.walkRep` applied to $`x` does. So the kernel of the representation
+on walks is exactly the trace radical; by {name}`Ideal.kerLiftAlg`, the quotient of the
+Temperley–Lieb algebra by the trace radical of the Markov trace is then isomorphic to the image of
+the path representation on walks.
 
 ## Main definitions
 
-* `TauCeti.TemperleyLieb.IsPathEigenvectorUpTo`: the squared weights satisfy the adjacency
-  eigenvector equation with eigenvalue `δ` at endpoints of walks from `v₀` of fewer than `n` steps.
-* `TauCeti.TemperleyLieb.pathGenerator`: the matrix of a generator in the path model.
-* `TauCeti.TemperleyLieb.pathRep`: the path representation of the Temperley–Lieb algebra.
-* `TauCeti.TemperleyLieb.pathWeight`: the weight of a vertex sequence in the trace.
-* `TauCeti.TemperleyLieb.pathTrace`: the trace of the path model.
-* `TauCeti.TemperleyLieb.walkRep`: the path representation restricted to the walks from `v₀`.
+* {forward}`TauCeti.TemperleyLieb.IsPathEigenvectorUpTo`: the squared weights satisfy the adjacency
+  eigenvector equation with eigenvalue $`\delta` at endpoints of walks from $`v_0` of fewer than
+  $`n` steps.
+* {forward}`TauCeti.TemperleyLieb.pathGenerator`: the matrix of a generator in the path model.
+* {forward}`TauCeti.TemperleyLieb.pathRep`: the path representation of the Temperley–Lieb algebra.
+* {forward}`TauCeti.TemperleyLieb.pathWeight`: the weight of a vertex sequence in the trace.
+* {forward}`TauCeti.TemperleyLieb.pathTrace`: the trace of the path model.
+* {forward}`TauCeti.TemperleyLieb.walkRep`: the path representation restricted to the walks from
+  $`v_0`.
 
 ## Main results
 
-* `TauCeti.TemperleyLieb.pathRep_apply_eq_zero`: the path representation preserves walks and
-  their endpoints.
-* `TauCeti.TemperleyLieb.pathRep_strandIncl_apply`: on rows of walks, adding a straight strand
-  acts by `Matrix.extendLast`.
-* `TauCeti.TemperleyLieb.isMarkovTraceUpTo_pathTrace`,
-  `TauCeti.TemperleyLieb.isMarkovTrace_pathTrace`: the trace of the path model is a Markov trace up
-  to `n` strands (and on the full tower under a global eigenvector).
-* `TauCeti.TemperleyLieb.pathRep_star`: for self-adjoint weights, the path representation carries
-  the analytic adjoint to the conjugate transpose.
-* `TauCeti.TemperleyLieb.pathTrace_star_mul_self_nonneg`: for self-adjoint weights, the trace of
-  `x⋆ * x` is nonnegative.
-* `TauCeti.TemperleyLieb.IsMarkovTrace.map_star_mul_self_nonneg_of_isPathEigenvectorUpTo`,
-  `TauCeti.TemperleyLieb.IsMarkovTrace.map_star_mul_self_nonneg_of_graph`: positivity of every
-  Markov trace on `n` strands from a bounded-depth or global path model.
-* `TauCeti.TemperleyLieb.walkRep_strandIncl_apply`,
-  `TauCeti.TemperleyLieb.walkRep_e_last_apply_snoc_snoc`: on walks, adding a strand extends walks
-  by one step, and the last generator mixes the penultimate vertex of walks turning back.
-* `TauCeti.TemperleyLieb.conjTranspose_mem_range_walkRep`: for self-adjoint weights, the image of
-  the path representation on walks is closed under the conjugate transpose.
-* `TauCeti.TemperleyLieb.ker_walkRep`, `TauCeti.TemperleyLieb.IsMarkovTrace.ker_walkRep`: for
-  nonzero self-adjoint weights over an ordered star field, the kernel of the path representation
-  on walks is the trace radical, of the path-model trace and hence of every Markov trace.
+* {forward}`TauCeti.TemperleyLieb.pathRep_apply_eq_zero`: the path representation preserves walks
+  and their endpoints.
+* {forward}`TauCeti.TemperleyLieb.pathRep_strandIncl_apply`: on rows of walks, adding a straight
+  strand acts by {name}`Matrix.extendLast`.
+* {forward}`TauCeti.TemperleyLieb.isMarkovTraceUpTo_pathTrace`,
+  {forward}`TauCeti.TemperleyLieb.isMarkovTrace_pathTrace`: the trace of the path model is a Markov
+  trace up to $`n` strands (and on the full tower under a global eigenvector).
+* {forward}`TauCeti.TemperleyLieb.pathRep_star`: for self-adjoint weights, the path representation
+  carries the analytic adjoint to the conjugate transpose.
+* {forward}`TauCeti.TemperleyLieb.pathTrace_star_mul_self_nonneg`: for self-adjoint weights, the
+  trace of $`x^\star \cdot x` is nonnegative.
+* {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.map_star_mul_self_nonneg_of_isPathEigenvectorUpTo`,
+  {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.map_star_mul_self_nonneg_of_graph`: positivity of
+  every Markov trace on $`n` strands from a bounded-depth or global path model.
+* {forward}`TauCeti.TemperleyLieb.walkRep_strandIncl_apply`,
+  {forward}`TauCeti.TemperleyLieb.walkRep_e_last_apply_snoc_snoc`: on walks, adding a strand extends
+  walks by one step, and the last generator mixes the penultimate vertex of walks turning back.
+* {forward}`TauCeti.TemperleyLieb.conjTranspose_mem_range_walkRep`: for self-adjoint weights, the
+  image of the path representation on walks is closed under the conjugate transpose.
+* {forward}`TauCeti.TemperleyLieb.ker_walkRep`,
+  {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.ker_walkRep`: for nonzero self-adjoint weights over
+  an ordered star field, the kernel of the path representation on walks is the trace radical, of the
+  path-model trace and hence of every Markov trace.
 
 ## References
 
-* V. F. R. Jones, *Index for subfactors*, Invent. Math. 72 (1983), 1–25.
-* F. M. Goodman, P. de la Harpe and V. F. R. Jones, *Coxeter graphs and towers of algebras*,
+* V. F. R. Jones, _Index for subfactors_, Invent. Math. 72 (1983), 1–25.
+* F. M. Goodman, P. de la Harpe and V. F. R. Jones, _Coxeter graphs and towers of algebras_,
   MSRI Publications 14, Springer, 1989 (path algebras of graphs and their Temperley–Lieb
   representations).
-* H. Wenzl, *Hecke algebras of type `A_n` and subfactors*, Invent. Math. 92 (1988), 349–383.
-* D. Penneys, *Unitary Quantum Symmetries Lite*, Part I, Chapter 4, §§4.4–4.5 (the tree basis
-  and the paths on `A_(m-1)`).
+* H. Wenzl, _Hecke algebras of type $`A_n` and subfactors_, Invent. Math. 92 (1988), 349–383.
+* D. Penneys, _Unitary Quantum Symmetries Lite_, Part I, Chapter 4, §§4.4–4.5 (the tree basis
+  and the paths on $`A_{m-1}`).
 -/
 
 public section
@@ -132,47 +139,48 @@ section EigenvectorUpTo
 variable {K : Type*} [Semiring K] {V : Type*} (G : SimpleGraph V) [G.LocallyFinite]
   (v₀ : V) (r : V → K)
 
-/-- The squares of `r` satisfy the adjacency eigenvector equation with eigenvalue `δ` at the
-endpoints of all walks in `G` from `v₀` with fewer than `n` steps. -/
+/-- The squares of {lean}`r` satisfy the adjacency eigenvector equation with eigenvalue {lean}`δ` at
+the endpoints of all walks in {lean}`G` from {lean}`v₀` with fewer than {lean}`n` steps. -/
 def IsPathEigenvectorUpTo (δ : K) (n : ℕ) : Prop :=
   ∀ ⦃m : ℕ⦄, m < n → ∀ ⦃s : Fin (m + 1) → V⦄, G.IsWalkFrom v₀ s →
     ∑ u ∈ G.neighborFinset (s (Fin.last m)), r u ^ 2 = δ * r (s (Fin.last m)) ^ 2
 
 variable {G v₀ r}
 
-/-- Unfolded characterization of `IsPathEigenvectorUpTo`. -/
+/-- Unfolded characterization of {name}`IsPathEigenvectorUpTo`. -/
 theorem isPathEigenvectorUpTo_iff {δ : K} {n : ℕ} :
     IsPathEigenvectorUpTo G v₀ r δ n ↔
       ∀ ⦃m : ℕ⦄, m < n → ∀ ⦃s : Fin (m + 1) → V⦄, G.IsWalkFrom v₀ s →
         ∑ u ∈ G.neighborFinset (s (Fin.last m)), r u ^ 2 = δ * r (s (Fin.last m)) ^ 2 :=
   (Iff.rfl)
 
-/-- On zero strands there are no walks of fewer than `0` steps, so `IsPathEigenvectorUpTo` holds
-vacuously. -/
+/-- On zero strands there are no walks of fewer than $`0` steps, so {name}`IsPathEigenvectorUpTo`
+holds vacuously. -/
 @[simp]
 theorem isPathEigenvectorUpTo_zero (δ : K) : IsPathEigenvectorUpTo G v₀ r δ 0 :=
   fun _ hm ↦ absurd hm (Nat.not_lt_zero _)
 
-/-- Monotonicity of `IsPathEigenvectorUpTo` in the step bound. -/
+/-- Monotonicity of {name}`IsPathEigenvectorUpTo` in the step bound. -/
 theorem IsPathEigenvectorUpTo.mono {δ : K} {m n : ℕ} (hδ : IsPathEigenvectorUpTo G v₀ r δ n)
     (hmn : m ≤ n) : IsPathEigenvectorUpTo G v₀ r δ m :=
   fun _ hk _ hs ↦ hδ (hk.trans_le hmn) hs
 
-/-- A global adjacency eigenvector satisfies `IsPathEigenvectorUpTo` at every depth `n`. -/
+/-- A global adjacency eigenvector satisfies {name}`IsPathEigenvectorUpTo` at every depth {lean}`n`.
+-/
 theorem IsPathEigenvectorUpTo.of_forall {δ : K}
     (hδ : ∀ v, ∑ u ∈ G.neighborFinset v, r u ^ 2 = δ * r v ^ 2) (n : ℕ) :
     IsPathEigenvectorUpTo G v₀ r δ n :=
   fun _ _ _ _ ↦ hδ _
 
-/-- Applying a ring homomorphism preserves `IsPathEigenvectorUpTo`. -/
+/-- Applying a ring homomorphism preserves {name}`IsPathEigenvectorUpTo`. -/
 theorem IsPathEigenvectorUpTo.map {L : Type*} [Semiring L] (f : K →+* L) {δ : K} {n : ℕ}
     (hδ : IsPathEigenvectorUpTo G v₀ r δ n) :
     IsPathEigenvectorUpTo G v₀ (f ∘ r) (f δ) n := by
   intro m hm s hs
   simpa [Function.comp_def, map_sum, map_pow, map_mul] using congrArg f (hδ hm hs)
 
-/-- At any position `a` strictly before the end of an `m`-step walk from `v₀`, the bounded
-eigenvector hypothesis up to `m` gives the neighbour-square sum at `s a`. -/
+/-- At any position {lean}`a` strictly before the end of an {lean}`m`-step walk from {lean}`v₀`, the
+bounded eigenvector hypothesis up to {lean}`m` gives the neighbour-square sum at {lean}`s a`. -/
 theorem IsPathEigenvectorUpTo.apply_of_lt {δ : K} {m : ℕ}
     (hδ : IsPathEigenvectorUpTo G v₀ r δ m) {s : Fin (m + 1) → V} (hs : G.IsWalkFrom v₀ s)
     {a : Fin (m + 1)} (ha : a.val < m) :
@@ -192,8 +200,8 @@ section Entries
 
 variable [Zero K] [Mul K] [Div K] [Pow K ℕ]
 
-/-- Generic Temperley–Lieb generator matrix on a walk-indexed type `W` equipped with a
-map `toFun : W → Fin (m + 1) → V` and a validity predicate `valid : W → Prop`. -/
+/-- Generic Temperley–Lieb generator matrix on a walk-indexed type {lean}`W` equipped with a
+map {lean}`toFun : W → Fin (m + 1) → V` and a validity predicate {lean}`valid : W → Prop`. -/
 def walkGenerator (toFun : W → Fin (m + 1) → V) (valid : W → Prop)
     [DecidablePred valid] (a b c : Fin (m + 1)) : Matrix W W K :=
   Matrix.of fun s t ↦
@@ -202,7 +210,7 @@ def walkGenerator (toFun : W → Fin (m + 1) → V) (valid : W → Prop)
       r (toFun s b) * r (toFun t b) / r (toFun s a) ^ 2
     else 0
 
-/-- Entrywise evaluation of `walkGenerator`. -/
+/-- Entrywise evaluation of {name}`walkGenerator`. -/
 theorem walkGenerator_apply (toFun : W → Fin (m + 1) → V)
     (valid : W → Prop) [DecidablePred valid] (a b c : Fin (m + 1)) (s t : W) :
     walkGenerator G r toFun valid a b c s t =
@@ -213,7 +221,8 @@ theorem walkGenerator_apply (toFun : W → Fin (m + 1) → V)
 
 variable {G r}
 
-/-- Evaluating `walkGenerator` at a walk `s'` whose position `b` has been updated to `x`. -/
+/-- Evaluating {name}`walkGenerator` at a walk {lean}`s'` whose position {lean}`b` has been updated
+to {lean}`x`. -/
 theorem walkGenerator_update_apply (toFun : W → Fin (m + 1) → V)
     (valid : W → Prop) [DecidablePred valid] {a b c : Fin (m + 1)}
     (hab : a ≠ b) (hcb : c ≠ b)
@@ -229,8 +238,8 @@ end Entries
 
 variable {G r}
 
-/-- For self-adjoint weights, the generator is Hermitian if valid returning sequences
-have adjacent vertices at `a` and `b`, and moving the vertex at `b` preserves validity. -/
+/-- For self-adjoint weights, the generator is Hermitian if valid returning sequences have adjacent
+vertices at {lean}`a` and {lean}`b`, and moving the vertex at {lean}`b` preserves validity. -/
 theorem conjTranspose_walkGenerator [Semifield K] [StarRing K] (hrs : ∀ v, IsSelfAdjoint (r v))
     (toFun : W → Fin (m + 1) → V) (valid : W → Prop) [DecidablePred valid]
     {a b c : Fin (m + 1)}
@@ -264,8 +273,8 @@ variable [Fintype W] (toFun : W → Fin (m + 1) → V)
 
 include hinj
 
-/-- Left multiplication by `walkGenerator` sums over neighbours `x` of `toFun s a` via `upd`
-when `valid s` and `toFun s a = toFun s c`, and vanishes otherwise. -/
+/-- Left multiplication by {name}`walkGenerator` sums over neighbours $`x` of {lean}`toFun s a` via
+{lean}`upd` when {lean}`valid s` and {lean}`toFun s a = toFun s c`, and vanishes otherwise. -/
 theorem walkGenerator_mul_apply [Semiring K] [Div K] [G.LocallyFinite]
     {a b c : Fin (m + 1)}
     (upd : ∀ (s : W), valid s → toFun s a = toFun s c → ∀ (x : V), G.Adj (toFun s a) x → W)
@@ -296,7 +305,7 @@ theorem walkGenerator_mul_apply [Semiring K] [Div K] [G.LocallyFinite]
   · exact Finset.sum_eq_zero fun _ _ ↦ by
       rw [walkGenerator_apply, ite_eq_right fun ⟨h1, h2, _⟩ ↦ hs ⟨h1, h2⟩, zero_mul]
 
-/-- The quadratic relation `e ^ 2 = δ • e` holds even when some vertex weights vanish. -/
+/-- The quadratic relation $`e^2 = \delta \cdot e` holds even when some vertex weights vanish. -/
 theorem walkGenerator_mul_self [Semifield K] [G.LocallyFinite] {δ : K}
     {a b c : Fin (m + 1)}
     (hab : a ≠ b) (hcb : c ≠ b)
@@ -336,8 +345,8 @@ theorem walkGenerator_mul_self [Semifield K] [G.LocallyFinite] {δ : K}
         ite_eq_right hu, mul_zero]
   · rw [dite_eq_right hs, ite_eq_right fun h ↦ hs ⟨h.1, h.2.1⟩, mul_zero]
 
-/-- When `X` forces the updated coordinate to be `x`, at most one intermediate index
-contributes to the product. It suffices to sum over `W`, even on an infinite graph. -/
+/-- When {lean}`X` forces the updated coordinate to be {lean}`x`, at most one intermediate index
+contributes to the product. It suffices to sum over {lean}`W`, even on an infinite graph. -/
 private theorem walkGenerator_mul_apply_eq_single [Semiring K] [Div K]
     {a b c : Fin (m + 1)}
     (upd : ∀ (s : W), valid s → toFun s a = toFun s c → ∀ (x : V), G.Adj (toFun s a) x → W)
@@ -365,8 +374,8 @@ private theorem walkGenerator_mul_apply_eq_single [Semiring K] [Div K]
     rw [walkGenerator_apply, ite_eq_right fun ⟨hs, hac, he, hadj⟩ ↦
       h ⟨hs, hac, hX t he htu ▸ hadj⟩, zero_mul]
 
-/-- Zigzag relation `e₁ * e₂ * e₁ = e₁` for adjacent `walkGenerator`s. The valid walks
-may have different starting vertices. -/
+/-- Zigzag relation $`e_1 \cdot e_2 \cdot e_1 = e_1` for adjacent {name}`walkGenerator`s. The valid
+walks may have different starting vertices. -/
 theorem walkGenerator_zigzag [Semifield K] (hr : ∀ v, r v ≠ 0)
     (hadj : ∀ {s : W}, valid s → ∀ {a b : Fin (m + 1)}, a.val + 1 = b.val →
       G.Adj (toFun s a) (toFun s b))
@@ -431,7 +440,7 @@ theorem walkGenerator_zigzag [Semifield K] (hr : ∀ v, r v ≠ 0)
     · simp
   · simp [Matrix.mul_apply, walkGenerator_apply, ← and_assoc, hs]
 
-/-- Product of two `walkGenerator`s when the first update leaves all three positions
+/-- Product of two {name}`walkGenerator`s when the first update leaves all three positions
 of the second generator unchanged. -/
 theorem walkGenerator_mul_walkGenerator_apply [Semiring K] [Div K]
     {a b c a' b' c' : Fin (m + 1)}
@@ -465,7 +474,7 @@ theorem walkGenerator_mul_walkGenerator_apply [Semiring K] [Div K]
     split_ifs <;> simp
   · rw [dite_eq_right h, ite_eq_right fun he ↦ h ⟨he.1, he.2.1, he.2.2.2.2.1⟩]
 
-/-- Far-commutation relation for disjoint `walkGenerator`s. -/
+/-- Far-commutation relation for disjoint {name}`walkGenerator`s. -/
 theorem walkGenerator_mul_walkGenerator_comm [CommSemiring K] [Div K]
     {a b c a' b' c' : Fin (m + 1)}
     (h₁ : b ≠ a') (h₂ : b ≠ b') (h₃ : b ≠ c') (h₄ : b' ≠ a) (h₅ : b' ≠ c)
@@ -503,15 +512,15 @@ section Entries
 
 variable [Zero K] [Mul K] [Div K] [Pow K ℕ]
 
-/-- The matrix of a Temperley–Lieb generator in the path model on walks with `m` steps, acting on
-the vertex at position `b`, whose neighbouring positions are `a` and `c`. Its entry at `s` and `t`
-is `r (s b) * r (t b) / r (s a) ^ 2` when `s` is a walk from `v₀` with `s a = s c`, the
-configuration `t` differs from `s` at most at position `b`, and `t b` is a neighbour of `s a`; it
-is `0` otherwise. -/
+/-- The matrix of a Temperley–Lieb generator in the path model on walks with {lean}`m` steps, acting
+on the vertex at position {lean}`b`, whose neighbouring positions are {lean}`a` and {lean}`c`. Its
+entry at $`s` and $`t` is $`r(s(b)) \cdot r(t(b)) / r(s(a))^2` when $`s` is a walk from {lean}`v₀`
+with $`s(a) = s(c)`, the configuration $`t` differs from $`s` at most at position {lean}`b`, and
+$`t(b)` is a neighbour of $`s(a)`; it is $`0` otherwise. -/
 def pathGenerator (a b c : Fin (m + 1)) : Matrix (Fin (m + 1) → V) (Fin (m + 1) → V) K :=
   walkGenerator G r id (G.IsWalkFrom v₀) a b c
 
-/-- Entrywise evaluation of `pathGenerator`. -/
+/-- Entrywise evaluation of {name}`pathGenerator`. -/
 theorem pathGenerator_apply (a b c : Fin (m + 1)) (s t : Fin (m + 1) → V) :
     pathGenerator G v₀ r a b c s t =
       if G.IsWalkFrom v₀ s ∧ s a = s c ∧ t = update s b (t b) ∧ G.Adj (s a) (t b) then
@@ -520,7 +529,7 @@ theorem pathGenerator_apply (a b c : Fin (m + 1)) (s t : Fin (m + 1) → V) :
 
 variable {G v₀ r}
 
-/-- A generator matrix evaluated at a walk whose vertex at position `b` has been moved. -/
+/-- A generator matrix evaluated at a walk whose vertex at position {lean}`b` has been moved. -/
 theorem pathGenerator_update_apply {a b c : Fin (m + 1)} (hab : a.val + 1 = b.val)
     (hbc : b.val + 1 = c.val) {s : Fin (m + 1) → V} (hs : G.IsWalkFrom v₀ s) (hac : s a = s c)
     {x : V} (hx : G.Adj (s a) x) (u : Fin (m + 1) → V) :
@@ -533,7 +542,8 @@ end Entries
 
 variable {G v₀ r}
 
-/-- For self-adjoint weights `r`, the generator matrices of the path model are self-adjoint. -/
+/-- For self-adjoint weights {lean}`r`, the generator matrices of the path model are self-adjoint.
+-/
 theorem conjTranspose_pathGenerator [Semifield K] [StarRing K] (hrs : ∀ v, IsSelfAdjoint (r v))
     {a b c : Fin (m + 1)} (hab : a.val + 1 = b.val) (hbc : b.val + 1 = c.val) :
     (pathGenerator G v₀ r a b c)ᴴ = pathGenerator G v₀ r a b c :=
@@ -544,9 +554,9 @@ theorem conjTranspose_pathGenerator [Semifield K] [StarRing K] (hrs : ∀ v, IsS
 
 variable [Fintype V]
 
-/-- Left multiplication by a generator matrix: the row `s` of the product is a weighted sum of
-the rows of `X` at the walks obtained from `s` by moving the vertex at position `b` to a neighbour
-of `s a`. -/
+/-- Left multiplication by a generator matrix: the row {lean}`s` of the product is a weighted sum of
+the rows of {lean}`X` at the walks obtained from {lean}`s` by moving the vertex at position
+{lean}`b` to a neighbour of {lean}`s a`. -/
 theorem pathGenerator_mul_apply [Semiring K] [Div K] (a b c : Fin (m + 1))
     (X : Matrix (Fin (m + 1) → V) (Fin (m + 1) → V) K) (s u : Fin (m + 1) → V) :
     (pathGenerator G v₀ r a b c * X) s u =
@@ -566,7 +576,7 @@ section Relations
 
 variable [Semifield K] {δ : K}
 
-/-- Closing a loop multiplies a generator matrix by the loop value `δ`. -/
+/-- Closing a loop multiplies a generator matrix by the loop value {lean}`δ`. -/
 theorem pathGenerator_mul_self (hδ : IsPathEigenvectorUpTo G v₀ r δ m)
     {a b c : Fin (m + 1)} (hab : a.val + 1 = b.val)
     (hbc : b.val + 1 = c.val) :
@@ -576,8 +586,8 @@ theorem pathGenerator_mul_self (hδ : IsPathEigenvectorUpTo G v₀ r δ m)
     (fun hs _ ↦ hδ.apply_of_lt hs (by omega)) (fun s _ _ x _ ↦ update s b x)
     (fun _ _ _ _ ↦ rfl) (fun hs hac _ hx ↦ hs.update hab hbc hac hx)
 
-/-- The zigzag relation for the generator matrices at the consecutive positions `b` and `c`, with
-the one at `b` outside. -/
+/-- The zigzag relation for the generator matrices at the consecutive positions {lean}`b` and
+{lean}`c`, with the one at {lean}`b` outside. -/
 theorem pathGenerator_zigzag_left (hr : ∀ v, r v ≠ 0) {a b c d : Fin (m + 1)}
     (hab : a.val + 1 = b.val) (hbc : b.val + 1 = c.val) (hcd : c.val + 1 = d.val) :
     pathGenerator G v₀ r a b c * pathGenerator G v₀ r b c d * pathGenerator G v₀ r a b c =
@@ -588,8 +598,8 @@ theorem pathGenerator_zigzag_left (hr : ∀ v, r v ≠ 0) {a b c d : Fin (m + 1)
     (fun {_ _ _} _ _ {_} _ _ {_} _ ↦ rfl)
     (fun {_ _ _} hab' hbc' {_} hs hac {_} hx ↦ hs.update hab' hbc' hac hx)
 
-/-- The zigzag relation for the generator matrices at the consecutive positions `b` and `c`, with
-the one at `c` outside. -/
+/-- The zigzag relation for the generator matrices at the consecutive positions {lean}`b` and
+{lean}`c`, with the one at {lean}`c` outside. -/
 theorem pathGenerator_zigzag_right (hr : ∀ v, r v ≠ 0) {a b c d : Fin (m + 1)}
     (hab : a.val + 1 = b.val) (hbc : b.val + 1 = c.val) (hcd : c.val + 1 = d.val) :
     pathGenerator G v₀ r b c d * pathGenerator G v₀ r a b c * pathGenerator G v₀ r b c d =
@@ -657,14 +667,14 @@ section Entries
 
 variable [Zero K] [Div K] [Pow K ℕ]
 
-/-- The weight of a vertex sequence in the trace of the path model: `(r v / r v₀) ^ 2` for a walk
-from `v₀` ending at the vertex `v`, and `0` for every other sequence. -/
+/-- The weight of a vertex sequence in the trace of the path model: $`(r v / r v_0)^2` for a walk
+from {lean}`v₀` ending at the vertex $`v`, and $`0` for every other sequence. -/
 def pathWeight {m : ℕ} (s : Fin (m + 1) → V) : K :=
   if G.IsWalkFrom v₀ s then (r (s (Fin.last m)) / r v₀) ^ 2 else 0
 
 variable {G v₀ r}
 
-/-- Evaluation of `pathWeight` on a vertex sequence. -/
+/-- Evaluation of {name}`pathWeight` on a vertex sequence. -/
 theorem pathWeight_def {m : ℕ} (s : Fin (m + 1) → V) :
     pathWeight G v₀ r s = if G.IsWalkFrom v₀ s then (r (s (Fin.last m)) / r v₀) ^ 2 else 0 :=
   (rfl)
@@ -673,8 +683,9 @@ end Entries
 
 variable {G v₀ r}
 
-/-- Extending walks by one step multiplies the total weight by `δ`: the weights of the neighbours
-of the endpoint of an `m`-step walk add up to `δ` times the weight of that endpoint. -/
+/-- Extending walks by one step multiplies the total weight by {lean}`δ`: the weights of the
+neighbours of the endpoint of an {lean}`m`-step walk add up to {lean}`δ` times the weight of that
+endpoint. -/
 theorem sum_pathWeight_snoc [Semifield K] [Fintype V] {δ : K} {m : ℕ}
     (hδ : IsPathEigenvectorUpTo G v₀ r δ (m + 1))
     (t : Fin (m + 1) → V) :
@@ -715,11 +726,11 @@ variable {K : Type*} [Semifield K] {V : Type*} [Fintype V] [DecidableEq V] {G : 
 section Rep
 
 variable (G v₀) in
-/-- The **path representation** of the Temperley–Lieb algebra on `n` strands with loop value `δ`,
-on functions of the vertex sequences of length `n + 1`: the generator `e i` acts by the generator
-matrix at position `i + 1`. The generator matrices are supported on the walks in `G` starting at
-`v₀`, so on the functions supported on the other vertex sequences the representation acts through
-the character sending every generator to `0`. -/
+/-- The *path representation* of the Temperley–Lieb algebra on {lean}`n` strands with loop value
+{lean}`δ`, on functions of the vertex sequences of length $`n + 1`: the generator $`e(i)` acts by
+the generator matrix at position $`i + 1`. The generator matrices are supported on the walks in
+{lean}`G` starting at {lean}`v₀`, so on the functions supported on the other vertex sequences the
+representation acts through the character sending every generator to $`0`. -/
 def pathRep (hδ : IsPathEigenvectorUpTo G v₀ r δ n) :
     TemperleyLieb K δ n →ₐ[K] Matrix (Fin (n + 1) → V) (Fin (n + 1) → V) K :=
   lift (fun i ↦ pathGenerator G v₀ r ⟨i, by omega⟩ ⟨i + 1, by omega⟩ ⟨i + 2, by omega⟩)
@@ -732,16 +743,17 @@ def pathRep (hδ : IsPathEigenvectorUpTo G v₀ r δ n) :
       refine pathGenerator_mul_pathGenerator_comm rfl rfl rfl rfl ?_ ?_ <;>
         (simp [Fin.ext_iff]; omega))
 
-/-- The path representation sends the generator `e i` to the generator matrix at position
-`i + 1`. -/
+/-- The path representation sends the generator $`e(i)` to the generator matrix at position
+$`i + 1`. -/
 @[simp]
 theorem pathRep_e (hδ : IsPathEigenvectorUpTo G v₀ r δ n) (i : Fin (n - 1)) :
     pathRep G v₀ hr hδ (e δ i) =
       pathGenerator G v₀ r ⟨i, by omega⟩ ⟨i + 1, by omega⟩ ⟨i + 2, by omega⟩ :=
   lift_e _ _ _ _ i
 
-/-- The path representation preserves walks and their endpoints: its matrix entry at `s` and `t`
-vanishes unless `s` and `t` are both walks from `v₀` or both not, and end at the same vertex. -/
+/-- The path representation preserves walks and their endpoints: its matrix entry at {lean}`s` and
+{lean}`t` vanishes unless {lean}`s` and {lean}`t` are both walks from {lean}`v₀` or both not, and
+end at the same vertex. -/
 theorem pathRep_apply_eq_zero (hδ : IsPathEigenvectorUpTo G v₀ r δ n)
     (x : TemperleyLieb K δ n) {s t : Fin (n + 1) → V}
     (h : ¬((G.IsWalkFrom v₀ s ↔ G.IsWalkFrom v₀ t) ∧ s (Fin.last n) = t (Fin.last n))) :
@@ -767,7 +779,8 @@ theorem pathRep_apply_eq_zero (hδ : IsPathEigenvectorUpTo G v₀ r δ n)
     · rw [hx hsu, zero_mul]
 
 /-- On the rows of walks, adding a straight strand acts on the path representation by extending
-walks by one step: the matrix of `strandIncl x` agrees with `extendLast` of the matrix of `x`. -/
+walks by one step: the matrix of {lean}`strandIncl x` agrees with {name}`extendLast` of the matrix
+of {lean}`x`. -/
 theorem pathRep_strandIncl_apply (hδ : IsPathEigenvectorUpTo G v₀ r δ (n + 2))
     (x : TemperleyLieb K δ (n + 1)) {s : Fin (n + 3) → V}
     (hs : G.IsWalkFrom v₀ s) (t : Fin (n + 3) → V) :
@@ -796,9 +809,10 @@ end Rep
 section Trace
 
 variable (G v₀) in
-/-- The **trace of the path model** on `n` strands: the trace of the path representation weighted
-by `TauCeti.TemperleyLieb.pathWeight`. Given `IsPathEigenvectorUpTo G v₀ r δ n`, its restrictions
-form a Markov trace up to `n` strands (`TauCeti.TemperleyLieb.isMarkovTraceUpTo_pathTrace`). -/
+/-- The *trace of the path model* on {lean}`n` strands: the trace of the path representation
+weighted by {name}`TauCeti.TemperleyLieb.pathWeight`. Given
+{lean}`IsPathEigenvectorUpTo G v₀ r δ n`, its restrictions form a Markov trace up to {lean}`n`
+strands ({forward}`TauCeti.TemperleyLieb.isMarkovTraceUpTo_pathTrace`). -/
 def pathTrace (hδ : IsPathEigenvectorUpTo G v₀ r δ n) : TemperleyLieb K δ n →ₗ[K] K :=
   traceLinearMap (Fin (n + 1) → V) K K ∘ₗ LinearMap.mulLeft K (diagonal (pathWeight G v₀ r)) ∘ₗ
     (pathRep G v₀ hr hδ).toLinearMap
@@ -808,7 +822,7 @@ theorem pathTrace_apply (hδ : IsPathEigenvectorUpTo G v₀ r δ n) (x : Temperl
     pathTrace G v₀ hr hδ x = trace (diagonal (pathWeight G v₀ r) * pathRep G v₀ hr hδ x) :=
   (rfl)
 
-/-- The trace of the path model of the identity on `n` strands is `δ ^ n`. -/
+/-- The trace of the path model of the identity on {lean}`n` strands is $`\delta^n`. -/
 @[simp]
 theorem pathTrace_one (hδ : IsPathEigenvectorUpTo G v₀ r δ n) :
     pathTrace G v₀ hr hδ (1 : TemperleyLieb K δ n) = δ ^ n := by
@@ -834,15 +848,15 @@ theorem commute_diagonal_pathWeight_pathRep (hδ : IsPathEigenvectorUpTo G v₀ 
   · rw [pathWeight_def, pathWeight_def, if_congr h.1 (by rw [h.2]) rfl, mul_comm]
   · rw [pathRep_apply_eq_zero hr hδ x h, mul_zero, zero_mul]
 
-/-- **The trace property** of the trace of the path model. -/
+/-- *The trace property* of the trace of the path model. -/
 theorem pathTrace_mul_comm (hδ : IsPathEigenvectorUpTo G v₀ r δ n)
     (x y : TemperleyLieb K δ n) :
     pathTrace G v₀ hr hδ (x * y) = pathTrace G v₀ hr hδ (y * x) := by
   rw [pathTrace_apply, pathTrace_apply, map_mul, map_mul, ← mul_assoc,
     (commute_diagonal_pathWeight_pathRep hr hδ x).eq, mul_assoc, trace_mul_comm, mul_assoc]
 
-/-- On the diagonal weighted by walks, the path representation of `strandIncl x` agrees with
-`extendLast` of the path representation of `x`. -/
+/-- On the diagonal weighted by walks, the path representation of {lean}`strandIncl x` agrees with
+{name}`extendLast` of the path representation of {lean}`x`. -/
 private theorem pathWeight_mul_pathRep_strandIncl (hδ : IsPathEigenvectorUpTo G v₀ r δ (n + 2))
     (x : TemperleyLieb K δ (n + 1)) (s t : Fin (n + 3) → V) :
     pathWeight G v₀ r s * pathRep G v₀ hr hδ (strandIncl x) s t =
@@ -852,7 +866,7 @@ private theorem pathWeight_mul_pathRep_strandIncl (hδ : IsPathEigenvectorUpTo G
   · rw [pathRep_strandIncl_apply hr hδ x hs]
   · rw [pathWeight_def, ite_eq_right hs, zero_mul, zero_mul]
 
-/-- Adding a straight strand multiplies the trace of the path model by `δ`. -/
+/-- Adding a straight strand multiplies the trace of the path model by {lean}`δ`. -/
 @[simp]
 theorem pathTrace_strandIncl (hδ : IsPathEigenvectorUpTo G v₀ r δ (n + 2))
     (x : TemperleyLieb K δ (n + 1)) :
@@ -905,7 +919,7 @@ private theorem trace_pathGenerator_mul_pathRep_strandIncl
   have := hr (t a')
   field_simp
 
-/-- **The Markov property** of the trace of the path model: capping the added last strand with the
+/-- *The Markov property* of the trace of the path model: capping the added last strand with the
 previous one does not change the trace. -/
 @[simp]
 theorem pathTrace_strandIncl_mul_e_last (hδ : IsPathEigenvectorUpTo G v₀ r δ (n + 2))
@@ -917,8 +931,8 @@ theorem pathTrace_strandIncl_mul_e_last (hδ : IsPathEigenvectorUpTo G v₀ r δ
 
 variable (G v₀)
 
-/-- Given the eigenvector equation up to `n` steps, the trace of the path model is an unnormalized
-Markov trace up to `n` strands. -/
+/-- Given the eigenvector equation up to {lean}`n` steps, the trace of the path model is an
+unnormalized Markov trace up to {lean}`n` strands. -/
 theorem isMarkovTraceUpTo_pathTrace (hδ : IsPathEigenvectorUpTo G v₀ r δ n) :
     IsMarkovTraceUpTo K δ n (fun _ hm ↦ pathTrace G v₀ hr (hδ.mono hm)) :=
   ⟨fun _ hm ↦ pathTrace_one hr (hδ.mono hm),
@@ -926,8 +940,8 @@ theorem isMarkovTraceUpTo_pathTrace (hδ : IsPathEigenvectorUpTo G v₀ r δ n) 
     fun _ hm x ↦ pathTrace_strandIncl hr (hδ.mono hm) x,
     fun _ hm x ↦ pathTrace_strandIncl_mul_e_last hr (hδ.mono hm) x⟩
 
-/-- Given the eigenvector equation up to `n` steps, every Markov trace on the full tower agrees on
-`m ≤ n` strands with the trace of the path model. -/
+/-- Given the eigenvector equation up to {lean}`n` steps, every Markov trace on the full tower
+agrees on $`m \le n` strands with the trace of the path model. -/
 theorem IsMarkovTrace.eq_pathTrace_of_isPathEigenvectorUpTo
     {tr : ∀ k : ℕ, TemperleyLieb K δ k →ₗ[K] K} (htr : IsMarkovTrace K δ tr)
     (hδ : IsPathEigenvectorUpTo G v₀ r δ n) {m : ℕ} (hm : m ≤ n) :
@@ -943,8 +957,8 @@ theorem isMarkovTrace_pathTrace (hδ : ∀ v, ∑ u ∈ G.neighborFinset v, r u 
     fun m x ↦ pathTrace_strandIncl hr (.of_forall hδ (m + 2)) x,
     fun m x ↦ pathTrace_strandIncl_mul_e_last hr (.of_forall hδ (m + 2)) x⟩
 
-/-- Under a global adjacency eigenvector, every Markov trace at the loop value `δ` is the trace of
-the path model, by uniqueness of Markov traces. -/
+/-- Under a global adjacency eigenvector, every Markov trace at the loop value {lean}`δ` is the
+trace of the path model, by uniqueness of Markov traces. -/
 theorem IsMarkovTrace.eq_pathTrace {tr : ∀ n : ℕ, TemperleyLieb K δ n →ₗ[K] K}
     (htr : IsMarkovTrace K δ tr)
     (hδ : ∀ v, ∑ u ∈ G.neighborFinset v, r u ^ 2 = δ * r v ^ 2) :
@@ -959,7 +973,7 @@ variable [StarRing K] (hrs : ∀ v, IsSelfAdjoint (r v)) [Fact (IsSelfAdjoint δ
 
 include hrs
 
-/-- For self-adjoint weights `r`, the path representation carries the analytic adjoint of the
+/-- For self-adjoint weights {lean}`r`, the path representation carries the analytic adjoint of the
 Temperley–Lieb algebra to the conjugate transpose of matrices. -/
 @[simp]
 theorem pathRep_star (hδ : IsPathEigenvectorUpTo G v₀ r δ n) (x : TemperleyLieb K δ n) :
@@ -969,8 +983,8 @@ theorem pathRep_star (hδ : IsPathEigenvectorUpTo G v₀ r δ n) (x : TemperleyL
 
 variable [PartialOrder K] [StarOrderedRing K]
 
-/-- **Positivity of the trace of the path model.** For self-adjoint weights `r`, the trace of the
-path model is nonnegative on every element of the form `x⋆ * x`. -/
+/-- *Positivity of the trace of the path model.* For self-adjoint weights {lean}`r`, the trace of
+the path model is nonnegative on every element of the form $`x^\star \cdot x`. -/
 theorem pathTrace_star_mul_self_nonneg (hδ : IsPathEigenvectorUpTo G v₀ r δ n)
     (x : TemperleyLieb K δ n) :
     0 ≤ pathTrace G v₀ hr hδ (star x * x) := by
@@ -985,11 +999,11 @@ end Star
 section Walk
 
 variable (G v₀) in
-/-- The **path representation on walks**: the path representation of the Temperley–Lieb algebra
-on `n` strands, restricted to the functions supported on the walks in `G` from `v₀` with `n`
-steps. This subspace is invariant, since a row of a walk has no entries in the columns of other
-vertex sequences (`TauCeti.TemperleyLieb.pathRep_apply_eq_zero`), so the restriction is again an
-algebra map. -/
+/-- The *path representation on walks*: the path representation of the Temperley–Lieb algebra on
+{lean}`n` strands, restricted to the functions supported on the walks in {lean}`G` from {lean}`v₀`
+with {lean}`n` steps. This subspace is invariant, since a row of a walk has no entries in the
+columns of other vertex sequences ({name}`TauCeti.TemperleyLieb.pathRep_apply_eq_zero`), so the
+restriction is again an algebra map. -/
 def walkRep (hδ : IsPathEigenvectorUpTo G v₀ r δ n) :
     TemperleyLieb K δ n →ₐ[K]
       Matrix {s : Fin (n + 1) → V // G.IsWalkFrom v₀ s} {s : Fin (n + 1) → V // G.IsWalkFrom v₀ s}
@@ -1020,16 +1034,16 @@ theorem walkRep_apply (hδ : IsPathEigenvectorUpTo G v₀ r δ n) (x : Temperley
     walkRep G v₀ hr hδ x s t = pathRep G v₀ hr hδ x s t :=
   (rfl)
 
-/-- The path representation on walks preserves endpoints: its entry at the walks `s` and `t`
-vanishes unless they end at the same vertex. -/
+/-- The path representation on walks preserves endpoints: its entry at the walks {lean}`s` and
+{lean}`t` vanishes unless they end at the same vertex. -/
 theorem walkRep_apply_eq_zero (hδ : IsPathEigenvectorUpTo G v₀ r δ n) (x : TemperleyLieb K δ n)
     {s t : {s : Fin (n + 1) → V // G.IsWalkFrom v₀ s}}
     (h : s.val (Fin.last n) ≠ t.val (Fin.last n)) : walkRep G v₀ hr hδ x s t = 0 :=
   pathRep_apply_eq_zero hr hδ x fun h' ↦ h h'.2
 
 /-- On walks, adding a straight strand extends walks by one step: the entry of the path
-representation on walks of `strandIncl x` at two walks is the entry of `x` at their initial
-segments when they end at the same vertex, and `0` otherwise. -/
+representation on walks of {lean}`strandIncl x` at two walks is the entry of {lean}`x` at their
+initial segments when they end at the same vertex, and $`0` otherwise. -/
 theorem walkRep_strandIncl_apply (hδ : IsPathEigenvectorUpTo G v₀ r δ (n + 2))
     (x : TemperleyLieb K δ (n + 1)) (s t : {s : Fin (n + 3) → V // G.IsWalkFrom v₀ s}) :
     walkRep G v₀ hr hδ (strandIncl x) s t =
@@ -1039,9 +1053,10 @@ theorem walkRep_strandIncl_apply (hδ : IsPathEigenvectorUpTo G v₀ r δ (n + 2
       else 0 := by
   rw [walkRep_apply, pathRep_strandIncl_apply hr hδ x s.property, extendLast_apply, walkRep_apply]
 
-/-- The last generator on walks with two final steps: its entry at the walks `p a b` and
-`p' a' b'` is `r a * r a' / r b ^ 2` when the walks agree up to their penultimate vertex and return
-in their last step to the vertex `p (Fin.last n) = b` they left, and `0` otherwise. -/
+/-- The last generator on walks with two final steps: its entry at the walks $`p\,a\,b` and
+$`p'\,a'\,b'` is {lean}`r a * r a' / r b ^ 2` when the walks agree up to their penultimate vertex
+and return in their last step to the vertex {lean}`p (Fin.last n) = b` they left, and $`0`
+otherwise. -/
 theorem walkRep_e_last_apply_snoc_snoc (hδ : IsPathEigenvectorUpTo G v₀ r δ (n + 2))
     {p p' : Fin (n + 1) → V} {a a' b b' : V}
     (hs : G.IsWalkFrom v₀ (Fin.snoc (Fin.snoc p a : Fin (n + 2) → V) b : Fin (n + 3) → V))
@@ -1066,7 +1081,8 @@ theorem walkRep_e_last_apply_snoc_snoc (hδ : IsPathEigenvectorUpTo G v₀ r δ 
   · split_ifs <;> simp_all
 
 /-- The trace of the path model is the trace of the path representation on walks, weighted by
-`TauCeti.TemperleyLieb.pathWeight`: the walks ending at `v` have weight `(r v / r v₀) ^ 2`. -/
+{name}`TauCeti.TemperleyLieb.pathWeight`: the walks ending at $`v` have weight $`(r v / r v_0)^2`.
+-/
 theorem pathTrace_eq_trace_walkRep (hδ : IsPathEigenvectorUpTo G v₀ r δ n)
     (x : TemperleyLieb K δ n) :
     pathTrace G v₀ hr hδ x =
@@ -1087,8 +1103,8 @@ variable [StarRing K] (hrs : ∀ v, IsSelfAdjoint (r v))
 
 include hrs
 
-/-- For self-adjoint weights `r`, the path representation on walks carries the analytic adjoint
-of the Temperley–Lieb algebra to the conjugate transpose of matrices. -/
+/-- For self-adjoint weights {lean}`r`, the path representation on walks carries the analytic
+adjoint of the Temperley–Lieb algebra to the conjugate transpose of matrices. -/
 @[simp]
 theorem walkRep_star [Fact (IsSelfAdjoint δ)] (hδ : IsPathEigenvectorUpTo G v₀ r δ n)
     (x : TemperleyLieb K δ n) :
@@ -1096,9 +1112,9 @@ theorem walkRep_star [Fact (IsSelfAdjoint δ)] (hδ : IsPathEigenvectorUpTo G v�
   ext s t
   rw [walkRep_apply, pathRep_star hr hrs, conjTranspose_apply, conjTranspose_apply, walkRep_apply]
 
-/-- For self-adjoint weights `r`, the image of the path representation on walks is closed under
-the conjugate transpose, since it is generated by self-adjoint matrices. Unlike
-`TauCeti.TemperleyLieb.walkRep_star`, this needs no analytic adjoint on the Temperley–Lieb
+/-- For self-adjoint weights {lean}`r`, the image of the path representation on walks is closed
+under the conjugate transpose, since it is generated by self-adjoint matrices. Unlike
+{name}`TauCeti.TemperleyLieb.walkRep_star`, this needs no analytic adjoint on the Temperley–Lieb
 algebra. -/
 theorem conjTranspose_mem_range_walkRep (hδ : IsPathEigenvectorUpTo G v₀ r δ n)
     (x : TemperleyLieb K δ n) : (walkRep G v₀ hr hδ x)ᴴ ∈ (walkRep G v₀ hr hδ).range := by
@@ -1136,9 +1152,9 @@ variable {K : Type*} [Field K] {V : Type*} [Fintype V] [DecidableEq V] {G : Simp
 
 include hrs
 
-/-- **The kernel of the path representation on walks is the trace radical.** For nonzero
-self-adjoint weights `r`, an element of the Temperley–Lieb algebra on `n` strands acts by zero on
-the walks from `v₀` exactly when it lies in the trace radical of the trace of the path model. -/
+/-- *The kernel of the path representation on walks is the trace radical.* For nonzero self-adjoint
+weights {lean}`r`, an element of the Temperley–Lieb algebra on {lean}`n` strands acts by zero on the
+walks from {lean}`v₀` exactly when it lies in the trace radical of the trace of the path model. -/
 theorem ker_walkRep (hδ : IsPathEigenvectorUpTo G v₀ r δ n) :
     RingHom.ker (RingHomClass.toRingHom (walkRep G v₀ hr hδ)) =
       (pathTrace G v₀ hr hδ).traceRadical (pathTrace_mul_comm hr hδ) := by
@@ -1154,12 +1170,12 @@ theorem ker_walkRep (hδ : IsPathEigenvectorUpTo G v₀ r δ n) :
     conjTranspose_conjTranspose, ← hy, ← map_mul, ← pathTrace_eq_trace_walkRep]
   exact hx y
 
-/-- **The kernel of the path representation on walks is the trace radical of every Markov
-trace.** For nonzero self-adjoint weights `r` satisfying the eigenvector equation up to depth `n`,
-an element of the Temperley–Lieb algebra on `n` strands acts by zero on the walks from `v₀` exactly
-when it lies in the trace radical of a Markov trace at the loop value `δ`. Hence the trace-radical
-quotient on `n` strands is isomorphic to the image of the path representation on walks
-(`Ideal.kerLiftAlg`). -/
+/-- *The kernel of the path representation on walks is the trace radical of every Markov trace.* For
+nonzero self-adjoint weights {lean}`r` satisfying the eigenvector equation up to depth {lean}`n`, an
+element of the Temperley–Lieb algebra on {lean}`n` strands acts by zero on the walks from {lean}`v₀`
+exactly when it lies in the trace radical of a Markov trace at the loop value {lean}`δ`. Hence the
+trace-radical quotient on {lean}`n` strands is isomorphic to the image of the path representation on
+walks ({name}`Ideal.kerLiftAlg`). -/
 theorem IsMarkovTrace.ker_walkRep {tr : ∀ k : ℕ, TemperleyLieb K δ k →ₗ[K] K}
     (htr : IsMarkovTrace K δ tr) (hδ : IsPathEigenvectorUpTo G v₀ r δ n) :
     RingHom.ker (RingHomClass.toRingHom (walkRep G v₀ hr hδ)) =
@@ -1179,11 +1195,11 @@ variable {K : Type*} [Semifield K] {V : Type*} [Fintype V] {G : SimpleGraph V} [
 
 include hr hrs
 
-/-- **Bounded-depth positivity of a Markov trace from a path model.** Let `G` be a finite graph
-with a base vertex `v₀` and a vertex weighting `r` by nonzero self-adjoint scalars whose squares
-satisfy the adjacency eigenvector equation with eigenvalue `δ` at the endpoints of all walks from
-`v₀` with fewer than `n` steps. Then on `n` strands every Markov trace at the loop value `δ` is
-nonnegative on every element of the form `x⋆ * x`. -/
+/-- *Bounded-depth positivity of a Markov trace from a path model.* Let {lean}`G` be a finite graph
+with a base vertex {lean}`v₀` and a vertex weighting {lean}`r` by nonzero self-adjoint scalars whose
+squares satisfy the adjacency eigenvector equation with eigenvalue {lean}`δ` at the endpoints of all
+walks from {lean}`v₀` with fewer than {lean}`n` steps. Then on {lean}`n` strands every Markov trace
+at the loop value {lean}`δ` is nonnegative on every element of the form $`x^\star \cdot x`. -/
 theorem IsMarkovTrace.map_star_mul_self_nonneg_of_isPathEigenvectorUpTo
     (hδ : IsPathEigenvectorUpTo G v₀ r δ n)
     {tr : ∀ k : ℕ, TemperleyLieb K δ k →ₗ[K] K} (htr : IsMarkovTrace K δ tr)
@@ -1192,10 +1208,10 @@ theorem IsMarkovTrace.map_star_mul_self_nonneg_of_isPathEigenvectorUpTo
   rw [htr.eq_pathTrace_of_isPathEigenvectorUpTo G v₀ hr hδ le_rfl]
   exact pathTrace_star_mul_self_nonneg hr hrs hδ x
 
-/-- **Positivity of a Markov trace from a path model.** Let `G` be a nonempty finite graph with a
-vertex weighting `r` by nonzero self-adjoint scalars whose squares form an eigenvector of the
-adjacency matrix with eigenvalue `δ`. Then every Markov trace at the loop value `δ` is nonnegative
-on every element of the form `x⋆ * x`. -/
+/-- *Positivity of a Markov trace from a path model.* Let {lean}`G` be a nonempty finite graph with
+a vertex weighting {lean}`r` by nonzero self-adjoint scalars whose squares form an eigenvector of
+the adjacency matrix with eigenvalue {lean}`δ`. Then every Markov trace at the loop value {lean}`δ`
+is nonnegative on every element of the form $`x^\star \cdot x`. -/
 theorem IsMarkovTrace.map_star_mul_self_nonneg_of_graph [Nonempty V]
     (hδ : ∀ v, ∑ u ∈ G.neighborFinset v, r u ^ 2 = δ * r v ^ 2)
     {tr : ∀ k : ℕ, TemperleyLieb K δ k →ₗ[K] K} (htr : IsMarkovTrace K δ tr)

@@ -13,24 +13,26 @@ import TauCeti.Algebra.Ring.Units
 import TauCeti.Algebra.TypeAHeckeAlgebra.AtomicModel.Interval
 import TauCeti.Algebra.TypeAHeckeAlgebra.OcneanuTrace.Symmetrizer
 
+set_option doc.verso true
+
 /-!
 # Positive Markov traces at real Hecke parameters
 
-For a real nonzero parameter `q`, the Ocneanu trace with Markov parameter `z` is positive
-exactly when its native projection parameter `(z + q⁻¹) / (q + q⁻¹)` is real and belongs to
-`TauCeti.positiveMarkovSet (q²)`: Wenzl's closed interval together with the discrete values
-`TauCeti.wenzlParam d (q²)` for nonzero integers `d`.
+For a real nonzero parameter $`q`, the Ocneanu trace with Markov parameter $`z` is positive
+exactly when its native projection parameter $`(z + q^{-1}) / (q + q^{-1})` is real and belongs
+to {name}`TauCeti.positiveMarkovSet` $`(q^2)`: Wenzl's closed interval together with the discrete
+values {name}`TauCeti.wenzlParam` $`d\ (q^2)` for nonzero integers $`d`.
 
-This includes `q = ±1`. At these parameters the interval collapses to the projection parameter
-`1/2`, or Markov parameter `0`, whose positivity is part of
-`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_of_mem_uIcc`. The discrete
-traces at `q = ±1` are already supplied by the finite geometric atomic models.
+This includes $`q = \pm 1`. At these parameters the interval collapses to the projection
+parameter $`1/2`, or Markov parameter $`0`, whose positivity is part of
+{name}`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_of_mem_uIcc`. The
+discrete traces at $`q = \pm 1` are already supplied by the finite geometric atomic models.
 
 ## References
 
-* H. Wenzl, *Hecke algebras of type A_n and subfactors*, Invent. Math. 92 (1988), 349–383,
-  Theorem 3.6(a), for the classification away from `q² = 1`.
-* Yu. A. Neretin, *Some remarks on traces on the infinite-dimensional Iwahori–Hecke algebra*,
+* H. Wenzl, _Hecke algebras of type $`A_n` and subfactors_, Invent. Math. 92 (1988), 349–383,
+  Theorem 3.6(a), for the classification away from $`q^2 = 1`.
+* Yu. A. Neretin, _Some remarks on traces on the infinite-dimensional Iwahori–Hecke algebra_,
   arXiv:2101.02133, Remark after Theorem 1.1, for the group-algebra case.
 -/
 
@@ -42,9 +44,9 @@ namespace TauCeti.InfiniteTypeAHeckeAlgebra
 
 variable (q : ℂˣ) [hq : Fact (IsSelfAdjoint (q : ℂ))]
 
-/-- **Positive Markov traces at real parameters, including `q = ±1`.** The Ocneanu trace is
+/-- *Positive Markov traces at real parameters, including $`q = \pm1`.* The Ocneanu trace is
 positive for the involution fixing the generators exactly when its native projection parameter
-is real and lies in Wenzl's interval or is one of his discrete parameters. For `q² ≠ 1` this is
+is real and lies in Wenzl's interval or is one of his discrete parameters. For $`q^2 \ne 1` this is
 Wenzl's classification. -/
 theorem ocneanuTrace_nonneg_iff_of_isSelfAdjoint (z : ℂ) :
     (∀ x : InfiniteTypeAHeckeAlgebra ℂ q, 0 ≤ ocneanuTrace ℂ q z (star x * x)) ↔

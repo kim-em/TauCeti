@@ -7,24 +7,27 @@ module
 
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Symmetrizer.Basic
 
+set_option doc.verso true
+
 /-!
 # Double-coset reduction for parabolic Hecke sandwiches
 
-Let `C_J(a)` and `C_K(b)` be weighted parabolic sums, with weights satisfying the Hecke quadratic.
-Every PBW sandwich `C_J(a) T_w C_K(b)` is a scalar multiple of one whose middle permutation has
-no left descent in `J` and no right descent in `K`. Factor `w = x * d * y` with additive lengths;
-the two parabolic factors are absorbed with scalar `a ^ length x * b ^ length y`.
+Let $`C_J(a)` and $`C_K(b)` be weighted parabolic sums, with weights satisfying the Hecke quadratic.
+Every PBW sandwich $`C_J(a) T_w C_K(b)` is a scalar multiple of one whose middle permutation has no
+left descent in $`J` and no right descent in $`K`. Factor $`w = x \cdot d \cdot y` with additive
+lengths; the two parabolic factors are absorbed with scalar
+$`a^{\operatorname{length}(x)} \cdot b^{\operatorname{length}(y)}`.
 
-Consequently, to prove `C_J(a) h C_K(b) = 0` for every algebra element `h`, it suffices to check
-the distinguished double-coset representatives `d`. This is the reduction used before the
+Consequently, to prove $`C_J(a) h C_K(b) = 0` for every algebra element $`h`, it suffices to check
+the distinguished double-coset representatives $`d`. This is the reduction used before the
 row/column collision argument in dominance vanishing for Murphy elements. No quantum integer
 is inverted, so the statements also apply when the Hecke quadratic has a repeated root.
 
 ## References
 
-* R. Dipper and G. James, *Representations of Hecke algebras of general linear groups*,
+* R. Dipper and G. James, _Representations of Hecke algebras of general linear groups_,
   Proc. London Math. Soc. (3) 52 (1986), 20–52, Section 3.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Chapter 3.
 -/
 
@@ -77,7 +80,7 @@ theorem exists_parabolicEigenSum_mul_Tw_mul_eq_smul
     parabolicEigenSum_mul_Tw_mul_of_length_additive cs J K ha hb hx hy hlen⟩
 
 /-- A parabolic sandwich vanishes on the whole Hecke algebra exactly when it vanishes on all
-PBW elements minimal on the left for `J` and on the right for `K`. -/
+PBW elements minimal on the left for {lean}`J` and on the right for {lean}`K`. -/
 theorem forall_parabolicEigenSum_mul_eq_zero_iff
     (ha : a * a = ((q : R) - ↑q⁻¹) * a + 1)
     (hb : b * b = ((q : R) - ↑q⁻¹) * b + 1) :

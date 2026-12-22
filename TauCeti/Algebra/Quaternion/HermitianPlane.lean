@@ -11,59 +11,70 @@ public import TauCeti.Algebra.CentralSimple.Subfield
 public import TauCeti.Algebra.QuadraticAlgebra.Hilbert90
 public import TauCeti.Algebra.Quaternion.QuadraticSubalgebra
 public import TauCeti.LinearAlgebra.SesquilinearForm.IsometryGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quaternion algebras as Hermitian planes
 
-Let `E = QuadraticAlgebra R a b`, with `ω² = a + b ω`, and `B = ℍ[R,a,b,c]`, with `i² = a + b i`
-and `j² = c`. Sending `ω` to `i` embeds `E` in `B`
-(`TauCeti.QuaternionAlgebra.ofQuadraticAlgebra`, in
-`TauCeti.Algebra.Quaternion.QuadraticSubalgebra`), and `j α = σ(α) j` for `α ∈ E`, where `σ` is
-the conjugation of `E`. So `B = E ⊕ j E`, and right multiplication makes `B` a free right
-`E`-module of rank two with basis `1, j`. This right module is `TauCeti.BaseChangeModule f` for the
-embedding `f`, whose `E`-action is right multiplication through `f`. It carries the `σ`-Hermitian
-form
+Let {forward_lean}`E = QuadraticAlgebra R a b`, with $`\omega^2 = a + b \omega`, and
+$`B = \mathbb{H}[R,a,b,c]`, with $`i^2 = a + b i` and $`j^2 = c`. Sending $`\omega` to $`i` embeds
+$`E` in $`B` ({name}`TauCeti.QuaternionAlgebra.ofQuadraticAlgebra`, in
+{module}`TauCeti.Algebra.Quaternion.QuadraticSubalgebra`), and $`j \alpha = \sigma(\alpha) j` for
+$`\alpha \in E`, where $`\sigma` is the conjugation of $`E`. So $`B = E \oplus j E`, and right
+multiplication makes $`B` a free right $`E`-module of rank two with basis $`1, j`. This right module
+is {name}`TauCeti.BaseChangeModule` of $`f` for the embedding $`f`, whose $`E`-action is right
+multiplication through $`f`. It carries the $`\sigma`-Hermitian form
 
-`H(p + j q, r + j s) = σ(p) r - c σ(q) s`,
+$`H(p + j q, r + j s) = \sigma(p) r - c \sigma(q) s`,
 
-the `E`-component of `star x * y` (`TauCeti.QuaternionAlgebra.hermitianForm`).
+the $`E`-component of $`\operatorname{star}(x) \cdot y`
+({forward}`TauCeti.QuaternionAlgebra.hermitianForm`).
 
-The pair `(β, α) ∈ Bˣ × Eˣ` acts on the plane by `x ↦ β x α⁻¹`. This action is `E`-linear, and it
-is a similitude of `H` with multiplier `Nrd(β) N(α)⁻¹`, where `Nrd` is the reduced norm of `B`
-and `N` the norm of `E`. Its `E`-determinant is `Nrd(β) α⁻²`. When `2` is regular in `R`, the
-action is trivial exactly for the pairs `(t, t)` with `t ∈ Rˣ`. Over a field `K` with `E` a field
-and `c ≠ 0`, every similitude arises this way, so, when `2 ≠ 0` in `K`, the unitary similitude
-group of the plane is `(Bˣ × Eˣ) / Kˣ` on rational points. These are the quaternionic Hermitian
-planes whose orthogonal sum `B₁ ⊥ B₂` is the four-dimensional Hermitian space of the exceptional
-isomorphism `PGU_E(B₁ ⊥ B₂) ≃ PGU_B(⋀²(B₁ ⊥ B₂))°`.
+The pair $`(\beta, \alpha) \in B^x \times E^x` acts on the plane by
+$`x \mapsto \beta x \alpha^{-1}`. This action is $`E`-linear, and it is a similitude of $`H` with
+multiplier $`\operatorname{Nrd}(\beta) N(\alpha)^{-1}`, where $`\operatorname{Nrd}` is the reduced
+norm of $`B` and $`N` the norm of $`E`. Its $`E`-determinant is
+$`\operatorname{Nrd}(\beta) \alpha^{-2}`. When $`2` is regular in $`R`, the action is trivial
+exactly for the pairs $`(t, t)` with $`t \in R^x`. Over a field $`K` with $`E` a field and
+$`c \ne 0`, every similitude arises this way, so, when $`2 \ne 0` in $`K`, the unitary similitude
+group of the plane is $`(B^x \times E^x) / K^x` on rational points. These are the quaternionic
+Hermitian planes whose orthogonal sum $`B_1 \bot B_2` is the four-dimensional Hermitian space of the
+exceptional isomorphism
+$`\operatorname{PGU}_E(B_1 \perp B_2) \simeq \operatorname{PGU}_B(\bigwedge^2(B_1 \perp B_2))^\circ`.
 
 ## Main definitions
 
-* `TauCeti.QuaternionAlgebra.planeBasis`: the basis `1, j` of `B` as a right `E`-module.
-* `TauCeti.QuaternionAlgebra.hermitianForm`: the Hermitian form `H`.
-* `TauCeti.QuaternionAlgebra.planeAction`: the action `x ↦ β x α⁻¹` of `Bˣ × Eˣ`.
-* `TauCeti.QuaternionAlgebra.planeSimilitude`: the same action as a homomorphism into the
-  similitude group of `H`.
+* {forward}`TauCeti.QuaternionAlgebra.planeBasis`: the basis $`1, j` of $`B` as a right $`E`-module.
+* {forward}`TauCeti.QuaternionAlgebra.hermitianForm`: the Hermitian form $`H`.
+* {forward}`TauCeti.QuaternionAlgebra.planeAction`: the action $`x \mapsto \beta x \alpha^{-1}` of
+  $`B^x \times E^x`.
+* {forward}`TauCeti.QuaternionAlgebra.planeSimilitude`: the same action as a homomorphism into the
+  similitude group of $`H`.
 
 ## Main results
 
-* `TauCeti.QuaternionAlgebra.hermitianForm_apply_add_mul`: the coordinate formula for `H`.
-* `TauCeti.QuaternionAlgebra.hermitianForm_planeBasis`: `H` is `diag(1, -c)` in the basis `1, j`.
-* `TauCeti.QuaternionAlgebra.isSymm_hermitianForm`: `H` is Hermitian.
-* `TauCeti.QuaternionAlgebra.similitudeMultiplier_planeSimilitude`: the multiplier of `(β, α)` is
-  `Nrd(β) N(α)⁻¹`.
-* `TauCeti.QuaternionAlgebra.det_planeAction`: the `E`-determinant of `(β, α)` is `Nrd(β) α⁻²`.
-* `TauCeti.QuaternionAlgebra.planeAction_eq_one_iff`: `(β, α)` acts trivially exactly when `β = α`
-  and `α` is fixed by `σ`; `TauCeti.QuaternionAlgebra.ker_planeSimilitude`: if `2` is regular in
-  `R`, the kernel consists of the pairs `(t, t)` with `t ∈ Rˣ`.
-* `TauCeti.QuaternionAlgebra.planeSimilitude_surjective`: over a field, with `E` a field and
-  `c ≠ 0`, every similitude of `H` is `x ↦ β x α⁻¹`.
+* {forward}`TauCeti.QuaternionAlgebra.hermitianForm_apply_add_mul`: the coordinate formula for $`H`.
+* {forward}`TauCeti.QuaternionAlgebra.hermitianForm_planeBasis`: $`H` is
+  $`\operatorname{diag}(1, -c)` in the basis $`1, j`.
+* {forward}`TauCeti.QuaternionAlgebra.isSymm_hermitianForm`: $`H` is Hermitian.
+* {forward}`TauCeti.QuaternionAlgebra.similitudeMultiplier_planeSimilitude`: the multiplier of
+  $`(\beta, \alpha)` is $`\operatorname{Nrd}(\beta) N(\alpha)^{-1}`.
+* {forward}`TauCeti.QuaternionAlgebra.det_planeAction`: the $`E`-determinant of $`(\beta, \alpha)`
+  is $`\operatorname{Nrd}(\beta) \alpha^{-2}`.
+* {forward}`TauCeti.QuaternionAlgebra.planeAction_eq_one_iff`: $`(\beta, \alpha)` acts trivially
+  exactly when $`\beta = \alpha` and $`\alpha` is fixed by $`\sigma`;
+  {forward}`TauCeti.QuaternionAlgebra.ker_planeSimilitude`: if $`2` is regular in $`R`, the kernel
+  consists of the pairs $`(t, t)` with $`t \in R^x`.
+* {forward}`TauCeti.QuaternionAlgebra.planeSimilitude_surjective`: over a field, with $`E` a field
+  and $`c \ne 0`, every similitude of $`H` is $`x \mapsto \beta x \alpha^{-1}`.
 
 ## References
 
-* A. Ichino and K. Prasanna, *Hodge classes and the Jacquet–Langlands correspondence*,
+* A. Ichino and K. Prasanna, _Hodge classes and the Jacquet–Langlands correspondence_,
   §4.1 and §5.3.1.
-* J. Voight, *Quaternion Algebras*, Graduate Texts in Mathematics 288, Springer (2021),
+* J. Voight, _Quaternion Algebras_, Graduate Texts in Mathematics 288, Springer (2021),
   Chapter 2 and §5.2.
 -/
 
@@ -90,7 +101,7 @@ local notation "U" => BaseChangeModule (ofQuadraticAlgebra (a := a) (b := b) c)
 /-- The identification of `ℍ[R,a,b,c]` with the plane `U`. -/
 local notation "ofU" => BaseChangeModule.of (ofQuadraticAlgebra (a := a) (b := b) c)
 
-/-- The coordinates of `x = p + j q` in the basis `1, j`. -/
+/-- The coordinates of $`x = p + j q` in the basis $`1, j`. -/
 private def planeEquivFun : U ≃ₗ[E] (Fin 2 → E) where
   toFun x := ![⟨((ofU).symm x).re, ((ofU).symm x).imI⟩,
     ⟨((ofU).symm x).imJ + b * ((ofU).symm x).imK,
@@ -114,11 +125,11 @@ private def planeEquivFun : U ≃ₗ[E] (Fin 2 → E) where
     fin_cases i <;> ext <;> simp
 
 variable (a b) in
-/-- The basis `1, j` of `ℍ[R,a,b,c]` as a right module over `R[ω]`. -/
+/-- The basis $`1, j` of $`\mathbb{H}[R,a,b,c]` as a right module over $`R[\omega]`. -/
 noncomputable def planeBasis : Module.Basis (Fin 2) E U :=
   .ofEquivFun (planeEquivFun c)
 
-/-- The coordinates of a quaternion `p + j q` in the basis `1, j` are `p` and `q`. -/
+/-- The coordinates of a quaternion $`p + j q` in the basis $`1, j` are $`p` and $`q`. -/
 @[simp]
 theorem planeBasis_repr_of (x : ℍ[R,a,b,c]) :
     (planeBasis a b c).repr (ofU x) =
@@ -140,7 +151,7 @@ instance : Module.Finite E U := .of_basis (planeBasis a b c)
 
 /-! ### The Hermitian form -/
 
-/-- The `R[ω]`-component `p` of a quaternion `p + j q`. -/
+/-- The $`R[\omega]`-component $`p` of a quaternion $`p + j q`. -/
 private def component (x : ℍ[R,a,b,c]) : E := ⟨x.re, x.imI⟩
 
 private theorem component_add (x y : ℍ[R,a,b,c]) :
@@ -168,10 +179,11 @@ private theorem ofU_symm_smul (z : E) (x : U) :
   rw [BaseChangeModule.lsmul_of, LinearEquiv.symm_apply_apply, LinearEquiv.symm_apply_apply]
 
 variable (a b) in
-/-- The Hermitian form of `ℍ[R,a,b,c]` as a right `R[ω]`-module: `H(x, y)` is the
-`R[ω]`-component of `star x * y`, so that `H(p + j q, r + j s) = σ(p) r - c σ(q) s`
-(`TauCeti.QuaternionAlgebra.hermitianForm_apply_add_mul`). It is conjugate-linear in the first
-variable. -/
+/-- The Hermitian form of $`\mathbb{H}[R,a,b,c]` as a right $`R[\omega]`-module: $`H(x, y)` is the
+$`R[\omega]`-component of $`\operatorname{star}(x) \cdot y`, so that
+$`H(p + j q, r + j s) = \sigma(p) r - c \sigma(q) s`
+({forward}`TauCeti.QuaternionAlgebra.hermitianForm_apply_add_mul`). It is conjugate-linear in the
+first variable. -/
 noncomputable def hermitianForm : U →ₗ⋆[E] U →ₗ[E] E :=
   LinearMap.mk₂'ₛₗ (starRingEnd E) (RingHom.id E)
     (fun x y => component c (star ((ofU).symm x) * (ofU).symm y))
@@ -182,13 +194,13 @@ noncomputable def hermitianForm : U →ₗ⋆[E] U →ₗ[E] E :=
     (fun z x y => by
       simp [ofU_symm_smul, ← mul_assoc, component_mul_ofQuadraticAlgebra, mul_comm])
 
-/-- `H(x, y)` is the `R[ω]`-component of `star x * y`. -/
+/-- $`H(x, y)` is the $`R[\omega]`-component of {lean}`star x * y`. -/
 @[simp]
 theorem hermitianForm_of_of (x y : ℍ[R,a,b,c]) :
     hermitianForm a b c (ofU x) (ofU y) = ⟨(star x * y).re, (star x * y).imI⟩ := by
   simp [hermitianForm, component]
 
-/-- **The Hermitian form in coordinates**: `H(p + j q, r + j s) = σ(p) r - c σ(q) s`. -/
+/-- *The Hermitian form in coordinates*: $`H(p + j q, r + j s) = \sigma(p) r - c \sigma(q) s`. -/
 theorem hermitianForm_apply_add_mul (p q r s : E) :
     hermitianForm a b c (ofU (ofQuadraticAlgebra c p + ⟨0, 0, 1, 0⟩ * ofQuadraticAlgebra c q))
         (ofU (ofQuadraticAlgebra c r + ⟨0, 0, 1, 0⟩ * ofQuadraticAlgebra c s)) =
@@ -196,7 +208,7 @@ theorem hermitianForm_apply_add_mul (p q r s : E) :
   rw [hermitianForm_of_of]
   ext <;> simp <;> ring
 
-/-- **The Gram matrix of `H` in the basis `1, j`** is `diag(1, -c)`. -/
+/-- *The Gram matrix of $`H` in the basis $`1, j`* is $`\operatorname{diag}(1, -c)`. -/
 theorem hermitianForm_planeBasis (i k : Fin 2) :
     hermitianForm a b c (planeBasis a b c i) (planeBasis a b c k) =
       Matrix.diagonal ![1, -algebraMap R E c] i k := by
@@ -209,13 +221,14 @@ theorem hermitianForm_of_self (x : ℍ[R,a,b,c]) :
     star_mul_self]
   ext <;> simp [component]
 
-/-- The form `H` is Hermitian: `H(y, x) = σ(H(x, y))`. -/
+/-- The form $`H` is Hermitian: $`H(y, x) = \sigma(H(x, y))`. -/
 theorem isSymm_hermitianForm : (hermitianForm a b c).IsSymm := by
   refine LinearMap.isSymm_def.mpr fun x y => ?_
   simp only [hermitianForm, LinearMap.mk₂'ₛₗ_apply, starRingEnd_apply, ← component_star,
     star_mul, star_star]
 
-/-- Left multiplication by `β` multiplies the Hermitian form by the reduced norm of `β`. -/
+/-- Left multiplication by {lean}`β` multiplies the Hermitian form by the reduced norm of {lean}`β`.
+-/
 theorem hermitianForm_mul_mul (β x y : ℍ[R,a,b,c]) :
     hermitianForm a b c (ofU (β * x)) (ofU (β * y)) =
       normForm a b c β • hermitianForm a b c (ofU x) (ofU y) := by
@@ -224,18 +237,20 @@ theorem hermitianForm_mul_mul (β x y : ℍ[R,a,b,c]) :
   simp only [hermitianForm, LinearMap.mk₂'ₛₗ_apply, LinearEquiv.symm_apply_apply, star_mul, h,
     component_coe_mul, Algebra.smul_def]
 
-/-- Right multiplication by `z` and `w` in `R[ω]` multiplies the Hermitian form by `σ(z) w`. -/
+/-- Right multiplication by {lean}`z` and {lean}`w` in $`R[\omega]` multiplies the Hermitian form by
+$`\sigma(z) w`. -/
 private theorem hermitianForm_mul_ofQuadraticAlgebra (x y : ℍ[R,a,b,c]) (z w : E) :
     hermitianForm a b c (ofU (x * ofQuadraticAlgebra c z)) (ofU (y * ofQuadraticAlgebra c w)) =
       star z * w * hermitianForm a b c (ofU x) (ofU y) := by
   rw [← BaseChangeModule.lsmul_of, ← BaseChangeModule.lsmul_of]
   simp only [LinearMap.map_smulₛₗ₂, LinearMap.map_smul, starRingEnd_apply, smul_eq_mul, mul_assoc]
 
-/-! ### The action of `Bˣ × Eˣ` -/
+/-! ### The action of $`B^x \times E^x` -/
 
 open scoped TensorProduct in
-/-- The pair `(β, α)` as the unit `α⁻¹ ⊗ β` of `R[ω] ⊗[R] ℍ[R,a,b,c]`, which acts on the plane by
-`x ↦ β x α⁻¹`. -/
+/-- The pair $`(\beta, \alpha)` as the unit $`\alpha^{-1} \otimes \beta` of
+$`R[\omega] \otimes_{R} \mathbb{H}[R,a,b,c]`, which acts on the plane by
+$`x \mapsto \beta x \alpha^{-1}`. -/
 private noncomputable def unitsHom : ℍ[R,a,b,c]ˣ × Eˣ →* (E ⊗[R] ℍ[R,a,b,c])ˣ :=
   MonoidHom.noncommCoprod
     (Units.map (Algebra.TensorProduct.includeRight : ℍ[R,a,b,c] →ₐ[R] E ⊗[R] ℍ[R,a,b,c]))
@@ -250,8 +265,9 @@ private theorem coe_unitsHom (g : ℍ[R,a,b,c]ˣ × Eˣ) :
   simp [unitsHom, Algebra.TensorProduct.tmul_mul_tmul]
 
 variable (a b) in
-/-- The action of `(β, α) ∈ ℍ[R,a,b,c]ˣ × R[ω]ˣ` on the plane by `x ↦ β x α⁻¹`, as a homomorphism
-into the group of `R[ω]`-linear automorphisms. -/
+/-- The action of $`(\beta, \alpha) \in \mathbb{H}[R,a,b,c]^x \times R[\omega]^x` on the plane by
+$`x \mapsto \beta x \alpha^{-1}`, as a homomorphism into the group of $`R[\omega]`-linear
+automorphisms. -/
 noncomputable def planeAction : ℍ[R,a,b,c]ˣ × Eˣ →* (U ≃ₗ[E] U) :=
   (DistribMulAction.toModuleAut E U).comp (unitsHom c)
 
@@ -260,7 +276,8 @@ theorem planeAction_apply_of (g : ℍ[R,a,b,c]ˣ × Eˣ) (x : ℍ[R,a,b,c]) :
     planeAction a b c g (ofU x) = ofU (g.1 * x * ofQuadraticAlgebra c ((g.2⁻¹ : Eˣ) : E)) := by
   simp [planeAction, Units.smul_def, coe_unitsHom, BaseChangeModule.smul_of]
 
-/-- The `R[ω]`-determinant of `x ↦ β x α⁻¹` is `Nrd(β) α⁻²`. -/
+/-- The $`R[\omega]`-determinant of $`x \mapsto \beta x \alpha^{-1}` is
+$`\operatorname{Nrd}(\beta) \alpha^{-2}`. -/
 theorem det_planeAction (g : ℍ[R,a,b,c]ˣ × Eˣ) :
     LinearMap.det (planeAction a b c g : U →ₗ[E] U) =
       algebraMap R E (normForm a b c g.1) * ((g.2⁻¹ : Eˣ) : E) ^ 2 := by
@@ -269,7 +286,7 @@ theorem det_planeAction (g : ℍ[R,a,b,c]ˣ × Eˣ) :
     planeBasis_one, planeAction_apply_of, planeBasis_repr_of]
   ext <;> simp [normForm_apply_coordinates, sq] <;> ring
 
-/-- The multiplier `Nrd(β) N(α)⁻¹` of the pair `(β, α)`. -/
+/-- The multiplier $`\operatorname{Nrd}(\beta) N(\alpha)^{-1}` of the pair $`(\beta, \alpha)`. -/
 private noncomputable def planeMultiplier : ℍ[R,a,b,c]ˣ × Eˣ →* Rˣ :=
   (Units.map (normFormMonoidHom a b c)).comp (MonoidHom.fst _ _) *
     (Units.map (QuadraticAlgebra.norm : E →* R)).comp (MonoidHom.snd _ _ )⁻¹
@@ -290,8 +307,9 @@ private theorem planeAction_mem_similitudeGroup (g : ℍ[R,a,b,c]ˣ × Eˣ) :
     QuadraticAlgebra.algebraMap_norm_eq_mul_star]
   ring
 
-/-- If `g` is a similitude with multiplier `Nrd(u)`, then `x ↦ u⁻¹ g(x)` is an isometry: left
-multiplication by `u⁻¹` scales the form by `Nrd(u)⁻¹`, which cancels the multiplier. -/
+/-- If {lean}`g` is a similitude with multiplier $`\operatorname{Nrd}(u)`, then
+$`x \mapsto u^{-1} g(x)` is an isometry: left multiplication by $`u^{-1}` scales the form by
+$`\operatorname{Nrd}(u)^{-1}`, which cancels the multiplier. -/
 private theorem isometry_planeAction_inv_mul {g : U ≃ₗ[E] U} {u : ℍ[R,a,b,c]ˣ}
     (hg : (g, Units.map (normFormMonoidHom a b c) u) ∈ (hermitianForm a b c).similitudeGroup R)
     (x y : U) :
@@ -304,10 +322,12 @@ private theorem isometry_planeAction_inv_mul {g : U ≃ₗ[E] U} {u : ℍ[R,a,b,
   simpa using h x y
 
 variable (a b) in
-/-- The action `x ↦ β x α⁻¹` of `(β, α) ∈ ℍ[R,a,b,c]ˣ × R[ω]ˣ` as a homomorphism into the
-similitude group of the Hermitian form, with multiplier `Nrd(β) N(α)⁻¹`
-(`TauCeti.QuaternionAlgebra.similitudeMultiplier_planeSimilitude`). Over a field this is the map
-from `Bˣ × Eˣ` to the rational points of the unitary similitude group `GU_E(B)`. -/
+/-- The action $`x \mapsto \beta x \alpha^{-1}` of
+$`(\beta, \alpha) \in \mathbb{H}[R,a,b,c]^x \times R[\omega]^x` as a homomorphism into the
+similitude group of the Hermitian form, with multiplier $`\operatorname{Nrd}(\beta) N(\alpha)^{-1}`
+({forward}`TauCeti.QuaternionAlgebra.similitudeMultiplier_planeSimilitude`). Over a field this is
+the map from $`B^x \times E^x` to the rational points of the unitary similitude group
+$`\operatorname{GU}_E(B)`. -/
 noncomputable def planeSimilitude : ℍ[R,a,b,c]ˣ × Eˣ →* (hermitianForm a b c).similitudeGroup R :=
   ((planeAction a b c).prod (planeMultiplier c)).codRestrict _ (planeAction_mem_similitudeGroup c)
 
@@ -318,15 +338,15 @@ theorem coe_planeSimilitude (g : ℍ[R,a,b,c]ˣ × Eˣ) :
         (Units.map (QuadraticAlgebra.norm : E →* R) g.2)⁻¹) := by
   simp [planeSimilitude, planeMultiplier]
 
-/-- **The multiplier of `(β, α)` is `Nrd(β) N(α)⁻¹`.** -/
+/-- *The multiplier of $`(\beta, \alpha)` is $`\operatorname{Nrd}(\beta) N(\alpha)^{-1}`.* -/
 theorem similitudeMultiplier_planeSimilitude (g : ℍ[R,a,b,c]ˣ × Eˣ) :
     (hermitianForm a b c).similitudeMultiplier R (planeSimilitude a b c g) =
       Units.map (normFormMonoidHom a b c) g.1 * (Units.map (QuadraticAlgebra.norm : E →* R) g.2)⁻¹
     := by
   simp
 
-/-- **The kernel of the action.** The pair `(β, α)` acts trivially exactly when `β` is the image
-of `α` and `α` is fixed by the conjugation of `R[ω]`. -/
+/-- *The kernel of the action.* The pair $`(\beta, \alpha)` acts trivially exactly when $`\beta` is
+the image of $`\alpha` and $`\alpha` is fixed by the conjugation of $`R[\omega]`. -/
 theorem planeAction_eq_one_iff (g : ℍ[R,a,b,c]ˣ × Eˣ) :
     planeAction a b c g = 1 ↔
       (g.1 : ℍ[R,a,b,c]) = ofQuadraticAlgebra c g.2 ∧ star (g.2 : E) = g.2 := by
@@ -360,7 +380,8 @@ theorem planeAction_eq_one_iff (g : ℍ[R,a,b,c]ˣ × Eˣ) :
     simp [hβ, ofQuadraticAlgebra_mul_comm_of_star_eq c hα, mul_assoc]
 
 /-- A pair acts trivially as a similitude exactly when it acts trivially on the plane: the
-multiplier `Nrd(β) N(α)⁻¹` of a trivially acting pair is automatically `1`. -/
+multiplier $`\operatorname{Nrd}(\beta) N(\alpha)^{-1}` of a trivially acting pair is automatically
+$`1`. -/
 theorem planeSimilitude_eq_one_iff (g : ℍ[R,a,b,c]ˣ × Eˣ) :
     planeSimilitude a b c g = 1 ↔ planeAction a b c g = 1 := by
   refine ⟨fun h => by simpa using congrArg ((hermitianForm a b c).similitudeToLinearEquiv R) h,
@@ -371,8 +392,8 @@ theorem planeSimilitude_eq_one_iff (g : ℍ[R,a,b,c]ˣ × Eˣ) :
   ext
   simp [hβ]
 
-/-- **The kernel of the action.** If `2` is regular in `R`, the pair `(β, α)` acts trivially on
-the plane exactly when `β = α = t` for a unit `t` of `R`. -/
+/-- *The kernel of the action.* If $`2` is regular in {lean}`R`, the pair $`(\beta, \alpha)` acts
+trivially on the plane exactly when $`\beta = \alpha = t` for a unit $`t` of {lean}`R`. -/
 theorem ker_planeSimilitude (h2 : IsRegular (2 : R)) :
     (planeSimilitude a b c).ker =
       ((Units.map (algebraMap R ℍ[R,a,b,c]).toMonoidHom).prod
@@ -419,8 +440,9 @@ private theorem hermitianForm_ne_zero : hermitianForm a b c ≠ 0 := fun h => by
   have := LinearMap.congr_fun₂ h (ofV 1) (ofV 1)
   simp at this
 
-/-- An isometry of the plane fixing `1` is conjugation `x ↦ δ x δ⁻¹` by a unit `δ` of `L`: it
-sends `j` to `j γ` with `N(γ) = 1`, and Hilbert 90 writes `γ = σ(δ) / δ`. -/
+/-- An isometry of the plane fixing $`1` is conjugation $`x \mapsto \delta x \delta^{-1}` by a unit
+$`\delta` of $`L`: it sends $`j` to $`j \gamma` with $`N(\gamma) = 1`, and Hilbert 90 writes
+$`\gamma = \sigma(\delta) / \delta`. -/
 private theorem exists_eq_planeAction_of_isometry [Fact (∀ r : K, r ^ 2 ≠ a + b * r)] (hc : c ≠ 0)
     (g : V ≃ₗ[L] V) (hiso : ∀ x y, hermitianForm a b c (g x) (g y) = hermitianForm a b c x y)
     (h1 : g (ofV 1) = ofV 1) :
@@ -461,11 +483,12 @@ private theorem exists_eq_planeAction_of_isometry [Fact (∀ r : K, r ^ 2 ≠ a 
       simp
     rw [hw, hδj, mul_assoc, ← map_mul, hδ, Units.mul_inv_cancel_right]
 
-/-- **Every similitude of the plane comes from a pair `(β, α)`.** If `L = K(ω)` is a field and
-`c ≠ 0`, every similitude of the Hermitian form on `ℍ[K,a,b,c]` is `x ↦ β x α⁻¹` for some
-`(β, α) ∈ ℍ[K,a,b,c]ˣ × Lˣ`. When `2 ≠ 0` in `K`, together with
-`TauCeti.QuaternionAlgebra.ker_planeSimilitude`, this identifies the unitary similitude group of the
-plane with `(ℍ[K,a,b,c]ˣ × Lˣ) / Kˣ`. -/
+/-- *Every similitude of the plane comes from a pair $`(\beta, \alpha)`.* If $`L = K(\omega)` is a
+field and $`c \ne 0`, every similitude of the Hermitian form on $`\mathbb{H}[K,a,b,c]` is
+$`x \mapsto \beta x \alpha^{-1}` for some $`(\beta, \alpha) \in \mathbb{H}[K,a,b,c]^x \times L^x`.
+When $`2 \ne 0` in {lean}`K`, together with {name}`TauCeti.QuaternionAlgebra.ker_planeSimilitude`,
+this identifies the unitary similitude group of the plane with
+$`(\mathbb{H}[K,a,b,c]^x \times L^x) / K^x`. -/
 theorem planeSimilitude_surjective [Fact (∀ r : K, r ^ 2 ≠ a + b * r)] (hc : c ≠ 0) :
     Function.Surjective (planeSimilitude a b c) := by
   rintro ⟨⟨g, ν⟩, hs⟩

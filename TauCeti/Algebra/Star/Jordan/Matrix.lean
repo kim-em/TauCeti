@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Star.Jordan.Basic
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 import TauCeti.Data.Matrix.Basis
 
+set_option doc.verso true
+
 /-!
 # Transpose as a Jordan star automorphism
 

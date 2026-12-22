@@ -8,11 +8,13 @@ module
 public import TauCeti.Algebra.TypeAHeckeAlgebra.BaseChange
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Symmetrizer.Basic
 
+set_option doc.verso true
+
 /-!
 # Coefficient change of parabolic Hecke sums
 
 Coefficient change preserves the weighted parabolic sum, with its weight mapped through
-`algebraMap`. In particular, the unnormalized row symmetrizer at the parameter `q` maps to
+{name}`algebraMap`. In particular, the unnormalized row symmetrizer at the parameter $`q` maps to
 the row symmetrizer at its image. No quantum factorial is inverted.
 -/
 

@@ -10,28 +10,31 @@ public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 public import Mathlib.LinearAlgebra.Dimension.Basic
 
 import TauCeti.Algebra.Algebra.Subalgebra.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cyclic permutation-word module of the type-A Hecke algebra
 
-Acting on the increasing word `0, …, n - 1` in the Jimbo word representation produces
+Acting on the increasing word $`0, \ldots, n - 1` in the Jimbo word representation produces
 exactly the span of words in which every letter occurs once. Thus the Hecke algebra maps
-onto a free module of rank `n!`. In particular, over every nontrivial commutative ring,
-its module rank is at least `n!`.
+onto a free module of rank $`n!`. In particular, over every nontrivial commutative ring,
+its module rank is at least $`n!`.
 
 This supplies the independence side of the permutation-basis construction: any family of
 Hecke elements taking the increasing word to the distinct permutation words is linearly
 independent. It does not identify the full tensor representation with the regular module,
 nor prove that the cyclic orbit map is injective.
 
-The construction uses `TypeAHeckeAlgebra.jimbo` and Mathlib's adjacent-transposition
-generation theorem `Equiv.Perm.mclosure_swap_castSucc_succ`.
+The construction uses {name (full := TauCeti.TypeAHeckeAlgebra.jimbo)}`TypeAHeckeAlgebra.jimbo` and
+Mathlib's adjacent-transposition generation theorem {name}`Equiv.Perm.mclosure_swap_castSucc_succ`.
 
 ## References
 
-* M. Jimbo, *A q-analogue of U(gl(N+1)), Hecke algebra, and the Yang-Baxter equation*,
+* M. Jimbo, _A q-analogue of U(gl(N+1)), Hecke algebra, and the Yang-Baxter equation_,
   Lett. Math. Phys. 11 (1986), 247–252.
-* M. Geck and G. Pfeiffer, *Characters of finite Coxeter groups and Iwahori–Hecke algebras*,
+* M. Geck and G. Pfeiffer, _Characters of finite Coxeter groups and Iwahori–Hecke algebras_,
   Chapter 4, for the permutation-basis theorem.
 -/
 
@@ -44,7 +47,7 @@ open Finsupp
 variable {R : Type*} [CommRing R] (q : Rˣ) {n : ℕ}
 
 /-- Evaluate the Jimbo action on the increasing word. Its image is exactly the span of
-permutation words (`range_permutationOrbit`). -/
+permutation words ({forward}`range_permutationOrbit`). -/
 noncomputable def permutationOrbit :
     TypeAHeckeAlgebra R q n →ₗ[R] ((Fin n → Fin n) →₀ R) :=
   (LinearMap.applyₗ (R := R) (single id 1)).comp (jimbo (Fin n) q).toLinearMap
@@ -149,7 +152,7 @@ theorem exists_linearIndependent_permutationOrbit :
     (Finsupp.linearIndependent_single_one R (Fin n → Fin n)).comp
       (fun σ : Equiv.Perm (Fin n) ↦ (σ : Fin n → Fin n)) Equiv.coe_fn_injective
 
-/-- The module rank of the type-A Hecke algebra on `n` strands is at least `n!`, over
+/-- The module rank of the type-A Hecke algebra on {lean}`n` strands is at least $`n!`, over
 every nontrivial commutative ring and for every unit Hecke parameter. -/
 theorem factorial_le_rank [Nontrivial R] :
     (n.factorial : Cardinal) ≤ Module.rank R (TypeAHeckeAlgebra R q n) := by

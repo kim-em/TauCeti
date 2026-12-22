@@ -8,22 +8,24 @@ module
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Reverse
 public import TauCeti.GroupTheory.Coxeter.Hecke.Matrix
 
+set_option doc.verso true
+
 /-!
 # Type-A regular Hecke matrices and PBW multiplication
 
 The general fixed-carrier matrices are defined in
-`TauCeti.GroupTheory.Coxeter.Hecke.Matrix`. Here we identify them with left and right
-multiplication by `g_i = q T_i` in the type-A PBW basis, and prove their adjacent braid
+{module}`TauCeti.GroupTheory.Coxeter.Hecke.Matrix`. Here we identify them with left and right
+multiplication by $`g_i = q T_i` in the type-A PBW basis, and prove their adjacent braid
 and distant commutation relations. The comparison reuses the regular representation and
-its coordinate map `TauCeti.TypeAHeckeAlgebra.basisTw_repr_apply`.
+its coordinate map {name}`TauCeti.TypeAHeckeAlgebra.basisTw_repr_apply`.
 
 For positive real parameters this PBW basis is orthonormal for the regular form of
-`TauCeti.Algebra.TypeAHeckeAlgebra.Regular.Form`. Together with the general continuity
-results, this realizes the parameter-dependent regular modules on one fixed carrier.
+{module -checked}`TauCeti.Algebra.TypeAHeckeAlgebra.Regular.Form`. Together with the general
+continuity results, this realizes the parameter-dependent regular modules on one fixed carrier.
 
 ## References
 
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999).
 -/
 
@@ -43,7 +45,7 @@ section Multiplication
 variable (q : Rˣ)
 
 open Classical in
-/-- The explicit left matrix is the matrix of multiplication by `g_i = q T_i` in the
+/-- The explicit left matrix is the matrix of multiplication by $`g_i = q T_i` in the
 PBW basis. For a star-fixed real or complex parameter this basis is orthonormal for the
 regular trace form. -/
 theorem heckeLeftMatrix_eq_leftMulMatrix [DecidableEq W] (i : Fin (n - 1)) :
@@ -55,7 +57,7 @@ theorem heckeLeftMatrix_eq_leftMulMatrix [DecidableEq W] (i : Fin (n - 1)) :
     basisTw_repr_apply, map_mul, regularRep_T, mul_apply_eq_comp]
 
 open Classical in
-/-- The explicit right matrix is the matrix of right multiplication by `g_i = q T_i`
+/-- The explicit right matrix is the matrix of right multiplication by $`g_i = q T_i`
 in the PBW basis. -/
 theorem heckeRightMatrix_eq_toMatrix [DecidableEq W] (i : Fin (n - 1)) :
     heckeRightMatrix cs (q : R) i = LinearMap.toMatrix (basisTw q cs) (basisTw q cs)

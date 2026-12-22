@@ -8,13 +8,15 @@ module
 public import TauCeti.Algebra.MonoidAlgebra.Twisted.Basic
 public import Mathlib.LinearAlgebra.BilinearForm.Properties
 
+set_option doc.verso true
+
 /-!
 # Based quantum tori
 
-The based quantum torus of an integral bilinear form `Λ` and a scalar unit `u` has
-basis `Xᵃ` and multiplication `Xᵃ Xᵇ = u ^ Λ(a,b) • Xᵃ⁺ᵇ`. It is constructed from
-`TauCeti.twistedMonoidAlgebra`, using the factor set obtained by exponentiating `Λ`.
-For an alternating form, the inverse of `Xᵃ` is exactly `X⁻ᵃ`.
+The based quantum torus of an integral bilinear form $`\Lambda` and a scalar unit $`u` has
+basis $`X^a` and multiplication $`X^a X^b = u^{\Lambda}(a,b) \cdot X^{a+b}`. It is constructed from
+{name}`TauCeti.twistedMonoidAlgebra`, using the factor set obtained by exponentiating $`\Lambda`.
+For an alternating form, the inverse of $`X^a` is exactly $`X^{-a}`.
 
 The construction works over commutative semirings and on any additive commutative
 group of exponents. In particular, it applies to the finite free exponent lattices
@@ -23,7 +25,7 @@ hypothesis on the scalar parameter is used.
 
 ## References
 
-* A. Berenstein and A. Zelevinsky, *Quantum cluster algebras*, Advances in Mathematics
+* A. Berenstein and A. Zelevinsky, _Quantum cluster algebras_, Advances in Mathematics
   195 (2005), §4, especially (4.1).
 -/
 
@@ -52,7 +54,7 @@ instance (u : Rˣ) (Λ : LinearMap.BilinForm ℤ L) : IsFactorSet (factorSet u �
 
 end QuantumTorus
 
-/-- The based quantum torus with scalar unit `u` and integral form `Λ`, realized as
+/-- The based quantum torus with scalar unit {lean}`u` and integral form {lean}`Λ`, realized as
 its twisted group algebra. Alternation is needed for the normalized inverse and
 commutation formulas, but not for the algebra construction. -/
 noncomputable abbrev QuantumTorus (R : Type*) [CommSemiring R] (L : Type*) [AddCommGroup L]
@@ -64,7 +66,7 @@ namespace QuantumTorus
 variable {R L : Type*} [CommSemiring R] [AddCommGroup L]
   {u : Rˣ} {Λ : LinearMap.BilinForm ℤ L}
 
-/-- The normalized monomial with exponent `a`. -/
+/-- The normalized monomial with exponent {lean}`a`. -/
 noncomputable def monomial (u : Rˣ) (Λ : LinearMap.BilinForm ℤ L) (a : L) :
     QuantumTorus R L u Λ :=
   TwistedMonoidAlgebra.of (Multiplicative.ofAdd a)
@@ -141,7 +143,7 @@ theorem basis_repr_monomial_mul_apply_sub (f : QuantumTorus R L u Λ) (b c : L) 
       (Multiplicative.ofAdd b) (Multiplicative.ofAdd c)
 
 open scoped Pointwise in
-/-- The basis support of a product in `QuantumTorus` is contained in the sum of the factor
+/-- The basis support of a product in {name}`QuantumTorus` is contained in the sum of the factor
 supports. -/
 theorem support_basis_repr_mul_subset [DecidableEq L] (f g : QuantumTorus R L u Λ) :
     ((basis u Λ).repr (f * g)).support ⊆
@@ -181,7 +183,7 @@ theorem ringHom_ext {B : Type*} [Semiring B] {f g : QuantumTorus R L u Λ →+* 
       Algebra.smul_def, map_mul, hr, hm]
 
 /-- Extend a family satisfying the normalized multiplication rule to an algebra map.
-Uniqueness is `QuantumTorus.algHom_ext`. -/
+Uniqueness is {name}`QuantumTorus.algHom_ext`. -/
 noncomputable def lift (u : Rˣ) (Λ : LinearMap.BilinForm ℤ L)
     {B : Type*} [Semiring B] [Algebra R B]
     (M : L → B) (hzero : M 0 = 1)
@@ -289,7 +291,7 @@ theorem monomial_pow (hΛ : Λ.IsAlt) (a : L) (n : ℕ) :
   simpa only [Units.val_pow_eq_pow_val, val_monomialUnit] using
     congrArg Units.val (monomialUnit_pow hΛ a n)
 
-/-- Alternation gives the usual quasi-commutation factor `u ^ (2 * Λ(a,b))`. -/
+/-- Alternation gives the usual quasi-commutation factor $`u^{2 \cdot \Lambda(a,b)}`. -/
 theorem monomial_mul_monomial_eq_smul_mul (hΛ : Λ.IsAlt) (a b : L) :
     monomial u Λ a * monomial u Λ b =
       ((u ^ (2 * Λ a b) : Rˣ) : R) • (monomial u Λ b * monomial u Λ a) := by
@@ -299,15 +301,15 @@ theorem monomial_mul_monomial_eq_smul_mul (hΛ : Λ.IsAlt) (a b : L) :
   rw [monomial_mul_monomial, monomial_mul_monomial, smul_smul, ← Units.val_mul,
     ← zpow_add, hexp, add_comm b a]
 
-/-- For an alternating integral form, pairing with a natural multiple of `n` on the right is
-`Λ(p, j • n) = -j * Λ(n, p)`. -/
+/-- For an alternating integral form, pairing with a natural multiple of {lean}`n` on the right is
+$`\Lambda(p, j \cdot n) = -j \cdot \Lambda(n, p)`. -/
 theorem _root_.LinearMap.BilinForm.IsAlt.apply_nsmul_eq_neg_mul_swap
     {Λ : LinearMap.BilinForm ℤ L} (hΛ : Λ.IsAlt) (n p : L) (j : ℕ) :
     Λ p (j • n) = -(j : ℤ) * Λ n p := by
   rw [← natCast_zsmul n j, map_smul, smul_eq_mul, ← hΛ.neg_eq n p, mul_neg, neg_mul]
 
 /-- For an alternating form, the commutator of two normalized monomials is
-`z^a z^b - z^b z^a = (u ^ Λ(a, b) - u ^ (-Λ(a, b))) • z^(a + b)`. -/
+$`z^a z^b - z^b z^a = (u^{\Lambda}(a, b) - u^{-\Lambda(a, b)}) \cdot z^{a + b}`. -/
 theorem monomial_mul_sub_mul_monomial {R : Type*} [CommRing R] {u : Rˣ}
     {Λ : LinearMap.BilinForm ℤ L} (hΛ : Λ.IsAlt) (a b : L) :
     monomial u Λ a * monomial u Λ b - monomial u Λ b * monomial u Λ a =
@@ -315,7 +317,7 @@ theorem monomial_mul_sub_mul_monomial {R : Type*} [CommRing R] {u : Rˣ}
   rw [monomial_mul_monomial, monomial_mul_monomial, hΛ.neg_eq a b, add_comm b a, sub_smul]
 
 /-- When all twist factors are one, the based torus is the ordinary group algebra,
-with its normalized monomial basis preserved. In particular this applies at `u = 1`
+with its normalized monomial basis preserved. In particular this applies at $`u = 1`
 and for the zero form. -/
 noncomputable def untwistedEquiv (u : Rˣ) (Λ : LinearMap.BilinForm ℤ L)
     (h : ∀ a b, u ^ (Λ a b) = 1) :

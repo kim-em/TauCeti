@@ -10,6 +10,8 @@ public import TauCeti.Algebra.MvPolynomial.PDeriv
 public import Mathlib.RingTheory.Derivation.Lie
 public import TauCeti.Algebra.Vertex.Reconstruction
 
+set_option doc.verso true
+
 /-!
 # The polynomial beta-gamma vertex algebra
 
@@ -49,10 +51,10 @@ with beta-beta and gamma-gamma products regular
 
 ## References
 
-* Fedor K. Popov, [Lean_VOA](https://github.com/Fedor-Popov/Lean_VOA), revision
+* Fedor K. Popov, [Lean\_VOA](https://github.com/Fedor-Popov/Lean_VOA), revision
   faedf8eb9e3fe275d3ac09e645aac694e496e965, `VOA/Examples/BetaGammaField.lean`,
   for the one-pair formalization, with Leonardo Rastelli's informal mathematical contribution.
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, Cambridge University Press (2007),
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, Cambridge University Press (2007),
   §5.3.3 and §5.4.1, for the Weyl algebra of the positive roots and its Fock module.
 -/
 
@@ -68,14 +70,14 @@ open MvPolynomial
 
 variable {ι R : Type*} [CommRing R]
 
-/-- The beta mode of the pair `a`: creation at negative indices, differentiation at nonnegative
-indices. -/
+/-- The beta mode of the pair {lean}`a`: creation at negative indices, differentiation at
+nonnegative indices. -/
 def betaMode {R : Type*} [CommSemiring R] (a : ι) (n : ℤ) :
     Module.End R (MvPolynomial (ι × (ℕ ⊕ ℕ)) R) :=
   oscLower R (fun i : ι × (ℕ ⊕ ℕ) ↦ i.2.isRight)
     (a, if 0 ≤ n then Sum.inr n.toNat else Sum.inl (-n - 1).toNat)
 
-/-- The gamma mode of the pair `a` in physical indexing: creation for indices at most zero. -/
+/-- The gamma mode of the pair {lean}`a` in physical indexing: creation for indices at most zero. -/
 def gammaMode (a : ι) (n : ℤ) : Module.End R (MvPolynomial (ι × (ℕ ⊕ ℕ)) R) :=
   oscRaise R (fun i : ι × (ℕ ⊕ ℕ) ↦ i.2.isRight)
     (a, if 0 < n then Sum.inl (n - 1).toNat else Sum.inr (-n).toNat)
@@ -123,7 +125,7 @@ theorem gammaMode_apply_one_of_pos (a : ι) {n : ℤ} (hn : 0 < n) :
   simp [hn]
 
 /-- The beta and gamma modes satisfy the Weyl commutation relations on every polynomial:
-`[β_(a,m), γ_(b,n)] = δ_(a,b) δ_(m+n,0)`. -/
+$`[\beta_{a,m}, \gamma_{b,n}] = \delta_{a,b} \delta_{m+n,0}`. -/
 theorem betaMode_gammaMode_sub_gammaMode_betaMode [DecidableEq ι] (a b : ι) (m n : ℤ)
     (p : MvPolynomial (ι × (ℕ ⊕ ℕ)) R) :
     betaMode a m (gammaMode b n p) - gammaMode b n (betaMode a m p) =
@@ -173,7 +175,7 @@ theorem exists_forall_mode_apply_eq_zero (p : MvPolynomial (ι × (ℕ ⊕ ℕ))
   · rw [gammaMode_apply_of_pos a (by omega),
       hN (a, Sum.inl (n - 1).toNat) (by simp; omega), neg_zero]
 
-/-- The beta field of the pair `a`, with normalized modes equal to the physical beta modes. -/
+/-- The beta field of the pair {lean}`a`, with normalized modes equal to the physical beta modes. -/
 def betaField (a : ι) : VertexOperator R (MvPolynomial (ι × (ℕ ⊕ ℕ)) R) :=
   VertexOperator.of_coeff (fun j ↦ betaMode a (-j - 1)) fun p ↦ by
     obtain ⟨N, hN⟩ := exists_forall_mode_apply_eq_zero p
@@ -181,8 +183,8 @@ def betaField (a : ι) : VertexOperator R (MvPolynomial (ι × (ℕ ⊕ ℕ)) R)
     by_contra h
     exact hj (hN a (-j - 1) (by omega)).1
 
-/-- The gamma field of the pair `a`; its normalized mode `n` is the physical gamma mode
-`n + 1`. -/
+/-- The gamma field of the pair {lean}`a`; its normalized mode $`n` is the physical gamma mode
+$`n + 1`. -/
 def gammaField (a : ι) : VertexOperator R (MvPolynomial (ι × (ℕ ⊕ ℕ)) R) :=
   VertexOperator.of_coeff (fun j ↦ gammaMode a (-j)) fun p ↦ by
     obtain ⟨N, hN⟩ := exists_forall_mode_apply_eq_zero p
@@ -248,9 +250,9 @@ theorem isLocalOfOrder_gammaField (a b : ι) :
   intro p
   exact gammaMode_comm a b (m + 1) (n + 1) p
 
-/-- The derivation sending each creation variable `X (a, i)` to
-`(level i + 1) • X (a, successor i)`, used as translation by the reconstructed vertex
-algebra. -/
+/-- The derivation sending each creation variable $`X(a, i)` to
+$`(\operatorname{level}(i) + 1) \cdot X(a, \operatorname{successor}(i))`, used as translation by the
+reconstructed vertex algebra. -/
 def translation {R : Type*} [CommSemiring R] :
     Derivation R (MvPolynomial (ι × (ℕ ⊕ ℕ)) R) (MvPolynomial (ι × (ℕ ⊕ ℕ)) R) :=
   mkDerivation R fun i ↦ (Sum.elim id id i.2 + 1) • X (i.1, Sum.map Nat.succ Nat.succ i.2)
@@ -433,20 +435,22 @@ theorem lie_translation_ncoeff_gammaField (a : ι) (n : ℤ) :
     show n + 1 - 1 = n by omega, show n - 1 + 1 = n by omega]
     using translation_gammaMode_sub_gammaMode_translation a (n + 1) p
 
-/-! ### Products of the generating states -/
+/-! # Products of the generating states -/
 
-/-- **The beta-gamma operator product expansion** `β_a(z) γ_b(w) ∼ δ_(a,b) / (z - w)`: for
-`n ≥ 0`, the beta mode `n` sends the gamma creation state of `b` to the vacuum when `n = 0` and
-`a = b`, and to zero otherwise. -/
+/-- *The beta-gamma operator product expansion*
+$`\beta_a(z) \gamma_b(w) \sim \delta_{a,b} / (z - w)`: for $`n \ge 0`, the beta mode {lean}`n` sends
+the gamma creation state of {lean}`b` to the vacuum when $`n = 0` and $`a = b`, and to zero
+otherwise. -/
 theorem ncoeff_natCast_betaField_X_inr_zero [DecidableEq ι] (a b : ι) (n : ℕ) :
     ((betaField (R := R) a)[[(n : ℤ)]]) (X (b, Sum.inr 0)) =
       if a = b ∧ n = 0 then 1 else 0 := by
   rw [ncoeff_betaField, betaMode_apply_of_nonneg a (by omega), pderiv_X, Int.toNat_natCast]
   simp [Pi.single_apply, eq_comm]
 
-/-- **The gamma-beta operator product expansion** `γ_b(z) β_a(w) ∼ -δ_(a,b) / (z - w)`: for
-`n ≥ 0`, the normalized gamma mode `n` sends the beta creation state of `a` to minus the vacuum
-when `n = 0` and `a = b`, and to zero otherwise. -/
+/-- *The gamma-beta operator product expansion*
+$`\gamma_b(z) \beta_a(w) \sim -\delta_{a,b} / (z - w)`: for $`n \ge 0`, the normalized gamma mode
+{lean}`n` sends the beta creation state of {lean}`a` to minus the vacuum when $`n = 0` and $`a = b`,
+and to zero otherwise. -/
 theorem ncoeff_natCast_gammaField_X_inl_zero [DecidableEq ι] (a b : ι) (n : ℕ) :
     ((gammaField (R := R) b)[[(n : ℤ)]]) (X (a, Sum.inl 0)) =
       if a = b ∧ n = 0 then -1 else 0 := by
@@ -472,19 +476,19 @@ theorem ncoeff_natCast_gammaField_X_inr_zero (a b : ι) (n : ℕ) :
   rw [ncoeff_gammaField, gammaMode_apply_of_pos a (by omega), pderiv_X]
   simp
 
-/-- The beta creation state of the pair `a` is `β_(a,-1)` applied to the vacuum. -/
+/-- The beta creation state of the pair {lean}`a` is $`\beta_{a,-1}` applied to the vacuum. -/
 theorem ncoeff_neg_one_betaField_one (a : ι) :
     ((betaField (R := R) a)[[-1]]) 1 = X (a, Sum.inl 0) := by
   rw [ncoeff_betaField, betaMode_apply_of_neg a (by omega)]
   simp
 
-/-- The gamma creation state of the pair `a` is `γ_(a,0)` applied to the vacuum. -/
+/-- The gamma creation state of the pair {lean}`a` is $`\gamma_{a,0}` applied to the vacuum. -/
 theorem ncoeff_neg_one_gammaField_one (a : ι) :
     ((gammaField (R := R) a)[[-1]]) 1 = X (a, Sum.inr 0) := by
   rw [ncoeff_gammaField, gammaMode_apply_of_nonpos a (by omega)]
   simp
 
-/-! ### The beta-gamma vertex algebra -/
+/-! # The beta-gamma vertex algebra -/
 
 section VertexAlgebra
 
@@ -492,7 +496,7 @@ variable [HasUniqueDiv (MvPolynomial (ι × (ℕ ⊕ ℕ)) R)]
 
 /-- The full beta-gamma formal vertex algebra, reconstructed from the beta and gamma fields of
 all pairs. The polynomial carrier must have torsion-free additive group, expressed by
-`HasUniqueDiv`, as required by the canonical reconstruction constructor. For example, a
+{name}`HasUniqueDiv`, as required by the canonical reconstruction constructor. For example, a
 ℚ-algebra satisfies this condition, so the complex polynomial carrier gives the original
 specialization. -/
 def formalVertexAxioms : FormalVertexAxioms R (MvPolynomial (ι × (ℕ ⊕ ℕ)) R) :=
@@ -529,7 +533,7 @@ theorem formalVertexAxioms_translation :
     (formalVertexAxioms (R := R) (ι := ι)).translation = translation.toLinearMap :=
   FormalVertexAxioms.ofGeneratingFields_translation ..
 
-/-- The field of the beta creation state of the pair `a` is the beta field of `a`. -/
+/-- The field of the beta creation state of the pair {lean}`a` is the beta field of {lean}`a`. -/
 @[simp]
 theorem formalVertexAxioms_field_X_inl_zero (a : ι) :
     (formalVertexAxioms (R := R)).field (X (a, Sum.inl 0)) = betaField a := by
@@ -537,7 +541,7 @@ theorem formalVertexAxioms_field_X_inl_zero (a : ι) :
   exact FormalVertexAxioms.ofGeneratingFields_field_ncoeff_neg_one_apply_vacuum _ _ _ _
     (Sum.inl a)
 
-/-- The field of the gamma creation state of the pair `a` is the gamma field of `a`. -/
+/-- The field of the gamma creation state of the pair {lean}`a` is the gamma field of {lean}`a`. -/
 @[simp]
 theorem formalVertexAxioms_field_X_inr_zero (a : ι) :
     (formalVertexAxioms (R := R)).field (X (a, Sum.inr 0)) = gammaField a := by
@@ -546,7 +550,7 @@ theorem formalVertexAxioms_field_X_inr_zero (a : ι) :
     (Sum.inr a)
 
 /-- The fields of the beta-gamma vertex algebra are iterated products of the beta fields:
-`Y(β_(a,n) b, z) = β_a(z)₍ₙ₎ Y(b, z)`. -/
+$`Y(\beta_{a,n} b, z) = \beta_a(z)_{(n)} Y(b, z)`. -/
 theorem formalVertexAxioms_field_betaMode_apply (a : ι) (n : ℤ)
     (b : MvPolynomial (ι × (ℕ ⊕ ℕ)) R) :
     (formalVertexAxioms (R := R)).field (betaMode a n b) =
@@ -555,7 +559,7 @@ theorem formalVertexAxioms_field_betaMode_apply (a : ι) (n : ℤ)
   exact FormalVertexAxioms.ofGeneratingFields_field_ncoeff_apply _ _ _ _ (Sum.inl a) n b
 
 /-- The fields of the beta-gamma vertex algebra are iterated products of the gamma fields, with
-the physical gamma index shifted by one: `Y(γ_(a,n+1) b, z) = γ_a(z)₍ₙ₎ Y(b, z)`. -/
+the physical gamma index shifted by one: $`Y(\gamma_{a,n+1} b, z) = \gamma_a(z)_{(n)} Y(b, z)`. -/
 theorem formalVertexAxioms_field_gammaMode_apply (a : ι) (n : ℤ)
     (b : MvPolynomial (ι × (ℕ ⊕ ℕ)) R) :
     (formalVertexAxioms (R := R)).field (gammaMode a (n + 1) b) =
@@ -563,9 +567,9 @@ theorem formalVertexAxioms_field_gammaMode_apply (a : ι) (n : ℤ)
   rw [← ncoeff_gammaField]
   exact FormalVertexAxioms.ofGeneratingFields_field_ncoeff_apply _ _ _ _ (Sum.inr a) n b
 
-/-- **Uniqueness of the beta-gamma vertex algebra.** A formal vertex algebra on the polynomial
-carrier with vacuum `1`, the polynomial translation and the beta and gamma fields as the fields
-of the creation states of every pair is `formalVertexAxioms`. -/
+/-- *Uniqueness of the beta-gamma vertex algebra.* A formal vertex algebra on the polynomial
+carrier with vacuum $`1`, the polynomial translation and the beta and gamma fields as the fields
+of the creation states of every pair is {name}`formalVertexAxioms`. -/
 theorem eq_formalVertexAxioms {A : FormalVertexAxioms R (MvPolynomial (ι × (ℕ ⊕ ℕ)) R)}
     (hvac : A.vacuum = 1) (htr : A.translation = translation.toLinearMap)
     (hbeta : ∀ a : ι, A.field (X (a, Sum.inl 0)) = betaField a)

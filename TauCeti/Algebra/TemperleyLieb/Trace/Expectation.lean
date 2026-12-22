@@ -10,68 +10,77 @@ public import TauCeti.Algebra.TemperleyLieb.Trace.Radical
 public import TauCeti.Algebra.TemperleyLieb.Trace.Star
 public import TauCeti.RingTheory.Ideal.Quotient.Star
 public import TauCeti.RingTheory.TraceFunctional.Expectation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditional expectations in the Jones quotient tower
 
-Fix a Markov trace `tr` on the Temperley–Lieb tower over a field `K`, and write
-`Q_n = TL_n ⧸ R_n` for the quotient of the algebra on `n` strands by the trace radical `R_n`.
+Fix a Markov trace $`\operatorname{tr}` on the Temperley–Lieb tower over a field $`K`, and write
+$`Q_n = TL_n / R_n` for the quotient of the algebra on $`n` strands by the trace radical $`R_n`.
 The quotients are finite-dimensional, their induced traces have nondegenerate multiplication
-pairings, and strand inclusion induces maps `ι : Q_n → Q_(n+1)` along which the
-unnormalized traces pick up a factor `δ`.
+pairings, and strand inclusion induces maps $`\iota : Q_n \to Q_{n+1}` along which the
+unnormalized traces pick up a factor $`\delta`.
 
-This file constructs the conditional expectations `E : Q_(n+1) → Q_n` of this tower,
-`TauCeti.TemperleyLieb.IsMarkovTrace.quotientExpectation`. The expectation `E a` is the unique
-element with `tr (E a * y) = δ⁻¹ * tr (a * ι y)` for all `y`, so for `δ ≠ 0` it preserves the
-normalized traces `δ⁻ⁿ tr`. It is a `Q_n`-bimodule map, and for `δ ≠ 0` it retracts the strand
-inclusion. On the tower normal form at `n + 2` strands it is the scaled closure of the last
-strand:
+This file constructs the conditional expectations $`E : Q_{n+1} \to Q_n` of this tower,
+{forward}`TauCeti.TemperleyLieb.IsMarkovTrace.quotientExpectation`. The expectation $`E(a)` is the
+unique element with $`tr(E(a) \cdot y) = \delta^{-1} \cdot tr(a \cdot \iota(y))` for all $`y`, so
+for $`\delta \ne 0` it preserves the normalized traces $`\delta^{-n} tr`. It is a $`Q_n`-bimodule
+map, and for $`\delta \ne 0` it retracts the strand inclusion. On the tower normal form at $`n + 2`
+strands it is the scaled closure of the last strand:
 
-`E (ι a * e * ι b) = δ⁻¹ • (a * b)`, and for `δ ≠ 0` also `E (ι a) = a`,
+$`E(\iota(a) \cdot e \cdot \iota(b)) = \delta^{-1} \cdot (a \cdot b)`, and for $`\delta \ne 0` also
+$`E(\iota(a)) = a`,
 
-where `e` is the last generator, and for `δ ≠ 0` these two identities determine `E`. In
-particular `E (δ⁻¹ • e) = δ⁻² • 1`, Jones's relation for the projection of the basic construction.
-For `δ ≠ 0` the expectation also computes the sandwich of the tower normal form at every `n ≥ 0`:
-`e * ι x * e = δ • ι (ι (E x)) * e`, the relation `p x p = ι (ι (E x)) p` of the basic
-construction for the Jones projection `p = δ⁻¹ • e`. At a self-adjoint loop parameter, the
-expectations commute with the analytic adjoint. No positivity is assumed; at the admissible loop
-parameters these are the expectations of the positive Jones quotients.
+where $`e` is the last generator, and for $`\delta \ne 0` these two identities determine $`E`. In
+particular $`E (\delta^{-1} \cdot e) = \delta^{-2} \cdot 1`, Jones's relation for the projection of
+the basic construction. For $`\delta \ne 0` the expectation also computes the sandwich of the tower
+normal form at every $`n \ge 0`:
+$`e \cdot \iota(x) \cdot e = \delta \cdot \iota(\iota(E(x))) \cdot e`, the relation
+$`p x p = \iota(\iota(E(x))) p` of the basic construction for the Jones projection
+$`p = \delta^{-1} \cdot e`. At a self-adjoint loop parameter, the expectations commute with the
+analytic adjoint. No positivity is assumed; at the admissible loop parameters these are the
+expectations of the positive Jones quotients.
 
 The first-strand shift commutes with the quotient expectation
-(`quotientExpectation_quotientShift`). For `δ ≠ 0` this compatibility makes the shifted
-and ordinary rows form commuting squares for the normalized trace.
+({forward (full := TauCeti.TemperleyLieb.IsMarkovTrace.quotientExpectation_quotientShift)}`quotientExpectation_quotientShift`).
+For $`\delta \ne 0` this compatibility makes the shifted and ordinary rows form commuting squares
+for the normalized trace.
 
 ## Main definitions
 
-* `TauCeti.TemperleyLieb.IsMarkovTrace.quotientExpectation`: the conditional expectation from the
-  quotient on `n + 1` strands to the quotient on `n` strands.
+* {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.quotientExpectation`: the conditional expectation
+  from the quotient on $`n + 1` strands to the quotient on $`n` strands.
 
 ## Main results
 
-* `TauCeti.TemperleyLieb.IsMarkovTrace.quotientTrace_quotientExpectation_mul`: the defining
+* {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.quotientTrace_quotientExpectation_mul`: the defining
   trace identity.
-* `TauCeti.TemperleyLieb.IsMarkovTrace.quotientExpectation_mul_quotientStrandIncl`,
-  `TauCeti.TemperleyLieb.IsMarkovTrace.quotientExpectation_quotientStrandIncl_mul`: the bimodule
-  identities.
-* `TauCeti.TemperleyLieb.IsMarkovTrace.eq_quotientExpectation_of_quotientStrandIncl_mul`:
-  uniqueness among left `quotientStrandIncl`-module maps compatible with the quotient trace.
-* `TauCeti.TemperleyLieb.IsMarkovTrace.quotientExpectation_quotientStrandIncl`: for `δ ≠ 0`, the
-  expectation retracts the strand inclusion.
-* `TauCeti.TemperleyLieb.IsMarkovTrace.quotientExpectation_mk_strandIncl_mul_e_last_mul`: the
-  expectation closes the last strand, with the factor `δ⁻¹`.
-* `TauCeti.TemperleyLieb.IsMarkovTrace.eq_quotientExpectation`: for `δ ≠ 0`, the closure
-  identities on the tower normal form determine the expectation.
-* `TauCeti.TemperleyLieb.IsMarkovTrace.mk_e_last_mul_quotientStrandIncl_mul_mk_e_last`: for
-  `δ ≠ 0`, the basic construction relation `e * ι x * e = δ • ι (ι (E x)) * e`.
-* `TauCeti.TemperleyLieb.IsMarkovTrace.quotientExpectation_star`: the expectations commute with
-  the analytic adjoint.
+* {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.quotientExpectation_mul_quotientStrandIncl`,
+  {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.quotientExpectation_quotientStrandIncl_mul`: the
+  bimodule identities.
+* {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.eq_quotientExpectation_of_quotientStrandIncl_mul`:
+  uniqueness among left {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.quotientStrandIncl`-module
+  maps compatible with the quotient trace.
+* {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.quotientExpectation_quotientStrandIncl`: for
+  $`\delta \ne 0`, the expectation retracts the strand inclusion.
+* {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.quotientExpectation_mk_strandIncl_mul_e_last_mul`:
+  the expectation closes the last strand, with the factor $`\delta^{-1}`.
+* {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.eq_quotientExpectation`: for $`\delta \ne 0`, the
+  closure identities on the tower normal form determine the expectation.
+* {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.mk_e_last_mul_quotientStrandIncl_mul_mk_e_last`: for
+  $`\delta \ne 0`, the basic construction relation
+  $`e \cdot \iota(x) \cdot e = \delta \cdot \iota(\iota(E(x))) \cdot e`.
+* {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.quotientExpectation_star`: the expectations commute
+  with the analytic adjoint.
 
 ## References
 
-* V. F. R. Jones, *Index for subfactors*, Invent. Math. 72 (1983), 1–25, §§3–4.
-* F. M. Goodman, P. de la Harpe and V. F. R. Jones, *Coxeter graphs and towers of algebras*,
+* V. F. R. Jones, _Index for subfactors_, Invent. Math. 72 (1983), 1–25, §§3–4.
+* F. M. Goodman, P. de la Harpe and V. F. R. Jones, _Coxeter graphs and towers of algebras_,
   MSRI Publications 14, Springer, 1989, §2.8.
-* D. Penneys, *Unitary Quantum Symmetries Lite*, Chapter 4, Sections 4.4–4.5.
+* D. Penneys, _Unitary Quantum Symmetries Lite_, Chapter 4, Sections 4.4–4.5.
 -/
 
 public section
@@ -81,9 +90,9 @@ namespace TauCeti.TemperleyLieb.IsMarkovTrace
 variable {K : Type*} [Field K] {δ : K} {tr : ∀ n : ℕ, TemperleyLieb K δ n →ₗ[K] K}
   (htr : IsMarkovTrace K δ tr)
 
-/-- The conditional expectation of the Jones quotient tower from `n + 1` to `n` strands: the
-element `E a` is determined by `tr (E a * y) = δ⁻¹ * tr (a * ι y)` for all `y`, where `ι` is the
-strand map of the quotients. -/
+/-- The conditional expectation of the Jones quotient tower from $`n + 1` to {lean}`n` strands: the
+element $`E(a)` is determined by $`tr(E(a) \cdot y) = \delta^{-1} \cdot tr(a \cdot \iota(y))` for
+all $`y`, where $`\iota` is the strand map of the quotients. -/
 noncomputable def quotientExpectation (n : ℕ) :
     htr.Quotient (n + 1) →ₗ[K] htr.Quotient n :=
   ((tr n).quotientTrace (htr.map_mul_comm n)).traceExpectation
@@ -108,8 +117,8 @@ theorem quotientExpectation_eq_iff {n : ℕ}
           (a * htr.quotientStrandIncl n y) := by
   simp [quotientExpectation, LinearMap.traceExpectation_eq_iff]
 
-/-- The conditional expectation scales the quotient traces by `δ⁻¹`; equivalently, it preserves
-the normalized traces `δ⁻ⁿ tr`. -/
+/-- The conditional expectation scales the quotient traces by $`\delta^{-1}`; equivalently, it
+preserves the normalized traces $`\delta^{-n} tr`. -/
 @[simp]
 theorem quotientTrace_quotientExpectation (n : ℕ) (a : htr.Quotient (n + 1)) :
     (tr n).quotientTrace (htr.map_mul_comm n) (htr.quotientExpectation n a) =
@@ -143,7 +152,7 @@ theorem quotientExpectation_mul_quotientStrandIncl (n : ℕ)
       htr.quotientExpectation n a * y :=
   LinearMap.traceExpectation_mul_algHom _ _ _ _ a y
 
-/-- The scaled quotient trace `δ⁻¹ tr` on `n + 1` strands is tracial. -/
+/-- The scaled quotient trace $`\delta^{-1} tr` on $`n + 1` strands is tracial. -/
 private theorem smul_quotientTrace_mul_comm (n : ℕ)
     (a b : htr.Quotient (n + 1)) :
     (δ⁻¹ • (tr (n + 1)).quotientTrace (htr.map_mul_comm (n + 1))) (a * b) =
@@ -160,8 +169,8 @@ theorem quotientExpectation_quotientStrandIncl_mul (n : ℕ)
     (LinearMap.quotientTrace_mul_comm _ (htr.map_mul_comm n))
     (htr.smul_quotientTrace_mul_comm n) x a
 
-/-- Uniqueness of `quotientExpectation`: any left `quotientStrandIncl`-linear map scaling the
-quotient trace by `δ⁻¹` equals `quotientExpectation`. -/
+/-- Uniqueness of {name}`quotientExpectation`: any left {name}`quotientStrandIncl`-linear map
+scaling the quotient trace by $`\delta^{-1}` equals {name}`quotientExpectation`. -/
 theorem eq_quotientExpectation_of_quotientStrandIncl_mul {n : ℕ}
     (g : htr.Quotient (n + 1) →ₗ[K] htr.Quotient n)
     (hmul : ∀ x y, g (htr.quotientStrandIncl n x * y) = x * g y)
@@ -173,7 +182,8 @@ theorem eq_quotientExpectation_of_quotientStrandIncl_mul {n : ℕ}
   rw [LinearMap.quotientTrace_mul_comm _ (htr.map_mul_comm n), ← hmul, htrace,
     LinearMap.quotientTrace_mul_comm _ (htr.map_mul_comm (n + 1))]
 
-/-- For `δ ≠ 0`, the strand map carries the scaled trace `δ⁻¹ tr` back to `tr`. -/
+/-- For $`\delta \ne 0`, the strand map carries the scaled trace $`\delta^{-1} tr` back to
+{lean}`tr`. -/
 private theorem comp_quotientStrandIncl (hδ : δ ≠ 0) (n : ℕ) :
     (δ⁻¹ • (tr (n + 1)).quotientTrace (htr.map_mul_comm (n + 1))) ∘ₗ
         (htr.quotientStrandIncl n).toLinearMap =
@@ -181,19 +191,19 @@ private theorem comp_quotientStrandIncl (hδ : δ ≠ 0) (n : ℕ) :
   ext x
   simp [inv_mul_cancel_left₀ hδ]
 
-/-- For `δ ≠ 0`, the conditional expectation is unital. -/
+/-- For $`\delta \ne 0`, the conditional expectation is unital. -/
 @[simp]
 theorem quotientExpectation_one (hδ : δ ≠ 0) (n : ℕ) : htr.quotientExpectation n 1 = 1 :=
   LinearMap.traceExpectation_one _ (htr.comp_quotientStrandIncl hδ n)
 
-/-- For `δ ≠ 0`, the conditional expectation retracts the strand map of the quotients. -/
+/-- For $`\delta \ne 0`, the conditional expectation retracts the strand map of the quotients. -/
 @[simp]
 theorem quotientExpectation_quotientStrandIncl (hδ : δ ≠ 0) (n : ℕ) (x : htr.Quotient n) :
     htr.quotientExpectation n (htr.quotientStrandIncl n x) = x :=
   LinearMap.traceExpectation_algHom _ (htr.comp_quotientStrandIncl hδ n) x
 
-/-- For `δ ≠ 0`, the conditional expectation of an element with no cap on the last strand is that
-element on one strand fewer. -/
+/-- For $`\delta \ne 0`, the conditional expectation of an element with no cap on the last strand is
+that element on one strand fewer. -/
 @[simp]
 theorem quotientExpectation_mk_strandIncl (hδ : δ ≠ 0) (n : ℕ) (a : TemperleyLieb K δ (n + 1)) :
     htr.quotientExpectation (n + 1) (Ideal.Quotient.mk (htr.traceRadical (n + 2)) (strandIncl a)) =
@@ -201,8 +211,9 @@ theorem quotientExpectation_mk_strandIncl (hδ : δ ≠ 0) (n : ℕ) (a : Temper
   rw [← strandInclAll_succ, ← htr.quotientStrandIncl_mk,
     quotientExpectation_quotientStrandIncl _ hδ]
 
-/-- The last generator has conditional expectation `δ⁻¹ • 1`: closing its last strand leaves the
-identity. Thus the Jones projection `δ⁻¹ • e` has conditional expectation `δ⁻² • 1`. -/
+/-- The last generator has conditional expectation $`\delta^{-1} \cdot 1`: closing its last strand
+leaves the identity. Thus the Jones projection $`\delta^{-1} \cdot e` has conditional expectation
+$`\delta^{-2} \cdot 1`. -/
 @[simp]
 theorem quotientExpectation_mk_e_last (n : ℕ) :
     htr.quotientExpectation (n + 1)
@@ -213,8 +224,9 @@ theorem quotientExpectation_mk_e_last (n : ℕ) :
   rw [htr.map_mul_comm, htr.map_strandIncl_mul_e_last]
   simp
 
-/-- The conditional expectation closes the last strand with the factor `δ⁻¹`: on the capped part
-`ι a * e * ι b` of the tower normal form it gives `δ⁻¹ • (a * b)`. -/
+/-- The conditional expectation closes the last strand with the factor $`\delta^{-1}`: on the capped
+part $`\iota(a) \cdot e \cdot \iota(b)` of the tower normal form it gives
+$`\delta^{-1} \cdot (a \cdot b)`. -/
 theorem quotientExpectation_mk_strandIncl_mul_e_last_mul (n : ℕ)
     (a b : TemperleyLieb K δ (n + 1)) :
     htr.quotientExpectation (n + 1)
@@ -227,9 +239,10 @@ theorem quotientExpectation_mk_strandIncl_mul_e_last_mul (n : ℕ)
     quotientExpectation_mk_e_last]
   simp
 
-/-- The conditional expectation is the scaled closure of the last strand: for `δ ≠ 0`, a linear
-map agreeing with it on the tower normal form, sending `ι a` to `a` and `ι a * e * ι b` to
-`δ⁻¹ • (a * b)`, is the conditional expectation. -/
+/-- The conditional expectation is the scaled closure of the last strand: for $`\delta \ne 0`, a
+linear map agreeing with it on the tower normal form, sending $`\iota a` to $`a` and
+$`\iota(a) \cdot e \cdot \iota(b)` to $`\delta^{-1} \cdot (a \cdot b)`, is the conditional
+expectation. -/
 theorem eq_quotientExpectation (hδ : δ ≠ 0) (n : ℕ)
     (g : htr.Quotient (n + 2) →ₗ[K] htr.Quotient (n + 1))
     (h₁ : ∀ a, g (Ideal.Quotient.mk _ (strandIncl a)) = Ideal.Quotient.mk _ a)
@@ -240,8 +253,8 @@ theorem eq_quotientExpectation (hδ : δ ≠ 0) (n : ℕ)
   · rw [h₁, htr.quotientExpectation_mk_strandIncl hδ]
   · rw [h₂, quotientExpectation_mk_strandIncl_mul_e_last_mul]
 
-/-- Adding a first strand commutes with the quotient expectation, which for `δ ≠ 0`
-is last-strand closure scaled by `δ⁻¹`. For `δ = 0` both sides vanish. -/
+/-- Adding a first strand commutes with the quotient expectation, which for $`\delta \ne 0`
+is last-strand closure scaled by $`\delta^{-1}`. For $`\delta = 0` both sides vanish. -/
 @[simp↓]
 theorem quotientExpectation_quotientShift (n : ℕ) (x : htr.Quotient (n + 1)) :
     htr.quotientExpectation (n + 1) (htr.quotientShift (n + 1) x) =
@@ -268,8 +281,8 @@ theorem quotientExpectation_quotientShift (n : ℕ) (x : htr.Quotient (n + 1)) :
         quotientExpectation_mk_strandIncl_mul_e_last_mul, map_smul]
 
 include htr in
-/-- Pairing the sandwich `e * ι x * e` on `n + 3` strands with `ι (ι z)` closes it to
-`δ * tr (x * ι z)`. -/
+/-- Pairing the sandwich $`e \cdot \iota(x) \cdot e` on $`n + 3` strands with $`\iota(\iota(z))`
+closes it to $`\delta \cdot tr(x \cdot \iota(z))`. -/
 private theorem map_e_last_mul_strandIncl_mul_e_last_mul (n : ℕ)
     (x : TemperleyLieb K δ (n + 2)) (z : TemperleyLieb K δ (n + 1)) :
     tr (n + 3) (e δ (Fin.last (n + 1)) * strandIncl x * e δ (Fin.last (n + 1)) *
@@ -288,8 +301,9 @@ private theorem map_e_last_mul_strandIncl_mul_e_last_mul (n : ℕ)
     _ = δ * tr (n + 2) (x * strandIncl z) := by
         rw [e_mul_self, mul_smul_comm, map_smul, htr.map_strandIncl_mul_e_last, smul_eq_mul]
 
-/-- For `δ ≠ 0`, the element `y` of the sandwich identity `e * ι x * e = ι (ι y) * e` is `δ` times
-the conditional expectation of `x`. -/
+/-- For $`\delta \ne 0`, the element {lean}`y` of the sandwich identity
+$`e \cdot \iota(x) \cdot e = \iota(\iota(y)) \cdot e` is {lean}`δ` times the conditional expectation
+of {lean}`x`. -/
 private theorem quotientExpectation_mk_of_sandwich (hδ : δ ≠ 0) {n : ℕ}
     {x : TemperleyLieb K δ (n + 2)} {y : TemperleyLieb K δ (n + 1)}
     (hy : e δ (Fin.last (n + 1)) * strandIncl x * e δ (Fin.last (n + 1)) =
@@ -304,9 +318,10 @@ private theorem quotientExpectation_mk_of_sandwich (hδ : δ ≠ 0) {n : ℕ}
   simp only [smul_mul_assoc, map_smul, smul_eq_mul, quotientStrandIncl_mk, strandInclAll_succ,
     ← map_mul, LinearMap.quotientTrace_mk, mul_left_cancel₀ hδ hyz]
 
-/-- **The basic construction relation.** For `δ ≠ 0`, sandwiching `ι x` between two copies of the
-last generator `e` gives `δ • ι (ι (E x)) * e` at every `n ≥ 0`. In terms of the Jones projection
-`p = δ⁻¹ • e`, this is `p * ι x * p = ι (ι (E x)) * p`. -/
+/-- *The basic construction relation.* For $`\delta \ne 0`, sandwiching $`\iota x` between two
+copies of the last generator {name}`e` gives $`\delta \cdot \iota(\iota(E(x))) \cdot e` at every
+$`n \ge 0`. In terms of the Jones projection $`p = \delta^{-1} \cdot e`, this is
+$`p \cdot \iota(x) \cdot p = \iota(\iota(E(x))) \cdot p`. -/
 theorem mk_e_last_mul_quotientStrandIncl_mul_mk_e_last (hδ : δ ≠ 0) (n : ℕ)
     (x : htr.Quotient (n + 1)) :
     Ideal.Quotient.mk (htr.traceRadical (n + 2)) (e δ (Fin.last n)) *
@@ -336,7 +351,7 @@ variable [StarRing K] [Fact (IsSelfAdjoint δ)]
 
 /-- At a self-adjoint loop parameter, the conditional expectations commute with the analytic
 adjoint. The star-stability instances of the two trace radicals are supplied by
-`TauCeti.TemperleyLieb.IsMarkovTrace.isStar_traceRadical`. -/
+{name}`TauCeti.TemperleyLieb.IsMarkovTrace.isStar_traceRadical`. -/
 theorem quotientExpectation_star (n : ℕ)
     [(htr.traceRadical n).IsStar] [(htr.traceRadical (n + 1)).IsStar]
     (a : htr.Quotient (n + 1)) :

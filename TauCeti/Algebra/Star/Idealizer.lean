@@ -8,20 +8,24 @@ module
 public import Mathlib.Algebra.Star.Subalgebra
 import TauCeti.Algebra.Star.Basic
 
-/-!
-# The idealizer of a nonunital `⋆`-subalgebra
+set_option doc.verso true
 
-Given `S : NonUnitalStarSubalgebra R A` in a unital `⋆`-algebra `A`, its *idealizer*
-`S.idealizer : StarSubalgebra R A` is `{a : A | ∀ x ∈ S, a * x ∈ S ∧ x * a ∈ S}`, the largest
-unital `⋆`-subalgebra of `A` containing `S` as a two-sided `⋆`-ideal (`S.le_idealizer`). By
-`star`-invariance, two-sided absorption reduces to left absorption of `a` and `star a`
-(`mem_idealizer_iff_mul_mem_left`), and `S.idealizer = ⊤` iff `S` absorbs ambient left
-multiplication (`idealizer_eq_top_iff`).
+/-!
+# The idealizer of a nonunital ⋆-subalgebra
+
+Given $`S` a {name}`NonUnitalStarSubalgebra` over $`R` in a unital ⋆-algebra $`A`, its _idealizer_
+{forward}`NonUnitalStarSubalgebra.idealizer`, a {name}`StarSubalgebra` over $`R`, is
+$`\{a \in A \mid \forall x \in S,\ a x \in S \wedge x a \in S\}`, the largest unital ⋆-subalgebra of
+$`A` containing $`S` as a two-sided ⋆-ideal ({forward}`NonUnitalStarSubalgebra.le_idealizer`). By
+{name}`star`-invariance, two-sided absorption reduces to left absorption of $`a` and $`a^\star`
+({forward}`NonUnitalStarSubalgebra.mem_idealizer_iff_mul_mem_left`), and the idealizer of $`S` is
+$`\top` iff $`S` absorbs ambient left multiplication
+({forward}`NonUnitalStarSubalgebra.idealizer_eq_top_iff`).
 
 ## References
 
-* Gerd K. Pedersen, *C*-Algebras and their Automorphism Groups*, §3.12.
-* Bruce Blackadar, *Operator Algebras: Theory of C*-Algebras and von Neumann Algebras*, II.7.3.
+* Gerd K. Pedersen, _C⋆-Algebras and their Automorphism Groups_, §3.12.
+* Bruce Blackadar, _Operator Algebras: Theory of C⋆-Algebras and von Neumann Algebras_, II.7.3.
 -/
 
 public section
@@ -31,8 +35,9 @@ namespace NonUnitalStarSubalgebra
 variable {R A : Type*} [CommSemiring R] [StarRing R] [Semiring A] [StarRing A] [Algebra R A]
   [StarModule R A] (S : NonUnitalStarSubalgebra R A)
 
-/-- The *idealizer* of a nonunital `⋆`-subalgebra `S` in a unital `⋆`-algebra `A`: the unital
-`⋆`-subalgebra `{a : A | ∀ x ∈ S, a * x ∈ S ∧ x * a ∈ S}` in which `S` sits as a two-sided ideal. -/
+/-- The _idealizer_ of a nonunital $`\star`-subalgebra {lean}`S` in a unital $`\star`-algebra
+{lean}`A`: the unital $`\star`-subalgebra {lean}`{a : A | ∀ x ∈ S, a * x ∈ S ∧ x * a ∈ S}` in which
+{lean}`S` sits as a two-sided ideal. -/
 def idealizer : StarSubalgebra R A where
   carrier := {a : A | ∀ x ∈ S, a * x ∈ S ∧ x * a ∈ S}
   add_mem' {a b} ha hb x hx := ⟨add_mul a b x ▸ add_mem (ha x hx).1 (hb x hx).1,
@@ -51,8 +56,8 @@ variable {S}
 
 @[simp] theorem mem_idealizer {a : A} : a ∈ S.idealizer ↔ ∀ x ∈ S, a * x ∈ S ∧ x * a ∈ S := Iff.rfl
 
-/-- Because `S` is `star`-invariant, `a ∈ S.idealizer` iff `a` and `star a` multiply `S` into
-itself on the left. -/
+/-- Because {lean}`S` is {name}`star`-invariant, {lean}`a ∈ S.idealizer` iff {lean}`a` and
+{lean}`star a` multiply {lean}`S` into itself on the left. -/
 theorem mem_idealizer_iff_mul_mem_left {a : A} :
     a ∈ S.idealizer ↔ ∀ x ∈ S, a * x ∈ S ∧ star a * x ∈ S :=
   ⟨fun ha x hx => ⟨(ha x hx).1, ((star_mem ha : star a ∈ S.idealizer) x hx).1⟩,
@@ -64,7 +69,7 @@ theorem mul_mem_of_mem_idealizer_left {a x : A} (ha : a ∈ S.idealizer) (hx : x
 theorem mul_mem_of_mem_idealizer_right {a x : A} (ha : a ∈ S.idealizer) (hx : x ∈ S) : x * a ∈ S :=
   (S.mem_idealizer.mp ha x hx).2
 
-/-- Every nonunital `⋆`-subalgebra is contained in its idealizer. -/
+/-- Every nonunital $`\star`-subalgebra is contained in its idealizer. -/
 theorem le_idealizer : S ≤ S.idealizer.toNonUnitalStarSubalgebra :=
   fun _ ha _ hx => ⟨mul_mem ha hx, mul_mem hx ha⟩
 
@@ -73,7 +78,8 @@ theorem subset_idealizer : (S : Set A) ⊆ S.idealizer := S.le_idealizer
 @[simp] theorem idealizer_top : (⊤ : NonUnitalStarSubalgebra R A).idealizer = ⊤ :=
   StarSubalgebra.ext fun _ => by simp
 
-/-- The idealizer of `S` is all of `A` if and only if `S` absorbs left multiplication by `A`. -/
+/-- The idealizer of {lean}`S` is all of {lean}`A` if and only if {lean}`S` absorbs left
+multiplication by {lean}`A`. -/
 theorem idealizer_eq_top_iff : S.idealizer = ⊤ ↔ ∀ (a : A), ∀ x ∈ S, a * x ∈ S :=
   ⟨fun h _ _ hx => S.mul_mem_of_mem_idealizer_left (h ▸ StarSubalgebra.mem_top) hx,
     fun h => StarSubalgebra.ext fun a => ⟨fun _ => StarSubalgebra.mem_top, fun _ =>

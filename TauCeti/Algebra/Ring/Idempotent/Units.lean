@@ -13,62 +13,77 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.Ring
 import TauCeti.Algebra.Ring.Idempotent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Units associated to idempotents
 
-An idempotent `e` of a commutative ring `R` splits it as `R ≅ e R × (1 - e) R`, and so splits
-each unit `u` into its `e`-component `e u` and its `(1 - e)`-component `(1 - e) u`. Inverting the
-first component and keeping the second is the automorphism
+An idempotent $`e` of a commutative ring $`R` splits it as $`R \cong e R \times (1 - e) R`, and so
+splits each unit $`u` into its $`e`-component $`e u` and its $`(1 - e)`-component $`(1 - e) u`.
+Inverting the first component and keeping the second is the automorphism
 
-`u ↦ e u⁻¹ + (1 - e) u`
+$`u \mapsto e u^{-1} + (1 - e) u`
 
-of the unit group `Rˣ`, written here without reference to the product decomposition: since
-`e² = e` and `e (1 - e) = 0`, products of elements of the form `e x + (1 - e) y` are computed
-componentwise (`IsIdempotentElem.mul_add_one_sub_mul`).
+of the unit group $`R^x`, written here without reference to the product decomposition: since
+$`e^2 = e` and $`e(1 - e) = 0`, products of elements of the form $`e x + (1 - e) y` are computed
+componentwise ({name}`IsIdempotentElem.mul_add_one_sub_mul`).
 
-The automorphism is an involution. At `e = 0` it is the identity and at `e = 1` it is inversion.
-For the idempotent of `ZMod N` attached to an exact divisor `Q` of `N` it is the automorphism of
-`(ZMod N)ˣ` inverting the residue modulo `Q` and fixing the residue modulo `N / Q`, through which
-the Atkin–Lehner operator `W_Q` shifts the nebentypus of a modular form.
+The automorphism is an involution. At $`e = 0` it is the identity and at $`e = 1` it is inversion.
+For the idempotent of {forward_lean}`ZMod N` attached to an exact divisor $`Q` of $`N` it is the
+automorphism of {forward_lean}`(ZMod N)ˣ` inverting the residue modulo $`Q` and fixing the residue
+modulo $`N / Q`, through which the Atkin–Lehner operator $`W_Q` shifts the nebentypus of a modular
+form.
 
-For elements satisfying `e * p = p` and `p * e = e`, `TauCeti.idempotentConjUnit` is the
-unit `1 + e - p` conjugating `e` to `p`. Both elements are automatically idempotent.
-This is the algebraic similarity used in Blackadar, *K-Theory for Operator Algebras*,
-second edition, Proposition 4.6.2.
+For elements satisfying $`e \cdot p = p` and $`p \cdot e = e`, {forward}`TauCeti.idempotentConjUnit`
+is the unit $`1 + e - p` conjugating $`e` to $`p`. Both elements are automatically idempotent. This
+is the algebraic similarity used in Blackadar, _K-Theory for Operator Algebras_, second edition,
+Proposition 4.6.2.
 
-Finally, let `d`, `e` be elements of a (not necessarily commutative) ring with
-`d * e = e * d = 0` and `d + e` invertible, so that `d (d + e)⁻¹` and `e (d + e)⁻¹` are
-complementary orthogonal idempotents, and let `a = p * d * q` for invertible `p`, `q`. Then
-`a + (1 - a * x) * (p * e * q) * (1 - y * a)` is invertible for all `x`, `y`
-(`TauCeti.isUnit_add_one_sub_mul_mul_mul_one_sub_mul`). When `d + e = 1` it factors as
-`p * (1 - n) * (1 - n') * q` with `n = d * q * x * p * e` and `n' = e * q * y * p * d`
-square-zero. This is the ring-theoretic step of Witt's extension theorem over the integral finite
-adeles (`NumberField.IsCMField.exists_isUnit_mul_eq_and_conjTranspose_mul_eq`), where `d` is a
-diagonal matrix and `e` the diagonal idempotent supported where `d` vanishes modulo a place.
+Finally, let $`d`, $`e` be elements of a (not necessarily commutative) ring with
+$`d \cdot e = e \cdot d = 0` and $`d + e` invertible, so that $`d (d + e)^{-1}` and
+$`e (d + e)^{-1}` are complementary orthogonal idempotents, and let $`a = p \cdot d \cdot q` for
+invertible $`p`, $`q`. Then $`a + (1 - a \cdot x) \cdot (p \cdot e \cdot q) \cdot (1 - y \cdot a)`
+is invertible for all $`x`, $`y` ({forward}`TauCeti.isUnit_add_one_sub_mul_mul_mul_one_sub_mul`).
+When $`d + e = 1` it factors as $`p \cdot (1 - n) \cdot (1 - n') \cdot q` with
+$`n = d \cdot q \cdot x \cdot p \cdot e` and $`n' = e \cdot q \cdot y \cdot p \cdot d` square-zero.
+This is the ring-theoretic step of Witt's extension theorem over the integral finite adeles
+({name (scope := "TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.IntegralWitt")}`NumberField.IsCMField.exists_isUnit_mul_eq_and_conjTranspose_mul_eq`),
+where $`d` is a diagonal matrix and $`e` the diagonal idempotent supported where $`d` vanishes
+modulo a place.
 
 ## Main definitions
 
-* `TauCeti.idempotentConjUnit`: the explicit similarity between such idempotents.
-* `IsIdempotentElem.unitsInvPart`: the automorphism `u ↦ e u⁻¹ + (1 - e) u` of `Rˣ`.
+* {forward}`TauCeti.idempotentConjUnit`: the explicit similarity between such idempotents.
+* {forward}`IsIdempotentElem.unitsInvPart`: the automorphism $`u \mapsto e u^{-1} + (1 - e) u` of
+  $`R^x`.
 
 ## Main results
 
-* `TauCeti.isConj_of_mul_eq`: if `e * p = p` and `p * e = e`, then `p` and `e` are conjugate.
-* `TauCeti.isUnit_add_one_sub_mul_mul_mul_one_sub_mul`: correcting `a = p * d * q` to the unit
-  `a + (1 - a * x) * (p * e * q) * (1 - y * a)`.
-* `IsIdempotentElem.mul_unitsInvPart`, `IsIdempotentElem.one_sub_mul_unitsInvPart`: the two
-  components of `unitsInvPart u` are `e u⁻¹` and `(1 - e) u`.
-* `IsIdempotentElem.unitsInvPart_symm`: `unitsInvPart` is an involution.
-* `IsIdempotentElem.unitsInvPart_zero`, `IsIdempotentElem.unitsInvPart_one`: at `e = 0` and
-  `e = 1` it is the identity and inversion.
+* {forward}`TauCeti.isConj_of_mul_eq`: if $`e \cdot p = p` and $`p \cdot e = e`, then $`p` and $`e`
+  are conjugate.
+* {forward}`TauCeti.isUnit_add_one_sub_mul_mul_mul_one_sub_mul`: correcting $`a = p \cdot d \cdot q`
+  to the unit $`a + (1 - a \cdot x) \cdot (p \cdot e \cdot q) \cdot (1 - y \cdot a)`.
+* {forward}`IsIdempotentElem.mul_unitsInvPart`,
+  {forward}`IsIdempotentElem.one_sub_mul_unitsInvPart`: the two components of
+  $`\operatorname{unitsInvPart}(u)` are $`e u^{-1}` and $`(1 - e) u`.
+* {forward}`IsIdempotentElem.unitsInvPart_symm`:
+  {forward (full := IsIdempotentElem.unitsInvPart)}`unitsInvPart` is an involution.
+* {forward}`IsIdempotentElem.unitsInvPart_zero`, {forward}`IsIdempotentElem.unitsInvPart_one`: at
+  $`e = 0` and $`e = 1` it is the identity and inversion.
 
 ## References
 
-* The factorization in `TauCeti.isUnit_add_one_sub_mul_mul_mul_one_sub_mul` is extracted from the
-  proof of `New.exists_isUnit_add_Ô` in `src/Lib/Adelic/Witt/WittTheorem.lean` of
-  `leanprover-community/riemann-hypothesis` at commit `bc0e48a9c6` (Apache 2.0; it descends from
-  `lsernau/grh-lean`).
+* The factorization in {forward}`TauCeti.isUnit_add_one_sub_mul_mul_mul_one_sub_mul` is extracted
+  from the proof of the source's auxiliary lemma in
+  [src/Lib/Adelic/Witt/WittTheorem.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/Adelic/Witt/WittTheorem.lean)
+  of
+  [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis)
+  at commit
+  [bc0e48a9c6](https://github.com/leanprover-community/riemann-hypothesis/commit/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5)
+  (Apache 2.0; it descends from
+  [lsernau/grh-lean](https://github.com/lsernau/grh-lean)).
 -/
 
 public section
@@ -77,9 +92,10 @@ namespace IsIdempotentElem
 
 variable {R : Type*} [CommRing R] {e : R}
 
-/-- **Inverting the `e`-component of a unit**: for an idempotent `e` of a commutative ring `R`,
-the automorphism `u ↦ e u⁻¹ + (1 - e) u` of `Rˣ`. Under `R ≅ e R × (1 - e) R` it inverts the first
-component and fixes the second. It is its own inverse (`unitsInvPart_symm`). -/
+/-- *Inverting the {lean}`e`-component of a unit*: for an idempotent {lean}`e` of a commutative ring
+{lean}`R`, the automorphism $`u \mapsto e u^{-1} + (1 - e) u` of $`R^x`. Under
+$`R \cong e R \times (1 - e) R` it inverts the first component and fixes the second. It is its own
+inverse ({forward}`unitsInvPart_symm`). -/
 def unitsInvPart (he : IsIdempotentElem e) : Rˣ ≃* Rˣ :=
   have hinv : Function.Involutive fun u : Rˣ ↦ (⟨e * ↑u⁻¹ + (1 - e) * u, e * u + (1 - e) * ↑u⁻¹,
       by rw [he.mul_add_one_sub_mul (.all _ _) (.all _ _)]; simp,
@@ -92,42 +108,44 @@ def unitsInvPart (he : IsIdempotentElem e) : Rˣ ≃* Rˣ :=
       he.mul_add_one_sub_mul (.all _ _) (.all _ _)]
     ring
 
-/-- The value of `unitsInvPart` at a unit `u` is `e u⁻¹ + (1 - e) u`. -/
+/-- The value of {name}`unitsInvPart` at a unit {lean}`u` is $`e u^{-1} + (1 - e) u`. -/
 theorem val_unitsInvPart (he : IsIdempotentElem e) (u : Rˣ) :
     (he.unitsInvPart u : R) = e * ↑u⁻¹ + (1 - e) * u := (rfl)
 
-/-- **`unitsInvPart` is an involution**: it is its own inverse. -/
+/-- *{name}`unitsInvPart` is an involution*: it is its own inverse. -/
 @[simp]
 theorem unitsInvPart_symm (he : IsIdempotentElem e) : he.unitsInvPart.symm = he.unitsInvPart :=
   (rfl)
 
-/-- **`unitsInvPart` is an involution**, applied twice to a unit. -/
+/-- *{name}`unitsInvPart` is an involution*, applied twice to a unit. -/
 @[simp]
 theorem unitsInvPart_unitsInvPart (he : IsIdempotentElem e) (u : Rˣ) :
     he.unitsInvPart (he.unitsInvPart u) = u :=
   he.unitsInvPart.apply_symm_apply u
 
-/-- **The `e`-component of `unitsInvPart u`** is the `e`-component of `u⁻¹`. -/
+/-- *The {lean}`e`-component of $`\operatorname{unitsInvPart}(u)`* is the {lean}`e`-component of
+$`u^{-1}`. -/
 @[simp]
 theorem mul_unitsInvPart (he : IsIdempotentElem e) (u : Rˣ) :
     e * (he.unitsInvPart u : R) = e * ↑u⁻¹ := by
   rw [val_unitsInvPart]
   linear_combination (↑u⁻¹ - ↑u : R) * he.eq
 
-/-- **The `(1 - e)`-component of `unitsInvPart u`** is the `(1 - e)`-component of `u`. -/
+/-- *The $`(1 - e)`-component of $`\operatorname{unitsInvPart}(u)`* is the $`(1 - e)`-component of
+{lean}`u`. -/
 @[simp]
 theorem one_sub_mul_unitsInvPart (he : IsIdempotentElem e) (u : Rˣ) :
     (1 - e) * (he.unitsInvPart u : R) = (1 - e) * u := by
   rw [val_unitsInvPart]
   linear_combination (↑u - ↑u⁻¹ : R) * he.eq
 
-/-- At the idempotent `0` nothing is inverted: `unitsInvPart` is the identity. -/
+/-- At the idempotent $`0` nothing is inverted: {name}`unitsInvPart` is the identity. -/
 @[simp]
 theorem unitsInvPart_zero : (IsIdempotentElem.zero : IsIdempotentElem (0 : R)).unitsInvPart =
     MulEquiv.refl Rˣ :=
   MulEquiv.ext fun u ↦ Units.ext <| by simp [val_unitsInvPart]
 
-/-- At the idempotent `1` everything is inverted: `unitsInvPart` is inversion. -/
+/-- At the idempotent $`1` everything is inverted: {name}`unitsInvPart` is inversion. -/
 @[simp]
 theorem unitsInvPart_one : (IsIdempotentElem.one : IsIdempotentElem (1 : R)).unitsInvPart =
     MulEquiv.inv Rˣ :=
@@ -139,8 +157,8 @@ namespace TauCeti
 
 variable {R : Type*} [Ring R]
 
-/-- The unit `1 + e - p`, with inverse `1 - e + p`, conjugating `e` to `p` when
-`e * p = p` and `p * e = e`. These identities already imply idempotence. -/
+/-- The unit $`1 + e - p`, with inverse $`1 - e + p`, conjugating {lean}`e` to {lean}`p` when
+$`e \cdot p = p` and $`p \cdot e = e`. These identities already imply idempotence. -/
 def idempotentConjUnit (e p : R) (hep : e * p = p) (hpe : p * e = e) : Rˣ := by
   have hee : e * e = e := by
     calc
@@ -166,7 +184,7 @@ theorem coe_idempotentConjUnit (e p : R) (hep : e * p = p) (hpe : p * e = e) :
 theorem coe_inv_idempotentConjUnit (e p : R) (hep : e * p = p) (hpe : p * e = e) :
     (↑(idempotentConjUnit e p hep hpe)⁻¹ : R) = 1 - e + p := (rfl)
 
-/-- The canonical similarity unit conjugates `e` to `p`. -/
+/-- The canonical similarity unit conjugates {lean}`e` to {lean}`p`. -/
 theorem idempotentConjUnit_mul_mul_inv (e p : R) (hep : e * p = p) (hpe : p * e = e) :
     (idempotentConjUnit e p hep hpe : R) * e * ↑(idempotentConjUnit e p hep hpe)⁻¹ = p := by
   have hee : e * e = e := by
@@ -176,8 +194,8 @@ theorem idempotentConjUnit_mul_mul_inv (e p : R) (hep : e * p = p) (hpe : p * e 
   rw [coe_idempotentConjUnit, coe_inv_idempotentConjUnit]
   noncomm_ring [hee, hep, hpe]
 
-/-- **Similar idempotents**: elements `p` and `e` of a ring with `e * p = p` and `p * e = e` are
-conjugate, by the inverse of `TauCeti.idempotentConjUnit e p`. -/
+/-- *Similar idempotents*: elements {lean}`p` and {lean}`e` of a ring with $`e \cdot p = p` and
+$`p \cdot e = e` are conjugate, by the inverse of {lean}`TauCeti.idempotentConjUnit e p`. -/
 theorem isConj_of_mul_eq {p e : R} (hep : e * p = p) (hpe : p * e = e) : IsConj p e := by
   obtain ⟨u, hu⟩ : ∃ u : Rˣ, (u : R) * e * ↑u⁻¹ = p :=
     ⟨_, idempotentConjUnit_mul_mul_inv e p hep hpe⟩
@@ -186,8 +204,8 @@ theorem isConj_of_mul_eq {p e : R} (hep : e * p = p) (hpe : p * e = e) : IsConj 
   simp only [mul_assoc, Units.inv_mul_cancel_left]
 
 
-/-- The case `d + e = 1` of `TauCeti.isUnit_add_one_sub_mul_mul_mul_one_sub_mul`, in which `e` is
-idempotent. -/
+/-- The case $`d + e = 1` of {forward}`TauCeti.isUnit_add_one_sub_mul_mul_mul_one_sub_mul`, in which
+{lean}`e` is idempotent. -/
 private theorem isUnit_add_one_sub_mul_mul_mul_one_sub_mul_of_add_eq_one {p q d e : R}
     (hp : IsUnit p) (hq : IsUnit q) (hde : d * e = 0) (hed : e * d = 0) (h1 : d + e = 1)
     (x y : R) :
@@ -216,12 +234,15 @@ private theorem isUnit_add_one_sub_mul_mul_mul_one_sub_mul_of_add_eq_one {p q d 
   rw [h, h1, mul_one]
   exact (hp.mul (hn.mul hn')).mul hq
 
-/-- **Correcting an element to a unit.** Let `d`, `e` be elements of a ring with `d * e = 0`,
-`e * d = 0` and `d + e` invertible. Then for invertible `p`, `q` and any `x`, `y`, the element
-`a + (1 - a * x) * (p * e * q) * (1 - y * a)` with `a = p * d * q` is invertible.
+/-- *Correcting an element to a unit.* Let {lean}`d`, {lean}`e` be elements of a ring with
+$`d \cdot e = 0`, $`e \cdot d = 0` and $`d + e` invertible. Then for invertible {lean}`p`, {lean}`q`
+and any {lean}`x`, {lean}`y`, the element
+$`a + (1 - a \cdot x) \cdot (p \cdot e \cdot q) \cdot (1 - y \cdot a)` with $`a = p \cdot d \cdot q`
+is invertible.
 
-Since `d + e` commutes with `d` and `e`, the elements `d * (d + e)⁻¹` and `e * (d + e)⁻¹` are
-complementary orthogonal idempotents, which reduces the statement to the case `d + e = 1`. -/
+Since $`d + e` commutes with {lean}`d` and {lean}`e`, the elements $`d \cdot (d + e)^{-1}` and
+$`e \cdot (d + e)^{-1}` are complementary orthogonal idempotents, which reduces the statement to the
+case $`d + e = 1`. -/
 theorem isUnit_add_one_sub_mul_mul_mul_one_sub_mul {p q d e : R} (hp : IsUnit p) (hq : IsUnit q)
     (hde : d * e = 0) (hed : e * d = 0) (hu : IsUnit (d + e)) (x y : R) :
     IsUnit (p * d * q + (1 - p * d * q * x) * (p * e * q) * (1 - y * (p * d * q))) := by

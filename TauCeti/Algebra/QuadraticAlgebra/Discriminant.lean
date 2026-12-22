@@ -7,18 +7,22 @@ module
 public import Mathlib.Algebra.QuadraticAlgebra.Discriminant
 import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discriminants, nonnegative norms, and units in quadratic algebras
 
-A ring map commutes with the discriminant (`QuadraticAlgebra.map_discr`). Over an ordered ring,
-a nonpositive discriminant makes the norm nonnegative
-(`QuadraticAlgebra.norm_nonneg_of_discr_nonpos`), as for `ℚ(√d)` with `d < 0`. Over `ℤ`, a
-nonpositive discriminant forces every unit to have norm `1`
-(`QuadraticAlgebra.norm_eq_one_of_discr_nonpos`), a negative discriminant forces every unit to be
-`±1` or have `im = ±1` (`QuadraticAlgebra.units_re_or_im_of_discr_lt_zero`). Mathlib's
-`QuadraticAlgebra.Int.isUnit_iff_eq_one_or_neg_one` covers the case `discr a b < -4`, where only
-`±1` remain.
+A ring map commutes with the discriminant ({forward}`QuadraticAlgebra.map_discr`). Over an ordered
+ring, a nonpositive discriminant makes the norm nonnegative
+({forward}`QuadraticAlgebra.norm_nonneg_of_discr_nonpos`), as for $`\mathbb{Q}(\sqrt{d})` with
+$`d < 0`. Over $`\mathbb{Z}`, a nonpositive discriminant forces every unit to have norm $`1`
+({forward}`QuadraticAlgebra.norm_eq_one_of_discr_nonpos`), a negative discriminant forces every unit
+to be $`\pm1` or have $`im = \pm1` ({forward}`QuadraticAlgebra.units_re_or_im_of_discr_lt_zero`).
+Mathlib's
+{name (scope := "Mathlib.Algebra.QuadraticAlgebra.Int")}`QuadraticAlgebra.Int.isUnit_iff_eq_one_or_neg_one`
+covers the case {forward_lean (ns := QuadraticAlgebra)}`discr a b < -4`, where only $`\pm1` remain.
 -/
 
 public section
@@ -30,22 +34,22 @@ theorem map_discr {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (a b :
     f (discr a b) = discr (f a) (f b) := by
   simp [discr_def, map_ofNat]
 
-/-- **The norm is nonnegative when the discriminant is nonpositive.** Over an ordered ring, if
-`b² + 4a ≤ 0` then every element of `QuadraticAlgebra R a b` has nonnegative norm. -/
+/-- *The norm is nonnegative when the discriminant is nonpositive.* Over an ordered ring, if
+$`b^2 + 4a \le 0` then every element of {lean}`QuadraticAlgebra R a b` has nonnegative norm. -/
 theorem norm_nonneg_of_discr_nonpos {R : Type*} [CommRing R] [LinearOrder R]
     [IsStrictOrderedRing R] {a b : R} (h : discr a b ≤ 0) (z : QuadraticAlgebra R a b) :
     0 ≤ norm z := by
   have := im_sq_mul_discr z
   nlinarith [mul_nonpos_of_nonneg_of_nonpos (sq_nonneg z.im) h, sq_nonneg (trace z)]
 
-/-- **Units of a nonpositive-discriminant integral quadratic algebra have norm `1`.** -/
+/-- *Units of a nonpositive-discriminant integral quadratic algebra have norm $`1`.* -/
 theorem norm_eq_one_of_discr_nonpos {a b : ℤ} (hd : discr a b ≤ 0)
     (u : (QuadraticAlgebra ℤ a b)ˣ) : norm (u : QuadraticAlgebra ℤ a b) = 1 := by
   have hunit : IsUnit (norm (u : QuadraticAlgebra ℤ a b)) := isUnit_iff_norm_isUnit.mp u.isUnit
   have hnonneg : 0 ≤ norm (u : QuadraticAlgebra ℤ a b) := norm_nonneg_of_discr_nonpos hd _
   rcases Int.isUnit_iff.mp hunit with h1 | h1 <;> omega
 
-/-- **An integral unit with zero `im` coordinate is `1` or `-1`.** -/
+/-- *An integral unit with zero {name}`im` coordinate is $`1` or $`-1`.* -/
 theorem eq_one_or_neg_one_of_im_eq_zero {a b : ℤ} {u : (QuadraticAlgebra ℤ a b)ˣ}
     (him : (u : QuadraticAlgebra ℤ a b).im = 0) : u = 1 ∨ u = -1 := by
   have hunit : IsUnit ((u : QuadraticAlgebra ℤ a b).re ^ 2) := by
@@ -58,8 +62,9 @@ theorem eq_one_or_neg_one_of_im_eq_zero {a b : ℤ} {u : (QuadraticAlgebra ℤ a
   · exact .inl <| Units.ext <| by ext <;> simp [h1, him]
   · exact .inr <| Units.ext <| by ext <;> simp [h1, him]
 
-/-- **Units of a negative-discriminant integral quadratic algebra**: when `discr a b < 0`, every
-unit is either `±1` or has `im = ±1` (the latter occurring only at discriminants `-3` and `-4`). -/
+/-- *Units of a negative-discriminant integral quadratic algebra*: when {lean}`discr a b < 0`, every
+unit is either $`\pm1` or has $`im = \pm1` (the latter occurring only at discriminants $`-3` and
+$`-4`). -/
 theorem units_re_or_im_of_discr_lt_zero {a b : ℤ} (hd : discr a b < 0)
     (u : (QuadraticAlgebra ℤ a b)ˣ) :
     (u = 1 ∨ u = -1) ∨ ((u : QuadraticAlgebra ℤ a b).im = 1 ∨

@@ -17,54 +17,61 @@ public import Mathlib.Algebra.Star.Unitary
 -- imported again here.
 public import Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv
 import TauCeti.LinearAlgebra.QuadraticForm.PosDef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The norm form of a quaternion algebra
 
-The product `x * star x` of a quaternion with its conjugate is a scalar
-(`QuaternionAlgebra.mul_star_eq_coe`). Its real part is the reduced norm, and this file packages it
-as a quadratic form `QuaternionAlgebra.normForm` on `ℍ[R,c₁,c₂,c₃]` over a commutative ring, with
-its coordinate expression and its multiplicativity.
+The product $`x \cdot \operatorname{star}(x)` of a quaternion with its conjugate is a scalar
+({name}`QuaternionAlgebra.mul_star_eq_coe`). Its real part is the reduced norm, and this file
+packages it as a quadratic form {forward}`QuaternionAlgebra.normForm` on
+$`\mathbb{H}[R,c_1,c_2,c_3]` over a commutative ring, with its coordinate expression and its
+multiplicativity.
 
-In the classical presentation `ℍ[R,a,b] = ℍ[R,a,0,b]`, where `i² = a`, `j² = b` and `k = i * j`,
-the basis `1, i, j, k` is orthogonal for the norm form, which is therefore the diagonal form
-`⟨1, -a, -b, ab⟩`; this is the two-fold Pfister form `⟨⟨a,b⟩⟩`. The pure quaternions -- those with
-vanishing real part, which by `QuaternionAlgebra.self_add_star_eq_zero_iff` are exactly those of
-vanishing reduced trace once `2` is regular -- carry the restricted form `⟨-a, -b, ab⟩`.
+In the classical presentation $`\mathbb{H}[R,a,b] = \mathbb{H}[R,a,0,b]`, where $`i^2 = a`,
+$`j^2 = b` and $`k = i \cdot j`, the basis $`1, i, j, k` is orthogonal for the norm form, which is
+therefore the diagonal form $`\langle1, -a, -b, ab\rangle`; this is the two-fold Pfister form
+$`\langle\langle a,b\rangle\rangle`. The pure quaternions -- those with vanishing real part, which
+by {forward}`QuaternionAlgebra.self_add_star_eq_zero_iff` are exactly those of vanishing reduced
+trace once $`2` is regular -- carry the restricted form $`\langle-a, -b, ab\rangle`.
 
 The reduced norm is what ties a quaternion algebra to quadratic-form theory. Over a field of
-characteristic other than two, with nonzero parameters `a` and `b`, whether `ℍ[K,a,b]` is split or
-a division algebra is determined by its norm form; the diagonalizations above turn this into a
-question about `⟨1, -a, -b, ab⟩`.
+characteristic other than two, with nonzero parameters $`a` and $`b`, whether $`\mathbb{H}[K,a,b]`
+is split or a division algebra is determined by its norm form; the diagonalizations above turn this
+into a question about $`\langle1, -a, -b, ab\rangle`.
 
 ## Main definitions
 
-* `QuaternionAlgebra.normForm`: the norm form `x ↦ (x * star x).re` of `ℍ[R,c₁,c₂,c₃]`.
-* `QuaternionAlgebra.pureNormForm`: its restriction to the pure quaternions of `ℍ[R,a,b]`.
+* {forward}`QuaternionAlgebra.normForm`: the norm form
+  $`x \mapsto \operatorname{re}(x \cdot \operatorname{star}(x))` of $`\mathbb{H}[R,c_1,c_2,c_3]`.
+* {forward}`QuaternionAlgebra.pureNormForm`: its restriction to the pure quaternions of
+  $`\mathbb{H}[R,a,b]`.
 
 ## Main results
 
-* `QuaternionAlgebra.normForm_mul`: the norm form is multiplicative, and
-  `QuaternionAlgebra.normFormMonoidHom` packages it as a monoid homomorphism.
-* `QuaternionAlgebra.mem_unitary_iff_normForm_eq_one`: a quaternion is unitary exactly when its
-  norm form is one.
-* `QuaternionAlgebra.isUnit_iff_normForm_isUnit`: a quaternion is invertible exactly when its norm
-  is, and `QuaternionAlgebra.anisotropic_normForm_iff`: over a field, a quaternion algebra is a
-  division algebra exactly when its norm form is anisotropic.
-* `QuaternionAlgebra.equivalent_normForm_weightedSumSquares`: the norm form of `ℍ[R,a,b]` is the
-  diagonal form `⟨1, -a, -b, ab⟩`, with the explicit isometry
-  `QuaternionAlgebra.normFormIsometryEquivWeightedSumSquares`.
-* `QuaternionAlgebra.posDef_normForm_of_neg`: over a strictly ordered commutative ring, the norm
-  form of `ℍ[R,a,b]` with `a < 0` and `b < 0` is positive definite, as for the Hamilton
-  quaternions.
-* `QuaternionAlgebra.equivalent_pureNormForm_weightedSumSquares`: the pure norm form of `ℍ[R,a,b]`
-  is the diagonal form `⟨-a, -b, ab⟩`, with the explicit isometry
-  `QuaternionAlgebra.pureNormFormIsometryEquivWeightedSumSquares`.
+* {forward}`QuaternionAlgebra.normForm_mul`: the norm form is multiplicative, and
+  {forward}`QuaternionAlgebra.normFormMonoidHom` packages it as a monoid homomorphism.
+* {forward}`QuaternionAlgebra.mem_unitary_iff_normForm_eq_one`: a quaternion is unitary exactly when
+  its norm form is one.
+* {forward}`QuaternionAlgebra.isUnit_iff_normForm_isUnit`: a quaternion is invertible exactly when
+  its norm is, and {forward}`QuaternionAlgebra.anisotropic_normForm_iff`: over a field, a quaternion
+  algebra is a division algebra exactly when its norm form is anisotropic.
+* {forward}`QuaternionAlgebra.equivalent_normForm_weightedSumSquares`: the norm form of
+  $`\mathbb{H}[R,a,b]` is the diagonal form $`\langle1, -a, -b, ab\rangle`, with the explicit
+  isometry {forward}`QuaternionAlgebra.normFormIsometryEquivWeightedSumSquares`.
+* {forward}`QuaternionAlgebra.posDef_normForm_of_neg`: over a strictly ordered commutative ring, the
+  norm form of $`\mathbb{H}[R,a,b]` with $`a < 0` and $`b < 0` is positive definite, as for the
+  Hamilton quaternions.
+* {forward}`QuaternionAlgebra.equivalent_pureNormForm_weightedSumSquares`: the pure norm form of
+  $`\mathbb{H}[R,a,b]` is the diagonal form $`\langle-a, -b, ab\rangle`, with the explicit isometry
+  {forward}`QuaternionAlgebra.pureNormFormIsometryEquivWeightedSumSquares`.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields* (2005), Chapter III, §2.
-* P. Gille, T. Szamuely, *Central Simple Algebras and Galois Cohomology* (2006), §1.1.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_ (2005), Chapter III, §2.
+* P. Gille, T. Szamuely, _Central Simple Algebras and Galois Cohomology_ (2006), §1.1.
 -/
 
 public section
@@ -77,9 +84,11 @@ namespace QuaternionAlgebra
 
 variable {R : Type*} [CommRing R] (c₁ c₂ c₃ : R)
 
-/-- The **norm form** of a quaternion algebra: the reduced norm `x ↦ (x * star x).re`, which is a
-quadratic form because `x * star x` is the scalar `x.re² + c₂ x.re x.imI - c₁ x.imI² - c₃ x.imJ² -
-c₂ c₃ x.imJ x.imK + c₁ c₃ x.imK²`. -/
+/-- The *norm form* of a quaternion algebra: the reduced norm
+$`x \mapsto \operatorname{re}(x \cdot \operatorname{star}(x))`, which is a quadratic form because
+$`x \cdot \operatorname{star}(x)` is the scalar
+$`\operatorname{re}(x)^2 + c_2 \operatorname{re}(x) \operatorname{imI}(x) - c_1 \operatorname{imI}(x)^2 - c_3 \operatorname{imJ}(x)^2 - c_2 c_3 \operatorname{imJ}(x) \operatorname{imK}(x) + c_1 c_3 \operatorname{imK}(x)^2`.
+-/
 def normForm : QuadraticForm R ℍ[R,c₁,c₂,c₃] :=
   ofPolar (fun x => (x * star x).re)
     (fun _ _ => by simp [re_mul]; ring)
@@ -88,14 +97,14 @@ def normForm : QuadraticForm R ℍ[R,c₁,c₂,c₃] :=
 
 theorem normForm_apply (x : ℍ[R,c₁,c₂,c₃]) : normForm c₁ c₂ c₃ x = (x * star x).re := (rfl)
 
-/-- The norm form in coordinates: the basis `1, i, j, k` is orthogonal for it as soon as
-`c₂ = 0`. -/
+/-- The norm form in coordinates: the basis $`1, i, j, k` is orthogonal for it as soon as
+$`c_2 = 0`. -/
 theorem normForm_apply_coordinates (x : ℍ[R,c₁,c₂,c₃]) :
     normForm c₁ c₂ c₃ x = x.re ^ 2 + c₂ * x.re * x.imI - c₁ * x.imI ^ 2 - c₃ * x.imJ ^ 2
       - c₂ * c₃ * x.imJ * x.imK + c₁ * c₃ * x.imK ^ 2 := by
   simp [normForm_apply, re_mul]; ring
 
-/-- The companion bilinear form of the norm form is the reduced trace of `x * star y`. -/
+/-- The companion bilinear form of the norm form is the reduced trace of {lean}`x * star y`. -/
 theorem polar_normForm (x y : ℍ[R,c₁,c₂,c₃]) :
     polar (normForm c₁ c₂ c₃) x y = (x * star y + y * star x).re := by
   simp [polar, normForm_apply, re_mul]; ring
@@ -125,19 +134,19 @@ theorem normForm_star (x : ℍ[R,c₁,c₂,c₃]) :
     normForm c₁ c₂ c₃ (star x) = normForm c₁ c₂ c₃ x := by
   rw [normForm_apply, normForm_apply, star_star, star_comm_self']
 
-/-- **The norm form is multiplicative.** -/
+/-- *The norm form is multiplicative.* -/
 @[simp]
 theorem normForm_mul (x y : ℍ[R,c₁,c₂,c₃]) :
     normForm c₁ c₂ c₃ (x * y) = normForm c₁ c₂ c₃ x * normForm c₁ c₂ c₃ y := by
   simp only [normForm_apply_coordinates, re_mul, imI_mul, imJ_mul, imK_mul]
   ring
 
-/-- The norm form of `1` is `1`. -/
+/-- The norm form of $`1` is $`1`. -/
 @[simp]
 theorem normForm_one : normForm c₁ c₂ c₃ (1 : ℍ[R,c₁,c₂,c₃]) = 1 := by
   rw [← coe_one, normForm_coe, one_pow]
 
-/-- The norm form as a monoid homomorphism `ℍ[R,c₁,c₂,c₃] →* R`. -/
+/-- The norm form as a monoid homomorphism {lean}`ℍ[R,c₁,c₂,c₃] →* R`. -/
 def normFormMonoidHom : ℍ[R,c₁,c₂,c₃] →* R where
   toFun := normForm c₁ c₂ c₃
   map_one' := normForm_one c₁ c₂ c₃
@@ -152,7 +161,7 @@ theorem normForm_units_inv_mul (u : ℍ[R,c₁,c₂,c₃]ˣ) :
     normForm c₁ c₂ c₃ ↑u⁻¹ * normForm c₁ c₂ c₃ ↑u = 1 := by
   rw [← normForm_mul, Units.inv_mul, normForm_one]
 
-/-- **A quaternion is invertible exactly when its norm is.** -/
+/-- *A quaternion is invertible exactly when its norm is.* -/
 theorem isUnit_iff_normForm_isUnit (x : ℍ[R,c₁,c₂,c₃]) :
     IsUnit x ↔ IsUnit (normForm c₁ c₂ c₃ x) := by
   refine ⟨fun ⟨u, hu⟩ => ?_, fun ⟨n, hn⟩ => ?_⟩
@@ -162,7 +171,7 @@ theorem isUnit_iff_normForm_isUnit (x : ℍ[R,c₁,c₂,c₃]) :
     · rw [mul_assoc, coe_commutes, ← mul_assoc, star_mul_self, ← hn, ← coe_mul, Units.mul_inv,
         coe_one]
 
-/-- **Division or not, by the norm form.** A quaternion algebra over a field is a division algebra,
+/-- *Division or not, by the norm form.* A quaternion algebra over a field is a division algebra,
 in the sense that every nonzero element is invertible, exactly when its norm form is anisotropic. -/
 theorem anisotropic_normForm_iff {K : Type*} [Field K] (c₁ c₂ c₃ : K) :
     (normForm c₁ c₂ c₃).Anisotropic ↔ ∀ x : ℍ[K,c₁,c₂,c₃], x ≠ 0 → IsUnit x := by
@@ -172,15 +181,15 @@ section Diagonal
 
 variable (a b : R)
 
-/-- The pure quaternions of `ℍ[R,a,b]`, the kernel of the real part, are exactly the quaternions
-of vanishing reduced trace `x + star x`. -/
+/-- The pure quaternions of $`\mathbb{H}[R,a,b]`, the kernel of the real part, are exactly the
+quaternions of vanishing reduced trace {lean}`x + star x`. -/
 theorem self_add_star_eq_zero_iff (h2 : IsRegular (2 : R)) (x : ℍ[R,a,b]) :
     x + star x = 0 ↔ x ∈ LinearMap.ker (reₗ a (0 : R) b) := by
   rw [self_add_star]
   simp [QuaternionAlgebra.ext_iff, h2.left.mul_left_eq_zero_iff]
 
-/-- The **pure norm form** of `ℍ[R,a,b]`: the norm form restricted to the pure quaternions, those
-with vanishing real part. -/
+/-- The *pure norm form* of $`\mathbb{H}[R,a,b]`: the norm form restricted to the pure quaternions,
+those with vanishing real part. -/
 def pureNormForm : QuadraticForm R (LinearMap.ker (reₗ a (0 : R) b)) :=
   (normForm a 0 b).comp (LinearMap.ker (reₗ a (0 : R) b)).subtype
 
@@ -188,15 +197,16 @@ def pureNormForm : QuadraticForm R (LinearMap.ker (reₗ a (0 : R) b)) :=
 theorem pureNormForm_apply (x : LinearMap.ker (reₗ a (0 : R) b)) :
     pureNormForm a b x = normForm a 0 b x := (rfl)
 
-/-- The pure norm form in coordinates: the basis `i, j, k` is orthogonal for it. -/
+/-- The pure norm form in coordinates: the basis $`i, j, k` is orthogonal for it. -/
 theorem pureNormForm_apply_coordinates (x : LinearMap.ker (reₗ a (0 : R) b)) :
     pureNormForm a b x = -(a * (x : ℍ[R,a,b]).imI ^ 2) - b * (x : ℍ[R,a,b]).imJ ^ 2
       + a * b * (x : ℍ[R,a,b]).imK ^ 2 := by
   have hx : (x : ℍ[R,a,b]).re = 0 := x.property
   simp [normForm_apply_coordinates, hx]
 
-/-- The coordinates `1, i, j, k` are an isometry from the norm form of `ℍ[R,a,b]` to the diagonal
-form `⟨1, -a, -b, ab⟩`, the two-fold Pfister form `⟨⟨a,b⟩⟩`. -/
+/-- The coordinates $`1, i, j, k` are an isometry from the norm form of $`\mathbb{H}[R,a,b]` to the
+diagonal form $`\langle1, -a, -b, ab\rangle`, the two-fold Pfister form
+$`\langle\langle a,b\rangle\rangle`. -/
 def normFormIsometryEquivWeightedSumSquares :
     (normForm a 0 b).IsometryEquiv (weightedSumSquares R ![1, -a, -b, a * b]) where
   __ := linearEquivTuple a 0 b
@@ -210,13 +220,13 @@ theorem normFormIsometryEquivWeightedSumSquares_apply (x : ℍ[R,a,b]) :
 theorem normFormIsometryEquivWeightedSumSquares_symm_apply (v : Fin 4 → R) :
     (normFormIsometryEquivWeightedSumSquares a b).symm v = ⟨v 0, v 1, v 2, v 3⟩ := (rfl)
 
-/-- **The norm form of `ℍ[R,a,b]` is `⟨1, -a, -b, ab⟩`.** -/
+/-- *The norm form of $`\mathbb{H}[R,a,b]` is $`\langle1, -a, -b, ab\rangle`.* -/
 theorem equivalent_normForm_weightedSumSquares :
     (normForm a 0 b).Equivalent (weightedSumSquares R ![(1 : R), -a, -b, a * b]) :=
   ⟨normFormIsometryEquivWeightedSumSquares a b⟩
 
-/-- The coordinates `i, j, k` are an isometry from the pure norm form of `ℍ[R,a,b]` to the
-diagonal form `⟨-a, -b, ab⟩`. -/
+/-- The coordinates $`i, j, k` are an isometry from the pure norm form of $`\mathbb{H}[R,a,b]` to
+the diagonal form $`\langle-a, -b, ab\rangle`. -/
 def pureNormFormIsometryEquivWeightedSumSquares :
     (pureNormForm a b).IsometryEquiv (weightedSumSquares R ![-a, -b, a * b]) where
   toFun x := ![(x : ℍ[R,a,b]).imI, (x : ℍ[R,a,b]).imJ, (x : ℍ[R,a,b]).imK]
@@ -243,16 +253,16 @@ theorem pureNormFormIsometryEquivWeightedSumSquares_symm_apply (v : Fin 3 → R)
     (pureNormFormIsometryEquivWeightedSumSquares a b).symm v =
       ⟨⟨0, v 0, v 1, v 2⟩, by simp⟩ := (rfl)
 
-/-- **The pure norm form of `ℍ[R,a,b]` is `⟨-a, -b, ab⟩`.** -/
+/-- *The pure norm form of $`\mathbb{H}[R,a,b]` is $`\langle-a, -b, ab\rangle`.* -/
 theorem equivalent_pureNormForm_weightedSumSquares :
     (pureNormForm a b).Equivalent (weightedSumSquares R ![-a, -b, a * b]) :=
   ⟨pureNormFormIsometryEquivWeightedSumSquares a b⟩
 
 end Diagonal
 
-/-- **Definite quaternion algebras.** Over a strictly ordered commutative ring, the norm form
-`⟨1, -a, -b, ab⟩` of `ℍ[R,a,b]` is positive definite when `a < 0` and `b < 0`; the Hamilton
-quaternions `ℍ[R,-1,-1]` are the basic example. -/
+/-- *Definite quaternion algebras.* Over a strictly ordered commutative ring, the norm form
+$`\langle1, -a, -b, ab\rangle` of $`\mathbb{H}[R,a,b]` is positive definite when $`a < 0` and
+$`b < 0`; the Hamilton quaternions $`\mathbb{H}[R,-1,-1]` are the basic example. -/
 theorem posDef_normForm_of_neg [LinearOrder R] [IsStrictOrderedRing R] {a b : R} (ha : a < 0)
     (hb : b < 0) : (normForm a 0 b).PosDef := by
   have hw : ∀ i, 0 < ![(1 : R), -a, -b, a * b] i := by
@@ -270,7 +280,8 @@ namespace Quaternion
 
 variable {R : Type*} [CommRing R]
 
-/-- Mathlib's `Quaternion.normSq` is the norm form of `ℍ[R] = ℍ[R,-1,0,-1]`. -/
+/-- Mathlib's {name}`Quaternion.normSq` is the norm form of
+$`\mathbb{H}[R] = \mathbb{H}[R,-1,0,-1]`. -/
 theorem normSq_eq_normForm (x : ℍ[R]) :
     normSq x = QuaternionAlgebra.normForm (-1) 0 (-1) x := by
   rw [QuaternionAlgebra.normForm_apply, normSq_def]

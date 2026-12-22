@@ -7,24 +7,27 @@ module
 
 public import Mathlib.Algebra.Ring.IsFormallyReal
 import TauCeti.Algebra.Ring.Semireal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positivity criteria, subrings and additive torsion in formally real rings
 
 An additive map strictly positive on squares of nonzero elements certifies formal reality
-when left addition in the codomain is monotone (`IsFormallyReal.of_map_mul_self_pos`).
+when left addition in the codomain is monotone ({forward}`IsFormallyReal.of_map_mul_self_pos`).
 Indeed, the map is strictly positive on every nonempty sum of such squares
-(`IsSumNonzeroSq.map_pos`). In particular, a trace that is strictly positive on squares
+({forward}`IsSumNonzeroSq.map_pos`). In particular, a trace that is strictly positive on squares
 of nonzero elements witnesses formal reality.
 
 Formal reality pulls back along an injective ring homomorphism, even if it does not preserve
 the unit. In particular this applies to individual factors of a product of rings.
 
-In a formally real ring, an element with vanishing square is zero, and so is `a` whenever
-`a * a + s = 0` for a sum of squares `s`. If `n • a = 0` for a positive
-natural number `n`, then `n • (a * a) = (n • a) * a` is a sum of `n` squares equal to zero, so
-`a * a = 0` and therefore `a = 0`. Hence a formally real ring has unique division by positive
-natural numbers (`HasUniqueDiv.of_isFormallyReal`), so it is additively torsion-free.
+In a formally real ring, an element with vanishing square is zero, and so is $`a` whenever
+$`a \cdot a + s = 0` for a sum of squares $`s`. If $`n \cdot a = 0` for a positive natural number
+$`n`, then $`n \cdot (a \cdot a) = (n \cdot a) \cdot a` is a sum of $`n` squares equal to zero, so
+$`a \cdot a = 0` and therefore $`a = 0`. Hence a formally real ring has unique division by positive
+natural numbers ({forward}`HasUniqueDiv.of_isFormallyReal`), so it is additively torsion-free.
 -/
 
 public section
@@ -59,12 +62,13 @@ theorem eq_zero_of_mul_self_eq_zero {a : R} (h : a * a = 0) : a = 0 := by
   by_contra ha
   exact not_isSumNonzeroSq_zero (h ▸ IsSumNonzeroSq.sq ha)
 
-/-- In a formally real ring, `a * a + s = 0` with `s` a sum of squares forces `a = 0`. This is the
-converse of `IsFormallyReal.of_eq_zero_of_mul_self_add`. -/
+/-- In a formally real ring, $`a \cdot a + s = 0` with {lean}`s` a sum of squares forces $`a = 0`.
+This is the converse of {name}`IsFormallyReal.of_eq_zero_of_mul_self_add`. -/
 theorem eq_zero_of_mul_self_add {s a : R} (hs : IsSumSq s) (h : a * a + s = 0) : a = 0 :=
   eq_zero_of_mul_self_eq_zero <| eq_zero_of_add_right (.mul_self a) hs h
 
-/-- A formally real ring has no additive torsion: `n • a = 0` with `n ≠ 0` forces `a = 0`. -/
+/-- A formally real ring has no additive torsion: $`n \cdot a = 0` with $`n \ne 0` forces $`a = 0`.
+-/
 theorem eq_zero_of_nsmul_eq_zero {n : ℕ} (hn : n ≠ 0) {a : R} (h : n • a = 0) : a = 0 := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_one.mpr (Nat.pos_of_ne_zero hn)
   refine eq_zero_of_mul_self_add

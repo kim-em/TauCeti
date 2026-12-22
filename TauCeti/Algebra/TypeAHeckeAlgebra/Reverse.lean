@@ -10,68 +10,77 @@ public import Mathlib.LinearAlgebra.SesquilinearForm.Basic
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Infinite
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Basis
 public import TauCeti.GroupTheory.Coxeter.Hecke.Reverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reversal anti-automorphisms of the type-A Hecke algebras
 
 The defining relations of the infinite type-A Hecke algebra are invariant under reading words
-backwards: the quadratic relation involves a single generator, and the braid and
-distant-commutation relations are palindromic or symmetric. So there is an `R`-linear
-anti-automorphism `TauCeti.InfiniteTypeAHeckeAlgebra.reverse` fixing every generator `T i` and
-reversing the order of products, `reverse (x * y) = reverse y * reverse x`. It is an involution
-and preserves every finite stage. On the reduced-word elements `T_w` it is the anti-involution
-`T_w ↦ T_(w⁻¹)`, since a reduced word for `w` read backwards is a reduced word for `w⁻¹`; that
-identification is not needed here.
+backwards: the quadratic relation involves a single generator, and the braid and distant-commutation
+relations are palindromic or symmetric. So there is an $`R`-linear anti-automorphism
+{forward}`TauCeti.InfiniteTypeAHeckeAlgebra.reverse` fixing every generator $`T(i)` and reversing
+the order of products,
+$`\operatorname{reverse}(x \cdot y) = \operatorname{reverse}(y) \cdot \operatorname{reverse}(x)`. It
+is an involution and preserves every finite stage. On the reduced-word elements $`T_w` it is the
+anti-involution $`T_w \mapsto T_{w^{-1}}`, since a reduced word for $`w` read backwards is a reduced
+word for $`w^{-1}`; that identification is not needed here.
 
 This anti-automorphism exchanges left and right multiplication, so it transports statements about
 left modules over the stages into statements about right modules. Unlike the real-parameter
-involution of `TauCeti.Algebra.TypeAHeckeAlgebra.Star`, it is linear over the coefficients and
-needs no star structure or hypothesis on `q`.
+involution of {module -checked}`TauCeti.Algebra.TypeAHeckeAlgebra.Star`, it is linear over the
+coefficients and needs no star structure or hypothesis on $`q`.
 
-The finite type-A Hecke algebra on `n` strands carries the same anti-involution
-`TauCeti.TypeAHeckeAlgebra.reverse`, the reversal `CoxeterMatrix.HeckeAlgebra.reverse` of the
-Hecke algebra of the type-A Coxeter matrix transported along
-`TauCeti.TypeAHeckeAlgebra.algEquivHeckeAlgebra`. It sends `T_w` to `T_(w⁻¹)`
-(`TauCeti.TypeAHeckeAlgebra.reverse_Tw`), and it is the anti-involution `*` that transposes
-Murphy's elements `m_st` (`TauCeti.TypeAHeckeAlgebra.reverse_murphyElement`).
+The finite type-A Hecke algebra on $`n` strands carries the same anti-involution
+{forward}`TauCeti.TypeAHeckeAlgebra.reverse`, the reversal
+{name}`CoxeterMatrix.HeckeAlgebra.reverse` of the Hecke algebra of the type-A Coxeter matrix
+transported along {name}`TauCeti.TypeAHeckeAlgebra.algEquivHeckeAlgebra`. It sends $`T_w` to
+$`T_{w^{-1}}` ({forward}`TauCeti.TypeAHeckeAlgebra.reverse_Tw`), and it is the anti-involution $`*`
+that transposes Murphy's elements $`m_{st}`
+({name (scope := "TauCeti.Algebra.TypeAHeckeAlgebra.Young.Murphy.Basic")}`TauCeti.TypeAHeckeAlgebra.reverse_murphyElement`).
 
 ## Main definitions
 
-* `TauCeti.InfiniteTypeAHeckeAlgebra.reverseOp`: the reversal as an algebra homomorphism to the
-  opposite algebra.
-* `TauCeti.InfiniteTypeAHeckeAlgebra.reverse`: the reversal as a linear map.
-* `TauCeti.InfiniteTypeAHeckeAlgebra.reverseOpEquiv`: the reversal as an algebra isomorphism with
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.reverseOp`: the reversal as an algebra homomorphism to
   the opposite algebra.
-* `TauCeti.InfiniteTypeAHeckeAlgebra.stageReverse`: its restriction to the stage of the first `n`
-  strands, as a linear isomorphism.
-* `TauCeti.TypeAHeckeAlgebra.reverseOpEquiv` and `TauCeti.TypeAHeckeAlgebra.reverse`: the
-  reversal of the finite type-A Hecke algebra, as an algebra isomorphism with the opposite algebra
-  and as a linear map.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.reverse`: the reversal as a linear map.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.reverseOpEquiv`: the reversal as an algebra
+  isomorphism with the opposite algebra.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.stageReverse`: its restriction to the stage of the
+  first $`n` strands, as a linear isomorphism.
+* {forward}`TauCeti.TypeAHeckeAlgebra.reverseOpEquiv` and
+  {forward}`TauCeti.TypeAHeckeAlgebra.reverse`: the reversal of the finite type-A Hecke algebra, as
+  an algebra isomorphism with the opposite algebra and as a linear map.
 
 ## Main results
 
-* `TauCeti.InfiniteTypeAHeckeAlgebra.reverse_T` and `TauCeti.InfiniteTypeAHeckeAlgebra.reverse_mul`:
-  the reversal fixes the generators and reverses products.
-* `TauCeti.InfiniteTypeAHeckeAlgebra.reverse_reverse`: the reversal is an involution.
-* `TauCeti.InfiniteTypeAHeckeAlgebra.reverse_mem_stage_iff`: it preserves the finite stages.
-* `TauCeti.TypeAHeckeAlgebra.reverse_T`, `TauCeti.TypeAHeckeAlgebra.reverse_mul`,
-  `TauCeti.TypeAHeckeAlgebra.reverse_reverse` and `TauCeti.TypeAHeckeAlgebra.reverse_Tw`: the
-  finite reversal fixes the generators, reverses products, is an involution and sends `T_w` to
-  `T_(w⁻¹)`.
-* `TauCeti.TypeAHeckeAlgebra.toInfinite_reverse`: the embedding into the infinite algebra
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.reverse_T` and
+  {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.reverse_mul`: the reversal fixes the generators and
+  reverses products.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.reverse_reverse`: the reversal is an involution.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.reverse_mem_stage_iff`: it preserves the finite
+  stages.
+* {forward}`TauCeti.TypeAHeckeAlgebra.reverse_T`, {forward}`TauCeti.TypeAHeckeAlgebra.reverse_mul`,
+  {forward}`TauCeti.TypeAHeckeAlgebra.reverse_reverse` and
+  {forward}`TauCeti.TypeAHeckeAlgebra.reverse_Tw`: the finite reversal fixes the generators,
+  reverses products, is an involution and sends $`T_w` to $`T_{w^{-1}}`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.toInfinite_reverse`: the embedding into the infinite algebra
   intertwines the two reversals.
-* `TauCeti.TypeAHeckeAlgebra.isAdjointPair_reverse_of_forall_isSelfAdjoint_T`: for any
-  representation of `H_n(q)` and any bilinear form for which the generators act self-adjointly,
+* {forward}`TauCeti.TypeAHeckeAlgebra.isAdjointPair_reverse_of_forall_isSelfAdjoint_T`: for any
+  representation of $`H_n(q)` and any bilinear form for which the generators act self-adjointly,
   every element and its reversal act as an adjoint pair.
-* `TauCeti.TypeAHeckeAlgebra.reverse_cast`: the reversal commutes with the transport along an
-  equality of strand counts.
+* {forward}`TauCeti.TypeAHeckeAlgebra.reverse_cast`: the reversal commutes with the transport along
+  an equality of strand counts.
 
 ## References
 
-* M. Geck and G. Pfeiffer, *Characters of Finite Coxeter Groups and Iwahori-Hecke Algebras*,
-  OUP (2000), Chapter 4, for the anti-involution `T_w ↦ T_(w⁻¹)`.
-* The bundling through the opposite algebra follows `CliffordAlgebra.reverseOp` and
-  `CliffordAlgebra.reverse` in `Mathlib.LinearAlgebra.CliffordAlgebra.Conjugation`.
+* M. Geck and G. Pfeiffer, _Characters of Finite Coxeter Groups and Iwahori-Hecke Algebras_,
+  OUP (2000), Chapter 4, for the anti-involution $`T_w \mapsto T_{w^{-1}}`.
+* The bundling through the opposite algebra follows
+  {name (scope := "Mathlib.LinearAlgebra.CliffordAlgebra.Conjugation")}`CliffordAlgebra.reverseOp`
+  and {name (scope := "Mathlib.LinearAlgebra.CliffordAlgebra.Conjugation")}`CliffordAlgebra.reverse`
+  in {module -checked}`Mathlib.LinearAlgebra.CliffordAlgebra.Conjugation`.
 -/
 
 public section
@@ -83,7 +92,7 @@ open MulOpposite
 variable {R : Type*} [CommRing R] (q : Rˣ)
 
 /-- The reversal, as an algebra homomorphism to the opposite algebra: it sends each generator
-`T i` to `op (T i)`. -/
+$`T(i)` to $`\operatorname{op}(T(i))`. -/
 def reverseOp : InfiniteTypeAHeckeAlgebra R q →ₐ[R] (InfiniteTypeAHeckeAlgebra R q)ᵐᵒᵖ :=
   lift (fun i ↦ op (T q i))
     (fun i ↦ unop_injective <| by simp)
@@ -95,8 +104,8 @@ def reverseOp : InfiniteTypeAHeckeAlgebra R q →ₐ[R] (InfiniteTypeAHeckeAlgeb
 theorem reverseOp_T (i : ℕ) : reverseOp q (T q i) = op (T q i) :=
   lift_T ..
 
-/-- The reversal anti-automorphism of the infinite type-A Hecke algebra: the `R`-linear map
-fixing every generator `T i` and reversing the order of products. -/
+/-- The reversal anti-automorphism of the infinite type-A Hecke algebra: the {lean}`R`-linear map
+fixing every generator $`T(i)` and reversing the order of products. -/
 def reverse : InfiniteTypeAHeckeAlgebra R q →ₗ[R] InfiniteTypeAHeckeAlgebra R q :=
   (opLinearEquiv R).symm.toLinearMap ∘ₗ (reverseOp q).toLinearMap
 
@@ -166,13 +175,13 @@ theorem reverseOpEquiv_apply (x : InfiniteTypeAHeckeAlgebra R q) :
     reverseOpEquiv q x = reverseOp q x :=
   (rfl)
 
-/-- The inverse of `reverseOpEquiv` is the reversal read in the opposite algebra. -/
+/-- The inverse of {name}`reverseOpEquiv` is the reversal read in the opposite algebra. -/
 @[simp]
 theorem reverseOpEquiv_symm_apply (x : (InfiniteTypeAHeckeAlgebra R q)ᵐᵒᵖ) :
     (reverseOpEquiv q).symm x = reverse q (unop x) :=
   (rfl)
 
-/-- The reversal preserves the stage of the first `n` strands. -/
+/-- The reversal preserves the stage of the first {lean}`n` strands. -/
 @[simp]
 theorem reverse_mem_stage_iff {n : ℕ} {x : InfiniteTypeAHeckeAlgebra R q} :
     reverse q x ∈ stage R q n ↔ x ∈ stage R q n := by
@@ -183,7 +192,7 @@ theorem reverse_mem_stage_iff {n : ℕ} {x : InfiniteTypeAHeckeAlgebra R q} :
   simpa using h hx
 
 variable (q) in
-/-- The reversal restricted to the stage of the first `n` strands, as a linear isomorphism. -/
+/-- The reversal restricted to the stage of the first {lean}`n` strands, as a linear isomorphism. -/
 def stageReverse (n : ℕ) : stage R q n ≃ₗ[R] stage R q n where
   toFun x := ⟨reverse q x, reverse_mem_stage_iff.2 x.property⟩
   invFun x := ⟨reverse q x, reverse_mem_stage_iff.2 x.property⟩
@@ -211,16 +220,17 @@ open MulOpposite
 
 variable {R : Type*} [CommRing R] (q : Rˣ) {n : ℕ}
 
-/-- The reversal of the type-A Hecke algebra on `n` strands, as an algebra isomorphism with its
-opposite algebra. It fixes every generator `T i` (`TauCeti.TypeAHeckeAlgebra.reverse_T`); it is the
-reversal of the Hecke algebra of the type-A Coxeter matrix, transported along
-`TauCeti.TypeAHeckeAlgebra.algEquivHeckeAlgebra`. -/
+/-- The reversal of the type-A Hecke algebra on {lean}`n` strands, as an algebra isomorphism with
+its opposite algebra. It fixes every generator $`T(i)`
+({forward}`TauCeti.TypeAHeckeAlgebra.reverse_T`); it is the reversal of the Hecke algebra of the
+type-A Coxeter matrix, transported along {name}`TauCeti.TypeAHeckeAlgebra.algEquivHeckeAlgebra`. -/
 noncomputable def reverseOpEquiv : TypeAHeckeAlgebra R q n ≃ₐ[R] (TypeAHeckeAlgebra R q n)ᵐᵒᵖ :=
   ((algEquivHeckeAlgebra R q n).trans (CoxeterMatrix.HeckeAlgebra.reverseOpEquiv _ _)).trans
     (AlgEquiv.op (algEquivHeckeAlgebra R q n)).symm
 
-/-- The reversal anti-automorphism of the type-A Hecke algebra on `n` strands: the `R`-linear map
-fixing every generator `T i` and reversing the order of products. It sends `T_w` to `T_(w⁻¹)`. -/
+/-- The reversal anti-automorphism of the type-A Hecke algebra on {lean}`n` strands: the
+{lean}`R`-linear map fixing every generator $`T(i)` and reversing the order of products. It sends
+$`T_w` to $`T_{w^{-1}}`. -/
 noncomputable def reverse : TypeAHeckeAlgebra R q n →ₗ[R] TypeAHeckeAlgebra R q n :=
   (opLinearEquiv R).symm.toLinearMap ∘ₗ (reverseOpEquiv q).toLinearMap
 
@@ -236,7 +246,7 @@ theorem op_reverse (x : TypeAHeckeAlgebra R q n) : op (reverse q x) = reverseOpE
   (rfl)
 
 /-- The reversal corresponds to the reversal of the Hecke algebra of the type-A Coxeter matrix
-under `TauCeti.TypeAHeckeAlgebra.algEquivHeckeAlgebra`. -/
+under {name}`TauCeti.TypeAHeckeAlgebra.algEquivHeckeAlgebra`. -/
 theorem algEquivHeckeAlgebra_reverse (x : TypeAHeckeAlgebra R q n) :
     algEquivHeckeAlgebra R q n (reverse q x) =
       CoxeterMatrix.HeckeAlgebra.reverse _ _ (algEquivHeckeAlgebra R q n x) := by
@@ -265,7 +275,7 @@ theorem reverse_T (i : Fin (n - 1)) : reverse q (T q i) = T (R := R) q i :=
     rw [algEquivHeckeAlgebra_reverse, algEquivHeckeAlgebra_T,
       CoxeterMatrix.HeckeAlgebra.reverse_T]
 
-/-- The reversal sends `T_w` to `T_(w⁻¹)`. -/
+/-- The reversal sends $`T_w` to $`T_{w^{-1}}`. -/
 @[simp]
 theorem reverse_Tw {W : Type*} [Group W] (cs : CoxeterSystem (CoxeterMatrix.A (n - 1)) W)
     (w : W) : reverse q (Tw (R := R) q cs w) = Tw q cs w⁻¹ :=
@@ -306,13 +316,13 @@ theorem toInfinite_reverse (x : TypeAHeckeAlgebra R q n) :
     hom_ext fun i ↦ by simp [← op_reverse]
   simpa [← op_reverse] using congrArg unop (AlgHom.congr_fun h x)
 
-/-- The inverse of `reverseOpEquiv` is the reversal read in the opposite algebra. -/
+/-- The inverse of {name}`reverseOpEquiv` is the reversal read in the opposite algebra. -/
 @[simp]
 theorem reverseOpEquiv_symm_apply (x : (TypeAHeckeAlgebra R q n)ᵐᵒᵖ) :
     (reverseOpEquiv q).symm x = reverse q (unop x) := by
   rw [AlgEquiv.symm_apply_eq, ← op_reverse, reverse_reverse, op_unop]
 
-/-- The reversal commutes with the transport `AlgEquiv.cast` along an equality of strand
+/-- The reversal commutes with the transport {name}`AlgEquiv.cast` along an equality of strand
 counts. -/
 theorem reverse_cast {m n : ℕ} (h : m = n) (x : TypeAHeckeAlgebra R q m) :
     reverse q (AlgEquiv.cast (R := R) (A := TypeAHeckeAlgebra R q) h x) =
@@ -327,9 +337,9 @@ section Representation
 variable {M : Type*} [AddCommGroup M] [Module R M]
   {ρ : TypeAHeckeAlgebra R q n →ₐ[R] Module.End R M} {B : LinearMap.BilinForm R M}
 
-/-- If the generators of `H_n(q)` act self-adjointly for a bilinear form `B`, then every element `x`
-and its reversal `x*`, with `T_w* = T_(w⁻¹)`, act as an adjoint pair:
-`B (x • u) v = B u (x* • v)`. -/
+/-- If the generators of $`H_n(q)` act self-adjointly for a bilinear form {lean}`B`, then every
+element {lean}`x` and its reversal $`x^*`, with $`T_w^* = T_{w^{-1}}`, act as an adjoint pair:
+$`B (x \cdot u) v = B u (x^* \cdot v)`. -/
 theorem isAdjointPair_reverse_of_forall_isSelfAdjoint_T (hB : ∀ i, B.IsSelfAdjoint (ρ (T q i)))
     (x : TypeAHeckeAlgebra R q n) : LinearMap.IsAdjointPair B B (ρ x) (ρ (reverse q x)) := by
   have hx : x ∈ Algebra.adjoin R (Set.range (T (n := n) q)) := by

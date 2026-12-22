@@ -18,10 +18,12 @@ set_option doc.verso true
 /-! # Simple roots of squarefree polynomials
 
 A squarefree polynomial has nonzero derivative at every root in its coefficient ring. This supplies
-the pointwise simple-root premise of `TauCeti.Sturm.IsAlternating.sum_sign`, which requires
-`p.derivative.eval r ≠ 0` at each root $`r` in the interval. A squarefree polynomial of positive
-degree is also not of the form $`C(c) \cdot h^{\mathcal{l}}` with $`\mathcal{l} > 1`, the
-nondegeneracy hypothesis of Stepanov's bound for $`y^d = f(x)`.
+the pointwise simple-root premise of
+{name (scope := "TauCeti.Algebra.Polynomial.Sturm.Sum")}`TauCeti.Sturm.IsAlternating.sum_sign`,
+which requires $`\operatorname{eval}(r, \operatorname{derivative}(p)) \ne 0` at each root $`r` in
+the interval. A squarefree polynomial of positive degree is also not of the form
+$`C(c) \cdot h^{\mathcal{l}}` with $`\mathcal{l} > 1`, the nondegeneracy hypothesis of Stepanov's
+bound for $`y^d = f(x)`.
 
 The file also records that $`-(X^2 + 1)` is squarefree over a field of characteristic other than
 two, the polynomial of the conic $`x^2 + y^2 + 1 = 0` in the form $`y^2 = f(x)`.

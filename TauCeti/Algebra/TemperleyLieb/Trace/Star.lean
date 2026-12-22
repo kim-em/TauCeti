@@ -11,32 +11,41 @@ public import TauCeti.Algebra.TemperleyLieb.Trace.Radical
 public import TauCeti.RingTheory.Ideal.Quotient.Star
 public import TauCeti.RingTheory.TraceFunctional.Star
 import Mathlib.Algebra.Star.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hermitian Markov trace forms
 
 At a self-adjoint loop parameter, every Markov trace preserves the analytic adjoint. Thus its
-sesquilinear trace form `H(x, y) = tr (star x * y)` is Hermitian, and strand inclusion scales
-this form by the loop parameter. The identity `LinearMap.traceSesqForm_mul_left` makes left
-multiplication by a generator self-adjoint for this pairing
-(`LinearMap.traceSesqForm_e_mul_left`). These facts hold over any commutative star semiring,
-without positivity or invertibility assumptions on the parameter.
+sesquilinear trace form $`H(x, y) = \operatorname{tr}(\operatorname{star}(x) \cdot y)` is Hermitian,
+and strand inclusion scales this form by the loop parameter. The identity
+{name}`LinearMap.traceSesqForm_mul_left` makes left multiplication by a generator self-adjoint for
+this pairing ({forward}`LinearMap.traceSesqForm_e_mul_left`). These facts hold over any commutative
+star semiring, without positivity or invertibility assumptions on the parameter.
 
-Together with `LinearMap.star_mem_traceRadical_iff` and `LinearMap.ker_traceSesqForm`, the adjoint
-identity shows that the trace radical is star-stable (`IsMarkovTrace.instIsStarTraceRadical`) and
-is precisely the kernel of the Hermitian form, so for self-adjoint `δ`,
-`IsMarkovTrace.quotientStrandIncl` preserves the adjoint (`IsMarkovTrace.quotientStrandIncl_star`)
-and bundles as the `⋆`-algebra homomorphism `IsMarkovTrace.quotientStrandStarAlgHom` at every
-level `n ≥ 0`, without positivity or invertibility assumptions on `δ`.
-Likewise, the first-strand shift preserves adjoints (`IsMarkovTrace.quotientShift_star`)
-and defines a unital star homomorphism `IsMarkovTrace.quotientShiftStarAlgHom`.
+Together with {name}`LinearMap.star_mem_traceRadical_iff` and {name}`LinearMap.ker_traceSesqForm`,
+the adjoint identity shows that the trace radical is star-stable
+({forward (full := TauCeti.TemperleyLieb.IsMarkovTrace.instIsStarTraceRadical)}`IsMarkovTrace.instIsStarTraceRadical`)
+and is precisely the kernel of the Hermitian form, so for self-adjoint $`\delta`,
+{name (full := TauCeti.TemperleyLieb.IsMarkovTrace.quotientStrandIncl)}`IsMarkovTrace.quotientStrandIncl`
+preserves the adjoint
+({forward (full := TauCeti.TemperleyLieb.IsMarkovTrace.quotientStrandIncl_star)}`IsMarkovTrace.quotientStrandIncl_star`)
+and bundles as the $`\star`-algebra homomorphism
+{forward (full := TauCeti.TemperleyLieb.IsMarkovTrace.quotientStrandStarAlgHom)}`IsMarkovTrace.quotientStrandStarAlgHom`
+at every level $`n \ge 0`, without positivity or invertibility assumptions on $`\delta`. Likewise,
+the first-strand shift preserves adjoints
+({forward (full := TauCeti.TemperleyLieb.IsMarkovTrace.quotientShift_star)}`IsMarkovTrace.quotientShift_star`)
+and defines a unital star homomorphism
+{forward (full := TauCeti.TemperleyLieb.IsMarkovTrace.quotientShiftStarAlgHom)}`IsMarkovTrace.quotientShiftStarAlgHom`.
 Positivity and the identification of that kernel with the zero-length vectors are separate
 questions.
 
 ## References
 
-* D. Penneys, *Unitary Quantum Symmetries Lite*, Chapter 4, Sections 4.3–4.5.
-* V. F. R. Jones, *Index for subfactors*, Invent. Math. 72 (1983), 1–25.
+* D. Penneys, _Unitary Quantum Symmetries Lite_, Chapter 4, Sections 4.3–4.5.
+* V. F. R. Jones, _Index for subfactors_, Invent. Math. 72 (1983), 1–25.
 -/
 
 public section
@@ -51,7 +60,7 @@ variable {R : Type*} [CommSemiring R] [StarRing R] {δ : R} [hδ : Fact (IsSelfA
 namespace IsMarkovTrace
 
 /-- At a self-adjoint loop parameter, every Markov trace preserves the analytic adjoint.
-In particular, over `ℂ` with real loop parameter, the adjoint conjugates the trace. -/
+In particular, over $`\mathbb{C}` with real loop parameter, the adjoint conjugates the trace. -/
 @[simp]
 theorem map_star (htr : IsMarkovTrace R δ tr) (n : ℕ) (x : TemperleyLieb R δ n) :
     tr n (star x) = star (tr n x) := by
@@ -91,7 +100,7 @@ theorem traceSesqForm_strandIncl (htr : IsMarkovTrace R δ tr) {n : ℕ}
 end IsMarkovTrace
 
 /-- Left multiplication by a Temperley–Lieb generator is self-adjoint for the trace
-pairing `τ.traceSesqForm` when the loop parameter `δ` is self-adjoint. No Markov trace
+pairing {lean}`τ.traceSesqForm` when the loop parameter {lean}`δ` is self-adjoint. No Markov trace
 axioms are required. -/
 theorem _root_.LinearMap.traceSesqForm_e_mul_left {n : ℕ} (τ : TemperleyLieb R δ n →ₗ[R] R)
     (i : Fin (n - 1)) (x y : TemperleyLieb R δ n) :
@@ -121,19 +130,20 @@ theorem quotientStrandIncl_star (n : ℕ) (x : htr.Quotient n) :
   rw [quotientStrandIncl_def]
   exact Ideal.quotientMapₐ_star _ _ _ _ (strandInclAll_star n) x
 
-/-- `quotientStrandIncl n` bundled as a unital `⋆`-algebra homomorphism
-`htr.Quotient n →⋆ₐ[R] htr.Quotient (n + 1)` (`n ≥ 0`), injective at every successor level `n + 1`
-and at level `0` whenever `(δ * ·)` is injective. -/
+/-- $`\operatorname{quotientStrandIncl}(n)` bundled as a unital $`\star`-algebra homomorphism
+{lean}`htr.Quotient n →⋆ₐ[R] htr.Quotient (n + 1)` ($`n \ge 0`), injective at every successor level
+$`n + 1` and at level $`0` whenever $`(\delta \cdot \cdot)` is injective. -/
 def quotientStrandStarAlgHom (n : ℕ) :
     htr.Quotient n →⋆ₐ[R] htr.Quotient (n + 1) :=
   { htr.quotientStrandIncl n with map_star' := htr.quotientStrandIncl_star n }
 
-/-- Forgetting the star structure on `quotientStrandStarAlgHom` recovers `quotientStrandIncl`. -/
+/-- Forgetting the star structure on {name}`quotientStrandStarAlgHom` recovers
+{name}`quotientStrandIncl`. -/
 @[simp]
 theorem quotientStrandStarAlgHom_toAlgHom (n : ℕ) :
     (htr.quotientStrandStarAlgHom n).toAlgHom = htr.quotientStrandIncl n := (rfl)
 
-/-- Evaluating `quotientStrandStarAlgHom` agrees with `quotientStrandIncl`. -/
+/-- Evaluating {name}`quotientStrandStarAlgHom` agrees with {name}`quotientStrandIncl`. -/
 @[simp]
 theorem quotientStrandStarAlgHom_apply (n : ℕ) (x : htr.Quotient n) :
     htr.quotientStrandStarAlgHom n x = htr.quotientStrandIncl n x := (rfl)

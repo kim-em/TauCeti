@@ -9,27 +9,33 @@ public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.Algebra.QuadraticAlgebra.Basic
 import Mathlib.Tactic.ComputeDegree
 import TauCeti.Algebra.QuadraticAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Polynomials over `R` and their roots in a quadratic algebra
+# Polynomials over $`R` and their roots in a quadratic algebra
 
-For a polynomial `T` over a commutative ring (or, for the second fact, semiring) `R`, viewed over
-`QuadraticAlgebra R a b`:
+For a polynomial $`T` over a commutative ring (or, for the second fact, semiring) $`R`, viewed over
+{forward_lean}`QuadraticAlgebra R a b`:
 
-* conjugation maps roots of `T` to roots (`QuadraticAlgebra.isRoot_map_star`);
-* a root with zero imaginary part gives the root `Re z` of `T`
-  (`QuadraticAlgebra.isRoot_re_of_isRoot_map`).
+* conjugation maps roots of $`T` to roots ({forward}`QuadraticAlgebra.isRoot_map_star`);
+* a root with zero imaginary part gives the root $`\operatorname{Re} z` of $`T`
+  ({forward}`QuadraticAlgebra.isRoot_re_of_isRoot_map`).
 
-The polynomial `X² - tr(z) X + N(z)` over `R`, with the trace and the norm of `z`, is
-`(X - z)(X - star z)` (`QuadraticAlgebra.map_X_sq_sub_C_mul_X_add_C_eq_mul_star`). For
-`R[i] = QuadraticAlgebra R (-1) 0` it is `X² - 2 Re(z) X + (Re(z)² + Im(z)²)`. If `R` has no
-zero divisors, it divides `T` when `z` is a root of `T` with nonzero imaginary part
-(`QuadraticAlgebra.X_sq_sub_C_mul_X_add_C_dvd_of_isRoot_map`). If `QuadraticAlgebra R a b` is a
-domain and moreover `T ≠ 0`, then `{z, star z}` is contained in the multiset of roots of `T`
-(`QuadraticAlgebra.pair_star_le_roots_map`).
+The polynomial $`X^2 - tr(z) X + N(z)` over $`R`, with the trace and the norm of $`z`, is
+$`(X - z)(X - \operatorname{star}(z))`
+({forward}`QuadraticAlgebra.map_X_sq_sub_C_mul_X_add_C_eq_mul_star`). For $`R[i]` =
+{forward_lean (ns := QuadraticAlgebra)}`QuadraticAlgebra R (-1) 0` it is
+$`X^2 - 2 \operatorname{Re}(z) X + (\operatorname{Re}(z)^2 + \operatorname{Im}(z)^2)`. If $`R` has
+no zero divisors, it divides $`T` when $`z` is a root of $`T` with nonzero imaginary part
+({forward}`QuadraticAlgebra.X_sq_sub_C_mul_X_add_C_dvd_of_isRoot_map`). If
+{forward_lean}`QuadraticAlgebra R a b` is a domain and moreover $`T \ne 0`, then
+$`\{z, \operatorname{star}(z)\}` is contained in the multiset of roots of $`T`
+({forward}`QuadraticAlgebra.pair_star_le_roots_map`).
 
-These facts are adapted from B. Braams, `lean-POLY`, <https://github.com/bjbraams/lean-POLY>, file
-`POLY/RealRoots/Normal.lean`.
+These facts are adapted from B. Braams, lean-POLY, {url}`https://github.com/bjbraams/lean-POLY`,
+file POLY/RealRoots/Normal.lean.
 -/
 
 public section
@@ -42,8 +48,8 @@ section CommSemiring
 
 variable {R : Type*} [CommSemiring R] {a b : R}
 
-/-- A root in `QuadraticAlgebra R a b` with zero imaginary part of a polynomial over `R` gives
-the root `Re z` of the polynomial. -/
+/-- A root in {lean}`QuadraticAlgebra R a b` with zero imaginary part of a polynomial over {lean}`R`
+gives the root $`\operatorname{Re} z` of the polynomial. -/
 theorem isRoot_re_of_isRoot_map {T : R[X]} {z : QuadraticAlgebra R a b}
     (hz : (T.map (algebraMap R (QuadraticAlgebra R a b))).IsRoot z) (h : z.im = 0) :
     T.IsRoot z.re := by
@@ -56,15 +62,17 @@ section CommRing
 
 variable {R : Type*} [CommRing R] {a b : R}
 
-/-- Conjugation maps a root in `QuadraticAlgebra R a b` of a polynomial over `R` to a root. -/
+/-- Conjugation maps a root in {lean}`QuadraticAlgebra R a b` of a polynomial over {lean}`R` to a
+root. -/
 theorem isRoot_map_star {T : R[X]} {z : QuadraticAlgebra R a b}
     (hz : (T.map (algebraMap R (QuadraticAlgebra R a b))).IsRoot z) :
     (T.map (algebraMap R (QuadraticAlgebra R a b))).IsRoot (star z) := by
   rw [IsRoot, eval_map_algebraMap] at hz ⊢
   rw [← starAlgEquiv_apply, aeval_algHom_apply, hz, map_zero]
 
-/-- The polynomial `X² - tr(z) X + N(z)` is `(X - z)(X - star z)` over `QuadraticAlgebra R a b`,
-where `tr` and `N` are the trace and the norm of the quadratic algebra. -/
+/-- The polynomial $`X^2 - tr(z) X + N(z)` is $`(X - z)(X - \operatorname{star}(z))` over
+{lean}`QuadraticAlgebra R a b`, where $`\operatorname{tr}` and $`N` are the trace and the norm of
+the quadratic algebra. -/
 theorem map_X_sq_sub_C_mul_X_add_C_eq_mul_star (z : QuadraticAlgebra R a b) :
     (X ^ 2 - C (trace z) * X + C (norm z) : R[X]).map (algebraMap R (QuadraticAlgebra R a b)) =
       (X - C z) * (X - C (star z)) := by
@@ -73,9 +81,9 @@ theorem map_X_sq_sub_C_mul_X_add_C_eq_mul_star (z : QuadraticAlgebra R a b) :
     Polynomial.C_mul]
   ring
 
-/-- Let `R` be a commutative ring without zero divisors. If `z ∈ QuadraticAlgebra R a b` with
-nonzero imaginary part is a root of a polynomial `T` over `R`, then `X² - tr(z) X + N(z)`
-divides `T`. -/
+/-- Let {lean}`R` be a commutative ring without zero divisors. If {lean}`z` in
+{lean}`QuadraticAlgebra R a b` with nonzero imaginary part is a root of a polynomial {lean}`T` over
+{lean}`R`, then $`X^2 - tr(z) X + N(z)` divides {lean}`T`. -/
 theorem X_sq_sub_C_mul_X_add_C_dvd_of_isRoot_map [NoZeroDivisors R] {T : R[X]}
     {z : QuadraticAlgebra R a b}
     (hz : (T.map (algebraMap R (QuadraticAlgebra R a b))).IsRoot z) (him : z.im ≠ 0) :
@@ -103,9 +111,10 @@ theorem X_sq_sub_C_mul_X_add_C_dvd_of_isRoot_map [NoZeroDivisors R] {T : R[X]}
   rw [← modByMonic_eq_zero_iff_dvd hDm, huv, hu, hv]
   simp
 
-/-- Suppose that `QuadraticAlgebra R a b` is a domain. If an element `z` of it with nonzero
-imaginary part is a root of a nonzero polynomial `T` over `R`, then `{z, star z}` is a submultiset
-of the roots of `T` in `QuadraticAlgebra R a b`, counted with multiplicity. -/
+/-- Suppose that {lean}`QuadraticAlgebra R a b` is a domain. If an element {lean}`z` of it with
+nonzero imaginary part is a root of a nonzero polynomial {lean}`T` over {lean}`R`, then
+$`\{z, \operatorname{star}(z)\}` is a submultiset of the roots of {lean}`T` in
+{lean}`QuadraticAlgebra R a b`, counted with multiplicity. -/
 theorem pair_star_le_roots_map [IsDomain (QuadraticAlgebra R a b)] {T : R[X]} (hT : T ≠ 0)
     {z : QuadraticAlgebra R a b}
     (hz : (T.map (algebraMap R (QuadraticAlgebra R a b))).IsRoot z) (him : z.im ≠ 0) :

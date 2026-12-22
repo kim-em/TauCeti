@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.TypeAHeckeAlgebra.BaseChange
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Seminormal.Split
 
+set_option doc.verso true
+
 /-!
 # Coefficient change of seminormal blocks and Young projectors
 
@@ -24,7 +26,7 @@ by definitional equality.
 
 * P. N. Hoefsmit, *Representations of Hecke algebras of finite groups with BN-pairs of classical
   type*, PhD thesis, University of British Columbia (1974), for the seminormal coefficients.
-* A. Mathas, *Seminormal forms and Gram determinants for cellular algebras*,
+* A. Mathas, _Seminormal forms and Gram determinants for cellular algebras_,
   J. Reine Angew. Math. 619 (2008), 141–173, Section 3, for the tableau idempotents.
 -/
 

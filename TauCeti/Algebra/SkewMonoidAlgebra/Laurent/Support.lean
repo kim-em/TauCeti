@@ -9,32 +9,35 @@ public import TauCeti.Algebra.SkewMonoidAlgebra.Basic
 public import TauCeti.Algebra.SkewMonoidAlgebra.NoZeroDivisors
 public import TauCeti.RingTheory.GradedAlgebra.Degree.Width
 public import Mathlib.Algebra.Group.Int.TypeTags
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Support bounds and width of skew Laurent operators
 
-The support width `SkewMonoidAlgebra.degWidth P` of a skew Laurent operator `P` is the
-difference between the greatest and least exponents of its support in `ℤ`; it vanishes on zero
-and on monomials. An operator supported in `[0, n)` is the sum of its monomials in that range
-(`SkewMonoidAlgebra.sum_single_coeff_of_window`).
+The support width {forward_lean}`SkewMonoidAlgebra.degWidth P` of a skew Laurent operator $`P` is
+the difference between the greatest and least exponents of its support in $`\mathbb{Z}`; it
+vanishes on zero and on monomials. An operator supported in $`[0, n)` is the sum of its monomials in
+that range ({forward}`SkewMonoidAlgebra.sum_single_coeff_of_window`).
 
 For skew Laurent operators over a semiring without zero divisors, the least and greatest
 exponents of a product of two nonzero operators are the sums of those of the factors
-by the grading `SkewMonoidAlgebra.laurentGrade`, so support
-width is additive on products of two nonzero operators (`SkewMonoidAlgebra.degWidth_mul`),
-and units have support width zero (`SkewMonoidAlgebra.degWidth_eq_zero_of_isUnit`).
+by the grading {forward}`SkewMonoidAlgebra.laurentGrade`, so support
+width is additive on products of two nonzero operators ({forward}`SkewMonoidAlgebra.degWidth_mul`),
+and units have support width zero ({forward}`SkewMonoidAlgebra.degWidth_eq_zero_of_isUnit`).
 Over a division semiring the units are exactly the nonzero operators of support width zero
-(`SkewMonoidAlgebra.isUnit_iff_ne_zero_and_degWidth_eq_zero`).
+({forward}`SkewMonoidAlgebra.isUnit_iff_ne_zero_and_degWidth_eq_zero`).
 
 The integer-indexed coefficient formulas for multiplication by a monomial are
-`SkewMonoidAlgebra.coeff_single_mul_ofAdd` and `SkewMonoidAlgebra.coeff_mul_single_ofAdd`.
-The support bound for a product of operators supported in given intervals is
-`SkewMonoidAlgebra.coeff_mul_eq_zero_outside`.
+{forward}`SkewMonoidAlgebra.coeff_single_mul_ofAdd` and
+{forward}`SkewMonoidAlgebra.coeff_mul_single_ofAdd`. The support bound for a product of operators
+supported in given intervals is {forward}`SkewMonoidAlgebra.coeff_mul_eq_zero_outside`.
 
 ## References
 
 * J. Sauloy, *La filtration canonique par les pentes d'un module aux q-différences et le gradué
-  associé*, Ann. Inst. Fourier (Grenoble) **54** (2004), no. 1, 181–210, p. 185: the absolute
+  associé*, Ann. Inst. Fourier (Grenoble) *54* (2004), no. 1, 181–210, p. 185: the absolute
   degree of a q-difference operator, which is its support width.
 -/
 
@@ -50,7 +53,7 @@ open DirectSum
 
 variable (R : Type*) [AddCommMonoid R]
 
-/-- The additive submonoid of Laurent operators concentrated in exponent `i`. -/
+/-- The additive submonoid of Laurent operators concentrated in exponent {lean}`i`. -/
 def laurentGrade (i : ℤ) : AddSubmonoid (SkewMonoidAlgebra R (Multiplicative ℤ)) where
   carrier := Set.range (single (ofAdd i))
   zero_mem' := ⟨0, single_zero _⟩
@@ -113,21 +116,21 @@ section MonomialProducts
 
 variable {R : Type*} [Semiring R] [MulSemiringAction (Multiplicative ℤ) R]
 
-/-- The integer-indexed coefficient of a left monomial product `single a c * P`. -/
+/-- The integer-indexed coefficient of a left monomial product {lean}`single a c * P`. -/
 theorem coeff_single_mul_ofAdd (a : Multiplicative ℤ) (c : R)
     (P : SkewMonoidAlgebra R (Multiplicative ℤ)) (i : ℤ) :
     (single a c * P).coeff (ofAdd i) = c * (a • P.coeff (ofAdd (i - a.toAdd))) := by
   rw [coeff_single_mul, inv_mul_eq_div, ofAdd_sub, ofAdd_toAdd]
 
-/-- The integer-indexed coefficient of a right monomial product `P * single a c`. -/
+/-- The integer-indexed coefficient of a right monomial product {lean}`P * single a c`. -/
 theorem coeff_mul_single_ofAdd (P : SkewMonoidAlgebra R (Multiplicative ℤ))
     (a : Multiplicative ℤ) (c : R) (i : ℤ) :
     (P * single a c).coeff (ofAdd i) =
       P.coeff (ofAdd (i - a.toAdd)) * (ofAdd (i - a.toAdd) • c) := by
   rw [coeff_mul_single, ← div_eq_mul_inv, ofAdd_sub, ofAdd_toAdd]
 
-/-- If `f` vanishes outside `[a₁, b₁]` and `g` vanishes outside `[a₂, b₂]`, then `f * g`
-vanishes outside `[a₁ + a₂, b₁ + b₂]`. -/
+/-- If {lean}`f` vanishes outside $`[a_1, b_1]` and {lean}`g` vanishes outside $`[a_2, b_2]`, then
+$`f \cdot g` vanishes outside $`[a_1 + a_2, b_1 + b_2]`. -/
 theorem coeff_mul_eq_zero_outside
     {f g : SkewMonoidAlgebra R (Multiplicative ℤ)} {a₁ b₁ a₂ b₂ : ℤ}
     (hf : ∀ i : ℤ, i < a₁ ∨ b₁ < i → f.coeff (ofAdd i) = 0)
@@ -215,8 +218,8 @@ theorem laurentInfDegree_le_laurentSupDegree (P : SkewMonoidAlgebra R (Multiplic
     P.laurentInfDegree ≤ P.laurentSupDegree :=
   TauCeti.GradedAlgebra.minDeg_le_maxDeg (laurentGrade R) P
 
-/-- The horizontal span `max supp - min supp` of the support of a skew Laurent operator in `ℤ`.
-For zero or a nonzero monomial, this width is zero. -/
+/-- The horizontal span $`\max \operatorname{supp} - \min \operatorname{supp}` of the support of a
+skew Laurent operator in $`\mathbb{Z}`. For zero or a nonzero monomial, this width is zero. -/
 def degWidth (P : SkewMonoidAlgebra R (Multiplicative ℤ)) : ℕ :=
   (P.laurentSupDegree -
     P.laurentInfDegree).toNat
@@ -259,7 +262,7 @@ theorem coeff_laurentSupDegree_ne_zero {P : SkewMonoidAlgebra R (Multiplicative 
   simpa only [laurentSupDegree, TauCeti.GradedAlgebra.maxHomogPart_def, coe_decompose_laurentGrade,
     ne_eq, single_eq_zero] using TauCeti.GradedAlgebra.maxHomogPart_ne_zero (laurentGrade R) hP
 
-/-- A nonzero operator with no terms below `d` has least exponent at least `d`. -/
+/-- A nonzero operator with no terms below {lean}`d` has least exponent at least {lean}`d`. -/
 theorem le_laurentInfDegree_of_forall_lt_coeff_eq_zero {P : SkewMonoidAlgebra R (Multiplicative ℤ)}
     (hP : P ≠ 0) {d : ℤ} (h : ∀ i, i < d → P.coeff (ofAdd i) = 0) : d ≤ P.laurentInfDegree := by
   by_contra! hlt
@@ -289,8 +292,8 @@ theorem coeff_eq_zero_of_lt_laurentInfDegree_or_laurentSupDegree_lt
   obtain ⟨hl, hu⟩ := laurentInfDegree_le_and_le_laurentSupDegree_of_coeff_ne_zero hne
   omega
 
-/-- Two nonzero coefficients at exponents `a` and `b` bound the support width below by
-`(b - a).toNat`. -/
+/-- Two nonzero coefficients at exponents {lean}`a` and {lean}`b` bound the support width below by
+{lean}`(b - a).toNat`. -/
 theorem toNat_sub_le_degWidth {P : SkewMonoidAlgebra R (Multiplicative ℤ)} {a b : ℤ}
     (ha : P.coeff (ofAdd a) ≠ 0) (hb : P.coeff (ofAdd b) ≠ 0) :
     (b - a).toNat ≤ P.degWidth := by
@@ -299,7 +302,7 @@ theorem toNat_sub_le_degWidth {P : SkewMonoidAlgebra R (Multiplicative ℤ)} {a 
   have hu := (laurentInfDegree_le_and_le_laurentSupDegree_of_coeff_ne_zero hb).2
   omega
 
-/-- An operator supported in `[l, u]` has support width at most `(u - l).toNat`. -/
+/-- An operator supported in $`[l, u]` has support width at most {lean}`(u - l).toNat`. -/
 theorem degWidth_le_of_window {P : SkewMonoidAlgebra R (Multiplicative ℤ)} {l u : ℤ}
     (hP : ∀ i : ℤ, i < l ∨ u < i → P.coeff (ofAdd i) = 0) :
     P.degWidth ≤ (u - l).toNat := by
@@ -312,7 +315,7 @@ theorem degWidth_le_of_window {P : SkewMonoidAlgebra R (Multiplicative ℤ)} {l 
   rw [degWidth_eq_toNat_sub]
   omega
 
-/-- For `0 < n`, any operator supported in `[0, n)` has support width less than `n`. -/
+/-- For $`0 < n`, any operator supported in $`[0, n)` has support width less than {lean}`n`. -/
 theorem degWidth_lt_of_window_zero {P : SkewMonoidAlgebra R (Multiplicative ℤ)} {n : ℕ}
     (hn : 0 < n) (hP : ∀ i : ℤ, i < 0 ∨ (n : ℤ) ≤ i → P.coeff (ofAdd i) = 0) :
     P.degWidth < n := by
@@ -320,7 +323,7 @@ theorem degWidth_lt_of_window_zero {P : SkewMonoidAlgebra R (Multiplicative ℤ)
     (fun i hi ↦ hP i (by omega))
   omega
 
-/-- An operator supported in `[0, n)` is either zero or has support width less than `n`. -/
+/-- An operator supported in $`[0, n)` is either zero or has support width less than {lean}`n`. -/
 theorem eq_zero_or_degWidth_lt_of_window_zero {P : SkewMonoidAlgebra R (Multiplicative ℤ)}
     {n : ℕ} (hP : ∀ i : ℤ, i < 0 ∨ (n : ℤ) ≤ i → P.coeff (ofAdd i) = 0) :
     P = 0 ∨ P.degWidth < n := by
@@ -347,7 +350,7 @@ theorem degWidth_eq_zero_iff_exists_single {P : SkewMonoidAlgebra R (Multiplicat
   · rintro ⟨a, c, _, rfl⟩
     exact degWidth_single a c
 
-/-- A Laurent operator supported in `[0, n)` is the sum of its monomials in that range. -/
+/-- A Laurent operator supported in $`[0, n)` is the sum of its monomials in that range. -/
 theorem sum_single_coeff_of_window {n : ℕ} (r : SkewMonoidAlgebra R (Multiplicative ℤ))
     (hr : ∀ i : ℤ, i < 0 ∨ (n : ℤ) ≤ i → r.coeff (ofAdd i) = 0) :
     (∑ i : Fin n, single (ofAdd (i.val : ℤ)) (r.coeff (ofAdd (i.val : ℤ)))) = r := by
@@ -371,9 +374,9 @@ section Semiring
 
 variable {R : Type*} [Semiring R] [SMulZeroClass (Multiplicative ℤ) R]
 
-/-- If `l₁ + l₂` is attained uniquely among sums of support exponents of `P` and `Q` by
-`(l₁, l₂)`, then the `(l₁ + l₂)`-coefficient of `P * Q` is the twisted product of the
-`l₁`-coefficient of `P` and the `l₂`-coefficient of `Q`. -/
+/-- If $`l_1 + l_2` is attained uniquely among sums of support exponents of {lean}`P` and {lean}`Q`
+by $`(l_1, l_2)`, then the $`(l_1 + l_2)`-coefficient of $`P \cdot Q` is the twisted product of the
+{lean}`l₁`-coefficient of {lean}`P` and the {lean}`l₂`-coefficient of {lean}`Q`. -/
 theorem coeff_mul_ofAdd_add_of_unique {P Q : SkewMonoidAlgebra R (Multiplicative ℤ)}
     {l₁ l₂ : ℤ}
     (huniq : ∀ k : ℤ, P.coeff (ofAdd k) ≠ 0 →
@@ -389,7 +392,7 @@ theorem coeff_mul_ofAdd_add_of_unique {P Q : SkewMonoidAlgebra R (Multiplicative
       toAdd.injective (hb'.trans (toAdd_ofAdd l₂).symm)⟩
   rw [ofAdd_add, coeff_mul_mul_of_uniqueMul h]
 
-/-- The two extreme coefficients of a product with a factor supported in `[l,u]`.
+/-- The two extreme coefficients of a product with a factor supported in $`[l,u]`.
 The formula permits zero divisors and vanishing coefficients at either boundary. -/
 theorem coeff_mul_extremes_of_window {P Q : SkewMonoidAlgebra R (Multiplicative ℤ)}
     {l u : ℤ} (hP : ∀ i : ℤ, i < l ∨ u < i → P.coeff (ofAdd i) = 0) :

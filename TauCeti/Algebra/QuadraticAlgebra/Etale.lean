@@ -6,14 +6,17 @@ Authors: Wentao Li
 module
 public import Mathlib.RingTheory.QuadraticAlgebra
 public import TauCeti.RingTheory.Etale.Discriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic étale algebras
 
-A quadratic algebra `QuadraticAlgebra R a b` over a commutative ring is étale if and only if its
-discriminant `b ^ 2 + 4 * a` is a unit, including in characteristic two. This is the
-finite-free discriminant criterion for the basis `1, ω`. Over a field the condition is that the
-discriminant is nonzero.
+A quadratic algebra {forward_lean}`QuadraticAlgebra R a b` over a commutative ring is étale if and
+only if its discriminant $`b^2 + 4 \cdot a` is a unit, including in characteristic two. This is the
+finite-free discriminant criterion for the basis $`1, \omega`. Over a field the condition is that
+the discriminant is nonzero.
 
 ## References
 

@@ -7,23 +7,26 @@ module
 
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Seminormal.Split
 public import TauCeti.RingTheory.Idempotents.Primitive.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple left ideals of tableau path idempotents
 
-In the split Hecke algebra, the left ideal `H e_t` of a tableau path idempotent is a concrete
-copy of the seminormal module of its shape. The equivalence takes the column indexed by `t`
+In the split Hecke algebra, the left ideal $`H e_t` of a tableau path idempotent is a concrete
+copy of the seminormal module of its shape. The equivalence takes the column indexed by $`t`
 in the split matrix block. Its inverse inserts that column and sets every other column and
 block to zero. Thus the regular algebra contains a tableau basis of each seminormal module.
 
-The equivalence intertwines left multiplication with the seminormal action. In particular,
-the range of right multiplication by `e_t` is simple and has dimension `standardCount`.
-The construction works over any field satisfying the quantum-integer criterion, including
-the group-algebra fibre `q² = 1`.
+The equivalence intertwines left multiplication with the seminormal action. In particular, the range
+of right multiplication by $`e_t` is simple and has dimension
+{forward_lean (ns := TauCeti.TypeAHeckeAlgebra)}`standardCount`. The construction works over any
+field satisfying the quantum-integer criterion, including the group-algebra fibre $`q^2 = 1`.
 
 ## References
 
-* A. Mathas, *Seminormal forms and Gram determinants for cellular algebras*,
+* A. Mathas, _Seminormal forms and Gram determinants for cellular algebras_,
   J. Reine Angew. Math. 619 (2008), 141–173, Section 3.
 -/
 
@@ -37,7 +40,8 @@ variable {K : Type*} [Field K] {q : Kˣ} {n : ℕ}
   (hn : ∀ d : ℕ, 0 < d → d ≤ n → additiveContent ((q : K) ^ 2) d ≠ 0)
   (t : Σ μ : n.Partition, StandardYoungTableau (YoungDiagram.ofPartition μ))
 
-/-- An element of `H e_t` has zero entries outside the column `t` of the block of its shape. -/
+/-- An element of $`H e_t` has zero entries outside the column {lean}`t` of the block of its shape.
+-/
 theorem seminormalPiEquiv_apply_of_mem_span_singleton_seminormalPathIdempotent
     {x : TypeAHeckeAlgebra K q n} (hx : x ∈ Ideal.span {seminormalPathIdempotent hn t})
     (μ : n.Partition) (U V : StandardYoungTableau (YoungDiagram.ofPartition μ)) :
@@ -116,7 +120,7 @@ private theorem seminormalPathIdealColumn_bijective :
     exact ite_eq_left rfl
 
 /-- The left ideal of a path idempotent is linearly equivalent to the tableau space of its shape.
-The map extracts column `t`; its inverse inserts that column in the single shape block. -/
+The map extracts column {lean}`t`; its inverse inserts that column in the single shape block. -/
 noncomputable def seminormalPathIdealEquiv :
     Ideal.span {seminormalPathIdempotent hn t} ≃ₗ[K]
       (StandardYoungTableau (YoungDiagram.ofPartition t.1) → K) :=
@@ -233,7 +237,7 @@ theorem seminormalPiEquiv_seminormalPathIdealBasis
   rw [seminormalPathIdealBasis, Module.Basis.map_apply, Pi.basisFun_apply,
     seminormalPiEquiv_seminormalPathIdealEquiv_symm]
 
-/-- The left ideal `H e_t` is simple under left multiplication by the Hecke algebra. -/
+/-- The left ideal $`H e_t` is simple under left multiplication by the Hecke algebra. -/
 theorem isSimpleModule_span_singleton_seminormalPathIdempotent :
     IsSimpleModule (TypeAHeckeAlgebra K q n) (Ideal.span {seminormalPathIdempotent hn t}) := by
   let := Module.compHom (StandardYoungTableau (YoungDiagram.ofPartition t.1) → K)

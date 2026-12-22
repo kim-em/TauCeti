@@ -9,6 +9,8 @@ public import TauCeti.Algebra.TypeAHeckeAlgebra.Seminormal.Split
 public import TauCeti.Algebra.TypeAHeckeAlgebra.JucysMurphy.Tail
 import TauCeti.LinearAlgebra.Matrix.Diagonal
 
+set_option doc.verso true
+
 /-!
 # Commutative relative commutants in the split Hecke tower
 
@@ -18,7 +20,7 @@ the relative commutant of the shifted-tail inclusion lies in the reversed additi
 Jucys–Murphy algebra. In particular both relative commutants are commutative.
 
 These are algebraic statements over any field satisfying the criterion, including the
-allowed parameter fibres with `q² = 1`. They supply commutativity for one-box branching
+allowed parameter fibres with $`q^2 = 1`. They supply commutativity for one-box branching
 and first-site spectral calculations. They do not identify the relative commutant with
 the span of Young-edge projections, or extend seminormal projectors to singular fibres.
 
@@ -28,9 +30,9 @@ uses diagram turnover, preserving the actual shifted generator labels.
 
 ## References
 
-* A. Okounkov and A. Vershik, *A new approach to representation theory of symmetric groups*,
+* A. Okounkov and A. Vershik, _A new approach to representation theory of symmetric groups_,
   Selecta Math. (N.S.) 2 (1996), 581–605, Section 5.
-* A. Mathas, *Seminormal forms and Gram determinants for cellular algebras*,
+* A. Mathas, _Seminormal forms and Gram determinants for cellular algebras_,
   J. Reine Angew. Math. 619 (2008), 141–173, Section 3.
 -/
 
@@ -69,7 +71,7 @@ theorem centralizer_range_additiveJucysMurphy
     exact (commute_additiveJucysMurphy j i).eq
 
 /-- An element commuting with the preceding stage belongs to the full additive
-Jucys–Murphy algebra. This holds at every split fibre, including `q² = 1`. -/
+Jucys–Murphy algebra. This holds at every split fibre, including $`q^2 = 1`. -/
 theorem centralizer_range_strandIncl_le_adjoin_additiveJucysMurphy
     (hn : ∀ d : ℕ, 0 < d → d ≤ n + 1 → additiveContent ((q : K) ^ 2) d ≠ 0) :
     Subalgebra.centralizer K ((strandIncl K q n).range : Set (TypeAHeckeAlgebra K q (n + 1))) ≤
@@ -104,7 +106,7 @@ theorem isMulCommutative_centralizer_range_strandIncl
     (centralizer_range_strandIncl_le_adjoin_additiveJucysMurphy hn hy)
 
 /-- An element commuting with the shifted tail belongs to the reversed additive
-Jucys–Murphy algebra. The inclusion uses `tailIncl`, which adds a first strand. -/
+Jucys–Murphy algebra. The inclusion uses {name}`tailIncl`, which adds a first strand. -/
 theorem centralizer_range_tailIncl_le_adjoin_tailAdditiveJucysMurphy
     (hn : ∀ d : ℕ, 0 < d → d ≤ n + 1 → additiveContent ((q : K) ^ 2) d ≠ 0) :
     Subalgebra.centralizer K ((tailIncl q n).range : Set (TypeAHeckeAlgebra K q (n + 1))) ≤

@@ -8,17 +8,23 @@ module
 public import Mathlib.Algebra.BigOperators.Group.List.Basic
 public import Mathlib.Algebra.Star.Basic
 import Mathlib.Algebra.BigOperators.Group.List.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoints of list products
 
-In a monoid with a product-reversing involution (`StarMul`), taking `star` of a list product gives
-the product of the adjoints in reversed order. Mathlib's `Mathlib.Algebra.Star.BigOperators` covers
-commutative `Finset` products; this file supplies the ordered `List.prod` counterpart.
+In a monoid with a product-reversing involution ({name}`StarMul`), taking {name}`star` of a list
+product gives the product of the adjoints in reversed order. Mathlib's
+{module -checked}`Mathlib.Algebra.Star.BigOperators` covers commutative
+{name (scope := "Mathlib.Data.Finset.Defs")}`Finset` products; this file supplies the
+ordered {name}`List.prod` counterpart.
 
 ## Main results
 
-* `TauCeti.star_list_prod`: `star l.prod = (l.map star).reverse.prod`.
+* {forward}`TauCeti.star_list_prod`:
+  {lean}`∀ {M : Type} [Monoid M] [StarMul M] (l : List M), star l.prod = (l.map star).reverse.prod`.
 -/
 
 public section

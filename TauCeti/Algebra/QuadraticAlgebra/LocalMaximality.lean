@@ -8,35 +8,41 @@ module
 public import Mathlib.Algebra.QuadraticAlgebra.Int
 public import TauCeti.RingTheory.IntegralOrder.LocalMaximality
 import TauCeti.Data.Int.DivMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximality of quadratic orders at a prime
 
-For integers `a` and `b`, Mathlib proves that `QuadraticAlgebra ℤ a b` (the ring `ℤ[ω]` with
-`ω² = a + b ω`) is integrally closed exactly when its discriminant `b² + 4a` is a fundamental
-discriminant (`QuadraticAlgebra.Int.isIntegrallyClosed_iff`). A fundamental discriminant is one
-that is `0` or `1` modulo `4` and, for no prime `p`, of the form `p² e` with `e` again `0` or `1`
-modulo `4` (`Int.isFundamentalDiscr_iff_forall_prime`). This file proves the local form of that
-statement, one prime at a time: `QuadraticAlgebra ℤ a b` is maximal at the prime `p`, in the sense
-of `TauCeti.IntegralOrder.IsMaximalAt`, exactly when its discriminant is not `p² e` with `e`
-congruent to `0` or `1` modulo `4`. For odd `p` the condition on `e` is automatic, and maximality
-at `p` says that `p²` does not divide the discriminant.
+For integers $`a` and $`b`, Mathlib proves that {forward_lean}`QuadraticAlgebra ℤ a b` (the ring
+$`\mathbb{Z}[\omega]` with $`\omega^2 = a + b \omega`) is integrally closed exactly when its
+discriminant $`b^2 + 4a` is a fundamental discriminant
+({name}`QuadraticAlgebra.Int.isIntegrallyClosed_iff`). A fundamental discriminant is one that is
+$`0` or $`1` modulo $`4` and, for no prime $`p`, of the form $`p^2 e` with $`e` again $`0` or $`1`
+modulo $`4` ({name}`Int.isFundamentalDiscr_iff_forall_prime`). This file proves the local form of
+that statement, one prime at a time: {forward_lean}`QuadraticAlgebra ℤ a b` is maximal at the prime
+$`p`, in the sense of {name}`TauCeti.IntegralOrder.IsMaximalAt`, exactly when its discriminant is
+not $`p^2 e` with $`e` congruent to $`0` or $`1` modulo $`4`. For odd $`p` the condition on $`e` is
+automatic, and maximality at $`p` says that $`p^2` does not divide the discriminant.
 
-The proof works inside `QuadraticAlgebra ℚ a b`, where maximality at `p` says that every integral
-element with a `p`-power multiple in the order lies in the order
-(`TauCeti.IntegralOrder.isMaximalAt_iff_forall_isIntegral`). Mathlib supplies the two halves: a
-factorisation `p² e` gives an integral element `z ∉ ℤ[ω]` with `p z ∈ ℤ[ω]`
-(`QuadraticAlgebra.Int.exists_isIntegral_notMem_of_sq_mul`), and the denominator `d` of the
-`ω`-coordinate of an integral element `z` factors the discriminant as `d² e` with `e` congruent
-to `0` or `1` modulo `4` (`QuadraticAlgebra.Int.exists_im_den_sq_mul`). If `pᵏ z ∈ ℤ[ω]`, then `d`
-is a power of `p`, so `d = 1` unless the discriminant has the excluded form.
+The proof works inside {forward_lean}`QuadraticAlgebra ℚ a b`, where maximality at $`p` says that
+every integral element with a $`p`-power multiple in the order lies in the order
+({name}`TauCeti.IntegralOrder.isMaximalAt_iff_forall_isIntegral`). Mathlib supplies the two halves:
+a factorisation $`p^2 e` gives an integral element $`z \notin \mathbb{Z}[\omega]` with
+$`p z \in \mathbb{Z}[\omega]` ({name}`QuadraticAlgebra.Int.exists_isIntegral_notMem_of_sq_mul`), and
+the denominator $`d` of the $`\omega`-coordinate of an integral element $`z` factors the
+discriminant as $`d^2 e` with $`e` congruent to $`0` or $`1` modulo $`4`
+({name}`QuadraticAlgebra.Int.exists_im_den_sq_mul`). If $`p^k z \in \mathbb{Z}[\omega]`, then $`d`
+is a power of $`p`, so $`d = 1` unless the discriminant has the excluded form.
 
 ## Main results
 
-* `QuadraticAlgebra.Int.isMaximalAt_iff`: `QuadraticAlgebra ℤ a b` is maximal at the prime `p` iff
-  `discr a b` is not `p² e` with `e % 4 = 0` or `e % 4 = 1`.
-* `QuadraticAlgebra.Int.isMaximalAt_iff_not_sq_dvd`: for an odd prime `p`, it is maximal at `p` iff
-  `p² ∤ discr a b`.
+* {forward}`QuadraticAlgebra.Int.isMaximalAt_iff`: {forward_lean}`QuadraticAlgebra ℤ a b` is maximal
+  at the prime $`p` iff $`\operatorname{discr}(a, b)` is not $`p^2 e` with {forward_lean}`e % 4 = 0`
+  or {forward_lean}`e % 4 = 1`.
+* {forward}`QuadraticAlgebra.Int.isMaximalAt_iff_not_sq_dvd`: for an odd prime $`p`, it is maximal
+  at $`p` iff $`p^2 \nmid \operatorname{discr}(a, b)`.
 -/
 
 public section
@@ -47,9 +53,9 @@ open TauCeti.IntegralOrder
 
 variable {a b : ℤ} {p : ℕ}
 
-/-- **Maximality of a quadratic order at a prime.** `QuadraticAlgebra ℤ a b` is maximal at the
-prime `p` exactly when its discriminant `b² + 4a` is not `p² e` with `e` congruent to `0` or `1`
-modulo `4`. -/
+/-- *Maximality of a quadratic order at a prime.* {lean}`QuadraticAlgebra ℤ a b` is maximal at the
+prime {lean}`p` exactly when its discriminant $`b^2 + 4a` is not $`p^2 e` with $`e` congruent to
+$`0` or $`1` modulo $`4`. -/
 theorem isMaximalAt_iff (hp : p.Prime) :
     IsMaximalAt (p : ℤ) (QuadraticAlgebra ℤ a b) ↔
       ¬ ∃ e : ℤ, discr a b = (p : ℤ) ^ 2 * e ∧ (e % 4 = 0 ∨ e % 4 = 1) := by
@@ -89,8 +95,9 @@ theorem isMaximalAt_iff (hp : p.Prime) :
     push_cast
     ring
 
-/-- **Maximality of a quadratic order at an odd prime.** For an odd prime `p`, the order
-`QuadraticAlgebra ℤ a b` is maximal at `p` exactly when `p²` does not divide its discriminant. -/
+/-- *Maximality of a quadratic order at an odd prime.* For an odd prime {lean}`p`, the order
+{lean}`QuadraticAlgebra ℤ a b` is maximal at {lean}`p` exactly when $`p^2` does not divide its
+discriminant. -/
 theorem isMaximalAt_iff_not_sq_dvd (hp : p.Prime) (hp2 : p ≠ 2) :
     IsMaximalAt (p : ℤ) (QuadraticAlgebra ℤ a b) ↔ ¬ (p : ℤ) ^ 2 ∣ discr a b := by
   rw [isMaximalAt_iff hp]

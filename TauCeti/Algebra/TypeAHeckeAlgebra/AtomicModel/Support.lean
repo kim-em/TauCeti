@@ -9,39 +9,43 @@ public import TauCeti.Algebra.TypeAHeckeAlgebra.AtomicModel.Basic
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Seminormal.Split
 public import TauCeti.Combinatorics.Young.StandardTableau.Reading
 import TauCeti.Algebra.TypeAHeckeAlgebra.Seminormal.Reverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Young blocks acting by zero in the signed checked representation
 
-In the signed checked representation on words in letters `ι`, a generator `T_i` acts on a word
-with equal letters `b` at the strands `i` and `i + 1` by `q` if `b` is positive and by `-q⁻¹` if
-`b` is negative. Over a field in which the Hecke algebra on `n` strands splits
-(`[d]_Q ≠ 0` for `0 < d ≤ n`, `Q = q ^ 2`), this bounds the shapes whose Young blocks can act
+In the signed checked representation on words in letters $`\iota`, a generator $`T_i` acts on a word
+with equal letters $`b` at the strands $`i` and $`i + 1` by $`q` if $`b` is positive and by
+$`-q^{-1}` if $`b` is negative. Over a field in which the Hecke algebra on $`n` strands splits
+($`[d]_Q \ne 0` for $`0 < d \le n`, $`Q = q^2`), this bounds the shapes whose Young blocks can act
 nontrivially.
 
-The path idempotent `e_t` of a standard tableau `t` absorbs `T_i` into `-q⁻¹` when the labels `i`
-and `i + 1` lie in one column of `t`, and into `q` when they lie in one row. The
+The path idempotent $`e_t` of a standard tableau $`t` absorbs $`T_i` into $`-q^{-1}` when the labels
+$`i` and $`i + 1` lie in one column of $`t`, and into $`q` when they lie in one row. The
 column-superstandard tableau of a shape with more rows than letters has its first
-`Fintype.card ι + 1` labels in its first column, so if every letter is positive its path
-idempotent acts by zero (`TauCeti.TypeAHeckeAlgebra.signedChecked_eq_zero_of_card_le`). The other
-path idempotents of that shape lie in the two-sided ideal it generates, so the central Young
-idempotent `z_μ` (`TauCeti.TypeAHeckeAlgebra.seminormalCentralIdempotent`) acts by zero. The
-statement for negative letters and columns uses the row-superstandard tableau.
+$`\operatorname{card}(\iota) + 1` (with {name}`Fintype.card` of $`\iota`) labels in its first
+column, so if every letter is positive its path idempotent acts by zero
+({name}`TauCeti.TypeAHeckeAlgebra.signedChecked_eq_zero_of_card_le`). The other path idempotents of
+that shape lie in the two-sided ideal it generates, so the central Young idempotent $`z_{\mu}`
+({name}`TauCeti.TypeAHeckeAlgebra.seminormalCentralIdempotent`) acts by zero. The statement for
+negative letters and columns uses the row-superstandard tableau.
 
 ## Main results
 
-All in the namespace `TauCeti.TypeAHeckeAlgebra`:
+All in the namespace {name}`TauCeti.TypeAHeckeAlgebra`:
 
-* `signedChecked_seminormalCentralIdempotent_eq_zero_of_card_lt_colLen`:
-  on positive letters, the central Young idempotent of a shape with more rows than letters acts
+* {forward (full := TauCeti.TypeAHeckeAlgebra.signedChecked_seminormalCentralIdempotent_eq_zero_of_card_lt_colLen)}`signedChecked_seminormalCentralIdempotent_eq_zero_of_card_lt_colLen`:
+  on positive letters, the central Young idempotent of a shape with more rows than letters acts by
+  zero.
+* {forward (full := TauCeti.TypeAHeckeAlgebra.signedChecked_seminormalCentralIdempotent_eq_zero_of_card_lt_rowLen)}`signedChecked_seminormalCentralIdempotent_eq_zero_of_card_lt_rowLen`:
+  on negative letters, the central Young idempotent of a shape with more columns than letters acts
   by zero.
-* `signedChecked_seminormalCentralIdempotent_eq_zero_of_card_lt_rowLen`:
-  on negative letters, the central Young idempotent of a shape with more columns than letters
-  acts by zero.
 
 ## References
 
-* Yu. A. Neretin, *Some remarks on traces on the infinite-dimensional Iwahori–Hecke algebra*,
+* Yu. A. Neretin, _Some remarks on traces on the infinite-dimensional Iwahori–Hecke algebra_,
   arXiv:2101.02133, §§1.6–1.7, for the atomic models.
 -/
 
@@ -63,8 +67,8 @@ variable {K : Type*} [Field K] {q : Kˣ} {n : ℕ}
 
 omit [Fintype ι] in
 include hn in
-/-- If some path idempotent of the shape `μ` acts by zero in the signed checked representation,
-then so does the central Young idempotent of `μ`. -/
+/-- If some path idempotent of the shape {lean}`μ` acts by zero in the signed checked
+representation, then so does the central Young idempotent of {lean}`μ`. -/
 private theorem signedChecked_seminormalCentralIdempotent_eq_zero {μ : n.Partition}
     (t : StandardYoungTableau (YoungDiagram.ofPartition μ))
     (ht : signedChecked pos q (seminormalPathIdempotent hn ⟨μ, t⟩) = 0) :
@@ -75,7 +79,7 @@ private theorem signedChecked_seminormalCentralIdempotent_eq_zero {μ : n.Partit
     (t := ⟨μ, t⟩) (u := ⟨μ, u⟩) rfl
   rw [← hab, map_mul, map_mul, ht, mul_zero, zero_mul]
 
-/-- **Positive letters see at most as many rows as letters.** If every letter is positive,
+/-- *Positive letters see at most as many rows as letters.* If every letter is positive,
 the central Young idempotent of a partition with more rows than letters acts by
 zero in the signed checked representation. -/
 theorem signedChecked_seminormalCentralIdempotent_eq_zero_of_card_lt_colLen
@@ -98,7 +102,7 @@ theorem signedChecked_seminormalCentralIdempotent_eq_zero_of_card_lt_colLen
     intro h
     exact hq (by linear_combination -h)
 
-/-- **Negative letters see at most as many columns as letters.** If every letter is negative,
+/-- *Negative letters see at most as many columns as letters.* If every letter is negative,
 the central Young idempotent of a partition with more columns than letters acts by
 zero in the signed checked representation. -/
 theorem signedChecked_seminormalCentralIdempotent_eq_zero_of_card_lt_rowLen

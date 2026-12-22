@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Vertex.NthProduct
 public import TauCeti.LinearAlgebra.Graded.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degrees of vertex operators
@@ -17,23 +20,25 @@ needed. The n-th product adds field weights and subtracts n + 1.
 
 ## Main definitions
 
-* `VertexOperator.HasWeight`: modewise homogeneity of a field.
-* `VertexOperator.weightSubmodule`: the submodule of fields of fixed weight.
+* {forward}`VertexOperator.HasWeight`: modewise homogeneity of a field.
+* {forward}`VertexOperator.weightSubmodule`: the submodule of fields of fixed weight.
 
 ## Main results
 
-* `VertexOperator.HasWeight.nthProduct`: the weight of an n-th product.
-* `VertexOperator.HasWeight.add`, `VertexOperator.HasWeight.neg`,
-  `VertexOperator.HasWeight.sub`, and `VertexOperator.HasWeight.smul`: closure at fixed weight.
-* `VertexOperator.hasWeight_idField`: the identity field has weight zero.
-* `VertexOperator.isHomogeneous_ncoeff_nthProduct`, `VertexOperator.isHomogeneous_ncoeff_idField`:
-  the degrees of the modes of an n-th product and of the identity field, for pieces indexed by
-  any additive group, such as charge or multi-degree gradings.
+* {forward}`VertexOperator.HasWeight.nthProduct`: the weight of an n-th product.
+* {forward}`VertexOperator.HasWeight.add`, {forward}`VertexOperator.HasWeight.neg`,
+  {forward}`VertexOperator.HasWeight.sub`, and {forward}`VertexOperator.HasWeight.smul`: closure at
+  fixed weight.
+* {forward}`VertexOperator.hasWeight_idField`: the identity field has weight zero.
+* {forward}`VertexOperator.isHomogeneous_ncoeff_nthProduct`,
+  {forward}`VertexOperator.isHomogeneous_ncoeff_idField`: the degrees of the modes of an n-th
+  product and of the identity field, for pieces indexed by any additive group, such as charge or
+  multi-degree gradings.
 
 ## References
 
-* F. K. Popov, VOA project, `VOA/Examples/HeisenbergGrading.lean`, `GradedField.nprod`,
-  revision faedf8eb9e3fe275d3ac09e645aac694e496e965. The source project credits
+* F. K. Popov, VOA project, the file VOA/Examples/HeisenbergGrading.lean, the source's declaration
+  GradedField.nprod, revision faedf8eb9e3fe275d3ac09e645aac694e496e965. The source project credits
   Leonardo Rastelli; the proof follows its two-composition degree argument.
 -/
 
@@ -126,11 +131,12 @@ theorem mem_weightSubmodule {G : ℤ → Submodule R V} {d : ℤ} {A : VertexOpe
     A ∈ weightSubmodule G d ↔ HasWeight G d A :=
   Iff.rfl
 
-/-- **Degrees of the modes of an n-th product**, for pieces indexed by any additive group `M`
-with a unit degree `s`. If every mode `A[[k]]` is homogeneous of degree `a - (k + 1) • s` and
-every mode `B[[k]]` of degree `b - (k + 1) • s`, then every mode `(A₍ₙ₎ B)[[m]]` is homogeneous of
-degree `(a + b - (n + 1) • s) - (m + 1) • s`. With `s = 1` in `ℤ` this is
-`VertexOperator.HasWeight.nthProduct`; with `s = 0` it says that `n`-th products add charges. -/
+/-- *Degrees of the modes of an n-th product*, for pieces indexed by any additive group {lean}`M`
+with a unit degree {lean}`s`. If every mode $`A[[k]]` is homogeneous of degree
+$`a - (k + 1) \cdot s` and every mode $`B[[k]]` of degree $`b - (k + 1) \cdot s`, then every mode
+$`(A_{(n)} B)[[m]]` is homogeneous of degree $`(a + b - (n + 1) \cdot s) - (m + 1) \cdot s`. With
+$`s = 1` in $`\mathbb{Z}` this is {forward}`VertexOperator.HasWeight.nthProduct`; with $`s = 0` it
+says that {lean}`n`-th products add charges. -/
 theorem isHomogeneous_ncoeff_nthProduct {M : Type*} [AddCommGroup M] {G : M → Submodule R V}
     {s a b : M} {A B : VertexOperator R V}
     (hA : ∀ k : ℤ, (A[[k]]).IsHomogeneous G G (a - (k + 1) • s))
@@ -176,8 +182,8 @@ theorem HasWeight.nthProduct {G : ℤ → Submodule R V} {a b : ℤ} {A B : Vert
     (fun k ↦ by simpa only [hunit] using hB.isHomogeneous k) n m
   rwa [hunit, hunit] at h
 
-/-- The modes of the identity field, for pieces indexed by any additive group `M` with a unit
-degree `s`: the mode `n` is homogeneous of degree `0 - (n + 1) • s`. -/
+/-- The modes of the identity field, for pieces indexed by any additive group {lean}`M` with a unit
+degree {lean}`s`: the mode {lean}`n` is homogeneous of degree $`0 - (n + 1) \cdot s`. -/
 theorem isHomogeneous_ncoeff_idField {M : Type*} [AddCommGroup M] (G : M → Submodule R V)
     (s : M) (n : ℤ) : ((idField (R := R) (V := V))[[n]]).IsHomogeneous G G (0 - (n + 1) • s) := by
   rw [ncoeff_idField]

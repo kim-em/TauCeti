@@ -9,22 +9,25 @@ public import TauCeti.Algebra.CrossedProduct.Noncommutative.Basic
 public import Mathlib.Algebra.Algebra.Opposite
 public import Mathlib.Algebra.Group.Units.Opposite
 
+set_option doc.verso true
+
 /-!
 # Opposite coefficients and inverse factors
 
-For a crossed system `(σ, a)` on `D`, the automorphisms `σ_g.op` and units
-`op (a(g,h)⁻¹)` form a crossed system on `Dᵐᵒᵖ`, with the same index monoid.
-This is the system for left algebra actions on right-`D` multiplicity spaces:
-semilinear operators satisfying `A_g A_h(m) = A_(gh)(m) a(g,h)⁻¹` act through its
-crossed-product algebra. In particular it retains the noncommutative commutant
-in Clifford theory, instead of replacing it with scalars.
+For a crossed system $`(\sigma, a)` on $`D`, the automorphisms $`\sigma_g^{op}` (the opposites of
+$`\sigma_g`) and units $`op (a(g,h)^{-1})` form a crossed system on $`D^{mop}`, with the same index
+monoid. This is the system for left algebra actions on right-$`D` multiplicity spaces: semilinear
+operators satisfying $`A_g A_h(m) = A_{gh}(m) a(g,h)^{-1}` act through its crossed-product algebra.
+In particular it retains the noncommutative commutant in Clifford theory, instead of replacing it
+with scalars.
 
 The crossed-product algebra, its basis and universal property are supplied by
-`CrossedSystem.Algebra`; only the coefficient system is changed here.
+{name (full := TauCeti.CrossedSystem.Algebra)}`CrossedSystem.Algebra`; only the coefficient system
+is changed here.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985).
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985).
 -/
 
 public section

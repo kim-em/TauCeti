@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.PositiveDegrees.Ray.Basic
 
+set_option doc.verso true
+
 /-!
 # Commensurable degrees on supported rays
 
@@ -16,9 +18,12 @@ Two allowed lattice vectors related by such an equation lie on a unique common s
 ray when the first is nonzero. In particular, this holds for two allowed positive multiples
 of a nonzero vector, which can itself be outside the allowed monoid.
 
-Adapted from `Mei/Algebra/PositiveDegrees/Ray/Commensurable.lean` in
+Adapted from [Mei/Algebra/PositiveDegrees/Ray/Commensurable.lean][Commensurable] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`bf3986029ff4d3eb4025d4067489511b0724374e` (Apache 2.0).
+[bf3986029ff4d3eb4025d4067489511b0724374e][Mei-bf39860] (Apache 2.0).
+
+[Commensurable]: https://github.com/yuma-mizuno-lean/Mei/blob/bf3986029ff4d3eb4025d4067489511b0724374e/Mei/Algebra/PositiveDegrees/Ray/Commensurable.lean
+[Mei-bf39860]: https://github.com/yuma-mizuno-lean/Mei/tree/bf3986029ff4d3eb4025d4067489511b0724374e
 -/
 
 public section

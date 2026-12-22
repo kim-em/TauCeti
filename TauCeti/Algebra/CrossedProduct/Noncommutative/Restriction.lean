@@ -9,25 +9,28 @@ public import TauCeti.Algebra.CrossedProduct.Noncommutative.Basic
 public import Mathlib.Algebra.Algebra.Subalgebra.Basic
 import TauCeti.Data.Finsupp.MapDomain
 
+set_option doc.verso true
+
 /-!
 # Restriction of noncommutative crossed systems
 
-Pulling a crossed system back along a monoid homomorphism induces an algebra map on its
-crossed products. This map fixes the coefficient algebra and sends `[h]` to `[f h]`.
-In coordinates it is `Finsupp.mapDomain f`, so it is injective when `f` is injective. Its image
-consists exactly of the elements supported on the image of `f`, injective or not.
+Pulling a crossed system back along a monoid homomorphism induces an algebra map on its crossed
+products. This map fixes the coefficient algebra and sends $`[h]` to $`[f(h)]`. In coordinates it is
+{name}`Finsupp.mapDomain` applied to $`f`, so it is injective when $`f` is injective. Its image
+consists exactly of the elements supported on the image of $`f`, injective or not.
 
 For a subgroup inclusion this realizes the restricted crossed product as the actual
 subalgebra supported on that subgroup. It supplies the algebra inclusion along which
 crossed-product modules restrict their scalars, including for noncentral coefficients.
 
-The construction uses `CrossedSystem.Algebra.lift` and Mathlib's finite-support coordinate
-maps. The analogous scalar-restriction construction for Galois crossed products is in
-`TauCeti.Algebra.CrossedProduct.Restriction`.
+The construction uses
+{name (full := TauCeti.CrossedSystem.Algebra.lift)}`CrossedSystem.Algebra.lift` and Mathlib's
+finite-support coordinate maps. The analogous scalar-restriction construction for Galois crossed
+products is in {module -checked}`TauCeti.Algebra.CrossedProduct.Restriction`.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985).
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985).
 -/
 
 public section
@@ -60,7 +63,7 @@ namespace Algebra
 variable (c : CrossedSystem k D G) (f : H →* G)
 
 /-- The algebra map from the restricted crossed product, fixing coefficients and sending
-the basis element at `h` to the basis element at `f h`. -/
+the basis element at $`h` to the basis element at $`f(h)`. -/
 noncomputable def comapHom : Algebra (c.comap f) →ₐ[k] Algebra c :=
   lift ⟨(inc c, fun h ↦ basis c (f h)), fun h d ↦ by simp, fun h j ↦ by simp, by simp⟩
 

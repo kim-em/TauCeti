@@ -20,15 +20,19 @@ value of a polynomial $`p` at $`a` to the value at $`\operatorname{star}(a)` of 
 conjugated coefficients ({forward}`Polynomial.star_aeval`). In particular a polynomial with
 self-adjoint coefficients takes self-adjoint values at self-adjoint elements, for instance at a
 hermitian matrix; {forward}`IsSelfAdjoint.aeval` records this for a coefficient ring with trivial
-star, such as $`\mathbb{R}`. When {forward_lean}`γ * star γ = 1` and `aeval γ v * γ = 1`,
-{forward}`Polynomial.star_aeval_eq_aeval_comp` expresses `star (aeval γ f)` as
-`aeval γ ((f.map (starRingEnd R)).comp v)`.
+star, such as $`\mathbb{R}`. When {forward_lean}`γ * star γ = 1` and
+$`\operatorname{aeval}(\gamma, v) \cdot \gamma = 1`, {forward}`Polynomial.star_aeval_eq_aeval_comp`
+expresses $`\operatorname{star}(\operatorname{aeval}(\gamma, f))` as
+$`\operatorname{aeval}(\gamma, \operatorname{map}(\operatorname{starRingEnd}(R), f) \circ v)`.
 
 ## Provenance
 
-{forward}`Polynomial.star_aeval_eq_aeval_comp` is adapted from `New.U.conjTranspose_aeval` in
-`src/Lib/GaloisRep/BaseChange/GlobalRoot.lean` of `grh-lean`
-({url}`https://github.com/lsernau/grh-lean`, commit `647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`,
+{forward}`Polynomial.star_aeval_eq_aeval_comp` is adapted from the source's lemma on the conjugate
+transpose of a polynomial evaluated at a unitary matrix in
+[src/Lib/GaloisRep/BaseChange/GlobalRoot.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/GaloisRep/BaseChange/GlobalRoot.lean)
+of [lsernau/grh-lean](https://github.com/lsernau/grh-lean)
+({url}`https://github.com/lsernau/grh-lean`, commit
+[647eeedb4f0aad9f7b0068b7d46818b5e505f4fe](https://github.com/lsernau/grh-lean/commit/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe),
 Apache 2.0, Copyright 2026 Anthropic, PBC), generalized from unitary matrices over a commutative
 star ring to arbitrary star algebras.
 -/

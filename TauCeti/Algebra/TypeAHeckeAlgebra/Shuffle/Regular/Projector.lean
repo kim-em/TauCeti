@@ -8,60 +8,69 @@ module
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Shuffle.Regular.Basic
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Regular.RightProjector
 public import TauCeti.LinearAlgebra.Matrix.Rank.Continuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous Young and path projections on the regular shuffle carrier
 
-Let `H_(n+1)^reg` be the left regular module of the type-A Hecke algebra on `n + 1` strands. Its
-shuffle module `Sh_k(H_(n+1)^reg)` (`TauCeti.TypeAHeckeAlgebra.shuffleRep`) is a module over the
-Hecke algebra on `k + n + 1` strands. In the coordinates given by the masks and the PBW basis
-`T_w` (`TauCeti.TypeAHeckeAlgebra.regularShuffleBasis`) all these modules live on one fixed
-carrier, the functions on `ShuffleMask k (n + 1) × Equiv.Perm (Fin (n + 1))`. For a positive real
-parameter the `T_w` are orthonormal for the regular trace form, so this carrier is the
-orthonormal-mask Hilbert space `Sh_k(H_(n+1)^reg)` in Euclidean coordinates.
+Let $`H_{n+1}^{\mathrm{reg}}` be the left regular module of the type-A Hecke algebra on $`n + 1`
+strands. Its shuffle module $`\operatorname{Sh}_k(H_{n+1}^{\mathrm{reg}})`
+({name}`TauCeti.TypeAHeckeAlgebra.shuffleRep`) is a module over the Hecke algebra on $`k + n + 1`
+strands. In the coordinates given by the masks and the PBW basis $`T_w`
+({name}`TauCeti.TypeAHeckeAlgebra.regularShuffleBasis`) all these modules live on one fixed carrier,
+the functions on
+{forward_lean (ns := TauCeti.TypeAHeckeAlgebra)}`ShuffleMask k (n + 1) × Equiv.Perm (Fin (n + 1))`.
+For a positive real parameter the $`T_w` are orthonormal for the regular trace form, so this carrier
+is the orthonormal-mask Hilbert space $`\operatorname{Sh}_k(H_{n+1}^{\mathrm{reg}})` in Euclidean
+coordinates.
 
-For `Q > 0`, on this carrier the rescaled generators `g_i = √Q T_i` act by the explicit matrices
-`TauCeti.TypeAHeckeAlgebra.regularShuffleMatrix`, whose entries are `Q`, `Q - 1`, `-√Q`, or
-entries of the left regular matrices `CoxeterSystem.heckeLeftMatrix`. They are symmetric and
-continuous in `Q`, including at `Q = 1`.
+For $`Q > 0`, on this carrier the rescaled generators $`g_i = \sqrt{Q} T_i` act by the explicit
+matrices {name}`TauCeti.TypeAHeckeAlgebra.regularShuffleMatrix`, whose entries are $`Q`, $`Q - 1`,
+$`-\sqrt{Q}`, or entries of the left regular matrices {name}`CoxeterSystem.heckeLeftMatrix`. They
+are symmetric and continuous in $`Q`, including at $`Q = 1`.
 
-For a standard tableau `t` of a partition of `n + 1`, the matrix
-`B_t = 1_masks ⊗ right(e_t)` (`TauCeti.TypeAHeckeAlgebra.regularShuffleRightProjector`) applies
-the continuous right path projection `TauCeti.TypeAHeckeAlgebra.regularRightPathProjector` at
-every mask. It commutes with the whole action of the big Hecke algebra, because right
-multiplication commutes with the left regular action, lifted maskwise by
-`TauCeti.TypeAHeckeAlgebra.compLeft_comp_shuffleRep`. For a partition `Λ` of `k + n + 1`, the
-central Young projector `z_Λ(Q)` (`TauCeti.TypeAHeckeAlgebra.regularShuffleYoungProjector`) is the
-action of the sum of the seminormal path idempotents of shape `Λ`. Expanding it in the PBW basis
-gives coefficients from the continuous regular Young projector
-`TauCeti.TypeAHeckeAlgebra.regularYoungProjector`, which makes `z_Λ` continuous through `Q = 1`.
+For a standard tableau $`t` of a partition of $`n + 1`, the matrix
+$`B_t = 1_{\mathrm{masks}} \otimes \operatorname{right}(e_t)`
+({forward}`TauCeti.TypeAHeckeAlgebra.regularShuffleRightProjector`) applies the continuous right
+path projection {name}`TauCeti.TypeAHeckeAlgebra.regularRightPathProjector` at every mask. It
+commutes with the whole action of the big Hecke algebra, because right multiplication commutes with
+the left regular action, lifted maskwise by
+{name}`TauCeti.TypeAHeckeAlgebra.compLeft_comp_shuffleRep`. For a partition $`\Lambda` of
+$`k + n + 1`, the central Young projector $`z_{\Lambda}(Q)`
+({forward}`TauCeti.TypeAHeckeAlgebra.regularShuffleYoungProjector`) is the action of the sum of the
+seminormal path idempotents of shape $`\Lambda`. Expanding it in the PBW basis gives coefficients
+from the continuous regular Young projector {name}`TauCeti.TypeAHeckeAlgebra.regularYoungProjector`,
+which makes $`z_{\Lambda}` continuous through $`Q = 1`.
 
-Consequently `z_Λ(Q) B_t(Q)` is a continuous family of orthogonal projections on one fixed
-finite-dimensional Euclidean space, and its rank is the same at every `Q > 0`. This is the rank
-transport supplied by `ContinuousOn.matrix_rank_mul_eq_of_isIdempotentElem`, used to compute
-the multiplicities of the parabolic Pieri rule at `Q = 1`.
+Consequently $`z_{\Lambda}(Q) B_t(Q)` is a continuous family of orthogonal projections on one fixed
+finite-dimensional Euclidean space, and its rank is the same at every $`Q > 0`. This is the rank
+transport supplied by {name}`ContinuousOn.matrix_rank_mul_eq_of_isIdempotentElem`, used to compute
+the multiplicities of the parabolic Pieri rule at $`Q = 1`.
 
 ## Main definitions
 
-* `TauCeti.TypeAHeckeAlgebra.regularShuffleRightProjector`: the projections `B_t`.
-* `TauCeti.TypeAHeckeAlgebra.regularShuffleYoungProjector`: the central Young projectors `z_Λ`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.regularShuffleRightProjector`: the projections $`B_t`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.regularShuffleYoungProjector`: the central Young projectors
+  $`z_{\Lambda}`.
 
 ## Main results
 
-* `TauCeti.TypeAHeckeAlgebra.commute_regularShuffleRightProjector_regularShuffleRep`: `B_t`
-  commutes with the action of every element of the big Hecke algebra.
-* `TauCeti.TypeAHeckeAlgebra.continuousOn_regularShuffleYoungProjector`: `z_Λ` is continuous on
-  `Q > 0`.
-* `isStarProjection_regularShuffleYoungProjector_mul_regularShuffleRightProjector`:
-  `z_Λ B_t` is an orthogonal projection.
-* `rank_regularShuffleYoungProjector_mul_regularShuffleRightProjector_eq`:
-  its rank is independent of `Q > 0`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.commute_regularShuffleRightProjector_regularShuffleRep`:
+  $`B_t` commutes with the action of every element of the big Hecke algebra.
+* {forward}`TauCeti.TypeAHeckeAlgebra.continuousOn_regularShuffleYoungProjector`: $`z_{\Lambda}` is
+  continuous on $`Q > 0`.
+* {forward (full := TauCeti.TypeAHeckeAlgebra.isStarProjection_regularShuffleYoungProjector_mul_regularShuffleRightProjector)}`isStarProjection_regularShuffleYoungProjector_mul_regularShuffleRightProjector`:
+  $`z_{\Lambda} B_t` is an orthogonal projection.
+* {forward (full := TauCeti.TypeAHeckeAlgebra.rank_regularShuffleYoungProjector_mul_regularShuffleRightProjector_eq)}`rank_regularShuffleYoungProjector_mul_regularShuffleRightProjector_eq`:
+  its rank is independent of $`Q > 0`.
 
 ## References
 
-* R. Dipper and G. James, *Representations of Hecke algebras of general linear groups*,
+* R. Dipper and G. James, _Representations of Hecke algebras of general linear groups_,
   Proc. London Math. Soc. (3) 52 (1986), 20–52, for induction from parabolic subalgebras.
-* H. Wenzl, *Hecke algebras of type A and subfactors*, Invent. Math. 92 (1988),
+* H. Wenzl, _Hecke algebras of type A and subfactors_, Invent. Math. 92 (1988),
   349–383, Section 2.
 -/
 
@@ -74,9 +83,9 @@ open scoped Kronecker
 
 variable {R : Type*} [CommRing R] {k n : ℕ}
 
-/-- The projection `B_t = 1_masks ⊗ right(e_t)` on the regular shuffle carrier applies
-`TauCeti.TypeAHeckeAlgebra.regularRightPathProjector` to the PBW coordinates independently
-at each mask. -/
+/-- The projection $`B_t = 1_{\mathrm{masks}} \otimes \operatorname{right}(e_t)` on the regular
+shuffle carrier applies {name}`TauCeti.TypeAHeckeAlgebra.regularRightPathProjector` to the PBW
+coordinates independently at each mask. -/
 noncomputable def regularShuffleRightProjector (k : ℕ) (Q : ℝ)
     (t : Σ μ : (n + 1).Partition, StandardYoungTableau (YoungDiagram.ofPartition μ)) :
     Matrix (ShuffleMask k (n + 1) × Equiv.Perm (Fin (n + 1)))
@@ -85,7 +94,7 @@ noncomputable def regularShuffleRightProjector (k : ℕ) (Q : ℝ)
     regularRightPathProjector Q t
 
 open Classical in
-/-- The entries of `B_t`. -/
+/-- The entries of $`B_t`. -/
 @[simp]
 theorem regularShuffleRightProjector_apply (k : ℕ) (Q : ℝ)
     (t : Σ μ : (n + 1).Partition, StandardYoungTableau (YoungDiagram.ofPartition μ))
@@ -94,7 +103,7 @@ theorem regularShuffleRightProjector_apply (k : ℕ) (Q : ℝ)
       if x.1 = y.1 then regularRightPathProjector Q t x.2 y.2 else 0 := by
   simp [regularShuffleRightProjector, Matrix.one_apply]
 
-/-- `B_t` is symmetric. -/
+/-- $`B_t` is symmetric. -/
 @[simp]
 theorem transpose_regularShuffleRightProjector (k : ℕ) (Q : ℝ)
     (t : Σ μ : (n + 1).Partition, StandardYoungTableau (YoungDiagram.ofPartition μ)) :
@@ -102,7 +111,7 @@ theorem transpose_regularShuffleRightProjector (k : ℕ) (Q : ℝ)
   rw [regularShuffleRightProjector, ← kroneckerMap_transpose, transpose_one,
     transpose_regularRightPathProjector]
 
-/-- `B_t` varies continuously on the whole positive half-line, including `Q = 1`. -/
+/-- $`B_t` varies continuously on the whole positive half-line, including $`Q = 1`. -/
 @[fun_prop]
 theorem continuousOn_regularShuffleRightProjector (k : ℕ)
     (t : Σ μ : (n + 1).Partition, StandardYoungTableau (YoungDiagram.ofPartition μ)) :
@@ -112,7 +121,7 @@ theorem continuousOn_regularShuffleRightProjector (k : ℕ)
   exact continuousOn_const.mul (continuousOn_pi.mp (continuousOn_pi.mp
     (continuousOn_regularRightPathProjector t) x.2) y.2)
 
-/-- The projections `B_t` are pairwise orthogonal idempotents at every positive parameter. -/
+/-- The projections $`B_t` are pairwise orthogonal idempotents at every positive parameter. -/
 theorem regularShuffleRightProjector_mul (k : ℕ) {Q : ℝ} (hQ : 0 < Q)
     (t u : Σ μ : (n + 1).Partition, StandardYoungTableau (YoungDiagram.ofPartition μ)) :
     regularShuffleRightProjector k Q t * regularShuffleRightProjector k Q u =
@@ -121,13 +130,13 @@ theorem regularShuffleRightProjector_mul (k : ℕ) {Q : ℝ} (hQ : 0 < Q)
     regularRightPathProjector_mul hQ]
   split_ifs <;> simp
 
-/-- `B_t` is idempotent at every positive parameter. -/
+/-- $`B_t` is idempotent at every positive parameter. -/
 theorem isIdempotentElem_regularShuffleRightProjector (k : ℕ) {Q : ℝ} (hQ : 0 < Q)
     (t : Σ μ : (n + 1).Partition, StandardYoungTableau (YoungDiagram.ofPartition μ)) :
     IsIdempotentElem (regularShuffleRightProjector k Q t) := by
   simp [IsIdempotentElem, regularShuffleRightProjector_mul k hQ]
 
-/-- The projections `B_t` resolve the identity at every positive parameter. -/
+/-- The projections $`B_t` resolve the identity at every positive parameter. -/
 @[simp]
 theorem sum_regularShuffleRightProjector (k : ℕ) {Q : ℝ} (hQ : 0 < Q) :
     ∑ t, regularShuffleRightProjector (n := n) k Q t = 1 := by
@@ -147,8 +156,8 @@ theorem completeOrthogonalIdempotents_regularShuffleRightProjector (k : ℕ)
   exact ⟨OrthogonalIdempotents.iff_mul_eq.mpr (regularShuffleRightProjector_mul k hQ),
     sum_regularShuffleRightProjector k hQ⟩
 
-/-- For `q > 0`, `B_t` at `Q = q²` is the matrix of right multiplication by the path
-idempotent `e_t` for the Hecke parameter `q`, applied at every mask. -/
+/-- For $`q > 0`, $`B_t` at $`Q = q^2` is the matrix of right multiplication by the path
+idempotent $`e_t` for the Hecke parameter {lean}`q`, applied at every mask. -/
 theorem regularShuffleRightProjector_eq_toMatrix (q : ℝˣ) (hq : 0 < (q : ℝ))
     (t : Σ μ : (n + 1).Partition, StandardYoungTableau (YoungDiagram.ofPartition μ)) :
     regularShuffleRightProjector k ((q : ℝ) ^ 2) t =
@@ -164,8 +173,8 @@ theorem regularShuffleRightProjector_eq_toMatrix (q : ℝˣ) (hq : 0 < (q : ℝ)
   by_cases h : S = S' <;>
     simp [h, coe_basisTw]
 
-/-- For `q > 0`, `B_t` evaluated at `Q = q²` commutes with the whole Hecke action
-at parameter `q` on the regular shuffle carrier. -/
+/-- For $`q > 0`, $`B_t` evaluated at $`Q = q^2` commutes with the whole Hecke action
+at parameter {lean}`q` on the regular shuffle carrier. -/
 theorem commute_regularShuffleRightProjector_regularShuffleRep (q : ℝˣ) (hq : 0 < (q : ℝ))
     (t : Σ μ : (n + 1).Partition, StandardYoungTableau (YoungDiagram.ofPartition μ))
     (x : TypeAHeckeAlgebra ℝ q (k + (n + 1))) :
@@ -181,9 +190,10 @@ theorem commute_regularShuffleRightProjector_regularShuffleRep (q : ℝˣ) (hq :
   rw [regularShuffleRightProjector_eq_toMatrix q hq, regularShuffleRep_eq_toMatrixAlgEquiv]
   exact hm
 
-/-- The central Young projector `z_Λ(Q)` on the regular shuffle carrier: for `Q > 0`, the action
-of the sum of the seminormal path idempotents of shape `Λ` in `H_(k+n+1)(√Q)`, in the PBW
-coordinates `TauCeti.TypeAHeckeAlgebra.regularShuffleBasis`. It is `0` for `Q ≤ 0`. -/
+/-- The central Young projector $`z_{\Lambda}(Q)` on the regular shuffle carrier: for $`Q > 0`, the
+action of the sum of the seminormal path idempotents of shape {lean}`Λ` in $`H_{k+n+1}(\sqrt{Q})`,
+in the PBW coordinates {name}`TauCeti.TypeAHeckeAlgebra.regularShuffleBasis`. It is $`0` for
+$`Q \le 0`. -/
 noncomputable def regularShuffleYoungProjector (k : ℕ) (Q : ℝ) (Λ : (k + (n + 1)).Partition) :
     Matrix (ShuffleMask k (n + 1) × Equiv.Perm (Fin (n + 1)))
       (ShuffleMask k (n + 1) × Equiv.Perm (Fin (n + 1))) ℝ :=
@@ -207,8 +217,8 @@ theorem regularShuffleYoungProjector_eq_zero_of_nonpos (k : ℕ) {Q : ℝ} (hQ :
     regularShuffleYoungProjector (n := n) k Q Λ = 0 := by
   simp [regularShuffleYoungProjector, not_lt.mpr hQ]
 
-/-- At a positive unit parameter `q`, the Young projector at `Q = q²` is the action of the sum
-of the path idempotents of shape `Λ`. -/
+/-- At a positive unit parameter {lean}`q`, the Young projector at $`Q = q^2` is the action of the
+sum of the path idempotents of shape {lean}`Λ`. -/
 theorem regularShuffleYoungProjector_sq (q : ℝˣ) (hq : 0 < (q : ℝ))
     (Λ : (k + (n + 1)).Partition) :
     regularShuffleYoungProjector k ((q : ℝ) ^ 2) Λ =
@@ -226,8 +236,8 @@ theorem regularShuffleYoungProjector_sq (q : ℝˣ) (hq : 0 < (q : ℝ))
   simp only [regularShuffleYoungProjector_of_pos _ hQ]
   exact key _ hu _
 
-/-- For `q > 0`, the Young projector at `Q = q²` commutes with the whole shuffle
-Hecke action at parameter `q`. -/
+/-- For $`q > 0`, the Young projector at $`Q = q^2` commutes with the whole shuffle
+Hecke action at parameter {lean}`q`. -/
 theorem commute_regularShuffleYoungProjector_regularShuffleRep (q : ℝˣ) (hq : 0 < (q : ℝ))
     (Λ : (k + (n + 1)).Partition) (x : TypeAHeckeAlgebra ℝ q (k + (n + 1))) :
     Commute (regularShuffleYoungProjector k ((q : ℝ) ^ 2) Λ) (regularShuffleRep q k n x) := by
@@ -283,7 +293,7 @@ theorem transpose_regularShuffleYoungProjector (k : ℕ) (Q : ℝ) (Λ : (k + (n
     simp only [reverse_seminormalPathIdempotent]
   · rw [regularShuffleYoungProjector_eq_zero_of_nonpos _ (le_of_not_gt hQ), transpose_zero]
 
-/-- The Young projectors commute with `B_t` at every parameter. -/
+/-- The Young projectors commute with $`B_t` at every parameter. -/
 theorem commute_regularShuffleYoungProjector_regularShuffleRightProjector (k : ℕ) (Q : ℝ)
     (Λ : (k + (n + 1)).Partition)
     (t : Σ μ : (n + 1).Partition, StandardYoungTableau (YoungDiagram.ofPartition μ)) :
@@ -299,8 +309,8 @@ theorem commute_regularShuffleYoungProjector_regularShuffleRightProjector (k : �
     exact Commute.zero_left _
 
 /-- The PBW expansion of a Young projector on the regular shuffle carrier: its coefficients are
-the entries of the regular Young projector, and each `T_w` acts through a reduced word in the
-explicit generator matrices. Every factor is continuous in `Q > 0`. -/
+the entries of the regular Young projector, and each $`T_w` acts through a reduced word in the
+explicit generator matrices. Every factor is continuous in $`Q > 0`. -/
 private theorem regularShuffleYoungProjector_eq_sum (k : ℕ) {Q : ℝ} (hQ : 0 < Q)
     (Λ : (k + (n + 1)).Partition) :
     regularShuffleYoungProjector k Q Λ =
@@ -341,7 +351,7 @@ private theorem regularShuffleYoungProjector_eq_sum (k : ℕ) {Q : ℝ} (hQ : 0 
   simp only [map_smul, hTw, hcoef]
 
 /-- The Young projectors vary continuously on the whole positive half-line, including
-`Q = 1`. -/
+$`Q = 1`. -/
 @[fun_prop]
 theorem continuousOn_regularShuffleYoungProjector (k : ℕ) (Λ : (k + (n + 1)).Partition) :
     ContinuousOn (fun Q : ℝ => regularShuffleYoungProjector (n := n) k Q Λ) (Set.Ioi 0) := by
@@ -375,8 +385,8 @@ theorem isStarProjection_regularShuffleYoungProjector (k : ℕ) {Q : ℝ} (hQ : 
   simp only [IsSelfAdjoint, star_eq_conjTranspose, conjTranspose_eq_transpose_of_trivial,
     transpose_regularShuffleYoungProjector]
 
-/-- At every positive parameter, `z_Λ B_t` is an orthogonal projection of the fixed Euclidean
-carrier: a symmetric idempotent matrix. -/
+/-- At every positive parameter, $`z_{\Lambda} B_t` is an orthogonal projection of the fixed
+Euclidean carrier: a symmetric idempotent matrix. -/
 theorem isStarProjection_regularShuffleYoungProjector_mul_regularShuffleRightProjector (k : ℕ)
     {Q : ℝ} (hQ : 0 < Q) (Λ : (k + (n + 1)).Partition)
     (t : Σ μ : (n + 1).Partition, StandardYoungTableau (YoungDiagram.ofPartition μ)) :
@@ -385,7 +395,7 @@ theorem isStarProjection_regularShuffleYoungProjector_mul_regularShuffleRightPro
     (isStarProjection_regularShuffleRightProjector k hQ t)
     (commute_regularShuffleYoungProjector_regularShuffleRightProjector k Q Λ t)
 
-/-- `z_Λ B_t` varies continuously on the whole positive half-line, including `Q = 1`. -/
+/-- $`z_{\Lambda} B_t` varies continuously on the whole positive half-line, including $`Q = 1`. -/
 @[fun_prop]
 theorem continuousOn_regularShuffleYoungProjector_mul_regularShuffleRightProjector (k : ℕ)
     (Λ : (k + (n + 1)).Partition)
@@ -396,8 +406,8 @@ theorem continuousOn_regularShuffleYoungProjector_mul_regularShuffleRightProject
   (continuousOn_regularShuffleYoungProjector k Λ).mul
     (continuousOn_regularShuffleRightProjector k t)
 
-/-- **Rank constancy.** The rank of `z_Λ B_t` on the fixed regular shuffle carrier is the same at
-all positive parameters, so it may be computed at `Q = 1`. -/
+/-- *Rank constancy.* The rank of $`z_{\Lambda} B_t` on the fixed regular shuffle carrier is the
+same at all positive parameters, so it may be computed at $`Q = 1`. -/
 theorem rank_regularShuffleYoungProjector_mul_regularShuffleRightProjector_eq (k : ℕ)
     {Q Q' : ℝ} (hQ : 0 < Q) (hQ' : 0 < Q') (Λ : (k + (n + 1)).Partition)
     (t : Σ μ : (n + 1).Partition, StandardYoungTableau (YoungDiagram.ofPartition μ)) :

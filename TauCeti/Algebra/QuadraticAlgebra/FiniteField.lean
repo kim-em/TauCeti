@@ -11,71 +11,85 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 import TauCeti.Algebra.GroupWithZero.Units.Finite
 import TauCeti.FieldTheory.Finite.Card
 import TauCeti.FieldTheory.Finite.EulerCriterion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius on a quadratic algebra over a finite field
 
-Let `F` be a finite field with `Q = Nat.card F` elements and let `r ∈ F`. On
-`A = QuadraticAlgebra F r 0` the `Q`-th power map is Mathlib's Frobenius `F`-algebra endomorphism
-`FiniteField.frobeniusAlgHom F A`, so it is determined by its value at the generator `ω`. For odd
-`Q` this value is `ω ^ Q = r ^ (Q / 2) • ω` (`QuadraticAlgebra.omega_pow_of_odd`), and Euler's
-criterion (`FiniteField.isSquare_iff`, `TauCeti.FiniteField.pow_card_div_two_eq_neg_one`)
-evaluates `r ^ (Q / 2)` as `-1` or `1` according as `r` is a nonsquare or a nonzero square. For even
-`Q` (characteristic two), `ω ^ Q = r ^ (Q / 2)` (`QuadraticAlgebra.omega_pow_of_even`), collapsing
-the algebra into `F` (`QuadraticAlgebra.pow_card_eq_algebraMap_of_even_card`). This gives the three
+Let $`F` be a finite field with {forward_lean}`Q = Nat.card F` elements and let $`r \in F`. On
+$`A = \operatorname{QuadraticAlgebra}(F, r, 0)` the $`Q`-th power map is Mathlib's Frobenius
+$`F`-algebra endomorphism {name}`FiniteField.frobeniusAlgHom` applied to $`F` and $`A`, so it is
+determined by its value at the generator $`\omega`. For odd $`Q` this value is
+$`\omega^Q = r^{Q / 2} \cdot \omega` ({name}`QuadraticAlgebra.omega_pow_of_odd`), and Euler's
+criterion ({name}`FiniteField.isSquare_iff`,
+{name}`TauCeti.FiniteField.pow_card_div_two_eq_neg_one`) evaluates $`r^{Q / 2}` as $`-1` or $`1`
+according as $`r` is a nonsquare or a nonzero square. For even $`Q` (characteristic two),
+$`\omega^Q = r^{Q / 2}` ({name}`QuadraticAlgebra.omega_pow_of_even`), collapsing the algebra into
+$`F` ({forward}`QuadraticAlgebra.pow_card_eq_algebraMap_of_even_card`). This gives the three
 Frobenius identities:
 
-* `QuadraticAlgebra.pow_card_eq_star`: if `r` is not a square, then `A` is a quadratic field
-  extension of `F` and `z ^ Q = star z`; in particular `ω ^ Q = -ω`
-  (`QuadraticAlgebra.omega_pow_card_eq_neg`). A nonsquare forces `Q` odd, since in
+* {forward}`QuadraticAlgebra.pow_card_eq_star`: if $`r` is not a square, then $`A` is a quadratic
+  field extension of $`F` and $`z^Q = \operatorname{star}(z)`; in particular $`\omega^Q = -\omega`
+  ({forward}`QuadraticAlgebra.omega_pow_card_eq_neg`). A nonsquare forces $`Q` odd, since in
   characteristic two every element is a square.
-* `QuadraticAlgebra.pow_card_eq_self_of_square`: if `Q` is odd and `r` is a nonzero square, then
-  `z ^ Q = z`. Oddness is needed: over `𝔽₂` with `r = 1` the element `ω + 1` is a nonzero
-  nilpotent, so the `Q`-th power map is not the identity.
-* `QuadraticAlgebra.pow_card_eq_algebraMap_re`: if `r = 0`, then `z ^ Q = z.re`, for every `Q`.
+* {forward}`QuadraticAlgebra.pow_card_eq_self_of_square`: if $`Q` is odd and $`r` is a nonzero
+  square, then $`z^Q = z`. Oddness is needed: over $`\mathbb{F}_2` with $`r = 1` the element
+  $`\omega + 1` is a nonzero nilpotent, so the $`Q`-th power map is not the identity.
+* {forward}`QuadraticAlgebra.pow_card_eq_algebraMap_re`: if $`r = 0`, then
+  $`z^Q = \operatorname{re}(z)`, for every $`Q`.
 
-Conversely, `z ^ Q = star z` holds for every `z` exactly when `r` is not a square
-(`QuadraticAlgebra.forall_pow_card_eq_star_iff`), and `z ^ Q = z` holds for every `z` exactly when
-`Q` is odd and `r` is a nonzero square (`QuadraticAlgebra.forall_pow_card_eq_self_iff`).
+Conversely, $`z^Q = \operatorname{star}(z)` holds for every $`z` exactly when $`r` is not a square
+({forward}`QuadraticAlgebra.forall_pow_card_eq_star_iff`), and $`z^Q = z` holds for every $`z`
+exactly when $`Q` is odd and $`r` is a nonzero square
+({forward}`QuadraticAlgebra.forall_pow_card_eq_self_iff`).
 
-In the inert case (`¬IsSquare r`), the `Q`-th power map is an involution (`(z ^ Q) ^ Q = z`),
-turns Mathlib's `algebraMap_trace_eq_add_star` and `algebraMap_norm_eq_mul_star` into
-`trace z = z + z ^ Q` and `norm z = z * z ^ Q`, has fixed points exactly `F`, and is the unique
-nontrivial `F`-algebra endomorphism of `F(√r)`
-(`AlgHom.eq_id_or_eq_starAlgEquiv`, in `TauCeti.Algebra.QuadraticAlgebra.Star`).
-Its iterates alternate between the identity (`QuadraticAlgebra.pow_card_pow_eq_self_of_even`) and
-conjugation (`QuadraticAlgebra.pow_card_pow_eq_star_of_odd`). When `r` is a square, the `Q`-th
-power map is idempotent instead (`QuadraticAlgebra.pow_card_pow_card_eq_pow_card`), so every
-positive iterate equals the first (`QuadraticAlgebra.pow_card_pow_eq_pow_card`).
+In the inert case ($`\neg\operatorname{IsSquare}(r)`), the $`Q`-th power map is an involution
+($`(z^Q)^Q = z`), turns Mathlib's
+{name (full := QuadraticAlgebra.algebraMap_trace_eq_add_star)}`algebraMap_trace_eq_add_star` and
+{name (full := QuadraticAlgebra.algebraMap_norm_eq_mul_star)}`algebraMap_norm_eq_mul_star` into
+{tactic}`trace z = z + z ^ Q` and $`\operatorname{norm}(z) = z \cdot z^Q`, has fixed points exactly
+$`F`, and is the unique nontrivial $`F`-algebra endomorphism of $`F(\sqrt{r})`
+({name (scope := "TauCeti.Algebra.QuadraticAlgebra.Star")}`AlgHom.eq_id_or_eq_starAlgEquiv`, in
+{module -checked}`TauCeti.Algebra.QuadraticAlgebra.Star`). Its iterates alternate between the
+identity ({forward}`QuadraticAlgebra.pow_card_pow_eq_self_of_even`) and conjugation
+({forward}`QuadraticAlgebra.pow_card_pow_eq_star_of_odd`). When $`r` is a square, the $`Q`-th power
+map is idempotent instead ({forward}`QuadraticAlgebra.pow_card_pow_card_eq_pow_card`), so every
+positive iterate equals the first ({forward}`QuadraticAlgebra.pow_card_pow_eq_pow_card`).
 
 ## Scalar extension
 
-For a finite field extension `F ⊂ F'` of degree `n = [F' : F]` with `Q' = Nat.card F' = Q ^ n`,
-an element `r ∈ F` remains a nonsquare in `F'` if and only if `r` is not a square in `F` and `n` is
-odd (`TauCeti.FiniteField.not_isSquare_algebraMap_iff`). Accordingly, on the scalar-extended algebra
-`QuadraticAlgebra F' (algebraMap F F' r) 0`:
+For a finite field extension $`F \subset F'` of degree $`n = [F' : F]` with
+$`Q' = \operatorname{Nat.card}(F') = Q^n`, an element $`r \in F` remains a nonsquare in $`F'` if
+and only if $`r` is not a square in $`F` and $`n` is odd
+({name}`TauCeti.FiniteField.not_isSquare_algebraMap_iff`).
+Accordingly, on the scalar-extended algebra
+$`\operatorname{QuadraticAlgebra}(F', \operatorname{algebraMap}(F, F', r), 0)`:
 
-* `QuadraticAlgebra.forall_pow_card_eq_star_algebraMap_iff`: `w ^ Q' = star w` for all `w` if and
-  only if `r` is not a square in `F` and `[F' : F]` is odd
-  (`QuadraticAlgebra.pow_card_eq_star_of_odd_finrank`).
-* `QuadraticAlgebra.forall_pow_card_eq_self_algebraMap_iff`: `w ^ Q' = w` for all `w` if and only
-  if `Q` is odd, `r ≠ 0`, and either `r` is already a square in `F` or `[F' : F]` is even
-  (`QuadraticAlgebra.pow_card_eq_self_of_even_finrank`).
+* {forward}`QuadraticAlgebra.forall_pow_card_eq_star_algebraMap_iff`:
+  $`w^{Q'} = \operatorname{star}(w)` for all $`w` if and only if $`r` is not a square in $`F` and
+  $`[F' : F]` is odd ({forward}`QuadraticAlgebra.pow_card_eq_star_of_odd_finrank`).
+* {forward}`QuadraticAlgebra.forall_pow_card_eq_self_algebraMap_iff`: $`w^{Q'} = w` for all $`w` if
+  and only if $`Q` is odd, $`r \ne 0`, and either $`r` is already a square in $`F` or $`[F' : F]` is
+  even ({forward}`QuadraticAlgebra.pow_card_eq_self_of_even_finrank`).
 
-Restricting along Mathlib's canonical embedding
-`QuadraticAlgebra.baseChange F' r 0 : QuadraticAlgebra F r 0 →ₐ[F] ...`, these same conditions
-characterize when `baseChange z ^ Q'` equals `star (baseChange z)`, `baseChange z`, or
-`baseChange (z ^ Q)` for every `z ∈ QuadraticAlgebra F r 0`
-(`QuadraticAlgebra.forall_baseChange_pow_card_eq_star_iff`,
-`QuadraticAlgebra.forall_baseChange_pow_card_eq_self_iff`,
-`QuadraticAlgebra.forall_baseChange_pow_card_eq_map_pow_card_iff`). In particular, when `r` is not
-a square in `F`, the identity `z ^ Q = star z` is the restriction of `w ^ Q' = star w` only when
-`[F' : F]` is odd; over an even-degree extension `r` becomes a square in `F'` and the identity
-changes to `w ^ Q' = w`.
+Restricting along Mathlib's canonical embedding {name}`QuadraticAlgebra.baseChange`, the
+$`F`-algebra homomorphism $`\operatorname{QuadraticAlgebra}(F, r, 0) \to
+\operatorname{QuadraticAlgebra}(F', \operatorname{algebraMap}(F, F', r), 0)`, these same conditions
+characterize when $`\operatorname{baseChange}(z)^{Q'}` equals
+$`\operatorname{star}(\operatorname{baseChange}(z))`, $`\operatorname{baseChange}(z)`, or
+$`\operatorname{baseChange}(z^Q)` for every $`z \in \operatorname{QuadraticAlgebra}(F, r, 0)`
+({forward}`QuadraticAlgebra.forall_baseChange_pow_card_eq_star_iff`,
+{forward}`QuadraticAlgebra.forall_baseChange_pow_card_eq_self_iff`,
+{forward}`QuadraticAlgebra.forall_baseChange_pow_card_eq_map_pow_card_iff`). In particular, when
+$`r` is not a square in $`F`, the identity $`z^Q = \operatorname{star}(z)` is the restriction of
+$`w^{Q'} = \operatorname{star}(w)` only when $`[F' : F]` is odd; over an even-degree extension $`r`
+becomes a square in $`F'` and the identity changes to $`w^{Q'} = w`.
 
 ## References
 
-* J. S. Milne, *Algebraic Number Theory*, Example 7.54: the Frobenius generates the Galois group
+* J. S. Milne, _Algebraic Number Theory_, Example 7.54: the Frobenius generates the Galois group
   of a finite extension of a finite field.
 -/
 
@@ -89,8 +103,8 @@ section Finite
 
 variable {F : Type*} [Field F] [Finite F]
 
-/-- The `Q`-th power map fixes the coordinates, since it is an `F`-algebra endomorphism
-(`FiniteField.frobeniusAlgHom`): `(x + yω) ^ Q = x + y ω ^ Q`. -/
+/-- The $`Q`-th power map fixes the coordinates, since it is an {lean}`F`-algebra endomorphism
+({name}`FiniteField.frobeniusAlgHom`): $`(x + y\omega)^Q = x + y\omega^Q`. -/
 theorem pow_card_eq_re_smul_add_im_smul {a b : F} (z : QuadraticAlgebra F a b) :
     z ^ Nat.card F = z.re • 1 + z.im • ω ^ Nat.card F := by
   have := Fintype.ofFinite F
@@ -103,38 +117,41 @@ theorem pow_card_eq_re_smul_add_im_smul {a b : F} (z : QuadraticAlgebra F a b) :
 
 variable {r : F}
 
-/-- For odd `Q = Nat.card F`, the `Q`-th power map fixes the first coordinate and multiplies the
-second by `r ^ (Q / 2)`. -/
+/-- For odd {forward_lean}`Q = Nat.card F`, the $`Q`-th power map fixes the first coordinate and
+multiplies the second by $`r^{Q / 2}`. -/
 theorem pow_card_eq_mk (hodd : Odd (Nat.card F)) (z : QuadraticAlgebra F r 0) :
     z ^ Nat.card F = ⟨z.re, r ^ (Nat.card F / 2) * z.im⟩ := by
   rw [pow_card_eq_re_smul_add_im_smul, omega_pow_of_odd hodd]
   ext <;> simp [mul_comm]
 
-/-- For even `Q = Nat.card F` (characteristic two), the `Q`-th power map collapses
-`QuadraticAlgebra F r 0` into `F`: `ω ^ Q = r ^ (Q / 2)` is a scalar, so
-`(x + yω) ^ Q = x + y * r ^ (Q / 2)`. -/
+/-- For even {forward_lean}`Q = Nat.card F` (characteristic two), the $`Q`-th power map collapses
+{lean}`QuadraticAlgebra F r 0` into {lean}`F`: $`\omega^Q = r^{Q / 2}` is a scalar, so
+$`(x + y\omega)^Q = x + y \cdot r^{Q / 2}`. -/
 theorem pow_card_eq_algebraMap_of_even_card (heven : Even (Nat.card F))
     (z : QuadraticAlgebra F r 0) :
     z ^ Nat.card F = algebraMap F _ (z.re + z.im * r ^ (Nat.card F / 2)) := by
   rw [pow_card_eq_re_smul_add_im_smul, omega_pow_of_even heven]
   ext <;> simp
 
-/-- **Frobenius at the generator in the inert case.** For a nonsquare `r`, `ω ^ Q = -ω`. -/
+/-- *Frobenius at the generator in the inert case.* For a nonsquare {lean}`r`,
+$`\omega^Q = -\omega`. -/
 theorem omega_pow_card_eq_neg (hr : ¬IsSquare r) :
     (ω : QuadraticAlgebra F r 0) ^ Nat.card F = -ω := by
   rw [omega_pow_of_odd (odd_card_of_not_isSquare hr), pow_card_div_two_eq_neg_one hr,
     neg_one_smul]
 
-/-- **Frobenius is conjugation in the inert case.** Over a finite field `F` with `Q` elements and
-a nonsquare `r`, every element of the quadratic field `F(√r)` satisfies `z ^ Q = star z`. -/
+/-- *Frobenius is conjugation in the inert case.* Over a finite field {lean}`F` with $`Q` elements
+and a nonsquare {lean}`r`, every element of the quadratic field $`F(\sqrt{r})` satisfies
+$`z^Q = \operatorname{star}(z)`. -/
 theorem pow_card_eq_star (hr : ¬IsSquare r) (z : QuadraticAlgebra F r 0) :
     z ^ Nat.card F = star z := by
   rw [pow_card_eq_mk (odd_card_of_not_isSquare hr), pow_card_div_two_eq_neg_one hr]
   ext <;> simp
 
-/-- **Frobenius is the identity in the split case.** Over a finite field of odd cardinality `Q`
-and for a nonzero square `r`, the algebra `QuadraticAlgebra F r 0` is `F × F`
-(`QuadraticAlgebra.algEquivProdOfSq`) and every element satisfies `z ^ Q = z`. -/
+/-- *Frobenius is the identity in the split case.* Over a finite field of odd cardinality $`Q` and
+for a nonzero square {lean}`r`, the algebra {lean}`QuadraticAlgebra F r 0` is $`F \times F`
+({name (scope := "TauCeti.Algebra.QuadraticAlgebra.Split")}`QuadraticAlgebra.algEquivProdOfSq`) and
+every element satisfies $`z^Q = z`. -/
 @[simp] theorem pow_card_eq_self_of_square (hodd : Odd (Nat.card F)) (hr : IsSquare r) (hr0 : r ≠ 0)
     (z : QuadraticAlgebra F r 0) : z ^ Nat.card F = z := by
   have := Fintype.ofFinite F
@@ -143,8 +160,8 @@ and for a nonzero square `r`, the algebra `QuadraticAlgebra F r 0` is `F × F`
     exact (FiniteField.isSquare_iff (ringChar_ne_two_of_odd_card hodd) hr0).mp hr
   rw [pow_card_eq_mk hodd, h, one_mul]
 
-/-- **Frobenius in the repeated-root case.** In `QuadraticAlgebra F 0 0`, where `ω ^ 2 = 0`,
-every element satisfies `z ^ Q = z.re`, for every finite field `F`. -/
+/-- *Frobenius in the repeated-root case.* In {lean}`QuadraticAlgebra F 0 0`, where $`\omega^2 = 0`,
+every element satisfies $`z^Q = \operatorname{re}(z)`, for every finite field {lean}`F`. -/
 @[simp] theorem pow_card_eq_algebraMap_re (z : QuadraticAlgebra F 0 0) :
     z ^ Nat.card F = algebraMap F _ z.re := by
   have := Fintype.ofFinite F
@@ -153,10 +170,10 @@ every element satisfies `z ^ Q = z.re`, for every finite field `F`. -/
     simp
   rw [pow_card_eq_re_smul_add_im_smul, hω, smul_zero, add_zero, Algebra.algebraMap_eq_smul_one]
 
-/-- **Frobenius is not conjugation outside the inert case.** If `r` is a square in `F`, then
-`ω ^ Q ≠ star ω`: the power `ω ^ Q` is the scalar `0` when `r = 0`, the scalar `r ^ (Q / 2)` when
-`Q` is even, and `ω` when `Q` is odd and `r ≠ 0`, while `star ω = -ω` has second coordinate
-`-1 ≠ 1`. -/
+/-- *Frobenius is not conjugation outside the inert case.* If {lean}`r` is a square in {lean}`F`,
+then $`\omega^Q \ne \operatorname{star}(\omega)`: the power $`\omega^Q` is the scalar $`0` when
+$`r = 0`, the scalar $`r^{Q / 2}` when $`Q` is even, and $`\omega` when $`Q` is odd and $`r \ne 0`,
+while $`\operatorname{star}(\omega) = -\omega` has second coordinate $`-1 \ne 1`. -/
 theorem omega_pow_card_ne_star (hr : IsSquare r) :
     (ω : QuadraticAlgebra F r 0) ^ Nat.card F ≠ star ω := by
   intro h
@@ -172,9 +189,9 @@ theorem omega_pow_card_ne_star (hr : IsSquare r) :
   · rw [pow_card_eq_self_of_square hodd hr hr0, im_omega] at him
     exact Ring.two_ne_zero (ringChar_ne_two_of_odd_card hodd) (by linear_combination him)
 
-/-- **Frobenius is conjugation exactly in the inert case.** Over a finite field `F` with `Q`
-elements, every `z ∈ QuadraticAlgebra F r 0` satisfies `z ^ Q = star z` exactly when `r` is not a
-square. -/
+/-- *Frobenius is conjugation exactly in the inert case.* Over a finite field {lean}`F` with $`Q`
+elements, every $`z \in \operatorname{QuadraticAlgebra}(F, r, 0)` satisfies
+$`z^Q = \operatorname{star}(z)` exactly when {lean}`r` is not a square. -/
 theorem forall_pow_card_eq_star_iff :
     (∀ z : QuadraticAlgebra F r 0, z ^ Nat.card F = star z) ↔ ¬IsSquare r :=
   ⟨fun h hr ↦ omega_pow_card_ne_star hr (h ω), pow_card_eq_star⟩
@@ -187,22 +204,22 @@ theorem frobeniusAlgHom_eq_starAlgEquiv [Fintype F] (hr : ¬IsSquare r) :
   ext1
   simp [← Nat.card_eq_fintype_card, pow_card_eq_star hr]
 
-/-- In the inert case the trace is `z + z ^ Q`. -/
+/-- In the inert case the trace is $`z + z^Q`. -/
 theorem algebraMap_trace_eq_add_pow_card (hr : ¬IsSquare r) (z : QuadraticAlgebra F r 0) :
     algebraMap F _ (trace z) = z + z ^ Nat.card F := by
   rw [pow_card_eq_star hr, algebraMap_trace_eq_add_star]
 
-/-- In the inert case the norm is `z * z ^ Q`. -/
+/-- In the inert case the norm is $`z \cdot z^Q`. -/
 theorem algebraMap_norm_eq_mul_pow_card (hr : ¬IsSquare r) (z : QuadraticAlgebra F r 0) :
     algebraMap F _ (norm z) = z * z ^ Nat.card F := by
   rw [pow_card_eq_star hr, algebraMap_norm_eq_mul_star]
 
-/-- In the inert case the `Q`-th power map is an involution. -/
+/-- In the inert case the $`Q`-th power map is an involution. -/
 @[simp] theorem pow_card_pow_card (hr : ¬IsSquare r) (z : QuadraticAlgebra F r 0) :
     (z ^ Nat.card F) ^ Nat.card F = z := by
   rw [pow_card_eq_star hr, pow_card_eq_star hr, star_star]
 
-/-- In the inert case the fixed points of the `Q`-th power map are the elements with zero
+/-- In the inert case the fixed points of the $`Q`-th power map are the elements with zero
 second coordinate. -/
 theorem pow_card_eq_self_iff_im_eq_zero (hr : ¬IsSquare r) {z : QuadraticAlgebra F r 0} :
     z ^ Nat.card F = z ↔ z.im = 0 := by
@@ -212,7 +229,8 @@ theorem pow_card_eq_self_iff_im_eq_zero (hr : ¬IsSquare r) {z : QuadraticAlgebr
   simp only [re_star, zero_mul, add_zero, im_star, true_and, neg_eq_iff_add_eq_zero, ← two_mul,
     mul_eq_zero, h2, false_or]
 
-/-- In the inert case the fixed points of the `Q`-th power map are exactly the elements of `F`. -/
+/-- In the inert case the fixed points of the $`Q`-th power map are exactly the elements of
+{lean}`F`. -/
 theorem pow_card_eq_self_iff_mem_range (hr : ¬IsSquare r) {z : QuadraticAlgebra F r 0} :
     z ^ Nat.card F = z ↔ z ∈ Set.range (algebraMap F (QuadraticAlgebra F r 0)) := by
   rw [pow_card_eq_self_iff_im_eq_zero hr]
@@ -220,9 +238,9 @@ theorem pow_card_eq_self_iff_mem_range (hr : ¬IsSquare r) {z : QuadraticAlgebra
   rintro ⟨x, rfl⟩
   simp
 
-/-- **Frobenius is the identity exactly in the split case.** Over a finite field `F` with `Q`
-elements, every `z ∈ QuadraticAlgebra F r 0` satisfies `z ^ Q = z` exactly when `Q` is odd and
-`r` is a nonzero square. -/
+/-- *Frobenius is the identity exactly in the split case.* Over a finite field {lean}`F` with $`Q`
+elements, every $`z \in \operatorname{QuadraticAlgebra}(F, r, 0)` satisfies $`z^Q = z` exactly when
+$`Q` is odd and {lean}`r` is a nonzero square. -/
 theorem forall_pow_card_eq_self_iff :
     (∀ z : QuadraticAlgebra F r 0, z ^ Nat.card F = z) ↔
       Odd (Nat.card F) ∧ IsSquare r ∧ r ≠ 0 := by
@@ -246,9 +264,10 @@ theorem forall_pow_card_eq_self_iff :
 /-! ### Iterated Frobenius -/
 
 omit [Finite F] in
-/-- When `r` is a square in `F`, the `Q`-th power map on `QuadraticAlgebra F r 0` is idempotent.
-For finite `F` it is the identity when `Q` is odd and `r ≠ 0`, and lands in `F` (which it fixes)
-when `r = 0` or `Q` is even. For infinite `F`, `Q = Nat.card F = 0` and the map is constant `1`. -/
+/-- When {lean}`r` is a square in {lean}`F`, the $`Q`-th power map on {lean}`QuadraticAlgebra F r 0`
+is idempotent. For finite {lean}`F` it is the identity when $`Q` is odd and $`r \ne 0`, and lands in
+{lean}`F` (which it fixes) when $`r = 0` or $`Q` is even. For infinite {lean}`F`,
+{lean}`Nat.card F = 0` (so $`Q = 0`) and the map is constant $`1`. -/
 @[simp] theorem pow_card_pow_card_eq_pow_card (hr : IsSquare r) (z : QuadraticAlgebra F r 0) :
     (z ^ Nat.card F) ^ Nat.card F = z ^ Nat.card F := by
   rcases (finite_or_infinite F).symm with _ | _
@@ -263,16 +282,16 @@ when `r = 0` or `Q` is even. For infinite `F`, `Q = Nat.card F = 0` and the map 
   · rw [pow_card_eq_self_of_square hodd hr hr0]
 
 omit [Finite F] in
-/-- When `r` is a square in `F`, every positive iterate of the `Q`-th power map equals the first:
-`z ^ (Q ^ n) = z ^ Q` for `n ≠ 0`. -/
+/-- When {lean}`r` is a square in {lean}`F`, every positive iterate of the $`Q`-th power map equals
+the first: $`z^{Q^n} = z^Q` for $`n \ne 0`. -/
 theorem pow_card_pow_eq_pow_card (hr : IsSquare r) {n : ℕ} (hn : n ≠ 0)
     (z : QuadraticAlgebra F r 0) : z ^ Nat.card F ^ n = z ^ Nat.card F := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn
   rw [← congrFun (pow_iterate _ _) z, Function.iterate_succ_apply]
   exact Function.iterate_fixed (pow_card_pow_card_eq_pow_card hr z) k
 
-/-- In the inert case, an even iterate of the `Q`-th power map is the identity:
-`z ^ (Q ^ n) = z` for even `n`. -/
+/-- In the inert case, an even iterate of the $`Q`-th power map is the identity:
+$`z^{Q^n} = z` for even {lean}`n`. -/
 theorem pow_card_pow_eq_self_of_even (hr : ¬IsSquare r) {n : ℕ} (hn : Even n)
     (z : QuadraticAlgebra F r 0) : z ^ Nat.card F ^ n = z := by
   obtain ⟨k, rfl⟩ := even_iff_exists_two_mul.mp hn
@@ -282,16 +301,17 @@ theorem pow_card_pow_eq_self_of_even (hr : ¬IsSquare r) {n : ℕ} (hn : Even n)
   | succ k ih =>
     rw [Nat.mul_succ, pow_add, pow_mul, ih, sq, pow_mul, pow_card_pow_card hr]
 
-/-- In the inert case, an odd iterate of the `Q`-th power map is conjugation:
-`z ^ (Q ^ n) = star z` for odd `n`. -/
+/-- In the inert case, an odd iterate of the $`Q`-th power map is conjugation:
+$`z^{Q^n} = \operatorname{star}(z)` for odd {lean}`n`. -/
 theorem pow_card_pow_eq_star_of_odd (hr : ¬IsSquare r) {n : ℕ} (hn : Odd n)
     (z : QuadraticAlgebra F r 0) : z ^ Nat.card F ^ n = star z := by
   obtain ⟨k, rfl⟩ := hn
   rw [pow_succ, pow_mul, pow_card_pow_eq_self_of_even hr (even_two_mul k), pow_card_eq_star hr]
 
-/-- For `n ≠ 0`, the `(Q ^ n)`-th power map on `QuadraticAlgebra F r 0` is conjugation if and only
-if `r` is not a square and `n` is odd. (At `n = 0` in characteristic two `star = id`, so `n ≠ 0`
-cannot be dropped.) -/
+/-- For $`n \ne 0`, the $`(Q^n)`-th power map on {lean}`QuadraticAlgebra F r 0` is conjugation if
+and only if {lean}`r` is not a square and {lean}`n` is odd. (At $`n = 0` in characteristic two
+{lean}`(star : QuadraticAlgebra F r 0 → QuadraticAlgebra F r 0) = id`, so $`n \ne 0` cannot be
+dropped.) -/
 theorem forall_pow_card_pow_eq_star_iff {n : ℕ} (hn : n ≠ 0) :
     (∀ z : QuadraticAlgebra F r 0, z ^ Nat.card F ^ n = star z) ↔ ¬IsSquare r ∧ Odd n := by
   refine ⟨fun h ↦ ?_, fun ⟨hr, hodd⟩ ↦ pow_card_pow_eq_star_of_odd hr hodd⟩
@@ -302,8 +322,8 @@ theorem forall_pow_card_pow_eq_star_iff {n : ℕ} (hn : n ≠ 0) :
     rw [pow_card_eq_star hr, ← h ω, pow_card_pow_eq_self_of_even hr heven]
   simpa using (pow_card_eq_self_iff_im_eq_zero hr).mp hω
 
-/-- For `n ≠ 0`, the `(Q ^ n)`-th power map on `QuadraticAlgebra F r 0` is the identity if and
-only if `Q` is odd, `r ≠ 0`, and either `r` is a square or `n` is even. -/
+/-- For $`n \ne 0`, the $`(Q^n)`-th power map on {lean}`QuadraticAlgebra F r 0` is the identity if
+and only if $`Q` is odd, $`r \ne 0`, and either {lean}`r` is a square or {lean}`n` is even. -/
 theorem forall_pow_card_pow_eq_self_iff {n : ℕ} (hn : n ≠ 0) :
     (∀ z : QuadraticAlgebra F r 0, z ^ Nat.card F ^ n = z) ↔
       Odd (Nat.card F) ∧ (IsSquare r ∨ Even n) ∧ r ≠ 0 := by
@@ -325,8 +345,8 @@ theorem forall_pow_card_pow_eq_self_iff {n : ℕ} (hn : n ≠ 0) :
       · rw [pow_card_pow_eq_pow_card hr hn, pow_card_eq_self_of_square hodd hr hr0]
       · exact pow_card_pow_eq_self_of_even hr heven z
 
-/-- For `n ≠ 0`, the `(Q ^ n)`-th power map on `QuadraticAlgebra F r 0` agrees with the `Q`-th
-power map if and only if either `r` is a square or `n` is odd. -/
+/-- For $`n \ne 0`, the $`(Q^n)`-th power map on {lean}`QuadraticAlgebra F r 0` agrees with the
+$`Q`-th power map if and only if either {lean}`r` is a square or {lean}`n` is odd. -/
 theorem forall_pow_card_pow_eq_pow_card_iff {n : ℕ} (hn : n ≠ 0) :
     (∀ z : QuadraticAlgebra F r 0, z ^ Nat.card F ^ n = z ^ Nat.card F) ↔
       IsSquare r ∨ Odd n := by
@@ -352,25 +372,27 @@ section ScalarExtension
 
 variable {F F' : Type*} [Field F] [Field F'] [Finite F'] [Algebra F F'] {r : F}
 
-/-- **Frobenius is conjugation after scalar extension exactly when `r` stays a nonsquare.** Over a
-finite extension `F'/F` of finite fields with `Q' = Nat.card F'`, every element of
-`QuadraticAlgebra F' (algebraMap F F' r) 0` satisfies `w ^ Q' = star w` if and only if `r` is not
-a square in `F` and `[F' : F]` is odd. -/
+/-- *Frobenius is conjugation after scalar extension exactly when {lean}`r` stays a nonsquare.* Over
+a finite extension $`F'/F` of finite fields with {forward_lean}`Q' = Nat.card F'`, every element of
+{lean}`QuadraticAlgebra F' (algebraMap F F' r) 0` satisfies $`w^{Q'} = \operatorname{star}(w)` if
+and only if {lean}`r` is not a square in {lean}`F` and $`[F' : F]` is odd. -/
 theorem forall_pow_card_eq_star_algebraMap_iff :
     (∀ w : QuadraticAlgebra F' (algebraMap F F' r) 0, w ^ Nat.card F' = star w) ↔
       ¬IsSquare r ∧ Odd (Module.finrank F F') := by
   rw [forall_pow_card_eq_star_iff, not_isSquare_algebraMap_iff]
 
-/-- If `r ∈ F` is not a square and `[F' : F]` is odd, then `r` stays a nonsquare in `F'` and the
-`Q'`-th power map on `QuadraticAlgebra F' (algebraMap F F' r) 0` is conjugation. -/
+/-- If $`r \in F` is not a square and $`[F' : F]` is odd, then {lean}`r` stays a nonsquare in
+{lean}`F'` and the $`Q'`-th power map on {lean}`QuadraticAlgebra F' (algebraMap F F' r) 0` is
+conjugation. -/
 theorem pow_card_eq_star_of_odd_finrank (hr : ¬IsSquare r) (hodd : Odd (Module.finrank F F'))
     (w : QuadraticAlgebra F' (algebraMap F F' r) 0) : w ^ Nat.card F' = star w :=
   forall_pow_card_eq_star_algebraMap_iff.mpr ⟨hr, hodd⟩ w
 
-/-- **Frobenius is the identity after scalar extension.** Over a finite extension `F'/F` of finite
-fields with `Q' = Nat.card F'`, every element of `QuadraticAlgebra F' (algebraMap F F' r) 0`
-satisfies `w ^ Q' = w` if and only if `Nat.card F` is odd, `r ≠ 0`, and either `r` is already a
-square in `F` or `[F' : F]` is even. -/
+/-- *Frobenius is the identity after scalar extension.* Over a finite extension $`F'/F` of finite
+fields with {forward_lean}`Q' = Nat.card F'`, every element of
+{lean}`QuadraticAlgebra F' (algebraMap F F' r) 0` satisfies $`w^{Q'} = w` if and only if
+{lean}`Nat.card F` is odd, $`r \ne 0`, and either {lean}`r` is already a square in {lean}`F` or
+$`[F' : F]` is even. -/
 theorem forall_pow_card_eq_self_algebraMap_iff :
     (∀ w : QuadraticAlgebra F' (algebraMap F F' r) 0, w ^ Nat.card F' = w) ↔
       Odd (Nat.card F) ∧ (IsSquare r ∨ Even (Module.finrank F F')) ∧ r ≠ 0 := by
@@ -380,20 +402,20 @@ theorem forall_pow_card_eq_self_algebraMap_iff :
     Nat.odd_pow_iff Module.finrank_pos.ne', isSquare_algebraMap_iff,
     map_ne_zero_iff _ (algebraMap F F').injective]
 
-/-- Over an even-degree extension `F'/F` of finite fields of odd cardinality, every nonzero
-`r ∈ F` becomes a square in `F'`, so the `Q'`-th power map on
-`QuadraticAlgebra F' (algebraMap F F' r) 0` is the identity. In particular this applies to every
-nonsquare `r ∈ F`, replacing `z ^ Q = star z` with `w ^ Q' = w`. -/
+/-- Over an even-degree extension $`F'/F` of finite fields of odd cardinality, every nonzero
+$`r \in F` becomes a square in {lean}`F'`, so the $`Q'`-th power map on
+{lean}`QuadraticAlgebra F' (algebraMap F F' r) 0` is the identity. In particular this applies to
+every nonsquare $`r \in F`, replacing $`z^Q = \operatorname{star}(z)` with $`w^{Q'} = w`. -/
 theorem pow_card_eq_self_of_even_finrank (hodd : Odd (Nat.card F)) (hr0 : r ≠ 0)
     (heven : Even (Module.finrank F F')) (w : QuadraticAlgebra F' (algebraMap F F' r) 0) :
     w ^ Nat.card F' = w :=
   forall_pow_card_eq_self_algebraMap_iff.mpr ⟨hodd, .inr heven, hr0⟩ w
 
-/-- **Restriction of `w ^ Q' = star w` along `baseChange`.** For a finite extension `F'/F` of finite
-fields, the `Q'`-th power map agrees with `star` on the image of
-`QuadraticAlgebra.baseChange F' r 0` if and only if `r` is not a square in `F` and `[F' : F]` is
-odd — the exact condition under which `w ^ Q' = star w` holds on all of
-`QuadraticAlgebra F' (algebraMap F F' r) 0`. -/
+/-- *Restriction of $`w^{Q'} = \operatorname{star}(w)` along {name}`baseChange`.* For a finite
+extension $`F'/F` of finite fields, the $`Q'`-th power map agrees with {name}`star` on the image of
+{lean}`QuadraticAlgebra.baseChange F' r 0` if and only if {lean}`r` is not a square in {lean}`F` and
+$`[F' : F]` is odd — the exact condition under which $`w^{Q'} = \operatorname{star}(w)` holds on all
+of {lean}`QuadraticAlgebra F' (algebraMap F F' r) 0`. -/
 theorem forall_baseChange_pow_card_eq_star_iff :
     (∀ z : QuadraticAlgebra F r 0,
       baseChange F' r 0 z ^ Nat.card F' = star (baseChange F' r 0 z)) ↔
@@ -407,10 +429,10 @@ theorem forall_baseChange_pow_card_eq_star_iff :
   simp_rw [← map_pow, hstar, hinj.eq_iff, Module.natCard_eq_pow_finrank (K := F) (V := F')]
   exact forall_pow_card_pow_eq_star_iff Module.finrank_pos.ne'
 
-/-- **Restriction of `w ^ Q' = w` along `baseChange`.** For a finite extension `F'/F` of finite
-fields, the `Q'`-th power map acts as the identity on the image of
-`QuadraticAlgebra.baseChange F' r 0` if and only if `Nat.card F` is odd, `r ≠ 0`, and either `r` is
-a square in `F` or `[F' : F]` is even. -/
+/-- *Restriction of $`w^{Q'} = w` along {name}`baseChange`.* For a finite extension $`F'/F` of
+finite fields, the $`Q'`-th power map acts as the identity on the image of
+{lean}`QuadraticAlgebra.baseChange F' r 0` if and only if {lean}`Nat.card F` is odd, $`r \ne 0`, and
+either {lean}`r` is a square in {lean}`F` or $`[F' : F]` is even. -/
 theorem forall_baseChange_pow_card_eq_self_iff :
     (∀ z : QuadraticAlgebra F r 0,
       baseChange F' r 0 z ^ Nat.card F' = baseChange F' r 0 z) ↔
@@ -421,11 +443,11 @@ theorem forall_baseChange_pow_card_eq_self_iff :
   simp_rw [← map_pow, hinj.eq_iff, Module.natCard_eq_pow_finrank (K := F) (V := F')]
   exact forall_pow_card_pow_eq_self_iff Module.finrank_pos.ne'
 
-/-- **Compatibility of Frobenius with scalar extension.** The `Q'`-th power map on the image of
-`QuadraticAlgebra.baseChange F' r 0` restricts to the `Q`-th power map on `QuadraticAlgebra F r 0`
-if and only if either `r` is already a square in `F` or `[F' : F]` is odd. In particular, for a
-nonsquare `r`, `z ^ Q = star z` is the restriction of the `Q'`-th power map on the scalar extension
-exactly when `[F' : F]` is odd. -/
+/-- *Compatibility of Frobenius with scalar extension.* The $`Q'`-th power map on the image of
+{lean}`QuadraticAlgebra.baseChange F' r 0` restricts to the $`Q`-th power map on
+{lean}`QuadraticAlgebra F r 0` if and only if either {lean}`r` is already a square in {lean}`F` or
+$`[F' : F]` is odd. In particular, for a nonsquare {lean}`r`, $`z^Q = \operatorname{star}(z)` is the
+restriction of the $`Q'`-th power map on the scalar extension exactly when $`[F' : F]` is odd. -/
 theorem forall_baseChange_pow_card_eq_map_pow_card_iff :
     (∀ z : QuadraticAlgebra F r 0,
       baseChange F' r 0 z ^ Nat.card F' = baseChange F' r 0 (z ^ Nat.card F)) ↔

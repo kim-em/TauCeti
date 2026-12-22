@@ -8,25 +8,27 @@ module
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Symmetrizer.Basic
 public import Mathlib.RingTheory.SimpleModule.Basic
 
+set_option doc.verso true
+
 /-!
 # The full symmetrizer eigenline and a semisimplicity obstruction
 
 The simultaneous scalar eigenspace of all simple generators in the regular Hecke module is
-exactly the line spanned by the full weighted sum `C(a)`. Its identity PBW coefficient is the
+exactly the line spanned by the full weighted sum $`C(a)`. Its identity PBW coefficient is the
 coordinate on that line. This holds over arbitrary commutative rings, without dividing by the
 length generating function, including when the two roots of the quadratic coincide.
 
 The line is a central two-sided ideal. If the Hecke algebra is semisimple, the scalar
-`P(a) = ∑ w, a ^ (2 * length w)` must be a unit: a generating idempotent for this ideal supplies
-its inverse. Thus a vanishing symmetrizer normalization is an obstruction to semisimplicity,
-not permission to divide. At `a = q`, this is the row symmetrizer normalization underlying the
-quantum-integer semisimplicity criterion. No sufficiency criterion is asserted here.
+$`P(a) = \sum_{w} a^{2 \operatorname{length}(w)}` must be a unit: a generating idempotent for this
+ideal supplies its inverse. Thus a vanishing symmetrizer normalization is an obstruction to
+semisimplicity, not permission to divide. At $`a = q`, this is the row symmetrizer normalization
+underlying the quantum-integer semisimplicity criterion. No sufficiency criterion is asserted here.
 
 ## References
 
-* R. Dipper and G. James, *Representations of Hecke algebras of general linear groups*,
+* R. Dipper and G. James, _Representations of Hecke algebras of general linear groups_,
   Proc. London Math. Soc. (3) 52 (1986), 20–52, Section 3.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Chapter 3.
 -/
 
@@ -151,7 +153,7 @@ theorem isUnit_sum_pow_length_of_isSemisimpleRing [Fintype W]
 
 /-- In a semisimple Hecke algebra the quasi-idempotence scalar of every parabolic weighted sum
 is a unit: it divides the full symmetrizer normalization, by
-`CoxeterSystem.sum_pow_length_eq_mul`. -/
+{name}`CoxeterSystem.sum_pow_length_eq_mul`. -/
 theorem isUnit_sum_pow_length_parabolic_of_isSemisimpleRing
     [IsSemisimpleRing (TypeAHeckeAlgebra R q n)] (J : Set (Fin (n - 1)))
     [Fintype (cs.parabolic J)] (ha : a * a = ((q : R) - ↑q⁻¹) * a + 1) :

@@ -16,60 +16,74 @@ public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import TauCeti.Algebra.Quaternion.NormForm
 -- Used only in proofs.
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reduced trace pairing of a quaternion algebra
 
-The sum `x + star x` of a quaternion and its conjugate is the scalar `2 x.re + c₂ x.imI`
-(`QuaternionAlgebra.self_add_star'`). This file packages it as the **reduced trace**
-`QuaternionAlgebra.reducedTrace c₁ c₂ c₃ : ℍ[R,c₁,c₂,c₃] →ₗ[R] R` and the **reduced trace pairing**
-`QuaternionAlgebra.reducedTraceForm`, the symmetric bilinear form `(x, y) ↦ trd (x * y)`, over an
-arbitrary commutative ring.
+The sum $`x + \operatorname{star}(x)` of a quaternion and its conjugate is the scalar
+$`2 \operatorname{re}(x) + c_2 \operatorname{imI}(x)` ({name}`QuaternionAlgebra.self_add_star'`).
+This file packages it as the *reduced trace*
+{forward}`QuaternionAlgebra.reducedTrace`, an $`R`-linear map
+$`\mathbb{H}[R,c_1,c_2,c_3] \to R`, and the *reduced trace pairing*
+{forward}`QuaternionAlgebra.reducedTraceForm`, the symmetric bilinear form
+$`(x, y) \mapsto \operatorname{trd}(x \cdot y)`, over an arbitrary commutative ring.
 
 The pairing is the form from which discriminants, trace duals and codifferents of lattices and
-orders in a quaternion algebra are built. Its Gram matrix in the basis `1, i, j, k` is block
-diagonal, with determinant `-(c₃ (c₂² + 4 c₁))²`, where `c₂² + 4 c₁` is the discriminant of
-`X² - c₂ X - c₁`. For the symbol algebra `ℍ[R,a,b] = ℍ[R,a,0,b]` the Gram matrix is the diagonal
-matrix `diag(2, 2a, 2b, -2ab)`, of determinant `-16 a² b²`, so over a domain in which `2 a b ≠ 0`
-the pairing is nondegenerate. Over a field the dual basis of `1, i, j, k` is then
-`1/2, i/(2a), j/(2b), -k/(2ab)`, and the trace dual of the lattice spanned by `1, i, j, k` over any
-subring is spanned by these four elements.
+orders in a quaternion algebra are built. Its Gram matrix in the basis $`1, i, j, k` is block
+diagonal, with determinant $`-(c_3 (c_2^2 + 4 c_1))^2`, where $`c_2^2 + 4 c_1` is the discriminant
+of $`X^2 - c_2 X - c_1`. For the symbol algebra $`\mathbb{H}[R,a,b] = \mathbb{H}[R,a,0,b]` the Gram
+matrix is the diagonal matrix $`\operatorname{diag}(2, 2a, 2b, -2ab)`, of determinant
+$`-16 a^2 b^2`, so over a domain in which $`2 a b \ne 0` the pairing is nondegenerate. Over a field
+the dual basis of $`1, i, j, k` is then $`1/2, i/(2a), j/(2b), -k/(2ab)`, and the trace dual of the
+lattice spanned by $`1, i, j, k` over any subring is spanned by these four elements.
 
-The trace of left multiplication by `x` is `2 trd x` (`QuaternionAlgebra.trace_mulLeft`, in
-`TauCeti/Algebra/Quaternion/AlgEquiv.lean`), so the regular trace pairing `(x, y) ↦ Tr (x * y)`
-vanishes identically in characteristic two, while over a domain of characteristic two the reduced
-trace pairing stays nondegenerate whenever `c₂ c₃ ≠ 0`. An algebra equivalence of quaternion
-algebras carries one reduced trace pairing to the other once `2` is regular
-(`QuaternionAlgebra.congr_reducedTraceForm`, also in `AlgEquiv.lean`). On a central simple
-quaternion algebra over a field of characteristic other than two, `reducedTrace` is the reduced
-trace of the central simple algebra (`TauCeti.Algebra.reducedTrace_quaternionAlgebra`, in
-`TauCeti/Algebra/CentralSimple/ReducedTrace.lean`).
+The trace of left multiplication by $`x` is $`2 \operatorname{trd}(x)`
+({name (scope := "TauCeti.Algebra.Quaternion.AlgEquiv")}`QuaternionAlgebra.trace_mulLeft`, in
+{module -checked}`TauCeti.Algebra.Quaternion.AlgEquiv`), so the regular trace pairing
+$`(x, y) \mapsto \operatorname{Tr} (x \cdot y)` vanishes identically in characteristic two, while
+over a domain of characteristic two the reduced trace pairing stays nondegenerate whenever
+$`c_2 c_3 \ne 0`. An algebra equivalence of quaternion algebras carries one reduced trace pairing to
+the other once $`2` is regular
+({name (scope := "TauCeti.Algebra.Quaternion.AlgEquiv")}`QuaternionAlgebra.congr_reducedTraceForm`,
+also in {module -checked}`TauCeti.Algebra.Quaternion.AlgEquiv`). On a central simple quaternion
+algebra over a field of characteristic other than two,
+{forward (full := QuaternionAlgebra.reducedTrace)}`reducedTrace` is the reduced trace of the central
+simple algebra
+({name (scope := "TauCeti.Algebra.CentralSimple.ReducedTrace")}`TauCeti.Algebra.reducedTrace_quaternionAlgebra`,
+in {module -checked}`TauCeti.Algebra.CentralSimple.ReducedTrace`).
 
 ## Main definitions
 
-* `QuaternionAlgebra.reducedTrace`: the reduced trace `x ↦ 2 x.re + c₂ x.imI`.
-* `QuaternionAlgebra.reducedTraceForm`: the reduced trace pairing `(x, y) ↦ trd (x * y)`.
+* {forward}`QuaternionAlgebra.reducedTrace`: the reduced trace
+  $`x \mapsto 2 \operatorname{re}(x) + c_2 \operatorname{imI}(x)`.
+* {forward}`QuaternionAlgebra.reducedTraceForm`: the reduced trace pairing
+  $`(x, y) \mapsto \operatorname{trd}(x \cdot y)`.
 
 ## Main results
 
-* `QuaternionAlgebra.coe_reducedTrace`: the reduced trace of `x` is `x + star x`.
-* `QuaternionAlgebra.polar_normForm_eq_reducedTraceForm`: the polar form of the norm form is
-  `(x, y) ↦ trd (x * star y)`.
-* `QuaternionAlgebra.toMatrix_reducedTraceForm` and
-  `QuaternionAlgebra.toMatrix_reducedTraceForm_eq_diagonal`: the Gram matrix in the basis
-  `1, i, j, k`, and its diagonal form `diag(2, 2a, 2b, -2ab)` for `ℍ[R,a,b]`.
-* `QuaternionAlgebra.det_toMatrix_reducedTraceForm`: the Gram determinant is
-  `-(c₃ (c₂² + 4 c₁))²`.
-* `QuaternionAlgebra.nondegenerate_reducedTraceForm_iff`: over a domain, the pairing is
-  nondegenerate exactly when `c₃ (c₂² + 4 c₁) ≠ 0`.
-* `QuaternionAlgebra.dualBasis_reducedTraceForm` and
-  `QuaternionAlgebra.dualSubmodule_reducedTraceForm_span_basisOneIJK`: the dual basis of
-  `1, i, j, k` in `ℍ[K,a,b]` and the trace dual of the lattice it spans.
+* {forward}`QuaternionAlgebra.coe_reducedTrace`: the reduced trace of $`x` is
+  $`x + \operatorname{star}(x)`.
+* {forward}`QuaternionAlgebra.polar_normForm_eq_reducedTraceForm`: the polar form of the norm form
+  is $`(x, y) \mapsto \operatorname{trd}(x \cdot \operatorname{star}(y))`.
+* {forward}`QuaternionAlgebra.toMatrix_reducedTraceForm` and
+  {forward}`QuaternionAlgebra.toMatrix_reducedTraceForm_eq_diagonal`: the Gram matrix in the basis
+  $`1, i, j, k`, and its diagonal form $`\operatorname{diag}(2, 2a, 2b, -2ab)` for
+  $`\mathbb{H}[R,a,b]`.
+* {forward}`QuaternionAlgebra.det_toMatrix_reducedTraceForm`: the Gram determinant is
+  $`-(c_3 (c_2^2 + 4 c_1))^2`.
+* {forward}`QuaternionAlgebra.nondegenerate_reducedTraceForm_iff`: over a domain, the pairing is
+  nondegenerate exactly when $`c_3 (c_2^2 + 4 c_1) \ne 0`.
+* {forward}`QuaternionAlgebra.dualBasis_reducedTraceForm` and
+  {forward}`QuaternionAlgebra.dualSubmodule_reducedTraceForm_span_basisOneIJK`: the dual basis of
+  $`1, i, j, k` in $`\mathbb{H}[K,a,b]` and the trace dual of the lattice it spans.
 
 ## References
 
-* J. Voight, *Quaternion Algebras*, Graduate Texts in Mathematics 288 (2021), Chapter 15, in
-  particular 15.2.10 for the Gram matrix of the reduced trace pairing in the basis `1, i, j, k`.
+* J. Voight, _Quaternion Algebras_, Graduate Texts in Mathematics 288 (2021), Chapter 15, in
+  particular 15.2.10 for the Gram matrix of the reduced trace pairing in the basis $`1, i, j, k`.
 -/
 
 public section
@@ -85,8 +99,9 @@ section General
 
 variable (c₁ c₂ c₃ : R)
 
-/-- The **reduced trace** `x ↦ 2 x.re + c₂ x.imI` of `ℍ[R,c₁,c₂,c₃]`, the scalar `x + star x`
-(`QuaternionAlgebra.coe_reducedTrace`). -/
+/-- The *reduced trace* $`x \mapsto 2 \operatorname{re}(x) + c_2 \operatorname{imI}(x)` of
+$`\mathbb{H}[R,c_1,c_2,c_3]`, the scalar $`x + \operatorname{star}(x)`
+({forward}`QuaternionAlgebra.coe_reducedTrace`). -/
 def reducedTrace : ℍ[R,c₁,c₂,c₃] →ₗ[R] R :=
   (2 : R) • reₗ c₁ c₂ c₃ + c₂ • imIₗ c₁ c₂ c₃
 
@@ -99,7 +114,7 @@ theorem coe_reducedTrace (x : ℍ[R,c₁,c₂,c₃]) :
     (reducedTrace c₁ c₂ c₃ x : ℍ[R,c₁,c₂,c₃]) = x + star x := by
   rw [reducedTrace_apply, self_add_star']
 
-/-- The reduced trace of a scalar `r` is `2 r`. -/
+/-- The reduced trace of a scalar {lean}`r` is {lean}`2 * r`. -/
 @[simp]
 theorem reducedTrace_coe (r : R) : reducedTrace c₁ c₂ c₃ (r : ℍ[R,c₁,c₂,c₃]) = 2 * r := by
   simp [reducedTrace_apply]
@@ -114,13 +129,15 @@ theorem reducedTrace_star (x : ℍ[R,c₁,c₂,c₃]) :
   simp only [reducedTrace_apply, re_star, imI_star]
   ring
 
-/-- The reduced trace is a trace: `trd (x * y) = trd (y * x)`. -/
+/-- The reduced trace is a trace: $`\operatorname{trd}(x \cdot y) = \operatorname{trd}(y \cdot x)`.
+-/
 theorem reducedTrace_mul_comm (x y : ℍ[R,c₁,c₂,c₃]) :
     reducedTrace c₁ c₂ c₃ (x * y) = reducedTrace c₁ c₂ c₃ (y * x) := by
   simp only [reducedTrace_apply, re_mul, imI_mul]
   ring
 
-/-- The **reduced trace pairing** `(x, y) ↦ trd (x * y)` of `ℍ[R,c₁,c₂,c₃]`. -/
+/-- The *reduced trace pairing* $`(x, y) \mapsto \operatorname{trd}(x \cdot y)` of
+$`\mathbb{H}[R,c_1,c_2,c_3]`. -/
 def reducedTraceForm : BilinForm R ℍ[R,c₁,c₂,c₃] :=
   (LinearMap.mul R ℍ[R,c₁,c₂,c₃]).compr₂ (reducedTrace c₁ c₂ c₃)
 
@@ -133,13 +150,13 @@ theorem isSymm_reducedTraceForm : (reducedTraceForm c₁ c₂ c₃).IsSymm :=
   ⟨fun x y => reducedTrace_mul_comm c₁ c₂ c₃ x y⟩
 
 /-- The polar form of the norm form is the reduced trace pairing against the conjugate,
-`(x, y) ↦ trd (x * star y)`. -/
+$`(x, y) \mapsto \operatorname{trd}(x \cdot \operatorname{star}(y))`. -/
 theorem polar_normForm_eq_reducedTraceForm (x y : ℍ[R,c₁,c₂,c₃]) :
     QuadraticMap.polar (normForm c₁ c₂ c₃) x y = reducedTraceForm c₁ c₂ c₃ x (star y) := by
   rw [polar_normForm, reducedTraceForm_apply, ← re_coe (c₁ := c₁) (c₂ := c₂) (c₃ := c₃)
     (reducedTrace c₁ c₂ c₃ _), coe_reducedTrace, star_mul, star_star]
 
-/-- **The Gram matrix of the reduced trace pairing** in the basis `1, i, j, k`. -/
+/-- *The Gram matrix of the reduced trace pairing* in the basis $`1, i, j, k`. -/
 theorem toMatrix_reducedTraceForm :
     BilinForm.toMatrix (basisOneIJK c₁ c₂ c₃) (reducedTraceForm c₁ c₂ c₃) =
       !![2, c₂, 0, 0;
@@ -150,8 +167,8 @@ theorem toMatrix_reducedTraceForm :
   rw [BilinForm.toMatrix_apply]
   fin_cases i <;> fin_cases j <;> simp [basisOneIJK, reducedTrace_apply] <;> ring
 
-/-- **The Gram determinant of the reduced trace pairing** in the basis `1, i, j, k` is
-`-(c₃ (c₂² + 4 c₁))²`. -/
+/-- *The Gram determinant of the reduced trace pairing* in the basis $`1, i, j, k` is
+$`-(c_3 (c_2^2 + 4 c_1))^2`. -/
 theorem det_toMatrix_reducedTraceForm :
     (BilinForm.toMatrix (basisOneIJK c₁ c₂ c₃) (reducedTraceForm c₁ c₂ c₃)).det =
       -(c₃ * QuadraticAlgebra.discr c₁ c₂) ^ 2 := by
@@ -159,7 +176,7 @@ theorem det_toMatrix_reducedTraceForm :
   simp [Fin.sum_univ_succ, Matrix.det_fin_three, QuadraticAlgebra.discr_def, Fin.succAbove]
   ring
 
-/-- **The reduced trace pairing is nondegenerate exactly when `c₃ (c₂² + 4 c₁) ≠ 0`**, over a
+/-- *The reduced trace pairing is nondegenerate exactly when $`c_3 (c_2^2 + 4 c_1) \ne 0`*, over a
 domain. -/
 theorem nondegenerate_reducedTraceForm_iff [IsDomain R] :
     (reducedTraceForm c₁ c₂ c₃).Nondegenerate ↔ c₃ * QuadraticAlgebra.discr c₁ c₂ ≠ 0 := by
@@ -170,8 +187,8 @@ end General
 
 section Symbol
 
-/-- **The Gram matrix of the reduced trace pairing of `ℍ[R,a,b]`** in the basis `1, i, j, k` is
-`diag(2, 2a, 2b, -2ab)`. -/
+/-- *The Gram matrix of the reduced trace pairing of $`\mathbb{H}[R,a,b]`* in the basis
+$`1, i, j, k` is $`\operatorname{diag}(2, 2a, 2b, -2ab)`. -/
 theorem toMatrix_reducedTraceForm_eq_diagonal (a b : R) :
     BilinForm.toMatrix (basisOneIJK a 0 b) (reducedTraceForm a 0 b) =
       Matrix.diagonal ![2, 2 * a, 2 * b, -(2 * a * b)] := by
@@ -179,8 +196,8 @@ theorem toMatrix_reducedTraceForm_eq_diagonal (a b : R) :
   ext i j
   fin_cases i <;> fin_cases j <;> simp
 
-/-- **The reduced trace pairing of `ℍ[R,a,b]` is nondegenerate** over a domain in which
-`2`, `a` and `b` are nonzero. -/
+/-- *The reduced trace pairing of $`\mathbb{H}[R,a,b]` is nondegenerate* over a domain in which
+$`2`, {lean}`a` and {lean}`b` are nonzero. -/
 theorem nondegenerate_reducedTraceForm [IsDomain R] {a b : R} (h2 : (2 : R) ≠ 0) (ha : a ≠ 0)
     (hb : b ≠ 0) : (reducedTraceForm a 0 b).Nondegenerate := by
   rw [nondegenerate_reducedTraceForm_iff, QuadraticAlgebra.discr_def]
@@ -193,8 +210,8 @@ section DualBasis
 
 variable {K : Type*} [Field K] {a b : K}
 
-/-- **The dual basis of `1, i, j, k` for the reduced trace pairing of `ℍ[K,a,b]`** is
-`1/2, i/(2a), j/(2b), -k/(2ab)`. -/
+/-- *The dual basis of $`1, i, j, k` for the reduced trace pairing of $`\mathbb{H}[K,a,b]`* is
+$`1/2, i/(2a), j/(2b), -k/(2ab)`. -/
 theorem dualBasis_reducedTraceForm (hB : (reducedTraceForm a 0 b).Nondegenerate) :
     ⇑((reducedTraceForm a 0 b).dualBasis hB (basisOneIJK a 0 b)) =
       ![⟨2⁻¹, 0, 0, 0⟩, ⟨0, (2 * a)⁻¹, 0, 0⟩, ⟨0, 0, (2 * b)⁻¹, 0⟩,
@@ -209,9 +226,10 @@ theorem dualBasis_reducedTraceForm (hB : (reducedTraceForm a 0 b).Nondegenerate)
   rw [BilinForm.apply_dualBasis_left]
   fin_cases i <;> fin_cases j <;> simp [basisOneIJK, reducedTrace_apply] <;> field_simp
 
-/-- **The trace dual of the lattice spanned by `1, i, j, k`.** For a ring `S` with an algebra map
-to `K`, such as a subring of `K`, the elements of `ℍ[K,a,b]` whose reduced trace pairing with the
-`S`-span of `1, i, j, k` lies in `S` form the `S`-span of `1/2, i/(2a), j/(2b), -k/(2ab)`. -/
+/-- *The trace dual of the lattice spanned by $`1, i, j, k`.* For a ring {lean}`S` with an algebra
+map to {lean}`K`, such as a subring of {lean}`K`, the elements of $`\mathbb{H}[K,a,b]` whose reduced
+trace pairing with the {lean}`S`-span of $`1, i, j, k` lies in {lean}`S` form the {lean}`S`-span of
+$`1/2, i/(2a), j/(2b), -k/(2ab)`. -/
 theorem dualSubmodule_reducedTraceForm_span_basisOneIJK {S : Type*} [CommRing S] [Algebra S K]
     (hB : (reducedTraceForm a 0 b).Nondegenerate) :
     (reducedTraceForm a 0 b).dualSubmodule (Submodule.span S (Set.range (basisOneIJK a 0 b))) =

@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Vertex.Module.ModeQuotient.Lie.Bracket
 import TauCeti.Algebra.Vertex.Module.Identities
 import Mathlib.Algebra.Lie.OfAssociative
 
+set_option doc.verso true
+
 /-!
 # Weak-module actions preserve the mode bracket
 

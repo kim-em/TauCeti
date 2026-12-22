@@ -10,26 +10,29 @@ public import TauCeti.Algebra.TypeAHeckeAlgebra.Embedding
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Parabolic.Basic
 import Mathlib.Tactic.NoncommRing
 
+set_option doc.verso true
+
 /-!
 # The complement automorphism of the Hecke tower
 
-The substitution `T i ↦ -T i⁻¹ = (q - q⁻¹) - T i` defines an involutive algebra
-automorphism at the same parameter `q`. It preserves every finite stage and commutes with
-strand shifts. In the convention `g i = q • T i`, it sends `g i` to `q² - 1 - g i`.
-Whenever `q + q⁻¹` is invertible, it exchanges the two normalized eigenprojections.
+The substitution $`T_i \mapsto -T_i^{-1} = (q - q^{-1}) - T_i` defines an involutive algebra
+automorphism at the same parameter $`q`. It preserves every finite stage and commutes with
+strand shifts. In the convention $`g_i = q T_i`, it sends $`g_i` to $`q^2 - 1 - g_i`.
+Whenever $`q + q^{-1}` is invertible, it exchanges the two normalized eigenprojections.
 
-Precomposing a Markov trace of parameter `z` with this automorphism gives a Markov trace
-of parameter `q - q⁻¹ - z`. Thus the two scalar characters, and more generally
+Precomposing a Markov trace of parameter $`z` with this automorphism gives a Markov trace
+of parameter $`q - q^{-1} - z`. Thus the two scalar characters, and more generally
 complementary projection trace parameters, are exchanged without changing the tower.
 No positivity or semisimplicity hypothesis is needed for this algebraic symmetry.
 
-The finite complement agrees with the infinite one under `toInfinite`, commutes with
-strand inclusions and preserves standard parabolic subalgebras. It changes a right
-generator eigenvalue `a` to `q - q⁻¹ - a`.
+The finite complement agrees with the infinite one under
+{name}`TauCeti.TypeAHeckeAlgebra.toInfinite`, commutes with strand inclusions and preserves
+standard parabolic subalgebras. It changes a right generator eigenvalue $`a` to
+$`q - q^{-1} - a`.
 
 ## References
 
-* H. Wenzl, *Hecke algebras of type A_n and subfactors*, Invent. Math. 92 (1988),
+* H. Wenzl, _Hecke algebras of type $`A_n` and subfactors_, Invent. Math. 92 (1988),
   349–383, Sections 2–3 (the two eigenprojection conventions).
 -/
 
@@ -70,7 +73,7 @@ private theorem complementHom_comp_self :
   ext i
   simp [complementHom_T]
 
-/-- The involutive complement automorphism, sending `T i` to `-T i⁻¹`. -/
+/-- The involutive complement automorphism, sending $`T i` to $`-T i^{-1}`. -/
 def complementEquiv : InfiniteTypeAHeckeAlgebra R q ≃ₐ[R] InfiniteTypeAHeckeAlgebra R q :=
   AlgEquiv.ofAlgHom (complementHom q) (complementHom q)
     (complementHom_comp_self q) (complementHom_comp_self q)
@@ -109,7 +112,7 @@ theorem complementEquiv_mem_stage_iff {n : ℕ} {x : InfiniteTypeAHeckeAlgebra R
     exact fun x hx ↦ hle hx
   exact ⟨fun hx ↦ by simpa using h _ hx, h x⟩
 
-/-- The complement symmetry restricted to the stage on `n` strands. -/
+/-- The complement symmetry restricted to the stage on {lean}`n` strands. -/
 def stageComplementEquiv (n : ℕ) : stage R q n ≃ₐ[R] stage R q n where
   toFun x := ⟨complementEquiv q x, complementEquiv_mem_stage_iff q |>.2 x.property⟩
   invFun x := ⟨complementEquiv q x, complementEquiv_mem_stage_iff q |>.2 x.property⟩
@@ -138,14 +141,14 @@ theorem complementEquiv_shift (k : ℕ) (x : InfiniteTypeAHeckeAlgebra R q) :
     simp
   exact DFunLike.congr_fun h x
 
-/-- In the `g i = q • T i` convention, complementing sends `g i` to `q² - 1 - g i`. -/
+/-- In the $`g i = q \cdot T i` convention, complementing sends $`g i` to $`q^2 - 1 - g i`. -/
 theorem complementEquiv_smul_T (i : ℕ) :
     complementEquiv q ((q : R) • T q i) =
       algebraMap R _ ((q : R) ^ 2 - 1) - (q : R) • T q i := by
   rw [map_smul, complementEquiv_T, smul_sub]
   simp [Algebra.smul_def, ← map_mul, mul_sub, pow_two]
 
-/-- If `s = q + q⁻¹` is a unit, the normalized eigenprojection is sent to its complement.
+/-- If $`s = q + q^{-1}` is a unit, the normalized eigenprojection is sent to its complement.
 The unit hypothesis excludes the repeated-root fibers. -/
 theorem complementEquiv_eigenprojection (s : Rˣ) (hs : (s : R) = (q : R) + ↑q⁻¹) (i : ℕ) :
     complementEquiv q ((↑s⁻¹ : R) • (T q i + algebraMap R _ (↑q⁻¹ : R))) =
@@ -174,8 +177,8 @@ theorem signCharacter_complementEquiv (x : InfiniteTypeAHeckeAlgebra R q) :
 
 variable {q} {z : R} {τ : InfiniteTypeAHeckeAlgebra R q →ₗ[R] R}
 
-/-- Precomposing a Markov trace with the complement symmetry changes its parameter from `z`
-to `q - q⁻¹ - z`. -/
+/-- Precomposing a Markov trace with the complement symmetry changes its parameter from {lean}`z`
+to $`q - q^{-1} - z`. -/
 theorem IsMarkovTrace.comp_complementEquiv (hτ : IsMarkovTrace z τ) :
     IsMarkovTrace ((q : R) - ↑q⁻¹ - z) (τ.comp (complementEquiv q).toLinearMap) where
   map_one := by simpa using hτ.map_one
@@ -280,8 +283,8 @@ theorem sub_eigenvalue_mul_self_eq {a : R}
       ((q : R) - ↑q⁻¹) * ((q : R) - ↑q⁻¹ - a) + 1 := by
   linear_combination ha
 
-/-- The complement changes a right generator eigenvalue from `a` to `q - q⁻¹ - a`.
-This implication does not require `a` to satisfy the Hecke quadratic. -/
+/-- The complement changes a right generator eigenvalue from {lean}`a` to $`q - q^{-1} - a`.
+This implication does not require {lean}`a` to satisfy the Hecke quadratic. -/
 theorem complementEquiv_mul_T_of_mul_T_eq_smul {x : TypeAHeckeAlgebra R q n} {a : R}
     {i : Fin (n - 1)} (hx : x * T q i = a • x) :
     complementEquiv q n x * T q i =

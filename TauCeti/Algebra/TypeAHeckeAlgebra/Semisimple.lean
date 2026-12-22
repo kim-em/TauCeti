@@ -8,23 +8,25 @@ module
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Regular.Form
 public import TauCeti.RingTheory.Semisimple.Star.Basic
 
+set_option doc.verso true
+
 /-!
 # Semisimplicity for real Hecke parameters
 
-The finite type-A Hecke algebra over `ℝ` or `ℂ` is semisimple whenever its unit parameter is
-real. This includes negative parameters and `q = ±1`, as well as zero and one strands.
-Consequently every module over this algebra is semisimple, using Mathlib's semisimple-ring
-API. This supplies the algebraic complete reducibility underlying orthogonal decompositions
-of positive-real Hecke modules.
+The finite type-A Hecke algebra over $`\mathbb{R}` or $`\mathbb{C}` is semisimple whenever its unit
+parameter is real. This includes negative parameters and $`q = \pm1`, as well as zero and one
+strands. Consequently every module over this algebra is semisimple, using Mathlib's semisimple-ring
+API. This supplies the algebraic complete reducibility underlying orthogonal decompositions of
+positive-real Hecke modules.
 
 The PBW basis makes the algebra finite-dimensional, and the canonical trace form makes its
-involution proper. The general Artinian proper-star criterion then gives semisimplicity.
-This does not assert the arbitrary-field quantum-integer criterion, nor does it construct or
-label Specht modules. Over `ℝ`, semisimplicity alone is not a claim of split semisimplicity.
+involution proper. The general Artinian proper-star criterion then gives semisimplicity. This does
+not assert the arbitrary-field quantum-integer criterion, nor does it construct or label Specht
+modules. Over $`\mathbb{R}`, semisimplicity alone is not a claim of split semisimplicity.
 
 ## References
 
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Chapter 3.
 -/
 

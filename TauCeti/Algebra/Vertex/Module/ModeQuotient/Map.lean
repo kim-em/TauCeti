@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Vertex.Module.ModeQuotient.Basic
 public import TauCeti.Algebra.Vertex.Module.Pullback
 
+set_option doc.verso true
+
 /-!
 # Vertex morphisms on the derivative mode quotient
 
@@ -16,15 +18,17 @@ coefficient of the finitely supported mode space therefore respects the derivati
 and induces a linear map on the canonical mode quotient. These maps preserve identity and
 composition, and intertwine pullback of every full weak-module action.
 
-The derivative and quotient descent follow the mode-space construction in Popov's Lean_VOA,
-`VOA/Modules/ZhuVermaAnArchVhat.lean` and its ModeData and RepMU companions, revision
-faedf8eb9e3fe275d3ac09e645aac694e496e965. The varying-vertex-algebra morphism is a derived
+The derivative and quotient descent follow the mode-space construction in Popov's Lean\_VOA,
+[VOA/Modules/ZhuVermaAnArchVhat.lean][ZhuVermaAnArchVhat] and its ModeData and RepMU companions,
+revision faedf8eb9e3fe275d3ac09e645aac694e496e965. The varying-vertex-algebra morphism is a derived
 extension using the native morphism's translation identity. Popov formalized the source;
 Leonardo Rastelli contributed the informal mathematics.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §3.2.
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §3.2.
+
+[ZhuVermaAnArchVhat]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Modules/ZhuVermaAnArchVhat.lean
 -/
 
 public section

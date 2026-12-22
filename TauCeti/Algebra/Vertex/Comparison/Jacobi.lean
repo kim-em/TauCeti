@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Vertex.Module.Hom
 public import TauCeti.Algebra.BigOperators.Finprod
 public import Mathlib.Data.Nat.Cast.SetInterval
 
+set_option doc.verso true
+
 /-!
 # Full exponent-indexed weak-module transport
 
@@ -22,16 +24,17 @@ We deeply thank Fedor K. Popov and Leonardo Rastelli for the original Lean VOA
 work and mathematical foundations. Their maintained source motivated this exact
 normalization and the complete object and morphism comparison.
 
-The vacuum, full Jacobi and all-mode morphism formulas are adapted from
-`WeakModule.vacuum_YM`, `WeakModule.jacobi` and `WeakModule.Hom` in
-[the maintained source](
-https://github.com/jcguu95/Lean_VOA/blob/72b113f91d/VOA/Maintained/Modules/Modules/WeakModule.lean).
+The vacuum, full Jacobi and all-mode morphism formulas are adapted from the weak-module
+vacuum axiom, Jacobi identity and morphism structure in
+[the maintained source][WeakModule].
 The abbreviated link identifies the pinned commit
-`72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1`.
+72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1.
 The native equivalences below are our comparison proofs. Integer binomial coefficients
-are cast into the coefficient ring, agreeing with the complex source by `Ring.map_choose`.
+are cast into the coefficient ring, agreeing with the complex source by {name}`Ring.map_choose`.
 
 Source work aided by Muse Spark and Codex.
+
+[WeakModule]: https://github.com/jcguu95/Lean_VOA/blob/72b113f91d/VOA/Maintained/Modules/Modules/WeakModule.lean
 -/
 
 public section

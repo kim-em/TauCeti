@@ -13,80 +13,89 @@ import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
 import TauCeti.Algebra.Algebra.Subalgebra.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Atomic tensor models of Markov traces on the type-A Hecke algebra
 
-Let `ι` be a finite linearly ordered alphabet whose letters are designated positive or negative
-by a predicate `pos`, and let `q : Rˣ`. Rescaling the signed checked R-matrix
-`TauCeti.signedCheckedR pos q` by `q⁻¹` gives operators on the word space `(Fin n → ι) →₀ R`
-satisfying the relations of the type-A Hecke algebra on `n` strands, in the convention
-`T * T = (q - q⁻¹) • T + 1`. This is the representation
-`TauCeti.TypeAHeckeAlgebra.signedChecked pos q`; in the generators `gᵢ = q • T i` it is
-`gᵢ ↦ signedCheckedR pos q i (i + 1)`.
+Let $`\iota` be a finite linearly ordered alphabet whose letters are designated positive or negative
+by a predicate $`\operatorname{pos}`, and let $`q : R^x`. Rescaling the signed checked R-matrix
+{name}`TauCeti.signedCheckedR` applied to $`\operatorname{pos}` and $`q` by $`q^{-1}` gives
+operators on the word space of finitely supported functions from $`\operatorname{Fin}(n) \to \iota`
+to $`R` satisfying the relations of the type-A Hecke algebra on $`n` strands, in the convention
+$`T \cdot T = (q - q^{-1}) \cdot T + 1`. This is the representation
+{forward}`TauCeti.TypeAHeckeAlgebra.signedChecked` applied to $`\operatorname{pos}` and $`q`; in the
+generators $`g_i = q \cdot T i` it is
+$`g_i \mapsto \operatorname{signedCheckedR}(\operatorname{pos}, q, i, i + 1)`.
 
-Given weights `p : ι → R`, the product density `TauCeti.productDensity p` multiplies a basis word
-by the product of the weights of its letters. It commutes with the representation, because the
-signed checked R-matrix only permutes the letters of a word. The *atomic trace*
-`TauCeti.TypeAHeckeAlgebra.atomicTrace pos q p n` is `x ↦ tr (ρ(x) * D)`, the trace of the action
-of `x` weighted by the density `D`. It is tracial, and adding an uncrossed last strand multiplies
-it by the total weight `∑ a, p a`.
+Given weights $`p : \iota \to R`, the product density {forward}`TauCeti.productDensity` of $`p`
+multiplies a basis word by the product of the weights of its letters. It commutes with the
+representation, because the signed checked R-matrix only permutes the letters of a word. The _atomic
+trace_ {forward}`TauCeti.TypeAHeckeAlgebra.atomicTrace` with parameters $`\operatorname{pos}`, $`q`,
+$`p`, $`n` is $`x \mapsto tr (\rho(x) \cdot D)`, the trace of the action of $`x` weighted by the
+density $`D`. It is tracial, and adding an uncrossed last strand multiplies it by the total weight
+$`\sum_a p(a)`.
 
-The Markov rule is a condition on the weights. In the diagonal coefficient of `ρ(x * T n)` at a
-word ending in the letters `b, c`, only the colour-preserving part of the last crossing survives,
-so the last letter `c` is summed against the *right slice* of the R-matrix at `b`,
+The Markov rule is a condition on the weights. In the diagonal coefficient of $`\rho(x \cdot T(n))`
+at a word ending in the letters $`b, c`, only the colour-preserving part of the last crossing
+survives, so the last letter $`c` is summed against the _right slice_ of the R-matrix at $`b`,
 
-`(if pos b then q ^ 2 else -1) * p b + (q ^ 2 - 1) * ∑ (c > b), p c`.
+$`(\text{if } \operatorname{pos}(b) \text{ then } q^2 \text{ else } -1) \cdot p(b) + (q^2 - 1) \cdot \sum_{c > b} p(c)`.
 
-When the weights sum to `1` and this slice equals `q * z` for every letter `b`, the atomic traces
-on all the finite Hecke algebras are the restrictions of the Ocneanu trace with parameter `z`
-(`TauCeti.TypeAHeckeAlgebra.atomicTrace_eq_ocneanuTrace`). For instance, `r + 1` positive letters
-with weights proportional to `1, Q, …, Q ^ r`, `Q = q ^ 2`, realize the parameter
-`z = q ^ (2 * r + 1) / [r + 1]_Q` (`TauCeti.TypeAHeckeAlgebra.atomicTrace_geometric_eq`); for a
-single letter this is the index character `z = q`. Dually, `r + 1` negative letters with weights
-proportional to `Q ^ r, …, Q, 1`, decreasing along the order of the alphabet, realize the parameter
-`z = -q⁻¹ / [r + 1]_Q` (`TauCeti.TypeAHeckeAlgebra.atomicTrace_negGeometric_eq`); for a single
-letter this is the sign character `z = -q⁻¹`.
+When the weights sum to $`1` and this slice equals $`q \cdot z` for every letter $`b`, the atomic
+traces on all the finite Hecke algebras are the restrictions of the Ocneanu trace with parameter
+$`z` ({forward}`TauCeti.TypeAHeckeAlgebra.atomicTrace_eq_ocneanuTrace`). For instance, $`r + 1`
+positive letters with weights proportional to $`1, Q, \ldots, Q^r`, $`Q = q^2`, realize the
+parameter $`z = q^{2 \cdot r + 1} / [r + 1]_Q`
+({forward}`TauCeti.TypeAHeckeAlgebra.atomicTrace_geometric_eq`); for a single letter this is the
+index character $`z = q`. Dually, $`r + 1` negative letters with weights proportional to
+$`Q^r, \ldots, Q, 1`, decreasing along the order of the alphabet, realize the parameter
+$`z = -q^{-1} / [r + 1]_Q` ({forward}`TauCeti.TypeAHeckeAlgebra.atomicTrace_negGeometric_eq`); for a
+single letter this is the sign character $`z = -q^{-1}`.
 
 Positivity is not considered: everything here is algebraic, over any commutative ring.
 
 ## Main definitions
 
-* `TauCeti.TypeAHeckeAlgebra.signedChecked`: the representation of the type-A Hecke algebra
+* {forward}`TauCeti.TypeAHeckeAlgebra.signedChecked`: the representation of the type-A Hecke algebra
   on the word space by the rescaled signed checked R-matrices.
-* `TauCeti.TypeAHeckeAlgebra.atomicTrace`: the weighted trace `x ↦ tr (ρ(x) * D)`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.atomicTrace`: the weighted trace
+  $`x \mapsto tr (\rho(x) \cdot D)`.
 
 ## Main results
 
-* `TauCeti.TypeAHeckeAlgebra.commute_productDensity_signedChecked`: the density commutes with
-  the representation.
-* `TauCeti.TypeAHeckeAlgebra.smul_signedChecked_single_eq_zero_of_apply_eq` and
-  `TauCeti.TypeAHeckeAlgebra.signedChecked_eq_zero_of_card_le`: an element absorbing the
+* {forward}`TauCeti.TypeAHeckeAlgebra.commute_productDensity_signedChecked`: the density commutes
+  with the representation.
+* {forward}`TauCeti.TypeAHeckeAlgebra.smul_signedChecked_single_eq_zero_of_apply_eq` and
+  {forward}`TauCeti.TypeAHeckeAlgebra.signedChecked_eq_zero_of_card_le`: an element absorbing the
   generators into a scalar kills the words with a repeated letter, hence acts by zero on short
   alphabets.
-* `TauCeti.TypeAHeckeAlgebra.signedChecked_comp_eq_of_forall_T`: a map of Hecke algebras and a
-  linear map of word spaces intertwining the representations on generators intertwine them
+* {forward}`TauCeti.TypeAHeckeAlgebra.signedChecked_comp_eq_of_forall_T`: a map of Hecke algebras
+  and a linear map of word spaces intertwining the representations on generators intertwine them
   everywhere.
-* `TauCeti.TypeAHeckeAlgebra.atomicTrace_mul_comm`, `TauCeti.TypeAHeckeAlgebra.atomicTrace_one`
-  and `TauCeti.TypeAHeckeAlgebra.atomicTrace_strandIncl`: the atomic trace is tracial, its value
-  at `1`, and its behaviour under adding a strand.
-* `TauCeti.TypeAHeckeAlgebra.atomicTrace_strandIncl_mul_T_last`: the Markov rule.
-* `TauCeti.TypeAHeckeAlgebra.atomicTrace_eq_ocneanuTrace`: **the atomic trace is the Ocneanu
-  trace.**
-* `TauCeti.TypeAHeckeAlgebra.atomicTrace_geometric_eq` and
-  `TauCeti.TypeAHeckeAlgebra.atomicTrace_negGeometric_eq`: the geometric models on positive and on
-  negative letters.
+* {forward}`TauCeti.TypeAHeckeAlgebra.atomicTrace_mul_comm`,
+  {forward}`TauCeti.TypeAHeckeAlgebra.atomicTrace_one` and
+  {forward}`TauCeti.TypeAHeckeAlgebra.atomicTrace_strandIncl`: the atomic trace is tracial, its
+  value at $`1`, and its behaviour under adding a strand.
+* {forward}`TauCeti.TypeAHeckeAlgebra.atomicTrace_strandIncl_mul_T_last`: the Markov rule.
+* {forward}`TauCeti.TypeAHeckeAlgebra.atomicTrace_eq_ocneanuTrace`: *the atomic trace is the Ocneanu
+  trace.*
+* {forward}`TauCeti.TypeAHeckeAlgebra.atomicTrace_geometric_eq` and
+  {forward}`TauCeti.TypeAHeckeAlgebra.atomicTrace_negGeometric_eq`: the geometric models on positive
+  and on negative letters.
 
 ## References
 
-* Yu. A. Neretin, *Some remarks on traces on the infinite-dimensional Iwahori–Hecke algebra*,
+* Yu. A. Neretin, _Some remarks on traces on the infinite-dimensional Iwahori–Hecke algebra_,
   arXiv:2101.02133, §§1.6–1.7 and §3.1, for the signed product model.
-* V. G. Turaev, *The Yang-Baxter equation and invariants of links*, Invent. Math. 92 (1988),
+* V. G. Turaev, _The Yang-Baxter equation and invariants of links_, Invent. Math. 92 (1988),
   527–553, for weighted traces of enhanced Yang-Baxter operators.
 
 The strand-inclusion and Markov computations follow the corresponding ones for the Jimbo
-representation in `TauCeti.KnotTheory.Jimbo.StrandInclusion` and
-`TauCeti.KnotTheory.Jimbo.Stabilization`.
+representation in {module -checked}`TauCeti.KnotTheory.Jimbo.StrandInclusion` and
+{module -checked}`TauCeti.KnotTheory.Jimbo.Stabilization`.
 -/
 
 public section
@@ -101,9 +110,9 @@ namespace TypeAHeckeAlgebra
 
 variable [LinearOrder ι] (pos : ι → Prop) [DecidablePred pos] (q : Rˣ)
 
-/-- The representation of the type-A Hecke algebra on `n` strands on the word space
-`(Fin n → ι) →₀ R` in which the generator `T i` acts by `q⁻¹` times the signed checked R-matrix on
-the strands `i` and `i + 1`. -/
+/-- The representation of the type-A Hecke algebra on {lean}`n` strands on the word space
+{lean}`(Fin n → ι) →₀ R` in which the generator {name}`T` $`i` acts by $`q^{-1}` times the signed
+checked R-matrix on the strands $`i` and $`i + 1`. -/
 noncomputable def signedChecked : TypeAHeckeAlgebra R q n →ₐ[R] Module.End R ((Fin n → ι) →₀ R) :=
   lift (fun i ↦ ((q⁻¹ : Rˣ) : R) •
       signedCheckedR pos (q : R) (BraidGroup.strand i) (BraidGroup.strandSucc i))
@@ -120,8 +129,8 @@ noncomputable def signedChecked : TypeAHeckeAlgebra R q n →ₐ[R] Module.End R
       rw [smul_mul_smul_comm, smul_mul_smul_comm, signedCheckedR_mul_comm pos (q : R)
         (BraidGroup.nodup_strand_strandSucc_strand_strandSucc (.inl h))])
 
-/-- In the signed checked representation, the generator `T i` acts by `q⁻¹` times the signed
-checked R-matrix on the strands `i` and `i + 1`. -/
+/-- In the signed checked representation, the generator {name}`T` $`i` acts by $`q^{-1}` times the
+signed checked R-matrix on the strands {lean}`i` and $`i + 1`. -/
 @[simp]
 theorem signedChecked_T (i : Fin (n - 1)) :
     signedChecked pos q (T q i) =
@@ -134,7 +143,7 @@ section
 variable {q : Rˣ}
 
 /-- In the signed checked representation, a generator acts on a word with equal letters at its
-two strands by `q` if the letter is positive and by `-q⁻¹` if it is negative. -/
+two strands by {lean}`q` if the letter is positive and by $`-q^{-1}` if it is negative. -/
 theorem signedChecked_T_single_of_eq {i : Fin (n - 1)} {w : Fin n → ι}
     (h : w (BraidGroup.strand i) = w (BraidGroup.strandSucc i)) :
     signedChecked pos q (T q i) (single w 1) =
@@ -146,7 +155,7 @@ theorem signedChecked_T_single_of_eq {i : Fin (n - 1)} {w : Fin n → ι}
   · rw [mul_neg_one]
 
 /-- In the signed checked representation, a generator acts on a word with distinct letters at its
-two strands by exchanging them, with a sign, up to a diagonal term `q - q⁻¹` present when the
+two strands by exchanging them, with a sign, up to a diagonal term $`q - q^{-1}` present when the
 letters increase. -/
 theorem signedChecked_T_single_of_ne {i : Fin (n - 1)} {w : Fin n → ι}
     (h : w (BraidGroup.strand i) ≠ w (BraidGroup.strandSucc i)) :
@@ -162,8 +171,8 @@ theorem signedChecked_T_single_of_ne {i : Fin (n - 1)} {w : Fin n → ι}
     linear_combination (q : R) * hq
   · rw [smul_neg, smul_smul, hq, one_smul, zero_smul, zero_sub]
 
-/-- An element absorbing a generator into the scalar `a` acts on a word with equal letters `b`
-at the two strands of the generator by a multiple killed by `a - q` or `a + q⁻¹`. -/
+/-- An element absorbing a generator into the scalar {lean}`a` acts on a word with equal letters
+$`b` at the two strands of the generator by a multiple killed by $`a - q` or $`a + q^{-1}`. -/
 private theorem smul_signedChecked_single_eq_zero_of_eq {x : TypeAHeckeAlgebra R q n} {a : R}
     {i : Fin (n - 1)} (hx : x * T q i = a • x) {w : Fin n → ι}
     (h : w (BraidGroup.strand i) = w (BraidGroup.strandSucc i)) :
@@ -174,8 +183,8 @@ private theorem smul_signedChecked_single_eq_zero_of_eq {x : TypeAHeckeAlgebra R
     LinearMap.smul_apply] at e
   rw [sub_smul, ← e, sub_self]
 
-/-- If an element absorbs a generator into the scalar `a`, then on a word with distinct letters
-at the two strands of the generator its action is a multiple of its action on the exchanged
+/-- If an element absorbs a generator into the scalar {lean}`a`, then on a word with distinct
+letters at the two strands of the generator its action is a multiple of its action on the exchanged
 word. -/
 private theorem exists_signedChecked_single_eq_smul {x : TypeAHeckeAlgebra R q n} {a : R}
     {i : Fin (n - 1)} (hx : x * T q i = a • x) {w : Fin n → ι}
@@ -190,10 +199,10 @@ private theorem exists_signedChecked_single_eq_smul {x : TypeAHeckeAlgebra R q n
     else 0) - a, ?_⟩
   rw [sub_smul, ← e, sub_sub_cancel]
 
-/-- **Repeated letters are killed by an absorbing element.** If `x * T_l = a • x` for every
-generator `T_l` between the strands `i < j`, then `x` sends a word with the same letter `b` at
-`i` and at `j` to a vector killed by `a - q` if `b` is positive and by `a + q⁻¹` if `b` is
-negative. -/
+/-- *Repeated letters are killed by an absorbing element.* If $`x \cdot T_l = a \cdot x` for every
+generator $`T_l` between the strands $`i < j`, then {lean}`x` sends a word with the same letter $`b`
+at {lean}`i` and at {lean}`j` to a vector killed by $`a - q` if $`b` is positive and by
+$`a + q^{-1}` if $`b` is negative. -/
 theorem smul_signedChecked_single_eq_zero_of_apply_eq {x : TypeAHeckeAlgebra R q n} {a : R}
     {i j : Fin n} (hij : i < j)
     (hx : ∀ l : Fin (n - 1), i ≤ BraidGroup.strand l → BraidGroup.strandSucc l ≤ j →
@@ -243,10 +252,10 @@ theorem smul_signedChecked_single_eq_zero_of_apply_eq {x : TypeAHeckeAlgebra R q
       rw [hww] at hc
       rw [hc, smul_comm, key, smul_zero]
 
-/-- **Absorbing elements vanish on short alphabets.** If `x * T_l = a • x` for the first `m`
-generators, `m < n`, and `a` differs from the eigenvalue `q` or `-q⁻¹` of every letter by a
-nonzerodivisor, then `x` acts by zero on the words in at most `m` letters: every word has a
-repeated letter among its first `m + 1` positions. -/
+/-- *Absorbing elements vanish on short alphabets.* If $`x \cdot T_l = a \cdot x` for the first
+{lean}`m` generators, $`m < n`, and {lean}`a` differs from the eigenvalue {lean}`q` or $`-q^{-1}` of
+every letter by a nonzerodivisor, then {lean}`x` acts by zero on the words in at most {lean}`m`
+letters: every word has a repeated letter among its first $`m + 1` positions. -/
 theorem signedChecked_eq_zero_of_card_le [Fintype ι] {x : TypeAHeckeAlgebra R q n} {a : R}
     {m : ℕ} (hm : m < n) (hι : Fintype.card ι ≤ m)
     (hx : ∀ l : Fin (n - 1), (l : ℕ) < m → x * T q l = a • x)
@@ -346,8 +355,9 @@ theorem signedChecked_strandIncl_single_snoc_apply_snoc (x : TypeAHeckeAlgebra R
     apply had
     simpa using congrArg (fun z : Fin (n + 1) → ι ↦ z (Fin.last n)) hv
 
-/-- In the diagonal coefficient of `x * T n`, at a word ending in the letters `w (Fin.last n)` and
-`c`, only the colour-preserving part of the last crossing survives. -/
+/-- In the diagonal coefficient of $`x \cdot T(n)`, at a word ending in the letters
+{lean}`w (Fin.last n)` and {lean}`c`, only the colour-preserving part of the last crossing survives.
+-/
 private theorem signedChecked_strandIncl_mul_T_last_single_snoc_apply
     (x : TypeAHeckeAlgebra R q (n + 1)) (w : Fin (n + 1) → ι) (c : ι) :
     signedChecked pos q (strandIncl R q (n + 1) x * T q (Fin.last n))
@@ -381,8 +391,9 @@ section Trace
 
 variable (p : ι → R)
 
-/-- The atomic trace `x ↦ tr (ρ(x) * D)` on the Hecke algebra on `n` strands, where `ρ` is the
-signed checked representation and `D` is the product density of the weights `p`. -/
+/-- The atomic trace $`x \mapsto tr (\rho(x) \cdot D)` on the Hecke algebra on {lean}`n` strands,
+where $`\rho` is the signed checked representation and $`D` is the product density of the weights
+{lean}`p`. -/
 noncomputable def atomicTrace (n : ℕ) : TypeAHeckeAlgebra R q n →ₗ[R] R :=
   LinearMap.trace R ((Fin n → ι) →₀ R) ∘ₗ LinearMap.mulRight R (productDensity p) ∘ₗ
     (signedChecked pos q).toLinearMap
@@ -413,7 +424,7 @@ theorem atomicTrace_eq_sum (x : TypeAHeckeAlgebra R q n) :
     Finsupp.coe_basisSingleOne, productDensity_single_one, map_smul]
   simp [mul_comm]
 
-/-- The atomic trace of `1` is the `n`-th power of the total weight. -/
+/-- The atomic trace of $`1` is the {lean}`n`-th power of the total weight. -/
 @[simp]
 theorem atomicTrace_one : atomicTrace pos q p n 1 = (∑ a, p a) ^ n := by
   classical
@@ -454,10 +465,10 @@ private theorem sum_slice (b : ι) :
   simp only [h, Finset.sum_add_distrib, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte,
     Finset.mul_sum, Finset.sum_filter, mul_ite, mul_zero]
 
-/-- **The Markov rule for the atomic trace.** If the right slice
-`(if pos b then q ^ 2 else -1) * p b + (q ^ 2 - 1) * ∑ (c > b), p c` equals `q * z` for every
-letter `b`, then multiplying by the generator `T n` that adds the new last strand multiplies the
-atomic trace by `z`. -/
+/-- *The Markov rule for the atomic trace.* If the right slice
+$`(\text{if } \operatorname{pos}(b) \text{ then } q^2 \text{ else } -1) \cdot p(b) + (q^2 - 1) \cdot \sum_{c > b} p(c)`
+equals $`q \cdot z` for every letter $`b`, then multiplying by the generator {name}`T` $`n` that
+adds the new last strand multiplies the atomic trace by {lean}`z`. -/
 theorem atomicTrace_strandIncl_mul_T_last {z : R}
     (hz : ∀ b, (if pos b then (q : R) ^ 2 else -1) * p b +
       ((q : R) ^ 2 - 1) * ∑ c with b < c, p c = q * z) (x : TypeAHeckeAlgebra R q (n + 1)) :
@@ -481,10 +492,11 @@ theorem atomicTrace_strandIncl_mul_T_last {z : R}
         rw [hs]
         linear_combination (z * signedChecked pos q x (single w 1) w * ∏ i, p (w i)) * hq
 
-/-- **The atomic trace is the Ocneanu trace.** If the weights sum to `1` and the right slice
-`(if pos b then q ^ 2 else -1) * p b + (q ^ 2 - 1) * ∑ (c > b), p c` equals `q * z` for every
-letter `b`, then on the Hecke algebra on any number of strands the atomic trace is the Ocneanu
-trace with parameter `z`, along the embedding into the infinite type-A Hecke algebra. -/
+/-- *The atomic trace is the Ocneanu trace.* If the weights sum to $`1` and the right slice
+$`(\text{if } \operatorname{pos}(b) \text{ then } q^2 \text{ else } -1) \cdot p(b) + (q^2 - 1) \cdot \sum_{c > b} p(c)`
+equals $`q \cdot z` for every letter $`b`, then on the Hecke algebra on any number of strands the
+atomic trace is the Ocneanu trace with parameter {lean}`z`, along the embedding into the infinite
+type-A Hecke algebra. -/
 theorem atomicTrace_eq_ocneanuTrace {z : R} (hp : ∑ a, p a = 1)
     (hz : ∀ b, (if pos b then (q : R) ^ 2 else -1) * p b +
       ((q : R) ^ 2 - 1) * ∑ c with b < c, p c = q * z) (x : TypeAHeckeAlgebra R q n) :
@@ -496,9 +508,9 @@ theorem atomicTrace_eq_ocneanuTrace {z : R} (hp : ∑ a, p a = 1)
 
 end Trace
 
-/-- **A geometric atomic model.** On `r + 1` positive letters with weights `c * Q ^ a`,
-`Q = q ^ 2`, normalized by `c * [r + 1]_Q = 1`, the atomic trace is the Ocneanu trace with
-parameter `z = c * q ^ (2 * r + 1)`. -/
+/-- *A geometric atomic model.* On $`r + 1` positive letters with weights $`c \cdot Q^a`,
+$`Q = q^2`, normalized by $`c \cdot [r + 1]_Q = 1`, the atomic trace is the Ocneanu trace with
+parameter $`z = c \cdot q^{2 \cdot r + 1}`. -/
 theorem atomicTrace_geometric_eq {r : ℕ} {c : R}
     (hc : c * ∑ a ∈ Finset.range (r + 1), ((q : R) ^ 2) ^ a = 1)
     (x : TypeAHeckeAlgebra R q n) :
@@ -524,10 +536,10 @@ theorem atomicTrace_geometric_eq {r : ℕ} {c : R}
     simp only [↓reduceIte, hI]
     linear_combination c * hg
 
-/-- **A negative geometric atomic model.** On `r + 1` negative letters with weights
-`c * Q ^ (r - a)`, `Q = q ^ 2`, normalized by `c * [r + 1]_Q = 1`, the atomic trace is the
-Ocneanu trace with parameter `z = -(c * q⁻¹)`. For a single letter this is the sign character
-`z = -q⁻¹`. -/
+/-- *A negative geometric atomic model.* On $`r + 1` negative letters with weights
+$`c \cdot Q^{r - a}`, $`Q = q^2`, normalized by $`c \cdot [r + 1]_Q = 1`, the atomic trace is the
+Ocneanu trace with parameter $`z = -(c \cdot q^{-1})`. For a single letter this is the sign
+character $`z = -q^{-1}`. -/
 theorem atomicTrace_negGeometric_eq {r : ℕ} {c : R}
     (hc : c * ∑ a ∈ Finset.range (r + 1), ((q : R) ^ 2) ^ a = 1)
     (x : TypeAHeckeAlgebra R q n) :

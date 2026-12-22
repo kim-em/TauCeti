@@ -8,47 +8,63 @@ module
 public import Mathlib.Data.Finset.Sort
 public import TauCeti.Algebra.TemperleyLieb.Basic
 import Mathlib.Data.List.Intervals
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jones normal form for Temperley–Lieb algebras
 
-Every element of the Temperley–Lieb algebra `TemperleyLieb R δ n` over a commutative semiring `R`
-is an `R`-linear combination of **Jones reduced words**: products
-`(e i₁ * e (i₁ - 1) * ⋯ * e j₁) * ⋯ * (e iᵣ * e (iᵣ - 1) * ⋯ * e jᵣ)`
-of decreasing generator blocks whose starting indices `i₁ < ⋯ < iᵣ` and ending indices
-`j₁ < ⋯ < jᵣ` are both strictly increasing, with `jₛ ≤ iₛ` in every block.
+Every element of the Temperley–Lieb algebra $`\operatorname{TemperleyLieb}(R, \delta, n)` over a
+commutative semiring $`R` is an $`R`-linear combination of *Jones reduced words*: products
+$`(e(i_1) \cdot e(i_1 - 1) \cdot \cdots \cdot e(j_1)) \cdot \cdots \cdot (e(i_r) \cdot e(i_r - 1) \cdot \cdots \cdot e(j_r))`
+of decreasing generator blocks whose starting indices $`i_1 < \cdots < i_r` and ending indices
+$`j_1 < \cdots < j_r` are both strictly increasing, with $`j_s \le i_s` in every block.
 
-This file develops decreasing generator blocks (`descBlockList`, `descBlock`) and Jones reduced
-words (`JonesWord`) directly from the three defining relations of `TemperleyLieb R δ n` — without
-diagram bases, cell modules, or Gram determinants — and proves that every product of generators
-reduces to a scalar multiple of a reduced word of no greater length, so the reduced words span
-`TemperleyLieb R δ n` as an `R`-module. Catalan enumeration of `JonesWord n`, module finiteness,
-the Catalan rank/`finrank` upper bounds, and the Orzech faithfulness criterion are developed on top
-of this file in `TauCeti.Algebra.TemperleyLieb.Dimension`.
+This file develops decreasing generator blocks
+({forward (full := TauCeti.TemperleyLieb.descBlockList)}`descBlockList`,
+{forward (full := TauCeti.TemperleyLieb.descBlock)}`descBlock`) and Jones reduced words
+({forward (full := TauCeti.TemperleyLieb.JonesWord)}`JonesWord`) directly from the three defining
+relations of $`\operatorname{TemperleyLieb}(R, \delta, n)` — without diagram bases, cell modules, or
+Gram determinants — and proves that every product of generators reduces to a scalar multiple of a
+reduced word of no greater length, so the reduced words span
+$`\operatorname{TemperleyLieb}(R, \delta, n)` as an $`R`-module. Catalan enumeration of
+{forward_lean (ns := TauCeti.TemperleyLieb.instDecidableEqJonesWord)}`JonesWord n`, module
+finiteness, the Catalan rank/{name (full := Module.finrank)}`finrank` upper bounds, and the Orzech
+faithfulness criterion are developed on top of this file in
+{module -checked}`TauCeti.Algebra.TemperleyLieb.Dimension`.
 
 ## Main definitions
 
-* `TauCeti.TemperleyLieb.descBlockList`: the decreasing list of indices from `i` to `j` in `Fin m`.
-* `TauCeti.TemperleyLieb.descBlock`: the decreasing generator product `e δ i * ⋯ * e δ j`.
-* `TauCeti.TemperleyLieb.JonesWord`: Jones reduced words on `n` strands.
-* `TauCeti.TemperleyLieb.JonesWord.eval`: evaluation of a reduced word in `TemperleyLieb R δ n`.
-* `TauCeti.TemperleyLieb.JonesWord.wordLength`: total number of generators in a reduced word.
-* `TauCeti.TemperleyLieb.JonesWord.castSucc`: inclusion of reduced words along `strandIncl`.
-* `TauCeti.TemperleyLieb.JonesWord.equivFinsetPair`: equivalence between `JonesWord n` and pairs of
-  equal-sized subsets of `Fin (n - 1)` satisfying `jₛ ≤ iₛ` on sorted elements.
+* {forward}`TauCeti.TemperleyLieb.descBlockList`: the decreasing list of indices from $`i` to $`j`
+  in {forward_lean}`Fin m`.
+* {forward}`TauCeti.TemperleyLieb.descBlock`: the decreasing generator product
+  $`e(\delta, i) \cdot \cdots \cdot e(\delta, j)`.
+* {forward}`TauCeti.TemperleyLieb.JonesWord`: Jones reduced words on $`n` strands.
+* {forward}`TauCeti.TemperleyLieb.JonesWord.eval`: evaluation of a reduced word in
+  $`\operatorname{TemperleyLieb}(R, \delta, n)`.
+* {forward}`TauCeti.TemperleyLieb.JonesWord.wordLength`: total number of generators in a reduced
+  word.
+* {forward}`TauCeti.TemperleyLieb.JonesWord.castSucc`: inclusion of reduced words along
+  {name (full := TauCeti.TemperleyLieb.strandIncl)}`strandIncl`.
+* {forward}`TauCeti.TemperleyLieb.JonesWord.equivFinsetPair`: equivalence between
+  {forward_lean (ns := TauCeti.TemperleyLieb.instDecidableEqJonesWord)}`JonesWord n` and pairs of
+  equal-sized subsets of {forward_lean}`Fin (n - 1)` satisfying $`j_s \le i_s` on sorted elements.
 
 ## Main results
 
-* `TauCeti.TemperleyLieb.exists_prod_map_e_eq_pow_smul_eval`: every generator product reduces to
-  `δ ^ m • w.eval δ` with `w.wordLength ≤ l.length`.
-* `TauCeti.TemperleyLieb.span_range_jonesWord_eval`: reduced words span `TemperleyLieb R δ n`.
+* {forward}`TauCeti.TemperleyLieb.exists_prod_map_e_eq_pow_smul_eval`: every generator product
+  reduces to $`\delta^m \cdot \operatorname{eval}_\delta(w)` with
+  {forward_lean (ns := TauCeti.TemperleyLieb)}`(w : JonesWord n).wordLength ≤ (l : List (Fin (n - 1))).length`.
+* {forward}`TauCeti.TemperleyLieb.span_range_jonesWord_eval`: reduced words span
+  $`\operatorname{TemperleyLieb}(R, \delta, n)`.
 
 ## References
 
-* V. F. R. Jones, *Index for subfactors*, Invent. Math. 72 (1983), 1–25, §4.
-* F. M. Goodman, P. de la Harpe and V. F. R. Jones, *Coxeter graphs and towers of algebras*,
+* V. F. R. Jones, _Index for subfactors_, Invent. Math. 72 (1983), 1–25, §4.
+* F. M. Goodman, P. de la Harpe and V. F. R. Jones, _Coxeter graphs and towers of algebras_,
   MSRI Publications 14, Springer, 1989, §2.8.
-* D. Penneys, *Unitary Quantum Symmetries Lite*, Part I, Chapter 4, Exercises 4.1.2–4.1.3.
+* D. Penneys, _Unitary Quantum Symmetries Lite_, Part I, Chapter 4, Exercises 4.1.2–4.1.3.
 -/
 
 public section
@@ -61,7 +77,8 @@ section List
 
 variable {m : ℕ}
 
-/-- The decreasing list of indices `[i, i - 1, …, j]` in `Fin m`, which is empty when `i < j`. -/
+/-- The decreasing list of indices $`[i, i - 1, \ldots, j]` in {lean}`Fin m`, which is empty when
+$`i < j`. -/
 def descBlockList (i j : Fin m) : List (Fin m) :=
   (List.Ico j.val (i.val + 1)).reverse.pmap Fin.mk fun _ hm ↦
     (List.Ico.mem.1 (List.mem_reverse.1 hm)).2.trans_le i.isLt
@@ -71,23 +88,23 @@ def descBlockList (i j : Fin m) : List (Fin m) :=
 theorem descBlockList_self (i : Fin m) : descBlockList i i = [i] := by
   simp [descBlockList]
 
-/-- When `i < j`, the decreasing block list from `i` down to `j` is empty. -/
+/-- When $`i < j`, the decreasing block list from {lean}`i` down to {lean}`j` is empty. -/
 theorem descBlockList_of_lt {i j : Fin m} (h : i < j) : descBlockList i j = [] := by
   simp [descBlockList, List.Ico.eq_nil_of_le (show i.val + 1 ≤ j.val by omega)]
 
-/-- Length of `descBlockList i j`. -/
+/-- Length of {lean}`descBlockList i j`. -/
 @[simp]
 theorem length_descBlockList (i j : Fin m) :
     (descBlockList i j).length = i.val + 1 - j.val := by
   simp [descBlockList]
 
-/-- `descBlockList i j` is empty if and only if `i < j`. -/
+/-- {lean}`descBlockList i j` is empty if and only if $`i < j`. -/
 @[simp]
 theorem descBlockList_eq_nil_iff {i j : Fin m} : descBlockList i j = [] ↔ i < j := by
   rw [← List.length_eq_zero_iff, length_descBlockList]
   omega
 
-/-- Membership in `descBlockList i j`: the indices `x` with `j ≤ x ≤ i`. -/
+/-- Membership in {lean}`descBlockList i j`: the indices {lean}`x` with $`j \le x \le i`. -/
 @[simp]
 theorem mem_descBlockList {i j x : Fin m} :
     x ∈ descBlockList i j ↔ j ≤ x ∧ x ≤ i := by
@@ -108,20 +125,21 @@ theorem descBlockList_append_descBlockList_of_succ_eq {i a b j : Fin m}
     rw [← hab, List.Ico.append_consecutive (by omega) (by omega)]
   simp [descBlockList, List.map_pmap, h]
 
-/-- Extending a nonempty decreasing block list on the left by the successor of `i`. -/
+/-- Extending a nonempty decreasing block list on the left by the successor of {lean}`i`. -/
 theorem cons_descBlockList_of_succ_eq {k i j : Fin m} (hji : j ≤ i) (hik : i.val + 1 = k.val) :
     k :: descBlockList i j = descBlockList k j := by
   simpa using descBlockList_append_descBlockList_of_succ_eq (i := k) (j := j) (hab := hik)
     (Fin.le_def.2 (by omega)) (Fin.le_def.2 (by omega))
 
-/-- Extending a nonempty decreasing block list on the right by the predecessor of `j`. -/
+/-- Extending a nonempty decreasing block list on the right by the predecessor of {lean}`j`. -/
 theorem descBlockList_append_singleton_of_succ_eq {i j k : Fin m} (hji : j ≤ i)
     (hkj : k.val + 1 = j.val) :
     descBlockList i j ++ [k] = descBlockList i k := by
   simpa using descBlockList_append_descBlockList_of_succ_eq (i := i) (j := k) (hab := hkj)
     (Fin.le_def.2 (by omega)) (Fin.le_def.2 (by omega))
 
-/-- The last index of a nonempty decreasing block list `descBlockList i j` (`j ≤ i`) is `j`. -/
+/-- The last index of a nonempty decreasing block list {lean}`descBlockList i j` ($`j \le i`) is
+{lean}`j`. -/
 @[simp]
 theorem getLast_descBlockList {i j : Fin m} (h : descBlockList i j ≠ []) :
     (descBlockList i j).getLast h = j := by
@@ -133,7 +151,8 @@ theorem getLast_descBlockList {i j : Fin m} (h : descBlockList i j ≠ []) :
       descBlockList_append_singleton_of_succ_eq (Nat.succ_le_of_lt hlt) rfl
     simp [← hsplit]
 
-/-- Mapping `descBlockList` along `Fin.castSucc` produces `descBlockList` on `Fin (m + 1)`. -/
+/-- Mapping {name}`descBlockList` along {name}`Fin.castSucc` produces {name}`descBlockList` on
+{lean}`Fin (m + 1)`. -/
 @[simp]
 theorem map_castSucc_descBlockList (i j : Fin m) :
     (descBlockList i j).map Fin.castSucc = descBlockList i.castSucc j.castSucc := by
@@ -144,12 +163,13 @@ end List
 
 variable {R : Type*} [CommSemiring R] {n : ℕ}
 
-/-- The decreasing generator block `e δ i * e δ (i - 1) * ⋯ * e δ j` in `TemperleyLieb R δ n`,
-equal to `1` when `i < j`. -/
+/-- The decreasing generator block
+$`e(\delta, i) \cdot e(\delta, i - 1) \cdot \cdots \cdot e(\delta, j)` in
+{lean}`TemperleyLieb R δ n`, equal to $`1` when $`i < j`. -/
 def descBlock (δ : R) (i j : Fin (n - 1)) : TemperleyLieb R δ n :=
   ((descBlockList i j).map (e δ)).prod
 
-/-- `descBlock δ i j` is the product of `e δ` along `descBlockList i j`. -/
+/-- {lean}`descBlock δ i j` is the product of {lean}`e δ` along {lean}`descBlockList i j`. -/
 theorem descBlock_def (δ : R) (i j : Fin (n - 1)) :
     descBlock δ i j = ((descBlockList i j).map (e δ)).prod := (rfl)
 
@@ -158,18 +178,20 @@ theorem descBlock_def (δ : R) (i j : Fin (n - 1)) :
 theorem descBlock_self (δ : R) (i : Fin (n - 1)) : descBlock δ i i = e δ i := by
   simp [descBlock_def]
 
-/-- When `i < j`, `descBlock δ i j = 1`. -/
+/-- When $`i < j`, {lean}`descBlock δ i j = 1`. -/
 theorem descBlock_of_lt (δ : R) {i j : Fin (n - 1)} (h : i < j) : descBlock δ i j = 1 := by
   simp [descBlock_def, descBlockList_of_lt h]
 
-/-- Left multiplication by `e δ k` extends `descBlock δ i j` when `j ≤ i` and `i + 1 = k`. -/
+/-- Left multiplication by {lean}`e δ k` extends {lean}`descBlock δ i j` when $`j \le i` and
+$`i + 1 = k`. -/
 theorem e_mul_descBlock_of_succ_eq (δ : R) {k i j : Fin (n - 1)} (hji : j ≤ i)
     (hik : i.val + 1 = k.val) :
     e δ k * descBlock δ i j = descBlock δ k j := by
   rw [descBlock_def, descBlock_def, ← cons_descBlockList_of_succ_eq hji hik, List.map_cons,
     List.prod_cons]
 
-/-- Right multiplication by `e δ k` extends `descBlock δ i j` when `j ≤ i` and `k + 1 = j`. -/
+/-- Right multiplication by {lean}`e δ k` extends {lean}`descBlock δ i j` when $`j \le i` and
+$`k + 1 = j`. -/
 theorem descBlock_mul_e_of_succ_eq (δ : R) {i j k : Fin (n - 1)} (hji : j ≤ i)
     (hkj : k.val + 1 = j.val) :
     descBlock δ i j * e δ k = descBlock δ i k := by
@@ -177,8 +199,8 @@ theorem descBlock_mul_e_of_succ_eq (δ : R) {i j k : Fin (n - 1)} (hji : j ≤ i
     List.map_append, List.prod_append]
   simp
 
-/-- A generator `e δ k` commutes with `descBlock δ i j` when `k` is at distance at least `2` from
-every index in `[j, i]`. -/
+/-- A generator {lean}`e δ k` commutes with {lean}`descBlock δ i j` when {lean}`k` is at distance at
+least $`2` from every index in $`[j, i]`. -/
 theorem commute_descBlock_e (δ : R) {i j k : Fin (n - 1)}
     (h : k.val + 2 ≤ j.val ∨ i.val + 2 ≤ k.val) :
     Commute (descBlock δ i j) (e δ k) := by
@@ -193,20 +215,21 @@ private theorem descBlock_eq_prod_dropLast_mul_e (δ : R) {i j : Fin (n - 1)} (h
   rw [descBlock_def, ← List.dropLast_append_getLast hne, getLast_descBlockList hne]
   simp
 
-/-- Right multiplication of `descBlock δ i j` (`j ≤ i`) by its bottom generator `e δ j` absorbs via
-`e j * e j = δ • e j`. -/
+/-- Right multiplication of {lean}`descBlock δ i j` ($`j \le i`) by its bottom generator
+{lean}`e δ j` absorbs via $`e(j) \cdot e(j) = \delta \cdot e(j)`. -/
 theorem descBlock_mul_e_self (δ : R) {i j : Fin (n - 1)} (hji : j ≤ i) :
     descBlock δ i j * e δ j = δ • descBlock δ i j := by
   rw [descBlock_eq_prod_dropLast_mul_e δ hji, mul_assoc, e_mul_self, mul_smul_comm]
 
-/-- The augmentation kills every nonempty decreasing generator block (`j ≤ i`). -/
+/-- The augmentation kills every nonempty decreasing generator block ($`j \le i`). -/
 @[simp]
 theorem aug_descBlock_of_le (δ : R) {i j : Fin (n - 1)} (hji : j ≤ i) :
     aug (descBlock δ i j) = 0 := by
   rw [descBlock_eq_prod_dropLast_mul_e δ hji]
   simp
 
-/-- Strand inclusion sends a decreasing block to the decreasing block with `castSucc` endpoints. -/
+/-- Strand inclusion sends a decreasing block to the decreasing block with
+{forward (full := TauCeti.TemperleyLieb.JonesWord.castSucc)}`castSucc` endpoints. -/
 @[simp]
 theorem strandIncl_descBlock {m : ℕ} (δ : R) (i j : Fin m) :
     strandIncl (descBlock (R := R) (n := m + 1) δ i j) =
@@ -216,9 +239,10 @@ theorem strandIncl_descBlock {m : ℕ} (δ : R) (i j : Fin m) :
   congr 1
   exact List.map_congr_left fun x _ ↦ strandIncl_e x
 
-/-- Internal zigzag absorption: when `j < k ≤ i`, multiplying `descBlock δ i j` on the right by
-`e δ k` commutes `e δ k` past `e (k - 2) * ⋯ * e j` and straightens `e k * e (k - 1) * e k = e k`,
-yielding a generator product with two fewer generators. -/
+/-- Internal zigzag absorption: when $`j < k \le i`, multiplying {lean}`descBlock δ i j` on the
+right by {lean}`e δ k` commutes {lean}`e δ k` past $`e(k - 2) \cdot \cdots \cdot e(j)` and
+straightens $`e(k) \cdot e(k - 1) \cdot e(k) = e(k)`, yielding a generator product with two fewer
+generators. -/
 private theorem exists_list_descBlock_mul_e_of_lt_of_le (δ : R) {i j k : Fin (n - 1)}
     (hjk : j < k) (hki : k ≤ i) :
     ∃ t : List (Fin (n - 1)),
@@ -251,10 +275,10 @@ private theorem exists_list_descBlock_mul_e_of_lt_of_le (δ : R) {i j k : Fin (n
       rw [List.map_append, List.prod_append, ← descBlock_def, ← descBlock_def, hblock,
         mul_assoc, hcomm, ← mul_assoc, hstraight]
 
-/-- Boundary zigzag absorption across two consecutive blocks: when the first block ends at `k` and
-the second ends at `j₂ = k + 1`, right multiplication by `e δ k` commutes the first block's bottom
-`e δ k` across `e i₂ * ⋯ * e (k + 2)` and straightens `e k * e (k + 1) * e k = e k`, dropping two
-generators. -/
+/-- Boundary zigzag absorption across two consecutive blocks: when the first block ends at {lean}`k`
+and the second ends at $`j_2 = k + 1`, right multiplication by {lean}`e δ k` commutes the first
+block's bottom {lean}`e δ k` across $`e(i_2) \cdot \cdots \cdot e(k + 2)` and straightens
+$`e(k) \cdot e(k + 1) \cdot e(k) = e(k)`, dropping two generators. -/
 private theorem exists_list_descBlock_mul_descBlock_mul_e (δ : R) {i₁ i₂ j₂ k : Fin (n - 1)}
     (hk₁ : k ≤ i₁) (hkj : k.val + 1 = j₂.val) (hj₂ : j₂ ≤ i₂) :
     ∃ t : List (Fin (n - 1)),
@@ -289,15 +313,16 @@ end DescBlock
 
 /-! ### Jones reduced words -/
 
-/-- A **Jones reduced word** on `n` strands, encoding a normal-form monomial
-`(e i₁ * ⋯ * e j₁) * ⋯ * (e iᵣ * ⋯ * e jᵣ)` by the list of `(start, finish)` index pairs of its
-decreasing generator blocks: each block has `jₛ ≤ iₛ`, and both the starting indices `iₛ` and the
-ending indices `jₛ` are strictly increasing. -/
+/-- A *Jones reduced word* on {lean}`n` strands, encoding a normal-form monomial
+$`(e(i_1) \cdot \cdots \cdot e(j_1)) \cdot \cdots \cdot (e(i_r) \cdot \cdots \cdot e(j_r))` by the
+list of $`(\text{start}, \text{finish})` index pairs of its decreasing generator blocks: each block
+has $`j_s \le i_s`, and both the starting indices $`i_s` and the ending indices $`j_s` are strictly
+increasing. -/
 @[ext]
 structure JonesWord (n : ℕ) where
-  /-- The `(start, finish)` generator-index pairs of the decreasing blocks. -/
+  /-- The $`(\text{start}, \text{finish})` generator-index pairs of the decreasing blocks. -/
   blocks : List (Fin (n - 1) × Fin (n - 1))
-  /-- In every block `(i, j)`, the ending index `j` does not exceed the starting index `i`. -/
+  /-- In every block $`(i, j)`, the ending index $`j` does not exceed the starting index $`i`. -/
   snd_le_fst : ∀ p ∈ blocks, p.2 ≤ p.1
   /-- The starting indices of consecutive blocks are strictly increasing. -/
   pairwise_fst_lt : blocks.Pairwise fun p q ↦ p.1 < q.1
@@ -309,7 +334,8 @@ namespace JonesWord
 
 variable {R : Type*} [CommSemiring R] {n : ℕ}
 
-/-- The empty Jones reduced word, whose evaluation in `TemperleyLieb R δ n` is `1`. -/
+/-- The empty Jones reduced word, whose evaluation in $`\operatorname{TemperleyLieb}(R, \delta, n)`
+is $`1`. -/
 def empty : JonesWord n where
   blocks := []
   snd_le_fst := by simp
@@ -318,7 +344,7 @@ def empty : JonesWord n where
 
 instance : Inhabited (JonesWord n) := ⟨empty⟩
 
-/-- The default Jones reduced word is `empty`. -/
+/-- The default Jones reduced word is {name}`empty`. -/
 @[simp]
 theorem default_eq_empty : (default : JonesWord n) = empty := (rfl)
 
@@ -326,19 +352,19 @@ theorem default_eq_empty : (default : JonesWord n) = empty := (rfl)
 @[simp]
 theorem blocks_empty : (empty : JonesWord n).blocks = [] := (rfl)
 
-/-- The single-generator Jones reduced word `[(i, i)]`. -/
+/-- The single-generator Jones reduced word $`[(i, i)]`. -/
 def singleton (i : Fin (n - 1)) : JonesWord n where
   blocks := [(i, i)]
   snd_le_fst := by simp
   pairwise_fst_lt := List.pairwise_singleton _ _
   pairwise_snd_lt := List.pairwise_singleton _ _
 
-/-- Blocks of `singleton i`. -/
+/-- Blocks of {lean}`singleton i`. -/
 @[simp]
 theorem blocks_singleton (i : Fin (n - 1)) : (singleton i).blocks = [(i, i)] := (rfl)
 
-/-- Append a final decreasing block `(i, j)` with `j ≤ i` whose start and end strictly exceed those
-of every block in `w`. -/
+/-- Append a final decreasing block $`(i, j)` with $`j \le i` whose start and end strictly exceed
+those of every block in {lean}`w`. -/
 def snoc (w : JonesWord n) (i j : Fin (n - 1)) (hji : j ≤ i)
     (hi : ∀ p ∈ w.blocks, p.1 < i) (hj : ∀ p ∈ w.blocks, p.2 < j) : JonesWord n where
   blocks := w.blocks ++ [(i, j)]
@@ -354,13 +380,13 @@ def snoc (w : JonesWord n) (i j : Fin (n - 1)) (hji : j ≤ i)
     ⟨w.pairwise_snd_lt, List.pairwise_singleton _ _, fun p hp q hq ↦ by
       obtain rfl := List.mem_singleton.1 hq; exact hj p hp⟩
 
-/-- Blocks of `w.snoc i j hji hi hj`. -/
+/-- Blocks of {lean}`w.snoc i j hji hi hj`. -/
 @[simp]
 theorem blocks_snoc (w : JonesWord n) (i j : Fin (n - 1)) (hji : j ≤ i)
     (hi : ∀ p ∈ w.blocks, p.1 < i) (hj : ∀ p ∈ w.blocks, p.2 < j) :
     (w.snoc i j hji hi hj).blocks = w.blocks ++ [(i, j)] := (rfl)
 
-/-- Every block in `w.snoc i j …` has starting index at most `i`. -/
+/-- Every block in {lean}`w.snoc i j hji hi hj` has starting index at most {lean}`i`. -/
 theorem fst_le_of_mem_blocks_snoc {w : JonesWord n} {i j : Fin (n - 1)} {hji : j ≤ i}
     {hi : ∀ p ∈ w.blocks, p.1 < i} {hj : ∀ p ∈ w.blocks, p.2 < j}
     {p : Fin (n - 1) × Fin (n - 1)} (hp : p ∈ (w.snoc i j hji hi hj).blocks) :
@@ -370,7 +396,7 @@ theorem fst_le_of_mem_blocks_snoc {w : JonesWord n} {i j : Fin (n - 1)} {hji : j
   · obtain rfl := List.mem_singleton.1 hp
     exact le_rfl
 
-/-- Every block in `w.snoc i j …` has ending index at most `j`. -/
+/-- Every block in {lean}`w.snoc i j hji hi hj` has ending index at most {lean}`j`. -/
 theorem snd_le_of_mem_blocks_snoc {w : JonesWord n} {i j : Fin (n - 1)} {hji : j ≤ i}
     {hi : ∀ p ∈ w.blocks, p.1 < i} {hj : ∀ p ∈ w.blocks, p.2 < j}
     {p : Fin (n - 1) × Fin (n - 1)} (hp : p ∈ (w.snoc i j hji hi hj).blocks) :
@@ -387,24 +413,24 @@ theorem snoc_ne_empty (w : JonesWord n) (i j : Fin (n - 1)) (hji : j ≤ i)
     w.snoc i j hji hi hj ≠ empty := fun h ↦ by
   simpa using congrArg (List.length ∘ blocks) h
 
-/-- Drop the last decreasing block of a Jones reduced word (leaving `empty` untouched). -/
+/-- Drop the last decreasing block of a Jones reduced word (leaving {name}`empty` untouched). -/
 def dropLast (w : JonesWord n) : JonesWord n where
   blocks := w.blocks.dropLast
   snd_le_fst p hp := w.snd_le_fst p (List.dropLast_subset _ hp)
   pairwise_fst_lt := w.pairwise_fst_lt.sublist (List.dropLast_sublist _)
   pairwise_snd_lt := w.pairwise_snd_lt.sublist (List.dropLast_sublist _)
 
-/-- Blocks of `w.dropLast`. -/
+/-- Blocks of {lean}`w.dropLast`. -/
 @[simp]
 theorem blocks_dropLast (w : JonesWord n) : w.dropLast.blocks = w.blocks.dropLast := (rfl)
 
-/-- Dropping the last block of `empty` yields `empty`. -/
+/-- Dropping the last block of {name}`empty` yields {name}`empty`. -/
 @[simp]
 theorem dropLast_empty : (empty : JonesWord n).dropLast = empty := by
   ext1
   simp
 
-/-- Dropping the last block of `w.snoc i j …` recovers `w`. -/
+/-- Dropping the last block of {lean}`w.snoc i j hji hi hj` recovers {lean}`w`. -/
 @[simp]
 theorem dropLast_snoc (w : JonesWord n) (i j : Fin (n - 1)) (hji : j ≤ i)
     (hi : ∀ p ∈ w.blocks, p.1 < i) (hj : ∀ p ∈ w.blocks, p.2 < j) :
@@ -412,7 +438,8 @@ theorem dropLast_snoc (w : JonesWord n) (i j : Fin (n - 1)) (hji : j ≤ i)
   ext1
   simp
 
-/-- Structural induction on `JonesWord n` by appending decreasing blocks from the right (`snoc`). -/
+/-- Structural induction on {lean}`JonesWord n` by appending decreasing blocks from the right
+({name}`snoc`). -/
 @[elab_as_elim]
 theorem snoc_induction_on {motive : JonesWord n → Prop} (w : JonesWord n) (empty : motive empty)
     (snoc : ∀ (w : JonesWord n) (i j : Fin (n - 1)) (hji : j ≤ i)
@@ -436,56 +463,59 @@ decreasing index lists of its blocks. -/
 def toList (w : JonesWord n) : List (Fin (n - 1)) :=
   w.blocks.flatMap fun p ↦ descBlockList p.1 p.2
 
-/-- `w.toList` is the concatenation of `descBlockList p.1 p.2` across `p ∈ w.blocks`. -/
+/-- {lean}`w.toList` is the concatenation of
+{forward_lean (ns := TauCeti.TemperleyLieb)}`descBlockList (p : Fin (n - 1) × Fin (n - 1)).1 p.2`
+across $`p` in {lean}`w.blocks`. -/
 theorem toList_def (w : JonesWord n) :
     w.toList = w.blocks.flatMap fun p ↦ descBlockList p.1 p.2 := (rfl)
 
-/-- `empty.toList` is empty. -/
+/-- {lean}`empty.toList` is empty. -/
 @[simp]
 theorem toList_empty : (empty : JonesWord n).toList = [] := (rfl)
 
-/-- `(singleton i).toList` is `[i]`. -/
+/-- {lean}`(singleton i).toList` is $`[i]`. -/
 @[simp]
 theorem toList_singleton (i : Fin (n - 1)) : (singleton i).toList = [i] := by
   simp [toList_def]
 
-/-- `toList` on `snoc` appends `descBlockList i j`. -/
+/-- {name}`toList` on {name}`snoc` appends {lean}`descBlockList i j`. -/
 @[simp]
 theorem toList_snoc (w : JonesWord n) (i j : Fin (n - 1)) (hji : j ≤ i)
     (hi : ∀ p ∈ w.blocks, p.1 < i) (hj : ∀ p ∈ w.blocks, p.2 < j) :
     (w.snoc i j hji hi hj).toList = w.toList ++ descBlockList i j := by
   simp [toList_def, blocks_snoc]
 
-/-- Total number of generators in a Jones reduced word, equal to `∑ (iₛ - jₛ + 1)`. -/
+/-- Total number of generators in a Jones reduced word, equal to $`\sum_s (i_s - j_s + 1)`. -/
 def wordLength (w : JonesWord n) : ℕ :=
   (w.blocks.map fun p ↦ p.1.val + 1 - p.2.val).sum
 
-/-- `w.wordLength` is the sum of `p.1 + 1 - p.2` over `p ∈ w.blocks`. -/
+/-- {lean}`w.wordLength` is the sum of
+{forward_lean}`((p : Fin (n - 1) × Fin (n - 1)).1 : ℕ) + 1 - p.2` over $`p` in {lean}`w.blocks`. -/
 theorem wordLength_def (w : JonesWord n) :
     w.wordLength = (w.blocks.map fun p ↦ p.1.val + 1 - p.2.val).sum := (rfl)
 
-/-- The empty reduced word has word length `0`. -/
+/-- The empty reduced word has word length $`0`. -/
 @[simp]
 theorem wordLength_empty : (empty : JonesWord n).wordLength = 0 := (rfl)
 
-/-- Word length of `singleton i` is `1`. -/
+/-- Word length of {lean}`singleton i` is $`1`. -/
 @[simp]
 theorem wordLength_singleton (i : Fin (n - 1)) : (singleton i).wordLength = 1 := by
   simp [wordLength_def]
 
-/-- Word length of `snoc` adds the length `i - j + 1` of the new block. -/
+/-- Word length of {name}`snoc` adds the length $`i - j + 1` of the new block. -/
 @[simp]
 theorem wordLength_snoc (w : JonesWord n) (i j : Fin (n - 1)) (hji : j ≤ i)
     (hi : ∀ p ∈ w.blocks, p.1 < i) (hj : ∀ p ∈ w.blocks, p.2 < j) :
     (w.snoc i j hji hi hj).wordLength = w.wordLength + (i.val + 1 - j.val) := by
   simp [wordLength_def, blocks_snoc]
 
-/-- `w.toList` has length `w.wordLength`. -/
+/-- {lean}`w.toList` has length {lean}`w.wordLength`. -/
 @[simp]
 theorem length_toList (w : JonesWord n) : w.toList.length = w.wordLength := by
   simp [toList_def, wordLength_def, List.length_flatMap]
 
-/-- A Jones reduced word has word length `0` if and only if it is `empty`. -/
+/-- A Jones reduced word has word length $`0` if and only if it is {name}`empty`. -/
 @[simp]
 theorem wordLength_eq_zero_iff {w : JonesWord n} : w.wordLength = 0 ↔ w = empty := by
   induction w using snoc_induction_on with
@@ -494,32 +524,36 @@ theorem wordLength_eq_zero_iff {w : JonesWord n} : w.wordLength = 0 ↔ w = empt
     simp only [wordLength_snoc, snoc_ne_empty, iff_false]
     omega
 
-/-- Evaluate a Jones reduced word in `TemperleyLieb R δ n` as the product of its decreasing
+/-- Evaluate a Jones reduced word in {lean}`TemperleyLieb R δ n` as the product of its decreasing
 generator blocks. -/
 def eval (δ : R) (w : JonesWord n) : TemperleyLieb R δ n :=
   (w.blocks.map fun p ↦ descBlock δ p.1 p.2).prod
 
-/-- `w.eval δ` is the product of `descBlock δ p.1 p.2` over `p ∈ w.blocks`. -/
+/-- {lean}`w.eval δ` is the product of the blocks
+{lean}`fun p : Fin (n - 1) × Fin (n - 1) ↦ descBlock δ p.1 p.2`
+over the pairs $`p` in {lean}`w.blocks`. -/
 theorem eval_def (δ : R) (w : JonesWord n) :
     w.eval δ = (w.blocks.map fun p ↦ descBlock δ p.1 p.2).prod := (rfl)
 
-/-- Evaluating the empty reduced word yields `1`. -/
+/-- Evaluating the empty reduced word yields $`1`. -/
 @[simp]
 theorem eval_empty (δ : R) : (empty : JonesWord n).eval δ = 1 := (rfl)
 
-/-- Evaluating `singleton i` yields the generator `e δ i`. -/
+/-- Evaluating {lean}`singleton i` yields the generator {lean}`e δ i`. -/
 @[simp]
 theorem eval_singleton (δ : R) (i : Fin (n - 1)) : (singleton i).eval δ = e δ i := by
   simp [eval_def]
 
-/-- Evaluating `w.snoc i j …` multiplies `w.eval δ` on the right by `descBlock δ i j`. -/
+/-- Evaluating {lean}`w.snoc i j hji hi hj` multiplies {lean}`w.eval δ` on the right by
+{lean}`descBlock δ i j`.
+-/
 @[simp]
 theorem eval_snoc (δ : R) (w : JonesWord n) (i j : Fin (n - 1)) (hji : j ≤ i)
     (hi : ∀ p ∈ w.blocks, p.1 < i) (hj : ∀ p ∈ w.blocks, p.2 < j) :
     (w.snoc i j hji hi hj).eval δ = w.eval δ * descBlock δ i j := by
   simp [eval_def, blocks_snoc]
 
-/-- Evaluating a reduced word agrees with multiplying the generators along `w.toList`. -/
+/-- Evaluating a reduced word agrees with multiplying the generators along {lean}`w.toList`. -/
 theorem prod_map_toList (δ : R) (w : JonesWord n) :
     (w.toList.map (e δ)).prod = w.eval δ := by
   induction w using snoc_induction_on with
@@ -527,8 +561,8 @@ theorem prod_map_toList (δ : R) (w : JonesWord n) :
   | snoc w i j hji hi hj ih =>
     rw [toList_snoc, List.map_append, List.prod_append, ih, eval_snoc, descBlock_def]
 
-/-- The augmentation maps `empty.eval δ` to `1` and kills the evaluation of every nonempty reduced
-word. -/
+/-- The augmentation maps {lean}`empty.eval δ` to $`1` and kills the evaluation of every nonempty
+reduced word. -/
 @[simp]
 theorem aug_eval (δ : R) (w : JonesWord n) :
     aug (w.eval δ) = if w = empty then 1 else 0 := by
@@ -536,8 +570,8 @@ theorem aug_eval (δ : R) (w : JonesWord n) :
   | empty => simp
   | snoc w i j hji hi hj _ => simp [aug_descBlock_of_le δ hji]
 
-/-- Embedding of Jones reduced words on `m + 1` strands into those on `m + 2` strands by mapping
-each generator index along `Fin.castSucc`. -/
+/-- Embedding of Jones reduced words on $`m + 1` strands into those on $`m + 2` strands by mapping
+each generator index along {name}`Fin.castSucc`. -/
 def castSucc {m : ℕ} : JonesWord (m + 1) ↪ JonesWord (m + 2) where
   toFun w :=
     { blocks := w.blocks.map (Prod.map (Fin.castSucc (n := m)) (Fin.castSucc (n := m)))
@@ -556,32 +590,33 @@ def castSucc {m : ℕ} : JonesWord (m + 1) ↪ JonesWord (m + 2) where
     exact List.map_injective_iff.2
       ((Fin.castSucc_injective m).prodMap (Fin.castSucc_injective m)) (congrArg blocks h)
 
-/-- Blocks of `w.castSucc`. -/
+/-- Blocks of {lean}`w.castSucc`. -/
 @[simp]
 theorem blocks_castSucc {m : ℕ} (w : JonesWord (m + 1)) :
     (w.castSucc).blocks =
       w.blocks.map (Prod.map (Fin.castSucc (n := m)) (Fin.castSucc (n := m))) := (rfl)
 
-/-- `castSucc` preserves `empty`. -/
+/-- {name}`castSucc` preserves {name}`empty`. -/
 @[simp]
 theorem castSucc_empty {m : ℕ} : (empty : JonesWord (m + 1)).castSucc = empty := by
   ext1
   simp
 
-/-- `castSucc` sends `singleton i` to `singleton i.castSucc`. -/
+/-- {name}`castSucc` sends {forward_lean}`singleton i` to
+{lean}`singleton (n := m + 2) i.castSucc`. -/
 @[simp]
 theorem castSucc_singleton {m : ℕ} (i : Fin m) :
     (singleton (n := m + 1) i).castSucc = singleton (n := m + 2) i.castSucc := by
   ext1
   simp
 
-/-- `castSucc` preserves `wordLength`. -/
+/-- {name}`castSucc` preserves {name}`wordLength`. -/
 @[simp]
 theorem wordLength_castSucc {m : ℕ} (w : JonesWord (m + 1)) :
     (w.castSucc).wordLength = w.wordLength := by
   simp [wordLength_def, Function.comp_def]
 
-/-- `toList` of `w.castSucc` maps `w.toList` along `Fin.castSucc`. -/
+/-- {name}`toList` of {lean}`w.castSucc` maps {lean}`w.toList` along {name}`Fin.castSucc`. -/
 @[simp]
 theorem toList_castSucc {m : ℕ} (w : JonesWord (m + 1)) :
     (w.castSucc).toList = w.toList.map Fin.castSucc := by
@@ -590,7 +625,7 @@ theorem toList_castSucc {m : ℕ} (w : JonesWord (m + 1)) :
   funext p
   exact (map_castSucc_descBlockList p.1 p.2).symm
 
-/-- Strand inclusion intertwines evaluation of Jones reduced words with `castSucc`. -/
+/-- Strand inclusion intertwines evaluation of Jones reduced words with {name}`castSucc`. -/
 @[simp]
 theorem strandIncl_eval {m : ℕ} (δ : R) (w : JonesWord (m + 1)) :
     strandIncl (w.eval δ) = (w.castSucc).eval δ := by
@@ -606,55 +641,56 @@ def startFinset (w : JonesWord n) : Finset (Fin (n - 1)) :=
 def endFinset (w : JonesWord n) : Finset (Fin (n - 1)) :=
   (w.blocks.map Prod.snd).toFinset
 
-/-- `w.startFinset` is the finset of first coordinates of `w.blocks`. -/
+/-- {lean}`w.startFinset` is the finset of first coordinates of {lean}`w.blocks`. -/
 theorem startFinset_def (w : JonesWord n) :
     w.startFinset = (w.blocks.map Prod.fst).toFinset := (rfl)
 
-/-- `w.endFinset` is the finset of second coordinates of `w.blocks`. -/
+/-- {lean}`w.endFinset` is the finset of second coordinates of {lean}`w.blocks`. -/
 theorem endFinset_def (w : JonesWord n) :
     w.endFinset = (w.blocks.map Prod.snd).toFinset := (rfl)
 
-/-- Membership in `w.startFinset`. -/
+/-- Membership in {lean}`w.startFinset`. -/
 @[simp]
 theorem mem_startFinset {w : JonesWord n} {i : Fin (n - 1)} :
     i ∈ w.startFinset ↔ ∃ j, (i, j) ∈ w.blocks := by
   simp [startFinset_def]
 
-/-- Membership in `w.endFinset`. -/
+/-- Membership in {lean}`w.endFinset`. -/
 @[simp]
 theorem mem_endFinset {w : JonesWord n} {j : Fin (n - 1)} :
     j ∈ w.endFinset ↔ ∃ i, (i, j) ∈ w.blocks := by
   simp [endFinset_def]
 
-/-- Sorting `w.startFinset` in increasing order recovers `w.blocks.map Prod.fst`. -/
+/-- Sorting {lean}`w.startFinset` in increasing order recovers {lean}`w.blocks.map Prod.fst`. -/
 theorem sort_startFinset (w : JonesWord n) :
     w.startFinset.sort (· ≤ ·) = w.blocks.map Prod.fst := by
   have hlt : (w.blocks.map Prod.fst).Pairwise (· < ·) := List.pairwise_map.2 w.pairwise_fst_lt
   exact (List.toFinset_sort (· ≤ ·) (hlt.imp ne_of_lt)).2 (hlt.imp le_of_lt)
 
-/-- Sorting `w.endFinset` in increasing order recovers `w.blocks.map Prod.snd`. -/
+/-- Sorting {lean}`w.endFinset` in increasing order recovers {lean}`w.blocks.map Prod.snd`. -/
 theorem sort_endFinset (w : JonesWord n) :
     w.endFinset.sort (· ≤ ·) = w.blocks.map Prod.snd := by
   have hlt : (w.blocks.map Prod.snd).Pairwise (· < ·) := List.pairwise_map.2 w.pairwise_snd_lt
   exact (List.toFinset_sort (· ≤ ·) (hlt.imp ne_of_lt)).2 (hlt.imp le_of_lt)
 
-/-- Cardinality of `w.startFinset` equals the number of blocks in `w`. -/
+/-- Cardinality of {lean}`w.startFinset` equals the number of blocks in {lean}`w`. -/
 @[simp]
 theorem card_startFinset (w : JonesWord n) : w.startFinset.card = w.blocks.length := by
   rw [← Finset.length_sort (· ≤ ·), w.sort_startFinset, List.length_map]
 
-/-- Cardinality of `w.endFinset` equals the number of blocks in `w`. -/
+/-- Cardinality of {lean}`w.endFinset` equals the number of blocks in {lean}`w`. -/
 @[simp]
 theorem card_endFinset (w : JonesWord n) : w.endFinset.card = w.blocks.length := by
   rw [← Finset.length_sort (· ≤ ·), w.sort_endFinset, List.length_map]
 
-/-- Zipping the sorted starting and ending finsets of a Jones reduced word recovers `w.blocks`. -/
+/-- Zipping the sorted starting and ending finsets of a Jones reduced word recovers
+{lean}`w.blocks`. -/
 theorem zip_sort_startFinset_endFinset (w : JonesWord n) :
     List.zip (w.startFinset.sort (· ≤ ·)) (w.endFinset.sort (· ≤ ·)) = w.blocks := by
   rw [w.sort_startFinset, w.sort_endFinset, ← List.unzip_fst, ← List.unzip_snd, List.zip_unzip]
 
-/-- Equivalence between `JonesWord n` and pairs `(I, J)` of equal-sized subsets of `Fin (n - 1)`
-whose sorted elements satisfy `jₛ ≤ iₛ` in each position. -/
+/-- Equivalence between {lean}`JonesWord n` and pairs $`(I, J)` of equal-sized subsets of
+{lean}`Fin (n - 1)` whose sorted elements satisfy $`j_s \le i_s` in each position. -/
 def equivFinsetPair :
     JonesWord n ≃
       {s : Finset (Fin (n - 1)) × Finset (Fin (n - 1)) //
@@ -686,12 +722,12 @@ def equivFinsetPair :
       simp [startFinset_def, endFinset_def, List.map_fst_zip (le_of_eq hlen),
         List.map_snd_zip (ge_of_eq hlen)]
 
-/-- Underlying subset pair of `equivFinsetPair w`. -/
+/-- Underlying subset pair of {lean}`equivFinsetPair w`. -/
 @[simp]
 theorem val_equivFinsetPair (w : JonesWord n) :
     (equivFinsetPair w).val = (w.startFinset, w.endFinset) := (rfl)
 
-/-- Blocks of `equivFinsetPair.symm s`. -/
+/-- Blocks of {lean}`equivFinsetPair.symm s`. -/
 @[simp]
 theorem blocks_equivFinsetPair_symm
     (s : {s : Finset (Fin (n - 1)) × Finset (Fin (n - 1)) //
@@ -703,14 +739,15 @@ theorem blocks_equivFinsetPair_symm
 instance : Fintype (JonesWord n) :=
   Fintype.ofEquiv _ equivFinsetPair.symm
 
-/-- On at most one strand there are no generators, so every Jones reduced word is `empty`. -/
+/-- On at most one strand there are no generators, so every Jones reduced word is {name}`empty`. -/
 theorem eq_empty_of_le_one (hn : n ≤ 1) (w : JonesWord n) : w = empty := by
   ext1
   cases h : w.blocks with
   | nil => rfl
   | cons p _ => exact absurd p.1.isLt (by omega)
 
-/-- On at most one strand there are no generators, so `empty` is the unique Jones reduced word. -/
+/-- On at most one strand there are no generators, so {name}`empty` is the unique Jones reduced
+word. -/
 @[expose, instance_reducible]
 def uniqueOfLeOne (hn : n ≤ 1) : Unique (JonesWord n) where
   uniq := eq_empty_of_le_one hn
@@ -727,9 +764,9 @@ section NormalForm
 
 variable {R : Type*} [CommSemiring R] {n : ℕ}
 
-/-- Outcome of multiplying a Jones reduced word `w` on the right by `e δ k`: either an extended
-reduced word of length `w.wordLength + 1` whose block coordinates come from `w` or `k`, or `δ ^ b`
-times a generator product of length at most `w.wordLength`. -/
+/-- Outcome of multiplying a Jones reduced word {lean}`w` on the right by {lean}`e δ k`: either an
+extended reduced word of length {lean}`w.wordLength + 1` whose block coordinates come from {lean}`w`
+or {lean}`k`, or $`\delta^b` times a generator product of length at most {lean}`w.wordLength`. -/
 private abbrev StepRightOutcome (δ : R) (w : JonesWord n) (k : Fin (n - 1)) : Prop :=
   (∃ w' : JonesWord n,
       w'.wordLength = w.wordLength + 1 ∧
@@ -739,7 +776,8 @@ private abbrev StepRightOutcome (δ : R) (w : JonesWord n) (k : Fin (n - 1)) : P
     ∃ (b : ℕ) (l : List (Fin (n - 1))),
       l.length ≤ w.wordLength ∧ w.eval δ * e δ k = δ ^ b • (l.map (e δ)).prod
 
-/-- Adjacent case `k + 1 = j` when multiplying `w₀.snoc i j …` on the right by `e δ k`. -/
+/-- Adjacent case $`k + 1 = j` when multiplying {lean}`w₀.snoc i j hji hi hj` on the right by
+{lean}`e δ k`. -/
 private theorem stepRight_adj (δ : R) (w₀ : JonesWord n) (i j k : Fin (n - 1)) (hji : j ≤ i)
     (hi : ∀ p ∈ w₀.blocks, p.1 < i) (hj : ∀ p ∈ w₀.blocks, p.2 < j)
     (hsucc : k.val + 1 = j.val) :
@@ -777,8 +815,9 @@ private theorem stepRight_adj (δ : R) (w₀ : JonesWord n) (i j k : Fin (n - 1)
             JonesWord.eval_snoc, JonesWord.eval_snoc]
           simp only [mul_assoc]
 
-/-- Distant case `k + 2 ≤ j` when multiplying `w₀.snoc i j …` on the right by `e δ k`: commute
-`e δ k` left past `descBlock δ i j` and transport the recursive outcome from `w₀`. -/
+/-- Distant case $`k + 2 \le j` when multiplying {lean}`w₀.snoc i j hji hi hj` on the right by
+{lean}`e δ k`: commute {lean}`e δ k` left past {lean}`descBlock δ i j` and transport the recursive
+outcome from {lean}`w₀`. -/
 private theorem stepRight_comm (δ : R) (w₀ : JonesWord n) (i j k : Fin (n - 1)) (hji : j ≤ i)
     (hi : ∀ p ∈ w₀.blocks, p.1 < i) (hj : ∀ p ∈ w₀.blocks, p.2 < j)
     (hdist : k.val + 2 ≤ j.val) (ih : StepRightOutcome δ w₀ k) :
@@ -855,9 +894,9 @@ private theorem stepRight (δ : R) (w : JonesWord n) (k : Fin (n - 1)) :
           · exact stepRight_adj δ w₀ i j k hji hi hj hsucc
           · exact stepRight_comm δ w₀ i j k hji hi hj (by omega) ih
 
-/-- **Jones word reduction.** Every product of generators `(l.map (e δ)).prod` in
-`TemperleyLieb R δ n` reduces to `δ ^ m • w.eval δ` for some `m : ℕ` and some Jones reduced word
-`w` of word length at most `l.length`. -/
+/-- *Jones word reduction.* Every product of generators {lean}`(l.map (e δ)).prod` in
+{lean}`TemperleyLieb R δ n` reduces to $`\delta^m \cdot \operatorname{eval}_\delta(w)` for some
+$`m : \mathbb{N}` and some Jones reduced word $`w` of word length at most {lean}`l.length`. -/
 theorem exists_prod_map_e_eq_pow_smul_eval (δ : R) (l : List (Fin (n - 1))) :
     ∃ (m : ℕ) (w : JonesWord n),
       w.wordLength ≤ l.length ∧ (l.map (e δ)).prod = δ ^ m • w.eval δ := by
@@ -887,8 +926,9 @@ theorem exists_prod_map_e_eq_pow_smul_eval (δ : R) (l : List (Fin (n - 1))) :
           exact hw₁_len.trans (hl'_len.trans (hw₀_len.trans (Nat.le_succ _)))
         · rw [hl'_eq, hw₁_eq, smul_smul, smul_smul, ← pow_add, ← pow_add, add_assoc]
 
-/-- **The Jones reduced words span the Temperley–Lieb algebra.** Over any commutative semiring `R`,
-`TemperleyLieb R δ n` is spanned as an `R`-module by the evaluations of `JonesWord n`. -/
+/-- *The Jones reduced words span the Temperley–Lieb algebra.* Over any commutative semiring
+{lean}`R`, {lean}`TemperleyLieb R δ n` is spanned as an {lean}`R`-module by the evaluations of
+{lean}`JonesWord n`. -/
 theorem span_range_jonesWord_eval (δ : R) (n : ℕ) :
     Submodule.span R (Set.range (JonesWord.eval (R := R) δ (n := n))) = ⊤ := by
   rw [eq_top_iff, ← Algebra.top_toSubmodule, ← adjoin_range_e (R := R) (δ := δ) (n := n),

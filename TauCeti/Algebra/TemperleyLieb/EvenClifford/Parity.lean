@@ -10,19 +10,21 @@ public import TauCeti.Algebra.TemperleyLieb.EvenClifford.QuadraticHamiltonian
 import TauCeti.LinearAlgebra.CliffordAlgebra.Functoriality
 import TauCeti.LinearAlgebra.CliffordAlgebra.Grading
 
+set_option doc.verso true
+
 /-!
 # Fermion parity in the Majorana algebra
 
-In the convention of A. Yu. Kitaev, *Unpaired Majorana fermions in quantum wires*,
+In the convention of A. Yu. Kitaev, _Unpaired Majorana fermions in quantum wires_,
 equation (9), the parity of a site is one minus twice its occupation number.
 The product over sites is a self-adjoint involution implementing the grade involution
 of the Clifford algebra. Thus quadratic Hamiltonians preserve the two parity sectors,
 while each Majorana generator exchanges them.
 
-The identification with the top Majorana monomial fixes the phase for orthogonal
-changes of generators. The grouping into pairs follows
-`CliffordAlgebra.complexVolume_eq_prod_pairs`, here for the complex sum of squares
-and with a factor of `-i` per pair.
+The identification with the top Majorana monomial fixes the phase for orthogonal changes of
+generators. The grouping into pairs follows
+{name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.VolumeElement.Complex")}`CliffordAlgebra.complexVolume_eq_prod_pairs`,
+here for the complex sum of squares and with a factor of $`-i` per pair.
 -/
 
 public section
@@ -121,7 +123,7 @@ theorem cliffordAdjoint_parityElement (N : ℕ) :
   rw [parityElement_def, List.ofFn_eq_map]
   exact (siteParity_prod_properties N _).2
 
-/-- Each factor in an ordered product of site parities contributes a phase of `-i`. -/
+/-- Each factor in an ordered product of site parities contributes a phase of $`-i`. -/
 theorem prod_map_siteParity (N : ℕ) (l : List (Fin N)) :
     (l.map (siteParity N)).prod = (-Complex.I) ^ l.length • (l.map (sitePair N)).prod := by
   simpa only [List.length_map, List.map_map, Function.comp_def, funext (siteParity_def N)] using
@@ -138,7 +140,7 @@ theorem basis_univ_eq_prod_sitePair (N : ℕ) :
   simp [List.ofFn_succ, sitePair_def, finSumFinInterleaveEquiv_inl_eq,
     finSumFinInterleaveEquiv_inr_eq]
 
-/-- Parity is the top Majorana monomial with phase `(-i) ^ N`. -/
+/-- Parity is the top Majorana monomial with phase $`(-i)^N`. -/
 theorem parityElement_eq_smul_basis (N : ℕ) :
     parityElement N = (-Complex.I) ^ N •
       basis (cliffordForm (2 * N)) (Pi.basisFun ℂ (Fin (2 * N))) Finset.univ := by

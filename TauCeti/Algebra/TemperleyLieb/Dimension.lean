@@ -12,59 +12,75 @@ import Mathlib.LinearAlgebra.Dimension.Constructions
 -- Supplies `CommSemiring.strongRankCondition_of_nontrivial` for `rank_span_le` and `finrank`.
 import Mathlib.LinearAlgebra.Matrix.Nonsingular
 import TauCeti.Combinatorics.PlanarMatching.HalfDiagram
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Catalan dimension bound and bases for Temperley–Lieb algebras
 
-Building on the Jones normal form developed in `TauCeti.Algebra.TemperleyLieb.NormalForm`, this
-file counts the Jones reduced words `JonesWord n` on `n` strands by a ballot bijection matching
-`TauCeti.halfCount`, showing `Fintype.card (JonesWord n) = catalan n`, and deduces module
-finiteness and the Catalan rank/`finrank` upper bound for `TemperleyLieb R δ n` and its quotients
-over any commutative semiring `R` — without diagram bases, cell modules, or Gram determinants.
+Building on the Jones normal form developed in {module}`TauCeti.Algebra.TemperleyLieb.NormalForm`,
+this file counts the Jones reduced words {forward_lean (ns := TauCeti.TemperleyLieb)}`JonesWord n`
+on $`n` strands by a ballot bijection matching {name}`TauCeti.halfCount`, showing
+{forward_lean (ns := TauCeti.TemperleyLieb)}`Fintype.card (JonesWord n) = catalan n`, and deduces
+module finiteness and the Catalan rank/{name (full := Module.finrank)}`finrank` upper bound for
+$`\operatorname{TemperleyLieb}(R, \delta, n)` and its quotients over any commutative semiring $`R` —
+without diagram bases, cell modules, or Gram determinants.
 
 Two immediate structural consequences accompany the upper bound:
 
-* Over any field, `TemperleyLieb R δ n` and all of its quotients by `A`-submodules (in particular
-  quotients by `R`-submodules or by left, right, or two-sided ideals such as trace radicals) are
-  finite-dimensional of dimension at most `catalan n`.
-* Over any commutative semiring `R`, linear independence of the reduced-word evaluations promotes
-  them to a free `R`-basis (`basisJonesWord`), and any `R`-linear map out of `TemperleyLieb R δ n`
-  whose range has `finrank` at least `catalan n` pins `Module.finrank R (TemperleyLieb R δ n)` to
-  `catalan n` (`finrank_eq_catalan_of_catalan_le_finrank_range`). Over any commutative semiring
-  satisfying `OrzechProperty` (including every commutative ring and every field), the lower bound
-  `catalan n ≤ Module.finrank R (TemperleyLieb R δ n)` forces linear independence of the
-  reduced-word evaluations (`linearIndependent_jonesWord_eval_of_catalan_le_finrank`), and any
-  `R`-linear map whose range has `finrank` at least `catalan n` is automatically injective
-  (`injective_of_catalan_le_finrank_range`).
+* Over any field, $`\operatorname{TemperleyLieb}(R, \delta, n)` and all of its quotients by
+  $`A`-submodules (in particular quotients by $`R`-submodules or by left, right, or two-sided ideals
+  such as trace radicals) are finite-dimensional of dimension at most {forward_lean}`catalan n`.
+* Over any commutative semiring $`R`, linear independence of the reduced-word evaluations promotes
+  them to a free $`R`-basis
+  ({forward (full := TauCeti.TemperleyLieb.basisJonesWord)}`basisJonesWord`), and any $`R`-linear
+  map out of $`\operatorname{TemperleyLieb}(R, \delta, n)` whose range has
+  {name (full := Module.finrank)}`finrank` at least {forward_lean}`catalan n` pins
+  $`\operatorname{finrank}_R(\operatorname{TemperleyLieb}(R, \delta, n))` to
+  {forward_lean}`catalan n`
+  ({forward (full := TauCeti.TemperleyLieb.finrank_eq_catalan_of_catalan_le_finrank_range)}`finrank_eq_catalan_of_catalan_le_finrank_range`).
+  Over any commutative semiring satisfying {name}`OrzechProperty` (including every commutative ring
+  and every field), the lower bound
+  $`\operatorname{catalan}(n) \le \operatorname{finrank}_R(\operatorname{TemperleyLieb}(R, \delta, n))`
+  forces linear independence of the reduced-word evaluations
+  ({forward (full := TauCeti.TemperleyLieb.linearIndependent_jonesWord_eval_of_catalan_le_finrank)}`linearIndependent_jonesWord_eval_of_catalan_le_finrank`),
+  and any $`R`-linear map whose range has {name (full := Module.finrank)}`finrank` at least
+  {forward_lean}`catalan n` is automatically injective
+  ({forward (full := TauCeti.TemperleyLieb.injective_of_catalan_le_finrank_range)}`injective_of_catalan_le_finrank_range`).
 
 ## Main definitions
 
-* `TauCeti.TemperleyLieb.basisJonesWord`: free `R`-basis of reduced words given linear independence
-  of `JonesWord.eval δ`.
+* {forward}`TauCeti.TemperleyLieb.basisJonesWord`: free $`R`-basis of reduced words given linear
+  independence of {name (full := TauCeti.TemperleyLieb.JonesWord.eval)}`JonesWord.eval` $`\delta`.
 
 ## Main results
 
-* `TauCeti.TemperleyLieb.card_jonesWord`: `Fintype.card (JonesWord n) = catalan n`.
-* `TauCeti.TemperleyLieb.span_range_comp_jonesWord_eval_of_surjective`: reduced words span any
-  surjective `R`-linear image of `TemperleyLieb R δ n`.
-* `TauCeti.TemperleyLieb.rank_le_catalan`, `TauCeti.TemperleyLieb.finrank_le_catalan`,
-  `TauCeti.TemperleyLieb.rank_le_catalan_of_surjective`,
-  `TauCeti.TemperleyLieb.finrank_le_catalan_of_surjective`,
-  `TauCeti.TemperleyLieb.rank_quotient_le_catalan`,
-  `TauCeti.TemperleyLieb.finrank_quotient_le_catalan`: the `R`-rank and `finrank` of
-  `TemperleyLieb R δ n`, of any surjective `R`-linear image, and of any submodule or ideal quotient
-  are at most `catalan n`.
-* `TauCeti.TemperleyLieb.finrank_eq_catalan_of_catalan_le_finrank_range`,
-  `TauCeti.TemperleyLieb.linearIndependent_jonesWord_eval_of_catalan_le_finrank`, and
-  `TauCeti.TemperleyLieb.injective_of_catalan_le_finrank_range`: exact Catalan `finrank`, Orzech
-  linear independence of reduced words, and the representation faithfulness criterion.
+* {forward}`TauCeti.TemperleyLieb.card_jonesWord`:
+  {forward_lean (ns := TauCeti.TemperleyLieb)}`Fintype.card (JonesWord n) = catalan n`.
+* {forward}`TauCeti.TemperleyLieb.span_range_comp_jonesWord_eval_of_surjective`: reduced words span
+  any surjective $`R`-linear image of $`\operatorname{TemperleyLieb}(R, \delta, n)`.
+* {forward}`TauCeti.TemperleyLieb.rank_le_catalan`,
+  {forward}`TauCeti.TemperleyLieb.finrank_le_catalan`,
+  {forward}`TauCeti.TemperleyLieb.rank_le_catalan_of_surjective`,
+  {forward}`TauCeti.TemperleyLieb.finrank_le_catalan_of_surjective`,
+  {forward}`TauCeti.TemperleyLieb.rank_quotient_le_catalan`,
+  {forward}`TauCeti.TemperleyLieb.finrank_quotient_le_catalan`: the $`R`-rank and
+  {name (full := Module.finrank)}`finrank` of $`\operatorname{TemperleyLieb}(R, \delta, n)`, of any
+  surjective $`R`-linear image, and of any submodule or ideal quotient are at most
+  {forward_lean}`catalan n`.
+* {forward}`TauCeti.TemperleyLieb.finrank_eq_catalan_of_catalan_le_finrank_range`,
+  {forward}`TauCeti.TemperleyLieb.linearIndependent_jonesWord_eval_of_catalan_le_finrank`, and
+  {forward}`TauCeti.TemperleyLieb.injective_of_catalan_le_finrank_range`: exact Catalan
+  {name (full := Module.finrank)}`finrank`, Orzech linear independence of reduced words, and the
+  representation faithfulness criterion.
 
 ## References
 
-* V. F. R. Jones, *Index for subfactors*, Invent. Math. 72 (1983), 1–25, §4.
-* F. M. Goodman, P. de la Harpe and V. F. R. Jones, *Coxeter graphs and towers of algebras*,
+* V. F. R. Jones, _Index for subfactors_, Invent. Math. 72 (1983), 1–25, §4.
+* F. M. Goodman, P. de la Harpe and V. F. R. Jones, _Coxeter graphs and towers of algebras_,
   MSRI Publications 14, Springer, 1989, §2.8.
-* D. Penneys, *Unitary Quantum Symmetries Lite*, Part I, Chapter 4, Exercises 4.1.2–4.1.3.
+* D. Penneys, _Unitary Quantum Symmetries Lite_, Part I, Chapter 4, Exercises 4.1.2–4.1.3.
 -/
 
 public section
@@ -77,7 +93,8 @@ section CatalanCount
 
 open Finset
 
-/-- Reduced words on `n` strands whose block start indices are `< m` and end indices are `< b`. -/
+/-- Reduced words on {lean}`n` strands whose block start indices are $`< m` and end indices are
+$`< b`. -/
 private def jonesWordsBounded (n m b : ℕ) : Finset (JonesWord n) :=
   {w : JonesWord n | ∀ p ∈ w.blocks, p.1.val < m ∧ p.2.val < b}
 
@@ -116,9 +133,11 @@ private theorem jonesWordsBounded_zero_left (n b : ℕ) :
     jonesWordsBounded n 0 b = {JonesWord.empty} :=
   (jonesWordsBounded_eq_self_of_le (Nat.zero_le b)).trans (jonesWordsBounded_zero_right n 0)
 
-/-- Forward map of the ballot bijection: send `u ∈ jonesWordsBounded n m (b + 1)` either to
-`u.snoc m b` (when all block ends in `u` are `< b`) or to `u` itself (when `u` already has a block
-ending at `b`). -/
+/-- Forward map of the ballot bijection: send {lean}`u ∈ jonesWordsBounded n m (b + 1)` either to
+{lean}`u` extended by the block $`(m, b)` via
+{name (full := TauCeti.TemperleyLieb.JonesWord.snoc)}`JonesWord.snoc` (when all block ends in
+{lean}`u` are $`< b`) or to {lean}`u` itself (when {lean}`u` already has a block ending at
+{lean}`b`). -/
 private def ballotForward {n m b : ℕ} (hm : m < n - 1) (hbm : b ≤ m) (u : JonesWord n) :
     JonesWord n :=
   if h : (∀ p ∈ u.blocks, p.1.val < m) ∧ (∀ p ∈ u.blocks, p.2.val < b) then
@@ -126,8 +145,8 @@ private def ballotForward {n m b : ℕ} (hm : m < n - 1) (hbm : b ≤ m) (u : Jo
   else
     u
 
-/-- Inverse map of the ballot bijection: keep `w` if all block starts are `< m`, otherwise drop its
-final block `(m, b)`. -/
+/-- Inverse map of the ballot bijection: keep {lean}`w` if all block starts are $`< m`, otherwise
+drop its final block $`(m, b)`. -/
 private def ballotBackward {n : ℕ} (m : ℕ) (w : JonesWord n) : JonesWord n :=
   if ∀ p ∈ w.blocks, p.1.val < m then w else w.dropLast
 
@@ -145,8 +164,8 @@ private theorem ballotBackward_ballotForward {n m b : ℕ} (hm : m < n - 1) (hbm
     simp
   · rw [ballotForward, dite_eq_right fun h ↦ hu₂ h.2, ballotBackward, ite_eq_left hu₁]
 
-/-- If `w ∈ jonesWordsBounded n (m + 1) (b + 1)` has a block start `≥ m` and a block end `≥ b`,
-strict monotonicity of both coordinates forces its last block to be `(m, b)`. -/
+/-- If {lean}`w ∈ jonesWordsBounded n (m + 1) (b + 1)` has a block start $`\ge m` and a block end
+$`\ge b`, strict monotonicity of both coordinates forces its last block to be $`(m, b)`. -/
 private theorem eq_snoc_of_mem_jonesWordsBounded {n m b : ℕ} (hm : m < n - 1) (hbm : b ≤ m)
     {w : JonesWord n} (hw : w ∈ jonesWordsBounded n (m + 1) (b + 1))
     (hw₁ : ¬ ∀ p ∈ w.blocks, p.1.val < m) (hnot : ¬ ∀ p ∈ w.blocks, p.2.val < b) :
@@ -189,7 +208,7 @@ private theorem ballotForward_ballotBackward {n m b : ℕ} (hm : m < n - 1) (hbm
       ⟨hi p hp, Nat.lt_trans (hj p hp) (Nat.lt_succ_self b)⟩,
       by rw [ballotForward, dite_eq_left ⟨hi, hj⟩]⟩
 
-/-- The ballot recurrence on `jonesWordsBounded`. -/
+/-- The ballot recurrence on {name}`jonesWordsBounded`. -/
 private theorem card_jonesWordsBounded_succ_succ {n m b : ℕ} (hm : m < n - 1) (hbm : b ≤ m) :
     #(jonesWordsBounded n (m + 1) (b + 1)) =
       #(jonesWordsBounded n (m + 1) b) + #(jonesWordsBounded n m (b + 1)) := by
@@ -226,7 +245,7 @@ private theorem card_jonesWordsBounded_succ_succ {n m b : ℕ} (hm : m < n - 1) 
     · intro u hu
       exact ballotBackward_ballotForward hm hbm hu
 
-/-- Closed count of `jonesWordsBounded n m b` in terms of `TauCeti.halfCount`. -/
+/-- Closed count of {lean}`jonesWordsBounded n m b` in terms of {name}`TauCeti.halfCount`. -/
 private theorem card_jonesWordsBounded_eq_halfCount {n m b : ℕ} (hm : m ≤ n - 1)
     (hbm : b ≤ m + 1) :
     #(jonesWordsBounded n m b) = halfCount (m + 1 + b) (m + 1 - b) := by
@@ -259,8 +278,8 @@ private theorem card_jonesWordsBounded_eq_halfCount {n m b : ℕ} (hm : m ≤ n 
           Nat.sub_self, ← Nat.add_assoc (m + 1 + 1) (m + 1) 1, halfCount_succ_zero,
           Nat.add_sub_cancel_left]
 
-/-- **The Catalan count of Jones reduced words.** On `n` strands there are `catalan n` Jones
-reduced words. -/
+/-- *The Catalan count of Jones reduced words.* On {lean}`n` strands there are {lean}`catalan n`
+Jones reduced words. -/
 @[simp]
 theorem card_jonesWord (n : ℕ) : Fintype.card (JonesWord n) = catalan n := by
   rw [← Finset.card_univ, ← jonesWordsBounded_top n]
@@ -281,16 +300,16 @@ section Dimension
 
 variable {R : Type*} [CommSemiring R]
 
-/-- Over any commutative semiring `R`, the Temperley–Lieb algebra `TemperleyLieb R δ n` is finitely
-generated as an `R`-module. In particular, over any field it is finite-dimensional, and so is every
-quotient of it by an `A`-submodule (including any `R`-submodule or left, right, or two-sided
-ideal). -/
+/-- Over any commutative semiring {lean}`R`, the Temperley–Lieb algebra {lean}`TemperleyLieb R δ n`
+is finitely generated as an {lean}`R`-module. In particular, over any field it is
+finite-dimensional, and so is every quotient of it by an $`A`-submodule (including any
+{lean}`R`-submodule or left, right, or two-sided ideal). -/
 instance (δ : R) (n : ℕ) : Module.Finite R (TemperleyLieb R δ n) := by
   have : Module.Finite R (JonesWord n →₀ R) := Module.Finite.of_basis Finsupp.basisSingleOne
   refine Module.Finite.of_surjective (Finsupp.linearCombination R (JonesWord.eval δ)) ?_
   rw [← LinearMap.range_eq_top, Finsupp.range_linearCombination, span_range_jonesWord_eval]
 
-/-- Under any surjective `R`-linear map out of `TemperleyLieb R δ n`, the images of the
+/-- Under any surjective {lean}`R`-linear map out of {lean}`TemperleyLieb R δ n`, the images of the
 reduced-word evaluations span the target module. -/
 theorem span_range_comp_jonesWord_eval_of_surjective {M : Type*} [AddCommMonoid M] [Module R M]
     {δ : R} {n : ℕ} (f : TemperleyLieb R δ n →ₗ[R] M) (hf : Function.Surjective f) :
@@ -298,8 +317,8 @@ theorem span_range_comp_jonesWord_eval_of_surjective {M : Type*} [AddCommMonoid 
   rw [Set.range_comp, ← Submodule.map_span, span_range_jonesWord_eval, Submodule.map_top,
     LinearMap.range_eq_top.2 hf]
 
-/-- Any `R`-module admitting a surjective `R`-linear map from `TemperleyLieb R δ n` has `R`-rank
-at most `(catalan n : Cardinal)`. -/
+/-- Any {lean}`R`-module admitting a surjective {lean}`R`-linear map from
+{lean}`TemperleyLieb R δ n` has {lean}`R`-rank at most {lean}`(catalan n : Cardinal)`. -/
 theorem rank_le_catalan_of_surjective {M : Type*} [AddCommMonoid M] [Module R M]
     {δ : R} {n : ℕ} (f : TemperleyLieb R δ n →ₗ[R] M) (hf : Function.Surjective f) :
     Module.rank R M ≤ catalan n := by
@@ -311,45 +330,50 @@ theorem rank_le_catalan_of_surjective {M : Type*} [AddCommMonoid M] [Module R M]
     rw [rank_subsingleton, ← card_jonesWord n]
     exact_mod_cast Nat.succ_le_of_lt Fintype.card_pos
 
-/-- **Catalan rank bound.** Over any commutative semiring `R`, the `R`-rank of
-`TemperleyLieb R δ n` is at most `(catalan n : Cardinal)`. -/
+/-- *Catalan rank bound.* Over any commutative semiring {lean}`R`, the {lean}`R`-rank of
+{lean}`TemperleyLieb R δ n` is at most {lean}`(catalan n : Cardinal)`. -/
 theorem rank_le_catalan (δ : R) (n : ℕ) :
     Module.rank R (TemperleyLieb R δ n) ≤ catalan n :=
   rank_le_catalan_of_surjective LinearMap.id Function.surjective_id
 
-/-- Any `R`-module admitting a surjective `R`-linear map from `TemperleyLieb R δ n` has `finrank`
-at most `catalan n`. When `R` is a commutative ring, this applies in particular to every quotient of
-`TemperleyLieb R δ n` by an `A`-submodule (including any `R`-submodule or left, right, or two-sided
-ideal). -/
+/-- Any {lean}`R`-module admitting a surjective {lean}`R`-linear map from
+{lean}`TemperleyLieb R δ n` has {name (full := Module.finrank)}`finrank` at most {lean}`catalan n`.
+When {lean}`R` is a commutative ring, this applies in particular to every quotient of
+{lean}`TemperleyLieb R δ n` by an $`A`-submodule (including any {lean}`R`-submodule or left, right,
+or two-sided ideal). -/
 theorem finrank_le_catalan_of_surjective {M : Type*} [AddCommMonoid M] [Module R M]
     {δ : R} {n : ℕ} (f : TemperleyLieb R δ n →ₗ[R] M) (hf : Function.Surjective f) :
     Module.finrank R M ≤ catalan n :=
   Module.finrank_le_of_rank_le (rank_le_catalan_of_surjective f hf)
 
-/-- **Catalan `finrank` bound.** Over any commutative semiring `R`, the `finrank` of
-`TemperleyLieb R δ n` is at most `catalan n`. -/
+/-- *Catalan {name (full := Module.finrank)}`finrank` bound.* Over any commutative semiring
+{lean}`R`, the {name (full := Module.finrank)}`finrank` of {lean}`TemperleyLieb R δ n` is at most
+{lean}`catalan n`. -/
 theorem finrank_le_catalan (δ : R) (n : ℕ) :
     Module.finrank R (TemperleyLieb R δ n) ≤ catalan n :=
   finrank_le_catalan_of_surjective LinearMap.id Function.surjective_id
 
-/-- Any quotient of `TemperleyLieb S δ n` by an `A`-submodule (in particular by an `S`-submodule
-or by any left, right, or two-sided ideal) has `S`-rank at most `(catalan n : Cardinal)`. -/
+/-- Any quotient of {lean}`TemperleyLieb S δ n` by an {lean}`A`-submodule (in particular by an
+{lean}`S`-submodule or by any left, right, or two-sided ideal) has {lean}`S`-rank at most
+{lean}`(catalan n : Cardinal)`. -/
 theorem rank_quotient_le_catalan {S A : Type*} [CommRing S] [Ring A] {δ : S} {n : ℕ}
     [Module A (TemperleyLieb S δ n)] [SMul S A] [IsScalarTower S A (TemperleyLieb S δ n)]
     (p : Submodule A (TemperleyLieb S δ n)) :
     Module.rank S (TemperleyLieb S δ n ⧸ p) ≤ catalan n :=
   rank_le_catalan_of_surjective (p.mkQ.restrictScalars S) p.mkQ_surjective
 
-/-- Any quotient of `TemperleyLieb S δ n` by an `A`-submodule (in particular by an `S`-submodule
-or by any left, right, or two-sided ideal) has `finrank` at most `catalan n`. -/
+/-- Any quotient of {lean}`TemperleyLieb S δ n` by an {lean}`A`-submodule (in particular by an
+{lean}`S`-submodule or by any left, right, or two-sided ideal) has
+{name (full := Module.finrank)}`finrank` at most {lean}`catalan n`. -/
 theorem finrank_quotient_le_catalan {S A : Type*} [CommRing S] [Ring A] {δ : S} {n : ℕ}
     [Module A (TemperleyLieb S δ n)] [SMul S A] [IsScalarTower S A (TemperleyLieb S δ n)]
     (p : Submodule A (TemperleyLieb S δ n)) :
     Module.finrank S (TemperleyLieb S δ n ⧸ p) ≤ catalan n :=
   finrank_le_catalan_of_surjective (p.mkQ.restrictScalars S) p.mkQ_surjective
 
-/-- When an `R`-linear map out of `TemperleyLieb R δ n` has range of `finrank` at least
-`catalan n`, the `finrank` of `TemperleyLieb R δ n` equals `catalan n`. -/
+/-- When an {lean}`R`-linear map out of {lean}`TemperleyLieb R δ n` has range of
+{name (full := Module.finrank)}`finrank` at least {lean}`catalan n`, the
+{name (full := Module.finrank)}`finrank` of {lean}`TemperleyLieb R δ n` equals {lean}`catalan n`. -/
 theorem finrank_eq_catalan_of_catalan_le_finrank_range
     {M : Type*} [AddCommMonoid M] [Module R M] {δ : R} {n : ℕ}
     (f : TemperleyLieb R δ n →ₗ[R] M) (hf : catalan n ≤ Module.finrank R (LinearMap.range f)) :
@@ -358,14 +382,14 @@ theorem finrank_eq_catalan_of_catalan_le_finrank_range
     Module.finrank_le_finrank_of_rank_le_rank (lift_rank_range_le f)
       ((rank_le_catalan δ n).trans_lt Cardinal.natCast_lt_aleph0)
 
-/-- Free `R`-basis of `TemperleyLieb R δ n` indexed by `JonesWord n`, given linear independence of
-the reduced-word evaluations `JonesWord.eval δ`. -/
+/-- Free {lean}`R`-basis of {lean}`TemperleyLieb R δ n` indexed by {lean}`JonesWord n`, given linear
+independence of the reduced-word evaluations {lean}`JonesWord.eval δ`. -/
 noncomputable def basisJonesWord {δ : R} {n : ℕ}
     (h : LinearIndependent R (JonesWord.eval (R := R) δ (n := n))) :
     Module.Basis (JonesWord n) R (TemperleyLieb R δ n) :=
   Module.Basis.mk h (span_range_jonesWord_eval δ n).ge
 
-/-- Basis vector of `basisJonesWord h` at `w` is `w.eval δ`. -/
+/-- Basis vector of {lean}`basisJonesWord h` at {lean}`w` is {lean}`w.eval δ`. -/
 @[simp]
 theorem basisJonesWord_apply {δ : R} {n : ℕ}
     (h : LinearIndependent R (JonesWord.eval (R := R) δ (n := n))) (w : JonesWord n) :
@@ -377,17 +401,19 @@ section Orzech
 variable [OrzechProperty R] {δ : R} {n : ℕ}
 
 /-- Over a commutative semiring satisfying the Orzech property (in particular over any commutative
-ring or field), if `TemperleyLieb R δ n` has `finrank` at least `catalan n`, then the evaluations
-`JonesWord.eval δ` are `R`-linearly independent. -/
+ring or field), if {lean}`TemperleyLieb R δ n` has {name (full := Module.finrank)}`finrank` at least
+{lean}`catalan n`, then the evaluations {lean}`JonesWord.eval δ` are {lean}`R`-linearly independent.
+-/
 theorem linearIndependent_jonesWord_eval_of_catalan_le_finrank
     (h : catalan n ≤ Module.finrank R (TemperleyLieb R δ n)) :
     LinearIndependent R (JonesWord.eval (R := R) δ (n := n)) :=
   linearIndependent_of_top_le_span_of_card_le_finrank
     (span_range_jonesWord_eval δ n).ge ((card_jonesWord n).trans_le h)
 
-/-- **Representation faithfulness criterion.** Over a commutative semiring with the Orzech property
-(including every commutative ring and field), any `R`-linear map out of `TemperleyLieb R δ n` whose
-range has `finrank` at least `catalan n` is injective. -/
+/-- *Representation faithfulness criterion.* Over a commutative semiring with the Orzech property
+(including every commutative ring and field), any {lean}`R`-linear map out of
+{lean}`TemperleyLieb R δ n` whose range has {name (full := Module.finrank)}`finrank` at least
+{lean}`catalan n` is injective. -/
 theorem injective_of_catalan_le_finrank_range {M : Type*} [AddCommMonoid M] [Module R M]
     (f : TemperleyLieb R δ n →ₗ[R] M) (hf : catalan n ≤ Module.finrank R (LinearMap.range f)) :
     Function.Injective f := by

@@ -8,35 +8,40 @@ module
 public import TauCeti.Algebra.TemperleyLieb.Category.Presentation
 public import TauCeti.Algebra.TemperleyLieb.Category.Trace
 public import TauCeti.Algebra.TemperleyLieb.MarkovTrace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The diagrammatic trace is the Markov trace of the presented tower
 
-The diagrammatic Markov trace `TauCeti.TLAlg.trace`, which closes every strand of a diagram, is
-**tracial**: `trace (x * y) = trace (y * x)` (`TauCeti.TLAlg.trace_mul_comm`), that is, closing is
-cyclic on products of diagrams. Its pullback along the comparison map
-`TauCeti.TemperleyLieb.toTLAlg` from the presented algebras is a Markov trace on the presented
-tower (`TauCeti.TemperleyLieb.isMarkovTrace_trace_comp_toTLAlg`), so the `IsMarkovTrace` API of
-the presented algebras applies to it. In particular, for a unit `q` with `δ = -(q + q⁻¹)`, this
-pullback is the spin-model trace `TauCeti.TemperleyLieb.markovTrace q hδ`
-(`TauCeti.TemperleyLieb.trace_toTLAlg_eq_markovTrace`). On the diagram algebras the diagrammatic
-trace is the only family of linear forms that is tracial, normalized on no strands, compatible
-with the tower and has the Markov property (`TauCeti.TLAlg.eq_trace`).
+The diagrammatic Markov trace {name}`TauCeti.TLAlg.trace`, which closes every strand of a diagram,
+is *tracial*: {tactic}`trace (x * y) = trace (y * x)` ({forward}`TauCeti.TLAlg.trace_mul_comm`),
+that is, closing is cyclic on products of diagrams. Its pullback along the comparison map
+{name}`TauCeti.TemperleyLieb.toTLAlg` from the presented algebras is a Markov trace on the presented
+tower ({forward}`TauCeti.TemperleyLieb.isMarkovTrace_trace_comp_toTLAlg`), so the
+{forward_lean (ns := TauCeti.TemperleyLieb)}`IsMarkovTrace` API of the presented algebras applies to
+it. In particular, for a unit $`q` with $`\delta = -(q + q^{-1})`, this pullback is the spin-model
+trace {name}`TauCeti.TemperleyLieb.markovTrace` applied to $`q` and the hypothesis hδ
+({forward}`TauCeti.TemperleyLieb.trace_toTLAlg_eq_markovTrace`). On the diagram algebras the
+diagrammatic trace is the only family of linear forms that is tracial, normalized on no strands,
+compatible with the tower and has the Markov property ({forward}`TauCeti.TLAlg.eq_trace`).
 
 ## Main results
 
-* `TauCeti.TemperleyLieb.isMarkovTrace_trace_comp_toTLAlg`: the diagrammatic trace is a Markov
-  trace on the presented algebras.
-* `TauCeti.TemperleyLieb.trace_toTLAlg_eq_markovTrace`: comparison with the spin-model trace.
-* `TauCeti.TLAlg.trace_mul_comm`: traciality of the diagrammatic trace.
-* `TauCeti.TLAlg.eq_trace`: uniqueness of the diagrammatic trace.
+* {forward}`TauCeti.TemperleyLieb.isMarkovTrace_trace_comp_toTLAlg`: the diagrammatic trace is a
+  Markov trace on the presented algebras.
+* {forward}`TauCeti.TemperleyLieb.trace_toTLAlg_eq_markovTrace`: comparison with the spin-model
+  trace.
+* {forward}`TauCeti.TLAlg.trace_mul_comm`: traciality of the diagrammatic trace.
+* {forward}`TauCeti.TLAlg.eq_trace`: uniqueness of the diagrammatic trace.
 
 ## References
 
-* V. F. R. Jones, *Index for subfactors*, Invent. Math. 72 (1983), 1–25, §§3–4.
-* F. M. Goodman, P. de la Harpe and V. F. R. Jones, *Coxeter graphs and towers of algebras*,
+* V. F. R. Jones, _Index for subfactors_, Invent. Math. 72 (1983), 1–25, §§3–4.
+* F. M. Goodman, P. de la Harpe and V. F. R. Jones, _Coxeter graphs and towers of algebras_,
   MSRI Publications 14, Springer, 1989, §2.8.
-* J. Chen, *The Temperley–Lieb categories and skein modules*, arXiv:1502.06845, Lemma 5.1.5.
+* J. Chen, _The Temperley–Lieb categories and skein modules_, arXiv:1502.06845, Lemma 5.1.5.
 -/
 
 public section
@@ -49,10 +54,10 @@ namespace TemperleyLieb
 
 variable {R : Type u} [CommRing R] {δ : R}
 
-/-- The diagrammatic trace, pulled back along `toTLAlg`, agrees with every Markov trace on the
-presented algebras. The argument is that of `TauCeti.TemperleyLieb.IsMarkovTraceUpTo.unique`, with
-the expectation identities of `TauCeti.TLAlg.condExp` supplying the reductions on the diagram
-side. -/
+/-- The diagrammatic trace, pulled back along {name}`toTLAlg`, agrees with every Markov trace on the
+presented algebras. The argument is that of {name}`TauCeti.TemperleyLieb.IsMarkovTraceUpTo.unique`,
+with the expectation identities of {name}`TauCeti.TLAlg.condExp` supplying the reductions on the
+diagram side. -/
 private theorem trace_comp_toTLAlg_eq_of_isMarkovTrace
     {τ : ∀ n : ℕ, TemperleyLieb R δ n →ₗ[R] R} (hτ : IsMarkovTrace R δ τ) :
     ∀ n : ℕ, TLAlg.trace R δ n ∘ₗ (toTLAlg R δ n).toLinearMap = τ n
@@ -75,17 +80,17 @@ private theorem trace_comp_toTLAlg_eq_of_isMarkovTrace
       rw [LinearMap.comp_apply, AlgHom.toLinearMap_apply, ← TLAlg.trace_condExp]
       simp [toTLAlg_strandIncl, toTLAlg_e, ← ih, hτ.map_strandIncl_mul_e_last_mul]
 
-/-- **The diagrammatic trace is a Markov trace** on the presented Temperley–Lieb algebras: closing
-all strands of the image under `toTLAlg` is tracial, compatible with the strand inclusions, has the
-Markov property and sends `1` to `δ ^ n`. -/
+/-- *The diagrammatic trace is a Markov trace* on the presented Temperley–Lieb algebras: closing all
+strands of the image under {name}`toTLAlg` is tracial, compatible with the strand inclusions, has
+the Markov property and sends $`1` to $`\delta^n`. -/
 theorem isMarkovTrace_trace_comp_toTLAlg :
     IsMarkovTrace R δ fun n ↦ (TLAlg.trace R δ n).comp (toTLAlg R δ n).toLinearMap := by
   obtain ⟨τ, hτ⟩ := exists_isMarkovTrace R δ
   convert hτ using 1
   exact funext (trace_comp_toTLAlg_eq_of_isMarkovTrace hτ)
 
-/-- For a unit `q` with `δ = -(q + q⁻¹)`, the pullback of the diagrammatic trace along `toTLAlg`
-is the spin-model trace `TauCeti.TemperleyLieb.markovTrace q hδ`. -/
+/-- For a unit {lean}`q` with $`\delta = -(q + q^{-1})`, the pullback of the diagrammatic trace
+along {name}`toTLAlg` is the spin-model trace {lean}`TauCeti.TemperleyLieb.markovTrace q hδ`. -/
 theorem trace_toTLAlg_eq_markovTrace (q : Rˣ) (hδ : δ = -((q : R) + ((q⁻¹ : Rˣ) : R))) {n : ℕ}
     (x : TemperleyLieb R δ n) : TLAlg.trace R δ n (toTLAlg R δ n x) = markovTrace q hδ x :=
   LinearMap.congr_fun (congrFun (isMarkovTrace_trace_comp_toTLAlg.eq_markovTrace q hδ) n) x
@@ -96,15 +101,15 @@ namespace TLAlg
 
 variable {R : Type u} [CommRing R] {δ : R}
 
-/-- **Traciality** of the diagrammatic trace: `trace (x * y) = trace (y * x)`. -/
+/-- *Traciality* of the diagrammatic trace: {tactic}`trace (x * y) = trace (y * x)`. -/
 theorem trace_mul_comm {n : ℕ} (x y : TLAlg R δ n) : trace R δ n (x * y) = trace R δ n (y * x) := by
   obtain ⟨a, rfl⟩ := TemperleyLieb.toTLAlg_surjective R δ n x
   obtain ⟨b, rfl⟩ := TemperleyLieb.toTLAlg_surjective R δ n y
   simpa using TemperleyLieb.isMarkovTrace_trace_comp_toTLAlg.map_mul_comm n a b
 
-/-- **Uniqueness of the diagrammatic trace**: a family of linear forms on the diagram algebras that
-is tracial, sends the unit on no strands to `1`, is multiplied by `δ` under the tower inclusion and
-has the Markov property is the diagrammatic trace. -/
+/-- *Uniqueness of the diagrammatic trace*: a family of linear forms on the diagram algebras that is
+tracial, sends the unit on no strands to $`1`, is multiplied by {lean}`δ` under the tower inclusion
+and has the Markov property is the diagrammatic trace. -/
 theorem eq_trace {tr : ∀ n : ℕ, TLAlg R δ n →ₗ[R] R} (h_zero : tr 0 1 = 1)
     (h_mul_comm : ∀ n (x y : TLAlg R δ n), tr n (x * y) = tr n (y * x))
     (h_incl : ∀ n (x : TLAlg R δ n), tr (n + 1) (incl R δ n x) = δ * tr n x)

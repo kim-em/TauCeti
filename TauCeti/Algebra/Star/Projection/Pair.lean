@@ -8,37 +8,43 @@ module
 public import Mathlib.Algebra.Star.StarProjection
 public import TauCeti.Algebra.Ring.Idempotent.Pair
 import Mathlib.Tactic.NoncommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairs of star projections
 
-Let `p` and `q` be star projections in a star ring. Their intertwiner
-`z = TauCeti.intertwiner p q = q * p + (1 - q) * (1 - p)` satisfies `z * p = q * z`
-(`IsIdempotentElem.intertwiner_mul`), `star z = intertwiner q p`, and
+Let $`p` and $`q` be star projections in a star ring. Their intertwiner $`z = `
+{forward_lean}`TauCeti.intertwiner p q = q * p + (1 - q) * (1 - p)` satisfies
+$`z \cdot p = q \cdot z` ({name}`IsIdempotentElem.intertwiner_mul`),
+$`\operatorname{star}(z) = \operatorname{intertwiner}(q, p)`, and
 
-`star z * z = z * star z = 1 - (p - q) ^ 2` and `z + star z = 2 * (1 - (p - q) ^ 2)`,
+$`\operatorname{star}(z) \cdot z = z \cdot \operatorname{star}(z) = 1 - (p - q)^2` and
+{forward_lean}`z + star z = 2 * (1 - (p - q) ^ 2)`,
 
-where `(p - q) ^ 2` commutes with `p` and `q` (`IsIdempotentElem.commute_sub_sq_left`). In a
-C⋆-algebra these identities show that `z` is invertible when `‖p - q‖ < 1`, and that the unitary
-part `z * (1 - (p - q) ^ 2) ^ (-1 / 2)` of its polar decomposition conjugates `p` to `q`
-(`IsStarProjection.exists_mem_unitary_mul_mul_star_eq_of_norm_sub_lt_one`).
+where $`(p - q)^2` commutes with $`p` and $`q` ({name}`IsIdempotentElem.commute_sub_sq_left`). In a
+C⋆-algebra these identities show that $`z` is invertible when $`\|p - q\| < 1`, and that the unitary
+part $`z \cdot (1 - (p - q)^2)^{-1 / 2}` of its polar decomposition conjugates $`p` to $`q`
+({name (scope := "TauCeti.Analysis.CStarAlgebra.Projection.Perturbation")}`IsStarProjection.exists_mem_unitary_mul_mul_star_eq_of_norm_sub_lt_one`).
 
-If `p` and `q` are idempotents self-adjoint relative to `J` instead, their intertwiner satisfies
-`star z * J * z = J * (1 - (p - q) ^ 2)`, even when `J` is not invertible.
+If $`p` and $`q` are idempotents self-adjoint relative to $`J` instead, their intertwiner satisfies
+{forward_lean}`star z * J * z = J * (1 - (p - q) ^ 2)`, even when $`J` is not invertible.
 
 ## References
 
-* M. Rørdam, F. Larsen and N. Laustsen, *An Introduction to K-Theory for C⋆-Algebras*,
+* M. Rørdam, F. Larsen and N. Laustsen, _An Introduction to K-Theory for C⋆-Algebras_,
   Cambridge University Press (2000), Section 2.2.
-* T. Kato, *Perturbation Theory for Linear Operators*, Springer, Chapter I, §4.6.
+* T. Kato, _Perturbation Theory for Linear Operators_, Springer, Chapter I, §4.6.
 -/
 
 public section
 
 open TauCeti
 
-/-- If two idempotents are self-adjoint relative to `J`, their intertwiner `z` satisfies
-`star z * J * z = J * (1 - (p - q) ^ 2)`. The element `J` need not be invertible. -/
+/-- If two idempotents are self-adjoint relative to {lean}`J`, their intertwiner $`z` satisfies
+{forward_lean}`star z * J * z = J * (1 - (p - q) ^ 2)`. The element {lean}`J` need not be
+invertible. -/
 theorem IsIdempotentElem.star_intertwiner_mul_mul_intertwiner {R : Type*} [Ring R] [StarRing R]
     {p q J : R} (hp : IsIdempotentElem p) (hq : IsIdempotentElem q)
     (hpJ : star p * J = J * p) (hqJ : star q * J = J * q) :
@@ -54,19 +60,21 @@ namespace IsStarProjection
 
 variable {R : Type*} [Ring R] [StarRing R] {p q : R}
 
-/-- The star of the intertwiner `q * p + (1 - q) * (1 - p)` is the intertwiner
-`p * q + (1 - p) * (1 - q)` in the opposite direction. -/
+/-- The star of the intertwiner $`q \cdot p + (1 - q) \cdot (1 - p)` is the intertwiner
+$`p \cdot q + (1 - p) \cdot (1 - q)` in the opposite direction. -/
 theorem star_intertwiner (hp : IsStarProjection p) (hq : IsStarProjection q) :
     star (intertwiner p q) = intertwiner q p := by
   simp [intertwiner_def, star_sub, hp.isSelfAdjoint.star_eq, hq.isSelfAdjoint.star_eq]
 
-/-- For the intertwiner `z = q * p + (1 - q) * (1 - p)`, `star z * z = 1 - (p - q) ^ 2`. -/
+/-- For the intertwiner $`z = q \cdot p + (1 - q) \cdot (1 - p)`,
+{forward_lean}`star z * z = 1 - (p - q) ^ 2`. -/
 theorem star_intertwiner_mul_intertwiner (hp : IsStarProjection p) (hq : IsStarProjection q) :
     star (intertwiner p q) * intertwiner p q = 1 - (p - q) ^ 2 := by
   rw [hp.star_intertwiner hq]
   exact hp.isIdempotentElem.intertwiner_swap_mul_intertwiner hq.isIdempotentElem
 
-/-- For the intertwiner `z = q * p + (1 - q) * (1 - p)`, `z * star z = 1 - (p - q) ^ 2`. -/
+/-- For the intertwiner $`z = q \cdot p + (1 - q) \cdot (1 - p)`,
+{forward_lean}`z * star z = 1 - (p - q) ^ 2`. -/
 theorem intertwiner_mul_star_intertwiner (hp : IsStarProjection p) (hq : IsStarProjection q) :
     intertwiner p q * star (intertwiner p q) = 1 - (p - q) ^ 2 := by
   have h := hq.star_intertwiner_mul_intertwiner hp
@@ -74,7 +82,8 @@ theorem intertwiner_mul_star_intertwiner (hp : IsStarProjection p) (hq : IsStarP
   rw [hp.star_intertwiner hq]
   exact h
 
-/-- For the intertwiner `z = q * p + (1 - q) * (1 - p)`, `z + star z = 2 * (1 - (p - q) ^ 2)`. -/
+/-- For the intertwiner $`z = q \cdot p + (1 - q) \cdot (1 - p)`,
+{forward_lean}`z + star z = 2 * (1 - (p - q) ^ 2)`. -/
 theorem intertwiner_add_star_intertwiner (hp : IsStarProjection p) (hq : IsStarProjection q) :
     intertwiner p q + star (intertwiner p q) = 2 * (1 - (p - q) ^ 2) := by
   rw [hp.star_intertwiner hq, intertwiner_def, intertwiner_def,

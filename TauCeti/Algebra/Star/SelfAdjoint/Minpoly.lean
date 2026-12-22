@@ -15,21 +15,26 @@ import Mathlib.Tactic.ComputeDegree
 import TauCeti.Algebra.Polynomial.Star
 import TauCeti.Algebra.Star.Basic
 import TauCeti.FieldTheory.Minpoly.Dvd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal polynomials of self-adjoint elements under a positive functional
 
-Let `E` be a real algebra with an `ℝ`-linear involution `star`, and `t : E →ₗ[ℝ] ℝ` a linear
-functional with `t (x * star x) > 0` for every `x ≠ 0`. This is the shape of a real matrix algebra
-with its standard adjoint and trace, and of `ℝ ⊗_ℚ End⁰(A)` for a polarized abelian variety `A`
-with the Rosati involution.
+Let $`E` be a real algebra with an $`\mathbb{R}`-linear involution {name}`star`, and
+$`t \colon E \to \mathbb{R}` a linear functional with $`t(x \cdot \operatorname{star}(x)) > 0` for
+every $`x \ne 0`. This is the shape of a real matrix algebra with its standard adjoint and trace,
+and of $`\mathbb{R} \otimes_{\mathbb{Q}} \operatorname{End}^0(A)` for a polarized abelian variety
+$`A` with the Rosati involution.
 
-The spectral theory of a self-adjoint element `a` integral over `ℝ` is then algebraic: its minimal
-polynomial is squarefree and splits over `ℝ` (`IsSelfAdjoint.squarefree_minpoly`,
-`IsSelfAdjoint.splits_minpoly`), so a real polynomial vanishes at `a` exactly when it vanishes at
-the roots of the minimal polynomial (`IsSelfAdjoint.aeval_eq_zero_iff`). Polynomials
-interpolating a function on these roots therefore act as a functional calculus
-(`IsSelfAdjoint.aeval_eq_aeval_iff`, `IsSelfAdjoint.aeval_eq_self_iff`).
+The spectral theory of a self-adjoint element $`a` integral over $`\mathbb{R}` is then algebraic:
+its minimal polynomial is squarefree and splits over $`\mathbb{R}`
+({forward}`IsSelfAdjoint.squarefree_minpoly`, {forward}`IsSelfAdjoint.splits_minpoly`), so a real
+polynomial vanishes at $`a` exactly when it vanishes at the roots of the minimal polynomial
+({forward}`IsSelfAdjoint.aeval_eq_zero_iff`). Polynomials interpolating a function on these roots
+therefore act as a functional calculus ({forward}`IsSelfAdjoint.aeval_eq_aeval_iff`,
+{forward}`IsSelfAdjoint.aeval_eq_self_iff`).
 -/
 
 public section
@@ -38,7 +43,7 @@ open Polynomial
 
 variable {E : Type*} [Ring E] [Algebra ℝ E] [StarRing E] {t : E →ₗ[ℝ] ℝ}
 
-/-- A positive functional is nonnegative on every `x * star x`. -/
+/-- A positive functional is nonnegative on every {lean}`x * star x`. -/
 private theorem trace_mul_star_nonneg (hpos : ∀ x : E, x ≠ 0 → 0 < t (x * star x)) (x : E) :
     0 ≤ t (x * star x) := by
   rcases eq_or_ne x 0 with rfl | hx
@@ -49,8 +54,8 @@ namespace IsSelfAdjoint
 
 variable [StarModule ℝ E]
 
-/-- For a positive functional, a self-adjoint element `c` and a real `d > 0`, the element
-`c * c + d` is a left non-zero-divisor. -/
+/-- For a positive functional, a self-adjoint element {lean}`c` and a real $`d > 0`, the element
+$`c \cdot c + d` is a left non-zero-divisor. -/
 private theorem eq_zero_of_mul_self_add_algebraMap_mul_eq_zero
     (hpos : ∀ x : E, x ≠ 0 → 0 < t (x * star x)) {c : E} (hc : IsSelfAdjoint c) {d : ℝ}
     (hd : 0 < d) {x : E} (h : (c * c + algebraMap ℝ E d) * x = 0) : x = 0 := by
@@ -68,8 +73,8 @@ private theorem eq_zero_of_mul_self_add_algebraMap_mul_eq_zero
   have h2 := hpos (star x) (star_ne_zero.mpr hx)
   nlinarith
 
-/-- For a positive functional, the minimal polynomial over `ℝ` of a self-adjoint element integral
-over `ℝ` is squarefree. -/
+/-- For a positive functional, the minimal polynomial over $`\mathbb{R}` of a self-adjoint element
+integral over $`\mathbb{R}` is squarefree. -/
 theorem squarefree_minpoly (hpos : ∀ x : E, x ≠ 0 → 0 < t (x * star x)) {a : E}
     (ha : IsSelfAdjoint a) (hai : IsIntegral ℝ a) : Squarefree (minpoly ℝ a) := by
   rintro g ⟨h, hm⟩
@@ -85,7 +90,7 @@ theorem squarefree_minpoly (hpos : ∀ x : E, x ≠ 0 → 0 < t (x * star x)) {a
   exact isUnit_of_dvd_one ((mul_dvd_mul_iff_right hgh).mp hdvd')
 
 /-- For a positive functional, every complex root of the minimal polynomial of a self-adjoint
-element integral over `ℝ` is real. -/
+element integral over $`\mathbb{R}` is real. -/
 private theorem im_eq_zero_of_aeval_minpoly_eq_zero
     (hpos : ∀ x : E, x ≠ 0 → 0 < t (x * star x)) {a : E} (ha : IsSelfAdjoint a)
     (hai : IsIntegral ℝ a) {z : ℂ} (hz : aeval z (minpoly ℝ a) = 0) : z.im = 0 := by
@@ -109,15 +114,15 @@ private theorem im_eq_zero_of_aeval_minpoly_eq_zero
     (by positivity) ?_
   rw [← hQa, ← hh, minpoly.aeval]
 
-/-- For a positive functional, the minimal polynomial over `ℝ` of a self-adjoint element integral
-over `ℝ` splits over `ℝ`. -/
+/-- For a positive functional, the minimal polynomial over $`\mathbb{R}` of a self-adjoint element
+integral over $`\mathbb{R}` splits over $`\mathbb{R}`. -/
 theorem splits_minpoly (hpos : ∀ x : E, x ≠ 0 → 0 < t (x * star x)) {a : E}
     (ha : IsSelfAdjoint a) (hai : IsIntegral ℝ a) : (minpoly ℝ a).Splits :=
   Splits.of_splits_algebraMap (A := ℂ) (IsAlgClosed.splits _) fun z hz ↦ ⟨z.re, Complex.ext
     (by simp) (by simp [ha.im_eq_zero_of_aeval_minpoly_eq_zero hpos hai (mem_rootSet.mp hz).2])⟩
 
 /-- For a positive functional, a real polynomial vanishes at a self-adjoint element integral over
-`ℝ` exactly when it vanishes at every root of the element's minimal polynomial. -/
+$`\mathbb{R}` exactly when it vanishes at every root of the element's minimal polynomial. -/
 theorem aeval_eq_zero_iff (hpos : ∀ x : E, x ≠ 0 → 0 < t (x * star x)) {a : E}
     (ha : IsSelfAdjoint a) (hai : IsIntegral ℝ a) {f : ℝ[X]} :
     aeval a f = 0 ↔ ∀ μ ∈ (minpoly ℝ a).roots, f.eval μ = 0 := by
@@ -133,16 +138,16 @@ theorem aeval_eq_zero_iff (hpos : ∀ x : E, x ≠ 0 → 0 < t (x * star x)) {a 
   exact fun μ hμ ↦ (mem_roots hf0).mpr (hf μ hμ)
 
 /-- For a positive functional, two real polynomials agree at a self-adjoint element integral over
-`ℝ` exactly when they agree at every root of the element's minimal polynomial. -/
+$`\mathbb{R}` exactly when they agree at every root of the element's minimal polynomial. -/
 theorem aeval_eq_aeval_iff (hpos : ∀ x : E, x ≠ 0 → 0 < t (x * star x)) {a : E}
     (ha : IsSelfAdjoint a) (hai : IsIntegral ℝ a) {f g : ℝ[X]} :
     aeval a f = aeval a g ↔ ∀ μ ∈ (minpoly ℝ a).roots, f.eval μ = g.eval μ := by
   simp only [← sub_eq_zero (b := aeval a g), ← map_sub, ha.aeval_eq_zero_iff hpos hai, eval_sub,
     sub_eq_zero]
 
-/-- For a positive functional, a real polynomial `f` satisfies `f (a) = a` at a self-adjoint
-element `a` integral over `ℝ` exactly when `f μ = μ` at every root `μ` of the element's minimal
-polynomial. -/
+/-- For a positive functional, a real polynomial {lean}`f` satisfies $`f(a) = a` at a self-adjoint
+element {lean}`a` integral over $`\mathbb{R}` exactly when $`f \mu = \mu` at every root $`\mu` of
+the element's minimal polynomial. -/
 theorem aeval_eq_self_iff (hpos : ∀ x : E, x ≠ 0 → 0 < t (x * star x)) {a : E}
     (ha : IsSelfAdjoint a) (hai : IsIntegral ℝ a) {f : ℝ[X]} :
     aeval a f = a ↔ ∀ μ ∈ (minpoly ℝ a).roots, f.eval μ = μ := by

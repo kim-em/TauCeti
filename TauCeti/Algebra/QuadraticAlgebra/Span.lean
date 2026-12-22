@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.QuadraticAlgebra.Basic
 import Mathlib.LinearAlgebra.Span.Basic
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spanning families of a quadratic algebra
@@ -15,9 +18,10 @@ import Mathlib.Tactic.LinearCombination
 A family of elements of a quadratic algebra over a nontrivial commutative semiring that spans it
 cannot have all imaginary coordinates vanishing.
 
-Over `ℚ`, if `τ` has nonzero imaginary part and satisfies a primitive integral relation
-`a τ² = b τ + e`, then an element `x = m + n τ` with `x τ ∈ ℤ + ℤ τ` lies in `ℤ + ℤ (a τ)`
-(`QuadraticAlgebra.exists_int_eq_add_mul_of_mul_eq_add_mul`).
+Over $`\mathbb{Q}`, if $`\tau` has nonzero imaginary part and satisfies a primitive integral
+relation $`a \tau^2 = b \tau + e`, then an element $`x = m + n \tau` with
+$`x \tau \in \mathbb{Z} + \mathbb{Z} \tau` lies in $`\mathbb{Z} + \mathbb{Z} (a \tau)`
+({forward}`QuadraticAlgebra.exists_int_eq_add_mul_of_mul_eq_add_mul`).
 -/
 
 public section
@@ -34,9 +38,11 @@ theorem exists_im_ne_zero_of_span_range_eq_top {R ι : Type*} [CommSemiring R] [
     LinearMap.ext_on_range hspan hzero
   simpa using congrArg (fun f : QuadraticAlgebra R c d →ₗ[R] R ↦ f omega) h0
 
-/-- If `τ` has nonzero imaginary part and satisfies a primitive integral quadratic relation
-`a τ² = b τ + e`, then an element `x = m + n τ` with `x τ = r + s τ`, all coefficients integers,
-lies in `ℤ + ℤ (a τ)`: its coefficient `n` is divisible by `a`. -/
+/-- If {lean}`τ` has nonzero imaginary part and satisfies a primitive integral quadratic relation
+$`a \tau^2 = b \tau + e`, then an element $`x = m + n \tau` with $`x \tau = r + s \tau`, all
+coefficients integers, lies in $`\mathbb{Z} + \mathbb{Z} (a \tau)`: its coefficient {lean}`n` is
+divisible by {lean}`a`.
+-/
 theorem exists_int_eq_add_mul_of_mul_eq_add_mul {d₁ d₂ : ℚ}
     {τ x : QuadraticAlgebra ℚ d₁ d₂} (hτim : τ.im ≠ 0) {a b e : ℤ}
     (hrel : (a : QuadraticAlgebra ℚ d₁ d₂) * (τ * τ) =

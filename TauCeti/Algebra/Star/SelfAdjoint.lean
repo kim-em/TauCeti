@@ -12,78 +12,87 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.Ring.Hom
 import TauCeti.Algebra.Ring.Involution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nilpotent self-adjoint elements, anticommutation and star transposition
 
-In a star monoid with zero whose star is proper (`IsProperStar`: `star x * x = 0` forces
-`x = 0`), such as a matrix ring over a star-ordered ring like `ℝ` or `ℂ`, a self-adjoint element
-`x` with `x * x = star x * x = 0` is zero. Since the powers of a self-adjoint element are
-self-adjoint, peeling off squares shows that a nilpotent self-adjoint element is zero. This is
-what rules out nonzero nilpotent ideals in an algebra of matrices closed under conjugate
+In a star monoid with zero whose star is proper ({name}`IsProperStar`:
+{forward_lean}`star x * x = 0` forces $`x = 0`), such as a matrix ring over a star-ordered ring like
+$`\mathbb{R}` or $`\mathbb{C}`, a self-adjoint element $`x` with
+$`x \cdot x = \operatorname{star}(x) \cdot x = 0` is zero. Since the powers of a self-adjoint
+element are self-adjoint, peeling off squares shows that a nilpotent self-adjoint element is zero.
+This is what rules out nonzero nilpotent ideals in an algebra of matrices closed under conjugate
 transposition.
 
-In a star ring, taking adjoints shows that an element anticommuting with a self-adjoint `γ` has an
-adjoint anticommuting with `γ`, as needed for gradings. Similarly, taking stars transposes
-one-sided relations with a self-adjoint element: `x * q = x` becomes `q * x = x` for self-adjoint
-`x`, and `q * u = 0` becomes `star u * q = 0`. For a self-adjoint `p`, the
-element `2 p - 1` is again self-adjoint, and its commutator `ξ p - p ξ` with a skew-adjoint `ξ`
-is self-adjoint. For a self-adjoint `x` in an additive group with a star-additive involution,
-`Fact (IsSelfAdjoint (-x))` is packaged from `Fact (IsSelfAdjoint x)`.
+In a star ring, taking adjoints shows that an element anticommuting with a self-adjoint $`\gamma`
+has an adjoint anticommuting with $`\gamma`, as needed for gradings. Similarly, taking stars
+transposes one-sided relations with a self-adjoint element: $`x \cdot q = x` becomes
+$`q \cdot x = x` for self-adjoint $`x`, and $`q \cdot u = 0` becomes {forward_lean}`star u * q = 0`.
+For a self-adjoint $`p`, the element $`2 p - 1` is again self-adjoint, and its commutator
+$`\xi p - p \xi` with a skew-adjoint $`\xi` is self-adjoint. For a self-adjoint $`x` in an additive
+group with a star-additive involution, {forward_lean}`Fact (IsSelfAdjoint (-x))` is packaged from
+$`\operatorname{Fact}(\operatorname{IsSelfAdjoint}(x))`.
 
-An infinite commutative ring without zero divisors has infinitely many self-adjoint elements: if
-the involution is the identity every element is self-adjoint, and otherwise, for `z` not fixed by
-`star`, an element `x` is determined by the self-adjoint elements `x + star x` and
-`z * x + star (z * x)`.
+An infinite commutative ring without zero divisors has infinitely many self-adjoint elements: if the
+involution is the identity every element is self-adjoint, and otherwise, for $`z` not fixed by
+{name}`star`, an element $`x` is determined by the self-adjoint elements
+$`x + \operatorname{star}(x)` and $`z \cdot x + \operatorname{star}(z \cdot x)`.
 
-For self-adjoint `A` and `ω`, elements `M` and `B` with `M * B = A` satisfy the energy identity
-`A - star (1 - ω • B) * A * (1 - ω • B) = star B * (ω • (M + star M) - (ω * ω) • A) * B` of a
-relaxed splitting. For square matrices, `star` is the conjugate transpose, and this identity gives
-the energy identities of the Householder–John theorem and of the successive over-relaxation
-iteration.
+For self-adjoint $`A` and $`\omega`, elements $`M` and $`B` with $`M \cdot B = A` satisfy the energy
+identity
+$`A - \operatorname{star}(1 - \omega \cdot B) \cdot A \cdot (1 - \omega \cdot B) = \operatorname{star}(B) \cdot (\omega \cdot (M + \operatorname{star}(M)) - (\omega \cdot \omega) \cdot A) \cdot B`
+of a relaxed splitting. For square matrices, {name}`star` is the conjugate transpose, and this
+identity gives the energy identities of the Householder–John theorem and of the successive
+over-relaxation iteration.
 
-Preservation of self-adjoint squares by an additive homomorphism also implies preservation
-of anticommutators on the self-adjoint part when the codomain has cancellative addition.
-Finally, in a star module over a star division ring `L` with nontrivial involution, any element `w`
-satisfying `w = x • star w` for some `x : L` becomes self-adjoint after scaling by a unit `y : Lˣ`.
+Preservation of self-adjoint squares by an additive homomorphism also implies preservation of
+anticommutators on the self-adjoint part when the codomain has cancellative addition. Finally, in a
+star module over a star division ring $`L` with nontrivial involution, any element $`w` satisfying
+$`w = x \cdot \operatorname{star}(w)` for some $`x : L` becomes self-adjoint after scaling by a unit
+$`y : L^x`.
 
 ## Main results
 
-* `IsSelfAdjoint.eq_zero_of_isNilpotent`: a nilpotent self-adjoint element is zero.
-* `IsSelfAdjoint.of_add_right`: if `e + x` and `e` are self-adjoint, then so is `x`.
-* `IsSelfAdjoint.mul_star_eq_neg_star_mul`: if `γ * x = -(x * γ)` for a self-adjoint `γ`, then
-  `γ * star x = -(star x * γ)`.
-* `IsSelfAdjoint.mul_eq_right_of_mul_eq_left`: for self-adjoint `x` and `q`, `x * q = x` implies
-  `q * x = x`.
-* `IsSelfAdjoint.star_mul_eq_zero_of_mul_eq_zero`: for self-adjoint `q`, `q * u = 0` implies
-  `star u * q = 0`.
-* `IsSelfAdjoint.two_mul_sub_one`: `2 p - 1` is self-adjoint for a self-adjoint `p`.
-* `IsSelfAdjoint.of_mul_eq_one`: a right inverse of a self-adjoint element is self-adjoint.
-* `IsSelfAdjoint.sub_star_one_sub_smul_mul_mul_one_sub_smul`: the identity
-  `A - star (1 - ω • B) * A * (1 - ω • B) = star B * (ω • (M + star M) - (ω * ω) • A) * B` for
-  self-adjoint `A` and `ω` and `M * B = A`.
-* `IsSelfAdjoint.mul_sub_mul_of_mem_skewAdjoint`: the commutator `ξ H - H ξ` of a skew-adjoint
-  `ξ` with a self-adjoint `H` is self-adjoint.
-* `IsSelfAdjoint.eq_zero_of_mem_skewAdjoint`: if `2` is invertible in the scalars, an element
-  that is both self-adjoint and skew-adjoint is zero.
-* `Units.inv_mem_skewAdjoint`: the inverse of a skew-adjoint unit is skew-adjoint.
-* `Units.star_mul_inv_star_of_star_eq_neg`: in a commutative star ring, for a skew-adjoint `a`
-  and a unit `u`, `star (a (star u)⁻¹) = -a u⁻¹`.
-* `Units.star_coe_map_eq_neg`: a star-preserving ring map preserves skew-adjoint units.
-* `TauCeti.exists_isSelfAdjoint_unit_smul`: in a star module over a star division ring `L` with
-  nontrivial involution, any element `w` with `w = x • star w` becomes self-adjoint after scaling
-  by a unit `y : Lˣ`.
-* `IsSelfAdjoint.eq_zero_of_add_smul_eq_zero`: if `2` is invertible in the scalars, `p` and `q`
-  are self-adjoint and `t` is a skew-adjoint unit, then `p + t • q = 0` forces `p = q = 0`.
-* `IsSelfAdjoint.eq_of_mul_eq_right`: uniqueness from mutual multiplication identities.
-* `TauCeti.infinite_selfAdjoint`: an infinite commutative ring without zero divisors has
+* {forward}`IsSelfAdjoint.eq_zero_of_isNilpotent`: a nilpotent self-adjoint element is zero.
+* {forward}`IsSelfAdjoint.of_add_right`: if $`e + x` and $`e` are self-adjoint, then so is $`x`.
+* {forward}`IsSelfAdjoint.mul_star_eq_neg_star_mul`: if $`\gamma \cdot x = -(x \cdot \gamma)` for a
+  self-adjoint $`\gamma`, then {forward_lean}`γ * star x = -(star x * γ)`.
+* {forward}`IsSelfAdjoint.mul_eq_right_of_mul_eq_left`: for self-adjoint $`x` and $`q`,
+  $`x \cdot q = x` implies $`q \cdot x = x`.
+* {forward}`IsSelfAdjoint.star_mul_eq_zero_of_mul_eq_zero`: for self-adjoint $`q`, $`q \cdot u = 0`
+  implies {forward_lean}`star u * q = 0`.
+* {forward}`IsSelfAdjoint.two_mul_sub_one`: $`2 p - 1` is self-adjoint for a self-adjoint $`p`.
+* {forward}`IsSelfAdjoint.of_mul_eq_one`: a right inverse of a self-adjoint element is self-adjoint.
+* {forward}`IsSelfAdjoint.sub_star_one_sub_smul_mul_mul_one_sub_smul`: the identity
+  $`A - \operatorname{star}(1 - \omega \cdot B) \cdot A \cdot (1 - \omega \cdot B) = \operatorname{star}(B) \cdot (\omega \cdot (M + \operatorname{star}(M)) - (\omega \cdot \omega) \cdot A) \cdot B`
+  for self-adjoint $`A` and $`\omega` and $`M \cdot B = A`.
+* {forward}`IsSelfAdjoint.mul_sub_mul_of_mem_skewAdjoint`: the commutator $`\xi H - H \xi` of a
+  skew-adjoint $`\xi` with a self-adjoint $`H` is self-adjoint.
+* {forward}`IsSelfAdjoint.eq_zero_of_mem_skewAdjoint`: if $`2` is invertible in the scalars, an
+  element that is both self-adjoint and skew-adjoint is zero.
+* {forward}`Units.inv_mem_skewAdjoint`: the inverse of a skew-adjoint unit is skew-adjoint.
+* {forward}`Units.star_mul_inv_star_of_star_eq_neg`: in a commutative star ring, for a skew-adjoint
+  $`a` and a unit $`u`, $`\operatorname{star}(a \, \operatorname{star}(u)^{-1}) = -a \, u^{-1}`.
+* {forward}`Units.star_coe_map_eq_neg`: a star-preserving ring map preserves skew-adjoint units.
+* {forward}`TauCeti.exists_isSelfAdjoint_unit_smul`: in a star module over a star division ring $`L`
+  with nontrivial involution, any element $`w` with $`w = x \cdot \operatorname{star}(w)` becomes
+  self-adjoint after scaling by a unit $`y : L^x`.
+* {forward}`IsSelfAdjoint.eq_zero_of_add_smul_eq_zero`: if $`2` is invertible in the scalars, $`p`
+  and $`q` are self-adjoint and $`t` is a skew-adjoint unit, then $`p + t \cdot q = 0` forces
+  $`p = q = 0`.
+* {forward}`IsSelfAdjoint.eq_of_mul_eq_right`: uniqueness from mutual multiplication identities.
+* {forward}`TauCeti.infinite_selfAdjoint`: an infinite commutative ring without zero divisors has
   infinitely many self-adjoint elements.
-* `TauCeti.isSelfAdjoint_neg_fact`: packages `Fact (IsSelfAdjoint (-x))` from
-  `Fact (IsSelfAdjoint x)`.
-* `IsSelfAdjoint.mulSkewAdjoint`, `IsSelfAdjoint.coe_mulSkewAdjoint`: left multiplication of a
-  skew-adjoint element by a self-adjoint element in a non-unital non-associative commutative star
-  ring.
-* `AddMonoidHom.map_mul_add_mul_of_isSelfAdjoint`: polarization of the self-adjoint square law.
+* {forward}`TauCeti.isSelfAdjoint_neg_fact`: packages {forward_lean}`Fact (IsSelfAdjoint (-x))` from
+  $`\operatorname{Fact}(\operatorname{IsSelfAdjoint}(x))`.
+* {forward}`IsSelfAdjoint.mulSkewAdjoint`, {forward}`IsSelfAdjoint.coe_mulSkewAdjoint`: left
+  multiplication of a skew-adjoint element by a self-adjoint element in a non-unital non-associative
+  commutative star ring.
+* {forward}`AddMonoidHom.map_mul_add_mul_of_isSelfAdjoint`: polarization of the self-adjoint square
+  law.
 -/
 
 public section
@@ -92,8 +101,9 @@ section Nilpotent
 
 variable {R : Type*} [MonoidWithZero R] [StarMul R] [IsProperStar R]
 
-/-- **A nilpotent self-adjoint element is zero** when the star is proper. Some such hypothesis is
-needed: over `ZMod 2` the symmetric matrix `!![1, 1; 1, 1]` squares to zero. -/
+/-- *A nilpotent self-adjoint element is zero* when the star is proper. Some such hypothesis is
+needed: over $`\mathbb{Z}/2` the symmetric matrix $`\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}`
+squares to zero. -/
 theorem IsSelfAdjoint.eq_zero_of_isNilpotent {x : R} (hx : IsSelfAdjoint x)
     (hnil : IsNilpotent x) : x = 0 := by
   obtain ⟨m, hm⟩ := hnil
@@ -109,12 +119,13 @@ theorem IsSelfAdjoint.eq_zero_of_isNilpotent {x : R} (hx : IsSelfAdjoint x)
 
 end Nilpotent
 
-/-- If `e + x` and `e` are self-adjoint, then so is `x`. -/
+/-- If $`e + x` and {lean}`e` are self-adjoint, then so is {lean}`x`. -/
 theorem IsSelfAdjoint.of_add_right {R : Type*} [AddCommGroup R] [StarAddMonoid R] {e x : R}
     (hex : IsSelfAdjoint (e + x)) (he : IsSelfAdjoint e) : IsSelfAdjoint x := by
   simpa using hex.sub he
 
-/-- An element anticommuting with a self-adjoint `γ` has an adjoint anticommuting with `γ`. -/
+/-- An element anticommuting with a self-adjoint {lean}`γ` has an adjoint anticommuting with
+{lean}`γ`. -/
 theorem IsSelfAdjoint.mul_star_eq_neg_star_mul {R : Type*} [NonUnitalNonAssocRing R]
     [StarRing R] {γ x : R} (hγ : IsSelfAdjoint γ) (h : γ * x = -(x * γ)) :
     γ * star x = -(star x * γ) := by
@@ -122,17 +133,18 @@ theorem IsSelfAdjoint.mul_star_eq_neg_star_mul {R : Type*} [NonUnitalNonAssocRin
   rw [star_mul, star_neg, star_mul, hγ.star_eq] at h'
   rw [h', neg_neg]
 
-/-- For self-adjoint `x` and `q`, taking stars turns `x * q = x` into `q * x = x`. -/
+/-- For self-adjoint {lean}`x` and {lean}`q`, taking stars turns $`x \cdot q = x` into
+$`q \cdot x = x`. -/
 theorem IsSelfAdjoint.mul_eq_right_of_mul_eq_left {R : Type*} [Mul R] [StarMul R] {x q : R}
     (hx : IsSelfAdjoint x) (hq : IsSelfAdjoint q) (h : x * q = x) : q * x = x := by
   simpa only [star_mul, hq.star_eq, hx.star_eq] using congrArg star h
 
-/-- For self-adjoint `q`, taking stars turns `q * u = 0` into `star u * q = 0`. -/
+/-- For self-adjoint {lean}`q`, taking stars turns $`q \cdot u = 0` into {lean}`star u * q = 0`. -/
 theorem IsSelfAdjoint.star_mul_eq_zero_of_mul_eq_zero {R : Type*} [NonUnitalNonAssocSemiring R]
     [StarRing R] {q u : R} (hq : IsSelfAdjoint q) (h : q * u = 0) : star u * q = 0 := by
   simpa only [star_mul, hq.star_eq, star_zero] using congrArg star h
 
-/-- For a self-adjoint `p`, `2 p - 1` is self-adjoint. -/
+/-- For a self-adjoint {lean}`p`, $`2 p - 1` is self-adjoint. -/
 theorem IsSelfAdjoint.two_mul_sub_one {R : Type*} [Ring R] [StarRing R] {p : R}
     (hp : IsSelfAdjoint p) : IsSelfAdjoint (2 * p - 1) := by
   rw [two_mul]
@@ -145,8 +157,9 @@ theorem IsSelfAdjoint.of_mul_eq_one {A : Type*} [Monoid A] [StarMul A] {R Rinv :
     simpa only [star_mul, hR.star_eq, star_one] using congrArg star hRRinv
   exact left_inv_eq_right_inv hstar hRRinv
 
-/-- The energy identity of a relaxed splitting: if `A` and `ω` are self-adjoint and `M * B = A`,
-then `A - star (1 - ω • B) * A * (1 - ω • B) = star B * (ω • (M + star M) - (ω * ω) • A) * B`. -/
+/-- The energy identity of a relaxed splitting: if {lean}`A` and {lean}`ω` are self-adjoint and
+$`M \cdot B = A`, then
+{lean}`A - star (1 - ω • B) * A * (1 - ω • B) = star B * (ω • (M + star M) - (ω * ω) • A) * B`. -/
 theorem IsSelfAdjoint.sub_star_one_sub_smul_mul_mul_one_sub_smul {S T : Type*} [Monoid S]
     [Star S] [Ring T] [StarRing T] [DistribMulAction S T] [StarModule S T] [IsScalarTower S T T]
     [SMulCommClass S T T] {A M B : T} (hA : IsSelfAdjoint A) (hMB : M * B = A) {ω : S}
@@ -168,12 +181,13 @@ theorem IsSelfAdjoint.sub_star_one_sub_smul_mul_mul_one_sub_smul {S T : Type*} [
           mul_assoc]
         abel
 
-/-- The commutator `ξ H - H ξ` of a skew-adjoint `ξ` with a self-adjoint `H` is self-adjoint. -/
+/-- The commutator $`\xi H - H \xi` of a skew-adjoint {lean}`ξ` with a self-adjoint {lean}`H` is
+self-adjoint. -/
 theorem IsSelfAdjoint.mul_sub_mul_of_mem_skewAdjoint {R : Type*} [NonUnitalRing R] [StarRing R]
     {ξ H : R} (hH : IsSelfAdjoint H) (hξ : ξ ∈ skewAdjoint R) : IsSelfAdjoint (ξ * H - H * ξ) := by
   simp [IsSelfAdjoint, hH.star_eq, skewAdjoint.mem_iff.mp hξ, neg_add_eq_sub]
 
-/-- If `2` is invertible in a ring of scalars, an element that is both self-adjoint and
+/-- If $`2` is invertible in a ring of scalars, an element that is both self-adjoint and
 skew-adjoint is zero. -/
 theorem IsSelfAdjoint.eq_zero_of_mem_skewAdjoint (R : Type*) {A : Type*} [Semiring R]
     [Invertible (2 : R)] [AddCommGroup A] [Module R A] [StarAddMonoid A] {x : A}
@@ -183,9 +197,11 @@ theorem IsSelfAdjoint.eq_zero_of_mem_skewAdjoint (R : Type*) {A : Type*} [Semiri
     exact h
   rw [← one_smul R x, ← invOf_mul_self (2 : R), mul_smul, two_smul, hxx, smul_zero]
 
-/-- A ring homomorphism commuting with the involutions maps a unit `j` with `star j = -j` to a unit
-with the same property. This is the condition on the parameter `j` of the unipotent elements of a
-splitting (`TauCeti.IsotropicSplitting.unipotent`) after base change. -/
+/-- A ring homomorphism commuting with the involutions maps a unit {lean}`j` with
+{lean}`star j = -j` to a unit with the same property. This is the condition on the parameter
+{lean}`j` of the unipotent elements of a splitting
+({name (scope := "TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.IsotropicSplitting")}`TauCeti.IsotropicSplitting.unipotent`)
+after base change. -/
 theorem Units.star_coe_map_eq_neg {R S : Type*} [Ring R] [StarRing R] [Ring S]
     [StarRing S] {f : R →+* S} (hf : ∀ r, f (star r) = star (f r)) {j : Rˣ}
     (hj : star (j : R) = -j) :
@@ -200,15 +216,15 @@ theorem Units.inv_mem_skewAdjoint {R : Type*} [Ring R] [StarRing R] {u : Rˣ}
   refine Units.eq_inv_of_mul_eq_one_left ?_
   rw [mul_neg, ← neg_mul, ← hu, ← star_mul, Units.inv_mul, star_one]
 
-/-- In a commutative star ring, for a skew-adjoint `a` (`star a = -a`) and a unit `u`,
-`star (a (star u)⁻¹) = -a u⁻¹`. -/
+/-- In a commutative star ring, for a skew-adjoint {lean}`a` ({lean}`star a = -a`) and a unit
+{lean}`u`, $`\operatorname{star}(a \, \operatorname{star}(u)^{-1}) = -a \, u^{-1}`. -/
 theorem Units.star_mul_inv_star_of_star_eq_neg {R : Type*} [CommRing R] [StarRing R] {a : R}
     (ha : star a = -a) (u : Rˣ) : star (a * ↑(star u)⁻¹) = -a * ↑u⁻¹ := by
   rw [star_mul', ha, ← Units.coe_star_inv, star_star, mul_comm]
 
-/-- **Self-adjoint coordinates along a skew-adjoint unit are unique**: if `2` is invertible in the
-scalars, `p` and `q` are self-adjoint and `t` is a skew-adjoint unit, then `p + t • q = 0` forces
-`p = 0` and `q = 0`. -/
+/-- *Self-adjoint coordinates along a skew-adjoint unit are unique*: if $`2` is invertible in the
+scalars, {lean}`p` and {lean}`q` are self-adjoint and {lean}`t` is a skew-adjoint unit, then
+$`p + t \cdot q = 0` forces $`p = 0` and $`q = 0`. -/
 theorem IsSelfAdjoint.eq_zero_of_add_smul_eq_zero (R : Type*) {E A : Type*} [Semiring R]
     [Invertible (2 : R)] [Ring E] [StarRing E] [AddCommGroup A] [Module R A] [Module E A]
     [StarAddMonoid A] [StarModule E A] {p q : A} {t : Eˣ} (hp : IsSelfAdjoint p)
@@ -220,7 +236,7 @@ theorem IsSelfAdjoint.eq_zero_of_add_smul_eq_zero (R : Type*) {E A : Type*} [Sem
   rw [hp0, zero_add] at h
   exact ⟨hp0, by rw [← one_smul E q, ← t.inv_mul, mul_smul, h, smul_zero]⟩
 
-/-- Two self-adjoint elements agreeing in range with an element `e` are equal.
+/-- Two self-adjoint elements agreeing in range with an element {lean}`e` are equal.
 For idempotents in a ring, the equations express equality of their principal right ideals. -/
 theorem IsSelfAdjoint.eq_of_mul_eq_right {A : Type*} [Semigroup A] [StarMul A] {e p q : A}
     (hp : IsSelfAdjoint p) (hq : IsSelfAdjoint q)
@@ -234,9 +250,10 @@ theorem IsSelfAdjoint.eq_of_mul_eq_right {A : Type*} [Semigroup A] [StarMul A] {
 
 namespace TauCeti
 
-/-- Package `IsSelfAdjoint (-x)` as a `Fact` from `Fact (IsSelfAdjoint x)`. Kept as a theorem
-rather than a global instance (for use via `have` or `attribute [local instance]`) so
-`Fact (IsSelfAdjoint ?x)` cannot loop on `-?y`. -/
+/-- Package {lean}`IsSelfAdjoint (-x)` as a {name}`Fact` from {lean}`Fact (IsSelfAdjoint x)`. Kept
+as a theorem rather than a global instance (for use via {tactic}`have` or
+{lit}`attribute [local instance]`) so {lean}`Fact (IsSelfAdjoint (?x : R))` cannot loop on
+{lean}`-?y`. -/
 theorem isSelfAdjoint_neg_fact {R : Type*} [AddGroup R] [StarAddMonoid R] (x : R)
     [h : Fact (IsSelfAdjoint x)] : Fact (IsSelfAdjoint (-x)) :=
   ⟨h.out.neg⟩
@@ -263,11 +280,12 @@ theorem infinite_selfAdjoint {R : Type*} [CommRing R] [NoZeroDivisors R] [StarRi
     exact Infinite.of_injective (fun x : R ↦ (⟨x, h x⟩ : selfAdjoint R))
       fun _ _ hxy ↦ congrArg Subtype.val hxy
 
-/-- In a star module `A` over a star division ring `L` with nontrivial involution, any `w : A`
-satisfying `w = x • star w` for some `x : L` becomes self-adjoint after scaling by a unit `y : Lˣ`.
+/-- In a star module {lean}`A` over a star division ring {lean}`L` with nontrivial involution, any
+$`w : A` satisfying {lean}`w = x • star w` for some $`x : L` becomes self-adjoint after scaling by a
+unit $`y : L^x`.
 
-Adapted from `New.exists_isSelfAdjoint_principalIdele_mul` in
-`src/Lib/GaloisRep/BaseChange/GlobalRoot.lean` of grh-lean
+Adapted from the source's lemma on self-adjoint multiples by principal ideles in
+the file src/Lib/GaloisRep/BaseChange/GlobalRoot.lean of grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), generalized from
 finite adeles of a CM field to an arbitrary star module over a star division ring. -/
 theorem exists_isSelfAdjoint_unit_smul {L A : Type*} [DivisionRing L] [StarRing L]
@@ -285,7 +303,7 @@ theorem exists_isSelfAdjoint_unit_smul {L A : Type*} [DivisionRing L] [StarRing 
   rw [h_scalar, add_smul, mul_smul, h_star]
   simpa only [star_smul, star_star] using IsSelfAdjoint.add_star_self (star z • w)
 
-/-- The image of a skew-adjoint scalar under `algebraMap` is skew-adjoint. -/
+/-- The image of a skew-adjoint scalar under {name}`algebraMap` is skew-adjoint. -/
 theorem algebraMap_mem_skewAdjoint {R A : Type*} [CommRing R] [StarRing R] [Ring A] [StarRing A]
     [Algebra R A] [StarModule R A] {t : R} (ht : t ∈ skewAdjoint R) :
     algebraMap R A t ∈ skewAdjoint A := by
@@ -301,7 +319,7 @@ def IsSelfAdjoint.mulSkewAdjoint {A : Type*} [NonUnitalNonAssocCommRing A] [Star
   ⟨u * β, by rw [skewAdjoint.mem_iff, star_mul, hu.star_eq, skewAdjoint.star_val_eq, neg_mul,
     mul_comm]⟩
 
-/-- The underlying element of `hu.mulSkewAdjoint β` is `u * β`. -/
+/-- The underlying element of {lean}`hu.mulSkewAdjoint β` is $`u \cdot \beta`. -/
 @[simp]
 theorem IsSelfAdjoint.coe_mulSkewAdjoint {A : Type*} [NonUnitalNonAssocCommRing A] [StarRing A]
     {u : A} (hu : IsSelfAdjoint u) (β : skewAdjoint A) :

@@ -7,29 +7,35 @@ module
 
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Parabolic.Basic
 public import TauCeti.Algebra.TypeAHeckeAlgebra.CanonicalTrace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The parabolic Frobenius system of a type-A Hecke algebra
 
-The projection `parabolicExpectation` onto a standard parabolic subalgebra keeps the PBW
-coefficients indexed by its subgroup and discards the others. It is a bimodule retraction,
-characterized by adjointness for the canonical symmetrizing trace.
+The projection
+{forward (full := TauCeti.TypeAHeckeAlgebra.parabolicExpectation)}`parabolicExpectation` onto a
+standard parabolic subalgebra keeps the PBW coefficients indexed by its subgroup and discards the
+others. It is a bimodule retraction, characterized by adjointness for the canonical symmetrizing
+trace.
 
-For minimal representatives `d` of the left cosets of the parabolic subgroup, the elements
-`T_d` and `T_(d⁻¹)` are dual relative to this projection. In particular, the right parabolic
-coset coordinates of `x` are `E(T_(d⁻¹) x)`. The two reconstruction formulas exhibit a
-Frobenius system for the extension. The resulting equivalence `parabolicFrobeniusEquiv`
-identifies the algebra with its parabolic-linear dual, the bimodule input for comparing
-induction and coinduction in the finite Hecke tower.
+For minimal representatives $`d` of the left cosets of the parabolic subgroup, the elements $`T_d`
+and $`T_{d^{-1}}` are dual relative to this projection. In particular, the right parabolic coset
+coordinates of $`x` are $`E(T_{d^{-1}} x)`. The two reconstruction formulas exhibit a Frobenius
+system for the extension. The resulting equivalence
+{forward (full := TauCeti.TypeAHeckeAlgebra.parabolicFrobeniusEquiv)}`parabolicFrobeniusEquiv`
+identifies the algebra with its parabolic-linear dual, the bimodule input for comparing induction
+and coinduction in the finite Hecke tower.
 
 Everything holds over an arbitrary commutative ring and unit parameter, without dividing by
 quantum integers, so these formulas also apply at singular specializations.
 
 ## References
 
-* M. Geck and G. Pfeiffer, *Characters of Finite Coxeter Groups and Iwahori-Hecke Algebras*,
+* M. Geck and G. Pfeiffer, _Characters of Finite Coxeter Groups and Iwahori-Hecke Algebras_,
   OUP (2000), Section 8.1, for the canonical symmetrizing trace.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), for parabolic coset bases.
 -/
 
@@ -226,8 +232,8 @@ theorem parabolicExpectation_Tw_inv_mul_Tw (J : Set (Fin (n - 1)))
     simp
   · simp [hde]
 
-/-- The right parabolic coset coordinate of `x` at `d` is obtained by multiplying by
-`T_(d⁻¹)` on the left and then applying the PBW projection. -/
+/-- The right parabolic coset coordinate of {lean}`x` at {lean}`d` is obtained by multiplying by
+$`T_{d^{-1}}` on the left and then applying the PBW projection. -/
 theorem parabolicCosetEquivRight_symm_apply (J : Set (Fin (n - 1)))
     (x : TypeAHeckeAlgebra R q n) (d : {d : W // cs.IsMinimalCosetRep J d}) :
     (parabolicCosetEquivRight q cs J).symm x d =
@@ -262,7 +268,7 @@ theorem sum_Tw_mul_parabolicExpectation [Fintype W] (J : Set (Fin (n - 1)))
 
 open Classical in
 /-- The second Frobenius reconstruction formula, with the relative coefficients on the left.
-Together with `sum_Tw_mul_parabolicExpectation`, this gives the two dual-basis identities. -/
+Together with {name}`sum_Tw_mul_parabolicExpectation`, this gives the two dual-basis identities. -/
 theorem sum_parabolicExpectation_mul_Tw_inv [Fintype W] (J : Set (Fin (n - 1)))
     (x : TypeAHeckeAlgebra R q n) :
     (∑ d : {d : W // cs.IsMinimalCosetRep J d},
@@ -341,8 +347,8 @@ private theorem parabolicTracePairing_inverse_left [Fintype W] (J : Set (Fin (n 
   rw [parabolicTracePairingInverse_apply]
   exact sum_Tw_mul_parabolicExpectation cs J x
 
-/-- Frobenius duality for a standard parabolic subalgebra. It sends `x` to the
-parabolic-linear map `y ↦ E(y x)`; the inverse is computed by the relative dual coset basis. -/
+/-- Frobenius duality for a standard parabolic subalgebra. It sends $`x` to the parabolic-linear map
+$`y \mapsto E(y x)`; the inverse is computed by the relative dual coset basis. -/
 noncomputable def parabolicFrobeniusEquiv [Fintype W] (J : Set (Fin (n - 1))) :
     TypeAHeckeAlgebra R q n ≃ₗ[R]
       (TypeAHeckeAlgebra R q n →ₗ[parabolic q J] parabolic q J) :=

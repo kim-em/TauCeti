@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.SkewMonoidAlgebra.Basic
 public import Mathlib.RingTheory.Valuation.Basic
 
+set_option doc.verso true
+
 /-!
 # Coefficient valuations of skew monoid algebras
 

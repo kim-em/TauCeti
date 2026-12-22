@@ -8,47 +8,57 @@ module
 public import Mathlib.Algebra.Star.SelfAdjoint
 public import Mathlib.Dynamics.PeriodicPts.Defs
 import TauCeti.Dynamics.PeriodicPts.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbit transport of self-adjointness in star monoids
 
 In constructing global norm roots over a CM field, one needs local unit and self-adjointness
-witnesses at every place in a finite family permuted by an automorphism `σ`. The results in this
-file reduce that family-wide local self-adjointness problem to a full-period witness at each point,
-selecting nontrivial multipliers only at one representative of each orbit (for example, one prime
-factor per `σ`-orbit) and transporting the unit and self-adjointness conditions step-by-step along
-the remaining points of each orbit.
+witnesses at every place in a finite family permuted by an automorphism $`\sigma`. The results in
+this file reduce that family-wide local self-adjointness problem to a full-period witness at each
+point, selecting nontrivial multipliers only at one representative of each orbit (for example, one
+prime factor per $`\sigma`-orbit) and transporting the unit and self-adjointness conditions
+step-by-step along the remaining points of each orbit.
 
 Concretely, using the periodic-orbit representative/index parameterization
-`Function.exists_periodicOrbit_representative_index`,
-`TauCeti.exists_isSelfAdjoint_along_periodicOrbits` handles any family of maps `θ a : B → A a` into
-star monoids intertwining `T : B → B` with unit-preserving transition maps `φ a : A a → A (f a)`.
-Given a full-period witness `y : Y a`, `b : B` at every `a` with `θ a b` a unit and
-`star (θ a b) * ((ι a y).val * θ a (T^[minimalPeriod f a] b))` self-adjoint, the construction
-uses the witness and multiplier `y` only at the chosen representative of each orbit and sets the
-multiplier to `1` elsewhere, producing local targets `c a` such that any `b : B` matching `c a`
-under `θ a` for all `a` makes `(ι a (y a)).val * θ a (T b)` a unit and
-`star (θ a b) * ((ι a (y a)).val * θ a (T b))` self-adjoint at every `a`.
+{name}`Function.exists_periodicOrbit_representative_index`,
+{forward}`TauCeti.exists_isSelfAdjoint_along_periodicOrbits` handles any family of maps
+$`\theta a : B \to A a` into star monoids intertwining $`T : B \to B` with unit-preserving
+transition maps $`\varphi(a) : A(a) \to A(f(a))`. Given a full-period witness $`y : Y(a)`, $`b : B`
+at every $`a` with $`\theta a b` a unit and
+$`\operatorname{star}(\theta(a, b)) \cdot (\uparrow\iota(a, y) \cdot \theta(a, T^{[\operatorname{minimalPeriod}(f, a)]}(b)))`
+self-adjoint, the construction uses the witness and multiplier $`y` only at the chosen
+representative of each orbit and sets the multiplier to $`1` elsewhere, producing local targets
+$`c(a)` such that any $`b : B` matching $`c(a)` under $`\theta a` for all $`a` makes
+$`\uparrow\iota(a, y(a)) \cdot \theta(a, T(b))` a unit and
+$`\operatorname{star}(\theta(a, b)) \cdot (\uparrow\iota(a, y(a)) \cdot \theta(a, T(b)))`
+self-adjoint at every $`a`.
 
 ## Attribution
 
-Adapted and generalized from `New.exists_isSelfAdjoint_along_orbits` in
-`src/Lib/GaloisRep/BaseChange/GlobalRoot.lean` of grh-lean
-(https://github.com/lsernau/grh-lean at commit `647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted and generalized from the source's lemma on self-adjointness along orbits in
+[src/Lib/GaloisRep/BaseChange/GlobalRoot.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/GaloisRep/BaseChange/GlobalRoot.lean)
+of grh-lean (https://github.com/lsernau/grh-lean at commit
+647eeedb4f0aad9f7b0068b7d46818b5e505f4fe, Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
 
 namespace TauCeti
 
-/-- Transport of units and self-adjointness along the periodic orbits of `f : α → α`. Suppose
-`θ a : B → A a` reads `B` in a star monoid `A a` and satisfies `θ (f a) (T b) = φ a (θ a b)` for
-unit-preserving maps `φ a : A a → A (f a)`. If at each `a` there exist `y : Y a` and `b : B` with
-`θ a b` a unit and `star (θ a b) * ((ι a y).val * θ a (T^[minimalPeriod f a] b))` self-adjoint,
-then there exist `y : ∀ a, Y a` and `c : α → B` such that any `b : B` agreeing with `c a` under
-`θ a` for all `a` makes `(ι a (y a)).val * θ a (T b)` a unit and
-`star (θ a b) * ((ι a (y a)).val * θ a (T b))` self-adjoint at every `a`. -/
+/-- Transport of units and self-adjointness along the periodic orbits of $`f : \alpha \to \alpha`.
+Suppose $`\theta a : B \to A a` reads {lean}`B` in a star monoid $`A(a)` and satisfies
+{lean}`∀ a b, θ (f a) (T b) = φ a (θ a b)` for unit-preserving maps
+$`\varphi(a) : A(a) \to A(f(a))`. If at each $`a` there exist $`y : Y(a)` and $`b : B` with
+$`\theta a b` a unit and
+$`\operatorname{star}(\theta(a, b)) \cdot (\uparrow\iota(a, y) \cdot \theta(a, T^{[\operatorname{minimalPeriod}(f, a)]}(b)))`
+self-adjoint, then there exist $`y : \forall a, Y(a)` and $`c : \alpha \to B` such that any $`b : B`
+agreeing with $`c(a)` under $`\theta a` for all $`a` makes
+$`\uparrow\iota(a, y(a)) \cdot \theta(a, T(b))` a unit and
+$`\operatorname{star}(\theta(a, b)) \cdot (\uparrow\iota(a, y(a)) \cdot \theta(a, T(b)))`
+self-adjoint at every $`a`. -/
 theorem exists_isSelfAdjoint_along_periodicOrbits {α B : Type*} {A Y : α → Type*}
     [∀ a : α, Monoid (A a)] [∀ a : α, StarMul (A a)] [∀ a : α, One (Y a)]
     {f : α → α} (hf : ∀ a : α, a ∈ Function.periodicPts f)

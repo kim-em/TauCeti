@@ -9,18 +9,20 @@ public import TauCeti.AlgebraicGeometry.AbelianScheme.Isogeny.Basic
 public import TauCeti.AlgebraicGeometry.GroupScheme.Kernel.Basic
 import TauCeti.AlgebraicGeometry.GroupScheme.Cokernel
 
+set_option doc.verso true
+
 /-!
 # Quotients by kernels of homomorphisms of abelian schemes
 
 A homomorphism of abelian schemes factors uniquely through a faithfully flat homomorphism if it
 kills the scheme-theoretic kernel. In particular, the target of an isogeny is the quotient of
 its source by that kernel. The proof uses the group-scheme cokernel universal property, through
-the fully faithful functor `TauCeti.AlgebraicGeometry.AbelianScheme.toGrpFunctor`.
+the fully faithful functor {name}`TauCeti.AlgebraicGeometry.AbelianScheme.toGrpFunctor`.
 
 ## References
 
-* G. Faltings and C.-L. Chai, *Degeneration of Abelian Varieties*, Chapter I, §1.
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §2.4.
+* G. Faltings and C.-L. Chai, _Degeneration of Abelian Varieties_, Chapter I, §1.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §2.4.
 -/
 
 public section

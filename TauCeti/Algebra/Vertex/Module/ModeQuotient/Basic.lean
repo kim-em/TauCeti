@@ -12,33 +12,36 @@ public import Mathlib.LinearAlgebra.Quotient.Basic
 import TauCeti.RingTheory.Binomial
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # The derivative quotient of the mode space
 
-The finitely supported mode space `ℤ →₀ V` is quotiented by the image of
-`D(a(m)) = (T a)(m) + m a(m-1)`. Its generators therefore satisfy the translation
+The finitely supported mode space $`\mathbb{Z} \to_0 V` is quotiented by the image of
+$`D(a(m)) = (Ta)(m) + m\,a(m-1)`. Its generators therefore satisfy the translation
 relation. Every linear family satisfying that relation extends uniquely to the quotient.
 In particular, every weak module gives an action of the quotient by its actual state modes,
 and weak-module morphisms intertwine the entire action.
 
-The construction adapts `VHat.loopDerivSubmodule`, `gen_Lneg1`, and the generator-span
-argument in `VOA/Modules/ZhuVermaAnArchVhat.lean`, together with `assembleAct_mapsDeriv`
-and `VHatModeData.actHat` in the associated ModeData and RepMU files of Popov's Lean_VOA,
-revision faedf8eb9e3fe275d3ac09e645aac694e496e965. Popov formalized the source; Leonardo
+The construction adapts the source's loop-derivative submodule of the affine vacuum module,
+its generator lemma for $`L_{-1}`, and the generator-span argument in its ZhuVermaAnArchVhat
+file, together with its lemma on the assembled action of derivatives and the completed
+action of its affine mode data in the associated ModeData and RepMU files of Popov's
+Lean\_VOA, revision faedf8eb9e3fe275d3ac09e645aac694e496e965. Popov formalized the source; Leonardo
 Rastelli is credited for the informal mathematical development. The image definition is
 proved equal to the source's span of derivative generators. The native
 weak-module translation identity supplies descent without another module axiom.
 
-The source's complex specialization is preserved by taking `R = ℂ`. The linear argument
+The source's complex specialization is preserved by taking $`R = \mathbb{C}`. The linear argument
 uses only the existing formal vertex and full weak-module identities over a commutative
 ring; it does not generalize the source's graded or conformal VOA theory. No Lie bracket
 or completion is asserted here.
 
 ## References
 
-* C. Dong, H. Li, G. Mason, *Vertex operator algebras and associative algebras*, §4.
-* H. Li, *Local systems of vertex operators, vertex superalgebras and modules*, §2.
-* E. Frenkel, D. Ben-Zvi, *Vertex Algebras and Algebraic Curves*, §3.2.
+* C. Dong, H. Li, G. Mason, _Vertex operator algebras and associative algebras_, §4.
+* H. Li, _Local systems of vertex operators, vertex superalgebras and modules_, §2.
+* E. Frenkel, D. Ben-Zvi, _Vertex Algebras and Algebraic Curves_, §3.2.
 -/
 
 public section
@@ -55,7 +58,7 @@ def modeDerivation (A : FormalVertexAxioms R V) : (ℤ →₀ V) →ₗ[R] (ℤ 
   Finsupp.lsum R fun m ↦
     (Finsupp.lsingle m).comp A.translation + (m : R) • Finsupp.lsingle (m - 1)
 
-/-- On one mode, the derivative is `(T a)(m) + m a(m-1)`. -/
+/-- On one mode, the derivative is $`(Ta)(m) + m\, a(m-1)`. -/
 @[simp]
 theorem modeDerivation_single (A : FormalVertexAxioms R V) (a : V) (m : ℤ) :
     A.modeDerivation (Finsupp.single m a) =
@@ -90,7 +93,7 @@ namespace ModeQuotient
 
 variable (A : FormalVertexAxioms R V)
 
-/-- The quotient generator `a(m)`. -/
+/-- The quotient generator $`a(m)`. -/
 def generator (a : V) (m : ℤ) : ModeQuotient A :=
   (LinearMap.range A.modeDerivation).mkQ (Finsupp.single m a)
 
@@ -237,7 +240,7 @@ def action (B : A.WeakModule M) : ModeQuotient A →ₗ[R] Module.End R M :=
     simp only [LinearMap.comp_apply, LinearMap.proj_apply]
     rw [B.ncoeff_field_translation, Int.cast_smul_eq_zsmul, neg_smul, neg_add_cancel])
 
-/-- The quotient generator acts as the weak module's literal mode, with no quotient of `M`. -/
+/-- The quotient generator acts as the weak module's literal mode, with no quotient of {lean}`M`. -/
 @[simp]
 theorem action_generator (B : A.WeakModule M) (a : V) (m : ℤ) :
     action A B (generator A a m) = (B.field a)[[m]] := by

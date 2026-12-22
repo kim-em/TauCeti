@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Young.PermutationModule
 
+set_option doc.verso true
+
 /-!
 # Integral Young polytabloids and their classical specialization
 
@@ -24,12 +26,12 @@ seminormal representation is asserted here.
 
 ## References
 
-* R. Dipper and G. James, *Representations of Hecke algebras of general linear groups*,
+* R. Dipper and G. James, _Representations of Hecke algebras of general linear groups_,
   Proc. London Math. Soc. (3) 52 (1986), 20–52, Section 3.
-* M. Künzer and A. Mathas, *Elementary divisors of Specht modules*, Section 3
-  (https://pnp.mathematik.uni-stuttgart.de/lexmath/kuenzer/gram_hecke.pdf), for the cyclic
+* M. Künzer and A. Mathas, _Elementary divisors of Specht modules_, Section 3
+  ([PDF](https://pnp.mathematik.uni-stuttgart.de/lexmath/kuenzer/gram_hecke.pdf)), for the cyclic
   polytabloid construction, expressed here with left modules and native Hecke generators.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Chapter 3.
 -/
 
@@ -59,7 +61,7 @@ theorem youngPolytabloid_def (q : Rˣ) (μ : YoungDiagram) :
         youngPermutationModuleBasis q μ (StandardYoungTableau.colSuperstandard μ).toRowStandard :=
   (rfl)
 
-/-- In the algebra the polytabloid is the column/row sandwich `y T_d x`, where `d` carries
+/-- In the algebra the polytabloid is the column/row sandwich $`y T_d x`, where $`d` carries
 row reading to column reading. -/
 theorem coe_youngPolytabloid (q : Rˣ) (μ : YoungDiagram) :
     (youngPolytabloid (R := R) q μ : TypeAHeckeAlgebra R q μ.card) =

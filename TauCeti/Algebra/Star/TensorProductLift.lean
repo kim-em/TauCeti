@@ -8,36 +8,47 @@ module
 public import Mathlib.Algebra.Star.Prod
 public import Mathlib.Algebra.Star.StarAlgHom
 public import Mathlib.RingTheory.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting commuting star homomorphisms to a tensor product
 
-Let `A`, `B` and `C` be possibly nonunital star algebras over a commutative star ring `R`. Two
-non-unital star algebra homomorphisms `φ : A → C` and `ψ : B → C` whose values commute,
-`φ a * ψ b = ψ b * φ a`, combine to a non-unital star algebra homomorphism
-`A ⊗[R] B → C`, `a ⊗ b ↦ φ a * ψ b`. This is the non-unital star version of Mathlib's
-`Algebra.TensorProduct.lift`, which takes unital algebra homomorphisms.
+Let $`A`, $`B` and $`C` be possibly nonunital star algebras over a commutative star ring $`R`. Two
+non-unital star algebra homomorphisms $`\varphi : A \to C` and $`\psi : B \to C` whose values
+commute, $`\varphi(a) \cdot \psi(b) = \psi(b) \cdot \varphi(a)`, combine to a non-unital star
+algebra homomorphism $`A \otimes_{R} B \to C`, $`a \otimes b \mapsto \varphi(a) \cdot \psi(b)`. This
+is the non-unital star version of Mathlib's
+{name (scope := "Mathlib.RingTheory.TensorProduct.Maps")}`Algebra.TensorProduct.lift`, which takes
+unital algebra homomorphisms.
 
-Likewise, two non-unital star algebra homomorphisms `f : A → C` and `g : B → D` induce a
-non-unital star algebra homomorphism `A ⊗[R] B → C ⊗[R] D`, `a ⊗ b ↦ f a ⊗ g b`: the non-unital
-star version of Mathlib's `Algebra.TensorProduct.map`.
+Likewise, two non-unital star algebra homomorphisms $`f : A \to C` and $`g : B \to D` induce a
+non-unital star algebra homomorphism $`A \otimes_{R} B \to C \otimes_{R} D`,
+$`a \otimes b \mapsto f a \otimes g b`: the non-unital star version of Mathlib's
+{name (scope := "Mathlib.RingTheory.TensorProduct.Maps")}`Algebra.TensorProduct.map`.
 
 ## Main declarations
 
-* `Algebra.TensorProduct.liftNonUnitalStarAlgHom`: the star homomorphism `a ⊗ b ↦ φ a * ψ b`.
-* `Algebra.TensorProduct.liftNonUnitalStarAlgHom_unique`: every star homomorphism out of the
-  tensor product of unital star algebras is the integrated form of its restrictions along
-  `Algebra.TensorProduct.includeLeftNonUnitalStarAlgHom` and
-  `Algebra.TensorProduct.includeRightNonUnitalStarAlgHom`.
-* `Algebra.TensorProduct.mapNonUnitalStarAlgHom`: the star homomorphism `a ⊗ b ↦ f a ⊗ g b`,
-  with `Algebra.TensorProduct.mapNonUnitalStarAlgHom_id` and
-  `Algebra.TensorProduct.mapNonUnitalStarAlgHom_comp`.
-* `Algebra.TensorProduct.commNonUnitalStarAlgHom`: the flip `a ⊗ b ↦ b ⊗ a` as a star
-  homomorphism `A ⊗[R] B → B ⊗[R] A`.
-* `Algebra.TensorProduct.isStarOrtho_mapNonUnitalStarAlgHom_inl_inr`: the images of
-  `A ⊗[R] B` and `A' ⊗[R] B` in `(A × A') ⊗[R] B` are star-orthogonal.
-* `Algebra.TensorProduct.mapNonUnitalStarAlgHom_fst_inl` and its siblings: the composites of
-  `inl ⊗ id`, `inr ⊗ id` with `fst ⊗ id`, `snd ⊗ id` are the identity or zero.
+* {forward}`Algebra.TensorProduct.liftNonUnitalStarAlgHom`: the star homomorphism
+  $`a \otimes b \mapsto \varphi(a) \cdot \psi(b)`.
+* {forward}`Algebra.TensorProduct.liftNonUnitalStarAlgHom_unique`: every star homomorphism out of
+  the tensor product of unital star algebras is the integrated form of its restrictions along
+  {forward}`Algebra.TensorProduct.includeLeftNonUnitalStarAlgHom` and
+  {forward}`Algebra.TensorProduct.includeRightNonUnitalStarAlgHom`.
+* {forward}`Algebra.TensorProduct.mapNonUnitalStarAlgHom`: the star homomorphism
+  $`a \otimes b \mapsto f a \otimes g b`, with
+  {forward}`Algebra.TensorProduct.mapNonUnitalStarAlgHom_id` and
+  {forward}`Algebra.TensorProduct.mapNonUnitalStarAlgHom_comp`.
+* {forward}`Algebra.TensorProduct.commNonUnitalStarAlgHom`: the flip
+  $`a \otimes b \mapsto b \otimes a` as a star homomorphism $`A \otimes_{R} B \to B \otimes_{R} A`.
+* {forward}`Algebra.TensorProduct.isStarOrtho_mapNonUnitalStarAlgHom_inl_inr`: the images of
+  $`A \otimes_{R} B` and $`A' \otimes_{R} B` in $`(A \times A') \otimes_{R} B` are star-orthogonal.
+* {forward}`Algebra.TensorProduct.mapNonUnitalStarAlgHom_fst_inl` and its siblings: the composites
+  of $`\operatorname{inl} \otimes \operatorname{id}`,
+  $`\operatorname{inr} \otimes \operatorname{id}` with
+  $`\operatorname{fst} \otimes \operatorname{id}`, $`\operatorname{snd} \otimes \operatorname{id}`
+  are the identity or zero.
 -/
 
 public section
@@ -53,7 +64,8 @@ variable {R A B C : Type*} [CommSemiring R]
   [NonUnitalSemiring C] [Module R C] [SMulCommClass R C C] [IsScalarTower R C C] [StarRing C]
   (φ : A →⋆ₙₐ[R] C) (ψ : B →⋆ₙₐ[R] C)
 
-/-- The linear map `a ⊗ b ↦ φ a * ψ b` underlying `liftNonUnitalStarAlgHom`. -/
+/-- The linear map $`a \otimes b \mapsto \varphi(a) \cdot \psi(b)` underlying
+{forward}`liftNonUnitalStarAlgHom`. -/
 private noncomputable def liftLinear : A ⊗[R] B →ₗ[R] C :=
   TensorProduct.lift <| (LinearMap.mul R C).compl₁₂ (φ : A →ₗ[R] C) (ψ : B →ₗ[R] C)
 
@@ -87,8 +99,9 @@ private theorem liftLinear_mul (h : ∀ a b, Commute (φ a) (ψ b)) (x y : A ⊗
 variable [StarRing R] [StarModule R A] [StarModule R B]
 
 variable (φ ψ) in
-/-- **The tensor product of commuting star homomorphisms**: the non-unital star algebra
-homomorphism `A ⊗[R] B → C`, `a ⊗ b ↦ φ a * ψ b`, for `φ` and `ψ` with commuting values. -/
+/-- *The tensor product of commuting star homomorphisms*: the non-unital star algebra homomorphism
+$`A \otimes_{R} B \to C`, $`a \otimes b \mapsto \varphi(a) \cdot \psi(b)`, for {lean}`φ` and
+{lean}`ψ` with commuting values. -/
 noncomputable def liftNonUnitalStarAlgHom (h : ∀ a b, Commute (φ a) (ψ b)) :
     A ⊗[R] B →⋆ₙₐ[R] C where
   __ := liftLinear φ ψ
@@ -107,8 +120,9 @@ section Include
 
 variable {R A B C : Type*} [CommSemiring R] [StarRing R]
 
-/-- The star homomorphism `a ↦ a ⊗ 1` from `A` into `A ⊗[R] B`, for unital `B`: the non-unital
-star version of Mathlib's `Algebra.TensorProduct.includeLeft`. -/
+/-- The star homomorphism $`a \mapsto a \otimes 1` from {lean}`A` into $`A \otimes_{R} B`, for
+unital {lean}`B`: the non-unital star version of Mathlib's
+{name}`Algebra.TensorProduct.includeLeft`. -/
 noncomputable def includeLeftNonUnitalStarAlgHom [NonUnitalSemiring A] [Module R A]
     [SMulCommClass R A A] [IsScalarTower R A A] [StarRing A] [StarModule R A] [Semiring B]
     [Algebra R B] [StarRing B] [StarModule R B] : A →⋆ₙₐ[R] A ⊗[R] B where
@@ -126,8 +140,9 @@ theorem includeLeftNonUnitalStarAlgHom_apply [NonUnitalSemiring A] [Module R A]
     includeLeftNonUnitalStarAlgHom (B := B) a = a ⊗ₜ[R] 1 :=
   (rfl)
 
-/-- The star homomorphism `b ↦ 1 ⊗ b` from `B` into `A ⊗[R] B`, for unital `A`: the non-unital
-star version of Mathlib's `Algebra.TensorProduct.includeRight`. -/
+/-- The star homomorphism $`b \mapsto 1 \otimes b` from {lean}`B` into $`A \otimes_{R} B`, for
+unital {lean}`A`: the non-unital star version of Mathlib's
+{name}`Algebra.TensorProduct.includeRight`. -/
 noncomputable def includeRightNonUnitalStarAlgHom [Semiring A] [Algebra R A] [StarRing A]
     [StarModule R A] [NonUnitalSemiring B] [Module R B] [SMulCommClass R B B]
     [IsScalarTower R B B] [StarRing B] [StarModule R B] : B →⋆ₙₐ[R] A ⊗[R] B where
@@ -145,7 +160,8 @@ theorem includeRightNonUnitalStarAlgHom_apply [Semiring A] [Algebra R A] [StarRi
     includeRightNonUnitalStarAlgHom (A := A) b = 1 ⊗ₜ[R] b :=
   (rfl)
 
-/-- Two star homomorphisms out of `A ⊗[R] B` that agree on every `a ⊗ b` are equal. -/
+/-- Two star homomorphisms out of $`A \otimes_{R} B` that agree on every $`a \otimes b` are equal.
+-/
 @[ext high]
 theorem nonUnitalStarAlgHom_ext [NonUnitalSemiring A] [Module R A] [SMulCommClass R A A]
     [IsScalarTower R A A] [StarRing A] [StarModule R A] [NonUnitalSemiring B] [Module R B]
@@ -162,17 +178,17 @@ section Unital
 variable [Semiring A] [Algebra R A] [StarRing A] [StarModule R A] [Semiring B] [Algebra R B]
   [StarRing B] [StarModule R B] [NonUnitalSemiring C] [Module R C] [StarRing C]
 
-/-- The restrictions `a ↦ Φ (a ⊗ 1)` and `b ↦ Φ (1 ⊗ b)` of a star homomorphism `Φ` out of the
-tensor product of unital star algebras have commuting values. -/
+/-- The restrictions $`a \mapsto \Phi (a \otimes 1)` and $`b \mapsto \Phi (1 \otimes b)` of a star
+homomorphism {lean}`Φ` out of the tensor product of unital star algebras have commuting values. -/
 theorem commute_comp_includeLeftNonUnitalStarAlgHom_includeRightNonUnitalStarAlgHom
     (Φ : A ⊗[R] B →⋆ₙₐ[R] C) (a : A) (b : B) :
     Commute ((Φ.comp includeLeftNonUnitalStarAlgHom) a)
       ((Φ.comp includeRightNonUnitalStarAlgHom) b) :=
   ((Commute.one_right a).tmul (Commute.one_left b)).map Φ
 
-/-- **Uniqueness in the universal property of `liftNonUnitalStarAlgHom`.** A star homomorphism
-`Φ` out of the tensor product of unital star algebras is the integrated form of its restrictions
-`a ↦ Φ (a ⊗ 1)` and `b ↦ Φ (1 ⊗ b)`. -/
+/-- *Uniqueness in the universal property of {name}`liftNonUnitalStarAlgHom`.* A star homomorphism
+{lean}`Φ` out of the tensor product of unital star algebras is the integrated form of its
+restrictions $`a \mapsto \Phi (a \otimes 1)` and $`b \mapsto \Phi (1 \otimes b)`. -/
 theorem liftNonUnitalStarAlgHom_unique
     [SMulCommClass R C C] [IsScalarTower R C C] (Φ : A ⊗[R] B →⋆ₙₐ[R] C) :
     liftNonUnitalStarAlgHom (Φ.comp includeLeftNonUnitalStarAlgHom)
@@ -220,9 +236,11 @@ variable [SMulCommClass R A A] [IsScalarTower R A A] [SMulCommClass R B B] [IsSc
   [SMulCommClass R C C] [IsScalarTower R C C] [SMulCommClass R D D] [IsScalarTower R D D]
   [StarRing R] [StarModule R A] [StarModule R B] [StarModule R C] [StarModule R D]
 
-/-- **The tensor product of star homomorphisms**: the non-unital star algebra homomorphism
-`A ⊗[R] B → C ⊗[R] D`, `a ⊗ b ↦ f a ⊗ g b`. This is the non-unital star version of Mathlib's
-`Algebra.TensorProduct.map`, which takes unital algebra homomorphisms. -/
+/-- *The tensor product of star homomorphisms*: the non-unital star algebra homomorphism
+$`A \otimes_{R} B \to C \otimes_{R} D`, $`a \otimes b \mapsto f a \otimes g b`. This is the
+non-unital star version of Mathlib's
+{name (scope := "Mathlib.RingTheory.TensorProduct.Maps")}`Algebra.TensorProduct.map`, which takes
+unital algebra homomorphisms. -/
 noncomputable def mapNonUnitalStarAlgHom : A ⊗[R] B →⋆ₙₐ[R] C ⊗[R] D where
   __ := TensorProduct.map (f : A →ₗ[R] C) (g : B →ₗ[R] D)
   map_zero' := map_zero _
@@ -234,7 +252,8 @@ theorem mapNonUnitalStarAlgHom_tmul (a : A) (b : B) :
     mapNonUnitalStarAlgHom f g (a ⊗ₜ b) = f a ⊗ₜ g b :=
   (rfl)
 
-/-- The underlying function of `mapNonUnitalStarAlgHom f g` is `TensorProduct.map f g`. -/
+/-- The underlying function of {lean}`mapNonUnitalStarAlgHom f g` is
+{lean}`TensorProduct.map (f : A →ₗ[R] C) (g : B →ₗ[R] D)`. -/
 theorem coe_mapNonUnitalStarAlgHom :
     ⇑(mapNonUnitalStarAlgHom f g) = TensorProduct.map (f : A →ₗ[R] C) (g : B →ₗ[R] D) :=
   (rfl)
@@ -289,9 +308,10 @@ private theorem comm_star [StarRing R] [StarRing A] [StarRing B] [StarModule R A
 variable (R A B) [SMulCommClass R A A] [IsScalarTower R A A] [SMulCommClass R B B]
   [IsScalarTower R B B] [StarRing R] [StarRing A] [StarRing B] [StarModule R A] [StarModule R B]
 
-/-- **The flip of a tensor product** as a non-unital star algebra homomorphism
-`A ⊗[R] B → B ⊗[R] A`, `a ⊗ b ↦ b ⊗ a`. Its underlying linear map is `TensorProduct.comm`; this
-is the non-unital star version of Mathlib's `Algebra.TensorProduct.comm`. -/
+/-- *The flip of a tensor product* as a non-unital star algebra homomorphism
+$`A \otimes_{R} B \to B \otimes_{R} A`, $`a \otimes b \mapsto b \otimes a`. Its underlying linear
+map is {name}`TensorProduct.comm`; this is the non-unital star version of Mathlib's
+{name (scope := "Mathlib.RingTheory.TensorProduct.Maps")}`Algebra.TensorProduct.comm`. -/
 noncomputable def commNonUnitalStarAlgHom : A ⊗[R] B →⋆ₙₐ[R] B ⊗[R] A where
   __ := TensorProduct.comm R A B
   map_zero' := map_zero _
@@ -303,7 +323,8 @@ theorem commNonUnitalStarAlgHom_tmul (a : A) (b : B) :
     commNonUnitalStarAlgHom R A B (a ⊗ₜ b) = b ⊗ₜ a :=
   (rfl)
 
-/-- The underlying function of `commNonUnitalStarAlgHom R A B` is `TensorProduct.comm R A B`. -/
+/-- The underlying function of {lean}`commNonUnitalStarAlgHom R A B` is
+{lean}`TensorProduct.comm R A B`. -/
 theorem coe_commNonUnitalStarAlgHom :
     ⇑(commNonUnitalStarAlgHom R A B) = TensorProduct.comm R A B :=
   (rfl)
@@ -325,8 +346,9 @@ variable {R A A' B : Type*} [CommSemiring R] [StarRing R]
   [IsScalarTower R A' A'] [StarModule R A'] [NonUnitalSemiring B] [Module R B] [StarRing B]
   [SMulCommClass R B B] [IsScalarTower R B B] [StarModule R B]
 
-/-- The images of `A ⊗[R] B` and `A' ⊗[R] B` in `(A × A') ⊗[R] B` under `inl ⊗ id` and
-`inr ⊗ id` are star-orthogonal. -/
+/-- The images of $`A \otimes_{R} B` and $`A' \otimes_{R} B` in $`(A \times A') \otimes_{R} B` under
+$`\operatorname{inl} \otimes \operatorname{id}` and $`\operatorname{inr} \otimes \operatorname{id}`
+are star-orthogonal. -/
 theorem isStarOrtho_mapNonUnitalStarAlgHom_inl_inr (y : A ⊗[R] B) (z : A' ⊗[R] B) :
     mapNonUnitalStarAlgHom (NonUnitalStarAlgHom.inl R A A') (NonUnitalStarAlgHom.id R B) y ⋆⟂
       mapNonUnitalStarAlgHom (NonUnitalStarAlgHom.inr R A A') (NonUnitalStarAlgHom.id R B) z := by
@@ -343,7 +365,9 @@ theorem isStarOrtho_mapNonUnitalStarAlgHom_inl_inr (y : A ⊗[R] B) (z : A' ⊗[
   refine ⟨inl_mul_inr y (star z), ?_⟩
   rw [← star_star (g (star z) * f y), star_mul, ← map_star, ← map_star, inl_mul_inr, star_zero]
 
-/-- Every `x ∈ (A × A') ⊗[R] B` is `(inl ⊗ id)(fst ⊗ id) x + (inr ⊗ id)(snd ⊗ id) x`. -/
+/-- Every $`x \in (A \times A') \otimes_{R} B` is
+$`(\operatorname{inl} \otimes \operatorname{id})((\operatorname{fst} \otimes \operatorname{id})(x)) + (\operatorname{inr} \otimes \operatorname{id})((\operatorname{snd} \otimes \operatorname{id})(x))`.
+-/
 theorem mapNonUnitalStarAlgHom_inl_fst_add_inr_snd (x : (A × A') ⊗[R] B) :
     mapNonUnitalStarAlgHom (NonUnitalStarAlgHom.inl R A A') (NonUnitalStarAlgHom.id R B)
         (mapNonUnitalStarAlgHom (NonUnitalStarAlgHom.fst R A A') (NonUnitalStarAlgHom.id R B) x) +
@@ -358,7 +382,8 @@ theorem mapNonUnitalStarAlgHom_inl_fst_add_inr_snd (x : (A × A') ⊗[R] B) :
       NonUnitalStarAlgHom.coe_id, id_eq, ← TensorProduct.add_tmul, Prod.mk_add_mk, add_zero,
       zero_add]
 
-/-- `(fst ⊗ id) ∘ (inl ⊗ id)` is the identity of `A ⊗[R] B`. -/
+/-- $`(\operatorname{fst} \otimes \operatorname{id}) \circ
+(\operatorname{inl} \otimes \operatorname{id})` is the identity of $`A \otimes_{R} B`. -/
 @[simp]
 theorem mapNonUnitalStarAlgHom_fst_inl (y : A ⊗[R] B) :
     mapNonUnitalStarAlgHom (NonUnitalStarAlgHom.fst R A A') (NonUnitalStarAlgHom.id R B)
@@ -368,7 +393,8 @@ theorem mapNonUnitalStarAlgHom_fst_inl (y : A ⊗[R] B) :
   | add x y hx hy => rw [map_add, map_add, hx, hy]
   | tmul a b => simp
 
-/-- `(snd ⊗ id) ∘ (inr ⊗ id)` is the identity of `A' ⊗[R] B`. -/
+/-- $`(\operatorname{snd} \otimes \operatorname{id}) \circ
+(\operatorname{inr} \otimes \operatorname{id})` is the identity of $`A' \otimes_{R} B`. -/
 @[simp]
 theorem mapNonUnitalStarAlgHom_snd_inr (z : A' ⊗[R] B) :
     mapNonUnitalStarAlgHom (NonUnitalStarAlgHom.snd R A A') (NonUnitalStarAlgHom.id R B)
@@ -378,7 +404,8 @@ theorem mapNonUnitalStarAlgHom_snd_inr (z : A' ⊗[R] B) :
   | add x y hx hy => rw [map_add, map_add, hx, hy]
   | tmul a b => simp
 
-/-- `(fst ⊗ id) ∘ (inr ⊗ id)` vanishes on `A' ⊗[R] B`. -/
+/-- $`(\operatorname{fst} \otimes \operatorname{id}) \circ
+(\operatorname{inr} \otimes \operatorname{id})` vanishes on $`A' \otimes_{R} B`. -/
 @[simp]
 theorem mapNonUnitalStarAlgHom_fst_inr (z : A' ⊗[R] B) :
     mapNonUnitalStarAlgHom (NonUnitalStarAlgHom.fst R A A') (NonUnitalStarAlgHom.id R B)
@@ -388,7 +415,8 @@ theorem mapNonUnitalStarAlgHom_fst_inr (z : A' ⊗[R] B) :
   | add x y hx hy => rw [map_add, map_add, hx, hy, add_zero]
   | tmul a b => simp
 
-/-- `(snd ⊗ id) ∘ (inl ⊗ id)` vanishes on `A ⊗[R] B`. -/
+/-- $`(\operatorname{snd} \otimes \operatorname{id}) \circ
+(\operatorname{inl} \otimes \operatorname{id})` vanishes on $`A \otimes_{R} B`. -/
 @[simp]
 theorem mapNonUnitalStarAlgHom_snd_inl (y : A ⊗[R] B) :
     mapNonUnitalStarAlgHom (NonUnitalStarAlgHom.snd R A A') (NonUnitalStarAlgHom.id R B)

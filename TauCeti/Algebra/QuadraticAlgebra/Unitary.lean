@@ -6,32 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.QuadraticAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm-one elements of quadratic algebras under a change of coefficients
 
-The unitary elements of `QuadraticAlgebra R a b` are its elements of norm one
-(`QuadraticAlgebra.norm_eq_one_iff_mem_unitary`), the `R`-points of the norm-one group of the
-quadratic algebra. A ring homomorphism `f : R →+* S` carrying `a` and `b` to `a'` and `b'` maps
-them coefficientwise to norm-one elements of `QuadraticAlgebra S a' b'`: the coefficientwise map
-`QuadraticAlgebra.mapRingHom f a b` commutes with conjugation (`QuadraticAlgebra.mapRingHom_star`),
-so it is a star monoid homomorphism, and `Unitary.map` restricts it to unitary elements. The
-parameters `a'` and `b'` are carried with proofs of `f a = a'` and `f b = b'`, so that the map
-applies to algebras whose parameters are, for instance, integers read in `R` and in `S`, where
-`f (n : R)` is not syntactically `(n : S)`.
+The unitary elements of {forward_lean}`QuadraticAlgebra R a b` are its elements of norm one
+({name}`QuadraticAlgebra.norm_eq_one_iff_mem_unitary`), the $`R`-points of the norm-one group of the
+quadratic algebra. A ring homomorphism $`f` from $`R` to $`S` carrying $`a` and $`b` to $`a'` and
+$`b'` maps them coefficientwise to norm-one elements of {forward_lean}`QuadraticAlgebra S a' b'`:
+the coefficientwise map {name}`QuadraticAlgebra.mapRingHom` applied to $`f`, $`a` and $`b` commutes
+with conjugation ({name}`QuadraticAlgebra.mapRingHom_star`), so it is a star monoid homomorphism,
+and {name}`Unitary.map` restricts it to unitary elements. The parameters $`a'` and $`b'` are carried
+with proofs of $`f(a) = a'` and $`f(b) = b'`, so that the map applies to algebras whose parameters
+are, for instance, integers read in $`R` and in $`S`, where $`f(n : R)` is not syntactically
+$`(n : S)`.
 
-For injective `f`, such as the inclusion `ℤ_p → ℚ_p` or `ℚ → ℚ_p`, the map is injective, and a
-norm-one element over `S` comes from `R` exactly when its two coordinates lie in the range of `f`.
+For injective $`f`, such as the inclusion $`\mathbb{Z}_p \to \mathbb{Q}_p` or
+$`\mathbb{Q} \to \mathbb{Q}_p`, the map is injective, and a norm-one element over $`S` comes from
+$`R` exactly when its two coordinates lie in the range of $`f`.
 
 ## Main definitions
 
-* `QuadraticAlgebra.unitaryMap`: the coefficientwise map on norm-one elements.
+* {forward}`QuadraticAlgebra.unitaryMap`: the coefficientwise map on norm-one elements.
 
 ## Main results
 
-* `QuadraticAlgebra.unitaryMap_injective`: the map is injective for injective `f`.
-* `QuadraticAlgebra.mem_range_unitaryMap_iff`: for injective `f`, its range consists of the
-  norm-one elements whose coordinates lie in the range of `f`.
+* {forward}`QuadraticAlgebra.unitaryMap_injective`: the map is injective for injective $`f`.
+* {forward}`QuadraticAlgebra.mem_range_unitaryMap_iff`: for injective $`f`, its range consists of
+  the norm-one elements whose coordinates lie in the range of $`f`.
 -/
 
 public section
@@ -40,9 +45,10 @@ namespace QuadraticAlgebra
 
 variable {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) {a b : R} {a' b' : S}
 
-/-- The coefficientwise image of a norm-one element of `QuadraticAlgebra R a b` under a ring
-homomorphism `f` with `f a = a'` and `f b = b'` is a norm-one element of `QuadraticAlgebra S a' b'`.
-This is the map of `R`-points to `S`-points of the norm-one group. -/
+/-- The coefficientwise image of a norm-one element of {lean}`QuadraticAlgebra R a b` under a ring
+homomorphism {lean}`f` with {lean}`f a = a'` and {lean}`f b = b'` is a norm-one element of
+{lean}`QuadraticAlgebra S a' b'`. This is the map of {lean}`R`-points to {lean}`S`-points of the
+norm-one group. -/
 def unitaryMap (ha : f a = a') (hb : f b = b') :
     unitary (QuadraticAlgebra R a b) →* unitary (QuadraticAlgebra S a' b') :=
   (Unitary.map
@@ -67,7 +73,7 @@ theorem im_unitaryMap (ha : f a = a') (hb : f b = b') (z : unitary (QuadraticAlg
     (unitaryMap f ha hb z : QuadraticAlgebra S a' b').im = f (z : QuadraticAlgebra R a b).im :=
   (rfl)
 
-/-- For injective `f`, distinct norm-one elements have distinct images. -/
+/-- For injective {lean}`f`, distinct norm-one elements have distinct images. -/
 theorem unitaryMap_injective (hf : Function.Injective f) (ha : f a = a') (hb : f b = b') :
     Function.Injective (unitaryMap f ha hb) := by
   intro z w h
@@ -75,9 +81,10 @@ theorem unitaryMap_injective (hf : Function.Injective f) (ha : f a = a') (hb : f
   · exact hf (by rw [← re_unitaryMap ha hb, ← re_unitaryMap ha hb, h])
   · exact hf (by rw [← im_unitaryMap ha hb, ← im_unitaryMap ha hb, h])
 
-/-- **Norm-one elements with coefficients in a subring.** For injective `f`, a norm-one element of
-`QuadraticAlgebra S a' b'` is the image of a norm-one element of `QuadraticAlgebra R a b` exactly
-when both of its coordinates lie in the range of `f`. -/
+/-- *Norm-one elements with coefficients in a subring.* For injective {lean}`f`, a norm-one element
+of {lean}`QuadraticAlgebra S a' b'` is the image of a norm-one element of
+{lean}`QuadraticAlgebra R a b` exactly when both of its coordinates lie in the range of {lean}`f`.
+-/
 theorem mem_range_unitaryMap_iff (hf : Function.Injective f) (ha : f a = a') (hb : f b = b')
     (z : unitary (QuadraticAlgebra S a' b')) :
     z ∈ (unitaryMap f ha hb).range ↔

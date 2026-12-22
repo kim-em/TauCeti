@@ -8,42 +8,46 @@ module
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 public import TauCeti.Algebra.Ring.QPochhammer.Quotient
 import TauCeti.RingTheory.RootsOfUnity.PrimitiveRoots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cyclic hypergeometric sum
 
-Let `ζ` be an `n`-th root of unity in a field `K`. The cyclic hypergeometric sum is the
+Let $`\zeta` be an $`n`-th root of unity in a field $`K`. The cyclic hypergeometric sum is the
 terminating basic hypergeometric series
-`f(x, y | z) = ∑ k < n, (ζ y; ζ)_k / (ζ x; ζ)_k * z ^ k`,
-built from the finite q-Pochhammer products `(a; ζ)_k = ∏ i < k, (1 - a ζ ^ i)`. It is the sum in
-the Kashaev–Mangazeev–Stroganov identity, which expresses `f(x, y | z) ^ n` through values of the
-cyclic dilogarithm. The sum is defined with the total division of `K`.
+$`f(x, y \mid z) = \sum_{k < n} \frac{(\zeta y; \zeta)_k}{(\zeta x; \zeta)_k} z^k`, built from the
+finite q-Pochhammer products $`(a; \zeta)_k = \prod_{i < k} (1 - a \zeta^i)`. It is the sum in the
+Kashaev–Mangazeev–Stroganov identity, which expresses $`f(x, y | z)^n` through values of the cyclic
+dilogarithm. The sum is defined with the total division of $`K`.
 
-Its denominators are nonzero as soon as `x ^ n ≠ 1`, by `TauCeti.qPochhammer_ne_zero_of_pow_ne_one`.
-Now let `ζ` be primitive. The product over a full period is
-`(a; ζ)_n = 1 - a ^ n`, and on the hypersurface `(1 - y ^ n) z ^ n = 1 - x ^ n` with `x ^ n ≠ 1`
-the summand, extended to integer indices by the regular quotients `List.qPochhammerRatio`, is
-periodic of period `n`, while the sum satisfies the difference equation
-`(1 - z) f(x, y | z) = (x - ζ y z) f(x, y | ζ z)`. On the diagonal `x = y`, when no denominator
-vanishes, the sum is the geometric sum `∑ k < n, z ^ k` for every `ζ`.
+Its denominators are nonzero as soon as $`x^n \ne 1`, by
+{name}`TauCeti.qPochhammer_ne_zero_of_pow_ne_one`. Now let $`\zeta` be primitive. The product over a
+full period is $`(a; \zeta)_n = 1 - a^n`, and on the hypersurface $`(1 - y^n) z^n = 1 - x^n` with
+$`x^n \ne 1` the summand, extended to integer indices by the regular quotients
+{name}`List.qPochhammerRatio`, is periodic of period $`n`, while the sum satisfies the difference
+equation $`(1 - z) f(x, y | z) = (x - \zeta y z) f(x, y | \zeta z)`. On the diagonal $`x = y`, when
+no denominator vanishes, the sum is the geometric sum $`\sum_{k < n} z^k` for every $`\zeta`.
 
 ## Main definitions
 
-* `TauCeti.cyclicHypergeom n ζ x y z`: the cyclic hypergeometric sum `f(x, y | z)`.
+* {forward_lean}`TauCeti.cyclicHypergeom n ζ x y z`: the cyclic hypergeometric sum
+  $`f(x, y \mid z)`.
 
 ## Main results
 
-* `IsPrimitiveRoot.qPochhammer_eq_one_sub_pow`: `(a; ζ)_n = 1 - a ^ n` for a primitive `n`-th
-  root of unity `ζ`.
-* `List.qPochhammerRatio_add_mul_zpow`: the integer-indexed summand of the cyclic hypergeometric
-  sum is periodic of period `n` on the hypersurface.
-* `TauCeti.map_cyclicHypergeom`: field homomorphisms preserve the sum.
-* `TauCeti.cyclicHypergeom_shift`: the difference equation.
-* `TauCeti.cyclicHypergeom_self`: the diagonal geometric sum.
+* {forward}`IsPrimitiveRoot.qPochhammer_eq_one_sub_pow`: $`(a; \zeta)_n = 1 - a^n` for a primitive
+  $`n`-th root of unity $`\zeta`.
+* {forward}`List.qPochhammerRatio_add_mul_zpow`: the integer-indexed summand of the cyclic
+  hypergeometric sum is periodic of period $`n` on the hypersurface.
+* {forward}`TauCeti.map_cyclicHypergeom`: field homomorphisms preserve the sum.
+* {forward}`TauCeti.cyclicHypergeom_shift`: the difference equation.
+* {forward}`TauCeti.cyclicHypergeom_self`: the diagonal geometric sum.
 
 ## References
 
-* S. Garoufalidis and D. Zagier, *Asymptotics of Nahm sums at roots of unity*, Ramanujan J. 55
+* S. Garoufalidis and D. Zagier, _Asymptotics of Nahm sums at roots of unity_, Ramanujan J. 55
   (2021), 219–238, Appendix A, Proposition 8.1 and equation (56).
 -/
 
@@ -53,8 +57,8 @@ open Finset
 
 namespace TauCeti
 
-/-- Over a full period of a primitive `n`-th root of unity `ζ` in a domain, the q-Pochhammer
-product is `(a; ζ)_n = 1 - a ^ n`. -/
+/-- Over a full period of a primitive {lean}`n`-th root of unity {lean}`ζ` in a domain, the
+q-Pochhammer product is $`(a; \zeta)_n = 1 - a^n`. -/
 theorem _root_.IsPrimitiveRoot.qPochhammer_eq_one_sub_pow {R : Type*} [CommRing R] [IsDomain R]
     {n : ℕ} {ζ : R} (hζ : IsPrimitiveRoot ζ n) (hn : 0 < n) (a : R) :
     qPochhammer a ζ n = 1 - a ^ n := by
@@ -67,10 +71,11 @@ namespace List
 
 variable {K : Type*} [Field K] {n : ℕ}
 
-/-- **Periodicity of the cyclic hypergeometric summand.** Let `ζ` be a primitive `n`-th root of
-unity, `x ^ n ≠ 1` and `(1 - y ^ n) z ^ n = 1 - x ^ n`. Then the integer-indexed summand
-`(ζ y; ζ)_j / (ζ x; ζ)_j * z ^ j`, given by the regular quotient, takes the same value at `j` and
-at `j + n`. Here every index is admissible, by `List.mem_qPochhammerRatioDomain_of_pow_ne_one`. -/
+/-- *Periodicity of the cyclic hypergeometric summand.* Let {lean}`ζ` be a primitive {lean}`n`-th
+root of unity, $`x^n \ne 1` and $`(1 - y^n) z^n = 1 - x^n`. Then the integer-indexed summand
+$`\frac{(\zeta y; \zeta)_j}{(\zeta x; \zeta)_j} z^j`, given by the regular quotient, takes the same
+value at {lean}`j` and at $`j + n`. Here every index is admissible, by
+{name}`List.mem_qPochhammerRatioDomain_of_pow_ne_one`. -/
 theorem qPochhammerRatio_add_mul_zpow {ζ : Kˣ} {x y z : K} (hζ : IsPrimitiveRoot (ζ : K) n)
     (hx : x ^ n ≠ 1) (hrel : (1 - y ^ n) * z ^ n = 1 - x ^ n) {j : ℤ}
     (h : j ∈ [↑ζ * y].qPochhammerRatioDomain [↑ζ * x] ζ)
@@ -118,19 +123,21 @@ section Field
 
 variable {K : Type*} [Field K]
 
-/-- The cyclic hypergeometric sum `f(x, y | z) = ∑ k < n, (ζ y; ζ)_k / (ζ x; ζ)_k * z ^ k`,
-defined with the total division of `K`. -/
+/-- The cyclic hypergeometric sum
+$`f(x, y \mid z) = \sum_{k < n} \frac{(\zeta y; \zeta)_k}{(\zeta x; \zeta)_k} z^k`, defined with the
+total division of {lean}`K`. -/
 def cyclicHypergeom (n : ℕ) (ζ x y z : K) : K :=
   ∑ k ∈ range n, qPochhammer (ζ * y) ζ k / qPochhammer (ζ * x) ζ k * z ^ k
 
-/-- The defining formula of `cyclicHypergeom`. -/
+/-- The defining formula of {name}`cyclicHypergeom`. -/
 theorem cyclicHypergeom_def (n : ℕ) (ζ x y z : K) :
     cyclicHypergeom n ζ x y z =
       ∑ k ∈ range n, qPochhammer (ζ * y) ζ k / qPochhammer (ζ * x) ζ k * z ^ k :=
   (rfl)
 
 /-- The cyclic hypergeometric sum with its q-Pochhammer products written out:
-`∑ k < n, (∏ j < k, (1 - ζ ^ (j + 1) y)) / (∏ j < k, (1 - ζ ^ (j + 1) x)) * z ^ k`. -/
+{lean}`∑ k ∈ Finset.range n, (∏ j ∈ Finset.range k, (1 - ζ ^ (j + 1) * y)) / (∏ j ∈ Finset.range k, (1 - ζ ^ (j + 1) * x)) * z ^ k`.
+-/
 theorem cyclicHypergeom_eq_sum_prod (n : ℕ) (ζ x y z : K) :
     cyclicHypergeom n ζ x y z = ∑ k ∈ range n,
       (∏ j ∈ range k, (1 - ζ ^ (j + 1) * y)) / (∏ j ∈ range k, (1 - ζ ^ (j + 1) * x)) *
@@ -143,7 +150,7 @@ theorem cyclicHypergeom_eq_sum_prod (n : ℕ) (ζ x y z : K) :
 @[simp] theorem cyclicHypergeom_zero (ζ x y z : K) : cyclicHypergeom 0 ζ x y z = 0 := by
   simp [cyclicHypergeom_def]
 
-/-- At order one the cyclic hypergeometric sum is its constant term `1`. -/
+/-- At order one the cyclic hypergeometric sum is its constant term $`1`. -/
 @[simp] theorem cyclicHypergeom_one (ζ x y z : K) : cyclicHypergeom 1 ζ x y z = 1 := by
   simp [cyclicHypergeom_def]
 
@@ -156,8 +163,9 @@ parameters, including where a denominator vanishes. -/
 
 variable {n : ℕ} {ζ x y z : K}
 
-/-- The telescoping step of `cyclicHypergeom_shift`, for coefficients `c` with `c 0 = 1`,
-`c (k + 1) (1 - ζ ^ (k + 1) x) = c k (1 - ζ ^ (k + 1) y)` and `c n z ^ n = 1`. -/
+/-- The telescoping step of {forward}`cyclicHypergeom_shift`, for coefficients {lean}`c` with
+{lean}`c 0 = 1`, $`c (k + 1) (1 - \zeta^{k + 1} x) = c k (1 - \zeta^{k + 1} y)` and $`c n z^n = 1`.
+-/
 private theorem one_sub_mul_sum_eq_of_add_one_mul {c : ℕ → K} (hζ : ζ ^ n = 1) (h0 : c 0 = 1)
     (hrec : ∀ k, c (k + 1) * (1 - ζ ^ (k + 1) * x) = c k * (1 - ζ ^ (k + 1) * y))
     (hend : c n * z ^ n = 1) :
@@ -175,9 +183,9 @@ private theorem one_sub_mul_sum_eq_of_add_one_mul {c : ℕ → K} (hζ : ζ ^ n 
   rw [← sub_eq_zero, mul_sum, mul_sum, ← sum_sub_distrib, sum_congr rfl fun k _ ↦ hterm k,
     sum_range_sub', hgn, sub_self]
 
-/-- **The difference equation of the cyclic hypergeometric sum.** If `ζ` is a primitive `n`-th
-root of unity, `x ^ n ≠ 1` and `(1 - y ^ n) z ^ n = 1 - x ^ n`, then
-`(1 - z) f(x, y | z) = (x - ζ y z) f(x, y | ζ z)`. -/
+/-- *The difference equation of the cyclic hypergeometric sum.* If {lean}`ζ` is a primitive
+{lean}`n`-th root of unity, $`x^n \ne 1` and $`(1 - y^n) z^n = 1 - x^n`, then
+$`(1 - z) f(x, y | z) = (x - \zeta y z) f(x, y | \zeta z)`. -/
 theorem cyclicHypergeom_shift (hζ : IsPrimitiveRoot ζ n) (hx : x ^ n ≠ 1)
     (hrel : (1 - y ^ n) * z ^ n = 1 - x ^ n) :
     (1 - z) * cyclicHypergeom n ζ x y z = (x - ζ * y * z) * cyclicHypergeom n ζ x y (ζ * z) := by
@@ -201,8 +209,8 @@ theorem cyclicHypergeom_shift (hζ : IsPrimitiveRoot ζ n) (hx : x ^ n ≠ 1)
     field_simp
     linear_combination hrel
 
-/-- On the diagonal `x = y`, if no denominator `(ζ x; ζ)_k` with `k < n` vanishes, the cyclic
-hypergeometric sum is the geometric sum `∑ k < n, z ^ k`. -/
+/-- On the diagonal $`x = y`, if no denominator $`(\zeta x; \zeta)_k` with $`k < n` vanishes, the
+cyclic hypergeometric sum is the geometric sum {lean}`∑ k < n, z ^ k`. -/
 theorem cyclicHypergeom_self (h : ∀ k < n, qPochhammer (ζ * x) ζ k ≠ 0) :
     cyclicHypergeom n ζ x x z = ∑ k ∈ range n, z ^ k := by
   rw [cyclicHypergeom_def]

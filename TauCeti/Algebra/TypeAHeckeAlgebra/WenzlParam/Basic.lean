@@ -12,6 +12,9 @@ import Mathlib.Algebra.Field.GeomSum
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wenzl's discrete Markov trace parameters
@@ -72,9 +75,9 @@ whenever `Q ≠ 0, 1`, and its value at `Q = 1` is the removable limit.
 
 ## References
 
-* H. Wenzl, *Hecke algebras of type A_n and subfactors*, Invent. Math. 92 (1988), 349–383,
+* H. Wenzl, _Hecke algebras of type $`A_n` and subfactors_, Invent. Math. 92 (1988), 349–383,
   §3, for the parameters `a_k` and the classification of positive Markov traces.
-* V. F. R. Jones, *Hecke algebra representations of braid groups and link polynomials*,
+* V. F. R. Jones, _Hecke algebra representations of braid groups and link polynomials_,
   Ann. of Math. 126 (1987), 335–388, §11, for the Jones parameter `τ = (q + q⁻¹)⁻²`.
 -/
 
@@ -86,27 +89,27 @@ namespace TauCeti
 
 variable {K : Type*} [Field K]
 
-/-- **Wenzl's discrete trace parameter** `a_d(Q)`. For `d = r ≥ 0` it is
-`[r + 1]_Q / ((1 + Q) * [r]_Q)`, and for `d = -(r + 1)` it is `Q * [r]_Q / ((1 + Q) * [r + 1]_Q)`,
-where `[n]_Q = ∑ i < n, Q ^ i`. When `Q ≠ 0, 1` it is
-`(1 - Q ^ (d + 1)) / ((1 + Q) * (1 - Q ^ d))` (`TauCeti.wenzlParam_eq_div`). The value at `d = 0`
-is the junk value `0`. -/
+/-- *Wenzl's discrete trace parameter* $`a_d(Q)`. For $`d = r \ge 0` it is
+$`[r + 1]_Q / ((1 + Q) \cdot [r]_Q)`, and for $`d = -(r + 1)` it is
+$`Q \cdot [r]_Q / ((1 + Q) \cdot [r + 1]_Q)`, where $`[n]_Q = \sum_{i < n} Q^i`. When $`Q \ne 0, 1`
+it is $`(1 - Q^{d + 1}) / ((1 + Q) \cdot (1 - Q^d))` ({forward}`TauCeti.wenzlParam_eq_div`). The
+value at $`d = 0` is the junk value $`0`. -/
 noncomputable def wenzlParam : ℤ → K → K
   | (r : ℕ), Q => (∑ i ∈ range (r + 1), Q ^ i) / ((1 + Q) * ∑ i ∈ range r, Q ^ i)
   | .negSucc r, Q => Q * (∑ i ∈ range r, Q ^ i) / ((1 + Q) * ∑ i ∈ range (r + 1), Q ^ i)
 
-/-- The parameter `a_r(Q) = [r + 1]_Q / ((1 + Q) * [r]_Q)` for `r ≥ 0`. -/
+/-- The parameter $`a_r(Q) = [r + 1]_Q / ((1 + Q) \cdot [r]_Q)` for $`r \ge 0`. -/
 theorem wenzlParam_natCast (r : ℕ) (Q : K) :
     wenzlParam (r : ℤ) Q = (∑ i ∈ range (r + 1), Q ^ i) / ((1 + Q) * ∑ i ∈ range r, Q ^ i) :=
   (rfl)
 
-/-- The junk value `a_0(Q) = 0`. -/
+/-- The junk value $`a_0(Q) = 0`. -/
 @[simp]
 theorem wenzlParam_zero (Q : K) : wenzlParam 0 Q = 0 := by
   rw [← Nat.cast_zero (R := ℤ), wenzlParam_natCast]
   simp
 
-/-- The parameter `a_(-r)(Q) = Q * [r - 1]_Q / ((1 + Q) * [r]_Q)` for `r ≥ 0`. -/
+/-- The parameter $`a_{-r}(Q) = Q \cdot [r - 1]_Q / ((1 + Q) \cdot [r]_Q)` for $`r \ge 0`. -/
 theorem wenzlParam_neg_natCast (r : ℕ) (Q : K) :
     wenzlParam (-(r : ℤ)) Q =
       Q * (∑ i ∈ range (r - 1), Q ^ i) / ((1 + Q) * ∑ i ∈ range r, Q ^ i) := by
@@ -114,9 +117,9 @@ theorem wenzlParam_neg_natCast (r : ℕ) (Q : K) :
   · simp
   · rw [Nat.cast_succ, ← Int.negSucc_eq, wenzlParam, Nat.add_sub_cancel]
 
-/-! ### The closed form and the value at `Q = 1` -/
+/-! # The closed form and the value at $`Q = 1` -/
 
-/-- **The closed form** `a_d(Q) = (1 - Q ^ (d + 1)) / ((1 + Q) * (1 - Q ^ d))` for `Q ≠ 0, 1`. -/
+/-- *The closed form* $`a_d(Q) = (1 - Q^{d + 1}) / ((1 + Q) \cdot (1 - Q^d))` for $`Q \ne 0, 1`. -/
 theorem wenzlParam_eq_div {Q : K} (hQ₀ : Q ≠ 0) (hQ₁ : Q ≠ 1) (d : ℤ) :
     wenzlParam d Q = (1 - Q ^ (d + 1)) / ((1 + Q) * (1 - Q ^ d)) := by
   have hQ : Q - 1 ≠ 0 := sub_ne_zero.2 hQ₁
@@ -142,7 +145,7 @@ theorem wenzlParam_eq_div {Q : K} (hQ₀ : Q ≠ 0) (hQ₁ : Q ≠ 1) (d : ℤ) 
     · linear_combination Q * geom_sum_mul Q r + h₁
     · linear_combination (1 + Q) * geom_sum_mul Q (r + 1) + (1 + Q) * h₂
 
-/-- **The value at `Q = 1`**: `a_d(1) = (d + 1) / (2 * d)`. -/
+/-- *The value at $`Q = 1`*: $`a_d(1) = (d + 1) / (2 \cdot d)`. -/
 @[simp]
 theorem wenzlParam_one (d : ℤ) : wenzlParam d (1 : K) = (d + 1) / (2 * d) := by
   obtain ⟨r, rfl | rfl⟩ := Int.eq_nat_or_neg d
@@ -157,10 +160,10 @@ theorem wenzlParam_one (d : ℤ) : wenzlParam d (1 : K) = (d + 1) / (2 * d) := b
     push_cast
     ring_nf
 
-/-! ### Symmetries -/
+/-! # Symmetries -/
 
-/-- **The complement identity** `a_d(Q) + a_(-d)(Q) = 1`, whenever the common denominator
-`(1 + Q) * [|d|]_Q` is nonzero. -/
+/-- *The complement identity* $`a_d(Q) + a_{-d}(Q) = 1`, whenever the common denominator
+$`(1 + Q) \cdot [|d|]_Q` is nonzero. -/
 theorem wenzlParam_add_wenzlParam_neg {Q : K} {d : ℤ}
     (h : (1 + Q) * ∑ i ∈ range d.natAbs, Q ^ i ≠ 0) :
     wenzlParam d Q + wenzlParam (-d) Q = 1 := by
@@ -177,8 +180,8 @@ theorem wenzlParam_add_wenzlParam_neg {Q : K} {d : ℤ}
     div_eq_one_iff_eq hr]
   linear_combination geom_sum_succ (x := Q) (n := r + 1) - geom_sum_succ (x := Q) (n := r)
 
-/-- **The inversion symmetry** `a_d(Q⁻¹) = a_d(Q)`: the parameters are unchanged by the change of
-root `Q ↦ Q⁻¹`. -/
+/-- *The inversion symmetry* $`a_d(Q^{-1}) = a_d(Q)`: the parameters are unchanged by the change of
+root $`Q \mapsto Q^{-1}`. -/
 @[simp]
 theorem wenzlParam_inv (d : ℤ) (Q : K) : wenzlParam d Q⁻¹ = wenzlParam d Q := by
   rcases eq_or_ne Q 0 with rfl | hQ₀
@@ -194,8 +197,8 @@ theorem wenzlParam_inv (d : ℤ) (Q : K) : wenzlParam d Q⁻¹ = wenzlParam d Q 
   rw [← neg_div_neg_eq]
   congr 1 <;> field_simp <;> ring
 
-/-- **Periodicity at a root of unity.** If `Q ^ l = 1` and `Q ≠ 1`, then `a_(d + l)(Q) = a_d(Q)`. In
-particular `a_(l - 2)(Q) = a_(-2)(Q)`, the Jones parameter. -/
+/-- *Periodicity at a root of unity.* If $`Q^l = 1` and $`Q \ne 1`, then $`a_{d + l}(Q) = a_d(Q)`.
+In particular $`a_{l - 2}(Q) = a_{-2}(Q)`, the Jones parameter. -/
 theorem wenzlParam_add_of_pow_eq_one {Q : K} (hQ₁ : Q ≠ 1) {l : ℕ} (hl : Q ^ l = 1) (d : ℤ) :
     wenzlParam (d + l) Q = wenzlParam d Q := by
   rcases l.eq_zero_or_pos with rfl | hl₀
@@ -207,47 +210,47 @@ theorem wenzlParam_add_of_pow_eq_one {Q : K} (hQ₁ : Q ≠ 1) {l : ℕ} (hl : Q
   rw [wenzlParam_eq_div hQ₀ hQ₁, wenzlParam_eq_div hQ₀ hQ₁, add_right_comm d,
     zpow_add₀ hQ₀ (d + 1) l, zpow_add₀ hQ₀ d l, h, mul_one, mul_one]
 
-/-- `wenzlParam` commutes with every ring homomorphism between fields. -/
+/-- {name}`wenzlParam` commutes with every ring homomorphism between fields. -/
 theorem map_wenzlParam {L F : Type*} [Field L] [FunLike F K L] [RingHomClass F K L] (f : F)
     (d : ℤ) (Q : K) : f (wenzlParam d Q) = wenzlParam d (f Q) := by
   obtain ⟨r, rfl | rfl⟩ := Int.eq_nat_or_neg d
   · simp [wenzlParam_natCast]
   · simp [wenzlParam_neg_natCast]
 
-/-! ### Scalar values, the Jones parameter, and the interval boundary relation -/
+/-! # Scalar values, the Jones parameter, and the interval boundary relation -/
 
-/-- The scalar endpoint value `a_(-1)(Q) = 0`. -/
+/-- The scalar endpoint value $`a_{-1}(Q) = 0`. -/
 @[simp]
 theorem wenzlParam_neg_one (Q : K) : wenzlParam (-1) Q = 0 := by
   simpa using wenzlParam_neg_natCast 1 Q
 
-/-- The scalar endpoint value `a_1(Q) = 1`, whenever `1 + Q ≠ 0`. -/
+/-- The scalar endpoint value $`a_1(Q) = 1`, whenever $`1 + Q \ne 0`. -/
 theorem wenzlParam_one_left {Q : K} (hQ : 1 + Q ≠ 0) : wenzlParam 1 Q = 1 := by
   have h := wenzlParam_natCast 1 Q
   simp only [Nat.cast_one, sum_range_succ, sum_range_zero, zero_add, pow_zero, pow_one,
     mul_one] at h
   rw [h, div_self hQ]
 
-/-- At `Q = 0`, `a_r(0) = 1` for every positive natural `r`. -/
+/-- At $`Q = 0`, $`a_r(0) = 1` for every positive natural {lean}`r`. -/
 @[simp]
 theorem wenzlParam_natCast_zero {r : ℕ} (hr : r ≠ 0) : wenzlParam (r : ℤ) (0 : K) = 1 := by
   obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hr
   rw [wenzlParam_natCast]
   simp [sum_range_succ']
 
-/-- At `Q = 0`, `a_(-r)(0) = 0` for every natural `r`. -/
+/-- At $`Q = 0`, $`a_{-r}(0) = 0` for every natural {lean}`r`. -/
 @[simp]
 theorem wenzlParam_neg_natCast_zero (r : ℕ) : wenzlParam (-(r : ℤ)) (0 : K) = 0 := by
   simp [wenzlParam_neg_natCast]
 
-/-- The parameter `a_(-2)(Q) = Q / (1 + Q) ^ 2`. -/
+/-- The parameter $`a_{-2}(Q) = Q / (1 + Q)^2`. -/
 theorem wenzlParam_neg_two (Q : K) : wenzlParam (-2) Q = Q / (1 + Q) ^ 2 := by
   have h := wenzlParam_neg_natCast 2 Q
   push_cast at h
   rw [h]
   simp [sum_range_succ, sq]
 
-/-- The complementary Jones parameter `a_2(Q) = (1 + Q + Q ^ 2) / (1 + Q) ^ 2`. -/
+/-- The complementary Jones parameter $`a_2(Q) = (1 + Q + Q^2) / (1 + Q)^2`. -/
 theorem wenzlParam_two (Q : K) :
     wenzlParam 2 Q = (1 + Q + Q ^ 2) / (1 + Q) ^ 2 := by
   have h := wenzlParam_natCast 2 Q
@@ -255,8 +258,8 @@ theorem wenzlParam_two (Q : K) :
   rw [h]
   simp only [sum_range_succ, sum_range_zero, zero_add, pow_zero, pow_one, sq]
 
-/-- **The Jones parameter.** At `Q = q ^ 2`, `a_(-2)(Q) = (q + q⁻¹)⁻²`, the parameter `τ` of the
-Jones quotient. -/
+/-- *The Jones parameter.* At $`Q = q^2`, $`a_{-2}(Q) = (q + q^{-1})^{-2}`, the parameter $`\tau` of
+the Jones quotient. -/
 theorem wenzlParam_neg_two_sq (q : K) :
     wenzlParam (-2) (q ^ 2) = ((q + q⁻¹) ^ 2)⁻¹ := by
   rcases eq_or_ne q 0 with rfl | hq
@@ -266,16 +269,18 @@ theorem wenzlParam_neg_two_sq (q : K) :
     simpa [Units.val_mk0] using (Units.mk0 q hq).val_mul_val_add_val_inv
   rw [wenzlParam_neg_two, hadd, div_pow, inv_div]
 
-/-- **Factorization of the boundary defect `a_(-2)(Q) - η * (1 - η)`.** When `1 + Q ≠ 0`,
-`a_(-2)(Q) - η * (1 - η) = (η - 1 / (1 + Q)) * (η - Q / (1 + Q))`. -/
+/-- *Factorization of the boundary defect $`a_{-2}(Q) - \eta \cdot (1 - \eta)`.* When
+$`1 + Q \ne 0`,
+$`a_{-2}(Q) - \eta \cdot (1 - \eta) = (\eta - 1 / (1 + Q)) \cdot (\eta - Q / (1 + Q))`. -/
 theorem wenzlParam_neg_two_sub_mul_one_sub {Q : K} (hQ : 1 + Q ≠ 0) (η : K) :
     wenzlParam (-2) Q - η * (1 - η) = (η - 1 / (1 + Q)) * (η - Q / (1 + Q)) := by
   rw [wenzlParam_neg_two]
   field_simp
   ring
 
-/-- **Boundary characterization `τ = η * (1 - η)`.** When `1 + Q ≠ 0`, the Jones parameter
-`a_(-2)(Q)` equals `η * (1 - η)` if and only if `η = 1 / (1 + Q)` or `η = Q / (1 + Q)`. -/
+/-- *Boundary characterization $`\tau = \eta \cdot (1 - \eta)`.* When $`1 + Q \ne 0`, the Jones
+parameter $`a_{-2}(Q)` equals $`\eta \cdot (1 - \eta)` if and only if $`\eta = 1 / (1 + Q)` or
+$`\eta = Q / (1 + Q)`. -/
 theorem wenzlParam_neg_two_eq_mul_one_sub_iff {Q η : K} (hQ : 1 + Q ≠ 0) :
     wenzlParam (-2) Q = η * (1 - η) ↔ η = 1 / (1 + Q) ∨ η = Q / (1 + Q) := by
   rw [← sub_eq_zero, wenzlParam_neg_two_sub_mul_one_sub hQ, mul_eq_zero, sub_eq_zero, sub_eq_zero]
@@ -289,9 +294,9 @@ private theorem wenzlParam_neg_two_sub_mul_one_sub_eq_min_max [LinearOrder K] {Q
   · rw [min_eq_left h, max_eq_right h]
   · rw [min_eq_right h, max_eq_left h, mul_comm]
 
-/-- **Closed-interval characterization `τ ≤ η * (1 - η)`.** Over a linear ordered field, when
-`1 + Q ≠ 0`, the inequality `a_(-2)(Q) ≤ η * (1 - η)` holds if and only if `η` lies in the closed
-interval between `1 / (1 + Q)` and `Q / (1 + Q)`. -/
+/-- *Closed-interval characterization $`\tau \le \eta \cdot (1 - \eta)`.* Over a linear ordered
+field, when $`1 + Q \ne 0`, the inequality $`a_{-2}(Q) \le \eta \cdot (1 - \eta)` holds if and only
+if {lean}`η` lies in the closed interval between $`1 / (1 + Q)` and $`Q / (1 + Q)`. -/
 theorem wenzlParam_neg_two_le_mul_one_sub_iff [LinearOrder K] [IsStrictOrderedRing K] {Q η : K}
     (hQ : 1 + Q ≠ 0) :
     wenzlParam (-2) Q ≤ η * (1 - η) ↔
@@ -300,9 +305,9 @@ theorem wenzlParam_neg_two_le_mul_one_sub_iff [LinearOrder K] [IsStrictOrderedRi
     sub_nonneg, sub_nonpos, sub_nonpos, sub_nonneg, Set.mem_Icc]
   exact ⟨fun h ↦ h.elim id fun ⟨h1, h2⟩ ↦ ⟨min_le_max.trans h2, h1.trans min_le_max⟩, Or.inl⟩
 
-/-- **Open-interval characterization `τ < η * (1 - η)`.** Over a linear ordered field, when
-`1 + Q ≠ 0`, the strict inequality `a_(-2)(Q) < η * (1 - η)` holds if and only if `η` lies in the
-open interval between `1 / (1 + Q)` and `Q / (1 + Q)`. -/
+/-- *Open-interval characterization $`\tau < \eta \cdot (1 - \eta)`.* Over a linear ordered field,
+when $`1 + Q \ne 0`, the strict inequality $`a_{-2}(Q) < \eta \cdot (1 - \eta)` holds if and only if
+{lean}`η` lies in the open interval between $`1 / (1 + Q)` and $`Q / (1 + Q)`. -/
 theorem wenzlParam_neg_two_lt_mul_one_sub_iff [LinearOrder K] [IsStrictOrderedRing K] {Q η : K}
     (hQ : 1 + Q ≠ 0) :
     wenzlParam (-2) Q < η * (1 - η) ↔
@@ -311,15 +316,15 @@ theorem wenzlParam_neg_two_lt_mul_one_sub_iff [LinearOrder K] [IsStrictOrderedRi
     sub_pos, sub_neg, sub_neg, sub_pos, Set.mem_Ioo]
   exact ⟨fun h ↦ h.elim id fun ⟨h1, h2⟩ ↦ absurd (h2.trans h1) (not_lt_of_ge min_le_max), Or.inl⟩
 
-/-- **Wenzl's set of positive Markov parameters** at `Q`: the closed interval between
-`1 / (1 + Q)` and `Q / (1 + Q)`, together with the discrete values `a_d(Q)`, `d ≠ 0`. By Wenzl's
-classification, for real `Q = q ^ 2 > 0` these are the projection parameters of the positive
+/-- *Wenzl's set of positive Markov parameters* at {lean}`Q`: the closed interval between
+$`1 / (1 + Q)` and $`Q / (1 + Q)`, together with the discrete values $`a_d(Q)`, $`d \ne 0`. By
+Wenzl's classification, for real $`Q = q^2 > 0` these are the projection parameters of the positive
 Markov traces. -/
 def positiveMarkovSet [LinearOrder K] (Q : K) : Set K :=
   Set.Icc (min (1 / (1 + Q)) (Q / (1 + Q))) (max (1 / (1 + Q)) (Q / (1 + Q))) ∪
     {η | ∃ d : ℤ, d ≠ 0 ∧ wenzlParam d Q = η}
 
-/-- Membership in `TauCeti.positiveMarkovSet`: the closed interval or a discrete value. -/
+/-- Membership in {name}`TauCeti.positiveMarkovSet`: the closed interval or a discrete value. -/
 @[simp]
 theorem mem_positiveMarkovSet [LinearOrder K] {Q η : K} :
     η ∈ positiveMarkovSet Q ↔
@@ -327,11 +332,11 @@ theorem mem_positiveMarkovSet [LinearOrder K] {Q η : K} :
         ∃ d : ℤ, d ≠ 0 ∧ wenzlParam d Q = η :=
   Iff.rfl
 
-/-! ### Geometric weights -/
+/-! # Geometric weights -/
 
-/-- **The second elementary symmetric function of geometric weights.** For the normalized weights
-`p_i = Q ^ i / [r]_Q`, `i < r`, the sum `∑ i < j, p_i * p_j` is `a_(-r)(Q)`, provided
-`1 + Q ≠ 0`. -/
+/-- *The second elementary symmetric function of geometric weights.* For the normalized weights
+$`p_i = Q^i / [r]_Q`, $`i < r`, the sum $`\sum_{i < j} p_i \cdot p_j` is $`a_{-r}(Q)`, provided
+$`1 + Q \ne 0`. -/
 theorem wenzlParam_neg_natCast_eq_sum {Q : K} (hQ : 1 + Q ≠ 0) (r : ℕ) :
     wenzlParam (-(r : ℤ)) Q = ∑ j ∈ range r, ∑ i ∈ range j,
       Q ^ i / (∑ k ∈ range r, Q ^ k) * (Q ^ j / ∑ k ∈ range r, Q ^ k) := by

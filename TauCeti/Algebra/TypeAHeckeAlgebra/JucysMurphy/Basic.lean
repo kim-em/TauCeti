@@ -6,57 +6,64 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Infinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jucys–Murphy elements of the type-A Hecke algebra
 
-Write `Q = q²` and `gᵢ = q • T i`, so that `(gᵢ + 1) * (gᵢ - Q) = 0`. The normalized
-Jucys–Murphy elements of the infinite type-A Hecke algebra are defined by
-`J₀ = 1` and `Jₖ₊₁ = Q⁻¹ gₖ Jₖ gₖ = T k * Jₖ * T k`, and the rescaled (additive) ones by
-`L₀ = 0` and `Lₖ₊₁ = Q⁻¹ gₖ Lₖ gₖ + Q⁻¹ gₖ = T k * Lₖ * T k + q⁻¹ • T k`. Strands are counted
-from `0`, so `Jₖ` is the element attached to strand `k`, written `J_(k+1)` in one-based notation.
+Write $`Q = q^2` and $`g_i = q \cdot T i`, so that $`(g_i + 1) \cdot (g_i - Q) = 0`. The normalized
+Jucys–Murphy elements of the infinite type-A Hecke algebra are defined by $`J_0 = 1` and
+$`J_{k+1} = Q^{-1}(g_k, J_k, g_k) = T(k) \cdot J_k \cdot T(k)`, and the rescaled (additive) ones by
+$`L_0 = 0` and
+$`L_{k+1} = Q^{-1}(g_k, L_k, g_k) + Q^{-1}(g_k) = T(k) \cdot L_k \cdot T(k) + q^{-1} \cdot T(k)`.
+Strands are counted from $`0`, so $`J_k` is the element attached to strand $`k`, written $`J_{k+1}`
+in one-based notation.
 
-The rescaled elements are defined by their own recursion, over every commutative ring and every
-unit `q`, rather than by dividing by `Q - 1`. They are related to the normalized elements by
-`Jₖ = 1 + (Q - 1) • Lₖ`
-(`TauCeti.InfiniteTypeAHeckeAlgebra.jucysMurphy_eq_one_add_smul_additiveJucysMurphy`). For
-`Q = 1` the normalized elements are all `1`, while the rescaled ones satisfy the additive
-recursion `Lₖ₊₁ = gₖ Lₖ gₖ + gₖ` of the Jucys–Murphy elements of the symmetric group, where now
-`gₖ * gₖ = 1`. For `Q - 1` a unit, `Lₖ = (Q - 1)⁻¹ • (Jₖ - 1)`.
+The rescaled elements are defined by their own recursion, over every commutative ring and every unit
+$`q`, rather than by dividing by $`Q - 1`. They are related to the normalized elements by
+$`J_k = 1 + (Q - 1) \cdot L_k`
+({forward}`TauCeti.InfiniteTypeAHeckeAlgebra.jucysMurphy_eq_one_add_smul_additiveJucysMurphy`). For
+$`Q = 1` the normalized elements are all $`1`, while the rescaled ones satisfy the additive
+recursion $`L_{k+1} = g_k L_k g_k + g_k` of the Jucys–Murphy elements of the symmetric group, where
+now $`g_k \cdot g_k = 1`. For $`Q - 1` a unit, $`L_k = (Q - 1)^{-1} \cdot (J_k - 1)`.
 
-The element `Jₖ` lies in the stage of the first `k + 1` strands and commutes with the stage of
-the first `k` strands. Hence the Jucys–Murphy elements commute pairwise, and `T i` commutes with
-`Jₖ` unless `i + 1 = k` or `i = k`. The generator `T k` commutes with the elementary symmetric
-expressions `Jₖ + Jₖ₊₁` and `Jₖ * Jₖ₊₁` in the two Jucys–Murphy elements it moves. On the
-index and sign characters, which are the one-dimensional representations of the one-row and
-one-column partitions, `Jₖ` acts by `Q ^ k` and `Q⁻¹ ^ k` and `Lₖ` by the quantum integer
-`[k]_Q = 1 + Q + ⋯ + Q ^ (k - 1)` and by `[-k]_Q`: the contents of the box added at strand `k`.
+The element $`J_k` lies in the stage of the first $`k + 1` strands and commutes with the stage of
+the first $`k` strands. Hence the Jucys–Murphy elements commute pairwise, and $`T(i)` commutes with
+$`J_k` unless $`i + 1 = k` or $`i = k`. The generator $`T(k)` commutes with the elementary symmetric
+expressions $`J_k + J_{k+1}` and $`J_k \cdot J_{k+1}` in the two Jucys–Murphy elements it moves. On
+the index and sign characters, which are the one-dimensional representations of the one-row and
+one-column partitions, $`J_k` acts by $`Q^k` and $`{Q^{-1}}^k` and $`L_k` by the quantum integer
+$`[k]_Q = 1 + Q + \cdots + Q^{k - 1}` and by $`[-k]_Q`: the contents of the box added at strand
+$`k`.
 
 ## Main definitions
 
-* `TauCeti.InfiniteTypeAHeckeAlgebra.jucysMurphy`: the normalized Jucys–Murphy elements `Jₖ`.
-* `TauCeti.InfiniteTypeAHeckeAlgebra.additiveJucysMurphy`: the rescaled Jucys–Murphy elements
-  `Lₖ`.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.jucysMurphy`: the normalized Jucys–Murphy elements
+  $`J_k`.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.additiveJucysMurphy`: the rescaled Jucys–Murphy
+  elements $`L_k`.
 
 ## Main results
 
-* `TauCeti.InfiniteTypeAHeckeAlgebra.jucysMurphy_eq_one_add_smul_additiveJucysMurphy`:
-  `Jₖ = 1 + (Q - 1) • Lₖ`.
-* `TauCeti.InfiniteTypeAHeckeAlgebra.commute_jucysMurphy_of_mem_stage` and
-  `TauCeti.InfiniteTypeAHeckeAlgebra.commute_additiveJucysMurphy_of_mem_stage`: the elements
-  attached to strand `k` commute with the stage of the first `k` strands.
-* `TauCeti.InfiniteTypeAHeckeAlgebra.commute_jucysMurphy` and
-  `TauCeti.InfiniteTypeAHeckeAlgebra.commute_additiveJucysMurphy`: the Jucys–Murphy elements
-  commute pairwise.
-* `TauCeti.InfiniteTypeAHeckeAlgebra.commute_T_jucysMurphy_add` and
-  `TauCeti.InfiniteTypeAHeckeAlgebra.commute_T_jucysMurphy_mul`: `T k` commutes with
-  `Jₖ + Jₖ₊₁` and `Jₖ * Jₖ₊₁`.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.jucysMurphy_eq_one_add_smul_additiveJucysMurphy`:
+  $`J_k = 1 + (Q - 1) \cdot L_k`.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.commute_jucysMurphy_of_mem_stage` and
+  {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.commute_additiveJucysMurphy_of_mem_stage`: the
+  elements attached to strand $`k` commute with the stage of the first $`k` strands.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.commute_jucysMurphy` and
+  {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.commute_additiveJucysMurphy`: the Jucys–Murphy
+  elements commute pairwise.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.commute_T_jucysMurphy_add` and
+  {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.commute_T_jucysMurphy_mul`: $`T(k)` commutes with
+  $`J_k + J_{k+1}` and $`J_k \cdot J_{k+1}`.
 
 ## References
 
 * G. E. Murphy, *On the representation theory of the symmetric groups and associated Hecke
   algebras*, J. Algebra 152 (1992), 492–513.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*, University
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_, University
   Lecture Series 15, AMS (1999).
 -/
 
@@ -70,8 +77,8 @@ variable {R : Type*} [CommRing R] {q : Rˣ}
 
 /-! ### Two relations among three generators -/
 
-/-- `T i` commutes with a conjugate `T (i + 1) * T i * x * T i * T (i + 1)` whenever `x`
-commutes with `T (i + 1)`, by two applications of the braid relation. -/
+/-- {lean}`T q i` commutes with a conjugate $`T(i + 1) \cdot T(i) \cdot x \cdot T(i) \cdot T(i + 1)`
+whenever {lean}`x` commutes with $`T(i + 1)`, by two applications of the braid relation. -/
 private theorem commute_T_braid_conj (i : ℕ) {x : InfiniteTypeAHeckeAlgebra R q}
     (hx : Commute (T q (i + 1)) x) :
     Commute (T q i) (T q (i + 1) * T q i * x * T q i * T q (i + 1)) := by
@@ -84,8 +91,8 @@ private theorem commute_T_braid_conj (i : ℕ) {x : InfiniteTypeAHeckeAlgebra R 
   simp only [mul_assoc]
   rw [hb, ← mul_assoc (T q (i + 1)) x, hx.eq, mul_assoc x, hb']
 
-/-- `T i` commutes with `T (i + 1) * T i * T (i + 1) + T (i + 1)`; this uses the quadratic
-relation as well as the braid relation. -/
+/-- {lean}`T q i` commutes with $`T(i + 1) \cdot T(i) \cdot T(i + 1) + T(i + 1)`; this uses the
+quadratic relation as well as the braid relation. -/
 private theorem commute_T_braid_add (i : ℕ) :
     Commute (T q i) (T q (i + 1) * T q i * T q (i + 1) + T q (i + 1)) := by
   rw [commute_iff_eq, ← T_braid]
@@ -100,30 +107,31 @@ private theorem commute_T_braid_add (i : ℕ) :
 /-! ### The normalized Jucys–Murphy elements -/
 
 variable (q) in
-/-- The normalized Jucys–Murphy element `Jₖ` attached to strand `k` (counted from `0`), defined
-by `J₀ = 1` and `Jₖ₊₁ = T k * Jₖ * T k`. With `Q = q²` and `gₖ = q • T k` this is the recursion
-`Jₖ₊₁ = Q⁻¹ gₖ Jₖ gₖ` (`TauCeti.InfiniteTypeAHeckeAlgebra.jucysMurphy_succ_eq_smul`). -/
+/-- The normalized Jucys–Murphy element $`J_k` attached to strand $`k` (counted from $`0`), defined
+by $`J_0 = 1` and $`J_{k+1} = T(k) \cdot J_k \cdot T(k)`. With $`Q = q^2` and $`g_k = q \cdot T k`
+this is the recursion $`J_{k+1} = Q^{-1} g_k J_k g_k`
+({forward}`TauCeti.InfiniteTypeAHeckeAlgebra.jucysMurphy_succ_eq_smul`). -/
 def jucysMurphy : ℕ → InfiniteTypeAHeckeAlgebra R q
   | 0 => 1
   | k + 1 => T q k * jucysMurphy k * T q k
 
-/-- The Jucys–Murphy element of the first strand is `1`. -/
+/-- The Jucys–Murphy element of the first strand is $`1`. -/
 @[simp]
 theorem jucysMurphy_zero : jucysMurphy q 0 = 1 := (rfl)
 
-/-- The recursion `Jₖ₊₁ = T k * Jₖ * T k` for the Jucys–Murphy elements. -/
+/-- The recursion $`J_{k+1} = T(k) \cdot J_k \cdot T(k)` for the Jucys–Murphy elements. -/
 theorem jucysMurphy_succ (k : ℕ) :
     jucysMurphy q (k + 1) = T q k * jucysMurphy q k * T q k := (rfl)
 
-/-- The recursion `Jₖ₊₁ = Q⁻¹ gₖ Jₖ gₖ` of the Jucys–Murphy elements in the normalization
-`gₖ = q • T k`, `Q = q²`, where `(gₖ + 1) * (gₖ - Q) = 0`. -/
+/-- The recursion $`J_{k+1} = Q^{-1} g_k J_k g_k` of the Jucys–Murphy elements in the normalization
+$`g_k = q \cdot T k`, $`Q = q^2`, where $`(g_k + 1) \cdot (g_k - Q) = 0`. -/
 theorem jucysMurphy_succ_eq_smul (k : ℕ) :
     jucysMurphy q (k + 1) =
       ((↑q⁻¹ : R) ^ 2) • (((q : R) • T q k) * jucysMurphy q k * ((q : R) • T q k)) := by
   rw [jucysMurphy_succ, smul_mul_assoc, smul_mul_assoc, mul_smul_comm, smul_smul, smul_smul]
   simp [sq]
 
-/-- The Jucys–Murphy element of strand `k` lies in the stage of the first `k + 1` strands. -/
+/-- The Jucys–Murphy element of strand {lean}`k` lies in the stage of the first $`k + 1` strands. -/
 theorem jucysMurphy_mem_stage (k : ℕ) : jucysMurphy q k ∈ stage R q (k + 1) := by
   induction k with
   | zero => exact one_mem _
@@ -140,27 +148,29 @@ theorem isUnit_jucysMurphy (k : ℕ) : IsUnit (jucysMurphy q k) := by
 /-! ### The rescaled Jucys–Murphy elements -/
 
 variable (q) in
-/-- The rescaled (additive) Jucys–Murphy element `Lₖ` attached to strand `k` (counted from `0`),
-defined by `L₀ = 0` and `Lₖ₊₁ = T k * Lₖ * T k + q⁻¹ • T k`. With `Q = q²` and `gₖ = q • T k`
-this is the recursion `Lₖ₊₁ = Q⁻¹ gₖ Lₖ gₖ + Q⁻¹ gₖ`, and `Jₖ = 1 + (Q - 1) • Lₖ`
-(`TauCeti.InfiniteTypeAHeckeAlgebra.jucysMurphy_eq_one_add_smul_additiveJucysMurphy`). For
-`Q = 1` it is the additive recursion `Lₖ₊₁ = gₖ Lₖ gₖ + gₖ` of the Jucys–Murphy elements of the
-symmetric group, where `gₖ * gₖ = 1`. -/
+/-- The rescaled (additive) Jucys–Murphy element $`L_k` attached to strand $`k` (counted from $`0`),
+defined by $`L_0 = 0` and $`L_{k+1} = T(k) \cdot L_k \cdot T(k) + q^{-1} \cdot T(k)`. With
+$`Q = q^2` and $`g_k = q \cdot T k` this is the recursion
+$`L_{k+1} = Q^{-1} g_k L_k g_k + Q^{-1} g_k`, and $`J_k = 1 + (Q - 1) \cdot L_k`
+({forward}`TauCeti.InfiniteTypeAHeckeAlgebra.jucysMurphy_eq_one_add_smul_additiveJucysMurphy`). For
+$`Q = 1` it is the additive recursion $`L_{k+1} = g_k L_k g_k + g_k` of the Jucys–Murphy elements of
+the symmetric group, where $`g_k \cdot g_k = 1`. -/
 def additiveJucysMurphy : ℕ → InfiniteTypeAHeckeAlgebra R q
   | 0 => 0
   | k + 1 => T q k * additiveJucysMurphy k * T q k + (↑q⁻¹ : R) • T q k
 
-/-- The rescaled Jucys–Murphy element of the first strand is `0`. -/
+/-- The rescaled Jucys–Murphy element of the first strand is $`0`. -/
 @[simp]
 theorem additiveJucysMurphy_zero : additiveJucysMurphy q 0 = 0 := (rfl)
 
-/-- The recursion `Lₖ₊₁ = T k * Lₖ * T k + q⁻¹ • T k` for the rescaled Jucys–Murphy elements. -/
+/-- The recursion $`L_{k+1} = T(k) \cdot L_k \cdot T(k) + q^{-1} \cdot T(k)` for the rescaled
+Jucys–Murphy elements. -/
 theorem additiveJucysMurphy_succ (k : ℕ) :
     additiveJucysMurphy q (k + 1) =
       T q k * additiveJucysMurphy q k * T q k + (↑q⁻¹ : R) • T q k := (rfl)
 
-/-- The recursion `Lₖ₊₁ = Q⁻¹ gₖ Lₖ gₖ + Q⁻¹ gₖ` of the rescaled Jucys–Murphy elements in the
-normalization `gₖ = q • T k`, `Q = q²`. -/
+/-- The recursion $`L_{k+1} = Q^{-1} g_k L_k g_k + Q^{-1} g_k` of the rescaled Jucys–Murphy elements
+in the normalization $`g_k = q \cdot T k`, $`Q = q^2`. -/
 theorem additiveJucysMurphy_succ_eq_smul (k : ℕ) :
     additiveJucysMurphy q (k + 1) =
       ((↑q⁻¹ : R) ^ 2) • (((q : R) • T q k) * additiveJucysMurphy q k * ((q : R) • T q k)) +
@@ -169,8 +179,8 @@ theorem additiveJucysMurphy_succ_eq_smul (k : ℕ) :
     smul_smul, smul_smul]
   simp [sq, mul_assoc]
 
-/-- The normalized and rescaled Jucys–Murphy elements are related by `Jₖ = 1 + (Q - 1) • Lₖ`,
-where `Q = q²`. -/
+/-- The normalized and rescaled Jucys–Murphy elements are related by $`J_k = 1 + (Q - 1) \cdot L_k`,
+where $`Q = q^2`. -/
 theorem jucysMurphy_eq_one_add_smul_additiveJucysMurphy (k : ℕ) :
     jucysMurphy q k = 1 + ((q : R) ^ 2 - 1) • additiveJucysMurphy q k := by
   induction k with
@@ -182,14 +192,14 @@ theorem jucysMurphy_eq_one_add_smul_additiveJucysMurphy (k : ℕ) :
       add_mul, mul_one, T_mul_self, mul_smul_comm, smul_mul_assoc]
     abel
 
-/-- When `Q - 1 = q² - 1` is a unit, the rescaled Jucys–Murphy element is
-`Lₖ = (Q - 1)⁻¹ • (Jₖ - 1)`. -/
+/-- When $`Q - 1 = q^2 - 1` is a unit, the rescaled Jucys–Murphy element is
+$`L_k = (Q - 1)^{-1} \cdot (J_k - 1)`. -/
 theorem additiveJucysMurphy_eq_smul_of_isUnit (h : IsUnit ((q : R) ^ 2 - 1)) (k : ℕ) :
     additiveJucysMurphy q k = (↑h.unit⁻¹ : R) • (jucysMurphy q k - 1) := by
   rw [jucysMurphy_eq_one_add_smul_additiveJucysMurphy, add_sub_cancel_left, smul_smul,
     h.val_inv_mul, one_smul]
 
-/-- The rescaled Jucys–Murphy element of strand `k` lies in the stage of the first `k + 1`
+/-- The rescaled Jucys–Murphy element of strand {lean}`k` lies in the stage of the first $`k + 1`
 strands. -/
 theorem additiveJucysMurphy_mem_stage (k : ℕ) : additiveJucysMurphy q k ∈ stage R q (k + 1) := by
   induction k with
@@ -201,8 +211,8 @@ theorem additiveJucysMurphy_mem_stage (k : ℕ) : additiveJucysMurphy q k ∈ st
 
 /-! ### Commutation -/
 
-/-- **The rescaled Jucys–Murphy element of strand `k` centralizes the first `k` strands**: it
-commutes with every element of the stage of the first `k` strands. -/
+/-- *The rescaled Jucys–Murphy element of strand {lean}`k` centralizes the first {lean}`k` strands*:
+it commutes with every element of the stage of the first {lean}`k` strands. -/
 theorem commute_additiveJucysMurphy_of_mem_stage {k : ℕ} {x : InfiniteTypeAHeckeAlgebra R q}
     (hx : x ∈ stage R q k) : Commute (additiveJucysMurphy q k) x := by
   induction k generalizing x with
@@ -233,8 +243,8 @@ theorem commute_additiveJucysMurphy_of_mem_stage {k : ℕ} {x : InfiniteTypeAHec
       rw [heq]
       exact (commute_T_braid_conj i hL).add_right ((commute_T_braid_add i).smul_right _)
 
-/-- **The Jucys–Murphy element of strand `k` centralizes the first `k` strands**: it commutes
-with every element of the stage of the first `k` strands. -/
+/-- *The Jucys–Murphy element of strand {lean}`k` centralizes the first {lean}`k` strands*: it
+commutes with every element of the stage of the first {lean}`k` strands. -/
 theorem commute_jucysMurphy_of_mem_stage {k : ℕ} {x : InfiniteTypeAHeckeAlgebra R q}
     (hx : x ∈ stage R q k) : Commute (jucysMurphy q k) x := by
   rw [jucysMurphy_eq_one_add_smul_additiveJucysMurphy]
@@ -257,24 +267,24 @@ theorem commute_jucysMurphy (i j : ℕ) : Commute (jucysMurphy q i) (jucysMurphy
   exact (Commute.one_left _).add_left <| (Commute.one_right _).add_right <|
     ((commute_additiveJucysMurphy i j).smul_left _).smul_right _
 
-/-- The generator `T i` commutes with the rescaled Jucys–Murphy element of strand `k` unless it
-crosses strand `k`, that is unless `i + 1 = k` or `i = k`. -/
+/-- The generator {lean}`T q i` commutes with the rescaled Jucys–Murphy element of strand {lean}`k`
+unless it crosses strand {lean}`k`, that is unless $`i + 1 = k` or $`i = k`. -/
 theorem commute_T_additiveJucysMurphy {i k : ℕ} (h : i + 1 < k ∨ k < i) :
     Commute (T q i) (additiveJucysMurphy q k) := by
   rcases h with h | h
   · exact (commute_additiveJucysMurphy_of_mem_stage (T_mem_stage h)).symm
   · exact commute_T_of_mem_stage h (additiveJucysMurphy_mem_stage k)
 
-/-- The generator `T i` commutes with the Jucys–Murphy element of strand `k` unless it crosses
-strand `k`, that is unless `i + 1 = k` or `i = k`. -/
+/-- The generator {lean}`T q i` commutes with the Jucys–Murphy element of strand {lean}`k` unless it
+crosses strand {lean}`k`, that is unless $`i + 1 = k` or $`i = k`. -/
 theorem commute_T_jucysMurphy {i k : ℕ} (h : i + 1 < k ∨ k < i) :
     Commute (T q i) (jucysMurphy q k) := by
   rcases h with h | h
   · exact (commute_jucysMurphy_of_mem_stage (T_mem_stage h)).symm
   · exact commute_T_of_mem_stage h (jucysMurphy_mem_stage k)
 
-/-- The generator `T k` commutes with the sum `Lₖ + Lₖ₊₁` of the two rescaled Jucys–Murphy
-elements of the strands it crosses. -/
+/-- The generator {lean}`T q k` commutes with the sum $`L_k + L_{k+1}` of the two rescaled
+Jucys–Murphy elements of the strands it crosses. -/
 theorem commute_T_additiveJucysMurphy_add (k : ℕ) :
     Commute (T q k) (additiveJucysMurphy q k + additiveJucysMurphy q (k + 1)) := by
   rw [commute_iff_eq, additiveJucysMurphy_succ]
@@ -289,8 +299,8 @@ theorem commute_T_additiveJucysMurphy_add (k : ℕ) :
   simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, mul_assoc]
   abel
 
-/-- The generator `T k` commutes with the sum `Jₖ + Jₖ₊₁` of the two Jucys–Murphy elements of
-the strands it crosses. -/
+/-- The generator {lean}`T q k` commutes with the sum $`J_k + J_{k+1}` of the two Jucys–Murphy
+elements of the strands it crosses. -/
 theorem commute_T_jucysMurphy_add (k : ℕ) :
     Commute (T q k) (jucysMurphy q k + jucysMurphy q (k + 1)) := by
   have heq : jucysMurphy q k + jucysMurphy q (k + 1) = 1 + 1 +
@@ -302,8 +312,8 @@ theorem commute_T_jucysMurphy_add (k : ℕ) :
   exact ((Commute.one_right _).add_right (Commute.one_right _)).add_right
     ((commute_T_additiveJucysMurphy_add k).smul_right _)
 
-/-- The generator `T k` commutes with the product `Jₖ * Jₖ₊₁` of the two Jucys–Murphy elements
-of the strands it crosses. -/
+/-- The generator {lean}`T q k` commutes with the product $`J_k \cdot J_{k+1}` of the two
+Jucys–Murphy elements of the strands it crosses. -/
 theorem commute_T_jucysMurphy_mul (k : ℕ) :
     Commute (T q k) (jucysMurphy q k * jucysMurphy q (k + 1)) := by
   rw [commute_iff_eq]
@@ -314,7 +324,7 @@ theorem commute_T_jucysMurphy_mul (k : ℕ) :
 /-! ### The characters -/
 
 /-- The index character, the one-dimensional representation of the one-row partition, sends the
-Jucys–Murphy element of strand `k` to `Q ^ k`, where `Q = q²`. -/
+Jucys–Murphy element of strand {lean}`k` to $`Q^k`, where $`Q = q^2`. -/
 @[simp]
 theorem indexCharacter_jucysMurphy (k : ℕ) :
     indexCharacter R q (jucysMurphy q k) = ((q : R) ^ 2) ^ k := by
@@ -323,7 +333,7 @@ theorem indexCharacter_jucysMurphy (k : ℕ) :
   | succ k ih => rw [jucysMurphy_succ, map_mul, map_mul, ih, indexCharacter_T]; ring
 
 /-- The sign character, the one-dimensional representation of the one-column partition, sends
-the Jucys–Murphy element of strand `k` to `Q⁻¹ ^ k`, where `Q = q²`. -/
+the Jucys–Murphy element of strand {lean}`k` to $`{Q^{-1}}^k`, where $`Q = q^2`. -/
 @[simp]
 theorem signCharacter_jucysMurphy (k : ℕ) :
     signCharacter R q (jucysMurphy q k) = ((↑q⁻¹ : R) ^ 2) ^ k := by
@@ -331,8 +341,8 @@ theorem signCharacter_jucysMurphy (k : ℕ) :
   | zero => simp
   | succ k ih => rw [jucysMurphy_succ, map_mul, map_mul, ih, signCharacter_T]; ring
 
-/-- The index character sends the rescaled Jucys–Murphy element of strand `k` to the quantum
-integer `[k]_Q = 1 + Q + ⋯ + Q ^ (k - 1)`, where `Q = q²`. -/
+/-- The index character sends the rescaled Jucys–Murphy element of strand {lean}`k` to the quantum
+integer $`[k]_Q = 1 + Q + \cdots + Q^{k - 1}`, where $`Q = q^2`. -/
 @[simp]
 theorem indexCharacter_additiveJucysMurphy (k : ℕ) :
     indexCharacter R q (additiveJucysMurphy q k) = ∑ i ∈ Finset.range k, ((q : R) ^ 2) ^ i := by
@@ -344,8 +354,8 @@ theorem indexCharacter_additiveJucysMurphy (k : ℕ) :
       Finset.sum_congr rfl fun i _ ↦ pow_succ ((q : R) ^ 2) i, ← Finset.sum_mul]
     ring
 
-/-- The sign character sends the rescaled Jucys–Murphy element of strand `k` to the quantum
-integer `[-k]_Q = -(Q⁻¹ + Q⁻¹ ^ 2 + ⋯ + Q⁻¹ ^ k)`, where `Q = q²`. -/
+/-- The sign character sends the rescaled Jucys–Murphy element of strand {lean}`k` to the quantum
+integer $`[-k]_Q = -(Q^{-1} + {Q^{-1}}^2 + \cdots + {Q^{-1}}^k)`, where $`Q = q^2`. -/
 @[simp]
 theorem signCharacter_additiveJucysMurphy (k : ℕ) :
     signCharacter R q (additiveJucysMurphy q k) =

@@ -9,61 +9,76 @@ public import Mathlib.CategoryTheory.Monoidal.NaturalTransformation
 public import Mathlib.CategoryTheory.Monoidal.Linear
 public import TauCeti.Algebra.TemperleyLieb.Category
 public import TauCeti.Combinatorics.PlanarMatching.Monoidal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The monoidal structure of the linear Temperley–Lieb category
 
-The linear Temperley–Lieb category `TauCeti.TLCat R δ` is a strict monoidal `R`-linear category
-under juxtaposition of diagrams. The tensor product of objects adds the numbers of boundary points,
-`TLCat.of n ⊗ TLCat.of m = TLCat.of (n + m)`, the unit is the empty boundary `TLCat.of 0`, and the
-tensor product of two basis morphisms places the second matching to the right of the first:
+The linear Temperley–Lieb category {forward_lean}`TauCeti.TLCat R δ` is a strict monoidal
+$`R`-linear category under juxtaposition of diagrams. The tensor product of objects adds the numbers
+of boundary points,
+$`\operatorname{of}(n) \otimes \operatorname{of}(m) = \operatorname{of}(n + m)`
+({forward}`TauCeti.TLCat.tensorObj_of`), the unit is the empty boundary
+{forward_lean (ns := TauCeti.TLCat)}`TLCat.of 0`, and the tensor product of two basis morphisms
+places the second matching to the right of the first:
 
-`diagBasis X Y x ⊗ₘ diagBasis X' Y' y = diagBasis (X ⊗ X') (Y ⊗ Y') (x ⊗ y)`,
+$`\operatorname{diagBasis}(X, Y, x) \otimes \operatorname{diagBasis}(X', Y', y) = \operatorname{diagBasis}(X \otimes X', Y \otimes Y', x \otimes y)`,
 
-where `x ⊗ y` is the matching of the tensor product `TauCeti.TLDiagram.tensor` of the circle-free
-diagrams `x` and `y`. On general morphisms the tensor product is the bilinear extension of this
-rule. The associators and unitors are the transports `eqToHom` along the equalities
-`n + m + k = n + (m + k)`, `0 + n = n` and `n + 0 = n`, as in the diagram category
-`TauCeti.TLDiagCat`.
+where $`x \otimes y` is the matching of the tensor product {name}`TauCeti.TLDiagram.tensor` of the
+circle-free diagrams $`x` and $`y`. On general morphisms the tensor product is the bilinear
+extension of this rule. The associators and unitors are the transports
+{name (full := CategoryTheory.eqToHom)}`eqToHom` along the equalities $`n + m + k = n + (m + k)`,
+$`0 + n = n` and $`n + 0 = n`, as in the diagram category {name}`TauCeti.TLDiagCat`.
 
-The linearization functor `TauCeti.TLCat.linearize R δ : TLDiagCat ⥤ TLCat R δ` is strict monoidal:
-it sends a tensor product of diagrams to the tensor product of their images, because juxtaposing
-two diagrams adds their circle counts and `δ ^ (c + c') = δ ^ c * δ ^ c'`. Since its image spans
-every morphism module, each axiom of the monoidal structure on `TLCat R δ` is the image of the
-corresponding axiom on `TLDiagCat`, extended multilinearly.
+The linearization functor {name}`TauCeti.TLCat.linearize`, from {name}`TauCeti.TLDiagCat` to
+{forward_lean}`TauCeti.TLCat R δ`, is strict monoidal:
+it sends a tensor product of diagrams to the tensor product of their images, because juxtaposing two
+diagrams adds their circle counts and $`\delta^{c + c'} = \delta^{c} \cdot \delta^{c'}`. Since its
+image spans every morphism module, each axiom of the monoidal structure on
+{forward_lean (ns := TauCeti.TLCat)}`TLCat R δ` is the image of the corresponding axiom on
+{forward_lean (ns := TauCeti.TLCat)}`TLDiagCat`, extended multilinearly.
 
-The same argument makes the diagram-linearization universal property monoidal: if a monoidal
-functor `F : TLDiagCat ⥤ D` into a monoidal `R`-linear category evaluates each closed circle to
-`δ`, its `R`-linear extension `TauCeti.TLCat.liftDiag F hF : TLCat R δ ⥤ D` is monoidal, with the
-structure morphisms of `F`, and its identification with `F` along `linearize R δ` is monoidal.
-This is the step between monoidal functors out of the diagram category, which interpret a
-self-duality, and monoidal functors out of `TLCat R δ`.
+The same argument makes the diagram-linearization universal property monoidal: if a monoidal functor
+$`F \colon \mathrm{TLDiagCat} \to D` into a monoidal $`R`-linear category evaluates each closed
+circle to $`\delta`, its $`R`-linear extension {name}`TauCeti.TLCat.liftDiag` applied to $`F` and
+$`hF`, a functor from {forward_lean (ns := TauCeti.TLCat)}`TLCat R δ` to $`D`, is monoidal, with the
+structure morphisms of $`F`, and its identification with $`F` along
+$`\operatorname{linearize}(R, \delta)` is monoidal. This is the step between monoidal functors out
+of the diagram category, which interpret a self-duality, and monoidal functors out of
+{forward_lean (ns := TauCeti.TLCat)}`TLCat R δ`.
 
 ## Main definitions
 
-* `TauCeti.TLCat.tensorCoeff`: juxtaposition of planar-matching coefficient vectors.
-* `TauCeti.TLCat.instMonoidalCategory`: the monoidal structure on `TLCat R δ`.
-* `TauCeti.TLCat.instMonoidalLinearize`: `linearize R δ` is a monoidal functor, with identity
-  structure morphisms.
-* `TauCeti.TLCat.instMonoidalLiftDiag`: `liftDiag F hF` is a monoidal functor when `F` is.
+* {forward}`TauCeti.TLCat.tensorCoeff`: juxtaposition of planar-matching coefficient vectors.
+* {forward}`TauCeti.TLCat.instMonoidalCategory`: the monoidal structure on
+  {forward_lean (ns := TauCeti.TLCat)}`TLCat R δ`.
+* {forward}`TauCeti.TLCat.instMonoidalLinearize`: $`\operatorname{linearize}(R, \delta)` is a
+  monoidal functor, with identity structure morphisms.
+* {forward}`TauCeti.TLCat.instMonoidalLiftDiag`: {name (full := TauCeti.TLCat.liftDiag)}`liftDiag`
+  applied to $`F` and $`hF` is a monoidal functor when $`F` is.
 
 ## Main results
 
-* `TauCeti.TLCat.diagBasis_tensorHom_diagBasis`: the tensor product of two basis morphisms, and
-  `TauCeti.TLCat.whiskerLeft_diagBasis`, `TauCeti.TLCat.diagBasis_whiskerRight` for whiskerings.
-* `TauCeti.TLCat.linearize_map_tensorHom`: linearization preserves tensor products of morphisms.
-* `TauCeti.TLCat.instMonoidalPreadditive`, `TauCeti.TLCat.instMonoidalLinear`: the tensor product
-  is `R`-bilinear.
-* `TauCeti.TLCat.coeff_whiskerRight`, `TauCeti.TLCat.tensorRight_faithful`: adding straight
-  strands on the right preserves coefficients and is faithful at every loop value.
-* `TauCeti.TLCat.associator_hom`, `TauCeti.TLCat.leftUnitor_hom`, `TauCeti.TLCat.rightUnitor_hom`
-  and their inverses: the monoidal structure is strict.
-* `TauCeti.TLCat.liftDiag_ε`, `TauCeti.TLCat.liftDiag_μ`: the structure morphisms of the
-  extension, and the instance `NatTrans.IsMonoidal (linearizeLiftDiagIso F hF).hom`.
+* {forward}`TauCeti.TLCat.diagBasis_tensorHom_diagBasis`: the tensor product of two basis morphisms,
+  and {forward}`TauCeti.TLCat.whiskerLeft_diagBasis`,
+  {forward}`TauCeti.TLCat.diagBasis_whiskerRight` for whiskerings.
+* {forward}`TauCeti.TLCat.linearize_map_tensorHom`: linearization preserves tensor products of
+  morphisms.
+* {forward}`TauCeti.TLCat.instMonoidalPreadditive`, {forward}`TauCeti.TLCat.instMonoidalLinear`: the
+  tensor product is $`R`-bilinear.
+* {forward}`TauCeti.TLCat.coeff_whiskerRight`, {forward}`TauCeti.TLCat.tensorRight_faithful`: adding
+  straight strands on the right preserves coefficients and is faithful at every loop value.
+* {forward}`TauCeti.TLCat.associator_hom`, {forward}`TauCeti.TLCat.leftUnitor_hom`,
+  {forward}`TauCeti.TLCat.rightUnitor_hom` and their inverses: the monoidal structure is strict.
+* {forward}`TauCeti.TLCat.liftDiag_ε`, {forward}`TauCeti.TLCat.liftDiag_μ`: the structure morphisms
+  of the extension, and the instance making {name}`TauCeti.TLCat.linearizeLiftDiagIso` a monoidal
+  natural isomorphism ({name}`CategoryTheory.NatTrans.IsMonoidal`).
 
 ## References
 
-* J. Chen, *The Temperley–Lieb categories and skein modules*, arXiv:1502.06845, §2.
+* J. Chen, _The Temperley–Lieb categories and skein modules_, arXiv:1502.06845, §2.
 -/
 
 public section
@@ -81,8 +96,8 @@ variable {R : Type u} [CommRing R] {δ : R}
 /-! ### Juxtaposition of coefficient vectors -/
 
 /-- Juxtaposition of planar-matching coefficient vectors, bilinear in both arguments: on basis
-vectors `(x, y)` it produces the basis vector of the matching of the tensor product of the
-circle-free diagrams `x : n → m` and `y : n' → m'`. -/
+vectors $`(x, y)` it produces the basis vector of the matching of the tensor product of the
+circle-free diagrams $`x : n \to m` and $`y : n' \to m'`. -/
 noncomputable def tensorCoeff {n m n' m' : ℕ} :
     (PlanarMatching (n + m) →₀ R) →ₗ[R] (PlanarMatching (n' + m') →₀ R) →ₗ[R]
       (PlanarMatching (n + n' + (m + m')) →₀ R) :=
@@ -110,8 +125,9 @@ noncomputable instance : MonoidalCategoryStruct (TLCat R δ) where
 
 variable {X Y Z X' Y' Z' : TLCat R δ}
 
-/-! The next two lemmas are proved by `rfl`, not `(rfl)`, so that `dsimp` and `simp` can rewrite
-the numbers of points inside the indices of matching types, as for `TauCeti.TLDiagCat`. -/
+/-! The next two lemmas are proved by {name}`rfl`, not {lean}`(rfl)`, so that {tactic}`dsimp` and
+{tactic}`simp` can rewrite the numbers of points inside the indices of matching types, as for
+{name}`TauCeti.TLDiagCat`. -/
 
 /-- The tensor product of objects adds the numbers of boundary points. -/
 @[simp]
@@ -121,50 +137,53 @@ theorem tensorObj_as (X Y : TLCat R δ) : (X ⊗ Y).as = X.as + Y.as := rfl
 @[simp]
 theorem tensorUnit_as : (𝟙_ (TLCat R δ)).as = 0 := rfl
 
-/-- The tensor product of `of m` and `of n` is `of (m + n)`, by definition. It is not `@[simp]`.
-Together with `TLCat.tensorUnit_eq` it normalizes the objects typing a composite of morphisms
-between `of` objects, so that the structural isomorphisms, rewritten by `TLCat.associator_hom` and
-its relatives, are `eqToHom` of reflexivity: one call
-`simp only [TLCat.associator_hom, …, TLCat.tensorObj_of, TLCat.tensorUnit_eq, Nat.add_zero,
-eqToHom_refl, Category.id_comp, Category.comp_id]` removes them. -/
+/-- The tensor product of {lean}`of m` and {lean}`of n` is {lean}`of (m + n)`, by definition. It is
+not {attr}`@[simp]`. Together with {forward}`TLCat.tensorUnit_eq` it normalizes the objects typing a
+composite of morphisms between {name}`of` objects, so that the structural isomorphisms, rewritten by
+{forward}`TLCat.associator_hom` and its relatives, are {name}`eqToHom` of reflexivity: one call of
+{tactic}`simp only` with {forward}`TLCat.associator_hom` and its relatives,
+{forward}`TLCat.tensorObj_of`, {forward}`TLCat.tensorUnit_eq`, {name}`Nat.add_zero`,
+{name}`CategoryTheory.eqToHom_refl`, {name}`CategoryTheory.Category.id_comp` and
+{name}`CategoryTheory.Category.comp_id` removes them. -/
 theorem tensorObj_of (m n : ℕ) : (of m ⊗ of n : TLCat R δ) = of (m + n) := rfl
 
-/-- The monoidal unit is `of 0`, by definition. It is not `@[simp]`; see `TLCat.tensorObj_of`. -/
+/-- The monoidal unit is {lean}`of 0`, by definition. It is not {attr}`@[simp]`; see
+{name}`TLCat.tensorObj_of`. -/
 theorem tensorUnit_eq : 𝟙_ (TLCat R δ) = of 0 := rfl
 
-/-- Whiskering on the left by `of (m + n)` is whiskering by `of m ⊗ of n`. The two objects are
-equal by definition (`TLCat.tensorObj_of`); rewriting with this lemma exposes the tensor product,
-so that `tensor_whiskerLeft` splits the `m + n` strands. -/
+/-- Whiskering on the left by {lean}`of (m + n)` is whiskering by $`of m \otimes of n`. The two
+objects are equal by definition ({name}`TLCat.tensorObj_of`); rewriting with this lemma exposes the
+tensor product, so that {name}`tensor_whiskerLeft` splits the $`m + n` strands. -/
 theorem whiskerLeft_of_add (m n : ℕ) (f : X ⟶ Y) :
     of (m + n) ◁ f = (of m ⊗ of n) ◁ f :=
   (rfl)
 
-/-- The coefficients of a tensor product of morphisms are given by `tensorCoeff`. -/
+/-- The coefficients of a tensor product of morphisms are given by {name}`tensorCoeff`. -/
 theorem coeff_tensorHom (f : X ⟶ Y) (g : X' ⟶ Y') :
     (f ⊗ₘ g).coeff = tensorCoeff f.coeff g.coeff := (rfl)
 
-/-- The associator is the transport along `X.as + Y.as + Z.as = X.as + (Y.as + Z.as)`. -/
+/-- The associator is the transport along {lean}`X.as + Y.as + Z.as = X.as + (Y.as + Z.as)`. -/
 theorem associator_hom (X Y Z : TLCat R δ) :
     (α_ X Y Z).hom = eqToHom (TLCat.ext (Nat.add_assoc X.as Y.as Z.as)) := (rfl)
 
 theorem associator_inv (X Y Z : TLCat R δ) :
     (α_ X Y Z).inv = eqToHom (TLCat.ext (Nat.add_assoc X.as Y.as Z.as).symm) := (rfl)
 
-/-- The left unitor is the transport along `0 + X.as = X.as`. -/
+/-- The left unitor is the transport along {lean}`0 + X.as = X.as`. -/
 theorem leftUnitor_hom (X : TLCat R δ) :
     (λ_ X).hom = eqToHom (TLCat.ext (Nat.zero_add X.as)) := (rfl)
 
 theorem leftUnitor_inv (X : TLCat R δ) :
     (λ_ X).inv = eqToHom (TLCat.ext (Nat.zero_add X.as).symm) := (rfl)
 
-/-- The right unitor is the transport along `X.as + 0 = X.as`. -/
+/-- The right unitor is the transport along {lean}`X.as + 0 = X.as`. -/
 theorem rightUnitor_hom (X : TLCat R δ) :
     (ρ_ X).hom = eqToHom (TLCat.ext (Nat.add_zero X.as)) := (rfl)
 
 theorem rightUnitor_inv (X : TLCat R δ) :
     (ρ_ X).inv = eqToHom (TLCat.ext (Nat.add_zero X.as).symm) := (rfl)
 
-/-- **The juxtaposition rule.** The tensor product of two basis morphisms is the basis morphism of
+/-- *The juxtaposition rule.* The tensor product of two basis morphisms is the basis morphism of
 the juxtaposed matching, with no scalar factor: juxtaposition closes no circle. -/
 @[simp]
 theorem diagBasis_tensorHom_diagBasis (x : PlanarMatching (X.as + Y.as))
@@ -176,8 +195,8 @@ theorem diagBasis_tensorHom_diagBasis (x : PlanarMatching (X.as + Y.as))
       coeff_diagBasis]
 
 /-! The bilinearity of the tensor product, needed to construct the monoidal structure. Once it
-exists, these follow from the `MonoidalPreadditive` and `MonoidalLinear` instances below (for
-instance as `MonoidalPreadditive.add_tensor`). -/
+exists, these follow from the {name}`MonoidalPreadditive` and {name}`MonoidalLinear` instances below
+(for instance as {name}`MonoidalPreadditive.add_tensor`). -/
 
 private theorem zero_tensorHom (g : X' ⟶ Y') : (0 : X ⟶ Y) ⊗ₘ g = 0 :=
   hom_ext <| by simp [coeff_tensorHom]
@@ -201,8 +220,8 @@ private theorem tensorHom_smul (r : R) (f : X ⟶ Y) (g : X' ⟶ Y') :
     f ⊗ₘ (r • g) = r • (f ⊗ₘ g) :=
   hom_ext <| by simp [coeff_tensorHom]
 
-/-- **Linearization preserves tensor products of morphisms**: juxtaposition adds the circle counts
-of two diagrams, and `δ ^ (c + c') = δ ^ c * δ ^ c'`. -/
+/-- *Linearization preserves tensor products of morphisms*: juxtaposition adds the circle counts
+of two diagrams, and $`\delta^{c + c'} = \delta^{c} \cdot \delta^{c'}`. -/
 @[simp]
 theorem linearize_map_tensorHom {X Y X' Y' : TLDiagCat} (f : X ⟶ Y) (g : X' ⟶ Y') :
     (linearize R δ).map (f ⊗ₘ g) = (linearize R δ).map f ⊗ₘ (linearize R δ).map g := by
@@ -223,10 +242,12 @@ theorem linearize_map_tensorHom {X Y X' Y' : TLDiagCat} (f : X ⟶ Y) (g : X' �
 
 /-! The axioms of the monoidal structure. Each side of each naturality axiom is linear in each
 morphism, so it suffices to check them on basis morphisms, which are images of diagrams under
-`linearize R δ`; there each axiom is the image of the same axiom in `TLDiagCat`. That image `h` is
-stated between the objects `(linearize R δ).obj (TLDiagCat.of X.as)`, which are `X` by definition
-of `linearize R δ` on objects, and the structure isomorphisms of `TLCat R δ` are the transports
-`eqToHom` of `associator_hom`, `leftUnitor_hom` and `rightUnitor_hom`. -/
+$`\operatorname{linearize}(R, \delta)`; there each axiom is the image of the same axiom in
+{name}`TLDiagCat`. That image $`h` is stated between the objects
+{lean}`(linearize R δ).obj (TLDiagCat.of X.as)`, which are $`X` by definition of
+$`\operatorname{linearize}(R, \delta)` on objects, and the structure isomorphisms of
+{forward_lean}`TLCat R δ` are the transports {name}`eqToHom` of {forward}`associator_hom`,
+{forward}`leftUnitor_hom` and {forward}`rightUnitor_hom`. -/
 
 section Axioms
 
@@ -330,7 +351,7 @@ private theorem triangle' (X Y : TLCat R δ) :
 
 end Axioms
 
-/-- **The linear Temperley–Lieb category is monoidal** under juxtaposition of diagrams. The
+/-- *The linear Temperley–Lieb category is monoidal* under juxtaposition of diagrams. The
 monoidal structure is strict: the tensor product of objects adds the numbers of points, and the
 associators and unitors are transports along equalities of objects. -/
 noncomputable instance instMonoidalCategory : MonoidalCategory (TLCat R δ) :=
@@ -341,30 +362,30 @@ noncomputable instance instMonoidalCategory : MonoidalCategory (TLCat R δ) :=
     (by exact leftUnitor_naturality') (by exact rightUnitor_naturality') (by exact pentagon')
     (by exact triangle')
 
-/-- The left whiskering `X ◁ diagBasis Y Z y` of a basis morphism is the basis morphism of the
-matching of `y` with `X.as` straight strands on its left. -/
+/-- The left whiskering {lean}`X ◁ diagBasis Y Z y` of a basis morphism is the basis morphism of the
+matching of {lean}`y` with {lean}`X.as` straight strands on its left. -/
 @[simp]
 theorem whiskerLeft_diagBasis (X : TLCat R δ) (y : PlanarMatching (Y.as + Z.as)) :
     X ◁ diagBasis Y Z y =
       diagBasis (X ⊗ Y) (X ⊗ Z) ((TLDiagram.id X.as).tensor ⟨y, 0⟩).matching := by
   rw [← id_tensorHom, id_eq_diagBasis, diagBasis_tensorHom_diagBasis, TLDiagram.mk_nested_zero]
 
-/-- The right whiskering `diagBasis X Y x ▷ Z` of a basis morphism is the basis morphism of the
-matching of `x` with `Z.as` straight strands on its right. -/
+/-- The right whiskering {lean}`diagBasis X Y x ▷ Z` of a basis morphism is the basis morphism of
+the matching of {lean}`x` with {lean}`Z.as` straight strands on its right. -/
 @[simp]
 theorem diagBasis_whiskerRight (x : PlanarMatching (X.as + Y.as)) (Z : TLCat R δ) :
     diagBasis X Y x ▷ Z =
       diagBasis (X ⊗ Z) (Y ⊗ Z) (TLDiagram.tensor ⟨x, 0⟩ (TLDiagram.id Z.as)).matching := by
   rw [← tensorHom_id, id_eq_diagBasis, diagBasis_tensorHom_diagBasis, TLDiagram.mk_nested_zero]
 
-/-- The tensor product on `TLCat R δ` is additive in each variable. -/
+/-- The tensor product on {lean}`TLCat R δ` is additive in each variable. -/
 instance instMonoidalPreadditive : MonoidalPreadditive (TLCat R δ) where
   whiskerLeft_zero := tensorHom_zero _
   zero_whiskerRight := zero_tensorHom _
   whiskerLeft_add _ _ := tensorHom_add _ _ _
   add_whiskerRight _ _ := add_tensorHom _ _ _
 
-/-- The tensor product on `TLCat R δ` is `R`-bilinear. -/
+/-- The tensor product on {lean}`TLCat R δ` is {lean}`R`-bilinear. -/
 instance instMonoidalLinear : MonoidalLinear R (TLCat R δ) where
   whiskerLeft_smul _ _ _ r f := tensorHom_smul r _ f
   smul_whiskerRight r _ _ f _ := smul_tensorHom r f _
@@ -407,9 +428,9 @@ theorem linearize_map_whiskerRight {X Y : TLDiagCat} (f : X ⟶ Y) (Z : TLDiagCa
     (linearize R δ).map (f ▷ Z) = (linearize R δ).map f ▷ (linearize R δ).obj Z := by
   rw [← tensorHom_id, linearize_map_tensorHom, (linearize R δ).map_id, tensorHom_id]
 
-/-- **Linearization is a strict monoidal functor**: the comparison morphisms
-`(linearize R δ).obj X ⊗ (linearize R δ).obj Y ⟶ (linearize R δ).obj (X ⊗ Y)` and
-`𝟙_ (TLCat R δ) ⟶ (linearize R δ).obj (𝟙_ TLDiagCat)` are identities. -/
+/-- *Linearization is a strict monoidal functor*: the comparison morphisms
+{lean}`fun X Y : TLDiagCat => ((linearize R δ).obj X ⊗ (linearize R δ).obj Y ⟶ (linearize R δ).obj (X ⊗ Y))`
+and {lean}`𝟙_ (TLCat R δ) ⟶ (linearize R δ).obj (𝟙_ TLDiagCat)` are identities. -/
 noncomputable instance instMonoidalLinearize : (linearize R δ).Monoidal :=
   Functor.CoreMonoidal.toMonoidal
     { εIso := Iso.refl _
@@ -424,61 +445,66 @@ noncomputable instance instMonoidalLinearize : (linearize R δ).Monoidal :=
         rw [TLDiagCat.rightUnitor_hom, eqToHom_map, rightUnitor_hom]
         simp only [Iso.refl_hom, MonoidalCategory.whiskerLeft_id, Category.id_comp] }
 
-/-- The unit comparison morphism of `linearize R δ` is the identity. -/
+/-- The unit comparison morphism of {lean}`linearize R δ` is the identity. -/
 @[simp]
 theorem linearize_ε : Functor.LaxMonoidal.ε (linearize R δ) = 𝟙 (𝟙_ (TLCat R δ)) := (rfl)
 
-/-- The tensor comparison morphisms of `linearize R δ` are identities. -/
+/-- The tensor comparison morphisms of {lean}`linearize R δ` are identities. -/
 @[simp]
 theorem linearize_μ (X Y : TLDiagCat) :
     Functor.LaxMonoidal.μ (linearize R δ) X Y =
       𝟙 ((linearize R δ).obj X ⊗ (linearize R δ).obj Y) := (rfl)
 
-/-- The counit comparison morphism of `linearize R δ` is the identity. -/
+/-- The counit comparison morphism of {lean}`linearize R δ` is the identity. -/
 @[simp]
 theorem linearize_η : Functor.OplaxMonoidal.η (linearize R δ) = 𝟙 (𝟙_ (TLCat R δ)) := (rfl)
 
-/-- The cotensor comparison morphisms of `linearize R δ` are identities. -/
+/-- The cotensor comparison morphisms of {lean}`linearize R δ` are identities. -/
 @[simp]
 theorem linearize_δ (X Y : TLDiagCat) :
     Functor.OplaxMonoidal.δ (linearize R δ) X Y =
       𝟙 ((linearize R δ).obj X ⊗ (linearize R δ).obj Y) := (rfl)
 
-/-- Linearization sends the associator of `TLDiagCat` to the associator of `TLCat R δ`. -/
+/-- Linearization sends the associator of {name}`TLDiagCat` to the associator of {lean}`TLCat R δ`.
+-/
 @[simp]
 theorem linearize_map_associator_hom (X Y Z : TLDiagCat) :
     (linearize R δ).map (α_ X Y Z).hom =
       (α_ ((linearize R δ).obj X) ((linearize R δ).obj Y) ((linearize R δ).obj Z)).hom := by
   rw [TLDiagCat.associator_hom, eqToHom_map, associator_hom]
 
-/-- Linearization sends the inverse associator of `TLDiagCat` to that of `TLCat R δ`. -/
+/-- Linearization sends the inverse associator of {name}`TLDiagCat` to that of {lean}`TLCat R δ`. -/
 @[simp]
 theorem linearize_map_associator_inv (X Y Z : TLDiagCat) :
     (linearize R δ).map (α_ X Y Z).inv =
       (α_ ((linearize R δ).obj X) ((linearize R δ).obj Y) ((linearize R δ).obj Z)).inv := by
   rw [TLDiagCat.associator_inv, eqToHom_map, associator_inv]
 
-/-! The unitor comparisons are not `@[simp]`: Mathlib's simp lemmas
-`Functor.LaxMonoidal.left_unitality` and `Functor.LaxMonoidal.right_unitality` rewrite the unitor
-of `(linearize R δ).obj X` back into an expression containing `(linearize R δ).map` of a unitor,
-so simp would loop. -/
+/-! The unitor comparisons are not {attr}`@[simp]`: Mathlib's simp lemmas
+{name}`Functor.LaxMonoidal.left_unitality` and {name}`Functor.LaxMonoidal.right_unitality` rewrite
+the unitor of $`\operatorname{linearize}(R, \delta)(X)` back into an expression containing
+{lean}`(linearize R δ).map` of a unitor, so simp would loop. -/
 
-/-- Linearization sends the left unitor of `TLDiagCat` to the left unitor of `TLCat R δ`. -/
+/-- Linearization sends the left unitor of {name}`TLDiagCat` to the left unitor of
+{lean}`TLCat R δ`. -/
 theorem linearize_map_leftUnitor_hom (X : TLDiagCat) :
     (linearize R δ).map (λ_ X).hom = (λ_ ((linearize R δ).obj X)).hom := by
   rw [TLDiagCat.leftUnitor_hom, eqToHom_map, leftUnitor_hom]
 
-/-- Linearization sends the inverse left unitor of `TLDiagCat` to that of `TLCat R δ`. -/
+/-- Linearization sends the inverse left unitor of {name}`TLDiagCat` to that of {lean}`TLCat R δ`.
+-/
 theorem linearize_map_leftUnitor_inv (X : TLDiagCat) :
     (linearize R δ).map (λ_ X).inv = (λ_ ((linearize R δ).obj X)).inv := by
   rw [TLDiagCat.leftUnitor_inv, eqToHom_map, leftUnitor_inv]
 
-/-- Linearization sends the right unitor of `TLDiagCat` to the right unitor of `TLCat R δ`. -/
+/-- Linearization sends the right unitor of {name}`TLDiagCat` to the right unitor of
+{lean}`TLCat R δ`. -/
 theorem linearize_map_rightUnitor_hom (X : TLDiagCat) :
     (linearize R δ).map (ρ_ X).hom = (ρ_ ((linearize R δ).obj X)).hom := by
   rw [TLDiagCat.rightUnitor_hom, eqToHom_map, rightUnitor_hom]
 
-/-- Linearization sends the inverse right unitor of `TLDiagCat` to that of `TLCat R δ`. -/
+/-- Linearization sends the inverse right unitor of {name}`TLDiagCat` to that of {lean}`TLCat R δ`.
+-/
 theorem linearize_map_rightUnitor_inv (X : TLDiagCat) :
     (linearize R δ).map (ρ_ X).inv = (ρ_ ((linearize R δ).obj X)).inv := by
   rw [TLDiagCat.rightUnitor_inv, eqToHom_map, rightUnitor_inv]
@@ -494,10 +520,10 @@ variable {D : Type*} [Category D] [Preadditive D] [CategoryTheory.Linear R D]
     F.map (TLDiagCat.Hom.mk ⟨x, c + 1⟩ : .of n ⟶ .of m) =
       δ • F.map (TLDiagCat.Hom.mk ⟨x, c⟩ : .of n ⟶ .of m))
 
-/-- **The extension of a monoidal functor is monoidal.** If `F : TLDiagCat ⥤ D` is a monoidal
-functor into a monoidal `R`-linear category that evaluates each closed circle to a factor of `δ`,
-then its `R`-linear extension `liftDiag F hF : TLCat R δ ⥤ D` is monoidal, with the structure
-morphisms of `F`. -/
+/-- *The extension of a monoidal functor is monoidal.* If {lean}`F : TLDiagCat ⥤ D` is a monoidal
+functor into a monoidal {lean}`R`-linear category that evaluates each closed circle to a factor of
+{lean}`δ`, then its {lean}`R`-linear extension {lean}`liftDiag F hF : TLCat R δ ⥤ D` is monoidal,
+with the structure morphisms of {lean}`F`. -/
 noncomputable instance instMonoidalLiftDiag : (liftDiag F hF).Monoidal :=
   Functor.CoreMonoidal.toMonoidal
     { εIso := Functor.Monoidal.εIso F
@@ -534,17 +560,17 @@ noncomputable instance instMonoidalLiftDiag : (liftDiag F hF).Monoidal :=
         rw [← liftDiag_map_linearize_map F hF, linearize_map_rightUnitor_hom] at h
         exact h }
 
-/-- The unit comparison morphism of `liftDiag F hF` is that of `F`. -/
+/-- The unit comparison morphism of {lean}`liftDiag F hF` is that of {lean}`F`. -/
 @[simp]
 theorem liftDiag_ε : Functor.LaxMonoidal.ε (liftDiag F hF) = Functor.LaxMonoidal.ε F := (rfl)
 
-/-- The tensor comparison morphisms of `liftDiag F hF` are those of `F`. -/
+/-- The tensor comparison morphisms of {lean}`liftDiag F hF` are those of {lean}`F`. -/
 @[simp]
 theorem liftDiag_μ (X Y : TLCat R δ) :
     Functor.LaxMonoidal.μ (liftDiag F hF) X Y =
       Functor.LaxMonoidal.μ F (TLDiagCat.of X.as) (TLDiagCat.of Y.as) := (rfl)
 
-/-- The identification of `linearize R δ ⋙ liftDiag F hF` with `F` is a monoidal natural
+/-- The identification of {lean}`linearize R δ ⋙ liftDiag F hF` with {lean}`F` is a monoidal natural
 isomorphism. -/
 instance : NatTrans.IsMonoidal (linearizeLiftDiagIso F hF).hom where
   unit := by

@@ -9,50 +9,60 @@ public import TauCeti.Algebra.Group.PowerClassGroup.Basic
 public import TauCeti.Algebra.Ring.CyclicDilog.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kummer values of the cyclic dilogarithm
 
-Let `ζ` be a primitive `n`-th root of unity in a field `E`. For `x ∈ E` with `X = x ^ n ≠ 1`, the
-Kummer value at `x` is the class `P_ζ(x)` of `D_ζ(x) / D_ζ(1)` in the group `Eˣ ⧸ (Eˣ) ^ n` of
-`n`-th power classes, where `D_ζ` is the cyclic dilogarithm `TauCeti.cyclicDilog`. The finite
-regulator of Calegari–Garoufalidis–Zagier is built from these classes, taken in fields containing
-`n`-th roots of `X` and of `1 - X`.
+Let $`\zeta` be a primitive $`n`-th root of unity in a field $`E`. For $`x \in E` with
+$`X = x^n \ne 1`, the Kummer value at $`x` is the class $`P_{\zeta}(x)` of
+$`D_{\zeta}(x) / D_{\zeta}(1)` in the group $`E^x / (E^x)^n` of $`n`-th power classes, where
+$`D_{\zeta}` is the cyclic dilogarithm {name}`TauCeti.cyclicDilog`. The finite regulator of
+Calegari–Garoufalidis–Zagier is built from these classes, taken in fields containing $`n`-th roots
+of $`X` and of $`1 - X`.
 
-The class depends on `x` only through `X` once `E` also contains an `n`-th root of `1 - X`: by
-quasi-periodicity, replacing `x` by `ζ ^ s * x` multiplies `P_ζ(x)` by the class of
-`(1 - X) ^ (-s)`. For inversion `X ↦ X⁻¹`, the product `P_ζ(x) * P_ζ(x⁻¹)` is the class of
-`x ^ (-n (n - 1) / 2)`, so it is trivial for odd `n` and has trivial square for every `n`.
-Replacing `ζ` by `ζ ^ a` raises the value to the power `b` inverse to `a` modulo `n`.
-Consequently, when `1 - X` is an `n`-th power, a field endomorphism fixing `ζ` and `X` fixes
-`P_ζ(x)`, while one fixing `X` and sending `ζ` to `ζ ^ a` acts on it as the power `b`: through the
-inverse of the cyclotomic character.
+The class depends on $`x` only through $`X` once $`E` also contains an $`n`-th root of $`1 - X`: by
+quasi-periodicity, replacing $`x` by $`\zeta^s \cdot x` multiplies $`P_{\zeta}(x)` by the class of
+$`(1 - X)^{-s}`. For inversion $`X \mapsto X^{-1}`, the product
+$`P_{\zeta}(x) \cdot P_{\zeta}(x^{-1})` is the class of $`x^{-n (n - 1) / 2}`, so it is trivial for
+odd $`n` and has trivial square for every $`n`. Replacing $`\zeta` by $`\zeta^a` raises the value to
+the power $`b` inverse to $`a` modulo $`n`. Consequently, when $`1 - X` is an $`n`-th power, a field
+endomorphism fixing $`\zeta` and $`X` fixes $`P_{\zeta}(x)`, while one fixing $`X` and sending
+$`\zeta` to $`\zeta^a` acts on it as the power $`b`: through the inverse of the cyclotomic
+character.
 
-Where `D_ζ(x) / D_ζ(1)` vanishes the Kummer value is `1`. For primitive `ζ` this happens exactly
-when `X = 1` and `x ≠ 1`; at `x = 1` the quotient is `1`. So the value is `1` whenever `X = 1`, in
-agreement with the convention `P(1) = 1`. At `x = 0` the value is the class of `D_ζ(1)⁻¹`.
+Where $`D_{\zeta}(x) / D_{\zeta}(1)` vanishes the Kummer value is $`1`. For primitive $`\zeta` this
+happens exactly when $`X = 1` and $`x \ne 1`; at $`x = 1` the quotient is $`1`. So the value is $`1`
+whenever $`X = 1`, in agreement with the convention $`P(1) = 1`. At $`x = 0` the value is the class
+of $`D_{\zeta}(1)^{-1}`.
 
 ## Main definitions
 
-* `TauCeti.kummerValue n ζ x`: the class of `D_ζ(x) / D_ζ(1)` in `Eˣ ⧸ (Eˣ) ^ n`, and `1` where
-  this quotient vanishes.
+* {forward}`TauCeti.kummerValue` (applied to $`n`, $`\zeta` and $`x`): the class of
+  $`D_{\zeta}(x) / D_{\zeta}(1)` in $`E^x / (E^x)^n`, and $`1` where this quotient vanishes.
 
 ## Main results
 
-* `TauCeti.kummerValue_eq_powerClassHom`, `TauCeti.kummerValue_eq_powerClassHom_mk0`: the Kummer
-  value is the class of any unit equal to `D_ζ(x) / D_ζ(1)`.
-* `TauCeti.kummerValue_eq_one_of_pow_eq_one`,
-  `TauCeti.kummerValue_eq_one_of_not_isPrimitiveRoot`: the Kummer value is `1` where
-  `x ^ n = 1`, and everywhere when `ζ` is an `n`-th root of unity that is not primitive.
-* `TauCeti.powerClassMap_kummerValue`: field homomorphisms carry Kummer values to Kummer values.
-* `TauCeti.kummerValue_pow_mul`, `TauCeti.kummerValue_eq_of_pow_eq`: changing the `n`-th root
-  `x` of `X`, and independence of that root when `1 - X` is an `n`-th power.
-* `TauCeti.kummerValue_mul_kummerValue_inv`, `TauCeti.kummerValue_mul_kummerValue_inv_sq`,
-  `TauCeti.kummerValue_mul_kummerValue_inv_of_odd`: the inversion law.
-* `TauCeti.kummerValue_pow_eq_pow_of_mul_modEq_one`: replacing `ζ` by `ζ ^ a` raises the value to
-  the inverse of `a` modulo `n`.
-* `TauCeti.powerClassMap_kummerValue_eq_self`, `TauCeti.powerClassMap_kummerValue_eq_pow`: the
-  action of field endomorphisms fixing `ζ` and `X`, and of those fixing `X` but moving `ζ`.
+* {forward}`TauCeti.kummerValue_eq_powerClassHom`,
+  {forward}`TauCeti.kummerValue_eq_powerClassHom_mk0`: the Kummer value is the class of any unit
+  equal to $`D_{\zeta}(x) / D_{\zeta}(1)`.
+* {forward}`TauCeti.kummerValue_eq_one_of_pow_eq_one`,
+  {forward}`TauCeti.kummerValue_eq_one_of_not_isPrimitiveRoot`: the Kummer value is $`1` where
+  $`x^n = 1`, and everywhere when $`\zeta` is an $`n`-th root of unity that is not primitive.
+* {forward}`TauCeti.powerClassMap_kummerValue`: field homomorphisms carry Kummer values to Kummer
+  values.
+* {forward}`TauCeti.kummerValue_pow_mul`, {forward}`TauCeti.kummerValue_eq_of_pow_eq`: changing the
+  $`n`-th root $`x` of $`X`, and independence of that root when $`1 - X` is an $`n`-th power.
+* {forward}`TauCeti.kummerValue_mul_kummerValue_inv`,
+  {forward}`TauCeti.kummerValue_mul_kummerValue_inv_sq`,
+  {forward}`TauCeti.kummerValue_mul_kummerValue_inv_of_odd`: the inversion law.
+* {forward}`TauCeti.kummerValue_pow_eq_pow_of_mul_modEq_one`: replacing $`\zeta` by $`\zeta^a`
+  raises the value to the inverse of $`a` modulo $`n`.
+* {forward}`TauCeti.powerClassMap_kummerValue_eq_self`,
+  {forward}`TauCeti.powerClassMap_kummerValue_eq_pow`: the action of field endomorphisms fixing
+  $`\zeta` and $`X`, and of those fixing $`X` but moving $`\zeta`.
 
 ## References
 
@@ -69,13 +79,14 @@ open Finset
 variable {E : Type*} [Field E] {n : ℕ} {ζ x : E}
 
 open scoped Classical in
-/-- The **Kummer value** `P_ζ(x)`: the class of `D_ζ(x) / D_ζ(1)` in the group `Eˣ ⧸ (Eˣ) ^ n` of
-`n`-th power classes, where `D_ζ` is `TauCeti.cyclicDilog`. Where the quotient vanishes the value
-is `1`; for a primitive `n`-th root of unity `ζ` this happens when `x ^ n = 1` and `x ≠ 1`. -/
+/-- The *Kummer value* $`P_{\zeta}(x)`: the class of $`D_{\zeta}(x) / D_{\zeta}(1)` in the group
+$`E^x / (E^x)^n` of {lean}`n`-th power classes, where $`D_{\zeta}` is {name}`TauCeti.cyclicDilog`.
+Where the quotient vanishes the value is $`1`; for a primitive {lean}`n`-th root of unity {lean}`ζ`
+this happens when $`x^n = 1` and $`x \ne 1`. -/
 noncomputable def kummerValue (n : ℕ) (ζ x : E) : powerClassQuotient Eˣ n :=
   if h : cyclicDilog n ζ x / cyclicDilog n ζ 1 = 0 then 1 else powerClassHom Eˣ n (Units.mk0 _ h)
 
-/-- The Kummer value is the class of any unit equal to `D_ζ(x) / D_ζ(1)`. -/
+/-- The Kummer value is the class of any unit equal to $`D_{\zeta}(x) / D_{\zeta}(1)`. -/
 theorem kummerValue_eq_powerClassHom (u : Eˣ)
     (hu : (u : E) = cyclicDilog n ζ x / cyclicDilog n ζ 1) :
     kummerValue n ζ x = powerClassHom Eˣ n u := by
@@ -83,39 +94,41 @@ theorem kummerValue_eq_powerClassHom (u : Eˣ)
   rw [kummerValue, dite_eq_right_of_eq_false (eq_false h)]
   exact congrArg _ (Units.ext hu.symm)
 
-/-- Where `D_ζ(x)` and `D_ζ(1)` are both nonzero, the Kummer value is the class of the unit
-`D_ζ(x) / D_ζ(1)`. -/
+/-- Where $`D_{\zeta}(x)` and $`D_{\zeta}(1)` are both nonzero, the Kummer value is the class of the
+unit $`D_{\zeta}(x) / D_{\zeta}(1)`. -/
 theorem kummerValue_eq_powerClassHom_mk0 (hx : cyclicDilog n ζ x ≠ 0)
     (h1 : cyclicDilog n ζ 1 ≠ 0) :
     kummerValue n ζ x = powerClassHom Eˣ n (Units.mk0 _ (div_ne_zero hx h1)) :=
   kummerValue_eq_powerClassHom _ rfl
 
-/-- Where `D_ζ(x) / D_ζ(1)` vanishes, the Kummer value is `1`. -/
+/-- Where $`D_{\zeta}(x) / D_{\zeta}(1)` vanishes, the Kummer value is $`1`. -/
 theorem kummerValue_eq_one_of_div_eq_zero (h : cyclicDilog n ζ x / cyclicDilog n ζ 1 = 0) :
     kummerValue n ζ x = 1 := by
   rw [kummerValue, dite_eq_left_of_eq_true (eq_true h)]
 
-/-- The Kummer value at one is `1`. -/
+/-- The Kummer value at one is $`1`. -/
 @[simp]
 theorem kummerValue_one : kummerValue n ζ 1 = 1 := by
   by_cases h : cyclicDilog n ζ 1 = 0
   · exact kummerValue_eq_one_of_div_eq_zero (by rw [h, div_zero])
   · rw [kummerValue_eq_powerClassHom 1 (by rw [Units.val_one, div_self h]), map_one]
 
-/-- The Kummer value at zero is the class of `D_ζ(1)⁻¹`, for any unit `u` equal to `D_ζ(1)`. -/
+/-- The Kummer value at zero is the class of $`D_{\zeta}(1)^{-1}`, for any unit {lean}`u` equal to
+$`D_{\zeta}(1)`. -/
 theorem kummerValue_zero (u : Eˣ) (hu : (u : E) = cyclicDilog n ζ 1) :
     kummerValue n ζ 0 = (powerClassHom Eˣ n u)⁻¹ := by
   rw [← map_inv, kummerValue_eq_powerClassHom u⁻¹]
   simp [hu, cyclicDilog_eq_prod]
 
-/-- If `ζ ^ n = 1` but `ζ` is not a primitive `n`-th root of unity, every Kummer value is `1`. -/
+/-- If $`\zeta^n = 1` but {lean}`ζ` is not a primitive {lean}`n`-th root of unity, every Kummer
+value is $`1`. -/
 theorem kummerValue_eq_one_of_not_isPrimitiveRoot (hζ : ζ ^ n = 1) (h : ¬IsPrimitiveRoot ζ n) :
     kummerValue n ζ x = 1 := by
   rcases n.eq_zero_or_pos with rfl | hn
   · rw [kummerValue_eq_powerClassHom 1 (by simp), map_one]
   exact kummerValue_eq_one_of_div_eq_zero (by rw [cyclicDilog_one_eq_zero hζ hn h, div_zero])
 
-/-- At an `n`-th root of unity `ζ`, the Kummer value is `1` where `x ^ n = 1`. -/
+/-- At an {lean}`n`-th root of unity {lean}`ζ`, the Kummer value is $`1` where $`x^n = 1`. -/
 theorem kummerValue_eq_one_of_pow_eq_one (hζ : ζ ^ n = 1) (hx : x ^ n = 1) :
     kummerValue n ζ x = 1 := by
   rcases n.eq_zero_or_pos with rfl | hn
@@ -131,8 +144,8 @@ theorem kummerValue_eq_one_of_pow_eq_one (hζ : ζ ^ n = 1) (hx : x ^ n = 1) :
   rw [cyclicDilog_eq_prod, prod_eq_zero (i := n - i) (mem_range.mpr (by omega)), zero_div]
   rw [← pow_add, Nat.sub_add_cancel hi.le, hζ, sub_self, zero_pow (by omega)]
 
-/-- **Naturality of Kummer values.** A field homomorphism `f : E →+* F` carries the Kummer value
-`P_ζ(x)` to `P_{f ζ}(f x)`. -/
+/-- *Naturality of Kummer values.* A field homomorphism {lean}`f : E →+* F` carries the Kummer value
+$`P_{\zeta}(x)` to $`P_{f \zeta}(f x)`. -/
 @[simp]
 theorem powerClassMap_kummerValue {F : Type*} [Field F] (f : E →+* F) :
     powerClassMap n (Units.map (f : E →* F)) (kummerValue n ζ x) =
@@ -148,8 +161,9 @@ theorem powerClassMap_kummerValue {F : Type*} [Field F] (f : E →+* F) :
         (by rw [Units.coe_map, Units.val_mk0]; exact hf),
       powerClassHom_apply]
 
-/-- **Changing the `n`-th root.** For a primitive `n`-th root of unity `ζ` and a unit `w` equal to
-`1 - x ^ n`, replacing `x` by `ζ ^ s * x` multiplies the Kummer value by the class of `w ^ (-s)`. -/
+/-- *Changing the {lean}`n`-th root.* For a primitive {lean}`n`-th root of unity {lean}`ζ` and a
+unit {lean}`w` equal to $`1 - x^n`, replacing {lean}`x` by $`\zeta^s \cdot x` multiplies the Kummer
+value by the class of $`w^{-s}`. -/
 theorem kummerValue_pow_mul (hζ : IsPrimitiveRoot ζ n) (w : Eˣ) (hw : (w : E) = 1 - x ^ n)
     (s : ℕ) :
     kummerValue n ζ (ζ ^ s * x) = kummerValue n ζ x * (powerClassHom Eˣ n w ^ s)⁻¹ := by
@@ -173,8 +187,9 @@ theorem kummerValue_pow_mul (hζ : IsPrimitiveRoot ζ n) (w : Eˣ) (hw : (w : E)
     eq_mul_inv_iff_mul_eq, ← map_pow, ← map_mul, key]
   simp
 
-/-- **Independence of the `n`-th root.** For an `n`-th root of unity `ζ`, if `1 - X` is an `n`-th
-power then any two `n`-th roots `x`, `y` of `X` have the same Kummer value. -/
+/-- *Independence of the {lean}`n`-th root.* For an {lean}`n`-th root of unity {lean}`ζ`, if
+$`1 - X` is an {lean}`n`-th power then any two {lean}`n`-th roots {lean}`x`, {lean}`y` of $`X` have
+the same Kummer value. -/
 theorem kummerValue_eq_of_pow_eq (hζ : ζ ^ n = 1) {y : E} (hxy : y ^ n = x ^ n) (w : E)
     (hw : w ^ n = 1 - x ^ n) : kummerValue n ζ y = kummerValue n ζ x := by
   by_cases hp : IsPrimitiveRoot ζ n
@@ -196,8 +211,9 @@ theorem kummerValue_eq_of_pow_eq (hζ : ζ ^ n = 1) {y : E} (hxy : y ^ n = x ^ n
       (by rw [Units.val_pow_eq_pow_val, Units.val_mk0, hw]),
     map_pow, powerClassQuotient_pow_eq_one, one_pow, inv_one, mul_one]
 
-/-- **The inversion law of Kummer values.** For a primitive `n`-th root of unity `ζ` and a unit `x`
-with `x ^ n ≠ 1`, `P_ζ(x) * P_ζ(x⁻¹)` is the class of `x ^ (-n (n - 1) / 2)`. -/
+/-- *The inversion law of Kummer values.* For a primitive {lean}`n`-th root of unity {lean}`ζ` and a
+unit {lean}`x` with $`x^n \ne 1`, $`P_{\zeta}(x) \cdot P_{\zeta}(x^{-1})` is the class of
+$`x^{-n (n - 1) / 2}`. -/
 theorem kummerValue_mul_kummerValue_inv (hζ : IsPrimitiveRoot ζ n) (x : Eˣ)
     (hx : (x : E) ^ n ≠ 1) :
     kummerValue n ζ x * kummerValue n ζ ↑x⁻¹ = (powerClassHom Eˣ n x ^ (n * (n - 1) / 2))⁻¹ := by
@@ -229,14 +245,14 @@ theorem kummerValue_mul_kummerValue_inv (hζ : IsPrimitiveRoot ζ n) (x : Eˣ)
     kummerValue_eq_powerClassHom_mk0 hDx' hD1, ← map_mul, key]
   simp
 
-/-- Where `x ^ n = 1`, both factors of the inversion law are `1`. -/
+/-- Where $`x^n = 1`, both factors of the inversion law are $`1`. -/
 private theorem kummerValue_mul_kummerValue_inv_of_pow_eq_one (hζ : ζ ^ n = 1) (x : Eˣ)
     (hx : (x : E) ^ n = 1) : kummerValue n ζ x * kummerValue n ζ ↑x⁻¹ = 1 := by
   rw [kummerValue_eq_one_of_pow_eq_one hζ hx, kummerValue_eq_one_of_pow_eq_one hζ
     (by rw [Units.val_inv_eq_inv_val, inv_pow, hx, inv_one]), mul_one]
 
-/-- **The inversion law at odd orders.** For an `n`-th root of unity `ζ` with `n` odd and a unit
-`x`, `P_ζ(x) * P_ζ(x⁻¹) = 1`. -/
+/-- *The inversion law at odd orders.* For an {lean}`n`-th root of unity {lean}`ζ` with {lean}`n`
+odd and a unit {lean}`x`, $`P_{\zeta}(x) \cdot P_{\zeta}(x^{-1}) = 1`. -/
 theorem kummerValue_mul_kummerValue_inv_of_odd (hζ : ζ ^ n = 1) (hn : Odd n) (x : Eˣ) :
     kummerValue n ζ x * kummerValue n ζ ↑x⁻¹ = 1 := by
   by_cases hx : (x : E) ^ n = 1
@@ -252,8 +268,8 @@ theorem kummerValue_mul_kummerValue_inv_of_odd (hζ : ζ ^ n = 1) (hn : Odd n) (
   rw [kummerValue_mul_kummerValue_inv hp x hx, hT, pow_mul, powerClassQuotient_pow_eq_one,
     one_pow, inv_one]
 
-/-- **The inversion law up to squares.** For an `n`-th root of unity `ζ` and a unit `x`, the
-square of `P_ζ(x) * P_ζ(x⁻¹)` is `1`. -/
+/-- *The inversion law up to squares.* For an {lean}`n`-th root of unity {lean}`ζ` and a unit
+{lean}`x`, the square of $`P_{\zeta}(x) \cdot P_{\zeta}(x^{-1})` is $`1`. -/
 theorem kummerValue_mul_kummerValue_inv_sq (hζ : ζ ^ n = 1) (x : Eˣ) :
     (kummerValue n ζ x * kummerValue n ζ ↑x⁻¹) ^ 2 = 1 := by
   by_cases hx : (x : E) ^ n = 1
@@ -266,8 +282,9 @@ theorem kummerValue_mul_kummerValue_inv_sq (hζ : ζ ^ n = 1) (x : Eˣ) :
     Nat.div_mul_cancel (Nat.even_mul_pred_self n).two_dvd, pow_mul, powerClassQuotient_pow_eq_one,
     one_pow, inv_one]
 
-/-- **Changing the root of unity.** For an `n`-th root of unity `ζ` and `a * b ≡ 1 [MOD n]`, the
-Kummer value at `ζ ^ a` is the `b`-th power of the Kummer value at `ζ`. -/
+/-- *Changing the root of unity.* For an {lean}`n`-th root of unity {lean}`ζ` and
+{lean}`a * b ≡ 1 [MOD n]`, the Kummer value at $`\zeta^a` is the {lean}`b`-th power of the Kummer
+value at {lean}`ζ`. -/
 theorem kummerValue_pow_eq_pow_of_mul_modEq_one (hζ : ζ ^ n = 1) {a b : ℕ}
     (hab : a * b ≡ 1 [MOD n]) (x : E) :
     kummerValue n (ζ ^ a) x = kummerValue n ζ x ^ b := by
@@ -303,16 +320,17 @@ theorem kummerValue_pow_eq_pow_of_mul_modEq_one (hζ : ζ ^ n = 1) {a b : ℕ}
     ← map_pow, key]
   simp
 
-/-- **The Kummer action fixes Kummer values.** For an `n`-th root of unity `ζ`, if `1 - X` is an
-`n`-th power, then a field endomorphism fixing `ζ` and `X = x ^ n` fixes `P_ζ(x)`. -/
+/-- *The Kummer action fixes Kummer values.* For an {lean}`n`-th root of unity {lean}`ζ`, if
+$`1 - X` is an {lean}`n`-th power, then a field endomorphism fixing {lean}`ζ` and $`X = x^n` fixes
+$`P_{\zeta}(x)`. -/
 theorem powerClassMap_kummerValue_eq_self (hζ : ζ ^ n = 1) {σ : E →+* E}
     (hσζ : σ ζ = ζ) (hσx : σ x ^ n = x ^ n) (w : E) (hw : w ^ n = 1 - x ^ n) :
     powerClassMap n (Units.map (σ : E →* E)) (kummerValue n ζ x) = kummerValue n ζ x := by
   rw [powerClassMap_kummerValue, hσζ, kummerValue_eq_of_pow_eq hζ hσx w hw]
 
-/-- **The inverse cyclotomic character.** For an `n`-th root of unity `ζ`, if `1 - X` is an `n`-th
-power, then a field endomorphism fixing `X = x ^ n` and sending `ζ` to `ζ ^ a` acts on `P_ζ(x)` as
-the power `b` inverse to `a` modulo `n`. -/
+/-- *The inverse cyclotomic character.* For an {lean}`n`-th root of unity {lean}`ζ`, if $`1 - X` is
+an {lean}`n`-th power, then a field endomorphism fixing $`X = x^n` and sending {lean}`ζ` to
+$`\zeta^a` acts on $`P_{\zeta}(x)` as the power {lean}`b` inverse to {lean}`a` modulo {lean}`n`. -/
 theorem powerClassMap_kummerValue_eq_pow (hζ : ζ ^ n = 1) {σ : E →+* E} {a b : ℕ}
     (hσζ : σ ζ = ζ ^ a) (hσx : σ x ^ n = x ^ n) (hab : a * b ≡ 1 [MOD n]) (w : E)
     (hw : w ^ n = 1 - x ^ n) :

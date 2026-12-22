@@ -11,52 +11,57 @@ import TauCeti.Algebra.Ring.Units
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
 
+set_option doc.verso true
+
 /-!
 # Wenzl's projection convention for the type-A Hecke algebra
 
-In `TauCeti.Algebra.TypeAHeckeAlgebra.BalancedProjection.Basic`, when `τ * (q + q⁻¹) ^ 2 = 1`, the
-isomorphism `TauCeti.BalancedProjectionAlgebra.heckeEquiv` sends each balanced projection generator
-`e i` to the `q`-eigenprojection `P i = (q + q⁻¹)⁻¹ • (T i + q⁻¹)` of `T i`, and a Markov trace
-with parameter `z = q * η - q⁻¹ * (1 - η)` multiplies by `η` when `P n` is appended.
+In {module}`TauCeti.Algebra.TypeAHeckeAlgebra.BalancedProjection.Basic`, when
+$`\tau (q + q^{-1})^2 = 1`, the isomorphism {name}`TauCeti.BalancedProjectionAlgebra.heckeEquiv`
+sends each balanced projection generator $`e_i` to the $`q`-eigenprojection
+$`P_i = (q + q^{-1})^{-1} (T_i + q^{-1})` of $`T_i`, and a Markov trace with parameter
+$`z = q \eta - q^{-1} (1 - \eta)` multiplies by $`\eta` when $`P_n` is appended.
 
-Wenzl writes the quadratic relation in the rescaled generators `g i = q • T i` and parameter
-`Q = q ^ 2`, where `(g i - Q) * (g i + 1) = 0`, and uses the `-1`-eigenprojection
+Wenzl writes the quadratic relation in the rescaled generators $`g_i = q T_i` and parameter
+$`Q = q^2`, where $`(g_i - Q)(g_i + 1) = 0`, and uses the $`-1`-eigenprojection
 
-`e_i^W = (1 + Q)⁻¹ • (Q - g i) = (q + q⁻¹)⁻¹ • (q - T i) = 1 - P i`.
+$$`e_i^W = (1 + Q)^{-1} (Q - g_i) = (q + q^{-1})^{-1} (q - T_i) = 1 - P_i`.
 
 This file builds the corresponding presentation isomorphism
-`TauCeti.BalancedProjectionAlgebra.wenzlHeckeEquiv` by composing `heckeEquiv` with the involutive
-complement automorphism `TauCeti.InfiniteTypeAHeckeAlgebra.complementEquiv`, proves the generator
-and stage comparisons between the two conventions, and shows that a Markov trace with native
-projection parameter `η` multiplies by `1 - η` when Wenzl's projection `e_n^W` is appended. It
-also records how the index and sign characters correspond to the two scalar characters `e i ↦ 0`
-and `e i ↦ 1` in Wenzl's convention.
+{forward}`TauCeti.BalancedProjectionAlgebra.wenzlHeckeEquiv` by composing
+{name}`TauCeti.BalancedProjectionAlgebra.heckeEquiv` with the involutive complement automorphism
+{name}`TauCeti.InfiniteTypeAHeckeAlgebra.complementEquiv`, proves the generator and stage
+comparisons between the two conventions, and shows that a Markov trace with native projection
+parameter $`\eta` multiplies by $`1 - \eta` when Wenzl's projection $`e_n^W` is appended. It also
+records how the index and sign characters correspond to the two scalar characters
+$`e_i \mapsto 0` and $`e_i \mapsto 1` in Wenzl's convention.
 
 ## Main definitions
 
-* `TauCeti.BalancedProjectionAlgebra.wenzlHeckeEquiv`: the isomorphism with the infinite type-A
-  Hecke algebra sending `e i` to Wenzl's projection `(1 + q ^ 2)⁻¹ • (q ^ 2 - q • T i)`.
+* {forward}`TauCeti.BalancedProjectionAlgebra.wenzlHeckeEquiv`: the isomorphism with the infinite
+  type-A Hecke algebra sending $`e_i` to Wenzl's projection $`(1 + q^2)^{-1} (q^2 - q T_i)`.
 
 ## Main results
 
-* `TauCeti.BalancedProjectionAlgebra.wenzlHeckeEquiv_e`,
-  `TauCeti.BalancedProjectionAlgebra.wenzlHeckeEquiv_e_eq_one_sub_heckeEquiv_e`, and
-  `TauCeti.BalancedProjectionAlgebra.wenzlHeckeEquiv_e_eq_wenzlProjection`: the image of `e i` and
-  its comparison `e_i^W = 1 - P i` with the native eigenprojection.
-* `TauCeti.BalancedProjectionAlgebra.wenzlHeckeEquiv_symm_T` and
-  `TauCeti.BalancedProjectionAlgebra.wenzlHeckeEquiv_symm_smul_T`: the inverse formulas
-  `T i ↦ q - (q + q⁻¹) • e i` and `q • T i ↦ q ^ 2 - (1 + q ^ 2) • e i`.
-* `TauCeti.BalancedProjectionAlgebra.map_stage_wenzlHeckeEquiv`: the isomorphism preserves every
-  finite stage.
-* `TauCeti.InfiniteTypeAHeckeAlgebra.IsMarkovTrace.map_wenzlHeckeEquiv_mul_e`: transported along
-  `wenzlHeckeEquiv`, a Markov trace with parameter `z` multiplies by `(q - z) / (q + q⁻¹)` when a
-  new last projection is appended.
+* {forward}`TauCeti.BalancedProjectionAlgebra.wenzlHeckeEquiv_e`,
+  {forward}`TauCeti.BalancedProjectionAlgebra.wenzlHeckeEquiv_e_eq_one_sub_heckeEquiv_e`, and
+  {forward}`TauCeti.BalancedProjectionAlgebra.wenzlHeckeEquiv_e_eq_wenzlProjection`: the image of
+  $`e_i` and its comparison $`e_i^W = 1 - P_i` with the native eigenprojection.
+* {forward}`TauCeti.BalancedProjectionAlgebra.wenzlHeckeEquiv_symm_T` and
+  {forward}`TauCeti.BalancedProjectionAlgebra.wenzlHeckeEquiv_symm_smul_T`: the inverse formulas
+  $`T_i \mapsto q - (q + q^{-1}) e_i` and $`q T_i \mapsto q^2 - (1 + q^2) e_i`.
+* {forward}`TauCeti.BalancedProjectionAlgebra.map_stage_wenzlHeckeEquiv`: the isomorphism
+  preserves every finite stage.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.IsMarkovTrace.map_wenzlHeckeEquiv_mul_e`:
+  transported along {forward}`TauCeti.BalancedProjectionAlgebra.wenzlHeckeEquiv`, a Markov trace
+  with parameter $`z` multiplies by $`(q - z) / (q + q^{-1})` when a new last projection is
+  appended.
 
 ## References
 
-* H. Wenzl, *Hecke algebras of type A_n and subfactors*, Invent. Math. 92 (1988), 349–383, §§2–3,
-  for the generators `g i`, parameter `q^2`, and projections `(q^2 - g i) / (1 + q^2)`.
-* V. F. R. Jones, *Hecke algebra representations of braid groups and link polynomials*,
+* H. Wenzl, _Hecke algebras of type $`A_n` and subfactors_, Invent. Math. 92 (1988), 349–383, §§2–3,
+  for the generators $`g_i`, parameter $`q^2`, and projections $`(q^2 - g_i) / (1 + q^2)`.
+* V. F. R. Jones, _Hecke algebra representations of braid groups and link polynomials_,
   Ann. of Math. 126 (1987), 335–388, §§5, 11, for Markov traces in projection generators.
 -/
 
@@ -72,28 +77,30 @@ open InfiniteTypeAHeckeAlgebra (T complementEquiv complementEquiv_T indexCharact
   wenzlProjection_eq_one_sub_eigenprojection)
 
 variable (q) in
-/-- **Wenzl's projection isomorphism** between the balanced projection algebra with parameter `τ`
-and the infinite type-A Hecke algebra with parameter `q`, when `τ * (q + q⁻¹) ^ 2 = 1`. Defined as
-`heckeEquiv` followed by `complementEquiv`, it sends `e i` to `(q + q⁻¹)⁻¹ • (q - T i) =
-(1 + q ^ 2)⁻¹ • (q ^ 2 - q • T i)`, the complementary eigenprojection `1 - P i`. -/
+/-- *Wenzl's projection isomorphism* between the balanced projection algebra with parameter
+{lean}`τ` and the infinite type-A Hecke algebra with parameter {lean}`q`, when
+$`\tau \cdot (q + q^{-1})^2 = 1`. Defined as {name}`heckeEquiv` followed by {name}`complementEquiv`,
+it sends $`e_i` to $`(q + q^{-1})^{-1} \cdot (q - T_i) = (1 + q^2)^{-1} \cdot (q^2 - q \cdot T_i)`,
+the complementary eigenprojection $`1 - P_i`. -/
 def wenzlHeckeEquiv (hτ : τ * ((q : R) + ↑q⁻¹) ^ 2 = 1) :
     BalancedProjectionAlgebra R τ ≃ₐ[R] InfiniteTypeAHeckeAlgebra R q :=
   (heckeEquiv q hτ).trans (complementEquiv q)
 
 variable (hτ : τ * ((q : R) + ↑q⁻¹) ^ 2 = 1)
 
-/-- `wenzlHeckeEquiv` is `heckeEquiv` followed by `complementEquiv`. -/
+/-- {name}`wenzlHeckeEquiv` is {name}`heckeEquiv` followed by {name}`complementEquiv`. -/
 theorem wenzlHeckeEquiv_apply (w : BalancedProjectionAlgebra R τ) :
     wenzlHeckeEquiv q hτ w = complementEquiv q (heckeEquiv q hτ w) := by
   rw [wenzlHeckeEquiv, AlgEquiv.trans_apply]
 
-/-- The inverse of `wenzlHeckeEquiv` is `complementEquiv` followed by `(heckeEquiv q hτ).symm`. -/
+/-- The inverse of {name}`wenzlHeckeEquiv` is {name}`complementEquiv` followed by
+{lean}`(heckeEquiv q hτ).symm`. -/
 theorem wenzlHeckeEquiv_symm_apply (x : InfiniteTypeAHeckeAlgebra R q) :
     (wenzlHeckeEquiv q hτ).symm x = (heckeEquiv q hτ).symm (complementEquiv q x) := by
   simp [wenzlHeckeEquiv]
 
-/-- Wenzl's isomorphism sends `e i` to `(q + q⁻¹)⁻¹ • (q - T i)`, where
-`(q + q⁻¹)⁻¹ = τ * (q + q⁻¹)`. -/
+/-- Wenzl's isomorphism sends $`e_i` to $`(q + q^{-1})^{-1} \cdot (q - T i)`, where
+$`(q + q^{-1})^{-1} = \tau \cdot (q + q^{-1})`. -/
 @[simp]
 theorem wenzlHeckeEquiv_e (i : ℕ) :
     wenzlHeckeEquiv q hτ (e τ i) =
@@ -102,8 +109,8 @@ theorem wenzlHeckeEquiv_e (i : ℕ) :
   simp only [Algebra.algebraMap_eq_smul_one]
   module
 
-/-- **Generator comparison `e_i^W = 1 - P_i`.** Under Wenzl's isomorphism, each generator `e i` maps
-to `1` minus its image under the native eigenprojection isomorphism `heckeEquiv`. -/
+/-- *Generator comparison $`e_i^W = 1 - P_i`.* Under Wenzl's isomorphism, each generator $`e_i` maps
+to $`1` minus its image under the native eigenprojection isomorphism {name}`heckeEquiv`. -/
 theorem wenzlHeckeEquiv_e_eq_one_sub_heckeEquiv_e (i : ℕ) :
     wenzlHeckeEquiv q hτ (e τ i) = 1 - heckeEquiv q hτ (e τ i) := by
   rw [wenzlHeckeEquiv_e, heckeEquiv_e]
@@ -112,8 +119,8 @@ theorem wenzlHeckeEquiv_e_eq_one_sub_heckeEquiv_e (i : ℕ) :
   · linear_combination hτ
   · ring
 
-/-- **Wenzl's formula `e_i^W = (1 + Q)⁻¹ • (Q - g_i)`.** When `u = 1 + q ^ 2` is a unit, Wenzl's
-isomorphism sends `e i` to `(1 + q ^ 2)⁻¹ • (q ^ 2 - q • T i)`. -/
+/-- *Wenzl's formula $`e_i^W = (1 + Q)^{-1} \cdot (Q - g_i)`.* When $`u = 1 + q^2` is a unit,
+Wenzl's isomorphism sends $`e_i` to $`(1 + q^2)^{-1} \cdot (q^2 - q \cdot T i)`. -/
 theorem wenzlHeckeEquiv_e_eq_wenzlProjection (u : Rˣ) (hu : (u : R) = 1 + (q : R) ^ 2) (i : ℕ) :
     wenzlHeckeEquiv q hτ (e τ i) =
       (↑u⁻¹ : R) • (algebraMap R _ ((q : R) ^ 2) - (q : R) • T q i) := by
@@ -125,7 +132,7 @@ theorem wenzlHeckeEquiv_e_eq_wenzlProjection (u : Rˣ) (hu : (u : R) = 1 + (q : 
   rw [wenzlHeckeEquiv_e_eq_one_sub_heckeEquiv_e, heckeEquiv_e, hcoeff,
     wenzlProjection_eq_one_sub_eigenprojection u hu]
 
-/-- The inverse of Wenzl's isomorphism sends `T i` to `q - (q + q⁻¹) • e i`. -/
+/-- The inverse of Wenzl's isomorphism sends {lean}`T q i` to $`q - (q + q^{-1}) \cdot e i`. -/
 @[simp]
 theorem wenzlHeckeEquiv_symm_T (i : ℕ) :
     (wenzlHeckeEquiv q hτ).symm (T q i) =
@@ -134,8 +141,8 @@ theorem wenzlHeckeEquiv_symm_T (i : ℕ) :
   simp only [Algebra.algebraMap_eq_smul_one]
   module
 
-/-- In Wenzl's generators `g i = q • T i` and parameter `Q = q ^ 2`, the inverse of Wenzl's
-isomorphism sends `g i` to `Q - (1 + Q) • e i`. -/
+/-- In Wenzl's generators $`g i = q \cdot T i` and parameter $`Q = q^2`, the inverse of Wenzl's
+isomorphism sends $`g_i` to $`Q - (1 + Q) \cdot e i`. -/
 theorem wenzlHeckeEquiv_symm_smul_T (i : ℕ) :
     (wenzlHeckeEquiv q hτ).symm ((q : R) • T q i) =
       algebraMap R _ ((q : R) ^ 2) - (1 + (q : R) ^ 2) • e τ i := by
@@ -154,8 +161,8 @@ theorem wenzlHeckeEquiv_mem_stage_iff {n : ℕ} {w : BalancedProjectionAlgebra R
   rw [wenzlHeckeEquiv_apply, InfiniteTypeAHeckeAlgebra.complementEquiv_mem_stage_iff,
     heckeEquiv_mem_stage_iff]
 
-/-- Wenzl's isomorphism carries the stage of the first `n` strands onto the corresponding stage of
-the infinite type-A Hecke algebra. -/
+/-- Wenzl's isomorphism carries the stage of the first {lean}`n` strands onto the corresponding
+stage of the infinite type-A Hecke algebra. -/
 theorem map_stage_wenzlHeckeEquiv (n : ℕ) :
     (stage R τ n).map (wenzlHeckeEquiv q hτ : BalancedProjectionAlgebra R τ →ₐ[R] _) =
       InfiniteTypeAHeckeAlgebra.stage R q n := by
@@ -168,18 +175,18 @@ theorem map_stage_wenzlHeckeEquiv (n : ℕ) :
     refine ⟨(wenzlHeckeEquiv q hτ).symm x, ?_, (wenzlHeckeEquiv q hτ).apply_symm_apply x⟩
     exact (wenzlHeckeEquiv_mem_stage_iff hτ).1 (by simpa only [AlgEquiv.apply_symm_apply] using hx)
 
-/-! ### Scalar characters in Wenzl's projection convention -/
+/-! # Scalar characters in Wenzl's projection convention -/
 
-/-- Under Wenzl's isomorphism `wenzlHeckeEquiv`, the index character `T i ↦ q` (`g i ↦ q ^ 2`)
-corresponds to the scalar character `e i ↦ 0`. -/
+/-- Under Wenzl's isomorphism {name}`wenzlHeckeEquiv`, the index character $`T i \mapsto q`
+($`g i \mapsto q^2`) corresponds to the scalar character $`e i \mapsto 0`. -/
 @[simp]
 theorem indexCharacter_wenzlHeckeEquiv (w : BalancedProjectionAlgebra R τ) :
     indexCharacter R q (wenzlHeckeEquiv q hτ w) = character 0 .zero w := by
   rw [wenzlHeckeEquiv_apply, InfiniteTypeAHeckeAlgebra.indexCharacter_complementEquiv,
     signCharacter_heckeEquiv]
 
-/-- Under Wenzl's isomorphism `wenzlHeckeEquiv`, the sign character `T i ↦ -q⁻¹` (`g i ↦ -1`)
-corresponds to the scalar character `e i ↦ 1`. -/
+/-- Under Wenzl's isomorphism {name}`wenzlHeckeEquiv`, the sign character $`T i \mapsto -q^{-1}`
+($`g i \mapsto -1`) corresponds to the scalar character $`e i \mapsto 1`. -/
 @[simp]
 theorem signCharacter_wenzlHeckeEquiv (w : BalancedProjectionAlgebra R τ) :
     signCharacter R q (wenzlHeckeEquiv q hτ w) = character 1 .one w := by
@@ -194,9 +201,10 @@ open BalancedProjectionAlgebra
 
 variable {z : R} {μ : InfiniteTypeAHeckeAlgebra R q →ₗ[R] R}
 
-/-- **The Wenzl projection parameter of a Hecke Markov trace.** Transported along
-`wenzlHeckeEquiv`, a Markov trace with parameter `z` multiplies by `(q - z) / (q + q⁻¹)` when a
-new last projection `e n` is appended, where `(q + q⁻¹)⁻¹ = τ * (q + q⁻¹)`. -/
+/-- *The Wenzl projection parameter of a Hecke Markov trace.* Transported along
+{name}`wenzlHeckeEquiv`, a Markov trace with parameter {lean}`z` multiplies by
+$`(q - z) / (q + q^{-1})` when a new last projection {lean}`e τ n` is appended, where
+$`(q + q^{-1})^{-1} = \tau \cdot (q + q^{-1})`. -/
 theorem map_wenzlHeckeEquiv_mul_e (hμ : IsMarkovTrace z μ) (hτ : τ * ((q : R) + ↑q⁻¹) ^ 2 = 1)
     {n : ℕ} {w : BalancedProjectionAlgebra R τ}
     (hw : w ∈ BalancedProjectionAlgebra.stage R τ (n + 1)) :

@@ -7,60 +7,78 @@ module
 
 public import TauCeti.Algebra.TypeAHeckeAlgebra.JucysMurphy.Tail
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Shuffle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First-site decomposition and Jucys–Murphy compression on shuffle modules
 
-On the shuffle module `Sh_k(U)` (`ShuffleMask k l → U`) of `TypeAHeckeAlgebra R q (k + l)` (with
-`0 < k + l`), partitioning masks according to whether site `0` is selected (`0 ∈ S.1`) or a rest
-position (`0 ∉ S.1`) decomposes the carrier into two complementary projections `firstSelectedProj`
-and `firstRestProj`:
+On the shuffle module $`\operatorname{Sh}_k(U)`
+({forward_lean (ns := TauCeti.TypeAHeckeAlgebra.ShuffleMask)}`ShuffleMask k l → U`) of
+$`\operatorname{TypeAHeckeAlgebra}(R, q, k + l)` (with $`0 < k + l`), partitioning masks according
+to whether site $`0` is selected ($`0 \in S`) or a rest position ($`0 \notin S`) decomposes the
+carrier into two complementary projections
+{forward (full := TauCeti.TypeAHeckeAlgebra.firstSelectedProj)}`firstSelectedProj` and
+{forward (full := TauCeti.TypeAHeckeAlgebra.firstRestProj)}`firstRestProj`:
 
-* masks selecting site `0` correspond via `ShuffleMask.consSelectedEquiv` to
-  `ShuffleMask (k - 1) l`, and shifted-tail generators `T q (i + 1)` act on this block as
-  `shuffleRep (k - 1) ρ (T q i)` with unchanged rest representation `ρ`;
-* masks leaving site `0` in the rest correspond via `ShuffleMask.consRestEquiv` to
-  `ShuffleMask k (l - 1)`, and `tailIncl` acts on this block as
-  `shuffleRep k (ρ.comp (tailIncl _))`.
+* masks selecting site $`0` correspond via
+  {forward (full := TauCeti.TypeAHeckeAlgebra.ShuffleMask.consSelectedEquiv)}`ShuffleMask.consSelectedEquiv`
+  to {forward_lean (ns := TauCeti.TypeAHeckeAlgebra.ShuffleMask)}`ShuffleMask (k - 1) l`, and
+  shifted-tail generators $`T(q, i + 1)` act on this block as
+  $`\operatorname{shuffleRep}(k - 1, \rho, T(q, i))` with unchanged rest representation $`\rho`;
+* masks leaving site $`0` in the rest correspond via
+  {forward (full := TauCeti.TypeAHeckeAlgebra.ShuffleMask.consRestEquiv)}`ShuffleMask.consRestEquiv`
+  to {forward_lean (ns := TauCeti.TypeAHeckeAlgebra.ShuffleMask)}`ShuffleMask k (l - 1)`, and
+  {name (full := TauCeti.TypeAHeckeAlgebra.tailIncl)}`tailIncl` acts on this block as
+  $`\operatorname{shuffleRep}(k, \rho \circ \operatorname{tailIncl})`.
 
-Consequently both `firstSelectedProj` and `firstRestProj` commute with the shifted-tail subalgebra.
-While the first-site Jucys–Murphy element `tailJucysMurphy q 0` (and its denominator-free additive
-companion `tailAdditiveJucysMurphy q 0`) mixes the two blocks through `T q 0`, compressing it to the
-first-site rest subspace eliminates all selected strands and recovers the first-site Jucys–Murphy
-operator of the rest module `U`:
+Consequently both {forward (full := TauCeti.TypeAHeckeAlgebra.firstSelectedProj)}`firstSelectedProj`
+and {forward (full := TauCeti.TypeAHeckeAlgebra.firstRestProj)}`firstRestProj` commute with the
+shifted-tail subalgebra. While the first-site Jucys–Murphy element
+$`\operatorname{tailJucysMurphy}(q, 0)` (and its denominator-free additive companion
+$`\operatorname{tailAdditiveJucysMurphy}(q, 0)`) mixes the two blocks through $`T(q, 0)`,
+compressing it to the first-site rest subspace eliminates all selected strands and recovers the
+first-site Jucys–Murphy operator of the rest module $`U`:
 
-`firstRestProj ∘ₗ shuffleRep k ρ (tailAdditiveJucysMurphy q 0) ∘ₗ firstRestProj =
-  (ρ (tailAdditiveJucysMurphy q 0)).compLeft _ ∘ₗ firstRestProj`,
+$`\operatorname{firstRestProj} \circ \operatorname{shuffleRep}(k, \rho, \operatorname{tailAdditiveJucysMurphy}(q, 0)) \circ \operatorname{firstRestProj} = \operatorname{compLeft}(\rho(\operatorname{tailAdditiveJucysMurphy}(q, 0))) \circ \operatorname{firstRestProj}`,
 
-and hence the same identity for `tailJucysMurphy q 0`. Proving the additive compression directly by
-induction on `k + l` establishes both identities over every commutative ring `R` and unit `q`,
-including the symmetric-group specialization `q² = 1`. The `PiLp 2` Hilbert-carrier projections and
-compression identities are in `TauCeti.Algebra.TypeAHeckeAlgebra.Shuffle.Tail.InnerProduct`.
+and hence the same identity for $`\operatorname{tailJucysMurphy}(q, 0)`. Proving the additive
+compression directly by induction on $`k + l` establishes both identities over every commutative
+ring $`R` and unit $`q`, including the symmetric-group specialization $`q^2 = 1`. The
+{name (scope := "Mathlib.Analysis.Normed.Lp.PiLp")}`PiLp` $`2` Hilbert-carrier projections and
+compression identities are in
+{module -checked}`TauCeti.Algebra.TypeAHeckeAlgebra.Shuffle.Tail.InnerProduct`.
 
 ## Main definitions
 
-* `TauCeti.TypeAHeckeAlgebra.ShuffleMask.consSelected` and `consSelectedEquiv`: prepending a
-  selected position at site `0`.
-* `TauCeti.TypeAHeckeAlgebra.ShuffleMask.consRest` and `consRestEquiv`: prepending a rest position
-  at site `0`.
-* `TauCeti.TypeAHeckeAlgebra.firstSelectedProj` and `firstRestProj`: coordinate projections onto
-  masks with `0 ∈ S.1` and `0 ∉ S.1`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.ShuffleMask.consSelected` and
+  {forward (full := TauCeti.TypeAHeckeAlgebra.ShuffleMask.consSelectedEquiv)}`consSelectedEquiv`:
+  prepending a selected position at site $`0`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.ShuffleMask.consRest` and
+  {forward (full := TauCeti.TypeAHeckeAlgebra.ShuffleMask.consRestEquiv)}`consRestEquiv`: prepending
+  a rest position at site $`0`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.firstSelectedProj` and
+  {forward (full := TauCeti.TypeAHeckeAlgebra.firstRestProj)}`firstRestProj`: coordinate projections
+  onto masks with $`0 \in S` and $`0 \notin S`.
 
 ## Main results
 
-* `TauCeti.TypeAHeckeAlgebra.shuffleRep_T_succ_consSelected` and
-  `TauCeti.TypeAHeckeAlgebra.shuffleRep_tailIncl_consRest`: Mackey restriction of `shuffleRep`
-  along the shifted-tail generators on the two first-site blocks.
-* `TauCeti.TypeAHeckeAlgebra.firstRestProj_comp_shuffleRep_tailIncl` and
-  `TauCeti.TypeAHeckeAlgebra.firstSelectedProj_comp_shuffleRep_tailIncl`: first-site projections
-  commute with `tailIncl`.
-* `firstRestProj_comp_shuffleRep_tailAdditiveJucysMurphy_zero_comp_firstRestProj` and
-  `firstRestProj_comp_shuffleRep_tailJucysMurphy_zero_comp_firstRestProj`: **first-site
-  Jucys–Murphy rest-compression identity** (additive and multiplicative).
+* {forward}`TauCeti.TypeAHeckeAlgebra.shuffleRep_T_succ_consSelected` and
+  {forward}`TauCeti.TypeAHeckeAlgebra.shuffleRep_tailIncl_consRest`: Mackey restriction of
+  {forward_lean (ns := TauCeti.TypeAHeckeAlgebra.ShuffleMask)}`shuffleRep` along the shifted-tail
+  generators on the two first-site blocks.
+* {forward}`TauCeti.TypeAHeckeAlgebra.firstRestProj_comp_shuffleRep_tailIncl` and
+  {forward}`TauCeti.TypeAHeckeAlgebra.firstSelectedProj_comp_shuffleRep_tailIncl`: first-site
+  projections commute with {name (full := TauCeti.TypeAHeckeAlgebra.tailIncl)}`tailIncl`.
+* {forward (full := TauCeti.TypeAHeckeAlgebra.firstRestProj_comp_shuffleRep_tailAdditiveJucysMurphy_zero_comp_firstRestProj)}`firstRestProj_comp_shuffleRep_tailAdditiveJucysMurphy_zero_comp_firstRestProj`
+  and
+  {forward (full := TauCeti.TypeAHeckeAlgebra.firstRestProj_comp_shuffleRep_tailJucysMurphy_zero_comp_firstRestProj)}`firstRestProj_comp_shuffleRep_tailJucysMurphy_zero_comp_firstRestProj`:
+  *first-site Jucys–Murphy rest-compression identity* (additive and multiplicative).
 
 ## References
 
-* R. Dipper and G. James, *Representations of Hecke algebras of general linear groups*,
+* R. Dipper and G. James, _Representations of Hecke algebras of general linear groups_,
   Proc. London Math. Soc. (3) 52 (1986), 20–52.
 * G. E. Murphy, *On the representation theory of the symmetric groups and associated Hecke
   algebras*, J. Algebra 152 (1992), 492–513.
@@ -76,49 +94,51 @@ namespace ShuffleMask
 
 variable {k l : ℕ}
 
-/-! ### Prepending a selected or rest position at site `0` -/
+/-! ### Prepending a selected or rest position at site $`0` -/
 
-/-- Embedding shifting positions by `+ 1` from `Fin (k + l)` into `Fin ((k + 1) + l)`. -/
+/-- Embedding shifting positions by $`+ 1` from {lean}`Fin (k + l)` into {lean}`Fin ((k + 1) + l)`.
+-/
 def shiftSelectedEmb (k l : ℕ) : Fin (k + l) ↪ Fin ((k + 1) + l) :=
   ⟨fun p ↦ ⟨p.val + 1, by omega⟩, fun _ _ h ↦ Fin.ext (by simpa [Fin.ext_iff] using h)⟩
 
-/-- `shiftSelectedEmb` increments the underlying natural-number position by `1`. -/
+/-- {name}`shiftSelectedEmb` increments the underlying natural-number position by $`1`. -/
 @[simp]
 theorem val_shiftSelectedEmb (p : Fin (k + l)) : (shiftSelectedEmb k l p : ℕ) = p + 1 := (rfl)
 
-/-- A shifted position in `Fin ((k + 1) + l)` is never `0`. -/
+/-- A shifted position in {lean}`Fin ((k + 1) + l)` is never $`0`. -/
 @[simp]
 theorem shiftSelectedEmb_ne_zero (p : Fin (k + l)) : shiftSelectedEmb k l p ≠ 0 := by
   simp [Fin.ext_iff]
 
-/-- Prepending a selected position at site `0` inserts `0` and shifts all selected positions of `M`
-by `+ 1`. -/
+/-- Prepending a selected position at site $`0` inserts $`0` and shifts all selected positions of
+{lean}`M` by $`+ 1`. -/
 def consSelected (M : ShuffleMask k l) : ShuffleMask (k + 1) l :=
   ⟨insert 0 (M.val.map (shiftSelectedEmb k l)), by
     rw [card_insert_of_notMem, card_map, M.property]
     simp [Fin.ext_iff]⟩
 
-/-- `M.consSelected` always selects site `0`. -/
+/-- {lean}`M.consSelected` always selects site $`0`. -/
 @[simp]
 theorem zero_mem_consSelected (M : ShuffleMask k l) :
     (0 : Fin ((k + 1) + l)) ∈ M.consSelected.val :=
   mem_insert_self ..
 
-/-- A shifted position belongs to `M.consSelected` if and only if the original position belongs to
-`M`. -/
+/-- A shifted position belongs to {lean}`M.consSelected` if and only if the original position
+belongs to {lean}`M`. -/
 @[simp]
 theorem shiftSelectedEmb_mem_consSelected {M : ShuffleMask k l} {p : Fin (k + l)} :
     shiftSelectedEmb k l p ∈ M.consSelected.val ↔ p ∈ M.val := by
   simp [consSelected, Fin.ext_iff]
 
-/-- Prepending a selected position at site `0` is injective. -/
+/-- Prepending a selected position at site $`0` is injective. -/
 theorem consSelected_injective : Function.Injective (@consSelected k l) := by
   intro M₁ M₂ h
   refine Subtype.ext (Finset.ext fun p ↦ ?_)
   have hp := congrArg (fun M : ShuffleMask (k + 1) l ↦ shiftSelectedEmb k l p ∈ M.val) h
   simpa only [shiftSelectedEmb_mem_consSelected] using Iff.of_eq hp
 
-/-- Exchanging two shifted positions in `M.consSelected` corresponds to exchanging them in `M`. -/
+/-- Exchanging two shifted positions in {lean}`M.consSelected` corresponds to exchanging them in
+{lean}`M`. -/
 theorem consSelected_swap (a b : Fin (k + l)) (M : ShuffleMask k l) :
     (M.swap a b).consSelected =
       M.consSelected.swap (shiftSelectedEmb k l a) (shiftSelectedEmb k l b) := by
@@ -137,7 +157,7 @@ theorem consSelected_swap (a b : Fin (k + l)) (M : ShuffleMask k l) :
     rw [hyp, mem_swap, (shiftSelectedEmb k l).swap_apply, shiftSelectedEmb_mem_consSelected,
       shiftSelectedEmb_mem_consSelected, mem_swap]
 
-/-- Prepending a selected position at site `0` leaves the rest-position count before shifted
+/-- Prepending a selected position at site $`0` leaves the rest-position count before shifted
 positions unchanged. -/
 @[simp]
 theorem restIndex_consSelected (M : ShuffleMask k l) (p : Fin (k + l)) :
@@ -181,7 +201,7 @@ private theorem insert_zero_map_filter_shiftSelectedEmb (S : ShuffleMask (k + 1)
       simp
       omega
 
-/-- Removing the selected position at site `0` from a mask `S` selecting `0`. -/
+/-- Removing the selected position at site $`0` from a mask {lean}`S` selecting $`0`. -/
 def tailOfZeroMem (S : ShuffleMask (k + 1) l)
     (hS : (0 : Fin ((k + 1) + l)) ∈ S.val) : ShuffleMask k l :=
   ⟨univ.filter fun p : Fin (k + l) ↦ shiftSelectedEmb k l p ∈ S.val, by
@@ -189,21 +209,21 @@ def tailOfZeroMem (S : ShuffleMask (k + 1) l)
     rw [card_insert_of_notMem (by simp [Fin.ext_iff]), card_map, S.property] at hcard
     omega⟩
 
-/-- Prepending `0` to `tailOfZeroMem S hS` recovers `S`. -/
+/-- Prepending $`0` to {lean}`tailOfZeroMem S hS` recovers {lean}`S`. -/
 @[simp]
 theorem consSelected_tailOfZeroMem (S : ShuffleMask (k + 1) l)
     (hS : (0 : Fin ((k + 1) + l)) ∈ S.val) :
     (tailOfZeroMem S hS).consSelected = S :=
   Subtype.ext (insert_zero_map_filter_shiftSelectedEmb S hS)
 
-/-- Removing site `0` from `M.consSelected` recovers `M`. -/
+/-- Removing site $`0` from {lean}`M.consSelected` recovers {lean}`M`. -/
 @[simp]
 theorem tailOfZeroMem_consSelected (M : ShuffleMask k l) :
     tailOfZeroMem M.consSelected (zero_mem_consSelected M) = M :=
   consSelected_injective (consSelected_tailOfZeroMem ..)
 
-/-- Bijection between `k`-masks on `k + l` strands and `(k + 1)`-masks on `(k + 1) + l` strands
-selecting site `0`. -/
+/-- Bijection between {lean}`k`-masks on $`k + l` strands and $`(k + 1)`-masks on $`(k + 1) + l`
+strands selecting site $`0`. -/
 def consSelectedEquiv :
     ShuffleMask k l ≃
       {S : ShuffleMask (k + 1) l // (0 : Fin ((k + 1) + l)) ∈ S.val} where
@@ -212,38 +232,41 @@ def consSelectedEquiv :
   left_inv M := tailOfZeroMem_consSelected M
   right_inv S := Subtype.ext (consSelected_tailOfZeroMem S.val S.property)
 
-/-- Forward evaluation of `consSelectedEquiv` prepends a selected position at site `0`. -/
+/-- Forward evaluation of {name}`consSelectedEquiv` prepends a selected position at site $`0`. -/
 @[simp]
 theorem consSelectedEquiv_apply (M : ShuffleMask k l) :
     consSelectedEquiv M = ⟨M.consSelected, zero_mem_consSelected M⟩ := (rfl)
 
-/-- Inverse evaluation of `consSelectedEquiv` removes the selected position at site `0`. -/
+/-- Inverse evaluation of {name}`consSelectedEquiv` removes the selected position at site $`0`. -/
 @[simp]
 theorem consSelectedEquiv_symm_apply
     (S : {S : ShuffleMask (k + 1) l // (0 : Fin ((k + 1) + l)) ∈ S.val}) :
     consSelectedEquiv.symm S = tailOfZeroMem S.val S.property := (rfl)
 
-/-- Prepending a rest position at site `0` shifts every selected position of `M` by `Fin.succ`. -/
+/-- Prepending a rest position at site $`0` shifts every selected position of {lean}`M` by
+{name}`Fin.succ`. -/
 def consRest (M : ShuffleMask k l) : ShuffleMask k (l + 1) :=
   ⟨M.val.map (Fin.succEmb (k + l)), by rw [card_map, M.property]⟩
 
-/-- `M.consRest` never selects site `0`. -/
+/-- {lean}`M.consRest` never selects site $`0`. -/
 @[simp]
 theorem zero_notMem_consRest (M : ShuffleMask k l) :
     (0 : Fin (k + (l + 1))) ∉ M.consRest.val := by simp [consRest]
 
-/-- A shifted position `p.succ` belongs to `M.consRest` if and only if `p` belongs to `M`. -/
+/-- A shifted position {lean}`p.succ` belongs to {lean}`M.consRest` if and only if {lean}`p` belongs
+to {lean}`M`. -/
 @[simp]
 theorem succ_mem_consRest {M : ShuffleMask k l} {p : Fin (k + l)} :
     p.succ ∈ M.consRest.val ↔ p ∈ M.val := by simp [consRest]
 
-/-- Prepending a rest position at site `0` is injective. -/
+/-- Prepending a rest position at site $`0` is injective. -/
 theorem consRest_injective : Function.Injective (@consRest k l) := by
   intro M₁ M₂ h
   refine Subtype.ext (Finset.ext fun p ↦ ?_)
   exact Iff.of_eq (by simpa only [succ_mem_consRest] using congrArg (p.succ ∈ ·.val) h)
 
-/-- Exchanging two shifted positions in `M.consRest` corresponds to exchanging them in `M`. -/
+/-- Exchanging two shifted positions in {lean}`M.consRest` corresponds to exchanging them in
+{lean}`M`. -/
 theorem consRest_swap (a b : Fin (k + l)) (M : ShuffleMask k l) :
     (M.swap a b).consRest = ShuffleMask.swap (k := k) (l := l + 1) a.succ b.succ M.consRest := by
   refine Subtype.ext (Finset.ext fun y ↦ ?_)
@@ -252,7 +275,7 @@ theorem consRest_swap (a b : Fin (k + l)) (M : ShuffleMask k l) :
     simp
   · rw [mem_swap, (Fin.succ_injective _).swap_apply, succ_mem_consRest, succ_mem_consRest, mem_swap]
 
-/-- Prepending a rest position at site `0` adds `1` to the rest-position count before every
+/-- Prepending a rest position at site $`0` adds $`1` to the rest-position count before every
 shifted position. -/
 @[simp]
 theorem restIndex_consRest_succ (M : ShuffleMask k l) (p : Fin (k + l)) :
@@ -269,7 +292,7 @@ theorem restIndex_consRest_succ (M : ShuffleMask k l) (p : Fin (k + l)) :
   rw [restIndex_def, restIndex_def]
   exact hcard
 
-/-- Removing the rest position at site `0` from a mask `S` not selecting `0`. -/
+/-- Removing the rest position at site $`0` from a mask {lean}`S` not selecting $`0`. -/
 def tailOfZeroNotMem (S : ShuffleMask k (l + 1))
     (hS : (0 : Fin (k + (l + 1))) ∉ S.val) : ShuffleMask k l :=
   ⟨univ.filter fun p : Fin (k + l) ↦ p.succ ∈ S.val, by
@@ -281,7 +304,7 @@ def tailOfZeroNotMem (S : ShuffleMask k (l + 1))
       · simp
     rw [← card_map (Fin.succEmb (k + l)), hmap, S.property]⟩
 
-/-- Prepending a rest position at site `0` to `tailOfZeroNotMem S hS` recovers `S`. -/
+/-- Prepending a rest position at site $`0` to {lean}`tailOfZeroNotMem S hS` recovers {lean}`S`. -/
 @[simp]
 theorem consRest_tailOfZeroNotMem (S : ShuffleMask k (l + 1))
     (hS : (0 : Fin (k + (l + 1))) ∉ S.val) :
@@ -291,14 +314,14 @@ theorem consRest_tailOfZeroNotMem (S : ShuffleMask k (l + 1))
   · simp [hS]
   · simp [tailOfZeroNotMem]
 
-/-- Removing the rest position at site `0` from `M.consRest` recovers `M`. -/
+/-- Removing the rest position at site $`0` from {lean}`M.consRest` recovers {lean}`M`. -/
 @[simp]
 theorem tailOfZeroNotMem_consRest (M : ShuffleMask k l) :
     tailOfZeroNotMem M.consRest (zero_notMem_consRest M) = M :=
   consRest_injective (consRest_tailOfZeroNotMem ..)
 
-/-- Bijection between `k`-masks on `k + l` strands and `k`-masks on `k + (l + 1)` strands leaving
-site `0` in the rest. -/
+/-- Bijection between {lean}`k`-masks on $`k + l` strands and {lean}`k`-masks on $`k + (l + 1)`
+strands leaving site $`0` in the rest. -/
 def consRestEquiv :
     ShuffleMask k l ≃ {S : ShuffleMask k (l + 1) // (0 : Fin (k + (l + 1))) ∉ S.val} where
   toFun M := ⟨M.consRest, zero_notMem_consRest M⟩
@@ -306,12 +329,12 @@ def consRestEquiv :
   left_inv M := tailOfZeroNotMem_consRest M
   right_inv S := Subtype.ext (consRest_tailOfZeroNotMem S.val S.property)
 
-/-- Forward evaluation of `consRestEquiv` prepends a rest position at site `0`. -/
+/-- Forward evaluation of {name}`consRestEquiv` prepends a rest position at site $`0`. -/
 @[simp]
 theorem consRestEquiv_apply (M : ShuffleMask k l) :
     consRestEquiv M = ⟨M.consRest, zero_notMem_consRest M⟩ := (rfl)
 
-/-- Inverse evaluation of `consRestEquiv` removes the rest position at site `0`. -/
+/-- Inverse evaluation of {name}`consRestEquiv` removes the rest position at site $`0`. -/
 @[simp]
 theorem consRestEquiv_symm_apply
     (S : {S : ShuffleMask k (l + 1) // (0 : Fin (k + (l + 1))) ∉ S.val}) :
@@ -330,15 +353,15 @@ section Nonempty
 
 variable (R U) [NeZero (k + l)]
 
-/-- Linear projection on `ShuffleMask k l → U` retaining masks that select site `0` and zeroing
-out masks that leave site `0` in the rest. -/
+/-- Linear projection on {lean}`ShuffleMask k l → U` retaining masks that select site $`0` and
+zeroing out masks that leave site $`0` in the rest. -/
 def firstSelectedProj : Module.End R (ShuffleMask k l → U) where
   toFun f S := if (0 : Fin (k + l)) ∈ S.val then f S else 0
   map_add' _ _ := funext fun _ ↦ by simp only [Pi.add_apply]; split_ifs <;> simp
   map_smul' _ _ := funext fun _ ↦ by simp only [Pi.smul_apply, RingHom.id_apply]; split_ifs <;> simp
 
-/-- Linear projection on `ShuffleMask k l → U` retaining masks that leave site `0` in the rest and
-zeroing out masks that select site `0`. -/
+/-- Linear projection on {lean}`ShuffleMask k l → U` retaining masks that leave site $`0` in the
+rest and zeroing out masks that select site $`0`. -/
 def firstRestProj : Module.End R (ShuffleMask k l → U) where
   toFun f S := if (0 : Fin (k + l)) ∈ S.val then 0 else f S
   map_add' _ _ := funext fun _ ↦ by simp only [Pi.add_apply]; split_ifs <;> simp
@@ -346,53 +369,53 @@ def firstRestProj : Module.End R (ShuffleMask k l → U) where
 
 variable {R U}
 
-/-- Pointwise evaluation of `firstSelectedProj` at mask `S`. -/
+/-- Pointwise evaluation of {name}`firstSelectedProj` at mask {lean}`S`. -/
 @[simp]
 theorem firstSelectedProj_apply (f : ShuffleMask k l → U) (S : ShuffleMask k l) :
     firstSelectedProj R U f S = if (0 : Fin (k + l)) ∈ S.val then f S else 0 := (rfl)
 
-/-- Pointwise evaluation of `firstRestProj` at mask `S`. -/
+/-- Pointwise evaluation of {name}`firstRestProj` at mask {lean}`S`. -/
 @[simp]
 theorem firstRestProj_apply (f : ShuffleMask k l → U) (S : ShuffleMask k l) :
     firstRestProj R U f S = if (0 : Fin (k + l)) ∈ S.val then 0 else f S := (rfl)
 
-/-- `firstSelectedProj` is idempotent under composition. -/
+/-- {name}`firstSelectedProj` is idempotent under composition. -/
 @[simp]
 theorem firstSelectedProj_comp_firstSelectedProj :
     (firstSelectedProj R U : Module.End R (ShuffleMask k l → U)) ∘ₗ firstSelectedProj R U =
       firstSelectedProj R U :=
   LinearMap.ext fun _ ↦ funext fun S ↦ by by_cases h : (0 : Fin (k + l)) ∈ S.val <;> simp [h]
 
-/-- `firstSelectedProj` is an idempotent endomorphism. -/
+/-- {name}`firstSelectedProj` is an idempotent endomorphism. -/
 theorem isIdempotentElem_firstSelectedProj :
     IsIdempotentElem (firstSelectedProj R U : Module.End R (ShuffleMask k l → U)) :=
   firstSelectedProj_comp_firstSelectedProj
 
-/-- `firstRestProj` is idempotent under composition. -/
+/-- {name}`firstRestProj` is idempotent under composition. -/
 @[simp]
 theorem firstRestProj_comp_firstRestProj :
     (firstRestProj R U : Module.End R (ShuffleMask k l → U)) ∘ₗ firstRestProj R U =
       firstRestProj R U :=
   LinearMap.ext fun _ ↦ funext fun S ↦ by by_cases h : (0 : Fin (k + l)) ∈ S.val <;> simp [h]
 
-/-- `firstRestProj` is an idempotent endomorphism. -/
+/-- {name}`firstRestProj` is an idempotent endomorphism. -/
 theorem isIdempotentElem_firstRestProj :
     IsIdempotentElem (firstRestProj R U : Module.End R (ShuffleMask k l → U)) :=
   firstRestProj_comp_firstRestProj
 
-/-- `firstSelectedProj` annihilates the image of `firstRestProj`. -/
+/-- {name}`firstSelectedProj` annihilates the image of {name}`firstRestProj`. -/
 @[simp]
 theorem firstSelectedProj_comp_firstRestProj :
     (firstSelectedProj R U : Module.End R (ShuffleMask k l → U)) ∘ₗ firstRestProj R U = 0 :=
   LinearMap.ext fun _ ↦ funext fun S ↦ by by_cases h : (0 : Fin (k + l)) ∈ S.val <;> simp [h]
 
-/-- `firstRestProj` annihilates the image of `firstSelectedProj`. -/
+/-- {name}`firstRestProj` annihilates the image of {name}`firstSelectedProj`. -/
 @[simp]
 theorem firstRestProj_comp_firstSelectedProj :
     (firstRestProj R U : Module.End R (ShuffleMask k l → U)) ∘ₗ firstSelectedProj R U = 0 :=
   LinearMap.ext fun _ ↦ funext fun S ↦ by by_cases h : (0 : Fin (k + l)) ∈ S.val <;> simp [h]
 
-/-- `firstSelectedProj` and `firstRestProj` sum to the identity operator. -/
+/-- {name}`firstSelectedProj` and {name}`firstRestProj` sum to the identity operator. -/
 @[simp]
 theorem firstSelectedProj_add_firstRestProj :
     (firstSelectedProj R U : Module.End R (ShuffleMask k l → U)) + firstRestProj R U = 1 :=
@@ -400,7 +423,7 @@ theorem firstSelectedProj_add_firstRestProj :
 
 end Nonempty
 
-/-- When `l = 0` (`0 < k`), every mask selects all positions, so `firstRestProj` is `0`. -/
+/-- When $`l = 0` ($`0 < k`), every mask selects all positions, so {name}`firstRestProj` is $`0`. -/
 @[simp]
 theorem firstRestProj_zero_right [NeZero k] :
     (firstRestProj R U : Module.End R (ShuffleMask k 0 → U)) = 0 := by
@@ -408,14 +431,14 @@ theorem firstRestProj_zero_right [NeZero k] :
   have hS : S.val = univ := eq_univ_of_card S.val (by simpa using S.property)
   simp [hS]
 
-/-- When `l = 0` (`0 < k`), every mask selects site `0`, so `firstSelectedProj` is `1`. -/
+/-- When $`l = 0` ($`0 < k`), every mask selects site $`0`, so {name}`firstSelectedProj` is $`1`. -/
 @[simp]
 theorem firstSelectedProj_zero_right [NeZero k] :
     (firstSelectedProj R U : Module.End R (ShuffleMask k 0 → U)) = 1 := by
   have h := firstSelectedProj_add_firstRestProj (R := R) (U := U) (k := k) (l := 0)
   rwa [firstRestProj_zero_right, add_zero] at h
 
-/-- When `k = 0` (`0 < l`), every mask is empty, so `firstSelectedProj` is `0`. -/
+/-- When $`k = 0` ($`0 < l`), every mask is empty, so {name}`firstSelectedProj` is $`0`. -/
 @[simp]
 theorem firstSelectedProj_zero_left [NeZero l] :
     (firstSelectedProj R U : Module.End R (ShuffleMask 0 l → U)) = 0 := by
@@ -424,7 +447,8 @@ theorem firstSelectedProj_zero_left [NeZero l] :
   have hS : S.val = ∅ := card_eq_zero.mp S.property
   simp [hS]
 
-/-- When `k = 0` (`0 < l`), every mask leaves site `0` in the rest, so `firstRestProj` is `1`. -/
+/-- When $`k = 0` ($`0 < l`), every mask leaves site $`0` in the rest, so {name}`firstRestProj` is
+$`1`. -/
 @[simp]
 theorem firstRestProj_zero_left [NeZero l] :
     (firstRestProj R U : Module.End R (ShuffleMask 0 l → U)) = 1 := by
@@ -441,8 +465,8 @@ variable {U : Type*} [AddCommGroup U] [Module R U]
 
 /-! ### Shifted-tail restriction on the two first-site mask blocks -/
 
-/-- On masks selecting site `0`, the shifted generator `T q (i + 1)` acts as `T q i` on the tail
-mask with the same rest representation `ρ`. -/
+/-- On masks selecting site $`0`, the shifted generator $`T(q, i + 1)` acts as {lean}`T q i` on the
+tail mask with the same rest representation {lean}`ρ`. -/
 theorem shuffleRep_T_succ_consSelected (ρ : TypeAHeckeAlgebra R q l →ₐ[R] Module.End R U)
     (i : Fin (k + l - 1)) (f : ShuffleMask (k + 1) l → U) (M : ShuffleMask k l) :
     shuffleRep (k + 1) ρ (T q ⟨i.val + 1, by omega⟩) f M.consSelected =
@@ -468,8 +492,9 @@ theorem shuffleRep_T_succ_consSelected (ρ : TypeAHeckeAlgebra R q l →ₐ[R] M
     ext
     simp [ha]
 
-/-- **Shifted-tail intertwining on the first-site rest block.** On masks leaving site `0` in the
-rest, `tailIncl q (k + l) x` acts as `shuffleRep k (ρ.comp (tailIncl q l)) x` on the tail masks. -/
+/-- *Shifted-tail intertwining on the first-site rest block.* On masks leaving site $`0` in the
+rest, {lean}`tailIncl q (k + l) x` acts as {lean}`shuffleRep k (ρ.comp (tailIncl q l)) x` on the
+tail masks. -/
 theorem shuffleRep_tailIncl_consRest
     (ρ : TypeAHeckeAlgebra R q (l + 1) →ₐ[R] Module.End R U)
     (x : TypeAHeckeAlgebra R q (k + l)) (f : ShuffleMask k (l + 1) → U) (M : ShuffleMask k l) :
@@ -514,7 +539,7 @@ theorem shuffleRep_tailIncl_consRest
       funext fun M' ↦ hy f M'
     rw [hfun]
 
-/-- Generators that do not cross site `0` commute with `firstRestProj`. -/
+/-- Generators that do not cross site $`0` commute with {name}`firstRestProj`. -/
 theorem firstRestProj_comp_shuffleRep_T_of_pos [NeZero (k + l)]
     (ρ : TypeAHeckeAlgebra R q l →ₐ[R] Module.End R U)
     {i : Fin (k + l - 1)} (hi : 0 < (i : ℕ)) :
@@ -536,7 +561,7 @@ theorem firstRestProj_comp_shuffleRep_T_of_pos [NeZero (k + l)]
     by_cases hb : BraidGroup.strandSucc i ∈ S.val <;>
     simp [h0, ha, hb, hswap0]
 
-/-- **First-site rest projection commutes with `tailIncl`.** -/
+/-- *First-site rest projection commutes with {name}`tailIncl`.* -/
 theorem firstRestProj_comp_shuffleRep_tailIncl
     (ρ : TypeAHeckeAlgebra R q (l + 1) →ₐ[R] Module.End R U)
     (x : TypeAHeckeAlgebra R q (k + l)) :
@@ -560,7 +585,7 @@ theorem firstRestProj_comp_shuffleRep_tailIncl
     rw [map_mul, map_mul, Module.End.mul_eq_comp, ← LinearMap.comp_assoc, hx,
       LinearMap.comp_assoc, hy, ← LinearMap.comp_assoc]
 
-/-- **First-site selected projection commutes with `tailIncl`.** -/
+/-- *First-site selected projection commutes with {name}`tailIncl`.* -/
 theorem firstSelectedProj_comp_shuffleRep_tailIncl
     (ρ : TypeAHeckeAlgebra R q (l + 1) →ₐ[R] Module.End R U)
     (x : TypeAHeckeAlgebra R q (k + l)) :
@@ -574,8 +599,9 @@ theorem firstSelectedProj_comp_shuffleRep_tailIncl
 
 /-! ### First-site Jucys–Murphy rest-compression identity -/
 
-/-- Auxiliary intertwining relation between `(k' + m)`-strand and `((k' + 1) + m)`-strand Hecke
-elements on the `consSelected` mask block, avoiding arithmetic casts on `TypeAHeckeAlgebra`. -/
+/-- Auxiliary intertwining relation between $`(k' + m)`-strand and $`((k' + 1) + m)`-strand Hecke
+elements on the {name (full := TauCeti.TypeAHeckeAlgebra.ShuffleMask.consSelected)}`consSelected`
+mask block, avoiding arithmetic casts on {name}`TypeAHeckeAlgebra`. -/
 private def IntertwinesConsSelected {k' m : ℕ}
     (ρ : TypeAHeckeAlgebra R q m →ₐ[R] Module.End R U)
     (x : TypeAHeckeAlgebra R q (k' + m)) (y : TypeAHeckeAlgebra R q ((k' + 1) + m)) : Prop :=
@@ -627,9 +653,10 @@ private theorem intertwinesConsSelected_tailAdditiveJucysMurphy {k' m : ℕ}
       rw [h₁]
     · rw [hT g N]
 
-/-- Action of the first crossing `T q 0` on `firstRestProj R U f` along `N.consSelected`: if `N`
-selects `0` then both crossed positions are selected and `firstRestProj` vanishes; if `N` leaves `0`
-in the rest then `T q 0` swaps `0` out of the mask with sign `-1`. -/
+/-- Action of the first crossing $`T(q, 0)` on {lean}`firstRestProj R U f` along
+{name}`ShuffleMask.consSelected` of $`N`: if $`N` selects $`0` then both crossed positions are
+selected and {name}`firstRestProj` vanishes; if $`N` leaves $`0` in the rest then $`T(q, 0)` swaps
+$`0` out of the mask with sign $`-1`. -/
 private theorem shuffleRep_T_zero_firstRestProj_consSelected {k' l : ℕ}
     (ρ : TypeAHeckeAlgebra R q (l + 1) →ₐ[R] Module.End R U)
     (f : ShuffleMask (k' + 1) (l + 1) → U) :
@@ -663,8 +690,8 @@ private theorem shuffleRep_T_zero_firstRestProj_consSelected {k' l : ℕ}
       smul_zero, zero_sub]
     rfl
 
-/-- Branch 1 of the `(JM)` induction: `0 ∉ S.1` and `1 ∈ S.1` (`k = k' + 1`), reducing to
-`(k', l)` with the same rest representation `ρ`. -/
+/-- Branch 1 of the (JM) induction: {lean}`0 ∉ S.1` and {lean}`1 ∈ S.1` ($`k = k' + 1`), reducing
+to $`(k', l)` with the same rest representation {lean}`ρ`. -/
 private theorem tailAdditiveJM_branch_selected {k' l : ℕ}
     (ρ : TypeAHeckeAlgebra R q (l + 1) →ₐ[R] Module.End R U)
     (ih : ∀ (f : ShuffleMask k' (l + 1) → U) (S : ShuffleMask k' (l + 1)),
@@ -719,9 +746,10 @@ private theorem tailAdditiveJM_branch_selected {k' l : ℕ}
     neg_neg, ih f_sub S₀ hS₀_notMem]
   simp only [f_sub, hS₀_eq, ShuffleMask.swap_swap]
 
-/-- Action of the first crossing `T q 0` on `firstRestProj R U f` along `N.consRest`: if `N`
-selects `0` then `T q 0` swaps `0` into the mask where `firstRestProj` vanishes; if `N` leaves `0`
-in the rest then `T q 0` acts fiberwise by the first rest generator `ρ (T q 0)`. -/
+/-- Action of the first crossing $`T(q, 0)` on {lean}`firstRestProj R U f` along
+{name}`ShuffleMask.consRest` of $`N`: if $`N` selects $`0` then $`T(q, 0)` swaps $`0` into the mask
+where {name}`firstRestProj` vanishes; if $`N` leaves $`0` in the rest then $`T(q, 0)` acts fiberwise
+by the first rest generator {lean}`ρ (T q (0 : Fin (l' + 1)))`. -/
 private theorem shuffleRep_T_zero_firstRestProj_consRest {k l' : ℕ}
     (ρ : TypeAHeckeAlgebra R q (l' + 2) →ₐ[R] Module.End R U)
     (f : ShuffleMask k (l' + 2) → U) :
@@ -751,8 +779,8 @@ private theorem shuffleRep_T_zero_firstRestProj_consRest {k l' : ℕ}
     ext
     simp [ha0]
 
-/-- Branch 2 of the `(JM)` induction: `0 ∉ S.1` and `1 ∉ S.1` (`l = l' + 1`), reducing to
-`(k, l')` with rest representation `ρ.comp (tailIncl q (l' + 1))`. -/
+/-- Branch 2 of the (JM) induction: {lean}`0 ∉ S.1` and {lean}`1 ∉ S.1` ($`l = l' + 1`), reducing
+to $`(k, l')` with rest representation {lean}`ρ.comp (tailIncl q (l' + 1))`. -/
 private theorem tailAdditiveJM_branch_rest {k l' : ℕ}
     (ρ : TypeAHeckeAlgebra R q (l' + 2) →ₐ[R] Module.End R U)
     (ih : ∀ (f : ShuffleMask k (l' + 1) → U) (S : ShuffleMask k (l' + 1)),
@@ -796,8 +824,9 @@ private theorem tailAdditiveJM_branch_rest {k l' : ℕ}
     tailAdditiveJucysMurphy_zero_succ l']
   simp [AlgHom.comp_apply, g_sub, hS₁_eq, mul_apply_eq_comp]
 
-/-- Core induction on `n = k + l`: compressing `tailAdditiveJucysMurphy q 0` by `firstRestProj`
-evaluates at every mask `S` with `0 ∉ S.1` to `ρ (tailAdditiveJucysMurphy q 0) (f S)`. -/
+/-- Core induction on $`n = k + l`: compressing $`\operatorname{tailAdditiveJucysMurphy}(q, 0)` by
+{name}`firstRestProj` evaluates at every mask {lean}`S` with {lean}`0 ∉ S.1` to
+{lean}`ρ (tailAdditiveJucysMurphy q 0) (f S)`. -/
 private theorem shuffleRep_tailAdditiveJucysMurphy_zero_firstRestProj_aux :
     ∀ (n k l : ℕ), k + l = n →
       ∀ (ρ : TypeAHeckeAlgebra R q (l + 1) →ₐ[R] Module.End R U)
@@ -833,10 +862,10 @@ private theorem shuffleRep_tailAdditiveJucysMurphy_zero_firstRestProj_aux :
       exact tailAdditiveJM_branch_rest ρ (ih k l' (by omega) (ρ.comp (tailIncl q (l' + 1))))
         f S hS0 hbS
 
-/-- **Pointwise first-site additive Jucys–Murphy compression on the rest block.** Over every
-commutative ring `R` and unit `q`, including at `q² = 1`, evaluating
-`tailAdditiveJucysMurphy q 0` on `firstRestProj R U f` at `M.consRest` acts solely on the rest
-module `U` by `tailAdditiveJucysMurphy q 0`. -/
+/-- *Pointwise first-site additive Jucys–Murphy compression on the rest block.* Over every
+commutative ring {lean}`R` and unit {lean}`q`, including at $`q^2 = 1`, evaluating
+$`\operatorname{tailAdditiveJucysMurphy}(q, 0)` on {lean}`firstRestProj R U f` at {lean}`M.consRest`
+acts solely on the rest module {lean}`U` by $`\operatorname{tailAdditiveJucysMurphy}(q, 0)`. -/
 theorem shuffleRep_tailAdditiveJucysMurphy_zero_firstRestProj_consRest
     (ρ : TypeAHeckeAlgebra R q (l + 1) →ₐ[R] Module.End R U)
     (f : ShuffleMask k (l + 1) → U) (M : ShuffleMask k l) :
@@ -846,10 +875,11 @@ theorem shuffleRep_tailAdditiveJucysMurphy_zero_firstRestProj_consRest
   shuffleRep_tailAdditiveJucysMurphy_zero_firstRestProj_aux (k + l) k l rfl ρ f M.consRest
     (ShuffleMask.zero_notMem_consRest M)
 
-/-- **First-site additive Jucys–Murphy rest-compression identity.** Compressing the first-site
-additive Jucys–Murphy operator on `Sh_k(U)` by `firstRestProj` yields the first-site additive
-Jucys–Murphy operator of the rest module `U` acting fiberwise on `firstRestProj`, valid over every
-commutative ring `R` and unit `q` (including `q² = 1`). -/
+/-- *First-site additive Jucys–Murphy rest-compression identity.* Compressing the first-site
+additive Jucys–Murphy operator on $`\operatorname{Sh}_k(U)` by {name}`firstRestProj` yields the
+first-site additive Jucys–Murphy operator of the rest module {lean}`U` acting fiberwise on
+{name}`firstRestProj`, valid over every commutative ring {lean}`R` and unit {lean}`q` (including
+$`q^2 = 1`). -/
 theorem firstRestProj_comp_shuffleRep_tailAdditiveJucysMurphy_zero_comp_firstRestProj
     (k : ℕ) (ρ : TypeAHeckeAlgebra R q (l + 1) →ₐ[R] Module.End R U) :
     firstRestProj R U ∘ₗ
@@ -864,10 +894,10 @@ theorem firstRestProj_comp_shuffleRep_tailAdditiveJucysMurphy_zero_comp_firstRes
   · simp
   · exact shuffleRep_tailAdditiveJucysMurphy_zero_firstRestProj_aux (k + l) k l rfl ρ f S hS0
 
-/-- **First-site normalized Jucys–Murphy rest-compression identity.** Compressing the first-site
-normalized Jucys–Murphy operator `tailJucysMurphy q 0` on `Sh_k(U)` by `firstRestProj` yields the
-first-site normalized Jucys–Murphy operator of the rest module `U` acting fiberwise on
-`firstRestProj`. -/
+/-- *First-site normalized Jucys–Murphy rest-compression identity.* Compressing the first-site
+normalized Jucys–Murphy operator $`\operatorname{tailJucysMurphy}(q, 0)` on
+$`\operatorname{Sh}_k(U)` by {name}`firstRestProj` yields the first-site normalized Jucys–Murphy
+operator of the rest module {lean}`U` acting fiberwise on {name}`firstRestProj`. -/
 theorem firstRestProj_comp_shuffleRep_tailJucysMurphy_zero_comp_firstRestProj
     (k : ℕ) (ρ : TypeAHeckeAlgebra R q (l + 1) →ₐ[R] Module.End R U) :
     firstRestProj R U ∘ₗ
@@ -886,7 +916,7 @@ theorem firstRestProj_comp_shuffleRep_tailJucysMurphy_zero_comp_firstRestProj
   rw [map_add, map_smul, Pi.add_apply, Pi.smul_apply, hS]
   by_cases h0 : (0 : Fin (k + (l + 1))) ∈ S.val <;> simp [firstRestProj_apply, h0]
 
-/-- **Pointwise first-site normalized Jucys–Murphy compression on the rest block.** -/
+/-- *Pointwise first-site normalized Jucys–Murphy compression on the rest block.* -/
 theorem shuffleRep_tailJucysMurphy_zero_firstRestProj_consRest
     (ρ : TypeAHeckeAlgebra R q (l + 1) →ₐ[R] Module.End R U)
     (f : ShuffleMask k (l + 1) → U) (M : ShuffleMask k l) :

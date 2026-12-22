@@ -8,24 +8,31 @@ module
 public import TauCeti.Algebra.PositiveDegrees.Scale.Basic
 public import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Examples of cutoff moduli for positive degree data
 
-Three computations show how the cutoff modulus of a `PositiveDegreeMap` behaves.
+Three computations show how the cutoff modulus of a
+{name (full := TauCeti.PositiveDegreeMap)}`PositiveDegreeMap` behaves.
 
-* On the wedge `{0} ∪ {(a, b) | 1 ≤ b ≤ a}` with degree `δ(a, b) = a`, the projection to the
-  second coordinate preserves the allowed monoid and nonzero degrees and is bounded above by
-  the source degree, but it admits no cutoff modulus: every `(j, 1)` is sent to degree one.
-  An upper bound `δ'(T n) ≤ δ n` therefore does not give a positive degree map.
-* On the nonnegative integers, the change of degree from `δ(a) = a` to `2 δ` has modulus
-  `⌊k / 2⌋`, and the reverse change has modulus `2 k`.
-* On the quadratic wedge `{(a, b) | 0 ≤ b ≤ a ≤ b²}`, the change of degree from `δ(a, b) = a`
-  to `δ'(a, b) = b` has modulus `k²` and the reverse change has modulus `k`, so the two cutoff
-  moduli of a change of degree can have different growth.
+* On the wedge $`\{0\} \cup \{(a, b) \mid 1 \le b \le a\}` with degree $`\delta(a, b) = a`, the
+  projection to the second coordinate preserves the allowed monoid and nonzero degrees and is
+  bounded above by the source degree, but it admits no cutoff modulus: every $`(j, 1)` is sent to
+  degree one. An upper bound $`\delta'(T n) \le \delta n` therefore does not give a positive degree
+  map.
+* On the nonnegative integers, the change of degree from $`\delta(a) = a` to $`2 \delta` has modulus
+  $`\lfloor k / 2\rfloor`, and the reverse change has modulus $`2 k`.
+* On the quadratic wedge $`\{(a, b) \mid 0 \le b \le a \le b^2\}`, the change of degree from
+  $`\delta(a, b) = a` to $`\delta'(a, b) = b` has modulus $`k^2` and the reverse change has modulus
+  $`k`, so the two cutoff moduli of a change of degree can have different growth.
 
-Adapted from `Mei/Algebra/PositiveDegrees/Examples.lean` in
+Adapted from [Mei/Algebra/PositiveDegrees/Examples.lean][Examples] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca`, released under Apache 2.0.
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8], released under Apache 2.0.
+
+[Examples]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Algebra/PositiveDegrees/Examples.lean
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section
@@ -34,7 +41,7 @@ namespace TauCeti.PositiveDegrees.Examples
 
 open PositiveDegrees
 
-/-- The origin together with the integer points `1 ≤ b ≤ a`. -/
+/-- The origin together with the integer points $`1 \le b \le a`. -/
 def wedgeMonoid : AddSubmonoid (ℤ × ℤ) where
   carrier := {n | n = 0 ∨ 1 ≤ n.2 ∧ n.2 ≤ n.1}
   zero_mem' := Or.inl rfl
@@ -112,7 +119,7 @@ theorem exists_lt_degree_snd_le_one (μ : ℕ → ℕ) :
 
 /-- The projection to the second coordinate, although it preserves allowed and nonzero
 degrees and is bounded above by the source degree, is not the underlying map of any
-`PositiveDegreeMap` from the wedge to `ℤ≥0`. -/
+{name}`PositiveDegreeMap` from the wedge to $`\mathbb{Z}\ge0`. -/
 theorem not_exists_positiveDegreeMap_wedge_snd :
     ¬ ∃ T : PositiveDegreeMap wedgeDegrees nonnegIntegers, ∀ n, T n = n.2 := by
   rintro ⟨T, hT⟩
@@ -122,21 +129,21 @@ theorem not_exists_positiveDegreeMap_wedge_snd :
   simp only [AddMonoidHom.coe_snd, nonnegIntegers_degree] at h hle
   omega
 
-/-- On the nonnegative integers, the change of degree from `δ(a) = a` to `2 δ` has modulus
-`⌊k / 2⌋`. -/
+/-- On the nonnegative integers, the change of degree from $`\delta(a) = a` to $`2 \delta` has
+modulus $`\lfloor k / 2\rfloor`. -/
 theorem changeDegree_nonnegIntegers_scale_two_modulus (k : ℕ) :
     (PositiveDegreeMap.changeDegree nonnegIntegers (nonnegIntegers.scale 2)
       (nonnegIntegers.scale_monoid 2).symm).modulus k = k / 2 :=
   PositiveDegreeMap.changeDegree_self_scale_modulus 2 (n := 1) (by simp) (by simp) k
 
-/-- On the nonnegative integers, the change of degree from `2 δ` back to `δ(a) = a` has
-modulus `2 k`. -/
+/-- On the nonnegative integers, the change of degree from $`2 \delta` back to $`\delta(a) = a` has
+modulus $`2 k`. -/
 theorem changeDegree_scale_two_nonnegIntegers_modulus (k : ℕ) :
     (PositiveDegreeMap.changeDegree (nonnegIntegers.scale 2) nonnegIntegers
       (nonnegIntegers.scale_monoid 2)).modulus k = 2 * k :=
   PositiveDegreeMap.changeDegree_scale_self_modulus 2 (n := 1) (by simp) (by simp) k
 
-/-- The quadratic wedge of integer points `0 ≤ b ≤ a ≤ b²`. -/
+/-- The quadratic wedge of integer points $`0 \le b \le a \le b^2`. -/
 def quadraticWedgeMonoid : AddSubmonoid (ℤ × ℤ) where
   carrier := {n | 0 ≤ n.2 ∧ n.2 ≤ n.1 ∧ n.1 ≤ n.2 ^ 2}
   zero_mem' := by simp
@@ -160,7 +167,7 @@ theorem one_le_snd_of_mem_quadraticWedgeMonoid {n : ℤ × ℤ} (hn : n ∈ quad
   rw [hb] at h2
   exact hne (Prod.ext (by simp only [Prod.fst_zero]; nlinarith) hb)
 
-/-- First-coordinate degree `δ(a, b) = a` on the quadratic wedge. -/
+/-- First-coordinate degree $`\delta(a, b) = a` on the quadratic wedge. -/
 def quadraticWedgeFst : PositiveDegrees (ℤ × ℤ) where
   monoid := quadraticWedgeMonoid
   degree := AddMonoidHom.fst ℤ ℤ
@@ -176,7 +183,7 @@ def quadraticWedgeFst : PositiveDegrees (ℤ × ℤ) where
     dsimp at h0 h1 hk
     exact ⟨⟨by omega, hk⟩, ⟨h0, by omega⟩⟩
 
-/-- Second-coordinate degree `δ'(a, b) = b` on the quadratic wedge. -/
+/-- Second-coordinate degree $`\delta'(a, b) = b` on the quadratic wedge. -/
 def quadraticWedgeSnd : PositiveDegrees (ℤ × ℤ) where
   monoid := quadraticWedgeMonoid
   degree := AddMonoidHom.snd ℤ ℤ
@@ -211,8 +218,8 @@ theorem quadraticWedgeSnd_degree (n : ℤ × ℤ) : quadraticWedgeSnd.degree n =
 theorem quadraticWedgeFst_monoid_eq_quadraticWedgeSnd_monoid :
     quadraticWedgeFst.monoid = quadraticWedgeSnd.monoid := (rfl)
 
-/-- The change of degree from `δ(a, b) = a` to `δ'(a, b) = b` on the quadratic wedge has
-modulus `k²`, attained at `(k², k)`. -/
+/-- The change of degree from $`\delta(a, b) = a` to $`\delta'(a, b) = b` on the quadratic wedge has
+modulus $`k^2`, attained at $`(k^2, k)`. -/
 theorem changeDegree_quadraticWedgeFst_snd_modulus (k : ℕ) :
     (PositiveDegreeMap.changeDegree quadraticWedgeFst quadraticWedgeSnd
       quadraticWedgeFst_monoid_eq_quadraticWedgeSnd_monoid).modulus k = k ^ 2 := by
@@ -228,8 +235,8 @@ theorem changeDegree_quadraticWedgeFst_snd_modulus (k : ℕ) :
     simp only [quadraticWedgeFst_degree] at h
     exact_mod_cast h
 
-/-- The change of degree from `δ'(a, b) = b` to `δ(a, b) = a` on the quadratic wedge has
-modulus `k`, attained at `(k, k)`. -/
+/-- The change of degree from $`\delta'(a, b) = b` to $`\delta(a, b) = a` on the quadratic wedge has
+modulus {lean}`k`, attained at $`(k, k)`. -/
 theorem changeDegree_quadraticWedgeSnd_fst_modulus (k : ℕ) :
     (PositiveDegreeMap.changeDegree quadraticWedgeSnd quadraticWedgeFst
       quadraticWedgeFst_monoid_eq_quadraticWedgeSnd_monoid.symm).modulus k = k := by

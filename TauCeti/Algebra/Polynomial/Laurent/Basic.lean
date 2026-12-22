@@ -29,8 +29,9 @@ Laurent polynomial. The Laurent coefficient ring of graded $`K`-theory has to ac
 so it has to be substituted into endomorphism rings, which are not commutative. This file supplies
 that evaluation.
 
-For a unit $`u` of an $`R`-algebra $`A`, `TauCeti.laurentEval u : R[T;T⁻¹] →ₐ[R] A` is the algebra
-map sending $`T` to $`u` and $`T^{-1}` to $`u^{-1}`. It is the algebra map attached by
+For a unit $`u` of an $`R`-algebra $`A`,
+{forward}`TauCeti.laurentEval`$`(u) \colon R[T;T^{-1}] \to A` is the $`R`-algebra map sending $`T`
+to $`u` and $`T^{-1}` to $`u^{-1}`. It is the algebra map attached by
 {name}`AddMonoidAlgebra.lift` to the monoid homomorphism $`n \mapsto u^n` out of
 {lean}`Multiplicative ℤ`, so it exists for an arbitrary semiring $`A` and is the unique algebra map
 with the prescribed value at $`T`. Consequently {forward}`TauCeti.laurentEvalEquiv` identifies the
@@ -49,7 +50,7 @@ against.
 * {forward}`TauCeti.laurentEvalEquiv`: the units of $`A` are the $`R`-algebra maps
   from $`R[T;T^{-1}]` to $`A`.
 * {forward}`TauCeti.separatedLaurentEquiv`: the $`R`-algebra equivalence identifying
-  $`A[T;T^{-1}][T;T^{-1}]` with `MonoidAlgebra A (Multiplicative (ℤ × ℤ))`.
+  $`A[T;T^{-1}][T;T^{-1}]` with {name}`MonoidAlgebra` $`A` {lean}`(Multiplicative (ℤ × ℤ))`.
 * {forward}`LaurentPolynomial.genericUnit`: the Laurent variable as a unit, with its value, inverse,
   integer powers, and behavior under Laurent algebra maps.
 * {forward}`TauCeti.laurentTAut`: the action of $`T` as an additive automorphism under a

@@ -6,26 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.TensorProduct.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The factorwise action of a product of monoids on a tensor product
 
-If a monoid `G` acts on an `R`-algebra `A` and a monoid `H` acts on an `R`-algebra `B`, both by
-`R`-algebra endomorphisms, then `G × H` acts on `A ⊗[R] B` factorwise, by
-`(g, h) • (a ⊗ b) = (g • a) ⊗ (h • b)`. Geometrically, the product `Spec A ×_{Spec R} Spec B`
-carries the product of the two actions. This is the action under which the tensor product of a
-`G`-torsor and an `H`-torsor is a `(G × H)`-torsor.
+If a monoid $`G` acts on an $`R`-algebra $`A` and a monoid $`H` acts on an $`R`-algebra $`B`, both
+by $`R`-algebra endomorphisms, then $`G \times H` acts on $`A \otimes_{R} B` factorwise, by
+$`(g, h) \cdot (a \otimes b) = (g \cdot a) \otimes (h \cdot b)`. Geometrically, the product
+$`\operatorname{Spec} A \times_{\operatorname{Spec} R} \operatorname{Spec} B` carries the product of
+the two actions. This is the action under which the tensor product of a $`G`-torsor and an
+$`H`-torsor is a $`(G \times H)`-torsor.
 
 ## Main definitions
 
-* `Algebra.TensorProduct.prodMulSemiringAction`: the factorwise action of `G × H` on
-  `A ⊗[R] B`, by `R`-algebra endomorphisms.
+* {forward}`Algebra.TensorProduct.prodMulSemiringAction`: the factorwise action of $`G \times H` on
+  $`A \otimes_{R} B`, by $`R`-algebra endomorphisms.
 
 ## Implementation notes
 
-The action is not a global instance: when `G × H` also acts on `A`, Mathlib's action through the
-left factor would make the action of `G × H` on `A ⊗[R] B` ambiguous. This follows
-`Algebra.TensorProduct.rightMulSemiringAction`, the action through the right factor alone.
+The action is not a global instance: when $`G \times H` also acts on $`A`, Mathlib's action through
+the left factor would make the action of $`G \times H` on $`A \otimes_{R} B` ambiguous. This follows
+{name (scope := "TauCeti.Algebra.TensorProduct.BaseChange")}`Algebra.TensorProduct.rightMulSemiringAction`,
+the action through the right factor alone.
 -/
 
 public section
@@ -38,11 +43,12 @@ variable {R : Type*} [CommSemiring R] (A B G H : Type*) [Semiring A] [Algebra R 
   [Algebra R B] [Monoid G] [Monoid H] [MulSemiringAction G A] [SMulCommClass G R A]
   [MulSemiringAction H B] [SMulCommClass H R B]
 
-/-- Monoids `G` acting on `A` and `H` acting on `B` by `R`-algebra endomorphisms give an action of
-`G × H` on `A ⊗[R] B` by `R`-algebra endomorphisms: `(g, h) • (a ⊗ b) = (g • a) ⊗ (h • b)`.
+/-- Monoids {lean}`G` acting on {lean}`A` and {lean}`H` acting on {lean}`B` by {lean}`R`-algebra
+endomorphisms give an action of $`G \times H` on $`A \otimes_{R} B` by {lean}`R`-algebra
+endomorphisms: $`(g, h) \cdot (a \otimes b) = (g \cdot a) \otimes (h \cdot b)`.
 
-This is not a global instance: when `G × H` also acts on `A`, Mathlib's action through the left
-factor would make the action of `G × H` on `A ⊗[R] B` ambiguous. -/
+This is not a global instance: when $`G \times H` also acts on {lean}`A`, Mathlib's action through
+the left factor would make the action of $`G \times H` on $`A \otimes_{R} B` ambiguous. -/
 noncomputable abbrev prodMulSemiringAction : MulSemiringAction (G × H) (A ⊗[R] B) where
   smul k := Algebra.TensorProduct.map (MulSemiringAction.toAlgHom R A k.1)
     (MulSemiringAction.toAlgHom R B k.2)
@@ -65,7 +71,8 @@ attribute [local instance] prodMulSemiringAction
 
 variable {A B G H}
 
-/-- The factorwise action of `k : G × H` is the `R`-algebra map `k.1 ⊗ k.2`. -/
+/-- The factorwise action of $`k : G \times H` is the {lean}`R`-algebra map {lean}`k.1` $`\otimes`
+{lean}`k.2`. -/
 theorem prodMulSemiringAction_smul_def (k : G × H) (z : A ⊗[R] B) :
     k • z = Algebra.TensorProduct.map (MulSemiringAction.toAlgHom R A k.1)
       (MulSemiringAction.toAlgHom R B k.2) z :=
@@ -77,7 +84,7 @@ theorem prodMulSemiringAction_smul_tmul (k : G × H) (a : A) (b : B) :
     k • (a ⊗ₜ[R] b) = (k.1 • a) ⊗ₜ (k.2 • b) :=
   rfl
 
-/-- The factorwise action is by `R`-linear maps. -/
+/-- The factorwise action is by {lean}`R`-linear maps. -/
 instance prodMulSemiringAction_smulCommClass : SMulCommClass (G × H) R (A ⊗[R] B) where
   smul_comm k r z := by
     simp only [prodMulSemiringAction_smul_def, map_smul]

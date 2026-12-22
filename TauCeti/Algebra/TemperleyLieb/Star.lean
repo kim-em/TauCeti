@@ -8,61 +8,73 @@ module
 public import Mathlib.Algebra.Star.SelfAdjoint
 public import TauCeti.Algebra.TemperleyLieb.Basic
 public import TauCeti.Basic.Complex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjoint on the Temperley–Lieb algebra
 
-Over a commutative star ring `R`, and for a self-adjoint loop value `δ` (for instance a real loop
-value in `ℂ`), the Temperley–Lieb algebra `TemperleyLieb R δ n` carries the *analytic adjoint*:
-the conjugate-linear, product-reversing involution fixing every generator `e i`. Geometrically it
-reflects a planar tangle top to bottom and conjugates its coefficients. This is the star structure
-with respect to which the Markov trace gives the Hermitian form `(x, y) ↦ tr (x⋆ * y)` whose
-positivity is Jones's restriction on the loop value, and with respect to which `δ⁻¹ • e i` is a
-self-adjoint idempotent, a Jones projection, whenever `δ` is invertible.
+Over a commutative star ring $`R`, and for a self-adjoint loop value $`\delta` (for instance a real
+loop value in $`\mathbb{C}`), the Temperley–Lieb algebra
+$`\operatorname{TemperleyLieb}(R, \delta, n)` carries the _analytic adjoint_: the conjugate-linear,
+product-reversing involution fixing every generator $`e_i`. Geometrically it reflects a planar
+tangle top to bottom and conjugates its coefficients. This is the star structure with respect to
+which the Markov trace gives the Hermitian form $`(x, y) \mapsto \operatorname{tr}(x^{\star} * y)`
+whose positivity is Jones's restriction on the loop value, and with respect to which
+$`\delta^{-1} \cdot e i` is a self-adjoint idempotent, a Jones projection, whenever $`\delta` is
+invertible.
 
 The defining relations are fixed by reversal of words, and the quadratic relation
-`e i * e i = δ • e i` is fixed by conjugation of coefficients exactly when `δ` is self-adjoint.
-So for self-adjoint `δ` the star structure exists (`TauCeti.TemperleyLieb.instStarRing`,
-`TauCeti.TemperleyLieb.instStarModule`), it is the only one fixing the generators
-(`TauCeti.TemperleyLieb.star_unique`), and an algebra map into a star algebra preserves it exactly
-when it sends the generators to self-adjoint elements (`TauCeti.TemperleyLieb.map_star_iff`).
-Conversely a conjugate-linear star structure fixing the generator on two strands forces `δ` to be
-self-adjoint (`TauCeti.TemperleyLieb.isSelfAdjoint_of_star_e`): applying it to `e * e = δ • e`
-gives `δ • e = star δ • e`, and distinct scalar multiples of the two-strand generator are
-distinct (`TauCeti.TemperleyLieb.smul_left_injective_e_two`).
+$`e(i) \cdot e(i) = \delta \cdot e(i)` is fixed by conjugation of coefficients exactly when
+$`\delta` is self-adjoint. So for self-adjoint $`\delta` the star structure exists
+({forward}`TauCeti.TemperleyLieb.instStarRing`, {forward}`TauCeti.TemperleyLieb.instStarModule`), it
+is the only one fixing the generators ({forward}`TauCeti.TemperleyLieb.star_unique`), and an algebra
+map into a star algebra preserves it exactly when it sends the generators to self-adjoint elements
+({forward}`TauCeti.TemperleyLieb.map_star_iff`). Conversely a conjugate-linear star structure fixing
+the generator on two strands forces $`\delta` to be self-adjoint
+({forward}`TauCeti.TemperleyLieb.isSelfAdjoint_of_star_e`): applying it to
+$`e \cdot e = \delta \cdot e` gives $`\delta \cdot e = \operatorname{star}(\delta) \cdot e`, and
+distinct scalar multiples of the two-strand generator are distinct
+({name}`TauCeti.TemperleyLieb.smul_left_injective_e_two`).
 
-The hypothesis on `δ` is the instance argument `Fact (IsSelfAdjoint δ)`; for a real loop value
-`r : ℝ` in `ℂ` it is the instance `TauCeti.instFactIsSelfAdjointComplexOfReal`.
+The hypothesis on $`\delta` is the instance argument
+$`\operatorname{Fact}(\operatorname{IsSelfAdjoint}(\delta))`; for a real loop value
+$`r : \mathbb{R}` in $`\mathbb{C}` it is the instance
+{name}`TauCeti.instFactIsSelfAdjointComplexOfReal`.
 
 ## Main definitions
 
-* `TauCeti.TemperleyLieb.instStarRing`: for self-adjoint `δ`, the star structure fixing every
-  generator; it is conjugate-linear (`TauCeti.TemperleyLieb.instStarModule`).
+* {forward}`TauCeti.TemperleyLieb.instStarRing`: for self-adjoint $`\delta`, the star structure
+  fixing every generator; it is conjugate-linear ({forward}`TauCeti.TemperleyLieb.instStarModule`).
 
 ## Main results
 
-* `TauCeti.TemperleyLieb.star_e`: every generator is self-adjoint.
-* `TauCeti.TemperleyLieb.star_unique`: the star structure is the unique additive,
+* {forward}`TauCeti.TemperleyLieb.star_e`: every generator is self-adjoint.
+* {forward}`TauCeti.TemperleyLieb.star_unique`: the star structure is the unique additive,
   product-reversing, conjugate-linear unital map fixing the generators.
-* `TauCeti.TemperleyLieb.map_star_iff`: the universal property as a star algebra.
-* `TauCeti.TemperleyLieb.strandIncl_star`, `TauCeti.TemperleyLieb.aug_star`: the strand inclusion
-  and the augmentation preserve the star structure.
-* `TauCeti.TemperleyLieb.strandShift_star` gives the first-strand analogue of `strandIncl_star`.
-* `TauCeti.TemperleyLieb.isSelfAdjoint_loop_of_reverse`: even without involutivity, a
-  conjugate-linear product reversal fixing the two-strand generator forces self-adjoint `δ`.
-* `TauCeti.TemperleyLieb.isSelfAdjoint_of_star_e`: the specialization to a star structure.
+* {forward}`TauCeti.TemperleyLieb.map_star_iff`: the universal property as a star algebra.
+* {forward}`TauCeti.TemperleyLieb.strandIncl_star`, {forward}`TauCeti.TemperleyLieb.aug_star`: the
+  strand inclusion and the augmentation preserve the star structure.
+* {forward}`TauCeti.TemperleyLieb.strandShift_star` gives the first-strand analogue of
+  {forward (full := TauCeti.TemperleyLieb.strandIncl_star)}`strandIncl_star`.
+* {forward}`TauCeti.TemperleyLieb.isSelfAdjoint_loop_of_reverse`: even without involutivity, a
+  conjugate-linear product reversal fixing the two-strand generator forces self-adjoint $`\delta`.
+* {forward}`TauCeti.TemperleyLieb.isSelfAdjoint_of_star_e`: the specialization to a star structure.
 
 ## Implementation notes
 
-A conjugate-linear antimultiplicative map out of `TemperleyLieb R δ n` is obtained from the
-universal property `TauCeti.TemperleyLieb.lift`, as an `R`-algebra map into the opposite algebra
-on which scalars act through `starRingEnd R`, built with `Algebra.compHom`. This follows the
-construction of the star structures on `TauCeti.UqSl2` and `TauCeti.InfiniteTypeAHeckeAlgebra`.
+A conjugate-linear antimultiplicative map out of $`\operatorname{TemperleyLieb}(R, \delta, n)` is
+obtained from the universal property {name}`TauCeti.TemperleyLieb.lift`, as an $`R`-algebra map into
+the opposite algebra on which scalars act through $`\operatorname{starRingEnd}(R)`, built with
+{name}`Algebra.compHom`. This follows the construction of the star structures on
+{name (scope := "TauCeti.QuantumGroups.UqSl2.Basic")}`TauCeti.UqSl2` and
+{name (scope := "TauCeti.Algebra.TypeAHeckeAlgebra.Infinite")}`TauCeti.InfiniteTypeAHeckeAlgebra`.
 
 ## References
 
-* V. F. R. Jones, *Index for subfactors*, Invent. Math. 72 (1983), 1–25.
-* D. Penneys, *Unitary Quantum Symmetries Lite*, Chapter 4, for the adjoint and the Hermitian
+* V. F. R. Jones, _Index for subfactors_, Invent. Math. 72 (1983), 1–25.
+* D. Penneys, _Unitary Quantum Symmetries Lite_, Chapter 4, for the adjoint and the Hermitian
   form of the Temperley–Lieb algebras.
 -/
 
@@ -121,7 +133,7 @@ instance instStarRing : StarRing (TemperleyLieb R δ n) where
 theorem star_e (i : Fin (n - 1)) : star (e δ i) = e δ i :=
   congrArg unop (conjugateReverse_e i)
 
-/-- Every generator is self-adjoint, stated with `IsSelfAdjoint`. -/
+/-- Every generator is self-adjoint, stated with {name}`IsSelfAdjoint`. -/
 theorem isSelfAdjoint_e (i : Fin (n - 1)) : IsSelfAdjoint (e δ i) :=
   star_e i
 
@@ -174,7 +186,7 @@ theorem strandIncl_star (x : TemperleyLieb R δ (n + 1)) :
     strandIncl (star x) = star (strandIncl x) :=
   map_star_iff.mpr (fun i ↦ by simpa using isSelfAdjoint_e (δ := δ) (n := n + 2) i.castSucc) x
 
-/-- Adding a straight strand at any level `n ≥ 0` commutes with the analytic adjoint. -/
+/-- Adding a straight strand at any level $`n \ge 0` commutes with the analytic adjoint. -/
 @[simp]
 theorem strandInclAll_star (n : ℕ) (x : TemperleyLieb R δ n) :
     strandInclAll n (star x) = star (strandInclAll n x) := by
@@ -185,7 +197,7 @@ theorem strandInclAll_star (n : ℕ) (x : TemperleyLieb R δ n) :
   | succ _ => rw [strandInclAll_succ, strandIncl_star]
 
 /-- The augmentation conjugates: on at most one strand, where the algebra is the base ring, the
-analytic adjoint is the star of `R`. -/
+analytic adjoint is the star of {lean}`R`. -/
 @[simp]
 theorem aug_star (x : TemperleyLieb R δ n) : aug (star x) = star (aug x) :=
   map_star_iff.mpr (fun i ↦ by simp [IsSelfAdjoint]) x
@@ -214,9 +226,10 @@ theorem isSelfAdjoint_loop_of_reverse
   rw [e_mul_self, hsmul, he, e_mul_self] at h
   exact h
 
-/-- A conjugate-linear star structure on the two-strand Temperley–Lieb algebra fixing the
-generator exists only for a self-adjoint loop value: applied to `e * e = δ • e` it gives
-`δ • e = star δ • e`. In particular over `ℂ` the loop value must be real. -/
+/-- A conjugate-linear star structure on the two-strand Temperley–Lieb algebra fixing the generator
+exists only for a self-adjoint loop value: applied to $`e \cdot e = \delta \cdot e` it gives
+$`\delta \cdot e = \operatorname{star}(\delta) \cdot e`. In particular over $`\mathbb{C}` the loop
+value must be real. -/
 theorem isSelfAdjoint_of_star_e [StarMul (TemperleyLieb R δ 2)]
     [StarModule R (TemperleyLieb R δ 2)] (i : Fin (2 - 1)) (he : star (e δ i) = e δ i) :
     IsSelfAdjoint δ :=

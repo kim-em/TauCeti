@@ -13,56 +13,60 @@ import TauCeti.Algebra.Group.Units.Basic
 import TauCeti.Algebra.Polynomial.Laurent.Units
 import TauCeti.Algebra.TypeAHeckeAlgebra.Young.Murphy.Seminormal
 import TauCeti.Algebra.TypeAHeckeAlgebra.JucysMurphy.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jucys–Murphy elements on Murphy's Specht modules
 
-Let `S^p` be the Specht module of a partition `p` of `n`, the cell module of Murphy's cellular
-basis (`TauCeti.TypeAHeckeAlgebra.murphyCellularBasis`), free on the standard `p`-tableaux, and
-let `J_i` and `L_i` be the normalized and additive Jucys–Murphy elements of `H_n(q)`, with
-`J_i = 1 + (Q - 1) L_i` and `Q = q²`. For a standard `p`-tableau `t`, let `c_t(i)` be the content
-`column - row` of the cell of `t` holding the label `i`.
+Let $`S^p` be the Specht module of a partition $`p` of $`n`, the cell module of Murphy's cellular
+basis ({name}`TauCeti.TypeAHeckeAlgebra.murphyCellularBasis`), free on the standard $`p`-tableaux,
+and let $`J_i` and $`L_i` be the normalized and additive Jucys–Murphy elements of $`H_n(q)`, with
+$`J_i = 1 + (Q - 1) L_i` and $`Q = q^2`. For a standard $`p`-tableau $`t`, let $`c_t(i)` be the
+content $`\operatorname{column} - \operatorname{row}` of the cell of $`t` holding the label $`i`.
 
-This file computes the characteristic polynomials of `J_i` and `L_i` on `S^p` in its tableau
+This file computes the characteristic polynomials of $`J_i` and $`L_i` on $`S^p` in its tableau
 basis:
 
-`det(X - J_i | S^p) = ∏_t (X - Q^(c_t(i)))`, `det(X - L_i | S^p) = ∏_t (X - [c_t(i)]_Q)`,
+$`\det(X - J_i | S^p) = \prod_t (X - Q^{c_t(i)})`,
+$`\det(X - L_i | S^p) = \prod_t (X - [c_t(i)]_Q)`,
 
-the products running over the standard `p`-tableaux `t`. Both hold over every commutative
+the products running over the standard $`p`-tableaux $`t`. Both hold over every commutative
 ring and at every unit parameter,
-`Q = 1` included, where `[c]_1 = c`. In particular, over a field, the eigenvalues of `J_i` and
-`L_i` on `S^p`, counted with algebraic multiplicity, are the values of the contents of the label
-`i` in the standard `p`-tableaux, also at roots of unity and in positive characteristic, where
-these values may collide and `S^p` need not be simple. Murphy shows that the Jucys–Murphy
+$`Q = 1` included, where $`[c]_1 = c`. In particular, over a field, the eigenvalues of $`J_i` and
+$`L_i` on $`S^p`, counted with algebraic multiplicity, are the values of the contents of the label
+$`i` in the standard $`p`-tableaux, also at roots of unity and in positive characteristic, where
+these values may collide and $`S^p` need not be simple. Murphy shows that the Jucys–Murphy
 elements act triangularly on his basis with these values on the diagonal; the characteristic
 polynomials are computed here without that triangularity.
 
-The proof is a specialization argument, and no quantum integer is inverted at the target
-parameter. Over the fraction field of the Laurent polynomials `ℤ[v, v⁻¹]`, at the generic
-parameter `v`, the Specht module is isomorphic to the seminormal module
-(`TauCeti.TypeAHeckeAlgebra.exists_isUnit_mul_cellRep_murphyCellularBasis_eq`), on which the
-Jucys–Murphy elements act diagonally with these eigenvalues. The characteristic polynomials of
-the cell representations are therefore the stated products over `ℤ[v, v⁻¹]` itself, and they
-specialize along `v ↦ q` because the cell representations do
-(`TauCeti.TypeAHeckeAlgebra.cellRep_murphyCellularBasis_map`).
+The proof is a specialization argument, and no quantum integer is inverted at the target parameter.
+Over the fraction field of the Laurent polynomials $`\mathbb{Z}[v, v^{-1}]`, at the generic
+parameter $`v`, the Specht module is isomorphic to the seminormal module
+({name}`TauCeti.TypeAHeckeAlgebra.exists_isUnit_mul_cellRep_murphyCellularBasis_eq`), on which the
+Jucys–Murphy elements act diagonally with these eigenvalues. The characteristic polynomials of the
+cell representations are therefore the stated products over $`\mathbb{Z}[v, v^{-1}]` itself, and
+they specialize along $`v \mapsto q` because the cell representations do
+({name}`TauCeti.TypeAHeckeAlgebra.cellRep_murphyCellularBasis_map`).
 
 ## Main results
 
-* `TauCeti.TypeAHeckeAlgebra.charpoly_cellRep_murphyCellularBasis_jucysMurphy`: the
-  characteristic polynomial of `J_i` on `S^p`, over every commutative ring.
-* `TauCeti.TypeAHeckeAlgebra.charpoly_cellRep_murphyCellularBasis_additiveJucysMurphy`: the
-  characteristic polynomial of `L_i` on `S^p`, over every commutative ring.
-* `TauCeti.TypeAHeckeAlgebra.trace_cellRep_murphyCellularBasis_jucysMurphy` and
-  `TauCeti.TypeAHeckeAlgebra.trace_cellRep_murphyCellularBasis_additiveJucysMurphy`: the traces,
-  the sums of the content values.
+* {forward}`TauCeti.TypeAHeckeAlgebra.charpoly_cellRep_murphyCellularBasis_jucysMurphy`: the
+  characteristic polynomial of $`J_i` on $`S^p`, over every commutative ring.
+* {forward}`TauCeti.TypeAHeckeAlgebra.charpoly_cellRep_murphyCellularBasis_additiveJucysMurphy`: the
+  characteristic polynomial of $`L_i` on $`S^p`, over every commutative ring.
+* {forward}`TauCeti.TypeAHeckeAlgebra.trace_cellRep_murphyCellularBasis_jucysMurphy` and
+  {forward}`TauCeti.TypeAHeckeAlgebra.trace_cellRep_murphyCellularBasis_additiveJucysMurphy`: the
+  traces, the sums of the content values.
 
 ## References
 
-* G. E. Murphy, *The representations of Hecke algebras of type `A_n`*, J. Algebra 173 (1995),
+* G. E. Murphy, _The representations of Hecke algebras of type $`A_n`_, J. Algebra 173 (1995),
   97–121.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Chapter 3.
-* A. Mathas, *Seminormal forms and Gram determinants for cellular algebras*, J. Reine Angew. Math.
+* A. Mathas, _Seminormal forms and Gram determinants for cellular algebras_, J. Reine Angew. Math.
   619 (2008), 141–173.
 -/
 
@@ -82,8 +86,9 @@ variable {n : ℕ}
 
 section Generic
 
-/-- Over a field at which the `Q`-integers `[d]_Q`, `0 < d ≤ n`, are nonzero, the characteristic
-polynomial of an element on the Specht module `S^p` is that of its seminormal matrix. -/
+/-- Over a field at which the $`Q`-integers $`[d]_Q`, $`0 < d \le n`, are nonzero, the
+characteristic polynomial of an element on the Specht module $`S^p` is that of its seminormal
+matrix. -/
 private theorem charpoly_cellRep_murphyCellularBasis_eq_of_seminormal {K : Type*} [Field K]
     {q : Kˣ} (hn : ∀ d : ℕ, 0 < d → d ≤ n → additiveContent ((q : K) ^ 2) d ≠ 0)
     (p : (n.Partition)ᵒᵈ) (a : TypeAHeckeAlgebra K q n) :
@@ -93,9 +98,11 @@ private theorem charpoly_cellRep_murphyCellularBasis_eq_of_seminormal {K : Type*
   exact (Matrix.charpoly_eq_of_mul_eq_mul ((Matrix.isUnit_iff_isUnit_det P).mp hP).ne_zero
     (hPa a).symm).symm
 
-/-- **The generic characteristic polynomial.** Over `ℤ[v, v⁻¹]` at the generic parameter, if the
-seminormal matrix of `a` on the shape of `p` is diagonal with entries `d t` read in the fraction
-field, then the characteristic polynomial of `a` on `S^p` is `∏_t (X - d t)`. -/
+/-- *The generic characteristic polynomial.* Over $`\mathbb{Z}[v, v^{-1}]` at the generic parameter,
+if the seminormal matrix of {lean}`a` on the shape of {lean}`p` is diagonal with entries $`d(t)`
+read in the fraction field, then the characteristic polynomial of {lean}`a` on $`S^p` is
+$`\prod_t (X - d(t))`.
+-/
 private theorem charpoly_cellRep_murphyCellularBasis_generic (p : (n.Partition)ᵒᵈ)
     (a : TypeAHeckeAlgebra (LaurentPolynomial ℤ) (genericUnit ℤ) n)
     (d : StandardYoungTableau (ofPartition (ofDual p)) → LaurentPolynomial ℤ)
@@ -113,10 +120,10 @@ private theorem charpoly_cellRep_murphyCellularBasis_generic (p : (n.Partition)�
     Matrix.charpoly_diagonal, Polynomial.map_prod]
   simp only [Polynomial.map_sub, map_X, map_C]
 
-/-- **Specialization of the generic characteristic polynomial.** Let `a` be a generic element over
-`ℤ[v, v⁻¹]` whose seminormal matrix on the shape of `p` is diagonal with entries `d t`, and let
-`b ∈ H_n(q)` be its image along every specialization `v ↦ q`. Then the characteristic polynomial
-of `b` on `S^p` is `∏_t (X - d t (q))`. -/
+/-- *Specialization of the generic characteristic polynomial.* Let {lean}`a` be a generic element
+over $`\mathbb{Z}[v, v^{-1}]` whose seminormal matrix on the shape of {lean}`p` is diagonal with
+entries $`d(t)`, and let $`b \in H_n(q)` be its image along every specialization $`v \mapsto q`.
+Then the characteristic polynomial of {lean}`b` on $`S^p` is $`\prod_t (X - d t (q))`. -/
 private theorem charpoly_cellRep_murphyCellularBasis_of_generic {R : Type*} [CommRing R]
     (q : Rˣ) (p : (n.Partition)ᵒᵈ) (a : TypeAHeckeAlgebra (LaurentPolynomial ℤ) (genericUnit ℤ) n)
     (b : TypeAHeckeAlgebra R q n)
@@ -139,17 +146,18 @@ end Generic
 
 /-! ### The normalized Jucys–Murphy elements -/
 
-/-- The multiplicative content `v^(2c)` of the label `i` in a standard tableau, as a Laurent
+/-- The multiplicative content $`v^{2c}` of the label {lean}`i` in a standard tableau, as a Laurent
 polynomial. -/
 private noncomputable abbrev genericContent {μ : n.Partition} (i : Fin n)
     (t : StandardYoungTableau (ofPartition μ)) : LaurentPolynomial ℤ :=
   ((genericUnit ℤ ^ (2 * YoungTableau.labelContent t.toTableau
     (Fin.cast (card_ofPartition μ).symm i)) : (LaurentPolynomial ℤ)ˣ) : LaurentPolynomial ℤ)
 
-/-- **The eigenvalues of `J_i` on the Specht modules.** Over every commutative ring and at every
-unit parameter `q`, with `Q = q²`, the characteristic polynomial of the normalized Jucys–Murphy
-element `J_i` on the Specht module `S^p`, in its basis of standard `p`-tableaux, is
-`∏_t (X - Q^(c_t(i)))`, where `c_t(i)` is the content of the cell of `t` holding the label `i`. -/
+/-- *The eigenvalues of $`J_i` on the Specht modules.* Over every commutative ring and at every unit
+parameter {lean}`q`, with $`Q = q^2`, the characteristic polynomial of the normalized Jucys–Murphy
+element $`J_i` on the Specht module $`S^p`, in its basis of standard {lean}`p`-tableaux, is
+$`\prod_t (X - Q^{c_t(i)})`, where $`c_t(i)` is the content of the cell of $`t` holding the label
+{lean}`i`. -/
 theorem charpoly_cellRep_murphyCellularBasis_jucysMurphy {R : Type*} [CommRing R] (q : Rˣ)
     (p : (n.Partition)ᵒᵈ) (i : Fin n) :
     ((murphyCellularBasis q n).cellRep p (jucysMurphy q i)).charpoly =
@@ -166,9 +174,9 @@ theorem charpoly_cellRep_murphyCellularBasis_jucysMurphy {R : Type*} [CommRing R
   funext t
   rw [genericContent, Units.map_val_zpow (laurentEval_genericUnit q)]
 
-/-- **The trace of `J_i` on the Specht modules.** Over every commutative ring and at every unit
-parameter, the trace of `J_i` on `S^p` is the sum of `Q^(c_t(i))` over the standard
-`p`-tableaux `t`. -/
+/-- *The trace of $`J_i` on the Specht modules.* Over every commutative ring and at every unit
+parameter, the trace of $`J_i` on $`S^p` is the sum of $`Q^{c_t(i)}` over the standard
+{lean}`p`-tableaux $`t`. -/
 theorem trace_cellRep_murphyCellularBasis_jucysMurphy {R : Type*} [CommRing R] (q : Rˣ)
     (p : (n.Partition)ᵒᵈ) (i : Fin n) :
     ((murphyCellularBasis q n).cellRep p (jucysMurphy q i)).trace =
@@ -179,11 +187,12 @@ theorem trace_cellRep_murphyCellularBasis_jucysMurphy {R : Type*} [CommRing R] (
 
 /-! ### The additive Jucys–Murphy elements -/
 
-/-- **The eigenvalues of `L_i` on the Specht modules.** Over every commutative ring and at every
-unit parameter `q`, with `Q = q²`, `Q = 1` included, the characteristic polynomial of the additive
-Jucys–Murphy element `L_i` on the Specht module `S^p`, in its basis of standard `p`-tableaux, is
-`∏_t (X - [c_t(i)]_Q)`, where `c_t(i)` is the content of the cell of `t` holding the label `i` and
-`[c]_Q` is the additive content `TauCeti.TypeAHeckeAlgebra.unitAdditiveContent`. -/
+/-- *The eigenvalues of $`L_i` on the Specht modules.* Over every commutative ring and at every unit
+parameter {lean}`q`, with $`Q = q^2`, $`Q = 1` included, the characteristic polynomial of the
+additive Jucys–Murphy element $`L_i` on the Specht module $`S^p`, in its basis of standard
+{lean}`p`-tableaux, is $`\prod_t (X - [c_t(i)]_Q)`, where $`c_t(i)` is the content of the cell of
+$`t` holding the label {lean}`i` and $`[c]_Q` is the additive content
+{name}`TauCeti.TypeAHeckeAlgebra.unitAdditiveContent`. -/
 theorem charpoly_cellRep_murphyCellularBasis_additiveJucysMurphy {R : Type*} [CommRing R] (q : Rˣ)
     (p : (n.Partition)ᵒᵈ) (i : Fin n) :
     ((murphyCellularBasis q n).cellRep p (additiveJucysMurphy q i)).charpoly =
@@ -205,9 +214,9 @@ theorem charpoly_cellRep_murphyCellularBasis_additiveJucysMurphy {R : Type*} [Co
   rw [map_unitAdditiveContent_of_eq (v := q ^ 2) (by
     simp only [Units.val_pow_eq_pow_val, map_pow, laurentEval_genericUnit])]
 
-/-- **The trace of `L_i` on the Specht modules.** Over every commutative ring and at every unit
-parameter, the trace of `L_i` on `S^p` is the sum of `[c_t(i)]_Q` over the standard `p`-tableaux. At
-`Q = 1` this is the sum of the contents `c_t(i)`. -/
+/-- *The trace of $`L_i` on the Specht modules.* Over every commutative ring and at every unit
+parameter, the trace of $`L_i` on $`S^p` is the sum of $`[c_t(i)]_Q` over the standard
+{lean}`p`-tableaux. At $`Q = 1` this is the sum of the contents $`c_t(i)`. -/
 theorem trace_cellRep_murphyCellularBasis_additiveJucysMurphy {R : Type*} [CommRing R] (q : Rˣ)
     (p : (n.Partition)ᵒᵈ) (i : Fin n) :
     ((murphyCellularBasis q n).cellRep p (additiveJucysMurphy q i)).trace =

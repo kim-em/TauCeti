@@ -9,27 +9,29 @@ public import TauCeti.Algebra.TypeAHeckeAlgebra.Seminormal.PathBranching
 public import TauCeti.RingTheory.Idempotents.BalancedExtension
 public import TauCeti.RingTheory.Idempotents.Module
 
+set_option doc.verso true
+
 /-!
 # Induction of seminormal path ideals
 
-Inducing the simple left ideal `H_n e_t` along the last-strand inclusion gives
-`H_(n+1) strandIncl(e_t)`. The branching identity for path idempotents splits this
-ideal as the product of the simple ideals `H_(n+1) e_u` whose first `n` joint additive
-contents agree with those of `t`. The tensor product is the balanced extension of
+Inducing the simple left ideal $`H_n e_t` along the last-strand inclusion gives
+$`H_{n+1} \operatorname{strandIncl}(e_t)`. The branching identity for path idempotents splits this
+ideal as the product of the simple ideals $`H_{n+1} e_u` whose first $`n` joint additive
+contents agree with those of $`t`. The tensor product is the balanced extension of
 scalars, so the equivalence is an equivalence of modules over the larger Hecke algebra.
 
-The forward map on pure tensors is `b ⊗ x ↦ (b strandIncl(x) e_u)_u`.
-The inverse adds the ideal components and tensors their sum with the generator `e_t`.
+The forward map on pure tensors is $`b \otimes x \mapsto (b \operatorname{strandIncl}(x) e_u)_u`.
+The inverse adds the ideal components and tensors their sum with the generator $`e_t`.
 Each summand has the existing standard-tableau basis of its endpoint shape, and distinct
 successors have distinct endpoint shapes. The induction equivalence assumes the
 quantum-integer criterion at the larger level, including the group-algebra fibre
-`q² = 1`; it does not extend to singular fibres by division.
+$`q^2 = 1`; it does not extend to singular fibres by division.
 
 ## References
 
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Chapter 3, for one-box induction.
-* A. Mathas, *Seminormal forms and Gram determinants for cellular algebras*,
+* A. Mathas, _Seminormal forms and Gram determinants for cellular algebras_,
   J. Reine Angew. Math. 619 (2008), 141–173, Section 3, for the path idempotents.
 -/
 

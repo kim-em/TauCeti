@@ -10,20 +10,22 @@ public import Mathlib.FieldTheory.Minpoly.Basic
 import TauCeti.FieldTheory.Kummer.Cyclic
 import TauCeti.FieldTheory.IntermediateField.Adjoin.Defs
 
+set_option doc.verso true
+
 /-!
 # The matrix corner selected by a radical
 
-Let `n` be positive, `ζ` a primitive `n`-th root of unity in the base field `F`, and
-`a, b : F` nonzero. For a specified root `α ^ n = algebraMap F E a` in an arbitrary
-field extension `E`, the degree `d` of its minimal polynomial over `F` divides `n`.
-The scalar `c : F` satisfying `α ^ d = algebraMap F E c` defines the smaller symbol
-algebra. The degree `n` symbol algebra is equivalent to `n / d` by `n / d` matrices over it.
-The equivalence has the prescribed diagonal and forward-shift generator images, including
-when `d = 1` or `n / d = 1`.
+Let $`n` be positive, $`\zeta` a primitive $`n`-th root of unity in the base field $`F`, and
+$`a, b : F` nonzero. For a specified root $`\alpha^n = \operatorname{algebraMap}(F, E, a)` in an
+arbitrary field extension $`E`, the degree $`d` of its minimal polynomial over $`F` divides $`n`.
+The scalar $`c : F` satisfying $`\alpha^d = \operatorname{algebraMap}(F, E, c)` defines the smaller
+symbol algebra. The degree $`n` symbol algebra is equivalent to $`n / d` by $`n / d` matrices over
+it. The equivalence has the prescribed diagonal and forward-shift generator images, including when
+$`d = 1` or $`n / d = 1`.
 
 ## References
 
-* C. A. Weibel, *The K-book*, III.6.9 and Remark 6.10.4.
+* C. A. Weibel, _The K-book_, III.6.9 and Remark 6.10.4.
 -/
 
 public section
@@ -35,10 +37,10 @@ namespace TauCeti
 variable {F E : Type*} [Field F] [Field E] [Algebra F E]
   {n : ℕ} [NeZero n] {ζ a b : F} {α : E}
 
-/-- The matrix corner selected by the specified radical `α`. The corner degree is its
-minimal-polynomial degree, and its first parameter is the scalar represented by `α ^ d`.
+/-- The matrix corner selected by the specified radical {lean}`α`. The corner degree is its
+minimal-polynomial degree, and its first parameter is the scalar represented by $`\alpha^d`.
 The two generator equations fix the equivalence and the direction of the forward shift.
-No irreducibility assumption on `X ^ n - C a` is required. -/
+No irreducibility assumption on $`X^n - C a` is required. -/
 theorem symbolAlgebra_matrix_corner (hζ : IsPrimitiveRoot ζ n)
     (hα : α ^ n = algebraMap F E a) (ha : a ≠ 0) (hb : b ≠ 0) :
     let d := (minpoly F α).natDegree

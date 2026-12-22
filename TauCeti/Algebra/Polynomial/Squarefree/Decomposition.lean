@@ -24,14 +24,15 @@ decomposition $`f = lc(f) \prod_{1 \le i \le \deg f} g_i^i`, with $`g_1, g_2, \l
 squarefree and pairwise coprime, and $`g_i = 1` for $`i = 0` and for $`i > \deg f`. For $`f \ne 0`
 these properties determine the family: if $`f = c \prod_{1 \le i \le m} h_i^i` with $`c \ne 0` and
 $`h_1, \ldots, h_m` monic, squarefree and pairwise coprime, then $`g_i = h_i` for $`1 \le i \le m`
-and $`g_i = 1` for $`i > m`. For $`f = 0` every $`g_i` is $`1` by convention. The product `∏ gᵢ` is
-the radical of $`f`. When $`f \ne 0` and either $`F` has characteristic zero or $`\deg f` is less
-than the characteristic of $`F`, the squarefree factors are the output of Yun's algorithm, which
-computes them from $`f` by gcds with the derivative alone.
+and $`g_i = 1` for $`i > m`. For $`f = 0` every $`g_i` is $`1` by convention. The product
+$`\prod_i g_i` is the radical of $`f`. When $`f \ne 0` and either $`F` has characteristic zero or
+$`\deg f` is less than the characteristic of $`F`, the squarefree factors are the output of Yun's
+algorithm, which computes them from $`f` by gcds with the derivative alone.
 
 ## Main definitions
 
-* `Polynomial.squarefreeFactor f i`: the $`i`-th squarefree factor of $`f`.
+* {forward}`Polynomial.squarefreeFactor` applied to $`f` and $`i`: the $`i`-th squarefree factor of
+  $`f`.
 
 ## Main results
 
@@ -199,7 +200,7 @@ variable (hc : c ≠ 0) (hmonic : ∀ i ∈ Finset.Icc 1 m, (g i).Monic)
     (hf : C c * ∏ i ∈ Finset.Icc 1 m, g i ^ i = f)
 include hc hmonic hsq hcop hf
 
-/-- A normalized factor of $`g_j` has multiplicity exactly {lean}`j` in `f = c ∏ gᵢⁱ`. -/
+/-- A normalized factor of $`g_j` has multiplicity exactly {lean}`j` in $`f = c \prod_i g_i^i`. -/
 private theorem count_normalizedFactors_eq_of_mem {p : F[X]} {j : ℕ}
     (hj : j ∈ Finset.Icc 1 m) (hp : p ∈ normalizedFactors (g j)) :
     (normalizedFactors f).count p = j := by
@@ -216,7 +217,7 @@ private theorem count_normalizedFactors_eq_of_mem {p : F[X]} {j : ℕ}
   · exact fun hj' ↦ absurd hj hj'
 
 omit hsq hcop in
-/-- Every normalized factor of `f = c ∏ gᵢⁱ` is a normalized factor of some $`g_j`. -/
+/-- Every normalized factor of $`f = c \prod_i g_i^i` is a normalized factor of some $`g_j`. -/
 private theorem exists_mem_normalizedFactors_of_mem {p : F[X]} (hp : p ∈ normalizedFactors f) :
     ∃ j ∈ Finset.Icc 1 m, p ∈ normalizedFactors (g j) := by
   rw [← hf, normalizedFactors_C_mul_prod_pow hc fun i hi ↦ (hmonic i hi).ne_zero,

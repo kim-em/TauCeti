@@ -15,21 +15,25 @@ public import TauCeti.Algebra.Lie.Graded.PositiveDegreeHom
 
 import TauCeti.Algebra.DirectSum.Internal
 import TauCeti.Algebra.Lie.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive subalgebras of based quantum tori and their strictly positive Lie algebras
 
-For a submonoid `P` of exponents, `TauCeti.QuantumTorus.positiveSubalgebra` is the `R`-span of the
-monomials `z^p`, `p ∈ P`, in `TauCeti.QuantumTorus R L u Λ`; form-preserving lattice maps sending
-`P` into `P'` and coefficient ring maps restrict to it. For positive degree data `(L, P, δ)`, it
-carries the degree filtration `TauCeti.QuantumTorus.positiveFiltration` by two-sided ideals. Its
-order-one part `TauCeti.QuantumTorus.strictlyPositiveSubmodule` is an `L`-graded `R`-Lie algebra
-under the commutator, acting by filtration-raising derivations; coefficient maps restrict to graded
-Lie homomorphisms (`TauCeti.QuantumTorus.mapStrictlyPositiveLieHom`).
+For a submonoid $`P` of exponents, {forward}`TauCeti.QuantumTorus.positiveSubalgebra` is the
+$`R`-span of the monomials $`z^p`, $`p \in P`, in $`\operatorname{QuantumTorus}(R, L, u, \Lambda)`;
+form-preserving lattice maps sending $`P` into $`P'` and coefficient ring maps restrict to it. For
+positive degree data $`(L, P, \delta)`, it carries the degree filtration
+{forward}`TauCeti.QuantumTorus.positiveFiltration` by two-sided ideals. Its order-one part
+{forward}`TauCeti.QuantumTorus.strictlyPositiveSubmodule` is an $`L`-graded $`R`-Lie algebra under
+the commutator, acting by filtration-raising derivations; coefficient maps restrict to graded Lie
+homomorphisms ({forward}`TauCeti.QuantumTorus.mapStrictlyPositiveLieHom`).
 
 ## References
 
-* T. Mandel, *Scattering diagrams, theta functions, and refined tropical curve counts*,
+* T. Mandel, _Scattering diagrams, theta functions, and refined tropical curve counts_,
   Example 2.1(iii), for the positive subalgebra and its degree filtration.
 -/
 
@@ -44,8 +48,8 @@ section PositiveSubalgebra
 variable {R L : Type*} [CommSemiring R] [AddCommGroup L]
   (P : AddSubmonoid L) (u : Rˣ) (Λ : LinearMap.BilinForm ℤ L)
 
-/-- The positive subalgebra of `QuantumTorus R L u Λ`, spanned by normalized monomials whose
-exponents belong to the submonoid `P`. -/
+/-- The positive subalgebra of {lean}`QuantumTorus R L u Λ`, spanned by normalized monomials whose
+exponents belong to the submonoid {lean}`P`. -/
 noncomputable def positiveSubalgebra : Subalgebra R (QuantumTorus R L u Λ) where
   carrier := {x | ∀ a ∈ ((basis u Λ).repr x).support, a ∈ P}
   mul_mem' {x y} hx hy c hc := by
@@ -70,13 +74,13 @@ noncomputable def positiveSubalgebra : Subalgebra R (QuantumTorus R L u Λ) wher
 
 variable {P u Λ}
 
-/-- Membership in the positive subalgebra is support containment in `P`. -/
+/-- Membership in the positive subalgebra is support containment in {lean}`P`. -/
 @[simp]
 theorem mem_positiveSubalgebra_iff (x : QuantumTorus R L u Λ) :
     x ∈ positiveSubalgebra P u Λ ↔ ∀ a ∈ ((basis u Λ).repr x).support, a ∈ P :=
   Iff.rfl
 
-/-- The positive subalgebra is the `R`-span of the monomials with exponents in `P`. -/
+/-- The positive subalgebra is the {lean}`R`-span of the monomials with exponents in {lean}`P`. -/
 theorem positiveSubalgebra_toSubmodule_eq_span :
     (positiveSubalgebra P u Λ).toSubmodule = Submodule.span R (monomial u Λ '' (P : Set L)) := by
   have hb : (monomial u Λ : L → QuantumTorus R L u Λ) = basis u Λ :=
@@ -85,7 +89,7 @@ theorem positiveSubalgebra_toSubmodule_eq_span :
   rw [hb, Module.Basis.mem_span_image, Subalgebra.mem_toSubmodule, mem_positiveSubalgebra_iff]
   rfl
 
-/-- A normalized monomial with exponent in `P` belongs to `positiveSubalgebra P u Λ`. -/
+/-- A normalized monomial with exponent in {lean}`P` belongs to {lean}`positiveSubalgebra P u Λ`. -/
 theorem monomial_mem_positiveSubalgebra {a : L} (ha : a ∈ P) :
     monomial u Λ a ∈ positiveSubalgebra P u Λ := by
   rw [← Subalgebra.mem_toSubmodule, positiveSubalgebra_toSubmodule_eq_span]
@@ -115,22 +119,22 @@ private theorem sum_attach_positiveMonomial (x : positiveSubalgebra P u Λ) :
   rw [Finsupp.linearCombination_apply, Finsupp.sum] at hlin
   exact hlin
 
-/-- The positive monomial `z^0` is the unit. -/
+/-- The positive monomial $`z^0` is the unit. -/
 @[simp]
 theorem positiveMonomial_zero :
     positiveMonomial P u Λ 0 P.zero_mem = 1 :=
   Subtype.ext monomial_zero
 
 /-- Positive monomials multiply as in the quantum torus:
-`z^a * z^b = u ^ Λ(a, b) • z^(a + b)`. -/
+$`z^a \cdot z^b = u^{\Lambda}(a, b) \cdot z^{a + b}`. -/
 @[simp]
 theorem positiveMonomial_mul_positiveMonomial {a b : L} (ha : a ∈ P) (hb : b ∈ P) :
     positiveMonomial P u Λ a ha * positiveMonomial P u Λ b hb =
       ((u ^ (Λ a b) : Rˣ) : R) • positiveMonomial P u Λ (a + b) (P.add_mem ha hb) :=
   Subtype.ext (monomial_mul_monomial a b)
 
-/-- For an alternating form, `Λ(a, a) = 0`, so the twist factor `u ^ Λ(a, a)` is `1` and powers
-of a positive monomial are positive monomials: `(z^a) ^ n = z^(n • a)`. -/
+/-- For an alternating form, $`\Lambda(a, a) = 0`, so the twist factor $`u^{\Lambda}(a, a)` is $`1`
+and powers of a positive monomial are positive monomials: $`(z^a)^n = z^{n \cdot a}`. -/
 @[simp]
 theorem positiveMonomial_pow (hΛ : Λ.IsAlt) {a : L} (ha : a ∈ P) (n : ℕ) :
     positiveMonomial P u Λ a ha ^ n =
@@ -190,8 +194,8 @@ private def positiveFiltrationIdeal (k : ℕ) : Ideal (positiveSubalgebra d.mono
     simpa using le_degree_of_mem_support_mul d u Λ (fun p hp ↦ d.degree_nonneg (c.property p hp))
       hx ha
 
-/-- The degree filtration on `positiveSubalgebra d.monoid u Λ`, where filtration order `k`
-requires every supported exponent to have `δ(a) ≥ k`. -/
+/-- The degree filtration on {lean}`positiveSubalgebra d.monoid u Λ`, where filtration order $`k`
+requires every supported exponent to have $`\delta(a) \ge k`. -/
 noncomputable def positiveFiltration : AlgFiltration (positiveSubalgebra d.monoid u Λ) where
   ideal := positiveFiltrationIdeal d u Λ
   isTwoSided k := ⟨fun {x} y hx a ha ↦ by
@@ -206,14 +210,14 @@ noncomputable def positiveFiltration : AlgFiltration (positiveSubalgebra d.monoi
 
 variable {d u Λ}
 
-/-- Membership in the order-`k` ideal of `positiveFiltration d u Λ`. -/
+/-- Membership in the order-{lean}`k` ideal of {lean}`positiveFiltration d u Λ`. -/
 @[simp]
 theorem mem_positiveFiltration_ideal_iff (k : ℕ) (x : positiveSubalgebra d.monoid u Λ) :
     x ∈ (positiveFiltration d u Λ).ideal k ↔
       ∀ a ∈ ((basis u Λ).repr x.val).support, (k : ℤ) ≤ d.degree a :=
   Iff.rfl
 
-/-- A nonzero monomial belongs to the order-`k` ideal iff its degree is at least `k`. -/
+/-- A nonzero monomial belongs to the order-{lean}`k` ideal iff its degree is at least {lean}`k`. -/
 theorem positiveMonomial_mem_positiveFiltration_ideal_iff (k : ℕ) {a : L} (ha : a ∈ d.monoid) :
     positiveMonomial d.monoid u Λ a ha ∈ (positiveFiltration d u Λ).ideal k ↔
       (k : ℤ) ≤ d.degree a ∨ (1 : R) = 0 := by
@@ -222,8 +226,8 @@ theorem positiveMonomial_mem_positiveFiltration_ideal_iff (k : ℕ) {a : L} (ha 
   · simp [h1]
   · simp [Finsupp.support_single, h1]
 
-/-- Any scalar multiple of a positive monomial of degree at least `k` lies in the order-`k`
-ideal. -/
+/-- Any scalar multiple of a positive monomial of degree at least {lean}`k` lies in the
+order-{lean}`k` ideal. -/
 theorem smul_positiveMonomial_mem_positiveFiltration_ideal {k : ℕ} (r : R) {a : L}
     (ha : a ∈ d.monoid) (hdeg : (k : ℤ) ≤ d.degree a) :
     r • positiveMonomial d.monoid u Λ a ha ∈ (positiveFiltration d u Λ).ideal k := by
@@ -244,8 +248,8 @@ variable (u : Rˣ) {Λ : LinearMap.BilinForm ℤ L} {Λ' : LinearMap.BilinForm �
   {Λ'' : LinearMap.BilinForm ℤ L''} {P : AddSubmonoid L} {P' : AddSubmonoid L'}
   {P'' : AddSubmonoid L''}
 
-/-- A form-preserving lattice map sending `P` into `P'` preserves membership in the positive
-subalgebra. -/
+/-- A form-preserving lattice map sending {lean}`P` into {lean}`P'` preserves membership in the
+positive subalgebra. -/
 theorem mapLattice_mem_positiveSubalgebra {f : L →+ L'} (hP : Set.MapsTo f P P')
     (hΛ : ∀ a b, Λ' (f a) (f b) = Λ a b) {x : QuantumTorus R L u Λ}
     (hx : x ∈ positiveSubalgebra P u Λ) :
@@ -258,22 +262,22 @@ theorem mapLattice_mem_positiveSubalgebra {f : L →+ L'} (hP : Set.MapsTo f P P
   rw [mapLattice_monomial]
   exact Submodule.subset_span ⟨f a, hP ha, rfl⟩
 
-/-- Restrict a form-preserving lattice map sending `P` into `P'` to an algebra homomorphism of
-positive subalgebras. -/
+/-- Restrict a form-preserving lattice map sending {lean}`P` into {lean}`P'` to an algebra
+homomorphism of positive subalgebras. -/
 noncomputable def mapPositiveLattice (f : L →+ L') (hP : Set.MapsTo f P P')
     (hΛ : ∀ a b, Λ' (f a) (f b) = Λ a b) :
     positiveSubalgebra P u Λ →ₐ[R] positiveSubalgebra P' u Λ' :=
   ((mapLattice u f hΛ).comp (positiveSubalgebra P u Λ).val).codRestrict _
     (fun x ↦ mapLattice_mem_positiveSubalgebra u hP hΛ x.property)
 
-/-- The restricted lattice map acts as `mapLattice` on the underlying elements. -/
+/-- The restricted lattice map acts as {name}`mapLattice` on the underlying elements. -/
 @[simp]
 theorem coe_mapPositiveLattice (f : L →+ L') (hP : Set.MapsTo f P P')
     (hΛ : ∀ a b, Λ' (f a) (f b) = Λ a b) (x : positiveSubalgebra P u Λ) :
     (mapPositiveLattice u f hP hΛ x : QuantumTorus R L' u Λ') = mapLattice u f hΛ x.val :=
   (rfl)
 
-/-- The restricted lattice map sends the positive monomial `z^a` to `z^(f a)`. -/
+/-- The restricted lattice map sends the positive monomial $`z^a` to $`z^{f a}`. -/
 @[simp]
 theorem mapPositiveLattice_positiveMonomial (f : L →+ L') (hP : Set.MapsTo f P P')
     (hΛ : ∀ a b, Λ' (f a) (f b) = Λ a b) (a : L) (ha : a ∈ P) :
@@ -304,8 +308,8 @@ theorem mapPositiveLattice_comp (g : L' →+ L'') (hP' : Set.MapsTo g P' P'')
 
 variable {d : PositiveDegrees L} {e : PositiveDegrees L'}
 
-/-- The cutoff modulus of a `PositiveDegreeMap` controls the degree filtration under
-`mapPositiveLattice`. -/
+/-- The cutoff modulus of a {name}`PositiveDegreeMap` controls the degree filtration under
+{name}`mapPositiveLattice`. -/
 theorem positiveFiltration_ideal_le_comap_mapPositiveLattice (T : PositiveDegreeMap d e)
     (hΛ : ∀ a b, Λ' (T a) (T b) = Λ a b) (k : ℕ) :
     (positiveFiltration d u Λ).ideal (T.modulus k + 1) ≤
@@ -338,14 +342,14 @@ noncomputable def mapPositiveRingHom (φ : R →+* S) (hφ : φ (u : R) = u') :
   ((mapRingHom Λ φ hφ).comp (positiveSubalgebra P u Λ).val.toRingHom).codRestrict _
     (fun x ↦ mapRingHom_mem_positiveSubalgebra Λ φ hφ x.property)
 
-/-- The restricted coefficient map acts as `mapRingHom` on the underlying elements. -/
+/-- The restricted coefficient map acts as {name}`mapRingHom` on the underlying elements. -/
 @[simp]
 theorem coe_mapPositiveRingHom (φ : R →+* S) (hφ : φ (u : R) = u')
     (x : positiveSubalgebra P u Λ) :
     (mapPositiveRingHom Λ φ hφ x : QuantumTorus S L u' Λ) = mapRingHom Λ φ hφ x.val :=
   (rfl)
 
-/-- The restricted coefficient map applies `φ` to scalars. -/
+/-- The restricted coefficient map applies {lean}`φ` to scalars. -/
 @[simp]
 theorem mapPositiveRingHom_algebraMap (φ : R →+* S) (hφ : φ (u : R) = u') (r : R) :
     mapPositiveRingHom Λ φ hφ (algebraMap R (positiveSubalgebra P u Λ) r) =
@@ -359,7 +363,7 @@ theorem mapPositiveRingHom_positiveMonomial (φ : R →+* S) (hφ : φ (u : R) =
     mapPositiveRingHom Λ φ hφ (positiveMonomial P u Λ a ha) = positiveMonomial P u' Λ a ha :=
   Subtype.ext (mapRingHom_monomial Λ φ hφ a)
 
-/-- Coefficient maps are `φ`-semilinear on the positive subalgebra. -/
+/-- Coefficient maps are {lean}`φ`-semilinear on the positive subalgebra. -/
 theorem mapPositiveRingHom_smul (φ : R →+* S) (hφ : φ (u : R) = u') (r : R)
     (x : positiveSubalgebra P u Λ) :
     mapPositiveRingHom Λ φ hφ (r • x) = φ r • mapPositiveRingHom Λ φ hφ x := by
@@ -395,9 +399,10 @@ section StrictlyPositiveLie
 variable {R L : Type*} [CommRing R] [AddCommGroup L]
   (d : PositiveDegrees L) (u : Rˣ) (Λ : LinearMap.BilinForm ℤ L)
 
-/-- The `R`-submodule of strictly positive elements in `positiveSubalgebra d.monoid u Λ`: the
-order-one part of the degree filtration, consisting of linear combinations of monomials `z^p` with
-`p ∈ P \ {0}`. Equipped with the commutator bracket, it forms a graded `R`-Lie algebra. -/
+/-- The {lean}`R`-submodule of strictly positive elements in
+{lean}`positiveSubalgebra d.monoid u Λ`: the order-one part of the degree filtration, consisting of
+linear combinations of monomials $`z^p` with $`p \in P \setminus \{0\}`. Equipped with the
+commutator bracket, it forms a graded {lean}`R`-Lie algebra. -/
 noncomputable def strictlyPositiveSubmodule : Submodule R (positiveSubalgebra d.monoid u Λ) :=
   (positiveFiltration d u Λ).toSubmodule R 1
 
@@ -427,8 +432,8 @@ theorem mul_sub_mul_mem_strictlyPositiveSubmodule {x y : positiveSubalgebra d.mo
     x * y - y * x ∈ strictlyPositiveSubmodule d u Λ :=
   sub_mem (Ideal.mul_mem_right _ _ hx) (Ideal.mul_mem_left _ _ hx)
 
-/-- The commutator bracket `⁅x, y⁆ = x * y - y * x` makes `strictlyPositiveSubmodule d u Λ` a Lie
-ring. -/
+/-- The commutator bracket $`[x, y] = x y - y x` makes {lean}`strictlyPositiveSubmodule d u Λ` a
+Lie ring. -/
 noncomputable instance instLieRingStrictlyPositive :
     LieRing (strictlyPositiveSubmodule d u Λ) where
   bracket x y := ⟨x.val * y.val - y.val * x.val,
@@ -439,13 +444,13 @@ noncomputable instance instLieRingStrictlyPositive :
   leibniz_lie x y z := Subtype.ext <| by
     simp only [Submodule.coe_add, mul_sub, sub_mul, mul_assoc]; abel
 
-/-- The bracket on `strictlyPositiveSubmodule d u Λ` is the associative commutator. -/
+/-- The bracket on {lean}`strictlyPositiveSubmodule d u Λ` is the associative commutator. -/
 theorem val_lie_strictlyPositiveSubmodule (x y : strictlyPositiveSubmodule d u Λ) :
     ((⁅x, y⁆ : strictlyPositiveSubmodule d u Λ).val) = x.val * y.val - y.val * x.val :=
   (rfl)
 
-/-- The commutator bracket on `strictlyPositiveSubmodule d u Λ` is `R`-bilinear, making it an
-`R`-Lie algebra. -/
+/-- The commutator bracket on {lean}`strictlyPositiveSubmodule d u Λ` is {lean}`R`-bilinear, making
+it an {lean}`R`-Lie algebra. -/
 noncomputable instance instLieAlgebraStrictlyPositive :
     LieAlgebra R (strictlyPositiveSubmodule d u Λ) where
   lie_smul r x y := by
@@ -459,7 +464,7 @@ private theorem ne_zero_of_mem_support (x : strictlyPositiveSubmodule d u Λ) {a
     (ha : a ∈ ((basis u Λ).repr x.val.val).support) : a ≠ 0 :=
   (mem_strictlyPositiveSubmodule_iff x.val).mp x.property a ha
 
-/-- A nonzero-degree positive monomial as an element of `strictlyPositiveSubmodule`. -/
+/-- A nonzero-degree positive monomial as an element of {name}`strictlyPositiveSubmodule`. -/
 noncomputable def positiveLieMonomial (d : PositiveDegrees L) (u : Rˣ)
     (Λ : LinearMap.BilinForm ℤ L) (n : L) (hn : n ∈ d.monoid) (hn0 : n ≠ 0) :
     strictlyPositiveSubmodule d u Λ :=
@@ -490,7 +495,8 @@ theorem lie_positiveLieMonomial_positiveLieMonomial (hΛ : Λ.IsAlt) {n n' : L}
 
 variable (d u Λ)
 
-/-- The `L`-grading on `strictlyPositiveSubmodule d u Λ`, induced from `QuantumTorus.grade`. -/
+/-- The {lean}`L`-grading on {lean}`strictlyPositiveSubmodule d u Λ`, induced from
+{name}`QuantumTorus.grade`. -/
 noncomputable def strictlyPositiveGrading (n : L) :
     Submodule R (strictlyPositiveSubmodule d u Λ) :=
   (grade R L u Λ n).comap
@@ -505,14 +511,15 @@ theorem mem_strictlyPositiveGrading_iff (n : L) (x : strictlyPositiveSubmodule d
     x ∈ strictlyPositiveGrading d u Λ n ↔ (x.val.val : QuantumTorus R L u Λ) ∈ grade R L u Λ n :=
   Iff.rfl
 
-/-- The positive Lie monomial `z^n` is homogeneous of degree `n`. -/
+/-- The positive Lie monomial $`z^n` is homogeneous of degree {lean}`n`. -/
 theorem positiveLieMonomial_mem_strictlyPositiveGrading {n : L} (hn : n ∈ d.monoid)
     (hn0 : n ≠ 0) :
     positiveLieMonomial d u Λ n hn hn0 ∈ strictlyPositiveGrading d u Λ n :=
   monomial_mem_grade n
 
-/-- At an allowed nonzero degree `n`, the graded piece of `strictlyPositiveSubmodule d u Λ` is the
-`R`-span of the positive Lie monomial `z^n`. -/
+/-- At an allowed nonzero degree {lean}`n`, the graded piece of
+{lean}`strictlyPositiveSubmodule d u Λ` is the {lean}`R`-span of the positive Lie monomial $`z^n`.
+-/
 theorem strictlyPositiveGrading_eq_span_singleton {n : L} (hn : n ∈ d.monoid) (hn0 : n ≠ 0) :
     strictlyPositiveGrading d u Λ n = R ∙ positiveLieMonomial d u Λ n hn hn0 := by
   ext x
@@ -537,7 +544,7 @@ theorem lie_eq_zero_of_mem_strictlyPositiveGrading (hΛ : Λ.IsAlt) {n n' : L}
     monomial_mul_sub_mul_monomial hΛ, hnn', neg_zero, sub_self, zero_smul, smul_zero]
   rfl
 
-/-- The strictly positive Lie algebra grading is positive with respect to `d`. -/
+/-- The strictly positive Lie algebra grading is positive with respect to {lean}`d`. -/
 instance instIsPositiveGradingStrictlyPositive :
     IsPositiveGrading d (strictlyPositiveGrading d u Λ) where
   eq_bot n hn := by
@@ -560,8 +567,8 @@ section DecompositionAndBracket
 
 variable [DecidableEq L]
 
-/-- The decomposition of `strictlyPositiveSubmodule d u Λ` into its graded pieces, restricted from
-the decomposition of the quantum torus by `QuantumTorus.grade`. -/
+/-- The decomposition of {lean}`strictlyPositiveSubmodule d u Λ` into its graded pieces, restricted
+from the decomposition of the quantum torus by {name}`QuantumTorus.grade`. -/
 noncomputable instance instDecompositionStrictlyPositive :
     DirectSum.Decomposition (strictlyPositiveGrading d u Λ) :=
   TauCeti.DirectSum.Decomposition.restrict (grade R L u Λ) (strictlyPositiveGrading d u Λ)
@@ -579,7 +586,7 @@ noncomputable instance instDecompositionStrictlyPositive :
           simpa [basis_repr_decompose_grade] using ha
         exact x.property a ha'.2
 
-/-- The commutator bracket respects the grading of `strictlyPositiveSubmodule d u Λ`. -/
+/-- The commutator bracket respects the grading of {lean}`strictlyPositiveSubmodule d u Λ`. -/
 instance instGradedBracketStrictlyPositive :
     SetLike.GradedBracket (strictlyPositiveGrading d u Λ) (strictlyPositiveGrading d u Λ) where
   bracket_mem {i j x y} hx hy := by
@@ -589,7 +596,8 @@ instance instGradedBracketStrictlyPositive :
     exact sub_mem (SetLike.GradedMul.mul_mem hx hy)
       (by simpa only [vadd_eq_add, add_comm j i] using SetLike.GradedMul.mul_mem hy hx)
 
-/-- `strictlyPositiveSubmodule d u Λ` is an `L`-graded Lie algebra under the commutator bracket. -/
+/-- {lean}`strictlyPositiveSubmodule d u Λ` is an {lean}`L`-graded Lie algebra under the commutator
+bracket. -/
 noncomputable instance instGradedLieAlgebraStrictlyPositive :
     GradedLieAlgebra (strictlyPositiveGrading d u Λ) where
   toDecomposition := instDecompositionStrictlyPositive
@@ -599,7 +607,7 @@ end DecompositionAndBracket
 
 section Action
 
-/-- The commutator action `⁅x, a⁆ = x * a - a * x` of the strictly positive Lie algebra on the
+/-- The commutator action $`[x, a] = x a - a x` of the strictly positive Lie algebra on the
 positive subalgebra. -/
 noncomputable scoped instance instLieRingModuleStrictlyPositive :
     LieRingModule (strictlyPositiveSubmodule d u Λ) (positiveSubalgebra d.monoid u Λ) where
@@ -609,14 +617,14 @@ noncomputable scoped instance instLieRingModuleStrictlyPositive :
   leibniz_lie x y a := by
     simp only [val_lie_strictlyPositiveSubmodule, mul_sub, sub_mul, mul_assoc]; abel
 
-/-- The action of `strictlyPositiveSubmodule d u Λ` on the positive subalgebra is the associative
-commutator. -/
+/-- The action of {lean}`strictlyPositiveSubmodule d u Λ` on the positive subalgebra is the
+associative commutator. -/
 theorem strictlyPositiveSubmodule_lie_eq (x : strictlyPositiveSubmodule d u Λ)
     (a : positiveSubalgebra d.monoid u Λ) :
     ⁅x, a⁆ = x.val * a - a * x.val :=
   (rfl)
 
-/-- `R`-linearity of the commutator action on the positive subalgebra. -/
+/-- {lean}`R`-linearity of the commutator action on the positive subalgebra. -/
 scoped instance instLieModuleStrictlyPositive :
     LieModule R (strictlyPositiveSubmodule d u Λ) (positiveSubalgebra d.monoid u Λ) where
   smul_lie r x a := by
@@ -655,7 +663,7 @@ private theorem lie_piece_mem_filtration {n k : ℕ} {p : L} (hp : (n : ℤ) < d
     have hqd := ha q hq
     omega
 
-/-- The commutator action raises the degree filtration according to `d`. -/
+/-- The commutator action raises the degree filtration according to {lean}`d`. -/
 noncomputable scoped instance instIsFiltrationRaisingStrictlyPositive :
     IsFiltrationRaising d (strictlyPositiveGrading d u Λ)
       ((positiveFiltration d u Λ).toSubmodule R) where
@@ -683,8 +691,8 @@ section RatInstances
 
 variable (d : PositiveDegrees L) (u : Rˣ) (Λ : LinearMap.BilinForm ℤ L)
 
-/-- The rational Lie algebra structure on `strictlyPositiveSubmodule d u Λ` obtained by
-restricting scalars along `algebraMap ℚ R`. -/
+/-- The rational Lie algebra structure on {lean}`strictlyPositiveSubmodule d u Λ` obtained by
+restricting scalars along {lean}`algebraMap ℚ R`. -/
 noncomputable scoped instance instRatLieAlgebraStrictlyPositive :
     LieAlgebra ℚ (strictlyPositiveSubmodule d u Λ) where
   lie_smul := by
@@ -694,8 +702,8 @@ noncomputable scoped instance instRatLieAlgebraStrictlyPositive :
       Subsingleton.elim _ _
     simpa +instances only [hModule] using restricted.lie_smul
 
-/-- The rational Lie module structure on `positiveSubalgebra d.monoid u Λ` obtained by restricting
-scalars along `algebraMap ℚ R`. -/
+/-- The rational Lie module structure on {lean}`positiveSubalgebra d.monoid u Λ` obtained by
+restricting scalars along {lean}`algebraMap ℚ R`. -/
 noncomputable scoped instance instRatLieModuleStrictlyPositive :
     LieModule ℚ (strictlyPositiveSubmodule d u Λ) (positiveSubalgebra d.monoid u Λ) :=
   LieModule.restrictScalars ℚ R (strictlyPositiveSubmodule d u Λ) (positiveSubalgebra d.monoid u Λ)
@@ -707,8 +715,8 @@ section Naturality
 variable (d : PositiveDegrees L) (Λ : LinearMap.BilinForm ℤ L)
   [CommRing S] [Algebra ℚ S] {u : Rˣ} {u' : Sˣ}
 
-/-- A coefficient ring homomorphism restricts to a `ℚ`-linear graded Lie homomorphism on the
-strictly positive Lie algebras. -/
+/-- A coefficient ring homomorphism restricts to a $`\mathbb{Q}`-linear graded Lie homomorphism on
+the strictly positive Lie algebras. -/
 noncomputable def mapStrictlyPositiveLieHom (φ : R →+* S) (hφ : φ (u : R) = u') :
     GradedLieHom (PositiveDegreeMap.id d)
       (fun n ↦ (strictlyPositiveGrading d u Λ n).restrictScalars ℚ)
@@ -730,7 +738,7 @@ noncomputable def mapStrictlyPositiveLieHom (φ : R →+* S) (hφ : φ (u : R) =
     rw [PositiveDegreeMap.id_apply]
     exact mapRingHom_mem_grade Λ φ hφ hx
 
-/-- The restricted graded Lie homomorphism acts as `mapPositiveRingHom`. -/
+/-- The restricted graded Lie homomorphism acts as {name}`mapPositiveRingHom`. -/
 @[simp]
 theorem val_mapStrictlyPositiveLieHom (φ : R →+* S) (hφ : φ (u : R) = u')
     (x : strictlyPositiveSubmodule d u Λ) :

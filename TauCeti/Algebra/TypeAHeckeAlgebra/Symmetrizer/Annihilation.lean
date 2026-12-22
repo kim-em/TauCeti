@@ -7,13 +7,15 @@ module
 
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Symmetrizer.Basic
 
+set_option doc.verso true
+
 /-!
 # Integral annihilation by parabolic symmetrizers
 
-A weighted parabolic sum `C_J(a)` annihilates any element `x` satisfying
-`T i * x = b • x` for one `i ∈ J`, provided `a * b = -1`. Pairing the terms indexed by
-`w` and `w * s i` proves the identity over every commutative coefficient ring. In particular,
-no cancellation of the difference of the two Hecke eigenvalues is needed.
+A weighted parabolic sum $`C_J(a)` annihilates any element $`x` satisfying
+$`T(i) \cdot x = b \cdot x` for one $`i \in J`, provided $`a \cdot b = -1`. Pairing the terms
+indexed by $`w` and $`w \cdot s(i)` proves the identity over every commutative coefficient ring. In
+particular, no cancellation of the difference of the two Hecke eigenvalues is needed.
 
 Consequently the row symmetrizer and the opposite antisymmetrizer have zero product when their
 parabolics share a simple generator, including at roots of unity and in characteristic two.
@@ -22,9 +24,9 @@ Specht modules. The reversed statements follow from the reversal anti-involution
 
 ## References
 
-* R. Dipper and G. James, *Representations of Hecke algebras of general linear groups*,
+* R. Dipper and G. James, _Representations of Hecke algebras of general linear groups_,
   Proc. London Math. Soc. (3) 52 (1986), 20–52, Section 3.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Chapter 3.
 -/
 
@@ -46,7 +48,7 @@ private theorem weighted_pair_mul_eq_zero {a b : R} (hab : a * b = -1)
   simp [mul_assoc, hx, smul_smul, pow_succ, hab]
 
 /-- A weighted parabolic sum annihilates an opposite eigenvector of any one of its generators.
-The relation `a * b = -1` suffices; neither weight has to be a distinct Hecke root. -/
+The relation $`a \cdot b = -1` suffices; neither weight has to be a distinct Hecke root. -/
 theorem parabolicEigenSum_mul_eq_zero_of_T_mul_eq_smul
     {J : Set (Fin (n - 1))} [Finite (cs.parabolic J)] {a b : R}
     (hab : a * b = -1) {i : Fin (n - 1)} (hi : i ∈ J)
@@ -110,7 +112,7 @@ theorem parabolicEigenSum_mul_Tw_mul_parabolicEigenSum_eq_zero
     T_mul_parabolicEigenSum cs K hb hj, mul_smul_comm]
 
 /-- A row symmetrizer and an antisymmetrizer annihilate across a PBW element that intertwines
-one of their simple generators. The identity remains valid when `q = -q⁻¹`. -/
+one of their simple generators. The identity remains valid when $`q = -q^{-1}`. -/
 theorem parabolicEigenSum_q_mul_Tw_mul_neg_inv_eq_zero
     {J K : Set (Fin (n - 1))} [Finite (cs.parabolic J)] [Finite (cs.parabolic K)]
     {w : W} {i j : Fin (n - 1)} (hi : i ∈ J) (hj : j ∈ K)

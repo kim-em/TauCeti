@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Star.Prod
 public import Mathlib.Algebra.Star.StarAlgHom
 
+set_option doc.verso true
+
 /-!
 # Coordinate exchange of star algebras
 

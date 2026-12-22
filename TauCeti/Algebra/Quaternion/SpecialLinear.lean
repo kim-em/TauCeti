@@ -11,6 +11,9 @@ public import TauCeti.Algebra.Quaternion.NormForm
 public import TauCeti.LinearAlgebra.Matrix.Adjugate.FinTwo
 
 import TauCeti.Algebra.Quaternion.SplittingCriterion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Split quaternion unitary groups
@@ -22,29 +25,29 @@ matrix algebra.
 The key compatibility is intrinsic: quaternion conjugation is anti-multiplicative and the sum of
 a quaternion and its conjugate is scalar. Transported to two-by-two matrices, those two properties
 characterize matrix adjugation. Consequently, the quaternion unitary equation becomes
-`adjugate A * A = 1`, which is equivalent to `det A = 1`.
+$`\operatorname{adjugate}(A) \cdot A = 1`, which is equivalent to $`\det A = 1`.
 
 Over a field of characteristic different from two, a quaternion algebra whose first unit symbol
-parameter is a square splits, so its unitary group is noncanonically isomorphic to `SL₂`. This
-applies in particular over a separably closed field.
+parameter is a square splits, so its unitary group is noncanonically isomorphic to
+$`\operatorname{SL}_2`. This applies in particular over a separably closed field.
 
 ## Main results
 
-* `QuaternionAlgebra.map_star_eq_adjugate_of_algEquiv_matrix` shows that any splitting algebra
-  equivalence carries quaternion conjugation to matrix adjugation.
-* `QuaternionAlgebra.det_apply_eq_normForm_of_algEquiv_matrix`: such an equivalence carries the
-  reduced norm to the determinant.
-* `QuaternionAlgebra.unitaryEquivSpecialLinearOfAlgEquiv` restricts a splitting equivalence to an
-  equivalence from the quaternion unitary group to `SL₂`.
-* `QuaternionAlgebra.nonempty_unitaryEquivSpecialLinear_of_isSquare` supplies such an equivalence
-  when the first unit symbol parameter is a square.
-* `QuaternionAlgebra.nonempty_unitaryEquivSpecialLinear_of_isSepClosed` supplies such an
+* {forward}`QuaternionAlgebra.map_star_eq_adjugate_of_algEquiv_matrix` shows that any splitting
+  algebra equivalence carries quaternion conjugation to matrix adjugation.
+* {forward}`QuaternionAlgebra.det_apply_eq_normForm_of_algEquiv_matrix`: such an equivalence carries
+  the reduced norm to the determinant.
+* {forward}`QuaternionAlgebra.unitaryEquivSpecialLinearOfAlgEquiv` restricts a splitting equivalence
+  to an equivalence from the quaternion unitary group to $`\operatorname{SL}_2`.
+* {forward}`QuaternionAlgebra.nonempty_unitaryEquivSpecialLinear_of_isSquare` supplies such an
+  equivalence when the first unit symbol parameter is a square.
+* {forward}`QuaternionAlgebra.nonempty_unitaryEquivSpecialLinear_of_isSepClosed` supplies such an
   equivalence over a separably closed field.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields* (2005), Chapter III, §2.
-* P. Gille, T. Szamuely, *Central Simple Algebras and Galois Cohomology* (2006), §1.1.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_ (2005), Chapter III, §2.
+* P. Gille, T. Szamuely, _Central Simple Algebras and Galois Cohomology_ (2006), §1.1.
 -/
 
 public section
@@ -141,7 +144,8 @@ noncomputable def unitaryEquivSpecialLinearOfAlgEquiv {c₁ c₂ c₃ : R}
     apply Subtype.ext
     exact e.apply_symm_apply A
 
-/-- The quaternion-to-`SL₂` equivalence evaluates the chosen splitting algebra equivalence. -/
+/-- The quaternion-to-$`\operatorname{SL}_2` equivalence evaluates the chosen splitting algebra
+equivalence. -/
 @[simp]
 theorem coe_unitaryEquivSpecialLinearOfAlgEquiv_apply {c₁ c₂ c₃ : R}
     (e : ℍ[R,c₁,c₂,c₃] ≃ₐ[R] Matrix (Fin 2) (Fin 2) R)
@@ -150,8 +154,8 @@ theorem coe_unitaryEquivSpecialLinearOfAlgEquiv_apply {c₁ c₂ c₃ : R}
       Matrix (Fin 2) (Fin 2) R) = e q := by
   rfl
 
-/-- The inverse quaternion-to-`SL₂` equivalence evaluates the inverse splitting algebra
-equivalence. -/
+/-- The inverse quaternion-to-$`\operatorname{SL}_2` equivalence evaluates the inverse splitting
+algebra equivalence. -/
 @[simp]
 theorem coe_unitaryEquivSpecialLinearOfAlgEquiv_symm_apply {c₁ c₂ c₃ : R}
     (e : ℍ[R,c₁,c₂,c₃] ≃ₐ[R] Matrix (Fin 2) (Fin 2) R)
@@ -165,8 +169,8 @@ theorem coe_unitaryEquivSpecialLinearOfAlgEquiv_symm_apply {c₁ c₂ c₃ : R}
 variable {K : Type*} [Field K]
 
 /-- Over a field of characteristic different from two, the norm-one group of a quaternion algebra
-with unit symbol parameters is noncanonically isomorphic to `SL₂` when its first parameter is a
-square. -/
+with unit symbol parameters is noncanonically isomorphic to $`\operatorname{SL}_2` when its first
+parameter is a square. -/
 theorem nonempty_unitaryEquivSpecialLinear_of_isSquare
     [NeZero (2 : K)] (a b : Kˣ) (ha : IsSquare (a : K)) :
     Nonempty (unitary ℍ[K,(a : K),0,(b : K)] ≃*
@@ -178,7 +182,8 @@ theorem nonempty_unitaryEquivSpecialLinear_of_isSquare
   exact ⟨unitaryEquivSpecialLinearOfAlgEquiv e⟩
 
 /-- Over a separably closed field of characteristic different from two, the norm-one group of a
-quaternion algebra with unit symbol parameters is noncanonically isomorphic to `SL₂`. -/
+quaternion algebra with unit symbol parameters is noncanonically isomorphic to
+$`\operatorname{SL}_2`. -/
 theorem nonempty_unitaryEquivSpecialLinear_of_isSepClosed
     [NeZero (2 : K)] [IsSepClosed K] (a b : Kˣ) :
     Nonempty (unitary ℍ[K,(a : K),0,(b : K)] ≃*

@@ -9,24 +9,26 @@ public import TauCeti.Algebra.Vertex.FormalDistribution
 import Mathlib.Order.Filter.Finite
 import Mathlib.Order.Filter.AtTopBot.Group
 
+set_option doc.verso true
+
 /-!
 # Nonnegative residue products of fields
 
-For fields `A(z)` and `B(w)`, their nonnegative residue product is
-`Res_z (z - w)ⁿ [A(z), B(w)]`, for `n : ℕ`. Its coefficients are finite sums of
-commutators. They define a native `VertexOperator` without any locality assumption:
-on each vector, truncation follows from truncation of `B` on that vector and on the
-finitely many vectors obtained by applying `A[[i]]`, for `0 ≤ i ≤ n`.
+For fields $`A(z)` and $`B(w)`, their nonnegative residue product is
+$`\operatorname{Res}_z (z - w)^n [A(z), B(w)]`, for $`n : \mathbb{N}`. Its coefficients are finite
+sums of commutators. They define a native {name}`VertexOperator` without any locality assumption: on
+each vector, truncation follows from truncation of $`B` on that vector and on the finitely many
+vectors obtained by applying $`A[[i]]`, for $`0 \le i \le n`.
 
-The construction is bilinear. If the fields are local of order `N`, all products
-with index at least `N` vanish. These are the singular products used in the
+The construction is bilinear. If the fields are local of order $`N`, all products
+with index at least $`N` vanish. These are the singular products used in the
 operator product expansion; negative residue products involve normal ordering
 and are not constructed here.
 
 ## References
 
-* V. Kac, *Vertex Algebras for Beginners*, 2nd ed., §2.3.
-* E. Frenkel, D. Ben-Zvi, *Vertex Algebras and Algebraic Curves*, 2nd ed., §1.2.
+* V. Kac, _Vertex Algebras for Beginners_, 2nd ed., §2.3.
+* E. Frenkel, D. Ben-Zvi, _Vertex Algebras and Algebraic Curves_, 2nd ed., §1.2.
 -/
 
 public section
@@ -65,7 +67,7 @@ private theorem bddBelow_support_nonnegResidueProduct (n : ℕ) (A B : VertexOpe
   simp [h₁, h₂]
 
 /-- The bilinear nonnegative residue product
-`(A, B) ↦ Res_z (z - w)ⁿ [A(z), B(w)]`. -/
+$`(A, B) \mapsto \operatorname{Res}_z (z - w)^n [A(z), B(w)]`. -/
 def nonnegResidueProduct (n : ℕ) :
     VertexOperator R V →ₗ[R] VertexOperator R V →ₗ[R] VertexOperator R V where
   toFun A :=
@@ -117,8 +119,8 @@ theorem ncoeff_nonnegResidueProduct (n : ℕ) (A B : VertexOperator R V) (m : �
         (A[[(ij.1 : ℤ)]] * B[[m + ij.2]] - B[[m + ij.2]] * A[[(ij.1 : ℤ)]]) := by
   simp [nonnegResidueProduct]
 
-/-- The normalized modes of `nonnegResidueProduct n A B` are the residue in the first variable of
-`(z - w)ⁿ [A(z), B(w)]`. -/
+/-- The normalized modes of {lean}`nonnegResidueProduct n A B` are the residue in the first variable
+of $`(z - w)^n [A(z), B(w)]`. -/
 theorem ncoeff_nonnegResidueProduct_eq_residue (n : ℕ) (A B : VertexOperator R V) (m : ℤ) :
     (nonnegResidueProduct n A B)[[m]] =
       TauCeti.FormalDistribution.residue

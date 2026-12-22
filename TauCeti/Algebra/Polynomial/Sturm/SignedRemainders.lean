@@ -8,12 +8,14 @@ module
 public import TauCeti.Algebra.Polynomial.Sturm.Local
 public import TauCeti.Algebra.Polynomial.Sturm.Sequence
 
+set_option doc.verso true
+
 /-! # Positive-scaled signed remainder chains
 
 The defining relations allow pseudo-remainder scaling. The terminal entry
 may be nonconstant; no coprimality is imposed on the first two entries.
 
-`Polynomial.sturmSeq` satisfies these relations. The relational formulation also
+{name}`Polynomial.sturmSeq` satisfies these relations. The relational formulation also
 allows positive pseudo-remainder scalings without changing root sign sums.
 -/
 
@@ -189,7 +191,7 @@ theorem last_dvd {cs : List (Polynomial R)} (h : IsSignedRemainderSeq cs) {d : P
       · exact ht s hs
 
 /-- Dividing out a nonzero common factor preserves the signed chain conditions:
-if `cs.map (d * ·)` is signed, so is `cs`. -/
+if {lean}`cs.map (d * ·)` is signed, so is {lean}`cs`. -/
 theorem cancel {d : Polynomial R} {cs : List (Polynomial R)} (hd : d ≠ 0)
     (h : IsSignedRemainderSeq (cs.map (d * ·))) : IsSignedRemainderSeq cs where
   nonzero p hp hp0 := h.nonzero (d * p) (List.mem_map.mpr ⟨p, hp, rfl⟩) (by simp [hp0])
@@ -256,7 +258,7 @@ theorem sturmSeq (p q : R[X]) : IsSignedRemainderSeq (Polynomial.sturmSeq p q) :
       · rwa [sturmSeq_cons hq, sturmSeq_cons hr] at ih
 
 /-- Divide every entry by the terminal common factor. The resulting chain is
-alternating and ends at `1`, even when the original terminal factor is nonconstant. -/
+alternating and ends at $`1`, even when the original terminal factor is nonconstant. -/
 theorem exists_isAlternating {cs : List (Polynomial R)} (h : IsSignedRemainderSeq cs)
     {d : Polynomial R}
     (hd : cs.getLast? = some d) :

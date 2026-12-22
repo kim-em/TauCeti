@@ -10,13 +10,16 @@ public import Mathlib.Data.Set.Finite.Basic
 import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Algebra.Ring.MinimalAxioms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coincidence sets of distinct natural powers in a commutative semiring
 
-In a commutative semiring `K` with cancellation away from zero (`IsCancelMulZero K`), the
-coincidence set `{x : K | x ^ m = x ^ n}` is finite for all `m ≠ n`
-(`TauCeti.finite_setOf_pow_eq_pow`).
+In a commutative semiring $`K` with cancellation away from zero ({name}`IsCancelMulZero`), the
+coincidence set $`\{x \in K \mid x^m = x^n\}` is finite for all $`m \ne n`
+({forward}`TauCeti.finite_setOf_pow_eq_pow`).
 -/
 
 public section
@@ -97,7 +100,7 @@ private theorem finite_setOf_pow_eq_pow_of_lt_of_not_exists_one_add_eq_zero {K :
   exact hneg ⟨y * ∑ i ∈ Finset.range k, y ^ i, by rw [add_comm, ← geom_sum_succ, hs0]⟩
 
 /-- In a commutative semiring with cancellation away from zero, the set of elements satisfying
-`x ^ m = x ^ n` is finite whenever `m ≠ n`. -/
+$`x^m = x^n` is finite whenever $`m \ne n`. -/
 theorem finite_setOf_pow_eq_pow {K : Type*} [CommSemiring K] [IsCancelMulZero K]
     {m n : ℕ} (hmn : m ≠ n) : {x : K | x ^ m = x ^ n}.Finite := by
   by_cases hneg : ∃ u : K, 1 + u = 0

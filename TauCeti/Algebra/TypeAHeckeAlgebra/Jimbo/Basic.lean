@@ -7,40 +7,45 @@ module
 
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Finite
 public import TauCeti.KnotTheory.Jimbo.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Jimbo representation factors through the type-A Hecke algebra
 
-The Jimbo R-matrix `TauCeti.KnotTheory.jimboGenerator q j k` on the q-tensor space
-`(Fin n → ι) →₀ R` satisfies the quadratic relation `T * T = (q - q⁻¹) • T + 1`, in the same
-convention as the generators of `TauCeti.TypeAHeckeAlgebra R q n`, and the operators on adjacent
-strands satisfy the braid and distant-commutation relations. So the generator `T i` acting by the
-R-matrix on the strands `i` and `i + 1` defines a representation of the type-A Hecke algebra on
-the q-tensor space, `TauCeti.TypeAHeckeAlgebra.jimbo`; no change of generators is involved.
-Composed with the braid homomorphism `TauCeti.TypeAHeckeAlgebra.braidHom`, it is the Jimbo
-representation `TauCeti.KnotTheory.jimbo` of the braid group
-(`TauCeti.TypeAHeckeAlgebra.jimbo_braidHom`): the Jimbo representation factors through the Hecke
-algebra.
+The Jimbo R-matrix {name}`TauCeti.KnotTheory.jimboGenerator` applied to $`q`, $`j` and $`k` on the
+q-tensor space $`(\operatorname{Fin}(n) \to \iota) \to_0 R` satisfies the quadratic relation
+$`T \cdot T = (q - q^{-1}) \cdot T + 1`, in the same convention as the generators of
+{name}`TauCeti.TypeAHeckeAlgebra`, and the operators on adjacent strands satisfy the braid and
+distant-commutation relations. So the generator {name (full := TauCeti.TypeAHeckeAlgebra.T)}`T` $`i`
+acting by the R-matrix on the strands $`i` and $`i + 1` defines a representation of the type-A Hecke
+algebra on the q-tensor space, {forward}`TauCeti.TypeAHeckeAlgebra.jimbo`; no change of generators
+is involved. Composed with the braid homomorphism {name}`TauCeti.TypeAHeckeAlgebra.braidHom`, it is
+the Jimbo representation {name}`TauCeti.KnotTheory.jimbo` of the braid group
+({forward}`TauCeti.TypeAHeckeAlgebra.jimbo_braidHom`): the Jimbo representation factors through the
+Hecke algebra.
 
-For `ι = Fin N` this is the action on the `n`-th tensor power of the vector representation of
-`U_q(gl_N)` in quantum Schur–Weyl duality. It is one particular representation of the Hecke
-algebra, not to be identified with its regular representation.
+For {forward_lean}`ι = Fin N` this is the action on the $`n`-th tensor power of the vector
+representation of $`U_q(gl_N)` in quantum Schur–Weyl duality. It is one particular representation of
+the Hecke algebra, not to be identified with its regular representation.
 
 ## Main definitions
 
-* `TauCeti.TypeAHeckeAlgebra.jimbo`: the representation of the type-A Hecke algebra on the
+* {forward}`TauCeti.TypeAHeckeAlgebra.jimbo`: the representation of the type-A Hecke algebra on the
   q-tensor space.
 
 ## Main results
 
-* `TauCeti.TypeAHeckeAlgebra.jimbo_T`: the generator `T i` acts by the Jimbo R-matrix on the
-  strands `i` and `i + 1`.
-* `TauCeti.TypeAHeckeAlgebra.jimbo_braidHom`: the Jimbo representation of the braid group factors
-  through the Hecke algebra.
+* {forward}`TauCeti.TypeAHeckeAlgebra.jimbo_T`: the generator
+  {name (full := TauCeti.TypeAHeckeAlgebra.T)}`T` $`i` acts by the Jimbo R-matrix on the strands
+  $`i` and $`i + 1`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.jimbo_braidHom`: the Jimbo representation of the braid group
+  factors through the Hecke algebra.
 
 ## References
 
-* M. Jimbo, *A q-analogue of U(gl(N+1)), Hecke algebra, and the Yang-Baxter equation*, Lett.
+* M. Jimbo, _A q-analogue of U(gl(N+1)), Hecke algebra, and the Yang-Baxter equation_, Lett.
   Math. Phys. 11 (1986), 247-252.
 -/
 
@@ -50,9 +55,9 @@ namespace TauCeti.TypeAHeckeAlgebra
 
 variable {R : Type*} [CommRing R] (ι : Type*) [LinearOrder ι] (q : Rˣ) {n : ℕ}
 
-/-- The Jimbo representation of the type-A Hecke algebra on `n` strands on the q-tensor space
-`(Fin n → ι) →₀ R`: the generator `T i` acts by the Jimbo R-matrix on the strands `i` and
-`i + 1`. -/
+/-- The Jimbo representation of the type-A Hecke algebra on {lean}`n` strands on the q-tensor space
+{lean}`(Fin n → ι) →₀ R`: the generator {name (full := TauCeti.TypeAHeckeAlgebra.T)}`T` $`i` acts by
+the Jimbo R-matrix on the strands $`i` and $`i + 1`. -/
 noncomputable def jimbo : TypeAHeckeAlgebra R q n →ₐ[R] Module.End R ((Fin n → ι) →₀ R) :=
   lift (fun i ↦ KnotTheory.jimboGenerator q (BraidGroup.strand i) (BraidGroup.strandSucc i))
     (fun i ↦ KnotTheory.jimboGenerator_mul_self q (BraidGroup.strand_ne_strandSucc i))
@@ -65,8 +70,8 @@ noncomputable def jimbo : TypeAHeckeAlgebra R q n →ₐ[R] Module.End R ((Fin n
         congrArg (fun b ↦ (KnotTheory.jimbo ι q b : Module.End R ((Fin n → ι) →₀ R)))
           (BraidGroup.sigma_mul_sigma_comm (Or.inl h)))
 
-/-- In the Jimbo representation, the generator `T i` acts by the Jimbo R-matrix on the strands `i`
-and `i + 1`. -/
+/-- In the Jimbo representation, the generator {name (full := TauCeti.TypeAHeckeAlgebra.T)}`T` $`i`
+acts by the Jimbo R-matrix on the strands {lean}`i` and $`i + 1`. -/
 @[simp]
 theorem jimbo_T (i : Fin (n - 1)) :
     jimbo ι q (T q i) =

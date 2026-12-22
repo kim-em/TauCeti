@@ -15,87 +15,93 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Componentwise arithmetic along an idempotent
 
-An idempotent `e` of a commutative ring `R` splits it as `R ≅ e R × (1 - e) R`. Without reference
-to the product decomposition, an element `e x + (1 - e) y` has `e`-component `e x` and
-`(1 - e)`-component `(1 - e) y`, and since `e² = e` and `e (1 - e) = 0` such elements multiply
-componentwise. The same holds in any ring for `x` and `y` commuting with `e`.
+An idempotent $`e` of a commutative ring $`R` splits it as $`R \cong e R \times (1 - e) R`. Without
+reference to the product decomposition, an element $`e x + (1 - e) y` has $`e`-component $`e x` and
+$`(1 - e)`-component $`(1 - e) y`, and since $`e^2 = e` and $`e(1 - e) = 0` such elements multiply
+componentwise. The same holds in any ring for $`x` and $`y` commuting with $`e`.
 
-If `e` and `e + y` are both idempotents of a (not necessarily unital or associative) ring, expanding
-`(e + y)² = e + y` gives `e y + y e + y y = y`.
+If $`e` and $`e + y` are both idempotents of a (not necessarily unital or associative) ring,
+expanding $`(e + y)^2 = e + y` gives $`e y + y e + y y = y`.
 
-For an idempotent `p` of an algebra, the elements `c • p + (1 - p)` multiply through their scalar
-coefficients, `(c • p + (1 - p)) (d • p + (1 - p)) = (c d) • p + (1 - p)`.
+For an idempotent $`p` of an algebra, the elements $`c \cdot p + (1 - p)` multiply through their
+scalar coefficients, $`(c \cdot p + (1 - p)) (d \cdot p + (1 - p)) = (c d) \cdot p + (1 - p)`.
 
-For an idempotent `p` of any ring, `2 p - 1` squares to `1`. For a star projection this is the
-self-adjoint unitary `IsStarProjection.two_mul_sub_one_mem_unitary`. Conversely, for any element
-`u` with `u * u = 1`, `1 + u` squares to `(1 + u) + (1 + u)`, and when `v` anticommutes with `u`
-(`u * v + v * u = 0`), the sandwich `(1 + u) * (1 + v) * (1 + u)` also reduces to
-`(1 + u) + (1 + u)`.
+For an idempotent $`p` of any ring, $`2 p - 1` squares to $`1`. For a star projection this is the
+self-adjoint unitary
+{name (scope := "Mathlib.Algebra.Star.Unitary")}`IsStarProjection.two_mul_sub_one_mem_unitary`.
+Conversely, for any element $`u` with $`u \cdot u = 1`, $`1 + u` squares to $`(1 + u) + (1 + u)`,
+and when $`v` anticommutes with $`u` ($`u \cdot v + v \cdot u = 0`), the sandwich
+$`(1 + u) \cdot (1 + v) \cdot (1 + u)` also reduces to $`(1 + u) + (1 + u)`.
 
-The cubic analogue: for `u ^ 3 = 1`, `1 + u + u ^ 2` squares to `3 * (1 + u + u ^ 2)`, and when
-`v` commutes with `u` up to a scalar `c` with `1 + c + c ^ 2 = 0` (a primitive cube root of unity,
-`v * u = c • (u * v)`), the sandwich `(1 + u + u ^ 2) * (1 + v + v ^ 2) * (1 + u + u ^ 2)` also
-reduces to `3 * (1 + u + u ^ 2)`. These are the Temperley–Lieb relations at loop value `√3` for the
-projections `3⁻¹ • (1 + u + u ^ 2)` built from the generators of a cubic quantum torus.
+The cubic analogue: for $`u^3 = 1`, $`1 + u + u^2` squares to $`3 \cdot (1 + u + u^2)`, and when
+$`v` commutes with $`u` up to a scalar $`c` with $`1 + c + c^2 = 0` (a primitive cube root of unity,
+$`v \cdot u = c \cdot (u \cdot v)`), the sandwich
+$`(1 + u + u^2) \cdot (1 + v + v^2) \cdot (1 + u + u^2)` also reduces to $`3 \cdot (1 + u + u^2)`.
+These are the Temperley–Lieb relations at loop value $`\sqrt{3}` for the projections
+$`3^{-1} \cdot (1 + u + u^2)` built from the generators of a cubic quantum torus.
 
-A finite family `(eᵢ)` with pairwise zero products summing to `1` consists of idempotents (Mathlib's
-`CompleteOrthogonalIdempotents.iff_ortho_complete`), and each `eᵢ` extracts the `i`-th component of
-a combination of the family:
-`eᵢ (∑ₖ cₖ eₖ) = (∑ₖ cₖ eₖ) eᵢ = cᵢ eᵢ`. For operators these are the spectral projections of a
-finite spectral decomposition, and the identity says that each projection commutes with the
-operator and restricts it to a scalar.
+A finite family $`(e_i)` with pairwise zero products summing to $`1` consists of idempotents
+(Mathlib's {name}`CompleteOrthogonalIdempotents.iff_ortho_complete`), and each $`e_i` extracts the
+$`i`-th component of a combination of the family:
+$`e_i \left(\sum_k c_k e_k\right) = \left(\sum_k c_k e_k\right) e_i = c_i e_i`. For operators these
+are the spectral projections of a finite spectral decomposition, and the identity says that each
+projection commutes with the operator and restricts it to a scalar.
 
 ## Main results
 
-* `IsIdempotentElem.mul_add_mul_add_mul_eq`: if `e` and `e + y` are idempotents, then
-  `e y + y e + y y = y`.
-* `IsIdempotentElem.mul_add_one_sub_mul`: elements of the form `e x + (1 - e) y`, with `x` and `y`
-  commuting with `e`, multiply componentwise.
-* `IsIdempotentElem.mul_add_one_sub_mul_mul_add_one_sub`: `x ↦ p * x + 1 - p` is multiplicative
-  on the elements commuting with `p`.
-* `IsIdempotentElem.isUnit_mul_add_one_sub`: `p * u + 1 - p` is a unit for a unit `u` commuting
-  with `p`.
-* `IsIdempotentElem.smul_add_smul_one_sub_mul_smul_add_smul_one_sub`: the elements
-  `a • p + b • (1 - p)` multiply coefficientwise.
-* `IsIdempotentElem.eq_of_smul_add_smul_one_sub_eq`: the coefficient `a` of `a • p + b • (1 - p)`
-  is determined when `a ↦ a • p` is injective.
-* `IsIdempotentElem.smul_add_one_sub_mul_smul_add_one_sub`: the elements `c • p + (1 - p)`
-  multiply through their scalar coefficients.
-* `IsIdempotentElem.two_mul_sub_one_mul_self`: `(2 p - 1) * (2 p - 1) = 1`.
-* `IsIdempotentElem.compress_sub_compress_mul_compress`:
-  `p x p - (p y p)(p z p) = p (x - y z) p + p y (1 - p) · (1 - p) z p`.
-* `TauCeti.one_add_mul_self_of_mul_self_eq_one`: if `u * u = 1`, then
-  `(1 + u) * (1 + u) = (1 + u) + (1 + u)`.
-* `TauCeti.one_add_mul_one_add_mul_one_add_of_mul_self_eq_one`: if `u * u = 1` and
-  `u * v + v * u = 0`, then `(1 + u) * (1 + v) * (1 + u) = (1 + u) + (1 + u)`.
-* `TauCeti.one_add_add_sq_mul_of_pow_three_eq_one` and
-  `TauCeti.one_add_add_sq_mul_sq_of_pow_three_eq_one`: if `u ^ 3 = 1`, then right multiplication
-  by `u` and by `u ^ 2` fixes `1 + u + u ^ 2`.
-* `TauCeti.one_add_add_sq_mul_self_of_pow_three_eq_one`: if `u ^ 3 = 1`, then
-  `(1 + u + u ^ 2) * (1 + u + u ^ 2) = 3 * (1 + u + u ^ 2)`.
-* `TauCeti.one_add_add_sq_mul_one_add_add_sq_mul_one_add_add_sq_of_pow_three_eq_one`: if
-  `u ^ 3 = 1`, `v * u = c • (u * v)` and `1 + c + c ^ 2 = 0`, then
-  `(1 + u + u ^ 2) * (1 + v + v ^ 2) * (1 + u + u ^ 2) = 3 * (1 + u + u ^ 2)`.
-* `TauCeti.mul_sum_smul_eq_smul_of_pairwise_mul_eq_zero`,
-  `TauCeti.sum_smul_mul_eq_smul_of_pairwise_mul_eq_zero`: in a finite family with pairwise zero
-  products, `eᵢ (∑ₖ cₖ eₖ) = cᵢ eᵢ` and `(∑ₖ cₖ eₖ) eᵢ = cᵢ eᵢ` for each idempotent member `eᵢ`
-  (not necessarily unital).
-* `TauCeti.isIdempotentElem_of_pairwise_mul_eq_zero_of_sum_eq_one`: in a finite family with
-  pairwise zero products summing to `1`, each member is idempotent. The `_of_sum_eq_one` forms
-  `TauCeti.mul_sum_smul_eq_smul_of_pairwise_mul_eq_zero_of_sum_eq_one` and
-  `TauCeti.sum_smul_mul_eq_smul_of_pairwise_mul_eq_zero_of_sum_eq_one` of the extraction identities
-  use it.
+* {forward}`IsIdempotentElem.mul_add_mul_add_mul_eq`: if $`e` and $`e + y` are idempotents, then
+  $`e y + y e + y y = y`.
+* {forward}`IsIdempotentElem.mul_add_one_sub_mul`: elements of the form $`e x + (1 - e) y`, with
+  $`x` and $`y` commuting with $`e`, multiply componentwise.
+* {forward}`IsIdempotentElem.mul_add_one_sub_mul_mul_add_one_sub`: $`x \mapsto p \cdot x + 1 - p` is
+  multiplicative on the elements commuting with $`p`.
+* {forward}`IsIdempotentElem.isUnit_mul_add_one_sub`: $`p \cdot u + 1 - p` is a unit for a unit $`u`
+  commuting with $`p`.
+* {forward}`IsIdempotentElem.smul_add_smul_one_sub_mul_smul_add_smul_one_sub`: the elements
+  $`a \cdot p + b \cdot (1 - p)` multiply coefficientwise.
+* {forward}`IsIdempotentElem.eq_of_smul_add_smul_one_sub_eq`: the coefficient $`a` of
+  $`a \cdot p + b \cdot (1 - p)` is determined when $`a \mapsto a \cdot p` is injective.
+* {forward}`IsIdempotentElem.smul_add_one_sub_mul_smul_add_one_sub`: the elements
+  $`c \cdot p + (1 - p)` multiply through their scalar coefficients.
+* {forward}`IsIdempotentElem.two_mul_sub_one_mul_self`: $`(2 p - 1) \cdot (2 p - 1) = 1`.
+* {forward}`IsIdempotentElem.compress_sub_compress_mul_compress`:
+  $`p x p - (p y p)(p z p) = p (x - y z) p + p y (1 - p) \cdot (1 - p) z p`.
+* {forward}`TauCeti.one_add_mul_self_of_mul_self_eq_one`: if $`u \cdot u = 1`, then
+  $`(1 + u) \cdot (1 + u) = (1 + u) + (1 + u)`.
+* {forward}`TauCeti.one_add_mul_one_add_mul_one_add_of_mul_self_eq_one`: if $`u \cdot u = 1` and
+  $`u \cdot v + v \cdot u = 0`, then $`(1 + u) \cdot (1 + v) \cdot (1 + u) = (1 + u) + (1 + u)`.
+* {forward}`TauCeti.one_add_add_sq_mul_of_pow_three_eq_one` and
+  {forward}`TauCeti.one_add_add_sq_mul_sq_of_pow_three_eq_one`: if $`u^3 = 1`, then right
+  multiplication by $`u` and by $`u^2` fixes $`1 + u + u^2`.
+* {forward}`TauCeti.one_add_add_sq_mul_self_of_pow_three_eq_one`: if $`u^3 = 1`, then
+  $`(1 + u + u^2) \cdot (1 + u + u^2) = 3 \cdot (1 + u + u^2)`.
+* {forward}`TauCeti.one_add_add_sq_mul_one_add_add_sq_mul_one_add_add_sq_of_pow_three_eq_one`: if
+  $`u^3 = 1`, $`v \cdot u = c \cdot (u \cdot v)` and $`1 + c + c^2 = 0`, then
+  $`(1 + u + u^2) \cdot (1 + v + v^2) \cdot (1 + u + u^2) = 3 \cdot (1 + u + u^2)`.
+* {forward}`TauCeti.mul_sum_smul_eq_smul_of_pairwise_mul_eq_zero`,
+  {forward}`TauCeti.sum_smul_mul_eq_smul_of_pairwise_mul_eq_zero`: in a finite family with pairwise
+  zero products, $`e_i \left(\sum_k c_k e_k\right) = c_i e_i` and
+  $`\left(\sum_k c_k e_k\right) e_i = c_i e_i` for each idempotent member $`e_i` (not necessarily
+  unital).
+* {forward}`TauCeti.isIdempotentElem_of_pairwise_mul_eq_zero_of_sum_eq_one`: in a finite family with
+  pairwise zero products summing to $`1`, each member is idempotent. The forms
+  {forward}`TauCeti.mul_sum_smul_eq_smul_of_pairwise_mul_eq_zero_of_sum_eq_one` and
+  {forward}`TauCeti.sum_smul_mul_eq_smul_of_pairwise_mul_eq_zero_of_sum_eq_one` of the extraction
+  identities, which assume the family sums to $`1`, use it.
 -/
 
 public section
 
 namespace IsIdempotentElem
 
-/-- If `e` and `e + y` are idempotents, then `e y + y e + y y = y`. -/
+/-- If {lean}`e` and $`e + y` are idempotents, then $`e y + y e + y y = y`. -/
 theorem mul_add_mul_add_mul_eq {R : Type*} [NonUnitalNonAssocRing R] {e y : R}
     (he : IsIdempotentElem e) (hey : IsIdempotentElem (e + y)) : e * y + y * e + y * y = y := by
   have h := hey.eq
@@ -107,8 +113,9 @@ section Ring
 
 variable {R : Type*} [Ring R] {p : R}
 
-/-- **Componentwise multiplication**: for an idempotent `p` commuting with `x` and `y`, elements of
-the form `p x + (1 - p) y` multiply componentwise, as they would in `p R p × (1 - p) R (1 - p)`. -/
+/-- *Componentwise multiplication*: for an idempotent {lean}`p` commuting with {lean}`x` and
+{lean}`y`, elements of the form {lean}`p * x + (1 - p) * y` multiply componentwise, as they would in
+$`p R p \times (1 - p) R (1 - p)`. -/
 theorem mul_add_one_sub_mul (he : IsIdempotentElem p) {x y : R} (hx : Commute p x)
     (hy : Commute p y) (x' y' : R) :
     (p * x + (1 - p) * y) * (p * x' + (1 - p) * y') = p * (x * x') + (1 - p) * (y * y') := by
@@ -119,23 +126,27 @@ theorem mul_add_one_sub_mul (he : IsIdempotentElem p) {x y : R} (hx : Commute p 
         (y - y * p - p * y + p * y * p) * y' := by noncomm_ring
     _ = _ := by rw [h1, h3, h2]; noncomm_ring
 
-/-- For an idempotent `p` commuting with `x`, the map `x ↦ p * x + 1 - p` is multiplicative:
-`p * x + 1 - p` acts as `x` on the range of `p` and as the identity on the range of `1 - p`. This
-is `IsIdempotentElem.mul_add_one_sub_mul` with second components `1`. -/
+/-- For an idempotent {lean}`p` commuting with {lean}`x`, the map $`x \mapsto p \cdot x + 1 - p` is
+multiplicative: $`p \cdot x + 1 - p` acts as {lean}`x` on the range of {lean}`p` and as the identity
+on the range of $`1 - p`. This is {name}`IsIdempotentElem.mul_add_one_sub_mul` with second
+components $`1`. -/
 theorem mul_add_one_sub_mul_mul_add_one_sub (hp : IsIdempotentElem p) {x : R} (hx : Commute p x)
     (y : R) : (p * x + 1 - p) * (p * y + 1 - p) = p * (x * y) + 1 - p := by
   simpa [add_sub_assoc] using hp.mul_add_one_sub_mul hx (Commute.one_right p) y 1
 
-/-- For an idempotent `p`, the elements `a • p + b • (1 - p)` multiply coefficientwise:
-`(a • p + b • (1 - p)) * (c • p + d • (1 - p)) = (a * c) • p + (b * d) • (1 - p)`. -/
+/-- For an idempotent {lean}`p`, the elements $`a \cdot p + b \cdot (1 - p)` multiply
+coefficientwise:
+$`(a \cdot p + b \cdot (1 - p)) \cdot (c \cdot p + d \cdot (1 - p)) = (a \cdot c) \cdot p + (b \cdot d) \cdot (1 - p)`.
+-/
 theorem smul_add_smul_one_sub_mul_smul_add_smul_one_sub {S : Type*} [CommSemiring S]
     [Algebra S R] (hp : IsIdempotentElem p) (a b c d : S) :
     (a • p + b • (1 - p)) * (c • p + d • (1 - p)) = (a * c) • p + (b * d) • (1 - p) := by
   simp only [add_mul, mul_add, smul_mul_smul_comm, sub_mul, mul_sub, one_mul, mul_one, hp.eq,
     sub_self, smul_zero, sub_zero, add_zero, zero_add]
 
-/-- For an idempotent `p` such that `a ↦ a • p` is injective, the coefficient `a` of
-`a • p + b • (1 - p)` is determined by the element: multiplying by `p` leaves `a • p`. -/
+/-- For an idempotent {lean}`p` such that $`a \mapsto a \cdot p` is injective, the coefficient
+{lean}`a` of $`a \cdot p + b \cdot (1 - p)` is determined by the element: multiplying by {lean}`p`
+leaves $`a \cdot p`. -/
 theorem eq_of_smul_add_smul_one_sub_eq {S : Type*} [CommSemiring S] [Algebra S R]
     (hp : IsIdempotentElem p) (hinj : Function.Injective fun a : S => a • p) {a b c d : S}
     (h : a • p + b • (1 - p) = c • p + d • (1 - p)) : a = c := by
@@ -144,15 +155,16 @@ theorem eq_of_smul_add_smul_one_sub_eq {S : Type*} [CommSemiring S] [Algebra S R
     add_zero] at hp'
   exact hinj hp'
 
-/-- For an idempotent `p`, the elements `c • p + (1 - p)` multiply through their scalar
-coefficients: `(c • p + (1 - p)) * (d • p + (1 - p)) = (c * d) • p + (1 - p)`. -/
+/-- For an idempotent {lean}`p`, the elements $`c \cdot p + (1 - p)` multiply through their scalar
+coefficients: $`(c \cdot p + (1 - p)) \cdot (d \cdot p + (1 - p)) = (c \cdot d) \cdot p + (1 - p)`.
+-/
 theorem smul_add_one_sub_mul_smul_add_one_sub {S : Type*} [CommSemiring S] [Algebra S R]
     (hp : IsIdempotentElem p) (c d : S) :
     (c • p + (1 - p)) * (d • p + (1 - p)) = (c * d) • p + (1 - p) := by
   simpa using hp.smul_add_smul_one_sub_mul_smul_add_smul_one_sub c 1 d 1
 
-/-- For an idempotent `p` commuting with a unit `u`, `p * u + 1 - p` is a unit, with inverse
-`p * u⁻¹ + 1 - p`. -/
+/-- For an idempotent {lean}`p` commuting with a unit {lean}`u`, $`p \cdot u + 1 - p` is a unit,
+with inverse $`p \cdot u^{-1} + 1 - p`. -/
 theorem isUnit_mul_add_one_sub (hp : IsIdempotentElem p) {u : R} (hu : IsUnit u)
     (hc : Commute p u) : IsUnit (p * u + 1 - p) := by
   obtain ⟨u, rfl⟩ := hu
@@ -161,15 +173,15 @@ theorem isUnit_mul_add_one_sub (hp : IsIdempotentElem p) {u : R} (hu : IsUnit u)
   · rw [hp.mul_add_one_sub_mul_mul_add_one_sub hc.units_inv_right, Units.inv_mul, mul_one,
       add_sub_cancel_left]
 
-/-- For an idempotent `p`, `2 p - 1` squares to `1`. -/
+/-- For an idempotent {lean}`p`, $`2 p - 1` squares to $`1`. -/
 theorem two_mul_sub_one_mul_self (hp : IsIdempotentElem p) : (2 * p - 1) * (2 * p - 1) = 1 := by
   simp only [two_mul, add_mul, mul_add, sub_mul, mul_sub, one_mul, mul_one, hp.eq]
   abel
 
-/-- **Compressing a product by an idempotent.** For an idempotent `p`, the compression of `x`
-differs from the product of the compressions of `y` and `z` by the compression of `x - y z` plus
-the cross term through `1 - p`:
-`p x p - (p y p)(p z p) = p (x - y z) p + p y (1 - p) · (1 - p) z p`. -/
+/-- *Compressing a product by an idempotent.* For an idempotent {lean}`p`, the compression of
+{lean}`x` differs from the product of the compressions of {lean}`y` and {lean}`z` by the compression
+of {lean}`x - y * z` plus the cross term through $`1 - p`:
+$`p x p - (p y p)(p z p) = p (x - y z) p + p y (1 - p) \cdot (1 - p) z p`. -/
 theorem compress_sub_compress_mul_compress (hp : IsIdempotentElem p) (x y z : R) :
     p * x * p - p * y * p * (p * z * p) =
       p * (x - y * z) * p + p * y * (1 - p) * ((1 - p) * z * p) := by
@@ -200,15 +212,15 @@ end IsIdempotentElem
 
 namespace TauCeti
 
-/-- If `u * u = 1`, then `1 + u` squares to `(1 + u) + (1 + u)` (so after dividing by `2`,
-`2⁻¹ • (1 + u)` is idempotent). -/
+/-- If $`u \cdot u = 1`, then $`1 + u` squares to $`(1 + u) + (1 + u)` (so after dividing by $`2`,
+$`2^{-1} \cdot (1 + u)` is idempotent). -/
 theorem one_add_mul_self_of_mul_self_eq_one {R : Type*} [NonAssocSemiring R] {u : R}
     (hu : u * u = 1) :
     (1 + u) * (1 + u) = (1 + u) + (1 + u) := by
   rw [add_mul, one_mul, mul_add, mul_one, hu, add_comm u 1]
 
-/-- If `u * u = 1` and `u * v + v * u = 0`, then `(1 + u) * (1 + v) * (1 + u)` reduces to
-`(1 + u) + (1 + u)`. -/
+/-- If $`u \cdot u = 1` and $`u \cdot v + v \cdot u = 0`, then
+$`(1 + u) \cdot (1 + v) \cdot (1 + u)` reduces to $`(1 + u) + (1 + u)`. -/
 theorem one_add_mul_one_add_mul_one_add_of_mul_self_eq_one {R : Type*} [Semiring R] {u v : R}
     (hu : u * u = 1) (huv : u * v + v * u = 0) :
     (1 + u) * (1 + v) * (1 + u) = (1 + u) + (1 + u) := by
@@ -226,19 +238,19 @@ theorem one_add_mul_one_add_mul_one_add_of_mul_self_eq_one {R : Type*} [Semiring
     _ = (1 + u) + (1 + u) := by
           rw [hu, huv, hv, add_zero, add_zero, add_comm u 1]
 
-/-- If `u ^ 3 = 1`, then right multiplication by `u` fixes `1 + u + u ^ 2`. -/
+/-- If $`u^3 = 1`, then right multiplication by {lean}`u` fixes $`1 + u + u^2`. -/
 theorem one_add_add_sq_mul_of_pow_three_eq_one {R : Type*} [Semiring R] {u : R}
     (hu : u ^ 3 = 1) : (1 + u + u ^ 2) * u = 1 + u + u ^ 2 := by
   rw [add_mul, add_mul, one_mul, ← pow_two, ← pow_succ, hu, add_comm _ (1 : R), add_assoc]
 
-/-- If `u ^ 3 = 1`, then right multiplication by `u ^ 2` fixes `1 + u + u ^ 2`. -/
+/-- If $`u^3 = 1`, then right multiplication by $`u^2` fixes $`1 + u + u^2`. -/
 theorem one_add_add_sq_mul_sq_of_pow_three_eq_one {R : Type*} [Semiring R] {u : R}
     (hu : u ^ 3 = 1) : (1 + u + u ^ 2) * u ^ 2 = 1 + u + u ^ 2 := by
   rw [sq u, ← mul_assoc, ← sq, one_add_add_sq_mul_of_pow_three_eq_one hu,
     one_add_add_sq_mul_of_pow_three_eq_one hu]
 
-/-- If `u ^ 3 = 1`, then `1 + u + u ^ 2` squares to `3 * (1 + u + u ^ 2)` (so after dividing by
-`3`, `3⁻¹ • (1 + u + u ^ 2)` is idempotent). -/
+/-- If $`u^3 = 1`, then $`1 + u + u^2` squares to $`3 \cdot (1 + u + u^2)` (so after dividing by
+$`3`, $`3^{-1} \cdot (1 + u + u^2)` is idempotent). -/
 theorem one_add_add_sq_mul_self_of_pow_three_eq_one {R : Type*} [Semiring R] {u : R}
     (hu : u ^ 3 = 1) :
     (1 + u + u ^ 2) * (1 + u + u ^ 2) = 3 * (1 + u + u ^ 2) := by
@@ -246,9 +258,9 @@ theorem one_add_add_sq_mul_self_of_pow_three_eq_one {R : Type*} [Semiring R] {u 
     one_add_add_sq_mul_sq_of_pow_three_eq_one hu, ← two_add_one_eq_three, add_mul, two_mul,
     one_mul]
 
-/-- If `u ^ 3 = 1` and `v` commutes with `u` up to a scalar `c` with `1 + c + c ^ 2 = 0`
-(`v * u = c • (u * v)`), then `(1 + u + u ^ 2) * (1 + v + v ^ 2) * (1 + u + u ^ 2)` reduces to
-`3 * (1 + u + u ^ 2)`. -/
+/-- If $`u^3 = 1` and {lean}`v` commutes with {lean}`u` up to a scalar {lean}`c` with
+$`1 + c + c^2 = 0` ($`v \cdot u = c \cdot (u \cdot v)`), then
+$`(1 + u + u^2) \cdot (1 + v + v^2) \cdot (1 + u + u^2)` reduces to $`3 \cdot (1 + u + u^2)`. -/
 theorem one_add_add_sq_mul_one_add_add_sq_mul_one_add_add_sq_of_pow_three_eq_one {k A : Type*}
     [CommRing k] [Semiring A] [Algebra k A] {c : k} {u v : A} (hc : 1 + c + c ^ 2 = 0)
     (hu : u ^ 3 = 1) (hvu : v * u = c • (u * v)) :
@@ -286,16 +298,18 @@ section Family
 variable {ι K R : Type*} {s : Finset ι} {e : ι → R} {i : ι} [NonUnitalSemiring R]
   [SMulZeroClass K R]
 
-/-- In a finite family with pairwise zero products, multiplying a combination `∑ₖ cₖ eₖ` on the
-left by an idempotent member `eᵢ` extracts its `i`-th term: `eᵢ (∑ₖ cₖ eₖ) = cᵢ eᵢ`. -/
+/-- In a finite family with pairwise zero products, multiplying a combination $`\sum_k c_k e_k` on
+the left by an idempotent member $`e_i` extracts its {lean}`i`-th term:
+$`e_i \left(\sum_k c_k e_k\right) = c_i e_i`. -/
 theorem mul_sum_smul_eq_smul_of_pairwise_mul_eq_zero [SMulCommClass K R R]
     (he : (s : Set ι).Pairwise fun i j ↦ e i * e j = 0) (hidem : IsIdempotentElem (e i))
     (c : ι → K) (hi : i ∈ s) : e i * ∑ k ∈ s, c k • e k = c i • e i := by
   rw [Finset.mul_sum, Finset.sum_eq_single_of_mem i hi fun k hk hki ↦ by
     rw [mul_smul_comm, he hi hk hki.symm, smul_zero], mul_smul_comm, hidem.eq]
 
-/-- In a finite family with pairwise zero products, multiplying a combination `∑ₖ cₖ eₖ` on the
-right by an idempotent member `eᵢ` extracts its `i`-th term: `(∑ₖ cₖ eₖ) eᵢ = cᵢ eᵢ`. -/
+/-- In a finite family with pairwise zero products, multiplying a combination $`\sum_k c_k e_k` on
+the right by an idempotent member $`e_i` extracts its {lean}`i`-th term:
+$`\left(\sum_k c_k e_k\right) e_i = c_i e_i`. -/
 theorem sum_smul_mul_eq_smul_of_pairwise_mul_eq_zero [IsScalarTower K R R]
     (he : (s : Set ι).Pairwise fun i j ↦ e i * e j = 0) (hidem : IsIdempotentElem (e i))
     (c : ι → K) (hi : i ∈ s) : (∑ k ∈ s, c k • e k) * e i = c i • e i := by
@@ -309,7 +323,7 @@ section CompleteFamily
 variable {ι K R : Type*} [Semiring R] {s : Finset ι} {e : ι → R} {i : ι}
   [SMulZeroClass K R]
 
-/-- In a finite family with pairwise zero products summing to `1`, each member is idempotent. -/
+/-- In a finite family with pairwise zero products summing to $`1`, each member is idempotent. -/
 theorem isIdempotentElem_of_pairwise_mul_eq_zero_of_sum_eq_one
     (he : (s : Set ι).Pairwise fun i j ↦ e i * e j = 0) (h1 : ∑ k ∈ s, e k = 1) (hi : i ∈ s) :
     IsIdempotentElem (e i) :=
@@ -317,16 +331,18 @@ theorem isIdempotentElem_of_pairwise_mul_eq_zero_of_sum_eq_one
     ⟨fun a b hab ↦ he a.property b.property (Subtype.coe_ne_coe.2 hab),
       by rw [Finset.sum_coe_sort, h1]⟩).idem ⟨i, hi⟩
 
-/-- In a finite family with pairwise zero products summing to `1`, multiplying a combination
-`∑ₖ cₖ eₖ` on the left by `eᵢ` extracts its `i`-th term: `eᵢ (∑ₖ cₖ eₖ) = cᵢ eᵢ`. -/
+/-- In a finite family with pairwise zero products summing to $`1`, multiplying a combination
+$`\sum_k c_k e_k` on the left by $`e_i` extracts its {lean}`i`-th term:
+$`e_i \left(\sum_k c_k e_k\right) = c_i e_i`. -/
 theorem mul_sum_smul_eq_smul_of_pairwise_mul_eq_zero_of_sum_eq_one [SMulCommClass K R R]
     (he : (s : Set ι).Pairwise fun i j ↦ e i * e j = 0) (h1 : ∑ k ∈ s, e k = 1) (c : ι → K)
     (hi : i ∈ s) : e i * ∑ k ∈ s, c k • e k = c i • e i :=
   mul_sum_smul_eq_smul_of_pairwise_mul_eq_zero he
     (isIdempotentElem_of_pairwise_mul_eq_zero_of_sum_eq_one he h1 hi) c hi
 
-/-- In a finite family with pairwise zero products summing to `1`, multiplying a combination
-`∑ₖ cₖ eₖ` on the right by `eᵢ` extracts its `i`-th term: `(∑ₖ cₖ eₖ) eᵢ = cᵢ eᵢ`. -/
+/-- In a finite family with pairwise zero products summing to $`1`, multiplying a combination
+$`\sum_k c_k e_k` on the right by $`e_i` extracts its {lean}`i`-th term:
+$`\left(\sum_k c_k e_k\right) e_i = c_i e_i`. -/
 theorem sum_smul_mul_eq_smul_of_pairwise_mul_eq_zero_of_sum_eq_one [IsScalarTower K R R]
     (he : (s : Set ι).Pairwise fun i j ↦ e i * e j = 0) (h1 : ∑ k ∈ s, e k = 1) (c : ι → K)
     (hi : i ∈ s) : (∑ k ∈ s, c k • e k) * e i = c i • e i :=

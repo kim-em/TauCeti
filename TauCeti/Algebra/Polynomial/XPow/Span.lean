@@ -8,17 +8,20 @@ module
 public import Mathlib.Algebra.Polynomial.Basis
 public import Mathlib.Algebra.Algebra.Tower
 public import Mathlib.LinearAlgebra.Basis.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Spanning a module over a polynomial ring by the powers of `X`
+# Spanning a module over a polynomial ring by the powers of $`X`
 
-The `R[X]`-span of a family `m` in a module over `R[X]` is, as an `R`-module, the supremum of
-the `R`-submodules spanned by the elements `X ^ i • m k` with `k` ranging over the index type.
+The $`R[X]`-span of a family $`m` in a module over $`R[X]` is, as an $`R`-module, the supremum of
+the $`R`-submodules spanned by the elements $`X^i \cdot m k` with $`k` ranging over the index type.
 
 ## Main declarations
 
-* `TauCeti.iSup_span_range_X_pow_smul`: these `R`-submodules have supremum the `R[X]`-span
-  of `m`, restricted to `R`.
+* {forward}`TauCeti.iSup_span_range_X_pow_smul`: these $`R`-submodules have supremum the
+  $`R[X]`-span of $`m`, restricted to $`R`.
 -/
 
 public section
@@ -27,8 +30,8 @@ namespace TauCeti
 
 open Polynomial
 
-/-- The `R`-submodules spanned by `X ^ i • m k`, for `i : ℕ`, have supremum the `R[X]`-span
-of `m`, viewed as an `R`-submodule. -/
+/-- The {lean}`R`-submodules spanned by $`X^i \cdot m k`, for $`i : \mathbb{N}`, have supremum the
+$`R[X]`-span of {lean}`m`, viewed as an {lean}`R`-submodule. -/
 theorem iSup_span_range_X_pow_smul {R : Type*} [Semiring R]
     {M : Type*} [AddCommMonoid M] [Module R[X] M] [Module R M] [IsScalarTower R R[X] M]
     {ι : Type*} (m : ι → M) :

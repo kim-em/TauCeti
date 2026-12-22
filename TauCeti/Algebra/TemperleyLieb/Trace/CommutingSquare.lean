@@ -8,17 +8,19 @@ module
 public import TauCeti.Algebra.TemperleyLieb.Trace.Expectation
 public import TauCeti.RingTheory.TraceFunctional.CommutingSquare
 
+set_option doc.verso true
+
 /-!
 # Commuting squares in the algebraic trace quotient tower
 
-Over a field with `δ ≠ 0`, the quotient expectation is last-strand closure scaled by
-`δ⁻¹`. It commutes with adding a first strand, so the shifted and ordinary rows form
-commuting squares for the normalized trace `δ⁻ⁿ tr` at every level.
+Over a field with $`\delta \ne 0`, the quotient expectation is last-strand closure scaled by
+$`\delta^{-1}`. It commutes with adding a first strand, so the shifted and ordinary rows form
+commuting squares for the normalized trace $`\delta^{-n} tr` at every level.
 
 ## References
 
-* V. F. R. Jones, *Index for subfactors*, Invent. Math. 72 (1983), 1–25, §§4–5.
-* V. F. R. Jones and V. S. Sunder, *Introduction to subfactors*, LMS Lecture Note Series 234,
+* V. F. R. Jones, _Index for subfactors_, Invent. Math. 72 (1983), 1–25, §§4–5.
+* V. F. R. Jones and V. S. Sunder, _Introduction to subfactors_, LMS Lecture Note Series 234,
   Cambridge University Press, 1997, §5.1.
 -/
 

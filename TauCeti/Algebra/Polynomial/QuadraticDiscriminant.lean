@@ -80,11 +80,11 @@ Adapted from the FLT project
 FLT/Mathlib/Algebra/Polynomial/QuadraticDiscriminant.lean at commit bc2fe8ff7396, FLT PR #1088,
 Apache 2.0). That file's own header lists its authors as Kevin Buzzard and Claude; following
 this repository's convention for adapted material, the upstream authorship is credited here
-rather than in the copyright header. Ported with the source's {attr}`@[expose]` dropped, and without its
-companion the file FLT/Mathlib/Algebra/Polynomial/Splits.lean: that file's auxiliary lemma on
-splitting of polynomials of degree at most two with a root is superseded here by Mathlib's own
-{name}`Polynomial.Splits.of_natDegree_eq_two`, which the one consumer can use directly since it
-knows the degree is exactly two.
+rather than in the copyright header. Ported with the source's {attr}`@[expose]` dropped, and
+without its companion the file FLT/Mathlib/Algebra/Polynomial/Splits.lean: that file's
+auxiliary lemma on splitting of polynomials of degree at most two with a root is superseded
+here by Mathlib's own {name}`Polynomial.Splits.of_natDegree_eq_two`, which the one consumer can
+use directly since it knows the degree is exactly two.
 -/
 
 public section

@@ -9,67 +9,74 @@ public import TauCeti.Algebra.TypeAHeckeAlgebra.AtomicModel.Basic
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Jimbo.Trace
 public import TauCeti.LinearAlgebra.Finsupp.SignReversal
 public import TauCeti.Data.Fin.Tuple.Sort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The atomic model of positive letters is the Jimbo representation
 
-Let `ι` be a linearly ordered alphabet all of whose letters are positive, and `q` a unit of a
-commutative ring `R`, with `Q = q ^ 2` and `gᵢ = q Tᵢ`. On a two-letter block `{a ⊗ b, b ⊗ a}`,
-`a < b`, the signed checked R-matrix `TauCeti.signedCheckedR pos q` has the matrix
-`[[Q - 1, -q], [-q, 0]]`, while in the Jimbo R-matrix `TauCeti.KnotTheory.jimboGenerator q` on the
-alphabet with the reversed order the matrix of `q Tᵢ` is `[[Q - 1, q], [q, 0]]`. The two differ
-only in the sign of the off-diagonal entries, and this sign is removed by the diagonal *word sign*
-`ε(w) = sign (Tuple.sort w)`, the sign of the stable sorting permutation of the word `w`: it
-changes sign when two different adjacent letters are exchanged
-(`Tuple.sign_sort_comp_swap`), and it is `1` on weakly increasing words.
+Let $`\iota` be a linearly ordered alphabet all of whose letters are positive, and $`q` a unit of a
+commutative ring $`R`, with $`Q = q^2` and $`g_i = q T_i`. On a two-letter block
+$`\{a \otimes b, b \otimes a\}`, $`a < b`, the signed checked R-matrix
+{name}`TauCeti.signedCheckedR` at the predicate $`\mathrm{pos}` and the unit $`q` has the matrix
+$`[[Q - 1, -q], [-q, 0]]`, while in the Jimbo R-matrix {name}`TauCeti.KnotTheory.jimboGenerator` at
+$`q` on the alphabet with the reversed order the matrix of $`q T_i` is $`[[Q - 1, q], [q, 0]]`. The
+two differ only in the sign of the off-diagonal entries, and this sign is removed by the diagonal
+_word sign_ $`\varepsilon(w)` given by {name}`Equiv.Perm.sign` of {name}`Tuple.sort` applied to
+$`w`, the sign of the stable sorting permutation of the word $`w`: it changes sign when two
+different adjacent letters are exchanged ({name}`Tuple.sign_sort_comp_swap`), and it is $`1` on
+weakly increasing words.
 
-For an order isomorphism `e : ιᵒᵈ ≃o κ` from the reversed alphabet, the linear isomorphism
-`TauCeti.signedReversalEquiv e` of word spaces sends the basis word `w` to `ε(w)` times the
-relabelled word `e ∘ toDual ∘ w`. It conjugates the signed checked R-matrix on two adjacent
-strands to `q` times the Jimbo R-matrix at the *same* parameter `q`
-(`TauCeti.signedCheckedR_eq_conj_jimboGenerator`). Hence the signed checked representation
-`TauCeti.TypeAHeckeAlgebra.signedChecked pos q` of the Hecke algebra on `n` strands is conjugate to
-the Jimbo representation `TauCeti.TypeAHeckeAlgebra.jimbo κ q`
-(`TauCeti.TypeAHeckeAlgebra.signedChecked_eq_conj_jimbo`). Without the word sign, the colour
-reversal alone conjugates the signed checked R-matrix to `-q` times the Jimbo R-matrix at the
-parameter `-q` (`TauCeti.signedCheckedR_eq_jimboGenerator`); on the Hecke algebra this is the
-comparison through the sign twist `TauCeti.TypeAHeckeAlgebra.negEquiv`, `Tᵢ ↦ -Tᵢ`
-(`TauCeti.TypeAHeckeAlgebra.signedChecked_eq_conj_jimbo_negEquiv`).
+For an order isomorphism $`e : \iota^{od} \simeq o \kappa` from the reversed alphabet, the linear
+isomorphism $`\operatorname{signedReversalEquiv}(e)` of word spaces sends the basis word $`w` to
+$`\varepsilon(w)` times the relabelled word $`e \circ \operatorname{toDual} \circ w`. It conjugates
+the signed checked R-matrix on two adjacent strands to $`q` times the Jimbo R-matrix at the _same_
+parameter $`q` ({forward}`TauCeti.signedCheckedR_eq_conj_jimboGenerator`). Hence the signed checked
+representation {name}`TauCeti.TypeAHeckeAlgebra.signedChecked` at the predicate $`\mathrm{pos}` and
+the unit $`q` of the Hecke algebra on $`n` strands is conjugate to the Jimbo representation
+$`\operatorname{jimbo}(\kappa, q)`
+({forward}`TauCeti.TypeAHeckeAlgebra.signedChecked_eq_conj_jimbo`). Without the word sign, the
+colour reversal alone conjugates the signed checked R-matrix to $`-q` times the Jimbo R-matrix at
+the parameter $`-q` ({name}`TauCeti.signedCheckedR_eq_jimboGenerator`); on the Hecke algebra this is
+the comparison through the sign twist {name}`TauCeti.TypeAHeckeAlgebra.negEquiv`,
+$`T_i \mapsto -T_i` ({forward}`TauCeti.TypeAHeckeAlgebra.signedChecked_eq_conj_jimbo_negEquiv`).
 
-Since the word sign is diagonal, the comparison carries product densities to product densities,
-with the weights pulled back along the relabelling. So the atomic trace of weights `p ∘ e ∘ toDual`
-is the trace of the Jimbo representation against the product density of `p`
-(`TauCeti.TypeAHeckeAlgebra.atomicTrace_eq_trace_jimbo`). For the colours `Fin N`, reversed by
-`Fin.rev`, Turaev's enhancement weights `q ^ (N - 1 - 2a)` pull back to the inverse weights
-`q⁻¹ ^ (N - 1 - 2a)`, proportional to `Q ^ a`: the atomic trace of these weights is exactly the
-Turaev–Jimbo weighted trace `TauCeti.TypeAHeckeAlgebra.jimboWeightedTrace`
-(`TauCeti.TypeAHeckeAlgebra.atomicTrace_jimboWeight_inv_eq_jimboWeightedTrace`). All of this
-holds over every commutative ring and every unit `q`.
+Since the word sign is diagonal, the comparison carries product densities to product densities, with
+the weights pulled back along the relabelling. So the atomic trace of weights
+$`p \circ e \circ \operatorname{toDual}` is the trace of the Jimbo representation against the
+product density of $`p` ({forward}`TauCeti.TypeAHeckeAlgebra.atomicTrace_eq_trace_jimbo`). For the
+colours {forward_lean}`Fin N`, reversed by {name}`Fin.rev`, Turaev's enhancement weights
+$`q^{N - 1 - 2a}` pull back to the inverse weights $`{q^{-1}}^{N - 1 - 2a}`, proportional to $`Q^a`:
+the atomic trace of these weights is exactly the Turaev–Jimbo weighted trace
+{name}`TauCeti.TypeAHeckeAlgebra.jimboWeightedTrace`
+({forward}`TauCeti.TypeAHeckeAlgebra.atomicTrace_jimboWeight_inv_eq_jimboWeightedTrace`). All of
+this holds over every commutative ring and every unit $`q`.
 
 ## Main definitions
 
-* `TauCeti.signedReversalEquiv`: the word-sign twisted colour reversal of word spaces.
+* {forward}`TauCeti.signedReversalEquiv`: the word-sign twisted colour reversal of word spaces.
 
 ## Main results
 
-* `TauCeti.signedCheckedR_eq_conj_jimboGenerator`: on adjacent strands the signed checked
-  R-matrix of positive letters is conjugate to `q` times the Jimbo R-matrix at `q`.
-* `TauCeti.TypeAHeckeAlgebra.signedChecked_eq_conj_jimbo`: the signed checked representation of
-  positive letters is conjugate to the Jimbo representation at the same parameter.
-* `TauCeti.TypeAHeckeAlgebra.signedChecked_eq_conj_jimbo_negEquiv`: it is also the Jimbo
-  representation at `-q`, through the colour reversal and the sign twist.
-* `TauCeti.TypeAHeckeAlgebra.atomicTrace_eq_trace_jimbo`: atomic traces of positive letters are
-  density-weighted traces of the Jimbo representation.
-* `TauCeti.TypeAHeckeAlgebra.atomicTrace_jimboWeight_inv_eq_jimboWeightedTrace`: with the
+* {forward}`TauCeti.signedCheckedR_eq_conj_jimboGenerator`: on adjacent strands the signed checked
+  R-matrix of positive letters is conjugate to $`q` times the Jimbo R-matrix at $`q`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.signedChecked_eq_conj_jimbo`: the signed checked
+  representation of positive letters is conjugate to the Jimbo representation at the same parameter.
+* {forward}`TauCeti.TypeAHeckeAlgebra.signedChecked_eq_conj_jimbo_negEquiv`: it is also the Jimbo
+  representation at $`-q`, through the colour reversal and the sign twist.
+* {forward}`TauCeti.TypeAHeckeAlgebra.atomicTrace_eq_trace_jimbo`: atomic traces of positive letters
+  are density-weighted traces of the Jimbo representation.
+* {forward}`TauCeti.TypeAHeckeAlgebra.atomicTrace_jimboWeight_inv_eq_jimboWeightedTrace`: with the
   inverse enhancement weights the atomic trace is the Turaev–Jimbo weighted trace.
 
 ## References
 
-* M. Jimbo, *A q-analogue of U(gl(N+1)), Hecke algebra, and the Yang-Baxter equation*, Lett.
+* M. Jimbo, _A q-analogue of U(gl(N+1)), Hecke algebra, and the Yang-Baxter equation_, Lett.
   Math. Phys. 11 (1986), 247–252.
-* V. G. Turaev, *The Yang-Baxter equation and invariants of links*, Invent. Math. 92 (1988),
+* V. G. Turaev, _The Yang-Baxter equation and invariants of links_, Invent. Math. 92 (1988),
   527–553.
-* Yu. A. Neretin, *Some remarks on traces on the infinite-dimensional Iwahori–Hecke algebra*,
+* Yu. A. Neretin, _Some remarks on traces on the infinite-dimensional Iwahori–Hecke algebra_,
   arXiv:2101.02133, §§1.6–1.7, for the signed product model.
 -/
 
@@ -81,9 +88,10 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R] {ι κ : Type*} [LinearOrder ι] [LinearOrder κ] {n : ℕ}
 
-/-- The word-sign twisted colour reversal: for an order isomorphism `e : ιᵒᵈ ≃o κ` from the
-reversed alphabet, the linear isomorphism of word spaces sending the basis word `w` to
-`sign (Tuple.sort w)` times the relabelled word `e ∘ toDual ∘ w`. -/
+/-- The word-sign twisted colour reversal: for an order isomorphism
+$`e : \iota^{od} \simeq o \kappa` from the reversed alphabet, the linear isomorphism of word spaces
+sending the basis word $`w` to $`\operatorname{sign}(\operatorname{sort}(w))` times the relabelled
+word {forward_lean}`e ∘ toDual ∘ w`. -/
 noncomputable def signedReversalEquiv (e : ιᵒᵈ ≃o κ) :
     ((Fin n → ι) →₀ R) ≃ₗ[R] ((Fin n → κ) →₀ R) :=
   (signEquiv R fun w : Fin n → ι ↦ Equiv.Perm.sign (Tuple.sort w)).trans
@@ -105,8 +113,9 @@ theorem signedReversalEquiv_symm_single (e : ιᵒᵈ ≃o κ) (w : Fin n → ι
   rw [LinearEquiv.symm_apply_eq, signedReversalEquiv_single, smul_smul, ← Units.val_mul,
     Int.units_mul_self, Units.val_one, one_smul]
 
-/-- The coefficient of the relabelled word `e ∘ toDual ∘ w` in the word-sign twisted colour
-reversal of `v` is the word sign of `w` times the coefficient of `w` in `v`. -/
+/-- The coefficient of the relabelled word {lean}`e ∘ toDual ∘ w` in the word-sign twisted colour
+reversal of {lean}`v` is the word sign of {lean}`w` times the coefficient of {lean}`w` in {lean}`v`.
+-/
 @[simp]
 theorem signedReversalEquiv_apply (e : ιᵒᵈ ≃o κ) (v : (Fin n → ι) →₀ R) (w : Fin n → ι) :
     signedReversalEquiv e v (fun i ↦ e (toDual (w i))) =
@@ -128,7 +137,8 @@ private theorem signedReversalEquiv_single_one (e : ιᵒᵈ ≃o κ) (w : Fin n
   rw [signedReversalEquiv_single, ← smul_single_one, Int.smul_one_eq_cast]
 
 /-- On two adjacent strands, the word-sign twisted colour reversal intertwines the signed checked
-R-matrix of positive letters with `q` times the Jimbo R-matrix at `q`, on basis words. -/
+R-matrix of positive letters with {lean}`q` times the Jimbo R-matrix at {lean}`q`, on basis words.
+-/
 private theorem signedReversalEquiv_signedCheckedR_single (hpos : ∀ a, pos a) (e : ιᵒᵈ ≃o κ)
     (q : Rˣ) (i : Fin (n - 1)) (w : Fin n → ι) :
     signedReversalEquiv e
@@ -163,10 +173,10 @@ private theorem signedReversalEquiv_signedCheckedR_single (hpos : ∀ a, pos a) 
     match_scalars
     ring
 
-/-- **The Jimbo comparison through the word sign.** If every letter is positive, then on two
-adjacent strands the signed checked R-matrix at a unit `q` is the conjugate of `q` times the Jimbo
-R-matrix at the same parameter `q` on the reversed alphabet `κ`, by the word-sign twisted colour
-reversal. -/
+/-- *The Jimbo comparison through the word sign.* If every letter is positive, then on two adjacent
+strands the signed checked R-matrix at a unit {lean}`q` is the conjugate of {lean}`q` times the
+Jimbo R-matrix at the same parameter {lean}`q` on the reversed alphabet {lean}`κ`, by the word-sign
+twisted colour reversal. -/
 theorem signedCheckedR_eq_conj_jimboGenerator (hpos : ∀ a, pos a) (e : ιᵒᵈ ≃o κ) (q : Rˣ)
     (i : Fin (n - 1)) :
     signedCheckedR pos (q : R) (BraidGroup.strand i) (BraidGroup.strandSucc i) =
@@ -192,10 +202,10 @@ theorem signedReversalEquiv_symm_conj_productDensity (e : ιᵒᵈ ≃o κ) (p :
 
 namespace TypeAHeckeAlgebra
 
-/-- **The atomic model of positive letters is the Jimbo representation.** If every letter is
-positive, the signed checked representation of the Hecke algebra on `n` strands at a unit `q` is
-the conjugate of the Jimbo representation at the same parameter `q` on the reversed alphabet `κ`,
-by the word-sign twisted colour reversal. -/
+/-- *The atomic model of positive letters is the Jimbo representation.* If every letter is positive,
+the signed checked representation of the Hecke algebra on {lean}`n` strands at a unit {lean}`q` is
+the conjugate of the Jimbo representation at the same parameter {lean}`q` on the reversed alphabet
+{lean}`κ`, by the word-sign twisted colour reversal. -/
 theorem signedChecked_eq_conj_jimbo (hpos : ∀ a, pos a) (e : ιᵒᵈ ≃o κ) (q : Rˣ)
     (x : TypeAHeckeAlgebra R q n) :
     signedChecked pos q x = (signedReversalEquiv e).symm.conj (jimbo κ q x) := by
@@ -209,10 +219,10 @@ theorem signedChecked_eq_conj_jimbo (hpos : ∀ a, pos a) (e : ιᵒᵈ ≃o κ)
       LinearEquiv.conjAlgEquiv_apply, LinearEquiv.conj_apply, LinearMap.comp_assoc]
   exact congr($h x)
 
-/-- **The atomic model of positive letters through the sign twist.** If every letter is positive,
-the signed checked representation of the Hecke algebra on `n` strands at a unit `q` is the
-conjugate, by the colour reversal of words, of the Jimbo representation at the parameter `-q`
-composed with the sign twist `TauCeti.TypeAHeckeAlgebra.negEquiv`, `T i ↦ -T i`. -/
+/-- *The atomic model of positive letters through the sign twist.* If every letter is positive, the
+signed checked representation of the Hecke algebra on {lean}`n` strands at a unit {lean}`q` is the
+conjugate, by the colour reversal of words, of the Jimbo representation at the parameter $`-q`
+composed with the sign twist {name}`TauCeti.TypeAHeckeAlgebra.negEquiv`, $`T i \mapsto -T i`. -/
 theorem signedChecked_eq_conj_jimbo_negEquiv (hpos : ∀ a, pos a) (q : Rˣ)
     (x : TypeAHeckeAlgebra R q n) :
     signedChecked pos q x =
@@ -234,9 +244,9 @@ theorem signedChecked_eq_conj_jimbo_negEquiv (hpos : ∀ a, pos a) (q : Rˣ)
     module
   exact congr($h x)
 
-/-- **Atomic traces of positive letters are Jimbo traces.** If every letter is positive, the
-atomic trace with weights pulled back along `e : ιᵒᵈ ≃o κ` is the trace of the Jimbo
-representation at the same parameter against the product density of the weights `p`. -/
+/-- *Atomic traces of positive letters are Jimbo traces.* If every letter is positive, the atomic
+trace with weights pulled back along $`e : \iota^{od} \simeq o \kappa` is the trace of the Jimbo
+representation at the same parameter against the product density of the weights {lean}`p`. -/
 theorem atomicTrace_eq_trace_jimbo (hpos : ∀ a, pos a) (e : ιᵒᵈ ≃o κ) (q : Rˣ) (p : κ → R)
     (x : TypeAHeckeAlgebra R q n) :
     atomicTrace pos q (fun a ↦ p (e (toDual a))) n x =
@@ -245,9 +255,9 @@ theorem atomicTrace_eq_trace_jimbo (hpos : ∀ a, pos a) (e : ιᵒᵈ ≃o κ) 
     ← signedReversalEquiv_symm_conj_productDensity e p, Module.End.mul_eq_comp,
     ← LinearEquiv.conj_comp, LinearMap.trace_conj', Module.End.mul_eq_comp]
 
-/-- **The Turaev–Jimbo weighted trace as an atomic trace.** For the colours `Fin N`, all
-positive, the atomic trace with the inverse enhancement weights `q⁻¹ ^ (N - 1 - 2a)` is the
-Turaev–Jimbo weighted trace on the Hecke algebra on `n` strands. -/
+/-- *The Turaev–Jimbo weighted trace as an atomic trace.* For the colours {lean}`Fin N`, all
+positive, the atomic trace with the inverse enhancement weights $`{q^{-1}}^{N - 1 - 2a}` is the
+Turaev–Jimbo weighted trace on the Hecke algebra on {lean}`n` strands. -/
 theorem atomicTrace_jimboWeight_inv_eq_jimboWeightedTrace (N : ℕ) (q : Rˣ)
     (x : TypeAHeckeAlgebra R q n) :
     atomicTrace (fun _ : Fin N ↦ True) q (KnotTheory.jimboWeight q⁻¹) n x =

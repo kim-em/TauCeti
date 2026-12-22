@@ -16,44 +16,48 @@ import Mathlib.Algebra.Ring.Regular
 import Mathlib.Tactic.LinearCombination
 import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import TauCeti.RingTheory.Semisimple.Trace.Form
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Central simple quaternion symbol algebras
 
-This file proves centrality and simplicity for the general quaternion algebra `ℍ[K,a,b,c]`. For a
-field `K` with `2` invertible, simplicity holds when `c * QuadraticAlgebra.discr a b ≠ 0`:
-completing the square reduces this case to a symbol with both parameters units, for which the norm
-criterion gives either a division algebra or a two-by-two matrix algebra. The two-parameter symbol
-`ℍ[K,a,b]` is the specialization used by the Brauer-valued invariants.
+This file proves centrality and simplicity for the general quaternion algebra
+$`\mathbb{H}[K,a,b,c]`. For a field $`K` with $`2` invertible, simplicity holds when
+{forward_lean}`c * QuadraticAlgebra.discr a b ≠ 0`: completing the square reduces this case to a
+symbol with both parameters units, for which the norm criterion gives either a division algebra or a
+two-by-two matrix algebra. The two-parameter symbol $`\mathbb{H}[K,a,b]` is the specialization used
+by the Brauer-valued invariants.
 
-Centrality only requires two to be regular: commuting with `i` and `j` forces the imaginary
-coordinates to vanish when either the `j`-square or the discriminant is regular. In particular,
+Centrality only requires two to be regular: commuting with $`i` and $`j` forces the imaginary
+coordinates to vanish when either the $`j`-square or the discriminant is regular. In particular,
 this applies over integral domains of characteristic different from two.
 
 ## Main results
 
-* `TauCeti.QuaternionAlgebra.isSimpleRing_of_j_sq_mul_discr_ne_zero`: a quaternion algebra with
-  nonzero `j`-square and nonzero discriminant is simple.
-* `TauCeti.QuaternionAlgebra.instIsSimpleRing`: quaternion symbol algebras with both parameters
-  units are simple.
-* `TauCeti.QuaternionAlgebra.nondegenerate_regularTraceForm_of_j_sq_mul_discr_ne_zero`: in
+* {forward}`TauCeti.QuaternionAlgebra.isSimpleRing_of_j_sq_mul_discr_ne_zero`: a quaternion algebra
+  with nonzero $`j`-square and nonzero discriminant is simple.
+* {forward}`TauCeti.QuaternionAlgebra.instIsSimpleRing`: quaternion symbol algebras with both
+  parameters units are simple.
+* {forward}`TauCeti.QuaternionAlgebra.nondegenerate_regularTraceForm_of_j_sq_mul_discr_ne_zero`: in
   characteristic zero, such a simple quaternion algebra has nondegenerate regular trace form.
-* `TauCeti.QuaternionAlgebra.mem_center_iff` and
-  `TauCeti.QuaternionAlgebra.isCentral_of_isLeftRegular_j_sq_or_isLeftRegular_discr`: centrality
-  when two is regular and either the `j`-square or the discriminant is regular.
-* `TauCeti.QuaternionAlgebra.isCentral_of_j_sq_ne_zero_or_discr_ne_zero`: centrality over a
+* {forward}`TauCeti.QuaternionAlgebra.mem_center_iff` and
+  {forward}`TauCeti.QuaternionAlgebra.isCentral_of_isLeftRegular_j_sq_or_isLeftRegular_discr`:
+  centrality when two is regular and either the $`j`-square or the discriminant is regular.
+* {forward}`TauCeti.QuaternionAlgebra.isCentral_of_j_sq_ne_zero_or_discr_ne_zero`: centrality over a
   domain of characteristic different from two, without requiring two to be invertible.
-* `TauCeti.QuaternionAlgebra.center_units_eq_range_unitsMap_algebraMap`: the center of a
+* {forward}`TauCeti.QuaternionAlgebra.center_units_eq_range_unitsMap_algebraMap`: the center of a
   quaternion unit group with unit symbols consists exactly of scalar units, over a base ring
   in which two is left-regular, including the split case.
 
 The split/division dichotomy used here is the norm-equation criterion in
-`TauCeti.Algebra.Quaternion.SplittingCriterion`.
+{module}`TauCeti.Algebra.Quaternion.SplittingCriterion`.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields* (2005), Chapter III, §2.
-* P. Gille and T. Szamuely, *Central Simple Algebras and Galois Cohomology* (2006), §1.1.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_ (2005), Chapter III, §2.
+* P. Gille and T. Szamuely, _Central Simple Algebras and Galois Cohomology_ (2006), §1.1.
 -/
 
 public section
@@ -82,7 +86,7 @@ instance instIsSimpleRing : IsSimpleRing ℍ[K,(a : K),(b : K)] := by
   · obtain ⟨e⟩ := hsplit
     exact IsSimpleRing.of_ringEquiv e.symm.toRingEquiv inferInstance
 
-/-- A quaternion algebra with nonzero `j`-square and nonzero discriminant is simple. -/
+/-- A quaternion algebra with nonzero $`j`-square and nonzero discriminant is simple. -/
 theorem isSimpleRing_of_j_sq_mul_discr_ne_zero {a b c : K}
     (h : c * QuadraticAlgebra.discr a b ≠ 0) : IsSimpleRing ℍ[K,a,b,c] := by
   have ⟨hc, hd⟩ := mul_ne_zero_iff.mp h
@@ -92,8 +96,9 @@ theorem isSimpleRing_of_j_sq_mul_discr_ne_zero {a b c : K}
   exact IsSimpleRing.of_ringEquiv (completeSquareEquiv a b c).symm.toRingEquiv htarget
 
 omit [Invertible (2 : K)] in
-/-- In characteristic zero, a quaternion algebra with nonzero `j`-square and nonzero discriminant
-has nondegenerate regular trace form `(x, y) ↦ Tr_K (x * y)`, since it is simple. -/
+/-- In characteristic zero, a quaternion algebra with nonzero $`j`-square and nonzero discriminant
+has nondegenerate regular trace form $`(x, y) \mapsto \operatorname{Tr}_K (x \cdot y)`, since it is
+simple. -/
 theorem nondegenerate_regularTraceForm_of_j_sq_mul_discr_ne_zero [CharZero K] {a b c : K}
     (h : c * QuadraticAlgebra.discr a b ≠ 0) :
     (Algebra.regularTraceForm K ℍ[K,a,b,c]).Nondegenerate := by
@@ -135,8 +140,8 @@ private theorem center_coordinates_eq_zero (a b c : K) (h2 : IsLeftRegular (2 : 
     linear_combination hiK
   exact ⟨h2.mul_left_eq_zero_iff.mp hI, h2.mul_left_eq_zero_iff.mp hJ, hK⟩
 
-/-- When two is regular and either the `j`-square or the discriminant is regular,
-an element of `ℍ[K,a,b,c]` is central iff its three imaginary coordinates vanish. -/
+/-- When two is regular and either the $`j`-square or the discriminant is regular,
+an element of $`\mathbb{H}[K,a,b,c]` is central iff its three imaginary coordinates vanish. -/
 @[simp]
 theorem mem_center_iff (a b c : K) (h2 : IsRegular (2 : K))
     (h : IsRegular c ∨ IsRegular (QuadraticAlgebra.discr a b)) {x : ℍ[K,a,b,c]} :
@@ -152,7 +157,7 @@ theorem mem_center_iff (a b c : K) (h2 : IsRegular (2 : K))
     rw [hx']
     exact Subalgebra.algebraMap_mem _ _
 
-/-- A quaternion algebra with left-regular `j`-square or left-regular discriminant is central
+/-- A quaternion algebra with left-regular $`j`-square or left-regular discriminant is central
 when two is left-regular. -/
 theorem isCentral_of_isLeftRegular_j_sq_or_isLeftRegular_discr {a b c : K}
     (h2 : IsLeftRegular (2 : K))
@@ -163,7 +168,7 @@ theorem isCentral_of_isLeftRegular_j_sq_or_isLeftRegular_discr {a b c : K}
       (h.imp isLeftRegular_iff_isRegular.mp isLeftRegular_iff_isRegular.mp)).mp hx
     ext <;> simp [hI, hJ, hK]⟩⟩
 
-/-- A quaternion symbol whose second parameter `b` is a unit is central over its base ring. -/
+/-- A quaternion symbol whose second parameter {lean}`b` is a unit is central over its base ring. -/
 instance instIsCentral (a : K) (b : Kˣ) [Invertible (2 : K)] :
     Algebra.IsCentral K ℍ[K,a,(b : K)] :=
   let h2 : IsLeftRegular (2 : K) := (isUnit_of_invertible (2 : K)).isRegular.left
@@ -210,7 +215,7 @@ section DomainCentrality
 variable [CommRing K] [NoZeroDivisors K] [NeZero (2 : K)]
 
 /-- Over a domain of characteristic different from two, a quaternion algebra with nonzero
-`j`-square or discriminant is central, even when two is not invertible. -/
+$`j`-square or discriminant is central, even when two is not invertible. -/
 theorem isCentral_of_j_sq_ne_zero_or_discr_ne_zero {a b c : K}
     (h : c ≠ 0 ∨ QuadraticAlgebra.discr a b ≠ 0) :
     Algebra.IsCentral K ℍ[K,a,b,c] := by

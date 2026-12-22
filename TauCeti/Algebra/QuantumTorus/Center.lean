@@ -11,6 +11,8 @@ public import TauCeti.Algebra.QuantumTorus.CentralExponents
 public import TauCeti.Algebra.Group.Submonoid.Operations
 public import TauCeti.Algebra.Module.Submodule.Lattice
 
+set_option doc.verso true
+
 /-!
 # The center of a based quantum torus
 
@@ -22,14 +24,14 @@ equivalence when nonzero scalar coefficients cancel. These results specialize ar
 twisted group algebras.
 
 The central exponent subgroup is defined in
-`TauCeti.Algebra.QuantumTorus.CentralExponents`. When the twist on this subgroup is
+{module}`TauCeti.Algebra.QuantumTorus.CentralExponents`. When the twist on this subgroup is
 trivial and nonzero scalar coefficients cancel, the center is equivalent to its ordinary group
 algebra. For an alternating form whose parameter square has infinite order, cancellation of
 nonzero scalar coefficients gives the corresponding group-algebra presentation on the radical.
 
 ## References
 
-* A. Berenstein and A. Zelevinsky, *Quantum cluster algebras*, Advances in Mathematics
+* A. Berenstein and A. Zelevinsky, _Quantum cluster algebras_, Advances in Mathematics
   195 (2005), Proposition 11.2.
 -/
 

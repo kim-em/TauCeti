@@ -13,57 +13,64 @@ public import TauCeti.Combinatorics.Young.StandardTableau.Reading
 import TauCeti.Algebra.MonoidAlgebra.Trace
 import TauCeti.LinearAlgebra.Matrix.Trace.Pi
 import TauCeti.LinearAlgebra.Trace.Idempotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schur elements and the character expansion of the central Young idempotents
 
-Let `K` be a field and `q` a unit of `K` for which the quantum integers `[d]_Q`, `Q = q²`,
-`0 < d ≤ n`, are nonzero. Then the seminormal representations identify the Hecke algebra
-`H_n(q)` with a product of full matrix algebras, one for each partition `μ` of `n`
-(`TauCeti.TypeAHeckeAlgebra.seminormalPiEquiv`). Write `χ^μ` for the character of the block of
-`μ`, the trace of the seminormal representation of shape `μ`
-(`TauCeti.TypeAHeckeAlgebra.seminormalCharacter`), and `z_μ` for the central idempotent of that
-block (`TauCeti.TypeAHeckeAlgebra.seminormalCentralIdempotent`).
+Let $`K` be a field and $`q` a unit of $`K` for which the quantum integers $`[d]_Q`, $`Q = q^2`,
+$`0 < d \le n`, are nonzero. Then the seminormal representations identify the Hecke algebra
+$`H_n(q)` with a product of full matrix algebras, one for each partition $`\mu` of $`n`
+({name}`TauCeti.TypeAHeckeAlgebra.seminormalPiEquiv`). Write $`\chi^{\mu}` for the character of the
+block of $`\mu`, the trace of the seminormal representation of shape $`\mu`
+({forward}`TauCeti.TypeAHeckeAlgebra.seminormalCharacter`), and $`z_{\mu}` for the central
+idempotent of that block ({name}`TauCeti.TypeAHeckeAlgebra.seminormalCentralIdempotent`).
 
-The canonical trace `τ`, the coefficient of `T_1` (`TauCeti.TypeAHeckeAlgebra.canonicalTrace`),
-is a trace form, so it is a linear combination of the block characters. Its coefficients are the
-inverses of the **Schur elements** `c_μ` (`TauCeti.TypeAHeckeAlgebra.schurElement`):
+The canonical trace $`\tau`, the coefficient of $`T_1`
+({name}`TauCeti.TypeAHeckeAlgebra.canonicalTrace`), is a trace form, so it is a linear combination
+of the block characters. Its coefficients are the inverses of the *Schur elements* $`c_{\mu}`
+({forward}`TauCeti.TypeAHeckeAlgebra.schurElement`):
 
-`τ = ∑_μ c_μ⁻¹ χ^μ`,
+$`\tau = \sum_{\mu} c_{\mu}^{-1} \chi^{\mu}`,
 
-and `c_μ⁻¹ = τ(e_t)` for every seminormal path idempotent `e_t` of shape `μ`. The Schur elements
-are nonzero, because `τ` is nondegenerate. Since `T_w` and `T_(w⁻¹)` are dual bases for `τ`, this
-gives the PBW coefficients of the central idempotents,
+and $`c_{\mu}^{-1} = \tau(e_t)` for every seminormal path idempotent $`e_t` of shape $`\mu`. The
+Schur elements are nonzero, because $`\tau` is nondegenerate. Since $`T_w` and $`T_{w^{-1}}` are
+dual bases for $`\tau`, this gives the PBW coefficients of the central idempotents,
 
-`z_μ = c_μ⁻¹ ∑_w χ^μ(T_(w⁻¹)) T_w`,
+$`z_{\mu} = c_{\mu}^{-1} \sum_w \chi^{\mu}(T_{w^{-1}}) T_w`,
 
-and the orthogonality relations `∑_w χ^μ(T_w) χ^ν(T_(w⁻¹)) = δ_(μν) c_μ f^μ`, where `f^μ` is the
-number of standard tableaux of shape `μ`.
+and the orthogonality relations
+$`\sum_w \chi^{\mu}(T_w) \chi^{\nu}(T_{w^{-1}}) = \delta_{\mu\nu} c_{\mu} f^{\mu}`, where $`f^{\mu}`
+is the number of standard tableaux of shape $`\mu`.
 
-At a group-algebra parameter `q = q⁻¹`, comparing the canonical trace with the trace of the
-regular representation gives `c_μ = n! / f^μ`. So `z_μ = (f^μ / n!) ∑_w χ^μ(w⁻¹) w`, the
-classical formula for the central idempotents of the group algebra of the symmetric group.
+At a group-algebra parameter $`q = q^{-1}`, comparing the canonical trace with the trace of the
+regular representation gives $`c_{\mu} = n! / f^{\mu}`. So
+$`z_{\mu} = (f^{\mu} / n!) \sum_w \chi^{\mu}(w^{-1}) w`, the classical formula for the central
+idempotents of the group algebra of the symmetric group.
 
 ## Main definitions
 
-* `TauCeti.TypeAHeckeAlgebra.seminormalCharacter`: the character `χ^μ` of the seminormal block
-  of shape `μ`.
-* `TauCeti.TypeAHeckeAlgebra.schurElement`: the Schur element `c_μ`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.seminormalCharacter`: the character $`\chi^{\mu}` of the
+  seminormal block of shape $`\mu`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.schurElement`: the Schur element $`c_{\mu}`.
 
 ## Main results
 
-* `TauCeti.TypeAHeckeAlgebra.canonicalTrace_eq_sum_inv_schurElement_mul_seminormalCharacter`:
-  `τ = ∑_μ c_μ⁻¹ χ^μ`.
-* `TauCeti.TypeAHeckeAlgebra.schurElement_ne_zero`: the Schur elements are nonzero.
-* `TauCeti.TypeAHeckeAlgebra.basisTw_repr_seminormalCentralIdempotent`: the coefficient of `T_w`
-  in `z_μ` is `c_μ⁻¹ χ^μ(T_(w⁻¹))`.
-* `TauCeti.TypeAHeckeAlgebra.sum_seminormalCharacter_Tw_mul_seminormalCharacter_Tw_inv`: the
-  orthogonality relations of the characters.
-* `TauCeti.TypeAHeckeAlgebra.schurElement_of_eq_inv`: `c_μ = n! / f^μ` when `q = q⁻¹`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.canonicalTrace_eq_sum_inv_schurElement_mul_seminormalCharacter`:
+  $`\tau = \sum_{\mu} c_{\mu}^{-1} \chi^{\mu}`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.schurElement_ne_zero`: the Schur elements are nonzero.
+* {forward}`TauCeti.TypeAHeckeAlgebra.basisTw_repr_seminormalCentralIdempotent`: the coefficient of
+  $`T_w` in $`z_{\mu}` is $`c_{\mu}^{-1} \chi^{\mu}(T_{w^{-1}})`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.sum_seminormalCharacter_Tw_mul_seminormalCharacter_Tw_inv`:
+  the orthogonality relations of the characters.
+* {forward}`TauCeti.TypeAHeckeAlgebra.schurElement_of_eq_inv`: $`c_{\mu} = n! / f^{\mu}` when
+  $`q = q^{-1}`.
 
 ## References
 
-* M. Geck and G. Pfeiffer, *Characters of Finite Coxeter Groups and Iwahori-Hecke Algebras*,
+* M. Geck and G. Pfeiffer, _Characters of Finite Coxeter Groups and Iwahori-Hecke Algebras_,
   OUP (2000), Sections 7.2 and 8.1, for Schur elements of symmetric algebras and the
   canonical trace of Iwahori–Hecke algebras.
 -/
@@ -79,8 +86,8 @@ variable {K : Type*} [Field K] {q : Kˣ} {n : ℕ}
 
 /-! ### The seminormal characters -/
 
-/-- The character `χ^μ` of the seminormal block of shape `μ`: the trace of the matrix of `x` in
-the seminormal representation of shape `μ`. -/
+/-- The character $`\chi^{\mu}` of the seminormal block of shape {lean}`μ`: the trace of the matrix
+of $`x` in the seminormal representation of shape {lean}`μ`. -/
 noncomputable def seminormalCharacter (μ : n.Partition) : TypeAHeckeAlgebra K q n →ₗ[K] K :=
   Matrix.traceLinearMap _ K K ∘ₗ LinearMap.proj μ ∘ₗ (seminormalPiEquiv hn).toLinearMap
 
@@ -95,8 +102,8 @@ theorem seminormalCharacter_mul_comm (μ : n.Partition) (x y : TypeAHeckeAlgebra
   rw [seminormalCharacter_apply, seminormalCharacter_apply, map_mul, map_mul, Pi.mul_apply,
     Pi.mul_apply, Matrix.trace_mul_comm]
 
-/-- The degree of the seminormal character of shape `μ` is the number `f^μ` of standard
-tableaux of shape `μ`. -/
+/-- The degree of the seminormal character of shape {lean}`μ` is the number $`f^{\mu}` of standard
+tableaux of shape {lean}`μ`. -/
 @[simp]
 theorem seminormalCharacter_one (μ : n.Partition) :
     seminormalCharacter hn μ 1 = standardCount (YoungDiagram.ofPartition μ) := by
@@ -136,10 +143,10 @@ theorem seminormalCharacter_seminormalPathIdempotent_mul {μ : n.Partition}
 
 /-! ### Schur elements -/
 
-/-- The **Schur element** `c_μ` of the shape `μ`: the inverse of the canonical trace of a
-seminormal path idempotent of shape `μ`. It does not depend on the tableau
-(`TauCeti.TypeAHeckeAlgebra.canonicalTrace_seminormalPathIdempotent`), and the canonical trace
-is `∑_μ c_μ⁻¹ χ^μ`. -/
+/-- The *Schur element* $`c_{\mu}` of the shape {lean}`μ`: the inverse of the canonical trace of a
+seminormal path idempotent of shape {lean}`μ`. It does not depend on the tableau
+({forward}`TauCeti.TypeAHeckeAlgebra.canonicalTrace_seminormalPathIdempotent`), and the canonical
+trace is $`\sum_{\mu} c_{\mu}^{-1} \chi^{\mu}`. -/
 noncomputable def schurElement (μ : n.Partition) : K :=
   (canonicalTrace (permCoxeterSystem n)
     (seminormalPathIdempotent hn ⟨μ, StandardYoungTableau.rowSuperstandard _⟩))⁻¹
@@ -172,7 +179,8 @@ theorem canonicalTrace_seminormalPathIdempotent
   obtain ⟨c, hc, -⟩ := exists_canonicalTrace_eq_sum hn
   rw [schurElement, inv_inv, hc, hc]
 
-/-- **The canonical trace in terms of the seminormal characters**: `τ = ∑_μ c_μ⁻¹ χ^μ`. -/
+/-- *The canonical trace in terms of the seminormal characters*:
+$`\tau = \sum_{\mu} c_{\mu}^{-1} \chi^{\mu}`. -/
 theorem canonicalTrace_eq_sum_inv_schurElement_mul_seminormalCharacter
     (x : TypeAHeckeAlgebra K q n) :
     canonicalTrace (permCoxeterSystem n) x =
@@ -192,7 +200,7 @@ theorem canonicalTrace_mul_seminormalCentralIdempotent (μ : n.Partition)
   rw [canonicalTrace_eq_sum_inv_schurElement_mul_seminormalCharacter hn]
   simp
 
-/-- **The Schur elements are nonzero**, by the nondegeneracy of the canonical trace. -/
+/-- *The Schur elements are nonzero*, by the nondegeneracy of the canonical trace. -/
 theorem schurElement_ne_zero (μ : n.Partition) : schurElement hn μ ≠ 0 := by
   classical
   intro h
@@ -210,16 +218,16 @@ theorem schurElement_ne_zero (μ : n.Partition) : schurElement hn μ ≠ 0 := by
 
 /-! ### The character expansion of the central idempotents -/
 
-/-- **The PBW coefficients of a central shape idempotent**: the coefficient of `T_w` in `z_μ` is
-`c_μ⁻¹ χ^μ(T_(w⁻¹))`. -/
+/-- *The PBW coefficients of a central shape idempotent*: the coefficient of $`T_w` in $`z_{\mu}` is
+$`c_{\mu}^{-1} \chi^{\mu}(T_{w^{-1}})`. -/
 theorem basisTw_repr_seminormalCentralIdempotent (μ : n.Partition)
     (w : Equiv.Perm (Fin n)) :
     (basisTw q (permCoxeterSystem n)).repr (seminormalCentralIdempotent hn μ) w =
       (schurElement hn μ)⁻¹ * seminormalCharacter hn μ (Tw q (permCoxeterSystem n) w⁻¹) := by
   rw [← canonicalTrace_Tw_inv_mul, canonicalTrace_mul_seminormalCentralIdempotent]
 
-/-- **The character expansion of a central shape idempotent**:
-`∑_w χ^μ(T_(w⁻¹)) T_w = c_μ z_μ`. -/
+/-- *The character expansion of a central shape idempotent*:
+$`\sum_w \chi^{\mu}(T_{w^{-1}}) T_w = c_{\mu} z_{\mu}`. -/
 theorem sum_seminormalCharacter_Tw_inv_smul_Tw (μ : n.Partition) :
     ∑ w, seminormalCharacter hn μ (Tw q (permCoxeterSystem n) w⁻¹) •
         Tw q (permCoxeterSystem n) w =
@@ -232,8 +240,8 @@ theorem sum_seminormalCharacter_Tw_inv_smul_Tw (μ : n.Partition) :
     mul_inv_cancel_left₀ (schurElement_ne_zero hn μ)]
 
 open Classical in
-/-- **The orthogonality relations** of the seminormal characters:
-`∑_w χ^μ(T_w) χ^ν(T_(w⁻¹)) = δ_(μν) c_μ f^μ`. -/
+/-- *The orthogonality relations* of the seminormal characters:
+$`\sum_w \chi^{\mu}(T_w) \chi^{\nu}(T_{w^{-1}}) = \delta_{\mu\nu} c_{\mu} f^{\mu}`. -/
 theorem sum_seminormalCharacter_Tw_mul_seminormalCharacter_Tw_inv (μ ν : n.Partition) :
     ∑ w, seminormalCharacter hn μ (Tw q (permCoxeterSystem n) w) *
         seminormalCharacter hn ν (Tw q (permCoxeterSystem n) w⁻¹) =
@@ -250,7 +258,7 @@ theorem sum_seminormalCharacter_Tw_mul_seminormalCharacter_Tw_inv (μ ν : n.Par
 
 /-! ### Group-algebra parameters -/
 
-/-- At a group-algebra parameter `q = q⁻¹`, `n!` times the canonical trace of a seminormal path
+/-- At a group-algebra parameter $`q = q^{-1}`, $`n!` times the canonical trace of a seminormal path
 idempotent is the number of standard tableaux of its shape: both are the trace of right
 multiplication by the idempotent on the regular representation. -/
 theorem factorial_mul_canonicalTrace_seminormalPathIdempotent (hq : q = q⁻¹)
@@ -275,7 +283,7 @@ theorem factorial_mul_canonicalTrace_seminormalPathIdempotent (hq : q = q⁻¹)
     ← finrank_span_singleton_seminormalPathIdempotent hn t,
     (((Ideal.span {e}).restrictScalarsEquiv K).restrictScalars K).finrank_eq]
 
-/-- At a group-algebra parameter `q = q⁻¹` the criterion says that `n!` is nonzero. -/
+/-- At a group-algebra parameter $`q = q^{-1}` the criterion says that $`n!` is nonzero. -/
 private theorem factorial_ne_zero_of_eq_inv
     (hn : ∀ d : ℕ, 0 < d → d ≤ n → additiveContent ((q : K) ^ 2) d ≠ 0) (hq : q = q⁻¹) :
     (n.factorial : K) ≠ 0 := by
@@ -283,7 +291,8 @@ private theorem factorial_ne_zero_of_eq_inv
   have h := congrArg (fun u : Kˣ => (u : K) * q) hq
   simpa [sq] using h
 
-/-- **The Schur elements at a group-algebra parameter**: when `q = q⁻¹`, `c_μ = n! / f^μ`. -/
+/-- *The Schur elements at a group-algebra parameter*: when $`q = q^{-1}`,
+$`c_{\mu} = n! / f^{\mu}`. -/
 theorem schurElement_of_eq_inv (hq : q = q⁻¹) (μ : n.Partition) :
     schurElement hn μ = n.factorial / standardCount (YoungDiagram.ofPartition μ) := by
   have h := factorial_mul_canonicalTrace_seminormalPathIdempotent hn hq
@@ -291,8 +300,8 @@ theorem schurElement_of_eq_inv (hq : q = q⁻¹) (μ : n.Partition) :
   rw [canonicalTrace_seminormalPathIdempotent] at h
   rw [← h, div_mul_eq_div_div, div_self (factorial_ne_zero_of_eq_inv hn hq), one_div, inv_inv]
 
-/-- **The central idempotents at a group-algebra parameter**: when `q = q⁻¹`, the coefficient
-of `T_w` in `z_μ` is `(f^μ / n!) χ^μ(T_(w⁻¹))`. -/
+/-- *The central idempotents at a group-algebra parameter*: when $`q = q^{-1}`, the coefficient
+of $`T_w` in $`z_{\mu}` is $`(f^{\mu} / n!) \chi^{\mu}(T_{w^{-1}})`. -/
 theorem basisTw_repr_seminormalCentralIdempotent_of_eq_inv (hq : q = q⁻¹) (μ : n.Partition)
     (w : Equiv.Perm (Fin n)) :
     (basisTw q (permCoxeterSystem n)).repr (seminormalCentralIdempotent hn μ) w =

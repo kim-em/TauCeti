@@ -9,55 +9,60 @@ public import TauCeti.Algebra.TypeAHeckeAlgebra.AtomicModel.CycleWord
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Cocenter.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.RingTheory.PowerSeries.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Atomic traces are multiplicative on disjoint blocks of strands
 
-Let `ι` be a finite linearly ordered alphabet of positive and negative letters with weights
-`p : ι → R`, and let `atomicTrace pos q p n` be the atomic trace `x ↦ tr (ρ(x) * D)` on the Hecke
-algebra on `n` strands, where `ρ` is the signed checked representation on the word space
-`(Fin n → ι) →₀ R` and `D` is the product density of the weights.
+Let $`\iota` be a finite linearly ordered alphabet of positive and negative letters with weights
+$`p : \iota \to R`, and let $`\operatorname{atomicTrace}(pos, q, p, n)` be the atomic trace
+$`x \mapsto tr (\rho(x) \cdot D)` on the Hecke algebra on $`n` strands, where $`\rho` is the signed
+checked representation on the word space of finitely supported functions
+$`(\operatorname{Fin}(n) \to \iota) \to R` and $`D` is the product density of the weights.
 
-A word on `a + b` strands is a word `u` on the first `a` strands followed by a word `v` on the last
-`b` strands (`Fin.append u v`). An element `x` of the Hecke algebra on `a` strands, placed on the
-first block by the left block map `TauCeti.TypeAHeckeAlgebra.castAdd`, acts on `u` and leaves `v`
-alone; an element `y` on the last block, placed there by the right block map
-`TauCeti.TypeAHeckeAlgebra.natAdd`, acts on `v` and leaves `u` alone. Hence the diagonal
-coefficient of `castAdd x * natAdd y` at `Fin.append u v` is the product of the diagonal
-coefficients of `x` at `u` and of `y` at `v`, and the product density splits in the same way.
-Summing over words gives **separated-block multiplicativity**
-(`TauCeti.TypeAHeckeAlgebra.atomicTrace_castAdd_mul_natAdd`):
+A word on $`a + b` strands is a word $`u` on the first $`a` strands followed by a word $`v` on the
+last $`b` strands ({forward_lean}`Fin.append u v`). An element $`x` of the Hecke algebra on $`a`
+strands, placed on the first block by the left block map {name}`TauCeti.TypeAHeckeAlgebra.castAdd`,
+acts on $`u` and leaves $`v` alone; an element $`y` on the last block, placed there by the right
+block map {name}`TauCeti.TypeAHeckeAlgebra.natAdd`, acts on $`v` and leaves $`u` alone. Hence the
+diagonal coefficient of $`\operatorname{castAdd}(x) \cdot \operatorname{natAdd}(y)` at
+{forward_lean}`Fin.append u v` is the product of the diagonal coefficients of $`x` at $`u` and of
+$`y` at $`v`, and the product density splits in the same way. Summing over words gives
+*separated-block multiplicativity*
+({forward}`TauCeti.TypeAHeckeAlgebra.atomicTrace_castAdd_mul_natAdd`):
 
-`atomicTrace (a + b) (castAdd x * natAdd y) = atomicTrace a x * atomicTrace b y`.
+$`\operatorname{atomicTrace}(a + b, \operatorname{castAdd}(x) \cdot \operatorname{natAdd}(y)) = \operatorname{atomicTrace}(a, x) \cdot \operatorname{atomicTrace}(b, y)`.
 
 No normalization of the weights and no Markov condition are needed.
 
-Since the cycle-block words span the cocenter of each Hecke algebra, a tracial family of
-functionals which is multiplicative on disjoint blocks is determined by its values on the cycle
-words `ζₘ` (`TauCeti.TypeAHeckeAlgebra.trace_eq_of_cycleWord_values`). So an atomic trace is
-identified on every finite Hecke algebra by its cycle values
-(`TauCeti.TypeAHeckeAlgebra.atomicTrace_eq_of_cycleWord`). These cycle values are in turn fixed
-by the cycle-trace generating identity
-(`TauCeti.TypeAHeckeAlgebra.atomicTrace_cycleWord_generating_function`) whenever `q ^ 2 - 1`
-is not a zero divisor. As that identity only involves the weights of the positive and of the
-negative letters, the atomic trace then does not depend on the linear order of the alphabet,
-although the signed checked representation does
-(`TauCeti.TypeAHeckeAlgebra.atomicTrace_eq_of_equiv`).
+Since the cycle-block words span the cocenter of each Hecke algebra, a tracial family of functionals
+which is multiplicative on disjoint blocks is determined by its values on the cycle words $`\zeta_m`
+({name}`TauCeti.TypeAHeckeAlgebra.trace_eq_of_cycleWord_values`). So an atomic trace is identified
+on every finite Hecke algebra by its cycle values
+({forward}`TauCeti.TypeAHeckeAlgebra.atomicTrace_eq_of_cycleWord`). These cycle values are in turn
+fixed by the cycle-trace generating identity
+({name}`TauCeti.TypeAHeckeAlgebra.atomicTrace_cycleWord_generating_function`) whenever $`q^2 - 1` is
+not a zero divisor. As that identity only involves the weights of the positive and of the negative
+letters, the atomic trace then does not depend on the linear order of the alphabet, although the
+signed checked representation does ({forward}`TauCeti.TypeAHeckeAlgebra.atomicTrace_eq_of_equiv`).
 
 ## Main results
 
-* `TauCeti.TypeAHeckeAlgebra.signedChecked_castAdd_mapDomain_append` and
-  `TauCeti.TypeAHeckeAlgebra.signedChecked_natAdd_mapDomain_append`: the block maps act on the
-  corresponding block of letters.
-* `TauCeti.TypeAHeckeAlgebra.atomicTrace_castAdd_mul_natAdd`: separated-block multiplicativity.
-* `TauCeti.TypeAHeckeAlgebra.atomicTrace_eq_of_cycleWord`: two atomic traces with the same cycle
-  values agree on every finite Hecke algebra.
-* `TauCeti.TypeAHeckeAlgebra.atomicTrace_eq_of_equiv`: if `q ^ 2 - 1` is not a zero divisor,
+* {forward}`TauCeti.TypeAHeckeAlgebra.signedChecked_castAdd_mapDomain_append` and
+  {forward}`TauCeti.TypeAHeckeAlgebra.signedChecked_natAdd_mapDomain_append`: the block maps act on
+  the corresponding block of letters.
+* {forward}`TauCeti.TypeAHeckeAlgebra.atomicTrace_castAdd_mul_natAdd`: separated-block
+  multiplicativity.
+* {forward}`TauCeti.TypeAHeckeAlgebra.atomicTrace_eq_of_cycleWord`: two atomic traces with the same
+  cycle values agree on every finite Hecke algebra.
+* {forward}`TauCeti.TypeAHeckeAlgebra.atomicTrace_eq_of_equiv`: if $`q^2 - 1` is not a zero divisor,
   the atomic trace only depends on the signed weights of the letters, not on their order.
 
 ## References
 
-* Yu. A. Neretin, *Some remarks on traces on the infinite-dimensional Iwahori–Hecke algebra*,
+* Yu. A. Neretin, _Some remarks on traces on the infinite-dimensional Iwahori–Hecke algebra_,
   arXiv:2101.02133, §§1.6–1.7 and §3.1, for the signed product model.
 -/
 
@@ -70,8 +75,8 @@ namespace TauCeti.TypeAHeckeAlgebra
 variable {R : Type*} [CommRing R] {ι : Type*} [LinearOrder ι] (pos : ι → Prop) [DecidablePred pos]
   (q : Rˣ) {a b : ℕ}
 
-/-- An element placed on the first `a` of `a + b` strands acts on the first `a` letters of a word,
-holding the last `b` letters fixed. -/
+/-- An element placed on the first {lean}`a` of $`a + b` strands acts on the first {lean}`a` letters
+of a word, holding the last {lean}`b` letters fixed. -/
 @[simp]
 theorem signedChecked_castAdd_mapDomain_append (x : TypeAHeckeAlgebra R q a) (v : Fin b → ι)
     (w : (Fin a → ι) →₀ R) :
@@ -88,8 +93,8 @@ theorem signedChecked_castAdd_mapDomain_append (x : TypeAHeckeAlgebra R q a) (v 
   rw [castAdd_T, signedChecked_T, signedChecked_T, LinearMap.smul_comp, LinearMap.comp_smul,
     hj, hk, signedCheckedR_castAdd_comp_lmapDomain_append]
 
-/-- An element placed on the last `b` of `a + b` strands acts on the last `b` letters of a word,
-holding the first `a` letters fixed. -/
+/-- An element placed on the last {lean}`b` of $`a + b` strands acts on the last {lean}`b` letters
+of a word, holding the first {lean}`a` letters fixed. -/
 @[simp]
 theorem signedChecked_natAdd_mapDomain_append (y : TypeAHeckeAlgebra R q b) (u : Fin a → ι)
     (w : (Fin b → ι) →₀ R) :
@@ -106,9 +111,9 @@ theorem signedChecked_natAdd_mapDomain_append (y : TypeAHeckeAlgebra R q b) (u :
   rw [natAdd_T, signedChecked_T, signedChecked_T, LinearMap.smul_comp, LinearMap.comp_smul,
     hj, hk, signedCheckedR_natAdd_comp_lmapDomain_append]
 
-/-- The coefficient at `Fin.append u v` of the image of a word `Fin.append u v'` under an element
-placed on the first block vanishes unless `v' = v`, and is then the coefficient of the action on
-the first block. -/
+/-- The coefficient at {lean}`Fin.append u v` of the image of a word {lean}`Fin.append u v'` under
+an element placed on the first block vanishes unless $`v' = v`, and is then the coefficient of the
+action on the first block. -/
 private theorem signedChecked_castAdd_single_append_apply (x : TypeAHeckeAlgebra R q a)
     (u : Fin a → ι) (v v' : Fin b → ι) (r : R) :
     signedChecked pos q (castAdd R q a b x) (single (Fin.append u v') r) (Fin.append u v) =
@@ -127,9 +132,9 @@ private theorem signedChecked_castAdd_single_append_apply (x : TypeAHeckeAlgebra
     rintro ⟨u', hu'⟩
     exact hv (funext fun j ↦ by simpa using congrFun hu' (Fin.natAdd a j))
 
-/-- **Diagonal coefficients split along disjoint blocks.** The diagonal coefficient of
-`castAdd x * natAdd y` at the word `Fin.append u v` is the product of the diagonal coefficients of
-`x` at `u` and of `y` at `v`. -/
+/-- *Diagonal coefficients split along disjoint blocks.* The diagonal coefficient of
+$`\operatorname{castAdd}(x) \cdot \operatorname{natAdd}(y)` at the word {lean}`Fin.append u v` is
+the product of the diagonal coefficients of {lean}`x` at {lean}`u` and of {lean}`y` at {lean}`v`. -/
 theorem signedChecked_castAdd_mul_natAdd_single_append_apply (x : TypeAHeckeAlgebra R q a)
     (y : TypeAHeckeAlgebra R q b) (u : Fin a → ι) (v : Fin b → ι) :
     signedChecked pos q (castAdd R q a b x * natAdd R q a b y) (single (Fin.append u v) 1)
@@ -146,9 +151,9 @@ theorem signedChecked_castAdd_mul_natAdd_single_append_apply (x : TypeAHeckeAlge
 
 variable [Finite ι] (p : ι → R)
 
-/-- **Separated-block multiplicativity of the atomic trace.** The atomic trace of an element `x` on
-the first `a` strands times an element `y` on the last `b` strands is the product of the atomic
-traces of `x` and `y`. -/
+/-- *Separated-block multiplicativity of the atomic trace.* The atomic trace of an element {lean}`x`
+on the first {lean}`a` strands times an element {lean}`y` on the last {lean}`b` strands is the
+product of the atomic traces of {lean}`x` and {lean}`y`. -/
 theorem atomicTrace_castAdd_mul_natAdd (x : TypeAHeckeAlgebra R q a)
     (y : TypeAHeckeAlgebra R q b) :
     atomicTrace pos q p (a + b) (castAdd R q a b x * natAdd R q a b y) =
@@ -165,9 +170,9 @@ theorem atomicTrace_castAdd_mul_natAdd (x : TypeAHeckeAlgebra R q a)
   simp only [Fin.append_left, Fin.append_right]
   ring
 
-/-- **Atomic traces are determined by their cycle values.** Two atomic traces, on possibly
-different signed alphabets with possibly different weights, which agree on every cycle word `ζₘ`
-agree on the Hecke algebra on any number of strands. -/
+/-- *Atomic traces are determined by their cycle values.* Two atomic traces, on possibly different
+signed alphabets with possibly different weights, which agree on every cycle word $`\zeta_m` agree
+on the Hecke algebra on any number of strands. -/
 theorem atomicTrace_eq_of_cycleWord {ι' : Type*} [LinearOrder ι'] [Finite ι'] (pos' : ι' → Prop)
     [DecidablePred pos'] (p' : ι' → R)
     (h : ∀ m, atomicTrace pos q p m (cycleWord q m) = atomicTrace pos' q p' m (cycleWord q m))
@@ -177,8 +182,8 @@ theorem atomicTrace_eq_of_cycleWord {ι' : Type*} [LinearOrder ι'] [Finite ι']
     (fun _ _ ↦ atomicTrace_castAdd_mul_natAdd pos' q p') h n
 
 open PowerSeries in
-/-- **The atomic trace does not depend on the order of the alphabet.** If `q ^ 2 - 1` is not a
-zero divisor, two atomic traces whose alphabets correspond by a bijection `e`, not necessarily
+/-- *The atomic trace does not depend on the order of the alphabet.* If $`q^2 - 1` is not a
+zero divisor, two atomic traces whose alphabets correspond by a bijection {lean}`e`, not necessarily
 monotone, preserving the signs and the weights of the letters, agree on the Hecke algebra on any
 number of strands. -/
 theorem atomicTrace_eq_of_equiv {ι' : Type*} [LinearOrder ι'] [Finite ι'] (pos' : ι' → Prop)

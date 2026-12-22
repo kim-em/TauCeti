@@ -13,10 +13,11 @@ set_option doc.verso true
 
 The sign sum on $`[a, \infty)` is $`V(a^+) - V(+\infty)` plus the query sign at $`a` if $`a` is a
 root. Likewise the sign sum on $`(-\infty, b]` is $`V(-\infty) - V(b^-)` plus the endpoint
-contribution. These formulas complement the open half-line formulas in `Sturm.Infinity`. They apply
-to positively scaled signed remainder chains, including singleton chains and chains with a
-nonconstant terminal common factor. Specializing to {name}`Polynomial.sturmSeq` computes sign sums
-and distinct root counts without requiring squarefreeness or excluding endpoint roots.
+contribution. These formulas complement the open half-line formulas in
+{module}`TauCeti.Algebra.Polynomial.Sturm.Infinity`. They apply to positively scaled signed
+remainder chains, including singleton chains and chains with a nonconstant terminal common factor.
+Specializing to {name}`Polynomial.sturmSeq` computes sign sums and distinct root counts without
+requiring squarefreeness or excluding endpoint roots.
 
 A nonzero head polynomial is required. In particular, the empty root multiset of the zero
 polynomial is not interpreted as its zero set. All statements are over an arbitrary ordered

@@ -9,19 +9,24 @@ public import TauCeti.Algebra.PositiveDegrees.FinitelyGenerated
 public import TauCeti.Geometry.Convex.Cone.Saturation
 public import TauCeti.Geometry.Toric.Algebraic.Cone.Finiteness
 
+set_option doc.verso true
+
 /-!
 # Positive degrees on lattice points of rational cones
 
 A lattice-rational cone equipped with an integral functional strictly positive on its nonzero
 lattice points defines positive degree data on the lattice. Gordan's lemma
-`TauCeti.Toric.IsLatticeRational.fg_comap_toAddSubmonoid` supplies finite generation of the
-lattice-point monoid, and `TauCeti.PositiveDegrees.ofFG` turns the positivity of the functional
-into finite cutoffs. No separate salience hypothesis is needed; salience is a consequence
-(`TauCeti.Toric.IsLatticeRational.salient_of_forall_pos`).
+{name}`TauCeti.Toric.IsLatticeRational.fg_comap_toAddSubmonoid` supplies finite generation of the
+lattice-point monoid, and {name}`TauCeti.PositiveDegrees.ofFG` turns the positivity of the
+functional into finite cutoffs. No separate salience hypothesis is needed; salience is a consequence
+({name (scope := "TauCeti.Geometry.Toric.Algebraic.Cone.Salient")}`TauCeti.Toric.IsLatticeRational.salient_of_forall_pos`).
 
-Adapted from `Mei/Algebra/PositiveDegrees/Cone.lean` in
+Adapted from [Mei/Algebra/PositiveDegrees/Cone.lean][Cone] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca`, released under Apache 2.0.
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8], released under Apache 2.0.
+
+[Cone]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Algebra/PositiveDegrees/Cone.lean
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section

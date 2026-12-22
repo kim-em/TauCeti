@@ -7,17 +7,23 @@ module
 
 public import TauCeti.Algebra.Star.Symmetrized
 import TauCeti.Algebra.Star.SelfAdjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jordan star maps
 
 Jordan star maps are complex linear maps preserving adjoints and self-adjoint squares.
-`JordanStarEquiv` bundles the bijective maps. These maps unify star homomorphisms and
-star anti-homomorphisms for projection and order reconstruction on star algebras.
-For a complex star module (`StarModule ℂ A`), polarization identifies the square law
-with multiplication in Mathlib's `SymAlg`. Unitality is separate and follows from
-surjectivity even without `StarModule ℂ A`. Open `scoped TauCeti.ComplexAlgebra` to
-obtain the scalar-induced inverse of two for `SymAlg` multiplication.
+{forward (full := TauCeti.JordanStarEquiv)}`JordanStarEquiv` bundles the bijective maps. These maps
+unify star homomorphisms and star anti-homomorphisms for projection and order reconstruction on star
+algebras. For a complex star module
+({forward_lean (ns := TauCeti)}`∀ (A : Type) [Star A] [SMul ℂ A], StarModule ℂ A`), polarization
+identifies the square law with multiplication in Mathlib's {name}`SymAlg`. Unitality is separate and
+follows from surjectivity even without
+{forward_lean (ns := TauCeti)}`∀ (A : Type) [Star A] [SMul ℂ A], StarModule ℂ A`. Use
+{lit}`open scoped TauCeti.ComplexAlgebra` to obtain the scalar-induced inverse of two for
+{name}`SymAlg` multiplication.
 -/
 
 public section
@@ -89,7 +95,7 @@ theorem map_mul_self (f : JordanStarMap A B) (x : A) : f (x * x) = f x * f x := 
 
 end Polarization
 
-/-- A Jordan star map on a complex star module preserves multiplication in `SymAlg`. -/
+/-- A Jordan star map on a complex star module preserves multiplication in {name}`SymAlg`. -/
 theorem sym_map_unsym_sym_mul_sym
     {A B : Type*} [Ring A] [StarAddMonoid A] [Algebra ℂ A] [StarModule ℂ A]
     [Ring B] [Star B] [Algebra ℂ B] [Invertible (2 : A)] [Invertible (2 : B)]
@@ -302,7 +308,7 @@ theorem map_mul_add_mul (e : JordanStarEquiv A B) (x y : A) :
 
 end Polarization
 
-/-- A Jordan star equivalence on a complex star module preserves `SymAlg` multiplication. -/
+/-- A Jordan star equivalence on a complex star module preserves {name}`SymAlg` multiplication. -/
 theorem sym_map_unsym_sym_mul_sym
     {A B : Type*} [Ring A] [StarAddMonoid A] [Algebra ℂ A] [StarModule ℂ A]
     [Ring B] [Star B] [Algebra ℂ B] [Invertible (2 : A)] [Invertible (2 : B)]

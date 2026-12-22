@@ -13,23 +13,26 @@ import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.RingTheory.Flat.Basic
 import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 import Mathlib.RingTheory.TensorProduct.Nontrivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A common overfield of two field extensions
 
-Two extensions `K / k` and `L / k` embed into a common overfield: take a residue field of a
-maximal ideal of `K ⊗[k] L`. This file records that construction together with the comparison
-between successive and direct scalar extension, and the injective map induced by either field
-embedding.
+Two extensions $`K / k` and $`L / k` embed into a common overfield: take a residue field of a
+maximal ideal of $`K \otimes_{k} L`. This file records that construction together with the
+comparison between successive and direct scalar extension, and the injective map induced by either
+field embedding.
 
 ## Main declarations
 
-* `TauCeti.Algebra.TensorProduct.commonOverfield`: constructs a common overfield of two field
-  extensions.
-* `TauCeti.Algebra.TensorProduct.CommonOverfield.comparison`: compares scalar extension through
-  the first field with direct scalar extension to the common overfield.
-* `TauCeti.Algebra.TensorProduct.CommonOverfield.map`: extends scalars along the embedding of the
-  second field.
+* {forward}`TauCeti.Algebra.TensorProduct.commonOverfield`: constructs a common overfield of two
+  field extensions.
+* {forward}`TauCeti.Algebra.TensorProduct.CommonOverfield.comparison`: compares scalar extension
+  through the first field with direct scalar extension to the common overfield.
+* {forward}`TauCeti.Algebra.TensorProduct.CommonOverfield.map`: extends scalars along the embedding
+  of the second field.
 
 These comparisons and maps also apply to noncommutative algebras. They supply base-change descent
 infrastructure for geometric connectedness and reducedness.
@@ -45,21 +48,24 @@ namespace Algebra.TensorProduct
 
 universe u v w x
 
-/-- A common overfield of two extensions `K / k` and `L / k`.
+/-- A common overfield of two extensions $`K / k` and $`L / k`.
 
-The `K`-algebra structure on `Ω` is compatible with its `k`-algebra structure, while `right`
-embeds `L` into `Ω` as a `k`-algebra. -/
+The {lean}`K`-algebra structure on
+{forward (full := TauCeti.Algebra.TensorProduct.CommonOverfield.Ω)}`Ω` is compatible with its
+{lean}`k`-algebra structure, while
+{forward (full := TauCeti.Algebra.TensorProduct.CommonOverfield.right)}`right` embeds {lean}`L` into
+{forward (full := TauCeti.Algebra.TensorProduct.CommonOverfield.Ω)}`Ω` as a {lean}`k`-algebra. -/
 structure CommonOverfield (k : Type u) (K : Type v) (L : Type w)
     [Field k] [Field K] [Field L] [Algebra k K] [Algebra k L] where
   /-- The common overfield. -/
   Ω : Type (max v w)
   /-- The field structure on the common overfield. -/
   [fieldΩ : Field Ω]
-  /-- The common overfield as a `k`-algebra. -/
+  /-- The common overfield as a {lean}`k`-algebra. -/
   [algebraOmega : Algebra k Ω]
-  /-- The common overfield as a `K`-algebra. -/
+  /-- The common overfield as a {lean}`K`-algebra. -/
   [algebraKΩ : Algebra K Ω]
-  /-- Compatibility of the `k`- and `K`-algebra structures on the common overfield. -/
+  /-- Compatibility of the {lean}`k`- and {lean}`K`-algebra structures on the common overfield. -/
   [isScalarTower : IsScalarTower k K Ω]
   /-- The embedding of the second field extension into the common overfield. -/
   right : L →ₐ[k] Ω
@@ -98,7 +104,7 @@ attribute [local instance] Algebra.TensorProduct.rightAlgebra
 variable {k : Type u} {K : Type v} {L : Type w} [Field k] [Field K] [Field L]
   [Algebra k K] [Algebra k L]
 
-/-- Successive scalar extension through `K` agrees with direct scalar extension to a common
+/-- Successive scalar extension through {lean}`K` agrees with direct scalar extension to a common
 overfield. -/
 noncomputable def comparison (d : CommonOverfield k K L) (A : Type x)
     [Semiring A] [Algebra k A] :
@@ -119,7 +125,7 @@ theorem comparison_symm_tmul (d : CommonOverfield k K L) (A : Type x)
     (d.comparison A).symm (a ⊗ₜ[k] ω) = (1 ⊗ₜ[k] a) ⊗ₜ[K] ω :=
   baseChangeTowerRightAlgEquiv_symm_tmul k K A d.Ω a ω
 
-/-- Scalar extension along the embedding of `L` into a common overfield. -/
+/-- Scalar extension along the embedding of {lean}`L` into a common overfield. -/
 noncomputable def map (d : CommonOverfield k K L) (A : Type x)
     [Semiring A] [Algebra k A] :
     A ⊗[k] L →ₐ[k] A ⊗[k] d.Ω :=
@@ -133,7 +139,7 @@ theorem map_tmul (d : CommonOverfield k K L) (A : Type x)
   simp [map]
 
 attribute [local instance 1100] Module.Free.of_divisionRing Module.Flat.of_free in
-/-- Scalar extension from `L` to a common overfield is injective. -/
+/-- Scalar extension from {lean}`L` to a common overfield is injective. -/
 theorem map_injective (d : CommonOverfield k K L) (A : Type x)
     [Ring A] [Algebra k A] : Function.Injective (d.map A) :=
   Module.Flat.lTensor_preserves_injective_linearMap d.right.toLinearMap

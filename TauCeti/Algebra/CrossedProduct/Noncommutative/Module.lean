@@ -8,26 +8,30 @@ module
 public import TauCeti.Algebra.CrossedProduct.Noncommutative.Opposite
 public import Mathlib.Algebra.Algebra.Tower
 
+set_option doc.verso true
+
 /-!
 # Semilinear modules over noncommutative crossed products
 
-For a crossed system `(σ, a)` on `D`, an action on a coefficient module `M` consists of
-operators `U_g` satisfying `U_g(d m) = σ_g(d) U_g(m)` and
-`U_g U_h(m) = a(g,h) U_(gh)(m)`. These data are equivalent to algebra maps from the
-crossed product to `End_k(M)` extending the given coefficient action. They therefore give
-ordinary modules over the crossed product, with no extra global module instance.
+For a crossed system $`(\sigma, a)` on $`D`, an action on a coefficient module $`M` consists of
+operators $`U_g` satisfying $`U_g(d m) = \sigma_g(d) U_g(m)` and $`U_g U_h(m) = a(g,h) U_{gh}(m)`.
+These data are equivalent to algebra maps from the crossed product to $`\operatorname{End}_k(M)`
+extending the given coefficient action. They therefore give ordinary modules over the crossed
+product, with no extra global module instance.
 
 A map between these modules is linear over the crossed product exactly when it is
-coefficient-linear and intertwines the operators. For a right `D`-module the corresponding
-construction uses `c.opInv`: the multiplication law is then
-`U_g U_h(m) = U_(gh)(m) a(g,h)⁻¹`. This keeps the opposite and inverse conventions explicit
+coefficient-linear and intertwines the operators. For a right $`D`-module the corresponding
+construction uses {name}`TauCeti.CrossedSystem.opInv` of $`c`: the multiplication law is then
+$`U_g U_h(m) = U_{gh}(m) a(g,h)^{-1}`. This keeps the opposite and inverse conventions explicit
 for multiplicity spaces over noncommutative endomorphism algebras.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985).
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985).
 
-The construction uses `CrossedSystem.Algebra.lift` and Mathlib's `Module.compHom`.
+The construction uses
+{name (full := TauCeti.CrossedSystem.Algebra.lift)}`CrossedSystem.Algebra.lift` and Mathlib's
+{name}`Module.compHom`.
 -/
 
 public section
@@ -135,7 +139,7 @@ theorem algHomEquiv_symm_operator
     (algHomEquiv.symm F).operator g = F.val (Algebra.basis c g) := (rfl)
 
 /-- The ordinary crossed-product module associated to semilinear operators. Use this
-explicitly with `letI`; a coefficient module may carry several different actions. -/
+explicitly with {tactic}`letI`; a coefficient module may carry several different actions. -/
 noncomputable abbrev module (s : SemilinearAction c M) : Module (Algebra c) M :=
   Module.compHom M s.toAlgHom.toRingHom
 
@@ -218,7 +222,7 @@ end SemilinearAction
 end Coefficients
 
 /-- Right-coefficient semilinear operators act through the opposite-coefficient,
-inverse-factor crossed system. Here `op d • m` denotes the right action `m d`. -/
+inverse-factor crossed system. Here $`op d \cdot m` denotes the right action $`m d`. -/
 def opInvSemilinearAction [Module Dᵐᵒᵖ M]
     (U : G → Module.End k M) (hU : U 1 = 1)
     (hsmul : ∀ g d m, U g (MulOpposite.op d • m) = MulOpposite.op (c.action g d) • U g m)

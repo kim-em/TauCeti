@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Star.StarProjection
 import Mathlib.Algebra.GroupWithZero.Idempotent
 import TauCeti.Algebra.Star.Basic
 
+set_option doc.verso true
+
 /-!
 # Star projections with nonzero left cancellation
 

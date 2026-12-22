@@ -9,22 +9,27 @@ public import Mathlib.Algebra.QuadraticAlgebra.Basic
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.NormNum.Prime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Roots of unity in quadratic algebras
 
-`QuadraticAlgebra.unitsOmega` lifts the basis element `ω` to a unit when the constant parameter
-is `-1`, using its norm. When `2 ≠ 0` in the coefficient ring,
-`QuadraticAlgebra.isPrimitiveRoot_unitsOmega_neg_one_zero` and
-`QuadraticAlgebra.isPrimitiveRoot_unitsOmega_neg_one_one` give its orders in
-`QuadraticAlgebra R (-1) 0` and `QuadraticAlgebra R (-1) 1`, respectively.
+{forward}`QuadraticAlgebra.unitsOmega` lifts the basis element $`\omega` to a unit when the constant
+parameter is $`-1`, using its norm. When $`2 \ne 0` in the coefficient ring,
+{forward}`QuadraticAlgebra.isPrimitiveRoot_unitsOmega_neg_one_zero` and
+{forward}`QuadraticAlgebra.isPrimitiveRoot_unitsOmega_neg_one_one` give its orders in
+$`\operatorname{QuadraticAlgebra}(R, -1, 0)` and $`\operatorname{QuadraticAlgebra}(R, -1, 1)`,
+respectively.
 -/
 
 public section
 
 namespace QuadraticAlgebra
 
-/-- In a quadratic algebra over an additive group with one where `2 ≠ 0`, `-1` differs from `1`. -/
+/-- In a quadratic algebra over an additive group with one where $`2 \ne 0`, $`-1` differs from
+$`1`. -/
 theorem neg_one_ne_one {R : Type*} [AddGroupWithOne R] [NeZero (2 : R)] {a b : R} :
     (-1 : QuadraticAlgebra R a b) ≠ 1 := by
   intro h
@@ -32,21 +37,22 @@ theorem neg_one_ne_one {R : Type*} [AddGroupWithOne R] [NeZero (2 : R)] {a b : R
   exact (two_ne_zero : (2 : R) ≠ 0)
     (by simpa only [one_add_one_eq_two] using neg_eq_iff_add_eq_zero.mp hre)
 
-/-- The basis element `ω` in `QuadraticAlgebra R (-1) b`, viewed as a unit via its norm `1`. -/
+/-- The basis element $`\omega` in {lean}`QuadraticAlgebra R (-1) b`, viewed as a unit via its norm
+$`1`. -/
 def unitsOmega {R : Type*} [CommRing R] (b : R) : (QuadraticAlgebra R (-1) b)ˣ :=
   Unitary.toUnits ⟨ω, mem_unitary (by simp [norm_def])⟩
 
-/-- The underlying element of `unitsOmega b` is the basis element `ω`. -/
+/-- The underlying element of {lean}`unitsOmega b` is the basis element $`\omega`. -/
 @[simp] theorem coe_unitsOmega {R : Type*} [CommRing R] (b : R) :
     (↑(unitsOmega b) : QuadraticAlgebra R (-1) b) = ω := by
   rw [unitsOmega, Unitary.val_toUnits_apply]
 
-/-- The inverse of `unitsOmega b` has underlying element the conjugate of `ω`. -/
+/-- The inverse of {lean}`unitsOmega b` has underlying element the conjugate of $`\omega`. -/
 @[simp] theorem coe_unitsOmega_inv {R : Type*} [CommRing R] (b : R) :
     (↑((unitsOmega b)⁻¹) : QuadraticAlgebra R (-1) b) = star ω := by
   rw [unitsOmega, Unitary.val_inv_toUnits_apply, ← Unitary.star_eq_inv, Unitary.coe_star]
 
-/-- In the Gaussian model over a commutative ring with `2 ≠ 0`, the unit `ω` is a primitive
+/-- In the Gaussian model over a commutative ring with $`2 \ne 0`, the unit $`\omega` is a primitive
 fourth root of unity. -/
 theorem isPrimitiveRoot_unitsOmega_neg_one_zero {R : Type*} [CommRing R] [NeZero (2 : R)] :
     IsPrimitiveRoot (unitsOmega (0 : R)) 4 := by
@@ -62,8 +68,8 @@ theorem isPrimitiveRoot_unitsOmega_neg_one_zero {R : Type*} [CommRing R] [NeZero
     orderOf_eq_prime_pow (p := 2) (n := 1) (by simpa only [pow_one] using hne)
       (by simpa only [Nat.reduceAdd, Nat.reducePow] using hfour)
 
-/-- In the Eisenstein model over a commutative ring with `2 ≠ 0`, the unit `ω` is a primitive
-sixth root of unity. -/
+/-- In the Eisenstein model over a commutative ring with $`2 \ne 0`, the unit $`\omega` is a
+primitive sixth root of unity. -/
 theorem isPrimitiveRoot_unitsOmega_neg_one_one {R : Type*} [CommRing R] [NeZero (2 : R)] :
     IsPrimitiveRoot (unitsOmega (1 : R)) 6 := by
   rw [← IsPrimitiveRoot.coe_units_iff, coe_unitsOmega, IsPrimitiveRoot.iff_orderOf]

@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Symmetrizer.BaseChange
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Young.Murphy.Basic
 
+set_option doc.verso true
+
 /-!
 # Coefficient change of Young row symmetrizers and Murphy elements
 
@@ -18,9 +20,9 @@ ring. They hold over arbitrary commutative coefficient rings, including singular
 the symmetrizer is never normalized.
 
 The conventions for Murphy's elements are those in
-`TauCeti.Algebra.TypeAHeckeAlgebra.Young.Murphy.Basic`, following Murphy,
-*The representations of Hecke algebras of type A_n* (1995), and Mathas,
-*Iwahori–Hecke algebras and Schur algebras of the symmetric group* (1999), Sections 3.2–3.3.
+{module}`TauCeti.Algebra.TypeAHeckeAlgebra.Young.Murphy.Basic`, following Murphy,
+_The representations of Hecke algebras of type $`A_n`_ (1995), and Mathas,
+_Iwahori–Hecke algebras and Schur algebras of the symmetric group_ (1999), Sections 3.2–3.3.
 -/
 
 public section

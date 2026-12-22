@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Algebra.Subalgebra.Operations
 public import Mathlib.Algebra.Ring.Action.Subobjects
 public import Mathlib.Algebra.Ring.Action.Invariant
 import TauCeti.Algebra.Group.Action.MulDistribMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant subrings and fixed-point unit reflection
@@ -17,19 +20,24 @@ An invariant subring for a monoid action remains invariant after restricting the
 submonoid, or to any other submonoid-like subobject such as a subgroup. This instance lets
 constructions such as ramification groups be applied directly to a subgroup of the acting group.
 
-`FixedPoints.mem_subring` and `FixedPoints.coe_subring` describe the fixed subring
-`FixedPoints.subring B G`, and `TauCeti.fixedPoints_subring_bot` shows that the trivial subgroup
-fixes all of `B`. We also record the canonical equivalences between fixed-point subobjects
-(`TauCeti.fixedPointsSubmonoidEquivSubsemiring`, `TauCeti.fixedPointsSubsemiringEquivSubring`,
-`TauCeti.fixedPointsSubsemiringEquivSubalgebra`, `TauCeti.fixedPointsSubringEquivSubalgebra`),
-that inclusions from `FixedPoints.subring B G` and `FixedPoints.subalgebra A B G` into `B` reflect
-and preserve units (`TauCeti.isUnit_coe_fixedPoints_subring_iff`,
-`TauCeti.isUnit_coe_fixedPoints_subalgebra_iff`) and divisibility under left-cancellative
-multiplication (`TauCeti.coe_dvd_coe_fixedPoints_subsemiring_iff`,
-`TauCeti.coe_dvd_coe_fixedPoints_subring_iff`, `TauCeti.coe_dvd_coe_fixedPoints_subalgebra_iff`),
-and the tower infrastructure `B^G ≤ B^H` (`TauCeti.fixedPoints_subalgebra_le`,
-`TauCeti.fixedPointsSubalgebraAlgebra`, `TauCeti.coe_algebraMap_fixedPoints_subalgebra`,
-`TauCeti.isScalarTower_fixedPoints_subalgebra`, `TauCeti.faithfulSMul_fixedPoints_subalgebra`).
+{forward}`FixedPoints.mem_subring` and {forward}`FixedPoints.coe_subring` describe the fixed subring
+$`B^G`, and {forward}`TauCeti.fixedPoints_subring_bot` shows that the trivial
+subgroup fixes all of $`B`. We also record the canonical equivalences between fixed-point subobjects
+({forward}`TauCeti.fixedPointsSubmonoidEquivSubsemiring`,
+{forward}`TauCeti.fixedPointsSubsemiringEquivSubring`,
+{forward}`TauCeti.fixedPointsSubsemiringEquivSubalgebra`,
+{forward}`TauCeti.fixedPointsSubringEquivSubalgebra`), that inclusions from
+$`B^G` and the $`A`-subalgebra $`B^G` into $`B` reflect and preserve units
+({forward}`TauCeti.isUnit_coe_fixedPoints_subring_iff`,
+{forward}`TauCeti.isUnit_coe_fixedPoints_subalgebra_iff`) and divisibility under left-cancellative
+multiplication ({forward}`TauCeti.coe_dvd_coe_fixedPoints_subsemiring_iff`,
+{forward}`TauCeti.coe_dvd_coe_fixedPoints_subring_iff`,
+{forward}`TauCeti.coe_dvd_coe_fixedPoints_subalgebra_iff`), and the tower infrastructure
+$`B^G \le B^H` ({forward}`TauCeti.fixedPoints_subalgebra_le`,
+{forward}`TauCeti.fixedPointsSubalgebraAlgebra`,
+{forward}`TauCeti.coe_algebraMap_fixedPoints_subalgebra`,
+{forward}`TauCeti.isScalarTower_fixedPoints_subalgebra`,
+{forward}`TauCeti.faithfulSMul_fixedPoints_subalgebra`).
 -/
 
 public section
@@ -68,7 +76,7 @@ namespace TauCeti
 section FixedPointsEquiv
 
 /-- The canonical multiplicative equivalence
-`FixedPoints.submonoid G B ≃* FixedPoints.subsemiring B G`. -/
+{lean}`FixedPoints.submonoid G B ≃* FixedPoints.subsemiring B G`. -/
 def fixedPointsSubmonoidEquivSubsemiring (B G : Type*) [Semiring B] [Monoid G]
     [MulSemiringAction G B] : FixedPoints.submonoid G B ≃* FixedPoints.subsemiring B G :=
   MulEquiv.refl _
@@ -85,7 +93,8 @@ theorem coe_fixedPointsSubmonoidEquivSubsemiring_symm_apply {B G : Type*} [Semir
     (((fixedPointsSubmonoidEquivSubsemiring B G).symm x : FixedPoints.submonoid G B) : B) = x :=
   (rfl)
 
-/-- The canonical ring isomorphism `FixedPoints.subsemiring B G ≃+* FixedPoints.subring B G`. -/
+/-- The canonical ring isomorphism {lean}`FixedPoints.subsemiring B G ≃+* FixedPoints.subring B G`.
+-/
 def fixedPointsSubsemiringEquivSubring (B G : Type*) [Ring B] [Monoid G]
     [MulSemiringAction G B] : FixedPoints.subsemiring B G ≃+* FixedPoints.subring B G :=
   RingEquiv.refl _
@@ -103,7 +112,7 @@ theorem coe_fixedPointsSubsemiringEquivSubring_symm_apply {B G : Type*} [Ring B]
   (rfl)
 
 /-- The canonical ring isomorphism
-`FixedPoints.subsemiring B G ≃+* FixedPoints.subalgebra A B G`. -/
+{lean}`FixedPoints.subsemiring B G ≃+* FixedPoints.subalgebra A B G`. -/
 def fixedPointsSubsemiringEquivSubalgebra (A B G : Type*) [CommSemiring A] [Semiring B]
     [Algebra A B] [Monoid G] [MulSemiringAction G B] [SMulCommClass G A B] :
     FixedPoints.subsemiring B G ≃+* FixedPoints.subalgebra A B G :=
@@ -127,7 +136,8 @@ theorem coe_fixedPointsSubsemiringEquivSubalgebra_symm_apply {A B G : Type*} [Co
 variable (A B G : Type*) [CommSemiring A] [Ring B] [Algebra A B] [Monoid G]
   [MulSemiringAction G B] [SMulCommClass G A B]
 
-/-- The canonical ring isomorphism `FixedPoints.subring B G ≃+* FixedPoints.subalgebra A B G`. -/
+/-- The canonical ring isomorphism {lean}`FixedPoints.subring B G ≃+* FixedPoints.subalgebra A B G`.
+-/
 def fixedPointsSubringEquivSubalgebra :
     FixedPoints.subring B G ≃+* FixedPoints.subalgebra A B G :=
   RingEquiv.refl _
@@ -152,7 +162,7 @@ theorem fixedPoints_subring_bot (B G : Type*) [Ring B] [Group G] [MulSemiringAct
   ext
   simp
 
-/-- Inclusion `FixedPoints.subring B G →+* B` reflects and preserves units. -/
+/-- Inclusion {lean}`FixedPoints.subring B G →+* B` reflects and preserves units. -/
 @[simp]
 theorem isUnit_coe_fixedPoints_subring_iff {B G : Type*} [Ring B] [Monoid G]
     [MulSemiringAction G B] {x : FixedPoints.subring B G} : IsUnit (x : B) ↔ IsUnit x :=
@@ -160,7 +170,7 @@ theorem isUnit_coe_fixedPoints_subring_iff {B G : Type*} [Ring B] [Monoid G]
     (fixedPointsSubsemiringEquivSubring B G).toMulEquiv
   (isUnit_coe_fixedPoints_submonoid_iff (x := e.symm x)).trans (MulEquiv.isUnit_map e.symm)
 
-/-- Inclusion `FixedPoints.subalgebra A B G →ₐ[A] B` reflects and preserves units. -/
+/-- Inclusion {lean}`FixedPoints.subalgebra A B G →ₐ[A] B` reflects and preserves units. -/
 @[simp]
 theorem isUnit_coe_fixedPoints_subalgebra_iff {A B G : Type*} [CommSemiring A] [Semiring B]
     [Algebra A B] [Monoid G] [MulSemiringAction G B] [SMulCommClass G A B]
@@ -173,8 +183,8 @@ section FixedPointsDvd
 
 variable {B G : Type*} [Monoid G]
 
-/-- Inclusion `FixedPoints.subsemiring B G →+* B` under left-cancellative multiplication reflects
-and preserves divisibility. -/
+/-- Inclusion {lean}`FixedPoints.subsemiring B G →+* B` under left-cancellative multiplication
+reflects and preserves divisibility. -/
 @[simp]
 theorem coe_dvd_coe_fixedPoints_subsemiring_iff [Semiring B] [IsLeftCancelMulZero B]
     [MulSemiringAction G B] {x y : FixedPoints.subsemiring B G} : (x : B) ∣ (y : B) ↔ x ∣ y := by
@@ -184,8 +194,8 @@ theorem coe_dvd_coe_fixedPoints_subsemiring_iff [Semiring B] [IsLeftCancelMulZer
   calc (x : B) * (g • q) = g • ((x : B) * q) := by rw [smul_mul', x.property g]
     _ = (x : B) * q := by rw [← hq, y.property g]
 
-/-- Inclusion `FixedPoints.subring B G →+* B` under left-cancellative multiplication reflects and
-preserves divisibility. -/
+/-- Inclusion {lean}`FixedPoints.subring B G →+* B` under left-cancellative multiplication reflects
+and preserves divisibility. -/
 @[simp]
 theorem coe_dvd_coe_fixedPoints_subring_iff [Ring B] [IsLeftCancelMulZero B]
     [MulSemiringAction G B] {x y : FixedPoints.subring B G} : (x : B) ∣ (y : B) ↔ x ∣ y :=
@@ -193,8 +203,8 @@ theorem coe_dvd_coe_fixedPoints_subring_iff [Ring B] [IsLeftCancelMulZero B]
   (coe_dvd_coe_fixedPoints_subsemiring_iff (x := e.symm x) (y := e.symm y)).trans
     (map_dvd_iff e.symm.toMulEquiv)
 
-/-- Inclusion `FixedPoints.subalgebra A B G →ₐ[A] B` under left-cancellative multiplication reflects
-and preserves divisibility. -/
+/-- Inclusion {lean}`FixedPoints.subalgebra A B G →ₐ[A] B` under left-cancellative multiplication
+reflects and preserves divisibility. -/
 @[simp]
 theorem coe_dvd_coe_fixedPoints_subalgebra_iff {A : Type*} [CommSemiring A] [Semiring B]
     [Algebra A B] [IsLeftCancelMulZero B] [MulSemiringAction G B] [SMulCommClass G A B]
@@ -207,14 +217,14 @@ end FixedPointsDvd
 
 section FixedPointsTower
 
-/-- Elements fixed by `G` are fixed by any submonoid-like subobject `H` of `G`. -/
+/-- Elements fixed by {lean}`G` are fixed by any submonoid-like subobject {lean}`H` of {lean}`G`. -/
 theorem fixedPoints_subalgebra_le {A B G S : Type*} [CommSemiring A] [Semiring B] [Algebra A B]
     [Monoid G] [MulSemiringAction G B] [SMulCommClass G A B] [SetLike S G] [SubmonoidClass S G]
     (H : S) : FixedPoints.subalgebra A B G ≤ FixedPoints.subalgebra A B H :=
   fun _ hx h ↦ hx (h : G)
 
-/-- The `FixedPoints.subalgebra A B G`-algebra structure on `FixedPoints.subalgebra A B H` given
-by inclusion. -/
+/-- The {lean}`FixedPoints.subalgebra A B G`-algebra structure on
+{lean}`FixedPoints.subalgebra A B H` given by inclusion. -/
 @[instance_reducible]
 def fixedPointsSubalgebraAlgebra (A B : Type*) {G S : Type*} [CommSemiring A] [CommSemiring B]
     [Algebra A B] [Monoid G] [MulSemiringAction G B] [SMulCommClass G A B]
@@ -222,8 +232,8 @@ def fixedPointsSubalgebraAlgebra (A B : Type*) {G S : Type*} [CommSemiring A] [C
     Algebra (FixedPoints.subalgebra A B G) (FixedPoints.subalgebra A B H) :=
   (Subalgebra.inclusion (fixedPoints_subalgebra_le H)).toAlgebra
 
-/-- The algebra map `FixedPoints.subalgebra A B G →ₐ[A] FixedPoints.subalgebra A B H` acts as the
-identity on underlying elements of `B`. -/
+/-- The algebra map {lean}`FixedPoints.subalgebra A B G →ₐ[A] FixedPoints.subalgebra A B H` acts as
+the identity on underlying elements of {lean}`B`. -/
 @[simp]
 theorem coe_algebraMap_fixedPoints_subalgebra {A B G S : Type*} [CommSemiring A] [CommSemiring B]
     [Algebra A B] [Monoid G] [MulSemiringAction G B] [SMulCommClass G A B]
@@ -233,7 +243,7 @@ theorem coe_algebraMap_fixedPoints_subalgebra {A B G S : Type*} [CommSemiring A]
       FixedPoints.subalgebra A B H) : B) = x :=
   (rfl)
 
-/-- Scalar tower `B^G → B^H → B` for `H ≤ G`. -/
+/-- Scalar tower $`B^G \to B^H \to B` for $`H \le G`. -/
 theorem isScalarTower_fixedPoints_subalgebra (A B : Type*) {G S : Type*} [CommSemiring A]
     [CommSemiring B] [Algebra A B] [Monoid G] [MulSemiringAction G B] [SMulCommClass G A B]
     [SetLike S G] [SubmonoidClass S G] (H : S) :
@@ -242,7 +252,7 @@ theorem isScalarTower_fixedPoints_subalgebra (A B : Type*) {G S : Type*} [CommSe
   let _ := fixedPointsSubalgebraAlgebra A B H
   Subalgebra.inclusion.isScalarTower_right (fixedPoints_subalgebra_le H) B
 
-/-- Inclusion `B^G → B^H` is faithful. -/
+/-- Inclusion $`B^G \to B^H` is faithful. -/
 theorem faithfulSMul_fixedPoints_subalgebra (A B : Type*) {G S : Type*} [CommSemiring A]
     [CommSemiring B] [Algebra A B] [Monoid G] [MulSemiringAction G B] [SMulCommClass G A B]
     [SetLike S G] [SubmonoidClass S G] (H : S) :

@@ -12,58 +12,62 @@ import Mathlib.LinearAlgebra.Matrix.ToLin
 import TauCeti.Algebra.Algebra.Subalgebra.Pi
 import TauCeti.Combinatorics.Young.StandardTableau.Swap
 import TauCeti.Data.Matrix.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolute irreducibility of the seminormal representations
 
-Let `K` be a field, `q : Kˣ` and `Q = q ^ 2`, and let `μ` be a Young diagram with `n` cells. Under
-the split-semisimplicity criterion that the `Q`-integers `[d]_Q`, `0 < d ≤ n`, are nonzero, the
-seminormal representation `TauCeti.TypeAHeckeAlgebra.seminormalRep` of `H_n(q)` on the functions
-on the standard tableaux of shape `μ` is onto the whole endomorphism algebra
-(`TauCeti.TypeAHeckeAlgebra.seminormalRep_surjective`). This is the strong, absolute form of
-irreducibility. Through it these functions form a simple `H_n(q)`-module
-(`TauCeti.TypeAHeckeAlgebra.isSimpleModule_seminormalRep`), because they form a simple module over
-their endomorphism algebra; equivalently, the only invariant subspaces are `⊥` and `⊤`
-(`TauCeti.TypeAHeckeAlgebra.eq_bot_or_eq_top_of_seminormalRep_mem`).
+Let $`K` be a field, $`q : K^x` and $`Q = q^2`, and let $`\mu` be a Young diagram with $`n` cells.
+Under the split-semisimplicity criterion that the $`Q`-integers $`[d]_Q`, $`0 < d \le n`, are
+nonzero, the seminormal representation {name}`TauCeti.TypeAHeckeAlgebra.seminormalRep` of $`H_n(q)`
+on the functions on the standard tableaux of shape $`\mu` is onto the whole endomorphism algebra
+({forward}`TauCeti.TypeAHeckeAlgebra.seminormalRep_surjective`). This is the strong, absolute form
+of irreducibility. Through it these functions form a simple $`H_n(q)`-module
+({forward}`TauCeti.TypeAHeckeAlgebra.isSimpleModule_seminormalRep`), because they form a simple
+module over their endomorphism algebra; equivalently, the only invariant subspaces are $`\bot` and
+$`\top` ({forward}`TauCeti.TypeAHeckeAlgebra.eq_bot_or_eq_top_of_seminormalRep_mem`).
 
 The image contains every matrix unit of the tableau basis:
 
-* the vectors `v_U` of the standard tableaux `U` are eigenvectors of the additive Jucys–Murphy
-  elements `L_i`, with eigenvalues the additive contents `[content i]_Q`. A standard tableau is
-  determined by the contents of its labels (`TauCeti.StandardYoungTableau.labelContent_injective`),
-  and contents of two cells of `μ` differ by less than `n`, so the eigenvalues separate the
-  tableaux; Lagrange interpolation in the `L_i` (`Subalgebra.single_one_mem_of_separatesPoints`)
-  then gives the projection onto each line `K v_U`;
-* when the labels `k` and `k + 1` of `U` lie neither next to each other in a row nor in a column,
-  the generator `T_k` has a nonzero coefficient from `v_U` to the vector of the exchanged tableau,
-  so compressing `T_k` between the two projections gives the corresponding matrix unit;
-* these exchanges connect all the standard tableaux of shape `μ`
-  (`TauCeti.StandardYoungTableau.reflTransGen_swap_rowSuperstandard`), and products of matrix
+* the vectors $`v_U` of the standard tableaux $`U` are eigenvectors of the additive Jucys–Murphy
+  elements $`L_i`, with eigenvalues the additive contents $`[\operatorname{content}(i)]_Q`. A
+  standard tableau is determined by the contents of its labels
+  ({name}`TauCeti.StandardYoungTableau.labelContent_injective`), and contents of two cells of $`\mu`
+  differ by less than $`n`, so the eigenvalues separate the tableaux; Lagrange interpolation in the
+  $`L_i` ({name}`Subalgebra.single_one_mem_of_separatesPoints`) then gives the projection onto each
+  line $`K v_U`;
+* when the labels $`k` and $`k + 1` of $`U` lie neither next to each other in a row nor in a column,
+  the generator $`T_k` has a nonzero coefficient from $`v_U` to the vector of the exchanged tableau,
+  so compressing $`T_k` between the two projections gives the corresponding matrix unit;
+* these exchanges connect all the standard tableaux of shape $`\mu`
+  ({name}`TauCeti.StandardYoungTableau.reflTransGen_swap_rowSuperstandard`), and products of matrix
   units give the others.
 
-The criterion cannot be weakened to the hypothesis `[d]_Q ≠ 0`, `0 < d < n`, under which the
-representation is defined. For `μ = (2, 1)` and `Q` a primitive cube root of unity, the vector of
-the tableau with first row `0, 1` spans an invariant line, since the off-diagonal coefficient
-`Q [3]_Q [1]_Q / [2]_Q ^ 2` of `g_1` on it vanishes.
+The criterion cannot be weakened to the hypothesis $`[d]_Q \ne 0`, $`0 < d < n`, under which the
+representation is defined. For $`\mu = (2, 1)` and $`Q` a primitive cube root of unity, the vector
+of the tableau with first row $`0, 1` spans an invariant line, since the off-diagonal coefficient
+$`Q [3]_Q [1]_Q / [2]_Q^2` of $`g_1` on it vanishes.
 
 ## Main results
 
-* `TauCeti.TypeAHeckeAlgebra.seminormalRep_surjective`: the seminormal representation is onto
-  the endomorphism algebra.
-* `TauCeti.TypeAHeckeAlgebra.isSimpleModule_seminormalRep`: the functions on the standard tableaux
-  form a simple `H_n(q)`-module through the seminormal representation.
-* `TauCeti.TypeAHeckeAlgebra.eq_bot_or_eq_top_of_seminormalRep_mem`: the seminormal
+* {forward}`TauCeti.TypeAHeckeAlgebra.seminormalRep_surjective`: the seminormal representation is
+  onto the endomorphism algebra.
+* {forward}`TauCeti.TypeAHeckeAlgebra.isSimpleModule_seminormalRep`: the functions on the standard
+  tableaux form a simple $`H_n(q)`-module through the seminormal representation.
+* {forward}`TauCeti.TypeAHeckeAlgebra.eq_bot_or_eq_top_of_seminormalRep_mem`: the seminormal
   representation is irreducible.
 
 ## References
 
 * P. N. Hoefsmit, *Representations of Hecke algebras of finite groups with BN-pairs of classical
   type*, PhD thesis, University of British Columbia (1974).
-* A. Ram, *Seminormal representations of Weyl groups and Iwahori-Hecke algebras*, Proc. London
+* A. Ram, _Seminormal representations of Weyl groups and Iwahori-Hecke algebras_, Proc. London
   Math. Soc. 75 (1997), 99–133.
-* A. Okounkov and A. Vershik, *A new approach to representation theory of symmetric groups*,
+* A. Okounkov and A. Vershik, _A new approach to representation theory of symmetric groups_,
   Selecta Math. (N.S.) 2 (1996), 581–605, for the argument through Jucys–Murphy eigenvalues and
-  admissible transpositions at `Q = 1`.
+  admissible transpositions at $`Q = 1`.
 -/
 
 public section
@@ -75,8 +79,8 @@ open YoungTableau Matrix
 variable {K : Type*} [Field K] {q : Kˣ} {μ : YoungDiagram}
   {hμ : ∀ d : ℕ, 0 < d → d < μ.card → additiveContent ((q : K) ^ 2) d ≠ 0}
 
-/-- The coefficient of `T_k` from the vector of `U` to that of the tableau with `k` and `k + 1`
-exchanged is nonzero, under the split-semisimplicity criterion. -/
+/-- The coefficient of $`T_k` from the vector of {lean}`U` to that of the tableau with {lean}`k` and
+$`k + 1` exchanged is nonzero, under the split-semisimplicity criterion. -/
 private theorem seminormalOffDiag_neg_axialDistance_ne_zero
     (hn : ∀ d : ℕ, 0 < d → d ≤ μ.card → additiveContent ((q : K) ^ 2) d ≠ 0)
     (U : StandardYoungTableau μ) (k : ℕ) (hk : k + 1 < μ.card)
@@ -181,10 +185,10 @@ private theorem single_mem_seminormalMatrices
       · simpa using Subalgebra.mul_mem _ hbwd ih.2
   simpa using Subalgebra.mul_mem _ (key U).2 (key W).1
 
-/-- **The seminormal representation is absolutely irreducible.** Under the split-semisimplicity
-criterion `[d]_Q ≠ 0` for `0 < d ≤ n`, with `Q = q ^ 2` and `n` the number of cells of `μ`, every
-linear endomorphism of the functions on the standard tableaux of shape `μ` is the action of an
-element of the Hecke algebra `H_n(q)`. -/
+/-- *The seminormal representation is absolutely irreducible.* Under the split-semisimplicity
+criterion $`[d]_Q \ne 0` for $`0 < d \le n`, with $`Q = q^2` and $`n` the number of cells of
+{lean}`μ`, every linear endomorphism of the functions on the standard tableaux of shape {lean}`μ` is
+the action of an element of the Hecke algebra $`H_n(q)`. -/
 theorem seminormalRep_surjective
     (hn : ∀ d : ℕ, 0 < d → d ≤ μ.card → additiveContent ((q : K) ^ 2) d ≠ 0) :
     Function.Surjective (seminormalRep q μ fun d hd hdn => hn d hd hdn.le) := by
@@ -199,9 +203,9 @@ theorem seminormalRep_surjective
   obtain ⟨x, hx⟩ := mem_seminormalMatrices.mp hM
   exact ⟨x, hx.trans (toLinAlgEquiv'_toMatrixAlgEquiv' f)⟩
 
-/-- **The seminormal modules are simple.** Under the split-semisimplicity criterion `[d]_Q ≠ 0`
-for `0 < d ≤ n`, the functions on the standard tableaux of shape `μ`, with the Hecke algebra
-`H_n(q)` acting through the seminormal representation, form a simple module. -/
+/-- *The seminormal modules are simple.* Under the split-semisimplicity criterion $`[d]_Q \ne 0` for
+$`0 < d \le n`, the functions on the standard tableaux of shape {lean}`μ`, with the Hecke algebra
+$`H_n(q)` acting through the seminormal representation, form a simple module. -/
 theorem isSimpleModule_seminormalRep
     (hn : ∀ d : ℕ, 0 < d → d ≤ μ.card → additiveContent ((q : K) ^ 2) d ≠ 0) :
     letI := Module.compHom (StandardYoungTableau μ → K)
@@ -215,9 +219,11 @@ theorem isSimpleModule_seminormalRep
     { toFun := id, map_add' := fun _ _ => rfl, map_smul' := fun _ _ => rfl }
   exact (LinearMap.isSimpleModule_iff_of_bijective l Function.bijective_id).mpr inferInstance
 
-/-- **The seminormal representation is irreducible.** Under the split-semisimplicity criterion
-`[d]_Q ≠ 0` for `0 < d ≤ n`, a subspace of the functions on the standard tableaux of shape `μ`
-that is invariant under the Hecke algebra `H_n(q)` is `⊥` or `⊤`. -/
+/-- *The seminormal representation is irreducible.* Under the split-semisimplicity criterion
+$`[d]_Q \ne 0` for $`0 < d \le n`, a subspace of the functions on the standard tableaux of shape
+{lean}`μ` that is invariant under the Hecke algebra $`H_n(q)` is
+{lean}`(⊥ : Submodule K (StandardYoungTableau μ → K))` or
+{lean}`(⊤ : Submodule K (StandardYoungTableau μ → K))`. -/
 theorem eq_bot_or_eq_top_of_seminormalRep_mem
     (hn : ∀ d : ℕ, 0 < d → d ≤ μ.card → additiveContent ((q : K) ^ 2) d ≠ 0)
     (W : Submodule K (StandardYoungTableau μ → K))

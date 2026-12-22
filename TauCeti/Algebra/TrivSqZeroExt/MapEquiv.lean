@@ -6,29 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.TrivSqZeroExt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear equivalences induce algebra equivalences of trivial square-zero extensions
 
-Let `R` be a commutative semiring and let `M`, `N` be symmetric `R`-bimodules: modules over `R`
-and over `Rᵐᵒᵖ` whose two actions agree (`IsCentralScalar R M`), which is what makes `R ⊕ M` an
-`R`-algebra. Mathlib's `TrivSqZeroExt.map` sends a linear map `f : M →ₗ[R] N` to the algebra
-homomorphism `R ⊕ M →ₐ[R] R ⊕ N` that fixes `R` and applies `f` to the square-zero part. This file
-packages the case of a linear equivalence: `LinearEquiv.trivSqZeroExtCongr e` is an algebra
-equivalence with inverse `e.symm.trivSqZeroExtCongr`, and `e ↦ e.trivSqZeroExtCongr` is a group
-homomorphism from the linear automorphisms of `M` to the algebra automorphisms of `R ⊕ M`.
+Let $`R` be a commutative semiring and let $`M`, $`N` be symmetric $`R`-bimodules: modules over $`R`
+and over $`R^{mop}` whose two actions agree ({name}`IsCentralScalar` for $`R` and $`M`), which is
+what makes $`R \oplus M` an $`R`-algebra. Mathlib's {name}`TrivSqZeroExt.map` sends an $`R`-linear
+map $`f \colon M \to N` to the algebra homomorphism from $`R \oplus M` to $`R \oplus N` that fixes
+$`R` and applies $`f` to the square-zero part. This file packages the case of a linear equivalence:
+{forward}`LinearEquiv.trivSqZeroExtCongr` applied to $`e` is an algebra equivalence with inverse
+{forward}`LinearEquiv.trivSqZeroExtCongr` applied to $`e^{-1}`, and the map sending $`e` to
+{forward}`LinearEquiv.trivSqZeroExtCongr` of $`e` is a group homomorphism from the linear
+automorphisms of $`M` to the algebra automorphisms of $`R \oplus M`.
 
-For the dual numbers `R[ε] = R ⊕ R` this homomorphism sends the multiplication by a unit `u`
-to the automorphism `ε ↦ u • ε`; when `R` has no nonzero `a` with `a ^ 2 = 0` and `2 * a = 0`
-(for instance when `R` is reduced or `2` is invertible) these are all the automorphisms of `R[ε]`
-(`TauCeti.DualNumber.linearEquivEquivAlgEquiv`).
+For the dual numbers $`R[\varepsilon] = R \oplus R` this homomorphism sends the multiplication by a
+unit $`u` to the automorphism $`\varepsilon \mapsto u \cdot \varepsilon`; when $`R` has no nonzero
+$`a` with $`a^2 = 0` and $`2 \cdot a = 0` (for instance when $`R` is reduced or $`2` is invertible)
+these are all the automorphisms of $`R[\varepsilon]`
+({name (scope := "TauCeti.Algebra.DualNumber.Automorphism")}`TauCeti.DualNumber.linearEquivEquivAlgEquiv`).
 
 ## Main definitions
 
-* `LinearEquiv.trivSqZeroExtCongr`: the algebra equivalence `R ⊕ M ≃ₐ[R] R ⊕ N` induced by a
-  linear equivalence `M ≃ₗ[R] N` of symmetric bimodules.
-* `TauCeti.TrivSqZeroExt.congrHom`: the group homomorphism
-  `(M ≃ₗ[R] M) →* (R ⊕ M ≃ₐ[R] R ⊕ M)` for a symmetric bimodule `M`.
+* {forward}`LinearEquiv.trivSqZeroExtCongr`: the algebra equivalence between $`R \oplus M` and
+  $`R \oplus N` induced by a linear equivalence between $`M` and $`N` of symmetric bimodules.
+* {forward}`TauCeti.TrivSqZeroExt.congrHom`: the group homomorphism from the $`R`-linear
+  automorphisms of $`M` to the $`R`-algebra automorphisms of $`R \oplus M` for a symmetric bimodule
+  $`M`.
 -/
 
 public section
@@ -44,11 +51,13 @@ variable {R M N P : Type*} [CommSemiring R]
 
 namespace LinearEquiv
 
-/-- The algebra equivalence `R ⊕ M ≃ₐ[R] R ⊕ N` induced by a linear equivalence `e : M ≃ₗ[R] N`
-of symmetric `R`-bimodules (`[Module Rᵐᵒᵖ M] [IsCentralScalar R M]`, and likewise for `N`): it
-fixes `R` and applies `e` to the square-zero part. As a map it is `TrivSqZeroExt.map e`
-(`LinearEquiv.coe_trivSqZeroExtCongr`), and its inverse is `e.symm.trivSqZeroExtCongr`
-(`LinearEquiv.trivSqZeroExtCongr_symm`). -/
+/-- The algebra equivalence between $`R \oplus M` and $`R \oplus N` induced by a linear equivalence
+{lean}`e : M ≃ₗ[R] N` of symmetric {lean}`R`-bimodules ({lean}`Module Rᵐᵒᵖ M` and
+{lean}`IsCentralScalar R M`, and likewise for {lean}`N`): it fixes {lean}`R` and applies {lean}`e`
+to the square-zero part. As a map it is {lean}`TrivSqZeroExt.map (e : M →ₗ[R] N)`
+({forward}`LinearEquiv.coe_trivSqZeroExtCongr`), and its inverse is
+{lean}`e.symm.trivSqZeroExtCongr` ({forward}`LinearEquiv.trivSqZeroExtCongr_symm`).
+-/
 def trivSqZeroExtCongr (e : M ≃ₗ[R] N) : tsze R M ≃ₐ[R] tsze R N :=
   AlgEquiv.ofAlgHom (map e.toLinearMap) (map e.symm.toLinearMap)
     (by rw [← map_comp_map, LinearEquiv.comp_symm, map_id])
@@ -89,9 +98,10 @@ end LinearEquiv
 namespace TauCeti.TrivSqZeroExt
 
 variable (R M) in
-/-- The group homomorphism from the linear automorphisms of a symmetric `R`-bimodule `M` to the
-algebra automorphisms of `R ⊕ M`, sending `e` to `LinearEquiv.trivSqZeroExtCongr e`. It is
-injective (`LinearEquiv.trivSqZeroExtCongr_injective`). -/
+/-- The group homomorphism from the linear automorphisms of a symmetric {lean}`R`-bimodule {lean}`M`
+to the algebra automorphisms of $`R \oplus M`, sending $`e` to
+{name}`LinearEquiv.trivSqZeroExtCongr` applied to $`e`.
+It is injective ({name}`LinearEquiv.trivSqZeroExtCongr_injective`). -/
 def congrHom : (M ≃ₗ[R] M) →* (tsze R M ≃ₐ[R] tsze R M) where
   toFun := LinearEquiv.trivSqZeroExtCongr
   map_one' := LinearEquiv.trivSqZeroExtCongr_refl

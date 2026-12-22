@@ -16,11 +16,13 @@ import TauCeti.QuantumGroups.QuantumInteger.Laurent.Basic
 import TauCeti.LinearAlgebra.Matrix.Polynomial.Basic
 import Mathlib.FieldTheory.Minpoly.Field
 
+set_option doc.verso true
+
 /-!
 # An integral content polynomial for Jucys–Murphy elements
 
-For a label `i`, take the distinct integer contents of its cells in all standard tableaux
-on `n` boxes. The product of `X - q^(2c)` over these contents annihilates `J_i` over every
+For a label $`i`, take the distinct integer contents of its cells in all standard tableaux
+on $`n` boxes. The product of $`X - q^{2c}` over these contents annihilates $`J_i` over every
 commutative coefficient ring and every unit parameter. Distinct integer contents contribute
 separate factors even when their eigenvalues coincide after specialization.
 
@@ -33,9 +35,9 @@ singular parameters.
 
 ## References
 
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Chapter 3.
-* A. Mathas, *Seminormal forms and Gram determinants for cellular algebras*,
+* A. Mathas, _Seminormal forms and Gram determinants for cellular algebras_,
   J. Reine Angew. Math. 619 (2008), 141–173, Section 3.
 -/
 
@@ -48,7 +50,7 @@ open LaurentPolynomial (fractionGenericUnit val_fractionGenericUnit)
 
 variable {R : Type*} [CommRing R] {n : ℕ}
 
-/-- The content polynomial of `J_i`. Its factors are indexed by distinct integer contents,
+/-- The content polynomial of $`J_i`. Its factors are indexed by distinct integer contents,
 not by their possibly coincident values in the coefficient ring. -/
 noncomputable def jucysMurphyContentPolynomial (q : Rˣ) (i : Fin n) : R[X] := by
   classical
@@ -132,7 +134,7 @@ private theorem aeval_jucysMurphyContentPolynomial_of_separated {K : Type*} [Fie
     exact (eval_jucysMurphyContentPolynomial_eq_zero_iff q i _).mpr ⟨μ, t, rfl⟩
   exact (congrArg Matrix.diagonal hzero).trans Matrix.diagonal_zero
 
-/-- At the generic parameter `Q = v²` every `Q`-integer `[d]_Q`, `d > 0`, is nonzero, so the
+/-- At the generic parameter $`Q = v^2` every $`Q`-integer $`[d]_Q`, $`d > 0`, is nonzero, so the
 seminormal construction applies at every rank. -/
 theorem additiveContent_fractionGenericUnit_ne_zero {d : ℕ} (hd : 0 < d) :
     additiveContent ((fractionGenericUnit : FractionRing (LaurentPolynomial ℤ)) ^ 2) d ≠ 0 := by
@@ -169,7 +171,7 @@ theorem aeval_jucysMurphyContentPolynomial (q : Rˣ) (i : Fin n) :
   rw [map_aeval_jucysMurphyContentPolynomial, map_zero] at h
   exact h
 
-/-- Every eigenvalue of `J_i` in any Hecke representation is a tableau content value,
+/-- Every eigenvalue of $`J_i` in any Hecke representation is a tableau content value,
 including in modular characteristic and at roots of unity. No finite-dimensionality or
 semisimplicity hypothesis on the representation is needed. -/
 theorem exists_tableau_of_hasEigenvalue_jucysMurphy {K V : Type*} [Field K]

@@ -14,6 +14,8 @@ public import Mathlib.Basic.Finite.Prod
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Int.Interval
 
+set_option doc.verso true
+
 /-!
 # Positive degree data
 
@@ -23,12 +25,15 @@ sets. Such data make additive decompositions finite, so multiplication of comple
 graded objects can be defined by finite coefficient sums.
 
 This file proves sharpness and finiteness of the addition fibers, supplies Mathlib's
-`Finset.HasAntidiagonal` interface on the positive monoid, and constructs the standard
-example of the nonnegative orthant in a finite power of `ℤ`, graded by coordinate sum.
+{name}`Finset.HasAntidiagonal` interface on the positive monoid, and constructs the standard
+example of the nonnegative orthant in a finite power of $`\mathbb{Z}`, graded by coordinate sum.
 
-Adapted from `Mei/Algebra/PositiveDegrees/Basic.lean` in
+Adapted from [Mei/Algebra/PositiveDegrees/Basic.lean][Basic] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`7f1e4c7714fb020473694755ad8748c8f15d0e7f`, released under Apache 2.0.
+[7f1e4c7714fb020473694755ad8748c8f15d0e7f][Mei-7f1e4c7], released under Apache 2.0.
+
+[Basic]: https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/Algebra/PositiveDegrees/Basic.lean
+[Mei-7f1e4c7]: https://github.com/yuma-mizuno-lean/Mei/tree/7f1e4c7714fb020473694755ad8748c8f15d0e7f
 -/
 
 public section
@@ -88,7 +93,7 @@ theorem add_ne_zero {n m : N} (hn : n ∈ d.monoid) (hm : m ∈ d.monoid) (hn0 :
   simp only [map_add, map_zero] at this
   omega
 
-/-- The degree of the `j`-th multiple of a nonzero allowed degree is at least `j`. -/
+/-- The degree of the {lean}`j`-th multiple of a nonzero allowed degree is at least {lean}`j`. -/
 theorem le_degree_nsmul {n : N} (hn : n ∈ d.monoid) (hn0 : n ≠ 0) (j : ℕ) :
     (j : ℤ) ≤ d.degree (j • n) := by
   rw [map_nsmul, nsmul_eq_mul]
@@ -109,7 +114,7 @@ theorem nsmul_injective {n : N} (hn : n ∈ d.monoid) (hn0 : n ≠ 0) :
   simp only [map_nsmul, nsmul_eq_mul] at hd
   exact_mod_cast mul_right_cancel₀ (d.degree_pos hn hn0).ne' hd
 
-/-- The degree cutoff, retaining zero and all allowed degrees of order at most `k`. -/
+/-- The degree cutoff, retaining zero and all allowed degrees of order at most {lean}`k`. -/
 def cutoff (k : ℕ) : Set N := {n | n ∈ d.monoid ∧ d.degree n ≤ k}
 
 /-- Membership in a degree cutoff. -/
@@ -190,7 +195,7 @@ theorem finite_add_fiber (n : d.monoid) :
       (Subtype.ext (congrArg Prod.snd h))
 
 /-- The finite addition fibers, packaged for Mathlib's convolution and power-series APIs.
-Use `letI := d.hasAntidiagonal` when working on the subtype `d.monoid`. -/
+Use {tactic}`letI := d.hasAntidiagonal` when working on the subtype {lean}`d.monoid`. -/
 @[instance_reducible]
 noncomputable def hasAntidiagonal : Finset.HasAntidiagonal d.monoid where
   antidiagonal n := (d.finite_add_fiber n).toFinset
@@ -247,7 +252,7 @@ theorem mem_nonnegIntegers_monoid {n : ℤ} : n ∈ nonnegIntegers.monoid ↔ 0 
 @[simp]
 theorem nonnegIntegers_degree (n : ℤ) : nonnegIntegers.degree n = n := (rfl)
 
-/-- The nonnegative orthant in a finite power of `ℤ`, with coordinate-sum degree.
+/-- The nonnegative orthant in a finite power of $`\mathbb{Z}`, with coordinate-sum degree.
 The empty coordinate type is allowed. -/
 def orthant (ι : Type*) [Fintype ι] : PositiveDegrees (ι → ℤ) where
   monoid := AddSubmonoid.nonneg (ι → ℤ)

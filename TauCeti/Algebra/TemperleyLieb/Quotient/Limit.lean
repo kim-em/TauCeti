@@ -8,56 +8,65 @@ module
 public import TauCeti.Algebra.TemperleyLieb.Quotient.Tower
 public import TauCeti.Algebra.Star.StarAlgHom
 public import TauCeti.Analysis.CStarAlgebra.InductiveLimit.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The C⋆-inductive limit of the positive Jones quotients and its trace
 
-For an admissible loop parameter `δ ∈ jonesLoopParameters`, the quotients
-`Q_n = TL_n ⧸ R_n` of the Temperley–Lieb algebras by the trace radicals of a Markov trace are
-finite-dimensional C⋆-algebras, and the strand inclusions `Q_n → Q_(n+1)` are isometric unital
-`⋆`-homomorphisms (`TauCeti.TemperleyLieb.IsMarkovTrace.isometry_quotientStrandIncl`). This file
-forms their C⋆-inductive limit `B_δ = htr.JonesAlgebra` and puts on it the limit `τ` of the
-normalised traces `tr_n = δ⁻ⁿ T_n`.
+For an admissible loop parameter
+{forward_lean (ns := TauCeti.TemperleyLieb.IsMarkovTrace)}`δ ∈ jonesLoopParameters`, the quotients
+$`Q_n = TL_n / R_n` of the Temperley–Lieb algebras by the trace radicals of a Markov trace are
+finite-dimensional C⋆-algebras, and the strand inclusions $`Q_n \to Q_{n+1}` are isometric unital
+$`\star`-homomorphisms ({name}`TauCeti.TemperleyLieb.IsMarkovTrace.isometry_quotientStrandIncl`).
+This file forms their C⋆-inductive limit $`B_{\delta}` (written
+{forward}`TauCeti.TemperleyLieb.IsMarkovTrace.JonesAlgebra` for the Markov trace $`htr`) and puts on
+it the limit $`\tau` of the normalised traces $`tr_n = \delta^{-n} T_n`.
 
-The trace `τ` is a faithful tracial state with `τ ∘ ι_n = tr_n` on each stage, and it is the
-only positive functional with this property. Faithfulness makes the GNS representation of `B_δ`
-on `L²(B_δ, τ)` injective. The Jones projections `p_n ∈ Q_(n+2)` satisfy Jones's Markov
-relation `τ (x p_n) = δ⁻² τ x` for `x ∈ Q_(n+1)` in the limit as well. This is the tracial
-C⋆-algebra whose weak closure in the GNS representation carries the Temperley–Lieb subfactors.
+The trace $`\tau` is a faithful tracial state with $`\tau \circ \iota_n = tr_n` on each stage, and
+it is the only positive functional with this property. Faithfulness makes the GNS representation of
+$`B_{\delta}` on $`L^2(B_{\delta}, \tau)` injective. The Jones projections $`p_n \in Q_{n+2}`
+satisfy Jones's Markov relation $`\tau(x p_n) = \delta^{-2} \tau(x)` for $`x \in Q_{n+1}` in the
+limit as well. This is the tracial C⋆-algebra whose weak closure in the GNS representation carries
+the Temperley–Lieb subfactors.
 
-The first-strand shift induces a trace-preserving isometry `jonesShift` of the limit.
-Its range is the norm closure of the shifted row of finite quotients, whose weak closure
-in the trace representation provides the smaller algebra in the Temperley–Lieb inclusion.
+The first-strand shift induces a trace-preserving isometry
+{forward (full := TauCeti.TemperleyLieb.IsMarkovTrace.jonesShift)}`jonesShift` of the limit. Its
+range is the norm closure of the shifted row of finite quotients, whose weak closure in the trace
+representation provides the smaller algebra in the Temperley–Lieb inclusion.
 
 ## Main definitions
 
-* `TauCeti.TemperleyLieb.IsMarkovTrace.JonesAlgebra`: the C⋆-inductive limit `B_δ` of the
-  positive Jones quotients along the strand inclusions.
-* `TauCeti.TemperleyLieb.IsMarkovTrace.toJonesAlgebra`: the canonical unital `⋆`-homomorphism
-  `Q_n → B_δ`.
-* `TauCeti.TemperleyLieb.IsMarkovTrace.quotientTracialState`: the normalised trace `tr_n` on
-  `Q_n` as a positive continuous functional.
-* `TauCeti.TemperleyLieb.IsMarkovTrace.jonesTrace`: the trace `τ` on `B_δ`.
+* {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.JonesAlgebra`: the C⋆-inductive limit $`B_{\delta}`
+  of the positive Jones quotients along the strand inclusions.
+* {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.toJonesAlgebra`: the canonical unital
+  $`\star`-homomorphism $`Q_n \to B_{\delta}`.
+* {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.quotientTracialState`: the normalised trace $`tr_n`
+  on $`Q_n` as a positive continuous functional.
+* {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.jonesTrace`: the trace $`\tau` on $`B_{\delta}`.
 
 ## Main statements
 
-* `TauCeti.TemperleyLieb.IsMarkovTrace.isometry_toJonesAlgebra`: the canonical maps are
+* {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.isometry_toJonesAlgebra`: the canonical maps are
   isometric.
-* `TauCeti.TemperleyLieb.IsMarkovTrace.jonesTrace_toJonesAlgebra`: `τ` restricts to `tr_n` on
-  `Q_n`, and `TauCeti.TemperleyLieb.IsMarkovTrace.eq_jonesTrace` characterises it by this.
-* `TauCeti.TemperleyLieb.IsMarkovTrace.isTracialState_jonesTrace`: `τ` is a tracial state.
-* `TauCeti.TemperleyLieb.IsMarkovTrace.isFaithfulTrace_jonesTrace`: `τ` is faithful.
-* `TauCeti.TemperleyLieb.IsMarkovTrace.gnsStarAlgHom_jonesTrace_injective`: the GNS
-  representation of `τ` is faithful.
-* `TauCeti.TemperleyLieb.IsMarkovTrace.jonesTrace_toJonesAlgebra_mul_jonesProjection`:
+* {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.jonesTrace_toJonesAlgebra`: $`\tau` restricts to
+  $`tr_n` on $`Q_n`, and {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.eq_jonesTrace` characterises
+  it by this.
+* {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.isTracialState_jonesTrace`: $`\tau` is a tracial
+  state.
+* {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.isFaithfulTrace_jonesTrace`: $`\tau` is faithful.
+* {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.gnsStarAlgHom_jonesTrace_injective`: the GNS
+  representation of $`\tau` is faithful.
+* {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.jonesTrace_toJonesAlgebra_mul_jonesProjection`:
   the Markov relation in the limit.
 
 ## References
 
-* V. F. R. Jones, *Index for subfactors*, Invent. Math. 72 (1983), 1–25, §§4–5.
-* F. M. Goodman, P. de la Harpe and V. F. R. Jones, *Coxeter graphs and towers of algebras*,
+* V. F. R. Jones, _Index for subfactors_, Invent. Math. 72 (1983), 1–25, §§4–5.
+* F. M. Goodman, P. de la Harpe and V. F. R. Jones, _Coxeter graphs and towers of algebras_,
   MSRI Publications 14, Springer, 1989, §§2.6 and 3.2.
-* D. Penneys, *Unitary Quantum Symmetries Lite*, Chapter 4, Sections 4.4–4.5.
+* D. Penneys, _Unitary Quantum Symmetries Lite_, Chapter 4, Sections 4.4–4.5.
 -/
 
 public section
@@ -74,14 +83,15 @@ variable {δ : ℝ} [Fact (IsSelfAdjoint (δ : ℂ))]
 
 /-! ### The normalised quotient traces as tracial states -/
 
-/-- The normalised trace `tr_n = δ⁻ⁿ T_n` on the positive Jones quotient `Q_n`, as a positive
-continuous functional for the C⋆-algebra structure of `Q_n`. It is a faithful tracial state. -/
+/-- The normalised trace $`tr_n = \delta^{-n} T_n` on the positive Jones quotient $`Q_n`, as a
+positive continuous functional for the C⋆-algebra structure of $`Q_n`. It is a faithful tracial
+state. -/
 def quotientTracialState (n : ℕ) : htr.Quotient n →P[ℂ] ℂ :=
   (PositiveLinearMap.mk₀ (htr.normalizedQuotientTrace hδ.out n).toLinearMap fun x hx ↦ by
     obtain ⟨y, rfl⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp hx
     exact (htr.normalizedQuotientTrace hδ.out n).square_nonneg y).toPositiveContinuousLinearMap
 
-/-- `quotientTracialState` evaluates to `normalizedQuotientTrace`. -/
+/-- {name}`quotientTracialState` evaluates to {name}`normalizedQuotientTrace`. -/
 @[simp]
 theorem quotientTracialState_apply (n : ℕ) (x : htr.Quotient n) :
     htr.quotientTracialState n x = htr.normalizedQuotientTrace hδ.out n x :=
@@ -109,29 +119,29 @@ theorem isFaithfulTrace_quotientTracialState (n : ℕ) :
 
 /-! ### The C⋆-inductive limit -/
 
-/-- The **C⋆-algebra of the positive Jones quotients** `B_δ`: the C⋆-inductive limit of the
-quotients `Q_n = TL_n ⧸ R_n` along the strand inclusions, for an admissible loop parameter
-`δ ∈ jonesLoopParameters`. -/
+/-- The *C⋆-algebra of the positive Jones quotients* $`B_{\delta}`: the C⋆-inductive limit of the
+quotients $`Q_n = TL_n / R_n` along the strand inclusions, for an admissible loop parameter
+{lean}`δ ∈ jonesLoopParameters`. -/
 abbrev JonesAlgebra : Type :=
   CStarInductiveLimit htr.Quotient (StarAlgHom.natLERec htr.quotientStrandStarAlgHom)
 
-/-- The canonical unital `⋆`-homomorphism from the quotient `Q_n` into `B_δ`. -/
+/-- The canonical unital $`\star`-homomorphism from the quotient $`Q_n` into $`B_{\delta}`. -/
 def toJonesAlgebra (n : ℕ) : htr.Quotient n →⋆ₐ[ℂ] htr.JonesAlgebra :=
   CStarInductiveLimit.ofStarAlgHom _ _ n
 
-/-- The canonical map `Q_n → B_δ` is the canonical map of the C⋆-inductive limit. -/
+/-- The canonical map $`Q_n \to B_{\delta}` is the canonical map of the C⋆-inductive limit. -/
 theorem coe_toJonesAlgebra (n : ℕ) :
     ⇑(htr.toJonesAlgebra n) =
       CStarInductiveLimit.of htr.Quotient (StarAlgHom.natLERec htr.quotientStrandStarAlgHom) n :=
   CStarInductiveLimit.coe_ofStarAlgHom n
 
-/-- The canonical map `Q_n → B_δ` is the canonical map of the C⋆-inductive limit. -/
+/-- The canonical map $`Q_n \to B_{\delta}` is the canonical map of the C⋆-inductive limit. -/
 theorem toJonesAlgebra_apply (n : ℕ) (x : htr.Quotient n) :
     htr.toJonesAlgebra n x =
       CStarInductiveLimit.of htr.Quotient (StarAlgHom.natLERec htr.quotientStrandStarAlgHom) n x :=
   congrFun (htr.coe_toJonesAlgebra n) x
 
-/-- The canonical maps into `B_δ` are compatible with the strand inclusions. -/
+/-- The canonical maps into $`B_{\delta}` are compatible with the strand inclusions. -/
 @[simp]
 theorem toJonesAlgebra_quotientStrandIncl (n : ℕ) (x : htr.Quotient n) :
     htr.toJonesAlgebra (n + 1) (htr.quotientStrandIncl n x) = htr.toJonesAlgebra n x := by
@@ -145,22 +155,22 @@ private theorem natLERec_injective (m k : ℕ) (h : m ≤ k) :
   StarAlgHom.natLERec_injective (fun n _ _ hxy ↦ (htr.isometry_quotientStrandIncl n).injective
     (by simpa only [quotientStrandStarAlgHom_apply] using hxy)) m k h
 
-/-- The canonical maps `Q_n → B_δ` are isometric. -/
+/-- The canonical maps $`Q_n \to B_{\delta}` are isometric. -/
 theorem isometry_toJonesAlgebra (n : ℕ) : Isometry (htr.toJonesAlgebra n) := by
   rw [coe_toJonesAlgebra]
   exact CStarInductiveLimit.isometry_of (htr.natLERec_injective n)
 
-/-- The canonical maps `Q_n → B_δ` preserve norms. -/
+/-- The canonical maps $`Q_n \to B_{\delta}` preserve norms. -/
 @[simp]
 theorem norm_toJonesAlgebra (n : ℕ) (x : htr.Quotient n) : ‖htr.toJonesAlgebra n x‖ = ‖x‖ := by
   rw [toJonesAlgebra_apply]
   exact CStarInductiveLimit.norm_of_of_injective (htr.natLERec_injective n) x
 
-/-- The canonical maps `Q_n → B_δ` are injective. -/
+/-- The canonical maps $`Q_n \to B_{\delta}` are injective. -/
 theorem toJonesAlgebra_injective (n : ℕ) : Function.Injective (htr.toJonesAlgebra n) :=
   (htr.isometry_toJonesAlgebra n).injective
 
-/-- The images of the quotients are dense in `B_δ`. -/
+/-- The images of the quotients are dense in $`B_{\delta}`. -/
 theorem dense_iUnion_range_toJonesAlgebra : Dense (⋃ n, Set.range (htr.toJonesAlgebra n)) := by
   simp only [coe_toJonesAlgebra]
   exact CStarInductiveLimit.dense_iUnion_range_of _ _
@@ -178,57 +188,58 @@ private theorem quotientTracialState_natLERec (m k : ℕ) (h : m ≤ k) (x : htr
       ← ih]
     simp
 
-/-- The **trace of `B_δ`**: the limit of the normalised quotient traces `tr_n = δ⁻ⁿ T_n`. It is a
-faithful tracial state (`isTracialState_jonesTrace`, `isFaithfulTrace_jonesTrace`). -/
+/-- The *trace of $`B_{\delta}`*: the limit of the normalised quotient traces
+$`tr_n = \delta^{-n} T_n`. It is a faithful tracial state ({forward}`isTracialState_jonesTrace`,
+{forward}`isFaithfulTrace_jonesTrace`). -/
 def jonesTrace : htr.JonesAlgebra →P[ℂ] ℂ :=
   CStarInductiveLimit.liftPositiveFunctional htr.quotientTracialState
     htr.quotientTracialState_natLERec fun n ↦ (htr.norm_quotientTracialState n).le
 
-/-- The trace of `B_δ` restricts to the normalised trace `tr_n` on `Q_n`. -/
+/-- The trace of $`B_{\delta}` restricts to the normalised trace $`tr_n` on $`Q_n`. -/
 @[simp]
 theorem jonesTrace_toJonesAlgebra (n : ℕ) (x : htr.Quotient n) :
     htr.jonesTrace (htr.toJonesAlgebra n x) = htr.normalizedQuotientTrace hδ.out n x := by
   rw [jonesTrace, toJonesAlgebra_apply, CStarInductiveLimit.liftPositiveFunctional_of,
     quotientTracialState_apply]
 
-/-- **Uniqueness of the trace.** A positive functional on `B_δ` that restricts to the normalised
-trace `tr_n` on every `Q_n` is the trace of `B_δ`. -/
+/-- *Uniqueness of the trace.* A positive functional on $`B_{\delta}` that restricts to the
+normalised trace $`tr_n` on every $`Q_n` is the trace of $`B_{\delta}`. -/
 theorem eq_jonesTrace (φ : htr.JonesAlgebra →P[ℂ] ℂ)
     (hφ : ∀ n x, φ (htr.toJonesAlgebra n x) = htr.normalizedQuotientTrace hδ.out n x) :
     φ = htr.jonesTrace :=
   CStarInductiveLimit.eq_liftPositiveFunctional _ _ _ φ fun n x ↦ by
     rw [← toJonesAlgebra_apply, hφ, quotientTracialState_apply]
 
-/-- The trace of `B_δ` is a tracial state. -/
+/-- The trace of $`B_{\delta}` is a tracial state. -/
 theorem isTracialState_jonesTrace : htr.jonesTrace.IsTracialState :=
   CStarInductiveLimit.isTracialState_liftPositiveFunctional _ _ _
     htr.isTracialState_quotientTracialState
 
-/-- The trace of `B_δ` takes the value `1` at `1`. -/
+/-- The trace of $`B_{\delta}` takes the value $`1` at $`1`. -/
 @[simp]
 theorem jonesTrace_one : htr.jonesTrace 1 = 1 := by
   rw [← _root_.map_one (htr.toJonesAlgebra 0), jonesTrace_toJonesAlgebra,
     normalizedQuotientTrace_one]
 
-/-- The trace of `B_δ` is tracial. -/
+/-- The trace of $`B_{\delta}` is tracial. -/
 theorem jonesTrace_mul_comm (x y : htr.JonesAlgebra) :
     htr.jonesTrace (x * y) = htr.jonesTrace (y * x) :=
   htr.isTracialState_jonesTrace.map_mul_comm x y
 
-/-- **The trace of `B_δ` is faithful.** -/
+/-- *The trace of $`B_{\delta}` is faithful.* -/
 theorem isFaithfulTrace_jonesTrace : htr.jonesTrace.IsFaithfulTrace :=
   CStarInductiveLimit.isFaithfulTrace_liftPositiveFunctional _ _ _
     (fun n ↦ (htr.isTracialState_quotientTracialState n).map_mul_comm)
     htr.isFaithfulTrace_quotientTracialState
 
-/-- **The GNS representation of `B_δ` on `L²(B_δ, τ)` is faithful.** -/
+/-- *The GNS representation of $`B_{\delta}` on $`L^2(B_{\delta}, \tau)` is faithful.* -/
 theorem gnsStarAlgHom_jonesTrace_injective :
     Function.Injective (htr.jonesTrace : htr.JonesAlgebra →ₚ[ℂ] ℂ).gnsStarAlgHom :=
   (PositiveContinuousLinearMap.isFaithfulTrace_iff_gnsNonUnitalStarAlgHom_injective
     htr.jonesTrace_mul_comm).mp htr.isFaithfulTrace_jonesTrace
 
-/-- **Markov relation in `B_δ`.** For `x ∈ Q_(n+1)` and the Jones projection `p_n ∈ Q_(n+2)`,
-`τ (x p_n) = δ⁻² τ x`. -/
+/-- *Markov relation in $`B_{\delta}`.* For $`x \in Q_{n+1}` and the Jones projection
+$`p_n \in Q_{n+2}`, $`\tau(x p_n) = \delta^{-2} \tau(x)`. -/
 theorem jonesTrace_toJonesAlgebra_mul_jonesProjection (n : ℕ)
     (x : htr.Quotient (n + 1)) :
     htr.jonesTrace

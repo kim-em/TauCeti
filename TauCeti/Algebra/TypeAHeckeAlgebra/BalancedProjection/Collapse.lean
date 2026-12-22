@@ -12,6 +12,9 @@ import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital
 import Mathlib.Analysis.CStarAlgebra.Unitization
 import Mathlib.FieldTheory.IsAlgClosed.Spectrum
 import Mathlib.LinearAlgebra.Complex.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Balanced projections in C⋆-algebras outside the interval `[0, 1)`
@@ -52,7 +55,7 @@ The endpoint `τ = 0` is treated in `TauCeti.Algebra.TypeAHeckeAlgebra.BalancedP
 
 ## References
 
-* H. Wenzl, *Hecke algebras of type A_n and subfactors*, Invent. Math. 92 (1988), 349–383, for
+* H. Wenzl, _Hecke algebras of type $`A_n` and subfactors_, Invent. Math. 92 (1988), 349–383, for
   the projection generators of the Hecke algebra.
 * P. Freyd, D. Yetter, J. Hoste, W. B. R. Lickorish, K. Millett and A. Ocneanu, *A new polynomial
   invariant of knots and links*, Bull. Amer. Math. Soc. 12 (1985), 239–246, for the C⋆-algebraic
@@ -61,15 +64,15 @@ The endpoint `τ = 0` is treated in `TauCeti.Algebra.TypeAHeckeAlgebra.BalancedP
 
 public section
 
-/-! ### Non-self-adjoint parameters -/
+/-! # Non-self-adjoint parameters -/
 
 namespace IsSelfAdjoint
 
 variable {R A : Type*} [DivisionRing R] [Star R] [NonUnitalRing A] [StarRing A] [Module R A]
   [StarModule R A] {τ : R} {p q : A}
 
-/-- Self-adjoint elements satisfying the balanced relation with a parameter `τ` that is not
-self-adjoint coincide: the adjoint of the relation is the relation with parameter `star τ`. -/
+/-- Self-adjoint elements satisfying the balanced relation with a parameter {lean}`τ` that is not
+self-adjoint coincide: the adjoint of the relation is the relation with parameter {lean}`star τ`. -/
 theorem eq_of_mul_mul_sub_smul_eq_of_star_ne (hp : IsSelfAdjoint p) (hq : IsSelfAdjoint q)
     (h : p * q * p - τ • p = q * p * q - τ • q) (hτ : star τ ≠ τ) : p = q := by
   have hstar : p * q * p - star τ • p = q * p * q - star τ • q := by
@@ -82,12 +85,12 @@ theorem eq_of_mul_mul_sub_smul_eq_of_star_ne (hp : IsSelfAdjoint p) (hq : IsSelf
 
 end IsSelfAdjoint
 
-/-! ### Real parameters outside `[0, 1)` -/
+/-! # Real parameters outside $`[0, 1)` -/
 
 namespace IsStarProjection
 
-/-- The unital case of `IsStarProjection.eq_of_mul_mul_sub_smul_eq_of_notMem_Ico`, proved by
-locating the spectrum of `p - q`. -/
+/-- The unital case of {forward}`IsStarProjection.eq_of_mul_mul_sub_smul_eq_of_notMem_Ico`, proved
+by locating the spectrum of $`p - q`. -/
 private theorem eq_of_mul_mul_sub_smul_eq_of_notMem_Ico_of_unital {A : Type*} [CStarAlgebra A]
     {p q : A} (hp : IsStarProjection p) (hq : IsStarProjection q) {t : ℝ}
     (h : p * q * p - t • p = q * p * q - t • q) (ht : t ∉ Set.Ico 0 1) : p = q := by
@@ -120,7 +123,7 @@ private theorem eq_of_mul_mul_sub_smul_eq_of_notMem_Ico_of_unital {A : Type*} [C
 variable {A : Type*} [NonUnitalCStarAlgebra A] {p q : A}
 
 /-- Projections in a C⋆-algebra satisfying the balanced relation with a real parameter
-`t ∉ [0, 1)` coincide. -/
+$`t \notin [0, 1)` coincide. -/
 theorem eq_of_mul_mul_sub_smul_eq_of_notMem_Ico (hp : IsStarProjection p)
     (hq : IsStarProjection q) {t : ℝ} (h : p * q * p - t • p = q * p * q - t • q)
     (ht : t ∉ Set.Ico 0 1) : p = q := by
@@ -129,9 +132,9 @@ theorem eq_of_mul_mul_sub_smul_eq_of_notMem_Ico (hp : IsStarProjection p)
   simpa only [Unitization.inr_mul, Unitization.inr_sub, Unitization.inr_smul] using
     congr_arg ((↑) : A → Unitization ℂ A) h
 
-/-- **Collapse of balanced projections.** Projections in a C⋆-algebra satisfying the balanced
-relation `p * q * p - τ • p = q * p * q - τ • q` coincide unless `τ` is a real number in
-`[0, 1)`. -/
+/-- *Collapse of balanced projections.* Projections in a C⋆-algebra satisfying the balanced relation
+$`p \cdot q \cdot p - \tau \cdot p = q \cdot p \cdot q - \tau \cdot q` coincide unless {lean}`τ` is
+a real number in $`[0, 1)`. -/
 theorem eq_of_mul_mul_sub_smul_eq_of_notMem_image_Ico (hp : IsStarProjection p)
     (hq : IsStarProjection q) {τ : ℂ} (h : p * q * p - τ • p = q * p * q - τ • q)
     (hτ : τ ∉ ((↑) : ℝ → ℂ) '' Set.Ico 0 1) : p = q := by
@@ -143,7 +146,7 @@ theorem eq_of_mul_mul_sub_smul_eq_of_notMem_image_Ico (hp : IsStarProjection p)
 
 end IsStarProjection
 
-/-! ### Representations in the collapse regime -/
+/-! # Representations in the collapse regime -/
 
 namespace TauCeti
 
@@ -152,8 +155,8 @@ namespace BalancedProjectionAlgebra
 variable {A F : Type*} [CStarAlgebra A] {τ : ℂ} [FunLike F (BalancedProjectionAlgebra ℂ τ) A]
   [AlgHomClass F ℂ (BalancedProjectionAlgebra ℂ τ) A] (φ : F)
 
-/-- For `τ ∉ [0, 1)`, a representation of the balanced projection algebra by projections in a
-C⋆-algebra sends every generator to the same projection. -/
+/-- For $`\tau \notin [0, 1)`, a representation of the balanced projection algebra by projections in
+a C⋆-algebra sends every generator to the same projection. -/
 theorem map_e_eq_map_e_zero (hφ : ∀ i, IsStarProjection (φ (e τ i)))
     (hτ : τ ∉ ((↑) : ℝ → ℂ) '' Set.Ico 0 1) (i : ℕ) : φ (e τ i) = φ (e τ 0) := by
   induction i with
@@ -163,10 +166,11 @@ theorem map_e_eq_map_e_zero (hφ : ∀ i, IsStarProjection (φ (e τ i)))
     refine ((hφ i).eq_of_mul_mul_sub_smul_eq_of_notMem_image_Ico (hφ (i + 1)) ?_ hτ).symm
     simpa only [map_sub, map_mul, map_smul] using congr_arg φ (e_balanced i)
 
-/-- **The collapse regime factors through `ℂ²`.** For `τ ∉ [0, 1)`, a representation of the
-balanced projection algebra by projections in a C⋆-algebra is determined by the projection
-`P = φ (e 0)` and the two scalar characters: `φ x = χ₁ x • P + χ₀ x • (1 - P)`, where `χ₁` and `χ₀`
-send every generator to `1` and to `0`. -/
+/-- *The collapse regime factors through $`\mathbb{C}^2`.* For $`\tau \notin [0, 1)`, a
+representation of the balanced projection algebra by projections in a C⋆-algebra is determined by
+the projection $`P = \varphi (e 0)` and the two scalar characters:
+$`\varphi x = \chi_1 x \cdot P + \chi_0 x \cdot (1 - P)`, where $`\chi_1` and $`\chi_0` send every
+generator to $`1` and to $`0`. -/
 theorem map_eq_character_smul_add_character_smul (hφ : ∀ i, IsStarProjection (φ (e τ i)))
     (hτ : τ ∉ ((↑) : ℝ → ℂ) '' Set.Ico 0 1) (x : BalancedProjectionAlgebra ℂ τ) :
     φ x = character 1 .one x • φ (e τ 0) + character 0 .zero x • (1 - φ (e τ 0)) :=
@@ -174,19 +178,19 @@ theorem map_eq_character_smul_add_character_smul (hφ : ∀ i, IsStarProjection 
 
 variable {M : Type*} [FunLike M A ℂ] {μ : M} {η : ℂ}
 
-/-- **The Markov parameter in the collapse regime.** For `τ ∉ [0, 1)`, let `φ` be
-a representation of the balanced projection algebra by projections in a C⋆-algebra, and `μ` a
-functional with `μ 1 = 1` such that `x ↦ μ (φ x)` obeys the Markov rule with parameter `η`. Then
-`η` is idempotent, that is `η = 0` or `η = 1`. -/
+/-- *The Markov parameter in the collapse regime.* For $`\tau \notin [0, 1)`, let {lean}`φ` be a
+representation of the balanced projection algebra by projections in a C⋆-algebra, and {lean}`μ` a
+functional with {lean}`μ 1 = 1` such that {lean}`fun x ↦ μ (φ x)` obeys the Markov rule with
+parameter {lean}`η`. Then {lean}`η` is idempotent, that is $`\eta = 0` or $`\eta = 1`. -/
 theorem isIdempotentElem_of_markov (hφ : ∀ i, IsStarProjection (φ (e τ i)))
     (hτ : τ ∉ ((↑) : ℝ → ℂ) '' Set.Ico 0 1) (h1 : μ 1 = 1)
     (hmarkov : ∀ n w, w ∈ stage ℂ τ (n + 1) → μ (φ (w * e τ n)) = η * μ (φ w)) :
     IsIdempotentElem η :=
   isIdempotentElem_of_markov_of_map_e_eq φ (map_e_eq_map_e_zero φ hφ hτ) h1 hmarkov
 
-/-- **Markov states in the collapse regime are scalar characters.** Under the hypotheses of
-`TauCeti.BalancedProjectionAlgebra.isIdempotentElem_of_markov`, the functional `x ↦ μ (φ x)` is the
-scalar character sending every generator to `η`. -/
+/-- *Markov states in the collapse regime are scalar characters.* Under the hypotheses of
+{name}`TauCeti.BalancedProjectionAlgebra.isIdempotentElem_of_markov`, the functional
+{lean}`fun x ↦ μ (φ x)` is the scalar character sending every generator to {lean}`η`. -/
 theorem apply_map_eq_character_of_markov [LinearMapClass M ℂ A ℂ]
     (hφ : ∀ i, IsStarProjection (φ (e τ i))) (hτ : τ ∉ ((↑) : ℝ → ℂ) '' Set.Ico 0 1)
     (h1 : μ 1 = 1)

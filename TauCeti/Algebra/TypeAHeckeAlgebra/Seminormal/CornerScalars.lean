@@ -9,6 +9,8 @@ public import TauCeti.Algebra.TypeAHeckeAlgebra.Seminormal.Branching
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Seminormal.Split
 import TauCeti.Combinatorics.Young.StandardTableau.Reading
 
+set_option doc.verso true
+
 /-!
 # Corner scalars in the seminormal branching commutant
 
@@ -18,12 +20,13 @@ The corner is the position of the largest label. Thus the scalar on a branching 
 can vary between edges, but cannot vary between paths ending at that edge.
 
 The criterion is stated both for the diagonal operator on a single shape and for
-`seminormalDiagonal` in the full algebra. It uses additive quantum contents and includes
-the split group-algebra fibres at `q² = 1`; no division by `q² - 1` occurs.
+{name (full := TauCeti.TypeAHeckeAlgebra.seminormalDiagonal)}`seminormalDiagonal` in the full
+algebra. It uses additive quantum contents and includes
+the split group-algebra fibres at $`q^2 = 1`; no division by $`q^2 - 1` occurs.
 
 ## References
 
-* H. Wenzl, *Hecke algebras of type A_n and subfactors*, Invent. Math. 92 (1988),
+* H. Wenzl, _Hecke algebras of type $`A_n` and subfactors_, Invent. Math. 92 (1988),
   349–383, Section 2, for the multiplicity-free tableau branching decomposition.
 * A. Okounkov and A. Vershik, *A new approach to representation theory of symmetric
   groups*, Selecta Math. (N.S.) 2 (1996), 581–605, for scalars on branching edges.

@@ -8,45 +8,55 @@ module
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Finite
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Basis
 import TauCeti.GroupTheory.Perm.Coxeter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of coefficients for the type-A Hecke algebra
 
-Let `S` be an `R`-algebra and let `q' : Sˣ` be the image of the parameter `q : Rˣ`. The defining
-relations of `TauCeti.TypeAHeckeAlgebra R q n` and of `TauCeti.InfiniteTypeAHeckeAlgebra R q` are
-carried to those at `q'`, so there are coefficient-change maps `TauCeti.TypeAHeckeAlgebra.map` and
-`TauCeti.InfiniteTypeAHeckeAlgebra.map`, sending each generator `T i` to `T i`. These maps are
-functorial in the coefficient algebra, and compatible with the braid homomorphisms, the tower
-maps, the strand shifts, and the embeddings into the infinite algebra.
+Let $`S` be an $`R`-algebra and let $`q' : S^x` be the image of the parameter $`q : R^x`. The
+defining relations of {name}`TauCeti.TypeAHeckeAlgebra` over $`R` at parameter $`q` with $`n`
+strands and of {name}`TauCeti.InfiniteTypeAHeckeAlgebra` over $`R` at parameter $`q` are carried to
+those at $`q'`, so there are coefficient-change maps {forward}`TauCeti.TypeAHeckeAlgebra.map` and
+{forward}`TauCeti.InfiniteTypeAHeckeAlgebra.map`, sending each generator $`T(i)` to $`T(i)`. These
+maps are functorial in the coefficient algebra, and compatible with the braid homomorphisms, the
+tower maps, the strand shifts, and the embeddings into the infinite algebra.
 
-Since the Hecke algebra is defined by generators and relations whose coefficients come from `R`,
-its formation commutes with base change: `S ⊗[R] TypeAHeckeAlgebra R q n` is isomorphic as an
-`S`-algebra to `TypeAHeckeAlgebra S q' n` (`TauCeti.TypeAHeckeAlgebra.algebraTensorAlgEquiv`).
-This transports statements about the Hecke algebra over a ring of generic parameters, such as
-`ℤ[q, q⁻¹]`, to its specializations at a particular parameter in a particular coefficient ring.
+Since the Hecke algebra is defined by generators and relations whose coefficients come from $`R`,
+its formation commutes with base change: $`S \otimes_R \operatorname{TypeAHeckeAlgebra}(R, q, n)` is
+isomorphic as an $`S`-algebra to $`\operatorname{TypeAHeckeAlgebra}(S, q', n)`
+({forward}`TauCeti.TypeAHeckeAlgebra.algebraTensorAlgEquiv`). This transports statements about the
+Hecke algebra over a ring of generic parameters, such as $`\mathbb{Z}[q, q^{-1}]`, to its
+specializations at a particular parameter in a particular coefficient ring.
 
 ## Main definitions
 
-* `TauCeti.InfiniteTypeAHeckeAlgebra.map` and `TauCeti.TypeAHeckeAlgebra.map`: the
-  coefficient-change maps along an `R`-algebra `S`.
-* `TauCeti.TypeAHeckeAlgebra.algebraTensorAlgEquiv`: the base change isomorphism
-  `S ⊗[R] TypeAHeckeAlgebra R q n ≃ₐ[S] TypeAHeckeAlgebra S q' n`.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.map` and {forward}`TauCeti.TypeAHeckeAlgebra.map`: the
+  coefficient-change maps along an $`R`-algebra $`S`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.algebraTensorAlgEquiv`: the base change isomorphism
+  $`S \otimes_R \operatorname{TypeAHeckeAlgebra}(R, q, n) \simeq \operatorname{TypeAHeckeAlgebra}(S, q', n)`
+  of $`S`-algebras.
 
 ## Main results
 
-* `TauCeti.InfiniteTypeAHeckeAlgebra.map_id`, `TauCeti.InfiniteTypeAHeckeAlgebra.map_map`,
-  `TauCeti.TypeAHeckeAlgebra.map_id`, and `TauCeti.TypeAHeckeAlgebra.map_map`: functoriality.
-* `TauCeti.TypeAHeckeAlgebra.map_braidHom`, `TauCeti.TypeAHeckeAlgebra.map_strandIncl`, and
-  `TauCeti.TypeAHeckeAlgebra.toInfinite_map`: compatibility with the braid homomorphisms, the
-  tower maps, and the embeddings into the infinite algebra.
-* `TauCeti.TypeAHeckeAlgebra.algebraTensorAlgEquiv_tmul` and
-  `TauCeti.TypeAHeckeAlgebra.algebraTensorAlgEquiv_symm_T`: the base change isomorphism and its
-  inverse on pure tensors and generators.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.map_id`,
+  {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.map_map`, {forward}`TauCeti.TypeAHeckeAlgebra.map_id`,
+  and {forward}`TauCeti.TypeAHeckeAlgebra.map_map`: functoriality.
+* {forward}`TauCeti.TypeAHeckeAlgebra.map_braidHom`,
+  {forward}`TauCeti.TypeAHeckeAlgebra.map_strandIncl`, and
+  {forward}`TauCeti.TypeAHeckeAlgebra.toInfinite_map`: compatibility with the braid homomorphisms,
+  the tower maps, and the embeddings into the infinite algebra.
+* {forward}`TauCeti.TypeAHeckeAlgebra.algebraTensorAlgEquiv_tmul` and
+  {forward}`TauCeti.TypeAHeckeAlgebra.algebraTensorAlgEquiv_symm_T`: the base change isomorphism and
+  its inverse on pure tensors and generators.
 
 ## References
 
-* The base change isomorphism follows the pattern of `CliffordAlgebra.equivBaseChange` in
-  `Mathlib.LinearAlgebra.CliffordAlgebra.BaseChange` and of `MvPolynomial.algebraTensorAlgEquiv`.
+* The base change isomorphism follows the pattern of
+  {name (scope := "Mathlib.LinearAlgebra.CliffordAlgebra.BaseChange")}`CliffordAlgebra.equivBaseChange`
+  in {module -checked}`Mathlib.LinearAlgebra.CliffordAlgebra.BaseChange` and of
+  {name (scope := "Mathlib.RingTheory.TensorProduct.MvPolynomial")}`MvPolynomial.algebraTensorAlgEquiv`.
 -/
 
 public section
@@ -59,7 +69,7 @@ section Helpers
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] {q : Rˣ} {q' : Sˣ}
 
-/-- The quadratic-relation coefficient `q - q⁻¹` maps to `q' - q'⁻¹`. -/
+/-- The quadratic-relation coefficient $`q - q^{-1}` maps to $`q' - q'^{-1}`. -/
 private theorem algebraMap_sub_inv_eq (h : algebraMap R S q = q') :
     algebraMap R S ((q : R) - ↑q⁻¹) = (q' : S) - ↑q'⁻¹ := by
   rw [map_sub, h, ← Units.ext (u := Units.map (algebraMap R S : R →* S) q) h, Units.coe_map_inv,
@@ -72,8 +82,9 @@ namespace InfiniteTypeAHeckeAlgebra
 variable {R : Type*} [CommRing R] {q : Rˣ}
 variable {S : Type*} [CommRing S] [Algebra R S] {q' : Sˣ}
 
-/-- The coefficient-change map of infinite type-A Hecke algebras along an `R`-algebra `S`, when
-the parameter `q : Rˣ` maps to `q' : Sˣ`: the generator `T i` goes to the generator `T i`. -/
+/-- The coefficient-change map of infinite type-A Hecke algebras along an {lean}`R`-algebra
+{lean}`S`, when the parameter $`q : R^x` maps to $`q' : S^x`: the generator $`T(i)` goes to the
+generator $`T(i)`. -/
 def map (h : algebraMap R S q = q') :
     InfiniteTypeAHeckeAlgebra R q →ₐ[R] InfiniteTypeAHeckeAlgebra S q' :=
   lift (fun i ↦ T q' i)
@@ -85,13 +96,13 @@ def map (h : algebraMap R S q = q') :
 theorem map_T (h : algebraMap R S q = q') (i : ℕ) : map h (T q i) = T q' i := by
   rw [map, lift_T]
 
-/-- Changing coefficients along the identity of `R` is the identity. -/
+/-- Changing coefficients along the identity of {lean}`R` is the identity. -/
 @[simp]
 theorem map_id (h : algebraMap R R q = q) : map h = AlgHom.id R _ :=
   hom_ext fun i ↦ by simp
 
-/-- Changing coefficients along `R → S` and then along `S → S'` is changing coefficients along
-the composite `R → S'`. -/
+/-- Changing coefficients along $`R \to S` and then along $`S \to S'` is changing coefficients along
+the composite $`R \to S'`. -/
 @[simp]
 theorem map_map {S' : Type*} [CommRing S'] [Algebra R S'] [Algebra S S'] [IsScalarTower R S S']
     {q'' : S'ˣ} (h : algebraMap R S q = q') (h' : algebraMap S S' q' = q'')
@@ -102,7 +113,7 @@ theorem map_map {S' : Type*} [CommRing S'] [Algebra R S'] [Algebra S S'] [IsScal
     hom_ext fun i ↦ by simp
   exact DFunLike.congr_fun hcomp x
 
-/-- The coefficient-change map carries the stage `n` into the stage `n`. -/
+/-- The coefficient-change map carries the stage {lean}`n` into the stage {lean}`n`. -/
 theorem map_mem_stage (h : algebraMap R S q = q') {n : ℕ} {x : InfiniteTypeAHeckeAlgebra R q}
     (hx : x ∈ stage R q n) : map h x ∈ stage S q' n := by
   have hle : stage R q n ≤ ((stage S q' n).restrictScalars R).comap (map h) :=
@@ -138,8 +149,9 @@ variable {S : Type*} [CommRing S] [Algebra R S] {q' : Sˣ}
 section Map
 
 variable (n) in
-/-- The coefficient-change map of type-A Hecke algebras along an `R`-algebra `S`, when the
-parameter `q : Rˣ` maps to `q' : Sˣ`: the generator `T i` goes to the generator `T i`. -/
+/-- The coefficient-change map of type-A Hecke algebras along an {lean}`R`-algebra {lean}`S`, when
+the parameter $`q : R^x` maps to $`q' : S^x`: the generator $`T(i)` goes to the generator $`T(i)`.
+-/
 def map (h : algebraMap R S q = q') : TypeAHeckeAlgebra R q n →ₐ[R] TypeAHeckeAlgebra S q' n :=
   lift (fun i ↦ T q' i)
     (fun i ↦ by rw [T_mul_self, ← algebraMap_sub_inv_eq h, algebraMap_smul])
@@ -186,13 +198,13 @@ theorem map_injective (h : algebraMap R S q = q')
   simpa only [basisTw_repr_map] using
     congrArg (fun z => (basisTw q' (permCoxeterSystem n)).repr z w) hxy
 
-/-- Changing coefficients along the identity of `R` is the identity. -/
+/-- Changing coefficients along the identity of {lean}`R` is the identity. -/
 @[simp]
 theorem map_id (h : algebraMap R R q = q) : map n h = AlgHom.id R _ :=
   hom_ext fun i ↦ by simp
 
-/-- Changing coefficients along `R → S` and then along `S → S'` is changing coefficients along
-the composite `R → S'`. -/
+/-- Changing coefficients along $`R \to S` and then along $`S \to S'` is changing coefficients along
+the composite $`R \to S'`. -/
 @[simp]
 theorem map_map {S' : Type*} [CommRing S'] [Algebra R S'] [Algebra S S'] [IsScalarTower R S S']
     {q'' : S'ˣ} (h : algebraMap R S q = q') (h' : algebraMap S S' q' = q'')
@@ -204,7 +216,7 @@ theorem map_map {S' : Type*} [CommRing S'] [Algebra R S'] [Algebra S S'] [IsScal
     hom_ext fun i ↦ by simp
   exact DFunLike.congr_fun hcomp x
 
-/-- Coefficient change commutes with the transport `AlgEquiv.cast` along an equality of strand
+/-- Coefficient change commutes with the transport {name}`AlgEquiv.cast` along an equality of strand
 counts. -/
 theorem map_cast {m : ℕ} (h : algebraMap R S q = q') (hmn : m = n)
     (x : TypeAHeckeAlgebra R q m) :
@@ -232,7 +244,7 @@ theorem map_strandIncl (h : algebraMap R S q = q') (x : TypeAHeckeAlgebra R q n)
   exact DFunLike.congr_fun hcomp x
 
 /-- The coefficient-change maps of the finite and infinite type-A Hecke algebras are intertwined
-by `TauCeti.TypeAHeckeAlgebra.toInfinite`. -/
+by {name}`TauCeti.TypeAHeckeAlgebra.toInfinite`. -/
 @[simp]
 theorem toInfinite_map (h : algebraMap R S q = q') (x : TypeAHeckeAlgebra R q n) :
     toInfinite S q' n (map n h x) = InfiniteTypeAHeckeAlgebra.map h (toInfinite R q n x) := by
@@ -246,8 +258,8 @@ end Map
 section BaseChange
 
 variable (n) in
-/-- The base change map `S ⊗[R] TypeAHeckeAlgebra R q n → TypeAHeckeAlgebra S q' n`,
-`s ⊗ x ↦ s • map h x`. -/
+/-- The base change map {lean}`S ⊗[R] TypeAHeckeAlgebra R q n → TypeAHeckeAlgebra S q' n`,
+$`s \otimes x \mapsto s \cdot \operatorname{map}(h, x)`. -/
 private def ofBaseChange (h : algebraMap R S q = q') :
     S ⊗[R] TypeAHeckeAlgebra R q n →ₐ[S] TypeAHeckeAlgebra S q' n :=
   Algebra.TensorProduct.lift (Algebra.ofId S _) (map n h) fun s _ ↦ by
@@ -260,7 +272,7 @@ private theorem ofBaseChange_tmul (h : algebraMap R S q = q') (s : S)
   rw [ofBaseChange, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply, Algebra.smul_def]
 
 variable (n) in
-/-- The inverse of the base change map, `T i ↦ 1 ⊗ T i`. -/
+/-- The inverse of the base change map, $`T i \mapsto 1 \otimes T i`. -/
 private def toBaseChange (h : algebraMap R S q = q') :
     TypeAHeckeAlgebra S q' n →ₐ[S] S ⊗[R] TypeAHeckeAlgebra R q n :=
   lift (fun i ↦ 1 ⊗ₜ T q i)
@@ -276,9 +288,9 @@ private theorem toBaseChange_T (h : algebraMap R S q = q') (i : Fin (n - 1)) :
   lift_T ..
 
 variable (n) in
-/-- The type-A Hecke algebra commutes with base change: for an `R`-algebra `S` in which the
-parameter `q` maps to `q'`, tensoring `TypeAHeckeAlgebra R q n` with `S` gives
-`TypeAHeckeAlgebra S q' n`. -/
+/-- The type-A Hecke algebra commutes with base change: for an {lean}`R`-algebra {lean}`S` in which
+the parameter {lean}`q` maps to {lean}`q'`, tensoring {lean}`TypeAHeckeAlgebra R q n` with {lean}`S`
+gives {lean}`TypeAHeckeAlgebra S q' n`. -/
 noncomputable def algebraTensorAlgEquiv (h : algebraMap R S q = q') :
     S ⊗[R] TypeAHeckeAlgebra R q n ≃ₐ[S] TypeAHeckeAlgebra S q' n :=
   AlgEquiv.ofAlgHom (ofBaseChange n h) (toBaseChange n h)
@@ -293,14 +305,14 @@ theorem algebraTensorAlgEquiv_tmul (h : algebraMap R S q = q') (s : S)
     algebraTensorAlgEquiv n h (s ⊗ₜ x) = s • map n h x :=
   ofBaseChange_tmul h s x
 
-/-- The inverse of the base change isomorphism sends each generator `T i` to `1 ⊗ T i`. -/
+/-- The inverse of the base change isomorphism sends each generator $`T(i)` to $`1 \otimes T i`. -/
 @[simp]
 theorem algebraTensorAlgEquiv_symm_T (h : algebraMap R S q = q') (i : Fin (n - 1)) :
     (algebraTensorAlgEquiv n h).symm (T q' i) = 1 ⊗ₜ T q i :=
   toBaseChange_T h i
 
-/-- The inverse of the base change isomorphism sends the image of `x` under the
-coefficient-change map to `1 ⊗ x`. -/
+/-- The inverse of the base change isomorphism sends the image of {lean}`x` under the
+coefficient-change map to $`1 \otimes x`. -/
 @[simp]
 theorem algebraTensorAlgEquiv_symm_map (h : algebraMap R S q = q')
     (x : TypeAHeckeAlgebra R q n) :

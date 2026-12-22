@@ -9,44 +9,48 @@ public import TauCeti.AlgebraicGeometry.AbelianScheme.MulBy
 import TauCeti.AlgebraicGeometry.AbelianVariety.End.Etale
 import TauCeti.AlgebraicGeometry.AbelianVariety.TangentSpace
 import TauCeti.AlgebraicGeometry.Fibers.MorphismProperties
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Étale multiplication and étale torsion on abelian schemes
 
-For an abelian scheme `A` over an arbitrary base `S` and an integer `n`, multiplication by `n` is
-étale exactly when, at every point `s` of `S`, either `n` is nonzero in the residue field `κ(s)` or
-the fibre `A_s` has dimension zero. In particular `[n]` is étale when `n` is invertible on `S`,
-and, after base change to the open subscheme of `S` where `n` is invertible, `[n]` is étale
-there. The pointwise condition is also necessary for `[n]` to be étale
-(`etale_mulBy_left_iff`).
+For an abelian scheme $`A` over an arbitrary base $`S` and an integer $`n`, multiplication by $`n`
+is étale exactly when, at every point $`s` of $`S`, either $`n` is nonzero in the residue field
+$`\kappa(s)` or the fibre $`A_s` has dimension zero. In particular $`[n]` is étale when $`n` is
+invertible on $`S`, and, after base change to the open subscheme of $`S` where $`n` is invertible,
+$`[n]` is étale there. The pointwise condition is also necessary for $`[n]` to be étale
+({forward (full := TauCeti.AlgebraicGeometry.AbelianScheme.etale_mulBy_left_iff)}`etale_mulBy_left_iff`).
 
-Under the same hypothesis the scheme-theoretic `n`-torsion `A[n]`, the fibre product of `[n]` with
-the zero section, is finite and étale over `S`, being the base change of `[n]` along the zero
+Under the same hypothesis the scheme-theoretic $`n`-torsion $`A[n]`, the fibre product of $`[n]`
+with the zero section, is finite and étale over $`S`, being the base change of $`[n]` along the zero
 section.
 
-The proof reduces to the fibres: under the same pointwise condition `[n]` is finite and flat, so
-étaleness is detected on the fibres, and there `[n]` is multiplication by `n` on an abelian variety
-over `κ(s)`, which is étale exactly when `n` is nonzero in `κ(s)` or the abelian variety has
-dimension zero.
+The proof reduces to the fibres: under the same pointwise condition $`[n]` is finite and flat, so
+étaleness is detected on the fibres, and there $`[n]` is multiplication by $`n` on an abelian
+variety over $`\kappa(s)`, which is étale exactly when $`n` is nonzero in $`\kappa(s)` or the
+abelian variety has dimension zero.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.AbelianScheme.etale_mulBy_left`: if at every point `s` of the base
-  either `n ≠ 0` in `κ(s)` or the fibre `A_s` has dimension zero, then `[n]` is étale.
-* `TauCeti.AlgebraicGeometry.AbelianScheme.etale_mulBy_left_iff`: this sufficient condition is
-  also necessary.
-* `TauCeti.AlgebraicGeometry.AbelianScheme.etale_mulBy_left_of_isUnit`: `[n]` is étale when `n`
-  is invertible on the base.
-* `TauCeti.AlgebraicGeometry.AbelianScheme.etale_baseChange_basicOpen_mulBy_left`: `[n]` is étale
-  over the open subscheme of the base where `n` is invertible.
-* `TauCeti.AlgebraicGeometry.AbelianScheme.isFinite_pullback_snd_mulBy_left_zeroSection` and
-  `TauCeti.AlgebraicGeometry.AbelianScheme.etale_pullback_snd_mulBy_left_zeroSection`: the
-  `n`-torsion `A[n]` is then finite étale over the base.
+* {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.etale_mulBy_left`: if at every point $`s` of the
+  base either $`n \ne 0` in $`\kappa(s)` or the fibre $`A_s` has dimension zero, then $`[n]` is
+  étale.
+* {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.etale_mulBy_left_iff`: this sufficient condition
+  is also necessary.
+* {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.etale_mulBy_left_of_isUnit`: $`[n]` is étale
+  when $`n` is invertible on the base.
+* {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.etale_baseChange_basicOpen_mulBy_left`: $`[n]`
+  is étale over the open subscheme of the base where $`n` is invertible.
+* {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.isFinite_pullback_snd_mulBy_left_zeroSection`
+  and {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.etale_pullback_snd_mulBy_left_zeroSection`:
+  the $`n`-torsion $`A[n]` is then finite étale over the base.
 
 ## References
 
-* J. S. Milne, *Abelian Varieties* (2008), Chapter I, Theorem 7.2 and Remark 7.3.
-* G. Faltings and C.-L. Chai, *Degeneration of Abelian Varieties*, Chapter I, §1.
+* J. S. Milne, _Abelian Varieties_ (2008), Chapter I, Theorem 7.2 and Remark 7.3.
+* G. Faltings and C.-L. Chai, _Degeneration of Abelian Varieties_, Chapter I, §1.
 * The Stacks Project, Tag 02G8 (unramifiedness is detected on the fibres).
 -/
 
@@ -60,8 +64,8 @@ universe u
 
 variable {S : Scheme.{u}} (A : AbelianScheme S) {n : ℤ}
 
-/-- On the fibre of `A` over a point `s` where `n` is nonzero in `κ(s)` or the fibre has dimension
-zero, multiplication by `n` is étale. -/
+/-- On the fibre of {lean}`A` over a point {lean}`s` where {lean}`n` is nonzero in $`\kappa(s)` or
+the fibre has dimension zero, multiplication by {lean}`n` is étale. -/
 private lemma etale_baseChange_fromSpecResidueField_mulBy_left (s : S)
     (hn : (n : S.residueField s) ≠ 0 ∨ A.relativeDimension s = 0) :
     Etale ((A.baseChange (S.fromSpecResidueField s)).mulBy n).left := by
@@ -76,10 +80,10 @@ private lemma etale_baseChange_fromSpecResidueField_mulBy_left (s : S)
     infer_instance
 
 variable {A} in
-/-- **Multiplication by `n` is étale when no positive-dimensional fibre has residue characteristic
-dividing `n`.** If at
-every point `s` of `S` either `n` is nonzero in the residue field `κ(s)` or the fibre of `A` over
-`s` has dimension zero, then `[n]` is étale. -/
+/-- *Multiplication by {lean}`n` is étale when no positive-dimensional fibre has residue
+characteristic dividing {lean}`n`.* If at every point $`s` of {lean}`S` either {lean}`n` is nonzero
+in the residue field $`\kappa(s)` or the fibre of {lean}`A` over $`s` has dimension zero, then
+$`[n]` is étale. -/
 theorem etale_mulBy_left
     (hn : ∀ s : S, (n : S.residueField s) ≠ 0 ∨ A.relativeDimension s = 0) :
     Etale (A.mulBy n).left := by
@@ -88,9 +92,9 @@ theorem etale_mulBy_left
   rw [pullback_map_mulBy]
   exact A.etale_baseChange_fromSpecResidueField_mulBy_left s (hn s)
 
-/-- **The étale locus of multiplication by `n`.** Multiplication by `n` on an abelian scheme is
-étale if and only if, at every point `s` of the base, either `n` is nonzero in the residue field
-`κ(s)` or the fibre of `A` over `s` has dimension zero. -/
+/-- *The étale locus of multiplication by {lean}`n`.* Multiplication by {lean}`n` on an abelian
+scheme is étale if and only if, at every point $`s` of the base, either {lean}`n` is nonzero in the
+residue field $`\kappa(s)` or the fibre of {lean}`A` over $`s` has dimension zero. -/
 theorem etale_mulBy_left_iff :
     Etale (A.mulBy n).left ↔ ∀ s : S, (n : S.residueField s) ≠ 0 ∨ A.relativeDimension s = 0 := by
   refine ⟨fun h s ↦ ?_, etale_mulBy_left⟩
@@ -106,14 +110,15 @@ theorem etale_mulBy_left_iff :
   · exact Or.inl ((AbelianVariety.etale_mulBy_iff B
       ((AbelianVariety.dim_nonneg B).lt_of_ne' hd) n).mp hB)
 
-/-- **Multiplication by an integer invertible on the base is étale.** -/
+/-- *Multiplication by an integer invertible on the base is étale.* -/
 theorem etale_mulBy_left_of_isUnit (hn : IsUnit (n : Γ(S, ⊤))) : Etale (A.mulBy n).left :=
   etale_mulBy_left fun s ↦ Or.inl <| by
     rw [← map_intCast (S.evaluation ⊤ s trivial).hom]
     exact (hn.map (S.evaluation ⊤ s trivial).hom).ne_zero
 
-/-- **Multiplication by `n` is étale over the locus where `n` is invertible.** After base change to
-the open subscheme of `S` where `n` is invertible, multiplication by `n` is étale. -/
+/-- *Multiplication by {lean}`n` is étale over the locus where {lean}`n` is invertible.* After base
+change to the open subscheme of {lean}`S` where {lean}`n` is invertible, multiplication by {lean}`n`
+is étale. -/
 theorem etale_baseChange_basicOpen_mulBy_left :
     Etale ((A.baseChange (S.basicOpen (n : Γ(S, ⊤))).ι).mulBy n).left :=
   etale_mulBy_left fun t ↦ Or.inl <| by
@@ -125,14 +130,13 @@ theorem etale_baseChange_basicOpen_mulBy_left :
     rw [← map_intCast ((S.basicOpen (n : Γ(S, ⊤))).ι.residueFieldMap t).hom]
     exact (map_ne_zero _).mpr h
 
-/-! ### The `n`-torsion -/
+/-! ### The $`n`-torsion -/
 
 variable {A} in
-/-- **The `n`-torsion is finite when no positive-dimensional fibre has residue characteristic
-dividing `n`.** If at every
-point `s` of `S` either `n` is nonzero in `κ(s)` or the fibre of `A` over `s` has dimension zero,
-then the scheme-theoretic `n`-torsion `A[n]`, the fibre product of `[n]` with the zero section,
-is finite over `S`. -/
+/-- *The {lean}`n`-torsion is finite when no positive-dimensional fibre has residue characteristic
+dividing {lean}`n`.* If at every point $`s` of {lean}`S` either {lean}`n` is nonzero in $`\kappa(s)`
+or the fibre of {lean}`A` over $`s` has dimension zero, then the scheme-theoretic {lean}`n`-torsion
+$`A[n]`, the fibre product of $`[n]` with the zero section, is finite over {lean}`S`. -/
 theorem isFinite_pullback_snd_mulBy_left_zeroSection
     (hn : ∀ s : S, (n : S.residueField s) ≠ 0 ∨ A.relativeDimension s = 0) :
     IsFinite (pullback.snd (A.mulBy n).left A.zeroSection) :=
@@ -140,11 +144,10 @@ theorem isFinite_pullback_snd_mulBy_left_zeroSection
   inferInstance
 
 variable {A} in
-/-- **The `n`-torsion is étale when no positive-dimensional fibre has residue characteristic
-dividing `n`.** If at every
-point `s` of `S` either `n` is nonzero in `κ(s)` or the fibre of `A` over `s` has dimension zero,
-then the scheme-theoretic `n`-torsion `A[n]`, the fibre product of `[n]` with the zero section,
-is étale over `S`. -/
+/-- *The {lean}`n`-torsion is étale when no positive-dimensional fibre has residue characteristic
+dividing {lean}`n`.* If at every point $`s` of {lean}`S` either {lean}`n` is nonzero in $`\kappa(s)`
+or the fibre of {lean}`A` over $`s` has dimension zero, then the scheme-theoretic {lean}`n`-torsion
+$`A[n]`, the fibre product of $`[n]` with the zero section, is étale over {lean}`S`. -/
 theorem etale_pullback_snd_mulBy_left_zeroSection
     (hn : ∀ s : S, (n : S.residueField s) ≠ 0 ∨ A.relativeDimension s = 0) :
     Etale (pullback.snd (A.mulBy n).left A.zeroSection) :=

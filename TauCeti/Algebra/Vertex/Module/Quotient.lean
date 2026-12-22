@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Vertex.Module.Restrict
 public import TauCeti.Algebra.Vertex.Quotient
 import TauCeti.Algebra.BigOperators.Finprod
 
+set_option doc.verso true
+
 /-!
 # Quotients of weak modules
 
@@ -21,12 +23,14 @@ A morphism vanishes on any initial subspace exactly when it factors uniquely thr
 quotient by that subspace's generated all-mode stable closure. Stable quotients commute
 with pullback along vertex-algebra morphisms.
 
-The quotient and projection follow Popov and Rastelli's Lean_VOA
-`VOA/Modules/ZhuVermaAnArchVModQuot.lean`, together with the stable weak-submodule
-theory in `VOA/Modules/WeakModule.lean`, at revision
+The quotient and projection follow Popov and Rastelli's Lean\_VOA
+[VOA/Modules/ZhuVermaAnArchVModQuot.lean][ZhuVermaAnArchVModQuot], together with the
+stable weak-submodule theory in [VOA/Modules/WeakModule.lean][WeakModule], at revision
 faedf8eb9e3fe275d3ac09e645aac694e496e965. The kernel-stability argument follows the
-mode-stable kernel construction used in `AdmissibleGradedComplement` in the same source.
+mode-stable kernel construction used for admissible graded complements in the same source.
 
+[ZhuVermaAnArchVModQuot]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Modules/ZhuVermaAnArchVModQuot.lean
+[WeakModule]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Modules/WeakModule.lean
 -/
 
 public section

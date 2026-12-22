@@ -7,18 +7,21 @@ module
 
 public import TauCeti.Algebra.Vertex.Module.Basic
 
+set_option doc.verso true
+
 /-!
 # Morphisms of weak modules
 
 A morphism is a linear map intertwining every state mode. This follows
-Fedor K. Popov and Leonardo Rastelli's Lean_VOA project, specifically
-`VOA.WeakModule.Hom` in `VOA/Modules/WeakModule.lean` at
+Fedor K. Popov and Leonardo Rastelli's Lean\_VOA project, specifically
+the structure VOA.WeakModule.Hom in [VOA/Modules/WeakModule.lean][WeakModule] at
 faedf8eb9e3fe275d3ac09e645aac694e496e965,
 using the native fields and the destination's bundled linear-map conventions.
 Identity and composition give concrete morphisms and satisfy the usual laws.
 If the underlying linear map is a linear equivalence, its inverse is also a
 weak-module morphism, and the two compositions are identity morphisms.
 
+[WeakModule]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Modules/WeakModule.lean
 -/
 
 public section

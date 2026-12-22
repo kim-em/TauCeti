@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Vertex.Module.ModeQuotient.Lie.Skew.Basic
 public import TauCeti.Algebra.CharP.Invertible
 
+set_option doc.verso true
+
 /-!
 # Alternation of the mode bracket
 
@@ -23,7 +25,7 @@ namespace TauCeti.FormalVertexAxioms.ModeQuotient
 
 variable {𝕜 V : Type*} [CommRing 𝕜] [Algebra ℚ 𝕜] [AddCommGroup V] [Module 𝕜 V]
 
-/-- The mode bracket is alternating: `[q, q] = 0` for every class, over a coefficient
+/-- The mode bracket is alternating: $`[q, q] = 0` for every class, over a coefficient
 ring that is a ℚ-algebra. -/
 @[simp]
 theorem bracket_self (A : FormalVertexAxioms 𝕜 V) (q : ModeQuotient A) :

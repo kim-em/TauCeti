@@ -8,78 +8,87 @@ module
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Infinite
 
 import TauCeti.Algebra.Algebra.Subalgebra.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The type-A Hecke algebra on `n` strands
+# The type-A Hecke algebra on $`n` strands
 
-For a commutative ring `R`, a unit `q : Rˣ` and a number of strands `n`, the type-A Hecke algebra
-`TypeAHeckeAlgebra R q n` is the associative unital `R`-algebra on the `n - 1` generators `T i`,
-`i : Fin (n - 1)`, subject to
+For a commutative ring $`R`, a unit $`q : R^x` and a number of strands $`n`, the type-A Hecke
+algebra {forward}`TauCeti.TypeAHeckeAlgebra` applied to $`R`, $`q` and $`n` is the associative
+unital $`R`-algebra on the $`n - 1` generators $`T(i)`, $`i : \operatorname{Fin}(n - 1)`, subject to
 
-* the quadratic relation `T i * T i = (q - q⁻¹) • T i + 1`, equivalently
-  `(T i - q) * (T i + q⁻¹) = 0`,
-* the braid relation `T i * T j * T i = T j * T i * T j` when `j = i + 1`, and
-* distant commutation `T i * T j = T j * T i` when `|i - j| ≥ 2`.
+* the quadratic relation $`T(i) \cdot T(i) = (q - q^{-1}) \cdot T(i) + 1`, equivalently
+  $`(T(i) - q) \cdot (T(i) + q^{-1}) = 0`,
+* the braid relation $`T(i) \cdot T(j) \cdot T(i) = T(j) \cdot T(i) \cdot T(j)` when $`j = i + 1`,
+  and
+* distant commutation $`T(i) \cdot T(j) = T(j) \cdot T(i)` when $`|i - j| \ge 2`.
 
-The generator `T i` crosses the strands `i` and `i + 1` (counted from `0`), so on at most one
-strand there are no generators and the algebra is `R`
-(`TauCeti.TypeAHeckeAlgebra.algEquivOfLeOne`). The algebra is built as the quotient of
-`FreeAlgebra R (Fin (n - 1))` by these relations, which makes the universal property
-`TauCeti.TypeAHeckeAlgebra.lift` available.
+The generator $`T(i)` crosses the strands $`i` and $`i + 1` (counted from $`0`), so on at most one
+strand there are no generators and the algebra is $`R`
+({forward}`TauCeti.TypeAHeckeAlgebra.algEquivOfLeOne`). The algebra is built as the quotient of
+{name}`FreeAlgebra` over $`R` on the generators $`\operatorname{Fin}(n - 1)` by these relations,
+which makes the universal property {forward}`TauCeti.TypeAHeckeAlgebra.lift` available.
 
-The elementary braids map to the generators, giving a homomorphism from the braid group on `n`
-strands to the units (`TauCeti.TypeAHeckeAlgebra.braidHom`) whose image spans the algebra. Adding
-an uncrossed last strand gives the tower map `TauCeti.TypeAHeckeAlgebra.strandIncl`, `T i ↦ T i`,
-compatible with the strand inclusions of the braid groups. Adding an uncrossed first strand gives
-`TauCeti.TypeAHeckeAlgebra.tailIncl`, `T i ↦ T (i + 1)`. The parameters `q` and `-q` give
-isomorphic algebras by the sign twist `T i ↦ -T i` (`TauCeti.TypeAHeckeAlgebra.negEquiv`).
+The elementary braids map to the generators, giving a homomorphism from the braid group on $`n`
+strands to the units ({forward}`TauCeti.TypeAHeckeAlgebra.braidHom`) whose image spans the algebra.
+Adding an uncrossed last strand gives the tower map {forward}`TauCeti.TypeAHeckeAlgebra.strandIncl`,
+$`T i \mapsto T i`, compatible with the strand inclusions of the braid groups. Adding an uncrossed
+first strand gives {forward}`TauCeti.TypeAHeckeAlgebra.tailIncl`, $`T i \mapsto T (i + 1)`. The
+parameters $`q` and $`-q` give isomorphic algebras by the sign twist $`T i \mapsto -T i`
+({forward}`TauCeti.TypeAHeckeAlgebra.negEquiv`).
 
-The finite presentation maps onto the stage of the first `n` strands of the infinite type-A Hecke
-algebra (`TauCeti.TypeAHeckeAlgebra.range_toInfinite`), compatibly with the tower maps. That this
-map is injective, so that the finite presentation is isomorphic to the stage, is proved in
-`TauCeti.Algebra.TypeAHeckeAlgebra.Embedding` from the basis theorem.
+The finite presentation maps onto the stage of the first $`n` strands of the infinite type-A Hecke
+algebra ({forward}`TauCeti.TypeAHeckeAlgebra.range_toInfinite`), compatibly with the tower maps.
+That this map is injective, so that the finite presentation is isomorphic to the stage, is proved in
+{module -checked}`TauCeti.Algebra.TypeAHeckeAlgebra.Embedding` from the basis theorem.
 
 ## Main definitions
 
-* `TauCeti.TypeAHeckeAlgebra.Rel`: the defining relations on the free algebra.
-* `TauCeti.TypeAHeckeAlgebra`: the type-A Hecke algebra on `n` strands with parameter `q`.
-* `TauCeti.TypeAHeckeAlgebra.T`: the generators, and `TauCeti.TypeAHeckeAlgebra.unitT` the same
-  generators as units.
-* `TauCeti.TypeAHeckeAlgebra.lift`: the universal property.
-* `TauCeti.TypeAHeckeAlgebra.braidHom`: the homomorphism from the braid group on `n` strands to
-  the units.
-* `TauCeti.TypeAHeckeAlgebra.strandIncl`: the tower map from `n` to `n + 1` strands.
-* `TauCeti.TypeAHeckeAlgebra.castAdd` and `TauCeti.TypeAHeckeAlgebra.natAdd`: the block maps
-  placing the Hecke algebras on `a` and on `b` strands on the first `a` and on the last `b` of
-  `a + b` strands.
-* `TauCeti.TypeAHeckeAlgebra.toInfinite`: the map to the infinite type-A Hecke algebra.
-* `TauCeti.TypeAHeckeAlgebra.negEquiv`: the sign twist between parameters `q` and `-q`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.Rel`: the defining relations on the free algebra.
+* {forward}`TauCeti.TypeAHeckeAlgebra`: the type-A Hecke algebra on $`n` strands with parameter
+  $`q`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.T`: the generators, and
+  {forward}`TauCeti.TypeAHeckeAlgebra.unitT` the same generators as units.
+* {forward}`TauCeti.TypeAHeckeAlgebra.lift`: the universal property.
+* {forward}`TauCeti.TypeAHeckeAlgebra.braidHom`: the homomorphism from the braid group on $`n`
+  strands to the units.
+* {forward}`TauCeti.TypeAHeckeAlgebra.strandIncl`: the tower map from $`n` to $`n + 1` strands.
+* {forward}`TauCeti.TypeAHeckeAlgebra.castAdd` and {forward}`TauCeti.TypeAHeckeAlgebra.natAdd`: the
+  block maps placing the Hecke algebras on $`a` and on $`b` strands on the first $`a` and on the
+  last $`b` of $`a + b` strands.
+* {forward}`TauCeti.TypeAHeckeAlgebra.toInfinite`: the map to the infinite type-A Hecke algebra.
+* {forward}`TauCeti.TypeAHeckeAlgebra.negEquiv`: the sign twist between parameters $`q` and $`-q`.
 
 ## Main results
 
-* `TauCeti.TypeAHeckeAlgebra.T_mul_self`, `TauCeti.TypeAHeckeAlgebra.T_braid` and
-  `TauCeti.TypeAHeckeAlgebra.commute_T`: the defining relations.
-* `TauCeti.TypeAHeckeAlgebra.lift_T` and `TauCeti.TypeAHeckeAlgebra.hom_ext`: the universal
-  property.
-* `TauCeti.TypeAHeckeAlgebra.span_range_braidHom`: the images of the braids span the algebra.
-* `TauCeti.TypeAHeckeAlgebra.braidHom_strandIncl`: the braid homomorphisms are compatible with the
-  tower maps.
-* `TauCeti.TypeAHeckeAlgebra.range_toInfinite`: the image in the infinite algebra is the stage of
-  the first `n` strands.
-* `TauCeti.TypeAHeckeAlgebra.commute_castAdd_natAdd`, `TauCeti.TypeAHeckeAlgebra.toInfinite_castAdd`
-  and `TauCeti.TypeAHeckeAlgebra.toInfinite_natAdd`: the two blocks commute, and in the infinite
-  algebra the right block map is the strand shift.
-* `TauCeti.TypeAHeckeAlgebra.algebraMap_injective`: the presentation does not collapse the
+* {forward}`TauCeti.TypeAHeckeAlgebra.T_mul_self`, {forward}`TauCeti.TypeAHeckeAlgebra.T_braid` and
+  {forward}`TauCeti.TypeAHeckeAlgebra.commute_T`: the defining relations.
+* {forward}`TauCeti.TypeAHeckeAlgebra.lift_T` and {forward}`TauCeti.TypeAHeckeAlgebra.hom_ext`: the
+  universal property.
+* {forward}`TauCeti.TypeAHeckeAlgebra.span_range_braidHom`: the images of the braids span the
+  algebra.
+* {forward}`TauCeti.TypeAHeckeAlgebra.braidHom_strandIncl`: the braid homomorphisms are compatible
+  with the tower maps.
+* {forward}`TauCeti.TypeAHeckeAlgebra.range_toInfinite`: the image in the infinite algebra is the
+  stage of the first $`n` strands.
+* {forward}`TauCeti.TypeAHeckeAlgebra.commute_castAdd_natAdd`,
+  {forward}`TauCeti.TypeAHeckeAlgebra.toInfinite_castAdd` and
+  {forward}`TauCeti.TypeAHeckeAlgebra.toInfinite_natAdd`: the two blocks commute, and in the
+  infinite algebra the right block map is the strand shift.
+* {forward}`TauCeti.TypeAHeckeAlgebra.algebraMap_injective`: the presentation does not collapse the
   scalars.
-* `TauCeti.TypeAHeckeAlgebra.negEquiv_cast`: the sign twist commutes with transport along an
-  equality of strand counts.
+* {forward}`TauCeti.TypeAHeckeAlgebra.negEquiv_cast`: the sign twist commutes with transport along
+  an equality of strand counts.
 
 ## References
 
-* V. F. R. Jones, *Hecke algebra representations of braid groups and link polynomials*,
+* V. F. R. Jones, _Hecke algebra representations of braid groups and link polynomials_,
   Ann. of Math. 126 (1987), 335–388, Section 4.
 * The quotient presentation and universal-property API follow the construction pattern in
-  `Mathlib.LinearAlgebra.CliffordAlgebra.Basic` and in `TauCeti.InfiniteTypeAHeckeAlgebra`.
+  {module -checked}`Mathlib.LinearAlgebra.CliffordAlgebra.Basic` and in
+  {name}`TauCeti.InfiniteTypeAHeckeAlgebra`.
 -/
 
 public section
@@ -90,11 +99,11 @@ variable (R : Type*) [CommRing R] (q : Rˣ) (n : ℕ)
 
 namespace TypeAHeckeAlgebra
 
-/-- The defining relations of the type-A Hecke algebra on `n` strands with parameter `q`, as a
-relation on the free algebra over the generators `Fin (n - 1)`: the quadratic relation
-`T i * T i = (q - q⁻¹) • T i + 1`, the braid relation for adjacent generators and commutation of
-distant generators. The last two are imposed for one ordering of the pair, which suffices since
-the quotient relation is symmetric. -/
+/-- The defining relations of the type-A Hecke algebra on {lean}`n` strands with parameter
+{lean}`q`, as a relation on the free algebra over the generators {lean}`Fin (n - 1)`: the quadratic
+relation $`T(i) \cdot T(i) = (q - q^{-1}) \cdot T(i) + 1`, the braid relation for adjacent
+generators and commutation of distant generators. The last two are imposed for one ordering of the
+pair, which suffices since the quotient relation is symmetric. -/
 inductive Rel : FreeAlgebra R (Fin (n - 1)) → FreeAlgebra R (Fin (n - 1)) → Prop
   | mul_self (i : Fin (n - 1)) :
       Rel (FreeAlgebra.ι R i * FreeAlgebra.ι R i) (((q : R) - ↑q⁻¹) • FreeAlgebra.ι R i + 1)
@@ -106,15 +115,15 @@ inductive Rel : FreeAlgebra R (Fin (n - 1)) → FreeAlgebra R (Fin (n - 1)) → 
 
 end TypeAHeckeAlgebra
 
-/-- The type-A Hecke algebra over `R` on `n` strands with parameter `q`: the free `R`-algebra on
-`Fin (n - 1)` modulo `TauCeti.TypeAHeckeAlgebra.Rel`. -/
+/-- The type-A Hecke algebra over {lean}`R` on {lean}`n` strands with parameter {lean}`q`: the free
+{lean}`R`-algebra on {lean}`Fin (n - 1)` modulo {name}`TauCeti.TypeAHeckeAlgebra.Rel`. -/
 @[expose] def TypeAHeckeAlgebra : Type _ := RingQuot (TypeAHeckeAlgebra.Rel R q n)
 
 instance : Ring (TypeAHeckeAlgebra R q n) :=
   inferInstanceAs (Ring (RingQuot (TypeAHeckeAlgebra.Rel R q n)))
 
-/-- The type-A Hecke algebra over `R` is an algebra over every ring that `R` is an algebra
-over. -/
+/-- The type-A Hecke algebra over {lean}`R` is an algebra over every ring that {lean}`R` is an
+algebra over. -/
 instance (priority := 900) TypeAHeckeAlgebra.instAlgebra' {S : Type*} [CommSemiring S]
     [Algebra S R] : Algebra S (TypeAHeckeAlgebra R q n) :=
   inferInstanceAs (Algebra S (RingQuot (TypeAHeckeAlgebra.Rel R q n)))
@@ -127,14 +136,14 @@ instance {S T : Type*} [CommSemiring S] [CommSemiring T] [SMul S T] [Algebra S R
 
 namespace TypeAHeckeAlgebra
 
-/-- The quotient map from the free algebra to the type-A Hecke algebra on `n` strands. -/
+/-- The quotient map from the free algebra to the type-A Hecke algebra on {lean}`n` strands. -/
 def mkAlgHom : FreeAlgebra R (Fin (n - 1)) →ₐ[R] TypeAHeckeAlgebra R q n :=
   RingQuot.mkAlgHom R (Rel R q n)
 
 variable {R n}
 
-/-- The generator `T i` of the type-A Hecke algebra on `n` strands, the image of the elementary
-braid crossing the strands `i` and `i + 1`. -/
+/-- The generator $`T(i)` of the type-A Hecke algebra on {lean}`n` strands, the image of the
+elementary braid crossing the strands {lean}`i` and $`i + 1`. -/
 def T (i : Fin (n - 1)) : TypeAHeckeAlgebra R q n :=
   mkAlgHom R q n (FreeAlgebra.ι R i)
 
@@ -160,7 +169,7 @@ theorem T_mul_self (i : Fin (n - 1)) : T q i * T q i = ((q : R) - ↑q⁻¹) •
     mkAlgHom_rel (Rel.mul_self (q := q) i)
 
 /-- The quadratic relation in factored form: each generator is annihilated by the polynomial with
-roots `q` and `-q⁻¹`. -/
+roots {lean}`q` and $`-q^{-1}`. -/
 theorem T_sub_algebraMap_mul_T_add_algebraMap_eq_zero (i : Fin (n - 1)) :
     (T q i - algebraMap R _ (q : R)) * (T q i + algebraMap R _ (↑q⁻¹ : R)) = 0 := by
   have hq : algebraMap R (TypeAHeckeAlgebra R q n) (q : R) * algebraMap R _ (↑q⁻¹ : R) = 1 := by
@@ -169,7 +178,7 @@ theorem T_sub_algebraMap_mul_T_add_algebraMap_eq_zero (i : Fin (n - 1)) :
     Algebra.smul_def, map_sub]
   abel
 
-/-- The element `T i + q⁻¹` is idempotent up to `q + q⁻¹`. -/
+/-- The element $`T i + q^{-1}` is idempotent up to $`q + q^{-1}`. -/
 theorem T_add_algebraMap_mul_self (i : Fin (n - 1)) :
     (T q i + algebraMap R _ (↑q⁻¹ : R)) * (T q i + algebraMap R _ (↑q⁻¹ : R)) =
       ((q : R) + ↑q⁻¹) • (T q i + algebraMap R _ (↑q⁻¹ : R)) := by
@@ -196,7 +205,7 @@ theorem commute_T {i j : Fin (n - 1)} (h : (i : ℕ) + 2 ≤ j ∨ (j : ℕ) + 2
 section Units
 
 variable (q) in
-/-- The generator `T i` as a unit. Its inverse is `T i - (q - q⁻¹)`, by the quadratic
+/-- The generator $`T(i)` as a unit. Its inverse is $`T i - (q - q^{-1})`, by the quadratic
 relation. -/
 def unitT (i : Fin (n - 1)) : (TypeAHeckeAlgebra R q n)ˣ where
   val := T q i
@@ -206,11 +215,11 @@ def unitT (i : Fin (n - 1)) : (TypeAHeckeAlgebra R q n)ˣ where
   inv_val := by
     rw [sub_mul, ← Algebra.smul_def, T_mul_self, add_sub_cancel_left]
 
-/-- The underlying element of `unitT q i` is the generator `T q i`. -/
+/-- The underlying element of {lean}`unitT q i` is the generator {lean}`T q i`. -/
 @[simp]
 theorem val_unitT (i : Fin (n - 1)) : (unitT q i : TypeAHeckeAlgebra R q n) = T q i := (rfl)
 
-/-- The inverse of a generator is `T i - (q - q⁻¹)`. -/
+/-- The inverse of a generator is $`T i - (q - q^{-1})`. -/
 @[simp]
 theorem val_inv_unitT (i : Fin (n - 1)) :
     (↑(unitT q i)⁻¹ : TypeAHeckeAlgebra R q n) = T q i - algebraMap R _ ((q : R) - ↑q⁻¹) :=
@@ -230,10 +239,10 @@ section Lift
 
 variable {A : Type*} [Semiring A] [Algebra R A]
 
-/-- The universal property of the type-A Hecke presentation on `n` strands: a family in an
-`R`-algebra indexed by `Fin (n - 1)` satisfying the quadratic relation, the braid relation for
-adjacent indices and commutation for distant indices extends to an algebra map out of
-`TypeAHeckeAlgebra R q n`. -/
+/-- The universal property of the type-A Hecke presentation on {lean}`n` strands: a family in an
+{lean}`R`-algebra indexed by {lean}`Fin (n - 1)` satisfying the quadratic relation, the braid
+relation for adjacent indices and commutation for distant indices extends to an algebra map out of
+{lean}`TypeAHeckeAlgebra R q n`. -/
 def lift (f : Fin (n - 1) → A) (hself : ∀ i, f i * f i = ((q : R) - ↑q⁻¹) • f i + 1)
     (hbraid : ∀ {i j : Fin (n - 1)}, (i : ℕ) + 1 = j → f i * f j * f i = f j * f i * f j)
     (hdist : ∀ {i j : Fin (n - 1)}, (i : ℕ) + 2 ≤ j → f i * f j = f j * f i) :
@@ -244,7 +253,7 @@ def lift (f : Fin (n - 1) → A) (hself : ∀ i, f i * f i = ((q : R) - ↑q⁻�
     · simpa only [map_mul, FreeAlgebra.lift_ι_apply] using hbraid h
     · simpa only [map_mul, FreeAlgebra.lift_ι_apply] using hdist h⟩
 
-/-- The algebra map built by `TauCeti.TypeAHeckeAlgebra.lift` takes each generator to its
+/-- The algebra map built by {name}`TauCeti.TypeAHeckeAlgebra.lift` takes each generator to its
 prescribed value. -/
 @[simp]
 theorem lift_T (f : Fin (n - 1) → A) (hself) (hbraid) (hdist) (i : Fin (n - 1)) :
@@ -259,7 +268,7 @@ theorem hom_ext {F G : TypeAHeckeAlgebra R q n →ₐ[R] A} (h : ∀ i, F (T q i
 
 end Lift
 
-/-- The generators generate the type-A Hecke algebra as an `R`-algebra. -/
+/-- The generators generate the type-A Hecke algebra as an {lean}`R`-algebra. -/
 theorem adjoin_range_T : Algebra.adjoin R (Set.range (T (n := n) q)) = ⊤ := by
   have hrange : Set.range (T (n := n) q) =
       mkAlgHom R q n '' Set.range (FreeAlgebra.ι R (X := Fin (n - 1))) := by
@@ -270,8 +279,8 @@ theorem adjoin_range_T : Algebra.adjoin R (Set.range (T (n := n) q)) = ⊤ := by
 section Braid
 
 variable (R q n) in
-/-- The homomorphism from the braid group on `n` strands to the units of the type-A Hecke
-algebra, sending the elementary braid `σ i` to the generator `T i`. -/
+/-- The homomorphism from the braid group on {lean}`n` strands to the units of the type-A Hecke
+algebra, sending the elementary braid $`\sigma i` to the generator $`T(i)`. -/
 def braidHom : BraidGroup n →* (TypeAHeckeAlgebra R q n)ˣ :=
   BraidGroup.lift (fun i ↦ unitT q i) (fun h ↦ Units.ext (commute_T h).eq)
     (fun h ↦ Units.ext (T_braid h))
@@ -281,7 +290,8 @@ def braidHom : BraidGroup n →* (TypeAHeckeAlgebra R q n)ˣ :=
 theorem braidHom_sigma (i : Fin (n - 1)) : braidHom R q n (BraidGroup.sigma i) = unitT q i :=
   BraidGroup.lift_sigma _ _ _ i
 
-/-- The images of the braids on `n` strands span the type-A Hecke algebra as an `R`-module. -/
+/-- The images of the braids on {lean}`n` strands span the type-A Hecke algebra as an
+{lean}`R`-module. -/
 theorem span_range_braidHom :
     Submodule.span R (Set.range fun b ↦ (braidHom R q n b : TypeAHeckeAlgebra R q n)) = ⊤ := by
   set M : Submonoid (TypeAHeckeAlgebra R q n) :=
@@ -300,7 +310,7 @@ section StrandIncl
 
 variable (R q n) in
 /-- The tower map of the type-A Hecke algebras, adding an uncrossed last strand: the generator
-`T i` on `n` strands goes to the generator `T i` on `n + 1` strands. -/
+$`T(i)` on {lean}`n` strands goes to the generator $`T(i)` on $`n + 1` strands. -/
 def strandIncl : TypeAHeckeAlgebra R q n →ₐ[R] TypeAHeckeAlgebra R q (n + 1) :=
   lift (fun i ↦ T q (Fin.castLE (by omega) i)) (fun _ ↦ T_mul_self _)
     (fun h ↦ T_braid (Or.inl h)) (fun h ↦ (commute_T (R := R) (q := q) (n := n + 1) (Or.inl h)).eq)
@@ -311,7 +321,8 @@ theorem strandIncl_T (i : Fin (n - 1)) :
     strandIncl R q n (T q i) = T q (Fin.castLE (by omega) i) := by
   rw [strandIncl, lift_T]
 
-/-- On a positive number of strands, the generator index under the tower map is `castSucc`. -/
+/-- On a positive number of strands, the generator index under the tower map is
+{name (full := Fin.castSucc)}`castSucc`. -/
 theorem strandIncl_T_castSucc (i : Fin n) :
     strandIncl R q (n + 1) (T q i) = T q i.castSucc := by
   rw [strandIncl_T]
@@ -360,7 +371,7 @@ section TailIncl
 
 variable (q)
 
-/-- Adding an uncrossed first strand: `T i` goes to `T (i + 1)`. -/
+/-- Adding an uncrossed first strand: $`T(i)` goes to $`T(i + 1)`. -/
 def tailIncl (n : ℕ) : TypeAHeckeAlgebra R q n →ₐ[R] TypeAHeckeAlgebra R q (n + 1) :=
   lift (fun i ↦ T q ⟨i + 1, by omega⟩)
     (fun _ ↦ T_mul_self _) (fun h ↦ T_braid (.inl (by simpa using h)))
@@ -372,7 +383,7 @@ theorem tailIncl_T {n : ℕ} (i : Fin (n - 1)) :
     tailIncl q n (T q i) = T q ⟨i + 1, by omega⟩ := by
   rw [tailIncl, lift_T]
 
-/-- In positive rank the generator formula uses the usual `Fin.succ` index. -/
+/-- In positive rank the generator formula uses the usual {name}`Fin.succ` index. -/
 theorem tailIncl_T_succ {n : ℕ} (i : Fin n) :
     tailIncl q (n + 1) (T q i) = T q i.succ := by
   rw [tailIncl_T]
@@ -383,10 +394,11 @@ end TailIncl
 section Infinite
 
 variable (R q n) in
-/-- The map from the type-A Hecke algebra on `n` strands to the infinite type-A Hecke algebra,
+/-- The map from the type-A Hecke algebra on {lean}`n` strands to the infinite type-A Hecke algebra,
 sending each generator to the generator with the same index. Its image is the stage of the first
-`n` strands (`TauCeti.TypeAHeckeAlgebra.range_toInfinite`), and it is injective
-(`TauCeti.TypeAHeckeAlgebra.toInfinite_injective`). -/
+{lean}`n` strands ({forward}`TauCeti.TypeAHeckeAlgebra.range_toInfinite`), and it is injective
+({name (scope := "TauCeti.Algebra.TypeAHeckeAlgebra.Embedding")}`TauCeti.TypeAHeckeAlgebra.toInfinite_injective`).
+-/
 def toInfinite : TypeAHeckeAlgebra R q n →ₐ[R] InfiniteTypeAHeckeAlgebra R q :=
   lift (fun i ↦ InfiniteTypeAHeckeAlgebra.T q i) (fun _ ↦ InfiniteTypeAHeckeAlgebra.T_mul_self _)
     (fun {i j} h ↦ by rw [← h]; exact InfiniteTypeAHeckeAlgebra.T_braid _)
@@ -399,8 +411,8 @@ theorem toInfinite_T (i : Fin (n - 1)) :
     toInfinite R q n (T q i) = InfiniteTypeAHeckeAlgebra.T q i := by
   rw [toInfinite, lift_T]
 
-/-- The image of the type-A Hecke algebra on `n` strands in the infinite type-A Hecke algebra is
-the stage of the first `n` strands. -/
+/-- The image of the type-A Hecke algebra on {lean}`n` strands in the infinite type-A Hecke algebra
+is the stage of the first {lean}`n` strands. -/
 theorem range_toInfinite :
     (toInfinite R q n).range = InfiniteTypeAHeckeAlgebra.stage R q n := by
   rw [← Algebra.adjoin_image_eq_range _ adjoin_range_T, ← Set.range_comp]
@@ -440,8 +452,8 @@ theorem toInfinite_braidHom (b : BraidGroup n) :
     BraidGroup.hom_ext fun i ↦ Units.ext <| by simp
   exact congrArg Units.val (DFunLike.congr_fun h b)
 
-/-- The presentation does not collapse the scalars: `R` embeds in the type-A Hecke algebra on any
-number of strands. -/
+/-- The presentation does not collapse the scalars: {lean}`R` embeds in the type-A Hecke algebra on
+any number of strands. -/
 theorem algebraMap_injective : Function.Injective (algebraMap R (TypeAHeckeAlgebra R q n)) :=
   fun x y hxy ↦ InfiniteTypeAHeckeAlgebra.algebraMap_injective (q := q) <| by
     simpa only [AlgHom.commutes] using congrArg (toInfinite R q n) hxy
@@ -461,8 +473,8 @@ section Block
 variable {a b : ℕ}
 
 variable (R q a b) in
-/-- The left block map: the Hecke algebra on `a` strands acting on the first `a` of `a + b`
-strands, sending the generator `T i` to the generator `T i`. -/
+/-- The left block map: the Hecke algebra on {lean}`a` strands acting on the first {lean}`a` of
+$`a + b` strands, sending the generator $`T(i)` to the generator $`T(i)`. -/
 def castAdd : TypeAHeckeAlgebra R q a →ₐ[R] TypeAHeckeAlgebra R q (a + b) :=
   lift (fun i ↦ T q (Fin.castLE (by omega) i)) (fun _ ↦ T_mul_self _)
     (fun h ↦ T_braid (Or.inl h))
@@ -475,8 +487,8 @@ theorem castAdd_T (i : Fin (a - 1)) :
   rw [castAdd, lift_T]
 
 variable (R q a b) in
-/-- The right block map: the Hecke algebra on `b` strands acting on the last `b` of `a + b`
-strands, sending the generator `T j` to the generator `T (a + j)`. -/
+/-- The right block map: the Hecke algebra on {lean}`b` strands acting on the last {lean}`b` of
+$`a + b` strands, sending the generator $`T(j)` to the generator $`T(a + j)`. -/
 def natAdd : TypeAHeckeAlgebra R q b →ₐ[R] TypeAHeckeAlgebra R q (a + b) :=
   lift (fun j ↦ T q ⟨a + j, by omega⟩) (fun _ ↦ T_mul_self _)
     (fun {i j} h ↦ by
@@ -486,7 +498,7 @@ def natAdd : TypeAHeckeAlgebra R q b →ₐ[R] TypeAHeckeAlgebra R q (a + b) :=
       have hij : a + (i : ℕ) + 2 ≤ a + j := by omega
       exact (commute_T (Or.inl hij)).eq)
 
-/-- The right block map sends the generator `T j` to the generator `T (a + j)`. -/
+/-- The right block map sends the generator $`T(j)` to the generator $`T(a + j)`. -/
 @[simp]
 theorem natAdd_T (j : Fin (b - 1)) : natAdd R q a b (T q j) = T q ⟨a + j, by omega⟩ := by
   rw [natAdd, lift_T]
@@ -516,7 +528,7 @@ theorem toInfinite_castAdd (x : TypeAHeckeAlgebra R q a) :
     hom_ext fun i ↦ by simp
   exact DFunLike.congr_fun h x
 
-/-- In the infinite type-A Hecke algebra, the right block map is the strand shift by `a`. -/
+/-- In the infinite type-A Hecke algebra, the right block map is the strand shift by {lean}`a`. -/
 @[simp]
 theorem toInfinite_natAdd (y : TypeAHeckeAlgebra R q b) :
     toInfinite R q (a + b) (natAdd R q a b y) =
@@ -556,8 +568,8 @@ end LeOne
 
 section Neg
 
-/-- The algebra map from the type-A Hecke algebra with parameter `q` to the one with parameter
-`q' = -q` sending `T i` to `-T i`. -/
+/-- The algebra map from the type-A Hecke algebra with parameter {lean}`q` to the one with parameter
+$`q' = -q` sending $`T(i)` to $`-T(i)`. -/
 private def negHom (q' : Rˣ) (h : -q = q') :
     TypeAHeckeAlgebra R q n →ₐ[R] TypeAHeckeAlgebra R q' n :=
   lift (fun i ↦ -T q' i)
@@ -573,23 +585,23 @@ private theorem negHom_T (q' : Rˣ) (h : -q = q') (i : Fin (n - 1)) :
   lift_T _ _ _ _ i
 
 variable (R q n) in
-/-- The sign twist: the type-A Hecke algebras with parameters `q` and `-q` are isomorphic by
-`T i ↦ -T i`. Both parameters give the same quadratic relation up to this sign. -/
+/-- The sign twist: the type-A Hecke algebras with parameters {lean}`q` and $`-q` are isomorphic by
+$`T i \mapsto -T i`. Both parameters give the same quadratic relation up to this sign. -/
 def negEquiv : TypeAHeckeAlgebra R q n ≃ₐ[R] TypeAHeckeAlgebra R (-q) n :=
   AlgEquiv.ofAlgHom (negHom (-q) rfl) (negHom q (neg_neg q))
     (hom_ext fun i ↦ by simp [negHom_T]) (hom_ext fun i ↦ by simp [negHom_T])
 
-/-- The sign twist sends `T i` to `-T i`. -/
+/-- The sign twist sends $`T(i)` to $`-T(i)`. -/
 @[simp]
 theorem negEquiv_T (i : Fin (n - 1)) : negEquiv R q n (T q i) = -T (-q) i :=
   negHom_T _ _ i
 
-/-- The inverse of the sign twist sends `T i` to `-T i`. -/
+/-- The inverse of the sign twist sends $`T(i)` to $`-T(i)`. -/
 @[simp]
 theorem negEquiv_symm_T (i : Fin (n - 1)) : (negEquiv R q n).symm (T (-q) i) = -T q i :=
   negHom_T _ _ i
 
-/-- The sign twist commutes with the transport `AlgEquiv.cast` along an equality of strand
+/-- The sign twist commutes with the transport {name}`AlgEquiv.cast` along an equality of strand
 counts. -/
 theorem negEquiv_cast {m : ℕ} (h : m = n) (x : TypeAHeckeAlgebra R q m) :
     negEquiv R q n (AlgEquiv.cast (R := R) (A := TypeAHeckeAlgebra R q) h x) =

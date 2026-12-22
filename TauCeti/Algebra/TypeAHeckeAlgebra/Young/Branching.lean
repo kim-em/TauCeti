@@ -9,14 +9,16 @@ public import TauCeti.Algebra.TypeAHeckeAlgebra.Young.PermutationModule
 public import TauCeti.Combinatorics.Young.RowStandardTableau.Corner
 import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Corner embeddings of integral Young permutation modules
 
-For a removable corner `c` of `μ`, extend a row-standard tableau of `μ.erase c` by
-putting the largest label in `c`. The associated map of Dipper–James bases embeds the
-smaller Young permutation module in the larger one. Its image is precisely the span of
-the basis vectors whose largest label occupies `c`, and it intertwines the action of the
-smaller Hecke algebra along the last-strand inclusion.
+For a removable corner $`c` of $`\mu`, extend a row-standard tableau of $`\mu` with the cell $`c`
+erased by putting the largest label in $`c`. The associated map of Dipper–James bases embeds the
+smaller Young permutation module in the larger one. Its image is precisely the span of the basis
+vectors whose largest label occupies $`c`, and it intertwines the action of the smaller Hecke
+algebra along the last-strand inclusion.
 
 These ambient maps give the corner coordinates used in tableau branching filtrations.
 The results hold over every commutative ring and unit parameter, including singular
@@ -26,9 +28,9 @@ at a nonremovable row end are not covered by a corner summand.
 
 ## References
 
-* R. Dipper and G. James, *Representations of Hecke algebras of general linear groups*,
+* R. Dipper and G. James, _Representations of Hecke algebras of general linear groups_,
   Proc. London Math. Soc. (3) 52 (1986), 20–52, Section 3.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Chapter 3.
 -/
 
@@ -152,7 +154,7 @@ theorem youngPermutationModuleCornerMap_T_smul (hc : μ.IsCorner c)
   exact LinearMap.congr_fun heq v
 
 /-- The corner map intertwines the full smaller algebra along the last-strand inclusion.
-The cast identifies the strand count after restoring the corner with `μ.card`. -/
+The cast identifies the strand count after restoring the corner with {lean}`μ.card`. -/
 theorem youngPermutationModuleCornerMap_smul (hc : μ.IsCorner c)
     (h : TypeAHeckeAlgebra R q (μ.erase c).card)
     (v : youngPermutationModule (R := R) q (shapePartition (μ.erase c))) :

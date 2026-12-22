@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Shuffle.Regular.Projector
 
+set_option doc.verso true
+
 /-!
 # Shuffles of simple modules inside the regular shuffle carrier
 
@@ -23,9 +25,9 @@ symmetric-group fibre to positive Hecke parameters.
 
 ## References
 
-* R. Dipper and G. James, *Representations of Hecke algebras of general linear groups*,
+* R. Dipper and G. James, _Representations of Hecke algebras of general linear groups_,
   Proc. London Math. Soc. (3) 52 (1986), 20–52.
-* H. Wenzl, *Hecke algebras of type A and subfactors*, Invent. Math. 92 (1988),
+* H. Wenzl, _Hecke algebras of type A and subfactors_, Invent. Math. 92 (1988),
   349–383, Section 2.
 -/
 
@@ -40,7 +42,7 @@ variable {K : Type*} [Field K] {q : Kˣ} {l : ℕ}
   (t : Σ μ : l.Partition, StandardYoungTableau (YoungDiagram.ofPartition μ))
 
 /-- Embed the shuffle of a seminormal shape module in the regular shuffle module by inserting
-its vectors into the column selected by `t`, independently at each mask. -/
+its vectors into the column selected by {lean}`t`, independently at each mask. -/
 noncomputable def seminormalShuffleEmbedding (k : ℕ) :
     (ShuffleMask k l → (StandardYoungTableau (YoungDiagram.ofPartition t.1) → K)) →ₗ[K]
       (ShuffleMask k l → TypeAHeckeAlgebra K q l) :=
@@ -111,9 +113,10 @@ section Real
 
 variable {k n : ℕ}
 
-/-- The dimension of a Young summand in the shuffle of a simple module equals the rank of `z_Λ B_t`
-on the fixed regular shuffle carrier. The rest module is the seminormal simple of shape `t.1`.
-The choice of a tableau selects its column embedding, rather than an additional multiplicity. -/
+/-- The dimension of a Young summand in the shuffle of a simple module equals the rank of
+$`z_{\Lambda} B_t` on the fixed regular shuffle carrier. The rest module is the seminormal simple of
+shape {lean}`t.1`. The choice of a tableau selects its column embedding, rather than an additional
+multiplicity. -/
 theorem finrank_range_shuffleRep_seminormal_eq_rank (q : ℝˣ) (hq : 0 < (q : ℝ))
     (Λ : (k + (n + 1)).Partition)
     (t : Σ μ : (n + 1).Partition, StandardYoungTableau (YoungDiagram.ofPartition μ)) :
@@ -143,7 +146,7 @@ theorem finrank_range_shuffleRep_seminormal_eq_rank (q : ℝˣ) (hq : 0 < (q : �
     (seminormalShuffleEmbedding_injective hn t k) _).finrank_eq
 
 /-- The dimensions of the Young summands of the shuffle of a fixed seminormal shape are
-independent of the positive real Hecke parameter. In particular, they can be computed at `q = 1`.
+independent of the positive real Hecke parameter. In particular, they can be computed at $`q = 1`.
 The source algebras have different parameters; their Young and tableau labels are shared. -/
 theorem finrank_range_shuffleRep_seminormal_eq (q q' : ℝˣ)
     (hq : 0 < (q : ℝ)) (hq' : 0 < (q' : ℝ))

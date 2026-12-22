@@ -6,48 +6,59 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Algebra.Spectrum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `1 + a * b` is a unit exactly when `1 + b * a` is
+# $`1 + a \cdot b` is a unit exactly when $`1 + b \cdot a` is
 
-In a ring, possibly noncommutative, the two products `a * b` and `b * a` are generally unrelated,
-but `1 + a * b` and `1 + b * a` are invertible together. This is the elementwise shadow of the
-fact that `a * b` and `b * a` have the same spectrum away from `0`, and it is the mechanism behind
-the left-right symmetry of the Jacobson radical.
+In a ring, possibly noncommutative, the two products $`a \cdot b` and $`b \cdot a` are generally
+unrelated, but $`1 + a \cdot b` and $`1 + b \cdot a` are invertible together. This is the
+elementwise shadow of the fact that $`a \cdot b` and $`b \cdot a` have the same spectrum away from
+$`0`, and it is the mechanism behind the left-right symmetry of the Jacobson radical.
 
-Mathlib records the spectral statement as `spectrum.unit_mem_mul_comm`. The elementwise form is
-that statement for the base ring `ℤ`, read at the unit `1`, and that is how it is obtained here.
+Mathlib records the spectral statement as {name}`spectrum.unit_mem_mul_comm`. The elementwise form
+is that statement for the base ring $`\mathbb{Z}`, read at the unit $`1`, and that is how it is
+obtained here.
 
-The file also records that a unit `u` differs from `-u` as soon as `2 ≠ 0`, since `u = -u` makes
-`2 * u = 0` and `u` can be cancelled, and that, in a ring without zero divisors, a unit `u` other
-than `±1` is not its own inverse in the form `u - u⁻¹ ≠ 0`, as used for quantum integers at
-`δ = u + u⁻¹`.
-It finally records that a pair of units `r + s = 1` gives the pair `r⁻¹ + (-(s r⁻¹)) = 1`, the
-step reducing the Steinberg relation for the tame symbol from negative to positive order.
-If the commutator of `p` with a unit `u` is `u`, then that of `p` with `u⁻¹` is `-u⁻¹`.
-Cancelling a nonzero factor `x` in `(u x) S = -(c x)`, with `u` and `c` units, shows that `S` is
-a unit, as used for the Eisenstein presentation of a totally ramified extension.
+The file also records that a unit $`u` differs from $`-u` as soon as $`2 \ne 0`, since $`u = -u`
+makes $`2 \cdot u = 0` and $`u` can be cancelled, and that, in a ring without zero divisors, a unit
+$`u` other than $`\pm1` is not its own inverse in the form $`u - u^{-1} \ne 0`, as used for quantum
+integers at $`\delta = u + u^{-1}`. It finally records that a pair of units $`r + s = 1` gives the
+pair $`r^{-1} + (-(s r^{-1})) = 1`, the step reducing the Steinberg relation for the tame symbol
+from negative to positive order. If the commutator of $`p` with a unit $`u` is $`u`, then that of
+$`p` with $`u^{-1}` is $`-u^{-1}`. Cancelling a nonzero factor $`x` in $`(u x) S = -(c x)`, with
+$`u` and $`c` units, shows that $`S` is a unit, as used for the Eisenstein presentation of a totally
+ramified extension.
 
 ## Main results
 
-* `TauCeti.isUnit_one_sub_mul_comm`: `IsUnit (1 - a * b) ↔ IsUnit (1 - b * a)`.
-* `TauCeti.isUnit_one_add_mul_comm`: `IsUnit (1 + a * b) ↔ IsUnit (1 + b * a)`.
-* `TauCeti.isUnit_of_mul_eq_neg_mul`: in a commutative ring without zero divisors, `(u x) S =
-  -(c x)` with `u`, `c` units and `x ≠ 0` makes `S` a unit.
-* `Units.ne_neg_self_of_two_ne_zero`: when `2 ≠ 0` in a ring, no unit equals its negative.
-* `Units.val_sub_val_inv_ne_zero`: in a ring without zero divisors, a unit `u ≠ ±1` satisfies
-  `u - u⁻¹ ≠ 0`.
-* `Units.val_mul_val_add_val_inv`: for any unit `q` in a ring, `q * (q + q⁻¹) = 1 + q ^ 2`.
-* `Units.val_mul_val_sub_val_inv`: for any unit `q` in a ring, `q * (q - q⁻¹) = q ^ 2 - 1`.
-* `Units.val_inv_mul_eq_val_add_val_inv`: if `u = 1 + q ^ 2`, then `q⁻¹ * u = q + q⁻¹`.
-* `Units.val_inv_add_val_neg_mul_inv_eq_one`: if `r + s = 1` for units, then
-  `r⁻¹ + (-(s r⁻¹)) = 1`.
-* `Units.mul_inv_eq_inv_mul_sub_inv`: if `[p, u] = u` for a unit `u`, then `[p, u⁻¹] = -u⁻¹`.
+* {forward}`TauCeti.isUnit_one_sub_mul_comm`:
+  {forward_lean}`IsUnit (1 - a * b) ↔ IsUnit (1 - b * a)`.
+* {forward}`TauCeti.isUnit_one_add_mul_comm`:
+  {forward_lean}`IsUnit (1 + a * b) ↔ IsUnit (1 + b * a)`.
+* {forward}`TauCeti.isUnit_of_mul_eq_neg_mul`: in a commutative ring without zero divisors,
+  $`(u x) S = -(c x)` with $`u`, $`c` units and $`x \ne 0` makes $`S` a unit.
+* {forward}`Units.ne_neg_self_of_two_ne_zero`: when $`2 \ne 0` in a ring, no unit equals its
+  negative.
+* {forward}`Units.val_sub_val_inv_ne_zero`: in a ring without zero divisors, a unit $`u \ne \pm1`
+  satisfies $`u - u^{-1} \ne 0`.
+* {forward}`Units.val_mul_val_add_val_inv`: for any unit $`q` in a ring,
+  $`q \cdot (q + q^{-1}) = 1 + q^2`.
+* {forward}`Units.val_mul_val_sub_val_inv`: for any unit $`q` in a ring,
+  $`q \cdot (q - q^{-1}) = q^2 - 1`.
+* {forward}`Units.val_inv_mul_eq_val_add_val_inv`: if $`u = 1 + q^2`, then
+  $`q^{-1} \cdot u = q + q^{-1}`.
+* {forward}`Units.val_inv_add_val_neg_mul_inv_eq_one`: if $`r + s = 1` for units, then
+  $`r^{-1} + (-(s r^{-1})) = 1`.
+* {forward}`Units.mul_inv_eq_inv_mul_sub_inv`: if $`[p, u] = u` for a unit $`u`, then
+  $`[p, u^{-1}] = -u^{-1}`.
 -/
 
 public section
 
-/-- In a monoid with distributive negation, both `1` and `-1` are units. -/
+/-- In a monoid with distributive negation, both $`1` and $`-1` are units. -/
 theorem IsUnit.of_eq_one_or_eq_neg_one {M : Type*} [Monoid M] [HasDistribNeg M] {a : M}
     (h : a = 1 ∨ a = -1) : IsUnit a :=
   h.elim (· ▸ isUnit_one) (· ▸ isUnit_neg_one)
@@ -56,19 +67,20 @@ namespace TauCeti
 
 variable {R : Type*} [Ring R]
 
-/-- `1 - a * b` is a unit exactly when `1 - b * a` is.
+/-- $`1 - a \cdot b` is a unit exactly when $`1 - b \cdot a` is.
 
-This is `spectrum.unit_mem_mul_comm` over the base ring `ℤ`, at the unit `1`. -/
+This is {name}`spectrum.unit_mem_mul_comm` over the base ring $`\mathbb{Z}`, at the unit $`1`. -/
 theorem isUnit_one_sub_mul_comm {a b : R} : IsUnit (1 - a * b) ↔ IsUnit (1 - b * a) := by
   have h := spectrum.unit_mem_mul_comm (R := ℤ) (a := a) (b := b) (r := 1)
   simpa only [spectrum.mem_iff, Units.val_one, map_one, not_iff_not] using h
 
-/-- `1 + a * b` is a unit exactly when `1 + b * a` is. -/
+/-- $`1 + a \cdot b` is a unit exactly when $`1 + b \cdot a` is. -/
 theorem isUnit_one_add_mul_comm {a b : R} : IsUnit (1 + a * b) ↔ IsUnit (1 + b * a) := by
   simpa only [neg_mul, mul_neg, sub_neg_eq_add] using isUnit_one_sub_mul_comm (a := -a) (b := b)
 
-/-- In a commutative ring without zero divisors, if `a = u x` for a unit `u` and a nonzero `x`,
-then `a S = -(c x)` with `c` a unit makes `S` a unit: cancelling `x` gives `u S = -c`. -/
+/-- In a commutative ring without zero divisors, if {lean}`a = u * x` for a unit {lean}`u` and a
+nonzero {lean}`x`, then {lean}`a * S = -(c * x)` with {lean}`c` a unit makes {lean}`S` a unit:
+cancelling {lean}`x` gives {lean}`(u : M) * S = -c`. -/
 theorem isUnit_of_mul_eq_neg_mul {M : Type*} [CommRing M] [NoZeroDivisors M] {x a S c : M}
     (hx : x ≠ 0) (u : Mˣ) (hu : a = u * x) (hc : IsUnit c) (h : a * S = -(c * x)) : IsUnit S := by
   subst hu
@@ -81,30 +93,31 @@ namespace Units
 
 variable {R : Type*} [Ring R]
 
-/-- For any unit `q` in a ring, `q * (q + q⁻¹) = 1 + q ^ 2`. -/
+/-- For any unit {lean}`q` in a ring, $`q \cdot (q + q^{-1}) = 1 + q^2`. -/
 theorem val_mul_val_add_val_inv (q : Rˣ) :
     (q : R) * ((q : R) + ↑q⁻¹) = 1 + (q : R) ^ 2 := by
   rw [mul_add, q.mul_inv, sq, add_comm]
 
-/-- For any unit `q` in a ring, `q * (q - q⁻¹) = q ^ 2 - 1`. -/
+/-- For any unit {lean}`q` in a ring, $`q \cdot (q - q^{-1}) = q^2 - 1`. -/
 theorem val_mul_val_sub_val_inv (q : Rˣ) :
     (q : R) * ((q : R) - ↑q⁻¹) = (q : R) ^ 2 - 1 := by
   rw [mul_sub, q.mul_inv, sq]
 
-/-- If `u = 1 + q ^ 2` for units `q` and `u`, then `q⁻¹ * u = q + q⁻¹`. -/
+/-- If $`u = 1 + q^2` for units {lean}`q` and {lean}`u`, then $`q^{-1} \cdot u = q + q^{-1}`. -/
 theorem val_inv_mul_eq_val_add_val_inv {q u : Rˣ} (hu : (u : R) = 1 + (q : R) ^ 2) :
     ((q⁻¹ * u : Rˣ) : R) = (q : R) + ↑q⁻¹ := by
   rw [Units.val_mul, hu, ← q.val_mul_val_add_val_inv, ← mul_assoc, q.inv_mul, one_mul]
 
-/-- If `r + s = 1` for units `r` and `s`, then `r⁻¹ + (-(s r⁻¹)) = 1`. This trades a pair adding
-up to one for another such pair whose first entry is `r⁻¹`, as in the Steinberg relation. -/
+/-- If $`r + s = 1` for units {lean}`r` and {lean}`s`, then $`r^{-1} + (-(s r^{-1})) = 1`. This
+trades a pair adding up to one for another such pair whose first entry is $`r^{-1}`, as in the
+Steinberg relation. -/
 theorem val_inv_add_val_neg_mul_inv_eq_one {r s : Rˣ} (h : (r : R) + s = 1) :
     ((r⁻¹ : Rˣ) : R) + ((-(s * r⁻¹) : Rˣ) : R) = 1 := by
   rw [Units.val_neg, Units.val_mul, ← sub_eq_add_neg, ← one_sub_mul, ← eq_sub_of_add_eq h,
     Units.mul_inv]
 
-/-- If `p u = u p + u`, that is `[p, u] = u`, then `p u⁻¹ = u⁻¹ p - u⁻¹`, that is
-`[p, u⁻¹] = -u⁻¹`. -/
+/-- If {lean}`p * u = u * p + u`, that is $`[p, u] = u`, then $`p u^{-1} = u^{-1} p - u^{-1}`, that
+is $`[p, u^{-1}] = -u^{-1}`. -/
 theorem mul_inv_eq_inv_mul_sub_inv {p : R} {u : Rˣ} (h : p * u = u * p + u) :
     p * ↑u⁻¹ = ↑u⁻¹ * p - ↑u⁻¹ := by
   -- Conjugate `h` by `u⁻¹`.
@@ -112,7 +125,8 @@ theorem mul_inv_eq_inv_mul_sub_inv {p : R} {u : Rˣ} (h : p * u = u * p + u) :
   simp only [mul_add, add_mul, mul_assoc, Units.mul_inv, mul_one, Units.inv_mul_cancel_left] at h'
   rw [h', add_sub_cancel_right]
 
-/-- When `2 ≠ 0` in a ring, no unit equals its negative: `u = -u` would give `2 * u = 0`. -/
+/-- When $`2 \ne 0` in a ring, no unit equals its negative: $`u = -u` would give $`2 \cdot u = 0`.
+-/
 theorem ne_neg_self_of_two_ne_zero (h : (2 : R) ≠ 0) (u : Rˣ) : u ≠ -u := by
   intro hu
   apply h
@@ -120,7 +134,7 @@ theorem ne_neg_self_of_two_ne_zero (h : (2 : R) ≠ 0) (u : Rˣ) : u ≠ -u := b
 
 variable [NoZeroDivisors R]
 
-/-- In a ring without zero divisors, a unit `u ≠ ±1` satisfies `u - u⁻¹ ≠ 0`. -/
+/-- In a ring without zero divisors, a unit $`u \ne \pm1` satisfies $`u - u^{-1} \ne 0`. -/
 theorem val_sub_val_inv_ne_zero {u : Rˣ} (hu₁ : u ≠ 1) (hu₂ : u ≠ -1) :
     (u : R) - ↑u⁻¹ ≠ 0 := fun h ↦
   ((inv_eq_self_iff u).1 (Units.ext (sub_eq_zero.1 h).symm)).elim hu₁ hu₂

@@ -21,99 +21,115 @@ public import TauCeti.Algebra.Quaternion.NormForm
 -- `TauCeti.LinearAlgebra.UnitaryGroup` supplies `Matrix.specialUnitaryGroup.star_eq_adjugate`,
 -- which turns the unitarity of a special unitary matrix into four entry identities.
 public import TauCeti.LinearAlgebra.UnitaryGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The real quaternions as two-by-two complex matrices, and `SU(2)`
+# The real quaternions as two-by-two complex matrices, and $`\operatorname{SU}(2)`
 
-The real quaternion algebra `ℍ[ℝ]` is a four-dimensional real form of the eight-dimensional real
-algebra `M₂(ℂ)`. This file builds the embedding realizing it, as a homomorphism of `ℝ`-algebras
-compatible with the two conjugations:
+The real quaternion algebra $`\mathbb{H}[\mathbb{R}]` is a four-dimensional real form of the
+eight-dimensional real algebra $`M_2(\mathbb{C})`. This file builds the embedding realizing it, as a
+homomorphism of $`\mathbb{R}`-algebras compatible with the two conjugations,
+{forward}`Quaternion.toComplexMatrix`, of type
 
-```text
-Quaternion.toComplexMatrix : ℍ[ℝ] →⋆ₐ[ℝ] Matrix (Fin 2) (Fin 2) ℂ
+```leanTerm
+Quaternion ℝ →⋆ₐ[ℝ] Matrix (Fin 2) (Fin 2) ℂ
 ```
 
 sending the quaternion units to
 
-```text
+```
 i ↦ !![I, 0; 0, -I],    j ↦ !![0, 1; -1, 0],    k ↦ !![0, I; I, 0],
 ```
 
 so that a general quaternion goes to
 
-```text
+```
 a + b i + c j + d k  ↦  !![a + b I, c + d I; -c + d I, a - b I].
 ```
 
 Three facts make the embedding useful. Its determinant is the reduced norm
-(`Quaternion.det_toComplexMatrix`); it carries quaternion conjugation to the conjugate transpose,
-which is what makes it a `StarAlgHom` at all; and its image is cut out by two entry identities
-(`Quaternion.mem_range_toComplexMatrix_iff`), so the real form is explicit. Together they identify
-the unit quaternions with the special unitary group of degree two:
+({forward}`Quaternion.det_toComplexMatrix`); it carries quaternion conjugation to the conjugate
+transpose, which is what makes it a {name}`StarAlgHom` at all; and its image is cut out by two entry
+identities ({forward}`Quaternion.mem_range_toComplexMatrix_iff`), so the real form is explicit.
+Together they identify the unit quaternions with the special unitary group of degree two, by the
+multiplicative isomorphism {forward}`Quaternion.unitaryEquivSpecialUnitaryGroup` of type
 
-```text
-Quaternion.unitaryEquivSpecialUnitaryGroup :
-  unitary ℍ[ℝ] ≃* Matrix.specialUnitaryGroup (Fin 2) ℂ.
+```leanTerm
+unitary (Quaternion ℝ) ≃* Matrix.specialUnitaryGroup (Fin 2) ℂ
 ```
 
 Both inclusions are entry computations. A unit quaternion has determinant one and conjugate
-transpose its own inverse, so it lands in `SU(2)`; conversely, for a special unitary matrix the
-conjugate transpose *is* the adjugate (`Matrix.specialUnitaryGroup.star_eq_adjugate`), and in
-degree two the adjugate swaps the diagonal and negates the off-diagonal, which is exactly the pair
-of identities carving out the real form.
+transpose its own inverse, so it lands in $`\operatorname{SU}(2)`; conversely, for a special unitary
+matrix the conjugate transpose _is_ the adjugate
+({name}`Matrix.specialUnitaryGroup.star_eq_adjugate`), and in degree two the adjugate swaps the
+diagonal and negates the off-diagonal, which is exactly the pair of identities carving out the real
+form.
 
-The presentation of the whole unitary group `U(2) ≅ (Sp(1) × U(1)) / {±1}` built from this
-equivalence is in `TauCeti/Analysis/Matrix/UnitaryGroup/Quaternion.lean`.
+The presentation of the whole unitary group
+$`\operatorname{U}(2) \cong (\operatorname{Sp}(1) \times \operatorname{U}(1)) / \{\pm 1\}` built
+from this equivalence is in {module -checked}`TauCeti.Analysis.Matrix.UnitaryGroup.Quaternion`.
 
 ## Main definitions
 
-* `Quaternion.toComplexMatrix`: the `ℝ`-algebra embedding `ℍ[ℝ] →⋆ₐ[ℝ] M₂(ℂ)`.
-* `Quaternion.toComplexEnd`: the same embedding into the `ℂ`-linear endomorphisms of `ℂ²`.
-* `Quaternion.unitaryEquivSpecialUnitaryGroup`: the unit quaternions are `SU(2)`.
-* `Quaternion.ofFirstColumn`: the quaternion whose matrix has a given first column.
+* {forward}`Quaternion.toComplexMatrix`: the $`\mathbb{R}`-algebra embedding from
+  $`\mathbb{H}[\mathbb{R}]` to $`M_2(\mathbb{C})`, as a star-algebra homomorphism.
+* {forward}`Quaternion.toComplexEnd`: the same embedding into the $`\mathbb{C}`-linear endomorphisms
+  of $`\mathbb{C}^2`.
+* {forward}`Quaternion.unitaryEquivSpecialUnitaryGroup`: the unit quaternions are
+  $`\operatorname{SU}(2)`.
+* {forward}`Quaternion.ofFirstColumn`: the quaternion whose matrix has a given first column.
 
 ## Main results
 
-* `Quaternion.toComplexMatrix_apply`: the entries of the embedding.
-* `Quaternion.det_toComplexMatrix` and `Quaternion.trace_toComplexMatrix`: the determinant is the
-  reduced norm and the trace is the reduced trace.
-* `Quaternion.toComplexMatrix_injective` and `Quaternion.toComplexEnd_injective`: the embedding
-  is injective.
-* `Quaternion.mem_range_toComplexMatrix_iff`: the image is the set of matrices whose lower row is
-  determined by the upper one by `M 1 1 = star (M 0 0)` and `M 1 0 = -star (M 0 1)`.
-* `Quaternion.mem_specialUnitaryGroup_toComplexMatrix` and
-  `Quaternion.exists_eq_toComplexMatrix_of_mem_specialUnitaryGroup`: the two inclusions behind the
-  equivalence, packaged as `Quaternion.mem_specialUnitaryGroup_iff_exists_toComplexMatrix`.
-* `Quaternion.toComplexMatrix_ofFirstColumn` and `Quaternion.ofFirstColumn_mem_unitary_iff`: the
-  matrix with first column `(a, b)` is `!![a, -conj b; b, conj a]`, and its quaternion is a unit
-  exactly when `(a, b)` is a unit vector.
+* {forward}`Quaternion.toComplexMatrix_apply`: the entries of the embedding.
+* {forward}`Quaternion.det_toComplexMatrix` and {forward}`Quaternion.trace_toComplexMatrix`: the
+  determinant is the reduced norm and the trace is the reduced trace.
+* {forward}`Quaternion.toComplexMatrix_injective` and {forward}`Quaternion.toComplexEnd_injective`:
+  the embedding is injective.
+* {forward}`Quaternion.mem_range_toComplexMatrix_iff`: the image is the set of matrices whose lower
+  row is determined by the upper one by $`M(1, 1) = \operatorname{star}(M(0, 0))` and
+  $`M(1, 0) = -\operatorname{star}(M(0, 1))`.
+* {forward}`Quaternion.mem_specialUnitaryGroup_toComplexMatrix` and
+  {forward}`Quaternion.exists_eq_toComplexMatrix_of_mem_specialUnitaryGroup`: the two inclusions
+  behind the equivalence, packaged as
+  {forward}`Quaternion.mem_specialUnitaryGroup_iff_exists_toComplexMatrix`.
+* {forward}`Quaternion.toComplexMatrix_ofFirstColumn` and
+  {forward}`Quaternion.ofFirstColumn_mem_unitary_iff`: the matrix with first column $`(a, b)` is
+  $`\begin{pmatrix} a & -\operatorname{conj}(b) \\ b & \operatorname{conj}(a) \end{pmatrix}`, and
+  its quaternion is a unit exactly when $`(a, b)` is a unit vector.
 
 ## Implementation notes
 
-This is **not** a splitting of a quaternion algebra, and it is not an instance of the splittings in
-`TauCeti/Algebra/Quaternion/Split.lean` or `TauCeti/Algebra/Quaternion/SquareSplit.lean`. Those
-produce algebra *equivalences* `ℍ[R,a,b] ≃ₐ[R] M₂(R)` when the symbol is split; `ℍ[ℝ]` is a
-division algebra, so no such equivalence exists over `ℝ`, and the base change
-`ℂ ⊗[ℝ] ℍ[ℝ] ≃ₐ[ℂ] M₂(ℂ)` that those files do supply is a homomorphism of `ℂ`-algebras out of a
-larger algebra. What is needed here is the `ℝ`-algebra embedding of `ℍ[ℝ]` itself, together with
-the information that it matches quaternion conjugation with the conjugate transpose: it is the
+This is *not* a splitting of a quaternion algebra, and it is not an instance of the splittings in
+{module -checked}`TauCeti.Algebra.Quaternion.Split` or
+{module -checked}`TauCeti.Algebra.Quaternion.SquareSplit`. Those produce algebra _equivalences_ of
+$`R`-algebras between $`\mathbb{H}[R,a,b]` and $`M_2(R)` when the symbol is split;
+$`\mathbb{H}[\mathbb{R}]` is a division algebra, so no such equivalence exists over $`\mathbb{R}`,
+and the base change ($`\mathbb{C}`-algebra equivalence between
+$`\mathbb{C} \otimes_{\mathbb{R}} \mathbb{H}[\mathbb{R}]` and $`M_2(\mathbb{C})`) that those files
+do supply is a homomorphism of $`\mathbb{C}`-algebras out of a larger algebra. What is needed here
+is the $`\mathbb{R}`-algebra embedding of $`\mathbb{H}[\mathbb{R}]` itself, together with the
+information that it matches quaternion conjugation with the conjugate transpose: it is the
 compatibility of the two involutions, not the algebra structure alone, that sends unit quaternions
 to unitary matrices. That compatibility also pins the generators down to unitary conjugacy:
-conjugating the basis below by any invertible `P` leaves an algebra embedding, but the result is
-a `StarAlgHom` only when `Pᴴ * P` commutes with the whole image, hence — the image spanning
-`M₂(ℂ)` over `ℂ` — only when `Pᴴ * P` is a positive scalar matrix, which is to say when `P` is a
-positive multiple of a unitary matrix. Such a `P` conjugates exactly as its unitary part does, so
-the generators below are canonical only up to unitary conjugation, and a general conjugation need
-not respect `star` at all.
+conjugating the basis below by any invertible $`P` leaves an algebra embedding, but the result is a
+{name}`StarAlgHom` only when $`P^{H} P` commutes with the whole image, hence — the image spanning
+$`M_2(\mathbb{C})` over $`\mathbb{C}` — only when $`P^{H} P` is a positive scalar matrix, which is
+to say when $`P` is a positive multiple of a unitary matrix. Such a $`P` conjugates exactly as its
+unitary part does, so the generators below are canonical only up to unitary conjugation, and a
+general conjugation need not respect {name}`star` at all.
 
-`Quaternion.unitaryEquivSpecialUnitaryGroup` is stated against Mathlib's
-`Matrix.specialUnitaryGroup (Fin 2) ℂ`; `TauCeti.SU2` is a reducible abbreviation for that type, so
-the equivalence applies to it with no transport.
+{forward}`Quaternion.unitaryEquivSpecialUnitaryGroup` is stated against Mathlib's
+{lean}`Matrix.specialUnitaryGroup (Fin 2) ℂ`;
+{name (scope := "TauCeti.RepresentationTheory.SU2.Basic")}`TauCeti.SU2` is a reducible abbreviation
+for that type, so the equivalence applies to it with no transport.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, GTM 129, Lecture 20, §20.1.
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §§3-4.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, GTM 129, Lecture 20, §20.1.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §§3-4.
 -/
 
 public section
@@ -124,8 +140,9 @@ namespace Quaternion
 
 /-! ### The embedding -/
 
-/-- The standard quaternion basis of `M₂(ℂ)`: the complex matrices `!![I, 0; 0, -I]` and
-`!![0, 1; -1, 0]`, whose product is `!![0, I; I, 0]`. -/
+/-- The standard quaternion basis of $`M_2(\mathbb{C})`: the complex matrices
+{forward_lean}`!![I, 0; 0, -I]` and {lean}`!![0, 1; -1, 0]`, whose product is
+{forward_lean}`!![0, I; I, 0]`. -/
 private noncomputable def complexMatrixBasis :
     QuaternionAlgebra.Basis (Matrix (Fin 2) (Fin 2) ℂ) (-1 : ℝ) 0 (-1) where
   i := !![Complex.I, 0; 0, -Complex.I]
@@ -161,24 +178,26 @@ private theorem complexMatrixBasis_liftHom_star (q : ℍ[ℝ]) :
   ext a b
   fin_cases a <;> fin_cases b <;> simp [Matrix.star_apply]
 
-/-- **The real quaternions as two-by-two complex matrices.** The embedding of `ℝ`-algebras with
-star sending the quaternion units `i`, `j`, `k` to `!![I, 0; 0, -I]`, `!![0, 1; -1, 0]` and
-`!![0, I; I, 0]`. Quaternion conjugation becomes the conjugate transpose. -/
+/-- *The real quaternions as two-by-two complex matrices.* The embedding of $`\mathbb{R}`-algebras
+with star sending the quaternion units $`i`, $`j`, $`k` to {forward_lean}`!![I, 0; 0, -I]`,
+{lean}`!![0, 1; -1, 0]` and {forward_lean}`!![0, I; I, 0]`. Quaternion conjugation becomes the
+conjugate transpose. -/
 noncomputable def toComplexMatrix : ℍ[ℝ] →⋆ₐ[ℝ] Matrix (Fin 2) (Fin 2) ℂ :=
   { complexMatrixBasis.liftHom with map_star' := complexMatrixBasis_liftHom_star }
 
-/-- The entries of `Quaternion.toComplexMatrix`.
+/-- The entries of {name}`Quaternion.toComplexMatrix`.
 
-This is deliberately not a `simp` lemma: expanding a bundled algebra map into a matrix literal is
-not a normal form, and it would hide the left-hand sides of `Quaternion.det_toComplexMatrix` and
-`Quaternion.trace_toComplexMatrix`, which are the intended simp-normal readings of the embedding. -/
+This is deliberately not a {tactic}`simp` lemma: expanding a bundled algebra map into a matrix
+literal is not a normal form, and it would hide the left-hand sides of
+{forward}`Quaternion.det_toComplexMatrix` and {forward}`Quaternion.trace_toComplexMatrix`, which are
+the intended simp-normal readings of the embedding. -/
 theorem toComplexMatrix_apply (q : ℍ[ℝ]) :
     toComplexMatrix q =
       !![(q.re : ℂ) + q.imI * Complex.I, (q.imJ : ℂ) + q.imK * Complex.I;
         -(q.imJ : ℂ) + q.imK * Complex.I, (q.re : ℂ) - q.imI * Complex.I] :=
   complexMatrixBasis_liftHom_apply q
 
-/-- **The determinant of the matrix of a quaternion is its reduced norm.** -/
+/-- *The determinant of the matrix of a quaternion is its reduced norm.* -/
 @[simp]
 theorem det_toComplexMatrix (q : ℍ[ℝ]) :
     (toComplexMatrix q).det = ((normSq q : ℝ) : ℂ) := by
@@ -186,7 +205,7 @@ theorem det_toComplexMatrix (q : ℍ[ℝ]) :
   push_cast
   linear_combination (-((q.imI : ℂ) ^ 2 + (q.imK : ℂ) ^ 2)) * Complex.I_sq
 
-/-- **The trace of the matrix of a quaternion is its reduced trace.** -/
+/-- *The trace of the matrix of a quaternion is its reduced trace.* -/
 @[simp]
 theorem trace_toComplexMatrix (q : ℍ[ℝ]) :
     (toComplexMatrix q).trace = ((2 * q.re : ℝ) : ℂ) := by
@@ -194,8 +213,8 @@ theorem trace_toComplexMatrix (q : ℍ[ℝ]) :
   push_cast
   ring
 
-/-- `Quaternion.toComplexMatrix` is injective: a quaternion whose matrix vanishes has vanishing
-reduced norm. -/
+/-- {name}`Quaternion.toComplexMatrix` is injective: a quaternion whose matrix vanishes has
+vanishing reduced norm. -/
 theorem toComplexMatrix_injective : Function.Injective toComplexMatrix := by
   intro p q hpq
   have hdet : ((normSq (p - q) : ℝ) : ℂ) = 0 := by
@@ -204,26 +223,27 @@ theorem toComplexMatrix_injective : Function.Injective toComplexMatrix := by
   rw [Complex.ofReal_eq_zero, normSq_eq_zero, sub_eq_zero] at hdet
   exact hdet
 
-/-- The `ℝ`-algebra map `ℍ → End_ℂ(ℂ²)` sending a quaternion to the linear map of its complex
-matrix `Quaternion.toComplexMatrix q`. -/
+/-- The $`\mathbb{R}`-algebra map $`\mathbb{H} \to \operatorname{End}_{\mathbb{C}}(\mathbb{C}^2)`
+sending a quaternion to the linear map of its complex matrix
+{forward_lean}`Quaternion.toComplexMatrix q`. -/
 noncomputable def toComplexEnd : ℍ[ℝ] →ₐ[ℝ] Module.End ℂ (Fin 2 → ℂ) :=
   ((Matrix.toLinAlgEquiv' (R := ℂ) (n := Fin 2)).restrictScalars ℝ).toAlgHom.comp
     (toComplexMatrix : ℍ[ℝ] →⋆ₐ[ℝ] Matrix (Fin 2) (Fin 2) ℂ).toAlgHom
 
-/-- `Quaternion.toComplexEnd q` is the linear map of the complex matrix of `q`. -/
+/-- {lean}`Quaternion.toComplexEnd q` is the linear map of the complex matrix of {lean}`q`. -/
 theorem toComplexEnd_apply (q : ℍ[ℝ]) :
     toComplexEnd q = Matrix.toLin' (toComplexMatrix q) :=
   (rfl)
 
-/-- `Quaternion.toComplexEnd` is injective. -/
+/-- {name}`Quaternion.toComplexEnd` is injective. -/
 theorem toComplexEnd_injective : Function.Injective toComplexEnd :=
   (Matrix.toLin' (R := ℂ) (n := Fin 2)).injective.comp toComplexMatrix_injective
 
 /-! ### The image is the real form -/
 
-/-- **The image of `Quaternion.toComplexMatrix` is an explicit real form of `M₂(ℂ)`**: a complex
-two-by-two matrix is the matrix of a quaternion exactly when its lower row is read off its upper
-row by conjugation. -/
+/-- *The image of {name}`Quaternion.toComplexMatrix` is an explicit real form of
+$`M_2(\mathbb{C})`*: a complex two-by-two matrix is the matrix of a quaternion exactly when its
+lower row is read off its upper row by conjugation. -/
 theorem mem_range_toComplexMatrix_iff {M : Matrix (Fin 2) (Fin 2) ℂ} :
     M ∈ Set.range toComplexMatrix ↔ M 1 1 = star (M 0 0) ∧ M 1 0 = -star (M 0 1) := by
   constructor
@@ -236,7 +256,7 @@ theorem mem_range_toComplexMatrix_iff {M : Matrix (Fin 2) (Fin 2) ℂ} :
     ext a b
     fin_cases a <;> fin_cases b <;> simp [h₁, h₂, Complex.ext_iff]
 
-/-! ### The unit quaternions are `SU(2)` -/
+/-! ### The unit quaternions are $`\operatorname{SU}(2)` -/
 
 /-- A unit quaternion has special unitary matrix. -/
 theorem mem_specialUnitaryGroup_toComplexMatrix {q : ℍ[ℝ]} (hq : q ∈ unitary ℍ[ℝ]) :
@@ -244,7 +264,7 @@ theorem mem_specialUnitaryGroup_toComplexMatrix {q : ℍ[ℝ]} (hq : q ∈ unita
   refine Matrix.mem_specialUnitaryGroup_iff.mpr ⟨Unitary.map_mem toComplexMatrix hq, ?_⟩
   rw [det_toComplexMatrix, (mem_unitary_iff_normSq_eq_one q).mp hq, Complex.ofReal_one]
 
-/-- **Every special unitary matrix of degree two is the matrix of a unit quaternion.** -/
+/-- *Every special unitary matrix of degree two is the matrix of a unit quaternion.* -/
 theorem exists_eq_toComplexMatrix_of_mem_specialUnitaryGroup
     {M : Matrix (Fin 2) (Fin 2) ℂ} (hM : M ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ) :
     ∃ q ∈ unitary ℍ[ℝ], toComplexMatrix q = M := by
@@ -255,8 +275,8 @@ theorem exists_eq_toComplexMatrix_of_mem_specialUnitaryGroup
     ← det_toComplexMatrix, hq]
   exact (Matrix.mem_specialUnitaryGroup_iff.mp hM).2
 
-/-- **A complex matrix of degree two is special unitary exactly when it is the matrix of a unit
-quaternion.** -/
+/-- *A complex matrix of degree two is special unitary exactly when it is the matrix of a unit
+quaternion.* -/
 theorem mem_specialUnitaryGroup_iff_exists_toComplexMatrix
     {M : Matrix (Fin 2) (Fin 2) ℂ} :
     M ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ ↔ ∃ q ∈ unitary ℍ[ℝ], toComplexMatrix q = M := by
@@ -270,8 +290,9 @@ private noncomputable def unitaryToSpecialUnitaryGroup :
   map_one' := Subtype.ext (by simp)
   map_mul' _ _ := Subtype.ext (by simp)
 
-/-- **The unit quaternions are the special unitary group of degree two**: the group `Sp(1)` of unit
-Hamilton quaternions is `SU(2)`, by `Quaternion.toComplexMatrix`. -/
+/-- *The unit quaternions are the special unitary group of degree two*: the group
+$`\operatorname{Sp}(1)` of unit Hamilton quaternions is $`\operatorname{SU}(2)`, by
+{name}`Quaternion.toComplexMatrix`. -/
 noncomputable def unitaryEquivSpecialUnitaryGroup :
     unitary ℍ[ℝ] ≃* Matrix.specialUnitaryGroup (Fin 2) ℂ :=
   MulEquiv.ofBijective unitaryToSpecialUnitaryGroup
@@ -281,7 +302,7 @@ noncomputable def unitaryEquivSpecialUnitaryGroup :
         exact ⟨⟨q, hq⟩, Subtype.ext hqM⟩⟩
 
 /-- The special unitary matrix attached to a unit quaternion is its matrix under
-`Quaternion.toComplexMatrix`. -/
+{name}`Quaternion.toComplexMatrix`. -/
 @[simp]
 theorem coe_unitaryEquivSpecialUnitaryGroup_apply (q : unitary ℍ[ℝ]) :
     (unitaryEquivSpecialUnitaryGroup q : Matrix (Fin 2) (Fin 2) ℂ) =
@@ -296,27 +317,28 @@ theorem coe_unitaryEquivSpecialUnitaryGroup_symm_apply
 
 /-! ### First columns -/
 
-/-- The quaternion whose matrix under `Quaternion.toComplexMatrix` has first column `z`
-(`toComplexMatrix_ofFirstColumn_apply_zero`), and every quaternion is recovered from the first
-column of its matrix (`ofFirstColumn_toComplexMatrix_apply_zero`). Through it, matrices of
-quaternions act on `ℂ²` by left multiplication (`ofFirstColumn_toComplexMatrix_mulVec`) and complex
-scalars by right multiplication (`ofFirstColumn_smul`). -/
+/-- The quaternion whose matrix under {name}`Quaternion.toComplexMatrix` has first column {lean}`z`
+({forward}`toComplexMatrix_ofFirstColumn_apply_zero`), and every quaternion is recovered from the
+first column of its matrix ({forward}`ofFirstColumn_toComplexMatrix_apply_zero`). Through it,
+matrices of quaternions act on $`\mathbb{C}^2` by left multiplication
+({forward}`ofFirstColumn_toComplexMatrix_mulVec`) and complex scalars by right multiplication
+({forward}`ofFirstColumn_smul`). -/
 def ofFirstColumn (z : Fin 2 → ℂ) : ℍ[ℝ] :=
   ⟨(z 0).re, (z 0).im, -(z 1).re, (z 1).im⟩
 
-/-- The real part of `ofFirstColumn z` is the real part of `z 0`. -/
+/-- The real part of {lean}`ofFirstColumn z` is the real part of {lean}`z 0`. -/
 @[simp]
 theorem re_ofFirstColumn (z : Fin 2 → ℂ) : (ofFirstColumn z).re = (z 0).re := (rfl)
 
-/-- The `i`-part of `ofFirstColumn z` is the imaginary part of `z 0`. -/
+/-- The $`i`-part of {lean}`ofFirstColumn z` is the imaginary part of {lean}`z 0`. -/
 @[simp]
 theorem imI_ofFirstColumn (z : Fin 2 → ℂ) : (ofFirstColumn z).imI = (z 0).im := (rfl)
 
-/-- The `j`-part of `ofFirstColumn z` is minus the real part of `z 1`. -/
+/-- The $`j`-part of {lean}`ofFirstColumn z` is minus the real part of {lean}`z 1`. -/
 @[simp]
 theorem imJ_ofFirstColumn (z : Fin 2 → ℂ) : (ofFirstColumn z).imJ = -(z 1).re := (rfl)
 
-/-- The `k`-part of `ofFirstColumn z` is the imaginary part of `z 1`. -/
+/-- The $`k`-part of {lean}`ofFirstColumn z` is the imaginary part of {lean}`z 1`. -/
 @[simp]
 theorem imK_ofFirstColumn (z : Fin 2 → ℂ) : (ofFirstColumn z).imK = (z 1).im := (rfl)
 
@@ -327,35 +349,38 @@ theorem ofFirstColumn_toComplexMatrix_apply_zero (q : ℍ[ℝ]) :
   rw [toComplexMatrix_apply]
   ext <;> simp
 
-/-- The first column of the matrix of `ofFirstColumn z` is `z`. -/
+/-- The first column of the matrix of {lean}`ofFirstColumn z` is {lean}`z`. -/
 @[simp]
 theorem toComplexMatrix_ofFirstColumn_apply_zero (z : Fin 2 → ℂ) (i : Fin 2) :
     toComplexMatrix (ofFirstColumn z) i 0 = z i := by
   rw [toComplexMatrix_apply]
   fin_cases i <;> apply Complex.ext <;> simp [ofFirstColumn]
 
-/-- Left multiplication by `q` is the matrix `toComplexMatrix q` on first columns. -/
+/-- Left multiplication by {lean}`q` is the matrix {lean}`toComplexMatrix q` on first columns. -/
 theorem ofFirstColumn_toComplexMatrix_mulVec (q : ℍ[ℝ]) (z : Fin 2 → ℂ) :
     ofFirstColumn (toComplexMatrix q *ᵥ z) = q * ofFirstColumn z := by
   rw [toComplexMatrix_apply]
   ext <;> simp [ofFirstColumn, Matrix.mulVec, dotProduct, Fin.sum_univ_two] <;> ring
 
 open scoped ComplexConjugate in
-/-- The matrix of `ofFirstColumn z` is `!![a, -conj b; b, conj a]` for `z = (a, b)`. -/
+/-- The matrix of {lean}`ofFirstColumn z` is {forward_lean}`!![a, -conj b; b, conj a]` for
+$`z = (a, b)`. -/
 theorem toComplexMatrix_ofFirstColumn (z : Fin 2 → ℂ) :
     toComplexMatrix (ofFirstColumn z) = !![z 0, -conj (z 1); z 1, conj (z 0)] := by
   rw [toComplexMatrix_apply]
   ext i j
   fin_cases i <;> fin_cases j <;> apply Complex.ext <;> simp [ofFirstColumn]
 
-/-- The reduced norm of `ofFirstColumn z` is the squared Hermitian norm `‖z 0‖² + ‖z 1‖²`. -/
+/-- The reduced norm of {lean}`ofFirstColumn z` is the squared Hermitian norm
+$`\|z(0)\|^2 + \|z(1)\|^2`. -/
 theorem normSq_ofFirstColumn (z : Fin 2 → ℂ) :
     normSq (ofFirstColumn z) = ‖z 0‖ ^ 2 + ‖z 1‖ ^ 2 := by
   rw [normSq_def', re_ofFirstColumn, imI_ofFirstColumn, imJ_ofFirstColumn, imK_ofFirstColumn,
     Complex.sq_norm, Complex.sq_norm, Complex.normSq_apply, Complex.normSq_apply]
   ring
 
-/-- `ofFirstColumn z` is a unit quaternion exactly when `z` is a unit vector of `ℂ²`. -/
+/-- {lean}`ofFirstColumn z` is a unit quaternion exactly when {lean}`z` is a unit vector of
+$`\mathbb{C}^2`. -/
 theorem ofFirstColumn_mem_unitary_iff (z : Fin 2 → ℂ) :
     ofFirstColumn z ∈ unitary ℍ[ℝ] ↔ ‖z 0‖ ^ 2 + ‖z 1‖ ^ 2 = 1 := by
   rw [mem_unitary_iff_normSq_eq_one, normSq_ofFirstColumn]

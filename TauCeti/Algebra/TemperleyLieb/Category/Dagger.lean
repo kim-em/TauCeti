@@ -8,23 +8,26 @@ module
 public import TauCeti.Algebra.TemperleyLieb.Category.Symmetry
 public import TauCeti.CategoryTheory.Dagger.Basic
 public import TauCeti.Combinatorics.PlanarMatching.HalfDiagram.Glue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The vertical reflection dagger on the linear Temperley–Lieb category
 
-* `TauCeti.TLCat.instDaggerCategory` and `TauCeti.TLCat.instDaggerPreadditive` give the additive
-  vertical reflection dagger. The instances on Mathlib's `CategoryTheory.End` then make each
-  endomorphism algebra a star ring.
+* {forward}`TauCeti.TLCat.instDaggerCategory` and {forward}`TauCeti.TLCat.instDaggerPreadditive`
+  give the additive vertical reflection dagger. The instances on Mathlib's
+  {name}`CategoryTheory.End` then make each endomorphism algebra a star ring.
 
-The dagger uses `TauCeti.TLCat.verticalReflectHom`, which fixes the coefficients and
-reverses composition by `TauCeti.TLCat.verticalReflectHom_comp`.
+The dagger uses {name}`TauCeti.TLCat.verticalReflectHom`, which fixes the coefficients and
+reverses composition by {name}`TauCeti.TLCat.verticalReflectHom_comp`.
 
-* `TauCeti.TLCat.dagger_diagBasis_glue`, `TauCeti.TLCat.star_of_diagBasis_glue`: turning the
-  diagram glued from two half-diagrams upside down exchanges the two halves.
+* {forward}`TauCeti.TLCat.dagger_diagBasis_glue`, {forward}`TauCeti.TLCat.star_of_diagBasis_glue`:
+  turning the diagram glued from two half-diagrams upside down exchanges the two halves.
 
 ## References
 
-* J. Chen, *The Temperley–Lieb categories and skein modules*, arXiv:1502.06845,
+* J. Chen, _The Temperley–Lieb categories and skein modules_, arXiv:1502.06845,
   Definition 2.1.5 for the underlying reflection of diagrams.
 -/
 
@@ -72,16 +75,17 @@ theorem star_smul_end (X : TLCat R δ) (r : R) (x : End X) :
 
 /-! ### Diagrams glued from half-diagrams -/
 
-/-- Turning the diagram glued from half-diagrams `t` below and `s` above upside down gives the
-diagram glued from `s` below and `t` above. -/
+/-- Turning the diagram glued from half-diagrams {lean}`t` below and {lean}`s` above upside down
+gives the diagram glued from {lean}`s` below and {lean}`t` above. -/
 theorem dagger_diagBasis_glue {n m k : ℕ} (t : HalfDiagram n k) (s : HalfDiagram m k) :
     dagger (diagBasis (of n : TLCat R δ) (of m) (t.glue s)) =
       diagBasis (of m) (of n) (s.glue t) := by
   rw [dagger_eq_verticalReflectHom, diagBasis_eq_linearize_map, verticalReflectHom_linearize_map,
     TLDiagram.verticalReflect_mk_glue, ← diagBasis_eq_linearize_map]
 
-/-- In the endomorphism algebra of `of n`, the star of the diagram glued from half-diagrams `t`
-below and `s` above is the diagram glued from `s` below and `t` above. -/
+/-- In the endomorphism algebra of {lean}`of n`, the star of the diagram glued from half-diagrams
+{lean}`t` below and {lean}`s` above is the diagram glued from {lean}`s` below and {lean}`t` above.
+-/
 @[simp]
 theorem star_of_diagBasis_glue {n k : ℕ} (t s : HalfDiagram n k) :
     star (End.of (diagBasis (of n : TLCat R δ) (of n) (t.glue s))) =

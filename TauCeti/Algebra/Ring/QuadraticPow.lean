@@ -7,10 +7,12 @@ module
 
 public import Mathlib.Algebra.Ring.Basic
 
+set_option doc.verso true
+
 /-!
 # Powers of a root of a quadratic relation
 
-An element satisfying `a * a = c * a + 1` satisfies the corresponding recurrence on powers.
+An element satisfying $`a \cdot a = c \cdot a + 1` satisfies the corresponding recurrence on powers.
 This gives the coefficient identities used for weighted eigenvectors of operators satisfying
 quadratic relations, without requiring commutativity or subtraction.
 -/

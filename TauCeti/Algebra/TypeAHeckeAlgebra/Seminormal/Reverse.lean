@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Seminormal.Split
 public import TauCeti.Algebra.TypeAHeckeAlgebra.JucysMurphy.Reverse
 
+set_option doc.verso true
+
 /-!
 # Reversal fixes seminormal path idempotents
 
@@ -17,7 +19,7 @@ into their right regular action, without changing the tableau label.
 
 ## References
 
-* A. Mathas, *Seminormal forms and Gram determinants for cellular algebras*,
+* A. Mathas, _Seminormal forms and Gram determinants for cellular algebras_,
   J. Reine Angew. Math. 619 (2008), 141–173, Section 3.
 -/
 
@@ -39,8 +41,8 @@ theorem reverse_seminormalPathIdempotent
   rw [← seminormalDiagonal_range hn, seminormalPathIdempotent_def]
   exact AlgHom.mem_range_self _ _
 
-/-- If the labels `i` and `i + 1` lie in one column of the tableau `t`, then `T_i` acts on the
-path idempotent of `t` from the right by `-q⁻¹`. -/
+/-- If the labels {lean}`i` and $`i + 1` lie in one column of the tableau {lean}`t`, then $`T_i`
+acts on the path idempotent of {lean}`t` from the right by $`-q^{-1}`. -/
 theorem seminormalPathIdempotent_mul_T_of_mem_levelParabolicSet_colIndex
     (t : Σ μ : n.Partition, StandardYoungTableau (YoungDiagram.ofPartition μ)) {i : Fin (n - 1)}
     (hi : Fin.cast (by rw [YoungDiagram.card_ofPartition]) i ∈
@@ -50,8 +52,8 @@ theorem seminormalPathIdempotent_mul_T_of_mem_levelParabolicSet_colIndex
     (T_mul_seminormalPathIdempotent_of_mem_levelParabolicSet_colIndex hn t hi)
   rwa [reverse_mul, reverse_T, map_smul, reverse_seminormalPathIdempotent] at h
 
-/-- If the labels `i` and `i + 1` lie in one row of the tableau `t`, then `T_i` acts on the path
-idempotent of `t` from the right by `q`. -/
+/-- If the labels {lean}`i` and $`i + 1` lie in one row of the tableau {lean}`t`, then $`T_i` acts
+on the path idempotent of {lean}`t` from the right by {lean}`q`. -/
 theorem seminormalPathIdempotent_mul_T_of_mem_levelParabolicSet_rowIndex
     (t : Σ μ : n.Partition, StandardYoungTableau (YoungDiagram.ofPartition μ)) {i : Fin (n - 1)}
     (hi : Fin.cast (by rw [YoungDiagram.card_ofPartition]) i ∈

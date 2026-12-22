@@ -7,32 +7,35 @@ module
 
 public import TauCeti.Algebra.Vertex.VertexOperator
 public import Mathlib.RingTheory.Binomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Delta expansions of local formal distributions
 
 A two-variable formal distribution is an arbitrary coefficient family, with normalized indexing
-`c m n` for the coefficient of `z^(-m-1) w^(-n-1)`. Unlike a Hahn series, it need not have
-well-ordered support. Multiplication by `z - w` and residue in `z` are nevertheless defined:
+$`c(m, n)` for the coefficient of $`z^{-m-1} w^{-n-1}`. Unlike a Hahn series, it need not have
+well-ordered support. Multiplication by $`z - w` and residue in $`z` are nevertheless defined:
 they use only finitely many coefficients.
 
-`FormalDistribution.deltaTerm j A` denotes `A(w) ∂_w^[j] δ(z,w)`, where the derivative is a
-Hasse (divided-power) derivative and `δ(z,w) = ∑ₘ z^(-m-1) w^m`. Its coefficients are
-`choose m j • A (m+n-j)`. Integer binomial coefficients make this meaningful over every
-abelian group, with no division or characteristic hypothesis.
+{forward}`TauCeti.FormalDistribution.deltaTerm` applied to $`j` and $`A` denotes
+$`A(w)\, \partial_w^{[j]} \delta(z,w)`, where the derivative is a Hasse (divided-power) derivative
+and $`\delta(z,w) = \sum_m z^{-m-1} w^m`. Its coefficients are
+$`\operatorname{choose}(m, j) \cdot A(m+n-j)`. Integer binomial coefficients make this meaningful
+over every abelian group, with no division or characteristic hypothesis.
 
-Every distribution killed by `(z-w)^N` has a unique expansion in these terms for `j < N`.
-The coefficient of the `j`th term is exactly `Res_z (z-w)^j c`. Applied to the commutator of
-native vertex operators, this gives the formal delta expansion of mutual locality.
-A local distribution whose coefficients eventually vanish on each integer antidiagonal is zero.
-The threshold may depend on the antidiagonal; no uniform bound or characteristic assumption
-is needed.
+Every distribution killed by $`(z-w)^N` has a unique expansion in these terms for $`j < N`. The
+coefficient of the $`j`th term is exactly $`\operatorname{Res}_z (z-w)^j c`. Applied to the
+commutator of native vertex operators, this gives the formal delta expansion of mutual locality. A
+local distribution whose coefficients eventually vanish on each integer antidiagonal is zero. The
+threshold may depend on the antidiagonal; no uniform bound or characteristic assumption is needed.
 No multiplication of arbitrary distributions or convergence of infinite sums is asserted.
 
 ## References
 
-* V. Kac, *Vertex Algebras for Beginners*, 2nd ed., §2.1 and §2.3.
-* E. Frenkel, D. Ben-Zvi, *Vertex Algebras and Algebraic Curves*, 2nd ed., §1.2.
+* V. Kac, _Vertex Algebras for Beginners_, 2nd ed., §2.1 and §2.3.
+* E. Frenkel, D. Ben-Zvi, _Vertex Algebras and Algebraic Curves_, 2nd ed., §1.2.
 -/
 
 public section
@@ -41,14 +44,14 @@ noncomputable section
 
 namespace TauCeti
 
-/-- A two-variable formal distribution, indexed by the powers `z^(-m-1) w^(-n-1)`. -/
+/-- A two-variable formal distribution, indexed by the powers $`z^{-m-1} w^{-n-1}`. -/
 abbrev FormalDistribution (M : Type*) := ℤ → ℤ → M
 
 namespace FormalDistribution
 
 variable {M : Type*} [AddCommGroup M]
 
-/-- Multiplication of a formal distribution by `z - w`. -/
+/-- Multiplication of a formal distribution by $`z - w`. -/
 def mulSub : AddMonoid.End (FormalDistribution M) where
   toFun c m n := c (m + 1) n - c m (n + 1)
   map_zero' := by ext m n; simp
@@ -65,7 +68,8 @@ def residue : FormalDistribution M →+ (ℤ → M) :=
 @[simp]
 theorem residue_apply (c : FormalDistribution M) (n : ℤ) : residue c n = c 0 n := (rfl)
 
-/-- The well-defined product `A(w) ∂_w^[j] δ(z,w)`, using divided-power derivatives. -/
+/-- The well-defined product $`A(w)\, \partial_w^{[j]} \delta(z,w)`, using divided-power
+derivatives. -/
 def deltaTerm (j : ℕ) : (ℤ → M) →+ FormalDistribution M where
   toFun A m n := Ring.choose m j • A (m + n - j)
   map_zero' := by ext m n; simp
@@ -92,7 +96,7 @@ theorem mulSub_deltaTerm_zero (A : ℤ → M) : mulSub (deltaTerm 0 A) = 0 := by
   ext m n
   simp [add_comm, add_left_comm]
 
-/-- Multiplication by `z-w` lowers the delta derivative order by one. -/
+/-- Multiplication by $`z-w` lowers the delta derivative order by one. -/
 @[simp]
 theorem mulSub_deltaTerm_succ (j : ℕ) (A : ℤ → M) :
     mulSub (deltaTerm (j + 1) A) = deltaTerm j A := by
@@ -103,7 +107,7 @@ theorem mulSub_deltaTerm_succ (j : ℕ) (A : ℤ → M) :
   rw [h₁, h₂]
   abel
 
-/-- A distribution killed by `z-w` is its residue times the formal delta function. -/
+/-- A distribution killed by $`z-w` is its residue times the formal delta function. -/
 theorem eq_deltaTerm_zero_of_mulSub_eq_zero {c : FormalDistribution M}
     (hc : mulSub c = 0) : c = deltaTerm 0 (residue c) := by
   have hstep (m n : ℤ) : c (m + 1) n = c m (n + 1) :=
@@ -170,7 +174,7 @@ theorem residue_iterate_mulSub_deltaTerm (k j : ℕ) (A : ℤ → M) :
     | zero => simp [pow_succ]
     | succ j => simpa [pow_succ, Nat.succ_eq_add_one] using ih j
 
-/-- Each delta derivative is annihilated by every sufficiently high power of `z-w`. -/
+/-- Each delta derivative is annihilated by every sufficiently high power of $`z-w`. -/
 theorem mulSub_pow_deltaTerm_eq_zero {j N : ℕ} (h : j < N) (A : ℤ → M) :
     (mulSub ^ N) (deltaTerm j A) = 0 := by
   induction N generalizing j with
@@ -180,8 +184,8 @@ theorem mulSub_pow_deltaTerm_eq_zero {j N : ℕ} (h : j < N) (A : ℤ → M) :
     | zero => simp [pow_succ]
     | succ j => simpa [pow_succ] using ih (by omega : j < N)
 
-/-- **Delta expansion.** A distribution of locality order `N` is the sum of its delta terms,
-whose coefficients are the successive residues `Res_z (z-w)^j c`. -/
+/-- *Delta expansion.* A distribution of locality order {lean}`N` is the sum of its delta terms,
+whose coefficients are the successive residues $`\operatorname{Res}_z (z-w)^j c`. -/
 theorem eq_sum_deltaTerm {c : FormalDistribution M} {N : ℕ}
     (hc : (mulSub ^ N) c = 0) :
     c = ∑ j ∈ Finset.range N, deltaTerm j (residue ((mulSub ^ j) c)) := by
@@ -206,7 +210,7 @@ theorem residue_mulSub_pow_sum_deltaTerm (N k : ℕ) (A : ℕ → ℤ → M) (hk
   simp only [AddMonoid.End.coe_pow, residue_iterate_mulSub_deltaTerm]
   simp only [Finset.sum_ite_eq, Finset.mem_range, hk, ite_true]
 
-/-- **Uniqueness of delta expansion.** Two finite delta expansions agree exactly when all
+/-- *Uniqueness of delta expansion.* Two finite delta expansions agree exactly when all
 of their coefficient distributions agree. -/
 theorem sum_deltaTerm_inj (N : ℕ) (A B : ℕ → ℤ → M) :
     (∑ j ∈ Finset.range N, deltaTerm j (A j)) =
@@ -224,7 +228,7 @@ theorem mulSub_pow_sum_deltaTerm_eq_zero (N : ℕ) (A : ℕ → ℤ → M) :
   exact Finset.sum_eq_zero fun j hj ↦
     mulSub_pow_deltaTerm_eq_zero (Finset.mem_range.mp hj) (A j)
 
-/-- The binomial coefficient formula for multiplication by `(z-w)^N`. -/
+/-- The binomial coefficient formula for multiplication by $`(z-w)^N`. -/
 theorem mulSub_pow_apply (N : ℕ) (c : FormalDistribution M) (m n : ℤ) :
     (mulSub ^ N) c m n = ∑ ij ∈ Finset.HasAntidiagonal.antidiagonal N,
       N.choose ij.1 • (-1 : ℤ) ^ ij.2 • c (m + ij.1) (n + ij.2) := by
@@ -251,7 +255,7 @@ theorem mulSub_pow_apply (N : ℕ) (c : FormalDistribution M) (m n : ℤ) :
     rw [Finset.sum_congr rfl h₁, Finset.sum_congr rfl h₂, Finset.sum_neg_distrib]
     abel
 
-/-- Applying an additive group homomorphism coefficientwise commutes with `(z - w)^N`. -/
+/-- Applying an additive group homomorphism coefficientwise commutes with $`(z - w)^N`. -/
 theorem mulSub_pow_comp {M' : Type*} [AddCommGroup M'] (φ : M →+ M')
     (c : FormalDistribution M) (N : ℕ) (m n : ℤ) :
     (mulSub ^ N) (fun x y ↦ φ (c x y)) m n = φ ((mulSub ^ N) c m n) := by
@@ -261,8 +265,9 @@ theorem mulSub_pow_comp {M' : Type*} [AddCommGroup M'] (φ : M →+ M')
     rw [pow_succ', pow_succ', AddMonoid.End.coe_mul, AddMonoid.End.coe_mul,
       Function.comp_apply, Function.comp_apply, mulSub_apply, mulSub_apply, ih, ih, map_sub]
 
-/-- Reindex a binomial `(z - w)^N` sum over `antidiagonal N` to `Finset.range (N + 1)` by the
-second index `j`, rewriting `N.choose (N - j)` as `Ring.choose (N : ℤ) j`. -/
+/-- Reindex a binomial $`(z - w)^N` sum over $`\operatorname{antidiagonal}(N)` to
+{lean}`Finset.range (N + 1)` by the second index $`j`, rewriting $`\binom{N}{N - j}` as
+{forward_lean}`Ring.choose (N : ℤ) j`. -/
 theorem sum_antidiagonal_choose_eq_sum_range_succ_left (N : ℕ) (c : FormalDistribution M)
     (m n : ℤ) :
     ∑ ij ∈ Finset.HasAntidiagonal.antidiagonal N,
@@ -278,8 +283,9 @@ theorem sum_antidiagonal_choose_eq_sum_range_succ_left (N : ℕ) (c : FormalDist
   have hidx : m + ((N - j : ℕ) : ℤ) = m + (N : ℤ) - j := by omega
   rw [Nat.choose_symm hjN, hidx, Ring.choose_natCast, ← natCast_zsmul, smul_comm]
 
-/-- Reindex a binomial `(z - w)^N` sum over `antidiagonal N` to `Finset.range (N + 1)` by the
-first index `i`, pulling out `Int.negOnePow N` via `(-1) ^ (N - i) = (-1) ^ N * (-1) ^ i`. -/
+/-- Reindex a binomial $`(z - w)^N` sum over $`\operatorname{antidiagonal}(N)` to
+{lean}`Finset.range (N + 1)` by the first index $`i`, pulling out {lean}`Int.negOnePow N` via
+$`(-1)^{N - i} = (-1)^N \cdot (-1)^i`. -/
 theorem sum_antidiagonal_choose_eq_sum_range_succ_right (N : ℕ) (c : FormalDistribution M)
     (m n : ℤ) :
     ∑ ij ∈ Finset.HasAntidiagonal.antidiagonal N,
@@ -296,8 +302,8 @@ theorem sum_antidiagonal_choose_eq_sum_range_succ_right (N : ℕ) (c : FormalDis
     Int.coe_negOnePow_natCast, Int.coe_negOnePow_natCast]
   module
 
-/-- Reindex a binomial `(z - w)^N` sum over `antidiagonal N` to `Finset.range K` by the second
-index when `c (m + N - j) (n + j) = 0` for `K ≤ j`. -/
+/-- Reindex a binomial $`(z - w)^N` sum over $`\operatorname{antidiagonal}(N)` to
+{lean}`Finset.range K` by the second index when $`c(m + N - j, n + j) = 0` for $`K \le j`. -/
 theorem sum_antidiagonal_choose_eq_sum_range_left (N : ℕ) (c : FormalDistribution M)
     (m n : ℤ) {K : ℕ} (hc : ∀ j : ℕ, K ≤ j → c (m + N - j) (n + j) = 0) :
     ∑ ij ∈ Finset.HasAntidiagonal.antidiagonal N,
@@ -312,8 +318,8 @@ theorem sum_antidiagonal_choose_eq_sum_range_left (N : ℕ) (c : FormalDistribut
   · exact (Finset.sum_subset (Finset.range_mono hKN.le) fun j _ hj ↦ by
       simp [hc j (by simp only [Finset.mem_range] at hj; omega)]).symm
 
-/-- Reindex a binomial `(z - w)^N` sum over `antidiagonal N` to `Finset.range K` by the first
-index when `c (m + i) (N + n - i) = 0` for `K ≤ i`. -/
+/-- Reindex a binomial $`(z - w)^N` sum over $`\operatorname{antidiagonal}(N)` to
+{lean}`Finset.range K` by the first index when $`c(m + i, N + n - i) = 0` for $`K \le i`. -/
 theorem sum_antidiagonal_choose_eq_sum_range_right (N : ℕ) (c : FormalDistribution M)
     (m n : ℤ) {K : ℕ} (hc : ∀ i : ℕ, K ≤ i → c (m + i) (N + n - i) = 0) :
     ∑ ij ∈ Finset.HasAntidiagonal.antidiagonal N,
@@ -348,7 +354,7 @@ def commutatorDistribution (A B : VertexOperator R V) : FormalDistribution (Modu
 theorem commutatorDistribution_apply (A B : VertexOperator R V) (m n : ℤ) :
     A.commutatorDistribution B m n = A[[m]] * B[[n]] - B[[n]] * A[[m]] := (rfl)
 
-/-- Coefficientwise locality is precisely annihilation of the commutator by `(z-w)^N`. -/
+/-- Coefficientwise locality is precisely annihilation of the commutator by $`(z-w)^N`. -/
 theorem isLocalOfOrder_iff_mulSub_pow_eq_zero (A B : VertexOperator R V) (N : ℕ) :
     A.IsLocalOfOrder B N ↔ (FormalDistribution.mulSub ^ N) (A.commutatorDistribution B) = 0 := by
   rw [isLocalOfOrder_iff, funext_iff]

@@ -7,26 +7,33 @@ module
 
 public import TauCeti.Algebra.Group.Submonoid.PositiveDegree
 public import TauCeti.Algebra.PositiveDegrees.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive degrees from finite generation
 
 A strictly positive integral functional on a finitely generated additive submonoid gives positive
-degree data: the finite cutoffs are supplied by `AddSubmonoid.FG.finite_degree_le`. Likewise,
+degree data: the finite cutoffs are supplied by {name}`AddSubmonoid.FG.finite_degree_le`. Likewise,
 an additive map between finitely generated positive degree data which is nonzero on nonzero allowed
 degrees is a positive degree map with a linear cutoff modulus, by
-`AddSubmonoid.FG.exists_degree_le_mul`.
+{name}`AddSubmonoid.FG.exists_degree_le_mul`.
 
 ## Main declarations
 
-* `TauCeti.PositiveDegrees.ofFG`: positive degree data from a finitely generated submonoid and a
-  strictly positive integral functional.
-* `TauCeti.PositiveDegreeMap.ofFG`: the positive degree map of an additive map nonzero on nonzero
-  allowed degrees out of finitely generated positive degree data.
+* {forward}`TauCeti.PositiveDegrees.ofFG`: positive degree data from a finitely generated submonoid
+  and a strictly positive integral functional.
+* {forward}`TauCeti.PositiveDegreeMap.ofFG`: the positive degree map of an additive map nonzero on
+  nonzero allowed degrees out of finitely generated positive degree data.
 
-Adapted from `Mei/Algebra/PositiveDegrees/FinitelyGenerated.lean` and `Map.lean` in
+Adapted from [Mei/Algebra/PositiveDegrees/FinitelyGenerated.lean][FinitelyGenerated] and
+{module}`TauCeti.Algebra.PositiveDegrees.Map` in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca`, released under Apache 2.0.
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8], released under Apache 2.0.
+
+[FinitelyGenerated]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Algebra/PositiveDegrees/FinitelyGenerated.lean
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section

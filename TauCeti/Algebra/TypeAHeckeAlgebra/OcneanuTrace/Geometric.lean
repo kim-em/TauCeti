@@ -12,6 +12,8 @@ import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # Discrete Wenzl parameters of geometric atomic Markov traces
 
@@ -41,8 +43,8 @@ parameters are `a_(-(r + 1))(Q)` and `a_(r + 1)(Q)`.
 
 ## References
 
-* H. Wenzl, *Hecke algebras of type A_n and subfactors*, Invent. Math. 92 (1988), 349–383, §3.
-* Yu. A. Neretin, *Some remarks on traces on the infinite-dimensional Iwahori–Hecke algebra*,
+* H. Wenzl, _Hecke algebras of type $`A_n` and subfactors_, Invent. Math. 92 (1988), 349–383, §3.
+* Yu. A. Neretin, _Some remarks on traces on the infinite-dimensional Iwahori–Hecke algebra_,
   arXiv:2101.02133, §§1.6–1.7, for the atomic geometric models.
 -/
 
@@ -56,9 +58,9 @@ namespace InfiniteTypeAHeckeAlgebra
 
 variable {K : Type*} [Field K] {q : Kˣ}
 
-/-- The Markov parameter `z = c * q ^ (2 * r + 1)` of the geometric atomic model on `r + 1` positive
-letters, `c * [r + 1]_Q = 1` with `Q = q ^ 2`, is `q * η - q⁻¹ * (1 - η)` for the projection
-parameter `η = a_(r + 1)(Q)`. -/
+/-- The Markov parameter $`z = c \cdot q^{2 \cdot r + 1}` of the geometric atomic model on $`r + 1`
+positive letters, $`c \cdot [r + 1]_Q = 1` with $`Q = q^2`, is
+$`q \cdot \eta - q^{-1} \cdot (1 - \eta)` for the projection parameter $`\eta = a_{r + 1}(Q)`. -/
 theorem ocneanuTrace_param_geometric (hQ : 1 + (q : K) ^ 2 ≠ 0) {r : ℕ} {c : K}
     (hc : c * ∑ a ∈ range (r + 1), ((q : K) ^ 2) ^ a = 1) :
     c * (q : K) ^ (2 * r + 1) =
@@ -70,12 +72,12 @@ theorem ocneanuTrace_param_geometric (hQ : 1 + (q : K) ^ 2 ≠ 0) {r : ℕ} {c :
   field_simp
   linear_combination ((1 + (q : K) ^ 2) * (q : K) ^ (2 * r + 2)) * hc
 
-/-- **The projection parameter of a geometric atomic model.** Let `Q = q ^ 2` and
-`c * [r + 1]_Q = 1`. The Ocneanu trace with parameter `z = c * q ^ (2 * r + 1)`, which the atomic
-model on `r + 1` positive letters with weights `c * Q ^ a` realizes
-(`TauCeti.TypeAHeckeAlgebra.atomicTrace_geometric_eq`), multiplies by `a_(r + 1)(Q)` when the
-eigenprojection `s⁻¹ • (T n + q⁻¹)`, `s = q + q⁻¹`, is appended to an element of the stage on
-`n + 1` strands. -/
+/-- *The projection parameter of a geometric atomic model.* Let $`Q = q^2` and
+$`c \cdot [r + 1]_Q = 1`. The Ocneanu trace with parameter $`z = c \cdot q^{2 \cdot r + 1}`, which
+the atomic model on $`r + 1` positive letters with weights $`c \cdot Q^a` realizes
+({name (scope := "TauCeti.Algebra.TypeAHeckeAlgebra.AtomicModel.Basic")}`TauCeti.TypeAHeckeAlgebra.atomicTrace_geometric_eq`),
+multiplies by $`a_{r + 1}(Q)` when the eigenprojection $`s^{-1} \cdot (T n + q^{-1})`,
+$`s = q + q^{-1}`, is appended to an element of the stage on $`n + 1` strands. -/
 theorem ocneanuTrace_mul_eigenprojection_geometric (s : Kˣ) (hs : (s : K) = q + ↑q⁻¹) {r : ℕ}
     {c : K} (hc : c * ∑ a ∈ range (r + 1), ((q : K) ^ 2) ^ a = 1) {n : ℕ}
     {x : InfiniteTypeAHeckeAlgebra K q} (hx : x ∈ stage K q (n + 1)) :
@@ -89,10 +91,11 @@ theorem ocneanuTrace_mul_eigenprojection_geometric (s : Kˣ) (hs : (s : K) = q +
   exact (isMarkovTrace_ocneanuTrace _).map_mul_eigenprojection s hs
     (ocneanuTrace_param_geometric hQ hc) hx
 
-/-- **The Wenzl projection parameter of a geometric atomic model.** Let `Q = q ^ 2`, let
-`u = 1 + Q` be a unit, and `c * [r + 1]_Q = 1`. Appending Wenzl's projection
-`(1 + Q)⁻¹ • (Q - q • T n)` to an element of the stage on `n + 1` strands multiplies the Ocneanu
-trace with parameter `z = c * q ^ (2 * r + 1)` by `a_(-(r + 1))(Q) = 1 - a_(r + 1)(Q)`. -/
+/-- *The Wenzl projection parameter of a geometric atomic model.* Let $`Q = q^2`, let $`u = 1 + Q`
+be a unit, and $`c \cdot [r + 1]_Q = 1`. Appending Wenzl's projection
+$`(1 + Q)^{-1} \cdot (Q - q \cdot T n)` to an element of the stage on $`n + 1` strands multiplies
+the Ocneanu trace with parameter $`z = c \cdot q^{2 \cdot r + 1}` by
+$`a_{-(r + 1)}(Q) = 1 - a_{r + 1}(Q)`. -/
 theorem ocneanuTrace_mul_wenzlProjection_geometric (u : Kˣ) (hu : (u : K) = 1 + (q : K) ^ 2)
     {r : ℕ} {c : K} (hc : c * ∑ a ∈ range (r + 1), ((q : K) ^ 2) ^ a = 1) {n : ℕ}
     {x : InfiniteTypeAHeckeAlgebra K q} (hx : x ∈ stage K q (n + 1)) :
@@ -109,9 +112,9 @@ theorem ocneanuTrace_mul_wenzlProjection_geometric (u : Kˣ) (hu : (u : K) = 1 +
   rw [(isMarkovTrace_ocneanuTrace _).map_mul_wenzlProjection u hu
       (ocneanuTrace_param_geometric (hu ▸ u.ne_zero) hc) hx, hcomp]
 
-/-- The Markov parameter `z = -(c * q⁻¹)` of the geometric atomic model on `r + 1` negative
-letters, `c * [r + 1]_Q = 1` with `Q = q ^ 2`, is `q * η - q⁻¹ * (1 - η)` for the projection
-parameter `η = a_(-(r + 1))(Q)`. -/
+/-- The Markov parameter $`z = -(c \cdot q^{-1})` of the geometric atomic model on $`r + 1` negative
+letters, $`c \cdot [r + 1]_Q = 1` with $`Q = q^2`, is $`q \cdot \eta - q^{-1} \cdot (1 - \eta)` for
+the projection parameter $`\eta = a_{-(r + 1)}(Q)`. -/
 theorem ocneanuTrace_param_negGeometric (hQ : 1 + (q : K) ^ 2 ≠ 0) {r : ℕ} {c : K}
     (hc : c * ∑ a ∈ range (r + 1), ((q : K) ^ 2) ^ a = 1) :
     -(c * ↑q⁻¹) =
@@ -124,12 +127,12 @@ theorem ocneanuTrace_param_negGeometric (hQ : 1 + (q : K) ^ 2 ≠ 0) {r : ℕ} {
   field_simp
   linear_combination (-1 - (q : K) ^ 2) * hc
 
-/-- **The projection parameter of a negative geometric atomic model.** Let `Q = q ^ 2` and
-`c * [r + 1]_Q = 1`. The Ocneanu trace with parameter `z = -(c * q⁻¹)`, which the atomic model on
-`r + 1` negative letters with weights `c * Q ^ (r - a)` realizes
-(`TauCeti.TypeAHeckeAlgebra.atomicTrace_negGeometric_eq`), multiplies by `a_(-(r + 1))(Q)` when
-the eigenprojection `s⁻¹ • (T n + q⁻¹)`, `s = q + q⁻¹`, is appended to an element of the stage on
-`n + 1` strands. -/
+/-- *The projection parameter of a negative geometric atomic model.* Let $`Q = q^2` and
+$`c \cdot [r + 1]_Q = 1`. The Ocneanu trace with parameter $`z = -(c \cdot q^{-1})`, which the
+atomic model on $`r + 1` negative letters with weights $`c \cdot Q^{r - a}` realizes
+({name (scope := "TauCeti.Algebra.TypeAHeckeAlgebra.AtomicModel.Basic")}`TauCeti.TypeAHeckeAlgebra.atomicTrace_negGeometric_eq`),
+multiplies by $`a_{-(r + 1)}(Q)` when the eigenprojection $`s^{-1} \cdot (T n + q^{-1})`,
+$`s = q + q^{-1}`, is appended to an element of the stage on $`n + 1` strands. -/
 theorem ocneanuTrace_mul_eigenprojection_negGeometric (s : Kˣ) (hs : (s : K) = q + ↑q⁻¹)
     {r : ℕ} {c : K} (hc : c * ∑ a ∈ range (r + 1), ((q : K) ^ 2) ^ a = 1) {n : ℕ}
     {x : InfiniteTypeAHeckeAlgebra K q} (hx : x ∈ stage K q (n + 1)) :
@@ -141,10 +144,11 @@ theorem ocneanuTrace_mul_eigenprojection_negGeometric (s : Kˣ) (hs : (s : K) = 
   exact (isMarkovTrace_ocneanuTrace _).map_mul_eigenprojection s hs
     (ocneanuTrace_param_negGeometric hQ hc) hx
 
-/-- **The Wenzl projection parameter of a negative geometric atomic model.** Let `Q = q ^ 2`, let
-`u = 1 + Q` be a unit, and `c * [r + 1]_Q = 1`. Appending Wenzl's projection
-`(1 + Q)⁻¹ • (Q - q • T n)` to an element of the stage on `n + 1` strands multiplies the Ocneanu
-trace with parameter `z = -(c * q⁻¹)` by `a_(r + 1)(Q) = 1 - a_(-(r + 1))(Q)`. -/
+/-- *The Wenzl projection parameter of a negative geometric atomic model.* Let $`Q = q^2`, let
+$`u = 1 + Q` be a unit, and $`c \cdot [r + 1]_Q = 1`. Appending Wenzl's projection
+$`(1 + Q)^{-1} \cdot (Q - q \cdot T n)` to an element of the stage on $`n + 1` strands multiplies
+the Ocneanu trace with parameter $`z = -(c \cdot q^{-1})` by $`a_{r + 1}(Q) = 1 - a_{-(r + 1)}(Q)`.
+-/
 theorem ocneanuTrace_mul_wenzlProjection_negGeometric (u : Kˣ) (hu : (u : K) = 1 + (q : K) ^ 2)
     {r : ℕ} {c : K} (hc : c * ∑ a ∈ range (r + 1), ((q : K) ^ 2) ^ a = 1) {n : ℕ}
     {x : InfiniteTypeAHeckeAlgebra K q} (hx : x ∈ stage K q (n + 1)) :

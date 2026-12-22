@@ -9,21 +9,24 @@ public import TauCeti.Algebra.Ring.QPochhammer.Bailey
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic.Ring
 import TauCeti.Algebra.Ring.QPochhammer.Saalschutz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite Bailey transformation
 
 The finite two-parameter Bailey step preserves the graph of the Bailey transform.
-The two parameters and the denominator products are supplied as units. The base `q`
+The two parameters and the denominator products are supplied as units. The base $`q`
 can be zero. The step is a linear endomorphism, so steps with different parameter
 choices can be composed.
 
 ## Main results
 
-* `TauCeti.mem_baileyPair_baileyStepAlpha_baileyStepBeta`: the two explicit output sequences
-  satisfy the Bailey relation.
-* `TauCeti.baileyStep`: the bundled linear endomorphism.
-* `TauCeti.baileyStep_pow_fst_apply`: the first sequence after iterating a step.
+* {forward}`TauCeti.mem_baileyPair_baileyStepAlpha_baileyStepBeta`: the two explicit output
+  sequences satisfy the Bailey relation.
+* {forward}`TauCeti.baileyStep`: the bundled linear endomorphism.
+* {forward}`TauCeti.baileyStep_pow_fst_apply`: the first sequence after iterating a step.
 
 ## References
 
@@ -37,7 +40,7 @@ namespace TauCeti
 
 open Finset
 
-/-- The argument `aq/(ρ₁ρ₂)` of the finite Bailey transformation. -/
+/-- The argument $`aq/(\rho_1\rho_2)` of the finite Bailey transformation. -/
 def baileyStepRatio {M : Type*} [Monoid M] (a q : M) (ρ₁ ρ₂ : Mˣ) : M :=
   a * q * ↑((ρ₁ * ρ₂)⁻¹)
 
@@ -69,7 +72,8 @@ private theorem baileyStepRatio_comm {M : Type*} [CommMonoid M] {a q : M} (ρ₁
 
 variable {R : Type*} [CommRing R]
 
-/-- The extra denominator products for one finite Bailey step at the units `ρ₁` and `ρ₂`. -/
+/-- The extra denominator products for one finite Bailey step at the units {lean}`ρ₁` and
+{lean}`ρ₂`. -/
 structure BaileyStepUnits (a q : R) (ρ₁ ρ₂ : Rˣ) where
   /-- The product of the two new denominators at each length, as a unit. -/
   denom : ℕ → Rˣ
@@ -290,8 +294,8 @@ theorem baileyStep_snd {a q : R} {ρ₁ ρ₂ : Rˣ} (u : BaileyUnits a q)
     (baileyStep u v x).val.2 = baileyStepBeta u v x.val.2 :=
   (rfl)
 
-/-- After `k` applications of one finite Bailey step, each first-sequence coefficient is
-multiplied by the `k`th power of its one-step factor. -/
+/-- After {lean}`k` applications of one finite Bailey step, each first-sequence coefficient is
+multiplied by the {lean}`k`th power of its one-step factor. -/
 theorem baileyStep_pow_fst_apply {a q : R} {ρ₁ ρ₂ : Rˣ} (u : BaileyUnits a q)
     (v : BaileyStepUnits a q ρ₁ ρ₂) (x : baileyPair u) (k n : ℕ) :
     (((baileyStep u v) ^ k) x).val.1 n =

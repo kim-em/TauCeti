@@ -8,15 +8,19 @@ module
 public import Mathlib.Algebra.Ring.Associator
 public import Mathlib.LinearAlgebra.Span.Defs
 import Mathlib.GroupTheory.GroupAction.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linearity of the associator
 
-In a possibly nonassociative algebra `A` over a semiring `R`, the associator
-`associator a b c = (a * b) * c - a * (b * c)` is `R`-linear in each of its three arguments, and in
-a unital algebra it vanishes when one argument is `1`. By linearity it vanishes on the whole span
-of a set as soon as it vanishes on triples of elements of that set: to check that a submodule
-spanned by a set `s` is associative, it is enough to check the triples from `s`.
+In a possibly nonassociative algebra $`A` over a semiring $`R`, the associator
+$`\operatorname{associator}(a, b, c) = (a \cdot b) \cdot c - a \cdot (b \cdot c)` is $`R`-linear in
+each of its three arguments, and in a unital algebra it vanishes when one argument is $`1`. By
+linearity it vanishes on the whole span of a set as soon as it vanishes on triples of elements of
+that set: to check that a submodule spanned by a set $`s` is associative, it is enough to check the
+triples from $`s`.
 
 This is how associativity of a subalgebra spanned by a few explicit elements is proved, for
 instance in Artin's theorem that two elements of the octonions generate an associative
@@ -24,17 +28,18 @@ subalgebra.
 
 ## Main results
 
-* `TauCeti.associator_add_left`, `TauCeti.associator_neg_left`, `TauCeti.associator_smul_left`
-  and their `middle` and `right` versions: the associator is linear in each argument.
-* `TauCeti.associator_zero_left`, `TauCeti.associator_zero_middle` and
-  `TauCeti.associator_zero_right`: the associator vanishes as soon as one argument is `0`.
-* `TauCeti.associator_one_left`, `TauCeti.associator_one_middle` and
-  `TauCeti.associator_one_right`: in a unital ring the associator vanishes as soon as one argument
-  is `1`.
-* `TauCeti.associator_eq_zero_of_mem_span` and
-  `TauCeti.associator_eq_zero_of_mem_addSubgroupClosure`:
-  if the associator vanishes on triples from `s`, it vanishes on triples from
-  `Submodule.span R s` and `AddSubgroup.closure s`.
+* {forward}`TauCeti.associator_add_left`, {forward}`TauCeti.associator_neg_left`,
+  {forward}`TauCeti.associator_smul_left` and their middle and {tactic}`right` versions: the
+  associator is linear in each argument.
+* {forward}`TauCeti.associator_zero_left`, {forward}`TauCeti.associator_zero_middle` and
+  {forward}`TauCeti.associator_zero_right`: the associator vanishes as soon as one argument is $`0`.
+* {forward}`TauCeti.associator_one_left`, {forward}`TauCeti.associator_one_middle` and
+  {forward}`TauCeti.associator_one_right`: in a unital ring the associator vanishes as soon as one
+  argument is $`1`.
+* {forward}`TauCeti.associator_eq_zero_of_mem_span` and
+  {forward}`TauCeti.associator_eq_zero_of_mem_addSubgroupClosure`:
+  if the associator vanishes on triples from $`s`, it vanishes on triples from
+  {name}`Submodule.span` of $`s` over $`R` and {name}`AddSubgroup.closure` of $`s`.
 -/
 
 public section
@@ -62,17 +67,17 @@ theorem associator_add_right :
   simp only [associator_apply, mul_add]
   abel
 
-/-- The associator vanishes when its first argument is `0`. -/
+/-- The associator vanishes when its first argument is $`0`. -/
 @[simp]
 theorem associator_zero_left : associator 0 b c = 0 := by
   simp [associator_apply]
 
-/-- The associator vanishes when its second argument is `0`. -/
+/-- The associator vanishes when its second argument is $`0`. -/
 @[simp]
 theorem associator_zero_middle : associator a 0 c = 0 := by
   simp [associator_apply]
 
-/-- The associator vanishes when its third argument is `0`. -/
+/-- The associator vanishes when its third argument is $`0`. -/
 @[simp]
 theorem associator_zero_right : associator a b 0 = 0 := by
   simp [associator_apply]
@@ -101,17 +106,17 @@ section Unital
 
 variable {A : Type*} [NonAssocRing A] (a b : A)
 
-/-- The associator vanishes when its first argument is `1`. -/
+/-- The associator vanishes when its first argument is $`1`. -/
 @[simp]
 theorem associator_one_left : associator 1 a b = 0 := by
   simp [associator_apply]
 
-/-- The associator vanishes when its second argument is `1`. -/
+/-- The associator vanishes when its second argument is $`1`. -/
 @[simp]
 theorem associator_one_middle : associator a 1 b = 0 := by
   simp [associator_apply]
 
-/-- The associator vanishes when its third argument is `1`. -/
+/-- The associator vanishes when its third argument is $`1`. -/
 @[simp]
 theorem associator_one_right : associator a b 1 = 0 := by
   simp [associator_apply]
@@ -142,8 +147,8 @@ end Module
 variable {R A : Type*} [Semiring R] [NonUnitalNonAssocRing A] [Module R A]
   [IsScalarTower R A A] [SMulCommClass R A A] {s : Set A}
 
-/-- If the associator vanishes on triples of elements of a set `s`, then it vanishes on triples of
-elements of the span of `s`, the associator being linear in each argument. -/
+/-- If the associator vanishes on triples of elements of a set {lean}`s`, then it vanishes on
+triples of elements of the span of {lean}`s`, the associator being linear in each argument. -/
 theorem associator_eq_zero_of_mem_span (h : ∀ a ∈ s, ∀ b ∈ s, ∀ c ∈ s, associator a b c = 0)
     {a b c : A} (ha : a ∈ Submodule.span R s) (hb : b ∈ Submodule.span R s)
     (hc : c ∈ Submodule.span R s) : associator a b c = 0 := by
@@ -164,8 +169,8 @@ theorem associator_eq_zero_of_mem_span (h : ∀ a ∈ s, ∀ b ∈ s, ∀ c ∈ 
   | add a a' _ _ h₁ h₂ => rw [associator_add_left, h₁ hb hc, h₂ hb hc, add_zero]
   | smul r a _ h₁ => rw [associator_smul_left, h₁ hb hc, smul_zero]
 
-/-- If the associator vanishes on triples of elements of a set `s`, then it vanishes on triples of
-elements of the additive subgroup generated by `s`. -/
+/-- If the associator vanishes on triples of elements of a set {lean}`s`, then it vanishes on
+triples of elements of the additive subgroup generated by {lean}`s`. -/
 theorem associator_eq_zero_of_mem_addSubgroupClosure
     {A : Type*} [NonUnitalNonAssocRing A] {s : Set A}
     (h : ∀ a ∈ s, ∀ b ∈ s, ∀ c ∈ s, associator a b c = 0)

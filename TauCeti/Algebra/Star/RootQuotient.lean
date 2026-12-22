@@ -10,51 +10,66 @@ public import Mathlib.Algebra.Star.Unitary
 public import TauCeti.Algebra.Group.Hom.TwistedNorm.Basic
 import TauCeti.Algebra.Star.Aeval
 import Mathlib.Tactic.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root quotients of polynomials at an element of a star algebra
 
-Let `A` be a star algebra over a commutative semiring `R`, `x : A` and `z : R[X]`. An element
-`a : A` is a **root quotient** of `z` at `x` if `a * star (aeval x z) = aeval x z`. For a square
-matrix `x` over a commutative star ring, `star` is the conjugate transpose, and this is the
-relation `a * z(x)ᴴ = z(x)` of base change for definite unitary groups.
+Let $`A` be a star algebra over a commutative semiring $`R`, $`x : A` and $`z : R[X]`. An element
+$`a : A` is a *root quotient* of $`z` at $`x` if
+$`a \cdot \operatorname{star}(\operatorname{aeval}(x, z)) = \operatorname{aeval}(x, z)`. For a
+square matrix $`x` over a commutative star ring, {name}`star` is the conjugate transpose, and this
+is the relation $`a \cdot z(x)^{\mathsf{H}} = z(x)` of base change for definite unitary groups.
 
 ## Main results
 
-* `Polynomial.IsRootQuotient`: the relation `a * star (aeval x z) = aeval x z`, with
-  characterisation `Polynomial.isRootQuotient_iff`.
-* `Polynomial.isRootQuotient_one_one`: `1` is a root quotient of `1` at every `x`.
-* `Polynomial.IsRootQuotient.mul`: at a normal `x`, root quotients of `z` and `w` multiply to a
-  root quotient of `z * w`.
-* `Polynomial.IsRootQuotient.eq_of_isUnit`: if `aeval x z` is a unit, root quotients of `z` at `x`
-  are unique.
-* `Polynomial.IsRootQuotient.conj`, `Polynomial.IsRootQuotient.conj_unitary`, and
-  `Polynomial.IsRootQuotient.map`: root quotients are carried along conjugation by a unitary
-  (including along `SemiconjBy g ν ν'`) and along ring homomorphisms commuting with `star`.
-* `Polynomial.IsRootQuotient.map_eq_aeval_map`: localizing a root quotient at a place where
-  `ev (star (aeval x z)) = 1` recovers `ev a = aeval (ev x) (z.map φ)`.
-* `Polynomial.IsRootQuotient.of_one_side_eval` and
-  `Polynomial.IsRootQuotient.one_add_mul_sub_one_of_one_side_eval`: verifying `IsRootQuotient`
-  from one-sided componentwise evaluations (including the `1 + e * (γ - 1)` cut supported on
-  `{i | i ∈ T ∨ conj i ∈ T}`).
-* `Polynomial.existsUnique_isRootQuotient`: if `x` is normal and `aeval x z` is a unit, `z` has
-  exactly one unitary root quotient at `x`.
-* `Polynomial.IsRootQuotient.twistedNorm_eq_mul`: let `τ` be a ring endomorphism of `A` commuting
-  with `star` and acting on scalars by `σ`. If `a` is a root quotient of `z` at a unitary `γ`, `γ`
-  is a root quotient at `γ` of the twisted norm of `z` under `σ`, `aeval γ z` is a unit and
-  `γ * c = c * τ γ` for a unitary `c`, then `N_τ(c) = γ * N_τ(a⁻¹ * c)`.
+* {forward}`Polynomial.IsRootQuotient`: the relation
+  $`a \cdot \operatorname{star}(\operatorname{aeval}(x, z)) = \operatorname{aeval}(x, z)`, with
+  characterisation {forward}`Polynomial.isRootQuotient_iff`.
+* {forward}`Polynomial.isRootQuotient_one_one`: $`1` is a root quotient of $`1` at every $`x`.
+* {forward}`Polynomial.IsRootQuotient.mul`: at a normal $`x`, root quotients of $`z` and $`w`
+  multiply to a root quotient of $`z \cdot w`.
+* {forward}`Polynomial.IsRootQuotient.eq_of_isUnit`: if $`\operatorname{aeval}(x, z)` is a unit,
+  root quotients of $`z` at $`x` are unique.
+* {forward}`Polynomial.IsRootQuotient.conj`, {forward}`Polynomial.IsRootQuotient.conj_unitary`, and
+  {forward}`Polynomial.IsRootQuotient.map`: root quotients are carried along conjugation by a
+  unitary (including along $`\operatorname{SemiconjBy}(g, \nu, \nu')`) and along ring homomorphisms
+  commuting with {name}`star`.
+* {forward}`Polynomial.IsRootQuotient.map_eq_aeval_map`: localizing a root quotient at a place where
+  $`\operatorname{ev}(\operatorname{star}(\operatorname{aeval}(x, z))) = 1` recovers
+  $`\operatorname{ev}(a) = \operatorname{aeval}(\operatorname{ev}(x), \operatorname{map}(\varphi, z))`.
+* {forward}`Polynomial.IsRootQuotient.of_one_side_eval` and
+  {forward}`Polynomial.IsRootQuotient.one_add_mul_sub_one_of_one_side_eval`: verifying
+  {forward (full := Polynomial.IsRootQuotient)}`IsRootQuotient` from one-sided componentwise
+  evaluations (including the $`1 + e \cdot (\gamma - 1)` cut supported on
+  $`\{i \mid i \in T \lor \operatorname{conj}(i) \in T\}`).
+* {forward}`Polynomial.existsUnique_isRootQuotient`: if $`x` is normal and
+  $`\operatorname{aeval}(x, z)` is a unit, $`z` has exactly one unitary root quotient at $`x`.
+* {forward}`Polynomial.IsRootQuotient.twistedNorm_eq_mul`: let $`\tau` be a ring endomorphism of
+  $`A` commuting with {name}`star` and acting on scalars by $`\sigma`. If $`a` is a root quotient of
+  $`z` at a unitary $`\gamma`, $`\gamma` is a root quotient at $`\gamma` of the twisted norm of $`z`
+  under $`\sigma`, $`\operatorname{aeval}(\gamma, z)` is a unit and
+  $`\gamma \cdot c = c \cdot \tau(\gamma)` for a unitary $`c`, then
+  $`N_{\tau}(c) = \gamma \cdot N_{\tau}(a^{-1} \cdot c)`.
 
 ## Provenance
 
-The statements follow `New.IsRootQuotient`, `New.U.existsUnique_isRootQuotient`,
-`New.IsRootQuotient.mul`, `New.IsRootQuotient.twistedNorm_eq_mul`, and
-`New.IsStep.isNormRoot_of_one_side` (in `src/Lib/GaloisRep/BaseChange/StepMatchingPairs.lean`,
-commit `72fead102f663d5c7a407964a13dc0cf9d977207`) of `grh-lean`
-(<https://github.com/lsernau/grh-lean>, Apache 2.0, Copyright 2026 Anthropic, PBC), stated there for
-unitary matrices over a commutative star ring; here they are stated for a star algebra. The proof
-of `twistedNorm_eq_mul` follows the grh-lean proof: by induction on the length, the quotient of the
-two twisted norms of `c` and `a⁻¹ * c` is a root quotient of the twisted norm of `z`, and root
-quotients at an element with unit value are unique.
+The statements follow the source's New.IsRootQuotient, New.U.existsUnique_isRootQuotient,
+New.IsRootQuotient.mul, New.IsRootQuotient.twistedNorm_eq_mul, and
+New.IsStep.isNormRoot_of_one_side (in
+[src/Lib/GaloisRep/BaseChange/StepMatchingPairs.lean][StepMatchingPairs], commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1]) of grh-lean
+({url}`https://github.com/lsernau/grh-lean`, Apache 2.0, Copyright 2026 Anthropic, PBC), stated
+there for unitary matrices over a commutative star ring; here they are stated for a star algebra.
+The proof of {forward (full := Polynomial.IsRootQuotient.twistedNorm_eq_mul)}`twistedNorm_eq_mul`
+follows the grh-lean proof: by induction on the length, the quotient of the two twisted norms of
+$`c` and $`a^{-1} \cdot c` is a root quotient of the twisted norm of $`z`, and root quotients at an
+element with unit value are unique.
+
+[StepMatchingPairs]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/BaseChange/StepMatchingPairs.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -65,17 +80,18 @@ namespace Polynomial
 
 variable {R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A] [StarRing A]
 
-/-- An element `a` is a **root quotient** of the polynomial `z` at `x` if
-`a * star (aeval x z) = aeval x z`. -/
+/-- An element {lean}`a` is a *root quotient* of the polynomial {lean}`z` at {lean}`x` if
+{lean}`a * star (aeval x z) = aeval x z`. -/
 def IsRootQuotient (z : R[X]) (x a : A) : Prop :=
   a * star (aeval x z) = aeval x z
 
-/-- `a` is a root quotient of `z` at `x` if and only if `a * star (aeval x z) = aeval x z`. -/
+/-- {lean}`a` is a root quotient of {lean}`z` at {lean}`x` if and only if
+{lean}`a * star (aeval x z) = aeval x z`. -/
 theorem isRootQuotient_iff {z : R[X]} {x a : A} :
     IsRootQuotient z x a ↔ a * star (aeval x z) = aeval x z :=
   Iff.rfl
 
-/-- `1` is a root quotient of the constant polynomial `1` at every `x`. -/
+/-- $`1` is a root quotient of the constant polynomial $`1` at every {lean}`x`. -/
 @[simp] theorem isRootQuotient_one_one (x : A) : IsRootQuotient (1 : R[X]) x 1 := by
   simp [isRootQuotient_iff]
 
@@ -83,23 +99,23 @@ namespace IsRootQuotient
 
 variable {x a b : A} {z w : R[X]}
 
-/-- At a normal element, root quotients multiply: if `a` is a root quotient of `z` and `b` one of
-`w`, then `a * b` is a root quotient of `z * w`. -/
+/-- At a normal element, root quotients multiply: if {lean}`a` is a root quotient of {lean}`z` and
+{lean}`b` one of {lean}`w`, then $`a \cdot b` is a root quotient of $`z \cdot w`. -/
 theorem mul [IsStarNormal x] (ha : IsRootQuotient z x a) (hb : IsRootQuotient w x b) :
     IsRootQuotient (z * w) x (a * b) := by
   rw [isRootQuotient_iff] at *
   rw [map_mul, star_mul, ← mul_assoc, mul_assoc a, hb, mul_assoc,
     ← (commute_star_aeval_aeval x z w).eq, ← mul_assoc, ha]
 
-/-- If `aeval x z` is a unit, `z` has at most one root quotient at `x`. -/
+/-- If {lean}`aeval x z` is a unit, {lean}`z` has at most one root quotient at {lean}`x`. -/
 theorem eq_of_isUnit (hz : IsUnit (aeval x z)) (ha : IsRootQuotient z x a)
     (hb : IsRootQuotient z x b) : a = b :=
   hz.star.mul_left_inj.mp (ha.trans hb.symm)
 
 end IsRootQuotient
 
-/-- If `x` is normal and `aeval x z` is a unit, then `z` has exactly one unitary root quotient
-at `x`. -/
+/-- If {lean}`x` is normal and {lean}`aeval x z` is a unit, then {lean}`z` has exactly one unitary
+root quotient at {lean}`x`. -/
 theorem existsUnique_isRootQuotient {x : A} [IsStarNormal x] {z : R[X]}
     (hz : IsUnit (aeval x z)) : ∃! a : unitary A, IsRootQuotient z x (a : A) := by
   obtain ⟨u, hu⟩ := hz
@@ -116,8 +132,8 @@ namespace IsRootQuotient
 
 variable {x y a : A} {z : R[X]}
 
-/-- Conjugation by a unitary `c` with `x * c = c * y` carries root quotients of `z` at `y` to root
-quotients of `z` at `x`. -/
+/-- Conjugation by a unitary {lean}`c` with $`x \cdot c = c \cdot y` carries root quotients of
+{lean}`z` at {lean}`y` to root quotients of {lean}`z` at {lean}`x`. -/
 theorem conj {c : unitary A} (hc : x * c = c * y) (ha : IsRootQuotient z y a) :
     IsRootQuotient z x (c * a * star (c : A)) := by
   rw [isRootQuotient_iff] at *
@@ -125,7 +141,7 @@ theorem conj {c : unitary A} (hc : x * c = c * y) (ha : IsRootQuotient z y a) :
   simp only [star_mul, star_star, ← mul_assoc]
   rw [mul_assoc (_ * a), Unitary.coe_star_mul_self, mul_one, mul_assoc _ a, ha]
 
-/-- Unitary conjugation transports a unitary root quotient along `SemiconjBy g ν ν'`. -/
+/-- Unitary conjugation transports a unitary root quotient along {lean}`SemiconjBy g ν ν'`. -/
 theorem conj_unitary {g ν ν' a : unitary A} (hg : SemiconjBy g ν ν')
     (ha : IsRootQuotient z (ν : A) a) :
     IsRootQuotient z (ν' : A) ((g * a * g⁻¹ : unitary A) : A) := by
@@ -135,8 +151,9 @@ theorem conj_unitary {g ν ν' a : unitary A} (hg : SemiconjBy g ν ν')
 
 variable {T B : Type*} [CommSemiring T] [Semiring B] [Algebra T B] [StarRing B]
 
-/-- Let `τ : A →+* B` commute with `star` and act on scalars through `φ : R →+* T`. Then `τ`
-carries root quotients of `z` at `x` to root quotients of `z.map φ` at `τ x`. -/
+/-- Let {lean}`τ : A →+* B` commute with {name}`star` and act on scalars through
+{lean}`φ : R →+* T`. Then {lean}`τ` carries root quotients of {lean}`z` at {lean}`x` to root
+quotients of {lean}`z.map φ` at {lean}`τ x`. -/
 theorem map {φ : R →+* T} {τ : A →+* B} (hτ : (algebraMap T B).comp φ = τ.comp (algebraMap R A))
     (hτ_star : ∀ y, τ (star y) = star (τ y)) (ha : IsRootQuotient z x a) :
     IsRootQuotient (z.map φ) (τ x) (τ a) := by
@@ -147,8 +164,9 @@ end IsRootQuotient
 
 namespace IsRootQuotient
 
-/-- If `a` is a root quotient of `z` at `x` and `ev : A →+* B` maps `star (aeval x z)` to `1`,
-then `ev a = aeval (ev x) (z.map φ)` along any compatible scalar map `φ : R →+* T`. -/
+/-- If {lean}`a` is a root quotient of {lean}`z` at {lean}`x` and {lean}`ev : A →+* B` maps
+{lean}`star (aeval x z)` to $`1`, then {lean}`ev a = aeval (ev x) (z.map φ)` along any compatible
+scalar map {lean}`φ : R →+* T`. -/
 theorem map_eq_aeval_map {T B : Type*} [CommSemiring T] [Semiring B] [Algebra T B]
     {φ : R →+* T} {ev : A →+* B} (hφ : (algebraMap T B).comp φ = ev.comp (algebraMap R A))
     {z : R[X]} {x a : A} (ha : IsRootQuotient z x a) (hstar : ev (star (aeval x z)) = 1) :
@@ -157,11 +175,14 @@ theorem map_eq_aeval_map {T B : Type*} [CommSemiring T] [Semiring B] [Algebra T 
   rw [map_mul, hstar, mul_one, map_aeval_eq_aeval_map hφ] at h
   exact h
 
-/-- **Componentwise one-sided root-quotient verification.** Suppose `ev : ∀ i, A →+* B i` is
-jointly injective and `T` is disjoint from `conj ⁻¹' T` (`∀ i ∈ T, conj i ∉ T`). If `ev i a`
-agrees with `ev i (aeval x z)` on `T`, is a left inverse of `ev i (star (aeval x z))` when
-`conj i ∈ T`, and equals `1` elsewhere, while `aeval x z` evaluates to `1` off `T` and
-`star (aeval x z)` evaluates to `1` when `conj i ∉ T`, then `a` is a root quotient of `z` at `x`. -/
+/-- *Componentwise one-sided root-quotient verification.* Suppose {lean}`ev : ∀ i, A →+* B i` is
+jointly injective and {lean}`T` is disjoint from {lean}`conj ⁻¹' T` ({lean}`∀ i ∈ T, conj i ∉ T`).
+If $`\operatorname{ev}(i, a)` agrees with $`\operatorname{ev}(i, \operatorname{aeval}(x, z))` on
+{lean}`T`, is a left inverse of
+$`\operatorname{ev}(i, \operatorname{star}(\operatorname{aeval}(x, z)))` when
+$`\operatorname{conj}(i) \in T`, and equals $`1` elsewhere, while {lean}`aeval x z` evaluates to
+$`1` off {lean}`T` and {lean}`star (aeval x z)` evaluates to $`1` when
+$`\operatorname{conj}(i) \notin T`, then {lean}`a` is a root quotient of {lean}`z` at {lean}`x`. -/
 theorem of_one_side_eval {ι : Type*} {B : ι → Type*} [∀ i, Semiring (B i)] (ev : ∀ i, A →+* B i)
     (hext : ∀ u v : A, (∀ i, ev i u = ev i v) → u = v) {T : Set ι} {conj : ι → ι}
     (hT : ∀ i ∈ T, conj i ∉ T) {z : R[X]} {x a : A}
@@ -180,11 +201,12 @@ theorem of_one_side_eval {ι : Type*} {B : ι → Type*} [∀ i, Semiring (B i)]
     · rw [ha_conj i hci, hz_off i hi]
     · rw [ha_off i hi hci, hstar_off i hci, hz_off i hi, mul_one]
 
-/-- **One-sided root-quotient cut (`z = X` on `T`).** For a unitary `γ` and an element `e`
-evaluating to `1` on `{i | i ∈ T ∨ conj i ∈ T}` (`T ∪ conj ⁻¹' T`) and `0` elsewhere, if
-`aeval γ z` evaluates to `γ` on `T` and `1` off `T`, while `star (aeval γ z)` evaluates to
-`star γ` when `conj i ∈ T` and `1` otherwise, then `1 + e * (γ - 1)` is a root quotient of `z` at
-`γ`. -/
+/-- *One-sided root-quotient cut ($`z = X` on {lean}`T`).* For a unitary {lean}`γ` and an element
+{lean}`e` evaluating to $`1` on {lean}`{i | i ∈ T ∨ conj i ∈ T}` ({lean}`T ∪ conj ⁻¹' T`) and $`0`
+elsewhere, if $`\operatorname{aeval}(\gamma, z)` evaluates to {lean}`γ` on {lean}`T` and $`1` off
+{lean}`T`, while {lean}`star (aeval (γ : A) z)` evaluates to {lean}`star γ` when
+$`\operatorname{conj}(i) \in T` and $`1` otherwise, then $`1 + e \cdot (\gamma - 1)` is a root
+quotient of {lean}`z` at {lean}`γ`. -/
 theorem one_add_mul_sub_one_of_one_side_eval {A : Type*} [Ring A] [Algebra R A] [StarRing A]
     {ι : Type*} {B : ι → Type*} [∀ i, Ring (B i)] (ev : ∀ i, A →+* B i)
     (hext : ∀ u v : A, (∀ i, ev i u = ev i v) → u = v) {T : Set ι} {conj : ι → ι}
@@ -214,11 +236,12 @@ variable {σ : R →+* R} {τ : A →+* A} (hτ : (algebraMap R A).comp σ = τ.
   (hτ_star : ∀ y, τ (star y) = star (τ y))
 
 include hτ in
-/-- Let `τ` be a ring endomorphism of `A` commuting with `star` and acting on scalars through
-`σ`, and `N_q` the twisted norms of length `q` under `σ` and under `τ`. Let `a`, `γ`, `c` be
-unitary, with `a` a root quotient of `z` at `γ`, `aeval γ z` a unit and `γ * c = c * τ γ`. Then
-`aeval γ (N_q(z))` is a unit and `N_q(c) * N_q(a⁻¹ * c)⁻¹` is a root quotient of `N_q(z)` at
-`γ`. -/
+/-- Let {lean}`τ` be a ring endomorphism of {lean}`A` commuting with {name}`star` and acting on
+scalars through {lean}`σ`, and $`N_q` the twisted norms of length {lean}`q` under {lean}`σ` and
+under {lean}`τ`. Let {lean}`a`, {lean}`γ`, {lean}`c` be unitary, with {lean}`a` a root quotient of
+{lean}`z` at {lean}`γ`, $`\operatorname{aeval}(\gamma, z)` a unit and {lean}`γ * c = c * τ γ`. Then
+$`\operatorname{aeval}(\gamma, N_q(z))` is a unit and $`N_q(c) \cdot N_q(a^{-1} \cdot c)^{-1}` is a
+root quotient of $`N_q(z)` at {lean}`γ`. -/
 theorem IsRootQuotient.isUnit_and_isRootQuotient_twistedNorm {z : R[X]} {γ a c : unitary A}
     (hc : (γ : A) * c = c * τ γ) (ha : IsRootQuotient z (γ : A) a) (hz : IsUnit (aeval (γ : A) z))
     (q : ℕ) :
@@ -253,10 +276,12 @@ theorem IsRootQuotient.isUnit_and_isRootQuotient_twistedNorm {z : R[X]} {γ a c 
     exact h
 
 include hτ in
-/-- Let `τ` be a ring endomorphism of `A` commuting with `star` and acting on scalars through
-`σ`, and `N` the twisted norms of length `p` under `σ` and under `τ`. Let `a`, `γ`, `c` be unitary,
-with `a` a root quotient of `z` at `γ`, `γ` a root quotient of `N(z)` at `γ`, `aeval γ z` a unit
-and `γ * c = c * τ γ`. Then `N(c) = γ * N(a⁻¹ * c)`. -/
+/-- Let {lean}`τ` be a ring endomorphism of {lean}`A` commuting with {name}`star` and acting on
+scalars through {lean}`σ`, and $`N` the twisted norms of length {lean}`p` under {lean}`σ` and under
+{lean}`τ`. Let {lean}`a`, {lean}`γ`, {lean}`c` be unitary, with {lean}`a` a root quotient of
+{lean}`z` at {lean}`γ`, {lean}`γ` a root quotient of $`N(z)` at {lean}`γ`,
+$`\operatorname{aeval}(\gamma, z)` a unit and {lean}`γ * c = c * τ γ`. Then
+$`N(c) = \gamma \cdot N(a^{-1} \cdot c)`. -/
 theorem IsRootQuotient.twistedNorm_eq_mul {p : ℕ} {z : R[X]} {γ a c : unitary A}
     (hγ : IsRootQuotient (MonoidHom.twistedNorm (mapRingHom σ : R[X] →* R[X]) p z) (γ : A) γ)
     (hc : (γ : A) * c = c * τ γ) (ha : IsRootQuotient z (γ : A) a)

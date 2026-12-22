@@ -7,28 +7,33 @@ module
 
 public import Mathlib.Algebra.Quaternion
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic facts about the Hamilton quaternions
 
-This file collects elementary facts about the Hamilton quaternions `ℍ[R]`, and more generally the
-quaternion algebras `ℍ[R,c₁,c₂,c₃]`, over a commutative ring `R` that depend on nothing beyond
-Mathlib's `Mathlib.Algebra.Quaternion`.
+This file collects elementary facts about the Hamilton quaternions $`\mathbb{H}[R]`, and more
+generally the quaternion algebras $`\mathbb{H}[R,c_1,c_2,c_3]`, over a commutative ring $`R` that
+depend on nothing beyond Mathlib's {module}`Mathlib.Algebra.Quaternion`.
 
 ## Main results
 
-* `QuaternionAlgebra.instStarModule`: scalars from a ring with trivial star commute with the
-  quaternion conjugation, so for example `ℍ` is a real star module.
-* `Quaternion.isLeftRegular_two`: if `ℍ[R]` has no zero divisors then `2` is left regular in `R`,
-  because the quaternion `r + r i` squares to `2 r² i`.
-* `Quaternion.normSq_mk_div`: the norm of `(a + b i + c j + d k) / e` is
-  `(a² + b² + c² + d²) / e²`.
-* `Quaternion.normSq_mk_div_two`: the norm of `(a + b i + c j + d k) / 2` is
-  `(a² + b² + c² + d²) / 4`, as used for quaternions with half-integer coordinates.
-* `Quaternion.re_mul_star_pos`: over an ordered ring, `(a * star a).re > 0` for a nonzero
-  quaternion `a`.
-* `Quaternion.exists_star_mul_mul_eq_neg_smul_of_star_eq_neg`: over an ordered field, every pure
-  quaternion `a` is carried to a negative multiple of itself by a congruence `a ↦ star γ * a * γ`.
+* {forward}`QuaternionAlgebra.instStarModule`: scalars from a ring with trivial star commute with
+  the quaternion conjugation, so for example $`\mathbb{H}` is a real star module.
+* {forward}`Quaternion.isLeftRegular_two`: if $`\mathbb{H}[R]` has no zero divisors then $`2` is
+  left regular in $`R`, because the quaternion $`r + r i` squares to $`2 r^2 i`.
+* {forward}`Quaternion.normSq_mk_div`: the norm of $`(a + b i + c j + d k) / e` is
+  $`(a^2 + b^2 + c^2 + d^2) / e^2`.
+* {forward}`Quaternion.normSq_mk_div_two`: the norm of $`(a + b i + c j + d k) / 2` is
+  $`(a^2 + b^2 + c^2 + d^2) / 4`, as used for quaternions with half-integer coordinates.
+* {forward}`Quaternion.re_mul_star_pos`: over an ordered ring,
+  {forward_lean (ns := Quaternion)}`∀ {K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (a : ℍ[K]), (a * star a).re > 0`
+  for a nonzero quaternion $`a`.
+* {forward}`Quaternion.exists_star_mul_mul_eq_neg_smul_of_star_eq_neg`: over an ordered field, every
+  pure quaternion $`a` is carried to a negative multiple of itself by a congruence
+  $`a \mapsto \operatorname{star}(\gamma) \cdot a \cdot \gamma`.
 -/
 
 public section
@@ -49,8 +54,8 @@ namespace Quaternion
 
 variable {R : Type*} [CommRing R]
 
-/-- If `ℍ[R]` has no zero divisors then `2` is left regular in `R`: for `2 * r = 0` the quaternion
-`r + r i` squares to `2 r² i = 0`. -/
+/-- If $`\mathbb{H}[R]` has no zero divisors then $`2` is left regular in {lean}`R`: for
+$`2 \cdot r = 0` the quaternion $`r + r i` squares to $`2 r^2 i = 0`. -/
 theorem isLeftRegular_two [NoZeroDivisors ℍ[R]] : IsLeftRegular (2 : R) := by
   intro a b (h : 2 * a = 2 * b)
   have hsq : (⟨a - b, a - b, 0, 0⟩ : ℍ[R]) * ⟨a - b, a - b, 0, 0⟩ = 0 := by
@@ -60,28 +65,30 @@ theorem isLeftRegular_two [NoZeroDivisors ℍ[R]] : IsLeftRegular (2 : R) := by
     all_goals ring
   exact sub_eq_zero.mp (congrArg QuaternionAlgebra.re (mul_self_eq_zero.mp hsq))
 
-/-- The norm of the quaternion `(a + b i + c j + d k) / e` is `(a² + b² + c² + d²) / e²`. -/
+/-- The norm of the quaternion $`(a + b i + c j + d k) / e` is $`(a^2 + b^2 + c^2 + d^2) / e^2`. -/
 theorem normSq_mk_div {K : Type*} [Field K] (a b c d e : K) :
     normSq (⟨a / e, b / e, c / e, d / e⟩ : ℍ[K]) = (a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2) / e ^ 2 := by
   simp only [normSq_def', div_pow, add_div]
 
-/-- The norm of the quaternion `(a + b i + c j + d k) / 2` is `(a² + b² + c² + d²) / 4`. -/
+/-- The norm of the quaternion $`(a + b i + c j + d k) / 2` is $`(a^2 + b^2 + c^2 + d^2) / 4`. -/
 theorem normSq_mk_div_two {K : Type*} [Field K] (a b c d : K) :
     normSq (⟨a / 2, b / 2, c / 2, d / 2⟩ : ℍ[K]) = (a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2) / 4 := by
   rw [normSq_mk_div]
   norm_num
 
-/-- Over an ordered ring, the real part of `a * star a`, the norm of `a`, is positive for a
-nonzero quaternion `a`. -/
+/-- Over an ordered ring, the real part of {lean}`a * star a`, the norm of {lean}`a`, is positive
+for a nonzero quaternion {lean}`a`. -/
 theorem re_mul_star_pos [LinearOrder R] [IsStrictOrderedRing R] {a : ℍ[R]} (ha : a ≠ 0) :
     0 < (a * star a).re := by
   rw [self_mul_star, re_coe]
   exact normSq_nonneg.lt_of_ne' (normSq_ne_zero.mpr ha)
 
-/-- Over an ordered field, every pure quaternion `a` (that is, `star a = -a`) is carried to a
-negative multiple of itself by a congruence `a ↦ star γ * a * γ`: for `a = b i + c j + d k` take
-`γ = -c i + b j`, orthogonal to `a`, which gives `star γ * a * γ = -((b² + c²) • a)`, or `γ = i`
-when `b = c = 0`. -/
+/-- Over an ordered field, every pure quaternion {lean}`a` (that is, {lean}`star a = -a`) is carried
+to a negative multiple of itself by a congruence
+$`a \mapsto \operatorname{star}(\gamma) \cdot a \cdot \gamma`: for $`a = b i + c j + d k` take
+$`\gamma = -c i + b j`, orthogonal to {lean}`a`, which gives
+$`\operatorname{star}(\gamma) \cdot a \cdot \gamma = -((b^2 + c^2) \cdot a)`, or $`\gamma = i` when
+$`b = c = 0`. -/
 theorem exists_star_mul_mul_eq_neg_smul_of_star_eq_neg {K : Type*} [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] (a : ℍ[K]) (ha : star a = -a) :
     ∃ γ : ℍ[K], γ ≠ 0 ∧ ∃ s : K, 0 < s ∧ star γ * a * γ = -(s • a) := by

@@ -7,32 +7,39 @@ module
 
 public import Mathlib.Algebra.QuadraticAlgebra.Basic
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hilbert 90 for quadratic fields
 
-Let `L = QuadraticAlgebra K a b` be a quadratic field over a field `K`, with conjugation
-`σ = star`. Every element `γ` of norm one has the form `σ(δ) / δ` for a unit `δ` of `L`
-(`QuadraticAlgebra.exists_star_eq_mul_of_norm_eq_one`): this is Hilbert's theorem 90 for the
-cyclic extension `L/K`.
+Let {forward_lean}`L = QuadraticAlgebra K a b` be a quadratic field over a field $`K`, with
+conjugation $`\sigma` = {name (full := Star.star)}`star`. Every element $`\gamma` of norm one has
+the form $`\sigma(\delta) / \delta` for a unit $`\delta` of $`L`
+({forward}`QuadraticAlgebra.exists_star_eq_mul_of_norm_eq_one`): this is Hilbert's theorem 90 for
+the cyclic extension $`L/K`.
 
-The proof is direct. The unit `δ = 1 + σ(γ)` works, because `γ σ(γ) = N(γ) = 1`, unless
-`γ = -1`. For `γ = -1` the element `δ = ω - σ(ω)` works, because `σ` exchanges `ω` and `σ(ω)`,
-unless it vanishes; and it vanishes only when `2 = 0`, where `γ = -1 = 1` and `δ = 1` works.
-Mathlib's general form for cyclic Galois extensions is
-`groupCohomology.exists_div_of_norm_eq_one`, stated for a generator of the Galois group and for
-`Algebra.norm`. The statement here is in terms of the conjugation and norm of the quadratic algebra
-itself and needs no Galois structure, so it also covers the purely inseparable quadratic fields of
-characteristic two, where the conjugation is the identity.
+The proof is direct. The unit $`\delta = 1 + \sigma(\gamma)` works, because
+$`\gamma \sigma(\gamma) = N(\gamma) = 1`, unless $`\gamma = -1`. For $`\gamma = -1` the element
+$`\delta = \omega - \sigma(\omega)` works, because $`\sigma` exchanges $`\omega` and
+$`\sigma(\omega)`, unless it vanishes; and it vanishes only when $`2 = 0`, where $`\gamma = -1 = 1`
+and $`\delta = 1` works. Mathlib's general form for cyclic Galois extensions is
+{name (scope := "Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90")}`groupCohomology.exists_div_of_norm_eq_one`,
+stated for a generator of the Galois group and for
+{name (scope := "Mathlib.RingTheory.Norm.Defs")}`Algebra.norm`. The statement here is in terms of
+the conjugation and norm of the quadratic algebra itself and needs no Galois structure, so it also
+covers the purely inseparable quadratic fields of characteristic two, where the conjugation is the
+identity.
 
 ## Main results
 
-* `QuadraticAlgebra.exists_star_eq_mul_of_norm_eq_one`: an element `γ` of norm one satisfies
-  `σ(δ) = γ δ` for some unit `δ`.
+* {forward}`QuadraticAlgebra.exists_star_eq_mul_of_norm_eq_one`: an element $`\gamma` of norm one
+  satisfies $`\sigma(\delta) = \gamma \delta` for some unit $`\delta`.
 
 ## References
 
-* S. Lang, *Algebra*, Graduate Texts in Mathematics 211, Springer (2002), Chapter VI, Theorem 6.1.
+* S. Lang, _Algebra_, Graduate Texts in Mathematics 211, Springer (2002), Chapter VI, Theorem 6.1.
 -/
 
 public section
@@ -43,8 +50,9 @@ namespace QuadraticAlgebra
 
 variable {K : Type*} [Field K] {a b : K} [Fact (∀ r : K, r ^ 2 ≠ a + b * r)]
 
-/-- **Hilbert 90 for a quadratic field.** If `γ ∈ K(ω)` has norm one, then `σ(δ) = γ δ` for some
-unit `δ`, where `σ` is the conjugation: `γ = σ(δ) / δ`. -/
+/-- *Hilbert 90 for a quadratic field.* If $`\gamma \in K(\omega)` has norm one, then
+$`\sigma(\delta) = \gamma \delta` for some unit $`\delta`, where $`\sigma` is the conjugation:
+$`\gamma = \sigma(\delta) / \delta`. -/
 theorem exists_star_eq_mul_of_norm_eq_one {γ : QuadraticAlgebra K a b} (hγ : norm γ = 1) :
     ∃ δ : (QuadraticAlgebra K a b)ˣ, star (δ : QuadraticAlgebra K a b) = γ * δ := by
   by_cases h : 1 + star γ = 0

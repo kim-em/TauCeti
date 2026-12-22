@@ -9,24 +9,26 @@ public import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Ring.Opposite
 import Mathlib.Data.Fintype.BigOperators
 
+set_option doc.verso true
+
 /-!
 # Vanishing products for three indexed arms
 
-In an associative non-unital semiring, suppose each `u a * d a * u a` vanishes and the sum of the
-products `u a * d a` vanishes. When there are at most three indices, every length-five
-product through three such arms vanishes. The opposite-ring version gives the reversed product
-under the corresponding assumption that each `d a * u a * d a` vanishes.
+In an associative non-unital semiring, suppose each $`u(a) \cdot d(a) \cdot u(a)` vanishes and the
+sum of the products $`u(a) \cdot d(a)` vanishes. When there are at most three indices, every
+length-five product through three such arms vanishes. The opposite-ring version gives the reversed
+product under the corresponding assumption that each $`d(a) \cdot u(a) \cdot d(a)` vanishes.
 -/
 
 public section
 
 namespace TauCeti
 
-/-! ### A vanishing identity for three arms -/
+/-! ## A vanishing identity for three arms -/
 
-/-- In a non-unital semiring, let `u a` and `d a` be indexed by a type with at most three
-elements, with `u a * d a * u a = 0` for every `a` and `∑ a, u a * d a = 0`. Then every product
-`(u a * d a) * (u b * d b) * u c` vanishes. -/
+/-- In a non-unital semiring, let {lean}`u a` and {lean}`d a` be indexed by a type with at most
+three elements, with {lean}`u a * d a * u a = 0` for every {lean}`a` and {lean}`∑ a, u a * d a = 0`.
+Then every product {lean}`(u a * d a) * (u b * d b) * u c` vanishes. -/
 theorem mul_mul_eq_zero_of_card_le_three {A L : Type*} [NonUnitalSemiring A] [Fintype L]
     (hL : Fintype.card L ≤ 3) (u d : L → A) (hudu : ∀ a, u a * d a * u a = 0)
     (hsum : ∑ a, u a * d a = 0) (a b c : L) :
@@ -56,9 +58,9 @@ theorem mul_mul_eq_zero_of_card_le_three {A L : Type*} [NonUnitalSemiring A] [Fi
     grind
   exact hdist a b hab hac hbc
 
-/-- The dual form of `mul_mul_eq_zero_of_card_le_three`, read in the opposite ring: every product
-`d c * (u b * d b) * (u a * d a)` vanishes, assuming the reversed length-three
-products `d a * u a * d a` vanish and `∑ a, u a * d a = 0`. -/
+/-- The dual form of {name}`mul_mul_eq_zero_of_card_le_three`, read in the opposite ring: every
+product {lean}`d c * (u b * d b) * (u a * d a)` vanishes, assuming the reversed length-three
+products {lean}`d a * u a * d a` vanish and {lean}`∑ a, u a * d a = 0`. -/
 theorem mul_mul_eq_zero_of_card_le_three' {A L : Type*} [NonUnitalSemiring A] [Fintype L]
     (hL : Fintype.card L ≤ 3) (u d : L → A) (hdud : ∀ a, d a * u a * d a = 0)
     (hsum : ∑ a, u a * d a = 0) (a b c : L) :

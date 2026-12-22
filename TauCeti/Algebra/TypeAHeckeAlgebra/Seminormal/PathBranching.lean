@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Seminormal.Split
 public import TauCeti.Combinatorics.Young.StandardTableau.Order
 import TauCeti.Combinatorics.Young.StandardTableau.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Branching of the joint Jucys–Murphy projectors
@@ -17,17 +20,18 @@ strand. The image of a path projector is the sum of the larger path projectors w
 joint additive contents agree with that path. Equivalently, multiplying an embedded projector
 by a larger path projector either retains the latter or gives zero, according to this test.
 
-`HasSameAdditiveContentPrefix` records this joint-content test. Under the quantum-integer
-criterion, it preserves the old tableau cells, adds one addable cell to the shape, and
-distinguishes the endpoint shapes of successors of a fixed path.
+{forward (full := TauCeti.TypeAHeckeAlgebra.HasSameAdditiveContentPrefix)}`HasSameAdditiveContentPrefix`
+records this joint-content test. Under the quantum-integer criterion, it preserves the old tableau
+cells, adds one addable cell to the shape, and distinguishes the endpoint shapes of successors of a
+fixed path.
 
-The additive contents distinguish paths even at `q² = 1`. The projector identities and
+The additive contents distinguish paths even at $`q^2 = 1`. The projector identities and
 tableau reconstruction assume the quantum-integer semisimplicity criterion at the relevant
 levels; they do not extend the seminormal projectors to singular specializations.
 
 ## References
 
-* A. Mathas, *Seminormal forms and Gram determinants for cellular algebras*,
+* A. Mathas, _Seminormal forms and Gram determinants for cellular algebras_,
   J. Reine Angew. Math. 619 (2008), 141–173, Section 3.
 -/
 
@@ -204,7 +208,7 @@ theorem strandIncl_seminormalPathIdempotent_mul
 
 open Classical in
 /-- Adding a last strand splits a joint Jucys–Murphy projector into the path projectors
-whose first `n` additive contents are those of the original path. -/
+whose first {lean}`n` additive contents are those of the original path. -/
 theorem strandIncl_seminormalPathIdempotent
     (t : Σ μ : n.Partition, StandardYoungTableau (YoungDiagram.ofPartition μ)) :
     strandIncl K q n (seminormalPathIdempotent hn t) =

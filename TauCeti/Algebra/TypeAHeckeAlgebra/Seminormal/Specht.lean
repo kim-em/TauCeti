@@ -10,40 +10,45 @@ public import TauCeti.Algebra.TypeAHeckeAlgebra.Young.Seminormal
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Seminormal.Split
 import TauCeti.Algebra.TypeAHeckeAlgebra.ReducedWord
 import TauCeti.RepresentationTheory.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Young's seminormal form is the Specht module
 
-At `q = 1` the type-A Hecke algebra is the group algebra of the symmetric group
-(`TauCeti.TypeAHeckeAlgebra.groupAlgebraEquiv`), and Hoefsmit's seminormal representation
-`TauCeti.TypeAHeckeAlgebra.seminormalRep` becomes **Young's seminormal form**
-`TauCeti.TypeAHeckeAlgebra.youngSeminormalRep K μ` of `Sₙ`, `n = μ.card`, on the functions on the
-standard Young tableaux of shape `μ`, over a field `K` of characteristic zero. This file proves
-that it is the Specht module:
-`TauCeti.TypeAHeckeAlgebra.spechtEquivYoungSeminormal K μ` is an explicit equivalence of
-representations from the polytabloid Specht module `TauCeti.spechtSubrepresentation μ` to Young's
-seminormal form, with the symmetric group on the labels `Fin μ.card` acting on both sides.
+At $`q = 1` the type-A Hecke algebra is the group algebra of the symmetric group
+({name}`TauCeti.TypeAHeckeAlgebra.groupAlgebraEquiv`), and Hoefsmit's seminormal representation
+{name}`TauCeti.TypeAHeckeAlgebra.seminormalRep` becomes *Young's seminormal form*
+{forward}`TauCeti.TypeAHeckeAlgebra.youngSeminormalRep` (applied to $`K` and $`\mu`) of $`S_n`,
+$`n = |\mu|`, on the functions on the standard Young tableaux of shape $`\mu`, over a field $`K`
+of characteristic zero. This file proves that it is the Specht module:
+{forward}`TauCeti.TypeAHeckeAlgebra.spechtEquivYoungSeminormal` (applied to $`K` and $`\mu`) is an
+explicit equivalence of representations from the polytabloid Specht module
+{name}`TauCeti.spechtSubrepresentation` of shape $`\mu` to Young's seminormal form, with the
+symmetric group on the labels $`\operatorname{Fin}(|\mu|)` acting on both sides.
 
 The equivalence composes the inverse of the specialization
-`TauCeti.TypeAHeckeAlgebra.youngPolytabloidSubmoduleEquiv` with the Hecke-module equivalence
-`TauCeti.TypeAHeckeAlgebra.youngPolytabloidSeminormalEquiv` at `q = 1`. Thus the comparison
+{name}`TauCeti.TypeAHeckeAlgebra.youngPolytabloidSubmoduleEquiv` with the Hecke-module equivalence
+{name}`TauCeti.TypeAHeckeAlgebra.youngPolytabloidSeminormalEquiv` at $`q = 1`. Thus the comparison
 uses the existing Hecke-module construction over every field of characteristic zero.
 
 ## Main results
 
-* `TauCeti.TypeAHeckeAlgebra.youngSeminormalRep`: Young's seminormal form of `Sₙ`.
-* `TauCeti.TypeAHeckeAlgebra.isIrreducible_youngSeminormalRep`: irreducibility.
-* `TauCeti.TypeAHeckeAlgebra.spechtEquivYoungSeminormal`: the equivalence with the Specht module.
-* `TauCeti.TypeAHeckeAlgebra.spechtEquivSeminormalBlock`: the partition-labelled comparison
+* {forward}`TauCeti.TypeAHeckeAlgebra.youngSeminormalRep`: Young's seminormal form of $`S_n`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.isIrreducible_youngSeminormalRep`: irreducibility.
+* {forward}`TauCeti.TypeAHeckeAlgebra.spechtEquivYoungSeminormal`: the equivalence with the Specht
+  module.
+* {forward}`TauCeti.TypeAHeckeAlgebra.spechtEquivSeminormalBlock`: the partition-labelled comparison
   with the blocks of the split Hecke algebra at parameter one.
 
 ## References
 
-* A. Young, *On quantitative substitutional analysis* (sixth paper), Proc. London Math. Soc. (2)
+* A. Young, _On quantitative substitutional analysis_ (sixth paper), Proc. London Math. Soc. (2)
   34 (1932), 196–230, for the seminormal form.
-* G. D. James, *The Representation Theory of the Symmetric Groups*, Lecture Notes in Mathematics
+* G. D. James, _The Representation Theory of the Symmetric Groups_, Lecture Notes in Mathematics
   682, Springer (1978), Lemma 4.6 and Corollary 4.9.
-* A. Ram, *Seminormal representations of Weyl groups and Iwahori-Hecke algebras*, Proc. London
+* A. Ram, _Seminormal representations of Weyl groups and Iwahori-Hecke algebras_, Proc. London
   Math. Soc. 75 (1997), 99–133.
 -/
 
@@ -55,25 +60,26 @@ open YoungTableau _root_.Representation
 
 variable (K : Type*) [Field K] [CharZero K] (μ : YoungDiagram)
 
-/-- At `q = 1` the additive content of a positive integer `d` is `d`, which does not vanish in
-characteristic zero: this makes the seminormal representation at `q = 1` defined. -/
+/-- At $`q = 1` the additive content of a positive integer {lean}`d` is {lean}`d`, which does not
+vanish in characteristic zero: this makes the seminormal representation at $`q = 1` defined. -/
 private theorem additiveContent_one_sq_ne_zero {d : ℕ} (hd : 0 < d) :
     additiveContent (((1 : Kˣ) : K) ^ 2) d ≠ 0 := by
   simpa [additiveContent_one] using hd.ne'
 
-/-- **Young's seminormal form** of the symmetric group `Sₙ`, `n = μ.card`, over a field `K` of
-characteristic zero, on the functions on the standard Young tableaux of shape `μ`: Hoefsmit's
-seminormal representation of `H_n(1)` transported along
-`TauCeti.TypeAHeckeAlgebra.groupAlgebraEquiv`, which sends `T_w` to `w`. If `d` is the axial
-distance of the labels `i` and `i + 1` in a standard tableau `U`, the adjacent transposition `s_i`
-sends the vector `v_U` to `(1 / d) v_U` when `|d| = 1`, to `(1 / d) v_U + v_(s_i U)` when
-`d > 1`, and to `(1 / d) v_U + (1 - 1 / d²) v_(s_i U)` when `d < -1`. -/
+/-- *Young's seminormal form* of the symmetric group $`S_n`, $`n = |\mu|`, over a field {lean}`K` of
+characteristic zero, on the functions on the standard Young tableaux of shape {lean}`μ`: Hoefsmit's
+seminormal representation of $`H_n(1)` transported along
+{name}`TauCeti.TypeAHeckeAlgebra.groupAlgebraEquiv`, which sends $`T_w` to $`w`. If $`d` is the
+axial distance of the labels $`i` and $`i + 1` in a standard tableau $`U`, the adjacent
+transposition $`s_i` sends the vector $`v_U` to $`(1 / d) v_U` when $`|d| = 1`, to
+$`(1 / d) v_U + v_{s_i U}` when $`d > 1`, and to $`(1 / d) v_U + (1 - 1 / d^2) v_{s_i U}` when
+$`d < -1`. -/
 noncomputable def youngSeminormalRep :
     Representation K (Equiv.Perm (Fin μ.card)) (StandardYoungTableau μ → K) :=
   groupRepresentationEquiv (permCoxeterSystem μ.card) inv_one.symm
     (seminormalRep 1 μ (fun _ hd _ => additiveContent_one_sq_ne_zero K hd))
 
-/-- Young's seminormal form acts through the Hecke seminormal representation at `q = 1`. -/
+/-- Young's seminormal form acts through the Hecke seminormal representation at $`q = 1`. -/
 theorem youngSeminormalRep_apply (σ : Equiv.Perm (Fin μ.card)) :
     youngSeminormalRep K μ σ =
       seminormalRep 1 μ (by exact fun _ hd _ => additiveContent_one_sq_ne_zero K hd)
@@ -81,7 +87,7 @@ theorem youngSeminormalRep_apply (σ : Equiv.Perm (Fin μ.card)) :
   groupRepresentationEquiv_apply _ _ _ σ
 
 /-- The group-algebra action of Young's seminormal form is the seminormal Hecke action
-transported along `TauCeti.TypeAHeckeAlgebra.groupAlgebraEquiv`. -/
+transported along {name}`TauCeti.TypeAHeckeAlgebra.groupAlgebraEquiv`. -/
 @[simp]
 theorem asAlgebraHom_youngSeminormalRep (a : MonoidAlgebra K (Equiv.Perm (Fin μ.card))) :
     (youngSeminormalRep K μ).asAlgebraHom a =
@@ -89,9 +95,9 @@ theorem asAlgebraHom_youngSeminormalRep (a : MonoidAlgebra K (Equiv.Perm (Fin μ
         ((groupAlgebraEquiv (permCoxeterSystem μ.card) inv_one.symm).symm a) :=
   asAlgebraHom_groupRepresentationEquiv _ _ _ _
 
-/-- **Young's seminormal form at a row or column neighbour.** If the labels `i` and `i + 1` lie
-next to each other in a row (axial distance `1`) or a column (axial distance `-1`) of `U`, the
-adjacent transposition `s_i` multiplies the vector of `U` by this axial distance. -/
+/-- *Young's seminormal form at a row or column neighbour.* If the labels {lean}`i` and $`i + 1` lie
+next to each other in a row (axial distance $`1`) or a column (axial distance $`-1`) of {lean}`U`,
+the adjacent transposition $`s_i` multiplies the vector of {lean}`U` by this axial distance. -/
 theorem youngSeminormalRep_simple_single_of_abs_eq_one (i : Fin (μ.card - 1))
     (U : StandardYoungTableau μ) (h : |axialDistance U.toTableau i (by omega)| = 1) :
     youngSeminormalRep K μ ((permCoxeterSystem μ.card).simple i) (Pi.single U 1) =
@@ -99,9 +105,9 @@ theorem youngSeminormalRep_simple_single_of_abs_eq_one (i : Fin (μ.card - 1))
   rw [youngSeminormalRep_apply, Tw_simple, seminormalRep_T_single_of_abs_eq_one _ _ h]
   rcases abs_eq_abs.mp (h.trans abs_one.symm) with h' | h' <;> simp [h']
 
-/-- **Young's seminormal form above the row neighbours.** If the axial distance `d` of the labels
-`i` and `i + 1` in `U` is greater than `1`, the adjacent transposition `s_i` sends the vector of
-`U` to `(1 / d) v_U + v_(s_i U)`. -/
+/-- *Young's seminormal form above the row neighbours.* If the axial distance $`d` of the labels
+{lean}`i` and $`i + 1` in {lean}`U` is greater than $`1`, the adjacent transposition $`s_i` sends
+the vector of {lean}`U` to $`(1 / d) v_U + v_{s_i U}`. -/
 theorem youngSeminormalRep_simple_single_of_one_lt (i : Fin (μ.card - 1))
     (U : StandardYoungTableau μ) (h : 1 < axialDistance U.toTableau i (by omega)) :
     youngSeminormalRep K μ ((permCoxeterSystem μ.card).simple i) (Pi.single U 1) =
@@ -112,9 +118,9 @@ theorem youngSeminormalRep_simple_single_of_one_lt (i : Fin (μ.card - 1))
     seminormalOffDiag_of_lt_neg_one (neg_lt_neg h)]
   simp
 
-/-- **Young's seminormal form below the column neighbours.** If the axial distance `d` of the
-labels `i` and `i + 1` in `U` is less than `-1`, the adjacent transposition `s_i` sends the vector
-of `U` to `(1 / d) v_U + (1 - 1 / d²) v_(s_i U)`. -/
+/-- *Young's seminormal form below the column neighbours.* If the axial distance $`d` of the labels
+{lean}`i` and $`i + 1` in {lean}`U` is less than $`-1`, the adjacent transposition $`s_i` sends the
+vector of {lean}`U` to $`(1 / d) v_U + (1 - 1 / d^2) v_{s_i U}`. -/
 theorem youngSeminormalRep_simple_single_of_lt_neg_one (i : Fin (μ.card - 1))
     (U : StandardYoungTableau μ) (h : axialDistance U.toTableau i (by omega) < -1) :
     youngSeminormalRep K μ ((permCoxeterSystem μ.card).simple i) (Pi.single U 1) =
@@ -127,8 +133,8 @@ theorem youngSeminormalRep_simple_single_of_lt_neg_one (i : Fin (μ.card - 1))
   simp
   ring
 
-/-- **Young's seminormal form is irreducible.** It is the seminormal representation of `H_n(1)`,
-whose image is the whole endomorphism algebra, transported along the identification of `H_n(1)`
+/-- *Young's seminormal form is irreducible.* It is the seminormal representation of $`H_n(1)`,
+whose image is the whole endomorphism algebra, transported along the identification of $`H_n(1)`
 with the group algebra. -/
 instance isIrreducible_youngSeminormalRep : (youngSeminormalRep K μ).IsIrreducible := by
   have : Nonempty (StandardYoungTableau μ) := ⟨StandardYoungTableau.rowSuperstandard μ⟩
@@ -165,7 +171,7 @@ theorem spechtEquivSeminormalRep_apply
     spechtEquivSeminormalRep K μ hn v =
       youngPolytabloidSeminormalEquiv hn ((youngPolytabloidSubmoduleEquiv μ).symm v) := (rfl)
 
-/-- **Young's seminormal form is the Specht module.** Specialize the comparison with the
+/-- *Young's seminormal form is the Specht module.* Specialize the comparison with the
 Hecke seminormal representation using nonvanishing of positive integers in characteristic zero. -/
 noncomputable def spechtEquivYoungSeminormal :
     (spechtSubrepresentation (R := K) μ).toRepresentation.Equiv (youngSeminormalRep K μ) :=

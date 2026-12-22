@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Vertex.Module.Hom
 public import TauCeti.Algebra.Vertex.Hom
 
+set_option doc.verso true
+
 /-!
 # Restriction of weak modules along vertex-algebra morphisms
 
@@ -19,10 +21,10 @@ and this operation preserves their identities and compositions. For a surjective
 morphism, every restricted all-mode intertwiner recovers uniquely to an original intertwiner;
 restriction is therefore an equivalence of the two morphism types.
 
-The full weak-module identity and all-mode morphisms follow Fedor K. Popov's formalization
-of Leonardo Rastelli's VOA mathematics, `VOA/Modules/WeakModule.lean` at revision
-faedf8eb9e3fe275d3ac09e645aac694e496e965. Change of vertex algebra is a derived extension
-using the destination's canonical morphisms; no conformal or grading data is required.
+The full weak-module identity and all-mode morphisms follow Fedor K. Popov's formalization of
+Leonardo Rastelli's VOA mathematics, the file WeakModule.lean in the VOA/Modules directory of that
+project at revision faedf8eb9e3fe275d3ac09e645aac694e496e965. Change of vertex algebra is a derived
+extension using the destination's canonical morphisms; no conformal or grading data is required.
 -/
 
 public section

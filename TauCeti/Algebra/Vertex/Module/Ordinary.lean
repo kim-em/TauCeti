@@ -10,61 +10,65 @@ public import TauCeti.Algebra.Vertex.Module.Quotient
 import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Basic
 import TauCeti.LinearAlgebra.Eigenspace.Separation
 import TauCeti.LinearAlgebra.Eigenspace.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordinary modules of a vertex operator algebra
 
-A weak module `M` of a vertex operator algebra `V` with conformal vector `ω` carries the
-Virasoro operators `L(n) = ω_(n+1)`. Its *weight space* of weight `α` is the actual
-eigenspace `M_α = {x | L(0) x = α x}`. An *ordinary module* is a weak module that is the sum
-of its weight spaces, each finite-dimensional, with weights truncated from below in every
-coset `α + ℤ`: `M_(α+n) = 0` for all sufficiently negative integers `n`. Weights lie in the
-scalar field and need not be integers.
+A weak module $`M` of a vertex operator algebra $`V` with conformal vector $`\omega` carries the
+Virasoro operators $`L(n) = \omega_{n+1}`. Its _weight space_ of weight $`\alpha` is the actual
+eigenspace $`M_{\alpha} = \{x \mid L(0)\, x = \alpha x\}`. An _ordinary module_ is a weak module
+that is the sum of its weight spaces, each finite-dimensional, with weights truncated from below in
+every coset $`\alpha + \mathbb{Z}`: $`M_{\alpha+n} = 0` for all sufficiently negative integers $`n`.
+Weights lie in the scalar field and need not be integers.
 
 Ordinary modules are a condition on a weak module rather than extra data: the grading is
-determined by `L(0)`. Consequently every all-mode morphism of weak modules commutes with
-`L(0)` and preserves weight spaces, with no grading-compatibility requirement on the map.
+determined by $`L(0)`. Consequently every all-mode morphism of weak modules commutes with
+$`L(0)` and preserves weight spaces, with no grading-compatibility requirement on the map.
 
 We prove the formal closure properties that later constructions (contragredients, Zhu's
 algebra, fusion) rest on.
 
-* Every mode-stable submodule `P` of an ordinary module is homogeneous:
-  `P = ⨆ α, P ⊓ M_α`.
+* Every mode-stable submodule $`P` of an ordinary module is homogeneous:
+  $`P = \bigsqcup_{\alpha} P \sqcap M_{\alpha}`.
 * The restricted weak module on a stable submodule is ordinary, with weight spaces
-  `P_α = P ⊓ M_α`.
+  $`P_{\alpha} = P \sqcap M_{\alpha}`.
 * The quotient weak module by a stable submodule is ordinary, with weight spaces
-  `(M ⧸ P)_α = q(M_α)` for the quotient map `q`.
-* A morphism `f` out of an ordinary module satisfies `f(M_α) = f(M) ⊓ N_α`. Hence a sequence
-  of morphisms that is exact on the underlying spaces is exact on every weight space, and
-  weight-space dimensions are additive in short exact sequences of ordinary modules.
+  $`(M / P)_{\alpha} = q(M_{\alpha})` for the quotient map $`q`.
+* A morphism $`f` out of an ordinary module satisfies $`f(M_{\alpha}) = f(M) \sqcap N_{\alpha}`.
+  Hence a sequence of morphisms that is exact on the underlying spaces is exact on every weight
+  space, and weight-space dimensions are additive in short exact sequences of ordinary modules.
 * The adjoint module of a vertex operator algebra is ordinary, with integer weights; its
   weight spaces are the grading pieces.
 
 ## Main definitions
 
-* `TauCeti.FormalVertexAxioms.WeakModule.L`: the Virasoro operator `L(n) = ω_(n+1)` on a weak
-  module.
-* `TauCeti.FormalVertexAxioms.WeakModule.weightSpace`: the `L(0)`-eigenspace of a weight.
-* `TauCeti.FormalVertexAxioms.WeakModule.IsOrdinary`: the ordinary-module condition.
+* {forward}`TauCeti.FormalVertexAxioms.WeakModule.L`: the Virasoro operator $`L(n) = \omega_{n+1}`
+  on a weak module.
+* {forward}`TauCeti.FormalVertexAxioms.WeakModule.weightSpace`: the $`L(0)`-eigenspace of a weight.
+* {forward}`TauCeti.FormalVertexAxioms.WeakModule.IsOrdinary`: the ordinary-module condition.
 
 ## Main results
 
-* `TauCeti.FormalVertexAxioms.WeakModule.Hom.mapsTo_weightSpace`: morphisms preserve weights.
-* `TauCeti.FormalVertexAxioms.WeakModule.IsOrdinary.iSup_inf_weightSpace_eq`: stable
+* {forward}`TauCeti.FormalVertexAxioms.WeakModule.Hom.mapsTo_weightSpace`: morphisms preserve
+  weights.
+* {forward}`TauCeti.FormalVertexAxioms.WeakModule.IsOrdinary.iSup_inf_weightSpace_eq`: stable
   submodules of an ordinary module are homogeneous.
-* `TauCeti.FormalVertexAxioms.WeakModule.IsOrdinary.map_weightSpace`: weight images.
-* `TauCeti.FormalVertexAxioms.WeakModule.IsOrdinary.exact_weightSpaceMap` and
-  `TauCeti.FormalVertexAxioms.WeakModule.IsOrdinary.finrank_weightSpace_eq_add`: exactness and
-  dimension additivity at every weight.
-* `TauCeti.FormalVertexAxioms.WeakModule.IsOrdinary.restrict` and
-  `TauCeti.FormalVertexAxioms.WeakModule.IsOrdinary.quotient`: stable submodules and their
+* {forward}`TauCeti.FormalVertexAxioms.WeakModule.IsOrdinary.map_weightSpace`: weight images.
+* {forward}`TauCeti.FormalVertexAxioms.WeakModule.IsOrdinary.exact_weightSpaceMap` and
+  {forward}`TauCeti.FormalVertexAxioms.WeakModule.IsOrdinary.finrank_weightSpace_eq_add`: exactness
+  and dimension additivity at every weight.
+* {forward}`TauCeti.FormalVertexAxioms.WeakModule.IsOrdinary.restrict` and
+  {forward}`TauCeti.FormalVertexAxioms.WeakModule.IsOrdinary.quotient`: stable submodules and their
   quotients are ordinary.
-* `TauCeti.VertexOperatorAlgebraAxioms.isOrdinary_adjointWeakModule`: the adjoint module is
+* {forward}`TauCeti.VertexOperatorAlgebraAxioms.isOrdinary_adjointWeakModule`: the adjoint module is
   ordinary.
 
 ## References
 
-* J. Lepowsky, H. Li, *Introduction to Vertex Operator Algebras and Their Representations*,
+* J. Lepowsky, H. Li, _Introduction to Vertex Operator Algebras and Their Representations_,
   Section 4.1 (modules for a vertex operator algebra).
 * I. Frenkel, Y.-Z. Huang, J. Lepowsky, *On axiomatic approaches to vertex operator algebras
   and modules*, Section 4.1.
@@ -82,21 +86,22 @@ variable {K V M N Q : Type*} [Field K] [CharZero K] [AddCommGroup V] [Module K V
   [AddCommGroup M] [Module K M] [AddCommGroup N] [Module K N] [AddCommGroup Q] [Module K Q]
   {A : VertexOperatorAlgebraAxioms K V}
 
-/-- The Virasoro operator `L(n) = ω_(n+1)` of a weak module of a vertex operator algebra. -/
+/-- The Virasoro operator $`L(n) = \omega_{n+1}` of a weak module of a vertex operator algebra. -/
 def L (B : A.WeakModule M) (n : ℤ) : Module.End K M := (B.field A.conformalVector)[[n + 1]]
 
-/-- `L(n)` is the mode of index `n + 1` of the conformal vector's field. -/
+/-- $`L(n)` is the mode of index $`n + 1` of the conformal vector's field. -/
 theorem L_def (B : A.WeakModule M) (n : ℤ) :
     B.L n = (B.field A.conformalVector)[[n + 1]] := (rfl)
 
-/-- The weight space of weight `α`: the actual eigenspace of `L(0)` for the eigenvalue `α`. -/
+/-- The weight space of weight {lean}`α`: the actual eigenspace of $`L(0)` for the eigenvalue
+{lean}`α`. -/
 def weightSpace (B : A.WeakModule M) (α : K) : Submodule K M := (B.L 0).eigenspace α
 
-/-- The weight space is the `L(0)`-eigenspace. -/
+/-- The weight space is the $`L(0)`-eigenspace. -/
 theorem weightSpace_def (B : A.WeakModule M) (α : K) :
     B.weightSpace α = (B.L 0).eigenspace α := (rfl)
 
-/-- A vector has weight `α` exactly when `L(0)` acts on it by `α`. -/
+/-- A vector has weight {lean}`α` exactly when $`L(0)` acts on it by {lean}`α`. -/
 @[simp]
 theorem mem_weightSpace_iff {B : A.WeakModule M} {α : K} {x : M} :
     x ∈ B.weightSpace α ↔ B.L 0 x = α • x :=
@@ -106,15 +111,15 @@ theorem mem_weightSpace_iff {B : A.WeakModule M} {α : K} {x : M} :
 theorem iSupIndep_weightSpace (B : A.WeakModule M) : iSupIndep B.weightSpace :=
   (B.L 0).eigenspaces_iSupIndep
 
-/-- An *ordinary module* of a vertex operator algebra: a weak module that is the sum of its
-`L(0)`-weight spaces, each finite-dimensional, such that in each coset `α + ℤ` the weight
-spaces vanish for all sufficiently negative integer shifts. -/
+/-- An _ordinary module_ of a vertex operator algebra: a weak module that is the sum of its
+$`L(0)`-weight spaces, each finite-dimensional, such that in each coset $`\alpha + \mathbb{Z}` the
+weight spaces vanish for all sufficiently negative integer shifts. -/
 structure IsOrdinary (B : A.WeakModule M) : Prop where
-  /-- The module is spanned by its `L(0)`-weight spaces. -/
+  /-- The module is spanned by its $`L(0)`-weight spaces. -/
   iSup_weightSpace_eq_top : ⨆ α, B.weightSpace α = ⊤
   /-- Every weight space is finite-dimensional. -/
   finiteDimensional_weightSpace (α : K) : FiniteDimensional K (B.weightSpace α)
-  /-- In every coset `α + ℤ`, the weight spaces vanish below some integer shift. -/
+  /-- In every coset $`\alpha + \mathbb{Z}`, the weight spaces vanish below some integer shift. -/
   exists_weightSpace_add_eq_bot (α : K) :
     ∃ n₀ : ℤ, ∀ n : ℤ, n < n₀ → B.weightSpace (α + n) = ⊥
 
@@ -135,8 +140,8 @@ variable {B : A.WeakModule M} {C : A.WeakModule N} {D : A.WeakModule Q}
 theorem map_L_apply (f : Hom B C) (n : ℤ) (x : M) : f (B.L n x) = C.L n (f x) :=
   f.map_ncoeff_field_apply A.conformalVector (n + 1) x
 
-/-- An all-mode morphism maps each generalized `L(0)`-eigenspace into the generalized
-`L(0)`-eigenspace of the target for the same eigenvalue and exponent. -/
+/-- An all-mode morphism maps each generalized $`L(0)`-eigenspace into the generalized
+$`L(0)`-eigenspace of the target for the same eigenvalue and exponent. -/
 theorem mapsTo_genEigenspace_L_zero (f : Hom B C) (α : K) (k : ℕ∞) :
     Set.MapsTo f ((B.L 0).genEigenspace α k) ((C.L 0).genEigenspace α k) :=
   Module.End.mapsTo_genEigenspace_of_comp f.toLinearMap
@@ -152,7 +157,7 @@ theorem map_weightSpace_le (f : Hom B C) (α : K) :
     (B.weightSpace α).map f.toLinearMap ≤ C.weightSpace α :=
   Submodule.map_le_iff_le_comap.mpr (f.mapsTo_weightSpace α)
 
-/-- The linear map between the weight spaces of weight `α` induced by an all-mode morphism. -/
+/-- The linear map between the weight spaces of weight {lean}`α` induced by an all-mode morphism. -/
 def weightSpaceMap (f : Hom B C) (α : K) : B.weightSpace α →ₗ[K] C.weightSpace α :=
   f.toLinearMap.restrict (f.mapsTo_weightSpace α)
 
@@ -188,7 +193,7 @@ theorem IsStable.mapsTo_L {B : A.WeakModule M} {P : Submodule K M} (hP : B.IsSta
     (n : ℤ) : Set.MapsTo (B.L n) P P :=
   fun x hx ↦ (B.isStable_iff P).1 hP A.conformalVector (n + 1) x hx
 
-/-- **Stable submodules are homogeneous.** The part of a stable subspace lying in the span of
+/-- *Stable submodules are homogeneous.* The part of a stable subspace lying in the span of
 the weight spaces is the sum of its intersections with the weight spaces. -/
 theorem IsStable.inf_iSup_weightSpace {B : A.WeakModule M} {P : Submodule K M}
     (hP : B.IsStable P) : P ⊓ ⨆ α, B.weightSpace α = ⨆ α, P ⊓ B.weightSpace α := by
@@ -196,7 +201,7 @@ theorem IsStable.inf_iSup_weightSpace {B : A.WeakModule M} {P : Submodule K M}
     P.inf_iSup_iInf_eigenspace (f := fun _ : Unit ↦ B.L 0) (fun _ ↦ hP.mapsTo_L 0)
       (fun α _ ↦ α)
 
-/-- **Stable submodules of an ordinary module are homogeneous**: every stable subspace is the
+/-- *Stable submodules of an ordinary module are homogeneous*: every stable subspace is the
 sum of its intersections with the weight spaces. -/
 theorem IsOrdinary.iSup_inf_weightSpace_eq {B : A.WeakModule M} (hB : B.IsOrdinary)
     {P : Submodule K M} (hP : B.IsStable P) : ⨆ α, P ⊓ B.weightSpace α = P := by
@@ -217,7 +222,7 @@ theorem weightSpace_restrict (B : A.WeakModule M) (P : Submodule K M) (hP : B.Is
     (fun x ↦ B.coe_L_restrict_apply P hP 0 x) α 1
 
 /-- The weight spaces of the restricted module are, inside the ambient module, the
-intersections `P ⊓ M_α`. -/
+intersections $`P \sqcap M_{\alpha}`. -/
 theorem map_subtype_weightSpace_restrict (B : A.WeakModule M) (P : Submodule K M)
     (hP : B.IsStable P) (α : K) :
     ((B.restrict P hP).weightSpace α).map P.subtype = P ⊓ B.weightSpace α := by
@@ -243,7 +248,7 @@ theorem IsOrdinary.restrict {B : A.WeakModule M} (hB : B.IsOrdinary) {P : Submod
 
 /-! ### Images, exactness and quotients -/
 
-/-- **Weight images.** For a morphism out of an ordinary module, the image of a weight space is
+/-- *Weight images.* For a morphism out of an ordinary module, the image of a weight space is
 the part of the image lying in the target weight space of the same weight. -/
 theorem IsOrdinary.map_weightSpace {B : A.WeakModule M} (hB : B.IsOrdinary)
     {C : A.WeakModule N} (f : Hom B C) (α : K) :
@@ -270,7 +275,7 @@ theorem IsOrdinary.surjective_weightSpaceMap {B : A.WeakModule M} (hB : B.IsOrdi
   obtain ⟨x, hx, hxy⟩ := hy
   exact ⟨⟨x, hx⟩, Subtype.ext hxy⟩
 
-/-- **Exactness at each weight.** If two composable morphisms, the first out of an ordinary
+/-- *Exactness at each weight.* If two composable morphisms, the first out of an ordinary
 module, are exact on the underlying spaces, then they are exact on the weight spaces of every
 weight. -/
 theorem IsOrdinary.exact_weightSpaceMap {B : A.WeakModule M} (hB : B.IsOrdinary)
@@ -290,7 +295,7 @@ theorem IsOrdinary.exact_weightSpaceMap {B : A.WeakModule M} (hB : B.IsOrdinary)
   · rintro ⟨x, rfl⟩
     exact Subtype.ext ((hfg _).2 ⟨x, rfl⟩)
 
-/-- **Weight-space dimensions are additive in short exact sequences** of ordinary modules. -/
+/-- *Weight-space dimensions are additive in short exact sequences* of ordinary modules. -/
 theorem IsOrdinary.finrank_weightSpace_eq_add {B : A.WeakModule M} (hB : B.IsOrdinary)
     {C : A.WeakModule N} (hC : C.IsOrdinary) {D : A.WeakModule Q} {f : Hom B C} {g : Hom C D}
     (hf : Function.Injective f) (hg : Function.Surjective g) (hfg : Function.Exact f g)
@@ -311,7 +316,7 @@ theorem L_quotient_mk (B : A.WeakModule M) (P : Submodule K M) (hP : B.IsStable 
   simpa only [coe_quotientProjection, Submodule.mkQ_apply] using
     ((B.quotientProjection P hP).map_L_apply n x).symm
 
-/-- **Weight spaces of an ordinary quotient.** The weight spaces of the quotient of an ordinary
+/-- *Weight spaces of an ordinary quotient.* The weight spaces of the quotient of an ordinary
 module by a stable subspace are the images of the ambient weight spaces. -/
 theorem IsOrdinary.weightSpace_quotient {B : A.WeakModule M} (hB : B.IsOrdinary)
     {P : Submodule K M} (hP : B.IsStable P) (α : K) :
@@ -365,7 +370,7 @@ theorem weightSpace_adjointWeakModule_eq_bot {α : K} (hα : ∀ d : ℤ, (d : K
   rw [WeakModule.weightSpace_def, L_adjointWeakModule, eq_bot_iff, ← hbot]
   exact Module.End.eigenspace_le_maxGenEigenspace
 
-/-- **The adjoint module is ordinary.** A vertex operator algebra is an ordinary module over
+/-- *The adjoint module is ordinary.* A vertex operator algebra is an ordinary module over
 itself: its weights are integers, its weight spaces are its finite-dimensional grading pieces,
 and its grading is bounded below. -/
 theorem isOrdinary_adjointWeakModule : A.adjointWeakModule.IsOrdinary where

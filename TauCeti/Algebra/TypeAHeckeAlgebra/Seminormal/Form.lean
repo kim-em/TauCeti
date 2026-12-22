@@ -13,6 +13,8 @@ import TauCeti.Combinatorics.Young.HookLength.Basic
 import TauCeti.Combinatorics.Young.StandardTableau.Swap
 import TauCeti.Data.Fin.Basic
 
+set_option doc.verso true
+
 /-!
 # The invariant form of a seminormal representation
 
@@ -60,10 +62,10 @@ and `v_(s_k U)`.
 
 * G. E. Murphy, *On the representation theory of the symmetric groups and associated Hecke
   algebras*, J. Algebra 152 (1992), 492–513, for the seminormal form and its weights.
-* A. Mathas, *Seminormal forms and Gram determinants for cellular algebras*, J. Reine Angew. Math.
+* A. Mathas, _Seminormal forms and Gram determinants for cellular algebras_, J. Reine Angew. Math.
   619 (2008), 141–173, Section 3, for the weights `γ` and the Gram determinant.
-* H. Wenzl, *Hecke algebras of type A_n and subfactors*, Invent. Math. 92 (1988), 349–383, for the
-  unitarity of the tableau representations at real parameters.
+* H. Wenzl, _Hecke algebras of type $`A_n` and subfactors_, Invent. Math. 92 (1988), 349–383, for
+  the unitarity of the tableau representations at real parameters.
 -/
 
 public section
@@ -74,16 +76,17 @@ open YoungTableau Matrix
 
 variable {K : Type*} [Field K] {μ : YoungDiagram}
 
-/-! ### The weights -/
+/-! # The weights -/
 
 section Weight
 
 variable (Q : K)
 
-/-- The weight `γ_U` of a standard tableau `U` in the seminormal form: the product, over the pairs
-of labels `j < k` whose contents differ by `e = content j - content k > 1`, of the off-diagonal
-coefficient `seminormalOffDiag Q e`, which equals `Q [e + 1]_Q [e - 1]_Q / [e]_Q ^ 2` when
-`[e]_Q ≠ 0`. -/
+/-- The weight $`\gamma_U` of a standard tableau {lean}`U` in the seminormal form: the product, over
+the pairs of labels $`j < k` whose contents differ by
+$`e = \operatorname{content}(j) - \operatorname{content}(k) > 1`, of the off-diagonal coefficient
+$`\operatorname{seminormalOffDiag}(Q, e)`, which equals $`Q [e + 1]_Q [e - 1]_Q / [e]_Q^2` when
+$`[e]_Q \ne 0`. -/
 noncomputable def seminormalGamma (U : StandardYoungTableau μ) : K :=
   ∏ p : Fin μ.card × Fin μ.card with
       p.1 < p.2 ∧ 1 < labelContent U.toTableau p.1 - labelContent U.toTableau p.2,
@@ -95,11 +98,11 @@ theorem seminormalGamma_def (U : StandardYoungTableau μ) :
       seminormalOffDiag Q (labelContent U.toTableau p.1 - labelContent U.toTableau p.2) :=
   (rfl)
 
-/-- The factor contributed to `γ` by a pair of labels whose contents differ by `e`. -/
+/-- The factor contributed to $`\gamma` by a pair of labels whose contents differ by {lean}`e`. -/
 private def pairWeight (e : ℤ) : K :=
   if 1 < e then seminormalOffDiag Q e else 1
 
-/-- `γ_U` as a product over all pairs of labels. -/
+/-- $`\gamma_U` as a product over all pairs of labels. -/
 private theorem seminormalGamma_eq_prod (U : StandardYoungTableau μ) :
     seminormalGamma Q U = ∏ p : Fin μ.card × Fin μ.card,
       if p.1 < p.2 then pairWeight Q (labelContent U.toTableau p.1 - labelContent U.toTableau p.2)
@@ -107,9 +110,10 @@ private theorem seminormalGamma_eq_prod (U : StandardYoungTableau μ) :
   rw [seminormalGamma_def, Finset.prod_filter]
   simp only [ite_and, pairWeight]
 
-/-- **Exchanging two labels in the weights.** If `d` is the axial distance of the labels `k` and
-`k + 1` of `U`, then `γ_(s_k U) E(-d) = γ_U E(d)`, with `E = seminormalOffDiag Q`. Thus
-`γ_(s_k U) = γ_U E(d)` when `1 < d`, and `γ_(s_k U) E(-d) = γ_U` when `d < -1`. -/
+/-- *Exchanging two labels in the weights.* If $`d` is the axial distance of the labels {lean}`k`
+and $`k + 1` of {lean}`U`, then $`\gamma_{s_k U} E(-d) = \gamma_U E(d)`, with
+$`E = \operatorname{seminormalOffDiag}(Q)`. Thus $`\gamma_{s_k U} = \gamma_U E(d)` when $`1 < d`,
+and $`\gamma_{s_k U} E(-d) = \gamma_U` when $`d < -1`. -/
 theorem seminormalGamma_swap_mul (U : StandardYoungTableau μ) (k : ℕ) (hk : k + 1 < μ.card)
     (h : |axialDistance U.toTableau k hk| ≠ 1) :
     seminormalGamma Q (U.swap k hk h) * seminormalOffDiag Q (-axialDistance U.toTableau k hk) =
@@ -144,8 +148,8 @@ theorem seminormalGamma_swap_mul (U : StandardYoungTableau μ) (k : ℕ) (hk : k
   · rw [seminormalOffDiag_of_abs_le_one (abs_le.mpr ⟨by omega, by omega⟩),
       seminormalOffDiag_of_abs_le_one (abs_le.mpr ⟨by omega, by omega⟩), mul_zero, mul_zero]
 
-/-- **The weights do not vanish** when `Q ≠ 0` and the `Q`-integers `[d]_Q`, `0 < d ≤ n`, are
-nonzero, with `n` the number of cells. -/
+/-- *The weights do not vanish* when $`Q \ne 0` and the {lean}`Q`-integers $`[d]_Q`, $`0 < d \le n`,
+are nonzero, with $`n` the number of cells. -/
 theorem seminormalGamma_ne_zero {Q : K} (hQ : Q ≠ 0)
     (hn : ∀ d : ℕ, 0 < d → d ≤ μ.card → additiveContent Q d ≠ 0) (U : StandardYoungTableau μ) :
     seminormalGamma Q U ≠ 0 := by
@@ -156,7 +160,7 @@ theorem seminormalGamma_ne_zero {Q : K} (hQ : Q ≠ 0)
   rw [abs_of_pos (by omega)]
   exact hp.2.2
 
-/-- **The weights are positive** at a positive parameter of an ordered field. -/
+/-- *The weights are positive* at a positive parameter of an ordered field. -/
 theorem seminormalGamma_pos [LinearOrder K] [IsStrictOrderedRing K] {Q : K} (hQ : 0 < Q)
     (U : StandardYoungTableau μ) : 0 < seminormalGamma Q U := by
   have hpos : ∀ m : ℤ, 0 < m → 0 < additiveContent Q m := fun m hm => by
@@ -173,16 +177,16 @@ theorem seminormalGamma_pos [LinearOrder K] [IsStrictOrderedRing K] {Q : K} (hQ 
 
 end Weight
 
-/-! ### The form -/
+/-! # The form -/
 
 section Form
 
 variable (Q : K)
 
-/-- **The seminormal form**: the symmetric bilinear form on the functions on the standard tableaux
-of shape `μ` that is diagonal in the tableau basis, with the weights `γ_U = seminormalGamma Q U` on
-the diagonal. With `Q = q ^ 2`, the generators of the seminormal representation act
-self-adjointly for it. -/
+/-- *The seminormal form*: the symmetric bilinear form on the functions on the standard tableaux of
+shape {lean}`μ` that is diagonal in the tableau basis, with the weights
+$`\gamma_U = \operatorname{seminormalGamma}(Q, U)` on the diagonal. With $`Q = q^2`, the generators
+of the seminormal representation act self-adjointly for it. -/
 noncomputable def seminormalForm (Q : K) (μ : YoungDiagram) :
     LinearMap.BilinForm K (StandardYoungTableau μ → K) :=
   Matrix.toBilin' (Matrix.diagonal (seminormalGamma Q))
@@ -191,7 +195,7 @@ theorem seminormalForm_def (μ : YoungDiagram) :
     seminormalForm Q μ = Matrix.toBilin' (Matrix.diagonal (seminormalGamma Q)) :=
   (rfl)
 
-/-- The seminormal form is the weighted sum `∑_U γ_U φ(U) ψ(U)`. -/
+/-- The seminormal form is the weighted sum $`\sum_U \gamma_U \varphi(U) \psi(U)`. -/
 theorem seminormalForm_apply (φ ψ : StandardYoungTableau μ → K) :
     seminormalForm Q μ φ ψ = ∑ U, seminormalGamma Q U * φ U * ψ U := by
   rw [seminormalForm_def, Matrix.toBilin'_apply']
@@ -205,14 +209,14 @@ theorem seminormalForm_single_single (U V : StandardYoungTableau μ) :
       if U = V then seminormalGamma Q U else 0 := by
   rw [seminormalForm_def, Matrix.toBilin'_single, diagonal_apply]
 
-/-- **The Gram matrix** of the seminormal form in the tableau basis is the diagonal matrix of the
+/-- *The Gram matrix* of the seminormal form in the tableau basis is the diagonal matrix of the
 weights. -/
 @[simp]
 theorem toMatrix'_seminormalForm :
     LinearMap.BilinForm.toMatrix' (seminormalForm Q μ) = Matrix.diagonal (seminormalGamma Q) := by
   rw [seminormalForm_def, LinearMap.BilinForm.toMatrix'_toBilin']
 
-/-- **The Gram determinant** of the seminormal form in the tableau basis is `∏_U γ_U`. -/
+/-- *The Gram determinant* of the seminormal form in the tableau basis is $`\prod_U \gamma_U`. -/
 theorem det_toMatrix'_seminormalForm :
     (LinearMap.BilinForm.toMatrix' (seminormalForm Q μ)).det =
       ∏ U : StandardYoungTableau μ, seminormalGamma Q U := by
@@ -230,14 +234,14 @@ theorem seminormalForm_nondegenerate_iff :
     det_diagonal, Finset.prod_ne_zero_iff]
   simp
 
-/-- **The seminormal form is nondegenerate** under the split-semisimplicity criterion `[d]_Q ≠ 0`
-for `0 < d ≤ n`, with `n` the number of cells, when `Q ≠ 0`. -/
+/-- *The seminormal form is nondegenerate* under the split-semisimplicity criterion $`[d]_Q \ne 0`
+for $`0 < d \le n`, with $`n` the number of cells, when $`Q \ne 0`. -/
 theorem seminormalForm_nondegenerate {Q : K} (hQ : Q ≠ 0)
     (hn : ∀ d : ℕ, 0 < d → d ≤ μ.card → additiveContent Q d ≠ 0) :
     (seminormalForm Q μ).Nondegenerate :=
   (seminormalForm_nondegenerate_iff Q).mpr (seminormalGamma_ne_zero hQ hn)
 
-/-- **The seminormal form is positive definite** at a positive parameter of an ordered field. -/
+/-- *The seminormal form is positive definite* at a positive parameter of an ordered field. -/
 theorem seminormalForm_self_pos [LinearOrder K] [IsStrictOrderedRing K] {Q : K} (hQ : 0 < Q)
     {φ : StandardYoungTableau μ → K} (hφ : φ ≠ 0) : 0 < seminormalForm Q μ φ φ := by
   rw [seminormalForm_apply]
@@ -250,14 +254,14 @@ theorem seminormalForm_self_pos [LinearOrder K] [IsStrictOrderedRing K] {Q : K} 
 
 end Form
 
-/-! ### Invariance -/
+/-! # Invariance -/
 
 section Invariance
 
 variable {q : Kˣ} {hμ : ∀ d : ℕ, 0 < d → d < μ.card → additiveContent ((q : K) ^ 2) d ≠ 0}
 
-/-- Exchanging the labels `k` and `k + 1` of a standard tableau when their axial distance is not
-`±1`, and doing nothing otherwise. -/
+/-- Exchanging the labels {lean}`k` and $`k + 1` of a standard tableau when their axial distance is
+not $`\pm1`, and doing nothing otherwise. -/
 private noncomputable def swapOrSelf (k : ℕ) (hk : k + 1 < μ.card) (U : StandardYoungTableau μ) :
     StandardYoungTableau μ :=
   if h : |axialDistance U.toTableau k hk| = 1 then U else U.swap k hk h
@@ -271,15 +275,16 @@ private theorem swapOrSelf_involutive (k : ℕ) (hk : k + 1 < μ.card) :
       rwa [StandardYoungTableau.axialDistance_swap, abs_neg]
     simp only [swapOrSelf, h, h', ↓reduceDIte, StandardYoungTableau.swap_swap]
 
-/-- The off-diagonal part `E(d) ψ(s_k U)` of the action of `g_k = q T_k` at a standard tableau `U`,
-where `d` is the axial distance of `k` and `k + 1` in `U`; it is `0` when `|d| = 1`. -/
+/-- The off-diagonal part $`E(d) \psi(s_k U)` of the action of $`g_k = q T_k` at a standard tableau
+{lean}`U`, where $`d` is the axial distance of {lean}`k` and $`k + 1` in {lean}`U`; it is $`0` when
+$`|d| = 1`. -/
 private noncomputable def offDiagPart (Q : K) (k : ℕ) (hk : k + 1 < μ.card)
     (ψ : StandardYoungTableau μ → K) (U : StandardYoungTableau μ) : K :=
   if h : |axialDistance U.toTableau k hk| = 1 then 0
   else seminormalOffDiag Q (axialDistance U.toTableau k hk) * ψ (U.swap k hk h)
 
 /-- A generator acts self-adjointly for a diagonal form whose weights satisfy the exchange relation
-of `seminormalGamma_swap_mul`. -/
+of {name}`seminormalGamma_swap_mul`. -/
 private theorem isSelfAdjoint_seminormalRep_T_of_swap (β : StandardYoungTableau μ → K)
     (hβ : ∀ (U : StandardYoungTableau μ) (k : ℕ) (hk : k + 1 < μ.card)
       (h : |axialDistance U.toTableau k hk| ≠ 1),
@@ -306,13 +311,13 @@ private theorem isSelfAdjoint_seminormalRep_T_of_swap (β : StandardYoungTableau
         Finset.sum_congr rfl fun U _ => by simp only [offDiagPart]; ring
     _ = 0 := by rw [← Finset.mul_sum, Finset.sum_sub_distrib, hoff, sub_self, mul_zero]
 
-/-- **The generators act self-adjointly** for the seminormal form at `Q = q ^ 2`. -/
+/-- *The generators act self-adjointly* for the seminormal form at $`Q = q^2`. -/
 theorem isSelfAdjoint_seminormalForm_seminormalRep_T (i : Fin (μ.card - 1)) :
     (seminormalForm ((q : K) ^ 2) μ).IsSelfAdjoint (seminormalRep q μ hμ (T q i)) :=
   isSelfAdjoint_seminormalRep_T_of_swap _ (seminormalGamma_swap_mul _) i
 
-/-- **The seminormal form is invariant**: for every `x` in `H_n(q)` and its reversal `x*`, with
-`T_w* = T_(w⁻¹)`, `⟨x φ, ψ⟩ = ⟨φ, x* ψ⟩`. -/
+/-- *The seminormal form is invariant*: for every {lean}`x` in $`H_n(q)` and its reversal $`x^*`,
+with $`T_w^* = T_{w^{-1}}`, $`\langle x \varphi, \psi\rangle = \langle\varphi, x^* \psi\rangle`. -/
 theorem isAdjointPair_seminormalForm_seminormalRep_reverse (x : TypeAHeckeAlgebra K q μ.card) :
     LinearMap.IsAdjointPair (seminormalForm ((q : K) ^ 2) μ) (seminormalForm ((q : K) ^ 2) μ)
       (seminormalRep q μ hμ x) (seminormalRep q μ hμ (reverse q x)) :=
@@ -345,7 +350,7 @@ private theorem apply_single_single_eq_zero {B : LinearMap.BilinForm K (Standard
   exact (mul_eq_zero.mp h').resolve_left (sub_ne_zero.mpr hsep)
 
 /-- For a form making the generators self-adjoint, the values on the tableau vectors satisfy the
-exchange relation of `seminormalGamma_swap_mul`. -/
+exchange relation of {name}`seminormalGamma_swap_mul`. -/
 private theorem apply_single_swap_mul {B : LinearMap.BilinForm K (StandardYoungTableau μ → K)}
     (hB : ∀ i, B.IsSelfAdjoint (seminormalRep q μ hμ (T q i))) (U : StandardYoungTableau μ)
     (k : ℕ) (hk : k + 1 < μ.card) (h : |axialDistance U.toTableau k hk| ≠ 1) :
@@ -367,8 +372,8 @@ private theorem apply_single_swap_mul {B : LinearMap.BilinForm K (StandardYoungT
   apply mul_left_cancel₀ hq
   linear_combination hT
 
-/-- **The invariant forms of a seminormal representation.** Under the split-semisimplicity
-criterion `[d]_Q ≠ 0` for `0 < d ≤ n`, with `Q = q ^ 2` and `n` the number of cells of `μ`, a
+/-- *The invariant forms of a seminormal representation.* Under the split-semisimplicity criterion
+$`[d]_Q \ne 0` for $`0 < d \le n`, with $`Q = q^2` and $`n` the number of cells of {lean}`μ`, a
 bilinear form makes every generator act self-adjointly exactly when it is a scalar multiple of the
 seminormal form. -/
 theorem forall_isSelfAdjoint_seminormalRep_T_iff

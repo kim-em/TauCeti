@@ -7,20 +7,24 @@ module
 
 public import TauCeti.AlgebraicGeometry.AbelianScheme.Isogeny.Basic
 public import TauCeti.AlgebraicGeometry.GroupScheme.Torsor.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An abelian-scheme isogeny as a torsor
 
-An isogeny `f : A ⟶ B` of abelian schemes is an fppf torsor over `B` under its
-scheme-theoretic kernel pulled back to `B`. More generally, for any flat surjective
-homomorphism `f`, the group-scheme theorem `CategoryTheory.Grp.isTorsor_kernel` applies
-directly to `toGrpFunctor.map f`: the instances in `TauCeti.AlgebraicGeometry.AbelianScheme.Basic`
-transfer flatness, surjectivity and local finite presentation to its underlying morphism.
+An isogeny $`f : A \longrightarrow B` of abelian schemes is an fppf torsor over $`B` under its
+scheme-theoretic kernel pulled back to $`B`. More generally, for any flat surjective homomorphism
+$`f`, the group-scheme theorem {name}`CategoryTheory.Grp.isTorsor_kernel` applies directly to
+{forward_lean (ns := TauCeti.AlgebraicGeometry.AbelianScheme.IsIsogeny)}`toGrpFunctor.map f`: the
+instances in {module}`TauCeti.AlgebraicGeometry.AbelianScheme.Basic` transfer flatness, surjectivity
+and local finite presentation to its underlying morphism.
 
 ## References
 
-* G. Faltings and C.-L. Chai, *Degeneration of Abelian Varieties*, Chapter I, §1.
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §2.4.
+* G. Faltings and C.-L. Chai, _Degeneration of Abelian Varieties_, Chapter I, §1.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §2.4.
 -/
 
 public section

@@ -6,48 +6,58 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.TrivSqZeroExt.MapEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semilinear functoriality of trivial square-zero extensions
 
-Mathlib's `TrivSqZeroExt.map` applies an `R`-linear map `f : M →ₗ[R] N` on the square-zero part
-while keeping the base ring `R` fixed, and `LinearEquiv.trivSqZeroExtCongr` in
-`TauCeti.Algebra.TrivSqZeroExt.MapEquiv` packages the case of a linear equivalence. This file
-extends functoriality to morphisms that also vary the base ring or algebra: given `a : R →+* S`
-and an `a`-semilinear map `f : M →ₛₗ[a] N` between symmetric bimodules,
-`LinearMap.trivSqZeroExtMapRingHom f` is the induced ring homomorphism
-`TrivSqZeroExt R M →+* TrivSqZeroExt S N` sending `(r, m) ↦ (a r, f m)`.
+Mathlib's {name}`TrivSqZeroExt.map` applies an $`R`-linear map $`f \colon M \to N` on the
+square-zero part while keeping the base ring $`R` fixed, and {name}`LinearEquiv.trivSqZeroExtCongr`
+in {module}`TauCeti.Algebra.TrivSqZeroExt.MapEquiv` packages the case of a linear equivalence. This
+file extends functoriality to morphisms that also vary the base ring or algebra: given a ring
+homomorphism $`a \colon R \to S` and an $`a`-semilinear map $`f \colon M \to N` between symmetric
+bimodules, {forward}`LinearMap.trivSqZeroExtMapRingHom` applied to $`f` is the induced ring
+homomorphism from $`\operatorname{TrivSqZeroExt}(R, M)` to $`\operatorname{TrivSqZeroExt}(S, N)`
+sending $`(r, m) \mapsto (a r, f m)`.
 
 ## Main definitions and results
 
-* `LinearMap.trivSqZeroExtMapRingHom`, `LinearMap.fst_trivSqZeroExtMapRingHom`,
-  `LinearMap.snd_trivSqZeroExtMapRingHom`, `LinearMap.trivSqZeroExtMapRingHom_inl`,
-  `LinearMap.trivSqZeroExtMapRingHom_inr`, `LinearMap.trivSqZeroExtMapRingHom_id`,
-  `LinearMap.trivSqZeroExtMapRingHom_comp`,
-  `LinearMap.trivSqZeroExtMapRingHom_eq_toRingHom_map`: the induced ring homomorphism,
-  functoriality, and agreement with `TrivSqZeroExt.map`.
-* `LinearMap.trivSqZeroExtMapRingHom_injective_iff`,
-  `LinearMap.trivSqZeroExtMapRingHom_surjective_iff`,
-  `LinearMap.trivSqZeroExtMapRingHom_bijective_iff`: injectivity, surjectivity, and bijectivity
-  criteria in terms of `a` and `f`.
-* `LinearEquiv.trivSqZeroExtMapRingEquiv`, `LinearEquiv.coe_trivSqZeroExtMapRingEquiv`,
-  `LinearEquiv.toRingHom_trivSqZeroExtMapRingEquiv`, `LinearEquiv.trivSqZeroExtMapRingEquiv_symm`,
-  `LinearEquiv.trivSqZeroExtMapRingEquiv_refl`, `LinearEquiv.trivSqZeroExtMapRingEquiv_trans`,
-  `LinearEquiv.trivSqZeroExtMapRingEquiv_eq_toRingEquiv_trivSqZeroExtCongr`: the induced ring
-  equivalence, its coercion/inverse/functoriality laws, and agreement with
-  `LinearEquiv.trivSqZeroExtCongr`.
-* `AlgHom.trivSqZeroExtMapAlgHom`, `AlgHom.coe_trivSqZeroExtMapAlgHom`,
-  `AlgHom.toRingHom_trivSqZeroExtMapAlgHom`, `AlgHom.fst_trivSqZeroExtMapAlgHom`,
-  `AlgHom.snd_trivSqZeroExtMapAlgHom`, `AlgHom.trivSqZeroExtMapAlgHom_id`,
-  `AlgHom.trivSqZeroExtMapAlgHom_comp`, `AlgHom.fstHom_comp_trivSqZeroExtMapAlgHom`:
-  the `k`-algebra homomorphism version.
+* {forward}`LinearMap.trivSqZeroExtMapRingHom`, {forward}`LinearMap.fst_trivSqZeroExtMapRingHom`,
+  {forward}`LinearMap.snd_trivSqZeroExtMapRingHom`,
+  {forward}`LinearMap.trivSqZeroExtMapRingHom_inl`,
+  {forward}`LinearMap.trivSqZeroExtMapRingHom_inr`, {forward}`LinearMap.trivSqZeroExtMapRingHom_id`,
+  {forward}`LinearMap.trivSqZeroExtMapRingHom_comp`,
+  {forward}`LinearMap.trivSqZeroExtMapRingHom_eq_toRingHom_map`: the induced ring homomorphism,
+  functoriality, and agreement with {name}`TrivSqZeroExt.map`.
+* {forward}`LinearMap.trivSqZeroExtMapRingHom_injective_iff`,
+  {forward}`LinearMap.trivSqZeroExtMapRingHom_surjective_iff`,
+  {forward}`LinearMap.trivSqZeroExtMapRingHom_bijective_iff`: injectivity, surjectivity, and
+  bijectivity criteria in terms of $`a` and $`f`.
+* {forward}`LinearEquiv.trivSqZeroExtMapRingEquiv`,
+  {forward}`LinearEquiv.coe_trivSqZeroExtMapRingEquiv`,
+  {forward}`LinearEquiv.toRingHom_trivSqZeroExtMapRingEquiv`,
+  {forward}`LinearEquiv.trivSqZeroExtMapRingEquiv_symm`,
+  {forward}`LinearEquiv.trivSqZeroExtMapRingEquiv_refl`,
+  {forward}`LinearEquiv.trivSqZeroExtMapRingEquiv_trans`,
+  {forward}`LinearEquiv.trivSqZeroExtMapRingEquiv_eq_toRingEquiv_trivSqZeroExtCongr`: the induced
+  ring equivalence, its coercion/inverse/functoriality laws, and agreement with
+  {name}`LinearEquiv.trivSqZeroExtCongr`.
+* {forward}`AlgHom.trivSqZeroExtMapAlgHom`, {forward}`AlgHom.coe_trivSqZeroExtMapAlgHom`,
+  {forward}`AlgHom.toRingHom_trivSqZeroExtMapAlgHom`, {forward}`AlgHom.fst_trivSqZeroExtMapAlgHom`,
+  {forward}`AlgHom.snd_trivSqZeroExtMapAlgHom`, {forward}`AlgHom.trivSqZeroExtMapAlgHom_id`,
+  {forward}`AlgHom.trivSqZeroExtMapAlgHom_comp`,
+  {forward}`AlgHom.fstHom_comp_trivSqZeroExtMapAlgHom`: the $`k`-algebra homomorphism version.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0,
-Copyright 2026 Anthropic, PBC), synced in `leanprover-community/riemann-hypothesis` at commit
-`cf8d57980d503952316f62ee86a46790e7d60e8c`, file `src/Lib/Cohomology/Hodge/Site.lean`
-(`New.Variety.HodgeTest.sqZeroExt`).
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright
+2026 Anthropic, PBC), synced in
+[leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis)
+at commit cf8d57980d503952316f62ee86a46790e7d60e8c, file
+[src/Lib/Cohomology/Hodge/Site.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/cf8d57980d503952316f62ee86a46790e7d60e8c/src/Lib/Cohomology/Hodge/Site.lean)
+(the source's definition New.Variety.HodgeTest.sqZeroExt).
 -/
 
 public section
@@ -66,9 +76,9 @@ variable {R : Type u₁} {S : Type u₂} {T : Type u₃} {M : Type v₁} {N : Ty
   [AddCommMonoid N] [Module S N] [Module Sᵐᵒᵖ N] [IsCentralScalar S N]
   [AddCommMonoid P] [Module T P] [Module Tᵐᵒᵖ P] [IsCentralScalar T P]
 
-/-- For a ring homomorphism `a : R →+* S` and an `a`-semilinear map `f : M →ₛₗ[a] N` between
-symmetric bimodules, the induced ring homomorphism `R ⊕ M →+* S ⊕ N` sending
-`(r, m) ↦ (a r, f m)`. -/
+/-- For a ring homomorphism {lean}`a : R →+* S` and an {lean}`a`-semilinear map
+{lean}`f : M →ₛₗ[a] N` between symmetric bimodules, the induced ring homomorphism
+{lean}`TrivSqZeroExt R M →+* TrivSqZeroExt S N` sending $`(r, m) \mapsto (a r, f m)`. -/
 def trivSqZeroExtMapRingHom {a : R →+* S} (f : M →ₛₗ[a] N) : tsze R M →+* tsze S N where
   toFun x := TrivSqZeroExt.inl (a x.fst) + TrivSqZeroExt.inr (f x.snd)
   map_one' := TrivSqZeroExt.ext (by simp) (by simp)
@@ -108,21 +118,24 @@ theorem trivSqZeroExtMapRingHom_eq_toRingHom_map {R' : Type u₁} {M' : Type v�
     (f : M' →ₗ[R'] N') : f.trivSqZeroExtMapRingHom = (TrivSqZeroExt.map f).toRingHom :=
   RingHom.ext fun _ ↦ TrivSqZeroExt.ext (by simp) (by simp)
 
-/-- As a bare function `R × M → S × N`, `f.trivSqZeroExtMapRingHom` is `Prod.map a f`. -/
+/-- As a bare function $`R \times M \to S \times N`, {lean}`f.trivSqZeroExtMapRingHom` is
+{lean}`Prod.map a f`. -/
 theorem coe_trivSqZeroExtMapRingHom {a : R →+* S} (f : M →ₛₗ[a] N) :
     (⇑f.trivSqZeroExtMapRingHom : R × M → S × N) = Prod.map a f :=
   funext fun x ↦ Prod.ext (fst_trivSqZeroExtMapRingHom f x) (snd_trivSqZeroExtMapRingHom f x)
 
-/-- The induced ring homomorphism `f.trivSqZeroExtMapRingHom : R ⊕ M →+* S ⊕ N` is injective if
-and only if both `a` and `f` are injective. -/
+/-- The induced ring homomorphism
+{lean}`(f.trivSqZeroExtMapRingHom : TrivSqZeroExt R M →+* TrivSqZeroExt S N)` is injective if and
+only if both {lean}`a` and {lean}`f` are injective. -/
 @[simp]
 theorem trivSqZeroExtMapRingHom_injective_iff {a : R →+* S} (f : M →ₛₗ[a] N) :
     Function.Injective f.trivSqZeroExtMapRingHom ↔ Function.Injective a ∧ Function.Injective f := by
   rw [coe_trivSqZeroExtMapRingHom]
   exact Prod.map_injective
 
-/-- The induced ring homomorphism `f.trivSqZeroExtMapRingHom : R ⊕ M →+* S ⊕ N` is surjective if
-and only if both `a` and `f` are surjective. -/
+/-- The induced ring homomorphism
+{lean}`(f.trivSqZeroExtMapRingHom : TrivSqZeroExt R M →+* TrivSqZeroExt S N)` is surjective if and
+only if both {lean}`a` and {lean}`f` are surjective. -/
 @[simp]
 theorem trivSqZeroExtMapRingHom_surjective_iff {a : R →+* S} (f : M →ₛₗ[a] N) :
     Function.Surjective f.trivSqZeroExtMapRingHom ↔
@@ -130,8 +143,9 @@ theorem trivSqZeroExtMapRingHom_surjective_iff {a : R →+* S} (f : M →ₛₗ[
   rw [coe_trivSqZeroExtMapRingHom]
   exact Prod.map_surjective
 
-/-- The induced ring homomorphism `f.trivSqZeroExtMapRingHom : R ⊕ M →+* S ⊕ N` is bijective if
-and only if both `a` and `f` are bijective. -/
+/-- The induced ring homomorphism
+{lean}`(f.trivSqZeroExtMapRingHom : TrivSqZeroExt R M →+* TrivSqZeroExt S N)` is bijective if and
+only if both {lean}`a` and {lean}`f` are bijective. -/
 @[simp]
 theorem trivSqZeroExtMapRingHom_bijective_iff {a : R →+* S} (f : M →ₛₗ[a] N) :
     Function.Bijective f.trivSqZeroExtMapRingHom ↔ Function.Bijective a ∧ Function.Bijective f := by
@@ -148,8 +162,9 @@ variable {R : Type u₁} {S : Type u₂} {T : Type u₃} {M : Type v₁} {N : Ty
   [AddCommMonoid N] [Module S N] [Module Sᵐᵒᵖ N] [IsCentralScalar S N]
   [AddCommMonoid P] [Module T P] [Module Tᵐᵒᵖ P] [IsCentralScalar T P]
 
-/-- A semilinear equivalence `f : M ≃ₛₗ[a] N` over an inverse pair of ring homomorphisms `a`, `a'`
-between symmetric bimodules induces a ring equivalence `R ⊕ M ≃+* S ⊕ N`. -/
+/-- A semilinear equivalence {lean}`f : M ≃ₛₗ[a] N` over an inverse pair of ring homomorphisms
+{lean}`a`, {lean}`a'` between symmetric bimodules induces a ring equivalence
+{lean}`TrivSqZeroExt R M ≃+* TrivSqZeroExt S N`. -/
 def trivSqZeroExtMapRingEquiv {a : R →+* S} {a' : S →+* R}
     [RingHomInvPair a a'] [RingHomInvPair a' a] (f : M ≃ₛₗ[a] N) : tsze R M ≃+* tsze S N :=
   { f.toLinearMap.trivSqZeroExtMapRingHom with
@@ -211,9 +226,9 @@ variable {k : Type w} {A : Type u₁} {B : Type u₂} {C : Type u₃}
   [AddCommMonoid P] [Module C P] [Module Cᵐᵒᵖ P] [SMulCommClass C Cᵐᵒᵖ P] [IsCentralScalar C P]
   [Module k P] [IsScalarTower k C P] [IsScalarTower k Cᵐᵒᵖ P]
 
-/-- For a `k`-algebra homomorphism `a : A →ₐ[k] B` and an `a`-semilinear map
-`f : M →ₛₗ[a.toRingHom] N`, the induced `k`-algebra homomorphism
-`TrivSqZeroExt A M →ₐ[k] TrivSqZeroExt B N`. -/
+/-- For a {lean}`k`-algebra homomorphism {lean}`a : A →ₐ[k] B` and an {lean}`a`-semilinear map
+{lean}`f : M →ₛₗ[a.toRingHom] N`, the induced {lean}`k`-algebra homomorphism
+{lean}`TrivSqZeroExt A M →ₐ[k] TrivSqZeroExt B N`. -/
 def trivSqZeroExtMapAlgHom (a : A →ₐ[k] B) (f : M →ₛₗ[a.toRingHom] N) :
     tsze A M →ₐ[k] tsze B N :=
   { f.trivSqZeroExtMapRingHom with
@@ -235,7 +250,8 @@ theorem coe_trivSqZeroExtMapAlgHom (a : A →ₐ[k] B) (f : M →ₛₗ[a.toRing
     (x : tsze A M) : (a.trivSqZeroExtMapAlgHom f x).snd = f x.snd := by
   rw [coe_trivSqZeroExtMapAlgHom, LinearMap.snd_trivSqZeroExtMapRingHom]
 
-/-- Evaluating `trivSqZeroExtMapAlgHom` on `x` gives `inl (a x.fst) + inr (f x.snd)`. -/
+/-- Evaluating {name}`trivSqZeroExtMapAlgHom` on {lean}`x` gives
+{lean}`inl (a x.fst) + inr (f x.snd)`. -/
 theorem trivSqZeroExtMapAlgHom_apply (a : A →ₐ[k] B) (f : M →ₛₗ[a.toRingHom] N)
     (x : tsze A M) : a.trivSqZeroExtMapAlgHom f x = inl (a x.fst) + inr (f x.snd) :=
   TrivSqZeroExt.ext

@@ -8,56 +8,65 @@ module
 public import TauCeti.Algebra.TypeAHeckeAlgebra.ReducedWord
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Star
 public import TauCeti.GroupTheory.Perm.LongestElement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The diagram-turnover automorphism and longest-element conjugation
 
-Reversing the order of the `n` strands sends the crossing `i` between strands `i` and `i + 1` to
-the crossing `i.rev = n - 2 - i`. Since the quadratic, braid and distant-commutation relations of
-`TypeAHeckeAlgebra R q n` are preserved by `i ↦ i.rev`, this defines an involutive `R`-algebra
-automorphism `TauCeti.TypeAHeckeAlgebra.strandRevEquiv q n` (diagram turnover). It exchanges the
-prefix inclusion `strandIncl`, which adds an uncrossed last strand, with the shifted-tail inclusion
-`tailIncl`, which adds an uncrossed first strand, and commutes with the real-parameter star
-involution.
+Reversing the order of the $`n` strands sends the crossing $`i` between strands $`i` and $`i + 1` to
+the crossing $`\operatorname{rev}(i) = n - 2 - i`. Since the quadratic, braid and
+distant-commutation relations of {name}`TauCeti.TypeAHeckeAlgebra` over $`R` with parameters $`q`
+and $`n` are preserved by $`i \mapsto \operatorname{rev}(i)`, this defines an involutive
+$`R`-algebra automorphism {forward}`TauCeti.TypeAHeckeAlgebra.strandRevEquiv` applied to $`q` and
+$`n` (diagram turnover). It exchanges the prefix inclusion
+{forward_lean (ns := TauCeti.TypeAHeckeAlgebra)}`strandIncl`, which adds an uncrossed last strand,
+with the shifted-tail inclusion {name}`TauCeti.TypeAHeckeAlgebra.tailIncl`, which adds an uncrossed
+first strand, and commutes with the real-parameter star involution.
 
-In any Coxeter system `cs` of type `A_(n-1)` with an element `w₀` whose conjugation
-reverses the simple reflections (`w₀ * s i = s i.rev * w₀`), the basis element `Tw q cs w₀`
-implements diagram turnover as an inner automorphism:
+In any Coxeter system $`cs` of type $`A_{n-1}` with an element $`w_0` whose conjugation reverses the
+simple reflections ($`w_0 \cdot s(i) = s(\operatorname{rev}(i)) \cdot w_0`), the basis element
+$`\operatorname{Tw}(q, cs, w_0)` implements diagram turnover as an inner automorphism:
 
-`Tw q cs w₀ * x = strandRevEquiv q n x * Tw q cs w₀`.
+$`\operatorname{Tw}(q, cs, w_0) \cdot x = \operatorname{strandRevEquiv}(q, n)(x) \cdot \operatorname{Tw}(q, cs, w_0)`.
 
-Because `Tw q cs w₀` is a unit, concrete specialization to `Fin.revPerm` in
-`TauCeti.permCoxeterSystem n` shows that `strandRevEquiv q n` is an inner automorphism over every
-commutative ring `R` and unit parameter `q`. Consequently it fixes every central element of
-`TypeAHeckeAlgebra R q n` and leaves every tracial map invariant.
+Because $`\operatorname{Tw}(q, cs, w_0)` is a unit, concrete specialization to {name}`Fin.revPerm`
+in {forward_lean}`TauCeti.permCoxeterSystem n` shows that
+{forward}`TauCeti.TypeAHeckeAlgebra.strandRevEquiv` for $`q` and $`n` is an inner automorphism over
+every commutative ring $`R` and unit parameter $`q`. Consequently it fixes every central element of
+$`\operatorname{TypeAHeckeAlgebra}(R, q, n)` and leaves every tracial map invariant.
 
 ## Main definitions
 
-* `TauCeti.TypeAHeckeAlgebra.strandRevEquiv`: the involutive algebra automorphism sending `T q i`
-  to `T q i.rev`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.strandRevEquiv`: the involutive algebra automorphism sending
+  $`T(q, i)` to $`T(q, \operatorname{rev}(i))`.
 
 ## Main results
 
-* `TauCeti.TypeAHeckeAlgebra.strandRevEquiv_strandIncl` and
-  `TauCeti.TypeAHeckeAlgebra.strandRevEquiv_tailIncl`: diagram turnover exchanges `strandIncl` and
-  `tailIncl`.
-* `TauCeti.TypeAHeckeAlgebra.strandRevEquiv_star`: diagram turnover commutes with the
+* {forward}`TauCeti.TypeAHeckeAlgebra.strandRevEquiv_strandIncl` and
+  {forward}`TauCeti.TypeAHeckeAlgebra.strandRevEquiv_tailIncl`: diagram turnover exchanges
+  {forward_lean (ns := TauCeti.TypeAHeckeAlgebra)}`strandIncl` and
+  {name}`TauCeti.TypeAHeckeAlgebra.tailIncl`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.strandRevEquiv_star`: diagram turnover commutes with the
   real-parameter involution.
-* `TauCeti.TypeAHeckeAlgebra.Tw_mul_of_conj_rev` and `TauCeti.TypeAHeckeAlgebra.Tw_revPerm_mul`:
-  a PBW element reversing the simple reflections implements `strandRevEquiv`; in particular,
-  this holds for the longest permutation `Fin.revPerm`.
-* `TauCeti.TypeAHeckeAlgebra.strandRevEquiv_Tw` and
-  `TauCeti.TypeAHeckeAlgebra.strandRevEquiv_Tw_permCoxeterSystem`: action on the standard basis
-  `T_w`.
-* `TauCeti.TypeAHeckeAlgebra.strandRevEquiv_eq_self_of_mem_center` and
-  `TauCeti.TypeAHeckeAlgebra.apply_strandRevEquiv_of_mul_comm`: diagram turnover fixes the center
-  and preserves every tracial map.
+* {forward}`TauCeti.TypeAHeckeAlgebra.Tw_mul_of_conj_rev` and
+  {forward}`TauCeti.TypeAHeckeAlgebra.Tw_revPerm_mul`: a PBW element reversing the simple
+  reflections implements
+  {forward (full := TauCeti.TypeAHeckeAlgebra.strandRevEquiv)}`strandRevEquiv`; in particular, this
+  holds for the longest permutation {name}`Fin.revPerm`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.strandRevEquiv_Tw` and
+  {forward}`TauCeti.TypeAHeckeAlgebra.strandRevEquiv_Tw_permCoxeterSystem`: action on the standard
+  basis $`T_w`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.strandRevEquiv_eq_self_of_mem_center` and
+  {forward}`TauCeti.TypeAHeckeAlgebra.apply_strandRevEquiv_of_mul_comm`: diagram turnover fixes the
+  center and preserves every tracial map.
 
 ## References
 
-* M. Geck and G. Pfeiffer, *Characters of Finite Coxeter Groups and Iwahori-Hecke Algebras*,
+* M. Geck and G. Pfeiffer, _Characters of Finite Coxeter Groups and Iwahori-Hecke Algebras_,
   OUP (2000), Section 4.4 and Chapter 7.
-* C. Kassel and V. Turaev, *Braid Groups*, Springer GTM 247 (2008), Section 4.2.
+* C. Kassel and V. Turaev, _Braid Groups_, Springer GTM 247 (2008), Section 4.2.
 -/
 
 public section
@@ -88,15 +97,16 @@ private theorem strandRevHom_comp_self :
     (strandRevHom q n).comp (strandRevHom q n) = AlgHom.id R _ :=
   hom_ext fun i ↦ by simp [strandRevHom_T]
 
-/-- **Diagram turnover**: the involutive algebra automorphism of `TypeAHeckeAlgebra R q n`
-reversing the order of the `n` strands, sending each generator `T q i` to `T q i.rev`. -/
+/-- *Diagram turnover*: the involutive algebra automorphism of {lean}`TypeAHeckeAlgebra R q n`
+reversing the order of the {lean}`n` strands, sending each generator $`T(q, i)` to
+$`T(q, \operatorname{rev}(i))`. -/
 def strandRevEquiv : TypeAHeckeAlgebra R q n ≃ₐ[R] TypeAHeckeAlgebra R q n :=
   AlgEquiv.ofAlgHom (strandRevHom q n) (strandRevHom q n)
     (strandRevHom_comp_self q n) (strandRevHom_comp_self q n)
 
 variable {q n}
 
-/-- Diagram turnover sends the generator `T q i` to `T q i.rev`. -/
+/-- Diagram turnover sends the generator {lean}`T q i` to {lean}`T q i.rev`. -/
 @[simp]
 theorem strandRevEquiv_T (i : Fin (n - 1)) :
     strandRevEquiv q n (T q i) = T q i.rev :=
@@ -119,13 +129,13 @@ theorem strandRevEquiv_involutive :
     Function.Involutive (strandRevEquiv q n : TypeAHeckeAlgebra R q n → _) :=
   strandRevEquiv_strandRevEquiv
 
-/-- Diagram turnover sends the inverse of `T q i` to the inverse of `T q i.rev`. -/
+/-- Diagram turnover sends the inverse of {lean}`T q i` to the inverse of {lean}`T q i.rev`. -/
 theorem strandRevEquiv_val_inv_unitT (i : Fin (n - 1)) :
     strandRevEquiv q n (↑(unitT q i)⁻¹ : TypeAHeckeAlgebra R q n) = ↑(unitT q i.rev)⁻¹ := by
   simp [val_inv_unitT]
 
-/-- Diagram turnover exchanges adding a last strand (`strandIncl`) with adding a first strand
-(`tailIncl`). -/
+/-- Diagram turnover exchanges adding a last strand ({name}`strandIncl`) with adding a first strand
+({name}`tailIncl`). -/
 @[simp]
 theorem strandRevEquiv_strandIncl (x : TypeAHeckeAlgebra R q n) :
     strandRevEquiv q (n + 1) (strandIncl R q n x) = tailIncl q n (strandRevEquiv q n x) := by
@@ -137,8 +147,8 @@ theorem strandRevEquiv_strandIncl (x : TypeAHeckeAlgebra R q n) :
       exact congrArg (T q) (Fin.ext <| by simp only [Fin.val_rev, Fin.val_castLE]; omega)
   exact AlgHom.congr_fun h x
 
-/-- Diagram turnover sends the shifted-tail inclusion `tailIncl` to the prefix inclusion
-`strandIncl`. -/
+/-- Diagram turnover sends the shifted-tail inclusion {name}`tailIncl` to the prefix inclusion
+{name}`strandIncl`. -/
 @[simp]
 theorem strandRevEquiv_tailIncl (x : TypeAHeckeAlgebra R q n) :
     strandRevEquiv q (n + 1) (tailIncl q n x) = strandIncl R q n (strandRevEquiv q n x) := by
@@ -179,8 +189,8 @@ section LongestElement
 
 variable {q : Rˣ} {n : ℕ} {W : Type*} [Group W]
 
-/-- If conjugation by `w₀` reverses the simple reflections, its PBW element implements diagram
-turnover: `Tw q cs w₀ * x = strandRevEquiv q n x * Tw q cs w₀` for every `x`. -/
+/-- If conjugation by {lean}`w₀` reverses the simple reflections, its PBW element implements diagram
+turnover: {lean}`Tw q cs w₀ * x = strandRevEquiv q n x * Tw q cs w₀` for every {lean}`x`. -/
 theorem Tw_mul_of_conj_rev (cs : CoxeterSystem (CoxeterMatrix.A (n - 1)) W) {w₀ : W}
     (hconj : ∀ i, w₀ * cs.simple i = cs.simple i.rev * w₀)
     (x : TypeAHeckeAlgebra R q n) :
@@ -198,8 +208,8 @@ theorem Tw_mul_of_conj_rev (cs : CoxeterSystem (CoxeterMatrix.A (n - 1)) W) {w�
   | add x y _ _ hx hy => rw [mul_add, hx, hy, map_add, add_mul]
   | mul x y _ _ hx hy => rw [← mul_assoc, hx, mul_assoc, hy, ← mul_assoc, map_mul]
 
-/-- Diagram turnover acts on the standard basis `Tw` by longest-element conjugation of the indexing
-Coxeter group element. -/
+/-- Diagram turnover acts on the standard basis {name}`Tw` by longest-element conjugation of the
+indexing Coxeter group element. -/
 theorem strandRevEquiv_Tw (cs : CoxeterSystem (CoxeterMatrix.A (n - 1)) W) {w₀ : W}
     (hw₀ : cs.IsLongest w₀) (hconj : ∀ i, w₀ * cs.simple i = cs.simple i.rev * w₀) (w : W) :
     strandRevEquiv q n (Tw q cs w) = Tw q cs (w₀ * w * w₀) := by
@@ -228,23 +238,23 @@ theorem strandRevEquiv_Tw_longest (cs : CoxeterSystem (CoxeterMatrix.A (n - 1)) 
     strandRevEquiv q n (Tw q cs w₀) = Tw q cs w₀ := by
   rw [strandRevEquiv_Tw cs hw₀ hconj, hw₀.mul_self, one_mul]
 
-/-- In `TauCeti.permCoxeterSystem n`, the basis element of `Fin.revPerm` intertwines every element
-with its diagram turnover. -/
+/-- In {lean}`TauCeti.permCoxeterSystem n`, the basis element of {name}`Fin.revPerm` intertwines
+every element with its diagram turnover. -/
 theorem Tw_revPerm_mul (x : TypeAHeckeAlgebra R q n) :
     Tw q (permCoxeterSystem n) Fin.revPerm * x =
       strandRevEquiv q n x * Tw q (permCoxeterSystem n) Fin.revPerm :=
   Tw_mul_of_conj_rev (permCoxeterSystem n)
     (fun i ↦ by simpa using BraidGroup.revPerm_mul_transposition i) x
 
-/-- On the permutation basis `Tw` of `TauCeti.permCoxeterSystem n`, diagram turnover conjugates the
-indexing permutation by `Fin.revPerm`. -/
+/-- On the permutation basis {name}`Tw` of {lean}`TauCeti.permCoxeterSystem n`, diagram turnover
+conjugates the indexing permutation by {name}`Fin.revPerm`. -/
 theorem strandRevEquiv_Tw_permCoxeterSystem (σ : Equiv.Perm (Fin n)) :
     strandRevEquiv q n (Tw q (permCoxeterSystem n) σ) =
       Tw q (permCoxeterSystem n) (Fin.revPerm * σ * Fin.revPerm) :=
   strandRevEquiv_Tw (permCoxeterSystem n) (isLongest_permCoxeterSystem_revPerm n)
     (fun i ↦ by simpa using BraidGroup.revPerm_mul_transposition i) σ
 
-/-- Diagram turnover fixes every central element of `TypeAHeckeAlgebra R q n`. -/
+/-- Diagram turnover fixes every central element of {lean}`TypeAHeckeAlgebra R q n`. -/
 theorem strandRevEquiv_eq_self_of_mem_center {x : TypeAHeckeAlgebra R q n}
     (hx : x ∈ Subalgebra.center R (TypeAHeckeAlgebra R q n)) :
     strandRevEquiv q n x = x := by
@@ -254,7 +264,7 @@ theorem strandRevEquiv_eq_self_of_mem_center {x : TypeAHeckeAlgebra R q n}
   exact (isUnit_Tw (R := R) (q := q) (permCoxeterSystem n) Fin.revPerm).mul_right_cancel
     ((Tw_revPerm_mul x).symm.trans hcomm)
 
-/-- Every tracial map out of `TypeAHeckeAlgebra R q n` is invariant under diagram turnover. -/
+/-- Every tracial map out of {lean}`TypeAHeckeAlgebra R q n` is invariant under diagram turnover. -/
 theorem apply_strandRevEquiv_of_mul_comm {α : Type*} {f : TypeAHeckeAlgebra R q n → α}
     (hf : ∀ x y, f (x * y) = f (y * x)) (x : TypeAHeckeAlgebra R q n) :
     f (strandRevEquiv q n x) = f x := by

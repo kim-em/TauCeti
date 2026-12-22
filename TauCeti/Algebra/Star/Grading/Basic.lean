@@ -12,44 +12,64 @@ public import Mathlib.Algebra.Star.UnitaryStarAlgAut
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.Module
 public import TauCeti.Algebra.Star.Unitary.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `ℤ/2`-graded star algebras
+# $`\mathbb{Z}/2`-graded star algebras
 
-A `ℤ/2`-grading of a complex star algebra `A` is an involutive `⋆`-automorphism `γ`
-(Blackadar, *K-Theory for Operator Algebras*, Definition 14.1.1), as used for Kasparov cycles.
-Equivalently, `A` splits as the direct sum of the even part `{a | γ a = a}` and the odd part
-`{a | γ a = -a}`, with the parity rules of a superalgebra. A grading is called inner if it is
-conjugation `a ↦ u a u` by a self-adjoint unitary `u`.
+A $`\mathbb{Z}/2`-grading of a complex star algebra $`A` is an involutive $`\star`-automorphism
+$`\gamma` (Blackadar, _K-Theory for Operator Algebras_, Definition 14.1.1), as used for Kasparov
+cycles. Equivalently, $`A` splits as the direct sum of the even part $`\{a \mid \gamma(a) = a\}` and
+the odd part $`\{a \mid \gamma(a) = -a\}`, with the parity rules of a superalgebra. A grading is
+called inner if it is conjugation $`a \mapsto u a u` by a self-adjoint unitary $`u`.
 
 ## Main declarations
 
-* `TauCeti.StarGrading A`: a grading, an involutive `⋆`-automorphism, coerced to functions through
-  `EquivLike`, `AlgEquivClass` and `StarRingEquivClass` instances; `StarGrading.trivial`, and
-  `StarGrading.op`, the grading of `Aᵐᵒᵖ` induced by a grading of `A`.
-* `TauCeti.StarGrading.even`, `odd`: the even `⋆`-subalgebra and the odd subspace, with the parity
-  rules `mul_mem_even_of_mem_odd`, `mul_mem_odd_of_mem_even_of_mem_odd`,
-  `mul_mem_odd_of_mem_odd_of_mem_even`, `star_mem_odd`.
-* `TauCeti.StarGrading.evenPart`, `oddPart`: the projections `a ↦ (a ± γ a) / 2`, with
-  `evenPart_add_oddPart`, `eq_zero_of_mem_even_of_mem_odd`, the direct-sum decomposition
-  `isCompl_even_odd` and its uniqueness `evenPart_eq_of_add`, `oddPart_eq_of_add`.
-* `TauCeti.StarGrading.ofSelfAdjointUnitary`: the inner grading `a ↦ u a u` of a self-adjoint
-  unitary `u`; its even elements commute with `u` (`mem_even_ofSelfAdjointUnitary_iff`) and its
-  odd elements anticommute with `u` (`mem_odd_ofSelfAdjointUnitary_iff`).
-* `TauCeti.StarGrading.IsGradedHom`: star homomorphisms commuting with the gradings, with
-  `isGradedHom_iff`, `IsGradedHom.map_apply`, `IsGradedHom.map_mem_even`, `map_mem_odd`,
-  `IsGradedHom.id`, `IsGradedHom.comp`.
+* {forward}`TauCeti.StarGrading` $`A`: a grading, an involutive $`\star`-automorphism, coerced to
+  functions through {name}`EquivLike`, {name}`AlgEquivClass` and {name}`StarRingEquivClass`
+  instances; {forward (full := TauCeti.StarGrading.trivial)}`StarGrading.trivial`, and
+  {forward (full := TauCeti.StarGrading.op)}`StarGrading.op`, the grading of $`A^{mop}` induced by a
+  grading of $`A`.
+* {forward}`TauCeti.StarGrading.even`, {forward (full := TauCeti.StarGrading.odd)}`odd`: the even
+  $`\star`-subalgebra and the odd subspace, with the parity rules
+  {forward (full := TauCeti.StarGrading.mul_mem_even_of_mem_odd)}`mul_mem_even_of_mem_odd`,
+  {forward (full := TauCeti.StarGrading.mul_mem_odd_of_mem_even_of_mem_odd)}`mul_mem_odd_of_mem_even_of_mem_odd`,
+  {forward (full := TauCeti.StarGrading.mul_mem_odd_of_mem_odd_of_mem_even)}`mul_mem_odd_of_mem_odd_of_mem_even`,
+  {forward (full := TauCeti.StarGrading.star_mem_odd)}`star_mem_odd`.
+* {forward}`TauCeti.StarGrading.evenPart`, {forward (full := TauCeti.StarGrading.oddPart)}`oddPart`:
+  the projections $`a \mapsto (a \pm \gamma a) / 2`, with
+  {forward (full := TauCeti.StarGrading.evenPart_add_oddPart)}`evenPart_add_oddPart`,
+  {forward (full := TauCeti.StarGrading.eq_zero_of_mem_even_of_mem_odd)}`eq_zero_of_mem_even_of_mem_odd`,
+  the direct-sum decomposition
+  {forward (full := TauCeti.StarGrading.isCompl_even_odd)}`isCompl_even_odd` and its uniqueness
+  {forward (full := TauCeti.StarGrading.evenPart_eq_of_add)}`evenPart_eq_of_add`,
+  {forward (full := TauCeti.StarGrading.oddPart_eq_of_add)}`oddPart_eq_of_add`.
+* {forward}`TauCeti.StarGrading.ofSelfAdjointUnitary`: the inner grading $`a \mapsto u a u` of a
+  self-adjoint unitary $`u`; its even elements commute with $`u`
+  ({forward (full := TauCeti.StarGrading.mem_even_ofSelfAdjointUnitary_iff)}`mem_even_ofSelfAdjointUnitary_iff`)
+  and its odd elements anticommute with $`u`
+  ({forward (full := TauCeti.StarGrading.mem_odd_ofSelfAdjointUnitary_iff)}`mem_odd_ofSelfAdjointUnitary_iff`).
+* {forward}`TauCeti.StarGrading.IsGradedHom`: star homomorphisms commuting with the gradings, with
+  {forward (full := TauCeti.StarGrading.isGradedHom_iff)}`isGradedHom_iff`,
+  {forward (full := TauCeti.StarGrading.IsGradedHom.map_apply)}`IsGradedHom.map_apply`,
+  {forward (full := TauCeti.StarGrading.IsGradedHom.map_mem_even)}`IsGradedHom.map_mem_even`,
+  {forward (full := TauCeti.StarGrading.IsGradedHom.map_mem_odd)}`map_mem_odd`,
+  {forward (full := TauCeti.StarGrading.IsGradedHom.id)}`IsGradedHom.id`,
+  {forward (full := TauCeti.StarGrading.IsGradedHom.comp)}`IsGradedHom.comp`.
 
 ## References
 
-* Bruce Blackadar, *K-Theory for Operator Algebras*, Definition 14.1.1 and Examples 14.1.2.
+* Bruce Blackadar, _K-Theory for Operator Algebras_, Definition 14.1.1 and Examples 14.1.2.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- A `ℤ/2`-grading of a complex star algebra `A`: an involutive `⋆`-automorphism of `A`. -/
+/-- A $`\mathbb{Z}/2`-grading of a complex star algebra {lean}`A`: an involutive
+$`\star`-automorphism of {lean}`A`. -/
 structure StarGrading (A : Type*) [NonUnitalRing A] [StarRing A] [Module ℂ A] where
   /-- The grading automorphism. -/
   toStarAlgEquiv : A ≃⋆ₐ[ℂ] A
@@ -99,7 +119,9 @@ def trivial : StarGrading A where
 
 @[simp] theorem trivial_apply (a : A) : trivial A a = a := (rfl)
 
-/-- The grading `op a ↦ op (γ a)` of `Aᵐᵒᵖ`, the coefficient algebra of right `A`-modules. -/
+/-- The grading $`\operatorname{op}(a) \mapsto \operatorname{op}(\gamma(a))` of $`A^{mop}`, the
+coefficient algebra of right {lean}`A`-modules.
+-/
 def op : StarGrading Aᵐᵒᵖ where
   toStarAlgEquiv :=
     { toFun a := MulOpposite.op (γ (MulOpposite.unop a))
@@ -118,13 +140,13 @@ def op : StarGrading Aᵐᵒᵖ where
 
 /-! ### Even and odd elements -/
 
-/-- The even part `{a | γ a = a}` of a grading, a `⋆`-subalgebra: the equalizer of `γ` and the
-identity. -/
+/-- The even part {lean}`{a | γ a = a}` of a grading, a $`\star`-subalgebra: the equalizer of
+{lean}`γ` and the identity. -/
 def even : NonUnitalStarSubalgebra ℂ A :=
   NonUnitalStarAlgHom.equalizer γ.toStarAlgEquiv.toNonUnitalStarAlgHom (.id ℂ A)
 
-/-- The odd part `{a | γ a = -a}` of a grading, a complex subspace: the locus where `γ` agrees
-with `-id`. -/
+/-- The odd part {lean}`{a | γ a = -a}` of a grading, a complex subspace: the locus where {lean}`γ`
+agrees with $`-\operatorname{id}`. -/
 def odd : Submodule ℂ A :=
   LinearMap.eqLocus (γ : A →ₗ[ℂ] A) (-LinearMap.id)
 
@@ -166,13 +188,13 @@ theorem mem_even_trivial (a : A) : a ∈ (trivial A).even := mem_even.mpr (trivi
 
 variable (γ)
 
-/-- The even part `(a + γ a) / 2` of an element. -/
+/-- The even part $`(a + \gamma a) / 2` of an element. -/
 noncomputable def evenPart : A →ₗ[ℂ] A where
   toFun a := (2 : ℂ)⁻¹ • (a + γ a)
   map_add' a b := by simp only [map_add, ← smul_add]; congr 1; abel
   map_smul' c a := by simp [smul_add, smul_comm (2 : ℂ)⁻¹ c]
 
-/-- The odd part `(a - γ a) / 2` of an element. -/
+/-- The odd part $`(a - \gamma a) / 2` of an element. -/
 noncomputable def oddPart : A →ₗ[ℂ] A where
   toFun a := (2 : ℂ)⁻¹ • (a - γ a)
   map_add' a b := by simp only [map_add, ← smul_add]; congr 1; abel
@@ -234,7 +256,7 @@ section Inner
 
 variable {A : Type*} [Ring A] [StarRing A] [Algebra ℂ A]
 
-/-- The inner grading `a ↦ u a u` given by a self-adjoint unitary `u`. -/
+/-- The inner grading $`a \mapsto u a u` given by a self-adjoint unitary {lean}`u`. -/
 def ofSelfAdjointUnitary (u : unitary A) (hu : IsSelfAdjoint (u : A)) : StarGrading A where
   toStarAlgEquiv := Unitary.conjStarAlgAut ℂ A u
   apply_apply' a := by
@@ -249,7 +271,8 @@ def ofSelfAdjointUnitary (u : unitary A) (hu : IsSelfAdjoint (u : A)) : StarGrad
   rw [← coe_toStarAlgEquiv]
   simp [ofSelfAdjointUnitary, hu.star_eq]
 
-/-- For an inner grading by `u`, an element is even exactly when it commutes with `u`. -/
+/-- For an inner grading by {lean}`u`, an element is even exactly when it commutes with {lean}`u`.
+-/
 theorem mem_even_ofSelfAdjointUnitary_iff (u : unitary A) (hu : IsSelfAdjoint (u : A)) {a : A} :
     a ∈ (ofSelfAdjointUnitary u hu).even ↔ (u : A) * a = a * u := by
   have h := Unitary.coe_mul_self_of_isSelfAdjoint u hu
@@ -259,7 +282,8 @@ theorem mem_even_ofSelfAdjointUnitary_iff (u : unitary A) (hu : IsSelfAdjoint (u
     rw [← mul_assoc, ← mul_assoc, h, one_mul]
   · rw [ha, mul_assoc, h, mul_one]
 
-/-- For an inner grading by `u`, an element is odd exactly when it anticommutes with `u`. -/
+/-- For an inner grading by {lean}`u`, an element is odd exactly when it anticommutes with
+{lean}`u`. -/
 theorem mem_odd_ofSelfAdjointUnitary_iff (u : unitary A) (hu : IsSelfAdjoint (u : A)) {a : A} :
     a ∈ (ofSelfAdjointUnitary u hu).odd ↔ (u : A) * a = -(a * u) := by
   have h := Unitary.coe_mul_self_of_isSelfAdjoint u hu
@@ -282,7 +306,8 @@ section Hom
 variable {B C : Type*} [NonUnitalRing B] [StarRing B] [Module ℂ B]
   [NonUnitalRing C] [StarRing C] [Module ℂ C]
 
-/-- A star homomorphism `φ` is graded for gradings `γ` of `A` and `δ` of `B` if `φ ∘ γ = δ ∘ φ`. -/
+/-- A star homomorphism {lean}`φ` is graded for gradings {lean}`γ` of {lean}`A` and {lean}`δ` of
+{lean}`B` if $`\varphi \circ \gamma = \delta \circ \varphi`. -/
 def IsGradedHom (γ : StarGrading A) (δ : StarGrading B) (φ : A →⋆ₙₐ[ℂ] B) : Prop :=
   ∀ a, φ (γ a) = δ (φ a)
 

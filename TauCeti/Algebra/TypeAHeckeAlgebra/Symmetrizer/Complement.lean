@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Complement
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Parabolic.PermutationModule
 
+set_option doc.verso true
+
 /-!
 # Complement symmetry of parabolic symmetrizer ideals
 
@@ -24,9 +26,9 @@ the involution twice, without inverting a quantum factorial.
 
 ## References
 
-* R. Dipper and G. James, *Representations of Hecke algebras of general linear groups*,
+* R. Dipper and G. James, _Representations of Hecke algebras of general linear groups_,
   Proc. London Math. Soc. (3) 52 (1986), 20–52, Section 3.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Chapter 3.
 -/
 
@@ -129,7 +131,7 @@ theorem coe_parabolicEigenSumComplementEquiv_symm_apply {a : R}
   rw [AlgEquiv.coe_symm_toLinearEquiv, complementEquiv_symm]
 
 /-- The parabolic ideal equivalence intertwines left multiplication with its complement
-twist. The equivalence is semilinear for the Hecke action along `complementEquiv`. -/
+twist. The equivalence is semilinear for the Hecke action along {name}`complementEquiv`. -/
 theorem parabolicEigenSumComplementEquiv_smul {a : R}
     (ha : a * a = ((q : R) - ↑q⁻¹) * a + 1) (h : TypeAHeckeAlgebra R q n)
     (x : Ideal.span {parabolicEigenSum (q := q) cs J a}) :
@@ -161,7 +163,7 @@ theorem complementEquiv_mem_permutationModule_iff (x : TypeAHeckeAlgebra R q n) 
       (complementEquiv q n x)).symm
 
 /-- Complementation identifies the row permutation module with the sign permutation
-ideal as coefficient modules, intertwining the Hecke actions along `complementEquiv`. -/
+ideal as coefficient modules, intertwining the Hecke actions along {name}`complementEquiv`. -/
 noncomputable def permutationModuleComplementEquiv :
     permutationModule (q := q) cs J ≃ₗ[R]
       Ideal.span {parabolicEigenSum (q := q) cs J (-↑q⁻¹)} := by

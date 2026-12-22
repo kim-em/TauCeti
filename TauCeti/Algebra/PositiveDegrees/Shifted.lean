@@ -12,38 +12,46 @@ public import TauCeti.Algebra.PositiveDegrees.Completion
 public import TauCeti.Algebra.PositiveDegrees.Grading
 
 import Mathlib.LinearAlgebra.Isomorphisms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Modules supported on a translate of a positive monoid
 
-For a grading `ℳ`, a positive monoid `P`, and an ambient degree `p`,
-`TauCeti.shiftedSubmodule ℳ P p` is the sum of the pieces `ℳ (p + n)` for `n ∈ P`.
-Its relative-degree filtration `TauCeti.PositiveDegrees.shiftedFiltration` counts the degree of
-`n`, rather than that of `p + n`. Thus its order-zero quotient retains the original piece `ℳ p`,
-even when `p` has negative degree (`TauCeti.PositiveDegrees.shiftedQuotientZeroEquiv`). These
-filtered modules provide coefficient spaces on which positive-degree operators can act.
+For a grading $`\mathcal{M}`, a positive monoid $`P`, and an ambient degree $`p`,
+the submodule {name}`TauCeti.shiftedSubmodule` they determine is the sum of the pieces
+$`\mathcal{M} (p + n)` for $`n \in P`. Its
+relative-degree filtration {forward}`TauCeti.PositiveDegrees.shiftedFiltration` counts the degree of
+$`n`, rather than that of $`p + n`. Thus its order-zero quotient retains the original piece
+$`\mathcal{M} p`, even when $`p` has negative degree
+({forward}`TauCeti.PositiveDegrees.shiftedQuotientZeroEquiv`). These filtered modules provide
+coefficient spaces on which positive-degree operators can act.
 
-The filtration restricts `TauCeti.DirectSum.degreeTail`; its membership and separatedness use
+The filtration restricts {name}`TauCeti.DirectSum.degreeTail`; its membership and separatedness use
 the ambient homogeneous decomposition. The relative decomposition uses
-`TauCeti.DirectSum.Decomposition.restrict` and `DirectSum.IsInternal.comp_equiv`, and
-`DirectSum.map_decompose_shift` identifies its projections with the ambient ones. Passing to the
-order-`k` quotient tower connects directly to `TauCeti.ModuleTower.quotients`,
-`TauCeti.IsCompleteFiltration`, and `TauCeti.PositiveDegrees.completionEquivPi`. No freeness or
-finiteness of the homogeneous pieces is required.
+{name}`TauCeti.DirectSum.Decomposition.restrict` and {name}`DirectSum.IsInternal.comp_equiv`, and
+{name}`DirectSum.map_decompose_shift` identifies its projections with the ambient ones. Passing to
+the order-$`k` quotient tower connects directly to {name}`TauCeti.ModuleTower.quotients`,
+{name}`TauCeti.IsCompleteFiltration`, and {name}`TauCeti.PositiveDegrees.completionEquivPi`. No
+freeness or finiteness of the homogeneous pieces is required.
 
 ## Attribution
 
-Adapted from `Mei/LinearAlgebra/GradedModule/Shifted/Basic.lean` in
+Adapted from [Mei/LinearAlgebra/GradedModule/Shifted/Basic.lean][Basic] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`89e818a8131530bb5a695081c1a5b01653ff6fea` (Apache 2.0). Original notice:
+[89e818a8131530bb5a695081c1a5b01653ff6fea][Mei-89e818a] (Apache 2.0). Original notice:
 Copyright (c) 2026 Mei contributors. All rights reserved. Authors: Codex.
 
 ## References
 
-* T. Mandel, *Scattering diagrams, theta functions, and refined tropical curve counts*,
+* T. Mandel, _Scattering diagrams, theta functions, and refined tropical curve counts_,
   arXiv:1503.06183v5, §2.1 and Definition 2.10.
-* M. Gross, P. Hacking, S. Keel, and M. Kontsevich, *Canonical bases for cluster algebras*,
+* M. Gross, P. Hacking, S. Keel, and M. Kontsevich, _Canonical bases for cluster algebras_,
   arXiv:1411.1394v2, §3.
+
+[Basic]: https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8131530bb5a695081c1a5b01653ff6fea/Mei/LinearAlgebra/GradedModule/Shifted/Basic.lean
+[Mei-89e818a]: https://github.com/yuma-mizuno-lean/Mei/tree/89e818a8131530bb5a695081c1a5b01653ff6fea
 -/
 
 public section
@@ -59,9 +67,10 @@ namespace PositiveDegrees
 variable {Γ : Type*} [AddCommGroup Γ]
   (d : PositiveDegrees Γ) (ℳ : Γ → Submodule R M) (p : Γ)
 
-/-- The decreasing filtration on `p + P` by the relative degree `d.degree (q - p)`.
-At order zero it is the whole shifted submodule, retaining `ℳ p` even when `p` has negative
-degree; at order `k + 1` it restricts to the relative degree submodule above cutoff `k`. -/
+/-- The decreasing filtration on $`p + P` by the relative degree {lean}`fun q => d.degree (q - p)`.
+At order zero it is the whole shifted submodule, retaining {lean}`ℳ p` even when {lean}`p` has
+negative degree; at order $`k + 1` it restricts to the relative degree submodule above cutoff
+{lean}`k`. -/
 def shiftedFiltration (k : ℕ) : Submodule R (shiftedSubmodule ℳ d.monoid p) :=
   (TauCeti.DirectSum.degreeTail ℳ (fun q => d.degree (q - p)) k).comap
     (shiftedSubmodule ℳ d.monoid p).subtype
@@ -192,16 +201,17 @@ variable {R M Γ : Type*} [Ring R] [AddCommGroup M] [Module R M]
 
 namespace PositiveDegrees
 
-/-- The order-`k` truncation of the shifted submodule, retaining relative degrees at most `k`. -/
+/-- The order-{lean}`k` truncation of the shifted submodule, retaining relative degrees at most
+{lean}`k`. -/
 abbrev shiftedQuotient (k : ℕ) : Type _ :=
   shiftedSubmodule ℳ d.monoid p ⧸ d.shiftedFiltration ℳ p (k + 1)
 
-/-- The tower of order-`k` truncations of the shifted submodule. -/
+/-- The tower of order-$`k` truncations of the shifted submodule. -/
 abbrev shiftedQuotientTower : ModuleTower R :=
   ModuleTower.quotients (fun k => d.shiftedFiltration ℳ p (k + 1))
     (d.shiftedFiltration_succ_antitone ℳ p)
 
-/-- The completed module supported on `p + P`, with completion taken in relative degree. -/
+/-- The completed module supported on $`p + P`, with completion taken in relative degree. -/
 abbrev ShiftedCoefficients : Type _ := (d.shiftedQuotientTower ℳ p).lim
 
 /-- The induced filtration on the completed shifted module is complete and separated. -/
@@ -254,13 +264,13 @@ private theorem shiftedBaseProj_surjective :
   apply Subtype.ext
   exact _root_.DirectSum.decompose_of_mem_same ℳ a.property
 
-/-- The order-zero truncation of the shifted submodule recovers the base piece `ℳ p`,
-even when `p` has negative degree. -/
+/-- The order-zero truncation of the shifted submodule recovers the base piece {lean}`ℳ p`,
+even when {lean}`p` has negative degree. -/
 def shiftedQuotientZeroEquiv : d.shiftedQuotient ℳ p 0 ≃ₗ[R] ℳ p :=
   (Submodule.quotEquivOfEq _ _ (d.ker_shiftedBaseProj ℳ p).symm).trans
     ((d.shiftedBaseProj ℳ p).quotKerEquivOfSurjective (d.shiftedBaseProj_surjective ℳ p))
 
-/-- The order-zero equivalence evaluates on a class by taking the ambient `p`-component. -/
+/-- The order-zero equivalence evaluates on a class by taking the ambient {lean}`p`-component. -/
 @[simp]
 theorem shiftedQuotientZeroEquiv_mk (x : shiftedSubmodule ℳ d.monoid p) :
     d.shiftedQuotientZeroEquiv ℳ p (Submodule.Quotient.mk x) =
@@ -269,7 +279,7 @@ theorem shiftedQuotientZeroEquiv_mk (x : shiftedSubmodule ℳ d.monoid p) :
     LinearMap.quotKerEquivOfSurjective_apply_mk]
   rw [shiftedBaseProj, LinearMap.comp_apply, Submodule.subtype_apply, homogeneousProj_apply]
 
-/-- The inverse order-zero equivalence embeds `ℳ p` into the order-zero truncation. -/
+/-- The inverse order-zero equivalence embeds {lean}`ℳ p` into the order-zero truncation. -/
 @[simp]
 theorem shiftedQuotientZeroEquiv_symm_apply (a : ℳ p) :
     (d.shiftedQuotientZeroEquiv ℳ p).symm a =

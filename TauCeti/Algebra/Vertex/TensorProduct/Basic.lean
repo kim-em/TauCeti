@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Vertex.NormalOrder
 public import Mathlib.LinearAlgebra.TensorProduct.Map
 import TauCeti.Algebra.Vertex.Reconstruction
 
+set_option doc.verso true
+
 /-!
 # Tensor factors and the tensor product of formal vertex algebras
 

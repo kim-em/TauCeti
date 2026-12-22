@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.PositiveDegrees.Map
 public import TauCeti.Algebra.PositiveDegrees.Ray.Basic
 
+set_option doc.verso true
+
 /-!
 # Transport of supported primitive rays
 
@@ -17,13 +19,16 @@ allowed in either monoid. The induced ray map and its integer multiplier respect
 identity and composition, and carry actual ray degrees to actual ray degrees, with
 the cutoff modulus of the positive degree map controlling truncation.
 
-The ray map is defined for a free target integer module. Primitive decomposition
-uses `exists_eq_zsmul_isPrimitive`. With unique division in the source,
-injectivity on allowed degrees reflects equality of ray labels.
+The ray map is defined for a free target integer module. Primitive decomposition uses
+{name (full := TauCeti.exists_eq_zsmul_isPrimitive)}`exists_eq_zsmul_isPrimitive`. With unique
+division in the source, injectivity on allowed degrees reflects equality of ray labels.
 
-Adapted from `Mei/Algebra/PositiveDegrees/Ray/Map.lean` in
+Adapted from [Mei/Algebra/PositiveDegrees/Ray/Map.lean][Map] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`7f1e4c7714fb020473694755ad8748c8f15d0e7f`, released under Apache 2.0.
+[7f1e4c7714fb020473694755ad8748c8f15d0e7f][Mei-7f1e4c7], released under Apache 2.0.
+
+[Map]: https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/Algebra/PositiveDegrees/Ray/Map.lean
+[Mei-7f1e4c7]: https://github.com/yuma-mizuno-lean/Mei/tree/7f1e4c7714fb020473694755ad8748c8f15d0e7f
 -/
 
 public section

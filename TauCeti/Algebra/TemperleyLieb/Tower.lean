@@ -7,43 +7,53 @@ module
 
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import TauCeti.Algebra.TemperleyLieb.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Temperley–Lieb tower
 
 The Temperley–Lieb algebras form a tower along the strand inclusion
-`TauCeti.TemperleyLieb.strandIncl : TemperleyLieb R δ (n + 1) →ₐ[R] TemperleyLieb R δ (n + 2)`,
-and each stage is generated over the previous one by the single new generator
-`E = e δ (Fin.last n)`, which caps the last two strands. This file proves Jones' description of
-how: every element on `n + 2` strands is an `R`-linear combination of elements `strandIncl a`
-and of products `strandIncl a * E * strandIncl b`, with `a b` on `n + 1` strands,
+{name}`TauCeti.TemperleyLieb.strandIncl`, the $`R`-algebra map from
+$`\operatorname{TemperleyLieb}(R, \delta, n + 1)` to
+$`\operatorname{TemperleyLieb}(R, \delta, n + 2)`, and each stage is generated over the previous one
+by the single new generator $`E = e(\delta, \operatorname{Fin.last}(n))`, which caps the last two
+strands. This file proves Jones' description of how: every element on $`n + 2` strands is an
+$`R`-linear combination of elements $`\operatorname{strandIncl}(a)` and of products
+$`\operatorname{strandIncl}(a) \cdot E \cdot \operatorname{strandIncl}(b)`, with $`a, b` on
+$`n + 1` strands,
 
-`TL(n + 2) = TL(n + 1) + TL(n + 1) · E · TL(n + 1)`.
+$`\mathrm{TL}(n + 2) = \mathrm{TL}(n + 1) + \mathrm{TL}(n + 1) \cdot E \cdot \mathrm{TL}(n + 1)`.
 
 The engine is the sandwich identity: sandwiching an element of the previous stage between two
 copies of the last generator gives an element of the stage before that, times the last generator,
 
-`E * strandIncl x * E = strandIncl (strandIncl y) * E`.
+$`E \cdot \operatorname{strandIncl}(x) \cdot E = \operatorname{strandIncl}(\operatorname{strandIncl}(y)) \cdot E`.
 
-Geometrically, `E * x * E` closes off the last strand of `x` and leaves a cup and a cap on the
-last two strands. The two statements are proved together by induction along the tower.
+Geometrically, $`E \cdot x \cdot E` closes off the last strand of $`x` and leaves a cup and a cap on
+the last two strands. The two statements are proved together by induction along the tower.
 
 This normal form is what makes traces on the tower computable by recursion: a Markov trace is
-determined on `strandIncl a` by the strand-inclusion compatibility and on
-`strandIncl a * E * strandIncl b` by the Markov property, which is how
-`TauCeti.TemperleyLieb.IsMarkovTrace.unique` proves that there is at most one Markov trace.
+determined on $`\operatorname{strandIncl}(a)` by the strand-inclusion compatibility and on
+$`\operatorname{strandIncl}(a) \cdot E \cdot \operatorname{strandIncl}(b)` by the Markov property,
+which is how
+{name (scope := "TauCeti.Algebra.TemperleyLieb.Trace.Basic")}`TauCeti.TemperleyLieb.IsMarkovTrace.unique`
+proves that there is at most one Markov trace.
 
 ## Main results
 
-* `TauCeti.TemperleyLieb.span_strandIncl_union_strandIncl_mul_e_last_mul_eq_top`: the
-  elements `strandIncl a` and `strandIncl a * e δ (Fin.last n) * strandIncl b` span
-  `TemperleyLieb R δ (n + 2)`.
-* `TauCeti.TemperleyLieb.exists_e_last_mul_strandIncl_mul_e_last_eq`: the sandwich identity.
+* {forward}`TauCeti.TemperleyLieb.span_strandIncl_union_strandIncl_mul_e_last_mul_eq_top`: the
+  elements $`\operatorname{strandIncl}(a)` and
+  $`\operatorname{strandIncl}(a) \cdot e(\delta, \operatorname{Fin.last}(n)) \cdot \operatorname{strandIncl}(b)`
+  span $`\operatorname{TemperleyLieb}(R, \delta, n + 2)`.
+* {forward}`TauCeti.TemperleyLieb.exists_e_last_mul_strandIncl_mul_e_last_eq`: the sandwich
+  identity.
 
 ## References
 
-* V. F. R. Jones, *Index for subfactors*, Invent. Math. 72 (1983), 1–25.
-* F. M. Goodman, P. de la Harpe and V. F. R. Jones, *Coxeter graphs and towers of algebras*,
+* V. F. R. Jones, _Index for subfactors_, Invent. Math. 72 (1983), 1–25.
+* F. M. Goodman, P. de la Harpe and V. F. R. Jones, _Coxeter graphs and towers of algebras_,
   MSRI Publications 14, Springer, 1989.
 -/
 
@@ -53,18 +63,21 @@ namespace TauCeti.TemperleyLieb
 
 variable {R : Type*} [CommSemiring R] {δ : R} {n : ℕ}
 
-/-- The elements `strandIncl a` and `strandIncl a * e δ (Fin.last n) * strandIncl b` on `n + 2`
-strands, with `a b` on `n + 1` strands. -/
+/-- The elements $`\operatorname{strandIncl}(a)` and
+$`\operatorname{strandIncl}(a) \cdot e(\delta, \operatorname{Fin.last}(n)) \cdot \operatorname{strandIncl}(b)`
+on $`n + 2` strands, with $`a, b` on $`n + 1` strands. -/
 private abbrev towerSpanningSet (R : Type*) [CommSemiring R] (δ : R) (n : ℕ) :
     Set (TemperleyLieb R δ (n + 2)) :=
   Set.range (strandIncl (R := R) (δ := δ) (n := n)) ∪
     Set.range fun p : TemperleyLieb R δ (n + 1) × TemperleyLieb R δ (n + 1) ↦
       strandIncl p.1 * e δ (Fin.last n) * strandIncl p.2
 
-/-- The span step: if sandwiching between two last generators on `n + 2` strands stays in
-`strandIncl (TemperleyLieb R δ (n + 1)) * e δ (Fin.last n)`, then the tower spanning set spans.
-The span `M` contains `1 = strandIncl 1`, and is stable under right multiplication by every
-generator: by `strandIncl c` directly, and by the last generator thanks to the hypothesis. -/
+/-- The span step: if sandwiching between two last generators on $`n + 2` strands stays in
+$`\operatorname{strandIncl}(\operatorname{TemperleyLieb}(R, \delta, n + 1)) \cdot e(\delta, \operatorname{Fin.last}(n))`,
+then the tower spanning set spans. The
+span $`M` contains $`1 = \operatorname{strandIncl}(1)`, and is stable under right multiplication by
+every generator: by $`\operatorname{strandIncl}(c)` directly, and by the last generator thanks to
+the hypothesis. -/
 private theorem span_towerSpanningSet_eq_top_of_sandwich
     (h : ∀ x : TemperleyLieb R δ (n + 1), ∃ y : TemperleyLieb R δ (n + 1),
       e δ (Fin.last n) * strandIncl x * e δ (Fin.last n) = strandIncl y * e δ (Fin.last n)) :
@@ -107,11 +120,12 @@ private theorem span_towerSpanningSet_eq_top_of_sandwich
   | add x z hx hz => exact fun m hm ↦ by simpa [mul_add] using M.add_mem (hx m hm) (hz m hm)
   | mul x z hx hz => exact fun m hm ↦ by simpa [mul_assoc] using hz _ (hx m hm)
 
-/-- The sandwich step: if the tower spanning set spans `TemperleyLieb R δ (n + 2)`, then
-sandwiching `strandIncl x` between two last generators on `n + 3` strands gives an element of the
-stage two levels down times the last generator. It suffices to check this on the spanning set,
-where it follows from the commutation of the last generator with `strandIncl (strandIncl _)`, the
-quadratic relation, and the zigzag relation with the second to last generator. -/
+/-- The sandwich step: if the tower spanning set spans {lean}`TemperleyLieb R δ (n + 2)`, then
+sandwiching {lean}`strandIncl x` between two last generators on $`n + 3` strands gives an element of
+the stage two levels down times the last generator. It suffices to check this on the spanning set,
+where it follows from the commutation of the last generator with
+$`\operatorname{strandIncl}(\operatorname{strandIncl}(\_))`, the quadratic relation, and the zigzag
+relation with the second to last generator. -/
 private theorem sandwich_of_span_towerSpanningSet_eq_top
     (h : Submodule.span R (towerSpanningSet R δ n) = ⊤) (x : TemperleyLieb R δ (n + 2)) :
     ∃ y : TemperleyLieb R δ (n + 1),
@@ -168,10 +182,11 @@ private theorem span_towerSpanningSet_eq_top :
     let ⟨y, hy⟩ := sandwich_of_span_towerSpanningSet_eq_top (span_towerSpanningSet_eq_top n) x
     ⟨strandIncl y, hy⟩
 
-/-- **The tower normal form.** The Temperley–Lieb algebra on `n + 2` strands is spanned by the
-image `strandIncl a` of the algebra on `n + 1` strands, together with the products
-`strandIncl a * e δ (Fin.last n) * strandIncl b`: as `R`-modules,
-`TL(n + 2) = TL(n + 1) + TL(n + 1) · e (Fin.last n) · TL(n + 1)`. -/
+/-- *The tower normal form.* The Temperley–Lieb algebra on $`n + 2` strands is spanned by the
+image $`\operatorname{strandIncl}(a)` of the algebra on $`n + 1` strands, together with the products
+$`\operatorname{strandIncl}(a) \cdot e(\delta, \operatorname{Fin.last}(n)) \cdot \operatorname{strandIncl}(b)`:
+as {lean}`R`-modules,
+$`\mathrm{TL}(n + 2) = \mathrm{TL}(n + 1) + \mathrm{TL}(n + 1) \cdot e(\operatorname{Fin.last}(n)) \cdot \mathrm{TL}(n + 1)`. -/
 theorem span_strandIncl_union_strandIncl_mul_e_last_mul_eq_top (n : ℕ) :
     Submodule.span R (Set.range (strandIncl (R := R) (δ := δ) (n := n)) ∪
       Set.range fun p : TemperleyLieb R δ (n + 1) × TemperleyLieb R δ (n + 1) ↦
@@ -205,9 +220,9 @@ theorem quotient_linearMap_ext {R : Type*} [CommRing R] {δ : R} {M : Type*}
   · simpa only [LinearMap.comp_apply, AlgHom.toLinearMap_apply, Ideal.Quotient.mkₐ_eq_mk]
       using h₂ a b
 
-/-- **The sandwich identity.** Sandwiching an element of the algebra on `n + 2` strands, included
-on `n + 3` strands, between two copies of the last generator gives an element coming from
-`n + 1` strands times the last generator: closing the last strand of `x` leaves an element of
+/-- *The sandwich identity.* Sandwiching an element of the algebra on $`n + 2` strands, included
+on $`n + 3` strands, between two copies of the last generator gives an element coming from
+$`n + 1` strands times the last generator: closing the last strand of {lean}`x` leaves an element of
 the stage two levels down. -/
 theorem exists_e_last_mul_strandIncl_mul_e_last_eq (x : TemperleyLieb R δ (n + 2)) :
     ∃ y : TemperleyLieb R δ (n + 1),

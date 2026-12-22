@@ -11,15 +11,19 @@ import TauCeti.Algebra.Star.SelfAdjoint
 import Mathlib.Algebra.Field.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Infinitely many unitary elements
 
 An infinite field whose involution is not the identity has infinitely many unitary (norm-one)
-elements, in every characteristic. For `z` not fixed by `star`, the quotients
-`(m + z) / (m + star z)`, with `m` self-adjoint, are pairwise distinct unitary elements, and there
-are infinitely many self-adjoint `m` because `x` is determined by the self-adjoint elements
-`x + star x` and `z * x + star (z * x)`.
+elements, in every characteristic. For $`z` not fixed by {name}`star`, the quotients
+$`(m + z) / (m + \operatorname{star}(z))`, with $`m` self-adjoint, are pairwise distinct unitary
+elements, and there are infinitely many self-adjoint $`m` because $`x` is determined by the
+self-adjoint elements $`x + \operatorname{star}(x)` and
+$`z \cdot x + \operatorname{star}(z \cdot x)`.
 
 For a CM field with complex conjugation, the unitary elements are the norm-one elements of the
 field, the unitary scalars of every unitary group over it. Infinitely many such scalars are what
@@ -27,16 +31,16 @@ lets a scalar translate avoid the complement of a Cayley chart.
 
 ## Main results
 
-* `TauCeti.infinite_unitary_of_exists_star_ne`: an infinite field whose involution is not the
-  identity has infinitely many unitary elements.
+* {forward}`TauCeti.infinite_unitary_of_exists_star_ne`: an infinite field whose involution is not
+  the identity has infinitely many unitary elements.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- **An infinite field whose involution is not the identity has infinitely many unitary
-elements**, in every characteristic. -/
+/-- *An infinite field whose involution is not the identity has infinitely many unitary
+elements*, in every characteristic. -/
 theorem infinite_unitary_of_exists_star_ne {K : Type*} [Field K] [Infinite K] [StarRing K]
     (h : ∃ z : K, star z ≠ z) : Infinite (unitary K) := by
   have := infinite_selfAdjoint (R := K)

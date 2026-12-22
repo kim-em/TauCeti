@@ -7,35 +7,43 @@ module
 
 public import Mathlib.NumberTheory.Padics.PadicVal.Basic
 import TauCeti.Algebra.Group.Hom.TwistedNorm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Iterated Frobenius factorizations of `x ^ n - 1`
+# Iterated Frobenius factorizations of $`x^n - 1`
 
-Ring-level multiplicative telescoping for `x ^ p ^ a - 1` and general-exponent factorizations of
-`x ^ n - 1` in a commutative ring `R` equipped with an endomorphism `φ : R →+* R` satisfying
-`φ x = x ^ p`, `φ τ = x - 1`, and `Associated (x - 1) (τ * e)`.
+Ring-level multiplicative telescoping for $`x^{p^a} - 1` and general-exponent factorizations of
+$`x^n - 1` in a commutative ring $`R` equipped with a ring endomorphism $`\varphi \colon R \to R`
+satisfying $`\varphi x = x^p`, $`\varphi \tau = x - 1`, and
+{forward_lean}`Associated (x - 1) (τ * e)`.
 
 In the Kisin-module period-matrix basis construction, this factorization relates cyclotomic periods
-`[ε] ^ n - 1` to Frobenius iterates of the chart Eisenstein element `E`:
+$`[\varepsilon]^n - 1` to Frobenius iterates of the chart Eisenstein element $`E`:
 
-* `RingHom.associated_pow_pow_sub_one_mul_prod`: for `φ x = x ^ p`, `φ τ = x - 1`, and
-  `Associated (x - 1) (τ * e)`, `x ^ p ^ a - 1` is associated to
-  `τ * ∏ b ∈ Finset.range (a + 1), φ^[b] e`.
-* `RingHom.associated_pow_sub_one_mul_prod_of_isUnit_geom_sum`: factoring out the geometric sum for
-  `n.divMaxPow p` at `x ^ p ^ padicValNat p n` extends the factorization to arbitrary `n` whenever
-  that geometric sum is a unit.
+* {forward}`RingHom.associated_pow_pow_sub_one_mul_prod`: for $`\varphi x = x^p`,
+  $`\varphi \tau = x - 1`, and {forward_lean}`Associated (x - 1) (τ * e)`, $`x^{p^a} - 1` is
+  associated to $`\tau \cdot \prod_{b \in \operatorname{range}(a + 1)} \varphi^{[b]}(e)`.
+* {forward}`RingHom.associated_pow_sub_one_mul_prod_of_isUnit_geom_sum`: factoring out the geometric
+  sum for {name}`Nat.divMaxPow` of $`n` and $`p` at $`x^{p^{\operatorname{padicValNat}(p, n)}}`
+  extends the factorization to arbitrary $`n` whenever that geometric sum is a unit.
 
 For the Jacobson-radical specialization replacing the geometric-sum unit hypothesis by
-`x ^ p ^ padicValNat p n - 1 ∈ Ring.jacobson R` and `IsUnit ((n.divMaxPow p : ℕ) : R)`, see
-`TauCeti.RingTheory.Jacobson.FrobeniusFactorization`.
+$`x^{p^{\operatorname{padicValNat}(p, n)}} - 1 \in \operatorname{jacobson}(R)` and the image of
+$`\operatorname{divMaxPow}(n, p)` in $`R` being a unit ({name}`IsUnit`), see
+{module -checked}`TauCeti.RingTheory.Jacobson.FrobeniusFactorization`.
 
 ## References
 
-* Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-  file `src/Lib/PadicHodge/Kisin/PeriodMatrixBasis.lean`
-  (`New.Lift.Chart.associated_teichmuller_pow_p_pow_sub_one`,
-  `New.Lift.Chart.associated_teichmuller_pow_sub_one`).
+* Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), file [src/Lib/PadicHodge/Kisin/PeriodMatrixBasis.lean][PeriodMatrixBasis]
+  (the source's lemma on associated Teichmüller $`p`-power-power differences,
+  the source's lemma on associated Teichmüller power differences).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[PeriodMatrixBasis]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/PeriodMatrixBasis.lean
 -/
 
 public section
@@ -44,9 +52,9 @@ namespace RingHom
 
 variable {R : Type*} [CommRing R]
 
-/-- If `φ` is a ring endomorphism of a commutative ring `R` with `φ x = x ^ p`, `φ τ = x - 1`,
-and `Associated (x - 1) (τ * e)`, then `x ^ p ^ a - 1` is associated to
-`τ * ∏ b ∈ Finset.range (a + 1), φ^[b] e` for every `a : ℕ`. -/
+/-- If {lean}`φ` is a ring endomorphism of a commutative ring {lean}`R` with {lean}`φ x = x ^ p`,
+{lean}`φ τ = x - 1`, and {lean}`Associated (x - 1) (τ * e)`, then $`x^{p^a} - 1` is associated to
+{lean}`τ * ∏ b ∈ Finset.range (a + 1), φ^[b] e` for every $`a : \mathbb{N}`. -/
 theorem associated_pow_pow_sub_one_mul_prod (φ : R →+* R) {p : ℕ} {x τ e : R}
     (hφx : φ x = x ^ p) (hφτ : φ τ = x - 1) (hassoc : Associated (x - 1) (τ * e)) (a : ℕ) :
     Associated (x ^ p ^ a - 1) (τ * ∏ b ∈ Finset.range (a + 1), φ^[b] e) := by
@@ -57,10 +65,10 @@ theorem associated_pow_pow_sub_one_mul_prod (φ : R →+* R) {p : ℕ} {x τ e :
   rw [← hiter]
   exact φ.toMonoidHom.associated_iterate_mul_prod hφτ hassoc a
 
-/-- General-exponent factorization: under `φ x = x ^ p`, `φ τ = x - 1`, and
-`Associated (x - 1) (τ * e)`, if the geometric sum for `n.divMaxPow p` at `x ^ p ^ padicValNat p n`
-is a unit, then `x ^ n - 1` is associated to
-`τ * ∏ b ∈ Finset.range (padicValNat p n + 1), φ^[b] e`. -/
+/-- General-exponent factorization: under {lean}`φ x = x ^ p`, {lean}`φ τ = x - 1`, and
+{lean}`Associated (x - 1) (τ * e)`, if the geometric sum for {lean}`n.divMaxPow p` at
+{lean}`x ^ p ^ padicValNat p n` is a unit, then $`x^n - 1` is associated to
+{lean}`τ * ∏ b ∈ Finset.range (padicValNat p n + 1), φ^[b] e`. -/
 theorem associated_pow_sub_one_mul_prod_of_isUnit_geom_sum (φ : R →+* R) {p n : ℕ} {x τ e : R}
     (hφx : φ x = x ^ p) (hφτ : φ τ = x - 1) (hassoc : Associated (x - 1) (τ * e))
     (hunit : IsUnit (∑ i ∈ Finset.range (n.divMaxPow p), (x ^ p ^ padicValNat p n) ^ i)) :

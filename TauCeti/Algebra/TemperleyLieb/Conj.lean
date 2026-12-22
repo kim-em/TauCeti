@@ -6,74 +6,95 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.TemperleyLieb.Trace.Star
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient conjugation of Temperley–Lieb algebras
 
-Over a commutative star ring `R`, conjugating coefficients is a ring isomorphism
-`κ : TemperleyLieb R δ n ≃+* TemperleyLieb R (star δ) n` that fixes every generator and is
-conjugate-linear, `κ (r • x) = star r • κ x`. It exists for every loop parameter `δ`, since
-conjugating the quadratic relation `e i * e i = δ • e i` gives `e i * e i = star δ • e i`, while
-the other two families of relations have integer coefficients. For `R = ℂ` it identifies the
-algebra at `δ` with the algebra at the complex conjugate loop parameter. By contrast the analytic
-adjoint of `TauCeti.TemperleyLieb.instStarRing` stays on one algebra and therefore needs `δ` to be
-self-adjoint; for self-adjoint `δ` the two commute (`conjEquivOfStarEq_star`).
+Over a commutative star ring $`R`, conjugating coefficients is a ring isomorphism
+$`\kappa : \operatorname{TemperleyLieb}(R, \delta, n) \simeq_{+*} \operatorname{TemperleyLieb}(R, \operatorname{star}(\delta), n)`
+that fixes every generator and is conjugate-linear,
+$`\kappa(r \cdot x) = \operatorname{star}(r) \cdot \kappa(x)`. It exists for every loop parameter
+$`\delta`, since conjugating the quadratic relation $`e(i) \cdot e(i) = \delta \cdot e(i)` gives
+$`e(i) \cdot e(i) = \operatorname{star}(\delta) \cdot e(i)`, while the other two families of
+relations have integer coefficients. For $`R = \mathbb{C}` it identifies the algebra at $`\delta`
+with the algebra at the complex conjugate loop parameter. By contrast the analytic adjoint of
+{name}`TauCeti.TemperleyLieb.instStarRing` stays on one algebra and therefore needs $`\delta` to be
+self-adjoint; for self-adjoint $`\delta` the two commute
+({forward (full := TauCeti.TemperleyLieb.conjEquivOfStarEq_star)}`conjEquivOfStarEq_star`).
 
-Coefficient conjugation is an involution (`conjEquivOfStarEq_apply_self`), it is the only
-conjugate-linear ring map fixing the generators (`eq_conjEquivOfStarEq_of_map_e`), it commutes
-with adding a straight strand (`conjEquivOfStarEq_strandIncl`), it conjugates the augmentation
-(`aug_conjEquivOfStarEq`), and it carries Jones–Wenzl projections to Jones–Wenzl projections
-(`conjEquivOfStarEq_jonesWenzl`). By uniqueness of Markov traces
-(`TauCeti.TemperleyLieb.IsMarkovTrace.unique`), the Markov trace at `star δ` evaluated on `κ x`
-is the conjugate of the Markov trace at `δ` evaluated on `x`
-(`TauCeti.TemperleyLieb.IsMarkovTrace.map_conjEquivOfStarEq`). Consequently `κ` matches the trace
-radicals (`TauCeti.TemperleyLieb.IsMarkovTrace.comap_traceRadical_conjEquivOfStarEq`) and induces
+Coefficient conjugation is an involution
+({forward (full := TauCeti.TemperleyLieb.conjEquivOfStarEq_apply_self)}`conjEquivOfStarEq_apply_self`),
+it is the only conjugate-linear ring map fixing the generators
+({forward (full := TauCeti.TemperleyLieb.eq_conjEquivOfStarEq_of_map_e)}`eq_conjEquivOfStarEq_of_map_e`),
+it commutes with adding a straight strand
+({forward (full := TauCeti.TemperleyLieb.conjEquivOfStarEq_strandIncl)}`conjEquivOfStarEq_strandIncl`),
+it conjugates the augmentation
+({forward (full := TauCeti.TemperleyLieb.aug_conjEquivOfStarEq)}`aug_conjEquivOfStarEq`), and it
+carries Jones–Wenzl projections to Jones–Wenzl projections
+({forward (full := TauCeti.TemperleyLieb.conjEquivOfStarEq_jonesWenzl)}`conjEquivOfStarEq_jonesWenzl`).
+By uniqueness of Markov traces ({name}`TauCeti.TemperleyLieb.IsMarkovTrace.unique`), the Markov
+trace at $`\operatorname{star}(\delta)` evaluated on $`\kappa x` is the conjugate of the Markov
+trace at $`\delta` evaluated on $`x`
+({forward}`TauCeti.TemperleyLieb.IsMarkovTrace.map_conjEquivOfStarEq`). Consequently $`\kappa`
+matches the trace radicals
+({forward}`TauCeti.TemperleyLieb.IsMarkovTrace.comap_traceRadical_conjEquivOfStarEq`) and induces
 ring isomorphisms of the trace-radical quotients
-(`TauCeti.TemperleyLieb.IsMarkovTrace.quotientConjEquivOfStarEq`), compatible with the strand
-inclusions and conjugating the quotient traces.
+({forward}`TauCeti.TemperleyLieb.IsMarkovTrace.quotientConjEquivOfStarEq`), compatible with the
+strand inclusions and conjugating the quotient traces.
 
-To avoid transporting types along `star (star δ) = δ`, or along `star δ = δ` for a real loop
-parameter, the construction takes any `δ'` with `star δ = δ'`
-(`TauCeti.TemperleyLieb.conjEquivOfStarEq`); its inverse is definitionally the same construction
-with `δ` and `δ'` exchanged (`conjEquivOfStarEq_symm`). The construction is the coefficient change
-`TauCeti.TemperleyLieb.mapRingHom` along `starRingEnd R`, and the structure of this file (two loop
-parameters, a definitional inverse, the transfer of Markov traces through
-`TauCeti.TemperleyLieb.IsMarkovTrace.unique` and the induced trace-radical quotient isomorphisms)
-follows the sign isomorphism `TauCeti.TemperleyLieb.signEquivOfAddEqZero`.
+To avoid transporting types along $`\operatorname{star}(\operatorname{star}(\delta)) = \delta`, or
+along $`\operatorname{star}(\delta) = \delta` for a real loop parameter, the construction takes any
+$`\delta'` with $`\operatorname{star}(\delta) = \delta'`
+({forward}`TauCeti.TemperleyLieb.conjEquivOfStarEq`); its inverse is definitionally the same
+construction with $`\delta` and $`\delta'` exchanged
+({forward (full := TauCeti.TemperleyLieb.conjEquivOfStarEq_symm)}`conjEquivOfStarEq_symm`). The
+construction is the coefficient change {name}`TauCeti.TemperleyLieb.mapRingHom` along
+$`\operatorname{starRingEnd}(R)`, and the structure of this file (two loop parameters, a
+definitional inverse, the transfer of Markov traces through
+{name}`TauCeti.TemperleyLieb.IsMarkovTrace.unique` and the induced trace-radical quotient
+isomorphisms) follows the sign isomorphism
+{name (scope := "TauCeti.Algebra.TemperleyLieb.Sign")}`TauCeti.TemperleyLieb.signEquivOfAddEqZero`.
 
 ## Main definitions
 
-* `TauCeti.TemperleyLieb.conjEquivOfStarEq`: the conjugate-linear ring isomorphism
-  `TemperleyLieb R δ n ≃+* TemperleyLieb R δ' n` fixing every generator, when `star δ = δ'`.
-* `TauCeti.TemperleyLieb.conjTraceOfStarEq`: the conjugate transport of trace families at `δ'` to
-  trace families at `δ`, `x ↦ star (tr' n (κ x))`.
-* `TauCeti.TemperleyLieb.IsMarkovTrace.quotientConjEquivOfStarEq`: the induced ring isomorphism of
-  the trace-radical quotients.
+* {forward}`TauCeti.TemperleyLieb.conjEquivOfStarEq`: the conjugate-linear ring isomorphism
+  $`\operatorname{TemperleyLieb}(R, \delta, n) \simeq_{+*} \operatorname{TemperleyLieb}(R, \delta', n)`
+  fixing every generator, when $`\operatorname{star}(\delta) = \delta'`.
+* {forward}`TauCeti.TemperleyLieb.conjTraceOfStarEq`: the conjugate transport of trace families at
+  $`\delta'` to trace families at $`\delta`,
+  $`x \mapsto \operatorname{star}(\operatorname{tr}'(n, \kappa(x)))`.
+* {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.quotientConjEquivOfStarEq`: the induced ring
+  isomorphism of the trace-radical quotients.
 
 ## Main results
 
-* `TauCeti.TemperleyLieb.conjEquivOfStarEq_e`, `TauCeti.TemperleyLieb.conjEquivOfStarEq_smul`:
-  `κ` fixes the generators and is conjugate-linear.
-* `TauCeti.TemperleyLieb.conjEquivOfStarEq_apply_self`: `κ` is involutive.
-* `TauCeti.TemperleyLieb.eq_conjEquivOfStarEq_of_map_e`: uniqueness of `κ`.
-* `TauCeti.TemperleyLieb.conjEquivOfStarEq_strandIncl`,
-  `TauCeti.TemperleyLieb.aug_conjEquivOfStarEq`,
-  `TauCeti.TemperleyLieb.conjEquivOfStarEq_jonesWenzl`,
-  `TauCeti.TemperleyLieb.conjEquivOfStarEq_star`: compatibility with the strand inclusion, the
-  augmentation, the Jones–Wenzl projections and, for self-adjoint loop parameters, the analytic
+* {forward}`TauCeti.TemperleyLieb.conjEquivOfStarEq_e`,
+  {forward}`TauCeti.TemperleyLieb.conjEquivOfStarEq_smul`: $`\kappa` fixes the generators and is
+  conjugate-linear.
+* {forward}`TauCeti.TemperleyLieb.conjEquivOfStarEq_apply_self`: $`\kappa` is involutive.
+* {forward}`TauCeti.TemperleyLieb.eq_conjEquivOfStarEq_of_map_e`: uniqueness of $`\kappa`.
+* {forward}`TauCeti.TemperleyLieb.conjEquivOfStarEq_strandIncl`,
+  {forward}`TauCeti.TemperleyLieb.aug_conjEquivOfStarEq`,
+  {forward}`TauCeti.TemperleyLieb.conjEquivOfStarEq_jonesWenzl`,
+  {forward}`TauCeti.TemperleyLieb.conjEquivOfStarEq_star`: compatibility with the strand inclusion,
+  the augmentation, the Jones–Wenzl projections and, for self-adjoint loop parameters, the analytic
   adjoint.
-* `TauCeti.TemperleyLieb.IsMarkovTrace.conjTraceOfStarEq`: the conjugate transport of a Markov
-  trace family is a Markov trace family.
-* `TauCeti.TemperleyLieb.IsMarkovTrace.map_conjEquivOfStarEq`,
-  `TauCeti.TemperleyLieb.markovTrace_conjEquivOfStarEq`: `tr' n (κ x) = star (tr n x)`.
-* `TauCeti.TemperleyLieb.IsMarkovTrace.traceSesqForm_conjEquivOfStarEq`: for a self-adjoint loop
-  parameter, `κ` conjugates the Hermitian trace form.
-* `TauCeti.TemperleyLieb.IsMarkovTrace.comap_traceRadical_conjEquivOfStarEq`: `κ` matches the trace
-  radicals.
+* {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.conjTraceOfStarEq`: the conjugate transport of a
+  Markov trace family is a Markov trace family.
+* {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.map_conjEquivOfStarEq`,
+  {forward}`TauCeti.TemperleyLieb.markovTrace_conjEquivOfStarEq`:
+  $`tr'(n, \kappa(x)) = \operatorname{star}(tr(n, x))`.
+* {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.traceSesqForm_conjEquivOfStarEq`: for a self-adjoint
+  loop parameter, $`\kappa` conjugates the Hermitian trace form.
+* {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.comap_traceRadical_conjEquivOfStarEq`: $`\kappa`
+  matches the trace radicals.
 
 ## References
 
-* D. Penneys, *Unitary Quantum Symmetries Lite*, Chapter 4, for the adjoint and the Hermitian
+* D. Penneys, _Unitary Quantum Symmetries Lite_, Chapter 4, for the adjoint and the Hermitian
   form of the Temperley–Lieb algebras.
 -/
 
@@ -85,19 +106,19 @@ section Algebra
 
 variable {R : Type*} [CommSemiring R] [StarRing R] {δ δ' : R} {n : ℕ}
 
-/-- **Coefficient conjugation** of Temperley–Lieb algebras: when `star δ = δ'`, the ring
-isomorphism `TemperleyLieb R δ n ≃+* TemperleyLieb R δ' n` fixing every generator and
-conjugating scalars (`conjEquivOfStarEq_smul`). It is the coefficient change
-`TauCeti.TemperleyLieb.mapRingHom` along `starRingEnd R`, with inverse the coefficient change in
-the other direction. Taking `δ' = star δ` and `h = rfl` gives the isomorphism with the algebra at
-the conjugate loop parameter. -/
+/-- *Coefficient conjugation* of Temperley–Lieb algebras: when {lean}`star δ = δ'`, the ring
+isomorphism {lean}`TemperleyLieb R δ n ≃+* TemperleyLieb R δ' n` fixing every generator and
+conjugating scalars ({forward}`conjEquivOfStarEq_smul`). It is the coefficient change
+{name}`TauCeti.TemperleyLieb.mapRingHom` along {lean}`starRingEnd R`, with inverse the coefficient
+change in the other direction. Taking {lean}`δ' = star δ` and {forward_lean}`h = rfl` gives the
+isomorphism with the algebra at the conjugate loop parameter. -/
 def conjEquivOfStarEq (h : star δ = δ') (n : ℕ) :
     TemperleyLieb R δ n ≃+* TemperleyLieb R δ' n :=
   have h' : star δ' = δ := star_eq_iff_star_eq.mp h
   RingEquiv.ofRingHom (mapRingHom n (starRingEnd R) h) (mapRingHom n (starRingEnd R) h')
     (RingHom.ext fun _ ↦ by simp) (RingHom.ext fun _ ↦ by simp)
 
-/-- Coefficient conjugation is the coefficient change along `starRingEnd R`. -/
+/-- Coefficient conjugation is the coefficient change along {lean}`starRingEnd R`. -/
 theorem conjEquivOfStarEq_apply (h : star δ = δ') (x : TemperleyLieb R δ n) :
     conjEquivOfStarEq h n x = mapRingHom n (starRingEnd R) h x :=
   (rfl)
@@ -108,7 +129,7 @@ theorem conjEquivOfStarEq_e (h : star δ = δ') (i : Fin (n - 1)) :
     conjEquivOfStarEq h n (e δ i) = e δ' i :=
   mapRingHom_e _ h i
 
-/-- Coefficient conjugation conjugates the scalars `algebraMap R _ r`. -/
+/-- Coefficient conjugation conjugates the scalars $`\operatorname{algebraMap}(R, \_, r)`. -/
 @[simp]
 theorem conjEquivOfStarEq_algebraMap (h : star δ = δ') (r : R) :
     conjEquivOfStarEq h n (algebraMap R (TemperleyLieb R δ n) r) =
@@ -135,7 +156,7 @@ theorem conjEquivOfStarEq_apply_self (h : star δ = δ') (h' : star δ' = δ)
   (conjEquivOfStarEq h n).symm_apply_apply x
 
 /-- Coefficient conjugation is the unique conjugate-linear ring homomorphism
-`TemperleyLieb R δ n →+* TemperleyLieb R δ' n` fixing every generator. -/
+{lean}`TemperleyLieb R δ n →+* TemperleyLieb R δ' n` fixing every generator. -/
 theorem eq_conjEquivOfStarEq_of_map_e (h : star δ = δ')
     {f : TemperleyLieb R δ n →+* TemperleyLieb R δ' n}
     (hsmul : ∀ (r : R) x, f (r • x) = star r • f x) (he : ∀ i, f (e δ i) = e δ' i) :
@@ -148,7 +169,7 @@ theorem conjEquivOfStarEq_strandIncl (h : star δ = δ') (x : TemperleyLieb R δ
     conjEquivOfStarEq h (n + 2) (strandIncl x) = strandIncl (conjEquivOfStarEq h (n + 1) x) :=
   mapRingHom_strandIncl _ h x
 
-/-- Coefficient conjugation commutes with `strandInclAll` at every level `n ≥ 0`. -/
+/-- Coefficient conjugation commutes with {name}`strandInclAll` at every level $`n \ge 0`. -/
 @[simp]
 theorem conjEquivOfStarEq_strandInclAll (h : star δ = δ') (n : ℕ) (x : TemperleyLieb R δ n) :
     conjEquivOfStarEq h (n + 1) (strandInclAll n x) =
@@ -161,8 +182,8 @@ theorem aug_conjEquivOfStarEq (h : star δ = δ') (x : TemperleyLieb R δ n) :
     aug (conjEquivOfStarEq h n x) = star (aug x) :=
   aug_mapRingHom _ h x
 
-/-- On at most one strand, where both algebras are identified with `R`, coefficient conjugation is
-the star of `R`. -/
+/-- On at most one strand, where both algebras are identified with {lean}`R`, coefficient
+conjugation is the star of {lean}`R`. -/
 theorem algEquivOfLeOne_conjEquivOfStarEq (h : star δ = δ') (hn : n ≤ 1)
     (x : TemperleyLieb R δ n) :
     algEquivOfLeOne δ' hn (conjEquivOfStarEq h n x) = star (algEquivOfLeOne δ hn x) :=
@@ -179,8 +200,8 @@ section JonesWenzl
 
 variable {R : Type*} [CommRing R] [StarRing R] {δ δ' : R}
 
-/-- Coefficient conjugation carries the Jones–Wenzl projection at `δ` to the Jones–Wenzl
-projection at `δ'`, with no invertibility assumption on the quantum integers. -/
+/-- Coefficient conjugation carries the Jones–Wenzl projection at {lean}`δ` to the Jones–Wenzl
+projection at {lean}`δ'`, with no invertibility assumption on the quantum integers. -/
 @[simp]
 theorem conjEquivOfStarEq_jonesWenzl (h : star δ = δ') :
     ∀ n : ℕ, conjEquivOfStarEq h n (jonesWenzl δ n) = jonesWenzl δ' n :=
@@ -211,10 +232,11 @@ section ConjTrace
 
 variable {R : Type*} [CommSemiring R] [StarRing R] {δ δ' : R}
 
-/-- The **conjugate transport of trace families** along coefficient conjugation, when
-`star δ = δ'`: it sends a family `tr'` at `δ'` to `n ↦ (x ↦ star (tr' n (κ x)))`, where `κ` is
-`conjEquivOfStarEq h n`. It carries Markov traces to Markov traces
-(`IsMarkovTrace.conjTraceOfStarEq`). -/
+/-- The *conjugate transport of trace families* along coefficient conjugation, when
+{lean}`star δ = δ'`: it sends a family {lean}`tr'` at {lean}`δ'` to
+$`n \mapsto (x \mapsto \operatorname{star}(\operatorname{tr}'(n, \kappa(x))))`, where $`\kappa` is
+{lean}`conjEquivOfStarEq h n`. It carries Markov traces to Markov traces
+({forward}`IsMarkovTrace.conjTraceOfStarEq`). -/
 def conjTraceOfStarEq (h : star δ = δ') (tr' : ∀ n : ℕ, TemperleyLieb R δ' n →ₗ[R] R) (n : ℕ) :
     TemperleyLieb R δ n →ₗ[R] R where
   toFun x := star (tr' n (conjEquivOfStarEq h n x))
@@ -237,8 +259,8 @@ section Trace
 variable {R : Type*} [CommSemiring R] [StarRing R] {δ δ' : R}
   {tr : ∀ n : ℕ, TemperleyLieb R δ n →ₗ[R] R} {tr' : ∀ n : ℕ, TemperleyLieb R δ' n →ₗ[R] R}
 
-/-- The conjugate transport `conjTraceOfStarEq` of a Markov trace family at `δ'` is a Markov
-trace family at `δ`. -/
+/-- The conjugate transport {name}`conjTraceOfStarEq` of a Markov trace family at {lean}`δ'` is a
+Markov trace family at {lean}`δ`. -/
 theorem conjTraceOfStarEq (htr' : IsMarkovTrace R δ' tr') (h : star δ = δ') :
     IsMarkovTrace R δ (TemperleyLieb.conjTraceOfStarEq h tr') := by
   have h' : star δ' = δ := star_eq_iff_star_eq.mp h
@@ -252,8 +274,9 @@ theorem conjTraceOfStarEq (htr' : IsMarkovTrace R δ' tr') (h : star δ = δ') :
   · intro n x
     simp [htr'.map_strandIncl_mul_e_last]
 
-/-- **Conjugation of Markov traces.** For Markov traces `tr` at `δ` and `tr'` at `δ' = star δ`,
-the trace at `δ'` of the coefficient conjugate of `x` is the conjugate of the trace of `x`. -/
+/-- *Conjugation of Markov traces.* For Markov traces {lean}`tr` at {lean}`δ` and {lean}`tr'` at
+{lean}`δ' = star δ`, the trace at {lean}`δ'` of the coefficient conjugate of {lean}`x` is the
+conjugate of the trace of {lean}`x`. -/
 theorem map_conjEquivOfStarEq (htr : IsMarkovTrace R δ tr) (htr' : IsMarkovTrace R δ' tr')
     (h : star δ = δ') {n : ℕ} (x : TemperleyLieb R δ n) :
     tr' n (conjEquivOfStarEq h n x) = star (tr n x) := by
@@ -293,15 +316,15 @@ theorem conjEquivOfStarEq_mem_traceRadical_iff {n : ℕ} (x : TemperleyLieb R δ
   rw [(conjEquivOfStarEq h n).surjective.forall]
   simp [← map_mul, htr.map_conjEquivOfStarEq htr']
 
-/-- Pulling back the trace radical at `δ'` along coefficient conjugation gives the trace radical
-at `δ`. -/
+/-- Pulling back the trace radical at {lean}`δ'` along coefficient conjugation gives the trace
+radical at {lean}`δ`. -/
 theorem comap_traceRadical_conjEquivOfStarEq (n : ℕ) :
     Ideal.comap (conjEquivOfStarEq h n : TemperleyLieb R δ n →+* TemperleyLieb R δ' n)
       (htr'.traceRadical n) = htr.traceRadical n :=
   Ideal.ext fun x ↦ htr.conjEquivOfStarEq_mem_traceRadical_iff htr' h x
 
-/-- Mapping the trace radical at `δ` forward along coefficient conjugation gives the trace radical
-at `δ'`. -/
+/-- Mapping the trace radical at {lean}`δ` forward along coefficient conjugation gives the trace
+radical at {lean}`δ'`. -/
 theorem map_traceRadical_conjEquivOfStarEq (n : ℕ) :
     Ideal.map (conjEquivOfStarEq h n : TemperleyLieb R δ n →+* TemperleyLieb R δ' n)
       (htr.traceRadical n) = htr'.traceRadical n := by
@@ -310,21 +333,21 @@ theorem map_traceRadical_conjEquivOfStarEq (n : ℕ) :
       (conjEquivOfStarEq h n : TemperleyLieb R δ n →+* TemperleyLieb R δ' n)
       (conjEquivOfStarEq h n).surjective]
 
-/-- The ring isomorphism between the trace-radical quotients at `δ` and `δ' = star δ` induced by
-coefficient conjugation. -/
+/-- The ring isomorphism between the trace-radical quotients at {lean}`δ` and {lean}`δ' = star δ`
+induced by coefficient conjugation. -/
 def quotientConjEquivOfStarEq (n : ℕ) : htr.Quotient n ≃+* htr'.Quotient n :=
   Ideal.quotientEquiv _ _ (conjEquivOfStarEq h n)
     (htr.map_traceRadical_conjEquivOfStarEq htr' h n).symm
 
-/-- `quotientConjEquivOfStarEq` acts on quotient classes by conjugating representatives. -/
+/-- {name}`quotientConjEquivOfStarEq` acts on quotient classes by conjugating representatives. -/
 @[simp]
 theorem quotientConjEquivOfStarEq_mk (n : ℕ) (x : TemperleyLieb R δ n) :
     htr.quotientConjEquivOfStarEq htr' h n (Ideal.Quotient.mk (htr.traceRadical n) x) =
       Ideal.Quotient.mk (htr'.traceRadical n) (conjEquivOfStarEq h n x) :=
   Ideal.quotientEquiv_mk _ _ _ _ x
 
-/-- The inverse of `quotientConjEquivOfStarEq` is coefficient conjugation of the quotients in the
-other direction. -/
+/-- The inverse of {name}`quotientConjEquivOfStarEq` is coefficient conjugation of the quotients in
+the other direction. -/
 @[simp]
 theorem quotientConjEquivOfStarEq_symm (n : ℕ) :
     (htr.quotientConjEquivOfStarEq htr' h n).symm =
@@ -335,7 +358,7 @@ theorem quotientConjEquivOfStarEq_symm (n : ℕ) :
     conjEquivOfStarEq_apply_self]
 
 /-- Coefficient conjugation of the trace-radical quotients commutes with the strand maps
-`quotientStrandIncl`. -/
+{name}`quotientStrandIncl`. -/
 @[simp]
 theorem quotientConjEquivOfStarEq_quotientStrandIncl (n : ℕ) (x : htr.Quotient n) :
     htr.quotientConjEquivOfStarEq htr' h (n + 1) (htr.quotientStrandIncl n x) =
@@ -343,7 +366,8 @@ theorem quotientConjEquivOfStarEq_quotientStrandIncl (n : ℕ) (x : htr.Quotient
   obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
   simp
 
-/-- On the trace-radical quotients, coefficient conjugation conjugates `quotientTrace`. -/
+/-- On the trace-radical quotients, coefficient conjugation conjugates
+{name (full := LinearMap.quotientTrace)}`quotientTrace`. -/
 @[simp]
 theorem quotientTrace_quotientConjEquivOfStarEq (n : ℕ) (x : htr.Quotient n) :
     (tr' n).quotientTrace (htr'.map_mul_comm n) (htr.quotientConjEquivOfStarEq htr' h n x) =
@@ -359,9 +383,9 @@ section MarkovTrace
 
 variable {R : Type*} [CommRing R] [StarRing R] {δ δ' : R}
 
-/-- **Conjugation of the spin-model Markov trace**: for `δ = -(q + q⁻¹)` and
-`δ' = -(q' + q'⁻¹) = star δ`, the trace at `δ'` of the coefficient conjugate of `x` is the
-conjugate of the trace of `x`. -/
+/-- *Conjugation of the spin-model Markov trace*: for $`\delta = -(q + q^{-1})` and
+$`\delta' = -(q' + q'^{-1}) = \operatorname{star}(\delta)`, the trace at {lean}`δ'` of the
+coefficient conjugate of {lean}`x` is the conjugate of the trace of {lean}`x`. -/
 theorem markovTrace_conjEquivOfStarEq (q q' : Rˣ) (hq : δ = -((q : R) + ((q⁻¹ : Rˣ) : R)))
     (hq' : δ' = -((q' : R) + ((q'⁻¹ : Rˣ) : R))) (h : star δ = δ') {n : ℕ}
     (x : TemperleyLieb R δ n) :

@@ -14,72 +14,87 @@ public import TauCeti.RepresentationTheory.Tensor.External
 import TauCeti.Algebra.Ring.NegOnePow
 import TauCeti.Algebra.Ring.Parity
 import TauCeti.RepresentationTheory.Induction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Group-algebra specializations of the shuffle module
 
-When `q = q⁻¹` (`q ^ 2 = 1`), the quadratic defect `q - q⁻¹` vanishes, so every inverse generator
-`(unitT q i)⁻¹` agrees with `T q i`, the inverse shuffle word of a mask `S` becomes the standard
-basis element `Tw q (permCoxeterSystem (k + l)) S.toPerm`, and the PBW coset isomorphism
-`TauCeti.TypeAHeckeAlgebra.shuffleCosetEquiv` collapses to the mask-length sign gauge
-`TauCeti.TypeAHeckeAlgebra.shuffleSignEquiv`.
+When $`q = q^{-1}` ($`q^2 = 1`), the quadratic defect $`q - q^{-1}` vanishes, so every inverse
+generator $`\operatorname{unitT}(q, i)^{-1}` agrees with $`T(q, i)`, the inverse shuffle word of a
+mask $`S` becomes the standard basis element
+$`\operatorname{Tw}(q, \operatorname{permCoxeterSystem}(k + l), \operatorname{toPerm}(S))`, and the
+PBW coset isomorphism {name}`TauCeti.TypeAHeckeAlgebra.shuffleCosetEquiv` collapses to the
+mask-length sign gauge {name}`TauCeti.TypeAHeckeAlgebra.shuffleSignEquiv`.
 
-Via `TauCeti.TypeAHeckeAlgebra.groupRepresentationEquiv`, any `H_l`-module `U` at `q = q⁻¹` is a
-representation of `S_l = Equiv.Perm (Fin l)`, and both `shuffleRep k ρ` and `unsignedShuffleRep k ρ`
-become representations of `S_(k+l) = Equiv.Perm (Fin (k + l))`. This file identifies both with
-symmetric-group parabolic induction along the block embedding
-`Equiv.Perm.finSumPermHom k l : S_k × S_l →* S_(k+l)` from the external tensor product
-`χ_q ⊠ U`, where `χ_q` is the Coxeter length-power character `σ ↦ q ^ ℓ(σ)` of `S_k`
-(`CoxeterSystem.lengthPowHom`):
+Via {name}`TauCeti.TypeAHeckeAlgebra.groupRepresentationEquiv`, any $`H_l`-module $`U` at
+$`q = q^{-1}` is a representation of $`S_l` =
+{forward_lean (ns := TauCeti.TypeAHeckeAlgebra)}`Equiv.Perm (Fin l)`, and both
+$`\operatorname{shuffleRep}(k, \rho)` and $`\operatorname{unsignedShuffleRep}(k, \rho)` become
+representations of $`S_{k+l}` =
+{forward_lean (ns := TauCeti.TypeAHeckeAlgebra)}`Equiv.Perm (Fin (k + l))`. This file identifies
+both with symmetric-group parabolic induction along the block embedding
+{name}`Equiv.Perm.finSumPermHom`, a monoid homomorphism $`S_k \times S_l \to S_{k+l}`, from the
+external tensor product $`\chi_q \boxtimes U`, where $`\chi_q` is the Coxeter length-power character
+$`\sigma \mapsto q^{\mathcal{l}}(\sigma)` of $`S_k` ({name}`CoxeterSystem.lengthPowHom`):
 
-* `TauCeti.TypeAHeckeAlgebra.shuffleGroupAlgebraEquiv` sends `Pi.single S u` to
-  `(-1) ^ S.length • IndV.mk _ _ S.toPerm⁻¹ (1 ⊗ₜ u)`.
-* `TauCeti.TypeAHeckeAlgebra.unsignedShuffleGroupAlgebraEquiv` removes the mask-length signs via
-  `shuffleSignEquiv`, sending `Pi.single S u` directly to `IndV.mk _ _ S.toPerm⁻¹ (1 ⊗ₜ u)`.
-* Specializing to `q = 1` (`TauCeti.TypeAHeckeAlgebra.shuffleGroupAlgebraOneEquiv`,
-  `TauCeti.TypeAHeckeAlgebra.unsignedShuffleGroupAlgebraOneEquiv`) yields parabolic induction of
-  `triv_k ⊠ U`; specializing to `q = -1`
-  (`TauCeti.TypeAHeckeAlgebra.shuffleGroupAlgebraNegOneEquiv`,
-  `TauCeti.TypeAHeckeAlgebra.unsignedShuffleGroupAlgebraNegOneEquiv`) yields parabolic induction of
-  `sgn_k ⊠ U`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.shuffleGroupAlgebraEquiv` sends {name}`Pi.single` at $`S` with
+  value $`u` to $`(-1)^{\operatorname{length}(S)}` times {name}`Representation.IndV.mk` at
+  $`\operatorname{toPerm}(S)^{-1}` and $`1 \otimes u`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.unsignedShuffleGroupAlgebraEquiv` removes the mask-length
+  signs via {forward_lean (ns := TauCeti.TypeAHeckeAlgebra)}`shuffleSignEquiv`, sending
+  {name}`Pi.single` at $`S` with value $`u` directly to {name}`Representation.IndV.mk` at
+  $`\operatorname{toPerm}(S)^{-1}` and $`1 \otimes u`.
+* Specializing to $`q = 1` ({forward}`TauCeti.TypeAHeckeAlgebra.shuffleGroupAlgebraOneEquiv`,
+  {forward}`TauCeti.TypeAHeckeAlgebra.unsignedShuffleGroupAlgebraOneEquiv`) yields parabolic
+  induction of $`\operatorname{triv}_k \boxtimes U`; specializing to $`q = -1`
+  ({forward}`TauCeti.TypeAHeckeAlgebra.shuffleGroupAlgebraNegOneEquiv`,
+  {forward}`TauCeti.TypeAHeckeAlgebra.unsignedShuffleGroupAlgebraNegOneEquiv`) yields parabolic
+  induction of $`\operatorname{sgn}_k \boxtimes U`.
 
-All equivalences hold over an arbitrary commutative ring `R`, in independent universes for `R` and
-`U`, and for all `k l : ℕ` including `k = 0` and `l = 0`.
+All equivalences hold over an arbitrary commutative ring $`R`, in independent universes for $`R` and
+$`U`, and for all $`k l : \mathbb{N}` including $`k = 0` and $`l = 0`.
 
 ## Main definitions
 
-* `TauCeti.TypeAHeckeAlgebra.shuffleSignRepEquiv`: `shuffleSignEquiv` as a `Representation.Equiv`
-  between `shuffleRep` and `unsignedShuffleRep` at `q = q⁻¹`.
-* `TauCeti.TypeAHeckeAlgebra.shuffleGroupAlgebraEquiv` and
-  `TauCeti.TypeAHeckeAlgebra.unsignedShuffleGroupAlgebraEquiv`: equivalences with parabolic
-  induction of `χ_q ⊠ U` at any `q = q⁻¹`.
-* `TauCeti.TypeAHeckeAlgebra.shuffleGroupAlgebraOneEquiv` and
-  `TauCeti.TypeAHeckeAlgebra.unsignedShuffleGroupAlgebraOneEquiv`: specializations at `q = 1` to
-  `Ind_(S_k × S_l)^(S_(k+l)) (triv_k ⊠ U)`.
-* `TauCeti.TypeAHeckeAlgebra.shuffleGroupAlgebraNegOneEquiv` and
-  `TauCeti.TypeAHeckeAlgebra.unsignedShuffleGroupAlgebraNegOneEquiv`: specializations at `q = -1`
-  to `Ind_(S_k × S_l)^(S_(k+l)) (sgn_k ⊠ U)`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.shuffleSignRepEquiv`:
+  {forward_lean (ns := TauCeti.TypeAHeckeAlgebra)}`shuffleSignEquiv` as a
+  {name}`Representation.Equiv` between {forward_lean (ns := TauCeti.TypeAHeckeAlgebra)}`shuffleRep`
+  and {name}`TauCeti.TypeAHeckeAlgebra.unsignedShuffleRep` at $`q = q^{-1}`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.shuffleGroupAlgebraEquiv` and
+  {forward}`TauCeti.TypeAHeckeAlgebra.unsignedShuffleGroupAlgebraEquiv`: equivalences with parabolic
+  induction of $`\chi_q \boxtimes U` at any $`q = q^{-1}`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.shuffleGroupAlgebraOneEquiv` and
+  {forward}`TauCeti.TypeAHeckeAlgebra.unsignedShuffleGroupAlgebraOneEquiv`: specializations at
+  $`q = 1` to $`\operatorname{Ind}_{S_k \times S_l}^{S_{k+l}} (\operatorname{triv}_k \boxtimes U)`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.shuffleGroupAlgebraNegOneEquiv` and
+  {forward}`TauCeti.TypeAHeckeAlgebra.unsignedShuffleGroupAlgebraNegOneEquiv`: specializations at
+  $`q = -1` to $`\operatorname{Ind}_{S_k \times S_l}^{S_{k+l}} (\operatorname{sgn}_k \boxtimes U)`.
 
 ## Main results
 
-* `TauCeti.TypeAHeckeAlgebra.shuffleInvWord_eq_Tw_toPerm_of_eq_inv`: at `q = q⁻¹`,
-  `shuffleInvWord q S` is `Tw q (permCoxeterSystem (k + l)) S.toPerm`.
-* `TauCeti.TypeAHeckeAlgebra.shuffleCosetEquiv_eq_shuffleSignEquiv_of_eq_inv`: at `q = q⁻¹`,
-  `shuffleCosetEquiv k ρ = shuffleSignEquiv R k l U`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.shuffleInvWord_eq_Tw_toPerm_of_eq_inv`: at $`q = q^{-1}`,
+  $`\operatorname{shuffleInvWord}(q, S)` is
+  $`\operatorname{Tw}(q, \operatorname{permCoxeterSystem}(k + l), \operatorname{toPerm}(S))`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.shuffleCosetEquiv_eq_shuffleSignEquiv_of_eq_inv`: at
+  $`q = q^{-1}`,
+  $`\operatorname{shuffleCosetEquiv}(k, \rho) = \operatorname{shuffleSignEquiv}(R, k, l, U)`.
 
 ## Implementation notes
 
-To avoid forcing the ring `R` and module `U` into a common `max` universe as `Rep.indResHomEquiv`
-does, the forward map is constructed directly from `TauCeti.TypeAHeckeAlgebra.shuffleLift` and the
-inverse map directly from `Representation.IndV.lift`. As in
-`TauCeti.RepresentationTheory.Induction.Basic`, generator lemmas with the reducible abbreviation
-`Representation.IndV.mk` on the left-hand side are not marked `@[simp]`.
+To avoid forcing the ring $`R` and module $`U` into a common {name}`max` universe as
+{name}`Rep.indResHomEquiv` does, the forward map is constructed directly from
+{name}`TauCeti.TypeAHeckeAlgebra.shuffleLift` and the inverse map directly from
+{name}`Representation.IndV.lift`. As in {module}`TauCeti.RepresentationTheory.Induction.Basic`,
+generator lemmas with the reducible abbreviation {name}`Representation.IndV.mk` on the left-hand
+side are not marked {attr}`@[simp]`.
 
 ## References
 
-* R. Dipper and G. James, *Representations of Hecke algebras of general linear groups*,
+* R. Dipper and G. James, _Representations of Hecke algebras of general linear groups_,
   Proc. London Math. Soc. (3) 52 (1986), 20–52.
-* M. Geck and G. Pfeiffer, *Characters of Finite Coxeter Groups and Iwahori-Hecke Algebras*,
+* M. Geck and G. Pfeiffer, _Characters of Finite Coxeter Groups and Iwahori-Hecke Algebras_,
   OUP (2000), Section 4.4 and Section 9.1.
 -/
 
@@ -94,8 +109,8 @@ section EqInv
 variable {R : Type*} [CommRing R] {q : Rˣ} {k l : ℕ}
 variable {U : Type*} [AddCommGroup U] [Module R U]
 
-/-- At `q = q⁻¹`, the inverse shuffle word of a mask `S` equals the standard basis element
-`Tw q (permCoxeterSystem (k + l)) S.toPerm`. -/
+/-- At $`q = q^{-1}`, the inverse shuffle word of a mask {lean}`S` equals the standard basis element
+{lean}`Tw q (permCoxeterSystem (k + l)) S.toPerm`. -/
 theorem shuffleInvWord_eq_Tw_toPerm_of_eq_inv (hq : q = q⁻¹) (S : ShuffleMask k l) :
     shuffleInvWord q S = Tw q (permCoxeterSystem (k + l)) S.toPerm := by
   obtain ⟨w, hw⟩ := ShuffleMask.exists_isShufflePath S
@@ -103,8 +118,10 @@ theorem shuffleInvWord_eq_Tw_toPerm_of_eq_inv (hq : q = q⁻¹) (S : ShuffleMask
   congr 1
   exact List.map_congr_left fun i _ ↦ val_inv_unitT_of_eq_inv hq i
 
-/-- At `q = q⁻¹`, `T_(S.toPerm)` acts monomially on the initial mask of `shuffleRep`, sending
-`Pi.single initial u` to `(-1) ^ S.length • Pi.single S u` with no lower-length terms. -/
+/-- At $`q = q^{-1}`, $`T_{\operatorname{toPerm}(S)}` acts monomially on the initial mask of
+{name}`shuffleRep`, sending
+{lean}`(Pi.single ShuffleMask.initial u : ShuffleMask k l → U)` to
+{lean}`(-1 : R) ^ S.length • (Pi.single S u : ShuffleMask k l → U)` with no lower-length terms. -/
 theorem shuffleRep_Tw_toPerm_single_initial_of_eq_inv
     (ρ : TypeAHeckeAlgebra R q l →ₐ[R] Module.End R U) (hq : q = q⁻¹) (S : ShuffleMask k l)
     (u : U) :
@@ -113,8 +130,9 @@ theorem shuffleRep_Tw_toPerm_single_initial_of_eq_inv
       (-1 : R) ^ S.length • Pi.single S u := by
   rw [← shuffleInvWord_eq_Tw_toPerm_of_eq_inv hq, shuffleRep_shuffleInvWord_single_initial]
 
-/-- At `q = q⁻¹`, `T_(S.toPerm)` sends `Pi.single initial u` directly to `Pi.single S u` in
-`unsignedShuffleRep`. -/
+/-- At $`q = q^{-1}`, $`T_{\operatorname{toPerm}(S)}` sends
+{lean}`(Pi.single ShuffleMask.initial u : ShuffleMask k l → U)` directly to
+{name}`Pi.single` at $`S` with value $`u` in {name}`unsignedShuffleRep`. -/
 theorem unsignedShuffleRep_Tw_toPerm_single_initial_of_eq_inv
     (ρ : TypeAHeckeAlgebra R q l →ₐ[R] Module.End R U) (hq : q = q⁻¹) (S : ShuffleMask k l)
     (u : U) :
@@ -123,8 +141,8 @@ theorem unsignedShuffleRep_Tw_toPerm_single_initial_of_eq_inv
       Pi.single S u := by
   rw [← shuffleInvWord_eq_Tw_toPerm_of_eq_inv hq, unsignedShuffleRep_shuffleInvWord_single_initial]
 
-/-- At `q = q⁻¹`, the PBW coset isomorphism `shuffleCosetEquiv` collapses to the mask-length sign
-gauge `shuffleSignEquiv`. -/
+/-- At $`q = q^{-1}`, the PBW coset isomorphism {name}`shuffleCosetEquiv` collapses to the
+mask-length sign gauge {name}`shuffleSignEquiv`. -/
 theorem shuffleCosetEquiv_eq_shuffleSignEquiv_of_eq_inv
     (ρ : TypeAHeckeAlgebra R q l →ₐ[R] Module.End R U) (hq : q = q⁻¹) :
     shuffleCosetEquiv k ρ = shuffleSignEquiv R k l U := by
@@ -133,8 +151,9 @@ theorem shuffleCosetEquiv_eq_shuffleSignEquiv_of_eq_inv
   simp [shuffleRep_Tw_toPerm_single_initial_of_eq_inv ρ hq]
 
 variable (k) in
-/-- At `q = q⁻¹`, the mask-length sign gauge `TauCeti.TypeAHeckeAlgebra.shuffleSignEquiv` as an
-equivalence of `S_(k+l)`-representations from `shuffleRep` to `unsignedShuffleRep`. -/
+/-- At $`q = q^{-1}`, the mask-length sign gauge {name}`TauCeti.TypeAHeckeAlgebra.shuffleSignEquiv`
+as an equivalence of $`S_{k+l}`-representations from {name}`shuffleRep` to
+{name}`unsignedShuffleRep`. -/
 noncomputable def shuffleSignRepEquiv
     (hq : q = q⁻¹) (ρ : TypeAHeckeAlgebra R q l →ₐ[R] Module.End R U) :
     (groupRepresentationEquiv (permCoxeterSystem (k + l)) hq (shuffleRep k ρ)).Equiv
@@ -144,15 +163,15 @@ noncomputable def shuffleSignRepEquiv
       (shuffleRep k ρ) (unsignedShuffleRep k ρ) (shuffleSignEquiv R k l U).toLinearMap).mpr
       (shuffleSignEquiv_comp_shuffleRep ρ))
 
-/-- `TauCeti.TypeAHeckeAlgebra.shuffleSignRepEquiv` acts by `shuffleSignEquiv`. -/
+/-- {name}`TauCeti.TypeAHeckeAlgebra.shuffleSignRepEquiv` acts by {name}`shuffleSignEquiv`. -/
 @[simp]
 theorem shuffleSignRepEquiv_apply (hq : q = q⁻¹)
     (ρ : TypeAHeckeAlgebra R q l →ₐ[R] Module.End R U) (f : ShuffleMask k l → U) :
     shuffleSignRepEquiv k hq ρ f = shuffleSignEquiv R k l U f :=
   (rfl)
 
-/-- The inverse of `TauCeti.TypeAHeckeAlgebra.shuffleSignRepEquiv` also acts by
-`shuffleSignEquiv`. -/
+/-- The inverse of {name}`TauCeti.TypeAHeckeAlgebra.shuffleSignRepEquiv` also acts by
+{name}`shuffleSignEquiv`. -/
 @[simp]
 theorem shuffleSignRepEquiv_symm_apply (hq : q = q⁻¹)
     (ρ : TypeAHeckeAlgebra R q l →ₐ[R] Module.End R U) (f : ShuffleMask k l → U) :
@@ -160,7 +179,7 @@ theorem shuffleSignRepEquiv_symm_apply (hq : q = q⁻¹)
   rw [shuffleSignRepEquiv, Representation.Equiv.mk_symm, Representation.Equiv.mk_apply,
     shuffleSignEquiv_symm]
 
-/-! ### Equivalence with symmetric-group parabolic induction at `q = q⁻¹` -/
+/-! ### Equivalence with symmetric-group parabolic induction at $`q = q^{-1}` -/
 
 private noncomputable abbrev blockFactorRep (k : ℕ) (hq : q = q⁻¹)
     (ρ : TypeAHeckeAlgebra R q l →ₐ[R] Module.End R U) :
@@ -320,11 +339,13 @@ private theorem indToShuffle_mk (hq : q = q⁻¹)
   simp [Pi.single_smul']
 
 variable (k) in
-/-- **The shuffle module at `q = q⁻¹` is symmetric-group parabolic induction.** Over any
-commutative ring `R`, at any unit parameter `q : Rˣ` with `q = q⁻¹`, `shuffleRep k ρ` viewed as a
-representation of `S_(k+l)` is canonically isomorphic to the representation induced along
-`Equiv.Perm.finSumPermHom k l : S_k × S_l →* S_(k+l)` from `χ_q ⊠ U`, where `χ_q(σ) = q ^ ℓ(σ)` is
-`CoxeterSystem.lengthPowHom`. -/
+/-- *The shuffle module at $`q = q^{-1}` is symmetric-group parabolic induction.* Over any
+commutative ring {lean}`R`, at any unit parameter $`q : R^x` with $`q = q^{-1}`,
+{lean}`shuffleRep k ρ` viewed as a representation of $`S_{k+l}` is canonically isomorphic to the
+representation induced along the monoid homomorphism {lean}`Equiv.Perm.finSumPermHom k l` from
+$`S_k \times S_l` to $`S_{k+l}`, from
+$`\chi_q \boxtimes U`, where $`\chi_q(\sigma) = q^{\mathcal{l}}(\sigma)` is
+{name}`CoxeterSystem.lengthPowHom`. -/
 noncomputable def shuffleGroupAlgebraEquiv
     (hq : q = q⁻¹) (ρ : TypeAHeckeAlgebra R q l →ₐ[R] Module.End R U) :
     (groupRepresentationEquiv (permCoxeterSystem (k + l)) hq (shuffleRep k ρ)).Equiv
@@ -350,8 +371,9 @@ noncomputable def shuffleGroupAlgebraEquiv
         simp [shuffleRep_Tw_toPerm_single_initial_of_eq_inv ρ hq]))
     (shuffleToInd_intertwining hq ρ)
 
-/-- `TauCeti.TypeAHeckeAlgebra.shuffleGroupAlgebraEquiv` sends `Pi.single S u` to
-`(-1) ^ S.length • IndV.mk _ _ S.toPerm⁻¹ (1 ⊗ₜ u)`. -/
+/-- {name}`TauCeti.TypeAHeckeAlgebra.shuffleGroupAlgebraEquiv` sends {name}`Pi.single` at $`S` with
+value $`u` to $`(-1)^{\operatorname{length}(S)}` times {name}`Representation.IndV.mk` at
+$`\operatorname{toPerm}(S)^{-1}` and $`1 \otimes u`. -/
 @[simp]
 theorem shuffleGroupAlgebraEquiv_single (hq : q = q⁻¹)
     (ρ : TypeAHeckeAlgebra R q l →ₐ[R] Module.End R U) (S : ShuffleMask k l) (u : U) :
@@ -360,8 +382,8 @@ theorem shuffleGroupAlgebraEquiv_single (hq : q = q⁻¹)
         IndV.mk (Equiv.Perm.finSumPermHom k l) _ S.toPerm⁻¹ (1 ⊗ₜ[R] u) :=
   shuffleToInd_single hq ρ S u
 
-/-- The inverse of `TauCeti.TypeAHeckeAlgebra.shuffleGroupAlgebraEquiv` on induced generators:
-`⟦π ⊗ₜ (c ⊗ₜ u)⟧ ↦ c • T_(π⁻¹) • Pi.single initial u`. -/
+/-- The inverse of {name}`TauCeti.TypeAHeckeAlgebra.shuffleGroupAlgebraEquiv` on induced generators:
+$`[\pi\otimes(c\otimes u)]\mapsto c\cdot T_{\pi^{-1}}\cdot\mathrm{single}(\mathrm{initial},u)`. -/
 theorem shuffleGroupAlgebraEquiv_symm_mk (hq : q = q⁻¹)
     (ρ : TypeAHeckeAlgebra R q l →ₐ[R] Module.End R U)
     (π : Equiv.Perm (Fin (k + l))) (c : R) (u : U) :
@@ -371,8 +393,9 @@ theorem shuffleGroupAlgebraEquiv_symm_mk (hq : q = q⁻¹)
         (Pi.single ShuffleMask.initial u) :=
   indToShuffle_mk hq ρ π c u
 
-/-- On the coset generator at `S.toPerm⁻¹`, the inverse of `shuffleGroupAlgebraEquiv` evaluates to
-`(-1) ^ S.length • Pi.single S (c • u)`. -/
+/-- On the coset generator at {lean}`S.toPerm⁻¹`, the inverse of {name}`shuffleGroupAlgebraEquiv`
+evaluates to
+{lean}`(-1 : R) ^ S.length • (Pi.single S (c • u) : ShuffleMask k l → U)`. -/
 theorem shuffleGroupAlgebraEquiv_symm_mk_toPerm_inv (hq : q = q⁻¹)
     (ρ : TypeAHeckeAlgebra R q l →ₐ[R] Module.End R U)
     (S : ShuffleMask k l) (c : R) (u : U) :
@@ -383,10 +406,10 @@ theorem shuffleGroupAlgebraEquiv_symm_mk_toPerm_inv (hq : q = q⁻¹)
     shuffleRep_Tw_toPerm_single_initial_of_eq_inv ρ hq, smul_comm, ← Pi.single_smul']
 
 variable (k) in
-/-- **The unsigned shuffle module at `q = q⁻¹` is symmetric-group parabolic induction without
-signs.** Composing `TauCeti.TypeAHeckeAlgebra.shuffleGroupAlgebraEquiv` with the mask-length sign
-gauge `TauCeti.TypeAHeckeAlgebra.shuffleSignRepEquiv` cancels the `(-1) ^ S.length` signs on
-masks. -/
+/-- *The unsigned shuffle module at $`q = q^{-1}` is symmetric-group parabolic induction without
+signs.* Composing {name}`TauCeti.TypeAHeckeAlgebra.shuffleGroupAlgebraEquiv` with the mask-length
+sign gauge {name}`TauCeti.TypeAHeckeAlgebra.shuffleSignRepEquiv` cancels the
+$`(-1)^{\operatorname{length}(S)}` signs on masks. -/
 noncomputable def unsignedShuffleGroupAlgebraEquiv
     (hq : q = q⁻¹) (ρ : TypeAHeckeAlgebra R q l →ₐ[R] Module.End R U) :
     (groupRepresentationEquiv (permCoxeterSystem (k + l)) hq (unsignedShuffleRep k ρ)).Equiv
@@ -397,8 +420,9 @@ noncomputable def unsignedShuffleGroupAlgebraEquiv
           (groupRepresentationEquiv (permCoxeterSystem l) hq ρ))) :=
   (shuffleSignRepEquiv k hq ρ).symm.trans (shuffleGroupAlgebraEquiv k hq ρ)
 
-/-- `TauCeti.TypeAHeckeAlgebra.unsignedShuffleGroupAlgebraEquiv` sends `Pi.single S u` directly to
-`IndV.mk _ _ S.toPerm⁻¹ (1 ⊗ₜ u)`, with no `(-1) ^ S.length` sign. -/
+/-- {name}`TauCeti.TypeAHeckeAlgebra.unsignedShuffleGroupAlgebraEquiv` sends {name}`Pi.single` at
+$`S` with value $`u` directly to {name}`Representation.IndV.mk` at
+$`\operatorname{toPerm}(S)^{-1}` and $`1 \otimes u`, with no {lean}`(-1) ^ S.length` sign. -/
 @[simp]
 theorem unsignedShuffleGroupAlgebraEquiv_single (hq : q = q⁻¹)
     (ρ : TypeAHeckeAlgebra R q l →ₐ[R] Module.End R U) (S : ShuffleMask k l) (u : U) :
@@ -406,8 +430,10 @@ theorem unsignedShuffleGroupAlgebraEquiv_single (hq : q = q⁻¹)
       IndV.mk (Equiv.Perm.finSumPermHom k l) _ S.toPerm⁻¹ (1 ⊗ₜ[R] u) := by
   simp [unsignedShuffleGroupAlgebraEquiv]
 
-/-- The inverse of `TauCeti.TypeAHeckeAlgebra.unsignedShuffleGroupAlgebraEquiv` on induced
-generators: `⟦π ⊗ₜ (c ⊗ₜ u)⟧ ↦ c • T_(π⁻¹) • Pi.single initial u` in `unsignedShuffleRep`. -/
+/-- The inverse of {name}`TauCeti.TypeAHeckeAlgebra.unsignedShuffleGroupAlgebraEquiv` on induced
+generators:
+$`[\pi\otimes(c\otimes u)]\mapsto c\cdot T_{\pi^{-1}}\cdot\mathrm{single}(\mathrm{initial},u)` in
+{name}`unsignedShuffleRep`. -/
 theorem unsignedShuffleGroupAlgebraEquiv_symm_mk (hq : q = q⁻¹)
     (ρ : TypeAHeckeAlgebra R q l →ₐ[R] Module.End R U)
     (π : Equiv.Perm (Fin (k + l))) (c : R) (u : U) :
@@ -425,8 +451,9 @@ theorem unsignedShuffleGroupAlgebraEquiv_symm_mk (hq : q = q⁻¹)
     Representation.Equiv.trans_apply, map_smul, shuffleSignRepEquiv_symm_apply, hsign,
     ← shuffleGroupAlgebraEquiv_symm_mk hq ρ π c u, Representation.Equiv.apply_symm_apply]
 
-/-- The inverse of `TauCeti.TypeAHeckeAlgebra.unsignedShuffleGroupAlgebraEquiv` on coset generators:
-`⟦S.toPerm⁻¹ ⊗ₜ (c ⊗ₜ u)⟧ ↦ Pi.single S (c • u)`. -/
+/-- The inverse of {name}`TauCeti.TypeAHeckeAlgebra.unsignedShuffleGroupAlgebraEquiv` on coset
+generators:
+$`[\operatorname{toPerm}(S)^{-1} \otimes (c \otimes u)] \mapsto \operatorname{single}(S, c \cdot u)`. -/
 theorem unsignedShuffleGroupAlgebraEquiv_symm_mk_toPerm_inv (hq : q = q⁻¹)
     (ρ : TypeAHeckeAlgebra R q l →ₐ[R] Module.End R U)
     (S : ShuffleMask k l) (c : R) (u : U) :
@@ -438,7 +465,8 @@ theorem unsignedShuffleGroupAlgebraEquiv_symm_mk_toPerm_inv (hq : q = q⁻¹)
 
 end EqInv
 
-/-! ### Specializations at `q = 1` (`triv_k ⊠ U`) and `q = -1` (`sgn_k ⊠ U`) -/
+/-! ### Specializations at $`q = 1` ($`\operatorname{triv}_k \boxtimes U`) and $`q = -1`
+($`\operatorname{sgn}_k \boxtimes U`) -/
 
 section Specializations
 
@@ -446,7 +474,8 @@ variable {R : Type*} [CommRing R] {k l : ℕ}
 variable {U : Type*} [AddCommGroup U] [Module R U]
 
 variable (k) in
-/-- **At `q = 1`, the shuffle module is parabolic induction of `triv_k ⊠ U`.** -/
+/-- *At $`q = 1`, the shuffle module is parabolic induction of
+$`\operatorname{triv}_k \boxtimes U`.* -/
 noncomputable def shuffleGroupAlgebraOneEquiv
     (ρ : TypeAHeckeAlgebra R 1 l →ₐ[R] Module.End R U) :
     (groupRepresentationEquiv (permCoxeterSystem (k + l)) inv_one.symm (shuffleRep k ρ)).Equiv
@@ -459,8 +488,9 @@ noncomputable def shuffleGroupAlgebraOneEquiv
         LinearEquiv.refl_toLinearMap, LinearMap.id_comp, LinearMap.comp_id]).ind
       (Equiv.Perm.finSumPermHom k l)
 
-/-- `TauCeti.TypeAHeckeAlgebra.shuffleGroupAlgebraOneEquiv` sends `Pi.single S u` to
-`(-1) ^ S.length • IndV.mk _ _ S.toPerm⁻¹ (1 ⊗ₜ u)`. -/
+/-- {name}`TauCeti.TypeAHeckeAlgebra.shuffleGroupAlgebraOneEquiv` sends {name}`Pi.single` at $`S`
+with value $`u` to $`(-1)^{\operatorname{length}(S)}` times {name}`Representation.IndV.mk` at
+$`\operatorname{toPerm}(S)^{-1}` and $`1 \otimes u`. -/
 @[simp]
 theorem shuffleGroupAlgebraOneEquiv_single
     (ρ : TypeAHeckeAlgebra R 1 l →ₐ[R] Module.End R U) (S : ShuffleMask k l) (u : U) :
@@ -471,8 +501,9 @@ theorem shuffleGroupAlgebraOneEquiv_single
     shuffleGroupAlgebraEquiv_single, map_smul, Representation.Equiv.ind_mk]
   rfl
 
-/-- The inverse of `TauCeti.TypeAHeckeAlgebra.shuffleGroupAlgebraOneEquiv` on induced generators:
-`⟦π ⊗ₜ (c ⊗ₜ u)⟧ ↦ c • T_(π⁻¹) • Pi.single initial u`. -/
+/-- The inverse of {name}`TauCeti.TypeAHeckeAlgebra.shuffleGroupAlgebraOneEquiv` on induced
+generators:
+$`[\pi\otimes(c\otimes u)]\mapsto c\cdot T_{\pi^{-1}}\cdot\mathrm{single}(\mathrm{initial},u)`. -/
 theorem shuffleGroupAlgebraOneEquiv_symm_mk
     (ρ : TypeAHeckeAlgebra R 1 l →ₐ[R] Module.End R U)
     (π : Equiv.Perm (Fin (k + l))) (c : R) (u : U) :
@@ -486,8 +517,9 @@ theorem shuffleGroupAlgebraOneEquiv_symm_mk
     Representation.Equiv.apply_symm_apply, Representation.Equiv.ind_mk]
   rfl
 
-/-- The inverse of `TauCeti.TypeAHeckeAlgebra.shuffleGroupAlgebraOneEquiv` on the coset generator at
-`S.toPerm⁻¹` evaluates to `(-1) ^ S.length • Pi.single S (c • u)`. -/
+/-- The inverse of {name}`TauCeti.TypeAHeckeAlgebra.shuffleGroupAlgebraOneEquiv` on the coset
+generator at {lean}`S.toPerm⁻¹` evaluates to
+{lean}`(-1 : R) ^ S.length • (Pi.single S (c • u) : ShuffleMask k l → U)`. -/
 theorem shuffleGroupAlgebraOneEquiv_symm_mk_toPerm_inv
     (ρ : TypeAHeckeAlgebra R 1 l →ₐ[R] Module.End R U) (S : ShuffleMask k l) (c : R) (u : U) :
     (shuffleGroupAlgebraOneEquiv k ρ).symm
@@ -497,8 +529,8 @@ theorem shuffleGroupAlgebraOneEquiv_symm_mk_toPerm_inv
     shuffleRep_Tw_toPerm_single_initial_of_eq_inv ρ inv_one.symm, smul_comm, ← Pi.single_smul']
 
 variable (k) in
-/-- **At `q = 1`, the unsigned shuffle module is parabolic induction of `triv_k ⊠ U` without
-signs.** -/
+/-- *At $`q = 1`, the unsigned shuffle module is parabolic induction of
+$`\operatorname{triv}_k \boxtimes U` without signs.* -/
 noncomputable def unsignedShuffleGroupAlgebraOneEquiv
     (ρ : TypeAHeckeAlgebra R 1 l →ₐ[R] Module.End R U) :
     (groupRepresentationEquiv (permCoxeterSystem (k + l)) inv_one.symm
@@ -508,8 +540,9 @@ noncomputable def unsignedShuffleGroupAlgebraOneEquiv
           (groupRepresentationEquiv (permCoxeterSystem l) inv_one.symm ρ))) :=
   (shuffleSignRepEquiv k inv_one.symm ρ).symm.trans (shuffleGroupAlgebraOneEquiv k ρ)
 
-/-- `TauCeti.TypeAHeckeAlgebra.unsignedShuffleGroupAlgebraOneEquiv` sends `Pi.single S u` directly
-to `IndV.mk _ _ S.toPerm⁻¹ (1 ⊗ₜ u)`. -/
+/-- {name}`TauCeti.TypeAHeckeAlgebra.unsignedShuffleGroupAlgebraOneEquiv` sends {name}`Pi.single` at
+$`S` with value $`u` directly to {name}`Representation.IndV.mk` at
+$`\operatorname{toPerm}(S)^{-1}` and $`1 \otimes u`. -/
 @[simp]
 theorem unsignedShuffleGroupAlgebraOneEquiv_single
     (ρ : TypeAHeckeAlgebra R 1 l →ₐ[R] Module.End R U) (S : ShuffleMask k l) (u : U) :
@@ -517,8 +550,10 @@ theorem unsignedShuffleGroupAlgebraOneEquiv_single
       IndV.mk (Equiv.Perm.finSumPermHom k l) _ S.toPerm⁻¹ (1 ⊗ₜ[R] u) := by
   simp [unsignedShuffleGroupAlgebraOneEquiv]
 
-/-- The inverse of `TauCeti.TypeAHeckeAlgebra.unsignedShuffleGroupAlgebraOneEquiv` on induced
-generators: `⟦π ⊗ₜ (c ⊗ₜ u)⟧ ↦ c • T_(π⁻¹) • Pi.single initial u` in `unsignedShuffleRep`. -/
+/-- The inverse of {name}`TauCeti.TypeAHeckeAlgebra.unsignedShuffleGroupAlgebraOneEquiv` on induced
+generators:
+$`[\pi\otimes(c\otimes u)]\mapsto c\cdot T_{\pi^{-1}}\cdot\mathrm{single}(\mathrm{initial},u)` in
+{name}`unsignedShuffleRep`. -/
 theorem unsignedShuffleGroupAlgebraOneEquiv_symm_mk
     (ρ : TypeAHeckeAlgebra R 1 l →ₐ[R] Module.End R U)
     (π : Equiv.Perm (Fin (k + l))) (c : R) (u : U) :
@@ -536,8 +571,9 @@ theorem unsignedShuffleGroupAlgebraOneEquiv_symm_mk
     Representation.Equiv.trans_apply, map_smul, shuffleSignRepEquiv_symm_apply, hsign,
     ← shuffleGroupAlgebraOneEquiv_symm_mk ρ π c u, Representation.Equiv.apply_symm_apply]
 
-/-- The inverse of `TauCeti.TypeAHeckeAlgebra.unsignedShuffleGroupAlgebraOneEquiv` on the coset
-generator at `S.toPerm⁻¹` evaluates to `Pi.single S (c • u)`. -/
+/-- The inverse of {name}`TauCeti.TypeAHeckeAlgebra.unsignedShuffleGroupAlgebraOneEquiv` on the
+coset generator at {lean}`S.toPerm⁻¹` evaluates to
+{lean}`(Pi.single S (c • u) : ShuffleMask k l → U)`. -/
 theorem unsignedShuffleGroupAlgebraOneEquiv_symm_mk_toPerm_inv
     (ρ : TypeAHeckeAlgebra R 1 l →ₐ[R] Module.End R U) (S : ShuffleMask k l) (c : R) (u : U) :
     (unsignedShuffleGroupAlgebraOneEquiv k ρ).symm
@@ -547,7 +583,8 @@ theorem unsignedShuffleGroupAlgebraOneEquiv_symm_mk_toPerm_inv
     unsignedShuffleRep_Tw_toPerm_single_initial_of_eq_inv ρ inv_one.symm, Pi.single_smul']
 
 variable (k) in
-/-- **At `q = -1`, the shuffle module is parabolic induction of `sgn_k ⊠ U`.** -/
+/-- *At $`q = -1`, the shuffle module is parabolic induction of
+$`\operatorname{sgn}_k \boxtimes U`.* -/
 noncomputable def shuffleGroupAlgebraNegOneEquiv
     (ρ : TypeAHeckeAlgebra R (-1) l →ₐ[R] Module.End R U) :
     (groupRepresentationEquiv (permCoxeterSystem (k + l)) (by ext; simp) (shuffleRep k ρ)).Equiv
@@ -560,8 +597,9 @@ noncomputable def shuffleGroupAlgebraNegOneEquiv
         LinearEquiv.refl_toLinearMap, LinearMap.id_comp, LinearMap.comp_id]).ind
       (Equiv.Perm.finSumPermHom k l)
 
-/-- `TauCeti.TypeAHeckeAlgebra.shuffleGroupAlgebraNegOneEquiv` sends `Pi.single S u` to
-`(-1) ^ S.length • IndV.mk _ _ S.toPerm⁻¹ (1 ⊗ₜ u)`. -/
+/-- {name}`TauCeti.TypeAHeckeAlgebra.shuffleGroupAlgebraNegOneEquiv` sends {name}`Pi.single` at $`S`
+with value $`u` to $`(-1)^{\operatorname{length}(S)}` times {name}`Representation.IndV.mk` at
+$`\operatorname{toPerm}(S)^{-1}` and $`1 \otimes u`. -/
 @[simp]
 theorem shuffleGroupAlgebraNegOneEquiv_single
     (ρ : TypeAHeckeAlgebra R (-1) l →ₐ[R] Module.End R U) (S : ShuffleMask k l) (u : U) :
@@ -572,8 +610,9 @@ theorem shuffleGroupAlgebraNegOneEquiv_single
     shuffleGroupAlgebraEquiv_single, map_smul, Representation.Equiv.ind_mk]
   rfl
 
-/-- The inverse of `TauCeti.TypeAHeckeAlgebra.shuffleGroupAlgebraNegOneEquiv` on induced generators:
-`⟦π ⊗ₜ (c ⊗ₜ u)⟧ ↦ c • T_(π⁻¹) • Pi.single initial u`. -/
+/-- The inverse of {name}`TauCeti.TypeAHeckeAlgebra.shuffleGroupAlgebraNegOneEquiv` on induced
+generators:
+$`[\pi\otimes(c\otimes u)]\mapsto c\cdot T_{\pi^{-1}}\cdot\mathrm{single}(\mathrm{initial},u)`. -/
 theorem shuffleGroupAlgebraNegOneEquiv_symm_mk
     (ρ : TypeAHeckeAlgebra R (-1) l →ₐ[R] Module.End R U)
     (π : Equiv.Perm (Fin (k + l))) (c : R) (u : U) :
@@ -587,8 +626,9 @@ theorem shuffleGroupAlgebraNegOneEquiv_symm_mk
     Representation.Equiv.apply_symm_apply, Representation.Equiv.ind_mk]
   rfl
 
-/-- The inverse of `TauCeti.TypeAHeckeAlgebra.shuffleGroupAlgebraNegOneEquiv` on the coset
-generator at `S.toPerm⁻¹` evaluates to `(-1) ^ S.length • Pi.single S (c • u)`. -/
+/-- The inverse of {name}`TauCeti.TypeAHeckeAlgebra.shuffleGroupAlgebraNegOneEquiv` on the coset
+generator at {lean}`S.toPerm⁻¹` evaluates to
+{lean}`(-1 : R) ^ S.length • (Pi.single S (c • u) : ShuffleMask k l → U)`. -/
 theorem shuffleGroupAlgebraNegOneEquiv_symm_mk_toPerm_inv
     (ρ : TypeAHeckeAlgebra R (-1) l →ₐ[R] Module.End R U) (S : ShuffleMask k l) (c : R) (u : U) :
     (shuffleGroupAlgebraNegOneEquiv k ρ).symm
@@ -598,8 +638,8 @@ theorem shuffleGroupAlgebraNegOneEquiv_symm_mk_toPerm_inv
     shuffleRep_Tw_toPerm_single_initial_of_eq_inv ρ (by ext; simp), smul_comm, ← Pi.single_smul']
 
 variable (k) in
-/-- **At `q = -1`, the unsigned shuffle module is parabolic induction of `sgn_k ⊠ U` without
-signs.** -/
+/-- *At $`q = -1`, the unsigned shuffle module is parabolic induction of
+$`\operatorname{sgn}_k \boxtimes U` without signs.* -/
 noncomputable def unsignedShuffleGroupAlgebraNegOneEquiv
     (ρ : TypeAHeckeAlgebra R (-1) l →ₐ[R] Module.End R U) :
     (groupRepresentationEquiv (permCoxeterSystem (k + l)) (by ext; simp)
@@ -609,8 +649,9 @@ noncomputable def unsignedShuffleGroupAlgebraNegOneEquiv
           (groupRepresentationEquiv (permCoxeterSystem l) (by ext; simp) ρ))) :=
   (shuffleSignRepEquiv k (by ext; simp) ρ).symm.trans (shuffleGroupAlgebraNegOneEquiv k ρ)
 
-/-- `TauCeti.TypeAHeckeAlgebra.unsignedShuffleGroupAlgebraNegOneEquiv` sends `Pi.single S u`
-directly to `IndV.mk _ _ S.toPerm⁻¹ (1 ⊗ₜ u)`. -/
+/-- {name}`TauCeti.TypeAHeckeAlgebra.unsignedShuffleGroupAlgebraNegOneEquiv` sends {name}`Pi.single`
+at $`S` with value $`u` directly to {name}`Representation.IndV.mk` at
+$`\operatorname{toPerm}(S)^{-1}` and $`1 \otimes u`. -/
 @[simp]
 theorem unsignedShuffleGroupAlgebraNegOneEquiv_single
     (ρ : TypeAHeckeAlgebra R (-1) l →ₐ[R] Module.End R U) (S : ShuffleMask k l) (u : U) :
@@ -618,8 +659,10 @@ theorem unsignedShuffleGroupAlgebraNegOneEquiv_single
       IndV.mk (Equiv.Perm.finSumPermHom k l) _ S.toPerm⁻¹ (1 ⊗ₜ[R] u) := by
   simp [unsignedShuffleGroupAlgebraNegOneEquiv]
 
-/-- The inverse of `TauCeti.TypeAHeckeAlgebra.unsignedShuffleGroupAlgebraNegOneEquiv` on induced
-generators: `⟦π ⊗ₜ (c ⊗ₜ u)⟧ ↦ c • T_(π⁻¹) • Pi.single initial u` in `unsignedShuffleRep`. -/
+/-- The inverse of {name}`TauCeti.TypeAHeckeAlgebra.unsignedShuffleGroupAlgebraNegOneEquiv` on
+induced generators:
+$`[\pi\otimes(c\otimes u)]\mapsto c\cdot T_{\pi^{-1}}\cdot\mathrm{single}(\mathrm{initial},u)` in
+{name}`unsignedShuffleRep`. -/
 theorem unsignedShuffleGroupAlgebraNegOneEquiv_symm_mk
     (ρ : TypeAHeckeAlgebra R (-1) l →ₐ[R] Module.End R U)
     (π : Equiv.Perm (Fin (k + l))) (c : R) (u : U) :
@@ -638,8 +681,9 @@ theorem unsignedShuffleGroupAlgebraNegOneEquiv_symm_mk
     Representation.Equiv.trans_apply, map_smul, shuffleSignRepEquiv_symm_apply, hsign,
     ← shuffleGroupAlgebraNegOneEquiv_symm_mk ρ π c u, Representation.Equiv.apply_symm_apply]
 
-/-- The inverse of `TauCeti.TypeAHeckeAlgebra.unsignedShuffleGroupAlgebraNegOneEquiv` on the coset
-generator at `S.toPerm⁻¹` evaluates to `Pi.single S (c • u)`. -/
+/-- The inverse of {name}`TauCeti.TypeAHeckeAlgebra.unsignedShuffleGroupAlgebraNegOneEquiv` on the
+coset generator at {lean}`S.toPerm⁻¹` evaluates to
+{lean}`(Pi.single S (c • u) : ShuffleMask k l → U)`. -/
 theorem unsignedShuffleGroupAlgebraNegOneEquiv_symm_mk_toPerm_inv
     (ρ : TypeAHeckeAlgebra R (-1) l →ₐ[R] Module.End R U) (S : ShuffleMask k l) (c : R) (u : U) :
     (unsignedShuffleGroupAlgebraNegOneEquiv k ρ).symm

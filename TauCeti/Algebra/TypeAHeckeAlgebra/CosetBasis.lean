@@ -10,65 +10,76 @@ public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.RingTheory.FiniteType
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Embedding
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Reverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coset basis of a stage over the previous one
 
-Let `Hₙ` be the stage of the first `n` strands of the infinite type-A Hecke algebra
-(`TauCeti.InfiniteTypeAHeckeAlgebra.stage`). This file proves that the next stage `Hₙ₊₁` is a free
-left `Hₙ`-module of rank `n + 1`, with basis the descending products
+Let $`H_n` be the stage of the first $`n` strands of the infinite type-A Hecke algebra
+({name}`TauCeti.InfiniteTypeAHeckeAlgebra.stage`). This file proves that the next stage $`H_{n+1}`
+is a free left $`H_n`-module of rank $`n + 1`, with basis the descending products
 
-`cosetRep q n m = T (n - 1) * T (n - 2) * ⋯ * T m`, for `m = 0, …, n`,
+$`\operatorname{cosetRep}(q, n, m) = T(n - 1) \cdot T(n - 2) \cdot \cdots \cdot T(m)`, for
+$`m = 0, \ldots, n`,
 
-of the generators (the empty product `1` for `m = n`). They are the elements `T_w` attached to
-the minimal-length representatives `w = s (n - 1) ⋯ s m` of the cosets of the symmetric group on
-`n` letters in the symmetric group on `n + 1` letters, although that identification is not needed
-here. Concretely, every element of `Hₙ₊₁` is uniquely a sum `∑ m, a m * cosetRep q n m` with
-coefficients `a m` in `Hₙ` (`TauCeti.InfiniteTypeAHeckeAlgebra.cosetEquiv`), and the
-coefficients depend `Hₙ`-linearly on the element
-(`TauCeti.InfiniteTypeAHeckeAlgebra.cosetEquiv_symm_mul`). This is the left-module form of
-the decomposition `Hₙ₊₂ = Hₙ₊₁ + Hₙ₊₁ Tₙ Hₙ₊₁`
-(`TauCeti.InfiniteTypeAHeckeAlgebra.toSubmodule_stage_add_two`). These coordinates are the ones in
-which Jones computes the Ocneanu trace recursively, one strand at a time.
+of the generators (the empty product $`1` for $`m = n`). They are the elements $`T_w` attached to
+the minimal-length representatives $`w = s (n - 1) \cdots s m` of the cosets of the symmetric group
+on $`n` letters in the symmetric group on $`n + 1` letters, although that identification is not
+needed here. Concretely, every element of $`H_{n+1}` is uniquely a sum
+$`\sum_m a(m) \cdot \operatorname{cosetRep}(q, n, m)` with coefficients $`a(m)` in $`H_n`
+({forward}`TauCeti.InfiniteTypeAHeckeAlgebra.cosetEquiv`), and the coefficients depend
+$`H_n`-linearly on the element ({forward}`TauCeti.InfiniteTypeAHeckeAlgebra.cosetEquiv_symm_mul`).
+This is the left-module form of the decomposition $`H_{n+2} = H_{n+1} + H_{n+1} T_n H_{n+1}`
+({name}`TauCeti.InfiniteTypeAHeckeAlgebra.toSubmodule_stage_add_two`). These coordinates are the
+ones in which Jones computes the Ocneanu trace recursively, one strand at a time.
 
-The reversal anti-automorphism `TauCeti.InfiniteTypeAHeckeAlgebra.reverse`, which fixes every
-generator and reverses products, carries this left basis to a right one: `Hₙ₊₁` is also a free
-right `Hₙ`-module of rank `n + 1`, with basis the ascending products
-`reverse q (cosetRep q n m) = T m * ⋯ * T (n - 1)`
-(`TauCeti.InfiniteTypeAHeckeAlgebra.reverse_cosetRep`,
-`TauCeti.InfiniteTypeAHeckeAlgebra.cosetEquivRight`). The bundled basis
-`TauCeti.InfiniteTypeAHeckeAlgebra.cosetRightBasis` uses the opposite-ring action
-`TauCeti.InfiniteTypeAHeckeAlgebra.rightStageModule`, which is installed locally. This is the
-form in which `Hₙ₊₁` is a right `Hₙ`-module for induction `Hₙ₊₁ ⊗[Hₙ] M`.
+The reversal anti-automorphism {name}`TauCeti.InfiniteTypeAHeckeAlgebra.reverse`, which fixes every
+generator and reverses products, carries this left basis to a right one: $`H_{n+1}` is also a free
+right $`H_n`-module of rank $`n + 1`, with basis the ascending products
+$`\operatorname{reverse}(q, \operatorname{cosetRep}(q, n, m)) = T(m) \cdot \cdots \cdot T(n - 1)`
+({forward}`TauCeti.InfiniteTypeAHeckeAlgebra.reverse_cosetRep`,
+{forward}`TauCeti.InfiniteTypeAHeckeAlgebra.cosetEquivRight`). The bundled basis
+{forward}`TauCeti.InfiniteTypeAHeckeAlgebra.cosetRightBasis` uses the opposite-ring action
+{name}`TauCeti.InfiniteTypeAHeckeAlgebra.rightStageModule`, which is installed locally. This is the
+form in which $`H_{n+1}` is a right $`H_n`-module for induction $`H_{n+1} \otimes_{H_n} M`.
 
 ## Main definitions
 
-* `TauCeti.InfiniteTypeAHeckeAlgebra.cosetRep`: the descending product `T (n - 1) * ⋯ * T m`.
-* `TauCeti.InfiniteTypeAHeckeAlgebra.cosetEquiv`: the `R`-linear isomorphism from
-  `Fin (n + 1) → Hₙ` to `Hₙ₊₁` sending `a` to `∑ m, a m * cosetRep q n m`.
-* `TauCeti.InfiniteTypeAHeckeAlgebra.cosetEquivRight`: the `R`-linear isomorphism from
-  `Fin (n + 1) → Hₙ` to `Hₙ₊₁` sending `a` to `∑ m, reverse q (cosetRep q n m) * a m`.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.cosetRep`: the descending product
+  $`T(n - 1) \cdot \cdots \cdot T(m)`.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.cosetEquiv`: the $`R`-linear isomorphism from
+  {forward_lean}`Fin (n + 1) → Hₙ` to $`H_{n+1}` sending $`a` to
+  $`\sum_m a(m) \cdot \operatorname{cosetRep}(q, n, m)`.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.cosetEquivRight`: the $`R`-linear isomorphism from
+  {forward_lean}`Fin (n + 1) → Hₙ` to $`H_{n+1}` sending $`a` to
+  $`\sum_m \operatorname{reverse}(q, \operatorname{cosetRep}(q, n, m)) \cdot a(m)`.
 
 ## Main results
 
-* `TauCeti.InfiniteTypeAHeckeAlgebra.coe_cosetEquiv_apply`: the formula for `cosetEquiv`.
-* `TauCeti.InfiniteTypeAHeckeAlgebra.cosetEquiv_smul` and
-  `TauCeti.InfiniteTypeAHeckeAlgebra.cosetEquiv_symm_mul`: `cosetEquiv` is `Hₙ`-linear for left
-  multiplication, so the representatives form a basis of `Hₙ₊₁` as a left `Hₙ`-module.
-* `TauCeti.InfiniteTypeAHeckeAlgebra.cosetEquiv_symm_inclusion`: an element `b` of `Hₙ` has
-  coordinate `b` at the representative `cosetRep q n n = 1`, and coordinate zero at every other
-  index.
-* `TauCeti.InfiniteTypeAHeckeAlgebra.cosetEquivRight_op_smul` and
-  `TauCeti.InfiniteTypeAHeckeAlgebra.cosetEquivRight_symm_mul`: `cosetEquivRight` is `Hₙ`-linear
-  for right multiplication, so the reversed representatives form a basis of `Hₙ₊₁` as a right
-  `Hₙ`-module; `TauCeti.InfiniteTypeAHeckeAlgebra.cosetEquivRight_symm_inclusion` is the
-  counterpart of `cosetEquiv_symm_inclusion`.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.coe_cosetEquiv_apply`: the formula for
+  {forward (full := TauCeti.InfiniteTypeAHeckeAlgebra.cosetEquiv)}`cosetEquiv`.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.cosetEquiv_smul` and
+  {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.cosetEquiv_symm_mul`:
+  {forward (full := TauCeti.InfiniteTypeAHeckeAlgebra.cosetEquiv)}`cosetEquiv` is $`H_n`-linear for
+  left multiplication, so the representatives form a basis of $`H_{n+1}` as a left $`H_n`-module.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.cosetEquiv_symm_inclusion`: an element $`b` of $`H_n`
+  has coordinate $`b` at the representative $`\operatorname{cosetRep}(q, n, n) = 1`, and coordinate
+  zero at every other index.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.cosetEquivRight_op_smul` and
+  {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.cosetEquivRight_symm_mul`:
+  {forward (full := TauCeti.InfiniteTypeAHeckeAlgebra.cosetEquivRight)}`cosetEquivRight` is
+  $`H_n`-linear for right multiplication, so the reversed representatives form a basis of $`H_{n+1}`
+  as a right $`H_n`-module;
+  {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.cosetEquivRight_symm_inclusion` is the counterpart of
+  {forward (full := TauCeti.InfiniteTypeAHeckeAlgebra.cosetEquiv_symm_inclusion)}`cosetEquiv_symm_inclusion`.
 
 ## References
 
-* V. F. R. Jones, *Hecke algebra representations of braid groups and link polynomials*,
+* V. F. R. Jones, _Hecke algebra representations of braid groups and link polynomials_,
   Ann. of Math. 126 (1987), 335–388, Section 4.
-* C. Kassel and V. Turaev, *Braid Groups*, Springer GTM 247 (2008), Section 4.2.
+* C. Kassel and V. Turaev, _Braid Groups_, Springer GTM 247 (2008), Section 4.2.
 -/
 
 public section
@@ -82,18 +93,18 @@ variable {R : Type*} [CommRing R] {q : Rˣ}
 section CosetRep
 
 variable (q) in
-/-- The descending product `T (n - 1) * T (n - 2) * ⋯ * T m` of the generators from `T (n - 1)`
-down to `T m`, which is `1` when `n ≤ m`. For `m ≤ n` it is the element `T_w` of the
-minimal-length representative `w = s (n - 1) ⋯ s m` of a coset of the symmetric group on `n`
-letters in the symmetric group on `n + 1` letters. -/
+/-- The descending product $`T(n - 1) \cdot T(n - 2) \cdot \cdots \cdot T(m)` of the generators from
+$`T(n - 1)` down to $`T(m)`, which is $`1` when $`n \le m`. For $`m \le n` it is the element $`T_w`
+of the minimal-length representative $`w = s (n - 1) \cdots s m` of a coset of the symmetric group
+on {lean}`n` letters in the symmetric group on $`n + 1` letters. -/
 def cosetRep (n m : ℕ) : InfiniteTypeAHeckeAlgebra R q :=
   ((List.Ico m n).reverse.map (T q)).prod
 
-/-- The descending product from `T (n - 1)` down to `T m` is empty when `n ≤ m`. -/
+/-- The descending product from $`T(n - 1)` down to $`T(m)` is empty when $`n \le m`. -/
 theorem cosetRep_of_le {n m : ℕ} (h : n ≤ m) : cosetRep q n m = 1 := by
   rw [cosetRep, List.Ico.eq_nil_of_le h, List.reverse_nil, List.map_nil, List.prod_nil]
 
-/-- The trivial representative is `1`. -/
+/-- The trivial representative is $`1`. -/
 @[simp]
 theorem cosetRep_self (n : ℕ) : cosetRep q n n = 1 :=
   cosetRep_of_le le_rfl
@@ -109,7 +120,7 @@ theorem cosetRep_succ_mul_T {n m : ℕ} (h : m < n) :
   simp only [cosetRep, List.Ico.eq_cons h, List.reverse_cons, List.map_append, List.prod_append,
     List.map_singleton, List.prod_singleton]
 
-/-- The descending product from `T (n - 1)` lies in the stage of the first `n + 1` strands. -/
+/-- The descending product from $`T(n - 1)` lies in the stage of the first $`n + 1` strands. -/
 theorem cosetRep_mem_stage (n m : ℕ) : cosetRep q n m ∈ stage R q (n + 1) :=
   Subalgebra.list_prod_mem _ fun x hx ↦ by
     obtain ⟨i, hi, rfl⟩ := List.mem_map.1 hx
@@ -122,14 +133,15 @@ theorem cosetRep_mul_T_of_add_one_lt {n m i : ℕ} (h : i + 1 < m) :
     obtain ⟨j, hj, rfl⟩ := List.mem_map.1 hx
     exact commute_T (Or.inr (by grind [List.Ico.mem]))).eq
 
-/-- For `m < n`, multiplying the descending product on the right by its lowest generator `T m`
-gives `(q - q⁻¹) • cosetRep q n m + cosetRep q n (m + 1)`. -/
+/-- For $`m < n`, multiplying the descending product on the right by its lowest generator $`T(m)`
+gives $`(q - q^{-1}) \cdot \operatorname{cosetRep}(q, n, m) + \operatorname{cosetRep}(q, n, m + 1)`.
+-/
 theorem cosetRep_mul_T_self {n m : ℕ} (h : m < n) :
     cosetRep q n m * T q m = ((q : R) - ↑q⁻¹) • cosetRep q n m + cosetRep q n (m + 1) := by
   rw [← cosetRep_succ_mul_T h, mul_assoc, T_mul_self, mul_add, mul_smul_comm, mul_one]
 
-/-- A generator `T (j + 1)` strictly inside the descending product moves to its left as
-`T j`, by the braid relation. -/
+/-- A generator $`T(j + 1)` strictly inside the descending product moves to its left as
+$`T(j)`, by the braid relation. -/
 theorem cosetRep_mul_T_succ {n m j : ℕ} (hm : m ≤ j) (hj : j + 2 ≤ n) :
     cosetRep q n m * T q (j + 1) = T q j * cosetRep q n m := by
   induction n, hj using Nat.le_induction with
@@ -146,8 +158,8 @@ theorem cosetRep_mul_T_succ {n m j : ℕ} (hm : m ≤ j) (hj : j + 2 ≤ n) :
     rw [cosetRep_succ (by omega), mul_assoc, ih, ← mul_assoc, ← mul_assoc,
       (commute_T (Or.inr (by omega))).eq]
 
-/-- The strand shift by `k` of the descending product from `T (n - 1)` down to `T m` is the
-descending product from `T (n + k - 1)` down to `T (m + k)`. -/
+/-- The strand shift by {lean}`k` of the descending product from $`T(n - 1)` down to $`T(m)` is the
+descending product from $`T(n + k - 1)` down to $`T(m + k)`. -/
 @[simp]
 theorem shift_cosetRep (k n m : ℕ) :
     shift R q k (cosetRep q n m) = cosetRep q (n + k) (m + k) := by
@@ -158,7 +170,7 @@ theorem shift_cosetRep (k n m : ℕ) :
     · rw [cosetRep_succ h, map_mul, shift_T, ih, Nat.add_right_comm, cosetRep_succ (by omega)]
     · rw [cosetRep_of_le h, cosetRep_of_le (by omega), map_one]
 
-/-- The descending product from `T (n - 1)` is a unit of the stage of the first `n + 1`
+/-- The descending product from $`T(n - 1)` is a unit of the stage of the first $`n + 1`
 strands. -/
 theorem isUnit_mk_cosetRep (n m : ℕ) :
     IsUnit (⟨cosetRep q n m, cosetRep_mem_stage n m⟩ : stage R q (n + 1)) := by
@@ -177,8 +189,8 @@ theorem isUnit_mk_cosetRep (n m : ℕ) :
     · simp only [cosetRep_of_le h]
       exact isUnit_one
 
-/-- Moving two strands past `b` strands carries the crossing `T 0` of the two strands to the
-crossing `T b`. -/
+/-- Moving two strands past {lean}`b` strands carries the crossing $`T(0)` of the two strands to the
+crossing $`T(b)`. -/
 theorem cosetRep_mul_cosetRep_mul_T_zero (b : ℕ) :
     cosetRep q b 0 * cosetRep q (b + 1) 1 * T q 0 =
       T q b * (cosetRep q b 0 * cosetRep q (b + 1) 1) := by
@@ -222,7 +234,8 @@ containing `1`, hence all of `Hₙ₊₁`. Both sides are free `R`-modules of ra
 modules of the same rank over a commutative ring is bijective. -/
 
 variable (R q) in
-/-- The sum `∑ m, a m * cosetRep q n m` with coefficients in the stage of the first `n` strands. -/
+/-- The sum $`\sum_m a(m) \cdot \operatorname{cosetRep}(q, n, m)` with coefficients in the stage of
+the first {lean}`n` strands. -/
 private def cosetSum (n : ℕ) : (Fin (n + 1) → stage R q n) →ₗ[R] InfiniteTypeAHeckeAlgebra R q :=
   LinearMap.lsum R (fun _ : Fin (n + 1) ↦ stage R q n) R fun m ↦
     LinearMap.mulRight R (cosetRep q n m) ∘ₗ (stage R q n).val.toLinearMap
@@ -246,8 +259,8 @@ private theorem mul_cosetRep_mem_range {n m : ℕ} (hm : m ≤ n) {a : InfiniteT
     (ha : a ∈ stage R q n) : a * cosetRep q n m ∈ LinearMap.range (cosetSum R q n) :=
   ⟨Pi.single ⟨m, by omega⟩ ⟨a, ha⟩, cosetSum_single _ _⟩
 
-/-- Right multiplication by a generator of the stage `n + 1` keeps the products `a * cosetRep q n m`
-inside the sums `∑ m, a m * cosetRep q n m`. -/
+/-- Right multiplication by a generator of the stage $`n + 1` keeps the products
+{lean}`a * cosetRep q n m` inside the sums $`\sum_m a(m) \cdot \operatorname{cosetRep}(q, n, m)`. -/
 private theorem mul_cosetRep_mul_T_mem_range {n m i : ℕ} (hm : m ≤ n) (hi : i < n)
     {a : InfiniteTypeAHeckeAlgebra R q} (ha : a ∈ stage R q n) :
     a * cosetRep q n m * T q i ∈ LinearMap.range (cosetSum R q n) := by
@@ -265,7 +278,8 @@ private theorem mul_cosetRep_mul_T_mem_range {n m i : ℕ} (hm : m ≤ n) (hi : 
       rw [cosetRep_mul_T_succ (j := m + j) (by omega) (by omega), ← mul_assoc]
       exact mul_cosetRep_mem_range hm (mul_mem ha (T_mem_stage (by omega)))
 
-/-- The sums `∑ m, a m * cosetRep q n m` exhaust the stage of the first `n + 1` strands. -/
+/-- The sums $`\sum_m a(m) \cdot \operatorname{cosetRep}(q, n, m)` exhaust the stage of the first
+$`n + 1` strands. -/
 private theorem toSubmodule_stage_succ_le_range (n : ℕ) :
     Subalgebra.toSubmodule (stage R q (n + 1)) ≤ LinearMap.range (cosetSum R q n) := by
   set P := LinearMap.range (cosetSum R q n)
@@ -293,8 +307,8 @@ private theorem toSubmodule_stage_succ_le_range (n : ℕ) :
     simpa only [cosetRep_self, one_mul] using mul_cosetRep_mem_range le_rfl (one_mem (stage R q n)))
 
 variable (R q) in
-/-- The sum `∑ m, a m * cosetRep q n m`, as a linear map into the stage of the first `n + 1`
-strands. -/
+/-- The sum $`\sum_m a(m) \cdot \operatorname{cosetRep}(q, n, m)`, as a linear map into the stage of
+the first $`n + 1` strands. -/
 private def cosetSumStage (n : ℕ) : (Fin (n + 1) → stage R q n) →ₗ[R] stage R q (n + 1) :=
   (cosetSum R q n).codRestrict (Subalgebra.toSubmodule (stage R q (n + 1))) cosetSum_mem_stage
 
@@ -307,29 +321,30 @@ private theorem cosetSumStage_bijective (n : ℕ) : Function.Bijective (cosetSum
       smul_eq_mul, finrank_stage, finrank_stage, Nat.factorial_succ]
 
 variable (R q) in
-/-- **The coset basis.** The stage of the first `n + 1` strands is a free left module over the stage
-of the first `n` strands with basis the descending products `cosetRep q n m`, `m = 0, …, n`: the
-`R`-linear map sending coefficients `a : Fin (n + 1) → Hₙ` to `∑ m, a m * cosetRep q n m` is an
-isomorphism onto `Hₙ₊₁`. -/
+/-- *The coset basis.* The stage of the first $`n + 1` strands is a free left module over the stage
+of the first {lean}`n` strands with basis the descending products
+$`\operatorname{cosetRep}(q, n, m)`, $`m = 0, \ldots, n`: the {lean}`R`-linear map sending
+coefficients $`a : \operatorname{Fin}(n + 1) \to H_n` to
+$`\sum_m a(m) \cdot \operatorname{cosetRep}(q, n, m)` is an isomorphism onto $`H_{n+1}`. -/
 noncomputable def cosetEquiv (n : ℕ) : (Fin (n + 1) → stage R q n) ≃ₗ[R] stage R q (n + 1) :=
   .ofBijective (cosetSumStage R q n) (cosetSumStage_bijective n)
 
-/-- The coset isomorphism sends coefficients `a` to `∑ m, a m * cosetRep q n m`. -/
+/-- The coset isomorphism sends coefficients {lean}`a` to {lean}`∑ m, a m * cosetRep q n m`. -/
 @[simp]
 theorem coe_cosetEquiv_apply {n : ℕ} (a : Fin (n + 1) → stage R q n) :
     (cosetEquiv R q n a : InfiniteTypeAHeckeAlgebra R q) =
       ∑ m, (a m : InfiniteTypeAHeckeAlgebra R q) * cosetRep q n m :=
   cosetSum_apply a
 
-/-- The coset isomorphism sends coefficients `a` to `∑ m, a m * cosetRep q n m`, computed in the
-stage of the first `n + 1` strands. -/
+/-- The coset isomorphism sends coefficients {lean}`a` to {lean}`∑ m, a m * cosetRep q n m`,
+computed in the stage of the first $`n + 1` strands. -/
 theorem cosetEquiv_apply {n : ℕ} (a : Fin (n + 1) → stage R q n) :
     cosetEquiv R q n a = ∑ m, Subalgebra.inclusion (stage_mono n.le_succ) (a m) *
       ⟨cosetRep q n m, cosetRep_mem_stage n m⟩ := by
   ext
   simp
 
-/-- The coset isomorphism is linear for left multiplication by the stage of the first `n`
+/-- The coset isomorphism is linear for left multiplication by the stage of the first {lean}`n`
 strands. -/
 theorem cosetEquiv_smul {n : ℕ} (b : stage R q n) (a : Fin (n + 1) → stage R q n) :
     cosetEquiv R q n (b • a) = Subalgebra.inclusion (stage_mono n.le_succ) b * cosetEquiv R q n a :=
@@ -337,15 +352,15 @@ theorem cosetEquiv_smul {n : ℕ} (b : stage R q n) (a : Fin (n + 1) → stage R
     simp only [coe_cosetEquiv_apply, Pi.smul_apply, smul_eq_mul, Subalgebra.coe_mul,
       Subalgebra.coe_inclusion, Finset.mul_sum, mul_assoc]
 
-/-- The coefficients of an element of the stage `n + 1` along the representatives
-`cosetRep q n m` are linear for left multiplication by the stage `n`. -/
+/-- The coefficients of an element of the stage $`n + 1` along the representatives
+$`\operatorname{cosetRep}(q, n, m)` are linear for left multiplication by the stage {lean}`n`. -/
 theorem cosetEquiv_symm_mul {n : ℕ} (b : stage R q n) (x : stage R q (n + 1)) :
     (cosetEquiv R q n).symm (Subalgebra.inclusion (stage_mono n.le_succ) b * x) =
       b • (cosetEquiv R q n).symm x := by
   rw [LinearEquiv.symm_apply_eq, cosetEquiv_smul, LinearEquiv.apply_symm_apply]
 
-/-- An element of the stage `n` is its own coefficient at the trivial representative
-`cosetRep q n n = 1`, and has no other coefficients. -/
+/-- An element of the stage {lean}`n` is its own coefficient at the trivial representative
+{lean}`cosetRep q n n = 1`, and has no other coefficients. -/
 @[simp]
 theorem cosetEquiv_symm_inclusion {n : ℕ} (b : stage R q n) :
     (cosetEquiv R q n).symm (Subalgebra.inclusion (stage_mono n.le_succ) b) =
@@ -354,8 +369,8 @@ theorem cosetEquiv_symm_inclusion {n : ℕ} (b : stage R q n) :
   refine Subtype.ext ((cosetSum_single (Fin.last n) b).trans ?_).symm
   simp
 
-/-- The product of an element `b` of the stage `n` with the representative `cosetRep q n m` has
-coefficient `b` at `m`, and no other coefficients. -/
+/-- The product of an element {lean}`b` of the stage {lean}`n` with the representative
+{lean}`cosetRep q n m` has coefficient {lean}`b` at {lean}`m`, and no other coefficients. -/
 @[simp]
 theorem cosetEquiv_symm_inclusion_mul_cosetRep {n : ℕ} (m : Fin (n + 1)) (b : stage R q n) :
     (cosetEquiv R q n).symm (Subalgebra.inclusion (stage_mono n.le_succ) b *
@@ -368,36 +383,38 @@ end CosetEquiv
 section CosetEquivRight
 
 /-! The right coset basis is the image of the left one under the reversal anti-automorphism
-`reverse`, which fixes the generators, reverses products and preserves the stages. -/
+{name}`reverse`, which fixes the generators, reverses products and preserves the stages. -/
 
 open MulOpposite
 
-/-- The reversal of the descending product `T (n - 1) * ⋯ * T m` is the ascending product
-`T m * ⋯ * T (n - 1)`. -/
+/-- The reversal of the descending product $`T(n - 1) \cdot \cdots \cdot T(m)` is the ascending
+product $`T(m) \cdot \cdots \cdot T(n - 1)`. -/
 theorem reverse_cosetRep (n m : ℕ) :
     reverse q (cosetRep q n m) = ((List.Ico m n).map (T q)).prod := by
   simp [cosetRep, reverse_list_prod, List.map_reverse, Function.comp_def]
 
 variable (R q) in
-/-- **The right coset basis.** The stage of the first `n + 1` strands is a free right module over
-the stage of the first `n` strands with basis the ascending products
-`reverse q (cosetRep q n m) = T m * ⋯ * T (n - 1)`, `m = 0, …, n`: the `R`-linear map sending
-coefficients `a : Fin (n + 1) → Hₙ` to `∑ m, reverse q (cosetRep q n m) * a m` is an isomorphism
-onto `Hₙ₊₁`. -/
+/-- *The right coset basis.* The stage of the first $`n + 1` strands is a free right module over the
+stage of the first {lean}`n` strands with basis the ascending products
+$`\operatorname{reverse}(q, \operatorname{cosetRep}(q, n, m)) = T(m) \cdot \cdots \cdot T(n - 1)`,
+$`m = 0, \ldots, n`: the {lean}`R`-linear map sending coefficients
+$`a : \operatorname{Fin}(n + 1) \to H_n` to
+$`\sum_m \operatorname{reverse}(q, \operatorname{cosetRep}(q, n, m)) \cdot a(m)` is an isomorphism
+onto $`H_{n+1}`. -/
 noncomputable def cosetEquivRight (n : ℕ) : (Fin (n + 1) → stage R q n) ≃ₗ[R] stage R q (n + 1) :=
   LinearEquiv.piCongrRight (fun _ ↦ stageReverse q n) ≪≫ₗ cosetEquiv R q n ≪≫ₗ
     stageReverse q (n + 1)
 
-/-- The right coset isomorphism sends coefficients `a` to
-`∑ m, reverse q (cosetRep q n m) * a m`. -/
+/-- The right coset isomorphism sends coefficients {lean}`a` to
+$`\sum_m \operatorname{reverse}(q, \operatorname{cosetRep}(q, n, m)) \cdot a(m)`. -/
 @[simp]
 theorem coe_cosetEquivRight_apply {n : ℕ} (a : Fin (n + 1) → stage R q n) :
     (cosetEquivRight R q n a : InfiniteTypeAHeckeAlgebra R q) =
       ∑ m : Fin (n + 1), reverse q (cosetRep q n m) * (a m : InfiniteTypeAHeckeAlgebra R q) := by
   simp [cosetEquivRight, map_sum]
 
-/-- The right coset isomorphism is linear for right multiplication by the stage of the first `n`
-strands. -/
+/-- The right coset isomorphism is linear for right multiplication by the stage of the first
+{lean}`n` strands. -/
 theorem cosetEquivRight_op_smul {n : ℕ} (b : stage R q n) (a : Fin (n + 1) → stage R q n) :
     cosetEquivRight R q n (op b • a) =
       cosetEquivRight R q n a * Subalgebra.inclusion (stage_mono n.le_succ) b :=
@@ -405,15 +422,16 @@ theorem cosetEquivRight_op_smul {n : ℕ} (b : stage R q n) (a : Fin (n + 1) →
     simp only [coe_cosetEquivRight_apply, Pi.smul_apply, op_smul_eq_mul, Subalgebra.coe_mul,
       Subalgebra.coe_inclusion, Finset.sum_mul, mul_assoc]
 
-/-- The coefficients of an element of the stage `n + 1` along the representatives
-`reverse q (cosetRep q n m)` are linear for right multiplication by the stage `n`. -/
+/-- The coefficients of an element of the stage $`n + 1` along the representatives
+$`\operatorname{reverse}(q, \operatorname{cosetRep}(q, n, m))` are linear for right multiplication
+by the stage {lean}`n`. -/
 theorem cosetEquivRight_symm_mul {n : ℕ} (x : stage R q (n + 1)) (b : stage R q n) :
     (cosetEquivRight R q n).symm (x * Subalgebra.inclusion (stage_mono n.le_succ) b) =
       op b • (cosetEquivRight R q n).symm x := by
   rw [LinearEquiv.symm_apply_eq, cosetEquivRight_op_smul, LinearEquiv.apply_symm_apply]
 
-/-- An element of the stage `n` is its own coefficient at the trivial representative
-`reverse q (cosetRep q n n) = 1`, and has no other coefficients. -/
+/-- An element of the stage {lean}`n` is its own coefficient at the trivial representative
+{lean}`reverse q (cosetRep q n n) = 1`, and has no other coefficients. -/
 @[simp]
 theorem cosetEquivRight_symm_inclusion {n : ℕ} (b : stage R q n) :
     (cosetEquivRight R q n).symm (Subalgebra.inclusion (stage_mono n.le_succ) b) =
@@ -485,7 +503,7 @@ theorem cosetEquivRight_symm_cosetRightBasis (n : ℕ) (m : Fin (n + 1)) :
 
 variable {n : ℕ}
 
-/-- For `m > i + 1`, left multiplication by `Tᵢ` becomes right multiplication by `Tᵢ`. -/
+/-- For $`m > i + 1`, left multiplication by $`T_i` becomes right multiplication by $`T_i`. -/
 @[simp]
 theorem T_mul_cosetRightBasis_of_add_one_lt (i : Fin n) (m : Fin (n + 1))
     (h : i.val + 1 < m.val) :
@@ -497,7 +515,8 @@ theorem T_mul_cosetRightBasis_of_add_one_lt (i : Fin n) (m : Fin (n + 1))
     reverse_mul, reverse_T] using
     congrArg (reverse q) (cosetRep_mul_T_of_add_one_lt (q := q) (n := n) h)
 
-/-- Multiplication by `Tᵢ` sends the `(i + 1)`-st right coset basis vector to the `i`-th. -/
+/-- Multiplication by $`T_i` sends the $`(i + 1)`-st right coset basis vector to the {lean}`i`-th.
+-/
 @[simp]
 theorem T_mul_cosetRightBasis_succ (i : Fin n) :
     (⟨T q i, T_mem_stage (by omega)⟩ : stage R q (n + 1)) *
@@ -507,7 +526,8 @@ theorem T_mul_cosetRightBasis_succ (i : Fin n) :
     reverse_mul, reverse_T] using
     congrArg (reverse q) (cosetRep_succ_mul_T (q := q) i.isLt)
 
-/-- On the `i`-th right coset basis vector, the quadratic relation gives two adjacent terms. -/
+/-- On the {lean}`i`-th right coset basis vector, the quadratic relation gives two adjacent terms.
+-/
 @[simp]
 theorem T_mul_cosetRightBasis_self (i : Fin n) :
     (⟨T q i, T_mem_stage (by omega)⟩ : stage R q (n + 1)) *
@@ -518,7 +538,7 @@ theorem T_mul_cosetRightBasis_self (i : Fin n) :
     coe_cosetRightBasis, Fin.val_succ, Fin.val_castSucc, reverse_mul, reverse_T,
     map_add, map_smul] using congrArg (reverse q) (cosetRep_mul_T_self (q := q) i.isLt)
 
-/-- For `m < i`, left multiplication by `Tᵢ` becomes right multiplication by `T_(i-1)`. -/
+/-- For $`m < i`, left multiplication by $`T_i` becomes right multiplication by $`T_{i-1}`. -/
 @[simp]
 theorem T_mul_cosetRightBasis_of_lt (i : Fin n) (m : Fin (n + 1))
     (h : m.val < i.val) :

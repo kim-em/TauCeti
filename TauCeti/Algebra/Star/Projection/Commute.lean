@@ -6,21 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Star.StarProjection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commuting star projections
 
-Two star projections `p` and `q` in a ring with a proper star (for instance a C⋆-algebra) commute
-as soon as `p * q * p = q * p * q`: the commutator `x = p * q - q * p` then satisfies
-`star x * x = 0`. This is the degenerate case `τ = 0` of the relation
-`p * q * p - τ • p = q * p * q - τ • q` between projections.
+Two star projections $`p` and $`q` in a ring with a proper star (for instance a C⋆-algebra) commute
+as soon as $`p \cdot q \cdot p = q \cdot p \cdot q`: the commutator $`x = p \cdot q - q \cdot p`
+then satisfies {forward_lean}`star x * x = 0`. This is the degenerate case $`\tau = 0` of the
+relation $`p \cdot q \cdot p - \tau \cdot p = q \cdot p \cdot q - \tau \cdot q` between projections.
 
-In a star semigroup, if a self-adjoint `s` commutes with a star projection `p`, then
-`star (s * p) * (s * p) = s * s * p`. In a C⋆-algebra this is how the square root of a positive
-element of the corner of `p` produces a factorization `a = star g * g` with `g` in the corner.
+In a star semigroup, if a self-adjoint $`s` commutes with a star projection $`p`, then
+$`\operatorname{star}(s \cdot p) \cdot (s \cdot p) = s \cdot s \cdot p`. In a C⋆-algebra this is how
+the square root of a positive element of the corner of $`p` produces a factorization
+$`a = \operatorname{star}(g) \cdot g` with $`g` in the corner.
 
-In a star ring, a star projection `p` commutes with a self-adjoint `s` exactly when
-`(1 - p) * s * p = 0` (`IsStarProjection.mul_comm_iff_one_sub_mul_mul_eq_zero`).
+In a star ring, a star projection $`p` commutes with a self-adjoint $`s` exactly when
+$`(1 - p) \cdot s \cdot p = 0` ({forward}`IsStarProjection.mul_comm_iff_one_sub_mul_mul_eq_zero`).
 -/
 
 public section
@@ -29,8 +33,8 @@ section Semigroup
 
 variable {R : Type*} [Semigroup R] {p s : R}
 
-/-- If a self-adjoint `s` commutes with a star projection `p`, then
-`star (s * p) * (s * p) = s * s * p`. -/
+/-- If a self-adjoint {lean}`s` commutes with a star projection {lean}`p`, then
+{lean}`star (s * p) * (s * p) = s * s * p`. -/
 theorem IsStarProjection.star_mul_self_eq_of_commute [StarMul R] (hp : IsStarProjection p)
     (hs : IsSelfAdjoint s) (hsp : Commute s p) : star (s * p) * (s * p) = s * s * p := by
   simp only [star_mul, hp.isSelfAdjoint.star_eq, hs.star_eq, mul_assoc, hsp.symm.left_comm,
@@ -42,8 +46,8 @@ namespace IsStarProjection
 
 variable {R : Type*} [NonUnitalRing R] [StarRing R] [IsProperStar R] {p q : R}
 
-/-- Two star projections `p` and `q` in a ring with a proper star satisfying
-`p * q * p = q * p * q` commute. -/
+/-- Two star projections {lean}`p` and {lean}`q` in a ring with a proper star satisfying
+$`p \cdot q \cdot p = q \cdot p \cdot q` commute. -/
 theorem commute_of_mul_mul_eq (hp : IsStarProjection p) (hq : IsStarProjection q)
     (h : p * q * p = q * p * q) : Commute p q := by
   have hpqpq : p * q * p * q = q * p * q := by rw [h, mul_assoc (q * p), hq.isIdempotentElem.eq]
@@ -61,8 +65,8 @@ namespace IsStarProjection
 
 variable {R : Type*} [Ring R] [StarRing R] {p s : R}
 
-/-- For a star projection `p` and a self-adjoint `s`, `p` commutes with `s` exactly when
-`(1 - p) * s * p = 0`. -/
+/-- For a star projection {lean}`p` and a self-adjoint {lean}`s`, {lean}`p` commutes with {lean}`s`
+exactly when $`(1 - p) \cdot s \cdot p = 0`. -/
 theorem mul_comm_iff_one_sub_mul_mul_eq_zero (hp : IsStarProjection p) (hs : IsSelfAdjoint s) :
     p * s = s * p ↔ (1 - p) * s * p = 0 := by
   refine ⟨fun h => by rw [mul_assoc, ← h, ← mul_assoc, hp.one_sub_mul_self, zero_mul],

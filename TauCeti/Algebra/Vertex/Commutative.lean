@@ -8,60 +8,65 @@ module
 public import TauCeti.Algebra.Vertex.Hom
 public import Mathlib.RingTheory.Derivation.Basic
 import Mathlib.Algebra.Module.Rat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The commutative vertex algebra of a differential algebra
 
-Let `V` be a commutative `R`-algebra over `ℚ` with an `R`-linear derivation `D`. Then
+Let $`V` be a commutative $`R`-algebra over $`\mathbb{Q}` with an $`R`-linear derivation $`D`. Then
 
-`Y(a,z) b = (e^{zD} a) · b = ∑_{k ≥ 0} (Dᵏ a / k!) · b zᵏ`
+$`Y(a,z) b = (e^{zD} a) \cdot b = \sum_{k \ge 0} (D^k a / k!) \cdot b \, z^k`
 
-makes `V` a formal vertex algebra with vacuum `1` and translation `D`
-(`Derivation.formalVertexAxioms`). Its modes are `a₍₋ₖ₋₁₎ = (Dᵏ a / k!) ·` and `a₍ₙ₎ = 0` for
-`n ≥ 0`; the product of `V` is recovered as `a₍₋₁₎ b = a b`. All modes commute, so any two fields
-are local of order `0`. For example, `ℚ[x]` with `D = d/dx` (`Polynomial.derivative'`) is a
-formal vertex algebra.
+makes $`V` a formal vertex algebra with vacuum $`1` and translation $`D`
+({forward}`Derivation.formalVertexAxioms`). Its modes are $`a_{(-k-1)} = (D^k a / k!) \cdot` and
+$`a_{(n)} = 0` for $`n \ge 0`; the product of $`V` is recovered as $`a_{(-1)} b = a b`. All modes
+commute, so any two fields are local of order $`0`. For example, $`\mathbb{Q}[x]` with $`D = d/dx`
+({name}`Polynomial.derivative'`) is a formal vertex algebra.
 
-In the terminology of Kac these are the holomorphic vertex algebras: every field `Y(a,z)` is a
-power series in `z`.
+In the terminology of Kac these are the holomorphic vertex algebras: every field $`Y(a,z)` is a
+power series in $`z`.
 
 The construction is functorial, and fully faithful: the morphisms of formal vertex algebras between
-two such vertex algebras are exactly the `R`-algebra homomorphisms intertwining the derivations
-(`Derivation.formalVertexAxiomsHomEquiv`). A morphism preserves the product `a₍₋₁₎ b = a b` and
-the unit `|0⟩ = 1`, and it intertwines the translations `D`; conversely an algebra homomorphism
-`φ` with `φ ∘ D = D' ∘ φ` satisfies `φ (Dᵏ a / k!) = D'ᵏ (φ a) / k!`.
+two such vertex algebras are exactly the $`R`-algebra homomorphisms intertwining the derivations
+({forward}`Derivation.formalVertexAxiomsHomEquiv`). A morphism preserves the product
+$`a_{(-1)} b = a b` and the unit $`|0\rangle = 1`, and it intertwines the translations $`D`;
+conversely an algebra homomorphism $`\varphi` with $`\varphi \circ D = D' \circ \varphi` satisfies
+$`\varphi(D^k a / k!) = D'^k(\varphi(a)) / k!`.
 
-The scalar vertex algebra `R` with zero derivation is initial among formal vertex
-algebras over `R`: its unique morphism to `B` sends `r` to `r • B.vacuum`.
-This is `TauCeti.FormalVertexAxioms.scalarVacuumHom`.
+The scalar vertex algebra $`R` with zero derivation is initial among formal vertex algebras over
+$`R`: its unique morphism to $`B` sends $`r` to $`r \cdot` {name}`TauCeti.FormalVertexAxioms.vacuum`
+of $`B`. This is {forward}`TauCeti.FormalVertexAxioms.scalarVacuumHom`.
 
 ## Main definitions
 
-* `TauCeti.FormalVertexAxioms.scalarVacuumHom`: the morphism `r ↦ r • B.vacuum`.
+* {forward}`TauCeti.FormalVertexAxioms.scalarVacuumHom`: the morphism $`r \mapsto r \cdot`
+  {name}`TauCeti.FormalVertexAxioms.vacuum` of $`B`.
 
-* `Derivation.formalVertexAxioms`: the formal vertex algebra of a differential algebra.
-* `Derivation.formalVertexAxiomsHom`: the morphism of formal vertex algebras induced by an
+* {forward}`Derivation.formalVertexAxioms`: the formal vertex algebra of a differential algebra.
+* {forward}`Derivation.formalVertexAxiomsHom`: the morphism of formal vertex algebras induced by an
   algebra homomorphism intertwining the derivations.
 
 ## Main results
 
-* `TauCeti.FormalVertexAxioms.scalarVacuumHom_unique`: every morphism from the scalar
-  vertex algebra to `B` equals `scalarVacuumHom B`.
-* `TauCeti.FormalVertexAxioms.Hom.comp_scalarVacuumHom`: composition preserves the
+* {forward}`TauCeti.FormalVertexAxioms.scalarVacuumHom_unique`: every morphism from the scalar
+  vertex algebra to $`B` equals {forward}`TauCeti.FormalVertexAxioms.scalarVacuumHom` of $`B`.
+* {forward}`TauCeti.FormalVertexAxioms.Hom.comp_scalarVacuumHom`: composition preserves the
   canonical scalar vacuum morphism.
 
-* `Derivation.ncoeff_formalVertexAxioms_field_neg`: `a₍₋ₖ₋₁₎ = (Dᵏ a / k!) ·`.
-* `Derivation.ncoeff_formalVertexAxioms_field_of_nonneg`: `a₍ₙ₎ = 0` for `n ≥ 0`.
-* `Derivation.ncoeff_neg_one_formalVertexAxioms_field_apply`: `a₍₋₁₎ b = a b`.
-* `Derivation.formalVertexAxiomsHomEquiv`: morphisms of the commutative vertex algebras are the
-  algebra homomorphisms intertwining the derivations.
+* {forward}`Derivation.ncoeff_formalVertexAxioms_field_neg`: $`a_{(-k-1)} = (D^k a / k!) \cdot`.
+* {forward}`Derivation.ncoeff_formalVertexAxioms_field_of_nonneg`: $`a_{(n)} = 0` for $`n \ge 0`.
+* {forward}`Derivation.ncoeff_neg_one_formalVertexAxioms_field_apply`: $`a_{(-1)} b = a b`.
+* {forward}`Derivation.formalVertexAxiomsHomEquiv`: morphisms of the commutative vertex algebras are
+  the algebra homomorphisms intertwining the derivations.
 
 ## References
 
-* V. Kac, *Vertex Algebras for Beginners*, 2nd ed., §1.4.
-* R. Borcherds, *Vertex algebras, Kac-Moody algebras, and the Monster*, Proc. Natl. Acad. Sci.
+* V. Kac, _Vertex Algebras for Beginners_, 2nd ed., §1.4.
+* R. Borcherds, _Vertex algebras, Kac-Moody algebras, and the Monster_, Proc. Natl. Acad. Sci.
   USA 83 (1986), §4.
-* E. Frenkel, D. Ben-Zvi, *Vertex Algebras and Algebraic Curves*, 2nd ed., §1.4.
+* E. Frenkel, D. Ben-Zvi, _Vertex Algebras and Algebraic Curves_, 2nd ed., §1.4.
 -/
 
 public section
@@ -76,7 +81,7 @@ namespace Derivation
 variable {R V : Type*} [CommRing R] [CommRing V] [Algebra R V] [Algebra ℚ V]
 variable (D : Derivation R V V)
 
-/-- The coefficient `Dᵐ a / m!` of `zᵐ` in `e^{zD} a`, and `0` for `m < 0`. -/
+/-- The coefficient $`D^m a / m!` of $`z^m` in $`e^{zD} a`, and $`0` for $`m < 0`. -/
 private def expCoeff (a : V) (m : ℤ) : V :=
   if 0 ≤ m then (m.toNat.factorial : ℚ)⁻¹ • ((D : Module.End R V) ^ m.toNat) a else 0
 
@@ -96,14 +101,14 @@ private theorem expCoeff_smul (r : R) (a : V) (m : ℤ) :
 private theorem expCoeff_of_neg (a : V) {m : ℤ} (hm : m < 0) : D.expCoeff a m = 0 := by
   simp [expCoeff, hm.not_ge]
 
-/-- `D` commutes with taking the coefficients of `e^{zD} a`. -/
+/-- {lean}`D` commutes with taking the coefficients of $`e^{zD} a`. -/
 private theorem map_expCoeff (a : V) (m : ℤ) : D (D.expCoeff a m) = D.expCoeff (D a) m := by
   unfold expCoeff
   split_ifs
   · rw [map_rat_smul, ← coeFn_coe, ← mul_apply_eq_comp, ← mul_apply_eq_comp, pow_mul_comm']
   · exact D.map_zero
 
-/-- `Dᵐ (D a) / m! = (m + 1) Dᵐ⁺¹ a / (m + 1)!`; both sides vanish for `m < 0`. -/
+/-- $`D^m (D a) / m! = (m + 1) D^{m+1} a / (m + 1)!`; both sides vanish for $`m < 0`. -/
 private theorem expCoeff_derivation (a : V) (m : ℤ) :
     D.expCoeff (D a) m = (m + 1) • D.expCoeff a (m + 1) := by
   rcases lt_or_ge m 0 with hm | hm
@@ -118,7 +123,7 @@ private theorem expCoeff_derivation (a : V) (m : ℤ) :
     push_cast
     field_simp
 
-/-- The coefficients `Dᵏ a / k!` vanish on `1` for `k ≥ 1`, since `D 1 = 0`. -/
+/-- The coefficients $`D^k a / k!` vanish on $`1` for $`k \ge 1`, since {lean}`D 1 = 0`. -/
 private theorem expCoeff_one (m : ℤ) : D.expCoeff 1 m = if m = 0 then 1 else 0 := by
   unfold expCoeff
   split_ifs with h₀ h₁ h₁
@@ -129,7 +134,7 @@ private theorem expCoeff_one (m : ℤ) : D.expCoeff 1 m = if m = 0 then 1 else 0
   · omega
   · rfl
 
-/-- The field `Y(a,z) = (e^{zD} a) ·` as a vertex operator. -/
+/-- The field $`Y(a,z) = (e^{zD} a) \cdot` as a vertex operator. -/
 private def expField (a : V) : VertexOperator R V :=
   of_coeff (fun m ↦ LinearMap.mulLeft R (D.expCoeff a m)) fun _ ↦
     ⟨0, fun m hm ↦ not_lt.1 fun h ↦ hm (by simp [D.expCoeff_of_neg a h])⟩
@@ -148,7 +153,7 @@ private theorem ncoeff_expField_of_nonneg (a : V) {n : ℤ} (hn : 0 ≤ n) :
     (D.expField a)[[n]] = 0 := by
   rw [ncoeff_expField, D.expCoeff_of_neg a (by omega), LinearMap.mulLeft_zero_eq_zero]
 
-/-- The state-derivative identity `Y(D a, z) = ∂_z Y(a, z)`. -/
+/-- The state-derivative identity $`Y(D a, z) = \partial_z Y(a, z)`. -/
 private theorem expField_derivation (a : V) : D.expField (D a) = derivative (D.expField a) := by
   refine ext_ncoeff fun n ↦ ?_
   have h₁ : -n - 1 + 1 = -n := by ring
@@ -157,8 +162,8 @@ private theorem expField_derivation (a : V) : D.expField (D a) = derivative (D.e
   ext v
   simp only [LinearMap.mulLeft_apply, LinearMap.smul_apply, smul_mul_assoc]
 
-/-- The commutative formal vertex algebra of a differential algebra: `V` with vacuum `1`,
-translation `D` and fields `Y(a,z) b = (e^{zD} a) · b`. -/
+/-- The commutative formal vertex algebra of a differential algebra: {lean}`V` with vacuum $`1`,
+translation {lean}`D` and fields $`Y(a,z) b = (e^{zD} a) \cdot b`. -/
 def formalVertexAxioms : TauCeti.FormalVertexAxioms R V where
   field :=
     { toFun := D.expField
@@ -192,28 +197,28 @@ def formalVertexAxioms : TauCeti.FormalVertexAxioms R V where
 private theorem formalVertexAxioms_field (a : V) : D.formalVertexAxioms.field a = D.expField a :=
   (rfl)
 
-/-- The vacuum of the commutative vertex algebra is `1`. -/
+/-- The vacuum of the commutative vertex algebra is $`1`. -/
 @[simp]
 theorem formalVertexAxioms_vacuum : D.formalVertexAxioms.vacuum = 1 := (rfl)
 
-/-- The translation operator of the commutative vertex algebra is the derivation `D`. -/
+/-- The translation operator of the commutative vertex algebra is the derivation {lean}`D`. -/
 @[simp]
 theorem formalVertexAxioms_translation : D.formalVertexAxioms.translation = D := (rfl)
 
-/-- The negative modes are multiplications: `a₍₋ₖ₋₁₎ = (Dᵏ a / k!) ·`. -/
+/-- The negative modes are multiplications: $`a_{(-k-1)} = (D^k a / k!) \cdot`. -/
 theorem ncoeff_formalVertexAxioms_field_neg (a : V) (k : ℕ) :
     (D.formalVertexAxioms.field a)[[-k - 1]] =
       LinearMap.mulLeft R ((k.factorial : ℚ)⁻¹ • ((D : Module.End R V) ^ k) a) := by
   rw [formalVertexAxioms_field, ncoeff_expField_neg]
   simp [expCoeff]
 
-/-- All nonnegative modes vanish: the fields are power series in `z`. -/
+/-- All nonnegative modes vanish: the fields are power series in $`z`. -/
 @[simp]
 theorem ncoeff_formalVertexAxioms_field_of_nonneg (a : V) {n : ℤ} (hn : 0 ≤ n) :
     (D.formalVertexAxioms.field a)[[n]] = 0 := by
   rw [formalVertexAxioms_field, D.ncoeff_expField_of_nonneg a hn]
 
-/-- The product of `V` is the `(-1)`-product: `a₍₋₁₎ b = a b`. -/
+/-- The product of {lean}`V` is the $`(-1)`-product: $`a_{(-1)} b = a b`. -/
 @[simp]
 theorem ncoeff_neg_one_formalVertexAxioms_field_apply (a b : V) :
     ((D.formalVertexAxioms.field a)[[-1]]) b = a * b := by
@@ -226,7 +231,7 @@ section Hom
 variable {W U : Type*} [CommRing W] [Algebra R W] [Algebra ℚ W] (D' : Derivation R W W)
   [CommRing U] [Algebra R U] [Algebra ℚ U] (D'' : Derivation R U U)
 
-/-- An `R`-algebra homomorphism intertwining the derivations is a morphism of the commutative
+/-- An {lean}`R`-algebra homomorphism intertwining the derivations is a morphism of the commutative
 vertex algebras. -/
 def formalVertexAxiomsHom (φ : V →ₐ[R] W) (hφ : ∀ v, φ (D v) = D' (φ v)) :
     D.formalVertexAxioms.Hom D'.formalVertexAxioms where
@@ -259,8 +264,8 @@ theorem formalVertexAxiomsHom_comp (ψ : W →ₐ[R] U) (hψ : ∀ w, ψ (D' w) 
   simp
 
 variable {D D'} in
-/-- A morphism of the commutative vertex algebras is an `R`-algebra homomorphism: it preserves
-the unit `|0⟩ = 1` and the product `a₍₋₁₎ b = a b`. -/
+/-- A morphism of the commutative vertex algebras is an {lean}`R`-algebra homomorphism: it preserves
+the unit $`|0\rangle = 1` and the product $`a_{(-1)} b = a b`. -/
 def _root_.TauCeti.FormalVertexAxioms.Hom.toAlgHom
     (f : D.formalVertexAxioms.Hom D'.formalVertexAxioms) : V →ₐ[R] W :=
   AlgHom.ofLinearMap (f : V →ₗ[R] W) (by simpa using f.map_vacuum) fun a b ↦ by
@@ -300,7 +305,7 @@ theorem formalVertexAxiomsHom_toAlgHom (f : D.formalVertexAxioms.Hom D'.formalVe
   simp
 
 /-- Morphisms of the commutative vertex algebras of differential algebras are exactly the
-`R`-algebra homomorphisms intertwining the derivations. -/
+{lean}`R`-algebra homomorphisms intertwining the derivations. -/
 def formalVertexAxiomsHomEquiv :
     D.formalVertexAxioms.Hom D'.formalVertexAxioms ≃
       {φ : V →ₐ[R] W // ∀ v, φ (D v) = D' (φ v)} where
@@ -329,7 +334,8 @@ namespace TauCeti.FormalVertexAxioms
 variable {R V W : Type*} [CommRing R] [Algebra ℚ R]
   [AddCommGroup V] [Module R V] [AddCommGroup W] [Module R W]
 
-/-- The morphism `r ↦ r • B.vacuum` from the zero-derivation scalar vertex algebra to `B`. -/
+/-- The morphism $`r \mapsto r \cdot` {name}`TauCeti.FormalVertexAxioms.vacuum` of $`B` from the
+zero-derivation scalar vertex algebra to {lean}`B`. -/
 def scalarVacuumHom (B : FormalVertexAxioms R V) :
     (0 : Derivation R R R).formalVertexAxioms.Hom B where
   toLinearMap := (LinearMap.id : R →ₗ[R] R).smulRight B.vacuum
@@ -347,7 +353,7 @@ def scalarVacuumHom (B : FormalVertexAxioms R V) :
       simp [smul_smul, mul_comm]
     · simp [hn]
 
-/-- The scalar vacuum morphism sends `r` to `r • B.vacuum`. -/
+/-- The scalar vacuum morphism sends {lean}`r` to {lean}`r • B.vacuum`. -/
 @[simp]
 theorem scalarVacuumHom_apply (B : FormalVertexAxioms R V) (r : R) :
     scalarVacuumHom B r = r • B.vacuum := by rfl
@@ -363,13 +369,14 @@ theorem scalarVacuumHom_unique (B : FormalVertexAxioms R V)
     _ = r • B.vacuum := by rw [map_smul, f.map_vacuum]
     _ = scalarVacuumHom B r := (scalarVacuumHom_apply B r).symm
 
-/-- The underlying linear map of `scalarVacuumHom B` is `r ↦ r • B.vacuum`. -/
+/-- The underlying linear map of {lean}`scalarVacuumHom B` is $`r \mapsto r \cdot`
+{name}`TauCeti.FormalVertexAxioms.vacuum` of $`B`. -/
 @[simp]
 theorem toLinearMap_scalarVacuumHom (B : FormalVertexAxioms R V) :
     (scalarVacuumHom B).toLinearMap = (LinearMap.id : R →ₗ[R] R).smulRight B.vacuum := by
   rfl
 
-/-- The zero-derivation scalar vertex algebra has a unique morphism to every `B`. -/
+/-- The zero-derivation scalar vertex algebra has a unique morphism to every {lean}`B`. -/
 instance Hom.instUniqueScalar (B : FormalVertexAxioms R V) :
     Unique ((0 : Derivation R R R).formalVertexAxioms.Hom B) where
   default := scalarVacuumHom B

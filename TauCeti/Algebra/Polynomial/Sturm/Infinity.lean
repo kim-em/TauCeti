@@ -404,8 +404,9 @@ theorem card_roots_toFinset_Iio (p : R[X]) (b : R) :
   classical
   simpa using sum_sign_sturmSeq_Iio p 1 b
 
-/-- Classical Sturm counting of all distinct roots of a nonzero polynomial. For $`p = 0` both
-sides are zero: `sturmSeq 0 _ = []` and `Polynomial.roots 0 = 0` by convention. -/
+/-- Classical Sturm counting of all distinct roots of a nonzero polynomial. For $`p = 0` both sides
+are zero: $`\operatorname{sturmSeq}(0, \_) = []` and {lean}`Polynomial.roots (0 : R[X]) = 0` by
+convention. -/
 theorem card_roots_toFinset_univ (p : R[X]) :
     (signVariationsAtBot (sturmSeq p p.derivative) : ℤ) -
         signVariationsAtTop (sturmSeq p p.derivative) =

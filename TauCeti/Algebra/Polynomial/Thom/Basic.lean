@@ -16,21 +16,23 @@ import Mathlib.Order.Interval.Set.Infinite
 public import Mathlib.Algebra.Polynomial.Degree.Lemmas
 public import Mathlib.Basic.Sign.Defs
 
+set_option doc.verso true
+
 /-! # Thom sign conditions from polynomial Rolle
 
-Sign conditions on all formal derivatives are order-convex. Consequently a
-nonzero polynomial has no root between two distinct points at which all its
-derivatives have the same signs, and the signs of the positive-order derivatives
-distinguish roots of a nonzero polynomial, including multiple roots. No
-squarefreeness assumption is needed.
-The finite Thom encoding records derivatives 1 through `natDegree`. The encoding of an
-iterated derivative is a restriction of the encoding of `p`, and strictly monotone ring
-embeddings preserve encodings. Negating or scaling `p` negates or scales its derivative signs,
-and an affine substitution `X ↦ a X + b` multiplies the sign of the `k`th derivative by
-`sign a ^ k` and moves the point to `a x + b`. The last
-differing derivative sign and the next common sign determine the order of two points.
-The only extra premise on the ordered field is polynomial Rolle, supplied by
-`TauCeti.RealClosure.polynomialRolle_of_isRealClosed` over every real closed ordered field.
+Sign conditions on all formal derivatives are order-convex. Consequently a nonzero polynomial has no
+root between two distinct points at which all its derivatives have the same signs, and the signs of
+the positive-order derivatives distinguish roots of a nonzero polynomial, including multiple roots.
+No squarefreeness assumption is needed. The finite Thom encoding records derivatives 1 through
+{name (full := Polynomial.natDegree)}`natDegree`. The encoding of an iterated derivative is a
+restriction of the encoding of $`p`, and strictly monotone ring embeddings preserve encodings.
+Negating or scaling $`p` negates or scales its derivative signs, and an affine substitution
+$`X \mapsto a X + b` multiplies the sign of the $`k`th derivative by $`\operatorname{sign}(a)^k` and
+moves the point to $`a x + b`. The last differing derivative sign and the next common sign determine
+the order of two points. The only extra premise on the ordered field is polynomial Rolle, supplied
+by
+{name (scope := "TauCeti.FieldTheory.RealClosure.AbstractRolle")}`TauCeti.RealClosure.polynomialRolle_of_isRealClosed`
+over every real closed ordered field.
 
 ## References
 
@@ -51,7 +53,7 @@ section Basic
 
 variable {R : Type*} [Semiring R] [LinearOrder R]
 
-/-- The sign of the `k`th formal derivative at `x`, including order zero. -/
+/-- The sign of the {lean}`k`th formal derivative at {lean}`x`, including order zero. -/
 noncomputable def derivativeSign (p : R[X]) (x : R) (k : ℕ) : SignType :=
   sign ((derivative^[k] p).eval x)
 
@@ -92,8 +94,8 @@ theorem derivativeSign_eq_zero (p : R[X]) (x : R) {k : ℕ} (hk : p.natDegree < 
     derivativeSign p x k = 0 := by
   simp [derivativeSign_def, iterate_derivative_eq_zero hk]
 
-/-- Agreement of derivative signs from order `n` through a degree bound extends to every order
-at least `n`, since higher derivatives vanish. -/
+/-- Agreement of derivative signs from order {lean}`n` through a degree bound extends to every order
+at least {lean}`n`, since higher derivatives vanish. -/
 theorem _root_.TauCeti.derivativeSign_eq_of_forall_le {p : R[X]} {a b : R} {n d k : ℕ}
     (hd : p.natDegree ≤ d)
     (h : ∀ j, n ≤ j → j ≤ d → derivativeSign p a j = derivativeSign p b j)
@@ -115,8 +117,8 @@ theorem derivativeSign_derivative (p : R[X]) (x : R) (k : ℕ) :
     derivativeSign p.derivative x k = derivativeSign p x (k + 1) := by
   simp only [derivativeSign_def, Function.iterate_succ_apply]
 
-/-- Prepending `0` to the derivative signs of orders `1, …, d` at a root gives the derivative signs
-of orders `0, …, d`. -/
+/-- Prepending $`0` to the derivative signs of orders $`1, \ldots, d` at a root gives the derivative
+signs of orders $`0, \ldots, d`. -/
 theorem cons_zero_derivativeSign_succ_eq {p : R[X]}
     (d : ℕ) {x : R} (hx : p.eval x = 0) :
     (Fin.cons 0 (fun j : Fin d => derivativeSign p x (j.val + 1)) : Fin (d + 1) → SignType) =
@@ -134,7 +136,7 @@ theorem derivativeSign_iterate_derivative (p : R[X]) (x : R) (i j : ℕ) :
 noncomputable def thomEncoding (p : R[X]) (x : R) : Fin p.natDegree → SignType :=
   fun i => derivativeSign p x (i.val + 1)
 
-/-- Coordinate `i` records the sign of derivative `i + 1`. -/
+/-- Coordinate {lean}`i` records the sign of derivative $`i + 1`. -/
 @[simp, grind =]
 theorem thomEncoding_apply (p : R[X]) (x : R) (i : Fin p.natDegree) :
     thomEncoding p x i = derivativeSign p x (i.val + 1) := (rfl)
@@ -185,22 +187,23 @@ theorem thomEncoding_succ_lt_natDegree (p : R[X]) {a b : R} {i : Fin p.natDegree
   simp only [thomEncoding_apply] at hne
   exact hne (derivativeSign_const p a b hi)
 
-/-- **Restriction to a derivative.** Coordinate `i` of the Thom encoding of the `k`th derivative
-is coordinate `i + k` of the Thom encoding of `p`. -/
+/-- *Restriction to a derivative.* Coordinate {lean}`i` of the Thom encoding of the {lean}`k`th
+derivative is coordinate $`i + k` of the Thom encoding of {lean}`p`. -/
 theorem thomEncoding_iterate_derivative_apply (p : R[X]) (x : R) (k : ℕ)
     (i : Fin (derivative^[k] p).natDegree) :
     thomEncoding (derivative^[k] p) x i =
       thomEncoding p x ⟨i.val + k, by have := natDegree_iterate_derivative p k; omega⟩ := by
   simp only [thomEncoding_apply, derivativeSign_iterate_derivative, Nat.add_right_comm]
 
-/-- Coordinate `i` of the Thom encoding of `p'` is coordinate `i + 1` of that of `p`. -/
+/-- Coordinate {lean}`i` of the Thom encoding of $`p'` is coordinate $`i + 1` of that of {lean}`p`.
+-/
 theorem thomEncoding_derivative_apply (p : R[X]) (x : R) (i : Fin p.derivative.natDegree) :
     thomEncoding p.derivative x i =
       thomEncoding p x ⟨i.val + 1, by have := natDegree_derivative_le p; omega⟩ := by
   simp only [thomEncoding_apply, derivativeSign_derivative]
 
-/-- Two points have the same Thom encoding for `p` exactly when the signs of the derivatives of
-orders `1, …, k` agree and the Thom encodings for the `k`th derivative agree. -/
+/-- Two points have the same Thom encoding for {lean}`p` exactly when the signs of the derivatives
+of orders $`1, \ldots, k` agree and the Thom encodings for the {lean}`k`th derivative agree. -/
 theorem thomEncoding_eq_iff_iterate_derivative (p : R[X]) (a b : R) (k : ℕ) :
     thomEncoding p a = thomEncoding p b ↔
       (∀ j, 0 < j → j ≤ k → derivativeSign p a j = derivativeSign p b j) ∧
@@ -213,8 +216,8 @@ theorem thomEncoding_eq_iff_iterate_derivative (p : R[X]) (a b : R) (k : ℕ) :
     · exact hlow j hj hjk
     · simpa only [Nat.sub_add_cancel (by omega : k ≤ j)] using hhigh (j - k) (by omega)
 
-/-- Two points have the same Thom encoding for `p` exactly when `p'` has the same sign at both
-and they have the same Thom encoding for `p'`. -/
+/-- Two points have the same Thom encoding for {lean}`p` exactly when $`p'` has the same sign at
+both and they have the same Thom encoding for $`p'`. -/
 theorem thomEncoding_eq_iff_derivative (p : R[X]) (a b : R) :
     thomEncoding p a = thomEncoding p b ↔
       derivativeSign p a 1 = derivativeSign p b 1 ∧
@@ -276,13 +279,13 @@ section Scale
 
 variable {R : Type*} [Ring R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- Scaling the polynomial by `c` multiplies every derivative sign by `sign c`. -/
+/-- Scaling the polynomial by {lean}`c` multiplies every derivative sign by {lean}`sign c`. -/
 @[simp, grind =]
 theorem derivativeSign_C_mul (c : R) (p : R[X]) (x : R) (k : ℕ) :
     derivativeSign (C c * p) x k = sign c * derivativeSign p x k := by
   rw [derivativeSign_def, derivativeSign_def, iterate_derivative_C_mul, eval_C_mul, sign_mul]
 
-/-- Scaling the polynomial by a nonzero `c` multiplies its Thom encoding by `sign c`. -/
+/-- Scaling the polynomial by a nonzero {lean}`c` multiplies its Thom encoding by {lean}`sign c`. -/
 theorem thomEncoding_C_mul {c : R} (hc : c ≠ 0) (p : R[X]) (x : R) :
     thomEncoding (C c * p) x =
       fun i ↦ sign c * thomEncoding p x (Fin.cast (natDegree_C_mul hc) i) := by
@@ -295,17 +298,18 @@ section Affine
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- **Affine change of variable.** The `k`th derivative sign of `p (a X + b)` at `x` is the `k`th
-derivative sign of `p` at `a x + b`, multiplied by `sign a ^ k`. -/
+/-- *Affine change of variable.* The {lean}`k`th derivative sign of {lean}`p.comp (C a * X + C b)`
+at {lean}`x` is the {lean}`k`th derivative sign of {lean}`p` at $`a x + b`, multiplied by
+{lean}`sign a ^ k`. -/
 @[simp, grind =]
 theorem derivativeSign_comp_C_mul_X_add_C (p : R[X]) (a b x : R) (k : ℕ) :
     derivativeSign (p.comp (C a * X + C b)) x k = sign a ^ k * derivativeSign p (a * x + b) k := by
   rw [derivativeSign_def, derivativeSign_def, eval_iterate_derivative_comp_C_mul_X_add_C, sign_mul,
     sign_pow]
 
-/-- **Affine change of variable.** Coordinate `i` of the Thom encoding of `p (a X + b)` at `x`,
-for `a ≠ 0`, is coordinate `i` of the Thom encoding of `p` at `a x + b`, multiplied by
-`sign a ^ (i + 1)`. -/
+/-- *Affine change of variable.* Coordinate $`i` of the Thom encoding of
+{lean}`p.comp (C a * X + C b)` at {lean}`x`, for $`a \ne 0`, is coordinate $`i` of the Thom encoding
+of {lean}`p` at $`a x + b`, multiplied by $`\operatorname{sign}(a)^{i + 1}`. -/
 theorem thomEncoding_comp_C_mul_X_add_C {a : R} (ha : a ≠ 0) (b : R) (p : R[X]) (x : R) :
     thomEncoding (p.comp (C a * X + C b)) x = fun i ↦
       sign a ^ (i.val + 1) *
@@ -360,8 +364,8 @@ private theorem sign_between (p : R[X]) (hrolle : PolynomialRolle R) {a b x : R}
   sign_between_aux hrolle (p.natDegree + 1) p (iterate_derivative_eq_zero (by omega))
     hx h
 
-/-- Agreement of all derivative signs from index `k` onward forces the sign at
-index `k` to be constant between the endpoints. -/
+/-- Agreement of all derivative signs from index {lean}`k` onward forces the sign at
+index {lean}`k` to be constant between the endpoints. -/
 theorem derivativeSign_eq_on_Icc (p : R[X]) (hrolle : PolynomialRolle R) {a b x : R}
     (hx : x ∈ Icc a b) {k : ℕ}
     (h : ∀ j, k ≤ j → derivativeSign p a j = derivativeSign p b j) :
@@ -410,8 +414,8 @@ theorem eval_ne_zero_of_derivativeSign_eq (p : R[X]) (hrolle : PolynomialRolle R
   have hy := (hsign hy).trans (hsign hx).symm
   rwa [hx0, sign_zero, sign_eq_zero_iff] at hy
 
-/-- If all derivative signs of `p` agree at two distinct points, then every nonzero derivative
-of `p` has a nonzero sign there. -/
+/-- If all derivative signs of {lean}`p` agree at two distinct points, then every nonzero derivative
+of {lean}`p` has a nonzero sign there. -/
 theorem derivativeSign_ne_zero_of_derivativeSign_eq (p : R[X]) (hrolle : PolynomialRolle R)
     {a b : R} (hab : a ≠ b) (h : derivativeSign p a = derivativeSign p b) {k : ℕ}
     (hk : derivative^[k] p ≠ 0) : derivativeSign p a k ≠ 0 := by
@@ -438,8 +442,8 @@ theorem thomEncoding_injOn (p : R[X]) (hrolle : PolynomialRolle R) (hp : p ≠ 0
   apply eq_of_derivativeSign_eq p hrolle hp ha hb
   exact (thomEncoding_eq_iff p a b).mp h
 
-/-- Roots of a nonzero polynomial with the same derivative signs of orders `1, …, d`
-(where `p.natDegree ≤ d`) are equal. -/
+/-- Roots of a nonzero polynomial with the same derivative signs of orders $`1, \ldots, d`
+(where {lean}`p.natDegree ≤ d`) are equal. -/
 theorem eq_of_derivativeSign_succ_eq_of_natDegree_le {p : R[X]} {d : ℕ} (hd : p.natDegree ≤ d)
     (hrolle : PolynomialRolle R) (hp : p ≠ 0) {a b : R} (ha : p.eval a = 0) (hb : p.eval b = 0)
     (h : (fun j : Fin d => derivativeSign p a (j.val + 1)) =
@@ -515,9 +519,9 @@ theorem lt_iff_derivativeSign (p : R[X]) (hrolle : PolynomialRolle R) {a b : R} 
       · rw [← heq, hneg] at hpos'; cases hpos'
       · exact (lt_asymm hlt hlt').elim
 
-/-- The comparison rule directly on finite Thom words. `thomEncoding_succ_lt_natDegree` supplies
-existence of the next coordinate from the differing signs. Every coordinate
-above the disagreement must agree. -/
+/-- The comparison rule directly on finite Thom words. {name}`thomEncoding_succ_lt_natDegree`
+supplies existence of the next coordinate from the differing signs. Every coordinate above the
+disagreement must agree. -/
 theorem lt_iff_thomEncoding (p : R[X]) (hrolle : PolynomialRolle R) {a b : R}
     (i : Fin p.natDegree)
     (hne : thomEncoding p a i ≠ thomEncoding p b i)

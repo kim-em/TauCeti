@@ -12,33 +12,39 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
 
+set_option doc.verso true
+
 /-!
 # Continuity and exponential evaluations of Wenzl's parameters
 
-This file develops the topological continuity, removable limit at `Q = 1`, and trigonometric and
-hyperbolic exponential evaluations of `TauCeti.wenzlParam`. Complex root-of-unity evaluations are in
-`TauCeti.Algebra.TypeAHeckeAlgebra.WenzlParam.RootOfUnity`.
+This file develops the topological continuity, removable limit at $`Q = 1`, and trigonometric and
+hyperbolic exponential evaluations of {name}`TauCeti.wenzlParam`. Complex root-of-unity evaluations
+are in {module -checked}`TauCeti.Algebra.TypeAHeckeAlgebra.WenzlParam.RootOfUnity`.
 
 ## Main results
 
-* `TauCeti.continuousAt_wenzlParam` and `TauCeti.tendsto_one_sub_zpow_div_nhdsNE_one`: continuity
-  wherever the denominator is nonzero and the removable limit `(d + 1) / (2 * d)` as `Q → 1`.
-* `TauCeti.wenzlParam_exp_mul_I`: `a_k(exp (2 θ i)) = sin ((k + 1) θ) / (2 cos θ sin (k θ))`.
-* `TauCeti.wenzlParam_exp_two_mul`, `TauCeti.wenzlParam_exp_neg_two_mul`,
-  `TauCeti.wenzlParam_real_exp_two_mul`, `TauCeti.wenzlParam_real_exp_neg_two_mul`, and
-  `TauCeti.wenzlParam_neg_two_exp_neg_two_mul`:
-  `a_k(exp (± 2 θ)) = sinh ((k + 1) θ) / (2 cosh θ sinh (k θ))` and
-  `a_(-2)(exp (± 2 θ)) = (4 cosh² θ)⁻¹`.
-* `TauCeti.tendsto_wenzlParam_neg_two_real_exp_neg_two_mul_atTop` and
-  `TauCeti.tendsto_wenzlParam_neg_two_real_exp_neg_two_mul_atBot`: the scalar limits `0` of the
-  real hyperbolic Jones parameter as `θ → ±∞`.
+* {forward}`TauCeti.continuousAt_wenzlParam` and
+  {forward}`TauCeti.tendsto_one_sub_zpow_div_nhdsNE_one`: continuity wherever the denominator is
+  nonzero and the removable limit $`(d + 1) / (2 \cdot d)` as $`Q \to 1`.
+* {forward}`TauCeti.wenzlParam_exp_mul_I`:
+  $`a_k(\exp(2 \theta i)) = \sin((k + 1) \theta) / (2 \cos \theta \sin(k \theta))`.
+* {forward}`TauCeti.wenzlParam_exp_two_mul`, {forward}`TauCeti.wenzlParam_exp_neg_two_mul`,
+  {forward}`TauCeti.wenzlParam_real_exp_two_mul`,
+  {forward}`TauCeti.wenzlParam_real_exp_neg_two_mul`, and
+  {forward}`TauCeti.wenzlParam_neg_two_exp_neg_two_mul`:
+  $`a_k(\exp(\pm 2 \theta)) = \sinh((k + 1) \theta) / (2 \cosh \theta \sinh(k \theta))` and
+  $`a_{-2}(\exp(\pm 2 \theta)) = (4 \cosh^2 \theta)^{-1}`.
+* {forward}`TauCeti.tendsto_wenzlParam_neg_two_real_exp_neg_two_mul_atTop` and
+  {forward}`TauCeti.tendsto_wenzlParam_neg_two_real_exp_neg_two_mul_atBot`: the scalar limits
+  $`0` of the real hyperbolic Jones parameter as $`\theta \to \pm\infty`.
 
 ## References
 
-* H. Wenzl, *Hecke algebras of type A_n and subfactors*, Invent. Math. 92 (1988), 349–383,
-  §3, for the trigonometric and hyperbolic evaluations of `a_k`.
-* V. F. R. Jones, *Hecke algebra representations of braid groups and link polynomials*,
-  Ann. of Math. 126 (1987), 335–388, §11, for the Jones parameter `a_(-2) = (4 * cosh² θ)⁻¹`.
+* H. Wenzl, _Hecke algebras of type $`A_n` and subfactors_, Invent. Math. 92 (1988), 349–383,
+  §3, for the trigonometric and hyperbolic evaluations of $`a_k`.
+* V. F. R. Jones, _Hecke algebra representations of braid groups and link polynomials_,
+  Ann. of Math. 126 (1987), 335–388, §11, for the Jones parameter
+  $`a_{-2} = (4 \cosh^2 \theta)^{-1}`.
 -/
 
 public section
@@ -47,7 +53,7 @@ open Finset
 
 namespace TauCeti
 
-/-! ### Continuity and the removable value at `Q = 1` -/
+/-! ### Continuity and the removable value at $`Q = 1` -/
 
 section Topology
 
@@ -55,7 +61,8 @@ open Filter Topology
 
 variable {K : Type*} [Field K] [TopologicalSpace K] [IsTopologicalDivisionRing K]
 
-/-- `a_d` is continuous at every `Q` where its denominator `(1 + Q) * [|d|]_Q` is nonzero. -/
+/-- $`a_d` is continuous at every {lean}`Q` where its denominator $`(1 + Q) \cdot [|d|]_Q` is
+nonzero. -/
 theorem continuousAt_wenzlParam {d : ℤ} {Q : K} (h : (1 + Q) * ∑ i ∈ range d.natAbs, Q ^ i ≠ 0) :
     ContinuousAt (wenzlParam d) Q := by
   obtain ⟨r, rfl | rfl⟩ := Int.eq_nat_or_neg d
@@ -64,8 +71,8 @@ theorem continuousAt_wenzlParam {d : ℤ} {Q : K} (h : (1 + Q) * ∑ i ∈ range
   · rw [funext (wenzlParam_neg_natCast r)]
     exact ContinuousAt.div (by fun_prop) (by fun_prop) (by simpa using h)
 
-/-- **The removable limit.** As `Q → 1`, the closed form
-`(1 - Q ^ (d + 1)) / ((1 + Q) * (1 - Q ^ d))` tends to `a_d(1) = (d + 1) / (2 * d)`. -/
+/-- *The removable limit.* As $`Q \to 1`, the closed form
+$`(1 - Q^{d + 1}) / ((1 + Q) \cdot (1 - Q^d))` tends to $`a_d(1) = (d + 1) / (2 \cdot d)`. -/
 theorem tendsto_one_sub_zpow_div_nhdsNE_one [T1Space K] [CharZero K] {d : ℤ} (hd : d ≠ 0) :
     Tendsto (fun Q : K ↦ (1 - Q ^ (d + 1)) / ((1 + Q) * (1 - Q ^ d))) (𝓝[≠] 1)
       (𝓝 ((d + 1) / (2 * d))) := by
@@ -86,20 +93,23 @@ section Exponential
 open Complex
 open scoped Real Topology
 
-/-- Inversion symmetry at a complex exponential `exp (-z)`: `a_d(exp (-z)) = a_d(exp z)`. -/
+/-- Inversion symmetry at a complex exponential {lean}`exp (-z)`: $`a_d(\exp (-z)) = a_d(\exp z)`.
+-/
 @[simp]
 theorem wenzlParam_exp_neg (d : ℤ) (z : ℂ) :
     wenzlParam d (exp (-z)) = wenzlParam d (exp z) := by
   rw [exp_neg, wenzlParam_inv]
 
-/-- Inversion symmetry at a real exponential `Real.exp (-x)`: `a_d(exp (-x)) = a_d(exp x)`. -/
+/-- Inversion symmetry at a real exponential {lean}`Real.exp (-x)`: $`a_d(\exp (-x)) = a_d(\exp x)`.
+-/
 @[simp]
 theorem wenzlParam_real_exp_neg (d : ℤ) (x : ℝ) :
     wenzlParam d (Real.exp (-x)) = wenzlParam d (Real.exp x) := by
   rw [Real.exp_neg, wenzlParam_inv]
 
-/-- **The trigonometric form.** At `Q = exp (2 θ i)`,
-`a_k(Q) = sin ((k + 1) θ) / (2 * cos θ * sin (k θ))`, whenever `cos θ ≠ 0` and `sin (k θ) ≠ 0`. -/
+/-- *The trigonometric form.* At $`Q = \exp(2 \theta i)`,
+$`a_k(Q) = \sin((k + 1)(\theta)) / (2 \cdot \cos \theta \cdot \sin(k(\theta)))`, whenever
+{lean}`cos θ ≠ 0` and $`\sin(k(\theta)) \ne 0`. -/
 theorem wenzlParam_exp_mul_I (k : ℤ) {θ : ℂ} (hθ : cos θ ≠ 0) (hk : sin (k * θ) ≠ 0) :
     wenzlParam k (exp (2 * θ * I)) = sin ((k + 1) * θ) / (2 * cos θ * sin (k * θ)) := by
   have e₁ (x : ℂ) : exp (-x * I) * exp (x * I) = 1 := by
@@ -129,9 +139,9 @@ theorem wenzlParam_exp_mul_I (k : ℤ) {θ : ℂ} (hθ : cos θ ≠ 0) (hk : sin
   rw [hexp]
   field_simp [exp_ne_zero, I_ne_zero]
 
-/-- **The hyperbolic form at `exp (2 θ)`.** At `Q = exp (2 * θ)`,
-`a_k(Q) = sinh ((k + 1) * θ) / (2 * cosh θ * sinh (k * θ))`, whenever `cosh θ ≠ 0` and
-`sinh (k * θ) ≠ 0`. -/
+/-- *The hyperbolic form at $`\exp (2 \theta)`.* At $`Q = \exp (2 \cdot \theta)`,
+$`a_k(Q) = \operatorname{sinh}((k + 1) \cdot \theta) / (2 \cdot \operatorname{cosh}(\theta) \cdot \operatorname{sinh}(k \cdot \theta))`,
+whenever {lean}`cosh θ ≠ 0` and {lean}`sinh (k * θ) ≠ 0`. -/
 theorem wenzlParam_exp_two_mul (k : ℤ) {θ : ℂ} (hθ : cosh θ ≠ 0) (hk : sinh (k * θ) ≠ 0) :
     wenzlParam k (exp (2 * θ)) = sinh ((k + 1) * θ) / (2 * cosh θ * sinh (k * θ)) := by
   have hsin_eq (a : ℂ) : sin (a * -(θ * I)) = -(sinh (a * θ) * I) := by
@@ -146,15 +156,16 @@ theorem wenzlParam_exp_two_mul (k : ℤ) {θ : ℂ} (hθ : cosh θ ≠ 0) (hk : 
   rw [h]
   field_simp [I_ne_zero]
 
-/-- **The hyperbolic form at `exp (-2 θ)`.** At `Q = exp (-2 * θ)`,
-`a_k(Q) = sinh ((k + 1) * θ) / (2 * cosh θ * sinh (k * θ))`, whenever `cosh θ ≠ 0` and
-`sinh (k * θ) ≠ 0`. -/
+/-- *The hyperbolic form at $`\exp (-2 \theta)`.* At $`Q = \exp (-2 \cdot \theta)`,
+$`a_k(Q) = \operatorname{sinh}((k + 1) \cdot \theta) / (2 \cdot \operatorname{cosh}(\theta) \cdot \operatorname{sinh}(k \cdot \theta))`,
+whenever {lean}`cosh θ ≠ 0` and {lean}`sinh (k * θ) ≠ 0`. -/
 theorem wenzlParam_exp_neg_two_mul (k : ℤ) {θ : ℂ} (hθ : cosh θ ≠ 0) (hk : sinh (k * θ) ≠ 0) :
     wenzlParam k (exp (-2 * θ)) = sinh ((k + 1) * θ) / (2 * cosh θ * sinh (k * θ)) := by
   rw [neg_mul, wenzlParam_exp_neg, wenzlParam_exp_two_mul k hθ hk]
 
-/-- **The real hyperbolic form at `Real.exp (2 θ)`.** For `k ≠ 0` and real `θ ≠ 0`,
-`a_k(exp (2 * θ)) = sinh ((k + 1) * θ) / (2 * cosh θ * sinh (k * θ))`. -/
+/-- *The real hyperbolic form at {lean}`Real.exp (2 * θ)`.* For $`k \ne 0` and real $`\theta \ne 0`,
+$`a_k(\exp(2 \cdot \theta)) = \operatorname{sinh}((k + 1) \cdot \theta) / (2 \cdot \operatorname{cosh}(\theta) \cdot \operatorname{sinh}(k \cdot \theta))`.
+-/
 theorem wenzlParam_real_exp_two_mul {k : ℤ} (hk : k ≠ 0) {θ : ℝ} (hθ : θ ≠ 0) :
     wenzlParam k (Real.exp (2 * θ)) =
       Real.sinh ((k + 1) * θ) / (2 * Real.cosh θ * Real.sinh (k * θ)) := by
@@ -163,15 +174,17 @@ theorem wenzlParam_real_exp_two_mul {k : ℤ} (hk : k ≠ 0) {θ : ℝ} (hθ : �
   simpa using wenzlParam_exp_two_mul k (cosh_ofReal_ne_zero θ)
     (sinh_intCast_mul_ofReal_ne_zero hk hθ)
 
-/-- **The real hyperbolic form at `Real.exp (-2 θ)`.** For `k ≠ 0` and real `θ ≠ 0`,
-`a_k(exp (-2 * θ)) = sinh ((k + 1) * θ) / (2 * cosh θ * sinh (k * θ))`. -/
+/-- *The real hyperbolic form at {lean}`Real.exp (-2 * θ)`.* For $`k \ne 0` and real
+$`\theta \ne 0`,
+$`a_k(\exp(-2 \cdot \theta)) = \operatorname{sinh}((k + 1) \cdot \theta) / (2 \cdot \operatorname{cosh}(\theta) \cdot \operatorname{sinh}(k \cdot \theta))`.
+-/
 theorem wenzlParam_real_exp_neg_two_mul {k : ℤ} (hk : k ≠ 0) {θ : ℝ} (hθ : θ ≠ 0) :
     wenzlParam k (Real.exp (-2 * θ)) =
       Real.sinh ((k + 1) * θ) / (2 * Real.cosh θ * Real.sinh (k * θ)) := by
   rw [neg_mul, wenzlParam_real_exp_neg, wenzlParam_real_exp_two_mul hk hθ]
 
-/-- **The hyperbolic Jones parameter at `exp (2 θ)`.** For every `θ : ℂ`,
-`a_(-2)(exp (2 * θ)) = (4 * cosh θ ^ 2)⁻¹`. -/
+/-- *The hyperbolic Jones parameter at $`\exp (2 \theta)`.* For every $`\theta : \mathbb{C}`,
+$`a_{-2}(\exp(2 \cdot \theta)) = (4 \cdot \operatorname{cosh}(\theta)^2)^{-1}`. -/
 theorem wenzlParam_neg_two_exp_two_mul (θ : ℂ) :
     wenzlParam (-2) (exp (2 * θ)) = (4 * cosh θ ^ 2)⁻¹ := by
   have hsq : (1 + exp (2 * θ)) ^ 2 = exp (2 * θ) * (4 * cosh θ ^ 2) := by
@@ -179,33 +192,35 @@ theorem wenzlParam_neg_two_exp_two_mul (θ : ℂ) :
     ring
   rw [wenzlParam_neg_two, hsq, div_mul_eq_div_div, div_self (exp_ne_zero _), one_div]
 
-/-- **The Jones parameter on the unit circle.** At `Q = exp (2 θ i)`,
-`a_(-2)(Q) = (4 * cos θ ^ 2)⁻¹` for every `θ : ℂ`. -/
+/-- *The Jones parameter on the unit circle.* At $`Q = \exp(2 \theta i)`,
+$`a_{-2}(Q) = (4 \cdot \cos \theta^2)^{-1}` for every $`\theta : \mathbb{C}`. -/
 theorem wenzlParam_neg_two_exp_mul_I (θ : ℂ) :
     wenzlParam (-2) (exp (2 * θ * I)) = (4 * cos θ ^ 2)⁻¹ := by
   simpa only [mul_assoc, cosh_mul_I] using wenzlParam_neg_two_exp_two_mul (θ * I)
 
-/-- **The hyperbolic Jones parameter at `exp (-2 θ)`.** For every `θ : ℂ`,
-`a_(-2)(exp (-2 * θ)) = (4 * cosh θ ^ 2)⁻¹`. -/
+/-- *The hyperbolic Jones parameter at $`\exp (-2 \theta)`.* For every $`\theta : \mathbb{C}`,
+$`a_{-2}(\exp(-2 \cdot \theta)) = (4 \cdot \operatorname{cosh}(\theta)^2)^{-1}`. -/
 theorem wenzlParam_neg_two_exp_neg_two_mul (θ : ℂ) :
     wenzlParam (-2) (exp (-2 * θ)) = (4 * cosh θ ^ 2)⁻¹ := by
   rw [neg_mul, wenzlParam_exp_neg, wenzlParam_neg_two_exp_two_mul]
 
-/-- **The real hyperbolic Jones parameter at `Real.exp (2 θ)`.** For every `θ : ℝ`,
-`a_(-2)(exp (2 * θ)) = (4 * cosh θ ^ 2)⁻¹`. -/
+/-- *The real hyperbolic Jones parameter at {lean}`Real.exp (2 * θ)`.* For every
+$`\theta : \mathbb{R}`,
+$`a_{-2}(\exp(2 \cdot \theta)) = (4 \cdot \operatorname{cosh}(\theta)^2)^{-1}`. -/
 theorem wenzlParam_neg_two_real_exp_two_mul (θ : ℝ) :
     wenzlParam (-2) (Real.exp (2 * θ)) = (4 * Real.cosh θ ^ 2)⁻¹ := by
   apply Complex.ofReal_injective
   rw [← Complex.ofRealHom_eq_coe, map_wenzlParam]
   simpa using wenzlParam_neg_two_exp_two_mul (θ : ℂ)
 
-/-- **The real hyperbolic Jones parameter at `Real.exp (-2 θ)`.** For every `θ : ℝ`,
-`a_(-2)(exp (-2 * θ)) = (4 * Real.cosh θ ^ 2)⁻¹`. -/
+/-- *The real hyperbolic Jones parameter at {lean}`Real.exp (-2 * θ)`.* For every
+$`\theta : \mathbb{R}`,
+$`a_{-2}(\exp(-2 \cdot \theta)) = (4 \cdot \operatorname{cosh}(\theta)^2)^{-1}`. -/
 theorem wenzlParam_neg_two_real_exp_neg_two_mul (θ : ℝ) :
     wenzlParam (-2) (Real.exp (-2 * θ)) = (4 * Real.cosh θ ^ 2)⁻¹ := by
   rw [neg_mul, wenzlParam_real_exp_neg, wenzlParam_neg_two_real_exp_two_mul]
 
-/-- **Scalar limit of the Jones parameter as `θ → +∞` (`Q → 0⁺`).** -/
+/-- *Scalar limit of the Jones parameter as $`\theta \to +\infty` ($`Q \to 0^+`).* -/
 theorem tendsto_wenzlParam_neg_two_real_exp_neg_two_mul_atTop :
     Filter.Tendsto (fun θ : ℝ ↦ wenzlParam (-2) (Real.exp (-2 * θ))) Filter.atTop (𝓝 0) := by
   simp_rw [wenzlParam_neg_two_real_exp_neg_two_mul]
@@ -213,7 +228,7 @@ theorem tendsto_wenzlParam_neg_two_real_exp_neg_two_mul_atTop :
     ((Filter.tendsto_const_mul_pow_atTop (by positivity) (by positivity)).comp
       Real.tendsto_cosh_atTop)
 
-/-- **Scalar limit of the Jones parameter as `θ → -∞` (`Q → +∞`).** -/
+/-- *Scalar limit of the Jones parameter as $`\theta \to -\infty` ($`Q \to +\infty`).* -/
 theorem tendsto_wenzlParam_neg_two_real_exp_neg_two_mul_atBot :
     Filter.Tendsto (fun θ : ℝ ↦ wenzlParam (-2) (Real.exp (-2 * θ))) Filter.atBot (𝓝 0) := by
   have h : (fun θ : ℝ ↦ wenzlParam (-2) (Real.exp (-2 * θ))) =

@@ -8,19 +8,24 @@ module
 public import TauCeti.Algebra.Vertex.Comparison.Fields
 public import TauCeti.Algebra.Vertex.FormalDistribution
 
+set_option doc.verso true
+
 /-!
 # Exponent indices and locality orders
 
 The involution on both indices conjugates multiplication by the variable difference
-to native `FormalDistribution.mulSub`. Consequently it preserves and reflects
+to native {name}`TauCeti.FormalDistribution.mulSub`. Consequently it preserves and reflects
 locality at every fixed order, including for pointwise regular state-field families.
 
-The exponent multiplication formula is adapted from `mulBySub` and `mulBySubPow`
-in `VOA/Maintained/Foundations/Foundations/FormalSeries.lean` of maintained
-Lean_VOA revision `72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1`.
+The exponent multiplication formula is adapted from the source's multiplication by the
+variable difference and by its powers, in
+[VOA/Maintained/Foundations/Foundations/FormalSeries.lean][FormalSeries] of maintained
+Lean\_VOA revision 72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1.
 We deeply thank Fedor K. Popov and Leonardo Rastelli for their foundational work.
 Tau Ceti integration by Jin-Cheng Guu, aided by Muse Spark and Codex.
 Original author and Apache-2.0 notices are retained.
+
+[FormalSeries]: https://github.com/jcguu95/Lean_VOA/blob/72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1/VOA/Maintained/Foundations/Foundations/FormalSeries.lean
 -/
 
 public section

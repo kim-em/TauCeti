@@ -9,14 +9,17 @@ public import Mathlib.RingTheory.TensorProduct.Maps
 public import Mathlib.Algebra.Algebra.Tower
 public import Mathlib.LinearAlgebra.Contraction
 public import TauCeti.Algebra.TensorProduct.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Modules over tensor-product algebras
 
-A module over `A ⊗[k] B` has commuting actions of `A` and `B`, obtained by restricting
-along `Algebra.TensorProduct.includeLeft` and `Algebra.TensorProduct.includeRight`.
+A module over $`A \otimes_{k} B` has commuting actions of $`A` and $`B`, obtained by restricting
+along {name}`Algebra.TensorProduct.includeLeft` and {name}`Algebra.TensorProduct.includeRight`.
 These actions are explicit definitions, since an existing action of a factor may be different.
-For `B = Aᵐᵒᵖ`, they are the left and right actions of an ordinary bimodule.
+For $`B = A^{mop}`, they are the left and right actions of an ordinary bimodule.
 The factor-action identities are explicit rewrite rules: their tensor-product parameters are
 carried by the chosen scalar instance, so global simp would try to infer hidden factors for
 unrelated scalar actions.
@@ -26,23 +29,26 @@ balanced tensor products of enveloping-algebra modules; it uses Mathlib's scalar
 without a new bimodule type.
 
 A ground-linear map equivariant for the two factor inclusions is linear over the whole
-tensor-product algebra. `linearMapOfFactors` packages this criterion, so constructions
-with commuting outer actions can reuse the same extension of linearity.
+tensor-product algebra.
+{forward (full := TauCeti.Algebra.TensorProduct.linearMapOfFactors)}`linearMapOfFactors` packages
+this criterion, so constructions with commuting outer actions can reuse the same extension of
+linearity.
 
-`BialgebraModule.tensorPairAction` assembles the actions of `A` on `M` and of `B` on `N` into
-an action of `A ⊗[R] B` on `M ⊗[R] N`, using Mathlib's `Algebra.lsmul`,
-`Algebra.TensorProduct.map`, and `Module.endTensorEndAlgHom`. This construction requires only
-algebras, without a coproduct. When `A` and `B` act through all `R`-linear endomorphisms of finite
-projective modules `M` and `N`, so does `A ⊗[R] B` on `M ⊗[R] N`
-(`TauCeti.BialgebraModule.tensorPairAction_surjective`). Over a commutative ring, the kernel
-is the sum of the tensor ideals of the factor-action kernels
-(`TauCeti.BialgebraModule.ker_tensorPairAction`).
+{forward (full := TauCeti.BialgebraModule.tensorPairAction)}`BialgebraModule.tensorPairAction`
+assembles the actions of $`A` on $`M` and of $`B` on $`N` into an action of $`A \otimes_{R} B` on
+$`M \otimes_{R} N`, using Mathlib's {name}`Algebra.lsmul`, {name}`Algebra.TensorProduct.map`, and
+{name}`Module.endTensorEndAlgHom`. This construction requires only algebras, without a coproduct.
+When $`A` and $`B` act through all $`R`-linear endomorphisms of finite projective modules $`M` and
+$`N`, so does $`A \otimes_{R} B` on $`M \otimes_{R} N`
+({forward}`TauCeti.BialgebraModule.tensorPairAction_surjective`). Over a commutative ring, the
+kernel is the sum of the tensor ideals of the factor-action kernels
+({forward}`TauCeti.BialgebraModule.ker_tensorPairAction`).
 
-Conversely to the factor actions above, commuting actions of a commutative ring `R` and a ring
-`A` on `M` give an action of `R ⊗[ℤ] A` on `M` by `R`-linear endomorphisms:
-`TauCeti.tensorToModuleEnd R A M`, extending Mathlib's `Module.toModuleEnd`.
-It is compatible with tensoring by an `R`-module `N`, `M ↦ M ⊗[R] N`
-(`TauCeti.tensorToModuleEnd_rTensor`).
+Conversely to the factor actions above, commuting actions of a commutative ring $`R` and a ring $`A`
+on $`M` give an action of $`R \otimes_{\mathbb{Z}} A` on $`M` by $`R`-linear endomorphisms:
+{forward}`TauCeti.tensorToModuleEnd` applied to $`R`, $`A` and $`M`, extending Mathlib's
+{name}`Module.toModuleEnd`. It is compatible with tensoring by an $`R`-module $`N`,
+$`M \mapsto M \otimes_{R} N` ({forward}`TauCeti.tensorToModuleEnd_rTensor`).
 -/
 
 public section
@@ -93,12 +99,12 @@ abbrev moduleLeft : Module A M :=
 abbrev moduleRight : Module B M :=
   Module.compHom M (includeRight : B →ₐ[k] A ⊗[k] B).toRingHom
 
-/-- The first-factor action is the action of `a ⊗ 1`. -/
+/-- The first-factor action is the action of $`a \otimes 1`. -/
 theorem smul_moduleLeft (a : A) (m : M) :
     letI := moduleLeft (k := k) (A := A) (B := B) M
     a • m = (a ⊗ₜ[k] (1 : B)) • m := rfl
 
-/-- The second-factor action is the action of `1 ⊗ b`. -/
+/-- The second-factor action is the action of $`1 \otimes b`. -/
 theorem smul_moduleRight (b : B) (m : M) :
     letI := moduleRight (k := k) (A := A) (B := B) M
     b • m = ((1 : A) ⊗ₜ[k] b) • m := rfl
@@ -142,7 +148,7 @@ theorem moduleSMulCommClass :
     mul_one, one_mul]
 
 variable {M} in
-/-- The actions of `a ⊗ 1` and `1 ⊗ b` commute. -/
+/-- The actions of $`a \otimes 1` and $`1 \otimes b` commute. -/
 theorem tmul_one_smul_one_tmul_smul_comm (a : A) (b : B) (m : M) :
     (a ⊗ₜ[k] (1 : B)) • ((1 : A) ⊗ₜ[k] b) • m = ((1 : A) ⊗ₜ[k] b) • (a ⊗ₜ[k] (1 : B)) • m := by
   simp only [← mul_smul, tmul_mul_tmul, mul_one, one_mul]
@@ -215,8 +221,8 @@ section PairAction
 variable [Semiring A] [Algebra R A] [Semiring B] [Algebra R B]
 variable [Module A M] [IsScalarTower R A M] [Module B N] [IsScalarTower R B N]
 
-/-- The action of `A` on `M` and the action of `B` on `N` assembled into an action of
-`A ⊗[R] B` on `M ⊗[R] N`. -/
+/-- The action of {lean}`A` on {lean}`M` and the action of {lean}`B` on {lean}`N` assembled into an
+action of $`A \otimes_{R} B` on $`M \otimes_{R} N`. -/
 noncomputable def tensorPairAction : A ⊗[R] B →ₐ[R] Module.End R (M ⊗[R] N) :=
   (Module.endTensorEndAlgHom (R := R) (S := R) (A := R)).comp
     (Algebra.TensorProduct.map (Algebra.lsmul R R M) (Algebra.lsmul R R N))
@@ -226,7 +232,7 @@ noncomputable def tensorPairAction : A ⊗[R] B →ₐ[R] Module.End R (M ⊗[R]
     tensorPairAction R M N (a ⊗ₜ[R] b) (m ⊗ₜ[R] n) =
       (a • m) ⊗ₜ[R] (b • n) := (rfl)
 
-/-- The element `a ⊗ 1` acts on `M ⊗[R] N` through the left factor. -/
+/-- The element $`a \otimes 1` acts on $`M \otimes_{R} N` through the left factor. -/
 @[simp]
 theorem tensorPairAction_tmul_one (a : A) (x : M ⊗[R] N) :
     tensorPairAction R M N (a ⊗ₜ[R] (1 : B)) x = a • x := by
@@ -234,7 +240,7 @@ theorem tensorPairAction_tmul_one (a : A) (x : M ⊗[R] N) :
   | tmul m n => simp [TensorProduct.smul_tmul']
   | add x y hx hy => rw [map_add, smul_add, hx, hy]
 
-/-- The element `1 ⊗ b` acts on `M ⊗[R] N` through the right factor. -/
+/-- The element $`1 \otimes b` acts on $`M \otimes_{R} N` through the right factor. -/
 @[simp]
 theorem tensorPairAction_one_tmul (b : B) (x : M ⊗[R] N) :
     tensorPairAction R M N ((1 : A) ⊗ₜ[R] b) x = (Algebra.lsmul R R N b).lTensor M x := by
@@ -242,8 +248,8 @@ theorem tensorPairAction_one_tmul (b : B) (x : M ⊗[R] N) :
   | tmul m n => simp
   | add x y hx hy => rw [map_add, map_add, hx, hy]
 
-/-- The element `1 ⊗ b` acts on `M ⊗[R] N` through the right factor, which is the left factor
-of `N ⊗[R] M`. -/
+/-- The element $`1 \otimes b` acts on $`M \otimes_{R} N` through the right factor, which is the
+left factor of $`N \otimes_{R} M`. -/
 theorem comm_tensorPairAction_one_tmul (b : B) (x : M ⊗[R] N) :
     TensorProduct.comm R M N (tensorPairAction R M N ((1 : A) ⊗ₜ[R] b) x) =
       b • TensorProduct.comm R M N x := by
@@ -276,9 +282,10 @@ section Surjective
 variable [Semiring A] [Algebra R A] [Semiring B] [Algebra R B]
 variable [Module A M] [IsScalarTower R A M] [Module B N] [IsScalarTower R B N]
 
-/-- If `A` acts on `M` and `B` acts on `N` through all of their `R`-linear endomorphisms, and
-`M` and `N` are finite projective over `R`, then `A ⊗[R] B` acts on `M ⊗[R] N` through all of its
-`R`-linear endomorphisms. -/
+/-- If {lean}`A` acts on {lean}`M` and {lean}`B` acts on {lean}`N` through all of their
+{lean}`R`-linear endomorphisms, and {lean}`M` and {lean}`N` are finite projective over {lean}`R`,
+then $`A \otimes_{R} B` acts on $`M \otimes_{R} N` through all of its {lean}`R`-linear
+endomorphisms. -/
 theorem tensorPairAction_surjective [Module.Projective R M] [Module.Finite R M]
     [Module.Projective R N] [Module.Finite R N]
     (hM : Function.Surjective (Algebra.lsmul R R M : A →ₐ[R] Module.End R M))
@@ -329,8 +336,9 @@ namespace TauCeti
 variable (R A M : Type*) [CommRing R] [Ring A] [AddCommMonoid M] [Module R M] [Module A M]
   [SMulCommClass A R M]
 
-/-- Commuting actions of a commutative ring `R` and a ring `A` on `M` combine into the action of
-`R ⊗[ℤ] A` on `M` by `R`-linear endomorphisms, `r ⊗ a ↦ (m ↦ r • a • m)`. -/
+/-- Commuting actions of a commutative ring {lean}`R` and a ring {lean}`A` on {lean}`M` combine into
+the action of $`R \otimes_{\mathbb{Z}} A` on {lean}`M` by {lean}`R`-linear endomorphisms,
+$`r \otimes a \mapsto (m \mapsto r \cdot a \cdot m)`. -/
 noncomputable def tensorToModuleEnd : R ⊗[ℤ] A →ₐ[R] Module.End R M :=
   -- `M` is only an `AddCommMonoid`, so `Module.End R M` has no canonical `Ring` instance; this
   -- local one, induced by the `R`-algebra structure, exists only so that `RingHom.toIntAlgHom`
@@ -346,8 +354,9 @@ theorem tensorToModuleEnd_tmul (r : R) (a : A) (m : M) :
     tensorToModuleEnd R A M (r ⊗ₜ a) m = r • a • m := by
   simp [tensorToModuleEnd]
 
-/-- **Compatibility with tensoring by an `R`-module `N`**: on `M ⊗[R] N`, with `A` acting on the
-first factor, `R ⊗[ℤ] A` acts through its action on `M`. -/
+/-- *Compatibility with tensoring by an {lean}`R`-module {lean}`N`*: on $`M \otimes_{R} N`, with
+{lean}`A` acting on the first factor, $`R \otimes_{\mathbb{Z}} A` acts through its action on
+{lean}`M`. -/
 theorem tensorToModuleEnd_rTensor [SMulCommClass R A M] (N : Type*) [AddCommMonoid N]
     [Module R N] (t : R ⊗[ℤ] A) :
     tensorToModuleEnd R A (M ⊗[R] N) t = (tensorToModuleEnd R A M t).rTensor N := by

@@ -19,97 +19,117 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.Bivector.Basic
 import TauCeti.LinearAlgebra.CliffordAlgebra.Even.Conjugation
 import TauCeti.LinearAlgebra.CliffordAlgebra.Functoriality
 import TauCeti.LinearAlgebra.QuadraticForm.PosDef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The even Clifford representation of the Temperley–Lieb algebra at `δ = √2`
+# The even Clifford representation of the Temperley–Lieb algebra at $`\delta = \sqrt{2}`
 
-At the loop parameter `δ = √2 = 2 cos (π / 4)` — corresponding to Jones index `δ² = 2` — the
-Temperley–Lieb algebra `TemperleyLieb ℂ (√2 : ℂ) m` surjects onto the even complex Clifford
-algebra `Cl_m⁰` of the standard sum-of-squares form on `ℂ^m` via a `ℂ`-algebra homomorphism
-`F_m = evenCliffordHom m` that intertwines the Temperley–Lieb analytic adjoint with the
-positive-form Clifford adjoint `a ↦ a† = cliffordAdjoint m a`.
+At the loop parameter $`\delta = \sqrt{2} = 2 \cos (\pi / 4)` — corresponding to Jones index
+$`\delta^2 = 2` — the Temperley–Lieb algebra
+{forward_lean (ns := TauCeti.TemperleyLieb)}`TemperleyLieb ℂ (√2 : ℂ) m` surjects onto the even
+complex Clifford algebra $`\operatorname{Cl}_m^0` of the standard sum-of-squares form on
+$`\mathbb{C}^m` via a $`\mathbb{C}`-algebra homomorphism $`F_m = \operatorname{evenCliffordHom}(m)`
+that intertwines the Temperley–Lieb analytic adjoint with the positive-form Clifford adjoint
+$`a \mapsto a^\dagger = \operatorname{cliffordAdjoint}(m, a)`.
 
-Concretely, let `cliffordForm m` be `∑ i, (v i)²` on `Fin m → ℂ`, let `majorana m j` (`c_j`) be the
-`j`-th standard basis generator in `CliffordAlgebra (cliffordForm m)`, satisfying `c_j² = 1` and
-`c_j c_k = -c_k c_j` for `j ≠ k`, and set
+Concretely, let {forward_lean (ns := TauCeti.TemperleyLieb)}`cliffordForm m` be $`\sum_i (v(i))^2`
+on {forward_lean}`Fin m → ℂ`, let {forward_lean (ns := TauCeti.TemperleyLieb)}`majorana m j`
+($`c_j`) be the $`j`-th standard basis generator in
+{forward_lean (ns := TauCeti.TemperleyLieb)}`CliffordAlgebra (cliffordForm m)`, satisfying
+$`c_j^2 = 1` and $`c_j c_k = -c_k c_j` for $`j \ne k`, and set
 
-  `cliffordProjection m j = 2⁻¹ • (1 + I • (c_j * c_{j + 1}))`.
+  $`\operatorname{cliffordProjection}(m, j) = 2^{-1} \cdot (1 + I \cdot (c_j \cdot c_{j + 1}))`.
 
-Each `p_j = cliffordProjection m j` lies in the even subalgebra `EvenClifford m` (of complex
-dimension `2 ^ (m - 1)`, with `2 ^ (0 - 1) = 1` at `m = 0`), is self-adjoint for the
-conjugate-linear reversal `cliffordAdjoint m` (`a ↦ a†`) fixing the Majorana generators, is
-idempotent (`p_j² = p_j`), satisfies `p_j p_k p_j = 2⁻¹ • p_j` for `|j - k| = 1`, and commutes with
-`p_k` for `|j - k| ≥ 2`. Rescaling by `√2` therefore defines the `ℂ`-algebra homomorphism
+Each $`p_j = \operatorname{cliffordProjection}(m, j)` lies in the even subalgebra
+{forward_lean (ns := TauCeti.TemperleyLieb)}`EvenClifford m` (of complex dimension $`2^{m - 1}`,
+with $`2^{0 - 1} = 1` at $`m = 0`), is self-adjoint for the conjugate-linear reversal
+{forward_lean (ns := TauCeti.TemperleyLieb)}`cliffordAdjoint m` ($`a \mapsto a^\dagger`) fixing the
+Majorana generators, is idempotent ($`p_j^2 = p_j`), satisfies $`p_j p_k p_j = 2^{-1} \cdot p_j` for
+$`|j - k| = 1`, and commutes with $`p_k` for $`|j - k| \ge 2`. Rescaling by $`\sqrt{2}` therefore
+defines the $`\mathbb{C}`-algebra homomorphism
 
-  `F_m = evenCliffordHom m : TemperleyLieb ℂ (√2 : ℂ) m →ₐ[ℂ] EvenClifford m`
+  $`F_m` =
+  {forward_lean (ns := TauCeti.TemperleyLieb)}`(evenCliffordHom m : TemperleyLieb ℂ (√2 : ℂ) m →ₐ[ℂ] EvenClifford m)`
 
-sending `e (√2 : ℂ) j` to `(√2 : ℂ) • p_j`.
+sending $`e (\sqrt{2} : \mathbb{C}) j` to $`(\sqrt{2} : \mathbb{C}) \cdot p_j`.
 
-* **Analytic adjoint and Parseval positivity**: transporting `CliffordAlgebra.complexConj ∘ reverse`
-  from the standard positive-definite real form on `ℝ^m` along
-  `QuadraticForm.baseChangeWeightedSumSquares` shows that
-  `s_m (a† * a) = ∑_S |a_S|² ≥ 0` for `s_m = CliffordAlgebra.scalarTrace (cliffordForm m)`,
-  vanishing only at `a = 0`.
-* **Surjectivity**: adjacent Majorana products are recovered by
-  `c_j * c_{j + 1} = (-I) • ((√2 : ℂ) • F_m (e j) - 1)`, general pairs `c_j * c_k` with `j < k`
-  follow by telescoping multiplication, and `CliffordAlgebra.even_induction` shows these generate
-  `EvenClifford m`.
+* *Analytic adjoint and Parseval positivity*: transporting {name}`CliffordAlgebra.complexConj` ∘
+  {name}`CliffordAlgebra.reverse` from the standard positive-definite real form on $`\mathbb{R}^m`
+  along {name}`QuadraticForm.baseChangeWeightedSumSquares` shows that
+  $`s_m(a^\dagger \cdot a) = \sum_S |a_S|^2 \ge 0` for $`s_m` =
+  {forward_lean (ns := TauCeti.TemperleyLieb)}`CliffordAlgebra.scalarTrace (cliffordForm m)`,
+  vanishing only at $`a = 0`.
+* *Surjectivity*: adjacent Majorana products are recovered by
+  $`c_j \cdot c_{j + 1} = (-I) \cdot ((\sqrt{2} : \mathbb{C}) \cdot F_m(e(j)) - 1)`, general pairs
+  $`c_j \cdot c_k` with $`j < k` follow by telescoping multiplication, and
+  {name}`CliffordAlgebra.even_induction` shows these generate
+  {forward_lean (ns := TauCeti.TemperleyLieb)}`EvenClifford m`.
 
 Tower coordinate inclusions, the Markov trace identity, positivity of the Markov Hermitian form at
-`δ = √2`, and the identification of the trace-radical Jones quotient with `EvenClifford m` are
-established in `TauCeti.Algebra.TemperleyLieb.EvenClifford.Quotient`.
+$`\delta = \sqrt{2}`, and the identification of the trace-radical Jones quotient with
+{forward_lean (ns := TauCeti.TemperleyLieb)}`EvenClifford m` are established in
+{module -checked}`TauCeti.Algebra.TemperleyLieb.EvenClifford.Quotient`.
 
 ## Main definitions
 
-* `TauCeti.TemperleyLieb.cliffordForm`: the standard sum-of-squares quadratic form on `Fin m → ℂ`.
-* `TauCeti.TemperleyLieb.EvenClifford`: the even Clifford subalgebra
-  `CliffordAlgebra.even (cliffordForm m)`.
-* `TauCeti.TemperleyLieb.majorana`: the Majorana generators `c_j = ι (Pi.single j 1)`.
-* `TauCeti.TemperleyLieb.cliffordAdjoint` and `TauCeti.TemperleyLieb.evenCliffordAdjoint`: the
-  conjugate-linear reversal `a ↦ a†` fixing each `majorana m j`, and its restriction to
-  `EvenClifford m`.
-* `TauCeti.TemperleyLieb.cliffordProjection`: the self-adjoint idempotents
-  `p_j = 2⁻¹ • (1 + I • (c_j * c_{j + 1}))`.
-* `TauCeti.TemperleyLieb.evenCliffordHom`: the comparison map
-  `TemperleyLieb ℂ (√2 : ℂ) m →ₐ[ℂ] EvenClifford m`.
+* {forward}`TauCeti.TemperleyLieb.cliffordForm`: the standard sum-of-squares quadratic form on
+  {forward_lean}`Fin m → ℂ`.
+* {forward}`TauCeti.TemperleyLieb.EvenClifford`: the even Clifford subalgebra
+  {forward_lean (ns := TauCeti.TemperleyLieb)}`CliffordAlgebra.even (cliffordForm m)`.
+* {forward}`TauCeti.TemperleyLieb.majorana`: the Majorana generators $`c_j` =
+  {forward_lean (ns := TauCeti.TemperleyLieb)}`CliffordAlgebra.ι (cliffordForm m) (Pi.single j (1 : ℂ))`.
+* {forward}`TauCeti.TemperleyLieb.cliffordAdjoint` and
+  {forward}`TauCeti.TemperleyLieb.evenCliffordAdjoint`: the conjugate-linear reversal
+  $`a \mapsto a^\dagger` fixing each {forward_lean (ns := TauCeti.TemperleyLieb)}`majorana m j`, and
+  its restriction to {forward_lean (ns := TauCeti.TemperleyLieb)}`EvenClifford m`.
+* {forward}`TauCeti.TemperleyLieb.cliffordProjection`: the self-adjoint idempotents
+  $`p_j = 2^{-1} \cdot (1 + I \cdot (c_j \cdot c_{j + 1}))`.
+* {forward}`TauCeti.TemperleyLieb.evenCliffordHom`: the comparison map
+  {forward_lean (ns := TauCeti.TemperleyLieb)}`TemperleyLieb ℂ (√2 : ℂ) m →ₐ[ℂ] EvenClifford m`.
 
 ## Main results
 
-* `TauCeti.TemperleyLieb.finrank_evenClifford`: `finrank ℂ (EvenClifford m) = 2 ^ (m - 1)`.
-* `TauCeti.TemperleyLieb.cliffordAdjoint_unique`: uniqueness of the conjugate-linear,
+* {forward}`TauCeti.TemperleyLieb.finrank_evenClifford`:
+  {forward_lean (ns := TauCeti.TemperleyLieb)}`Module.finrank ℂ (EvenClifford m) = 2 ^ (m - 1)`.
+* {forward}`TauCeti.TemperleyLieb.cliffordAdjoint_unique`: uniqueness of the conjugate-linear,
   product-reversing unital map fixing every Majorana generator.
-* `TauCeti.TemperleyLieb.scalarTrace_cliffordAdjoint_mul`,
-  `TauCeti.TemperleyLieb.scalarTrace_cliffordAdjoint_mul_self`,
-  `TauCeti.TemperleyLieb.scalarTrace_cliffordAdjoint_mul_self_nonneg`, and
-  `TauCeti.TemperleyLieb.scalarTrace_cliffordAdjoint_mul_self_eq_zero_iff`: sesquilinear and
-  quadratic Parseval formulas, positivity, and faithfulness of
-  `CliffordAlgebra.scalarTrace (cliffordForm m) (cliffordAdjoint m a * a)`.
-* `TauCeti.TemperleyLieb.evenCliffordHom_surjective` and
-  `TauCeti.TemperleyLieb.evenCliffordHom_star`: surjectivity and star compatibility of
-  `evenCliffordHom`.
+* {forward}`TauCeti.TemperleyLieb.scalarTrace_cliffordAdjoint_mul`,
+  {forward}`TauCeti.TemperleyLieb.scalarTrace_cliffordAdjoint_mul_self`,
+  {forward}`TauCeti.TemperleyLieb.scalarTrace_cliffordAdjoint_mul_self_nonneg`, and
+  {forward}`TauCeti.TemperleyLieb.scalarTrace_cliffordAdjoint_mul_self_eq_zero_iff`: sesquilinear
+  and quadratic Parseval formulas, positivity, and faithfulness of
+  {forward_lean (ns := TauCeti.TemperleyLieb)}`CliffordAlgebra.scalarTrace (cliffordForm m) (cliffordAdjoint m a * a)`.
+* {forward}`TauCeti.TemperleyLieb.evenCliffordHom_surjective` and
+  {forward}`TauCeti.TemperleyLieb.evenCliffordHom_star`: surjectivity and star compatibility of
+  {forward (full := TauCeti.TemperleyLieb.evenCliffordHom)}`evenCliffordHom`.
 
 ## Implementation notes
 
-Mathlib already equips `CliffordAlgebra Q` with a `StarRing` instance representing complex-linear
-Clifford conjugation `star = reverse ∘ involute`. Following `CliffordAlgebra.conjStar` in
-`TauCeti.LinearAlgebra.CliffordAlgebra.Complexification`, the conjugate-linear analytic adjoint
-fixing the Majorana generators is therefore exposed as the conjugate-linear map `cliffordAdjoint m`
-rather than a competing `Star` instance. The scalar-part functional is
-`CliffordAlgebra.scalarTrace` directly; its agreement with the empty-subset coordinate in the
-ordered-product Majorana basis is `CliffordAlgebra.basis_repr_empty`.
+Mathlib already equips {name}`CliffordAlgebra` of a quadratic form $`Q` with a {name}`StarRing`
+instance representing complex-linear Clifford conjugation {name}`star` =
+{name}`CliffordAlgebra.reverse` ∘ {name}`CliffordAlgebra.involute`. Following
+{name}`CliffordAlgebra.conjStar` in
+{module}`TauCeti.LinearAlgebra.CliffordAlgebra.Complexification`, the conjugate-linear analytic
+adjoint fixing the Majorana generators is therefore exposed as the conjugate-linear map
+{forward_lean (ns := TauCeti.TemperleyLieb)}`cliffordAdjoint m` rather than a competing {name}`Star`
+instance. The scalar-part functional is {name}`CliffordAlgebra.scalarTrace` directly; its agreement
+with the empty-subset coordinate in the ordered-product Majorana basis is
+{name}`CliffordAlgebra.basis_repr_empty`.
 
 ## References
 
-* V. F. R. Jones, *Index for subfactors*, Invent. Math. 72 (1983), 1–25.
-* V. F. R. Jones, *A polynomial invariant for knots via von Neumann algebras*, Bull. Amer. Math.
+* V. F. R. Jones, _Index for subfactors_, Invent. Math. 72 (1983), 1–25.
+* V. F. R. Jones, _A polynomial invariant for knots via von Neumann algebras_, Bull. Amer. Math.
   Soc. 12 (1985), 103–111.
-* F. M. Goodman, P. de la Harpe and V. F. R. Jones, *Coxeter graphs and towers of algebras*,
+* F. M. Goodman, P. de la Harpe and V. F. R. Jones, _Coxeter graphs and towers of algebras_,
   MSRI Publications 14, Springer, 1989.
-* K. Iohara, G. I. Lehrer and R. B. Zhang, *The Jones quotients of the Temperley–Lieb algebras*,
+* K. Iohara, G. I. Lehrer and R. B. Zhang, _The Jones quotients of the Temperley–Lieb algebras_,
   arXiv:1702.08128, §5.3, Theorem 5.4 and §5.4, Proposition 5.5.
 * K. Iohara, G. I. Lehrer and R. B. Zhang, *Temperley–Lieb at roots of unity, a fusion category and
   the Jones quotient*, Math. Res. Lett. 26 (2019), no. 1, 121–158.
-* D. Penneys, *Unitary Quantum Symmetries Lite*, Chapter 4.
+* D. Penneys, _Unitary Quantum Symmetries Lite_, Chapter 4.
 -/
 
 public section
@@ -120,106 +140,111 @@ namespace TauCeti.TemperleyLieb
 
 /-! ### The quadratic form, even Clifford carrier, and Majorana generators -/
 
-/-- The standard sum-of-squares quadratic form `v ↦ ∑ i, v i * v i` on `Fin m → ℂ`. -/
+/-- The standard sum-of-squares quadratic form {lean}`fun v : Fin m → ℂ => ∑ i, v i * v i` on
+{lean}`Fin m → ℂ`. -/
 noncomputable def cliffordForm (m : ℕ) : QuadraticForm ℂ (Fin m → ℂ) :=
   QuadraticMap.weightedSumSquares ℂ (1 : Fin m → ℂ)
 
-/-- Unfolding `cliffordForm` as `QuadraticMap.weightedSumSquares`. -/
+/-- Unfolding {name}`cliffordForm` as {name}`QuadraticMap.weightedSumSquares`. -/
 theorem cliffordForm_eq_weightedSumSquares (m : ℕ) :
     cliffordForm m = QuadraticMap.weightedSumSquares ℂ (1 : Fin m → ℂ) :=
   (rfl)
 
-/-- Coordinate formula for `cliffordForm m`. -/
+/-- Coordinate formula for {lean}`cliffordForm m`. -/
 theorem cliffordForm_apply (m : ℕ) (v : Fin m → ℂ) :
     cliffordForm m v = ∑ i, v i * v i := by
   simp [cliffordForm_eq_weightedSumSquares, QuadraticMap.weightedSumSquares_apply]
 
-/-- The symmetric bilinear form associated to `cliffordForm m` is the standard dot product. -/
+/-- The symmetric bilinear form associated to {lean}`cliffordForm m` is the standard dot product. -/
 @[simp]
 theorem associated_cliffordForm (m : ℕ) (v w : Fin m → ℂ) :
     QuadraticMap.associated (cliffordForm m) v w = ∑ i, v i * w i := by
   simp [cliffordForm_eq_weightedSumSquares]
 
-/-- Evaluating `cliffordForm m` on a single-coordinate vector squares the coordinate. -/
+/-- Evaluating {lean}`cliffordForm m` on a single-coordinate vector squares the coordinate. -/
 @[simp]
 theorem cliffordForm_single (m : ℕ) (j : Fin m) (z : ℂ) :
     cliffordForm m (Pi.single j z) = z * z := by
   rw [cliffordForm_eq_weightedSumSquares, QuadraticMap.weightedSumSquares_apply_single]
   simp
 
-/-- Distinct standard coordinate vectors are orthogonal for `cliffordForm m`. -/
+/-- Distinct standard coordinate vectors are orthogonal for {lean}`cliffordForm m`. -/
 theorem isOrtho_cliffordForm_single {m : ℕ} {j k : Fin m} (hjk : j ≠ k) (z w : ℂ) :
     (cliffordForm m).IsOrtho (Pi.single j z) (Pi.single k w) :=
   QuadraticMap.isOrtho_weightedSumSquares_single (1 : Fin m → ℂ) hjk z w
 
-/-- The standard basis `Pi.basisFun ℂ (Fin m)` is orthogonal for `cliffordForm m`. -/
+/-- The standard basis {lean}`Pi.basisFun ℂ (Fin m)` is orthogonal for {lean}`cliffordForm m`. -/
 theorem isOrthoᵢ_associated_cliffordForm (m : ℕ) :
     (QuadraticMap.associated (cliffordForm m)).IsOrthoᵢ (Pi.basisFun ℂ (Fin m)) :=
   QuadraticMap.isOrthoᵢ_associated_weightedSumSquares (1 : Fin m → ℂ)
 
-/-- The standard sum-of-squares form `cliffordForm m` is nondegenerate for every `m`. -/
+/-- The standard sum-of-squares form {lean}`cliffordForm m` is nondegenerate for every {lean}`m`. -/
 theorem nondegenerate_cliffordForm (m : ℕ) : (cliffordForm m).Nondegenerate := by
   rw [cliffordForm_eq_weightedSumSquares]
   exact QuadraticMap.nondegenerate_weightedSumSquares_iff.mpr fun _ ↦ isRegular_one
 
-/-- The **even complex Clifford algebra** `Cl_m⁰` of `cliffordForm m`. -/
+/-- The *even complex Clifford algebra* $`\operatorname{Cl}_m^0` of {lean}`cliffordForm m`. -/
 noncomputable abbrev EvenClifford (m : ℕ) : Subalgebra ℂ (CliffordAlgebra (cliffordForm m)) :=
   CliffordAlgebra.even (cliffordForm m)
 
-/-- The full Clifford algebra of `cliffordForm m` has complex dimension `2 ^ m`. -/
+/-- The full Clifford algebra of {lean}`cliffordForm m` has complex dimension $`2^m`. -/
 @[simp]
 theorem finrank_cliffordAlgebra_cliffordForm (m : ℕ) :
     Module.finrank ℂ (CliffordAlgebra (cliffordForm m)) = 2 ^ m := by
   rw [CliffordAlgebra.finrank_eq_two_pow, Module.finrank_fin_fun]
 
-/-- The complex dimension of `EvenClifford m` is `2 ^ (m - 1)` for every `m : ℕ`
-(including `m = 0` and `m = 1`, where `2 ^ (m - 1) = 1`). -/
+/-- The complex dimension of {lean}`EvenClifford m` is $`2^{m - 1}` for every $`m : \mathbb{N}`
+(including $`m = 0` and $`m = 1`, where $`2^{m - 1} = 1`). -/
 @[simp]
 theorem finrank_evenClifford (m : ℕ) :
     Module.finrank ℂ (EvenClifford m) = 2 ^ (m - 1) := by
   rw [EvenClifford, CliffordAlgebra.finrank_even, Module.finrank_fin_fun]
 
-/-- The `j`-th **Majorana generator** `c_j = ι (Pi.single j 1)` of
-`CliffordAlgebra (cliffordForm m)`. -/
+/-- The {lean}`j`-th *Majorana generator* $`c_j` =
+{forward_lean (ns := TauCeti.TemperleyLieb)}`CliffordAlgebra.ι (cliffordForm m) (Pi.single j (1 : ℂ))`
+of {lean}`CliffordAlgebra (cliffordForm m)`. -/
 noncomputable def majorana (m : ℕ) (j : Fin m) : CliffordAlgebra (cliffordForm m) :=
   CliffordAlgebra.ι (cliffordForm m) (Pi.single j 1)
 
-/-- Unfolding `majorana` as the Clifford embedding of the `j`-th standard basis vector. -/
+/-- Unfolding {name}`majorana` as the Clifford embedding of the {lean}`j`-th standard basis vector.
+-/
 theorem majorana_def (m : ℕ) (j : Fin m) :
     majorana m j = CliffordAlgebra.ι (cliffordForm m) (Pi.single j 1) :=
   (rfl)
 
-/-- The Majorana generator `c_j` is the Clifford embedding of the `j`-th vector of the standard
-basis `Pi.basisFun ℂ (Fin m)`. -/
+/-- The Majorana generator $`c_j` is the Clifford embedding of the {lean}`j`-th vector of the
+standard basis {lean}`Pi.basisFun ℂ (Fin m)`. -/
 theorem majorana_eq_ι_basisFun (m : ℕ) (j : Fin m) :
     majorana m j = CliffordAlgebra.ι (cliffordForm m) (Pi.basisFun ℂ (Fin m) j) := by
   rw [Pi.basisFun_apply, majorana_def]
 
-/-- Coordinate expansion of `CliffordAlgebra.ι (cliffordForm m) v` in the Majorana generators. -/
+/-- Coordinate expansion of {lean}`CliffordAlgebra.ι (cliffordForm m) v` in the Majorana generators.
+-/
 theorem ι_cliffordForm_eq_sum_majorana (m : ℕ) (v : Fin m → ℂ) :
     CliffordAlgebra.ι (cliffordForm m) v = ∑ j : Fin m, v j • majorana m j := by
   conv_lhs => rw [pi_eq_sum_univ' v]
   simp [map_sum, majorana_def]
 
-/-- Each Majorana generator squares to `1` under multiplication. -/
+/-- Each Majorana generator squares to $`1` under multiplication. -/
 @[simp]
 theorem majorana_mul_self (m : ℕ) (j : Fin m) :
     majorana m j * majorana m j = 1 := by
   rw [majorana_def, CliffordAlgebra.ι_sq_scalar, cliffordForm_single, mul_one, map_one]
 
-/-- Power form of `majorana_mul_self`: `(c_j)² = 1`. -/
+/-- Power form of {name}`majorana_mul_self`: $`(c_j)^2 = 1`. -/
 @[simp]
 theorem majorana_sq (m : ℕ) (j : Fin m) :
     majorana m j ^ 2 = 1 := by
   rw [sq, majorana_mul_self]
 
-/-- Distinct Majorana generators anticommute: `c_j * c_k + c_k * c_j = 0`. -/
+/-- Distinct Majorana generators anticommute: $`c_j \cdot c_k + c_k \cdot c_j = 0`. -/
 theorem majorana_mul_majorana_add_swap_of_ne {m : ℕ} {j k : Fin m} (hjk : j ≠ k) :
     majorana m j * majorana m k + majorana m k * majorana m j = 0 := by
   rw [majorana_def, majorana_def, CliffordAlgebra.ι_mul_ι_add_swap,
     (isOrtho_cliffordForm_single hjk 1 1).polar_eq_zero, map_zero]
 
-/-- The anticommutator of two Majorana generators: `c_j * c_k + c_k * c_j = 2 δ_jk`. -/
+/-- The anticommutator of two Majorana generators: $`c_j \cdot c_k + c_k \cdot c_j = 2 \delta_{jk}`.
+-/
 theorem majorana_mul_majorana_add_swap (m : ℕ) (j k : Fin m) :
     majorana m j * majorana m k + majorana m k * majorana m j = if j = k then 2 else 0 := by
   by_cases h : j = k
@@ -227,25 +252,26 @@ theorem majorana_mul_majorana_add_swap (m : ℕ) (j k : Fin m) :
     simp [one_add_one_eq_two]
   · simp [h, majorana_mul_majorana_add_swap_of_ne h]
 
-/-- Distinct Majorana generators anticommute: `c_j * c_k = -(c_k * c_j)`. -/
+/-- Distinct Majorana generators anticommute: $`c_j \cdot c_k = -(c_k \cdot c_j)`. -/
 theorem majorana_mul_majorana_comm_of_ne {m : ℕ} {j k : Fin m} (hjk : j ≠ k) :
     majorana m j * majorana m k = -(majorana m k * majorana m j) :=
   eq_neg_of_add_eq_zero_left (majorana_mul_majorana_add_swap_of_ne hjk)
 
-/-- For distinct indices `a ≠ b`, the Majorana product `c_a * c_b` squares to `-1`. -/
+/-- For distinct indices $`a \ne b`, the Majorana product $`c_a \cdot c_b` squares to $`-1`. -/
 theorem majorana_mul_majorana_mul_self_of_ne {m : ℕ} {a b : Fin m} (hab : a ≠ b) :
     (majorana m a * majorana m b) * (majorana m a * majorana m b) = -1 := by
   simpa [majorana_def] using
     CliffordAlgebra.ι_mul_ι_mul_self_of_isOrtho (isOrtho_cliffordForm_single hab 1 1)
 
-/-- For distinct indices `a ≠ b`, the scaled Majorana product `I • (c_a * c_b)` squares to `1`. -/
+/-- For distinct indices $`a \ne b`, the scaled Majorana product $`I \cdot (c_a \cdot c_b)` squares
+to $`1`. -/
 theorem I_smul_majorana_mul_majorana_mul_self_of_ne {m : ℕ} {a b : Fin m} (hab : a ≠ b) :
     (Complex.I • (majorana m a * majorana m b)) *
       (Complex.I • (majorana m a * majorana m b)) = 1 := by
   rw [smul_mul_smul_comm, majorana_mul_majorana_mul_self_of_ne hab, Complex.I_mul_I,
     neg_one_smul, neg_neg]
 
-/-- A Majorana generator distinct from `c` and `d` commutes with `c_c * c_d`. -/
+/-- A Majorana generator distinct from {lean}`c` and {lean}`d` commutes with $`c_c \cdot c_d`. -/
 theorem commute_majorana_majorana_mul_majorana_of_ne {m : ℕ} {a c d : Fin m}
     (hac : a ≠ c) (had : a ≠ d) :
     Commute (majorana m a) (majorana m c * majorana m d) :=
@@ -265,7 +291,7 @@ theorem majorana_mem_evenOdd_one (m : ℕ) (j : Fin m) :
     majorana m j ∈ CliffordAlgebra.evenOdd (cliffordForm m) 1 :=
   CliffordAlgebra.ι_mem_evenOdd_one _ _
 
-/-- Any product of two Majorana generators lies in `EvenClifford m`. -/
+/-- Any product of two Majorana generators lies in {lean}`EvenClifford m`. -/
 theorem majorana_mul_majorana_mem_even (m : ℕ) (j k : Fin m) :
     majorana m j * majorana m k ∈ EvenClifford m := by
   simpa [majorana_def, ← CliffordAlgebra.even_toSubmodule] using
@@ -283,19 +309,19 @@ theorem reverse_majorana (m : ℕ) (j : Fin m) :
     CliffordAlgebra.reverse (majorana m j) = majorana m j := by
   simp [majorana_def]
 
-/-- Complex-linear Clifford conjugation `star` negates each Majorana generator. -/
+/-- Complex-linear Clifford conjugation {name}`star` negates each Majorana generator. -/
 @[simp]
 theorem star_majorana (m : ℕ) (j : Fin m) :
     star (majorana m j) = -majorana m j := by
   simp [majorana_def]
 
-/-- Every Majorana generator has scalar part `0`. -/
+/-- Every Majorana generator has scalar part $`0`. -/
 @[simp]
 theorem scalarTrace_majorana (m : ℕ) (j : Fin m) :
     CliffordAlgebra.scalarTrace (cliffordForm m) (majorana m j) = 0 := by
   simp [majorana_def]
 
-/-- The scalar part of `c_j * c_k` is the Kronecker delta `if j = k then 1 else 0`. -/
+/-- The scalar part of $`c_j \cdot c_k` is the Kronecker delta {lean}`if j = k then 1 else 0`. -/
 @[simp]
 theorem scalarTrace_majorana_mul_majorana (m : ℕ) (j k : Fin m) :
     CliffordAlgebra.scalarTrace (cliffordForm m) (majorana m j * majorana m k) =
@@ -306,21 +332,23 @@ theorem scalarTrace_majorana_mul_majorana (m : ℕ) (j k : Fin m) :
   · simp [majorana_def, hjk,
       QuadraticMap.associated_isOrtho.mpr (isOrtho_cliffordForm_single hjk 1 1)]
 
-/-- In the standard coordinate basis, the ordered-product Clifford basis element indexed by `s` is
-the ordered product of the corresponding Majorana generators. -/
+/-- In the standard coordinate basis, the ordered-product Clifford basis element indexed by
+{lean}`s` is the ordered product of the corresponding Majorana generators. -/
 theorem basis_cliffordForm_eq_prod_majorana (m : ℕ) (s : Finset (Fin m)) :
     CliffordAlgebra.basis (cliffordForm m) (Pi.basisFun ℂ (Fin m)) s =
       ((s.sort (· ≤ ·)).map (majorana m)).prod := by
   rw [CliffordAlgebra.basis_eq_prod_map_sort (isOrthoᵢ_associated_cliffordForm m)]
   simp only [List.map_map, Function.comp_def, Pi.basisFun_apply, ← majorana_def]
 
-/-- The standard basis vectors square to `1` for `cliffordForm m`, in the form the signed-monomial
-API of `CliffordAlgebra.monomialGroup` takes. -/
+/-- The standard basis vectors square to $`1` for {lean}`cliffordForm m`, in the form the
+signed-monomial API of
+{name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.MonomialGroup.Basic")}`CliffordAlgebra.monomialGroup`
+takes. -/
 theorem cliffordForm_basisFun_eq_one_or (m : ℕ) (i : Fin m) :
     cliffordForm m (Pi.basisFun ℂ (Fin m) i) = 1 ∨ cliffordForm m (Pi.basisFun ℂ (Fin m) i) = -1 :=
   Or.inl (by simp)
 
-/-- Distinct Majorana generators are not equal up to sign: `c_i = ± c_j` forces `i = j`. -/
+/-- Distinct Majorana generators are not equal up to sign: $`c_i = \pm c_j` forces $`i = j`. -/
 theorem eq_of_majorana_eq_zsmul {m : ℕ} {i j : Fin m} {ε : ℤˣ}
     (h : majorana m i = (ε : ℤ) • majorana m j) : i = j := by
   by_contra hij
@@ -330,15 +358,16 @@ theorem eq_of_majorana_eq_zsmul {m : ℕ} {i j : Fin m} {ε : ℤˣ}
   rcases Int.units_eq_one_or ε with rfl | rfl <;> simp at this
 
 /-- Commuting with every Majorana generator up to a twist extends to every Clifford vector:
-`x c_k = c_k y` for all `k` gives `x ι(v) = ι(v) y` for all `v`. -/
+$`x c_k = c_k y` for all $`k` gives $`x \iota(v) = \iota(v) y` for all {lean}`v`. -/
 theorem mul_ι_eq_ι_mul_of_forall_majorana {m : ℕ} {x y : CliffordAlgebra (cliffordForm m)}
     (h : ∀ k, x * majorana m k = majorana m k * y) (v : Fin m → ℂ) :
     x * CliffordAlgebra.ι (cliffordForm m) v = CliffordAlgebra.ι (cliffordForm m) v * y := by
   simp only [ι_cliffordForm_eq_sum_majorana, Finset.mul_sum, Finset.sum_mul, mul_smul_comm,
     smul_mul_assoc, h]
 
-/-- The sign with which the ordered Majorana monomial `e_s` crosses `c_k`:
-`e_s c_k = (-1) ^ #s ε_s(k) c_k e_s`, where `ε_s(k)` is `-1` for `k ∈ s` and `1` otherwise. -/
+/-- The sign with which the ordered Majorana monomial $`e_s` crosses $`c_k`:
+$`e_s c_k = (-1)^{\#s} \varepsilon_s(k) c_k e_s`, where $`\varepsilon_s(k)` is $`-1` for $`k \in s`
+and $`1` otherwise. -/
 theorem basis_mul_majorana {m : ℕ} (s : Finset (Fin m)) (k : Fin m) :
     CliffordAlgebra.basis (cliffordForm m) (Pi.basisFun ℂ (Fin m)) s * majorana m k =
       ((-1 : ℂ) ^ s.card * if k ∈ s then -1 else 1) •
@@ -350,8 +379,9 @@ theorem basis_mul_majorana {m : ℕ} (s : Finset (Fin m)) (k : Fin m) :
     simp [hn, pow_succ]
   · rw [majorana_eq_ι_basisFun, CliffordAlgebra.basis_mul_ι_of_notMem hb hks, mul_one]
 
-/-- A submonoid containing every adjacent Majorana product `c_j c_{j + 1}` contains every ordered
-product `c_a c_b` with `a < b`, by telescoping `c_a c_b = (c_a c_{a + 1}) ⋯ (c_{b - 1} c_b)`. -/
+/-- A submonoid containing every adjacent Majorana product $`c_j c_{j + 1}` contains every ordered
+product $`c_a c_b` with $`a < b`, by telescoping
+$`c_a c_b = (c_a c_{a + 1}) \cdots (c_{b - 1} c_b)`. -/
 theorem majorana_mul_majorana_mem_of_lt {m : ℕ} {S : Submonoid (CliffordAlgebra (cliffordForm m))}
     (hS : ∀ j k : Fin m, (k : ℕ) = j + 1 → majorana m j * majorana m k ∈ S) {a b : Fin m}
     (hab : a < b) : majorana m a * majorana m b ∈ S := by
@@ -369,7 +399,7 @@ theorem majorana_mul_majorana_mem_of_lt {m : ℕ} {S : Submonoid (CliffordAlgebr
 /-! ### The analytic adjoint and positivity of the Clifford scalar trace -/
 
 /-- Canonical quadratic isometry identifying the complexification of the standard real form on
-`ℝ^m` with `cliffordForm m` on `ℂ^m`. -/
+$`\mathbb{R}^m` with {lean}`cliffordForm m` on $`\mathbb{C}^m`. -/
 private noncomputable def realCliffordBaseChangeIsometry (m : ℕ) :
     (QuadraticForm.baseChange ℂ (QuadraticMap.weightedSumSquares ℝ (1 : Fin m → ℝ))).IsometryEquiv
       (cliffordForm m) :=
@@ -409,10 +439,11 @@ private theorem realCliffordEquiv_symm_majorana (m : ℕ) (j : Fin m) :
         (1 ⊗ₜ[ℝ] Pi.single j (1 : ℝ)) :=
   (realCliffordEquiv m).injective <| by simp [realCliffordEquiv_ι_single]
 
-/-- The **analytic adjoint** `a ↦ a†` on `CliffordAlgebra (cliffordForm m)`: the conjugate-linear,
-product-reversing involution fixing each Majorana generator `majorana m j`. Under the canonical
-isometry with the complexification of `ℝ^m`, it is the positive-form adjoint
-`x ↦ complexConj (reverse x)`. -/
+/-- The *analytic adjoint* $`a \mapsto a^\dagger` on {lean}`CliffordAlgebra (cliffordForm m)`: the
+conjugate-linear, product-reversing involution fixing each Majorana generator
+{forward_lean}`majorana m j`. Under the canonical isometry with the complexification of
+$`\mathbb{R}^m`, it is the positive-form adjoint
+$`x \mapsto \operatorname{complexConj}(\operatorname{reverse}(x))`. -/
 noncomputable def cliffordAdjoint (m : ℕ) :
     CliffordAlgebra (cliffordForm m) →ₗ⋆[ℂ] CliffordAlgebra (cliffordForm m) where
   toFun a := realCliffordEquiv m
@@ -421,37 +452,37 @@ noncomputable def cliffordAdjoint (m : ℕ) :
   map_add' a b := by simp
   map_smul' z a := by simp
 
-/-- `cliffordAdjoint` fixes `1`. -/
+/-- {name}`cliffordAdjoint` fixes $`1`. -/
 @[simp]
 theorem cliffordAdjoint_one (m : ℕ) : cliffordAdjoint m 1 = 1 := by
   simp [cliffordAdjoint]
 
-/-- `cliffordAdjoint` acts on scalars by complex conjugation. -/
+/-- {name}`cliffordAdjoint` acts on scalars by complex conjugation. -/
 @[simp]
 theorem cliffordAdjoint_algebraMap (m : ℕ) (z : ℂ) :
     cliffordAdjoint m (algebraMap ℂ (CliffordAlgebra (cliffordForm m)) z) =
       algebraMap ℂ (CliffordAlgebra (cliffordForm m)) (conj z) := by
   simp [cliffordAdjoint]
 
-/-- `cliffordAdjoint` reverses products. -/
+/-- {name}`cliffordAdjoint` reverses products. -/
 @[simp]
 theorem cliffordAdjoint_mul (m : ℕ) (a b : CliffordAlgebra (cliffordForm m)) :
     cliffordAdjoint m (a * b) = cliffordAdjoint m b * cliffordAdjoint m a := by
   simp [cliffordAdjoint]
 
-/-- `cliffordAdjoint` is involutive. -/
+/-- {name}`cliffordAdjoint` is involutive. -/
 @[simp]
 theorem cliffordAdjoint_cliffordAdjoint (m : ℕ) (a : CliffordAlgebra (cliffordForm m)) :
     cliffordAdjoint m (cliffordAdjoint m a) = a := by
   simp [cliffordAdjoint, ← CliffordAlgebra.complexConj_reverse]
 
-/-- `cliffordAdjoint` fixes every Majorana generator. -/
+/-- {name}`cliffordAdjoint` fixes every Majorana generator. -/
 @[simp]
 theorem cliffordAdjoint_majorana (m : ℕ) (j : Fin m) :
     cliffordAdjoint m (majorana m j) = majorana m j := by
   simp [cliffordAdjoint, realCliffordEquiv_symm_majorana, realCliffordEquiv_ι_single]
 
-/-- `cliffordAdjoint` acts on vectors by coordinatewise complex conjugation. -/
+/-- {name}`cliffordAdjoint` acts on vectors by coordinatewise complex conjugation. -/
 @[simp]
 theorem cliffordAdjoint_ι (m : ℕ) (v : Fin m → ℂ) :
     cliffordAdjoint m (CliffordAlgebra.ι (cliffordForm m) v) =
@@ -460,7 +491,7 @@ theorem cliffordAdjoint_ι (m : ℕ) (v : Fin m → ℂ) :
   simp [Pi.star_apply]
 
 /-- The analytic adjoint is the unique conjugate-linear, product-reversing unital map on
-`CliffordAlgebra (cliffordForm m)` fixing every Majorana generator. -/
+{lean}`CliffordAlgebra (cliffordForm m)` fixing every Majorana generator. -/
 theorem cliffordAdjoint_unique {m : ℕ}
     {f : CliffordAlgebra (cliffordForm m) →ₗ⋆[ℂ] CliffordAlgebra (cliffordForm m)}
     (hone : f 1 = 1) (hmul : ∀ a b, f (a * b) = f b * f a)
@@ -477,14 +508,15 @@ theorem cliffordAdjoint_unique {m : ℕ}
   | mul a b ha hb => rw [hmul, cliffordAdjoint_mul, ha, hb]
   | add a b ha hb => rw [map_add, map_add, ha, hb]
 
-/-- `cliffordAdjoint` commutes with the Clifford grade involution. -/
+/-- {name}`cliffordAdjoint` commutes with the Clifford grade involution. -/
 @[simp]
 theorem cliffordAdjoint_involute (m : ℕ) (a : CliffordAlgebra (cliffordForm m)) :
     cliffordAdjoint m (CliffordAlgebra.involute a) =
       CliffordAlgebra.involute (cliffordAdjoint m a) := by
   simp [cliffordAdjoint, realCliffordEquiv, CliffordAlgebra.reverse_involute]
 
-/-- The even Clifford subalgebra `EvenClifford m` is stable under `cliffordAdjoint m`. -/
+/-- The even Clifford subalgebra {lean}`EvenClifford m` is stable under {lean}`cliffordAdjoint m`.
+-/
 theorem cliffordAdjoint_mem_even (m : ℕ) {a : CliffordAlgebra (cliffordForm m)}
     (ha : a ∈ EvenClifford m) :
     cliffordAdjoint m a ∈ EvenClifford m := by
@@ -495,52 +527,55 @@ theorem cliffordAdjoint_mem_even (m : ℕ) {a : CliffordAlgebra (cliffordForm m)
     rw [← cliffordAdjoint_involute, ha0]
   simpa [← CliffordAlgebra.even_toSubmodule] using CliffordAlgebra.involute_eq_self_iff.mp hadj
 
-/-- `cliffordAdjoint m a` lies in `EvenClifford m` if and only if `a` does. -/
+/-- {lean}`cliffordAdjoint m a` lies in {lean}`EvenClifford m` if and only if {lean}`a` does. -/
 @[simp]
 theorem cliffordAdjoint_mem_even_iff (m : ℕ) {a : CliffordAlgebra (cliffordForm m)} :
     cliffordAdjoint m a ∈ EvenClifford m ↔ a ∈ EvenClifford m :=
   ⟨fun h ↦ cliffordAdjoint_cliffordAdjoint m a ▸ cliffordAdjoint_mem_even m h,
     cliffordAdjoint_mem_even m⟩
 
-/-- Restriction of `cliffordAdjoint m` to the even Clifford subalgebra `EvenClifford m`. -/
+/-- Restriction of {lean}`cliffordAdjoint m` to the even Clifford subalgebra {lean}`EvenClifford m`.
+-/
 noncomputable def evenCliffordAdjoint (m : ℕ) :
     EvenClifford m →ₗ⋆[ℂ] EvenClifford m where
   toFun x := ⟨cliffordAdjoint m x, cliffordAdjoint_mem_even m x.property⟩
   map_add' x y := Subtype.ext (by simp)
   map_smul' z x := Subtype.ext (by simp)
 
-/-- Coercing `evenCliffordAdjoint m x` to the ambient Clifford algebra gives `cliffordAdjoint m x`.
+/-- Coercing {lean}`evenCliffordAdjoint m x` to the ambient Clifford algebra gives
+{lean}`cliffordAdjoint m x`.
 -/
 @[simp]
 theorem coe_evenCliffordAdjoint (m : ℕ) (x : EvenClifford m) :
     (evenCliffordAdjoint m x : CliffordAlgebra (cliffordForm m)) = cliffordAdjoint m x :=
   (rfl)
 
-/-- `evenCliffordAdjoint` fixes `1`. -/
+/-- {name}`evenCliffordAdjoint` fixes $`1`. -/
 @[simp]
 theorem evenCliffordAdjoint_one (m : ℕ) : evenCliffordAdjoint m 1 = 1 :=
   Subtype.ext (cliffordAdjoint_one m)
 
-/-- `evenCliffordAdjoint` acts on scalars by complex conjugation. -/
+/-- {name}`evenCliffordAdjoint` acts on scalars by complex conjugation. -/
 @[simp]
 theorem evenCliffordAdjoint_algebraMap (m : ℕ) (z : ℂ) :
     evenCliffordAdjoint m (algebraMap ℂ (EvenClifford m) z) =
       algebraMap ℂ (EvenClifford m) (conj z) :=
   Subtype.ext (cliffordAdjoint_algebraMap m z)
 
-/-- `evenCliffordAdjoint` reverses products. -/
+/-- {name}`evenCliffordAdjoint` reverses products. -/
 @[simp]
 theorem evenCliffordAdjoint_mul (m : ℕ) (x y : EvenClifford m) :
     evenCliffordAdjoint m (x * y) = evenCliffordAdjoint m y * evenCliffordAdjoint m x :=
   Subtype.ext (cliffordAdjoint_mul m x y)
 
-/-- `evenCliffordAdjoint` is involutive. -/
+/-- {name}`evenCliffordAdjoint` is involutive. -/
 @[simp]
 theorem evenCliffordAdjoint_evenCliffordAdjoint (m : ℕ) (x : EvenClifford m) :
     evenCliffordAdjoint m (evenCliffordAdjoint m x) = x :=
   Subtype.ext (cliffordAdjoint_cliffordAdjoint m x)
 
-/-- `CliffordAlgebra.scalarTrace` intertwines `cliffordAdjoint` with complex conjugation. -/
+/-- {name}`CliffordAlgebra.scalarTrace` intertwines {name}`cliffordAdjoint` with complex
+conjugation. -/
 @[simp]
 theorem scalarTrace_cliffordAdjoint (m : ℕ) (a : CliffordAlgebra (cliffordForm m)) :
     CliffordAlgebra.scalarTrace (cliffordForm m) (cliffordAdjoint m a) =
@@ -576,7 +611,7 @@ private theorem cliffordAdjoint_apply (m : ℕ) (a : CliffordAlgebra (cliffordFo
           (CliffordAlgebra.reverse ((realCliffordEquiv m).symm a))) :=
   rfl
 
-/-- Transports `cliffordAdjoint m a * b` to the complexification of the standard real form. -/
+/-- Transports {lean}`cliffordAdjoint m a * b` to the complexification of the standard real form. -/
 private theorem cliffordAdjoint_mul_eq_map (m : ℕ)
     (a b : CliffordAlgebra (cliffordForm m)) :
     cliffordAdjoint m a * b =
@@ -587,9 +622,10 @@ private theorem cliffordAdjoint_mul_eq_map (m : ℕ)
   rw [← CliffordAlgebra.equivOfIsometry_apply, ← realCliffordEquiv, map_mul,
     AlgEquiv.apply_symm_apply, ← cliffordAdjoint_apply]
 
-/-- **Sesquilinear Parseval identity for the Clifford scalar trace**: in the ordered-product
-Majorana basis, `scalarTrace (cliffordForm m) (cliffordAdjoint m a * b)` is
-`∑_s conj (a_s) * b_s`. -/
+/-- *Sesquilinear Parseval identity for the Clifford scalar trace*: in the ordered-product Majorana
+basis,
+$`\operatorname{scalarTrace}(\operatorname{cliffordForm}(m), \operatorname{cliffordAdjoint}(m, a) \cdot b)`
+is $`\sum_s \operatorname{conj}(a_s) \cdot b_s`. -/
 theorem scalarTrace_cliffordAdjoint_mul (m : ℕ)
     (a b : CliffordAlgebra (cliffordForm m)) :
     CliffordAlgebra.scalarTrace (cliffordForm m) (cliffordAdjoint m a * b) =
@@ -604,9 +640,9 @@ theorem scalarTrace_cliffordAdjoint_mul (m : ℕ)
   simp only [Pi.basisFun_apply, QuadraticMap.weightedSumSquares_apply_single]
   simp
 
-/-- **Parseval identity for the Clifford scalar trace**: in the ordered-product Majorana basis,
-`scalarTrace (cliffordForm m) (cliffordAdjoint m a * a)` is the sum of squared moduli of the
-coordinates of `a`. -/
+/-- *Parseval identity for the Clifford scalar trace*: in the ordered-product Majorana basis,
+$`\operatorname{scalarTrace}(\operatorname{cliffordForm}(m), \operatorname{cliffordAdjoint}(m, a) \cdot a)`
+is the sum of squared moduli of the coordinates of {lean}`a`. -/
 theorem scalarTrace_cliffordAdjoint_mul_self (m : ℕ) (a : CliffordAlgebra (cliffordForm m)) :
     CliffordAlgebra.scalarTrace (cliffordForm m) (cliffordAdjoint m a * a) =
       (((CliffordAlgebra.basis (cliffordForm m) (Pi.basisFun ℂ (Fin m))).repr a).sum
@@ -615,15 +651,16 @@ theorem scalarTrace_cliffordAdjoint_mul_self (m : ℕ) (a : CliffordAlgebra (cli
   simpa using (Finsupp.ofReal_sum_normSq_mul
     ((CliffordAlgebra.basis (cliffordForm m) (Pi.basisFun ℂ (Fin m))).repr a) 1).symm
 
-/-- **Positivity of the Clifford scalar trace** for `cliffordAdjoint m`. -/
+/-- *Positivity of the Clifford scalar trace* for {lean}`cliffordAdjoint m`. -/
 theorem scalarTrace_cliffordAdjoint_mul_self_nonneg (m : ℕ)
     (a : CliffordAlgebra (cliffordForm m)) :
     0 ≤ CliffordAlgebra.scalarTrace (cliffordForm m) (cliffordAdjoint m a * a) := by
   rw [scalarTrace_cliffordAdjoint_mul_self, Complex.zero_le_real]
   exact Finsupp.sum_nonneg fun _ _ ↦ Complex.normSq_nonneg _
 
-/-- **Faithfulness of the Clifford scalar trace** for `cliffordAdjoint m`:
-`scalarTrace (cliffordForm m) (cliffordAdjoint m a * a) = 0` if and only if `a = 0`. -/
+/-- *Faithfulness of the Clifford scalar trace* for {lean}`cliffordAdjoint m`:
+$`\operatorname{scalarTrace}(\operatorname{cliffordForm}(m), \operatorname{cliffordAdjoint}(m, a) \cdot a) = 0`
+if and only if $`a = 0`. -/
 @[simp]
 theorem scalarTrace_cliffordAdjoint_mul_self_eq_zero_iff (m : ℕ)
     {a : CliffordAlgebra (cliffordForm m)} :
@@ -634,30 +671,30 @@ theorem scalarTrace_cliffordAdjoint_mul_self_eq_zero_iff (m : ℕ)
     CliffordAlgebra.scalarTrace_complexConj_reverse_mul_self_eq_zero_iff hpos,
     map_eq_zero_iff _ (realCliffordEquiv m).symm.injective]
 
-/-! ### Clifford projections and the comparison homomorphism `evenCliffordHom` -/
+/-! ### Clifford projections and the comparison homomorphism {forward}`evenCliffordHom` -/
 
-/-- The `j`-th **Clifford projection** `p_j = 2⁻¹ • (1 + I • (c_j * c_{j + 1}))` in
-`CliffordAlgebra (cliffordForm m)` for `j : Fin (m - 1)`. -/
+/-- The {lean}`j`-th *Clifford projection* $`p_j = 2^{-1} \cdot (1 + I \cdot (c_j \cdot c_{j + 1}))`
+in {lean}`CliffordAlgebra (cliffordForm m)` for {lean}`j : Fin (m - 1)`. -/
 noncomputable def cliffordProjection (m : ℕ) (j : Fin (m - 1)) :
     CliffordAlgebra (cliffordForm m) :=
   (2 : ℂ)⁻¹ •
     (1 + Complex.I • (majorana m ⟨j.val, by omega⟩ * majorana m ⟨j.val + 1, by omega⟩))
 
-/-- Explicit Majorana formula for `cliffordProjection`. -/
+/-- Explicit Majorana formula for {name}`cliffordProjection`. -/
 theorem cliffordProjection_def (m : ℕ) (j : Fin (m - 1)) :
     cliffordProjection m j =
       (2 : ℂ)⁻¹ •
         (1 + Complex.I • (majorana m ⟨j.val, by omega⟩ * majorana m ⟨j.val + 1, by omega⟩)) :=
   (rfl)
 
-/-- Each Clifford projection lies in `EvenClifford m`. -/
+/-- Each Clifford projection lies in {lean}`EvenClifford m`. -/
 theorem cliffordProjection_mem_even (m : ℕ) (j : Fin (m - 1)) :
     cliffordProjection m j ∈ EvenClifford m := by
   rw [cliffordProjection_def]
   exact Subalgebra.smul_mem _
     (add_mem (one_mem _) (Subalgebra.smul_mem _ (majorana_mul_majorana_mem_even m _ _) _)) _
 
-/-- Every Clifford projection has scalar part `2⁻¹`. -/
+/-- Every Clifford projection has scalar part $`2^{-1}`. -/
 @[simp]
 theorem scalarTrace_cliffordProjection (m : ℕ) (j : Fin (m - 1)) :
     CliffordAlgebra.scalarTrace (cliffordForm m) (cliffordProjection m j) = (2 : ℂ)⁻¹ := by
@@ -684,7 +721,7 @@ private theorem smul_I_majorana_anticommute {m : ℕ} {a b c d : Fin m}
     simpa [← majorana_def, majorana_mul_majorana_comm_of_ne hac.symm] using h.symm
   rw [smul_mul_smul_comm, smul_mul_smul_comm, hanti, ← smul_add, neg_add_cancel, smul_zero]
 
-/-- Every Clifford projection is self-adjoint for `cliffordAdjoint m`. -/
+/-- Every Clifford projection is self-adjoint for {lean}`cliffordAdjoint m`. -/
 @[simp]
 theorem cliffordAdjoint_cliffordProjection (m : ℕ) (j : Fin (m - 1)) :
     cliffordAdjoint m (cliffordProjection m j) = cliffordProjection m j := by
@@ -705,7 +742,7 @@ theorem cliffordProjection_mul_self (m : ℕ) (j : Fin (m - 1)) :
   rw [smul_mul_smul_comm, TauCeti.one_add_mul_self_of_mul_self_eq_one hu, ← two_smul ℂ, smul_smul]
   norm_num
 
-/-- Adjacent Clifford projections satisfy `p_i * p_j * p_i = 2⁻¹ • p_i`. -/
+/-- Adjacent Clifford projections satisfy $`p_i \cdot p_j \cdot p_i = 2^{-1} \cdot p_i`. -/
 theorem cliffordProjection_mul_cliffordProjection_mul_cliffordProjection {m : ℕ}
     {i j : Fin (m - 1)} (h : (i : ℕ) + 1 = j ∨ (j : ℕ) + 1 = i) :
     cliffordProjection m i * cliffordProjection m j * cliffordProjection m i =
@@ -748,15 +785,15 @@ theorem commute_cliffordProjection {m : ℕ} {i j : Fin (m - 1)}
     ((Commute.one_right _).add_right
       (hpair.smul_left _ |>.smul_right _))).smul_left _).smul_right _
 
-/-- The `j`-th Temperley–Lieb generator `(√2 : ℂ) • cliffordProjection m j`, bundled as an element
-of `EvenClifford m`. -/
+/-- The {lean}`j`-th Temperley–Lieb generator {lean}`(√2 : ℂ) • cliffordProjection m j`, bundled as
+an element of {lean}`EvenClifford m`. -/
 private noncomputable def evenCliffordGenerator (m : ℕ) (j : Fin (m - 1)) : EvenClifford m :=
   ⟨(Real.sqrt 2 : ℂ) • cliffordProjection m j,
     Subalgebra.smul_mem _ (cliffordProjection_mem_even m j) _⟩
 
-/-- The **even Clifford comparison homomorphism**
-`TemperleyLieb ℂ (√2 : ℂ) m →ₐ[ℂ] EvenClifford m`, sending `e (√2 : ℂ) j` to
-`(√2 : ℂ) • cliffordProjection m j`. -/
+/-- The *even Clifford comparison homomorphism*
+{lean}`TemperleyLieb ℂ (√2 : ℂ) m →ₐ[ℂ] EvenClifford m`, sending $`e (\sqrt{2} : \mathbb{C}) j` to
+{forward_lean}`(√2 : ℂ) • cliffordProjection m j`. -/
 noncomputable def evenCliffordHom (m : ℕ) :
     TemperleyLieb ℂ (Real.sqrt 2 : ℂ) m →ₐ[ℂ] EvenClifford m :=
   lift (evenCliffordGenerator m)
@@ -772,15 +809,16 @@ noncomputable def evenCliffordHom (m : ℕ) :
       simp only [Subalgebra.coe_mul, evenCliffordGenerator]
       exact ((commute_cliffordProjection h).smul_left _ |>.smul_right _).eq)
 
-/-- Action of `evenCliffordHom` on the `j`-th Temperley–Lieb generator, coerced to the ambient
-Clifford algebra. -/
+/-- Action of {name}`evenCliffordHom` on the {lean}`j`-th Temperley–Lieb generator, coerced to the
+ambient Clifford algebra. -/
 @[simp]
 theorem coe_evenCliffordHom_e (m : ℕ) (j : Fin (m - 1)) :
     (evenCliffordHom m (e (Real.sqrt 2 : ℂ) j) : CliffordAlgebra (cliffordForm m)) =
       (Real.sqrt 2 : ℂ) • cliffordProjection m j := by
   simp [evenCliffordHom, evenCliffordGenerator]
 
-/-- `evenCliffordHom` intertwines the Temperley–Lieb analytic adjoint with `cliffordAdjoint`. -/
+/-- {name}`evenCliffordHom` intertwines the Temperley–Lieb analytic adjoint with
+{name}`cliffordAdjoint`. -/
 theorem coe_evenCliffordHom_star {m : ℕ} (x : TemperleyLieb ℂ (Real.sqrt 2 : ℂ) m) :
     (evenCliffordHom m (star x) : CliffordAlgebra (cliffordForm m)) =
       cliffordAdjoint m (evenCliffordHom m x) := by
@@ -795,20 +833,21 @@ theorem coe_evenCliffordHom_star {m : ℕ} (x : TemperleyLieb ℂ (Real.sqrt 2 :
   | mul x y hx hy =>
     simp only [star_mul, map_mul, Subalgebra.coe_mul, cliffordAdjoint_mul, hx, hy]
 
-/-- `evenCliffordHom` intertwines the Temperley–Lieb analytic adjoint with `evenCliffordAdjoint`. -/
+/-- {name}`evenCliffordHom` intertwines the Temperley–Lieb analytic adjoint with
+{name}`evenCliffordAdjoint`. -/
 @[simp]
 theorem evenCliffordHom_star {m : ℕ} (x : TemperleyLieb ℂ (Real.sqrt 2 : ℂ) m) :
     evenCliffordHom m (star x) = evenCliffordAdjoint m (evenCliffordHom m x) :=
   Subtype.ext (coe_evenCliffordHom_star x)
 
-/-- Ambient `ℂ`-algebra homomorphism into `CliffordAlgebra (cliffordForm m)` used to show
-surjectivity of `evenCliffordHom m` without subtype bookkeeping. -/
+/-- Ambient $`\mathbb{C}`-algebra homomorphism into {lean}`CliffordAlgebra (cliffordForm m)` used to
+show surjectivity of {lean}`evenCliffordHom m` without subtype bookkeeping. -/
 private noncomputable def ambientEvenCliffordHom (m : ℕ) :
     TemperleyLieb ℂ (Real.sqrt 2 : ℂ) m →ₐ[ℂ] CliffordAlgebra (cliffordForm m) :=
   (EvenClifford m).val.comp (evenCliffordHom m)
 
-/-- Adjacent Majorana products lie in the range of `ambientEvenCliffordHom m`:
-`c_j * c_{j + 1} = (-I) • ((√2 : ℂ) • F_m (e j) - 1)`. -/
+/-- Adjacent Majorana products lie in the range of {lean}`ambientEvenCliffordHom m`:
+$`c_j \cdot c_{j + 1} = (-I) \cdot ((\sqrt{2} : \mathbb{C}) \cdot F_m(e(j)) - 1)`. -/
 private theorem majorana_mul_succ_mem_range_ambient {m : ℕ} (j : ℕ) (hj : j + 1 < m) :
     majorana m ⟨j, by omega⟩ * majorana m ⟨j + 1, hj⟩ ∈
       (ambientEvenCliffordHom m).range := by
@@ -824,15 +863,16 @@ private theorem majorana_mul_succ_mem_range_ambient {m : ℕ} (j : ℕ) (hj : j 
   rw [map_smul, map_sub, map_smul, he, cliffordProjection_def, smul_smul, smul_smul, hscale]
   simp [smul_smul, i]
 
-/-- Every ordered Majorana product `c_j * c_k` with `j < k` lies in
-`(ambientEvenCliffordHom m).range`, by telescoping multiplication along `j < j + 1 < ⋯ < k`. -/
+/-- Every ordered Majorana product $`c_j \cdot c_k` with $`j < k` lies in
+{lean}`(ambientEvenCliffordHom m).range`, by telescoping multiplication along
+$`j < j + 1 < \cdots < k`. -/
 private theorem majorana_mul_majorana_mem_range_ambient_of_lt {m : ℕ} {j k : Fin m}
     (hjk : j < k) :
     majorana m j * majorana m k ∈ (ambientEvenCliffordHom m).range :=
   majorana_mul_majorana_mem_of_lt (S := (ambientEvenCliffordHom m).range.toSubmonoid)
     (fun ⟨_, _⟩ ⟨_, _⟩ h ↦ by subst h; exact majorana_mul_succ_mem_range_ambient _ _) hjk
 
-/-- Every Majorana pair `c_j * c_k` lies in `(ambientEvenCliffordHom m).range`. -/
+/-- Every Majorana pair $`c_j \cdot c_k` lies in {lean}`(ambientEvenCliffordHom m).range`. -/
 private theorem majorana_mul_majorana_mem_range_ambient (m : ℕ) (j k : Fin m) :
     majorana m j * majorana m k ∈ (ambientEvenCliffordHom m).range := by
   rcases lt_trichotomy j k with hlt | rfl | hgt
@@ -842,7 +882,8 @@ private theorem majorana_mul_majorana_mem_range_ambient (m : ℕ) (j k : Fin m) 
   · rw [majorana_mul_majorana_comm_of_ne hgt.ne']
     exact neg_mem (majorana_mul_majorana_mem_range_ambient_of_lt hgt)
 
-/-- Every product of two vectors `ι v * ι w` lies in `(ambientEvenCliffordHom m).range`. -/
+/-- Every product of two vectors $`\iota(v) \cdot \iota(w)` lies in
+{lean}`(ambientEvenCliffordHom m).range`. -/
 private theorem ι_mul_ι_mem_range_ambient (m : ℕ) (v w : Fin m → ℂ) :
     CliffordAlgebra.ι (cliffordForm m) v * CliffordAlgebra.ι (cliffordForm m) w ∈
       (ambientEvenCliffordHom m).range := by
@@ -853,8 +894,8 @@ private theorem ι_mul_ι_mem_range_ambient (m : ℕ) (v w : Fin m → ℂ) :
   rw [smul_mul_smul_comm]
   exact Subalgebra.smul_mem _ (majorana_mul_majorana_mem_range_ambient m j k) _
 
-/-- **Surjectivity of the even Clifford comparison map**: for every `m : ℕ`,
-`evenCliffordHom m : TemperleyLieb ℂ (√2 : ℂ) m →ₐ[ℂ] EvenClifford m` is surjective. -/
+/-- *Surjectivity of the even Clifford comparison map*: for every $`m : \mathbb{N}`,
+{lean}`evenCliffordHom m : TemperleyLieb ℂ (√2 : ℂ) m →ₐ[ℂ] EvenClifford m` is surjective. -/
 theorem evenCliffordHom_surjective (m : ℕ) : Function.Surjective (evenCliffordHom m) := by
   rintro ⟨x, hx⟩
   have hmem : x ∈ (ambientEvenCliffordHom m).range := by

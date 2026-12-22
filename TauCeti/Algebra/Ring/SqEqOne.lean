@@ -7,31 +7,34 @@ module
 
 public import Mathlib.Algebra.Ring.Commute
 import Mathlib.Algebra.Ring.Parity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Square roots of one along a chain of squarings
 
-In a ring without zero divisors the square roots of `1` are `1` and `-1` (Mathlib's
-`sq_eq_one_iff`). Along the chain of successive squares `x ^ t, x ^ (t * 2), …, x ^ (t * 2 ^ h)`,
-the term before the first `1`, if there is one, is therefore `-1`. This is the step behind the
-strong probable-prime (Miller–Rabin) test. Conversely, in any monoid with a distributive negation,
-either alternative forces `x ^ (t * 2 ^ h) = 1`, so a base passing the strong test passes the
-Fermat test.
+In a ring without zero divisors the square roots of $`1` are $`1` and $`-1` (Mathlib's
+{name}`sq_eq_one_iff`). Along the chain of successive squares
+$`x^t, x^{t \cdot 2}, \ldots, x^{t \cdot 2^h}`, the term before the first $`1`, if there is one, is
+therefore $`-1`. This is the step behind the strong probable-prime (Miller–Rabin) test. Conversely,
+in any monoid with a distributive negation, either alternative forces $`x^{t \cdot 2^h} = 1`, so a
+base passing the strong test passes the Fermat test.
 
 ## Main results
 
-* `TauCeti.pow_eq_one_or_exists_pow_mul_two_pow_eq_neg_one`: if `x ^ (t * 2 ^ h) = 1`, then
-  `x ^ t = 1` or `x ^ (t * 2 ^ j) = -1` for some `j < h`.
-* `TauCeti.pow_mul_two_pow_eq_one`: conversely, if `x ^ t = 1` or `x ^ (t * 2 ^ j) = -1` for some
-  `j < h`, then `x ^ (t * 2 ^ h) = 1`.
+* {forward}`TauCeti.pow_eq_one_or_exists_pow_mul_two_pow_eq_neg_one`: if $`x^{t \cdot 2^h} = 1`,
+  then $`x^t = 1` or $`x^{t \cdot 2^j} = -1` for some $`j < h`.
+* {forward}`TauCeti.pow_mul_two_pow_eq_one`: conversely, if $`x^t = 1` or $`x^{t \cdot 2^j} = -1`
+  for some $`j < h`, then $`x^{t \cdot 2^h} = 1`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- In a ring without zero divisors, if `x ^ (t * 2 ^ h) = 1` then `x ^ t = 1` or
-`x ^ (t * 2 ^ j) = -1` for some `j < h`. -/
+/-- In a ring without zero divisors, if $`x^{t \cdot 2^h} = 1` then $`x^t = 1` or
+$`x^{t \cdot 2^j} = -1` for some $`j < h`. -/
 theorem pow_eq_one_or_exists_pow_mul_two_pow_eq_neg_one {R : Type*} [Ring R] [NoZeroDivisors R]
     {x : R} {t h : ℕ} (hx : x ^ (t * 2 ^ h) = 1) :
     x ^ t = 1 ∨ ∃ j < h, x ^ (t * 2 ^ j) = -1 := by
@@ -44,9 +47,9 @@ theorem pow_eq_one_or_exists_pow_mul_two_pow_eq_neg_one {R : Type*} [Ring R] [No
     · exact (ih h1).imp_right fun ⟨j, hj, hneg⟩ ↦ ⟨j, by omega, hneg⟩
     · exact .inr ⟨h, by omega, h1⟩
 
-/-- If `x ^ t = 1`, or `x ^ (t * 2 ^ j) = -1` for some `j < h`, then `x ^ (t * 2 ^ h) = 1`: the
-converse of `TauCeti.pow_eq_one_or_exists_pow_mul_two_pow_eq_neg_one`, valid in any monoid with
-a distributive negation. -/
+/-- If $`x^t = 1`, or $`x^{t \cdot 2^j} = -1` for some $`j < h`, then $`x^{t \cdot 2^h} = 1`: the
+converse of {name}`TauCeti.pow_eq_one_or_exists_pow_mul_two_pow_eq_neg_one`, valid in any monoid
+with a distributive negation. -/
 theorem pow_mul_two_pow_eq_one {M : Type*} [Monoid M] [HasDistribNeg M] {x : M} {t h : ℕ}
     (hx : x ^ t = 1 ∨ ∃ j < h, x ^ (t * 2 ^ j) = -1) : x ^ (t * 2 ^ h) = 1 := by
   rcases hx with hx | ⟨j, hj, hx⟩

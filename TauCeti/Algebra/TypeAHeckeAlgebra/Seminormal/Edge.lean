@@ -10,24 +10,26 @@ public import TauCeti.Algebra.TypeAHeckeAlgebra.Seminormal.Branching
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Tail
 import TauCeti.Combinatorics.Young.StandardTableau.Reading
 
+set_option doc.verso true
+
 /-!
 # Young-edge idempotents in the split Hecke tower
 
-The central shape idempotents of two consecutive split Hecke algebras give the branching
-idempotents `z_μ z_Λ`. Their action on a tableau corner summand is the identity precisely when
-removing that corner leaves shape `μ`. Consequently the product is nonzero exactly on the
-Young edges, and these products give a complete orthogonal family in the relative commutant.
+The central shape idempotents of two consecutive split Hecke algebras give the branching idempotents
+$`z_{\mu} z_{\Lambda}`. Their action on a tableau corner summand is the identity precisely when
+removing that corner leaves shape $`\mu`. Consequently the product is nonzero exactly on the Young
+edges, and these products give a complete orthogonal family in the relative commutant.
 
 The statements use the seminormal split decomposition and require nonvanishing quantum
-integers. They include the group-algebra fibres `q² = 1`; they assert no continuation of these
+integers. They include the group-algebra fibres $`q^2 = 1`; they assert no continuation of these
 idempotents through singular parameters. Identifying their span with the entire relative
 commutant is a separate assertion.
 
 ## References
 
-* A. Okounkov and A. Vershik, *A new approach to representation theory of symmetric groups*,
+* A. Okounkov and A. Vershik, _A new approach to representation theory of symmetric groups_,
   Selecta Math. (N.S.) 2 (1996), 581–605, Section 5.
-* A. Mathas, *Seminormal forms and Gram determinants for cellular algebras*,
+* A. Mathas, _Seminormal forms and Gram determinants for cellular algebras_,
   J. Reine Angew. Math. 619 (2008), 141–173, Section 3.
 -/
 
@@ -43,8 +45,8 @@ variable
   (hn : ∀ d : ℕ, 0 < d → d ≤ n → additiveContent ((q : K) ^ 2) d ≠ 0)
   (hn' : ∀ d : ℕ, 0 < d → d ≤ n + 1 → additiveContent ((q : K) ^ 2) d ≠ 0)
 
-/-- The Young-edge idempotent `z_μ z_Λ`, with the smaller central idempotent embedded by adding
-an uncrossed last strand. It is zero when the pair is not an edge of the Young graph. -/
+/-- The Young-edge idempotent $`z_{\mu} z_{\Lambda}`, with the smaller central idempotent embedded
+by adding an uncrossed last strand. It is zero when the pair is not an edge of the Young graph. -/
 noncomputable def seminormalBranchingIdempotent (μ : n.Partition) (Λ : (n + 1).Partition) :
     TypeAHeckeAlgebra K q (n + 1) :=
   strandIncl K q n (seminormalCentralIdempotent hn μ) * seminormalCentralIdempotent hn' Λ

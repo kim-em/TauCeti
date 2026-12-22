@@ -8,11 +8,13 @@ module
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Finite
 public import Mathlib.RingTheory.Finiteness.Basic
 
+set_option doc.verso true
+
 /-!
 # Last-strand coset words in the finite Hecke algebra
 
-The descending words `T_(n-1) ⋯ T_i`, together with the empty word, span the Hecke
-algebra on `n + 1` strands as a left module over the image of the algebra on `n`
+The descending words $`T_{n-1} \cdots T_i`, together with the empty word, span the Hecke
+algebra on $`n + 1` strands as a left module over the image of the algebra on $`n`
 strands. This is the spanning part of the parabolic coset basis theorem; it does
 not assume that the tower map is injective or that the words are independent.
 
@@ -33,8 +35,8 @@ namespace TauCeti.TypeAHeckeAlgebra
 
 variable {R : Type*} [CommRing R] (q : Rˣ)
 
-/-- The descending last-strand word `T_(n-1) ⋯ T_i` in the algebra on `n + 1`
-strands, with the empty word at `i = n`. Generator indices start at zero. -/
+/-- The descending last-strand word $`T_{n-1} \cdots T_i` in the algebra on $`n + 1`
+strands, with the empty word at $`i = n`. Generator indices start at zero. -/
 def cosetWord : (n : ℕ) → Fin (n + 1) → TypeAHeckeAlgebra R q (n + 1)
   | 0, _ => 1
   | n + 1, i =>
@@ -217,7 +219,7 @@ theorem span_strandIncl_mul_cosetWord (n : ℕ) :
 
 variable (q)
 
-/-- Every element has a last-strand coset expansion with `n + 1` coefficients in
+/-- Every element has a last-strand coset expansion with $`n + 1` coefficients in
 the preceding Hecke algebra. The coefficients are not yet asserted unique. -/
 theorem exists_sum_strandIncl_mul_cosetWord (n : ℕ) (x : TypeAHeckeAlgebra R q (n + 1)) :
     ∃ a : Fin (n + 1) → TypeAHeckeAlgebra R q n,

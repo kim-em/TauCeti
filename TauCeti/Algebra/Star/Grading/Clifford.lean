@@ -8,28 +8,40 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Notation
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 public import TauCeti.Algebra.Star.Grading.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The matrix model of the complex Clifford algebra `Cl₂`
+# The matrix model of the complex Clifford algebra $`\operatorname{Cl}_2`
 
-We define two matrices `e₁ = [[0, 1], [1, 0]]` and `e₂ = [[0, i], [-i, 0]]` in `M₂(ℂ)`, which
-satisfy the relations of the complex Clifford algebra `Cl₂` on two generators, together with the
-grading operator `diag(1, -1)`, a self-adjoint unitary, and the inner grading of `M₂(ℂ)` by
-conjugation with it. We prove the Clifford relations `e₁² = e₂² = 1` and `e₁ e₂ = -e₂ e₁`,
-compute `e₁ e₂ = diag(-i, i)`, and show that both matrices are self-adjoint and odd while
-`diag(1, -1)` is even. No algebra map out of `CliffordAlgebra` is constructed here.
+We define two matrices $`e_1 = [[0, 1], [1, 0]]` and $`e_2 = [[0, i], [-i, 0]]` in
+$`M_2(\mathbb{C})`, which satisfy the relations of the complex Clifford algebra
+$`\operatorname{Cl}_2` on two generators, together with the grading operator
+$`\operatorname{diag}(1, -1)`, a self-adjoint unitary, and the inner grading of $`M_2(\mathbb{C})`
+by conjugation with it. We prove the Clifford relations $`e_1^2 = e_2^2 = 1` and
+$`e_1 e_2 = -e_2 e_1`, compute $`e_1 e_2 = \operatorname{diag}(-i, i)`, and show that both matrices
+are self-adjoint and odd while $`\operatorname{diag}(1, -1)` is even. No algebra map out of
+{name (scope := "Mathlib.LinearAlgebra.CliffordAlgebra.Basic")}`CliffordAlgebra` is constructed
+here.
 
 ## Main declarations
 
-* `TauCeti.Clifford₂.e₁`, `e₂`: the two generators, as `2 × 2` complex matrices.
-* `TauCeti.Clifford₂.gradingOp`: the grading operator `diag(1, -1)`.
-* `TauCeti.Clifford₂.grading`: the inner grading of `M₂(ℂ)` by `diag(1, -1)`.
-* `TauCeti.Clifford₂.e₁_mul_self`, `e₂_mul_self`, `e₁_mul_e₂`, `e₁_mul_e₂_eq_neg`: the Clifford
-  relations; `e₁_mem_odd`, `e₂_mem_odd`: the generators are odd.
+* {forward}`TauCeti.Clifford₂.e₁`, {forward (full := TauCeti.Clifford₂.e₂)}`e₂`: the two generators,
+  as $`2 \times 2` complex matrices.
+* {forward}`TauCeti.Clifford₂.gradingOp`: the grading operator $`\operatorname{diag}(1, -1)`.
+* {forward}`TauCeti.Clifford₂.grading`: the inner grading of $`M_2(\mathbb{C})` by
+  $`\operatorname{diag}(1, -1)`.
+* {forward}`TauCeti.Clifford₂.e₁_mul_self`,
+  {forward (full := TauCeti.Clifford₂.e₂_mul_self)}`e₂_mul_self`,
+  {forward (full := TauCeti.Clifford₂.e₁_mul_e₂)}`e₁_mul_e₂`,
+  {forward (full := TauCeti.Clifford₂.e₁_mul_e₂_eq_neg)}`e₁_mul_e₂_eq_neg`: the Clifford relations;
+  {forward (full := TauCeti.Clifford₂.e₁_mem_odd)}`e₁_mem_odd`,
+  {forward (full := TauCeti.Clifford₂.e₂_mem_odd)}`e₂_mem_odd`: the generators are odd.
 
 ## References
 
-* Bruce Blackadar, *K-Theory for Operator Algebras*, Examples 14.1.2.
+* Bruce Blackadar, _K-Theory for Operator Algebras_, Examples 14.1.2.
 -/
 
 public section
@@ -40,13 +52,13 @@ open Complex Matrix
 
 namespace TauCeti.Clifford₂
 
-/-- The first Clifford generator `e₁ = [[0, 1], [1, 0]]`. -/
+/-- The first Clifford generator $`e_1 = [[0, 1], [1, 0]]`. -/
 def e₁ : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; 1, 0]
 
-/-- The second Clifford generator `e₂ = [[0, i], [-i, 0]]`. -/
+/-- The second Clifford generator $`e_2 = [[0, i], [-i, 0]]`. -/
 def e₂ : Matrix (Fin 2) (Fin 2) ℂ := !![0, I; -I, 0]
 
-/-- The grading operator `diag(1, -1)`. -/
+/-- The grading operator $`\operatorname{diag}(1, -1)`. -/
 def gradingOp : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 0, -1]
 
 theorem e₁_def : e₁ = !![0, 1; 1, 0] := (rfl)
@@ -65,7 +77,7 @@ theorem gradingOp_mem_unitary : gradingOp ∈ unitary (Matrix (Fin 2) (Fin 2) �
   rw [Unitary.mem_iff, isSelfAdjoint_gradingOp.star_eq, and_self]
   exact gradingOp_mul_self
 
-/-- The grading of `M₂(ℂ)` by conjugation with `diag(1, -1)`. -/
+/-- The grading of $`M_2(\mathbb{C})` by conjugation with $`\operatorname{diag}(1, -1)`. -/
 def grading : StarGrading (Matrix (Fin 2) (Fin 2) ℂ) :=
   StarGrading.ofSelfAdjointUnitary ⟨gradingOp, gradingOp_mem_unitary⟩ isSelfAdjoint_gradingOp
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Ring.Subring.Basic
 public import Mathlib.Algebra.Star.Subsemiring
 
+set_option doc.verso true
+
 /-!
 # Star structures on subrings
 
@@ -21,7 +23,7 @@ namespace Subring
 
 variable {A : Type*} [NonAssocRing A]
 
-/-- A subring closed under `star`, viewed as a star subsemiring. -/
+/-- A subring closed under {name}`star`, viewed as a star subsemiring. -/
 abbrev toStarSubsemiring [Star A] (S : Subring A) (hS : ∀ a ∈ S, star a ∈ S) :
     StarSubsemiring A where
   toSubsemiring := S.toSubsemiring

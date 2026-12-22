@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Seminormal.PathBranching
 public import TauCeti.Combinatorics.Young.StandardTableau.Corner.Path
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projector branching over the addable boxes
@@ -15,17 +18,17 @@ Adding a last strand sends a seminormal path idempotent to the sum of the path i
 obtained by putting the new largest label at each addable box of its endpoint shape. Every
 addable box occurs, including when the starting shape is empty. The formula is over any field
 and assumes the quantum-integer criterion at the larger level; in particular it includes
-`q² = 1` in the characteristics allowed by that criterion.
+$`q^2 = 1` in the characteristics allowed by that criterion.
 
-The combinatorial equivalence `TauCeti.StandardYoungTableau.addLastEquiv` converts the joint
+The combinatorial equivalence {name}`TauCeti.StandardYoungTableau.addLastEquiv` converts the joint
 additive-content test into these explicit Young-graph branches. No spectral denominator is
 extended to a singular fibre. This is the addable-box indexing for induction of path ideals.
 Through their endpoint shapes, the one-box extensions of a path correspond to the partitions whose
-Young diagrams contain its shape (`TauCeti.TypeAHeckeAlgebra.successorShapeEquiv`).
+Young diagrams contain its shape ({forward}`TauCeti.TypeAHeckeAlgebra.successorShapeEquiv`).
 
 ## References
 
-* A. Mathas, *Seminormal forms and Gram determinants for cellular algebras*,
+* A. Mathas, _Seminormal forms and Gram determinants for cellular algebras_,
   J. Reine Angew. Math. 619 (2008), 141–173, Section 3.
 -/
 
@@ -69,9 +72,9 @@ theorem hasSameAdditiveContentPrefix_addLast
     HasSameAdditiveContentPrefix q t (addLast t c) :=
   (hasSameAdditiveContentPrefix_iff _ _).mpr fun i ↦ by rw [labelContent_addLast_castSucc]
 
-/-- Under the quantum-integer criterion, the paths extending a path `t` by one label correspond,
-through their endpoint shapes, to the partitions whose Young diagrams contain the shape of `t`.
-These index the summands of one-box induction. -/
+/-- Under the quantum-integer criterion, the paths extending a path {lean}`t` by one label
+correspond, through their endpoint shapes, to the partitions whose Young diagrams contain the shape
+of {lean}`t`. These index the summands of one-box induction. -/
 noncomputable def successorShapeEquiv
     (hn : ∀ d : ℕ, 0 < d → d ≤ n → additiveContent ((q : K) ^ 2) d ≠ 0)
     (t : Σ p : n.Partition, StandardYoungTableau (YoungDiagram.ofPartition p)) :
@@ -93,7 +96,8 @@ noncomputable def successorShapeEquiv
         -- The added box is `c`, which restores the corner erased from the diagram of `ν`.
         exact (congrArg (·.addCell c) hce.symm).trans hc.addCell_erase⟩
 
-/-- The partition attached to a successor path by `successorShapeEquiv` is its endpoint shape. -/
+/-- The partition attached to a successor path by {name}`successorShapeEquiv` is its endpoint shape.
+-/
 @[simp]
 theorem coe_successorShapeEquiv_apply
     (hn : ∀ d : ℕ, 0 < d → d ≤ n → additiveContent ((q : K) ^ 2) d ≠ 0)
@@ -102,7 +106,7 @@ theorem coe_successorShapeEquiv_apply
     (successorShapeEquiv hn t u : (n + 1).Partition) = u.val.1 :=
   (rfl)
 
-/-- The successor path attached to a partition by the inverse of `successorShapeEquiv` ends at
+/-- The successor path attached to a partition by the inverse of {name}`successorShapeEquiv` ends at
 that partition. -/
 @[simp]
 theorem fst_successorShapeEquiv_symm_apply

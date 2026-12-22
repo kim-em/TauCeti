@@ -7,22 +7,28 @@ module
 
 public import TauCeti.Algebra.PositiveDegrees.Basic
 import TauCeti.Data.List.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded words of positive degree changes
 
 A word of allowed nonzero increments has length at most the degree of its sum.
-`PositiveDegrees.wordCutoff` gives a finite index type of all such words at a fixed
-cutoff, using the weighted-list theorem built on Mathlib's `List.finite_length_le`.
-Filtering zero increments from an allowed word preserves the sum and puts the
-result in the same word cutoff. For affine broken lines the increments are the
-nonzero degree shifts. The blocks record successive wall crossings along each
-straight segment, where each active wall occurs at most once. A finite wall
-alphabet and a fixed cutoff give finitely many such records.
+{forward (full := TauCeti.PositiveDegrees.wordCutoff)}`PositiveDegrees.wordCutoff` gives a finite
+index type of all such words at a fixed cutoff, using the weighted-list theorem built on Mathlib's
+{name}`List.finite_length_le`. Filtering zero increments from an allowed word preserves the sum and
+puts the result in the same word cutoff. For affine broken lines the increments are the nonzero
+degree shifts. The blocks record successive wall crossings along each straight segment, where each
+active wall occurs at most once. A finite wall alphabet and a fixed cutoff give finitely many such
+records.
 
-Adapted from `Mei/Algebra/PositiveDegrees/Word.lean` in
+Adapted from [Mei/Algebra/PositiveDegrees/Word.lean][Word] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`bf3986029ff4d3eb4025d4067489511b0724374e`, released under Apache 2.0.
+[bf3986029ff4d3eb4025d4067489511b0724374e][Mei-bf39860], released under Apache 2.0.
+
+[Word]: https://github.com/yuma-mizuno-lean/Mei/blob/bf3986029ff4d3eb4025d4067489511b0724374e/Mei/Algebra/PositiveDegrees/Word.lean
+[Mei-bf39860]: https://github.com/yuma-mizuno-lean/Mei/tree/bf3986029ff4d3eb4025d4067489511b0724374e
 -/
 
 public section
@@ -31,7 +37,7 @@ namespace TauCeti.PositiveDegrees
 
 variable {N : Type*} [AddCommMonoid N] (d : PositiveDegrees N)
 
-/-- All words of nonzero allowed increments with total degree at most `k`. -/
+/-- All words of nonzero allowed increments with total degree at most {lean}`k`. -/
 def wordCutoff (k : ℕ) : Set (List N) :=
   {l | (∀ n ∈ l, n ∈ d.monoid ∧ n ≠ 0) ∧ d.degree l.sum ≤ k}
 
@@ -66,7 +72,7 @@ theorem finite_wordCutoff (k : ℕ) : (d.wordCutoff k).Finite := by
 instance (k : ℕ) : Finite (d.wordCutoff k) := (d.finite_wordCutoff k).to_subtype
 
 /-- With finitely many labels, there are finitely many records comprising a word in
-cutoff `k` and one duplicate-free label block before, between, and after its entries. -/
+cutoff {lean}`k` and one duplicate-free label block before, between, and after its entries. -/
 theorem finite_setOf_mem_wordCutoff_nodup_blocks {ι : Type*} [Finite ι] (k : ℕ) :
     Set.Finite {p : List N × List (List ι) |
       p.1 ∈ d.wordCutoff k ∧ p.2.length = p.1.length + 1 ∧ ∀ b ∈ p.2, b.Nodup} :=
@@ -74,7 +80,7 @@ theorem finite_setOf_mem_wordCutoff_nodup_blocks {ι : Type*} [Finite ι] (k : �
 
 variable [DecidableEq N]
 
-/-- Removing zeros sends allowed words of total degree at most `k` into the word cutoff. -/
+/-- Removing zeros sends allowed words of total degree at most {lean}`k` into the word cutoff. -/
 theorem filter_bne_zero_image_subset_wordCutoff (k : ℕ) :
     (fun l : List N => l.filter (· != 0)) ''
       {l | (∀ n ∈ l, n ∈ d.monoid) ∧ d.degree l.sum ≤ k} ⊆ d.wordCutoff k := by
@@ -84,7 +90,7 @@ theorem filter_bne_zero_image_subset_wordCutoff (k : ℕ) :
     exact ⟨hl.1 n (List.mem_filter.mp hn).1, by simpa using (List.mem_filter.mp hn).2⟩
   · simpa only [List.sum_filter_bne_zero] using hl.2
 
-/-- A word of allowed increments and total degree at most `k` has at most `k`
+/-- A word of allowed increments and total degree at most {lean}`k` has at most {lean}`k`
 nonzero increments. -/
 theorem length_filter_bne_zero_le (l : List N) (hP : ∀ n ∈ l, n ∈ d.monoid)
     (k : ℕ) (hk : d.degree l.sum ≤ k) : (l.filter (· != 0)).length ≤ k := by
@@ -94,7 +100,8 @@ theorem length_filter_bne_zero_le (l : List N) (hP : ∀ n ∈ l, n ∈ d.monoid
     (fun n hn => (hmem n hn).2)
   exact_mod_cast h.trans (d.mem_wordCutoff.mp hred).2
 
-/-- Zero-filtered words of allowed increments with total degree at most `k` form a finite set. -/
+/-- Zero-filtered words of allowed increments with total degree at most {lean}`k` form a finite set.
+-/
 theorem finite_filter_bne_zero_image (k : ℕ) :
     Set.Finite ((fun l : List N => l.filter (· != 0)) ''
       {l | (∀ n ∈ l, n ∈ d.monoid) ∧ d.degree l.sum ≤ k}) :=

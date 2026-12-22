@@ -7,21 +7,25 @@ module
 
 public import TauCeti.Algebra.CrossedProduct.Noncommutative.Module
 public import TauCeti.Algebra.CrossedProduct.Noncommutative.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting semilinear crossed-product actions
 
-Restricting the index monoid of a semilinear action agrees with restricting scalars
-along the crossed-product map `CrossedSystem.Algebra.comapHom`. The comparison is an
-equality of algebra actions, and hence of the resulting module structures, on the
+Restricting the index monoid of a semilinear action agrees with restricting scalars along the
+crossed-product map
+{name (full := TauCeti.CrossedSystem.Algebra.comapHom)}`CrossedSystem.Algebra.comapHom`. The
+comparison is an equality of algebra actions, and hence of the resulting module structures, on the
 original carrier. It applies to subgroup inclusions without any finite-index assumption.
 
 At the crossed-system level, restriction commutes with passing to opposite coefficients
-and inverse factors (`comap_opInv`).
+and inverse factors ({forward (full := TauCeti.CrossedSystem.comap_opInv)}`comap_opInv`).
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985).
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985).
 -/
 
 public section
@@ -73,7 +77,7 @@ theorem comap_module_smul (s : SemilinearAction c M) (f : H →* G)
   rw [module_smul, comap_toAlgHom, AlgHom.comp_apply]
 
 /-- The module built from restricted operators is exactly the module obtained by
-restriction of scalars along `Algebra.comapHom`, on the same additive carrier. -/
+restriction of scalars along {name}`Algebra.comapHom`, on the same additive carrier. -/
 theorem comap_module (s : SemilinearAction c M) (f : H →* G) :
     (s.comap f).module =
       letI := s.module

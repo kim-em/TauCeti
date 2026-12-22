@@ -9,23 +9,26 @@ public import TauCeti.Algebra.Vertex.Module.ModeQuotient.Basic
 import Mathlib.RingTheory.Binomial
 import TauCeti.Algebra.BigOperators.Finprod
 
+set_option doc.verso true
+
 /-!
 # The finite Borcherds bracket on the mode space
 
 The mode bracket is
 
-[a_m, b_k] = Σ_{i ≥ 0} binom(m, i) (a_(i) b)_(m+k-i).
+$$`[a_m, b_k] = \sum_{i \ge 0} \binom{m}{i} (a_{(i)} b)_{m+k-i}.`
 
 Each sum is finite by truncation of the state fields. This file constructs the
 bilinear bracket on the raw mode space ℤ →₀ V and its generator formula.
-`ModeQuotient.Lie.Bracket` proves descent through the derivative relation.
+{module -checked}`TauCeti.Algebra.Vertex.Module.ModeQuotient.Lie.Bracket` proves descent
+through the derivative relation.
 
 ## References
 
-* Fedor K. Popov, Lean_VOA, revision faedf8eb9e3fe275d3ac09e645aac694e496e965;
+* Fedor K. Popov, Lean\_VOA, revision faedf8eb9e3fe275d3ac09e645aac694e496e965;
   Leonardo Rastelli supplied the informal mathematical development.
-* E. Frenkel, D. Ben-Zvi, *Vertex Algebras and Algebraic Curves*, §4.1.
-* R. Borcherds, *Vertex algebras, Kac–Moody algebras, and the Monster* (1986).
+* E. Frenkel, D. Ben-Zvi, _Vertex Algebras and Algebraic Curves_, §4.1.
+* R. Borcherds, _Vertex algebras, Kac–Moody algebras, and the Monster_ (1986).
 -/
 
 public section

@@ -8,59 +8,68 @@ module
 public import Mathlib.Algebra.FreeAlgebra
 public import Mathlib.Algebra.MonoidAlgebra.MapDomain
 public import Mathlib.Algebra.Star.Subalgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Noncommutative star polynomials
 
-For a commutative star ring `R` and a type `ι`, `TauCeti.StarPolynomial R ι` is the free unital
-star `R`-algebra on generators `Xᵢ`, `i : ι`. As an `R`-algebra it is the free algebra
-`FreeAlgebra R (ι × Bool)`, where `(i, false)` stands for `Xᵢ` and `(i, true)` for its formal
-adjoint `Xᵢ*`. Its involution conjugates coefficients, reverses words and exchanges each
-generator with its formal adjoint, so that for instance
-`star (c • X i * X j) = star c • star (X j) * star (X i)`.
+For a commutative star ring $`R` and a type $`\iota`, {forward}`TauCeti.StarPolynomial` $`R\ \iota`
+is the free unital star $`R`-algebra on generators $`X_i`, $`i \in \iota`. As an $`R`-algebra it is
+the free algebra {name}`FreeAlgebra` $`R\ (\iota \times \mathrm{Bool})`, where
+{forward_lean}`(i, false)` stands for $`X_i` and {forward_lean}`(i, true)` for its formal adjoint
+$`X_i^*`. Its involution conjugates coefficients, reverses words and exchanges each generator with
+its formal adjoint, so that for instance
+$`\operatorname{star}(c \cdot X_i X_j) = \operatorname{star}(c) \cdot \operatorname{star}(X_j) \operatorname{star}(X_i)`.
 
-These are the noncommutative *-polynomials of free probability: the *-distribution of a family
-`a : ι → A` in a star algebra is a functional on `StarPolynomial ℂ ι`, evaluated through
-`StarPolynomial.lift a`. The star structure is deliberately not Mathlib's `StarRing` instance on
-`FreeAlgebra R X` from `Mathlib.Algebra.Star.Free`, which fixes both coefficients and generators;
-for that reason `StarPolynomial R ι` is a type synonym carrying its own `StarRing` and
-`StarModule R` instances. Commutative polynomials in `Xᵢ` and `Xᵢ*` would not encode arbitrary
-noncommutative words.
+These are the noncommutative \*-polynomials of free probability: the \*-distribution of a family
+$`a \colon \iota \to A` in a star algebra is a functional on {forward}`TauCeti.StarPolynomial`
+$`\mathbb{C}\ \iota`, evaluated through {forward}`TauCeti.StarPolynomial.lift` at $`a`. The star
+structure is deliberately not Mathlib's {name}`StarRing` instance on {name}`FreeAlgebra` $`R\ X`
+from {module -checked}`Mathlib.Algebra.Star.Free`, which fixes both coefficients and generators;
+for that reason {forward}`TauCeti.StarPolynomial` $`R\ \iota` is a type synonym carrying its own
+{name}`StarRing` and {name}`StarModule` $`R` instances. Commutative polynomials in $`X_i` and
+$`X_i^*` would not encode arbitrary noncommutative words.
 
 ## Main definitions
 
-* `TauCeti.StarPolynomial R ι` — the noncommutative *-polynomials over `R` in variables indexed
-  by `ι`, with its `StarRing` and `StarModule R` instances.
-* `TauCeti.StarPolynomial.X i` — the generator `Xᵢ`; its adjoint is `star (X i)`.
-* `TauCeti.StarPolynomial.lift` — the universal property: families `ι → A` in a star
-  `R`-algebra correspond to star algebra homomorphisms `StarPolynomial R ι →⋆ₐ[R] A`.
-* `TauCeti.StarPolynomial.ofFreeAlgebra` — the map from the noncommutative polynomials without
-  adjoints, `Xᵢ ↦ Xᵢ`.
-* `TauCeti.StarPolynomial.toFreeAlgebra` — the identification with `FreeAlgebra R (ι × Bool)`,
-  forgetting the star structure.
-* `TauCeti.StarPolynomial.withStar a` — the family of the values `a i` and their adjoints,
-  indexed by the letters `ι × Bool`.
+* {forward}`TauCeti.StarPolynomial` — the noncommutative \*-polynomials over $`R` in variables
+  indexed by $`\iota`, with its {name}`StarRing` and {name}`StarModule` $`R` instances.
+* {forward}`TauCeti.StarPolynomial.X` — the generator $`X_i`; its adjoint is
+  $`\operatorname{star}(X_i)`.
+* {forward}`TauCeti.StarPolynomial.lift` — the universal property: families $`\iota \to A` in a
+  star $`R`-algebra correspond to $`R`-linear star algebra homomorphisms from
+  {forward}`TauCeti.StarPolynomial` $`R\ \iota` to $`A`.
+* {forward}`TauCeti.StarPolynomial.ofFreeAlgebra` — the map from the noncommutative polynomials
+  without adjoints, $`X_i \mapsto X_i`.
+* {forward}`TauCeti.StarPolynomial.toFreeAlgebra` — the identification with {name}`FreeAlgebra`
+  $`R\ (\iota \times \mathrm{Bool})`, forgetting the star structure.
+* {forward}`TauCeti.StarPolynomial.withStar` — the family of the values $`a(i)` and their adjoints,
+  indexed by the letters {forward_lean}`ι × Bool`.
 
 ## Main results
 
-* `TauCeti.StarPolynomial.induction` — induction over scalars, generators and their adjoints.
-* `TauCeti.StarPolynomial.hom_ext` — star algebra homomorphisms out of `StarPolynomial R ι` are
-  determined by their values on the generators.
-* `TauCeti.StarPolynomial.adjoin_range_X` — the generators generate `StarPolynomial R ι` as a
-  star algebra.
-* `TauCeti.StarPolynomial.range_lift` — the image of evaluation at `a` is the unital star
-  subalgebra generated by the family `a`.
-* `TauCeti.StarPolynomial.lift_ofFreeAlgebra` — on polynomials without adjoints, evaluation is
-  `FreeAlgebra.lift`.
-* `TauCeti.StarPolynomial.lift_apply` — evaluation at `a` is free-algebra evaluation at
-  `withStar a`.
-* `TauCeti.StarPolynomial.span_range_list_prod_withStar` — the words in the generators and their
-  adjoints span the star polynomials.
-* `TauCeti.StarPolynomial.star_X_ne_X` — over a nontrivial ring no generator is self-adjoint.
+* {forward}`TauCeti.StarPolynomial.induction` — induction over scalars, generators and their
+  adjoints.
+* {forward}`TauCeti.StarPolynomial.hom_ext` — star algebra homomorphisms out of
+  {forward}`TauCeti.StarPolynomial` $`R\ \iota` are determined by their values on the generators.
+* {forward}`TauCeti.StarPolynomial.adjoin_range_X` — the generators generate
+  {forward}`TauCeti.StarPolynomial` $`R\ \iota` as a star algebra.
+* {forward}`TauCeti.StarPolynomial.range_lift` — the image of evaluation at $`a` is the unital
+  star subalgebra generated by the family $`a`.
+* {forward}`TauCeti.StarPolynomial.lift_ofFreeAlgebra` — on polynomials without adjoints,
+  evaluation is {name}`FreeAlgebra.lift`.
+* {forward}`TauCeti.StarPolynomial.lift_apply` — evaluation at $`a` is free-algebra evaluation at
+  {forward}`TauCeti.StarPolynomial.withStar` $`a`.
+* {forward}`TauCeti.StarPolynomial.span_range_list_prod_withStar` — the words in the generators
+  and their adjoints span the star polynomials.
+* {forward}`TauCeti.StarPolynomial.star_X_ne_X` — over a nontrivial ring no generator is
+  self-adjoint.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 4.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 4.
 -/
 
 public section
@@ -71,10 +80,11 @@ namespace TauCeti
 
 variable (R ι : Type*) [CommSemiring R]
 
-/-- The noncommutative *-polynomials over `R` in variables `Xᵢ`, `i : ι`: the free algebra on
-the letters `(i, false)`, standing for `Xᵢ`, and `(i, true)`, standing for its formal adjoint
-`Xᵢ*`. When `R` is a star ring it carries the involution conjugating coefficients, reversing words
-and exchanging `Xᵢ` with `Xᵢ*`, which makes it the free unital star `R`-algebra on `ι`. -/
+/-- The noncommutative \*-polynomials over {lean}`R` in variables $`X_i`, $`i \in \iota`: the free
+algebra on the letters {forward_lean}`(i, false)`, standing for $`X_i`, and
+{forward_lean}`(i, true)`, standing for its formal adjoint $`X_i^*`. When {lean}`R` is a star ring
+it carries the involution conjugating coefficients, reversing words and exchanging $`X_i` with
+$`X_i^*`, which makes it the free unital star {lean}`R`-algebra on {lean}`ι`. -/
 def StarPolynomial : Type _ :=
   FreeAlgebra R (ι × Bool)
 
@@ -91,16 +101,17 @@ instance {R : Type*} [CommRing R] : Ring (StarPolynomial R ι) :=
 
 variable {R ι}
 
-/-- The letter `x` of the underlying free algebra, as a star polynomial: `Xᵢ` for `x = (i, false)`
-and `Xᵢ*` for `x = (i, true)`. -/
+/-- The letter {lean}`x` of the underlying free algebra, as a star polynomial: $`X_i` for
+{forward_lean}`x = (i, false)` and $`X_i^*` for {forward_lean}`x = (i, true)`. -/
 private def gen (x : ι × Bool) : StarPolynomial R ι :=
   FreeAlgebra.ι R x
 
-/-- The generator `Xᵢ` of the star polynomials. Its formal adjoint is `star (X i)`. -/
+/-- The generator $`X_i` of the star polynomials. Its formal adjoint is
+$`\operatorname{star}(X(i))`. -/
 def X (i : ι) : StarPolynomial R ι :=
   gen (i, false)
 
-/-- Induction on star polynomials over the letters `Xᵢ` and `Xᵢ*` of the underlying free
+/-- Induction on star polynomials over the letters $`X_i` and $`X_i^*` of the underlying free
 algebra. -/
 @[elab_as_elim]
 private theorem induction_gen {motive : StarPolynomial R ι → Prop}
@@ -110,7 +121,7 @@ private theorem induction_gen {motive : StarPolynomial R ι → Prop}
     motive p :=
   FreeAlgebra.induction R (ι × Bool) algebraMap gen mul add p
 
-/-- Evaluation of the letters of the underlying free algebra in an `R`-algebra. -/
+/-- Evaluation of the letters of the underlying free algebra in an {lean}`R`-algebra. -/
 private def liftGen {A : Type*} [Semiring A] [Algebra R A] (f : ι × Bool → A) :
     StarPolynomial R ι →ₐ[R] A :=
   FreeAlgebra.lift R f
@@ -131,7 +142,7 @@ private theorem toMonoidAlgebra_gen (x : ι × Bool) :
     toMonoidAlgebra (gen (R := R) x) = MonoidAlgebra.single (FreeMonoid.of x) 1 :=
   FreeAlgebra.lift_ι_apply _ x
 
-/-- Reversal of words exchanging each generator with its formal adjoint, as an `R`-algebra map
+/-- Reversal of words exchanging each generator with its formal adjoint, as an {lean}`R`-algebra map
 to the opposite algebra. -/
 private def reverseSwap : StarPolynomial R ι →ₐ[R] (StarPolynomial R ι)ᵐᵒᵖ :=
   liftGen fun x ↦ MulOpposite.op (gen (x.1, !x.2))
@@ -163,7 +174,7 @@ private theorem conjCoeffs_algebraMap (r : R) :
     MonoidAlgebra.mapRingHom_comp_algebraMap, RingHom.comp_apply, starRingEnd_apply,
     AlgEquiv.commutes]
 
-/-- The involution of the star polynomials, before it is packaged as a `StarRing` instance. -/
+/-- The involution of the star polynomials, before it is packaged as a {name}`StarRing` instance. -/
 private def starAux (p : StarPolynomial R ι) : StarPolynomial R ι :=
   conjCoeffs (reverseSwap p).unop
 
@@ -191,7 +202,7 @@ private theorem starAux_starAux (p : StarPolynomial R ι) : starAux (starAux p) 
   | add p q hp hq => rw [starAux_add, starAux_add, hp, hq]
 
 /-- The involution of the star polynomials conjugates coefficients, reverses words and exchanges
-each generator `Xᵢ` with its formal adjoint `Xᵢ*`. -/
+each generator $`X_i` with its formal adjoint $`X_i^*`. -/
 @[no_expose]
 instance : StarRing (StarPolynomial R ι) where
   star := starAux
@@ -256,8 +267,8 @@ theorem hom_ext {f g : StarPolynomial R ι →⋆ₐ[R] A} (h : ∀ i, f (X i) =
 
 variable [StarModule R A]
 
-/-- Evaluation of the letters `Xᵢ ↦ a i` and `Xᵢ* ↦ star (a i)` commutes with the
-involutions. -/
+/-- Evaluation of the letters $`X_i \mapsto a i` and $`X_i^* \mapsto \operatorname{star}(a(i))`
+commutes with the involutions. -/
 private theorem liftGen_star (a : ι → A) (p : StarPolynomial R ι) :
     liftGen (fun x ↦ if x.2 then star (a x.1) else a x.1) (star p) =
       star (liftGen (fun x ↦ if x.2 then star (a x.1) else a x.1) p) := by
@@ -267,7 +278,7 @@ private theorem liftGen_star (a : ι → A) (p : StarPolynomial R ι) :
   | mul p q hp hq => rw [star_mul, map_mul, map_mul, hp, hq, star_mul]
   | add p q hp hq => rw [star_add, map_add, map_add, hp, hq, star_add]
 
-/-- Evaluation of the letters `Xᵢ ↦ a i` and `Xᵢ* ↦ star (a i)`. -/
+/-- Evaluation of the letters $`X_i \mapsto a i` and $`X_i^* \mapsto \operatorname{star}(a(i))`. -/
 private def liftAux (a : ι → A) : StarPolynomial R ι →⋆ₐ[R] A where
   toAlgHom := liftGen fun x ↦ if x.2 then star (a x.1) else a x.1
   map_star' := liftGen_star a
@@ -275,9 +286,11 @@ private def liftAux (a : ι → A) : StarPolynomial R ι →⋆ₐ[R] A where
 private theorem liftAux_X (a : ι → A) (i : ι) : liftAux a (X (R := R) i) = a i := by
   simp [liftAux, X, liftGen_gen]
 
-/-- The universal property of the star polynomials: a family `a : ι → A` in a star `R`-algebra
-extends uniquely to a star algebra homomorphism sending `Xᵢ` to `a i`, and hence `star (X i)` to
-`star (a i)`. Applied to a star polynomial `p`, `lift a p` is the evaluation of `p` at `a`. -/
+/-- The universal property of the star polynomials: a family $`a : \iota \to A` in a star
+{lean}`R`-algebra extends uniquely to a star algebra homomorphism sending $`X_i` to $`a(i)`, and
+hence $`\operatorname{star}(X(i))` to $`\operatorname{star}(a(i))`. Applied to a star polynomial
+$`p`, {forward}`TauCeti.StarPolynomial.lift` applied to $`a` and $`p` is the evaluation of $`p` at
+$`a`. -/
 def lift : (ι → A) ≃ (StarPolynomial R ι →⋆ₐ[R] A) where
   toFun := liftAux
   invFun f i := f (X i)
@@ -288,7 +301,7 @@ def lift : (ι → A) ≃ (StarPolynomial R ι →⋆ₐ[R] A) where
 theorem lift_X (a : ι → A) (i : ι) : lift a (X (R := R) i) = a i :=
   liftAux_X a i
 
-/-- Evaluation sends the formal adjoint `Xᵢ*` to the adjoint of `a i`. -/
+/-- Evaluation sends the formal adjoint $`X_i^*` to the adjoint of {lean}`a i`. -/
 @[simp]
 theorem lift_star_X (a : ι → A) (i : ι) : lift a (star (X (R := R) i)) = star (a i) := by
   rw [map_star, lift_X]
@@ -308,7 +321,8 @@ theorem comp_lift {B : Type*} [Semiring B] [Algebra R B] [StarRing B] [StarModul
     (f : A →⋆ₐ[R] B) (a : ι → A) : f.comp (lift a) = lift (R := R) (f ∘ a) :=
   hom_ext fun i ↦ by simp
 
-/-- The image of evaluation at `a` is the unital star subalgebra generated by the family `a`. -/
+/-- The image of evaluation at {lean}`a` is the unital star subalgebra generated by the family
+{lean}`a`. -/
 theorem range_lift (a : ι → A) :
     (lift (R := R) a).range = StarAlgebra.adjoin R (Set.range a) := by
   rw [StarAlgHom.range_eq_map_top, ← adjoin_range_X, StarAlgHom.map_adjoin, ← Set.range_comp]
@@ -316,8 +330,8 @@ theorem range_lift (a : ι → A) :
   funext i
   exact lift_X a i
 
-/-- Over a nontrivial ring no generator is self-adjoint: its adjoint `star (X i)` is a separate
-variable. -/
+/-- Over a nontrivial ring no generator is self-adjoint: its adjoint $`\operatorname{star}(X(i))` is
+a separate variable. -/
 theorem star_X_ne_X [Nontrivial R] (i : ι) : star (X (R := R) i) ≠ X i := by
   rw [star_X, X]
   intro h
@@ -326,8 +340,8 @@ theorem star_X_ne_X [Nontrivial R] (i : ι) : star (X (R := R) i) ≠ X i := by
 end Star
 
 variable (R ι) in
-/-- The noncommutative polynomials in the variables `Xᵢ`, without their adjoints, mapped into the
-star polynomials by sending each `Xᵢ` to `Xᵢ`. -/
+/-- The noncommutative polynomials in the variables $`X_i`, without their adjoints, mapped into the
+star polynomials by sending each $`X_i` to $`X_i`. -/
 def ofFreeAlgebra : FreeAlgebra R ι →ₐ[R] StarPolynomial R ι :=
   FreeAlgebra.lift R X
 
@@ -336,7 +350,7 @@ theorem ofFreeAlgebra_ι (i : ι) : ofFreeAlgebra R ι (FreeAlgebra.ι R i) = X 
   FreeAlgebra.lift_ι_apply X i
 
 /-- On polynomials without adjoints, evaluating a star polynomial is evaluating the
-noncommutative polynomial with `FreeAlgebra.lift`. -/
+noncommutative polynomial with {name}`FreeAlgebra.lift`. -/
 @[simp]
 theorem lift_ofFreeAlgebra [StarRing R] {A : Type*} [Semiring A] [Algebra R A] [StarRing A]
     [StarModule R A] (a : ι → A) (p : FreeAlgebra R ι) :
@@ -348,8 +362,9 @@ theorem lift_ofFreeAlgebra [StarRing R] {A : Type*} [Semiring A] [Algebra R A] [
 
 section WithStar
 
-/-- The family of the variables and their adjoints indexed by `ι × Bool`: the letter `(i, false)`
-takes the value `a i` and the letter `(i, true)` takes the value `star (a i)`. -/
+/-- The family of the variables and their adjoints indexed by {lean}`ι × Bool`: the letter
+{forward_lean}`(i, false)` takes the value $`a(i)` and the letter {forward_lean}`(i, true)` takes
+the value $`\operatorname{star}(a(i))`. -/
 def withStar {A : Type*} [Star A] (a : ι → A) (x : ι × Bool) : A :=
   if x.2 then star (a x.1) else a x.1
 
@@ -374,7 +389,7 @@ theorem withStar_comp {A κ : Type*} [Star A] (a : ι → A) (r : κ → ι) :
   funext x
   simp [withStar_def, Function.comp_def]
 
-/-- For a selfadjoint family, `withStar a` forgets whether a letter is an adjoint. -/
+/-- For a selfadjoint family, {lean}`withStar a` forgets whether a letter is an adjoint. -/
 theorem withStar_eq_comp_fst {A : Type*} [Star A] {a : ι → A} (ha : ∀ i, IsSelfAdjoint (a i)) :
     withStar a = a ∘ Prod.fst := by
   funext x
@@ -383,8 +398,9 @@ theorem withStar_eq_comp_fst {A : Type*} [Star A] {a : ι → A} (ha : ∀ i, Is
   · exact (ha i).star_eq
 
 variable (R ι) in
-/-- The identification of the star polynomials with the free algebra on the letters `(i, false)`,
-standing for `Xᵢ`, and `(i, true)`, standing for `Xᵢ*`. It forgets the star structure. -/
+/-- The identification of the star polynomials with the free algebra on the letters
+{forward_lean}`(i, false)`, standing for $`X_i`, and {forward_lean}`(i, true)`, standing for
+$`X_i^*`. It forgets the star structure. -/
 def toFreeAlgebra : StarPolynomial R ι ≃ₐ[R] FreeAlgebra R (ι × Bool) :=
   AlgEquiv.refl
 
@@ -399,7 +415,8 @@ theorem toFreeAlgebra_star_X (i : ι) :
     toFreeAlgebra R ι (star (X i)) = FreeAlgebra.ι R (i, true) :=
   congrArg (toFreeAlgebra R ι) (star_X i)
 
-/-- The words in the generators and their adjoints span the star polynomials as an `R`-module. -/
+/-- The words in the generators and their adjoints span the star polynomials as an {lean}`R`-module.
+-/
 theorem span_range_list_prod_withStar :
     Submodule.span R (Set.range fun w : List (ι × Bool) ↦ (w.map (withStar (X (R := R)))).prod) =
       ⊤ := by
@@ -421,8 +438,8 @@ theorem span_range_list_prod_withStar :
 
 variable {A : Type*} [Semiring A] [Algebra R A] [StarRing A] [StarModule R A]
 
-/-- Evaluating a star polynomial at `a` is evaluating the corresponding element of the free
-algebra at the family `withStar a` of the values and their adjoints. -/
+/-- Evaluating a star polynomial at {lean}`a` is evaluating the corresponding element of the free
+algebra at the family {lean}`withStar a` of the values and their adjoints. -/
 theorem lift_apply (a : ι → A) (p : StarPolynomial R ι) :
     lift a p = FreeAlgebra.lift R (withStar a) (toFreeAlgebra R ι p) :=
   (rfl)

@@ -7,34 +7,41 @@ module
 
 public import Mathlib.Algebra.Algebra.Opposite
 public import Mathlib.Basic.Complex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conjugate opposite of a complex algebra
 
-For a complex algebra `A`, `TauCeti.ConjOpposite A` is the opposite ring `Aᵐᵒᵖ` on which complex
-scalars act through complex conjugation, `r • x = conj r • x`. A complex algebra map
-`B →ₐ[ℂ] ConjOpposite A` is the same as a conjugate-linear antimultiplicative map `B → A`, so star
-structures on algebras given by a presentation are obtained from the universal property of the
-presentation as complex algebra maps into `ConjOpposite`.
+For a complex algebra $`A`, {forward_lean}`TauCeti.ConjOpposite A` is the opposite ring $`A^{mop}`
+on which complex scalars act through complex conjugation,
+$`r \cdot x = \operatorname{conj}(r) \cdot x`. A complex algebra map from $`B` to
+{forward}`TauCeti.ConjOpposite` of $`A` is the same as a conjugate-linear antimultiplicative map
+$`B \to A`, so star structures on algebras given by a presentation are obtained from the universal
+property of the presentation as complex algebra maps into
+{forward (full := TauCeti.ConjOpposite)}`ConjOpposite`.
 
 ## Main definitions
 
-* `TauCeti.ConjOpposite`: the opposite ring with conjugated complex scalar action.
-* `TauCeti.ConjOpposite.toConj`, `TauCeti.ConjOpposite.ofConj`: the identifications with `A`.
+* {forward}`TauCeti.ConjOpposite`: the opposite ring with conjugated complex scalar action.
+* {forward}`TauCeti.ConjOpposite.toConj`, {forward}`TauCeti.ConjOpposite.ofConj`: the
+  identifications with $`A`.
 
 ## Implementation notes
 
-The algebra structure is `Algebra.compHom` along `starRingEnd ℂ`. The scalars are fixed to `ℂ`
-rather than an arbitrary commutative star ring because a type synonym taking the scalar ring as
-an argument would not use it in its body.
+The algebra structure is {name}`Algebra.compHom` along {lean}`starRingEnd ℂ`. The scalars are fixed
+to $`\mathbb{C}` rather than an arbitrary commutative star ring because a type synonym taking the
+scalar ring as an argument would not use it in its body.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The opposite ring of a complex algebra `A`, on which complex scalars act through complex
-conjugation. A complex algebra map into it is a conjugate-linear antimultiplicative map into `A`. -/
+/-- The opposite ring of a complex algebra {lean}`A`, on which complex scalars act through complex
+conjugation. A complex algebra map into it is a conjugate-linear antimultiplicative map into
+{lean}`A`. -/
 @[expose]
 def ConjOpposite (A : Type*) : Type _ := Aᵐᵒᵖ
 
@@ -42,10 +49,10 @@ namespace ConjOpposite
 
 variable {A : Type*}
 
-/-- An element of `A`, viewed in the conjugate opposite algebra. -/
+/-- An element of {lean}`A`, viewed in the conjugate opposite algebra. -/
 def toConj (x : A) : ConjOpposite A := MulOpposite.op x
 
-/-- The underlying element of `A` of an element of the conjugate opposite algebra. -/
+/-- The underlying element of {lean}`A` of an element of the conjugate opposite algebra. -/
 def ofConj (x : ConjOpposite A) : A := MulOpposite.unop x
 
 @[simp] theorem ofConj_toConj (x : A) : ofConj (toConj x) = x := (rfl)

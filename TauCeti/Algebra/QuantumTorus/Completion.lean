@@ -10,22 +10,27 @@ public import TauCeti.RingTheory.FilteredAlgebra.AlgHom
 public import TauCeti.Algebra.Lie.Filtered.BCH
 
 import TauCeti.Algebra.Lie.InnerAutomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completions and conjugation actions on based quantum tori
 
-For positive degree data `(L, P, δ)`, lattice maps along `TauCeti.PositiveDegreeMap` and coefficient
-ring maps extend continuously to the completions of the degree filtration
-`TauCeti.QuantumTorus.positiveFiltration` (`TauCeti.QuantumTorus.mapCompletionLattice`,
-`TauCeti.QuantumTorus.mapCompletionRingHom`). Over a commutative `ℚ`-algebra, the commutator action
-of the strictly positive Lie algebra integrates via `TauCeti.AlgFiltration.completedBCHAction` to
-an action of the completed BCH group on the completed positive subalgebra by `R`-algebra
-automorphisms (`TauCeti.QuantumTorus.completedConjugationAction`), acting at each finite order by
+For positive degree data $`(L, P, \delta)`, lattice maps along {name}`TauCeti.PositiveDegreeMap` and
+coefficient ring maps extend continuously to the completions of the degree filtration
+{name}`TauCeti.QuantumTorus.positiveFiltration`
+({forward}`TauCeti.QuantumTorus.mapCompletionLattice`,
+{forward}`TauCeti.QuantumTorus.mapCompletionRingHom`). Over a commutative $`\mathbb{Q}`-algebra, the
+commutator action of the strictly positive Lie algebra integrates via
+{name}`TauCeti.AlgFiltration.completedBCHAction` to an action of the completed BCH group on the
+completed positive subalgebra by $`R`-algebra automorphisms
+({forward}`TauCeti.QuantumTorus.completedConjugationAction`), acting at each finite order by
 conjugation by exponentials and intertwining coefficient maps.
 
 ## References
 
-* T. Mandel, *Scattering diagrams, theta functions, and refined tropical curve counts*,
+* T. Mandel, _Scattering diagrams, theta functions, and refined tropical curve counts_,
   Example 2.1(iii), for the completion of the positive subalgebra and the conjugation action.
 -/
 
@@ -52,7 +57,7 @@ noncomputable def mapCompletionLattice (T : PositiveDegreeMap d e)
     (mapPositiveLattice u T.toAddMonoidHom T.mapsTo hΛ) T.modulus
     T.monotone_modulus (positiveFiltration_ideal_le_comap_mapPositiveLattice u T hΛ)
 
-/-- The completed lattice map extends `mapPositiveLattice` on embedded elements. -/
+/-- The completed lattice map extends {name}`mapPositiveLattice` on embedded elements. -/
 @[simp]
 theorem mapCompletionLattice_toCompletion (T : PositiveDegreeMap d e)
     (hΛ : ∀ a b, Λ' (T a) (T b) = Λ a b) (x : positiveSubalgebra d.monoid u Λ) :
@@ -61,8 +66,8 @@ theorem mapCompletionLattice_toCompletion (T : PositiveDegreeMap d e)
         (mapPositiveLattice u T.toAddMonoidHom T.mapsTo hΛ x) :=
   AlgFiltration.mapCompletionₐ_toCompletion ..
 
-/-- At order `k`, the completed lattice map is the quotient map induced by `mapPositiveLattice`
-from order `T.modulus k` of the source. -/
+/-- At order {lean}`k`, the completed lattice map is the quotient map induced by
+{name}`mapPositiveLattice` from order {lean}`T.modulus k` of the source. -/
 theorem projection_mapCompletionLattice (T : PositiveDegreeMap d e)
     (hΛ : ∀ a b, Λ' (T a) (T b) = Λ a b) (k : ℕ)
     (x : (positiveFiltration d u Λ).completion) :
@@ -113,7 +118,7 @@ noncomputable def mapCompletionRingHom (φ : R →+* S) (hφ : φ (u : R) = u') 
     (mapPositiveRingHom Λ φ hφ) id monotone_id
     (fun k ↦ positiveFiltration_ideal_le_comap_mapPositiveRingHom Λ φ hφ (k + 1))
 
-/-- The completed coefficient map extends `mapPositiveRingHom` on embedded elements. -/
+/-- The completed coefficient map extends {name}`mapPositiveRingHom` on embedded elements. -/
 @[simp]
 theorem mapCompletionRingHom_toCompletion (φ : R →+* S) (hφ : φ (u : R) = u')
     (x : positiveSubalgebra d.monoid u Λ) :
@@ -121,8 +126,8 @@ theorem mapCompletionRingHom_toCompletion (φ : R →+* S) (hφ : φ (u : R) = u
       (positiveFiltration d u' Λ).toCompletion (mapPositiveRingHom Λ φ hφ x) :=
   AlgFiltration.mapCompletion_toCompletion ..
 
-/-- At order `k`, the completed coefficient map is the quotient map induced by
-`mapPositiveRingHom`. -/
+/-- At order {lean}`k`, the completed coefficient map is the quotient map induced by
+{name}`mapPositiveRingHom`. -/
 theorem projection_mapCompletionRingHom (φ : R →+* S) (hφ : φ (u : R) = u') (k : ℕ)
     (x : (positiveFiltration d u Λ).completion) :
     (positiveFiltration d u' Λ).projection k (mapCompletionRingHom (d := d) Λ φ hφ x) =
@@ -189,15 +194,15 @@ section Def
 
 variable (d : PositiveDegrees L) (u : Rˣ) (Λ : LinearMap.BilinForm ℤ L) [DecidableEq L]
 
-/-- The completed BCH group of `strictlyPositiveSubmodule d u Λ` acts on the completed
-positive subalgebra by `R`-algebra automorphisms. -/
+/-- The completed BCH group of {lean}`strictlyPositiveSubmodule d u Λ` acts on the completed
+positive subalgebra by {lean}`R`-algebra automorphisms. -/
 noncomputable def completedConjugationAction :
     d.completedBCHGroup (fun n ↦ (strictlyPositiveGrading d u Λ n).restrictScalars ℚ) →*
       ((positiveFiltration d u Λ).completion ≃ₐ[R] (positiveFiltration d u Λ).completion) :=
   (positiveFiltration d u Λ).completedBCHAction d (strictlyPositiveGrading d u Λ)
 
-/-- At order `k`, the completed conjugation action is the truncated BCH action of the order-`k`
-projection of the group element on the order-`k` projection. -/
+/-- At order {lean}`k`, the completed conjugation action is the truncated BCH action of the
+order-{lean}`k` projection of the group element on the order-{lean}`k` projection. -/
 @[simp]
 theorem projection_completedConjugationAction
     (g : d.completedBCHGroup (fun n ↦ (strictlyPositiveGrading d u Λ n).restrictScalars ℚ))
@@ -207,8 +212,8 @@ theorem projection_completedConjugationAction
         (CompletedGroup.projection k g) ((positiveFiltration d u Λ).projection k a) :=
   (positiveFiltration d u Λ).projection_completedBCHAction d (strictlyPositiveGrading d u Λ) g a k
 
-/-- On finite-order quotients, the completed conjugation action of `expToCompletion x` is
-conjugation by the nilpotent exponential of `x`. -/
+/-- On finite-order quotients, the completed conjugation action of
+$`\operatorname{expToCompletion}(x)` is conjugation by the nilpotent exponential of {lean}`x`. -/
 theorem projection_completedConjugationAction_expToCompletion
     (x : strictlyPositiveSubmodule d u Λ)
     (a : (positiveFiltration d u Λ).completion) (k : ℕ) :

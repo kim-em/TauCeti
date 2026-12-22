@@ -7,25 +7,27 @@ module
 
 public import TauCeti.Algebra.TypeAHeckeAlgebra.JucysMurphy.Finite
 
+set_option doc.verso true
+
 /-!
 # PBW expansions of the Jucys–Murphy elements
 
-The additive Jucys–Murphy element on strand `k`, with strands counted from zero, is
-`q⁻¹ • ∑ j < k, T_(j,k)`. Here `T_(j,k)` is the PBW element of the transposition, not
+The additive Jucys–Murphy element on strand $`k`, with strands counted from zero, is
+$`q^{-1} \sum_{j < k} T_{j,k}`. Here $`T_{j,k}` is the PBW element of the transposition, not
 conjugation of a generator by a Hecke unit. The normalized element is consequently
-`1 + (q - q⁻¹) • ∑ j < k, T_(j,k)`.
+$`1 + (q - q^{-1}) \sum_{j < k} T_{j,k}`.
 
 These identities express the recursively defined commuting elements in the permutation basis,
 so their action on tableau modules can be computed by the PBW multiplication rules. They hold
 over every commutative ring and every unit parameter, including repeated-root fibers and
-`q² = 1`; no quantum integer is inverted. The coordinate formula specifies the coefficient
+$`q^2 = 1`; no quantum integer is inverted. The coordinate formula specifies the coefficient
 at every permutation, including the empty sum on strand zero.
 
 ## References
 
 * G. E. Murphy, *On the representation theory of the symmetric groups and associated Hecke
   algebras*, J. Algebra 152 (1992), 492–513.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Chapter 3.
 -/
 
@@ -66,7 +68,7 @@ theorem T_mul_Tw_swap_mul_T (i : Fin (n - 1)) (j : Fin n) (hj : j < strand i) :
   simp only [transposition_eq_swap, Equiv.swap_apply_of_ne_of_ne hji hjs,
     Equiv.swap_apply_left]
 
-/-- The additive Jucys–Murphy element has constant coefficient `q⁻¹` on the PBW
+/-- The additive Jucys–Murphy element has constant coefficient $`q^{-1}` on the PBW
 transpositions joining its strand to an earlier strand, and no other terms. -/
 theorem additiveJucysMurphy_eq_smul_sum_Tw_swap (k : Fin n) :
     additiveJucysMurphy q k =
@@ -108,8 +110,8 @@ theorem additiveJucysMurphy_eq_smul_sum_Tw_swap (k : Fin n) :
         rw [← Tw_simple (permCoxeterSystem (n + 1)) i, permCoxeterSystem_simple,
           transposition_eq_swap_castSucc_succ, hlast]
 
-/-- The normalized Jucys–Murphy element has identity term `1` and coefficient
-`q - q⁻¹` on each transposition joining its strand to an earlier strand. -/
+/-- The normalized Jucys–Murphy element has identity term $`1` and coefficient
+$`q - q^{-1}` on each transposition joining its strand to an earlier strand. -/
 theorem jucysMurphy_eq_one_add_smul_sum_Tw_swap (k : Fin n) :
     jucysMurphy q k = 1 + ((q : R) - ↑q⁻¹) • ∑ j : Fin k.val,
       Tw q (permCoxeterSystem n) (Equiv.swap (j.castLE (Nat.le_of_lt k.isLt)) k) := by
@@ -122,7 +124,7 @@ theorem jucysMurphy_eq_one_add_smul_sum_Tw_swap (k : Fin n) :
 
 open Classical in
 /-- The PBW coordinates of an additive Jucys–Murphy element. Only transpositions with
-an earlier strand occur, each exactly once and with coefficient `q⁻¹`. -/
+an earlier strand occur, each exactly once and with coefficient $`q^{-1}`. -/
 @[simp]
 theorem basisTw_repr_additiveJucysMurphy (k : Fin n) (w : Equiv.Perm (Fin n)) :
     (basisTw q (permCoxeterSystem n)).repr (additiveJucysMurphy q k) w =
@@ -147,7 +149,7 @@ theorem basisTw_repr_additiveJucysMurphy (k : Fin n) (w : Equiv.Perm (Fin n)) :
 
 open Classical in
 /-- The PBW coordinates of the normalized Jucys–Murphy element, including its identity term.
-The transposition coefficients vanish at `q = q⁻¹`, while the additive coordinates need not. -/
+The transposition coefficients vanish at $`q = q^{-1}`, while the additive coordinates need not. -/
 @[simp]
 theorem basisTw_repr_jucysMurphy (k : Fin n) (w : Equiv.Perm (Fin n)) :
     (basisTw q (permCoxeterSystem n)).repr (jucysMurphy q k) w =

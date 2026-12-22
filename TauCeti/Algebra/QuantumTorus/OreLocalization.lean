@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Group.UniqueProds.TorsionFree
 public import TauCeti.Algebra.MonoidAlgebra.Twisted.Ore
 public import TauCeti.RingTheory.OreLocalization.Ring
 
+set_option doc.verso true
+
 /-!
 # Bar on the skew field of a quantum torus
 
@@ -32,13 +34,13 @@ local notation "F" => OreLocalization T⁰ T
 variable (u Λ)
 
 /-- The canonical bar anti-automorphism on the skew field of fractions of
-`QuantumTorus R L u Λ`. -/
+{lean}`QuantumTorus R L u Λ`. -/
 noncomputable def oreBarRingEquiv (σ : R ≃+* R)
     (hσu : BarCondition σ u Λ) : F ≃+* Fᵐᵒᵖ :=
   (QuantumTorus.barRingEquiv σ hσu).oreLocalizationOp
     (QuantumTorus.barRingEquiv σ hσu).unop_mem_nonZeroDivisors_iff
 
-/-- The unopped bar map on the skew field of fractions of `QuantumTorus R L u Λ`. -/
+/-- The unopped bar map on the skew field of fractions of {lean}`QuantumTorus R L u Λ`. -/
 noncomputable def oreBar (σ : R ≃+* R)
     (hσu : BarCondition σ u Λ) (x : F) : F :=
   MulOpposite.unop (oreBarRingEquiv u Λ σ hσu x)

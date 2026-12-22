@@ -10,29 +10,32 @@ public import TauCeti.Algebra.TypeAHeckeAlgebra.JucysMurphy.Basic
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Embedding
 public import Mathlib.LinearAlgebra.SesquilinearForm.Basic
 public import TauCeti.Algebra.TypeAHeckeAlgebra.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jucys–Murphy elements in the finite Hecke tower
 
-The elements `jucysMurphy q i` and `additiveJucysMurphy q i`, for `i : Fin n`, live in the
-finite presentation on `n` strands. They are the preimages of the corresponding infinite
-Jucys–Murphy elements under the proved stage isomorphism. Their recursion, pairwise
-commutation and compatibility with adding a last strand are consequently independent of any
-choice of reduced words or basis.
+The elements $`\operatorname{jucysMurphy}(q, i)` and $`\operatorname{additiveJucysMurphy}(q, i)`,
+for {forward_lean}`(i : Fin n)`, live in the finite presentation on $`n` strands. They are the
+preimages of the corresponding infinite Jucys–Murphy elements under the proved stage isomorphism.
+Their recursion, pairwise commutation and compatibility with adding a last strand are consequently
+independent of any choice of reduced words or basis.
 
-With `Q = q²`, the additive elements satisfy `J_i = 1 + (Q - 1) L_i`. They are defined even
-at `Q = 1`, without dividing by `Q - 1`. The last element centralizes the preceding stage;
-these are the commuting elements used to distinguish successive branches of finite Hecke
-modules. Self-adjointness for the real-parameter involution is proved in
-`TauCeti.Algebra.TypeAHeckeAlgebra.JucysMurphy.Star`; for any representation and any bilinear
-form for which the generators act self-adjointly, so do the additive elements
-(`TauCeti.TypeAHeckeAlgebra.isSelfAdjoint_additiveJucysMurphy_of_forall_isSelfAdjoint_T`).
+With $`Q = q^2`, the additive elements satisfy $`J_i = 1 + (Q - 1) L_i`. They are defined even at
+$`Q = 1`, without dividing by $`Q - 1`. The last element centralizes the preceding stage; these are
+the commuting elements used to distinguish successive branches of finite Hecke modules.
+Self-adjointness for the real-parameter involution is proved in
+{module -checked}`TauCeti.Algebra.TypeAHeckeAlgebra.JucysMurphy.Star`; for any representation and
+any bilinear form for which the generators act self-adjointly, so do the additive elements
+({forward}`TauCeti.TypeAHeckeAlgebra.isSelfAdjoint_additiveJucysMurphy_of_forall_isSelfAdjoint_T`).
 
 ## References
 
 * G. E. Murphy, *On the representation theory of the symmetric groups and associated Hecke
   algebras*, J. Algebra 152 (1992), 492–513.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999).
 -/
 
@@ -43,16 +46,16 @@ namespace TauCeti.TypeAHeckeAlgebra
 variable {R : Type*} [CommRing R] {q : Rˣ} {n : ℕ}
 
 variable (q) in
-/-- The normalized Jucys–Murphy element attached to strand `i`, counted from zero, in the
-finite Hecke algebra. Its image in the infinite algebra is `J_i`. -/
+/-- The normalized Jucys–Murphy element attached to strand {lean}`i`, counted from zero, in the
+finite Hecke algebra. Its image in the infinite algebra is $`J_i`. -/
 noncomputable def jucysMurphy (i : Fin n) : TypeAHeckeAlgebra R q n :=
   (stageEquiv R q n).symm ⟨InfiniteTypeAHeckeAlgebra.jucysMurphy q i,
     InfiniteTypeAHeckeAlgebra.stage_mono (Nat.succ_le_of_lt i.isLt)
       (InfiniteTypeAHeckeAlgebra.jucysMurphy_mem_stage i)⟩
 
 variable (q) in
-/-- The additive Jucys–Murphy element attached to strand `i`, counted from zero. Unlike the
-expression `(J_i - 1) / (q² - 1)`, this definition is valid also at `q² = 1`. -/
+/-- The additive Jucys–Murphy element attached to strand {lean}`i`, counted from zero. Unlike the
+expression $`(J_i - 1) / (q^2 - 1)`, this definition is valid also at $`q^2 = 1`. -/
 noncomputable def additiveJucysMurphy (i : Fin n) : TypeAHeckeAlgebra R q n :=
   (stageEquiv R q n).symm ⟨InfiniteTypeAHeckeAlgebra.additiveJucysMurphy q i,
     InfiniteTypeAHeckeAlgebra.stage_mono (Nat.succ_le_of_lt i.isLt)
@@ -78,19 +81,19 @@ theorem toInfinite_additiveJucysMurphy (i : Fin n) :
       InfiniteTypeAHeckeAlgebra.additiveJucysMurphy q i := by
   simp [additiveJucysMurphy]
 
-/-- The normalized Jucys–Murphy element of the first strand is `1`. -/
+/-- The normalized Jucys–Murphy element of the first strand is $`1`. -/
 @[simp]
 theorem jucysMurphy_zero [NeZero n] : jucysMurphy q (0 : Fin n) = 1 := by
   apply toInfinite_injective R q n
   simp
 
-/-- The additive Jucys–Murphy element of the first strand is `0`. -/
+/-- The additive Jucys–Murphy element of the first strand is $`0`. -/
 @[simp]
 theorem additiveJucysMurphy_zero [NeZero n] : additiveJucysMurphy q (0 : Fin n) = 0 := by
   apply toInfinite_injective R q n
   simp
 
-/-- The finite normalized recursion `J_(k+1) = T_k J_k T_k`. -/
+/-- The finite normalized recursion $`J_{k+1} = T_k J_k T_k`. -/
 theorem jucysMurphy_succ (k : ℕ) (hk : k + 1 < n) :
     jucysMurphy q ⟨k + 1, hk⟩ =
       T q ⟨k, by omega⟩ * jucysMurphy q ⟨k, by omega⟩ * T q ⟨k, by omega⟩ := by
@@ -126,7 +129,7 @@ theorem isUnit_jucysMurphy (i : Fin n) : IsUnit (jucysMurphy q i) := by
       exact ((isUnit_T _).mul (ih (by omega))).mul (isUnit_T _)
   exact hunit i i.isLt
 
-/-- The finite additive recursion, with no denominator `q² - 1`. -/
+/-- The finite additive recursion, with no denominator $`q^2 - 1`. -/
 theorem additiveJucysMurphy_succ (k : ℕ) (hk : k + 1 < n) :
     additiveJucysMurphy q ⟨k + 1, hk⟩ =
       T q ⟨k, by omega⟩ * additiveJucysMurphy q ⟨k, by omega⟩ * T q ⟨k, by omega⟩ +
@@ -135,7 +138,7 @@ theorem additiveJucysMurphy_succ (k : ℕ) (hk : k + 1 < n) :
   simp only [map_add, map_mul, map_smul, toInfinite_additiveJucysMurphy, toInfinite_T,
     InfiniteTypeAHeckeAlgebra.additiveJucysMurphy_succ]
 
-/-- Coefficient change preserves the additive Jucys–Murphy elements, including at `q² = 1`. -/
+/-- Coefficient change preserves the additive Jucys–Murphy elements, including at $`q^2 = 1`. -/
 @[simp]
 theorem map_additiveJucysMurphy {S : Type*} [CommRing S] [Algebra R S] {q' : Sˣ}
     (h : algebraMap R S q = q') (i : Fin n) :
@@ -151,7 +154,7 @@ theorem map_additiveJucysMurphy {S : Type*} [CommRing S] [Algebra R S] {q' : Sˣ
     simp only [additiveJucysMurphy_succ i hi, map_add, map_mul, map_smul, map_T, ih]
     rw [← algebraMap_smul S, hinv]
 
-/-- The finite additive recursion in the normalization `g_k = q • T k`, `Q = q²`. -/
+/-- The finite additive recursion in the normalization $`g_k = q \cdot T k`, $`Q = q^2`. -/
 theorem additiveJucysMurphy_succ_eq_smul (k : ℕ) (hk : k + 1 < n) :
     additiveJucysMurphy q ⟨k + 1, hk⟩ =
       ((↑q⁻¹ : R) ^ 2) •
@@ -161,7 +164,7 @@ theorem additiveJucysMurphy_succ_eq_smul (k : ℕ) (hk : k + 1 < n) :
   simpa only [map_smul, map_add, map_mul, toInfinite_additiveJucysMurphy, toInfinite_T,
     smul_add] using InfiniteTypeAHeckeAlgebra.additiveJucysMurphy_succ_eq_smul k
 
-/-- The normalized and additive finite elements satisfy `J_i = 1 + (q² - 1) L_i`. -/
+/-- The normalized and additive finite elements satisfy $`J_i = 1 + (q^2 - 1) L_i`. -/
 theorem jucysMurphy_eq_one_add_smul_additiveJucysMurphy (i : Fin n) :
     jucysMurphy q i = 1 + ((q : R) ^ 2 - 1) • additiveJucysMurphy q i := by
   apply toInfinite_injective R q n
@@ -169,7 +172,7 @@ theorem jucysMurphy_eq_one_add_smul_additiveJucysMurphy (i : Fin n) :
     toInfinite_additiveJucysMurphy] using
     InfiniteTypeAHeckeAlgebra.jucysMurphy_eq_one_add_smul_additiveJucysMurphy i.val
 
-/-- At `q² = 1` the normalized elements collapse to `1`, while the additive family remains
+/-- At $`q^2 = 1` the normalized elements collapse to $`1`, while the additive family remains
 defined without division. -/
 @[simp]
 theorem jucysMurphy_eq_one_of_sq_eq_one (h : (q : R) ^ 2 = 1) (i : Fin n) :
@@ -288,7 +291,7 @@ section Representation
 variable {M : Type*} [AddCommGroup M] [Module R M]
   {ρ : TypeAHeckeAlgebra R q n →ₐ[R] Module.End R M} {B : LinearMap.BilinForm R M}
 
-/-- If the generators of `H_n(q)` act self-adjointly for a bilinear form, so do the additive
+/-- If the generators of $`H_n(q)` act self-adjointly for a bilinear form, so do the additive
 Jucys–Murphy elements. -/
 theorem isSelfAdjoint_additiveJucysMurphy_of_forall_isSelfAdjoint_T
     (hB : ∀ i, B.IsSelfAdjoint (ρ (T q i))) (i : Fin n) :

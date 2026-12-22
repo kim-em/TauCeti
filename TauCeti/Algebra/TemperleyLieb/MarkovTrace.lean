@@ -13,78 +13,92 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.QuadraticAlgebra.Defs
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.Algebra.Subalgebra.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Markov trace on the Temperley-Lieb algebra
 
-A *Markov trace* on the tower of Temperley-Lieb algebras `TemperleyLieb R δ n` is a family of
-linear functionals `tr` with `tr (x * y) = tr (y * x)` that is compatible with adding a strand:
-`tr (strandIncl x) = δ * tr x`, and `tr (strandIncl x * e (Fin.last n)) = tr x`. Composed with
+A _Markov trace_ on the tower of Temperley-Lieb algebras
+$`\operatorname{TemperleyLieb}(R, \delta, n)` is a family of linear functionals $`\operatorname{tr}`
+with $`\operatorname{tr} (x \cdot y) = \operatorname{tr} (y \cdot x)` that is compatible with adding
+a strand: $`tr(\operatorname{strandIncl}(x)) = \delta \cdot tr x`, and
+$`\operatorname{tr}(\operatorname{strandIncl}(x) \cdot e_n) = \operatorname{tr}(x)`. Composed with
 the Jones representation of the braid group it is the braid route to the Kauffman bracket and the
 Jones polynomial: the trace property gives invariance under conjugation of braids, and the two
 compatibilities give invariance under the Markov stabilization move. This file constructs such a
-trace, `TauCeti.TemperleyLieb.markovTrace`, for every loop value of the form `δ = -(q + q⁻¹)` with
-`q` a unit, normalized by `tr 1 = δ ^ n`.
+trace, {forward}`TauCeti.TemperleyLieb.markovTrace`, for every loop value of the form
+$`\delta = -(q + q^{-1})` with $`q` a unit, normalized by $`tr 1 = \delta^n`.
 
-The construction is the spin (vertex) model. The algebra on `n` strands acts on functions of
-`n` spins `s : Fin n → Bool`: the generator `e i` acts as `spinGenerator q j k` on the strands
-`j = i`, `k = i + 1`, the identity on the other strands tensored with the rank-one matrix
-`cup ⊗ cap` on these two, where the cup vector `spinCup q` and the cap covector `spinCap q` are
-supported on the two antiparallel pairs of spins:
+The construction is the spin (vertex) model. The algebra on $`n` strands acts on functions of $`n`
+spins $`s : \operatorname{Fin}(n) \to \operatorname{Bool}`: the generator $`e_i` acts as
+{forward}`TauCeti.TemperleyLieb.spinGenerator` applied to $`q`, $`j`, $`k` on the strands $`j = i`,
+$`k = i + 1`, the identity on the other strands tensored with the rank-one matrix
+$`\operatorname{cup} \otimes \operatorname{cap}` on these two, where the cup vector
+{forward}`TauCeti.TemperleyLieb.spinCup` at $`q` and the cap covector
+{forward}`TauCeti.TemperleyLieb.spinCap` at $`q` are supported on the two antiparallel pairs of
+spins:
 
-* `cup (true, false) = -q`, `cup (false, true) = 1`;
-* `cap (true, false) = 1`, `cap (false, true) = -q⁻¹`.
+* $`\operatorname{cup}(\mathrm{true}, \mathrm{false}) = -q`,
+  $`\operatorname{cup}(\mathrm{false}, \mathrm{true}) = 1`;
+* $`\operatorname{cap}(\mathrm{true}, \mathrm{false}) = 1`,
+  $`\operatorname{cap}(\mathrm{false}, \mathrm{true}) = -q^{-1}`.
 
 These matrices satisfy the three families of Temperley-Lieb relations, which is what makes
-`TauCeti.TemperleyLieb.spinRep` an algebra map: the quadratic relation, since closing a loop
-gives `cap · cup = -(q + q⁻¹) = δ`; the adjacent zigzag relations, since the two zigzag
-contractions of a cup with a cap are the identity; and the distant commutation relation, since
-generator matrices on disjoint pairs of strands commute. The trace is the weighted matrix trace
-`tr x = trace (diagonal (spinWeight q) * spinRep x)` with spin weights `-q` for `true` and `-q⁻¹`
-for `false`. Every generator preserves the multiset of spins it touches, so the weight matrix
-commutes with the representation and the weighted trace is a trace. The weights sum to `δ`, which
-gives `tr (strandIncl x) = δ * tr x`, and the weighted partial trace of `cup ⊗ cap` over its
-second strand, with that strand weighted by `markovWeight q`, is the identity, which gives the
-Markov property.
+{forward}`TauCeti.TemperleyLieb.spinRep` an algebra map: the quadratic relation, since closing a
+loop gives $`\operatorname{cap} \cdot \operatorname{cup} = -(q + q^{-1}) = \delta`; the adjacent
+zigzag relations, since the two zigzag contractions of a cup with a cap are the identity; and the
+distant commutation relation, since generator matrices on disjoint pairs of strands commute. The
+trace is the weighted matrix trace
+$`\operatorname{tr} x = \operatorname{trace}(\operatorname{diagonal}(\operatorname{spinWeight}(q)) \cdot \operatorname{spinRep}(x))`
+with spin weights $`-q` for {name}`true` and $`-q^{-1}` for {name}`false`. Every generator preserves
+the multiset of spins it touches, so the weight matrix commutes with the representation and the
+weighted trace is a trace. The weights sum to $`\delta`, which gives
+$`tr(\operatorname{strandIncl}(x)) = \delta \cdot tr x`, and the weighted partial trace of
+$`\operatorname{cup} \otimes \operatorname{cap}` over its second strand, with that strand weighted
+by {forward}`TauCeti.TemperleyLieb.markovWeight` at $`q`, is the identity, which gives the Markov
+property.
 
-For arbitrary `δ` over a commutative ring, `TauCeti.TemperleyLieb.exists_isMarkovTrace`
-uses this spin trace over a quadratic extension in which the required unit exists.
-Restricting to the original generators and projecting onto the constant coordinate gives
-a trace over the original ring.
+For arbitrary $`\delta` over a commutative ring,
+{forward}`TauCeti.TemperleyLieb.exists_isMarkovTrace` uses this spin trace over a quadratic
+extension in which the required unit exists. Restricting to the original generators and projecting
+onto the constant coordinate gives a trace over the original ring.
 
 ## Main definitions
 
-* `TauCeti.TemperleyLieb.spinGenerator`: the matrix of a generator in the spin model.
-* `TauCeti.TemperleyLieb.spinRep`: the spin representation of the Temperley-Lieb algebra.
-* `TauCeti.TemperleyLieb.spinWeight`: the weight of a spin configuration.
-* `Matrix.extendLast`: a matrix on `m` spins acting on `m + 1` spins, as the
-  identity on the last one: the Kronecker product `1 ⊗ₖ X`, reindexed along `Fin.snocEquiv`.
-* `TauCeti.TemperleyLieb.markovTrace`: the Markov trace.
+* {forward}`TauCeti.TemperleyLieb.spinGenerator`: the matrix of a generator in the spin model.
+* {forward}`TauCeti.TemperleyLieb.spinRep`: the spin representation of the Temperley-Lieb algebra.
+* {forward}`TauCeti.TemperleyLieb.spinWeight`: the weight of a spin configuration.
+* {name}`Matrix.extendLast`: a matrix on $`m` spins acting on $`m + 1` spins, as the identity on the
+  last one: the Kronecker product $`1 \otimes_{k} X`, reindexed along {name}`Fin.snocEquiv`.
+* {forward}`TauCeti.TemperleyLieb.markovTrace`: the Markov trace.
 
 ## Main results
 
-* `TauCeti.TemperleyLieb.markovTrace_one`: the trace of the identity on `n` strands is `δ ^ n`.
-* `TauCeti.TemperleyLieb.markovTrace_mul_comm`: the trace property.
-* `TauCeti.TemperleyLieb.markovTrace_strandIncl`: adding a straight strand multiplies the
-  trace by `δ`.
-* `TauCeti.TemperleyLieb.markovTrace_strandIncl_mul_e_last`: the Markov property, capping the
-  added strand with the previous one does not change the trace.
-* `TauCeti.TemperleyLieb.isMarkovTrace_markovTrace`: the spin-model trace satisfies the
+* {forward}`TauCeti.TemperleyLieb.markovTrace_one`: the trace of the identity on $`n` strands is
+  $`\delta^n`.
+* {forward}`TauCeti.TemperleyLieb.markovTrace_mul_comm`: the trace property.
+* {forward}`TauCeti.TemperleyLieb.markovTrace_strandIncl`: adding a straight strand multiplies the
+  trace by $`\delta`.
+* {forward}`TauCeti.TemperleyLieb.markovTrace_strandIncl_mul_e_last`: the Markov property, capping
+  the added strand with the previous one does not change the trace.
+* {forward}`TauCeti.TemperleyLieb.isMarkovTrace_markovTrace`: the spin-model trace satisfies the
   abstract Markov-trace predicate.
-* `TauCeti.TemperleyLieb.IsMarkovTrace.eq_markovTrace`: at `δ = -(q + q⁻¹)` every Markov trace
-  is the spin-model trace.
-* `TauCeti.TemperleyLieb.exists_isMarkovTrace`: an unnormalized Markov trace exists over
+* {forward}`TauCeti.TemperleyLieb.IsMarkovTrace.eq_markovTrace`: at $`\delta = -(q + q^{-1})` every
+  Markov trace is the spin-model trace.
+* {forward}`TauCeti.TemperleyLieb.exists_isMarkovTrace`: an unnormalized Markov trace exists over
   every commutative ring at every loop parameter, by descending the spin-model trace from
-  `QuadraticAlgebra R (-1) (-δ)`.
-* `TauCeti.TemperleyLieb.existsUnique_isMarkovTrace`: this trace is unique.
+  $`\operatorname{QuadraticAlgebra}(R, -1, -\delta)`.
+* {forward}`TauCeti.TemperleyLieb.existsUnique_isMarkovTrace`: this trace is unique.
 
 ## References
 
-* V. F. R. Jones, *Hecke algebra representations of braid groups and link polynomials*, Ann. of
+* V. F. R. Jones, _Hecke algebra representations of braid groups and link polynomials_, Ann. of
   Math. 126 (1987), 335-388 (the Markov trace on the Temperley-Lieb algebras).
-* V. G. Turaev, *The Yang-Baxter equation and invariants of links*, Invent. Math. 92 (1988),
+* V. G. Turaev, _The Yang-Baxter equation and invariants of links_, Invent. Math. 92 (1988),
   527-553 (link invariants from a weighted trace of a vertex model).
-* L. H. Kauffman, *State models and the Jones polynomial*, Topology 26 (1987), 395-407.
+* L. H. Kauffman, _State models and the Jones polynomial_, Topology 26 (1987), 395-407.
 -/
 
 public section
@@ -96,24 +110,25 @@ namespace TauCeti.TemperleyLieb
 
 variable {R : Type*} [CommRing R] (q : Rˣ)
 
-/-- The cup vector of the spin model: the weight of a pair of spins at the two feet of a cup. It
-is supported on the antiparallel pairs, with `cup (true, false) = -q` and
-`cup (false, true) = 1`. -/
+/-- The cup vector of the spin model: the weight of a pair of spins at the two feet of a cup. It is
+supported on the antiparallel pairs, with $`\operatorname{cup}(\mathrm{true}, \mathrm{false}) = -q`
+and $`\operatorname{cup}(\mathrm{false}, \mathrm{true}) = 1`. -/
 def spinCup : Bool → Bool → R
   | true, false => -(q : R)
   | false, true => 1
   | _, _ => 0
 
-/-- The cap covector of the spin model: the weight of a pair of spins at the two feet of a cap.
-It is supported on the antiparallel pairs, with `cap (true, false) = 1` and
-`cap (false, true) = -q⁻¹`. -/
+/-- The cap covector of the spin model: the weight of a pair of spins at the two feet of a cap. It
+is supported on the antiparallel pairs, with
+$`\operatorname{cap}(\mathrm{true}, \mathrm{false}) = 1` and
+$`\operatorname{cap}(\mathrm{false}, \mathrm{true}) = -q^{-1}`. -/
 def spinCap : Bool → Bool → R
   | true, false => 1
   | false, true => -((q⁻¹ : Rˣ) : R)
   | _, _ => 0
 
-/-- The weight of a single spin in the Markov trace: `-q` for `true` and `-q⁻¹` for `false`.
-The two weights sum to the loop value `-(q + q⁻¹)`. -/
+/-- The weight of a single spin in the Markov trace: $`-q` for {name}`true` and $`-q^{-1}` for
+{name}`false`. The two weights sum to the loop value $`-(q + q^{-1})`. -/
 def markovWeight : Bool → R
   | true => -(q : R)
   | false => -((q⁻¹ : Rˣ) : R)
@@ -132,7 +147,7 @@ def markovWeight : Bool → R
 /-- The cap vanishes on parallel spins. -/
 @[simp] theorem spinCap_self (x : Bool) : spinCap q x x = 0 := by cases x <;> rfl
 
-/-- The cup vector is the cap covector scaled by `-q`. -/
+/-- The cup vector is the cap covector scaled by $`-q`. -/
 theorem spinCup_eq_neg_mul_spinCap (x y : Bool) : spinCup q x y = -(q : R) * spinCap q x y := by
   cases x <;> cases y <;> simp
 
@@ -145,15 +160,17 @@ theorem sum_markovWeight : ∑ b, markovWeight q b = -((q : R) + ((q⁻¹ : Rˣ)
   simp
   ring
 
-/-- The contraction behind `e i * e (i + 1) * e i = e i`, as it appears in the matrix entry at
-the spins `x` and `y` on the third strand: it is the identity matrix in `x` and `y`. -/
+/-- The contraction behind $`e(i) \cdot e(i + 1) \cdot e(i) = e(i)`, as it appears in the matrix
+entry at the spins {lean}`x` and {lean}`y` on the third strand: it is the identity matrix in
+{lean}`x` and {lean}`y`. -/
 private theorem zigzag_left (x y : Bool) (z : R) :
     ∑ b, ∑ c, spinCap q b c * (spinCup q c x * ∑ b', ∑ c', spinCap q b' c' *
       (if c' = y then spinCup q b b' * z else 0)) = if x = y then z else 0 := by
   cases x <;> cases y <;> simp
 
-/-- The contraction behind `e (i + 1) * e i * e (i + 1) = e (i + 1)`, as it appears in the matrix
-entry at the spins `x` and `y` on the first strand: it is the identity matrix in `x` and `y`. -/
+/-- The contraction behind $`e(i + 1) \cdot e(i) \cdot e(i + 1) = e(i + 1)`, as it appears in the
+matrix entry at the spins {lean}`x` and {lean}`y` on the first strand: it is the identity matrix in
+{lean}`x` and {lean}`y`. -/
 private theorem zigzag_right (x y : Bool) (z : R) :
     ∑ b, ∑ c, spinCap q b c * (spinCup q x b * ∑ b', ∑ c', spinCap q b' c' *
       (if b' = y then spinCup q c' c * z else 0)) = if x = y then z else 0 := by
@@ -161,10 +178,12 @@ private theorem zigzag_right (x y : Bool) (z : R) :
 
 variable {n : ℕ}
 
-/-- The matrix of a Temperley-Lieb generator in the spin model on `n` strands: the identity on the
-strands other than `j` and `k`, tensored with the rank-one matrix `cup ⊗ cap` on the strands `j`
-and `k`. Its entry at the spin configurations `s` and `t` is `cup (s j, s k) * cap (t j, t k)` when
-`s` and `t` agree off `j` and `k`, and `0` otherwise. -/
+/-- The matrix of a Temperley-Lieb generator in the spin model on {lean}`n` strands: the identity on
+the strands other than {lean}`j` and {lean}`k`, tensored with the rank-one matrix
+$`\operatorname{cup} \otimes \operatorname{cap}` on the strands {lean}`j` and {lean}`k`. Its entry
+at the spin configurations $`s` and $`t` is
+$`\operatorname{cup}(s(j), s(k)) \cdot \operatorname{cap}(t(j), t(k))` when $`s` and $`t` agree off
+{lean}`j` and {lean}`k`, and $`0` otherwise. -/
 def spinGenerator (j k : Fin n) : Matrix (Fin n → Bool) (Fin n → Bool) R :=
   Matrix.of fun s t ↦ if ∀ l ∉ ({j, k} : Finset (Fin n)), s l = t l then
     spinCup q (s j) (s k) * spinCap q (t j) (t k) else 0
@@ -179,9 +198,10 @@ theorem spinGenerator_self (j : Fin n) : spinGenerator q j j = 0 := by
   ext s t
   simp [spinGenerator_apply]
 
-/-- Left multiplication by a generator matrix caps the strands `j` and `k` of the row index: the
-row `s` of the product is `cup (s j, s k)` times the `cap`-weighted sum of the rows of `X` at the
-configurations obtained from `s` by resetting the spins on `j` and `k`. -/
+/-- Left multiplication by a generator matrix caps the strands {lean}`j` and {lean}`k` of the row
+index: the row {lean}`s` of the product is $`\operatorname{cup}(s(j), s(k))` times the
+$`\operatorname{cap}`-weighted sum of the rows of {lean}`X` at the configurations obtained from
+{lean}`s` by resetting the spins on {lean}`j` and {lean}`k`. -/
 theorem spinGenerator_mul_apply {j k : Fin n}
     (X : Matrix (Fin n → Bool) (Fin n → Bool) R) (s u : Fin n → Bool) :
     (spinGenerator q j k * X) s u =
@@ -235,7 +255,7 @@ theorem spinGenerator_update_update_apply {j k : Fin n} (s u : Fin n → Bool)
     forall_notMem_update_eq_iff_of_mem (show j ∈ ({j, k} : Finset (Fin n)) by simp)]
   simp [update_of_ne hjk]
 
-/-- Closing a loop multiplies a generator matrix by the loop value `-(q + q⁻¹)`. -/
+/-- Closing a loop multiplies a generator matrix by the loop value $`-(q + q^{-1})`. -/
 theorem spinGenerator_mul_self {j k : Fin n} :
     spinGenerator q j k * spinGenerator q j k =
       (-((q : R) + ((q⁻¹ : Rˣ) : R))) • spinGenerator q j k := by
@@ -247,7 +267,7 @@ theorem spinGenerator_mul_self {j k : Fin n} :
     ring
   · simp
 
-/-- The zigzag relation for two generator matrices sharing the strand `k`, with the first one
+/-- The zigzag relation for two generator matrices sharing the strand {lean}`k`, with the first one
 on the left. -/
 theorem spinGenerator_zigzag_left {j k l : Fin n} (hkl : k ≠ l) (hjl : j ≠ l) :
     spinGenerator q j k * spinGenerator q k l * spinGenerator q j k = spinGenerator q j k := by
@@ -269,7 +289,7 @@ theorem spinGenerator_zigzag_left {j k l : Fin n} (hkl : k ≠ l) (hjl : j ≠ l
     split_ifs <;> simp
   · simp only [eq_false hA, false_and, ite_false, mul_zero, Finset.sum_const_zero]
 
-/-- The zigzag relation for two generator matrices sharing the strand `k`, with the second one
+/-- The zigzag relation for two generator matrices sharing the strand {lean}`k`, with the second one
 on the left. -/
 theorem spinGenerator_zigzag_right {j k l : Fin n} (hjk : j ≠ k) (hjl : j ≠ l) :
     spinGenerator q k l * spinGenerator q j k * spinGenerator q k l = spinGenerator q k l := by
@@ -325,9 +345,9 @@ section Rep
 
 variable {δ : R} (hδ : δ = -((q : R) + ((q⁻¹ : Rˣ) : R)))
 
-/-- The spin representation of the Temperley-Lieb algebra on `n` strands with loop value
-`δ = -(q + q⁻¹)`: the generator `e i` acts by the generator matrix on the strands `i` and
-`i + 1`. -/
+/-- The spin representation of the Temperley-Lieb algebra on {lean}`n` strands with loop value
+$`\delta = -(q + q^{-1})`: the generator $`e_i` acts by the generator matrix on the strands $`i` and
+$`i + 1`. -/
 def spinRep : TemperleyLieb R δ n →ₐ[R] Matrix (Fin n → Bool) (Fin n → Bool) R :=
   lift (fun i ↦ spinGenerator q ⟨i, by omega⟩ ⟨i + 1, by omega⟩)
     (fun i ↦ by rw [hδ]; exact spinGenerator_mul_self q)
@@ -341,8 +361,8 @@ def spinRep : TemperleyLieb R δ n →ₐ[R] Matrix (Fin n → Bool) (Fin n → 
     (fun {i j} h ↦ spinGenerator_mul_spinGenerator_comm q (by grind) (by grind) (by grind)
       (by grind))
 
-/-- The spin representation sends the generator `e i` to the generator matrix on the strands `i`
-and `i + 1`. -/
+/-- The spin representation sends the generator $`e_i` to the generator matrix on the strands
+{lean}`i` and $`i + 1`. -/
 @[simp]
 theorem spinRep_e (i : Fin (n - 1)) :
     spinRep q hδ (e δ i) = spinGenerator q ⟨i, by omega⟩ ⟨i + 1, by omega⟩ :=
@@ -358,8 +378,9 @@ def spinWeight (s : Fin n → Bool) : R := ∏ l, markovWeight q (s l)
 theorem spinWeight_def (s : Fin n → Bool) : spinWeight q s = ∏ l, markovWeight q (s l) :=
   (rfl)
 
-/-- Two configurations that agree away from the strands `j` and `k` and are antiparallel on them
-have the same weight: each carries one spin `true` and one spin `false` on these two strands. -/
+/-- Two configurations that agree away from the strands {lean}`j` and {lean}`k` and are antiparallel
+on them have the same weight: each carries one spin {name}`true` and one spin {name}`false` on these
+two strands. -/
 theorem spinWeight_eq_of_forall_notMem {j k : Fin n} {s t : Fin n → Bool}
     (h : ∀ l ∉ ({j, k} : Finset (Fin n)), s l = t l) (hs : s j ≠ s k) (ht : t j ≠ t k) :
     spinWeight q s = spinWeight q t := by
@@ -425,8 +446,8 @@ theorem spinGenerator_castSucc (j k : Fin m) :
   simp only [hiff, ite_and]
   congr
 
-/-- The weight matrix on `m + 1` spins is the Kronecker product of the weight matrices of the last
-spin and of the first `m` spins. -/
+/-- The weight matrix on $`m + 1` spins is the Kronecker product of the weight matrices of the last
+spin and of the first {lean}`m` spins. -/
 private theorem diagonal_spinWeight_succ :
     diagonal (spinWeight q) = reindex (Fin.snocEquiv fun _ ↦ Bool) (Fin.snocEquiv fun _ ↦ Bool)
       (diagonal (markovWeight q) ⊗ₖ diagonal (spinWeight (n := m) q)) := by
@@ -484,10 +505,10 @@ section MarkovTrace
 
 variable {δ : R} (hδ : δ = -((q : R) + ((q⁻¹ : Rˣ) : R)))
 
-/-- The Markov trace on the Temperley-Lieb algebra on `n` strands with loop value
-`δ = -(q + q⁻¹)`: the trace of the spin representation weighted by
-`TauCeti.TemperleyLieb.spinWeight`. It is normalized by `markovTrace q hδ 1 = δ ^ n`, one
-factor of `δ` for each of the `n` loops in the closure of the identity diagram. -/
+/-- The Markov trace on the Temperley-Lieb algebra on {lean}`n` strands with loop value
+$`\delta = -(q + q^{-1})`: the trace of the spin representation weighted by
+{name}`TauCeti.TemperleyLieb.spinWeight`. It is normalized by {lean}`markovTrace q hδ 1 = δ ^ n`,
+one factor of {lean}`δ` for each of the {lean}`n` loops in the closure of the identity diagram. -/
 def markovTrace : TemperleyLieb R δ n →ₗ[R] R :=
   traceLinearMap (Fin n → Bool) R R ∘ₗ LinearMap.mulLeft R (diagonal (spinWeight q)) ∘ₗ
     (spinRep q hδ).toLinearMap
@@ -496,20 +517,21 @@ def markovTrace : TemperleyLieb R δ n →ₗ[R] R :=
 theorem markovTrace_apply (x : TemperleyLieb R δ n) :
     markovTrace q hδ x = trace (diagonal (spinWeight q) * spinRep q hδ x) := (rfl)
 
-/-- The Markov trace of the identity on `n` strands, whose closure is `n` loops, is `δ ^ n`. -/
+/-- The Markov trace of the identity on {lean}`n` strands, whose closure is {lean}`n` loops, is
+$`\delta^n`. -/
 @[simp]
 theorem markovTrace_one : markovTrace q hδ (1 : TemperleyLieb R δ n) = δ ^ n := by
   rw [markovTrace_apply, map_one, mul_one, trace_diagonal, hδ, ← sum_markovWeight q,
     ← Fin.prod_const, Fintype.prod_sum]
   simp only [spinWeight]
 
-/-- **The trace property** of the Markov trace. -/
+/-- *The trace property* of the Markov trace. -/
 theorem markovTrace_mul_comm (x y : TemperleyLieb R δ n) :
     markovTrace q hδ (x * y) = markovTrace q hδ (y * x) := by
   rw [markovTrace_apply, markovTrace_apply, map_mul, map_mul, ← mul_assoc,
     (commute_diagonal_spinWeight_spinRep q hδ x).eq, mul_assoc, trace_mul_comm, mul_assoc]
 
-/-- The spin representation intertwines adding a straight strand with `extendLast`. -/
+/-- The spin representation intertwines adding a straight strand with {name}`extendLast`. -/
 @[simp]
 theorem spinRep_strandIncl (x : TemperleyLieb R δ (n + 1)) :
     spinRep q hδ (strandIncl x) = extendLast (spinRep q hδ x) := by
@@ -527,7 +549,7 @@ theorem markovTrace_strandIncl (x : TemperleyLieb R δ (n + 1)) :
   rw [markovTrace_apply, markovTrace_apply, spinRep_strandIncl,
     trace_diagonal_spinWeight_mul_extendLast, sum_markovWeight, ← hδ]
 
-/-- **The Markov property**: capping the added last strand with the previous one does not change
+/-- *The Markov property*: capping the added last strand with the previous one does not change
 the Markov trace, the closure of the cap being isotopic to a straight strand. -/
 @[simp]
 theorem markovTrace_strandIncl_mul_e_last (x : TemperleyLieb R δ (n + 1)) :
@@ -536,7 +558,7 @@ theorem markovTrace_strandIncl_mul_e_last (x : TemperleyLieb R δ (n + 1)) :
   exact trace_diagonal_spinWeight_mul_extendLast_mul_spinGenerator q _
 
 /-- The spin-model trace is an unnormalized Markov trace. Its parameter convention is
-`δ = -(q + q⁻¹)`; replacing `q` by `-q` gives the positive convention. -/
+$`\delta = -(q + q^{-1})`; replacing {lean}`q` by $`-q` gives the positive convention. -/
 theorem isMarkovTrace_markovTrace :
     IsMarkovTrace R δ (fun _ ↦ markovTrace q hδ) :=
   ⟨fun _ ↦ markovTrace_one q hδ,
@@ -544,7 +566,7 @@ theorem isMarkovTrace_markovTrace :
     fun _ x ↦ markovTrace_strandIncl q hδ x,
     fun _ x ↦ markovTrace_strandIncl_mul_e_last q hδ x⟩
 
-/-- Every Markov trace at a loop parameter `δ = -(q + q⁻¹)` is the spin-model trace, by
+/-- Every Markov trace at a loop parameter $`\delta = -(q + q^{-1})` is the spin-model trace, by
 uniqueness of Markov traces. -/
 theorem IsMarkovTrace.eq_markovTrace {tr : ∀ n : ℕ, TemperleyLieb R δ n →ₗ[R] R}
     (htr : IsMarkovTrace R δ tr) : tr = fun _ ↦ markovTrace q hδ :=
@@ -553,7 +575,7 @@ theorem IsMarkovTrace.eq_markovTrace {tr : ∀ n : ℕ, TemperleyLieb R δ n →
 end MarkovTrace
 
 /-- An unnormalized Markov trace exists on the Temperley–Lieb tower over every
-commutative ring, without restrictions on the loop parameter `δ`. -/
+commutative ring, without restrictions on the loop parameter {lean}`δ`. -/
 theorem exists_isMarkovTrace (R : Type*) [CommRing R] (δ : R) :
     ∃ tr : ∀ n : ℕ, TemperleyLieb R δ n →ₗ[R] R, IsMarkovTrace R δ tr := by
   let S := QuadraticAlgebra R (-1) (-δ)
@@ -567,7 +589,7 @@ theorem exists_isMarkovTrace (R : Type*) [CommRing R] (δ : R) :
   exact (isMarkovTrace_markovTrace q hd).exists_of_algebraMap
     (QuadraticAlgebra.reₗ (-1) (-δ)) (by rw [QuadraticAlgebra.reₗ_apply, QuadraticAlgebra.re_one])
 
-/-- Over every commutative ring and at every loop parameter `δ`, the Temperley–Lieb tower
+/-- Over every commutative ring and at every loop parameter {lean}`δ`, the Temperley–Lieb tower
 has exactly one unnormalized Markov trace. -/
 theorem existsUnique_isMarkovTrace (R : Type*) [CommRing R] (δ : R) :
     ∃! tr : ∀ n : ℕ, TemperleyLieb R δ n →ₗ[R] R, IsMarkovTrace R δ tr := by

@@ -9,25 +9,27 @@ public import TauCeti.Algebra.TypeAHeckeAlgebra.Parabolic.PermutationModule
 public import TauCeti.Algebra.TypeAHeckeAlgebra.CanonicalTrace
 public import TauCeti.LinearAlgebra.BilinearForm.BasisToDual
 
+set_option doc.verso true
+
 /-!
 # The integral form on parabolic Hecke permutation modules
 
-The standard coset vectors `T_d C_J(q)` are orthonormal for a symmetric bilinear form.
+The standard coset vectors $`T_d C_J(q)` are orthonormal for a symmetric bilinear form.
 Each simple generator is self-adjoint, so the adjoint of an arbitrary Hecke element is
 its reversal. The form is defined over every commutative ring: in particular, it does
 not divide by the Poincaré polynomial of the parabolic subgroup. This is the ambient
 permutation-module form used to compute forms on Specht submodules at singular parameters.
 
-The underlying pairing is Mathlib's `Module.Basis.toDual`; the content here is its
+The underlying pairing is Mathlib's {name}`Module.Basis.toDual`; the content here is its
 compatibility with the Hecke action. The restricted canonical trace
-`τ(reverse(x) * y)` is the form multiplied by the parabolic Poincaré polynomial at `q²`.
-Pairing the trace with `T_{d⁻¹}` reads off the minimal-coset coordinate.
+$`\tau(\operatorname{reverse}(x) \cdot y)` is the form multiplied by the parabolic Poincaré
+polynomial at $`q^2`. Pairing the trace with $`T_{d^{-1}}` reads off the minimal-coset coordinate.
 
 ## References
 
-* R. Dipper and G. James, *Representations of Hecke algebras of general linear groups*,
+* R. Dipper and G. James, _Representations of Hecke algebras of general linear groups_,
   Proc. London Math. Soc. (3) 52 (1986), 20–52, Section 3.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Chapter 3.
 -/
 
@@ -104,7 +106,7 @@ theorem canonicalTrace_Tw_inv_mul_permutationModule
 end
 
 /-- The restricted canonical trace is the integral permutation-module form multiplied
-by the parabolic Poincaré polynomial evaluated at `q²`. The equality remains valid when
+by the parabolic Poincaré polynomial evaluated at $`q^2`. The equality remains valid when
 that scalar vanishes. -/
 theorem canonicalTrace_reverse_mul_permutationModule [Fintype (cs.parabolic J)]
     (x y : permutationModule (q := q) cs J) :

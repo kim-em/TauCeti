@@ -6,29 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.TemperleyLieb.Category
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change for the linear Temperley–Lieb category
 
-Given a ring homomorphism `φ : R →+* S` between commutative rings sending `δ : R` to `δ' : S`,
-this file constructs the additive base-change functor
-`TauCeti.TLCat.mapRingHom φ hδ : TLCat R δ ⥤ TLCat S δ'` acting by `φ` on planar-matching
-coefficients, together with its compatibility with `diagBasis`, `linearize`, `cup`, and `cap` and
-its functoriality natural isomorphisms `TauCeti.TLCat.mapRingHomIdIso` and
-`TauCeti.TLCat.mapRingHomCompIso`.
+Given a ring homomorphism $`\varphi` from $`R` to $`S` between commutative rings sending
+$`\delta : R` to $`\delta' : S`, this file constructs the additive base-change functor
+{forward}`TauCeti.TLCat.mapRingHom` from $`\operatorname{TLCat}(R, \delta)` to
+$`\operatorname{TLCat}(S, \delta')` acting by $`\varphi` on planar-matching coefficients,
+together with its compatibility with {name}`TauCeti.TLCat.diagBasis`,
+{forward_lean (ns := TauCeti.TLCat)}`linearize`, {name (full := TauCeti.TLCat.cup)}`cup`, and
+{name (full := TauCeti.TLCat.cap)}`cap` and its functoriality natural isomorphisms
+{forward}`TauCeti.TLCat.mapRingHomIdIso` and {forward}`TauCeti.TLCat.mapRingHomCompIso`.
 
 ## Main definitions
 
-* `TauCeti.TLCat.mapRingHom`: the additive base-change functor `TLCat R δ ⥤ TLCat S δ'` along a
-  ring homomorphism `φ : R →+* S` with `φ δ = δ'`.
-* `TauCeti.TLCat.mapRingHomIdIso`: natural isomorphism from base change along `RingHom.id R` to
-  the identity functor.
-* `TauCeti.TLCat.mapRingHomCompIso`: natural isomorphism from composing two base-change functors
-  to base change along the composite ring homomorphism.
+* {forward}`TauCeti.TLCat.mapRingHom`: the additive base-change functor
+  $`\operatorname{TLCat}(R, \delta) \to \operatorname{TLCat}(S, \delta')` along a ring homomorphism
+  $`\varphi` from $`R` to $`S` with $`\varphi \delta = \delta'`.
+* {forward}`TauCeti.TLCat.mapRingHomIdIso`: natural isomorphism from base change along
+  the identity ring homomorphism {name}`RingHom.id` of $`R` to the identity functor.
+* {forward}`TauCeti.TLCat.mapRingHomCompIso`: natural isomorphism from composing two base-change
+  functors to base change along the composite ring homomorphism.
 
 ## References
 
-* J. Chen, *The Temperley–Lieb categories and skein modules*, arXiv:1502.06845, §2.
+* J. Chen, _The Temperley–Lieb categories and skein modules_, arXiv:1502.06845, §2.
 -/
 
 public section
@@ -42,11 +48,14 @@ universe u v
 variable {R : Type u} [CommRing R] {δ : R}
 variable {S : Type v} [CommRing S] {δ' : S}
 
-/-- **Base change of the Temperley–Lieb category** along a ring homomorphism `φ : R →+* S` sending
-`δ` to `δ'`: preserves objects and applies `φ` to every planar-matching coefficient.
+/-- *Base change of the Temperley–Lieb category* along a ring homomorphism {lean}`φ : R →+* S`
+sending {lean}`δ` to {lean}`δ'`: preserves objects and applies {lean}`φ` to every planar-matching
+coefficient.
 
-Marked `@[expose, implicit_reducible]` so `((mapRingHom φ hδ).obj X)` reduces in dependent morphism
-types `(mapRingHom φ hδ).obj X ⟶ (mapRingHom φ hδ).obj Y` without `eqToHom`. -/
+Marked {attr}`@[expose, implicit_reducible]` so {lean}`fun X : TLCat R δ => (mapRingHom φ hδ).obj X`
+reduces in dependent morphism types
+{lean}`fun X Y : TLCat R δ => (mapRingHom φ hδ).obj X ⟶ (mapRingHom φ hδ).obj Y` without
+{name}`eqToHom`. -/
 @[expose, implicit_reducible]
 noncomputable def mapRingHom (φ : R →+* S) (hδ : φ δ = δ') : TLCat R δ ⥤ TLCat S δ' where
   obj X := of X.as
@@ -111,7 +120,7 @@ theorem mapRingHom_map_cap (φ : R →+* S) (hδ : φ δ = δ') :
   rw [cap_eq_diagBasis, cap_eq_diagBasis]
   exact mapRingHom_map_diagBasis φ hδ (X := of 2) (Y := of 0) TLDiagram.cap.matching
 
-/-- Base change along `RingHom.id R` is naturally isomorphic to the identity functor. -/
+/-- Base change along {lean}`RingHom.id R` is naturally isomorphic to the identity functor. -/
 noncomputable def mapRingHomIdIso :
     mapRingHom (RingHom.id R) (rfl : RingHom.id R δ = δ) ≅ 𝟭 (TLCat R δ) :=
   NatIso.ofComponents (fun X => Iso.refl X) fun {X Y} f => by

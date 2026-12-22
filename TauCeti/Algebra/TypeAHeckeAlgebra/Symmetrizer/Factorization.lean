@@ -7,27 +7,29 @@ module
 
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Parabolic.PermutationModule
 
+set_option doc.verso true
+
 /-!
 # Factoring parabolic Hecke symmetrizers
 
-For nested sets of simple reflections `J ⊆ K`, let `D` consist of the minimal representatives
-of the left cosets of `W_J` lying in `W_K`. Multiplication identifies `D × W_J` with `W_K`,
-and lengths add. Consequently the weighted sums satisfy
+For nested sets of simple reflections $`J \subseteq K`, let $`D` consist of the minimal
+representatives of the left cosets of $`W_J` lying in $`W_K`. Multiplication identifies
+$`D \times W_J` with $`W_K`, and lengths add. Consequently the weighted sums satisfy
 
-`C_K(a) = (∑ d ∈ D, a ^ length d • T_d) * C_J(a)`.
+$`C_K(a) = \left(\sum_{d \in D} a^{\operatorname{length}(d)} \cdot T_d\right) \cdot C_J(a)`.
 
-This identity holds for any weight `a` over every commutative coefficient ring. It requires
-neither the Hecke quadratic equation for `a` nor division by a quantum factorial. Reversal
-gives the corresponding right factorization. At `a = q`, these are the shuffle factorizations
+This identity holds for any weight $`a` over every commutative coefficient ring. It requires
+neither the Hecke quadratic equation for $`a` nor division by a quantum factorial. Reversal
+gives the corresponding right factorization. At $`a = q`, these are the shuffle factorizations
 of row symmetrizers used to form Garnir relations in Young permutation modules. In particular,
 the larger parabolic's permutation module is contained in the smaller parabolic's module,
 including at singular parameters.
 
 ## References
 
-* R. Dipper and G. James, *Representations of Hecke algebras of general linear groups*,
+* R. Dipper and G. James, _Representations of Hecke algebras of general linear groups_,
   Proc. London Math. Soc. (3) 52 (1986), 20–52, Section 3.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Chapter 3.
 -/
 
@@ -41,8 +43,8 @@ variable {R : Type*} [CommRing R] {q : Rˣ} {n : ℕ}
 variable {W : Type*} [Group W] (cs : CoxeterSystem (CoxeterMatrix.A (n - 1)) W)
 variable (J K : Set (Fin (n - 1))) [Finite (cs.parabolic K)]
 
-/-- The weighted sum of minimal representatives for `W_J` that lie in `W_K`.
-For `J ⊆ K`, multiplication by `C_J(a)` turns this into `C_K(a)`. -/
+/-- The weighted sum of minimal representatives for $`W_J` that lie in $`W_K`.
+For $`J \subseteq K`, multiplication by $`C_J(a)` turns this into $`C_K(a)`. -/
 noncomputable def parabolicCosetSum (a : R) : TypeAHeckeAlgebra R q n := by
   classical
   let := Fintype.ofFinite (cs.parabolic K)
@@ -107,7 +109,7 @@ theorem parabolicCosetSum_ne_zero [Nontrivial R] (a : R) :
 
 variable [Finite (cs.parabolic J)]
 
-/-- **Integral shuffle factorization.** A weighted parabolic sum factors as its relative
+/-- *Integral shuffle factorization.* A weighted parabolic sum factors as its relative
 minimal-coset sum times the weighted sum for the smaller parabolic subgroup. -/
 theorem parabolicCosetSum_mul_parabolicEigenSum (hJK : J ⊆ K) (a : R) :
     parabolicCosetSum (q := q) cs J K a * parabolicEigenSum cs J a =

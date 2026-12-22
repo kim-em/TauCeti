@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.SimpleModule.Basic
 public import TauCeti.RepresentationTheory.Symmetric.PermutationModule.Form
 import TauCeti.Algebra.TypeAHeckeAlgebra.Symmetrizer.Eigenline
 import TauCeti.Algebra.TypeAHeckeAlgebra.Young.ColumnAntisymmetrizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral Young permutation-module form
@@ -22,25 +25,25 @@ with the symmetric-group Young permutation module identifies it with the tabloid
 Thus the ambient pairing for Specht submodules specializes without dividing by a quantum
 factorial, including in positive characteristic.
 
-On the integral polytabloid `e = y T_d x_μ` of the polytabloid module, the form takes the value
-`∑ w, (q⁻¹) ^ (2 * length w)`, the sum running over the column group of the column-reading
-tableau: this is the quasi-idempotence scalar of the column antisymmetrizer `y`. In a semisimple
-Hecke algebra this scalar is a unit, so the polytabloid is not isotropic.
+On the integral polytabloid $`e = y T_d x_{\mu}` of the polytabloid module, the form takes the value
+$`\sum_{w} (q^{-1})^{2 \cdot \operatorname{length}(w)}`, the sum running over the column group of
+the column-reading tableau: this is the quasi-idempotence scalar of the column antisymmetrizer $`y`.
+In a semisimple Hecke algebra this scalar is a unit, so the polytabloid is not isotropic.
 
 ## Main results
 
-* `TauCeti.TypeAHeckeAlgebra.youngPermutationModuleForm_youngPolytabloid_self`: the norm of the
-  polytabloid.
-* `TauCeti.TypeAHeckeAlgebra.sum_pow_length_colSuperstandard_ne_zero` and
-  `TauCeti.TypeAHeckeAlgebra.youngPermutationModuleForm_youngPolytabloid_self_ne_zero`: the
+* {forward}`TauCeti.TypeAHeckeAlgebra.youngPermutationModuleForm_youngPolytabloid_self`: the norm of
+  the polytabloid.
+* {forward}`TauCeti.TypeAHeckeAlgebra.sum_pow_length_colSuperstandard_ne_zero` and
+  {forward}`TauCeti.TypeAHeckeAlgebra.youngPermutationModuleForm_youngPolytabloid_self_ne_zero`: the
   quasi-idempotence scalar is nonzero, so the polytabloid is not isotropic, in a semisimple Hecke
   algebra.
 
 ## References
 
-* R. Dipper and G. James, *Representations of Hecke algebras of general linear groups*,
+* R. Dipper and G. James, _Representations of Hecke algebras of general linear groups_,
   Proc. London Math. Soc. (3) 52 (1986), 20–52, Section 3.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Chapter 3.
 -/
 
@@ -172,7 +175,7 @@ theorem restrictScalars_youngPermutationModuleOrthogonal
   (rfl)
 
 /-- The canonical trace restricted to a Young permutation module is its integral form
-times the product of the quantum factorials of the row lengths evaluated at `q²`. -/
+times the product of the quantum factorials of the row lengths evaluated at $`q^2`. -/
 theorem canonicalTrace_reverse_mul_youngPermutationModule
     (x y : youngPermutationModule (R := R) q (shapePartition μ)) :
     canonicalTrace (permCoxeterSystem μ.card)
@@ -196,7 +199,7 @@ theorem canonicalTrace_reverse_mul_youngPermutationModule
   rw [hP] at h
   simpa only [coe_youngParabolicEquiv] using h
 
-/-- At parameter one, `youngPermutationModuleEquiv` is an isometry from the integral Young
+/-- At parameter one, {name}`youngPermutationModuleEquiv` is an isometry from the integral Young
 permutation-module form to the classical tabloid form, over every commutative ring. -/
 @[simp]
 theorem tabloidForm_youngPermutationModuleEquiv
@@ -222,11 +225,11 @@ section Norm
 
 open YoungTableau StandardYoungTableau
 
-/-- **The norm of the integral polytabloid.** The integral form of the Young permutation module
-takes the value `∑ w, (q⁻¹) ^ (2 * length w)` on the polytabloid, the sum running over the column
-group of the column-reading tableau: this is the quasi-idempotence scalar of the column
-antisymmetrizer, and the polytabloid has Dipper–James coordinate `1` at the column-reading
-tableau. -/
+/-- *The norm of the integral polytabloid.* The integral form of the Young permutation module takes
+the value $`\sum_{w} (q^{-1})^{2 \cdot \operatorname{length}(w)}` on the polytabloid, the sum
+running over the column group of the column-reading tableau: this is the quasi-idempotence scalar of
+the column antisymmetrizer, and the polytabloid has Dipper–James coordinate $`1` at the
+column-reading tableau. -/
 theorem youngPermutationModuleForm_youngPolytabloid_self
     [Fintype ((permCoxeterSystem μ.card).parabolic
       (levelParabolicSet (colIndex (colSuperstandard μ).toTableau)))] :

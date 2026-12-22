@@ -8,36 +8,42 @@ module
 public import Mathlib.Algebra.Star.StarProjection
 public import Mathlib.Tactic.NoncommRing
 public import TauCeti.Algebra.Star.SelfAdjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projection dilations in a star ring
 
-Let `q` be a star projection in a star ring and `u` an element with `star u * u = q` and
-`q * u = 0`. For a bounded operator `u` on a Hilbert space, `u` maps the range of `q`
-isometrically onto a subspace orthogonal to it. For self-adjoint `c` and `d` in the corner
-`q R q` with `c * d = d * c` and `d * d = c - c * c`, the element
+Let $`q` be a star projection in a star ring and $`u` an element with
+$`\operatorname{star}(u) \cdot u = q` and $`q \cdot u = 0`. For a bounded operator $`u` on a Hilbert
+space, $`u` maps the range of $`q` isometrically onto a subspace orthogonal to it. For self-adjoint
+$`c` and $`d` in the corner $`q R q` with $`c \cdot d = d \cdot c` and $`d \cdot d = c - c \cdot c`,
+the element
 
-`projectionDilation q u c d = c + d * star u + u * d + u * (q - c) * star u`
+{forward}`TauCeti.projectionDilation` $`q`, $`u`, $`c`, $`d`
+$`= c + d \cdot \operatorname{star}(u) + u \cdot d + u \cdot (q - c) \cdot \operatorname{star}(u)`
 
-is a star projection whose compression `q * _ * q` is `q * c * q`. Relative to the orthogonal
-pieces `q` and `u * star u`, it is the block operator `[[c, d], [d, q - c]]`. In a C⋆-algebra,
-taking `d` to be the square root of `c - c * c` shows that every positive contraction of the
-corner is the compression of a star projection. On an infinite-dimensional Hilbert space this
-is how positive contractions are shown to be weak operator limits of orthogonal projections.
+is a star projection whose compression $`q \cdot \_ \cdot q` is $`q \cdot c \cdot q`. Relative to
+the orthogonal pieces $`q` and $`u \cdot \operatorname{star}(u)`, it is the block operator
+$`[[c, d], [d, q - c]]`. In a C⋆-algebra, taking $`d` to be the square root of $`c - c \cdot c`
+shows that every positive contraction of the corner is the compression of a star projection. On an
+infinite-dimensional Hilbert space this is how positive contractions are shown to be weak operator
+limits of orthogonal projections.
 
 ## Main definitions
 
-* `TauCeti.projectionDilation q u c d`: the element
-  `c + d * star u + u * d + u * (q - c) * star u`.
+* {forward}`TauCeti.projectionDilation` applied to $`q`, $`u`, $`c` and $`d`: the element
+  $`c + d \cdot \operatorname{star}(u) + u \cdot d + u \cdot (q - c) \cdot \operatorname{star}(u)`.
 
 ## Main statements
 
-* `TauCeti.isIdempotentElem_projectionDilation`: the projection dilation is idempotent under
-  ring relations between `q`, `u`, `c` and `d` alone.
-* `TauCeti.isStarProjection_projectionDilation`: under the hypotheses above, the projection
+* {forward}`TauCeti.isIdempotentElem_projectionDilation`: the projection dilation is idempotent
+  under ring relations between $`q`, $`u`, $`c` and $`d` alone.
+* {forward}`TauCeti.isStarProjection_projectionDilation`: under the hypotheses above, the projection
   dilation is a star projection.
-* `TauCeti.mul_projectionDilation_mul`: if `q` is self-adjoint and `q * u = 0`, the compression
-  of the projection dilation by `q` is `q * c * q`.
+* {forward}`TauCeti.mul_projectionDilation_mul`: if $`q` is self-adjoint and $`q \cdot u = 0`, the
+  compression of the projection dilation by $`q` is $`q \cdot c \cdot q`.
 -/
 
 public section
@@ -46,12 +52,12 @@ namespace TauCeti
 
 variable {R : Type*} [Ring R] [StarRing R]
 
-/-- The **projection dilation** `c + d * star u + u * d + u * (q - c) * star u`. When `q` is a
-star projection, `star u * u = q`, `q * u = 0`, and `c`, `d` are self-adjoint commuting elements
-of the corner of `q` with `d * d = c - c * c`, this is the block operator `[[c, d], [d, q - c]]`
-relative to `q` and `u * star u`. It is then a star projection
-(`TauCeti.isStarProjection_projectionDilation`) with compression `q * c * q`
-(`TauCeti.mul_projectionDilation_mul`). -/
+/-- The *projection dilation* {lean}`c + d * star u + u * d + u * (q - c) * star u`. When {lean}`q`
+is a star projection, {lean}`star u * u = q`, $`q \cdot u = 0`, and {lean}`c`, {lean}`d` are
+self-adjoint commuting elements of the corner of {lean}`q` with $`d \cdot d = c - c \cdot c`, this
+is the block operator $`[[c, d], [d, q - c]]` relative to {lean}`q` and {lean}`u * star u`. It is
+then a star projection ({forward}`TauCeti.isStarProjection_projectionDilation`) with compression
+$`q \cdot c \cdot q` ({forward}`TauCeti.mul_projectionDilation_mul`). -/
 def projectionDilation (q u c d : R) : R :=
   c + d * star u + u * d + u * (q - c) * star u
 
@@ -60,7 +66,7 @@ theorem projectionDilation_def (q u c d : R) :
     projectionDilation q u c d = c + d * star u + u * d + u * (q - c) * star u :=
   (rfl)
 
-/-- The compression of a projection dilation by `q` is `q * c * q`. -/
+/-- The compression of a projection dilation by {lean}`q` is $`q \cdot c \cdot q`. -/
 theorem mul_projectionDilation_mul {q u : R} (hq : IsSelfAdjoint q) (hqu : q * u = 0)
     (c d : R) : q * projectionDilation q u c d * q = q * c * q := by
   have huq : star u * q = 0 := hq.star_mul_eq_zero_of_mul_eq_zero hqu
@@ -70,9 +76,10 @@ theorem mul_projectionDilation_mul {q u : R} (hq : IsSelfAdjoint q) (hqu : q * u
         rw [projectionDilation_def]; noncomm_ring
     _ = q * c * q := by simp [huq, hqu]
 
-/-- A projection dilation is idempotent under ring relations alone: `q` is idempotent,
-`star u * u = q`, `q * u = 0` and `star u * q = 0`, `c` and `d` are commuting elements of the
-corner of `q` (`c * q = c = q * c` and `d * q = d = q * d`), and `d * d = c - c * c`. -/
+/-- A projection dilation is idempotent under ring relations alone: {lean}`q` is idempotent,
+{lean}`star u * u = q`, $`q \cdot u = 0` and {lean}`star u * q = 0`, {lean}`c` and {lean}`d` are
+commuting elements of the corner of {lean}`q` ($`c \cdot q = c = q \cdot c` and
+$`d \cdot q = d = q \cdot d`), and $`d \cdot d = c - c \cdot c`. -/
 theorem isIdempotentElem_projectionDilation {q u c d : R} (hq : IsIdempotentElem q)
     (hu : star u * u = q) (hqu : q * u = 0) (huq : star u * q = 0) (hcq : c * q = c)
     (hqc : q * c = c) (hdq : d * q = d) (hqd : q * d = d) (hcd : Commute c d)
@@ -122,10 +129,10 @@ theorem isIdempotentElem_projectionDilation {q u c d : R} (hq : IsIdempotentElem
       noncomm_ring
     _ = 0 := by rw [hdd', hcd', hdq', hqd', hqq', hqc', hcq']; simp
 
-/-- A **projection dilation** is a star projection. Here `star u * u = q` and `q * u = 0` say
-that `u` maps the range of the star projection `q` isometrically onto a piece orthogonal to it,
-`c` and `d` are self-adjoint commuting elements of the corner of `q`, and
-`d * d = c - c * c`. -/
+/-- A *projection dilation* is a star projection. Here {lean}`star u * u = q` and $`q \cdot u = 0`
+say that {lean}`u` maps the range of the star projection {lean}`q` isometrically onto a piece
+orthogonal to it, {lean}`c` and {lean}`d` are self-adjoint commuting elements of the corner of
+{lean}`q`, and $`d \cdot d = c - c \cdot c`. -/
 theorem isStarProjection_projectionDilation {q u c d : R} (hq : IsStarProjection q)
     (hu : star u * u = q) (hqu : q * u = 0) (hc : IsSelfAdjoint c) (hcq : c * q = c)
     (hd : IsSelfAdjoint d) (hdq : d * q = d) (hcd : Commute c d) (hdd : d * d = c - c * c) :

@@ -7,52 +7,58 @@ module
 
 public import TauCeti.Algebra.TensorProduct.Module
 public import TauCeti.RingTheory.Semisimple.IsotypicTensor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-dimensional simple modules over a tensor product of algebras
 
-Let `A` and `B` be algebras over an algebraically closed field `k`. A finite-dimensional simple
-module `M` over `A ⊗[k] B` is an exterior tensor product `V ⊗[k] W` of a finite-dimensional
-simple `A`-module `V` and a finite-dimensional simple `B`-module `W`
-(`TauCeti.exists_tensorProduct_equiv_of_isSimpleModule`). This is the finite-dimensional step of
-Flath's factorization of irreducible admissible representations of a restricted tensor product
-(Flath, Theorem 1 and its proof). The factors are unique up to isomorphism
-(`TauCeti.nonempty_linearEquiv_of_tensorPairAction_equiv`).
+Let $`A` and $`B` be algebras over an algebraically closed field $`k`. A finite-dimensional simple
+module $`M` over $`A \otimes_{k} B` is an exterior tensor product $`V \otimes_{k} W` of a
+finite-dimensional simple $`A`-module $`V` and a finite-dimensional simple $`B`-module $`W`
+({forward}`TauCeti.exists_tensorProduct_equiv_of_isSimpleModule`). This is the finite-dimensional
+step of Flath's factorization of irreducible admissible representations of a restricted tensor
+product (Flath, Theorem 1 and its proof). The factors are unique up to isomorphism
+({forward}`TauCeti.nonempty_linearEquiv_of_tensorPairAction_equiv`).
 
-The existence proof restricts `M` to the commuting actions of the two factors
-(`TauCeti.Algebra.TensorProduct.moduleLeft` and `moduleRight`). A simple `A`-submodule `V` exists
-by finite-dimensionality, and its isotypic component is stable under `B`, so it is all of `M`.
-Evaluation identifies `V ⊗[k] (V →ₗ[A] M)` with `M` (`TauCeti.isotypicTensorEquiv`, which uses
-Schur's lemma and density over the algebraically closed field `k`). The multiplicity space
-`W = V →ₗ[A] M` carries the action of `B` on the target, evaluation intertwines the action of
-`A ⊗[k] B` on `M` with `TauCeti.BialgebraModule.tensorPairAction`, and a dimension count shows
-that `W` is simple (`TauCeti.isotypicComponent_eq_top_of_commuting` and
-`TauCeti.isSimpleModule_linearMap_of_commuting`).
+The existence proof restricts $`M` to the commuting actions of the two factors
+({name}`TauCeti.Algebra.TensorProduct.moduleLeft` and
+{name (full := TauCeti.Algebra.TensorProduct.moduleRight)}`moduleRight`). A simple $`A`-submodule
+$`V` exists by finite-dimensionality, and its isotypic component is stable under $`B`, so it is all
+of $`M`. Evaluation identifies $`V \otimes_{k} \operatorname{Hom}_{A}(V, M)` with $`M`
+({name}`TauCeti.isotypicTensorEquiv`, which uses Schur's lemma and density over the algebraically
+closed field $`k`). The multiplicity space $`W = \operatorname{Hom}_{A}(V, M)` carries the action of
+$`B` on the target, evaluation intertwines the action of $`A \otimes_{k} B` on $`M` with
+{name}`TauCeti.BialgebraModule.tensorPairAction`, and a dimension count shows that $`W` is simple
+({name}`TauCeti.isotypicComponent_eq_top_of_commuting` and
+{name}`TauCeti.isSimpleModule_linearMap_of_commuting`).
 
-For uniqueness, when `W` is free over `k` the restriction of `V ⊗[k] W` to `A` is a direct sum
-of copies of `V` (choose a basis of `W`), and Schur's lemma identifies `V` with `V'` as soon as
-such sums are isomorphic (`LinearEquiv.nonempty_linearEquiv_of_finsupp`). This half needs neither
-finiteness nor algebraic closedness, only that the four factors are free over `k`.
+For uniqueness, when $`W` is free over $`k` the restriction of $`V \otimes_{k} W` to $`A` is a
+direct sum of copies of $`V` (choose a basis of $`W`), and Schur's lemma identifies $`V` with $`V'`
+as soon as such sums are isomorphic ({name}`LinearEquiv.nonempty_linearEquiv_of_finsupp`). This half
+needs neither finiteness nor algebraic closedness, only that the four factors are free over $`k`.
 
-Algebraic closedness cannot be dropped from the existence statement: `ℂ ⊗[ℝ] ℂ ≅ ℂ × ℂ` has
-the simple module `ℂ` of real dimension `2`, while a tensor product of two simple `ℂ`-modules
-over `ℝ` has real dimension `4`.
+Algebraic closedness cannot be dropped from the existence statement:
+$`\mathbb{C} \otimes_{\mathbb{R}} \mathbb{C} \cong \mathbb{C} \times \mathbb{C}` has the simple
+module $`\mathbb{C}` of real dimension $`2`, while a tensor product of two simple
+$`\mathbb{C}`-modules over $`\mathbb{R}` has real dimension $`4`.
 
 ## Main results
 
-* `Submodule.eq_bot_or_eq_top_of_tmul_smul_mem`: a subspace of a simple `A ⊗[k] B`-module stable
-  under both factors is `⊥` or `⊤`.
-* `TauCeti.exists_tensorProduct_equiv_of_isSimpleModule`: **a finite-dimensional simple
-  `A ⊗[k] B`-module is `V ⊗[k] W`** for finite-dimensional simple modules `V` over `A` and `W`
-  over `B`.
-* `TauCeti.nonempty_linearEquiv_of_tensorPairAction_equiv`: **the factors are unique**: an
-  isomorphism `V ⊗[k] W ≅ V' ⊗[k] W'` of `A ⊗[k] B`-modules between exterior tensor products of
-  simple modules that are free over the commutative semiring `k` gives `V ≅ V'` over `A` and
-  `W ≅ W'` over `B`.
+* {forward}`Submodule.eq_bot_or_eq_top_of_tmul_smul_mem`: a subspace of a simple
+  $`A \otimes_{k} B`-module stable under both factors is $`\bot` or $`\top`.
+* {forward}`TauCeti.exists_tensorProduct_equiv_of_isSimpleModule`: *a finite-dimensional simple
+  $`A \otimes_{k} B`-module is $`V \otimes_{k} W`* for finite-dimensional simple modules $`V` over
+  $`A` and $`W` over $`B`.
+* {forward}`TauCeti.nonempty_linearEquiv_of_tensorPairAction_equiv`: *the factors are unique*: an
+  isomorphism $`V \otimes_{k} W \cong V' \otimes_{k} W'` of $`A \otimes_{k} B`-modules between
+  exterior tensor products of simple modules that are free over the commutative semiring $`k` gives
+  $`V \cong V'` over $`A` and $`W \cong W'` over $`B`.
 
 ## References
 
-* D. Flath, *Decomposition of representations into tensor products*, in *Automorphic forms,
+* D. Flath, _Decomposition of representations into tensor products_, in *Automorphic forms,
   representations and L-functions*, Proc. Sympos. Pure Math. 33, Part 1 (1979), 179–183,
   Theorem 1.
 -/
@@ -70,9 +76,9 @@ section TensorModule
 variable {k A B M : Type*} [CommSemiring k] [Ring A] [Ring B] [Algebra k A] [Algebra k B]
   [AddCommGroup M] [Module k M] [Module (A ⊗[k] B) M]
 
-/-- **A subspace stable under both factors.** In a simple `A ⊗[k] B`-module, a `k`-subspace
-stable under the actions of `a ⊗ 1` and of `1 ⊗ b` is `⊥` or `⊤`: these elements generate
-`A ⊗[k] B` as a ring. -/
+/-- *A subspace stable under both factors.* In a simple $`A \otimes_{k} B`-module, a
+{lean}`k`-subspace stable under the actions of $`a \otimes 1` and of $`1 \otimes b` is $`\bot` or
+$`\top`: these elements generate $`A \otimes_{k} B` as a ring. -/
 theorem _root_.Submodule.eq_bot_or_eq_top_of_tmul_smul_mem [IsSimpleModule (A ⊗[k] B) M]
     (p : Submodule k M)
     (hA : ∀ (a : A), ∀ m ∈ p, (a ⊗ₜ[k] (1 : B)) • m ∈ p)
@@ -104,15 +110,15 @@ variable {k A B : Type*} {M : Type u} [Field k] [Ring A] [Ring B] [Algebra k A] 
 
 variable (k A B M) [Module (A ⊗[k] B) M]
 
-/-- **Flath's finite-dimensional factorization** (existence of the factors). A
-finite-dimensional simple module `M` over `A ⊗[k] B`, for algebras `A` and `B` over an
-algebraically closed field `k`, is the exterior tensor product `V ⊗[k] W` of a
-finite-dimensional simple `A`-module `V` and a finite-dimensional simple `B`-module `W`: some
-`k`-linear isomorphism `V ⊗[k] W ≃ M` intertwines the action
-`TauCeti.BialgebraModule.tensorPairAction` with the action on `M`.
+/-- *Flath's finite-dimensional factorization* (existence of the factors). A finite-dimensional
+simple module {lean}`M` over $`A \otimes_{k} B`, for algebras {lean}`A` and {lean}`B` over an
+algebraically closed field {lean}`k`, is the exterior tensor product $`V \otimes_{k} W` of a
+finite-dimensional simple {lean}`A`-module $`V` and a finite-dimensional simple {lean}`B`-module
+$`W`: some {lean}`k`-linear isomorphism $`V \otimes_{k} W \simeq M` intertwines the action
+{name}`TauCeti.BialgebraModule.tensorPairAction` with the action on {lean}`M`.
 
-The factors are `V`, a simple `A`-submodule of `M`, and its multiplicity space `V →ₗ[A] M`, on
-which `B` acts through `M`. -/
+The factors are $`V`, a simple {lean}`A`-submodule of {lean}`M`, and its multiplicity space
+$`\operatorname{Hom}_{A}(V, M)`, on which {lean}`B` acts through {lean}`M`. -/
 theorem exists_tensorProduct_equiv_of_isSimpleModule [IsScalarTower k (A ⊗[k] B) M] [IsAlgClosed k]
     [FiniteDimensional k M] [IsSimpleModule (A ⊗[k] B) M] :
     ∃ (V W : Type u) (_ : AddCommGroup V) (_ : Module k V) (_ : Module A V)
@@ -167,9 +173,10 @@ variable {k A V V' : Type*} [CommSemiring k] [Ring A] [Algebra k A]
   [AddCommGroup V] [Module k V] [Module A V] [IsScalarTower k A V]
   [AddCommGroup V'] [Module k V'] [Module A V'] [IsScalarTower k A V']
 
-/-- **Cancelling a free right tensor factor from a simple module.** If `V ⊗[k] W ≅ V' ⊗[k] W'`
-as `A`-modules, with `A` acting on the left factors, `V` and `V'` simple, `W` and `W'` free over
-`k` and `W` nonzero, then `V ≅ V'`. -/
+/-- *Cancelling a free right tensor factor from a simple module.* If
+$`V \otimes_{k} W \cong V' \otimes_{k} W'` as {lean}`A`-modules, with {lean}`A` acting on the left
+factors, {lean}`V` and {lean}`V'` simple, {lean}`W` and {lean}`W'` free over {lean}`k` and {lean}`W`
+nonzero, then $`V \cong V'`. -/
 theorem _root_.LinearEquiv.nonempty_linearEquiv_of_tensorProduct {W W' : Type*}
     [AddCommMonoid W] [Module k W] [AddCommMonoid W'] [Module k W'] [IsSimpleModule A V]
     [IsSimpleModule A V'] [Module.Free k W] [Module.Free k W'] [Nontrivial W]
@@ -183,12 +190,13 @@ theorem _root_.LinearEquiv.nonempty_linearEquiv_of_tensorProduct {W W' : Type*}
   let f' := AlgebraTensorModule.congr (.refl A V') b'.repr ≪≫ₗ finsuppScalarRight k A V' _
   exact (f.symm ≪≫ₗ e ≪≫ₗ f').nonempty_linearEquiv_of_finsupp
 
-/-- **Uniqueness of the factors of an exterior tensor product of simple modules.** Over a
-commutative semiring `k`, if `V ⊗[k] W` and `V' ⊗[k] W'` are isomorphic as `A ⊗[k] B`-modules
-(`TauCeti.BialgebraModule.tensorPairAction`), where `V`, `V'` are simple `A`-modules and `W`,
-`W'` are simple `B`-modules, all four free over `k`, then `V ≅ V'` and `W ≅ W'`. Together with
-`TauCeti.exists_tensorProduct_equiv_of_isSimpleModule`, this shows that over an algebraically
-closed field a finite-dimensional simple `A ⊗[k] B`-module determines its factors up to
+/-- *Uniqueness of the factors of an exterior tensor product of simple modules.* Over a commutative
+semiring {lean}`k`, if $`V \otimes_{k} W` and $`V' \otimes_{k} W'` are isomorphic as
+$`A \otimes_{k} B`-modules ({name}`TauCeti.BialgebraModule.tensorPairAction`), where {lean}`V`,
+{lean}`V'` are simple {lean}`A`-modules and {lean}`W`, {lean}`W'` are simple {lean}`B`-modules, all
+four free over {lean}`k`, then $`V \cong V'` and $`W \cong W'`. Together with
+{name}`TauCeti.exists_tensorProduct_equiv_of_isSimpleModule`, this shows that over an algebraically
+closed field a finite-dimensional simple $`A \otimes_{k} B`-module determines its factors up to
 isomorphism. -/
 theorem nonempty_linearEquiv_of_tensorPairAction_equiv {B W W' : Type*} [Ring B] [Algebra k B]
     [AddCommGroup W] [Module k W] [AddCommGroup W'] [Module k W'] [Module B W]

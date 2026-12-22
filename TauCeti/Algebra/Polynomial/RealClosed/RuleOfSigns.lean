@@ -15,7 +15,7 @@ set_option doc.verso true
 /-! # Descartes' rule of signs over a real closed field
 
 Over a real closed field $`R`, Descartes' rule of signs is exact up to an even number: the number
-`Polynomial.signVariations f` of sign variations in the coefficients of $`f` is the number of
+{name}`Polynomial.signVariations` of sign variations in the coefficients of $`f` is the number of
 positive roots of $`f`, counted with multiplicity, plus a nonnegative even number
 ({forward}`Polynomial.exists_signVariations_eq_countP_pos_add_two_mul`). Mathlib's
 {name}`Polynomial.roots_countP_pos_le_signVariations` gives the inequality over every ordered ring;

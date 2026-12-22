@@ -10,22 +10,28 @@ public import Mathlib.Algebra.Polynomial.Reverse
 public import TauCeti.Algebra.Ring.QPochhammer.Basic
 
 import TauCeti.Algebra.Polynomial.Reverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Polynomial reflection, degree bounds and derivatives of `q`-Pochhammer products
+# Polynomial reflection, degree bounds and derivatives of $`q`-Pochhammer products
 
-For scalars `x, q` in a commutative ring `A`, the polynomial `q`-Pochhammer product
-`TauCeti.qPochhammer (C x * X) (C q) s = ∏ l ∈ range s, (1 - C (x * q ^ l) * X)` has degree
-at most `s` and degree-`s` reflection `∏ l ∈ range s, (X - C (x * q ^ l))`. At the root `X = 1`
-of its first factor, the derivative of `(X; q)_{n + 1}` is `-(q; q)_n`.
+For scalars $`x, q` in a commutative ring $`A`, the polynomial $`q`-Pochhammer product
+$`\operatorname{qPochhammer}(C(x) \cdot X, C(q), s)`, equal to
+$`\prod_{l \in \operatorname{range}(s)} (1 - C(x \cdot q^l) \cdot X)`, has degree at most $`s` and
+degree-$`s` reflection $`\prod_{l \in \operatorname{range}(s)} (X - C(x \cdot q^l))`. At
+the root $`X = 1` of its first factor, the derivative of $`(X; q)_{n + 1}` is $`-(q; q)_n`.
 
 ## Main results
 
-* `Polynomial.reflect_qPochhammer`: the degree-`s` reflection of `qPochhammer (C x * X) (C q) s`
-  is `∏ l ∈ range s, (X - C (x * q ^ l))`.
-* `Polynomial.natDegree_qPochhammer_le`: `natDegree (qPochhammer (C x * X) (C q) s) ≤ s`.
-* `Polynomial.derivative_qPochhammer_X_succ_eval_one`: the derivative of
-  `qPochhammer X (C q) (n + 1)` at `1` is `-qPochhammer q q n`.
+* {forward}`Polynomial.reflect_qPochhammer`: the degree-$`s` reflection of
+  $`\operatorname{qPochhammer}(C(x) \cdot X, C(q), s)` is
+  $`\prod_{l \in \operatorname{range}(s)} (X - C(x \cdot q^l))`.
+* {forward}`Polynomial.natDegree_qPochhammer_le`:
+  $`\operatorname{natDegree}(\operatorname{qPochhammer}(C(x) \cdot X, C(q), s)) \le s`.
+* {forward}`Polynomial.derivative_qPochhammer_X_succ_eval_one`: the derivative of
+  $`\operatorname{qPochhammer}(X, C(q), n + 1)` at $`1` is $`-\operatorname{qPochhammer}(q, q, n)`.
 -/
 
 public section
@@ -34,8 +40,8 @@ namespace Polynomial
 
 open Finset TauCeti
 
-/-- The degree-`s` reflection of the `q`-Pochhammer polynomial
-`TauCeti.qPochhammer (C x * X) (C q) s` is `∏ l ∈ range s, (X - C (x * q ^ l))`. -/
+/-- The degree-{lean}`s` reflection of the {lean}`q`-Pochhammer polynomial
+{lean}`TauCeti.qPochhammer (C x * X) (C q) s` is {lean}`∏ l ∈ range s, (X - C (x * q ^ l))`. -/
 theorem reflect_qPochhammer {A : Type*} [CommRing A] (x q : A) (s : ℕ) :
     (qPochhammer (C x * X) (C q) s).reflect s = ∏ l ∈ range s, (X - C (x * q ^ l)) := by
   apply (Function.Involutive.injective (f := reflect s) fun _ ↦ reflect_reflect)
@@ -48,7 +54,7 @@ theorem reflect_qPochhammer {A : Type*} [CommRing A] (x q : A) (s : ℕ) :
   rw [reflect_sub, reflect_one_X, reflect_C, pow_one, C_mul, map_pow]
   ring
 
-/-- The polynomial `TauCeti.qPochhammer (C x * X) (C q) s` has degree at most `s`. -/
+/-- The polynomial {lean}`TauCeti.qPochhammer (C x * X) (C q) s` has degree at most {lean}`s`. -/
 theorem natDegree_qPochhammer_le {A : Type*} [CommRing A] (x q : A) (s : ℕ) :
     (qPochhammer (C x * X) (C q) s).natDegree ≤ s := by
   rw [← reflect_reflect (N := s) (p := qPochhammer (C x * X) (C q) s), reflect_qPochhammer]
@@ -56,8 +62,8 @@ theorem natDegree_qPochhammer_le {A : Type*} [CommRing A] (x q : A) (s : ℕ) :
     (natDegree_prod_le _ _).trans <|
       (sum_le_card_nsmul _ _ 1 fun _ _ ↦ natDegree_X_sub_C_le _).trans (by simp)
 
-/-- The derivative of the polynomial `(X; q)_{n + 1} = (1 - X) (X q; q)_n` at the root `X = 1` of
-its first factor is `-(q; q)_n`. -/
+/-- The derivative of the polynomial $`(X; q)_{n + 1} = (1 - X) (X q; q)_n` at the root $`X = 1` of
+its first factor is $`-(q; q)_n`. -/
 @[simp]
 theorem derivative_qPochhammer_X_succ_eval_one {A : Type*} [CommRing A] (q : A) (n : ℕ) :
     (derivative (qPochhammer X (C q) (n + 1))).eval 1 = -qPochhammer q q n := by

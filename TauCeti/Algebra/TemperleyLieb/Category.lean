@@ -14,84 +14,118 @@ public import TauCeti.CategoryTheory.Linear.Endomorphism
 public import TauCeti.Combinatorics.PlanarMatching.Category
 import Mathlib.Data.ZMod.Basic
 import TauCeti.Combinatorics.PlanarMatching.DyckWord
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linear Temperley–Lieb category
 
-Given a commutative ring `R` and a loop value `δ : R`, the **linear Temperley–Lieb category**
-`TauCeti.TLCat R δ` has one object `TLCat.of n` for each natural number `n` of boundary points, and
-its morphism module `X ⟶ Y` is the free `R`-module on the circle-free Temperley–Lieb diagrams from
-`X.as` bottom points to `Y.as` top points — that is, on `TauCeti.PlanarMatching (X.as + Y.as)`.
-Two basis matchings `x : PlanarMatching (X.as + Y.as)` and `y : PlanarMatching (Y.as + Z.as)`
-compose by gluing along the `Y.as` middle points and evaluating each closed circle at `δ`:
+Given a commutative ring $`R` and a loop value $`\delta : R`, the *linear Temperley–Lieb category*
+{forward_lean}`TauCeti.TLCat R δ` has one object
+{forward_lean (ns := TauCeti.TLCat.Hom)}`TLCat.of n` for each natural number $`n` of boundary
+points, and its morphism module $`X \longrightarrow Y` is the free $`R`-module on the circle-free
+Temperley–Lieb diagrams from {forward_lean (ns := TauCeti)}`(X : TLCat R δ).as` bottom points to
+{forward_lean (ns := TauCeti)}`(Y : TLCat R δ).as` top points — that is, on
+{forward_lean (ns := TauCeti)}`TauCeti.PlanarMatching ((X : TLCat R δ).as + (Y : TLCat R δ).as)`.
+Two basis matchings
+{forward_lean (ns := TauCeti)}`(x : PlanarMatching ((X : TLCat R δ).as + (Y : TLCat R δ).as))` and
+{forward_lean (ns := TauCeti)}`(y : PlanarMatching ((Y : TLCat R δ).as + (Z : TLCat R δ).as))`
+compose by gluing along the {forward_lean (ns := TauCeti)}`(Y : TLCat R δ).as` middle points and
+evaluating each closed circle at $`\delta`:
 
-`diagBasis X Y x ≫ diagBasis Y Z y =
-  δ ^ glueMiddleCircles Y.as (x.append y) • diagBasis X Z (glueMiddle Y.as (x.append y))`.
+$`\operatorname{diagBasis}(X, Y, x) \gg \operatorname{diagBasis}(Y, Z, y) = \delta^{\operatorname{glueMiddleCircles}(\operatorname{as}(Y), \operatorname{append}(x, y))} \cdot \operatorname{diagBasis}(X, Z, \operatorname{glueMiddle}(\operatorname{as}(Y), \operatorname{append}(x, y)))`.
 
 Associativity and the identity laws follow directly from the diagram-level associativity and unit
-laws of `TauCeti.TLDiagram.comp`, because gluing matchings without initial circles records both the
-glued matching and the number of circles closed in the middle.
+laws of {name}`TauCeti.TLDiagram.comp`, because gluing matchings without initial circles records
+both the glued matching and the number of circles closed in the middle.
 
-The combinatorial diagram category `TauCeti.TLDiagCat`, which keeps closed circles as a formal count
-rather than evaluating them, maps to `TLCat R δ` at every loop value `δ` through the functor
-`TauCeti.TLCat.linearize R δ : TLDiagCat ⥤ TLCat R δ` sending a diagram `D` with `c` circles to
-`δ ^ c` times its underlying matching. Together with `TauCeti.TLCat.liftDiag`, this presents
-`TLCat R δ` by its universal property among functors from `TLDiagCat` into `R`-linear categories
-that evaluate each closed circle to `δ`.
+The combinatorial diagram category {name}`TauCeti.TLDiagCat`, which keeps closed circles as a formal
+count rather than evaluating them, maps to {forward_lean (ns := TauCeti.TLCat.Hom)}`TLCat R δ` at
+every loop value $`\delta` through the functor
+{forward_lean (ns := TauCeti.TLCat)}`TauCeti.TLCat.linearize R δ : TLDiagCat ⥤ TLCat R δ`
+sending a diagram $`D` with $`c` circles to $`\delta^c` times its underlying matching. Together with
+{forward}`TauCeti.TLCat.liftDiag`, this presents {forward_lean (ns := TauCeti.TLCat.Hom)}`TLCat R δ`
+by its universal property among functors from {forward_lean (ns := TauCeti.TLCat.Hom)}`TLDiagCat`
+into $`R`-linear categories that evaluate each closed circle to $`\delta`.
 
-At the empty boundary `of 0`, the endomorphism `R`-algebra is canonically isomorphic to `R`
-(`TauCeti.TLCat.endZeroAlgEquiv`), and the closed circle in `TLDiagCat` maps to `δ • 𝟙 (of 0)`. The
-cup `of 0 ⟶ of 2` is always a monomorphism and the cap `of 2 ⟶ of 0` is always an epimorphism, for
-every `R` and `δ`, whereas `cup ≫ cap = δ • 𝟙 (of 0)` is a monomorphism (or epimorphism) if and
-only if `δ ∈ nonZeroDivisors R`, and an isomorphism if and only if `IsUnit δ`.
+At the empty boundary {forward_lean (ns := TauCeti.TLCat.Hom)}`of 0`, the endomorphism $`R`-algebra
+is canonically isomorphic to $`R` ({forward}`TauCeti.TLCat.endZeroAlgEquiv`), and the closed circle
+in {forward_lean (ns := TauCeti.TLCat.Hom)}`TLDiagCat` maps to $`\delta \cdot 𝟙 (of 0)`. The cup
+$`of 0 \longrightarrow of 2` is always a monomorphism and the cap $`of 2 \longrightarrow of 0` is
+always an epimorphism, for every $`R` and $`\delta`, whereas
+$`\operatorname{cup} \gg \operatorname{cap} = \delta \cdot \mathbb{1}(\operatorname{of}(0))` is a
+monomorphism (or epimorphism) if and only if $`\delta \in \operatorname{nonZeroDivisors}(R)`, and an
+isomorphism if and only if $`\delta` is a unit ({name}`IsUnit`).
 
 ## Main definitions
 
-* `TauCeti.TLCat R δ`: the `R`-linear Temperley–Lieb category at loop value `δ`, with objects
-  `TLCat.of n` and morphisms represented by `TauCeti.TLCat.Hom.coeff`.
-* `TauCeti.TLCat.diagBasis X Y`: the `R`-basis of `X ⟶ Y` indexed by
-  `PlanarMatching (X.as + Y.as)`.
-* `TauCeti.TLCat.linearize R δ`: the functor `TLDiagCat ⥤ TLCat R δ` evaluating each closed circle
-  at `δ`.
-* `TauCeti.TLCat.liftDiag`: the universal property extending a circle-evaluating functor
-  `TLDiagCat ⥤ D` into an `R`-linear category `D` to an additive `R`-linear functor `TLCat R δ ⥤ D`.
-* `TauCeti.TLCat.cup`, `TauCeti.TLCat.cap`: the cup `of 0 ⟶ of 2` and cap `of 2 ⟶ of 0`.
-* `TauCeti.TLCat.endZeroAlgEquiv`: the `R`-algebra isomorphism `End (of 0) ≃ₐ[R] R`.
+* {forward_lean}`TauCeti.TLCat R δ`: the $`R`-linear Temperley–Lieb category at loop value
+  $`\delta`, with objects {forward_lean (ns := TauCeti.TLCat.Hom)}`TLCat.of n` and morphisms
+  represented by {forward}`TauCeti.TLCat.Hom.coeff`.
+* {forward}`TauCeti.TLCat.diagBasis` applied to $`X` and $`Y`: the $`R`-basis of
+  $`X \longrightarrow Y` indexed by
+  {forward_lean (ns := TauCeti)}`PlanarMatching ((X : TLCat R δ).as + (Y : TLCat R δ).as)`.
+* $`\operatorname{linearize}(R, \delta)` ({forward}`TauCeti.TLCat.linearize`): the functor from
+  {name}`TauCeti.TLDiagCat` to $`\operatorname{TLCat}(R, \delta)` evaluating each closed circle at
+  $`\delta`.
+* {forward}`TauCeti.TLCat.liftDiag`: the universal property extending a circle-evaluating functor
+  from {name}`TauCeti.TLDiagCat` to $`D` into an $`R`-linear category $`D` to an additive
+  $`R`-linear functor from $`\operatorname{TLCat}(R, \delta)` to $`D`.
+* {forward}`TauCeti.TLCat.cup`, {forward}`TauCeti.TLCat.cap`: the cup $`of 0 \longrightarrow of 2`
+  and cap $`of 2 \longrightarrow of 0`.
+* {forward}`TauCeti.TLCat.endZeroAlgEquiv`: the $`R`-algebra isomorphism
+  $`\operatorname{End}(\operatorname{of}(0)) \simeq_{R\text{-alg}} R`.
 
 ## Main results
 
-* `TauCeti.TLCat.diagBasis_comp_diagBasis`: **the loop rule** on basis matchings.
-* `TauCeti.TLCat.finrank_hom_of_add_eq_two_mul`, `TauCeti.TLCat.finrank_end_of`: when
-  `X.as + Y.as = 2 * k`, the module `X ⟶ Y` is free of rank `catalan k`; in particular `End (of n)`
-  has rank `catalan n`.
-* `TauCeti.TLCat.hom_eq_zero_of_not_even`, `TauCeti.TLCat.finrank_hom_of_odd`: when
-  `X.as + Y.as` is odd, `X ⟶ Y` vanishes and has rank `0`.
-* `TauCeti.TLCat.cup_comp_cap`: `cup ≫ cap = δ • 𝟙 (of 0)`.
-* `TauCeti.TLCat.mono_diagBasis_zero_left`, `TauCeti.TLCat.epi_diagBasis_zero_right`: every basis
-  morphism out of `of 0` is a monomorphism and every basis morphism into `of 0` is an epimorphism
-  (in particular `Mono cup` and `Epi cap` for every `R` and `δ`), whereas `cap` is never a
-  monomorphism (`TauCeti.TLCat.not_mono_cap`) and `cup` is never an epimorphism
-  (`TauCeti.TLCat.not_epi_cup`) over a nontrivial ring.
-* `TauCeti.TLCat.mono_smul_id_zero_iff`, `TauCeti.TLCat.epi_smul_id_zero_iff`,
-  `TauCeti.TLCat.isIso_smul_id_zero_iff`: `r • 𝟙 (of 0)` is a monomorphism (or epimorphism) iff
-  `r ∈ nonZeroDivisors R`, and an isomorphism iff `IsUnit r`.
+* {forward}`TauCeti.TLCat.diagBasis_comp_diagBasis`: *the loop rule* on basis matchings.
+* {forward}`TauCeti.TLCat.finrank_hom_of_add_eq_two_mul`, {forward}`TauCeti.TLCat.finrank_end_of`:
+  when {forward_lean (ns := TauCeti)}`(X : TLCat R δ).as + (Y : TLCat R δ).as = 2 * k`, the module
+  $`X \longrightarrow Y` is free of rank {forward_lean}`catalan k`; in particular
+  $`\operatorname{End}(\operatorname{of}(n))` has rank {forward_lean}`catalan n`.
+* {forward}`TauCeti.TLCat.hom_eq_zero_of_not_even`, {forward}`TauCeti.TLCat.finrank_hom_of_odd`:
+  when {forward_lean (ns := TauCeti)}`(X : TLCat R δ).as + (Y : TLCat R δ).as` is odd,
+  $`X \longrightarrow Y` vanishes and has rank $`0`.
+* {forward}`TauCeti.TLCat.cup_comp_cap`:
+  $`\operatorname{cup} \gg \operatorname{cap} = \delta \cdot \mathbb{1}(\operatorname{of}(0))`.
+* {forward}`TauCeti.TLCat.mono_diagBasis_zero_left`,
+  {forward}`TauCeti.TLCat.epi_diagBasis_zero_right`: every basis morphism out of
+  {forward_lean (ns := TauCeti.TLCat.Hom)}`of 0` is a monomorphism and every basis morphism into
+  {forward_lean (ns := TauCeti.TLCat.Hom)}`of 0` is an epimorphism (in particular
+  {name (full := CategoryTheory.Mono)}`Mono` {forward (full := TauCeti.TLCat.cup)}`cup` and
+  {name (full := CategoryTheory.Epi)}`Epi` {forward (full := TauCeti.TLCat.cap)}`cap` for every $`R`
+  and $`\delta`), whereas {forward (full := TauCeti.TLCat.cap)}`cap` is never a monomorphism
+  ({forward}`TauCeti.TLCat.not_mono_cap`) and {forward (full := TauCeti.TLCat.cup)}`cup` is never an
+  epimorphism ({forward}`TauCeti.TLCat.not_epi_cup`) over a nontrivial ring.
+* {forward}`TauCeti.TLCat.mono_smul_id_zero_iff`, {forward}`TauCeti.TLCat.epi_smul_id_zero_iff`,
+  {forward}`TauCeti.TLCat.isIso_smul_id_zero_iff`: $`r \cdot 𝟙 (of 0)` is a monomorphism (or
+  epimorphism) iff $`r \in \operatorname{nonZeroDivisors}(R)`, and an isomorphism iff $`r` is a unit
+  ({name}`IsUnit`).
 
 ## Implementation notes
 
-Mathlib's `CategoryTheory.Linear R C` requires `Preadditive C`, which equips each hom-set with an
-`AddCommGroup` structure, and compatibility of composition with scalar multiplication on both sides
-at `End (of 0) ≃ R` requires `R` to be commutative; accordingly the category, preadditive and
-`R`-linear instances on `TLCat R δ` are registered uniformly over `[CommRing R]`, using the global
-`Preadditive.homGroup` and `Linear.homModule` instances so that no `AddCommGroup` or `Module`
-diamonds can arise on morphism types or on `TLCat ℤ δ`.
+Mathlib's {name}`CategoryTheory.Linear` for $`R` and $`C` requires
+{name (full := CategoryTheory.Preadditive)}`Preadditive` for $`C`, which equips each hom-set with an
+{name}`AddCommGroup` structure, and compatibility of composition with scalar multiplication on both
+sides at $`\operatorname{End} (of 0) \simeq R` requires $`R` to be commutative; accordingly the
+category, preadditive and $`R`-linear instances on
+{forward_lean (ns := TauCeti.TLCat.Hom)}`TLCat R δ` are registered uniformly over
+{forward_lean}`[CommRing R]`, using the global
+{name (full := CategoryTheory.Preadditive.homGroup)}`Preadditive.homGroup` and
+{name (full := CategoryTheory.Linear.homModule)}`Linear.homModule` instances so that no
+{name}`AddCommGroup` or {name}`Module` diamonds can arise on morphism types or on
+{forward_lean (ns := TauCeti.TLCat.Hom)}`TLCat ℤ δ`.
 
-Objects live in `Type` while morphism modules `X ⟶ Y` live in `Type u` for `R : Type u`, wrapped in
-one-field structures `TLCat` and `TLCat.Hom` (matching `TauCeti.TLDiagCat` and
-`TauCeti.BrauerAlgebra`).
+Objects live in {lean}`Type` while morphism modules $`X \longrightarrow Y` live in
+{forward_lean}`Type u` for {forward_lean}`(R : Type u)`, wrapped in one-field structures
+{forward (full := TauCeti.TLCat)}`TLCat` and {forward (full := TauCeti.TLCat.Hom)}`TLCat.Hom`
+(matching {name}`TauCeti.TLDiagCat` and
+{name (scope := "TauCeti.Algebra.BrauerAlgebra.Basic")}`TauCeti.BrauerAlgebra`).
 
 ## References
 
-* J. Chen, *The Temperley–Lieb categories and skein modules*, arXiv:1502.06845, §2.
+* J. Chen, _The Temperley–Lieb categories and skein modules_, arXiv:1502.06845, §2.
 -/
 
 public section
@@ -102,13 +136,15 @@ namespace TauCeti
 
 universe u v
 
-/-- The **linear Temperley–Lieb category** over a commutative ring `R` at loop value `δ : R`.
-An object `TLCat.of n` represents `n` boundary points, and a morphism `X ⟶ Y` is a formal
-`R`-linear combination of planar matchings of `X.as + Y.as` points (`TauCeti.TLCat.diagBasis`),
-composed by gluing along the middle boundary and weighting each closed circle by `δ`. -/
+/-- The *linear Temperley–Lieb category* over a commutative ring {lean}`R` at loop value
+$`\delta : R`. An object {forward_lean}`TLCat.of n` represents $`n` boundary points, and a morphism
+$`X \longrightarrow Y` is a formal {lean}`R`-linear combination of planar matchings of
+{forward_lean (ns := TauCeti)}`(X : TLCat R δ).as + (Y : TLCat R δ).as` points
+({forward}`TauCeti.TLCat.diagBasis`), composed by gluing along the middle boundary and weighting
+each closed circle by {lean}`δ`. -/
 @[ext]
 structure TLCat (R : Type u) (δ : R) : Type where
-  /-- The object of the linear Temperley–Lieb category with `n` boundary points. -/
+  /-- The object of the linear Temperley–Lieb category with $`n` boundary points. -/
   of ::
   /-- The number of boundary points of an object of the linear Temperley–Lieb category. -/
   as : ℕ
@@ -135,8 +171,8 @@ end Objects
 
 /-! ### Morphisms and loop-weighted composition -/
 
-/-- A morphism `X ⟶ Y` of the linear Temperley–Lieb category: its coefficients in the basis of
-planar matchings of the `X.as + Y.as` boundary points. -/
+/-- A morphism $`X \longrightarrow Y` of the linear Temperley–Lieb category: its coefficients in the
+basis of planar matchings of the {lean}`X.as + Y.as` boundary points. -/
 @[ext]
 structure Hom {R : Type u} [Zero R] {δ : R} (X Y : TLCat R δ) : Type u where
   /-- The morphism with the given coefficients in the planar-matching basis. -/
@@ -156,9 +192,12 @@ theorem Hom.coeff_ofCoeff {X Y : TLCat R δ} (f : PlanarMatching (X.as + Y.as) �
 theorem Hom.ofCoeff_coeff {X Y : TLCat R δ} (f : Hom X Y) :
     Hom.ofCoeff f.coeff = f := (rfl)
 
-/-- Loop-weighted gluing of planar-matching coefficient vectors, bilinear in both arguments:
-on basis vectors `(x, y)` it produces `δ ^ glueMiddleCircles m (x.append y)` times the basis
-vector of `glueMiddle m (x.append y)`. -/
+/-- Loop-weighted gluing of planar-matching coefficient vectors, bilinear in both arguments: on
+basis vectors $`(x, y)` it produces
+$`\delta^{\operatorname{glueMiddleCircles}(m, \operatorname{append}(x, y))}` times the basis vector
+of
+{forward_lean}`PlanarMatching.glueMiddle m ((x : PlanarMatching (n + m)).append (y : PlanarMatching (m + p)))`.
+-/
 noncomputable def compCoeff (δ : R) {n m p : ℕ} :
     (PlanarMatching (n + m) →₀ R) →ₗ[R]
       (PlanarMatching (m + p) →₀ R) →ₗ[R]
@@ -180,7 +219,7 @@ theorem compCoeff_single_single (δ : R) {n m p : ℕ}
   ring
 
 /-- Associativity of loop-weighted gluing on coefficients, inherited from
-`TauCeti.TLDiagram.comp_assoc`. -/
+{name}`TauCeti.TLDiagram.comp_assoc`. -/
 theorem compCoeff_assoc (δ : R) {n m p q : ℕ}
     (f : PlanarMatching (n + m) →₀ R) (g : PlanarMatching (m + p) →₀ R)
     (h : PlanarMatching (p + q) →₀ R) :
@@ -248,23 +287,24 @@ noncomputable instance : Category.{u} (TLCat R δ) where
 
 variable {X Y Z : TLCat R δ}
 
-/-- Two morphisms of `TLCat R δ` are equal when their planar-matching coefficients are equal. -/
+/-- Two morphisms of {lean}`TLCat R δ` are equal when their planar-matching coefficients are equal.
+-/
 @[ext]
 theorem hom_ext {f g : X ⟶ Y} (h : f.coeff = g.coeff) : f = g :=
   Hom.ext h
 
-/-- The coefficients of the identity morphism `𝟙 X`: `1` on the nested matching and `0`
+/-- The coefficients of the identity morphism {lean}`𝟙 X`: $`1` on the nested matching and $`0`
 elsewhere. -/
 @[simp]
 theorem coeff_id (X : TLCat R δ) :
     (𝟙 X : X ⟶ X).coeff = Finsupp.single (PlanarMatching.nested X.as) 1 := (rfl)
 
-/-- The coefficients of a composite `f ≫ g` are given by `compCoeff`. -/
+/-- The coefficients of a composite $`f \gg g` are given by {name}`compCoeff`. -/
 theorem coeff_comp (f : X ⟶ Y) (g : Y ⟶ Z) :
     (f ≫ g).coeff = compCoeff δ f.coeff g.coeff := (rfl)
 
-/-- Equivalence between morphisms `X ⟶ Y` and finitely supported coefficient functions on
-`PlanarMatching (X.as + Y.as)`. -/
+/-- Equivalence between morphisms $`X \longrightarrow Y` and finitely supported coefficient
+functions on {lean}`PlanarMatching (X.as + Y.as)`. -/
 def coeffEquiv (X Y : TLCat R δ) : (X ⟶ Y) ≃ (PlanarMatching (X.as + Y.as) →₀ R) where
   toFun f := f.coeff
   invFun f := Hom.ofCoeff f
@@ -308,8 +348,8 @@ theorem coeff_nsmul (n : ℕ) (f : X ⟶ Y) : (n • f).coeff = n • f.coeff :=
 @[simp]
 theorem coeff_zsmul (n : ℤ) (f : X ⟶ Y) : (n • f).coeff = n • f.coeff := (rfl)
 
-/-- Additive equivalence between morphisms `X ⟶ Y` and finitely supported coefficient functions on
-`PlanarMatching (X.as + Y.as)`. -/
+/-- Additive equivalence between morphisms $`X \longrightarrow Y` and finitely supported coefficient
+functions on {lean}`PlanarMatching (X.as + Y.as)`. -/
 noncomputable def coeffAddEquiv (X Y : TLCat R δ) :
     (X ⟶ Y) ≃+ (PlanarMatching (X.as + Y.as) →₀ R) :=
   (coeffEquiv X Y).addEquiv
@@ -338,8 +378,8 @@ noncomputable instance : CategoryTheory.Linear R (TLCat R δ) where
 @[simp]
 theorem coeff_smul (r : R) (f : X ⟶ Y) : (r • f).coeff = r • f.coeff := (rfl)
 
-/-- `R`-linear equivalence between morphisms `X ⟶ Y` and finitely supported coefficient functions
-on `PlanarMatching (X.as + Y.as)`. -/
+/-- {lean}`R`-linear equivalence between morphisms $`X \longrightarrow Y` and finitely supported
+coefficient functions on {lean}`PlanarMatching (X.as + Y.as)`. -/
 noncomputable def coeffLinearEquiv (X Y : TLCat R δ) :
     (X ⟶ Y) ≃ₗ[R] (PlanarMatching (X.as + Y.as) →₀ R) :=
   (coeffAddEquiv X Y).linearEquiv R
@@ -353,8 +393,8 @@ theorem coeffLinearEquiv_symm_apply (f : PlanarMatching (X.as + Y.as) →₀ R) 
 
 /-! ### The diagram basis and Hom-module ranks -/
 
-/-- **The diagram basis** of `X ⟶ Y` in `TLCat R δ`, indexed by the planar matchings of the
-`X.as + Y.as` boundary points. -/
+/-- *The diagram basis* of $`X \longrightarrow Y` in {lean}`TLCat R δ`, indexed by the planar
+matchings of the {lean}`X.as + Y.as` boundary points. -/
 noncomputable def diagBasis (X Y : TLCat R δ) :
     Module.Basis (PlanarMatching (X.as + Y.as)) R (X ⟶ Y) :=
   .ofRepr (coeffLinearEquiv X Y)
@@ -372,14 +412,14 @@ theorem ofCoeff_single (x : PlanarMatching (X.as + Y.as)) (r : R) :
     (Hom.ofCoeff (Finsupp.single x r) : X ⟶ Y) = r • diagBasis X Y x :=
   hom_ext <| by simp [Finsupp.smul_single]
 
-/-- The identity morphism `𝟙 X` is the basis element of the nested planar matching. -/
+/-- The identity morphism {lean}`𝟙 X` is the basis element of the nested planar matching. -/
 theorem id_eq_diagBasis (X : TLCat R δ) :
     (𝟙 X : X ⟶ X) = diagBasis X X (PlanarMatching.nested X.as) :=
   hom_ext <| by simp
 
-/-- Induction on morphisms of `TLCat R δ` along the diagram basis: a property of morphisms
-`X ⟶ Y` that holds on every basis morphism and is closed under `0`, addition and scalar
-multiplication holds for every morphism. -/
+/-- Induction on morphisms of {lean}`TLCat R δ` along the diagram basis: a property of morphisms
+$`X \longrightarrow Y` that holds on every basis morphism and is closed under $`0`, addition and
+scalar multiplication holds for every morphism. -/
 @[elab_as_elim]
 theorem hom_induction {motive : (X ⟶ Y) → Prop} (zero : motive 0)
     (add : ∀ f g, motive f → motive g → motive (f + g))
@@ -394,8 +434,8 @@ theorem hom_induction {motive : (X ⟶ Y) → Prop} (zero : motive 0)
   | add _ _ _ _ h₁ h₂ => exact add _ _ h₁ h₂
   | smul r _ _ h => exact smul r _ h
 
-/-- **The loop rule.** Composing two planar-matching basis morphisms glues their matchings along
-the middle boundary and multiplies by `δ` raised to the number of closed circles formed there. -/
+/-- *The loop rule.* Composing two planar-matching basis morphisms glues their matchings along the
+middle boundary and multiplies by {lean}`δ` raised to the number of closed circles formed there. -/
 @[simp, reassoc]
 theorem diagBasis_comp_diagBasis (x : PlanarMatching (X.as + Y.as))
     (y : PlanarMatching (Y.as + Z.as)) :
@@ -404,8 +444,8 @@ theorem diagBasis_comp_diagBasis (x : PlanarMatching (X.as + Y.as))
         diagBasis X Z (PlanarMatching.glueMiddle Y.as (x.append y)) :=
   hom_ext <| by simp [coeff_comp, compCoeff_single_single, Finsupp.smul_single]
 
-/-- When gluing `x` and `y` along `Y` closes no circle, their composite is the glued matching
-with no scalar factor. -/
+/-- When gluing {lean}`x` and {lean}`y` along {lean}`Y` closes no circle, their composite is the
+glued matching with no scalar factor. -/
 theorem diagBasis_comp_diagBasis_of_glueMiddleCircles_eq_zero
     {x : PlanarMatching (X.as + Y.as)} {y : PlanarMatching (Y.as + Z.as)}
     (h : PlanarMatching.glueMiddleCircles Y.as (x.append y) = 0) :
@@ -423,8 +463,8 @@ instance (X Y : TLCat R δ) : Module.Free R (X ⟶ Y) :=
 instance (X Y : TLCat R δ) : Module.Finite R (X ⟶ Y) :=
   .of_basis (diagBasis X Y)
 
-/-- Every morphism `X ⟶ Y` is zero when the total number `X.as + Y.as` of boundary points is not
-even, since there is no planar matching of an odd number of points. -/
+/-- Every morphism $`X \longrightarrow Y` is zero when the total number {lean}`X.as + Y.as` of
+boundary points is not even, since there is no planar matching of an odd number of points. -/
 theorem hom_eq_zero_of_not_even (h : ¬ Even (X.as + Y.as)) (f : X ⟶ Y) : f = 0 := by
   have := PlanarMatching.isEmpty_of_not_even h
   exact hom_ext (Subsingleton.elim _ _)
@@ -435,7 +475,8 @@ theorem subsingleton_hom_of_not_even (h : ¬ Even (X.as + Y.as)) : Subsingleton 
 theorem subsingleton_hom_of_odd (h : Odd (X.as + Y.as)) : Subsingleton (X ⟶ Y) :=
   subsingleton_hom_of_not_even (Nat.not_even_iff_odd.mpr h)
 
-/-- Over a nontrivial base ring, `X ⟶ Y` is nontrivial if and only if `X.as + Y.as` is even. -/
+/-- Over a nontrivial base ring, $`X \longrightarrow Y` is nontrivial if and only if
+{lean}`X.as + Y.as` is even. -/
 theorem nontrivial_hom_iff [Nontrivial R] : Nontrivial (X ⟶ Y) ↔ Even (X.as + Y.as) := by
   refine ⟨fun h => ?_, fun h => ?_⟩
   · by_contra hne
@@ -444,7 +485,8 @@ theorem nontrivial_hom_iff [Nontrivial R] : Nontrivial (X ⟶ Y) ↔ Even (X.as 
   · obtain ⟨x⟩ := PlanarMatching.nonempty_iff.mpr h
     exact ⟨⟨diagBasis X Y x, 0, diagBasis_ne_zero x⟩⟩
 
-/-- The rank of `X ⟶ Y` over `R` is the number of planar matchings of `X.as + Y.as` points. -/
+/-- The rank of $`X \longrightarrow Y` over {lean}`R` is the number of planar matchings of
+{lean}`X.as + Y.as` points. -/
 theorem finrank_hom [StrongRankCondition R] (X Y : TLCat R δ) :
     Module.finrank R (X ⟶ Y) = Nat.card (PlanarMatching (X.as + Y.as)) :=
   Module.finrank_eq_nat_card_basis (diagBasis X Y)
@@ -458,8 +500,8 @@ theorem finrank_hom_of_odd [StrongRankCondition R] {X Y : TLCat R δ}
     (h : Odd (X.as + Y.as)) : Module.finrank R (X ⟶ Y) = 0 :=
   finrank_hom_of_not_even (Nat.not_even_iff_odd.mpr h)
 
-/-- **Catalan rank of morphism modules.** When `X.as + Y.as = 2 * k`, the module `X ⟶ Y` is free
-of rank `catalan k`. -/
+/-- *Catalan rank of morphism modules.* When {lean}`X.as + Y.as = 2 * k`, the module
+$`X \longrightarrow Y` is free of rank {lean}`catalan k`. -/
 theorem finrank_hom_of_add_eq_two_mul [StrongRankCondition R] {X Y : TLCat R δ} {k : ℕ}
     (h : X.as + Y.as = 2 * k) : Module.finrank R (X ⟶ Y) = catalan k := by
   rw [finrank_hom, h, PlanarMatching.card_planarMatching]
@@ -469,8 +511,8 @@ theorem finrank_hom_self [StrongRankCondition R] (X : TLCat R δ) :
     Module.finrank R (X ⟶ X) = catalan X.as :=
   finrank_hom_of_add_eq_two_mul (two_mul X.as).symm
 
-/-- **Catalan rank of endomorphism algebras.** The endomorphism `R`-algebra `End (of n)` is free of
-rank `catalan n`. -/
+/-- *Catalan rank of endomorphism algebras.* The endomorphism {lean}`R`-algebra
+{lean}`End (of n : TLCat R δ)` is free of rank {lean}`catalan n`. -/
 @[simp]
 theorem finrank_end_of [StrongRankCondition R] (n : ℕ) :
     Module.finrank R (End (of n : TLCat R δ)) = catalan n :=
@@ -479,12 +521,14 @@ theorem finrank_end_of [StrongRankCondition R] (n : ℕ) :
 /-! ### The linearization functor and universal property -/
 
 variable (R δ) in
-/-- **The linearization functor** `TLDiagCat ⥤ TLCat R δ`: sends an object `of n` to `of n` and
-a Temperley–Lieb diagram `D` with `c` closed circles to `δ ^ c` times the basis morphism of its
-planar matching.
+/-- *The linearization functor* {lean}`TLDiagCat ⥤ TLCat R δ`: sends an object {forward_lean}`of n`
+to {forward_lean}`of n` and a Temperley–Lieb diagram $`D` with $`c` closed circles to $`\delta^c`
+times the basis morphism of its planar matching.
 
-Marked `@[expose, implicit_reducible]` so `((linearize R δ).obj X)` reduces in dependent morphism
-types `(linearize R δ).obj X ⟶ (linearize R δ).obj Y` without `eqToHom`. -/
+Marked {attr}`@[expose, implicit_reducible]` so $`\operatorname{linearize}(R, \delta)(X)` reduces in
+dependent morphism types
+$`\operatorname{linearize}(R, \delta)(X) \longrightarrow \operatorname{linearize}(R, \delta)(Y)`
+without {name}`eqToHom`. -/
 @[expose, implicit_reducible]
 noncomputable def linearize : TLDiagCat ⥤ TLCat R δ where
   obj X := of X.as
@@ -521,8 +565,8 @@ theorem diagBasis_eq_linearize_map (x : PlanarMatching (X.as + Y.as)) :
 instance : (linearize R δ).EssSurj where
   mem_essImage Y := ⟨.of Y.as, ⟨Iso.refl Y⟩⟩
 
-/-- The image of `TLDiagCat` morphisms under `linearize R δ` spans every morphism module of
-`TLCat R δ` over `R`. -/
+/-- The image of {name}`TLDiagCat` morphisms under {lean}`linearize R δ` spans every morphism module
+of {lean}`TLCat R δ` over {lean}`R`. -/
 theorem span_range_linearize_map (X Y : TLDiagCat) :
     Submodule.span R (Set.range ((linearize R δ).map : (X ⟶ Y) → _)) = ⊤ := by
   cases X with | of n =>
@@ -550,12 +594,14 @@ private theorem liftDiag_map_mk_circles {n m : ℕ} (x : PlanarMatching (n + m))
   | zero => simp
   | succ c ih => rw [hF x c, ih, smul_smul, ← pow_succ']
 
-/-- **Diagram-linearization universal property of `TLCat R δ`.** Any functor `F : TLDiagCat ⥤ D`
-into an `R`-linear category `D` that evaluates each closed circle to a factor of `δ` extends to an
-additive `R`-linear functor `TLCat R δ ⥤ D`.
+/-- *Diagram-linearization universal property of {lean}`TLCat R δ`.* Any functor
+{lean}`F : TLDiagCat ⥤ D` into an {lean}`R`-linear category {lean}`D` that evaluates each closed
+circle to a factor of {lean}`δ` extends to an additive {lean}`R`-linear functor
+{lean}`TLCat R δ ⥤ D`.
 
-Marked `@[expose, implicit_reducible]` so `((liftDiag F hF).obj X)` reduces to
-`F.obj (TLDiagCat.of X.as)` in dependent morphism types without `eqToHom`. -/
+Marked {attr}`@[expose, implicit_reducible]` so $`\operatorname{liftDiag}(F, hF)(X)` reduces to
+{lean}`fun X : TLCat R δ => F.obj (TLDiagCat.of X.as)` applied to $`X` in dependent morphism
+types without {name}`eqToHom`. -/
 @[expose, implicit_reducible]
 noncomputable def liftDiag : TLCat R δ ⥤ D where
   obj X := F.obj (TLDiagCat.of X.as)
@@ -617,7 +663,7 @@ theorem liftDiag_map_linearize_map {X Y : TLDiagCat} (f : X ⟶ Y) :
   rw [linearize_map_mk, Functor.map_smul, liftDiag_map_diagBasis F hF (X := of n) (Y := of m),
     ← liftDiag_map_mk_circles F hF]
 
-/-- `linearize R δ` followed by `liftDiag F hF` is naturally isomorphic to `F`. -/
+/-- {lean}`linearize R δ` followed by {lean}`liftDiag F hF` is naturally isomorphic to {lean}`F`. -/
 noncomputable def linearizeLiftDiagIso : linearize R δ ⋙ liftDiag F hF ≅ F :=
   NatIso.ofComponents (fun _ => Iso.refl _) (by simp)
 
@@ -631,9 +677,9 @@ theorem linearizeLiftDiagIso_inv_app (X : TLDiagCat) :
 
 end LiftDiag
 
-/-- **Uniqueness half of the diagram-linearization universal property.** Any natural isomorphism
-between the restrictions of two additive `R`-linear functors `TLCat R δ ⥤ D` along `linearize R δ`
-lifts to a natural isomorphism between the functors themselves. -/
+/-- *Uniqueness half of the diagram-linearization universal property.* Any natural isomorphism
+between the restrictions of two additive {lean}`R`-linear functors {lean}`TLCat R δ ⥤ D` along
+{lean}`linearize R δ` lifts to a natural isomorphism between the functors themselves. -/
 noncomputable def functorIsoOfLinearizeIso {G₁ G₂ : TLCat R δ ⥤ D}
     [G₁.Additive] [G₁.Linear R] [G₂.Additive] [G₂.Linear R]
     (α : linearize R δ ⋙ G₁ ≅ linearize R δ ⋙ G₂) : G₁ ≅ G₂ :=
@@ -661,13 +707,15 @@ theorem functorIsoOfLinearizeIso_inv_app {G₁ G₂ : TLCat R δ ⥤ D}
 
 end UniversalProperty
 
-/-! ### Cup, cap, the circle relation, and `End (of 0)` -/
+/-! ### Cup, cap, the circle relation, and $`\operatorname{End}(\operatorname{of}(0))` -/
 
-/-- The **cup** `of 0 ⟶ of 2` in `TLCat R δ`, basis morphism of `TLDiagram.cup.matching`. -/
+/-- The *cup* $`of 0 \longrightarrow of 2` in {lean}`TLCat R δ`, basis morphism of
+{lean}`TLDiagram.cup.matching`. -/
 noncomputable def cup : (of 0 : TLCat R δ) ⟶ of 2 :=
   diagBasis (of 0) (of 2) TLDiagram.cup.matching
 
-/-- The **cap** `of 2 ⟶ of 0` in `TLCat R δ`, basis morphism of `TLDiagram.cap.matching`. -/
+/-- The *cap* $`of 2 \longrightarrow of 0` in {lean}`TLCat R δ`, basis morphism of
+{lean}`TLDiagram.cap.matching`. -/
 noncomputable def cap : (of 2 : TLCat R δ) ⟶ of 0 :=
   diagBasis (of 2) (of 0) TLDiagram.cap.matching
 
@@ -687,13 +735,14 @@ theorem linearize_map_cap :
     (linearize R δ).map TLDiagCat.cap = (cap : (of 2 : TLCat R δ) ⟶ of 0) := by
   simp [linearize_map, cap]
 
-/-- The closed circle in `TLDiagCat` evaluates to `δ • 𝟙 (of 0)` in `TLCat R δ`. -/
+/-- The closed circle in {name}`TLDiagCat` evaluates to $`\delta \cdot 𝟙 (of 0)` in
+{lean}`TLCat R δ`. -/
 @[simp]
 theorem linearize_map_circle :
     (linearize R δ).map TLDiagCat.circle = δ • 𝟙 (of 0 : TLCat R δ) := by
   simp [linearize_map, id_eq_diagBasis]
 
-/-- **The loop relation**: a cup followed by a cap is `δ` times the identity on `of 0`. -/
+/-- *The loop relation*: a cup followed by a cap is {lean}`δ` times the identity on {lean}`of 0`. -/
 @[simp, reassoc]
 theorem cup_comp_cap :
     (cup : (of 0 : TLCat R δ) ⟶ of 2) ≫ cap = δ • 𝟙 (of 0 : TLCat R δ) := by
@@ -717,15 +766,16 @@ theorem cup_comp_cap_comp_cup :
     (cup : (of 0 : TLCat R δ) ⟶ of 2) ≫ cap ≫ cup = δ • (cup : (of 0 : TLCat R δ) ⟶ of 2) := by
   rw [← Category.assoc, cup_comp_cap, Linear.smul_comp, Category.id_comp]
 
-/-- The Temperley–Lieb generator `e₁ = cap ≫ cup` satisfies `e₁ ≫ e₁ = δ • e₁`. -/
+/-- The Temperley–Lieb generator $`e_1` = {lean}`(cap : (of 2 : TLCat R δ) ⟶ of 0) ≫ cup` satisfies
+$`e_1 \gg e_1 = \delta \cdot e_1`. -/
 theorem cap_comp_cup_comp_cap_comp_cup :
     ((cap : (of 2 : TLCat R δ) ⟶ of 0) ≫ cup) ≫ (cap ≫ cup) =
       δ • ((cap : (of 2 : TLCat R δ) ⟶ of 0) ≫ cup) := by
   rw [Category.assoc, ← Category.assoc cup cap cup, cup_comp_cap, Linear.smul_comp,
     Category.id_comp, Linear.comp_smul]
 
-/-- Over a nontrivial ring, `cap ≫ cup` is never a scalar multiple of `𝟙 (of 2)` for any
-`r : R`. -/
+/-- Over a nontrivial ring, {lean}`(cap : (of 2 : TLCat R δ) ⟶ of 0) ≫ cup` is never a scalar
+multiple of {lean}`𝟙 (of 2 : TLCat R δ)` for any $`r : R`. -/
 theorem cap_comp_cup_ne_smul_id [Nontrivial R] (r : R) :
     (cap : (of 2 : TLCat R δ) ⟶ of 0) ≫ cup ≠ r • 𝟙 (of 2 : TLCat R δ) := by
   intro h
@@ -739,14 +789,15 @@ theorem cap_comp_cup_ne_smul_id [Nontrivial R] (r : R) :
   have hc := DFunLike.congr_fun (congrArg Hom.coeff h) m
   simp [coeff_diagBasis (X := of 2) (Y := of 2), hne] at hc
 
-/-- Every endomorphism of the empty boundary `of 0` is a scalar multiple of `𝟙 (of 0)`. -/
+/-- Every endomorphism of the empty boundary {lean}`of 0` is a scalar multiple of
+{lean}`𝟙 (of 0 : TLCat R δ)`. -/
 theorem end_zero_eq_smul_id (f : (of 0 : TLCat R δ) ⟶ of 0) :
     f = f.coeff (PlanarMatching.nested 0) • 𝟙 (of 0 : TLCat R δ) := by
   refine hom_ext (Finsupp.ext fun x => ?_)
   obtain rfl : x = PlanarMatching.nested 0 := Subsingleton.elim (α := PlanarMatching 0) _ _
   simp
 
-/-- **Endomorphisms of the empty boundary form the ground ring `R`.** -/
+/-- *Endomorphisms of the empty boundary form the ground ring {lean}`R`.* -/
 noncomputable def endZeroAlgEquiv : End (of 0 : TLCat R δ) ≃ₐ[R] R :=
   AlgEquiv.symm
     { Algebra.ofId R (End (of 0 : TLCat R δ)) with
@@ -764,18 +815,19 @@ theorem endZeroAlgEquiv_apply (f : End (of 0 : TLCat R δ)) :
 theorem endZeroAlgEquiv_symm_apply (r : R) :
     endZeroAlgEquiv.symm r = algebraMap R (End (of 0 : TLCat R δ)) r := (rfl)
 
-/-- Under `endZeroAlgEquiv`, a linearized diagram on the empty boundary evaluates to `δ` raised to
-its number of closed circles. -/
+/-- Under {name}`endZeroAlgEquiv`, a linearized diagram on the empty boundary evaluates to {lean}`δ`
+raised to its number of closed circles. -/
 theorem endZeroAlgEquiv_linearize_map (f : (TLDiagCat.of 0 : TLDiagCat) ⟶ .of 0) :
     endZeroAlgEquiv (End.of ((linearize R δ).map f)) = δ ^ f.diagram.circles := by
   have hm : f.diagram.matching = PlanarMatching.nested 0 :=
     Subsingleton.elim (α := PlanarMatching 0) _ _
   simp [linearize_map, hm, coeff_diagBasis (X := of 0) (Y := of 0)]
 
-/-! ### Monomorphisms, epimorphisms, and non-generic `δ` -/
+/-! ### Monomorphisms, epimorphisms, and non-generic $`\delta` -/
 
-/-- Postcomposing a morphism `f : X ⟶ of 0` with a basis morphism `diagBasis (of 0) Y y`
-pushes forward its planar-matching coefficients along `x ↦ glueMiddle 0 (x.append y)`. -/
+/-- Postcomposing a morphism {lean}`f : X ⟶ of 0` with a basis morphism {lean}`diagBasis (of 0) Y y`
+pushes forward its planar-matching coefficients along
+{lean}`fun (x : PlanarMatching (X.as + 0)) ↦ PlanarMatching.glueMiddle 0 (x.append y)`. -/
 theorem coeff_comp_diagBasis_zero (f : X ⟶ of 0) (y : PlanarMatching (0 + Y.as)) :
     (f ≫ diagBasis (of 0) Y y).coeff =
       Finsupp.mapDomain (fun x : PlanarMatching (X.as + 0) =>
@@ -788,8 +840,9 @@ theorem coeff_comp_diagBasis_zero (f : X ⟶ of 0) (y : PlanarMatching (0 + Y.as
     rw [compCoeff_single_single]
     simp
 
-/-- Precomposing a morphism `g : of 0 ⟶ Z` with a basis morphism `diagBasis X (of 0) x`
-pushes forward its planar-matching coefficients along `z ↦ glueMiddle 0 (x.append z)`. -/
+/-- Precomposing a morphism {lean}`g : of 0 ⟶ Z` with a basis morphism {lean}`diagBasis X (of 0) x`
+pushes forward its planar-matching coefficients along
+{lean}`fun (z : PlanarMatching (0 + Z.as)) ↦ PlanarMatching.glueMiddle 0 (x.append z)`. -/
 theorem coeff_diagBasis_zero_comp (x : PlanarMatching (X.as + 0)) (g : of 0 ⟶ Z) :
     (diagBasis X (of 0) x ≫ g).coeff =
       Finsupp.mapDomain (fun z : PlanarMatching (0 + Z.as) =>
@@ -822,33 +875,34 @@ private theorem glueMiddle_zero_append_right_injective {n m : ℕ} (x : PlanarMa
     (Fin.natAdd (n + 0) j)
   simpa only [PlanarMatching.append_val_natAdd] using hj
 
-/-- Every planar-matching basis morphism out of the empty boundary `of 0` is a monomorphism, for
-every commutative ring `R` and every loop value `δ : R`: gluing along `0` points closes no circle
-and appends `y` injectively to each matching on `X.as + 0`. -/
+/-- Every planar-matching basis morphism out of the empty boundary {lean}`of 0` is a monomorphism,
+for every commutative ring {lean}`R` and every loop value $`\delta : R`: gluing along $`0` points
+closes no circle and appends {lean}`y` injectively to each matching on $`X.\mathrm{as} + 0`. -/
 theorem mono_diagBasis_zero_left {Y : TLCat R δ} (y : PlanarMatching (0 + Y.as)) :
     Mono (diagBasis (of 0) Y y) :=
   ⟨fun f₁ f₂ h => hom_ext <|
     Finsupp.mapDomain_injective (glueMiddle_zero_append_left_injective y) <| by
       rw [← coeff_comp_diagBasis_zero, ← coeff_comp_diagBasis_zero, h]⟩
 
-/-- Every planar-matching basis morphism into the empty boundary `of 0` is an epimorphism, for
-every commutative ring `R` and every loop value `δ : R`. -/
+/-- Every planar-matching basis morphism into the empty boundary {lean}`of 0` is an epimorphism, for
+every commutative ring {lean}`R` and every loop value $`\delta : R`. -/
 theorem epi_diagBasis_zero_right {X : TLCat R δ} (x : PlanarMatching (X.as + 0)) :
     Epi (diagBasis X (of 0) x) :=
   ⟨fun g₁ g₂ h => hom_ext <|
     Finsupp.mapDomain_injective (glueMiddle_zero_append_right_injective x) <| by
       rw [← coeff_diagBasis_zero_comp, ← coeff_diagBasis_zero_comp, h]⟩
 
-/-- `cup` is unconditionally a monomorphism for every `R` and `δ`. -/
+/-- {name}`cup` is unconditionally a monomorphism for every {lean}`R` and {lean}`δ`. -/
 instance : Mono (cup : (of 0 : TLCat R δ) ⟶ of 2) :=
   mono_diagBasis_zero_left _
 
-/-- `cap` is unconditionally an epimorphism for every `R` and `δ`. -/
+/-- {name}`cap` is unconditionally an epimorphism for every {lean}`R` and {lean}`δ`. -/
 instance : Epi (cap : (of 2 : TLCat R δ) ⟶ of 0) :=
   epi_diagBasis_zero_right _
 
-/-- Over a nontrivial ring, `cap` is never a monomorphism (for any `δ : R`), since the nonzero
-endomorphism `cap ≫ cup - δ • 𝟙 (of 2)` satisfies `(cap ≫ cup - δ • 𝟙 (of 2)) ≫ cap = 0`. -/
+/-- Over a nontrivial ring, {name}`cap` is never a monomorphism (for any $`\delta : R`), since the
+nonzero endomorphism {lean}`cap ≫ cup - δ • 𝟙 (of 2 : TLCat R δ)` satisfies
+{lean}`(cap ≫ cup - δ • 𝟙 (of 2 : TLCat R δ)) ≫ cap = 0`. -/
 theorem not_mono_cap [Nontrivial R] : ¬ Mono (cap : (of 2 : TLCat R δ) ⟶ of 0) := by
   intro hmono
   have hkill :
@@ -856,8 +910,8 @@ theorem not_mono_cap [Nontrivial R] : ¬ Mono (cap : (of 2 : TLCat R δ) ⟶ of 
     simp [Preadditive.sub_comp]
   exact cap_comp_cup_ne_smul_id δ (sub_eq_zero.mp ((cancel_mono cap).mp hkill))
 
-/-- Over a nontrivial ring, `cup` is never an epimorphism (for any `δ : R`), since
-`cup ≫ (cap ≫ cup - δ • 𝟙 (of 2)) = 0`. -/
+/-- Over a nontrivial ring, {name}`cup` is never an epimorphism (for any $`\delta : R`), since
+{lean}`cup ≫ (cap ≫ cup - δ • 𝟙 (of 2 : TLCat R δ)) = 0`. -/
 theorem not_epi_cup [Nontrivial R] : ¬ Epi (cup : (of 0 : TLCat R δ) ⟶ of 2) := by
   intro hepi
   have hkill :
@@ -876,8 +930,8 @@ private theorem smul_injective_of_mem_nonZeroDivisors {r : R} (hr : r ∈ nonZer
   have hx := DFunLike.congr_fun (congrArg Hom.coeff h) x
   simpa [mul_sub, sub_eq_zero] using hx
 
-/-- A scalar endomorphism `r • 𝟙 (of 0)` of the empty boundary is a monomorphism if and only if
-`r` is a non-zero-divisor in `R`. -/
+/-- A scalar endomorphism $`r \cdot 𝟙 (of 0)` of the empty boundary is a monomorphism if and only if
+{lean}`r` is a non-zero-divisor in {lean}`R`. -/
 theorem mono_smul_id_zero_iff (r : R) :
     Mono (r • 𝟙 (of 0 : TLCat R δ)) ↔ r ∈ nonZeroDivisors R :=
   ⟨fun _ => mem_nonZeroDivisors_iff_left.mpr fun s hsr =>
@@ -885,8 +939,8 @@ theorem mono_smul_id_zero_iff (r : R) :
       simp [smul_smul, hsr]),
     fun hr => ⟨fun f₁ f₂ h => smul_injective_of_mem_nonZeroDivisors hr (by simpa using h)⟩⟩
 
-/-- A scalar endomorphism `r • 𝟙 (of 0)` of the empty boundary is an epimorphism if and only if
-`r` is a non-zero-divisor in `R`. -/
+/-- A scalar endomorphism $`r \cdot 𝟙 (of 0)` of the empty boundary is an epimorphism if and only if
+{lean}`r` is a non-zero-divisor in {lean}`R`. -/
 theorem epi_smul_id_zero_iff (r : R) :
     Epi (r • 𝟙 (of 0 : TLCat R δ)) ↔ r ∈ nonZeroDivisors R :=
   ⟨fun _ => mem_nonZeroDivisors_iff_right.mpr fun s hsr =>
@@ -894,8 +948,8 @@ theorem epi_smul_id_zero_iff (r : R) :
       simp [smul_smul, hsr]),
     fun hr => ⟨fun g₁ g₂ h => smul_injective_of_mem_nonZeroDivisors hr (by simpa using h)⟩⟩
 
-/-- A scalar endomorphism `r • 𝟙 (of 0)` of the empty boundary is an isomorphism if and only if
-`r` is a unit in `R`. -/
+/-- A scalar endomorphism $`r \cdot 𝟙 (of 0)` of the empty boundary is an isomorphism if and only if
+{lean}`r` is a unit in {lean}`R`. -/
 theorem isIso_smul_id_zero_iff (r : R) :
     IsIso (r • 𝟙 (of 0 : TLCat R δ)) ↔ IsUnit r := by
   rw [← CategoryTheory.isUnit_iff_isIso (End.of (r • 𝟙 (of 0 : TLCat R δ)))]
@@ -904,19 +958,20 @@ theorem isIso_smul_id_zero_iff (r : R) :
   · have hu := h.map (endZeroAlgEquiv (R := R) (δ := δ)).symm.toMonoidHom
     simpa [Algebra.algebraMap_eq_smul_one] using hu
 
-/-- The image of `TLDiagCat.circle` in `TLCat R δ` is a monomorphism if and only if
-`δ ∈ nonZeroDivisors R`. -/
+/-- The image of {name}`TLDiagCat.circle` in {lean}`TLCat R δ` is a monomorphism if and only if
+{lean}`δ ∈ nonZeroDivisors R`. -/
 theorem mono_linearize_map_circle_iff :
     Mono ((linearize R δ).map TLDiagCat.circle) ↔ δ ∈ nonZeroDivisors R := by
   rw [linearize_map_circle, mono_smul_id_zero_iff]
 
-/-- The image of `TLDiagCat.circle` in `TLCat R δ` is an epimorphism if and only if
-`δ ∈ nonZeroDivisors R`. -/
+/-- The image of {name}`TLDiagCat.circle` in {lean}`TLCat R δ` is an epimorphism if and only if
+{lean}`δ ∈ nonZeroDivisors R`. -/
 theorem epi_linearize_map_circle_iff :
     Epi ((linearize R δ).map TLDiagCat.circle) ↔ δ ∈ nonZeroDivisors R := by
   rw [linearize_map_circle, epi_smul_id_zero_iff]
 
-/-- The image of `TLDiagCat.circle` in `TLCat R δ` is an isomorphism if and only if `IsUnit δ`. -/
+/-- The image of {name}`TLDiagCat.circle` in {lean}`TLCat R δ` is an isomorphism if and only if
+{lean}`IsUnit δ`. -/
 theorem isIso_linearize_map_circle_iff :
     IsIso ((linearize R δ).map TLDiagCat.circle) ↔ IsUnit δ := by
   rw [linearize_map_circle, isIso_smul_id_zero_iff]
@@ -929,7 +984,7 @@ end TauCeti
 
 end
 
-/-! ### Non-generic `δ` and instance-coherence checks -/
+/-! ### Non-generic $`\delta` and instance-coherence checks -/
 
 namespace TauCeti.TLCat
 

@@ -8,23 +8,26 @@ module
 public import TauCeti.Algebra.TemperleyLieb.Category.Algebra
 public import TauCeti.Algebra.TemperleyLieb.Category.Monoidal
 import TauCeti.CategoryTheory.Linear.Endomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tower of Temperley–Lieb diagram algebras
 
-The inclusion `TauCeti.TLAlg.incl R δ n` adds one straight strand on the right of a diagram
-on `n` strands. It is an algebra homomorphism because right tensoring is an additive linear
-functor. On the diagram basis it inserts the matching of a single straight strand between the
+The inclusion {forward_lean}`TauCeti.TLAlg.incl R δ n` adds one straight strand on the right of
+a diagram on $`n` strands. It is an algebra homomorphism because right tensoring is an additive
+linear functor. On the diagram basis it inserts the matching of a single straight strand between the
 bottom and top boundaries, without creating a circle or changing a coefficient.
 
-`TauCeti.TLAlg.incl_injective` proves injectivity over every commutative ring, at every loop
-value, including zero: right tensoring in the linear diagram category is faithful. These
-inclusions are the tower maps used to formulate the Markov property of a diagrammatic trace.
-The comparison map `TauCeti.TemperleyLieb.toTLAlg` from the presented algebras intertwines them
-with the strand inclusions `TauCeti.TemperleyLieb.strandIncl`
-(`TauCeti.TemperleyLieb.toTLAlg_strandIncl`). On `n + 2` strands the last generator, the one the
-Markov property involves, is the cap followed by the cup on the last two strands
-(`TauCeti.TLAlg.asHom_e_last`).
+{forward}`TauCeti.TLAlg.incl_injective` proves injectivity over every commutative ring, at every
+loop value, including zero: right tensoring in the linear diagram category is faithful. These
+inclusions are the tower maps used to formulate the Markov property of a diagrammatic trace. The
+comparison map {name}`TauCeti.TemperleyLieb.toTLAlg` from the presented algebras intertwines them
+with the strand inclusions {name}`TauCeti.TemperleyLieb.strandIncl`
+({forward}`TauCeti.TemperleyLieb.toTLAlg_strandIncl`). On $`n + 2` strands the last generator, the
+one the Markov property involves, is the cap followed by the cup on the last two strands
+({forward}`TauCeti.TLAlg.asHom_e_last`).
 -/
 
 public section
@@ -77,8 +80,8 @@ theorem incl_e (i : Fin (n - 1)) :
   rw [he]
   exact congrArg TLDiagram.matching (TLDiagCat.diagram_e_tensor_id n i)
 
-/-- The last generator on `n + 2` strands is the cap followed by the cup on the last two strands,
-to the right of `n` straight strands. -/
+/-- The last generator on $`n + 2` strands is the cap followed by the cup on the last two strands,
+to the right of {lean}`n` straight strands. -/
 theorem asHom_e_last :
     (e R δ (Fin.last n) : TLAlg R δ (n + 2)).asHom = TLCat.of n ◁ (TLCat.cap ≫ TLCat.cup) := by
   rw [asHom_e, TLDiagCat.e_last, TLCat.linearize_map_whiskerLeft, Functor.map_comp,
@@ -108,9 +111,9 @@ universe u
 
 variable {R : Type u} [CommRing R] {δ : R}
 
-/-- **Tower compatibility**: the comparison map intertwines adding a strand on the right in the
-presented algebra (`TauCeti.TemperleyLieb.strandIncl`) and in the diagram algebra
-(`TauCeti.TLAlg.incl`). -/
+/-- *Tower compatibility*: the comparison map intertwines adding a strand on the right in the
+presented algebra ({name}`TauCeti.TemperleyLieb.strandIncl`) and in the diagram algebra
+({name}`TauCeti.TLAlg.incl`). -/
 @[simp]
 theorem toTLAlg_strandIncl {n : ℕ} (x : TemperleyLieb R δ (n + 1)) :
     toTLAlg R δ (n + 2) (strandIncl x) = TLAlg.incl R δ (n + 1) (toTLAlg R δ (n + 1) x) := by

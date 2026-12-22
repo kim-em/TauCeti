@@ -12,6 +12,9 @@ public import TauCeti.Algebra.TemperleyLieb.Trace.Radical
 -- Private: positive trace quotients and `√3` arithmetic are used only inside proofs.
 import TauCeti.Analysis.Complex.Sqrt
 import TauCeti.RingTheory.TraceFunctional.Positive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel of the cubic comparison map at `δ = √3`
@@ -48,16 +51,16 @@ annihilates it (`cubicHom_jonesWenzl_five`).
   radical.
 * `TauCeti.TemperleyLieb.IsMarkovTrace.quotientCubicHom_injective`: the induced map on the Jones
   quotient is injective.
-* `TauCeti.TemperleyLieb.IsMarkovTrace.quotientTrace_eq_mul_cubicScalarCoefficient_quotientCubicHom`
-  : it carries the quotient trace to `(√3) ^ m` times the scalar coefficient.
+* `TauCeti.TemperleyLieb.IsMarkovTrace.quotientTrace_eq_mul_cubicScalarCoefficient_quotientCubicHom`:
+  it carries the quotient trace to `(√3) ^ m` times the scalar coefficient.
 * `TauCeti.TemperleyLieb.cubicHom_jonesWenzl_five`: `F_5` annihilates the five-strand Jones–Wenzl
   projection.
 
 ## References
 
-* V. F. R. Jones, *A polynomial invariant for knots via von Neumann algebras*, Bull. Amer. Math.
+* V. F. R. Jones, _A polynomial invariant for knots via von Neumann algebras_, Bull. Amer. Math.
   Soc. 12 (1985), 103–111, p. 107.
-* D. Penneys, *Unitary Quantum Symmetries Lite*, Chapter 4, Sections 4.3–4.5, for trace radicals
+* D. Penneys, _Unitary Quantum Symmetries Lite_, Chapter 4, Sections 4.3–4.5, for trace radicals
   and the Jones quotients.
 -/
 
@@ -75,8 +78,9 @@ theorem coe_cubicHom_star {m : ℕ} (x : TemperleyLieb ℂ (Real.sqrt 3 : ℂ) m
   (map_star_iff (F := (cubicFixed (m - 1)).val.comp (cubicHom m))).2
     (fun j ↦ by simp [IsSelfAdjoint, star_smul]) x
 
-/-- The cubic comparison map `F_m`, as a star-algebra map into the cubic quantum torus. Its values
-lie in the star subalgebra `cubicFixedStarSubalgebra (m - 1)` (`cubicStarAlgHom_mem`). -/
+/-- The cubic comparison map $`F_m`, as a star-algebra map into the cubic quantum torus. Its values
+lie in the star subalgebra {lean}`cubicFixedStarSubalgebra (m - 1)`
+({forward}`cubicStarAlgHom_mem`). -/
 noncomputable def cubicStarAlgHom (m : ℕ) :
     TemperleyLieb ℂ (Real.sqrt 3 : ℂ) m →⋆ₐ[ℂ] CubicTorus (m - 1) :=
   { (cubicFixed (m - 1)).val.comp (cubicHom m) with map_star' := coe_cubicHom_star }
@@ -86,7 +90,7 @@ theorem cubicStarAlgHom_apply {m : ℕ} (x : TemperleyLieb ℂ (Real.sqrt 3 : �
     cubicStarAlgHom m x = cubicHom m x :=
   (rfl)
 
-/-- The star-algebra form of `F_m` takes values in the inversion-fixed star subalgebra. -/
+/-- The star-algebra form of $`F_m` takes values in the inversion-fixed star subalgebra. -/
 theorem cubicStarAlgHom_mem {m : ℕ} (x : TemperleyLieb ℂ (Real.sqrt 3 : ℂ) m) :
     cubicStarAlgHom m x ∈ cubicFixedStarSubalgebra (m - 1) :=
   mem_cubicFixedStarSubalgebra.2 (cubicHom m x).property
@@ -95,8 +99,10 @@ namespace IsMarkovTrace
 
 variable {tr : ∀ n : ℕ, TemperleyLieb ℂ (Real.sqrt 3 : ℂ) n →ₗ[ℂ] ℂ}
 
-/-- **The kernel of the cubic comparison map is the trace radical**: for every Markov trace `tr`
-at `δ = √3`, `RingHom.ker (cubicHom m)` is the radical of the trace form of `tr m`. -/
+/-- *The kernel of the cubic comparison map is the trace radical*: for every Markov trace {lean}`tr`
+at $`\delta = \sqrt{3}`,
+{lean}`RingHom.ker (cubicHom m : TemperleyLieb ℂ (Real.sqrt 3 : ℂ) m →+* cubicFixed (m - 1))` is the
+radical of the trace form of {lean}`tr m`. -/
 theorem traceRadical_eq_ker_cubicHom (htr : IsMarkovTrace ℂ (Real.sqrt 3 : ℂ) tr) (m : ℕ) :
     (tr m).traceRadical (htr.map_mul_comm m) =
       RingHom.ker (cubicHom m : TemperleyLieb ℂ (Real.sqrt 3 : ℂ) m →+* cubicFixed (m - 1)) := by
@@ -117,23 +123,24 @@ theorem traceRadical_eq_ker_cubicHom (htr : IsMarkovTrace ℂ (Real.sqrt 3 : ℂ
   ext x
   simp [RingHom.mem_ker]
 
-/-- The cubic comparison map kills `x` exactly when `x` lies in the trace radical, that is,
-`tr m (x * y) = 0` for every `y`. -/
+/-- The cubic comparison map kills {lean}`x` exactly when {lean}`x` lies in the trace radical, that
+is, $`\operatorname{tr}(m, x \cdot y) = 0` for every $`y`. -/
 theorem cubicHom_eq_zero_iff (htr : IsMarkovTrace ℂ (Real.sqrt 3 : ℂ) tr) {m : ℕ}
     (x : TemperleyLieb ℂ (Real.sqrt 3 : ℂ) m) :
     cubicHom m x = 0 ↔ ∀ y, tr m (x * y) = 0 := by
   rw [← RingHom.coe_coe (cubicHom m), ← RingHom.mem_ker,
     ← htr.traceRadical_eq_ker_cubicHom m, LinearMap.mem_traceRadical]
 
-/-- The **Jones quotient at `δ = √3` embeds in the inversion-fixed cubic quantum torus**: the
-injective algebra map `TL_m ⧸ R_m →ₐ[ℂ] C_(m-1)` induced by the cubic comparison map. -/
+/-- The *Jones quotient at $`\delta = \sqrt{3}` embeds in the inversion-fixed cubic quantum torus*:
+the injective algebra map over $`\mathbb{C}` from $`TL_m / R_m` to $`C_{m-1}` induced by the cubic
+comparison map. -/
 noncomputable def quotientCubicHom (htr : IsMarkovTrace ℂ (Real.sqrt 3 : ℂ) tr) (m : ℕ) :
     (TemperleyLieb ℂ (Real.sqrt 3 : ℂ) m ⧸ (tr m).traceRadical (htr.map_mul_comm m)) →ₐ[ℂ]
       cubicFixed (m - 1) :=
   (Ideal.kerLiftAlg (cubicHom m)).comp
     (Ideal.quotientEquivAlgOfEq ℂ (htr.traceRadical_eq_ker_cubicHom m)).toAlgHom
 
-/-- `quotientCubicHom` evaluates on a quotient representative via `cubicHom`. -/
+/-- {name}`quotientCubicHom` evaluates on a quotient representative via {name}`cubicHom`. -/
 @[simp]
 theorem quotientCubicHom_mk (htr : IsMarkovTrace ℂ (Real.sqrt 3 : ℂ) tr) (m : ℕ)
     (x : TemperleyLieb ℂ (Real.sqrt 3 : ℂ) m) :
@@ -141,14 +148,14 @@ theorem quotientCubicHom_mk (htr : IsMarkovTrace ℂ (Real.sqrt 3 : ℂ) tr) (m 
       cubicHom m x := by
   simp [quotientCubicHom]
 
-/-- The induced map on the Jones quotient at `δ = √3` is injective. -/
+/-- The induced map on the Jones quotient at $`\delta = \sqrt{3}` is injective. -/
 theorem quotientCubicHom_injective (htr : IsMarkovTrace ℂ (Real.sqrt 3 : ℂ) tr) (m : ℕ) :
     Function.Injective (htr.quotientCubicHom m) :=
   (Ideal.kerLiftAlg_injective (cubicHom m)).comp
     (Ideal.quotientEquivAlgOfEq ℂ (htr.traceRadical_eq_ker_cubicHom m)).injective
 
-/-- The induced trace on the Jones quotient at `δ = √3` is `(√3) ^ m` times the scalar coefficient
-under `quotientCubicHom`. -/
+/-- The induced trace on the Jones quotient at $`\delta = \sqrt{3}` is $`(\sqrt{3})^m` times the
+scalar coefficient under {name}`quotientCubicHom`. -/
 theorem quotientTrace_eq_mul_cubicScalarCoefficient_quotientCubicHom
     (htr : IsMarkovTrace ℂ (Real.sqrt 3 : ℂ) tr) (m : ℕ)
     (q : TemperleyLieb ℂ (Real.sqrt 3 : ℂ) m ⧸ (tr m).traceRadical (htr.map_mul_comm m)) :
@@ -159,8 +166,9 @@ theorem quotientTrace_eq_mul_cubicScalarCoefficient_quotientCubicHom
 
 end IsMarkovTrace
 
-/-- At `δ = √3`, the cubic comparison map annihilates the five-strand Jones–Wenzl projection: the
-quantum integers `[1], …, [5]` are `1, √3, 2, √3, 1`, and `[6] = 0`. -/
+/-- At $`\delta = \sqrt{3}`, the cubic comparison map annihilates the five-strand Jones–Wenzl
+projection: the quantum integers $`[1], \ldots, [5]` are $`1, \sqrt{3}, 2, \sqrt{3}, 1`, and
+$`[6] = 0`. -/
 @[simp]
 theorem cubicHom_jonesWenzl_five : cubicHom 5 (jonesWenzl (Real.sqrt 3 : ℂ) 5) = 0 := by
   have hsqrt : (Real.sqrt 3 : ℂ) * (Real.sqrt 3 : ℂ) = 3 :=

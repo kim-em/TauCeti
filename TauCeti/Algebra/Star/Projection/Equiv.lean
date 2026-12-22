@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Star.MonoidHom
 public import Mathlib.Algebra.Star.StarProjection
 import TauCeti.Algebra.Group.Idempotent
 
+set_option doc.verso true
+
 /-!
 # Restricting star multiplicative equivalences to projections
 

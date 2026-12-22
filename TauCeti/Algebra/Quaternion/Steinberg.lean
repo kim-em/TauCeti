@@ -9,31 +9,35 @@ public import Mathlib.Algebra.QuaternionBasis
 public import Mathlib.LinearAlgebra.Matrix.Notation
 
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Steinberg relation for quaternion algebras
 
-For any `a` in a commutative ring, this file constructs the Steinberg matrix representation.
-When `2`, `a`, and `1 - a` are invertible, it gives the explicit splitting
+For any $`a` in a commutative ring, this file constructs the Steinberg matrix representation.
+When $`2`, $`a`, and $`1 - a` are invertible, it gives the explicit splitting
 
-`ℍ[K, a, 1 - a] ≃ₐ[K] Matrix (Fin 2) (Fin 2) K`.
+a $`K`-algebra isomorphism from $`\mathbb{H}[K, a, 1 - a]` to
+$`\operatorname{Matrix}(\operatorname{Fin}(2), \operatorname{Fin}(2), K)`.
 
 The construction sends the standard quaternion generators to
 
-`!![0, a; 1, 0]` and `!![1, -a; 1, -1]`.
+{forward_lean}`!![0, a; 1, 0]` and {forward_lean}`!![1, -a; 1, -1]`.
 
-These matrices square to `a` and `1 - a`, respectively, and anticommute. This is the usual
+These matrices square to $`a` and $`1 - a`, respectively, and anticommute. This is the usual
 matrix proof of the Steinberg relation for quaternion symbols.
 
 ## Main definitions
 
-* `TauCeti.QuaternionAlgebra.steinbergToMatrix`: the representation, including degenerate
+* {forward}`TauCeti.QuaternionAlgebra.steinbergToMatrix`: the representation, including degenerate
   parameters.
-* `TauCeti.QuaternionAlgebra.steinbergEquivMatrix`: the splitting equivalence.
+* {forward}`TauCeti.QuaternionAlgebra.steinbergEquivMatrix`: the splitting equivalence.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields*, Chapter III, Section 2.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_, Chapter III, Section 2.
 -/
 
 public section
@@ -86,11 +90,11 @@ theorem steinbergToMatrix_apply_j (a : K) :
 
 variable [Invertible (2 : K)] (a : K) [Invertible a] [Invertible (1 - a)]
 
-/-- **The Steinberg relation for quaternion algebras.** If `2`, `a`, and `1 - a` are
-invertible in a commutative ring, the quaternion algebra with symbol `(a, 1 - a)` is split.
+/-- *The Steinberg relation for quaternion algebras.* If $`2`, {lean}`a`, and $`1 - a` are
+invertible in a commutative ring, the quaternion algebra with symbol $`(a, 1 - a)` is split.
 
-The forward map sends the standard generators `i` and `j` to `!![0, a; 1, 0]` and
-`!![1, -a; 1, -1]`, respectively. -/
+The forward map sends the standard generators $`i` and $`j` to {lean}`!![0, a; 1, 0]` and
+{lean}`!![1, -a; 1, -1]`, respectively. -/
 def steinbergEquivMatrix : ℍ[K,a,1 - a] ≃ₐ[K] Matrix (Fin 2) (Fin 2) K where
   __ := steinbergToMatrix a
   invFun M :=

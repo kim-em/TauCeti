@@ -9,14 +9,19 @@ public import TauCeti.Algebra.PositiveDegrees.Map
 public import TauCeti.Algebra.PositiveDegrees.Word.Basic
 import Mathlib.Algebra.Group.Submonoid.BigOperators
 
+set_option doc.verso true
+
 /-!
 # Word cutoffs under positive degree maps
 
 A target cutoff on the mapped sum bounds the source word by the map's cutoff modulus.
 
-Adapted from `Mei/Algebra/PositiveDegrees/Word.lean` in
+Adapted from [Mei/Algebra/PositiveDegrees/Word.lean][Word] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`bf3986029ff4d3eb4025d4067489511b0724374e`, released under Apache 2.0.
+[bf3986029ff4d3eb4025d4067489511b0724374e][Mei-bf39860], released under Apache 2.0.
+
+[Word]: https://github.com/yuma-mizuno-lean/Mei/blob/bf3986029ff4d3eb4025d4067489511b0724374e/Mei/Algebra/PositiveDegrees/Word.lean
+[Mei-bf39860]: https://github.com/yuma-mizuno-lean/Mei/tree/bf3986029ff4d3eb4025d4067489511b0724374e
 -/
 
 public section
@@ -27,7 +32,7 @@ variable {N M : Type*} [AddCommMonoid N] [AddCommMonoid M]
   {d : PositiveDegrees N} {e : PositiveDegrees M} (T : PositiveDegreeMap d e)
 
 /-- Words of nonzero allowed source increments whose mapped sum has target degree at most
-`k` belong to the source word cutoff at `T.modulus k`. -/
+{lean}`k` belong to the source word cutoff at {lean}`T.modulus k`. -/
 theorem setOf_degree_map_sum_le_subset_wordCutoff (k : ℕ) :
     {l : List N | (∀ n ∈ l, n ∈ d.monoid ∧ n ≠ 0) ∧
       e.degree (T l.sum) ≤ k} ⊆ d.wordCutoff (T.modulus k) := by
@@ -36,7 +41,7 @@ theorem setOf_degree_map_sum_le_subset_wordCutoff (k : ℕ) :
     ⟨hl.1, T.degree_le k (d.monoid.list_sum_mem (fun n hn => (hl.1 n hn).1)) hl.2⟩
 
 /-- There are finitely many words of nonzero allowed source increments whose mapped sum has
-target degree at most `k`. -/
+target degree at most {lean}`k`. -/
 theorem finite_setOf_degree_map_sum_le (k : ℕ) :
     Set.Finite {l : List N | (∀ n ∈ l, n ∈ d.monoid ∧ n ≠ 0) ∧
       e.degree (T l.sum) ≤ k} :=

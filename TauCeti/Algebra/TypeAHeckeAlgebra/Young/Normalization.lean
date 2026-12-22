@@ -7,28 +7,30 @@ module
 
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Young.Murphy.Basic
 
+set_option doc.verso true
+
 /-!
 # Row sorting of PBW translates of Young symmetrizers
 
-For any permutation `w`, sort the rows of the tableau obtained by applying `w` to the
-row-reading tableau. If `d` is the conjugator of the resulting row-standard tableau, then
-`T_w x_μ = q^(ℓ(w) - ℓ(d)) T_d x_μ`. Thus row sorting removes only a parabolic factor;
-it introduces no additional tableaux and its coefficient is a unit at every parameter.
-Applying the same calculation on the right reduces `T_u x_μ T_(v⁻¹)` to a single Murphy
-element with both indices row-standard. The inverse in the final PBW index is a group
+For any permutation $`w`, sort the rows of the tableau obtained by applying $`w` to the row-reading
+tableau. If $`d` is the conjugator of the resulting row-standard tableau, then
+$`T_w x_{\mu} = q^{\mathcal{l}(w) - \mathcal{l}(d)} T_d x_{\mu}`. Thus row sorting removes only a
+parabolic factor; it introduces no additional tableaux and its coefficient is a unit at every
+parameter. Applying the same calculation on the right reduces $`T_u x_{\mu} T_{v^{-1}}` to a single
+Murphy element with both indices row-standard. The inverse in the final PBW index is a group
 inverse, not the inverse of a Hecke element.
 
 These identities provide the row-sorting step in integral tableau straightening. In
 particular, a shorter permutation produced by a Garnir relation need not itself give a
-row-standard tableau: its extra row permutations are absorbed by the exact power of `q`
+row-standard tableau: its extra row permutations are absorbed by the exact power of $`q`
 below. No quantum factorial or difference of Hecke roots is inverted, so the formulas
 also apply at roots of unity and in positive characteristic.
 
 ## References
 
-* R. Dipper and G. James, *Representations of Hecke algebras of general linear groups*,
+* R. Dipper and G. James, _Representations of Hecke algebras of general linear groups_,
   Proc. London Math. Soc. (3) 52 (1986), 20–52, Section 3.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Lemmas 3.3–3.4 and the proof of Lemma 3.12.
 -/
 
@@ -58,7 +60,7 @@ theorem Tw_mul_youngRowSymmetrizer_eq_smul_youngPermutationModuleBasis
     Tw_mul_parabolicEigenSum_eq_smul_minimalCosetRep _ _ (by simp [sub_mul]), hd]
 
 /-- Right row sorting is the reversal of left row sorting. The PBW factor on the right
-is indexed by `w⁻¹`, whereas its resulting tableau is obtained by applying `w`. -/
+is indexed by $`w^{-1}`, whereas its resulting tableau is obtained by applying {lean}`w`. -/
 theorem youngRowSymmetrizer_mul_Tw_inv_eq_smul_reverse_youngPermutationModuleBasis
     (w : Equiv.Perm (Fin μ.card)) :
     youngRowSymmetrizer q (shapePartition μ) * Tw q (permCoxeterSystem μ.card) w⁻¹ =

@@ -7,27 +7,29 @@ module
 
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Symmetrizer.Eigenspace
 
+set_option doc.verso true
+
 /-!
 # Parabolic Hecke permutation modules
 
-The permutation module for a standard parabolic subgroup `W_J` is the left ideal
-`H C_J(q)`, where `C_J(q) = ∑ w ∈ W_J, q ^ length w • T_w`. It has an `R`-basis
-`T_d C_J(q)` indexed by the minimal representatives of the left cosets `d W_J`.
-These are the ambient permutation modules used in the construction of Specht modules.
+The permutation module for a standard parabolic subgroup $`W_J` is the left ideal $`H C_J(q)`, where
+$`C_J(q) = \sum_{w \in W_J} q^{\operatorname{length}(w)} T_w`. It has an $`R`-basis $`T_d C_J(q)`
+indexed by the minimal representatives of the left cosets $`d W_J`. These are the ambient
+permutation modules used in the construction of Specht modules.
 
-The basis theorem holds over every commutative ring, including singular parameters:
-no symmetrizer normalization is inverted. The action of a simple generator is given
-by the usual ascent/descent rules when it changes the minimal representative, and
-by the scalar `q` when it stays in the same coset. Membership is equivalently
-characterized by the simultaneous right `q`-eigenvalue equations for these generators.
-The parameter sign change `q ↦ -q`, `T_i ↦ -T_i` carries the permutation module at `q`
-onto the one at `-q`, intertwining the Hecke actions along this sign change.
+The basis theorem holds over every commutative ring, including singular parameters: no symmetrizer
+normalization is inverted. The action of a simple generator is given by the usual ascent/descent
+rules when it changes the minimal representative, and by the scalar $`q` when it stays in the same
+coset. Membership is equivalently characterized by the simultaneous right $`q`-eigenvalue equations
+for these generators. The parameter sign change $`q \mapsto -q`, $`T_i \mapsto -T_i` carries the
+permutation module at $`q` onto the one at $`-q`, intertwining the Hecke actions along this sign
+change.
 
 ## References
 
-* R. Dipper and G. James, *Representations of Hecke algebras of general linear groups*,
+* R. Dipper and G. James, _Representations of Hecke algebras of general linear groups_,
   Proc. London Math. Soc. (3) 52 (1986), 20–52, Section 3.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Chapter 3.
 -/
 
@@ -58,7 +60,7 @@ theorem mem_permutationModule_iff (x : TypeAHeckeAlgebra R q n) :
 
 variable {J} in
 /-- A parabolic Hecke permutation module consists exactly of the simultaneous
-right `q`-eigenvectors of the parabolic generators, even at singular parameters. -/
+right {lean}`q`-eigenvectors of the parabolic generators, even at singular parameters. -/
 theorem mem_permutationModule_iff_forall_mul_T_eq_smul (x : TypeAHeckeAlgebra R q n) :
     x ∈ permutationModule cs J ↔ ∀ i ∈ J, x * T q i = (q : R) • x := by
   rw [permutationModule_def]
@@ -93,7 +95,7 @@ theorem span_Tw_mul_parabolicEigenSum :
     | smul r y _ hy => simpa [smul_mul_assoc] using S.smul_mem r hy
 
 /-- The standard basis of a parabolic Hecke permutation module, indexed by minimal
-left coset representatives and with vector `T_d C_J(q)`. -/
+left coset representatives and with vector $`T_d C_J(q)`. -/
 noncomputable def permutationModuleBasis :
     Module.Basis {d : W // cs.IsMinimalCosetRep J d} R (permutationModule (q := q) cs J) :=
   .mk (v := fun d ↦ ⟨Tw q cs d * parabolicEigenSum cs J (q : R),
@@ -155,7 +157,7 @@ theorem T_smul_permutationModuleBasis_of_ascent
   simp only [Submodule.coe_smul, smul_eq_mul, coe_permutationModuleBasis]
   rw [← mul_assoc, T_mul_Tw_of_not_isLeftDescent cs hi]
 
-/-- A descent gives the shorter coset vector plus `q - q⁻¹` times the original
+/-- A descent gives the shorter coset vector plus $`q - q^{-1}` times the original
 vector. The shorter representative is automatically minimal. -/
 theorem T_smul_permutationModuleBasis_of_descent
     (d : {d : W // cs.IsMinimalCosetRep J d}) (i : Fin (n - 1))
@@ -170,7 +172,7 @@ theorem T_smul_permutationModuleBasis_of_descent
   rw [← mul_assoc, T_mul_Tw_of_isLeftDescent cs hi, add_mul, smul_mul_assoc]
 
 /-- If a simple reflection does not produce a minimal representative, it stays
-in the same parabolic coset and acts by `q`. -/
+in the same parabolic coset and acts by {lean}`q`. -/
 theorem T_smul_permutationModuleBasis_of_not_minimal
     (d : {d : W // cs.IsMinimalCosetRep J d}) (i : Fin (n - 1))
     (hmin : ¬cs.IsMinimalCosetRep J (cs.simple i * d)) :
@@ -188,7 +190,7 @@ theorem T_smul_permutationModuleBasis_of_not_minimal
 
 open Classical in
 /-- The coefficient matrix of a simple generator in the coset basis. Its off-diagonal
-entries are the symmetric adjacency relation `s_i d = e`. -/
+entries are the symmetric adjacency relation $`s_i d = e`. -/
 theorem permutationModuleBasis_repr_T_smul
     (d e : {d : W // cs.IsMinimalCosetRep J d}) (i : Fin (n - 1)) :
     (permutationModuleBasis (q := q) cs J).repr (T q i • permutationModuleBasis (q := q) cs J d) e =
@@ -244,7 +246,7 @@ theorem map_permutationModule_neg :
 
 variable (q) in
 /-- The parameter sign change on parabolic permutation modules, linear over the coefficient
-ring and intertwining the Hecke actions along `negEquiv`. -/
+ring and intertwining the Hecke actions along {name}`negEquiv`. -/
 noncomputable def permutationModuleNegEquiv :
     permutationModule (q := q) cs J ≃ₗ[R] permutationModule (q := -q) cs J :=
   (negEquiv R q n).toLinearEquiv.ofSubmodules _ _ (map_permutationModule_neg cs J)

@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.TypeAHeckeAlgebra.JucysMurphy.Finite
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Reverse
 
+set_option doc.verso true
+
 /-!
 # Reversal on the additive Jucys–Murphy algebra
 
@@ -16,7 +18,7 @@ algebra. This identifies left and right spectral projections by inversion of PBW
 
 ## References
 
-* A. Mathas, *Seminormal forms and Gram determinants for cellular algebras*,
+* A. Mathas, _Seminormal forms and Gram determinants for cellular algebras_,
   J. Reine Angew. Math. 619 (2008), 141–173, Section 3.
 -/
 

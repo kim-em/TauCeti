@@ -13,77 +13,90 @@ public import Mathlib.Algebra.Ring.Equiv
 public import Mathlib.Algebra.Ring.GeomSum
 public import Mathlib.Algebra.Module.LinearMap.End
 import Mathlib.Tactic.NoncommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Cayley chart on square roots of `-1`
+# The Cayley chart on square roots of $`-1`
 
-Let `j` be an element of a ring `A` with `j * j = -1` and in which `2` is a unit. In the ring of
-endomorphisms of a real vector space, or of a vector bundle, such a `j` is a complex structure,
-and the other complex structures near `j` are parametrized by the endomorphisms anticommuting with
-`j` (the `j`-antilinear ones): an antilinear `η` with `1 + η` invertible gives the complex
-structure
+Let $`j` be an element of a ring $`A` with $`j \cdot j = -1` and in which $`2` is a unit. In the
+ring of endomorphisms of a real vector space, or of a vector bundle, such a $`j` is a complex
+structure, and the other complex structures near $`j` are parametrized by the endomorphisms
+anticommuting with $`j` (the $`j`-antilinear ones): an antilinear $`\eta` with $`1 + \eta`
+invertible gives the complex structure
 
-`cayleyParam j η = (1 + η)⁻¹ * j * (1 + η)`,
+$`\operatorname{cayleyParam}(j, \eta) = (1 + \eta)^{-1} \cdot j \cdot (1 + \eta)`,
 
-and every square root `J` of `-1` with `j + J` invertible arises in this way from exactly one such
-`η`, namely its Cayley coordinate
+and every square root $`J` of $`-1` with $`j + J` invertible arises in this way from exactly one
+such $`\eta`, namely its Cayley coordinate
 
-`cayleyCoord j J = (j - J) * (j + J)⁻¹`.
+$`\operatorname{cayleyCoord}(j, J) = (j - J) \cdot (j + J)^{-1}`.
 
-For endomorphism fields of a surface, `cayleyParam` is the formula by which Robbin and Salamon
-parametrize local slices of the space of complex structures. On the sets above the two maps can be
-rewritten as `j * (1 + η) * (1 - η)⁻¹` and `-(1 + j * J) * (1 - j * J)⁻¹`: they are the inverse
-Cayley transform and the Cayley transform of linear complex structures, which
-`TauCeti.SymplecticForm.Compatible.cayleyEquiv` restricts to the complex structures tamed by a
-symplectic form on a finite-dimensional vector space. Here the algebra is done in an arbitrary
-ring, so that it applies verbatim to pointwise endomorphisms and to Banach algebras of
-endomorphism fields. The inverses are `Ring.inverse`.
+For endomorphism fields of a surface, {forward (full := TauCeti.cayleyParam)}`cayleyParam` is the
+formula by which Robbin and Salamon parametrize local slices of the space of complex structures. On
+the sets above the two maps can be rewritten as $`j \cdot (1 + \eta) \cdot (1 - \eta)^{-1}` and
+$`-(1 + j \cdot J) \cdot (1 - j \cdot J)^{-1}`: they are the inverse Cayley transform and the Cayley
+transform of linear complex structures, which
+{name (scope := "TauCeti.Geometry.Symplectic.Cayley.Basic")}`TauCeti.SymplecticForm.Compatible.cayleyEquiv`
+restricts to the complex structures tamed by a symplectic form on a finite-dimensional vector space.
+Here the algebra is done in an arbitrary ring, so that it applies verbatim to pointwise
+endomorphisms and to Banach algebras of endomorphism fields. The inverses are {name}`Ring.inverse`.
 
 ## Main definitions
 
-* `TauCeti.cayleyParam j η`: the square root `(1 + η)⁻¹ * j * (1 + η)` of `-1`.
-* `TauCeti.cayleyCoord j J`: the Cayley coordinate `(j - J) * (j + J)⁻¹` of `J` relative to `j`.
-* `TauCeti.cayleyEquiv`: for `j * j = -1` and `2` a unit, the bijection `cayleyParam j` from the
-  `j`-antilinear `η` with `1 + η` invertible onto the square roots `J` of `-1` with `j + J`
-  invertible, with inverse `cayleyCoord j`.
+* $`\operatorname{cayleyParam}(j, \eta)`: the square root
+  $`(1 + \eta)^{-1} \cdot j \cdot (1 + \eta)` of $`-1`.
+* $`\operatorname{cayleyCoord}(j, J)`: the Cayley coordinate $`(j - J) \cdot (j + J)^{-1}` of $`J`
+  relative to $`j`.
+* {forward}`TauCeti.cayleyEquiv`: for $`j \cdot j = -1` and $`2` a unit, the bijection
+  $`\operatorname{cayleyParam}(j, \cdot)` from the $`j`-antilinear $`\eta` with $`1 + \eta`
+  invertible onto the square roots $`J` of $`-1` with $`j + J` invertible, with inverse
+  $`\operatorname{cayleyCoord}(j, \cdot)`.
 
-At the base point `1`, the same coordinate is the Cayley transform `(1 - x)(1 + x)⁻¹`.
-It is an involution on the elements with `1 + x` invertible when `2` is a unit
-(`TauCeti.cayleyCoord_one_cayleyCoord_one`). This ring-level API also applies to matrices and
-provides the algebra behind Cayley charts of unitary groups.
+At the base point $`1`, the same coordinate is the Cayley transform $`(1 - x)(1 + x)^{-1}`. It is an
+involution on the elements with $`1 + x` invertible when $`2` is a unit
+({forward}`TauCeti.cayleyCoord_one_cayleyCoord_one`). This ring-level API also applies to matrices
+and provides the algebra behind Cayley charts of unitary groups.
 
 ## Main results
 
-* `TauCeti.cayleyParam_mul_self`: `cayleyParam j η` is a square root of `-1`.
-* `TauCeti.cayleyParam_eq_iff`, `TauCeti.cayleyCoord_eq_iff`: the defining equations
-  `j * (1 + η) = (1 + η) * J` and `j - J = η * (j + J)`; `TauCeti.cayleyParam_mul_inverse`: the
-  conjugation identity `cayleyParam j η * (1 + η)⁻¹ = (1 + η)⁻¹ * j`.
-* `TauCeti.one_add_mul_add_cayleyParam`, `TauCeti.one_add_cayleyCoord_mul_add`: the identities
-  `(1 + η) * (j + cayleyParam j η) = 2 * j` and `(1 + cayleyCoord j J) * (j + J) = 2 * j`, which
-  make the two invertibility conditions correspond; `TauCeti.add_mul_cayleyCoord`: the identity
-  `(J + j) * cayleyCoord j J = J - j` for `J * J = j * j`.
-* `TauCeti.cayleyCoord_mul_eq_neg_mul`: the Cayley coordinate of a square root of `-1` is
-  `j`-antilinear.
-* `TauCeti.cayleyCoord_cayleyParam`, `TauCeti.cayleyParam_cayleyCoord`: the two maps are mutually
-  inverse.
-* `TauCeti.cayleyParam_eq_mul_mul_inverse`: on the `j`-antilinear `η` the parametrization is the
-  inverse Cayley transform `j * (1 + η) * (1 - η)⁻¹`.
-* `TauCeti.isUnit_add_iff_isUnit_one_sub_mul`: `j + J` is invertible exactly when `1 - j * J` is.
-* `TauCeti.map_cayleyParam`, `TauCeti.map_cayleyCoord`: both maps commute with ring isomorphisms,
-  such as reading fibre endomorphisms in a trivialization.
-* `TauCeti.cayleyCoord_one_eq_mul_geom_sum`: for nilpotent `x` with `x ^ n = 0`, the Cayley
-  coordinate `cayleyCoord 1 x` is the polynomial `(1 - x) * ∑_{i < n} (-x) ^ i`.
-* `TauCeti.map_cayleyCoord_of_isUnit`: when `j + J` is invertible, `cayleyCoord j J` commutes with
-  all ring homomorphisms.
-* `TauCeti.cayleyCoord_apply_add_apply`, `TauCeti.cayleyCoord_one_apply_add_apply`: for module
-  endomorphisms, the Cayley coordinate sends `(j + J) u` to `(j - J) u`, and at the base point `1`
-  sends `u + h u` to `u - h u`.
+* {forward}`TauCeti.cayleyParam_mul_self`: $`\operatorname{cayleyParam}(j, \eta)` is a square root
+  of $`-1`.
+* {forward}`TauCeti.cayleyParam_eq_iff`, {forward}`TauCeti.cayleyCoord_eq_iff`: the defining
+  equations $`j \cdot (1 + \eta) = (1 + \eta) \cdot J` and $`j - J = \eta \cdot (j + J)`;
+  {forward}`TauCeti.cayleyParam_mul_inverse`: the conjugation identity
+  $`\operatorname{cayleyParam}(j, \eta) \cdot (1 + \eta)^{-1} = (1 + \eta)^{-1} \cdot j`.
+* {forward}`TauCeti.one_add_mul_add_cayleyParam`, {forward}`TauCeti.one_add_cayleyCoord_mul_add`:
+  the identities $`(1 + \eta) \cdot (j + \operatorname{cayleyParam}(j, \eta)) = 2 \cdot j` and
+  $`(1 + \operatorname{cayleyCoord}(j, J)) \cdot (j + J) = 2 \cdot j`, which make the two
+  invertibility conditions correspond; {forward}`TauCeti.add_mul_cayleyCoord`: the identity
+  $`(J + j) \cdot \operatorname{cayleyCoord}(j, J) = J - j` for $`J \cdot J = j \cdot j`.
+* {forward}`TauCeti.cayleyCoord_mul_eq_neg_mul`: the Cayley coordinate of a square root of $`-1` is
+  $`j`-antilinear.
+* {forward}`TauCeti.cayleyCoord_cayleyParam`, {forward}`TauCeti.cayleyParam_cayleyCoord`: the two
+  maps are mutually inverse.
+* {forward}`TauCeti.cayleyParam_eq_mul_mul_inverse`: on the $`j`-antilinear $`\eta` the
+  parametrization is the inverse Cayley transform $`j \cdot (1 + \eta) \cdot (1 - \eta)^{-1}`.
+* {forward}`TauCeti.isUnit_add_iff_isUnit_one_sub_mul`: $`j + J` is invertible exactly when
+  $`1 - j \cdot J` is.
+* {forward}`TauCeti.map_cayleyParam`, {forward}`TauCeti.map_cayleyCoord`: both maps commute with
+  ring isomorphisms, such as reading fibre endomorphisms in a trivialization.
+* {forward}`TauCeti.cayleyCoord_one_eq_mul_geom_sum`: for nilpotent $`x` with $`x^n = 0`, the Cayley
+  coordinate $`\operatorname{cayleyCoord}(1, x)` is the polynomial
+  $`(1 - x) \cdot \sum_{i < n} (-x)^i`.
+* {forward}`TauCeti.map_cayleyCoord_of_isUnit`: when $`j + J` is invertible,
+  $`\operatorname{cayleyCoord}(j, J)` commutes with all ring homomorphisms.
+* {forward}`TauCeti.cayleyCoord_apply_add_apply`,
+  {forward}`TauCeti.cayleyCoord_one_apply_add_apply`: for module endomorphisms, the Cayley
+  coordinate sends $`(j + J)(u)` to $`(j - J)(u)`, and at the base point $`1` sends $`u + h(u)` to
+  $`u - h(u)`.
 
 ## References
 
-* J. W. Robbin and D. A. Salamon, *A construction of the Deligne–Mumford orbifold*,
-  J. Eur. Math. Soc. **8** (2006), 611–699, §7 (local slices of the space of complex structures).
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford University
+* J. W. Robbin and D. A. Salamon, _A construction of the Deligne–Mumford orbifold_,
+  J. Eur. Math. Soc. *8* (2006), 611–699, §7 (local slices of the space of complex structures).
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford University
   Press, 2017, §2.5 (the Cayley transform of linear complex structures).
 -/
 
@@ -95,73 +108,78 @@ namespace TauCeti
 
 variable {A : Type*} [Ring A] {j η J : A}
 
-/-- The **Cayley parametrization** `(1 + η)⁻¹ * j * (1 + η)` of the square roots of `-1` near `j`,
-with `Ring.inverse` as inverse. For `j * j = -1` and `1 + η` invertible it is again a square root
-of `-1` (`cayleyParam_mul_self`); on the `j`-antilinear `η` it inverts the Cayley coordinate
-`cayleyCoord j` (`cayleyEquiv`). -/
+/-- The *Cayley parametrization* $`(1 + \eta)^{-1} \cdot j \cdot (1 + \eta)` of the square roots of
+$`-1` near {lean}`j`, with {name}`Ring.inverse` as inverse. For $`j \cdot j = -1` and $`1 + \eta`
+invertible it is again a square root of $`-1` ({forward}`cayleyParam_mul_self`); on the
+{lean}`j`-antilinear {lean}`η` it inverts the Cayley coordinate {lean}`cayleyCoord j`
+({forward}`cayleyEquiv`). -/
 def cayleyParam (j η : A) : A :=
   Ring.inverse (1 + η) * j * (1 + η)
 
-/-- The defining formula of `cayleyParam`. -/
+/-- The defining formula of {name}`cayleyParam`. -/
 lemma cayleyParam_def (j η : A) : cayleyParam j η = Ring.inverse (1 + η) * j * (1 + η) := (rfl)
 
-/-- The **Cayley coordinate** `(j - J) * (j + J)⁻¹` of `J` relative to `j`, with `Ring.inverse` as
-inverse. For square roots `j`, `J` of `-1` it anticommutes with `j` (`cayleyCoord_mul_eq_neg_mul`),
-and when `j + J` is invertible `cayleyParam j` recovers `J` from it (`cayleyParam_cayleyCoord`). -/
+/-- The *Cayley coordinate* $`(j - J) \cdot (j + J)^{-1}` of {lean}`J` relative to {lean}`j`, with
+{name}`Ring.inverse` as inverse. For square roots {lean}`j`, {lean}`J` of $`-1` it anticommutes with
+{lean}`j` ({forward}`cayleyCoord_mul_eq_neg_mul`), and when $`j + J` is invertible
+{lean}`cayleyParam j` recovers {lean}`J` from it ({forward}`cayleyParam_cayleyCoord`). -/
 def cayleyCoord (j J : A) : A :=
   (j - J) * Ring.inverse (j + J)
 
-/-- The defining formula of `cayleyCoord`. -/
+/-- The defining formula of {name}`cayleyCoord`. -/
 lemma cayleyCoord_def (j J : A) : cayleyCoord j J = (j - J) * Ring.inverse (j + J) := (rfl)
 
-/-- The defining formula of `cayleyParam j`, as a function of `η`. -/
+/-- The defining formula of {lean}`cayleyParam j`, as a function of $`\eta`. -/
 lemma cayleyParam_eq_fun (j : A) : cayleyParam j = fun η ↦ Ring.inverse (1 + η) * j * (1 + η) :=
   (rfl)
 
-/-- The defining formula of `cayleyCoord j`, as a function of `J`. -/
+/-- The defining formula of {lean}`cayleyCoord j`, as a function of $`J`. -/
 lemma cayleyCoord_eq_fun (j : A) : cayleyCoord j = fun J ↦ (j - J) * Ring.inverse (j + J) :=
   (rfl)
 
-/-- The parametrization sends `0` to `j`. -/
+/-- The parametrization sends $`0` to {lean}`j`. -/
 @[simp]
 lemma cayleyParam_zero (j : A) : cayleyParam j 0 = j := by
   simp [cayleyParam_def]
 
-/-- The Cayley coordinate of `j` relative to itself is `0`. -/
+/-- The Cayley coordinate of {lean}`j` relative to itself is $`0`. -/
 @[simp]
 lemma cayleyCoord_self (j : A) : cayleyCoord j j = 0 := by
   simp [cayleyCoord_def]
 
-/-- `cayleyParam j η = J` exactly when `j * (1 + η) = (1 + η) * J`, for `1 + η` invertible. -/
+/-- {lean}`cayleyParam j η = J` exactly when $`j \cdot (1 + \eta) = (1 + \eta) \cdot J`, for
+$`1 + \eta` invertible. -/
 lemma cayleyParam_eq_iff (hη : IsUnit (1 + η)) :
     cayleyParam j η = J ↔ j * (1 + η) = (1 + η) * J := by
   obtain ⟨u, hu⟩ := hη
   rw [cayleyParam_def, ← hu, Ring.inverse_unit, mul_assoc, Units.inv_mul_eq_iff_eq_mul]
 
-/-- `cayleyCoord j J = η` exactly when `j - J = η * (j + J)`, for `j + J` invertible. -/
+/-- {lean}`cayleyCoord j J = η` exactly when $`j - J = \eta \cdot (j + J)`, for $`j + J` invertible.
+-/
 lemma cayleyCoord_eq_iff (hJ : IsUnit (j + J)) :
     cayleyCoord j J = η ↔ j - J = η * (j + J) := by
   obtain ⟨u, hu⟩ := hJ
   rw [cayleyCoord_def, ← hu, Ring.inverse_unit, Units.mul_inv_eq_iff_eq_mul]
 
-/-- The Cayley coordinate of `J` relative to `j` vanishes exactly when `J = j`, for `j + J`
-invertible. -/
+/-- The Cayley coordinate of {lean}`J` relative to {lean}`j` vanishes exactly when $`J = j`, for
+$`j + J` invertible. -/
 lemma cayleyCoord_eq_zero_iff (hJ : IsUnit (j + J)) : cayleyCoord j J = 0 ↔ J = j := by
   rw [cayleyCoord_eq_iff hJ, zero_mul, sub_eq_zero, eq_comm]
 
-/-- The parametrization conjugates `j` by `1 + η`: `(1 + η) * cayleyParam j η = j * (1 + η)`. -/
+/-- The parametrization conjugates {lean}`j` by $`1 + \eta`:
+{lean}`(1 + η) * cayleyParam j η = j * (1 + η)`. -/
 lemma one_add_mul_cayleyParam (hη : IsUnit (1 + η)) :
     (1 + η) * cayleyParam j η = j * (1 + η) :=
   ((cayleyParam_eq_iff hη).1 rfl).symm
 
-/-- The parametrization conjugates `j` by `1 + η`:
-`cayleyParam j η * (1 + η)⁻¹ = (1 + η)⁻¹ * j`. -/
+/-- The parametrization conjugates {lean}`j` by $`1 + \eta`:
+$`\operatorname{cayleyParam}(j, \eta) \cdot (1 + \eta)^{-1} = (1 + \eta)^{-1} \cdot j`. -/
 lemma cayleyParam_mul_inverse (hη : IsUnit (1 + η)) :
     cayleyParam j η * Ring.inverse (1 + η) = Ring.inverse (1 + η) * j := by
   obtain ⟨u, hu⟩ := hη
   rw [cayleyParam_def, ← hu, Ring.inverse_unit, Units.mul_inv_cancel_right]
 
-/-- **The Cayley parametrization gives square roots of `-1`.** -/
+/-- *The Cayley parametrization gives square roots of $`-1`.* -/
 theorem cayleyParam_mul_self (hj : j * j = -1) (hη : IsUnit (1 + η)) :
     cayleyParam j η * cayleyParam j η = -1 := by
   obtain ⟨u, hu⟩ := hη
@@ -169,19 +187,21 @@ theorem cayleyParam_mul_self (hj : j * j = -1) (hη : IsUnit (1 + η)) :
   simp only [mul_assoc, Units.mul_inv_cancel_left]
   rw [← mul_assoc j j, hj, neg_one_mul, mul_neg, Units.inv_mul]
 
-/-- For `j`-antilinear `η`, the sum `j + cayleyParam j η` is `2 * j` up to the factor `1 + η`. -/
+/-- For {lean}`j`-antilinear {lean}`η`, the sum {lean}`j + cayleyParam j η` is $`2 \cdot j` up to
+the factor $`1 + \eta`. -/
 lemma one_add_mul_add_cayleyParam (hη' : η * j = -(j * η)) (hη : IsUnit (1 + η)) :
     (1 + η) * (j + cayleyParam j η) = 2 * j := by
   rw [mul_add, one_add_mul_cayleyParam hη, add_mul, one_mul, mul_add, mul_one, hη']
   noncomm_ring
 
-/-- For a square root `j` of `-1` in a ring in which `2` is a unit, `2 * j` is a unit. -/
+/-- For a square root {lean}`j` of $`-1` in a ring in which $`2` is a unit, $`2 \cdot j` is a unit.
+-/
 lemma isUnit_two_mul_of_mul_self_eq_neg_one (h2 : IsUnit (2 : A)) (hj : j * j = -1) :
     IsUnit (2 * j) :=
   h2.mul (isUnit_mul_self_iff.mp (hj.symm ▸ isUnit_neg_one))
 
-/-- For a square root `j` of `-1` in a ring in which `2` is a unit, and `j`-antilinear `η` with
-`1 + η` invertible, the sum `j + cayleyParam j η` is invertible. -/
+/-- For a square root {lean}`j` of $`-1` in a ring in which $`2` is a unit, and {lean}`j`-antilinear
+{lean}`η` with $`1 + \eta` invertible, the sum {lean}`j + cayleyParam j η` is invertible. -/
 lemma isUnit_add_cayleyParam (h2 : IsUnit (2 : A)) (hj : j * j = -1)
     (hη' : η * j = -(j * η)) (hη : IsUnit (1 + η)) : IsUnit (j + cayleyParam j η) := by
   have h := one_add_mul_add_cayleyParam hη' hη
@@ -190,7 +210,8 @@ lemma isUnit_add_cayleyParam (h2 : IsUnit (2 : A)) (hj : j * j = -1)
   exact (Units.isUnit_units_mul u _).1
     (by rw [h]; exact isUnit_two_mul_of_mul_self_eq_neg_one h2 hj)
 
-/-- For `j + J` invertible, `1 + cayleyCoord j J` is `2 * j` up to the factor `j + J`. -/
+/-- For $`j + J` invertible, {lean}`1 + cayleyCoord j J` is $`2 \cdot j` up to the factor $`j + J`.
+-/
 lemma one_add_cayleyCoord_mul_add (hJ : IsUnit (j + J)) :
     (1 + cayleyCoord j J) * (j + J) = 2 * j := by
   obtain ⟨u, hu⟩ := hJ
@@ -198,22 +219,24 @@ lemma one_add_cayleyCoord_mul_add (hJ : IsUnit (j + J)) :
   noncomm_ring
 
 /-- Multiplying the Cayley coordinate by its denominator recovers its numerator:
-`cayleyCoord j J * (j + J) = j - J` for `j + J` invertible. -/
+{lean}`cayleyCoord j J * (j + J) = j - J` for $`j + J` invertible. -/
 lemma cayleyCoord_mul_add (hJ : IsUnit (j + J)) : cayleyCoord j J * (j + J) = j - J :=
   ((cayleyCoord_eq_iff hJ).1 rfl).symm
 
-/-- For `j + J` invertible, `1 + cayleyCoord j J = 2 * j * (j + J)⁻¹`. -/
+/-- For $`j + J` invertible, $`1 + \operatorname{cayleyCoord}(j, J) = 2 \cdot j \cdot (j + J)^{-1}`.
+-/
 lemma one_add_cayleyCoord (hJ : IsUnit (j + J)) :
     1 + cayleyCoord j J = 2 * j * Ring.inverse (j + J) := by
   rw [← one_add_cayleyCoord_mul_add hJ, mul_assoc, Ring.mul_inverse_cancel _ hJ, mul_one]
 
-/-- The Cayley coordinate of `-x` is `(j + x)(j - x)⁻¹`. -/
+/-- The Cayley coordinate of $`-x` is $`(j + x)(j - x)^{-1}`. -/
 lemma cayleyCoord_neg (j x : A) : cayleyCoord j (-x) = (j + x) * Ring.inverse (j - x) := by
   rw [cayleyCoord_def, sub_neg_eq_add, ← sub_eq_add_neg]
 
-/-- For `J` with the same square as `j` and `j + J` invertible, `J + j` carries the Cayley
-coordinate of `J` to `J - j`: `(J + j) * cayleyCoord j J = J - j`. For square roots of `-1` this
-is the left-inverse form `-cayleyCoord j J = (J + j)⁻¹ * (j - J)` of the Cayley coordinate. -/
+/-- For {lean}`J` with the same square as {lean}`j` and $`j + J` invertible, $`J + j` carries the
+Cayley coordinate of {lean}`J` to $`J - j`: {lean}`(J + j) * cayleyCoord j J = J - j`. For square
+roots of $`-1` this is the left-inverse form
+$`-\operatorname{cayleyCoord}(j, J) = (J + j)^{-1} \cdot (j - J)` of the Cayley coordinate. -/
 lemma add_mul_cayleyCoord (hJj : J * J = j * j) (hJ : IsUnit (j + J)) :
     (J + j) * cayleyCoord j J = J - j := by
   have h : (J + j) * (j - J) = (J - j) * (j + J) := by
@@ -221,8 +244,8 @@ lemma add_mul_cayleyCoord (hJj : J * J = j * j) (hJ : IsUnit (j + J)) :
     abel
   rw [cayleyCoord_def, ← mul_assoc, h, mul_assoc, Ring.mul_inverse_cancel _ hJ, mul_one]
 
-/-- For a square root `j` of `-1` in a ring in which `2` is a unit, and `j + J` invertible,
-`1 + cayleyCoord j J` is invertible. -/
+/-- For a square root {lean}`j` of $`-1` in a ring in which $`2` is a unit, and $`j + J` invertible,
+{lean}`1 + cayleyCoord j J` is invertible. -/
 lemma isUnit_one_add_cayleyCoord (h2 : IsUnit (2 : A)) (hj : j * j = -1)
     (hJ : IsUnit (j + J)) : IsUnit (1 + cayleyCoord j J) := by
   have h := one_add_cayleyCoord_mul_add hJ
@@ -231,15 +254,16 @@ lemma isUnit_one_add_cayleyCoord (h2 : IsUnit (2 : A)) (hj : j * j = -1)
   exact (Units.isUnit_mul_units _ u).1
     (by rw [h]; exact isUnit_two_mul_of_mul_self_eq_neg_one h2 hj)
 
-/-- For square roots `j`, `J` of `-1`, `j + J` intertwines `j` and `J`. When `j + J` is
-invertible, this says that conjugation by `j + J` carries `j` to `J`. -/
+/-- For square roots {lean}`j`, {lean}`J` of $`-1`, $`j + J` intertwines {lean}`j` and {lean}`J`.
+When $`j + J` is invertible, this says that conjugation by $`j + J` carries {lean}`j` to {lean}`J`.
+-/
 lemma add_mul_eq_mul_add_of_mul_self_eq_neg_one (hj : j * j = -1) (hJJ : J * J = -1) :
     (j + J) * j = J * (j + J) := by
   rw [add_mul, mul_add, hj, hJJ, add_comm]
 
-/-- For square roots `j`, `J` of `-1`, `(j + J)⁻¹` intertwines `j` and `J`. When `j + J` is
-invertible, this says that conjugation by `(j + J)⁻¹` carries `j` to `J`; otherwise both sides
-are `0`. -/
+/-- For square roots {lean}`j`, {lean}`J` of $`-1`, $`(j + J)^{-1}` intertwines {lean}`j` and
+{lean}`J`. When $`j + J` is invertible, this says that conjugation by $`(j + J)^{-1}` carries
+{lean}`j` to {lean}`J`; otherwise both sides are $`0`. -/
 lemma inverse_add_mul_eq_mul_inverse_add_of_mul_self_eq_neg_one (hj : j * j = -1)
     (hJJ : J * J = -1) : Ring.inverse (j + J) * j = J * Ring.inverse (j + J) := by
   by_cases hJ : IsUnit (j + J)
@@ -250,8 +274,8 @@ lemma inverse_add_mul_eq_mul_inverse_add_of_mul_self_eq_neg_one (hj : j * j = -1
       add_mul_eq_mul_add_of_mul_self_eq_neg_one hJJ hj]
   · simp [Ring.inverse_non_unit _ hJ]
 
-/-- **The Cayley coordinate is antilinear.** For square roots `j`, `J` of `-1`, the Cayley
-coordinate of `J` relative to `j` anticommutes with `j`. -/
+/-- *The Cayley coordinate is antilinear.* For square roots {lean}`j`, {lean}`J` of $`-1`, the
+Cayley coordinate of {lean}`J` relative to {lean}`j` anticommutes with {lean}`j`. -/
 theorem cayleyCoord_mul_eq_neg_mul (hj : j * j = -1) (hJJ : J * J = -1) :
     cayleyCoord j J * j = -(j * cayleyCoord j J) := by
   -- Move `j` past `(j + J)⁻¹`, turning it into `J`; what remains is `(j - J) * J = -(j * (j - J))`.
@@ -259,7 +283,7 @@ theorem cayleyCoord_mul_eq_neg_mul (hj : j * j = -1) (hJJ : J * J = -1) :
     ← mul_assoc, ← mul_assoc, ← neg_mul, sub_mul, mul_sub, hj, hJJ]
   noncomm_ring
 
-/-- **The Cayley parametrization inverts the Cayley coordinate.** -/
+/-- *The Cayley parametrization inverts the Cayley coordinate.* -/
 @[simp]
 theorem cayleyParam_cayleyCoord (h2 : IsUnit (2 : A)) (hj : j * j = -1) (hJJ : J * J = -1)
     (hJ : IsUnit (j + J)) : cayleyParam j (cayleyCoord j J) = J := by
@@ -273,7 +297,8 @@ theorem cayleyParam_cayleyCoord (h2 : IsUnit (2 : A)) (hj : j * j = -1) (hJJ : J
     _ = (1 + cayleyCoord j J) * J * (j + J) := by
         rw [mul_assoc, add_mul_eq_mul_add_of_mul_self_eq_neg_one hj hJJ, ← mul_assoc]
 
-/-- **The Cayley coordinate inverts the Cayley parametrization** on the `j`-antilinear `η`. -/
+/-- *The Cayley coordinate inverts the Cayley parametrization* on the {lean}`j`-antilinear
+{lean}`η`. -/
 @[simp]
 theorem cayleyCoord_cayleyParam (h2 : IsUnit (2 : A)) (hj : j * j = -1)
     (hη' : η * j = -(j * η)) (hη : IsUnit (1 + η)) : cayleyCoord j (cayleyParam j η) = η := by
@@ -287,9 +312,10 @@ theorem cayleyCoord_cayleyParam (h2 : IsUnit (2 : A)) (hj : j * j = -1)
     _ = η * (j + cayleyParam j η) := by noncomm_ring
 
 variable (j) in
-/-- **The Cayley chart.** For a square root `j` of `-1` in a ring in which `2` is a unit,
-`cayleyParam j` is a bijection from the `j`-antilinear `η` with `1 + η` invertible onto the square
-roots `J` of `-1` with `j + J` invertible, with inverse `cayleyCoord j`. -/
+/-- *The Cayley chart.* For a square root {lean}`j` of $`-1` in a ring in which $`2` is a unit,
+{lean}`cayleyParam j` is a bijection from the {lean}`j`-antilinear $`\eta` with $`1 + \eta`
+invertible onto the square roots $`J` of $`-1` with $`j + J` invertible, with inverse
+{lean}`cayleyCoord j`. -/
 def cayleyEquiv (h2 : IsUnit (2 : A)) (hj : j * j = -1) :
     {η : A // η * j = -(j * η) ∧ IsUnit (1 + η)} ≃ {J : A // J * J = -1 ∧ IsUnit (j + J)} where
   toFun η := ⟨cayleyParam j η, cayleyParam_mul_self hj η.property.2,
@@ -299,26 +325,26 @@ def cayleyEquiv (h2 : IsUnit (2 : A)) (hj : j * j = -1) :
   left_inv η := Subtype.ext (cayleyCoord_cayleyParam h2 hj η.property.1 η.property.2)
   right_inv J := Subtype.ext (cayleyParam_cayleyCoord h2 hj J.property.1 J.property.2)
 
-/-- The underlying map of `cayleyEquiv` is `cayleyParam`. -/
+/-- The underlying map of {name}`cayleyEquiv` is {name}`cayleyParam`. -/
 @[simp]
 lemma coe_cayleyEquiv_apply (h2 : IsUnit (2 : A)) (hj : j * j = -1)
     (η : {η : A // η * j = -(j * η) ∧ IsUnit (1 + η)}) :
     (cayleyEquiv j h2 hj η : A) = cayleyParam j η := (rfl)
 
-/-- The underlying map of the inverse of `cayleyEquiv` is `cayleyCoord`. -/
+/-- The underlying map of the inverse of {name}`cayleyEquiv` is {name}`cayleyCoord`. -/
 @[simp]
 lemma coe_cayleyEquiv_symm_apply (h2 : IsUnit (2 : A)) (hj : j * j = -1)
     (J : {J : A // J * J = -1 ∧ IsUnit (j + J)}) :
     ((cayleyEquiv j h2 hj).symm J : A) = cayleyCoord j J := (rfl)
 
-/-- For a square root `j` of `-1`, conjugation by `j` exchanges `1 + η` and `1 - η` on the
-`j`-antilinear `η`: `(1 + η) * j = j * (1 - η)`. -/
+/-- For a square root {lean}`j` of $`-1`, conjugation by {lean}`j` exchanges $`1 + \eta` and
+$`1 - \eta` on the {lean}`j`-antilinear {lean}`η`: $`(1 + \eta) \cdot j = j \cdot (1 - \eta)`. -/
 lemma one_add_mul_eq_mul_one_sub (hη' : η * j = -(j * η)) : (1 + η) * j = j * (1 - η) := by
   rw [add_mul, hη', mul_sub]
   noncomm_ring
 
-/-- For a square root `j` of `-1` and `j`-antilinear `η`, `1 + η` is invertible exactly when
-`1 - η` is. -/
+/-- For a square root {lean}`j` of $`-1` and {lean}`j`-antilinear {lean}`η`, $`1 + \eta` is
+invertible exactly when $`1 - \eta` is. -/
 lemma isUnit_one_add_iff_isUnit_one_sub (hj : j * j = -1) (hη' : η * j = -(j * η)) :
     IsUnit (1 + η) ↔ IsUnit (1 - η) := by
   have hju : IsUnit j := isUnit_mul_self_iff.mp (hj.symm ▸ isUnit_neg_one)
@@ -327,9 +353,10 @@ lemma isUnit_one_add_iff_isUnit_one_sub (hj : j * j = -1) (hη' : η * j = -(j *
     rw [one_add_mul_eq_mul_one_sub hη', ← mul_assoc, neg_mul, hj, neg_neg, one_mul]
   rw [h, hju.neg.mul_left_iff, hju.mul_right_iff]
 
-/-- **The Cayley parametrization is the inverse Cayley transform.** For a square root `j` of `-1`
-and `j`-antilinear `η`, `cayleyParam j η = j * (1 + η) * (1 - η)⁻¹`. Both sides vanish when
-`1 + η`, equivalently `1 - η`, is not invertible. -/
+/-- *The Cayley parametrization is the inverse Cayley transform.* For a square root {lean}`j` of
+$`-1` and {lean}`j`-antilinear {lean}`η`,
+$`\operatorname{cayleyParam}(j, \eta) = j \cdot (1 + \eta) \cdot (1 - \eta)^{-1}`. Both sides vanish
+when $`1 + \eta`, equivalently $`1 - \eta`, is not invertible. -/
 theorem cayleyParam_eq_mul_mul_inverse (hj : j * j = -1) (hη' : η * j = -(j * η)) :
     cayleyParam j η = j * (1 + η) * Ring.inverse (1 - η) := by
   by_cases hη : IsUnit (1 + η)
@@ -345,8 +372,8 @@ theorem cayleyParam_eq_mul_mul_inverse (hj : j * j = -1) (hη' : η * j = -(j * 
   · have hη₁ : ¬IsUnit (1 - η) := fun h ↦ hη ((isUnit_one_add_iff_isUnit_one_sub hj hη').2 h)
     simp [cayleyParam_def, Ring.inverse_non_unit _ hη, Ring.inverse_non_unit _ hη₁]
 
-/-- For a square root `j` of `-1`, `j + J` is invertible exactly when `1 - j * J` is: indeed
-`j * (j + J) = -(1 - j * J)`. -/
+/-- For a square root {lean}`j` of $`-1`, $`j + J` is invertible exactly when $`1 - j \cdot J` is:
+indeed $`j \cdot (j + J) = -(1 - j \cdot J)`. -/
 theorem isUnit_add_iff_isUnit_one_sub_mul (hj : j * j = -1) :
     IsUnit (j + J) ↔ IsUnit (1 - j * J) := by
   have h : 1 - j * J = -(j * (j + J)) := by
@@ -364,9 +391,9 @@ theorem map_cayleyCoord {S F : Type*} [Ring S] [FunLike F A S] [RingHomClass F A
     (f : F) [IsLocalHom f] (j J : A) : f (cayleyCoord j J) = cayleyCoord (f j) (f J) := by
   simp only [cayleyCoord_def, map_mul, map_add, map_sub, map_ringInverse]
 
-/-! ### The Cayley coordinate relative to `1` -/
+/-! ### The Cayley coordinate relative to $`1` -/
 
-/-- The Cayley coordinate relative to `1` sends `0` to `1`. -/
+/-- The Cayley coordinate relative to $`1` sends $`0` to $`1`. -/
 @[simp]
 lemma cayleyCoord_one_zero : cayleyCoord (1 : A) 0 = 1 := by
   simp [cayleyCoord_def]
@@ -375,7 +402,7 @@ lemma cayleyCoord_one_zero : cayleyCoord (1 : A) 0 = 1 := by
 lemma cayleyCoord_of_not_isUnit (hJ : ¬IsUnit (j + J)) : cayleyCoord j J = 0 := by
   simp [cayleyCoord_def, Ring.inverse_non_unit _ hJ]
 
-/-- The two factors of the Cayley coordinate relative to `1` commute. -/
+/-- The two factors of the Cayley coordinate relative to $`1` commute. -/
 lemma cayleyCoord_one_eq_ringInverse_mul (x : A) :
     cayleyCoord 1 x = Ring.inverse (1 + x) * (1 - x) := by
   by_cases hx : IsUnit (1 + x)
@@ -387,12 +414,12 @@ lemma cayleyCoord_one_eq_ringInverse_mul (x : A) :
     exact h.units_inv_left.eq.symm
   · simp [cayleyCoord_def, Ring.inverse_non_unit _ hx]
 
-/-- The left multiplication form of the defining equation of the Cayley coordinate at `1`. -/
+/-- The left multiplication form of the defining equation of the Cayley coordinate at $`1`. -/
 lemma one_add_mul_cayleyCoord_one (hx : IsUnit (1 + J)) :
     (1 + J) * cayleyCoord 1 J = 1 - J := by
   rw [cayleyCoord_one_eq_ringInverse_mul, ← mul_assoc, Ring.mul_inverse_cancel _ hx, one_mul]
 
-/-- If `2` is a unit, the denominator of the iterated Cayley coordinate at `1` is a unit,
+/-- If $`2` is a unit, the denominator of the iterated Cayley coordinate at $`1` is a unit,
 even when the original denominator is not a unit. -/
 lemma isUnit_one_add_cayleyCoord_one (h2 : IsUnit (2 : A)) (x : A) :
     IsUnit (1 + cayleyCoord 1 x) := by
@@ -401,8 +428,8 @@ lemma isUnit_one_add_cayleyCoord_one (h2 : IsUnit (2 : A)) (x : A) :
     exact h2.mul hx.ringInverse
   · simp [cayleyCoord_of_not_isUnit hx]
 
-/-- The Cayley coordinate relative to `1` is an involution where its denominator is a unit,
-provided that `2` is a unit. -/
+/-- The Cayley coordinate relative to $`1` is an involution where its denominator is a unit,
+provided that $`2` is a unit. -/
 @[simp]
 lemma cayleyCoord_one_cayleyCoord_one (h2 : IsUnit (2 : A)) (hx : IsUnit (1 + J)) :
     cayleyCoord 1 (cayleyCoord 1 J) = J := by
@@ -413,9 +440,9 @@ lemma cayleyCoord_one_cayleyCoord_one (h2 : IsUnit (2 : A)) (hx : IsUnit (1 + J)
   noncomm_ring
 
 open Finset in
-/-- **The Cayley coordinate of a nilpotent element is a polynomial in it**: for `x ^ n = 0`, the
-denominator `1 + x` is inverted by the geometric series in `-x`, so
-`cayleyCoord 1 x = (1 - x) * ∑_{i < n} (-x) ^ i`. -/
+/-- *The Cayley coordinate of a nilpotent element is a polynomial in it*: for $`x^n = 0`, the
+denominator $`1 + x` is inverted by the geometric series in $`-x`, so
+$`\operatorname{cayleyCoord}(1, x) = (1 - x) \cdot \sum_{i < n} (-x)^i`. -/
 theorem cayleyCoord_one_eq_mul_geom_sum {x : A} {n : ℕ} (hx : x ^ n = 0) :
     cayleyCoord 1 x = (1 - x) * ∑ i ∈ range n, (-x) ^ i := by
   have hn : (-x) ^ n = 0 := by rw [neg_pow, hx, mul_zero]
@@ -426,8 +453,8 @@ theorem cayleyCoord_one_eq_mul_geom_sum {x : A} {n : ℕ} (hx : x ^ n = 0) :
   rw [cayleyCoord_def, ← mul_one (Ring.inverse (1 + x)),
     (Ring.inverse_mul_eq_iff_eq_mul _ _ _ (isUnit_iff_exists.mpr ⟨_, hr, hl⟩)).mpr hr.symm]
 
-/-- **Ring homomorphisms commute with the Cayley coordinate** where its denominator `j + J` is a
-unit: `f (cayleyCoord j J) = cayleyCoord (f j) (f J)`. -/
+/-- *Ring homomorphisms commute with the Cayley coordinate* where its denominator $`j + J` is a
+unit: {lean}`f (cayleyCoord j J) = cayleyCoord (f j) (f J)`. -/
 theorem map_cayleyCoord_of_isUnit {S F : Type*} [Ring S] [FunLike F A S] [RingHomClass F A S]
     (f : F) {j J : A} (hJ : IsUnit (j + J)) :
     f (cayleyCoord j J) = cayleyCoord (f j) (f J) := by
@@ -437,14 +464,14 @@ section ModuleEnd
 
 variable {R M : Type*} [Semiring R] [AddCommGroup M] [Module R M]
 
-/-- For module endomorphisms with `j + J` invertible, the Cayley coordinate sends `j u + J u` to
-`j u - J u`. -/
+/-- For module endomorphisms with $`j + J` invertible, the Cayley coordinate sends {lean}`j u + J u`
+to {lean}`j u - J u`. -/
 theorem cayleyCoord_apply_add_apply {j J : Module.End R M} (hJ : IsUnit (j + J)) (u : M) :
     cayleyCoord j J (j u + J u) = j u - J u := by
   simpa using congrArg (fun f : Module.End R M ↦ f u) (cayleyCoord_mul_add hJ)
 
-/-- The Cayley transform `(1 - h)(1 + h)⁻¹` of a module endomorphism with `1 + h` invertible sends
-`u + h u` to `u - h u`. -/
+/-- The Cayley transform $`(1 - h)(1 + h)^{-1}` of a module endomorphism with $`1 + h` invertible
+sends {lean}`u + h u` to {lean}`u - h u`. -/
 theorem cayleyCoord_one_apply_add_apply {h : Module.End R M} (hh : IsUnit (1 + h)) (u : M) :
     cayleyCoord 1 h (u + h u) = u - h u := by
   simpa using cayleyCoord_apply_add_apply hh u

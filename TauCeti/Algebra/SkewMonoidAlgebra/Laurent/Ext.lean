@@ -9,39 +9,47 @@ public import Mathlib.Algebra.Category.ModuleCat.Ext.HasExt
 public import TauCeti.Algebra.Homology.Ext.Presentation
 public import TauCeti.Algebra.SkewMonoidAlgebra.Laurent.Resolution
 import Mathlib.CategoryTheory.Adjunction.Additive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Ext` groups for skew Laurent modules
+# $`\operatorname{Ext}` groups for skew Laurent modules
 
-Let `D = R[Φ, Φ⁻¹; σ]` be the skew Laurent operator ring over a ring `R` with an action of
-`Multiplicative ℤ`. Using the two-term resolution `ModuleCat.skewLaurentShortComplex M` of
-a left `D`-module `M`, this file computes `Ext⁰_D(M, N)` and `Ext¹_D(M, N)` in terms of the
-`R`-linear operator
+Let $`D = R[\Phi, \Phi^{-1}; \sigma]` be the skew Laurent operator ring over a ring $`R` with an
+action of {lean}`Multiplicative ℤ`. Using the two-term resolution
+{name}`ModuleCat.skewLaurentShortComplex` of a left $`D`-module $`M`, this file computes
+$`\operatorname{Ext}^0_D(M, N)` and $`\operatorname{Ext}^1_D(M, N)` in terms of the $`R`-linear
+operator
 
-`skewLaurentHomDiff M N f m = Φ • f (Φ⁻¹ • m) - f m`
+$`\operatorname{skewLaurentHomDiff}(M, N, f)(m) = \Phi \cdot f(\Phi^{-1} \cdot m) - f(m)`
 
-on `R`-linear maps `M → N`, together with the vanishing of `Ext^{n + 2}_D(M, N)` when `M` is
-projective over `R`. We also record the covariant and contravariant naturality of `Ext¹_D` under
-`D`-linear maps and the computation of the extension class of a short exact sequence from an
-`R`-linear splitting.
+on $`R`-linear maps $`M \to N`, together with the vanishing of $`\operatorname{Ext}^{n + 2}_D(M, N)`
+when $`M` is projective over $`R`. We also record the covariant and contravariant naturality of
+$`\operatorname{Ext}^1_D` under $`D`-linear maps and the computation of the extension class of a
+short exact sequence from an $`R`-linear splitting.
 
 ## Main definitions
 
-* `ModuleCat.skewLaurentHomDiff`: the operator `f ↦ Φ ∘ f ∘ Φ⁻¹ - f` on `R`-linear maps.
-* `ModuleCat.skewLaurentHomAddEquivKer`: `Hom_D(M, N) ≃+ ker (skewLaurentHomDiff M N)`.
-* `ModuleCat.skewLaurentExtZeroAddEquiv`: `Ext⁰_D(M, N) ≃+ ker (skewLaurentHomDiff M N)`.
-* `ModuleCat.skewLaurentExtOneAddEquiv`:
-  `Ext¹_D(M, N) ≃+ Hom_R(M, N) ⧸ range (skewLaurentHomDiff M N)`.
+* {forward}`ModuleCat.skewLaurentHomDiff`: the operator
+  $`f \mapsto \Phi \circ f \circ \Phi^{-1} - f` on $`R`-linear maps.
+* {forward}`ModuleCat.skewLaurentHomAddEquivKer`:
+  $`\operatorname{Hom}_D(M, N) \simeq_{+} \ker(\operatorname{skewLaurentHomDiff}(M, N))`.
+* {forward}`ModuleCat.skewLaurentExtZeroAddEquiv`:
+  $`\operatorname{Ext}^0_D(M, N) \simeq_{+} \ker(\operatorname{skewLaurentHomDiff}(M, N))`.
+* {forward}`ModuleCat.skewLaurentExtOneAddEquiv`:
+  $`\operatorname{Ext}^1_D(M, N) \simeq_{+} \operatorname{Hom}_R(M, N) / \operatorname{range}(\operatorname{skewLaurentHomDiff}(M, N))`.
 
 ## Main results
 
-* `ModuleCat.subsingleton_ext_of_projective_restrictScalars`: `Ext^{n + 2}_D(M, N) = 0` when `M`
-  is projective over `R`.
-* `ModuleCat.skewLaurentExtOneAddEquiv_symm_mk_comp_mk₀` and
-  `ModuleCat.mk₀_comp_skewLaurentExtOneAddEquiv_symm_mk`: covariant and contravariant naturality.
-* `ModuleCat.extClass_eq_comp_skewLaurentInducedHom_of_splitting` and
-  `ModuleCat.skewLaurentExtOneAddEquiv_extClass_of_splitting`: the `Ext¹_D` class of a short
-  exact sequence computed from an `R`-linear splitting.
+* {forward}`ModuleCat.subsingleton_ext_of_projective_restrictScalars`:
+  $`\operatorname{Ext}^{n + 2}_D(M, N) = 0` when $`M` is projective over $`R`.
+* {forward}`ModuleCat.skewLaurentExtOneAddEquiv_symm_mk_comp_mk₀` and
+  {forward}`ModuleCat.mk₀_comp_skewLaurentExtOneAddEquiv_symm_mk`: covariant and contravariant
+  naturality.
+* {forward}`ModuleCat.extClass_eq_comp_skewLaurentInducedHom_of_splitting` and
+  {forward}`ModuleCat.skewLaurentExtOneAddEquiv_extClass_of_splitting`: the
+  $`\operatorname{Ext}^1_D` class of a short exact sequence computed from an $`R`-linear splitting.
 
 ## References
 
@@ -89,9 +97,9 @@ private theorem skewLaurentAdjLinearEquiv_symm_apply (M N : ModuleCat.{max u v} 
       (((adj).homEquiv ((res).obj M) N).symm f : InducedObj M ⟶ N) :=
   rfl
 
-/-- The `D`-linear map `(skewLaurentShortComplex M).X₁ ⟶ N` corresponding by adjunction to an
-`R`-linear map `(restrictScalars singleOneRingHom).obj M ⟶
-(restrictScalars singleOneRingHom).obj N`. -/
+/-- The $`D`-linear map {lean}`(skewLaurentShortComplex M).X₁ ⟶ N` corresponding by adjunction to an
+{lean}`R`-linear map
+{lean}`(restrictScalars singleOneRingHom).obj M ⟶ (restrictScalars singleOneRingHom).obj N`. -/
 def skewLaurentInducedHom {M N : ModuleCat.{max u v} D} (f : (res).obj M ⟶ (res).obj N) :
     (skewLaurentShortComplex M).X₁ ⟶ N :=
   ((adj).homEquiv ((res).obj M) N).symm f
@@ -108,8 +116,8 @@ theorem skewLaurentInducedHom_add {M N : ModuleCat.{max u v} D}
     skewLaurentInducedHom (f + g) = skewLaurentInducedHom f + skewLaurentInducedHom g :=
   map_add (skewLaurentAdjLinearEquiv M N).symm f g
 
-/-- The difference operator `f ↦ Φ ∘ f ∘ Φ⁻¹ - f` on `R`-linear maps between the underlying
-modules of two skew Laurent modules. -/
+/-- The difference operator $`f \mapsto \Phi \circ f \circ \Phi^{-1} - f` on {lean}`R`-linear maps
+between the underlying modules of two skew Laurent modules. -/
 def skewLaurentHomDiff (M N : ModuleCat.{max u v} D) :
     ((res).obj M ⟶ (res).obj N) →ₗ[ℤ] ((res).obj M ⟶ (res).obj N) :=
   (skewLaurentAdjLinearEquiv M N).toLinearMap ∘ₗ
@@ -195,7 +203,8 @@ private theorem restrictScalars_map_descOfMemKerSkewLaurentHomDiff (M N : Module
   erw [BalancedExtension.adjunction_homEquiv_symm_apply_tmul C f.val 1 m] at h
   simpa only [one_smul] using h
 
-/-- `D`-linear morphisms `M ⟶ N` are `R`-linear maps annihilated by `skewLaurentHomDiff M N`. -/
+/-- $`D`-linear morphisms $`M \longrightarrow N` are {lean}`R`-linear maps annihilated by
+{lean}`skewLaurentHomDiff M N`. -/
 def skewLaurentHomAddEquivKer (M N : ModuleCat.{max u v} D) :
     (M ⟶ N) ≃+ LinearMap.ker (skewLaurentHomDiff M N) where
   toFun f := ⟨(res).map f, restrictScalars_map_mem_ker_skewLaurentHomDiff M N f⟩
@@ -213,7 +222,7 @@ theorem coe_skewLaurentHomAddEquivKer_apply {M N : ModuleCat.{max u v} D} (f : M
 
 variable [HasExt.{w} (ModuleCat.{max u v} (SkewMonoidAlgebra R (Multiplicative ℤ)))]
 
-/-- `Ext⁰_D(M, N)` is the kernel of `skewLaurentHomDiff M N`. -/
+/-- $`\operatorname{Ext}^0_D(M, N)` is the kernel of {lean}`skewLaurentHomDiff M N`. -/
 def skewLaurentExtZeroAddEquiv (M N : ModuleCat.{max u v} D) :
     Ext.{w} M N 0 ≃+ LinearMap.ker (skewLaurentHomDiff M N) :=
   Ext.addEquiv₀.trans (skewLaurentHomAddEquivKer M N)
@@ -236,8 +245,8 @@ section PositiveDegree
 
 variable [HasExt.{w} (ModuleCat.{max u v} (SkewMonoidAlgebra R (Multiplicative ℤ)))]
 
-/-- Higher `Ext` groups out of a skew Laurent module that is projective over `R` vanish in
-degrees at least `2`. -/
+/-- Higher {name}`Ext` groups out of a skew Laurent module that is projective over {lean}`R` vanish
+in degrees at least $`2`. -/
 theorem subsingleton_ext_of_projective_restrictScalars (M N : ModuleCat.{max u v} D)
     [Module.Projective R ((res).obj M)] (n : ℕ) :
     Subsingleton (Ext.{w} M N (n + 2)) :=
@@ -259,7 +268,8 @@ private def quotientRangeHomDiffAddEquivHomCokernel (M N : ModuleCat.{max u v} D
     exact LinearMap.range_comp_of_range_eq_top
       (Linear.leftComp ℤ N (skewLaurentDifferential M)) (LinearEquiv.range _)).toAddEquiv
 
-/-- `Ext¹_D(M, N)` is the cokernel of `skewLaurentHomDiff M N` when `M` is projective over `R`. -/
+/-- $`\operatorname{Ext}^1_D(M, N)` is the cokernel of {lean}`skewLaurentHomDiff M N` when {lean}`M`
+is projective over {lean}`R`. -/
 def skewLaurentExtOneAddEquiv (M N : ModuleCat.{max u v} D)
     [Module.Projective R ((res).obj M)] :
     Ext.{w} M N 1 ≃+
@@ -286,8 +296,9 @@ theorem skewLaurentExtOneAddEquiv_symm_mk {M N : ModuleCat.{max u v} D}
       (Ext.mk₀ (skewLaurentInducedHom f)) (add_zero 1)
   exact homCokernelEquivExt_mk ℤ (skewLaurentShortComplex_shortExact M) N _
 
-/-- Covariant naturality of `skewLaurentExtOneAddEquiv` in `N`: composing the class of `f` with
-`Ext.mk₀ g` gives the class of `f ≫ (restrictScalars singleOneRingHom).map g`. -/
+/-- Covariant naturality of {name}`skewLaurentExtOneAddEquiv` in {lean}`N`: composing the class of
+{lean}`f` with {lean}`Ext.mk₀ g` gives the class of
+{lean}`f ≫ (restrictScalars singleOneRingHom).map g`. -/
 theorem skewLaurentExtOneAddEquiv_symm_mk_comp_mk₀ {M N N' : ModuleCat.{max u v} D}
     [Module.Projective R ((res).obj M)] (f : (res).obj M ⟶ (res).obj N) (g : N ⟶ N') :
     ((skewLaurentExtOneAddEquiv M N).symm (Submodule.Quotient.mk f)).comp (Ext.mk₀ g)
@@ -299,7 +310,7 @@ theorem skewLaurentExtOneAddEquiv_symm_mk_comp_mk₀ {M N N' : ModuleCat.{max u 
   congr 2
   exact (Adjunction.homEquiv_naturality_right_symm adj f g).symm
 
-/-- Functoriality of the two-term skew Laurent resolution in the module `M`. -/
+/-- Functoriality of the two-term skew Laurent resolution in the module {lean}`M`. -/
 def skewLaurentShortComplexMap {M' M : ModuleCat.{max u v} D} (h : M' ⟶ M) :
     skewLaurentShortComplex M' ⟶ skewLaurentShortComplex M where
   τ₁ := ModuleCat.ofHom (BalancedExtension.map C ((res).map h).hom)
@@ -350,9 +361,9 @@ theorem skewLaurentShortComplexMap_τ₃ {M' M : ModuleCat.{max u v} D} (h : M' 
   unfold skewLaurentShortComplexMap
   rfl
 
-/-- Contravariant naturality of `skewLaurentExtOneAddEquiv` in `M`: precomposing the class of `f`
-with `Ext.mk₀ h` for `h : M' ⟶ M` gives the class of
-`(restrictScalars singleOneRingHom).map h ≫ f`. -/
+/-- Contravariant naturality of {name}`skewLaurentExtOneAddEquiv` in {lean}`M`: precomposing the
+class of {lean}`f` with {lean}`Ext.mk₀ h` for $`h : M' \longrightarrow M` gives the class of
+{lean}`(restrictScalars singleOneRingHom).map h ≫ f`. -/
 theorem mk₀_comp_skewLaurentExtOneAddEquiv_symm_mk {M' M N : ModuleCat.{max u v} D}
     [Module.Projective R ((res).obj M')] [Module.Projective R ((res).obj M)]
     (h : M' ⟶ M) (f : (res).obj M ⟶ (res).obj N) :
@@ -376,9 +387,10 @@ theorem mk₀_comp_skewLaurentExtOneAddEquiv_symm_mk {M' M N : ModuleCat.{max u 
   rw [skewLaurentShortComplexMap_τ₃] at hnat
   rw [← hnat, Ext.comp_assoc_of_third_deg_zero _ _ _ (add_zero 1), Ext.mk₀_comp_mk₀, hcomm]
 
-/-- Given an `R`-linear splitting `s` of a short exact sequence `S` of `D`-modules and `c` with
-`c ≫ S.f = skewLaurentHomDiff S.X₃ S.X₂ s`, the extension class `hS.extClass` is the class of the
-two-term resolution of `S.X₃` composed with the `D`-linear map induced by `c`. -/
+/-- Given an {lean}`R`-linear splitting {lean}`s` of a short exact sequence {lean}`S` of
+$`D`-modules and {lean}`c` with $`f \circ c = \operatorname{skewLaurentHomDiff}(X_3, X_2, s)`, the
+extension class {lean}`hS.extClass` is the class of the two-term resolution of {lean}`S.X₃` composed
+with the $`D`-linear map induced by {lean}`c`. -/
 theorem extClass_eq_comp_skewLaurentInducedHom_of_splitting
     {S : ShortComplex (ModuleCat.{max u v} D)} (hS : S.ShortExact)
     (s : (res).obj S.X₃ ⟶ (res).obj S.X₂) (hs : s ≫ (res).map S.g = 𝟙 ((res).obj S.X₃))
@@ -425,9 +437,10 @@ theorem extClass_eq_comp_skewLaurentInducedHom_of_splitting
   rw [Ext.mk₀_id_comp] at hnat
   exact hnat.symm
 
-/-- Given an `R`-linear splitting `s` of a short exact sequence `S` of `D`-modules, the extension
-class `hS.extClass` corresponds under `skewLaurentExtOneAddEquiv` to any `c` satisfying
-`c ≫ S.f = skewLaurentHomDiff S.X₃ S.X₂ s`. -/
+/-- Given an {lean}`R`-linear splitting {lean}`s` of a short exact sequence {lean}`S` of
+$`D`-modules, the extension class {lean}`hS.extClass` corresponds under
+{name}`skewLaurentExtOneAddEquiv` to any {lean}`c` satisfying
+$`f \circ c = \operatorname{skewLaurentHomDiff}(X_3, X_2, s)`. -/
 theorem skewLaurentExtOneAddEquiv_extClass_of_splitting
     {S : ShortComplex (ModuleCat.{max u v} D)} (hS : S.ShortExact)
     [Module.Projective R ((res).obj S.X₃)]

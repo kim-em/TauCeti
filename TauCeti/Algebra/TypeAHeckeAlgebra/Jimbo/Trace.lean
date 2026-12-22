@@ -14,66 +14,78 @@ import Mathlib.Tactic.LinearCombination
 import TauCeti.KnotTheory.Jimbo.Stabilization
 import TauCeti.Algebra.Algebra.Subalgebra.Lattice
 
+set_option doc.verso true
+
 /-!
 # The Turaev–Jimbo weighted trace on the type-A Hecke algebra
 
-Turaev's diagonal enhancement `TauCeti.KnotTheory.jimboEnhancement` commutes with every operator in
-the `N`-colour Jimbo representation `TauCeti.TypeAHeckeAlgebra.jimbo (Fin N) q` on the q-tensor
-space `(Fin n → Fin N) →₀ R`. Taking the `R`-linear trace against this enhancement defines a linear
-functional `TauCeti.TypeAHeckeAlgebra.jimboWeightedTrace N q n` on the finite type-A Hecke algebra
-on `n` strands, over an arbitrary commutative ring `R` and with no invertibility assumption on the
-quantum dimension `δ_N = ∑ a : Fin N, jimboWeight q a` or on `q - q⁻¹`.
+Turaev's diagonal enhancement {name}`TauCeti.KnotTheory.jimboEnhancement` commutes with every
+operator in the $`N`-colour Jimbo representation {name}`TauCeti.TypeAHeckeAlgebra.jimbo` at
+$`(\mathrm{Fin}\,N, q)` on the q-tensor space $`(\mathrm{Fin}\,n \to \mathrm{Fin}\,N) \to_0 R`.
+Taking the $`R`-linear trace against this enhancement defines a linear functional
+{forward}`TauCeti.TypeAHeckeAlgebra.jimboWeightedTrace` $`N\,q\,n` on the finite type-A Hecke
+algebra on $`n` strands, over an arbitrary commutative ring $`R` and with no invertibility
+assumption on the quantum dimension
+$`\delta_N = \sum_{a \in \mathrm{Fin}\,N} \operatorname{jimboWeight}(q, a)` or on $`q - q^{-1}`.
 
-Composed with `TauCeti.TypeAHeckeAlgebra.braidHom`, this algebra functional recovers the braid-group
-functional `TauCeti.KnotTheory.jimboWeightedTrace` (`jimboWeightedTrace_braidHom`). Beyond the image
-of the braid group, it satisfies the full Hecke-algebra Markov laws: it is tracial, adding an
-uncrossed strand multiplies it by `δ_N`, multiplying by the positive crossing `T (Fin.last n)`
-multiplies it by `q ^ N`, and multiplying by `(T (Fin.last n))⁻¹` multiplies it by `q⁻¹ ^ N`.
+Composed with {name}`TauCeti.TypeAHeckeAlgebra.braidHom`, this algebra functional recovers the
+braid-group functional {name}`TauCeti.KnotTheory.jimboWeightedTrace`
+({forward}`TauCeti.TypeAHeckeAlgebra.jimboWeightedTrace_braidHom`). Beyond the image of the braid
+group, it satisfies the full Hecke-algebra Markov laws: it is tracial, adding an uncrossed strand
+multiplies it by $`\delta_N`, multiplying by the positive crossing $`T(\operatorname{Fin.last} n)`
+multiplies it by $`q^N`, and multiplying by $`T(\operatorname{Fin.last} n)^{-1}` multiplies it by
+$`(q^{-1})^N`.
 
-Consequently, on `n + 1` strands `jimboWeightedTrace N q (n + 1)` unconditionally equals `δ_N`
-times the degree-`n` homogenized Ocneanu trace at `(q ^ N, δ_N)`
-(`jimboWeightedTrace_eq_mul_homogenizedOcneanuTrace`), even when `δ_N` is zero or a zero divisor.
-Whenever `c * δ_N = 1`, rescaling by `c ^ n` identifies the tower with the Ocneanu trace at Markov
-parameter `c * q ^ N` (`mul_pow_jimboWeightedTrace_eq_ocneanuTrace`), and the kernel of the
-`N`-colour Jimbo representation is contained in the finite trace radical of that Ocneanu trace
-(`ker_jimbo_le_finiteRadical_ocneanuTrace`).
+Consequently, on $`n + 1` strands $`\operatorname{jimboWeightedTrace}\,N\,q\,(n + 1)`
+unconditionally equals $`\delta_N` times the degree-$`n` homogenized Ocneanu trace at
+$`(q^N, \delta_N)`
+({forward}`TauCeti.TypeAHeckeAlgebra.jimboWeightedTrace_eq_mul_homogenizedOcneanuTrace`), even
+when $`\delta_N` is zero or a zero divisor. Whenever $`c \delta_N = 1`, rescaling by $`c^n`
+identifies the tower with the Ocneanu trace at Markov parameter $`c q^N`
+({forward}`TauCeti.TypeAHeckeAlgebra.mul_pow_jimboWeightedTrace_eq_ocneanuTrace`), and the kernel
+of the $`N`-colour Jimbo representation is contained in the finite trace radical of that Ocneanu
+trace ({forward}`TauCeti.TypeAHeckeAlgebra.ker_jimbo_le_finiteRadical_ocneanuTrace`).
 
 ## Main definitions
 
-* `TauCeti.TypeAHeckeAlgebra.jimboWeightedTrace`: the `N`-colour Turaev–Jimbo weighted trace on
-  `TauCeti.TypeAHeckeAlgebra R q n`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.jimboWeightedTrace`: the $`N`-colour Turaev–Jimbo weighted
+  trace on {name}`TauCeti.TypeAHeckeAlgebra` $`R\,q\,n`.
 
 ## Main results
 
-* `TauCeti.TypeAHeckeAlgebra.jimbo_strandIncl_lmapDomain_snoc`,
-  `TauCeti.TypeAHeckeAlgebra.jimbo_strandIncl_single_snoc`, and
-  `TauCeti.TypeAHeckeAlgebra.jimbo_strandIncl_single_snoc_apply_snoc`: appending a fixed colour
-  intertwines `jimbo` along `strandIncl` for all strand counts `n`.
-* `TauCeti.TypeAHeckeAlgebra.commute_jimboEnhancement_jimbo`: Turaev's enhancement commutes with
-  the entire Hecke-algebra action.
-* `TauCeti.TypeAHeckeAlgebra.jimboWeightedTrace_strandIncl`,
-  `TauCeti.TypeAHeckeAlgebra.jimboWeightedTrace_strandIncl_mul_T_last`, and
-  `TauCeti.TypeAHeckeAlgebra.jimboWeightedTrace_strandIncl_mul_val_inv_unitT_last`: uncrossed-strand
-  and positive/negative crossing contractions on the Hecke algebra.
-* `TauCeti.TypeAHeckeAlgebra.jimboWeightedTrace_T` and
-  `TauCeti.TypeAHeckeAlgebra.jimboWeightedTrace_val_inv_unitT`: the weighted traces of the
-  generators and their inverses.
-* `TauCeti.TypeAHeckeAlgebra.jimboWeightedTrace_eq_mul_homogenizedOcneanuTrace`: unconditional
-  factorization through `homogenizedOcneanuTrace` over any commutative ring.
-* `TauCeti.TypeAHeckeAlgebra.mul_pow_jimboWeightedTrace_eq_ocneanuTrace` and
-  `TauCeti.TypeAHeckeAlgebra.ker_jimbo_le_finiteRadical_ocneanuTrace`: normalized comparison with
-  `ocneanuTrace` and inclusion of the Jimbo representation kernel in the finite trace radical.
-* `TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_braidHom_eq_mul_jimboWeightedTrace` and
-  `TauCeti.KnotTheory.jimboWeightedTrace_eq_pow_mul_ocneanuTrace_braidHom`: the normalized
-  comparison on braids.
+* {forward}`TauCeti.TypeAHeckeAlgebra.jimbo_strandIncl_lmapDomain_snoc`,
+  {forward}`TauCeti.TypeAHeckeAlgebra.jimbo_strandIncl_single_snoc`, and
+  {forward}`TauCeti.TypeAHeckeAlgebra.jimbo_strandIncl_single_snoc_apply_snoc`: appending a fixed
+  colour intertwines {name (full := TauCeti.TypeAHeckeAlgebra.jimbo)}`jimbo` along
+  {name (full := TauCeti.TypeAHeckeAlgebra.strandIncl)}`strandIncl` for all strand counts $`n`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.commute_jimboEnhancement_jimbo`: Turaev's enhancement
+  commutes with the entire Hecke-algebra action.
+* {forward}`TauCeti.TypeAHeckeAlgebra.jimboWeightedTrace_strandIncl`,
+  {forward}`TauCeti.TypeAHeckeAlgebra.jimboWeightedTrace_strandIncl_mul_T_last`, and
+  {forward}`TauCeti.TypeAHeckeAlgebra.jimboWeightedTrace_strandIncl_mul_val_inv_unitT_last`:
+  uncrossed-strand and positive/negative crossing contractions on the Hecke algebra.
+* {forward}`TauCeti.TypeAHeckeAlgebra.jimboWeightedTrace_T` and
+  {forward}`TauCeti.TypeAHeckeAlgebra.jimboWeightedTrace_val_inv_unitT`: the weighted traces of
+  the generators and their inverses.
+* {forward}`TauCeti.TypeAHeckeAlgebra.jimboWeightedTrace_eq_mul_homogenizedOcneanuTrace`:
+  unconditional factorization through
+  {name (full := TauCeti.InfiniteTypeAHeckeAlgebra.homogenizedOcneanuTrace)}`homogenizedOcneanuTrace`
+  over any commutative ring.
+* {forward}`TauCeti.TypeAHeckeAlgebra.mul_pow_jimboWeightedTrace_eq_ocneanuTrace` and
+  {forward}`TauCeti.TypeAHeckeAlgebra.ker_jimbo_le_finiteRadical_ocneanuTrace`: normalized
+  comparison with {name (full := TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace)}`ocneanuTrace`
+  and inclusion of the Jimbo representation kernel in the finite trace radical.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_braidHom_eq_mul_jimboWeightedTrace`
+  and {forward}`TauCeti.KnotTheory.jimboWeightedTrace_eq_pow_mul_ocneanuTrace_braidHom`: the
+  normalized comparison on braids.
 
 ## References
 
-* M. Jimbo, *A q-analogue of U(gl(N+1)), Hecke algebra, and the Yang-Baxter equation*, Lett.
+* M. Jimbo, _A q-analogue of U(gl(N+1)), Hecke algebra, and the Yang-Baxter equation_, Lett.
   Math. Phys. 11 (1986), 247–252.
-* V. G. Turaev, *The Yang-Baxter equation and invariants of links*, Invent. Math. 92 (1988),
+* V. G. Turaev, _The Yang-Baxter equation and invariants of links_, Invent. Math. 92 (1988),
   527–553.
-* H. Wenzl, *Hecke algebras of type A_n and subfactors*, Invent. Math. 92 (1988), 349–383.
+* H. Wenzl, _Hecke algebras of type $`A_n` and subfactors_, Invent. Math. 92 (1988), 349–383.
 -/
 
 public section
@@ -90,7 +102,7 @@ section Intertwining
 variable (ι : Type*) [LinearOrder ι] (q : Rˣ) {n : ℕ}
 
 /-- Appending a fixed colour to every word intertwines the Jimbo representation of the Hecke
-algebra along the tower inclusion `strandIncl`. -/
+algebra along the tower inclusion {name}`strandIncl`. -/
 @[simp↓]
 theorem jimbo_strandIncl_lmapDomain_snoc (x : TypeAHeckeAlgebra R q n) (a : ι)
     (v : (Fin n → ι) →₀ R) :
@@ -110,7 +122,7 @@ theorem jimbo_strandIncl_lmapDomain_snoc (x : TypeAHeckeAlgebra R q n) (a : ι)
         ← braidHom_strandIncl, jimbo_braidHom, KnotTheory.jimbo_strandIncl_lmapDomain_snoc]
     exact LinearMap.congr_fun hLM x
 
-/-- Basis-vector form of the strand-inclusion intertwining identity for `jimbo`. -/
+/-- Basis-vector form of the strand-inclusion intertwining identity for {name}`jimbo`. -/
 @[simp]
 theorem jimbo_strandIncl_single_snoc (x : TypeAHeckeAlgebra R q n)
     (w : Fin n → ι) (a : ι) (c : R) :
@@ -141,7 +153,7 @@ theorem jimbo_strandIncl_single_snoc_apply_snoc (x : TypeAHeckeAlgebra R q n)
 end Intertwining
 
 /-- Turaev's tensor-power enhancement commutes with every element of the Hecke algebra in the
-`N`-colour Jimbo representation. -/
+{lean}`N`-colour Jimbo representation. -/
 theorem commute_jimboEnhancement_jimbo (N : ℕ) (q : Rˣ) {n : ℕ} (x : TypeAHeckeAlgebra R q n) :
     Commute (KnotTheory.jimboEnhancement (N := N) q) (jimbo (Fin N) q x) := by
   have hx : jimbo (Fin N) q x ∈
@@ -154,36 +166,37 @@ theorem commute_jimboEnhancement_jimbo (N : ℕ) (q : Rˣ) {n : ℕ} (x : TypeAH
     KnotTheory.jimboEnhancement_commute_generator (N := N) q
       (BraidGroup.strand i) (BraidGroup.strandSucc i)
 
-/-- **The Turaev–Jimbo weighted trace** on the finite type-A Hecke algebra on `n` strands with `N`
-colours: `x ↦ tr (ρ_N(x) * μ^{⊗ n})`. Defined over any commutative ring with no division by the
-quantum dimension or by `q - q⁻¹`. -/
+/-- *The Turaev–Jimbo weighted trace* on the finite type-A Hecke algebra on {lean}`n` strands with
+{lean}`N` colours: $`x \mapsto tr (\rho_N(x) \cdot \mu^{\otimes n})`. Defined over any commutative
+ring with no division by the quantum dimension or by $`q - q^{-1}`. -/
 noncomputable def jimboWeightedTrace (N : ℕ) (q : Rˣ) (n : ℕ) : TypeAHeckeAlgebra R q n →ₗ[R] R :=
   LinearMap.trace R ((Fin n → Fin N) →₀ R) ∘ₗ
     LinearMap.mulRight R (KnotTheory.jimboEnhancement q) ∘ₗ (jimbo (Fin N) q).toLinearMap
 
-/-- Unfold `jimboWeightedTrace` to the linear trace against `jimboEnhancement`. -/
+/-- Unfold {name}`jimboWeightedTrace` to the linear trace against
+{name (full := TauCeti.KnotTheory.jimboEnhancement)}`jimboEnhancement`. -/
 theorem jimboWeightedTrace_apply (N : ℕ) (q : Rˣ) (n : ℕ) (x : TypeAHeckeAlgebra R q n) :
     jimboWeightedTrace N q n x =
       LinearMap.trace R ((Fin n → Fin N) →₀ R)
         (jimbo (Fin N) q x * KnotTheory.jimboEnhancement q) :=
   (rfl)
 
-/-- On the image of a braid under `braidHom`, the algebra weighted trace agrees with the braid
-weighted trace `TauCeti.KnotTheory.jimboWeightedTrace`. -/
+/-- On the image of a braid under {name}`braidHom`, the algebra weighted trace agrees with the braid
+weighted trace {name}`TauCeti.KnotTheory.jimboWeightedTrace`. -/
 @[simp]
 theorem jimboWeightedTrace_braidHom (N : ℕ) (q : Rˣ) {n : ℕ} (b : BraidGroup n) :
     jimboWeightedTrace N q n (braidHom R q n b : TypeAHeckeAlgebra R q n) =
       KnotTheory.jimboWeightedTrace (N := N) q b := by
   simp [jimboWeightedTrace_apply, KnotTheory.jimboWeightedTrace_def]
 
-/-- The Turaev–Jimbo weighted trace is tracial on `TypeAHeckeAlgebra R q n`. -/
+/-- The Turaev–Jimbo weighted trace is tracial on {lean}`TypeAHeckeAlgebra R q n`. -/
 theorem jimboWeightedTrace_mul_comm (N : ℕ) (q : Rˣ) {n : ℕ} (x y : TypeAHeckeAlgebra R q n) :
     jimboWeightedTrace N q n (x * y) = jimboWeightedTrace N q n (y * x) := by
   rw [jimboWeightedTrace_apply, jimboWeightedTrace_apply,
     map_mul (jimbo (Fin N) q) x y, map_mul (jimbo (Fin N) q) y x, mul_assoc,
     ← (commute_jimboEnhancement_jimbo N q y).eq, ← mul_assoc, LinearMap.trace_mul_comm, mul_assoc]
 
-/-- Expansion of `jimboWeightedTrace` in the canonical word basis. -/
+/-- Expansion of {name}`jimboWeightedTrace` in the canonical word basis. -/
 theorem jimboWeightedTrace_eq_sum (N : ℕ) (q : Rˣ) {n : ℕ} (x : TypeAHeckeAlgebra R q n) :
     jimboWeightedTrace N q n x =
       ∑ w : Fin n → Fin N,
@@ -194,23 +207,23 @@ theorem jimboWeightedTrace_eq_sum (N : ℕ) (q : Rˣ) {n : ℕ} (x : TypeAHeckeA
     mul_apply_eq_comp, Finsupp.coe_basisSingleOne, KnotTheory.jimboEnhancement_single_one, map_smul]
   simp [mul_comm]
 
-/-- On `1`, the `N`-colour weighted trace on `n` strands is the `n`-th power of the quantum
-dimension. -/
+/-- On $`1`, the {lean}`N`-colour weighted trace on {lean}`n` strands is the {lean}`n`-th power of
+the quantum dimension. -/
 @[simp]
 theorem jimboWeightedTrace_one (N : ℕ) (q : Rˣ) (n : ℕ) :
     jimboWeightedTrace N q n 1 = (∑ a : Fin N, KnotTheory.jimboWeight q a) ^ n := by
   rw [← Units.val_one, ← map_one (braidHom R q n), jimboWeightedTrace_braidHom,
     KnotTheory.jimboWeightedTrace_one]
 
-/-- On a scalar `r`, the `N`-colour weighted trace on `n` strands is `r` times the `n`-th power of
-the quantum dimension. -/
+/-- On a scalar {lean}`r`, the {lean}`N`-colour weighted trace on {lean}`n` strands is {lean}`r`
+times the {lean}`n`-th power of the quantum dimension. -/
 @[simp]
 theorem jimboWeightedTrace_algebraMap (N : ℕ) (q : Rˣ) (n : ℕ) (r : R) :
     jimboWeightedTrace N q n (algebraMap R _ r) =
       r * (∑ a : Fin N, KnotTheory.jimboWeight q a) ^ n := by
   rw [Algebra.algebraMap_eq_smul_one, map_smul, jimboWeightedTrace_one, smul_eq_mul]
 
-/-- At `q = 1`, the enhancement is the identity, so the weighted trace is the ordinary trace of
+/-- At $`q = 1`, the enhancement is the identity, so the weighted trace is the ordinary trace of
 the permutation action on words. -/
 @[simp]
 theorem jimboWeightedTrace_one_parameter (N n : ℕ) (x : TypeAHeckeAlgebra R (1 : Rˣ) n) :
@@ -218,7 +231,7 @@ theorem jimboWeightedTrace_one_parameter (N n : ℕ) (x : TypeAHeckeAlgebra R (1
       LinearMap.trace R ((Fin n → Fin N) →₀ R) (jimbo (Fin N) (1 : Rˣ) x) := by
   simp [jimboWeightedTrace_apply]
 
-/-- Adding an uncrossed strand multiplies `jimboWeightedTrace` by the quantum dimension. -/
+/-- Adding an uncrossed strand multiplies {name}`jimboWeightedTrace` by the quantum dimension. -/
 @[simp]
 theorem jimboWeightedTrace_strandIncl (N : ℕ) (q : Rˣ) (n : ℕ) (x : TypeAHeckeAlgebra R q n) :
     jimboWeightedTrace N q (n + 1) (strandIncl R q n x) =
@@ -237,8 +250,8 @@ theorem jimboWeightedTrace_strandIncl (N : ℕ) (q : Rˣ) (n : ℕ) (x : TypeAHe
         simp [f, g, ← braidHom_strandIncl, mul_comm]
     simpa [f, g, mul_comm] using LinearMap.congr_fun hfg x
 
-/-- Multiplying an included `(n + 1)`-strand element by the positive crossing `T (Fin.last n)`
-multiplies `jimboWeightedTrace` by `q ^ N`. -/
+/-- Multiplying an included $`(n + 1)`-strand element by the positive crossing
+{lean}`T (n := n + 2) q (Fin.last n)` multiplies {name}`jimboWeightedTrace` by $`q^N`. -/
 @[simp]
 theorem jimboWeightedTrace_strandIncl_mul_T_last (N : ℕ) (q : Rˣ) (n : ℕ)
     (x : TypeAHeckeAlgebra R q (n + 1)) :
@@ -261,7 +274,7 @@ theorem jimboWeightedTrace_strandIncl_mul_T_last (N : ℕ) (q : Rˣ) (n : ℕ)
         KnotTheory.jimboWeightedTrace_stabilize]
   exact LinearMap.congr_fun hfg x
 
-/-- Two-sided Markov contraction for `jimboWeightedTrace` across the last generator. -/
+/-- Two-sided Markov contraction for {name}`jimboWeightedTrace` across the last generator. -/
 theorem jimboWeightedTrace_strandIncl_mul_T_last_mul (N : ℕ) (q : Rˣ) (n : ℕ)
     (x y : TypeAHeckeAlgebra R q (n + 1)) :
     jimboWeightedTrace N q (n + 2)
@@ -270,8 +283,8 @@ theorem jimboWeightedTrace_strandIncl_mul_T_last_mul (N : ℕ) (q : Rˣ) (n : �
   rw [jimboWeightedTrace_mul_comm, ← mul_assoc, ← map_mul,
     jimboWeightedTrace_strandIncl_mul_T_last]
 
-/-- Multiplying an included `(n + 1)`-strand element by `(T (Fin.last n))⁻¹` multiplies
-`jimboWeightedTrace` by `q⁻¹ ^ N`. -/
+/-- Multiplying an included $`(n + 1)`-strand element by the inverse of
+{lean}`T (n := n + 2) q (Fin.last n)` multiplies {name}`jimboWeightedTrace` by $`{q^{-1}}^N`. -/
 theorem jimboWeightedTrace_strandIncl_mul_val_inv_unitT_last (N : ℕ) (q : Rˣ) (n : ℕ)
     (x : TypeAHeckeAlgebra R q (n + 1)) :
     jimboWeightedTrace N q (n + 2)
@@ -282,7 +295,8 @@ theorem jimboWeightedTrace_strandIncl_mul_val_inv_unitT_last (N : ℕ) (q : Rˣ)
   have hs := KnotTheory.jimboWeight_sum (N := N) q
   linear_combination -jimboWeightedTrace N q (n + 1) x * hs
 
-/-- Every generator `T q i` on `n` strands has weighted trace `q ^ N * δ_N ^ (n - 1)`. -/
+/-- Every generator {lean}`T q i` on {lean}`n` strands has weighted trace
+$`q^N \cdot \delta_N^{n - 1}`. -/
 @[simp]
 theorem jimboWeightedTrace_T (N : ℕ) (q : Rˣ) (n : ℕ) (i : Fin (n - 1)) :
     jimboWeightedTrace N q n (T q i) =
@@ -298,8 +312,8 @@ theorem jimboWeightedTrace_T (N : ℕ) (q : Rˣ) (n : ℕ) (i : Fin (n - 1)) :
       · rw [← strandIncl_T_castSucc, jimboWeightedTrace_strandIncl, ih j]
         simp [pow_succ, mul_assoc]
 
-/-- Every inverse generator `(T q i)⁻¹` on `n` strands has weighted trace
-`q⁻¹ ^ N * δ_N ^ (n - 1)`. -/
+/-- Every inverse generator $`(T q i)^{-1}` on {lean}`n` strands has weighted trace
+$`{q^{-1}}^N \cdot \delta_N^{n - 1}`. -/
 @[simp↓]
 theorem jimboWeightedTrace_val_inv_unitT (N : ℕ) (q : Rˣ) (n : ℕ) (i : Fin (n - 1)) :
     jimboWeightedTrace N q n (↑(unitT q i)⁻¹ : TypeAHeckeAlgebra R q n) =
@@ -310,10 +324,11 @@ theorem jimboWeightedTrace_val_inv_unitT (N : ℕ) (q : Rˣ) (n : ℕ) (i : Fin 
       Nat.add_sub_cancel, pow_succ', ← mul_assoc, KnotTheory.jimboWeight_sum]
     ring
 
-/-- **Universal comparison of the Jimbo weighted trace with the homogenized Ocneanu trace.** Over
-every commutative ring `R`, for every `N : ℕ`, `q : Rˣ`, `n : ℕ`, and `x` in the `(n + 1)`-strand
-Hecke algebra, `jimboWeightedTrace` equals the quantum dimension `δ_N` times the degree-`n`
-homogenized Ocneanu trace at `(q ^ N, δ_N)`. No invertibility assumption is needed. -/
+/-- *Universal comparison of the Jimbo weighted trace with the homogenized Ocneanu trace.* Over
+every commutative ring {lean}`R`, for every $`N : \mathbb{N}`, $`q : R^x`, $`n : \mathbb{N}`, and
+{lean}`x` in the $`(n + 1)`-strand Hecke algebra, {name}`jimboWeightedTrace` equals the quantum
+dimension $`\delta_N` times the degree-{lean}`n` homogenized Ocneanu trace at $`(q^N, \delta_N)`. No
+invertibility assumption is needed. -/
 theorem jimboWeightedTrace_eq_mul_homogenizedOcneanuTrace (N : ℕ) (q : Rˣ) (n : ℕ)
     (x : TypeAHeckeAlgebra R q (n + 1)) :
     jimboWeightedTrace N q (n + 1) x =
@@ -329,9 +344,9 @@ theorem jimboWeightedTrace_eq_mul_homogenizedOcneanuTrace (N : ℕ) (q : Rˣ) (n
     n x
   simpa only [jimboWeightedTrace_one, zero_add, pow_one] using h
 
-/-- **Normalized comparison with the Ocneanu trace.** When `c` is an inverse to the quantum
-dimension `δ_N`, rescaling `jimboWeightedTrace N q n` by `c ^ n` identifies the finite tower with
-the Ocneanu trace at Markov parameter `c * q ^ N`. -/
+/-- *Normalized comparison with the Ocneanu trace.* When {lean}`c` is an inverse to the quantum
+dimension $`\delta_N`, rescaling {lean}`jimboWeightedTrace N q n` by $`c^n` identifies the finite
+tower with the Ocneanu trace at Markov parameter $`c \cdot q^N`. -/
 theorem mul_pow_jimboWeightedTrace_eq_ocneanuTrace {N : ℕ} {q : Rˣ} {c : R}
     (hc : c * ∑ a : Fin N, KnotTheory.jimboWeight q a = 1) (n : ℕ)
     (x : TypeAHeckeAlgebra R q n) :
@@ -352,8 +367,9 @@ theorem mul_pow_jimboWeightedTrace_eq_ocneanuTrace {N : ℕ} {q : Rˣ} {c : R}
   · simp only [LinearMap.smul_apply, smul_eq_mul, jimboWeightedTrace_strandIncl_mul_T_last]
     ring
 
-/-- Unrescaled form of `mul_pow_jimboWeightedTrace_eq_ocneanuTrace`: when `c * δ_N = 1`, the
-`N`-colour weighted trace on `n` strands equals `δ_N ^ n` times the Ocneanu trace at `c * q ^ N`. -/
+/-- Unrescaled form of {name}`mul_pow_jimboWeightedTrace_eq_ocneanuTrace`: when
+$`c \cdot \delta_N = 1`, the {lean}`N`-colour weighted trace on {lean}`n` strands equals
+$`\delta_N^n` times the Ocneanu trace at $`c \cdot q^N`. -/
 theorem jimboWeightedTrace_eq_pow_mul_ocneanuTrace {N : ℕ} {q : Rˣ} {c : R}
     (hc : c * ∑ a : Fin N, KnotTheory.jimboWeight q a = 1) (n : ℕ)
     (x : TypeAHeckeAlgebra R q n) :
@@ -363,8 +379,8 @@ theorem jimboWeightedTrace_eq_pow_mul_ocneanuTrace {N : ℕ} {q : Rˣ} {c : R}
   rw [← mul_pow_jimboWeightedTrace_eq_ocneanuTrace hc, ← mul_assoc, ← mul_pow, mul_comm _ c, hc,
     one_pow, one_mul]
 
-/-- Over a field where the quantum dimension `δ_N` is nonzero, dividing `jimboWeightedTrace` by
-`δ_N ^ n` gives the Ocneanu trace at `q ^ N / δ_N`. -/
+/-- Over a field where the quantum dimension $`\delta_N` is nonzero, dividing
+{name}`jimboWeightedTrace` by $`\delta_N^n` gives the Ocneanu trace at $`q^N / \delta_N`. -/
 theorem jimboWeightedTrace_div_pow_eq_ocneanuTrace {K : Type*} [Field K] {N : ℕ} {q : Kˣ}
     (hδ : (∑ a : Fin N, KnotTheory.jimboWeight q a) ≠ 0) (n : ℕ)
     (x : TypeAHeckeAlgebra K q n) :
@@ -375,8 +391,8 @@ theorem jimboWeightedTrace_div_pow_eq_ocneanuTrace {K : Type*} [Field K] {N : �
       ∑ a : Fin N, KnotTheory.jimboWeight q a = 1 := inv_mul_cancel₀ hδ
   rw [div_eq_inv_mul, ← inv_pow, mul_pow_jimboWeightedTrace_eq_ocneanuTrace hc, inv_mul_eq_div]
 
-/-- Over a field where the quantum dimension is nonzero, `jimboWeightedTrace` equals the `n`-th
-power of the quantum dimension times the Ocneanu trace at `q ^ N / δ_N`. -/
+/-- Over a field where the quantum dimension is nonzero, {name}`jimboWeightedTrace` equals the
+{lean}`n`-th power of the quantum dimension times the Ocneanu trace at $`q^N / \delta_N`. -/
 theorem jimboWeightedTrace_eq_pow_mul_ocneanuTrace_div {K : Type*} [Field K] {N : ℕ} {q : Kˣ}
     (hδ : (∑ a : Fin N, KnotTheory.jimboWeight q a) ≠ 0) (n : ℕ)
     (x : TypeAHeckeAlgebra K q n) :
@@ -386,7 +402,8 @@ theorem jimboWeightedTrace_eq_pow_mul_ocneanuTrace_div {K : Type*} [Field K] {N 
           (↑(q ^ N) / ∑ a : Fin N, KnotTheory.jimboWeight q a) (toInfinite K q n x) := by
   rw [← jimboWeightedTrace_div_pow_eq_ocneanuTrace hδ n x, mul_div_cancel₀ _ (pow_ne_zero n hδ)]
 
-/-- With `N = 1` colour, the weighted trace on `n` strands is the index character `T i ↦ q`. -/
+/-- With $`N = 1` colour, the weighted trace on {lean}`n` strands is the index character
+$`T i \mapsto q`. -/
 @[simp]
 theorem jimboWeightedTrace_one_color (q : Rˣ) (n : ℕ) (x : TypeAHeckeAlgebra R q n) :
     jimboWeightedTrace 1 q n x =
@@ -397,7 +414,7 @@ theorem jimboWeightedTrace_one_color (q : Rˣ) (n : ℕ) (x : TypeAHeckeAlgebra 
   simpa only [one_pow, one_mul, pow_one, InfiniteTypeAHeckeAlgebra.ocneanuTrace_eq_indexCharacter,
     AlgHom.toLinearMap_apply] using h
 
-/-- With `N = 0` colours on `n + 1` strands, the q-tensor space is zero and the weighted trace
+/-- With $`N = 0` colours on $`n + 1` strands, the q-tensor space is zero and the weighted trace
 vanishes identically. -/
 @[simp]
 theorem jimboWeightedTrace_zero_color_succ (q : Rˣ) (n : ℕ)
@@ -405,9 +422,10 @@ theorem jimboWeightedTrace_zero_color_succ (q : Rˣ) (n : ℕ)
     jimboWeightedTrace 0 q (n + 1) x = 0 := by
   simp [jimboWeightedTrace_eq_sum]
 
-/-- **Kernel inclusion in the finite Ocneanu trace radical.** When `c` is an inverse to the
-`N`-colour quantum dimension `δ_N`, every element of `TypeAHeckeAlgebra R q n` annihilating the
-`N`-colour q-tensor space lies in the finite trace radical of the Ocneanu trace at `c * q ^ N`. -/
+/-- *Kernel inclusion in the finite Ocneanu trace radical.* When {lean}`c` is an inverse to the
+{lean}`N`-colour quantum dimension $`\delta_N`, every element of {lean}`TypeAHeckeAlgebra R q n`
+annihilating the {lean}`N`-colour q-tensor space lies in the finite trace radical of the Ocneanu
+trace at $`c \cdot q^N`. -/
 theorem ker_jimbo_le_finiteRadical_ocneanuTrace {N : ℕ} {q : Rˣ} {c : R}
     (hc : c * ∑ a : Fin N, KnotTheory.jimboWeight q a = 1) (n : ℕ) :
     RingHom.ker (jimbo (Fin N) q (n := n) :
@@ -428,8 +446,8 @@ namespace TauCeti.InfiniteTypeAHeckeAlgebra
 
 variable {R : Type*} [CommRing R] {N : ℕ} {q : Rˣ} {c : R}
 
-/-- On the image of a braid on `n` strands in the infinite Hecke algebra, the Ocneanu trace at
-`c * q ^ N` is `c ^ n` times Turaev's weighted Jimbo braid trace. -/
+/-- On the image of a braid on {lean}`n` strands in the infinite Hecke algebra, the Ocneanu trace at
+$`c \cdot q^N` is $`c^n` times Turaev's weighted Jimbo braid trace. -/
 theorem ocneanuTrace_braidHom_eq_mul_jimboWeightedTrace
     (hc : c * ∑ a : Fin N, KnotTheory.jimboWeight q a = 1) {n : ℕ} (b : BraidGroup n) :
     ocneanuTrace R q (c * ↑(q ^ N)) (braidHom R q n b) =
@@ -446,8 +464,8 @@ open InfiniteTypeAHeckeAlgebra
 
 variable {R : Type*} [CommRing R] {N : ℕ} {q : Rˣ} {c : R}
 
-/-- On a braid on `n` strands, Turaev's weighted Jimbo trace is the `n`-th power of the quantum
-dimension times the Ocneanu trace at `c * q ^ N`. -/
+/-- On a braid on {lean}`n` strands, Turaev's weighted Jimbo trace is the {lean}`n`-th power of the
+quantum dimension times the Ocneanu trace at $`c \cdot q^N`. -/
 theorem jimboWeightedTrace_eq_pow_mul_ocneanuTrace_braidHom
     (hc : c * ∑ a : Fin N, jimboWeight q a = 1) {n : ℕ} (b : BraidGroup n) :
     jimboWeightedTrace (N := N) q b =

@@ -9,52 +9,58 @@ public import TauCeti.Algebra.Vertex.Axioms
 import TauCeti.Algebra.BigOperators.Finset.Range
 import TauCeti.RingTheory.Binomial
 import TauCeti.RingTheory.Binomial.PascalSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Skew symmetry in formal vertex algebras
 
-For states `a` and `b` of a formal vertex algebra (`TauCeti.FormalVertexAxioms`) over a
-torsion-free module, the products `a₍ₙ₎ b` are determined by the products `b₍ₘ₎ a` in the
-opposite order: **skew symmetry** `Y(a,z) b = e^{zT} Y(b,-z) a`, which in modes reads
-`a₍ₙ₎ b = ∑_{s ≥ 0} (-1)^{n+s+1} T^{(s)} (b₍ₙ₊ₛ₎ a)` with divided powers `T^{(s)} = Tˢ / s!`.
-The sum is finite because `b₍ₖ₎ a = 0` for `k` large. Skew symmetry is one of the basic
-identities of vertex algebra theory; for instance it makes the zero product `a₍₀₎ b`
-skew-symmetric up to `T`-exact terms.
+For states $`a` and $`b` of a formal vertex algebra ({name}`TauCeti.FormalVertexAxioms`) over a
+torsion-free module, the products $`a_{(n)} b` are determined by the products $`b_{(m)} a` in the
+opposite order: *skew symmetry* $`Y(a,z) b = e^{zT} Y(b,-z) a`, which in modes reads
+$`a_{(n)} b = \sum_{s \ge 0} (-1)^{n+s+1} T^{(s)} (b_{(n+s)} a)` with divided powers
+$`T^{(s)} = T^s / s!`. The sum is finite because $`b_{(k)} a = 0` for $`k` large. Skew symmetry is
+one of the basic identities of vertex algebra theory; for instance it makes the zero product
+$`a_{(0)} b` skew-symmetric up to $`T`-exact terms.
 
-Without division, the divided power `T^{(s)} c` is represented by the creation coefficient
-`c₍₋ₛ₋₁₎|0⟩`, whose `s!`-fold multiple is `Tˢ c`
-(`TauCeti.FormalVertexAxioms.factorial_smul_ncoeff_field_apply_vacuum`). The identities are
-stated in this division-free form over a torsion-free module, as well as in the `Tˢ / s!` form over
-`ℚ` (`TauCeti.FormalVertexAxioms.ncoeff_field_apply_eq_sum_translation_pow`).
+Without division, the divided power $`T^{(s)} c` is represented by the creation coefficient
+$`c_{(-s-1)}|0\rangle`, whose $`s!`-fold multiple is $`T^s c`
+({name}`TauCeti.FormalVertexAxioms.factorial_smul_ncoeff_field_apply_vacuum`). The identities are
+stated in this division-free form over a torsion-free module, as well as in the $`T^s / s!` form
+over $`\mathbb{Q}`
+({forward}`TauCeti.FormalVertexAxioms.ncoeff_field_apply_eq_sum_translation_pow`).
 
 ## Main results
 
-* `TauCeti.FormalVertexAxioms.ncoeff_field_apply_ncoeff_field_apply_vacuum_eq_sum`: a mode moves
-  past a creation vector by `b₍q₎ (a₍ₚ₎|0⟩) = ∑_l (q choose l) (b₍q₋ₗ₎ a)₍ₚ₊ₗ₎|0⟩`, the
-  coefficient form of `Y(b,w) e^{zT} a = e^{zT} Y(b,w-z) a`.
-* `TauCeti.FormalVertexAxioms.ncoeff_field_apply_eq_sum_ncoeff_field_apply_vacuum`: finite-sum skew
-  symmetry `a₍ₙ₎ b = ∑_s (-1)^{n+s+1} (b₍ₙ₊ₛ₎ a)₍₋ₛ₋₁₎|0⟩`.
-* `TauCeti.FormalVertexAxioms.ncoeff_field_apply_eq_sum_translation_pow`: finite-sum `e^{zT}` form
-  over `ℚ`.
-* `TauCeti.FormalVertexAxioms.ncoeff_zero_field_apply_add_mem_range_translation`:
-  `a₍₀₎ b + b₍₀₎ a ∈ LinearMap.range A.translation`.
+* {forward}`TauCeti.FormalVertexAxioms.ncoeff_field_apply_ncoeff_field_apply_vacuum_eq_sum`: a mode
+  moves past a creation vector by
+  $`b_{(q)} (a_{(p)}|0\rangle) = \sum_l \binom{q}{l} (b_{(q-l)} a)_{(p+l)}|0\rangle`, the
+  coefficient form of $`Y(b,w) e^{zT} a = e^{zT} Y(b,w-z) a`.
+* {forward}`TauCeti.FormalVertexAxioms.ncoeff_field_apply_eq_sum_ncoeff_field_apply_vacuum`:
+  finite-sum skew symmetry $`a_{(n)} b = \sum_s (-1)^{n+s+1} (b_{(n+s)} a)_{(-s-1)}|0\rangle`.
+* {forward}`TauCeti.FormalVertexAxioms.ncoeff_field_apply_eq_sum_translation_pow`: finite-sum
+  $`e^{zT}` form over $`\mathbb{Q}`.
+* {forward}`TauCeti.FormalVertexAxioms.ncoeff_zero_field_apply_add_mem_range_translation`:
+  $`a_{(0)} b + b_{(0)} a` lies in {name}`LinearMap.range` of
+  {name}`TauCeti.FormalVertexAxioms.translation`.
 
 ## Implementation notes
 
-The proof is the coefficient form of the standard argument. Locality of order `N` applied to
-the vacuum gives `a₍ₙ₎ b` as the `w⁰`-coefficient of `(z-w)ᴺ Y(b,w) Y(a,z)|0⟩`
-(`TauCeti.FormalVertexAxioms.ncoeff_add_apply_eq_sum`). Moving `Y(b,w)` past the creation series
-`Y(a,z)|0⟩ = e^{zT} a` rewrites this as the `w⁰`-coefficient of
-`(-1)ᴺ e^{zT} (w-z)ᴺ Y(b,w-z) a`, and once `N` exceeds the order at which `b₍ₖ₎ a` vanishes,
-that coefficient is `zᴺ e^{zT} Y(b,-z) a`. Binomial coefficients `q choose l` with integer `q`
-are Mathlib's `Ring.choose`, and signs `(-1)^{n+s+1}` with integer exponents are
-`Int.negOnePow`.
+The proof is the coefficient form of the standard argument. Locality of order $`N` applied to the
+vacuum gives $`a_{(n)} b` as the $`w^0`-coefficient of $`(z-w)^N Y(b,w) Y(a,z)|0\rangle`
+({name}`TauCeti.FormalVertexAxioms.ncoeff_add_apply_eq_sum`). Moving $`Y(b,w)` past the creation
+series $`Y(a,z)|0\rangle = e^{zT} a` rewrites this as the $`w^0`-coefficient of
+$`(-1)^N e^{zT} (w-z)^N Y(b,w-z) a`, and once $`N` exceeds the order at which $`b_{(k)} a` vanishes,
+that coefficient is $`z^N e^{zT} Y(b,-z) a`. Binomial coefficients $`\binom{q}{l}` with integer $`q`
+are Mathlib's {name}`Ring.choose`, and signs $`(-1)^{n+s+1}` with integer exponents are
+{name}`Int.negOnePow`.
 
 ## References
 
 * V. Kac, *Introduction to vertex algebras, Poisson vertex algebras, and integrable Hamiltonian
-  PDE*, in *Perspectives in Lie theory*, Springer INdAM Ser. 19 (2017), equation (3.24).
-* E. Frenkel, D. Ben-Zvi, *Vertex Algebras and Algebraic Curves*, 2nd ed., §3.1 and §3.2.
+  PDE*, in _Perspectives in Lie theory_, Springer INdAM Ser. 19 (2017), equation (3.24).
+* E. Frenkel, D. Ben-Zvi, _Vertex Algebras and Algebraic Curves_, 2nd ed., §3.1 and §3.2.
 -/
 
 public section
@@ -66,8 +72,8 @@ namespace TauCeti.FormalVertexAxioms
 
 variable {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V] (A : FormalVertexAxioms R V)
 
-/-- `ncoeff_field_apply_ncoeff_field_apply_vacuum_eq_sum` for the creation vectors
-`a₍₋ₖ₋₁₎|0⟩ = T^{(k)} a`. -/
+/-- {forward}`ncoeff_field_apply_ncoeff_field_apply_vacuum_eq_sum` for the creation vectors
+$`a_{(-k-1)}|0\rangle = T^{(k)} a`. -/
 private theorem ncoeff_field_apply_ncoeff_field_apply_vacuum_neg_eq_sum [HasUniqueDiv V]
     (a b : V) (k : ℕ) (q : ℤ) {K : ℕ} (hK : k + 1 ≤ K) :
     ((A.field b)[[q]]) (((A.field a)[[-k - 1]]) A.vacuum) =
@@ -121,10 +127,10 @@ private theorem ncoeff_field_apply_ncoeff_field_apply_vacuum_neg_eq_sum [HasUniq
     module
 
 /-- A mode moves past a creation vector:
-`b₍q₎ (a₍ₚ₎|0⟩) = ∑_{l < K} (q choose l) (b₍q₋ₗ₎ a)₍ₚ₊ₗ₎|0⟩` for every `K ≥ -p`; the terms with
-`l ≥ -p` vanish. Since `a₍₋ₖ₋₁₎|0⟩ = T^{(k)} a`, this is
-`b₍q₎ T^{(k)} a = ∑_l (q choose l) T^{(k-l)} (b₍q₋ₗ₎ a)`, the coefficient form of
-`Y(b,w) e^{zT} a = e^{zT} Y(b,w-z) a`. -/
+$`b_{(q)} (a_{(p)}|0\rangle) = \sum_{l < K} \binom{q}{l} (b_{(q-l)} a)_{(p+l)}|0\rangle` for every
+$`K \ge -p`; the terms with $`l \ge -p` vanish. Since $`a_{(-k-1)}|0\rangle = T^{(k)} a`, this is
+$`b_{(q)} T^{(k)} a = \sum_l \binom{q}{l} T^{(k-l)} (b_{(q-l)} a)`, the coefficient form of
+$`Y(b,w) e^{zT} a = e^{zT} Y(b,w-z) a`. -/
 theorem ncoeff_field_apply_ncoeff_field_apply_vacuum_eq_sum [HasUniqueDiv V]
     (a b : V) (q p : ℤ) {K : ℕ} (hK : -p ≤ K) :
     ((A.field b)[[q]]) (((A.field a)[[p]]) A.vacuum) =
@@ -137,8 +143,8 @@ theorem ncoeff_field_apply_ncoeff_field_apply_vacuum_eq_sum [HasUniqueDiv V]
     exact (sum_eq_zero fun l _ ↦ by
       rw [A.ncoeff_field_apply_vacuum_of_nonneg _ _ (by omega), smul_zero]).symm
 
-/-- The coefficient of `z^{-p-1} w^{-q-1}` in `(z-w)ᴺ Y(b,w) Y(a,z)|0⟩` equals the
-corresponding coefficient of `(-1)ᴺ e^{zT} (w-z)ᴺ Y(b,w-z) a`. -/
+/-- The coefficient of $`z^{-p-1} w^{-q-1}` in $`(z-w)^N Y(b,w) Y(a,z)|0\rangle` equals the
+corresponding coefficient of $`(-1)^N e^{zT} (w-z)^N Y(b,w-z) a`. -/
 private theorem sum_antidiagonal_ncoeff_field_apply_ncoeff_field_apply_vacuum [HasUniqueDiv V]
     (a b : V) (N : ℕ) (q p : ℤ) {K : ℕ} (hK : -p ≤ K) :
     ∑ ij ∈ antidiagonal N, N.choose ij.1 • (-1 : ℤ) ^ ij.2 •
@@ -192,9 +198,10 @@ private theorem sum_antidiagonal_ncoeff_field_apply_ncoeff_field_apply_vacuum [H
     rw [hkey, pow_succ]
     module
 
-/-- **Skew symmetry** `Y(a,z) b = e^{zT} Y(b,-z) a`, in modes and without division:
-`a₍ₙ₎ b = ∑_{s < M} (-1)^{n+s+1} (b₍ₙ₊ₛ₎ a)₍₋ₛ₋₁₎|0⟩` whenever `b₍ₖ₎ a = 0` for all `k ≥ n + M`.
-Here `(b₍ₙ₊ₛ₎ a)₍₋ₛ₋₁₎|0⟩` is the divided power `T^{(s)} (b₍ₙ₊ₛ₎ a)`. -/
+/-- *Skew symmetry* $`Y(a,z) b = e^{zT} Y(b,-z) a`, in modes and without division:
+$`a_{(n)} b = \sum_{s < M} (-1)^{n+s+1} (b_{(n+s)} a)_{(-s-1)}|0\rangle` whenever $`b_{(k)} a = 0`
+for all $`k \ge n + M`. Here $`(b_{(n+s)} a)_{(-s-1)}|0\rangle` is the divided power
+$`T^{(s)} (b_{(n+s)} a)`. -/
 theorem ncoeff_field_apply_eq_sum_ncoeff_field_apply_vacuum [HasUniqueDiv V] (a b : V) (n : ℤ)
     (M : ℕ) (hM : ∀ k : ℤ, n + M ≤ k → ((A.field b)[[k]]) a = 0) :
     ((A.field a)[[n]]) b = ∑ s ∈ range M, (n + s + 1).negOnePow •
@@ -222,8 +229,9 @@ theorem ncoeff_field_apply_eq_sum_ncoeff_field_apply_vacuum [HasUniqueDiv V] (a 
     rw [show -1 + (N : ℤ) - ↑(K - 1 - s) = n + s by omega,
       show n - (N : ℤ) + ↑(K - 1 - s) = -s - 1 by omega, smul_smul, hsign, Units.smul_def]
 
-/-- **Skew symmetry (`e^{zT}` form).** Over a `ℚ`-module, for any cutoff `K : ℕ` above which
-`b₍ₙ₊ⱼ₎ a = 0`, `a₍ₙ₎ b = ∑_{j < K} (-1)^{n + j + 1} (j!)⁻¹ • Tʲ (b₍ₙ₊ⱼ₎ a)`. -/
+/-- *Skew symmetry ($`e^{zT}` form).* Over a $`\mathbb{Q}`-module, for any cutoff $`K : \mathbb{N}`
+above which $`b_{(n+j)} a = 0`,
+$`a_{(n)} b = \sum_{j < K} (-1)^{n + j + 1} (j!)^{-1} \cdot T^j (b_{(n+j)} a)`. -/
 theorem ncoeff_field_apply_eq_sum_translation_pow [Module ℚ V] (a b : V) (n : ℤ) {K : ℕ}
     (hba : ∀ j : ℕ, K ≤ j → ((A.field b)[[n + j]]) a = 0) :
     ((A.field a)[[n]]) b =
@@ -237,10 +245,12 @@ theorem ncoeff_field_apply_eq_sum_translation_pow [Module ℚ V] (a b : V) (n : 
   refine sum_congr rfl fun j _ ↦ ?_
   rw [A.ncoeff_field_apply_vacuum_neg]
 
-/-- Over a `ℚ`-module, the `0`-th product is skew-symmetric modulo `T(V)`:
-`a₍₀₎ b + b₍₀₎ a ∈ LinearMap.range A.translation`. Together with `ncoeff_zero_field_ncoeff_apply`,
-`ncoeff_field_translation`, and `translation_ncoeff_apply`, this supplies the identities needed for
-the induced Lie bracket on `V / T(V)`. -/
+/-- Over a $`\mathbb{Q}`-module, the $`0`-th product is skew-symmetric modulo $`T(V)`:
+$`a_{(0)} b + b_{(0)} a` lies in {name}`LinearMap.range` of
+{name}`TauCeti.FormalVertexAxioms.translation`. Together with
+{name (scope := "TauCeti.Algebra.Vertex.Borcherds.Basic")}`TauCeti.FormalVertexAxioms.ncoeff_zero_field_ncoeff_apply`,
+{name}`ncoeff_field_translation`, and {name}`translation_ncoeff_apply`, this supplies the identities
+needed for the induced Lie bracket on $`V / T(V)`. -/
 theorem ncoeff_zero_field_apply_add_mem_range_translation [Module ℚ V] (a b : V) :
     ((A.field a)[[0]]) b + ((A.field b)[[0]]) a ∈ LinearMap.range A.translation := by
   obtain ⟨P, hP⟩ := (A.field b).exists_forall_ncoeff_apply_eq_zero a

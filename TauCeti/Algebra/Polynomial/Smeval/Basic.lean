@@ -23,7 +23,7 @@ opposite ring -- back to the ring itself, in the situation where only powers of 
 occur and multiplication is therefore never actually reversed. The antipode of a universal
 enveloping algebra applied to a generalized binomial coefficient is such a situation, since
 {name (scope := "Mathlib.RingTheory.Binomial")}`Ring.choose` is a rational multiple of the value of
-`descPochhammer` at one element.
+{name (scope := "Mathlib.RingTheory.Polynomial.Pochhammer")}`descPochhammer` at one element.
 
 ## Main results
 

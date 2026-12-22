@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Vertex.Module.Basic
 public import TauCeti.RingTheory.Binomial
 import TauCeti.Algebra.BigOperators.Finprod
 
+set_option doc.verso true
+
 /-!
 # Mode identities of weak modules
 
@@ -16,11 +18,15 @@ The full module Jacobi identity gives the commutator and iterate formulas. The i
 formula identifies the action of a state product with the corresponding field product;
 its vacuum specialization proves translation covariance without an extra module axiom.
 
-The proofs adapt `VOA/Modules/Translation.lean`,
-`VOA/Modules/ZhuRecursionProof.lean` (the commutator formula), and
-`VOA/Modules/ZeroModeMult.lean` in Fedor K. Popov and Leonardo Rastelli's Lean_VOA project,
-revision faedf8eb9e3fe275d3ac09e645aac694e496e965. The coefficient convention is
-`a[[n]] = a₍ₙ₎`, the coefficient of `z^(-n-1)`.
+The proofs adapt [VOA/Modules/Translation.lean][Translation],
+[VOA/Modules/ZhuRecursionProof.lean][ZhuRecursionProof] (the commutator formula), and
+[VOA/Modules/ZeroModeMult.lean][ZeroModeMult] in Fedor K. Popov and Leonardo Rastelli's
+Lean\_VOA project, revision faedf8eb9e3fe275d3ac09e645aac694e496e965. The coefficient
+convention is $`a[[n]] = a_{(n)}`, the coefficient of $`z^{-n-1}`.
+
+[Translation]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Modules/Translation.lean
+[ZhuRecursionProof]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Modules/ZhuRecursionProof.lean
+[ZeroModeMult]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Modules/ZeroModeMult.lean
 -/
 
 public section
@@ -99,7 +105,7 @@ theorem field_translation (B : A.WeakModule M) (a : V) :
   rw [A.translation_apply, field_ncoeff_apply, B.field_vacuum,
     VertexOperator.nthProduct_neg_two_idField]
 
-/-- Translated-state modes satisfy `(T a)_(n) = -n • a_(n-1)` on the module. -/
+/-- Translated-state modes satisfy $`(T a)_n = -n \cdot a_{n-1}` on the module. -/
 theorem ncoeff_field_translation (B : A.WeakModule M) (a : V) (n : ℤ) :
     (B.field (A.translation a))[[n]] = (-n) • (B.field a)[[n - 1]] := by
   rw [field_translation, VertexOperator.ncoeff_derivative]

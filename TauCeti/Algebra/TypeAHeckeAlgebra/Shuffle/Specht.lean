@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Shuffle.GroupAlgebra
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Seminormal.Specht
 
+set_option doc.verso true
+
 /-!
 # The Specht induction model of a seminormal shuffle at parameter one
 
@@ -23,9 +25,9 @@ ordinary Specht labels, so symmetric-group induction rules can compute its multi
 
 ## References
 
-* R. Dipper and G. James, *Representations of Hecke algebras of general linear groups*,
+* R. Dipper and G. James, _Representations of Hecke algebras of general linear groups_,
   Proc. London Math. Soc. (3) 52 (1986), 20–52.
-* G. D. James, *The Representation Theory of the Symmetric Groups*, Lecture Notes in Mathematics
+* G. D. James, _The Representation Theory of the Symmetric Groups_, Lecture Notes in Mathematics
   682, Springer (1978), Chapter 4.
 -/
 
@@ -38,8 +40,8 @@ open _root_.Representation TensorProduct
 variable (K : Type*) [Field K] (k : ℕ) {l : ℕ} (ν : l.Partition)
   (hn : ∀ d : ℕ, 0 < d → d ≤ l → additiveContent (((1 : Kˣ) : K) ^ 2) d ≠ 0)
 
-/-- At parameter one the shuffle of the seminormal block of `ν` is parabolic induction of
-`triv_k ⊠ S^ν`, with the ordinary Specht module over the same field. -/
+/-- At parameter one the shuffle of the seminormal block of {lean}`ν` is parabolic induction of
+$`\operatorname{triv}_k \boxtimes S^{\nu}`, with the ordinary Specht module over the same field. -/
 noncomputable def seminormalShuffleSpechtIndEquiv :
     (groupRepresentationEquiv (permCoxeterSystem (k + l)) inv_one.symm
       (shuffleRep k (seminormalBlockRep hn ν))).Equiv

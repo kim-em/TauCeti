@@ -13,25 +13,27 @@ public import TauCeti.Combinatorics.Young.StandardTableau.Order
 import Mathlib.Algebra.BigOperators.Group.List.Lemmas
 import Mathlib.Algebra.BigOperators.Pi
 
+set_option doc.verso true
+
 /-!
 # Continuous tableau projectors on the regular Hecke carrier
 
 For each standard tableau path, interpolate the additive Jucys–Murphy matrices against the
 other addable cells of its preceding diagrams. The resulting matrices on the fixed
-permutation carrier are continuous for every positive real parameter, including `Q = 1`.
+permutation carrier are continuous for every positive real parameter, including $`Q = 1`.
 They are the left regular matrices of the seminormal path idempotents, and form a complete
 family of symmetric orthogonal projections. Their sums over an endpoint shape give continuous
 central Young projections.
 
 Only contents of competing addable cells of the same preceding diagram occur in a denominator.
-In particular the construction uses neither division by `Q - 1` nor separation of equal
+In particular the construction uses neither division by $`Q - 1` nor separation of equal
 contents belonging to unrelated branches.
 
 ## References
 
-* A. Mathas, *Seminormal forms and Gram determinants for cellular algebras*,
+* A. Mathas, _Seminormal forms and Gram determinants for cellular algebras_,
   J. Reine Angew. Math. 619 (2008), 141–173, Section 3.
-* H. Wenzl, *Hecke algebras of type A and subfactors*, Invent. Math. 92 (1988),
+* H. Wenzl, _Hecke algebras of type A and subfactors_, Invent. Math. 92 (1988),
   349–383, Section 2.
 -/
 
@@ -301,7 +303,7 @@ theorem commute_regularPathProjector_heckeRightMatrix (Q : ℝ)
   exact ((CoxeterSystem.commute_additiveJucysMurphyMatrix_heckeRightMatrix _ _ p.1 j).sub_left
     ((Commute.one_left _).smul_left _)).smul_left _
 
-/-- The sum of the path projections ending at `μ`, on the fixed permutation carrier. -/
+/-- The sum of the path projections ending at {lean}`μ`, on the fixed permutation carrier. -/
 noncomputable def regularYoungProjector (Q : ℝ) (μ : (n + 1).Partition) :
     Matrix (Equiv.Perm (Fin (n + 1))) (Equiv.Perm (Fin (n + 1))) ℝ :=
   ∑ t, regularPathProjector Q ⟨μ, t⟩
@@ -319,7 +321,7 @@ theorem commute_regularYoungProjector_heckeRightMatrix (Q : ℝ) (μ : (n + 1).P
   rw [regularYoungProjector_def]
   exact Commute.sum_left _ _ _ fun t _ => commute_regularPathProjector_heckeRightMatrix Q ⟨μ, t⟩ j
 
-/-- The Young projections vary continuously through `Q = 1`. -/
+/-- The Young projections vary continuously through $`Q = 1`. -/
 @[fun_prop]
 theorem continuousOn_regularYoungProjector (μ : (n + 1).Partition) :
     ContinuousOn (fun Q : ℝ => regularYoungProjector Q μ) (Set.Ioi 0) :=
@@ -375,10 +377,10 @@ theorem commute_regularYoungProjector_heckeLeftMatrix {Q : ℝ} (hQ : 0 < Q)
   rw [Real.sq_sqrtUnit hQ, Real.val_sqrtUnit] at h
   exact h
 
-/-- **The Young projectors at `Q = 1`.** The first column of the regular Young projector of `μ`
-holds the PBW coefficients of the central idempotent of `μ` in the group algebra of the symmetric
-group: the entry at `w` is `(f^μ / (n + 1)!) χ^μ(w⁻¹)`, where `χ^μ` is the seminormal character
-of shape `μ` at `q = 1`. -/
+/-- *The Young projectors at $`Q = 1`.* The first column of the regular Young projector of {lean}`μ`
+holds the PBW coefficients of the central idempotent of {lean}`μ` in the group algebra of the
+symmetric group: the entry at {lean}`w` is $`(f^{\mu} / (n + 1)!) \chi^{\mu}(w^{-1})`, where
+$`\chi^{\mu}` is the seminormal character of shape {lean}`μ` at $`q = 1`. -/
 theorem regularYoungProjector_one_apply_one (μ : (n + 1).Partition)
     (w : Equiv.Perm (Fin (n + 1))) :
     regularYoungProjector 1 μ w 1 =

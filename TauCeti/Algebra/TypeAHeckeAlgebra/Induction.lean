@@ -8,28 +8,31 @@ module
 public import TauCeti.Algebra.TypeAHeckeAlgebra.CosetBasis
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Basis
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Actions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One-strand induction in right coset coordinates
 
-For a module `M` over the stage `Hₙ`, the balanced tensor product `Hₙ₊₁ ⊗[Hₙ] M`
-identifies with `Fin (n + 1) → M`. The coordinate indexed by `m` corresponds to
-`(T_m ⋯ T_(n-1)) ⊗ v`. Transporting left multiplication gives `stageInductionRep`.
-The four generator formulas compute this action on elementary coordinate vectors:
-the adjacent cosets mix through the Hecke quadratic relation, while all other cosets
-carry a generator action on `M`.
+For a module $`M` over the stage $`H_n`, the balanced tensor product $`H_{n+1} \otimes_{H_n} M`
+identifies with {forward_lean}`Fin (n + 1) → M`. The coordinate indexed by $`m` corresponds to
+$`(T_m \cdots T_{n-1}) \otimes v`. Transporting left multiplication gives
+{forward (full := TauCeti.InfiniteTypeAHeckeAlgebra.stageInductionRep)}`stageInductionRep`. The four
+generator formulas compute this action on elementary coordinate vectors: the adjacent cosets mix
+through the Hecke quadratic relation, while all other cosets carry a generator action on $`M`.
 
 These are integral induction matrices, valid over any commutative coefficient ring with unit
-parameter `q` and arbitrary inducing modules, including at roots of unity. They allow maps out
+parameter $`q` and arbitrary inducing modules, including at roots of unity. They allow maps out
 of an induced module to be computed on the right coset vectors without choosing a semisimple
 decomposition. The stages are the images of the finite Hecke algebras under their canonical
 embeddings.
 
 ## References
 
-* V. F. R. Jones, *Hecke algebra representations of braid groups and link polynomials*,
+* V. F. R. Jones, _Hecke algebra representations of braid groups and link polynomials_,
   Ann. of Math. 126 (1987), 335–388, Section 4.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Chapter 3.
 -/
 
@@ -48,21 +51,23 @@ attribute [local instance 100] BalancedTensorProduct.leftModule
 variable (M : Type*) [AddCommGroup M] [Module R M] [Module (stage R q n) M]
   [IsScalarTower R (stage R q n) M]
 
-/-- Tensor induction from `Hₙ` to `Hₙ₊₁`, in the ascending right coset coordinates. -/
+/-- Tensor induction from $`H_n` to $`H_{n+1}`, in the ascending right coset coordinates. -/
 def stageInductionEquiv :
     BalancedTensorProduct R (stage R q n) (stage R q (n + 1)) M ≃ₗ[R]
       (Fin (n + 1) → M) :=
   (cosetRightBasis n).balancedTensorProductEquiv ≪≫ₗ
     Finsupp.linearEquivFunOnFinite R M (Fin (n + 1))
 
-/-- The coordinate of `x ⊗ v` is the corresponding right coset coefficient of `x` acting on `v`. -/
+/-- The coordinate of $`x \otimes v` is the corresponding right coset coefficient of {lean}`x`
+acting on {lean}`v`. -/
 @[simp]
 theorem stageInductionEquiv_tmul_apply (x : stage R q (n + 1)) (v : M) (m : Fin (n + 1)) :
     stageInductionEquiv M (BalancedTensorProduct.tmul R (stage R q n) x v) m =
       (cosetEquivRight R q n).symm x m • v := by
   simp [stageInductionEquiv]
 
-/-- A tensor with a right coset representative has coordinate `v` at `m` and zero elsewhere. -/
+/-- A tensor with a right coset representative has coordinate {lean}`v` at {lean}`m` and zero
+elsewhere. -/
 @[simp]
 theorem stageInductionEquiv_basis_tmul (m : Fin (n + 1)) (v : M) :
     stageInductionEquiv M
@@ -124,7 +129,7 @@ theorem stageInductionEquiv_basis_mul_tmul (m : Fin (n + 1)) (b : stage R q n) (
     (BalancedTensorProduct.balance R (stage R q n) b (cosetRightBasis n m) v)
   simpa only [rightStageModule_smul, unop_op, stageInductionEquiv_basis_tmul] using h
 
-/-- For `m > i + 1`, `Tᵢ` acts on the same coordinate through `Tᵢ` on `M`. -/
+/-- For $`m > i + 1`, $`T_i` acts on the same coordinate through $`T_i` on {lean}`M`. -/
 @[simp]
 theorem stageInductionRep_T_single_of_add_one_lt (i : Fin n) (m : Fin (n + 1))
     (h : i.val + 1 < m.val) (v : M) :
@@ -133,14 +138,15 @@ theorem stageInductionRep_T_single_of_add_one_lt (i : Fin n) (m : Fin (n + 1))
   rw [stageInductionRep_single, T_mul_cosetRightBasis_of_add_one_lt i m h,
     stageInductionEquiv_basis_mul_tmul]
 
-/-- `Tᵢ` sends the `(i + 1)`-st coset vector to the `i`-th coset vector. -/
+/-- $`T_i` sends the $`(i + 1)`-st coset vector to the {lean}`i`-th coset vector. -/
 @[simp]
 theorem stageInductionRep_T_single_succ (i : Fin n) (v : M) :
     stageInductionRep M ⟨T q i, T_mem_stage (by omega)⟩ (Pi.single i.succ v) =
       Pi.single i.castSucc v := by
   rw [stageInductionRep_single, T_mul_cosetRightBasis_succ, stageInductionEquiv_basis_tmul]
 
-/-- The quadratic relation gives the diagonal coefficient `q - q⁻¹` and the next coset vector. -/
+/-- The quadratic relation gives the diagonal coefficient $`q - q^{-1}` and the next coset vector.
+-/
 @[simp]
 theorem stageInductionRep_T_single_self (i : Fin n) (v : M) :
     stageInductionRep M ⟨T q i, T_mem_stage (by omega)⟩ (Pi.single i.castSucc v) =
@@ -149,7 +155,7 @@ theorem stageInductionRep_T_single_self (i : Fin n) (v : M) :
     BalancedTensorProduct.smul_tmul, map_add, map_smul,
     stageInductionEquiv_basis_tmul, stageInductionEquiv_basis_tmul]
 
-/-- For `m < i`, `Tᵢ` acts in place through `T_(i-1)` on `M`. -/
+/-- For $`m < i`, $`T_i` acts in place through $`T_{i-1}` on {lean}`M`. -/
 @[simp]
 theorem stageInductionRep_T_single_of_lt (i : Fin n) (m : Fin (n + 1))
     (h : m.val < i.val) (v : M) :

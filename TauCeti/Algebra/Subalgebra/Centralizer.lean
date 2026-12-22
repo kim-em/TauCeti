@@ -8,12 +8,14 @@ module
 public import Mathlib.Algebra.Algebra.Subalgebra.Tower
 public import Mathlib.LinearAlgebra.Dimension.Free
 
+set_option doc.verso true
+
 /-!
 # A centralizer as an algebra over a commutative subalgebra
 
-If `S` is a commutative subalgebra of `A`, its centralizer `C` is naturally an
-`S`-algebra. Subalgebras of `C` over `S` correspond to subalgebras of `A` over the
-original base containing `S` and contained in `C`. The correspondence preserves
+If $`S` is a commutative subalgebra of $`A`, its centralizer $`C` is naturally an
+$`S`-algebra. Subalgebras of $`C` over $`S` correspond to subalgebras of $`A` over the
+original base containing $`S` and contained in $`C`. The correspondence preserves
 the underlying elements and records the degree multiplication in a field tower.
 
 This permits enlargement of subfields inside a division algebra: an extension constructed
@@ -22,7 +24,7 @@ the original subfield.
 
 ## References
 
-* R. S. Pierce, *Associative Algebras*, Springer GTM 88 (1982), Chapter 13.
+* R. S. Pierce, _Associative Algebras_, Springer GTM 88 (1982), Chapter 13.
 -/
 
 public section
@@ -82,7 +84,7 @@ theorem centralizerSubalgebraOrderIso_apply
       (T.restrictScalars R).map (centralizer R (S : Set A)).val := (rfl)
 
 /-- An element of the centralizer belongs to the transported subalgebra exactly
-when it belongs to the original subalgebra over `S`. -/
+when it belongs to the original subalgebra over {lean}`S`. -/
 @[simp]
 theorem mem_centralizerSubalgebraOrderIso
     (T : Subalgebra S (centralizer R (S : Set A)))
@@ -97,7 +99,7 @@ theorem mem_centralizerSubalgebraOrderIso_symm
     (c : centralizer R (S : Set A)) :
     c ∈ S.centralizerSubalgebraOrderIso.symm T ↔ (c : A) ∈ T.val := (Iff.rfl)
 
-/-- The scalar subalgebra corresponds to the bottom subalgebra of the centralizer over `S`. -/
+/-- The scalar subalgebra corresponds to the bottom subalgebra of the centralizer over {lean}`S`. -/
 @[simp]
 theorem centralizerSubalgebraOrderIso_bot :
     (S.centralizerSubalgebraOrderIso ⊥).val = S := by
@@ -107,7 +109,7 @@ theorem centralizerSubalgebraOrderIso_bot :
   obtain ⟨s, rfl⟩ := Algebra.mem_bot.mp ((mem_restrictScalars R).mp hc)
   simp
 
-/-- The whole centralizer corresponds to the top subalgebra over `S`. -/
+/-- The whole centralizer corresponds to the top subalgebra over {lean}`S`. -/
 @[simp]
 theorem centralizerSubalgebraOrderIso_top :
     (S.centralizerSubalgebraOrderIso ⊤).val = centralizer R (S : Set A) := by

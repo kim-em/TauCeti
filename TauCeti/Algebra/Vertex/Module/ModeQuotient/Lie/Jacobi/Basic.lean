@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Vertex.Module.ModeQuotient.Lie.Jacobi.Generator
 
+set_option doc.verso true
+
 /-!
 # The Leibniz identity of the quotient bracket
 

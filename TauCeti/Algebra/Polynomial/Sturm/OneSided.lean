@@ -15,14 +15,15 @@ set_option doc.verso true
 
 /-! # Sturm–Tarski with one-sided endpoints
 
-`TauCeti.Sturm.signVariationsRight cs a` and `TauCeti.Sturm.signVariationsLeft cs a` count the sign
-variations of a polynomial list immediately to the right and to the left of $`a`. They are computed
-algebraically from the one-sided signs {name}`Polynomial.derivSignRight` and
-{name}`Polynomial.derivSignLeft`, and are realized by evaluation at every point of a small enough
-interval on the corresponding side of $`a`. They satisfy the append, negation and zero-deletion laws
-of {name}`List.signVariations`, and multiplying every entry by a common nonzero polynomial does not
-change them, even at a root of that polynomial. So a common factor of the two inputs of
-{name}`Polynomial.sturmSeq` does not change its one-sided variations anywhere.
+{forward}`TauCeti.Sturm.signVariationsRight` of $`cs` at $`a` and
+{forward}`TauCeti.Sturm.signVariationsLeft` of $`cs` at $`a` count the sign variations of a
+polynomial list immediately to the right and to the left of $`a`. They are computed algebraically
+from the one-sided signs {name}`Polynomial.derivSignRight` and {name}`Polynomial.derivSignLeft`, and
+are realized by evaluation at every point of a small enough interval on the corresponding side of
+$`a`. They satisfy the append, negation and zero-deletion laws of {name}`List.signVariations`, and
+multiplying every entry by a common nonzero polynomial does not change them, even at a root of that
+polynomial. So a common factor of the two inputs of {name}`Polynomial.sturmSeq` does not change its
+one-sided variations anywhere.
 
 With these, Sturm–Tarski holds on every bounded interval, with no condition on the endpoints. Write
 $`V(a^+)` and $`V(b^-)` for the right-hand variations at $`a` and the left-hand variations at $`b`

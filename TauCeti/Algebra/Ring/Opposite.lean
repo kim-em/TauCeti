@@ -9,18 +9,21 @@ public import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
 public import Mathlib.Algebra.Ring.Equiv
 public import Mathlib.Algebra.Ring.CompTypeclasses
 public import Mathlib.Algebra.Ring.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Opposite rings and ring homomorphisms
 
-The canonical equivalence `RingEquiv.opOp A` identifies a semiring with its double opposite.
-The inverse-pair instances here allow semilinear maps along this equivalence to invert and compose.
-The lemma `RingHom.op_comp_op_eq_op_comp_op` carries a commuting square of ring homomorphisms to
-the square of their opposites.
-The lemma `RingHom.surjective_op_iff` transfers surjectivity between a ring homomorphism and its
-opposite. The lemma `TauCeti.op_mul_op_eq_add_neg_op` transports a commutator relation to the
-opposite ring. The inverse of a ring anti-equivalence can also be written as an
-opposite-valued map using `RingEquiv.opSymm`.
+The canonical equivalence {name}`RingEquiv.opOp` for a semiring $`A` identifies a semiring with its
+double opposite. The inverse-pair instances here allow semilinear maps along this equivalence to
+invert and compose. The lemma {forward}`RingHom.op_comp_op_eq_op_comp_op` carries a commuting square
+of ring homomorphisms to the square of their opposites. The lemma
+{forward}`RingHom.surjective_op_iff` transfers surjectivity between a ring homomorphism and its
+opposite. The lemma {forward}`TauCeti.op_mul_op_eq_add_neg_op` transports a commutator relation to
+the opposite ring. The inverse of a ring anti-equivalence can also be written as an opposite-valued
+map using {forward}`RingEquiv.opSymm`.
 -/
 
 public section
@@ -51,8 +54,8 @@ end TauCeti
 
 namespace RingHom
 
-/-- A commuting square `h ∘ f = f' ∘ g` of ring homomorphisms gives the commuting square of their
-opposites. -/
+/-- A commuting square $`h \circ f = f' \circ g` of ring homomorphisms gives the commuting square of
+their opposites. -/
 theorem op_comp_op_eq_op_comp_op {R S R' S' : Type*} [NonAssocSemiring R] [NonAssocSemiring S]
     [NonAssocSemiring R'] [NonAssocSemiring S'] {f : R →+* S} {g : R →+* R'} {h : S →+* S'}
     {f' : R' →+* S'} (hsq : h.comp f = f'.comp g) :
@@ -102,7 +105,7 @@ theorem opSymm_symm_apply (e : A ≃+* Bᵐᵒᵖ) (x : Aᵐᵒᵖ) :
   (rfl)
 
 open scoped nonZeroDivisors in
-/-- A ring anti-equivalence followed by `unop` preserves non-zero-divisor membership. -/
+/-- A ring anti-equivalence followed by {name}`unop` preserves non-zero-divisor membership. -/
 theorem unop_mem_nonZeroDivisors_iff {R : Type*} [Semiring R]
     (e : R ≃+* Rᵐᵒᵖ) (r : R) : unop (e r) ∈ R⁰ ↔ r ∈ R⁰ := by
   have hop : unop (e r) ∈ R⁰ ↔ e r ∈ (Rᵐᵒᵖ)⁰ := by

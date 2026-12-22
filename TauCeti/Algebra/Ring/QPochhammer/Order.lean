@@ -13,25 +13,27 @@ import Mathlib.Tactic.Linarith
 import TauCeti.Algebra.Order.BigOperators.Ring.Finset
 import TauCeti.Algebra.Order.BigOperators.Ring.Multiset
 
+set_option doc.verso true
+
 /-!
 # Order bounds for q-Pochhammer products
 
-For `0 ≤ x ≤ 1` and `0 ≤ q ≤ 1` in a partially ordered commutative ring, every factor
-`1 - x q ^ i` of the finite q-Pochhammer product `(x; q)_n = ∏_{i < n} (1 - x q ^ i)` lies in
-`[1 - x, 1]`. Hence `(1 - x) ^ n ≤ (x; q)_n ≤ 1`, and `0 < (x; q)_n` in a strictly ordered ring
-when `x < 1`. In a linearly ordered commutative ring, the Weierstrass product inequality gives
-`1 - (x; q)_n ≤ ∑_{i < n} x q ^ i`; in a linearly ordered field with `0 ≤ x ≤ 1` and `0 ≤ q < 1`
-the geometric series turns this into the lower bound `1 - x / (1 - q) ≤ (x; q)_n`, uniform in
-`n`. Nonnegativity holds for every `x ≤ 1` in a partially ordered commutative ring, positivity
-holds for every `x < 1` in a partially strictly ordered commutative ring, and the Weierstrass
-inequality holds for every `x ≤ 1` in a linearly ordered commutative ring; only the upper bound
-`(x; q)_n ≤ 1` and the two lower bounds `(1 - x) ^ n ≤ (x; q)_n` and
-`1 - x / (1 - q) ≤ (x; q)_n` need `0 ≤ x`.
+For $`0 \le x \le 1` and $`0 \le q \le 1` in a partially ordered commutative ring, every factor
+$`1 - x q^i` of the finite q-Pochhammer product $`(x; q)_n = \prod_{i < n} (1 - x q^i)` lies in
+$`[1 - x, 1]`. Hence $`(1 - x)^n \le (x; q)_n \le 1`, and $`0 < (x; q)_n` in a strictly ordered ring
+when $`x < 1`. In a linearly ordered commutative ring, the Weierstrass product inequality gives
+$`1 - (x; q)_n \le \sum_{i < n} x q^i`; in a linearly ordered field with $`0 \le x \le 1` and
+$`0 \le q < 1` the geometric series turns this into the lower bound $`1 - x / (1 - q) \le (x; q)_n`,
+uniform in $`n`. Nonnegativity holds for every $`x \le 1` in a partially ordered commutative ring,
+positivity holds for every $`x < 1` in a partially strictly ordered commutative ring, and the
+Weierstrass inequality holds for every $`x \le 1` in a linearly ordered commutative ring; only the
+upper bound $`(x; q)_n \le 1` and the two lower bounds $`(1 - x)^n \le (x; q)_n` and
+$`1 - x / (1 - q) \le (x; q)_n` need $`0 \le x`.
 
-With `qPochhammer_add`, in a linearly ordered field with `0 ≤ x ≤ 1`, `0 ≤ q < 1`, and `m ≤ n`,
-these bounds control how far a partial product `(x; q)_m` is from a longer one
-`(x; q)_n = (x; q)_m (x q ^ m; q)_{n - m}`: the second factor lies in
-`[1 - x q ^ m / (1 - q), 1]`.
+With {name (full := TauCeti.qPochhammer_add)}`qPochhammer_add`, in a linearly ordered field with
+$`0 \le x \le 1`, $`0 \le q < 1`, and $`m \le n`, these bounds control how far a partial product
+$`(x; q)_m` is from a longer one $`(x; q)_n = (x; q)_m (x q^m; q)_{n - m}`: the second factor lies
+in $`[1 - x q^m / (1 - q), 1]`.
 -/
 
 public section
@@ -44,15 +46,16 @@ section OrderedRing
 
 variable {R : Type*} [CommRing R] [PartialOrder R] [IsOrderedRing R] {x q : R}
 
-/-- For `x ≤ 1` and `0 ≤ q ≤ 1`, the q-Pochhammer product `(x; q)_n` is nonnegative; no lower
-bound on `x` is needed. -/
+/-- For $`x \le 1` and $`0 \le q \le 1`, the q-Pochhammer product $`(x; q)_n` is nonnegative; no
+lower bound on {lean}`x` is needed. -/
 theorem qPochhammer_nonneg (hx₁ : x ≤ 1) (hq₀ : 0 ≤ q) (hq₁ : q ≤ 1) (n : ℕ) :
     0 ≤ qPochhammer x q n := by
   rw [qPochhammer_def]
   refine prod_nonneg fun i _ ↦ sub_nonneg.2 ?_
   bound
 
-/-- For `0 ≤ x ≤ 1` and `0 ≤ q ≤ 1`, the q-Pochhammer product `(x; q)_n` is at most one. -/
+/-- For $`0 \le x \le 1` and $`0 \le q \le 1`, the q-Pochhammer product $`(x; q)_n` is at most one.
+-/
 theorem qPochhammer_le_one (hx₀ : 0 ≤ x) (hx₁ : x ≤ 1) (hq₀ : 0 ≤ q) (hq₁ : q ≤ 1) (n : ℕ) :
     qPochhammer x q n ≤ 1 := by
   rw [qPochhammer_def]
@@ -60,8 +63,8 @@ theorem qPochhammer_le_one (hx₀ : 0 ≤ x) (hx₁ : x ≤ 1) (hq₀ : 0 ≤ q)
     (fun i _ ↦ sub_nonneg.2 (by bound))
     fun i _ ↦ sub_le_self _ (mul_nonneg hx₀ (pow_nonneg hq₀ i))
 
-/-- For `0 ≤ x ≤ 1` and `0 ≤ q ≤ 1`, every factor `1 - x q ^ i` of `(x; q)_n` is at least
-`1 - x`, so `(1 - x) ^ n ≤ (x; q)_n`. -/
+/-- For $`0 \le x \le 1` and $`0 \le q \le 1`, every factor $`1 - x q^i` of $`(x; q)_n` is at least
+$`1 - x`, so $`(1 - x)^n \le (x; q)_n`. -/
 theorem one_sub_pow_le_qPochhammer (hx₀ : 0 ≤ x) (hx₁ : x ≤ 1) (hq₀ : 0 ≤ q) (hq₁ : q ≤ 1)
     (n : ℕ) : (1 - x) ^ n ≤ qPochhammer x q n := by
   calc (1 - x) ^ n = ∏ _i ∈ range n, (1 - x) := by simp
@@ -72,8 +75,8 @@ theorem one_sub_pow_le_qPochhammer (hx₀ : 0 ≤ x) (hx₁ : x ≤ 1) (hq₀ : 
 
 end OrderedRing
 
-/-- For `x < 1` and `0 ≤ q ≤ 1` in a strictly ordered commutative ring, the q-Pochhammer
-product `(x; q)_n` is positive; no lower bound on `x` is needed. -/
+/-- For $`x < 1` and $`0 \le q \le 1` in a strictly ordered commutative ring, the q-Pochhammer
+product $`(x; q)_n` is positive; no lower bound on {lean}`x` is needed. -/
 theorem qPochhammer_pos {R : Type*} [CommRing R] [PartialOrder R] [IsStrictOrderedRing R]
     {x q : R} (hx₁ : x < 1) (hq₀ : 0 ≤ q) (hq₁ : q ≤ 1) (n : ℕ) :
     0 < qPochhammer x q n := by
@@ -86,8 +89,8 @@ theorem qPochhammer_pos {R : Type*} [CommRing R] [PartialOrder R] [IsStrictOrder
     exact add_pos_of_nonneg_of_pos (sub_nonneg.2 (pow_le_one₀ hq₀ hq₁))
       (mul_pos (sub_pos.2 hx₁) hq)
 
-/-- **Weierstrass product inequality** for q-Pochhammer products: for every `x ≤ 1` and
-`0 ≤ q ≤ 1`, `1 - (x; q)_n ≤ ∑_{i < n} x q ^ i`. -/
+/-- *Weierstrass product inequality* for q-Pochhammer products: for every $`x \le 1` and
+$`0 \le q \le 1`, $`1 - (x; q)_n \le \sum_{i < n} x q^i`. -/
 theorem one_sub_qPochhammer_le_sum {R : Type*} [CommRing R] [LinearOrder R] [IsOrderedRing R]
     {x q : R} (hx₁ : x ≤ 1) (hq₀ : 0 ≤ q) (hq₁ : q ≤ 1) (n : ℕ) :
     1 - qPochhammer x q n ≤ ∑ i ∈ range n, x * q ^ i := by
@@ -107,8 +110,8 @@ section OrderedField
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {x q : K}
 
-/-- For `0 ≤ x ≤ 1` and `0 ≤ q < 1`, the q-Pochhammer products are bounded below uniformly in
-the length: `1 - x / (1 - q) ≤ (x; q)_n`. -/
+/-- For $`0 \le x \le 1` and $`0 \le q < 1`, the q-Pochhammer products are bounded below uniformly
+in the length: $`1 - x / (1 - q) \le (x; q)_n`. -/
 theorem one_sub_div_le_qPochhammer (hx₀ : 0 ≤ x) (hx₁ : x ≤ 1) (hq₀ : 0 ≤ q) (hq₁ : q < 1)
     (n : ℕ) : 1 - x / (1 - q) ≤ qPochhammer x q n := by
   have hgeom : ∑ i ∈ range n, q ^ i ≤ 1 / (1 - q) := by

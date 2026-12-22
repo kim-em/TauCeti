@@ -8,11 +8,13 @@ module
 public import Mathlib.Algebra.QuadraticAlgebra.Basic
 public import Mathlib.Data.Set.Card
 
+set_option doc.verso true
+
 /-!
 # Coordinate rectangles in quadratic algebras
 
 The elements whose two coordinates lie in prescribed sets form a rectangle under
-`QuadraticAlgebra.equivProd`. Its cardinality is the product of the coordinate cardinalities.
+{name}`QuadraticAlgebra.equivProd`. Its cardinality is the product of the coordinate cardinalities.
 A coefficient map injective on each coordinate set is injective on this rectangle,
 without needing to be injective on the entire coefficient ring.
 -/
@@ -28,8 +30,8 @@ theorem finite_setOf_re_mem_im_mem {U V : Set R} (hU : U.Finite) (hV : V.Finite)
     {z : QuadraticAlgebra R a b | z.re ∈ U ∧ z.im ∈ V}.Finite :=
   (hU.prod hV).preimage (equivProd a b).injective.injOn
 
-/-- The number of elements in a coordinate rectangle is the product of the numbers of
-allowed coordinates. The statement uses the usual `ncard = 0` convention for infinite sets. -/
+/-- The number of elements in a coordinate rectangle is the product of the numbers of allowed
+coordinates. The statement uses the usual {name}`Set.ncard` $`= 0` convention for infinite sets. -/
 @[simp]
 theorem ncard_setOf_re_mem_im_mem (U V : Set R) :
     {z : QuadraticAlgebra R a b | z.re ∈ U ∧ z.im ∈ V}.ncard = U.ncard * V.ncard := by

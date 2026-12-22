@@ -7,53 +7,59 @@ module
 
 public import TauCeti.Algebra.Quaternion.SquareSplit
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Split quaternion algebras
 
 This file constructs explicit algebra equivalences from split quaternion algebras to two-by-two
 matrix algebras, over a commutative ring in which two is invertible, and, for the algebras
-`ℍ[R,0,1,c]` with `c` a unit (where `i² = i`, `j² = c` and `ij + ji = j`), over any commutative
-ring.
+$`\mathbb{H}[R,0,1,c]` with $`c` a unit (where $`i^2 = i`, $`j^2 = c` and $`ij + ji = j`), over any
+commutative ring.
 
-For a unit `b`, the symbol algebra `ℍ[R,1,b]` is split. The equivalence is the case `a = 1` of
-`TauCeti.QuaternionAlgebra.firstSquareEquivMatrix` for the symbol `(a²,b)`, and sends its
-standard generators to
+For a unit $`b`, the symbol algebra $`\mathbb{H}[R,1,b]` is split. The equivalence is the case
+$`a = 1` of {name}`TauCeti.QuaternionAlgebra.firstSquareEquivMatrix` for the symbol $`(a^2,b)`, and
+sends its standard generators to
 
-```text
+```
 i ↦ !![1, 0; 0, -1],   j ↦ !![0, b; 1, 0].
 ```
 
-For a unit `a`, the symbol algebra `ℍ[R,a,-a]` is split. The equivalence sends its standard
-generators to
+For a unit $`a`, the symbol algebra $`\mathbb{H}[R,a,-a]` is split. The equivalence sends its
+standard generators to
 
-```text
+```
 i ↦ !![0, a; 1, 0],   j ↦ !![0, -a; 1, 0].
 ```
 
-Their squares are respectively `a` and `-a`, and they anticommute. This is one of the standard
+Their squares are respectively $`a` and $`-a`, and they anticommute. This is one of the standard
 symbol relations for quaternion algebras, useful for reducing identities involving the symbol
-`(a, -a)` to computations in a matrix algebra.
+$`(a, -a)` to computations in a matrix algebra.
 
-For a unit `c`, the algebra `ℍ[R,0,1,c]` is split over any commutative ring, by
-`i ↦ !![1, 0; 0, 0]` and `j ↦ !![0, c; 1, 0]`. The case `c = -1` is the even Clifford algebra of
-the split ternary form.
+For a unit $`c`, the algebra $`\mathbb{H}[R,0,1,c]` is split over any commutative ring, by $`i` ↦
+{lean}`!![1, 0; 0, 0]` and $`j` ↦ {forward_lean (ns := TauCeti.QuaternionAlgebra)}`!![0, c; 1, 0]`.
+The case $`c = -1` is the even Clifford algebra of the split ternary form.
 
 The formulas for the equivalences and their inverses are recorded entrywise, so later splitting
 arguments can use the constructions without unfolding the quaternion-basis implementation.
 
 ## Main definitions
 
-* `TauCeti.QuaternionAlgebra.oneEquivMatrix`: the equivalence
-  `ℍ[R,1,b] ≃ₐ[R] Matrix (Fin 2) (Fin 2) R` for a unit `b`.
-* `TauCeti.QuaternionAlgebra.aNegAEquivMatrix`: the equivalence
-  `ℍ[R,a,-a] ≃ₐ[R] Matrix (Fin 2) (Fin 2) R` for a unit `a`.
-* `TauCeti.QuaternionAlgebra.zeroOneEquivMatrix`: the equivalence
-  `ℍ[R,0,1,c] ≃ₐ[R] Matrix (Fin 2) (Fin 2) R` for a unit `c`, which needs no hypothesis on two.
+* {forward}`TauCeti.QuaternionAlgebra.oneEquivMatrix`: the equivalence
+  $`\mathbb{H}[R,1,b] \simeq_{R\text{-alg}} \operatorname{Matrix}(\operatorname{Fin}(2), \operatorname{Fin}(2), R)`
+  for a unit $`b`.
+* {forward}`TauCeti.QuaternionAlgebra.aNegAEquivMatrix`: the equivalence
+  $`\mathbb{H}[R,a,-a] \simeq_{R\text{-alg}} \operatorname{Matrix}(\operatorname{Fin}(2), \operatorname{Fin}(2), R)`
+  for a unit $`a`.
+* {forward}`TauCeti.QuaternionAlgebra.zeroOneEquivMatrix`: the equivalence
+  $`\mathbb{H}[R,0,1,c] \simeq_{R\text{-alg}} \operatorname{Matrix}(\operatorname{Fin}(2), \operatorname{Fin}(2), R)`
+  for a unit $`c`, which needs no hypothesis on two.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields*, Chapter III, Section 2.11.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_, Chapter III, Section 2.11.
 -/
 
 public section
@@ -70,10 +76,11 @@ section One
 
 variable [Invertible (2 : R)]
 
-/-- The explicit splitting `ℍ[R,1,b] ≃ₐ[R] M₂(R)` for a unit `b` over a commutative ring in
-which two is invertible: the case `a = 1` of `firstSquareEquivMatrix`, after rewriting the first
-parameter `1` as `1²`. It sends the quaternion generators `i` and `j` to `!![1, 0; 0, -1]` and
-`!![0, b; 1, 0]`, respectively. -/
+/-- The explicit splitting $`\mathbb{H}[R,1,b] \simeq_{R\text{-alg}} M_2(R)` for a unit {lean}`b`
+over a commutative ring in which two is invertible: the case $`a = 1` of
+{name}`firstSquareEquivMatrix`, after rewriting the first parameter $`1` as $`1^2`. It sends the
+quaternion generators $`i` and $`j` to {lean}`!![1, 0; 0, -1]` and {forward_lean}`!![0, b; 1, 0]`,
+respectively. -/
 noncomputable def oneEquivMatrix (b : Rˣ) : ℍ[R,1,(b : R)] ≃ₐ[R] Matrix (Fin 2) (Fin 2) R :=
   (AlgEquiv.cast (A := fun t => ℍ[R,t,(b : R)]) (by simp : (1 : R) = ((1 : Rˣ) : R) ^ 2)).trans
     (firstSquareEquivMatrix 1 b)
@@ -151,9 +158,9 @@ private theorem aNegAMatrixInverse_rightInverse (a : Rˣ) :
   fin_cases i <;> fin_cases j <;> simp [aNegAMatrixInverse] <;>
     grind [invOf_mul_self, Units.inv_mul]
 
-/-- The explicit splitting `ℍ[R,a,-a] ≃ₐ[R] M₂(R)` for a unit `a` over a commutative ring in
-which two is invertible. It sends the quaternion generators `i` and `j` to
-`!![0, a; 1, 0]` and `!![0, -a; 1, 0]`, respectively. -/
+/-- The explicit splitting $`\mathbb{H}[R,a,-a] \simeq_{R\text{-alg}} M_2(R)` for a unit {lean}`a`
+over a commutative ring in which two is invertible. It sends the quaternion generators $`i` and $`j`
+to {forward_lean}`!![0, a; 1, 0]` and {forward_lean}`!![0, -a; 1, 0]`, respectively. -/
 def aNegAEquivMatrix (a : Rˣ) : ℍ[R,(a : R),-(a : R)] ≃ₐ[R] Matrix (Fin 2) (Fin 2) R :=
   { (aNegAMatrixBasis (a : R)).liftHom with
     invFun := aNegAMatrixInverse a
@@ -181,7 +188,7 @@ end ANegA
 
 section ZeroOne
 
-/-- The quaternion basis of `M₂(R)` with `i = E₁₁` and `j = !![0, c; 1, 0]`. -/
+/-- The quaternion basis of $`M_2(R)` with $`i = E_{11}` and {forward_lean}`j = !![0, c; 1, 0]`. -/
 private def zeroOneMatrixBasis (c : R) :
     _root_.QuaternionAlgebra.Basis (Matrix (Fin 2) (Fin 2) R) (0 : R) 1 c where
   i := !![1, 0; 0, 0]
@@ -208,9 +215,9 @@ private theorem zeroOneMatrixBasis_liftHom_apply (c : R) (q : ℍ[R,0,1,c]) :
     simp [zeroOneMatrixBasis, _root_.QuaternionAlgebra.Basis.lift,
       Algebra.algebraMap_eq_smul_one, add_mul, mul_comm c]
 
-/-- The splitting `ℍ[R, 0, 1, c] ≃ₐ[R] M₂(R)` for a unit `c`, over any commutative ring. It
-sends the quaternion generators `i` and `j`, with `i² = i`, `j² = c` and `ij + ji = j`, to
-`!![1, 0; 0, 0]` and `!![0, c; 1, 0]`. -/
+/-- The splitting $`\mathbb{H}[R, 0, 1, c] \simeq_{R\text{-alg}} M_2(R)` for a unit {lean}`c`, over
+any commutative ring. It sends the quaternion generators $`i` and $`j`, with $`i^2 = i`, $`j^2 = c`
+and $`ij + ji = j`, to {lean}`!![1, 0; 0, 0]` and {forward_lean}`!![0, c; 1, 0]`. -/
 noncomputable def zeroOneEquivMatrix (c : Rˣ) :
     ℍ[R,0,1,(c : R)] ≃ₐ[R] Matrix (Fin 2) (Fin 2) R where
   __ := (zeroOneMatrixBasis (c : R)).liftHom
@@ -223,14 +230,14 @@ noncomputable def zeroOneEquivMatrix (c : Rˣ) :
     ext i j
     fin_cases i <;> fin_cases j <;> simp [← mul_assoc]
 
-/-- The splitting of `ℍ[R, 0, 1, c]` on an arbitrary quaternion. -/
+/-- The splitting of $`\mathbb{H}[R, 0, 1, c]` on an arbitrary quaternion. -/
 @[simp]
 theorem zeroOneEquivMatrix_apply (c : Rˣ) (q : ℍ[R,0,1,(c : R)]) :
     zeroOneEquivMatrix c q = !![q.re + q.imI, (c : R) * (q.imJ + q.imK); q.imJ, q.re] :=
   zeroOneMatrixBasis_liftHom_apply _ q
 
-/-- The inverse splitting of `ℍ[R, 0, 1, c]` reads the quaternion coordinates off the matrix
-entries. -/
+/-- The inverse splitting of $`\mathbb{H}[R, 0, 1, c]` reads the quaternion coordinates off the
+matrix entries. -/
 @[simp]
 theorem zeroOneEquivMatrix_symm_apply (c : Rˣ) (M : Matrix (Fin 2) (Fin 2) R) :
     (zeroOneEquivMatrix c).symm M = ⟨M 1 1, M 0 0 - M 1 1, M 1 0, ↑c⁻¹ * M 0 1 - M 1 0⟩ :=

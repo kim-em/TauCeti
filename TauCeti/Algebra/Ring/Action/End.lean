@@ -8,26 +8,31 @@ module
 public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 public import Mathlib.Algebra.Group.Subgroup.Ker
 public import Mathlib.Algebra.Ring.Action.End
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel of the automorphism representation of a group acting on a ring
 
-A group `G` acting on a semiring `S` by ring automorphisms is represented by
-`MulSemiringAction.toRingAut G S`. This file reads off the kernel of that representation: an
-element lies in it exactly when it fixes every element of `S`, so a faithful action has trivial
-kernel. When `S` is moreover generated over a base ring `R` by a single element `ξ` and a monoid
-acts faithfully by `R`-algebra maps, the action is already determined by where it sends `ξ`.
+A group $`G` acting on a semiring $`S` by ring automorphisms is represented by
+{name}`MulSemiringAction.toRingAut` applied to $`G` and $`S`. This file reads off the kernel of that
+representation: an element lies in it exactly when it fixes every element of $`S`, so a faithful
+action has trivial kernel. When $`S` is moreover generated over a base ring $`R` by a single element
+$`\xi` and a monoid acts faithfully by $`R`-algebra maps, the action is already determined by where
+it sends $`\xi`.
 
 ## Main results
 
-* `TauCeti.MulSemiringAction.mem_ker_toRingAut_iff`: membership in the kernel is acting trivially
-  on every element.
-* `TauCeti.MulSemiringAction.ker_toRingAut_eq_bot`: a faithful action is a faithful
+* {forward}`TauCeti.MulSemiringAction.mem_ker_toRingAut_iff`: membership in the kernel is acting
+  trivially on every element.
+* {forward}`TauCeti.MulSemiringAction.ker_toRingAut_eq_bot`: a faithful action is a faithful
   representation.
-* `TauCeti.smul_left_injective_of_adjoin_singleton_eq_top`: for a faithful action of a monoid by
-  `R`-algebra maps, distinct elements move a single generator of `S` over `R` to distinct elements.
-* `TauCeti.eq_one_of_smul_eq_of_adjoin_singleton_eq_top`: under the same hypotheses, only the
-  identity fixes the generator.
+* {forward}`TauCeti.smul_left_injective_of_adjoin_singleton_eq_top`: for a faithful action of a
+  monoid by $`R`-algebra maps, distinct elements move a single generator of $`S` over $`R` to
+  distinct elements.
+* {forward}`TauCeti.eq_one_of_smul_eq_of_adjoin_singleton_eq_top`: under the same hypotheses, only
+  the identity fixes the generator.
 -/
 
 public section
@@ -55,14 +60,15 @@ namespace TauCeti
 variable {G : Type*} [Monoid G] {S : Type*} [Semiring S] [MulSemiringAction G S]
 variable {R : Type*} [CommSemiring R] [Algebra R S] [SMulCommClass G R S]
 
-/-- For a faithful action by `R`-algebra maps on `S = R[ξ]`, the orbit map at `ξ` is injective. -/
+/-- For a faithful action by {lean}`R`-algebra maps on $`S = R[\xi]`, the orbit map at {lean}`ξ` is
+injective. -/
 theorem smul_left_injective_of_adjoin_singleton_eq_top [FaithfulSMul G S] {ξ : S}
     (hξ : Algebra.adjoin R {ξ} = ⊤) : Function.Injective fun σ : G ↦ σ • ξ :=
   fun _ _ h ↦ MulSemiringAction.toAlgHom_injective R S <|
     AlgHom.ext_of_adjoin_eq_top hξ <| Set.eqOn_singleton.2 h
 
-/-- For a faithful action by `R`-algebra maps on `S = R[ξ]`, an element fixing the generator `ξ`
-is the identity. -/
+/-- For a faithful action by {lean}`R`-algebra maps on $`S = R[\xi]`, an element fixing the
+generator {lean}`ξ` is the identity. -/
 theorem eq_one_of_smul_eq_of_adjoin_singleton_eq_top [FaithfulSMul G S] {ξ : S}
     (hξ : Algebra.adjoin R {ξ} = ⊤) {σ : G} (h : σ • ξ = ξ) : σ = 1 :=
   smul_left_injective_of_adjoin_singleton_eq_top hξ <| h.trans (one_smul G ξ).symm

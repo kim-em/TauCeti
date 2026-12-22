@@ -12,6 +12,8 @@ public import TauCeti.Algebra.TypeAHeckeAlgebra.Star
 import TauCeti.Algebra.Order.Star.Basic
 import TauCeti.LinearAlgebra.Finsupp.LSum
 
+set_option doc.verso true
+
 /-!
 # Positivity of atomic traces
 
@@ -67,7 +69,7 @@ sign character again.
   `star x * y` in the word basis as Hermitian pairings.
 * `TauCeti.TypeAHeckeAlgebra.atomicTrace_star`: for self-adjoint weights the atomic trace
   commutes with the involution.
-* `TauCeti.TypeAHeckeAlgebra.atomicTrace_star_mul_self_nonneg`: **positivity of atomic traces**
+* `TauCeti.TypeAHeckeAlgebra.atomicTrace_star_mul_self_nonneg`: *positivity of atomic traces*
   with nonnegative weights.
 * `TauCeti.InfiniteTypeAHeckeAlgebra.map_star_mul_self_nonneg_of_eq_atomicTrace`: a linear
   functional on the infinite algebra restricting to atomic traces with nonnegative weights is
@@ -77,14 +79,14 @@ sign character again.
 * `TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_geometric` and
   `TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_negGeometric`: the Ocneanu
   traces of the geometric atomic models on positive and on negative letters are positive.
-* `TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_of_wenzlParam`: **the
-  Ocneanu trace with projection parameter `a_d(Q)` is positive.**
+* `TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_of_wenzlParam`: *the
+  Ocneanu trace with projection parameter `a_d(Q)` is positive.*
 
 ## References
 
-* Yu. A. Neretin, *Some remarks on traces on the infinite-dimensional Iwahori–Hecke algebra*,
+* Yu. A. Neretin, _Some remarks on traces on the infinite-dimensional Iwahori–Hecke algebra_,
   arXiv:2101.02133, §§1.6–1.7 and §3.1, for the signed product model.
-* H. Wenzl, *Hecke algebras of type A_n and subfactors*, Invent. Math. 92 (1988), 349–383, §3,
+* H. Wenzl, _Hecke algebras of type $`A_n` and subfactors_, Invent. Math. 92 (1988), 349–383, §3,
   for the positive Markov traces with parameters `a_k(Q)`.
 
 The positivity argument, a star representation on matrices followed by `tr (D * Aᴴ * A) ≥ 0` for
@@ -104,10 +106,10 @@ namespace TypeAHeckeAlgebra
 
 variable (pos : ι → Prop) [DecidablePred pos] (q : Rˣ) [hq : Fact (IsSelfAdjoint (q : R))]
 
-/-- **The signed checked representation is a star representation.** For a self-adjoint parameter,
-the coefficient of the word `u` in the image of the word `w` under `star x` is the conjugate of
-the coefficient of `w` in the image of `u` under `x`: in the word basis, `star x` acts by the
-conjugate transpose of the matrix of `x`. -/
+/-- *The signed checked representation is a star representation.* For a self-adjoint parameter, the
+coefficient of the word {lean}`u` in the image of the word {lean}`w` under {lean}`star x` is the
+conjugate of the coefficient of {lean}`w` in the image of {lean}`u` under {lean}`x`: in the word
+basis, {lean}`star x` acts by the conjugate transpose of the matrix of {lean}`x`. -/
 @[simp]
 theorem signedChecked_star_single_apply (x : TypeAHeckeAlgebra R q n) (w u : Fin n → ι) :
     signedChecked pos q (star x) (single w 1) u = star (signedChecked pos q x (single u 1) w) := by
@@ -140,9 +142,11 @@ theorem signedChecked_star_single_apply (x : TypeAHeckeAlgebra R q n) (w u : Fin
 
 variable (p : ι → R)
 
-/-- The coefficient of the word `w` in the image of the word `v` under `star x * y` is the
-Hermitian pairing `∑ u, star (ρ(x) w u) * ρ(y) v u` of the images of `w` under `x` and of `v`
-under `y`, writing `ρ(x) w u` for the coefficient of `u` in the image of `w` under `x`. -/
+/-- The coefficient of the word {lean}`w` in the image of the word {lean}`v` under
+{lean}`star x * y` is the Hermitian pairing
+$`\sum_u \operatorname{star}(\rho(x)(w, u)) \cdot \rho(y)(v, u)` of the images of {lean}`w` under
+{lean}`x` and of {lean}`v` under {lean}`y`, writing $`\rho(x) w u` for the coefficient of $`u` in
+the image of {lean}`w` under {lean}`x`. -/
 theorem signedChecked_star_mul_single_apply [Fintype ι] (x y : TypeAHeckeAlgebra R q n)
     (v w : Fin n → ι) :
     signedChecked pos q (star x * y) (single v 1) w =
@@ -159,8 +163,8 @@ theorem atomicTrace_star [Finite ι] (hp : ∀ a, IsSelfAdjoint (p a)) (x : Type
   simp only [atomicTrace_eq_sum, signedChecked_star_single_apply, star_sum, star_mul',
     star_prod, (hp _).star_eq]
 
-/-- **Positivity of atomic traces.** Over a commutative star-ordered ring, for a self-adjoint
-parameter and nonnegative weights, the atomic trace of `star x * x` is nonnegative. -/
+/-- *Positivity of atomic traces.* Over a commutative star-ordered ring, for a self-adjoint
+parameter and nonnegative weights, the atomic trace of {lean}`star x * x` is nonnegative. -/
 theorem atomicTrace_star_mul_self_nonneg [Finite ι] [PartialOrder R] [StarOrderedRing R]
     (hp : ∀ a, 0 ≤ p a) (x : TypeAHeckeAlgebra R q n) :
     0 ≤ atomicTrace pos q p n (star x * x) := by
@@ -191,10 +195,11 @@ theorem map_star_mul_self_nonneg_of_eq_atomicTrace [Finite ι] (pos : ι → Pro
   rw [← TypeAHeckeAlgebra.toInfinite_star, ← map_mul, ← h]
   exact TypeAHeckeAlgebra.atomicTrace_star_mul_self_nonneg pos q p hp₀ _
 
-/-- **Positivity of the Ocneanu traces of atomic models.** If the Ocneanu trace `tr_z` is realized
-by an atomic model with nonnegative weights, that is, if the weights sum to `1` and the right
-slice `(if pos b then q ^ 2 else -1) * p b + (q ^ 2 - 1) * ∑ (c > b), p c` equals `q * z` for
-every letter `b`, then `tr_z` is positive for the real-parameter involution. -/
+/-- *Positivity of the Ocneanu traces of atomic models.* If the Ocneanu trace $`tr_z` is realized by
+an atomic model with nonnegative weights, that is, if the weights sum to $`1` and the right slice
+{lean}`fun b => (if pos b then (q : R) ^ 2 else -1) * p b + ((q : R) ^ 2 - 1) * ∑ c with b < c, p c`
+equals $`q \cdot z` for every letter $`b`, then $`tr_z` is positive for the real-parameter
+involution. -/
 theorem ocneanuTrace_star_mul_self_nonneg_of_atomic [Fintype ι] (pos : ι → Prop) [DecidablePred pos]
     {p : ι → R} (hp₀ : ∀ a, 0 ≤ p a) (hp : ∑ a, p a = 1) {z : R}
     (hz : ∀ b, (if pos b then (q : R) ^ 2 else -1) * p b +
@@ -203,10 +208,11 @@ theorem ocneanuTrace_star_mul_self_nonneg_of_atomic [Fintype ι] (pos : ι → P
   map_star_mul_self_nonneg_of_eq_atomicTrace pos hp₀
     (fun _ ↦ TypeAHeckeAlgebra.atomicTrace_eq_ocneanuTrace pos q p hp hz) x
 
-/-- **Positivity of the geometric Ocneanu traces.** Let `Q = q ^ 2` and `c * [r + 1]_Q = 1`. The
-Ocneanu trace with parameter `z = c * q ^ (2 * r + 1)`, whose projection parameter is
-`a_(r + 1)(Q)` (`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_mul_eigenprojection_geometric`),
-is positive for the real-parameter involution. -/
+/-- *Positivity of the geometric Ocneanu traces.* Let $`Q = q^2` and $`c \cdot [r + 1]_Q = 1`. The
+Ocneanu trace with parameter $`z = c \cdot q^{2 \cdot r + 1}`, whose projection parameter is
+$`a_{r + 1}(Q)`
+({name}`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_mul_eigenprojection_geometric`), is positive
+for the real-parameter involution. -/
 theorem ocneanuTrace_star_mul_self_nonneg_geometric {r : ℕ} {c : R}
     (hc : c * ∑ a ∈ Finset.range (r + 1), ((q : R) ^ 2) ^ a = 1)
     (x : InfiniteTypeAHeckeAlgebra R q) :
@@ -218,11 +224,11 @@ theorem ocneanuTrace_star_mul_self_nonneg_geometric {r : ℕ} {c : R}
       (pow_nonneg hq.out.sq_nonneg _))
     (fun _ ↦ TypeAHeckeAlgebra.atomicTrace_geometric_eq q hc) x
 
-/-- **Positivity of the negative geometric Ocneanu traces.** Let `Q = q ^ 2` and
-`c * [r + 1]_Q = 1`. The Ocneanu trace with parameter `z = -(c * q⁻¹)`, whose projection parameter
-is `a_(-(r + 1))(Q)`
-(`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_mul_eigenprojection_negGeometric`), is positive
-for the real-parameter involution. -/
+/-- *Positivity of the negative geometric Ocneanu traces.* Let $`Q = q^2` and
+$`c \cdot [r + 1]_Q = 1`. The Ocneanu trace with parameter $`z = -(c \cdot q^{-1})`, whose
+projection parameter is $`a_{-(r + 1)}(Q)`
+({name}`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_mul_eigenprojection_negGeometric`), is
+positive for the real-parameter involution. -/
 theorem ocneanuTrace_star_mul_self_nonneg_negGeometric {r : ℕ} {c : R}
     (hc : c * ∑ a ∈ Finset.range (r + 1), ((q : R) ^ 2) ^ a = 1)
     (x : InfiniteTypeAHeckeAlgebra R q) :
@@ -241,13 +247,14 @@ section Positive
 variable {K : Type*} [Field K] [StarRing K] [PartialOrder K] [StarOrderedRing K] {q : Kˣ}
   [hq : Fact (IsSelfAdjoint (q : K))]
 
-/-- **Positivity at the discrete Wenzl parameters.** Let `q` be self-adjoint in a star-ordered
-field, for instance real in `ℝ`, or in `ℂ` with `ComplexOrder`, and let `Q = q ^ 2`. For every
-integer `d`, the Ocneanu trace whose projection parameter `η = (z + q⁻¹) / (q + q⁻¹)` is `a_d(Q)`,
-that is with `z = q * a_d(Q) - q⁻¹ * (1 - a_d(Q))`, is positive for the real-parameter involution.
-For `d > 0` it is realized by the geometric atomic model on `d` positive letters, and for `d < 0`
-by the one on `-d` negative letters. The junk value `a_0(Q) = 0 = a_(-1)(Q)` gives the sign
-character. -/
+/-- *Positivity at the discrete Wenzl parameters.* Let {lean}`q` be self-adjoint in a star-ordered
+field, for instance real in $`\mathbb{R}`, or in $`\mathbb{C}` with the order
+{name}`Complex.partialOrder`, and let $`Q = q^2`. For every integer {lean}`d`, the Ocneanu
+trace whose projection parameter $`\eta = (z + q^{-1}) / (q + q^{-1})` is $`a_d(Q)`, that is with
+$`z = q \cdot a_d(Q) - q^{-1} \cdot (1 - a_d(Q))`, is positive for the real-parameter involution.
+For $`d > 0` it is realized by the geometric atomic model on {lean}`d` positive letters, and for
+$`d < 0` by the one on $`-d` negative letters. The junk value $`a_0(Q) = 0 = a_{-1}(Q)` gives the
+sign character. -/
 theorem ocneanuTrace_star_mul_self_nonneg_of_wenzlParam (d : ℤ) {z : K}
     (hz : z = q * wenzlParam d ((q : K) ^ 2) - ↑q⁻¹ * (1 - wenzlParam d ((q : K) ^ 2)))
     (x : InfiniteTypeAHeckeAlgebra K q) :

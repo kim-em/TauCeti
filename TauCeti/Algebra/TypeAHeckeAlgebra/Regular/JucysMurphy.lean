@@ -8,33 +8,35 @@ module
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Regular.Matrix
 public import TauCeti.Algebra.TypeAHeckeAlgebra.JucysMurphy.GroupAlgebra
 
+set_option doc.verso true
+
 /-!
 # Continuous additive Jucys–Murphy matrices
 
 The additive Jucys–Murphy operators on the regular type-A Hecke module are realized on
-one fixed permutation-indexed carrier. With `G_i(s)` the matrix of `g_i = s T_i`, their
-recursion is `A_0(s) = 0` and
-`A_(i+1)(s) = s⁻² (G_i(s) A_i(s) G_i(s) + G_i(s))`.
+one fixed permutation-indexed carrier. With $`G_i(s)` the matrix of $`g_i = s T_i`, their
+recursion is $`A_0(s) = 0` and
+$`A_{i+1}(s) = s^{-2} (G_i(s) A_i(s) G_i(s) + G_i(s))`.
 At a unit parameter these are exactly the matrices of left multiplication by the additive
 Jucys–Murphy elements in PBW coordinates. For nonzero real parameters these coordinates
 are orthonormal for the canonical trace form.
 
 These matrices are symmetric, commute pairwise, and commute with the right regular
-action. Their entries depend continuously on `Q > 0` at `s = √Q`, including through
-`Q = 1`. In particular no division by `Q - 1` is used. This supplies continuous commuting
+action. Their entries depend continuously on $`Q > 0` at $`s = \sqrt{Q}`, including through
+$`Q = 1`. In particular no division by $`Q - 1` is used. This supplies continuous commuting
 self-adjoint operators for spectral projection constructions; it does not identify their
-spectrum with tableau contents. At parameter `1`, the matrix entries are explicitly
+spectrum with tableau contents. At parameter $`1`, the matrix entries are explicitly
 identified with left multiplication by the ordinary sums of transpositions.
 
 ## References
 
 * G. E. Murphy, *On the representation theory of the symmetric groups and associated Hecke
   algebras*, J. Algebra 152 (1992), 492–513.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Chapter 3.
 
-The multiplication comparison uses `TauCeti.TypeAHeckeAlgebra.additiveJucysMurphy` and
-`CoxeterSystem.heckeLeftMatrix_eq_leftMulMatrix`.
+The multiplication comparison uses {name}`TauCeti.TypeAHeckeAlgebra.additiveJucysMurphy` and
+{name}`CoxeterSystem.heckeLeftMatrix_eq_leftMulMatrix`.
 -/
 
 public section
@@ -49,7 +51,7 @@ variable {R : Type*} [Field R] {W : Type*} [Group W] [Fintype W] {n : ℕ}
 variable (cs : CoxeterSystem (CoxeterMatrix.A n) W)
 
 /-- Fixed-carrier matrices of the additive Jucys–Murphy elements, defined recursively
-without a denominator `s² - 1`. Strand indices start at zero. -/
+without a denominator $`s^2 - 1`. Strand indices start at zero. -/
 noncomputable def additiveJucysMurphyMatrix (s : R) : Fin (n + 1) → Matrix W W R :=
   Fin.induction 0 fun i A =>
     (s⁻¹ ^ 2) • (heckeLeftMatrix cs s i * A * heckeLeftMatrix cs s i +
@@ -61,7 +63,7 @@ theorem additiveJucysMurphyMatrix_zero (s : R) :
     additiveJucysMurphyMatrix cs s 0 = 0 := by
   simp [additiveJucysMurphyMatrix]
 
-/-- The fixed-carrier additive recurrence in the `g_i = s T_i` convention. -/
+/-- The fixed-carrier additive recurrence in the $`g_i = s T_i` convention. -/
 theorem additiveJucysMurphyMatrix_succ (s : R) (i : Fin n) :
     additiveJucysMurphyMatrix cs s i.succ =
       (s⁻¹ ^ 2) • (heckeLeftMatrix cs s i *
@@ -138,7 +140,7 @@ theorem commute_additiveJucysMurphyMatrix_heckeRightMatrix (s : R)
     exact (((h.mul_left ih).mul_left h).add_left h).smul_left _
 
 /-- On nonzero parameters in a topological field the additive regular matrices vary
-continuously. In particular both `s = 1` and `s = -1` are regular points of this family. -/
+continuously. In particular both $`s = 1` and $`s = -1` are regular points of this family. -/
 @[fun_prop]
 theorem continuousOn_additiveJucysMurphyMatrix [TopologicalSpace R]
     [IsTopologicalDivisionRing R] (i : Fin (n + 1)) :
@@ -153,8 +155,8 @@ theorem continuousOn_additiveJucysMurphyMatrix [TopologicalSpace R]
         (continuous_heckeLeftMatrix cs i).continuousOn).add
           (continuous_heckeLeftMatrix cs i).continuousOn)
 
-/-- The positive-real additive Jucys–Murphy matrices are continuous through `Q = 1`.
-The domain is the entire positive half-line, not a punctured neighborhood of `1`. -/
+/-- The positive-real additive Jucys–Murphy matrices are continuous through $`Q = 1`.
+The domain is the entire positive half-line, not a punctured neighborhood of $`1`. -/
 @[fun_prop]
 theorem continuousOn_additiveJucysMurphyMatrix_sqrt (i : Fin (n + 1)) :
     ContinuousOn (fun Q : ℝ => additiveJucysMurphyMatrix cs (Real.sqrt Q) i)
@@ -166,8 +168,8 @@ end CoxeterSystem
 
 namespace TauCeti.TypeAHeckeAlgebra
 
-/-- At parameter `1`, the entries are those of ordinary left multiplication by the
-sum of the transpositions `(j,k)` with `j < k`. Thus the continuous endpoint is the
+/-- At parameter $`1`, the entries are those of ordinary left multiplication by the
+sum of the transpositions $`(j,k)` with $`j < k`. Thus the continuous endpoint is the
 ordinary symmetric-group Jucys–Murphy operator. -/
 theorem additiveJucysMurphyMatrix_one_apply {R : Type*} [Field R] {n : ℕ}
     (k : Fin (n + 1)) (v w : Equiv.Perm (Fin (n + 1))) :

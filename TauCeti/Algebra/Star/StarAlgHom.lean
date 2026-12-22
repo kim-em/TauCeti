@@ -8,41 +8,47 @@ module
 public import Mathlib.Algebra.Star.StarAlgHom
 public import Mathlib.Algebra.Star.Unitary
 public import Mathlib.Order.DirectedInverseSystem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Composites and functoriality of `⋆`-algebra homomorphisms
+# Composites and functoriality of $`\star`-algebra homomorphisms
 
-A sequence of ⋆-algebra homomorphisms `f n : A n →⋆ₐ[R] A (n + 1)` determines, for `i ≤ j`, the
-composite `A i →⋆ₐ[R] A j` of `f i, …, f (j - 1)`. These composites form a directed system over
-`ℕ`, which is how sequential inductive limits are usually presented. This is the ⋆-algebra
-homomorphism version of Mathlib's `FirstOrder.Language.DirectedSystem.natLERec` and
-`FirstOrder.Language.DirectedSystem.natLERec.directedSystem` (`Mathlib.ModelTheory.DirectLimit`),
-whose construction through `Nat.leRecOn` it follows.
+A sequence of ⋆-algebra homomorphisms $`f(n)`, from $`A(n)` to $`A(n + 1)` over $`R`, determines,
+for $`i \le j`, the composite from $`A(i)` to $`A(j)` over $`R` of $`f i, \ldots, f (j - 1)`. These
+composites form a directed system over $`\mathbb{N}`, which is how sequential inductive limits are
+usually presented. This is the ⋆-algebra homomorphism version of Mathlib's
+{name (scope := "Mathlib.ModelTheory.DirectLimit")}`FirstOrder.Language.DirectedSystem.natLERec` and
+{name (scope := "Mathlib.ModelTheory.DirectLimit")}`FirstOrder.Language.DirectedSystem.natLERec.directedSystem`
+({module -checked}`Mathlib.ModelTheory.DirectLimit`), whose construction through {name}`Nat.leRecOn`
+it follows.
 
 This file also records basic functoriality and injectivity lemmas for forgetting unitality on
-`StarAlgHom`, together with injectivity and unitary-conjugacy transport along
-`StarAlgEquiv.arrowCongr` and `StarAlgEquiv.arrowCongr'`.
+{name}`StarAlgHom`, together with injectivity and unitary-conjugacy transport along
+{name}`StarAlgEquiv.arrowCongr` and {name}`StarAlgEquiv.arrowCongr'`.
 
 ## Main definitions
 
-* `StarAlgHom.natLERec f i j h`: the composite `A i →⋆ₐ[R] A j` of the maps `f k` for
-  `i ≤ k < j`.
+* {forward}`StarAlgHom.natLERec` applied to $`f`, $`i`, $`j` and $`h`: the composite from $`A(i)` to
+  $`A(j)` over $`R` of the maps $`f(k)` for $`i \le k < j`.
 
 ## Main statements
 
-* `StarAlgHom.natLERec_self_succ`: the composite from a stage to the next one is `f`.
-* `StarAlgHom.natLERec_comp`: the composites compose.
-* `StarAlgHom.natLERec.directedSystem`: the composites form a directed system.
-* `StarAlgHom.natLERec_injective`: the composites of injective maps are injective.
-* `StarAlgHom.toNonUnitalStarAlgHom_id`: forgetting unitality sends `StarAlgHom.id` to
-  `NonUnitalStarAlgHom.id`.
-* `StarAlgHom.toNonUnitalStarAlgHom_comp`: forgetting unitality preserves composition.
-* `StarAlgHom.toNonUnitalStarAlgHom_injective`: forgetting unitality is injective.
-* `StarAlgEquiv.arrowCongr'_injective_iff`, `StarAlgEquiv.arrowCongr_injective_iff`: conjugating
-  by `⋆`-algebra equivalences preserves injectivity.
-* `StarAlgEquiv.exists_unitary_conj_arrowCongr'_iff`,
-  `StarAlgEquiv.exists_unitary_conj_arrowCongr_iff`: conjugating by `⋆`-algebra equivalences
-  preserves unitary conjugacy in the target.
+* {forward}`StarAlgHom.natLERec_self_succ`: the composite from a stage to the next one is $`f`.
+* {forward}`StarAlgHom.natLERec_comp`: the composites compose.
+* {forward}`StarAlgHom.natLERec.directedSystem`: the composites form a directed system.
+* {forward}`StarAlgHom.natLERec_injective`: the composites of injective maps are injective.
+* {forward}`StarAlgHom.toNonUnitalStarAlgHom_id`: forgetting unitality sends {name}`StarAlgHom.id`
+  to {name}`NonUnitalStarAlgHom.id`.
+* {forward}`StarAlgHom.toNonUnitalStarAlgHom_comp`: forgetting unitality preserves composition.
+* {forward}`StarAlgHom.toNonUnitalStarAlgHom_injective`: forgetting unitality is injective.
+* {forward}`StarAlgEquiv.arrowCongr'_injective_iff`,
+  {forward}`StarAlgEquiv.arrowCongr_injective_iff`: conjugating by $`\star`-algebra equivalences
+  preserves injectivity.
+* {forward}`StarAlgEquiv.exists_unitary_conj_arrowCongr'_iff`,
+  {forward}`StarAlgEquiv.exists_unitary_conj_arrowCongr_iff`: conjugating by $`\star`-algebra
+  equivalences preserves unitary conjugacy in the target.
 -/
 
 public section
@@ -54,8 +60,8 @@ section NatLERec
 variable {R : Type*} {A : ℕ → Type*} [CommSemiring R] [∀ n, Semiring (A n)]
   [∀ n, Algebra R (A n)] [∀ n, Star (A n)] (f : ∀ n, A n →⋆ₐ[R] A (n + 1))
 
-/-- For a sequence of ⋆-algebra homomorphisms `f n : A n → A (n + 1)` and `i ≤ j`, the composite
-`A i → A j` of the maps `f k` for `i ≤ k < j`. -/
+/-- For a sequence of ⋆-algebra homomorphisms $`f n : A n \to A (n + 1)` and $`i \le j`, the
+composite {lean}`A i → A j` of the maps $`f(k)` for $`i \le k < j`. -/
 def natLERec (i j : ℕ) (h : i ≤ j) : A i →⋆ₐ[R] A j :=
   Nat.leRecOn h (fun {k} g ↦ (f k).comp g) (StarAlgHom.id R _)
 
@@ -64,12 +70,12 @@ def natLERec (i j : ℕ) (h : i ≤ j) : A i →⋆ₐ[R] A j :=
 theorem natLERec_self (i : ℕ) : natLERec f i i le_rfl = StarAlgHom.id R _ :=
   Nat.leRecOn_self _
 
-/-- The composite to the stage after `k` is `f k` after the composite to `k`. -/
+/-- The composite to the stage after {lean}`k` is {lean}`f k` after the composite to {lean}`k`. -/
 theorem natLERec_succ {i k : ℕ} (h : i ≤ k) :
     natLERec f i (k + 1) (h.trans k.le_succ) = (f k).comp (natLERec f i k h) :=
   Nat.leRecOn_succ h _
 
-/-- The composite from a stage to the next one is the map `f` at that stage. -/
+/-- The composite from a stage to the next one is the map {lean}`f` at that stage. -/
 @[simp]
 theorem natLERec_self_succ (n : ℕ) (h : n ≤ n + 1) : natLERec f n (n + 1) h = f n := by
   rw [natLERec_succ f le_rfl, natLERec_self, StarAlgHom.comp_id]
@@ -102,19 +108,20 @@ section ToNonUnitalStarAlgHom
 variable {R A B C : Type*} [CommSemiring R] [Semiring A] [Algebra R A] [Star A]
   [Semiring B] [Algebra R B] [Star B] [Semiring C] [Algebra R C] [Star C]
 
-/-- Forgetting unitality sends the identity `StarAlgHom` to the identity `NonUnitalStarAlgHom`. -/
+/-- Forgetting unitality sends the identity {name}`StarAlgHom` to the identity
+{name}`NonUnitalStarAlgHom`. -/
 @[simp]
 theorem toNonUnitalStarAlgHom_id :
     (StarAlgHom.id R A).toNonUnitalStarAlgHom = NonUnitalStarAlgHom.id R A :=
   NonUnitalStarAlgHom.ext fun _ ↦ rfl
 
-/-- Forgetting unitality preserves composition of `StarAlgHom`s. -/
+/-- Forgetting unitality preserves composition of {name}`StarAlgHom`s. -/
 @[simp]
 theorem toNonUnitalStarAlgHom_comp (f : B →⋆ₐ[R] C) (g : A →⋆ₐ[R] B) :
     (f.comp g).toNonUnitalStarAlgHom = f.toNonUnitalStarAlgHom.comp g.toNonUnitalStarAlgHom :=
   NonUnitalStarAlgHom.ext fun _ ↦ rfl
 
-/-- Forgetting unitality on `StarAlgHom` is injective. -/
+/-- Forgetting unitality on {name}`StarAlgHom` is injective. -/
 theorem toNonUnitalStarAlgHom_injective :
     Function.Injective (toNonUnitalStarAlgHom (R := R) (A := A) (B := B)) :=
   fun _ _ h ↦ ext fun x ↦ DFunLike.congr_fun h x
@@ -131,8 +138,8 @@ variable {R A₁ A₂ A₁' A₂' : Type*} [Monoid R]
   [NonUnitalNonAssocSemiring A₁] [DistribMulAction R A₁] [Star A₁]
   [NonUnitalNonAssocSemiring A₁'] [DistribMulAction R A₁'] [Star A₁']
 
-/-- Conjugating a non-unital `⋆`-algebra homomorphism by `⋆`-algebra equivalences preserves
-injectivity. -/
+/-- Conjugating a non-unital $`\star`-algebra homomorphism by $`\star`-algebra equivalences
+preserves injectivity. -/
 theorem arrowCongr'_injective_iff
     [NonUnitalNonAssocSemiring A₂] [DistribMulAction R A₂] [Star A₂]
     [NonUnitalNonAssocSemiring A₂'] [DistribMulAction R A₂'] [Star A₂']
@@ -142,8 +149,8 @@ theorem arrowCongr'_injective_iff
   have h' := congrArg e₁.symm (h (a₁ := e₁ x) (a₂ := e₁ y) (by simp [hxy]))
   simpa using h'
 
-/-- Conjugating non-unital `⋆`-algebra homomorphisms by `⋆`-algebra equivalences preserves unitary
-conjugacy in the target. -/
+/-- Conjugating non-unital $`\star`-algebra homomorphisms by $`\star`-algebra equivalences preserves
+unitary conjugacy in the target. -/
 theorem exists_unitary_conj_arrowCongr'_iff
     [Semiring A₂] [DistribMulAction R A₂] [StarMul A₂]
     [Semiring A₂'] [DistribMulAction R A₂'] [StarMul A₂']
@@ -166,7 +173,8 @@ variable {R A₁ A₂ A₁' A₂' : Type*} [CommSemiring R]
   [Semiring A₁] [Algebra R A₁] [Star A₁]
   [Semiring A₁'] [Algebra R A₁'] [Star A₁']
 
-/-- Forgetting unitality intertwines `StarAlgEquiv.arrowCongr` with `StarAlgEquiv.arrowCongr'`. -/
+/-- Forgetting unitality intertwines {name}`StarAlgEquiv.arrowCongr` with
+{name}`StarAlgEquiv.arrowCongr'`. -/
 theorem toNonUnitalStarAlgHom_arrowCongr
     [Semiring A₂] [Algebra R A₂] [Star A₂]
     [Semiring A₂'] [Algebra R A₂'] [Star A₂']
@@ -174,7 +182,7 @@ theorem toNonUnitalStarAlgHom_arrowCongr
     (e₁.arrowCongr e₂ f).toNonUnitalStarAlgHom = e₁.arrowCongr' e₂ f.toNonUnitalStarAlgHom :=
   rfl
 
-/-- Conjugating a unital `⋆`-algebra homomorphism by `⋆`-algebra equivalences preserves
+/-- Conjugating a unital $`\star`-algebra homomorphism by $`\star`-algebra equivalences preserves
 injectivity. -/
 theorem arrowCongr_injective_iff
     [Semiring A₂] [Algebra R A₂] [Star A₂]
@@ -183,8 +191,8 @@ theorem arrowCongr_injective_iff
     Function.Injective (e₁.arrowCongr e₂ f) ↔ Function.Injective f :=
   arrowCongr'_injective_iff e₁ e₂ f.toNonUnitalStarAlgHom
 
-/-- Conjugating unital `⋆`-algebra homomorphisms by `⋆`-algebra equivalences preserves unitary
-conjugacy in the target. -/
+/-- Conjugating unital $`\star`-algebra homomorphisms by $`\star`-algebra equivalences preserves
+unitary conjugacy in the target. -/
 theorem exists_unitary_conj_arrowCongr_iff
     [Semiring A₂] [Algebra R A₂] [StarMul A₂]
     [Semiring A₂'] [Algebra R A₂'] [StarMul A₂']

@@ -16,65 +16,68 @@ import Mathlib.Topology.Algebra.Polynomial
 import TauCeti.Algebra.TypeAHeckeAlgebra.OcneanuTrace.Polynomial
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # Positivity of the Ocneanu traces on Wenzl's interval
 
-Let `q` be a real parameter with `Q = q ^ 2`, and give the infinite type-A Hecke algebra over
-`ℂ` the involution fixing every generator `T i`. For a Markov trace with parameter `z`, put
-`s = q * z`; its native projection parameter is `η = (z + q⁻¹) / (q + q⁻¹) = (1 + s) / (1 + Q)`.
-This file proves that the Ocneanu trace `tr_z` is positive whenever `s` is a real number between
-`0` and `Q - 1`, that is, whenever `η` lies in the closed interval between `1 / (1 + Q)` and
-`Q / (1 + Q)`:
+Let $`q` be a real parameter with $`Q = q^2`, and give the infinite type-A Hecke algebra over
+{lean}`ℂ` the involution fixing every generator $`T_i`. For a Markov trace with parameter $`z`, put
+$`s = qz`; its native projection parameter is
+$`\eta = (z + q^{-1}) / (q + q^{-1}) = (1 + s) / (1 + Q)`.
+This file proves that the Ocneanu trace $`\operatorname{tr}_z` is positive whenever $`s` is a real
+number between $`0` and $`Q - 1`, that is, whenever $`\eta` lies in the closed interval between
+$`1 / (1 + Q)` and $`Q / (1 + Q)`:
 
-* for `Q > 1` and `0 ≤ s ≤ Q - 1`
-  (`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_of_one_lt`);
-* for `Q < 1` and `Q - 1 ≤ s ≤ 0`
-  (`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_of_lt_one`);
-* for every `Q`, including `Q = 1`, with `s` in the interval between `0` and `Q - 1`
-  (`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_of_mem_uIcc`).
+* for $`Q > 1` and $`0 \le s \le Q - 1`
+  ({forward}`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_of_one_lt`);
+* for $`Q < 1` and $`Q - 1 \le s \le 0`
+  ({forward}`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_of_lt_one`);
+* for every $`Q`, including $`Q = 1`, with $`s` in the interval between $`0` and $`Q - 1`
+  ({forward}`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_of_mem_uIcc`).
 
 This is the sufficiency half of Wenzl's classification of the positive Markov traces at real
-parameters on its continuous part; the classification adds the discrete parameters `a_d(Q)`, and
+parameters on its continuous part; the classification adds the discrete parameters $`a_d(Q)`, and
 its necessity half is not proved here.
 
-The Markov trace has the cycle values `tr (ζₘ) = s ^ (m - 1)`, with generating series
-`1 + (Q - 1) * ∑ (m ≥ 1), s ^ (m - 1) * x ^ m = (1 + c * x) / (1 - s * x)`, where
-`c = Q - 1 - s`. For `Q > 1` this is the telescoping cycle-trace product of the infinite atomic
-model which gives the positive letters the weights `s / Q ^ i` and the negative letters the
-weights `c / Q ^ i`, `i ≥ 1`. No infinite alphabet is used here. Truncating that model to `N`
+The Markov trace has the cycle values $`\operatorname{tr}(\zeta_m) = s^{m - 1}`, with generating
+series $`1 + (Q - 1) \sum_{m \ge 1} s^{m - 1} x^m = (1 + cx) / (1 - sx)`, where
+$`c = Q - 1 - s`. For $`Q > 1` this is the telescoping cycle-trace product of the infinite atomic
+model which gives the positive letters the weights $`s / Q^i` and the negative letters the
+weights $`c / Q^i`, $`i \ge 1`. No infinite alphabet is used here. Truncating that model to $`N`
 letters of each sign gives a finite atomic model with nonnegative weights. Its atomic trace is
-positive (`TauCeti.TypeAHeckeAlgebra.atomicTrace_star_mul_self_nonneg`), tracial and
+positive ({name}`TauCeti.TypeAHeckeAlgebra.atomicTrace_star_mul_self_nonneg`), tracial and
 multiplicative on disjoint blocks of strands. The product of its cycle-trace factors telescopes to
-`(1 - s * t ^ N * x) * (1 + c * x) / ((1 - s * x) * (1 + c * t ^ N * x))` with `t = Q⁻¹`, so its
-cycle values tend to `s ^ (m - 1)` as `N` grows. Since the elements `ζ_λ` span the cocenter, the
-truncated atomic traces then tend to `tr_z` on every element
-(`TauCeti.TypeAHeckeAlgebra.tendsto_apply_of_tendsto_cycleWord`), and positivity passes to the
-limit (`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_of_tendsto`). For
-`Q < 1` the roles of the two signs are exchanged, with the weights `-c * Q ^ i` on the positive
-letters and `-s * Q ^ i` on the negative letters, `i ≥ 0`, and `t = Q`.
+$`(1 - s t^N x)(1 + cx) / ((1 - sx)(1 + c t^N x))` with $`t = Q^{-1}`, so its
+cycle values tend to $`s^{m - 1}` as $`N` grows. Since the elements $`\zeta_\lambda` span the
+cocenter, the truncated atomic traces then tend to $`\operatorname{tr}_z` on every element
+({name}`TauCeti.TypeAHeckeAlgebra.tendsto_apply_of_tendsto_cycleWord`), and positivity passes to the
+limit ({forward}`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_of_tendsto`).
+For $`Q < 1` the roles of the two signs are exchanged, with the weights $`-c Q^i` on the positive
+letters and $`-s Q^i` on the negative letters, $`i \ge 0`, and $`t = Q`.
 
-At `Q = 1`, that is `q = ±1`, the interval collapses to `s = 0`, or Markov parameter `z = 0`. There
-`tr_0` is the limit of the positive geometric traces with uniform weights on `r + 1` letters, whose
-Markov parameters `q / (r + 1)` tend to `0`; since the Ocneanu trace depends polynomially on its
-Markov parameter, positivity passes to this limit on every element. The three cases combine into
-one statement for every real `q`.
+At $`Q = 1`, that is $`q = \pm 1`, the interval collapses to $`s = 0`, or Markov parameter $`z = 0`.
+There $`\operatorname{tr}_0` is the limit of the positive geometric traces with uniform weights on
+$`r + 1` letters, whose Markov parameters $`q / (r + 1)` tend to $`0`; since the Ocneanu trace
+depends polynomially on its Markov parameter, positivity passes to this limit on every element. The
+three cases combine into one statement for every real $`q`.
 
 ## Main results
 
-* `TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_of_tendsto`: the Ocneanu
-  trace is positive as soon as it is a limit, on the cycle words, of positive block-multiplicative
-  traces on the finite Hecke algebras.
-* `TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_of_one_lt` and
-  `TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_of_lt_one`: positivity of
-  the Ocneanu traces on Wenzl's closed interval.
-* `TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_of_mem_uIcc`: the same
-  positivity for every real `q`, including the collapsed interval at `q = ±1`.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_of_tendsto`: the
+  Ocneanu trace is positive as soon as it is a limit, on the cycle words, of positive
+  block-multiplicative traces on the finite Hecke algebras.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_of_one_lt` and
+  {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_of_lt_one`:
+  positivity of the Ocneanu traces on Wenzl's closed interval.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_of_mem_uIcc`: the
+  same positivity for every real $`q`, including the collapsed interval at $`q = \pm 1`.
 
 ## References
 
-* H. Wenzl, *Hecke algebras of type A_n and subfactors*, Invent. Math. 92 (1988), 349–383,
+* H. Wenzl, _Hecke algebras of type $`A_n` and subfactors_, Invent. Math. 92 (1988), 349–383,
   Theorem 3.6(a), for the classification of the positive Markov traces at real parameters.
-* Yu. A. Neretin, *Some remarks on traces on the infinite-dimensional Iwahori–Hecke algebra*,
+* Yu. A. Neretin, _Some remarks on traces on the infinite-dimensional Iwahori–Hecke algebra_,
   arXiv:2101.02133, §§1.6–1.7 and §3.1, for the product models and their cycle-trace generating
   function.
 -/
@@ -91,11 +94,11 @@ variable {R : Type*} [CommRing R] [StarRing R] [PartialOrder R] [TopologicalSpac
   [IsTopologicalRing R] [ClosedIciTopology R] {q : Rˣ}
   [Fact (IsSelfAdjoint (q : R))]
 
-/-- **Positivity of the Ocneanu trace by approximation.** Let `φ a` be families of trace
-functionals on the finite Hecke algebras, multiplicative along the block maps and positive for
-the real-parameter involution. If their values on every cycle word `ζₘ` tend to the value
-`(q * z) ^ (m - 1)` of the Markov trace with parameter `z`, then the Ocneanu trace `tr_z` is
-positive. -/
+/-- *Positivity of the Ocneanu trace by approximation.* Let $`\varphi a` be families of trace
+functionals on the finite Hecke algebras, multiplicative along the block maps and positive for the
+real-parameter involution. If their values on every cycle word $`\zeta_m` tend to the value
+$`(q \cdot z)^{m - 1}` of the Markov trace with parameter {lean}`z`, then the Ocneanu trace $`tr_z`
+is positive. -/
 theorem ocneanuTrace_star_mul_self_nonneg_of_tendsto {α : Type*} {l : Filter α} [l.NeBot]
     {φ : α → ∀ n, TypeAHeckeAlgebra R q n →ₗ[R] R} {z : R}
     (hφ : ∀ a n x y, φ a n (x * y) = φ a n (y * x))
@@ -138,8 +141,8 @@ section TwoSign
 
 variable {R : Type*} [CommRing R] {N : ℕ} (q : Rˣ) (u v : Fin N → R)
 
-/-- The cycle-trace generating identity for the alphabet of `N` positive letters with weights `u`
-followed by `N` negative letters with weights `v`. -/
+/-- The cycle-trace generating identity for the alphabet of {lean}`N` positive letters with weights
+{lean}`u` followed by {lean}`N` negative letters with weights {lean}`v`. -/
 private theorem generating_function_append :
     PowerSeries.mk (fun m ↦ if m = 0 then 1 else ((q : R) ^ 2 - 1) *
         atomicTrace (fun a : Fin (N + N) ↦ (a : ℕ) < N) q (Fin.append u v) m (cycleWord q m)) *
@@ -150,10 +153,12 @@ private theorem generating_function_append :
   simpa only [Fin.prod_univ_add, Fin.val_castAdd, Fin.is_lt, ↓reduceIte, Fin.append_left,
     Fin.val_natAdd, add_lt_iff_neg_left, not_lt_zero, Fin.append_right] using h
 
-/-- **Telescoping of the truncated geometric products.** If the denominator and the numerator of
-the cycle-trace generating identity of a model are the products of the factors `1 - s * t ^ i * X`
-and `1 + c * t ^ i * X`, shifted by one step in opposite directions, then the generating series
-`G` satisfies `G * (1 - s * X) * (1 + c * t ^ N * X) = (1 - s * t ^ N * X) * (1 + c * X)`. -/
+/-- *Telescoping of the truncated geometric products.* If the denominator and the numerator of the
+cycle-trace generating identity of a model are the products of the factors
+$`1 - s \cdot t^i \cdot X` and $`1 + c \cdot t^i \cdot X`, shifted by one step in opposite
+directions, then the generating series {lean}`G` satisfies
+$`G \cdot (1 - s \cdot X) \cdot (1 + c \cdot t^N \cdot X) = (1 - s \cdot t^N \cdot X) \cdot (1 + c \cdot X)`.
+-/
 private theorem mul_eq_of_telescope {G : R⟦X⟧} {s c t : R}
     (h : G * ((∏ i ∈ Finset.range N, (1 - C (s * t ^ i) * X)) *
         ∏ i ∈ Finset.range N, (1 + C (c * t ^ (i + 1)) * X)) =
@@ -179,10 +184,11 @@ private theorem mul_eq_of_telescope {G : R⟦X⟧} {s c t : R}
 
 variable [TopologicalSpace R] [IsTopologicalRing R]
 
-/-- **Cycle values of the truncations.** Let the series `mk (g N)`, with constant coefficient `1`,
-satisfy `mk (g N) * (1 - s * X) * (1 + c * ε N * X) = (1 - s * ε N * X) * (1 + c * X)`. If
-`ε N` tends to `0`, then the coefficient of `X ^ (m + 1)` tends to that of
-`(1 + c * X) / (1 - s * X)`, which is `(s + c) * s ^ m`. -/
+/-- *Cycle values of the truncations.* Let the series $`\operatorname{mk}(g(N))`, with constant
+coefficient $`1`, satisfy
+$`mk(g(N)) \cdot (1 - s \cdot X) \cdot (1 + c \cdot \varepsilon(N) \cdot X) = (1 - s \cdot \varepsilon(N) \cdot X) \cdot (1 + c \cdot X)`.
+If $`\varepsilon N` tends to $`0`, then the coefficient of $`X^{m + 1}` tends to that of
+$`(1 + c \cdot X) / (1 - s \cdot X)`, which is $`(s + c) \cdot s^m`. -/
 private theorem tendsto_coeff_of_mul_eq {s c : R} {ε : ℕ → R} {g : ℕ → ℕ → R}
     (hε : Tendsto ε atTop (𝓝 0)) (hg₀ : ∀ N, g N 0 = 1)
     (hg : ∀ N, PowerSeries.mk (g N) * ((1 - C s * X) * (1 + C (c * ε N) * X)) =
@@ -247,12 +253,12 @@ namespace InfiniteTypeAHeckeAlgebra
 open scoped ComplexOrder
 
 open TypeAHeckeAlgebra in
-/-- **Positivity of the two-sign truncations in the limit.** Let `s + c = Q - 1` with `Q ≠ 1`, and
-`q * z = s`. Suppose that for every `N` there are nonnegative weights `u N` on `N` positive
-letters and `v N` on `N` negative letters whose cycle-trace generating identity has as
-denominator and numerator the products of the factors `1 - s * t ^ i * X` and
-`1 + c * t ^ i * X`, shifted in opposite directions, with `‖t‖ < 1`. Then the Ocneanu trace `tr_z`
-is positive. -/
+/-- *Positivity of the two-sign truncations in the limit.* Let $`s + c = Q - 1` with $`Q \ne 1`, and
+$`q \cdot z = s`. Suppose that for every $`N` there are nonnegative weights $`u(N)` on $`N` positive
+letters and $`v(N)` on $`N` negative letters whose cycle-trace generating identity has as
+denominator and numerator the products of the factors $`1 - s \cdot t^i \cdot X` and
+$`1 + c \cdot t^i \cdot X`, shifted in opposite directions, with $`\|t\| < 1`. Then the Ocneanu
+trace $`tr_z` is positive. -/
 private theorem ocneanuTrace_star_mul_self_nonneg_of_telescope (q : ℂˣ)
     [Fact (IsSelfAdjoint (q : ℂ))] {s c t z : ℂ} (hQ : (q : ℂ) ^ 2 - 1 ≠ 0)
     (hsc : s + c = (q : ℂ) ^ 2 - 1) (hqz : (q : ℂ) * z = s) (ht : ‖t‖ < 1)
@@ -290,10 +296,10 @@ private theorem ocneanuTrace_star_mul_self_nonneg_of_telescope (q : ℂˣ)
 
 variable (q : ℂˣ) [hq : Fact (IsSelfAdjoint (q : ℂ))]
 
-/-- **Positivity of the Ocneanu traces on Wenzl's interval, `Q > 1`.** Let `q` be real with
-`Q = q ^ 2 > 1`. If `q * z` is a real number between `0` and `Q - 1`, that is, if the native
-projection parameter `η = (1 + q * z) / (1 + Q)` lies between `1 / (1 + Q)` and `Q / (1 + Q)`, then
-the Ocneanu trace `tr_z` is positive for the real-parameter involution. -/
+/-- *Positivity of the Ocneanu traces on Wenzl's interval, $`Q > 1`.* Let {lean}`q` be real with
+$`Q = q^2 > 1`. If $`q \cdot z` is a real number between $`0` and $`Q - 1`, that is, if the native
+projection parameter $`\eta = (1 + q \cdot z) / (1 + Q)` lies between $`1 / (1 + Q)` and
+$`Q / (1 + Q)`, then the Ocneanu trace $`tr_z` is positive for the real-parameter involution. -/
 theorem ocneanuTrace_star_mul_self_nonneg_of_one_lt (hQ : 1 < (q : ℂ) ^ 2) {z : ℂ}
     (hz₀ : 0 ≤ (q : ℂ) * z) (hz₁ : (q : ℂ) * z ≤ (q : ℂ) ^ 2 - 1)
     (x : InfiniteTypeAHeckeAlgebra ℂ q) :
@@ -326,10 +332,10 @@ theorem ocneanuTrace_star_mul_self_nonneg_of_one_lt (hQ : 1 < (q : ℂ) ^ 2) {z 
     refine Finset.prod_congr rfl fun i _ ↦ ?_
     rw [show Q * (c * t ^ (i + 1)) = c * t ^ i by linear_combination c * t ^ i * hQt]
 
-/-- **Positivity of the Ocneanu traces on Wenzl's interval, `Q < 1`.** Let `q` be real with
-`Q = q ^ 2 < 1`. If `q * z` is a real number between `Q - 1` and `0`, that is, if the native
-projection parameter `η = (1 + q * z) / (1 + Q)` lies between `Q / (1 + Q)` and `1 / (1 + Q)`, then
-the Ocneanu trace `tr_z` is positive for the real-parameter involution. -/
+/-- *Positivity of the Ocneanu traces on Wenzl's interval, $`Q < 1`.* Let {lean}`q` be real with
+$`Q = q^2 < 1`. If $`q \cdot z` is a real number between $`Q - 1` and $`0`, that is, if the native
+projection parameter $`\eta = (1 + q \cdot z) / (1 + Q)` lies between $`Q / (1 + Q)` and
+$`1 / (1 + Q)`, then the Ocneanu trace $`tr_z` is positive for the real-parameter involution. -/
 theorem ocneanuTrace_star_mul_self_nonneg_of_lt_one (hQ : (q : ℂ) ^ 2 < 1) {z : ℂ}
     (hz₀ : (q : ℂ) ^ 2 - 1 ≤ (q : ℂ) * z) (hz₁ : (q : ℂ) * z ≤ 0)
     (x : InfiniteTypeAHeckeAlgebra ℂ q) :
@@ -364,7 +370,7 @@ theorem ocneanuTrace_star_mul_self_nonneg_of_lt_one (hQ : (q : ℂ) ^ 2 < 1) {z 
     · simp only [map_mul, map_neg]
       ring
 
-/-- At `Q = q ^ 2 = 1` the Ocneanu trace with Markov parameter zero is positive. -/
+/-- At $`Q = q^2 = 1` the Ocneanu trace with Markov parameter zero is positive. -/
 private theorem ocneanuTrace_zero_star_mul_self_nonneg_of_sq_eq_one (hQ : (q : ℂ) ^ 2 = 1)
     (x : InfiniteTypeAHeckeAlgebra ℂ q) :
     0 ≤ ocneanuTrace ℂ q 0 (star x * x) := by
@@ -390,11 +396,11 @@ private theorem ocneanuTrace_zero_star_mul_self_nonneg_of_sq_eq_one (hQ : (q : �
   simp only [eval_ocneanuPoly] at hlim
   exact ge_of_tendsto' hlim hpos
 
-/-- **Positivity of the Ocneanu traces on Wenzl's interval.** Let `q` be real and
-`Q = q ^ 2`. If `q * z` is a real number `s` in the closed interval between `0` and `Q - 1`, that
-is, if the native projection parameter `η = (1 + q * z) / (1 + Q)` lies between `1 / (1 + Q)`
-and `Q / (1 + Q)`, then the Ocneanu trace `tr_z` is positive for the real-parameter involution.
-This includes `Q = 1`, where the interval collapses to `z = 0`. -/
+/-- *Positivity of the Ocneanu traces on Wenzl's interval.* Let {lean}`q` be real and $`Q = q^2`. If
+$`q \cdot z` is a real number {lean}`s` in the closed interval between $`0` and $`Q - 1`, that is,
+if the native projection parameter $`\eta = (1 + q \cdot z) / (1 + Q)` lies between $`1 / (1 + Q)`
+and $`Q / (1 + Q)`, then the Ocneanu trace $`tr_z` is positive for the real-parameter involution.
+This includes $`Q = 1`, where the interval collapses to $`z = 0`. -/
 theorem ocneanuTrace_star_mul_self_nonneg_of_mem_uIcc {z : ℂ} {s : ℝ}
     (hs : s ∈ Set.uIcc 0 (((q : ℂ) ^ 2).re - 1)) (hz : (q : ℂ) * z = s)
     (x : InfiniteTypeAHeckeAlgebra ℂ q) :

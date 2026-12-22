@@ -7,53 +7,61 @@ module
 
 public import TauCeti.Algebra.TypeAHeckeAlgebra.CosetBasis
 public import TauCeti.Algebra.TypeAHeckeAlgebra.MarkovTrace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of the Ocneanu trace
 
-For every commutative ring `R`, unit `q : Rˣ` and parameter `z : R`, this file constructs the
-Ocneanu trace `TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace R q z` on the infinite type-A
-Hecke algebra: the `R`-linear functional `τ` with `τ 1 = 1`, `τ (x * y) = τ (y * x)`, and the
-Markov rule `τ (x * T n) = z * τ x` for `x` in the stage of the first `n + 1` strands. Together
-with the uniqueness theorem `TauCeti.InfiniteTypeAHeckeAlgebra.IsMarkovTrace.unique`, this is
-Ocneanu's theorem: for every `z` there is exactly one Markov trace with parameter `z`
-(`TauCeti.InfiniteTypeAHeckeAlgebra.existsUnique_isMarkovTrace`). No positivity is asserted.
+For every commutative ring $`R`, unit $`q : R^x` and parameter $`z : R`, this file constructs the
+Ocneanu trace {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace` applied to $`R`, $`q` and
+$`z` on the infinite type-A Hecke algebra: the $`R`-linear functional $`\tau` with $`\tau 1 = 1`,
+$`\tau(x \cdot y) = \tau(y \cdot x)`, and the Markov rule $`\tau(x \cdot T(n)) = z \cdot \tau(x)`
+for $`x` in the stage of the first $`n + 1` strands. Together with the uniqueness theorem
+{name}`TauCeti.InfiniteTypeAHeckeAlgebra.IsMarkovTrace.unique`, this is Ocneanu's theorem: for every
+$`z` there is exactly one Markov trace with parameter $`z`
+({forward}`TauCeti.InfiniteTypeAHeckeAlgebra.existsUnique_isMarkovTrace`). No positivity is
+asserted.
 
-The trace is built one strand at a time, following Jones. Write `Hₙ` for the stage of the first
-`n` strands. By the coset basis theorem (`TauCeti.InfiniteTypeAHeckeAlgebra.cosetEquiv`), every
-element of `Hₙ₊₂` is uniquely a sum `∑ m, a m * cosetRep q (n + 1) m` with coefficients in
-`Hₙ₊₁`, where `cosetRep q (n + 1) m = T n * cosetRep q n m` for `m ≤ n` and the last
-representative is `1`. A trace `φ` on `Hₙ₊₁` extends to `Hₙ₊₂` by sending this sum to
-`φ (a (n + 1)) + z * ∑ (m ≤ n), φ (cosetRep q n m * a m)`, so that `a * T n * b ↦ z * φ (b * a)`
-for `a`, `b` in `Hₙ₊₁`. That the extension is again a trace is checked on the decomposition
-`Hₙ₊₂ = Hₙ₊₁ + Hₙ₊₁ Tₙ Hₙ₊₁` (`TauCeti.InfiniteTypeAHeckeAlgebra.toSubmodule_stage_add_two`),
-using the same decomposition of `Hₙ₊₁` one level down, the quadratic relation and the braid
-relation. The stage traces are compatible, so they glue to a functional on the union of the
-stages.
+The trace is built one strand at a time, following Jones. Write $`H_n` for the stage of the first
+$`n` strands. By the coset basis theorem ({name}`TauCeti.InfiniteTypeAHeckeAlgebra.cosetEquiv`),
+every element of $`H_{n+2}` is uniquely a sum
+$`\sum_m a(m) \cdot \operatorname{cosetRep}(q, n + 1, m)` with coefficients in $`H_{n+1}`, where
+$`\operatorname{cosetRep}(q, n + 1, m) = T(n) \cdot \operatorname{cosetRep}(q, n, m)` for $`m \le n`
+and the last representative is $`1`. A trace $`\varphi` on $`H_{n+1}` extends to $`H_{n+2}` by
+sending this sum to
+$`\varphi(a(n + 1)) + z \cdot \sum_{m \le n} \varphi(\operatorname{cosetRep}(q, n, m) \cdot a(m))`,
+so that $`a \cdot T(n) \cdot b \mapsto z \cdot \varphi(b \cdot a)` for $`a`, $`b` in $`H_{n+1}`.
+That the extension is again a trace is checked on the decomposition
+$`H_{n+2} = H_{n+1} + H_{n+1} T_n H_{n+1}`
+({name}`TauCeti.InfiniteTypeAHeckeAlgebra.toSubmodule_stage_add_two`), using the same decomposition
+of $`H_{n+1}` one level down, the quadratic relation and the braid relation. The stage traces are
+compatible, so they glue to a functional on the union of the stages.
 
 ## Main definitions
 
-* `TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace`: the Ocneanu trace with parameter `z`.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace`: the Ocneanu trace with parameter $`z`.
 
 ## Main results
 
-* `TauCeti.InfiniteTypeAHeckeAlgebra.isMarkovTrace_ocneanuTrace`: the Ocneanu trace is a Markov
-  trace with parameter `z`.
-* `TauCeti.InfiniteTypeAHeckeAlgebra.IsMarkovTrace.eq_ocneanuTrace` and
-  `TauCeti.InfiniteTypeAHeckeAlgebra.existsUnique_isMarkovTrace`: **Ocneanu's theorem**, every
-  Markov trace with parameter `z` is the Ocneanu trace, and there is exactly one.
-* `TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_eq_indexCharacter` and
-  `TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_eq_signCharacter`: at `z = q` and `z = -q⁻¹`
-  the Ocneanu trace is the corresponding character.
-* `TauCeti.TypeAHeckeAlgebra.eq_ocneanuTrace_toInfinite`: a normalized, tracial family of
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.isMarkovTrace_ocneanuTrace`: the Ocneanu trace is a
+  Markov trace with parameter $`z`.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.IsMarkovTrace.eq_ocneanuTrace` and
+  {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.existsUnique_isMarkovTrace`: *Ocneanu's theorem*,
+  every Markov trace with parameter $`z` is the Ocneanu trace, and there is exactly one.
+* {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_eq_indexCharacter` and
+  {forward}`TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_eq_signCharacter`: at $`z = q` and
+  $`z = -q^{-1}` the Ocneanu trace is the corresponding character.
+* {forward}`TauCeti.TypeAHeckeAlgebra.eq_ocneanuTrace_toInfinite`: a normalized, tracial family of
   functionals on the finite Hecke algebras, compatible with the tower maps and satisfying the
   Markov rule, is the Ocneanu trace restricted to each finite algebra.
 
 ## References
 
-* V. F. R. Jones, *Hecke algebra representations of braid groups and link polynomials*,
+* V. F. R. Jones, _Hecke algebra representations of braid groups and link polynomials_,
   Ann. of Math. 126 (1987), 335–388, Section 5 (Theorem 5.1 and its proof).
-* C. Kassel and V. Turaev, *Braid Groups*, Springer GTM 247 (2008), Chapter 4.
+* C. Kassel and V. Turaev, _Braid Groups_, Springer GTM 247 (2008), Chapter 4.
 -/
 
 public section
@@ -69,17 +77,17 @@ section StageTrace
 /-! ### Extending a trace from one stage to the next -/
 
 variable (q) in
-/-- The inclusion of the stage `n` into the stage `n + 1`. -/
+/-- The inclusion of the stage {lean}`n` into the stage $`n + 1`. -/
 private abbrev incl (n : ℕ) : stage R q n →ₐ[R] stage R q (n + 1) :=
   Subalgebra.inclusion (stage_mono n.le_succ)
 
 variable (q) in
-/-- The generator `T n`, which adds the last strand, as an element of the stage `n + 2`. -/
+/-- The generator {lean}`T q n`, which adds the last strand, as an element of the stage $`n + 2`. -/
 private abbrev lastT (n : ℕ) : stage R q (n + 2) :=
   ⟨T q n, T_mem_stage (by omega)⟩
 
 variable (q) in
-/-- The coset representative `cosetRep q n m` as an element of the stage `n + 1`. -/
+/-- The coset representative {lean}`cosetRep q n m` as an element of the stage $`n + 1`. -/
 private abbrev rep (n m : ℕ) : stage R q (n + 1) :=
   ⟨cosetRep q n m, cosetRep_mem_stage n m⟩
 
@@ -91,7 +99,7 @@ private theorem lastT_mul_lastT_mul {n : ℕ} (y : stage R q (n + 2)) :
     lastT q n * (lastT q n * y) = ((q : R) - ↑q⁻¹) • (lastT q n * y) + y := by
   rw [← mul_assoc, lastT_mul_lastT, add_mul, smul_mul_assoc, one_mul]
 
-/-- An element of the stage `n` commutes with the generator `T n`. -/
+/-- An element of the stage {lean}`n` commutes with the generator {lean}`T q n`. -/
 private theorem commute_lastT {n : ℕ} (c : stage R q n) :
     Commute (lastT q n) (incl q (n + 1) (incl q n c)) :=
   Subtype.ext (commute_T_of_mem_stage le_rfl c.property).eq
@@ -106,8 +114,9 @@ private theorem lastT_braid_assoc (n : ℕ) (y : stage R q (n + 3)) :
       incl q (n + 2) (lastT q n) * (lastT q (n + 1) * (incl q (n + 2) (lastT q n) * y)) := by
   simp only [← mul_assoc, lastT_braid]
 
-/-- `T * (c * T' * d) * T = (c * T') * T * (T' * d)` for `c`, `d` in the stage `n + 1`, where `T'`
-and `T` are the last two generators, by the braid relation. -/
+/-- $`T \cdot (c \cdot T' \cdot d) \cdot T = (c \cdot T') \cdot T \cdot (T' \cdot d)` for {lean}`c`,
+{lean}`d` in the stage $`n + 1`, where $`T'` and {name}`T` are the last two generators, by the braid
+relation. -/
 private theorem lastT_mul_incl_mul_lastT {n : ℕ} (c d : stage R q (n + 1)) :
     lastT q (n + 1) * incl q (n + 2) (incl q (n + 1) c * lastT q n * incl q (n + 1) d) *
         lastT q (n + 1) =
@@ -120,8 +129,9 @@ private theorem lastT_mul_rep {n m : ℕ} (h : m ≤ n) :
     lastT q n * incl q (n + 1) (rep q n m) = rep q (n + 1) m :=
   Subtype.ext (cosetRep_succ h).symm
 
-/-- A functional `ψ` on the stage `n + 2` satisfies `ψ (x * y) = ψ (y * x)` for every `y` once this
-holds for `y` in the stage `n + 1` and for `y = a * T n * b` with `a`, `b` in the stage `n + 1`. -/
+/-- A functional {lean}`ψ` on the stage $`n + 2` satisfies {lean}`ψ (x * y) = ψ (y * x)` for every
+{lean}`y` once this holds for {lean}`y` in the stage $`n + 1` and for $`y = a \cdot T(n) \cdot b`
+with $`a`, $`b` in the stage $`n + 1`. -/
 private theorem stage_map_mul_comm {n : ℕ} {ψ : stage R q (n + 2) →ₗ[R] R}
     {x : stage R q (n + 2)} (h₁ : ∀ b, ψ (x * incl q (n + 1) b) = ψ (incl q (n + 1) b * x))
     (h₂ : ∀ a b, ψ (x * (incl q (n + 1) a * lastT q n * incl q (n + 1) b)) =
@@ -137,9 +147,10 @@ private theorem stage_map_mul_comm {n : ℕ} {ψ : stage R q (n + 2) →ₗ[R] R
 
 variable (z : R)
 
-/-- The extension of a functional `φ` on the stage `n + 1` to the stage `n + 2`: in the coset
-coordinates `x = ∑ m, a m * cosetRep q (n + 1) m`, it sends `x` to
-`φ (a (n + 1)) + z * ∑ (m ≤ n), φ (cosetRep q n m * a m)`. -/
+/-- The extension of a functional {lean}`φ` on the stage $`n + 1` to the stage $`n + 2`: in the
+coset coordinates $`x = \sum_m a(m) \cdot \operatorname{cosetRep}(q, n + 1, m)`, it sends $`x` to
+$`\varphi(a(n + 1)) + z \cdot \sum_{m \le n} \varphi(\operatorname{cosetRep}(q, n, m) \cdot a(m))`.
+-/
 private noncomputable def extend {n : ℕ} (φ : stage R q (n + 1) →ₗ[R] R) :
     stage R q (n + 2) →ₗ[R] R :=
   LinearMap.lsum R (fun _ : Fin (n + 2) ↦ stage R q (n + 1)) R
@@ -149,7 +160,7 @@ private noncomputable def extend {n : ℕ} (φ : stage R q (n + 1) →ₗ[R] R) 
 
 variable {n : ℕ} (φ : stage R q (n + 1) →ₗ[R] R)
 
-/-- The extension agrees with `φ` on the stage `n + 1`. -/
+/-- The extension agrees with {lean}`φ` on the stage $`n + 1`. -/
 private theorem extend_incl (b : stage R q (n + 1)) : extend z φ (incl q (n + 1) b) = φ b := by
   simp [extend, -LinearMap.lsum_apply, LinearMap.lsum_piSingle]
 
@@ -161,7 +172,8 @@ private theorem extend_incl_mul_rep (m : Fin (n + 1)) (a : stage R q (n + 1)) :
 
 variable {φ}
 
-/-- The defining property of the extension of a trace: `a * T n * b ↦ z * φ (b * a)`. -/
+/-- The defining property of the extension of a trace:
+$`a \cdot T(n) \cdot b \mapsto z \cdot \varphi(b \cdot a)`. -/
 private theorem extend_incl_mul_lastT_mul_incl (hφ : ∀ x y, φ (x * y) = φ (y * x))
     (a b : stage R q (n + 1)) :
     extend z φ (incl q (n + 1) a * lastT q n * incl q (n + 1) b) = z * φ (b * a) := by
@@ -175,19 +187,19 @@ private theorem extend_incl_mul_lastT_mul_incl (hφ : ∀ x y, φ (x * y) = φ (
   rw [hm, extend_incl_mul_rep, ← mul_assoc, hφ]
   simp only [mul_assoc]
 
-/-- `b * T n ↦ z * φ b`. -/
+/-- $`b \cdot T(n) \mapsto z \cdot \varphi(b)`. -/
 private theorem extend_incl_mul_lastT (hφ : ∀ x y, φ (x * y) = φ (y * x))
     (b : stage R q (n + 1)) : extend z φ (incl q (n + 1) b * lastT q n) = z * φ b := by
   have h := extend_incl_mul_lastT_mul_incl z hφ b 1
   rwa [map_one, mul_one, one_mul] at h
 
-/-- `T n * b ↦ z * φ b`. -/
+/-- $`T(n) \cdot b \mapsto z \cdot \varphi(b)`. -/
 private theorem extend_lastT_mul_incl (hφ : ∀ x y, φ (x * y) = φ (y * x))
     (b : stage R q (n + 1)) : extend z φ (lastT q n * incl q (n + 1) b) = z * φ b := by
   have h := extend_incl_mul_lastT_mul_incl z hφ 1 b
   rwa [map_one, one_mul, mul_one] at h
 
-/-- `b * T n * T n ↦ ((q - q⁻¹) * z + 1) * φ b`. -/
+/-- $`b \cdot T(n) \cdot T(n) \mapsto ((q - q^{-1}) \cdot z + 1) \cdot \varphi(b)`. -/
 private theorem extend_incl_mul_lastT_mul_lastT (hφ : ∀ x y, φ (x * y) = φ (y * x))
     (b : stage R q (n + 1)) :
     extend z φ (incl q (n + 1) b * lastT q n * lastT q n) =
@@ -201,7 +213,7 @@ private theorem extend_incl_mul_lastT_mul_lastT (hφ : ∀ x y, φ (x * y) = φ 
         rw [extend_incl_mul_lastT z hφ, extend_incl]
         ring
 
-/-- The extension of a trace is tracial against the stage `n + 1`. -/
+/-- The extension of a trace is tracial against the stage $`n + 1`. -/
 private theorem extend_incl_mul_comm (hφ : ∀ x y, φ (x * y) = φ (y * x))
     (b : stage R q (n + 1)) (x : stage R q (n + 2)) :
     extend z φ (incl q (n + 1) b * x) = extend z φ (x * incl q (n + 1) b) := by
@@ -217,7 +229,7 @@ private theorem extend_incl_mul_comm (hφ : ∀ x y, φ (x * y) = φ (y * x))
       _ = extend z φ (incl q (n + 1) a * lastT q n * incl q (n + 1) c * incl q (n + 1) b) := by
           simp only [map_mul, mul_assoc]
 
-/-- `T n * T n * b ↦ ((q - q⁻¹) * z + 1) * φ b`. -/
+/-- $`T(n) \cdot T(n) \cdot b \mapsto ((q - q^{-1}) \cdot z + 1) \cdot \varphi(b)`. -/
 private theorem extend_lastT_mul_lastT_mul_incl (hφ : ∀ x y, φ (x * y) = φ (y * x))
     (b : stage R q (n + 1)) :
     extend z φ (lastT q n * (lastT q n * incl q (n + 1) b)) =
@@ -231,8 +243,8 @@ section Step
 
 variable {m : ℕ} {φ : stage R q (m + 1) →ₗ[R] R}
 
-/-- `T * w * T ↦ ((q - q⁻¹) * z + 1) * φ₁ w`, where `φ₁` is the extension of `φ` and `T` is the
-generator adding the strand after it. -/
+/-- $`T \cdot w \cdot T \mapsto ((q - q^{-1}) \cdot z + 1) \cdot \varphi_1(w)`, where $`\varphi_1`
+is the extension of {lean}`φ` and {name}`T` is the generator adding the strand after it. -/
 private theorem extend_extend_lastT_mul_incl_mul_lastT (hφ : ∀ x y, φ (x * y) = φ (y * x))
     (hφ' : ∀ x y, extend z φ (x * y) = extend z φ (y * x)) (w : stage R q (m + 2)) :
     extend z (extend z φ) (lastT q (m + 1) * incl q (m + 2) w * lastT q (m + 1)) =
@@ -257,8 +269,8 @@ private theorem extend_extend_lastT_mul_incl_mul_lastT (hφ : ∀ x y, φ (x * y
           rw [extend_incl_mul_lastT_mul_incl z hφ]
           ring
 
-/-- The value of `a * T * b * T` for `a = c' * T' * d'` and `b = c * T' * d`, where `T'` and `T`
-are the last two generators. -/
+/-- The value of $`a \cdot T \cdot b \cdot T` for $`a = c' \cdot T' \cdot d'` and
+$`b = c \cdot T' \cdot d`, where $`T'` and {name}`T` are the last two generators. -/
 private theorem extend_extend_mul_lastT_mul_mul_lastT
     (hφ' : ∀ x y, extend z φ (x * y) = extend z φ (y * x)) (hφ : ∀ x y, φ (x * y) = φ (y * x))
     (c d c' d' : stage R q (m + 1)) :
@@ -291,8 +303,8 @@ private theorem extend_extend_mul_lastT_mul_mul_lastT
         rw [lastT_mul_lastT_mul, map_add, map_smul, smul_eq_mul]
     _ = _ := by rw [extend_incl_mul_lastT_mul_incl z hφ]
 
-/-- The pairing `(a, b) ↦ ψ (a * T * b * T)` is symmetric when one argument lies in the stage
-`m + 1`, where `T` is the last generator. -/
+/-- The pairing $`(a, b) \mapsto \psi(a \cdot T \cdot b \cdot T)` is symmetric when one argument
+lies in the stage $`m + 1`, where {name}`T` is the last generator. -/
 private theorem extend_extend_mul_lastT_mul_incl_comm (hφ : ∀ x y, φ (x * y) = φ (y * x))
     (hφ' : ∀ x y, extend z φ (x * y) = extend z φ (y * x)) (a : stage R q (m + 2))
     (c : stage R q (m + 1)) :
@@ -317,8 +329,8 @@ private theorem extend_extend_mul_lastT_mul_incl_comm (hφ : ∀ x y, φ (x * y)
           incl q (m + 2) a * lastT q (m + 1)) := by
         rw [map_mul (incl q (m + 2)), ← mul_assoc (lastT q (m + 1)), (commute_lastT c).eq]
 
-/-- The pairing `(a, b) ↦ ψ (a * T * b * T)` on the stage `m + 2`, where `ψ` is the second
-extension of `φ` and `T` the last generator, is symmetric. -/
+/-- The pairing $`(a, b) \mapsto \psi(a \cdot T \cdot b \cdot T)` on the stage $`m + 2`, where
+$`\psi` is the second extension of {lean}`φ` and {name}`T` the last generator, is symmetric. -/
 private theorem extend_extend_mul_lastT_mul_mul_lastT_comm (hφ : ∀ x y, φ (x * y) = φ (y * x))
     (hφ' : ∀ x y, extend z φ (x * y) = extend z φ (y * x)) (a b : stage R q (m + 2)) :
     extend z (extend z φ)
@@ -367,7 +379,7 @@ private theorem extend_extend_mul_lastT_mul_mul_lastT_comm (hφ : ∀ x y, φ (x
       rw [LinearMap.flip_apply, ← LinearMap.flip_apply (f := G), hC])
   simpa only [hG, LinearMap.flip_apply] using LinearMap.congr_fun h b
 
-/-- The second extension of `φ` is tracial against the last generator. -/
+/-- The second extension of {lean}`φ` is tracial against the last generator. -/
 private theorem extend_extend_lastT_mul_comm (hφ : ∀ x y, φ (x * y) = φ (y * x))
     (hφ' : ∀ x y, extend z φ (x * y) = extend z φ (y * x)) (y : stage R q (m + 3)) :
     extend z (extend z φ) (lastT q (m + 1) * y) = extend z (extend z φ) (y * lastT q (m + 1)) := by
@@ -377,8 +389,8 @@ private theorem extend_extend_lastT_mul_comm (hφ : ∀ x y, φ (x * y) = φ (y 
     simp only [← mul_assoc]
     exact extend_extend_mul_lastT_mul_mul_lastT_comm z hφ hφ' b a
 
-/-- **The induction step.** If a functional `φ` on the stage `m + 1` and its extension to the
-stage `m + 2` are traces, then so is the extension of the extension to the stage `m + 3`. -/
+/-- *The induction step.* If a functional {lean}`φ` on the stage $`m + 1` and its extension to the
+stage $`m + 2` are traces, then so is the extension of the extension to the stage $`m + 3`. -/
 private theorem extend_extend_mul_comm (hφ : ∀ x y, φ (x * y) = φ (y * x))
     (hφ' : ∀ x y, extend z φ (x * y) = extend z φ (y * x)) (x y : stage R q (m + 3)) :
     extend z (extend z φ) (x * y) = extend z (extend z φ) (y * x) := by
@@ -398,7 +410,7 @@ end Step
 /-! ### The traces on the stages -/
 
 variable (q) in
-/-- The trace on the stage `n + 1` with Markov parameter `z`, obtained from the scalars by
+/-- The trace on the stage $`n + 1` with Markov parameter {lean}`z`, obtained from the scalars by
 extending one strand at a time. -/
 private noncomputable def stageTrace : (n : ℕ) → stage R q (n + 1) →ₗ[R] R
   | 0 => ((indexCharacter R q).comp (stage R q 1).val).toLinearMap
@@ -447,10 +459,11 @@ private theorem traceFun_eq (z : R) {n : ℕ} {x : InfiniteTypeAHeckeAlgebra R q
     (stageTrace_eq_of_le z (le_max_right _ n) hx)
 
 variable (R q) in
-/-- **The Ocneanu trace** with parameter `z`: the unique normalized trace on the infinite type-A
-Hecke algebra satisfying the Markov rule `τ (x * T n) = z * τ x` for `x` in the stage of the
-first `n + 1` strands (`TauCeti.InfiniteTypeAHeckeAlgebra.isMarkovTrace_ocneanuTrace` and
-`TauCeti.InfiniteTypeAHeckeAlgebra.IsMarkovTrace.eq_ocneanuTrace`). -/
+/-- *The Ocneanu trace* with parameter {lean}`z`: the unique normalized trace on the infinite type-A
+Hecke algebra satisfying the Markov rule $`\tau(x \cdot T(n)) = z \cdot \tau(x)` for $`x` in the
+stage of the first $`n + 1` strands
+({forward}`TauCeti.InfiniteTypeAHeckeAlgebra.isMarkovTrace_ocneanuTrace` and
+{forward}`TauCeti.InfiniteTypeAHeckeAlgebra.IsMarkovTrace.eq_ocneanuTrace`). -/
 noncomputable def ocneanuTrace (z : R) : InfiniteTypeAHeckeAlgebra R q →ₗ[R] R where
   toFun := traceFun q z
   map_add' x y := by
@@ -467,8 +480,8 @@ private theorem ocneanuTrace_eq_stageTrace (z : R) {n : ℕ} {x : InfiniteTypeAH
     (hx : x ∈ stage R q (n + 1)) : ocneanuTrace R q z x = stageTrace q z n ⟨x, hx⟩ :=
   traceFun_eq z hx
 
-/-- **Existence of the Ocneanu trace.** The Ocneanu trace is a Markov trace with parameter
-`z`. -/
+/-- *Existence of the Ocneanu trace.* The Ocneanu trace is a Markov trace with parameter
+{lean}`z`. -/
 theorem isMarkovTrace_ocneanuTrace (z : R) : IsMarkovTrace z (ocneanuTrace R q z) where
   map_one := by
     rw [ocneanuTrace_eq_stageTrace z (n := 0) (one_mem _), stageTrace_zero, map_one]
@@ -486,13 +499,13 @@ theorem isMarkovTrace_ocneanuTrace (z : R) : IsMarkovTrace z (ocneanuTrace R q z
     rw [ocneanuTrace_eq_stageTrace z hxT, ocneanuTrace_eq_stageTrace z hx, e, stageTrace_succ,
       extend_incl_mul_lastT z (stageTrace_mul_comm z n)]
 
-/-- **Ocneanu's theorem.** Every Markov trace with parameter `z` is the Ocneanu trace. -/
+/-- *Ocneanu's theorem.* Every Markov trace with parameter {lean}`z` is the Ocneanu trace. -/
 theorem IsMarkovTrace.eq_ocneanuTrace {z : R} {τ : InfiniteTypeAHeckeAlgebra R q →ₗ[R] R}
     (hτ : IsMarkovTrace z τ) : τ = ocneanuTrace R q z :=
   hτ.unique (isMarkovTrace_ocneanuTrace z)
 
-/-- **Ocneanu's theorem.** For every parameter `z` there is exactly one Markov trace with
-parameter `z`. -/
+/-- *Ocneanu's theorem.* For every parameter {lean}`z` there is exactly one Markov trace with
+parameter {lean}`z`. -/
 theorem existsUnique_isMarkovTrace (z : R) :
     ∃! τ : InfiniteTypeAHeckeAlgebra R q →ₗ[R] R, IsMarkovTrace z τ :=
   ⟨ocneanuTrace R q z, isMarkovTrace_ocneanuTrace z, fun _ hτ ↦ hτ.eq_ocneanuTrace⟩
@@ -502,22 +515,22 @@ theorem existsUnique_isMarkovTrace (z : R) :
 theorem ocneanuTrace_one (z : R) : ocneanuTrace R q z 1 = 1 :=
   (isMarkovTrace_ocneanuTrace z).map_one
 
-/-- Every generator has trace `z`. -/
+/-- Every generator has trace {lean}`z`. -/
 @[simp]
 theorem ocneanuTrace_T (z : R) (i : ℕ) : ocneanuTrace R q z (T q i) = z := by
   simpa using (isMarkovTrace_ocneanuTrace z).map_mul_T (one_mem (stage R q (i + 1)))
 
-/-- The inverse of every generator has trace `z - (q - q⁻¹)`. -/
+/-- The inverse of every generator has trace $`z - (q - q^{-1})`. -/
 theorem ocneanuTrace_val_inv_unitT (z : R) (i : ℕ) :
     ocneanuTrace R q z ↑(unitT q i)⁻¹ = z - ((q : R) - ↑q⁻¹) := by
   simpa using (isMarkovTrace_ocneanuTrace z).map_mul_val_inv_unitT (one_mem (stage R q (i + 1)))
 
-/-- At `z = q` the Ocneanu trace is the index character `T i ↦ q`. -/
+/-- At $`z = q` the Ocneanu trace is the index character $`T i \mapsto q`. -/
 theorem ocneanuTrace_eq_indexCharacter :
     ocneanuTrace R q q = (indexCharacter R q).toLinearMap :=
   isMarkovTrace_indexCharacter.eq_ocneanuTrace.symm
 
-/-- At `z = -q⁻¹` the Ocneanu trace is the sign character `T i ↦ -q⁻¹`. -/
+/-- At $`z = -q^{-1}` the Ocneanu trace is the sign character $`T i \mapsto -q^{-1}`. -/
 theorem ocneanuTrace_eq_signCharacter :
     ocneanuTrace R q (-↑q⁻¹) = (signCharacter R q).toLinearMap :=
   isMarkovTrace_signCharacter.eq_ocneanuTrace.symm
@@ -530,11 +543,11 @@ open InfiniteTypeAHeckeAlgebra
 
 variable {R : Type*} [CommRing R] {q : Rˣ}
 
-/-- **Finite Markov towers are restrictions of the Ocneanu trace.** A family of linear
-functionals `φ n` on the Hecke algebras on `n` strands which is normalized on zero strands,
+/-- *Finite Markov towers are restrictions of the Ocneanu trace.* A family of linear functionals
+{lean}`φ n` on the Hecke algebras on {lean}`n` strands which is normalized on zero strands,
 compatible with the tower maps, tracial at each level, and satisfies the Markov rule
-`φ (n + 2) (strandIncl R q (n + 1) x * T q (Fin.last n)) = z * φ (n + 1) x` for the last
-generator, is the Ocneanu trace with parameter `z` restricted along `toInfinite`. -/
+{lean}`∀ x, φ (n + 2) (strandIncl R q (n + 1) x * T q (Fin.last n)) = z * φ (n + 1) x` for the last
+generator, is the Ocneanu trace with parameter {lean}`z` restricted along {name}`toInfinite`. -/
 theorem eq_ocneanuTrace_toInfinite {z : R} (φ : ∀ n, TypeAHeckeAlgebra R q n →ₗ[R] R)
     (h_one : φ 0 1 = 1) (h_incl : ∀ n x, φ (n + 1) (strandIncl R q n x) = φ n x)
     (h_comm : ∀ n x y, φ n (x * y) = φ n (y * x))

@@ -8,17 +8,21 @@ module
 public import Mathlib.Algebra.Ring.Subring.Basic
 public import Mathlib.GroupTheory.Subgroup.Center
 import Mathlib.Algebra.GroupWithZero.Center
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Units in the center of a division ring
 
-A unit of a division ring `D` lies in the center `Subring.center D` if and only if it lies in the
-center `Subgroup.center Dˣ` of the unit group.
+A unit of a division ring $`D` lies in the center $`Z(D)` (the subring {name}`Subring.center`)
+if and only if it lies in the center $`Z(D^\times)` of the unit group (the subgroup
+{name}`Subgroup.center`).
 
 ## Main statements
 
-* `Units.val_mem_subringCenter_iff`: a unit of `D` is central in `D` if and only if it is central
-  in `Dˣ`.
+* {forward}`Units.val_mem_subringCenter_iff`: a unit of $`D` is central in $`D` if and only if it is
+  central in $`D^x`.
 -/
 
 public section
@@ -27,8 +31,8 @@ namespace Units
 
 variable {D : Type*} [DivisionRing D]
 
-/-- A unit of the division ring `D` lies in the center of `D` if and only if it lies in the
-center of the unit group `Dˣ`. -/
+/-- A unit of the division ring {lean}`D` lies in the center of {lean}`D` if and only if it lies in
+the center of the unit group $`D^x`. -/
 theorem val_mem_subringCenter_iff {u : Dˣ} :
     (u : D) ∈ Subring.center D ↔ u ∈ Subgroup.center Dˣ := by
   rw [← SetLike.mem_coe, ← SetLike.mem_coe (x := u), Subring.coe_center, Subgroup.coe_center,

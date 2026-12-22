@@ -8,15 +8,18 @@ module
 public import TauCeti.Algebra.Vertex.Module.Basic
 public import TauCeti.Algebra.Vertex.Module.Pullback
 public import TauCeti.Algebra.Vertex.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting weak modules to stable subspaces
 
 A subspace stable under every state mode carries restricted fields satisfying the full
 module Jacobi identity. The source is the weak-submodule notion in Popov and Rastelli's
-Lean_VOA project, `VOA/Modules/WeakModule.lean` at revision
-faedf8eb9e3fe275d3ac09e645aac694e496e965. We reuse the native `Submodule` and
-`VertexOperator.restrict` carriers.
+Lean\_VOA project, [VOA/Modules/WeakModule.lean][WeakModule] at revision
+faedf8eb9e3fe275d3ac09e645aac694e496e965. We reuse the native {name}`Submodule` and
+{name}`VertexOperator.restrict` carriers.
 
 The generated all-mode stable subspace is the smallest stable subspace containing a
 given linear subspace. Its membership characterization, monotonicity and minimality
@@ -24,6 +27,7 @@ support reasoning about generated relations. Stability, restriction and stable c
 are compatible with pullback along a vertex-algebra morphism; a surjective state map
 reflects stability and preserves the generated stable subspace.
 
+[WeakModule]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Modules/WeakModule.lean
 -/
 
 public section
@@ -59,7 +63,7 @@ theorem isStable_top (B : A.WeakModule M) : B.IsStable ⊤ := by
 
 /-- A stable subspace carries a weak-module structure through the restricted fields.
 Each field is the restriction of the ambient field, and its modes agree after inclusion
-(see `restrict_field_apply` and `coe_ncoeff_restrict_apply`). -/
+(see {forward}`restrict_field_apply` and {forward}`coe_ncoeff_restrict_apply`). -/
 def restrict (B : A.WeakModule M) (p : Submodule R M) (hB : B.IsStable p) :
     A.WeakModule p where
   field :=

@@ -9,66 +9,74 @@ public import TauCeti.Algebra.Cellular.CellModule
 public import TauCeti.Algebra.TemperleyLieb.Category.Algebra
 public import TauCeti.Algebra.TemperleyLieb.Category.Dagger
 public import TauCeti.Algebra.TemperleyLieb.Category.Factorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cellular basis of the Temperley–Lieb diagram algebras
 
-Cutting a planar matching of `n + n` points along its through strands splits it into a bottom
-and a top half-diagram on `n` points with the same number `k` of defects
-(`TauCeti.PlanarMatching.sigmaHalfDiagramsEquiv`). Read in the diagram algebra
-`TauCeti.TLAlg R δ n`, this makes the diagram basis a **cellular basis** in the sense of Graham and
-Lehrer (`TauCeti.TLAlg.cellularBasis`):
+Cutting a planar matching of $`n + n` points along its through strands splits it into a bottom and a
+top half-diagram on $`n` points with the same number $`k` of defects
+({name}`TauCeti.PlanarMatching.sigmaHalfDiagramsEquiv`). Read in the diagram algebra
+$`\operatorname{TLAlg}(R, \delta, n)` ({name}`TauCeti.TLAlg`), this makes the diagram basis a
+*cellular basis* in the sense of Graham and Lehrer ({forward}`TauCeti.TLAlg.cellularBasis`):
 
-* the cells are the through-strand counts `k : Fin (n + 1)`, ordered as numbers, and the cell `k`
-  is indexed by the half-diagrams `HalfDiagram n k`;
-* for half-diagrams `s` and `t` with `k` defects, the basis vector `C_k(s, t)` is the diagram
-  with bottom half `t` and top half `s`, that is `t ≫ s†`, where a half-diagram is read as the
-  string-surjective diagram `n → k` it bounds and `s† : k → n` is the vertical reflection of `s`
-  (`TauCeti.TLAlg.cellularBasis_basis_eq_comp`);
+* the cells are the through-strand counts {forward_lean (ns := TauCeti.TLAlg)}`(k : Fin (n + 1))`,
+  ordered as numbers, and the cell $`k` is indexed by the half-diagrams
+  {forward_lean (ns := TauCeti.TLAlg)}`HalfDiagram n k`;
+* for half-diagrams $`s` and $`t` with $`k` defects, the basis vector $`C_k(s, t)` is the diagram
+  with bottom half $`t` and top half $`s`, that is $`t \gg s^\dagger`, where a half-diagram is read
+  as the string-surjective diagram $`n \to k` it bounds and $`s^\dagger : k \to n` is the vertical
+  reflection of $`s` ({forward}`TauCeti.TLAlg.cellularBasis_basis_eq_comp`);
 * the anti-involution is the star of the diagram algebra, turning diagrams upside down, which
   exchanges the two halves.
 
-The cellular axiom is the observation that stacking a diagram `a` on top of `C_k(s, t)` only
-changes the top half: by the through-strand factorization, the diagram `s† ≫ a : k → n` either
-keeps all `k` through strands, and is then `δ ^ e` times the reflection of a single half-diagram
-`u` (`TauCeti.TLCat.diagBasis_glue_comp_linearize_map`), or it has fewer through strands, and then
-so does the whole stack (`TauCeti.TLCat.diagBasis_glue_comp_linearize_map_mem_span`). Since
-Mathlib's product on endomorphisms reverses composition, `a * C_k(s, t) = C_k(s, t) ≫ a` is
-`a` stacked on top.
+The cellular axiom is the observation that stacking a diagram $`a` on top of $`C_k(s, t)` only
+changes the top half: by the through-strand factorization, the diagram $`s^\dagger \gg a : k \to n`
+either keeps all $`k` through strands, and is then $`\delta^e` times the reflection of a single
+half-diagram $`u` ({name}`TauCeti.TLCat.diagBasis_glue_comp_linearize_map`), or it has fewer through
+strands, and then so does the whole stack
+({name}`TauCeti.TLCat.diagBasis_glue_comp_linearize_map_mem_span`). Since Mathlib's product on
+endomorphisms reverses composition, $`a \cdot C_k(s, t) = C_k(s, t) \gg a` is $`a` stacked on top.
 
-The Gram matrix of the cell `k` is the cell form of half-diagrams: its entry at `t` and `u` is
-`δ ^ e` when the closure `u† ≫ t : k → k` keeps all `k` through strands and closes `e` circles,
-and `0` otherwise (`TauCeti.TLAlg.gramMatrix_cellularBasis`). Its determinants are the
-Temperley–Lieb Gram determinants, which control the semisimplicity of the algebras.
+The Gram matrix of the cell $`k` is the cell form of half-diagrams: its entry at $`t` and $`u` is
+$`\delta^e` when the closure $`u^\dagger \gg t : k \to k` keeps all $`k` through strands and closes
+$`e` circles, and $`0` otherwise ({forward}`TauCeti.TLAlg.gramMatrix_cellularBasis`). Its
+determinants are the Temperley–Lieb Gram determinants, which control the semisimplicity of the
+algebras.
 
-On the cell module of `k`, the free module on the half-diagrams with `k` defects, a diagram `a`
-acts on a half-diagram `s`, read as a string-surjective diagram `n → k`, by precomposition with
-the reflection `a†`, discarding the result when it loses through strands
-(`TauCeti.TLAlg.linearize_map_smul_cellBasis_of_comp_eq`).
+On the cell module of $`k`, the free module on the half-diagrams with $`k` defects, a diagram $`a`
+acts on a half-diagram $`s`, read as a string-surjective diagram $`n \to k`, by precomposition with
+the reflection $`a^\dagger`, discarding the result when it loses through strands
+({forward}`TauCeti.TLAlg.linearize_map_smul_cellBasis_of_comp_eq`).
 
 ## Main definitions
 
-* `TauCeti.TLAlg.cellularBasis R δ n`: the cellular basis of the diagram algebra on `n` strands.
+* $`\operatorname{cellularBasis}(R, \delta, n)` ({forward}`TauCeti.TLAlg.cellularBasis`): the
+  cellular basis of the diagram algebra on $`n` strands.
 
 ## Main results
 
-* `TauCeti.TLAlg.cellularBasis_basis`, `TauCeti.TLAlg.cellularBasis_basis_eq_comp`: the basis
-  vector `C_k(s, t)` is the diagram glued from `t` below and `s` above, the composite `t ≫ s†`.
-* `TauCeti.TLAlg.lowerSpan_cellularBasis`: the cells below `k` span the diagrams with fewer than
-  `k` through strands.
-* `TauCeti.TLAlg.linearize_map_mul_cellularBasis_basis_of_comp_eq`,
-  `TauCeti.TLAlg.linearize_map_mul_cellularBasis_basis_mem_lowerSpan`: the cellular axiom for a
-  single diagram, with explicit coefficients.
-* `TauCeti.TLAlg.linearize_map_smul_cellBasis_of_comp_eq`,
-  `TauCeti.TLAlg.linearize_map_smul_cellBasis_of_through_lt`: the action of a diagram on the cell
-  module, whose standard basis is indexed by half-diagrams.
-* `TauCeti.TLAlg.finrank_cellModule_cellularBasis`: the cell module of `k` has rank
-  `halfCount n k`.
-* `TauCeti.TLAlg.gramMatrix_cellularBasis`: the Gram matrix is the cell form of half-diagrams.
+* {forward}`TauCeti.TLAlg.cellularBasis_basis`,
+  {forward}`TauCeti.TLAlg.cellularBasis_basis_eq_comp`: the basis vector $`C_k(s, t)` is the diagram
+  glued from $`t` below and $`s` above, the composite $`t \gg s^\dagger`.
+* {forward}`TauCeti.TLAlg.lowerSpan_cellularBasis`: the cells below $`k` span the diagrams with
+  fewer than $`k` through strands.
+* {forward}`TauCeti.TLAlg.linearize_map_mul_cellularBasis_basis_of_comp_eq`,
+  {forward}`TauCeti.TLAlg.linearize_map_mul_cellularBasis_basis_mem_lowerSpan`: the cellular axiom
+  for a single diagram, with explicit coefficients.
+* {forward}`TauCeti.TLAlg.linearize_map_smul_cellBasis_of_comp_eq`,
+  {forward}`TauCeti.TLAlg.linearize_map_smul_cellBasis_of_through_lt`: the action of a diagram on
+  the cell module, whose standard basis is indexed by half-diagrams.
+* {forward}`TauCeti.TLAlg.finrank_cellModule_cellularBasis`: the cell module of $`k` has rank
+  {forward_lean (ns := TauCeti.TLAlg)}`halfCount n k`.
+* {forward}`TauCeti.TLAlg.gramMatrix_cellularBasis`: the Gram matrix is the cell form of
+  half-diagrams.
 
 ## References
 
-* J. J. Graham and G. I. Lehrer, *Cellular algebras*, Invent. Math. 123 (1996), 1–34,
+* J. J. Graham and G. I. Lehrer, _Cellular algebras_, Invent. Math. 123 (1996), 1–34,
   Example 1.4.
 * D. Ridout and Y. Saint-Aubin, *Standard modules, induction and the structure of the
   Temperley–Lieb algebra*, Adv. Theor. Math. Phys. 18 (2014), 957–1041, §3.
@@ -86,8 +94,8 @@ namespace TLAlg
 
 variable (R : Type u) [CommRing R] (δ : R) (n : ℕ)
 
-/-- The cell indices `⟨k, s, t⟩` correspond to the planar matchings of `n + n` points, by gluing
-`t` below and `s` above. -/
+/-- The cell indices $`\langle k, s, t\rangle` correspond to the planar matchings of $`n + n`
+points, by gluing $`t` below and $`s` above. -/
 private def cellIndexEquiv :
     (Σ k : Fin (n + 1), HalfDiagram n k × HalfDiagram n k) ≃ PlanarMatching (n + n) :=
   (Equiv.sigmaCongrRight fun _ => Equiv.prodComm _ _).trans
@@ -101,7 +109,7 @@ private theorem val_cellIndexEquiv_symm_fst (x : PlanarMatching (n + n)) :
     (((cellIndexEquiv n).symm x).1 : ℕ) = (TLDiagram.mk x 0).through := by
   simp [cellIndexEquiv]
 
-/-- The diagram basis of `TLAlg R δ n`, reindexed by the cell indices. -/
+/-- The diagram basis of {lean}`TLAlg R δ n`, reindexed by the cell indices. -/
 private noncomputable def diagCellBasis :
     Module.Basis (Σ k : Fin (n + 1), HalfDiagram n k × HalfDiagram n k) R (TLAlg R δ n) :=
   ((TLCat.diagBasis (TLCat.of n) (TLCat.of n)).map End.linearEquiv.symm).reindex
@@ -114,8 +122,8 @@ private theorem diagCellBasis_apply (i : Σ k : Fin (n + 1), HalfDiagram n k × 
   -- `End.linearEquiv` reads off the underlying morphism, so its inverse is `End.of`.
   exact End.ext ((End.linearEquiv (R := R)).apply_symm_apply _)
 
-/-- The basis vectors of the cells below `k` are the diagrams with fewer than `k` through
-strands. -/
+/-- The basis vectors of the cells below {lean}`k` are the diagrams with fewer than {lean}`k`
+through strands. -/
 private theorem image_diagCellBasis (k : Fin (n + 1)) :
     diagCellBasis R δ n '' {i | i.1 < k} =
       (fun x => End.of (TLCat.diagBasis (TLCat.of n) (TLCat.of n) x)) ''
@@ -133,7 +141,8 @@ private theorem image_diagCellBasis (k : Fin (n + 1)) :
     · exact Fin.lt_def.mpr ((val_cellIndexEquiv_symm_fst n x).symm ▸ hx)
     · rw [diagCellBasis_apply, Equiv.apply_symm_apply]
 
-/-- The span of the diagrams with fewer than `k` through strands, read in the diagram algebra. -/
+/-- The span of the diagrams with fewer than {lean}`k` through strands, read in the diagram algebra.
+-/
 private theorem mem_span_image_of_mem_span {k : ℕ} {f : (TLCat.of n : TLCat R δ) ⟶ TLCat.of n}
     (hf : f ∈ Submodule.span R
       (TLCat.diagBasis (TLCat.of n) (TLCat.of n) '' {x | (TLDiagram.mk x 0).through < k})) :
@@ -143,8 +152,8 @@ private theorem mem_span_image_of_mem_span {k : ℕ} {f : (TLCat.of n : TLCat R 
   rw [← Submodule.span_image, Set.image_image] at h
   exact h
 
-/-- The cellular axiom on a single diagram `x`: stacking it on `C_k(s, t)` gives a multiple of
-some `C_k(u, t)`, with `u` and the scalar independent of `t`, modulo the lower cells. -/
+/-- The cellular axiom on a single diagram {lean}`x`: stacking it on $`C_k(s, t)` gives a multiple
+of some $`C_k(u, t)`, with $`u` and the scalar independent of $`t`, modulo the lower cells. -/
 private theorem exists_diagBasis_mul_diagCellBasis (x : PlanarMatching (n + n)) (k : Fin (n + 1))
     (s : HalfDiagram n k) :
     ∃ r : HalfDiagram n k → R, ∀ t : HalfDiagram n k,
@@ -183,18 +192,19 @@ private noncomputable def starOpAlgEquiv : TLAlg R δ n ≃ₐ[R] (TLAlg R δ n)
     rw [starRingEquiv_apply, Algebra.algebraMap_eq_smul_one, TLCat.star_smul_end, star_one,
       MulOpposite.op_smul, MulOpposite.op_one, ← Algebra.algebraMap_eq_smul_one]
 
-/-- Leaving the opposite algebra after `starOpAlgEquiv` is the star of `TL_n`, as an element of
-the endomorphism algebra `End (TLCat.of n)`. This holds by `rfl`: `TLAlg R δ n` is reducible to
-`End (TLCat.of n)`, and the star reached through `starRingEquiv` unfolds to the star that
-`End (TLCat.of n)` inherits from the dagger, although the two are different instance terms. -/
+/-- Leaving the opposite algebra after {name}`starOpAlgEquiv` is the star of $`\operatorname{TL}_n`,
+as an element of the endomorphism algebra {lean}`End (TLCat.of n : TLCat R δ)`. This holds by
+{name}`rfl`: {lean}`TLAlg R δ n` is reducible to {lean}`End (TLCat.of n : TLCat R δ)`, and the star
+reached through {name}`starRingEquiv` unfolds to the star that {lean}`End (TLCat.of n : TLCat R δ)`
+inherits from the dagger, although the two are different instance terms. -/
 private theorem unop_starOpAlgEquiv_apply (x : TLAlg R δ n) :
     (starOpAlgEquiv R δ n x).unop = (star (x : End (TLCat.of n : TLCat R δ)) : End _) :=
   rfl
 
-/-- **The cellular basis of the Temperley–Lieb diagram algebra.** The cells are the
-through-strand counts `k ≤ n`, and the basis vector at a cell `k` and half-diagrams `s` and `t`
-with `k` defects is the diagram with bottom half `t` and top half `s`. The anti-involution turns
-diagrams upside down. -/
+/-- *The cellular basis of the Temperley–Lieb diagram algebra.* The cells are the through-strand
+counts $`k \le n`, and the basis vector at a cell $`k` and half-diagrams $`s` and $`t` with $`k`
+defects is the diagram with bottom half $`t` and top half $`s`. The anti-involution turns diagrams
+upside down. -/
 noncomputable def cellularBasis :
     CellularBasis R (TLAlg R δ n) fun k : Fin (n + 1) => HalfDiagram n k where
   basis := diagCellBasis R δ n
@@ -223,17 +233,17 @@ noncomputable def cellularBasis :
 
 variable {R δ n}
 
-/-- The basis vector `C_k(s, t)` of the cellular basis is the diagram glued from the half-diagram
-`t` below and `s` above. -/
+/-- The basis vector $`C_k(s, t)` of the cellular basis is the diagram glued from the half-diagram
+{lean}`t` below and {lean}`s` above. -/
 @[simp]
 theorem cellularBasis_basis (k : Fin (n + 1)) (s t : HalfDiagram n k) :
     (cellularBasis R δ n).basis ⟨k, s, t⟩ =
       End.of (TLCat.diagBasis (TLCat.of n) (TLCat.of n) (t.glue s)) := by
   rw [cellularBasis, diagCellBasis_apply, cellIndexEquiv_apply]
 
-/-- The basis vector `C_k(s, t)` of the cellular basis is `t ≫ s†`: the string-surjective diagram
-`n → k` with bottom half `t`, followed by the upside-down string-surjective diagram with bottom
-half `s`. -/
+/-- The basis vector $`C_k(s, t)` of the cellular basis is $`t \gg s^\dagger`: the string-surjective
+diagram $`n \to k` with bottom half {lean}`t`, followed by the upside-down string-surjective diagram
+with bottom half {lean}`s`. -/
 theorem cellularBasis_basis_eq_comp (k : Fin (n + 1)) (s t : HalfDiagram n k) :
     (cellularBasis R δ n).basis ⟨k, s, t⟩ =
       End.of (TLCat.diagBasis (TLCat.of n) (TLCat.of k) (t.glue (HalfDiagram.id k)) ≫
@@ -248,8 +258,8 @@ theorem cellularBasis_antiInvolution_apply (x : TLAlg R δ n) :
     (cellularBasis R δ n).antiInvolution x = MulOpposite.op (star x) :=
   (rfl)
 
-/-- The basis vectors of the cells below `k` span the diagrams with fewer than `k` through
-strands. -/
+/-- The basis vectors of the cells below {lean}`k` span the diagrams with fewer than {lean}`k`
+through strands. -/
 theorem lowerSpan_cellularBasis (k : Fin (n + 1)) :
     (cellularBasis R δ n).lowerSpan k =
       Submodule.span R ((fun x => End.of (TLCat.diagBasis (TLCat.of n) (TLCat.of n) x)) ''
@@ -258,7 +268,8 @@ theorem lowerSpan_cellularBasis (k : Fin (n + 1)) :
   -- The basis of `cellularBasis R δ n` is `diagCellBasis R δ n` by definition.
   rfl
 
-/-- Multiplying `C_k(s, t)` on the left by a linearized diagram `D` stacks `D` on top of it. -/
+/-- Multiplying $`C_k(s, t)` on the left by a linearized diagram {lean}`D` stacks {lean}`D` on top
+of it. -/
 private theorem linearize_map_mul_cellularBasis_basis (D : TLDiagram n n) (k : Fin (n + 1))
     (s t : HalfDiagram n k) :
     (End.of ((TLCat.linearize R δ).map (TLDiagCat.Hom.mk D : TLDiagCat.of n ⟶ .of n)) :
@@ -268,9 +279,10 @@ private theorem linearize_map_mul_cellularBasis_basis (D : TLDiagram n n) (k : F
         (TLCat.linearize R δ).map (TLDiagCat.Hom.mk D : TLDiagCat.of n ⟶ .of n)) := by
   rw [cellularBasis_basis, ← End.of_comp]
 
-/-- **The cellular axiom for a diagram keeping the through strands.** If the reflection `s†` of
-the half-diagram `s` followed by the diagram `D` is `δ ^ e` times the reflection of the
-half-diagram `u`, then `D * C_k(s, t) = δ ^ e • C_k(u, t)` for every `t`. -/
+/-- *The cellular axiom for a diagram keeping the through strands.* If the reflection $`s^\dagger`
+of the half-diagram {lean}`s` followed by the diagram {lean}`D` is $`\delta^e` times the reflection
+of the half-diagram {lean}`u`, then $`D \cdot C_k(s, t) = \delta^e \cdot C_k(u, t)` for every
+{lean}`t`. -/
 theorem linearize_map_mul_cellularBasis_basis_of_comp_eq {k : Fin (n + 1)}
     {s u : HalfDiagram n k} {D : TLDiagram n n} {e : ℕ}
     (h : (⟨(HalfDiagram.id k).glue s, 0⟩ : TLDiagram k n).comp D =
@@ -282,9 +294,10 @@ theorem linearize_map_mul_cellularBasis_basis_of_comp_eq {k : Fin (n + 1)}
   rw [linearize_map_mul_cellularBasis_basis, TLCat.diagBasis_glue_comp_linearize_map t s h,
     End.of_smul, cellularBasis_basis]
 
-/-- **The cellular axiom for a diagram cutting through strands.** If the reflection `s†` of the
-half-diagram `s` followed by the diagram `D` has fewer than `k` through strands, then
-`D * C_k(s, t)` lies in the span of the cells below `k`, for every `t`. -/
+/-- *The cellular axiom for a diagram cutting through strands.* If the reflection $`s^\dagger` of
+the half-diagram {lean}`s` followed by the diagram {lean}`D` has fewer than {lean}`k` through
+strands, then $`D \cdot C_k(s, t)` lies in the span of the cells below {lean}`k`, for every
+{lean}`t`. -/
 theorem linearize_map_mul_cellularBasis_basis_mem_lowerSpan {k : Fin (n + 1)}
     {s : HalfDiagram n k} {D : TLDiagram n n}
     (h : ((⟨(HalfDiagram.id k).glue s, 0⟩ : TLDiagram k n).comp D).through < k)
@@ -295,8 +308,9 @@ theorem linearize_map_mul_cellularBasis_basis_mem_lowerSpan {k : Fin (n + 1)}
   rw [linearize_map_mul_cellularBasis_basis, lowerSpan_cellularBasis]
   exact mem_span_image_of_mem_span R δ n (TLCat.diagBasis_glue_comp_linearize_map_mem_span t s h)
 
-/-- The cell representation of a diagram `D` keeping the through strands: if `s†` followed by `D`
-is `δ ^ e` times `u†`, then the column of `s` has the single entry `δ ^ e`, in the row of `u`. -/
+/-- The cell representation of a diagram {lean}`D` keeping the through strands: if $`s^\dagger`
+followed by {lean}`D` is $`\delta^e` times $`u^\dagger`, then the column of {lean}`s` has the single
+entry $`\delta^e`, in the row of {lean}`u`. -/
 theorem cellRep_cellularBasis_of_comp_eq {k : Fin (n + 1)} {s u : HalfDiagram n k}
     {D : TLDiagram n n} {e : ℕ}
     (h : (⟨(HalfDiagram.id k).glue s, 0⟩ : TLDiagram k n).comp D =
@@ -311,8 +325,8 @@ theorem cellRep_cellularBasis_of_comp_eq {k : Fin (n + 1)} {s u : HalfDiagram n 
   · simp [hv]
   · simp [hv]
 
-/-- The cell representation of a diagram `D` cutting through strands: if `s†` followed by `D` has
-fewer than `k` through strands, then the column of `s` vanishes. -/
+/-- The cell representation of a diagram {lean}`D` cutting through strands: if $`s^\dagger` followed
+by {lean}`D` has fewer than {lean}`k` through strands, then the column of {lean}`s` vanishes. -/
 theorem cellRep_cellularBasis_of_through_lt {k : Fin (n + 1)} {s : HalfDiagram n k}
     {D : TLDiagram n n}
     (h : ((⟨(HalfDiagram.id k).glue s, 0⟩ : TLDiagram k n).comp D).through < k)
@@ -325,11 +339,12 @@ theorem cellRep_cellularBasis_of_through_lt {k : Fin (n + 1)} {s : HalfDiagram n
   exact (cellularBasis R δ n).mem_lowerSpan_iff.1
     (linearize_map_mul_cellularBasis_basis_mem_lowerSpan h s) _ (lt_irrefl k)
 
-/-- **The action on the cell module, keeping the through strands.** On the cell module of `k`,
-whose standard basis is indexed by the half-diagrams with `k` defects, a diagram `D` sends the
-half-diagram `s` to `δ ^ e` times `u` when `s†` followed by `D` is `δ ^ e` times `u†`. Read on
-half-diagrams as string-surjective diagrams `n → k`, this is `u = D† ≫ s` up to the circles: the
-algebra acts through precomposition with the vertical reflection. -/
+/-- *The action on the cell module, keeping the through strands.* On the cell module of {lean}`k`,
+whose standard basis is indexed by the half-diagrams with {lean}`k` defects, a diagram {lean}`D`
+sends the half-diagram {lean}`s` to $`\delta^e` times {lean}`u` when $`s^\dagger` followed by
+{lean}`D` is $`\delta^e` times $`u^\dagger`. Read on half-diagrams as string-surjective diagrams
+$`n \to k`, this is $`u = D^\dagger \gg s` up to the circles: the algebra acts through
+precomposition with the vertical reflection. -/
 theorem linearize_map_smul_cellBasis_of_comp_eq {k : Fin (n + 1)} {s u : HalfDiagram n k}
     {D : TLDiagram n n} {e : ℕ}
     (h : (⟨(HalfDiagram.id k).glue s, 0⟩ : TLDiagram k n).comp D =
@@ -344,9 +359,9 @@ theorem linearize_map_smul_cellBasis_of_comp_eq {k : Fin (n + 1)} {s u : HalfDia
     Matrix.mulVec_single_one, map_smul, CellularBasis.cellModuleEquiv_cellBasis]
   simp [cellRep_cellularBasis_of_comp_eq h, Pi.single_apply]
 
-/-- **The action on the cell module, cutting through strands.** A diagram `D` kills the standard
-basis vector of the half-diagram `s` in the cell module of `k` when `s†` followed by `D` has fewer
-than `k` through strands. -/
+/-- *The action on the cell module, cutting through strands.* A diagram {lean}`D` kills the standard
+basis vector of the half-diagram {lean}`s` in the cell module of {lean}`k` when $`s^\dagger`
+followed by {lean}`D` has fewer than {lean}`k` through strands. -/
 theorem linearize_map_smul_cellBasis_of_through_lt {k : Fin (n + 1)} {s : HalfDiagram n k}
     {D : TLDiagram n n}
     (h : ((⟨(HalfDiagram.id k).glue s, 0⟩ : TLDiagram k n).comp D).through < k) :
@@ -360,16 +375,16 @@ theorem linearize_map_smul_cellBasis_of_through_lt {k : Fin (n + 1)} {s : HalfDi
     cellRep_cellularBasis_of_through_lt h, Pi.zero_apply]
 
 variable (R δ n) in
-/-- The cell module of the cell `k` of the Temperley–Lieb diagram algebra is free of rank the
-number `halfCount n k` of half-diagrams on `n` points with `k` defects. -/
+/-- The cell module of the cell {lean}`k` of the Temperley–Lieb diagram algebra is free of rank the
+number {lean}`halfCount n k` of half-diagrams on {lean}`n` points with {lean}`k` defects. -/
 theorem finrank_cellModule_cellularBasis [StrongRankCondition R] (k : Fin (n + 1)) :
     Module.finrank R ((cellularBasis R δ n).CellModule k) = halfCount n k :=
   ((cellularBasis R δ n).finrank_cellModule k).trans (card_halfDiagram n k)
 
-/-- **The cell form of half-diagrams.** The entry of the Gram matrix of the cell `k` at the
-half-diagrams `t` and `u` is `δ ^ e` when the closure `u† ≫ t : k → k`, the reflection of `u`
-followed by `t`, keeps all `k` through strands and closes `e` circles, and `0` when it has fewer
-through strands. -/
+/-- *The cell form of half-diagrams.* The entry of the Gram matrix of the cell {lean}`k` at the
+half-diagrams {lean}`t` and {lean}`u` is $`\delta^e` when the closure $`u^\dagger \gg t : k \to k`,
+the reflection of {lean}`u` followed by {lean}`t`, keeps all {lean}`k` through strands and closes
+{name}`e` circles, and $`0` when it has fewer through strands. -/
 theorem gramMatrix_cellularBasis (k : Fin (n + 1)) (t u : HalfDiagram n k) :
     (cellularBasis R δ n).gramMatrix k t u =
       if ((⟨(HalfDiagram.id k).glue u, 0⟩ : TLDiagram k n).comp

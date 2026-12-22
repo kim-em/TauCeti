@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Shuffle.Basic
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Regular.Matrix
 public import TauCeti.GroupTheory.Perm.Coxeter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # PBW coordinates and generator matrices for the regular shuffle module
@@ -17,13 +20,13 @@ matrix carrier. At unit parameters the explicit scalar matrices give the rescale
 
 ## Main definitions
 
-* `TauCeti.TypeAHeckeAlgebra.regularShuffleRep`: the shuffle action on the PBW coordinates.
-* `TauCeti.TypeAHeckeAlgebra.regularShuffleMatrix`: the explicit generator matrices.
+* {forward}`TauCeti.TypeAHeckeAlgebra.regularShuffleRep`: the shuffle action on the PBW coordinates.
+* {forward}`TauCeti.TypeAHeckeAlgebra.regularShuffleMatrix`: the explicit generator matrices.
 
 ## Main results
 
-* `TauCeti.TypeAHeckeAlgebra.regularShuffleRep_smul_T`: the explicit matrices are the action of
-  `g_i = q T_i`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.regularShuffleRep_smul_T`: the explicit matrices are the
+  action of $`g_i = q T_i`.
 -/
 
 public section
@@ -34,8 +37,8 @@ open Matrix
 
 variable {R : Type*} [CommRing R] {k n : ℕ}
 
-/-- The PBW basis of the shuffle module of the left regular module of `H_(n+1)`: the function
-supported at the mask `S` with value `T_w`, indexed by the pair `(S, w)`. -/
+/-- The PBW basis of the shuffle module of the left regular module of $`H_{n+1}`: the function
+supported at the mask $`S` with value $`T_w`, indexed by the pair $`(S, w)`. -/
 noncomputable def regularShuffleBasis (q : Rˣ) (k n : ℕ) :
     Module.Basis (ShuffleMask k (n + 1) × Equiv.Perm (Fin (n + 1))) R
       (ShuffleMask k (n + 1) → TypeAHeckeAlgebra R q (n + 1)) :=
@@ -51,7 +54,7 @@ theorem regularShuffleBasis_repr_apply (q : Rˣ)
       (basisTw q (permCoxeterSystem (n + 1))).repr (f x.1) x.2 := by
   simp [regularShuffleBasis, Pi.basis_repr]
 
-/-- The regular shuffle basis vector at `(S, w)` is `T_w` placed at the mask `S`. -/
+/-- The regular shuffle basis vector at $`(S, w)` is $`T_w` placed at the mask $`S`. -/
 @[simp]
 theorem regularShuffleBasis_apply (q : Rˣ)
     (x : ShuffleMask k (n + 1) × Equiv.Perm (Fin (n + 1))) :
@@ -61,13 +64,13 @@ theorem regularShuffleBasis_apply (q : Rˣ)
   simp [regularShuffleBasis, Pi.basis_apply, Pi.single_apply]
 
 open Classical in
-/-- An explicit matrix formula on the regular shuffle carrier, defined for every scalar `s`.
-At a unit `s`, it is the action of the rescaled generator `g_i = s T_i` of `H_(k+n+1)`.
-Two selected positions give `s²`; a selected position
-before a rest position gives `s² - 1` on the diagonal and couples the mask to the exchanged mask
-with coefficient `-s`; a rest position before a selected one gives only that coupling; two rest
-positions act on the PBW coordinates by the left regular matrix `CoxeterSystem.heckeLeftMatrix`
-of the corresponding generator of `H_(n+1)`. -/
+/-- An explicit matrix formula on the regular shuffle carrier, defined for every scalar {lean}`s`.
+At a unit {lean}`s`, it is the action of the rescaled generator $`g_i = s T_i` of $`H_{k+n+1}`. Two
+selected positions give $`s^2`; a selected position before a rest position gives $`s^2 - 1` on the
+diagonal and couples the mask to the exchanged mask with coefficient $`-s`; a rest position before a
+selected one gives only that coupling; two rest positions act on the PBW coordinates by the left
+regular matrix {name}`CoxeterSystem.heckeLeftMatrix` of the corresponding generator of $`H_{n+1}`.
+-/
 noncomputable def regularShuffleMatrix (k : ℕ) (s : R) (i : Fin (k + (n + 1) - 1)) :
     Matrix (ShuffleMask k (n + 1) × Equiv.Perm (Fin (n + 1)))
       (ShuffleMask k (n + 1) × Equiv.Perm (Fin (n + 1))) R :=
@@ -128,8 +131,9 @@ theorem regularShuffleMatrix_apply_of_notMem_of_notMem (s : R) (i : Fin (k + (n 
   have hr := ShuffleMask.restIndex_lt_sub_one (by simp [Fin.lt_def]) ha hb
   simp only [regularShuffleMatrix, ha, hb, hr, ↓reduceIte, ↓reduceDIte]
 
-/-- The action of `H_(k+n+1)` on the shuffle module `Sh_k` of the left regular module of
-`H_(n+1)`, as matrices in the PBW coordinates `TauCeti.TypeAHeckeAlgebra.regularShuffleBasis`. -/
+/-- The action of $`H_{k+n+1}` on the shuffle module $`\operatorname{Sh}_k` of the left regular
+module of $`H_{n+1}`, as matrices in the PBW coordinates
+{name}`TauCeti.TypeAHeckeAlgebra.regularShuffleBasis`. -/
 noncomputable def regularShuffleRep (q : Rˣ) (k n : ℕ) :
     TypeAHeckeAlgebra R q (k + (n + 1)) →ₐ[R]
       Matrix (ShuffleMask k (n + 1) × Equiv.Perm (Fin (n + 1)))
@@ -152,7 +156,7 @@ theorem regularShuffleRep_apply (q : Rˣ) (x : TypeAHeckeAlgebra R q (k + (n + 1
           (Pi.single z.1 (Tw q (permCoxeterSystem (n + 1)) z.2)) y.1) y.2 := by
   simp [regularShuffleRep, LinearMap.toMatrixAlgEquiv_apply]
 
-/-- At a unit parameter, the explicit generator matrix is the shuffle action of `g_i = q T_i`. -/
+/-- At a unit parameter, the explicit generator matrix is the shuffle action of $`g_i = q T_i`. -/
 theorem regularShuffleRep_smul_T (q : Rˣ) (i : Fin (k + (n + 1) - 1)) :
     regularShuffleRep q k n ((q : R) • T q i) = regularShuffleMatrix k (q : R) i := by
   classical
@@ -242,8 +246,8 @@ theorem continuous_regularShuffleMatrix [TopologicalSpace R] [IsTopologicalRing 
   split_ifs
   all_goals fun_prop
 
-/-- At a unit parameter, a generator `T_i` acts on the regular shuffle carrier by
-`q⁻¹ g_i`. -/
+/-- At a unit parameter, a generator $`T_i` acts on the regular shuffle carrier by
+$`q^{-1} g_i`. -/
 theorem regularShuffleRep_T (q : Rˣ) (i : Fin (k + (n + 1) - 1)) :
     regularShuffleRep q k n (T q i) = (↑q⁻¹ : R) • regularShuffleMatrix k (q : R) i := by
   rw [← regularShuffleRep_smul_T, map_smul, smul_smul, Units.inv_mul, one_smul]

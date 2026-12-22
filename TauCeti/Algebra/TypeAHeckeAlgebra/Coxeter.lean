@@ -8,31 +8,38 @@ module
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Finite
 public import TauCeti.GroupTheory.Coxeter.Hecke.Basic
 public import TauCeti.GroupTheory.Coxeter.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The type-A Hecke algebra is the Hecke algebra of the type-A Coxeter matrix
 
-The type-A Hecke algebra `TypeAHeckeAlgebra R q n` is presented by the quadratic relation with
-parameter `q - q⁻¹`, the braid relation for adjacent generators and commutation of distant
-generators. These are exactly the relations of the Iwahori–Hecke algebra
-`(CoxeterMatrix.A (n - 1)).HeckeAlgebra (q - q⁻¹)` of the type-A Coxeter matrix, whose braid
-relations have length `3` for adjacent and `2` for distant indices. The generator-preserving map
-`TauCeti.TypeAHeckeAlgebra.algEquivHeckeAlgebra` is therefore an isomorphism. Through it the
-reduced-word elements `T_w`, the regular representation and the basis theorem of the type-A Hecke
-algebra are obtained from those of the general Hecke algebra, in
-`TauCeti.Algebra.TypeAHeckeAlgebra.ReducedWord` and `TauCeti.Algebra.TypeAHeckeAlgebra.Basis`.
+The type-A Hecke algebra {name}`TauCeti.TypeAHeckeAlgebra` over $`R` with parameter $`q` on $`n`
+strands is presented by the quadratic relation with parameter $`q - q^{-1}`, the braid relation for
+adjacent generators and commutation of distant generators. These are exactly the relations of the
+Iwahori–Hecke algebra {name}`CoxeterMatrix.HeckeAlgebra` with parameter $`q - q^{-1}` of the type-A
+Coxeter matrix {forward_lean}`CoxeterMatrix.A (n - 1)`, whose braid relations have length $`3` for
+adjacent and $`2` for distant indices. The
+generator-preserving map {forward}`TauCeti.TypeAHeckeAlgebra.algEquivHeckeAlgebra` is therefore an
+isomorphism. Through it the reduced-word elements $`T_w`, the regular representation and the basis
+theorem of the type-A Hecke algebra are obtained from those of the general Hecke algebra, in
+{module -checked}`TauCeti.Algebra.TypeAHeckeAlgebra.ReducedWord` and
+{module -checked}`TauCeti.Algebra.TypeAHeckeAlgebra.Basis`.
 
 ## Main definitions
 
-* `TauCeti.TypeAHeckeAlgebra.algEquivHeckeAlgebra`: the isomorphism `T i ↦ T i` from the type-A
-  Hecke algebra on `n` strands to the Hecke algebra of the Coxeter matrix of type `A_(n-1)`.
+* {forward}`TauCeti.TypeAHeckeAlgebra.algEquivHeckeAlgebra`: the isomorphism $`T i \mapsto T i` from
+  the type-A Hecke algebra on $`n` strands to the Hecke algebra of the Coxeter matrix of type
+  $`A_{n-1}`.
 
 ## Main results
 
-* `TauCeti.TypeAHeckeAlgebra.prod_map_T_braidWord`: the generators of the type-A Hecke algebra
-  satisfy the braid relations of the type-A Coxeter matrix.
-* `TauCeti.TypeAHeckeAlgebra.algEquivHeckeAlgebra_T` and
-  `TauCeti.TypeAHeckeAlgebra.algEquivHeckeAlgebra_symm_T`: the isomorphism preserves generators.
+* {forward}`TauCeti.TypeAHeckeAlgebra.prod_map_T_braidWord`: the generators of the type-A Hecke
+  algebra satisfy the braid relations of the type-A Coxeter matrix.
+* {forward}`TauCeti.TypeAHeckeAlgebra.algEquivHeckeAlgebra_T` and
+  {forward}`TauCeti.TypeAHeckeAlgebra.algEquivHeckeAlgebra_symm_T`: the isomorphism preserves
+  generators.
 -/
 
 public section
@@ -44,8 +51,8 @@ namespace TypeAHeckeAlgebra
 open CoxeterSystem
 
 /-- The Hecke generators satisfy every braid relation of the type-A Coxeter matrix: for all
-`i` and `j`, the two alternating words in `T i` and `T j` whose length is the Coxeter-matrix
-entry at `(i, j)` have the same product. -/
+{lean}`i` and {lean}`j`, the two alternating words in $`T(i)` and $`T(j)` whose length is the
+Coxeter-matrix entry at $`(i, j)` have the same product. -/
 theorem prod_map_T_braidWord {R : Type*} [CommRing R] {q : Rˣ} {n : ℕ} (i j : Fin (n - 1)) :
     ((braidWord (CoxeterMatrix.A (n - 1)) i j).map (T (R := R) q)).prod =
       ((braidWord (CoxeterMatrix.A (n - 1)) j i).map (T q)).prod := by
@@ -59,9 +66,9 @@ theorem prod_map_T_braidWord {R : Type*} [CommRing R] {q : Rˣ} {n : ℕ} (i j :
 
 variable (R : Type*) [CommRing R] (q : Rˣ) (n : ℕ)
 
-/-- The **type-A Hecke algebra on `n` strands is the Hecke algebra of the type-A Coxeter matrix**
-`A_(n-1)` with quadratic parameter `q - q⁻¹`, by the isomorphism sending each generator `T i` to
-the generator `T i`. -/
+/-- The *type-A Hecke algebra on {lean}`n` strands is the Hecke algebra of the type-A Coxeter
+matrix* $`A_{n-1}` with quadratic parameter $`q - q^{-1}`, by the isomorphism sending each generator
+$`T(i)` to the generator $`T(i)`. -/
 noncomputable def algEquivHeckeAlgebra :
     TypeAHeckeAlgebra R q n ≃ₐ[R] (CoxeterMatrix.A (n - 1)).HeckeAlgebra ((q : R) - ↑q⁻¹) :=
   AlgEquiv.ofAlgHom
@@ -79,13 +86,15 @@ noncomputable def algEquivHeckeAlgebra :
 
 variable {R q n}
 
-/-- The isomorphism `TauCeti.TypeAHeckeAlgebra.algEquivHeckeAlgebra` preserves the generators. -/
+/-- The isomorphism {name}`TauCeti.TypeAHeckeAlgebra.algEquivHeckeAlgebra` preserves the generators.
+-/
 @[simp]
 theorem algEquivHeckeAlgebra_T (i : Fin (n - 1)) :
     algEquivHeckeAlgebra R q n (T q i) = CoxeterMatrix.HeckeAlgebra.T _ _ i :=
   lift_T _ _ _ _ i
 
-/-- The inverse of `TauCeti.TypeAHeckeAlgebra.algEquivHeckeAlgebra` preserves the generators. -/
+/-- The inverse of {name}`TauCeti.TypeAHeckeAlgebra.algEquivHeckeAlgebra` preserves the generators.
+-/
 @[simp]
 theorem algEquivHeckeAlgebra_symm_T (i : Fin (n - 1)) :
     (algEquivHeckeAlgebra R q n).symm (CoxeterMatrix.HeckeAlgebra.T _ _ i) = T q i :=

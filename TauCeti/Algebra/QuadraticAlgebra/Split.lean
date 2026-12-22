@@ -8,19 +8,21 @@ public import Mathlib.Algebra.QuadraticAlgebra.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # Splitting quadratic algebras
 
-A quadratic algebra whose defining polynomial has roots `r` and `s` with unit difference
-is isomorphic to `R × R`. The two coordinates evaluate its generator at those roots.
+A quadratic algebra whose defining polynomial has roots $`r` and $`s` with unit difference
+is isomorphic to $`R \times R`. The two coordinates evaluate its generator at those roots.
 The construction reuses Mathlib's change of generator and the elementary splitting of
-`QuadraticAlgebra R 0 1`, whose generator is idempotent.
+{name}`QuadraticAlgebra` over $`R` with parameters $`0` and $`1`, whose generator is idempotent.
 
-When `2` is invertible and `a` is the square of a unit `u`, the roots of
-`QuadraticAlgebra R a 0` are `u` and `-u`. Its inverse splitting uses the half-sum and
-rescaled half-difference. None of these maps requires a field hypothesis on `R`. Under these
-splittings the norm becomes the product of the two coordinates; under the unit-square splitting
-the trace becomes their sum, and the quadratic involution exchanges them.
+When $`2` is invertible and $`a` is the square of a unit $`u`, the roots of {name}`QuadraticAlgebra`
+over $`R` with parameters $`a` and $`0` are $`u` and $`-u`. Its inverse splitting uses the half-sum
+and rescaled half-difference. None of these maps requires a field hypothesis on $`R`. Under these
+splittings the norm becomes the product of the two coordinates; under the unit-square splitting the
+trace becomes their sum, and the quadratic involution exchanges them.
 -/
 
 public section
@@ -43,7 +45,7 @@ def algEquivProdOfIdempotent : QuadraticAlgebra R 0 1 ≃ₐ[R] R × R where
     ring
   map_smul' r z := by ext <;> simp [mul_add]
 
-/-- Evaluation of the idempotent-generator algebra at the roots `1` and `0`. -/
+/-- Evaluation of the idempotent-generator algebra at the roots $`1` and $`0`. -/
 @[simp]
 theorem algEquivProdOfIdempotent_apply (z : QuadraticAlgebra R 0 1) :
     algEquivProdOfIdempotent z = (z.re + z.im, z.re) := by
@@ -89,8 +91,8 @@ theorem norm_eq_fst_mul_snd_algEquivProdOfRoots {a b : R} (r s : R)
   rw [algEquivProdOfRoots_apply, norm_def]
   linear_combination (-z.im * z.im) * ha + (z.re * z.im) * hb
 
-/-- With `2` invertible, `QuadraticAlgebra R a 0` with `a = u²` for a unit `u` splits by
-sending its square-root generator to `(u, -u)`. -/
+/-- With $`2` invertible, {lean}`QuadraticAlgebra R a 0` with $`a = u^2` for a unit {lean}`u` splits
+by sending its square-root generator to $`(u, -u)`. -/
 noncomputable def algEquivProdOfSq [Invertible (2 : R)] {a : R}
     (u : Rˣ) (ha : a = (u : R) ^ 2) : QuadraticAlgebra R a 0 ≃ₐ[R] R × R :=
   algEquivProdOfRoots (u : R) (-(u : R))

@@ -7,31 +7,35 @@ module
 
 public import Mathlib.Algebra.Torsor.Defs
 public import TauCeti.Algebra.GroupAction.OrbitRelQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotients of torsors by normal subgroups
 
-Let `G` be a group acting on `P` and let `H` be a normal subgroup of `G`. The space
-`MulAction.orbitRel.Quotient H P` of `H`-orbits in `P` carries an action of the quotient group
-`G ⧸ H` (`MulAction.orbitRel.Quotient.instMulActionQuotientGroup`), given on representatives by
-`(g : G ⧸ H) • ⟦p⟧ = ⟦g • p⟧`. If `P` is a torsor under `G`, then the orbit space is a torsor
-under `G ⧸ H`, with `⟦p⟧ /ₛ ⟦q⟧ = (p /ₛ q : G ⧸ H)`.
+Let $`G` be a group acting on $`P` and let $`H` be a normal subgroup of $`G`. The space
+{name}`MulAction.orbitRel.Quotient` $`H` $`P` of $`H`-orbits in $`P` carries an action of the
+quotient group $`G / H` ({name}`MulAction.orbitRel.Quotient.instMulActionQuotientGroup`), given on
+representatives by $`(g : G / H) \cdot [\![p]\!] = [\![g \cdot p]\!]`. If $`P` is a torsor under
+$`G`, then the orbit space is a torsor under $`G / H`, with
+$`[\![p]\!] /_s [\![q]\!] = (p /_s q : G / H)`.
 
-Additively: if `P` is an `AddTorsor` under `G` and `H` is a normal additive subgroup, then the
-space of `H`-orbits is an `AddTorsor` under `G ⧸ H`. This is how a torsor under a group of
-classes descends to a torsor under a quotient of that group.
+Additively: if $`P` is an {name}`AddTorsor` under $`G` and $`H` is a normal additive subgroup, then
+the space of $`H`-orbits is an {name}`AddTorsor` under $`G / H`. This is how a torsor under a group
+of classes descends to a torsor under a quotient of that group.
 
 ## Main definitions
 
-* `MulAction.orbitRel.Quotient.instTorsorQuotientGroup`: the space of `H`-orbits of a
-  `G`-torsor is a `G ⧸ H`-torsor, and its additive version.
+* {forward}`MulAction.orbitRel.Quotient.instTorsorQuotientGroup`: the space of $`H`-orbits of a
+  $`G`-torsor is a $`G / H`-torsor, and its additive version.
 
 ## Main results
 
-* `MulAction.orbitRel.Quotient.mk_eq_mk_iff_sdiv_mem`: two points of a torsor lie in the same
-  `H`-orbit exactly when their difference lies in `H`.
-* `MulAction.orbitRel.Quotient.mk_sdiv_mk`: the difference on the orbit space is computed on
-  representatives.
+* {forward}`MulAction.orbitRel.Quotient.mk_eq_mk_iff_sdiv_mem`: two points of a torsor lie in the
+  same $`H`-orbit exactly when their difference lies in $`H`.
+* {forward}`MulAction.orbitRel.Quotient.mk_sdiv_mk`: the difference on the orbit space is computed
+  on representatives.
 -/
 
 public section
@@ -44,10 +48,10 @@ section Torsor
 
 variable [Torsor G P]
 
-/-- Two points of a torsor lie in the same `H`-orbit exactly when their difference lies in
-`H`. -/
-@[to_additive /-- Two points of an additive torsor lie in the same `H`-orbit exactly when their
-difference lies in `H`. -/]
+/-- Two points of a torsor lie in the same {lean}`H`-orbit exactly when their difference lies in
+{lean}`H`. -/
+@[to_additive /-- Two points of an additive torsor lie in the same {lean}`H`-orbit exactly when
+their difference lies in {lean}`H`. -/]
 theorem orbitRel_iff_sdiv_mem {p q : P} : orbitRel H P p q ↔ p /ₛ q ∈ H := by
   rw [orbitRel_apply, mem_orbit_iff]
   constructor
@@ -56,18 +60,20 @@ theorem orbitRel_iff_sdiv_mem {p q : P} : orbitRel H P p q ↔ p /ₛ q ∈ H :=
   · intro h
     exact ⟨⟨p /ₛ q, h⟩, by simp [subgroup_smul_def]⟩
 
-/-- Two points of a torsor have the same `H`-orbit exactly when their difference lies in `H`. -/
-@[to_additive /-- Two points of an additive torsor have the same `H`-orbit exactly when their
-difference lies in `H`. -/]
+/-- Two points of a torsor have the same {lean}`H`-orbit exactly when their difference lies in
+{lean}`H`. -/
+@[to_additive /-- Two points of an additive torsor have the same {lean}`H`-orbit exactly when their
+difference lies in {lean}`H`. -/]
 theorem mk_eq_mk_iff_sdiv_mem {p q : P} :
     (Quotient.mk'' p : orbitRel.Quotient H P) = Quotient.mk'' q ↔ p /ₛ q ∈ H := by
   rw [Quotient.eq'', orbitRel_iff_sdiv_mem]
 
 variable [H.Normal]
 
-/-- The class of `p /ₛ q` in `G ⧸ H` depends only on the `H`-orbits of `p` and `q`. -/
-@[to_additive /-- The class of `p -ᵥ q` in `G ⧸ H` depends only on the `H`-orbits of `p` and
-`q`. -/]
+/-- The class of {lean}`p /ₛ q` in $`G / H` depends only on the {lean}`H`-orbits of {lean}`p` and
+{lean}`q`. -/
+@[to_additive /-- The class of {lean}`p -ᵥ q` in $`G / H` depends only on the {lean}`H`-orbits of
+{lean}`p` and {lean}`q`. -/]
 theorem mk_sdiv_eq_mk_sdiv {p p' q q' : P} (hp : orbitRel H P p p')
     (hq : orbitRel H P q q') : ((p /ₛ q : G) : G ⧸ H) = (p' /ₛ q' : G) := by
   rw [orbitRel_iff_sdiv_mem] at hp hq
@@ -78,23 +84,23 @@ theorem mk_sdiv_eq_mk_sdiv {p p' q q' : P} (hp : orbitRel H P p p')
   have hk := H.mul_mem (‹H.Normal›.conj_mem _ hp' (p /ₛ q)⁻¹) hq
   rwa [inv_inv, mul_assoc, mul_assoc] at hk
 
-/-- The difference of two `H`-orbits in a torsor, as an element of `G ⧸ H`. -/
-@[to_additive /-- The difference of two `H`-orbits in an additive torsor, as an element of
-`G ⧸ H`. -/]
+/-- The difference of two {lean}`H`-orbits in a torsor, as an element of $`G / H`. -/
+@[to_additive /-- The difference of two {lean}`H`-orbits in an additive torsor, as an element of
+$`G / H`. -/]
 instance instSDivQuotientGroup : SDiv (G ⧸ H) (orbitRel.Quotient H P) where
   sdiv := Quotient.lift₂ (fun p q => ((p /ₛ q : G) : G ⧸ H)) fun _ _ _ _ hp hq =>
     mk_sdiv_eq_mk_sdiv H hp hq
 
-/-- The difference of two `H`-orbits is computed on representatives. -/
-@[to_additive (attr := simp) /-- The difference of two `H`-orbits is computed on
+/-- The difference of two {lean}`H`-orbits is computed on representatives. -/
+@[to_additive (attr := simp) /-- The difference of two {lean}`H`-orbits is computed on
 representatives. -/]
 theorem mk_sdiv_mk (p q : P) :
     (Quotient.mk'' p : orbitRel.Quotient H P) /ₛ Quotient.mk'' q = ((p /ₛ q : G) : G ⧸ H) :=
   rfl
 
-/-- The space of `H`-orbits of a `G`-torsor is a torsor under `G ⧸ H`. -/
-@[to_additive /-- The space of `H`-orbits of an additive `G`-torsor is an additive torsor under
-`G ⧸ H`. -/]
+/-- The space of {lean}`H`-orbits of a {lean}`G`-torsor is a torsor under $`G / H`. -/
+@[to_additive /-- The space of {lean}`H`-orbits of an additive {lean}`G`-torsor is an additive
+torsor under $`G / H`. -/]
 instance instTorsorQuotientGroup : Torsor (G ⧸ H) (orbitRel.Quotient H P) where
   nonempty := (Torsor.nonempty (G := G) (P := P)).map Quotient.mk''
   sdiv_smul' x y := by

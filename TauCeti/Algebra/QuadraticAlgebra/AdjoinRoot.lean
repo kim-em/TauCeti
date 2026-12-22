@@ -8,14 +8,20 @@ module
 public import Mathlib.RingTheory.AdjoinRoot
 public import Mathlib.RingTheory.QuadraticAlgebra
 public import TauCeti.Algebra.QuadraticAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial presentation of quadratic algebras
 
-`TauCeti.QuadraticAlgebra.equivAdjoinRoot` identifies the two-coordinate model of a quadratic
-algebra with the quotient by its monic quadratic relation, using the two universal properties.
-It transports the standard quadratic basis to `adjoinRootBasis` and `adjoinRootPowerBasis`.
-The discriminant of the transported basis is given by `discr_adjoinRootBasis`.
+{forward}`TauCeti.QuadraticAlgebra.equivAdjoinRoot` identifies the two-coordinate model of a
+quadratic algebra with the quotient by its monic quadratic relation, using the two universal
+properties. It transports the standard quadratic basis to
+{forward (full := TauCeti.QuadraticAlgebra.adjoinRootBasis)}`adjoinRootBasis` and
+{forward (full := TauCeti.QuadraticAlgebra.adjoinRootPowerBasis)}`adjoinRootPowerBasis`. The
+discriminant of the transported basis is given by
+{forward (full := TauCeti.QuadraticAlgebra.discr_adjoinRootBasis)}`discr_adjoinRootBasis`.
 -/
 
 public section
@@ -28,7 +34,7 @@ open _root_.QuadraticAlgebra
 
 variable {R : Type*} [CommRing R]
 
-/-- The class of `X` satisfies the quadratic relation with coefficients `-d` and `-b`. -/
+/-- The class of {name}`X` satisfies the quadratic relation with coefficients $`-d` and $`-b`. -/
 theorem adjoinRoot_root_mul_root (d b : R) :
     AdjoinRoot.root (X ^ 2 + C b * X + C d) * AdjoinRoot.root (X ^ 2 + C b * X + C d) =
       (-d) • 1 + (-b) • AdjoinRoot.root (X ^ 2 + C b * X + C d) := by
@@ -37,7 +43,8 @@ theorem adjoinRoot_root_mul_root (d b : R) :
   simp only [Algebra.smul_def, AdjoinRoot.algebraMap_eq, map_neg, mul_one]
   linear_combination h
 
-/-- The quadratic algebra with relation `ω² + bω + d = 0` is the quotient by that relation. -/
+/-- The quadratic algebra with relation $`\omega^2 + b\omega + d = 0` is the quotient by that
+relation. -/
 noncomputable def equivAdjoinRoot (d b : R) :
     _root_.QuadraticAlgebra R (-d) (-b) ≃ₐ[R] AdjoinRoot (X ^ 2 + C b * X + C d) :=
   AlgEquiv.ofAlgHom (lift ⟨AdjoinRoot.root _, adjoinRoot_root_mul_root d b⟩)
@@ -50,45 +57,45 @@ noncomputable def equivAdjoinRoot (d b : R) :
     (_root_.QuadraticAlgebra.algHom_ext (by
       simp only [AlgHom.comp_apply, lift_omega, AdjoinRoot.liftAlgHom_root, AlgHom.id_apply]))
 
-/-- The coordinates of `z` give its coefficients on `1` and the class of `X`. -/
+/-- The coordinates of {lean}`z` give its coefficients on $`1` and the class of {name}`X`. -/
 @[simp] theorem _root_.QuadraticAlgebra.equivAdjoinRoot_apply (d b : R)
     (z : _root_.QuadraticAlgebra R (-d) (-b)) :
     equivAdjoinRoot d b z = z.re • 1 + z.im • AdjoinRoot.root (X ^ 2 + C b * X + C d) := by
   rw [equivAdjoinRoot, AlgEquiv.ofAlgHom_apply, lift_apply_apply]
 
-/-- The presentation sends `ω` to the class of `X`. -/
+/-- The presentation sends $`\omega` to the class of {name}`X`. -/
 theorem equivAdjoinRoot_omega (d b : R) :
     equivAdjoinRoot d b omega = AdjoinRoot.root (X ^ 2 + C b * X + C d) := by
   rw [equivAdjoinRoot, AlgEquiv.ofAlgHom_apply, lift_omega]
 
-/-- The inverse presentation sends the class of `X` to `ω`. -/
+/-- The inverse presentation sends the class of {name}`X` to $`\omega`. -/
 @[simp] theorem equivAdjoinRoot_symm_root (d b : R) :
     (equivAdjoinRoot d b).symm (AdjoinRoot.root (X ^ 2 + C b * X + C d)) = omega := by
   rw [equivAdjoinRoot, AlgEquiv.ofAlgHom_symm_apply, AdjoinRoot.liftAlgHom_root]
 
-/-- The inverse presentation evaluates a polynomial representative at `ω`. -/
+/-- The inverse presentation evaluates a polynomial representative at $`\omega`. -/
 @[simp] theorem equivAdjoinRoot_symm_mk (d b : R) (q : R[X]) :
     (equivAdjoinRoot d b).symm (AdjoinRoot.mk _ q) = aeval omega q := by
   rw [equivAdjoinRoot, AlgEquiv.ofAlgHom_symm_apply, AdjoinRoot.liftAlgHom_mk,
     Algebra.toRingHom_ofId, aeval_def]
 
-/-- The basis `(1, X)` in the quotient by `X² + bX + d`. -/
+/-- The basis $`(1, X)` in the quotient by $`X^2 + bX + d`. -/
 noncomputable def adjoinRootBasis (d b : R) :
     Module.Basis (Fin 2) R (AdjoinRoot (X ^ 2 + C b * X + C d)) :=
   (_root_.QuadraticAlgebra.basis (-d) (-b)).map (equivAdjoinRoot d b).toLinearEquiv
 
-/-- The first basis vector of the quadratic quotient is `1`. -/
+/-- The first basis vector of the quadratic quotient is $`1`. -/
 @[simp] theorem adjoinRootBasis_zero (d b : R) : adjoinRootBasis d b 0 = 1 := by
   rw [adjoinRootBasis, Module.Basis.map_apply, basis_apply_zero,
     AlgEquiv.toLinearEquiv_apply, map_one]
 
-/-- The second basis vector of the quadratic quotient is the class of `X`. -/
+/-- The second basis vector of the quadratic quotient is the class of {name}`X`. -/
 @[simp] theorem adjoinRootBasis_one (d b : R) :
     adjoinRootBasis d b 1 = AdjoinRoot.root (X ^ 2 + C b * X + C d) := by
   rw [adjoinRootBasis, Module.Basis.map_apply, basis_apply_one,
     AlgEquiv.toLinearEquiv_apply, equivAdjoinRoot_omega]
 
-/-- The power basis of the quotient by `X² + bX + d`, generated by the class of `X`. -/
+/-- The power basis of the quotient by $`X^2 + bX + d`, generated by the class of {name}`X`. -/
 noncomputable def adjoinRootPowerBasis (d b : R) :
     PowerBasis R (AdjoinRoot (X ^ 2 + C b * X + C d)) where
   gen := AdjoinRoot.root _
@@ -98,23 +105,23 @@ noncomputable def adjoinRootPowerBasis (d b : R) :
     ⟨(adjoinRootBasis_zero d b).trans (pow_zero _).symm,
       (adjoinRootBasis_one d b).trans (pow_one _).symm⟩
 
-/-- The quadratic power basis has `2` elements. -/
+/-- The quadratic power basis has $`2` elements. -/
 @[simp] theorem adjoinRootPowerBasis_dim (d b : R) : (adjoinRootPowerBasis d b).dim = 2 := by
   rw [adjoinRootPowerBasis]
 
-/-- The generator of the quadratic power basis is the class of `X`. -/
+/-- The generator of the quadratic power basis is the class of {name}`X`. -/
 @[simp] theorem adjoinRootPowerBasis_gen (d b : R) :
     (adjoinRootPowerBasis d b).gen = AdjoinRoot.root (X ^ 2 + C b * X + C d) := by
   rw [adjoinRootPowerBasis]
 
-/-- Reindexing the quadratic power basis by `Fin 2` recovers `adjoinRootBasis`. -/
+/-- Reindexing the quadratic power basis by {lean}`Fin 2` recovers {name}`adjoinRootBasis`. -/
 @[simp] theorem adjoinRootPowerBasis_basis (d b : R) :
     (adjoinRootPowerBasis d b).basis.reindex (finCongr (adjoinRootPowerBasis_dim d b)) =
       adjoinRootBasis d b := by
   have h : finCongr (adjoinRootPowerBasis_dim d b) = Equiv.refl (Fin 2) := finCongr_refl _
   exact (congrArg (adjoinRootBasis d b).reindex h).trans (Module.Basis.reindex_refl _)
 
-/-- The discriminant of the basis of the quotient by `X² + bX + d` is `b² - 4d`. -/
+/-- The discriminant of the basis of the quotient by $`X^2 + bX + d` is $`b^2 - 4d`. -/
 @[simp] theorem discr_adjoinRootBasis (d b : R) :
     Algebra.discr R (adjoinRootBasis d b) = b ^ 2 - 4 * d := by
   rw [adjoinRootBasis, Module.Basis.coe_map]

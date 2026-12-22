@@ -7,26 +7,33 @@ module
 
 public import TauCeti.Algebra.CrossedProduct.Noncommutative.Tensor
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Actions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Induced crossed-product actions in coset coordinates
 
-For a crossed system `c` and an arbitrary subgroup `H` of its index group, extension
-of scalars from the subgroup crossed product acts on `G ⧸ H →₀ N`. The algebra map
-`subgroupInductionAction` transports left multiplication on the balanced tensor
-through `subgroupTensorEquiv`.
+For a crossed system $`c` and an arbitrary subgroup $`H` of its index group, extension of scalars
+from the subgroup crossed product acts on finitely supported functions from $`G ⧸ H` to $`N`. The
+algebra map
+{forward (full := TauCeti.CrossedSystem.Algebra.subgroupInductionAction)}`subgroupInductionAction`
+transports left multiplication on the balanced tensor through
+{forward (full := TauCeti.CrossedSystem.Algebra.subgroupTensorEquiv)}`subgroupTensorEquiv`.
 
-The formula `subgroupInductionAction_smul_basis_single` computes the action on a
-single coset. It retains both the inverse coefficient automorphism at the new
-representative and the factor-set correction. These are the coordinates needed to
-compare induction of semilinear multiplicity modules with induction of group
-representations. No finite-index, centrality, or semisimplicity hypothesis is used.
-The tensor-side scalar action is `BalancedTensorProduct.leftModule`; install it and
-`rightSubgroupModule` locally when writing that action with scalar notation.
+The formula
+{forward (full := TauCeti.CrossedSystem.Algebra.subgroupInductionAction_smul_basis_single)}`subgroupInductionAction_smul_basis_single`
+computes the action on a single coset. It retains both the inverse coefficient automorphism at the
+new representative and the factor-set correction. These are the coordinates needed to compare
+induction of semilinear multiplicity modules with induction of group representations. No
+finite-index, centrality, or semisimplicity hypothesis is used. The tensor-side scalar action is
+{name (full := TauCeti.BalancedTensorProduct.leftModule)}`BalancedTensorProduct.leftModule`; install
+it and {forward (full := TauCeti.CrossedSystem.Algebra.rightSubgroupModule)}`rightSubgroupModule`
+locally when writing that action with scalar notation.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985).
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985).
 -/
 
 public noncomputable section
@@ -79,9 +86,10 @@ theorem subgroupInductionAction_single (a : Algebra c) (q : G ⧸ H) (n : N) :
     BalancedTensorProduct.smul_tmul_left]
   rfl
 
-/-- The twisted coset formula for induction. If `g * q.out = r.out * h`,
-then `d[g]` sends the `q` slot to the `r` slot with subgroup coefficient
-`σ_r⁻¹(d a(g,q.out) a(r.out,h)⁻¹)[h]`. -/
+/-- The twisted coset formula for induction. If {lean}`g * q.out = r.out * h`, then $`d[g]` sends
+the {lean}`q` slot to the {lean}`r` slot with subgroup coefficient
+$`\sigma_r^{-1}\bigl(d\, a(g, \operatorname{out}(q))\, a(\operatorname{out}(r), h)^{-1}\bigr)[h]`.
+-/
 theorem subgroupInductionAction_smul_basis_single
     (g : G) (d : D) (q r : G ⧸ H) (h : H) (hgh : g * q.out = r.out * h) (n : N) :
     subgroupInductionAction c H N (d • basis c g) (Finsupp.single q n) =

@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Vertex.Module.ModeQuotient.Lie.Commutator
 public import TauCeti.RingTheory.Binomial.IntegerConvolution
 
+set_option doc.verso true
+
 /-!
 # The Leibniz identity at a fixed total depth
 

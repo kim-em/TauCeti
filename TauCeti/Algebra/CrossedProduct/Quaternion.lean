@@ -9,37 +9,43 @@ public import TauCeti.Algebra.CrossedProduct.BrauerClass
 public import TauCeti.Algebra.CrossedProduct.Quadratic
 public import TauCeti.Algebra.Quaternion.BrauerClass
 import TauCeti.FieldTheory.Galois.SquareRoot.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quaternion algebras as crossed products
 
-Let `L/K` be a Galois extension of degree two with nontrivial automorphism `σ`, and let `α ∈ L`
-with `α² = a ∈ Kˣ` and `α ∉ K`, so that `L = K(√a)` and `σ α = -α`. For `b ∈ Kˣ`, the crossed
-product of the quadratic cocycle `TauCeti.TwoCocycle.quadratic h b`, whose only nontrivial value is
-`c(σ, σ) = b`, is generated over `K` by `i = α` and `j = u_σ` with
+Let $`L/K` be a Galois extension of degree two with nontrivial automorphism $`\sigma`, and let
+$`\alpha \in L` with $`\alpha^2 = a \in K^x` and $`\alpha \notin K`, so that $`L = K(\sqrt{a})` and
+$`\sigma \alpha = -\alpha`. For $`b \in K^x`, the crossed product of the quadratic cocycle of $`b`
+({name}`TauCeti.TwoCocycle.quadratic`), whose only nontrivial value is $`c(\sigma, \sigma) = b`, is
+generated over $`K` by $`i = \alpha` and $`j = u_{\sigma}` with
 
-`i² = a`, `j² = b`, `j i = σ(α) j = -i j`,
+$`i^2 = a`, $`j^2 = b`, $`j i = \sigma(\alpha) j = -i j`,
 
-which are the relations of the quaternion algebra `ℍ[K, a, b]`. Both algebras have dimension four,
-and the quaternion algebra is simple, so the resulting homomorphism `ℍ[K, a, b] → (L, σ, b)` is an
-isomorphism (`TauCeti.CrossedProduct.nonempty_quaternionAlgebra_algEquiv_quadratic`). In the
-Brauer group, the class of the quadratic cocycle of `b` is therefore the quaternion symbol
-`[(a, b)]` (`TauCeti.BrauerGroup.crossedProductClass_quadratic`).
+which are the relations of the quaternion algebra $`\mathbb{H}[K, a, b]`. Both algebras have
+dimension four, and the quaternion algebra is simple, so the resulting homomorphism
+$`\mathbb{H}[K, a, b] \to (L, \sigma, b)` is an isomorphism
+({forward}`TauCeti.CrossedProduct.nonempty_quaternionAlgebra_algEquiv_quadratic`). In the Brauer
+group, the class of the quadratic cocycle of $`b` is therefore the quaternion symbol $`[(a, b)]`
+({forward}`TauCeti.BrauerGroup.crossedProductClass_quadratic`).
 
-This is the step at which a cocycle meets an algebra in the computation `ι [(a, b)] = (a) ∪ (b)`
-of the quaternion symbol as a cup product.
+This is the step at which a cocycle meets an algebra in the computation
+$`\iota [(a, b)] = (a) \cup (b)` of the quaternion symbol as a cup product.
 
 ## Main results
 
-* `TauCeti.CrossedProduct.nonempty_quaternionAlgebra_algEquiv_quadratic`: the crossed product of
-  the quadratic cocycle of `b` over `K(√a)` is isomorphic to `ℍ[K, a, b]`.
-* `TauCeti.BrauerGroup.crossedProductClass_quadratic`: its Brauer class is `[(a, b)]`.
+* {forward}`TauCeti.CrossedProduct.nonempty_quaternionAlgebra_algEquiv_quadratic`: the crossed
+  product of the quadratic cocycle of $`b` over $`K(\sqrt{a})` is isomorphic to
+  $`\mathbb{H}[K, a, b]`.
+* {forward}`TauCeti.BrauerGroup.crossedProductClass_quadratic`: its Brauer class is $`[(a, b)]`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Graduate Texts in Mathematics 67, Springer (1979), Chapter XIV,
+* J.-P. Serre, _Local Fields_, Graduate Texts in Mathematics 67, Springer (1979), Chapter XIV,
   §2.
-* P. Gille and T. Szamuely, *Central Simple Algebras and Galois Cohomology* (2006), §2.5 and §4.7.
+* P. Gille and T. Szamuely, _Central Simple Algebras and Galois Cohomology_ (2006), §2.5 and §4.7.
 -/
 
 public section
@@ -62,8 +68,8 @@ private theorem mul_self_eq_one (σ : L ≃ₐ[K] L) : σ * σ = 1 := by
   rw [← sq, ← h, pow_card_eq_one']
 
 include h in
-/-- If `α ∉ K` squares into `K`, the nontrivial automorphism of a quadratic Galois extension sends
-`α` to `-α`. -/
+/-- If $`\alpha \notin K` squares into {lean}`K`, the nontrivial automorphism of a quadratic Galois
+extension sends {lean}`α` to $`-\alpha`. -/
 private theorem apply_eq_neg (hα : α ^ 2 = algebraMap K L a)
     (hαK : α ∉ Set.range (algebraMap K L)) {σ : L ≃ₐ[K] L} (hσ : σ ≠ 1) : σ α = -α := by
   obtain ⟨ρ, -, hρ⟩ := (Nat.card_eq_two_iff' (1 : L ≃ₐ[K] L)).1 h
@@ -74,8 +80,8 @@ private theorem apply_eq_neg (hα : α ^ 2 = algebraMap K L a)
   · rfl
   · rwa [hρ τ hτ, ← hρ σ hσ]
 
-/-- The quaternion basis `i = α`, `j = u_σ` of the crossed product of the quadratic cocycle of
-`b`. -/
+/-- The quaternion basis $`i = \alpha`, $`j = u_{\sigma}` of the crossed product of the quadratic
+cocycle of {lean}`b`. -/
 private noncomputable def quadraticQuaternionBasis (hα : α ^ 2 = algebraMap K L a)
     (hαK : α ∉ Set.range (algebraMap K L)) (b : Kˣ) {σ : L ≃ₐ[K] L} (hσ : σ ≠ 1) :
     QuaternionAlgebra.Basis (CrossedProduct (TwoCocycle.quadratic h b)) (a : K) 0 (b : K) where
@@ -94,10 +100,11 @@ private noncomputable def quadraticQuaternionBasis (hα : α ^ 2 = algebraMap K 
     rw [basis_mul_inc, apply_eq_neg h hα hαK hσ]
     simp
 
-/-- **The quaternion algebra `(a, b)` is the crossed product of the quadratic cocycle of `b` over
-`K(√a)`.** If `L/K` is Galois with automorphism group of order two and `α ∈ L ∖ K` has
-`α² = a`, the crossed product of `TauCeti.TwoCocycle.quadratic h b` is isomorphic to
-`ℍ[K, a, b]`, by `i ↦ α` and `j ↦ u_σ` for the nontrivial automorphism `σ`. -/
+/-- *The quaternion algebra $`(a, b)` is the crossed product of the quadratic cocycle of {lean}`b`
+over $`K(\sqrt{a})`.* If $`L/K` is Galois with automorphism group of order two and
+$`\alpha \in L \setminus K` has $`\alpha^2 = a`, the crossed product of
+{lean}`TauCeti.TwoCocycle.quadratic h b` is isomorphic to $`\mathbb{H}[K, a, b]`, by
+$`i \mapsto \alpha` and $`j \mapsto u_{\sigma}` for the nontrivial automorphism $`\sigma`. -/
 theorem nonempty_quaternionAlgebra_algEquiv_quadratic
     (hα : α ^ 2 = algebraMap K L a) (hαK : α ∉ Set.range (algebraMap K L)) (b : Kˣ) :
     Nonempty (ℍ[K,(a : K),(b : K)] ≃ₐ[K] CrossedProduct (TwoCocycle.quadratic h b)) := by
@@ -122,8 +129,8 @@ namespace BrauerGroup
 variable {K L : Type u} [Field K] [Field L] [Algebra K L] [FiniteDimensional K L] [IsGalois K L]
   (h : Nat.card (L ≃ₐ[K] L) = 2) {a : Kˣ} {α : L}
 
-/-- **The Brauer class of the quadratic cocycle of `b` over `K(√a)` is the quaternion symbol
-`[(a, b)]`.** -/
+/-- *The Brauer class of the quadratic cocycle of {lean}`b` over $`K(\sqrt{a})` is the quaternion
+symbol $`[(a, b)]`.* -/
 theorem crossedProductClass_quadratic [Invertible (2 : K)] (hα : α ^ 2 = algebraMap K L a)
     (hαK : α ∉ Set.range (algebraMap K L)) (b : Kˣ) :
     crossedProductClass (TwoCocycle.quadratic h b) = quaternionClass a b := by

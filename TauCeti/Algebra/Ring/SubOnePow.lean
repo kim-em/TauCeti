@@ -14,57 +14,62 @@ import Mathlib.RingTheory.Nilpotent.Defs
 import Mathlib.RingTheory.Polynomial.Quotient
 import Mathlib.Tactic.Module
 import TauCeti.Algebra.Ring.GeomSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The prime `p` divides `(x - 1) ^ p ^ k` when `x ^ p ^ k = 1`
+# The prime $`p` divides $`(x - 1)^{p^k}` when $`x^{p^k} = 1`
 
-For commuting elements `x` and `y` of a ring and a prime `p`, the binomial theorem gives
-`x ^ p ^ k = ((x - y) + y) ^ p ^ k = (x - y) ^ p ^ k + y ^ p ^ k + p * c` for some `c`, because
-every binomial coefficient `(p ^ k).choose m` with `0 < m < p ^ k` is divisible by `p`. Hence
-`(p : A) ∣ (x - y) ^ p ^ k` if and only if `(p : A) ∣ x ^ p ^ k - y ^ p ^ k`. Taking `y = 1`, an
-element `x` with `x ^ p ^ k = 1` satisfies `(p : A) ∣ (x - 1) ^ p ^ k`; no commutativity of the
-ring is needed.
+For commuting elements $`x` and $`y` of a ring and a prime $`p`, the binomial theorem gives
+$`x^{p^k} = ((x - y) + y)^{p^k} = (x - y)^{p^k} + y^{p^k} + p \cdot c` for some $`c`, because every
+binomial coefficient {forward_lean}`((p : ℕ) ^ (k : ℕ)).choose (m : ℕ)` with $`0 < m < p^k` is
+divisible by $`p`. Hence $`(p : A) \mid (x - y)^{p^k}` if and only if
+$`(p : A) \mid x^{p^k} - y^{p^k}`. Taking $`y = 1`, an element $`x` with $`x^{p^k} = 1` satisfies
+$`(p : A) \mid (x - 1)^{p^k}`; no commutativity of the ring is needed.
 
-This is the integral shadow of the freshman's dream `(x - y) ^ p ^ k = x ^ p ^ k - y ^ p ^ k` in
-characteristic `p`. It is what makes the group-like elements `g - 1`, for `g` of `p`-power order
-in a group algebra over the `p`-adic integers, topologically nilpotent.
+This is the integral shadow of the freshman's dream $`(x - y)^{p^k} = x^{p^k} - y^{p^k}` in
+characteristic $`p`. It is what makes the group-like elements $`g - 1`, for $`g` of $`p`-power order
+in a group algebra over the $`p`-adic integers, topologically nilpotent.
 
-For a prime `p > 3` the binomial coefficients `C(p, 2)` and `C(p, 3)` are both divisible by `p`, so
-the third-order expansion of `(1 + x) ^ p` gives `(1 + x) ^ p ≡ 1 + p x` modulo `c p²` whenever
-`x ^ 2` is a multiple of `c p`. This is how `p`-th powers climb the congruence filtration of
-`SL₂(ℤ_p)` in Serre's lifting lemma. On the filtration itself, where `x = p ^ (k + 1) y`, the
-expansion `(1 + x) ^ p ≡ 1 + p x` modulo `p ^ (k + 3)` holds for `p = 3` as well, since the cubic
-term `x³` is divisible by `p ^ (3k + 3)`, and for `p = 2` once `k ≥ 1`.
+For a prime $`p > 3` the binomial coefficients $`C(p, 2)` and $`C(p, 3)` are both divisible by $`p`,
+so the third-order expansion of $`(1 + x)^p` gives $`(1 + x)^p \equiv 1 + p x` modulo $`c p^2`
+whenever $`x^2` is a multiple of $`c p`. This is how $`p`-th powers climb the congruence filtration
+of $`\operatorname{SL}_2(\mathbb{Z}_p)` in Serre's lifting lemma. On the filtration itself, where
+$`x = p^{k + 1} y`, the expansion $`(1 + x)^p \equiv 1 + p x` modulo $`p^{k + 3}` holds for $`p = 3`
+as well, since the cubic term $`x^3` is divisible by $`p^{3k + 3}`, and for $`p = 2` once
+$`k \ge 1`.
 
-Conversely, once `p` is nilpotent, every unipotent element `1 + N` has `p`-power order. Applied on
-the range of an idempotent power `x ^ A`, where `x ^ (q - 1)` is unipotent when `x ^ q - x` is
-nilpotent, this shows that the powers `x ^ (p ^ n * (q - 1))` eventually equal `x ^ A`.
+Conversely, once $`p` is nilpotent, every unipotent element $`1 + N` has $`p`-power order. Applied
+on the range of an idempotent power $`x^A`, where $`x^{q - 1}` is unipotent when $`x^q - x` is
+nilpotent, this shows that the powers $`x^{p^n \cdot (q - 1)}` eventually equal $`x^A`.
 
 ## Main results
 
-* `Nat.Prime.dvd_sub_pow_iff_dvd_pow_sub_pow`: for commuting `x` and `y`,
-  `(p : A) ∣ (x - y) ^ p ^ k ↔ (p : A) ∣ x ^ p ^ k - y ^ p ^ k`.
-* `Nat.Prime.dvd_sub_one_pow_of_pow_eq_one`: `(p : A) ∣ (x - 1) ^ p ^ k` when `x ^ p ^ k = 1`.
-* `TauCeti.exists_one_add_pow_prime_eq_of_sq_eq_nsmul`: for a prime `p > 3`, if
-  `x ^ 2 = (c p) • y` then `(1 + x) ^ p = 1 + p • x + (c p²) • w` for some `w`.
-* `TauCeti.exists_one_add_prime_pow_succ_nsmul_pow_eq`: for a prime `p`, unless `p = 2` and
-  `k = 0`, `(1 + p ^ (k + 1) x) ^ p = 1 + p ^ (k + 2) (x + p w)` for some `w`.
-* `TauCeti.exists_one_add_pow_pow_eq`: in a commutative ring with `(p : R) = 0`,
-  `(1 + a) ^ p ^ j = 1 + a ^ 2 ^ j * y` for some `y`.
-* `TauCeti.exists_one_add_pow_eq_one_of_natCast_eq_zero`: conversely, if `(p : A) = 0` for some `p`,
-  not necessarily prime, then `(1 + N) ^ p ^ n = 1` for some `n` when `N` is nilpotent.
-* `IsIdempotentElem.eventually_pow_pow_mul_sub_one_eq`: in any ring, if `x ^ A` is idempotent
-  with `A ≠ 0`, and `p` and `x ^ q - x` are nilpotent with `p ≠ 0` and `q > 1`, then
-  `x ^ (p ^ n * (q - 1)) = x ^ A` for all large `n`, since `x ^ (q - 1)` is a unipotent unit
-  on the range of `x ^ A`.
+* {forward}`Nat.Prime.dvd_sub_pow_iff_dvd_pow_sub_pow`: for commuting $`x` and $`y`,
+  $`(p : A) \mid (x - y)^{p^k} \leftrightarrow (p : A) \mid x^{p^k} - y^{p^k}`.
+* {forward}`Nat.Prime.dvd_sub_one_pow_of_pow_eq_one`: $`(p : A) \mid (x - 1)^{p^k}` when
+  $`x^{p^k} = 1`.
+* {forward}`TauCeti.exists_one_add_pow_prime_eq_of_sq_eq_nsmul`: for a prime $`p > 3`, if
+  $`x^2 = (c p) \cdot y` then $`(1 + x)^p = 1 + p \cdot x + (c p^2) \cdot w` for some $`w`.
+* {forward}`TauCeti.exists_one_add_prime_pow_succ_nsmul_pow_eq`: for a prime $`p`, unless $`p = 2`
+  and $`k = 0`, $`(1 + p^{k + 1} x)^p = 1 + p^{k + 2} (x + p w)` for some $`w`.
+* {forward}`TauCeti.exists_one_add_pow_pow_eq`: in a commutative ring with $`(p : R) = 0`,
+  $`(1 + a)^{p^j} = 1 + a^{2^j} \cdot y` for some $`y`.
+* {forward}`TauCeti.exists_one_add_pow_eq_one_of_natCast_eq_zero`: conversely, if $`(p : A) = 0` for
+  some $`p`, not necessarily prime, then $`(1 + N)^{p^n} = 1` for some $`n` when $`N` is nilpotent.
+* {forward}`IsIdempotentElem.eventually_pow_pow_mul_sub_one_eq`: in any ring, if $`x^A` is
+  idempotent with $`A \ne 0`, and $`p` and $`x^q - x` are nilpotent with $`p \ne 0` and $`q > 1`,
+  then $`x^{p^n \cdot (q - 1)} = x^A` for all large $`n`, since $`x^{q - 1}` is a unipotent unit on
+  the range of $`x^A`.
 -/
 
 public section
 
 variable {A : Type*} [Ring A] {p : ℕ}
 
-/-- For commuting elements `x` and `y` of a ring and a prime `p`, `p` divides `(x - y) ^ p ^ k`
-if and only if it divides `x ^ p ^ k - y ^ p ^ k`. -/
+/-- For commuting elements {lean}`x` and {lean}`y` of a ring and a prime {lean}`p`, {lean}`p`
+divides $`(x - y)^{p^k}` if and only if it divides $`x^{p^k} - y^{p^k}`. -/
 theorem Nat.Prime.dvd_sub_pow_iff_dvd_pow_sub_pow (hp : p.Prime) {x y : A} (h : Commute x y)
     (k : ℕ) : (p : A) ∣ (x - y) ^ p ^ k ↔ (p : A) ∣ x ^ p ^ k - y ^ p ^ k := by
   obtain ⟨r, hr⟩ := (h.sub_left (Commute.refl y)).exists_add_pow_prime_pow_eq hp k
@@ -72,17 +77,17 @@ theorem Nat.Prime.dvd_sub_pow_iff_dvd_pow_sub_pow (hp : p.Prime) {x y : A} (h : 
   rw [hr, add_right_comm, add_sub_cancel_right, mul_assoc, mul_assoc,
     dvd_add_left (dvd_mul_right _ _)]
 
-/-- If `x ^ p ^ k = 1` in a ring, for a prime `p`, then `p` divides `(x - 1) ^ p ^ k`. -/
+/-- If $`x^{p^k} = 1` in a ring, for a prime {lean}`p`, then {lean}`p` divides $`(x - 1)^{p^k}`. -/
 theorem Nat.Prime.dvd_sub_one_pow_of_pow_eq_one (hp : p.Prime) {x : A} {k : ℕ}
     (hx : x ^ p ^ k = 1) : (p : A) ∣ (x - 1) ^ p ^ k :=
   (hp.dvd_sub_pow_iff_dvd_pow_sub_pow (Commute.one_right x) k).2 (by simp [hx])
 
 namespace TauCeti
 
-/-- **The `p`-th power of a perturbation of `1`.** If `x ^ 2 = (c p) • y` in a ring and `p > 3`
-is prime, then `(1 + x) ^ p = 1 + p • x + (c p²) • w` for some `w`: in the third-order binomial
-expansion the coefficients `C(p, 2)` and `C(p, 3)` are divisible by `p`, and `x ^ 4` is divisible
-by `(c p) ^ 2`. -/
+/-- *The {lean}`p`-th power of a perturbation of $`1`.* If $`x^2 = (c p) \cdot y` in a ring and
+$`p > 3` is prime, then $`(1 + x)^p = 1 + p \cdot x + (c p^2) \cdot w` for some $`w`: in the
+third-order binomial expansion the coefficients $`C(p, 2)` and $`C(p, 3)` are divisible by
+{lean}`p`, and $`x^4` is divisible by $`(c p)^2`. -/
 theorem exists_one_add_pow_prime_eq_of_sq_eq_nsmul (hp : p.Prime) (hp3 : 3 < p) {c : ℕ}
     {x y : A} (hxy : x ^ 2 = (c * p) • y) :
     ∃ w, (1 + x) ^ p = 1 + p • x + (c * p ^ 2) • w := by
@@ -97,10 +102,11 @@ theorem exists_one_add_pow_prime_eq_of_sq_eq_nsmul (hp : p.Prime) (hp3 : 3 < p) 
   simp only [← nsmul_eq_mul, smul_mul_assoc, smul_add, smul_smul]
   module
 
-/-- **The `p`-th power climbs the `p`-adic filtration.** For a prime `p`, the `p`-th power of
-`1 + p ^ (k + 1) x` is `1 + p ^ (k + 2) x` modulo `p ^ (k + 3)`, unless `p = 2` and `k = 0`.
-For `p = 3` the cubic term `p ^ (3k + 3) x³` is still divisible by `p ^ (k + 3)`. For `p = 2` and
-`k = 0` the statement fails, since `(1 + 2) ^ 2 = 9` is not of the form `1 + 4 (1 + 2 w)` in `ℤ`. -/
+/-- *The {lean}`p`-th power climbs the {lean}`p`-adic filtration.* For a prime {lean}`p`, the
+{lean}`p`-th power of $`1 + p^{k + 1} x` is $`1 + p^{k + 2} x` modulo $`p^{k + 3}`, unless $`p = 2`
+and $`k = 0`. For $`p = 3` the cubic term $`p^{3k + 3} x^3` is still divisible by $`p^{k + 3}`. For
+$`p = 2` and $`k = 0` the statement fails, since $`(1 + 2)^2 = 9` is not of the form
+$`1 + 4 (1 + 2 w)` in $`\mathbb{Z}`. -/
 theorem exists_one_add_prime_pow_succ_nsmul_pow_eq (hp : p.Prime) {k : ℕ} (hpk : p ≠ 2 ∨ k ≠ 0)
     (x : A) : ∃ w, (1 + p ^ (k + 1) • x) ^ p = 1 + p ^ (k + 1 + 1) • (x + p • w) := by
   obtain rfl | rfl | hp5 : p = 2 ∨ p = 3 ∨ 5 ≤ p := by
@@ -126,8 +132,8 @@ theorem exists_one_add_prime_pow_succ_nsmul_pow_eq (hp : p.Prime) {k : ℕ} (hpk
 
 section Nilpotent
 
-/-- In a commutative ring in which `p = 0`, `(1 + a) ^ p ^ j` is `1` modulo `a ^ 2 ^ j`. The
-second-order expansion `(1 + b) ^ p = 1 + p * b + b ^ 2 * v` leaves only terms divisible by the
+/-- In a commutative ring in which $`p = 0`, $`(1 + a)^{p^j}` is $`1` modulo $`a^{2^j}`. The
+second-order expansion $`(1 + b)^p = 1 + p \cdot b + b^2 \cdot v` leaves only terms divisible by the
 square of the increment. -/
 theorem exists_one_add_pow_pow_eq {R : Type*} [CommRing R] {p : ℕ} (hp : (p : R) = 0) (a : R)
     (j : ℕ) : ∃ y : R, (1 + a) ^ p ^ j = 1 + a ^ 2 ^ j * y := by
@@ -140,9 +146,9 @@ theorem exists_one_add_pow_pow_eq {R : Type*} [CommRing R] {p : ℕ} (hp : (p : 
     rw [pow_succ, pow_mul, hy, hv, hp, zero_mul, add_zero]
     ring
 
-/-- If `(p : A) = 0` in a ring `A`, where `p` need not be prime (and may be `0`), then
-`(1 + N) ^ p ^ n = 1` for some `n` whenever `N` is nilpotent. For `p = 0` the conclusion is
-witnessed by `n = 1`, since `(1 + N) ^ 0 = 1`. -/
+/-- If $`(p : A) = 0` in a ring {lean}`A`, where {lean}`p` need not be prime (and may be $`0`), then
+$`(1 + N)^{p^n} = 1` for some $`n` whenever {lean}`N` is nilpotent. For $`p = 0` the conclusion is
+witnessed by $`n = 1`, since $`(1 + N)^0 = 1`. -/
 theorem exists_one_add_pow_eq_one_of_natCast_eq_zero {A : Type*} [Ring A] {p : ℕ}
     (hp : (p : A) = 0) {N : A} (hN : IsNilpotent N) : ∃ n : ℕ, (1 + N) ^ p ^ n = 1 := by
   obtain ⟨m, hm⟩ := hN
@@ -173,13 +179,14 @@ namespace IsIdempotentElem
 
 variable {Q : Type*} [Ring Q]
 
-/-- **Exponents `p ^ n * (q - 1)` reach an idempotent power.** Let `x` be an element of a ring
-such that `x ^ A` is idempotent for some `A ≠ 0`, and `x ^ q - x` is nilpotent for some `q > 1`.
-If `p ≠ 0` is a natural number whose image in the ring is nilpotent, then
-`x ^ (p ^ n * (q - 1)) = x ^ A` for all large `n`.
+/-- *Exponents $`p^n \cdot (q - 1)` reach an idempotent power.* Let {lean}`x` be an element of a
+ring such that $`x^A` is idempotent for some $`A \ne 0`, and $`x^q - x` is nilpotent for some
+$`q > 1`. If $`p \ne 0` is a natural number whose image in the ring is nilpotent, then
+$`x^{p^n \cdot (q - 1)} = x^A` for all large $`n`.
 
-In a finite ring, `x ^ A` is idempotent for `A = |Q|!`
-(`TauCeti.isIdempotentElem_pow_factorial_of_card_le`). -/
+In a finite ring, $`x^A` is idempotent for $`A = |Q|!`
+({name (scope := "TauCeti.Algebra.Group.FiniteMonoid")}`TauCeti.isIdempotentElem_pow_factorial_of_card_le`).
+-/
 theorem eventually_pow_pow_mul_sub_one_eq {x : Q} {A : ℕ} (hxA : IsIdempotentElem (x ^ A))
     (hA : A ≠ 0) {p q : ℕ} (hp : p ≠ 0) (hq : 1 < q) (hpQ : IsNilpotent (p : Q))
     (hx : IsNilpotent (x ^ q - x)) : ∀ᶠ n in atTop, x ^ (p ^ n * (q - 1)) = x ^ A := by

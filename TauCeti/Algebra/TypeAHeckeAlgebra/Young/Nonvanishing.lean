@@ -8,25 +8,27 @@ module
 public import TauCeti.Algebra.TypeAHeckeAlgebra.Symmetrizer.Sandwich
 public import TauCeti.RepresentationTheory.Symmetric.YoungSubgroup.Parabolic
 
+set_option doc.verso true
+
 /-!
 # The distinguished coefficient of a row-column Hecke sandwich
 
-Let `s` and `t` be standard tableaux of the same shape and let `d` carry the labels of `t` to
-those of `s`. Use the adjacent generators preserving a row of `s` on the left, and those preserving
-a column of `t` on the right. Then `C_J(a) T_d C_K(b)` has PBW coefficient `1` at `d` for any
-weights `a` and `b`, without a genericity assumption on the Hecke parameter.
+Let $`s` and $`t` be standard tableaux of the same shape and let $`d` carry the labels of $`t` to
+those of $`s`. Use the adjacent generators preserving a row of $`s` on the left, and those
+preserving a column of $`t` on the right. Then $`C_J(a) T_d C_K(b)` has PBW coefficient $`1` at $`d`
+for any weights $`a` and $`b`, without a genericity assumption on the Hecke parameter.
 
 The calculation proves nonvanishing at roots of unity as well as at generic parameters for these
 adjacent row and column parabolics. Identifying the reading-tableau parabolic sums with the
-canonical `youngRowSymmetrizer` and `youngAntisymmetrizer` is a further step toward the integral
+canonical Young row symmetrizer and Young antisymmetrizer is a further step toward the integral
 Specht construction; this module does not supply that bridge, assert simplicity or construct a
 cellular basis.
 
 ## References
 
-* R. Dipper and G. James, *Representations of Hecke algebras of general linear groups*,
+* R. Dipper and G. James, _Representations of Hecke algebras of general linear groups_,
   Proc. London Math. Soc. (3) 52 (1986), 20–52, Section 3.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Chapter 3.
 -/
 
@@ -38,7 +40,7 @@ open YoungTableau BraidGroup
 
 variable {R : Type*} [CommRing R] {q : Rˣ} {μ : YoungDiagram}
 
-/-- The row-column sandwich attached to two standard tableaux has coefficient `1` at their
+/-- The row-column sandwich attached to two standard tableaux has coefficient $`1` at their
 relabelling permutation, over every commutative coefficient ring. In particular this applies to
 the full row and column parabolics of the respective reading tableaux. -/
 @[simp]

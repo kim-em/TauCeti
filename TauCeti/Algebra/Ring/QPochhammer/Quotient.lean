@@ -8,25 +8,28 @@ module
 public import TauCeti.Algebra.Ring.QPochhammer.Basic
 public import Mathlib.Algebra.BigOperators.Group.List.Lemmas
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular quotients of q-Pochhammer products
 
 The coefficient of a bilateral basic hypergeometric series uses two lists of parameters
-`A` and `B`. At a nonnegative index it is the product of the shifted factorials of `A`
-divided by the corresponding product for `B`. At a negative index the lists exchange roles,
+$`A` and $`B`. At a nonnegative index it is the product of the shifted factorials of $`A`
+divided by the corresponding product for $`B`. At a negative index the lists exchange roles,
 and both sets of parameters are shifted by the same power of the base.
 
-`List.qPochhammerRatio` takes a proof that the denominator on the appropriate half-line is
-a unit. In particular a parameter `q` in `B` can terminate the negative tail even though
-the individual shifted factorial `(q; q)_{-1}` has a pole. The adjacent-coefficient law
-`List.qPochhammerRatio_add_one_mul` also applies at a terminating factor. Over a field, at an
-`n`-th root of unity `q`, every integer index is admissible when no parameter has `n`-th power `1`
-(`List.mem_qPochhammerRatioDomain_of_pow_ne_one`).
+{forward}`List.qPochhammerRatio` takes a proof that the denominator on the appropriate half-line is
+a unit. In particular a parameter $`q` in $`B` can terminate the negative tail even though the
+individual shifted factorial $`(q; q)_{-1}` has a pole. The adjacent-coefficient law
+{forward}`List.qPochhammerRatio_add_one_mul` also applies at a terminating factor. Over a field, at
+an $`n`-th root of unity $`q`, every integer index is admissible when no parameter has $`n`-th power
+$`1` ({forward}`List.mem_qPochhammerRatioDomain_of_pow_ne_one`).
 
 ## References
 
-* George Gasper, *Lecture notes for an introductory minicourse on q-series* (1995),
+* George Gasper, _Lecture notes for an introductory minicourse on q-series_ (1995),
   equations (2.1.8) and (3.1.13).
 -/
 
@@ -54,28 +57,28 @@ private theorem ratioNumerator_neg_natCast (A B : List R) (q : Rˣ) (n : ℕ) :
   | zero => simp [ratioNumerator]
   | succ n => rw [ratioNumerator, ite_eq_right (by omega), neg_neg, Int.toNat_natCast]
 
-/-- Indices at which the regular quotient with numerator parameters `A` and denominator
-parameters `B` is defined. Only the denominator of the finite product ratio must be a unit. -/
+/-- Indices at which the regular quotient with numerator parameters {lean}`A` and denominator
+parameters {lean}`B` is defined. Only the denominator of the finite product ratio must be a unit. -/
 def qPochhammerRatioDomain (A B : List R) (q : Rˣ) : Set ℤ :=
   {j | IsUnit (ratioNumerator B A q j)}
 
 variable {A B : List R} {q : Rˣ}
 
-/-- An index is admissible exactly when its denominator is a unit. The denominator uses `B`
-at nonnegative indices and the shifted parameters of `A` at negative indices. -/
+/-- An index is admissible exactly when its denominator is a unit. The denominator uses {lean}`B`
+at nonnegative indices and the shifted parameters of {lean}`A` at negative indices. -/
 theorem mem_qPochhammerRatioDomain_iff {j : ℤ} :
     j ∈ A.qPochhammerRatioDomain B q ↔
       if 0 ≤ j then IsUnit ((B.map fun b ↦ qPochhammer b q.val j.toNat).prod)
       else IsUnit ((A.map fun a ↦ qPochhammer (a * (q ^ j).val) q.val (-j).toNat).prod) := by
   simp only [qPochhammerRatioDomain, Set.mem_ofPred_eq, ratioNumerator, apply_ite IsUnit]
 
-/-- At a natural index only the shifted factorials of `B` occur in the denominator. -/
+/-- At a natural index only the shifted factorials of {lean}`B` occur in the denominator. -/
 theorem natCast_mem_qPochhammerRatioDomain_iff (n : ℕ) :
     (n : ℤ) ∈ A.qPochhammerRatioDomain B q ↔
       IsUnit ((B.map fun b ↦ qPochhammer b q.val n).prod) := by
   simp only [qPochhammerRatioDomain, Set.mem_ofPred_eq, ratioNumerator_natCast]
 
-/-- At `-n` only the shifted factorials of `A`, starting at exponent `-n`, occur in the
+/-- At $`-n` only the shifted factorials of {lean}`A`, starting at exponent $`-n`, occur in the
 denominator. -/
 theorem neg_natCast_mem_qPochhammerRatioDomain_iff (n : ℕ) :
     -(n : ℤ) ∈ A.qPochhammerRatioDomain B q ↔
@@ -97,7 +100,8 @@ private theorem ratio_eq_mul_inverse {j : ℤ} (h : j ∈ A.qPochhammerRatioDoma
   have hu : IsUnit (ratioNumerator B A q j) := h
   rw [qPochhammerRatio, ← Ring.inverse_unit, hu.unit_spec]
 
-/-- At a nonnegative integer index the regular quotient uses the finite products for `A` and `B`. -/
+/-- At a nonnegative integer index the regular quotient uses the finite products for {lean}`A` and
+{lean}`B`. -/
 theorem qPochhammerRatio_of_nonneg {j : ℤ} (hj : 0 ≤ j) (h : j ∈ A.qPochhammerRatioDomain B q) :
     A.qPochhammerRatio B q j h =
       (A.map fun a ↦ qPochhammer a q.val j.toNat).prod *
@@ -105,14 +109,14 @@ theorem qPochhammerRatio_of_nonneg {j : ℤ} (hj : 0 ≤ j) (h : j ∈ A.qPochha
   simp only [ratio_eq_mul_inverse, ratioNumerator, ite_eq_left hj]
 
 /-- At a negative integer index the regular quotient exchanges the parameter lists and shifts
-each parameter by `q ^ j`. -/
+each parameter by $`q^j`. -/
 theorem qPochhammerRatio_of_neg {j : ℤ} (hj : j < 0) (h : j ∈ A.qPochhammerRatioDomain B q) :
     A.qPochhammerRatio B q j h =
       (B.map fun b ↦ qPochhammer (b * (q ^ j).val) q.val (-j).toNat).prod *
         Ring.inverse ((A.map fun a ↦ qPochhammer (a * (q ^ j).val) q.val (-j).toNat).prod) := by
   simp only [ratio_eq_mul_inverse, ratioNumerator, ite_eq_right hj.not_ge]
 
-/-- The regular quotient at `n ≥ 0` is the ordinary finite product ratio. -/
+/-- The regular quotient at $`n \ge 0` is the ordinary finite product ratio. -/
 @[simp] theorem qPochhammerRatio_natCast (n : ℕ) (h : (n : ℤ) ∈ A.qPochhammerRatioDomain B q) :
     A.qPochhammerRatio B q n h =
       (A.map fun a ↦ qPochhammer a q.val n).prod *
@@ -127,7 +131,7 @@ theorem qPochhammerRatio_of_neg {j : ℤ} (hj : j < 0) (h : j ∈ A.qPochhammerR
         Ring.inverse ((B.map fun b ↦ qPochhammer b q.val ofNat(n)).prod) :=
   qPochhammerRatio_natCast n h
 
-/-- At `-n` the parameters in `B` move into the numerator. Their factors may vanish. -/
+/-- At $`-n` the parameters in {lean}`B` move into the numerator. Their factors may vanish. -/
 theorem qPochhammerRatio_neg_natCast (n : ℕ) (h : -(n : ℤ) ∈ A.qPochhammerRatioDomain B q) :
     A.qPochhammerRatio B q (-n) h =
       (B.map fun b ↦ qPochhammer (b * (q ^ (-(n : ℤ))).val) q.val n).prod *
@@ -143,16 +147,16 @@ private theorem ratio_mul_denominator {j : ℤ} (h : j ∈ A.qPochhammerRatioDom
     A.qPochhammerRatio B q j h * ratioNumerator B A q j = ratioNumerator A B q j := by
   rw [ratio_eq_mul_inverse, Ring.inverse_mul_cancel_right _ _ h]
 
-/-- At a nonnegative index, multiplying the regular quotient by the product for `B` gives the
-product for `A`. -/
+/-- At a nonnegative index, multiplying the regular quotient by the product for {lean}`B` gives the
+product for {lean}`A`. -/
 theorem qPochhammerRatio_mul_prod_of_nonneg {j : ℤ} (hj : 0 ≤ j)
     (h : j ∈ A.qPochhammerRatioDomain B q) :
     A.qPochhammerRatio B q j h * (B.map fun b ↦ qPochhammer b q.val j.toNat).prod =
       (A.map fun a ↦ qPochhammer a q.val j.toNat).prod := by
   simpa only [ratioNumerator, ite_eq_left hj] using ratio_mul_denominator h
 
-/-- At a negative index, multiplying the regular quotient by the shifted product for `A` gives the
-shifted product for `B`. -/
+/-- At a negative index, multiplying the regular quotient by the shifted product for {lean}`A` gives
+the shifted product for {lean}`B`. -/
 theorem qPochhammerRatio_mul_prod_of_neg {j : ℤ} (hj : j < 0)
     (h : j ∈ A.qPochhammerRatioDomain B q) :
     A.qPochhammerRatio B q j h *
@@ -195,7 +199,7 @@ theorem qPochhammerRatio_add_one_mul {j : ℤ} (h : j ∈ A.qPochhammerRatioDoma
     rw [ratioNumerator_add_one_of_neg hj B A, ratioNumerator_add_one_of_neg hj A B] at h₀
     linear_combination (B.map fun b ↦ 1 - b * (q ^ j).val).prod * h₁ - h₀
 
-/-- For one parameter on each side the coefficient at `-1` is `(q - b) / (q - a)`. -/
+/-- For one parameter on each side the coefficient at $`-1` is $`(q - b) / (q - a)`. -/
 theorem qPochhammerRatio_singleton_neg_one (a b : R)
     (h : (-1 : ℤ) ∈ [a].qPochhammerRatioDomain [b] q) :
     [a].qPochhammerRatio [b] q (-1) h = (q.val - b) * Ring.inverse (q.val - a) := by
@@ -216,8 +220,8 @@ private theorem isUnit_prod_shifted_iff (C : List R) (n : ℕ) :
       ∀ c ∈ C, -(n : ℤ) ∈ qPochhammerIntDomain c q := by
   simp [prod_isUnit_iff, neg_natCast_mem_qPochhammerIntDomain_iff]
 
-/-- When the integer-indexed products for `B` exist, the regular quotient is defined exactly
-when those for `A` exist and the product for `B` is a unit. -/
+/-- When the integer-indexed products for {lean}`B` exist, the regular quotient is defined exactly
+when those for {lean}`A` exist and the product for {lean}`B` is a unit. -/
 theorem mem_qPochhammerRatioDomain_iff_forall_mem_and_isUnit {j : ℤ}
     (hB : ∀ b ∈ B, j ∈ qPochhammerIntDomain b q) :
     j ∈ A.qPochhammerRatioDomain B q ↔
@@ -249,7 +253,8 @@ theorem qPochhammerRatio_eq_prod_qPochhammerInt_mul_ringInverse {j : ℤ}
       prod_qPochhammerInt_neg_natCast, Ring.inverse_inverse ((isUnit_prod_shifted_iff B n).2 hB),
       mul_comm]
 
-/-- A denominator parameter `q^k` with `1 ≤ k ≤ n` makes the regular coefficient at `-n` vanish. -/
+/-- A denominator parameter $`q^k` with $`1 \le k \le n` makes the regular coefficient at $`-n`
+vanish. -/
 theorem qPochhammerRatio_neg_natCast_eq_zero_of_pow_mem {n k : ℕ} (hk : 0 < k) (hkn : k ≤ n)
     (hB : q.val ^ k ∈ B) (h : -(n : ℤ) ∈ A.qPochhammerRatioDomain B q) :
     A.qPochhammerRatio B q (-n) h = 0 := by
@@ -264,8 +269,9 @@ section Field
 
 variable {K : Type*} [Field K] {n : ℕ}
 
-/-- At an `n`-th root of unity `q`, every integer index is admissible for the regular quotient of
-q-Pochhammer products whose parameters all have `n`-th power different from `1`. -/
+/-- At an {lean}`n`-th root of unity {lean}`q`, every integer index is admissible for the regular
+quotient of q-Pochhammer products whose parameters all have {lean}`n`-th power different from $`1`.
+-/
 theorem mem_qPochhammerRatioDomain_of_pow_ne_one {A B : List K} {q : Kˣ} (hq : (q : K) ^ n = 1)
     (hA : ∀ a ∈ A, a ^ n ≠ 1) (hB : ∀ b ∈ B, b ^ n ≠ 1) (j : ℤ) :
     j ∈ A.qPochhammerRatioDomain B q := by

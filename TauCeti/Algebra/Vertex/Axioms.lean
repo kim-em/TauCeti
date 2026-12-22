@@ -7,56 +7,64 @@ module
 
 public import TauCeti.Algebra.Vertex.Derivative
 public import Mathlib.Algebra.Lie.OfAssociative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal vertex algebras
 
-A formal vertex algebra on an `R`-module `V` (`TauCeti.FormalVertexAxioms`) consists of a
-linear state–field map `a ↦ Y(a,z) = ∑ₙ a₍ₙ₎ z^{-n-1}` into Mathlib's fields
-`VertexOperator R V`, a vacuum vector `|0⟩` and a translation operator `T`, subject to:
+A formal vertex algebra on an $`R`-module $`V` ({forward}`TauCeti.FormalVertexAxioms`) consists of a
+linear state–field map $`a \mapsto Y(a,z) = \sum_n a_{(n)} z^{-n-1}` into Mathlib's fields
+{name}`VertexOperator` over $`R` and $`V`, a vacuum vector $`|0\rangle` and a translation operator
+$`T`, subject to:
 
-* the vacuum axioms `T|0⟩ = 0` and `Y(|0⟩,z) = id`;
-* creation: `Y(a,z)|0⟩` has no negative powers of `z`, and its constant term is `a`;
-* the state-derivative identity `Y(Ta,z) = ∂_z Y(a,z)`;
-* translation covariance `[T, Y(a,z)] = ∂_z Y(a,z)`, that is `[T, a₍ₙ₎] = -n a₍ₙ₋₁₎`;
-* locality: `(z - w)ᴺ [Y(a,z), Y(b,w)] = 0` for some `N`, read coefficientwise as
-  `VertexOperator.IsLocalOfOrder`.
+* the vacuum axioms $`T|0\rangle = 0` and $`Y(|0\rangle,z) = id`;
+* creation: $`Y(a,z)|0\rangle` has no negative powers of $`z`, and its constant term is $`a`;
+* the state-derivative identity $`Y(Ta,z) = \partial_z Y(a,z)`;
+* translation covariance $`[T, Y(a,z)] = \partial_z Y(a,z)`, that is $`[T, a_{(n)}] = -n a_{(n-1)}`;
+* locality: $`(z - w)^N [Y(a,z), Y(b,w)] = 0` for some $`N`, read coefficientwise as
+  {name}`VertexOperator.IsLocalOfOrder`.
 
-Lower truncation, `a₍ₙ₎ b = 0` for `n` large, is automatic: a field takes values in Laurent
-series (`VertexOperator.exists_forall_ncoeff_apply_eq_zero`).
+Lower truncation, $`a_{(n)} b = 0` for $`n` large, is automatic: a field takes values in Laurent
+series ({name}`VertexOperator.exists_forall_ncoeff_apply_eq_zero`).
 
 All axioms are stated without division, over an arbitrary commutative ring. Over a
-`ℚ`-algebra they are the usual axioms of a vertex algebra; over other rings the standard notion
-uses divided powers of `T` instead, so the definition is meant for `ℚ`-algebras.
+$`\mathbb{Q}`-algebra they are the usual axioms of a vertex algebra; over other rings the standard
+notion uses divided powers of $`T` instead, so the definition is meant for $`\mathbb{Q}`-algebras.
 
 ## Main definitions
 
-* `TauCeti.FormalVertexAxioms`: a formal vertex algebra structure on `V`.
+* {forward}`TauCeti.FormalVertexAxioms`: a formal vertex algebra structure on $`V`.
 
 ## Main results
 
-* `TauCeti.FormalVertexAxioms.ext`: a formal vertex algebra is determined by its state–field map.
-* `TauCeti.FormalVertexAxioms.translation_apply`: `T a = a₍₋₂₎|0⟩`.
-* `TauCeti.FormalVertexAxioms.translation_ncoeff_apply`:
-  `T (a₍ₙ₎ b) = (T a)₍ₙ₎ b + a₍ₙ₎ (T b)`, and its rearrangement
-  `TauCeti.FormalVertexAxioms.ncoeff_field_apply_translation`:
-  `a₍ₙ₎ (T b) = T (a₍ₙ₎ b) + n a₍ₙ₋₁₎ b`.
-* `TauCeti.FormalVertexAxioms.factorial_smul_ncoeff_field_apply_vacuum`:
-  `k! • a₍₋ₖ₋₁₎|0⟩ = Tᵏ a`, and `TauCeti.FormalVertexAxioms.ncoeff_field_apply_vacuum_neg` its
-  form `a₍₋ₖ₋₁₎|0⟩ = Tᵏ a / k!` over `ℚ`, the creation identity `Y(a,z)|0⟩ = e^{zT} a`.
-* `TauCeti.FormalVertexAxioms.eq_field_of_ncoeff_apply_vacuum_eq`: a field `B` local with
-  every `Y(a,z)` and satisfying `B(z)|0⟩ = Y(b,z)|0⟩` is `Y(b,z)`.
-* `TauCeti.FormalVertexAxioms.eq_field_of_lie_translation`: if `V` has unique divisibility, a
-  translation covariant field `B` local with every `Y(a,z)` is `Y(B₍₋₁₎|0⟩, z)`.
+* {forward}`TauCeti.FormalVertexAxioms.ext`: a formal vertex algebra is determined by its
+  state–field map.
+* {forward}`TauCeti.FormalVertexAxioms.translation_apply`: $`T a = a_{(-2)}|0\rangle`.
+* {forward}`TauCeti.FormalVertexAxioms.translation_ncoeff_apply`:
+  $`T (a_{(n)} b) = (T a)_{(n)} b + a_{(n)} (T b)`, and its rearrangement
+  {forward}`TauCeti.FormalVertexAxioms.ncoeff_field_apply_translation`:
+  $`a_{(n)} (T b) = T (a_{(n)} b) + n a_{(n-1)} b`.
+* {forward}`TauCeti.FormalVertexAxioms.factorial_smul_ncoeff_field_apply_vacuum`:
+  $`k! \cdot a_{(-k-1)}|0\rangle = T^k a`, and
+  {forward}`TauCeti.FormalVertexAxioms.ncoeff_field_apply_vacuum_neg` its form
+  $`a_{(-k-1)}|0\rangle = T^k a / k!` over $`\mathbb{Q}`, the creation identity
+  $`Y(a,z)|0\rangle = e^{zT} a`.
+* {forward}`TauCeti.FormalVertexAxioms.eq_field_of_ncoeff_apply_vacuum_eq`: a field $`B` local with
+  every $`Y(a,z)` and satisfying $`B(z)|0\rangle = Y(b,z)|0\rangle` is $`Y(b,z)`.
+* {forward}`TauCeti.FormalVertexAxioms.eq_field_of_lie_translation`: if $`V` has unique
+  divisibility, a translation covariant field $`B` local with every $`Y(a,z)` is
+  $`Y(B_{(-1)}|0\rangle, z)`.
 
 ## References
 
-* V. Kac, *Vertex Algebras for Beginners*, 2nd ed., §1.3 (Definition of a vertex algebra) and
+* V. Kac, _Vertex Algebras for Beginners_, 2nd ed., §1.3 (Definition of a vertex algebra) and
   §4.4 (Theorem 4.4, the uniqueness theorem).
-* P. Goddard, *Meromorphic conformal field theory*, in *Infinite-dimensional Lie algebras and
+* P. Goddard, _Meromorphic conformal field theory_, in *Infinite-dimensional Lie algebras and
   groups*, Adv. Ser. Math. Phys. 7 (1989), for the uniqueness theorem.
-* B. Bakalov, V. Kac, *Field algebras*, Int. Math. Res. Not. 2003, Definition 2.1.
-* E. Frenkel, D. Ben-Zvi, *Vertex Algebras and Algebraic Curves*, 2nd ed., §1.3.
+* B. Bakalov, V. Kac, _Field algebras_, Int. Math. Res. Not. 2003, Definition 2.1.
+* E. Frenkel, D. Ben-Zvi, _Vertex Algebras and Algebraic Curves_, 2nd ed., §1.3.
 -/
 
 public section
@@ -70,28 +78,29 @@ namespace TauCeti
 
 variable (R V : Type*) [CommRing R] [AddCommGroup V] [Module R V]
 
-/-- A formal vertex algebra on the `R`-module `V`: a linear state–field map `a ↦ Y(a,z)` into
-fields on `V`, a vacuum vector `|0⟩` and a translation operator `T`, satisfying the vacuum,
-creation, state-derivative, translation covariance and locality axioms. The modes are the
-normalized coefficients `a₍ₙ₎ = (field a)[[n]]`, the coefficients of `z^{-n-1}`. -/
+/-- A formal vertex algebra on the {lean}`R`-module {lean}`V`: a linear state–field map
+$`a \mapsto Y(a,z)` into fields on {lean}`V`, a vacuum vector $`|0\rangle` and a translation
+operator $`T`, satisfying the vacuum, creation, state-derivative, translation covariance and
+locality axioms. The modes are the normalized coefficients
+$`a_{(n)} = (\operatorname{field}(a))[[n]]`, the coefficients of $`z^{-n-1}`. -/
 structure FormalVertexAxioms where
-  /-- The state–field map `a ↦ Y(a,z)`. -/
+  /-- The state–field map $`a \mapsto Y(a,z)`. -/
   field : V →ₗ[R] VertexOperator R V
-  /-- The vacuum vector `|0⟩`. -/
+  /-- The vacuum vector $`|0\rangle`. -/
   vacuum : V
-  /-- The translation operator `T`. -/
+  /-- The translation operator $`T`. -/
   translation : Module.End R V
   /-- The translation operator kills the vacuum. -/
   translation_vacuum : translation vacuum = 0
-  /-- The field of the vacuum is the identity: `|0⟩₍ₙ₎ = δ_{n,-1}`. -/
+  /-- The field of the vacuum is the identity: $`|0\rangle_{(n)} = \delta_{n,-1}`. -/
   ncoeff_field_vacuum : ∀ n : ℤ, (field vacuum)[[n]] = if n = -1 then 1 else 0
-  /-- Creation: `Y(a,z)|0⟩` has no negative powers of `z`. -/
+  /-- Creation: $`Y(a,z)|0\rangle` has no negative powers of $`z`. -/
   ncoeff_field_apply_vacuum_of_nonneg : ∀ (a : V) (n : ℤ), 0 ≤ n → ((field a)[[n]]) vacuum = 0
-  /-- Creation: the constant term of `Y(a,z)|0⟩` is `a`. -/
+  /-- Creation: the constant term of $`Y(a,z)|0\rangle` is {lean}`a`. -/
   ncoeff_neg_one_field_apply_vacuum : ∀ a : V, ((field a)[[-1]]) vacuum = a
-  /-- The state-derivative identity `Y(Ta,z) = ∂_z Y(a,z)`. -/
+  /-- The state-derivative identity $`Y(Ta,z) = \partial_z Y(a,z)`. -/
   field_translation : ∀ a : V, field (translation a) = derivative (field a)
-  /-- Translation covariance `[T, Y(a,z)] = ∂_z Y(a,z)`, in modes. -/
+  /-- Translation covariance $`[T, Y(a,z)] = \partial_z Y(a,z)`, in modes. -/
   lie_translation_ncoeff : ∀ (a : V) (n : ℤ),
     ⁅translation, (field a)[[n]]⁆ = (derivative (field a))[[n]]
   /-- Locality: any two fields are mutually local of some order. -/
@@ -107,35 +116,35 @@ attribute [simp] translation_vacuum ncoeff_field_apply_vacuum_of_nonneg
 
 /-! ### The vacuum -/
 
-/-- The mode `|0⟩₍₋₁₎` of the vacuum is the identity. -/
+/-- The mode $`|0\rangle_{(-1)}` of the vacuum is the identity. -/
 @[simp]
 theorem ncoeff_neg_one_field_vacuum : (A.field A.vacuum)[[-1]] = 1 := by
   simp [A.ncoeff_field_vacuum]
 
-/-- The modes `|0⟩₍ₙ₎` of the vacuum vanish for `n ≠ -1`. -/
+/-- The modes $`|0\rangle_{(n)}` of the vacuum vanish for $`n \ne -1`. -/
 @[simp]
 theorem ncoeff_field_vacuum_of_ne {n : ℤ} (hn : n ≠ -1) : (A.field A.vacuum)[[n]] = 0 := by
   simp [A.ncoeff_field_vacuum, hn]
 
 -- Not a simp lemma, so that `ncoeff_neg_one_field_vacuum` and `ncoeff_field_vacuum_of_ne` fire.
-/-- The field of the vacuum is the identity field: `Y(|0⟩, z) = id`. -/
+/-- The field of the vacuum is the identity field: $`Y(|0\rangle, z) = id`. -/
 theorem field_vacuum : A.field A.vacuum = idField :=
   ext_ncoeff fun n ↦ by rw [A.ncoeff_field_vacuum, ncoeff_idField]
 
-/-- The state–field map is injective: `a` is recovered as `a₍₋₁₎|0⟩`. -/
+/-- The state–field map is injective: $`a` is recovered as $`a_{(-1)}|0\rangle`. -/
 theorem field_injective : Function.Injective A.field := by
   intro a b h
   rw [← A.ncoeff_neg_one_field_apply_vacuum a, h, A.ncoeff_neg_one_field_apply_vacuum]
 
 /-! ### Translation -/
 
-/-- The modes of `Y(Ta,z)` are `(Ta)₍ₙ₎ = -n a₍ₙ₋₁₎`. -/
+/-- The modes of $`Y(Ta,z)` are $`(Ta)_{(n)} = -n a_{(n-1)}`. -/
 @[simp]
 theorem ncoeff_field_translation (a : V) (n : ℤ) :
     (A.field (A.translation a))[[n]] = (-n) • (A.field a)[[n - 1]] := by
   rw [A.field_translation, ncoeff_derivative]
 
-/-- Translation is a derivation of each mode: `T (a₍ₙ₎ b) = (T a)₍ₙ₎ b + a₍ₙ₎ (T b)`. -/
+/-- Translation is a derivation of each mode: $`T (a_{(n)} b) = (T a)_{(n)} b + a_{(n)} (T b)`. -/
 theorem translation_ncoeff_apply (a b : V) (n : ℤ) :
     A.translation (((A.field a)[[n]]) b) =
       ((A.field (A.translation a))[[n]]) b + ((A.field a)[[n]]) (A.translation b) := by
@@ -144,28 +153,30 @@ theorem translation_ncoeff_apply (a b : V) (n : ℤ) :
     ← A.field_translation, sub_eq_iff_eq_add] at h
   rw [h, add_comm]
 
-/-- A mode moves past the translation operator: `a₍ₙ₎ (T b) = T (a₍ₙ₎ b) + n a₍ₙ₋₁₎ b`. -/
+/-- A mode moves past the translation operator: $`a_{(n)} (T b) = T (a_{(n)} b) + n a_{(n-1)} b`. -/
 theorem ncoeff_field_apply_translation (a b : V) (n : ℤ) :
     ((A.field a)[[n]]) (A.translation b) =
       A.translation (((A.field a)[[n]]) b) + n • ((A.field a)[[n - 1]]) b := by
   rw [A.translation_ncoeff_apply, A.ncoeff_field_translation, LinearMap.smul_apply, neg_smul]
   abel
 
-/-- The creation recursion `T (a₍ₙ₎|0⟩) = -n a₍ₙ₋₁₎|0⟩`. -/
+/-- The creation recursion $`T (a_{(n)}|0\rangle) = -n a_{(n-1)}|0\rangle`. -/
 theorem translation_ncoeff_apply_vacuum (a : V) (n : ℤ) :
     A.translation (((A.field a)[[n]]) A.vacuum) = (-n) • ((A.field a)[[n - 1]]) A.vacuum := by
   simp [A.translation_ncoeff_apply]
 
-/-- The translation operator is determined by the fields and the vacuum: `T a = a₍₋₂₎|0⟩`. -/
+/-- The translation operator is determined by the fields and the vacuum: $`T a = a_{(-2)}|0\rangle`.
+-/
 theorem translation_apply (a : V) : A.translation a = ((A.field a)[[-2]]) A.vacuum := by
   simpa using A.translation_ncoeff_apply_vacuum a (-1)
 
-/-- The creation identity without division: `k! • a₍₋ₖ₋₁₎|0⟩ = Tᵏ a`. -/
+/-- The creation identity without division: $`k! \cdot a_{(-k-1)}|0\rangle = T^k a`. -/
 theorem factorial_smul_ncoeff_field_apply_vacuum (a : V) (k : ℕ) :
     k.factorial • ((A.field a)[[-k - 1]]) A.vacuum = (A.translation ^ k) a := by
   simpa using factorial_smul_ncoeff_apply A.translation_vacuum (A.lie_translation_ncoeff a) k
 
-/-- The creation identity `Y(a,z)|0⟩ = e^{zT} a`, in modes: `a₍₋ₖ₋₁₎|0⟩ = Tᵏ a / k!`. -/
+/-- The creation identity $`Y(a,z)|0\rangle = e^{zT} a`, in modes:
+$`a_{(-k-1)}|0\rangle = T^k a / k!`. -/
 theorem ncoeff_field_apply_vacuum_neg [Module ℚ V] (a : V) (k : ℕ) :
     ((A.field a)[[-k - 1]]) A.vacuum = (k.factorial : ℚ)⁻¹ • (A.translation ^ k) a := by
   rw [← A.factorial_smul_ncoeff_field_apply_vacuum, ← Nat.cast_smul_eq_nsmul ℚ,
@@ -174,7 +185,7 @@ theorem ncoeff_field_apply_vacuum_neg [Module ℚ V] (a : V) (k : ℕ) :
 /-! ### Extensionality -/
 
 /-- A formal vertex algebra is determined by its state–field map: the vacuum is the unique state
-whose field is the identity, and `T a = a₍₋₂₎|0⟩`. -/
+whose field is the identity, and $`T a = a_{(-2)}|0\rangle`. -/
 @[ext]
 theorem ext {A B : FormalVertexAxioms R V} (h : A.field = B.field) : A = B := by
   have hvac : A.vacuum = B.vacuum := by
@@ -189,9 +200,9 @@ theorem ext {A B : FormalVertexAxioms R V} (h : A.field = B.field) : A = B := by
 
 /-! ### Goddard's uniqueness theorem -/
 
-/-- If `B` is local of order `N` with `Y(a,z)`, the modes of `B` on `a` are determined by the
-action of `B` on the vacuum:
-`B[[m + N]] a = ∑_{i + j = N} (N choose i) (-1)ʲ a₍ⱼ₋₁₎ (B[[m + i]] |0⟩)`. -/
+/-- If {lean}`B` is local of order {lean}`N` with $`Y(a,z)`, the modes of {lean}`B` on {lean}`a` are
+determined by the action of {lean}`B` on the vacuum:
+$`B[[m + N]](a) = \sum_{i + j = N} \binom{N}{i} (-1)^j a_{(j-1)} (B[[m + i]] |0\rangle)`. -/
 theorem ncoeff_add_apply_eq_sum {B : VertexOperator R V} {a : V} {N : ℕ}
     (h : B.IsLocalOfOrder (A.field a) N) (m : ℤ) :
     (B[[m + N]]) a = ∑ ij ∈ antidiagonal N, N.choose ij.1 • (-1 : ℤ) ^ ij.2 •
@@ -206,16 +217,17 @@ theorem ncoeff_add_apply_eq_sum {B : VertexOperator R V} {a : V} {N : ℕ}
   · have hj : ij.2 ≠ 0 := fun hj ↦ hne (Prod.ext (by simpa [hj] using mem_antidiagonal.1 hij) hj)
     rw [A.ncoeff_field_apply_vacuum_of_nonneg a _ (by omega), map_zero, smul_zero, smul_zero]
 
-/-- **Goddard's uniqueness theorem**, field form: a field `B` local to every `Y(a,z)` with
-`B(z)|0⟩ = Y(b,z)|0⟩` is `Y(b,z)`. -/
+/-- *Goddard's uniqueness theorem*, field form: a field {lean}`B` local to every $`Y(a,z)` with
+$`B(z)|0\rangle = Y(b,z)|0\rangle` is $`Y(b,z)`. -/
 theorem eq_field_of_ncoeff_apply_vacuum_eq {B : VertexOperator R V} {b : V}
     (hB : ∀ a, ∃ N, B.IsLocalOfOrder (A.field a) N)
     (h : ∀ n, (B[[n]]) A.vacuum = ((A.field b)[[n]]) A.vacuum) : B = A.field b :=
   VertexOperator.eq_of_ncoeff_apply_vacuum_eq A.field A.vacuum
     A.ncoeff_neg_one_field_apply_vacuum _ _ hB (A.exists_isLocalOfOrder b) h
 
-/-- When `V` has unique divisibility (in particular over any `ℚ`-module), a translation covariant
-field `B` that is local with every field `Y(a,z)` is the field of the state `B₍₋₁₎|0⟩`. -/
+/-- When {lean}`V` has unique divisibility (in particular over any $`\mathbb{Q}`-module), a
+translation covariant field {lean}`B` that is local with every field $`Y(a,z)` is the field of the
+state $`B_{(-1)}|0\rangle`. -/
 theorem eq_field_of_lie_translation [HasUniqueDiv V] {B : VertexOperator R V}
     (hB : ∀ a, ∃ N, B.IsLocalOfOrder (A.field a) N)
     (hT : ∀ n : ℤ, ⁅A.translation, B[[n]]⁆ = (derivative B)[[n]]) :

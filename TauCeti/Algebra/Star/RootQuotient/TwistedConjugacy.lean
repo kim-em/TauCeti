@@ -8,40 +8,53 @@ module
 public import TauCeti.Algebra.Star.RootQuotient
 import TauCeti.Algebra.Polynomial.AlgebraMap
 import Mathlib.Tactic.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted-conjugacy factorization from root quotients
 
-Let `B` be a star algebra over a commutative semiring `S`, equipped with a star-preserving ring
-endomorphism `τ : B →+* B` acting on scalars through `σ : S →+* S`. If `ν, δ ∈ unitary B` satisfy
-`ν * δ = δ * τ ν` and `x = z₀ * (b.map σ * z)` evaluates to a unit at `ν`, then any unitary root
-quotients `a`, `B_val`, `r` of `z₀`, `x`, `z` at `ν` such that `B_val` is also a root quotient of
-`b` at `ν` satisfy `r⁻¹ * δ = B_val⁻¹ * (a * δ) * τ B_val`.
+Let $`B` be a star algebra over a commutative semiring $`S`, equipped with a star-preserving ring
+endomorphism $`\tau` of $`B` acting on scalars through $`\sigma`, a ring endomorphism of $`S`. If
+$`\nu, \delta \in \operatorname{unitary}(B)` satisfy $`\nu \cdot \delta = \delta \cdot \tau(\nu)`
+and $`x = z_0 \cdot (\operatorname{map}(\sigma, b) \cdot z)` evaluates to a unit at $`\nu`, then any
+unitary root quotients $`a`, $`B_{\mathrm{val}}`, $`r` of $`z_0`, $`x`, $`z` at $`\nu` such that
+$`B_{\mathrm{val}}` is also a root quotient of $`b` at $`\nu` satisfy
+$`r^{-1} \cdot \delta = B_{\mathrm{val}}^{-1} \cdot (a \cdot \delta) \cdot \tau(B_{\mathrm{val}})`.
 
-Across a star-preserving homomorphism `e : A →+* B` covering `φ : R →+* S` and a conjugacy-
-invariant index map `q : unitary A → ι`, for every `ν` with `C (q ν)` the unique unitary root
-quotients of `z₀ (q ν)` at `ν` and of `(z₀ (q ν)).map φ * ((b (q ν)).map σ * z (q ν))` at `e ν`
-form maps `A_map : unitary A → unitary A` and `B_map : unitary A → unitary B` that are
-conjugation-equivariant on the locus `C (q ν)` and realize this twisted-conjugacy factorization
-for every `ν` with `C (q ν)` and every `δ` with `SemiconjBy δ (ω ν) ν`.
+Across a star-preserving homomorphism $`e` from $`A` to $`B` covering $`\varphi`, a ring
+homomorphism from $`R` to $`S`, and a conjugacy- invariant index map
+$`q : \operatorname{unitary}(A) \to \iota`, for every $`\nu` with $`C(q(\nu))` the unique unitary
+root quotients of $`z_0(q(\nu))` at $`\nu` and of
+$`\operatorname{map}(\varphi, z_0(q(\nu))) \cdot (\operatorname{map}(\sigma, b(q(\nu))) \cdot z(q(\nu)))`
+at $`e \nu` form maps $`A_{\mathrm{map}} : \operatorname{unitary}(A) \to \operatorname{unitary}(A)`
+and $`B_{\mathrm{map}} : \operatorname{unitary}(A) \to \operatorname{unitary}(B)` that are
+conjugation-equivariant on the locus $`C(q(\nu))` and realize this twisted-conjugacy factorization
+for every $`\nu` with $`C(q(\nu))` and every $`\delta` with
+$`\operatorname{SemiconjBy}(\delta, \omega(\nu), \nu)`.
 
 ## Main results
 
-* `Polynomial.IsRootQuotient.mul_twisted_conj_eq`: for `ν * δ = δ * τ ν`, a root quotient `B_val`
-  of both `b` and `z₀ * (b.map σ * z)` at `ν` equals `a * (δ * τ B_val * δ⁻¹ * r)`.
-* `Polynomial.IsRootQuotient.inv_mul_eq_twisted_conj`: equivalent twisted-conjugacy form
-  `r⁻¹ * δ = B_val⁻¹ * (a * δ) * τ B_val`.
-* `TauCeti.exists_conj_equivariant_twisted_conj`: constructs unitary root-quotient maps `A_map`
-  and `B_map` that are conjugation-equivariant on `C (q ν)` and realize the factorization across
-  `e : A →+* B` for every `ν` with `C (q ν)` and `SemiconjBy δ (ω ν) ν`.
+* {forward}`Polynomial.IsRootQuotient.mul_twisted_conj_eq`: for
+  $`\nu \cdot \delta = \delta \cdot \tau(\nu)`, a root quotient $`B_{\mathrm{val}}` of both $`b` and
+  $`z_0 \cdot (\operatorname{map}(\sigma, b) \cdot z)` at $`\nu` equals
+  $`a \cdot (\delta \cdot \tau(B_{\mathrm{val}}) \cdot \delta^{-1} \cdot r)`.
+* {forward}`Polynomial.IsRootQuotient.inv_mul_eq_twisted_conj`: equivalent twisted-conjugacy form
+  $`r^{-1} \cdot \delta = B_{\mathrm{val}}^{-1} \cdot (a \cdot \delta) \cdot \tau(B_{\mathrm{val}})`.
+* {forward}`TauCeti.exists_conj_equivariant_twisted_conj`: constructs unitary root-quotient maps
+  $`A_{\mathrm{map}}` and $`B_{\mathrm{map}}` that are conjugation-equivariant on $`C(q(\nu))` and
+  realize the factorization across $`e` from $`A` to $`B` for every $`\nu` with $`C(q(\nu))` and
+  $`\operatorname{SemiconjBy}(\delta, \omega(\nu), \nu)`.
 
 ## Provenance
 
-Adapted and generalized from `New.exists_isRootQuotient_of_isNormRoot` in
-`src/Lib/GaloisRep/BaseChange/TwistedTraceIdentity.lean` of `grh-lean`
-(<https://github.com/lsernau/grh-lean>, commit `647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), generalized from rational and finite-adelic unitary
-matrices over a CM field to arbitrary star algebras.
+Adapted and generalized from the source's lemma on the existence of root quotients of norm roots in
+src/Lib/GaloisRep/BaseChange/TwistedTraceIdentity.lean of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) ({url}`https://github.com/lsernau/grh-lean`,
+commit 647eeedb4f0aad9f7b0068b7d46818b5e505f4fe, Apache 2.0, Copyright 2026 Anthropic, PBC),
+generalized from rational and finite-adelic unitary matrices over a CM field to arbitrary star
+algebras.
 -/
 
 public section
@@ -77,9 +90,11 @@ section SingleAlgebra
 variable {S B : Type*} [CommSemiring S] [Semiring B] [Algebra S B] [StarRing B]
   {σ : S →+* S} {τ : B →+* B}
 
-/-- If `ν, δ ∈ unitary B` satisfy `ν * δ = δ * τ ν`, `a`, `B_val`, `r ∈ unitary B` are root
-quotients of `z₀`, `z₀ * (b.map σ * z)`, and `z` at `ν`, `B_val` is also a root quotient of `b` at
-`ν`, and `aeval ν (z₀ * (b.map σ * z))` is a unit, then `a * (δ * τ B_val * δ⁻¹ * r) = B_val`. -/
+/-- If $`\nu, \delta \in \operatorname{unitary}(B)` satisfy {lean}`ν * δ = δ * τ ν`, {lean}`a`,
+{lean}`B_val`, $`r \in \operatorname{unitary}(B)` are root quotients of {lean}`z₀`,
+{lean}`z₀ * (b.map σ * z)`, and {lean}`z` at {lean}`ν`, {lean}`B_val` is also a root quotient of
+{lean}`b` at {lean}`ν`, and {lean}`aeval (ν : B) (z₀ * (b.map σ * z))` is a unit, then
+{lean}`a * (δ * τ B_val * δ⁻¹ * r) = B_val`. -/
 theorem mul_twisted_conj_eq (hτ : (algebraMap S B).comp σ = τ.comp (algebraMap S B))
     (hτ_star : ∀ y, τ (star y) = star (τ y)) {z₀ b z : S[X]} {ν δ a B_val r : unitary B}
     (hcomm : (ν : B) * δ = δ * τ ν) (ha : IsRootQuotient z₀ (ν : B) a)
@@ -96,8 +111,8 @@ theorem mul_twisted_conj_eq (hτ : (algebraMap S B).comp σ = τ.comp (algebraMa
   simpa only [Submonoid.coe_mul, coe_unitaryMap, ← Unitary.star_eq_inv, Unitary.coe_star]
     using hprod
 
-/-- Twisted-conjugacy form of `Polynomial.IsRootQuotient.mul_twisted_conj_eq`: under the same
-hypotheses, `r⁻¹ * δ = B_val⁻¹ * (a * δ) * τ B_val`. -/
+/-- Twisted-conjugacy form of {name}`Polynomial.IsRootQuotient.mul_twisted_conj_eq`: under the same
+hypotheses, {lean}`r⁻¹ * δ = B_val⁻¹ * (a * δ) * τ B_val`. -/
 theorem inv_mul_eq_twisted_conj (hτ : (algebraMap S B).comp σ = τ.comp (algebraMap S B))
     (hτ_star : ∀ y, τ (star y) = star (τ y)) {z₀ b z : S[X]} {ν δ a B_val r : unitary B}
     (hcomm : (ν : B) * δ = δ * τ ν) (ha : IsRootQuotient z₀ (ν : B) a)
@@ -124,17 +139,23 @@ variable {R A S B ι : Type*} [CommSemiring R] [Semiring A] [Algebra R A] [StarR
   [CommSemiring S] [Semiring B] [Algebra S B] [StarRing B]
   {φ : R →+* S} {e : A →+* B} {σ : S →+* S} {τ : B →+* B}
 
-/-- Given a star-preserving `e : A →+* B` covering `φ : R →+* S`, a star-preserving `τ : B →+* B`
-covering `σ : S →+* S` compatible with `ω : unitary A → unitary A`, and polynomial families `z₀`,
-`b`, `z` indexed by a conjugacy-invariant `q : unitary A → ι` such that on `C (q ν)` both
-`aeval ν (z₀ (q ν))` and `aeval (e ν) ((z₀ (q ν)).map φ * ((b (q ν)).map σ * z (q ν)))` are units
-and every root quotient of the product at `e ν` is a root quotient of `b (q ν)`, there exist maps
-`A_map : unitary A → unitary A` and `B_map : unitary A → unitary B` sending each `ν` with `C (q ν)`
-to the unitary root quotients of `z₀ (q ν)` at `ν` and of
-`(z₀ (q ν)).map φ * ((b (q ν)).map σ * z (q ν))` at `e ν`, respectively, equivariant under
-conjugation of `ν` with `C (q ν)`. Moreover, for every `ν` with `C (q ν)` and every `δ` with
-`SemiconjBy δ (ω ν) ν`, `aeval (e ν) (z (q ν))` is a unit and there is a unitary root quotient `r`
-of `z (q ν)` at `e ν` with `r⁻¹ * e δ = (B_map ν)⁻¹ * e (A_map ν * δ) * τ (B_map ν)`. -/
+/-- Given a star-preserving {lean}`e : A →+* B` covering {lean}`φ : R →+* S`, a star-preserving
+{lean}`τ : B →+* B` covering {lean}`σ : S →+* S` compatible with {lean}`ω : unitary A → unitary A`,
+and polynomial families {lean}`z₀`, {lean}`b`, {lean}`z` indexed by a conjugacy-invariant
+{lean}`q : unitary A → ι` such that on $`C(q(\nu))` both $`\operatorname{aeval}(\nu, z_0(q(\nu)))`
+and
+$`\operatorname{aeval}(e(\nu), \operatorname{map}(\varphi, z_0(q(\nu))) \cdot (\operatorname{map}(\sigma, b(q(\nu))) \cdot z(q(\nu))))`
+are units and every root quotient of the product at $`e \nu` is a root quotient of $`b(q(\nu))`,
+there exist maps $`A_{\mathrm{map}} : \operatorname{unitary}(A) \to \operatorname{unitary}(A)` and
+$`B_{\mathrm{map}} : \operatorname{unitary}(A) \to \operatorname{unitary}(B)` sending each $`\nu`
+with $`C(q(\nu))` to the unitary root quotients of $`z_0(q(\nu))` at $`\nu` and of
+$`\operatorname{map}(\varphi, z_0(q(\nu))) \cdot (\operatorname{map}(\sigma, b(q(\nu))) \cdot z(q(\nu)))`
+at $`e \nu`, respectively, equivariant under conjugation of $`\nu` with $`C(q(\nu))`. Moreover, for
+every $`\nu` with $`C(q(\nu))` and every $`\delta` with
+$`\operatorname{SemiconjBy}(\delta, \omega(\nu), \nu)`, $`\operatorname{aeval}(e(\nu), z(q(\nu)))`
+is a unit and there is a unitary root quotient $`r` of $`z(q(\nu))` at $`e \nu` with
+$`r^{-1} \cdot e(\delta) = B_{\mathrm{map}}(\nu)^{-1} \cdot e(A_{\mathrm{map}}(\nu) \cdot \delta) \cdot \tau(B_{\mathrm{map}}(\nu))`.
+-/
 theorem exists_conj_equivariant_twisted_conj
     (he : (algebraMap S B).comp φ = e.comp (algebraMap R A))
     (he_star : ∀ y, e (star y) = star (e y))

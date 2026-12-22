@@ -9,74 +9,95 @@ public import TauCeti.Algebra.TemperleyLieb.EvenClifford.Quotient
 public import TauCeti.KnotTheory.TemperleyLieb
 
 import TauCeti.Analysis.Complex.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Braid units in the even Clifford model at `δ = √2`
+# Braid units in the even Clifford model at $`\delta = \sqrt{2}`
 
-In the complex Clifford algebra `Cl_m = CliffordAlgebra (cliffordForm m)` with Majorana generators
-`c_j = majorana m j`, put `d_j = c_j c_{j + 1}` and `u = (1 + i) / √2 = exp (π i / 4)`. This file
-studies the **Clifford braid units**
+In the complex Clifford algebra $`Cl_m` =
+{forward_lean (ns := TauCeti.TemperleyLieb)}`CliffordAlgebra (cliffordForm m)` with Majorana
+generators $`c_j = \operatorname{majorana}(m, j)`, put $`d_j = c_j c_{j + 1}` and
+$`u = (1 + i) / \sqrt{2} = \exp(\pi(i) / 4)`. This file studies the *Clifford braid units*
 
-  `g_j = cliffordBraidUnit m j = -(1 + d_j) / √2 = u • ((1 + i) • p_j - 1)`,
+  $`g_j = \operatorname{cliffordBraidUnit}(m, j) = -(1 + d_j) / \sqrt{2} = u \cdot ((1 + i) \cdot p_j - 1)`,
 
-where `p_j = cliffordProjection m j = (1 + i d_j) / 2`. The unit `g_j` is the image under the even
-Clifford comparison map `F_m = evenCliffordHom m` of the Temperley–Lieb crossing
-`-u • 1 + i • e j` at `δ = √2`, so the braid relations of crossings in `TemperleyLieb` transport to
-the `g_j`, and they define a representation `cliffordBraidRep m` of `BraidGroup m` in the units of
-`Cl_m`, taking values in the even subalgebra `Cl_m⁰`.
+where $`p_j = \operatorname{cliffordProjection}(m, j) = (1 + i(d_j)) / 2`. The unit $`g_j` is the
+image under the even Clifford comparison map $`F_m = \operatorname{evenCliffordHom}(m)` of the
+Temperley–Lieb crossing $`-u \cdot 1 + i \cdot e j` at $`\delta = \sqrt{2}`, so the braid relations
+of crossings in {forward_lean (ns := TauCeti.TemperleyLieb)}`TemperleyLieb` transport to the $`g_j`,
+and they define a representation {forward_lean (ns := TauCeti.TemperleyLieb)}`cliffordBraidRep m` of
+{forward_lean (ns := TauCeti.TemperleyLieb)}`BraidGroup m` in the units of $`\operatorname{Cl}_m`,
+taking values in the even subalgebra $`\operatorname{Cl}_m^0`.
 
-* **Spectrum and order**: `g_j` acts by `i u` on `p_j` and by `-u` on `1 - p_j`; `g_j² = d_j`,
-  `g_j⁴ = -1` and `g_j` has order `8`.
-* **Unitarity**: `g_j† = g_j⁻¹` for the analytic adjoint `cliffordAdjoint m`, hence every
-  `cliffordBraidRep m b` is unitary. Reversion also inverts each `g_j`, and hence every
-  `cliffordBraidRep m b`, since `g_j` has real coefficients in the Majorana monomials.
-* **Signed permutations**: conjugation by `g_j` sends `c_j ↦ -c_{j + 1}` and `c_{j + 1} ↦ c_j`
-  and fixes the other generators, so conjugation by `cliffordBraidRep m b` sends each `c_k` to
-  `± c_{π_b(k)}`, where `π_b = BraidGroup.permHom m b` is the strand permutation of `b`.
-* **Kauffman bracket**: for a unit `a` with `a² = i u` (equivalently `a² = -u⁻¹`), the Jones loop
-  value `jonesDelta a` is `√2`, and `F_m` sends the Kauffman crossing `a • 1 + a⁻¹ • e j` at
-  `δ = √2` to `(-a / u) • g_j`. This crossing has the shape of `TemperleyLieb.jonesUnit a j`, whose
-  loop value `jonesDelta a` equals `√2` only propositionally.
-* **Adding a strand**: the coordinate inclusion `cliffordIncl` intertwines the representations on
-  `n + 1` and `n + 2` strands with `BraidGroup.strandIncl`.
+* *Spectrum and order*: $`g_j` acts by $`i u` on $`p_j` and by $`-u` on $`1 - p_j`; $`g_j^2 = d_j`,
+  $`g_j^4 = -1` and $`g_j` has order $`8`.
+* *Unitarity*: $`g_j^\dagger = g_j^{-1}` for the analytic adjoint
+  {forward_lean (ns := TauCeti.TemperleyLieb)}`cliffordAdjoint m`, hence every
+  {forward_lean (ns := TauCeti.TemperleyLieb)}`cliffordBraidRep m b` is unitary. Reversion also
+  inverts each $`g_j`, and hence every
+  {forward_lean (ns := TauCeti.TemperleyLieb)}`cliffordBraidRep m b`, since $`g_j` has real
+  coefficients in the Majorana monomials.
+* *Signed permutations*: conjugation by $`g_j` sends $`c_j \mapsto -c_{j + 1}` and
+  $`c_{j + 1} \mapsto c_j` and fixes the other generators, so conjugation by
+  {forward_lean (ns := TauCeti.TemperleyLieb)}`cliffordBraidRep m b` sends each $`c_k` to
+  $`\pm c_{\pi_b(k)}`, where $`\pi_b` = {forward_lean (ns := TauCeti)}`BraidGroup.permHom m b` is
+  the strand permutation of $`b`.
+* *Kauffman bracket*: for a unit $`a` with $`a^2 = i u` (equivalently $`a^2 = -u^{-1}`), the Jones
+  loop value $`\operatorname{jonesDelta}(a)` is $`\sqrt{2}`, and $`F_m` sends the Kauffman crossing
+  $`a \cdot 1 + a^{-1} \cdot e j` at $`\delta = \sqrt{2}` to $`(-a / u) \cdot g_j`. This crossing
+  has the shape of {name}`TauCeti.TemperleyLieb.jonesUnit` applied to $`a` and $`j`, whose loop
+  value $`\operatorname{jonesDelta}(a)` equals $`\sqrt{2}` only propositionally.
+* *Adding a strand*: the coordinate inclusion
+  {forward_lean (ns := TauCeti.TemperleyLieb)}`cliffordIncl` intertwines the representations on
+  $`n + 1` and $`n + 2` strands with
+  {name (full := TauCeti.BraidGroup.strandIncl)}`BraidGroup.strandIncl`.
 
 ## Main definitions
 
-* `TauCeti.TemperleyLieb.cliffordBraidUnit`: the unit `g_j = -(1 + c_j c_{j + 1}) / √2`.
-* `TauCeti.TemperleyLieb.cliffordBraidRep`: the representation `BraidGroup m →* (Cl_m)ˣ` with
-  `σ_j ↦ g_j`.
+* {forward}`TauCeti.TemperleyLieb.cliffordBraidUnit`: the unit
+  $`g_j = -(1 + c_j c_{j + 1}) / \sqrt{2}`.
+* {forward}`TauCeti.TemperleyLieb.cliffordBraidRep`: the representation from
+  {name}`TauCeti.BraidGroup` $`m` to the units $`(Cl_m)^\times` (a monoid homomorphism) with
+  $`\sigma_j \mapsto g_j`.
 
 ## Main results
 
-* `TauCeti.TemperleyLieb.coe_evenCliffordHom_crossing_eq_cliffordBraidUnit`: `g_j` is the image of
-  the crossing `-u • 1 + i • e j` under `evenCliffordHom m`.
-* `TauCeti.TemperleyLieb.cliffordBraidUnit_mul_cliffordProjection` and
-  `TauCeti.TemperleyLieb.cliffordBraidUnit_mul_one_sub_cliffordProjection`: the eigenvalues `i u`
-  and `-u`.
-* `TauCeti.TemperleyLieb.cliffordBraidUnit_mul_self`,
-  `TauCeti.TemperleyLieb.cliffordBraidUnit_pow_four` and
-  `TauCeti.TemperleyLieb.orderOf_cliffordBraidUnit`: `g_j² = d_j`, `g_j⁴ = -1`, order `8`.
-* `TauCeti.TemperleyLieb.cliffordBraidUnit_braid` and
-  `TauCeti.TemperleyLieb.cliffordBraidUnit_mul_cliffordBraidUnit_comm`: the braid relations.
-* `TauCeti.TemperleyLieb.cliffordAdjoint_cliffordBraidRep` and
-  `TauCeti.TemperleyLieb.cliffordBraidRep_mem_even`: unitarity and evenness of the representation.
-* `TauCeti.TemperleyLieb.reverse_cliffordBraidRep`: reversion inverts the representation.
-* `TauCeti.TemperleyLieb.exists_cliffordBraidRep_mul_majorana_mul_inv`: conjugation by a braid
-  permutes the Majorana generators up to sign, along the strand permutation.
-* `TauCeti.TemperleyLieb.jonesDelta_eq_sqrt_two` and
-  `TauCeti.TemperleyLieb.coe_evenCliffordHom_crossing_eq_smul_cliffordBraidUnit`: comparison with
-  the Kauffman-bracket crossing at `δ = √2`.
-* `TauCeti.TemperleyLieb.cliffordIncl_cliffordBraidRep`: compatibility with adding a strand.
+* {forward}`TauCeti.TemperleyLieb.coe_evenCliffordHom_crossing_eq_cliffordBraidUnit`: $`g_j` is the
+  image of the crossing $`-u \cdot 1 + i \cdot e j` under
+  {forward_lean (ns := TauCeti.TemperleyLieb)}`evenCliffordHom m`.
+* {forward}`TauCeti.TemperleyLieb.cliffordBraidUnit_mul_cliffordProjection` and
+  {forward}`TauCeti.TemperleyLieb.cliffordBraidUnit_mul_one_sub_cliffordProjection`: the eigenvalues
+  $`i u` and $`-u`.
+* {forward}`TauCeti.TemperleyLieb.cliffordBraidUnit_mul_self`,
+  {forward}`TauCeti.TemperleyLieb.cliffordBraidUnit_pow_four` and
+  {forward}`TauCeti.TemperleyLieb.orderOf_cliffordBraidUnit`: $`g_j^2 = d_j`, $`g_j^4 = -1`, order
+  $`8`.
+* {forward}`TauCeti.TemperleyLieb.cliffordBraidUnit_braid` and
+  {forward}`TauCeti.TemperleyLieb.cliffordBraidUnit_mul_cliffordBraidUnit_comm`: the braid
+  relations.
+* {forward}`TauCeti.TemperleyLieb.cliffordAdjoint_cliffordBraidRep` and
+  {forward}`TauCeti.TemperleyLieb.cliffordBraidRep_mem_even`: unitarity and evenness of the
+  representation.
+* {forward}`TauCeti.TemperleyLieb.reverse_cliffordBraidRep`: reversion inverts the representation.
+* {forward}`TauCeti.TemperleyLieb.exists_cliffordBraidRep_mul_majorana_mul_inv`: conjugation by a
+  braid permutes the Majorana generators up to sign, along the strand permutation.
+* {forward}`TauCeti.TemperleyLieb.jonesDelta_eq_sqrt_two` and
+  {forward}`TauCeti.TemperleyLieb.coe_evenCliffordHom_crossing_eq_smul_cliffordBraidUnit`:
+  comparison with the Kauffman-bracket crossing at $`\delta = \sqrt{2}`.
+* {forward}`TauCeti.TemperleyLieb.cliffordIncl_cliffordBraidRep`: compatibility with adding a
+  strand.
 
 ## References
 
-* V. F. R. Jones, *A polynomial invariant for knots via von Neumann algebras*, Bull. Amer. Math.
-  Soc. 12 (1985), 103–111 (the specialisation `t = i`).
-* K. Iohara, G. I. Lehrer and R. B. Zhang, *The Jones quotients of the Temperley–Lieb algebras*,
+* V. F. R. Jones, _A polynomial invariant for knots via von Neumann algebras_, Bull. Amer. Math.
+  Soc. 12 (1985), 103–111 (the specialisation $`t = i`).
+* K. Iohara, G. I. Lehrer and R. B. Zhang, _The Jones quotients of the Temperley–Lieb algebras_,
   arXiv:1702.08128, §5.3.
-* D. A. Ivanov, *Non-Abelian statistics of half-quantum vortices in p-wave superconductors*,
+* D. A. Ivanov, _Non-Abelian statistics of half-quantum vortices in p-wave superconductors_,
   Phys. Rev. Lett. 86 (2001), 268–271 (the braiding of Majorana generators by
-  `(1 + c_{j + 1} c_j) / √2`).
+  $`(1 + c_{j + 1} c_j) / \sqrt{2}`).
 -/
 
 public section
@@ -85,15 +106,15 @@ namespace TauCeti.TemperleyLieb
 
 open BraidGroup (strand strandSucc strand_ne_strandSucc)
 
-/-- `cliffordProjection` written with the crossed strands of `BraidGroup.sigma j`. -/
+/-- {name}`cliffordProjection` written with the crossed strands of {lean}`BraidGroup.sigma j`. -/
 private theorem cliffordProjection_eq_strand (m : ℕ) (j : Fin (m - 1)) :
     cliffordProjection m j =
       (2 : ℂ)⁻¹ • (1 + Complex.I • (majorana m (strand j) * majorana m (strandSucc j))) := by
   rw [cliffordProjection_def, show strand j = ⟨j.val, by omega⟩ from Fin.ext (by simp),
     show strandSucc j = ⟨j.val + 1, by omega⟩ from Fin.ext (by simp)]
 
-/-- The **Clifford braid unit** `g_j = -(1 + c_j c_{j + 1}) / √2`, a unit of
-`CliffordAlgebra (cliffordForm m)` with inverse `-(1 - c_j c_{j + 1}) / √2`. -/
+/-- The *Clifford braid unit* $`g_j = -(1 + c_j c_{j + 1}) / \sqrt{2}`, a unit of
+{lean}`CliffordAlgebra (cliffordForm m)` with inverse $`-(1 - c_j c_{j + 1}) / \sqrt{2}`. -/
 noncomputable def cliffordBraidUnit (m : ℕ) (j : Fin (m - 1)) :
     (CliffordAlgebra (cliffordForm m))ˣ where
   val := -((Real.sqrt 2 : ℂ)⁻¹ • (1 + majorana m (strand j) * majorana m (strandSucc j)))
@@ -129,7 +150,7 @@ theorem cliffordBraidUnit_mem_even (m : ℕ) (j : Fin (m - 1)) :
   exact neg_mem (Subalgebra.smul_mem _
     (add_mem (one_mem _) (majorana_mul_majorana_mem_even m _ _)) _)
 
-/-- The Clifford braid unit is unitary for the analytic adjoint: `g_j† = g_j⁻¹`. -/
+/-- The Clifford braid unit is unitary for the analytic adjoint: $`g_j^\dagger = g_j^{-1}`. -/
 @[simp]
 theorem cliffordAdjoint_cliffordBraidUnit (m : ℕ) (j : Fin (m - 1)) :
     cliffordAdjoint m (cliffordBraidUnit m j) = ↑(cliffordBraidUnit m j)⁻¹ := by
@@ -139,15 +160,15 @@ theorem cliffordAdjoint_cliffordBraidUnit (m : ℕ) (j : Fin (m - 1)) :
 
 /-! ### The braid unit as the image of a Temperley–Lieb crossing -/
 
-/-- `evenCliffordHom` sends the Kauffman crossing `α • 1 + β • e j` to
-`α • 1 + (β * √2) • p_j`. -/
+/-- {name}`evenCliffordHom` sends the Kauffman crossing $`\alpha \cdot 1 + \beta \cdot e j` to
+$`\alpha \cdot 1 + (\beta \cdot \sqrt{2}) \cdot p_j`. -/
 theorem coe_evenCliffordHom_crossing (m : ℕ) (α β : ℂ) (j : Fin (m - 1)) :
     (evenCliffordHom m (crossing (Real.sqrt 2 : ℂ) α β j) : CliffordAlgebra (cliffordForm m)) =
       α • 1 + (β * Real.sqrt 2) • cliffordProjection m j := by
   simp [mul_smul]
 
-/-- The Clifford braid unit is the image under `evenCliffordHom` of the crossing
-`-u • 1 + i • e j` at `u = (1 + i) / √2 = exp (π i / 4)`. -/
+/-- The Clifford braid unit is the image under {name}`evenCliffordHom` of the crossing
+$`-u \cdot 1 + i \cdot e j` at $`u = (1 + i) / \sqrt{2} = \exp(\pi(i) / 4)`. -/
 theorem coe_evenCliffordHom_crossing_eq_cliffordBraidUnit (m : ℕ) (j : Fin (m - 1)) :
     (evenCliffordHom m
         (crossing (Real.sqrt 2 : ℂ) (-((1 + Complex.I) / Real.sqrt 2)) Complex.I j) :
@@ -160,7 +181,7 @@ theorem coe_evenCliffordHom_crossing_eq_cliffordBraidUnit (m : ℕ) (j : Fin (m 
   · linear_combination Complex.I ^ 2 * h2 + 2 * Complex.I_sq
 
 /-- The Clifford braid unit in terms of the Clifford projection:
-`g_j = u • ((1 + i) • p_j - 1)` with `u = (1 + i) / √2 = exp (π i / 4)`. -/
+$`g_j = u \cdot ((1 + i) \cdot p_j - 1)` with $`u = (1 + i) / \sqrt{2} = \exp(\pi(i) / 4)`. -/
 theorem cliffordBraidUnit_val_eq_smul_cliffordProjection (m : ℕ) (j : Fin (m - 1)) :
     (cliffordBraidUnit m j : CliffordAlgebra (cliffordForm m)) =
       ((1 + Complex.I) / Real.sqrt 2) • ((1 + Complex.I) • cliffordProjection m j - 1) := by
@@ -170,8 +191,8 @@ theorem cliffordBraidUnit_val_eq_smul_cliffordProjection (m : ℕ) (j : Fin (m -
   · linear_combination -Complex.I_sq
   · linear_combination (-2 - Complex.I) * Complex.I_sq
 
-/-- `p_j` is an eigenvector of the Clifford braid unit with eigenvalue `i u`, where
-`u = (1 + i) / √2`. -/
+/-- $`p_j` is an eigenvector of the Clifford braid unit with eigenvalue $`i u`, where
+$`u = (1 + i) / \sqrt{2}`. -/
 theorem cliffordBraidUnit_mul_cliffordProjection (m : ℕ) (j : Fin (m - 1)) :
     (cliffordBraidUnit m j : CliffordAlgebra (cliffordForm m)) * cliffordProjection m j =
       (Complex.I * ((1 + Complex.I) / Real.sqrt 2)) • cliffordProjection m j := by
@@ -179,8 +200,8 @@ theorem cliffordBraidUnit_mul_cliffordProjection (m : ℕ) (j : Fin (m - 1)) :
     cliffordProjection_mul_self, one_mul]
   module
 
-/-- `1 - p_j` is an eigenvector of the Clifford braid unit with eigenvalue `-u`, where
-`u = (1 + i) / √2`. -/
+/-- $`1 - p_j` is an eigenvector of the Clifford braid unit with eigenvalue $`-u`, where
+$`u = (1 + i) / \sqrt{2}`. -/
 theorem cliffordBraidUnit_mul_one_sub_cliffordProjection (m : ℕ) (j : Fin (m - 1)) :
     (cliffordBraidUnit m j : CliffordAlgebra (cliffordForm m)) * (1 - cliffordProjection m j) =
       (-((1 + Complex.I) / Real.sqrt 2)) • (1 - cliffordProjection m j) := by
@@ -191,7 +212,7 @@ theorem cliffordBraidUnit_mul_one_sub_cliffordProjection (m : ℕ) (j : Fin (m -
 
 /-! ### Powers and order -/
 
-/-- The square of the Clifford braid unit is the Majorana bivector: `g_j² = c_j c_{j + 1}`. -/
+/-- The square of the Clifford braid unit is the Majorana bivector: $`g_j^2 = c_j c_{j + 1}`. -/
 theorem cliffordBraidUnit_mul_self (m : ℕ) (j : Fin (m - 1)) :
     (cliffordBraidUnit m j : CliffordAlgebra (cliffordForm m)) * cliffordBraidUnit m j =
       majorana m (strand j) * majorana m (strandSucc j) := by
@@ -200,7 +221,7 @@ theorem cliffordBraidUnit_mul_self (m : ℕ) (j : Fin (m - 1)) :
     mul_one, hd, Complex.inv_ofReal_sqrt_mul_self zero_le_two, Complex.ofReal_ofNat]
   module
 
-/-- The fourth power of a Clifford braid unit is `-1`. -/
+/-- The fourth power of a Clifford braid unit is $`-1`. -/
 theorem cliffordBraidUnit_pow_four (m : ℕ) (j : Fin (m - 1)) :
     cliffordBraidUnit m j ^ 4 = -1 := by
   ext
@@ -208,12 +229,12 @@ theorem cliffordBraidUnit_pow_four (m : ℕ) (j : Fin (m - 1)) :
     sq (cliffordBraidUnit m j : CliffordAlgebra (cliffordForm m)), cliffordBraidUnit_mul_self, sq,
     majorana_mul_majorana_mul_self_of_ne (strand_ne_strandSucc j), Units.val_neg, Units.val_one]
 
-/-- The eighth power of a Clifford braid unit is `1`. -/
+/-- The eighth power of a Clifford braid unit is $`1`. -/
 theorem cliffordBraidUnit_pow_eight (m : ℕ) (j : Fin (m - 1)) :
     cliffordBraidUnit m j ^ 8 = 1 := by
   rw [show 8 = 4 * 2 from rfl, pow_mul, cliffordBraidUnit_pow_four, neg_one_sq]
 
-/-- Each Clifford braid unit has order exactly `8`. -/
+/-- Each Clifford braid unit has order exactly $`8`. -/
 theorem orderOf_cliffordBraidUnit (m : ℕ) (j : Fin (m - 1)) :
     orderOf (cliffordBraidUnit m j) = 8 := by
   refine orderOf_eq_prime_pow (p := 2) (n := 2) ?_ (cliffordBraidUnit_pow_eight m j)
@@ -255,20 +276,21 @@ theorem cliffordBraidUnit_braid (m : ℕ) {i j : Fin (m - 1)}
   simpa only [map_mul, Subalgebra.coe_mul, coe_evenCliffordHom_crossing_eq_cliffordBraidUnit,
     Units.val_mul] using this
 
-/-- The **Clifford braid representation** `BraidGroup m →* (Cl_m)ˣ` sending the elementary braid
-`σ_j` to the Clifford braid unit `g_j = -(1 + c_j c_{j + 1}) / √2`. -/
+/-- The *Clifford braid representation* from {name}`TauCeti.BraidGroup` $`m` to the units
+$`(Cl_m)^\times` (a monoid homomorphism) sending the elementary braid $`\sigma_j` to the Clifford
+braid unit $`g_j = -(1 + c_j c_{j + 1}) / \sqrt{2}`. -/
 noncomputable def cliffordBraidRep (m : ℕ) : BraidGroup m →* (CliffordAlgebra (cliffordForm m))ˣ :=
   BraidGroup.lift (cliffordBraidUnit m) (cliffordBraidUnit_mul_cliffordBraidUnit_comm m)
     (cliffordBraidUnit_braid m)
 
-/-- The Clifford braid representation sends `σ_j` to the Clifford braid unit `g_j`. -/
+/-- The Clifford braid representation sends $`\sigma_j` to the Clifford braid unit $`g_j`. -/
 @[simp]
 theorem cliffordBraidRep_sigma (m : ℕ) (j : Fin (m - 1)) :
     cliffordBraidRep m (BraidGroup.sigma j) = cliffordBraidUnit m j :=
   BraidGroup.lift_sigma _ _ _ j
 
 /-- The Clifford braid representation is unitary for the analytic adjoint:
-`ρ(b)† = ρ(b)⁻¹` for every braid `b`. -/
+$`\rho(b)^\dagger = \rho(b)^{-1}` for every braid {lean}`b`. -/
 @[simp]
 theorem cliffordAdjoint_cliffordBraidRep (m : ℕ) (b : BraidGroup m) :
     cliffordAdjoint m (cliffordBraidRep m b) = ↑(cliffordBraidRep m b)⁻¹ := by
@@ -279,7 +301,7 @@ theorem cliffordAdjoint_cliffordBraidRep (m : ℕ) (b : BraidGroup m) :
   | inv b hb =>
     rw [map_inv, inv_inv, ← hb, cliffordAdjoint_cliffordAdjoint]
 
-/-- Reversion inverts each Clifford braid unit: `reverse g_j = g_j⁻¹`. -/
+/-- Reversion inverts each Clifford braid unit: $`\operatorname{reverse}(g_j) = g_j^{-1}`. -/
 @[simp]
 theorem reverse_cliffordBraidUnit (m : ℕ) (j : Fin (m - 1)) :
     CliffordAlgebra.reverse (cliffordBraidUnit m j : CliffordAlgebra (cliffordForm m)) =
@@ -288,8 +310,8 @@ theorem reverse_cliffordBraidUnit (m : ℕ) (j : Fin (m - 1)) :
   simp [cliffordBraidUnit_val, cliffordBraidUnit_inv_val,
     majorana_mul_majorana_comm_of_ne hne.symm, sub_eq_add_neg]
 
-/-- The Clifford braid representation is unitary for reversion: `reverse ρ(b) = ρ(b)⁻¹` for every
-braid `b`. -/
+/-- The Clifford braid representation is unitary for reversion:
+$`\operatorname{reverse}(\rho(b)) = \rho(b)^{-1}` for every braid {lean}`b`. -/
 @[simp]
 theorem reverse_cliffordBraidRep (m : ℕ) (b : BraidGroup m) :
     CliffordAlgebra.reverse (cliffordBraidRep m b : CliffordAlgebra (cliffordForm m)) =
@@ -314,7 +336,7 @@ theorem cliffordBraidRep_mem_even (m : ℕ) (b : BraidGroup m) :
 
 /-! ### Conjugation of the Majorana generators -/
 
-/-- Conjugation by `g_j` sends `c_j` to `-c_{j + 1}`. -/
+/-- Conjugation by $`g_j` sends $`c_j` to $`-c_{j + 1}`. -/
 theorem cliffordBraidUnit_mul_majorana_strand_mul_inv (m : ℕ) (j : Fin (m - 1)) :
     (cliffordBraidUnit m j : CliffordAlgebra (cliffordForm m)) * majorana m (strand j) *
         ↑(cliffordBraidUnit m j)⁻¹ = -majorana m (strandSucc j) := by
@@ -332,7 +354,7 @@ theorem cliffordBraidUnit_mul_majorana_strand_mul_inv (m : ℕ) (j : Fin (m - 1)
     module
   rw [h, Units.mul_inv_cancel_right]
 
-/-- Conjugation by `g_j` sends `c_{j + 1}` to `c_j`. -/
+/-- Conjugation by $`g_j` sends $`c_{j + 1}` to $`c_j`. -/
 theorem cliffordBraidUnit_mul_majorana_strandSucc_mul_inv (m : ℕ) (j : Fin (m - 1)) :
     (cliffordBraidUnit m j : CliffordAlgebra (cliffordForm m)) * majorana m (strandSucc j) *
         ↑(cliffordBraidUnit m j)⁻¹ = majorana m (strand j) := by
@@ -349,7 +371,7 @@ theorem cliffordBraidUnit_mul_majorana_strandSucc_mul_inv (m : ℕ) (j : Fin (m 
     module
   rw [h, Units.mul_inv_cancel_right]
 
-/-- Conjugation by `g_j` fixes every Majorana generator `c_k` with `k ∉ {j, j + 1}`. -/
+/-- Conjugation by $`g_j` fixes every Majorana generator $`c_k` with $`k \notin \{j, j + 1\}`. -/
 theorem cliffordBraidUnit_mul_majorana_mul_inv_of_ne (m : ℕ) {j : Fin (m - 1)} {k : Fin m}
     (hk : k ≠ strand j) (hk' : k ≠ strandSucc j) :
     (cliffordBraidUnit m j : CliffordAlgebra (cliffordForm m)) * majorana m k *
@@ -361,8 +383,9 @@ theorem cliffordBraidUnit_mul_majorana_mul_inv_of_ne (m : ℕ) {j : Fin (m - 1)}
   rw [hc.eq, Units.mul_inv_cancel_right]
 
 /-- Conjugation by the Clifford braid representation permutes the Majorana generators up to sign,
-following the strand permutation `BraidGroup.permHom`: for every braid `b` and strand `k` there is
-a sign `ε = ±1` with `ρ(b) c_k ρ(b)⁻¹ = ε c_{π_b(k)}`. -/
+following the strand permutation {name}`BraidGroup.permHom`: for every braid {lean}`b` and strand
+{lean}`k` there is a sign $`\varepsilon = \pm1` with
+$`\rho(b) c_k \rho(b)^{-1} = \varepsilon c_{\pi_b(k)}`. -/
 theorem exists_cliffordBraidRep_mul_majorana_mul_inv (m : ℕ) (b : BraidGroup m) (k : Fin m) :
     ∃ ε : ℤˣ, (cliffordBraidRep m b : CliffordAlgebra (cliffordForm m)) * majorana m k *
         ↑(cliffordBraidRep m b)⁻¹ = (ε : ℤ) • majorana m (BraidGroup.permHom m b k) := by
@@ -409,7 +432,8 @@ theorem exists_cliffordBraidRep_mul_majorana_mul_inv (m : ℕ) (b : BraidGroup m
 
 /-! ### Comparison with the Kauffman-bracket crossing -/
 
-/-- If `a² = i u` with `u = (1 + i) / √2`, the Jones loop value `-(a² + a⁻²)` is `√2`. -/
+/-- If $`a^2 = i u` with $`u = (1 + i) / \sqrt{2}`, the Jones loop value $`-(a^2 + a^{-2})` is
+$`\sqrt{2}`. -/
 theorem jonesDelta_eq_sqrt_two {a : ℂˣ}
     (ha : (a : ℂ) ^ 2 = Complex.I * ((1 + Complex.I) / Real.sqrt 2)) :
     jonesDelta a = Real.sqrt 2 := by
@@ -421,10 +445,10 @@ theorem jonesDelta_eq_sqrt_two {a : ℂˣ}
   linear_combination (-1 - Complex.I - Complex.I ^ 2) * h2 -
     (Complex.I ^ 2 + 2 * Complex.I + 2) * Complex.I_sq
 
-/-- If `a² = i u` with `u = (1 + i) / √2`, then `evenCliffordHom` sends the Kauffman crossing
-`a • 1 + a⁻¹ • e j` at `δ = √2` to `(-a / u) • g_j`. This is the crossing whose value at the loop
-parameter `jonesDelta a`, which equals `√2` by `jonesDelta_eq_sqrt_two`, is
-`TemperleyLieb.jonesUnit a j`. -/
+/-- If $`a^2 = i u` with $`u = (1 + i) / \sqrt{2}`, then {name}`evenCliffordHom` sends the Kauffman
+crossing $`a \cdot 1 + a^{-1} \cdot e j` at $`\delta = \sqrt{2}` to $`(-a / u) \cdot g_j`. This is
+the crossing whose value at the loop parameter {lean}`jonesDelta a`, which equals $`\sqrt{2}` by
+{name}`jonesDelta_eq_sqrt_two`, is {lean}`TemperleyLieb.jonesUnit a j`. -/
 theorem coe_evenCliffordHom_crossing_eq_smul_cliffordBraidUnit (m : ℕ) {a : ℂˣ}
     (ha : (a : ℂ) ^ 2 = Complex.I * ((1 + Complex.I) / Real.sqrt 2)) (j : Fin (m - 1)) :
     (evenCliffordHom m (crossing (Real.sqrt 2 : ℂ) a ↑a⁻¹ j) : CliffordAlgebra (cliffordForm m)) =
@@ -441,7 +465,8 @@ theorem coe_evenCliffordHom_crossing_eq_smul_cliffordBraidUnit (m : ℕ) {a : �
 
 /-! ### Compatibility with adding a strand -/
 
-/-- The coordinate inclusion `Cl_{n + 1} → Cl_{n + 2}` sends `g_j` to `g_j`. -/
+/-- The coordinate inclusion $`\operatorname{Cl}_{n + 1} \to \operatorname{Cl}_{n + 2}` sends $`g_j`
+to $`g_j`. -/
 @[simp]
 theorem cliffordIncl_cliffordBraidUnit (n : ℕ) (j : Fin n) :
     cliffordIncl (n + 1) (cliffordBraidUnit (n + 1) j) = cliffordBraidUnit (n + 2) j.castSucc := by
@@ -451,7 +476,8 @@ theorem cliffordIncl_cliffordBraidUnit (n : ℕ) (j : Fin n) :
   simp [cliffordBraidUnit_val, h0, h1]
 
 /-- The Clifford braid representation commutes with adding a strand: the coordinate inclusion
-`Cl_{n + 1} → Cl_{n + 2}` intertwines it with `BraidGroup.strandIncl`. -/
+$`\operatorname{Cl}_{n + 1} \to \operatorname{Cl}_{n + 2}` intertwines it with
+{name}`BraidGroup.strandIncl`. -/
 @[simp]
 theorem cliffordIncl_cliffordBraidRep (n : ℕ) (b : BraidGroup (n + 1)) :
     cliffordIncl (n + 1) (cliffordBraidRep (n + 1) b) =

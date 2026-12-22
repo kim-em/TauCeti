@@ -13,11 +13,13 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-! # Square roots in quadratic complexifications
 
-Every element of `QuadraticAlgebra R (-1) 0` is a square when `R` is an ordered field whose
-nonnegative elements are squares. The algebraic formula uses two nonnegative square roots
-in `R`, without completeness or an Archimedean assumption.
+Every element of {name}`QuadraticAlgebra` over $`R` with parameters $`-1` and $`0` (R) is a square
+when $`R` is an ordered field whose nonnegative elements are squares. The algebraic formula uses two
+nonnegative square roots in $`R`, without completeness or an Archimedean assumption.
 -/
 
 public section
@@ -26,7 +28,7 @@ namespace QuadraticAlgebra
 
 variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- Every element of `R[i]` is a square if every nonnegative element of `R` is a square. -/
+/-- Every element of $`R[i]` is a square if every nonnegative element of {lean}`R` is a square. -/
 theorem isSquare_of_forall_nonneg_isSquare (z : QuadraticAlgebra R (-1) 0)
     (hsq : ∀ {a : R}, 0 ≤ a → IsSquare a) : IsSquare z := by
   by_cases him : z.im = 0

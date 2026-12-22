@@ -14,68 +14,78 @@ import TauCeti.Algebra.BrauerGroup.Division
 import TauCeti.Algebra.Quaternion.TensorProduct
 import TauCeti.Algebra.Quaternion.Steinberg
 import TauCeti.Algebra.Quaternion.Binary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brauer classes of quaternion symbols
 
-For a field `K` with `2` invertible, this file bundles the quaternion symbol with unit parameters
-`a b : Kˣ` as a central simple algebra and defines its Brauer class `[(a,b)]`, the **quaternion
-symbol** in `BrauerGroup K`. The general centrality and simplicity results used here are in
-`TauCeti.Algebra.Quaternion.CentralSimple`.
+For a field $`K` with $`2` invertible, this file bundles the quaternion symbol with unit parameters
+$`a b : K^x` as a central simple algebra and defines its Brauer class $`[(a,b)]`, the *quaternion
+symbol* in the Brauer group {name}`BrauerGroup` of $`K`. The general centrality and simplicity
+results used here are in {module}`TauCeti.Algebra.Quaternion.CentralSimple`.
 
 The symbol satisfies the classical relations (Lam III.2.11, Gille–Szamuely 1.5.2):
 
-* it is symmetric, `[(a,b)] = [(b,a)]`, and invariant under multiplying either argument by a
+* it is symmetric, $`[(a,b)] = [(b,a)]`, and invariant under multiplying either argument by a
   square, so it factors through square classes; these follow from isomorphisms of quaternion
-  algebras through `TauCeti.BrauerGroup.mk_eq_mk_of_algEquiv`;
-* it is `2`-torsion, `[(a,b)]² = 1`, because quaternion conjugation identifies `ℍ[K,a,b]` with its
-  opposite algebra, which `TauCeti.BrauerGroup.inv_mk_eq_mk_of_algEquiv_op` turns into
-  `[(a,b)]⁻¹ = [(a,b)]`;
-* it vanishes on `(1,b)`, `(a,-a)` and on the Steinberg pair `(a,1-a)`, whose quaternion algebras
-  are isomorphic to `M₂(K)`, and hence by square-class invariance on `(a,b²)` and `(a²,b)`;
-* it is **bilinear**, `[(a,bc)] = [(a,b)] · [(a,c)]`, from the common slot equivalence
-  `ℍ[K,a,b] ⊗[K] ℍ[K,a,c] ≃ₐ[K] ℍ[K,a,bc] ⊗[K] M₂(K)` of
-  `TauCeti.QuaternionAlgebra.tensorAlgEquivTensorMatrix`, read in the Brauer group through the
-  tensor product of central simple algebras;
-* it is invariant under isometry of the binary form `⟨a,b⟩`, from the binary quaternion lemma.
+  algebras through {name}`TauCeti.BrauerGroup.mk_eq_mk_of_algEquiv`;
+* it is $`2`-torsion, $`[(a,b)]^2 = 1`, because quaternion conjugation identifies
+  $`\mathbb{H}[K,a,b]` with its opposite algebra, which
+  {name}`TauCeti.BrauerGroup.inv_mk_eq_mk_of_algEquiv_op` turns into $`[(a,b)]^{-1} = [(a,b)]`;
+* it vanishes on $`(1,b)`, $`(a,-a)` and on the Steinberg pair $`(a,1-a)`, whose quaternion algebras
+  are isomorphic to $`M_2(K)`, and hence by square-class invariance on $`(a,b^2)` and $`(a^2,b)`;
+* it is *bilinear*, $`[(a,bc)] = [(a,b)] \cdot [(a,c)]`, from the common slot equivalence
+  $`\mathbb{H}[K,a,b] \otimes_K \mathbb{H}[K,a,c] \simeq_{K\text{-alg}} \mathbb{H}[K,a,bc] \otimes_K M_2(K)`
+  of {name}`TauCeti.QuaternionAlgebra.tensorAlgEquivTensorMatrix`, read in the Brauer group through
+  the tensor product of central simple algebras;
+* it is invariant under isometry of the binary form $`\langle a,b\rangle`, from the binary
+  quaternion lemma.
 
 Equality of two symbols is exactly an isomorphism of the underlying quaternion algebras, and a
 symbol is trivial exactly when its algebra is split, which the four-fold splitting criterion
-translates into the solvability of the norm equation `b = x² - ay²` and into the isotropy of
-`⟨1, -a, -b⟩`. Over any semireal field `K`, `-1` is not a sum of squares, so `-1 = x² + y²` has no
-solution; hence Hamilton's quaternion symbol `[(-1, -1)]` is nontrivial of order `2`, and its powers
-depend only on the parity of the exponent.
+translates into the solvability of the norm equation $`b = x^2 - ay^2` and into the isotropy of
+$`\langle1, -a, -b\rangle`. Over any semireal field $`K`, $`-1` is not a sum of squares, so
+$`-1 = x^2 + y^2` has no solution; hence Hamilton's quaternion symbol $`[(-1, -1)]` is nontrivial of
+order $`2`, and its powers depend only on the parity of the exponent.
 
 ## Main results
 
-* `TauCeti.BrauerGroup.quaternionCSA`: the bundled central simple algebra of a quaternion symbol
-  with unit parameters.
-* `TauCeti.BrauerGroup.quaternionClass`: the Brauer class of that symbol.
-* `TauCeti.BrauerGroup.quaternionClass_eq_iff`: two symbols have the same class exactly when their
-  algebras are isomorphic, and `TauCeti.BrauerGroup.quaternionClass_eq_one_iff`: a symbol is
-  trivial exactly when its algebra is split.
-* `TauCeti.BrauerGroup.quaternionClass_comm`, `TauCeti.BrauerGroup.quaternionClass_sq`,
-  `TauCeti.BrauerGroup.quaternionClass_pow`,
-  `TauCeti.BrauerGroup.quaternionClass_mul_sq_right`, `TauCeti.BrauerGroup.quaternionClass_one_sub`:
-  symmetry, `2`-torsion and natural-number powers, square-class invariance and the Steinberg
-  relation.
-* `TauCeti.BrauerGroup.quaternionClass_mul`, `TauCeti.BrauerGroup.quaternionClass_mul_left`:
-  **bilinearity of the quaternion symbol**.
-* `TauCeti.BrauerGroup.quaternionClassOnSquareClasses`: the symbol as a pairing of square classes,
-  which is symmetric and bilinear (`quaternionClassOnSquareClasses_comm`,
-  `quaternionClassOnSquareClasses_add_left`, `quaternionClassOnSquareClasses_add_right`,
-  `quaternionClassOnSquareClasses_nsmul_left`, `quaternionClassOnSquareClasses_nsmul_right`) with
-  `2`-torsion values (`quaternionClassOnSquareClasses_sq`).
-* `TauCeti.BrauerGroup.quaternionClass_congr`: isometric binary forms `⟨a,b⟩ ≅ ⟨c,d⟩`
-  have equal symbols `[(a,b)] = [(c,d)]`.
-* `TauCeti.BrauerGroup.mk_eq_quaternionClass_neg_one_neg_one_of_algEquiv`: over any field with `2`
-  invertible, Hamilton's symbol `[(-1, -1)]` is the class of every algebra isomorphic to `ℍ[K]`.
-* `TauCeti.BrauerGroup.quaternionClass_neg_one_neg_one_ne_one`,
-  `TauCeti.BrauerGroup.orderOf_quaternionClass_neg_one_neg_one`,
-  `TauCeti.BrauerGroup.quaternionClass_neg_one_neg_one_pow_eq_one_iff`,
-  `TauCeti.BrauerGroup.quaternionClass_neg_one_neg_one_pow_eq_self_iff`,
-  `TauCeti.BrauerGroup.quaternionClass_neg_one_neg_one_pow_eq_pow_iff`: over any semireal field,
-  `[(-1, -1)]` is nontrivial of order `2` and its powers satisfy parity rules.
+* {forward}`TauCeti.BrauerGroup.quaternionCSA`: the bundled central simple algebra of a quaternion
+  symbol with unit parameters.
+* {forward}`TauCeti.BrauerGroup.quaternionClass`: the Brauer class of that symbol.
+* {forward}`TauCeti.BrauerGroup.quaternionClass_eq_iff`: two symbols have the same class exactly
+  when their algebras are isomorphic, and {forward}`TauCeti.BrauerGroup.quaternionClass_eq_one_iff`:
+  a symbol is trivial exactly when its algebra is split.
+* {forward}`TauCeti.BrauerGroup.quaternionClass_comm`,
+  {forward}`TauCeti.BrauerGroup.quaternionClass_sq`,
+  {forward}`TauCeti.BrauerGroup.quaternionClass_pow`,
+  {forward}`TauCeti.BrauerGroup.quaternionClass_mul_sq_right`,
+  {forward}`TauCeti.BrauerGroup.quaternionClass_one_sub`: symmetry, $`2`-torsion and natural-number
+  powers, square-class invariance and the Steinberg relation.
+* {forward}`TauCeti.BrauerGroup.quaternionClass_mul`,
+  {forward}`TauCeti.BrauerGroup.quaternionClass_mul_left`: *bilinearity of the quaternion symbol*.
+* {forward}`TauCeti.BrauerGroup.quaternionClassOnSquareClasses`: the symbol as a pairing of square
+  classes, which is symmetric and bilinear
+  ({forward (full := TauCeti.BrauerGroup.quaternionClassOnSquareClasses_comm)}`quaternionClassOnSquareClasses_comm`,
+  {forward (full := TauCeti.BrauerGroup.quaternionClassOnSquareClasses_add_left)}`quaternionClassOnSquareClasses_add_left`,
+  {forward (full := TauCeti.BrauerGroup.quaternionClassOnSquareClasses_add_right)}`quaternionClassOnSquareClasses_add_right`,
+  {forward (full := TauCeti.BrauerGroup.quaternionClassOnSquareClasses_nsmul_left)}`quaternionClassOnSquareClasses_nsmul_left`,
+  {forward (full := TauCeti.BrauerGroup.quaternionClassOnSquareClasses_nsmul_right)}`quaternionClassOnSquareClasses_nsmul_right`)
+  with $`2`-torsion values
+  ({forward (full := TauCeti.BrauerGroup.quaternionClassOnSquareClasses_sq)}`quaternionClassOnSquareClasses_sq`).
+* {forward}`TauCeti.BrauerGroup.quaternionClass_congr`: isometric binary forms
+  $`\langle a,b\rangle \cong \langle c,d\rangle` have equal symbols $`[(a,b)] = [(c,d)]`.
+* {forward}`TauCeti.BrauerGroup.mk_eq_quaternionClass_neg_one_neg_one_of_algEquiv`: over any field
+  with $`2` invertible, Hamilton's symbol $`[(-1, -1)]` is the class of every algebra isomorphic to
+  $`\mathbb{H}[K]`.
+* {forward}`TauCeti.BrauerGroup.quaternionClass_neg_one_neg_one_ne_one`,
+  {forward}`TauCeti.BrauerGroup.orderOf_quaternionClass_neg_one_neg_one`,
+  {forward}`TauCeti.BrauerGroup.quaternionClass_neg_one_neg_one_pow_eq_one_iff`,
+  {forward}`TauCeti.BrauerGroup.quaternionClass_neg_one_neg_one_pow_eq_self_iff`,
+  {forward}`TauCeti.BrauerGroup.quaternionClass_neg_one_neg_one_pow_eq_pow_iff`: over any semireal
+  field, $`[(-1, -1)]` is nontrivial of order $`2` and its powers satisfy parity rules.
 
 ## References
 
@@ -97,20 +107,20 @@ namespace BrauerGroup
 
 variable {K : Type*} [Field K] [Invertible (2 : K)]
 
-/-- The bundled central simple algebra underlying the quaternion symbol `(a,b)`. -/
+/-- The bundled central simple algebra underlying the quaternion symbol $`(a,b)`. -/
 noncomputable def quaternionCSA (a b : Kˣ) : CSA K :=
   CSA.of K ℍ[K,(a : K),(b : K)]
 
-/-- The bundled algebra underlying `quaternionCSA` is the corresponding quaternion symbol. -/
+/-- The bundled algebra underlying {name}`quaternionCSA` is the corresponding quaternion symbol. -/
 @[simp] theorem quaternionCSA_def (a b : Kˣ) :
     quaternionCSA a b = CSA.of K ℍ[K,(a : K),(b : K)] := (rfl)
 
-/-- The Brauer class of the quaternion symbol `(a,b)` for unit parameters `a b : Kˣ`. -/
+/-- The Brauer class of the quaternion symbol $`(a,b)` for unit parameters $`a b : K^x`. -/
 noncomputable def quaternionClass (a b : Kˣ) : BrauerGroup K :=
   BrauerGroup.mk (quaternionCSA a b)
 
-/-- The defining equation for `quaternionClass`. Not a `simp` lemma: the symbol is the normal
-form the relations below are stated in, and unfolding it to a bare Brauer class would defeat
+/-- The defining equation for {name}`quaternionClass`. Not a {tactic}`simp` lemma: the symbol is the
+normal form the relations below are stated in, and unfolding it to a bare Brauer class would defeat
 them. -/
 theorem quaternionClass_def (a b : Kˣ) :
     quaternionClass a b = BrauerGroup.mk (CSA.of K ℍ[K,(a : K),(b : K)]) := (rfl)
@@ -123,13 +133,15 @@ theorem quaternionClass_eq_of_algEquiv {a b c d : Kˣ}
     quaternionClass a b = quaternionClass c d :=
   mk_eq_mk_of_algEquiv (A := quaternionCSA a b) (B := quaternionCSA c d) e
 
-/-- **Hamilton's quaternion symbol `[(-1, -1)]` is the Brauer class of `ℍ[K]`**, over any field
-with `2` invertible: every central simple algebra isomorphic to `ℍ[K]` represents it. The symbol
-algebra `ℍ[K,↑(-1),↑(-1)]` is `ℍ[K] = ℍ[K,-1,-1]` once the unit coercions are pushed in.
+/-- *Hamilton's quaternion symbol $`[(-1, -1)]` is the Brauer class of $`\mathbb{H}[K]`*, over any
+field with $`2` invertible: every central simple algebra isomorphic to $`\mathbb{H}[K]` represents
+it. The symbol algebra {lean}`ℍ[K,↑(-1),↑(-1)]` is $`\mathbb{H}[K] = \mathbb{H}[K,-1,-1]` once the
+unit coercions are pushed in.
 
-The representative is an arbitrary central simple algebra isomorphic to `ℍ[K]`, rather than `ℍ[K]`
-itself, because over a general field `ℍ[K]` carries no instances making it a central simple
-algebra. Over `ℝ` it does, and taking the identity isomorphism gives `[(-1, -1)] = [ℍ[ℝ]]`. -/
+The representative is an arbitrary central simple algebra isomorphic to $`\mathbb{H}[K]`, rather
+than $`\mathbb{H}[K]` itself, because over a general field $`\mathbb{H}[K]` carries no instances
+making it a central simple algebra. Over $`\mathbb{R}` it does, and taking the identity isomorphism
+gives $`[(-1, -1)] = [\mathbb{H}[\mathbb{R}]]`. -/
 theorem mk_eq_quaternionClass_neg_one_neg_one_of_algEquiv {A : CSA K} (e : A ≃ₐ[K] ℍ[K]) :
     BrauerGroup.mk A = quaternionClass (-1 : Kˣ) (-1) := by
   rw [quaternionClass_def]
@@ -143,7 +155,7 @@ theorem quaternionClass_eq_one_of_algEquiv_matrix {a b : Kˣ}
   (mk_eq_mk_of_algEquiv (A := quaternionCSA a b) (B := CSA.of K (Matrix (Fin 2) (Fin 2) K))
     e).trans (mk_eq_one_iff.2 (isBrauerTrivial_matrix K 2))
 
-/-- **A quaternion symbol is trivial in the Brauer group exactly when its algebra is split.** -/
+/-- *A quaternion symbol is trivial in the Brauer group exactly when its algebra is split.* -/
 theorem quaternionClass_eq_one_iff (a b : Kˣ) :
     quaternionClass a b = 1 ↔ Nonempty (ℍ[K,(a : K),(b : K)] ≃ₐ[K] Matrix (Fin 2) (Fin 2) K) := by
   refine ⟨fun h => ?_, fun ⟨e⟩ => quaternionClass_eq_one_of_algEquiv_matrix e⟩
@@ -157,22 +169,22 @@ theorem quaternionClass_eq_one_iff (a b : Kˣ) :
   obtain rfl : n = 2 := Nat.mul_self_inj.1 hn.symm
   exact ⟨e⟩
 
-/-- **A quaternion symbol is trivial exactly when the norm equation `b = x² - ay²` is solvable**
+/-- *A quaternion symbol is trivial exactly when the norm equation $`b = x^2 - ay^2` is solvable*
 (the four-fold splitting criterion, read in the Brauer group). -/
 theorem quaternionClass_eq_one_iff_exists_eq_sq_sub_mul_sq (a b : Kˣ) :
     quaternionClass a b = 1 ↔ ∃ x y : K, (b : K) = x ^ 2 - a * y ^ 2 :=
   (quaternionClass_eq_one_iff a b).trans
     (QuaternionAlgebra.nonempty_algEquiv_matrix_iff_exists_eq_sq_sub_mul_sq a b)
 
-/-- **A quaternion symbol is trivial exactly when `⟨1, -a, -b⟩` is isotropic** (the four-fold
-splitting criterion, read in the Brauer group). -/
+/-- *A quaternion symbol is trivial exactly when $`\langle1, -a, -b\rangle` is isotropic* (the
+four-fold splitting criterion, read in the Brauer group). -/
 theorem quaternionClass_eq_one_iff_not_anisotropic_weightedSumSquares (a b : Kˣ) :
     quaternionClass a b = 1 ↔ ¬(weightedSumSquares K ![1, -(a : K), -(b : K)]).Anisotropic :=
   (quaternionClass_eq_one_iff a b).trans
     (QuaternionAlgebra.nonempty_algEquiv_matrix_iff_not_anisotropic_weightedSumSquares a b)
 
-/-- **Two quaternion symbols have the same Brauer class exactly when their algebras are
-isomorphic.** Both algebras are division algebras or both are split, since the class detects
+/-- *Two quaternion symbols have the same Brauer class exactly when their algebras are
+isomorphic.* Both algebras are division algebras or both are split, since the class detects
 splitting; in the division case this is the uniqueness of the division-algebra representative of a
 Brauer class. -/
 theorem quaternionClass_eq_iff (a b c d : Kˣ) :
@@ -197,7 +209,7 @@ theorem quaternionClass_eq_iff (a b c d : Kˣ) :
 
 /-! ### Symmetry, square classes and two-torsion -/
 
-/-- **Symmetry of the quaternion symbol**: `[(a,b)] = [(b,a)]`. -/
+/-- *Symmetry of the quaternion symbol*: $`[(a,b)] = [(b,a)]`. -/
 theorem quaternionClass_comm (a b : Kˣ) : quaternionClass a b = quaternionClass b a :=
   quaternionClass_eq_of_algEquiv (_root_.QuaternionAlgebra.swapEquiv (a : K) (b : K))
 
@@ -229,20 +241,20 @@ theorem quaternionClass_inv_left (a b : Kˣ) :
     quaternionClass a⁻¹ b = quaternionClass a b := by
   rw [quaternionClass_comm, quaternionClass_inv_right, quaternionClass_comm]
 
-/-- **The quaternion symbol is its own inverse**: quaternion conjugation is an isomorphism of
-`ℍ[K,a,b]` with its opposite algebra. -/
+/-- *The quaternion symbol is its own inverse*: quaternion conjugation is an isomorphism of
+$`\mathbb{H}[K,a,b]` with its opposite algebra. -/
 @[simp]
 theorem inv_quaternionClass (a b : Kˣ) : (quaternionClass a b)⁻¹ = quaternionClass a b :=
   inv_mk_eq_mk_of_algEquiv_op (A := quaternionCSA a b) _root_.QuaternionAlgebra.starAe
 
-/-- **The quaternion symbol is `2`-torsion**: `[(a,b)]² = 1`. -/
+/-- *The quaternion symbol is $`2`-torsion*: $`[(a,b)]^2 = 1`. -/
 @[simp]
 theorem quaternionClass_sq (a b : Kˣ) : quaternionClass a b ^ 2 = 1 := by
   rw [pow_two]
   exact inv_eq_iff_mul_eq_one.1 (inv_quaternionClass a b)
 
-/-- Every quaternion symbol is `2`-torsion, so a natural-number power `[(a, b)] ^ n` is `1` when
-`n` is even and `[(a, b)]` when `n` is odd. -/
+/-- Every quaternion symbol is $`2`-torsion, so a natural-number power $`[(a, b)]^n` is $`1` when
+{lean}`n` is even and $`[(a, b)]` when {lean}`n` is odd. -/
 theorem quaternionClass_pow (a b : Kˣ) (n : ℕ) :
     quaternionClass a b ^ n = if Even n then 1 else quaternionClass a b := by
   rcases n.even_or_odd with ⟨m, rfl⟩ | ⟨m, rfl⟩
@@ -251,32 +263,32 @@ theorem quaternionClass_pow (a b : Kˣ) (n : ℕ) :
 
 /-! ### The split symbols -/
 
-/-- `[(1,b)] = 1`. -/
+/-- $`[(1,b)] = 1`. -/
 @[simp]
 theorem quaternionClass_one_left (b : Kˣ) : quaternionClass 1 b = 1 :=
   quaternionClass_eq_one_of_algEquiv_matrix (QuaternionAlgebra.oneEquivMatrix b)
 
-/-- `[(a,1)] = 1`. -/
+/-- $`[(a,1)] = 1`. -/
 @[simp]
 theorem quaternionClass_one_right (a : Kˣ) : quaternionClass a 1 = 1 := by
   rw [quaternionClass_comm, quaternionClass_one_left]
 
-/-- `[(a,-a)] = 1`. -/
+/-- $`[(a,-a)] = 1`. -/
 @[simp]
 theorem quaternionClass_neg_self (a : Kˣ) : quaternionClass a (-a) = 1 :=
   quaternionClass_eq_one_of_algEquiv_matrix (QuaternionAlgebra.aNegAEquivMatrix a)
 
-/-- `[(a,c²)] = 1`: square-class invariance at `[(a,1)] = 1`. -/
+/-- $`[(a,c^2)] = 1`: square-class invariance at $`[(a,1)] = 1`. -/
 @[simp]
 theorem quaternionClass_sq_right (a c : Kˣ) : quaternionClass a (c ^ 2) = 1 := by
   rw [← one_mul (c ^ 2), quaternionClass_mul_sq_right, quaternionClass_one_right]
 
-/-- `[(c²,b)] = 1`: square-class invariance at `[(1,b)] = 1`. -/
+/-- $`[(c^2,b)] = 1`: square-class invariance at $`[(1,b)] = 1`. -/
 @[simp]
 theorem quaternionClass_sq_left (b c : Kˣ) : quaternionClass (c ^ 2) b = 1 := by
   rw [← one_mul (c ^ 2), quaternionClass_mul_sq_left, quaternionClass_one_left]
 
-/-- **The Steinberg relation** `[(a,1-a)] = 1`, for a unit `a` with `1 - a ≠ 0`. -/
+/-- *The Steinberg relation* $`[(a,1-a)] = 1`, for a unit {lean}`a` with $`1 - a \ne 0`. -/
 theorem quaternionClass_one_sub (a : Kˣ) (h : (1 : K) - a ≠ 0) :
     quaternionClass a (Units.mk0 ((1 : K) - a) h) = 1 :=
   letI : Invertible ((1 : K) - a) := invertibleOfNonzero h
@@ -284,9 +296,10 @@ theorem quaternionClass_one_sub (a : Kˣ) (h : (1 : K) - a ≠ 0) :
 
 /-! ### Bilinearity -/
 
-/-- **Bilinearity of the quaternion symbol in the second argument**:
-`[(a,bc)] = [(a,b)] · [(a,c)]`. This is the common slot lemma
-`ℍ[K,a,b] ⊗[K] ℍ[K,a,c] ≃ₐ[K] ℍ[K,a,bc] ⊗[K] M₂(K)` read in the Brauer group. -/
+/-- *Bilinearity of the quaternion symbol in the second argument*:
+$`[(a,bc)] = [(a,b)] \cdot [(a,c)]`. This is the common slot lemma
+$`\mathbb{H}[K,a,b] \otimes_K \mathbb{H}[K,a,c] \simeq_{K\text{-alg}} \mathbb{H}[K,a,bc] \otimes_K M_2(K)`
+read in the Brauer group. -/
 @[simp]
 theorem quaternionClass_mul (a b c : Kˣ) :
     quaternionClass a (b * c) = quaternionClass a b * quaternionClass a c :=
@@ -301,8 +314,8 @@ theorem quaternionClass_mul (a b c : Kˣ) :
           (QuaternionAlgebra.tensorAlgEquivTensorMatrix a b c)).symm
     _ = quaternionClass a b * quaternionClass a c := mk_tensorProduct _ _
 
-/-- **Bilinearity of the quaternion symbol in the first argument**:
-`[(ab,c)] = [(a,c)] · [(b,c)]`. -/
+/-- *Bilinearity of the quaternion symbol in the first argument*:
+$`[(ab,c)] = [(a,c)] \cdot [(b,c)]`. -/
 @[simp]
 theorem quaternionClass_mul_left (a b c : Kˣ) :
     quaternionClass (a * b) c = quaternionClass a c * quaternionClass b c := by
@@ -310,22 +323,22 @@ theorem quaternionClass_mul_left (a b c : Kˣ) :
     quaternionClass_comm b]
 
 /-- The quaternion symbol of a power in the second argument is the power of the symbol:
-`[(a, bⁿ)] = [(a, b)]ⁿ`. -/
+$`[(a, b^n)] = [(a, b)]^n`. -/
 theorem quaternionClass_pow_right (a b : Kˣ) (n : ℕ) :
     quaternionClass a (b ^ n) = quaternionClass a b ^ n := by
   induction n with
   | zero => rw [pow_zero, pow_zero, quaternionClass_one_right]
   | succ n ih => rw [pow_succ, quaternionClass_mul, ih, pow_succ]
 
-/-- `[(a,a)] = [(a,-1)]`, since `a = (-1) · (-a)` and `[(a,-a)] = 1`. -/
+/-- $`[(a,a)] = [(a,-1)]`, since $`a = (-1) \cdot (-a)` and $`[(a,-a)] = 1`. -/
 theorem quaternionClass_self (a : Kˣ) : quaternionClass a a = quaternionClass a (-1) :=
   calc quaternionClass a a = quaternionClass a (-1 * -a) := by rw [neg_one_mul, neg_neg]
     _ = quaternionClass a (-1) * quaternionClass a (-a) := quaternionClass_mul a (-1) (-a)
     _ = quaternionClass a (-1) := by rw [quaternionClass_neg_self, mul_one]
 
-/-- The symbol `[(-a/c, -b/c)]` expanded by bilinearity:
-`[(a,b)] · [(a,c)] · [(b,c)] · [(-1,abc)] · [(-1,-1)]`. This is the symbol identity behind
-the ternary case of Lam's Clifford--Hasse comparison. -/
+/-- The symbol $`[(-a/c, -b/c)]` expanded by bilinearity:
+$`[(a,b)] \cdot [(a,c)] \cdot [(b,c)] \cdot [(-1,abc)] \cdot [(-1,-1)]`. This is the symbol identity
+behind the ternary case of Lam's Clifford--Hasse comparison. -/
 theorem quaternionClass_neg_inv_mul_neg_inv_mul (a b c : Kˣ) :
     quaternionClass (-c⁻¹ * a) (-c⁻¹ * b) =
       quaternionClass a b * quaternionClass a c * quaternionClass b c *
@@ -408,7 +421,7 @@ theorem quaternionClassOnSquareClasses_zero_right (x : SquareClassGroup K) :
     quaternionClassOnSquareClasses x 0 = 1 := by
   rw [quaternionClassOnSquareClasses_comm, quaternionClassOnSquareClasses_zero_left]
 
-/-- The square-class pairing takes `2`-torsion values. -/
+/-- The square-class pairing takes $`2`-torsion values. -/
 @[simp]
 theorem quaternionClassOnSquareClasses_sq (x y : SquareClassGroup K) :
     quaternionClassOnSquareClasses x y ^ 2 = 1 := by
@@ -435,9 +448,9 @@ theorem quaternionClassOnSquareClasses_nsmul_right (x : SquareClassGroup K) (n :
 
 /-! ### Invariance under isometry of binary forms -/
 
-/-- **The quaternion symbol is an invariant of the binary form `⟨a,b⟩`**: isometric binary forms
-have equal symbols. This is the binary quaternion lemma read in the Brauer group, and it is what
-makes the Hasse invariant well defined on isometry classes. -/
+/-- *The quaternion symbol is an invariant of the binary form $`\langle a,b\rangle`*: isometric
+binary forms have equal symbols. This is the binary quaternion lemma read in the Brauer group, and
+it is what makes the Hasse invariant well defined on isometry classes. -/
 theorem quaternionClass_congr {a b c d : Kˣ}
     (h : (weightedSumSquares K ![(a : K), b]).Equivalent (weightedSumSquares K ![(c : K), d])) :
     quaternionClass a b = quaternionClass c d :=
@@ -450,8 +463,8 @@ section Semireal
 
 variable [IsSemireal K]
 
-/-- **Hamilton's quaternion symbol is nontrivial over any semireal field**: `-1` is not a sum of
-two squares, so `ℍ[K, -1, -1]` is not split. -/
+/-- *Hamilton's quaternion symbol is nontrivial over any semireal field*: $`-1` is not a sum of
+two squares, so $`\mathbb{H}[K, -1, -1]` is not split. -/
 theorem quaternionClass_neg_one_neg_one_ne_one :
     quaternionClass (-1 : Kˣ) (-1) ≠ 1 := by
   rw [Ne, quaternionClass_eq_one_iff_exists_eq_sq_sub_mul_sq]
@@ -461,20 +474,20 @@ theorem quaternionClass_neg_one_neg_one_ne_one :
   exact IsSemireal.not_isSumSq_neg_one K
     (hsum ▸ (IsSumSq.mul_self x).add (IsSumSq.mul_self y))
 
-/-- Over a semireal field, the Brauer class `[(-1, -1)]` has order `2`. -/
+/-- Over a semireal field, the Brauer class $`[(-1, -1)]` has order $`2`. -/
 @[simp]
 theorem orderOf_quaternionClass_neg_one_neg_one :
     orderOf (quaternionClass (-1 : Kˣ) (-1)) = 2 :=
   orderOf_eq_prime (quaternionClass_sq (-1) (-1)) quaternionClass_neg_one_neg_one_ne_one
 
-/-- A power of `[(-1, -1)]` over a semireal field is trivial if and only if its exponent is even.
-Not `@[simp]`: `quaternionClass_sq` already simplifies the `n = 2` instance of the left-hand
-side. -/
+/-- A power of $`[(-1, -1)]` over a semireal field is trivial if and only if its exponent is even.
+Not {attr}`@[simp]`: {name}`quaternionClass_sq` already simplifies the $`n = 2` instance of the
+left-hand side. -/
 theorem quaternionClass_neg_one_neg_one_pow_eq_one_iff (n : ℕ) :
     quaternionClass (-1 : Kˣ) (-1) ^ n = 1 ↔ Even n := by
   rw [← orderOf_dvd_iff_pow_eq_one, orderOf_quaternionClass_neg_one_neg_one, even_iff_two_dvd]
 
-/-- A power of `[(-1, -1)]` over a semireal field equals `[(-1, -1)]` if and only if its exponent
+/-- A power of $`[(-1, -1)]` over a semireal field equals $`[(-1, -1)]` if and only if its exponent
 is odd. -/
 theorem quaternionClass_neg_one_neg_one_pow_eq_self_iff (n : ℕ) :
     quaternionClass (-1 : Kˣ) (-1) ^ n = quaternionClass (-1 : Kˣ) (-1) ↔ Odd n := by
@@ -483,7 +496,7 @@ theorem quaternionClass_neg_one_neg_one_pow_eq_self_iff (n : ℕ) :
   · simp [Nat.not_odd_iff_even.mpr h, quaternionClass_neg_one_neg_one_ne_one.symm]
   · simp [Nat.not_even_iff_odd.mp h]
 
-/-- Two powers of `[(-1, -1)]` over a semireal field agree if and only if their exponents have the
+/-- Two powers of $`[(-1, -1)]` over a semireal field agree if and only if their exponents have the
 same parity. -/
 theorem quaternionClass_neg_one_neg_one_pow_eq_pow_iff (m n : ℕ) :
     quaternionClass (-1 : Kˣ) (-1) ^ m = quaternionClass (-1 : Kˣ) (-1) ^ n ↔ m ≡ n [MOD 2] := by

@@ -10,28 +10,32 @@ public import Mathlib.Data.Matrix.Basis
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 public import TauCeti.Algebra.Star.PartialIsometry
 import TauCeti.Data.Matrix.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Unitary conjugacy of `⋆`-homomorphisms out of a matrix algebra
+# Unitary conjugacy of $`\star`-homomorphisms out of a matrix algebra
 
-Let `φ ψ : Mₙ(R) → B` be `⋆`-homomorphisms into a unital `⋆`-ring `B`. They are conjugate by a
-unitary of `B` as soon as the images of one diagonal matrix unit, and the complements of the images
-of the identity, are the initial and final projections of partial isometries. The conjugating
-unitary is built from the images of the matrix units. Over `ℂ` this reduces the unitary
-classification of `⋆`-homomorphisms `Mₙ(ℂ) → Mₘ(ℂ)` to their multiplicity
-(`TauCeti/Analysis/Matrix/HomMultiplicity.lean`).
+Let $`\varphi \psi : M_n(R) \to B` be $`\star`-homomorphisms into a unital $`\star`-ring $`B`. They
+are conjugate by a unitary of $`B` as soon as the images of one diagonal matrix unit, and the
+complements of the images of the identity, are the initial and final projections of partial
+isometries. The conjugating unitary is built from the images of the matrix units. Over $`\mathbb{C}`
+this reduces the unitary classification of $`\star`-homomorphisms
+$`M_n(\mathbb{C}) \to M_m(\mathbb{C})` to their multiplicity
+({module -checked}`TauCeti.Analysis.Matrix.HomMultiplicity`).
 
 ## Main statements
 
-* `NonUnitalStarAlgHom.exists_mem_unitary_mul_map_mul_star_eq`: unitary conjugacy of two
-  `⋆`-homomorphisms `Mₙ(R) → B` from partial isometries implementing the equivalences of the
-  relevant projections.
+* {forward}`NonUnitalStarAlgHom.exists_mem_unitary_mul_map_mul_star_eq`: unitary conjugacy of two
+  $`\star`-homomorphisms $`M_n(R) \to B` from partial isometries implementing the equivalences of
+  the relevant projections.
 
 ## References
 
-* M. Rørdam, F. Larsen and N. Laustsen, *An Introduction to K-Theory for C⋆-Algebras*,
+* M. Rørdam, F. Larsen and N. Laustsen, _An Introduction to K-Theory for C⋆-Algebras_,
   Cambridge University Press (2000), Chapter 7.
-* K. R. Davidson, *C⋆-Algebras by Example*, Fields Institute Monographs 6 (1996), Chapter III.
+* K. R. Davidson, _C⋆-Algebras by Example_, Fields Institute Monographs 6 (1996), Chapter III.
 -/
 
 public section
@@ -49,14 +53,15 @@ private theorem map_single_mul_map_single_mul (φ : Matrix n n R →⋆ₙₐ[R]
 
 variable (φ ψ : Matrix n n R →⋆ₙₐ[R] B) (i : n) {v : B}
 
-/-- The element `V = ∑ₖ ψ(Eₖᵢ) v φ(Eᵢₖ)` intertwines `φ` and `ψ` on matrix units. -/
+/-- The element $`V = \sum_k \psi(E_{ki}) v \varphi(E_{ik})` intertwines {lean}`φ` and {lean}`ψ` on
+matrix units. -/
 private theorem sum_mul_map_single (k l : n) :
     (∑ j, ψ (single j i 1) * v * φ (single i j 1)) * φ (single k l 1) =
       ψ (single k l 1) * ∑ j, ψ (single j i 1) * v * φ (single i j 1) := by
   simp [Finset.sum_mul, Finset.mul_sum, mul_assoc, map_single_mul_map_single_mul,
     map_single_mul_map_single]
 
-/-- The element `V = ∑ₖ ψ(Eₖᵢ) v φ(Eᵢₖ)` intertwines `φ` and `ψ`. -/
+/-- The element $`V = \sum_k \psi(E_{ki}) v \varphi(E_{ik})` intertwines {lean}`φ` and {lean}`ψ`. -/
 private theorem sum_mul_map (x : Matrix n n R) :
     (∑ j, ψ (single j i 1) * v * φ (single i j 1)) * φ x =
       ψ x * ∑ j, ψ (single j i 1) * v * φ (single i j 1) := by
@@ -74,8 +79,9 @@ private theorem map_one_mul_sum :
 
 variable {φ ψ i}
 
-/-- If `v` is a partial isometry from `φ(Eᵢᵢ)` to `ψ(Eᵢᵢ)`, then `V = ∑ₖ ψ(Eₖᵢ) v φ(Eᵢₖ)` is a
-partial isometry from `φ 1` to `ψ 1`: its initial projection is `φ 1`. -/
+/-- If {lean}`v` is a partial isometry from $`\varphi(E_{ii})` to $`\psi(E_{ii})`, then
+$`V = \sum_k \psi(E_{ki}) v \varphi(E_{ik})` is a partial isometry from {lean}`φ 1` to {lean}`ψ 1`:
+its initial projection is {lean}`φ 1`. -/
 private theorem star_sum_mul_sum (hv : IsStarPartialIsometry v)
     (hvφ : star v * v = φ (single i i 1)) (hvψ : v * star v = ψ (single i i 1)) :
     star (∑ j, ψ (single j i 1) * v * φ (single i j 1)) *
@@ -88,8 +94,9 @@ private theorem star_sum_mul_sum (hv : IsStarPartialIsometry v)
     Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   rw [← map_sum, sum_single_one]
 
-/-- The final projection of `V = ∑ₖ ψ(Eₖᵢ) v φ(Eᵢₖ)` is `ψ 1`: `star V` is the element built
-from `ψ`, `φ` and the partial isometry `star v`, whose initial projection is `ψ 1`. -/
+/-- The final projection of $`V = \sum_k \psi(E_{ki}) v \varphi(E_{ik})` is {lean}`ψ 1`:
+$`\operatorname{star}(V)` is the element built from {lean}`ψ`, {lean}`φ` and the partial isometry
+{lean}`star v`, whose initial projection is {lean}`ψ 1`. -/
 private theorem sum_mul_star_sum (hv : IsStarPartialIsometry v)
     (hvφ : star v * v = φ (single i i 1)) (hvψ : v * star v = ψ (single i i 1)) :
     (∑ j, ψ (single j i 1) * v * φ (single i j 1)) *
@@ -102,11 +109,12 @@ private theorem sum_mul_star_sum (hv : IsStarPartialIsometry v)
   rwa [← hV, star_star] at h
 
 variable (φ ψ i) in
-/-- **Unitary conjugacy of `⋆`-homomorphisms out of a matrix algebra.** Let `φ ψ : Mₙ(R) → B` be
-`⋆`-homomorphisms into a unital `⋆`-ring `B`. If some partial isometry `v` has initial projection
-`φ(Eᵢᵢ)` and final projection `ψ(Eᵢᵢ)`, and some partial isometry `w` has initial projection
-`1 - φ 1` and final projection `1 - ψ 1`, then `ψ` is the conjugate of `φ` by a unitary of `B`,
-namely `u = ∑ₖ ψ(Eₖᵢ) v φ(Eᵢₖ) + w`. -/
+/-- *Unitary conjugacy of $`\star`-homomorphisms out of a matrix algebra.* Let
+$`\varphi \psi : M_n(R) \to B` be $`\star`-homomorphisms into a unital $`\star`-ring {lean}`B`. If
+some partial isometry {lean}`v` has initial projection $`\varphi(E_{ii})` and final projection
+$`\psi(E_{ii})`, and some partial isometry {lean}`w` has initial projection {lean}`1 - φ 1` and
+final projection {lean}`1 - ψ 1`, then {lean}`ψ` is the conjugate of {lean}`φ` by a unitary of
+{lean}`B`, namely $`u = \sum_k \psi(E_{ki}) v \varphi(E_{ik}) + w`. -/
 theorem _root_.NonUnitalStarAlgHom.exists_mem_unitary_mul_map_mul_star_eq {w : B}
     (hv : IsStarPartialIsometry v)
     (hvφ : star v * v = φ (single i i 1)) (hvψ : v * star v = ψ (single i i 1))

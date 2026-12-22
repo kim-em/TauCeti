@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Vertex.Derivative
 public import TauCeti.Algebra.Vertex.FormalDistribution
 
+set_option doc.verso true
+
 /-!
 # Hasse derivatives of vertex operators
 
@@ -33,7 +35,7 @@ no division; its inverse-action companion requires only the displayed factorial 
 Complete vacuum intertwining additionally requires vanishing of nonnegative vacuum modes and
 injective positive-integer actions.
 
-The state-differentiation vacuum calculations adapt Fedor K. Popov's Lean_VOA
+The state-differentiation vacuum calculations adapt Fedor K. Popov's Lean\_VOA
 formalization of Leonardo Rastelli's mathematics: `VOA/Core/Identities.lean`, revision
 `faedf8eb9e3fe275d3ac09e645aac694e496e965`, declarations
 `VOA.VertexOperatorAlgebra.Y_T`, `VOA.VertexOperatorAlgebra.mode_Y_T`,
@@ -70,13 +72,13 @@ and author credit are retained above. Adaptation by Jin-Cheng Guu, aided by Muse
 
 ## References
 
-* Fedor K. Popov, Lean_VOA formalization of Leonardo Rastelli's mathematics,
+* Fedor K. Popov, Lean\_VOA formalization of Leonardo Rastelli's mathematics,
   `VOA/Core/Identities.lean`, revision `faedf8eb9e3fe275d3ac09e645aac694e496e965`,
   `VOA.VertexOperatorAlgebra.Y_T`, `mode_Y_T`, `Y_Tpow` and `creation_pow` (Apache-2.0).
 
-* V. Kac, *Vertex Algebras for Beginners*, 2nd ed., §2.1 and §2.3.
-* H. Li, *Vertex algebras and vertex Poisson algebras*, Commun. Contemp. Math. 6 (2004), §2.
-* G. Mason, *Vertex rings and Pierce bundles*, Contemp. Math. 711 (2018), §2.
+* V. Kac, _Vertex Algebras for Beginners_, 2nd ed., §2.1 and §2.3.
+* H. Li, _Vertex algebras and vertex Poisson algebras_, Commun. Contemp. Math. 6 (2004), §2.
+* G. Mason, _Vertex rings and Pierce bundles_, Contemp. Math. 711 (2018), §2.
 -/
 
 public section
@@ -90,23 +92,24 @@ namespace VertexOperator
 
 variable {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V]
 
-/-- The `k`-th Hasse (divided-power) derivative `∂_z^{(k)}` on fields `VertexOperator R V`,
-transported from `LaurentSeries.hasseDeriv` across `HahnModule.ofLinearEquiv`. -/
+/-- The {lean}`k`-th Hasse (divided-power) derivative $`\partial_z^{(k)}` on fields
+{lean}`VertexOperator R V`, transported from {name}`LaurentSeries.hasseDeriv` across
+{name}`HahnModule.ofLinearEquiv`. -/
 def hasseDeriv (k : ℕ) : VertexOperator R V →ₗ[R] VertexOperator R V :=
   LinearMap.compRight R
     ((HahnModule.ofLinearEquiv R).toLinearMap ∘ₗ LaurentSeries.hasseDeriv R k ∘ₗ
       (HahnModule.ofLinearEquiv R).symm.toLinearMap)
 
-/-- Evaluating `hasseDeriv k A` at a vector applies `LaurentSeries.hasseDeriv R k` to its Laurent
-series. -/
+/-- Evaluating {lean}`hasseDeriv k A` at a vector applies {name}`LaurentSeries.hasseDeriv` (with
+$`R` and $`k`) to its Laurent series. -/
 @[simp]
 theorem of_symm_hasseDeriv_apply (k : ℕ) (A : VertexOperator R V) (v : V) :
     (HahnModule.of R).symm (hasseDeriv k A v) =
       LaurentSeries.hasseDeriv R k ((HahnModule.of R).symm (A v)) := by
   simp [hasseDeriv]
 
-/-- The `k`-th Hasse derivative shifts unnormalized Laurent coefficients down by `k`, weighted by
-`Ring.choose (n + k) k`. -/
+/-- The {lean}`k`-th Hasse derivative shifts unnormalized Laurent coefficients down by {lean}`k`,
+weighted by {lean}`Ring.choose (n + k) k`. -/
 theorem coeff_hasseDeriv (k : ℕ) (A : VertexOperator R V) (n : ℤ) :
     HVertexOperator.coeff (hasseDeriv k A) n =
       Ring.choose (n + k) k • HVertexOperator.coeff A (n + k) := by
@@ -114,8 +117,8 @@ theorem coeff_hasseDeriv (k : ℕ) (A : VertexOperator R V) (n : ℤ) :
   rw [HVertexOperator.coeff_apply_apply, LinearMap.smul_apply, HVertexOperator.coeff_apply_apply,
     of_symm_hasseDeriv_apply, LaurentSeries.hasseDeriv_coeff]
 
-/-- The normalized modes of the `k`-th Hasse derivative are
-`(∂_z^{(k)} A)₍ₙ₎ = (-1)ᵏ (n choose k) A₍ₙ₋ₖ₎`. -/
+/-- The normalized modes of the {lean}`k`-th Hasse derivative are
+$`(\partial_z^{(k)} A)_{(n)} = (-1)^k \binom{n}{k} A_{(n-k)}`. -/
 @[simp]
 theorem ncoeff_hasseDeriv (k : ℕ) (A : VertexOperator R V) (n : ℤ) :
     (hasseDeriv k A)[[n]] = (-1 : ℤ) ^ k • Ring.choose n k • A[[n - k]] := by
@@ -125,7 +128,7 @@ theorem ncoeff_hasseDeriv (k : ℕ) (A : VertexOperator R V) (n : ℤ) :
   rw [h₁, neg_neg, add_sub_cancel_right, Ring.choose_neg, h₂, Units.smul_def,
     Int.coe_negOnePow_natCast, smul_assoc]
 
-/-- The `(-1)`-st mode of the `k`-th Hasse derivative is `A₍₋ₖ₋₁₎`. -/
+/-- The $`(-1)`-st mode of the {lean}`k`-th Hasse derivative is $`A_{(-k-1)}`. -/
 @[simp high]
 theorem ncoeff_neg_one_hasseDeriv (k : ℕ) (A : VertexOperator R V) :
     (hasseDeriv k A)[[-1]] = A[[-(k : ℤ) - 1]] := by
@@ -133,38 +136,39 @@ theorem ncoeff_neg_one_hasseDeriv (k : ℕ) (A : VertexOperator R V) :
   have h₁ : -(-1 : ℤ) - 1 + (k : ℤ) = (k : ℤ) := by omega
   rw [h₁, Ring.choose_natCast, Nat.choose_self, Nat.cast_one, one_smul]
 
-/-- The `0`-th Hasse derivative is the identity. -/
+/-- The $`0`-th Hasse derivative is the identity. -/
 @[simp]
 theorem hasseDeriv_zero : hasseDeriv (R := R) (V := V) 0 = LinearMap.id := by
   ext A v n
   simp
 
-/-- The `1`-st Hasse derivative is the ordinary formal derivative. -/
+/-- The $`1`-st Hasse derivative is the ordinary formal derivative. -/
 @[simp]
 theorem hasseDeriv_one : hasseDeriv (R := R) (V := V) 1 = derivative := by
   ext A v n
   simp [LaurentSeries.derivative_apply]
 
-/-- Composing Hasse derivatives of orders `k` and `l` gives `(k + l).choose k` times the
-`(k + l)`-th Hasse derivative. -/
+/-- Composing Hasse derivatives of orders {lean}`k` and {lean}`l` gives {lean}`(k + l).choose k`
+times the $`(k + l)`-th Hasse derivative. -/
 theorem hasseDeriv_comp (k l : ℕ) (A : VertexOperator R V) :
     hasseDeriv k (hasseDeriv l A) = (k + l).choose k • hasseDeriv (k + l) A := by
   ext v n
   rw [← Nat.cast_smul_eq_nsmul R]
   simp [LaurentSeries.hasseDeriv_comp, ← Nat.cast_smul_eq_nsmul R]
 
-/-- Differentiating the `k`-th Hasse derivative gives `k + 1` times the `(k + 1)`-st Hasse
+/-- Differentiating the {lean}`k`-th Hasse derivative gives $`k + 1` times the $`(k + 1)`-st Hasse
 derivative. -/
 theorem derivative_hasseDeriv (k : ℕ) (A : VertexOperator R V) :
     derivative (hasseDeriv k A) = (k + 1) • hasseDeriv (k + 1) A := by
   rw [← hasseDeriv_one, hasseDeriv_comp, Nat.add_comm 1 k, Nat.choose_one_right]
 
-/-- The `k`-th Hasse derivative of `∂_z A` is `k + 1` times the `(k + 1)`-st Hasse derivative. -/
+/-- The {lean}`k`-th Hasse derivative of $`\partial_z A` is $`k + 1` times the $`(k + 1)`-st Hasse
+derivative. -/
 theorem hasseDeriv_derivative (k : ℕ) (A : VertexOperator R V) :
     hasseDeriv k (derivative A) = (k + 1) • hasseDeriv (k + 1) A := by
   rw [← hasseDeriv_one, hasseDeriv_comp, Nat.choose_symm_add, Nat.choose_one_right]
 
-/-- The `k`-th iterated derivative equals `k!` times the `k`-th Hasse derivative. -/
+/-- The {lean}`k`-th iterated derivative equals $`k!` times the {lean}`k`-th Hasse derivative. -/
 theorem iterate_derivative_eq_factorial_smul_hasseDeriv (k : ℕ) (A : VertexOperator R V) :
     (derivative (R := R) (V := V))^[k] A = k.factorial • hasseDeriv k A := by
   induction k with
@@ -177,8 +181,8 @@ namespace IsLocalOfOrder
 
 variable {A B : VertexOperator R V} {N : ℕ}
 
-/-- Taking the `k`-th Hasse derivative of the first field increases a locality bound by `k`, over
-any commutative ring. -/
+/-- Taking the {lean}`k`-th Hasse derivative of the first field increases a locality bound by
+{lean}`k`, over any commutative ring. -/
 theorem hasseDeriv_left (h : A.IsLocalOfOrder B N) (k : ℕ) :
     (hasseDeriv k A).IsLocalOfOrder B (N + k) := by
   rw [isLocalOfOrder_iff_mulSub_pow_eq_zero]
@@ -208,13 +212,14 @@ theorem hasseDeriv_left (h : A.IsLocalOfOrder B N) (k : ℕ) :
   exact sum_eq_zero fun j hj ↦ FormalDistribution.mulSub_pow_deltaTerm_eq_zero
     (Nat.add_lt_add_right (mem_range.mp hj) k) _
 
-/-- Taking the `k`-th Hasse derivative of the second field increases a locality bound by `k`, over
-any commutative ring. -/
+/-- Taking the {lean}`k`-th Hasse derivative of the second field increases a locality bound by
+{lean}`k`, over any commutative ring. -/
 theorem hasseDeriv_right (h : A.IsLocalOfOrder B N) (k : ℕ) :
     A.IsLocalOfOrder (hasseDeriv k B) (N + k) :=
   (h.symm.hasseDeriv_left k).symm
 
-/-- Hasse derivatives of orders `k` and `l` of local fields are local of order `N + k + l`. -/
+/-- Hasse derivatives of orders {lean}`k` and {lean}`l` of local fields are local of order
+$`N + k + l`. -/
 theorem hasseDeriv (h : A.IsLocalOfOrder B N) (k l : ℕ) :
     (hasseDeriv k A).IsLocalOfOrder (hasseDeriv l B) (N + k + l) :=
   ((h.hasseDeriv_left k).symm.hasseDeriv_left l).symm
@@ -254,8 +259,8 @@ theorem ncoeff_apply_vacuum_neg_of_state_derivative
   exact factorial_smul_ncoeff_apply_vacuum_of_state_derivative F vac T hc hd a k
 
 /-- With injective positive-integer actions, creation, vanishing of all nonnegative vacuum
-modes and state differentiation give `T ((F a)[[n]] vac) = (F (T a))[[n]] vac`
-for every `n : ℤ`. -/
+modes and state differentiation give $`T(F(a)_{(n)}(\mathrm{vac})) = F(T(a))_{(n)}(\mathrm{vac})`
+for every $`n : \mathbb{Z}`. -/
 theorem apply_ncoeff_apply_vacuum_of_state_derivative [HasUniqueDiv V]
     (F : V → VertexOperator R V) (vac : V) (T : Module.End R V)
     (hc : ∀ a : V, ((F a)[[-1]]) vac = a)

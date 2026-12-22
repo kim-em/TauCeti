@@ -8,25 +8,33 @@ module
 public import TauCeti.Algebra.QuadraticAlgebra.PeriodMatrix
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 import Mathlib.Algebra.Group.Subgroup.Ker
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The group of quadratic multiplication matrices
 
-For `ω² = a + bω`, multiplication by `t + sω` on row coordinates in `(ω, 1)` is the matrix
-`!![t + b*s, a*s; s, t]`. Its determinant is the norm, so the matrices of this shape in `GL₂(R)`
-form a group canonically isomorphic to `(QuadraticAlgebra R a b)ˣ`. The bottom row supplies the
-inverse of this isomorphism. No field or reducedness hypothesis is needed: residue algebras at
-ramified primes are included.
+For $`\omega^2 = a + b\omega`, multiplication by $`t + s\omega` on row coordinates in $`(\omega, 1)`
+is the matrix $`\begin{pmatrix} t + bs & as \\ s & t \end{pmatrix}`. Its determinant is the norm, so
+the matrices of this shape in $`\operatorname{GL}_2(R)` form a group canonically isomorphic to
+$`(\operatorname{QuadraticAlgebra}(R, a, b))^\times`. The bottom row supplies the inverse of this
+isomorphism. No field or reducedness hypothesis is needed: residue algebras at ramified primes are
+included.
 
-For the monic polynomial `X² + BX + C`, take `a = -C` and `b = -B`. Over `R = ZMod N`, this is
-the finite matrix group used to act on quadratic division points. The coefficient-change law
-for `periodUnitMatrix` identifies reduction of actual integral units inside this group; it does
-not replace their image by the scalar signs. Over `(a, b) = (0, 0)`, `unipotentPeriodMatrixHom`
-embeds `Multiplicative R` as the lower-triangular unipotent matrices `!![1, 0; s, 1]`.
+For the monic polynomial $`X^2 + BX + C`, take $`a = -C` and $`b = -B`. Over
+{forward_lean}`R = ZMod N`, this is the finite matrix group used to act on quadratic division
+points. The coefficient-change law for
+{forward (full := QuadraticAlgebra.periodUnitMatrix)}`periodUnitMatrix` identifies reduction of
+actual integral units inside this group; it does not replace their image by the scalar signs. Over
+$`(a, b) = (0, 0)`,
+{forward (full := QuadraticAlgebra.unipotentPeriodMatrixHom)}`unipotentPeriodMatrixHom` embeds
+{forward_lean}`Multiplicative R` as the lower-triangular unipotent matrices
+{forward_lean}`!![1, 0; s, 1]`.
 
 ## References
 
-* D. H. Shin, *Generation of class fields by Siegel-Ramachandra invariants*, §2.
+* D. H. Shin, _Generation of class fields by Siegel-Ramachandra invariants_, §2.
 -/
 
 public section
@@ -82,7 +90,8 @@ instance : Neg (periodMatrixGroup a b) where
     rcases g.property with ⟨u, hu⟩
     exact ⟨-u, by rw [periodUnitMatrix_neg, hu]⟩⟩
 
-/-- Coercing `-g` from `periodMatrixGroup a b` to `GL (Fin 2) R` negates in `GL (Fin 2) R`. -/
+/-- Coercing $`-g` from {lean}`periodMatrixGroup a b` to {lean}`GL (Fin 2) R` negates in
+{lean}`GL (Fin 2) R`. -/
 @[simp]
 theorem coe_neg_periodMatrixGroup (g : periodMatrixGroup a b) :
     ((-g : periodMatrixGroup a b) : GL (Fin 2) R) = -(g : GL (Fin 2) R) :=
@@ -120,7 +129,7 @@ theorem coe_periodUnitMatrixEquiv (u : (QuadraticAlgebra R a b)ˣ) :
     (periodUnitMatrixEquiv u : GL (Fin 2) R) = periodUnitMatrix u :=
   (by rfl)
 
-/-- `periodUnitMatrixEquiv` commutes with negation. -/
+/-- {name}`periodUnitMatrixEquiv` commutes with negation. -/
 @[simp]
 theorem periodUnitMatrixEquiv_neg (u : (QuadraticAlgebra R a b)ˣ) :
     periodUnitMatrixEquiv (-u) = -periodUnitMatrixEquiv u := by
@@ -164,8 +173,9 @@ theorem card_periodMatrixGroup_eq_card_norm_units :
   exact isUnit_iff_norm_isUnit.trans (by simp [norm_def, equivProd, sq, mul_assoc])
 
 variable (R) in
-/-- Over `(a, b) = (0, 0)` (where `ω² = 0`), the unipotent unit `1 + sω` has multiplication
-matrix `!![1, 0; s, 1]`, giving `Multiplicative R →* periodMatrixGroup (0 : R) (0 : R)`. -/
+/-- Over $`(a, b) = (0, 0)` (where $`\omega^2 = 0`), the unipotent unit $`1 + s\omega` has
+multiplication matrix {forward_lean}`!![1, 0; s, 1]`, giving
+{lean}`Multiplicative R →* periodMatrixGroup (0 : R) (0 : R)`. -/
 def unipotentPeriodMatrixHom : Multiplicative R →* periodMatrixGroup (0 : R) (0 : R) where
   toFun s := periodUnitMatrixEquiv
     { val := ⟨1, s.toAdd⟩
@@ -176,7 +186,7 @@ def unipotentPeriodMatrixHom : Multiplicative R →* periodMatrixGroup (0 : R) (
   map_mul' s t := by
     rw [← map_mul periodUnitMatrixEquiv]; congr 1; apply Units.ext; ext <;> simp [add_comm]
 
-/-- Underlying `2 × 2` matrix of `unipotentPeriodMatrixHom R s`. -/
+/-- Underlying $`2 \times 2` matrix of {lean}`unipotentPeriodMatrixHom R s`. -/
 @[simp]
 theorem coe_unipotentPeriodMatrixHom (s : Multiplicative R) :
     (((unipotentPeriodMatrixHom R s :
@@ -184,7 +194,8 @@ theorem coe_unipotentPeriodMatrixHom (s : Multiplicative R) :
       !![1, 0; s.toAdd, 1] := by
   simp [unipotentPeriodMatrixHom, periodMulMatrix_eq]
 
-/-- `periodUnitMatrixEquiv.symm` sends `unipotentPeriodMatrixHom R s` to the unit `1 + sω`. -/
+/-- the inverse of {name}`periodUnitMatrixEquiv` sends {lean}`unipotentPeriodMatrixHom R s` to the
+unit $`1 + s\omega`. -/
 theorem val_periodUnitMatrixEquiv_symm_unipotentPeriodMatrixHom (s : Multiplicative R) :
     ((periodUnitMatrixEquiv.symm (unipotentPeriodMatrixHom R s) :
       (QuadraticAlgebra R 0 0)ˣ) : QuadraticAlgebra R 0 0) = ⟨1, s.toAdd⟩ := by

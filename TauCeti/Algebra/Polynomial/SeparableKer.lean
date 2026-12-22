@@ -40,7 +40,7 @@ The underlying principal ideal squarefree-generator and radicality lemmas live i
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0,
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0,
 Copyright 2026 Anthropic, PBC), file src/Lib/PadicHodge/Crystalline/Regularity.lean
 (the source's lemma that a period map vanishes given its roots).
 -/
