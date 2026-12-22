@@ -61,6 +61,7 @@ theorem smul (hN : IsStringFamily M F E F' E' N k J) :
   flip_lower hj _ hx := Submodule.map_mem_smul_of_forall_mem E' (fun _ => hN.flip_lower hj) hx
   lower_zero hx := hN.lower_zero (Submodule.smul_le_right hx)
 
+omit [IsLocalRing A] [Algebra A K] [IsScalarTower A K V] in
 theorem raise_lower (hN : IsStringFamily M F E F' E' N k J) {j : ℕ} (hj : j ≤ J) {x : V}
     (hx : x ∈ N j) : F (E x) ∈ N j := by
   rcases j with _ | j
@@ -72,7 +73,7 @@ end IsStringFamily
 omit [IsLocalRing A] in
 /-- `1 - F E` maps the lattice of a primitive vector into the line of `κ_n`. -/
 theorem IsStringOperators.sub_mem_span_adString (hFE : M.IsStringOperators F E)
-    (hp : IsGenericQuantumParameter p) {m : ℕ} {c : V} (hc : M.IsPrimitive m c) {n : ℕ} {x : V}
+    {m : ℕ} {c : V} (hc : M.IsPrimitive m c) {n : ℕ} {x : V}
     (hx : x ∈ stringLattice A M m c n) : x - F (E x) ∈ Submodule.span A {M.adString c n} := by
   have key : stringLattice A M m c n ≤ (Submodule.span A {M.adString c n}).comap
       ((1 - F * E : Module.End K V).restrictScalars A) := by
@@ -81,7 +82,7 @@ theorem IsStringOperators.sub_mem_span_adString (hFE : M.IsStringOperators F E)
     change M.stringVec c n s - F (E (M.stringVec c n s)) ∈ Submodule.span A {M.adString c n}
     rcases lt_trichotomy s n with h | rfl | h
     · obtain ⟨n, rfl⟩ : ∃ n', n = n' + 1 := ⟨n - 1, by omega⟩
-      rw [hFE.lower_stringVec hc hp, hFE.raise_stringVec hc hp (by omega), sub_self]
+      rw [hFE.lower_stringVec hc, hFE.raise_stringVec hc (by omega), sub_self]
       exact zero_mem _
     · rw [stringVec_of_le le_rfl, Nat.sub_self, dividedLeft_zero,
         hFE.lower_eq_zero _ (removeLeft_adString hc.removeLeft_eq_zero s), map_zero, sub_zero]
@@ -106,19 +107,19 @@ variable (h0 : p ≠ 0) (hpA : p ∈ maximalImage (K := K) A)
   {m : ℕ} {c : V} (hc : M.IsPrimitive m c) (hm : M.adString c (m + 1) = 0)
 include h0 hpA hFE hFE' hc hm
 
-theorem IsStringOperators.sub_mem_smul_span_adString {n : ℕ} {x : V} (hnm : n ≤ m)
+omit h0 hpA hFE' hm in
+theorem IsStringOperators.sub_mem_smul_span_adString {n : ℕ} {x : V}
     (hx : x - M.adString c n ∈ maximalIdeal A • stringLattice A M m c n) :
     ∃ u : Aˣ, x - F (E x) = u • M.adString c n := by
-  have hp := isGenericQuantumParameter_of_mem h0 hpA
   refine exists_unit_smul_eq ?_
   have h := Submodule.map_mem_smul_of_forall_mem (1 - F * E : Module.End K V)
-    (fun y hy => hFE.sub_mem_span_adString hp hc hy) hx
+    (fun y hy => hFE.sub_mem_span_adString hc hy) hx
   simpa [hFE.lower_eq_zero _ (removeLeft_adString hc.removeLeft_eq_zero n), sub_right_comm] using h
 
 /-- `(1 - F E) F' κ_s` is a unit multiple of `κ_(s+1)`. -/
 theorem exists_unit_raise_adString {s : ℕ} (hs : s + 1 ≤ m) : ∃ u : Aˣ,
     F' (M.adString c s) - F (E (F' (M.adString c s))) = u • M.adString c (s + 1) := by
-  refine hFE.sub_mem_smul_span_adString h0 hpA hFE' hc hm hs ?_
+  refine hFE.sub_mem_smul_span_adString hc ?_
   have h := hFE'.flip_raise_stringVec_sub_mem h0 hpA hc hm (n := s) (s := s) le_rfl (by omega)
   rw [ite_eq_left (by omega), stringVec_of_le le_rfl, stringVec_of_le le_rfl] at h
   simpa using h
@@ -126,7 +127,7 @@ theorem exists_unit_raise_adString {s : ℕ} (hs : s + 1 ≤ m) : ∃ u : Aˣ,
 /-- `(1 - F E) E' κ_(s+1)` is a unit multiple of `κ_s`. -/
 theorem exists_unit_lower_adString {s : ℕ} (hs : s + 1 ≤ m) : ∃ u : Aˣ,
     E' (M.adString c (s + 1)) - F (E (E' (M.adString c (s + 1)))) = u • M.adString c s := by
-  refine hFE.sub_mem_smul_span_adString h0 hpA hFE' hc hm (by omega) ?_
+  refine hFE.sub_mem_smul_span_adString hc ?_
   have h := hFE'.flip_lower_stringVec_sub_mem h0 hpA hc hm (n := s) (s := s + 1) le_rfl hs
   rw [ite_eq_left (by omega), ite_eq_right s.succ_ne_zero, Nat.add_sub_cancel,
     stringVec_of_le le_rfl, stringVec_of_le le_rfl] at h
@@ -165,7 +166,6 @@ theorem adString_mem (hN : IsStringFamily M F E F' E' N k J) {m i s : ℕ} {c : 
 theorem stringLattice_le (hN : IsStringFamily M F E F' E' N k J) {m i n : ℕ} {c : V}
     (hc : M.IsPrimitive m c) (hcN : c ∈ N i) (hi : i + n ≤ J) :
     stringLattice A M m c n ≤ N (i + n) := by
-  have hp := isGenericQuantumParameter_of_mem h0 hpA
   refine Submodule.span_le.2 ?_
   rintro _ ⟨s, hs, rfl⟩
   have hs' : s ≤ m := by simpa [Nat.lt_succ_iff] using hs
@@ -178,7 +178,7 @@ theorem stringLattice_le (hN : IsStringFamily M F E F' E' N k J) {m i n : ℕ} {
       exact hN.adString_mem h0 hpA hnil hFE hFE' hc hcN hs' (by omega)
     | succ a ih =>
       have h1 := hN.raise (by omega) (ih (by omega))
-      rw [hFE.raise_stringVec hc hp (by omega)] at h1
+      rw [hFE.raise_stringVec hc (by omega)] at h1
       rwa [show a + s + 1 = a + 1 + s by omega, show i + (a + s) + 1 = i + (a + 1 + s) by omega]
         at h1
   · rw [stringVec_of_lt h]; exact zero_mem _
@@ -274,6 +274,7 @@ theorem mem_of_sum_adString_mem (hN : IsStringFamily M F E F' E' N k J) {j : ℕ
     · rw [Nat.succ_sub_succ]
       exact hsucc s (by omega)
 
+omit [IsScalarTower A K V] hFE hFE' in
 /-- A vector of `N j` in the kernel of `L` is a sum of vectors `κ_s` of primitive vectors in the
 lattices. -/
 theorem exists_eq_sum_adString (hN : IsStringFamily M F E F' E' N k J) {j : ℕ} (hj : j ≤ J)
@@ -287,11 +288,10 @@ theorem exists_eq_sum_adString (hN : IsStringFamily M F E F' E' N k J) {j : ℕ}
 /-- **The lattices are spanned by the strings of their primitive vectors.** -/
 theorem le_span_stringSet (hN : IsStringFamily M F E F' E' N k J) {j : ℕ} (hj : j ≤ J) :
     N j ≤ Submodule.span A (stringSet M N j) := by
-  have hp := isGenericQuantumParameter_of_mem h0 hpA
   induction j with
   | zero =>
     intro x hx
-    obtain ⟨c, hc, hc0, h⟩ := hN.exists_eq_sum_adString h0 hpA hnil hFE hFE' hj hx (by
+    obtain ⟨c, hc, hc0, h⟩ := hN.exists_eq_sum_adString h0 hpA hnil hj hx (by
       have := hFE.removeLeft_sub x
       rwa [hN.lower_zero hx, map_zero, sub_zero] at this)
     rw [zero_add, range_one, sum_singleton, adString_zero] at h
@@ -310,12 +310,12 @@ theorem le_span_stringSet (hN : IsStringFamily M F E F' E' N k J) {j : ℕ} (hj 
         refine Submodule.span_le.2 ?_
         rintro _ ⟨n, s, m, c, hn, hcN, hc, hsm, hsn, rfl⟩
         refine Submodule.subset_span ⟨n + 1, s, m, c, by omega, ?_, hc, hsm, by omega,
-          hFE.raise_stringVec hc hp hsn⟩
+          hFE.raise_stringVec hc hsn⟩
         rwa [Nat.succ_sub_succ]
       exact h2 (ih (by omega) (hN.lower hj hx))
     have hy := sub_mem hx (hN.raise_lower hj hx)
     obtain ⟨c, hc, hc0, h⟩ :=
-      hN.exists_eq_sum_adString h0 hpA hnil hFE hFE' hj hy (hFE.removeLeft_sub x)
+      hN.exists_eq_sum_adString h0 hpA hnil hj hy (hFE.removeLeft_sub x)
     have h3 : x - F (E x) ∈ Submodule.span A (stringSet M N (j + 1)) := by
       rw [h] at hy ⊢
       refine sum_mem fun s hs => ?_
@@ -338,7 +338,7 @@ theorem map_mem_of_forall_stringLattice (hN : IsStringFamily M F E F' E' N k J) 
       G x ∈ stringLattice A M m c n) {x : V} (hx : x ∈ N j) : G x ∈ N j := by
   have h : Submodule.span A (stringSet M N j) ≤ (N j).comap (G.restrictScalars A) := by
     refine Submodule.span_le.2 ?_
-    rintro _ ⟨n, s, m, c, hn, hcN, hc, hsm, hsn, rfl⟩
+    rintro _ ⟨n, s, m, c, hn, hcN, hc, hsm, -, rfl⟩
     have h1 := hN.stringLattice_le h0 hpA hnil hFE hFE' hc hcN (n := n) (by omega)
     rw [Nat.sub_add_cancel hn] at h1
     exact h1 (hG m n c _ hc (stringVec_mem_stringLattice hsm))
@@ -347,13 +347,12 @@ theorem map_mem_of_forall_stringLattice (hN : IsStringFamily M F E F' E' N k J) 
 /-- `E F = 1` on the lattices, also in the top degree. -/
 theorem lower_raise (hN : IsStringFamily M F E F' E' N k J) {j : ℕ} (hj : j ≤ J) {x : V}
     (hx : x ∈ N j) : E (F x) = x := by
-  have hp := isGenericQuantumParameter_of_mem h0 hpA
   have h : Submodule.span A (stringSet M N j) ≤
       (LinearMap.eqLocus (E * F) 1).restrictScalars A := by
     refine Submodule.span_le.2 ?_
     rintro _ ⟨n, s, m, c, -, -, hc, -, hsn, rfl⟩
     change E (F (M.stringVec c n s)) = M.stringVec c n s
-    rw [hFE.raise_stringVec hc hp hsn, hFE.lower_stringVec hc hp]
+    rw [hFE.raise_stringVec hc hsn, hFE.lower_stringVec hc]
   exact h (hN.le_span_stringSet h0 hpA hnil hFE hFE' hj hx)
 
 /-- `E F'` preserves the lattices, also in the top degree. -/
@@ -362,10 +361,10 @@ theorem lower_flip_raise_mem (hN : IsStringFamily M F E F' E' N k J) {j : ℕ} (
   have hp := isGenericQuantumParameter_of_mem h0 hpA
   refine hN.map_mem_of_forall_stringLattice h0 hpA hnil hFE hFE' hj (E * F') ?_ hx
   intro m n c x hc hx
-  refine hFE.lower_mem_stringLattice hc hp ?_
+  refine hFE.lower_mem_stringLattice hc ?_
   have hm := hnil.adString_eq_zero hp hc
   rw [← stringLattice_flip h0 hpA hc hm] at hx ⊢
-  exact hFE'.raise_mem_stringLattice hc.flip hp hx
+  exact hFE'.raise_mem_stringLattice hc.flip hx
 
 /-- `E' F` preserves the lattices, also in the top degree. -/
 theorem flip_lower_raise_mem (hN : IsStringFamily M F E F' E' N k J) {j : ℕ} (hj : j ≤ J) {x : V}
@@ -374,10 +373,10 @@ theorem flip_lower_raise_mem (hN : IsStringFamily M F E F' E' N k J) {j : ℕ} (
   refine hN.map_mem_of_forall_stringLattice h0 hpA hnil hFE hFE' hj (E' * F) ?_ hx
   intro m n c x hc hx
   have hm := hnil.adString_eq_zero hp hc
-  have h1 := hFE.raise_mem_stringLattice hc hp hx
+  have h1 := hFE.raise_mem_stringLattice hc hx
   change E' (F x) ∈ _
   rw [← stringLattice_flip h0 hpA hc hm] at h1 ⊢
-  exact hFE'.lower_mem_stringLattice hc.flip hp h1
+  exact hFE'.lower_mem_stringLattice hc.flip h1
 
 /-- **Vectors killed by both lowering operators modulo the maximal ideal** are congruent to
 primitive vectors in the lattice. -/
@@ -386,10 +385,9 @@ theorem exists_isPrimitive_sub_mem (hN : IsStringFamily M F E F' E' N k J) {j : 
     (hE' : E' x ∈ maximalIdeal A • N j) :
     ∃ (m : ℕ) (c : V), M.IsPrimitive m c ∧ c ∈ N (j + 1) ∧
       x - c ∈ maximalIdeal A • N (j + 1) := by
-  have hp := isGenericQuantumParameter_of_mem h0 hpA
   have hmN := hN.smul
   have hFEx := hmN.raise hj hE
-  obtain ⟨c, hc, hc0, h⟩ := hN.exists_eq_sum_adString h0 hpA hnil hFE hFE' hj
+  obtain ⟨c, hc, hc0, h⟩ := hN.exists_eq_sum_adString h0 hpA hnil hj
     (sub_mem hx (hN.raise_lower hj hx)) (hFE.removeLeft_sub x)
   have hyN := sub_mem hx (hN.raise_lower hj hx)
   rw [h] at hyN

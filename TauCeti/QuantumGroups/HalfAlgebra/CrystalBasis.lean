@@ -11,25 +11,35 @@ public import TauCeti.QuantumGroups.HalfAlgebra.BosonSystem
 /-!
 # The crystal basis of the half algebra
 
-Let `f` be Lusztig's half algebra of a Cartan datum at `q`, and let `A ⊆ K` be a local ring whose
-maximal ideal contains every `qᵢ⁻¹`, where `qᵢ = q^(dᵢ)`. The `A`-span `L(∞)` of all vectors
-`F_(i₁) ⋯ F_(iₙ) 1`, for Kashiwara's raising operators `Fᵢ`, and the set `B(∞)` of the classes of
-these vectors modulo the maximal ideal form a crystal basis of `f`. For the form with
+Let `f` be Lusztig's half algebra of a Cartan datum at `q ≠ 0`, and let `A` be a local ring with
+fraction field `K` whose maximal ideal contains every `qᵢ⁻¹`, where `qᵢ = q^(dᵢ)`. The `A`-span
+`L(∞)` of all vectors `F_(i₁) ⋯ F_(iₙ) 1`, for Kashiwara's operators `Fᵢ`, and the set `B(∞)` of the
+classes of these vectors modulo the maximal ideal form a crystal basis of `f`. For the form with
 `(θᵢ, θⱼ) = δᵢⱼ`, the lattice is integral and the classes are orthonormal modulo the maximal ideal.
 
 In Kashiwara's conventions the parameter is `q⁻¹`, so that `A` is the ring of rational functions
-regular at zero. No assumption is made on the Cartan datum, on the characteristic, or on the residue
-field of `A`, and `A` need not be a discrete valuation ring.
+regular at zero. The Cartan datum, the characteristic and the residue field of `A` are arbitrary,
+and `A` need not be a discrete valuation ring. The statements take the hypothesis `hgen` that every
+`qᵢ` is generic, which the operators need. For `q ≠ 0` it follows from the condition on `A`, by
+`TauCeti.BosonBimodule.isGenericQuantumParameter_of_mem`.
 
 ## Main definitions
 
+* `TauCeti.halfCrystalWord`: the vector `F_(i₁) ⋯ F_(iₙ) 1`.
+* `TauCeti.halfCrystalLattice`: the lattice `L(∞)`, the `A`-span of all these vectors.
 * `TauCeti.halfCrystalBasis`: a `K`-basis of `f` consisting of one vector `F_(i₁) ⋯ F_(iₙ) 1` for
   every element of `B(∞)`.
 
 ## Main results
 
 * `TauCeti.isCrystalBasis_halfCrystalBasis`: `(L(∞), B(∞))` is a crystal basis.
-* `TauCeti.halfPairing_classes_sub_mem`: the classes are orthonormal modulo the maximal ideal.
+* `TauCeti.image_mkQ_range_halfCrystalBasis`: `B(∞)` is the set of classes of the vectors
+  `F_(i₁) ⋯ F_(iₙ) 1`.
+* `TauCeti.exists_halfKashiwaraF_halfCrystalBasis_sub_mem`: the operators `Fᵢ` map `B(∞)` to itself.
+* `TauCeti.halfPairing_mem_range`: the form is integral on `L(∞)`.
+* `TauCeti.halfPairing_halfCrystalBasis_self_sub_one_mem` and
+  `TauCeti.halfPairing_halfCrystalBasis_mem`: the elements of `B(∞)` are orthonormal
+  modulo the maximal ideal.
 
 ## References
 
@@ -59,7 +69,7 @@ variable (hgen : ∀ i, IsGenericQuantumParameter (q ^ D.symmetrizer i))
 local notation "𝒮" => halfBosonSystem (D := D) (q := q) hgen
 
 /-- Left multiplication by `θᵢ` maps the component of multidegree `γ` into its image under
-Kashiwara's raising operator. -/
+Kashiwara's operator `Fᵢ`. -/
 private theorem halfGenerator_mul_mem_map (i : ι) {γ : ι →₀ ℕ} {x : H} (hx : x ∈ 𝒜 γ) :
     θ i * x ∈ (𝒜 γ).map (halfKashiwaraF (hgen i)) := by
   refine map_mem_of_forall_homogeneous_string (hgen i) (G := LinearMap.mulLeft K (θ i))
@@ -108,10 +118,39 @@ theorem isContravariant_halfPairing (i : ι) :
 private theorem halfPairing_one_one : halfPairing χ hχ (1 : H) 1 = 1 := by
   rw [halfPairing_one_left, map_one]
 
+private theorem halfPairing_orthogonal ⦃β γ : ι →₀ ℕ⦄ (h : β ≠ γ) :
+    ∀ x ∈ (𝒮).piece β, ∀ y ∈ (𝒮).piece γ, halfPairing χ hχ x y = 0 :=
+  fun _ hx _ hy => halfPairing_eq_zero_of_mem_halfGradedPiece_of_ne χ hχ h hx hy
+
+/-- The vector `F_(i₁) ⋯ F_(iₙ) 1` of the half algebra, for Kashiwara's operators
+`Fᵢ`. -/
+@[expose] def halfCrystalWord (l : List ι) : H :=
+  l.foldr (fun i => halfKashiwaraF (hgen i)) 1
+
+@[simp]
+theorem halfCrystalWord_nil : halfCrystalWord hgen [] = 1 := (rfl)
+
+@[simp]
+theorem halfCrystalWord_cons (i : ι) (l : List ι) :
+    halfCrystalWord hgen (i :: l) = halfKashiwaraF (hgen i) (halfCrystalWord hgen l) := (rfl)
+
+private theorem exists_isWord_halfCrystalWord (l : List ι) :
+    ∃ β, (𝒮).IsWord β (halfCrystalWord hgen l) :=
+  BosonSystem.exists_isWord_iff.2 ⟨l, rfl⟩
+
 section Lattice
 
-variable (A : Type*) [CommRing A] [IsLocalRing A] [Algebra A K]
-  (hA : ∀ i, (q ^ D.symmetrizer i)⁻¹ ∈ maximalImage (K := K) A)
+variable (A : Type*) [CommRing A] [Algebra A K]
+
+/-- **Kashiwara's lattice `L(∞)`**: the `A`-span of all vectors `F_(i₁) ⋯ F_(iₙ) 1`. -/
+@[expose] def halfCrystalLattice : Submodule A H :=
+  Submodule.span A (Set.range (halfCrystalWord hgen))
+
+variable [IsLocalRing A] (hA : ∀ i, (q ^ D.symmetrizer i)⁻¹ ∈ maximalImage (K := K) A)
+
+omit [IsLocalRing A] in
+private theorem iSup_lattice_eq : ⨆ β, (𝒮).lattice A β = halfCrystalLattice hgen A :=
+  BosonSystem.iSup_lattice
 
 /-- A `K`-basis of the half algebra that has one vector `F_(i₁) ⋯ F_(iₙ) 1` for every element of
 `B(∞)`. -/
@@ -121,38 +160,98 @@ def halfCrystalBasis :
     (isContravariant_halfPairing (D := D) (q := q)) (halfPairing_one_one (D := D) (q := q))
     (halfGradedPiece_le_span_isWord hgen) (DirectSum.Decomposition.isInternal 𝒜)
 
-/-- **The crystal basis `(L(∞), B(∞))` of the half algebra**, for every Cartan datum: the members of
-`halfCrystalBasis` and their `A`-span form a crystal basis for Kashiwara's operators. -/
-theorem isCrystalBasis_halfCrystalBasis [FaithfulSMul A K] :
+/-- Every member of `halfCrystalBasis` is a vector `F_(i₁) ⋯ F_(iₙ) 1`. -/
+theorem exists_halfCrystalWord_eq (b : Σ β, (𝒮).ClassIndex A β) :
+    ∃ l, halfCrystalWord hgen l = halfCrystalBasis hgen A hA b :=
+  BosonSystem.exists_isWord_iff.1 ⟨b.1, BosonSystem.isWord_basis (S := 𝒮) _ _ _ _ _ _ b⟩
+
+/-- The member of `halfCrystalBasis` of degree `β` is homogeneous of degree `β`. -/
+theorem halfCrystalBasis_mem_halfGradedPiece (b : Σ β, (𝒮).ClassIndex A β) :
+    halfCrystalBasis hgen A hA b ∈ 𝒜 b.1 :=
+  (BosonSystem.isWord_basis (S := 𝒮) _ _ _ _ _ _ b).mem_piece
+
+/-- `halfCrystalBasis` spans `L(∞)`. -/
+theorem span_range_halfCrystalBasis :
+    Submodule.span A (Set.range (halfCrystalBasis hgen A hA)) = halfCrystalLattice hgen A :=
+  (BosonSystem.span_range_basis (S := 𝒮) _ _ _ _ _ _).trans (iSup_lattice_eq hgen A)
+
+/-- **The crystal basis `(L(∞), B(∞))` of the half algebra**, for every Cartan datum: the lattice
+`halfCrystalLattice` and the members of `halfCrystalBasis` form a crystal basis for Kashiwara's
+operators. -/
+theorem isCrystalBasis_halfCrystalBasis [IsFractionRing A K] :
     IsCrystalBasis (fun i => halfKashiwaraF (hgen i)) (fun i => halfKashiwaraE (hgen i)) 𝒜 ⊥
-      (Submodule.span A (Set.range (halfCrystalBasis hgen A hA)))
-      (Set.range (halfCrystalBasis hgen A hA)) :=
-  BosonSystem.isCrystalBasis (S := 𝒮) (fun i => inv_ne_zero (hgen i).ne_zero) hA
+      (halfCrystalLattice hgen A) (Set.range (halfCrystalBasis hgen A hA)) := by
+  rw [← span_range_halfCrystalBasis hgen A hA]
+  exact BosonSystem.isCrystalBasis (S := 𝒮) (fun i => inv_ne_zero (hgen i).ne_zero) hA
     (isContravariant_halfPairing (D := D) (q := q)) (halfPairing_one_one (D := D) (q := q))
     (halfGradedPiece_le_span_isWord hgen) (DirectSum.Decomposition.isInternal 𝒜)
+
+/-- Every vector `F_(i₁) ⋯ F_(iₙ) 1` is congruent to exactly one member of `halfCrystalBasis`. -/
+theorem existsUnique_halfCrystalWord_sub_mem (l : List ι) :
+    ∃! b, halfCrystalWord hgen l - halfCrystalBasis hgen A hA b ∈
+      maximalIdeal A • halfCrystalLattice hgen A := by
+  obtain ⟨β, h⟩ := exists_isWord_halfCrystalWord hgen l
+  rw [← span_range_halfCrystalBasis hgen A hA]
+  exact BosonSystem.existsUnique_sub_basis_mem (S := 𝒮) _ _ _ _ _ _ h.mem_classes
+
+/-- **`B(∞)` is the set of classes of all vectors `F_(i₁) ⋯ F_(iₙ) 1`** modulo the maximal ideal. -/
+theorem image_mkQ_range_halfCrystalBasis :
+    (maximalIdeal A • halfCrystalLattice hgen A).mkQ '' Set.range (halfCrystalBasis hgen A hA) =
+      (maximalIdeal A • halfCrystalLattice hgen A).mkQ '' Set.range (halfCrystalWord hgen) := by
+  refine Set.Subset.antisymm (Set.image_mono ?_) ?_
+  · rintro _ ⟨b, rfl⟩
+    exact exists_halfCrystalWord_eq hgen A hA b
+  · rintro _ ⟨_, ⟨l, rfl⟩, rfl⟩
+    obtain ⟨b, hb, -⟩ := existsUnique_halfCrystalWord_sub_mem hgen A hA l
+    exact ⟨_, ⟨b, rfl⟩, ((Submodule.Quotient.eq _).2 hb).symm⟩
+
+/-- **The operators `Fᵢ` map `B(∞)` to itself**; in particular they send no element to zero. -/
+theorem exists_halfKashiwaraF_halfCrystalBasis_sub_mem (i : ι) (b : Σ β, (𝒮).ClassIndex A β) :
+    ∃ b', b'.1 = b.1 + single i 1 ∧
+      halfKashiwaraF (hgen i) (halfCrystalBasis hgen A hA b) - halfCrystalBasis hgen A hA b' ∈
+        maximalIdeal A • halfCrystalLattice hgen A := by
+  obtain ⟨c, hc⟩ := BosonSystem.exists_raise_basis_sub_mem (S := 𝒮)
+    (fun i => inv_ne_zero (hgen i).ne_zero) hA
+    (isContravariant_halfPairing (D := D) (q := q)) (halfPairing_one_one (D := D) (q := q))
+    (halfGradedPiece_le_span_isWord hgen) (DirectSum.Decomposition.isInternal 𝒜) i b
+  refine ⟨⟨_, c⟩, rfl, ?_⟩
+  rw [← span_range_halfCrystalBasis hgen A hA]
+  exact BosonSystem.smul_lattice_le (S := 𝒮) _ _ _ _ _ _ _ hc
+
+/-- The members of `halfCrystalBasis` have norm one modulo the maximal ideal. -/
+theorem halfPairing_halfCrystalBasis_self_sub_one_mem (b : Σ β, (𝒮).ClassIndex A β) :
+    halfPairing χ hχ (halfCrystalBasis hgen A hA b) (halfCrystalBasis hgen A hA b) - 1 ∈
+      maximalImage (K := K) A :=
+  BosonSystem.apply_basis_self_sub_one_mem (S := 𝒮) _ _ _ _ _ _ b
+
+/-- Different members of `halfCrystalBasis` are orthogonal modulo the maximal ideal. -/
+theorem halfPairing_halfCrystalBasis_mem {b b' : Σ β, (𝒮).ClassIndex A β} (h : b ≠ b') :
+    halfPairing χ hχ (halfCrystalBasis hgen A hA b) (halfCrystalBasis hgen A hA b') ∈
+      maximalImage (K := K) A :=
+  BosonSystem.apply_basis_mem_of_ne (S := 𝒮) _ _ _ _ _ _ (halfPairing_orthogonal hgen) h
 
 variable {A}
 
 include hA in
 /-- **The form is integral on `L(∞)`.** -/
-theorem halfPairing_mem_range {β : ι →₀ ℕ} {x y : H} (hx : x ∈ (𝒮).lattice A β)
-    (hy : y ∈ (𝒮).lattice A β) :
-    halfPairing χ hχ x y ∈ LinearMap.range (Algebra.linearMap A K) :=
-  BosonSystem.apply_mem_range (S := 𝒮)
-    (fun i => inv_ne_zero (hgen i).ne_zero) hA
-    (isContravariant_halfPairing (D := D) (q := q)) (halfPairing_one_one (D := D) (q := q)) hx hy
+theorem halfPairing_mem_range {x y : H} (hx : x ∈ halfCrystalLattice hgen A)
+    (hy : y ∈ halfCrystalLattice hgen A) :
+    halfPairing χ hχ x y ∈ LinearMap.range (Algebra.linearMap A K) := by
+  rw [← iSup_lattice_eq] at hx hy
+  exact BosonSystem.apply_mem_range_of_mem_iSup (S := 𝒮)
+    (fun i => inv_ne_zero (hgen i).ne_zero) hA (isContravariant_halfPairing (D := D) (q := q))
+    (halfPairing_orthogonal hgen) (halfPairing_one_one (D := D) (q := q)) hx hy
 
 include hA in
-/-- **The elements of `B(∞)` are orthonormal** modulo the maximal ideal. -/
-theorem halfPairing_classes_sub_mem {β : ι →₀ ℕ} {x y : H}
-    (hx : x ∈ (𝒮).classes A β) (hy : y ∈ (𝒮).classes A β) :
-    (x - y ∈ maximalIdeal A • (𝒮).lattice A β →
-      halfPairing χ hχ x y - 1 ∈ maximalImage (K := K) A) ∧
-    (x - y ∉ maximalIdeal A • (𝒮).lattice A β →
-      halfPairing χ hχ x y ∈ maximalImage (K := K) A) :=
-  BosonSystem.apply_classes_sub_mem (S := 𝒮)
-    (fun i => inv_ne_zero (hgen i).ne_zero) hA
-    (isContravariant_halfPairing (D := D) (q := q)) (halfPairing_one_one (D := D) (q := q)) hx hy
+/-- The form maps `L(∞) × 𝔪 L(∞)` into the maximal ideal, so that it induces a form on
+`L(∞) / 𝔪 L(∞)`. -/
+theorem halfPairing_mem_maximalImage {x y : H} (hx : x ∈ halfCrystalLattice hgen A)
+    (hy : y ∈ maximalIdeal A • halfCrystalLattice hgen A) :
+    halfPairing χ hχ x y ∈ maximalImage (K := K) A := by
+  rw [← iSup_lattice_eq] at hx hy
+  exact BosonSystem.apply_mem_maximalImage_of_mem_iSup (S := 𝒮)
+    (fun i => inv_ne_zero (hgen i).ne_zero) hA (isContravariant_halfPairing (D := D) (q := q))
+    (halfPairing_orthogonal hgen) (halfPairing_one_one (D := D) (q := q)) hx hy
 
 end Lattice
 

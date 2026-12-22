@@ -17,7 +17,8 @@ import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 
 Let `S` be a two-sided boson system over a field `K` whose homogeneous parts are spanned by words in
 the raising operators and form a direct sum decomposition, with a contravariant form `φ` such that
-`φ u u = 1`. Let `A ⊆ K` be a local ring whose maximal ideal contains the parameters. Choose one
+`φ u u = 1`. Let `A` be a local ring with fraction field `K` whose maximal ideal contains the
+parameters, and let the parameters be nonzero. Choose one
 word in every class of `TauCeti.BosonSystem.classes`. This file proves that the chosen words are a
 `K`-basis, and that with their `A`-span they form a crystal basis.
 
@@ -63,11 +64,11 @@ def ClassIndex (β : I →₀ ℕ) : Type _ := Quotient (S.wordSetoid A β)
 variable {S A}
 
 /-- The chosen word of a class. -/
-def ClassIndex.rep {β : I →₀ ℕ} (b : S.ClassIndex A β) : V := (Quotient.out b).1
+def ClassIndex.rep {β : I →₀ ℕ} (b : S.ClassIndex A β) : V := (Quotient.out b).val
 
 omit [Algebra A K] [IsScalarTower A K V] in
 theorem ClassIndex.isWord {β : I →₀ ℕ} (b : S.ClassIndex A β) : S.IsWord β b.rep :=
-  (Quotient.out b).2
+  (Quotient.out b).property
 
 instance (β : I →₀ ℕ) : Finite (S.ClassIndex A β) :=
   have : Finite {x // S.IsWord β x} := finite_isWord β
@@ -85,12 +86,14 @@ theorem exists_sub_rep_mem {β : I →₀ ℕ} {x : V} (hx : x ∈ S.classes A �
     ∃ b : S.ClassIndex A β, x - b.rep ∈ maximalIdeal A • S.lattice A β := by
   obtain ⟨w, hw, h⟩ := hx
   have h1 : ((⟨w, hw⟩ : {x // S.IsWord β x}) : V) -
-      (Quotient.out (Quotient.mk (S.wordSetoid A β) ⟨w, hw⟩)).1 ∈ maximalIdeal A • S.lattice A β :=
+      (Quotient.out (Quotient.mk (S.wordSetoid A β) ⟨w, hw⟩)).val ∈
+        maximalIdeal A • S.lattice A β :=
     Quotient.exact (s := S.wordSetoid A β) (Quotient.out_eq _).symm
   have h2 := add_mem h h1
   rw [sub_add_sub_cancel] at h2
   exact ⟨Quotient.mk (S.wordSetoid A β) ⟨w, hw⟩, h2⟩
 
+omit [Algebra A K] [IsScalarTower A K V] in
 /-- The chosen words of degree `β` generate the lattice. -/
 theorem span_range_rep (β : I →₀ ℕ) :
     Submodule.span A (Set.range (ClassIndex.rep (S := S) (A := A) (β := β))) =
@@ -189,7 +192,8 @@ def pieceBasis (β : I →₀ ℕ) : Module.Basis (S.ClassIndex A β) K (S.piece
 variable [DecidableEq I] (hint : DirectSum.IsInternal S.piece)
 
 variable (A) in
-/-- **The chosen words form a `K`-basis** of the space of a two-sided boson system. -/
+/-- **The chosen words form a `K`-basis** of the space of a two-sided boson system, under the
+hypotheses in the module docstring. -/
 def basis : Module.Basis (Σ β, S.ClassIndex A β) K V :=
   hint.collectedBasis fun β => pieceBasis h0 hpA hφ hu hspan β
 
@@ -216,39 +220,89 @@ theorem lower_eq_zero_of_apply_eq_zero {i : I} {β : I →₀ ℕ} (hβ : β i =
     (hx : x ∈ S.piece β) : S.E i x = 0 :=
   (S.ops i).lower_eq_zero x (by simpa [hβ] using S.removeLeft_pow (i := i) hx)
 
-/-- **The crystal basis of a two-sided boson system.** The words chosen from the classes, with their
-`A`-span, form a crystal basis for the raising and lowering operators on the left. -/
-theorem isCrystalBasis [FaithfulSMul A K] :
+/-- Every member of the basis is a word. -/
+theorem isWord_basis (n : Σ β, S.ClassIndex A β) :
+    S.IsWord n.1 (basis A h0 hpA hφ hu hspan hint n) := by
+  rw [basis_apply]; exact n.2.isWord
+
+theorem smul_lattice_le (β : I →₀ ℕ) : maximalIdeal A • S.lattice A β ≤
+    maximalIdeal A • Submodule.span A (Set.range (basis A h0 hpA hφ hu hspan hint)) :=
+  smul_mono_right _ (by rw [span_range_basis]; exact le_iSup _ β)
+
+/-- **Every class contains exactly one member of the basis**. -/
+theorem existsUnique_sub_basis_mem {β : I →₀ ℕ} {x : V}
+    (hx : x ∈ S.classes A β) : ∃! n, x - basis A h0 hpA hφ hu hspan hint n ∈
+      maximalIdeal A • Submodule.span A (Set.range (basis A h0 hpA hφ hu hspan hint)) := by
+  obtain ⟨c, hc⟩ := exists_sub_rep_mem hx
+  have h : x - basis A h0 hpA hφ hu hspan hint ⟨β, c⟩ ∈
+      maximalIdeal A • Submodule.span A (Set.range (basis A h0 hpA hφ hu hspan hint)) :=
+    smul_lattice_le h0 hpA hφ hu hspan hint β (by rwa [basis_apply h0 hpA hφ hu hspan hint ⟨β, c⟩])
+  exact ⟨_, h, fun n hn => eq_of_sub_mem_smul_span_range_basis _
+    (by simpa [-basis_apply] using sub_mem h hn)⟩
+
+/-- **The raising operators send members to members**, never to zero. -/
+theorem exists_raise_basis_sub_mem (i : I) (n : Σ β, S.ClassIndex A β) :
+    ∃ c : S.ClassIndex A (n.1 + single i 1), S.F i (basis A h0 hpA hφ hu hspan hint n) -
+      basis A h0 hpA hφ hu hspan hint ⟨_, c⟩ ∈ maximalIdeal A • S.lattice A (n.1 + single i 1) := by
+  obtain ⟨c, hc⟩ := exists_sub_rep_mem
+    (raise_mem_classes i ((isWord_basis h0 hpA hφ hu hspan hint n).mem_classes (A := A)))
+  exact ⟨c, by rwa [basis_apply _ _ _ _ _ _ ⟨_, c⟩]⟩
+
+/-- The lowering operators send a member to zero or to a member. -/
+theorem lower_basis_mem_or_exists_sub_mem (i : I) (n : Σ β, S.ClassIndex A β) :
+    S.E i (basis A h0 hpA hφ hu hspan hint n) ∈
+        maximalIdeal A • Submodule.span A (Set.range (basis A h0 hpA hφ hu hspan hint)) ∨
+      ∃ m : Σ β, S.ClassIndex A β, S.E i (basis A h0 hpA hφ hu hspan hint n) -
+        basis A h0 hpA hφ hu hspan hint m ∈ maximalIdeal A • S.lattice A m.1 ∧
+          n.1 = m.1 + single i 1 := by
+  have hn := isWord_basis h0 hpA hφ hu hspan hint n
+  rcases Nat.eq_zero_or_pos (n.1 i) with h | h
+  · rw [lower_eq_zero_of_apply_eq_zero h hn.mem_piece]
+    exact Or.inl (zero_mem _)
+  · have h1 : n.1 = n.1 - single i 1 + single i 1 :=
+      (tsub_add_cancel_of_le (single_le_iff.2 h)).symm
+    rcases (isLoopStep h0 hpA n.1).lower_classes h1 hn.mem_classes with h2 | ⟨h2, -⟩
+    · exact Or.inl (smul_lattice_le h0 hpA hφ hu hspan hint _ h2)
+    · obtain ⟨c, hc⟩ := exists_sub_rep_mem h2
+      exact Or.inr ⟨⟨_, c⟩, by rwa [basis_apply _ _ _ _ _ _ ⟨_, c⟩], h1⟩
+
+/-- The members of the basis have norm one modulo the maximal ideal. -/
+theorem apply_basis_self_sub_one_mem (n : Σ β, S.ClassIndex A β) :
+    φ (basis A h0 hpA hφ hu hspan hint n) (basis A h0 hpA hφ hu hspan hint n) - 1 ∈
+      maximalImage (K := K) A := by
+  have hn := (isWord_basis h0 hpA hφ hu hspan hint n).mem_classes (A := A)
+  exact (apply_classes_sub_mem h0 hpA hφ hu hn hn).1 (by simp)
+
+/-- Two different members of the basis are orthogonal modulo the maximal ideal. -/
+theorem apply_basis_mem_of_ne
+    (horth : ∀ ⦃β γ⦄, β ≠ γ → ∀ x ∈ S.piece β, ∀ y ∈ S.piece γ, φ x y = 0)
+    {n m : Σ β, S.ClassIndex A β} (h : n ≠ m) :
+    φ (basis A h0 hpA hφ hu hspan hint n) (basis A h0 hpA hφ hu hspan hint m) ∈
+      maximalImage (K := K) A := by
+  obtain ⟨β, b⟩ := n
+  obtain ⟨γ, c⟩ := m
+  rw [basis_apply, basis_apply]
+  by_cases hβ : β = γ
+  · subst hβ
+    exact (apply_classes_sub_mem h0 hpA hφ hu b.isWord.mem_classes c.isWord.mem_classes).2
+      fun hbc => h (by rw [ClassIndex.eq_of_sub_mem hbc])
+  · rw [horth hβ _ b.isWord.mem_piece _ c.isWord.mem_piece]
+    exact zero_mem _
+
+/-- **The crystal basis of a two-sided boson system**, under the hypotheses in the module docstring.
+The words chosen from the classes, with their `A`-span, form a crystal basis for the raising and
+lowering operators on the left. -/
+theorem isCrystalBasis [IsFractionRing A K] :
     IsCrystalBasis S.F S.E S.piece ⊥
       (Submodule.span A (Set.range (basis A h0 hpA hφ hu hspan hint)))
       (Set.range (basis A h0 hpA hφ hu hspan hint)) := by
   have hu0 : S.u ≠ 0 := by rintro h; simp [h] at hu
-  set b := basis A h0 hpA hφ hu hspan hint with hb
-  have hb' (n) : b n = n.2.rep := basis_apply ..
-  have hle (β : I →₀ ℕ) : maximalIdeal A • S.lattice A β ≤
-      maximalIdeal A • Submodule.span A (Set.range b) :=
-    smul_mono_right _ (by rw [hb, span_range_basis]; exact le_iSup _ β)
-  have hclass (n : Σ β, S.ClassIndex A β) : b n ∈ S.classes A n.1 := by
-    rw [hb']; exact n.2.isWord.mem_classes
-  -- The raising operator sends a member to a member.
-  have hF (i : I) (n : Σ β, S.ClassIndex A β) : ∃ c : S.ClassIndex A (n.1 + single i 1),
-      S.F i (b n) - b ⟨_, c⟩ ∈ maximalIdeal A • S.lattice A (n.1 + single i 1) := by
-    obtain ⟨c, hc⟩ := exists_sub_rep_mem (raise_mem_classes i (hclass n))
-    exact ⟨c, by rwa [hb' ⟨_, c⟩]⟩
-  -- The lowering operator sends a member to zero or to a member.
-  have hE (i : I) (n : Σ β, S.ClassIndex A β) :
-      S.E i (b n) ∈ maximalIdeal A • Submodule.span A (Set.range b) ∨
-        ∃ m : Σ β, S.ClassIndex A β, S.E i (b n) - b m ∈ maximalIdeal A • S.lattice A m.1 ∧
-          n.1 = m.1 + single i 1 := by
-    rcases Nat.eq_zero_or_pos (n.1 i) with h | h
-    · rw [lower_eq_zero_of_apply_eq_zero h (hb' n ▸ n.2.isWord.mem_piece)]
-      exact Or.inl (zero_mem _)
-    · have h1 : n.1 = n.1 - single i 1 + single i 1 :=
-        (tsub_add_cancel_of_le (single_le_iff.2 h)).symm
-      rcases (isLoopStep h0 hpA n.1).lower_classes h1 (hclass n) with h2 | ⟨h2, -⟩
-      · exact Or.inl (hle _ h2)
-      · obtain ⟨c, hc⟩ := exists_sub_rep_mem h2
-        exact Or.inr ⟨⟨_, c⟩, by rwa [hb' ⟨_, c⟩], h1⟩
+  have hle := smul_lattice_le h0 hpA hφ hu hspan hint
+  have hword := isWord_basis h0 hpA hφ hu hspan hint
+  have hF := exists_raise_basis_sub_mem h0 hpA hφ hu hspan hint
+  have hE := lower_basis_mem_or_exists_sub_mem h0 hpA hφ hu hspan hint
+  set b := basis A h0 hpA hφ hu hspan hint
+  have hclass (n : Σ β, S.ClassIndex A β) : b n ∈ S.classes A n.1 := (hword n).mem_classes
   have hiff (i : I) (x y : Σ β, S.ClassIndex A β) :
       S.F i (b x) - b y ∈ maximalIdeal A • Submodule.span A (Set.range b) ↔
         S.E i (b y) - b x ∈ maximalIdeal A • Submodule.span A (Set.range b) := by
@@ -256,21 +310,22 @@ theorem isCrystalBasis [FaithfulSMul A K] :
     · intro h
       obtain ⟨c, hc⟩ := hF i x
       obtain rfl : (⟨_, c⟩ : Σ β, S.ClassIndex A β) = y :=
-        eq_of_sub_mem_smul_span_range_basis b (by simpa using sub_mem h (hle _ hc))
+        eq_of_sub_mem_smul_span_range_basis b (by simpa [-basis_apply] using sub_mem h (hle _ hc))
       exact hle _ ((lower_sub_mem_iff_raise_sub_mem h0 hpA hu0 (hclass x) (hclass ⟨_, c⟩)).2 hc)
     · intro h
       rcases hE i y with h1 | ⟨m, hm, hy⟩
-      · exact absurd (by simpa using sub_mem h1 h) (notMem_smul_span_range_basis b x)
+      · exact absurd (by simpa [-basis_apply] using sub_mem h1 h) (notMem_smul_span_range_basis b x)
       · obtain rfl : m = x :=
-          eq_of_sub_mem_smul_span_range_basis b (by simpa using sub_mem h (hle _ hm))
+          eq_of_sub_mem_smul_span_range_basis b (by simpa [-basis_apply] using sub_mem h (hle _ hm))
         have h2 := hclass y
         rw [hy] at h2
         exact hle _ ((lower_sub_mem_iff_raise_sub_mem h0 hpA hu0 (hclass m) h2).1 hm)
-  refine IsCrystalBasis.of_basis b (fun n => ⟨n.1, hb' n ▸ n.2.isWord.mem_piece⟩)
+  refine IsCrystalBasis.of_basis b (fun n => ⟨n.1, (hword n).mem_piece⟩)
     (fun i n => ?_) (fun i n => ?_) (fun i n n' s hs => ?_)
   · obtain ⟨c, hc⟩ := hF i n
-    exact Or.inr ⟨_, 1, one_mem _, by simpa using hle _ hc⟩
-  · exact (hE i n).imp_right fun ⟨m, hm, _⟩ => ⟨m, 1, one_mem _, by simpa using hle _ hm⟩
+    exact Or.inr ⟨_, 1, one_mem _, by simpa [-basis_apply] using hle _ hc⟩
+  · exact (hE i n).imp_right fun ⟨m, hm, _⟩ =>
+      ⟨m, 1, one_mem _, by simpa [-basis_apply] using hle _ hm⟩
   · obtain rfl := Subgroup.mem_bot.1 hs
     simpa using hiff i n n'
 

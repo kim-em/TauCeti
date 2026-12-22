@@ -14,7 +14,13 @@ public import Mathlib.Data.Finsupp.Weight
 A `TauCeti.BosonSystem` consists of a graded vector space `V` with a `TauCeti.BosonBimodule` for
 every index `i`, raising and lowering operators `Fᵢ`, `Eᵢ` for the strings of the left action,
 `Fᵢ'`, `Eᵢ'` for those of the right action, and a vector `u` of degree zero. For `i ≠ j` it is
-assumed that `Fᵢ` commutes with `Fⱼ'`, `Eᵢ` with `Fⱼ'`, and `Eᵢ'` with `Fⱼ`.
+assumed that `Fᵢ` commutes with `Fⱼ'`, `Eᵢ` with `Fⱼ'`, and `Eᵢ'` with `Fⱼ`. It is also assumed that
+the scaling operators act on the part of degree `β` through an additive weight, that the adjoint
+actions of both sides are locally nilpotent, and that the `(βᵢ + 1)`-st powers of the two removal
+operators at `i` are zero on the part of degree `β`.
+
+Raising and lowering refer to the degree. For the half algebra as the negative part of a quantum
+group, `Fᵢ` raises the degree and lowers the weight: it is Kashiwara's lowering operator.
 
 For a local ring `A` with an algebra map to the field, the `A`-span of the words `F_(i₁) ⋯ F_(iₙ)
 u` of content `β` is `TauCeti.BosonSystem.lattice`, and the vectors congruent to such a word modulo
@@ -38,8 +44,10 @@ open Finset IsLocalRing Finsupp
 
 /-- A graded vector space with a two-sided boson action for every index `i`, together with raising
 and lowering operators for the strings of the two sides, such that `Fᵢ` and `Eᵢ` commute with
-`Fⱼ'`, and `Eᵢ'` with `Fⱼ`, for `i ≠ j`, and a vector `u` of degree zero. The intended
-example is Lusztig's half algebra with `u = 1`. -/
+`Fⱼ'`, and `Eᵢ'` with `Fⱼ`, for `i ≠ j`, and a vector `u` of degree zero. The adjoint actions are
+locally nilpotent, the scaling operators act through a weight, and the removal operators at `i` are
+nilpotent of order `βᵢ + 1` on degree `β`. The intended example is Lusztig's half algebra with
+`u = 1`. -/
 structure BosonSystem (I K V : Type*) [Field K] [AddCommGroup V] [Module K V] where
   /-- The parameter of the index `i`. -/
   param : I → K
@@ -171,30 +179,38 @@ omit [IsLocalRing A] [Algebra A K] [IsScalarTower A K V] in
 
 variable {S A}
 
+omit [IsLocalRing A] [Algebra A K] [IsScalarTower A K V] in
 theorem lattice_fg (β : I →₀ ℕ) : (S.lattice A β).FG := Submodule.fg_span (finite_isWord β)
 
+omit [IsLocalRing A] [Algebra A K] [IsScalarTower A K V] in
 theorem IsWord.mem_lattice {β : I →₀ ℕ} {x : V} (h : S.IsWord β x) : x ∈ S.lattice A β :=
   Submodule.subset_span h
 
+omit [Algebra A K] [IsScalarTower A K V] in
 theorem IsWord.mem_classes {β : I →₀ ℕ} {x : V} (h : S.IsWord β x) : x ∈ S.classes A β :=
   ⟨x, h, by simp⟩
 
+omit [Algebra A K] [IsScalarTower A K V] in
 theorem mem_lattice_of_mem_classes {β : I →₀ ℕ} {x : V} (h : x ∈ S.classes A β) :
     x ∈ S.lattice A β := by
   obtain ⟨w, hw, h⟩ := h
   simpa using add_mem (Submodule.smul_le_right h) hw.mem_lattice
 
+omit [Algebra A K] [IsScalarTower A K V] in
 theorem mem_classes_of_sub_mem {β : I →₀ ℕ} {x y : V} (h : x ∈ S.classes A β)
     (hxy : y - x ∈ maximalIdeal A • S.lattice A β) : y ∈ S.classes A β := by
   obtain ⟨w, hw, h⟩ := h
   exact ⟨w, hw, by simpa using add_mem hxy h⟩
 
+omit [IsLocalRing A] in
 theorem lattice_le_piece (β : I →₀ ℕ) : S.lattice A β ≤ (S.piece β).restrictScalars A :=
   Submodule.span_le.2 fun _ h => h.mem_piece
 
+omit [IsLocalRing A] in
 theorem mem_piece_of_mem_lattice {β : I →₀ ℕ} {x : V} (h : x ∈ S.lattice A β) : x ∈ S.piece β :=
   lattice_le_piece (A := A) β h
 
+omit [IsLocalRing A] in
 theorem raise_mem_lattice {β : I →₀ ℕ} {x : V} (i : I) (h : x ∈ S.lattice A β) :
     S.F i x ∈ S.lattice A (β + single i 1) := by
   have : S.lattice A β ≤ (S.lattice A (β + single i 1)).comap ((S.F i).restrictScalars A) :=
@@ -211,6 +227,7 @@ theorem raise_mem_classes {β : I →₀ ℕ} {x : V} (i : I) (h : x ∈ S.class
   obtain ⟨w, hw, h⟩ := h
   exact ⟨_, hw.cons i, by rw [← map_sub]; exact raise_mem_smul_lattice i h⟩
 
+omit [Algebra A K] [IsScalarTower A K V] in
 /-- A vector in a class of positive degree is congruent to the image of a word under a raising
 operator. -/
 theorem exists_raise_of_mem_classes {β : I →₀ ℕ} {x : V} (hβ : β ≠ 0) (h : x ∈ S.classes A β) :
@@ -219,6 +236,32 @@ theorem exists_raise_of_mem_classes {β : I →₀ ℕ} {x : V} (hβ : β ≠ 0)
   rcases hw.cases_eq with ⟨h0, -⟩ | ⟨i, γ, y, h1, hy, rfl⟩
   · exact absurd h0 hβ
   · exact ⟨i, γ, y, h1, hy, h⟩
+
+/-- The words are the vectors `F_(i₁) ⋯ F_(iₙ) u`. -/
+theorem exists_isWord_iff {x : V} :
+    (∃ β, S.IsWord β x) ↔ ∃ l : List I, l.foldr (fun i => S.F i) S.u = x := by
+  constructor
+  · rintro ⟨β, h⟩
+    induction h with
+    | nil => exact ⟨[], rfl⟩
+    | cons i _ ih =>
+      obtain ⟨l, rfl⟩ := ih
+      exact ⟨i :: l, rfl⟩
+  · rintro ⟨l, rfl⟩
+    induction l with
+    | nil => exact ⟨0, .nil⟩
+    | cons i l ih =>
+      obtain ⟨β, h⟩ := ih
+      exact ⟨_, h.cons i⟩
+
+omit [IsLocalRing A] [Algebra A K] [IsScalarTower A K V] in
+/-- The sum of the lattices of all degrees is spanned by all words. -/
+theorem iSup_lattice : ⨆ β, S.lattice A β =
+    Submodule.span A (Set.range fun l : List I => l.foldr (fun i => S.F i) S.u) := by
+  simp only [lattice, ← Submodule.span_iUnion]
+  congr 1
+  ext x
+  simpa using exists_isWord_iff
 
 end BosonSystem
 

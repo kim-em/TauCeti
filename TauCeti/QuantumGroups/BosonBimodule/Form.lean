@@ -56,7 +56,6 @@ theorem IsContravariant.apply_dividedLeft (h : M.IsContravariant φ)
     (hy : M.removeLeft y = 0) (a b : ℕ) :
     φ (M.dividedLeft a x) (M.dividedLeft b y) = if a = b then stringNorm p a * φ x y else 0 := by
   have h0 := hp.ne_zero
-  have h1 := hp.sub_inv_ne_zero
   induction a generalizing b with
   | zero =>
     rcases b with _ | b
@@ -203,7 +202,7 @@ theorem maximalImage_le_range :
   obtain ⟨a, -, rfl⟩ := mem_maximalImage.1 hx
   exact ⟨a, rfl⟩
 
-omit h0 hpA hφ in
+omit [IsLocalRing A] [Algebra A K] [IsScalarTower A K V] h0 hpA hφ in
 theorem lattice_zero : S.lattice A 0 = Submodule.span A {S.u} :=
   le_antisymm (Submodule.span_mono fun _ hx => IsWord.eq_u hx)
     (Submodule.span_le.2 (by rintro _ rfl; exact IsWord.nil.mem_lattice))
@@ -216,7 +215,7 @@ theorem apply_mem_range (hu : φ S.u S.u = 1) {β : I →₀ ℕ} {x y : V} (hx 
   | _ n ih =>
     have hint : ∀ δ < β, ∀ x ∈ S.lattice A δ, ∀ y ∈ S.lattice A δ,
         φ x y ∈ LinearMap.range (Algebra.linearMap A K) := fun δ hδ x hx y hy =>
-      ih δ.degree (hn ▸ degree_lt_degree hδ) hx hy rfl
+      ih δ.degree (hn ▸ Finsupp.degree_strictMono hδ) hx hy rfl
     have key : S.lattice A β ≤ (LinearMap.range (Algebra.linearMap A K)).comap
         ((φ.flip y).restrictScalars A) := by
       refine Submodule.span_le.2 fun w hw => ?_
@@ -256,6 +255,23 @@ theorem apply_mem_maximalImage_left (hu : φ S.u S.u = 1) {β : I →₀ ℕ} {x
       rw [map_mul, Algebra.smul_def, Algebra.linearMap_apply]⟩
   · rw [map_add, LinearMap.add_apply]; exact add_mem hx hz
 
+/-- **The classes are orthonormal** modulo the maximal ideal, in degree zero. -/
+theorem apply_classes_zero_sub_mem (hu : φ S.u S.u = 1) {x y : V}
+    (hx : x ∈ S.classes A 0) (hy : y ∈ S.classes A 0) :
+    (x - y ∈ maximalIdeal A • S.lattice A 0 → φ x y - 1 ∈ maximalImage (K := K) A) ∧
+      (x - y ∉ maximalIdeal A • S.lattice A 0 → φ x y ∈ maximalImage (K := K) A) := by
+  have hcu : ∀ {z}, z ∈ S.classes A 0 → z - S.u ∈ maximalIdeal A • S.lattice A 0 := by
+    rintro z ⟨w, hw, h⟩
+    rwa [hw.eq_u] at h
+  refine ⟨fun _ => ?_, fun h => absurd ?_ h⟩
+  · have h1 := apply_mem_maximalImage h0 hpA hφ hu (mem_lattice_of_mem_classes hx) (hcu hy)
+    have h2 := apply_mem_maximalImage_left h0 hpA hφ hu (hcu hx)
+      (IsWord.nil.mem_lattice (S := S) (A := A))
+    rw [map_sub, LinearMap.sub_apply, hu] at h2
+    rw [map_sub] at h1
+    simpa using add_mem h1 h2
+  · simpa using sub_mem (hcu hx) (hcu hy)
+
 /-- **The classes are orthonormal** modulo the maximal ideal. -/
 theorem apply_classes_sub_mem (hu : φ S.u S.u = 1) {β : I →₀ ℕ} {x y : V}
     (hx : x ∈ S.classes A β) (hy : y ∈ S.classes A β) :
@@ -266,17 +282,7 @@ theorem apply_classes_sub_mem (hu : φ S.u S.u = 1) {β : I →₀ ℕ} {x y : V
   induction n generalizing β x y with
   | zero =>
     obtain rfl := (Finsupp.degree_eq_zero_iff β).1 hn
-    have hcu : ∀ {z}, z ∈ S.classes A 0 → z - S.u ∈ maximalIdeal A • S.lattice A 0 := by
-      rintro z ⟨w, hw, h⟩
-      rwa [hw.eq_u] at h
-    refine ⟨fun _ => ?_, fun h => absurd ?_ h⟩
-    · have h1 := apply_mem_maximalImage h0 hpA hφ hu (mem_lattice_of_mem_classes hx) (hcu hy)
-      have h2 := apply_mem_maximalImage_left h0 hpA hφ hu (hcu hx)
-        (IsWord.nil.mem_lattice (S := S) (A := A))
-      rw [map_sub, LinearMap.sub_apply, hu] at h2
-      rw [map_sub] at h1
-      simpa using add_mem h1 h2
-    · simpa using sub_mem (hcu hx) (hcu hy)
+    exact apply_classes_zero_sub_mem h0 hpA hφ hu hx hy
   | succ n ih =>
     have hβ0 : β ≠ 0 := by rintro rfl; simp at hn
     obtain ⟨j, γ, v, hβ, hv, hcong⟩ := exists_raise_of_mem_classes hβ0 hx
@@ -317,6 +323,42 @@ theorem apply_classes_sub_mem (hu : φ S.u S.u = 1) {β : I →₀ ℕ} {x y : V
         rw [← hβ, map_sub] at h2
         have := add_mem (add_mem hcong h2) hFE
         convert this using 1; abel
+
+section Orthogonal
+
+variable (horth : ∀ ⦃β γ⦄, β ≠ γ → ∀ x ∈ S.piece β, ∀ y ∈ S.piece γ, φ x y = 0)
+include horth
+
+/-- The form is integral on the sum of the lattices of all degrees. -/
+theorem apply_mem_range_of_mem_iSup (hu : φ S.u S.u = 1) {x y : V}
+    (hx : x ∈ ⨆ β, S.lattice A β) (hy : y ∈ ⨆ β, S.lattice A β) :
+    φ x y ∈ LinearMap.range (Algebra.linearMap A K) := by
+  induction hx using Submodule.iSup_induction' with
+  | zero => simp
+  | add x x' _ _ h h' => rw [map_add, LinearMap.add_apply]; exact add_mem h h'
+  | mem β x hx =>
+    induction hy using Submodule.iSup_induction' with
+    | zero => simp
+    | add y y' _ _ h h' => rw [map_add]; exact add_mem h h'
+    | mem γ y hy =>
+      by_cases h : β = γ
+      · subst h
+        exact apply_mem_range h0 hpA hφ hu hx hy
+      · rw [horth h x (mem_piece_of_mem_lattice hx) y (mem_piece_of_mem_lattice hy)]
+        exact zero_mem _
+
+/-- The form of a vector of the sum of the lattices with a multiple of the maximal ideal lies in the
+image of the maximal ideal. -/
+theorem apply_mem_maximalImage_of_mem_iSup (hu : φ S.u S.u = 1) {x y : V}
+    (hx : x ∈ ⨆ β, S.lattice A β) (hy : y ∈ maximalIdeal A • ⨆ β, S.lattice A β) :
+    φ x y ∈ maximalImage (K := K) A := by
+  refine Submodule.smul_induction_on hy (fun a ha y hy => ?_) (fun y z hy hz => ?_)
+  · obtain ⟨b, hb⟩ := apply_mem_range_of_mem_iSup h0 hpA hφ horth hu hx hy
+    rw [LinearMap.map_smul_of_tower, ← hb]
+    exact mem_maximalImage.2 ⟨a * b, Ideal.mul_mem_right _ _ ha, by simp [Algebra.smul_def]⟩
+  · rw [map_add]; exact add_mem hy hz
+
+end Orthogonal
 
 end BosonSystem
 

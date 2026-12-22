@@ -27,6 +27,22 @@ public section
 
 noncomputable section
 
+namespace Submodule
+
+/-- A map that is linear over an algebra `K` of `A` and carries `L` into `L'` carries `I • L` into
+`I • L'`. -/
+theorem map_mem_smul_of_forall_mem {A K M N : Type*} [CommRing A] [CommRing K] [Algebra A K]
+    [AddCommGroup M] [Module K M] [Module A M] [IsScalarTower A K M]
+    [AddCommGroup N] [Module K N] [Module A N] [IsScalarTower A K N]
+    {I : Ideal A} {L : Submodule A M} {L' : Submodule A N} (G : M →ₗ[K] N)
+    (h : ∀ x ∈ L, G x ∈ L') {x : M} (hx : x ∈ I • L) : G x ∈ I • L' := by
+  have h1 : (I • L).map (G.restrictScalars A) ≤ I • L' := by
+    rw [Submodule.map_smul'']
+    exact smul_mono_right _ (Submodule.map_le_iff_le_comap.2 h)
+  exact h1 ⟨x, hx, rfl⟩
+
+end Submodule
+
 namespace TauCeti
 
 namespace BosonBimodule
@@ -51,6 +67,7 @@ variable (M : BosonBimodule p V)
 
 variable {A M} {m : ℕ} {c : V}
 
+omit [Algebra A K] [IsScalarTower A K V] in
 omit [IsLocalRing A] in
 theorem stringVec_mem_stringLattice {n s : ℕ} (hs : s ≤ m) :
     M.stringVec c n s ∈ stringLattice A M m c n :=
@@ -110,14 +127,14 @@ variable {F E F' E' : Module.End K V}
 
 omit h0 hpA hm in
 theorem IsStringOperators.raise_stringVec (hFE : M.IsStringOperators F E)
-    (hp : IsGenericQuantumParameter p) {n s : ℕ} (h : s ≤ n) :
+    {n s : ℕ} (h : s ≤ n) :
     F (M.stringVec c n s) = M.stringVec c (n + 1) s := by
   rw [stringVec_of_le h, stringVec_of_le (h.trans n.le_succ), Nat.succ_sub h]
   exact hFE.raise _ _ (removeLeft_adString hc.removeLeft_eq_zero s)
 
 omit h0 hpA hm in
 theorem IsStringOperators.lower_stringVec (hFE : M.IsStringOperators F E)
-    (hp : IsGenericQuantumParameter p) (n s : ℕ) :
+    (n s : ℕ) :
     E (M.stringVec c (n + 1) s) = M.stringVec c n s := by
   rcases lt_trichotomy s (n + 1) with h | rfl | h
   · have h' : s ≤ n := by omega
@@ -127,37 +144,30 @@ theorem IsStringOperators.lower_stringVec (hFE : M.IsStringOperators F E)
     exact hFE.lower_eq_zero _ (removeLeft_adString hc.removeLeft_eq_zero _)
   · rw [stringVec_of_lt h, stringVec_of_lt (by omega), map_zero]
 
+omit [IsLocalRing A] in
 omit h0 hpA hm in
 theorem IsStringOperators.raise_mem_stringLattice (hFE : M.IsStringOperators F E)
-    (hp : IsGenericQuantumParameter p) {n : ℕ} {x : V} (hx : x ∈ stringLattice A M m c n) :
+    {n : ℕ} {x : V} (hx : x ∈ stringLattice A M m c n) :
     F x ∈ stringLattice A M m c (n + 1) := by
   refine (Submodule.span_le (p := (stringLattice A M m c (n + 1)).comap
     (F.restrictScalars A))).2 ?_ hx
   rintro _ ⟨s, hs, rfl⟩
   change F _ ∈ stringLattice A M m c (n + 1)
   rcases le_or_gt s n with h | h
-  · rw [hFE.raise_stringVec hc hp h]
+  · rw [hFE.raise_stringVec hc h]
     exact Submodule.subset_span ⟨s, hs, rfl⟩
   · rw [stringVec_of_lt h, map_zero]; exact zero_mem _
 
+omit [IsLocalRing A] in
 omit h0 hpA hm in
 theorem IsStringOperators.lower_mem_stringLattice (hFE : M.IsStringOperators F E)
-    (hp : IsGenericQuantumParameter p) {n : ℕ} {x : V} (hx : x ∈ stringLattice A M m c (n + 1)) :
+    {n : ℕ} {x : V} (hx : x ∈ stringLattice A M m c (n + 1)) :
     E x ∈ stringLattice A M m c n := by
   refine (Submodule.span_le (p := (stringLattice A M m c n).comap (E.restrictScalars A))).2 ?_ hx
   rintro _ ⟨s, hs, rfl⟩
   change E _ ∈ stringLattice A M m c n
-  rw [hFE.lower_stringVec hc hp]
+  rw [hFE.lower_stringVec hc]
   exact Submodule.subset_span ⟨s, hs, rfl⟩
-
-omit [IsLocalRing A] h0 hpA hc hm in
-/-- An `A`-linear map carrying `L` into `L'` carries `I • L` into `I • L'`. -/
-theorem _root_.Submodule.map_mem_smul_of_forall_mem {I : Ideal A} {L L' : Submodule A V}
-    (G : Module.End K V) (h : ∀ x ∈ L, G x ∈ L') {x : V} (hx : x ∈ I • L) : G x ∈ I • L' := by
-  have h1 : (I • L).map (G.restrictScalars A) ≤ I • L' := by
-    rw [Submodule.map_smul'']
-    exact smul_mono_right _ (Submodule.map_le_iff_le_comap.2 h)
-  exact h1 ⟨x, hx, rfl⟩
 
 /-- **The right raising operator on the left strings**, modulo the maximal ideal: it raises `s` when
 `n < m`, and keeps `s` when `n ≥ m`. -/
@@ -172,8 +182,8 @@ theorem IsStringOperators.flip_raise_stringVec_sub_mem (hFE' : M.flip.IsStringOp
   have h2 := Submodule.map_mem_smul_of_forall_mem F' (L' := stringLattice A M m c (n + 1))
     (fun x hx => by
       rw [← stringLattice_flip h0 hpA hc hm] at hx ⊢
-      exact hFE'.raise_mem_stringLattice hc.flip hp hx) h1
-  rw [map_sub, hFE'.raise_stringVec hc.flip hp (by omega)] at h2
+      exact hFE'.raise_mem_stringLattice hc.flip hx) h1
+  rw [map_sub, hFE'.raise_stringVec hc.flip (by omega)] at h2
   have h3 := flip_stringVec_sub_mem h0 hpA hc hm (n := n + 1) (t := min (n - s) (m - s))
     (by omega) (by omega)
   rw [show min (n + 1 - min (n - s) (m - s)) (m - min (n - s) (m - s)) =
@@ -193,8 +203,8 @@ theorem IsStringOperators.flip_lower_stringVec_sub_mem (hFE' : M.flip.IsStringOp
   have h2 := Submodule.map_mem_smul_of_forall_mem E' (L' := stringLattice A M m c n)
     (fun x hx => by
       rw [← stringLattice_flip h0 hpA hc hm] at hx ⊢
-      exact hFE'.lower_mem_stringLattice hc.flip hp hx) h1
-  rw [map_sub, hFE'.lower_stringVec hc.flip hp] at h2
+      exact hFE'.lower_mem_stringLattice hc.flip hx) h1
+  rw [map_sub, hFE'.lower_stringVec hc.flip] at h2
   by_cases hz : n < m ∧ s = 0
   · obtain ⟨hn, rfl⟩ := hz
     rw [stringVec_of_lt (M := M.flip) (by omega)] at h2
@@ -215,7 +225,6 @@ theorem stringLattice_succ_le (hFE : M.IsStringOperators F E)
     (hFE' : M.flip.IsStringOperators F' E') (n : ℕ) :
     stringLattice A M m c (n + 1) ≤ (stringLattice A M m c n).map (F.restrictScalars A) ⊔
       (stringLattice A M m c n).map (F'.restrictScalars A) := by
-  have hp := isGenericQuantumParameter_of_mem h0 hpA
   have hfg : (stringLattice A M m c (n + 1)).FG :=
     Submodule.fg_span ((range (m + 1)).finite_toSet.image _)
   refine Submodule.le_of_le_smul_of_le_jacobson hfg
@@ -223,7 +232,7 @@ theorem stringLattice_succ_le (hFE : M.IsStringOperators F E)
   rintro _ ⟨s, hs, rfl⟩
   have hs' : s ≤ m := by simpa [Nat.lt_succ_iff] using hs
   rcases lt_trichotomy s (n + 1) with h | rfl | h
-  · rw [← hFE.raise_stringVec hc hp (Nat.lt_succ_iff.1 h)]
+  · rw [← hFE.raise_stringVec hc (Nat.lt_succ_iff.1 h)]
     exact Submodule.mem_sup_left (Submodule.mem_sup_left
       ⟨_, stringVec_mem_stringLattice hs', rfl⟩)
   · have h1 := hFE'.flip_raise_stringVec_sub_mem h0 hpA hc hm (n := n) (s := n) le_rfl (by omega)
@@ -244,22 +253,21 @@ theorem raise_flip_raise_stringVec (hFE : M.IsStringOperators F E)
         maximalIdeal A • stringLattice A M m c (n + 2) ∨
       F (F' (M.stringVec c n s)) - F' (F' (M.stringVec c n s)) ∈
         maximalIdeal A • stringLattice A M m c (n + 2) := by
-  have hp := isGenericQuantumParameter_of_mem h0 hpA
   have hF : ∀ {n x}, x ∈ stringLattice A M m c n → F x ∈ stringLattice A M m c (n + 1) :=
-    fun hx => hFE.raise_mem_stringLattice hc hp hx
+    fun hx => hFE.raise_mem_stringLattice hc hx
   have hF' : ∀ {n x}, x ∈ stringLattice A M m c n → F' x ∈ stringLattice A M m c (n + 1) := by
     intro n x hx
     rw [← stringLattice_flip h0 hpA hc hm] at hx ⊢
-    exact hFE'.raise_mem_stringLattice hc.flip hp hx
+    exact hFE'.raise_mem_stringLattice hc.flip hx
   have hy := hFE'.flip_raise_stringVec_sub_mem h0 hpA hc hm hsn hsm
   by_cases hn : n < m
   · rw [ite_eq_left hn] at hy
     have h1 := Submodule.map_mem_smul_of_forall_mem F (fun x => hF) hy
-    rw [map_sub, hFE.raise_stringVec hc hp (by omega)] at h1
+    rw [map_sub, hFE.raise_stringVec hc (by omega)] at h1
     by_cases hn' : n + 1 < m
     · left
       have h2 := hFE'.flip_raise_stringVec_sub_mem h0 hpA hc hm (hsn.trans n.le_succ) hsm
-      rw [ite_eq_left hn', ← hFE.raise_stringVec hc hp hsn] at h2
+      rw [ite_eq_left hn', ← hFE.raise_stringVec hc hsn] at h2
       simpa using sub_mem h1 h2
     · right
       have h2 := Submodule.map_mem_smul_of_forall_mem F' (fun x => hF') hy
@@ -271,9 +279,9 @@ theorem raise_flip_raise_stringVec (hFE : M.IsStringOperators F E)
   · left
     rw [ite_eq_right hn] at hy
     have h1 := Submodule.map_mem_smul_of_forall_mem F (fun x => hF) hy
-    rw [map_sub, hFE.raise_stringVec hc hp (by omega)] at h1
+    rw [map_sub, hFE.raise_stringVec hc (by omega)] at h1
     have h2 := hFE'.flip_raise_stringVec_sub_mem h0 hpA hc hm (hsn.trans n.le_succ) hsm
-    rw [ite_eq_right (by omega), ← hFE.raise_stringVec hc hp hsn] at h2
+    rw [ite_eq_right (by omega), ← hFE.raise_stringVec hc hsn] at h2
     simpa using sub_mem h1 h2
 
 /-- **Lowering on the left after raising on the right**, modulo the maximal ideal. For a left string
@@ -288,15 +296,14 @@ theorem lower_flip_raise_stringVec (hFE : M.IsStringOperators F E)
         (E (M.stringVec c (n + 1) s) = 0 ∨
           F (F' (E (M.stringVec c (n + 1) s))) - F' (M.stringVec c (n + 1) s) ∈
             maximalIdeal A • stringLattice A M m c (n + 2)) := by
-  have hp := isGenericQuantumParameter_of_mem h0 hpA
   have hy := hFE'.flip_raise_stringVec_sub_mem h0 hpA hc hm hsn hsm
   by_cases hn : n + 1 < m
   · right
     rw [ite_eq_left hn] at hy
     have h1 := Submodule.map_mem_smul_of_forall_mem E
-      (fun x hx => hFE.lower_mem_stringLattice hc hp hx) hy
-    rw [map_sub, hFE.lower_stringVec hc hp] at h1
-    rw [hFE.lower_stringVec hc hp]
+      (fun x hx => hFE.lower_mem_stringLattice hc hx) hy
+    rw [map_sub, hFE.lower_stringVec hc] at h1
+    rw [hFE.lower_stringVec hc]
     rcases hsn.eq_or_lt with rfl | hlt
     · rw [stringVec_of_lt (n := n) n.lt_succ_self, map_zero]
       rw [stringVec_of_lt (n := n + 1) (n + 1).lt_succ_self] at h1
@@ -305,30 +312,29 @@ theorem lower_flip_raise_stringVec (hFE : M.IsStringOperators F E)
       rw [ite_eq_left (by omega)] at h2
       refine ⟨by simpa using sub_mem h1 h2, Or.inr ?_⟩
       have h3 := Submodule.map_mem_smul_of_forall_mem F
-        (fun x hx => hFE.raise_mem_stringLattice hc hp hx) h2
-      rw [map_sub, hFE.raise_stringVec hc hp (by omega)] at h3
+        (fun x hx => hFE.raise_mem_stringLattice hc hx) h2
+      rw [map_sub, hFE.raise_stringVec hc (by omega)] at h3
       simpa using sub_mem h3 hy
   · left
     rw [ite_eq_right hn] at hy
-    rwa [hFE.raise_stringVec hc hp hsn]
+    rwa [hFE.raise_stringVec hc hsn]
 
 /-- The case of degree zero in `lower_flip_raise_stringVec`. -/
 theorem lower_flip_raise_self (hFE : M.IsStringOperators F E)
     (hFE' : M.flip.IsStringOperators F' E') :
     F' c - F c ∈ maximalIdeal A • stringLattice A M m c 1 ∨
       E (F' c) ∈ maximalIdeal A • stringLattice A M m c 0 := by
-  have hp := isGenericQuantumParameter_of_mem h0 hpA
   have hy := hFE'.flip_raise_stringVec_sub_mem h0 hpA hc hm (Nat.zero_le 0) (Nat.zero_le m)
   have e : M.stringVec c 0 0 = c := by simp [stringVec_of_le]
   by_cases hn : 0 < m
   · right
     rw [ite_eq_left hn] at hy
     have h1 := Submodule.map_mem_smul_of_forall_mem E
-      (fun x hx => hFE.lower_mem_stringLattice hc hp hx) hy
-    rw [map_sub, hFE.lower_stringVec hc hp, stringVec_of_lt (n := 0) Nat.one_pos, sub_zero, e] at h1
+      (fun x hx => hFE.lower_mem_stringLattice hc hx) hy
+    rw [map_sub, hFE.lower_stringVec hc, stringVec_of_lt (n := 0) Nat.one_pos, sub_zero, e] at h1
     exact h1
   · left
-    rw [ite_eq_right hn, ← hFE.raise_stringVec hc hp le_rfl, e] at hy
+    rw [ite_eq_right hn, ← hFE.raise_stringVec hc le_rfl, e] at hy
     exact hy
 
 end Operators

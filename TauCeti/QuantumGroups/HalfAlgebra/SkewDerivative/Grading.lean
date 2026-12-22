@@ -140,13 +140,13 @@ theorem decompose_halfRemove (i : I) (γ : I →₀ ℕ) (x : Half χ hχ) :
   | @homogeneous δ x =>
     by_cases h : δ = γ + single i 1
     · subst h
-      rw [DirectSum.decompose_of_mem_same 𝒜 x.2,
-        DirectSum.decompose_of_mem_same 𝒜 (halfRemove_mem_halfGradedPiece x.2)]
-    · rw [DirectSum.decompose_of_mem_ne 𝒜 x.2 h, map_zero]
+      rw [DirectSum.decompose_of_mem_same 𝒜 x.property,
+        DirectSum.decompose_of_mem_same 𝒜 (halfRemove_mem_halfGradedPiece x.property)]
+    · rw [DirectSum.decompose_of_mem_ne 𝒜 x.property h, map_zero]
       rcases Nat.eq_zero_or_pos (δ i) with h0 | h0
-      · rw [halfRemove_eq_zero_of_mem_halfGradedPiece h0 x.2]; simp
+      · rw [halfRemove_eq_zero_of_mem_halfGradedPiece h0 x.property]; simp
       · have h1 : δ - single i 1 + single i 1 = δ := tsub_add_cancel_of_le (single_le_iff.2 h0)
-        have h2 : (x : Half χ hχ) ∈ 𝒜 (δ - single i 1 + single i 1) := by rw [h1]; exact x.2
+        have h2 : (x : Half χ hχ) ∈ 𝒜 (δ - single i 1 + single i 1) := by rw [h1]; exact x.property
         exact DirectSum.decompose_of_mem_ne 𝒜 (halfRemove_mem_halfGradedPiece h2)
           fun h3 => h (by rw [← h3, h1])
 

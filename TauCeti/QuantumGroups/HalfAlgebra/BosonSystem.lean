@@ -70,7 +70,7 @@ theorem halfString_induction {P : H → Prop} (zero : P 0) (add : ∀ x y, P x �
   induction a using Finsupp.induction_linear with
   | zero => rwa [map_zero]
   | add a b ha hb => rw [map_add]; exact add _ _ ha hb
-  | single n y => rw [halfStringEquiv_single]; exact string n y (mem_halfRemoveKer.1 y.2)
+  | single n y => rw [halfStringEquiv_single]; exact string n y (mem_halfRemoveKer.1 y.property)
 
 private theorem map_quantumDividedPower_mul {G : Module.End K H} (hG : ∀ x, G (θ i * x) = θ i * G x)
     (n : ℕ) (x : H) : G (quantumDividedPower (q ^ D.symmetrizer i) (θ i) n * x) =
@@ -82,7 +82,7 @@ private theorem map_quantumDividedPower_mul {G : Module.End K H} (hG : ∀ x, G 
   simp only [quantumDividedPower_def, smul_mul_assoc, map_smul, h]
 
 /-- An operator that commutes with left multiplication by `θᵢ` and preserves the kernel of `Lᵢ`
-commutes with Kashiwara's raising operator. -/
+commutes with Kashiwara's operator `Fᵢ`. -/
 theorem halfKashiwaraF_comm {G : Module.End K H} (hG : ∀ x, G (θ i * x) = θ i * G x)
     (hL : ∀ x, halfRemove χ hχ i x = 0 → halfRemove χ hχ i (G x) = 0) (x : H) :
     halfKashiwaraF hgen (G x) = G (halfKashiwaraF hgen x) := by
@@ -94,7 +94,7 @@ theorem halfKashiwaraF_comm {G : Module.End K H} (hG : ∀ x, G (θ i * x) = θ 
       halfKashiwaraF_quantumDividedPower_mul hgen n hy, map_quantumDividedPower_mul hG]
 
 /-- An operator that commutes with left multiplication by `θᵢ` and preserves the kernel of `Lᵢ`
-commutes with Kashiwara's lowering operator. -/
+commutes with Kashiwara's operator `Eᵢ`. -/
 theorem halfKashiwaraE_comm {G : Module.End K H} (hG : ∀ x, G (θ i * x) = θ i * G x)
     (hL : ∀ x, halfRemove χ hχ i x = 0 → halfRemove χ hχ i (G x) = 0) (x : H) :
     halfKashiwaraE hgen (G x) = G (halfKashiwaraE hgen x) := by
@@ -112,13 +112,13 @@ theorem halfKashiwaraE_comm {G : Module.End K H} (hG : ∀ x, G (θ i * x) = θ 
       rw [halfKashiwaraE_quantumDividedPower_succ_mul hgen n (hL y hy),
         halfKashiwaraE_quantumDividedPower_succ_mul hgen n hy, map_quantumDividedPower_mul hG]
 
-/-- For `i ≠ j`, the raising operator at `i` commutes with right multiplication by `θⱼ`. -/
+/-- For `i ≠ j`, Kashiwara's operator `Fᵢ` commutes with right multiplication by `θⱼ`. -/
 theorem halfKashiwaraF_mul_halfGenerator (hij : i ≠ j) (x : H) :
     halfKashiwaraF hgen (x * θ j) = halfKashiwaraF hgen x * θ j :=
   halfKashiwaraF_comm hgen (G := LinearMap.mulRight K (θ j)) (fun x => mul_assoc _ _ _)
     (fun x hx => by simp [SigmaDerivation.leibniz, hx, hij]) x
 
-/-- For `i ≠ j`, the lowering operator at `i` commutes with right multiplication by `θⱼ`. -/
+/-- For `i ≠ j`, Kashiwara's operator `Eᵢ` commutes with right multiplication by `θⱼ`. -/
 theorem halfKashiwaraE_mul_halfGenerator (hij : i ≠ j) (x : H) :
     halfKashiwaraE hgen (x * θ j) = halfKashiwaraE hgen x * θ j :=
   halfKashiwaraE_comm hgen (G := LinearMap.mulRight K (θ j)) (fun x => mul_assoc _ _ _)
@@ -128,14 +128,14 @@ private theorem halfRemoveRight_generator_mul (hij : i ≠ j) (x : H) :
     halfRemoveRight χ hχ j (θ i * x) = θ i * halfRemoveRight χ hχ j x := by
   simp [halfRemoveRight_mul, hij.symm]
 
-/-- For `i ≠ j`, the raising operator at `i` commutes with the right skew derivative at `j`. -/
+/-- For `i ≠ j`, Kashiwara's operator `Fᵢ` commutes with the right skew derivative at `j`. -/
 theorem halfKashiwaraF_halfRemoveRight (hij : i ≠ j) (x : H) :
     halfKashiwaraF hgen (halfRemoveRight χ hχ j x) =
       halfRemoveRight χ hχ j (halfKashiwaraF hgen x) :=
   halfKashiwaraF_comm hgen (halfRemoveRight_generator_mul hij)
     (fun x hx => by rw [halfRemove_halfRemoveRight, hx, map_zero]) x
 
-/-- For `i ≠ j`, the lowering operator at `i` commutes with the right skew derivative at `j`. -/
+/-- For `i ≠ j`, Kashiwara's operator `Eᵢ` commutes with the right skew derivative at `j`. -/
 theorem halfKashiwaraE_halfRemoveRight (hij : i ≠ j) (x : H) :
     halfKashiwaraE hgen (halfRemoveRight χ hχ j x) =
       halfRemoveRight χ hχ j (halfKashiwaraE hgen x) :=
@@ -168,7 +168,8 @@ theorem map_mem_of_forall_homogeneous_string {β : ι →₀ ℕ} {G : Module.En
       exact add_mem hx hy
     | string n y hy =>
       by_cases hn : single i n ≤ β
-      · rw [DirectSum.coe_decompose_mul_of_left_mem_of_le 𝒜 (quantumDividedPower_mem_halfGradedPiece i n) hn]
+      · rw [DirectSum.coe_decompose_mul_of_left_mem_of_le 𝒜
+          (quantumDividedPower_mem_halfGradedPiece i n) hn]
         refine h n _ _ (add_tsub_cancel_of_le hn) (SetLike.coe_mem _) ?_
         rcases Nat.eq_zero_or_pos ((β - single i n) i) with h0 | h0
         · exact halfRemove_eq_zero_of_mem_halfGradedPiece h0 (SetLike.coe_mem _)
@@ -176,12 +177,12 @@ theorem map_mem_of_forall_homogeneous_string {β : ι →₀ ℕ} {G : Module.En
             tsub_add_cancel_of_le (single_le_iff.2 h0)
           rw [← h1, ← decompose_halfRemove, hy]
           simp
-      · rw [DirectSum.coe_decompose_mul_of_left_mem_of_not_le 𝒜 (quantumDividedPower_mem_halfGradedPiece i n) hn,
-          map_zero]
+      · rw [DirectSum.coe_decompose_mul_of_left_mem_of_not_le 𝒜
+          (quantumDividedPower_mem_halfGradedPiece i n) hn, map_zero]
         exact zero_mem _
   simpa [DirectSum.decompose_of_mem_same 𝒜 hx] using key x
 
-/-- Kashiwara's raising operator raises the multidegree by the `i`th unit vector. -/
+/-- Kashiwara's operator `Fᵢ` raises the multidegree by the `i`th unit vector. -/
 theorem halfKashiwaraF_mem_halfGradedPiece {β : ι →₀ ℕ} {x : H} (hx : x ∈ 𝒜 β) :
     halfKashiwaraF hgen x ∈ 𝒜 (β + single i 1) := by
   refine map_mem_of_forall_homogeneous_string hgen (fun n γ y hγ hy h0 => ?_) hx
@@ -293,22 +294,13 @@ theorem cartanBraiding_self_eq_inv_zpow (i : ι) :
 @[expose] def halfBoson (i : ι) : BosonBimodule (q ^ D.symmetrizer i)⁻¹ H :=
   halfBosonBimodule χ hχ i (cartanBraiding_self_eq_inv_zpow i)
 
-private theorem dividedLeft_apply {p : K} (hp : IsGenericQuantumParameter p)
-    (M : BosonBimodule p H) (n : ℕ) (x : H) :
-    M.dividedLeft n x = (quantumFactorial p n)⁻¹ • (M.mulLeft ^ n) x := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    rw [M.dividedLeft_succ hp, ih, map_smul, smul_smul, quantumFactorial_succ, mul_inv, mul_comm,
-      pow_succ', mul_apply_eq_comp]
-
 theorem halfBoson_dividedLeft {i : ι} (hi : IsGenericQuantumParameter (q ^ D.symmetrizer i))
     (n : ℕ) (x : H) : (halfBoson i).dividedLeft n x =
       quantumDividedPower (q ^ D.symmetrizer i) (θ i) n * x := by
   have h : ((halfBoson (D := D) (q := q) i).mulLeft ^ n) x = θ i ^ n * x := by
     change (LinearMap.mulLeft K (θ i) ^ n) x = _
     rw [LinearMap.pow_mulLeft, LinearMap.mulLeft_apply]
-  rw [dividedLeft_apply hi.inv, h, quantumFactorial_inv, quantumDividedPower_def, smul_mul_assoc]
+  rw [BosonBimodule.dividedLeft_eq hi.inv, h, quantumFactorial_inv, quantumDividedPower_def, smul_mul_assoc]
 
 theorem halfBoson_flip_dividedLeft {i : ι} (hi : IsGenericQuantumParameter (q ^ D.symmetrizer i))
     (n : ℕ) (x : H) : (halfBoson i).flip.dividedLeft n x =
@@ -316,7 +308,7 @@ theorem halfBoson_flip_dividedLeft {i : ι} (hi : IsGenericQuantumParameter (q ^
   have h : ((halfBoson (D := D) (q := q) i).flip.mulLeft ^ n) x = x * θ i ^ n := by
     change (LinearMap.mulRight K (θ i) ^ n) x = _
     rw [LinearMap.pow_mulRight, LinearMap.mulRight_apply]
-  rw [dividedLeft_apply hi.inv, h, quantumFactorial_inv, quantumDividedPower_def, mul_smul_comm]
+  rw [BosonBimodule.dividedLeft_eq hi.inv, h, quantumFactorial_inv, quantumDividedPower_def, mul_smul_comm]
 
 theorem isStringOperators_halfBoson {i : ι} (hi : IsGenericQuantumParameter (q ^ D.symmetrizer i)) :
     (halfBoson i).IsStringOperators (halfKashiwaraF hi) (halfKashiwaraE hi) where
@@ -342,11 +334,13 @@ theorem isStringOperators_halfBoson_flip {i : ι}
   have hL (x : H) (hx : halfRemoveRight χ hχ i x = 0) : halfRemove χ hχ i (ρ x) = 0 := by
     rw [halfRemove_halfReverse, hx, map_zero]
   refine ⟨fun n x hx => ?_, fun n x hx => ?_, fun x hx => ?_, fun x => ?_⟩
-  · rw [halfBoson_flip_dividedLeft hi, halfBoson_flip_dividedLeft hi, halfConj_apply, halfReverse_mul,
-      halfReverse_quantumDividedPower, halfKashiwaraF_quantumDividedPower_mul hi n (hL x hx),
+  · rw [halfBoson_flip_dividedLeft hi, halfBoson_flip_dividedLeft hi, halfConj_apply,
+      halfReverse_mul, halfReverse_quantumDividedPower,
+      halfKashiwaraF_quantumDividedPower_mul hi n (hL x hx),
       halfReverse_mul, halfReverse_halfReverse, halfReverse_quantumDividedPower]
-  · rw [halfBoson_flip_dividedLeft hi, halfBoson_flip_dividedLeft hi, halfConj_apply, halfReverse_mul,
-      halfReverse_quantumDividedPower, halfKashiwaraE_quantumDividedPower_succ_mul hi n (hL x hx),
+  · rw [halfBoson_flip_dividedLeft hi, halfBoson_flip_dividedLeft hi, halfConj_apply,
+      halfReverse_mul, halfReverse_quantumDividedPower,
+      halfKashiwaraE_quantumDividedPower_succ_mul hi n (hL x hx),
       halfReverse_mul, halfReverse_halfReverse, halfReverse_quantumDividedPower]
   · rw [halfConj_apply, (halfKashiwaraE_eq_zero_iff hi).2 (hL x hx), map_zero]
   · have h : halfRemove χ hχ i (ρ x - halfKashiwaraF hi (halfKashiwaraE hi (ρ x))) = 0 :=

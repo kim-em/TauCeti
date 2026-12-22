@@ -328,6 +328,15 @@ section Coordinates
 variable {M : BosonBimodule p V} {m : ℕ} {c : V}
 open Finset
 
+/-- The left divided power is the usual divided power of left multiplication. -/
+theorem dividedLeft_eq (hp : IsGenericQuantumParameter p) (n : ℕ) (x : V) :
+    M.dividedLeft n x = (quantumFactorial p n)⁻¹ • (M.mulLeft ^ n) x := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [M.dividedLeft_succ hp, ih, map_smul, smul_smul, quantumFactorial_succ, mul_inv, mul_comm,
+      pow_succ', mul_apply_eq_comp]
+
 /-- `g` lists the coordinates of `x` in the vectors `M.stringVec c n s`, `s ≤ min n m`. -/
 structure IsCoord (M : BosonBimodule p V) (m : ℕ) (c : V) (n : ℕ) (g : ℕ → K) (x : V) : Prop where
   eq_zero_of_lt : ∀ s, n < s → g s = 0
@@ -344,7 +353,7 @@ private theorem exists_isCoord_of_mem_span {n : ℕ} {x : V}
   rw [← sum_coe_sort (range (m + 1))]
   refine sum_congr rfl fun s _ => ?_
   by_cases h : (s : ℕ) ≤ n
-  · rw [dite_eq_left ⟨h, s.2⟩]
+  · rw [dite_eq_left ⟨h, s.property⟩]
   · rw [stringVec_of_lt (by omega), smul_zero, smul_zero]
 
 variable (hc : M.IsPrimitive m c) (hp : IsGenericQuantumParameter p)

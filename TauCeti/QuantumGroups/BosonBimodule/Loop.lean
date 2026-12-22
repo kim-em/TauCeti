@@ -58,13 +58,6 @@ variable {I K V : Type*} [Field K] [AddCommGroup V] [Module K V]
 theorem lt_add_single (γ : I →₀ ℕ) (i : I) : γ < γ + single i 1 :=
   lt_of_le_of_ne le_self_add fun h => by simpa using DFunLike.congr_fun h i
 
-theorem degree_lt_degree {γ β : I →₀ ℕ} (h : γ < β) : γ.degree < β.degree := by
-  obtain ⟨δ, rfl⟩ := exists_add_of_le h.le
-  have hδ : δ ≠ 0 := by rintro rfl; simp at h
-  have := (Finsupp.degree_eq_zero_iff δ).not.2 hδ
-  rw [map_add]
-  omega
-
 /-- Two ways to remove a simple root commute. -/
 theorem exists_common_of_add_single_eq {γ δ : I →₀ ℕ} {j k : I} (hjk : j ≠ k)
     (h : γ + single j 1 = δ + single k 1) :
@@ -72,7 +65,7 @@ theorem exists_common_of_add_single_eq {γ δ : I →₀ ℕ} {j k : I} (hjk : j
   have hk : single k 1 ≤ γ := by
     rw [Finsupp.single_le_iff]
     have := DFunLike.congr_fun h k
-    simp [Finsupp.single_apply, hjk] at this
+    simp [hjk] at this
     omega
   refine ⟨γ - single k 1, (tsub_add_cancel_of_le hk).symm, ?_⟩
   apply add_right_cancel (b := single k 1)
@@ -112,6 +105,7 @@ theorem wt_add_single_nat (i : I) (β : I →₀ ℕ) (n : ℕ) :
   | zero => simp
   | succ n ih => rw [single_add, ← add_assoc, S.wt_add_single, ih]; push_cast; ring
 
+omit [IsLocalRing A] in
 /-- The lattices along the line `β.erase i + j αᵢ`. -/
 theorem isStringFamily {β : I →₀ ℕ} (hst : ∀ γ ≤ β, IsStable S A γ) (i : I) :
     IsStringFamily (S.bimod i) (S.F i) (S.E i) (S.F' i) (S.E' i)
@@ -123,11 +117,11 @@ theorem isStringFamily {β : I →₀ ℕ} (hst : ∀ γ ≤ β, IsStable S A γ
     fun j => by rw [single_add, add_assoc]
   have hi : ∀ j : ℕ, (β.erase i + single i j : I →₀ ℕ) i = j := fun j => by simp
   exact {
-    scale_eq := fun {j} hj x hx => by
+    scale_eq := fun {j} _ x hx => by
       rw [S.scale_eq (mem_piece_of_mem_lattice hx), wt_add_single_nat]
-    removeRight_pow := fun {j} hj x hx => by
+    removeRight_pow := fun {j} _ x hx => by
       simpa [hi] using S.removeRight_pow (i := i) (mem_piece_of_mem_lattice hx)
-    raise := fun {j} hj x hx => by rw [hsucc]; exact raise_mem_lattice i hx
+    raise := fun {j} _ x hx => by rw [hsucc]; exact raise_mem_lattice i hx
     flip_raise := fun {j} hj x hx => by
       rw [← (hst _ (hle hj)).lattice_flip, hsucc]
       rw [← (hst _ (hle hj.le)).lattice_flip] at hx
@@ -185,6 +179,7 @@ theorem exists_isPrimitive_of_lower_mem {β γ : I →₀ ℕ} (hst : ∀ γ ≤
     (by simpa only [hγ] using hE')
   simpa only [hi, Finsupp.erase_add_single] using h
 
+omit [Module A V] [IsScalarTower A K V] in
 /-- In a degree without `αᵢ` every vector is primitive for `i`. -/
 theorem exists_isPrimitive_of_apply_eq_zero {β : I →₀ ℕ} {i : I} (hβ : β i = 0) {x : V}
     (hx : x ∈ S.piece β) : ∃ m : ℕ, (S.bimod i).IsPrimitive m x := by
@@ -288,8 +283,8 @@ theorem exists_flip_raise_of_isWord {β γ : I →₀ ℕ} {i : I} (hP : ∀ γ 
     have h1 := (S.flip_ops i).flip_raise_stringVec_sub_mem (h0 i) (hpA i) hprim hm
       (le_refl 0) (le_refl 0)
     have e : (S.bimod i).stringVec S.u 0 0 = S.u := by simp [stringVec_of_le]
-    rw [ite_eq_right (lt_irrefl 0), ← (S.ops i).raise_stringVec hprim
-      (isGenericQuantumParameter_of_mem (h0 i) (hpA i)) le_rfl, e] at h1
+    rw [ite_eq_right (lt_irrefl 0), ← (S.ops i).raise_stringVec hprim le_rfl,
+      e] at h1
     have h2 : stringLattice A (S.bimod i) 0 S.u 0 ≤ S.lattice A 0 :=
       stringLattice_le_lattice h0 hpA (fun κ hκ => (hP κ (hκ.trans_lt hγβ)).toIsStable)
         (i := i) (n := 0) (by simp) IsWord.nil.mem_lattice hprim
@@ -334,6 +329,7 @@ theorem lattice_le_flip_sup {β : I →₀ ℕ} (hP : ∀ γ < β, IsLoopStep S 
 
 end
 
+omit [IsLocalRing A] [Algebra A K] [IsScalarTower A K V] in
 /-- The conditions of stability are symmetric. -/
 theorem IsStable.flip {β : I →₀ ℕ} (hst : ∀ γ ≤ β, IsStable S A γ) : IsStable S.flip A β where
   lattice_flip := (hst β le_rfl).lattice_flip.symm
@@ -412,7 +408,7 @@ theorem classes_subset_flip {β : I →₀ ℕ} (hP : ∀ γ < β, IsLoopStep S 
 
 theorem classes_flip_of_forall_lt {β : I →₀ ℕ} (hP : ∀ γ < β, IsLoopStep S A γ) :
     S.flip.classes A β = S.classes A β :=
-  (classes_subset_flip (S := S.flip) h0 hpA fun γ hγ =>
+  (classes_subset_flip (S := S.flip) h0 hpA fun _ hγ =>
     IsLoopStep.flip h0 hpA fun κ hκ => hP κ (hκ.trans_lt hγ)).antisymm
     (classes_subset_flip h0 hpA hP)
 
@@ -453,13 +449,86 @@ theorem isStable_of_forall_lt {β : I →₀ ℕ} (hP : ∀ γ < β, IsLoopStep 
     exact lower_mem_of_forall_lt (S := S.flip) h0 hpA
       (fun γ hγ => IsLoopStep.flip h0 hpA fun κ hκ => hP κ (hκ.trans_lt hγ)) h hx
 
-omit h0 hpA in
+omit [IsLocalRing A] h0 hpA in
 theorem IsStable.flip_raise_mem {β γ : I →₀ ℕ} {i : I} (hβ : β = γ + single i 1)
     (hsβ : IsStable S A β) (hsγ : IsStable S A γ) {x : V} (hx : x ∈ S.lattice A γ) :
     S.F' i x ∈ S.lattice A β := by
   rw [← hsγ.lattice_flip] at hx
   rw [← hsβ.lattice_flip, hβ]
   exact raise_mem_lattice (S := S.flip) i hx
+
+/-- Step 3 of the loop for `Fⱼ' v`, when `v ≡ y` and `Fⱼ' y ≡ Fⱼ y`. -/
+theorem lower_classes_flip_raise_of_sub_mem {β γ : I →₀ ℕ} {j : I}
+    (hst : ∀ κ ≤ β, IsStable S A κ) (hβ : β = γ + single j 1) {v y : V}
+    (hv : v ∈ S.classes A γ) (hy : y ∈ S.lattice A γ)
+    (hd : v - y ∈ maximalIdeal A • S.lattice A γ)
+    (h : S.F' j y - S.F j y ∈ maximalIdeal A • S.lattice A β) :
+    S.E j (S.F' j v) ∈ S.classes A γ ∧
+      S.F j (S.E j (S.F' j v)) - S.F' j v ∈ maximalIdeal A • S.lattice A β := by
+  have hγβ : γ < β := hβ ▸ lt_add_single γ j
+  have hF : ∀ x ∈ S.lattice A γ, S.F j x ∈ S.lattice A β := fun x hx => by
+    rw [hβ]; exact raise_mem_lattice j hx
+  have hE : ∀ x ∈ S.lattice A β, S.E j x ∈ S.lattice A γ := fun x hx =>
+    (hst β le_rfl).lower_mem hβ hx
+  have a1 := Submodule.map_mem_smul_of_forall_mem _
+    (fun x hx => (hst β le_rfl).flip_raise_mem hβ (hst γ hγβ.le) hx) hd
+  have a3 := Submodule.map_mem_smul_of_forall_mem _ hE a1
+  have h2 := Submodule.map_mem_smul_of_forall_mem _ hE h
+  simp only [map_sub] at a1 a3
+  rw [map_sub, lower_raise_of_mem_lattice h0 hpA (fun κ hκ => hst κ (hκ.trans hγβ.le)) j hy] at h2
+  have h3 : S.E j (S.F' j v) - v ∈ maximalIdeal A • S.lattice A γ := by
+    have := sub_mem (add_mem a3 h2) hd
+    convert this using 1; abel
+  refine ⟨mem_classes_of_sub_mem hv h3, ?_⟩
+  have h4 := Submodule.map_mem_smul_of_forall_mem _ hF (add_mem h3 hd)
+  rw [sub_add_sub_cancel, map_sub] at h4
+  have := sub_mem (sub_mem h4 h) a1
+  convert this using 1; abel
+
+/-- Step 3 of the loop for `Fⱼ' v`, when `v ≡ y` and `Eⱼ Fⱼ' y ≡ Fⱼ' Eⱼ y`. -/
+theorem lower_classes_flip_raise_of_comm {β γ κ : I →₀ ℕ} {j : I}
+    (hP : ∀ γ < β, IsLoopStep S A γ) (hβ : β = γ + single j 1) (hγ : γ = κ + single j 1) {v y : V}
+    (hv : v ∈ S.classes A γ) (hd : v - y ∈ maximalIdeal A • S.lattice A γ)
+    (h1 : S.E j (S.F' j y) - S.F' j (S.E j y) ∈ maximalIdeal A • S.lattice A γ)
+    (h2 : S.E j y = 0 ∨ S.F j (S.F' j (S.E j y)) - S.F' j y ∈ maximalIdeal A • S.lattice A β) :
+    S.E j (S.F' j v) ∈ maximalIdeal A • S.lattice A γ ∨
+      S.E j (S.F' j v) ∈ S.classes A γ ∧
+        S.F j (S.E j (S.F' j v)) - S.F' j v ∈ maximalIdeal A • S.lattice A β := by
+  have hγβ : γ < β := hβ ▸ lt_add_single γ j
+  have hκβ : κ < β := (hγ ▸ lt_add_single κ j : κ < γ).trans hγβ
+  have hsβ := isStable_of_forall_lt h0 hpA hP
+  have hsγ := (hP γ hγβ).toIsStable
+  have hF : ∀ x ∈ S.lattice A γ, S.F j x ∈ S.lattice A β := fun x hx => by
+    rw [hβ]; exact raise_mem_lattice j hx
+  have hG : ∀ x ∈ S.lattice A κ, S.F' j x ∈ S.lattice A γ := fun x hx =>
+    hsγ.flip_raise_mem hγ (hP κ hκβ).toIsStable hx
+  have a1 := Submodule.map_mem_smul_of_forall_mem _
+    (fun x hx => hsβ.flip_raise_mem hβ hsγ hx) hd
+  have a3 := Submodule.map_mem_smul_of_forall_mem _ (fun x hx => hsβ.lower_mem hβ hx) a1
+  have b1 := Submodule.map_mem_smul_of_forall_mem _ (fun x hx => hsγ.lower_mem hγ hx) hd
+  have b2 := Submodule.map_mem_smul_of_forall_mem _ hG b1
+  have b3 := Submodule.map_mem_smul_of_forall_mem _ hF b2
+  simp only [map_sub] at a1 a3 b1 b2 b3
+  have h3 : S.E j (S.F' j v) - S.F' j (S.E j v) ∈ maximalIdeal A • S.lattice A γ := by
+    have := sub_mem (add_mem a3 h1) b2
+    convert this using 1; abel
+  have left_of (h : S.E j v ∈ maximalIdeal A • S.lattice A κ) :
+      S.E j (S.F' j v) ∈ maximalIdeal A • S.lattice A γ := by
+    simpa using add_mem h3 (Submodule.map_mem_smul_of_forall_mem _ hG h)
+  rcases (hP γ hγβ).lower_classes hγ hv with h | ⟨h, -⟩
+  · exact Or.inl (left_of h)
+  rcases h2 with h2 | h2
+  · rw [h2, sub_zero] at b1
+    exact Or.inl (left_of b1)
+  have h4 : S.F' j (S.E j v) ∈ S.classes A γ := by
+    rw [← (hP _ hκβ).classes_flip] at h
+    rw [← (hP γ hγβ).classes_flip, hγ]
+    exact raise_mem_classes (S := S.flip) j h
+  refine Or.inr ⟨mem_classes_of_sub_mem h4 h3, ?_⟩
+  have h5 := Submodule.map_mem_smul_of_forall_mem _ hF h3
+  rw [map_sub] at h5
+  have := sub_mem (add_mem (add_mem h5 b3) h2) a1
+  convert this using 1; abel
 
 /-- **Step 3 of the loop**, for a class `Fⱼ' v`. -/
 theorem lower_classes_flip_raise {β γ : I →₀ ℕ} {j : I} (hP : ∀ γ < β, IsLoopStep S A γ)
@@ -473,87 +542,32 @@ theorem lower_classes_flip_raise {β γ : I →₀ ℕ} {j : I} (hP : ∀ γ < �
     rcases hκ.eq_or_lt with rfl | hκ
     · exact hsβ
     · exact (hP κ hκ).toIsStable
-  have hsγ := hst γ hγβ.le
   obtain ⟨η, n, s, m, c, hγ, hc, hprim, hsm, hsn, hd⟩ := (hP γ hγβ).exists_string j hv
   have hm := adString_eq_zero h0 hpA hprim
-  have hp := isGenericQuantumParameter_of_mem (h0 j) (hpA j)
   have hΛ : stringLattice A (S.bimod j) m c n ≤ S.lattice A γ :=
     stringLattice_le_lattice h0 hpA (fun κ hκ => hst κ (hκ.trans hγβ.le)) hγ hc hprim
   have hΛ' : stringLattice A (S.bimod j) m c (n + 1) ≤ S.lattice A β :=
     stringLattice_le_lattice h0 hpA hst (by rw [hβ, hγ, single_add, add_assoc]) hc hprim
-  have hF : ∀ x ∈ S.lattice A γ, S.F j x ∈ S.lattice A β := fun x hx => by
-    rw [hβ]; exact raise_mem_lattice j hx
-  have hE : ∀ x ∈ S.lattice A β, S.E j x ∈ S.lattice A γ := fun x hx => hsβ.lower_mem hβ hx
-  have hF' : ∀ x ∈ S.lattice A γ, S.F' j x ∈ S.lattice A β := fun x hx =>
-    hsβ.flip_raise_mem hβ hsγ hx
-  set y := (S.bimod j).stringVec c n s with hy
-  have hyL : y ∈ S.lattice A γ := hΛ (stringVec_mem_stringLattice hsm)
-  have a1 := Submodule.map_mem_smul_of_forall_mem _ hF' hd
-  have a2 := Submodule.map_mem_smul_of_forall_mem _ hF hd
-  have a3 := Submodule.map_mem_smul_of_forall_mem _ hE a1
-  simp only [map_sub] at a1 a2 a3
-  -- the case `F' y ≡ F y`
-  have caseA : S.F' j y - S.F j y ∈ maximalIdeal A • stringLattice A (S.bimod j) m c (n + 1) →
-      S.E j (S.F' j v) ∈ S.classes A γ ∧
-        S.F j (S.E j (S.F' j v)) - S.F' j v ∈ maximalIdeal A • S.lattice A β := by
-    intro h
-    have h1 := smul_mono_right (maximalIdeal A) hΛ' h
-    have h2 := Submodule.map_mem_smul_of_forall_mem _ hE h1
-    rw [map_sub, lower_raise_of_mem_lattice h0 hpA (fun κ hκ => hst κ (hκ.trans hγβ.le)) j
-      hyL] at h2
-    have h3 : S.E j (S.F' j v) - v ∈ maximalIdeal A • S.lattice A γ := by
-      have := sub_mem (add_mem a3 h2) hd
-      convert this using 1; abel
-    refine ⟨mem_classes_of_sub_mem hv h3, ?_⟩
-    have h4 := Submodule.map_mem_smul_of_forall_mem _ hF h3
-    rw [map_sub] at h4
-    have := sub_mem (sub_mem (add_mem h4 a2) h1) a1
-    convert this using 1; abel
+  have hyL : (S.bimod j).stringVec c n s ∈ S.lattice A γ := hΛ (stringVec_mem_stringLattice hsm)
+  have caseA h := Or.inr (a := S.E j (S.F' j v) ∈ maximalIdeal A • S.lattice A γ)
+    (lower_classes_flip_raise_of_sub_mem h0 hpA hst hβ hv hyL hd (smul_mono_right _ hΛ' h))
   rcases n with _ | n
   · obtain rfl : s = 0 := by omega
-    have e : y = c := by simp [hy, stringVec_of_le]
+    have e : (S.bimod j).stringVec c 0 0 = c := by simp [stringVec_of_le]
     rcases lower_flip_raise_self (h0 j) (hpA j) hprim hm (S.ops j) (S.flip_ops j) with h | h
-    · exact Or.inr (caseA (by rwa [e]))
-    · have h1 := smul_mono_right (maximalIdeal A) hΛ h
-      rw [← e] at h1
+    · exact caseA (by rwa [e])
+    · have a3 := Submodule.map_mem_smul_of_forall_mem _ (fun x hx => hsβ.lower_mem hβ hx)
+        (Submodule.map_mem_smul_of_forall_mem _
+          (fun x hx => hsβ.flip_raise_mem hβ (hst γ hγβ.le) hx) hd)
+      rw [e, map_sub, map_sub] at a3
       left
-      simpa using add_mem a3 h1
+      simpa using add_mem a3 (smul_mono_right (maximalIdeal A) hΛ h)
   · rcases lower_flip_raise_stringVec (h0 j) (hpA j) hprim hm (S.ops j) (S.flip_ops j) hsn hsm
       with h | ⟨h1, h2⟩
-    · exact Or.inr (caseA h)
-    · have hγκ : γ = η + single j n + single j 1 := by rw [hγ, single_add, add_assoc]
-      have hsκ := hst (η + single j n) ((hγκ ▸ le_self_add : _ ≤ γ).trans hγβ.le)
-      have hG : ∀ x ∈ S.lattice A (η + single j n), S.F' j x ∈ S.lattice A γ := fun x hx =>
-        hsγ.flip_raise_mem hγκ hsκ hx
-      have b1 := Submodule.map_mem_smul_of_forall_mem _
-        (fun x hx => hsγ.lower_mem hγκ hx) hd
-      have b2 := Submodule.map_mem_smul_of_forall_mem _ hG b1
-      have b3 := Submodule.map_mem_smul_of_forall_mem _ hF b2
-      simp only [map_sub] at b1 b2 b3
-      -- `E F' v ≡ F' E v`
-      have h3 : S.E j (S.F' j v) - S.F' j (S.E j v) ∈ maximalIdeal A • S.lattice A γ := by
-        have := sub_mem (add_mem a3 (smul_mono_right (maximalIdeal A) hΛ h1)) b2
-        convert this using 1; abel
-      have left_of : S.E j v ∈ maximalIdeal A • S.lattice A (η + single j n) →
-          S.E j (S.F' j v) ∈ maximalIdeal A • S.lattice A γ := fun h => by
-        simpa using add_mem h3 (Submodule.map_mem_smul_of_forall_mem _ hG h)
-      rcases (hP γ hγβ).lower_classes hγκ hv with h | ⟨h, -⟩
-      · exact Or.inl (left_of h)
-      · rcases h2 with h2 | h2
-        · rw [h2, sub_zero] at b1
-          exact Or.inl (left_of b1)
-        · right
-          have hκβ := ((hγκ ▸ lt_add_single (η + single j n) j :
-            η + single j n < γ).trans hγβ)
-          have h4 : S.F' j (S.E j v) ∈ S.classes A γ := by
-            rw [← (hP _ hκβ).classes_flip] at h
-            rw [← (hP γ hγβ).classes_flip, hγκ]
-            exact raise_mem_classes (S := S.flip) j h
-          refine ⟨mem_classes_of_sub_mem h4 h3, ?_⟩
-          have h5 := Submodule.map_mem_smul_of_forall_mem _ hF h3
-          rw [map_sub] at h5
-          have := sub_mem (add_mem (add_mem h5 b3) (smul_mono_right (maximalIdeal A) hΛ' h2)) a1
-          convert this using 1; abel
+    · exact caseA h
+    · exact lower_classes_flip_raise_of_comm h0 hpA hP hβ
+        (by rw [hγ, single_add, add_assoc]) hv hd (smul_mono_right _ hΛ h1)
+        (h2.imp_right fun h => smul_mono_right _ hΛ' h)
 
 /-- **Step 3 of the loop**: a lowering operator sends a class to a class or to zero, and the raising
 operator recovers the class. -/
@@ -602,6 +616,27 @@ theorem lower_classes_of_forall_lt {β γ : I →₀ ℕ} {j : I} (hP : ∀ γ <
   · have := sub_mem (add_mem e2 h.2) hcong
     convert this using 1; abel
 
+/-- If `x ≡ Fᵢ' v` for a class `v` that is congruent to a string vector, then so is `x`. -/
+theorem exists_string_of_flip_raise {β γ : I →₀ ℕ} {i : I} (hst : ∀ κ ≤ β, IsStable S A κ)
+    (hγ : IsLoopStep S A γ) (hβ : β = γ + single i 1) {x v : V} (hv : v ∈ S.classes A γ)
+    (hx : S.F' i v - x ∈ maximalIdeal A • S.lattice A β) :
+    ∃ (γ : I →₀ ℕ) (n s m : ℕ) (c : V), β = γ + single i n ∧ c ∈ S.lattice A γ ∧
+      (S.bimod i).IsPrimitive m c ∧ s ≤ m ∧ s ≤ n ∧
+      x - (S.bimod i).stringVec c n s ∈ maximalIdeal A • S.lattice A β := by
+  obtain ⟨δ, n, s, m, c, hδ, hc, hprim, hsm, hsn, h⟩ := hγ.exists_string i hv
+  have hβδ : β = δ + single i (n + 1) := by rw [hβ, hδ, single_add, add_assoc]
+  have h1 := Submodule.map_mem_smul_of_forall_mem _ (fun y hy =>
+      (hst β le_rfl).flip_raise_mem hβ hγ.toIsStable hy) h
+  have h2 := smul_mono_right (maximalIdeal A)
+    (stringLattice_le_lattice h0 hpA hst hβδ hc hprim)
+    ((S.flip_ops i).flip_raise_stringVec_sub_mem (h0 i) (hpA i) hprim
+      (adString_eq_zero h0 hpA hprim) hsn hsm)
+  refine ⟨δ, n + 1, if n < m then s + 1 else s, m, c, hβδ, hc, hprim, by split_ifs <;> omega,
+    by split_ifs <;> omega, ?_⟩
+  rw [map_sub] at h1
+  have := sub_mem (add_mem h1 h2) hx
+  convert this using 1; abel
+
 /-- **Step 4 of the loop**: every class is congruent to a string vector of a primitive vector of a
 lattice. -/
 theorem exists_string_of_forall_lt {β : I →₀ ℕ} (hP : ∀ γ < β, IsLoopStep S A γ) (i : I) {x : V}
@@ -623,7 +658,6 @@ theorem exists_string_of_forall_lt {β : I →₀ ℕ} (hP : ∀ γ < β, IsLoop
     · exact (hP κ hκ).toIsStable
   have hP' : ∀ κ < β, IsLoopStep S.flip A κ := fun κ hκ =>
     IsLoopStep.flip h0 hpA fun κ' hκ' => hP κ' (hκ'.trans_lt hκ)
-  have hp := isGenericQuantumParameter_of_mem (h0 i) (hpA i)
   rcases lower_classes_of_forall_lt h0 hpA hP hβ hx with hE | ⟨hE, hFE⟩
   · have hx' := hx
     rw [← classes_flip_of_forall_lt h0 hpA hP] at hx'
@@ -634,24 +668,10 @@ theorem exists_string_of_forall_lt {β : I →₀ ℕ} (hP : ∀ γ < β, IsLoop
         by simpa [stringVec_of_le] using h⟩
     · rw [(hP γ hγβ).classes_flip] at hE'
       rw [hsβ.lattice_flip] at hFE'
-      change S.E' i x ∈ _ at hE'
-      change S.F' i (S.E' i x) - x ∈ _ at hFE'
-      obtain ⟨δ, n, s, m, c, hδ, hc, hprim, hsm, hsn, h⟩ := (hP γ hγβ).exists_string i hE'
-      have hβδ : β = δ + single i (n + 1) := by rw [hβ, hδ, single_add, add_assoc]
-      have h1 := Submodule.map_mem_smul_of_forall_mem _ (fun y hy =>
-          hsβ.flip_raise_mem hβ (hP γ hγβ).toIsStable hy) h
-      have h2 := smul_mono_right (maximalIdeal A)
-        (stringLattice_le_lattice h0 hpA hst hβδ hc hprim)
-        ((S.flip_ops i).flip_raise_stringVec_sub_mem (h0 i) (hpA i) hprim
-          (adString_eq_zero h0 hpA hprim) hsn hsm)
-      refine ⟨δ, n + 1, if n < m then s + 1 else s, m, c, hβδ, hc, hprim, by split_ifs <;> omega,
-        by split_ifs <;> omega, ?_⟩
-      rw [map_sub] at h1
-      have := sub_mem (add_mem h1 h2) hFE'
-      convert this using 1; abel
+      exact exists_string_of_flip_raise h0 hpA hst (hP γ hγβ) hβ hE' hFE'
   · obtain ⟨δ, n, s, m, c, hδ, hc, hprim, hsm, hsn, h⟩ := (hP γ hγβ).exists_string i hE
     have h1 := raise_mem_smul_lattice i h
-    rw [← hβ, map_sub, (S.ops i).raise_stringVec hprim hp hsn] at h1
+    rw [← hβ, map_sub, (S.ops i).raise_stringVec hprim hsn] at h1
     refine ⟨δ, n + 1, s, m, c, by rw [hβ, hδ, single_add, add_assoc], hc, hprim, hsm, by omega, ?_⟩
     have := sub_mem h1 hFE
     convert this using 1; abel
@@ -662,7 +682,7 @@ theorem isLoopStep (β : I →₀ ℕ) : IsLoopStep S A β := by
   induction n using Nat.strong_induction_on generalizing β with
   | _ n ih =>
     have hP : ∀ γ < β, IsLoopStep S A γ := fun γ hγ => by
-      exact ih γ.degree (hn ▸ degree_lt_degree hγ) γ rfl
+      exact ih γ.degree (hn ▸ Finsupp.degree_strictMono hγ) γ rfl
     exact {
       toIsStable := isStable_of_forall_lt h0 hpA hP
       classes_flip := classes_flip_of_forall_lt h0 hpA hP
@@ -676,6 +696,34 @@ theorem isLoopStep (β : I →₀ ℕ) : IsLoopStep S A β := by
           IsLoopStep.flip h0 hpA fun κ hκ => hP κ (hκ.trans_lt hγ)) h hx
       exists_string := fun i _ hx => exists_string_of_forall_lt h0 hpA hP i hx }
 
+omit [Algebra A K] [IsScalarTower A K V] h0 hpA in
+/-- **Distinct classes are linearly independent**, in degree zero. -/
+theorem coeff_mem_of_sum_mem_zero (hu : S.u ≠ 0) {ι : Type*} (t : Finset ι) (b : ι → V)
+    (a : ι → A) (hb : ∀ i ∈ t, b i ∈ S.classes A 0)
+    (hne : ∀ i ∈ t, ∀ j ∈ t, b i - b j ∈ maximalIdeal A • S.lattice A 0 → i = j)
+    (hsum : ∑ i ∈ t, a i • b i ∈ maximalIdeal A • S.lattice A 0) {i : ι} (hi : i ∈ t) :
+    a i ∈ maximalIdeal A := by
+  have hL : S.lattice A 0 = Submodule.span A {S.u} := by
+    refine le_antisymm (Submodule.span_mono fun x hx => hx.eq_u) ?_
+    exact Submodule.span_le.2 (by rintro _ rfl; exact IsWord.nil.mem_lattice)
+  have hbu : ∀ j ∈ t, b j - S.u ∈ maximalIdeal A • S.lattice A 0 := fun j hj => by
+    obtain ⟨w, hw, h⟩ := hb j hj
+    rwa [hw.eq_u] at h
+  have ht : t = {i} := by
+    refine Finset.eq_singleton_iff_unique_mem.2 ⟨hi, fun j hj => hne j hj i hi ?_⟩
+    simpa using sub_mem (hbu j hj) (hbu i hi)
+  subst ht
+  rw [sum_singleton] at hsum
+  have h1 := sub_mem hsum (Submodule.smul_mem _ (a i) (hbu i hi))
+  rw [← smul_sub, sub_sub_cancel, hL] at h1
+  obtain ⟨e, he, h1⟩ := Submodule.mem_smul_span_singleton.1 h1
+  by_contra hai
+  have hunit : IsUnit (a i - e) := by
+    by_contra h
+    exact hai (by simpa using add_mem ((mem_maximalIdeal _).2 h) he)
+  refine hu ((hunit.smul_eq_zero).1 ?_)
+  rw [sub_smul, h1, sub_self]
+
 /-- **Distinct classes are linearly independent** modulo the maximal ideal. -/
 theorem coeff_mem_of_sum_mem (hu : S.u ≠ 0) {ι : Type*} {β : I →₀ ℕ} (t : Finset ι) (b : ι → V)
     (a : ι → A) (hb : ∀ i ∈ t, b i ∈ S.classes A β)
@@ -687,26 +735,7 @@ theorem coeff_mem_of_sum_mem (hu : S.u ≠ 0) {ι : Type*} {β : I →₀ ℕ} (
   induction n generalizing β t b a i with
   | zero =>
     obtain rfl := (Finsupp.degree_eq_zero_iff β).1 hn
-    have hL : S.lattice A 0 = Submodule.span A {S.u} := by
-      refine le_antisymm (Submodule.span_mono fun x hx => hx.eq_u) ?_
-      exact Submodule.span_le.2 (by rintro _ rfl; exact IsWord.nil.mem_lattice)
-    have hbu : ∀ j ∈ t, b j - S.u ∈ maximalIdeal A • S.lattice A 0 := fun j hj => by
-      obtain ⟨w, hw, h⟩ := hb j hj
-      rwa [hw.eq_u] at h
-    have ht : t = {i} := by
-      refine Finset.eq_singleton_iff_unique_mem.2 ⟨hi, fun j hj => hne j hj i hi ?_⟩
-      simpa using sub_mem (hbu j hj) (hbu i hi)
-    subst ht
-    rw [sum_singleton] at hsum
-    have h1 := sub_mem hsum (Submodule.smul_mem _ (a i) (hbu i hi))
-    rw [← smul_sub, sub_sub_cancel, hL] at h1
-    obtain ⟨e, he, h1⟩ := Submodule.mem_smul_span_singleton.1 h1
-    by_contra hai
-    have hunit : IsUnit (a i - e) := by
-      by_contra h
-      exact hai (by simpa using add_mem ((mem_maximalIdeal _).2 h) he)
-    refine hu ((hunit.smul_eq_zero).1 ?_)
-    rw [sub_smul, h1, sub_self]
+    exact coeff_mem_of_sum_mem_zero hu t b a hb hne hsum hi
   | succ n ih =>
     have hβ0 : β ≠ 0 := by rintro rfl; simp at hn
     obtain ⟨j, γ, y, hβ, hy, hcong⟩ := exists_raise_of_mem_classes hβ0 (hb i hi)
