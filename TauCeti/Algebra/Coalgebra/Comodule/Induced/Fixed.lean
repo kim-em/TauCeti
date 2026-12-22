@@ -9,43 +9,48 @@ public import Mathlib.RingTheory.Bialgebra.Hom
 public import TauCeti.Algebra.Coalgebra.Comodule.Induced.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Trivial
 public import TauCeti.Algebra.Coalgebra.Comodule.Weight.MonoidAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Induction to the trivial group is the invariant submodule
 
-Let `R` be a commutative ring, regarded as a coalgebra over itself: the coordinate ring of the
-trivial group. A coalgebra morphism `f : R →ₗc[R] D` is determined by the group-like element
-`f 1`, and for a right `D`-comodule `M` the induced comodule `Ind_f M = M □_D R` of
-`TauCeti.Comodule.induced` is a submodule of `M ⊗[R] R = M`. This file identifies it: a vector
-`m` lies in it exactly when `ρ(m) = m ⊗ f 1`, so that `Ind_f M` is the weight space of `f 1`.
+Let $`R` be a commutative ring, regarded as a coalgebra over itself: the coordinate ring of the
+trivial group. A coalgebra morphism $`f` from $`R` to $`D` is determined by the group-like element
+$`f(1)`, and for a right $`D`-comodule $`M` the induced comodule
+$`\operatorname{Ind}_f M = M \mathbin{\square}_D R` of {name}`TauCeti.Comodule.induced` is a
+submodule of $`M \otimes_{R} R = M`. This file identifies it: a vector $`m` lies in it exactly when
+$`\rho(m) = m \otimes f 1`, so that $`\operatorname{Ind}_f M` is the weight space of $`f(1)`.
 
-The case of interest is a bialgebra `K` and its unit `R → K`, which for `K = O(G)` is the
-comorphism of the map from `G` to the trivial group. The unit need not be surjective (it is not
-for the Laurent polynomial ring `R[ℤ]` over a nonzero ring `R`), and no surjectivity is used: the
-induced comodule is the submodule of invariants `TauCeti.Comodule.fixedSubcomodule R K M`, so
-that induction from `G` to the trivial group is the functor of `G`-invariants. The identification
-is evaluation at the identity (`TauCeti.Comodule.inducedEval`), and it is natural in `M`.
+The case of interest is a bialgebra $`K` and its unit $`R \to K`, which for $`K = O(G)` is the
+comorphism of the map from $`G` to the trivial group. The unit need not be surjective (it is not for
+the Laurent polynomial ring $`R[\mathbb{Z}]` over a nonzero ring $`R`), and no surjectivity is used:
+the induced comodule is the submodule of invariants {name}`TauCeti.Comodule.fixedSubcomodule` of
+$`R`, $`K` and $`M`, so that induction from $`G` to the trivial group is the functor of
+$`G`-invariants. The identification is evaluation at the identity
+({name}`TauCeti.Comodule.inducedEval`), and it is natural in $`M`.
 
 Two computations follow. For the trivial comodule the induced comodule is everything. For a
-comodule over a monoid algebra `R[G]` all of whose vectors have one weight `g ≠ 1`, such as the
-weight-one line of the multiplicative group, whose coordinate ring is `R[ℤ]`, it is zero.
+comodule over a monoid algebra $`R[G]` all of whose vectors have one weight $`g \ne 1`, such as the
+weight-one line of the multiplicative group, whose coordinate ring is $`R[\mathbb{Z}]`, it is zero.
 
 ## Main declarations
 
-* `TauCeti.Comodule.mem_induced_iff_coact_rid`: membership in `Ind_f M` for a coalgebra morphism
-  `f` out of the base ring.
-* `TauCeti.Comodule.inducedEquivWeightSpace`: `Ind_f M` is the weight space of the group-like
-  element `f 1`.
-* `TauCeti.Comodule.inducedUnitEquiv`: induction along the unit of a bialgebra is the fixed
-  subcomodule, naturally in the comodule (`TauCeti.Comodule.inducedUnitEquiv_inducedMap`).
-* `TauCeti.Comodule.induced_unitBialgHom_trivial`,
-  `TauCeti.Comodule.induced_unitBialgHom_eq_bot_of_weightSpace_eq_top` and
-  `TauCeti.Comodule.induced_unitBialgHom_groupLike_eq_bot`: the trivial comodule and the
+* {forward}`TauCeti.Comodule.mem_induced_iff_coact_rid`: membership in $`\operatorname{Ind}_f M` for
+  a coalgebra morphism $`f` out of the base ring.
+* {forward}`TauCeti.Comodule.inducedEquivWeightSpace`: $`\operatorname{Ind}_f M` is the weight space
+  of the group-like element $`f(1)`.
+* {forward}`TauCeti.Comodule.inducedUnitEquiv`: induction along the unit of a bialgebra is the fixed
+  subcomodule, naturally in the comodule ({forward}`TauCeti.Comodule.inducedUnitEquiv_inducedMap`).
+* {forward}`TauCeti.Comodule.induced_unitBialgHom_trivial`,
+  {forward}`TauCeti.Comodule.induced_unitBialgHom_eq_bot_of_weightSpace_eq_top` and
+  {forward}`TauCeti.Comodule.induced_unitBialgHom_groupLike_eq_bot`: the trivial comodule and the
   comodules of a single nontrivial weight.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., I.2.10 for fixed points and
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., I.2.10 for fixed points and
   I.3.3–I.3.4 for induction and reciprocity.
 -/
 
@@ -67,22 +72,23 @@ variable (f : R →ₗc[R] D)
 variable {M : Type w} [AddCommMonoid M] [Module R M] [Comodule R D M]
 variable {M' : Type x} [AddCommMonoid M'] [Module R M'] [Comodule R D M']
 
-/-- For a coalgebra morphism `f` out of the base ring, the tensor `m ⊗ 1` lies in the induced
-comodule exactly when `m` has coaction `m ⊗ f 1`. -/
+/-- For a coalgebra morphism {lean}`f` out of the base ring, the tensor $`m \otimes 1` lies in the
+induced comodule exactly when {lean}`m` has coaction $`m \otimes f 1`. -/
 theorem tmul_one_mem_induced_iff {m : M} :
     m ⊗ₜ[R] (1 : R) ∈ induced f M ↔ coact (R := R) (C := D) m = m ⊗ₜ[R] f 1 := by
   rw [mem_induced_iff, ← (TensorProduct.rid R (M ⊗[R] D)).injective.eq_iff]
   simp
 
-/-- For a coalgebra morphism `f` out of the base ring, a tensor in `M ⊗[R] R` lies in the induced
-comodule exactly when the corresponding vector of `M` has coaction `m ⊗ f 1`. -/
+/-- For a coalgebra morphism {lean}`f` out of the base ring, a tensor in $`M \otimes_{R} R` lies in
+the induced comodule exactly when the corresponding vector of {lean}`M` has coaction
+$`m \otimes f 1`. -/
 theorem mem_induced_iff_coact_rid {t : M ⊗[R] R} :
     t ∈ induced f M ↔
       coact (R := R) (C := D) (TensorProduct.rid R M t) = TensorProduct.rid R M t ⊗ₜ[R] f 1 := by
   rw [← tmul_one_mem_induced_iff, ← TensorProduct.rid_symm_apply, LinearEquiv.symm_apply_apply]
 
 /-- For a coalgebra morphism out of the base ring, evaluation at the identity is the canonical
-identification of `M ⊗[R] R` with `M`. -/
+identification of $`M \otimes_{R} R` with {lean}`M`. -/
 theorem inducedEval_eq_rid (t : induced f M) :
     letI := Corestrict (M := induced f M) f
     inducedEval f t = TensorProduct.rid R M (t : M ⊗[R] R) := by
@@ -90,9 +96,10 @@ theorem inducedEval_eq_rid (t : induced f M) :
     LinearMap.ext (CommSemiring.counit_apply R)
   simp [cofreeCounit_def, h]
 
-/-- **Induction from the base ring is a weight space.** For a coalgebra morphism
-`f : R →ₗc[R] D` with `f 1` the group-like element `c`, the induced comodule `Ind_f M` is the
-weight space of `c` in `M`, through the canonical identification of `M ⊗[R] R` with `M`. -/
+/-- *Induction from the base ring is a weight space.* For a coalgebra morphism
+{lean}`f : R →ₗc[R] D` with {lean}`f 1` the group-like element {lean}`c`, the induced comodule
+$`\operatorname{Ind}_f M` is the weight space of {lean}`c` in {lean}`M`, through the canonical
+identification of $`M \otimes_{R} R` with {lean}`M`. -/
 noncomputable def inducedEquivWeightSpace (c : GroupLike R D) (hc : f 1 = c) :
     induced f M ≃ₗ[R] _root_.GroupLike.weightSpace (M := M) c :=
   (induced f M).toSubmoduleEquiv ≪≫ₗ
@@ -100,14 +107,14 @@ noncomputable def inducedEquivWeightSpace (c : GroupLike R D) (hc : f 1 = c) :
       rw [Submodule.mem_map_equiv, Subcomodule.mem_toSubmodule, mem_induced_iff_coact_rid,
         LinearEquiv.apply_symm_apply, _root_.GroupLike.mem_weightSpace, hc])
 
-/-- The identification of `Ind_f M` with a weight space sends a tensor to the corresponding vector
-of `M`. -/
+/-- The identification of $`\operatorname{Ind}_f M` with a weight space sends a tensor to the
+corresponding vector of {lean}`M`. -/
 @[simp]
 theorem coe_inducedEquivWeightSpace_apply (c : GroupLike R D) (hc : f 1 = c) (t : induced f M) :
     (inducedEquivWeightSpace f c hc t : M) = TensorProduct.rid R M (t : M ⊗[R] R) := by
   simp [inducedEquivWeightSpace]
 
-/-- The inverse identification sends a weight vector `m` to `m ⊗ 1`. -/
+/-- The inverse identification sends a weight vector {lean}`m` to $`m \otimes 1`. -/
 @[simp]
 theorem coe_inducedEquivWeightSpace_symm_apply (c : GroupLike R D) (hc : f 1 = c)
     (m : _root_.GroupLike.weightSpace (M := M) c) :
@@ -115,8 +122,8 @@ theorem coe_inducedEquivWeightSpace_symm_apply (c : GroupLike R D) (hc : f 1 = c
       (m : M) ⊗ₜ[R] (1 : R) := by
   simp [inducedEquivWeightSpace]
 
-/-- The identification of `Ind_f M` with a weight space is natural in the coefficient
-comodule. -/
+/-- The identification of $`\operatorname{Ind}_f M` with a weight space is natural in the
+coefficient comodule. -/
 theorem inducedEquivWeightSpace_inducedMap (c : GroupLike R D) (hc : f 1 = c)
     (h : Hom R D M M') (t : induced f M) :
     (inducedEquivWeightSpace f c hc (inducedMap f h t) : M') =
@@ -132,17 +139,18 @@ variable {K : Type v} [Semiring K] [Bialgebra R K]
 variable {M : Type w} [AddCommMonoid M] [Module R M] [Comodule R K M]
 variable {M' : Type x} [AddCommMonoid M'] [Module R M'] [Comodule R K M']
 
-/-- A tensor in `M ⊗[R] R` lies in the comodule induced along the unit of a bialgebra exactly
-when the corresponding vector of `M` is invariant. -/
+/-- A tensor in $`M \otimes_{R} R` lies in the comodule induced along the unit of a bialgebra
+exactly when the corresponding vector of {lean}`M` is invariant. -/
 theorem mem_induced_unitBialgHom_iff {t : M ⊗[R] R} :
     t ∈ induced (Bialgebra.unitBialgHom R K).toCoalgHom M ↔
       TensorProduct.rid R M t ∈ fixedSubcomodule R K M := by
   rw [mem_induced_iff_coact_rid, mem_fixedSubcomodule, BialgHom.toCoalgHom_apply, map_one]
 
 variable (R K M) in
-/-- **Induction to the trivial group is the invariant submodule.** For a bialgebra `K` over `R`
-and a right `K`-comodule `M`, the comodule induced along the unit `R → K` is the fixed subcomodule
-of `M`, through the canonical identification of `M ⊗[R] R` with `M`. -/
+/-- *Induction to the trivial group is the invariant submodule.* For a bialgebra {lean}`K` over
+{lean}`R` and a right {lean}`K`-comodule {lean}`M`, the comodule induced along the unit $`R \to K`
+is the fixed subcomodule of {lean}`M`, through the canonical identification of $`M \otimes_{R} R`
+with {lean}`M`. -/
 noncomputable def inducedUnitEquiv :
     induced (Bialgebra.unitBialgHom R K).toCoalgHom M ≃ₗ[R] fixedSubcomodule R K M :=
   inducedEquivWeightSpace (Bialgebra.unitBialgHom R K).toCoalgHom 1
@@ -153,13 +161,13 @@ noncomputable def inducedUnitEquiv :
     (fixedSubcomodule R K M).toSubmoduleEquiv.symm
 
 /-- The identification of unit induction with the invariants sends a tensor to the corresponding
-vector of `M`. -/
+vector of {lean}`M`. -/
 @[simp]
 theorem coe_inducedUnitEquiv_apply (t : induced (Bialgebra.unitBialgHom R K).toCoalgHom M) :
     (inducedUnitEquiv R K M t : M) = TensorProduct.rid R M (t : M ⊗[R] R) := by
   simp [inducedUnitEquiv]
 
-/-- The inverse identification sends an invariant vector `m` to `m ⊗ 1`. -/
+/-- The inverse identification sends an invariant vector {lean}`m` to $`m \otimes 1`. -/
 @[simp]
 theorem coe_inducedUnitEquiv_symm_apply (m : fixedSubcomodule R K M) :
     (((inducedUnitEquiv R K M).symm m :
@@ -181,7 +189,7 @@ section Examples
 variable (R : Type u) [CommRing R]
 
 /-- Induction of a trivial comodule along the unit of a bialgebra is the whole of
-`M ⊗[R] R`: every vector of a trivial comodule is invariant. -/
+$`M \otimes_{R} R`: every vector of a trivial comodule is invariant. -/
 theorem induced_unitBialgHom_trivial (K : Type v) [Semiring K] [Bialgebra R K]
     (M : Type w) [AddCommMonoid M] [Module R M] :
     letI := Comodule.trivial (R := R) (C := K) (M := M)
@@ -191,10 +199,10 @@ theorem induced_unitBialgHom_trivial (K : Type v) [Semiring K] [Bialgebra R K]
     simp [mem_induced_unitBialgHom_iff]
 
 variable {R} in
-/-- Induction along the unit of a monoid algebra `R[G]` kills a comodule all of whose vectors
-have the same weight `g ≠ 1`: such a comodule has no nonzero invariant. For
-`G = Multiplicative ℤ` this is the vanishing of the induction of a nontrivial character of the
-multiplicative group to the trivial group. -/
+/-- Induction along the unit of a monoid algebra $`R[G]` kills a comodule all of whose vectors have
+the same weight $`g \ne 1`: such a comodule has no nonzero invariant. For
+{forward_lean}`G = Multiplicative ℤ` this is the vanishing of the induction of a nontrivial
+character of the multiplicative group to the trivial group. -/
 theorem induced_unitBialgHom_eq_bot_of_weightSpace_eq_top {G : Type v} [Monoid G]
     {V : Type w} [AddCommMonoid V] [Module R V] [Comodule R (MonoidAlgebra R G) V]
     {g : G} (hg : g ≠ 1) (hV : weightSpace R G V g = ⊤) :
@@ -210,9 +218,9 @@ theorem induced_unitBialgHom_eq_bot_of_weightSpace_eq_top {G : Type v} [Monoid G
     exact weightProj_of_mem_of_ne hg.symm hg'
 
 variable {R} in
-/-- Induction along the unit of a monoid algebra `R[G]` kills the module `M` with coaction
-`m ↦ m ⊗ g` for `g ≠ 1`. For `G = Multiplicative ℤ` and `M = R` this is the line of weight `g`
-of the multiplicative group. -/
+/-- Induction along the unit of a monoid algebra $`R[G]` kills the module {lean}`M` with coaction
+$`m \mapsto m \otimes g` for $`g \ne 1`. For {forward_lean}`G = Multiplicative ℤ` and $`M = R` this
+is the line of weight {lean}`g` of the multiplicative group. -/
 theorem induced_unitBialgHom_groupLike_eq_bot {G : Type v} [Monoid G] {g : G} (hg : g ≠ 1)
     (M : Type w) [AddCommMonoid M] [Module R M] :
     letI : Comodule R (MonoidAlgebra R G) M := groupLike (R := R) (M := M)

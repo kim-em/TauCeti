@@ -9,16 +9,18 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Corestrict.EssImage
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Corestrict.Surjective
 public import TauCeti.Algebra.Coalgebra.Subcoalgebra.Range
 
+set_option doc.verso true
+
 /-!
 # The image of corestriction on finite comodules
 
-For a coalgebra map `f : C →ₗc[k] D`, factor corestriction through the finite comodules
-over the image coalgebra. The first functor is surjective up to subquotients by
-`CoalgHom.exists_mono_epi_of_surjective`, and the second is fully faithful.
+For a coalgebra map $`f` from $`C` to $`D` over $`k`, factor corestriction through the finite
+comodules over the image coalgebra. The first functor is surjective up to subquotients by
+{name}`CoalgHom.exists_mono_epi_of_surjective`, and the second is fully faithful.
 
-Consequently the image in the sense of Etingof–Gelaki–Nikshych–Ostrik, *Tensor Categories*,
+Consequently the image in the sense of Etingof–Gelaki–Nikshych–Ostrik, _Tensor Categories_,
 Definition 1.8.18, consists exactly of finite comodules with coefficients in the range of
-`f`. For this image one takes subquotients, even when the essential image of corestriction
+$`f`. For this image one takes subquotients, even when the essential image of corestriction
 itself is smaller.
 -/
 

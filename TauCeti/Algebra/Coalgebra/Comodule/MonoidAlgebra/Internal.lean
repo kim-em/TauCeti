@@ -7,22 +7,25 @@ module
 
 public import Mathlib.Algebra.DirectSum.Decomposition
 public import TauCeti.Algebra.Coalgebra.Comodule.MonoidAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comodules from internal weight decompositions
 
-An internal direct sum indexed by `G` determines a comodule over the coalgebra `R[G]`:
-a vector in the `g`-summand coacts as `v ↦ v ⊗ [g]`. No basis of a summand is needed.
-When `G` is an abelian group, this is the representation of the diagonalizable group
-with character group `G` attached to the decomposition.
+An internal direct sum indexed by $`G` determines a comodule over the coalgebra $`R[G]`:
+a vector in the $`g`-summand coacts as $`v \mapsto v \otimes [g]`. No basis of a summand is needed.
+When $`G` is an abelian group, this is the representation of the diagonalizable group
+with character group $`G` attached to the decomposition.
 
-`DirectSum.IsInternal.monoidAlgebraComodule` constructs this comodule, and
-`DirectSum.IsInternal.weightSpace_monoidAlgebraComodule` recovers the original summands.
+{forward}`DirectSum.IsInternal.monoidAlgebraComodule` constructs this comodule, and
+{forward}`DirectSum.IsInternal.weightSpace_monoidAlgebraComodule` recovers the original summands.
 The homogeneous-vector equation uniquely determines the comodule.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2 (diagonalizable groups).
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2 (diagonalizable groups).
 -/
 
 public section

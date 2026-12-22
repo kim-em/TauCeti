@@ -11,43 +11,48 @@ public import Mathlib.RingTheory.HopfAlgebra.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Corestrict
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Adjoin
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Comul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coefficient matrix of a comodule with a finite basis
 
-For a right comodule `M` over `C` with a finite basis `(eⱼ)` and coordinate functionals `(eⁱ)`,
-the matrix coefficients `c(eⁱ, eⱼ)` assemble into a square matrix over `C`. The comodule laws say
-that this matrix is multiplicative under comultiplication and specializes to the identity matrix
-under the counit.
+For a right comodule $`M` over $`C` with a finite basis $`(e_j)` and coordinate functionals
+$`(e^i)`, the matrix coefficients $`c(e^i, e_j)` assemble into a square matrix over $`C`. The
+comodule laws say that this matrix is multiplicative under comultiplication and specializes to the
+identity matrix under the counit.
 
-When `C` is a Hopf algebra, the antipode identities say that the entrywise antipode transform is a
+When $`C` is a Hopf algebra, the antipode identities say that the entrywise antipode transform is a
 two-sided inverse of the coefficient matrix; over a commutative Hopf algebra its determinant is
 therefore a unit. Over a commutative bialgebra the determinant is group-like, so it is a
 character of the represented group: the determinant character of the comodule.
 
 ## Main declarations
 
-* `TauCeti.Comodule.coefficientMatrix`: the matrix of basis matrix coefficients.
-* `TauCeti.Comodule.coefficientMatrix_corestrict`: corestriction maps every coefficient entry
-  along the coalgebra morphism.
-* `TauCeti.Comodule.coact_basis_eq_sum_coefficientMatrix`: the coaction of a basis vector is the
-  corresponding column of the coefficient matrix.
-* `Module.Basis.matrixCoefficientSubmodule_le_of_coefficientMatrix_mem` and
-  `Module.Basis.mem_matrixCoefficientSubmodule_iff_exists_matrix`: span and linear-combination
-  characterizations of the matrix-coefficient submodule via entries of `coefficientMatrix`.
-* `TauCeti.Comodule.comul_coefficientMatrix_eq_sum`, `Module.Basis.coefficientMatrixRepr`, and
-  `TauCeti.Comodule.counit_coefficientMatrix`: the coalgebra identities and `Coalgebra.Repr`
-  packaging.
-* `TauCeti.Comodule.coefficientMatrix_mul_map_antipode` and
-  `TauCeti.Comodule.map_antipode_mul_coefficientMatrix`: the two inverse-matrix identities.
-* `TauCeti.Comodule.isUnit_det_coefficientMatrix`: the determinant is a unit.
-* `TauCeti.Comodule.isGroupLikeElem_det_coefficientMatrix`: over a commutative bialgebra, the
-  determinant is group-like, the determinant character of the comodule.
+* {forward}`TauCeti.Comodule.coefficientMatrix`: the matrix of basis matrix coefficients.
+* {forward}`TauCeti.Comodule.coefficientMatrix_corestrict`: corestriction maps every coefficient
+  entry along the coalgebra morphism.
+* {forward}`TauCeti.Comodule.coact_basis_eq_sum_coefficientMatrix`: the coaction of a basis vector
+  is the corresponding column of the coefficient matrix.
+* {forward}`Module.Basis.matrixCoefficientSubmodule_le_of_coefficientMatrix_mem` and
+  {forward}`Module.Basis.mem_matrixCoefficientSubmodule_iff_exists_matrix`: span and
+  linear-combination characterizations of the matrix-coefficient submodule via entries of
+  {forward (full := TauCeti.Comodule.coefficientMatrix)}`coefficientMatrix`.
+* {forward}`TauCeti.Comodule.comul_coefficientMatrix_eq_sum`,
+  {forward}`Module.Basis.coefficientMatrixRepr`, and
+  {forward}`TauCeti.Comodule.counit_coefficientMatrix`: the coalgebra identities and
+  {name}`Coalgebra.Repr` packaging.
+* {forward}`TauCeti.Comodule.coefficientMatrix_mul_map_antipode` and
+  {forward}`TauCeti.Comodule.map_antipode_mul_coefficientMatrix`: the two inverse-matrix identities.
+* {forward}`TauCeti.Comodule.isUnit_det_coefficientMatrix`: the determinant is a unit.
+* {forward}`TauCeti.Comodule.isGroupLikeElem_det_coefficientMatrix`: over a commutative bialgebra,
+  the determinant is group-like, the determinant character of the comodule.
 
 ## References
 
 This is the standard coefficient matrix of a finite free corepresentation; see Sweedler, *Hopf
-Algebras*, Chapter 2, and Milne, *Algebraic Groups* (2017), Chapter 4, Remark 4.1.
+Algebras*, Chapter 2, and Milne, _Algebraic Groups_ (2017), Chapter 4, Remark 4.1.
 -/
 
 public section
@@ -70,13 +75,14 @@ variable [AddCommMonoid C] [Module R C] [Coalgebra R C] [Comodule R C M]
 
 /-- The matrix of basis matrix coefficients of a comodule.
 
-If `eⱼ` is a basis and `eⁱ` its coordinate functionals, the `(i, j)` entry is `c(eⁱ, eⱼ)`. -/
+If $`e_j` is a basis and $`e^i` its coordinate functionals, the $`(i, j)` entry is $`c(e^i, e_j)`.
+-/
 def coefficientMatrix (b : Basis ι R M) : Matrix ι ι C :=
   fun i j ↦ matrixCoefficient (R := R) (C := C) (b.coord i) (b j)
 
 /-- An entry of the coefficient matrix is the corresponding basis matrix coefficient.
 
-This is not a `simp` lemma: the coefficient matrix is the normal form, and the coalgebra
+This is not a {tactic}`simp` lemma: the coefficient matrix is the normal form, and the coalgebra
 identities below are stated for its entries. -/
 theorem coefficientMatrix_apply (b : Basis ι R M) (i j : ι) :
     coefficientMatrix (C := C) b i j =
@@ -109,7 +115,7 @@ theorem counit_coefficientMatrix [DecidableEq ι] (b : Basis ι R M) (i j : ι) 
   rw [coefficientMatrix_apply, counit_matrixCoefficient]
   simpa only [Basis.coord_apply, eq_comm] using b.repr_self_apply j i
 
-/-- A submodule containing every entry of `coefficientMatrix b` contains the entire
+/-- A submodule containing every entry of {lean}`coefficientMatrix (C := C) b` contains the entire
 matrix-coefficient submodule. -/
 theorem _root_.Module.Basis.matrixCoefficientSubmodule_le_of_coefficientMatrix_mem [Finite ι]
     (b : Basis ι R M) {P : Submodule R C} (h : ∀ i j, coefficientMatrix (C := C) b i j ∈ P) :
@@ -136,8 +142,9 @@ theorem coact_basis_eq_sum_coefficientMatrix (b : Basis ι R M) (j : ι) :
       ∑ i, b i ⊗ₜ[R] coefficientMatrix (C := C) b i j :=
   coact_eq_sum_basis_matrixCoefficient (C := C) b (b j)
 
-/-- An element of `C` belongs to the matrix-coefficient submodule of a comodule with finite basis
-`b` precisely when it is an `R`-linear combination of entries of `coefficientMatrix b`. -/
+/-- An element of {lean}`C` belongs to the matrix-coefficient submodule of a comodule with finite
+basis {lean}`b` precisely when it is an {lean}`R`-linear combination of entries of
+{lean}`coefficientMatrix (C := C) b`. -/
 theorem _root_.Module.Basis.mem_matrixCoefficientSubmodule_iff_exists_matrix (b : Basis ι R M)
     {x : C} : x ∈ matrixCoefficientSubmodule (R := R) (C := C) (M := M) ↔
       ∃ X : Matrix ι ι R, x = ∑ i, ∑ j, X i j • coefficientMatrix (C := C) b i j := by
@@ -162,8 +169,8 @@ theorem comul_coefficientMatrix_eq_sum (b : Basis ι R M) (i j : ι) :
       ∑ k, coefficientMatrix (C := C) b i k ⊗ₜ[R] coefficientMatrix (C := C) b k j :=
   comul_matrixCoefficient_eq_sum (C := C) b (b.coord i) (b j)
 
-/-- The finite-basis comultiplication expansion of `coefficientMatrix b i j`, packaged as a
-`Coalgebra.Repr`. -/
+/-- The finite-basis comultiplication expansion of {lean}`coefficientMatrix (C := C) b i j`,
+packaged as a {name}`Coalgebra.Repr`. -/
 def _root_.Module.Basis.coefficientMatrixRepr (b : Basis ι R M) (i j : ι) :
     Coalgebra.Repr R (coefficientMatrix (C := C) b i j) ι where
   index := Finset.univ
@@ -171,17 +178,19 @@ def _root_.Module.Basis.coefficientMatrixRepr (b : Basis ι R M) (i j : ι) :
   right k := coefficientMatrix (C := C) b k j
   eq := (comul_coefficientMatrix_eq_sum (C := C) b i j).symm
 
-/-- The index finset of `b.coefficientMatrixRepr i j` is `Finset.univ`. -/
+/-- The index finset of {lean}`b.coefficientMatrixRepr (C := C) i j` is {name}`Finset.univ`. -/
 @[simp]
 theorem _root_.Module.Basis.coefficientMatrixRepr_index (b : Basis ι R M) (i j : ι) :
     (b.coefficientMatrixRepr (C := C) i j).index = Finset.univ := (rfl)
 
-/-- The `k`-th left leg of `b.coefficientMatrixRepr i j` is `coefficientMatrix b i k`. -/
+/-- The {lean}`k`-th left leg of {lean}`b.coefficientMatrixRepr (C := C) i j` is
+{lean}`coefficientMatrix (C := C) b i k`. -/
 @[simp]
 theorem _root_.Module.Basis.coefficientMatrixRepr_left (b : Basis ι R M) (i j k : ι) :
     (b.coefficientMatrixRepr (C := C) i j).left k = coefficientMatrix (C := C) b i k := (rfl)
 
-/-- The `k`-th right leg of `b.coefficientMatrixRepr i j` is `coefficientMatrix b k j`. -/
+/-- The {lean}`k`-th right leg of {lean}`b.coefficientMatrixRepr (C := C) i j` is
+{lean}`coefficientMatrix (C := C) b k j`. -/
 @[simp]
 theorem _root_.Module.Basis.coefficientMatrixRepr_right (b : Basis ι R M) (i j k : ι) :
     (b.coefficientMatrixRepr (C := C) i j).right k = coefficientMatrix (C := C) b k j := (rfl)
@@ -192,9 +201,9 @@ section HopfAlgebra
 
 variable [Semiring C] [HopfAlgebra R C] [Comodule R C M] [Fintype ι]
 
-/-- Multiplying the matrix of basis coefficients by its entrywise antipode transform gives the
-image under `algebraMap` of a single basis coordinate: taking `p` and `q` basis indices, the
-right-hand side is `1` when they agree and `0` otherwise. -/
+/-- Multiplying the matrix of basis coefficients by its entrywise antipode transform gives the image
+under {name}`algebraMap` of a single basis coordinate: taking {lean}`p` and {lean}`q` basis indices,
+the right-hand side is $`1` when they agree and $`0` otherwise. -/
 theorem sum_matrixCoefficient_mul_antipode_eq_algebraMap (b : Basis ι R M) (p q : ι) :
     (∑ x : ι, matrixCoefficient (R := R) (C := C) (b.coord p) (b x) *
         HopfAlgebra.antipode R
@@ -204,8 +213,8 @@ theorem sum_matrixCoefficient_mul_antipode_eq_algebraMap (b : Basis ι R M) (p q
     b.coefficientMatrixRepr_right, counit_matrixCoefficient] using
     HopfAlgebra.sum_mul_antipode_eq_algebraMap_counit (b.coefficientMatrixRepr (C := C) p q)
 
-/-- The opposite multiplication order of `sum_matrixCoefficient_mul_antipode_eq_algebraMap`: the
-entrywise antipode transform is also a left inverse of the matrix of basis coefficients. -/
+/-- The opposite multiplication order of {name}`sum_matrixCoefficient_mul_antipode_eq_algebraMap`:
+the entrywise antipode transform is also a left inverse of the matrix of basis coefficients. -/
 theorem sum_antipode_mul_matrixCoefficient_eq_algebraMap (b : Basis ι R M) (p q : ι) :
     (∑ x : ι, HopfAlgebra.antipode R
           (matrixCoefficient (R := R) (C := C) (b.coord p) (b x)) *
@@ -261,7 +270,7 @@ variable {R : Type u} {C : Type v} {M : Type w} {ι : Type x}
 variable [CommRing R] [CommRing C] [Bialgebra R C]
 variable [AddCommMonoid M] [Module R M] [Comodule R C M] [Fintype ι] [DecidableEq ι]
 
-/-- **The determinant of a finite free comodule is a character.** The determinant of its
+/-- *The determinant of a finite free comodule is a character.* The determinant of its
 coefficient matrix is group-like. -/
 theorem isGroupLikeElem_det_coefficientMatrix (b : Basis ι R M) :
     IsGroupLikeElem R (Matrix.det (coefficientMatrix (C := C) b)) := by

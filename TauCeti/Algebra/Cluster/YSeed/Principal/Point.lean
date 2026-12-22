@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Cluster.Laurent.FrozenOrder
 public import TauCeti.Algebra.Cluster.YSeed.Points
 public import TauCeti.Algebra.Cluster.YSeed.Principal.Basic
 
+set_option doc.verso true
+
 /-!
 # Subtraction-free principal coordinates
 
@@ -19,7 +21,7 @@ subtraction-free representatives of the F-polynomials.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, Compositio Mathematica
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, Compositio Mathematica
   143 (2007), §3, Definition 3.1 (principal coefficients) and Definition 3.3 (F-polynomials).
 -/
 

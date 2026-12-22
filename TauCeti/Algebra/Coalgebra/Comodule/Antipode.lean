@@ -7,27 +7,36 @@ module
 
 public import Mathlib.RingTheory.HopfAlgebra.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Antipode identities for comodules over a commutative Hopf algebra
 
-Let `N` be a right comodule over a commutative Hopf algebra `H`. The map
-`TauCeti.Comodule.mulCoact : H ⊗[R] N → N ⊗[R] H`, `h ⊗ n ↦ ∑ n₀ ⊗ h n₁`, multiplies the coaction
-by `h` in the `H` factor. Geometrically, for `G = Spec H` acting on `N`, it is the shear
-`(g, n) ↦ (g n, g)`. Its inverse is built from the antipode `S`: it is the composite of the
-coaction on the `N` factor with `TauCeti.Comodule.antipodeShear`, `(n ⊗ c) ⊗ h ↦ S c h ⊗ n`,
-so that `n ⊗ h ↦ ∑ S n₁ h ⊗ n₀`.
+Let $`N` be a right comodule over a commutative Hopf algebra $`H`. The map
+{forward}`TauCeti.Comodule.mulCoact` $`\colon H \otimes_R N \to N \otimes_R H`,
+$`h \otimes n \mapsto \sum n_0 \otimes h n_1`, multiplies the coaction by $`h`
+in the $`H` factor. Geometrically, for $`G = \operatorname{Spec} H` acting on
+$`N`, it is the shear $`(g, n) \mapsto (g n, g)`. Its inverse is built from the antipode
+$`S`: it is the composite of the coaction on the $`N` factor with
+{forward}`TauCeti.Comodule.antipodeShear`, $`(n \otimes c) \otimes h \mapsto S c h \otimes n`, so
+that $`n \otimes h \mapsto \sum S n_1 h \otimes n_0`.
 
 ## Main definitions
 
-* `TauCeti.Comodule.antipodeShear`: the map `(n ⊗ c) ⊗ h ↦ S c h ⊗ n`.
-* `TauCeti.Comodule.mulCoact`: the map `h ⊗ n ↦ ∑ n₀ ⊗ h n₁`.
-* `TauCeti.Comodule.mulCoactEquiv`: `TauCeti.Comodule.mulCoact` as a linear equivalence.
+* {forward}`TauCeti.Comodule.antipodeShear`: the map
+  $`(n \otimes c) \otimes h \mapsto S c h \otimes n`.
+* {forward}`TauCeti.Comodule.mulCoact`: the map $`h \otimes n \mapsto \sum n_0 \otimes h n_1`.
+* {forward}`TauCeti.Comodule.mulCoactEquiv`: {forward}`TauCeti.Comodule.mulCoact` as a linear
+  equivalence.
 
 ## Main results
 
-* `TauCeti.Comodule.mulCoact_antipodeShear_coact` and `TauCeti.Comodule.antipodeShear_mulCoact`:
-  `n ⊗ h ↦ ∑ S n₁ h ⊗ n₀` is a two-sided inverse of `TauCeti.Comodule.mulCoact`.
+* {forward}`TauCeti.Comodule.mulCoact_antipodeShear_coact` and
+  {forward}`TauCeti.Comodule.antipodeShear_mulCoact`:
+  $`n \otimes h \mapsto \sum S n_1 h \otimes n_0` is a two-sided inverse of
+  {forward}`TauCeti.Comodule.mulCoact`.
 -/
 
 public section
@@ -45,7 +54,8 @@ section Bialgebra
 variable [Semiring H] [Bialgebra R H] [Comodule R H N]
 
 variable (R H N) in
-/-- The map `h ⊗ n ↦ (1 ⊗ h) • coact n = ∑ n₀ ⊗ h n₁`. -/
+/-- The map
+$`h \otimes n \mapsto (1 \otimes h) \cdot \operatorname{coact}(n) = \sum n_0 \otimes h n_1`. -/
 noncomputable def mulCoact : H ⊗[R] N →ₗ[R] N ⊗[R] H :=
   TensorProduct.lift ((LinearMap.lTensorHom N ∘ₗ LinearMap.mul R H).compl₂
     (Comodule.coact (R := R) (C := H)))
@@ -63,7 +73,7 @@ section HopfAlgebra
 variable [Semiring H] [HopfAlgebra R H]
 
 variable (R H N) in
-/-- The map `(n ⊗ c) ⊗ h ↦ S c * h ⊗ n`, where `S` is the antipode. -/
+/-- The map $`(n \otimes c) \otimes h \mapsto S c \cdot h \otimes n`, where $`S` is the antipode. -/
 noncomputable def antipodeShear : (N ⊗[R] H) ⊗[R] H →ₗ[R] H ⊗[R] N :=
   (TensorProduct.comm R N H).toLinearMap ∘ₗ
     (LinearMap.mul' R H ∘ₗ (HopfAlgebra.antipode R).rTensor H).lTensor N ∘ₗ
@@ -80,8 +90,9 @@ section CommHopfAlgebra
 
 variable [CommSemiring H] [HopfAlgebra R H] [Comodule R H N]
 
-/-- `∑ (1 ⊗ S n₁ h) • coact n₀ = n ⊗ h`: the map `n ⊗ h ↦ ∑ S n₁ h ⊗ n₀` is a right inverse of
-`TauCeti.Comodule.mulCoact`. -/
+/-- $`\sum (1 \otimes S n_1 h) \cdot \operatorname{coact}(n_0) = n \otimes h`: the map
+$`n \otimes h \mapsto \sum S n_1 h \otimes n_0` is a right inverse of
+{name}`TauCeti.Comodule.mulCoact`. -/
 theorem mulCoact_antipodeShear_coact (n : N) (h : H) :
     mulCoact R H N (antipodeShear R H N (Comodule.coact (R := R) (C := H) n ⊗ₜ h)) =
       n ⊗ₜ h := by
@@ -105,8 +116,10 @@ theorem mulCoact_antipodeShear_coact (n : N) (h : H) :
   rw [← LinearMap.comp_assoc, LinearMap.lTensor_comp_apply, Comodule.lTensor_counit_coact]
   simp
 
-/-- The antipode shear of `(1 ⊗ h) • coact m = ∑ m₀ ⊗ h m₁` is `∑ S m₁ h m₂ ⊗ m₀ = h ⊗ m`: the map
-`n ⊗ h ↦ ∑ S n₁ h ⊗ n₀` is a left inverse of `TauCeti.Comodule.mulCoact`. -/
+/-- The antipode shear of $`(1 \otimes h) \cdot \operatorname{coact}(m) = \sum m_0 \otimes h m_1` is
+$`\sum S m_1 h m_2 \otimes m_0 = h \otimes m`: the map
+$`n \otimes h \mapsto \sum S n_1 h \otimes n_0` is a left inverse of
+{name}`TauCeti.Comodule.mulCoact`. -/
 theorem antipodeShear_mulCoact (h : H) (m : N) :
     antipodeShear R H N
         ((Comodule.coact (R := R) (C := H)).rTensor H (mulCoact R H N (h ⊗ₜ m))) =
@@ -135,7 +148,9 @@ theorem antipodeShear_mulCoact (h : H) (m : N) :
       TensorProduct.smul_tmul]
 
 variable (R H N) in
-/-- `TauCeti.Comodule.mulCoact` as a linear equivalence, with inverse `n ⊗ h ↦ ∑ S n₁ h ⊗ n₀`. -/
+/-- {name}`TauCeti.Comodule.mulCoact` as a linear equivalence, with inverse
+$`n \otimes h \mapsto \sum S n_1 h \otimes n_0`.
+-/
 noncomputable def mulCoactEquiv : H ⊗[R] N ≃ₗ[R] N ⊗[R] H :=
   LinearEquiv.ofLinearMap (mulCoact R H N)
     (antipodeShear R H N ∘ₗ (Comodule.coact (R := R) (C := H)).rTensor H)

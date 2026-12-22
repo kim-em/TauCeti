@@ -9,36 +9,39 @@ public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.ScalarExtension.Monoidal
 public import TauCeti.Algebra.Coalgebra.Comodule.PointsAction
 import TauCeti.CategoryTheory.Monoidal.Rigid.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Point actions on the scalar extension of finite comodules
 
-An `A`-valued point `g` of a bialgebra `H` over a commutative semiring `R` acts on the scalar
-extension `A ⊗[R] M` of every comodule `M` by `TauCeti.Comodule.endOfPoint`. On finite comodules
-these actions are natural in `M` and compatible with tensor products, so they form a monoidal
-natural endomorphism of scalar extension (`TauCeti.FGComoduleCat.endOfPointNatTrans`). No antipode
-is required.
+An $`A`-valued point $`g` of a bialgebra $`H` over a commutative semiring $`R` acts on the scalar
+extension $`A \otimes_{R} M` of every comodule $`M` by {name}`TauCeti.Comodule.endOfPoint`. On
+finite comodules these actions are natural in $`M` and compatible with tensor products, so they form
+a monoidal natural endomorphism of scalar extension
+({forward}`TauCeti.FGComoduleCat.endOfPointNatTrans`). No antipode is required.
 
 A monoidal natural transformation between strong monoidal functors is compatible with the
 comparisons of duals, through both the evaluation
-(`CategoryTheory.NatTrans.app_comp_mapRightDualIso_hom_comp_rightAdjointMate`) and the coevaluation
-(`CategoryTheory.NatTrans.rightAdjointMate_comp_mapRightDualIso_inv_comp_app`). So on an object
-`M` with a left dual `ᘁM`, the mate of the action on `ᘁM` is a two-sided inverse of the action on
-`M`, and every point acts bijectively on `A ⊗[R] M`
-(`TauCeti.FGComoduleCat.bijective_endOfPoint_of_hasLeftDual`). This is how rigidity of finite
-comodules makes point actions invertible before any antipode is known.
+({name}`CategoryTheory.NatTrans.app_comp_mapRightDualIso_hom_comp_rightAdjointMate`) and the
+coevaluation ({name}`CategoryTheory.NatTrans.rightAdjointMate_comp_mapRightDualIso_inv_comp_app`).
+So on an object $`M` with a left dual $`{}^{\vee}M`, the mate of the action on $`{}^{\vee}M` is a
+two-sided inverse of the action on $`M`, and every point acts bijectively on $`A \otimes_{R} M`
+({forward}`TauCeti.FGComoduleCat.bijective_endOfPoint_of_hasLeftDual`). This is how rigidity of
+finite comodules makes point actions invertible before any antipode is known.
 
 ## Main declarations
 
-* `TauCeti.FGComoduleCat.endOfPointNatTrans`: the action of a point as a natural endomorphism of
-  scalar extension of finite comodules, monoidal by
-  `TauCeti.FGComoduleCat.isMonoidal_endOfPointNatTrans`.
-* `TauCeti.FGComoduleCat.bijective_endOfPoint_of_hasLeftDual`: every point acts bijectively on a
-  finite comodule with a left dual.
+* {forward}`TauCeti.FGComoduleCat.endOfPointNatTrans`: the action of a point as a natural
+  endomorphism of scalar extension of finite comodules, monoidal by
+  {forward}`TauCeti.FGComoduleCat.isMonoidal_endOfPointNatTrans`.
+* {forward}`TauCeti.FGComoduleCat.bijective_endOfPoint_of_hasLeftDual`: every point acts bijectively
+  on a finite comodule with a left dual.
 
 ## References
 
-* P. Deligne and J. S. Milne, *Tannakian categories*, in *Hodge cycles, motives, and Shimura
+* P. Deligne and J. S. Milne, _Tannakian categories_, in *Hodge cycles, motives, and Shimura
   varieties*, Lecture Notes in Math. 900 (1982), Proposition 1.13 and the proof of
   Theorem 2.11.
 -/
@@ -58,10 +61,10 @@ variable (R : Type u) [CommSemiring R]
 variable (H : Type v) [Semiring H] [Bialgebra R H]
 variable (A : Type x) [CommSemiring A] [Algebra R A]
 
-/-- An `A`-valued point `g` of a bialgebra acts on the scalar extension of every finite comodule
-by `TauCeti.Comodule.endOfPoint`; these actions form a natural endomorphism of scalar extension.
-For a Hopf algebra this is the underlying natural transformation of the automorphism
-`TauCeti.Tannaka.fgPointNatIsoHom R H A g`; here no antipode is required. -/
+/-- An {lean}`A`-valued point {lean}`g` of a bialgebra acts on the scalar extension of every finite
+comodule by {name}`TauCeti.Comodule.endOfPoint`; these actions form a natural endomorphism of scalar
+extension. For a Hopf algebra this is the underlying natural transformation of the automorphism
+$`\operatorname{fgPointNatIsoHom}(R, H, A, g)`; here no antipode is required. -/
 noncomputable def endOfPointNatTrans (g : H →ₐ[R] A) :
     scalarExtensionFunctor.{u, v, w, x} R H A ⟶ scalarExtensionFunctor R H A where
   app M := eqToHom (scalarExtensionFunctor_obj R H A M) ≫
@@ -76,7 +79,7 @@ noncomputable def endOfPointNatTrans (g : H →ₐ[R] A) :
     simp only [← SemimoduleCat.ofHom_comp]
     exact congrArg SemimoduleCat.ofHom (Comodule.baseChange_comp_endOfPoint f.hom g).symm
 
-/-- The components of `TauCeti.FGComoduleCat.endOfPointNatTrans` are the point actions,
+/-- The components of {name}`TauCeti.FGComoduleCat.endOfPointNatTrans` are the point actions,
 transported to the objects chosen by the scalar-extension functor. -/
 theorem endOfPointNatTrans_app (g : H →ₐ[R] A) (M : FGComoduleCat.{u, v, w} R H) :
     (endOfPointNatTrans R H A g).app M =

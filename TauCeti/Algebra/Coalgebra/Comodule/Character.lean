@@ -9,51 +9,57 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.PointsAction.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.PointAction
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Product
 public import Mathlib.LinearAlgebra.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characters and characteristic polynomials of comodules
 
-Let `M` be a comodule over `H`, finite free as a `k`-module; when `H` is a commutative Hopf
-algebra, `M` is a finite-dimensional representation of the affine group scheme `G = Spec H`. Its
-**character** `TauCeti.Comodule.character k H M ∈ H` is the regular function `g ↦ tr(g | M)`, and
-its **characteristic polynomial** `TauCeti.Comodule.charpoly k H M ∈ H[X]` is the polynomial
-`g ↦ det(X - g | M)` with coefficients in `H`. Both are defined through the universal point
-`AlgHom.id k H`, whose action on `H ⊗[k] M` is the coaction read as an `H`-linear endomorphism;
-in a basis, they are the trace and the characteristic polynomial of the coefficient matrix.
-Evaluating them at any point `g : H →ₐ[k] A` gives the trace and characteristic polynomial of
-the action of `g` on `A ⊗[k] M`.
+Let $`M` be a comodule over $`H`, finite free as a $`k`-module; when $`H` is a commutative Hopf
+algebra, $`M` is a finite-dimensional representation of the affine group scheme
+$`G = \operatorname{Spec} H`. Its *character* {forward}`TauCeti.Comodule.character` of $`k`, $`H`,
+$`M`, an element of $`H`, is the regular function $`g \mapsto tr(g | M)`, and its *characteristic
+polynomial* {forward}`TauCeti.Comodule.charpoly` of $`k`, $`H`, $`M`, an element of $`H[X]`, is the
+polynomial $`g \mapsto \det(X - g | M)` with coefficients in $`H`. Both are defined through the
+universal point {name}`AlgHom.id` of $`H` as a $`k`-algebra, whose action on $`H \otimes_{k} M` is
+the coaction read as an $`H`-linear endomorphism; in a basis, they are the trace and the
+characteristic polynomial of the coefficient matrix. Evaluating them at any point $`g`, a
+$`k`-algebra homomorphism from $`H` to $`A`, gives the trace and characteristic polynomial of the
+action of $`g` on $`A \otimes_{k} M`.
 
-The character is functorial in the coalgebra (`TauCeti.Comodule.character_corestrict`),
-invariant under comodule isomorphism (`TauCeti.Comodule.character_eq_of_bijective`), additive on
-products (`TauCeti.Comodule.character_prod`) and multiplicative on tensor products
-(`TauCeti.Comodule.character_tensor`); a group-like comodule, in particular the trivial one, has a
-multiple of its group-like element as character. The characteristic polynomial is monic of degree
-the rank, multiplicative on products, functorial and isomorphism invariant, and determines the
-character.
+The character is functorial in the coalgebra ({forward}`TauCeti.Comodule.character_corestrict`),
+invariant under comodule isomorphism ({forward}`TauCeti.Comodule.character_eq_of_bijective`),
+additive on products ({forward}`TauCeti.Comodule.character_prod`) and multiplicative on tensor
+products ({forward}`TauCeti.Comodule.character_tensor`); a group-like comodule, in particular the
+trivial one, has a multiple of its group-like element as character. The characteristic polynomial is
+monic of degree the rank, multiplicative on products, functorial and isomorphism invariant, and
+determines the character.
 
-Over a Hopf algebra, the trace and the characteristic polynomial of a point action are unchanged
-by conjugating the point (`TauCeti.Comodule.trace_endOfPoint_mul_mul_inv`,
-`TauCeti.Comodule.charpoly_endOfPoint_mul_mul_inv`). This is what makes the character and the
-coefficients of the characteristic polynomial regular class functions, in
-`TauCeti.Algebra.AlgebraicGroup.Hopf.ClassFunction.Character`.
+Over a Hopf algebra, the trace and the characteristic polynomial of a point action are unchanged by
+conjugating the point ({forward}`TauCeti.Comodule.trace_endOfPoint_mul_mul_inv`,
+{forward}`TauCeti.Comodule.charpoly_endOfPoint_mul_mul_inv`). This is what makes the character and
+the coefficients of the characteristic polynomial regular class functions, in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Hopf.ClassFunction.Character`.
 
 ## Main declarations
 
-* `TauCeti.Comodule.character`: the character of a comodule, an element of `H`.
-* `TauCeti.Comodule.apply_character`: its value at a point is the trace of the point action.
-* `TauCeti.Comodule.charpoly`: the characteristic polynomial of a comodule, in `H[X]`.
-* `TauCeti.Comodule.map_charpoly`: its image under a point is the characteristic polynomial of
-  the point action.
-* `TauCeti.Comodule.trace_endOfPoint_mul_mul_inv` and
-  `TauCeti.Comodule.charpoly_endOfPoint_mul_mul_inv`: conjugate points act with equal traces and
-  characteristic polynomials.
-* `TauCeti.Comodule.isUnipotent_pointsAction_of_coefficientMatrix_charpoly_eq`: a universal
+* {forward}`TauCeti.Comodule.character`: the character of a comodule, an element of $`H`.
+* {forward}`TauCeti.Comodule.apply_character`: its value at a point is the trace of the point
+  action.
+* {forward}`TauCeti.Comodule.charpoly`: the characteristic polynomial of a comodule, in $`H[X]`.
+* {forward}`TauCeti.Comodule.map_charpoly`: its image under a point is the characteristic polynomial
+  of the point action.
+* {forward}`TauCeti.Comodule.trace_endOfPoint_mul_mul_inv` and
+  {forward}`TauCeti.Comodule.charpoly_endOfPoint_mul_mul_inv`: conjugate points act with equal
+  traces and characteristic polynomials.
+* {forward}`TauCeti.Comodule.isUnipotent_pointsAction_of_coefficientMatrix_charpoly_eq`: a universal
   characteristic-polynomial identity makes every point action unipotent.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* R. Steinberg, *Regular elements of semisimple algebraic groups*, Publ. Math. IHÉS 25 (1965),
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* R. Steinberg, _Regular elements of semisimple algebraic groups_, Publ. Math. IHÉS 25 (1965),
   §6.
 -/
 public section
@@ -74,11 +80,12 @@ variable (k : Type u) (H : Type v) (M : Type w)
 variable [CommSemiring k] [CommSemiring H] [Algebra k H] [Coalgebra k H]
 variable [AddCommMonoid M] [Module k M] [Comodule k H M]
 
-/-- The **character** of a comodule `M` over `H`: the trace of the action of the universal point
-`AlgHom.id k H` on `H ⊗[k] M`, that is of the coaction read as an `H`-linear endomorphism. For
-`M` finite free over `k` its value at every point `g` is the trace of the action of `g`
-(`TauCeti.Comodule.apply_character`), and in a basis it is the trace of the coefficient matrix
-(`TauCeti.Comodule.character_eq_trace_coefficientMatrix`). -/
+/-- The *character* of a comodule {lean}`M` over {lean}`H`: the trace of the action of the universal
+point {lean}`AlgHom.id k H` on $`H \otimes_{k} M`, that is of the coaction read as an
+{lean}`H`-linear endomorphism. For {lean}`M` finite free over {lean}`k` its value at every point
+$`g` is the trace of the action of $`g` ({forward}`TauCeti.Comodule.apply_character`), and in a
+basis it is the trace of the coefficient matrix
+({forward}`TauCeti.Comodule.character_eq_trace_coefficientMatrix`). -/
 def character : H :=
   LinearMap.trace H (H ⊗[k] M) (endOfPoint M (AlgHom.id k H))
 
@@ -98,8 +105,8 @@ theorem character_eq_trace_coefficientMatrix {ι : Type x} [Fintype ι] (b : Bas
 
 variable [Module.Free k M] [Module.Finite k M]
 
-/-- **The character computes traces.** The value of the character at a point `g` is the trace of
-the action of `g` on the scalar extension. -/
+/-- *The character computes traces.* The value of the character at a point {lean}`g` is the trace of
+the action of {lean}`g` on the scalar extension. -/
 @[simp]
 theorem apply_character {A : Type*} [CommSemiring A] [Algebra k A] (g : H →ₐ[k] A) :
     g (character k H M) = LinearMap.trace A (A ⊗[k] M) (endOfPoint M g) := by
@@ -120,7 +127,7 @@ theorem character_corestrict {H' : Type*} [CommSemiring H'] [Algebra k H'] [Coal
     coefficientMatrix_corestrict, AddMonoidHom.map_trace]
 
 attribute [local instance] Prod in
-/-- **Characters are additive.** The character of the product of two comodules is the sum of their
+/-- *Characters are additive.* The character of the product of two comodules is the sum of their
 characters. -/
 @[simp]
 theorem character_prod {N : Type*} [AddCommMonoid N] [Module k N] [Comodule k H N]
@@ -165,7 +172,7 @@ variable {k : Type u} {H : Type v} {M : Type w}
 variable [CommSemiring k] [Semiring H] [HopfAlgebra k H]
 variable [AddCommMonoid M] [Module k M] [Comodule k H M]
 
-/-- **Traces of point actions are conjugation invariant.** Conjugate points act on a comodule with
+/-- *Traces of point actions are conjugation invariant.* Conjugate points act on a comodule with
 equal traces. -/
 theorem trace_endOfPoint_mul_mul_inv {A : Type*} [CommSemiring A] [Algebra k A]
     (g x : WithConv (H →ₐ[k] A)) :
@@ -223,10 +230,11 @@ theorem character_eq_of_bijective {N : Type*} [AddCommMonoid N] [Module k N] [Co
 variable [Module.Free k M] [Module.Finite k M]
 
 variable (k H M) in
-/-- The **characteristic polynomial** of a comodule `M` over `H`: the characteristic polynomial,
-with coefficients in `H`, of the action of the universal point `AlgHom.id k H` on `H ⊗[k] M`. For
-`M` finite free over `k` its image under every point `g` is the characteristic polynomial of the
-action of `g` (`TauCeti.Comodule.map_charpoly`). -/
+/-- The *characteristic polynomial* of a comodule {lean}`M` over {lean}`H`: the characteristic
+polynomial, with coefficients in {lean}`H`, of the action of the universal point
+{lean}`AlgHom.id k H` on $`H \otimes_{k} M`. For {lean}`M` finite free over {lean}`k` its image
+under every point $`g` is the characteristic polynomial of the action of $`g`
+({forward}`TauCeti.Comodule.map_charpoly`). -/
 def charpoly : H[X] :=
   (endOfPoint M (AlgHom.id k H)).charpoly
 
@@ -241,9 +249,9 @@ theorem charpoly_eq_charpoly_coefficientMatrix {ι : Type x} [Fintype ι] [Decid
   rw [charpoly_def, ← LinearMap.charpoly_toMatrix _ (b.baseChange H), toMatrix_endOfPoint,
     AlgHom.coe_id, Matrix.map_id]
 
-/-- **The characteristic polynomial computes characteristic polynomials.** The image of the
-characteristic polynomial of a comodule under a point `g` is the characteristic polynomial of the
-action of `g` on the scalar extension. -/
+/-- *The characteristic polynomial computes characteristic polynomials.* The image of the
+characteristic polynomial of a comodule under a point {lean}`g` is the characteristic polynomial of
+the action of {lean}`g` on the scalar extension. -/
 @[simp]
 theorem map_charpoly {A : Type*} [CommRing A] [Algebra k A] (g : H →ₐ[k] A) :
     (charpoly k H M).map (g : H →+* A) = (endOfPoint M g).charpoly := by
@@ -313,7 +321,7 @@ variable [CommSemiring k] [CommRing H] [Bialgebra k H]
 variable [AddCommMonoid M] [Module k M] [Comodule k H M] [Module.Free k M] [Module.Finite k M]
 
 attribute [local instance] tensor in
-/-- **Characters are multiplicative.** The character of the diagonal tensor product of two
+/-- *Characters are multiplicative.* The character of the diagonal tensor product of two
 comodules is the product of their characters. -/
 @[simp]
 theorem character_tensor {N : Type*} [AddCommMonoid N] [Module k N] [Comodule k H N]
@@ -348,7 +356,7 @@ section HopfAlgebraField
 variable {k : Type u} [Field k] {H : Type v} [CommRing H] [HopfAlgebra k H]
 variable {M : Type w} [AddCommGroup M] [Module k M] [Comodule k H M]
 
-/-- A universal `X - 1` characteristic-polynomial identity makes the action of every point on
+/-- A universal $`X - 1` characteristic-polynomial identity makes the action of every point on
 the comodule unipotent. -/
 theorem isUnipotent_pointsAction_of_coefficientMatrix_charpoly_eq
     {L : Type x} [CommRing L] [Algebra k L]

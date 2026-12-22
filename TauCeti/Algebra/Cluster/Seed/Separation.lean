@@ -21,12 +21,15 @@ A generating classical seed $`s` over the group ring $`\mathbb{Z}[P]` induces an
 homomorphism
 {forward (full := TauCeti.Seed.IsGenerating.posZeroEmbedding)}`IsGenerating.posZeroEmbedding` from
 $`\operatorname{PosZero}(P, I)` to $`F` and an injective group homomorphism
-`IsGenerating.posEmbedding : Pos P I →* Fˣ` whose image
+{forward (full := TauCeti.Seed.IsGenerating.posEmbedding)}`IsGenerating.posEmbedding` from
+$`\operatorname{Pos}(P, I)` to the units $`F^\times` whose image
 {forward (full := TauCeti.Seed.IsGenerating.posSubgroup)}`IsGenerating.posSubgroup` is an
 addition-closed subgroup of units in $`F`. Under mutation of normalized seeds over $`\mathbb{Z}[P]`,
 this image is invariant across all reachable seeds
 ({forward (full := TauCeti.Seed.Reachable.posSubgroup_eq)}`Reachable.posSubgroup_eq`), inducing
-canonical coefficient-semifield automorphisms `Reachable.posTransitionEquiv : Pos P I ≃+* Pos P I`.
+canonical coefficient-semifield automorphisms
+{forward (full := TauCeti.Seed.Reachable.posTransitionEquiv)}`Reachable.posTransitionEquiv`, ring
+automorphisms of $`\operatorname{Pos}(P, I)`.
 
 For square normalized binomial seeds, this identifies every reachable mutable coordinate with Y-seed
 word transport in $`\operatorname{Pos}(P, K)`. The separation formula

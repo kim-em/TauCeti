@@ -9,41 +9,47 @@ public import Mathlib.LinearAlgebra.Dual.Basis
 public import TauCeti.Algebra.Coalgebra.Comodule.Dual
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Matrix
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix coefficients of dual comodules
 
-For a finite projective right comodule `M` over a Hopf algebra, this file identifies the matrix
+For a finite projective right comodule $`M` over a Hopf algebra, this file identifies the matrix
 coefficients of Tau Ceti's explicit right dual with the antipode images of the coefficients of
-`M`. The pointwise formula uses evaluation to turn `m : M` into a functional on the dual:
+$`M`. The pointwise formula uses evaluation to turn $`m : M` into a functional on the dual:
 
-```text
+```
 c_(Mᵛ)(ev_m, φ) = S(c_M(φ, m)).
 ```
 
-Finite projectivity identifies every functional on `Mᵛ` with evaluation at some `m`, so the
-coefficient sets satisfy `CoeffSet(Mᵛ) = S '' CoeffSet(M)`. No inverse for the antipode is
-needed. In a finite basis `b`, the coefficient matrix of `b.dualBasis` is the transpose of the
-entrywise antipode of `coefficientMatrix b`. When the Hopf algebra is commutative, this becomes
-an equality of coefficient subalgebras, and combining it with the product-comodule formula gives
-the coefficient algebra of `M × Mᵛ`.
+Finite projectivity identifies every functional on $`M^v` with evaluation at some $`m`, so the
+coefficient sets satisfy $`\operatorname{CoeffSet}(M^v) = S(\operatorname{CoeffSet}(M))`. No inverse
+for the antipode is needed. In a finite basis $`b`, the coefficient matrix of the dual basis
+{name}`Module.Basis.dualBasis` of $`b` is the transpose of the entrywise antipode of
+$`\operatorname{coefficientMatrix}(b)`. When the Hopf algebra is commutative, this becomes
+an equality of coefficient subalgebras, and combining it with the product-comodule formula
+gives the coefficient algebra of $`M \times M^v`.
 
 ## Main results
 
-* `TauCeti.Comodule.matrixCoefficient_dual_eval`: the pointwise dual-coefficient formula.
-* `TauCeti.Comodule.matrixCoefficientSet_dual`: dual coefficients are exactly antipode images.
-* `TauCeti.Comodule.coefficientMatrix_dualBasis`: the coefficient matrix in `b.dualBasis` is the
-  transposed antipode transform of `coefficientMatrix b`.
-* `TauCeti.Comodule.matrixCoefficientSubalgebra_dual`: the coefficient algebra of the dual is
-  the antipode image of the original coefficient algebra.
-* `TauCeti.Comodule.matrixCoefficientSubalgebra_prod_dual`: adjoining a comodule and its dual
-  adjoins the original coefficient algebra and its antipode image.
+* {forward}`TauCeti.Comodule.matrixCoefficient_dual_eval`: the pointwise dual-coefficient formula.
+* {forward}`TauCeti.Comodule.matrixCoefficientSet_dual`: dual coefficients are exactly antipode
+  images.
+* {forward}`TauCeti.Comodule.coefficientMatrix_dualBasis`: the coefficient matrix in
+  {name}`Module.Basis.dualBasis` of $`b` is the transposed antipode transform of
+  $`\operatorname{coefficientMatrix}(b)`.
+* {forward}`TauCeti.Comodule.matrixCoefficientSubalgebra_dual`: the coefficient algebra of the dual
+  is the antipode image of the original coefficient algebra.
+* {forward}`TauCeti.Comodule.matrixCoefficientSubalgebra_prod_dual`: adjoining a comodule and its
+  dual adjoins the original coefficient algebra and its antipode image.
 
 ## References
 
-The dual-comodule formula is standard; see Sweedler, *Hopf Algebras*, Chapter 2. For the role of
-ordinary and dual matrix coefficients in faithful representations, see Milne, *Algebraic Groups*
-(2017), Remark 4.1, Example 4.2, and Theorems 4.9 and 4.14, and Milne, *Reductive Groups*,
+The dual-comodule formula is standard; see Sweedler, _Hopf Algebras_, Chapter 2. For the role of
+ordinary and dual matrix coefficients in faithful representations, see Milne, _Algebraic Groups_
+(2017), Remark 4.1, Example 4.2, and Theorems 4.9 and 4.14, and Milne, _Reductive Groups_,
 Sections 5.1 and 5.8--5.9.
 -/
 
@@ -66,7 +72,7 @@ variable [Module.Finite R M] [Module.Projective R M]
 
 attribute [local instance] dual
 
-/-- Evaluating against `m` gives a coefficient of the dual comodule equal to the antipode of
+/-- Evaluating against {lean}`m` gives a coefficient of the dual comodule equal to the antipode of
 the original coefficient indexed by the same functional and vector. -/
 @[simp]
 theorem matrixCoefficient_dual_eval (φ : Module.Dual R M) (m : M) :
@@ -152,8 +158,9 @@ variable [Module.Finite R M] [Module.Projective R M] [Finite ι] [DecidableEq ι
 
 attribute [local instance] dual
 
-/-- In the dual basis `b.dualBasis` of a finite free comodule, the coefficient matrix of the
-explicit right dual is the transpose of the entrywise antipode of `coefficientMatrix b`. -/
+/-- In the dual basis {lean}`b.dualBasis` of a finite free comodule, the coefficient matrix of the
+explicit right dual is the transpose of the entrywise antipode of
+$`\operatorname{coefficientMatrix}(b)`. -/
 @[simp]
 theorem coefficientMatrix_dualBasis (b : Basis ι R M) :
     coefficientMatrix (C := H) b.dualBasis =

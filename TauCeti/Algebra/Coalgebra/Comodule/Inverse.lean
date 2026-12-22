@@ -8,36 +8,46 @@ module
 public import Mathlib.Algebra.GroupWithZero.Units.Basic
 public import Mathlib.Algebra.Module.LinearMap.End
 public import TauCeti.Algebra.Coalgebra.Comodule.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inverses of comodule morphisms
 
-Let `f` be an endomorphism of a right `C`-comodule `M`.  If the underlying linear map of `f` is
-invertible, its inverse again commutes with the coaction: from `ρ ∘ f = (f ⊗ 1) ∘ ρ`, composing
-with `f⁻¹` on both sides gives `ρ ∘ f⁻¹ = (f⁻¹ ⊗ 1) ∘ ρ`.  Using `Ring.inverse` in
-`Module.End R M`, which is zero on non-units, this gives a comodule endomorphism
-`TauCeti.Comodule.Hom.ringInverse f` for every `f`, with no invertibility hypothesis.
+Let $`f` be an endomorphism of a right $`C`-comodule $`M`. If the underlying linear map of $`f` is
+invertible, its inverse again commutes with the coaction: from
+$`\rho \circ f = (f \otimes 1) \circ \rho`, composing with $`f^{-1}` on both sides gives
+$`\rho \circ f^{-1} = (f^{-1} \otimes 1) \circ \rho`. Using {name}`Ring.inverse` in the endomorphism
+ring {name}`Module.End` of the $`R`-module $`M`, which is zero on non-units, this gives a comodule
+endomorphism {forward}`TauCeti.Comodule.Hom.ringInverse` of $`f` for every $`f`, with no
+invertibility hypothesis.
 
-The same computation shows that the inverse of a bijective comodule morphism `f : M ⟶ N` between
-two comodules is a comodule morphism `TauCeti.Comodule.Hom.inverse f`.
+The same computation shows that the inverse of a bijective comodule morphism
+$`f : M \longrightarrow N` between two comodules is a comodule morphism
+{forward}`TauCeti.Comodule.Hom.inverse` of $`f`.
 
 ## Main definitions
 
-* `TauCeti.Comodule.Hom.ringInverse`: the comodule endomorphism with underlying linear map
-  `Ring.inverse f`.
-* `TauCeti.Comodule.Hom.inverse`: the inverse of a bijective comodule morphism.
+* {forward}`TauCeti.Comodule.Hom.ringInverse`: the comodule endomorphism with underlying linear map
+  {name}`Ring.inverse` applied to $`f`.
+* {forward}`TauCeti.Comodule.Hom.inverse`: the inverse of a bijective comodule morphism.
 
 ## Main results
 
-* `TauCeti.Comodule.Hom.map_coact_of_comp_eq_id`: a two-sided linear inverse of a comodule
+* {forward}`TauCeti.Comodule.Hom.map_coact_of_comp_eq_id`: a two-sided linear inverse of a comodule
   morphism commutes with the coactions.
-* `TauCeti.Comodule.Hom.ringInverse_comp_self` and `TauCeti.Comodule.Hom.comp_ringInverse`: it is
-  a two-sided inverse of `f` when the underlying linear map of `f` is invertible.
-* `TauCeti.Comodule.Hom.ringInverse_of_not_isUnit`: it is zero otherwise.
-* `TauCeti.Comodule.Hom.inverse_comp_self` and `TauCeti.Comodule.Hom.comp_inverse`: the inverse
-  of a bijective comodule morphism is a two-sided inverse.
-* `TauCeti.Comodule.Hom.inverse_apply_apply`, `TauCeti.Comodule.Hom.apply_inverse_apply` and
-  `TauCeti.Comodule.Hom.inverse_bijective`: the same on vectors, and the inverse is bijective.
+* {forward}`TauCeti.Comodule.Hom.ringInverse_comp_self` and
+  {forward}`TauCeti.Comodule.Hom.comp_ringInverse`: it is a two-sided inverse of $`f` when the
+  underlying linear map of $`f` is invertible.
+* {forward}`TauCeti.Comodule.Hom.ringInverse_of_not_isUnit`: it is zero otherwise.
+* {forward}`TauCeti.Comodule.Hom.inverse_comp_self` and
+  {forward}`TauCeti.Comodule.Hom.comp_inverse`: the inverse of a bijective comodule morphism is a
+  two-sided inverse.
+* {forward}`TauCeti.Comodule.Hom.inverse_apply_apply`,
+  {forward}`TauCeti.Comodule.Hom.apply_inverse_apply` and
+  {forward}`TauCeti.Comodule.Hom.inverse_bijective`: the same on vectors, and the inverse is
+  bijective.
 -/
 
 public section
@@ -59,8 +69,10 @@ variable [AddCommMonoid M] [Module R M] [Comodule R C M]
 
 variable {N : Type*} [AddCommMonoid N] [Module R N] [Comodule R C N]
 
-/-- A two-sided linear inverse `V` of a comodule morphism `f` again commutes with the coactions:
-`ρ ∘ V = (V ⊗ 1) ∘ ρ ∘ f ∘ V = (V ⊗ 1) ∘ (f ⊗ 1) ∘ ρ ∘ V = ρ ∘ V`. -/
+/-- A two-sided linear inverse {lean}`V` of a comodule morphism {lean}`f` again commutes with the
+coactions:
+$`\rho \circ V = (V \otimes 1) \circ \rho \circ f \circ V = (V \otimes 1) \circ (f \otimes 1) \circ \rho \circ V = \rho \circ V`.
+-/
 theorem map_coact_of_comp_eq_id (f : Hom R C M N) {V : N →ₗ[R] M}
     (hVf : V ∘ₗ f.toLinearMap = LinearMap.id) (hfV : f.toLinearMap ∘ₗ V = LinearMap.id) :
     TensorProduct.map V LinearMap.id ∘ₗ coact (R := R) (C := C) (M := N) =
@@ -76,9 +88,9 @@ theorem map_coact_of_comp_eq_id (f : Hom R C M N) {V : N →ₗ[R] M}
     _ = coact ∘ₗ V := by
         rw [hVf, LinearMap.rTensor_id, LinearMap.id_comp]
 
-/-- The **inverse of a comodule endomorphism**: `Ring.inverse` of the underlying linear map is
-again a comodule morphism.  It is the two-sided inverse of `f` when the underlying linear map of
-`f` is invertible, and zero otherwise. -/
+/-- The *inverse of a comodule endomorphism*: {name}`Ring.inverse` of the underlying linear map is
+again a comodule morphism. It is the two-sided inverse of {lean}`f` when the underlying linear map
+of {lean}`f` is invertible, and zero otherwise. -/
 noncomputable def ringInverse (f : Hom R C M M) : Hom R C M M where
   toLinearMap := Ring.inverse f.toLinearMap
   map_coact := by
@@ -87,20 +99,23 @@ noncomputable def ringInverse (f : Hom R C M M) : Hom R C M M where
     · rw [Ring.inverse_non_unit _ hf, ← LinearMap.rTensor_def, LinearMap.rTensor_zero,
         LinearMap.zero_comp, LinearMap.comp_zero]
 
-/-- The underlying linear map of `ringInverse f` is `Ring.inverse` of that of `f`. -/
+/-- The underlying linear map of {lean}`ringInverse f` is {name}`Ring.inverse` of that of {lean}`f`.
+-/
 @[simp]
 theorem ringInverse_toLinearMap (f : Hom R C M M) :
     f.ringInverse.toLinearMap = Ring.inverse f.toLinearMap :=
   (rfl)
 
-/-- If the underlying linear map of `f` is invertible, `ringInverse f` is a left inverse of `f`. -/
+/-- If the underlying linear map of {lean}`f` is invertible, {lean}`ringInverse f` is a left inverse
+of {lean}`f`. -/
 theorem ringInverse_comp_self {f : Hom R C M M} (hf : IsUnit f.toLinearMap) :
     f.ringInverse.comp f = id R C M :=
   toLinearMap_injective <| by
     rw [comp_toLinearMap, ringInverse_toLinearMap, id_toLinearMap]
     exact Ring.inverse_mul_cancel _ hf
 
-/-- If the underlying linear map of `f` is invertible, `ringInverse f` is a right inverse of `f`.
+/-- If the underlying linear map of {lean}`f` is invertible, {lean}`ringInverse f` is a right
+inverse of {lean}`f`.
 -/
 theorem comp_ringInverse {f : Hom R C M M} (hf : IsUnit f.toLinearMap) :
     f.comp f.ringInverse = id R C M :=
@@ -108,7 +123,7 @@ theorem comp_ringInverse {f : Hom R C M M} (hf : IsUnit f.toLinearMap) :
     rw [comp_toLinearMap, ringInverse_toLinearMap, id_toLinearMap]
     exact Ring.mul_inverse_cancel _ hf
 
-/-- If the underlying linear map of `f` is not invertible, `ringInverse f` is zero. -/
+/-- If the underlying linear map of {lean}`f` is not invertible, {lean}`ringInverse f` is zero. -/
 @[simp]
 theorem ringInverse_of_not_isUnit {f : Hom R C M M} (hf : ¬IsUnit f.toLinearMap) :
     f.ringInverse = 0 :=
@@ -116,14 +131,14 @@ theorem ringInverse_of_not_isUnit {f : Hom R C M M} (hf : ¬IsUnit f.toLinearMap
     rw [ringInverse_toLinearMap, zero_toLinearMap]
     exact Ring.inverse_non_unit _ hf
 
-/-- The **inverse of a bijective comodule morphism**: the inverse linear equivalence again
+/-- The *inverse of a bijective comodule morphism*: the inverse linear equivalence again
 commutes with the coactions. -/
 noncomputable def inverse (f : Hom R C M N) (hf : Function.Bijective f) : Hom R C N M where
   toLinearMap := (LinearEquiv.ofBijective f.toLinearMap hf).symm.toLinearMap
   map_coact := map_coact_of_comp_eq_id f (LinearEquiv.ofBijective f.toLinearMap hf).symm_comp
     (LinearEquiv.ofBijective f.toLinearMap hf).comp_symm
 
-/-- The underlying linear map of `inverse f hf` is the inverse linear equivalence. -/
+/-- The underlying linear map of {lean}`inverse f hf` is the inverse linear equivalence. -/
 @[simp]
 theorem inverse_toLinearMap (f : Hom R C M N) (hf : Function.Bijective f) :
     (f.inverse hf).toLinearMap = (LinearEquiv.ofBijective f.toLinearMap hf).symm.toLinearMap :=
@@ -141,13 +156,14 @@ theorem comp_inverse (f : Hom R C M N) (hf : Function.Bijective f) :
     f.comp (f.inverse hf) = id R C N :=
   ext fun n ↦ (LinearEquiv.ofBijective f.toLinearMap hf).apply_symm_apply n
 
-/-- The inverse of a bijective comodule morphism `f` sends `f m` back to `m`. -/
+/-- The inverse of a bijective comodule morphism {lean}`f` sends {lean}`f m` back to {lean}`m`. -/
 @[simp]
 theorem inverse_apply_apply (f : Hom R C M N) (hf : Function.Bijective f) (m : M) :
     f.inverse hf (f m) = m :=
   LinearEquiv.ofBijective_symm_apply_apply (h := hf) _ m
 
-/-- A bijective comodule morphism `f` sends the image of `n` under its inverse back to `n`. -/
+/-- A bijective comodule morphism {lean}`f` sends the image of {lean}`n` under its inverse back to
+{lean}`n`. -/
 @[simp]
 theorem apply_inverse_apply (f : Hom R C M N) (hf : Function.Bijective f) (n : N) :
     f (f.inverse hf n) = n :=

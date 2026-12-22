@@ -6,23 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Coalgebra.Comodule.LeftCoderivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps between cofree bicomodules
 
-The cofree `(C, D)`-bicomodule on `M` has carrier `(C ⊗ M) ⊗ D`. A map to the
-cogenerators `N` extends uniquely to a map of bicomodules into `(C ⊗ N) ⊗ D`.
+The cofree $`(C, D)`-bicomodule on $`M` has carrier $`(C \otimes M) \otimes D`. A map to the
+cogenerators $`N` extends uniquely to a map of bicomodules into $`(C \otimes N) \otimes D`.
 The extension first applies the left coproduct and then uses the
 cofree right-comodule adjunction. Both coproducts here are ordinary algebraic
 coproducts; no completion or infinite summation is involved.
 
-A right-comodule map whose left coaction is twisted is also determined by its two-counit
-component (`Hom.eq_cofreeLift_of_leftCoact`). This form of reconstruction applies to
-homogeneous bar maps, where the twist is the Koszul sign on the left word.
+A right-comodule map whose left coaction is twisted is also determined by its two-counit component
+({forward (full := TauCeti.Comodule.Hom.eq_cofreeLift_of_leftCoact)}`Hom.eq_cofreeLift_of_leftCoact`).
+This form of reconstruction applies to homogeneous bar maps, where the twist is the Koszul sign on
+the left word.
 
 This construction supplies the bar maps underlying morphisms of two-sided
 A-infinity modules. The bicomodule convention follows V. Lyubashenko and
-O. Manzyuk, *A-infinity-bimodules and Serre A-infinity-functors*.
+O. Manzyuk, _A-infinity-bimodules and Serre A-infinity-functors_.
 -/
 
 public section
@@ -43,7 +47,7 @@ attribute [local instance] cofree
 
 /-- Extend a map to the cogenerators to a map between cofree bicomodules.
 The result is bundled as a right-comodule morphism; its left compatibility is
-`leftCoactRTensor_comp_bicofreeLift`. -/
+{forward}`leftCoactRTensor_comp_bicofreeLift`. -/
 noncomputable def bicofreeLift (F : (C ⊗[R] M) ⊗[R] D →ₗ[R] N) :
     Hom R D ((C ⊗[R] M) ⊗[R] D) ((C ⊗[R] N) ⊗[R] D) :=
   Hom.cofreeLift (F.lTensor C ∘ₗ leftCoactRTensor D (leftCofreeCoact R C M))

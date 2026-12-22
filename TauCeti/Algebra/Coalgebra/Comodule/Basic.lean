@@ -7,13 +7,16 @@ module
 
 public import Mathlib.RingTheory.Coalgebra.Basic
 public import TauCeti.LinearAlgebra.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comodules over a coalgebra
 
-This file defines right comodules over an `R`-coalgebra `C` and their morphisms. A right
-comodule is an `R`-module `M` equipped with a coaction `ρ : M →ₗ[R] M ⊗[R] C` satisfying
-the usual coassociativity and counit identities.
+This file defines right comodules over an $`R`-coalgebra $`C` and their morphisms. A right comodule
+is an $`R`-module $`M` equipped with a coaction an $`R`-linear map $`\rho` from $`M` to
+$`M \otimes_R C` satisfying the usual coassociativity and counit identities.
 
 Representations of an affine group scheme represented by a Hopf algebra are comodules over its
 coordinate Hopf algebra. The file provides the core definition, the regular right comodule of a
@@ -25,18 +28,18 @@ point on a comodule over a coordinate Hopf algebra.
 
 ## Main definitions
 
-* `TauCeti.Comodule`: a right comodule over a coalgebra.
-* `TauCeti.Comodule.Hom`: morphisms of comodules.
-* `TauCeti.Comodule.instSelf`: the regular right comodule of a coalgebra over itself.
-* `TauCeti.Comodule.coactComponent`: the component of a coaction selected by a linear
+* {forward}`TauCeti.Comodule`: a right comodule over a coalgebra.
+* {forward}`TauCeti.Comodule.Hom`: morphisms of comodules.
+* {forward}`TauCeti.Comodule.instSelf`: the regular right comodule of a coalgebra over itself.
+* {forward}`TauCeti.Comodule.coactComponent`: the component of a coaction selected by a linear
   functional on the coalgebra.
-* `LinearMap.coactComponentEndOfCentral`: a coaction component bundled as a comodule
+* {forward}`LinearMap.coactComponentEndOfCentral`: a coaction component bundled as a comodule
   endomorphism when the two contractions agree.
 
 ## References
 
 This follows the standard definition of a right comodule over a coalgebra; see for example Sweedler,
-*Hopf Algebras*, Chapter 2.
+_Hopf Algebras_, Chapter 2.
 -/
 
 public section
@@ -47,12 +50,13 @@ namespace TauCeti
 
 universe u v w x
 
-/-- A right comodule over an `R`-coalgebra `C`.
+/-- A right comodule over an {lean}`R`-coalgebra {lean}`C`.
 
-The coaction is written as a linear map `coact : M →ₗ[R] M ⊗[R] C`. The coassociativity law
-says that coacting twice on the `M` component agrees with coacting once and then
-comultiplying the `C` component. The counit law says that applying the coalgebra counit to
-the `C` component recovers the original vector, under the canonical `M ⊗ R` presentation. -/
+The coaction is written as a linear map {forward}`TauCeti.Comodule.coact` of type
+{lean}`M →ₗ[R] M ⊗[R] C`. The coassociativity law says that coacting twice on the {lean}`M`
+component agrees with coacting once and then comultiplying the {lean}`C` component. The counit
+law says that applying the coalgebra counit to the {lean}`C` component recovers the original
+vector, under the canonical $`M \otimes R` presentation. -/
 class Comodule (R : Type u) (C : Type v) (M : Type w) [CommSemiring R]
     [AddCommMonoid C] [Module R C] [Coalgebra R C] [AddCommMonoid M] [Module R M] where
   /-- The coaction of a right comodule. -/
@@ -124,9 +128,9 @@ theorem coact_coassoc_symm :
       (coact (R := R) (C := C) (M := M)).rTensor C ∘ₗ coact (R := R) (C := C) (M := M) :=
   LinearMap.ext coassoc_symm_apply
 
-/-- Coassociativity of a coaction `m ↦ ∑ m₀ ⊗ m₁`, read through three linear maps:
-`∑ e(m₀) ⊗ f(m₁) ⊗ g(m₂)` may be computed by first applying `g` to the coefficients `m₁` of `m`,
-and then `e ⊗ f` to the coaction of `m₀`. -/
+/-- Coassociativity of a coaction $`m \mapsto \sum m_0 \otimes m_1`, read through three linear maps:
+$`\sum e(m_0) \otimes f(m_1) \otimes g(m_2)` may be computed by first applying {lean}`g` to the
+coefficients $`m_1` of {lean}`m`, and then $`e \otimes f` to the coaction of $`m_0`. -/
 theorem lTensor_map_comp_comul_rTensor_coact {D E M' : Type*} [AddCommMonoid D] [Module R D]
     [AddCommMonoid E] [Module R E] [AddCommMonoid M'] [Module R M']
     (e : M →ₗ[R] M') (f : C →ₗ[R] D) (g : C →ₗ[R] E) (m : M) :
@@ -189,8 +193,9 @@ theorem coactComponent_apply (phi : C →ₗ[R] R) (m : M) :
       _root_.LinearMap.tensorComponent (R := R) (M := M) phi (coact m) :=
   by rw [coactComponent, LinearMap.coe_comp, Function.comp_apply]
 
-/-- The coaction of a component: `ρ (∑ m₀ φ(m₁)) = ∑ m₀ ⊗ m₁ φ(m₂)`, that is, the coaction
-followed by the right contraction of the comultiplication with `φ`. -/
+/-- The coaction of a component:
+$`\rho\left(\sum m_0 \varphi(m_1)\right) = \sum m_0 \otimes m_1 \varphi(m_2)`, that is, the coaction
+followed by the right contraction of the comultiplication with $`\varphi`. -/
 theorem coact_coactComponent (phi : C →ₗ[R] R) (m : M) :
     coact (coactComponent (R := R) (C := C) (M := M) phi m) =
       (_root_.LinearMap.tensorComponent phi ∘ₗ Coalgebra.comul).lTensor M (coact m) := by
@@ -198,8 +203,8 @@ theorem coact_coactComponent (phi : C →ₗ[R] R) (m : M) :
     ← coassoc_symm_apply, _root_.LinearMap.tensorComponent_assoc_symm,
     LinearMap.lTensor_comp_apply]
 
-/-- A component applied to the first factor of a coaction: `∑ m₀ φ(m₁) ⊗ m₂`, that is, the
-coaction followed by the left contraction of the comultiplication with `φ`. -/
+/-- A component applied to the first factor of a coaction: $`\sum m_0 \varphi(m_1) \otimes m_2`,
+that is, the coaction followed by the left contraction of the comultiplication with $`\varphi`. -/
 theorem rTensor_coactComponent_coact (phi : C →ₗ[R] R) (m : M) :
     (coactComponent (R := R) (C := C) (M := M) phi).rTensor C (coact m) =
       (TensorProduct.lid R C ∘ₗ phi.rTensor C ∘ₗ Coalgebra.comul).lTensor M (coact m) := by
@@ -270,7 +275,7 @@ instance instLinearMapClass : LinearMapClass (Hom R C M N) R M N where
   map_add f := f.toLinearMap.map_add
   map_smulₛₗ f := f.toLinearMap.map_smul
 
-/-- See Note [custom simps projection]. -/
+/-- See Note \[custom simps projection\]. -/
 def Simps.apply (f : Hom R C M N) : M → N :=
   f
 
@@ -315,9 +320,9 @@ theorem map_coact_apply (f : Hom R C M N) (m : M) :
       coact (R := R) (C := C) (M := N) (f m) :=
   LinearMap.congr_fun (map_coact_eq f) m
 
-/-- Comodule morphisms preserve the vectors `m` with `∑ m₀ ⊗ g(m₁) = m ⊗ χ`: the image of a
-vector spanning a line stable under a subgroup spans a line on which the subgroup acts through the
-same character. -/
+/-- Comodule morphisms preserve the vectors {lean}`m` with
+$`\sum m_0 \otimes g(m_1) = m \otimes \chi`: the image of a vector spanning a line stable under a
+subgroup spans a line on which the subgroup acts through the same character. -/
 theorem lTensor_coact_apply_eq_tmul {E : Type*} [AddCommMonoid E] [Module R E] (φ : Hom R C M N)
     {g : C →ₗ[R] E} {m : M} {χ : E} (h : g.lTensor M (coact m) = m ⊗ₜ[R] χ) :
     g.lTensor N (coact (φ m)) = φ m ⊗ₜ[R] χ := by

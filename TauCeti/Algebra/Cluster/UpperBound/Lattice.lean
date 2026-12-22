@@ -7,16 +7,18 @@ module
 
 public import Mathlib.Order.CompleteLattice.Basic
 
+set_option doc.verso true
+
 /-!
 # Upper bounds for involutive mutations
 
-For a family of involutions `μ` and lattice-valued charts `L`, the upper bound at `s`
-is the meet of `L s` and the charts at its immediate neighbors. Local three-chart
+For a family of involutions $`\mu` and lattice-valued charts $`L`, the upper bound at $`s`
+is the meet of $`L(s)` and the charts at its immediate neighbors. Local three-chart
 inclusions imply invariance of this upper bound and identify it with the meet over
-all finite mutation words. Words are evaluated by `List.foldl`, in reading order.
+all finite mutation words. Words are evaluated by {name}`List.foldl`, in reading order.
 
 This is the order-theoretic part of the upper-bound argument in Berenstein–Fomin–Zelevinsky,
-*Cluster algebras III: Upper bounds and double Bruhat cells*, §1 and §4.
+_Cluster algebras III: Upper bounds and double Bruhat cells_, §1 and §4.
 -/
 
 public section

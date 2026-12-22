@@ -7,13 +7,16 @@ module
 
 public import Mathlib.RingTheory.Coalgebra.Hom
 public import TauCeti.Algebra.Coalgebra.Comodule.Cat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Corestriction of comodules along a coalgebra morphism
 
-This file proves the basic functoriality of right comodules in the coalgebra. A coalgebra
-morphism `f : C →ₗc[R] D` turns every right `C`-comodule into a right `D`-comodule by
-postcomposing the coaction with `id ⊗ f`.
+This file proves the basic functoriality of right comodules in the coalgebra. A coalgebra morphism
+$`f` from $`C` to $`D` over $`R` turns every right $`C`-comodule into a right $`D`-comodule by
+postcomposing the coaction with $`id \otimes f`.
 
 Representations of affine group schemes are comodules over their coordinate coalgebras, and changing
 the coordinate coalgebra along a morphism needs this corestriction functor.
@@ -23,16 +26,16 @@ comodule to its regular target comodule.
 
 ## Main definitions
 
-* `TauCeti.Comodule.Corestrict`: the induced right `D`-comodule structure.
-* `TauCeti.Comodule.corestrictHom`: a comodule morphism after corestricting both sides.
-* `TauCeti.ComoduleCat.corestrict`: the corresponding functor between bundled comodule
+* {forward}`TauCeti.Comodule.Corestrict`: the induced right $`D`-comodule structure.
+* {forward}`TauCeti.Comodule.corestrictHom`: a comodule morphism after corestricting both sides.
+* {forward}`TauCeti.ComoduleCat.corestrict`: the corresponding functor between bundled comodule
   categories.
-* `CoalgHom.toComoduleHom`: a coalgebra morphism as a morphism of regular comodules.
+* {forward}`CoalgHom.toComoduleHom`: a coalgebra morphism as a morphism of regular comodules.
 
 ## References
 
 This is the standard corestriction of comodules along a coalgebra morphism; see for example
-Sweedler, *Hopf Algebras*, Chapter 2.
+Sweedler, _Hopf Algebras_, Chapter 2.
 -/
 
 public section
@@ -52,8 +55,8 @@ variable [AddCommMonoid C] [Module R C] [Coalgebra R C]
 variable [AddCommMonoid D] [Module R D] [Coalgebra R D]
 variable {M : Type x} [AddCommMonoid M] [Module R M] [Comodule R C M]
 
-/-- The coaction obtained from a right `C`-comodule by corestricting along a coalgebra
-morphism `f : C →ₗc[R] D`. -/
+/-- The coaction obtained from a right {lean}`C`-comodule by corestricting along a coalgebra
+morphism {lean}`f : C →ₗc[R] D`. -/
 @[expose] def corestrictCoact (f : C →ₗc[R] D) : M →ₗ[R] M ⊗[R] D :=
   TensorProduct.map LinearMap.id f.toLinearMap ∘ₗ coact (R := R) (C := C) (M := M)
 
@@ -67,8 +70,8 @@ theorem corestrictCoact_eq_lTensor (f : C →ₗc[R] D) :
 
 /-- Corestrict a right comodule along a coalgebra morphism.
 
-If `M` is a right `C`-comodule and `f : C →ₗc[R] D`, the new right `D`-coaction is
-`(id ⊗ f) ∘ ρ`. -/
+If {lean}`M` is a right {lean}`C`-comodule and {lean}`f : C →ₗc[R] D`, the new right
+{lean}`D`-coaction is $`(id \otimes f) \circ \rho`. -/
 @[expose, implicit_reducible]
 def Corestrict (f : C →ₗc[R] D) : Comodule R D M where
   coact := corestrictCoact (R := R) (C := C) (D := D) (M := M) f
@@ -82,7 +85,7 @@ def Corestrict (f : C →ₗc[R] D) : Comodule R D M where
     rw [corestrictCoact_eq_lTensor, ← LinearMap.comp_assoc, ← LinearMap.lTensor_comp,
       f.counit_comp, Comodule.lTensor_counit_comp_coact]
 
-/-- The corestricted coaction is `(id ⊗ f) ∘ ρ`. -/
+/-- The corestricted coaction is $`(id \otimes f) \circ \rho`. -/
 @[simp]
 theorem corestrict_coact (f : C →ₗc[R] D) :
     letI : Comodule R D M := Corestrict (R := R) (C := C) (D := D) (M := M) f
@@ -90,14 +93,14 @@ theorem corestrict_coact (f : C →ₗc[R] D) :
       corestrictCoact (R := R) (C := C) (D := D) (M := M) f :=
   rfl
 
-/-- The corestricted coaction evaluates as `(id ⊗ f) (ρ m)`. -/
+/-- The corestricted coaction evaluates as $`(id \otimes f) (\rho m)`. -/
 @[simp]
 theorem corestrictCoact_apply (f : C →ₗc[R] D) (m : M) :
     corestrictCoact (R := R) (C := C) (D := D) (M := M) f m =
       TensorProduct.map LinearMap.id f.toLinearMap (coact (R := R) (C := C) (M := M) m) :=
   rfl
 
-/-- The coaction of `Corestrict f` evaluates as `(id ⊗ f) (ρ m)`. -/
+/-- The coaction of {lean}`Corestrict (M := M) f` evaluates as $`(id \otimes f) (\rho m)`. -/
 @[simp]
 theorem corestrict_coact_apply (f : C →ₗc[R] D) (m : M) :
     letI : Comodule R D M := Corestrict (R := R) (C := C) (D := D) (M := M) f
@@ -127,7 +130,7 @@ theorem corestrictCoact_comp (f : C →ₗc[R] D) (g : D →ₗc[R] E) :
 
 variable {N : Type*} [AddCommMonoid N] [Module R N] [Comodule R C N]
 
-/-- A morphism of `C`-comodules is also a morphism after corestricting both comodules along
+/-- A morphism of {lean}`C`-comodules is also a morphism after corestricting both comodules along
 the same coalgebra morphism. -/
 @[expose] def corestrictHom (f : C →ₗc[R] D) (g : Hom R C M N) :
     letI : Comodule R D M := Corestrict (R := R) (C := C) (D := D) (M := M) f

@@ -9,25 +9,27 @@ public import TauCeti.Algebra.Coalgebra.Comodule.ExteriorAlgebra.Power
 public import TauCeti.LinearAlgebra.ExteriorPower.BaseChange
 import TauCeti.LinearAlgebra.ExteriorPower.Basic
 
+set_option doc.verso true
+
 /-!
 # Point actions on exterior powers and scalar extension
 
-Let `M` be a comodule over a commutative bialgebra `H`, and let `g` be an `A`-point of `H`.
-There are two ways to let `g` act on exterior powers after extending scalars to `A`: through the
-exterior algebra over `A` of its action on `A ⊗[R] M`, or through the exterior-algebra comodule of
-`M` and its homogeneous pieces. The inverse of Mathlib's comparison
-`ExteriorAlgebra.baseChangeEquiv` intertwines the two actions.
+Let $`M` be a comodule over a commutative bialgebra $`H`, and let $`g` be an $`A`-point of $`H`.
+There are two ways to let $`g` act on exterior powers after extending scalars to $`A`: through the
+exterior algebra over $`A` of its action on $`A \otimes_{R} M`, or through the exterior-algebra
+comodule of $`M` and its homogeneous pieces. The inverse of Mathlib's comparison
+{name}`ExteriorAlgebra.baseChangeEquiv` intertwines the two actions.
 
-As a consequence, for a submodule `W` of `M`, the point stabilizes the scalar extension of the
-exterior image `⋀ⁿ W → ⋀ⁿ M` of `W` in the finite-degree comodule `⋀ⁿ M` exactly when it
-stabilizes the `n`th power of `A ⊗ W` inside the exterior algebra over `A`. Over a field, for
-`n = dim W` the latter is the top exterior line of `A ⊗ W`, which turns a subspace stabilizer into
-the stabilizer of a line in a rational representation. No flatness or reducedness assumption is
-needed.
+As a consequence, for a submodule $`W` of $`M`, the point stabilizes the scalar extension of the
+exterior image $`\bigwedge^n W \to \bigwedge^n M` of $`W` in the finite-degree comodule
+$`\bigwedge^n M` exactly when it stabilizes the $`n`th power of $`A \otimes W` inside the exterior
+algebra over $`A`. Over a field, for $`n = \dim W` the latter is the top exterior line of
+$`A \otimes W`, which turns a subspace stabilizer into the stabilizer of a line in a rational
+representation. No flatness or reducedness assumption is needed.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 4.27 and Lemma 4.28.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 4.27 and Lemma 4.28.
 -/
 
 public section
@@ -60,9 +62,9 @@ theorem _root_.TauCeti.ExteriorAlgebra.baseChangeEquiv_symm_map_endOfPoint (g : 
   simp only [LinearMap.comp_apply, Hom.exteriorAlgebraι_toLinearMap] at hι
   simp [hι]
 
-/-- A point stabilizes the scalar extension of the exterior image of `⋀ⁿ W` in the comodule
-`⋀ⁿ M` if and only if the exterior algebra of its action stabilizes the `n`th power of the
-scalar-extended subspace `A ⊗ W`. -/
+/-- A point stabilizes the scalar extension of the exterior image of $`\bigwedge^n W` in the
+comodule $`\bigwedge^n M` if and only if the exterior algebra of its action stabilizes the
+{lean}`n`th power of the scalar-extended subspace $`A \otimes W`. -/
 theorem map_endOfPoint_baseChange_range_exteriorPowerMap_eq_iff (W : Submodule R M) (n : ℕ)
     (g : H →ₐ[R] A) :
     ((LinearMap.range (_root_.exteriorPower.map n W.subtype)).baseChange A).map

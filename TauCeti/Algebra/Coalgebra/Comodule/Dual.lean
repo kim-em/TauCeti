@@ -8,35 +8,38 @@ module
 public import Mathlib.LinearAlgebra.Contraction
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Comul
 public import TauCeti.Algebra.HopfAlgebra.Antipode
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duals of finite projective comodules
 
-For a finite projective right comodule `M` over a Hopf algebra `H`, this file constructs the
-right-comodule structure on the linear dual `Module.Dual R M`. Its coaction is characterized
-basis-freely by
+For a finite projective right comodule $`M` over a Hopf algebra $`H`, this file constructs the
+right-comodule structure on the linear dual {name}`Module.Dual` of $`M` over $`R`. Its coaction is
+characterized basis-freely by
 
-```text
+```
 Σ φ₀(m) φ₁ = S(c(φ, m)),
 ```
 
-where `c(φ, m)` is the matrix coefficient and `S` is the antipode. The canonical equivalence
-`dualTensorHomEquiv` turns this equation into a definition without requiring a basis or any
-finiteness condition on `H`.
+where $`c(\varphi, m)` is the matrix coefficient and $`S` is the antipode. The canonical equivalence
+{name}`dualTensorHomEquiv` turns this equation into a definition without requiring a basis or any
+finiteness condition on $`H`.
 
 ## Main declarations
 
-* `TauCeti.Comodule.dualCoact`: the coaction map on the linear dual.
-* `TauCeti.Comodule.dualTensorHom_dualCoact`: its characteristic linear-map equation.
-* `TauCeti.Comodule.dualCoact_eq_sum`: the dual coaction written in a basis.
-* `TauCeti.Comodule.dual`: the explicit, non-global dual comodule structure.
-* `TauCeti.Comodule.Hom.dualMap`: the transpose of a comodule morphism, as a morphism of the
-  dual comodules.
+* {forward}`TauCeti.Comodule.dualCoact`: the coaction map on the linear dual.
+* {forward}`TauCeti.Comodule.dualTensorHom_dualCoact`: its characteristic linear-map equation.
+* {forward}`TauCeti.Comodule.dualCoact_eq_sum`: the dual coaction written in a basis.
+* {forward}`TauCeti.Comodule.dual`: the explicit, non-global dual comodule structure.
+* {forward}`TauCeti.Comodule.Hom.dualMap`: the transpose of a comodule morphism, as a morphism of
+  the dual comodules.
 
 ## References
 
 This is the standard finite-projective dual-comodule construction; see Sweedler,
-*Hopf Algebras*, Chapter 2.
+_Hopf Algebras_, Chapter 2.
 -/
 
 public section
@@ -56,8 +59,8 @@ noncomputable section
 
 /-- The basis-free coaction map on the linear dual of a finite projective right comodule.
 
-Under `dualTensorHomEquiv`, the tensor `dualCoact φ` corresponds to the linear map
-`m ↦ S(c(φ, m))`. -/
+Under {name}`dualTensorHomEquiv`, the tensor $`\operatorname{dualCoact}(\varphi)` corresponds to the
+linear map $`m \mapsto S(c(\varphi, m))`. -/
 def dualCoact : Module.Dual R M →ₗ[R] Module.Dual R M ⊗[R] H :=
   (dualTensorHomEquiv R M H).symm.toLinearMap ∘ₗ
     (LinearMap.compRight R (HopfAlgebra.antipode R (A := H)) ∘ₗ
@@ -74,7 +77,7 @@ theorem dualTensorHom_dualCoact (φ : Module.Dual R M) :
   simp [dualCoact]
 
 /-- Pointwise characteristic equation for the dual coaction:
-`Σ φ₀(m) φ₁ = S(c(φ, m))`. -/
+$`\Sigma \varphi_0(m) \varphi_1 = S(c(\varphi, m))`. -/
 theorem dualTensorHom_dualCoact_apply (φ : Module.Dual R M) (m : M) :
     dualTensorHom R M H (dualCoact (R := R) (H := H) (M := M) φ) m =
       HopfAlgebra.antipode R
@@ -82,8 +85,8 @@ theorem dualTensorHom_dualCoact_apply (φ : Module.Dual R M) (m : M) :
   rw [dualTensorHom_dualCoact]
   simp only [LinearMap.comp_apply, matrixCoefficientBilinear_apply_apply]
 
-/-- Pushing the coefficient leg of the dual coaction along a linear map `f` and contracting
-against a vector `m` gives `f (S(c(φ, m)))`. -/
+/-- Pushing the coefficient leg of the dual coaction along a linear map {lean}`f` and contracting
+against a vector {lean}`m` gives $`f (S(c(\varphi, m)))`. -/
 theorem dualTensorHom_lTensor_dualCoact_apply {N : Type*} [AddCommMonoid N] [Module R N]
     (f : H →ₗ[R] N) (φ : Module.Dual R M) (m : M) :
     dualTensorHom R M N
@@ -94,8 +97,8 @@ theorem dualTensorHom_lTensor_dualCoact_apply {N : Type*} [AddCommMonoid N] [Mod
   rw [LinearMap.comp_apply, LinearMap.comp_apply] at h
   rw [h, LinearMap.compRight_apply, LinearMap.comp_apply, dualTensorHom_dualCoact_apply]
 
-/-- The dual coaction written in a basis: the coefficient of `b*ⱼ` is the antipode of the
-matrix coefficient `c(φ, b j)`. -/
+/-- The dual coaction written in a basis: the coefficient of $`b^*_j` is the antipode of the
+matrix coefficient $`c(\varphi, b j)`. -/
 theorem dualCoact_eq_sum {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Module.Basis ι R M)
     (φ : Module.Dual R M) :
     dualCoact (R := R) (H := H) (M := M) φ =
@@ -120,7 +123,7 @@ theorem dualCoact_counit : (Coalgebra.counit (R := R) (A := H)).lTensor (Module.
 
 /-- Contracting after coacting the dual leg can be expressed by coacting the vector leg,
 applying the contraction and antipode, and swapping the two Hopf-algebra factors. This is the
-basis-free tensor identity underlying coassociativity of `dualCoact`. -/
+basis-free tensor identity underlying coassociativity of {name}`dualCoact`. -/
 private theorem dualTensorHom_assoc_dualCoact_rTensor (x : Module.Dual R M ⊗[R] H) (m : M) :
     dualTensorHom R M (H ⊗[R] H)
         (TensorProduct.assoc R (Module.Dual R M) H H
@@ -193,7 +196,7 @@ noncomputable def dual : Comodule R H (Module.Dual R M) where
 
 attribute [local instance] dual
 
-/-- The coaction of the explicit dual-comodule structure is `dualCoact`. -/
+/-- The coaction of the explicit dual-comodule structure is {name}`dualCoact`. -/
 @[simp]
 theorem dual_coact :
     coact (R := R) (C := H) (M := Module.Dual R M) =
@@ -204,8 +207,8 @@ section Hom
 variable {N : Type*} [AddCommMonoid N] [Module R N] [Comodule R H N]
 variable [Module.Finite R N] [Module.Projective R N]
 
-/-- The transpose of a morphism `f : M → N` of finite projective comodules, as a morphism
-`Nᵛ → Mᵛ` of the dual comodules. -/
+/-- The transpose of a morphism $`f : M \to N` of finite projective comodules, as a morphism
+$`N^v \to M^v` of the dual comodules. -/
 def Hom.dualMap (f : Hom R H M N) : Hom R H (Module.Dual R N) (Module.Dual R M) where
   toLinearMap := f.toLinearMap.dualMap
   map_coact := by

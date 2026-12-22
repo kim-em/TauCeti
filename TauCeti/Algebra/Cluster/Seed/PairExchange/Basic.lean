@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Cluster.Seed.Gauge
 public import TauCeti.Algebra.Cluster.Seed.Opposite
 
+set_option doc.verso true
+
 /-!
 # Algebras for pairs of exchange directions
 

@@ -12,6 +12,8 @@ import TauCeti.Algebra.Cluster.ExchangeMatrix.Word.Rank
 import TauCeti.Data.Fin.VecNotation
 import TauCeti.LinearAlgebra.Matrix.Rank
 
+set_option doc.verso true
+
 /-!
 # Upper-bound invariance for cluster seeds over a division ring
 
@@ -23,7 +25,7 @@ supplies this condition, so the upper bound equals the intersection of the reach
 
 * A. Berenstein, S. Fomin and A. Zelevinsky, *Cluster algebras III: Upper bounds and double
   Bruhat cells*, Theorem 1.5 and Corollaries 1.7 and 1.9.
-* A. Berenstein and A. Zelevinsky, *Quantum cluster algebras*, Theorem 5.1 and the
+* A. Berenstein and A. Zelevinsky, _Quantum cluster algebras_, Theorem 5.1 and the
   intersection formula following it.
 -/
 

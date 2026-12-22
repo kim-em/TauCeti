@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Symmetric
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Monoidal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symmetric monoidal category of finite comodules
@@ -14,26 +17,32 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Monoidal
 This file equips finitely generated right comodules over a commutative bialgebra with their
 standard symmetric monoidal structure. The braiding is the ordinary tensor-product swap
 
-`m ⊗ n ↦ n ⊗ m`.
+$`m \otimes n \mapsto n \otimes m`.
 
-The swap respects the diagonal coaction because commutativity identifies the coefficient
-products `m₁n₁` and `n₁m₁`. Its compatibility with the coaction is isolated in
-`Comodule.tensorCombine_comm`. The remaining naturality, hexagon, and symmetry laws are
-inherited from `SemimoduleCat` along the faithful monoidal forgetful functor.
+The swap respects the diagonal coaction because commutativity identifies the coefficient products
+$`m_1n_1` and $`n_1m_1`. Its compatibility with the coaction is isolated in
+{name (full := TauCeti.Comodule.tensorCombine_comm)}`Comodule.tensorCombine_comm`. The remaining
+naturality, hexagon, and symmetry laws are inherited from {name}`SemimoduleCat` along the faithful
+monoidal forgetful functor.
 
 ## Main declarations
 
-* `TauCeti.FGComoduleCat.tensorBraiding`: the tensor-product swap as a comodule isomorphism.
-* `BraidedCategory (TauCeti.FGComoduleCat R C)`: the induced braided structure.
-* `SymmetricCategory (TauCeti.FGComoduleCat R C)`: the standard symmetric structure.
-* `TauCeti.FGComoduleCat.braiding_hom_apply` and `braiding_inv_apply`: the two concrete
+* {forward}`TauCeti.FGComoduleCat.tensorBraiding`: the tensor-product swap as a comodule
+  isomorphism.
+* {name}`CategoryTheory.BraidedCategory` on {name}`TauCeti.FGComoduleCat` $`R` $`C`: the induced
+  braided structure.
+* {name}`CategoryTheory.SymmetricCategory` on {name}`TauCeti.FGComoduleCat` $`R` $`C`: the standard
+  symmetric structure.
+* {forward}`TauCeti.FGComoduleCat.braiding_hom_apply` and
+  {forward (full := TauCeti.FGComoduleCat.braiding_inv_apply)}`braiding_inv_apply`: the two concrete
   formulas for the braiding.
 
 ## References
 
-The construction is standard; see Sweedler, *Hopf Algebras*, Chapter 2. The categorical
-packaging follows Mathlib's symmetric structure on `SemimoduleCat` and uses
-`BraidedCategory.ofFaithful` and `SymmetricCategory.ofFaithful`.
+The construction is standard; see Sweedler, _Hopf Algebras_, Chapter 2. The categorical packaging
+follows Mathlib's symmetric structure on {name}`SemimoduleCat` and uses
+{name (full := CategoryTheory.BraidedCategory.ofFaithful)}`BraidedCategory.ofFaithful` and
+{name (full := CategoryTheory.SymmetricCategory.ofFaithful)}`SymmetricCategory.ofFaithful`.
 -/
 
 public section
@@ -109,12 +118,12 @@ variable {M N : FGComoduleCat.{u, v, u} R C}
 theorem tensorBraiding_eq : tensorBraiding R C M N = β_ M N :=
   rfl
 
-/-- The braiding sends `m ⊗ n` to `n ⊗ m`. -/
+/-- The braiding sends $`m \otimes n` to $`n \otimes m`. -/
 @[simp]
 theorem braiding_hom_apply (m : M) (n : N) : (β_ M N).hom (m ⊗ₜ[R] n) = n ⊗ₜ[R] m :=
   TensorProduct.comm_tmul R M N m n
 
-/-- The inverse braiding sends `n ⊗ m` back to `m ⊗ n`. -/
+/-- The inverse braiding sends $`n \otimes m` back to $`m \otimes n`. -/
 @[simp]
 theorem braiding_inv_apply (n : N) (m : M) : (β_ M N).inv (n ⊗ₜ[R] m) = m ⊗ₜ[R] n :=
   TensorProduct.comm_symm_tmul R M N m n

@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Cluster.BasedChart.OreLocalization
 public import TauCeti.Algebra.Cluster.Seed.ClusterAlgebra
 
+set_option doc.verso true
+
 /-!
 # Cluster seeds in their generated skew field
 
@@ -17,7 +19,7 @@ maps to the original chart under the Ore lift. Each admitted mutation, and hence
 every finite path, has a unique lift to this fraction model. The chart algebras
 of the lifted seeds map onto the given chart algebras with the same frozen inverses.
 
-See Berenstein–Zelevinsky, *Quantum cluster algebras*, §§4.3–4.4, for toric
+See Berenstein–Zelevinsky, _Quantum cluster algebras_, §§4.3–4.4, for toric
 frames in the skew field of a based quantum torus.
 -/
 
@@ -110,7 +112,7 @@ theorem liftOreLocalization_monomial_of_map_eq {v : Seed c row u
     congrArg (fun w : Seed c row u D ↦ (w.chart.monomial a : D)) hv
 
 /-- Every normalized monomial of a reachable seed lies in the generated skew field
-`s.chart.liftOreLocalization.range`. -/
+{lean}`s.chart.liftOreLocalization.range`. -/
 theorem Reachable.monomial_mem_liftOreLocalization_range [DecidableEq K] {s t : Seed c row u D}
     (h : s.Reachable t) (a : I →₀ ℤ) :
     (t.chart.monomial a : D) ∈ s.chart.liftOreLocalization.range := by
@@ -118,8 +120,8 @@ theorem Reachable.monomial_mem_liftOreLocalization_range [DecidableEq K] {s t : 
   have hmv := liftOreLocalization_monomial_of_map_eq hv a
   exact ⟨v.chart.monomial a, hmv⟩
 
-/-- Every cluster algebra `s.clusterAlgebra S` in a division ring `D` lies in the generated skew
-field `s.chart.liftOreLocalization.range`. -/
+/-- Every cluster algebra {lean}`s.clusterAlgebra S` in a division ring {lean}`D` lies in the
+generated skew field {lean}`s.chart.liftOreLocalization.range`. -/
 theorem clusterAlgebra_le_liftOreLocalization_range [DecidableEq K] (s : Seed c row u D)
     (S : Set {i : I // i ∉ Set.range row}) :
     s.clusterAlgebra S ≤ s.chart.liftOreLocalization.range := by

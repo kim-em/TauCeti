@@ -17,52 +17,57 @@ public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Balanced
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Matrix
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Subcoalgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coefficient space of a simple comodule
 
 Over an algebraically closed field, the matrix coefficient map of a finite-dimensional
-simple comodule `M` identifies `M* ⊗ M` with its coefficient subcoalgebra. In particular,
-that subcoalgebra has dimension `(dim M)²`, and the entries of the coefficient matrix of any
+simple comodule $`M` identifies $`M^* \otimes M` with its coefficient subcoalgebra. In particular,
+that subcoalgebra has dimension $`(\dim M)^2`, and the entries of the coefficient matrix of any
 simple comodule in any basis are linearly independent
-(`TauCeti.Comodule.linearIndependent_coefficientMatrix`).
+({forward}`TauCeti.Comodule.linearIndependent_coefficientMatrix`).
 
-The relations among the matrix coefficients of a simple comodule over any field are the
-balancing relations `φ ⊗ f m - (φ ∘ f) ⊗ m` for its comodule endomorphisms `f`
-(`TauCeti.Comodule.ker_matrixCoefficientTensor`). Over an algebraically closed field the
+The relations among the matrix coefficients of a simple comodule over any field are the balancing
+relations $`\varphi \otimes f m - (\varphi \circ f) \otimes m` for its comodule endomorphisms $`f`
+({name}`TauCeti.Comodule.ker_matrixCoefficientTensor`). Over an algebraically closed field the
 endomorphisms are scalars by Schur's lemma, so there are no relations
-(`TauCeti.Comodule.balancingSubmodule_eq_bot`). More generally, over any field the matrix
-coefficient map `M* ⊗ M → C` of a simple comodule whose endomorphisms are all scalars is
-injective (`TauCeti.Comodule.matrixCoefficientTensor_injective_of_forall_exists_eq_smul_id`). No
+({forward}`TauCeti.Comodule.balancingSubmodule_eq_bot`). More generally, over any field the matrix
+coefficient map $`M^* \otimes M \to C` of a simple comodule whose endomorphisms are all scalars is
+injective
+({forward}`TauCeti.Comodule.matrixCoefficientTensor_injective_of_forall_exists_eq_smul_id`). No
 linear reductivity assumption on the coalgebra is needed. For an affine group this identifies the
-individual blocks in the algebraic Peter--Weyl decomposition, including in positive
-characteristic.
+individual blocks in the algebraic Peter--Weyl decomposition, including in positive characteristic.
 
-Over an arbitrary field the comodule endomorphisms of a simple comodule `M` form a division
-algebra `E`, and the coefficient space of `M` is the tensor product of `M*` and `M` balanced over
-`E`. Its dimension is `(dim M)² / dim E`
-(`TauCeti.Comodule.finrank_matrixCoefficientSubmodule_mul_finrank_hom`): the convolution dual acts
-on `M` through the `E`-linear endomorphisms, a matrix algebra over the opposite of `E`, and that
-image is the dual of the coefficient space. For the norm-one torus of `ℂ` over `ℝ` acting on `ℝ²`
-by rotations, `E = ℂ` and the coefficient space is spanned by the two coordinate functions.
+Over an arbitrary field the comodule endomorphisms of a simple comodule $`M` form a division algebra
+$`E`, and the coefficient space of $`M` is the tensor product of $`M^*` and $`M` balanced over $`E`.
+Its dimension is $`(\dim M)^2 / \dim E`
+({forward}`TauCeti.Comodule.finrank_matrixCoefficientSubmodule_mul_finrank_hom`): the convolution
+dual acts on $`M` through the $`E`-linear endomorphisms, a matrix algebra over the opposite of $`E`,
+and that image is the dual of the coefficient space. For the norm-one torus of $`\mathbb{C}` over
+$`\mathbb{R}` acting on $`\mathbb{R}^2` by rotations, $`E = \mathbb{C}` and the coefficient space is
+spanned by the two coordinate functions.
 
 ## Main declarations
 
-* `TauCeti.Comodule.finrank_matrixCoefficientSubmodule_mul_finrank_hom`: over any field, the
-  dimension of the coefficient space of a simple comodule `M` times the dimension of its
-  endomorphism algebra is `(dim M)²`.
-* `TauCeti.Comodule.matrixCoefficientTensor_injective_of_forall_exists_eq_smul_id`: over any
-  field, the map `M* ⊗ M → C` of a simple comodule with only scalar endomorphisms is injective.
-* `TauCeti.Comodule.matrixCoefficientTensorEquiv`: over an algebraically closed field, the
-  coefficient space of a simple comodule `M` is `M* ⊗ M`.
-* `TauCeti.Comodule.linearIndependent_coefficientMatrix`: over an algebraically closed field, the
-  matrix coefficients of a simple comodule in a basis are linearly independent.
+* {forward}`TauCeti.Comodule.finrank_matrixCoefficientSubmodule_mul_finrank_hom`: over any field,
+  the dimension of the coefficient space of a simple comodule $`M` times the dimension of its
+  endomorphism algebra is $`(\dim M)^2`.
+* {forward}`TauCeti.Comodule.matrixCoefficientTensor_injective_of_forall_exists_eq_smul_id`: over
+  any field, the map $`M^* \otimes M \to C` of a simple comodule with only scalar endomorphisms is
+  injective.
+* {forward}`TauCeti.Comodule.matrixCoefficientTensorEquiv`: over an algebraically closed field, the
+  coefficient space of a simple comodule $`M` is $`M^* \otimes M`.
+* {forward}`TauCeti.Comodule.linearIndependent_coefficientMatrix`: over an algebraically closed
+  field, the matrix coefficients of a simple comodule in a basis are linearly independent.
 
 ## References
 
-* M. Sweedler, *Hopf Algebras*, Chapter 2.
-* J. S. Milne, *Algebraic Groups* (2017), §12, matrix coefficients.
-* R. S. Pierce, *Associative Algebras*, GTM 88, Chapter 12, for the dimension of the centralizer
+* M. Sweedler, _Hopf Algebras_, Chapter 2.
+* J. S. Milne, _Algebraic Groups_ (2017), §12, matrix coefficients.
+* R. S. Pierce, _Associative Algebras_, GTM 88, Chapter 12, for the dimension of the centralizer
   of a division algebra.
 -/
 
@@ -78,10 +83,10 @@ variable {k C M : Type*} [Field k] [AddCommGroup C] [Module k C] [Coalgebra k C]
   [AddCommGroup M] [Module k M] [Comodule k C M] [IsSimpleOrder (Subcomodule k C M)]
 
 attribute [local instance] convolutionModule in
-/-- **The dimension of the coefficient space of a simple comodule.** Over any field, the dimension
-of the coefficient space of a simple comodule `M`, times the dimension of the division algebra of
-comodule endomorphisms of `M`, is `(dim M)²`. Over an algebraically closed field the endomorphisms
-are the scalars and the coefficient space has dimension `(dim M)²`. -/
+/-- *The dimension of the coefficient space of a simple comodule.* Over any field, the dimension of
+the coefficient space of a simple comodule {lean}`M`, times the dimension of the division algebra of
+comodule endomorphisms of {lean}`M`, is $`(\dim M)^2`. Over an algebraically closed field the
+endomorphisms are the scalars and the coefficient space has dimension $`(\dim M)^2`. -/
 theorem finrank_matrixCoefficientSubmodule_mul_finrank_hom :
     Module.finrank k (matrixCoefficientSubmodule (R := k) (C := C) (M := M)) *
       Module.finrank k (Hom k C M M) = Module.finrank k M ^ 2 := by
@@ -118,9 +123,9 @@ theorem finrank_hom_self_pos : 0 < Module.finrank k (Hom k C M M) := by
   rw [h, mul_zero] at hsq
   exact (pow_pos Module.finrank_pos 2).ne hsq
 
-/-- Over any field, the coefficient space of a simple comodule `M` has dimension `(dim M)²`
-divided by the dimension of the division algebra of comodule endomorphisms of `M`; the division
-is exact. -/
+/-- Over any field, the coefficient space of a simple comodule {lean}`M` has dimension $`(\dim M)^2`
+divided by the dimension of the division algebra of comodule endomorphisms of {lean}`M`; the
+division is exact. -/
 theorem finrank_matrixCoefficientSubmodule :
     Module.finrank k (matrixCoefficientSubmodule (R := k) (C := C) (M := M)) =
       Module.finrank k M ^ 2 / Module.finrank k (Hom k C M M) :=
@@ -170,7 +175,7 @@ theorem matrixCoefficientTensor_injective :
     Function.Injective (matrixCoefficientTensor (R := k) (C := C) (M := M)) :=
   matrixCoefficientTensor_injective_of_forall_exists_eq_smul_id fun f ↦ f.exists_eq_smul_id
 
-/-- The coefficient tensor identifies a simple comodule's tensor product `M* ⊗ M` with the
+/-- The coefficient tensor identifies a simple comodule's tensor product $`M^* \otimes M` with the
 underlying module of its coefficient subcoalgebra. -/
 noncomputable def matrixCoefficientTensorEquiv :
     Module.Dual k M ⊗[k] M ≃ₗ[k]
@@ -205,7 +210,7 @@ theorem finrank_matrixCoefficientSubcoalgebra :
 
 end Finite
 
-/-- **Linear independence of the matrix coefficients of a simple comodule.** Over an algebraically
+/-- *Linear independence of the matrix coefficients of a simple comodule.* Over an algebraically
 closed field, the entries of the coefficient matrix of any simple comodule in any basis are
 linearly independent. -/
 theorem linearIndependent_coefficientMatrix {k C M ι : Type*} [Field k] [IsAlgClosed k]

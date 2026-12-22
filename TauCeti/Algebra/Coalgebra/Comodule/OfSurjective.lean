@@ -6,19 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Coalgebra.Comodule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comodule structures along surjective linear maps
 
-Let `M` be a right comodule over a coalgebra `C`, and let `f : M → N` be a surjective linear map. If
-a linear map `δ : N → N ⊗ C` satisfies `(f ⊗ id) ∘ coact = δ ∘ f`, then `δ` is a coaction on `N`,
-and `f` is a morphism of comodules. The comodule laws do not need a separate proof. The quotient by
-a subcomodule and the tensor product of relative Hopf modules are obtained in this way.
+Let $`M` be a right comodule over a coalgebra $`C`, and let $`f : M \to N` be a surjective linear
+map. If a linear map $`\delta : N \to N \otimes C` satisfies
+$`(f \otimes \operatorname{id}) \circ \operatorname{coact} = \delta \circ f`, then $`\delta` is a
+coaction on $`N`, and $`f` is a morphism of comodules. The comodule laws do not need a separate
+proof. The quotient by a subcomodule and the tensor product of relative Hopf modules are obtained in
+this way.
 
 ## Main definitions
 
-* `TauCeti.Comodule.ofSurjective`: the comodule structure on `N` with the coaction `δ`.
-* `TauCeti.Comodule.ofSurjectiveHom`: the map `f` as a morphism of comodules.
+* {forward}`TauCeti.Comodule.ofSurjective`: the comodule structure on $`N` with the coaction
+  $`\delta`.
+* {forward}`TauCeti.Comodule.ofSurjectiveHom`: the map $`f` as a morphism of comodules.
 -/
 
 public section
@@ -30,9 +36,9 @@ namespace TauCeti.Comodule
 variable {R C M N : Type*} [CommSemiring R] [AddCommMonoid C] [Module R C] [Coalgebra R C]
   [AddCommMonoid M] [Module R M] [Comodule R C M] [AddCommMonoid N] [Module R N]
 
-/-- The comodule structure on the target of a surjective linear map `f` out of a comodule, for a
-linear map `δ` that is compatible with the coaction along `f`. It is not an instance, because a
-module can carry many coactions. -/
+/-- The comodule structure on the target of a surjective linear map {lean}`f` out of a comodule, for
+a linear map {lean}`δ` that is compatible with the coaction along {lean}`f`. It is not an instance,
+because a module can carry many coactions. -/
 @[expose, implicit_reducible]
 def ofSurjective (f : M →ₗ[R] N) (hf : Function.Surjective f) (δ : N →ₗ[R] N ⊗[R] C)
     (h : TensorProduct.map f LinearMap.id ∘ₗ coact = δ ∘ₗ f) : Comodule R C N where
@@ -71,14 +77,14 @@ section
 variable (f : M →ₗ[R] N) (hf : Function.Surjective f) (δ : N →ₗ[R] N ⊗[R] C)
   (h : TensorProduct.map f LinearMap.id ∘ₗ coact = δ ∘ₗ f)
 
-/-- The coaction of `TauCeti.Comodule.ofSurjective` is `δ`. -/
+/-- The coaction of {name}`TauCeti.Comodule.ofSurjective` is {lean}`δ`. -/
 @[simp]
 theorem ofSurjective_coact :
     letI := ofSurjective f hf δ h
     coact (R := R) (C := C) (M := N) = δ :=
   (rfl)
 
-/-- The surjection is a morphism of comodules onto `TauCeti.Comodule.ofSurjective`. -/
+/-- The surjection is a morphism of comodules onto {name}`TauCeti.Comodule.ofSurjective`. -/
 def ofSurjectiveHom :
     letI := ofSurjective f hf δ h
     Hom R C M N :=
@@ -86,14 +92,14 @@ def ofSurjectiveHom :
   { toLinearMap := f
     map_coact := h }
 
-/-- The underlying linear map of `TauCeti.Comodule.ofSurjectiveHom` is the surjection. -/
+/-- The underlying linear map of {name}`TauCeti.Comodule.ofSurjectiveHom` is the surjection. -/
 @[simp]
 theorem ofSurjectiveHom_toLinearMap :
     letI := ofSurjective f hf δ h
     (ofSurjectiveHom f hf δ h).toLinearMap = f :=
   (rfl)
 
-/-- The value of `TauCeti.Comodule.ofSurjectiveHom` is the value of the surjection. -/
+/-- The value of {name}`TauCeti.Comodule.ofSurjectiveHom` is the value of the surjection. -/
 @[simp]
 theorem ofSurjectiveHom_apply (x : M) :
     letI := ofSurjective f hf δ h

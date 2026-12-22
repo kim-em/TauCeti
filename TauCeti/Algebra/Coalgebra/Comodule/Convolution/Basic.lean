@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Coalgebra.Comodule.Basic
 public import TauCeti.Algebra.Coalgebra.Convolution
 
+set_option doc.verso true
+
 /-!
 # The convolution algebra acts on a comodule
 
@@ -18,7 +20,7 @@ homomorphism to counit-valued derivations gives the differentiated action of an 
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §3.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §3.
 -/
 
 public section

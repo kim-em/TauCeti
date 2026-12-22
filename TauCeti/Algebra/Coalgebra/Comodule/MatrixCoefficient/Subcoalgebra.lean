@@ -9,13 +9,16 @@ public import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Comul
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Finite
 public import TauCeti.Algebra.Coalgebra.Subcoalgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coefficient subcoalgebra of a finite free comodule
 
-Expanding the comultiplication of a matrix coefficient in a finite basis `(eᵢ)` gives
+Expanding the comultiplication of a matrix coefficient in a finite basis $`(e_i)` gives
 
-```text
+```
 Δ(c(φ, m)) = ∑ i, c(φ, eᵢ) ⊗ c(eⁱ, m).
 ```
 
@@ -24,14 +27,14 @@ comodule is finite and stable under comultiplication, and hence defines a finite
 
 ## Main declarations
 
-* `TauCeti.Comodule.matrixCoefficientSubcoalgebra`: the coefficient subcoalgebra of a finite
-  free comodule.
-* `TauCeti.Comodule.matrixCoefficientSubcoalgebra_finite`: its underlying module is finite.
-* `TauCeti.Comodule.matrixCoefficientSubcoalgebra_le_iff`: its universal property.
+* {forward}`TauCeti.Comodule.matrixCoefficientSubcoalgebra`: the coefficient subcoalgebra of a
+  finite free comodule.
+* {forward}`TauCeti.Comodule.matrixCoefficientSubcoalgebra_finite`: its underlying module is finite.
+* {forward}`TauCeti.Comodule.matrixCoefficientSubcoalgebra_le_iff`: its universal property.
 
 ## References
 
-This is the standard coefficient-coalgebra construction; see Sweedler, *Hopf Algebras*,
+This is the standard coefficient-coalgebra construction; see Sweedler, _Hopf Algebras_,
 Chapter 2.
 -/
 
@@ -105,9 +108,9 @@ theorem mem_matrixCoefficientSubcoalgebra [Module.Free R M] [Module.Finite R M] 
 
 /-- Every matrix coefficient belongs to the coefficient subcoalgebra.
 
-This is not a `simp` lemma: `mem_matrixCoefficientSubcoalgebra` and
-`matrixCoefficient_mem_submodule` already discharge the goal, and tagging it would make it
-`simpNF`-redundant. -/
+This is not a {tactic}`simp` lemma: {name}`mem_matrixCoefficientSubcoalgebra` and
+{name}`matrixCoefficient_mem_submodule` already discharge the goal, and tagging it would make it
+simpNF-redundant. -/
 theorem matrixCoefficient_mem_subcoalgebra
     [Module.Free R M] [Module.Finite R M] (φ : Module.Dual R M) (m : M) :
     matrixCoefficient (R := R) (C := C) φ m ∈

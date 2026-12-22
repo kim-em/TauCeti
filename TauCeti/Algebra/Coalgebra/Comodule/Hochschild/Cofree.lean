@@ -10,43 +10,47 @@ public import Mathlib.Algebra.Homology.Homotopy
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.Algebra.Homology.SingleHomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Acyclicity of cofree Hochschild coefficients
 
-For a bialgebra `H` over a commutative ring `R` and any `R`-module `N`, the Hochschild
-complex with coefficients in the cofree comodule `N ⊗ H` is exact in positive degrees.
-The contraction applies the counit to the first `H` factor, retaining all subsequent
+For a bialgebra $`H` over a commutative ring $`R` and any $`R`-module $`N`, the Hochschild
+complex with coefficients in the cofree comodule $`N \otimes H` is exact in positive degrees.
+The contraction applies the counit to the first $`H` factor, retaining all subsequent
 factors in their original order. In degree zero its homotopy identity is the identity
-minus the projection `n ⊗ h ↦ ε(h) • (n ⊗ 1)`.
+minus the projection $`n \otimes h \mapsto \varepsilon(h) \cdot (n \otimes 1)`.
 
-This gives explicit primitives for all positive-degree cocycles. Moreover the Hochschild complex
-of `N ⊗ H` is homotopy equivalent to `N` placed in degree zero, so `H⁰(H, N ⊗ H) ≅ N`, the
-identification being induced by the counit `n ⊗ h ↦ ε(h) n`. Neither `H` nor `N` needs to be
-flat, finite or injective; the result concerns the Hochschild complex itself.
+This gives explicit primitives for all positive-degree cocycles. Moreover the Hochschild complex of
+$`N \otimes H` is homotopy equivalent to $`N` placed in degree zero, so
+$`H^0(H, N \otimes H) \cong N`, the identification being induced by the counit
+$`n \otimes h \mapsto \varepsilon(h) n`. Neither $`H` nor $`N` needs to be flat, finite or
+injective; the result concerns the Hochschild complex itself.
 
-For a flat Hopf algebra `H = O(G)`, the cofree comodules are the terms of the standard resolution
-`M → M ⊗ H → M ⊗ H ⊗ H → ⋯` of a comodule `M`, and every comodule embeds into a cofree comodule
-`I ⊗ H` with `I` an injective module. Their acyclicity is the input that identifies Hochschild
-cohomology with the right derived functors of the invariants `M ↦ Mᴴ`, the rational cohomology
-`Hⁿ(G, M)`.
+For a flat Hopf algebra $`H = O(G)`, the cofree comodules are the terms of the standard resolution
+$`M \to M \otimes H \to M \otimes H \otimes H \to \cdots` of a comodule $`M`, and every comodule
+embeds into a cofree comodule $`I \otimes H` with $`I` an injective module. Their acyclicity is the
+input that identifies Hochschild cohomology with the right derived functors of the invariants
+$`M \mapsto M^H`, the rational cohomology $`H^n(G, M)`.
 
 ## Main declarations
 
-* `TauCeti.Comodule.hochschildCofreeContraction`: the contraction (extra codegeneracy) of the
-  Hochschild cochains of `N ⊗ H`.
-* `TauCeti.Comodule.hochschildCofreeContraction_comp_differential`: it is a contracting
+* {forward}`TauCeti.Comodule.hochschildCofreeContraction`: the contraction (extra codegeneracy) of
+  the Hochschild cochains of $`N \otimes H`.
+* {forward}`TauCeti.Comodule.hochschildCofreeContraction_comp_differential`: it is a contracting
   homotopy in positive degrees.
-* `TauCeti.Comodule.exactAt_hochschildComplex_cofree`: the positive degree Hochschild
-  cohomology of `N ⊗ H` vanishes.
-* `TauCeti.Comodule.hochschildComplexCofreeHomotopyEquiv`: the Hochschild complex of `N ⊗ H` is
-  homotopy equivalent to `N` in degree zero.
-* `TauCeti.Comodule.hochschildComplexCofreeHomologyZeroIso`: the degree zero Hochschild
-  cohomology of `N ⊗ H` is `N`.
+* {forward}`TauCeti.Comodule.exactAt_hochschildComplex_cofree`: the positive degree Hochschild
+  cohomology of $`N \otimes H` vanishes.
+* {forward}`TauCeti.Comodule.hochschildComplexCofreeHomotopyEquiv`: the Hochschild complex of
+  $`N \otimes H` is homotopy equivalent to $`N` in degree zero.
+* {forward}`TauCeti.Comodule.hochschildComplexCofreeHomologyZeroIso`: the degree zero Hochschild
+  cohomology of $`N \otimes H` is $`N`.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., Part I, §§3.7, 4.14–4.16.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., Part I, §§3.7, 4.14–4.16.
 -/
 
 public section
@@ -73,15 +77,15 @@ section Coalgebra
 
 variable [AddCommMonoid H] [Module R H] [Coalgebra R H]
 
-/-- The contraction of the Hochschild complex of the cofree comodule `N ⊗ H`.
-It applies the counit to its first `H` factor, leaving the remaining factors in order. -/
+/-- The contraction of the Hochschild complex of the cofree comodule $`N \otimes H`.
+It applies the counit to its first {lean}`H` factor, leaving the remaining factors in order. -/
 noncomputable def hochschildCofreeContraction : (n : ℕ) →
     (hochschildCochains.{u, v, max v w} R H (N ⊗[R] H) (n + 1) →ₗ[R]
       hochschildCochains.{u, v, max v w} R H (N ⊗[R] H) n)
   | 0 => (cofreeCounit R H N).rTensor H
   | n + 1 => (hochschildCofreeContraction n).rTensor H
 
-/-- In degree zero, the contraction applies the counit projection to the factor `N ⊗ H`. -/
+/-- In degree zero, the contraction applies the counit projection to the factor $`N \otimes H`. -/
 theorem hochschildCofreeContraction_zero :
     hochschildCofreeContraction R H N 0 = (cofreeCounit R H N).rTensor H :=
   (rfl)
@@ -164,7 +168,7 @@ theorem hochschildCofreeContraction_comp_coface_succ (n : ℕ) (i : Fin (n + 2))
         exact congrArg (LinearMap.rTensor H) (ih i)
 
 /-- The contracting homotopy identity in positive degrees, with no sign change in the
-contraction: `s d + d s = id`. -/
+contraction: $`s d + d s = \operatorname{id}`. -/
 theorem hochschildCofreeContraction_comp_differential (n : ℕ) :
     hochschildCofreeContraction R H N (n + 1) ∘ₗ
         hochschildDifferential.{u, v, max v w} R H (N ⊗[R] H) (n + 1) +
@@ -189,7 +193,7 @@ theorem hochschildCofreeContraction_comp_differential (n : ℕ) :
   abel
 
 /-- In degree zero, the homotopy retracts onto the counit projection followed by
-`n ↦ n ⊗ 1`. -/
+$`n \mapsto n \otimes 1`. -/
 theorem hochschildCofreeContraction_zero_comp_differential (x : N ⊗[R] H) :
     hochschildCofreeContraction R H N 0
         (hochschildDifferential.{u, v, max v w} R H (N ⊗[R] H) 0 x) =
@@ -227,8 +231,8 @@ theorem isZero_homology_hochschildComplex_cofree (n : ℕ) :
     Limits.IsZero ((hochschildComplex.{u, v, max v w} R H (N ⊗[R] H)).homology (n + 1)) :=
   (exactAt_hochschildComplex_cofree R H N n).isZero_homology
 
-/-- The map `N → N ⊗ H`, `x ↦ x ⊗ 1`, lands in the cocycles of degree zero of the Hochschild
-complex of `N ⊗ H`. -/
+/-- The map $`N \to N \otimes H`, $`x \mapsto x \otimes 1`, lands in the cocycles of degree zero of
+the Hochschild complex of $`N \otimes H`. -/
 theorem hochschildDifferential_zero_comp_mk_flip_one :
     hochschildDifferential.{u, v, max v w} R H (N ⊗[R] H) 0 ∘ₗ (TensorProduct.mk R N H).flip 1 = 0
       := by
@@ -240,8 +244,8 @@ end Acyclic
 
 section HomotopyEquiv
 
-/-! The homotopy equivalence with `N` in degree zero compares the Hochschild complex with a
-complex of `R`-modules in the same universe, so here `N` lives in `Type (max v w)`. -/
+/-! The homotopy equivalence with $`N` in degree zero compares the Hochschild complex with a
+complex of $`R`-modules in the same universe, so here $`N` lives in {lean}`Type (max v w)`. -/
 
 variable (N : Type (max v w)) [AddCommGroup N] [Module R N] [Semiring H] [Bialgebra R H]
 
@@ -271,9 +275,10 @@ private theorem homotopy_comm_succ_apply (n : ℕ)
   simp only [LinearMap.neg_apply, map_neg]
   exact (sub_eq_zero.mpr h.symm).symm.trans (by abel)
 
-/-- The Hochschild complex of the cofree comodule `N ⊗ H` is homotopy equivalent to `N` placed in
-degree zero. The map to `N` applies the counit, `x ⊗ h ↦ ε(h) x`, and the map from `N` is
-`x ↦ x ⊗ 1`; the homotopy is given by the contraction. -/
+/-- The Hochschild complex of the cofree comodule $`N \otimes H` is homotopy equivalent to {lean}`N`
+placed in degree zero. The map to {lean}`N` applies the counit,
+$`x \otimes h \mapsto \varepsilon(h) x`, and the map from {lean}`N` is $`x \mapsto x \otimes 1`; the
+homotopy is given by the contraction. -/
 noncomputable def hochschildComplexCofreeHomotopyEquiv :
     HomotopyEquiv (hochschildComplex.{u, v, max v w} R H (N ⊗[R] H))
       ((CochainComplex.single₀ (ModuleCat.{max v w} R)).obj (ModuleCat.of R N)) where
@@ -321,7 +326,8 @@ noncomputable def hochschildComplexCofreeHomotopyEquiv :
     -- In degree zero, this is the counit law of `x ↦ x ⊗ 1`.
     exact ModuleCat.hom_ext (cofreeCounit_comp_mk_flip_one R N H))
 
-/-- In degree zero, the map from the Hochschild complex of `N ⊗ H` to `N` applies the counit. -/
+/-- In degree zero, the map from the Hochschild complex of $`N \otimes H` to {lean}`N` applies the
+counit. -/
 @[simp]
 theorem hochschildComplexCofreeHomotopyEquiv_hom_f_zero :
     (hochschildComplexCofreeHomotopyEquiv R H N).hom.f 0 =
@@ -329,7 +335,8 @@ theorem hochschildComplexCofreeHomotopyEquiv_hom_f_zero :
         (X := (hochschildComplex.{u, v, max v w} R H (N ⊗[R] H)).X 0) (cofreeCounit R H N) :=
   CochainComplex.toSingle₀Equiv_symm_apply_f_zero _
 
-/-- In degree zero, the map from `N` to the Hochschild complex of `N ⊗ H` is `x ↦ x ⊗ 1`. -/
+/-- In degree zero, the map from {lean}`N` to the Hochschild complex of $`N \otimes H` is
+$`x \mapsto x \otimes 1`. -/
 @[simp]
 theorem hochschildComplexCofreeHomotopyEquiv_inv_f_zero :
     (hochschildComplexCofreeHomotopyEquiv R H N).inv.f 0 =
@@ -338,15 +345,15 @@ theorem hochschildComplexCofreeHomotopyEquiv_inv_f_zero :
         ((TensorProduct.mk R N H).flip 1) :=
   CochainComplex.fromSingle₀Equiv_symm_apply_f_zero _ _
 
-/-- The Hochschild cohomology of the cofree comodule `N ⊗ H` in degree zero is `N`, by the map
-induced by the counit `x ⊗ h ↦ ε(h) x`. -/
+/-- The Hochschild cohomology of the cofree comodule $`N \otimes H` in degree zero is {lean}`N`, by
+the map induced by the counit $`x \otimes h \mapsto \varepsilon(h) x`. -/
 noncomputable def hochschildComplexCofreeHomologyZeroIso :
     (hochschildComplex.{u, v, max v w} R H (N ⊗[R] H)).homology 0 ≅ ModuleCat.of R N :=
   (hochschildComplexCofreeHomotopyEquiv R H N).toHomologyIso 0 ≪≫
     HomologicalComplex.singleObjHomologySelfIso _ _ _
 
-/-- The identification of the degree zero Hochschild cohomology of `N ⊗ H` with `N` sends the
-class of a cocycle `x` to `(id ⊗ ε) x`. -/
+/-- The identification of the degree zero Hochschild cohomology of $`N \otimes H` with {lean}`N`
+sends the class of a cocycle $`x` to $`(id \otimes \varepsilon) x`. -/
 @[reassoc (attr := simp)]
 theorem homologyπ_hochschildComplexCofreeHomologyZeroIso_hom :
     (hochschildComplex.{u, v, max v w} R H (N ⊗[R] H)).homologyπ 0 ≫

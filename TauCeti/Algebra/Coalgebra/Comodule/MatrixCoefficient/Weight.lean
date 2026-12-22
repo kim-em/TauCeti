@@ -7,16 +7,20 @@ module
 
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Weight.Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix coefficients of weight vectors
 
-If `m` is a vector of weight `c` in a comodule over a coalgebra, with coaction `m ↦ m ⊗ c` for a
-group-like element `c`, then each matrix coefficient of `m` is the multiple `φ(m) c` of `c`.
+If $`m` is a vector of weight $`c` in a comodule over a coalgebra, with coaction
+$`m \mapsto m \otimes c` for a group-like element $`c`, then each matrix coefficient of $`m` is the
+multiple $`\varphi(m) c` of $`c`.
 
 ## Main results
 
-* `GroupLike.matrixCoefficient_of_mem_weightSpace`: matrix coefficients of a weight vector.
+* {forward}`GroupLike.matrixCoefficient_of_mem_weightSpace`: matrix coefficients of a weight vector.
 -/
 
 public section
@@ -28,7 +32,8 @@ namespace GroupLike
 variable {R C M : Type*} [CommSemiring R] [AddCommMonoid C] [Module R C] [Coalgebra R C]
 variable [AddCommMonoid M] [Module R M] [TauCeti.Comodule R C M]
 
-/-- A matrix coefficient of a weight vector `m` of weight `c` is the multiple `φ(m) c` of `c`. -/
+/-- A matrix coefficient of a weight vector {lean}`m` of weight {lean}`c` is the multiple
+$`\varphi(m) c` of {lean}`c`. -/
 theorem matrixCoefficient_of_mem_weightSpace {c : GroupLike R C} {m : M}
     (hc : m ∈ GroupLike.weightSpace (M := M) c) (φ : Module.Dual R M) :
     matrixCoefficient (C := C) φ m = φ m • c.val := by

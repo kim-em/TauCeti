@@ -9,50 +9,52 @@ public import TauCeti.Algebra.AlgebraicGroup.FunctorOfPoints
 public import TauCeti.Algebra.Coalgebra.Comodule.Dual
 public import TauCeti.Algebra.Coalgebra.Comodule.PointsAction
 public import TauCeti.LinearAlgebra.Dual.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluation and dual point actions
 
-For a finite-projective right comodule `M` over a Hopf algebra, this file relates the point
-action on its antipode-twisted dual comodule to the original point action. The canonical
-`A`-valued pairing between `A ⊗[R] Module.Dual R M` and `A ⊗[R] M` satisfies
+For a finite-projective right comodule $`M` over a Hopf algebra, this file relates the point action
+on its antipode-twisted dual comodule to the original point action. The canonical $`A`-valued
+pairing between $`A \otimes_{R} \operatorname{Dual}_R(M)` and $`A \otimes_{R} M` satisfies
 
-```text
-⟨g · ξ, z⟩ = ⟨ξ, g⁻¹ · z⟩.
-```
+$$`\langle g \cdot \xi, z \rangle = \langle \xi, g^{-1} \cdot z \rangle.`
 
-Equivalently, acting by the same point on both inputs preserves evaluation. On pure tensors,
-both sides are the inverse point evaluated at the existing matrix coefficient, multiplied by
-the two scalar factors. The basis-free proof uses the characteristic equation for
-`Comodule.dualCoact`; it does not identify the scalar extension of the dual with the full dual
-of the scalar extension.
+Equivalently, acting by the same point on both inputs preserves evaluation. On pure tensors, both
+sides are the inverse point evaluated at the existing matrix coefficient, multiplied by the two
+scalar factors. The basis-free proof uses the characteristic equation for
+{name (full := TauCeti.Comodule.dualCoact)}`Comodule.dualCoact`; it does not identify the scalar
+extension of the dual with the full dual of the scalar extension.
 
 The action-level results hold for a possibly noncommutative Hopf algebra over a commutative
 semiring.
 
-The same evaluation shows that the value of a matrix coefficient at `b * a * c` equals its value
-at `a` when `c` fixes `1 ⊗ m` and `b` preserves the scalar extension of `φ`. Over a Hopf algebra,
-taking `c = b⁻¹` gives invariance under conjugation by `b`.
+The same evaluation shows that the value of a matrix coefficient at $`b \cdot a \cdot c` equals its
+value at $`a` when $`c` fixes $`1 \otimes m` and $`b` preserves the scalar extension of $`\varphi`.
+Over a Hopf algebra, taking $`c = b^{-1}` gives invariance under conjugation by $`b`.
 
 ## Main declarations
 
-* `TauCeti.Comodule.baseChange_endOfPoint_one_tmul`: a point evaluates a matrix coefficient as the
-  scalar-extended functional applied to the point action on `1 ⊗ m`.
-* `TauCeti.Comodule.baseChangeEvaluation_endOfPoint_tmul`: evaluation after a point acts on a
-  pure tensor.
-* `TauCeti.Comodule.baseChangeEvaluation_dual_endOfPoint`: adjointness of the dual point action
-  and the inverse original point action.
-* `TauCeti.Comodule.baseChangeEvaluation_dual_endOfPoint_invariant`: same-point invariance of
-  evaluation.
-* `TauCeti.Comodule.convMul_convMul_apply_matrixCoefficient`: a matrix coefficient takes the
-  same value at `b * a * c` and at `a`, if `c` fixes `1 ⊗ m` and `b` preserves the functional.
+* {forward}`TauCeti.Comodule.baseChange_endOfPoint_one_tmul`: a point evaluates a matrix coefficient
+  as the scalar-extended functional applied to the point action on $`1 \otimes m`.
+* {forward}`TauCeti.Comodule.baseChangeEvaluation_endOfPoint_tmul`: evaluation after a point acts on
+  a pure tensor.
+* {forward}`TauCeti.Comodule.baseChangeEvaluation_dual_endOfPoint`: adjointness of the dual point
+  action and the inverse original point action.
+* {forward}`TauCeti.Comodule.baseChangeEvaluation_dual_endOfPoint_invariant`: same-point invariance
+  of evaluation.
+* {forward}`TauCeti.Comodule.convMul_convMul_apply_matrixCoefficient`: a matrix coefficient takes
+  the same value at $`b \cdot a \cdot c` and at $`a`, if $`c` fixes $`1 \otimes m` and $`b`
+  preserves the functional.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 4(a) and the contragredient formula on
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 4(a) and the contragredient formula on
   p. 471.
-* J. E. Humphreys, *Linear Algebraic Groups*, p. 60.
-* L. Fargues and P. Scholze, *Geometrization of the local Langlands correspondence*,
+* J. E. Humphreys, _Linear Algebraic Groups_, p. 60.
+* L. Fargues and P. Scholze, _Geometrization of the local Langlands correspondence_,
   arXiv:2102.13459 (2021), proof of Theorem VIII.4.1.
 -/
 
@@ -95,7 +97,7 @@ theorem baseChangeEvaluation_endOfPoint_tmul (g : H →ₐ[R] A)
       ac_rfl
 
 /-- The value of a point on a matrix coefficient is the scalar-extended functional applied to the
-point action on `1 ⊗ m`. -/
+point action on $`1 \otimes m`. -/
 -- Prefer the characteristic evaluation formula before `endOfPoint_tmul` expands the inner action.
 @[simp↓]
 theorem baseChange_endOfPoint_one_tmul (g : H →ₐ[R] A) (φ : Module.Dual R M) (m : M) :
@@ -113,9 +115,10 @@ variable [CommSemiring R] [Semiring H] [Bialgebra R H]
 variable [AddCommMonoid M] [Module R M] [Comodule R H M]
 variable [CommSemiring A] [Algebra R A]
 
-/-- **Invariance of a matrix coefficient under two-sided multiplication by points.** Let `c` fix
-`1 ⊗ m` and let `b` preserve the scalar extension of `φ`. Then the matrix coefficient of `φ` and
-`m` takes the same value at the convolution product `b * a * c` and at `a`. -/
+/-- *Invariance of a matrix coefficient under two-sided multiplication by points.* Let {lean}`c` fix
+$`1 \otimes m` and let {lean}`b` preserve the scalar extension of {lean}`φ`. Then the matrix
+coefficient of {lean}`φ` and {lean}`m` takes the same value at the convolution product
+$`b \cdot a \cdot c` and at {lean}`a`. -/
 theorem convMul_convMul_apply_matrixCoefficient (a b c : WithConv (H →ₐ[R] A))
     (φ : Module.Dual R M) (m : M) (hm : endOfPoint M c.ofConv (1 ⊗ₜ[R] m) = 1 ⊗ₜ[R] m)
     (hφ : Module.Dual.baseChange A φ ∘ₗ endOfPoint M b.ofConv = Module.Dual.baseChange A φ) :

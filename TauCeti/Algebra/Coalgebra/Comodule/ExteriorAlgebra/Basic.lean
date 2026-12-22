@@ -11,47 +11,61 @@ public import TauCeti.Algebra.Coalgebra.Subcomodule.Basic
 public import TauCeti.RingTheory.GradedAlgebra.DecomposeTensor
 public import TauCeti.RingTheory.TensorProduct.Maps
 public import TauCeti.RingTheory.TensorProduct.SquareZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exterior algebra of a comodule
 
-Let `H` be a commutative bialgebra over a commutative ring `R` and `M` a right `H`-comodule.
-The exterior algebra `ExteriorAlgebra R M` is again a right `H`-comodule, with the coaction
-determined multiplicatively by that of `M`: in Sweedler notation `m ↦ m₍₀₎ ⊗ m₍₁₎`,
+Let $`H` be a commutative bialgebra over a commutative ring $`R` and $`M` a right $`H`-comodule. The
+exterior algebra {name}`ExteriorAlgebra` $`R` $`M` is again a right $`H`-comodule, with the coaction
+determined multiplicatively by that of $`M`: in Sweedler notation
+$`m \mapsto m_{(0)} \otimes m_{(1)}`,
 
-`ι m₁ * ⋯ * ι mₙ ↦ ∏ᵢ (ι mᵢ₍₀₎ ⊗ mᵢ₍₁₎)`.
+$`\iota(m_1) \cdots \iota(m_n) \mapsto \prod_i (\iota(m_{i(0)}) \otimes m_{i(1)})`.
 
-Since `H` is commutative, `ExteriorAlgebra R M ⊗[R] H` is an algebra in which the image of the
-coaction of `M` still squares to zero, so the coaction extends to an algebra homomorphism
-`exteriorAlgebraCoact : ExteriorAlgebra R M →ₐ[R] ExteriorAlgebra R M ⊗[R] H`; the comodule laws
-then hold because they hold on generators. This coaction preserves the exterior grading, so
-every exterior power `⋀[R]^n M` is a subcomodule. The points of `H` act on the scalar extension
-of the exterior algebra by algebra endomorphisms, compatibly with their action on `M` through the
-comodule morphism `Hom.exteriorAlgebraι` (by `baseChange_comp_endOfPoint`).
+Since $`H` is commutative, $`\operatorname{ExteriorAlgebra}(R, M) \otimes_R H` is an algebra in
+which the image of the coaction of $`M` still squares to zero, so the coaction extends to an
+$`R`-algebra homomorphism {forward}`TauCeti.Comodule.exteriorAlgebraCoact` from
+$`\operatorname{ExteriorAlgebra}(R, M)` to $`\operatorname{ExteriorAlgebra}(R, M) \otimes_R H`; the
+comodule laws then hold because they hold on generators. This coaction preserves the exterior
+grading, so every exterior power $`\bigwedge_R^n M` is a subcomodule. The points of $`H` act on the
+scalar extension of the exterior algebra by algebra endomorphisms, compatibly with their action on
+$`M` through the comodule morphism
+{forward (full := TauCeti.Comodule.Hom.exteriorAlgebraι)}`Hom.exteriorAlgebraι` (by
+{name (full := TauCeti.Comodule.baseChange_comp_endOfPoint)}`baseChange_comp_endOfPoint`).
 
-For an affine group `G = Spec H` with a representation `M`, this is the representation of `G`
-on `⋀ M` and its homogeneous pieces. Chevalley's theorem realizing a closed subgroup as the
-stabilizer of a line uses the line spanned by the top exterior product of a subrepresentation.
+For an affine group $`G = \operatorname{Spec} H` with a representation $`M`, this is the
+representation of $`G` on $`\bigwedge M` and its homogeneous pieces. Chevalley's theorem realizing a
+closed subgroup as the stabilizer of a line uses the line spanned by the top exterior product of a
+subrepresentation.
 
-Following `Comodule.tensor`, `Comodule.exteriorAlgebra` is not a global instance.
+Following {name (full := TauCeti.Comodule.tensor)}`Comodule.tensor`,
+{forward (full := TauCeti.Comodule.exteriorAlgebra)}`Comodule.exteriorAlgebra` is not a global
+instance.
 
 ## Main declarations
 
-* `TauCeti.Comodule.exteriorAlgebraCoact`: the coaction of the exterior algebra, as an algebra
-  homomorphism.
-* `TauCeti.Comodule.exteriorAlgebra`: the right `H`-comodule structure on `ExteriorAlgebra R M`.
-* `TauCeti.Comodule.Hom.exteriorAlgebraι` and `TauCeti.Comodule.Hom.exteriorAlgebraMap`: the
-  inclusion of generators and the functoriality of the exterior algebra, as comodule morphisms.
-* `TauCeti.Comodule.exteriorAlgebraCoact_mem_decomposeTensor`: the coaction preserves degrees.
-* `TauCeti.Comodule.exteriorPowerSubcomodule`: the exterior power `⋀[R]^n M` as a subcomodule.
-* `TauCeti.Comodule.isRightComoduleAlgebra_exteriorAlgebra`: the coaction is an algebra
+* {forward}`TauCeti.Comodule.exteriorAlgebraCoact`: the coaction of the exterior algebra, as an
+  algebra homomorphism.
+* {forward}`TauCeti.Comodule.exteriorAlgebra`: the right $`H`-comodule structure on
+  {name}`ExteriorAlgebra` $`R` $`M`.
+* {forward}`TauCeti.Comodule.Hom.exteriorAlgebraι` and
+  {forward}`TauCeti.Comodule.Hom.exteriorAlgebraMap`: the inclusion of generators and the
+  functoriality of the exterior algebra, as comodule morphisms.
+* {forward}`TauCeti.Comodule.exteriorAlgebraCoact_mem_decomposeTensor`: the coaction preserves
+  degrees.
+* {forward}`TauCeti.Comodule.exteriorPowerSubcomodule`: the exterior power $`\bigwedge_R^n M` as a
+  subcomodule.
+* {forward}`TauCeti.Comodule.isRightComoduleAlgebra_exteriorAlgebra`: the coaction is an algebra
   homomorphism, so points act on the scalar extension of the exterior algebra by
-  `IsRightComoduleAlgebra.endOfPointAlgHom`.
+  {name (full := TauCeti.IsRightComoduleAlgebra.endOfPointAlgHom)}`IsRightComoduleAlgebra.endOfPointAlgHom`.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §3.2.
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 4.27 and Lemma 4.28.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §3.2.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 4.27 and Lemma 4.28.
 -/
 
 public section
@@ -73,7 +87,8 @@ variable {R H M N P : Type*} [CommRing R] [CommSemiring H] [Bialgebra R H]
 
 variable (R H M) in
 /-- The coaction of the exterior algebra of a comodule, as an algebra homomorphism: it sends a
-generator `ι m` to `ι m₍₀₎ ⊗ m₍₁₎`, the coaction of `m` followed by the inclusion of generators. -/
+generator $`\iota m` to $`\iota m_{(0)} \otimes m_{(1)}`, the coaction of $`m` followed by the
+inclusion of generators. -/
 noncomputable def exteriorAlgebraCoact :
     ExteriorAlgebra R M →ₐ[R] ExteriorAlgebra R M ⊗[R] H :=
   ExteriorAlgebra.lift R
@@ -86,7 +101,7 @@ theorem exteriorAlgebraCoact_ι (m : M) :
       (ExteriorAlgebra.ι R).rTensor H (coact (R := R) (C := H) m) :=
   ExteriorAlgebra.lift_ι_apply _ _ _ _
 
-/-- Coassociativity of `exteriorAlgebraCoact`, as an equality of algebra homomorphisms. -/
+/-- Coassociativity of {name}`exteriorAlgebraCoact`, as an equality of algebra homomorphisms. -/
 private theorem exteriorAlgebraCoact_coassoc_algHom :
     (Algebra.TensorProduct.assoc R R R (ExteriorAlgebra R M) H H).toAlgHom.comp
         ((Algebra.TensorProduct.map (exteriorAlgebraCoact R H M) (AlgHom.id R H)).comp
@@ -151,10 +166,10 @@ theorem exteriorAlgebraCoact_counit :
 
 variable (R H M) in
 /-- The exterior algebra of a right comodule over a commutative bialgebra, with the
-multiplicative coaction `exteriorAlgebraCoact`.
+multiplicative coaction {name}`exteriorAlgebraCoact`.
 
-Following `Comodule.tensor`, this is deliberately *not* a global instance. Select it explicitly,
-or register it as a local instance. -/
+Following {name}`Comodule.tensor`, this is deliberately _not_ a global instance. Select it
+explicitly, or register it as a local instance. -/
 @[expose, implicit_reducible]
 noncomputable def exteriorAlgebra : Comodule R H (ExteriorAlgebra R M) where
   coact := (exteriorAlgebraCoact R H M).toLinearMap
@@ -163,7 +178,7 @@ noncomputable def exteriorAlgebra : Comodule R H (ExteriorAlgebra R M) where
 
 attribute [local instance] exteriorAlgebra
 
-/-- The coaction of the exterior-algebra comodule is `exteriorAlgebraCoact`. -/
+/-- The coaction of the exterior-algebra comodule is {name}`exteriorAlgebraCoact`. -/
 @[simp]
 theorem exteriorAlgebra_coact :
     coact (R := R) (C := H) (M := ExteriorAlgebra R M) =
@@ -173,7 +188,8 @@ theorem exteriorAlgebra_coact :
 namespace Hom
 
 variable (R H M) in
-/-- The inclusion `ι : M → ExteriorAlgebra R M` of generators, as a comodule morphism. -/
+/-- The inclusion {lean}`(ExteriorAlgebra.ι R : M →ₗ[R] ExteriorAlgebra R M)` of generators, as a
+comodule morphism. -/
 noncomputable def exteriorAlgebraι : Hom R H M (ExteriorAlgebra R M) where
   toLinearMap := ExteriorAlgebra.ι R
   map_coact := by
@@ -190,8 +206,8 @@ theorem exteriorAlgebraι_apply (m : M) :
     exteriorAlgebraι R H M m = ExteriorAlgebra.ι R m :=
   (rfl)
 
-/-- The algebra homomorphism `ExteriorAlgebra.map f` induced by a comodule morphism commutes
-with the coactions. -/
+/-- The algebra homomorphism {lean}`ExteriorAlgebra.map f.toLinearMap` induced by a comodule
+morphism commutes with the coactions. -/
 private theorem exteriorAlgebraCoact_comp_map (f : Hom R H M N) :
     (Algebra.TensorProduct.map (ExteriorAlgebra.map f.toLinearMap) (AlgHom.id R H)).comp
         (exteriorAlgebraCoact R H M) =
@@ -249,8 +265,8 @@ end Hom
 
 section ExteriorPower
 
-/-- The coaction of the exterior algebra preserves the exterior grading: it maps `⋀[R]^n M` into
-the image of `⋀[R]^n M ⊗[R] H`. -/
+/-- The coaction of the exterior algebra preserves the exterior grading: it maps {lean}`⋀[R]^n M`
+into the image of {lean}`⋀[R]^n M ⊗[R] H`. -/
 theorem exteriorAlgebraCoact_mem_decomposeTensor {n : ℕ} {x : ExteriorAlgebra R M}
     (hx : x ∈ ⋀[R]^n M) :
     exteriorAlgebraCoact R H M x ∈ DirectSum.decomposeTensor (fun i : ℕ ↦ ⋀[R]^i M) H n := by
@@ -274,7 +290,7 @@ theorem exteriorAlgebraCoact_mem_decomposeTensor {n : ℕ} {x : ExteriorAlgebra 
     exact SetLike.mul_mem_graded (hι _) hx
 
 variable (R H M) in
-/-- The exterior power `⋀[R]^n M` as a subcomodule of the exterior algebra. -/
+/-- The exterior power {lean}`⋀[R]^n M` as a subcomodule of the exterior algebra. -/
 noncomputable def exteriorPowerSubcomodule (n : ℕ) : Subcomodule R H (ExteriorAlgebra R M) :=
   Subcomodule.ofSubmodule (⋀[R]^n M) fun _ hx ↦ by
     rw [exteriorAlgebra_coact, AlgHom.toLinearMap_apply, ← LinearMap.rTensor_def,
@@ -297,8 +313,8 @@ section Points
 
 variable (R H M) in
 /-- The coaction of the exterior-algebra comodule is unital and multiplicative, so the points of
-`H` act on the scalar extension of the exterior algebra by algebra homomorphisms
-(`IsRightComoduleAlgebra.endOfPointAlgHom`). -/
+{lean}`H` act on the scalar extension of the exterior algebra by algebra homomorphisms
+({name}`IsRightComoduleAlgebra.endOfPointAlgHom`). -/
 theorem isRightComoduleAlgebra_exteriorAlgebra :
     IsRightComoduleAlgebra (exteriorAlgebra R H M) :=
   .of_toLinearMap_eq_coact exteriorAlgebra_coact.symm

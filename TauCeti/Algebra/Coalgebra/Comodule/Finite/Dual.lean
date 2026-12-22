@@ -7,22 +7,25 @@ module
 
 public import TauCeti.Algebra.Coalgebra.Comodule.Dual
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duals of finite-dimensional comodules
 
-This file bundles the linear dual of a finite-dimensional right comodule over a Hopf algebra as
-an object of `FGComoduleCat`. The underlying coaction is the basis-free dual coaction constructed
-in `TauCeti.Algebra.Coalgebra.Comodule.Dual`.
+This file bundles the linear dual of a finite-dimensional right comodule over a Hopf algebra as an
+object of {forward_lean (ns := TauCeti.FGComoduleCat)}`FGComoduleCat`. The underlying coaction is
+the basis-free dual coaction constructed in {module}`TauCeti.Algebra.Coalgebra.Comodule.Dual`.
 
 ## Main declaration
 
-* `TauCeti.FGComoduleCat.dual`: the finite-dimensional dual comodule.
+* {forward}`TauCeti.FGComoduleCat.dual`: the finite-dimensional dual comodule.
 
 ## References
 
 This is the finite-dimensional specialization of the standard dual-comodule construction; see
-Sweedler, *Hopf Algebras*, Chapter 2.
+Sweedler, _Hopf Algebras_, Chapter 2.
 -/
 
 public section
@@ -45,7 +48,7 @@ noncomputable abbrev dual (M : FGComoduleCat.{u, v, w} k H) :
   of (R := k) (C := H) (Module.Dual k M)
 
 /-- The ambient comodule underlying the finite dual is the linear dual equipped with
-`Comodule.dual`. -/
+{name}`Comodule.dual`. -/
 @[simp]
 theorem dual_obj (M : FGComoduleCat.{u, v, w} k H) :
     (dual k H M).obj = ComoduleCat.of k H (Module.Dual k M) :=

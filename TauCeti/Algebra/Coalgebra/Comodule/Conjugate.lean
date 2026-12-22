@@ -11,28 +11,33 @@ public import TauCeti.Algebra.Coalgebra.Star
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Basic
 public import TauCeti.LinearAlgebra.Basis.Semilinear
 import TauCeti.Algebra.Coalgebra.Subcomodule.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugate comodules over star bialgebras
 
-Let `A` be a star bialgebra over a commutative star semiring `R`, and let `M` be a right
-`A`-comodule with a finite basis `b` and coefficient matrix `u`. Because comultiplication and the
-counit of a star coalgebra commute with `star`, the entrywise conjugate matrix `u.map star` is
-again a multiplicative matrix (`Module.Basis.conjugateMatrixComodule`), whose matrix-coefficient
-submodule is the `star`-preimage of that of `M`
-(`Module.Basis.mem_matrixCoefficientSubmodule_conjugateMatrixComodule_iff`).
+Let $`A` be a star bialgebra over a commutative star semiring $`R`, and let $`M` be a right
+$`A`-comodule with a finite basis $`b` and coefficient matrix $`u`. Because comultiplication and the
+counit of a star coalgebra commute with {name}`star`, the entrywise conjugate matrix
+{name}`Matrix.map` of $`u` with {name}`star` is again a multiplicative matrix
+({forward}`Module.Basis.conjugateMatrixComodule`), whose matrix-coefficient submodule is the
+{name}`star`-preimage of that of $`M`
+({forward}`Module.Basis.mem_matrixCoefficientSubmodule_conjugateMatrixComodule_iff`).
 
-Coordinatewise conjugation (`Module.Basis.conjEquivFun`) intertwines the coaction of `M` with that
-of `b.conjugateMatrixComodule` via `star` on `A`, inducing an order isomorphism between their
-subcomodule lattices (`Module.Basis.conjugateSubcomoduleOrderIso`) and preserving simplicity
-(`Module.Basis.isSimpleOrder_conjugateMatrixComodule`). Over a field, the `star`-preimage of a
-simple coefficient space is therefore again a simple coefficient space
-(`TauCeti.Comodule.comap_starLinearEquiv_mem_simpleCoefficientSubmodules`).
+Coordinatewise conjugation ({name}`Module.Basis.conjEquivFun`) intertwines the coaction of $`M` with
+that of {forward}`Module.Basis.conjugateMatrixComodule` for $`b` via {name}`star` on $`A`, inducing
+an order isomorphism between their subcomodule lattices
+({forward}`Module.Basis.conjugateSubcomoduleOrderIso`) and preserving simplicity
+({forward}`Module.Basis.isSimpleOrder_conjugateMatrixComodule`). Over a field, the
+{name}`star`-preimage of a simple coefficient space is therefore again a simple coefficient space
+({forward}`TauCeti.Comodule.comap_starLinearEquiv_mem_simpleCoefficientSubmodules`).
 
 ## References
 
-* T. Timmermann, *An Invitation to Quantum Groups and Duality*, EMS, 2008, Section 3.1.
-* S. Neshveyev and L. Tuset, *Compact Quantum Groups and Their Representation Categories*, SMF,
+* T. Timmermann, _An Invitation to Quantum Groups and Duality_, EMS, 2008, Section 3.1.
+* S. Neshveyev and L. Tuset, _Compact Quantum Groups and Their Representation Categories_, SMF,
   2013, Section 1.3.
 -/
 
@@ -100,16 +105,16 @@ private theorem map_star_coefficientMatrix_counit [Finite ι] (b : Basis ι R M)
   refine counit_basisFun_of_map_counit R _ ((Comodule.map_counit_iff R _).mpr fun _ _ ↦ ?_) i j
   simp [Matrix.map_apply, apply_ite star]
 
-/-- The **conjugate matrix comodule** associated to a finite basis `b` of a right comodule `M` over
-a star bialgebra `A`: the right coaction on `ι → R` whose coefficient matrix in `Pi.basisFun R ι`
-is `(coefficientMatrix b).map star`. -/
+/-- The *conjugate matrix comodule* associated to a finite basis {lean}`b` of a right comodule
+{lean}`M` over a star bialgebra {lean}`A`: the right coaction on $`\iota \to R` whose coefficient
+matrix in {lean}`Pi.basisFun R ι` is {lean}`(coefficientMatrix (C := A) b).map star`. -/
 @[instance_reducible]
 noncomputable def conjugateMatrixComodule (b : Basis ι R M) : Comodule R A (ι → R) :=
   matrixComodule R ((coefficientMatrix (C := A) b).map star)
     (map_star_coefficientMatrix_comul b) (map_star_coefficientMatrix_counit b)
 
-/-- The coaction of `b.conjugateMatrixComodule` is `matrixCoact` of
-`(coefficientMatrix b).map star`. -/
+/-- The coaction of {name}`conjugateMatrixComodule` for {lean}`b` is {name}`matrixCoact` of
+{lean}`(coefficientMatrix (C := A) b).map star`. -/
 theorem conjugateMatrixComodule_coact (b : Basis ι R M) :
     letI : Comodule R A (ι → R) := b.conjugateMatrixComodule
     coact (R := R) (C := A) (M := ι → R) =
@@ -117,16 +122,16 @@ theorem conjugateMatrixComodule_coact (b : Basis ι R M) :
   matrixComodule_coact R ((coefficientMatrix (C := A) b).map star)
     (map_star_coefficientMatrix_comul b) (map_star_coefficientMatrix_counit b)
 
-/-- The coefficient matrix of `b.conjugateMatrixComodule` in `Pi.basisFun R ι` is the entrywise star
-of `coefficientMatrix b`. -/
+/-- The coefficient matrix of {name}`conjugateMatrixComodule` for {lean}`b` in
+{lean}`Pi.basisFun R ι` is the entrywise star of $`\operatorname{coefficientMatrix}(b)`. -/
 theorem coefficientMatrix_conjugateMatrixComodule (b : Basis ι R M) :
     letI : Comodule R A (ι → R) := b.conjugateMatrixComodule
     coefficientMatrix (C := A) (Pi.basisFun R ι) = (coefficientMatrix (C := A) b).map star :=
   coefficientMatrix_matrixComodule R ((coefficientMatrix (C := A) b).map star)
     (map_star_coefficientMatrix_comul b) (map_star_coefficientMatrix_counit b)
 
-/-- Membership in the matrix-coefficient submodule of `b.conjugateMatrixComodule` is equivalent to
-`star`-membership in the matrix-coefficient submodule of `M`. -/
+/-- Membership in the matrix-coefficient submodule of {name}`conjugateMatrixComodule` for {lean}`b`
+is equivalent to {name}`star`-membership in the matrix-coefficient submodule of {lean}`M`. -/
 theorem mem_matrixCoefficientSubmodule_conjugateMatrixComodule_iff (b : Basis ι R M) {a : A} :
     letI : Comodule R A (ι → R) := b.conjugateMatrixComodule
     a ∈ matrixCoefficientSubmodule (R := R) (C := A) (M := ι → R) ↔
@@ -171,8 +176,8 @@ private theorem coact_conjEquivFun_symm (b : Basis ι R M) :
   have h2 : (s ∘ₛₗ s : A →ₗ[R] A) = LinearMap.id := LinearMap.ext star_star
   simpa [s, h1, h2] using hy.symm
 
-/-- Coordinatewise conjugation in a finite basis `b` induces an order isomorphism between the
-subcomodule lattice of `M` and that of `b.conjugateMatrixComodule`. -/
+/-- Coordinatewise conjugation in a finite basis {lean}`b` induces an order isomorphism between the
+subcomodule lattice of {lean}`M` and that of {name}`conjugateMatrixComodule` for {lean}`b`. -/
 noncomputable def conjugateSubcomoduleOrderIso (b : Basis ι R M) :
     letI : Comodule R A (ι → R) := b.conjugateMatrixComodule
     Subcomodule R A M ≃o Subcomodule R A (ι → R) :=
@@ -187,7 +192,8 @@ noncomputable def conjugateSubcomoduleOrderIso (b : Basis ι R M) :
       simp [← Subcomodule.toSubmodule_le_toSubmodule,
         Submodule.map_le_map_iff_of_injective b.conjEquivFun.injective] }
 
-/-- Membership in `b.conjugateSubcomoduleOrderIso S` reduces to `b.conjEquivFun.symm`. -/
+/-- Membership in {lean}`b.conjugateSubcomoduleOrderIso S` reduces to {lean}`b.conjEquivFun.symm`.
+-/
 @[simp]
 theorem mem_conjugateSubcomoduleOrderIso_iff (b : Basis ι R M) (S : Subcomodule R A M) (y : ι → R) :
     letI : Comodule R A (ι → R) := b.conjugateMatrixComodule
@@ -195,7 +201,8 @@ theorem mem_conjugateSubcomoduleOrderIso_iff (b : Basis ι R M) (S : Subcomodule
   let _ : Comodule R A (ι → R) := b.conjugateMatrixComodule
   simp [← Subcomodule.mem_toSubmodule, conjugateSubcomoduleOrderIso, Submodule.mem_map_equiv]
 
-/-- Membership in `(b.conjugateSubcomoduleOrderIso).symm T` reduces to `b.conjEquivFun`. -/
+/-- Membership in {lean}`(b.conjugateSubcomoduleOrderIso).symm T` reduces to {lean}`b.conjEquivFun`.
+-/
 @[simp]
 theorem mem_conjugateSubcomoduleOrderIso_symm_iff (b : Basis ι R M) :
     letI : Comodule R A (ι → R) := b.conjugateMatrixComodule
@@ -206,7 +213,8 @@ theorem mem_conjugateSubcomoduleOrderIso_symm_iff (b : Basis ι R M) :
   simp [← Subcomodule.mem_toSubmodule, conjugateSubcomoduleOrderIso, OrderIso.symm,
     Submodule.mem_map_equiv]
 
-/-- If `M` is a simple comodule, then `b.conjugateMatrixComodule` is also simple. -/
+/-- If {lean}`M` is a simple comodule, then {forward}`Module.Basis.conjugateMatrixComodule` of $`b`
+is also simple. -/
 theorem isSimpleOrder_conjugateMatrixComodule [IsSimpleOrder (Subcomodule R A M)]
     (b : Basis ι R M) :
     letI : Comodule R A (ι → R) := b.conjugateMatrixComodule
@@ -223,8 +231,8 @@ namespace TauCeti.Comodule
 variable {k A : Type*} [Field k] [StarRing k]
   [Ring A] [StarRing A] [Bialgebra k A] [StarModule k A] [StarCoalgebra k A]
 
-/-- The conjugate of a simple coefficient space: its `star`-preimage is again a simple coefficient
-space. -/
+/-- The conjugate of a simple coefficient space: its {name}`star`-preimage is again a simple
+coefficient space. -/
 theorem comap_starLinearEquiv_mem_simpleCoefficientSubmodules {P : Submodule k A}
     (hP : P ∈ simpleCoefficientSubmodules k A) :
     P.comap (starLinearEquiv k (A := A)).toLinearMap ∈ simpleCoefficientSubmodules k A := by

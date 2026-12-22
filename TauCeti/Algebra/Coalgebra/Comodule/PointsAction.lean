@@ -15,96 +15,106 @@ import TauCeti.LinearAlgebra.TensorProduct.Tower
 public import Mathlib.RingTheory.Bialgebra.Convolution
 public import Mathlib.RepresentationTheory.Basic
 import TauCeti.LinearAlgebra.TensorProduct.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The points action of a comodule
 
-A right comodule `V` over a bialgebra `H` makes the `A`-points of `H` — those of the
-corresponding affine monoid scheme, when `H` is commutative — act on the scalar
-extension `A ⊗[R] V`: a point `g : H →ₐ[R] A` acts by
-pushing the coaction coefficients through `g`, `A`-linearly. The two comodule axioms
-are exactly the two monoid-action laws: the counit law sends the convolution unit to
-the identity, and coassociativity sends convolution products to composites. (The
-upgrade to automorphisms over a Hopf algebra is in
-`TauCeti.Algebra.AlgebraicGroup.Representation.PointsAction.Basic`, with the group of
-points.) On the comodule attached to a group-like element `x`, this action is scalar
-multiplication by `g x`.
+A right comodule $`V` over a bialgebra $`H` makes the $`A`-points of $`H` — those of the
+corresponding affine monoid scheme, when $`H` is commutative — act on the scalar extension
+$`A \otimes_{R} V`: a point $`g`, an $`R`-algebra homomorphism from $`H` to $`A`, acts by pushing
+the coaction coefficients through $`g`, $`A`-linearly. The two comodule axioms are exactly the two
+monoid-action laws: the counit law sends the convolution unit to the identity, and coassociativity
+sends convolution products to composites. (The upgrade to automorphisms over a Hopf algebra is in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Representation.PointsAction.Basic`, with the group
+of points.) On the comodule attached to a group-like element $`x`, this action is scalar
+multiplication by $`g(x)`.
 
 This is the comodule-to-representation direction of the "representations = comodules" dictionary: it
-realizes a comodule as an action of the functor of points on scalar extensions of `V`.
+realizes a comodule as an action of the functor of points on scalar extensions of $`V`.
 
-A point fixes `1 ⊗ v` whenever `v` is fixed by the coaction, that is, whenever `v` lies in
-`TauCeti.Comodule.fixedSubcomodule`. The converse holds with no hypothesis on `R`, `H` or `V`
-for one point `g` for which `V ⊗[R] H → V ⊗[R] A` is injective. When `H` is commutative the
-identity of `H` is such a point, the universal point: the fixed vectors of the comodule are
-exactly the vectors fixed by the universal point, hence exactly the vectors fixed by every point
-with values in every commutative `R`-algebra. The universal point is needed here. For the group
-`μ_p` over `𝔽_p` and its weight-one line, every point with values in a field acts trivially, and
-no nonzero vector is fixed by the coaction. Detection on the geometric points of a reduced
-bialgebra of finite type over a field is in `TauCeti.Algebra.Coalgebra.Comodule.PointAction`, and
-the criterion is restated for natural point representations in
-`TauCeti.Algebra.AlgebraicGroup.Representation.Comodule.Invariants`.
+A point fixes $`1 \otimes v` whenever $`v` is fixed by the coaction, that is, whenever $`v` lies in
+{name}`TauCeti.Comodule.fixedSubcomodule`. The converse holds with no hypothesis on $`R`, $`H` or
+$`V` for one point $`g` for which $`V \otimes_{R} H \to V \otimes_{R} A` is injective. When $`H` is
+commutative the identity of $`H` is such a point, the universal point: the fixed vectors of the
+comodule are exactly the vectors fixed by the universal point, hence exactly the vectors fixed by
+every point with values in every commutative $`R`-algebra. The universal point is needed here. For
+the group $`\mu_p` over $`\mathbb{F}_p` and its weight-one line, every point with values in a field
+acts trivially, and no nonzero vector is fixed by the coaction. Detection on the geometric points of
+a reduced bialgebra of finite type over a field is in
+{module -checked}`TauCeti.Algebra.Coalgebra.Comodule.PointAction`, and the criterion is restated for
+natural point representations in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Representation.Comodule.Invariants`.
 
-A regular one-cochain `b : V ⊗[R] H` can likewise be evaluated at any point by pushing its
-`H`-factor through the point. Evaluation at the universal tensor-factor points recovers the
+A regular one-cochain $`b : V \otimes_{R} H` can likewise be evaluated at any point by pushing its
+$`H`-factor through the point. Evaluation at the universal tensor-factor points recovers the
 tensor expressions in the regular cocycle identity.
 
 ## Main declarations
 
-* `TauCeti.Comodule.pointCochain`: evaluation of a regular one-cochain at a point.
-* `TauCeti.Comodule.rTensor_pointCochain` and `TauCeti.Comodule.pointCochain_rTensor`: this
-  evaluation is natural in the value algebra and in the coefficient module.
-* `TauCeti.Comodule.endOfPoint_pointCochain`: a point acts on the value of a cochain by coacting
-  on its coefficients.
-* `TauCeti.Comodule.endOfPoint_comm_lTensor`, `TauCeti.Comodule.endOfPoint_comm_lTensor_coact`:
-  the same for tensors evaluated at a linear map; on the coaction of a vector, the point acts
-  by convolving itself with the linear map.
-* `TauCeti.Comodule.exists_pow_endOfPoint_one_tmul_eq`: every vector of the orbit of `1 ⊗ v` under
-  a point is the coaction of `v` evaluated at a linear map.
-* `TauCeti.Comodule.pointCochain_convMul`: the value of a cochain at a product of points.
-* `TauCeti.Comodule.pointCochain_lTensor_antipode`: the antipode inverts the point at which a
-  cochain is evaluated.
-* `TauCeti.Comodule.pointCochain_includeLeft` and
-  `TauCeti.Comodule.endOfPoint_includeLeft_pointCochain_includeRight`: cochain evaluation at the
-  universal pair of points.
+* {forward}`TauCeti.Comodule.pointCochain`: evaluation of a regular one-cochain at a point.
+* {forward}`TauCeti.Comodule.rTensor_pointCochain` and
+  {forward}`TauCeti.Comodule.pointCochain_rTensor`: this evaluation is natural in the value algebra
+  and in the coefficient module.
+* {forward}`TauCeti.Comodule.endOfPoint_pointCochain`: a point acts on the value of a cochain by
+  coacting on its coefficients.
+* {forward}`TauCeti.Comodule.endOfPoint_comm_lTensor`,
+  {forward}`TauCeti.Comodule.endOfPoint_comm_lTensor_coact`: the same for tensors evaluated at a
+  linear map; on the coaction of a vector, the point acts by convolving itself with the linear map.
+* {forward}`TauCeti.Comodule.exists_pow_endOfPoint_one_tmul_eq`: every vector of the orbit of
+  $`1 \otimes v` under a point is the coaction of $`v` evaluated at a linear map.
+* {forward}`TauCeti.Comodule.pointCochain_convMul`: the value of a cochain at a product of points.
+* {forward}`TauCeti.Comodule.pointCochain_lTensor_antipode`: the antipode inverts the point at which
+  a cochain is evaluated.
+* {forward}`TauCeti.Comodule.pointCochain_includeLeft` and
+  {forward}`TauCeti.Comodule.endOfPoint_includeLeft_pointCochain_includeRight`: cochain evaluation
+  at the universal pair of points.
 
-* `TauCeti.Comodule.endOfPoint`: the endomorphism of `A ⊗[R] V` attached to a point.
-* `TauCeti.Comodule.endOfPoint_one_tmul_eq_iff`: a point fixes `1 ⊗ v` exactly when it sends the
-  coefficients of `coact v` to those of `v ⊗ 1`.
-* `TauCeti.Comodule.mem_fixedSubcomodule_iff_endOfPoint_of_injective`: a point at which
-  `V ⊗[R] H → V ⊗[R] A` is injective detects the fixed vectors.
-* `TauCeti.Comodule.mem_fixedSubcomodule_iff_endOfPoint_algEquiv` and
-  `TauCeti.Comodule.mem_fixedSubcomodule_iff_endOfPoint_id`: the universal point, and every point
-  that is an isomorphism, detects the fixed vectors.
-* `TauCeti.Comodule.mem_fixedSubcomodule_iff_forall_endOfPoint`: the fixed vectors are the
+* {forward}`TauCeti.Comodule.endOfPoint`: the endomorphism of $`A \otimes_{R} V` attached to a
+  point.
+* {forward}`TauCeti.Comodule.endOfPoint_one_tmul_eq_iff`: a point fixes $`1 \otimes v` exactly when
+  it sends the coefficients of $`\operatorname{coact}(v)` to those of $`v \otimes 1`.
+* {forward}`TauCeti.Comodule.mem_fixedSubcomodule_iff_endOfPoint_of_injective`: a point at which
+  $`V \otimes_{R} H \to V \otimes_{R} A` is injective detects the fixed vectors.
+* {forward}`TauCeti.Comodule.mem_fixedSubcomodule_iff_endOfPoint_algEquiv` and
+  {forward}`TauCeti.Comodule.mem_fixedSubcomodule_iff_endOfPoint_id`: the universal point, and every
+  point that is an isomorphism, detects the fixed vectors.
+* {forward}`TauCeti.Comodule.mem_fixedSubcomodule_iff_forall_endOfPoint`: the fixed vectors are the
   vectors fixed by every point with values in every commutative algebra.
-* `TauCeti.Comodule.endOfPoint_corestrict`: compatibility with corestriction in the coalgebra.
-* `TauCeti.Comodule.baseChange_comp_endOfPoint_of_coact`: a linear map carrying one coaction to
-  another pushed forward along an algebra map intertwines the corresponding point actions.
-* `TauCeti.Comodule.endOfPoint_tensor`: point actions preserve the diagonal tensor product.
-* `TauCeti.Comodule.endOfPoint_groupLike`: on a group-like comodule a point acts by the scalar
-  given by its value on the group-like element.
-* `TauCeti.Comodule.endOfPoint_trivial`: every point acts identically on a trivial comodule.
-* `TauCeti.Comodule.pointsRepresentation`: the action, as a `Representation` of the
-  convolution monoid of points on the scalar extension.
-* `TauCeti.Comodule.pointsMulDistribMulAction`: the action of the convolution monoid of points
-  on the scalar extension written multiplicatively, with formula `WithConv.points_smul_def`.
-* `TauCeti.Comodule.baseChange_comp_endOfPoint`: the action is functorial in the
+* {forward}`TauCeti.Comodule.endOfPoint_corestrict`: compatibility with corestriction in the
+  coalgebra.
+* {forward}`TauCeti.Comodule.baseChange_comp_endOfPoint_of_coact`: a linear map carrying one
+  coaction to another pushed forward along an algebra map intertwines the corresponding point
+  actions.
+* {forward}`TauCeti.Comodule.endOfPoint_tensor`: point actions preserve the diagonal tensor product.
+* {forward}`TauCeti.Comodule.endOfPoint_groupLike`: on a group-like comodule a point acts by the
+  scalar given by its value on the group-like element.
+* {forward}`TauCeti.Comodule.endOfPoint_trivial`: every point acts identically on a trivial
   comodule.
-* `TauCeti.Comodule.Hom.map_endOfPoint_baseChange_eq_iff`: injective comodule morphisms
+* {forward}`TauCeti.Comodule.pointsRepresentation`: the action, as a {name}`Representation` of the
+  convolution monoid of points on the scalar extension.
+* {forward}`TauCeti.Comodule.pointsMulDistribMulAction`: the action of the convolution monoid of
+  points on the scalar extension written multiplicatively, with formula
+  {forward}`WithConv.points_smul_def`.
+* {forward}`TauCeti.Comodule.baseChange_comp_endOfPoint`: the action is functorial in the
+  comodule.
+* {forward}`TauCeti.Comodule.Hom.map_endOfPoint_baseChange_eq_iff`: injective comodule morphisms
   preserve and reflect subspace stabilizers after flat scalar extension.
-* `BialgHom.baseChange_comp_endOfPoint_regular`: bialgebra morphisms intertwine regular actions.
-* `TauCeti.Comodule.map_endOfPoint_eq_of_mapsTo`: inverse points preserving a submodule
+* {forward}`BialgHom.baseChange_comp_endOfPoint_regular`: bialgebra morphisms intertwine regular
+  actions.
+* {forward}`TauCeti.Comodule.map_endOfPoint_eq_of_mapsTo`: inverse points preserving a submodule
   carry it onto itself.
-* `TauCeti.Comodule.map_endOfPoint_eq_iff_mapsTo`: a point carries a submodule onto itself
+* {forward}`TauCeti.Comodule.map_endOfPoint_eq_iff_mapsTo`: a point carries a submodule onto itself
   exactly when it and its inverse preserve it.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.8 and I.2.10, for the fixed vectors
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.8 and I.2.10, for the fixed vectors
   of a comodule as the vectors fixed by all points.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §3.1–3.2.
-* J. S. Milne, *Algebraic Groups* (2017), §§4.5 and 9.4, for the tensor and unit
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §3.1–3.2.
+* J. S. Milne, _Algebraic Groups_ (2017), §§4.5 and 9.4, for the tensor and unit
   compatibility of point actions.
 -/
 
@@ -124,9 +134,9 @@ variable [Semiring H] [Algebra R H] [AddCommMonoid V] [Module R V]
   [CommSemiring A] [Algebra R A]
 
 variable (V) in
-/-- The value at an `A`-point `g` of a regular one-cochain `b : V ⊗[R] H`: the `H`-factor of `b`
-is pushed through `g`, and the result is read in the scalar extension `A ⊗[R] V`. This is
-`TensorProduct.evalBaseChange` over the base ring `R`. -/
+/-- The value at an {lean}`A`-point {lean}`g` of a regular one-cochain $`b : V \otimes_{R} H`: the
+{lean}`H`-factor of $`b` is pushed through {lean}`g`, and the result is read in the scalar extension
+$`A \otimes_{R} V`. This is {name}`TensorProduct.evalBaseChange` over the base ring {lean}`R`. -/
 noncomputable def pointCochain (g : H →ₐ[R] A) : V ⊗[R] H →ₗ[R] A ⊗[R] V :=
   TensorProduct.evalBaseChange R V g.toLinearMap
 
@@ -144,8 +154,9 @@ theorem pointCochain_tmul (g : H →ₐ[R] A) (v : V) (h : H) :
   TensorProduct.evalBaseChange_tmul g.toLinearMap v h
 
 variable (V) in
-/-- Evaluating the cochain of `x : H ⊗[R] V` at a point `g` pushes the `H`-factor of `x` through
-`g`. At the universal point `g = AlgHom.id R H` this recovers `x`. -/
+/-- Evaluating the cochain of $`x : H \otimes_{R} V` at a point {lean}`g` pushes the
+{lean}`H`-factor of {lean}`x` through {lean}`g`. At the universal point {lean}`g` $`=`
+{lean}`AlgHom.id R H` this recovers {lean}`x`. -/
 @[simp]
 theorem pointCochain_comm (g : H →ₐ[R] A) (x : H ⊗[R] V) :
     pointCochain V g (TensorProduct.comm R H V x) = LinearMap.rTensor V g.toLinearMap x := by
@@ -182,8 +193,8 @@ variable {R H V A : Type*} [CommSemiring R] [Semiring H] [Algebra R H] [Coalgebr
   [CommSemiring A] [Algebra R A]
 
 variable (V) in
-/-- The endomorphism of the scalar extension `A ⊗[R] V` attached to an `A`-point:
-push the coaction coefficients through the point. Only the coalgebra structure of `H`
+/-- The endomorphism of the scalar extension $`A \otimes_{R} V` attached to an {lean}`A`-point:
+push the coaction coefficients through the point. Only the coalgebra structure of {lean}`H`
 enters; the bialgebra compatibility is needed for the action laws, not the map. -/
 noncomputable def endOfPoint (g : H →ₐ[R] A) : A ⊗[R] V →ₗ[A] A ⊗[R] V :=
   LinearMap.liftBaseChange A
@@ -204,8 +215,8 @@ lemma endOfPoint_tmul_of_coact_eq_tmul_one {v : V}
     endOfPoint V g (a ⊗ₜ[R] v) = a ⊗ₜ[R] v := by
   simp [endOfPoint_tmul, hv, TensorProduct.smul_tmul']
 
-/-- A point `g` fixes the scalar extension `1 ⊗ v` of a vector exactly when pushing the
-coefficients of `coact v` through `g` gives `v ⊗ 1`. -/
+/-- A point {lean}`g` fixes the scalar extension $`1 \otimes v` of a vector exactly when pushing the
+coefficients of $`\operatorname{coact}(v)` through {lean}`g` gives $`v \otimes 1`. -/
 theorem endOfPoint_one_tmul_eq_iff (g : H →ₐ[R] A) (v : V) :
     endOfPoint V g (1 ⊗ₜ[R] v) = 1 ⊗ₜ[R] v ↔
       g.toLinearMap.lTensor V (coact (R := R) (C := H) v) = v ⊗ₜ[R] (1 : A) := by
@@ -219,7 +230,7 @@ variable {A' : Type*} [CommSemiring A'] [Algebra R A']
 variable (V) in
 /-- Base-change compatibility of the action: pushing a point forward along a morphism
 of value algebras and acting agrees with acting first and then extending scalars.
-Stated on the underlying `R`-linear maps, where both composites live. -/
+Stated on the underlying {lean}`R`-linear maps, where both composites live. -/
 lemma rTensor_comp_endOfPoint (φ : A →ₐ[R] A') (g : H →ₐ[R] A) :
     LinearMap.rTensor V φ.toLinearMap ∘ₗ (endOfPoint V g).restrictScalars R =
       (endOfPoint V (φ.comp g)).restrictScalars R ∘ₗ
@@ -238,8 +249,8 @@ lemma rTensor_comp_endOfPoint (φ : A →ₐ[R] A') (g : H →ₐ[R] A) :
     LinearMap.rTensor_tmul, endOfPoint_tmul, AlgHom.rTensor_toLinearMap_apply_smul, hc,
     AlgHom.toLinearMap_apply]
 
-/-- Acting with a point on the first factor of `(A ⊗[R] V) ⊗[R] B` is acting with its image in the
-value algebra `A ⊗[R] B`. -/
+/-- Acting with a point on the first factor of $`(A \otimes_{R} V) \otimes_{R} B` is acting with its
+image in the value algebra $`A \otimes_{R} B`. -/
 theorem rightComm_rTensor_endOfPoint {B : Type*} [CommSemiring B] [Algebra R B] (g : H →ₐ[R] A)
     (t : (A ⊗[R] V) ⊗[R] B) :
     TensorProduct.rightComm R A V B (((endOfPoint V g).restrictScalars R).rTensor B t) =
@@ -302,9 +313,10 @@ end Functorial
 
 section CochainAction
 
-/-- A point `g` of `H` acts on the value at a linear map `φ` of a tensor `b : V ⊗[R] K` by
-coacting on the `V`-factor of `b`: the result is the value of `(ρ ⊗ id) b` at the linear map
-`x ⊗ y ↦ g x * φ y` on `H ⊗[R] K`. -/
+/-- A point {lean}`g` of {lean}`H` acts on the value at a linear map {lean}`φ` of a tensor
+$`b : V \otimes_{R} K` by coacting on the {lean}`V`-factor of {lean}`b`: the result is the value of
+$`(\rho \otimes id) b` at the linear map $`x \otimes y \mapsto g(x) \cdot \varphi(y)` on
+$`H \otimes_{R} K`. -/
 theorem endOfPoint_comm_lTensor {K : Type*} [AddCommMonoid K] [Module R K] (g : H →ₐ[R] A)
     (φ : K →ₗ[R] A) (b : V ⊗[R] K) :
     endOfPoint V g (TensorProduct.comm R V A (φ.lTensor V b)) =
@@ -319,8 +331,9 @@ theorem endOfPoint_comm_lTensor {K : Type*} [AddCommMonoid K] [Module R K] (g : 
     | add c₁ c₂ h₁ h₂ => simp only [map_add, TensorProduct.add_tmul, smul_add, h₁, h₂]
     | tmul w z => simp [TensorProduct.smul_tmul', mul_comm]
 
-/-- A point `g` acts on the coaction of a vector evaluated at a linear map `φ : H →ₗ[R] A` by
-convolving `φ` with `g`: this is coassociativity of the coaction. -/
+/-- A point {lean}`g` acts on the coaction of a vector evaluated at a linear map
+{lean}`φ : H →ₗ[R] A` by convolving {lean}`φ` with {lean}`g`: this is coassociativity of the
+coaction. -/
 theorem endOfPoint_comm_lTensor_coact (g : H →ₐ[R] A) (φ : H →ₗ[R] A) (v : V) :
     endOfPoint V g (TensorProduct.comm R V A (φ.lTensor V (coact (R := R) (C := H) v))) =
       TensorProduct.comm R V A
@@ -329,9 +342,10 @@ theorem endOfPoint_comm_lTensor_coact (g : H →ₐ[R] A) (φ : H →ₗ[R] A) (
   rw [endOfPoint_comm_lTensor, coassoc_apply, ← LinearMap.comp_apply, ← LinearMap.lTensor_comp,
     LinearMap.comp_assoc]
 
-/-- Every vector of the orbit of `1 ⊗ v` under a point is the coaction of `v` evaluated at a
-linear map: the `k`-th one is evaluated at the `k`-fold convolution power of the point, which is
-a linear map but, without bialgebra compatibility on `H`, need not be an algebra map. -/
+/-- Every vector of the orbit of $`1 \otimes v` under a point is the coaction of {lean}`v` evaluated
+at a linear map: the {lean}`k`-th one is evaluated at the {lean}`k`-fold convolution power of the
+point, which is a linear map but, without bialgebra compatibility on {lean}`H`, need not be an
+algebra map. -/
 theorem exists_pow_endOfPoint_one_tmul_eq (g : H →ₐ[R] A) (v : V) (k : ℕ) :
     ∃ φ : H →ₗ[R] A, (endOfPoint V g ^ k) (1 ⊗ₜ[R] v) =
       TensorProduct.comm R V A (φ.lTensor V (coact (R := R) (C := H) v)) := by
@@ -347,15 +361,16 @@ theorem exists_pow_endOfPoint_one_tmul_eq (g : H →ₐ[R] A) (v : V) (k : ℕ) 
 
 variable {K : Type*} [Semiring K] [Algebra R K]
 
-/-- The orbit map of a vector is the evaluation of its coaction: a point `g` sends `1 ⊗ v` to
-the value at `g` of the cochain `coact v`. -/
+/-- The orbit map of a vector is the evaluation of its coaction: a point {lean}`g` sends
+$`1 \otimes v` to the value at {lean}`g` of the cochain $`\operatorname{coact}(v)`. -/
 theorem endOfPoint_one_tmul (g : H →ₐ[R] A) (v : V) :
     endOfPoint V g (1 ⊗ₜ[R] v) = pointCochain V g (coact (R := R) (C := H) v) := by
   rw [endOfPoint_tmul, one_smul, pointCochain_apply]
 
-/-- A point `h` of `H` acts on the value at a point `g` of a cochain `b : V ⊗[R] K` with
-coefficients in a second algebra `K` by coacting on the `V`-factor of `b`: the result is the
-value of `(ρ ⊗ id) b` at the pair `(h, g)`, a point of `H ⊗[R] K`. -/
+/-- A point {lean}`h` of {lean}`H` acts on the value at a point {lean}`g` of a cochain
+$`b : V \otimes_{R} K` with coefficients in a second algebra {lean}`K` by coacting on the
+{lean}`V`-factor of {lean}`b`: the result is the value of $`(\rho \otimes id) b` at the pair
+$`(h, g)`, a point of $`H \otimes_{R} K`. -/
 theorem endOfPoint_pointCochain (h : H →ₐ[R] A) (g : K →ₐ[R] A) (b : V ⊗[R] K) :
     endOfPoint V h (pointCochain V g b) =
       pointCochain V (Algebra.TensorProduct.lift h g fun _ _ ↦ .all _ _)
@@ -381,11 +396,12 @@ section Semiring
 variable {A : Type x} [Semiring H] [Algebra R H] [Coalgebra R H] [Comodule R H V]
 variable [CommSemiring A] [Algebra R A]
 
-/-- A point `g : H →ₐ[R] A` for which `V ⊗[R] H → V ⊗[R] A` is injective detects the fixed
-vectors of the comodule `V`: a vector is fixed by the coaction exactly when `g` fixes its scalar
-extension.
+/-- A point {lean}`g : H →ₐ[R] A` for which $`V \otimes_{R} H \to V \otimes_{R} A` is injective
+detects the fixed vectors of the comodule {lean}`V`: a vector is fixed by the coaction exactly when
+{lean}`g` fixes its scalar extension.
 
-The injectivity holds for the universal point, and for every injective `g` when `V` is flat. -/
+The injectivity holds for the universal point, and for every injective {lean}`g` when {lean}`V` is
+flat. -/
 theorem mem_fixedSubcomodule_iff_endOfPoint_of_injective (g : H →ₐ[R] A)
     (hg : Function.Injective (g.toLinearMap.lTensor V)) {v : V} :
     v ∈ fixedSubcomodule R H V ↔ endOfPoint V g (1 ⊗ₜ[R] v) = 1 ⊗ₜ[R] v := by
@@ -406,9 +422,9 @@ section CommSemiring
 
 variable [CommSemiring H] [Algebra R H] [Coalgebra R H] [Comodule R H V]
 
-/-- The universal point of a commutative `H`, the identity of `H`, detects the fixed vectors of a
-comodule: a vector is fixed by the coaction exactly when the universal point fixes its scalar
-extension. -/
+/-- The universal point of a commutative {lean}`H`, the identity of {lean}`H`, detects the fixed
+vectors of a comodule: a vector is fixed by the coaction exactly when the universal point fixes its
+scalar extension. -/
 theorem mem_fixedSubcomodule_iff_endOfPoint_id {v : V} :
     v ∈ fixedSubcomodule R H V ↔
       endOfPoint V (AlgHom.id R H) (1 ⊗ₜ[R] v) = 1 ⊗ₜ[R] v :=
@@ -419,8 +435,8 @@ theorem mem_fixedSubcomodule_iff_endOfPoint_id {v : V} :
 point with values in every commutative algebra: for an affine group, the invariants of the
 comodule are the vectors fixed by the functor of points.
 
-The value algebras range over a universe containing that of `H`, so that a universe lift of `H`,
-with its universal point, is among them. -/
+The value algebras range over a universe containing that of {lean}`H`, so that a universe lift of
+{lean}`H`, with its universal point, is among them. -/
 theorem mem_fixedSubcomodule_iff_forall_endOfPoint {v : V} :
     v ∈ fixedSubcomodule R H V ↔
       ∀ (A : Type max v y) [CommSemiring A] [Algebra R A] (g : H →ₐ[R] A),
@@ -440,17 +456,18 @@ variable {R H V : Type*} [CommSemiring R]
 
 /-! ### Cochains at the universal pair of points
 
-For a commutative bialgebra `H`, the two tensor-factor inclusions `H → H ⊗[R] H` form the
+For a commutative bialgebra $`H`, the two tensor-factor inclusions $`H \to H \otimes_{R} H` form the
 universal pair of points, whose convolution product is the comultiplication
-(`TauCeti.Bialgebra.comulPoint_eq_include_mul`). The values of a cochain at these points recover
-the two tensors appearing in the regular cocycle identity. The left-point evaluation only
-requires an algebra, and the coaction formula only requires a coalgebra over that algebra. -/
+({name (scope := "TauCeti.Algebra.Coalgebra.Convolution")}`TauCeti.Bialgebra.comulPoint_eq_include_mul`).
+The values of a cochain at these points recover the two tensors appearing in the regular cocycle
+identity. The left-point evaluation only requires an algebra, and the coaction formula only requires
+a coalgebra over that algebra. -/
 
 variable [CommSemiring H] [Algebra R H] [AddCommMonoid V] [Module R V]
 
 variable (V) in
-/-- The value of a cochain `b` at the left universal point is `b ⊗ 1`, read in
-`(H ⊗[R] H) ⊗[R] V`. -/
+/-- The value of a cochain {lean}`b` at the left universal point is $`b \otimes 1`, read in
+$`(H \otimes_{R} H) \otimes_{R} V`. -/
 theorem pointCochain_includeLeft (b : V ⊗[R] H) :
     pointCochain V (Algebra.TensorProduct.includeLeft (S := R)) b =
       TensorProduct.comm R V _ (TensorProduct.assoc R V H H (b ⊗ₜ[R] 1)) := by
@@ -460,8 +477,8 @@ theorem pointCochain_includeLeft (b : V ⊗[R] H) :
 
 variable [Coalgebra R H] [Comodule R H V]
 
-/-- The left universal point acts on the value of a cochain `b` at the right universal point by
-the coaction on the `V`-factor of `b`. -/
+/-- The left universal point acts on the value of a cochain {lean}`b` at the right universal point
+by the coaction on the {lean}`V`-factor of {lean}`b`. -/
 theorem endOfPoint_includeLeft_pointCochain_includeRight (b : V ⊗[R] H) :
     endOfPoint V (Algebra.TensorProduct.includeLeft (S := R))
         (pointCochain V Algebra.TensorProduct.includeRight b) =
@@ -478,8 +495,8 @@ variable {R H V A : Type*} [CommSemiring R] [Semiring H] [Bialgebra R H]
   [AddCommMonoid V] [Module R V] [CommSemiring A] [Algebra R A]
 
 variable (V) in
-/-- The value of a cochain `b` at a convolution product `g * h` of points is the value of
-`(id ⊗ Δ) b` at the pair `(g, h)`, a point of `H ⊗[R] H`. -/
+/-- The value of a cochain {lean}`b` at a convolution product $`g \cdot h` of points is the value of
+$`(id \otimes \Delta) b` at the pair $`(g, h)`, a point of $`H \otimes_{R} H`. -/
 theorem pointCochain_convMul (g h : WithConv (H →ₐ[R] A)) (b : V ⊗[R] H) :
     pointCochain V (g * h).ofConv b =
       pointCochain V (Algebra.TensorProduct.lift g.ofConv h.ofConv fun _ _ ↦ .all _ _)
@@ -494,8 +511,9 @@ variable {R H V A : Type*} [CommSemiring R] [Semiring H] [HopfAlgebra R H]
   [AddCommMonoid V] [Module R V] [CommSemiring A] [Algebra R A]
 
 variable (V) in
-/-- Applying the antipode to the `H`-factor of a cochain inverts the point at which it is
-evaluated: the value of `(id ⊗ S) b` at a point `g` is the value of `b` at `g⁻¹`. -/
+/-- Applying the antipode to the {lean}`H`-factor of a cochain inverts the point at which it is
+evaluated: the value of $`(id \otimes S) b` at a point {lean}`g` is the value of {lean}`b` at
+$`g^{-1}`. -/
 @[simp]
 theorem pointCochain_lTensor_antipode (g : WithConv (H →ₐ[R] A)) (b : V ⊗[R] H) :
     pointCochain V g.ofConv ((HopfAlgebra.antipode R (A := H)).lTensor V b) =
@@ -541,10 +559,11 @@ variable [AddCommMonoid V] [Module R V] [Comodule R H₂ V]
 variable [AddCommMonoid W] [Module R W] [Comodule R H₁ W]
 variable [CommSemiring A] [Algebra R A]
 
-/-- If a linear map `f : V → W` carries the coaction of `V` to the coaction of `W` pushed forward
-along an algebra map `ψ : H₁ → H₂`, then it intertwines the action of a point `g` on `V` with the
-action of `g ∘ ψ` on `W`. For a bialgebra map `ψ` the hypothesis says that `f` is a comodule map
-to the corestriction of `W` along `ψ`. -/
+/-- If a linear map $`f : V \to W` carries the coaction of {lean}`V` to the coaction of {lean}`W`
+pushed forward along an algebra map $`\psi : H_1 \to H_2`, then it intertwines the action of a point
+{lean}`g` on {lean}`V` with the action of $`g \circ \psi` on {lean}`W`. For a bialgebra map
+{lean}`ψ` the hypothesis says that {lean}`f` is a comodule map to the corestriction of {lean}`W`
+along {lean}`ψ`. -/
 theorem baseChange_comp_endOfPoint_of_coact (f : V →ₗ[R] W) (ψ : H₁ →ₐ[R] H₂)
     (hψ : ∀ x : V, f.rTensor H₂ (coact (R := R) (C := H₂) x) =
       ψ.toLinearMap.lTensor W (coact (R := R) (C := H₁) (f x)))
@@ -621,8 +640,8 @@ theorem endOfPoint_tensor_tmul_of_coact_eq [Comodule R H (V ⊗[R] W)]
     (R := R) (A := A) (M := V) (N := W) _ _).symm
 
 /-- A point action preserves tensor products. Under the canonical comparison
-`(A ⊗ M) ⊗[A] (A ⊗ N) ≃ A ⊗ (M ⊗ N)`, acting on the two factors separately
-equals acting on any tensor-product comodule whose coaction is the diagonal one. -/
+$`(A \otimes M) \otimes_{A} (A \otimes N) \simeq A \otimes (M \otimes N)`, acting on the two factors
+separately equals acting on any tensor-product comodule whose coaction is the diagonal one. -/
 theorem endOfPoint_tensor_of_coact_eq [Comodule R H (V ⊗[R] W)]
     (hcoact : coact (R := R) (C := H) (M := V ⊗[R] W) =
       tensorCoact (R := R) (C := H) (M := V) (N := W)) (g : H →ₐ[R] A) :
@@ -729,10 +748,10 @@ lemma endOfPoint_pow (g : WithConv (H →ₐ[R] A)) (n : ℕ) :
   rw [← pointsRepresentation_apply, map_pow, pointsRepresentation_apply]
 
 variable (V) in
-/-- The points of an affine monoid act on the points of the vector group of a comodule `V`,
-written multiplicatively: a point `g` sends `x` in `A ⊗[R] V` to `g • x`
-(`TauCeti.Comodule.endOfPoint`). The action is by endomorphisms of the vector group, through
-`TauCeti.Comodule.pointsRepresentation`. -/
+/-- The points of an affine monoid act on the points of the vector group of a comodule {lean}`V`,
+written multiplicatively: a point $`g` sends $`x` in $`A \otimes_{R} V` to $`g \cdot x`
+({name}`TauCeti.Comodule.endOfPoint`). The action is by endomorphisms of the vector group, through
+{name}`TauCeti.Comodule.pointsRepresentation`. -/
 noncomputable scoped instance pointsMulDistribMulAction :
     MulDistribMulAction (WithConv (H →ₐ[R] A)) (Multiplicative (A ⊗[R] V)) where
   smul g x := .ofAdd (pointsRepresentation V g x.toAdd)
@@ -763,8 +782,8 @@ variable {R H V A : Type*} [CommSemiring R] [CommSemiring H] [Bialgebra R H]
   [AddCommMonoid V] [Module R V] [Comodule R H V]
   [CommSemiring A] [Algebra R A] [Comodule R H A]
 
-/-- The diagonal coaction on `A ⊗[R] V`, read in `(A ⊗[R] H) ⊗[R] V`: apply the coaction of `A`,
-then act with the universal point of `Spec H`. -/
+/-- The diagonal coaction on $`A \otimes_{R} V`, read in $`(A \otimes_{R} H) \otimes_{R} V`: apply
+the coaction of {lean}`A`, then act with the universal point of $`\operatorname{Spec} H`. -/
 theorem rightComm_tensorCoact (z : A ⊗[R] V) :
     TensorProduct.rightComm R A V H (tensorCoact (R := R) (C := H) z) =
       endOfPoint V (Algebra.TensorProduct.includeRight : H →ₐ[R] A ⊗[R] H)

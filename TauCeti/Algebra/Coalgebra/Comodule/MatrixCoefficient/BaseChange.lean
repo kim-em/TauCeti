@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Coalgebra.Comodule.BaseChange
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Matrix
 public import TauCeti.LinearAlgebra.Dual.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix coefficients under base change
@@ -20,19 +23,20 @@ and projective orbit morphisms across scalar extensions.
 
 ## Main declarations
 
-* `TauCeti.Comodule.matrixCoefficient_baseChange_tmul`: coefficients of scalar-extended
+* {forward}`TauCeti.Comodule.matrixCoefficient_baseChange_tmul`: coefficients of scalar-extended
   functionals and vectors, without finiteness or freeness assumptions.
 
-* `TauCeti.Comodule.coefficientMatrix_baseChange`: the coefficient matrix in the base-changed
-  basis is obtained by sending `cᵢⱼ` to `1 ⊗ cᵢⱼ`.
+* {forward}`TauCeti.Comodule.coefficientMatrix_baseChange`: the coefficient matrix in the
+  base-changed basis is obtained by sending $`c_{ij}` to $`1 \otimes c_{ij}`.
 
-* `TauCeti.Comodule.coefficientMatrix_baseChange_charpoly` and
-  `TauCeti.Comodule.coefficientMatrix_baseChange_charpoly_eq_iff`: effect of scalar extension on
-  the characteristic polynomial of the coefficient matrix, and reflection along flat base change.
+* {forward}`TauCeti.Comodule.coefficientMatrix_baseChange_charpoly` and
+  {forward}`TauCeti.Comodule.coefficientMatrix_baseChange_charpoly_eq_iff`: effect of scalar
+  extension on the characteristic polynomial of the coefficient matrix, and reflection along flat
+  base change.
 
 ## References
 
-* M. Sweedler, *Hopf Algebras*, Chapter 2.
+* M. Sweedler, _Hopf Algebras_, Chapter 2.
 -/
 
 public section
@@ -102,7 +106,7 @@ variable [AddCommMonoid M] [Module R M] [Comodule R C M]
 variable [Fintype ι] [DecidableEq ι]
 
 /-- Extending scalars of a finite free comodule maps the characteristic polynomial of its
-coefficient matrix along `C → A ⊗[R] C`. -/
+coefficient matrix along $`C \to A \otimes_{R} C`. -/
 theorem coefficientMatrix_baseChange_charpoly (b : Basis ι R M) :
     letI := Comodule.baseChange (R := R) (H := C) (M := M) A
     (coefficientMatrix (C := A ⊗[R] C) (b.baseChange A)).charpoly =
@@ -119,9 +123,10 @@ theorem coefficientMatrix_baseChange_charpoly (b : Basis ι R M) :
     exact (Algebra.TensorProduct.includeRight_apply _).symm
   rw [hmatrix, Matrix.charpoly_map]
 
-/-- When `C` is `R`-flat and `R → A` is injective, the base-changed coefficient matrix has
-characteristic polynomial `(p.map (algebraMap R A)).map (algebraMap A (A ⊗[R] C))` if and only if
-the original coefficient matrix has characteristic polynomial `p.map (algebraMap R C)`. -/
+/-- When {lean}`C` is {lean}`R`-flat and $`R \to A` is injective, the base-changed coefficient
+matrix has characteristic polynomial {lean}`(p.map (algebraMap R A)).map (algebraMap A (A ⊗[R] C))`
+if and only if the original coefficient matrix has characteristic polynomial
+{lean}`p.map (algebraMap R C)`. -/
 theorem coefficientMatrix_baseChange_charpoly_eq_iff [FaithfulSMul R A] [Module.Flat R C]
     (b : Basis ι R M) (p : Polynomial R) :
     letI := Comodule.baseChange (R := R) (H := C) (M := M) A

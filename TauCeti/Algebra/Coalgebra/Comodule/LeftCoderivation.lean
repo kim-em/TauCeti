@@ -7,76 +7,85 @@ module
 
 public import TauCeti.Algebra.Coalgebra.Comodule.Cofree.Basic
 public import TauCeti.Algebra.Module.GradedModule.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded coderivations along a left coaction
 
-`TauCeti.Comodule.IsGradedCoderivationOver` records the signed co-Leibniz law of an operator on a
-*right* comodule.  Two-sided bar constructions also carry a *left* coaction: on the cofree
-bicomodule `Tᶜ(sA) ⊗ sM ⊗ Tᶜ(sB)` the algebra `A` coacts by deconcatenating the left word.  This
-file provides the left-handed counterpart of the co-Leibniz law and of the cofree uniqueness
-statements, for an arbitrary linear map `δ : X → C ⊗ X` in the role of the left coaction.
+{name (scope := "TauCeti.Algebra.Coalgebra.Comodule.GradedCoderivation")}`TauCeti.Comodule.IsGradedCoderivationOver`
+records the signed co-Leibniz law of an operator on a _right_ comodule. Two-sided bar constructions
+also carry a _left_ coaction: on the cofree bicomodule $`T^c(sA) \otimes sM \otimes T^c(sB)` the
+algebra $`A` coacts by deconcatenating the left word. This file provides the left-handed counterpart
+of the co-Leibniz law and of the cofree uniqueness statements, for an arbitrary linear map
+$`\delta : X \to C \otimes X` in the role of the left coaction.
 
-An operator `D` on `X` is a graded coderivation along `δ` over an operator `b` on `C` when
+An operator $`D` on $`X` is a graded coderivation along $`\delta` over an operator $`b` on $`C` when
 
-`δ ∘ D = (b ⊗ 1) ∘ δ + (τ ⊗ D) ∘ δ`,
+$`\delta \circ D = (b \otimes 1) \circ \delta + (\tau \otimes D) \circ \delta`,
 
-where `τ = G.koszulTwist r` is the Koszul twist of the coalgebra factor by the degree `r` of `D`:
-in the second term `D` passes the coalgebra factor `c`, which costs the sign `(-1)^(r * |c|)`.
+where $`\tau` the Koszul twist {name}`TauCeti.InternalGrading.koszulTwist` of $`G` at $`r` is the
+Koszul twist of the coalgebra factor by the degree $`r` of $`D`: in the second term $`D` passes the
+coalgebra factor $`c`, which costs the sign $`(-1)^{r \cdot |c|}`.
 
-The cofree left comodule on `P` is `C ⊗ P` with coaction `c ⊗ p ↦ ∑ c₁ ⊗ (c₂ ⊗ p)`.  A map into it
-whose coaction has the shape of a coderivation is recovered from its counit component
-(`TauCeti.Comodule.eq_add_of_leftCofreeCoact_comp_eq`).  Consequently two coderivations along
-`δ` over the same `b` agree after any coaction-compatible map `π` into a cofree left comodule as
-soon as their counit components agree, and when `b` is square-zero and the Koszul sign is odd, the
-square of a coderivation vanishes after `π` exactly when its counit component does.  Taking `π` to
-be the identity of a cofree left comodule gives the left-handed analogue of
-`TauCeti.Comodule.IsGradedCoderivationOver.eq_of_counit_comp_eq`; taking `π` to be the projection
-of a cofree bicomodule onto its left cofree factor is how these statements are used for two-sided
-bar constructions.
+The cofree left comodule on $`P` is $`C \otimes P` with coaction
+$`c \otimes p \mapsto \sum c_1 \otimes (c_2 \otimes p)`. A map into it whose coaction has the shape
+of a coderivation is recovered from its counit component
+({forward}`TauCeti.Comodule.eq_add_of_leftCofreeCoact_comp_eq`). Consequently two coderivations
+along $`\delta` over the same $`b` agree after any coaction-compatible map $`\pi` into a cofree left
+comodule as soon as their counit components agree, and when $`b` is square-zero and the Koszul sign
+is odd, the square of a coderivation vanishes after $`\pi` exactly when its counit component does.
+Taking $`\pi` to be the identity of a cofree left comodule gives the left-handed analogue of
+{name (scope := "TauCeti.Algebra.Coalgebra.Comodule.GradedCoderivation")}`TauCeti.Comodule.IsGradedCoderivationOver.eq_of_counit_comp_eq`;
+taking $`\pi` to be the projection of a cofree bicomodule onto its left cofree factor is how these
+statements are used for two-sided bar constructions.
 
 ## Main definitions
 
-* `TauCeti.Comodule.leftCofreeCoact`: the coaction of the cofree left comodule `C ⊗ P`.
-* `TauCeti.Comodule.leftCofreeCounit`: the counit projection `C ⊗ P → P` of the cofree left
-  comodule.
-* `TauCeti.Comodule.leftCoactRTensor`: a left coaction on `Y`, acting on the left factor of
-  `Y ⊗ N`.
-* `TauCeti.Comodule.IsLeftGradedCoderivationOver`: the signed co-Leibniz law along a left
+* {forward}`TauCeti.Comodule.leftCofreeCoact`: the coaction of the cofree left comodule
+  $`C \otimes P`.
+* {forward}`TauCeti.Comodule.leftCofreeCounit`: the counit projection $`C \otimes P \to P` of the
+  cofree left comodule.
+* {forward}`TauCeti.Comodule.leftCoactRTensor`: a left coaction on $`Y`, acting on the left factor
+  of $`Y \otimes N`.
+* {forward}`TauCeti.Comodule.IsLeftGradedCoderivationOver`: the signed co-Leibniz law along a left
   coaction.
 
 ## Main results
 
-* `TauCeti.Comodule.eq_add_of_leftCofreeCoact_comp_eq`: a map into a cofree left comodule is
-  determined by the coalgebra part of its coaction and its counit component.
-* `TauCeti.Comodule.IsLeftGradedCoderivationOver.square_commutes_coact_of_negOnePow_eq_neg_one`: the
-  square of an odd coderivation over a square-zero operator commutes with the coaction.
-* `TauCeti.Comodule.IsLeftGradedCoderivationOver.add_of_comp_eq_map_comp`: adding an odd map of
-  left comodules to a coderivation gives a coderivation over the same operator;
-  `TauCeti.Comodule.IsLeftGradedCoderivationOver.comp_eq_map_comp_of_add` is the converse.
-* `TauCeti.Comodule.IsLeftGradedCoderivationOver.commutator_coact`: the graded commutator
+* {forward}`TauCeti.Comodule.eq_add_of_leftCofreeCoact_comp_eq`: a map into a cofree left comodule
+  is determined by the coalgebra part of its coaction and its counit component.
+* {forward}`TauCeti.Comodule.IsLeftGradedCoderivationOver.square_commutes_coact_of_negOnePow_eq_neg_one`:
+  the square of an odd coderivation over a square-zero operator commutes with the coaction.
+* {forward}`TauCeti.Comodule.IsLeftGradedCoderivationOver.add_of_comp_eq_map_comp`: adding an odd
+  map of left comodules to a coderivation gives a coderivation over the same operator;
+  {forward}`TauCeti.Comodule.IsLeftGradedCoderivationOver.comp_eq_map_comp_of_add` is the converse.
+* {forward}`TauCeti.Comodule.IsLeftGradedCoderivationOver.commutator_coact`: the graded commutator
   with coderivations preserves signed left-comodule maps.
-* `TauCeti.Comodule.IsLeftGradedCoderivationOver.comp_eq_comp_of_counit_comp_eq`: coderivations
-  over the same operator are determined by their counit components after a compatible map into a
-  cofree left comodule.
-* `IsLeftGradedCoderivationOver.comp_square_eq_zero_iff_counit_of_negOnePow_eq_neg_one` (in
-  `TauCeti.Comodule`): the square-zero law can be checked on the counit component.
-* `TauCeti.Comodule.comp_comp_eq_map_comp_comp`: if `f` and `g` intertwine left coactions up to
-  maps `τ` and `σ` of the coalgebra factor, then `g ∘ f` intertwines them up to `σ ∘ τ`.
-* `TauCeti.Comodule.leftCofreeCoact_comp_leftCofreeCoact` and
-  `TauCeti.Comodule.leftCofreeCoact_comp_leftCoactRTensor_leftCofreeCoact`: the cofree left
-  coaction, and its extension to the cofree bicomodule `(C ⊗ P) ⊗ N`, are coassociative.
-* `TauCeti.Comodule.assoc_comp_rTensor_comp_cofreeCoact`: the extended left
+* {forward}`TauCeti.Comodule.IsLeftGradedCoderivationOver.comp_eq_comp_of_counit_comp_eq`:
+  coderivations over the same operator are determined by their counit components after a compatible
+  map into a cofree left comodule.
+* {forward (full := TauCeti.Comodule.IsLeftGradedCoderivationOver.comp_square_eq_zero_iff_counit_of_negOnePow_eq_neg_one)}`IsLeftGradedCoderivationOver.comp_square_eq_zero_iff_counit_of_negOnePow_eq_neg_one`
+  (in {name}`TauCeti.Comodule`): the square-zero law can be checked on the counit component.
+* {forward}`TauCeti.Comodule.comp_comp_eq_map_comp_comp`: if $`f` and $`g` intertwine left coactions
+  up to maps $`\tau` and $`\sigma` of the coalgebra factor, then $`g \circ f` intertwines them up to
+  $`\sigma \circ \tau`.
+* {forward}`TauCeti.Comodule.leftCofreeCoact_comp_leftCofreeCoact` and
+  {forward}`TauCeti.Comodule.leftCofreeCoact_comp_leftCoactRTensor_leftCofreeCoact`: the cofree left
+  coaction, and its extension to the cofree bicomodule $`(C \otimes P) \otimes N`, are
+  coassociative.
+* {forward}`TauCeti.Comodule.assoc_comp_rTensor_comp_cofreeCoact`: the extended left
   coaction commutes with the cofree right coaction of a second coalgebra.
-* `TauCeti.Comodule.leftCofreeCoact_comp_map` and `TauCeti.Comodule.leftCofreeCoact_comp_rTensor`:
-  how the cofree left coaction passes maps compatible with comultiplication and coderivations of
-  the coalgebra factor.
+* {forward}`TauCeti.Comodule.leftCofreeCoact_comp_map` and
+  {forward}`TauCeti.Comodule.leftCofreeCoact_comp_rTensor`: how the cofree left coaction passes maps
+  compatible with comultiplication and coderivations of the coalgebra factor.
 
 These compatibilities are what is needed to check that a map on a cofree bicomodule, assembled
 from a map to the cogenerators, satisfies the left co-Leibniz law.
 
-The sign convention follows Getzler--Jones, *A-infinity algebras and the cyclic bar complex*,
-Sections 1--2, and Keller, *Introduction to A-infinity algebras and modules*, Sections 3--5.
+The sign convention follows Getzler--Jones, _A-infinity algebras and the cyclic bar complex_,
+Sections 1--2, and Keller, _Introduction to A-infinity algebras and modules_, Sections 3--5.
 -/
 
 public section
@@ -98,9 +107,10 @@ variable {R : Type uR} {C : Type uC} {P : Type uP} {N : Type uN} {Y : Type uY}
 /-! ### Left coactions extended by a right factor -/
 
 variable (N) in
-/-- A left coaction `δ` of `C` on `Y`, extended to `Y ⊗ N` by acting on the left factor:
-`y ⊗ n ↦ ∑ y₋₁ ⊗ (y₀ ⊗ n)`.  For `δ` the cofree left coaction of `C ⊗ M`, this is the left
-coaction of the cofree bicomodule `(C ⊗ M) ⊗ N`. -/
+/-- A left coaction {lean}`δ` of {lean}`C` on {lean}`Y`, extended to $`Y \otimes N` by acting on the
+left factor: $`y \otimes n \mapsto \sum y_{-1} \otimes (y_0 \otimes n)`. For {lean}`δ` the cofree
+left coaction of $`C \otimes M`, this is the left coaction of the cofree bicomodule
+$`(C \otimes M) \otimes N`. -/
 noncomputable def leftCoactRTensor (δ : Y →ₗ[R] C ⊗[R] Y) :
     Y ⊗[R] N →ₗ[R] C ⊗[R] (Y ⊗[R] N) :=
   (TensorProduct.assoc R C Y N).toLinearMap ∘ₗ δ.rTensor N
@@ -111,10 +121,10 @@ theorem leftCoactRTensor_tmul (δ : Y →ₗ[R] C ⊗[R] Y) (y : Y) (n : N) :
     leftCoactRTensor N δ (y ⊗ₜ n) = TensorProduct.assoc R C Y N (δ y ⊗ₜ n) :=
   (rfl)
 
-/-- Contracting the right factor `N` with a linear functional `φ` intertwines the extended left
-coaction with the original one.  For `φ` the counit of a coalgebra coacting on the right, this says
-that the projection of a cofree bicomodule onto its left cofree factor is a map of left
-comodules. -/
+/-- Contracting the right factor {lean}`N` with a linear functional {lean}`φ` intertwines the
+extended left coaction with the original one. For {lean}`φ` the counit of a coalgebra coacting on
+the right, this says that the projection of a cofree bicomodule onto its left cofree factor is a map
+of left comodules. -/
 theorem comp_rid_comp_lTensor_eq_lTensor_comp_leftCoactRTensor (δ : Y →ₗ[R] C ⊗[R] Y)
     (φ : N →ₗ[R] R) :
     δ ∘ₗ (TensorProduct.rid R Y).toLinearMap ∘ₗ φ.lTensor Y =
@@ -142,8 +152,8 @@ theorem leftCoactRTensor_comp_lTensor {N' : Type*} [AddCommMonoid N'] [Module R 
   | tmul c z => simp
   | add x x' hx hx' => simp only [TensorProduct.add_tmul, map_add, hx, hx']
 
-/-- The extended left coaction after a map `g` on the left factor is the original coaction after
-`g`, reassociated. -/
+/-- The extended left coaction after a map {lean}`g` on the left factor is the original coaction
+after {lean}`g`, reassociated. -/
 theorem leftCoactRTensor_comp_rTensor {X : Type*} [AddCommMonoid X] [Module R X]
     (δ : Y →ₗ[R] C ⊗[R] Y) (g : X →ₗ[R] Y) :
     leftCoactRTensor N δ ∘ₗ g.rTensor N =
@@ -153,8 +163,9 @@ theorem leftCoactRTensor_comp_rTensor {X : Type*} [AddCommMonoid X] [Module R X]
 
 /-! ### Maps intertwining left coactions up to a twist -/
 
-/-- If `f` intertwines left coactions `δX` and `δY` up to a map `τ` of the coalgebra factor, and
-`g` intertwines `δY` and `δZ` up to `σ`, then `g ∘ f` intertwines `δX` and `δZ` up to `σ ∘ τ`. -/
+/-- If {lean}`f` intertwines left coactions {lean}`δX` and {lean}`δY` up to a map {lean}`τ` of the
+coalgebra factor, and {lean}`g` intertwines {lean}`δY` and {lean}`δZ` up to {lean}`σ`, then
+$`g \circ f` intertwines {lean}`δX` and {lean}`δZ` up to $`\sigma \circ \tau`. -/
 theorem comp_comp_eq_map_comp_comp {X Z : Type*} [AddCommMonoid X] [Module R X]
     [AddCommMonoid Z] [Module R Z] {δX : X →ₗ[R] C ⊗[R] X} {δY : Y →ₗ[R] C ⊗[R] Y}
     {δZ : Z →ₗ[R] C ⊗[R] Z} {τ σ : C →ₗ[R] C} {f : X →ₗ[R] Y} {g : Y →ₗ[R] Z}
@@ -168,9 +179,10 @@ section Bicomodule
 variable {E : Type*} {Y' : Type*} {C' : Type*} [AddCommMonoid E] [Module R E] [Coalgebra R E]
   [AddCommMonoid Y'] [Module R Y'] [AddCommMonoid C'] [Module R C']
 
-/-- The extended left coaction of `Y ⊗ E` commutes with the cofree right coaction
-`y ⊗ v ↦ ∑ (y ⊗ v₁) ⊗ v₂` of `E`: lifting `τ ⊗ g` along the cofree right coaction after the left
-coaction is lifting `g` along the cofree right coaction and then applying `τ ⊗ -`. -/
+/-- The extended left coaction of $`Y \otimes E` commutes with the cofree right coaction
+$`y \otimes v \mapsto \sum (y \otimes v_1) \otimes v_2` of {lean}`E`: lifting $`\tau \otimes g`
+along the cofree right coaction after the left coaction is lifting {lean}`g` along the cofree right
+coaction and then applying $`\tau \otimes -`. -/
 theorem assoc_comp_rTensor_comp_cofreeCoact (δ : Y →ₗ[R] C ⊗[R] Y) (τ : C →ₗ[R] C')
     (g : Y ⊗[R] E →ₗ[R] Y') :
     (TensorProduct.assoc R C' Y' E).toLinearMap ∘ₗ
@@ -208,9 +220,9 @@ theorem assoc_comp_rTensor_comp_cofreeCoact (δ : Y →ₗ[R] C ⊗[R] Y) (τ : 
   simp only [LinearMap.comp_apply, LinearMap.lTensor_tmul, leftCoactRTensor_tmul, hr]
   exact hl _
 
-/-- The extended left coaction of `Y ⊗ E`, followed by `b` on the coalgebra factor and the counit
-of `E`, and lifted along the cofree right coaction of `E`, is `b` applied after the extended left
-coaction. -/
+/-- The extended left coaction of $`Y \otimes E`, followed by {lean}`b` on the coalgebra factor and
+the counit of {lean}`E`, and lifted along the cofree right coaction of {lean}`E`, is {lean}`b`
+applied after the extended left coaction. -/
 theorem assoc_comp_rTensor_map_counit_comp_cofreeCoact (δ : Y →ₗ[R] C ⊗[R] Y)
     (b : C →ₗ[R] C') :
     (TensorProduct.assoc R C' Y E).toLinearMap ∘ₗ
@@ -227,8 +239,9 @@ end Bicomodule
 variable [Coalgebra R C]
 
 variable (R C P) in
-/-- The coaction of the cofree left `C`-comodule `C ⊗ P`: comultiplication on the coalgebra factor
-followed by reassociation, `c ⊗ p ↦ ∑ c₁ ⊗ (c₂ ⊗ p)`. -/
+/-- The coaction of the cofree left {lean}`C`-comodule $`C \otimes P`: comultiplication on the
+coalgebra factor followed by reassociation, $`c \otimes p \mapsto \sum c_1 \otimes (c_2 \otimes p)`.
+-/
 noncomputable def leftCofreeCoact : C ⊗[R] P →ₗ[R] C ⊗[R] (C ⊗[R] P) :=
   (TensorProduct.assoc R C C P).toLinearMap ∘ₗ Coalgebra.comul.rTensor P
 
@@ -239,8 +252,8 @@ theorem leftCofreeCoact_tmul (c : C) (p : P) :
   (rfl)
 
 variable (R C P) in
-/-- The counit projection of the cofree left `C`-comodule `C ⊗ P` onto its cogenerators:
-`c ⊗ p ↦ ε(c) • p`. -/
+/-- The counit projection of the cofree left {lean}`C`-comodule $`C \otimes P` onto its
+cogenerators: $`c \otimes p \mapsto \varepsilon(c) \cdot p`. -/
 noncomputable def leftCofreeCounit : C ⊗[R] P →ₗ[R] P :=
   (TensorProduct.lid R P).toLinearMap ∘ₗ (Coalgebra.counit (R := R) (A := C)).rTensor P
 
@@ -273,10 +286,10 @@ theorem lTensor_leftCofreeCounit_comp_leftCofreeCoact :
     ((Coalgebra.counit (R := R) (A := C)).lTensor C), Coalgebra.lTensor_counit_comp_comul]
   simp
 
-/-- A map `g` into the cofree left comodule `C ⊗ P` whose coaction is `K + (τ ⊗ g) ∘ δ` is
-recovered from `K` and from its counit component.  With `K = 0` and `τ = id` this is the uniqueness
-half of the universal property of the cofree left comodule; for a coderivation, `K` is the term in
-which the coalgebra operator acts. -/
+/-- A map {lean}`g` into the cofree left comodule $`C \otimes P` whose coaction is
+$`K + (\tau \otimes g) \circ \delta` is recovered from {lean}`K` and from its counit component. With
+$`K = 0` and $`\tau = id` this is the uniqueness half of the universal property of the cofree left
+comodule; for a coderivation, {lean}`K` is the term in which the coalgebra operator acts. -/
 theorem eq_add_of_leftCofreeCoact_comp_eq (δ : Y →ₗ[R] C ⊗[R] Y) (τ : C →ₗ[R] C)
     {g : Y →ₗ[R] C ⊗[R] P} {K : Y →ₗ[R] C ⊗[R] (C ⊗[R] P)}
     (h : leftCofreeCoact R C P ∘ₗ g = K + TensorProduct.map τ g ∘ₗ δ) :
@@ -300,14 +313,14 @@ theorem leftCofreeCoact_def :
       (TensorProduct.assoc R C C P).toLinearMap ∘ₗ Coalgebra.comul.rTensor P :=
   TensorProduct.ext' fun _ _ ↦ by simp
 
-/-- The cofree left coaction of `C ⊗ P` is the comultiplication of `C` extended by the right
-factor `P`. -/
+/-- The cofree left coaction of $`C \otimes P` is the comultiplication of {lean}`C` extended by the
+right factor {lean}`P`. -/
 theorem leftCofreeCoact_eq_leftCoactRTensor :
     leftCofreeCoact R C P = leftCoactRTensor P Coalgebra.comul := by
   rw [leftCofreeCoact_def, leftCoactRTensor_def]
 
-/-- If `τ` is compatible with comultiplication, the cofree left coaction intertwines `τ ⊗ f` with
-`τ ⊗ (τ ⊗ f)`. -/
+/-- If {lean}`τ` is compatible with comultiplication, the cofree left coaction intertwines
+$`\tau \otimes f` with $`\tau \otimes (\tau \otimes f)`. -/
 theorem leftCofreeCoact_comp_map {τ : C →ₗ[R] C}
     (hτ : Coalgebra.comul ∘ₗ τ = TensorProduct.map τ τ ∘ₗ Coalgebra.comul) (f : X →ₗ[R] P) :
     leftCofreeCoact R C P ∘ₗ TensorProduct.map τ f =
@@ -320,8 +333,9 @@ theorem leftCofreeCoact_comp_map {τ : C →ₗ[R] C}
   | tmul a b => simp
   | add x x' hx hx' => simp only [TensorProduct.add_tmul, map_add, hx, hx']
 
-/-- If `b` satisfies the co-Leibniz law `Δ ∘ b = (b ⊗ 1) ∘ Δ + (τ ⊗ b) ∘ Δ` on `C`, then `b ⊗ 1`
-satisfies the corresponding law for the cofree left coaction of `C ⊗ P`. -/
+/-- If {lean}`b` satisfies the co-Leibniz law
+$`\Delta \circ b = (b \otimes 1) \circ \Delta + (\tau \otimes b) \circ \Delta` on {lean}`C`, then
+$`b \otimes 1` satisfies the corresponding law for the cofree left coaction of $`C \otimes P`. -/
 theorem leftCofreeCoact_comp_rTensor {b τ : C →ₗ[R] C}
     (hb : Coalgebra.comul ∘ₗ b =
       b.rTensor C ∘ₗ Coalgebra.comul + TensorProduct.map τ b ∘ₗ Coalgebra.comul) :
@@ -341,8 +355,8 @@ theorem leftCofreeCoact_comp_rTensor {b τ : C →ₗ[R] C}
     | tmul x y => simp
     | add x x' hx hx' => simp only [TensorProduct.add_tmul, map_add, hx, hx']
 
-/-- If `τ` preserves the counit, the counit projection after `τ ⊗ f` is `f` after the counit
-projection. -/
+/-- If {lean}`τ` preserves the counit, the counit projection after $`\tau \otimes f` is {lean}`f`
+after the counit projection. -/
 theorem leftCofreeCounit_comp_map {τ : C →ₗ[R] C}
     (hτ : Coalgebra.counit ∘ₗ τ = Coalgebra.counit) (f : X →ₗ[R] P) :
     leftCofreeCounit R C P ∘ₗ TensorProduct.map τ f = f ∘ₗ leftCofreeCounit R C X := by
@@ -351,8 +365,8 @@ theorem leftCofreeCounit_comp_map {τ : C →ₗ[R] C}
   simp only [LinearMap.comp_apply] at hc
   simp [hc]
 
-/-- The extension of the cofree left coaction of `C ⊗ P` by a right factor is a section of the
-counit projection. -/
+/-- The extension of the cofree left coaction of $`C \otimes P` by a right factor is a section of
+the counit projection. -/
 theorem leftCofreeCounit_comp_leftCoactRTensor_leftCofreeCoact :
     leftCofreeCounit R C ((C ⊗[R] P) ⊗[R] N) ∘ₗ leftCoactRTensor N (leftCofreeCoact R C P) =
       LinearMap.id := by
@@ -373,9 +387,9 @@ theorem leftCofreeCounit_comp_leftCoactRTensor_leftCofreeCoact :
       map_add] at hx hx' ⊢
     rw [hx, hx']
 
-/-- On the cofree bicomodule `(C ⊗ P) ⊗ N`, a map `k` on the right factor after a map `τ ⊗ h` on the
-left cofree factor intertwines the extended left coactions with `τ ⊗ -`, provided `τ` is
-compatible with comultiplication. -/
+/-- On the cofree bicomodule $`(C \otimes P) \otimes N`, a map {lean}`k` on the right factor after a
+map $`\tau \otimes h` on the left cofree factor intertwines the extended left coactions with
+$`\tau \otimes -`, provided {lean}`τ` is compatible with comultiplication. -/
 theorem leftCoactRTensor_comp_lTensor_comp_rTensor_map {P' N' : Type*} [AddCommMonoid P']
     [Module R P'] [AddCommMonoid N'] [Module R N'] {τ : C →ₗ[R] C}
     (hτ : Coalgebra.comul ∘ₗ τ = TensorProduct.map τ τ ∘ₗ Coalgebra.comul) (h : P →ₗ[R] P')
@@ -429,7 +443,7 @@ theorem leftCofreeCoact_comp_leftCoactRTensor {δ : Y →ₗ[R] C ⊗[R] Y}
   simp only [LinearMap.comp_apply] at h
   simp only [LinearMap.comp_apply, leftCoactRTensor_tmul, hl, hr, h]
 
-/-- The cofree left coaction of `C ⊗ P` is coassociative. -/
+/-- The cofree left coaction of $`C \otimes P` is coassociative. -/
 theorem leftCofreeCoact_comp_leftCofreeCoact :
     leftCofreeCoact R C (C ⊗[R] P) ∘ₗ leftCofreeCoact R C P =
       (leftCofreeCoact R C P).lTensor C ∘ₗ leftCofreeCoact R C P := by
@@ -437,7 +451,8 @@ theorem leftCofreeCoact_comp_leftCofreeCoact :
     (by rw [leftCofreeCoact_def, LinearMap.comp_assoc, Coalgebra.coassoc])
   rwa [← leftCofreeCoact_eq_leftCoactRTensor] at h
 
-/-- The extension of the cofree left coaction of `C ⊗ P` by a right factor is coassociative. -/
+/-- The extension of the cofree left coaction of $`C \otimes P` by a right factor is coassociative.
+-/
 theorem leftCofreeCoact_comp_leftCoactRTensor_leftCofreeCoact :
     leftCofreeCoact R C ((C ⊗[R] P) ⊗[R] N) ∘ₗ leftCoactRTensor N (leftCofreeCoact R C P) =
       (leftCoactRTensor N (leftCofreeCoact R C P)).lTensor C ∘ₗ
@@ -454,11 +469,13 @@ variable {R : Type uR} {C : Type uC} {P : Type uP} {X : Type uX}
   [CommRing R] [AddCommMonoid C] [Module R C]
   [AddCommMonoid P] [Module R P] [AddCommMonoid X] [Module R X]
 
-/-- The signed co-Leibniz law for an endomorphism `D` of a module `X` with a left coaction `δ` of
-`C`, over an operator `b` on the coalgebra: `δ ∘ D = (b ⊗ 1) ∘ δ + (τ ⊗ D) ∘ δ` with
-`τ = G.koszulTwist r`.  The parameter `r` is the degree of `D`, and `τ` records the Koszul sign
-`(-1)^(r * |c|)` acquired when `D` passes the coalgebra factor `c`.  Homogeneity of `D` and the
-comodule axioms of `δ` are separate conditions. -/
+/-- The signed co-Leibniz law for an endomorphism {lean}`D` of a module {lean}`X` with a left
+coaction {lean}`δ` of {lean}`C`, over an operator {lean}`b` on the coalgebra:
+$`\delta \circ D = (b \otimes 1) \circ \delta + (\tau \otimes D) \circ \delta` with
+$`\tau = \operatorname{koszulTwist}_G(r)`. The parameter {lean}`r` is the degree of {lean}`D`, and
+$`\tau` records the Koszul sign $`(-1)^{r \cdot |c|}` acquired when {lean}`D` passes the coalgebra
+factor $`c`. Homogeneity of {lean}`D` and the comodule axioms of {lean}`δ` are separate conditions.
+-/
 def IsLeftGradedCoderivationOver (δ : X →ₗ[R] C ⊗[R] X) (G : InternalGrading R C ℤ) (r : ℤ)
     (b : C →ₗ[R] C) (D : X →ₗ[R] X) : Prop :=
   δ ∘ₗ D = b.rTensor X ∘ₗ δ + TensorProduct.map (G.koszulTwist r) D ∘ₗ δ
@@ -479,8 +496,8 @@ theorem isLeftGradedCoderivationOver_iff_coact_apply :
   ⟨IsLeftGradedCoderivationOver.coact_apply, fun h ↦ LinearMap.ext fun x ↦ by
     simpa only [LinearMap.comp_apply, LinearMap.add_apply] using h x⟩
 
-/-- Adding an odd map of left comodules, one intertwining `δ` up to the Koszul twist of `G`, to a
-coderivation along `δ` over `b` gives a coderivation over `b`. -/
+/-- Adding an odd map of left comodules, one intertwining {lean}`δ` up to the Koszul twist of
+{lean}`G`, to a coderivation along {lean}`δ` over {lean}`b` gives a coderivation over {lean}`b`. -/
 theorem IsLeftGradedCoderivationOver.add_of_comp_eq_map_comp
     (h : IsLeftGradedCoderivationOver δ G r b D)
     (hE : δ ∘ₗ E = TensorProduct.map (G.koszulTwist r) E ∘ₗ δ) :
@@ -489,8 +506,9 @@ theorem IsLeftGradedCoderivationOver.add_of_comp_eq_map_comp
   rw [LinearMap.comp_add, h, hE, TensorProduct.map_add_right, LinearMap.add_comp]
   abel
 
-/-- Conversely, if `D` and `D + E` are both coderivations along `δ` over the same `b`, then `E`
-intertwines `δ` up to the Koszul twist of `G`: the co-Leibniz terms of `D` cancel. -/
+/-- Conversely, if {lean}`D` and $`D + E` are both coderivations along {lean}`δ` over the same
+{lean}`b`, then {lean}`E` intertwines {lean}`δ` up to the Koszul twist of {lean}`G`: the co-Leibniz
+terms of {lean}`D` cancel. -/
 theorem IsLeftGradedCoderivationOver.comp_eq_map_comp_of_add
     (h : IsLeftGradedCoderivationOver δ G r b D)
     (h' : IsLeftGradedCoderivationOver δ G r b (D + E)) :
@@ -500,9 +518,10 @@ theorem IsLeftGradedCoderivationOver.comp_eq_map_comp_of_add
   rw [LinearMap.comp_add, h, TensorProduct.map_add_right, LinearMap.add_comp, ← add_assoc] at h'
   exact add_left_cancel h'
 
-/-- If the coalgebra operator `b` is square-zero and homogeneous of degree `q`, and
-`(-1) ^ (r * q) = -1`, then the square of a degree-`r` coderivation along `δ` over `b` commutes
-with `δ`: the two cross terms cancel by the Koszul sign, and the twist squares to the identity. -/
+/-- If the coalgebra operator {lean}`b` is square-zero and homogeneous of degree {lean}`q`, and
+$`(-1)^{r \cdot q} = -1`, then the square of a degree-{lean}`r` coderivation along {lean}`δ` over
+{lean}`b` commutes with {lean}`δ`: the two cross terms cancel by the Koszul sign, and the twist
+squares to the identity. -/
 theorem IsLeftGradedCoderivationOver.square_commutes_coact_of_negOnePow_eq_neg_one {q : ℤ}
     (h : IsLeftGradedCoderivationOver δ G r b D)
     (hb : LinearMap.IsHomogeneous b G.piece G.piece q)
@@ -565,10 +584,10 @@ variable [Coalgebra R C]
 
 variable {π : X →ₗ[R] C ⊗[R] P}
 
-/-- Coderivations along `δ` over the same operator agree after a map `π` into a cofree left
-comodule intertwining `δ` with the cofree coaction, as soon as their counit components after `π`
-agree.  For `π` the identity of a cofree left comodule this says that a coderivation is determined
-by its counit component. -/
+/-- Coderivations along {lean}`δ` over the same operator agree after a map {lean}`π` into a cofree
+left comodule intertwining {lean}`δ` with the cofree coaction, as soon as their counit components
+after {lean}`π` agree. For {lean}`π` the identity of a cofree left comodule this says that a
+coderivation is determined by its counit component. -/
 theorem IsLeftGradedCoderivationOver.comp_eq_comp_of_counit_comp_eq
     (hπ : leftCofreeCoact R C P ∘ₗ π = π.lTensor C ∘ₗ δ)
     (hD : IsLeftGradedCoderivationOver δ G r b D) (hE : IsLeftGradedCoderivationOver δ G r b E)
@@ -583,10 +602,10 @@ theorem IsLeftGradedCoderivationOver.comp_eq_comp_of_counit_comp_eq
   rw [eq_add_of_leftCofreeCoact_comp_eq δ _ (hcoact hD), hcounit,
     ← eq_add_of_leftCofreeCoact_comp_eq δ _ (hcoact hE)]
 
-/-- If the coalgebra operator `b` is square-zero and homogeneous of degree `q`, and
-`(-1) ^ (r * q) = -1`, then the square of a degree-`r` coderivation along `δ` vanishes after a
-coaction-compatible map `π` into a cofree left comodule exactly when its counit component after `π`
-vanishes. -/
+/-- If the coalgebra operator {lean}`b` is square-zero and homogeneous of degree {lean}`q`, and
+$`(-1)^{r \cdot q} = -1`, then the square of a degree-{lean}`r` coderivation along {lean}`δ`
+vanishes after a coaction-compatible map {lean}`π` into a cofree left comodule exactly when its
+counit component after {lean}`π` vanishes. -/
 theorem IsLeftGradedCoderivationOver.comp_square_eq_zero_iff_counit_of_negOnePow_eq_neg_one {q : ℤ}
     (hπ : leftCofreeCoact R C P ∘ₗ π = π.lTensor C ∘ₗ δ)
     (h : IsLeftGradedCoderivationOver δ G r b D)

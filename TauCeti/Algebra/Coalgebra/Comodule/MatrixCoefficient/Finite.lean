@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Adjoin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite matrix-coefficient submodules
@@ -18,12 +21,12 @@ This is a finite-dimensionality step toward the fundamental theorem of comodules
 
 ## Main results
 
-* `TauCeti.Comodule.matrixCoefficientSubmodule_finite`: a finite projective comodule has a
+* {forward}`TauCeti.Comodule.matrixCoefficientSubmodule_finite`: a finite projective comodule has a
   finite matrix-coefficient submodule.
 
 ## References
 
-The coefficient-space construction is standard; see Sweedler, *Hopf Algebras*, Chapter 2.
+The coefficient-space construction is standard; see Sweedler, _Hopf Algebras_, Chapter 2.
 -/
 
 public section

@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Cluster.Seed.UniversalCoefficients.LaurentCoord
 
 import TauCeti.Algebra.Cluster.Seed.Laurent.Word
 
+set_option doc.verso true
+
 /-!
 # Specialization of universal Laurent coordinates
 
@@ -18,16 +20,17 @@ mutation word.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, [*Cluster algebras IV:
-  Coefficients*](https://arxiv.org/abs/math/0602259), §2, for specializing universal
-  expressions in the exchange coefficients.
-* L. Chekhov and M. Shapiro, [*Teichmüller spaces of Riemann surfaces with orbifold points of
-  arbitrary order and cluster variables*](https://arxiv.org/abs/1111.3963), §2, and
-  T. Nakanishi, [*Structure of seeds in generalized cluster
-  algebras*](https://arxiv.org/abs/1409.5967), §2, for the polynomial mutation rules.
-* The cleared exchange step and word induction follow
-  `specializeOneChart_exchangeElement_step` and `specializeOneChart_isMutationWord_coords`
-  in `TauCeti.Algebra.Cluster.Seed.Specialization.Quantum`.
+* S. Fomin and A. Zelevinsky,
+  [_Cluster algebras IV: Coefficients_](https://arxiv.org/abs/math/0602259), §2, for
+  specializing universal expressions in the exchange coefficients.
+* L. Chekhov and M. Shapiro,
+  [_Teichmüller spaces of Riemann surfaces with orbifold points of arbitrary order and cluster variables_](https://arxiv.org/abs/1111.3963),
+  §2, and T. Nakanishi,
+  [_Structure of seeds in generalized cluster algebras_](https://arxiv.org/abs/1409.5967), §2,
+  for the polynomial mutation rules.
+* The cleared exchange step and word induction follow the corresponding private lemmas for
+  the one-chart specialization in
+  {module -checked}`TauCeti.Algebra.Cluster.Seed.Specialization.Quantum`.
 -/
 
 public section

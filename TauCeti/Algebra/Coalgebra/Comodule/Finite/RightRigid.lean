@@ -10,34 +10,37 @@ public import Mathlib.LinearAlgebra.Coevaluation
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Dual
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Monoidal
 import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right rigidity of finite-dimensional comodules
 
-Let `H` be a Hopf algebra over a field `k`. This file equips the monoidal category
-`FGComoduleCat.{u,v,u} k H` with right duals. The right dual of a finite-dimensional
+Let $`H` be a Hopf algebra over a field $`k`. This file equips the monoidal category
+$`\operatorname{FGComoduleCat}(k, H)` with right duals. The right dual of a finite-dimensional
 comodule is its antipode-twisted linear dual; evaluation and coevaluation are the
 ordinary finite-dimensional linear maps, proved colinear using the two antipode
 identities.
 
-No commutativity or finite-dimensionality hypothesis is imposed on `H`, and the
+No commutativity or finite-dimensionality hypothesis is imposed on $`H`, and the
 antipode need not be bijective.
 
 ## Main declarations
 
-* `TauCeti.FGComoduleCat.dualEvaluation`: evaluation as a finite-comodule morphism.
-* `TauCeti.FGComoduleCat.dualCoevaluation`: coevaluation as a finite-comodule morphism.
-* `TauCeti.FGComoduleCat.instRightRigidCategory`: finite-dimensional comodules form a
+* {forward}`TauCeti.FGComoduleCat.dualEvaluation`: evaluation as a finite-comodule morphism.
+* {forward}`TauCeti.FGComoduleCat.dualCoevaluation`: coevaluation as a finite-comodule morphism.
+* {forward}`TauCeti.FGComoduleCat.instRightRigidCategory`: finite-dimensional comodules form a
   right rigid monoidal category.
 
 ## References
 
 The exact-pairing packaging adapts the finite-dimensional module construction in
-`Mathlib/Algebra/Category/FGModuleCat/Basic.lean`.
+{module -checked}`Mathlib.Algebra.Category.FGModuleCat.Basic`.
 
-See Etingof--Gelaki--Nikshych--Ostrik, *Tensor Categories*, Definition 2.10.1 and
-Remark 5.3.8; Milne, *Algebraic Groups* (2017), Section 9.26; and Humphreys,
-*Linear Algebraic Groups*, Section 8.2.
+See Etingof--Gelaki--Nikshych--Ostrik, _Tensor Categories_, Definition 2.10.1 and
+Remark 5.3.8; Milne, _Algebraic Groups_ (2017), Section 9.26; and Humphreys,
+_Linear Algebraic Groups_, Section 8.2.
 -/
 
 public section

@@ -7,28 +7,33 @@ module
 
 public import Mathlib.Algebra.DirectSum.Module
 public import TauCeti.Algebra.Coalgebra.Comodule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Direct sums of comodules
 
-Let `(Mᵢ)` be a family of right comodules over a coalgebra `C`, indexed by an arbitrary type.
-The direct sum `⨁ᵢ Mᵢ` is a comodule, with the coaction which on the summand `Mᵢ` is the coaction
-of `Mᵢ` followed by the inclusion of `Mᵢ ⊗ C` in `(⨁ᵢ Mᵢ) ⊗ C`. The inclusions of the summands
-are comodule morphisms, and a family of comodule morphisms `Mᵢ → N` assembles to a comodule
-morphism `⨁ᵢ Mᵢ → N`: the direct sum is the coproduct of the family of comodules. For the
-coordinate coalgebra of an affine monoid, this is the direct sum of a family of representations.
+Let $`(M_i)` be a family of right comodules over a coalgebra $`C`, indexed by an arbitrary type. The
+direct sum $`\bigoplus_i M_i` is a comodule, with the coaction which on the summand $`M_i` is the
+coaction of $`M_i` followed by the inclusion of $`M_i \otimes C` in $`(\bigoplus_i M_i) \otimes C`.
+The inclusions of the summands are comodule morphisms, and a family of comodule morphisms
+$`M_i \to N` assembles to a comodule morphism $`\bigoplus_i M_i \to N`: the direct sum is the
+coproduct of the family of comodules. For the coordinate coalgebra of an affine monoid, this is the
+direct sum of a family of representations.
 
-For a finite family the direct sum is also the product `TauCeti.Comodule.pi`.
+For a finite family the direct sum is also the product
+{name (scope := "TauCeti.Algebra.Coalgebra.Comodule.Product")}`TauCeti.Comodule.pi`.
 
 ## Main declarations
 
-* `TauCeti.Comodule.directSumCoact`: the coaction of the direct sum.
-* `TauCeti.Comodule.directSum`: the direct sum comodule structure on `⨁ᵢ Mᵢ`.
-* `TauCeti.Comodule.directSumLof`: the inclusion of a summand, as a comodule morphism.
-* `TauCeti.Comodule.directSumDesc`: the comodule morphism out of the direct sum induced by a
-  family of comodule morphisms.
-* `TauCeti.Comodule.directSum_hom_ext`: a comodule morphism out of the direct sum is determined
-  by its values on the summands.
+* {forward}`TauCeti.Comodule.directSumCoact`: the coaction of the direct sum.
+* {forward}`TauCeti.Comodule.directSum`: the direct sum comodule structure on $`\bigoplus_i M_i`.
+* {forward}`TauCeti.Comodule.directSumLof`: the inclusion of a summand, as a comodule morphism.
+* {forward}`TauCeti.Comodule.directSumDesc`: the comodule morphism out of the direct sum induced by
+  a family of comodule morphisms.
+* {forward}`TauCeti.Comodule.directSum_hom_ext`: a comodule morphism out of the direct sum is
+  determined by its values on the summands.
 -/
 
 public section
@@ -47,20 +52,20 @@ variable {ι : Type*} [DecidableEq ι]
 variable (M : ι → Type*) [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)]
 variable [∀ i, Comodule R C (M i)]
 
-/-- The coaction on a direct sum of comodules: on the summand `Mᵢ` it is the coaction of `Mᵢ`
-followed by the inclusion of `Mᵢ ⊗ C` in `(⨁ᵢ Mᵢ) ⊗ C`. -/
+/-- The coaction on a direct sum of comodules: on the summand $`M_i` it is the coaction of $`M_i`
+followed by the inclusion of $`M_i \otimes C` in $`(\bigoplus_i M_i) \otimes C`. -/
 def directSumCoact : (⨁ i, M i) →ₗ[R] (⨁ i, M i) ⊗[R] C :=
   DirectSum.toModule R ι _ fun i ↦
     (DirectSum.lof R ι M i).rTensor C ∘ₗ coact (R := R) (C := C) (M := M i)
 
-/-- The direct sum coaction on the summand `Mᵢ` is the coaction of `Mᵢ`. -/
+/-- The direct sum coaction on the summand $`M_i` is the coaction of $`M_i`. -/
 @[simp]
 theorem directSumCoact_lof (i : ι) (m : M i) :
     directSumCoact (R := R) (C := C) M (DirectSum.lof R ι M i m) =
       (DirectSum.lof R ι M i).rTensor C (coact (R := R) (C := C) m) := by
   rw [directSumCoact, DirectSum.toModule_lof, LinearMap.comp_apply]
 
-/-- The direct sum coaction restricted to the summand `Mᵢ` is the coaction of `Mᵢ`. -/
+/-- The direct sum coaction restricted to the summand $`M_i` is the coaction of $`M_i`. -/
 theorem directSumCoact_comp_lof (i : ι) :
     directSumCoact (R := R) (C := C) M ∘ₗ DirectSum.lof R ι M i =
       (DirectSum.lof R ι M i).rTensor C ∘ₗ coact (R := R) (C := C) (M := M i) :=
@@ -98,24 +103,24 @@ theorem lTensor_counit_comp_directSumCoact :
   rw [← LinearMap.comp_apply, LinearMap.lTensor_comp_rTensor, ← LinearMap.rTensor_comp_lTensor,
     LinearMap.comp_apply, lTensor_counit_coact, LinearMap.rTensor_tmul]
 
-/-- The direct sum of a family of comodules, with the coaction `directSumCoact`.
+/-- The direct sum of a family of comodules, with the coaction {name}`directSumCoact`.
 
-Like `Comodule.pi`, this is deliberately not a global instance: the summands may carry several
-comodule structures. -/
+Like {name (scope := "TauCeti.Algebra.Coalgebra.Comodule.Product")}`TauCeti.Comodule.pi`, this is
+deliberately not a global instance: the summands may carry several comodule structures. -/
 @[instance_reducible]
 def directSum : Comodule R C (⨁ i, M i) where
   coact := directSumCoact M
   coassoc := directSumCoact_coassoc M
   lTensor_counit_comp_coact := lTensor_counit_comp_directSumCoact M
 
-/-- The coaction of the direct sum comodule is `directSumCoact`. -/
+/-- The coaction of the direct sum comodule is {name}`directSumCoact`. -/
 @[simp]
 theorem directSum_coact :
     letI := directSum (R := R) (C := C) M
     coact (R := R) (C := C) (M := ⨁ i, M i) = directSumCoact M :=
   (rfl)
 
-/-- The inclusion of the summand `Mᵢ` in the direct sum comodule, as a comodule morphism. -/
+/-- The inclusion of the summand $`M_i` in the direct sum comodule, as a comodule morphism. -/
 def directSumLof (i : ι) :
     letI := directSum (R := R) (C := C) M
     Hom R C (M i) (⨁ j, M j) :=
@@ -123,14 +128,14 @@ def directSumLof (i : ι) :
   { toLinearMap := DirectSum.lof R ι M i
     map_coact := (directSumCoact_comp_lof M i).symm }
 
-/-- The underlying linear map of `directSumLof` is `DirectSum.lof`. -/
+/-- The underlying linear map of {name}`directSumLof` is {name}`DirectSum.lof`. -/
 @[simp]
 theorem directSumLof_toLinearMap (i : ι) :
     letI := directSum (R := R) (C := C) M
     (directSumLof (R := R) (C := C) M i).toLinearMap = DirectSum.lof R ι M i :=
   (rfl)
 
-/-- Evaluating `directSumLof` is `DirectSum.lof`. -/
+/-- Evaluating {name}`directSumLof` is {name}`DirectSum.lof`. -/
 @[simp]
 theorem directSumLof_apply (i : ι) (m : M i) :
     letI := directSum (R := R) (C := C) M
@@ -160,14 +165,14 @@ def directSumDesc (f : ∀ i, Hom R C (M i) N) :
       rw [h]
       exact (f i).map_coact_apply m }
 
-/-- The underlying linear map of `directSumDesc` is `DirectSum.toModule`. -/
+/-- The underlying linear map of {name}`directSumDesc` is {name}`DirectSum.toModule`. -/
 @[simp]
 theorem directSumDesc_toLinearMap (f : ∀ i, Hom R C (M i) N) :
     letI := directSum (R := R) (C := C) M
     (directSumDesc M f).toLinearMap = DirectSum.toModule R ι N fun i ↦ (f i).toLinearMap :=
   (rfl)
 
-/-- On the summand `Mᵢ`, `directSumDesc` is the `i`-th morphism of the family. -/
+/-- On the summand $`M_i`, {name}`directSumDesc` is the {lean}`i`-th morphism of the family. -/
 @[simp]
 theorem directSumDesc_lof (f : ∀ i, Hom R C (M i) N) (i : ι) (m : M i) :
     letI := directSum (R := R) (C := C) M

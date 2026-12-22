@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Adjoin
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Matrix
 public import TauCeti.Algebra.Coalgebra.Comodule.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport invariance of matrix coefficients
@@ -15,26 +18,27 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Transport
 This file records how the matrix coefficients and coefficient matrices of a right comodule behave
 under transport of a comodule structure across a linear equivalence. The general functoriality
 lemmas for comodule morphisms live with the coefficient span and adjoin API in
-`TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Adjoin`; this file keeps the
-transport-specific consequences behind the `Comodule.Transport` import.
+{module}`TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Adjoin`; this file keeps the
+transport-specific consequences behind the
+{name (full := TauCeti.Comodule.Transport)}`Comodule.Transport` import.
 
 These lemmas are bookkeeping for the faithful-representation criterion and for passing between an
-abstract finite free comodule and its coordinate presentation on `ι → R`.
+abstract finite free comodule and its coordinate presentation on $`\iota \to R`.
 
 ## Main declarations
 
-* `TauCeti.Comodule.matrixCoefficientSet_transport`: the set of coefficients is invariant
+* {forward}`TauCeti.Comodule.matrixCoefficientSet_transport`: the set of coefficients is invariant
   under transported coactions.
-* `TauCeti.Comodule.matrixCoefficientSubmodule_transport` and
-  `TauCeti.Comodule.matrixCoefficientSubalgebra_transport`: coefficient objects are
+* {forward}`TauCeti.Comodule.matrixCoefficientSubmodule_transport` and
+  {forward}`TauCeti.Comodule.matrixCoefficientSubalgebra_transport`: coefficient objects are
   invariant under transported coactions.
-* `LinearEquiv.coefficientMatrix_map_transport` and
-  `Module.Basis.coefficientMatrix_basisFun_transport_equivFun`: coefficient matrices are
+* {forward}`LinearEquiv.coefficientMatrix_map_transport` and
+  {forward}`Module.Basis.coefficientMatrix_basisFun_transport_equivFun`: coefficient matrices are
   invariant under transporting along a linear equivalence and mapping the basis.
 
 ## References
 
-This is standard matrix-coefficient functoriality for comodules; see Sweedler, *Hopf Algebras*,
+This is standard matrix-coefficient functoriality for comodules; see Sweedler, _Hopf Algebras_,
 Chapter 2.
 -/
 
@@ -81,8 +85,8 @@ theorem matrixCoefficientSubmodule_transport (e : M ≃ₗ[R] N₀) :
   let : Comodule R C N₀ := Transport (R := R) (C := C) (M := M) (N := N₀) e
   rw [matrixCoefficientSubmodule, matrixCoefficientSubmodule, matrixCoefficientSet_transport]
 
-/-- Transporting a comodule structure along a linear equivalence `e` preserves the coefficient
-matrix with respect to the mapped basis `b.map e`. -/
+/-- Transporting a comodule structure along a linear equivalence {lean}`e` preserves the coefficient
+matrix with respect to the mapped basis {lean}`b.map e`. -/
 @[simp]
 theorem _root_.LinearEquiv.coefficientMatrix_map_transport {ι : Type*} (e : M ≃ₗ[R] N₀)
     (b : Basis ι R M) :
@@ -97,8 +101,8 @@ theorem _root_.LinearEquiv.coefficientMatrix_map_transport {ι : Type*} (e : M �
     simp [Basis.coord_apply]
   rw [coefficientMatrix_apply, hbj, matrixCoefficient_map, hci, ← coefficientMatrix_apply]
 
-/-- Transporting a comodule along `b.equivFun` turns `b` into the standard basis `Pi.basisFun`
-with the exact same coefficient matrix. -/
+/-- Transporting a comodule along {lean}`b.equivFun` turns {lean}`b` into the standard basis
+{name}`Pi.basisFun` with the exact same coefficient matrix. -/
 theorem _root_.Module.Basis.coefficientMatrix_basisFun_transport_equivFun {ι : Type*} [Finite ι]
     (b : Basis ι R M) :
     letI : Comodule R C (ι → R) := Transport b.equivFun

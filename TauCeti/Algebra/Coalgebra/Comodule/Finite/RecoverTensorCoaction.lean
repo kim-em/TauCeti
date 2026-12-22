@@ -11,6 +11,8 @@ public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Regular
 public import TauCeti.Algebra.Coalgebra.Subcomodule.DirectedUnion
 public import Mathlib.RingTheory.Coalgebra.TensorProduct
 
+set_option doc.verso true
+
 /-!
 # Recovering a map from natural tensor coactions
 
@@ -27,8 +29,8 @@ on a category of comodules, without presupposing a multiplication on its coalgeb
 
 ## References
 
-* P. Deligne and J. S. Milne, *Tannakian Categories*, proof of Proposition 2.16.
-* M. Sweedler, *Hopf Algebras*, Chapter 2.
+* P. Deligne and J. S. Milne, _Tannakian Categories_, proof of Proposition 2.16.
+* M. Sweedler, _Hopf Algebras_, Chapter 2.
 -/
 
 public section
@@ -93,8 +95,8 @@ theorem coefficient_def (M : FGComoduleCat.{u, v, v} k B)
   let := ρ.comodule M N
   rw [coefficient, Comodule.matrixCoefficient_def]
 
-/-- If a linear equivalence from `M ⊗ N` to a `D`-comodule is colinear for the supplied coaction,
-tensor coefficients are the coefficients of its target at the corresponding vector and
+/-- If a linear equivalence from $`M \otimes N` to a {lean}`D`-comodule is colinear for the supplied
+coaction, tensor coefficients are the coefficients of its target at the corresponding vector and
 functional. -/
 theorem coefficient_eq_matrixCoefficient {M : FGComoduleCat.{u, v, v} k B}
     {N : FGComoduleCat.{u, w, w} k C} {P : Type*} [AddCommMonoid P] [Module k P] [Comodule k D P]
@@ -396,7 +398,7 @@ theorem _root_.GroupLike.tensorCoaction_coefficient (g : GroupLike k D)
   simp
 
 /-- Over the scalar coalgebras, the constant coaction reconstructs the map taking
-`1 ⊗ 1` to the specified group-like element. -/
+$`1 \otimes 1` to the specified group-like element. -/
 @[simp]
 theorem _root_.GroupLike.tensorCoaction_coalgHom_one
     {E : Type*} [AddCommGroup E] [Module k E] [Coalgebra k E] (g : GroupLike k E) :

@@ -8,27 +8,31 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Rigid.Braided
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.RightRigid
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Symmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rigidity of finite-dimensional comodules
 
-Let `H` be a commutative Hopf algebra over a field `k`. This file upgrades the existing
-right-rigid monoidal structure on `FGComoduleCat.{u,v,u} k H` to a rigid monoidal structure.
+Let $`H` be a commutative Hopf algebra over a field $`k`. This file upgrades the existing
+right-rigid monoidal structure on $`\operatorname{FGComoduleCat}(k, H)` (at universe levels
+$`u, v, u`) to a rigid monoidal structure.
 
 The chosen right dual remains the antipode-twisted linear dual from
-`TauCeti.Algebra.Coalgebra.Comodule.Finite.RightRigid`. Commutativity of `H` supplies the
-braiding from `TauCeti.Algebra.Coalgebra.Comodule.Finite.Symmetric`, and the generic braided
-rigidity construction reverses each exact pairing to obtain a left dual. In Mathlib's
-terminology, the existing pairing has coevaluation `𝟙_ C ⟶ M ⊗ Mᘁ` and evaluation
-`Mᘁ ⊗ M ⟶ 𝟙_ C`, and is called a right dual.
+{module}`TauCeti.Algebra.Coalgebra.Comodule.Finite.RightRigid`. Commutativity of $`H` supplies the
+braiding from {module}`TauCeti.Algebra.Coalgebra.Comodule.Finite.Symmetric`, and the generic braided
+rigidity construction reverses each exact pairing to obtain a left dual. In Mathlib's terminology,
+the existing pairing has coevaluation $`\mathbb{1}_C \longrightarrow M \otimes M^{\vee}` and
+evaluation $`M^{\vee} \otimes M \longrightarrow \mathbb{1}_C`, and is called a right dual.
 
-No cocommutativity or finite-dimensionality hypothesis is imposed on `H`. The carrier universe
-of the finite comodules agrees with that of `k`, so that linear duals remain in the same category.
+No cocommutativity or finite-dimensionality hypothesis is imposed on $`H`. The carrier universe
+of the finite comodules agrees with that of $`k`, so that linear duals remain in the same category.
 
 ## Main declarations
 
-* `TauCeti.FGComoduleCat.instRigidCategory`: finite-dimensional comodules over a commutative
-  Hopf algebra form a rigid monoidal category.
+* {forward}`TauCeti.FGComoduleCat.instRigidCategory`: finite-dimensional comodules over a
+  commutative Hopf algebra form a rigid monoidal category.
 -/
 
 public section

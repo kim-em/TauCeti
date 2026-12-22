@@ -8,41 +8,46 @@ module
 public import TauCeti.Algebra.Coalgebra.Comodule.Cofree.BaseChange
 public import TauCeti.Algebra.Coalgebra.Comodule.Induced.Basic
 public import Mathlib.RingTheory.Flat.Equalizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat base change of cotensor induction
 
-Let `f : C → D` be a map of coalgebras over a commutative ring `R`, with `C` flat over `R`,
-and let `M` be a `D`-comodule. For a commutative `R`-algebra `A`, this file compares the
-scalar extension `A ⊗[R] Ind_f M` with induction of `A ⊗[R] M` along the base-changed map
-`A ⊗[R] C → A ⊗[R] D`. Flatness of `C` is assumed throughout.
+Let $`f : C \to D` be a map of coalgebras over a commutative ring $`R`, with $`C` flat over $`R`,
+and let $`M` be a $`D`-comodule. For a commutative $`R`-algebra $`A`, this file compares the scalar
+extension $`A \otimes_{R} \operatorname{Ind}_f M` with induction of $`A \otimes_{R} M` along the
+base-changed map $`A \otimes_{R} C \to A \otimes_{R} D`. Flatness of $`C` is assumed throughout.
 
 ## Main declarations
 
-* `TauCeti.Comodule.inducedBaseChangeHom`: the canonical comodule morphism, defined for every
-  commutative `R`-algebra `A`. Its ambient map is tensor distribution
-  (`TauCeti.Comodule.coe_inducedBaseChangeHom_apply`). It is natural in the coefficient
-  comodule (`TauCeti.Comodule.inducedBaseChangeHom_inducedMap`) and commutes with counit
-  evaluation (`TauCeti.Comodule.inducedEval_inducedBaseChangeHom`).
-* `TauCeti.Comodule.mem_induced_baseChange_iff`: for flat `A`, tensor distribution identifies
-  the base change of the cotensor equalizer with the cotensor equalizer of the base-changed data.
-* `TauCeti.Comodule.inducedBaseChangeEquiv`, `TauCeti.Comodule.inducedBaseChangeIso`: for flat
-  `A`, the comparison is a linear equivalence and an isomorphism of comodules.
+* {forward}`TauCeti.Comodule.inducedBaseChangeHom`: the canonical comodule morphism, defined for
+  every commutative $`R`-algebra $`A`. Its ambient map is tensor distribution
+  ({forward}`TauCeti.Comodule.coe_inducedBaseChangeHom_apply`). It is natural in the coefficient
+  comodule ({forward}`TauCeti.Comodule.inducedBaseChangeHom_inducedMap`) and commutes with counit
+  evaluation ({forward}`TauCeti.Comodule.inducedEval_inducedBaseChangeHom`).
+* {forward}`TauCeti.Comodule.mem_induced_baseChange_iff`: for flat $`A`, tensor distribution
+  identifies the base change of the cotensor equalizer with the cotensor equalizer of the
+  base-changed data.
+* {forward}`TauCeti.Comodule.inducedBaseChangeEquiv`,
+  {forward}`TauCeti.Comodule.inducedBaseChangeIso`: for flat $`A`, the comparison is a linear
+  equivalence and an isomorphism of comodules.
 
-No finiteness or flatness hypothesis is imposed on `M`, and `f` need not be surjective. In
+No finiteness or flatness hypothesis is imposed on $`M`, and $`f` need not be surjective. In
 particular induction of rational representations commutes with every extension of the base
 field.
 
 ## Implementation notes
 
-The equalizer comparison is Mathlib's `Module.Flat.eqLocus_lTensor_eq`, which says that flat
+The equalizer comparison is Mathlib's {name}`Module.Flat.eqLocus_lTensor_eq`, which says that flat
 scalar extension preserves linear equalizers. Bijectivity combines it with
-`Submodule.toBaseChange.toLinearEquiv`, which identifies the scalar extension of a submodule
+{name}`Submodule.toBaseChange.toLinearEquiv`, which identifies the scalar extension of a submodule
 with its image under flat base change.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., I.3.5.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., I.3.5.
 -/
 
 public section
@@ -195,7 +200,7 @@ theorem inducedBaseChangeHom_bijective :
   rw [he] at hb
   exact hb
 
-/-- **Flat base change of cotensor induction.** This is the linear equivalence
+/-- *Flat base change of cotensor induction.* This is the linear equivalence
 underlying the canonical comodule comparison. It applies in particular to every
 field extension, without any finiteness assumption on the comodule. -/
 noncomputable def inducedBaseChangeEquiv :

@@ -7,31 +7,35 @@ module
 
 public import TauCeti.Algebra.Coalgebra.Comodule.Cofree.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely generated cofree comodules
 
-This file lifts the cofree right comodule `M ⊗[R] C` to the finitely generated comodule
-category when the tensor-product carrier is finitely generated over `R`. It is the
-finite-category version of `ComoduleCat.cofree`.
+This file lifts the cofree right comodule $`M \otimes_{R} C` to the finitely generated comodule
+category when the tensor-product carrier is finitely generated over $`R`. It is the
+finite-category version of {name (full := TauCeti.ComoduleCat.cofree)}`ComoduleCat.cofree`.
 
-The cofree universal property identifies morphisms into `M ⊗[R] C` with linear maps to `M`,
-as an `R`-linear equivalence. Thus both the counit projection and the cofree lifting map
+The cofree universal property identifies morphisms into $`M \otimes_{R} C` with linear maps to $`M`,
+as an $`R`-linear equivalence. Thus both the counit projection and the cofree lifting map
 preserve addition and scalar multiplication.
 
 ## Main definitions
 
-* `TauCeti.FGComoduleCat.cofree`: the cofree comodule as a finitely generated object.
-* `TauCeti.FGComoduleCat.cofreeMap`: functoriality between finite cofree objects.
-* `TauCeti.FGComoduleCat.cofreeLift`: the finite-category form of the cofree lifting map.
-* `TauCeti.FGComoduleCat.cofreeEquiv`: the linear cofree universal property in `FGComoduleCat`.
-* `TauCeti.FGComoduleCat.incl_cofree`: forgetting the finite cofree comodule gives the
+* {forward}`TauCeti.FGComoduleCat.cofree`: the cofree comodule as a finitely generated object.
+* {forward}`TauCeti.FGComoduleCat.cofreeMap`: functoriality between finite cofree objects.
+* {forward}`TauCeti.FGComoduleCat.cofreeLift`: the finite-category form of the cofree lifting map.
+* {forward}`TauCeti.FGComoduleCat.cofreeEquiv`: the linear cofree universal property in
+  {forward_lean (ns := TauCeti.FGComoduleCat)}`FGComoduleCat`.
+* {forward}`TauCeti.FGComoduleCat.incl_cofree`: forgetting the finite cofree comodule gives the
   ambient cofree comodule.
 
 ## References
 
-The cofree-comodule construction follows Sweedler, *Hopf Algebras*, Chapter 2, as in
-`TauCeti.Algebra.Coalgebra.Comodule.Cofree.Basic`.
+The cofree-comodule construction follows Sweedler, _Hopf Algebras_, Chapter 2, as in
+{module}`TauCeti.Algebra.Coalgebra.Comodule.Cofree.Basic`.
 -/
 
 public section
@@ -56,10 +60,11 @@ variable {N : Type w} [AddCommMonoid N] [Module R N] [Module.Finite R (N ⊗[R] 
 -- carry their own comodule instance, so this does not clash with their coactions.
 attribute [local instance] Comodule.cofree
 
-/-- The cofree right `C`-comodule with finitely generated tensor-product carrier, bundled as an
-object of `FGComoduleCat`.
+/-- The cofree right {lean}`C`-comodule with finitely generated tensor-product carrier, bundled as
+an object of {name}`FGComoduleCat`.
 
-The underlying module is `M ⊗[R] C`, with coaction `id ⊗ Δ` followed by reassociation. -/
+The underlying module is $`M \otimes_{R} C`, with coaction $`id \otimes \Delta` followed by
+reassociation. -/
 noncomputable abbrev cofree (M : Type w) [AddCommMonoid M] [Module R M]
     [Module.Finite R (M ⊗[R] C)] : FGComoduleCat.{u, v, max w v} R C :=
   of (R := R) (C := C) (M ⊗[R] C)
@@ -70,12 +75,12 @@ cofree comodule. -/
 theorem cofree_obj : (cofree (R := R) (C := C) M).obj = ComoduleCat.cofree R C M :=
   rfl
 
-/-- The underlying type of the finitely generated cofree comodule is `M ⊗[R] C`. -/
+/-- The underlying type of the finitely generated cofree comodule is $`M \otimes_{R} C`. -/
 @[simp]
 theorem cofree_coe : (cofree (R := R) (C := C) M : Type (max w v)) = M ⊗[R] C :=
   rfl
 
-/-- The coaction on the finitely generated cofree comodule is `id ⊗ Δ` followed by
+/-- The coaction on the finitely generated cofree comodule is $`id \otimes \Delta` followed by
 reassociation. -/
 @[simp]
 theorem cofree_coact :
@@ -84,20 +89,20 @@ theorem cofree_coact :
   rfl
 
 /-- The coaction on the finitely generated cofree comodule sends a simple tensor
-`m ⊗ c` to `∑ (m ⊗ c₁) ⊗ c₂`. -/
+$`m \otimes c` to $`\sum (m \otimes c_1) \otimes c_2`. -/
 @[simp]
 theorem cofree_coact_tmul (m : M) (c : C) :
     Comodule.coact (R := R) (C := C) (M := cofree (R := R) (C := C) M) (m ⊗ₜ[R] c)
       = (TensorProduct.assoc R M C C).symm (m ⊗ₜ Coalgebra.comul c) :=
   Comodule.cofree_coact_tmul m c
 
-/-- The inclusion of finitely generated comodules sends `FGComoduleCat.cofree` to
-`ComoduleCat.cofree`. -/
+/-- The inclusion of finitely generated comodules sends {name}`FGComoduleCat.cofree` to
+{name}`ComoduleCat.cofree`. -/
 theorem incl_cofree : (incl (R := R) (C := C)).obj (cofree (R := R) (C := C) M) =
       ComoduleCat.cofree R C M :=
   rfl
 
-/-- The finite cofree comodule forgets to the tensor product module `M ⊗[R] C`. -/
+/-- The finite cofree comodule forgets to the tensor product module $`M \otimes_{R} C`. -/
 @[simp]
 theorem forget₂_semimoduleCat_cofree_obj :
     (forget₂ (FGComoduleCat.{u, v, max w v} R C) (SemimoduleCat.{max w v} R)).obj
@@ -107,18 +112,18 @@ theorem forget₂_semimoduleCat_cofree_obj :
 
 /-- Functoriality of finite cofree comodules in the coefficient module.
 
-An `R`-linear map `f : M → N` induces the comodule morphism `f ⊗ id`. -/
+An {lean}`R`-linear map $`f : M \to N` induces the comodule morphism $`f \otimes id`. -/
 noncomputable abbrev cofreeMap (f : M →ₗ[R] N) :
     cofree (R := R) (C := C) M ⟶ cofree (R := R) (C := C) N :=
   ofHom (R := R) (C := C) (Comodule.Hom.cofreeMap (C := C) f)
 
-/-- `cofreeMap f` acts as `f ⊗ id`. -/
+/-- {forward_lean}`cofreeMap f` acts as $`f \otimes id`. -/
 @[simp]
 theorem cofreeMap_apply (f : M →ₗ[R] N) (x : M ⊗[R] C) :
     cofreeMap (R := R) (C := C) f x = f.rTensor C x :=
   rfl
 
-/-- On simple tensors, `cofreeMap f` applies `f` to the coefficient factor. -/
+/-- On simple tensors, {forward_lean}`cofreeMap f` applies {lean}`f` to the coefficient factor. -/
 @[simp]
 theorem cofreeMap_tmul (f : M →ₗ[R] N) (m : M) (c : C) :
     cofreeMap (R := R) (C := C) f (m ⊗ₜ[R] c) = f m ⊗ₜ[R] c :=
@@ -144,27 +149,27 @@ theorem cofreeMap_comp {P : Type w} [AddCommMonoid P] [Module R P]
 
 variable {P : FGComoduleCat.{u, v, max w v} R C}
 
-/-- The finite-category cofree lift of an `R`-linear map from a finite comodule to the
+/-- The finite-category cofree lift of an {lean}`R`-linear map from a finite comodule to the
 coefficient module. -/
 noncomputable abbrev cofreeLift (P : FGComoduleCat.{u, v, max w v} R C) (g : P →ₗ[R] M) :
     P ⟶ cofree (R := R) (C := C) M :=
   ObjectProperty.homMk
     (ComoduleCat.ofHom (R := R) (C := C) (Comodule.Hom.cofreeLift (C := C) g))
 
-/-- `cofreeLift g` acts as `(g ⊗ id) ∘ ρ_P`. -/
+/-- {forward_lean}`cofreeLift g` acts as $`(g \otimes id) \circ \rho_P`. -/
 @[simp]
 theorem cofreeLift_apply (g : P →ₗ[R] M) (p : P) :
     cofreeLift (R := R) (C := C) P g p =
       g.rTensor C (Comodule.coact (R := R) (C := C) (M := P) p) :=
   rfl
 
-/-- The finite-category cofree universal property, as an `R`-linear equivalence. -/
+/-- The finite-category cofree universal property, as an {lean}`R`-linear equivalence. -/
 noncomputable def cofreeEquiv (P : FGComoduleCat.{u, v, max w v} R C) :
     (P ⟶ cofree (R := R) (C := C) M) ≃ₗ[R] (P →ₗ[R] M) :=
   (homLinearEquiv P (cofree (R := R) (C := C) M)).trans Comodule.Hom.cofreeEquiv
 
 /-- The forward direction of the finite cofree adjunction sends a comodule morphism to the
-`R`-linear map obtained by applying the counit to the `C` factor. -/
+{lean}`R`-linear map obtained by applying the counit to the {lean}`C` factor. -/
 @[simp]
 theorem cofreeEquiv_apply (φ : P ⟶ cofree (R := R) (C := C) M) :
     cofreeEquiv (R := R) (C := C) (M := M) P φ =
@@ -172,7 +177,7 @@ theorem cofreeEquiv_apply (φ : P ⟶ cofree (R := R) (C := C) M) :
   simp only [cofreeEquiv, LinearEquiv.trans_apply]
   rw [homLinearEquiv_apply (M := P) (N := cofree (R := R) (C := C) M) φ]
 
-/-- The inverse direction of the finite cofree adjunction is `cofreeLift`. -/
+/-- The inverse direction of the finite cofree adjunction is {name}`cofreeLift`. -/
 @[simp]
 theorem cofreeEquiv_symm_apply (g : P →ₗ[R] M) : (cofreeEquiv (R := R) (C := C) (M := M) P).symm g =
       cofreeLift (R := R) (C := C) P g := by

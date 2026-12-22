@@ -11,6 +11,8 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Basic
 import TauCeti.Algebra.Coalgebra.Subcomodule.Quotient
 import TauCeti.Algebra.Coalgebra.Comodule.Preadditive
 
+set_option doc.verso true
+
 /-!
 # Linear reductivity from exactness of invariants
 
@@ -24,14 +26,15 @@ this gives an invariant complement. This characterization allows linear reductiv
 an extension of affine groups to be established by taking kernel and quotient invariants
 successively.
 
-No finite-type, smoothness, connectedness or characteristic hypothesis is required.
-The forward implication reuses the invariant-lifting theorem in
-`Comodule.LinearlyReductive.Fixed`; the converse uses `Comodule.fixedLinearHomEquiv`.
+No finite-type, smoothness, connectedness or characteristic hypothesis is required. The forward
+implication reuses the invariant-lifting theorem in
+{module}`TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive.Fixed`; the converse uses
+{name (full := TauCeti.Comodule.fixedLinearHomEquiv)}`Comodule.fixedLinearHomEquiv`.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §3.2.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §3.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
 -/
 
 public section

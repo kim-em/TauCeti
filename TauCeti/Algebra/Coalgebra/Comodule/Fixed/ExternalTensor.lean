@@ -13,34 +13,39 @@ public import Mathlib.RingTheory.Flat.Basic
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import TauCeti.LinearAlgebra.TensorProduct.Intersection
 import TauCeti.RingTheory.Flat.Extensions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariants of an external tensor product
 
-Let `G` and `H` be affine monoid schemes over a commutative ring `k`, and let `M` and `N` be flat
-representations of `G` and of `H`. The product `G × H` acts on `M ⊗ N`. This file proves that the
-invariants are the tensor product of the invariants: `(M ⊗ N)^(G × H) = M^G ⊗ N^H`, if the quotient
-`M ⧸ M^G` is flat. Over a field this hypothesis always holds. Over a Dedekind domain it holds if `G`
-is flat, because `M ⧸ M^G` is then a submodule of the flat module `M ⊗ k[G]`.
+Let $`G` and $`H` be affine monoid schemes over a commutative ring $`k`, and let $`M` and $`N` be
+flat representations of $`G` and of $`H`. The product $`G \times H` acts on $`M \otimes N`. This
+file proves that the invariants are the tensor product of the invariants:
+$`(M \otimes N)^{G \times H} = M^G \otimes N^H`, if the quotient $`M / M^G` is flat. Over a field
+this hypothesis always holds. Over a Dedekind domain it holds if $`G` is flat, because $`M / M^G` is
+then a submodule of the flat module $`M \otimes k[G]`.
 
-In the language of comodules, `G` and `H` are given by bialgebras `B` and `C`, and `G × H` by the
-tensor product `B ⊗ C`. No finiteness, commutativity or reductivity is necessary.
+In the language of comodules, $`G` and $`H` are given by bialgebras $`B` and $`C`, and $`G \times H`
+by the tensor product $`B \otimes C`. No finiteness, commutativity or reductivity is necessary.
 
-As a geometric consequence, let `M` and `N` be commutative comodule algebras, and let `X = Spec M`
-and `Y = Spec N`. Then the affine quotient of `X × Y` by `G × H` is the product of the affine
-quotients of `X` by `G` and of `Y` by `H`.
+As a geometric consequence, let $`M` and $`N` be commutative comodule algebras, and let
+$`X = \operatorname{Spec} M` and $`Y = \operatorname{Spec} N`. Then the affine quotient of
+$`X \times Y` by $`G \times H` is the product of the affine quotients of $`X` by $`G` and of $`Y` by
+$`H`.
 
 ## Main results
 
-* `TauCeti.Comodule.toSubmodule_fixedSubcomodule_externalTensor`: the invariants of an external
-  tensor product.
-* `TauCeti.Comodule.fixedExternalTensorEquiv`: the same statement as a linear equivalence.
-* `TauCeti.Comodule.finrank_fixedSubcomodule_externalTensor`: over a field, `Module.finrank` of the
-  invariants is multiplicative.
+* {forward}`TauCeti.Comodule.toSubmodule_fixedSubcomodule_externalTensor`: the invariants of an
+  external tensor product.
+* {forward}`TauCeti.Comodule.fixedExternalTensorEquiv`: the same statement as a linear equivalence.
+* {forward}`TauCeti.Comodule.finrank_fixedSubcomodule_externalTensor`: over a field,
+  {name}`Module.finrank` of the invariants is multiplicative.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.10 and I.3.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.10 and I.3.
 -/
 
 public section
@@ -91,9 +96,10 @@ attribute [local instance] externalTensor
 variable [Module.Flat k M] [Module.Flat k N]
   [Module.Flat k (M ⧸ (fixedSubcomodule k B M).toSubmodule)]
 
-/-- **Invariants of an external tensor product.** Let `M`, `N` and the quotient of `M` by its
-invariants be flat. A vector of `M ⊗ N` is invariant under a product of two affine monoids if and
-only if it lies in the image of the tensor product of the two modules of invariants. -/
+/-- *Invariants of an external tensor product.* Let {lean}`M`, {lean}`N` and the quotient of
+{lean}`M` by its invariants be flat. A vector of $`M \otimes N` is invariant under a product of two
+affine monoids if and only if it lies in the image of the tensor product of the two modules of
+invariants. -/
 theorem toSubmodule_fixedSubcomodule_externalTensor :
     (fixedSubcomodule k (B ⊗[k] C) (M ⊗[k] N)).toSubmodule =
       LinearMap.range (TensorProduct.mapIncl (fixedSubcomodule k B M).toSubmodule
@@ -111,7 +117,7 @@ theorem toSubmodule_fixedSubcomodule_externalTensor :
     simp_all [Algebra.TensorProduct.one_def]
 
 /-- The tensor product of the two modules of invariants is the module of invariants of the external
-tensor product, if `M`, `N` and the quotient of `M` by its invariants are flat. -/
+tensor product, if {lean}`M`, {lean}`N` and the quotient of {lean}`M` by its invariants are flat. -/
 noncomputable def fixedExternalTensorEquiv :
     (fixedSubcomodule k B M).toSubmodule ⊗[k] (fixedSubcomodule k C N).toSubmodule ≃ₗ[k]
       (fixedSubcomodule k (B ⊗[k] C) (M ⊗[k] N)).toSubmodule :=
@@ -137,7 +143,7 @@ variable [AddCommGroup N] [Module k N] [Comodule k C N]
 
 attribute [local instance] externalTensor
 
-/-- Over a field, `Module.finrank` of the invariants is multiplicative for external tensor
+/-- Over a field, {name}`Module.finrank` of the invariants is multiplicative for external tensor
 products. -/
 theorem finrank_fixedSubcomodule_externalTensor :
     Module.finrank k (fixedSubcomodule k (B ⊗[k] C) (M ⊗[k] N)).toSubmodule =

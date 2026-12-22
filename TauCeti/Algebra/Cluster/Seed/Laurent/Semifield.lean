@@ -107,9 +107,9 @@ variable {P K C E : Type*} [CoefficientSemifield P] [Fintype K] [DecidableEq K]
   [CommRing C] [Semiring E] [Algebra C E] (φ : P →* Cˣ)
 
 /-- For a realized normalized binomial seed without frozen variables (no generating or
-admissibility hypothesis), applying the specialization ring map {lean}`MonoidAlgebra ℤ P →+* C` to the formal
-normalized Laurent representative recovers every coordinate reached along a mutation word in the
-ambient semiring {lean}`E`. -/
+admissibility hypothesis), applying the specialization ring map
+{lean}`MonoidAlgebra ℤ P →+* C` to the formal normalized Laurent representative recovers every
+coordinate reached along a mutation word in the ambient semiring {lean}`E`. -/
 theorem IsMutationWord.laurentChart_mapRingHom_normalizedLaurent
     {B : ExchangeMatrix (Function.Embedding.refl K)} {y : K → P}
     {s t : Seed (CoefficientSystem.ofCoefficientSemifield φ) (Function.Embedding.refl K) 1 E}

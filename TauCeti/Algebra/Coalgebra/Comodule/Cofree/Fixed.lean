@@ -8,30 +8,37 @@ module
 public import Mathlib.RingTheory.Bialgebra.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Cofree.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Fixed.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coinvariants of cofree comodules over a bialgebra
 
-For a bialgebra `H` over a commutative semiring `R` and an `R`-module `N`, the fixed subcomodule
-`TauCeti.Comodule.fixedSubcomodule R H (N ⊗[R] H)` of the cofree right `H`-comodule
-`TauCeti.Comodule.cofree R H N` consists of those tensors recovered from their counit contraction by
-tensoring with `1 : H`. Sending `n : N` to `n ⊗ 1` therefore gives a canonical `R`-linear
-equivalence `N ≃ₗ[R] Comodule.fixedSubcomodule R H (N ⊗[R] H)`.
+For a bialgebra $`H` over a commutative semiring $`R` and an $`R`-module $`N`, the fixed subcomodule
+of the cofree right $`H`-comodule {name}`TauCeti.Comodule.cofree` of $`R`, $`H` and $`N`, that is,
+{name}`TauCeti.Comodule.fixedSubcomodule` applied to $`R`, $`H` and $`N \otimes_{R} H`, consists
+of those tensors recovered from their counit contraction by tensoring with $`1 : H`. Sending
+$`n : N` to $`n \otimes 1` therefore gives a canonical $`R`-linear equivalence from $`N` to
+{name (full := TauCeti.Comodule.fixedSubcomodule)}`Comodule.fixedSubcomodule` of $`R`, $`H` and
+$`N \otimes_{R} H`.
 
 ## Main declarations
 
-* `TauCeti.Comodule.mem_fixedSubcomodule_cofree_iff`: characterization of coinvariant tensors in
-  `N ⊗[R] H` via `Coalgebra.counit`.
-* `TauCeti.Comodule.cofreeFixedEquiv`: the canonical `R`-linear isomorphism
-  `N ≃ₗ[R] Comodule.fixedSubcomodule R H (N ⊗[R] H)` sending `n` to `n ⊗ 1`, with inverse given by
-  contracting the `H` factor against `Coalgebra.counit`.
-* `TauCeti.ComoduleCat.fixedFunctorObjCofreeIso`: the bundled module isomorphism identifying
-  the invariants of a cofree comodule with its coefficient module over a commutative ring.
+* {forward}`TauCeti.Comodule.mem_fixedSubcomodule_cofree_iff`: characterization of coinvariant
+  tensors in $`N \otimes_{R} H` via {name}`Coalgebra.counit`.
+* {forward}`TauCeti.Comodule.cofreeFixedEquiv`: the canonical $`R`-linear isomorphism from $`N` to
+  {name (full := TauCeti.Comodule.fixedSubcomodule)}`Comodule.fixedSubcomodule` of $`R`, $`H` and
+  $`N \otimes_{R} H` sending $`n` to $`n \otimes 1`, with inverse given by contracting the $`H`
+  factor against {name}`Coalgebra.counit`.
+* {forward}`TauCeti.ComoduleCat.fixedFunctorObjCofreeIso`: the bundled module isomorphism
+  identifying the invariants of a cofree comodule with its coefficient module over a commutative
+  ring.
 
 ## References
 
-* M. E. Sweedler, *Hopf Algebras*, W. A. Benjamin, 1969, Chapter 2 and Theorem 4.1.1.
-* S. Montgomery, *Hopf Algebras and Their Actions on Rings*, CBMS Regional Conference Series in
+* M. E. Sweedler, _Hopf Algebras_, W. A. Benjamin, 1969, Chapter 2 and Theorem 4.1.1.
+* S. Montgomery, _Hopf Algebras and Their Actions on Rings_, CBMS Regional Conference Series in
   Mathematics 82, 1993, Section 1.9.
 -/
 
@@ -50,8 +57,8 @@ variable [CommSemiring R] [Semiring H] [Bialgebra R H] [AddCommMonoid N] [Module
 attribute [local instance] cofree
 
 variable {R H N} in
-/-- Membership in the fixed subcomodule of the cofree comodule `N ⊗[R] H`: a tensor is coinvariant
-if and only if it is obtained from its counit contraction by tensoring with `1`. -/
+/-- Membership in the fixed subcomodule of the cofree comodule $`N \otimes_{R} H`: a tensor is
+coinvariant if and only if it is obtained from its counit contraction by tensoring with $`1`. -/
 theorem mem_fixedSubcomodule_cofree_iff (z : N ⊗[R] H) :
     z ∈ fixedSubcomodule R H (N ⊗[R] H) ↔
       (TensorProduct.rid R N (LinearMap.lTensor N (Coalgebra.counit (R := R)) z)) ⊗ₜ[R] (1 : H) =
@@ -71,8 +78,8 @@ theorem mem_fixedSubcomodule_cofree_iff (z : N ⊗[R] H) :
     rw [← hz, cofree_coact_tmul, Bialgebra.comul_one, Algebra.TensorProduct.one_def,
       TensorProduct.assoc_symm_tmul]
 
-/-- The fixed subcomodule of the cofree right `H`-comodule `N ⊗[R] H` is canonically `N`, via
-`n ↦ n ⊗ 1`. -/
+/-- The fixed subcomodule of the cofree right {lean}`H`-comodule $`N \otimes_{R} H` is canonically
+{lean}`N`, via $`n \mapsto n \otimes 1`. -/
 def cofreeFixedEquiv : N ≃ₗ[R] fixedSubcomodule R H (N ⊗[R] H) where
   toFun n := ⟨n ⊗ₜ[R] (1 : H), (mem_fixedSubcomodule_cofree_iff _).mpr (by simp)⟩
   map_add' n₁ n₂ := Subtype.ext (TensorProduct.add_tmul n₁ n₂ 1)
@@ -84,12 +91,12 @@ def cofreeFixedEquiv : N ≃ₗ[R] fixedSubcomodule R H (N ⊗[R] H) where
 
 variable {R H N}
 
-/-- `cofreeFixedEquiv` embeds `n : N` as `n ⊗ 1`. -/
+/-- {name}`cofreeFixedEquiv` embeds $`n : N` as $`n \otimes 1`. -/
 @[simp]
 theorem cofreeFixedEquiv_apply (n : N) :
     (cofreeFixedEquiv R H N n : N ⊗[R] H) = n ⊗ₜ[R] (1 : H) := (rfl)
 
-/-- The inverse of `cofreeFixedEquiv` applies the counit to the `H` factor. -/
+/-- The inverse of {name}`cofreeFixedEquiv` applies the counit to the {lean}`H` factor. -/
 @[simp]
 theorem cofreeFixedEquiv_symm_apply (z : fixedSubcomodule R H (N ⊗[R] H)) :
     (cofreeFixedEquiv R H N).symm z =
@@ -104,14 +111,14 @@ universe u v w
 
 variable (R : Type u) [CommRing R] (H : Type v) [Semiring H] [Bialgebra R H]
 
-/-- The invariants of the cofree comodule `N ⊗ H` are `N`, embedded as `n ↦ n ⊗ 1`
-(`TauCeti.Comodule.cofreeFixedEquiv`). -/
+/-- The invariants of the cofree comodule $`N \otimes H` are {lean}`N`, embedded as
+$`n \mapsto n \otimes 1` ({name}`TauCeti.Comodule.cofreeFixedEquiv`). -/
 noncomputable def fixedFunctorObjCofreeIso (N : Type (max v w)) [AddCommGroup N] [Module R N] :
     ModuleCat.of R N ≅ (fixedFunctor R H).obj (cofree R H N) :=
   LinearEquiv.toModuleIso
     (Comodule.cofreeFixedEquiv R H N : N ≃ₗ[R] (fixedFunctor R H).obj (cofree R H N))
 
-/-- The identification of the invariants of a cofree comodule sends `n` to `n ⊗ 1`. -/
+/-- The identification of the invariants of a cofree comodule sends {lean}`n` to $`n \otimes 1`. -/
 @[simp]
 theorem coe_fixedFunctorObjCofreeIso_hom_apply (N : Type (max v w)) [AddCommGroup N]
     [Module R N] (n : N) :

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Coalgebra.Comodule.ExteriorAlgebra.Power
 
+set_option doc.verso true
+
 /-!
 # Exterior comodules and restriction of representations
 
@@ -20,8 +22,8 @@ of the ambient exterior representation. No flatness or finite-generation assumpt
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §3.2.
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 4.27 and Lemma 4.28.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §3.2.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 4.27 and Lemma 4.28.
 -/
 
 public section

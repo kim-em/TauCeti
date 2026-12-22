@@ -19,9 +19,9 @@ set_option doc.verso true
 Let $`\iota \colon A \to B` (an $`R`-algebra map) be an injective algebra homomorphism from an
 algebra $`A` graded by $`\mathcal{A}`. Suppose that the initial coordinates of a seed $`s` lift to
 homogeneous elements of the degrees assigned by a cluster grading $`g`. If all cluster variables lie
-in the range {name}`AlgHom.range` of $`\iota`, the coordinates along each admitted mutation word lift to homogeneous elements of the
-transported degrees. A selected frozen inverse in the range {name}`AlgHom.range` of $`\iota` lifts
-in the negative of its coordinate's degree.
+in the range {name}`AlgHom.range` of $`\iota`, the coordinates along each admitted mutation word
+lift to homogeneous elements of the transported degrees. A selected frozen inverse in the range
+{name}`AlgHom.range` of $`\iota` lifts in the negative of its coordinate's degree.
 
 If all selected frozen inverses are in the range {name}`AlgHom.range` of $`\iota` and the Laurent
 property holds (in particular over any division ring), the realization
@@ -108,9 +108,9 @@ theorem IsMutation.exists_mem_grade_coordinate [DecidableEq K] {s t : Seed c row
 
 /-- Along any admitted mutation word, if every initial coordinate of {lean}`s` lifts to a
 homogeneous element of {lean}`𝒜` and all cluster variables lie in {lean}`ι.range`, then every
-coordinate of {lean}`t` lifts to a homogeneous element of {lean}`𝒜` whose degree is the image of
-its index's unit vector {name}`Finsupp.single` under {lean}`s.state.exchange.degreeMutationWord g w`.
--/
+coordinate of {lean}`t` lifts to a homogeneous element of {lean}`𝒜` whose degree is the image
+of its index's unit vector {name}`Finsupp.single` under
+{lean}`s.state.exchange.degreeMutationWord g w`. -/
 theorem IsMutationWord.exists_mem_grade_coordinate [DecidableEq K] {s t : Seed c row u B}
     {w : List K} (h : s.IsMutationWord w t) {𝒜 : H → Submodule R A} [GradedAlgebra 𝒜]
     (ι : A →ₐ[R] B) (hι : Function.Injective ι) {g : (I →₀ ℤ) →ₗ[ℤ] H} (hg : s.IsGrading g)
@@ -174,8 +174,8 @@ private theorem realizeClusterAlgebra_clusterGen_mem_grade {s : Seed c row u B}
         (𝒜 := 𝒜) ι hι (hcoord j.val.val) (hinv j.val j.property)
 
 /-- When every cluster variable lies in the upper cluster algebra and every initial coordinate lifts
-to a homogeneous element of {lean}`𝒜`, {lean}`s.realizeClusterAlgebra` upgrades to a {name}`GradedAlgHom`.
--/
+to a homogeneous element of {lean}`𝒜`, {lean}`s.realizeClusterAlgebra S ι hι hvar` upgrades to a
+{name}`GradedAlgHom`. -/
 noncomputable def realizeClusterAlgebraGradedOfSubset {s : Seed c row u B}
     (S : Set {i : I // i ∉ Set.range row}) {𝒜 : H → Submodule R A} [GradedAlgebra 𝒜]
     (ι : A →ₐ[R] B) (hι : Function.Injective ι) {g : (I →₀ ℤ) →ₗ[ℤ] H} (hg : s.IsGrading g)
@@ -279,7 +279,7 @@ theorem realizeClusterAlgebra_mem_grade {s : Seed c row u D}
     s.clusterVariables_subset_upperClusterAlgebra_univ hvar hcoord hinv hx
 
 /-- Over a division ring, if every initial coordinate lifts to a homogeneous element of {lean}`𝒜`,
-{lean}`s.realizeClusterAlgebra` upgrades to a {name}`GradedAlgHom`. -/
+{lean}`s.realizeClusterAlgebra S ι hι hvar` upgrades to a {name}`GradedAlgHom`. -/
 noncomputable def realizeClusterAlgebraGraded {s : Seed c row u D}
     (S : Set {i : I // i ∉ Set.range row}) {𝒜 : H → Submodule R A} [GradedAlgebra 𝒜]
     (ι : A →ₐ[R] D) (hι : Function.Injective ι) {g : (I →₀ ℤ) →ₗ[ℤ] H} (hg : s.IsGrading g)

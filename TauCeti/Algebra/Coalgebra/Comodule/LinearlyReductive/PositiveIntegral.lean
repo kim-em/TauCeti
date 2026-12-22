@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Coalgebra.Comodule.Unitarization
 public import TauCeti.Algebra.Coalgebra.Comodule.Unitary.Subcomodule
 
+set_option doc.verso true
+
 /-!
 # Complete reducibility from a positive invariant integral
 
@@ -16,17 +18,19 @@ reductive. Its finite-dimensional comodules admit a basis with unitary coefficie
 algebraic Haar averaging; orthogonal complements then split every subcomodule. No topology on
 the Hopf algebra or preassigned inner product on the comodule is required.
 
-The conclusion is the native `TauCeti.Coalgebra.IsLinearlyReductive` interface. In particular,
-`TauCeti.Coalgebra.IsLinearlyReductive.isCompletelyReducible` applies it to arbitrary comodules,
-in every carrier universe, not only finite-dimensional ones. The coefficient-spanning theorem
-`TauCeti.Coalgebra.IsLinearlyReductive.iSup_matrixCoefficientSubmodule_eq_top` then says that the
-Hopf algebra is spanned by coefficients of its finite-dimensional simple comodules. Each such
-comodule is unitarizable by the same averaging theorem. This is the spanning direction of
-algebraic Peter–Weyl theory; independence of the simple coefficient spaces is a separate result.
+The conclusion is the native {name}`TauCeti.Coalgebra.IsLinearlyReductive` interface. In particular,
+{name}`TauCeti.Coalgebra.IsLinearlyReductive.isCompletelyReducible` applies it to arbitrary
+comodules, in every carrier universe, not only finite-dimensional ones. The coefficient-spanning
+theorem
+{name (scope := "TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive.Cosemisimple")}`TauCeti.Coalgebra.IsLinearlyReductive.iSup_matrixCoefficientSubmodule_eq_top`
+then says that the Hopf algebra is spanned by coefficients of its finite-dimensional simple
+comodules. Each such comodule is unitarizable by the same averaging theorem. This is the spanning
+direction of algebraic Peter–Weyl theory; independence of the simple coefficient spaces is a
+separate result.
 
 ## References
 
-* T. Timmermann, *An Invitation to Quantum Groups and Duality*, EMS, 2008, Section 3.2,
+* T. Timmermann, _An Invitation to Quantum Groups and Duality_, EMS, 2008, Section 3.2,
   for complete reducibility of unitary comodules and compact-type Hopf star algebras.
 -/
 

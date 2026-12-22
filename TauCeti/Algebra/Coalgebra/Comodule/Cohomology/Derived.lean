@@ -10,31 +10,34 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Cohomology.LongExactSequence
 public import TauCeti.Algebra.Coalgebra.Comodule.EnoughInjectives
 public import TauCeti.Algebra.Coalgebra.Comodule.Hochschild.FixedResolution
 public import TauCeti.CategoryTheory.Abelian.AcyclicResolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hochschild cohomology computes the derived functors of invariants
 
-Let `H` be a bialgebra over a commutative ring `R`, flat as an `R`-module. The invariants
-`M ↦ Mᴴ = {m | ρ m = m ⊗ 1}` form a left exact functor from right `H`-comodules to `R`-modules
-(`TauCeti.ComoduleCat.fixedFunctor`). Comodules over a flat coalgebra form an abelian category
-with enough injectives, so this functor has right derived functors `Rⁿ(-)ᴴ`. For the coordinate
-algebra `H = O(G)` of a flat affine group scheme these are the rational cohomology groups
-`Hⁿ(G, M)`. This file identifies them with the cohomology of the Hochschild complex
-`M → M ⊗ H → M ⊗ H ⊗ H → ⋯`:
+Let $`H` be a bialgebra over a commutative ring $`R`, flat as an $`R`-module. The invariants
+$`M \mapsto M^H = \{m \mid \rho(m) = m \otimes 1\}` form a left exact functor from right
+$`H`-comodules to $`R`-modules ({name}`TauCeti.ComoduleCat.fixedFunctor`). Comodules over a flat
+coalgebra form an abelian category with enough injectives, so this functor has right derived
+functors $`R^n(-)^H`. For the coordinate algebra $`H = O(G)` of a flat affine group scheme these are
+the rational cohomology groups $`H^n(G, M)`. This file identifies them with the cohomology of the
+Hochschild complex $`M \to M \otimes H \to M \otimes H \otimes H \to \cdots`:
 
-`Rⁿ(-)ᴴ (M) ≅ Hⁿ(H, M)` (`TauCeti.Comodule.Cohomology.rightDerivedFixedFunctorIso`).
+$`R^n(-)^H(M) \cong H^n(H, M)` ({forward}`TauCeti.Comodule.Cohomology.rightDerivedFixedFunctorIso`).
 
-The proof follows Jantzen. The comodules with vanishing positive-degree Hochschild cohomology form
-a class adapted to the invariants functor in the sense of
-`TauCeti/CategoryTheory/Abelian/AcyclicResolution.lean`: it contains the cofree comodules, hence
+The proof follows Jantzen. The comodules with vanishing positive-degree Hochschild cohomology form a
+class adapted to the invariants functor in the sense of
+{module}`TauCeti.CategoryTheory.Abelian.AcyclicResolution`: it contains the cofree comodules, hence
 the injective comodules, which are direct summands of cofree ones; the long exact sequence keeps it
 closed under cokernels of monomorphisms; and it makes the invariants exact, the connecting map to
-`H¹` being zero. The cobar resolution `M → M ⊗ H → M ⊗ H ⊗ H → ⋯` is a resolution of `M` by cofree
-comodules, and its invariants are the Hochschild complex of `M`
-(`TauCeti.Comodule.Cohomology.hochschildComplexIsoFixedCobarResolution` in
-`TauCeti.Algebra.Coalgebra.Comodule.Hochschild.FixedResolution`). Injective acyclicity is
-`TauCeti.Comodule.Cohomology.isZero_cohomology_succ_of_injective` in
-`TauCeti.Algebra.Coalgebra.Comodule.Cohomology.Acyclic`.
+$`H^1` being zero. The cobar resolution $`M \to M \otimes H \to M \otimes H \otimes H \to \cdots` is
+a resolution of $`M` by cofree comodules, and its invariants are the Hochschild complex of $`M`
+({name}`TauCeti.Comodule.Cohomology.hochschildComplexIsoFixedCobarResolution` in
+{module}`TauCeti.Algebra.Coalgebra.Comodule.Hochschild.FixedResolution`). Injective acyclicity is
+{name}`TauCeti.Comodule.Cohomology.isZero_cohomology_succ_of_injective` in
+{module}`TauCeti.Algebra.Coalgebra.Comodule.Cohomology.Acyclic`.
 
 No flatness or finiteness is imposed on the coefficient comodule. Its carrier universe
 contains those of both the base ring and
@@ -42,15 +45,17 @@ coalgebra, as required by the enough-injectives instance.
 
 ## Main definitions and results
 
-* `TauCeti.Comodule.Cohomology.rightDerivedFixedFunctorIso`: `Rⁿ(-)ᴴ (M) ≅ Hⁿ(H, M)`.
-* `TauCeti.Comodule.Cohomology.rightDerivedFixedFunctorIso_hom_comp_homologyMap`:
+* {forward}`TauCeti.Comodule.Cohomology.rightDerivedFixedFunctorIso`:
+  $`R^n(-)^H(M) \cong H^n(H, M)`.
+* {forward}`TauCeti.Comodule.Cohomology.rightDerivedFixedFunctorIso_hom_comp_homologyMap`:
   characterization through an augmentation-preserving map to an injective resolution.
-* `toRightDerivedZero_comp_rightDerivedFixedFunctorIso_hom_comp_cohomologyZeroIso_hom` (in
-  `TauCeti.Comodule.Cohomology`): agreement with the invariants identification in degree zero.
+* {forward (full := TauCeti.Comodule.Cohomology.toRightDerivedZero_comp_rightDerivedFixedFunctorIso_hom_comp_cohomologyZeroIso_hom)}`toRightDerivedZero_comp_rightDerivedFixedFunctorIso_hom_comp_cohomologyZeroIso_hom`
+  (in the namespace TauCeti.Comodule.Cohomology): agreement with the invariants identification in
+  degree zero.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., Part I, §§3.9, 4.2, 4.14–4.16.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., Part I, §§3.9, 4.2, 4.14–4.16.
 -/
 
 public section
@@ -80,8 +85,9 @@ private abbrev hochschildAcyclic : ObjectProperty (ComoduleCat.{u, v, max v w} R
 private instance : (hochschildAcyclic R H).IsClosedUnderIsomorphisms where
   of_iso e hX n := (hX n).of_iso ((cohomologyFunctor R H (n + 1)).mapIso e).symm
 
-/-- In a short exact sequence `0 ⟶ M₁ ⟶ M₂ ⟶ M₃ ⟶ 0` of comodules, if `M₁` and `M₂` have no
-positive-degree Hochschild cohomology, neither has `M₃`. -/
+/-- In a short exact sequence
+$`0 \longrightarrow M_1 \longrightarrow M_2 \longrightarrow M_3 \longrightarrow 0` of comodules, if
+$`M_1` and $`M_2` have no positive-degree Hochschild cohomology, neither has $`M_3`. -/
 private theorem hochschildAcyclic_X₃ (S : ShortComplex (ComoduleCat.{u, v, max v w} R H))
     (hS : S.ShortExact) (h₁ : hochschildAcyclic R H S.X₁) (h₂ : hochschildAcyclic R H S.X₂) :
     hochschildAcyclic R H S.X₃ := fun n ↦
@@ -107,11 +113,11 @@ private theorem hochschildAcyclic_cobarResolution_X (k : ℕ) :
   exact isZero_cohomology_succ_cofree.{u, v, max u v w} R H
     (hochschildCochains.{u, v, max u v w} R H M k)
 
-/-- **Hochschild cohomology computes the derived functors of invariants.** For a comodule `M`
-over a flat bialgebra `H`, the `n`-th right derived functor of the invariants `M ↦ Mᴴ` is the
-Hochschild cohomology `Hⁿ(H, M)`. For the coordinate algebra of a flat affine group scheme `G`
-this identifies the rational cohomology `Hⁿ(G, M)` with the cohomology of the complex of regular
-cochains. The isomorphism is induced by the cobar resolution of `M`. -/
+/-- *Hochschild cohomology computes the derived functors of invariants.* For a comodule {lean}`M`
+over a flat bialgebra {lean}`H`, the {lean}`n`-th right derived functor of the invariants
+$`M \mapsto M^H` is the Hochschild cohomology $`H^n(H, M)`. For the coordinate algebra of a flat
+affine group scheme $`G` this identifies the rational cohomology $`H^n(G, M)` with the cohomology of
+the complex of regular cochains. The isomorphism is induced by the cobar resolution of {lean}`M`. -/
 noncomputable def rightDerivedFixedFunctorIso (n : ℕ) :
     ((ComoduleCat.fixedFunctor.{u, v, max u v w} R H).rightDerived n).obj (ComoduleCat.of R H M) ≅
       cohomology.{u, v, max u v w} R H M n :=

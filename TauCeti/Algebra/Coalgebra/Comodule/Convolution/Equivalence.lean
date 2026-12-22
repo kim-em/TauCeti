@@ -12,29 +12,32 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Convolution.Module
 public import TauCeti.Algebra.Coalgebra.Comodule.Preadditive
 import TauCeti.LinearAlgebra.TensorProduct.Basis
 
+set_option doc.verso true
+
 /-!
 # Comodules over a finite coalgebra as modules over its convolution dual
 
-For a finite projective coalgebra `C` over a commutative ring `R`, right `C`-comodules
-are equivalent to left modules over `WithConv (Module.Dual R C)`. The forward functor
-contracts the coaction against a functional. Its inverse reconstructs the coaction,
-which in a finite basis `b` is `m ↦ ∑ i, b.coord i • m ⊗ b i`, with the coordinate
-functionals understood in the convolution dual. Neither the comodule nor the dual module
-needs to be finite.
+For a finite projective coalgebra $`C` over a commutative ring $`R`, right $`C`-comodules are
+equivalent to left modules over {name}`WithConv` applied to {name}`Module.Dual` $`R` $`C`. The
+forward functor contracts the coaction against a functional. Its inverse reconstructs the coaction,
+which in a finite basis $`b` is $`m \mapsto \sum_i \operatorname{coord}_b(i) \cdot m \otimes b(i)`,
+with the coordinate functionals understood in the convolution dual. Neither the comodule nor the
+dual module needs to be finite.
 
-The equivalence preserves the underlying `R`-module up to the identity on elements.
+The equivalence preserves the underlying $`R`-module up to the identity on elements.
 In particular it applies to the homogeneous matrix-coordinate coalgebras, whose
 convolution duals are the Schur algebras.
 
-The reconstruction and comparison of morphisms reuse `Comodule.ofConvolutionAction`
-and `Comodule.Hom.toConvolutionLinearMap`. The categorical packaging follows the
-existing dual-algebra comparison in
-`TauCeti.Algebra.Coalgebra.Comodule.Convolution.DualCoalgebra`.
+The reconstruction and comparison of morphisms reuse
+{name (full := TauCeti.Comodule.ofConvolutionAction)}`Comodule.ofConvolutionAction` and
+{name (full := TauCeti.Comodule.Hom.toConvolutionLinearMap)}`Comodule.Hom.toConvolutionLinearMap`.
+The categorical packaging follows the existing dual-algebra comparison in
+{module -checked}`TauCeti.Algebra.Coalgebra.Comodule.Convolution.DualCoalgebra`.
 
 ## References
 
-* M. Sweedler, *Hopf Algebras*, Chapter 2.
-* J. A. Green, *Polynomial Representations of GLₙ*, §2.
+* M. Sweedler, _Hopf Algebras_, Chapter 2.
+* J. A. Green, _Polynomial Representations of GLₙ_, §2.
 -/
 
 public noncomputable section
@@ -95,7 +98,7 @@ theorem toConvolutionModuleCat_map_apply {M N : ComoduleCat.{u, v, w} R C}
 variable [Module.Finite R C] [Module.Projective R C]
 
 /-- Reconstruct a right coaction from a module over the convolution dual, restricting the
-module's scalars to `R`. -/
+module's scalars to {lean}`R`. -/
 @[expose] def ofConvolutionModuleCat :
     ModuleCat.{w} (WithConv (Module.Dual R C)) ⥤ ComoduleCat.{u, v, w} R C where
   obj M :=
@@ -283,7 +286,7 @@ theorem convolutionModuleEquivalence_counitIso_inv_app_apply
     dsimp% ((convolutionModuleEquivalence R C).counitIso.inv.app M).hom m = m := (rfl)
 
 /-- The reconstructed comodule has the original dual module's restriction of scalars as its
-underlying `R`-module. The comparison is the identity on elements. -/
+underlying {lean}`R`-module. The comparison is the identity on elements. -/
 def ofConvolutionModuleCatCompForget₂Iso :
     ofConvolutionModuleCat R C ⋙ forget₂ (ComoduleCat.{u, v, w} R C) (ModuleCat.{w} R) ≅
       ModuleCat.restrictScalars.{w} (algebraMap R (WithConv (Module.Dual R C))) :=

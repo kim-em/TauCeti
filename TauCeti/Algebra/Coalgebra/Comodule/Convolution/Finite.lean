@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Coalgebra.Comodule.Convolution.Basic
 import TauCeti.LinearAlgebra.TensorProduct.Basis
 
+set_option doc.verso true
+
 /-!
 # Reconstructing comodules from actions of a finite coalgebra's dual
 
@@ -16,13 +18,13 @@ unique right coaction. No finiteness condition is imposed on the module being ac
 This is the duality used to describe homogeneous polynomial representations as modules
 over Schur algebras, the duals of the homogeneous matrix-coordinate coalgebras.
 
-The reconstruction uses `dualTensorHomEquiv` and `Module.evalEquiv` and is characterized by
-contraction with every linear functional. It admits a formula in any finite dual family.
+The reconstruction uses {name}`dualTensorHomEquiv` and {name}`Module.evalEquiv` and is characterized
+by contraction with every linear functional. It admits a formula in any finite dual family.
 
 ## References
 
-* M. Sweedler, *Hopf Algebras*, Chapter 2, comodules and modules over the dual algebra.
-* J. A. Green, *Polynomial Representations of GLₙ*, §2.
+* M. Sweedler, _Hopf Algebras_, Chapter 2, comodules and modules over the dual algebra.
+* J. A. Green, _Polynomial Representations of GLₙ_, §2.
 -/
 
 public noncomputable section
@@ -96,9 +98,10 @@ theorem tensorComponent_ofConvolutionAction
     LinearMap.tensorComponent φ ((ofConvolutionAction ρ).coact m) = ρ (toConv φ) m :=
   tensorComponent_actionCoact ρ φ m
 
-/-- In any finite dual family of the coalgebra, reconstruction applies the dual operators
-and tensors their values with the corresponding vectors. For a finite basis `b`, take
-`c := b`, `f := b.coord` and `hf := b.sum_dual_apply_smul_coord`. -/
+/-- In any finite dual family of the coalgebra, reconstruction applies the dual operators and
+tensors their values with the corresponding vectors. For a finite basis $`b`, take $`c := b`, $`f`
+:= {name}`Module.Basis.coord` of $`b` and {lean}`hf` :=
+{name}`Module.Basis.sum_dual_apply_smul_coord` of $`b`. -/
 theorem coact_ofConvolutionAction_eq_sum {ι : Type*} [Fintype ι]
     (c : ι → C) (f : ι → Module.Dual R C)
     (hf : ∀ φ : Module.Dual R C, ∑ i, φ (c i) • f i = φ)

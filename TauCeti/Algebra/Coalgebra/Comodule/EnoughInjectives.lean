@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Abelian
 public import TauCeti.Algebra.Coalgebra.Comodule.Cofree.Adjunction
 public import Mathlib.Algebra.Category.ModuleCat.EnoughInjectives
 
+set_option doc.verso true
+
 /-!
 # Enough injectives for comodules over a flat coalgebra
 
@@ -18,8 +20,9 @@ Consequently a cofree comodule on an injective module is injective, and an injec
 presentation of the underlying module lifts to one of the comodule. No flatness or
 finiteness condition is imposed on the coefficient module.
 
-This is the construction in Jantzen, *Representations of Algebraic Groups*, Part I,
-§3.9. The categorical transfer uses Mathlib's `EnoughInjectives.of_adjunction`.
+This is the construction in Jantzen, _Representations of Algebraic Groups_, Part I, §3.9. The
+categorical transfer uses Mathlib's
+{name (full := CategoryTheory.EnoughInjectives.of_adjunction)}`EnoughInjectives.of_adjunction`.
 -/
 
 public section

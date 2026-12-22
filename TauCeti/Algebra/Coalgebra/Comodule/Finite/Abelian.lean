@@ -9,6 +9,9 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Abelian
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Product
 public import Mathlib.CategoryTheory.Abelian.Subcategory
 public import TauCeti.CategoryTheory.ObjectProperty.Kernels
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The abelian category of finite comodules
@@ -17,17 +20,17 @@ Finitely generated comodules over a flat coalgebra over a Noetherian commutative
 an abelian category. Their kernels and cokernels are computed in the category of all comodules.
 In particular, finite-dimensional comodules over a field form an abelian category, with an
 exact forgetful functor to vector spaces. Hence epimorphisms and monomorphisms of finite
-comodules are surjective and injective (`TauCeti.FGComoduleCat.surjective_of_epi`,
-`TauCeti.FGComoduleCat.injective_of_mono`). For coordinate Hopf algebras this supplies the
+comodules are surjective and injective ({forward}`TauCeti.FGComoduleCat.surjective_of_epi`,
+{forward}`TauCeti.FGComoduleCat.injective_of_mono`). For coordinate Hopf algebras this supplies the
 abelian and exact structures of the Tannakian representation category.
 
-The full-subcategory argument shows that finite generation is closed under kernels and
-cokernels; closure under finite products is in
-`TauCeti.Algebra.Coalgebra.Comodule.Finite.Product`. Mathlib's `ObjectProperty`
-abelian-subcategory instance then makes finite comodules abelian, and
-`CategoryTheory.ObjectProperty.preservesFiniteLimits_ι` and
-`CategoryTheory.ObjectProperty.preservesFiniteColimits_ι` make their inclusion into all comodules
-exact.
+The full-subcategory argument shows that finite generation is closed under kernels and cokernels;
+closure under finite products is in {module}`TauCeti.Algebra.Coalgebra.Comodule.Finite.Product`.
+Mathlib's {name (full := CategoryTheory.ObjectProperty)}`ObjectProperty` abelian-subcategory
+instance then makes finite comodules abelian, and
+{name}`CategoryTheory.ObjectProperty.preservesFiniteLimits_ι` and
+{name}`CategoryTheory.ObjectProperty.preservesFiniteColimits_ι` make their inclusion into all
+comodules exact.
 -/
 
 public section

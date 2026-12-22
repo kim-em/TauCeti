@@ -10,30 +10,36 @@ public import TauCeti.Algebra.Cluster.Seed.UniversalCoefficients.LaurentCoord
 import Mathlib.Algebra.Tropical.BigOperators
 import TauCeti.Algebra.Cluster.CoefficientSemifield.Order
 import TauCeti.Algebra.MvPolynomial.Laurent.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frozen orders for universal polynomial cluster seeds
 
 For the classical polynomial seed over the universal coefficient ring
-`TauCeti.UniversalCoefficientRing`, every coordinate of every seed reached along a finite
-mutation word has a unique Laurent expansion in `LaurentRing (UniversalCoefficientRing r) I`.
-Each mutable coordinate has order zero in every frozen variable. Each frozen coordinate has
-order one in itself and zero in the other frozen variables. Thus every such Laurent expansion has
-only nonnegative frozen exponents (`laurentCoord_mem_partiallyLaurent`).
+{name}`TauCeti.UniversalCoefficientRing`, every coordinate of every seed reached along a finite
+mutation word has a unique Laurent expansion in
+{forward_lean (ns := TauCeti.UniversalCoefficientRing)}`LaurentRing (UniversalCoefficientRing r) I`.
+Each mutable coordinate has order zero in every frozen variable. Each frozen coordinate has order
+one in itself and zero in the other frozen variables. Thus every such Laurent expansion has only
+nonnegative frozen exponents
+({forward (full := TauCeti.UniversalCoefficientRing.laurentCoord_mem_partiallyLaurent)}`laurentCoord_mem_partiallyLaurent`).
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras II: Finite type classification*,
+* S. Fomin and A. Zelevinsky, _Cluster algebras II: Finite type classification_,
   Invent. Math. 154 (2003), Proposition 11.2, for polynomial dependence on frozen variables.
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, Compos. Math. 143 (2007),
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, Compos. Math. 143 (2007),
   §2, for subtraction-free universal expressions.
 * L. Chekhov and M. Shapiro, *Teichmüller spaces of Riemann surfaces with orbifold points of
   arbitrary order and cluster variables*, Int. Math. Res. Not. 2014, §2, and T. Nakanishi,
-  *Structure of seeds in generalized cluster algebras*, Pacific J. Math. 277 (2015), §2, for
+  _Structure of seeds in generalized cluster algebras_, Pacific J. Math. 277 (2015), §2, for
   polynomial exchange patterns.
-* `YSeed.variableOrder_subtractionFreeCoordinate` and
-  `YSeed.mem_partiallyLaurent_of_eq_subtractionFreeCoordinate` for the geometric frozen-order
-  results in Tau Ceti.
+* {name (scope := "TauCeti.Algebra.Cluster.Laurent.FrozenOrder")}`YSeed.variableOrder_subtractionFreeCoordinate`
+  and
+  {name (scope := "TauCeti.Algebra.Cluster.Laurent.FrozenOrder")}`YSeed.mem_partiallyLaurent_of_eq_subtractionFreeCoordinate`
+  for the geometric frozen-order results in Tau Ceti.
 -/
 
 public section

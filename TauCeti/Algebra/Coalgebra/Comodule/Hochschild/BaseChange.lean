@@ -10,56 +10,63 @@ public import TauCeti.Algebra.Category.ModuleCat.ChangeOfRings
 public import TauCeti.Algebra.Coalgebra.Comodule.BaseChange
 public import TauCeti.Algebra.Coalgebra.Comodule.Hochschild.Complex
 public import TauCeti.LinearAlgebra.TensorProduct.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of scalars for the Hochschild complex of a comodule
 
-Let `H` be a bialgebra over a commutative ring `R`, `M` a right `H`-comodule and `A` a
-commutative `R`-algebra. Then `A ⊗[R] H` is a bialgebra over `A` and `A ⊗[R] M` is a comodule over
-it (`TauCeti.Comodule.baseChange`). For the coordinate ring of an affine group scheme `G` this is
-the representation `A ⊗[R] M` of the base change `G_A`.
+Let $`H` be a bialgebra over a commutative ring $`R`, $`M` a right $`H`-comodule and $`A` a
+commutative $`R`-algebra. Then $`A \otimes_{R} H` is a bialgebra over $`A` and $`A \otimes_{R} M` is
+a comodule over it ({name}`TauCeti.Comodule.baseChange`). For the coordinate ring of an affine group
+scheme $`G` this is the representation $`A \otimes_{R} M` of the base change $`G_A`.
 
 Extension of scalars distributes over the tensor factors of the Hochschild cochains
-`M ⊗ H ⊗ ⋯ ⊗ H`, which gives an `A`-linear equivalence
-`A ⊗[R] Cⁿ(H, M) ≃ Cⁿ(A ⊗[R] H, A ⊗[R] M)` in each degree. It carries the extension of scalars of
-each coface and codegeneracy of `M` to the corresponding coface and codegeneracy of `A ⊗[R] M`,
-and hence commutes with the Hochschild differentials. So the extension of scalars of the
-Hochschild complex of `M`, computed degreewise by `ModuleCat.extendScalars`, is isomorphic to the
-Hochschild complex of `A ⊗[R] M`. None of this needs a flatness hypothesis on `A`, `H` or `M`.
+$`M \otimes H \otimes \cdots \otimes H`, which gives an $`A`-linear equivalence
+$`A \otimes_{R} C^n(H, M) \simeq C^n(A \otimes_{R} H, A \otimes_{R} M)` in each degree. It carries
+the extension of scalars of each coface and codegeneracy of $`M` to the corresponding coface and
+codegeneracy of $`A \otimes_{R} M`, and hence commutes with the Hochschild differentials. So the
+extension of scalars of the Hochschild complex of $`M`, computed degreewise by
+{name}`ModuleCat.extendScalars`, is isomorphic to the Hochschild complex of $`A \otimes_{R} M`. None
+of this needs a flatness hypothesis on $`A`, $`H` or $`M`.
 
-When `A` is flat over `R`, extension of scalars is exact, so it commutes with the cohomology of
-the Hochschild complex: `A ⊗[R] Hⁿ(H, M) ≅ Hⁿ(A ⊗[R] H, A ⊗[R] M)`. In particular it preserves
-exactness of the Hochschild complex in a given degree. When `A` is faithfully flat, for instance
-an extension of a field `R`, the Hochschild complex of `A ⊗[R] M` is exact in a given degree
-exactly when that of `M` is, so vanishing of the cohomology can be tested after extension of
-scalars. Flatness cannot be dropped: for the coordinate ring of the constant group
-`C₂` over `ℤ` and the trivial comodule `ℤ`, the first cohomology is `Hom(C₂, ℤ) = 0`, while
-after extension of scalars to `𝔽₂` it is `Hom(C₂, 𝔽₂) = 𝔽₂`.
+When $`A` is flat over $`R`, extension of scalars is exact, so it commutes with the cohomology of
+the Hochschild complex: $`A \otimes_{R} H^n(H, M) \cong H^n(A \otimes_{R} H, A \otimes_{R} M)`. In
+particular it preserves exactness of the Hochschild complex in a given degree. When $`A` is
+faithfully flat, for instance an extension of a field $`R`, the Hochschild complex of
+$`A \otimes_{R} M` is exact in a given degree exactly when that of $`M` is, so vanishing of the
+cohomology can be tested after extension of scalars. Flatness cannot be dropped: for the coordinate
+ring of the constant group $`C_2` over $`\mathbb{Z}` and the trivial comodule $`\mathbb{Z}`, the
+first cohomology is $`\operatorname{Hom}(C_2, \mathbb{Z}) = 0`, while after extension of scalars to
+$`\mathbb{F}_2` it is $`\operatorname{Hom}(C_2, \mathbb{F}_2) = \mathbb{F}_2`.
 
 ## Main declarations
 
-* `TauCeti.Comodule.hochschildCochainsBaseChangeEquiv`: the `A`-linear equivalence
-  `A ⊗[R] Cⁿ(H, M) ≃ Cⁿ(A ⊗[R] H, A ⊗[R] M)`.
-* `TauCeti.Comodule.hochschildCochainsBaseChangeEquiv_baseChange_hochschildCoface`,
-  `TauCeti.Comodule.hochschildCochainsBaseChangeEquiv_baseChange_hochschildCodegeneracy` and
-  `TauCeti.Comodule.hochschildCochainsBaseChangeEquiv_baseChange_hochschildDifferential`: it
-  commutes with the cofaces, the codegeneracies and the differential.
-* `TauCeti.Comodule.hochschildComplexBaseChangeIso`: the isomorphism between the extension of
-  scalars of the Hochschild complex of `M` and the Hochschild complex of `A ⊗[R] M`.
-* `TauCeti.Comodule.hochschildComplexHomologyBaseChangeIso`: flat base change for the cohomology
-  of the Hochschild complex.
-* `TauCeti.Comodule.exactAt_hochschildComplex_baseChange`: flat extension of scalars preserves
-  exactness of the Hochschild complex in a given degree.
-* `TauCeti.Comodule.exactAt_hochschildComplex_baseChange_iff`: over a faithfully flat algebra,
-  exactness of the Hochschild complex in a given degree can be tested after extension of scalars.
+* {forward}`TauCeti.Comodule.hochschildCochainsBaseChangeEquiv`: the $`A`-linear equivalence
+  $`A \otimes_{R} C^n(H, M) \simeq C^n(A \otimes_{R} H, A \otimes_{R} M)`.
+* {forward}`TauCeti.Comodule.hochschildCochainsBaseChangeEquiv_baseChange_hochschildCoface`,
+  {forward}`TauCeti.Comodule.hochschildCochainsBaseChangeEquiv_baseChange_hochschildCodegeneracy`
+  and
+  {forward}`TauCeti.Comodule.hochschildCochainsBaseChangeEquiv_baseChange_hochschildDifferential`:
+  it commutes with the cofaces, the codegeneracies and the differential.
+* {forward}`TauCeti.Comodule.hochschildComplexBaseChangeIso`: the isomorphism between the extension
+  of scalars of the Hochschild complex of $`M` and the Hochschild complex of $`A \otimes_{R} M`.
+* {forward}`TauCeti.Comodule.hochschildComplexHomologyBaseChangeIso`: flat base change for the
+  cohomology of the Hochschild complex.
+* {forward}`TauCeti.Comodule.exactAt_hochschildComplex_baseChange`: flat extension of scalars
+  preserves exactness of the Hochschild complex in a given degree.
+* {forward}`TauCeti.Comodule.exactAt_hochschildComplex_baseChange_iff`: over a faithfully flat
+  algebra, exactness of the Hochschild complex in a given degree can be tested after extension of
+  scalars.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, Part I, §4.13 for base change of the
+* J. C. Jantzen, _Representations of Algebraic Groups_, Part I, §4.13 for base change of the
   cohomology along a flat algebra, and §§4.14–4.16 for the Hochschild complex.
 * The degreewise comparison and the isomorphism of complexes follow the formalization of the
   same statements for the Chevalley–Eilenberg complex of a Lie module, in
-  `TauCeti.Algebra.Lie.Cohomology.BaseChange`.
+  {module -checked}`TauCeti.Algebra.Lie.Cohomology.BaseChange`.
 -/
 
 public section
@@ -78,11 +85,13 @@ section Cochains
 
 variable [AddCommMonoid H] [Module R H]
 
-/-- Extension of scalars of the Hochschild cochains of `M` is the module of Hochschild cochains
-of the extended comodule `A ⊗[R] M` over `A ⊗[R] H`: the `A`-linear equivalence
-`A ⊗[R] (M ⊗ H ⊗ ⋯ ⊗ H) ≃ (A ⊗[R] M) ⊗ (A ⊗[R] H) ⊗ ⋯ ⊗ (A ⊗[R] H)` with the tensor products
-on the right taken over `A`, which sends `a ⊗ (m ⊗ h₁ ⊗ ⋯ ⊗ hₙ)` to
-`(a ⊗ m) ⊗ (1 ⊗ h₁) ⊗ ⋯ ⊗ (1 ⊗ hₙ)`. -/
+/-- Extension of scalars of the Hochschild cochains of {lean}`M` is the module of Hochschild
+cochains of the extended comodule $`A \otimes_{R} M` over $`A \otimes_{R} H`: the {lean}`A`-linear
+equivalence
+$`A \otimes_{R} (M \otimes H \otimes \cdots \otimes H) \simeq (A \otimes_{R} M) \otimes (A \otimes_{R} H) \otimes \cdots \otimes (A \otimes_{R} H)`
+with the tensor products on the right taken over {lean}`A`, which sends
+$`a \otimes (m \otimes h_1 \otimes \cdots \otimes h_n)` to
+$`(a \otimes m) \otimes (1 \otimes h_1) \otimes \cdots \otimes (1 \otimes h_n)`. -/
 noncomputable def hochschildCochainsBaseChangeEquiv :
     ∀ n, A ⊗[R] hochschildCochains R H M n ≃ₗ[A]
       hochschildCochains.{x, max x v, w} A (A ⊗[R] H) (A ⊗[R] M) n
@@ -91,14 +100,14 @@ noncomputable def hochschildCochainsBaseChangeEquiv :
     (TensorProduct.AlgebraTensorModule.distribBaseChange R A (hochschildCochains R H M n) H).trans
       (TensorProduct.congr (hochschildCochainsBaseChangeEquiv n) (LinearEquiv.refl A (A ⊗[R] H)))
 
-/-- In degree zero the comparison is the identity of `A ⊗[R] M`. -/
+/-- In degree zero the comparison is the identity of $`A \otimes_{R} M`. -/
 @[simp]
 theorem hochschildCochainsBaseChangeEquiv_zero :
     hochschildCochainsBaseChangeEquiv R A H M 0 = LinearEquiv.refl A (A ⊗[R] M) :=
   (rfl)
 
-/-- In degree `n + 1` the comparison sends `a ⊗ (c ⊗ h)` to the image of `a ⊗ c` tensored
-with `1 ⊗ h`. -/
+/-- In degree $`n + 1` the comparison sends $`a \otimes (c \otimes h)` to the image of
+$`a \otimes c` tensored with $`1 \otimes h`. -/
 @[simp]
 theorem hochschildCochainsBaseChangeEquiv_succ_tmul (n : ℕ) (a : A)
     (c : hochschildCochains R H M n) (h : H) :
@@ -108,8 +117,8 @@ theorem hochschildCochainsBaseChangeEquiv_succ_tmul (n : ℕ) (a : A)
     TensorProduct.AlgebraTensorModule.distribBaseChange_tmul, TensorProduct.congr_tmul,
     LinearEquiv.refl_apply]
 
-/-- The comparison in degree `n + 1` unfolds to the distributivity of extension of scalars over
-the last tensor factor, followed by the comparison in degree `n` on the first factor. -/
+/-- The comparison in degree $`n + 1` unfolds to the distributivity of extension of scalars over
+the last tensor factor, followed by the comparison in degree {lean}`n` on the first factor. -/
 theorem hochschildCochainsBaseChangeEquiv_succ (n : ℕ) :
     hochschildCochainsBaseChangeEquiv R A H M (n + 1) =
       (TensorProduct.AlgebraTensorModule.distribBaseChange R A
@@ -118,9 +127,9 @@ theorem hochschildCochainsBaseChangeEquiv_succ (n : ℕ) :
           (LinearEquiv.refl A (A ⊗[R] H))) :=
   (rfl)
 
-/-- The inverse of the comparison in degree `n + 1` sends `c ⊗ (b ⊗ h)` to the image, under the
-inverse of the distributivity of extension of scalars over the last tensor factor, of the inverse
-image of `c` in degree `n` tensored with `b ⊗ h`. -/
+/-- The inverse of the comparison in degree $`n + 1` sends $`c \otimes (b \otimes h)` to the image,
+under the inverse of the distributivity of extension of scalars over the last tensor factor, of the
+inverse image of {lean}`c` in degree {lean}`n` tensored with $`b \otimes h`. -/
 @[simp]
 theorem hochschildCochainsBaseChangeEquiv_symm_succ_tmul (n : ℕ)
     (c : hochschildCochains.{x, max x v, w} A (A ⊗[R] H) (A ⊗[R] M) n) (b : A) (h : H) :
@@ -130,9 +139,9 @@ theorem hochschildCochainsBaseChangeEquiv_symm_succ_tmul (n : ℕ)
         ((hochschildCochainsBaseChangeEquiv R A H M n).symm c ⊗ₜ[A] (b ⊗ₜ[R] h)) := by
   simp [hochschildCochainsBaseChangeEquiv_succ]
 
-/-- The extension of scalars `ModuleCat.extendScalars` of the module of Hochschild `n`-cochains
-of `M` is the module of Hochschild `n`-cochains of the extended comodule `A ⊗[R] M`, through
-`hochschildCochainsBaseChangeEquiv`. -/
+/-- The extension of scalars {name}`ModuleCat.extendScalars` of the module of Hochschild
+{lean}`n`-cochains of {lean}`M` is the module of Hochschild {lean}`n`-cochains of the extended
+comodule $`A \otimes_{R} M`, through {name}`hochschildCochainsBaseChangeEquiv`. -/
 noncomputable def hochschildCochainsBaseChangeIso (n : ℕ) :
     (ModuleCat.extendScalars (algebraMap R A)).obj (hochschildCochains R H M n) ≅
       hochschildCochains.{x, max x v, w} A (A ⊗[R] H) (A ⊗[R] M) n :=
@@ -140,8 +149,8 @@ noncomputable def hochschildCochainsBaseChangeIso (n : ℕ) :
     (hochschildCochainsBaseChangeEquiv R A H M n).toModuleIso
 
 open scoped ChangeOfRings in
-/-- The comparison `hochschildCochainsBaseChangeIso` sends `a ⊗ c` to the image of `a ⊗ c` under
-`hochschildCochainsBaseChangeEquiv`. -/
+/-- The comparison {name}`hochschildCochainsBaseChangeIso` sends $`a \otimes c` to the image of
+$`a \otimes c` under {name}`hochschildCochainsBaseChangeEquiv`. -/
 @[simp]
 theorem hochschildCochainsBaseChangeIso_hom_tmul (n : ℕ) (a : A)
     (c : hochschildCochains R H M n) :
@@ -152,9 +161,9 @@ theorem hochschildCochainsBaseChangeIso_hom_tmul (n : ℕ) (a : A)
     (hochschildCochains R H M n) a c, hochschildCochainsBaseChangeIso, Iso.trans_hom]
   exact ModuleCat.comp_apply _ _ _
 
-/-- The inverse of the comparison `hochschildCochainsBaseChangeIso` is the inverse of
-`hochschildCochainsBaseChangeEquiv` followed by the inverse of
-`ModuleCat.extendScalarsAlgebraMapIso`. -/
+/-- The inverse of the comparison {name}`hochschildCochainsBaseChangeIso` is the inverse of
+{name}`hochschildCochainsBaseChangeEquiv` followed by the inverse of
+{name}`ModuleCat.extendScalarsAlgebraMapIso`. -/
 @[simp]
 theorem hochschildCochainsBaseChangeIso_inv_apply (n : ℕ)
     (c : hochschildCochains.{x, max x v, w} A (A ⊗[R] H) (A ⊗[R] M) n) :
@@ -164,8 +173,8 @@ theorem hochschildCochainsBaseChangeIso_inv_apply (n : ℕ)
   rw [hochschildCochainsBaseChangeIso, Iso.trans_inv]
   exact ModuleCat.comp_apply _ _ _
 
-/-- The comparison carries a map of cochains tensored with `H` to the corresponding map of
-cochains of the extended comodule tensored with `A ⊗[R] H`. -/
+/-- The comparison carries a map of cochains tensored with {lean}`H` to the corresponding map of
+cochains of the extended comodule tensored with $`A \otimes_{R} H`. -/
 private theorem hochschildCochainsBaseChangeEquiv_comp_baseChange_rTensor {m n : ℕ}
     (f : hochschildCochains R H M m →ₗ[R] hochschildCochains R H M n)
     (g : hochschildCochains.{x, max x v, w} A (A ⊗[R] H) (A ⊗[R] M) m →ₗ[A]
@@ -184,8 +193,8 @@ private theorem hochschildCochainsBaseChangeEquiv_comp_baseChange_rTensor {m n :
 
 variable [Coalgebra R H]
 
-/-- The comparison carries the counit on the last factor `H` to the counit on the last factor
-`A ⊗[R] H`. -/
+/-- The comparison carries the counit on the last factor {lean}`H` to the counit on the last factor
+$`A \otimes_{R} H`. -/
 private theorem hochschildCochainsBaseChangeEquiv_comp_baseChange_cofreeCounit (n : ℕ) :
     (hochschildCochainsBaseChangeEquiv R A H M n).toLinearMap ∘ₗ
         (cofreeCounit R H (hochschildCochains R H M n)).baseChange A =
@@ -196,8 +205,8 @@ private theorem hochschildCochainsBaseChangeEquiv_comp_baseChange_cofreeCounit (
   -- first tensor factor, where the left side has it.
   simp [hochschildCochainsBaseChangeEquiv_succ, TensorProduct.smul_tmul', ← map_smul]
 
-/-- The comparison carries the comultiplication on the last factor `H` to the comultiplication
-on the last factor `A ⊗[R] H`. -/
+/-- The comparison carries the comultiplication on the last factor {lean}`H` to the comultiplication
+on the last factor $`A \otimes_{R} H`. -/
 private theorem hochschildCochainsBaseChangeEquiv_comp_baseChange_cofreeCoact (n : ℕ) :
     (hochschildCochainsBaseChangeEquiv R A H M (n + 2)).toLinearMap ∘ₗ
         (cofreeCoact R H (hochschildCochains R H M n)).baseChange A =
@@ -231,9 +240,9 @@ private theorem hochschildCochainsBaseChangeEquiv_comp_baseChange_cofreeCoact (n
       rw [hochschildCochainsBaseChangeEquiv_succ_tmul, cofreeCoact_tmul,
         TauCeti.Coalgebra.baseChange_comul_tmul]
 
-/-- **Extension of scalars commutes with the codegeneracies.** The comparison of cochain modules
-carries the extension of scalars of each codegeneracy of `M` to the corresponding codegeneracy of
-the extended comodule `A ⊗[R] M`. -/
+/-- *Extension of scalars commutes with the codegeneracies.* The comparison of cochain modules
+carries the extension of scalars of each codegeneracy of {lean}`M` to the corresponding codegeneracy
+of the extended comodule $`A \otimes_{R} M`. -/
 theorem hochschildCochainsBaseChangeEquiv_baseChange_hochschildCodegeneracy (n : ℕ)
     (i : Fin (n + 1)) (c : A ⊗[R] hochschildCochains R H M (n + 1)) :
     hochschildCochainsBaseChangeEquiv R A H M n
@@ -265,7 +274,7 @@ variable [Semiring H] [Bialgebra R H] [Comodule R H M]
 
 attribute [local instance] Comodule.baseChange
 
-/-- The comparison carries the last coface, which appends the unit of `H`, to the last coface
+/-- The comparison carries the last coface, which appends the unit of {lean}`H`, to the last coface
 of the extended comodule. -/
 private theorem hochschildCochainsBaseChangeEquiv_comp_baseChange_hochschildCoface_last (n : ℕ) :
     (hochschildCochainsBaseChangeEquiv R A H M (n + 1)).toLinearMap ∘ₗ
@@ -277,9 +286,9 @@ private theorem hochschildCochainsBaseChangeEquiv_comp_baseChange_hochschildCofa
     TensorProduct.AlgebraTensorModule.distribBaseChange_baseChange_mk_flip,
     Algebra.TensorProduct.one_def]
 
-/-- **Extension of scalars commutes with the cofaces.** The comparison of cochain modules carries
-the extension of scalars of each coface of `M` to the corresponding coface of the extended
-comodule `A ⊗[R] M` over the extended bialgebra `A ⊗[R] H`. -/
+/-- *Extension of scalars commutes with the cofaces.* The comparison of cochain modules carries
+the extension of scalars of each coface of {lean}`M` to the corresponding coface of the extended
+comodule $`A \otimes_{R} M` over the extended bialgebra $`A \otimes_{R} H`. -/
 theorem hochschildCochainsBaseChangeEquiv_baseChange_hochschildCoface (n : ℕ) (i : Fin (n + 2))
     (c : A ⊗[R] hochschildCochains R H M n) :
     hochschildCochainsBaseChangeEquiv R A H M (n + 1)
@@ -314,9 +323,9 @@ theorem hochschildCochainsBaseChangeEquiv_baseChange_hochschildCoface (n : ℕ) 
         exact LinearMap.congr_fun (hochschildCochainsBaseChangeEquiv_comp_baseChange_rTensor
           R A H M _ _ (ih j.castSucc)) c
 
-/-- **Extension of scalars commutes with the Hochschild differential.** The comparison of
-cochain modules carries the extension of scalars of the Hochschild differential of `M` to the
-Hochschild differential of the extended comodule `A ⊗[R] M`. -/
+/-- *Extension of scalars commutes with the Hochschild differential.* The comparison of
+cochain modules carries the extension of scalars of the Hochschild differential of {lean}`M` to the
+Hochschild differential of the extended comodule $`A \otimes_{R} M`. -/
 theorem hochschildCochainsBaseChangeEquiv_baseChange_hochschildDifferential (n : ℕ)
     (c : A ⊗[R] hochschildCochains R H M n) :
     hochschildCochainsBaseChangeEquiv R A H M (n + 1)
@@ -337,7 +346,7 @@ theorem hochschildCochainsBaseChangeEquiv_baseChange_hochschildDifferential (n :
 
 section Complex
 
-/-- The degreewise comparisons `hochschildCochainsBaseChangeIso` commute with the Hochschild
+/-- The degreewise comparisons {name}`hochschildCochainsBaseChangeIso` commute with the Hochschild
 differentials. -/
 @[reassoc]
 theorem extendScalars_map_hochschildDifferential_comp_hochschildCochainsBaseChangeIso_hom
@@ -357,9 +366,9 @@ theorem extendScalars_map_hochschildDifferential_comp_hochschildCochainsBaseChan
   exact congrArg ModuleCat.ofHom (LinearMap.ext
     (hochschildCochainsBaseChangeEquiv_baseChange_hochschildDifferential R A H M n))
 
-/-- **Extension of scalars of the Hochschild complex.** The extension of scalars of the
-Hochschild complex of a comodule `M` over a bialgebra `H` is isomorphic to the Hochschild
-complex of the extended comodule `A ⊗[R] M` over the extended bialgebra `A ⊗[R] H`. -/
+/-- *Extension of scalars of the Hochschild complex.* The extension of scalars of the Hochschild
+complex of a comodule {lean}`M` over a bialgebra {lean}`H` is isomorphic to the Hochschild complex
+of the extended comodule $`A \otimes_{R} M` over the extended bialgebra $`A \otimes_{R} H`. -/
 noncomputable def hochschildComplexBaseChangeIso :
     ((ModuleCat.extendScalars (algebraMap R A)).mapHomologicalComplex _).obj
         (hochschildComplex R H M) ≅
@@ -371,15 +380,16 @@ noncomputable def hochschildComplexBaseChangeIso :
       exact (extendScalars_map_hochschildDifferential_comp_hochschildCochainsBaseChangeIso_hom
         R A H M i).symm)
 
-/-- In degree `n`, `hochschildComplexBaseChangeIso` is `hochschildCochainsBaseChangeIso`. -/
+/-- In degree {lean}`n`, {name}`hochschildComplexBaseChangeIso` is
+{name}`hochschildCochainsBaseChangeIso`. -/
 @[simp]
 theorem hochschildComplexBaseChangeIso_hom_f (n : ℕ) :
     (hochschildComplexBaseChangeIso R A H M).hom.f n =
       (hochschildCochainsBaseChangeIso R A H M n).hom :=
   (rfl)
 
-/-- In degree `n`, the inverse of `hochschildComplexBaseChangeIso` is that of
-`hochschildCochainsBaseChangeIso`. -/
+/-- In degree {lean}`n`, the inverse of {name}`hochschildComplexBaseChangeIso` is that of
+{name}`hochschildCochainsBaseChangeIso`. -/
 @[simp]
 theorem hochschildComplexBaseChangeIso_inv_f (n : ℕ) :
     (hochschildComplexBaseChangeIso R A H M).inv.f n =
@@ -392,10 +402,10 @@ section Flat
 
 variable [Module.Flat R A]
 
-/-- **Flat base change for the cohomology of the Hochschild complex.** For a flat `R`-algebra
-`A`, the extension of scalars of the cohomology of the Hochschild complex of `M` in degree `n`
-is the cohomology in degree `n` of the Hochschild complex of the extended comodule `A ⊗[R] M`
-over the extended bialgebra `A ⊗[R] H`. -/
+/-- *Flat base change for the cohomology of the Hochschild complex.* For a flat {lean}`R`-algebra
+{lean}`A`, the extension of scalars of the cohomology of the Hochschild complex of {lean}`M` in
+degree {lean}`n` is the cohomology in degree {lean}`n` of the Hochschild complex of the extended
+comodule $`A \otimes_{R} M` over the extended bialgebra $`A \otimes_{R} H`. -/
 noncomputable def hochschildComplexHomologyBaseChangeIso (n : ℕ) :
     (ModuleCat.extendScalars (algebraMap R A)).obj
         ((hochschildComplex R H M).homology n) ≅
@@ -405,10 +415,10 @@ noncomputable def hochschildComplexHomologyBaseChangeIso (n : ℕ) :
     (HomologicalComplex.homologyFunctor _ _ n).mapIso
       (hochschildComplexBaseChangeIso R A H M)
 
-/-- `hochschildComplexHomologyBaseChangeIso` is the comparison
-`CategoryTheory.Functor.mapHomologicalComplexCompHomologyFunctorIso` of the homology of a complex
-with that of its image under the exact functor `ModuleCat.extendScalars`, followed by the map
-induced on cohomology by `hochschildComplexBaseChangeIso`. -/
+/-- {name}`hochschildComplexHomologyBaseChangeIso` is the comparison
+{name}`CategoryTheory.Functor.mapHomologicalComplexCompHomologyFunctorIso` of the homology of a
+complex with that of its image under the exact functor {name}`ModuleCat.extendScalars`, followed by
+the map induced on cohomology by {name}`hochschildComplexBaseChangeIso`. -/
 theorem hochschildComplexHomologyBaseChangeIso_hom (n : ℕ) :
     (hochschildComplexHomologyBaseChangeIso R A H M n).hom =
       ((ModuleCat.extendScalars (algebraMap R A)).mapHomologicalComplexCompHomologyFunctorIso
@@ -416,10 +426,10 @@ theorem hochschildComplexHomologyBaseChangeIso_hom (n : ℕ) :
         HomologicalComplex.homologyMap (hochschildComplexBaseChangeIso R A H M).hom n :=
   (rfl)
 
-/-- The inverse of `hochschildComplexHomologyBaseChangeIso` is the map induced on cohomology by
-the inverse of `hochschildComplexBaseChangeIso`, followed by the comparison
-`CategoryTheory.Functor.mapHomologicalComplexCompHomologyFunctorIso` of the homology of a complex
-with that of its image under the exact functor `ModuleCat.extendScalars`. -/
+/-- The inverse of {name}`hochschildComplexHomologyBaseChangeIso` is the map induced on cohomology
+by the inverse of {name}`hochschildComplexBaseChangeIso`, followed by the comparison
+{name}`CategoryTheory.Functor.mapHomologicalComplexCompHomologyFunctorIso` of the homology of a
+complex with that of its image under the exact functor {name}`ModuleCat.extendScalars`. -/
 theorem hochschildComplexHomologyBaseChangeIso_inv (n : ℕ) :
     (hochschildComplexHomologyBaseChangeIso R A H M n).inv =
       HomologicalComplex.homologyMap (hochschildComplexBaseChangeIso R A H M).inv n ≫
@@ -428,18 +438,19 @@ theorem hochschildComplexHomologyBaseChangeIso_inv (n : ℕ) :
   (rfl)
 
 /-- Flat extension of scalars preserves exactness of the Hochschild complex: if the Hochschild
-complex of `M` is exact in degree `n` and `A` is a flat `R`-algebra, then the Hochschild complex
-of the extended comodule `A ⊗[R] M` over `A ⊗[R] H` is exact in degree `n`. -/
+complex of {lean}`M` is exact in degree {lean}`n` and {lean}`A` is a flat {lean}`R`-algebra, then
+the Hochschild complex of the extended comodule $`A \otimes_{R} M` over $`A \otimes_{R} H` is exact
+in degree {lean}`n`. -/
 theorem exactAt_hochschildComplex_baseChange {n : ℕ} (h : (hochschildComplex R H M).ExactAt n) :
     (hochschildComplex.{x, max x v, w} A (A ⊗[R] H) (A ⊗[R] M)).ExactAt n :=
   (h.map (ModuleCat.extendScalars (algebraMap R A))).of_iso (hochschildComplexBaseChangeIso R A H M)
 
 end Flat
 
-/-- **Exactness of the Hochschild complex can be tested after faithfully flat extension of
-scalars.** For a faithfully flat `R`-algebra `A`, for instance an extension of a field `R`, the
-Hochschild complex of the extended comodule `A ⊗[R] M` over `A ⊗[R] H` is exact in degree `n`
-if and only if the Hochschild complex of `M` is. -/
+/-- *Exactness of the Hochschild complex can be tested after faithfully flat extension of scalars.*
+For a faithfully flat {lean}`R`-algebra {lean}`A`, for instance an extension of a field {lean}`R`,
+the Hochschild complex of the extended comodule $`A \otimes_{R} M` over $`A \otimes_{R} H` is exact
+in degree {lean}`n` if and only if the Hochschild complex of {lean}`M` is. -/
 theorem exactAt_hochschildComplex_baseChange_iff [Module.FaithfullyFlat R A] (n : ℕ) :
     (hochschildComplex.{x, max x v, w} A (A ⊗[R] H) (A ⊗[R] M)).ExactAt n ↔
       (hochschildComplex R H M).ExactAt n :=

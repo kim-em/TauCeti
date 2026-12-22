@@ -14,9 +14,10 @@ set_option doc.verso true
 # Bipartite reflections and the coroot flip
 
 The identification {name}`RootPairing.Base.almostPosFlipEquiv` of the almost-positive roots of a
-base $`b` with those of its coroot flip {name}`RootPairing.Base.flip` of $`b` intertwines the bipartite reflections
-$`\tau_x` for a two-colouring $`c` of the Dynkin diagram of $`b` with those for the transported
-colouring {forward}`RootPairing.Base.coloringFlip` of $`b` applied to $`c`.
+base $`b` with those of its coroot flip {name}`RootPairing.Base.flip` of $`b` intertwines the
+bipartite reflections $`\tau_x` for a two-colouring $`c` of the Dynkin diagram of $`b` with
+those for the transported colouring {forward}`RootPairing.Base.coloringFlip` of $`b` applied to
+$`c`.
 -/
 
 public noncomputable section

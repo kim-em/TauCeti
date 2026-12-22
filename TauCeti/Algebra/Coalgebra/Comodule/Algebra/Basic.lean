@@ -7,17 +7,25 @@ module
 
 public import Mathlib.RingTheory.TensorProduct.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right comodule algebra laws
 
-`IsRightComoduleAlgebra` expresses that a given `Comodule` coaction respects the algebra
-structure on its domain and the tensor-product algebra structure on its codomain.
-`isRightComoduleAlgebra_iff` characterizes these laws in terms of algebra homomorphisms.
-`Comodule.trivial_coact_eq_includeLeft` identifies the trivial coaction with the left inclusion,
-giving `Comodule.isRightComoduleAlgebra_trivial` and
-`IsRightComoduleAlgebra.coactAlgHom_trivial`. The regular coaction of a bialgebra on itself is a
-comodule-algebra coaction too (`Comodule.isRightComoduleAlgebra_regular`).
+{forward (full := TauCeti.IsRightComoduleAlgebra)}`IsRightComoduleAlgebra` expresses that a given
+{forward_lean (ns := TauCeti.Comodule)}`Comodule` coaction respects the algebra structure on its
+domain and the tensor-product algebra structure on its codomain.
+{forward (full := TauCeti.isRightComoduleAlgebra_iff)}`isRightComoduleAlgebra_iff` characterizes
+these laws in terms of algebra homomorphisms.
+{forward (full := TauCeti.Comodule.trivial_coact_eq_includeLeft)}`Comodule.trivial_coact_eq_includeLeft`
+identifies the trivial coaction with the left inclusion, giving
+{forward (full := TauCeti.Comodule.isRightComoduleAlgebra_trivial)}`Comodule.isRightComoduleAlgebra_trivial`
+and
+{forward (full := TauCeti.IsRightComoduleAlgebra.coactAlgHom_trivial)}`IsRightComoduleAlgebra.coactAlgHom_trivial`.
+The regular coaction of a bialgebra on itself is a comodule-algebra coaction too
+({forward (full := TauCeti.Comodule.isRightComoduleAlgebra_regular)}`Comodule.isRightComoduleAlgebra_regular`).
 -/
 
 public section
@@ -28,9 +36,9 @@ namespace TauCeti
 
 variable {R C A : Type*} [CommSemiring R] [Semiring C] [Semiring A] [Algebra R A]
 
-/-- A fixed right coaction `ρ : Comodule R C A` preserves the unit and multiplication
-of the `R`-algebra `A`, with products computed in `A ⊗[R] C`. The algebra and coalgebra
-structures on `C` need not form a bialgebra to state these laws. -/
+/-- A fixed right coaction {lean}`ρ : Comodule R C A` preserves the unit and multiplication of the
+{lean}`R`-algebra {lean}`A`, with products computed in $`A \otimes_{R} C`. The algebra and coalgebra
+structures on {lean}`C` need not form a bialgebra to state these laws. -/
 structure IsRightComoduleAlgebra [Algebra R C] [Coalgebra R C] (ρ : Comodule R C A) : Prop where
   /-- The coaction takes the unit to the unit of the tensor-product algebra. -/
   coact_one : ρ.coact 1 = 1
@@ -73,7 +81,7 @@ theorem isRightComoduleAlgebra_iff :
 
 end
 
-/-- On an `R`-algebra, the trivial right coaction of an `R`-bialgebra is the underlying
+/-- On an {lean}`R`-algebra, the trivial right coaction of an {lean}`R`-bialgebra is the underlying
 linear map of the left tensor-product inclusion. -/
 theorem Comodule.trivial_coact_eq_includeLeft [Bialgebra R C] :
     (Comodule.trivial (R := R) (C := C) (M := A)).coact =
@@ -82,14 +90,14 @@ theorem Comodule.trivial_coact_eq_includeLeft [Bialgebra R C] :
   simp only [Comodule.trivial_coact_apply, AlgHom.toLinearMap_apply,
     Algebra.TensorProduct.includeLeft_apply]
 
-/-- Over an `R`-bialgebra `C`, the trivial right coaction on an `R`-algebra `A` is unital
-and multiplicative. -/
+/-- Over an {lean}`R`-bialgebra {lean}`C`, the trivial right coaction on an {lean}`R`-algebra
+{lean}`A` is unital and multiplicative. -/
 theorem Comodule.isRightComoduleAlgebra_trivial [Bialgebra R C] :
     IsRightComoduleAlgebra (Comodule.trivial (R := R) (C := C) (M := A)) :=
   IsRightComoduleAlgebra.of_toLinearMap_eq_coact Comodule.trivial_coact_eq_includeLeft.symm
 
-/-- Over an `R`-bialgebra `C`, the regular right coaction of `C` on itself, given by the
-comultiplication, is unital and multiplicative. -/
+/-- Over an {lean}`R`-bialgebra {lean}`C`, the regular right coaction of {lean}`C` on itself, given
+by the comultiplication, is unital and multiplicative. -/
 theorem Comodule.isRightComoduleAlgebra_regular [Bialgebra R C] :
     IsRightComoduleAlgebra (Comodule.instSelf R C) :=
   IsRightComoduleAlgebra.of_toLinearMap_eq_coact

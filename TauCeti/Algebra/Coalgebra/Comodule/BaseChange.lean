@@ -10,44 +10,47 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Basic
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 import TauCeti.LinearAlgebra.TensorProduct.Tower
 import TauCeti.LinearAlgebra.LinearMap.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of comodules and their coefficient coalgebras
 
-Let `H` be a coalgebra over a commutative semiring `R`, let `A` be a commutative
-`R`-algebra, and let `M` be a right `H`-comodule. Extending scalars in both the coefficient
+Let $`H` be a coalgebra over a commutative semiring $`R`, let $`A` be a commutative
+$`R`-algebra, and let $`M` be a right $`H`-comodule. Extending scalars in both the coefficient
 coalgebra and the underlying module gives a right comodule
 
-```text
+```
 A ⊗[R] M  over  A ⊗[R] H.
 ```
 
 The coaction is scalar extension of the original coaction followed by the canonical
 distributivity equivalence
 
-```text
+```
 A ⊗[R] (M ⊗[R] H) ≃ (A ⊗[R] M) ⊗[A] (A ⊗[R] H).
 ```
 
 This is coefficient-ring base change, rather than the scalar-extension functor that only
-changes the module on which an `H`-valued point acts. It is the representation transport
+changes the module on which an $`H`-valued point acts. It is the representation transport
 needed to compare geometric unipotence before and after a field extension.
 
 ## Main declarations
 
-* `TauCeti.Comodule.baseChangeCoact`: the base-changed coaction.
-* `TauCeti.Comodule.baseChange`: the induced comodule structure over the base-changed
+* {forward}`TauCeti.Comodule.baseChangeCoact`: the base-changed coaction.
+* {forward}`TauCeti.Comodule.baseChange`: the induced comodule structure over the base-changed
   coefficient coalgebra, selected explicitly as a local instance.
-* `TauCeti.Comodule.baseChangeCoact_tmul`: the coaction formula on pure tensors.
-* `TauCeti.Comodule.baseChange_self`: base change of the regular comodule agrees with the
+* {forward}`TauCeti.Comodule.baseChangeCoact_tmul`: the coaction formula on pure tensors.
+* {forward}`TauCeti.Comodule.baseChange_self`: base change of the regular comodule agrees with the
   regular comodule of the base-changed coalgebra.
-* `TauCeti.Comodule.Hom.baseChange`: base change of a comodule morphism.
-* `LinearMap.map_coact_of_baseChange`: a linear map between comodules is colinear if its
+* {forward}`TauCeti.Comodule.Hom.baseChange`: base change of a comodule morphism.
+* {forward}`LinearMap.map_coact_of_baseChange`: a linear map between comodules is colinear if its
   scalar extension along a faithfully flat algebra is colinear.
 
 ## References
 
-* M. Sweedler, *Hopf Algebras*, Chapter 2.
+* M. Sweedler, _Hopf Algebras_, Chapter 2.
 
 This supplies a prerequisite for base-change invariance of geometric unipotence and hence for
 comparison of unipotent radicals.
@@ -272,10 +275,10 @@ theorem baseChange_tmul (f : Hom R H M N) (a : A) (m : M) :
 
 end Hom
 
-/-- **Reflection of colinearity under faithfully flat base change.** Let `S` be a faithfully flat
-commutative `R`-algebra. An `R`-linear map `f : M → N` between right `H`-comodules is colinear
-if its scalar extension `f.baseChange S` is colinear for the base-changed coactions over
-`S ⊗[R] H`. -/
+/-- *Reflection of colinearity under faithfully flat base change.* Let {lean}`S` be a faithfully
+flat commutative {lean}`R`-algebra. An {lean}`R`-linear map $`f : M \to N` between right
+{lean}`H`-comodules is colinear if its scalar extension {lean}`f.baseChange S` is colinear for the
+base-changed coactions over $`S \otimes_{R} H`. -/
 theorem _root_.LinearMap.map_coact_of_baseChange {R S H M N : Type*} [CommRing R]
     [CommRing S] [Algebra R S] [Module.FaithfullyFlat R S] [AddCommMonoid H] [Module R H]
     [Coalgebra R H] [AddCommMonoid M] [Module R M] [Comodule R H M] [AddCommMonoid N] [Module R N]

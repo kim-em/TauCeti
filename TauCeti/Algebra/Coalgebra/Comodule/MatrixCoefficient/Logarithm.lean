@@ -8,26 +8,29 @@ module
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Matrix
 public import TauCeti.RingTheory.Nilpotent.Log
 public import Mathlib.RingTheory.Bialgebra.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Logarithms of coefficient matrices over cocommutative bialgebras
 
-For a comodule with a finite basis over a bialgebra `C`, comultiplication sends the coefficient
-matrix `X` to the product of `X ⊗ 1` and `1 ⊗ X` in matrices over `C ⊗ C`. When `C` is
-cocommutative, that is, for representations of a commutative group, the two factors commute, so
-for unipotent `X` the finite logarithm turns this product into a sum: every entry of `log X` is
-primitive. In group terms, the logarithm of a unipotent representation of a commutative group is
-an additive map into the matrices. This is how primitive elements, the additive characters, are
-produced from a unipotent representation in characteristic zero.
+For a comodule with a finite basis over a bialgebra $`C`, comultiplication sends the coefficient
+matrix $`X` to the product of $`X \otimes 1` and $`1 \otimes X` in matrices over $`C \otimes C`.
+When $`C` is cocommutative, that is, for representations of a commutative group, the two factors
+commute, so for unipotent $`X` the finite logarithm turns this product into a sum: every entry of
+$`\log X` is primitive. In group terms, the logarithm of a unipotent representation of a commutative
+group is an additive map into the matrices. This is how primitive elements, the additive characters,
+are produced from a unipotent representation in characteristic zero.
 
 ## Main declarations
 
-* `TauCeti.Comodule.isPrimitiveElem_log_coefficientMatrix`: the entries of the logarithm of a
-  coefficient matrix over a cocommutative bialgebra are primitive.
+* {forward}`TauCeti.Comodule.isPrimitiveElem_log_coefficientMatrix`: the entries of the logarithm of
+  a coefficient matrix over a cocommutative bialgebra are primitive.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §14.c.
+* J. S. Milne, _Algebraic Groups_ (2017), §14.c.
 -/
 
 public section
@@ -39,11 +42,12 @@ namespace TauCeti.Comodule
 variable {R C M ι : Type*} [CommSemiring R] [Ring C] [Bialgebra R C] [Coalgebra.IsCocomm R C]
   [Algebra ℚ C] [AddCommMonoid M] [Module R M] [Comodule R C M] [Fintype ι] [DecidableEq ι]
 
-/-- **The entries of the logarithm of a unipotent coefficient matrix over a cocommutative
-bialgebra are primitive.** Comultiplication sends the coefficient matrix `X` to the product of
-the commuting matrices `X ⊗ 1` and `1 ⊗ X`, so it sends `log X` to `log X ⊗ 1 + 1 ⊗ log X`. In
-group terms: the logarithm of a unipotent representation of a commutative group is additive.
-When `X - 1` is not nilpotent, `log X` is the junk value `0`, whose entries are primitive too. -/
+/-- *The entries of the logarithm of a unipotent coefficient matrix over a cocommutative bialgebra
+are primitive.* Comultiplication sends the coefficient matrix $`X` to the product of the commuting
+matrices $`X \otimes 1` and $`1 \otimes X`, so it sends $`\log X` to
+$`\log X \otimes 1 + 1 \otimes \log X`. In group terms: the logarithm of a unipotent representation
+of a commutative group is additive. When $`X - 1` is not nilpotent, $`\log X` is the junk value
+$`0`, whose entries are primitive too. -/
 theorem isPrimitiveElem_log_coefficientMatrix (b : Basis ι R M) (i j : ι) :
     Bialgebra.IsPrimitiveElem R (IsNilpotent.log (coefficientMatrix (C := C) b) i j) := by
   set X := coefficientMatrix (C := C) b

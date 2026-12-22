@@ -8,13 +8,16 @@ module
 public import TauCeti.Algebra.Coalgebra.Comodule.Fixed.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Abelian
 public import Mathlib.Algebra.Homology.ShortComplex.ExactFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The functor of comodule invariants
 
 The fixed submodule of a right comodule is functorial in comodule morphisms.
-`TauCeti.ComoduleCat.fixedFunctor` bundles this construction as an additive functor to
-`R`-modules; its action on vectors is restriction of the original comodule morphism.
+{forward}`TauCeti.ComoduleCat.fixedFunctor` bundles this construction as an additive functor to
+$`R`-modules; its action on vectors is restriction of the original comodule morphism.
 Over a flat coalgebra, invariants are left exact: the functor preserves finite limits.
 -/
 
@@ -30,8 +33,8 @@ universe u v w
 variable (R : Type u) [CommRing R] (H : Type v)
   [AddCommMonoid H] [Module R H] [Coalgebra R H] [One H]
 
-/-- The invariants `M ↦ Mᴴ = {m | ρ m = m ⊗ 1}` of right `H`-comodules, as a functor to
-`R`-modules. A comodule morphism acts by restriction. -/
+/-- The invariants $`M \mapsto M^H = \{m \mid \rho(m) = m \otimes 1\}` of right {lean}`H`-comodules,
+as a functor to {lean}`R`-modules. A comodule morphism acts by restriction. -/
 -- Exposed so that its value on a comodule unfolds to the module of invariants in the statements of
 -- downstream files.
 @[expose, simps obj]
@@ -42,7 +45,7 @@ noncomputable def fixedFunctor : ComoduleCat.{u, v, w} R H ⥤ ModuleCat.{w} R w
   map_comp f g := ModuleCat.hom_ext (Comodule.Hom.fixedMap_comp g f)
 
 /-- The functor of invariants acts on a comodule morphism by its restriction to invariant
-vectors, `TauCeti.Comodule.Hom.fixedMap`. -/
+vectors, {name}`TauCeti.Comodule.Hom.fixedMap`. -/
 theorem fixedFunctor_map_hom_apply {M N : ComoduleCat.{u, v, w} R H} (f : M ⟶ N)
     (m : (fixedFunctor R H).obj M) :
     ((fixedFunctor R H).map f).hom m = Comodule.Hom.fixedMap f m :=

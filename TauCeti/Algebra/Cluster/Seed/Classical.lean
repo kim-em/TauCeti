@@ -16,41 +16,52 @@ public import TauCeti.Algebra.MvPolynomial.Laurent.Sum
 import Mathlib.Data.Rat.Cast.CharZero
 import TauCeti.Algebra.Cluster.ExchangeMatrix.Compatibility
 import TauCeti.Algebra.Group.Units.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classical seeds at unit parameter and principal Laurent expansions
 
-At unit parameter `u = 1`, the alternating form and compatibility weights of a seed do not
-affect its Laurent chart, exchange elements, mutation paths, or generated algebras. Replacing
-the form by zero (`Seed.withZeroForm`) yields an isomorphic mutation tree and identifies the
-cluster variables, cluster algebras, upper cluster algebras, and upper bounds of any two seeds
-sharing the same exchange data and Laurent chart.
+At unit parameter $`u = 1`, the alternating form and compatibility weights of a seed do not affect
+its Laurent chart, exchange elements, mutation paths, or generated algebras. Replacing the form by
+zero ({forward (full := TauCeti.Seed.withZeroForm)}`Seed.withZeroForm`) yields an isomorphic
+mutation tree and identifies the cluster variables, cluster algebras, upper cluster algebras, and
+upper bounds of any two seeds sharing the same exchange data and Laurent chart.
 
-The classical Laurent expansion `Seed.classicalLaurentExpansion` of reachable coordinates, with
-nonnegative frozen exponents, is imported from `TauCeti.Algebra.Cluster.Seed.Laurent.Classical`;
-this file applies it to the binary and principal seeds. For a geometric binary seed over `ℤ` in
-the polynomial fraction field (`Seed.classicalBinary`), the reachable mutable coordinates agree with
-the subtraction-free geometric coordinates of `YSeed.subtractionFreeCoordinate`. Specializing to
-the principal extension gives `Seed.classicalPrincipal` and the unique integral Laurent
-representatives `ExchangeMatrix.principalLaurent`, which are nonzero, satisfy the integral
-exchange recurrence (`ExchangeMatrix.principalLaurent_append_singleton_mul`), are polynomial in
-the principal coefficient variables, and regroup cleanly over `ℤ[u_i]`.
+The classical Laurent expansion
+{name (full := TauCeti.Seed.classicalLaurentExpansion)}`Seed.classicalLaurentExpansion` of reachable
+coordinates, with nonnegative frozen exponents, is imported from
+{module}`TauCeti.Algebra.Cluster.Seed.Laurent.Classical`; this file applies it to the binary and
+principal seeds. For a geometric binary seed over $`\mathbb{Z}` in the polynomial fraction field
+({forward (full := TauCeti.Seed.classicalBinary)}`Seed.classicalBinary`), the reachable mutable
+coordinates agree with the subtraction-free geometric coordinates of
+{name (full := TauCeti.YSeed.subtractionFreeCoordinate)}`YSeed.subtractionFreeCoordinate`.
+Specializing to the principal extension gives
+{forward (full := TauCeti.Seed.classicalPrincipal)}`Seed.classicalPrincipal` and the unique integral
+Laurent representatives
+{forward (full := TauCeti.ExchangeMatrix.principalLaurent)}`ExchangeMatrix.principalLaurent`, which
+are nonzero, satisfy the integral exchange recurrence
+({forward (full := TauCeti.ExchangeMatrix.principalLaurent_append_singleton_mul)}`ExchangeMatrix.principalLaurent_append_singleton_mul`),
+are polynomial in the principal coefficient variables, and regroup cleanly over $`\mathbb{Z}[u_i]`.
 
-For a coefficient semifield `P` and a matrix without frozen rows, specializing the principal
-coefficient variables of `principalLaurent` to `y : K → P` and dividing by the realized
-F-polynomial value gives the formal normalized representative
-`ExchangeMatrix.normalizedLaurent B y w j` over `ℤ[P]`, compatible with coefficient-semifield
-homomorphisms (`ExchangeMatrix.mapRingHom_normalizedLaurent`).
+For a coefficient semifield $`P` and a matrix without frozen rows, specializing the principal
+coefficient variables of
+{forward (full := TauCeti.ExchangeMatrix.principalLaurent)}`principalLaurent` to $`y : K \to P` and
+dividing by the realized F-polynomial value gives the formal normalized representative
+{forward}`TauCeti.ExchangeMatrix.normalizedLaurent` applied to $`B`, $`y`, $`w` and $`j` over
+$`\mathbb{Z}[P]`, compatible with coefficient-semifield homomorphisms
+({forward (full := TauCeti.ExchangeMatrix.mapRingHom_normalizedLaurent)}`ExchangeMatrix.mapRingHom_normalizedLaurent`).
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras I: Foundations*, J. Amer. Math. Soc. 15 (2002),
+* S. Fomin and A. Zelevinsky, _Cluster algebras I: Foundations_, J. Amer. Math. Soc. 15 (2002),
   Theorem 3.1.
 * A. Berenstein, S. Fomin and A. Zelevinsky, *Cluster algebras III: Upper bounds and double Bruhat
   cells*, Duke Math. J. 126 (2005), Theorem 1.5 and Corollary 1.12.
-* S. Fomin and A. Zelevinsky, *Cluster algebras II: Finite type classification*, Invent. Math.
+* S. Fomin and A. Zelevinsky, _Cluster algebras II: Finite type classification_, Invent. Math.
   154 (2003), Proposition 11.2.
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, Compos. Math. 143 (2007),
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, Compos. Math. 143 (2007),
   §2, Proposition 3.6 and Theorem 3.7.
 -/
 
@@ -67,7 +78,7 @@ section FormIndependence
 variable {𝕂 R I K B : Type*} [CommMonoidWithZero 𝕂] [CommSemiring R] [Fintype I]
   [DecidableEq I] {c : CoefficientSystem 𝕂 R} {row : K ↪ I} [Semiring B] [Algebra R B]
 
-/-- Replace the compatible form and weights of a seed at unit parameter `1` by zero, retaining
+/-- Replace the compatible form and weights of a seed at unit parameter $`1` by zero, retaining
 the exchange data and Laurent chart. -/
 def withZeroForm (s : Seed c row 1 B) : Seed c row 1 B :=
   ofLaurentChart s.state s.isNormalized s.laurentChart s.laurentChart_injective
@@ -89,7 +100,7 @@ theorem laurentChart_withZeroForm (s : Seed c row 1 B) :
     s.withZeroForm.laurentChart = s.laurentChart :=
   laurentChart_ofLaurentChart _ _ _ _
 
-/-- Seeds at unit parameter `1` with the same Laurent chart share all normalized monomials. -/
+/-- Seeds at unit parameter $`1` with the same Laurent chart share all normalized monomials. -/
 theorem monomial_eq_of_laurentChart_eq {s₁ s₂ : Seed c row 1 B}
     (hchart : s₁.laurentChart = s₂.laurentChart) (a : I →₀ ℤ) :
     s₁.chart.monomial a = s₂.chart.monomial a := by
@@ -109,7 +120,7 @@ theorem exchangeElement_withZeroForm (s : Seed c row 1 B) (k : K) :
     s.withZeroForm.exchangeElement k = s.exchangeElement k := by
   simp [exchangeElement_def]
 
-/-- Two seeds at unit parameter `1` with the same state and Laurent chart become equal once
+/-- Two seeds at unit parameter $`1` with the same state and Laurent chart become equal once
 their forms are zeroed. -/
 theorem withZeroForm_eq_of_state_eq_of_laurentChart_eq {s₁ s₂ : Seed c row 1 B}
     (hstate : s₁.state = s₂.state) (hchart : s₁.laurentChart = s₂.laurentChart) :
@@ -117,14 +128,14 @@ theorem withZeroForm_eq_of_state_eq_of_laurentChart_eq {s₁ s₂ : Seed c row 1
   refine Seed.ext (by simp [hstate]) (by simp) fun a ↦ ?_
   simpa only [withZeroForm_monomial] using monomial_eq_of_laurentChart_eq hchart a
 
-/-- Seeds at unit parameter `1` with the same state and Laurent chart have the same exchange
+/-- Seeds at unit parameter $`1` with the same state and Laurent chart have the same exchange
 elements. -/
 theorem exchangeElement_eq_of_state_eq_of_laurentChart_eq {s₁ s₂ : Seed c row 1 B}
     (hstate : s₁.state = s₂.state) (hchart : s₁.laurentChart = s₂.laurentChart) (k : K) :
     s₁.exchangeElement k = s₂.exchangeElement k := by
   simp [exchangeElement_def, hstate, monomial_eq_of_laurentChart_eq hchart]
 
-/-- Seeds at unit parameter `1` with the same Laurent chart generate the same chart algebras. -/
+/-- Seeds at unit parameter $`1` with the same Laurent chart generate the same chart algebras. -/
 theorem chartAlgebra_eq_of_laurentChart_eq {s₁ s₂ : Seed c row 1 B}
     (hchart : s₁.laurentChart = s₂.laurentChart) (S : Set {i : I // i ∉ Set.range row}) :
     s₁.chartAlgebra S = s₂.chartAlgebra S := by
@@ -142,7 +153,7 @@ theorem IsMutation.withZeroForm {s t : Seed c row 1 B} {k : K} (h : s.IsMutation
     h.coordinate_eq
   coordinate_eq_of_ne i hi := by simp only [withZeroForm_monomial, h.coordinate_eq_of_ne i hi]
 
-/-- A mutation of `s.withZeroForm` lifts uniquely to a mutation of `s`. -/
+/-- A mutation of {lean}`s.withZeroForm` lifts uniquely to a mutation of {lean}`s`. -/
 theorem IsMutation.existsUnique_of_withZeroForm {s u : Seed c row 1 B} {k : K}
     (h : s.withZeroForm.IsMutation k u) : ∃! t, s.IsMutation k t ∧ t.withZeroForm = u := by
   have hu : IsUnit (s.exchangeElement k) := by
@@ -158,7 +169,7 @@ theorem IsMutationWord.withZeroForm {s t : Seed c row 1 B} {w : List K}
   | nil => exact .nil _
   | cons hk _ ih => exact .cons hk.withZeroForm ih
 
-/-- An admitted mutation word from `s.withZeroForm` lifts to `s`. -/
+/-- An admitted mutation word from {lean}`s.withZeroForm` lifts to {lean}`s`. -/
 theorem IsMutationWord.exists_of_withZeroForm {s u : Seed c row 1 B} {w : List K}
     (h : s.withZeroForm.IsMutationWord w u) : ∃ t, s.IsMutationWord w t ∧ t.withZeroForm = u := by
   generalize hs0 : s.withZeroForm = s₀ at h
@@ -176,14 +187,14 @@ theorem Reachable.withZeroForm {s t : Seed c row 1 B} (h : s.Reachable t) :
   obtain ⟨w, hw⟩ := reachable_iff_exists_isMutationWord.mp h
   exact hw.withZeroForm.reachable
 
-/-- Any seed reachable from `s.withZeroForm` lifts to a seed reachable from `s`. -/
+/-- Any seed reachable from {lean}`s.withZeroForm` lifts to a seed reachable from {lean}`s`. -/
 theorem Reachable.exists_of_withZeroForm {s u : Seed c row 1 B} (h : s.withZeroForm.Reachable u) :
     ∃ t, s.Reachable t ∧ t.withZeroForm = u := by
   obtain ⟨w, hw⟩ := reachable_iff_exists_isMutationWord.mp h
   obtain ⟨t, ht, htu⟩ := hw.exists_of_withZeroForm
   exact ⟨t, ht.reachable, htu⟩
 
-/-- Admitted mutation words transport between seeds at unit parameter `1` with the same state
+/-- Admitted mutation words transport between seeds at unit parameter $`1` with the same state
 and Laurent chart, preserving the target state and Laurent chart. -/
 theorem IsMutationWord.exists_of_state_eq_of_laurentChart_eq {s₁ s₂ t₁ : Seed c row 1 B}
     {w : List K} (h : s₁.IsMutationWord w t₁) (hstate : s₁.state = s₂.state)
@@ -209,7 +220,7 @@ theorem clusterVariables_withZeroForm (s : Seed c row 1 B) :
   · rintro ⟨t, ht, k, rfl⟩
     exact ⟨t.withZeroForm, ht.withZeroForm, k, by simp⟩
 
-/-- Seeds at unit parameter `1` with the same state and Laurent chart have the same cluster
+/-- Seeds at unit parameter $`1` with the same state and Laurent chart have the same cluster
 variables. -/
 theorem clusterVariables_eq_of_state_eq_of_laurentChart_eq {s₁ s₂ : Seed c row 1 B}
     (hstate : s₁.state = s₂.state) (hchart : s₁.laurentChart = s₂.laurentChart) :
@@ -226,7 +237,7 @@ theorem clusterAlgebra_withZeroForm (s : Seed c row 1 B)
     clusterVariables_withZeroForm, frozenAlgebra_def, frozenAlgebra_def]
   simp only [withZeroForm_monomial]
 
-/-- Seeds at unit parameter `1` with the same state and Laurent chart have the same cluster
+/-- Seeds at unit parameter $`1` with the same state and Laurent chart have the same cluster
 algebra. -/
 theorem clusterAlgebra_eq_of_state_eq_of_laurentChart_eq {s₁ s₂ : Seed c row 1 B}
     (hstate : s₁.state = s₂.state) (hchart : s₁.laurentChart = s₂.laurentChart)
@@ -248,7 +259,7 @@ theorem upperClusterAlgebra_withZeroForm (s : Seed c row 1 B)
   · obtain ⟨t, ht, rfl⟩ := hu.exists_of_withZeroForm
     simpa only [chartAlgebra_eq_of_laurentChart_eq (laurentChart_withZeroForm t)] using h t ht
 
-/-- Seeds at unit parameter `1` with the same state and Laurent chart have the same upper
+/-- Seeds at unit parameter $`1` with the same state and Laurent chart have the same upper
 cluster algebra. -/
 theorem upperClusterAlgebra_eq_of_state_eq_of_laurentChart_eq {s₁ s₂ : Seed c row 1 B}
     (hstate : s₁.state = s₂.state) (hchart : s₁.laurentChart = s₂.laurentChart)
@@ -270,7 +281,7 @@ theorem upperBound_withZeroForm (s : Seed c row 1 B)
   · obtain ⟨t, ht, rfl⟩ := hu.existsUnique_of_withZeroForm.exists
     simpa only [chartAlgebra_eq_of_laurentChart_eq (laurentChart_withZeroForm t)] using h k t ht
 
-/-- Seeds at unit parameter `1` with the same state and Laurent chart have the same one-step
+/-- Seeds at unit parameter $`1` with the same state and Laurent chart have the same one-step
 upper bound. -/
 theorem upperBound_eq_of_state_eq_of_laurentChart_eq {s₁ s₂ : Seed c row 1 B}
     (hstate : s₁.state = s₂.state) (hchart : s₁.laurentChart = s₂.laurentChart)
@@ -285,7 +296,7 @@ section ClassicalBinary
 
 variable {K J : Type*} [Fintype K] [Fintype J] [DecidableEq K] [DecidableEq J]
 
-/-- The canonical geometric binary seed over `ℤ` in the polynomial fraction field. -/
+/-- The canonical geometric binary seed over $`\mathbb{Z}` in the polynomial fraction field. -/
 def classicalBinary (B : ExchangeMatrix (Function.Embedding.inl : K ↪ K ⊕ J)) :
     Seed (CoefficientSystem.trivial ℤ) (Function.Embedding.inl : K ↪ K ⊕ J) 1
       (FractionRing (MvPolynomial (K ⊕ J) ℤ)) :=
@@ -570,8 +581,8 @@ section Principal
 
 variable {K : Type*} [Fintype K] [DecidableEq K]
 
-/-- The canonical classical principal binary seed over `ℤ` in
-`FractionRing (MvPolynomial (K ⊕ K) ℤ)`. -/
+/-- The canonical classical principal binary seed over $`\mathbb{Z}` in
+{lean}`FractionRing (MvPolynomial (K ⊕ K) ℤ)`. -/
 def classicalPrincipal (B : ExchangeMatrix (Function.Embedding.refl K)) :
     Seed (CoefficientSystem.trivial ℤ) (Function.Embedding.inl : K ↪ K ⊕ K) 1
       (FractionRing (MvPolynomial (K ⊕ K) ℤ)) :=
@@ -636,7 +647,7 @@ variable {K : Type*} [DecidableEq K]
 
 variable [Fintype K]
 
-/-- **Classical principal Laurentness**: the unique integral Laurent polynomial representing
+/-- *Classical principal Laurentness*: the unique integral Laurent polynomial representing
 the subtraction-free principal coordinate after a finite mutation word. -/
 def principalLaurent (B : ExchangeMatrix (Function.Embedding.refl K)) (w : List K) (j : K) :
     LaurentRing ℤ (K ⊕ K) :=
@@ -645,7 +656,7 @@ def principalLaurent (B : ExchangeMatrix (Function.Embedding.refl K)) (w : List 
     (Seed.existsUnique_isMutationWord_classicalBinary B.principalExtension w).choose_spec.1
   (Seed.classicalPrincipal B).classicalLaurentExpansion ht.reachable (Sum.inl j)
 
-/-- Evaluating `principalLaurent` in the polynomial fraction field gives the subtraction-free
+/-- Evaluating {name}`principalLaurent` in the polynomial fraction field gives the subtraction-free
 principal coordinate. -/
 @[simp]
 theorem toPolynomialFractionRing_principalLaurent
@@ -660,7 +671,7 @@ theorem toPolynomialFractionRing_principalLaurent
     (Seed.classicalPrincipal B).laurentChart_classicalLaurentExpansion ht.reachable (Sum.inl j),
     hcoord]
 
-/-- `principalLaurent` is the unique Laurent polynomial representing the subtraction-free
+/-- {name}`principalLaurent` is the unique Laurent polynomial representing the subtraction-free
 principal coordinate in the polynomial fraction field. -/
 theorem principalLaurent_unique (B : ExchangeMatrix (Function.Embedding.refl K))
     (w : List K) (j : K) {p : LaurentRing ℤ (K ⊕ K)}
@@ -670,7 +681,7 @@ theorem principalLaurent_unique (B : ExchangeMatrix (Function.Embedding.refl K))
   LaurentRing.toPolynomialFractionRing_injective
     (hp.trans (B.toPolynomialFractionRing_principalLaurent w j).symm)
 
-/-- In the Laurent fraction field, `principalLaurent` agrees with the subtraction-free
+/-- In the Laurent fraction field, {name}`principalLaurent` agrees with the subtraction-free
 principal coordinate. -/
 theorem algebraMap_principalLaurent (B : ExchangeMatrix (Function.Embedding.refl K))
     (w : List K) (j : K) :
@@ -680,20 +691,21 @@ theorem algebraMap_principalLaurent (B : ExchangeMatrix (Function.Embedding.refl
   QsfZero.algebraMap_eq_toLaurentFractionRing_of_toPolynomialFractionRing_eq
     (B.toPolynomialFractionRing_principalLaurent w j)
 
-/-- Every `principalLaurent` has nonnegative exponents in the principal coefficient variables. -/
+/-- Every {name}`principalLaurent` has nonnegative exponents in the principal coefficient variables.
+-/
 theorem principalLaurent_mem_partiallyLaurent (B : ExchangeMatrix (Function.Embedding.refl K))
     (w : List K) (j : K) :
     B.principalLaurent w j ∈ LaurentRing.partiallyLaurent ℤ (Set.range Sum.inl) :=
   (Seed.classicalPrincipal B).classicalLaurentExpansion_mem_partiallyLaurent _ (Sum.inl j)
 
-/-- Before any mutations, `principalLaurent` is the initial mutable variable. -/
+/-- Before any mutations, {name}`principalLaurent` is the initial mutable variable. -/
 @[simp]
 theorem principalLaurent_nil (B : ExchangeMatrix (Function.Embedding.refl K)) (j : K) :
     B.principalLaurent [] j = LaurentRing.X (Sum.inl j) := by
   symm
   exact B.principalLaurent_unique [] j (by simp)
 
-/-- Appending a mutation leaves each nonpivot `principalLaurent` unchanged. -/
+/-- Appending a mutation leaves each nonpivot {name}`principalLaurent` unchanged. -/
 @[simp]
 theorem principalLaurent_append_singleton_of_ne
     (B : ExchangeMatrix (Function.Embedding.refl K)) (w : List K) {j k : K} (h : j ≠ k) :
@@ -733,7 +745,7 @@ private theorem toPolynomialFractionRing_prod_principal_pow
     rw [map_pow, LaurentRing.toPolynomialFractionRing_X, hrw]
     simp [cMatrix_apply]
 
-/-- The integral exchange recurrence satisfied by `principalLaurent`. -/
+/-- The integral exchange recurrence satisfied by {name}`principalLaurent`. -/
 theorem principalLaurent_append_singleton_mul (B : ExchangeMatrix (Function.Embedding.refl K))
     (w : List K) (k : K) :
     B.principalLaurent (w ++ [k]) k * B.principalLaurent w k =
@@ -769,7 +781,7 @@ theorem principalLaurent_append_singleton_mul (B : ExchangeMatrix (Function.Embe
   simpa only [toPolynomialFractionRing_principalLaurent, Function.comp_def] using hval
 
 /-- After regrouping the principal coefficient variables into the base ring, every coefficient
-of `principalLaurent` is an ordinary polynomial in `ℤ[u_i]`. -/
+of {name}`principalLaurent` is an ordinary polynomial in $`\mathbb{Z}[u_i]`. -/
 theorem sumAlgEquiv_principalLaurent_coeff_mem_partiallyLaurent
     (B : ExchangeMatrix (Function.Embedding.refl K)) (w : List K) (j : K) (a : K →₀ ℤ) :
     (LaurentRing.sumAlgEquiv ℤ K K (B.principalLaurent w j)).coeff a ∈
@@ -786,16 +798,16 @@ open CoefficientSemifield
 
 variable {P : Type*} [CoefficientSemifield P]
 
-/-- The formal integral Laurent representative over `ℤ[P]` of the `j`-th cluster variable
-reached along `w` from initial coefficients `y`, for a seed without frozen variables
-(`row = Embedding.refl K`): specialize the principal coefficient variables of
-`principalLaurent` to `y` and divide by the realized F-polynomial value. -/
+/-- The formal integral Laurent representative over $`\mathbb{Z}[P]` of the {lean}`j`-th cluster
+variable reached along {lean}`w` from initial coefficients {lean}`y`, for a seed without frozen
+variables (row embedding {lean}`Function.Embedding.refl K`): specialize the principal coefficient
+variables of {name}`principalLaurent` to {lean}`y` and divide by the realized F-polynomial value. -/
 def normalizedLaurent (B : ExchangeMatrix (Function.Embedding.refl K)) (y : K → P)
     (w : List K) (j : K) : LaurentRing (MonoidAlgebra ℤ P) K :=
   MonoidAlgebra.of ℤ P (Qsf.eval y (B.principalFPolynomial w j))⁻¹ •
     LaurentRing.specializeCoeff y (B.principalLaurent w j)
 
-/-- Unfolds `normalizedLaurent`. -/
+/-- Unfolds {name}`normalizedLaurent`. -/
 theorem normalizedLaurent_def (B : ExchangeMatrix (Function.Embedding.refl K)) (y : K → P)
     (w : List K) (j : K) :
     B.normalizedLaurent y w j =
@@ -803,7 +815,8 @@ theorem normalizedLaurent_def (B : ExchangeMatrix (Function.Embedding.refl K)) (
         LaurentRing.specializeCoeff y (B.principalLaurent w j) :=
   (rfl)
 
-/-- Before any mutations, the formal Laurent representative is the initial variable `X j`. -/
+/-- Before any mutations, the formal Laurent representative is the initial variable
+{lean}`(LaurentRing.X j : LaurentRing (MonoidAlgebra ℤ P) K)`. -/
 @[simp]
 theorem normalizedLaurent_nil (B : ExchangeMatrix (Function.Embedding.refl K)) (y : K → P)
     (j : K) :
@@ -819,7 +832,7 @@ theorem normalizedLaurent_append_singleton_of_ne
   simp [normalizedLaurent_def, h]
 
 /-- Coefficient-semifield homomorphisms commute with forming the formal Laurent
-representatives over `ℤ[P]`. -/
+representatives over $`\mathbb{Z}[P]`. -/
 @[simp]
 theorem mapRingHom_normalizedLaurent {Q : Type*} [CoefficientSemifield Q]
     (B : ExchangeMatrix (Function.Embedding.refl K)) (y : K → P)
@@ -837,8 +850,9 @@ end ExchangeMatrix
 
 namespace Seed
 
-/-- Every mutable coordinate reached along a mutation word in `classicalPrincipal` is the
-fraction-field image of `principalLaurent`. -/
+/-- Every mutable coordinate reached along a mutation word in {name}`classicalPrincipal` is the
+fraction-field image of {name (full := TauCeti.ExchangeMatrix.principalLaurent)}`principalLaurent`.
+-/
 theorem IsMutationWord.coordinate_classicalPrincipal_eq {K : Type*} [Fintype K] [DecidableEq K]
     {B : ExchangeMatrix (Function.Embedding.refl K)} {w : List K}
     {t : Seed (CoefficientSystem.trivial ℤ) (Function.Embedding.inl : K ↪ K ⊕ K) 1
@@ -859,7 +873,7 @@ end Seed
 section RankOneCheck
 
 /-- For every rank-one exchange matrix, the first mutated principal coordinate has integral
-Laurent representative `(1 + u) / x`. -/
+Laurent representative $`(1 + u) / x`. -/
 theorem ExchangeMatrix.principalLaurent_unit_singleton
     (B : ExchangeMatrix (Function.Embedding.refl Unit)) :
     B.principalLaurent [()] () =

@@ -12,70 +12,76 @@ public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.DirectSum
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.LeftRegular
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Quotient
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix coefficients under the two-sided regular coaction
 
-Let `M` be a finite projective right comodule over a Hopf algebra `H`, for instance a finite
-dimensional representation of an affine group `G` with coordinate algebra `H`. The matrix
-coefficient `c(φ, m) = (φ ⊗ id) ρ(m)` is the function `g ↦ φ(g m)`, and the two-sided regular
-action `((a, b) · f)(g) = f(a⁻¹ g b)` of `G × G` sends it to the matrix coefficient of the
-contragredient translate `a · φ = φ ∘ a⁻¹` and the translate `b m`:
+Let $`M` be a finite projective right comodule over a Hopf algebra $`H`, for instance a finite
+dimensional representation of an affine group $`G` with coordinate algebra $`H`. The matrix
+coefficient $`c(\varphi, m) = (\varphi \otimes id) \rho(m)` is the function
+$`g \mapsto \varphi(g m)`, and the two-sided regular action $`((a, b) \cdot f)(g) = f(a^{-1} g b)`
+of $`G \times G` sends it to the matrix coefficient of the contragredient translate
+$`a \cdot \varphi = \varphi \circ a^{-1}` and the translate $`b m`:
 
-```text
+```
 ((a, b) · c(φ, m))(g) = φ(a⁻¹ g b m) = c(a · φ, b m)(g).
 ```
 
-In coordinates, the two-sided regular coaction `TauCeti.Comodule.biregularCoact` of a matrix
+In coordinates, the two-sided regular coaction {name}`TauCeti.Comodule.biregularCoact` of a matrix
 coefficient is
 
-```text
+```
 biregularCoact (c(φ, m)) = ∑ c(φ₀, m₀) ⊗ (φ₁ ⊗ m₁),
 ```
 
-where `dualCoact φ = ∑ φ₀ ⊗ φ₁` and `ρ(m) = ∑ m₀ ⊗ m₁`. So the coefficient map `M* ⊗ M → H` is
-a morphism of comodules over `H ⊗ H`, from the external tensor product of the dual comodule
-`M*` and `M` to the two-sided regular comodule: the first factor of `G × G` acts on `M*` and the
-second on `M`. The same holds for the coefficient map `⨁ᵢ Mᵢ* ⊗ Mᵢ → H` of a family of
-comodules, which is the map of the algebraic Peter–Weyl theorem.
+where $`\operatorname{dualCoact}(\varphi) = \sum \varphi_0 \otimes \varphi_1` and
+$`\rho(m) = \sum m_0 \otimes m_1`. So the coefficient map $`M^* \otimes M \to H` is a morphism of
+comodules over $`H \otimes H`, from the external tensor product of the dual comodule $`M^*` and $`M`
+to the two-sided regular comodule: the first factor of $`G \times G` acts on $`M^*` and the second
+on $`M`. The same holds for the coefficient map $`\bigoplus_i M_i^* \otimes M_i \to H` of a family
+of comodules, which is the map of the algebraic Peter–Weyl theorem.
 
-The coefficient map does not distinguish `φ ⊗ f m` from `(φ ∘ f) ⊗ m`, for a comodule
-endomorphism `f` of `M`: it factors through the tensor product `M* ⊗_E M` balanced over the ring
-`E` of comodule endomorphisms of `M`. The transpose of `f` is a comodule endomorphism of `M*`, so
-`G × G` preserves these balancing relations: they form a subcomodule of the external tensor
-product (`TauCeti.Comodule.balancingSubcomodule`). Hence `M* ⊗_E M` is a comodule over `H ⊗ H`
-(`TauCeti.Comodule.balancedDualTensor`), the first factor of `G × G` still acting on `M*` and the
-second on `M`, and the coefficient map `M* ⊗_E M → H` is a morphism of comodules over `H ⊗ H`
-(`TauCeti.Comodule.balancedMatrixCoefficientTensorHom`). The same holds for the coefficient map
-`⨁ᵢ Mᵢ* ⊗_{Eᵢ} Mᵢ → H` of a family, which is the map of the algebraic Peter–Weyl theorem over a
-field that need not be algebraically closed.
+The coefficient map does not distinguish $`\varphi \otimes f m` from $`(\varphi \circ f) \otimes m`,
+for a comodule endomorphism $`f` of $`M`: it factors through the tensor product $`M^* \otimes_E M`
+balanced over the ring $`E` of comodule endomorphisms of $`M`. The transpose of $`f` is a comodule
+endomorphism of $`M^*`, so $`G \times G` preserves these balancing relations: they form a
+subcomodule of the external tensor product ({forward}`TauCeti.Comodule.balancingSubcomodule`). Hence
+$`M^* \otimes_E M` is a comodule over $`H \otimes H`
+({forward}`TauCeti.Comodule.balancedDualTensor`), the first factor of $`G \times G` still acting on
+$`M^*` and the second on $`M`, and the coefficient map $`M^* \otimes_E M \to H` is a morphism of
+comodules over $`H \otimes H` ({forward}`TauCeti.Comodule.balancedMatrixCoefficientTensorHom`). The
+same holds for the coefficient map $`\bigoplus_i M_i^* \otimes_{E_i} M_i \to H` of a family, which
+is the map of the algebraic Peter–Weyl theorem over a field that need not be algebraically closed.
 
 ## Main declarations
 
-* `TauCeti.Comodule.biregularCoact_matrixCoefficient`: the two-sided regular coaction of a matrix
-  coefficient.
-* `TauCeti.Comodule.biregularCoact_matrixCoefficient_eq_sum`: in a basis `(eⱼ)`,
-  `biregularCoact (c(φ, m)) = ∑ⱼ ∑ₗ c(eⱼ*, eₗ) ⊗ (S(c(φ, eⱼ)) ⊗ c(eₗ*, m))`.
-* `TauCeti.Comodule.matrixCoefficientTensorHom`: the coefficient map `M* ⊗ M → H` as a morphism
-  of comodules over `H ⊗ H`.
-* `TauCeti.Comodule.directSumMatrixCoefficientTensorHom`: the assembled coefficient map
-  `⨁ᵢ Mᵢ* ⊗ Mᵢ → H` as a morphism of comodules over `H ⊗ H`.
-* `TauCeti.Comodule.balancingSubcomodule`: the balancing relations of `M* ⊗ M`, as a subcomodule
-  over `H ⊗ H`.
-* `TauCeti.Comodule.balancedDualTensor`: the comodule structure over `H ⊗ H` on the tensor product
-  `M* ⊗_E M` balanced over the ring `E` of comodule endomorphisms of `M`.
-* `TauCeti.Comodule.balancedDualTensorMkQ`: the quotient map `M* ⊗ M → M* ⊗_E M` as a morphism of
-  comodules over `H ⊗ H`.
-* `TauCeti.Comodule.balancedMatrixCoefficientTensorHom`: the coefficient map `M* ⊗_E M → H` as a
-  morphism of comodules over `H ⊗ H`.
-* `TauCeti.Comodule.biregularCoact_balancedMatrixCoefficientTensor`: the coefficient map on
-  `M* ⊗_E M` intertwines that coaction with the two-sided regular coaction.
-* `TauCeti.Comodule.directSumBalancedMatrixCoefficientTensorHom`: the assembled coefficient map
-  `⨁ᵢ Mᵢ* ⊗_{Eᵢ} Mᵢ → H` as a morphism of comodules over `H ⊗ H`.
+* {forward}`TauCeti.Comodule.biregularCoact_matrixCoefficient`: the two-sided regular coaction of a
+  matrix coefficient.
+* {forward}`TauCeti.Comodule.biregularCoact_matrixCoefficient_eq_sum`: in a basis $`(e_j)`,
+  $`\operatorname{biregularCoact}(c(\varphi, m)) = \sum_j \sum_l c(e_j^*, e_l) \otimes (S(c(\varphi, e_j)) \otimes c(e_l^*, m))`.
+* {forward}`TauCeti.Comodule.matrixCoefficientTensorHom`: the coefficient map $`M^* \otimes M \to H`
+  as a morphism of comodules over $`H \otimes H`.
+* {forward}`TauCeti.Comodule.directSumMatrixCoefficientTensorHom`: the assembled coefficient map
+  $`\bigoplus_i M_i^* \otimes M_i \to H` as a morphism of comodules over $`H \otimes H`.
+* {forward}`TauCeti.Comodule.balancingSubcomodule`: the balancing relations of $`M^* \otimes M`, as
+  a subcomodule over $`H \otimes H`.
+* {forward}`TauCeti.Comodule.balancedDualTensor`: the comodule structure over $`H \otimes H` on the
+  tensor product $`M^* \otimes_E M` balanced over the ring $`E` of comodule endomorphisms of $`M`.
+* {forward}`TauCeti.Comodule.balancedDualTensorMkQ`: the quotient map
+  $`M^* \otimes M \to M^* \otimes_E M` as a morphism of comodules over $`H \otimes H`.
+* {forward}`TauCeti.Comodule.balancedMatrixCoefficientTensorHom`: the coefficient map
+  $`M^* \otimes_E M \to H` as a morphism of comodules over $`H \otimes H`.
+* {forward}`TauCeti.Comodule.biregularCoact_balancedMatrixCoefficientTensor`: the coefficient map on
+  $`M^* \otimes_E M` intertwines that coaction with the two-sided regular coaction.
+* {forward}`TauCeti.Comodule.directSumBalancedMatrixCoefficientTensorHom`: the assembled coefficient
+  map $`\bigoplus_i M_i^* \otimes_{E_i} M_i \to H` as a morphism of comodules over $`H \otimes H`.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., I.2.7 and I.3.7.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., I.2.7 and I.3.7.
 -/
 
 public section
@@ -97,10 +103,11 @@ section Single
 variable {M : Type w} [AddCommMonoid M] [Module R M] [Comodule R H M]
 variable [Module.Finite R M] [Module.Projective R M]
 
-/-- **Two-sided translation of matrix coefficients.** The two-sided regular coaction of a matrix
-coefficient `c(φ, m)` is `∑ c(φ₀, m₀) ⊗ (φ₁ ⊗ m₁)`, where `∑ φ₀ ⊗ φ₁` is the dual coaction of `φ`
-and `∑ m₀ ⊗ m₁` is the coaction of `m`: on points, `g ↦ φ(a⁻¹ g b m)` is the coefficient of
-`b m` against the contragredient translate `a · φ = φ ∘ a⁻¹`. -/
+/-- *Two-sided translation of matrix coefficients.* The two-sided regular coaction of a matrix
+coefficient $`c(\varphi, m)` is $`\sum c(\varphi_0, m_0) \otimes (\varphi_1 \otimes m_1)`, where
+$`\sum \varphi_0 \otimes \varphi_1` is the dual coaction of {lean}`φ` and $`\sum m_0 \otimes m_1` is
+the coaction of {lean}`m`: on points, $`g \mapsto \varphi(a^{-1} g b m)` is the coefficient of
+$`b m` against the contragredient translate $`a \cdot \varphi = \varphi \circ a^{-1}`. -/
 theorem biregularCoact_matrixCoefficient (φ : Module.Dual R M) (m : M) :
     biregularCoact R H (matrixCoefficient (C := H) φ m) =
       (matrixCoefficientTensor (R := R) (C := H) (M := M)).rTensor (H ⊗[R] H)
@@ -117,8 +124,9 @@ theorem biregularCoact_matrixCoefficient (φ : Module.Dual R M) (m : M) :
     | tmul ψ h => simp
 
 omit [Module.Finite R M] [Module.Projective R M] in
-/-- **Two-sided translation of matrix coefficients in a basis.** For a basis `(eⱼ)` of `M`, the
-two-sided regular coaction of `c(φ, m)` is `∑ⱼ ∑ₗ c(eⱼ*, eₗ) ⊗ (S(c(φ, eⱼ)) ⊗ c(eₗ*, m))`. -/
+/-- *Two-sided translation of matrix coefficients in a basis.* For a basis $`(e_j)` of {lean}`M`,
+the two-sided regular coaction of $`c(\varphi, m)` is
+$`\sum_j \sum_l c(e_j^*, e_l) \otimes (S(c(\varphi, e_j)) \otimes c(e_l^*, m))`. -/
 theorem biregularCoact_matrixCoefficient_eq_sum {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι R M) (φ : Module.Dual R M) (m : M) :
     biregularCoact R H (matrixCoefficient (C := H) φ m) =
@@ -132,8 +140,8 @@ theorem biregularCoact_matrixCoefficient_eq_sum {ι : Type*} [Fintype ι] [Decid
     coact_eq_sum_basis_matrixCoefficient (C := H) b m, TensorProduct.sum_tmul,
     TensorProduct.tmul_sum]
 
-/-- The coefficient map `M* ⊗ M → H` intertwines the external coaction of the dual comodule `M*`
-and `M` with the two-sided regular coaction. -/
+/-- The coefficient map $`M^* \otimes M \to H` intertwines the external coaction of the dual
+comodule $`M^*` and {lean}`M` with the two-sided regular coaction. -/
 theorem biregularCoact_matrixCoefficientTensor (z : Module.Dual R M ⊗[R] M) :
     letI := dual R H M
     biregularCoact R H (matrixCoefficientTensor (C := H) z) =
@@ -147,11 +155,12 @@ theorem biregularCoact_matrixCoefficientTensor (z : Module.Dual R M ⊗[R] M) :
       dual_coact]
 
 variable (R H M) in
-/-- The coefficient map `M* ⊗ M → H`, `φ ⊗ m ↦ c(φ, m)`, as a morphism of comodules over
-`H ⊗ H`, from the external tensor product of the dual comodule `M*` and `M` to the two-sided
-regular comodule. For a representation `M` of an affine group `G`, the map
-`φ ⊗ m ↦ (g ↦ φ(g m))` is equivariant for the action `((a, b) · f)(g) = f(a⁻¹ g b)` of `G × G`,
-the first factor acting on `M*` and the second on `M`. -/
+/-- The coefficient map $`M^* \otimes M \to H`, $`\varphi \otimes m \mapsto c(\varphi, m)`, as a
+morphism of comodules over $`H \otimes H`, from the external tensor product of the dual comodule
+$`M^*` and {lean}`M` to the two-sided regular comodule. For a representation {lean}`M` of an affine
+group $`G`, the map $`\varphi \otimes m \mapsto (g \mapsto \varphi(g m))` is equivariant for the
+action $`((a, b) \cdot f)(g) = f(a^{-1} g b)` of $`G \times G`, the first factor acting on $`M^*`
+and the second on {lean}`M`. -/
 def matrixCoefficientTensorHom :
     letI := dual R H M
     letI := externalTensor (R := R) (B := H) (C := H) (M := Module.Dual R M) (N := M)
@@ -165,7 +174,8 @@ def matrixCoefficientTensorHom :
       rw [LinearMap.comp_apply, LinearMap.comp_apply, externalTensor_coact, biregular_coact,
         biregularCoact_matrixCoefficientTensor, LinearMap.rTensor_def] }
 
-/-- The underlying linear map of `matrixCoefficientTensorHom` is `matrixCoefficientTensor`. -/
+/-- The underlying linear map of {name}`matrixCoefficientTensorHom` is
+{name}`matrixCoefficientTensor`. -/
 @[simp]
 theorem matrixCoefficientTensorHom_toLinearMap :
     letI := dual R H M
@@ -174,7 +184,7 @@ theorem matrixCoefficientTensorHom_toLinearMap :
     (matrixCoefficientTensorHom R H M).toLinearMap = matrixCoefficientTensor :=
   (rfl)
 
-/-- Evaluating `matrixCoefficientTensorHom` is `matrixCoefficientTensor`. -/
+/-- Evaluating {name}`matrixCoefficientTensorHom` is {name}`matrixCoefficientTensor`. -/
 @[simp]
 theorem matrixCoefficientTensorHom_apply (z : Module.Dual R M ⊗[R] M) :
     letI := dual R H M
@@ -192,12 +202,12 @@ variable {ι : Type*} [DecidableEq ι] (M : ι → Type*) [∀ i, AddCommMonoid 
   [∀ i, Module.Projective R (M i)]
 
 variable (R H) in
-/-- The assembled coefficient map `⨁ᵢ Mᵢ* ⊗ Mᵢ → H` of a family of finite projective comodules,
-as a morphism of comodules over `H ⊗ H`, from the direct sum of the external tensor products of
-the dual comodules `Mᵢ*` and the `Mᵢ` to the two-sided regular comodule. For representations
-`Mᵢ` of an affine group `G`, the map is equivariant for the action
-`((a, b) · f)(g) = f(a⁻¹ g b)` of `G × G`, the first factor acting on the `Mᵢ*` and the second on
-the `Mᵢ`. -/
+/-- The assembled coefficient map $`\bigoplus_i M_i^* \otimes M_i \to H` of a family of finite
+projective comodules, as a morphism of comodules over $`H \otimes H`, from the direct sum of the
+external tensor products of the dual comodules $`M_i^*` and the $`M_i` to the two-sided regular
+comodule. For representations $`M_i` of an affine group $`G`, the map is equivariant for the action
+$`((a, b) \cdot f)(g) = f(a^{-1} g b)` of $`G \times G`, the first factor acting on the $`M_i^*` and
+the second on the $`M_i`. -/
 def directSumMatrixCoefficientTensorHom :
     letI : ∀ i, Comodule R (H ⊗[R] H) (Module.Dual R (M i) ⊗[R] M i) := fun i ↦
       letI := dual R H (M i)
@@ -212,8 +222,8 @@ def directSumMatrixCoefficientTensorHom :
   directSumDesc (fun i ↦ Module.Dual R (M i) ⊗[R] M i) fun i ↦
     matrixCoefficientTensorHom R H (M i)
 
-/-- The underlying linear map of `directSumMatrixCoefficientTensorHom` is
-`directSumMatrixCoefficientTensor`. -/
+/-- The underlying linear map of {name}`directSumMatrixCoefficientTensorHom` is
+{name}`directSumMatrixCoefficientTensor`. -/
 @[simp]
 theorem directSumMatrixCoefficientTensorHom_toLinearMap :
     letI : ∀ i, Comodule R (H ⊗[R] H) (Module.Dual R (M i) ⊗[R] M i) := fun i ↦
@@ -233,9 +243,9 @@ theorem directSumMatrixCoefficientTensorHom_toLinearMap :
     Hom.coe_toLinearMap, directSumMatrixCoefficientTensorHom, directSumDesc_lof,
     matrixCoefficientTensorHom_apply]
 
-/-- **Two-sided equivariance of the assembled coefficient map.** The coefficient map
-`⨁ᵢ Mᵢ* ⊗ Mᵢ → H` intertwines the direct sum of the external coactions of the dual comodules
-`Mᵢ*` and the `Mᵢ` with the two-sided regular coaction. -/
+/-- *Two-sided equivariance of the assembled coefficient map.* The coefficient map
+$`\bigoplus_i M_i^* \otimes M_i \to H` intertwines the direct sum of the external coactions of the
+dual comodules $`M_i^*` and the $`M_i` with the two-sided regular coaction. -/
 theorem biregularCoact_directSumMatrixCoefficientTensor
     (x : ⨁ i, Module.Dual R (M i) ⊗[R] M i) :
     letI : ∀ i, Comodule R (H ⊗[R] H) (Module.Dual R (M i) ⊗[R] M i) := fun i ↦
@@ -269,8 +279,8 @@ section Single
 variable {M : Type w} [AddCommGroup M] [Module R M] [Comodule R H M]
 variable [Module.Finite R M] [Module.Projective R M]
 
-/-- Modulo the balancing relations, the external coactions of `(φ ∘ f) ⊗ m` and of `φ ⊗ f m`
-agree, for a comodule endomorphism `f` of `M`. -/
+/-- Modulo the balancing relations, the external coactions of $`(\varphi \circ f) \otimes m` and of
+$`\varphi \otimes f m` agree, for a comodule endomorphism {lean}`f` of {lean}`M`. -/
 private theorem rTensor_mkQ_externalCoact_op_smul_tmul (f : Hom R H M M) (φ : Module.Dual R M)
     (m : M) :
     letI := dual R H M
@@ -301,7 +311,7 @@ private theorem rTensor_mkQ_externalCoact_op_smul_tmul (f : Hom R H M M) (φ : M
   rw [← h₁, ← h₂, ← LinearMap.rTensor_comp_apply, ← LinearMap.rTensor_comp_apply, hmkQ]
 
 /-- The external coaction of a combination of balancing relations is a combination of tensors of
-balancing relations with elements of `H ⊗ H`. -/
+balancing relations with elements of $`H \otimes H`. -/
 private theorem externalCoact_mem_range_map_subtype_balancedTensorRelations
     {z : Module.Dual R M ⊗[R] M}
     (hz : z ∈ balancedTensorRelations R (Hom R H M M) (Module.Dual R M) M) :
@@ -330,14 +340,15 @@ private theorem externalCoact_mem_range_map_subtype_balancedTensorRelations
     (balancedTensorRelations R (Hom R H M M) (Module.Dual R M) M)).le hz'
 
 variable (R H M) in
-/-- The balancing relations of `M* ⊗ M`, for a finite projective comodule `M` over a Hopf algebra
-`H`, as a subcomodule over `H ⊗ H` of the external tensor product of the dual comodule `M*` and
-`M`. For a representation `M` of an affine group `G`, the span of the relations
-`(φ ∘ f) ⊗ m - φ ⊗ f m`, for `G`-endomorphisms `f` of `M`, is stable under `G × G`, because `f`
-and its transpose are equivariant.
+/-- The balancing relations of $`M^* \otimes M`, for a finite projective comodule {lean}`M` over a
+Hopf algebra {lean}`H`, as a subcomodule over $`H \otimes H` of the external tensor product of the
+dual comodule $`M^*` and {lean}`M`. For a representation {lean}`M` of an affine group $`G`, the span
+of the relations $`(\varphi \circ f) \otimes m - \varphi \otimes f m`, for $`G`-endomorphisms $`f`
+of {lean}`M`, is stable under $`G \times G`, because $`f` and its transpose are equivariant.
 
-Its underlying submodule is `TauCeti.balancedTensorRelations`, taken over the ring of comodule
-endomorphisms of `M`, so that the quotient comodule has carrier `TauCeti.BalancedTensorProduct`. -/
+Its underlying submodule is {name}`TauCeti.balancedTensorRelations`, taken over the ring of comodule
+endomorphisms of {lean}`M`, so that the quotient comodule has carrier
+{name}`TauCeti.BalancedTensorProduct`. -/
 def balancingSubcomodule :
     letI := dual R H M
     letI := externalTensor (R := R) (B := H) (C := H) (M := Module.Dual R M) (N := M)
@@ -349,8 +360,9 @@ def balancingSubcomodule :
       rw [externalTensor_coact]
       exact externalCoact_mem_range_map_subtype_balancedTensorRelations hz
 
-/-- The submodule underlying the subcomodule of balancing relations is the submodule of relations
-of the tensor product of `M*` and `M` balanced over the ring of comodule endomorphisms of `M`. -/
+/-- The submodule underlying the subcomodule of balancing relations is the submodule of relations of
+the tensor product of $`M^*` and {lean}`M` balanced over the ring of comodule endomorphisms of
+{lean}`M`. -/
 @[simp]
 theorem balancingSubcomodule_toSubmodule :
     letI := dual R H M
@@ -359,8 +371,9 @@ theorem balancingSubcomodule_toSubmodule :
       balancedTensorRelations R (Hom R H M M) (Module.Dual R M) M :=
   (rfl)
 
-/-- A tensor lies in the subcomodule of balancing relations exactly when it is a combination of
-the relations `φ ⊗ f m - (φ ∘ f) ⊗ m`, for comodule endomorphisms `f` of `M`. -/
+/-- A tensor lies in the subcomodule of balancing relations exactly when it is a combination of the
+relations $`\varphi \otimes f m - (\varphi \circ f) \otimes m`, for comodule endomorphisms $`f` of
+{lean}`M`. -/
 @[simp]
 theorem mem_balancingSubcomodule_iff {z : Module.Dual R M ⊗[R] M} :
     z ∈ balancingSubcomodule R H M ↔ z ∈ balancingSubmodule R H M := by
@@ -370,13 +383,15 @@ theorem mem_balancingSubcomodule_iff {z : Module.Dual R M ⊗[R] M} :
     Subcomodule.mem_toSubmodule]
 
 variable (R H M) in
-/-- The comodule structure over `H ⊗ H` on the tensor product `M* ⊗_E M` of `M*` and `M` balanced
-over the ring `E` of comodule endomorphisms of `M`, for a finite projective comodule `M` over a
-Hopf algebra `H`: the quotient of the external tensor product of the dual comodule `M*` and `M` by
-the balancing relations. For a representation `M` of an affine group `G`, the group `G × G` acts
-on `M* ⊗_E M`, the first factor on `M*` and the second on `M`.
+/-- The comodule structure over $`H \otimes H` on the tensor product $`M^* \otimes_E M` of $`M^*`
+and {lean}`M` balanced over the ring $`E` of comodule endomorphisms of {lean}`M`, for a finite
+projective comodule {lean}`M` over a Hopf algebra {lean}`H`: the quotient of the external tensor
+product of the dual comodule $`M^*` and {lean}`M` by the balancing relations. For a representation
+{lean}`M` of an affine group $`G`, the group $`G \times G` acts on $`M^* \otimes_E M`, the first
+factor on $`M^*` and the second on {lean}`M`.
 
-Like `Comodule.dual` and `Comodule.externalTensor`, this is deliberately not a global instance. -/
+Like {name}`Comodule.dual` and {name}`Comodule.externalTensor`, this is deliberately not a global
+instance. -/
 @[instance_reducible]
 def balancedDualTensor :
     Comodule R (H ⊗[R] H) (BalancedTensorProduct R (Hom R H M M) (Module.Dual R M) M) :=
@@ -387,9 +402,9 @@ def balancedDualTensor :
   (balancingSubcomodule R H M).instComoduleQuotient
 
 variable (R H M) in
-/-- The quotient map `M* ⊗ M → M* ⊗_E M` onto the tensor product balanced over the ring `E` of
-comodule endomorphisms of `M`, as a morphism of comodules over `H ⊗ H` from the external tensor
-product of the dual comodule `M*` and `M`. -/
+/-- The quotient map $`M^* \otimes M \to M^* \otimes_E M` onto the tensor product balanced over the
+ring $`E` of comodule endomorphisms of {lean}`M`, as a morphism of comodules over $`H \otimes H`
+from the external tensor product of the dual comodule $`M^*` and {lean}`M`. -/
 def balancedDualTensorMkQ :
     letI := dual R H M
     letI := externalTensor (R := R) (B := H) (C := H) (M := Module.Dual R M) (N := M)
@@ -402,7 +417,8 @@ def balancedDualTensorMkQ :
   letI : AddCommGroup (Module.Dual R M ⊗[R] M) := TensorProduct.addCommGroup
   (balancingSubcomodule R H M).mkQ
 
-/-- The underlying linear map of `balancedDualTensorMkQ` is `BalancedTensorProduct.mkQ`. -/
+/-- The underlying linear map of {name}`balancedDualTensorMkQ` is {name}`BalancedTensorProduct.mkQ`.
+-/
 @[simp]
 theorem balancedDualTensorMkQ_toLinearMap :
     letI := dual R H M
@@ -411,7 +427,7 @@ theorem balancedDualTensorMkQ_toLinearMap :
     (balancedDualTensorMkQ R H M).toLinearMap = BalancedTensorProduct.mkQ R (Hom R H M M) :=
   (BalancedTensorProduct.mkQ_def R (Hom R H M M)).symm
 
-/-- Evaluating `balancedDualTensorMkQ` is `BalancedTensorProduct.mkQ`. -/
+/-- Evaluating {name}`balancedDualTensorMkQ` is {name}`BalancedTensorProduct.mkQ`. -/
 @[simp]
 theorem balancedDualTensorMkQ_apply (z : Module.Dual R M ⊗[R] M) :
     letI := dual R H M
@@ -420,8 +436,8 @@ theorem balancedDualTensorMkQ_apply (z : Module.Dual R M ⊗[R] M) :
     balancedDualTensorMkQ R H M z = BalancedTensorProduct.mkQ R (Hom R H M M) z :=
   LinearMap.congr_fun balancedDualTensorMkQ_toLinearMap z
 
-/-- The coaction of `H ⊗ H` on the balanced tensor product `M* ⊗_E M` is induced by the external
-coaction on `M* ⊗ M`. -/
+/-- The coaction of $`H \otimes H` on the balanced tensor product $`M^* \otimes_E M` is induced by
+the external coaction on $`M^* \otimes M`. -/
 @[simp]
 theorem balancedDualTensor_coact_mkQ (z : Module.Dual R M ⊗[R] M) :
     letI := dual R H M
@@ -435,9 +451,10 @@ theorem balancedDualTensor_coact_mkQ (z : Module.Dual R M ⊗[R] M) :
   rw [balancedDualTensorMkQ_toLinearMap, balancedDualTensorMkQ_apply, externalTensor_coact] at h
   rw [LinearMap.rTensor_def, h]
 
-/-- The coaction of `H ⊗ H` on a pure tensor `φ ⊗ m` of the balanced tensor product `M* ⊗_E M` is
-`∑ (φ₀ ⊗ m₀) ⊗ (φ₁ ⊗ m₁)`, where `∑ φ₀ ⊗ φ₁` is the dual coaction of `φ` and `∑ m₀ ⊗ m₁` is the
-coaction of `m`. -/
+/-- The coaction of $`H \otimes H` on a pure tensor $`\varphi \otimes m` of the balanced tensor
+product $`M^* \otimes_E M` is $`\sum (\varphi_0 \otimes m_0) \otimes (\varphi_1 \otimes m_1)`, where
+$`\sum \varphi_0 \otimes \varphi_1` is the dual coaction of {lean}`φ` and $`\sum m_0 \otimes m_1` is
+the coaction of {lean}`m`. -/
 @[simp]
 theorem balancedDualTensor_coact_tmul (φ : Module.Dual R M) (m : M) :
     (balancedDualTensor R H M).coact (BalancedTensorProduct.tmul R (Hom R H M M) φ m) =
@@ -449,11 +466,12 @@ theorem balancedDualTensor_coact_tmul (φ : Module.Dual R M) (m : M) :
     dual_coact]
 
 variable (R H M) in
-/-- The coefficient map `M* ⊗_E M → H`, `φ ⊗ m ↦ c(φ, m)`, on the tensor product balanced over
-the ring `E` of comodule endomorphisms of `M`, as a morphism of comodules over `H ⊗ H` to the
-two-sided regular comodule. For a representation `M` of an affine group `G`, the map
-`φ ⊗ m ↦ (g ↦ φ(g m))` is equivariant for the action `((a, b) · f)(g) = f(a⁻¹ g b)` of `G × G`,
-the first factor acting on `M*` and the second on `M`. -/
+/-- The coefficient map $`M^* \otimes_E M \to H`, $`\varphi \otimes m \mapsto c(\varphi, m)`, on the
+tensor product balanced over the ring $`E` of comodule endomorphisms of {lean}`M`, as a morphism of
+comodules over $`H \otimes H` to the two-sided regular comodule. For a representation {lean}`M` of
+an affine group $`G`, the map $`\varphi \otimes m \mapsto (g \mapsto \varphi(g m))` is equivariant
+for the action $`((a, b) \cdot f)(g) = f(a^{-1} g b)` of $`G \times G`, the first factor acting on
+$`M^*` and the second on {lean}`M`. -/
 def balancedMatrixCoefficientTensorHom :
     letI := balancedDualTensor R H M
     letI := biregular R H
@@ -468,7 +486,8 @@ def balancedMatrixCoefficientTensorHom :
       matrixCoefficientTensorHom_toLinearMap]
     exact balancingSubmodule_le_ker_matrixCoefficientTensor R H M)
 
-/-- Evaluating `balancedMatrixCoefficientTensorHom` is `balancedMatrixCoefficientTensor`. -/
+/-- Evaluating {name}`balancedMatrixCoefficientTensorHom` is
+{name}`balancedMatrixCoefficientTensor`. -/
 @[simp]
 theorem balancedMatrixCoefficientTensorHom_apply
     (x : BalancedTensorProduct R (Hom R H M M) (Module.Dual R M) M) :
@@ -485,8 +504,8 @@ theorem balancedMatrixCoefficientTensorHom_apply
     BalancedTensorProduct.mkQ_def]
   exact (balancingSubcomodule R H M).liftQ_apply _ _ z
 
-/-- The underlying linear map of `balancedMatrixCoefficientTensorHom` is
-`balancedMatrixCoefficientTensor`. -/
+/-- The underlying linear map of {name}`balancedMatrixCoefficientTensorHom` is
+{name}`balancedMatrixCoefficientTensor`. -/
 @[simp]
 theorem balancedMatrixCoefficientTensorHom_toLinearMap :
     letI := balancedDualTensor R H M
@@ -495,8 +514,10 @@ theorem balancedMatrixCoefficientTensorHom_toLinearMap :
       balancedMatrixCoefficientTensor R H M :=
   LinearMap.ext balancedMatrixCoefficientTensorHom_apply
 
-/-- The coefficient map on `M* ⊗ M` is the quotient map to the balanced tensor product `M* ⊗_E M`
-followed by the balanced coefficient map, as morphisms of comodules over `H ⊗ H`. -/
+/-- The coefficient map on $`M^* \otimes M` is the quotient map to the balanced tensor product
+$`M^* \otimes_E M` followed by the balanced coefficient map, as morphisms of comodules over
+$`H \otimes H`.
+-/
 @[simp]
 theorem balancedMatrixCoefficientTensorHom_comp_balancedDualTensorMkQ :
     letI := dual R H M
@@ -513,9 +534,10 @@ theorem balancedMatrixCoefficientTensorHom_comp_balancedDualTensorMkQ :
   rw [Hom.comp_apply, balancedDualTensorMkQ_apply, balancedMatrixCoefficientTensorHom_apply,
     balancedMatrixCoefficientTensor_mkQ, matrixCoefficientTensorHom_apply]
 
-/-- **Two-sided equivariance of the balanced coefficient map.** The coefficient map
-`M* ⊗_E M → H`, on the tensor product balanced over the ring `E` of comodule endomorphisms of
-`M`, intertwines the coaction of `H ⊗ H` on `M* ⊗_E M` with the two-sided regular coaction. -/
+/-- *Two-sided equivariance of the balanced coefficient map.* The coefficient map
+$`M^* \otimes_E M \to H`, on the tensor product balanced over the ring $`E` of comodule
+endomorphisms of {lean}`M`, intertwines the coaction of $`H \otimes H` on $`M^* \otimes_E M` with
+the two-sided regular coaction. -/
 theorem biregularCoact_balancedMatrixCoefficientTensor
     (x : BalancedTensorProduct R (Hom R H M M) (Module.Dual R M) M) :
     biregularCoact R H (balancedMatrixCoefficientTensor R H M x) =
@@ -537,12 +559,12 @@ variable {ι : Type*} [DecidableEq ι] (M : ι → Type*) [∀ i, AddCommGroup (
   [∀ i, Module.Projective R (M i)]
 
 variable (R H) in
-/-- The assembled coefficient map `⨁ᵢ Mᵢ* ⊗_{Eᵢ} Mᵢ → H` of a family of finite projective
-comodules, on the direct sum of the tensor products balanced over the rings `Eᵢ` of comodule
-endomorphisms of the `Mᵢ`, as a morphism of comodules over `H ⊗ H` to the two-sided regular
-comodule. For representations `Mᵢ` of an affine group `G`, the map is equivariant for the action
-`((a, b) · f)(g) = f(a⁻¹ g b)` of `G × G`, the first factor acting on the `Mᵢ*` and the second on
-the `Mᵢ`. -/
+/-- The assembled coefficient map $`\bigoplus_i M_i^* \otimes_{E_i} M_i \to H` of a family of finite
+projective comodules, on the direct sum of the tensor products balanced over the rings $`E_i` of
+comodule endomorphisms of the $`M_i`, as a morphism of comodules over $`H \otimes H` to the
+two-sided regular comodule. For representations $`M_i` of an affine group $`G`, the map is
+equivariant for the action $`((a, b) \cdot f)(g) = f(a^{-1} g b)` of $`G \times G`, the first factor
+acting on the $`M_i^*` and the second on the $`M_i`. -/
 def directSumBalancedMatrixCoefficientTensorHom :
     letI : ∀ i, Comodule R (H ⊗[R] H)
         (BalancedTensorProduct R (Hom R H (M i) (M i)) (Module.Dual R (M i)) (M i)) :=
@@ -559,8 +581,8 @@ def directSumBalancedMatrixCoefficientTensorHom :
   directSumDesc (fun i ↦ BalancedTensorProduct R (Hom R H (M i) (M i)) (Module.Dual R (M i)) (M i))
     fun i ↦ balancedMatrixCoefficientTensorHom R H (M i)
 
-/-- The underlying linear map of `directSumBalancedMatrixCoefficientTensorHom` is
-`directSumBalancedMatrixCoefficientTensor`. -/
+/-- The underlying linear map of {name}`directSumBalancedMatrixCoefficientTensorHom` is
+{name}`directSumBalancedMatrixCoefficientTensor`. -/
 @[simp]
 theorem directSumBalancedMatrixCoefficientTensorHom_toLinearMap :
     letI : ∀ i, Comodule R (H ⊗[R] H)
@@ -582,10 +604,11 @@ theorem directSumBalancedMatrixCoefficientTensorHom_toLinearMap :
     Hom.coe_toLinearMap, directSumBalancedMatrixCoefficientTensorHom, directSumDesc_lof,
     balancedMatrixCoefficientTensorHom_apply]
 
-/-- **Two-sided equivariance of the assembled balanced coefficient map.** The coefficient map
-`⨁ᵢ Mᵢ* ⊗_{Eᵢ} Mᵢ → H`, on the direct sum of the tensor products balanced over the rings `Eᵢ` of
-comodule endomorphisms of the `Mᵢ`, intertwines the direct sum of the coactions of `H ⊗ H` on the
-`Mᵢ* ⊗_{Eᵢ} Mᵢ` with the two-sided regular coaction. -/
+/-- *Two-sided equivariance of the assembled balanced coefficient map.* The coefficient map
+$`\bigoplus_i M_i^* \otimes_{E_i} M_i \to H`, on the direct sum of the tensor products balanced over
+the rings $`E_i` of comodule endomorphisms of the $`M_i`, intertwines the direct sum of the
+coactions of $`H \otimes H` on the $`M_i^* \otimes_{E_i} M_i` with the two-sided regular coaction.
+-/
 theorem biregularCoact_directSumBalancedMatrixCoefficientTensor
     (x : ⨁ i, BalancedTensorProduct R (Hom R H (M i) (M i)) (Module.Dual R (M i)) (M i)) :
     letI : ∀ i, Comodule R (H ⊗[R] H)

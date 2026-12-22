@@ -9,6 +9,8 @@ import Mathlib.RingTheory.Coalgebra.CoassocSimps
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Corestrict
 
+set_option doc.verso true
+
 /-!
 # Matrix coefficients under corestriction
 
@@ -17,12 +19,13 @@ coefficient. This gives the coordinate formula for restricting a representation
 along a morphism of affine group schemes, without requiring a finite basis. The same holds
 for any coaction that is equal, rather than definitionally equal, to a corestricted one.
 
-The calculation follows `Comodule.coefficientMatrix_corestrict`, using the same
-tensor-product naturality identity for an arbitrary functional and vector.
+The calculation follows
+{name (scope := "TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Matrix")}`Comodule.coefficientMatrix_corestrict`,
+using the same tensor-product naturality identity for an arbitrary functional and vector.
 
 ## References
 
-* M. E. Sweedler, *Hopf Algebras*, Chapter 2.
+* M. E. Sweedler, _Hopf Algebras_, Chapter 2.
 -/
 
 public section
@@ -47,8 +50,9 @@ theorem matrixCoefficient_corestrict (f : C →ₗc[R] D) (φ : Module.Dual R M)
   exact LinearMap.congr_fun (CoassocSimps.lid_comp_map φ f.toLinearMap)
     (coact (R := R) (C := C) m)
 
-/-- If the coaction `σ` of `M` over `D` is the coaction over `C` followed by a coalgebra morphism
-`f : C → D`, then `f` maps each matrix coefficient over `C` to the one over `D`. -/
+/-- If the coaction {lean}`σ` of {lean}`M` over {lean}`D` is the coaction over {lean}`C` followed by
+a coalgebra morphism $`f : C \to D`, then {lean}`f` maps each matrix coefficient over {lean}`C` to
+the one over {lean}`D`. -/
 theorem matrixCoefficient_eq_of_coact_eq (f : C →ₗc[R] D) {σ : Comodule R D M}
     (h : σ.coact = f.toLinearMap.lTensor M ∘ₗ coact (R := R) (C := C) (M := M))
     (φ : Module.Dual R M) (m : M) :

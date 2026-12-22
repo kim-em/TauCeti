@@ -15,58 +15,67 @@ public import TauCeti.Algebra.Coalgebra.Subcomodule.Finite
 public import TauCeti.CategoryTheory.Monoidal.TensorPow.Basic
 
 import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient spaces of finite-dimensional comodules
 
-For a finite-dimensional right comodule `M` over a coalgebra `C` over a field `K`, write
-`C(M) ⊆ C` for its space of matrix coefficients,
-`TauCeti.Comodule.matrixCoefficientSubmodule`. This file records how `C(M)` interacts with the
-categorical structure of `FGComoduleCat K C`:
+For a finite-dimensional right comodule $`M` over a coalgebra $`C` over a field $`K`, write
+$`C(M) \subseteq C` for its space of matrix coefficients,
+{name}`TauCeti.Comodule.matrixCoefficientSubmodule`. This file records how $`C(M)` interacts with
+the categorical structure of {name}`TauCeti.FGComoduleCat` $`K` $`C`:
 
-* quotients and subobjects of `M` have no coefficients outside `C(M)`: `C(N) ≤ C(M)` for an
-  epimorphism `M ⟶ N`, and `C(N) ≤ C(M)` for a monomorphism `N ⟶ M` over a field;
+* quotients and subobjects of $`M` have no coefficients outside $`C(M)`: $`C(N) \le C(M)` for an
+  epimorphism $`M \longrightarrow N`, and $`C(N) \le C(M)` for a monomorphism $`N \longrightarrow M`
+  over a field;
 * the coefficients of a finite biproduct are the supremum of the coefficients of its summands;
-* over a bialgebra, the coefficients of `M ⊗ N` are the products of those of `M` and `N`, and the
-  coefficients of the tensor unit are the scalars.
+* over a bialgebra, the coefficients of $`M \otimes N` are the products of those of $`M` and $`N`,
+  and the coefficients of the tensor unit are the scalars.
 
-The main result is the converse of the first item: if `C(M) ≤ ⨆ k, C(F k)` for a family `F`,
-then `M` is a quotient of a subobject of a finite direct sum of members of `F`. As `C(M)` is
-finite-dimensional, finitely many members of `F` carry it, and their coefficients are the values
-of the coefficient maps `F k → C` of dual bases. The coefficient maps of a dual basis of `M`
-embed `M` into some `Cⁿ`, and the required subobject is the comodule of pairs `(z, x)`, with `z`
-in a finite direct sum of members of `F` and `x ∈ M`, whose images in `Cⁿ` agree. It lives in
-the universe of the comodules, which need not be that of `C`. In particular the finite-sum and
-subquotient hull of one comodule `W` consists exactly of the comodules with coefficients in
-`C(W)`.
+The main result is the converse of the first item: if $`C(M) \le \sup_k C(F(k))` for a family $`F`,
+then $`M` is a quotient of a subobject of a finite direct sum of members of $`F`. As $`C(M)` is
+finite-dimensional, finitely many members of $`F` carry it, and their coefficients are the values of
+the coefficient maps $`F k \to C` of dual bases. The coefficient maps of a dual basis of $`M` embed
+$`M` into some $`C^n`, and the required subobject is the comodule of pairs $`(z, x)`, with $`z` in a
+finite direct sum of members of $`F` and $`x \in M`, whose images in $`C^n` agree. It lives in the
+universe of the comodules, which need not be that of $`C`. In particular the finite-sum and
+subquotient hull of one comodule $`W` consists exactly of the comodules with coefficients in
+$`C(W)`.
 
 ## Main declarations
 
-* `TauCeti.FGComoduleCat.exists_matrixCoefficient_eq`: every element of a projective coalgebra
-  over a commutative semiring is a coefficient of a finite comodule.
-* `TauCeti.FGComoduleCat.matrixCoefficientSubmodule_le_of_epi`,
-  `TauCeti.FGComoduleCat.matrixCoefficientSubmodule_le_of_mono`,
-  `TauCeti.FGComoduleCat.matrixCoefficientSubmodule_eq_of_iso`: functoriality of `C(-)`.
-* `TauCeti.FGComoduleCat.matrixCoefficientSubmodule_biproduct`: `C(⨁ F) = ⨆ j, C(F j)`.
-* `TauCeti.FGComoduleCat.exists_mono_epi_of_range_le_range`: if an injective comodule morphism
-  `M → V` factors set-theoretically through a morphism `B → V`, then `M` is a subquotient of `B`.
-* `TauCeti.FGComoduleCat.exists_mono_epi_of_matrixCoefficientSubmodule_le_iSup_range`: a
-  comodule whose coefficients are values of finitely many morphisms `E k : Y k → C` is a
-  subquotient of a finite direct sum of members of `Y`.
-* `TauCeti.FGComoduleCat.matrixCoefficientSubmodule_le_iSup_iff_exists_mono_epi` and
-  `TauCeti.FGComoduleCat.matrixCoefficientSubmodule_le_iff_exists_mono_epi`: `C(M) ≤ ⨆ k, C(F k)`
-  exactly when `M` is a subquotient of a finite direct sum of members of `F`; for one comodule
-  `W`, `C(M) ≤ C(W)` exactly when `M` is a subquotient of a finite direct sum of copies of `W`.
-* `TauCeti.FGComoduleCat.matrixCoefficientSubmodule_tensorObj`: `C(M ⊗ N) = C(M) * C(N)`.
-* `TauCeti.FGComoduleCat.matrixCoefficientSubmodule_tensorUnit`: `C(𝟙_) = K • 1`.
-* `TauCeti.FGComoduleCat.mul_matrixCoefficientSubmodule_tensorPow`: coefficients of tensor
+* {forward}`TauCeti.FGComoduleCat.exists_matrixCoefficient_eq`: every element of a projective
+  coalgebra over a commutative semiring is a coefficient of a finite comodule.
+* {forward}`TauCeti.FGComoduleCat.matrixCoefficientSubmodule_le_of_epi`,
+  {forward}`TauCeti.FGComoduleCat.matrixCoefficientSubmodule_le_of_mono`,
+  {forward}`TauCeti.FGComoduleCat.matrixCoefficientSubmodule_eq_of_iso`: functoriality of $`C(-)`.
+* {forward}`TauCeti.FGComoduleCat.matrixCoefficientSubmodule_biproduct`:
+  $`C(\bigoplus F) = \sup_j C(F(j))`.
+* {forward}`TauCeti.FGComoduleCat.exists_mono_epi_of_range_le_range`: if an injective comodule
+  morphism $`M \to V` factors set-theoretically through a morphism $`B \to V`, then $`M` is a
+  subquotient of $`B`.
+* {forward}`TauCeti.FGComoduleCat.exists_mono_epi_of_matrixCoefficientSubmodule_le_iSup_range`: a
+  comodule whose coefficients are values of finitely many morphisms $`E k : Y k \to C` is a
+  subquotient of a finite direct sum of members of $`Y`.
+* {forward}`TauCeti.FGComoduleCat.matrixCoefficientSubmodule_le_iSup_iff_exists_mono_epi` and
+  {forward}`TauCeti.FGComoduleCat.matrixCoefficientSubmodule_le_iff_exists_mono_epi`:
+  $`C(M) \le \sup_k C(F(k))` exactly when $`M` is a subquotient of a finite direct sum of members of
+  $`F`; for one comodule $`W`, $`C(M) \le C(W)` exactly when $`M` is a subquotient of a finite
+  direct sum of copies of $`W`.
+* {forward}`TauCeti.FGComoduleCat.matrixCoefficientSubmodule_tensorObj`:
+  $`C(M \otimes N) = C(M) \cdot C(N)`.
+* {forward}`TauCeti.FGComoduleCat.matrixCoefficientSubmodule_tensorUnit`:
+  $`C(\mathbb{1}) = K \cdot 1`.
+* {forward}`TauCeti.FGComoduleCat.mul_matrixCoefficientSubmodule_tensorPow`: coefficients of tensor
   powers multiply.
 
 ## References
 
-* P. Deligne and J. S. Milne, *Tannakian categories*, proof of Proposition 2.20 and
+* P. Deligne and J. S. Milne, _Tannakian categories_, proof of Proposition 2.20 and
   Corollary 2.22.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §3.5.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §3.5.
 -/
 
 public section
@@ -168,10 +177,11 @@ theorem matrixCoefficientSubmodule_le_of_mono {M N : FGComoduleCat.{u, v, w} K C
   rw [h]
   exact Comodule.matrixCoefficient_mem_submodule (R := K) (C := C) _ _
 
-/-- **Pulling back along comodule morphisms.** Let `Φ : M → V` and `Ψ : B → V` be morphisms of
-comodules into a comodule `V` in any universe, with `Φ` injective and its range contained in that
-of `Ψ`. Then `M` is a quotient of a subobject of `B`: the comodule of pairs `(z, x) ∈ B ⊞ M`
-with `Ψ z = Φ x` embeds into `B` and maps onto `M`. -/
+/-- *Pulling back along comodule morphisms.* Let $`\Phi : M \to V` and $`\Psi : B \to V` be
+morphisms of comodules into a comodule {lean}`V` in any universe, with {lean}`Φ` injective and its
+range contained in that of {lean}`Ψ`. Then {lean}`M` is a quotient of a subobject of {lean}`B`: the
+comodule of pairs $`(z, x) \in B \boxplus M` with $`\Psi z = \Phi x` embeds into {lean}`B` and maps
+onto {lean}`M`. -/
 theorem exists_mono_epi_of_range_le_range {B M : FGComoduleCat.{u, v, w} K C} {V : Type*}
     [AddCommMonoid V] [Module K V] [Comodule K C V] (Ψ : Comodule.Hom K C B V)
     (Φ : Comodule.Hom K C M V) (hΦ : Function.Injective Φ)
@@ -215,10 +225,11 @@ theorem exists_mono_epi_of_range_le_range {B M : FGComoduleCat.{u, v, w} K C} {V
     exact ⟨⟨a, (hP a).2 (by rw [hfst, hsnd]; exact hz)⟩,
       by rw [ConcreteCategory.comp_apply, hj, hsnd]⟩
 
-/-- **Comodules with coefficients in the ranges of maps to `C` are subquotients.** Let
-`E k : Y k → C`, for `k` in a finite type, be morphisms to the regular comodule whose ranges
-together contain the matrix coefficients of `M`. Then `M` is a quotient of a subobject of a finite
-direct sum of members of `Y`. The comodules may live in a different universe from `C`. -/
+/-- *Comodules with coefficients in the ranges of maps to {lean}`C` are subquotients.* Let
+$`E k : Y k \to C`, for $`k` in a finite type, be morphisms to the regular comodule whose ranges
+together contain the matrix coefficients of {lean}`M`. Then {lean}`M` is a quotient of a subobject
+of a finite direct sum of members of {lean}`Y`. The comodules may live in a different universe from
+{lean}`C`. -/
 theorem exists_mono_epi_of_matrixCoefficientSubmodule_le_iSup_range {κ : Type} [Finite κ]
     {M : FGComoduleCat.{u, v, w} K C} {Y : κ → FGComoduleCat.{u, v, w} K C}
     (E : ∀ k, Comodule.Hom K C (Y k) C)
@@ -275,9 +286,9 @@ theorem exists_mono_epi_of_matrixCoefficientSubmodule_le_iSup_range {κ : Type} 
   obtain ⟨Z, i, p, hip⟩ := exists_mono_epi_of_range_le_range Ψ Φ hinj hrange
   exact ⟨Fin n × κ, inferInstance, Prod.snd, Z, i, p, hip⟩
 
-/-- **Comodules with coefficients in `⨆ k, C(F k)` are subquotients of sums of the `F k`.** If
-the matrix coefficients of `M` lie among those of a family `F`, then `M` is a quotient of a
-subobject of a finite direct sum of members of `F`. -/
+/-- *Comodules with coefficients in $`\sup_k C(F(k))` are subquotients of sums of the $`F(k)`.* If
+the matrix coefficients of {lean}`M` lie among those of a family {lean}`F`, then {lean}`M` is a
+quotient of a subobject of a finite direct sum of members of {lean}`F`. -/
 theorem exists_mono_epi_of_matrixCoefficientSubmodule_le_iSup {κ : Type}
     {M : FGComoduleCat.{u, v, w} K C} {F : κ → FGComoduleCat.{u, v, w} K C}
     (h : Comodule.matrixCoefficientSubmodule (R := K) (C := C) (M := M) ≤
@@ -300,9 +311,9 @@ theorem exists_mono_epi_of_matrixCoefficientSubmodule_le_iSup {κ : Type}
   obtain ⟨ι, _, g, Z, i, p, hip⟩ := exists_mono_epi_of_matrixCoefficientSubmodule_le_iSup_range E hE
   exact ⟨ι, inferInstance, fun j ↦ (g j).1, Z, i, p, hip⟩
 
-/-- **Subquotients of finite sums are cut out by coefficients.** A finite comodule `M` is a
-quotient of a subobject of a finite direct sum of members of a family `F` exactly when its
-matrix coefficients lie among those of the members of `F`. -/
+/-- *Subquotients of finite sums are cut out by coefficients.* A finite comodule {lean}`M` is a
+quotient of a subobject of a finite direct sum of members of a family {lean}`F` exactly when its
+matrix coefficients lie among those of the members of {lean}`F`. -/
 theorem matrixCoefficientSubmodule_le_iSup_iff_exists_mono_epi {κ : Type}
     {M : FGComoduleCat.{u, v, w} K C} {F : κ → FGComoduleCat.{u, v, w} K C} :
     Comodule.matrixCoefficientSubmodule (R := K) (C := C) (M := M) ≤
@@ -322,9 +333,9 @@ theorem matrixCoefficientSubmodule_le_iSup_iff_exists_mono_epi {κ : Type}
         exact iSup_le fun j ↦ le_iSup (fun k ↦
           Comodule.matrixCoefficientSubmodule (R := K) (C := C) (M := F k)) (g j)
 
-/-- **The finite-sum and subquotient hull of `W` is cut out by coefficients.** A finite
-comodule `M` is a quotient of a subobject of a finite direct sum of copies of `W` exactly when
-its matrix coefficients lie among those of `W`. -/
+/-- *The finite-sum and subquotient hull of {lean}`W` is cut out by coefficients.* A finite comodule
+{lean}`M` is a quotient of a subobject of a finite direct sum of copies of {lean}`W` exactly when
+its matrix coefficients lie among those of {lean}`W`. -/
 theorem matrixCoefficientSubmodule_le_iff_exists_mono_epi {M W : FGComoduleCat.{u, v, w} K C} :
     Comodule.matrixCoefficientSubmodule (R := K) (C := C) (M := M) ≤
         Comodule.matrixCoefficientSubmodule (R := K) (C := C) (M := W) ↔
@@ -356,11 +367,12 @@ theorem matrixCoefficientSubmodule_tensorObj (M N : FGComoduleCat.{u, v, u} R C)
         Comodule.matrixCoefficientSubmodule (R := R) (C := C) (M := N) :=
   Comodule.matrixCoefficientSubmodule_tensor (R := R) (C := C) (M := M) (N := N)
 
-/-- The matrix coefficients of the tensor unit are the scalar multiples of `1`.
+/-- The matrix coefficients of the tensor unit are the scalar multiples of $`1`.
 
 This is the bundled form of
-`Comodule.trivial_rankOne_matrixCoefficientSubmodule_eq_span_singleton_one`. It is not a `simp`
-lemma because `simp` already proves it from the group-like coefficient lemmas. -/
+{name}`Comodule.trivial_rankOne_matrixCoefficientSubmodule_eq_span_singleton_one`. It is not a
+{tactic}`simp` lemma because {tactic}`simp` already proves it from the group-like coefficient
+lemmas. -/
 theorem matrixCoefficientSubmodule_tensorUnit :
     Comodule.matrixCoefficientSubmodule (R := R) (C := C)
         (M := ↥(𝟙_ (FGComoduleCat.{u, v, u} R C))) =

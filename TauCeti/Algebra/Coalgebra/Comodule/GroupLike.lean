@@ -8,51 +8,58 @@ module
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Matrix
 public import TauCeti.Algebra.Coalgebra.Comodule.MonoidAlgebra.Basic
 public import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comodules with a group-like basis
 
-A basis `b` of a module `M` together with a family `c` of group-like elements of a coalgebra `C`
-determines a right `C`-comodule structure on `M`, namely the linear extension of
+A basis $`b` of a module $`M` together with a family $`c` of group-like elements of a coalgebra $`C`
+determines a right $`C`-comodule structure on $`M`, namely the linear extension of
 
-```text
+```
 b x ↦ b x ⊗ c x.
 ```
 
-The comodule axioms hold entry by entry: coassociativity is `Δ(c x) = c x ⊗ c x` and the counit
-law is `ε(c x) = 1`, which is exactly what group-likeness says. Its coefficient matrix in the
-basis `b` is the diagonal matrix of the `c x`.
+The comodule axioms hold entry by entry: coassociativity is $`\Delta(c x) = c x \otimes c x` and the
+counit law is $`\varepsilon(c x) = 1`, which is exactly what group-likeness says. Its coefficient
+matrix in the basis $`b` is the diagonal matrix of the $`c(x)`.
 
-When `C = R[G]` is the coordinate Hopf algebra of a diagonalizable group `D(G)` and
-`c x = single (wt x) 1` for a weight function `wt`, this is the representation of `D(G)` acting on
-the `x`-th basis vector through the character `wt x`; the basis vectors then lie in the weight
-submodules of `TauCeti.Algebra.Coalgebra.Comodule.MonoidAlgebra.Basic`. This construction is
-complementary to the weight decomposition proved there: that file splits a comodule into weight
-spaces, while this one builds a comodule from a basis equipped with a prescribed weight function.
+When $`C = R[G]` is the coordinate Hopf algebra of a diagonalizable group $`D(G)` and
+$`c(x) = \operatorname{single}(\operatorname{wt}(x), 1)` for a weight function $`\operatorname{wt}`,
+this is the representation of $`D(G)` acting on the $`x`-th basis vector through the character
+$`\operatorname{wt}(x)`; the basis vectors then lie in the weight submodules of
+{module}`TauCeti.Algebra.Coalgebra.Comodule.MonoidAlgebra.Basic`. This construction is complementary
+to the weight decomposition proved there: that file splits a comodule into weight spaces, while this
+one builds a comodule from a basis equipped with a prescribed weight function.
 
 ## Main declarations
 
-* `TauCeti.Comodule.ofGroupLike`: the comodule structure with prescribed group-like eigenvalues
-  on a basis.
-* `TauCeti.Comodule.ofWeights`: its specialization to a group algebra, given by a weight function.
+* {forward}`TauCeti.Comodule.ofGroupLike`: the comodule structure with prescribed group-like
+  eigenvalues on a basis.
+* {forward}`TauCeti.Comodule.ofWeights`: its specialization to a group algebra, given by a weight
+  function.
 
 ## Main results
 
-* `TauCeti.Comodule.coefficientMatrix_ofGroupLike`: the coefficient matrix of a group-like basis
-  is diagonal.
-* `TauCeti.Comodule.basis_mem_weightSpace_ofWeights`: the `x`-th basis vector has weight `wt x`.
-* `TauCeti.Comodule.mem_weightSpace_ofWeights_iff`: a vector has weight `g` exactly when every
-  basis vector in its support has weight `g`.
-* `TauCeti.Comodule.weightProj_ofWeights_eq`: for distinct weights, weight projection extracts
-  the corresponding basis coordinate.
-* `TauCeti.Comodule.weightProj_ofWeights_eq_repr_sum`, `weightProj_ofWeights_eq_sum` and
-  `weightProj_ofWeights_pi_eq`: for repeated weights, weight projection keeps the coordinates of the
-  given weight.
+* {forward}`TauCeti.Comodule.coefficientMatrix_ofGroupLike`: the coefficient matrix of a group-like
+  basis is diagonal.
+* {forward}`TauCeti.Comodule.basis_mem_weightSpace_ofWeights`: the $`x`-th basis vector has weight
+  $`\operatorname{wt}(x)`.
+* {forward}`TauCeti.Comodule.mem_weightSpace_ofWeights_iff`: a vector has weight $`g` exactly when
+  every basis vector in its support has weight $`g`.
+* {forward}`TauCeti.Comodule.weightProj_ofWeights_eq`: for distinct weights, weight projection
+  extracts the corresponding basis coordinate.
+* {forward}`TauCeti.Comodule.weightProj_ofWeights_eq_repr_sum`,
+  {forward (full := TauCeti.Comodule.weightProj_ofWeights_eq_sum)}`weightProj_ofWeights_eq_sum` and
+  {forward (full := TauCeti.Comodule.weightProj_ofWeights_pi_eq)}`weightProj_ofWeights_pi_eq`: for
+  repeated weights, weight projection keeps the coordinates of the given weight.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §3.2.
-* J. S. Milne, *Algebraic Groups* (2017), §12.c.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §3.2.
+* J. S. Milne, _Algebraic Groups_ (2017), §12.c.
 -/
 
 public section
@@ -71,10 +78,10 @@ variable [AddCommMonoid M] [Module R M]
 
 /-! ## The comodule attached to a group-like basis -/
 
-/-- The right `C`-comodule structure on a free module which sends each basis vector `b x` to
-`b x ⊗ c x`, for a prescribed family `c` of group-like elements of `C`.
+/-- The right {lean}`C`-comodule structure on a free module which sends each basis vector $`b(x)` to
+$`b x \otimes c x`, for a prescribed family {lean}`c` of group-like elements of {lean}`C`.
 
-Group-likeness of `c x` is exactly the pair of comodule axioms evaluated at `b x`. -/
+Group-likeness of $`c(x)` is exactly the pair of comodule axioms evaluated at $`b(x)`. -/
 @[instance_reducible] noncomputable def ofGroupLike (b : Module.Basis η R M) (c : η → C)
     (hc : ∀ x, IsGroupLikeElem R (c x)) : Comodule R C M where
   coact := b.constr R fun x => b x ⊗ₜ[R] c x
@@ -85,14 +92,14 @@ Group-likeness of `c x` is exactly the pair of comodule axioms evaluated at `b x
     refine b.ext fun x => ?_
     simp [Module.Basis.constr_basis, (hc x).counit_eq_one]
 
-/-- The coaction of `ofGroupLike` on a basis vector. -/
+/-- The coaction of {name}`ofGroupLike` on a basis vector. -/
 @[simp]
 theorem ofGroupLike_coact_basis (b : Module.Basis η R M) (c : η → C)
     (hc : ∀ x, IsGroupLikeElem R (c x)) (x : η) :
     (ofGroupLike b c hc).coact (b x) = b x ⊗ₜ[R] c x :=
   b.constr_basis R _ x
 
-/-- The coaction of `ofGroupLike` on an arbitrary vector expands its coordinates. -/
+/-- The coaction of {name}`ofGroupLike` on an arbitrary vector expands its coordinates. -/
 theorem ofGroupLike_coact (b : Module.Basis η R M) (c : η → C)
     (hc : ∀ x, IsGroupLikeElem R (c x)) (m : M) :
     (ofGroupLike b c hc).coact m = (b.repr m).sum fun x r => r • (b x ⊗ₜ[R] c x) := by
@@ -101,7 +108,7 @@ theorem ofGroupLike_coact (b : Module.Basis η R M) (c : η → C)
   exact Finsupp.sum_congr fun x _ => by
     rw [map_smul, ofGroupLike_coact_basis]
 
-/-- **The coefficient matrix of a group-like basis is diagonal**, with the prescribed group-like
+/-- *The coefficient matrix of a group-like basis is diagonal*, with the prescribed group-like
 elements down the diagonal. -/
 theorem coefficientMatrix_ofGroupLike [DecidableEq η] (b : Module.Basis η R M) (c : η → C)
     (hc : ∀ x, IsGroupLikeElem R (c x)) :
@@ -123,25 +130,25 @@ section MonoidAlgebra
 
 variable {G : Type*}
 
-/-- The right `R[G]`-comodule structure on a free module determined by a weight function on a
-basis: the basis vector `b x` is acted on through the character `wt x`.
+/-- The right $`R[G]`-comodule structure on a free module determined by a weight function on a
+basis: the basis vector $`b(x)` is acted on through the character $`\operatorname{wt}(x)`.
 
-This is the representation of the diagonalizable group `D(G)` which is diagonal in the basis `b`
-with the prescribed weights. -/
+This is the representation of the diagonalizable group $`D(G)` which is diagonal in the basis
+{lean}`b` with the prescribed weights. -/
 @[instance_reducible] noncomputable def ofWeights (b : Module.Basis η R M) (wt : η → G) :
     Comodule R (MonoidAlgebra R G) M :=
   ofGroupLike b (fun x => MonoidAlgebra.single (wt x) 1) fun _ =>
     MonoidAlgebra.isGroupLikeElem_single_one _
 
-/-- The coaction of `ofWeights` on a basis vector.
+/-- The coaction of {name}`ofWeights` on a basis vector.
 
-This is not a `simp` lemma: `ofWeights` unfolds to `ofGroupLike`, whose corresponding lemma is
-the simp normal form. -/
+This is not a {tactic}`simp` lemma: {name}`ofWeights` unfolds to {name}`ofGroupLike`, whose
+corresponding lemma is the simp normal form. -/
 theorem ofWeights_coact_basis (b : Module.Basis η R M) (wt : η → G) (x : η) :
     (ofWeights b wt).coact (b x) = b x ⊗ₜ[R] MonoidAlgebra.single (wt x) (1 : R) :=
   ofGroupLike_coact_basis b _ _ x
 
-/-- **The `x`-th basis vector of `ofWeights` has weight `wt x`.** -/
+/-- *The {lean}`x`-th basis vector of {name}`ofWeights` has weight {lean}`wt x`.* -/
 theorem basis_mem_weightSpace_ofWeights (b : Module.Basis η R M) (wt : η → G) (x : η) :
     letI : Comodule R (MonoidAlgebra R G) M := ofWeights b wt
     b x ∈ weightSpace R G M (wt x) := by
@@ -149,8 +156,8 @@ theorem basis_mem_weightSpace_ofWeights (b : Module.Basis η R M) (wt : η → G
   rw [mem_weightSpace]
   exact ofWeights_coact_basis b wt x
 
-/-- **Weight projection of a diagonal comodule.** Projecting to the weight `g` keeps exactly the
-coordinates whose weight is `g`; the weights need not be distinct and the basis need not be
+/-- *Weight projection of a diagonal comodule.* Projecting to the weight {lean}`g` keeps exactly the
+coordinates whose weight is {lean}`g`; the weights need not be distinct and the basis need not be
 finite. -/
 theorem weightProj_ofWeights_eq_repr_sum [DecidableEq G] (b : Module.Basis η R M)
     (wt : η → G) (g : G) (m : M) :
@@ -167,8 +174,8 @@ theorem weightProj_ofWeights_eq_repr_sum [DecidableEq G] (b : Module.Basis η R 
     exact h ▸ basis_mem_weightSpace_ofWeights b wt x
   · rw [weightProj_of_mem_of_ne (Ne.symm h) (basis_mem_weightSpace_ofWeights b wt x), smul_zero]
 
-/-- **Weight vectors of a diagonal comodule.** A vector has weight `g` exactly when every basis
-vector in its support has weight `g`. -/
+/-- *Weight vectors of a diagonal comodule.* A vector has weight {lean}`g` exactly when every basis
+vector in its support has weight {lean}`g`. -/
 theorem mem_weightSpace_ofWeights_iff (b : Module.Basis η R M) (wt : η → G) (g : G) (m : M) :
     letI : Comodule R (MonoidAlgebra R G) M := ofWeights b wt
     m ∈ weightSpace R G M g ↔ ∀ x ∈ (b.repr m).support, wt x = g := by
@@ -189,8 +196,8 @@ theorem weightProj_ofWeights_eq (b : Module.Basis η R M) (wt : η → G)
   simp only [hwt.eq_iff, Finset.sum_ite_eq', Finsupp.mem_support_iff, ne_eq, ite_not]
   split_ifs with h <;> simp [h]
 
-/-- **Weight projection of a diagonal comodule on a finite basis.** Projecting to the weight `g`
-keeps exactly the coordinates whose weight is `g`; the weights need not be distinct. -/
+/-- *Weight projection of a diagonal comodule on a finite basis.* Projecting to the weight {lean}`g`
+keeps exactly the coordinates whose weight is {lean}`g`; the weights need not be distinct. -/
 theorem weightProj_ofWeights_eq_sum [Fintype η] [DecidableEq G] (b : Module.Basis η R M)
     (wt : η → G) (g : G) (m : M) :
     letI : Comodule R (MonoidAlgebra R G) M := ofWeights b wt
@@ -199,8 +206,8 @@ theorem weightProj_ofWeights_eq_sum [Fintype η] [DecidableEq G] (b : Module.Bas
   let _ : Comodule R (MonoidAlgebra R G) M := ofWeights b wt
   rw [weightProj_ofWeights_eq_repr_sum, Finsupp.sum_fintype _ _ (by simp), Finset.sum_filter]
 
-/-- The weight projection of the diagonal comodule on `I → R` keeps the coordinates of weight `g`
-and zeroes the others. -/
+/-- The weight projection of the diagonal comodule on $`I \to R` keeps the coordinates of weight
+{lean}`g` and zeroes the others. -/
 theorem weightProj_ofWeights_pi_eq [Finite η] [DecidableEq G] (wt : η → G) (g : G) (v : η → R) :
     letI : Comodule R (MonoidAlgebra R G) (η → R) := ofWeights (Pi.basisFun R η) wt
     weightProj R G (η → R) g v = fun a ↦ if wt a = g then v a else 0 := by
@@ -210,7 +217,7 @@ theorem weightProj_ofWeights_pi_eq [Finite η] [DecidableEq G] (wt : η → G) (
   ext a
   simp [Finset.sum_apply, Pi.single_apply]
 
-/-- The coefficient matrix of `ofWeights` is the diagonal matrix of the characters. -/
+/-- The coefficient matrix of {name}`ofWeights` is the diagonal matrix of the characters. -/
 theorem coefficientMatrix_ofWeights [DecidableEq η] (b : Module.Basis η R M) (wt : η → G) :
     letI : Comodule R (MonoidAlgebra R G) M := ofWeights b wt
     coefficientMatrix (C := MonoidAlgebra R G) b =

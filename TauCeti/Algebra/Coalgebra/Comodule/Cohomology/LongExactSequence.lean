@@ -13,64 +13,75 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Cohomology.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Fixed.Functor
 public import TauCeti.Algebra.Homology.Linear
 import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The long exact sequence in Hochschild cohomology of comodules
 
-Let `H` be a bialgebra over a commutative ring `R`, flat as an `R`-module. A short exact sequence
-`0 → M₁ → M₂ → M₃ → 0` of right `H`-comodules gives a short exact sequence of Hochschild complexes
-`0 → M₁ ⊗ H^⊗• → M₂ ⊗ H^⊗• → M₃ ⊗ H^⊗• → 0`, and hence a long exact sequence
-`⋯ → Hⁱ(H, M₂) → Hⁱ(H, M₃) → Hⁱ⁺¹(H, M₁) → Hⁱ⁺¹(H, M₂) → ⋯`.
+Let $`H` be a bialgebra over a commutative ring $`R`, flat as an $`R`-module. A short exact sequence
+$`0 \to M_1 \to M_2 \to M_3 \to 0` of right $`H`-comodules gives a short exact sequence of
+Hochschild complexes
+$`0 \to M_1 \otimes H^{\otimes \bullet} \to M_2 \otimes H^{\otimes \bullet} \to M_3 \otimes H^{\otimes \bullet} \to 0`,
+and hence a long exact sequence
+$`\cdots \to H^i(H, M_2) \to H^i(H, M_3) \to H^{i+1}(H, M_1) \to H^{i+1}(H, M_2) \to \cdots`.
 
-Right exactness of the tensor product makes `M ↦ M ⊗ H^⊗n` preserve surjections and exactness in
-the middle for any `H`; flatness of `H` is used only to keep the first map injective. This file
-proves these degreewise statements for unbundled comodule morphisms, assembles the Hochschild
-complexes into a functor on the category of comodules, and specializes Mathlib's long exact
-homology sequence to it. The connecting map is described on cocycles (`δ_apply`) and, in degree
-zero, on invariants (`δ_zero_apply`): an invariant `z ∈ M₃ᴴ` with a preimage `y ∈ M₂` is sent to
-the class of the unique `x ∈ M₁ ⊗ H` whose image is `ρ(y) - y ⊗ 1`; it vanishes exactly when `z`
-lifts to an invariant of `M₂` (`δ_zero_eq_zero_iff`). When `H = O(G)` is the coordinate algebra
-of a flat affine group scheme, this is the long exact sequence of rational cohomology
-(Jantzen, I.4.2 and I.4.14–4.16).
+Right exactness of the tensor product makes $`M \mapsto M \otimes H^{\otimes n}` preserve
+surjections and exactness in the middle for any $`H`; flatness of $`H` is used only to keep the
+first map injective. This file proves these degreewise statements for unbundled comodule morphisms,
+assembles the Hochschild complexes into a functor on the category of comodules, and specializes
+Mathlib's long exact homology sequence to it. The connecting map is described on cocycles
+({forward (full := TauCeti.Comodule.Cohomology.δ_apply)}`δ_apply`) and, in degree zero, on
+invariants ({forward (full := TauCeti.Comodule.Cohomology.δ_zero_apply)}`δ_zero_apply`): an
+invariant $`z \in M_3^H` with a preimage $`y \in M_2` is sent to the class of the unique
+$`x \in M_1 \otimes H` whose image is $`\rho(y) - y \otimes 1`; it vanishes exactly when $`z` lifts
+to an invariant of $`M_2`
+({forward (full := TauCeti.Comodule.Cohomology.δ_zero_eq_zero_iff)}`δ_zero_eq_zero_iff`). When
+$`H = O(G)` is the coordinate algebra of a flat affine group scheme, this is the long exact sequence
+of rational cohomology (Jantzen, I.4.2 and I.4.14–4.16).
 
-The coefficient universe may be larger than the universe of `H`, as in `cohomology`.
-The layout of the long exact
+The coefficient universe may be larger than the universe of $`H`, as in
+{forward_lean (ns := TauCeti.Comodule.Cohomology)}`cohomology`. The layout of the long exact
 sequence API follows Mathlib's group-cohomology version,
-`Mathlib.RepresentationTheory.Homological.GroupCohomology.LongExactSequence`.
+{module -checked}`Mathlib.RepresentationTheory.Homological.GroupCohomology.LongExactSequence`.
 
 ## Main definitions
 
-* `TauCeti.Comodule.Cohomology.cochainComplexFunctor`: the Hochschild complex as a functor on
-  `ComoduleCat R H`.
-* `TauCeti.Comodule.Cohomology.cohomologyFunctor`: the functor `M ↦ Hⁿ(H, M)`.
-* `TauCeti.Comodule.Cohomology.cohomologyFunctorZeroIso`: the natural isomorphism between
-  `H⁰(H, -)` and the functor of invariants.
-* `TauCeti.Comodule.Cohomology.δ`: the connecting map `Hⁱ(H, M₃) ⟶ Hʲ(H, M₁)`, for `i + 1 = j`.
+* {forward}`TauCeti.Comodule.Cohomology.cochainComplexFunctor`: the Hochschild complex as a functor
+  on the category {name (full := TauCeti.ComoduleCat)}`ComoduleCat` of $`H`-comodules over $`R`.
+* {forward}`TauCeti.Comodule.Cohomology.cohomologyFunctor`: the functor $`M \mapsto H^n(H, M)`.
+* {forward}`TauCeti.Comodule.Cohomology.cohomologyFunctorZeroIso`: the natural isomorphism between
+  $`H^0(H, -)` and the functor of invariants.
+* {forward}`TauCeti.Comodule.Cohomology.δ`: the connecting map
+  $`H^i(H, M_3) \longrightarrow H^j(H, M_1)`, for $`i + 1 = j`.
 
 ## Main results
 
-* `TauCeti.Comodule.Cohomology.cohomologyFunctor_map_hom_apply_of_smul`: the multiplication by a
-  scalar on a comodule acts on the cohomology as the multiplication by this scalar.
-* `TauCeti.Comodule.Cohomology.cochainsMap_exact`,
-  `TauCeti.Comodule.Cohomology.cochainsMap_surjective`,
-  `TauCeti.Comodule.Cohomology.cochainsMap_injective`: degreewise exactness of the cochain maps.
-* `TauCeti.Comodule.Cohomology.map_cochainComplexFunctor_shortExact`: a short exact sequence of
-  comodules gives a short exact sequence of Hochschild complexes.
-* `TauCeti.Comodule.Cohomology.mapShortComplex₁_exact`,
-  `TauCeti.Comodule.Cohomology.mapShortComplex₂_exact`,
-  `TauCeti.Comodule.Cohomology.mapShortComplex₃_exact`: exactness of the long exact sequence at
-  each of its three kinds of terms.
-* `TauCeti.Comodule.Cohomology.δ_naturality`: naturality of the connecting map.
-* `TauCeti.Comodule.Cohomology.δ_apply`, `TauCeti.Comodule.Cohomology.δ_zero_apply`: the
-  connecting map on cocycles, and in degree zero on invariants.
-* `TauCeti.Comodule.Cohomology.δ_zero_eq_zero_iff`: an invariant of `M₃` lifts to an invariant of
-  `M₂` exactly when its connecting image in `H¹(H, M₁)` vanishes.
-* `TauCeti.Comodule.Cohomology.shortExact_map_fixedFunctor`: invariants are exact on a short
-  exact sequence `0 → M₁ → M₂ → M₃ → 0` of comodules when `H¹(H, M₁) = 0`.
+* {forward}`TauCeti.Comodule.Cohomology.cohomologyFunctor_map_hom_apply_of_smul`: the multiplication
+  by a scalar on a comodule acts on the cohomology as the multiplication by this scalar.
+* {forward}`TauCeti.Comodule.Cohomology.cochainsMap_exact`,
+  {forward}`TauCeti.Comodule.Cohomology.cochainsMap_surjective`,
+  {forward}`TauCeti.Comodule.Cohomology.cochainsMap_injective`: degreewise exactness of the cochain
+  maps.
+* {forward}`TauCeti.Comodule.Cohomology.map_cochainComplexFunctor_shortExact`: a short exact
+  sequence of comodules gives a short exact sequence of Hochschild complexes.
+* {forward}`TauCeti.Comodule.Cohomology.mapShortComplex₁_exact`,
+  {forward}`TauCeti.Comodule.Cohomology.mapShortComplex₂_exact`,
+  {forward}`TauCeti.Comodule.Cohomology.mapShortComplex₃_exact`: exactness of the long exact
+  sequence at each of its three kinds of terms.
+* {forward}`TauCeti.Comodule.Cohomology.δ_naturality`: naturality of the connecting map.
+* {forward}`TauCeti.Comodule.Cohomology.δ_apply`,
+  {forward}`TauCeti.Comodule.Cohomology.δ_zero_apply`: the connecting map on cocycles, and in degree
+  zero on invariants.
+* {forward}`TauCeti.Comodule.Cohomology.δ_zero_eq_zero_iff`: an invariant of $`M_3` lifts to an
+  invariant of $`M_2` exactly when its connecting image in $`H^1(H, M_1)` vanishes.
+* {forward}`TauCeti.Comodule.Cohomology.shortExact_map_fixedFunctor`: invariants are exact on a
+  short exact sequence $`0 \to M_1 \to M_2 \to M_3 \to 0` of comodules when $`H^1(H, M_1) = 0`.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., Part I, §§4.2, 4.14–4.16.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., Part I, §§4.2, 4.14–4.16.
 -/
 
 public section
@@ -99,15 +110,16 @@ theorem cochainsMap_surjective {g : Hom R H M₂ M₃} (hg : Function.Surjective
   | zero => rw [cochainsMap_zero]; exact hg
   | succ n ih => rw [cochainsMap_succ]; exact LinearMap.rTensor_surjective H ih
 
-/-- An injective comodule morphism induces injections on Hochschild cochains, when `H` is flat. -/
+/-- An injective comodule morphism induces injections on Hochschild cochains, when {lean}`H` is
+flat. -/
 theorem cochainsMap_injective [Module.Flat R H] {f : Hom R H M₁ M₂}
     (hf : Function.Injective f) (n : ℕ) : Function.Injective (cochainsMap f n) := by
   induction n with
   | zero => rw [cochainsMap_zero]; exact hf
   | succ n ih => rw [cochainsMap_succ]; exact Module.Flat.rTensor_preserves_injective_linearMap _ ih
 
-/-- A sequence `M₁ → M₂ → M₃ → 0` of comodules that is exact at `M₂` stays exact at
-`M₂ ⊗ H^⊗n` after passing to Hochschild cochains. -/
+/-- A sequence $`M_1 \to M_2 \to M_3 \to 0` of comodules that is exact at {lean}`M₂` stays exact at
+$`M_2 \otimes H^{\otimes n}` after passing to Hochschild cochains. -/
 theorem cochainsMap_exact {f : Hom R H M₁ M₂} {g : Hom R H M₂ M₃} (hfg : Function.Exact f g)
     (hg : Function.Surjective g) (n : ℕ) :
     Function.Exact (cochainsMap f n) (cochainsMap g n) := by
@@ -120,8 +132,9 @@ theorem cochainsMap_exact {f : Hom R H M₁ M₂} {g : Hom R H M₂ M₃} (hfg :
     let : AddCommGroup H := Module.addCommMonoidToAddCommGroup R
     exact rTensor_exact H ih (cochainsMap_surjective hg n)
 
-/-- For an injective comodule morphism `f : M₁ → M₂` over a flat `H`, an `(i + 1)`-cochain `x` of
-`M₁` whose image in `M₂` is the differential of an `i`-cochain is a cocycle. -/
+/-- For an injective comodule morphism $`f : M_1 \to M_2` over a flat {lean}`H`, an
+$`(i + 1)`-cochain {lean}`x` of {lean}`M₁` whose image in {lean}`M₂` is the differential of an
+{lean}`i`-cochain is a cocycle. -/
 theorem hochschildDifferential_eq_zero_of_cochainsMap_eq_hochschildDifferential [Module.Flat R H]
     {f : Hom R H M₁ M₂} (hf : Function.Injective f) {i : ℕ} {y : hochschildCochains.{u, v, max v w}
       R H M₂ i}
@@ -135,8 +148,8 @@ theorem hochschildDifferential_eq_zero_of_cochainsMap_eq_hochschildDifferential 
   rw [map_zero]
   exact h.symm
 
-/-- In degree zero, the image of `x ∈ M₁ ⊗ H` is the differential of `y ∈ M₂` exactly when
-`(f ⊗ id) x = ρ(y) - y ⊗ 1`. -/
+/-- In degree zero, the image of $`x \in M_1 \otimes H` is the differential of $`y \in M_2` exactly
+when $`(f \otimes id) x = \rho(y) - y \otimes 1`. -/
 theorem cochainsMap_one_eq_hochschildDifferential_zero_iff {f : Hom R H M₁ M₂} {x : M₁ ⊗[R] H}
     {y : M₂} :
     cochainsMap f 1 x = hochschildDifferential.{u, v, max v w} R H M₂ 0 y ↔
@@ -148,8 +161,8 @@ end Degreewise
 /-! ### The Hochschild complex as a functor on comodules -/
 
 variable (R H) in
-/-- The Hochschild complex `M ↦ M ⊗ H^⊗•`, as a functor on the category of right `H`-comodules.
-A comodule morphism acts on the first tensor factor. -/
+/-- The Hochschild complex $`M \mapsto M \otimes H^{\otimes \bullet}`, as a functor on the category
+of right {lean}`H`-comodules. A comodule morphism acts on the first tensor factor. -/
 -- Exposed so that the cohomology of the image of a comodule `M` is, by definition, the Hochschild
 -- cohomology `cohomology R H M`, in the types of the connecting maps.
 @[expose, simps]
@@ -174,8 +187,8 @@ instance : (cochainComplexFunctor R H).Linear R where
     rw [cochainComplexFunctor_map, cochainComplexFunctor_map]
     exact cochainComplexMap_smul r f
 
-/-- In degree `n`, the Hochschild complex functor sends a comodule morphism to its induced map on
-cochains. -/
+/-- In degree {lean}`n`, the Hochschild complex functor sends a comodule morphism to its induced map
+on cochains. -/
 theorem hom_cochainComplexFunctor_map_f {M N : ComoduleCat.{u, v, max v w} R H}
     (f : M ⟶ N) (n : ℕ) :
     (((cochainComplexFunctor R H).map f).f n).hom = cochainsMap f n :=
@@ -190,8 +203,8 @@ theorem hom_cochainComplexFunctor_obj_d (M : ComoduleCat.{u, v, max v w} R H) (n
   congrArg ModuleCat.Hom.hom (hochschildComplex_d R H M n)
 
 variable (R H) in
-/-- The Hochschild cohomology `M ↦ Hⁿ(H, M)`, as a functor on the category of right
-`H`-comodules. -/
+/-- The Hochschild cohomology $`M \mapsto H^n(H, M)`, as a functor on the category of right
+{lean}`H`-comodules. -/
 noncomputable abbrev cohomologyFunctor (n : ℕ) :
     ComoduleCat.{u, v, max v w} R H ⥤ ModuleCat.{max v w} R :=
   cochainComplexFunctor R H ⋙ HomologicalComplex.homologyFunctor _ _ n
@@ -214,21 +227,22 @@ theorem cohomologyFunctor_map_hom_apply_of_smul {M : ComoduleCat.{u, v, max v w}
   exact LinearMap.smul_apply r (LinearMap.id (M := (cohomologyFunctor R H n).obj M)) c
 
 variable (R H) in
-/-- The degree-zero Hochschild cohomology functor is the functor of invariants `M ↦ Mᴴ`: the
-identifications `cohomologyZeroIso` are natural in the comodule. -/
+/-- The degree-zero Hochschild cohomology functor is the functor of invariants $`M \mapsto M^H`: the
+identifications {name}`cohomologyZeroIso` are natural in the comodule. -/
 noncomputable def cohomologyFunctorZeroIso :
     cohomologyFunctor.{u, v, w} R H 0 ≅ ComoduleCat.fixedFunctor.{u, v, max v w} R H :=
   NatIso.ofComponents (fun M ↦ cohomologyZeroIso R H M)
     fun f ↦ homologyMap_comp_cohomologyZeroIso_hom f
 
-/-- The components of `cohomologyFunctorZeroIso` are the identifications `cohomologyZeroIso`. -/
+/-- The components of {name}`cohomologyFunctorZeroIso` are the identifications
+{name}`cohomologyZeroIso`. -/
 @[simp]
 theorem cohomologyFunctorZeroIso_hom_app (M : ComoduleCat.{u, v, max v w} R H) :
     (cohomologyFunctorZeroIso R H).hom.app M = (cohomologyZeroIso R H M).hom :=
   (rfl)
 
-/-- The components of the inverse of `cohomologyFunctorZeroIso` are the inverses of the
-identifications `cohomologyZeroIso`. -/
+/-- The components of the inverse of {name}`cohomologyFunctorZeroIso` are the inverses of the
+identifications {name}`cohomologyZeroIso`. -/
 @[simp]
 theorem cohomologyFunctorZeroIso_inv_app (M : ComoduleCat.{u, v, max v w} R H) :
     (cohomologyFunctorZeroIso R H).inv.app M = (cohomologyZeroIso R H M).inv :=
@@ -258,58 +272,65 @@ theorem map_cochainComplexFunctor_shortExact :
 
 open HomologicalComplex.HomologySequence
 
-/-- The short complex `Hⁱ(H, M₃) ⟶ Hʲ(H, M₁) ⟶ Hʲ(H, M₂)` attached to a short exact sequence
-`0 ⟶ M₁ ⟶ M₂ ⟶ M₃ ⟶ 0` of comodules, for `i + 1 = j`. -/
+/-- The short complex $`H^i(H, M_3) \longrightarrow H^j(H, M_1) \longrightarrow H^j(H, M_2)`
+attached to a short exact sequence
+$`0 \longrightarrow M_1 \longrightarrow M_2 \longrightarrow M_3 \longrightarrow 0` of comodules, for
+$`i + 1 = j`. -/
 noncomputable abbrev mapShortComplex₁ {i j : ℕ} (hij : i + 1 = j) :=
   (snakeInput (map_cochainComplexFunctor_shortExact hX) _ _ hij).L₂'
 
 omit [Module.Flat R H] hX in
 variable (X) in
-/-- The short complex `Hⁱ(H, M₁) ⟶ Hⁱ(H, M₂) ⟶ Hⁱ(H, M₃)` attached to a short complex
-`M₁ ⟶ M₂ ⟶ M₃` of comodules. -/
+/-- The short complex $`H^i(H, M_1) \longrightarrow H^i(H, M_2) \longrightarrow H^i(H, M_3)`
+attached to a short complex $`M_1 \longrightarrow M_2 \longrightarrow M_3` of comodules. -/
 noncomputable abbrev mapShortComplex₂ (i : ℕ) :=
   X.map (cohomologyFunctor R H i)
 
-/-- The short complex `Hⁱ(H, M₂) ⟶ Hⁱ(H, M₃) ⟶ Hʲ(H, M₁)` attached to a short exact sequence
-`0 ⟶ M₁ ⟶ M₂ ⟶ M₃ ⟶ 0` of comodules, for `i + 1 = j`. -/
+/-- The short complex $`H^i(H, M_2) \longrightarrow H^i(H, M_3) \longrightarrow H^j(H, M_1)`
+attached to a short exact sequence
+$`0 \longrightarrow M_1 \longrightarrow M_2 \longrightarrow M_3 \longrightarrow 0` of comodules, for
+$`i + 1 = j`. -/
 noncomputable abbrev mapShortComplex₃ {i j : ℕ} (hij : i + 1 = j) :=
   (snakeInput (map_cochainComplexFunctor_shortExact hX) _ _ hij).L₁'
 
-/-- Exactness of `Hⁱ(H, M₃) ⟶ Hʲ(H, M₁) ⟶ Hʲ(H, M₂)`. -/
+/-- Exactness of $`H^i(H, M_3) \longrightarrow H^j(H, M_1) \longrightarrow H^j(H, M_2)`. -/
 theorem mapShortComplex₁_exact {i j : ℕ} (hij : i + 1 = j) :
     (mapShortComplex₁ hX hij).Exact :=
   (map_cochainComplexFunctor_shortExact hX).homology_exact₁ i j hij
 
-/-- Exactness of `Hⁱ(H, M₁) ⟶ Hⁱ(H, M₂) ⟶ Hⁱ(H, M₃)`. -/
+/-- Exactness of $`H^i(H, M_1) \longrightarrow H^i(H, M_2) \longrightarrow H^i(H, M_3)`. -/
 theorem mapShortComplex₂_exact (i : ℕ) : (mapShortComplex₂ X i).Exact :=
   (map_cochainComplexFunctor_shortExact hX).homology_exact₂ i
 
-/-- Exactness of `Hⁱ(H, M₂) ⟶ Hⁱ(H, M₃) ⟶ Hʲ(H, M₁)`. -/
+/-- Exactness of $`H^i(H, M_2) \longrightarrow H^i(H, M_3) \longrightarrow H^j(H, M_1)`. -/
 theorem mapShortComplex₃_exact {i j : ℕ} (hij : i + 1 = j) :
     (mapShortComplex₃ hX hij).Exact :=
   (map_cochainComplexFunctor_shortExact hX).homology_exact₃ i j hij
 
-/-- The connecting map `Hⁱ(H, M₃) ⟶ Hʲ(H, M₁)` attached to a short exact sequence
-`0 ⟶ M₁ ⟶ M₂ ⟶ M₃ ⟶ 0` of comodules, for `i + 1 = j`. -/
+/-- The connecting map $`H^i(H, M_3) \longrightarrow H^j(H, M_1)` attached to a short exact sequence
+$`0 \longrightarrow M_1 \longrightarrow M_2 \longrightarrow M_3 \longrightarrow 0` of comodules, for
+$`i + 1 = j`. -/
 noncomputable abbrev δ (i j : ℕ) (hij : i + 1 = j) :
     cohomology R H X.X₃ i ⟶ cohomology R H X.X₁ j :=
   (map_cochainComplexFunctor_shortExact hX).δ i j hij
 
 open Limits in
-/-- The connecting map `Hⁿ(H, M₃) ⟶ Hⁿ⁺¹(H, M₁)` is surjective when `Hⁿ⁺¹(H, M₂)` vanishes. -/
+/-- The connecting map $`H^n(H, M_3) \longrightarrow H^{n+1}(H, M_1)` is surjective when
+$`H^{n+1}(H, M_2)` vanishes. -/
 theorem epi_δ_of_isZero (n : ℕ) (h : IsZero (cohomology R H X.X₂ (n + 1))) :
     Epi (δ hX n (n + 1) rfl) :=
   ShortComplex.SnakeInput.epi_δ _ h
 
 open Limits in
-/-- The connecting map `Hⁿ(H, M₃) ⟶ Hⁿ⁺¹(H, M₁)` is injective when `Hⁿ(H, M₂)` vanishes. -/
+/-- The connecting map $`H^n(H, M_3) \longrightarrow H^{n+1}(H, M_1)` is injective when
+$`H^n(H, M_2)` vanishes. -/
 theorem mono_δ_of_isZero (n : ℕ) (h : IsZero (cohomology R H X.X₂ n)) :
     Mono (δ hX n (n + 1) rfl) :=
   ShortComplex.SnakeInput.mono_δ _ h
 
 open Limits in
-/-- The connecting map `Hⁿ(H, M₃) ⟶ Hⁿ⁺¹(H, M₁)` is an isomorphism when `Hⁿ(H, M₂)` and
-`Hⁿ⁺¹(H, M₂)` vanish. -/
+/-- The connecting map $`H^n(H, M_3) \longrightarrow H^{n+1}(H, M_1)` is an isomorphism when
+$`H^n(H, M_2)` and $`H^{n+1}(H, M_2)` vanish. -/
 theorem isIso_δ_of_isZero (n : ℕ) (h : IsZero (cohomology R H X.X₂ n))
     (hs : IsZero (cohomology R H X.X₂ (n + 1))) :
     IsIso (δ hX n (n + 1) rfl) :=
@@ -335,10 +356,12 @@ variable [Module.Flat R H] {X : ShortComplex (ComoduleCat.{u, v, max v w} R H)} 
 
 include hX
 
-/-- The connecting map on cocycles. Let `0 ⟶ M₁ ⟶ M₂ ⟶ M₃ ⟶ 0` be a short exact sequence of
-comodules, `z` an `i`-cocycle of `M₃`, `y` an `i`-cochain of `M₂` lifting `z`, and `x` an
-`(i + 1)`-cochain of `M₁` whose image is the differential of `y`. Then `x` is a cocycle, and the
-connecting map sends the class of `z` to the class of `x`. -/
+/-- The connecting map on cocycles. Let
+$`0 \longrightarrow M_1 \longrightarrow M_2 \longrightarrow M_3 \longrightarrow 0` be a short exact
+sequence of comodules, {lean}`z` an {lean}`i`-cocycle of $`M_3`, {lean}`y` an {lean}`i`-cochain of
+$`M_2` lifting {lean}`z`, and {lean}`x` an $`(i + 1)`-cochain of $`M_1` whose image is the
+differential of {lean}`y`. Then {lean}`x` is a cocycle, and the connecting map sends the class of
+{lean}`z` to the class of {lean}`x`. -/
 theorem δ_apply {i : ℕ} (z : hochschildCochains.{u, v, max v w} R H X.X₃ i)
     (hz : hochschildDifferential.{u, v, max v w} R H X.X₃ i z = 0)
     (y : hochschildCochains.{u, v, max v w} R H X.X₂ i) (hy : cochainsMap X.g i y = z)
@@ -366,10 +389,12 @@ theorem δ_apply {i : ℕ} (z : hochschildCochains.{u, v, max v w} R H X.X₃ i)
         hom_cochainComplexFunctor_obj_d, ConcreteCategory.hom_ofHom]
       exact hx) (i + 2) (by simp)
 
-/-- The connecting map in degree zero. Let `0 ⟶ M₁ ⟶ M₂ ⟶ M₃ ⟶ 0` be a short exact sequence of
-comodules, `z ∈ M₃ᴴ` an invariant vector, `y ∈ M₂` a preimage of `z`, and `x ∈ M₁ ⊗ H` the
-element whose image in `M₂ ⊗ H` is `ρ(y) - y ⊗ 1`. Then `x` is a `1`-cocycle, and the connecting
-map `H⁰(H, M₃) ⟶ H¹(H, M₁)` sends `z` to its class. -/
+/-- The connecting map in degree zero. Let
+$`0 \longrightarrow M_1 \longrightarrow M_2 \longrightarrow M_3 \longrightarrow 0` be a short exact
+sequence of comodules, $`z \in M_3^H` an invariant vector, $`y \in M_2` a preimage of {lean}`z`, and
+$`x \in M_1 \otimes H` the element whose image in $`M_2 \otimes H` is $`\rho(y) - y \otimes 1`. Then
+{lean}`x` is a $`1`-cocycle, and the connecting map $`H^0(H, M_3) \longrightarrow H^1(H, M_1)` sends
+{lean}`z` to its class. -/
 theorem δ_zero_apply (z : fixedSubcomodule R H X.X₃) (y : X.X₂) (hy : X.g y = z)
     (x : X.X₁ ⊗[R] H)
     (hx : X.f.toLinearMap.rTensor H x = Comodule.coact (R := R) (C := H) y - y ⊗ₜ[R] 1) :
@@ -383,8 +408,8 @@ theorem δ_zero_apply (z : fixedSubcomodule R H X.X₃) (y : X.X₂) (hy : X.g y
   exact δ_apply hX (i := 0) _ _ y (by rw [cochainsMap_zero]; exact hy) x
     (cochainsMap_one_eq_hochschildDifferential_zero_iff.2 hx)
 
-/-- An invariant vector of `M₃` lifts to an invariant vector of `M₂` exactly when its image under
-the connecting map `H⁰(H, M₃) ⟶ H¹(H, M₁)` vanishes. -/
+/-- An invariant vector of $`M_3` lifts to an invariant vector of $`M_2` exactly when its image
+under the connecting map $`H^0(H, M_3) \longrightarrow H^1(H, M_1)` vanishes. -/
 theorem δ_zero_eq_zero_iff (z : fixedSubcomodule R H X.X₃) :
     (δ hX 0 1 rfl).hom ((cohomologyZeroIso R H X.X₃).inv.hom z) = 0 ↔
       ∃ y : fixedSubcomodule R H X.X₂, X.g.fixedMap y = z := by
@@ -415,8 +440,9 @@ end Cocycles
 variable (R H) [Module.Flat R H]
 
 open Limits in
-/-- The invariants functor is exact on a short exact sequence `0 ⟶ M₁ ⟶ M₂ ⟶ M₃ ⟶ 0` of
-comodules over a flat bialgebra when `H¹(H, M₁) = 0`. -/
+/-- The invariants functor is exact on a short exact sequence
+$`0 \longrightarrow M_1 \longrightarrow M_2 \longrightarrow M_3 \longrightarrow 0` of comodules over
+a flat bialgebra when $`H^1(H, M_1) = 0`. -/
 theorem shortExact_map_fixedFunctor (S : ShortComplex (ComoduleCat.{u, v, max v w} R H))
     (hS : S.ShortExact) (h₁ : IsZero (cohomology R H S.X₁ 1)) :
     (S.map (ComoduleCat.fixedFunctor R H)).ShortExact := by

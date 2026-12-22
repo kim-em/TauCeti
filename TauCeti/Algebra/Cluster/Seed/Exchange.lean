@@ -10,24 +10,31 @@ public import TauCeti.Algebra.Cluster.BasedChart.Exchange
 
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constructing and reversing seed mutation
 
-When the exchange element of a seed in direction `k` is a unit of the ambient algebra, the
-mutated seed exists (`Seed.mutation`), and it is the only seed related to the original one by
-mutation in direction `k` (`Seed.existsUnique_isMutation`). Its form is the pullback of the
-original form along the lattice involution `a ↦ a + a_k ([-b_k]₊ - 2 e_k)`, whose matrix
-congruence is `formMutation`. Its chart exchanges the coordinate at `row k` for the exchange
-element (`BasedChart.exchange`): column compatibility makes the exchange element quasi-commute
-with the monomials in the other coordinates (`Seed.exchangeElement_mul_monomial`), and the
-faithfulness of the new chart is a consequence, not an assumption. No commutativity, division
-ring or rank hypothesis is needed.
+When the exchange element of a seed in direction $`k` is a unit of the ambient algebra, the mutated
+seed exists ({forward (full := TauCeti.Seed.mutation)}`Seed.mutation`), and it is the only seed
+related to the original one by mutation in direction $`k`
+({forward (full := TauCeti.Seed.existsUnique_isMutation)}`Seed.existsUnique_isMutation`). Its form
+is the pullback of the original form along the lattice involution
+$`a \mapsto a + a_k ([-b_k]_+ - 2 e_k)`, whose matrix congruence is
+{name (full := TauCeti.formMutation)}`formMutation`. Its chart exchanges the coordinate at
+$`\operatorname{row}(k)` for the exchange element
+({name (full := TauCeti.BasedChart.exchange)}`BasedChart.exchange`): column compatibility makes the
+exchange element quasi-commute with the monomials in the other coordinates
+({forward (full := TauCeti.Seed.exchangeElement_mul_monomial)}`Seed.exchangeElement_mul_monomial`),
+and the faithfulness of the new chart is a consequence, not an assumption. No commutativity,
+division ring or rank hypothesis is needed.
 
-When the matrix entry at `(row k, j)` is zero for distinct directions, mutation in direction
-`k` leaves the exchange element in direction `j` unchanged. The exchange exponents for `j`
-avoid the changed coordinate, so this applies to the normalized chart in an arbitrary
-ambient semiring.
+When the matrix entry at $`(\operatorname{row}(k), j)` is zero for distinct directions, mutation in
+direction $`k` leaves the exchange element in direction $`j` unchanged. The exchange exponents for
+$`j` avoid the changed coordinate, so this applies to the normalized chart in an arbitrary ambient
+semiring.
 
 Conversely, the exchange relation reverses in an arbitrary ambient semiring: the target chart
 already supplies the unit needed to cancel the mutated coordinate, so mutating twice in the same
@@ -35,19 +42,20 @@ direction recovers the seed. Reversal of the selected polynomial matches its ref
 coefficients with the original exchange terms one by one.
 
 Admitted mutations also lift back along injective local ambient algebra homomorphisms and along
-morphisms of coefficient systems (`IsMutation.exists_of_map_of_isLocalHom`,
-`IsMutation.exists_of_mapCoefficients`).
+morphisms of coefficient systems
+({forward (full := TauCeti.Seed.IsMutation.exists_of_map_of_isLocalHom)}`IsMutation.exists_of_map_of_isLocalHom`,
+{forward (full := TauCeti.Seed.IsMutation.exists_of_mapCoefficients)}`IsMutation.exists_of_mapCoefficients`).
 
 ## References
 
-* A. Berenstein and A. Zelevinsky, *Quantum cluster algebras*, Advances in Mathematics
+* A. Berenstein and A. Zelevinsky, _Quantum cluster algebras_, Advances in Mathematics
   195 (2005), Propositions 4.9 and 4.10, for the mutated toric frame and the
   involutivity of quantum seed mutation, which this extends to polynomial exchange and
   arbitrary ambient semirings.
-* T. Nakanishi, *Structure of seeds in generalized cluster algebras*, Pacific Journal of
+* T. Nakanishi, _Structure of seeds in generalized cluster algebras_, Pacific Journal of
   Mathematics 277 (2015), §2, for polynomial exchange.
-* S. Fomin, L. Williams and A. Zelevinsky, *Introduction to Cluster Algebras*, Chapter 3,
-  for the exchange relation in commuting directions. See also AxiomMath's
+* S. Fomin, L. Williams and A. Zelevinsky, _Introduction to Cluster Algebras_, Chapter 3, for the
+  exchange relation in commuting directions. See also AxiomMath's
   [formalization](https://github.com/AxiomMath/ClusterAlgebras/blob/c597eceb9b394614005208ea9c62fd4cfff7b589/ClusterAlgebras/LaurentPhenomenon/StepOne.lean).
 -/
 
@@ -138,7 +146,7 @@ theorem IsMutation.subalgebra_eq_of_apply_eq_zero (h : s.IsMutation k t)
   congr 1
   exact Set.image_congr fun a ha ↦ congrArg Units.val (h.monomial_eq_of_apply_eq_zero (hN a ha))
 
-/-- Mutation in direction `k` leaves the exchange element in direction `j ≠ k` unchanged
+/-- Mutation in direction {lean}`k` leaves the exchange element in direction $`j \ne k` unchanged
 when the corresponding matrix entry is zero. -/
 theorem IsMutation.exchangeElement_eq_of_matrix_row_eq_zero (h : s.IsMutation k t)
     {j : K} (hj : j ≠ k) (h0 : s.state.exchange.matrix (row k) j = 0) :
@@ -284,7 +292,7 @@ private theorem latticeMutation_single_row_self (s : Seed c row u B) (k : K) :
 
 omit [DecidableEq K] in
 /-- The exchange element quasi-commutes with every monomial in the coordinates other
-than `row k`. -/
+than {lean}`row k`. -/
 theorem exchangeElement_mul_monomial (s : Seed c row u B) (k : K) {a : I →₀ ℤ}
     (ha : a (row k) = 0) :
     s.exchangeElement k * s.chart.monomial a =
@@ -298,8 +306,8 @@ theorem exchangeElement_mul_monomial (s : Seed c row u B) (k : K) {a : I →₀ 
     smul_comm]
 
 omit [DecidableEq K] in
-/-- The right exchange numerator lies in the chart subalgebra on `N` whenever
-`N` contains all the exponents obtained by clearing the mutated coordinate. -/
+/-- The right exchange numerator lies in the chart subalgebra on {lean}`N` whenever
+{lean}`N` contains all the exponents obtained by clearing the mutated coordinate. -/
 theorem exchangeElement_mul_monomial_mem_subalgebra (s : Seed c row u B) (k : K)
     {S : Type*} [SetLike S (I →₀ ℤ)] {N : S}
     (hN : ∀ l ∈ Finset.range ((s.state.polynomial k).degree + 1),
@@ -350,7 +358,7 @@ private theorem unit_mul_monomial (s : Seed c row u B) (k : K)
     s.exchangeElement_mul_monomial k ha
 
 /-- The mutation of a seed in a direction whose exchange element is a unit. It has the
-mutated state and form and the same weights; its chart replaces the coordinate at `row k`
+mutated state and form and the same weights; its chart replaces the coordinate at {lean}`row k`
 by the exchange element and keeps the other coordinates. -/
 noncomputable def mutation (s : Seed c row u B) (k : K) (hE : IsUnit (s.exchangeElement k)) :
     Seed c row u B where
@@ -372,7 +380,7 @@ section Mutation
 
 variable (s : Seed c row u B) (k : K)
 
-/-- The chart of the mutated seed exchanges the coordinate at `row k` for the exchange
+/-- The chart of the mutated seed exchanges the coordinate at {lean}`row k` for the exchange
 element. -/
 private theorem mutation_chart (hE : IsUnit (s.exchangeElement k)) :
     (s.mutation k hE).chart =
@@ -398,7 +406,7 @@ theorem formMatrix_mutation (hE : IsUnit (s.exchangeElement k)) :
   rw [formMatrix_def]
   exact toMatrix_comp_latticeMutation s k
 
-/-- The mutated form evaluates the original form after replacing the `row k` component of
+/-- The mutated form evaluates the original form after replacing the {lean}`row k` component of
 each exponent by the exchange exponent at index zero. -/
 theorem mutation_form_apply (hE : IsUnit (s.exchangeElement k)) (a b : I →₀ ℤ) :
     (s.mutation k hE).form a b =
@@ -428,9 +436,10 @@ theorem mutation_form_eq_zero_of_radical (hE : IsUnit (s.exchangeElement k)) {a 
     Finsupp.erase_of_notMem_support (Finsupp.notMem_support_iff.mpr ha)]
   exact h _
 
-/-- The monomials of the mutated seed: with `a° = a.erase (row k)`, the monomial at `a` is
-`u ^ (-(a (row k) * Λ (α_{k,0}, a°))) • X'_k ^ (a (row k)) * M a°`, where `X'_k` is the
-exchange element and `α_{k,0}` its exponent of index zero. -/
+/-- The monomials of the mutated seed: with $`a^\circ` equal to {lean}`a.erase (row k)`, the
+monomial at {lean}`a` is
+$`u^{-(a(\operatorname{row}(k)) \cdot \Lambda(\alpha_{k,0}, a^\circ))} \bullet {X'_k}^{a(\operatorname{row}(k))} \cdot M(a^\circ)`,
+where $`X'_k` is the exchange element and $`\alpha_{k,0}` its exponent of index zero. -/
 theorem mutation_chart_monomial (hE : IsUnit (s.exchangeElement k)) (a : I →₀ ℤ) :
     (s.mutation k hE).chart.monomial a =
       Units.map (algebraMap R B)
@@ -439,20 +448,20 @@ theorem mutation_chart_monomial (hE : IsUnit (s.exchangeElement k)) (a : I →�
   rw [mutation_chart, BasedChart.exchange_monomial,
     comp_latticeMutation_single_row_self s k Finsupp.erase_same]
 
-/-- The coordinate of the mutated seed at `row k` is the exchange element. -/
+/-- The coordinate of the mutated seed at {lean}`row k` is the exchange element. -/
 @[simp]
 theorem mutation_chart_monomial_single_self (hE : IsUnit (s.exchangeElement k)) :
     (s.mutation k hE).chart.monomial (Finsupp.single (row k) 1) = hE.unit := by
   rw [mutation_chart, BasedChart.exchange_monomial_single_self]
 
-/-- Mutation keeps every monomial in the coordinates other than `row k`. -/
+/-- Mutation keeps every monomial in the coordinates other than {lean}`row k`. -/
 @[simp]
 theorem mutation_chart_monomial_of_apply_eq_zero (hE : IsUnit (s.exchangeElement k))
     {a : I →₀ ℤ} (ha : a (row k) = 0) :
     (s.mutation k hE).chart.monomial a = s.chart.monomial a := by
   rw [mutation_chart, BasedChart.exchange_monomial_of_apply_eq_zero (ha := ha)]
 
-/-- The constructed seed is a mutation of `s` in direction `k`. -/
+/-- The constructed seed is a mutation of {lean}`s` in direction {lean}`k`. -/
 theorem isMutation_mutation (hE : IsUnit (s.exchangeElement k)) :
     s.IsMutation k (s.mutation k hE) where
   state_eq := (rfl)
@@ -460,8 +469,8 @@ theorem isMutation_mutation (hE : IsUnit (s.exchangeElement k)) :
   coordinate_eq := by simp
   coordinate_eq_of_ne i hi := by simp [Finsupp.single_eq_of_ne hi.symm]
 
-/-- **Seed mutation**: if the exchange element in direction `k` is a unit, then exactly one
-seed is a mutation of `s` in direction `k`. The faithfulness of its chart is part of the
+/-- *Seed mutation*: if the exchange element in direction {lean}`k` is a unit, then exactly one
+seed is a mutation of {lean}`s` in direction {lean}`k`. The faithfulness of its chart is part of the
 conclusion, not an assumption. -/
 theorem existsUnique_isMutation (hE : IsUnit (s.exchangeElement k)) : ∃! t, s.IsMutation k t :=
   ⟨s.mutation k hE, s.isMutation_mutation k hE, fun _ ht ↦ ht.eq (s.isMutation_mutation k hE)⟩
@@ -495,12 +504,12 @@ theorem mutation_mutation (s : Seed c row u B) (k : K) (hE : IsUnit (s.exchangeE
     (s.mutation k hE).mutation k hE' = s :=
   ((s.isMutation_mutation k hE).symm.eq ((s.mutation k hE).isMutation_mutation k hE')).symm
 
-/-- A seed has a mutation in direction `k` exactly when its exchange element is a unit. -/
+/-- A seed has a mutation in direction {lean}`k` exactly when its exchange element is a unit. -/
 theorem exists_isMutation_iff (s : Seed c row u B) (k : K) :
     (∃ t, s.IsMutation k t) ↔ IsUnit (s.exchangeElement k) :=
   ⟨fun ⟨_, h⟩ ↦ h.isUnit_exchangeElement, fun hE ↦ ⟨_, s.isMutation_mutation k hE⟩⟩
 
-/-- Every mutation of `s` in direction `k` is the constructed one. -/
+/-- Every mutation of {lean}`s` in direction {lean}`k` is the constructed one. -/
 theorem IsMutation.eq_mutation (h : s.IsMutation k t) :
     t = s.mutation k h.isUnit_exchangeElement :=
   h.eq (s.isMutation_mutation k _)

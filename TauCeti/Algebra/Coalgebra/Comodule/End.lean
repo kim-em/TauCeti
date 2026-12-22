@@ -9,32 +9,36 @@ public import Mathlib.Algebra.Algebra.Defs
 public import Mathlib.Algebra.Module.Opposite
 public import Mathlib.LinearAlgebra.Dual.Defs
 public import TauCeti.Algebra.Coalgebra.Comodule.Preadditive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The endomorphism ring of a comodule
 
-The comodule endomorphisms of a right comodule `M` over a coalgebra `C` form a ring under
+The comodule endomorphisms of a right comodule $`M` over a coalgebra $`C` form a ring under
 composition, and an algebra over the base ring. For the coordinate Hopf algebra of an affine
-group `G` this is the ring `End_G(M)` of endomorphisms of the representation `M`.
+group $`G` this is the ring $`\operatorname{End}_G(M)` of endomorphisms of the representation $`M`.
 
-The comodule `M` is a left module over this ring, by evaluation, and its dual `M*` is a right
-module, by precomposition: `φ · f = φ ∘ f`. These are the two actions over which the tensor
-product of `M*` and `M` is balanced in the description of the coefficient space of a simple
-comodule over a field which is not algebraically closed, where the endomorphism ring is a
-division algebra which can be larger than the field.
+The comodule $`M` is a left module over this ring, by evaluation, and its dual $`M^*` is a right
+module, by precomposition: $`\varphi \cdot f = \varphi \circ f`. These are the two actions over
+which the tensor product of $`M^*` and $`M` is balanced in the description of the coefficient space
+of a simple comodule over a field which is not algebraically closed, where the endomorphism ring is
+a division algebra which can be larger than the field.
 
 ## Main declarations
 
-* `TauCeti.Comodule.Hom.instSemiring`, `TauCeti.Comodule.Hom.instRing`,
-  `TauCeti.Comodule.Hom.instAlgebra`: the comodule endomorphisms of `M` form a semiring, a ring
-  when the base ring is a ring, and an algebra over the base ring.
-* `TauCeti.Comodule.Hom.applyModule`: `M` is a left module over its comodule endomorphisms.
-* `TauCeti.Comodule.Hom.dualOppositeModule`: `M*` is a right module over the comodule
-  endomorphisms of `M`.
+* {forward}`TauCeti.Comodule.Hom.instSemiring`, {forward}`TauCeti.Comodule.Hom.instRing`,
+  {forward}`TauCeti.Comodule.Hom.instAlgebra`: the comodule endomorphisms of $`M` form a semiring, a
+  ring when the base ring is a ring, and an algebra over the base ring.
+* {forward}`TauCeti.Comodule.Hom.applyModule`: $`M` is a left module over its comodule
+  endomorphisms.
+* {forward}`TauCeti.Comodule.Hom.dualOppositeModule`: $`M^*` is a right module over the comodule
+  endomorphisms of $`M`.
 
 ## References
 
-* M. Sweedler, *Hopf Algebras* (1969), Chapter II.
+* M. Sweedler, _Hopf Algebras_ (1969), Chapter II.
 -/
 
 public section

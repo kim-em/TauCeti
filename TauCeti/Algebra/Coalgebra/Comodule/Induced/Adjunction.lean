@@ -8,23 +8,25 @@ module
 public import TauCeti.Algebra.Coalgebra.Comodule.Induced.Basic
 public import Mathlib.CategoryTheory.Adjunction.Limits
 
+set_option doc.verso true
+
 /-!
 # Cotensor induction as a right adjoint
 
-For a coalgebra map `f : C →ₗc[R] D` with `C` flat over the commutative ring `R`,
-cotensor induction is right adjoint to corestriction. The adjunction uses the existing
-cotensor equalizer and Frobenius reciprocity. Its unit is the coaction with codomain
-restricted to that equalizer, and its counit is evaluation by the counit of `C`.
+For a coalgebra map $`f` from $`C` to $`D` (a {name}`CoalgHom` over $`R`) with $`C` flat over the
+commutative ring $`R`, cotensor induction is right adjoint to corestriction. The adjunction uses the
+existing cotensor equalizer and Frobenius reciprocity. Its unit is the coaction with codomain
+restricted to that equalizer, and its counit is evaluation by the counit of $`C`.
 
 Consequently induction preserves all existing limits, in particular finite limits and
 kernels. There is no finiteness or flatness requirement on the coefficient comodules,
-and `D` need not be flat. This is the left exactness used in algebraic induction of
+and $`D` need not be flat. This is the left exactness used in algebraic induction of
 rational representations.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., I.3.3–I.3.4.
-* M. Takeuchi, *Morita theorems for categories of comodules*, J. Fac. Sci. Univ. Tokyo
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., I.3.3–I.3.4.
+* M. Takeuchi, _Morita theorems for categories of comodules_, J. Fac. Sci. Univ. Tokyo
   24 (1977).
 -/
 

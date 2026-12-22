@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Corestrict
 public import Mathlib.RingTheory.Flat.Basic
 public import Mathlib.Algebra.Module.Submodule.Equiv
 
+set_option doc.verso true
+
 /-!
 # Descending a coaction through a coalgebra inclusion
 
@@ -16,14 +18,14 @@ A linear factorization of a coaction through a coalgebra map satisfies the couni
 coassociativity equation holds after tensoring the coalgebra factors with that map. It is
 therefore a coaction when the map is injective and the relevant tensor maps remain injective;
 without injectivity, coassociativity can still be recovered at a later stage of a directed
-colimit (see `TauCeti.Algebra.Coalgebra.Comodule.DirectLimit`).
+colimit (see {module -checked}`TauCeti.Algebra.Coalgebra.Comodule.DirectLimit`).
 
 Over a field, a comodule descends uniquely through a coalgebra inclusion exactly when its
 coaction lands in the image of the smaller coefficient coalgebra. This gives the extension
 criterion for rational representations whose coefficients lie in a coordinate subbialgebra.
 
-The construction uses `LinearMap.codRestrictOfInjective` and the existing comodule
-corestriction. See Sweedler, *Hopf Algebras*, Chapter 2, for coalgebra corestriction.
+The construction uses {name}`LinearMap.codRestrictOfInjective` and the existing comodule
+corestriction. See Sweedler, _Hopf Algebras_, Chapter 2, for coalgebra corestriction.
 -/
 
 public section
@@ -39,8 +41,9 @@ variable {R C D M : Type*} [CommSemiring R]
 
 namespace CoalgHom
 
-/-- For a linear factorization `ρ` of a coaction through a coalgebra map `f`, the two sides of
-the coassociativity equation for `ρ` agree after tensoring the coalgebra factors with `f`. -/
+/-- For a linear factorization {lean}`ρ` of a coaction through a coalgebra map {lean}`f`, the two
+sides of the coassociativity equation for {lean}`ρ` agree after tensoring the coalgebra factors with
+{lean}`f`. -/
 theorem lTensor_map_comp_coassoc_of_factor (f : C →ₗc[R] D) (ρ : M →ₗ[R] M ⊗[R] C)
     (hρ : f.toLinearMap.lTensor M ∘ₗ ρ = coact (R := R) (C := D)) :
     (TensorProduct.map f.toLinearMap f.toLinearMap).lTensor M ∘ₗ
@@ -122,7 +125,7 @@ theorem existsUnique_comoduleFactor_iff [Module.Flat R M] [Module.Flat R C]
     exact ⟨comoduleOfFactor f ρ hi₃ hρ, hρ, fun σ hσ ↦ comoduleFactor_unique f hf hσ hρ⟩
 
 /-- A coaction factoring through a coalgebra map corestricts to the original
-comodule structure. The tensor map in corestriction is `f.toLinearMap.lTensor M`. -/
+comodule structure. The tensor map in corestriction is {lean}`f.toLinearMap.lTensor M`. -/
 theorem corestrict_eq_of_factor (f : C →ₗc[R] D) (σ : Comodule R C M)
     (hσ : f.toLinearMap.lTensor M ∘ₗ σ.coact = coact (R := R) (C := D)) :
     (letI := σ; Corestrict f) = (inferInstance : Comodule R D M) := by

@@ -11,6 +11,9 @@ public import TauCeti.Algebra.Coalgebra.Subcomodule.Induced
 public import Mathlib.Algebra.Module.Projective
 public import Mathlib.RingTheory.SimpleModule.Basic
 import TauCeti.LinearAlgebra.TensorProduct.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comodules as modules over the convolution dual
@@ -23,20 +26,22 @@ apply to every coalgebra over a field.
 No finiteness hypothesis on the coalgebra or the comodule is required.
 
 The module structure is named, rather than a global instance: install
-`Comodule.convolutionModule` locally when using the module-side API. The order
-isomorphism `Subcomodule.convolutionSubmoduleOrderIso` transports simplicity to
-`IsSimpleModule`. This lets module-theoretic results, such as the Jacobson density
-theorem, apply to simple comodules and their matrix coefficients.
-`Subcomodule.isSimpleModule_convolution_iff_isAtom` also compares an atom with
-the convolution-dual module on its inherited comodule carrier, so an atom subcomodule is a
-simple comodule (`Subcomodule.isSimpleOrder_of_isAtom`).
+{forward (full := TauCeti.Comodule.convolutionModule)}`Comodule.convolutionModule` locally when
+using the module-side API. The order isomorphism
+{forward (full := TauCeti.Subcomodule.convolutionSubmoduleOrderIso)}`Subcomodule.convolutionSubmoduleOrderIso`
+transports simplicity to {name}`IsSimpleModule`. This lets module-theoretic results, such as the
+Jacobson density theorem, apply to simple comodules and their matrix coefficients.
+{forward (full := TauCeti.Subcomodule.isSimpleModule_convolution_iff_isAtom)}`Subcomodule.isSimpleModule_convolution_iff_isAtom`
+also compares an atom with the convolution-dual module on its inherited comodule carrier, so an atom
+subcomodule is a simple comodule
+({forward (full := TauCeti.Subcomodule.isSimpleOrder_of_isAtom)}`Subcomodule.isSimpleOrder_of_isAtom`).
 
 This is a fully faithful passage to modules, not an equivalence with all modules over
 the convolution dual of an infinite-dimensional coalgebra.
 
 ## References
 
-* M. Sweedler, *Hopf Algebras*, Chapter 2, comodules and modules over the dual algebra.
+* M. Sweedler, _Hopf Algebras_, Chapter 2, comodules and modules over the dual algebra.
 -/
 
 public noncomputable section

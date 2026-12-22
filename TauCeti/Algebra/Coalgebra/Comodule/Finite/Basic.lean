@@ -7,42 +7,54 @@ module
 
 public import Mathlib.CategoryTheory.ObjectProperty.ContainsZero
 public import TauCeti.Algebra.Coalgebra.Comodule.Zero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely generated comodules
 
-This file packages finitely generated right comodules over a coalgebra as a full subcategory
-of `ComoduleCat`. An object of `FGComoduleCat R C` is a right `C`-comodule whose underlying
-`R`-module is finitely generated; over a field this is the category of finite-dimensional
-comodules.
+This file packages finitely generated right comodules over a coalgebra as a full subcategory of
+{forward_lean (ns := TauCeti.FGComoduleCat)}`ComoduleCat`. An object of
+{forward}`TauCeti.FGComoduleCat` $`R` $`C` is a right $`C`-comodule whose underlying $`R`-module is
+finitely generated; over a field this is the category of finite-dimensional comodules.
 
-Morphisms inherit their additive monoid and `R`-module structures from the ambient comodule
-category through the full-subcategory hom equivalence. The resulting `homLinearEquiv` exposes
-this identification as a linear equivalence over a commutative semiring.
+Morphisms inherit their additive monoid and $`R`-module structures from the ambient comodule
+category through the full-subcategory hom equivalence. The resulting
+{forward (full := TauCeti.FGComoduleCat.homLinearEquiv)}`homLinearEquiv` exposes this identification
+as a linear equivalence over a commutative semiring.
 
 ## Main definitions
 
-* `TauCeti.ComoduleCat.isFG`: the finite-generation object property on `ComoduleCat`.
-* `TauCeti.ComoduleCat.isFG_isClosedUnderIsomorphisms`: finite generation is invariant under
-  comodule isomorphisms.
-* `TauCeti.FGComoduleCat`: finitely generated right comodules as a full subcategory.
-* `TauCeti.FGComoduleCat.incl`: the inclusion into all comodules.
-* `TauCeti.FGComoduleCat.homLinearEquiv`: the linear identification with ambient morphisms.
-* `forget₂ (FGComoduleCat R C) (ComoduleCat R C)`: the forgetful functor to all comodules.
-* `forget₂ (FGComoduleCat R C) (SemimoduleCat R)`: the forgetful functor to semimodules.
-* `TauCeti.FGComoduleCat.of`: build a finitely generated bundled comodule from unbundled data.
-* `TauCeti.FGComoduleCat.ofHom`: lift an unbundled comodule morphism between finitely generated
-  comodules.
-* `TauCeti.FGComoduleCat.isoOfLinearEquiv`: build an isomorphism from a coaction-compatible
+* {forward}`TauCeti.ComoduleCat.isFG`: the finite-generation object property on
+  {forward_lean (ns := TauCeti.FGComoduleCat)}`ComoduleCat`.
+* {forward}`TauCeti.ComoduleCat.isFG_isClosedUnderIsomorphisms`: finite generation is invariant
+  under comodule isomorphisms.
+* {forward}`TauCeti.FGComoduleCat`: finitely generated right comodules as a full subcategory.
+* {forward}`TauCeti.FGComoduleCat.incl`: the inclusion into all comodules.
+* {forward}`TauCeti.FGComoduleCat.homLinearEquiv`: the linear identification with ambient morphisms.
+* {name (full := CategoryTheory.forget₂)}`forget₂` from {forward}`TauCeti.FGComoduleCat` to
+  {name (full := TauCeti.ComoduleCat)}`ComoduleCat` (for $`R` and $`C`): the forgetful functor to
+  all comodules.
+* {name (full := CategoryTheory.forget₂)}`forget₂` from {forward}`TauCeti.FGComoduleCat` to
+  {name}`SemimoduleCat` (for $`R` and $`C`): the forgetful functor to semimodules.
+* {forward}`TauCeti.FGComoduleCat.of`: build a finitely generated bundled comodule from unbundled
+  data.
+* {forward}`TauCeti.FGComoduleCat.ofHom`: lift an unbundled comodule morphism between finitely
+  generated comodules.
+* {forward}`TauCeti.FGComoduleCat.isoOfLinearEquiv`: build an isomorphism from a coaction-compatible
   linear equivalence.
-* `TauCeti.ComoduleCat.isFG_containsZero`: the zero comodule is finitely generated, so the
-  property `isFG` contains zero; Mathlib's `ObjectProperty.ContainsZero` API then gives
-  `HasZeroObject (FGComoduleCat R C)`.
+* {forward}`TauCeti.ComoduleCat.isFG_containsZero`: the zero comodule is finitely generated, so the
+  property {forward (full := TauCeti.ComoduleCat.isFG)}`isFG` contains zero; Mathlib's
+  {name (full := CategoryTheory.ObjectProperty.ContainsZero)}`ObjectProperty.ContainsZero` API then
+  gives {name (full := CategoryTheory.Limits.HasZeroObject)}`HasZeroObject` for
+  {forward}`TauCeti.FGComoduleCat` over $`R` and $`C`.
 
 ## References
 
-The construction follows Mathlib's `FGModuleCat` pattern: finite objects are a full subcategory
-defined by the object property `Module.Finite`.
+The construction follows Mathlib's
+{name (scope := "Mathlib.Algebra.Category.FGModuleCat.Basic")}`FGModuleCat` pattern: finite objects
+are a full subcategory defined by the object property {name}`Module.Finite`.
 -/
 
 @[expose] public section
@@ -197,18 +209,19 @@ theorem forget₂_semimoduleCat_map {M N : FGComoduleCat.{u, v, w} R C} (f : M �
       (forget₂ (ComoduleCat.{u, v, w} R C) (SemimoduleCat.{w} R)).map f.hom :=
   rfl
 
-/-- Lift an unbundled finitely generated right comodule to `FGComoduleCat`. -/
+/-- Lift an unbundled finitely generated right comodule to {name}`FGComoduleCat`. -/
 abbrev of (M : Type w) [AddCommMonoid M] [Module R M] [Comodule R C M]
     [Module.Finite R M] : FGComoduleCat.{u, v, w} R C :=
   ⟨ComoduleCat.of R C M, inferInstanceAs (Module.Finite R M)⟩
 
-/-- The object of `ComoduleCat` underlying `FGComoduleCat.of` is `ComoduleCat.of`. -/
+/-- The object of {name}`ComoduleCat` underlying {name}`FGComoduleCat.of` is {name}`ComoduleCat.of`.
+-/
 @[simp]
 theorem of_obj (M : Type w) [AddCommMonoid M] [Module R M] [Comodule R C M] [Module.Finite R M] :
     (of (R := R) (C := C) M).obj = ComoduleCat.of R C M :=
   rfl
 
-/-- The coaction on `FGComoduleCat.of` is the original unbundled coaction. -/
+/-- The coaction on {name}`FGComoduleCat.of` is the original unbundled coaction. -/
 @[simp]
 theorem of_coact {M : Type w} [AddCommMonoid M] [Module R M] [Comodule R C M] [Module.Finite R M] :
     Comodule.coact (R := R) (C := C) (M := of (R := R) (C := C) M) =
@@ -216,14 +229,14 @@ theorem of_coact {M : Type w} [AddCommMonoid M] [Module R M] [Comodule R C M] [M
   rfl
 
 /-- Typecheck an unbundled comodule morphism between finitely generated comodules as a
-categorical morphism in `FGComoduleCat`. -/
+categorical morphism in {name}`FGComoduleCat`. -/
 abbrev ofHom {M N : Type w} [AddCommMonoid M] [Module R M] [Comodule R C M]
     [Module.Finite R M] [AddCommMonoid N] [Module R N] [Comodule R C N]
     [Module.Finite R N] (f : Comodule.Hom R C M N) :
     of (R := R) (C := C) M ⟶ of (R := R) (C := C) N :=
   ObjectProperty.homMk (ComoduleCat.ofHom (R := R) (C := C) f)
 
-/-- Turning an unbundled comodule morphism into an `FGComoduleCat` morphism and projecting to
+/-- Turning an unbundled comodule morphism into an {name}`FGComoduleCat` morphism and projecting to
 the ambient comodule category recovers the original bundled morphism. -/
 @[simp]
 theorem ofHom_hom {M N : Type w} [AddCommMonoid M] [Module R M] [Comodule R C M]
@@ -248,7 +261,7 @@ theorem ofHom_comp {M N P : Type w} [AddCommMonoid M] [Module R M] [Comodule R C
       ofHom (R := R) (C := C) f ≫ ofHom (R := R) (C := C) g :=
   rfl
 
-/-- The `FGComoduleCat` morphism induced by an unbundled morphism applies as that morphism. -/
+/-- The {name}`FGComoduleCat` morphism induced by an unbundled morphism applies as that morphism. -/
 @[simp]
 theorem ofHom_apply {M N : Type w} [AddCommMonoid M] [Module R M] [Comodule R C M]
     [Module.Finite R M] [AddCommMonoid N] [Module R N] [Comodule R C N]
@@ -269,7 +282,7 @@ theorem toLinearMap_id (M : FGComoduleCat.{u, v, w} R C) :
     (𝟙 M : M ⟶ M).hom.toLinearMap = LinearMap.id :=
   rfl
 
-/-- Composition in `FGComoduleCat` is composition of the underlying linear maps. -/
+/-- Composition in {name}`FGComoduleCat` is composition of the underlying linear maps. -/
 @[simp]
 theorem toLinearMap_comp {M N P : FGComoduleCat.{u, v, w} R C} (f : M ⟶ N) (g : N ⟶ P) :
     (f ≫ g).hom.toLinearMap = g.hom.toLinearMap ∘ₗ f.hom.toLinearMap :=
@@ -307,11 +320,11 @@ theorem sum_apply {ι : Type*} {M N : FGComoduleCat.{u, v, w} R C} (s : Finset �
     (M ⟶ N) →+ N) f s
 
 /-- Build an isomorphism of finitely generated comodules from a linear equivalence of the
-underlying modules whose *forward* map respects the coactions.
+underlying modules whose _forward_ map respects the coactions.
 
 Compatibility of the inverse is automatic, and is supplied by
-`TauCeti.ComoduleCat.isoOfLinearEquiv`; being a full subcategory, `FGComoduleCat` then inherits
-the isomorphism from `ComoduleCat`. -/
+{name}`TauCeti.ComoduleCat.isoOfLinearEquiv`; being a full subcategory, {name}`FGComoduleCat` then
+inherits the isomorphism from {name}`ComoduleCat`. -/
 def isoOfLinearEquiv {M N : FGComoduleCat.{u, v, w} R C} (e : M ≃ₗ[R] N)
     (h : TensorProduct.map e.toLinearMap LinearMap.id ∘ₗ
         Comodule.coact (R := R) (C := C) (M := M) =
@@ -320,8 +333,8 @@ def isoOfLinearEquiv {M N : FGComoduleCat.{u, v, w} R C} (e : M ≃ₗ[R] N)
   (ComoduleCat.isFG (R := R) (C := C)).isoMk
     (ComoduleCat.isoOfLinearEquiv (R := R) (C := C) e h)
 
-/-- The forward morphism of `FGComoduleCat.isoOfLinearEquiv` has the original linear equivalence
-underneath. -/
+/-- The forward morphism of {name}`FGComoduleCat.isoOfLinearEquiv` has the original linear
+equivalence underneath. -/
 @[simp]
 theorem isoOfLinearEquiv_hom_toLinearMap {M N : FGComoduleCat.{u, v, w} R C} (e : M ≃ₗ[R] N)
     (h : TensorProduct.map e.toLinearMap LinearMap.id ∘ₗ
@@ -330,8 +343,8 @@ theorem isoOfLinearEquiv_hom_toLinearMap {M N : FGComoduleCat.{u, v, w} R C} (e 
     (isoOfLinearEquiv e h).hom.hom.toLinearMap = e.toLinearMap :=
   rfl
 
-/-- The inverse morphism of `FGComoduleCat.isoOfLinearEquiv` has the inverse linear equivalence
-underneath. -/
+/-- The inverse morphism of {name}`FGComoduleCat.isoOfLinearEquiv` has the inverse linear
+equivalence underneath. -/
 @[simp]
 theorem isoOfLinearEquiv_inv_toLinearMap {M N : FGComoduleCat.{u, v, w} R C} (e : M ≃ₗ[R] N)
     (h : TensorProduct.map e.toLinearMap LinearMap.id ∘ₗ
@@ -340,7 +353,7 @@ theorem isoOfLinearEquiv_inv_toLinearMap {M N : FGComoduleCat.{u, v, w} R C} (e 
     (isoOfLinearEquiv e h).inv.hom.toLinearMap = e.symm.toLinearMap :=
   rfl
 
-/-- The forward map of `FGComoduleCat.isoOfLinearEquiv` is the given linear equivalence. -/
+/-- The forward map of {name}`FGComoduleCat.isoOfLinearEquiv` is the given linear equivalence. -/
 @[simp]
 theorem isoOfLinearEquiv_hom_apply {M N : FGComoduleCat.{u, v, w} R C} (e : M ≃ₗ[R] N)
     (h : TensorProduct.map e.toLinearMap LinearMap.id ∘ₗ
@@ -349,7 +362,7 @@ theorem isoOfLinearEquiv_hom_apply {M N : FGComoduleCat.{u, v, w} R C} (e : M �
     (isoOfLinearEquiv e h).hom m = e m :=
   rfl
 
-/-- The inverse map of `FGComoduleCat.isoOfLinearEquiv` is the inverse linear equivalence. -/
+/-- The inverse map of {name}`FGComoduleCat.isoOfLinearEquiv` is the inverse linear equivalence. -/
 @[simp]
 theorem isoOfLinearEquiv_inv_apply {M N : FGComoduleCat.{u, v, w} R C} (e : M ≃ₗ[R] N)
     (h : TensorProduct.map e.toLinearMap LinearMap.id ∘ₗ

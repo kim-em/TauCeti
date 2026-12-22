@@ -13,54 +13,58 @@ import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Regular
 import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Subcoalgebra
 import TauCeti.Algebra.Coalgebra.Subcoalgebra.GroupLike
 import TauCeti.Algebra.Coalgebra.Subcoalgebra.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor-closed hulls of finite comodules
 
-Let `H` be a bialgebra over a field `K` and `X` a finite-dimensional comodule. Its finite-sum and
-subquotient hull `⟨X⟩ = TauCeti.subquotientHull X` consists exactly of the finite comodules whose
-matrix coefficients lie in the coefficient space `C(X) ⊆ H` of `X`. As the coefficients of a
-tensor product are the products of the coefficients of the factors, tensor-closedness of `⟨X⟩` is
-a property of the subspace `C(X)`:
+Let $`H` be a bialgebra over a field $`K` and $`X` a finite-dimensional comodule. Its finite-sum and
+subquotient hull $`\langle X\rangle`, that is {name}`TauCeti.subquotientHull` of $`X` consists
+exactly of the finite comodules whose matrix coefficients lie in the coefficient space
+$`C(X) \subseteq H` of $`X`. As the coefficients of a tensor product are the products of the
+coefficients of the factors, tensor-closedness of $`\langle X\rangle` is a property of the subspace
+$`C(X)`:
 
-* `⟨X⟩` is closed under tensor products exactly when `C(X) * C(X) ≤ C(X)`, and it contains the
-  unit exactly when `1 ∈ C(X)`;
-* `X` is a sum of units exactly when `C(X)` lies in the scalars `K ∙ 1`, that is, exactly when
-  its coaction is trivial; in particular the subquotients of finite sums of units are again sums
-  of units.
+* $`\langle X\rangle` is closed under tensor products exactly when $`C(X) \cdot C(X) \le C(X)`, and
+  it contains the unit exactly when $`1 \in C(X)`;
+* $`X` is a sum of units exactly when $`C(X)` lies in the scalars $`K \cdot 1`, that is, exactly
+  when its coaction is trivial; in particular the subquotients of finite sums of units are again
+  sums of units.
 
-For a commutative Hopf algebra `H`, a coefficient space closed under multiplication spans, with
-`1`, a finite-dimensional subbialgebra, which is then a Hopf subalgebra. Conversely a
+For a commutative Hopf algebra $`H`, a coefficient space closed under multiplication spans, with
+$`1`, a finite-dimensional subbialgebra, which is then a Hopf subalgebra. Conversely a
 finite-dimensional Hopf subalgebra is the coefficient space of its own regular comodule. So some
-finite comodule other than a sum of units has a tensor-closed hull exactly when `H` has a
-finite-dimensional Hopf subalgebra other than `⊥`. In terms of the affine group `G = Spec H`: a
-nontrivial representation whose hull is tensor-closed is the same as a nontrivial finite quotient
-of `G`. This is the representation-theoretic half of the connectedness criterion for neutral
-Tannakian categories.
+finite comodule other than a sum of units has a tensor-closed hull exactly when $`H` has a
+finite-dimensional Hopf subalgebra other than $`\bot`. In terms of the affine group
+$`G = \operatorname{Spec} H`: a nontrivial representation whose hull is tensor-closed is the same as
+a nontrivial finite quotient of $`G`. This is the representation-theoretic half of the connectedness
+criterion for neutral Tannakian categories.
 
 ## Main declarations
 
-* `TauCeti.FGComoduleCat.subquotientHull_iff_matrixCoefficientSubmodule_le`: `M ∈ ⟨W⟩` exactly
-  when `C(M) ≤ C(W)`.
-* `TauCeti.FGComoduleCat.tensorLE_subquotientHull_iff`: `⟨X⟩` is closed under tensor products
-  exactly when `C(X) * C(X) ≤ C(X)`.
-* `TauCeti.FGComoduleCat.containsUnit_subquotientHull_iff`,
-  `TauCeti.FGComoduleCat.isMonoidal_subquotientHull_iff`: the unit and monoidal variants.
-* `TauCeti.FGComoduleCat.isSumOfUnits_iff_matrixCoefficientSubmodule_le`: `X` is a sum of units
-  exactly when `C(X) ≤ K ∙ 1`.
-* `TauCeti.FGComoduleCat.isSumOfUnits_iff_coact_eq_tmul_one`: `X` is a sum of units exactly when
-  its coaction is trivial, `x ↦ x ⊗ 1`.
-* `TauCeti.FGComoduleCat.subquotientHull_tensorUnit_iff_isSumOfUnits`: the hull of the unit
+* {forward}`TauCeti.FGComoduleCat.subquotientHull_iff_matrixCoefficientSubmodule_le`:
+  $`M \in \langle W\rangle` exactly when $`C(M) \le C(W)`.
+* {forward}`TauCeti.FGComoduleCat.tensorLE_subquotientHull_iff`: $`\langle X\rangle` is closed under
+  tensor products exactly when $`C(X) \cdot C(X) \le C(X)`.
+* {forward}`TauCeti.FGComoduleCat.containsUnit_subquotientHull_iff`,
+  {forward}`TauCeti.FGComoduleCat.isMonoidal_subquotientHull_iff`: the unit and monoidal variants.
+* {forward}`TauCeti.FGComoduleCat.isSumOfUnits_iff_matrixCoefficientSubmodule_le`: $`X` is a sum of
+  units exactly when $`C(X) \le K \cdot 1`.
+* {forward}`TauCeti.FGComoduleCat.isSumOfUnits_iff_coact_eq_tmul_one`: $`X` is a sum of units
+  exactly when its coaction is trivial, $`x \mapsto x \otimes 1`.
+* {forward}`TauCeti.FGComoduleCat.subquotientHull_tensorUnit_iff_isSumOfUnits`: the hull of the unit
   consists of the sums of units.
-* `TauCeti.FGComoduleCat.exists_not_isSumOfUnits_tensorLE_subquotientHull_iff`: a finite comodule
-  other than a sum of units with tensor-closed hull exists exactly when `H` has a
-  finite-dimensional Hopf subalgebra other than `⊥`.
+* {forward}`TauCeti.FGComoduleCat.exists_not_isSumOfUnits_tensorLE_subquotientHull_iff`: a finite
+  comodule other than a sum of units with tensor-closed hull exists exactly when $`H` has a
+  finite-dimensional Hopf subalgebra other than $`\bot`.
 
 ## References
 
-* P. Deligne and J. S. Milne, *Tannakian categories*, Proposition 2.20 and Corollary 2.22 with
+* P. Deligne and J. S. Milne, _Tannakian categories_, Proposition 2.20 and Corollary 2.22 with
   their proofs.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §§3.3–3.5 and 6.7.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §§3.3–3.5 and 6.7.
 -/
 
 public section
@@ -75,8 +79,8 @@ section Coalgebra
 
 variable {K : Type u} [Field K] {C : Type v} [AddCommGroup C] [Module K C] [Coalgebra K C]
 
-/-- **The hull of `W` is cut out by coefficients.** A finite comodule lies in the finite-sum and
-subquotient hull of `W` exactly when its matrix coefficients lie among those of `W`. -/
+/-- *The hull of {lean}`W` is cut out by coefficients.* A finite comodule lies in the finite-sum and
+subquotient hull of {lean}`W` exactly when its matrix coefficients lie among those of {lean}`W`. -/
 theorem subquotientHull_iff_matrixCoefficientSubmodule_le {W M : FGComoduleCat.{u, v, w} K C} :
     subquotientHull W M ↔
       Comodule.matrixCoefficientSubmodule (R := K) (C := C) (M := M) ≤
@@ -90,8 +94,8 @@ section Bialgebra
 variable {K : Type u} [Field K] {H : Type u} [Ring H] [Bialgebra K H]
   {X : FGComoduleCat.{u, u, u} K H}
 
-/-- **Tensor-closed hulls.** The finite-sum and subquotient hull of a finite comodule `X` is
-closed under tensor products exactly when the matrix coefficients of `X` are closed under
+/-- *Tensor-closed hulls.* The finite-sum and subquotient hull of a finite comodule {lean}`X` is
+closed under tensor products exactly when the matrix coefficients of {lean}`X` are closed under
 multiplication. -/
 theorem tensorLE_subquotientHull_iff :
     (subquotientHull X).TensorLE (subquotientHull X) (subquotientHull X) ↔
@@ -108,8 +112,8 @@ theorem tensorLE_subquotientHull_iff :
     rw [matrixCoefficientSubmodule_tensorObj]
     exact (mul_le_mul' hY hZ).trans h
 
-/-- The finite-sum and subquotient hull of a finite comodule `X` contains the tensor unit
-exactly when `1` is a matrix coefficient of `X`. -/
+/-- The finite-sum and subquotient hull of a finite comodule {lean}`X` contains the tensor unit
+exactly when $`1` is a matrix coefficient of {lean}`X`. -/
 theorem containsUnit_subquotientHull_iff :
     (subquotientHull X).ContainsUnit ↔
       (1 : H) ∈ Comodule.matrixCoefficientSubmodule (R := K) (C := H) (M := X) := by
@@ -117,8 +121,9 @@ theorem containsUnit_subquotientHull_iff :
     ← subquotientHull_iff_matrixCoefficientSubmodule_le]
   exact ⟨fun h ↦ h.prop_unit, fun h ↦ ⟨h⟩⟩
 
-/-- The finite-sum and subquotient hull of a finite comodule `X` is a monoidal subcategory
-exactly when the matrix coefficients of `X` are closed under multiplication and contain `1`. -/
+/-- The finite-sum and subquotient hull of a finite comodule {lean}`X` is a monoidal subcategory
+exactly when the matrix coefficients of {lean}`X` are closed under multiplication and contain $`1`.
+-/
 theorem isMonoidal_subquotientHull_iff :
     (subquotientHull X).IsMonoidal ↔
       Comodule.matrixCoefficientSubmodule (R := K) (C := H) (M := X) *
@@ -137,9 +142,9 @@ variable {K : Type u} [Field K] {H : Type u} [Ring H] [Bialgebra K H]
 
 attribute [local instance] Comodule.trivial
 
-/-- A finite comodule with trivial coaction `x ↦ x ⊗ 1` is a sum of units: a basis `(bᵢ)` gives
-maps `𝟙_ ⟶ X`, `r ↦ r • bᵢ`, and the coordinate maps `X ⟶ 𝟙_` of the basis, which form a
-biproduct bicone. -/
+/-- A finite comodule with trivial coaction $`x \mapsto x \otimes 1` is a sum of units: a basis
+$`(b_i)` gives maps {lean}`𝟙_ _ ⟶ X`, $`r \mapsto r \cdot b_i`, and the coordinate maps
+{lean}`X ⟶ 𝟙_ _` of the basis, which form a biproduct bicone. -/
 private theorem isSumOfUnits_of_coact_eq_tmul_one
     (h : ∀ x : X, Comodule.coact (R := K) (C := H) (M := X) x = x ⊗ₜ[K] (1 : H)) :
     IsSumOfUnits X := by
@@ -174,8 +179,8 @@ private theorem isSumOfUnits_of_coact_eq_tmul_one
     simp [c, hπ, hι]
   exact .mk (biproduct.uniqueUpToIso _ (isBilimitOfTotal c htotal))
 
-/-- **Sums of units are the comodules with scalar coefficients.** A finite comodule is a sum of
-units exactly when all its matrix coefficients are scalar multiples of `1`. -/
+/-- *Sums of units are the comodules with scalar coefficients.* A finite comodule is a sum of
+units exactly when all its matrix coefficients are scalar multiples of $`1`. -/
 theorem isSumOfUnits_iff_matrixCoefficientSubmodule_le :
     IsSumOfUnits X ↔ Comodule.matrixCoefficientSubmodule (R := K) (C := H) (M := X) ≤ K ∙ 1 := by
   refine ⟨fun h ↦ ?_, fun h ↦ isSumOfUnits_of_coact_eq_tmul_one ?_⟩
@@ -185,15 +190,15 @@ theorem isSumOfUnits_iff_matrixCoefficientSubmodule_le :
   · simpa using ((1 : GroupLike K H).matrixCoefficientSubmodule_le_span_singleton_iff
       (M := X)).1 (by simpa using h)
 
-/-- **Sums of units are the comodules with trivial coaction.** A finite comodule is a sum of
-units exactly when its coaction is `x ↦ x ⊗ 1`. -/
+/-- *Sums of units are the comodules with trivial coaction.* A finite comodule is a sum of
+units exactly when its coaction is $`x \mapsto x \otimes 1`. -/
 theorem isSumOfUnits_iff_coact_eq_tmul_one :
     IsSumOfUnits X ↔
       ∀ x : X, Comodule.coact (R := K) (C := H) (M := X) x = x ⊗ₜ[K] (1 : H) := by
   rw [isSumOfUnits_iff_matrixCoefficientSubmodule_le]
   simpa using (1 : GroupLike K H).matrixCoefficientSubmodule_le_span_singleton_iff (M := X)
 
-/-- **Subquotients of sums of units are sums of units.** The finite-sum and subquotient hull of
+/-- *Subquotients of sums of units are sums of units.* The finite-sum and subquotient hull of
 the tensor unit consists exactly of the sums of units. -/
 theorem subquotientHull_tensorUnit_iff_isSumOfUnits :
     subquotientHull (𝟙_ (FGComoduleCat.{u, u, u} K H)) X ↔ IsSumOfUnits X := by
@@ -207,7 +212,7 @@ section HopfAlgebra
 variable {K : Type u} [Field K] {H : Type u} [CommRing H] [HopfAlgebra K H]
 
 /-- A finite comodule other than a sum of units whose hull is closed under tensor products
-yields a finite-dimensional Hopf subalgebra other than `⊥`: its coefficients together with the
+yields a finite-dimensional Hopf subalgebra other than $`\bot`: its coefficients together with the
 scalars. -/
 private theorem exists_isHopfSubalgebra_ne_bot_of_tensorLE {X : FGComoduleCat.{u, u, u} K H}
     (hX : ¬ IsSumOfUnits X)
@@ -233,7 +238,7 @@ private theorem exists_isHopfSubalgebra_ne_bot_of_tensorLE {X : FGComoduleCat.{u
     ← Algebra.toSubmodule_bot, ← hA, Submodule.toSubalgebra_toSubmodule, hD]
   exact le_sup_right
 
-/-- A finite-dimensional Hopf subalgebra other than `⊥` is the coefficient space of its own
+/-- A finite-dimensional Hopf subalgebra other than $`\bot` is the coefficient space of its own
 regular comodule, which is then not a sum of units and has a tensor-closed hull. -/
 private theorem exists_not_isSumOfUnits_tensorLE_of_isHopfSubalgebra {A : Subalgebra K H}
     (hA : A.IsHopfSubalgebra) [FiniteDimensional K A] (hbot : A ≠ ⊥) :
@@ -252,11 +257,11 @@ private theorem exists_not_isSumOfUnits_tensorLE_of_isHopfSubalgebra {A : Subalg
   · rw [hX]
     exact Submodule.mul_le.2 fun _ hx _ hy ↦ A.mul_mem hx hy
 
-/-- **Tensor-closed hulls and finite Hopf subalgebras.** For a commutative Hopf algebra `H` over a
-field, some finite comodule other than a sum of units has a finite-sum and subquotient hull
-closed under tensor products exactly when `H` has a finite-dimensional Hopf subalgebra other than
-`⊥`. Geometrically: the affine group `Spec H` has a nontrivial finite quotient exactly when some
-nontrivial representation generates a tensor-closed hull. -/
+/-- *Tensor-closed hulls and finite Hopf subalgebras.* For a commutative Hopf algebra {lean}`H` over
+a field, some finite comodule other than a sum of units has a finite-sum and subquotient hull closed
+under tensor products exactly when {lean}`H` has a finite-dimensional Hopf subalgebra other than
+$`\bot`. Geometrically: the affine group $`\operatorname{Spec} H` has a nontrivial finite quotient
+exactly when some nontrivial representation generates a tensor-closed hull. -/
 theorem exists_not_isSumOfUnits_tensorLE_subquotientHull_iff :
     (∃ X : FGComoduleCat.{u, u, u} K H, ¬ IsSumOfUnits X ∧
         (subquotientHull X).TensorLE (subquotientHull X) (subquotientHull X)) ↔

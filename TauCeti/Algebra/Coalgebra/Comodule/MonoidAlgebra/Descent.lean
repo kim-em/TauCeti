@@ -9,48 +9,53 @@ public import TauCeti.Algebra.Bialgebra.MonoidAlgebra.BaseChange
 public import TauCeti.Algebra.Coalgebra.Comodule.BaseChange
 public import TauCeti.Algebra.Coalgebra.Comodule.MonoidAlgebra.Additive
 import TauCeti.Algebra.DirectSum.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension and descent of gradings
 
-A right comodule over the additive monoid algebra `k[X]` is an `X`-grading of a `k`-module `V`
-(`TauCeti.Comodule.addMonoidAlgebraEquiv`); for `X = ℤ` it is a representation of the
-multiplicative group `𝔾_m` on `V`. Extending scalars along `k → K` turns it into a
-`K[X]`-comodule on `K ⊗[k] V` (`TauCeti.Comodule.addMonoidAlgebraBaseChange`), whose weight
-submodules are the scalar extensions of those of `V`.
+A right comodule over the additive monoid algebra $`k[X]` is an $`X`-grading of a $`k`-module $`V`
+({name}`TauCeti.Comodule.addMonoidAlgebraEquiv`); for $`X = \mathbb{Z}` it is a representation of
+the multiplicative group $`\mathbb{G}_m` on $`V`. Extending scalars along $`k \to K` turns it into a
+$`K[X]`-comodule on $`K \otimes_{k} V` ({forward}`TauCeti.Comodule.addMonoidAlgebraBaseChange`),
+whose weight submodules are the scalar extensions of those of $`V`.
 
-Conversely, along any ring map `k → K`, a `K[X]`-comodule on `K ⊗[k] V` is the scalar extension
-of a `k[X]`-comodule on `V` exactly when its weight decomposition is the scalar extension of an
-internal direct sum decomposition of `V`. For `X = ℤ`: a representation of `𝔾_m` over `K` on
-`K ⊗[k] V` descends to `k`, that is, comes from a cocharacter of `GL(V)` defined over `k`, exactly
-when its weight decomposition is the scalar extension of a `k`-grading of `V`. Along a faithfully
-flat extension, for instance a field extension, it suffices that each weight submodule is the
-scalar extension of a `k`-submodule of `V`, and the descended comodule is unique.
+Conversely, along any ring map $`k \to K`, a $`K[X]`-comodule on $`K \otimes_{k} V` is the scalar
+extension of a $`k[X]`-comodule on $`V` exactly when its weight decomposition is the scalar
+extension of an internal direct sum decomposition of $`V`. For $`X = \mathbb{Z}`: a representation
+of $`\mathbb{G}_m` over $`K` on $`K \otimes_{k} V` descends to $`k`, that is, comes from a
+cocharacter of $`\operatorname{GL}(V)` defined over $`k`, exactly when its weight decomposition is
+the scalar extension of a $`k`-grading of $`V`. Along a faithfully flat extension, for instance a
+field extension, it suffices that each weight submodule is the scalar extension of a $`k`-submodule
+of $`V`, and the descended comodule is unique.
 
 ## Main definitions
 
-* `TauCeti.Comodule.addMonoidAlgebraBaseChange`: the scalar extension of a `k[X]`-comodule
-  structure on `V` to a `K[X]`-comodule structure on `K ⊗[k] V`.
+* {forward}`TauCeti.Comodule.addMonoidAlgebraBaseChange`: the scalar extension of a $`k[X]`-comodule
+  structure on $`V` to a $`K[X]`-comodule structure on $`K \otimes_{k} V`.
 
 ## Main results
 
-* `TauCeti.Comodule.addWeightSpace_addMonoidAlgebraBaseChange`: the weight submodules of the
-  scalar extension are the scalar extensions of the weight submodules.
-* `TauCeti.Comodule.addMonoidAlgebraBaseChange_injective`: along a faithfully flat extension, a
-  comodule is determined by its scalar extension.
-* `TauCeti.Comodule.exists_eq_addMonoidAlgebraBaseChange_iff`: **descent of gradings**; a
-  `K[X]`-comodule on `K ⊗[k] V` is the scalar extension of a `k[X]`-comodule on `V` exactly when
-  its weight decomposition is the scalar extension of an internal direct sum decomposition of `V`.
-* `TauCeti.Comodule.exists_eq_addMonoidAlgebraBaseChange_iff_forall`: along a faithfully flat
-  extension, the same, exactly when each weight submodule is the scalar extension of a
-  `k`-submodule.
+* {forward}`TauCeti.Comodule.addWeightSpace_addMonoidAlgebraBaseChange`: the weight submodules of
+  the scalar extension are the scalar extensions of the weight submodules.
+* {forward}`TauCeti.Comodule.addMonoidAlgebraBaseChange_injective`: along a faithfully flat
+  extension, a comodule is determined by its scalar extension.
+* {forward}`TauCeti.Comodule.exists_eq_addMonoidAlgebraBaseChange_iff`: *descent of gradings*; a
+  $`K[X]`-comodule on $`K \otimes_{k} V` is the scalar extension of a $`k[X]`-comodule on $`V`
+  exactly when its weight decomposition is the scalar extension of an internal direct sum
+  decomposition of $`V`.
+* {forward}`TauCeti.Comodule.exists_eq_addMonoidAlgebraBaseChange_iff_forall`: along a faithfully
+  flat extension, the same, exactly when each weight submodule is the scalar extension of a
+  $`k`-submodule.
 
 ## References
 
-* J. S. Milne, *Introduction to Shimura varieties*, §2, *Homomorphisms `S → GL(V)`*, p. 26, for
-  the criterion that a real weight cocharacter is defined over `ℚ` exactly when the weight
-  decomposition is.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.11 (representations of
+* J. S. Milne, _Introduction to Shimura varieties_, §2, _Homomorphisms
+  $`S \to \operatorname{GL}(V)`_, p. 26, for the criterion that a real weight cocharacter is defined
+  over $`\mathbb{Q}` exactly when the weight decomposition is.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.11 (representations of
   diagonalizable groups as graded modules).
 -/
 
@@ -65,10 +70,10 @@ section BaseChange
 variable {k : Type*} (K : Type*) {X V : Type*} [CommSemiring k] [CommSemiring K] [Algebra k K]
   [AddCommMonoid X] [AddCommMonoid V] [Module k V]
 
-/-- **The scalar extension of a grading.** A `k[X]`-comodule structure on `V` induces a
-`K[X]`-comodule structure on `K ⊗[k] V`: the base-changed comodule over `K ⊗[k] k[X]`, read over
-`K[X]` through `K ⊗[k] k[X] ≃ K[X]`. For `X = ℤ`, it is the scalar extension of a representation
-of `𝔾_m`. -/
+/-- *The scalar extension of a grading.* A $`k[X]`-comodule structure on {lean}`V` induces a
+$`K[X]`-comodule structure on $`K \otimes_{k} V`: the base-changed comodule over
+$`K \otimes_{k} k[X]`, read over $`K[X]` through $`K \otimes_{k} k[X] \simeq K[X]`. For
+$`X = \mathbb{Z}`, it is the scalar extension of a representation of $`\mathbb{G}_m`. -/
 @[instance_reducible]
 noncomputable def addMonoidAlgebraBaseChange (c : Comodule k (AddMonoidAlgebra k X) V) :
     Comodule K (AddMonoidAlgebra K X) (K ⊗[k] V) :=
@@ -78,8 +83,9 @@ noncomputable def addMonoidAlgebraBaseChange (c : Comodule k (AddMonoidAlgebra k
 
 variable {K}
 
-/-- If `v` has weight `x`, then `a ⊗ v` has weight `x` in the scalar extension of the grading:
-its coaction is `(a ⊗ v) ⊗ single x 1`. -/
+/-- If {lean}`v` has weight {lean}`x`, then $`a \otimes v` has weight {lean}`x` in the scalar
+extension of the grading: its coaction is
+{lean}`(a ⊗ₜ[k] v) ⊗ₜ[K] AddMonoidAlgebra.single x (1 : K)`. -/
 theorem coact_addMonoidAlgebraBaseChange_tmul (c : Comodule k (AddMonoidAlgebra k X) V)
     (a : K) {x : X} {v : V} (hv : letI := c; v ∈ addWeightSpace k X V x) :
     letI := addMonoidAlgebraBaseChange K c
@@ -96,8 +102,9 @@ section Ring
 variable {k K X V : Type*} [CommRing k] [CommRing K] [Algebra k K] [AddCommMonoid X]
   [AddCommGroup V] [Module k V]
 
-/-- **Weight spaces commute with scalar extension**: the `x`-weight submodule of the scalar
-extension of a grading of `V` is the scalar extension of the `x`-weight submodule of `V`. -/
+/-- *Weight spaces commute with scalar extension*: the {lean}`x`-weight submodule of the scalar
+extension of a grading of {lean}`V` is the scalar extension of the {lean}`x`-weight submodule of
+{lean}`V`. -/
 theorem addWeightSpace_addMonoidAlgebraBaseChange (c : Comodule k (AddMonoidAlgebra k X) V)
     (x : X) :
     letI := addMonoidAlgebraBaseChange K c
@@ -114,11 +121,11 @@ theorem addWeightSpace_addMonoidAlgebraBaseChange (c : Comodule k (AddMonoidAlge
   simpa only [Submodule.mem_comap, Submodule.restrictScalars_mem, TensorProduct.mk_apply,
     mem_addWeightSpace] using coact_addMonoidAlgebraBaseChange_tmul c (1 : K) hv
 
-/-- **Descent of gradings.** A `K[X]`-comodule structure on `K ⊗[k] V` is
-the scalar extension of a `k[X]`-comodule structure on `V` exactly when its weight decomposition
-is the scalar extension of an internal direct sum decomposition of `V`. For `X = ℤ`: a
-representation of `𝔾_m` over `K` on `K ⊗[k] V` comes from one over `k` exactly when its weight
-decomposition is the scalar extension of a `k`-grading. -/
+/-- *Descent of gradings.* A $`K[X]`-comodule structure on $`K \otimes_{k} V` is the scalar
+extension of a $`k[X]`-comodule structure on {lean}`V` exactly when its weight decomposition is the
+scalar extension of an internal direct sum decomposition of {lean}`V`. For $`X = \mathbb{Z}`: a
+representation of $`\mathbb{G}_m` over {lean}`K` on $`K \otimes_{k} V` comes from one over {lean}`k`
+exactly when its weight decomposition is the scalar extension of a {lean}`k`-grading. -/
 theorem exists_eq_addMonoidAlgebraBaseChange_iff [DecidableEq X]
     (c : Comodule K (AddMonoidAlgebra K X) (K ⊗[k] V)) :
     (∃ c₀ : Comodule k (AddMonoidAlgebra k X) V, c = addMonoidAlgebraBaseChange K c₀) ↔
@@ -137,7 +144,7 @@ theorem exists_eq_addMonoidAlgebraBaseChange_iff [DecidableEq X]
 
 variable [Module.FaithfullyFlat k K]
 
-/-- **A grading is determined by its scalar extension** along a faithfully flat extension, for
+/-- *A grading is determined by its scalar extension* along a faithfully flat extension, for
 instance a field extension. -/
 theorem addMonoidAlgebraBaseChange_injective :
     Function.Injective
@@ -149,10 +156,10 @@ theorem addMonoidAlgebraBaseChange_injective :
   rw [coe_addMonoidAlgebraEquiv_apply, coe_addMonoidAlgebraEquiv_apply,
     ← addWeightSpace_addMonoidAlgebraBaseChange, ← addWeightSpace_addMonoidAlgebraBaseChange, h]
 
-/-- **Descent of gradings, one weight at a time.** Along a faithfully flat extension, for instance
-a field extension, a `K[X]`-comodule structure on `K ⊗[k] V` is the scalar extension of a
-`k[X]`-comodule structure on `V` exactly when each of its weight submodules is the scalar extension
-of a submodule of `V`. -/
+/-- *Descent of gradings, one weight at a time.* Along a faithfully flat extension, for instance a
+field extension, a $`K[X]`-comodule structure on $`K \otimes_{k} V` is the scalar extension of a
+$`k[X]`-comodule structure on {lean}`V` exactly when each of its weight submodules is the scalar
+extension of a submodule of {lean}`V`. -/
 theorem exists_eq_addMonoidAlgebraBaseChange_iff_forall
     (c : Comodule K (AddMonoidAlgebra K X) (K ⊗[k] V)) :
     (∃ c₀ : Comodule k (AddMonoidAlgebra k X) V, c = addMonoidAlgebraBaseChange K c₀) ↔

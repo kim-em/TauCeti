@@ -14,20 +14,24 @@ import TauCeti.Algebra.Order.Ring.PosPart.Mul
 
 import Mathlib.Data.Finsupp.SMulWithZero
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tropical coefficients and finite-support extended exchange matrices
 
-A tropical coefficient is a finitely supported integer exponent vector. Reading these
-vectors as frozen columns identifies Y-seeds over `Trop J` with extended exchange matrices
-on `K ⊕ J` whose frozen columns have finite support. The principal matrix and its chosen
-symmetrizer are retained. The mutable and frozen index types can both be infinite.
+A tropical coefficient is a finitely supported integer exponent vector. Reading these vectors as
+frozen columns identifies Y-seeds over {forward_lean (ns := TauCeti.ExchangeMatrix)}`Trop J` with
+extended exchange matrices on $`K \oplus J` whose frozen columns have finite support. The principal
+matrix and its chosen symmetrizer are retained. The mutable and frozen index types can both be
+infinite.
 
 The correspondence intertwines coefficient mutation with extended exchange-matrix mutation.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, §2, the tropical coefficient
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, §2, the tropical coefficient
   and extended exchange-matrix presentations of geometric type.
 -/
 
@@ -295,8 +299,8 @@ theorem toTropicalYSeed_inj
   · rintro rfl
     rfl
 
-/-- With finite frozen index type `J`, tropical Y-seeds are equivalent to all extended
-exchange matrices on `K ⊕ J` with mutable rows `K`. -/
+/-- With finite frozen index type {lean}`J`, tropical Y-seeds are equivalent to all extended
+exchange matrices on $`K \oplus J` with mutable rows {lean}`K`. -/
 noncomputable def tropicalYSeedEquivOfFinite [Finite J] :
     YSeed K (Trop J) ≃ ExchangeMatrix (Function.Embedding.inl : K ↪ K ⊕ J) where
   toFun := YSeed.toExtendedMatrix

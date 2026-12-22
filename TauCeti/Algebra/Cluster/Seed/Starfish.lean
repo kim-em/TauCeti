@@ -30,9 +30,10 @@ zero loci $`V(x_i, x_j)` ($`i \ne j`) and $`V(x_i, x'_i)`.
 When every prime outside this star open has local ring of depth at least two — in particular, when
 $`R` satisfies Serre's condition $`(S_2)` (or is normal) and no height-one prime contains both
 members of any pair $`(x_i, x_j)` ($`i \ne j`) or $`(x_i, x'_i)` — Hartogs extension gives
-`s.upperBound S ≤ R` inside $`F` ({forward}`TauCeti.Seed.upperBound_le_of_starfish`). When $`R` is
-generated over $`C` by elements lying in `s.upperBound S`, this yields an isomorphism
-`s.upperBound S ≃ₐ[C] R`.
+$`\operatorname{upperBound}(s, S) \le R` inside $`F`
+({forward}`TauCeti.Seed.upperBound_le_of_starfish`). When $`R` is generated over $`C` by elements
+lying in $`\operatorname{upperBound}(s, S)`, this yields a $`C`-algebra isomorphism
+$`\operatorname{upperBound}(s, S) \simeq R`.
 
 ## Main results
 
@@ -244,8 +245,8 @@ private lemma adjacent_chartAlgebra_le_adjoin_inv [Fintype K] [DecidableEq K]
 /-- *Starfish lemma under depth at least two.* Let {lean}`R` be a Noetherian ring with fraction
 field {lean}`F` and coefficient subsemiring {lean}`C`. If the initial coordinates and their one-step
 replacements belong to {lean}`R`, the selected frozen coordinates are units in {lean}`R`, and every
-prime outside `starfishOpen row x x'` has local ring of depth at least two, then
-`s.upperBound S ≤ R` inside {lean}`F`. -/
+prime outside {name}`starfishOpen` applied to {lean}`row`, {lean}`x` and {lean}`x'` has local ring
+of depth at least two, then $`\operatorname{upperBound}(s, S) \le R` inside {lean}`F`. -/
 theorem upperBound_le_of_two_le_depth [Fintype K] [DecidableEq K]
     {c : CoefficientSystem 𝕂 C} (s : Seed c row (1 : Cˣ) F)
     (S : Set {i : I // i ∉ Set.range row}) (x : I → R) (x' : K → R)
@@ -285,8 +286,8 @@ theorem upperBound_le_of_two_le_depth [Fintype K] [DecidableEq K]
 condition $`(S_2)`, with fraction field {lean}`F` and coefficient subsemiring {lean}`C`. If the
 initial coordinates $`x_i` and their one-step replacements $`x'_k` belong to {lean}`R`, the selected
 frozen coordinates {lean}`S` are units in {lean}`R`, and no height-one prime contains both members
-of any pair $`(x_i, x_j)` ($`i \ne j`) or $`(x_k, x'_k)`, then `s.upperBound S ≤ R` inside
-{lean}`F`. -/
+of any pair $`(x_i, x_j)` ($`i \ne j`) or $`(x_k, x'_k)`, then
+$`\operatorname{upperBound}(s, S) \le R` inside {lean}`F`. -/
 theorem upperBound_le_of_starfish [DecidableEq K]
     {c : CoefficientSystem 𝕂 C} (s : Seed c row (1 : Cˣ) F)
     (S : Set {i : I // i ∉ Set.range row}) (hS₂ : Module.SatisfiesSerreS 2 R R)
@@ -319,7 +320,8 @@ theorem upperBound_le_of_starfish [DecidableEq K]
   · exact (hexch k).elim (fun h ↦ h hk) (fun h ↦ h hk')
 
 /-- *Starfish lemma (normal Noetherian case).* For a Noetherian integrally closed domain {lean}`R`,
-the height-one coprimality hypothesis implies `s.upperBound S ≤ R` inside $`\operatorname{Frac}(R)`.
+the height-one coprimality hypothesis implies $`\operatorname{upperBound}(s, S) \le R` inside
+$`\operatorname{Frac}(R)`.
 -/
 theorem upperBound_le_of_starfish_of_isIntegrallyClosed [DecidableEq K]
     [IsIntegrallyClosed R] {c : CoefficientSystem 𝕂 C} (s : Seed c row (1 : Cˣ) F)

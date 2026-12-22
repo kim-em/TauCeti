@@ -8,44 +8,51 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.TensorProduct
 public import TauCeti.Algebra.Coalgebra.Comodule.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The monoidal category of finitely generated comodules
 
 This file equips finitely generated right comodules over a bialgebra with their standard
 monoidal structure. The tensor product is the diagonal comodule constructed in
-`TauCeti.Algebra.Coalgebra.Comodule.Finite.TensorProduct`, and the tensor unit is the base
+{module}`TauCeti.Algebra.Coalgebra.Comodule.Finite.TensorProduct`, and the tensor unit is the base
 semiring with its trivial coaction.
 
 The associator and unitors are the usual tensor-product linear equivalences. Their
 compatibility with the diagonal coaction reduces on pure coaction tensors to associativity
-and the unit laws in the coefficient bialgebra; compatibility of the *inverse* maps is then
-automatic, and is supplied by `TauCeti.FGComoduleCat.isoOfLinearEquiv`. The coherence laws are
-inherited from `SemimoduleCat` along the faithful forgetful functor.
+and the unit laws in the coefficient bialgebra; compatibility of the _inverse_ maps is then
+automatic, and is supplied by {name}`TauCeti.FGComoduleCat.isoOfLinearEquiv`. The coherence laws are
+inherited from {name}`SemimoduleCat` along the faithful forgetful functor.
 
 ## Main declarations
 
-* `TauCeti.FGComoduleCat.tensorUnit`: the finitely generated trivial comodule on the base.
-* `TauCeti.FGComoduleCat.tensorAssociator`, `TauCeti.FGComoduleCat.tensorLeftUnitor`, and
-  `TauCeti.FGComoduleCat.tensorRightUnitor`: the coherence isomorphisms, together with the
-  `tensorAssociator_eq` family identifying them with `α_`, `λ_`, and `ρ_`.
-* `MonoidalCategory (TauCeti.FGComoduleCat R C)`: the standard monoidal category structure.
-* `TauCeti.FGComoduleCat.tensorHom_tmul`: tensor products of morphisms on pure tensors.
-* `TauCeti.FGComoduleCat.leftUnitor_hom_apply`,
-  `TauCeti.FGComoduleCat.rightUnitor_hom_apply`, and
-  `TauCeti.FGComoduleCat.associator_hom_apply`: concrete formulas for the coherence maps.
-* `TauCeti.FGComoduleCat.smul_id_tensorUnit_bijective`: the endomorphisms of the tensor unit
-  are exactly the scalar multiples of the identity.
-* `TauCeti.FGComoduleCat.leftUnitor_hom_toLinearMap`,
-  `TauCeti.FGComoduleCat.rightUnitor_hom_toLinearMap`, and
-  `TauCeti.FGComoduleCat.associator_hom_toLinearMap`: the same formulas at the level of
+* {forward}`TauCeti.FGComoduleCat.tensorUnit`: the finitely generated trivial comodule on the base.
+* {forward}`TauCeti.FGComoduleCat.tensorAssociator`,
+  {forward}`TauCeti.FGComoduleCat.tensorLeftUnitor`, and
+  {forward}`TauCeti.FGComoduleCat.tensorRightUnitor`: the coherence isomorphisms, together with the
+  {forward (full := TauCeti.FGComoduleCat.tensorAssociator_eq)}`tensorAssociator_eq` family
+  identifying them with {forward_lean}`α_`,
+  {name}`CategoryTheory.MonoidalCategory.leftUnitor`, and {forward_lean}`ρ_`.
+* {name}`CategoryTheory.MonoidalCategory` instance on {name}`TauCeti.FGComoduleCat` $`R` $`C`: the
+  standard monoidal category structure.
+* {forward}`TauCeti.FGComoduleCat.tensorHom_tmul`: tensor products of morphisms on pure tensors.
+* {forward}`TauCeti.FGComoduleCat.leftUnitor_hom_apply`,
+  {forward}`TauCeti.FGComoduleCat.rightUnitor_hom_apply`, and
+  {forward}`TauCeti.FGComoduleCat.associator_hom_apply`: concrete formulas for the coherence maps.
+* {forward}`TauCeti.FGComoduleCat.smul_id_tensorUnit_bijective`: the endomorphisms of the tensor
+  unit are exactly the scalar multiples of the identity.
+* {forward}`TauCeti.FGComoduleCat.leftUnitor_hom_toLinearMap`,
+  {forward}`TauCeti.FGComoduleCat.rightUnitor_hom_toLinearMap`, and
+  {forward}`TauCeti.FGComoduleCat.associator_hom_toLinearMap`: the same formulas at the level of
   underlying linear maps, together with their inverse variants.
 
 ## References
 
-The construction is standard; see Sweedler, *Hopf Algebras*, Chapter 2. The categorical
-packaging follows Mathlib's monoidal structure on `SemimoduleCat` in
-`Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic`.
+The construction is standard; see Sweedler, _Hopf Algebras_, Chapter 2. The categorical
+packaging follows Mathlib's monoidal structure on {name}`SemimoduleCat` in
+{module}`Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic`.
 -/
 
 public section
@@ -66,15 +73,15 @@ variable (C : Type v) [Semiring C] [Bialgebra R C]
 attribute [local instance] Comodule.tensor
 
 /-- The tensor unit in finitely generated right comodules: the base semiring with the trivial
-coaction `r ↦ r ⊗ 1`. -/
+coaction $`r \mapsto r \otimes 1`. -/
 noncomputable abbrev tensorUnit : FGComoduleCat.{u, v, u} R C :=
   letI : Comodule R C R := Comodule.trivial (R := R) (C := C) (M := R)
   of (R := R) (C := C) R
 
 /-- The associator on finitely generated comodules: the associativity
 equivalence of tensor products, which intertwines the diagonal coactions because the coefficient
-multiplication is associative. The user-facing form is `α_`, characterized by
-`associator_hom_apply` below. -/
+multiplication is associative. The user-facing form is {lean}`α_ M N P`, characterized by
+{forward}`associator_hom_apply` below. -/
 noncomputable def tensorAssociator (M N P : FGComoduleCat.{u, v, u} R C) :
     tensor R C (tensor R C M N) P ≅ tensor R C M (tensor R C N P) :=
   isoOfLinearEquiv (TensorProduct.assoc R M N P) <| by
@@ -99,10 +106,10 @@ noncomputable def tensorAssociator (M N P : FGComoduleCat.{u, v, u} R C) :
         (Comodule.coact (R := R) (C := C) (M := P) p)
     exact h
 
-/-- The left unitor on finitely generated comodules: the equivalence
-`R ⊗ M ≃ M`, which intertwines the diagonal coactions because `1` is a left unit for the
-coefficient multiplication. The user-facing form is `λ_`, characterized by
-`leftUnitor_hom_apply` below. -/
+/-- The left unitor on finitely generated comodules: the equivalence $`R \otimes M \simeq M`, which
+intertwines the diagonal coactions because $`1` is a left unit for the coefficient multiplication.
+The user-facing form is {kw (of := CategoryTheory.MonoidalCategory.«termλ_»)}`λ_`, characterized
+by {forward}`leftUnitor_hom_apply` below. -/
 noncomputable def tensorLeftUnitor (M : FGComoduleCat.{u, v, u} R C) :
     tensor R C (tensorUnit R C) M ≅ M :=
   letI : Comodule R C R := Comodule.trivial (R := R) (C := C) (M := R)
@@ -121,10 +128,9 @@ noncomputable def tensorLeftUnitor (M : FGComoduleCat.{u, v, u} R C) :
         (Comodule.coact (R := R) (C := C) (M := M) m)
     exact h
 
-/-- The right unitor on finitely generated comodules: the equivalence
-`M ⊗ R ≃ M`, which intertwines the diagonal coactions because `1` is a right unit for the
-coefficient multiplication. The user-facing form is `ρ_`, characterized by
-`rightUnitor_hom_apply` below. -/
+/-- The right unitor on finitely generated comodules: the equivalence $`M \otimes R \simeq M`, which
+intertwines the diagonal coactions because $`1` is a right unit for the coefficient multiplication.
+The user-facing form is {lean}`ρ_ M`, characterized by {forward}`rightUnitor_hom_apply` below. -/
 noncomputable def tensorRightUnitor (M : FGComoduleCat.{u, v, u} R C) :
     tensor R C M (tensorUnit R C) ≅ M :=
   letI : Comodule R C R := Comodule.trivial (R := R) (C := C) (M := R)
@@ -206,19 +212,19 @@ theorem forget₂_semimoduleCat_η :
 variable {R C}
 variable {M M' N N' P : FGComoduleCat.{u, v, u} R C}
 
-/-- The monoidal associator is the named one. Rewriting in this direction sends the
-implementation name to the notation, where `associator_hom_apply` and `associator_inv_apply`
-take over. -/
+/-- The monoidal associator is the named one. Rewriting in this direction sends the implementation
+name to the notation, where {forward}`associator_hom_apply` and {forward}`associator_inv_apply` take
+over. -/
 @[simp]
 theorem tensorAssociator_eq : tensorAssociator R C M N P = α_ M N P :=
   rfl
 
-/-- The monoidal left unitor is the named one; see `tensorAssociator_eq`. -/
+/-- The monoidal left unitor is the named one; see {name}`tensorAssociator_eq`. -/
 @[simp]
 theorem tensorLeftUnitor_eq : tensorLeftUnitor R C M = λ_ M :=
   rfl
 
-/-- The monoidal right unitor is the named one; see `tensorAssociator_eq`. -/
+/-- The monoidal right unitor is the named one; see {name}`tensorAssociator_eq`. -/
 @[simp]
 theorem tensorRightUnitor_eq : tensorRightUnitor R C M = ρ_ M :=
   rfl
@@ -242,7 +248,7 @@ theorem tensorHom_tmul (f : M ⟶ M') (g : N ⟶ N') (m : M) (n : N) :
 theorem leftUnitor_hom_apply (r : R) (m : M) : (λ_ M).hom (r ⊗ₜ[R] m) = r • m :=
   TensorProduct.lid_tmul m r
 
-/-- The inverse left unitor sends `m` to `1 ⊗ m`. -/
+/-- The inverse left unitor sends {lean}`m` to $`1 \otimes m`. -/
 @[simp]
 theorem leftUnitor_inv_apply (m : M) : (λ_ M).inv m = 1 ⊗ₜ[R] m :=
   TensorProduct.lid_symm_apply m
@@ -252,18 +258,18 @@ theorem leftUnitor_inv_apply (m : M) : (λ_ M).inv m = 1 ⊗ₜ[R] m :=
 theorem rightUnitor_hom_apply (m : M) (r : R) : (ρ_ M).hom (m ⊗ₜ[R] r) = r • m :=
   TensorProduct.rid_tmul m r
 
-/-- The inverse right unitor sends `m` to `m ⊗ 1`. -/
+/-- The inverse right unitor sends {lean}`m` to $`m \otimes 1`. -/
 @[simp]
 theorem rightUnitor_inv_apply (m : M) : (ρ_ M).inv m = m ⊗ₜ[R] 1 :=
   TensorProduct.rid_symm_apply m
 
-/-- The associator sends `(m ⊗ n) ⊗ p` to `m ⊗ (n ⊗ p)`. -/
+/-- The associator sends $`(m \otimes n) \otimes p` to $`m \otimes (n \otimes p)`. -/
 @[simp]
 theorem associator_hom_apply (m : M) (n : N) (p : P) :
     (α_ M N P).hom (m ⊗ₜ[R] n ⊗ₜ[R] p) = m ⊗ₜ[R] (n ⊗ₜ[R] p) :=
   TensorProduct.assoc_tmul m n p
 
-/-- The inverse associator sends `m ⊗ (n ⊗ p)` to `(m ⊗ n) ⊗ p`. -/
+/-- The inverse associator sends $`m \otimes (n \otimes p)` to $`(m \otimes n) \otimes p`. -/
 @[simp]
 theorem associator_inv_apply (m : M) (n : N) (p : P) :
     (α_ M N P).inv (m ⊗ₜ[R] (n ⊗ₜ[R] p)) = m ⊗ₜ[R] n ⊗ₜ[R] p :=
@@ -320,7 +326,8 @@ theorem rightUnitor_inv_toLinearMap :
   exact rightUnitor_inv_apply m
 
 /-- The endomorphisms of the tensor unit of finitely generated comodules over a bialgebra are the
-scalars: `r ↦ r • 𝟙 (𝟙_ _)` is a bijection from `R` onto the endomorphisms of `𝟙_ _`. -/
+scalars: {lean}`fun r : R => r • 𝟙 (𝟙_ (FGComoduleCat.{u, v, u} R C))` is a bijection from {lean}`R`
+onto the endomorphisms of {lean}`𝟙_ (FGComoduleCat.{u, v, u} R C)`. -/
 theorem smul_id_tensorUnit_bijective :
     Function.Bijective (fun r : R => r • 𝟙 (𝟙_ (FGComoduleCat.{u, v, u} R C))) := by
   -- An endomorphism `f` of the trivial comodule `R` is determined by the scalar `f 1`.

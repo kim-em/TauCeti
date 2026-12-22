@@ -7,30 +7,36 @@ module
 
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Preadditive
 public import TauCeti.Algebra.Coalgebra.Comodule.ScalarExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of finite comodules
 
-Let `C` be a coalgebra over a commutative semiring `R`, and let `A` be a commutative `R`-algebra.
-Scalar extension sends a finite `C`-comodule `M` to the finite comodule `A ⊗[R] M` over the
-coalgebra `A ⊗[R] C`, and a morphism `f` to `id ⊗ f`. This is the restriction of
-`TauCeti.ComoduleCat.baseChange` to finite comodules. For rings `R` and `A`, with `A` faithfully
-flat over `R`, the functor is faithful. This applies to every nonzero algebra over a field.
+Let $`C` be a coalgebra over a commutative semiring $`R`, and let $`A` be a commutative
+$`R`-algebra. Scalar extension sends a finite $`C`-comodule $`M` to the finite comodule
+$`A \otimes_{R} M` over the coalgebra $`A \otimes_{R} C`, and a morphism $`f` to $`id \otimes f`.
+This is the restriction of {name}`TauCeti.ComoduleCat.baseChange` to finite comodules. For rings
+$`R` and $`A`, with $`A` faithfully flat over $`R`, the functor is faithful. This applies to every
+nonzero algebra over a field.
 
 ## Main definitions
 
-* `TauCeti.FGComoduleCat.baseChange`: the scalar extension of finite comodules as a functor.
+* {forward}`TauCeti.FGComoduleCat.baseChange`: the scalar extension of finite comodules as a
+  functor.
 
 ## Main results
 
-* `TauCeti.FGComoduleCat.baseChange_comp_incl`: compatibility with the inclusion into all comodules.
-* `TauCeti.FGComoduleCat.baseChange_map_hom`: the value on morphisms.
-* `TauCeti.FGComoduleCat.additive_baseChange`: additivity for rings.
-* `TauCeti.FGComoduleCat.faithful_baseChange`: faithfulness for a faithfully flat algebra.
+* {forward}`TauCeti.FGComoduleCat.baseChange_comp_incl`: compatibility with the inclusion into all
+  comodules.
+* {forward}`TauCeti.FGComoduleCat.baseChange_map_hom`: the value on morphisms.
+* {forward}`TauCeti.FGComoduleCat.additive_baseChange`: additivity for rings.
+* {forward}`TauCeti.FGComoduleCat.faithful_baseChange`: faithfulness for a faithfully flat algebra.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups: The Theory of Group Schemes of Finite Type over a Field*
+* J. S. Milne, _Algebraic Groups: The Theory of Group Schemes of Finite Type over a Field_
   (Cambridge University Press, 2017), Chapter 4 §i, Corollary 4.34 and Exercise 4-4.
 -/
 
@@ -51,8 +57,8 @@ variable (R : Type u) [CommSemiring R]
 variable (C : Type v) [AddCommMonoid C] [Module R C] [Coalgebra R C]
 variable (A : Type x) [CommSemiring A] [Algebra R A]
 
-/-- Scalar extension of finite comodules. It sends `M` to `A ⊗[R] M`, a finite comodule over
-the coalgebra `A ⊗[R] C`, and a morphism `f` to `id ⊗ f`. -/
+/-- Scalar extension of finite comodules. It sends $`M` to $`A \otimes_{R} M`, a finite comodule
+over the coalgebra $`A \otimes_{R} C`, and a morphism $`f` to $`id \otimes f`. -/
 -- The body is exposed for the same reason as that of `ComoduleCat.baseChange`: the statements about
 -- pure tensors use that the carrier of the extended comodule is `A ⊗[R] M`.
 @[expose, implicit_reducible]

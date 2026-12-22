@@ -9,39 +9,46 @@ public import Mathlib.Algebra.Module.Submodule.EqLocus
 public import Mathlib.LinearAlgebra.TensorProduct.Decomposition
 public import Mathlib.RingTheory.Flat.Basic
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fixed subcomodule
 
-Let `C` be a coalgebra with a distinguished element `1`, and let `M` be a right `C`-comodule. The
-vectors `v` with `coact v = v ⊗ 1` form a submodule, and it is a subcomodule because its own
-coaction already lands in it. For the comodule attached to a representation of an affine group
-this is the submodule of vectors the group fixes. Comodule morphisms induce linear maps on these
-invariant vectors; these maps preserve identities, composition, and injectivity. An injective
-morphism also reflects invariant vectors when the coalgebra is flat.
+Let $`C` be a coalgebra with a distinguished element $`1`, and let $`M` be a right $`C`-comodule.
+The vectors $`v` with $`\operatorname{coact}(v) = v \otimes 1` form a submodule, and it is a
+subcomodule because its own coaction already lands in it. For the comodule attached to a
+representation of an affine group this is the submodule of vectors the group fixes. Comodule
+morphisms induce linear maps on these invariant vectors; these maps preserve identities,
+composition, and injectivity. An injective morphism also reflects invariant vectors when the
+coalgebra is flat.
 
 The consequences of complete reducibility for this subcomodule are proved in
-`TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive`. They show that a linearly reductive
-unipotent group acts trivially. Exactness on invariant vectors for arbitrary representations
-is proved in `TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive.Fixed`.
+{module -checked}`TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive`. They show that a linearly
+reductive unipotent group acts trivially. Exactness on invariant vectors for arbitrary
+representations is proved in
+{module -checked}`TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive.Fixed`.
 
 ## Main declarations
 
-* `TauCeti.Comodule.fixedSubcomodule`: the subcomodule of vectors with coaction `v ↦ v ⊗ 1`.
-* `TauCeti.Comodule.mem_fixedSubcomodule` and `TauCeti.Comodule.fixedSubcomodule_eq_top_iff`: its
-  membership and triviality characterizations.
-* `IsSMulRegular.mem_fixedSubcomodule_of_smul_mem`: the fixed vectors are closed under division by
-  a scalar that is regular on `M ⊗ C`.
-* `TauCeti.Comodule.Hom.fixedMap`: the induced linear map on invariant vectors.
-* `TauCeti.Comodule.Hom.mem_fixedSubcomodule_iff_of_injective`: reflection of invariance along
-  injective comodule morphisms over a flat coalgebra.
-* `TauCeti.Comodule.decompose_mem_fixedSubcomodule`: for a decomposition into pieces preserved by
-  the coaction, the components of an invariant vector are invariant.
+* {forward}`TauCeti.Comodule.fixedSubcomodule`: the subcomodule of vectors with coaction
+  $`v \mapsto v \otimes 1`.
+* {forward}`TauCeti.Comodule.mem_fixedSubcomodule` and
+  {forward}`TauCeti.Comodule.fixedSubcomodule_eq_top_iff`: its membership and triviality
+  characterizations.
+* {forward}`IsSMulRegular.mem_fixedSubcomodule_of_smul_mem`: the fixed vectors are closed under
+  division by a scalar that is regular on $`M \otimes C`.
+* {forward}`TauCeti.Comodule.Hom.fixedMap`: the induced linear map on invariant vectors.
+* {forward}`TauCeti.Comodule.Hom.mem_fixedSubcomodule_iff_of_injective`: reflection of invariance
+  along injective comodule morphisms over a flat coalgebra.
+* {forward}`TauCeti.Comodule.decompose_mem_fixedSubcomodule`: for a decomposition into pieces
+  preserved by the coaction, the components of an invariant vector are invariant.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §3.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §3.2.
 -/
 
 public section
@@ -56,7 +63,8 @@ variable (R : Type u) (C : Type v) (M : Type w)
 variable [CommSemiring R] [AddCommMonoid C] [Module R C] [Coalgebra R C] [One C]
 variable [AddCommMonoid M] [Module R M] [Comodule R C M]
 
-/-- The subcomodule of vectors fixed by the coaction: those `v` with `coact v = v ⊗ 1`.
+/-- The subcomodule of vectors fixed by the coaction: those $`v` with
+$`\operatorname{coact}(v) = v \otimes 1`.
 
 For the comodule of a representation of an affine group this is the submodule of invariants. -/
 def fixedSubcomodule : Subcomodule R C M where
@@ -74,7 +82,8 @@ def fixedSubcomodule : Subcomodule R C M where
 
 variable {R C M}
 
-/-- Membership in the fixed subcomodule: `m` is fixed exactly when `coact m = m ⊗ 1`. -/
+/-- Membership in the fixed subcomodule: {lean}`m` is fixed exactly when
+$`\operatorname{coact}(m) = m \otimes 1`. -/
 @[simp]
 theorem mem_fixedSubcomodule {m : M} :
     m ∈ fixedSubcomodule R C M ↔ coact (R := R) (C := C) (M := M) m = m ⊗ₜ[R] (1 : C) :=
@@ -88,8 +97,8 @@ theorem fixedSubcomodule_eq_top_iff :
   ⟨fun h m ↦ mem_fixedSubcomodule.mp (h ▸ Subcomodule.mem_top m),
     fun h ↦ Subcomodule.ext fun m ↦ by simp [h m]⟩
 
-/-- If a scalar `r` is regular on `M ⊗ C` and `r • m` is a fixed vector, then `m` is a fixed
-vector. -/
+/-- If a scalar {lean}`r` is regular on $`M \otimes C` and $`r \cdot m` is a fixed vector, then
+{lean}`m` is a fixed vector. -/
 theorem _root_.IsSMulRegular.mem_fixedSubcomodule_of_smul_mem {r : R}
     (hr : IsSMulRegular (M ⊗[R] C) r) {m : M} (hm : r • m ∈ fixedSubcomodule R C M) :
     m ∈ fixedSubcomodule R C M := by
@@ -143,8 +152,8 @@ theorem fixedMap_injective (f : Hom R C M N) (hf : Function.Injective f) :
 end Hom
 
 /-- If a comodule is decomposed into submodules each of which the coaction maps into its tensor
-product with `C`, then every homogeneous component of an invariant vector is invariant. For the
-symmetric algebra of a comodule with its polynomial grading, the homogeneous components of an
+product with {lean}`C`, then every homogeneous component of an invariant vector is invariant. For
+the symmetric algebra of a comodule with its polynomial grading, the homogeneous components of an
 invariant polynomial are invariant. -/
 theorem decompose_mem_fixedSubcomodule {ι : Type*} [DecidableEq ι] (𝒜 : ι → Submodule R M)
     [DirectSum.Decomposition 𝒜]

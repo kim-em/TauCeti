@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Cohomology.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.PointsAction
 public import TauCeti.Algebra.Coalgebra.Convolution
 
+set_option doc.verso true
+
 /-!
 # Evaluation of regular cochains in low degrees
 
@@ -23,8 +25,8 @@ set of a regular section of a vector extension as an algebraic two-cocycle.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, Part I, §§4.14–4.16.
-* J. S. Milne, *Algebraic Groups* (2017), §§15.9–15.10.
+* J. C. Jantzen, _Representations of Algebraic Groups_, Part I, §§4.14–4.16.
+* J. S. Milne, _Algebraic Groups_ (2017), §§15.9–15.10.
 -/
 
 public section
@@ -252,7 +254,7 @@ variable {R : Type u} [CommRing R] {H : Type v} [Ring H] [Bialgebra R H]
   (V : Type v) [AddCommGroup V] [Module R V] [Comodule R H V]
   {A : Type w} [CommRing A] [Algebra R A]
 
-/-- Evaluation of the degree-zero differential is the inhomogeneous coboundary `g • v - v`. -/
+/-- Evaluation of the degree-zero differential is the inhomogeneous coboundary $`g \cdot v - v`. -/
 theorem pointCochain_hochschildDifferential_zero (g : H →ₐ[R] A) (v : V) :
     pointCochain V g (hochschildDifferential R H V 0 v) =
       endOfPoint V g (1 ⊗ₜ[R] v) - 1 ⊗ₜ[R] v := by
@@ -260,7 +262,7 @@ theorem pointCochain_hochschildDifferential_zero (g : H →ₐ[R] A) (v : V) :
     one_smul, pointCochain_apply]
 
 /-- Evaluation of the degree-one differential is the inhomogeneous coboundary
-`g • b(h) - b(gh) + b(g)`. -/
+$`g \cdot b(h) - b(gh) + b(g)`. -/
 theorem pointTwoCochain_hochschildDifferential_one (g h : WithConv (H →ₐ[R] A)) (b : V ⊗[R] H) :
     pointTwoCochain V g.ofConv h.ofConv (hochschildDifferential R H V 1 b) =
       endOfPoint V g.ofConv (pointCochain V h.ofConv b) -

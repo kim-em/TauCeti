@@ -8,20 +8,22 @@ module
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Tensor.Product
 import TauCeti.LinearAlgebra.TensorProduct.Basis
 
+set_option doc.verso true
+
 /-!
 # Detecting tensor intertwiners by matrix coefficients
 
-An equivalence from a tensor product of right comodules to another comodule is colinear
-exactly when the target coefficient of each pure dual precomposed with `e.symm`, evaluated
-at `e (m ⊗ₜ n)`, is the product of the corresponding coefficients of the two factors.
+An equivalence from a tensor product of right comodules to another comodule is colinear exactly when
+the target coefficient of each pure dual precomposed with {name}`LinearEquiv.symm` of $`e`,
+evaluated at $`e(m \otimes n)`, is the product of the corresponding coefficients of the two factors.
 The tensor product carries the native diagonal coaction. This criterion lets a multiplication
-formula on coefficients supply a comodule isomorphism, as in tensor reconstruction.
-The criterion holds for arbitrary projective modules over a commutative semiring, hence for all
-vector spaces over a field, with no finite-dimensionality or characteristic restriction.
+formula on coefficients supply a comodule isomorphism, as in tensor reconstruction. The criterion
+holds for arbitrary projective modules over a commutative semiring, hence for all vector spaces over
+a field, with no finite-dimensionality or characteristic restriction.
 
 ## References
 
-Deligne–Milne, *Tannakian categories*, Proposition 2.16 (multiplication of matrix coefficients).
+Deligne–Milne, _Tannakian categories_, Proposition 2.16 (multiplication of matrix coefficients).
 -/
 
 public section
@@ -62,8 +64,8 @@ private theorem map_coact_tensor_of_matrixCoefficient
     (matrixCoefficient_tensor (C := B) α β m n).trans (h m n α β).symm
 
 /-- A colinear equivalence out of the native diagonal tensor comodule multiplies pure matrix
-coefficients: the target coefficient of each pure dual precomposed with `e.symm`, evaluated at
-`e (m ⊗ₜ n)`, is the product of the corresponding factor coefficients. This direction needs no
+coefficients: the target coefficient of each pure dual precomposed with {lean}`e.symm`, evaluated at
+{lean}`e (m ⊗ₜ n)`, is the product of the corresponding factor coefficients. This direction needs no
 projectivity. -/
 theorem matrixCoefficient_of_map_coact_tensor (e : M ⊗[R] N ≃ₗ[R] P)
     (h : TensorProduct.map e.toLinearMap LinearMap.id ∘ₗ coact (R := R) (C := B) =
@@ -83,8 +85,8 @@ theorem matrixCoefficient_of_map_coact_tensor (e : M ⊗[R] N ≃ₗ[R] P)
         matrixCoefficient_tensor (C := B) α β m n
 
 /-- An equivalence out of the native diagonal tensor comodule is colinear if and only if
-the target coefficient of each pure dual precomposed with `e.symm`, evaluated at
-`e (m ⊗ₜ n)`, is the product of the corresponding factor coefficients. Only projectivity
+the target coefficient of each pure dual precomposed with {lean}`e.symm`, evaluated at
+$`e(m \otimes n)`, is the product of the corresponding factor coefficients. Only projectivity
 of the two tensor factors is required, so vector spaces may have arbitrary dimension. -/
 theorem map_coact_tensor_iff_matrixCoefficient [Module.Projective R M] [Module.Projective R N]
     (e : M ⊗[R] N ≃ₗ[R] P) :

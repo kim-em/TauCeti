@@ -9,18 +9,21 @@ public import TauCeti.LinearAlgebra.ExtensionBasis
 public import TauCeti.Algebra.Coalgebra.Comodule.Flag.Basic
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Induced
 import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Upper-triangular comodule structures and extensions
 
-An extension of upper-triangular comodules is again upper triangular. More explicitly, let `N` be
-a subcomodule of `M`. A basis of `N` and a basis of `M ⧸ N` combine, using Mathlib's
-`Module.Basis.sumQuot`, into a basis of `M`. If the coefficient matrices on the subcomodule and
-quotient are upper triangular, then the combined coefficient matrix is upper triangular, and its
+An extension of upper-triangular comodules is again upper triangular. More explicitly, let $`N` be a
+subcomodule of $`M`. A basis of $`N` and a basis of $`M / N` combine, using Mathlib's
+{name}`Module.Basis.sumQuot`, into a basis of $`M`. If the coefficient matrices on the subcomodule
+and quotient are upper triangular, then the combined coefficient matrix is upper triangular, and its
 diagonal is the concatenation of theirs; in particular unitriangularity is inherited too.
 
 The coefficient matrix has the expected block form. Its diagonal blocks are the coefficient
-matrices of `N` and `M ⧸ N`, its lower-left block is zero because `N` is stable, and its
+matrices of $`N` and $`M / N`, its lower-left block is zero because $`N` is stable, and its
 upper-right block records the extension class.
 
 This is the extension step needed by the Kolchin inductions on unipotent groups. A weight line
@@ -29,28 +32,30 @@ to the resulting extension constructs the complete invariant flag.
 
 ## Main declarations
 
-* `TauCeti.Comodule.coefficientMatrix_apply_of_comp_eq` and
-  `TauCeti.Comodule.coefficientMatrix_eq_zero_of_comp_eq`: the block form of the coefficient
-  matrix in any basis containing a basis of a subcomodule, along an injective reindexing.
-* `TauCeti.Comodule.coefficientMatrix_castAdd_castAdd_of_castAdd_eq` and
-  `TauCeti.Comodule.coefficientMatrix_natAdd_castAdd_of_castAdd_eq`: the block form of the
+* {forward}`TauCeti.Comodule.coefficientMatrix_apply_of_comp_eq` and
+  {forward}`TauCeti.Comodule.coefficientMatrix_eq_zero_of_comp_eq`: the block form of the
+  coefficient matrix in any basis containing a basis of a subcomodule, along an injective
+  reindexing.
+* {forward}`TauCeti.Comodule.coefficientMatrix_castAdd_castAdd_of_castAdd_eq` and
+  {forward}`TauCeti.Comodule.coefficientMatrix_natAdd_castAdd_of_castAdd_eq`: the block form of the
   coefficient matrix in any basis whose first block is a basis of a subcomodule.
-* `TauCeti.Comodule.extensionBasis`: the basis of a comodule obtained from bases of a subcomodule
-  and its quotient.
-* `TauCeti.Comodule.coefficientMatrix_extensionBasis_castAdd_castAdd`: the subcomodule diagonal
+* {forward}`TauCeti.Comodule.extensionBasis`: the basis of a comodule obtained from bases of a
+  subcomodule and its quotient.
+* {forward}`TauCeti.Comodule.coefficientMatrix_extensionBasis_castAdd_castAdd`: the subcomodule
+  diagonal block.
+* {forward}`TauCeti.Comodule.coefficientMatrix_extensionBasis_natAdd_natAdd`: the quotient diagonal
   block.
-* `TauCeti.Comodule.coefficientMatrix_extensionBasis_natAdd_natAdd`: the quotient diagonal block.
-* `TauCeti.Comodule.coefficientMatrix_extensionBasis_natAdd_castAdd`: the vanishing lower-left
-  block.
-* `TauCeti.Comodule.coefficientMatrix_extensionBasis_isUpperTriangular`: closure of
+* {forward}`TauCeti.Comodule.coefficientMatrix_extensionBasis_natAdd_castAdd`: the vanishing
+  lower-left block.
+* {forward}`TauCeti.Comodule.coefficientMatrix_extensionBasis_isUpperTriangular`: closure of
   upper-triangular comodule structures under extensions.
-* `TauCeti.Comodule.coefficientMatrix_extensionBasis_isUpperUnitriangular`: its unitriangular
-  refinement.
+* {forward}`TauCeti.Comodule.coefficientMatrix_extensionBasis_isUpperUnitriangular`: its
+  unitriangular refinement.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
 -/
 
 public section
@@ -73,9 +78,9 @@ variable [CommSemiring k]
 variable [AddCommMonoid C] [Module k C] [Coalgebra k C] [Module.Flat k C]
 variable [AddCommMonoid M] [Module k M] [Comodule k C M]
 
-/-- If the vectors of a basis of `M` indexed along an injective `f` form a basis of the
-subcomodule `N`, the corresponding block of its coefficient matrix is the coefficient matrix of
-`N` in that basis. -/
+/-- If the vectors of a basis of {lean}`M` indexed along an injective {lean}`f` form a basis of the
+subcomodule {lean}`N`, the corresponding block of its coefficient matrix is the coefficient matrix
+of {lean}`N` in that basis. -/
 theorem coefficientMatrix_apply_of_comp_eq {ι κ : Type*}
     (N : Subcomodule k C M) (bN : Basis κ k N) (b : Basis ι k M) {f : κ → ι}
     (hf : Function.Injective f) (hb : ∀ j, b (f j) = bN j) (i j : κ) :
@@ -90,9 +95,9 @@ theorem coefficientMatrix_apply_of_comp_eq {ι κ : Type*}
     Finsupp.single_apply, hf.eq_iff]
 
 omit [Module.Flat k C] in
-/-- If the vectors of a basis of `M` indexed along `f` form a basis of the subcomodule `N`, the
-rows of its coefficient matrix outside the range of `f` vanish on the columns indexed by `f`.
-This is the matrix form of stability of the subcomodule. -/
+/-- If the vectors of a basis of {lean}`M` indexed along {lean}`f` form a basis of the subcomodule
+{lean}`N`, the rows of its coefficient matrix outside the range of {lean}`f` vanish on the columns
+indexed by {lean}`f`. This is the matrix form of stability of the subcomodule. -/
 theorem coefficientMatrix_eq_zero_of_comp_eq {ι κ : Type*}
     (N : Subcomodule k C M) (bN : Basis κ k N) (b : Basis ι k M) {f : κ → ι}
     (hb : ∀ j, b (f j) = bN j) {i : ι} (hi : ∀ j, f j ≠ i) (j : κ) :
@@ -108,8 +113,9 @@ theorem coefficientMatrix_eq_zero_of_comp_eq {ι κ : Type*}
     ((Submodule.mem_dualAnnihilator _).2 fun w hw ↦
       LinearMap.congr_fun hcoord ⟨w, Subcomodule.mem_carrier.1 hw⟩)
 
-/-- If the first block of a basis of `M` is a basis of the subcomodule `N`, the corresponding
-diagonal block of its coefficient matrix is the coefficient matrix of `N` in that basis. -/
+/-- If the first block of a basis of {lean}`M` is a basis of the subcomodule {lean}`N`, the
+corresponding diagonal block of its coefficient matrix is the coefficient matrix of {lean}`N` in
+that basis. -/
 theorem coefficientMatrix_castAdd_castAdd_of_castAdd_eq
     (N : Subcomodule k C M) (bN : Basis (Fin m) k N) (b : Basis (Fin (m + n)) k M)
     (hb : ∀ j, b (Fin.castAdd n j) = bN j) (i j : Fin m) :
@@ -118,8 +124,9 @@ theorem coefficientMatrix_castAdd_castAdd_of_castAdd_eq
   coefficientMatrix_apply_of_comp_eq N bN b (Fin.castAdd_injective m n) hb i j
 
 omit [Module.Flat k C] in
-/-- If the first block of a basis of `M` is a basis of the subcomodule `N`, the lower-left block
-of its coefficient matrix vanishes. This is the matrix form of stability of the subcomodule. -/
+/-- If the first block of a basis of {lean}`M` is a basis of the subcomodule {lean}`N`, the
+lower-left block of its coefficient matrix vanishes. This is the matrix form of stability of the
+subcomodule. -/
 theorem coefficientMatrix_natAdd_castAdd_of_castAdd_eq
     (N : Subcomodule k C M) (bN : Basis (Fin m) k N) (b : Basis (Fin (m + n)) k M)
     (hb : ∀ j, b (Fin.castAdd n j) = bN j) (i : Fin n) (j : Fin m) :
@@ -146,13 +153,13 @@ private theorem toSubmoduleBasis_apply (N : Subcomodule k C M) (bN : Basis (Fin 
   simp [toSubmoduleBasis]
 
 /-- The basis of a comodule obtained by putting a basis of a subcomodule before chosen lifts of a
-basis of the quotient. The construction is Mathlib's `Module.Basis.sumQuot`, reindexed by the
-standard equivalence `Fin m ⊕ Fin n ≃ Fin (m + n)`. -/
+basis of the quotient. The construction is Mathlib's {name}`Module.Basis.sumQuot`, reindexed by the
+standard equivalence {lean}`Fin m ⊕ Fin n ≃ Fin (m + n)`. -/
 def extensionBasis (N : Subcomodule k C M) (bN : Basis (Fin m) k N)
     (bQ : Basis (Fin n) k (M ⧸ N.toSubmodule)) : Basis (Fin (m + n)) k M :=
   TauCeti.extensionBasis N.toSubmodule (toSubmoduleBasis N bN) bQ
 
-/-- On the first block, `extensionBasis` is the given basis of the subcomodule. -/
+/-- On the first block, {name}`extensionBasis` is the given basis of the subcomodule. -/
 @[simp]
 theorem extensionBasis_castAdd (N : Subcomodule k C M) (bN : Basis (Fin m) k N)
     (bQ : Basis (Fin n) k (M ⧸ N.toSubmodule)) (i : Fin m) :
@@ -160,14 +167,15 @@ theorem extensionBasis_castAdd (N : Subcomodule k C M) (bN : Basis (Fin m) k N)
   rw [extensionBasis, TauCeti.extensionBasis_castAdd]
   exact toSubmoduleBasis_apply N bN i
 
-/-- On the second block, the quotient classes of `extensionBasis` are the given quotient basis. -/
+/-- On the second block, the quotient classes of {name}`extensionBasis` are the given quotient
+basis. -/
 @[simp]
 theorem extensionBasis_natAdd_mkQ (N : Subcomodule k C M) (bN : Basis (Fin m) k N)
     (bQ : Basis (Fin n) k (M ⧸ N.toSubmodule)) (j : Fin n) :
     Submodule.Quotient.mk (extensionBasis N bN bQ (Fin.natAdd m j)) = bQ j := by
   rw [extensionBasis, TauCeti.extensionBasis_natAdd_mkQ]
 
-/-- The first-block coordinates of an element of the subcomodule in `extensionBasis` are its
+/-- The first-block coordinates of an element of the subcomodule in {name}`extensionBasis` are its
 coordinates in the given subcomodule basis. -/
 @[simp]
 theorem extensionBasis_repr_castAdd (N : Subcomodule k C M) (bN : Basis (Fin m) k N)
@@ -177,7 +185,8 @@ theorem extensionBasis_repr_castAdd (N : Subcomodule k C M) (bN : Basis (Fin m) 
     TauCeti.extensionBasis_repr_castAdd, toSubmoduleBasis, Module.Basis.map_repr,
     LinearEquiv.trans_apply, LinearEquiv.symm_apply_apply]
 
-/-- The second-block coordinates in `extensionBasis` are the coordinates of the quotient class. -/
+/-- The second-block coordinates in {name}`extensionBasis` are the coordinates of the quotient
+class. -/
 @[simp]
 theorem extensionBasis_repr_natAdd (N : Subcomodule k C M) (bN : Basis (Fin m) k N)
     (bQ : Basis (Fin n) k (M ⧸ N.toSubmodule)) (x : M) (j : Fin n) :

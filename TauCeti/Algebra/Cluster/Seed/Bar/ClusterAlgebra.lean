@@ -15,9 +15,10 @@ set_option doc.verso true
 /-!
 # Bar involutions on quantum cluster algebras in division rings
 
-In a division ring containing a seed, the canonical skew-field bar restricts to
-`s.clusterAlgebra S` when the scalar automorphism is bar-compatible and fixes the realized
-exchange coefficients along every mutation path. The restricted bar fixes every cluster
+In a division ring containing a seed, the canonical skew-field bar restricts to the cluster
+algebra {name}`TauCeti.Seed.clusterAlgebra` of the seed relative to $`S` when the scalar
+automorphism is bar-compatible and fixes the realized exchange coefficients along every mutation
+path. The restricted bar fixes every cluster
 monomial relative to $`S` and is involutive when the scalar automorphism is involutive.
 The realization homomorphism intertwines a supplied bar fixing the cluster algebra generators
 with a compatible anti-homomorphism fixing the initial coordinate preimages, under reachable

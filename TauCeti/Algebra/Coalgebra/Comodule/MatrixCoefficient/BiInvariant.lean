@@ -15,34 +15,39 @@ public import TauCeti.Algebra.Coalgebra.Subcomodule.Finite
 import TauCeti.Algebra.Coalgebra.Basic
 import TauCeti.Algebra.Coalgebra.Comodule.Induced.GroupLike
 import TauCeti.LinearAlgebra.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite projective presentation of a bi-invariant coefficient function
 
-Let `C` be a coalgebra over a commutative ring `R`, let `f : C → D` be a linear map, and let `g` and
-`h` be elements of `D`. For the coordinate ring `C` of a group `H ^ n`, the restriction
-`f : C → D` of functions to the diagonal copy of `H`, and `g = h = 1`, the equations
-`(f ⊗ id)(Δ c) = 1 ⊗ c` and `(id ⊗ f)(Δ c) = c ⊗ 1` say that the function `c` is invariant under
-the left and the right translations by `H`.
+Let $`C` be a coalgebra over a commutative ring $`R`, let $`f : C \to D` be a linear map, and let
+$`g` and $`h` be elements of $`D`. For the coordinate ring $`C` of a group $`H^n`, the restriction
+$`f : C \to D` of functions to the diagonal copy of $`H`, and $`g = h = 1`, the equations
+$`(f \otimes id)(\Delta c) = 1 \otimes c` and $`(id \otimes f)(\Delta c) = c \otimes 1` say that the
+function $`c` is invariant under the left and the right translations by $`H`.
 
-This file proves that such an element `c` is the matrix coefficient of an invariant vector and an
-invariant functional on a finite projective comodule, over a Dedekind domain and for projective `C`
-and flat `D`. The comodule is a subcomodule of `C`, the vector is `c` itself, and the functional is
-the counit, which is the evaluation of functions at the unit. For this the comodule must consist of
-elements that are invariant on the left. These elements form the subcomodule
-`LinearMap.leftSemiInvariants`, because the right coaction commutes with the left translations.
+This file proves that such an element $`c` is the matrix coefficient of an invariant vector and an
+invariant functional on a finite projective comodule, over a Dedekind domain and for projective $`C`
+and flat $`D`. The comodule is a subcomodule of $`C`, the vector is $`c` itself, and the functional
+is the counit, which is the evaluation of functions at the unit. For this the comodule must consist
+of elements that are invariant on the left. These elements form the subcomodule
+{name}`LinearMap.leftSemiInvariants`, because the right coaction commutes with the left
+translations.
 
-Fargues and Scholze use this presentation to define the excursion operator of a function: `c` is the
-coefficient of an excursion datum with `α_c = c` and `β_c` the evaluation at the unit.
+Fargues and Scholze use this presentation to define the excursion operator of a function: $`c` is
+the coefficient of an excursion datum with $`\alpha_c = c` and $`\beta_c` the evaluation at the
+unit.
 
 ## Main declarations
 
-* `TauCeti.Comodule.exists_finite_projective_subcomodule_matrixCoefficient_eq`: the finite
+* {forward}`TauCeti.Comodule.exists_finite_projective_subcomodule_matrixCoefficient_eq`: the finite
   projective presentation.
 
 ## References
 
-* L. Fargues and P. Scholze, *Geometrization of the local Langlands correspondence*,
+* L. Fargues and P. Scholze, _Geometrization of the local Langlands correspondence_,
   proof of Theorem VIII.4.1.
 -/
 
@@ -55,12 +60,13 @@ namespace TauCeti.Comodule
 variable {R C D : Type*} [CommRing R] [AddCommGroup C] [Module R C] [Coalgebra R C]
   [AddCommGroup D] [Module R D] {f : C →ₗ[R] D} {h : D}
 
-/-- **The finite presentation of a bi-invariant coefficient function.** Let `f : C →ₗ[R] D` be a
-linear map from a projective coalgebra over a Dedekind domain to a flat `R`-module `D`. Let `c` be
-an element of `C` with `(f ⊗ id)(Δ c) = h ⊗ c` and `(id ⊗ f)(Δ c) = c ⊗ g`. Then there is a finite
-projective subcomodule `W` of the regular comodule that contains `c`, such that `c` is a
-semi-invariant vector of `W`, the counit is a semi-invariant functional on `W`, and `c` is the
-matrix coefficient of this vector and this functional. -/
+/-- *The finite presentation of a bi-invariant coefficient function.* Let {lean}`f : C →ₗ[R] D` be a
+linear map from a projective coalgebra over a Dedekind domain to a flat {lean}`R`-module {lean}`D`.
+Let {lean}`c` be an element of {lean}`C` with $`(f \otimes id)(\Delta c) = h \otimes c` and
+$`(id \otimes f)(\Delta c) = c \otimes g`. Then there is a finite projective subcomodule $`W` of the
+regular comodule that contains {lean}`c`, such that {lean}`c` is a semi-invariant vector of $`W`,
+the counit is a semi-invariant functional on $`W`, and {lean}`c` is the matrix coefficient of this
+vector and this functional. -/
 theorem exists_finite_projective_subcomodule_matrixCoefficient_eq [IsDedekindDomain R]
     [Module.Projective R C] [Module.Flat R D] {g : D} {c : C}
     (hl : f.rTensor C (comul c) = h ⊗ₜ[R] c) (hr : f.lTensor C (comul c) = c ⊗ₜ[R] g) :

@@ -8,28 +8,32 @@ module
 public import TauCeti.CategoryTheory.Monoidal.NaturalTransformation
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Monoidal
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.ScalarExtension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monoidal scalar extension of finite comodules
 
-For a commutative `R`-algebra `A`, scalar extension from finitely generated comodules to
-`A`-semimodules is a strong monoidal functor. Its tensorator is inverse base-change
-distributivity and its unit comparison is `A ≃ A ⊗[R] R`.
+For a commutative $`R`-algebra $`A`, scalar extension from finitely generated comodules to
+$`A`-semimodules is a strong monoidal functor. Its tensorator is inverse base-change
+distributivity and its unit comparison is $`A \simeq A \otimes_{R} R`.
 
-The construction follows Mathlib's monoidal structure on `ModuleCat.extendScalars` in
-`Mathlib.Algebra.Category.ModuleCat.Monoidal.Adjunction`, adapted to semimodules and the finite
-comodule source category.
+The construction follows Mathlib's monoidal structure on
+{name (scope := "Mathlib.Algebra.Category.ModuleCat.ChangeOfRings")}`ModuleCat.extendScalars` in
+{module -checked}`Mathlib.Algebra.Category.ModuleCat.Monoidal.Adjunction`, adapted to semimodules
+and the finite comodule source category.
 
 ## Main declarations
 
-* `TauCeti.FGComoduleCat.instMonoidalScalarExtensionFunctor`: scalar extension is monoidal.
-* `TauCeti.FGComoduleCat.scalarExtensionMonoidalFunctor`: scalar extension bundled as a lax
+* {forward}`TauCeti.FGComoduleCat.instMonoidalScalarExtensionFunctor`: scalar extension is monoidal.
+* {forward}`TauCeti.FGComoduleCat.scalarExtensionMonoidalFunctor`: scalar extension bundled as a lax
   monoidal functor.
-* `TauCeti.FGComoduleCat.scalarExtensionFunctor_μ`: the tensorator formula.
-* `TauCeti.FGComoduleCat.scalarExtensionFunctor_ε`: the unit-comparison formula.
-* `TauCeti.FGComoduleCat.scalarExtensionFunctor_δ`: the inverse tensorator formula.
-* `TauCeti.FGComoduleCat.scalarExtensionFunctor_η`: the inverse unit-comparison formula.
-* `TauCeti.FGComoduleCat.isMonoidal_of_endomorphism_components`: a natural endomorphism of
+* {forward}`TauCeti.FGComoduleCat.scalarExtensionFunctor_μ`: the tensorator formula.
+* {forward}`TauCeti.FGComoduleCat.scalarExtensionFunctor_ε`: the unit-comparison formula.
+* {forward}`TauCeti.FGComoduleCat.scalarExtensionFunctor_δ`: the inverse tensorator formula.
+* {forward}`TauCeti.FGComoduleCat.scalarExtensionFunctor_η`: the inverse unit-comparison formula.
+* {forward}`TauCeti.FGComoduleCat.isMonoidal_of_endomorphism_components`: a natural endomorphism of
   scalar extension whose linear components preserve tensor products is monoidal.
 -/
 
@@ -67,7 +71,7 @@ private theorem scalarExtension_associativity_tmul
                 ((1 : A) ⊗ₜ[R] ((m ⊗ₜ[R] n) ⊗ₜ[R] p)))) := rfl
 
 /-- Two maps out of a base-changed module agree as soon as they agree on the pure tensors
-`1 ⊗ₜ m`. -/
+$`1 \otimes m`. -/
 private theorem baseChange_hom_ext {M : Type u} [AddCommMonoid M] [Module R M]
     {N : SemimoduleCat.{u} A} {f g : SemimoduleCat.of A (A ⊗[R] M) ⟶ N}
     (h : ∀ m, f (1 ⊗ₜ[R] m) = g (1 ⊗ₜ[R] m)) : f = g := by
@@ -80,7 +84,7 @@ private theorem baseChange_hom_ext {M : Type u} [AddCommMonoid M] [Module R M]
   simpa using h m
 
 /-- Two maps out of a base-changed tensor product agree as soon as they agree on the pure
-tensors `1 ⊗ₜ (m ⊗ₜ n)`. -/
+tensors $`1 \otimes (m \otimes n)`. -/
 private theorem baseChange_tensor_hom_ext {M N : SemimoduleCat.{u} R} {P : SemimoduleCat.{u} A}
     {f g : SemimoduleCat.of A (A ⊗[R] (M ⊗[R] N)) ⟶ P}
     (h : ∀ m n, f (1 ⊗ₜ[R] (m ⊗ₜ[R] n)) = g (1 ⊗ₜ[R] (m ⊗ₜ[R] n))) : f = g := by
@@ -94,7 +98,7 @@ private theorem baseChange_tensor_hom_ext {M N : SemimoduleCat.{u} R} {P : Semim
     LinearMap.liftBaseChangeEquiv_symm_apply] using h m n
 
 /-- Two maps out of a base-changed triple tensor product agree as soon as they agree on the pure
-tensors `1 ⊗ₜ ((m ⊗ₜ n) ⊗ₜ p)`. -/
+tensors $`1 \otimes ((m \otimes n) \otimes p)`. -/
 private theorem baseChange_tensor₃_hom_ext {M N P : SemimoduleCat.{u} R}
     {Q : SemimoduleCat.{u} A}
     {f g : SemimoduleCat.of A (A ⊗[R] ((M ⊗[R] N) ⊗[R] P)) ⟶ Q}
@@ -230,7 +234,7 @@ theorem scalarExtensionFunctor_η :
 
 /-- A natural endomorphism of scalar extension that is an epimorphism at the tensor unit is
 monoidal when its transported linear components preserve tensor products. Preservation of the
-tensor unit follows (`CategoryTheory.NatTrans.IsMonoidal.of_tensor`). -/
+tensor unit follows ({name}`CategoryTheory.NatTrans.IsMonoidal.of_tensor`). -/
 theorem isMonoidal_of_endomorphism_components
     (F : ∀ M : FGComoduleCat.{u, v, u} R H, Module.End A (A ⊗[R] M))
     (τ : scalarExtensionFunctor R H A ⟶ scalarExtensionFunctor R H A)

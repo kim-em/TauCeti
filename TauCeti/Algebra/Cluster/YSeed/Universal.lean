@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Cluster.CoefficientSemifield.Universal
 public import TauCeti.Algebra.Cluster.YSeed.Word
 
+set_option doc.verso true
+
 /-!
 # Universal Y-seeds
 

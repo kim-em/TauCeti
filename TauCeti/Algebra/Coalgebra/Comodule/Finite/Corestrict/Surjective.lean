@@ -15,51 +15,58 @@ public import TauCeti.Algebra.Coalgebra.Subcoalgebra.Finite
 public import TauCeti.Algebra.Coalgebra.Subcoalgebra.RegularSubcomodule
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Finite
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Induced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surjective coalgebra maps and subquotients of corestricted comodules
 
-Let `f : C →ₗc[k] D` be a morphism of coalgebras over a field `k`. Corestriction along `f` turns
-finite right `C`-comodules into finite right `D`-comodules. This file proves that `f` is surjective
-exactly when every finite `D`-comodule `M` is a subquotient of a corestricted one: there are a
-finite `C`-comodule `Y`, a finite `D`-comodule `Z`, a monomorphism `Z ⟶ corestrict f Y` and an
-epimorphism `Z ⟶ M` in `FGComoduleCat k D`.
+Let $`f : C \to D` be a morphism of coalgebras over a field $`k`. Corestriction along $`f` turns
+finite right $`C`-comodules into finite right $`D`-comodules. This file proves that $`f` is
+surjective exactly when every finite $`D`-comodule $`M` is a subquotient of a corestricted one:
+there are a finite $`C`-comodule $`Y`, a finite $`D`-comodule $`Z`, a monomorphism
+$`Z \longrightarrow \operatorname{corestrict}(f, Y)` and an epimorphism $`Z \longrightarrow M` in
+{name}`TauCeti.FGComoduleCat` (over $`k`, for $`D`).
 
-For commutative Hopf algebras, `f : 𝒪(G') → 𝒪(G)` is the coordinate map of a homomorphism of
-affine group schemes `G → G'`, and corestriction along `f` restricts representations of `G'` to
-`G`. Since `G → G'` is a closed immersion exactly when `f` is surjective
-(`TauCeti.CommHopfAlgCat.isClosedImmersion_hopfSpec_map_iff`), the theorem is the closed-immersion
-criterion: `G → G'` is a closed immersion exactly when every finite-dimensional representation of
-`G` is a subquotient of the restriction of a finite-dimensional representation of `G'`.
+For commutative Hopf algebras, $`f : \mathcal{O}(G') \to \mathcal{O}(G)` is the coordinate map of a
+homomorphism of affine group schemes $`G \to G'`, and corestriction along $`f` restricts
+representations of $`G'` to $`G`. Since $`G \to G'` is a closed immersion exactly when $`f` is
+surjective
+({name (scope := "TauCeti.AlgebraicGeometry.AffineGroupScheme.ClosedImmersion")}`TauCeti.CommHopfAlgCat.isClosedImmersion_hopfSpec_map_iff`),
+the theorem is the closed-immersion criterion: $`G \to G'` is a closed immersion exactly when every
+finite-dimensional representation of $`G` is a subquotient of the restriction of a
+finite-dimensional representation of $`G'`.
 
 ## Main results
 
-* `CoalgHom.surjective_of_forall_exists_mono_epi`: if every finite `D`-comodule is a subquotient of
-  a corestricted finite `C`-comodule, then `f` is surjective.
-* `CoalgHom.exists_mono_epi_of_surjective`: conversely, if `f` is surjective, every finite
-  `D`-comodule is such a subquotient.
-* `CoalgHom.surjective_iff_forall_exists_mono_epi`: the resulting characterization.
+* {forward}`CoalgHom.surjective_of_forall_exists_mono_epi`: if every finite $`D`-comodule is a
+  subquotient of a corestricted finite $`C`-comodule, then $`f` is surjective.
+* {forward}`CoalgHom.exists_mono_epi_of_surjective`: conversely, if $`f` is surjective, every finite
+  $`D`-comodule is such a subquotient.
+* {forward}`CoalgHom.surjective_iff_forall_exists_mono_epi`: the resulting characterization.
 
 ## Implementation notes
 
-For the first direction, an element `d : D` lies in a finite-dimensional subcoalgebra `E`, and `d`
-is the matrix coefficient of the counit at `d` in the regular comodule `E`. Pulling this
-coefficient back along the epimorphism and extending it along the monomorphism shows that `d` is a
-coefficient of a corestricted comodule, hence lies in the range of `f`. Finite-dimensional
-witnesses are transported to lifted finite coordinate spaces, so the coalgebras may have
-independent universes and the common carrier universe need only contain that of `k`.
+For the first direction, an element $`d : D` lies in a finite-dimensional subcoalgebra $`E`, and
+$`d` is the matrix coefficient of the counit at $`d` in the regular comodule $`E`. Pulling this
+coefficient back along the epimorphism and extending it along the monomorphism shows that $`d` is a
+coefficient of a corestricted comodule, hence lies in the range of $`f`. Finite-dimensional
+witnesses are transported to lifted finite coordinate spaces, so the coalgebras may have independent
+universes and the common carrier universe need only contain that of $`k`.
 
-For the converse, the coaction embeds `M` into the cofree `D`-comodule `M ⊗ D`, which is the image
-of the corestricted cofree `C`-comodule `M ⊗ C` under `id ⊗ f`. Since `M` is finite, its image in
-`M ⊗ D` is already covered by a finite `C`-subcomodule `Y ≤ M ⊗ C`. The image `Q` of `Y` is a
-finite `D`-comodule containing `M`, and the pullback of `Y ↠ Q ↩ M` in the abelian category
-`FGComoduleCat k D` is the required subquotient.
+For the converse, the coaction embeds $`M` into the cofree $`D`-comodule $`M \otimes D`, which is
+the image of the corestricted cofree $`C`-comodule $`M \otimes C` under $`id \otimes f`. Since $`M`
+is finite, its image in $`M \otimes D` is already covered by a finite $`C`-subcomodule
+$`Y \le M \otimes C`. The image $`Q` of $`Y` is a finite $`D`-comodule containing $`M`, and the
+pullback of $`Y \twoheadrightarrow Q \hookleftarrow M` in the abelian category
+{name}`TauCeti.FGComoduleCat` (over $`k`, for $`D`) is the required subquotient.
 
 ## References
 
-* P. Deligne and J. S. Milne, *Tannakian categories*, in *Hodge cycles, motives, and Shimura
+* P. Deligne and J. S. Milne, _Tannakian categories_, in *Hodge cycles, motives, and Shimura
   varieties*, Lecture Notes in Math. 900, 1982, Proposition 2.21(b).
-* M. E. Sweedler, *Hopf Algebras*, Chapter 2, for corestriction, cofree comodules and the
+* M. E. Sweedler, _Hopf Algebras_, Chapter 2, for corestriction, cofree comodules and the
   fundamental theorem of coalgebras.
 -/
 
@@ -78,8 +85,8 @@ section Surjective
 
 variable {k : Type u} [Field k]
 
-/-- If every finite comodule over `D` is a subquotient of the corestriction along `f` of a finite
-comodule over `C`, then `f` is surjective. -/
+/-- If every finite comodule over {lean}`D` is a subquotient of the corestriction along {lean}`f` of
+a finite comodule over {lean}`C`, then {lean}`f` is surjective. -/
 theorem surjective_of_forall_exists_mono_epi {C : Type v} {D : Type w} [AddCommGroup C]
     [Module k C] [Coalgebra k C] [AddCommGroup D] [Module k D] [Coalgebra k D] (f : C →ₗc[k] D)
     (h : ∀ M : FGComoduleCat.{u, w, max u x} k D, ∃ (Y : FGComoduleCat.{u, v, max u x} k C)
@@ -181,8 +188,8 @@ private theorem exists_epi_mono_of_coact_mem_range {C : Type v} {D : Type w}
   exact ⟨Q', q, j, hq, hj⟩
 
 attribute [local instance] Comodule.cofree in
-/-- If `f` is surjective, every finite comodule `M` over `D` embeds into a quotient of the
-corestriction along `f` of a finite comodule over `C`. -/
+/-- If {lean}`f` is surjective, every finite comodule {lean}`M` over {lean}`D` embeds into a
+quotient of the corestriction along {lean}`f` of a finite comodule over {lean}`C`. -/
 private theorem exists_epi_mono_of_surjective {C : Type v} {D : Type w}
     [AddCommGroup C] [Module k C]
     [Coalgebra k C] [AddCommGroup D] [Module k D] [Coalgebra k D] (f : C →ₗc[k] D)
@@ -226,8 +233,8 @@ private theorem exists_epi_mono_of_surjective {C : Type v} {D : Type w}
   obtain ⟨Q, q, j, hq, hj⟩ := exists_epi_mono_of_coact_mem_range f M Y G hρ
   exact ⟨Y, Q, q, j, hq, hj⟩
 
-/-- If `f` is surjective, every finite comodule over `D` is a subquotient of the corestriction
-along `f` of a finite comodule over `C`. -/
+/-- If {lean}`f` is surjective, every finite comodule over {lean}`D` is a subquotient of the
+corestriction along {lean}`f` of a finite comodule over {lean}`C`. -/
 theorem exists_mono_epi_of_surjective {C : Type v} {D : Type w} [AddCommGroup C] [Module k C]
     [Coalgebra k C] [AddCommGroup D] [Module k D] [Coalgebra k D] (f : C →ₗc[k] D)
     (hf : Function.Surjective f) (M : FGComoduleCat.{u, w, max u x} k D) :
@@ -239,7 +246,8 @@ theorem exists_mono_epi_of_surjective {C : Type v} {D : Type w} [AddCommGroup C]
   exact ⟨Y, pullback q j, pullback.fst q j, pullback.snd q j, inferInstance, inferInstance⟩
 
 /-- A morphism of coalgebras over a field is surjective exactly when every finite comodule over
-`D` is a subquotient of the corestriction along `f` of a finite comodule over `C`. -/
+{lean}`D` is a subquotient of the corestriction along {lean}`f` of a finite comodule over {lean}`C`.
+-/
 theorem surjective_iff_forall_exists_mono_epi {C : Type v} {D : Type w}
     [AddCommGroup C] [Module k C] [Coalgebra k C]
     [AddCommGroup D] [Module k D] [Coalgebra k D] (f : C →ₗc[k] D) :

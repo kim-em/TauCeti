@@ -9,13 +9,16 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Cohomology.LongExactSequence
 import Mathlib.CategoryTheory.MorphismProperty.Concrete
 import TauCeti.Algebra.Homology.ModuleCat.ShortExact
 
+set_option doc.verso true
+
 /-!
 # Reduction modulo a scalar in Hochschild cohomology of comodules
 
-Let `H` be a flat bialgebra over a commutative ring `R`, let `r` be a scalar, and let `0 → M → M →
-N → 0` be a short exact sequence of right `H`-comodules whose first map is the multiplication by
-`r`. So `r` is regular on `M`, and `N` is the reduction of `M` modulo `r`. The long exact sequence
-in Hochschild cohomology then compares the cohomology of `M` with the cohomology of `N`.
+Let `H` be a flat bialgebra over a commutative ring `R`, let `r` be a scalar, and let
+`0 → M → M → N → 0` be a short exact sequence of right `H`-comodules whose first map is the
+multiplication by `r`. So `r` is regular on `M`, and `N` is the reduction of `M` modulo `r`. The
+long exact sequence in Hochschild cohomology then compares the cohomology of `M` with the cohomology
+of `N`.
 
 This file proves, in each degree `n`, that the map `Hⁿ(H, M) → Hⁿ(H, N)` is surjective if and only
 if `r` is injective on `Hⁿ⁺¹(H, M)`, and that this map is zero if and only if `r` is surjective on
@@ -44,9 +47,9 @@ The theorems are in the namespace `CategoryTheory.ShortComplex.ShortExact`.
 
 ## References
 
-* [L. Fargues, P. Scholze, *Geometrization of the local Langlands correspondence*,
+* [L. Fargues, P. Scholze, _Geometrization of the local Langlands correspondence_,
   Theorem VIII.5.1 and Theorem VIII.5.2](https://arxiv.org/abs/2102.13459)
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., Part I, §4.18.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., Part I, §4.18.
 -/
 
 public section
@@ -66,16 +69,17 @@ variable {R : Type u} [CommRing R] {H : Type v} [Semiring H] [Bialgebra R H]
 
 include hX hf
 
-/-- A cohomology class of `M` is killed by `r` if and only if it comes from a class of the reduction
-of `M` modulo `r` under the connecting map. -/
+/-- A cohomology class of {lean}`M` is killed by {lean}`r` if and only if it comes from a class of
+the reduction of {lean}`M` modulo {lean}`r` under the connecting map. -/
 theorem smul_eq_zero_iff_mem_range_δ {n : ℕ} (c : cohomology R H M (n + 1)) :
     r • c = 0 ↔ c ∈ Set.range (Cohomology.δ hX n (n + 1) rfl).hom := by
   rw [← cohomologyFunctor_map_hom_apply_of_smul hf]
   exact (ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).1
     (mapShortComplex₁_exact hX rfl) c
 
-/-- **Lifting of cohomology classes.** Each class in the `n`-th cohomology of the reduction of `M`
-modulo `r` lifts to a class of `M` if and only if `r` is injective on the next cohomology of `M`. -/
+/-- *Lifting of cohomology classes.* Each class in the {lean}`n`-th cohomology of the reduction of
+{lean}`M` modulo {lean}`r` lifts to a class of {lean}`M` if and only if {lean}`r` is injective on
+the next cohomology of {lean}`M`. -/
 theorem cohomologyFunctor_map_surjective_iff_smul_injective {n : ℕ} :
     Function.Surjective ((cohomologyFunctor R H n).map g).hom ↔
       Function.Injective fun c : cohomology R H M (n + 1) ↦ r • c := by
@@ -85,16 +89,16 @@ theorem cohomologyFunctor_map_surjective_iff_smul_injective {n : ℕ} :
   have hS := map_cochainComplexFunctor_shortExact hX
   exact (hS.homologyMap_f_injective_iff_homologyMap_g_surjective (i := n) (j := n + 1) rfl).symm
 
-/-- If the `n`-th cohomology of the reduction of `M` modulo `r` is zero, then `r` is injective on
-the next cohomology of `M`. -/
+/-- If the {lean}`n`-th cohomology of the reduction of {lean}`M` modulo {lean}`r` is zero, then
+{lean}`r` is injective on the next cohomology of {lean}`M`. -/
 theorem smul_injective_cohomology_succ {n : ℕ} (h : IsZero (cohomology R H N n)) :
     Function.Injective fun c : cohomology R H M (n + 1) ↦ r • c :=
   have := ModuleCat.isZero_iff_subsingleton.1 h
   (cohomologyFunctor_map_surjective_iff_smul_injective hX hf).1
     (Function.surjective_to_subsingleton (β := cohomology R H N n) _)
 
-/-- The scalar `r` is surjective on the `n`-th cohomology of `M` if and only if the map to the
-`n`-th cohomology of the reduction of `M` modulo `r` is zero. -/
+/-- The scalar {lean}`r` is surjective on the {lean}`n`-th cohomology of {lean}`M` if and only if
+the map to the {lean}`n`-th cohomology of the reduction of {lean}`M` modulo {lean}`r` is zero. -/
 theorem smul_surjective_iff_cohomologyFunctor_map_eq_zero {n : ℕ} :
     (Function.Surjective fun c : cohomology R H M n ↦ r • c) ↔
       (cohomologyFunctor R H n).map g = 0 := by
@@ -103,15 +107,15 @@ theorem smul_surjective_iff_cohomologyFunctor_map_eq_zero {n : ℕ} :
   rw [← funext h]
   exact (ModuleCat.epi_iff_surjective _).symm.trans (mapShortComplex₂_exact hX n).epi_f_iff
 
-/-- If the `n`-th cohomology of the reduction of `M` modulo `r` is zero, then `r` is surjective on
-the `n`-th cohomology of `M`. -/
+/-- If the {lean}`n`-th cohomology of the reduction of {lean}`M` modulo {lean}`r` is zero, then
+{lean}`r` is surjective on the {lean}`n`-th cohomology of {lean}`M`. -/
 theorem smul_surjective_cohomology {n : ℕ} (h : IsZero (cohomology R H N n)) :
     Function.Surjective fun c : cohomology R H M n ↦ r • c :=
   (smul_surjective_iff_cohomologyFunctor_map_eq_zero hX hf).2 (h.eq_of_tgt _ _)
 
-/-- **Vanishing from the reduction.** If the `n`-th cohomology of the reduction of `M` modulo `r` is
-zero and each class in the next cohomology of `M` is killed by a power of `r`, then the next
-cohomology of `M` is zero. -/
+/-- *Vanishing from the reduction.* If the {lean}`n`-th cohomology of the reduction of {lean}`M`
+modulo {lean}`r` is zero and each class in the next cohomology of {lean}`M` is killed by a power of
+{lean}`r`, then the next cohomology of {lean}`M` is zero. -/
 theorem isZero_cohomology_succ_of_pow_smul_eq_zero {n : ℕ} (h : IsZero (cohomology R H N n))
     (ht : ∀ c : cohomology R H M (n + 1), ∃ k : ℕ, r ^ k • c = 0) :
     IsZero (cohomology R H M (n + 1)) := by
@@ -119,8 +123,9 @@ theorem isZero_cohomology_succ_of_pow_smul_eq_zero {n : ℕ} (h : IsZero (cohomo
   obtain ⟨k, hk⟩ := ht c
   exact (IsSMulRegular.pow k (smul_injective_cohomology_succ hX hf h)) (hk.trans (smul_zero _).symm)
 
-/-- **Lifting of invariants.** Each invariant of the reduction of `M` modulo `r` lifts to an
-invariant of `M` if and only if `r` is injective on the first cohomology of `M`. -/
+/-- *Lifting of invariants.* Each invariant of the reduction of {lean}`M` modulo {lean}`r` lifts to
+an invariant of {lean}`M` if and only if {lean}`r` is injective on the first cohomology of
+{lean}`M`. -/
 theorem fixedMap_surjective_iff_smul_injective_cohomology_one :
     Function.Surjective (Hom.fixedMap g) ↔
       Function.Injective fun c : cohomology R H M 1 ↦ r • c := by

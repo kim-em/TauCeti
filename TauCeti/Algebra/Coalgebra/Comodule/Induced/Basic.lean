@@ -10,58 +10,67 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Corestrict
 public import TauCeti.Algebra.Coalgebra.Comodule.Preadditive
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Comap
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Induced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Induced comodules and Frobenius reciprocity
 
-Let `f : C →ₗc[R] D` be a morphism of coalgebras over a commutative ring `R`, with `C` flat, and
-let `M` be a right `D`-comodule with coaction `ρ`. The **induced comodule** `Ind_f M` is the
-cotensor product `M □_D C`: the equalizer inside `M ⊗[R] C` of the two maps
-`(M ⊗[R] D) ⊗[R] C ⟵ M ⊗[R] C`,
+Let $`f : C \to D` be a morphism of coalgebras over a commutative ring $`R`, with $`C` flat, and let
+$`M` be a right $`D`-comodule with coaction $`\rho`. The *induced comodule*
+$`\operatorname{Ind}_f M` is the cotensor product $`M \square_D C`: the equalizer inside
+$`M \otimes_{R} C` of the two maps
+$`(M \otimes_{R} D) \otimes_{R} C \longleftarrow M \otimes_{R} C`,
 
-* `ρ ⊗ id`, coacting on the first factor, and
-* `m ⊗ c ↦ ∑ (m ⊗ f c₁) ⊗ c₂`, comultiplying the second factor and mapping its left half to `D`.
+* $`\rho \otimes id`, coacting on the first factor, and
+* $`m \otimes c \mapsto \sum (m \otimes f(c_1)) \otimes c_2`, comultiplying the second factor and
+  mapping its left half to $`D`.
 
-Both maps are morphisms between cofree right `C`-comodules (`TauCeti.Comodule.cofree`), so their
-equalizer is the kernel of their difference, a subcomodule of the cofree comodule `M ⊗[R] C`.
-Flatness of `C` makes this kernel a comodule in its own right.
+Both maps are morphisms between cofree right $`C`-comodules ({name}`TauCeti.Comodule.cofree`), so
+their equalizer is the kernel of their difference, a subcomodule of the cofree comodule
+$`M \otimes_{R} C`. Flatness of $`C` makes this kernel a comodule in its own right.
 
-For an affine group scheme `G = Spec C` and a closed subgroup `H = Spec D`, with `f` the
-restriction of functions, right comodules are representations and `Ind_f M` is the induced
-representation `ind_H^G M`. Reading `m ⊗ c` as an `M`-valued function on `G`, the equalizer
-condition says `F(h g) = h F(g)`, and `G` acts by right translation. This is the algebraic
-induction underlying the induced modules `∇(λ)` of a reductive group; Jantzen's convention
-`F(g h) = h⁻¹ F(g)`, with `G` acting by left translation, differs from this one by the antipode.
+For an affine group scheme $`G = \operatorname{Spec} C` and a closed subgroup
+$`H = \operatorname{Spec} D`, with $`f` the restriction of functions, right comodules are
+representations and $`\operatorname{Ind}_f M` is the induced representation
+$`\operatorname{ind}_H^G M`. Reading $`m \otimes c` as an $`M`-valued function on $`G`, the
+equalizer condition says $`F(h g) = h F(g)`, and $`G` acts by right translation. This is the
+algebraic induction underlying the induced modules $`\nabla(\lambda)` of a reductive group;
+Jantzen's convention $`F(g h) = h^{-1} F(g)`, with $`G` acting by left translation, differs from
+this one by the antipode.
 
-Induction is right adjoint to corestriction along `f`, by **Frobenius reciprocity**
-(`TauCeti.Comodule.inducedEquiv`): for every right `C`-comodule `N`,
+Induction is right adjoint to corestriction along $`f`, by *Frobenius reciprocity*
+({forward}`TauCeti.Comodule.inducedEquiv`): for every right $`C`-comodule $`N`,
 
-  `Hom_C(N, Ind_f M) ≃ₗ[R] Hom_D(N, M)`,
+  $`\operatorname{Hom}_C(N, \operatorname{Ind}_f M) \simeq_{R} \operatorname{Hom}_D(N, M)` (an
+  $`R`-linear equivalence),
 
-where `N` is a `D`-comodule by corestriction. The forward map composes with the evaluation
-`Ind_f M → M` induced by the counit of `C` (evaluation at the identity of `G`), and the inverse
-sends `u` to `(u ⊗ id) ∘ ρ_N`. This generalizes the universal property of the cofree comodule,
-`TauCeti.Comodule.Hom.cofreeEquiv`, which is the case where `D = R` and `f` is the counit: then
-the equalizer condition is vacuous.
+where $`N` is a $`D`-comodule by corestriction. The forward map composes with the evaluation
+$`\operatorname{Ind}_f M \to M` induced by the counit of $`C` (evaluation at the identity of $`G`),
+and the inverse sends $`u` to $`(u \otimes id) \circ \rho_N`. This generalizes the universal
+property of the cofree comodule, {name}`TauCeti.Comodule.Hom.cofreeEquiv`, which is the case where
+$`D = R` and $`f` is the counit: then the equalizer condition is vacuous.
 
 ## Main declarations
 
-* `TauCeti.Comodule.induced`: the induced comodule `Ind_f M`, as a subcomodule of the cofree
-  comodule `M ⊗[R] C`.
-* `TauCeti.Comodule.mem_induced_iff`: its defining cotensor equalizer.
-* `TauCeti.Comodule.inducedEval`: evaluation `Ind_f M → M` by the counit of `C`, a morphism of
-  `D`-comodules after corestriction.
-* `TauCeti.Comodule.inducedLift`: the morphism `N → Ind_f M` attached to a morphism of
-  `D`-comodules `N → M`.
-* `TauCeti.Comodule.inducedEquiv`: Frobenius reciprocity, natural in `N`
-  (`TauCeti.Comodule.inducedEquiv_comp`) and in `M`
-  (`TauCeti.Comodule.inducedEquiv_inducedMap_comp`).
-* `TauCeti.Comodule.inducedMap`: functoriality of induction, acting as `h ⊗ id` on `M ⊗[R] C`.
+* {forward}`TauCeti.Comodule.induced`: the induced comodule $`\operatorname{Ind}_f M`, as a
+  subcomodule of the cofree comodule $`M \otimes_{R} C`.
+* {forward}`TauCeti.Comodule.mem_induced_iff`: its defining cotensor equalizer.
+* {forward}`TauCeti.Comodule.inducedEval`: evaluation $`\operatorname{Ind}_f M \to M` by the counit
+  of $`C`, a morphism of $`D`-comodules after corestriction.
+* {forward}`TauCeti.Comodule.inducedLift`: the morphism $`N \to \operatorname{Ind}_f M` attached to
+  a morphism of $`D`-comodules $`N \to M`.
+* {forward}`TauCeti.Comodule.inducedEquiv`: Frobenius reciprocity, natural in $`N`
+  ({forward}`TauCeti.Comodule.inducedEquiv_comp`) and in $`M`
+  ({forward}`TauCeti.Comodule.inducedEquiv_inducedMap_comp`).
+* {forward}`TauCeti.Comodule.inducedMap`: functoriality of induction, acting as $`h \otimes id` on
+  $`M \otimes_{R} C`.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., I.3.3–I.3.4.
-* M. Takeuchi, *Morita theorems for categories of comodules*, J. Fac. Sci. Univ. Tokyo 24
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., I.3.3–I.3.4.
+* M. Takeuchi, _Morita theorems for categories of comodules_, J. Fac. Sci. Univ. Tokyo 24
   (1977), for the cotensor product and its adjunction with corestriction.
 -/
 
@@ -91,15 +100,17 @@ attribute [local instance] cofree
 variable [Module.Flat R C] [Comodule R D M] [Comodule R D M'] [Comodule R C N]
 
 variable (M) in
-/-- **The induced comodule** `Ind_f M = M □_D C` of a right `D`-comodule `M` along a coalgebra
-morphism `f : C →ₗc[R] D`. It is the subcomodule of the cofree comodule `M ⊗[R] C` on which
-`ρ ⊗ id` agrees with `m ⊗ c ↦ ∑ (m ⊗ f c₁) ⊗ c₂` (`TauCeti.Comodule.mem_induced_iff`). -/
+/-- *The induced comodule* $`\operatorname{Ind}_f M = M \square_D C` of a right {lean}`D`-comodule
+{lean}`M` along a coalgebra morphism {lean}`f : C →ₗc[R] D`. It is the subcomodule of the cofree
+comodule $`M \otimes_{R} C` on which $`\rho \otimes id` agrees with
+$`m \otimes c \mapsto \sum (m \otimes f(c_1)) \otimes c_2`
+({forward}`TauCeti.Comodule.mem_induced_iff`). -/
 noncomputable def induced : Subcomodule R C (M ⊗[R] C) :=
   Hom.ker (Hom.cofreeMap (C := C) (coact (R := R) (C := D) (M := M)) -
     Hom.cofreeLift (C := C) ((f : C →ₗ[R] D).lTensor M))
 
 /-- Membership in the induced comodule, with the second map of the equalizer written as the
-cofree lift of `id ⊗ f`. -/
+cofree lift of $`id \otimes f`. -/
 private theorem mem_induced_iff_cofreeLift {t : M ⊗[R] C} :
     t ∈ induced f M ↔
       (coact (R := R) (C := D) (M := M)).rTensor C t =
@@ -109,9 +120,10 @@ private theorem mem_induced_iff_cofreeLift {t : M ⊗[R] C} :
   let _ : AddCommGroup ((M ⊗[R] D) ⊗[R] C) := Module.addCommMonoidToAddCommGroup R
   rw [induced, Hom.mem_ker, Hom.sub_apply, sub_eq_zero, Hom.cofreeMap_apply]
 
-/-- **The cotensor equalizer.** A tensor `t ∈ M ⊗[R] C` lies in `Ind_f M` exactly when coacting
-on its first factor agrees with comultiplying its second factor and applying `f` to the left
-half: `(ρ ⊗ id) t = (id ⊗ (f ⊗ id) ∘ Δ) t`, up to reassociation. -/
+/-- *The cotensor equalizer.* A tensor $`t \in M \otimes_{R} C` lies in $`\operatorname{Ind}_f M`
+exactly when coacting on its first factor agrees with comultiplying its second factor and applying
+{lean}`f` to the left half: $`(\rho \otimes id) t = (id \otimes (f \otimes id) \circ \Delta) t`, up
+to reassociation. -/
 theorem mem_induced_iff {t : M ⊗[R] C} :
     t ∈ induced f M ↔
       (coact (R := R) (C := D) (M := M)).rTensor C t =
@@ -120,7 +132,7 @@ theorem mem_induced_iff {t : M ⊗[R] C} :
   rw [mem_induced_iff_cofreeLift, Hom.cofreeLift_lTensor_apply]
 
 /-- The underlying submodule of cotensor induction is the linear equalizer of the
-coaction on the coefficient module and the cofree lift of `id ⊗ f`. -/
+coaction on the coefficient module and the cofree lift of $`id \otimes f`. -/
 theorem induced_toSubmodule_eq_eqLocus :
     (induced f M).toSubmodule = LinearMap.eqLocus
       ((coact (R := R) (C := D) (M := M)).rTensor C)
@@ -129,8 +141,8 @@ theorem induced_toSubmodule_eq_eqLocus :
   rw [Subcomodule.mem_toSubmodule, mem_induced_iff_cofreeLift, LinearMap.mem_eqLocus,
     Hom.coe_toLinearMap]
 
-/-- **The key identity on `Ind_f M`.** Coacting on the counit projection of `t ∈ Ind_f M` gives
-`(id ⊗ f) t`. -/
+/-- *The key identity on $`\operatorname{Ind}_f M`.* Coacting on the counit projection of
+$`t \in \operatorname{Ind}_f M` gives $`(id \otimes f) t`. -/
 private theorem coact_cofreeCounit_of_mem {t : M ⊗[R] C} (ht : t ∈ induced f M) :
     coact (R := R) (C := D) (M := M) (cofreeCounit R C M t) =
       (f : C →ₗ[R] D).lTensor M t := by
@@ -141,9 +153,10 @@ private theorem coact_cofreeCounit_of_mem {t : M ⊗[R] C} (ht : t ∈ induced f
   rw [h]
   exact LinearMap.congr_fun (Hom.cofreeCounit_comp_cofreeLift (C := C) _) t
 
-/-- **Evaluation at the identity.** The counit of `C` evaluates the induced comodule into `M`,
-`t ↦ (id ⊗ ε) t`. After corestricting `Ind_f M` along `f`, this is a morphism of
-`D`-comodules: the counit of the reciprocity adjunction. -/
+/-- *Evaluation at the identity.* The counit of {lean}`C` evaluates the induced comodule into
+{lean}`M`, $`t \mapsto (id \otimes \varepsilon) t`. After corestricting $`\operatorname{Ind}_f M`
+along {lean}`f`, this is a morphism of {lean}`D`-comodules: the counit of the reciprocity
+adjunction. -/
 noncomputable def inducedEval :
     letI := Corestrict (M := induced f M) f
     Hom R D (induced f M) M :=
@@ -175,15 +188,15 @@ private theorem inducedEval_toLinearMap :
     (inducedEval f).toLinearMap = cofreeCounit R C M ∘ₗ SMulMemClass.subtype (induced f M) :=
   rfl
 
-/-- Evaluation at the identity applies the counit of `C` to the second factor. -/
+/-- Evaluation at the identity applies the counit of {lean}`C` to the second factor. -/
 @[simp]
 theorem inducedEval_apply (t : induced f M) :
     letI := Corestrict (M := induced f M) f
     inducedEval f t = cofreeCounit R C M t :=
   (rfl)
 
-/-- The comodule morphism `N → M ⊗[R] C` attached to a morphism of `D`-comodules lands in the
-induced comodule. -/
+/-- The comodule morphism $`N \to M \otimes_{R} C` attached to a morphism of {lean}`D`-comodules
+lands in the induced comodule. -/
 private theorem cofreeLift_mem_induced :
     letI := Corestrict (M := N) f
     ∀ (g : Hom R D N M) (n : N), Hom.cofreeLift (C := C) g.toLinearMap n ∈ induced f M := by
@@ -198,24 +211,25 @@ private theorem cofreeLift_mem_induced :
   simp only [Hom.cofreeLift_toLinearMap, ← rTensor_def, ← LinearMap.comp_assoc,
     LinearMap.rTensor_comp_lTensor, LinearMap.lTensor_comp_rTensor, CoalgHom.toLinearMap_eq_ofClass]
 
-/-- The morphism into the induced comodule attached to a morphism of `D`-comodules
-`g : N → M`, namely `(g ⊗ id) ∘ ρ_N`. This is the inverse direction of Frobenius reciprocity. -/
+/-- The morphism into the induced comodule attached to a morphism of {lean}`D`-comodules
+$`g : N \to M`, namely $`(g \otimes id) \circ \rho_N`. This is the inverse direction of Frobenius
+reciprocity. -/
 noncomputable def inducedLift (g : letI := Corestrict (M := N) f; Hom R D N M) :
     Hom R C N (induced f M) :=
   letI := Corestrict (M := N) f
   (Hom.cofreeLift (C := C) g.toLinearMap).codRestrict (induced f M) (cofreeLift_mem_induced f g)
 
-/-- The lift of `g` sends `n` to `(g ⊗ id) (ρ_N n)`. -/
+/-- The lift of {lean}`g` sends {lean}`n` to $`(g \otimes id) (\rho_N n)`. -/
 @[simp]
 theorem coe_inducedLift_apply (g : letI := Corestrict (M := N) f; Hom R D N M) (n : N) :
     letI := Corestrict (M := N) f
     (inducedLift f g n : M ⊗[R] C) = g.toLinearMap.rTensor C (coact (R := R) (C := C) (M := N) n) :=
   by exact Hom.codRestrict_apply _ _ _ n
 
-/-- **Frobenius reciprocity.** Morphisms of `C`-comodules from `N` into the induced comodule
-`Ind_f M` are exactly morphisms of `D`-comodules from the corestriction of `N` to `M`. The
-forward map composes with evaluation at the identity (`TauCeti.Comodule.inducedEval`), and the
-inverse is `TauCeti.Comodule.inducedLift`. -/
+/-- *Frobenius reciprocity.* Morphisms of {lean}`C`-comodules from {lean}`N` into the induced
+comodule $`\operatorname{Ind}_f M` are exactly morphisms of {lean}`D`-comodules from the
+corestriction of {lean}`N` to {lean}`M`. The forward map composes with evaluation at the identity
+({name}`TauCeti.Comodule.inducedEval`), and the inverse is {name}`TauCeti.Comodule.inducedLift`. -/
 noncomputable def inducedEquiv :
     Hom R C N (induced f M) ≃ₗ[R] (letI := Corestrict (M := N) f; Hom R D N M) :=
   letI := Corestrict (M := N) f
@@ -244,7 +258,7 @@ theorem inducedEquiv_apply (φ : Hom R C N (induced f M)) :
     inducedEquiv f φ = Hom.comp (inducedEval f) (corestrictHom f φ) :=
   (rfl)
 
-/-- The inverse map of Frobenius reciprocity is `TauCeti.Comodule.inducedLift`. -/
+/-- The inverse map of Frobenius reciprocity is {name}`TauCeti.Comodule.inducedLift`. -/
 @[simp]
 theorem inducedEquiv_symm_apply (g : letI := Corestrict (M := N) f; Hom R D N M) :
     (inducedEquiv f).symm g = inducedLift f g :=
@@ -262,7 +276,7 @@ theorem rTensor_inducedEval_coact (t : induced f M) :
     Hom.comp_toLinearMap, corestrictHom_toLinearMap, Hom.id_toLinearMap,
     LinearMap.comp_id, Hom.id_apply] using ht
 
-/-- **Naturality of Frobenius reciprocity in the source.** -/
+/-- *Naturality of Frobenius reciprocity in the source.* -/
 theorem inducedEquiv_comp {P : Type*} [AddCommMonoid P] [Module R P] [Comodule R C P]
     (φ : Hom R C N (induced f M)) (g : Hom R C P N) :
     letI := Corestrict (M := N) f
@@ -273,14 +287,15 @@ theorem inducedEquiv_comp {P : Type*} [AddCommMonoid P] [Module R P] [Comodule R
   Hom.ext fun p ↦ by
     simp only [inducedEquiv_apply, Hom.comp_apply, corestrictHom_apply]
 
-/-- **Functoriality of induction.** A morphism of `D`-comodules `h : M → M'` induces the morphism
-`Ind_f M → Ind_f M'` corresponding to `h ∘ inducedEval` under Frobenius reciprocity. It acts as
-`h ⊗ id` (`TauCeti.Comodule.coe_inducedMap_apply`). -/
+/-- *Functoriality of induction.* A morphism of {lean}`D`-comodules $`h : M \to M'` induces the
+morphism $`\operatorname{Ind}_f M \to \operatorname{Ind}_f M'` corresponding to $`h` composed with
+{name}`TauCeti.Comodule.inducedEval` under Frobenius reciprocity. It acts as $`h \otimes id`
+({forward}`TauCeti.Comodule.coe_inducedMap_apply`). -/
 noncomputable def inducedMap (h : Hom R D M M') : Hom R C (induced f M) (induced f M') :=
   letI := Corestrict (M := induced f M) f
   inducedLift f (Hom.comp h (inducedEval f))
 
-/-- Induction acts on `M ⊗[R] C` as `h ⊗ id`. -/
+/-- Induction acts on $`M \otimes_{R} C` as $`h \otimes id`. -/
 @[simp]
 theorem coe_inducedMap_apply (h : Hom R D M M') (t : induced f M) :
     (inducedMap f h t : M' ⊗[R] C) = h.toLinearMap.rTensor C t := by
@@ -306,7 +321,7 @@ theorem inducedMap_comp {M'' : Type*} [AddCommMonoid M''] [Module R M''] [Comodu
     inducedMap f (Hom.comp h' h) = Hom.comp (inducedMap f h') (inducedMap f h) :=
   Hom.ext fun t ↦ Subtype.ext <| by simp [LinearMap.rTensor_comp]
 
-/-- **Naturality of Frobenius reciprocity in the coefficient comodule.** -/
+/-- *Naturality of Frobenius reciprocity in the coefficient comodule.* -/
 theorem inducedEquiv_inducedMap_comp (h : Hom R D M M') (φ : Hom R C N (induced f M)) :
     letI := Corestrict (M := N) f
     inducedEquiv f (Hom.comp (inducedMap f h) φ) = Hom.comp h (inducedEquiv f φ) := by

@@ -16,6 +16,9 @@ public import TauCeti.Algebra.Coalgebra.Subcomodule.Projection
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Transport
 import TauCeti.Algebra.Coalgebra.Subcomodule.Comap
 import TauCeti.Algebra.Coalgebra.Subcomodule.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complete reducibility and linear reductivity
@@ -26,83 +29,83 @@ comodules, and complete reducibility says that every subcomodule has a subcomodu
 
 This file introduces that intrinsic comodule formulation, proves that complete reducibility is
 invariant under corestriction along a coalgebra equivalence, and proves linear reductivity for
-every monoid-algebra coalgebra `k[G]`. The last proof makes an arbitrary linear projection onto a
+every monoid-algebra coalgebra $`k[G]`. The last proof makes an arbitrary linear projection onto a
 subcomodule equivariant: decompose a vector into its weights, apply the projection separately on
 each weight, and project the result back to that weight. The resulting idempotent comodule
 endomorphism has the original subcomodule as its range, so its kernel is an invariant complement.
 
-Complete reducibility also turns a supply of fixed vectors into fixedness of the whole comodule:
-if every nonzero subcomodule of `V` contains a nonzero fixed vector, then a subcomodule
-complement of `TauCeti.Comodule.fixedSubcomodule` can contain no nonzero fixed vector, hence is
-zero, hence every vector of `V` is fixed. Kolchin's theorem supplies such vectors for a unipotent
-group, so this is the step that makes a linearly reductive unipotent group act trivially.
+Complete reducibility also turns a supply of fixed vectors into fixedness of the whole comodule: if
+every nonzero subcomodule of $`V` contains a nonzero fixed vector, then a subcomodule complement of
+{name}`TauCeti.Comodule.fixedSubcomodule` can contain no nonzero fixed vector, hence is zero, hence
+every vector of $`V` is fixed. Kolchin's theorem supplies such vectors for a unipotent group, so
+this is the step that makes a linearly reductive unipotent group act trivially.
 
 Linear reductivity only asks for complete reducibility of finite-dimensional comodules, but over
-a linearly reductive coalgebra **every** comodule is completely reducible, and is the sum of its
+a linearly reductive coalgebra *every* comodule is completely reducible, and is the sum of its
 simple subcomodules. The passage from finite to arbitrary comodules is the usual statement that a
 sum of semisimple modules is semisimple, following Mathlib's
-`complementedLattice_of_sSup_atoms_eq_top`, together with the fact that over a field every
+{name}`complementedLattice_of_sSup_atoms_eq_top`, together with the fact that over a field every
 comodule is the sum of its finite-dimensional subcomodules. In particular this applies to the
 regular comodule of a linearly reductive coalgebra, which is therefore the sum of its simple right
 coideals; this is the starting point of the cosemisimple coefficient decomposition.
 
-For an abelian group `G`, `k[G]` is the coordinate Hopf algebra of the diagonalizable group `D(G)`.
-Thus every diagonalizable group, and in particular every split torus, is linearly reductive over an
-arbitrary field.
+For an abelian group $`G`, $`k[G]` is the coordinate Hopf algebra of the diagonalizable group
+$`D(G)`. Thus every diagonalizable group, and in particular every split torus, is linearly reductive
+over an arbitrary field.
 
 ## Main declarations
 
-* `TauCeti.Comodule.IsCompletelyReducible`: every subcomodule has a subcomodule complement.
-* `TauCeti.Comodule.IsCompletelyReducible.of_exists_isCompl` and
-  `TauCeti.Comodule.IsCompletelyReducible.exists_isCompl`: construct and use complete
+* {forward}`TauCeti.Comodule.IsCompletelyReducible`: every subcomodule has a subcomodule complement.
+* {forward}`TauCeti.Comodule.IsCompletelyReducible.of_exists_isCompl` and
+  {forward}`TauCeti.Comodule.IsCompletelyReducible.exists_isCompl`: construct and use complete
   reducibility through complementary subcomodules.
-* `TauCeti.Comodule.isCompletelyReducible_iff_forall_exists_hom`: complete reducibility means
-  that every subcomodule is the image of a comodule endomorphism fixing it pointwise.
-* `TauCeti.Comodule.isCompletelyReducible_of_forall_eq_bot_or_eq_top`: a comodule with no
-  subcomodules other than `⊥` and `⊤` is completely reducible, whence
-  `TauCeti.Comodule.isCompletelyReducible_of_subsingleton` and
-  `TauCeti.Comodule.isCompletelyReducible_of_isSimpleOrder`: subsingleton and simple comodules
-  are completely reducible.
-* `TauCeti.Comodule.fixedSubcomodule_eq_top_of_isCompletelyReducible_of_forall_exists_fixed` and
-  `TauCeti.Comodule.coact_eq_tmul_one_of_isCompletelyReducible_of_forall_exists_fixed`: a
-  completely reducible comodule all of whose nonzero subcomodules contain nonzero fixed vectors
-  is fixed.
-* `TauCeti.Comodule.isCompletelyReducible_of_orderIso`: transfer complete reducibility across
-  compatible order isomorphisms of subcomodules and underlying submodules.
-* `TauCeti.Comodule.isCompletelyReducible_transport_iff`: complete reducibility is invariant
-  under transport along a linear equivalence.
-* `TauCeti.Coalgebra.IsLinearlyReductive`: every finite-dimensional comodule is completely
+* {forward}`TauCeti.Comodule.isCompletelyReducible_iff_forall_exists_hom`: complete reducibility
+  means that every subcomodule is the image of a comodule endomorphism fixing it pointwise.
+* {forward}`TauCeti.Comodule.isCompletelyReducible_of_forall_eq_bot_or_eq_top`: a comodule with no
+  subcomodules other than $`\bot` and $`\top` is completely reducible, whence
+  {forward}`TauCeti.Comodule.isCompletelyReducible_of_subsingleton` and
+  {forward}`TauCeti.Comodule.isCompletelyReducible_of_isSimpleOrder`: subsingleton and simple
+  comodules are completely reducible.
+* {forward}`TauCeti.Comodule.fixedSubcomodule_eq_top_of_isCompletelyReducible_of_forall_exists_fixed`
+  and {forward}`TauCeti.Comodule.coact_eq_tmul_one_of_isCompletelyReducible_of_forall_exists_fixed`:
+  a completely reducible comodule all of whose nonzero subcomodules contain nonzero fixed vectors is
+  fixed.
+* {forward}`TauCeti.Comodule.isCompletelyReducible_of_orderIso`: transfer complete reducibility
+  across compatible order isomorphisms of subcomodules and underlying submodules.
+* {forward}`TauCeti.Comodule.isCompletelyReducible_transport_iff`: complete reducibility is
+  invariant under transport along a linear equivalence.
+* {forward}`TauCeti.Coalgebra.IsLinearlyReductive`: every finite-dimensional comodule is completely
   reducible, with constructor
-  `TauCeti.Coalgebra.IsLinearlyReductive.of_forall_isCompletelyReducible`.
-* `TauCeti.Coalgebra.IsLinearlyReductive.isCompletelyReducible_same_universe`: use linear
+  {forward}`TauCeti.Coalgebra.IsLinearlyReductive.of_forall_isCompletelyReducible`.
+* {forward}`TauCeti.Coalgebra.IsLinearlyReductive.isCompletelyReducible_same_universe`: use linear
   reductivity for a comodule in the carrier universe named by the hypothesis.
-* `TauCeti.Coalgebra.IsLinearlyReductive.isCompletelyReducible`: **every comodule over a
-  linearly reductive coalgebra is completely reducible**, in every carrier universe and with no
-  finiteness assumption, and `TauCeti.Coalgebra.IsLinearlyReductive.sSup_atoms_eq_top`: it is
-  the sum of its simple subcomodules.
-* `TauCeti.Comodule.isCompletelyReducible_corestrict_iff_of_split`: complete reducibility is
-  unchanged by corestriction along a coalgebra morphism with a linear retraction, in particular
+* {forward}`TauCeti.Coalgebra.IsLinearlyReductive.isCompletelyReducible`: *every comodule over a
+  linearly reductive coalgebra is completely reducible*, in every carrier universe and with no
+  finiteness assumption, and {forward}`TauCeti.Coalgebra.IsLinearlyReductive.sSup_atoms_eq_top`: it
+  is the sum of its simple subcomodules.
+* {forward}`TauCeti.Comodule.isCompletelyReducible_corestrict_iff_of_split`: complete reducibility
+  is unchanged by corestriction along a coalgebra morphism with a linear retraction, in particular
   along a coalgebra equivalence.
-* `TauCeti.Coalgebra.isLinearlyReductive_iff_of_coalgEquiv`: linear reductivity is invariant
-  under a coalgebra equivalence.
-* `TauCeti.Comodule.isCompletelyReducible_of_sSup_eq_top`: over a commutative ring and a flat
-  coalgebra, a comodule which is the supremum of completely reducible subcomodules is completely
+* {forward}`TauCeti.Coalgebra.isLinearlyReductive_iff_of_coalgEquiv`: linear reductivity is
+  invariant under a coalgebra equivalence.
+* {forward}`TauCeti.Comodule.isCompletelyReducible_of_sSup_eq_top`: over a commutative ring and a
+  flat coalgebra, a comodule which is the supremum of completely reducible subcomodules is
+  completely reducible.
+* {forward}`TauCeti.Subcomodule.isCompletelyReducible_of_isAtom`: a simple subcomodule is completely
   reducible.
-* `TauCeti.Subcomodule.isCompletelyReducible_of_isAtom`: a simple subcomodule is completely
-  reducible.
-* `TauCeti.Comodule.isCompletelyReducible_of_forall_finite`: for a projective coefficient
+* {forward}`TauCeti.Comodule.isCompletelyReducible_of_forall_finite`: for a projective coefficient
   coalgebra, a comodule is completely reducible as soon as its finite subcomodules are.
-* `TauCeti.Comodule.isCompletelyReducible_iff_sSup_atoms_eq_top`: over a commutative ring and a
-  projective coalgebra, a comodule is completely reducible exactly when it is the sum of its
+* {forward}`TauCeti.Comodule.isCompletelyReducible_iff_sSup_atoms_eq_top`: over a commutative ring
+  and a projective coalgebra, a comodule is completely reducible exactly when it is the sum of its
   simple subcomodules.
-* `TauCeti.Coalgebra.isLinearlyReductive_monoidAlgebra`: monoid-algebra coalgebras are linearly
-  reductive over a field.
+* {forward}`TauCeti.Coalgebra.isLinearlyReductive_monoidAlgebra`: monoid-algebra coalgebras are
+  linearly reductive over a field.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Section 3.2.
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.12.
-* M. Sweedler, *Hopf Algebras* (1969), on cosemisimple coalgebras.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Section 3.2.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.12.
+* M. Sweedler, _Hopf Algebras_ (1969), on cosemisimple coalgebras.
 -/
 
 public section
@@ -141,19 +144,19 @@ theorem IsCompletelyReducible.of_exists_isCompl
 
 /-- The subcomodule complement supplied by complete reducibility.
 
-`TauCeti.Comodule.IsCompletelyReducible` is a definition, so its body is not available outside
+{name}`TauCeti.Comodule.IsCompletelyReducible` is a definition, so its body is not available outside
 this file; this is the accessor that unfolds it. -/
 theorem IsCompletelyReducible.exists_isCompl (h : IsCompletelyReducible k C V)
     (W : Subcomodule k C V) :
     ∃ Q : Subcomodule k C V, IsCompl W.toSubmodule Q.toSubmodule :=
   h W
 
-/-- **A comodule with no subcomodules except `⊥` and `⊤` is completely reducible**: each of the
-two is complemented by the other.
+/-- *A comodule with no subcomodules except $`\bot` and $`\top` is completely reducible*: each of
+the two is complemented by the other.
 
 This is the common content of the two criteria below. Note that it is weaker than
-`IsSimpleOrder (Subcomodule k C V)`, which additionally requires `⊥ ≠ ⊤`, and so covers the
-subsingleton case as well. -/
+{lean}`IsSimpleOrder (Subcomodule k C V)`, which additionally requires
+{lean}`(⊥ : Subcomodule k C V) ≠ ⊤`, and so covers the subsingleton case as well. -/
 theorem isCompletelyReducible_of_forall_eq_bot_or_eq_top
     (h : ∀ W : Subcomodule k C V, W = ⊥ ∨ W = ⊤) : IsCompletelyReducible k C V :=
   IsCompletelyReducible.of_exists_isCompl fun W ↦ (h W).elim
@@ -173,8 +176,8 @@ theorem isCompletelyReducible_of_isSimpleOrder
     [IsSimpleOrder (Subcomodule k C V)] : IsCompletelyReducible k C V :=
   isCompletelyReducible_of_forall_eq_bot_or_eq_top eq_bot_or_eq_top
 
-/-- If `V` is completely reducible and every nonzero subcomodule of `V` contains a nonzero fixed
-vector, then the fixed subcomodule is everything.
+/-- If {lean}`V` is completely reducible and every nonzero subcomodule of {lean}`V` contains a
+nonzero fixed vector, then the fixed subcomodule is everything.
 
 A subcomodule complement of the fixed subcomodule meets it trivially, so it contains no nonzero
 fixed vector and is therefore zero. -/
@@ -196,7 +199,7 @@ theorem fixedSubcomodule_eq_top_of_isCompletelyReducible_of_forall_exists_fixed 
   exact Subcomodule.toSubmodule_eq_top.mp hsup
 
 /-- The vectorwise form of
-`TauCeti.Comodule.fixedSubcomodule_eq_top_of_isCompletelyReducible_of_forall_exists_fixed`. -/
+{name}`TauCeti.Comodule.fixedSubcomodule_eq_top_of_isCompletelyReducible_of_forall_exists_fixed`. -/
 theorem coact_eq_tmul_one_of_isCompletelyReducible_of_forall_exists_fixed [One C]
     (hcr : IsCompletelyReducible k C V)
     (hfix : ∀ N : Subcomodule k C V, N ≠ ⊥ →
@@ -213,7 +216,7 @@ variable {R : Type u} {C : Type v} {V : Type w}
 variable [CommRing R] [AddCommMonoid C] [Module R C] [Coalgebra R C]
 variable [AddCommGroup V] [Module R V] [Comodule R C V]
 
-/-- **Complete reducibility via equivariant retractions.** A comodule is completely reducible
+/-- *Complete reducibility via equivariant retractions.* A comodule is completely reducible
 exactly when every subcomodule is the image of a comodule endomorphism that fixes it pointwise,
 that is, when it is the range of a comodule projection. -/
 theorem isCompletelyReducible_iff_forall_exists_hom :
@@ -241,9 +244,9 @@ variable (k : Type u) (C : Type v)
 variable [Field k]
 variable [AddCommMonoid C] [Module k C] [Coalgebra k C]
 
-/-- A coalgebra is linearly reductive in carrier universe `w` when every finite-dimensional
-comodule over it whose carrier lies in `Type w` is completely reducible. For a commutative Hopf
-algebra representing an affine group, this is the usual complete-reducibility definition of a
+/-- A coalgebra is linearly reductive in carrier universe $`w` when every finite-dimensional
+comodule over it whose carrier lies in {lean}`Type w` is completely reducible. For a commutative
+Hopf algebra representing an affine group, this is the usual complete-reducibility definition of a
 linearly reductive group at that universe. -/
 def IsLinearlyReductive : Prop :=
   ∀ (V : Type w) [AddCommMonoid V] [Module k V] [Comodule k C V] [Module.Finite k V],
@@ -349,7 +352,7 @@ theorem of_forall_isCompletelyReducible
 /-- If every finite-dimensional comodule whose carrier is in the base-field universe is
 completely reducible, then every finite-dimensional comodule is completely reducible, regardless
 of its carrier universe. The finiteness assumption is removed by
-`TauCeti.Coalgebra.IsLinearlyReductive.isCompletelyReducible`. -/
+{forward}`TauCeti.Coalgebra.IsLinearlyReductive.isCompletelyReducible`. -/
 private theorem isCompletelyReducible_of_finite
     (h : IsLinearlyReductive.{u, v, u} k C)
     {V : Type w} [AddCommMonoid V] [Module k V] [Comodule k C V] [Module.Finite k V] :
@@ -412,9 +415,9 @@ theorem IsCompletelyReducible.exists_complement_of_le {W S : Subcomodule R C V}
         Subcomodule.mem_map_of_mem (Subcomodule.subtype W) (Subcomodule.mem_toSubmodule.mp hq)
 
 
-/-- Let `Q` be maximal among the subcomodules meeting `W` trivially. Then `W ⊔ Q` contains every
-completely reducible subcomodule `F`: otherwise a complement in `F` of `F ∩ (W ⊔ Q)` could be
-added to `Q`. -/
+/-- Let {lean}`Q` be maximal among the subcomodules meeting {lean}`W` trivially. Then $`W \sqcup Q`
+contains every completely reducible subcomodule {lean}`F`: otherwise a complement in {lean}`F` of
+$`F \cap (W \sqcup Q)` could be added to {lean}`Q`. -/
 private theorem le_sup_of_maximal_disjoint {W Q : Subcomodule R C V}
     (hQ : Maximal (fun Q : Subcomodule R C V ↦ Disjoint W.toSubmodule Q.toSubmodule) Q)
     (F : Subcomodule R C V) (hF : IsCompletelyReducible R C F) : F ≤ W ⊔ Q := by
@@ -442,7 +445,7 @@ private theorem le_sup_of_maximal_disjoint {W Q : Subcomodule R C V}
   intro v hv
   simpa using Subcomodule.mem_comap.mp (hX ▸ Submodule.mem_top : (⟨v, hv⟩ : F) ∈ X.toSubmodule)
 
-/-- **A sum of completely reducible subcomodules is completely reducible.** If a family of
+/-- *A sum of completely reducible subcomodules is completely reducible.* If a family of
 subcomodules, each completely reducible as a comodule in its own right, has supremum the whole
 comodule, then the comodule is completely reducible. -/
 theorem isCompletelyReducible_of_sSup_eq_top {S : Set (Subcomodule R C V)} (hS : sSup S = ⊤)
@@ -523,7 +526,7 @@ variable {C : Type v} [AddCommGroup C] [Module R C] [Coalgebra R C] [Module.Proj
 variable {V : Type w} [AddCommGroup V] [Module R V] [Comodule R C V]
 
 /-- Over a commutative ring and a projective coalgebra, a comodule is completely reducible exactly
-when it is a semisimple module over the convolution algebra `WithConv (C →ₗ[R] R)`. -/
+when it is a semisimple module over the convolution algebra {lean}`WithConv (C →ₗ[R] R)`. -/
 theorem isCompletelyReducible_iff_isSemisimpleModule :
     IsCompletelyReducible R C V ↔ IsSemisimpleModule (WithConv (C →ₗ[R] R)) V := by
   rw [isSemisimpleModule_iff, complementedLattice_iff]
@@ -541,7 +544,7 @@ theorem isCompletelyReducible_iff_isSemisimpleModule :
     rw [← Submodule.isCompl_restrictScalars_iff (S := R)] at hT
     simpa [Φ, Subcomodule.toConvolutionSubmodule_restrictScalars] using hT
 
-/-- **Complete reducibility as a sum of simple subcomodules.** Over a commutative ring and a
+/-- *Complete reducibility as a sum of simple subcomodules.* Over a commutative ring and a
 projective coalgebra, a comodule is completely reducible exactly when it is the supremum of its
 simple subcomodules. -/
 theorem isCompletelyReducible_iff_sSup_atoms_eq_top :
@@ -578,7 +581,7 @@ theorem isCompletelyReducible_same_universe (k : Type u) [Field k]
   let : AddCommGroup V := Module.addCommMonoidToAddCommGroup k
   exact Comodule.isCompletelyReducible_of_forall_finite fun F _ ↦ h F
 
-/-- **Every comodule over a linearly reductive coalgebra is completely reducible.** Linear
+/-- *Every comodule over a linearly reductive coalgebra is completely reducible.* Linear
 reductivity only asks for complete reducibility of finite-dimensional comodules whose carrier
 lies in the base-field universe; this conclusion holds for every comodule, in every carrier
 universe and with no finiteness assumption, so it applies for instance to the regular comodule. -/
@@ -612,14 +615,14 @@ variable (k : Type u) (G : Type v) (V : Type w)
 variable [Field k]
 variable [AddCommMonoid V] [Module k V] [Comodule k (MonoidAlgebra k G) V]
 
-/-- Sum the result of applying `p` weightwise and projecting each result back to its source
+/-- Sum the result of applying {lean}`p` weightwise and projecting each result back to its source
 weight. -/
 private noncomputable def projectedWeightSum (p : V →ₗ[k] V) : (G →₀ V) →ₗ[k] V :=
   Finsupp.lsum k fun g ↦ weightProj k G V g ∘ₗ p
 
-/-- The weight-diagonal part of `p`: the endomorphism `v ↦ Σ_g π_g (p v_g)`, where `v_g` is the
-weight-`g` component of `v` and `π_g` projects onto the weight space of `g`. If `p` maps into a
-subcomodule `N` and fixes it pointwise, so does this endomorphism. -/
+/-- The weight-diagonal part of {lean}`p`: the endomorphism $`v \mapsto \sum_g \pi_g(p(v_g))`, where
+$`v_g` is the weight-$`g` component of $`v` and $`\pi_g` projects onto the weight space of $`g`. If
+{lean}`p` maps into a subcomodule $`N` and fixes it pointwise, so does this endomorphism. -/
 private noncomputable def equivariantProjection (p : V →ₗ[k] V) : V →ₗ[k] V :=
   (projectedWeightSum k G V p).comp (weightDecomposition k G V)
 
@@ -726,9 +729,9 @@ namespace Coalgebra
 
 universe u' v' w'
 
-/-- A monoid-algebra coalgebra over a field is linearly reductive. For a commutative group `G`,
-this is the coordinate algebra statement that the diagonalizable group `D(G)` is linearly
-reductive. -/
+/-- A monoid-algebra coalgebra over a field is linearly reductive. For a commutative group
+{lean}`G`, this is the coordinate algebra statement that the diagonalizable group $`D(G)` is
+linearly reductive. -/
 theorem isLinearlyReductive_monoidAlgebra (k : Type u') (G : Type v') [Field k] :
     IsLinearlyReductive.{u', max u' v', w'} k (MonoidAlgebra k G) := by
   intro V _ _ _ _

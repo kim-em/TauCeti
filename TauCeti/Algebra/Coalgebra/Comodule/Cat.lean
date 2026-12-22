@@ -9,30 +9,35 @@ public import Mathlib.Algebra.Category.ModuleCat.Semi
 public import Mathlib.CategoryTheory.ConcreteCategory.ReflectsIso
 public import Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
 public import TauCeti.Algebra.Coalgebra.Comodule.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of comodules over a coalgebra
 
-This file bundles the right comodules defined in `TauCeti.Algebra.Coalgebra.Comodule.Basic` into a
-category. For a fixed coalgebra `C` over a commutative semiring `R`, objects are
-`R`-semimodules with a right `C`-coaction and morphisms are the comodule morphisms already
-defined by `Comodule.Hom`.
+This file bundles the right comodules defined in {module}`TauCeti.Algebra.Coalgebra.Comodule.Basic`
+into a category. For a fixed coalgebra $`C` over a commutative semiring $`R`, objects are
+$`R`-semimodules with a right $`C`-coaction and morphisms are the comodule morphisms already defined
+by {name (full := TauCeti.Comodule.Hom)}`Comodule.Hom`.
 
-The file also supplies the forgetful functor to `SemimoduleCat`. Forgetting to types or
+The file also supplies the forgetful functor to {name}`SemimoduleCat`. Forgetting to types or
 semimodules reflects isomorphisms: a bijective comodule morphism is a comodule isomorphism.
 
 ## Main definitions
 
-* `TauCeti.ComoduleCat`: bundled right comodules over a fixed coalgebra.
-* `TauCeti.ComoduleCat.of`: build a bundled comodule from an unbundled one.
-* `TauCeti.ComoduleCat.ofHom`: view an unbundled comodule morphism as a categorical morphism.
-* `forget₂ (ComoduleCat R C) (SemimoduleCat R)`: the forgetful functor to semimodules.
+* {forward}`TauCeti.ComoduleCat`: bundled right comodules over a fixed coalgebra.
+* {forward}`TauCeti.ComoduleCat.of`: build a bundled comodule from an unbundled one.
+* {forward}`TauCeti.ComoduleCat.ofHom`: view an unbundled comodule morphism as a categorical
+  morphism.
+* {name}`CategoryTheory.forget₂` from {forward}`TauCeti.ComoduleCat` $`R` $`C` to
+  {name}`SemimoduleCat` $`R`: the forgetful functor to semimodules.
 
 ## References
 
 This is the categorical packaging of the standard right-comodule definition. The bundled-category
-API follows the pattern of `Mathlib.Algebra.Category.CoalgCat.Basic` and
-`Mathlib.LinearAlgebra.QuadraticForm.QuadraticModuleCat`.
+API follows the pattern of {module -checked}`Mathlib.Algebra.Category.CoalgCat.Basic` and
+{module -checked}`Mathlib.LinearAlgebra.QuadraticForm.QuadraticModuleCat`.
 -/
 
 public section
@@ -46,9 +51,9 @@ universe u v w
 variable (R : Type u) [CommSemiring R]
 variable (C : Type v) [AddCommMonoid C] [Module R C] [Coalgebra R C]
 
-/-- The category of right comodules over a fixed `R`-coalgebra `C`. -/
+/-- The category of right comodules over a fixed {lean}`R`-coalgebra {lean}`C`. -/
 structure ComoduleCat extends SemimoduleCat.{w} R where
-  /-- The right `C`-comodule structure on the underlying module. -/
+  /-- The right {lean}`C`-comodule structure on the underlying module. -/
   instComodule : Comodule R C carrier
 
 attribute [instance] ComoduleCat.instComodule
@@ -70,14 +75,14 @@ abbrev of (M : Type w) [AddCommMonoid M] [Module R M] [Comodule R C M] :
   carrier := M
   instComodule := inferInstance
 
-/-- The coaction on `ComoduleCat.of` is the original unbundled coaction. -/
+/-- The coaction on {name}`ComoduleCat.of` is the original unbundled coaction. -/
 @[simp]
 theorem of_coact {M : Type w} [AddCommMonoid M] [Module R M] [Comodule R C M] :
     Comodule.coact (R := R) (C := C) (M := of R C M) =
       Comodule.coact (R := R) (C := C) (M := M) :=
   rfl
 
-/-- Morphisms in `ComoduleCat` are morphisms of the underlying right comodules. -/
+/-- Morphisms in {name}`ComoduleCat` are morphisms of the underlying right comodules. -/
 abbrev Hom (M N : ComoduleCat.{u, v, w} R C) :=
   Comodule.Hom R C M N
 
@@ -119,23 +124,23 @@ comodule morphisms. -/
 instance homSMul (M N : ComoduleCat.{u, v, w} R C) : SMul R (M ⟶ N) :=
   inferInstanceAs (SMul R (Comodule.Hom R C M N))
 
-/-- Categorical morphisms form an `R`-module under pointwise operations. -/
+/-- Categorical morphisms form an {lean}`R`-module under pointwise operations. -/
 instance homModule (M N : ComoduleCat.{u, v, w} R C) : Module R (M ⟶ N) :=
   inferInstanceAs (Module R (Comodule.Hom R C M N))
 
-/-- `ComoduleCat` is concrete, with concrete morphisms the bundled comodule morphisms. -/
+/-- {name}`ComoduleCat` is concrete, with concrete morphisms the bundled comodule morphisms. -/
 instance concreteCategory :
     ConcreteCategory (ComoduleCat.{u, v, w} R C)
       (fun M N => Comodule.Hom R C M N) where
   hom f := f
   ofHom f := f
 
-/-- Turn a morphism in `ComoduleCat` back into its underlying comodule morphism. -/
+/-- Turn a morphism in {name}`ComoduleCat` back into its underlying comodule morphism. -/
 abbrev hom {M N : ComoduleCat.{u, v, w} R C} (f : M ⟶ N) :
     Comodule.Hom R C M N :=
   f
 
-/-- Typecheck an unbundled comodule morphism as a morphism in `ComoduleCat`. -/
+/-- Typecheck an unbundled comodule morphism as a morphism in {name}`ComoduleCat`. -/
 abbrev ofHom {M N : Type w} [AddCommMonoid M] [Module R M] [Comodule R C M]
     [AddCommMonoid N] [Module R N] [Comodule R C N] (f : Comodule.Hom R C M N) :
     of R C M ⟶ of R C N :=
@@ -176,7 +181,7 @@ theorem ofHom_apply {M N : Type w} [AddCommMonoid M] [Module R M] [Comodule R C 
     ofHom (R := R) (C := C) f m = f m :=
   rfl
 
-/-- The underlying linear map of a `ComoduleCat` morphism. -/
+/-- The underlying linear map of a {name}`ComoduleCat` morphism. -/
 abbrev homLinearMap {M N : ComoduleCat.{u, v, w} R C} (f : M ⟶ N) : M →ₗ[R] N :=
   f.toLinearMap
 
@@ -190,7 +195,7 @@ theorem hom_ext {M N : ComoduleCat.{u, v, w} R C} {f g : M ⟶ N} (h : ∀ m, f 
 theorem toLinearMap_id (M : ComoduleCat.{u, v, w} R C) : (𝟙 M : M ⟶ M).toLinearMap = LinearMap.id :=
   rfl
 
-/-- Composition in `ComoduleCat` is composition of the underlying linear maps. -/
+/-- Composition in {name}`ComoduleCat` is composition of the underlying linear maps. -/
 @[simp]
 theorem toLinearMap_comp {M N P : ComoduleCat.{u, v, w} R C} (f : M ⟶ N) (g : N ⟶ P) :
     (f ≫ g).toLinearMap = g.toLinearMap.comp f.toLinearMap :=
@@ -255,26 +260,26 @@ theorem smul_apply {M N : ComoduleCat.{u, v, w} R C} (r : R) (f : M ⟶ N) (m : 
     (r • f) m = r • f m :=
   rfl
 
-/-- Composition in `ComoduleCat` is additive in the left morphism. -/
+/-- Composition in {name}`ComoduleCat` is additive in the left morphism. -/
 @[simp]
 theorem add_comp {M N P : ComoduleCat.{u, v, w} R C} (f g : M ⟶ N) (h : N ⟶ P) :
     (f + g) ≫ h = f ≫ h + g ≫ h :=
   Comodule.Hom.comp_add h f g
 
-/-- Composition in `ComoduleCat` is additive in the right morphism. -/
+/-- Composition in {name}`ComoduleCat` is additive in the right morphism. -/
 @[simp]
 theorem comp_add {M N P : ComoduleCat.{u, v, w} R C} (f : M ⟶ N) (g h : N ⟶ P) :
     f ≫ (g + h) = f ≫ g + f ≫ h :=
   Comodule.Hom.add_comp g h f
 
-/-- Composition in `ComoduleCat` is compatible with scalar multiplication in the left
+/-- Composition in {name}`ComoduleCat` is compatible with scalar multiplication in the left
 morphism. -/
 @[simp]
 theorem smul_comp {M N P : ComoduleCat.{u, v, w} R C} (r : R) (f : M ⟶ N) (g : N ⟶ P) :
     (r • f) ≫ g = r • (f ≫ g) :=
   Comodule.Hom.comp_smul r g f
 
-/-- Composition in `ComoduleCat` is compatible with scalar multiplication in the right
+/-- Composition in {name}`ComoduleCat` is compatible with scalar multiplication in the right
 morphism. -/
 @[simp]
 theorem comp_smul {M N P : ComoduleCat.{u, v, w} R C} (r : R) (f : M ⟶ N) (g : N ⟶ P) :
@@ -290,7 +295,7 @@ theorem comp_zero {M N P : ComoduleCat.{u, v, w} R C} (f : M ⟶ N) :
     f ≫ (0 : N ⟶ P) = 0 :=
   Comodule.Hom.zero_comp f
 
-/-- `ComoduleCat` has the standard categorical zero morphisms. -/
+/-- {name}`ComoduleCat` has the standard categorical zero morphisms. -/
 instance hasZeroMorphisms :
     CategoryTheory.Limits.HasZeroMorphisms (ComoduleCat.{u, v, w} R C) where
   zero := inferInstance
@@ -396,14 +401,14 @@ coactions. -/
       ext n
       exact e.apply_symm_apply n
 
-/-- The forward morphism of `isoOfLinearEquiv` has the original linear equivalence
+/-- The forward morphism of {name}`isoOfLinearEquiv` has the original linear equivalence
 underneath. -/
 @[simp]
 theorem isoOfLinearEquiv_hom_toLinearMap {M N : ComoduleCat.{u, v, w} R C} (e : M ≃ₗ[R] N) (h) :
     ((isoOfLinearEquiv (R := R) (C := C) e h).hom).toLinearMap = e.toLinearMap :=
   rfl
 
-/-- The inverse morphism of `isoOfLinearEquiv` has the inverse linear equivalence
+/-- The inverse morphism of {name}`isoOfLinearEquiv` has the inverse linear equivalence
 underneath. -/
 @[simp]
 theorem isoOfLinearEquiv_inv_toLinearMap {M N : ComoduleCat.{u, v, w} R C} (e : M ≃ₗ[R] N) (h) :
@@ -411,17 +416,17 @@ theorem isoOfLinearEquiv_inv_toLinearMap {M N : ComoduleCat.{u, v, w} R C} (e : 
       e.symm.toLinearMap :=
   rfl
 
-/-- The forward morphism of `isoOfLinearEquiv` applies as the original linear equivalence. -/
+/-- The forward morphism of {name}`isoOfLinearEquiv` applies as the original linear equivalence. -/
 theorem isoOfLinearEquiv_hom_apply {M N : ComoduleCat.{u, v, w} R C} (e : M ≃ₗ[R] N) (h) (m : M) :
     (isoOfLinearEquiv (R := R) (C := C) e h).hom m = e m :=
   rfl
 
-/-- The inverse morphism of `isoOfLinearEquiv` applies as the inverse linear equivalence. -/
+/-- The inverse morphism of {name}`isoOfLinearEquiv` applies as the inverse linear equivalence. -/
 theorem isoOfLinearEquiv_inv_apply {M N : ComoduleCat.{u, v, w} R C} (e : M ≃ₗ[R] N) (h) (n : N) :
     (isoOfLinearEquiv (R := R) (C := C) e h).inv n = e.symm n :=
   rfl
 
-/-- Converting `isoOfLinearEquiv` back to a linear equivalence recovers the original linear
+/-- Converting {name}`isoOfLinearEquiv` back to a linear equivalence recovers the original linear
 equivalence. -/
 @[simp]
 theorem isoToLinearEquiv_isoOfLinearEquiv {M N : ComoduleCat.{u, v, w} R C} (e : M ≃ₗ[R] N) (h) :

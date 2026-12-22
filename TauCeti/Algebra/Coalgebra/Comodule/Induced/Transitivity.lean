@@ -7,22 +7,24 @@ module
 
 public import TauCeti.Algebra.Coalgebra.Comodule.Induced.Basic
 
+set_option doc.verso true
+
 /-!
 # Transitivity of cotensor induction
 
-For coalgebra maps `f : C →ₗc[R] D` and `g : D →ₗc[R] E`, induction first along `g`
-and then along `f` agrees with induction along `g.comp f`. The comparison is an
-isomorphism of `C`-comodules, natural in the coefficient comodule, and carries successive
-counit evaluations to the evaluation for the composite map.
+For coalgebra maps $`f` from $`C` to $`D` over $`R` and $`g` from $`D` to $`E` over $`R`, induction
+first along $`g` and then along $`f` agrees with induction along {name}`CoalgHom.comp` of $`g` and
+$`f`. The comparison is an isomorphism of $`C`-comodules, natural in the coefficient comodule, and
+carries successive counit evaluations to the evaluation for the composite map.
 
-Only `C` and `D` need be flat. No flatness or finiteness condition is imposed on the
-coefficient comodule or on `E`.
+Only $`C` and $`D` need be flat. No flatness or finiteness condition is imposed on the
+coefficient comodule or on $`E`.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., I.3.3–I.3.7
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., I.3.3–I.3.7
   (transitivity of induction).
-* M. Takeuchi, *Morita theorems for categories of comodules*, J. Fac. Sci. Univ. Tokyo 24
+* M. Takeuchi, _Morita theorems for categories of comodules_, J. Fac. Sci. Univ. Tokyo 24
   (1977), for cotensor induction and its reciprocity.
 -/
 
@@ -160,8 +162,8 @@ theorem inducedTransHom_inducedTransInv (t : induced (g.comp f) M) :
   simpa only [Hom.comp_apply, Hom.id_apply] using
     DFunLike.congr_fun (inducedTransHom_comp_inducedTransInv f g) t
 
-/-- On the ambient tensor products, transitivity applies the counit of `D` to the
-intermediate induction and leaves the `C` factor unchanged. -/
+/-- On the ambient tensor products, transitivity applies the counit of {lean}`D` to the
+intermediate induction and leaves the {lean}`C` factor unchanged. -/
 @[simp]
 theorem coe_inducedTransHom_apply (t : induced f (induced g M)) :
     letI := Corestrict (M := induced g M) g
@@ -180,8 +182,8 @@ theorem coe_inducedTransHom_apply (t : induced f (induced g M)) :
     inducedEquiv_symm_apply, coe_inducedLift_apply, he, LinearMap.rTensor_comp_apply,
     rTensor_inducedEval_coact]
 
-/-- On ambient tensors, the inverse comparison comultiplies the `C` factor and applies
-`f` to its first component. -/
+/-- On ambient tensors, the inverse comparison comultiplies the {lean}`C` factor and applies
+{lean}`f` to its first component. -/
 @[simp]
 theorem subtype_rTensor_coe_inducedTransInv_apply (t : induced (g.comp f) M) :
     (SMulMemClass.subtype (induced g M)).rTensor C
@@ -261,7 +263,7 @@ variable {M' : Type (max w y)} [AddCommMonoid M'] [Module R M'] [Comodule R E M'
 
 variable (M) in
 /-- Transitivity of cotensor induction as an isomorphism of comodules. Successive evaluation
-along `f` and `g` is evaluation along `g.comp f`. -/
+along {lean}`f` and {lean}`g` is evaluation along {lean}`g.comp f`. -/
 noncomputable def inducedTransIso :
     ComoduleCat.of R C (induced f (induced g M)) ≅
       ComoduleCat.of R C (induced (g.comp f) M) where

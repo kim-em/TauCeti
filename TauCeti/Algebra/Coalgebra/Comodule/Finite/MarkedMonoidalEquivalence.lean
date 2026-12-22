@@ -9,39 +9,52 @@ public import TauCeti.Algebra.Category.SemimoduleCat.Iso
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Symmetric
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Tensor.Intertwiner
 public import TauCeti.CategoryTheory.Monoidal.Braided.Adjunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Marked monoidal equivalences with finite comodules
 
 A comparison with a strong monoidal fibre functor specifies the underlying tensor and unit
-comparisons of a functor into finite comodules. Tensor colinearity is the substantive
-hypothesis. Essential surjectivity then forces the marked unit comparison to be colinear.
-This permits lifting the monoidal structure while retaining the given fibre comparison.
-The construction works over a commutative semiring. The comparison of underlying spaces,
-`CategoryTheory.Functor.fiberTensorEquiv`, needs only a coalgebra, with no multiplication; it
-carries the associator, left unitor and (for a braided fibre functor) braiding of `C` to the
-ordinary ones, with the unit identified with the base by `CategoryTheory.Functor.fiberUnitEquiv`.
-For a commutative bialgebra the construction also preserves a braided fibre marking. Scalar
-markings of the identity compute the effect of rescaling the chosen fibre comparison.
+comparisons of a functor into finite comodules. Tensor colinearity is the substantive hypothesis.
+Essential surjectivity then forces the marked unit comparison to be colinear. This permits lifting
+the monoidal structure while retaining the given fibre comparison. The construction works over a
+commutative semiring. The comparison of underlying spaces,
+{forward}`CategoryTheory.Functor.fiberTensorEquiv`, needs only a coalgebra, with no multiplication;
+it carries the associator, left unitor and (for a braided fibre functor) braiding of $`C` to the
+ordinary ones, with the unit identified with the base by
+{forward}`CategoryTheory.Functor.fiberUnitEquiv`. For a commutative bialgebra the construction also
+preserves a braided fibre marking. Scalar markings of the identity compute the effect of rescaling
+the chosen fibre comparison.
 
-The tensor lift uses `TauCeti.FGComoduleCat.isoOfLinearEquiv`; the coherence proofs use
-Mathlib's `Functor.Monoidal.transport` through the faithful forgetful functor. Applied to an
-equivalence, `markedMonoidal` combines with `Equivalence.inverseMonoidal` to make both
-functors monoidal. The argument follows Deligne–Milne, *Tannakian categories*, Proposition 2.16.
+The tensor lift uses {name}`TauCeti.FGComoduleCat.isoOfLinearEquiv`; the coherence proofs use
+Mathlib's {name (full := CategoryTheory.Functor.Monoidal.transport)}`Functor.Monoidal.transport`
+through the faithful forgetful functor. Applied to an equivalence,
+{forward (full := CategoryTheory.Functor.markedMonoidal)}`markedMonoidal` combines with
+{name (full := CategoryTheory.Equivalence.inverseMonoidal)}`Equivalence.inverseMonoidal` to make
+both functors monoidal. The argument follows Deligne–Milne, _Tannakian categories_, Proposition
+2.16.
 
-Tensor colinearity is detected by matrix coefficients: when the fibres are projective, for
-instance over a field, `CategoryTheory.Functor.markedTensorColinear_iff_markedTensorCoefficientMul`
-identifies it with the multiplication identity `Functor.MarkedTensorCoefficientMul` on the pure
-matrix coefficients of the fibre tensor; this specializes
-`LinearEquiv.map_coact_tensor_iff_matrixCoefficient` to `Functor.fiberTensorEquiv`. Given
+Tensor colinearity is detected by matrix coefficients: when the fibres are projective, for instance
+over a field, {forward}`CategoryTheory.Functor.markedTensorColinear_iff_markedTensorCoefficientMul`
+identifies it with the multiplication identity
+{forward (full := CategoryTheory.Functor.MarkedTensorCoefficientMul)}`Functor.MarkedTensorCoefficientMul`
+on the pure matrix coefficients of the fibre tensor; this specializes
+{name}`LinearEquiv.map_coact_tensor_iff_matrixCoefficient` to
+{forward (full := CategoryTheory.Functor.fiberTensorEquiv)}`Functor.fiberTensorEquiv`. Given
 projective fibres and this identity, the reverse implication supplies tensor colinearity to
-`Functor.markedMonoidal` for an essentially surjective marked functor, and to
-`Functor.markedBraided` for a commutative bialgebra and a braided fibre functor. For an equivalence
-`E : C ≌ FGComoduleCat k B`, tensor colinearity gives `Equivalence.markedInverseMonoidal`, and for
-a commutative bialgebra and a braided fibre functor it gives `Equivalence.markedInverseBraided`.
+{forward (full := CategoryTheory.Functor.markedMonoidal)}`Functor.markedMonoidal` for an essentially
+surjective marked functor, and to
+{forward (full := CategoryTheory.Functor.markedBraided)}`Functor.markedBraided` for a commutative
+bialgebra and a braided fibre functor. For an equivalence of categories $`E` from $`C` to
+{name (full := TauCeti.FGComoduleCat)}`FGComoduleCat`$`(k, B)`, tensor colinearity gives
+{forward (full := CategoryTheory.Equivalence.markedInverseMonoidal)}`Equivalence.markedInverseMonoidal`,
+and for a commutative bialgebra and a braided fibre functor it gives
+{forward (full := CategoryTheory.Equivalence.markedInverseBraided)}`Equivalence.markedInverseBraided`.
 The tensor and unit maps keep the formulas prescribed by the marking. The theorem
-`Functor.markedMonoidal_ext` shows that any two monoidal structures on a marked functor `E`
-making the marking monoidal coincide.
+{forward (full := CategoryTheory.Functor.markedMonoidal_ext)}`Functor.markedMonoidal_ext` shows that
+any two monoidal structures on a marked functor $`E` making the marking monoidal coincide.
 -/
 
 public section
@@ -64,9 +77,9 @@ variable (E : C ⥤ FGComoduleCat.{u, v, u} k B)
 variable (ω : C ⥤ SemimoduleCat.{u} k) [ω.Monoidal]
 variable (θ : E ⋙ forget₂ (FGComoduleCat.{u, v, u} k B) (SemimoduleCat.{u} k) ≅ ω)
 
-/-- The identification of the ordinary tensor product of the spaces underlying `E X` and `E Y`
-with the space underlying `E (X ⊗ Y)`, prescribed by a marking `θ` of a monoidal fibre
-functor `ω`. -/
+/-- The identification of the ordinary tensor product of the spaces underlying {lean}`E.obj X` and
+{lean}`E.obj Y` with the space underlying $`E (X \otimes Y)`, prescribed by a marking {lean}`θ` of a
+monoidal fibre functor {lean}`ω`. -/
 noncomputable def fiberTensorEquiv (X Y : C) : E.obj X ⊗[k] E.obj Y ≃ₗ[k] E.obj (X ⊗ Y) :=
   (tensorIso (θ.app X) (θ.app Y) ≪≫ Functor.Monoidal.μIso ω X Y ≪≫
     (θ.app (X ⊗ Y)).symm).toLinearEquivₛ
@@ -123,13 +136,13 @@ private theorem marking_hom_inv_app_apply (X : C) (v : ω.obj X) :
     (θ.hom.app X).hom ((θ.inv.app X).hom v) = v :=
   SemimoduleCat.hom_inv_apply (θ.app X) v
 
-/-- Under the marking, the prescribed identification is the tensorator of `ω`. -/
+/-- Under the marking, the prescribed identification is the tensorator of {lean}`ω`. -/
 theorem marking_hom_fiberTensorEquiv_tmul (X Y : C) (x : E.obj X) (y : E.obj Y) :
     (θ.hom.app (X ⊗ Y)).hom (E.fiberTensorEquiv ω θ X Y (x ⊗ₜ[k] y)) =
       (Functor.LaxMonoidal.μ ω X Y).hom ((θ.hom.app X).hom x ⊗ₜ[k] (θ.hom.app Y).hom y) := by
   rw [fiberTensorEquiv_tmul, marking_hom_inv_app_apply]
 
-/-- The prescribed identifications carry the associator of `C` to the ordinary associator. -/
+/-- The prescribed identifications carry the associator of {lean}`C` to the ordinary associator. -/
 theorem map_associator_fiberTensorEquiv (X Y Z : C) (x : E.obj X) (y : E.obj Y)
     (z : E.obj Z) :
     (E.map (α_ X Y Z).hom).hom.toLinearMap (E.fiberTensorEquiv ω θ (X ⊗ Y) Z
@@ -144,22 +157,22 @@ theorem map_associator_fiberTensorEquiv (X Y Z : C) (x : E.obj X) (y : E.obj Y)
   exact congrArg (fun g => g.hom (((θ.hom.app X).hom x ⊗ₜ[k] (θ.hom.app Y).hom y) ⊗ₜ[k]
     (θ.hom.app Z).hom z)) (Functor.LaxMonoidal.associativity ω X Y Z)
 
-/-- The identification of the space underlying `E (𝟙_ C)` with the base semiring, prescribed
-by a marking `θ` of a monoidal fibre functor `ω`. -/
+/-- The identification of the space underlying $`E (𝟙_C)` with the base semiring, prescribed
+by a marking {lean}`θ` of a monoidal fibre functor {lean}`ω`. -/
 noncomputable def fiberUnitEquiv : E.obj (𝟙_ C) ≃ₗ[k] k :=
   (θ.app (𝟙_ C) ≪≫ (Functor.Monoidal.εIso ω).symm).toLinearEquivₛ
 
-/-- The unit identification is the marking followed by the inverse unit map of `ω`. -/
+/-- The unit identification is the marking followed by the inverse unit map of {lean}`ω`. -/
 theorem fiberUnitEquiv_apply (u : E.obj (𝟙_ C)) :
     E.fiberUnitEquiv ω θ u = (Functor.OplaxMonoidal.η ω).hom ((θ.hom.app (𝟙_ C)).hom u) :=
   (rfl)
 
-/-- The inverse unit identification is the unit map of `ω` followed by the inverse marking. -/
+/-- The inverse unit identification is the unit map of {lean}`ω` followed by the inverse marking. -/
 theorem fiberUnitEquiv_symm_apply (r : k) :
     (E.fiberUnitEquiv ω θ).symm r = (θ.inv.app (𝟙_ C)).hom ((Functor.LaxMonoidal.ε ω).hom r) :=
   (rfl)
 
-/-- The prescribed identifications carry the left unitor of `C` to scalar multiplication. -/
+/-- The prescribed identifications carry the left unitor of {lean}`C` to scalar multiplication. -/
 theorem map_leftUnitor_fiberTensorEquiv (X : C) (u : E.obj (𝟙_ C)) (x : E.obj X) :
     (E.map (λ_ X).hom).hom.toLinearMap (E.fiberTensorEquiv ω θ (𝟙_ C) X (u ⊗ₜ[k] x)) =
       E.fiberUnitEquiv ω θ u • x := by
@@ -182,8 +195,8 @@ variable (E : C ⥤ FGComoduleCat.{u, v, u} k B)
 variable (ω : C ⥤ SemimoduleCat.{u} k) [ω.Braided]
 variable (θ : E ⋙ forget₂ (FGComoduleCat.{u, v, u} k B) (SemimoduleCat.{u} k) ≅ ω)
 
-/-- For a braided fibre functor, the prescribed identifications carry the braiding of `C` to the
-ordinary flip. -/
+/-- For a braided fibre functor, the prescribed identifications carry the braiding of {lean}`C` to
+the ordinary flip. -/
 theorem map_braiding_fiberTensorEquiv (X Y : C) (x : E.obj X) (y : E.obj Y) :
     (E.map (β_ X Y).hom).hom.toLinearMap (E.fiberTensorEquiv ω θ X Y (x ⊗ₜ[k] y)) =
       E.fiberTensorEquiv ω θ Y X (y ⊗ₜ[k] x) := by
@@ -280,9 +293,10 @@ theorem markedTensorColinear_iff : MarkedTensorColinear E ω θ ↔
           (markedTensorIso E ω θ X Y).hom.hom :=
   Iff.rfl
 
-/-- The multiplication identity on the pure matrix coefficients of the marked fibre tensor: at
-the image of `m ⊗ₜ n` in `E (X ⊗ Y)`, the coefficient of the pure dual `α ⊗ β`, transported by
-the marking, is the product of the coefficients of `α` at `m` and of `β` at `n`. -/
+/-- The multiplication identity on the pure matrix coefficients of the marked fibre tensor: at the
+image of $`m \otimes n` in $`E (X \otimes Y)`, the coefficient of the pure dual
+$`\alpha \otimes \beta`, transported by the marking, is the product of the coefficients of $`\alpha`
+at $`m` and of $`\beta` at $`n`. -/
 def MarkedTensorCoefficientMul : Prop :=
   ∀ (X Y : C) (m : E.obj X) (n : E.obj Y) (α : Module.Dual k (E.obj X))
     (β : Module.Dual k (E.obj Y)),
@@ -313,10 +327,10 @@ theorem MarkedTensorColinear.markedTensorCoefficientMul (h : MarkedTensorColinea
   rw [markedTensorIso_hom_hom] at hc
   exact (E.fiberTensorEquiv ω θ X Y).matrixCoefficient_of_map_coact_tensor hc m n α β
 
-/-- **Tensor colinearity by matrix coefficients.** When the fibres are projective, for instance
+/-- *Tensor colinearity by matrix coefficients.* When the fibres are projective, for instance
 over a field, the marked tensor comparisons are colinear exactly when they multiply pure matrix
-coefficients. This is `LinearEquiv.map_coact_tensor_iff_matrixCoefficient` applied to each
-fibre identification `fiberTensorEquiv`. -/
+coefficients. This is {name}`LinearEquiv.map_coact_tensor_iff_matrixCoefficient` applied to each
+fibre identification {name}`fiberTensorEquiv`. -/
 theorem markedTensorColinear_iff_markedTensorCoefficientMul
     [∀ X : C, Module.Projective k (E.obj X)] :
     MarkedTensorColinear E ω θ ↔ MarkedTensorCoefficientMul E ω θ := by
@@ -649,7 +663,7 @@ theorem markedTensorColinear_of_isMonoidal [E.Monoidal] [θ.hom.IsMonoidal] :
   exact (Functor.LaxMonoidal.μ E X Y).hom.map_coact
 
 omit [E.EssSurj] in
-/-- Two monoidal structures on `E` for which the marking `θ` is a monoidal natural
+/-- Two monoidal structures on {lean}`E` for which the marking {lean}`θ` is a monoidal natural
 transformation coincide. No essential surjectivity or colinearity hypothesis is needed. -/
 theorem markedMonoidal_ext (inst₁ inst₂ : E.Monoidal)
     (h₁ : letI := inst₁; θ.hom.IsMonoidal) (h₂ : letI := inst₂; θ.hom.IsMonoidal) :
@@ -664,8 +678,8 @@ theorem markedMonoidal_ext (inst₁ inst₂ : E.Monoidal)
     exact (letI := inst₁; letI := h₁; map_μ_eq_markedTensorIso_hom E ω θ X Y).trans
       (letI := inst₂; letI := h₂; map_μ_eq_markedTensorIso_hom E ω θ X Y).symm
 
-/-- The marked monoidal structure is the only monoidal structure on `E` for which the marking
-`θ` is a monoidal natural transformation. -/
+/-- The marked monoidal structure is the only monoidal structure on {lean}`E` for which the marking
+{lean}`θ` is a monoidal natural transformation. -/
 theorem markedMonoidal_unique [inst : E.Monoidal] [θ.hom.IsMonoidal] :
     inst = markedMonoidal E ω θ (markedTensorColinear_of_isMonoidal E ω θ) :=
   markedMonoidal_ext E ω θ _ _ inferInstance (markedMonoidal_isMonoidal E ω θ _)
@@ -764,7 +778,7 @@ variable (θ : E ⋙ forget₂ (FGComoduleCat.{u, v, u} k B) (SemimoduleCat.{u} 
 variable (h : MarkedTensorColinear E ω θ)
 
 /-- A braided fibre marking lifts to a braided functor when the bialgebra is commutative. The
-body is exposed so that its monoidal structure is definitionally `markedMonoidal`. -/
+body is exposed so that its monoidal structure is definitionally {name}`markedMonoidal`. -/
 @[instance_reducible, expose]
 noncomputable def markedBraided : letI := markedMonoidal E ω θ h
     E.Braided := by
@@ -804,17 +818,18 @@ variable (ω : C ⥤ SemimoduleCat.{u} k) [ω.Monoidal]
 variable (θ : E.functor ⋙ forget₂ (FGComoduleCat.{u, v, u} k B) (SemimoduleCat.{u} k) ≅ ω)
 variable (h : E.functor.MarkedTensorColinear ω θ)
 
-/-- The strong monoidal structure on the inverse of `E` corresponding to
-`Functor.markedMonoidal` on `E.functor` for the colinear marking. The body is exposed so that it
-is definitionally `Equivalence.inverseMonoidal`, as instance search for `E.IsMonoidal` requires. -/
+/-- The strong monoidal structure on the inverse of {lean}`E` corresponding to
+{name}`Functor.markedMonoidal` on {lean}`E.functor` for the colinear marking. The body is exposed so
+that it is definitionally {name}`Equivalence.inverseMonoidal`, as instance search for
+{name}`CategoryTheory.Equivalence.IsMonoidal` of $`E` requires. -/
 @[instance_reducible, expose]
 noncomputable def markedInverseMonoidal : E.inverse.Monoidal :=
   letI := E.functor.markedMonoidal ω θ h
   E.inverseMonoidal
 
-/-- The tensorator of the inverse of `E`, followed by `E`, sends the transported identification
-of `M ⊗ N` (the inverse counits followed by the fibre identification) to the inverse counit
-of `M ⊗ N`. -/
+/-- The tensorator of the inverse of {lean}`E`, followed by {lean}`E`, sends the transported
+identification of $`M \otimes N` (the inverse counits followed by the fibre identification) to the
+inverse counit of $`M \otimes N`. -/
 @[simp]
 theorem markedInverseMonoidal_map_μ_comp (M N : FGComoduleCat.{u, v, u} k B) :
     letI := E.functor.markedMonoidal ω θ h
@@ -833,8 +848,8 @@ theorem markedInverseMonoidal_map_μ_comp (M N : FGComoduleCat.{u, v, u} k B) :
     Functor.markedMonoidal_μ, Functor.markedTensorIso_hom_hom] at key
   rw [← key, LinearMap.comp_assoc]
 
-/-- The unit of the inverse of `E`, followed by `E`, sends the prescribed unit comparison to the
-inverse counit of the unit. -/
+/-- The unit of the inverse of {lean}`E`, followed by {lean}`E`, sends the prescribed unit
+comparison to the inverse counit of the unit. -/
 @[simp]
 theorem markedInverseMonoidal_map_ε_comp :
     letI := E.functor.markedMonoidal ω θ h
@@ -860,10 +875,11 @@ variable (ω : C ⥤ SemimoduleCat.{u} k) [ω.Braided]
 variable (θ : E.functor ⋙ forget₂ (FGComoduleCat.{u, v, u} k B) (SemimoduleCat.{u} k) ≅ ω)
 variable (h : E.functor.MarkedTensorColinear ω θ)
 
-/-- For a commutative bialgebra, a braided fibre functor and a colinear marking, the inverse
-of `E` is braided for `markedInverseMonoidal`. The braiding is the one that
-`Adjunction.rightAdjointLaxBraided` gives the right adjoint in the adjunction of `E`. The body is
-exposed so that its monoidal structure is definitionally `markedInverseMonoidal`. -/
+/-- For a commutative bialgebra, a braided fibre functor and a colinear marking, the inverse of
+{lean}`E` is braided for {name}`markedInverseMonoidal`. The braiding is the one that
+{name}`Adjunction.rightAdjointLaxBraided` gives the right adjoint in the adjunction of {lean}`E`.
+The body is exposed so that its monoidal structure is definitionally {name}`markedInverseMonoidal`.
+-/
 @[instance_reducible, expose]
 noncomputable def markedInverseBraided : E.inverse.Braided :=
   letI := E.functor.markedBraided ω θ h
@@ -871,8 +887,8 @@ noncomputable def markedInverseBraided : E.inverse.Braided :=
   { E.markedInverseMonoidal ω θ h with
     braided := E.toAdjunction.rightAdjointLaxBraided.braided }
 
-/-- The braided structure `markedInverseBraided` has the monoidal structure
-`markedInverseMonoidal`. -/
+/-- The braided structure {name}`markedInverseBraided` has the monoidal structure
+{name}`markedInverseMonoidal`. -/
 @[simp]
 theorem markedInverseBraided_toMonoidal :
     (E.markedInverseBraided ω θ h).toMonoidal = E.markedInverseMonoidal ω θ h :=

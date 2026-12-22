@@ -9,48 +9,54 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Finite.BialgebraCoherence
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Transported.Tensor
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Trivial
 public import TauCeti.Algebra.Coalgebra.GroupLike.CoalgHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bialgebra transported from a braided monoidal category
 
-Let `B` be a coalgebra over a field `k`, and let `C` be a braided monoidal category with an
-equivalence `E : C ≌ FGComoduleCat k B` and a marking `θ` of the underlying space functor
-`E.functor ⋙ forget₂` by a braided strong monoidal functor `ω`. No multiplication on `B` is
-assumed. This file makes `B` a commutative bialgebra, keeping its coalgebra structure: the
-multiplication is the coalgebra map recovered from the tensor product of `C`
-(`CategoryTheory.Equivalence.transportedTensorCoaction`), and the unit is the matrix coefficient
-of `E (𝟙_ C)` at its unit vector, which is group-like.
+Let $`B` be a coalgebra over a field $`k`, and let $`C` be a braided monoidal category with an
+equivalence $`E` from $`C` to {name}`TauCeti.FGComoduleCat` $`k` $`B` and a marking $`\theta` of the
+underlying space functor the composite of {name}`CategoryTheory.Equivalence.functor` of $`E` with
+{name}`CategoryTheory.forget₂` by a braided strong monoidal functor $`\omega`. No multiplication on
+$`B` is assumed. This file makes $`B` a commutative bialgebra, keeping its coalgebra structure: the
+multiplication is the coalgebra map recovered from the tensor product of $`C`
+({name}`CategoryTheory.Equivalence.transportedTensorCoaction`), and the unit is the matrix
+coefficient of $`E (𝟙_C)` at its unit vector, which is group-like.
 
-The associator, left unitor and braiding of `C`, carried across `E`, are comodule isomorphisms
-whose underlying linear maps are the ordinary associator, left unitor and flip, because `ω` is
+The associator, left unitor and braiding of $`C`, carried across $`E`, are comodule isomorphisms
+whose underlying linear maps are the ordinary associator, left unitor and flip, because $`\omega` is
 braided monoidal. This is the coherence asked for by
-`TauCeti.FGComoduleCat.TensorPresentation.CoefficientCompatibility`, which then gives the algebra
-and bialgebra laws. On coefficients, the product of a coefficient of `E X` and a coefficient of
-`E Y` is the corresponding coefficient of `E (X ⊗ Y)`.
+{name}`TauCeti.FGComoduleCat.TensorPresentation.CoefficientCompatibility`, which then gives the
+algebra and bialgebra laws. On coefficients, the product of a coefficient of $`E(X)` and a
+coefficient of $`E(Y)` is the corresponding coefficient of $`E (X \otimes Y)`.
 
 ## Main definitions
 
-* `CategoryTheory.Equivalence.transportedTensorPresentation`: the tensor objects and unit of
-  finite `B`-comodules transported from `C`.
-* `CategoryTheory.Equivalence.transportedUnit`: the coalgebra map `k → B` given by the unit
-  coefficient.
-* `CategoryTheory.Equivalence.transportedCommRing` and
-  `CategoryTheory.Equivalence.transportedBialgebra`: the commutative bialgebra structure on `B`.
+* {forward}`CategoryTheory.Equivalence.transportedTensorPresentation`: the tensor objects and unit
+  of finite $`B`-comodules transported from $`C`.
+* {forward}`CategoryTheory.Equivalence.transportedUnit`: the coalgebra map $`k \to B` given by the
+  unit coefficient.
+* {forward}`CategoryTheory.Equivalence.transportedCommRing` and
+  {forward}`CategoryTheory.Equivalence.transportedBialgebra`: the commutative bialgebra structure on
+  $`B`.
 
 ## Main results
 
-* `CategoryTheory.Equivalence.coefficientCompatibility_transportedTensorPresentation`: the
+* {forward}`CategoryTheory.Equivalence.coefficientCompatibility_transportedTensorPresentation`: the
   transported tensor objects are compatible with the recovered multiplication and unit.
-* `CategoryTheory.Equivalence.matrixCoefficient_mul_matrixCoefficient`: the product of
-  coefficients of `E X` and `E Y` is a coefficient of `E (X ⊗ Y)`.
-* `CategoryTheory.Equivalence.transportedBialgebra_toCoalgebra`: the bialgebra retains the
+* {forward}`CategoryTheory.Equivalence.matrixCoefficient_mul_matrixCoefficient`: the product of
+  coefficients of $`E(X)` and $`E(Y)` is a coefficient of $`E (X \otimes Y)`.
+* {forward}`CategoryTheory.Equivalence.transportedBialgebra_toCoalgebra`: the bialgebra retains the
   original coalgebra structure.
-* `CategoryTheory.Equivalence.markedTensorColinear_transportedBialgebra`: for this bialgebra the
-  marked tensor identifications are colinear, so `E.functor` lifts to a monoidal functor.
+* {forward}`CategoryTheory.Equivalence.markedTensorColinear_transportedBialgebra`: for this
+  bialgebra the marked tensor identifications are colinear, so
+  {name}`CategoryTheory.Equivalence.functor` of $`E` lifts to a monoidal functor.
 
 ## References
 
-* P. Deligne and J. S. Milne, *Tannakian Categories*, Proposition 2.16 and the proof of
+* P. Deligne and J. S. Milne, _Tannakian Categories_, Proposition 2.16 and the proof of
   Theorem 2.11.
 -/
 
@@ -73,10 +79,10 @@ section Monoidal
 variable (ω : C ⥤ SemimoduleCat.{u} k) [ω.Monoidal]
 variable (θ : E.functor ⋙ forget₂ (FGComoduleCat.{u, u, u} k B) (SemimoduleCat.{u} k) ≅ ω)
 
-/-- The tensor objects and unit of finite `B`-comodules transported from `C` across `E`: the
-tensor object of `M` and `N` is `E (E⁻¹ M ⊗ E⁻¹ N)` and the unit is `E (𝟙_ C)`, identified with
-`M ⊗[k] N` and with `k` through the marking `θ`. The body is exposed so that these objects are
-definitionally the transported ones. -/
+/-- The tensor objects and unit of finite {lean}`B`-comodules transported from {lean}`C` across
+{lean}`E`: the tensor object of $`M` and $`N` is $`E(E^{-1}(M) \otimes E^{-1}(N))` and the unit is
+$`E (𝟙_C)`, identified with $`M \otimes_{k} N` and with {lean}`k` through the marking {lean}`θ`. The
+body is exposed so that these objects are definitionally the transported ones. -/
 @[expose]
 noncomputable def transportedTensorPresentation :
     FGComoduleCat.TensorPresentation (K := k) (B := B) where
@@ -85,27 +91,29 @@ noncomputable def transportedTensorPresentation :
   unit := E.functor.obj (𝟙_ C)
   unitEquiv := E.functor.fiberUnitEquiv ω θ
 
-/-- The transported tensor object of `M` and `N` is `E (E⁻¹ M ⊗ E⁻¹ N)`. -/
+/-- The transported tensor object of {lean}`M` and {lean}`N` is $`E(E^{-1}(M) \otimes E^{-1}(N))`.
+-/
 @[simp]
 theorem transportedTensorPresentation_tensor (M N : FGComoduleCat.{u, u, u} k B) :
     (E.transportedTensorPresentation ω θ).tensor M N =
       E.functor.obj (E.inverse.obj M ⊗ E.inverse.obj N) :=
   (rfl)
 
-/-- The transported tensor identification is the inverse of `transportedTensorEquiv`. -/
+/-- The transported tensor identification is the inverse of {name}`transportedTensorEquiv`. -/
 @[simp]
 theorem transportedTensorPresentation_tensorEquiv (M N : FGComoduleCat.{u, u, u} k B) :
     (E.transportedTensorPresentation ω θ).tensorEquiv M N =
       (E.transportedTensorEquiv ω θ M N).symm :=
   (rfl)
 
-/-- The transported unit object is `E (𝟙_ C)`. -/
+/-- The transported unit object is $`E (𝟙_C)`. -/
 @[simp]
 theorem transportedTensorPresentation_unit :
     (E.transportedTensorPresentation ω θ).unit = E.functor.obj (𝟙_ C) :=
   (rfl)
 
-/-- The transported unit identification is `fiberUnitEquiv`. -/
+/-- The transported unit identification is
+{name (full := CategoryTheory.Functor.fiberUnitEquiv)}`fiberUnitEquiv`. -/
 @[simp]
 theorem transportedTensorPresentation_unitEquiv :
     (E.transportedTensorPresentation ω θ).unitEquiv = E.functor.fiberUnitEquiv ω θ :=
@@ -153,8 +161,8 @@ private theorem map_unitIso_hom_apply (X : C) (x : E.functor.obj X) :
       (E.counitInv.app (E.functor.obj X)).hom.toLinearMap x := by
   rw [counitInv_app_functor, Iso.app_hom]
 
-/-- The first step of the transported associator and left unitor: undoing the unit of `E` on the
-left factor. -/
+/-- The first step of the transported associator and left unitor: undoing the unit of {lean}`E` on
+the left factor. -/
 private theorem map_unitIso_inv_tensorHom_id_apply (X Y : C) (x : E.functor.obj X)
     (y : E.functor.obj Y) :
     (E.functor.map
@@ -196,13 +204,13 @@ private theorem exists_leftUnitor (M : FGComoduleCat.{u, u, u} k B) :
     LinearEquiv.apply_symm_apply, LinearMap.map_smul, FGComoduleCat.hom_toLinearMap_apply,
     FGComoduleCat.hom_toLinearMap_apply, ← Iso.app_inv, Iso.inv_hom_id_apply]
 
-/-- The coalgebra map `k → B` sending `1` to the matrix coefficient of the transported unit
-`E (𝟙_ C)` at its unit vector, which is group-like. -/
+/-- The coalgebra map $`k \to B` sending $`1` to the matrix coefficient of the transported unit
+$`E (𝟙_C)` at its unit vector, which is group-like. -/
 noncomputable def transportedUnit : k →ₗc[k] B :=
   (Comodule.isGroupLikeElem_matrixCoefficient_symm_one (C := B)
     (E.functor.fiberUnitEquiv ω θ)).toCoalgHom
 
-/-- The transported unit sends `1` to the coefficient of `E (𝟙_ C)` at its unit vector. -/
+/-- The transported unit sends $`1` to the coefficient of $`E (𝟙_C)` at its unit vector. -/
 @[simp]
 theorem transportedUnit_one : E.transportedUnit ω θ 1 =
     Comodule.matrixCoefficient (C := B) (E.functor.fiberUnitEquiv ω θ).toLinearMap
@@ -217,7 +225,7 @@ variable [BraidedCategory C]
 variable (ω : C ⥤ SemimoduleCat.{u} k) [ω.Braided]
 variable (θ : E.functor ⋙ forget₂ (FGComoduleCat.{u, u, u} k B) (SemimoduleCat.{u} k) ≅ ω)
 
-/-- The tensor objects and unit transported from `C` are compatible with the multiplication
+/-- The tensor objects and unit transported from {lean}`C` are compatible with the multiplication
 recovered from the transported tensor coaction and with the unit coefficient. -/
 theorem coefficientCompatibility_transportedTensorPresentation :
     (E.transportedTensorPresentation ω θ).CoefficientCompatibility
@@ -248,31 +256,31 @@ theorem coefficientCompatibility_transportedTensorPresentation :
     rw [tensorVector_eq_fiberTensorEquiv, tensorVector_eq_fiberTensorEquiv, Functor.mapIso_hom]
     exact E.functor.map_braiding_fiberTensorEquiv ω θ _ _ _ _
 
-/-- The commutative ring structure on `B` whose multiplication is recovered from the tensor
-product of `C` (`transportedTensorCoaction`) and whose unit is the coefficient of `E (𝟙_ C)`.
-Its additive group is the original one. The body is exposed so that the additive group and the
-scalar action of `B` remain the original ones. -/
+/-- The commutative ring structure on {lean}`B` whose multiplication is recovered from the tensor
+product of {lean}`C` ({name}`transportedTensorCoaction`) and whose unit is the coefficient of
+$`E (𝟙_C)`. Its additive group is the original one. The body is exposed so that the additive group
+and the scalar action of {lean}`B` remain the original ones. -/
 @[instance_reducible, expose]
 noncomputable def transportedCommRing : CommRing B :=
   (E.coefficientCompatibility_transportedTensorPresentation ω θ).commRing
 
-/-- The commutative bialgebra structure on `B` transported from the braided monoidal structure of
-`C`, with the original coalgebra structure and scalar action. The body is exposed so that its
-coalgebra and module structures remain the original ones. -/
+/-- The commutative bialgebra structure on {lean}`B` transported from the braided monoidal structure
+of {lean}`C`, with the original coalgebra structure and scalar action. The body is exposed so that
+its coalgebra and module structures remain the original ones. -/
 @[instance_reducible, expose]
 noncomputable def transportedBialgebra :
     letI := E.transportedCommRing ω θ
     Bialgebra k B :=
   (E.coefficientCompatibility_transportedTensorPresentation ω θ).bialgebra
 
-/-- Multiplication in `transportedCommRing` is the coalgebra map recovered from the transported
-tensor product. -/
+/-- Multiplication in {name}`transportedCommRing` is the coalgebra map recovered from the
+transported tensor product. -/
 theorem transportedCommRing_mul (a b : B) :
     letI := E.transportedCommRing ω θ
     a * b = (E.transportedTensorCoaction ω θ).coalgHom (a ⊗ₜ[k] b) :=
   (E.coefficientCompatibility_transportedTensorPresentation ω θ).commSemiring_mul a b
 
-/-- The unit of `transportedCommRing` is the coefficient of `E (𝟙_ C)` at its unit vector. -/
+/-- The unit of {name}`transportedCommRing` is the coefficient of $`E (𝟙_C)` at its unit vector. -/
 theorem transportedCommRing_one :
     letI := E.transportedCommRing ω θ
     (1 : B) = Comodule.matrixCoefficient (C := B) (E.functor.fiberUnitEquiv ω θ).toLinearMap
@@ -280,8 +288,8 @@ theorem transportedCommRing_one :
   (E.coefficientCompatibility_transportedTensorPresentation ω θ).commSemiring_one.trans
     (E.transportedUnit_one ω θ)
 
-/-- The product of coefficients of `E X` and `E Y` is the corresponding coefficient of
-`E (X ⊗ Y)`. -/
+/-- The product of coefficients of $`E(X)` and $`E(Y)` is the corresponding coefficient of
+$`E (X \otimes Y)`. -/
 theorem matrixCoefficient_mul_matrixCoefficient (X Y : C)
     (φ : Module.Dual k (E.functor.obj X)) (ψ : Module.Dual k (E.functor.obj Y))
     (m : E.functor.obj X) (n : E.functor.obj Y) :
@@ -295,23 +303,23 @@ theorem matrixCoefficient_mul_matrixCoefficient (X Y : C)
     TensorCoaction.coalgHom_toLinearMap, TensorCoaction.linearMap_matrixCoefficient,
     transportedTensorCoaction_coefficient]
 
-/-- `transportedBialgebra` retains the original coalgebra structure of `B`. -/
+/-- {name}`transportedBialgebra` retains the original coalgebra structure of {lean}`B`. -/
 theorem transportedBialgebra_toCoalgebra :
     letI := E.transportedCommRing ω θ
     (E.transportedBialgebra ω θ).toCoalgebra = ‹Coalgebra k B› :=
   (rfl)
 
-/-- The algebra map of `transportedBialgebra` is `transportedUnit`. -/
+/-- The algebra map of {name}`transportedBialgebra` is {name}`transportedUnit`. -/
 theorem transportedBialgebra_algebraMap (r : k) :
     letI := E.transportedCommRing ω θ
     letI := E.transportedBialgebra ω θ
     algebraMap k B r = E.transportedUnit ω θ r :=
   (E.coefficientCompatibility_transportedTensorPresentation ω θ).bialgebra_algebraMap r
 
-/-- For the transported bialgebra structure, the identifications `E X ⊗ E Y ≃ E (X ⊗ Y)`
-prescribed by the marking are colinear for the diagonal coaction. So
-`CategoryTheory.Functor.markedMonoidal` makes `E.functor` strong monoidal with these tensor
-maps, and the marking `θ` monoidal. -/
+/-- For the transported bialgebra structure, the identifications
+$`E X \otimes E Y \simeq E (X \otimes Y)` prescribed by the marking are colinear for the diagonal
+coaction. So {name}`CategoryTheory.Functor.markedMonoidal` makes {lean}`E.functor` strong monoidal
+with these tensor maps, and the marking {lean}`θ` monoidal. -/
 theorem markedTensorColinear_transportedBialgebra :
     letI := E.transportedCommRing ω θ
     letI := E.transportedBialgebra ω θ

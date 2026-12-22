@@ -7,36 +7,39 @@ module
 
 public import TauCeti.Algebra.Coalgebra.Comodule.Dual
 public import TauCeti.Algebra.Coalgebra.Comodule.LeftRegular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix coefficients under the left regular coaction
 
-Let `M` be a finite projective right comodule over a Hopf algebra `H`. The matrix coefficient
-`c(φ, m) = (φ ⊗ id) ρ(m)` is the function `g ↦ φ(g m)`. Right translation of functions,
-`(g · f)(x) = f(x g)`, acts on it through the vector `m`: this is the comultiplication formula
-`TauCeti.Comodule.comul_matrixCoefficient`. Left translation by the inverse,
-`(g · f)(x) = f(g⁻¹ x)`, which is the left regular coaction
-`TauCeti.Comodule.leftRegularCoact`, acts through the functional `φ` by the contragredient
-action, that is, by the dual coaction `TauCeti.Comodule.dualCoact`:
+Let $`M` be a finite projective right comodule over a Hopf algebra $`H`. The matrix coefficient
+$`c(\varphi, m) = (\varphi \otimes id) \rho(m)` is the function $`g \mapsto \varphi(g m)`. Right
+translation of functions, $`(g \cdot f)(x) = f(x g)`, acts on it through the vector $`m`: this is
+the comultiplication formula {name}`TauCeti.Comodule.comul_matrixCoefficient`. Left translation by
+the inverse, $`(g \cdot f)(x) = f(g^{-1} x)`, which is the left regular coaction
+{name}`TauCeti.Comodule.leftRegularCoact`, acts through the functional $`\varphi` by the
+contragredient action, that is, by the dual coaction {name}`TauCeti.Comodule.dualCoact`:
 
-```text
+```
 leftRegularCoact (c(φ, m)) = ∑ c(φ₀, m) ⊗ φ₁,   where dualCoact φ = ∑ φ₀ ⊗ φ₁.
 ```
 
-So the coefficient map `M* ⊗ M → H` intertwines the dual coaction on the first factor with the
-left regular coaction, and the coaction on the second factor with the comultiplication. This is
-the two-sided equivariance `(a, b) · f = (g ↦ f(a⁻¹ g b))` of the algebraic Peter–Weyl
-decomposition, the first factor acting on `M*` and the second on `M`.
+So the coefficient map $`M^* \otimes M \to H` intertwines the dual coaction on the first factor with
+the left regular coaction, and the coaction on the second factor with the comultiplication. This is
+the two-sided equivariance $`(a, b) \cdot f = (g \mapsto f(a^{-1} g b))` of the algebraic Peter–Weyl
+decomposition, the first factor acting on $`M^*` and the second on $`M`.
 
 ## Main declarations
 
-* `TauCeti.Comodule.leftRegularCoact_matrixCoefficient`: the basis-free formula.
-* `TauCeti.Comodule.leftRegularCoact_matrixCoefficient_eq_sum`: in a basis `(eⱼ)`,
-  `leftRegularCoact (c(φ, m)) = ∑ⱼ c(eⱼ*, m) ⊗ S(c(φ, eⱼ))`.
+* {forward}`TauCeti.Comodule.leftRegularCoact_matrixCoefficient`: the basis-free formula.
+* {forward}`TauCeti.Comodule.leftRegularCoact_matrixCoefficient_eq_sum`: in a basis $`(e_j)`,
+  $`\operatorname{leftRegularCoact}(c(\varphi, m)) = \sum_j c(e_j^*, m) \otimes S(c(\varphi, e_j))`.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., I.2.7 and I.2.13.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., I.2.7 and I.2.13.
 -/
 
 public section
@@ -51,9 +54,10 @@ variable {R : Type u} {H : Type v} {M : Type w}
 variable [CommSemiring R] [Semiring H] [HopfAlgebra R H]
 variable [AddCommMonoid M] [Module R M] [Comodule R H M]
 
-/-- Pairing the vector `m` against the functional leg of a tensor `t = ∑ ψⱼ ⊗ hⱼ` in `M* ⊗ H`
-gives `∑ c(ψⱼ, m) ⊗ hⱼ`, which is the coaction of `m` with the linear map `x ↦ ∑ ψⱼ(x) hⱼ`
-applied to its vector leg. -/
+/-- Pairing the vector {lean}`m` against the functional leg of a tensor
+$`t = \sum \psi_j \otimes h_j` in $`M^* \otimes H` gives $`\sum c(\psi_j, m) \otimes h_j`, which is
+the coaction of {lean}`m` with the linear map $`x \mapsto \sum \psi_j(x) h_j` applied to its vector
+leg. -/
 private theorem map_flip_matrixCoefficientBilinear (t : Module.Dual R M ⊗[R] H) (m : M) :
     TensorProduct.map ((matrixCoefficientBilinear (R := R) (C := H) (M := M)).flip m)
         LinearMap.id t =
@@ -70,10 +74,11 @@ private theorem map_flip_matrixCoefficientBilinear (t : Module.Dual R M ⊗[R] H
 
 variable [Module.Finite R M] [Module.Projective R M]
 
-/-- **Left translation of matrix coefficients.** The left regular coaction of a matrix
-coefficient `c(φ, m)` is obtained by applying the coefficient map `ψ ↦ c(ψ, m)` to the functional
-leg of the dual coaction of `φ`: on points, `x ↦ φ(g⁻¹ x m)` is the coefficient of `m` against
-the contragredient translate `g · φ = φ ∘ g⁻¹`. -/
+/-- *Left translation of matrix coefficients.* The left regular coaction of a matrix coefficient
+$`c(\varphi, m)` is obtained by applying the coefficient map $`\psi \mapsto c(\psi, m)` to the
+functional leg of the dual coaction of {lean}`φ`: on points, $`x \mapsto \varphi(g^{-1} x m)` is the
+coefficient of {lean}`m` against the contragredient translate
+$`g \cdot \varphi = \varphi \circ g^{-1}`. -/
 theorem leftRegularCoact_matrixCoefficient (φ : Module.Dual R M) (m : M) :
     leftRegularCoact R H (matrixCoefficient (C := H) φ m) =
       TensorProduct.map ((matrixCoefficientBilinear (R := R) (C := H) (M := M)).flip m)
@@ -85,8 +90,8 @@ theorem leftRegularCoact_matrixCoefficient (φ : Module.Dual R M) (m : M) :
   | tmul x c => simp
 
 omit [Module.Finite R M] [Module.Projective R M] in
-/-- **Left translation of matrix coefficients in a basis.** For a basis `(eⱼ)` of `M`, the left
-regular coaction of `c(φ, m)` is `∑ⱼ c(eⱼ*, m) ⊗ S(c(φ, eⱼ))`. -/
+/-- *Left translation of matrix coefficients in a basis.* For a basis $`(e_j)` of {lean}`M`, the
+left regular coaction of $`c(\varphi, m)` is $`\sum_j c(e_j^*, m) \otimes S(c(\varphi, e_j))`. -/
 theorem leftRegularCoact_matrixCoefficient_eq_sum {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι R M) (φ : Module.Dual R M) (m : M) :
     leftRegularCoact R H (matrixCoefficient (C := H) φ m) =

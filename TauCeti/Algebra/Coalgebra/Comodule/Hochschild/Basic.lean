@@ -8,45 +8,48 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.RingTheory.Bialgebra.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Cofree.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hochschild cochains of a comodule
 
-Let `H` be a bialgebra over a commutative ring `R` and `M` a right `H`-comodule. The module
-of Hochschild `n`-cochains is `M ⊗ H ⊗ ⋯ ⊗ H` with `n` factors `H`. For the coordinate ring
-of an affine group scheme `G` these are the functions on `Gⁿ` with values in `M`. They are
-the terms of the Hochschild complex of `M`, which is constructed from the material of this
-file in `TauCeti.Algebra.Coalgebra.Comodule.Hochschild.Complex`.
+Let $`H` be a bialgebra over a commutative ring $`R` and $`M` a right $`H`-comodule. The module of
+Hochschild $`n`-cochains is $`M \otimes H \otimes \cdots \otimes H` with $`n` factors $`H`. For the
+coordinate ring of an affine group scheme $`G` these are the functions on $`G^n` with values in
+$`M`. They are the terms of the Hochschild complex of $`M`, which is constructed from the material
+of this file in {module -checked}`TauCeti.Algebra.Coalgebra.Comodule.Hochschild.Complex`.
 
 This file constructs the cochain modules together with their cofaces and codegeneracies and
-proves the cosimplicial identities. There are `n + 2` cofaces out of degree `n`: the first
-applies the coaction of `M`, the next `n` apply the comultiplication to one of the factors
-`H`, and the last appends the unit of `H`. The `n + 1` codegeneracies into degree `n` apply
-the counit to one of the factors `H`. No flatness or finiteness is assumed, and `H` need be
+proves the cosimplicial identities. There are $`n + 2` cofaces out of degree $`n`: the first
+applies the coaction of $`M`, the next $`n` apply the comultiplication to one of the factors
+$`H`, and the last appends the unit of $`H`. The $`n + 1` codegeneracies into degree $`n` apply
+the counit to one of the factors $`H`. No flatness or finiteness is assumed, and $`H` need be
 neither commutative nor a Hopf algebra; the codegeneracies and the identity between them use
-only the coalgebra structure of `H`.
+only the coalgebra structure of $`H`.
 
-The cochain modules are built by recursion on the degree, adding one factor `H` on the right
-at each step, so the degree `n + 1` cochains are literally a tensor product with `H`. In
-these terms the cofaces of degree `n + 1` are the cofaces of degree `n` tensored with `H`,
+The cochain modules are built by recursion on the degree, adding one factor $`H` on the right
+at each step, so the degree $`n + 1` cochains are literally a tensor product with $`H`. In
+these terms the cofaces of degree $`n + 1` are the cofaces of degree $`n` tensored with $`H`,
 followed by the cofree coaction on the last factor and the map appending the unit.
 
 ## Main declarations
 
-* `TauCeti.Comodule.hochschildCochains`: the module of Hochschild `n`-cochains.
-* `TauCeti.Comodule.hochschildCoface`: the cofaces.
-* `TauCeti.Comodule.hochschildCodegeneracy`: the codegeneracies.
-* `TauCeti.Comodule.hochschildCoface_comp_hochschildCoface`,
-  `TauCeti.Comodule.hochschildCodegeneracy_comp_hochschildCoface_of_le`,
-  `TauCeti.Comodule.hochschildCodegeneracy_comp_hochschildCoface_castSucc`,
-  `TauCeti.Comodule.hochschildCodegeneracy_comp_hochschildCoface_succ`,
-  `TauCeti.Comodule.hochschildCodegeneracy_comp_hochschildCoface_of_gt` and
-  `TauCeti.Comodule.hochschildCodegeneracy_comp_hochschildCodegeneracy`: the cosimplicial
+* {forward}`TauCeti.Comodule.hochschildCochains`: the module of Hochschild $`n`-cochains.
+* {forward}`TauCeti.Comodule.hochschildCoface`: the cofaces.
+* {forward}`TauCeti.Comodule.hochschildCodegeneracy`: the codegeneracies.
+* {forward}`TauCeti.Comodule.hochschildCoface_comp_hochschildCoface`,
+  {forward}`TauCeti.Comodule.hochschildCodegeneracy_comp_hochschildCoface_of_le`,
+  {forward}`TauCeti.Comodule.hochschildCodegeneracy_comp_hochschildCoface_castSucc`,
+  {forward}`TauCeti.Comodule.hochschildCodegeneracy_comp_hochschildCoface_succ`,
+  {forward}`TauCeti.Comodule.hochschildCodegeneracy_comp_hochschildCoface_of_gt` and
+  {forward}`TauCeti.Comodule.hochschildCodegeneracy_comp_hochschildCodegeneracy`: the cosimplicial
   identities.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, Part I, §§4.14–4.16.
+* J. C. Jantzen, _Representations of Algebraic Groups_, Part I, §§4.14–4.16.
 -/
 
 public section
@@ -64,8 +67,8 @@ section Cochains
 
 variable [AddCommMonoid H] [Module R H]
 
-/-- The module `M ⊗ H ⊗ ⋯ ⊗ H` of Hochschild `n`-cochains of `M`, with `n` factors `H`,
-defined by adding one factor on the right at each step. -/
+/-- The module $`M \otimes H \otimes \cdots \otimes H` of Hochschild $`n`-cochains of {lean}`M`,
+with $`n` factors {lean}`H`, defined by adding one factor on the right at each step. -/
 -- Exposed and reducible so that the degree `n + 1` cochains unfold to a tensor product
 -- with `H` in the types of the cofaces and codegeneracies.
 @[expose, reducible] noncomputable def hochschildCochains : ℕ → ModuleCat.{max v w} R
@@ -76,22 +79,24 @@ defined by adding one factor on the right at each step. -/
 theorem hochschildCochains_zero : hochschildCochains R H M 0 = ModuleCat.of R M :=
   (rfl)
 
-/-- The Hochschild cochains of degree `n + 1` are those of degree `n` tensored with `H`. -/
+/-- The Hochschild cochains of degree $`n + 1` are those of degree {lean}`n` tensored with
+{lean}`H`. -/
 theorem hochschildCochains_succ (n : ℕ) :
     hochschildCochains R H M (n + 1) = ModuleCat.of R (hochschildCochains R H M n ⊗[R] H) :=
   (rfl)
 
 variable [Coalgebra R H]
 
-/-- The codegeneracies of the Hochschild cochains: `hochschildCodegeneracy R H M n i` applies
-the counit to the factor `H` in position `i + 1` of `M ⊗ H ⊗ ⋯ ⊗ H`. -/
+/-- The codegeneracies of the Hochschild cochains:
+{lean}`fun (n : ℕ) (i : Fin (n + 1)) => hochschildCodegeneracy R H M n i` applies the counit to the
+factor {lean}`H` in position $`i + 1` of $`M \otimes H \otimes \cdots \otimes H`. -/
 noncomputable def hochschildCodegeneracy :
     ∀ n, Fin (n + 1) → (hochschildCochains R H M (n + 1) →ₗ[R] hochschildCochains R H M n)
   | 0, _ => cofreeCounit R H M
   | n + 1, i => Fin.lastCases (cofreeCounit R H (hochschildCochains R H M (n + 1)))
       (fun j ↦ (hochschildCodegeneracy n j).rTensor H) i
 
-/-- The last codegeneracy applies the counit to the last factor `H`. -/
+/-- The last codegeneracy applies the counit to the last factor {lean}`H`. -/
 theorem hochschildCodegeneracy_last (n : ℕ) :
     hochschildCodegeneracy R H M n (Fin.last n) =
       cofreeCounit R H (hochschildCochains R H M n) := by
@@ -99,7 +104,7 @@ theorem hochschildCodegeneracy_last (n : ℕ) :
   · rfl
   · exact Fin.lastCases_last
 
-/-- The last codegeneracy sends `x ⊗ h` to `ε(h) • x`. -/
+/-- The last codegeneracy sends $`x \otimes h` to $`\varepsilon(h) \cdot x`. -/
 @[simp]
 theorem hochschildCodegeneracy_last_tmul (n : ℕ) (x : hochschildCochains R H M n) (h : H) :
     hochschildCodegeneracy R H M n (Fin.last n) (x ⊗ₜ[R] h) =
@@ -107,14 +112,14 @@ theorem hochschildCodegeneracy_last_tmul (n : ℕ) (x : hochschildCochains R H M
   rw [hochschildCodegeneracy_last, cofreeCounit_tmul]
 
 /-- The codegeneracies before the last are the codegeneracies one degree lower, tensored
-with `H`. -/
+with {lean}`H`. -/
 theorem hochschildCodegeneracy_succ_castSucc (n : ℕ) (j : Fin (n + 1)) :
     hochschildCodegeneracy R H M (n + 1) j.castSucc =
       (hochschildCodegeneracy R H M n j).rTensor H :=
   Fin.lastCases_castSucc ..
 
 /-- The last codegeneracy is natural: it commutes with a linear map of cochains tensored
-with `H`. -/
+with {lean}`H`. -/
 theorem hochschildCodegeneracy_last_comp_rTensor {m n : ℕ}
     (f : hochschildCochains R H M m →ₗ[R] hochschildCochains R H M n) :
     hochschildCodegeneracy R H M n (Fin.last n) ∘ₗ f.rTensor H =
@@ -157,9 +162,9 @@ end Cochains
 
 variable [Semiring H] [Bialgebra R H] [Comodule R H M]
 
-/-- The cofaces of the Hochschild cochains. Out of degree `n`, the coface `0` applies the
-coaction of `M`, the coface `i` with `1 ≤ i ≤ n` applies the comultiplication to the factor
-`H` in position `i`, and the coface `n + 1` appends the unit of `H`. -/
+/-- The cofaces of the Hochschild cochains. Out of degree {lean}`n`, the coface $`0` applies the
+coaction of {lean}`M`, the coface $`i` with $`1 \le i \le n` applies the comultiplication to the
+factor {lean}`H` in position $`i`, and the coface $`n + 1` appends the unit of {lean}`H`. -/
 noncomputable def hochschildCoface :
     ∀ n, Fin (n + 2) → (hochschildCochains R H M n →ₗ[R] hochschildCochains R H M (n + 1))
   | 0, i => Fin.lastCases ((TensorProduct.mk R M H).flip 1)
@@ -168,33 +173,33 @@ noncomputable def hochschildCoface :
       (Fin.lastCases (cofreeCoact R H (hochschildCochains R H M n))
         fun j ↦ (hochschildCoface n j.castSucc).rTensor H) i
 
-/-- The last coface appends the unit of `H`. -/
+/-- The last coface appends the unit of {lean}`H`. -/
 theorem hochschildCoface_last (n : ℕ) :
     hochschildCoface R H M n (Fin.last (n + 1)) =
       (TensorProduct.mk R (hochschildCochains R H M n) H).flip 1 := by
   cases n <;> exact Fin.lastCases_last
 
-/-- The last coface sends a cochain `x` to `x ⊗ 1`. -/
+/-- The last coface sends a cochain {lean}`x` to $`x \otimes 1`. -/
 @[simp]
 theorem hochschildCoface_last_apply (n : ℕ) (x : hochschildCochains R H M n) :
     hochschildCoface R H M n (Fin.last (n + 1)) x = x ⊗ₜ[R] (1 : H) := by
   rw [hochschildCoface_last, LinearMap.flip_apply, TensorProduct.mk_apply]
 
-/-- The coface out of degree zero other than the last is the coaction of `M`. -/
+/-- The coface out of degree zero other than the last is the coaction of {lean}`M`. -/
 @[simp]
 theorem hochschildCoface_zero_castSucc (i : Fin 1) :
     hochschildCoface R H M 0 i.castSucc = coact (R := R) (C := H) (M := M) :=
   Fin.lastCases_castSucc ..
 
 /-- The second to last coface out of a positive degree applies the comultiplication to the
-last factor `H`: it is the cofree coaction. -/
+last factor {lean}`H`: it is the cofree coaction. -/
 theorem hochschildCoface_succ_castSucc_last (n : ℕ) :
     hochschildCoface R H M (n + 1) (Fin.last (n + 1)).castSucc =
       cofreeCoact R H (hochschildCochains R H M n) :=
   (Fin.lastCases_castSucc ..).trans Fin.lastCases_last
 
-/-- The second to last coface out of a positive degree sends `x ⊗ h` to `x ⊗ Δ h`, bracketed
-to the left. -/
+/-- The second to last coface out of a positive degree sends $`x \otimes h` to
+$`x \otimes \Delta h`, bracketed to the left. -/
 @[simp]
 theorem hochschildCoface_succ_castSucc_last_tmul (n : ℕ) (x : hochschildCochains R H M n)
     (h : H) :
@@ -204,7 +209,7 @@ theorem hochschildCoface_succ_castSucc_last_tmul (n : ℕ) (x : hochschildCochai
   rw [hochschildCoface_succ_castSucc_last, cofreeCoact_tmul]
 
 /-- The cofaces out of a positive degree before the last two are the cofaces one degree
-lower, tensored with `H`. -/
+lower, tensored with {lean}`H`. -/
 @[simp]
 theorem hochschildCoface_succ_castSucc_castSucc (n : ℕ) (j : Fin (n + 1)) :
     hochschildCoface R H M (n + 1) j.castSucc.castSucc =

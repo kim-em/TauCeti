@@ -11,23 +11,30 @@ public import TauCeti.Algebra.MvPolynomial.Laurent.Denominator
 
 import TauCeti.Algebra.Order.Ring.PosPart.Int
 
+set_option doc.verso true
+
 /-!
 # Denominator vectors of classical cluster seeds
 
-At unit parameter one, every element `x` of the full-inversion chart algebra
-`s.chartAlgebra Set.univ` of a seed `s` has a unique Laurent expansion
-`s.laurentChartExpansion Set.univ x` in `LaurentRing R I`. Applying
-`LaurentRing.denominatorVector` and `LaurentRing.reducedNumerator` to this expansion defines the
-denominator vector `s.denominatorVector` and reduced numerator `s.reducedNumerator` of any element
-in the initial chart algebra. The element is recovered in the chart as its reduced numerator times
-the monomial at the negated denominator vector, and this normalized factorization is unique.
+At unit parameter one, every element $`x` of the full-inversion chart algebra
+{name}`TauCeti.Seed.chartAlgebra` of a seed $`s` at {name}`Set.univ` has a unique Laurent expansion
+{name}`TauCeti.Seed.laurentChartExpansion` of $`s` at {name}`Set.univ` applied to $`x` in
+$`\operatorname{LaurentRing}(R, I)`. Applying
+{name (full := TauCeti.LaurentRing.denominatorVector)}`LaurentRing.denominatorVector` and
+{name (full := TauCeti.LaurentRing.reducedNumerator)}`LaurentRing.reducedNumerator` to this
+expansion defines the denominator vector {forward}`TauCeti.Seed.denominatorVector` and reduced
+numerator {forward}`TauCeti.Seed.reducedNumerator` of $`s` of any element in the initial chart
+algebra. The element is recovered in the chart as its reduced numerator times the monomial at the
+negated denominator vector, and this normalized factorization is unique.
 
-In particular, when `s.state.polynomial k` has degree one and `s.exchangeElement k ≠ 0`, the
-denominator vector of `s.exchangeElement k` is the standard basis vector at `row k`.
+In particular, when the polynomial at $`k` of the state {name}`TauCeti.Seed.state` of $`s` has
+degree one and {name}`TauCeti.Seed.exchangeElement` of $`s` at $`k` is nonzero, the denominator
+vector of {name}`TauCeti.Seed.exchangeElement` of $`s` at $`k` is the standard basis vector at
+$`\operatorname{row}(k)`.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras II: Finite type classification*,
+* S. Fomin and A. Zelevinsky, _Cluster algebras II: Finite type classification_,
   Inventiones Mathematicae 154 (2003), §1 and §5.
 -/
 
@@ -106,7 +113,7 @@ theorem reducedNumerator_map (s : Seed c row 1 B) (f : B →ₐ[R] C)
       s.reducedNumerator x := by
   rw [reducedNumerator, reducedNumerator, laurentChartExpansion_map]
 
-/-- Clearing the denominator of a chart element: multiplying `x` by the seed monomial at its
+/-- Clearing the denominator of a chart element: multiplying {lean}`x` by the seed monomial at its
 denominator vector gives the chart evaluation of its reduced numerator. -/
 theorem laurentChart_toLaurent_reducedNumerator (s : Seed c row 1 B)
     (x : s.chartAlgebra Set.univ) :
@@ -116,7 +123,7 @@ theorem laurentChart_toLaurent_reducedNumerator (s : Seed c row 1 B)
     laurentChart_laurentChartExpansion, laurentChart_single, one_smul, denominatorVector]
 
 /-- Every element of the full-inversion chart algebra factors in the Laurent chart as its reduced
-numerator times the monomial `single (-s.denominatorVector x) 1`. -/
+numerator times the monomial {lean}`single (-s.denominatorVector x) 1`. -/
 theorem eq_laurentChart_toLaurent_reducedNumerator_mul_single (s : Seed c row 1 B)
     (x : s.chartAlgebra Set.univ) :
     (x : B) = s.laurentChart (MvPolynomial.toLaurent (s.reducedNumerator x) *
@@ -124,9 +131,9 @@ theorem eq_laurentChart_toLaurent_reducedNumerator_mul_single (s : Seed c row 1 
   rw [reducedNumerator, denominatorVector,
     ← LaurentRing.eq_toLaurent_reducedNumerator_mul_single, laurentChart_laurentChartExpansion]
 
-/-- Uniqueness of the factorization in the Laurent chart: if `x` is the chart evaluation of
-`toLaurent N * single (-d) 1` with `N ≠ 0` divisible by no variable, then `d` and `N` are the
-denominator vector and reduced numerator of `x`. -/
+/-- Uniqueness of the factorization in the Laurent chart: if {lean}`x` is the chart evaluation of
+{lean}`MvPolynomial.toLaurent N * single (-d) (1 : R)` with $`N \ne 0` divisible by no variable,
+then {lean}`d` and {lean}`N` are the denominator vector and reduced numerator of {lean}`x`. -/
 theorem eq_denominatorVector_and_reducedNumerator_of_eq_laurentChart (s : Seed c row 1 B)
     {x : s.chartAlgebra Set.univ} {d : I →₀ ℤ} {N : MvPolynomial I R} (hN : N ≠ 0)
     (hX : ∀ i, ¬ MvPolynomial.X i ∣ N)
@@ -144,7 +151,7 @@ private theorem isUnit_ne_zero_of_add_single_ne_zero {r₀ r₁ : R} {e₀ e₁ 
   exact Subsingleton.elim _ _
 
 /-- For a degree-one exchange polynomial with nonzero exchange element, the denominator vector
-of the exchange element is the standard basis vector at `row k`. -/
+of the exchange element is the standard basis vector at {lean}`row k`. -/
 theorem denominatorVector_exchangeElement (s : Seed c row 1 B) {k : K}
     (hdeg : (s.state.polynomial k).degree = 1) (hne : s.exchangeElement k ≠ 0) :
     s.denominatorVector ⟨s.exchangeElement k, s.exchangeElement_mem_chartAlgebra Set.univ k⟩ =
@@ -200,7 +207,7 @@ variable {𝕂 R I K D : Type*} [CommMonoidWithZero 𝕂] [CommRing R] [Fintype 
   [DivisionRing D] [Algebra R D]
 
 /-- Over a division ring, the denominator vector of a reachable coordinate equals the
-denominator vector of its `classicalLaurentExpansion`. -/
+denominator vector of its {name}`classicalLaurentExpansion`. -/
 theorem denominatorVector_classicalLaurentExpansion (s : Seed c row 1 D) {t : Seed c row 1 D}
     (ht : s.Reachable t) (i : I) :
     s.denominatorVector
@@ -210,7 +217,7 @@ theorem denominatorVector_classicalLaurentExpansion (s : Seed c row 1 D) {t : Se
     (s.laurentChart_classicalLaurentExpansion ht i)]
 
 /-- Over a division ring, the reduced numerator of a reachable coordinate equals the reduced
-numerator of its `classicalLaurentExpansion`. -/
+numerator of its {name}`classicalLaurentExpansion`. -/
 theorem reducedNumerator_classicalLaurentExpansion (s : Seed c row 1 D) {t : Seed c row 1 D}
     (ht : s.Reachable t) (i : I) :
     s.reducedNumerator

@@ -9,21 +9,24 @@ public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Subcoalgebra
 public import TauCeti.Algebra.Coalgebra.Subcoalgebra.RegularSubcomodule
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Induced
 public import TauCeti.LinearAlgebra.Dual.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix coefficients as regular-comodule morphisms
 
-For a right comodule `M` over a coalgebra `C`, every linear functional `φ : M →ₗ[R] R`
-defines a matrix-coefficient map
+For a right comodule $`M` over a coalgebra $`C`, every linear functional $`\varphi`, an $`R`-linear
+map from $`M` to $`R`, defines a matrix-coefficient map
 
-```text
+```
 m ↦ c(φ, m) : M → C.
 ```
 
-The comultiplication formula for matrix coefficients says precisely that this is a morphism
-from `M` to the regular right comodule `C`. Applying the counit recovers `φ`, so whenever the
-linear dual separates vectors, these morphisms do too. For a free module, they continue to
-separate vectors after extending scalars to any commutative algebra.
+The comultiplication formula for matrix coefficients says precisely that this is a morphism from
+$`M` to the regular right comodule $`C`. Applying the counit recovers $`\varphi`, so whenever the
+linear dual separates vectors, these morphisms do too. For a free module, they continue to separate
+vectors after extending scalars to any commutative algebra.
 
 For a finite free comodule, every coefficient morphism lands in the finite coefficient
 subcoalgebra, viewed as a regular subcomodule. Conversely, the ranges of all coefficient
@@ -34,24 +37,24 @@ then recovers the original finite-comodule component.
 
 ## Main declarations
 
-* `TauCeti.Comodule.matrixCoefficientHom`: a matrix coefficient as a comodule morphism to the
-  regular comodule.
-* `TauCeti.Comodule.matrixCoefficientHomLinear`: linearity in the functional.
-* `TauCeti.Comodule.counit_baseChange_matrixCoefficientHom`: counit evaluation after scalar
+* {forward}`TauCeti.Comodule.matrixCoefficientHom`: a matrix coefficient as a comodule morphism to
+  the regular comodule.
+* {forward}`TauCeti.Comodule.matrixCoefficientHomLinear`: linearity in the functional.
+* {forward}`TauCeti.Comodule.counit_baseChange_matrixCoefficientHom`: counit evaluation after scalar
   extension recovers the original functional.
-* `TauCeti.Comodule.eq_of_matrixCoefficientHom_eq`: coefficient morphisms jointly separate
+* {forward}`TauCeti.Comodule.eq_of_matrixCoefficientHom_eq`: coefficient morphisms jointly separate
   vectors in a free module.
-* `TauCeti.Comodule.eq_of_baseChange_matrixCoefficientHom_eq`: joint separation after
+* {forward}`TauCeti.Comodule.eq_of_baseChange_matrixCoefficientHom_eq`: joint separation after
   scalar extension.
-* `TauCeti.Comodule.matrixCoefficientSubcoalgebraHom`: corestriction to the finite coefficient
-  subcoalgebra.
-* `TauCeti.Comodule.iSup_range_matrixCoefficientHom_eq`: the ranges of the coefficient
+* {forward}`TauCeti.Comodule.matrixCoefficientSubcoalgebraHom`: corestriction to the finite
+  coefficient subcoalgebra.
+* {forward}`TauCeti.Comodule.iSup_range_matrixCoefficientHom_eq`: the ranges of the coefficient
   morphisms generate the coefficient subcoalgebra as a regular subcomodule.
 
 ## References
 
-* M. Sweedler, *Hopf Algebras*, Chapter 2.
-* J. S. Milne, *Algebraic Groups* (2017), §9.4.
+* M. Sweedler, _Hopf Algebras_, Chapter 2.
+* J. S. Milne, _Algebraic Groups_ (2017), §9.4.
 -/
 
 public section

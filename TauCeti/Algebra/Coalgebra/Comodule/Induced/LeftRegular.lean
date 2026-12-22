@@ -15,96 +15,107 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Weight.Space
 import TauCeti.Algebra.Bialgebra.Hom.Basic
 import TauCeti.Algebra.HopfAlgebra.Basic
 import TauCeti.RingTheory.TensorProduct.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Induction of a character, as functions under left translation
 
-Let `q : H →ₐc[R] K` be a morphism of Hopf algebras over a commutative ring `R`, with `H`
-commutative and flat, and let `χ` be a group-like element of `K`. When `K` is commutative too, `q`
-is a morphism of affine group schemes from `B = Spec K` to `G = Spec H`, through which `B` acts on
-`G` by translations, and `χ` is a character of `B`; when moreover `q` is surjective, `B` is a
-closed subgroup scheme of `G`. Writing `b g` and `g b` for the translates of `g` by the image of
-`b`, the comodule induced from `χ` is, by `TauCeti.Comodule.inducedGroupLikeHom`, the comodule of
-functions `F` on `G` with `F(b g) = χ(b) F(g)`, under right translation. Composing with inversion
-gives the functions
+Let $`q`, from $`H` to $`K`, be a morphism of Hopf algebras over a commutative ring $`R`, with $`H`
+commutative and flat, and let $`\chi` be a group-like element of $`K`. When $`K` is commutative too,
+$`q` is a morphism of affine group schemes from $`B = \operatorname{Spec} K` to
+$`G = \operatorname{Spec} H`, through which $`B` acts on $`G` by translations, and $`\chi` is a
+character of $`B`; when moreover $`q` is surjective, $`B` is a closed subgroup scheme of $`G`.
+Writing $`b g` and $`g b` for the translates of $`g` by the image of $`b`, the comodule induced from
+$`\chi` is, by {name}`TauCeti.Comodule.inducedGroupLikeHom`, the comodule of functions $`F` on $`G`
+with $`F(b g) = \chi(b) F(g)`, under right translation. Composing with inversion gives the functions
 
-```text
+```
 f(g b) = χ(b)⁻¹ f(g),        (a • f)(g) = f(a⁻¹ g),
 ```
 
 which is the usual description of the induced modules of a reductive group. This file makes that
 identification at the level of comodules.
 
-The functions `f` with `f(g b) = χ(b) f(g)` are the weight space of `χ` for the restriction to `K`
-of the regular comodule, that is, the `f` with `∑ f₁ ⊗ q f₂ = f ⊗ χ`. Left translations commute
-with right translations, so they form a subcomodule `GroupLike.rightWeightSubcomodule` of the left
-regular comodule `TauCeti.Comodule.leftRegular`. The antipode exchanges it with
-`GroupLike.leftWeightSubcomodule` of the inverse character, and it is an isomorphism of comodules
-from the regular comodule to the left regular one because the antipode of a commutative Hopf
-algebra is an involution (`TauCeti.Comodule.Hom.antipodeToLeftRegular`,
-`TauCeti.Comodule.Hom.antipodeOfLeftRegular`).
+The functions $`f` with $`f(g b) = \chi(b) f(g)` are the weight space of $`\chi` for the restriction
+to $`K` of the regular comodule, that is, the $`f` with $`\sum f_1 \otimes q(f_2) = f \otimes \chi`.
+Left translations commute with right translations, so they form a subcomodule
+{forward}`GroupLike.rightWeightSubcomodule` of the left regular comodule
+{name}`TauCeti.Comodule.leftRegular`. The antipode exchanges it with
+{name}`GroupLike.leftWeightSubcomodule` of the inverse character, and it is an isomorphism of
+comodules from the regular comodule to the left regular one because the antipode of a commutative
+Hopf algebra is an involution ({name}`TauCeti.Comodule.Hom.antipodeToLeftRegular`,
+{name}`TauCeti.Comodule.Hom.antipodeOfLeftRegular`).
 
-The underlying submodule is `GroupLike.weightSpace` for the restricted comodule; when `q` is the
-quotient by a Hopf ideal `I` it is `TauCeti.HopfIdeal.weightSpace I H χ`. No surjectivity of `q` is
-assumed. Weights add under multiplication of functions
-(`GroupLike.mul_mem_rightWeightSubcomodule`), so a product of `n` functions of weight `χ` has
-weight `χ ^ n`, and a homogeneous polynomial of degree `d` in functions of weight `χ` has weight
-`χ ^ d` (`GroupLike.aeval_mem_rightWeightSubcomodule`). A character `g` of `G` is itself a function
-of weight its restriction `q g` to `B`, so multiplying by `g` shifts weights by `q g`
-(`GroupLike.mul_val_mem_rightWeightSubcomodule_iff`). Weight functions pull back along a morphism
-of pairs of groups: for a morphism `φ : G' → G` carrying a closed subgroup `B'` into `B`, the
-function `f ∘ φ` has weight `χ ∘ φ` (`BialgHom.map_mem_rightWeightSubcomodule_mapGroupLike`, stated
-for a commuting square of morphisms of Hopf algebras).
+The underlying submodule is {name}`GroupLike.weightSpace` for the restricted comodule; when $`q` is
+the quotient by a Hopf ideal $`I` it is $`\operatorname{weightSpace}(I, H, \chi)`. No surjectivity
+of $`q` is assumed. Weights add under multiplication of functions
+({forward}`GroupLike.mul_mem_rightWeightSubcomodule`), so a product of $`n` functions of weight
+$`\chi` has weight $`\chi^n`, and a homogeneous polynomial of degree $`d` in functions of weight
+$`\chi` has weight $`\chi^d` ({forward}`GroupLike.aeval_mem_rightWeightSubcomodule`). A character
+$`g` of $`G` is itself a function of weight its restriction $`q(g)` to $`B`, so multiplying by $`g`
+shifts weights by $`q(g)` ({forward}`GroupLike.mul_val_mem_rightWeightSubcomodule_iff`). Weight
+functions pull back along a morphism of pairs of groups: for a morphism $`\varphi : G' \to G`
+carrying a closed subgroup $`B'` into $`B`, the function $`f \circ \varphi` has weight
+$`\chi \circ \varphi` ({forward}`BialgHom.map_mem_rightWeightSubcomodule_mapGroupLike`, stated for a
+commuting square of morphisms of Hopf algebras).
 
-On points with values in a commutative `R`-algebra `A`, a function `f` of right weight `χ`
-satisfies `f(g b) = f(g) χ(b)` for every `g : H →ₐ[R] A` and `b : K →ₐ[R] A`, the product being
-the convolution of `g` with `b ∘ q`
-(`GroupLike.ofConv_mul_comp_apply_of_mem_rightWeightSubcomodule`).
+On points with values in a commutative $`R`-algebra $`A`, a function $`f` of right weight $`\chi`
+satisfies $`f(g b) = f(g) \chi(b)` for every $`R`-algebra morphism $`g` from $`H` to $`A` and $`b`
+from $`K` to $`A`, the product being the convolution of $`g` with $`b \circ q`
+({forward}`GroupLike.ofConv_mul_comp_apply_of_mem_rightWeightSubcomodule`).
 
-The matrix coefficients `g ↦ φ(g m)` of a vector `m` of a comodule of `H` on which `K` coacts
-through `χ` are functions of right weight `χ`. So when no nonzero function has right weight `χ`, a
-flat comodule has no nonzero such vector (`GroupLike.eq_zero_of_rightWeightSubcomodule_eq_bot`).
+The matrix coefficients $`g \mapsto \varphi(g m)` of a vector $`m` of a comodule of $`H` on which
+$`K` coacts through $`\chi` are functions of right weight $`\chi`. So when no nonzero function has
+right weight $`\chi`, a flat comodule has no nonzero such vector
+({forward}`GroupLike.eq_zero_of_rightWeightSubcomodule_eq_bot`).
 
-For `q` the identity the induced comodule is the line spanned by `χ⁻¹`, on which `H` coacts
-through `χ` (`GroupLike.mem_rightWeightSubcomodule_id_iff`,
-`GroupLike.rightWeightSubcomodule_id_le_weightSubcomodule`). For the multiplicative group and the
-character `t ↦ t³` this is the function `t ↦ t⁻³`, of weight `3` and not `-3`.
+For $`q` the identity the induced comodule is the line spanned by $`\chi^{-1}`, on which $`H` coacts
+through $`\chi` ({forward}`GroupLike.mem_rightWeightSubcomodule_id_iff`,
+{forward}`GroupLike.rightWeightSubcomodule_id_le_weightSubcomodule`). For the multiplicative group
+and the character $`t \mapsto t^3` this is the function $`t \mapsto t^{-3}`, of weight $`3` and not
+$`-3`.
 
 ## Main declarations
 
-* `GroupLike.rightWeightSubcomodule`: the functions with `f(g b) = χ(b) f(g)`, as a subcomodule of
-  the left regular comodule.
-* `GroupLike.mul_mem_rightWeightSubcomodule` and `GroupLike.pow_mem_rightWeightSubcomodule`:
-  weights add under multiplication of functions.
-* `GroupLike.mul_val_mem_rightWeightSubcomodule_iff`: multiplying by a character `g` of `H`
-  shifts the right weight by its restriction `q g`.
-* `BialgHom.map_mem_rightWeightSubcomodule_mapGroupLike`: a morphism of pairs carries functions
-  of right weight `χ` to functions of right weight the image of `χ`.
-* `GroupLike.aeval_mem_rightWeightSubcomodule`: a homogeneous polynomial of degree `d` in
-  functions of right weight `χ` has right weight `χ ^ d`.
-* `GroupLike.ofConv_mul_comp_apply_of_mem_rightWeightSubcomodule`: the equation
-  `f(g b) = f(g) χ(b)` on points.
-* `GroupLike.antipode_mem_leftWeightSubcomodule_iff` and
-  `GroupLike.antipode_mem_rightWeightSubcomodule_iff`: the antipode exchanges left and right weight
-  functions of inverse characters.
-* `TauCeti.Comodule.leftWeightAntipodeHom` and `TauCeti.Comodule.leftWeightAntipodeInv`: the
-  antipode as mutually inverse comodule morphisms between the left weight functions of `χ` and the
-  right weight functions of `χ⁻¹`.
-* `TauCeti.Comodule.inducedGroupLikeLeftRegularHom` and
-  `TauCeti.Comodule.inducedGroupLikeLeftRegularInv`: the mutually inverse comodule morphisms
-  between the comodule induced from `χ` and the functions with `f(g b) = χ(b)⁻¹ f(g)`, given by
-  `r ⊗ h ↦ r • S h` and `f ↦ 1 ⊗ S f`.
-* `TauCeti.Comodule.induced_groupLike_eq_bot_iff`: the comodule induced from `χ` is zero exactly
-  when no nonzero function has right weight `χ⁻¹`.
-* `TauCeti.Comodule.counit_inducedGroupLikeLeftRegularHom`: evaluation at the identity is the
-  counit.
-* `GroupLike.eq_zero_of_rightWeightSubcomodule_eq_bot`: if no nonzero function has right weight
-  `χ`, then a flat comodule of `H` has no nonzero vector on which `K` coacts through `χ`.
+* {forward}`GroupLike.rightWeightSubcomodule`: the functions with $`f(g b) = \chi(b) f(g)`, as a
+  subcomodule of the left regular comodule.
+* {forward}`GroupLike.mul_mem_rightWeightSubcomodule` and
+  {forward}`GroupLike.pow_mem_rightWeightSubcomodule`: weights add under multiplication of
+  functions.
+* {forward}`GroupLike.mul_val_mem_rightWeightSubcomodule_iff`: multiplying by a character $`g` of
+  $`H` shifts the right weight by its restriction $`q(g)`.
+* {forward}`BialgHom.map_mem_rightWeightSubcomodule_mapGroupLike`: a morphism of pairs carries
+  functions of right weight $`\chi` to functions of right weight the image of $`\chi`.
+* {forward}`GroupLike.aeval_mem_rightWeightSubcomodule`: a homogeneous polynomial of degree $`d` in
+  functions of right weight $`\chi` has right weight $`\chi^d`.
+* {forward}`GroupLike.ofConv_mul_comp_apply_of_mem_rightWeightSubcomodule`: the equation
+  $`f(g b) = f(g) \chi(b)` on points.
+* {forward}`GroupLike.antipode_mem_leftWeightSubcomodule_iff` and
+  {forward}`GroupLike.antipode_mem_rightWeightSubcomodule_iff`: the antipode exchanges left and
+  right weight functions of inverse characters.
+* {forward}`TauCeti.Comodule.leftWeightAntipodeHom` and
+  {forward}`TauCeti.Comodule.leftWeightAntipodeInv`: the antipode as mutually inverse comodule
+  morphisms between the left weight functions of $`\chi` and the right weight functions of
+  $`\chi^{-1}`.
+* {forward}`TauCeti.Comodule.inducedGroupLikeLeftRegularHom` and
+  {forward}`TauCeti.Comodule.inducedGroupLikeLeftRegularInv`: the mutually inverse comodule
+  morphisms between the comodule induced from $`\chi` and the functions with
+  $`f(g b) = \chi(b)^{-1} f(g)`, given by $`r \otimes h \mapsto r \cdot S h` and
+  $`f \mapsto 1 \otimes S f`.
+* {forward}`TauCeti.Comodule.induced_groupLike_eq_bot_iff`: the comodule induced from $`\chi` is
+  zero exactly when no nonzero function has right weight $`\chi^{-1}`.
+* {forward}`TauCeti.Comodule.counit_inducedGroupLikeLeftRegularHom`: evaluation at the identity is
+  the counit.
+* {forward}`GroupLike.eq_zero_of_rightWeightSubcomodule_eq_bot`: if no nonzero function has right
+  weight $`\chi`, then a flat comodule of $`H` has no nonzero vector on which $`K` coacts through
+  $`\chi`.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., I.3.3 and II.2.1.
-* J. S. Milne, *Algebraic Groups* (2017), Definition 22.21 and Proposition 22.27.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., I.3.3 and II.2.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Definition 22.21 and Proposition 22.27.
 -/
 
 public section
@@ -123,8 +134,8 @@ namespace GroupLike
 
 open TauCeti TauCeti.Comodule
 
-/-- The antipode of a function `f` has left weight `ψ` exactly when `f` satisfies
-`∑ f₁ ⊗ q f₂ = f ⊗ ψ⁻¹`, that is, `f(g b) = ψ(b)⁻¹ f(g)`. -/
+/-- The antipode of a function {lean}`f` has left weight {lean}`ψ` exactly when {lean}`f` satisfies
+$`\sum f_1 \otimes q(f_2) = f \otimes \psi^{-1}`, that is, $`f(g b) = \psi(b)^{-1} f(g)`. -/
 theorem antipode_mem_leftWeightSubcomodule_iff {ψ : GroupLike R K} {q : H →ₐc[R] K} {f : H} :
     HopfAlgebra.antipode R f ∈ ψ.leftWeightSubcomodule q.toCoalgHom ↔
       (q.toCoalgHom : H →ₗ[R] K).lTensor H (Coalgebra.comul f) = f ⊗ₜ[R] ((ψ⁻¹ : GroupLike R K) : K)
@@ -157,8 +168,9 @@ theorem antipode_mem_leftWeightSubcomodule_iff {ψ : GroupLike R K} {q : H →�
   · rw [key₁, h]
     simp
 
-/-- The antipode on the functions of left weight `χ`, as a comodule morphism to the left regular
-comodule: the inclusion into the regular comodule followed by `Hom.antipodeToLeftRegular`. -/
+/-- The antipode on the functions of left weight {lean}`χ`, as a comodule morphism to the left
+regular comodule: the inclusion into the regular comodule followed by
+{name}`Hom.antipodeToLeftRegular`. -/
 private noncomputable def leftWeightAntipode (χ : GroupLike R K) (q : H →ₐc[R] K) :
     letI := leftRegular R H
     Hom R H (χ.leftWeightSubcomodule q.toCoalgHom) H :=
@@ -169,16 +181,16 @@ private theorem leftWeightAntipode_apply (χ : GroupLike R K) (q : H →ₐc[R] 
     leftWeightAntipode χ q c = HopfAlgebra.antipode R (c : H) := by
   rw [leftWeightAntipode, Hom.antipodeToLeftRegular_apply, Subcomodule.subtype_apply]
 
-/-- The range of `leftWeightAntipode` is the antipode image of the functions of left weight
-`χ`. -/
+/-- The range of {name}`leftWeightAntipode` is the antipode image of the functions of left weight
+{lean}`χ`. -/
 private theorem range_leftWeightAntipode_toLinearMap (χ : GroupLike R K) (q : H →ₐc[R] K) :
     LinearMap.range (letI := leftRegular R H; (leftWeightAntipode χ q).toLinearMap) =
       (χ.leftWeightSubcomodule q.toCoalgHom).toSubmodule.map (HopfAlgebra.antipode R) := by
   rw [leftWeightAntipode, Hom.antipodeToLeftRegular_toLinearMap, LinearMap.range_comp,
     Subcomodule.range_subtype_toLinearMap]
 
-/-- The weight space of `χ` for the restriction of the regular comodule along `q` is the antipode
-image of the functions of left weight `χ⁻¹`. -/
+/-- The weight space of {lean}`χ` for the restriction of the regular comodule along {lean}`q` is the
+antipode image of the functions of left weight $`\chi^{-1}`. -/
 private theorem weightSpace_corestrict_eq_map_antipode (χ : GroupLike R K) (q : H →ₐc[R] K) :
     letI := Corestrict (M := H) q.toCoalgHom
     χ.weightSpace (M := H) =
@@ -197,9 +209,9 @@ private theorem weightSpace_corestrict_eq_map_antipode (χ : GroupLike R K) (q :
       antipode_mem_leftWeightSubcomodule_iff, inv_inv] at hc
     exact hc
 
-/-- The left regular coaction maps the weight space of `χ` for the restriction of the regular
-comodule along `q` into its tensor product with the Hopf algebra: left translations commute with
-right translations. -/
+/-- The left regular coaction maps the weight space of {lean}`χ` for the restriction of the regular
+comodule along {lean}`q` into its tensor product with the Hopf algebra: left translations commute
+with right translations. -/
 private theorem leftRegularCoact_mem_range_weightSpace (χ : GroupLike R K) (q : H →ₐc[R] K)
     {f : H} (hf : f ∈ (letI := Corestrict (M := H) q.toCoalgHom; χ.weightSpace (M := H))) :
     leftRegularCoact R H f ∈ LinearMap.range (TensorProduct.map
@@ -212,10 +224,10 @@ private theorem leftRegularCoact_mem_range_weightSpace (χ : GroupLike R K) (q :
   rw [← leftRegular_coact]
   exact (Hom.range (leftWeightAntipode χ⁻¹ q)).coact_mem (Subcomodule.mem_carrier.mp hf)
 
-/-- The weight space of `χ` for right translation through `q`, as a subcomodule of the left
-regular comodule. It consists of the `f` with `∑ f₁ ⊗ q f₂ = f ⊗ χ`
-(`GroupLike.mem_rightWeightSubcomodule`): the functions with `f(g b) = χ(b) f(g)`, under left
-translation `(a • f)(g) = f(a⁻¹ g)`. -/
+/-- The weight space of {lean}`χ` for right translation through {lean}`q`, as a subcomodule of the
+left regular comodule. It consists of the $`f` with $`\sum f_1 \otimes q(f_2) = f \otimes \chi`
+({forward}`GroupLike.mem_rightWeightSubcomodule`): the functions with $`f(g b) = \chi(b) f(g)`,
+under left translation $`(a \cdot f)(g) = f(a^{-1} g)`. -/
 noncomputable def rightWeightSubcomodule (χ : GroupLike R K) (q : H →ₐc[R] K) :
     letI := leftRegular R H
     Subcomodule R H H :=
@@ -227,15 +239,16 @@ noncomputable def rightWeightSubcomodule (χ : GroupLike R K) (q : H →ₐc[R] 
     rw [leftRegular_coact]
     exact leftRegularCoact_mem_range_weightSpace χ q hf
 
-/-- The underlying submodule of `rightWeightSubcomodule` is the weight space of `χ` for the
-restriction of the regular comodule along `q`. -/
+/-- The underlying submodule of {name}`rightWeightSubcomodule` is the weight space of {lean}`χ` for
+the restriction of the regular comodule along {lean}`q`. -/
 theorem rightWeightSubcomodule_toSubmodule (χ : GroupLike R K) (q : H →ₐc[R] K) :
     letI := Corestrict (M := H) q.toCoalgHom
     letI := leftRegular R H
     (χ.rightWeightSubcomodule q).toSubmodule = χ.weightSpace (M := H) :=
   (rfl)
 
-/-- A function `f` has right weight `χ` exactly when `∑ f₁ ⊗ q f₂ = f ⊗ χ`. -/
+/-- A function {lean}`f` has right weight {lean}`χ` exactly when
+$`\sum f_1 \otimes q(f_2) = f \otimes \chi`. -/
 @[simp]
 theorem mem_rightWeightSubcomodule {χ : GroupLike R K} {q : H →ₐc[R] K} {f : H} :
     f ∈ χ.rightWeightSubcomodule q ↔
@@ -247,8 +260,9 @@ theorem mem_rightWeightSubcomodule {χ : GroupLike R K} {q : H →ₐc[R] K} {f 
   rw [h, GroupLike.mem_weightSpace, corestrict_coact_apply, ← LinearMap.lTensor_def,
     instSelf_coact, CoalgHom.toLinearMap_eq_ofClass]
 
-/-- A function `f` has right weight `χ` exactly when `(id ⊗ q) (Δ f) = f ⊗ χ`, where `id ⊗ q`
-is the tensor product of the algebra maps: this form is multiplicative in `f`. -/
+/-- A function {lean}`f` has right weight {lean}`χ` exactly when
+$`(id \otimes q) (\Delta f) = f \otimes \chi`, where $`id \otimes q` is the tensor product of the
+algebra maps: this form is multiplicative in {lean}`f`. -/
 theorem mem_rightWeightSubcomodule_iff_map_comul {χ : GroupLike R K} {q : H →ₐc[R] K} {f : H} :
     f ∈ χ.rightWeightSubcomodule q ↔
       Algebra.TensorProduct.map (AlgHom.id R H) (q : H →ₐ[R] K) (Coalgebra.comul f) =
@@ -258,23 +272,23 @@ theorem mem_rightWeightSubcomodule_iff_map_comul {χ : GroupLike R K} {q : H →
   -- The coalgebra map and the algebra map of `q` have the same underlying linear map.
   rfl
 
-/-- The antipode of a function `c` has right weight `χ` exactly when `c` has left weight
-`χ⁻¹`. -/
+/-- The antipode of a function {lean}`c` has right weight {lean}`χ` exactly when {lean}`c` has left
+weight $`\chi^{-1}`. -/
 theorem antipode_mem_rightWeightSubcomodule_iff {χ : GroupLike R K} {q : H →ₐc[R] K} {c : H} :
     HopfAlgebra.antipode R c ∈ χ.rightWeightSubcomodule q ↔
       c ∈ χ⁻¹.leftWeightSubcomodule q.toCoalgHom := by
   rw [mem_rightWeightSubcomodule, ← inv_inv χ, ← antipode_mem_leftWeightSubcomodule_iff,
     TauCeti.HopfAlgebra.antipode_antipode, inv_inv]
 
-/-- The constant function `1` has trivial right weight. -/
+/-- The constant function $`1` has trivial right weight. -/
 theorem one_mem_rightWeightSubcomodule (q : H →ₐc[R] K) :
     (1 : H) ∈ (1 : GroupLike R K).rightWeightSubcomodule q := by
   rw [mem_rightWeightSubcomodule, Bialgebra.comul_one, Algebra.TensorProduct.one_def,
     LinearMap.lTensor_tmul]
   simp
 
-/-- **Weights add under multiplication.** The product of functions of right weights `χ` and `ψ`
-has right weight `χ * ψ`. -/
+/-- *Weights add under multiplication.* The product of functions of right weights {lean}`χ` and
+{lean}`ψ` has right weight $`\chi \cdot \psi`. -/
 theorem mul_mem_rightWeightSubcomodule {χ ψ : GroupLike R K} {q : H →ₐc[R] K} {a b : H}
     (ha : a ∈ χ.rightWeightSubcomodule q) (hb : b ∈ ψ.rightWeightSubcomodule q) :
     a * b ∈ (χ * ψ).rightWeightSubcomodule q := by
@@ -282,7 +296,7 @@ theorem mul_mem_rightWeightSubcomodule {χ ψ : GroupLike R K} {q : H →ₐc[R]
   rw [mem_rightWeightSubcomodule_iff_map_comul] at ha hb ⊢
   rw [Bialgebra.comul_mul, map_mul, ha, hb, Algebra.TensorProduct.tmul_mul_tmul, val_mul]
 
-/-- The `n`th power of a function of right weight `χ` has right weight `χ ^ n`. -/
+/-- The {lean}`n`th power of a function of right weight {lean}`χ` has right weight $`\chi^n`. -/
 theorem pow_mem_rightWeightSubcomodule {χ : GroupLike R K} {q : H →ₐc[R] K} {a : H}
     (ha : a ∈ χ.rightWeightSubcomodule q) (n : ℕ) :
     a ^ n ∈ (χ ^ n).rightWeightSubcomodule q := by
@@ -294,16 +308,16 @@ theorem pow_mem_rightWeightSubcomodule {χ : GroupLike R K} {q : H →ₐc[R] K}
     rw [pow_succ, pow_succ]
     exact mul_mem_rightWeightSubcomodule ih ha
 
-/-- **Characters are weight functions.** A character `g` of `H`, as a function, has right weight
-its restriction `q g` along `q`: it satisfies `g(x b) = g(b) g(x)`. -/
+/-- *Characters are weight functions.* A character {lean}`g` of {lean}`H`, as a function, has right
+weight its restriction {lean}`q g` along {lean}`q`: it satisfies $`g(x b) = g(b) g(x)`. -/
 theorem val_mem_rightWeightSubcomodule_mapGroupLike (g : GroupLike R H) (q : H →ₐc[R] K) :
     (g : H) ∈ (q.mapGroupLike g).rightWeightSubcomodule q := by
   rw [mem_rightWeightSubcomodule, g.isGroupLikeElem_val.comul_eq_tmul_self,
     LinearMap.lTensor_tmul, BialgHom.val_mapGroupLike]
   rfl
 
-/-- **Twisting by a character.** Multiplying by a character `g` of `H` shifts the right weight
-by the restriction `q g` of `g` along `q`. -/
+/-- *Twisting by a character.* Multiplying by a character {lean}`g` of {lean}`H` shifts the right
+weight by the restriction {lean}`q g` of {lean}`g` along {lean}`q`. -/
 theorem mul_val_mem_rightWeightSubcomodule_iff {χ : GroupLike R K} {q : H →ₐc[R] K}
     (g : GroupLike R H) {f : H} :
     f * (g : H) ∈ (χ * q.mapGroupLike g).rightWeightSubcomodule q ↔
@@ -315,14 +329,17 @@ theorem mul_val_mem_rightWeightSubcomodule_iff {χ : GroupLike R K} {q : H →�
   rwa [mul_assoc f, ← val_mul, mul_inv_cancel, val_one, mul_one, map_inv,
     mul_inv_cancel_right] at h'
 
-/-- **Weight functions along a morphism of pairs.** Let `e : H →ₐc[R] H'` and `e' : K →ₐc[R] K'`
-be morphisms of Hopf algebras with `q' ∘ e = e' ∘ q`. If `f` has right weight `χ` along `q`, then
-`e f` has right weight `e' χ` along `q'`.
+/-- *Weight functions along a morphism of pairs.* Let {lean}`e : H →ₐc[R] H'` and
+{lean}`e' : K →ₐc[R] K'` be morphisms of Hopf algebras with $`q' \circ e = e' \circ q`. If {lean}`f`
+has right weight {lean}`χ` along {lean}`q`, then {lean}`e f` has right weight {lean}`e' χ` along
+{lean}`q'`.
 
-When `K` and `K'` are commutative and `q` and `q'` are surjective, so that `B = Spec K` and
-`B' = Spec K'` are closed subgroups of `G = Spec H` and `G' = Spec H'`, the square is a morphism of
-affine group schemes `φ : G' → G` which carries `B'` into `B`, and the statement is that the
-function `f ∘ φ` satisfies `(f ∘ φ)(g b) = χ(φ(b)) (f ∘ φ)(g)` for `b` in `B'`. -/
+When {lean}`K` and {lean}`K'` are commutative and {lean}`q` and {lean}`q'` are surjective, so that
+$`B = \operatorname{Spec} K` and $`B' = \operatorname{Spec} K'` are closed subgroups of
+$`G = \operatorname{Spec} H` and $`G' = \operatorname{Spec} H'`, the square is a morphism of affine
+group schemes $`\varphi : G' \to G` which carries $`B'` into $`B`, and the statement is that the
+function $`f \circ \varphi` satisfies
+$`(f \circ \varphi)(g b) = \chi(\varphi(b)) (f \circ \varphi)(g)` for $`b` in $`B'`. -/
 theorem _root_.BialgHom.map_mem_rightWeightSubcomodule_mapGroupLike {H' K' : Type*}
     [CommSemiring H'] [HopfAlgebra R H'] [Module.Flat R H'] [Semiring K'] [HopfAlgebra R K']
     {χ : GroupLike R K} (e : H →ₐc[R] H') (e' : K →ₐc[R] K') {q : H →ₐc[R] K} {q' : H' →ₐc[R] K'}
@@ -344,8 +361,8 @@ theorem _root_.BialgHom.map_mem_rightWeightSubcomodule_mapGroupLike {H' K' : Typ
       rw [hf, Algebra.TensorProduct.map_tmul, BialgHom.val_mapGroupLike, BialgHom.coe_toAlgHom,
         BialgHom.coe_toAlgHom]
 
-/-- A product of powers `∏ i ∈ s, x i ^ m i` of functions of right weight `χ` has right weight
-`χ ^ ∑ i ∈ s, m i`. -/
+/-- A product of powers {lean}`∏ i ∈ s, x i ^ m i` of functions of right weight {lean}`χ` has right
+weight {lean}`χ ^ ∑ i ∈ s, m i`. -/
 theorem prod_pow_mem_rightWeightSubcomodule {σ : Type*} {χ : GroupLike R K} {q : H →ₐc[R] K}
     {x : σ → H} (hx : ∀ i, x i ∈ χ.rightWeightSubcomodule q) (m : σ → ℕ) (s : Finset σ) :
     ∏ i ∈ s, x i ^ m i ∈ (χ ^ ∑ i ∈ s, m i).rightWeightSubcomodule q := by
@@ -358,8 +375,8 @@ theorem prod_pow_mem_rightWeightSubcomodule {σ : Type*} {χ : GroupLike R K} {q
     rw [Finset.prod_insert ha, Finset.sum_insert ha, pow_add]
     exact mul_mem_rightWeightSubcomodule (pow_mem_rightWeightSubcomodule (hx a) _) ih
 
-/-- **Homogeneous polynomials in weight functions.** A homogeneous polynomial of degree `d`,
-evaluated at functions of right weight `χ`, has right weight `χ ^ d`. -/
+/-- *Homogeneous polynomials in weight functions.* A homogeneous polynomial of degree {lean}`d`,
+evaluated at functions of right weight {lean}`χ`, has right weight $`\chi^d`. -/
 theorem aeval_mem_rightWeightSubcomodule {σ : Type*} {χ : GroupLike R K} {q : H →ₐc[R] K}
     {x : σ → H} (hx : ∀ i, x i ∈ χ.rightWeightSubcomodule q) {p : MvPolynomial σ R} {d : ℕ}
     (hp : p.IsHomogeneous d) :
@@ -370,9 +387,10 @@ theorem aeval_mem_rightWeightSubcomodule {σ : Type*} {χ : GroupLike R K} {q : 
   rw [← Algebra.smul_def, hp.degree_eq_sum_deg_support hm]
   exact SMulMemClass.smul_mem _ (prod_pow_mem_rightWeightSubcomodule hx m m.support)
 
-/-- **Weight functions on points.** A function `f` of right weight `χ` satisfies
-`f(g b) = f(g) χ(b)` for all points `g : H →ₐ[R] A` and `b : K →ₐ[R] A` with values in a
-commutative `R`-algebra `A`; here `g b` is the convolution product of `g` with `b ∘ q`. -/
+/-- *Weight functions on points.* A function {lean}`f` of right weight {lean}`χ` satisfies
+$`f(g b) = f(g) \chi(b)` for all points {lean}`g : H →ₐ[R] A` and {lean}`b : K →ₐ[R] A` with values
+in a commutative {lean}`R`-algebra {lean}`A`; here $`g b` is the convolution product of {lean}`g`
+with $`b \circ q`. -/
 theorem ofConv_mul_comp_apply_of_mem_rightWeightSubcomodule {χ : GroupLike R K}
     {q : H →ₐc[R] K} {f : H} (hf : f ∈ χ.rightWeightSubcomodule q) {A : Type*} [CommSemiring A]
     [Algebra R A] (g : WithConv (H →ₐ[R] A)) (b : K →ₐ[R] A) :
@@ -390,7 +408,8 @@ theorem ofConv_mul_comp_apply_of_mem_rightWeightSubcomodule {χ : GroupLike R K}
     Algebra.TensorProduct.lift_tmul] at h
   exact h
 
-/-- For the identity morphism the functions of right weight `χ` are the multiples of `χ`. -/
+/-- For the identity morphism the functions of right weight {lean}`χ` are the multiples of
+{lean}`χ`. -/
 theorem mem_rightWeightSubcomodule_id_iff {χ : GroupLike R H} {f : H} :
     f ∈ χ.rightWeightSubcomodule (BialgHom.id R H) ↔ f ∈ Submodule.span R {(χ : H)} := by
   rw [mem_rightWeightSubcomodule, Submodule.mem_span_singleton]
@@ -403,9 +422,9 @@ theorem mem_rightWeightSubcomodule_id_iff {χ : GroupLike R H} {f : H} :
   · rintro ⟨r, rfl⟩
     simp [TensorProduct.smul_tmul']
 
-/-- For the identity morphism the functions of right weight `χ⁻¹` have weight `χ` in the left
-regular comodule: the comodule induced from `χ` along the identity is the line spanned by `χ⁻¹`,
-with coaction through `χ`. -/
+/-- For the identity morphism the functions of right weight $`\chi^{-1}` have weight {lean}`χ` in
+the left regular comodule: the comodule induced from {lean}`χ` along the identity is the line
+spanned by $`\chi^{-1}`, with coaction through {lean}`χ`. -/
 theorem rightWeightSubcomodule_id_le_weightSubcomodule (χ : GroupLike R H) :
     letI := leftRegular R H
     χ⁻¹.rightWeightSubcomodule (BialgHom.id R H) ≤ χ.weightSubcomodule (M := H) := by
@@ -422,9 +441,9 @@ namespace TauCeti.Comodule
 
 variable (χ : GroupLike R K) (q : H →ₐc[R] K)
 
-/-- **The antipode exchanges left and right weight functions.** The antipode is a comodule
-morphism from the functions with `F(b g) = χ(b) F(g)` under right translation to the functions
-with `f(g b) = χ(b)⁻¹ f(g)` under left translation. -/
+/-- *The antipode exchanges left and right weight functions.* The antipode is a comodule
+morphism from the functions with $`F(b g) = \chi(b) F(g)` under right translation to the functions
+with $`f(g b) = \chi(b)^{-1} f(g)` under left translation. -/
 noncomputable def leftWeightAntipodeHom :
     Hom R H (χ.leftWeightSubcomodule q.toCoalgHom) (χ⁻¹.rightWeightSubcomodule q) :=
   letI := leftRegular R H
@@ -433,16 +452,16 @@ noncomputable def leftWeightAntipodeHom :
       inv_inv]
     exact c.property
 
-/-- The comparison `leftWeightAntipodeHom` is the antipode. -/
+/-- The comparison {name}`leftWeightAntipodeHom` is the antipode. -/
 @[simp]
 theorem coe_leftWeightAntipodeHom_apply (c : χ.leftWeightSubcomodule q.toCoalgHom) :
     (leftWeightAntipodeHom χ q c : H) = HopfAlgebra.antipode R (c : H) := by
   let _ := leftRegular R H
   rw [leftWeightAntipodeHom, Hom.codRestrict_apply, GroupLike.leftWeightAntipode_apply]
 
-/-- The antipode on the functions of right weight `χ`, as a comodule morphism to the regular
+/-- The antipode on the functions of right weight {lean}`χ`, as a comodule morphism to the regular
 comodule: the inclusion into the left regular comodule followed by
-`Hom.antipodeOfLeftRegular`. -/
+{name}`Hom.antipodeOfLeftRegular`. -/
 private noncomputable def rightWeightAntipode : Hom R H (χ.rightWeightSubcomodule q) H :=
   Hom.antipodeOfLeftRegular
     (letI := leftRegular R H; Subcomodule.subtype (χ.rightWeightSubcomodule q))
@@ -453,16 +472,16 @@ private theorem rightWeightAntipode_apply (f : χ.rightWeightSubcomodule q) :
   let _ := leftRegular R H
   rw [Subcomodule.subtype_apply]
 
-/-- The antipode, as a comodule morphism from the functions with `f(g b) = χ(b)⁻¹ f(g)` under
-left translation to the functions with `F(b g) = χ(b) F(g)` under right translation. It is
-inverse to `leftWeightAntipodeHom`. -/
+/-- The antipode, as a comodule morphism from the functions with $`f(g b) = \chi(b)^{-1} f(g)` under
+left translation to the functions with $`F(b g) = \chi(b) F(g)` under right translation. It is
+inverse to {name}`leftWeightAntipodeHom`. -/
 noncomputable def leftWeightAntipodeInv :
     Hom R H (χ⁻¹.rightWeightSubcomodule q) (χ.leftWeightSubcomodule q.toCoalgHom) :=
   (rightWeightAntipode χ⁻¹ q).codRestrict (χ.leftWeightSubcomodule q.toCoalgHom) fun f ↦ by
     rw [rightWeightAntipode_apply, GroupLike.antipode_mem_leftWeightSubcomodule_iff]
     exact GroupLike.mem_rightWeightSubcomodule.mp f.property
 
-/-- The comparison `leftWeightAntipodeInv` is the antipode. -/
+/-- The comparison {name}`leftWeightAntipodeInv` is the antipode. -/
 @[simp]
 theorem coe_leftWeightAntipodeInv_apply (f : χ⁻¹.rightWeightSubcomodule q) :
     (leftWeightAntipodeInv χ q f : H) = HopfAlgebra.antipode R (f : H) := by
@@ -481,15 +500,16 @@ theorem leftWeightAntipodeHom_leftWeightAntipodeInv (f : χ⁻¹.rightWeightSubc
     leftWeightAntipodeHom χ q (leftWeightAntipodeInv χ q f) = f :=
   Subtype.ext <| by simp [TauCeti.HopfAlgebra.antipode_antipode]
 
-/-- **Induction of a character, under left translation.** The comodule induced from the base
-ring, on which `K` coacts through the group-like element `χ`, is the comodule of functions with
-`f(g b) = χ(b)⁻¹ f(g)` under left translation. The morphism is `r ⊗ h ↦ r • S h`. -/
+/-- *Induction of a character, under left translation.* The comodule induced from the base ring, on
+which {lean}`K` coacts through the group-like element {lean}`χ`, is the comodule of functions with
+$`f(g b) = \chi(b)^{-1} f(g)` under left translation. The morphism is
+$`r \otimes h \mapsto r \cdot S h`. -/
 noncomputable def inducedGroupLikeLeftRegularHom :
     letI := groupLike (R := R) (C := K) (M := R) χ
     Hom R H (induced q.toCoalgHom R) (χ⁻¹.rightWeightSubcomodule q) :=
   (leftWeightAntipodeHom χ q).comp (inducedGroupLikeHom q.toCoalgHom χ)
 
-/-- The comparison `inducedGroupLikeLeftRegularHom` sends `r ⊗ h` to `r • S h`. -/
+/-- The comparison {name}`inducedGroupLikeLeftRegularHom` sends $`r \otimes h` to $`r \cdot S h`. -/
 @[simp]
 theorem coe_inducedGroupLikeLeftRegularHom_apply
     (t : letI := groupLike (R := R) (C := K) (M := R) χ; induced q.toCoalgHom R) :
@@ -498,14 +518,14 @@ theorem coe_inducedGroupLikeLeftRegularHom_apply
       HopfAlgebra.antipode R (TensorProduct.lid R H (t : R ⊗[R] H)) := by
   simp [inducedGroupLikeLeftRegularHom]
 
-/-- The inverse comparison `f ↦ 1 ⊗ S f`, from the functions with `f(g b) = χ(b)⁻¹ f(g)` to the
-comodule induced from the character `χ`. -/
+/-- The inverse comparison $`f \mapsto 1 \otimes S f`, from the functions with
+$`f(g b) = \chi(b)^{-1} f(g)` to the comodule induced from the character {lean}`χ`. -/
 noncomputable def inducedGroupLikeLeftRegularInv :
     letI := groupLike (R := R) (C := K) (M := R) χ
     Hom R H (χ⁻¹.rightWeightSubcomodule q) (induced q.toCoalgHom R) :=
   (inducedGroupLikeInv q.toCoalgHom χ).comp (leftWeightAntipodeInv χ q)
 
-/-- The comparison `inducedGroupLikeLeftRegularInv` sends `f` to `1 ⊗ S f`. -/
+/-- The comparison {name}`inducedGroupLikeLeftRegularInv` sends {lean}`f` to $`1 \otimes S f`. -/
 @[simp]
 theorem coe_inducedGroupLikeLeftRegularInv_apply (f : χ⁻¹.rightWeightSubcomodule q) :
     letI := groupLike (R := R) (C := K) (M := R) χ
@@ -522,15 +542,15 @@ theorem inducedGroupLikeLeftRegularInv_inducedGroupLikeLeftRegularHom
   simp [inducedGroupLikeLeftRegularInv, inducedGroupLikeLeftRegularHom]
 
 /-- The two comparisons are inverse to each other on the functions with
-`f(g b) = χ(b)⁻¹ f(g)`. -/
+$`f(g b) = \chi(b)^{-1} f(g)`. -/
 @[simp]
 theorem inducedGroupLikeLeftRegularHom_inducedGroupLikeLeftRegularInv
     (f : χ⁻¹.rightWeightSubcomodule q) :
     inducedGroupLikeLeftRegularHom χ q (inducedGroupLikeLeftRegularInv χ q f) = f := by
   simp [inducedGroupLikeLeftRegularInv, inducedGroupLikeLeftRegularHom]
 
-/-- **Vanishing of an induced comodule.** The comodule induced from a character `χ` is zero
-exactly when there is no nonzero function with `f(g b) = χ(b)⁻¹ f(g)`. -/
+/-- *Vanishing of an induced comodule.* The comodule induced from a character {lean}`χ` is zero
+exactly when there is no nonzero function with $`f(g b) = \chi(b)^{-1} f(g)`. -/
 theorem induced_groupLike_eq_bot_iff :
     letI := groupLike (R := R) (C := K) (M := R) χ
     induced q.toCoalgHom R = ⊥ ↔ χ⁻¹.rightWeightSubcomodule q = ⊥ := by
@@ -552,8 +572,8 @@ theorem induced_groupLike_eq_bot_iff :
     rw [coe_inducedGroupLikeLeftRegularInv_apply, h0, map_zero, TensorProduct.tmul_zero] at ht'
     exact Subcomodule.mem_bot.mpr ht'.symm
 
-/-- The comparison from the comodule induced from `χ` to the functions with
-`f(g b) = χ(b)⁻¹ f(g)` is bijective. -/
+/-- The comparison from the comodule induced from {lean}`χ` to the functions with
+$`f(g b) = \chi(b)^{-1} f(g)` is bijective. -/
 theorem inducedGroupLikeLeftRegularHom_bijective :
     letI := groupLike (R := R) (C := K) (M := R) χ
     Function.Bijective (inducedGroupLikeLeftRegularHom χ q) :=
@@ -561,8 +581,8 @@ theorem inducedGroupLikeLeftRegularHom_bijective :
     inducedGroupLikeLeftRegularInv_inducedGroupLikeLeftRegularHom χ q,
     inducedGroupLikeLeftRegularHom_inducedGroupLikeLeftRegularInv χ q⟩
 
-/-- The comparison from the functions with `f(g b) = χ(b)⁻¹ f(g)` to the comodule induced from
-`χ` is bijective. -/
+/-- The comparison from the functions with $`f(g b) = \chi(b)^{-1} f(g)` to the comodule induced
+from {lean}`χ` is bijective. -/
 theorem inducedGroupLikeLeftRegularInv_bijective :
     letI := groupLike (R := R) (C := K) (M := R) χ
     Function.Bijective (inducedGroupLikeLeftRegularInv χ q) :=
@@ -570,9 +590,9 @@ theorem inducedGroupLikeLeftRegularInv_bijective :
     inducedGroupLikeLeftRegularHom_inducedGroupLikeLeftRegularInv χ q,
     inducedGroupLikeLeftRegularInv_inducedGroupLikeLeftRegularHom χ q⟩
 
-/-- **Evaluation at the identity is the counit.** Under the identification of the comodule
-induced from `χ` with the functions with `f(g b) = χ(b)⁻¹ f(g)`, the counit of Frobenius
-reciprocity `inducedEval` is the counit of `H`. -/
+/-- *Evaluation at the identity is the counit.* Under the identification of the comodule induced
+from {lean}`χ` with the functions with $`f(g b) = \chi(b)^{-1} f(g)`, the counit of Frobenius
+reciprocity {name}`inducedEval` is the counit of {lean}`H`. -/
 theorem counit_inducedGroupLikeLeftRegularHom
     (t : letI := groupLike (R := R) (C := K) (M := R) χ; induced q.toCoalgHom R) :
     letI := groupLike (R := R) (C := K) (M := R) χ
@@ -596,10 +616,11 @@ variable [CommRing R] [CommRing H] [HopfAlgebra R H] [Module.Flat R H]
 variable [Semiring K] [HopfAlgebra R K]
 variable {M : Type*} [AddCommGroup M] [Module R M] [Comodule R H M] [Module.Flat R M]
 
-/-- **No semi-invariant functions, no semi-invariant vectors.** If no nonzero function in `H` has
-right weight `χ`, then a flat comodule `M` of `H` has no nonzero vector on which `K` coacts
-through `χ`: a vector `m` whose coaction, restricted along `q`, is `m ⊗ χ`, vanishes. Indeed the
-coefficients of such a vector are functions of right weight `χ`. -/
+/-- *No semi-invariant functions, no semi-invariant vectors.* If no nonzero function in {lean}`H`
+has right weight {lean}`χ`, then a flat comodule {lean}`M` of {lean}`H` has no nonzero vector on
+which {lean}`K` coacts through {lean}`χ`: a vector {lean}`m` whose coaction, restricted along
+{lean}`q`, is $`m \otimes \chi`, vanishes. Indeed the coefficients of such a vector are functions of
+right weight {lean}`χ`. -/
 theorem eq_zero_of_rightWeightSubcomodule_eq_bot {χ : GroupLike R K} {q : H →ₐc[R] K}
     (h : χ.rightWeightSubcomodule q = ⊥) {m : M}
     (hm : (q.toCoalgHom : H →ₗ[R] K).lTensor M (coact m) = m ⊗ₜ[R] (χ : K)) :

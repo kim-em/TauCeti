@@ -11,6 +11,8 @@ public import TauCeti.Algebra.Coalgebra.Subcomodule.Quotient
 public import Mathlib.Algebra.Category.ModuleCat.Kernels
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels
 
+set_option doc.verso true
+
 /-!
 # Kernels and cokernels of comodules
 
@@ -20,9 +22,10 @@ These concrete constructions satisfy the categorical universal properties, and t
 forgetful functor to modules preserves them. This allows exact sequences of representations
 to be computed on their underlying modules.
 
-The constructions use `Subcomodule.subtype`, `Comodule.Hom.codRestrict`, and
-`Subcomodule.liftQ`. The categorical packaging follows Mathlib's
-`ModuleCat.kernelIsLimit` and `ModuleCat.cokernelIsColimit`.
+The constructions use {name (full := TauCeti.Subcomodule.subtype)}`Subcomodule.subtype`,
+{name (full := TauCeti.Comodule.Hom.codRestrict)}`Comodule.Hom.codRestrict`, and
+{name (full := TauCeti.Subcomodule.liftQ)}`Subcomodule.liftQ`. The categorical packaging follows
+Mathlib's {name}`ModuleCat.kernelIsLimit` and {name}`ModuleCat.cokernelIsColimit`.
 -/
 
 public section

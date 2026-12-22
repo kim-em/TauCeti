@@ -9,16 +9,18 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Cofree.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Preadditive
 public import Mathlib.CategoryTheory.Adjunction.Basic
 
+set_option doc.verso true
+
 /-!
 # The cofree comodule adjunction
 
-Tensoring a module with a coalgebra defines a functor right adjoint to the forgetful
-functor from comodules. Its unit is the coaction, and its counit applies the coalgebra
-counit to the tensor factor. This packages `Comodule.Hom.cofreeEquiv` as a categorical
-adjunction, so that preservation of limits and injectivity can be used categorically.
+Tensoring a module with a coalgebra defines a functor right adjoint to the forgetful functor from
+comodules. Its unit is the coaction, and its counit applies the coalgebra counit to the tensor
+factor. This packages {name (full := TauCeti.Comodule.Hom.cofreeEquiv)}`Comodule.Hom.cofreeEquiv` as
+a categorical adjunction, so that preservation of limits and injectivity can be used categorically.
 
-The construction uses the cofree universal property from Sweedler, *Hopf Algebras*,
-Chapter 2, and Mathlib's `Adjunction.mkOfHomEquiv`.
+The construction uses the cofree universal property from Sweedler, _Hopf Algebras_, Chapter 2, and
+Mathlib's {name (full := CategoryTheory.Adjunction.mkOfHomEquiv)}`Adjunction.mkOfHomEquiv`.
 -/
 
 public section
@@ -35,7 +37,7 @@ variable (R : Type u) (C : Type v) [CommRing R]
 
 attribute [local instance] Comodule.cofree
 
-/-- The cofree functor sends `M` to `M ⊗ C` and a linear map `f` to `f ⊗ id`. -/
+/-- The cofree functor sends $`M` to $`M \otimes C` and a linear map $`f` to $`f \otimes id`. -/
 -- Expose the functor so its tensor-product carrier can occur in downstream signatures.
 @[expose] noncomputable def cofreeFunctor :
     ModuleCat.{max v w} R ⥤ ComoduleCat.{u, v, max v w} R C where

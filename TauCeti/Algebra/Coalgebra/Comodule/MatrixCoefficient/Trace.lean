@@ -9,16 +9,18 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Convolution.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Basic
 public import Mathlib.LinearAlgebra.Trace
 
+set_option doc.verso true
+
 /-!
 # Matrix coefficients and the trace pairing
 
-For a finite free comodule, the coefficient map from `M* ⊗ M` is dual to the
+For a finite free comodule, the coefficient map from $`M^* \otimes M` is dual to the
 convolution action under the trace pairing on endomorphisms. This comparison
 allows density of the convolution action to detect linear relations among coefficients.
 
 ## References
 
-* M. Sweedler, *Hopf Algebras*, Chapter 2.
+* M. Sweedler, _Hopf Algebras_, Chapter 2.
 -/
 
 public section

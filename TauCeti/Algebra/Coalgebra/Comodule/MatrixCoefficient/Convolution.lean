@@ -10,27 +10,30 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Convolution.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Matrix
 public import TauCeti.LinearAlgebra.Matrix.Triangular
 import Mathlib.RingTheory.Nilpotent.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The matrix of the convolution action in a basis
 
-A linear functional `f` on a coalgebra `C` acts on every `C`-comodule `M` by contracting the
-coaction, `m ↦ ∑ f(m₍₁₎) m₍₀₎` (`TauCeti.Comodule.convolutionAction`). When `M` has a finite basis
-`b`, the matrix of this endomorphism is obtained by applying `f` to every entry of the coefficient
-matrix of `b`.
+A linear functional $`f` on a coalgebra $`C` acts on every $`C`-comodule $`M` by contracting the
+coaction, $`m \mapsto \sum f(m_{(1)})\, m_{(0)}` ({name}`TauCeti.Comodule.convolutionAction`). When
+$`M` has a finite basis $`b`, the matrix of this endomorphism is obtained by applying $`f` to every
+entry of the coefficient matrix of $`b`.
 
 For the coordinate ring of an affine group this covers at once the action of a point (an algebra
-homomorphism `f`) and the differentiated action of a tangent vector at the identity (a derivation
-`f` at the counit). In particular, if the coefficient matrix is upper unitriangular and `f`
-vanishes at `1`, as a tangent vector does, and as the difference of a point and the counit does,
-then `f` acts by a strictly upper-triangular matrix, hence nilpotently.
+homomorphism $`f`) and the differentiated action of a tangent vector at the identity (a derivation
+$`f` at the counit). In particular, if the coefficient matrix is upper unitriangular and $`f`
+vanishes at $`1`, as a tangent vector does, and as the difference of a point and the counit does,
+then $`f` acts by a strictly upper-triangular matrix, hence nilpotently.
 
 ## Main declarations
 
-* `Module.Basis.toMatrix_convolutionAction`: the matrix of the action of a functional is the
-  coefficient matrix with the functional applied entrywise.
-* `Module.Basis.isNilpotent_convolutionAction_of_isUpperUnitriangular`: a functional vanishing
-  at `1` acts nilpotently on a comodule with an upper-unitriangular coefficient matrix.
+* {forward}`Module.Basis.toMatrix_convolutionAction`: the matrix of the action of a functional is
+  the coefficient matrix with the functional applied entrywise.
+* {forward}`Module.Basis.isNilpotent_convolutionAction_of_isUpperUnitriangular`: a functional
+  vanishing at $`1` acts nilpotently on a comodule with an upper-unitriangular coefficient matrix.
 -/
 
 public section
@@ -48,9 +51,9 @@ variable [CommSemiring R] [AddCommMonoid C] [Module R C] [Coalgebra R C]
 variable [AddCommMonoid M] [Module R M] [Comodule R C M]
 variable [Fintype ι] [DecidableEq ι]
 
-/-- **The matrix of the convolution action.** In a finite basis `b` of a comodule, the matrix of
-the action of a linear functional `f` on the coalgebra is the coefficient matrix of `b` with `f`
-applied to every entry. -/
+/-- *The matrix of the convolution action.* In a finite basis {lean}`b` of a comodule, the matrix of
+the action of a linear functional {lean}`f` on the coalgebra is the coefficient matrix of {lean}`b`
+with {lean}`f` applied to every entry. -/
 @[simp]
 theorem _root_.Module.Basis.toMatrix_convolutionAction (b : Basis ι R M)
     (f : WithConv (C →ₗ[R] R)) :
@@ -69,10 +72,10 @@ variable [CommSemiring R] [AddCommMonoid C] [Module R C] [One C] [Coalgebra R C]
 variable [AddCommMonoid M] [Module R M] [Comodule R C M]
 variable [Finite ι] [LinearOrder ι]
 
-/-- **A functional vanishing at `1` acts nilpotently on a unitriangular comodule.** If the
+/-- *A functional vanishing at $`1` acts nilpotently on a unitriangular comodule.* If the
 coefficient matrix of a finite basis of a comodule is upper unitriangular, then every linear
-functional `f` on the coalgebra with `f 1 = 0` acts by a strictly upper-triangular matrix in that
-basis, so its action is nilpotent. -/
+functional {lean}`f` on the coalgebra with {lean}`f 1 = 0` acts by a strictly upper-triangular
+matrix in that basis, so its action is nilpotent. -/
 theorem _root_.Module.Basis.isNilpotent_convolutionAction_of_isUpperUnitriangular
     (b : Basis ι R M) (hb : (coefficientMatrix (C := C) b).IsUpperUnitriangular)
     {f : WithConv (C →ₗ[R] R)} (hf : f.ofConv 1 = 0) :

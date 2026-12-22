@@ -11,39 +11,42 @@ import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 import TauCeti.LinearAlgebra.TensorProduct.Basis
 import TauCeti.LinearAlgebra.TensorProduct.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix coefficients against functionals vanishing on a subspace
 
-Let `M` be a right comodule over a coalgebra `C` over a field `k`, and `W ≤ M` a subspace. Write
-`q : M → M ⧸ W` for the quotient map. The matrix coefficients `c(ψ ∘ q, m)`, for functionals
-`ψ` on `M ⧸ W`, measure how far the coaction moves `m` out of `W`.
+Let $`M` be a right comodule over a coalgebra $`C` over a field $`k`, and $`W \le M` a subspace.
+Write $`q : M \to M / W` for the quotient map. The matrix coefficients $`c(\psi \circ q, m)`, for
+functionals $`\psi` on $`M / W`, measure how far the coaction moves $`m` out of $`W`.
 
-* The coaction of `m` lies in `W ⊗ C` exactly when all these coefficients vanish.
-* An algebra-valued point `g` carries `A ⊗ W` into itself exactly when `g` kills these
-  coefficients for every `w ∈ W`.
+* The coaction of $`m` lies in $`W \otimes C` exactly when all these coefficients vanish.
+* An algebra-valued point $`g` carries $`A \otimes W` into itself exactly when $`g` kills these
+  coefficients for every $`w \in W`.
 
 These are the coordinate descriptions of subcomodules and of the stabilizer of a subspace.
 
 ## Main declarations
 
-* `Submodule.coact_mem_range_iff_forall_matrixCoefficient_eq_zero`: over a field, the coaction
-  of `m` lies in `W ⊗ C` exactly when `m` has no matrix coefficient against a functional
-  vanishing on `W`.
-* `Submodule.coact_mem_range_of_forall_coactComponent_mem`: a subspace stable under every
+* {forward}`Submodule.coact_mem_range_iff_forall_matrixCoefficient_eq_zero`: over a field, the
+  coaction of $`m` lies in $`W \otimes C` exactly when $`m` has no matrix coefficient against a
+  functional vanishing on $`W`.
+* {forward}`Submodule.coact_mem_range_of_forall_coactComponent_mem`: a subspace stable under every
   contraction of the coaction contains the full coaction in its tensor-product image.
-* `Submodule.matrixCoefficient_eq_zero_of_mem_dualAnnihilator`: over any commutative semiring, if
-  the coaction of `m` lies in `W ⊗ C`, then `m` has no matrix coefficient against a functional
-  vanishing on `W`.
-* `Submodule.apply_matrixCoefficient_comp_mkQ_eq_zero_of_endOfPoint_mem_baseChange`: over any
-  commutative ring, if a point carries `1 ⊗ m` into `A ⊗ W`, it kills the matrix coefficients of
-  `m` against functionals vanishing on `W`.
-* `Submodule.mapsTo_endOfPoint_baseChange_iff`: a point preserves `A ⊗ W` exactly when it
-  kills those matrix coefficients.
+* {forward}`Submodule.matrixCoefficient_eq_zero_of_mem_dualAnnihilator`: over any commutative
+  semiring, if the coaction of $`m` lies in $`W \otimes C`, then $`m` has no matrix coefficient
+  against a functional vanishing on $`W`.
+* {forward}`Submodule.apply_matrixCoefficient_comp_mkQ_eq_zero_of_endOfPoint_mem_baseChange`: over
+  any commutative ring, if a point carries $`1 \otimes m` into $`A \otimes W`, it kills the matrix
+  coefficients of $`m` against functionals vanishing on $`W`.
+* {forward}`Submodule.mapsTo_endOfPoint_baseChange_iff`: a point preserves $`A \otimes W` exactly
+  when it kills those matrix coefficients.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 4.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 4.
 -/
 
 public section
@@ -61,8 +64,8 @@ variable {R : Type u} {C : Type v} {M : Type w} [CommSemiring R]
 variable [AddCommMonoid C] [Module R C] [Coalgebra R C]
 variable [AddCommMonoid M] [Module R M] [Comodule R C M]
 
-/-- If the coaction of `m` lies in `W ⊗ C`, then every matrix coefficient pairing `m` with a
-functional vanishing on `W` is zero. -/
+/-- If the coaction of {lean}`m` lies in $`W \otimes C`, then every matrix coefficient pairing
+{lean}`m` with a functional vanishing on {lean}`W` is zero. -/
 theorem matrixCoefficient_eq_zero_of_mem_dualAnnihilator (W : Submodule R M) {m : M}
     (hm : Comodule.coact (R := R) (C := C) (M := M) m ∈
       LinearMap.range (TensorProduct.map W.subtype (LinearMap.id : C →ₗ[R] C)))
@@ -82,8 +85,8 @@ variable {k : Type u} {C : Type v} {M : Type w} [Field k]
 variable [AddCommGroup C] [Module k C] [Coalgebra k C]
 variable [AddCommGroup M] [Module k M] [Comodule k C M]
 
-/-- Over a field, the coaction of a vector lies in `W ⊗ C` exactly when every matrix coefficient
-pairing it with a functional vanishing on `W` is zero. -/
+/-- Over a field, the coaction of a vector lies in $`W \otimes C` exactly when every matrix
+coefficient pairing it with a functional vanishing on {lean}`W` is zero. -/
 theorem coact_mem_range_iff_forall_matrixCoefficient_eq_zero (W : Submodule k M) (m : M) :
     Comodule.coact (R := k) (C := C) (M := M) m ∈
         LinearMap.range (TensorProduct.map W.subtype (LinearMap.id : C →ₗ[k] C)) ↔
@@ -127,8 +130,8 @@ variable {k : Type u} {C : Type v} {M : Type w} {A : Type*} [CommRing k]
 variable [Ring C] [Algebra k C] [Coalgebra k C]
 variable [AddCommGroup M] [Module k M] [Comodule k C M] [CommRing A] [Algebra k A]
 
-/-- If an algebra-valued point carries `1 ⊗ m` into the scalar extension of `W`, it kills the
-matrix coefficient of `m` against every functional vanishing on `W`. -/
+/-- If an algebra-valued point carries $`1 \otimes m` into the scalar extension of {lean}`W`, it
+kills the matrix coefficient of {lean}`m` against every functional vanishing on {lean}`W`. -/
 theorem apply_matrixCoefficient_comp_mkQ_eq_zero_of_endOfPoint_mem_baseChange (W : Submodule k M)
     (g : C →ₐ[k] A) {m : M} (hg : Comodule.endOfPoint M g (1 ⊗ₜ[k] m) ∈ W.baseChange A)
     (ψ : Module.Dual k (M ⧸ W)) :
@@ -151,8 +154,8 @@ variable {k : Type u} {C : Type v} {M : Type w} {A : Type*} [Field k]
 variable [Ring C] [Algebra k C] [Coalgebra k C]
 variable [AddCommGroup M] [Module k M] [Comodule k C M] [CommRing A] [Algebra k A]
 
-/-- An algebra-valued point preserves the scalar extension of `W` exactly when it kills every
-matrix coefficient pairing a vector of `W` with a functional vanishing on `W`. -/
+/-- An algebra-valued point preserves the scalar extension of {lean}`W` exactly when it kills every
+matrix coefficient pairing a vector of {lean}`W` with a functional vanishing on {lean}`W`. -/
 theorem mapsTo_endOfPoint_baseChange_iff (W : Submodule k M) (g : C →ₐ[k] A) :
     Set.MapsTo (Comodule.endOfPoint M g) (W.baseChange A) (W.baseChange A) ↔
       ∀ (ψ : Module.Dual k (M ⧸ W)), ∀ w ∈ W,

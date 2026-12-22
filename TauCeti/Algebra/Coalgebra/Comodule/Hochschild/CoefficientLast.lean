@@ -6,53 +6,61 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Coalgebra.Comodule.Hochschild.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hochschild cochains with the coefficients last
 
-Let `H` be a bialgebra over a commutative ring `R` and `M` a right `H`-comodule. The Hochschild
-cochains of `M` are `M ⊗ H ⊗ ⋯ ⊗ H`, with the coefficient module first. Functions on the
-powers of an affine group scheme with values in `M` are more often written with the
-coefficients last, as `(H ⊗ ⋯ ⊗ H) ⊗ M`. This file moves the coefficients to the last place
-without changing the order of the factors `H`, and computes the Hochschild cofaces and
-differential in these coordinates.
+Let $`H` be a bialgebra over a commutative ring $`R` and $`M` a right $`H`-comodule. The Hochschild
+cochains of $`M` are $`M \otimes H \otimes \cdots \otimes H`, with the coefficient module first.
+Functions on the powers of an affine group scheme with values in $`M` are more often written with
+the coefficients last, as $`(H \otimes \cdots \otimes H) \otimes M`. This file moves the
+coefficients to the last place without changing the order of the factors $`H`, and computes the
+Hochschild cofaces and differential in these coordinates.
 
-The cochains with the coefficients last are `M` in degree zero and `(H ⊗ ⋯ ⊗ H) ⊗ M`, with
-`n + 1` factors `H`, in degree `n + 1`. The tensor power `H ⊗ ⋯ ⊗ H` with `n + 1` factors is
-the module of Hochschild `n`-cochains of `H`, so that adding a factor `H` on the right raises
-the degree by one. The tensor permutation sends `m ⊗ h₁ ⊗ ⋯ ⊗ hₙ` to `(h₁ ⊗ ⋯ ⊗ hₙ) ⊗ m`. No
-factor `R` is introduced in degree zero, so that `R`, `H` and `M` lie in the same universes as
-for the Hochschild complex. As the tensor powers of `H` are modules of cochains, `H` is taken to
-be a ring: a bialgebra over the commutative ring `R` always has a negation.
+The cochains with the coefficients last are $`M` in degree zero and
+$`(H \otimes \cdots \otimes H) \otimes M`, with $`n + 1` factors $`H`, in degree $`n + 1`. The
+tensor power $`H \otimes \cdots \otimes H` with $`n + 1` factors is the module of Hochschild
+$`n`-cochains of $`H`, so that adding a factor $`H` on the right raises the degree by one. The
+tensor permutation sends $`m \otimes h_1 \otimes \cdots \otimes h_n` to
+$`(h_1 \otimes \cdots \otimes h_n) \otimes m`. No factor $`R` is introduced in degree zero, so that
+$`R`, $`H` and $`M` lie in the same universes as for the Hochschild complex. As the tensor powers of
+$`H` are modules of cochains, $`H` is taken to be a ring: a bialgebra over the commutative ring $`R`
+always has a negation.
 
-In the coefficient-last coordinates only the coface `0` involves the coaction of `M`: it sends
-`(h₁ ⊗ ⋯ ⊗ hₙ) ⊗ m` to the sum of the `(m₁ ⊗ h₁ ⊗ ⋯ ⊗ hₙ) ⊗ m₀`, where the coaction of `m` is
-the sum of the `m₀ ⊗ m₁`. In a positive degree the coface `j + 1` is the coface `j` of the
-regular comodule `H`, tensored with `M`. The cofaces keep their numbering, so the alternating
-sum has the same signs and the tensor permutation is an isomorphism of cochain complexes. No
-flatness or finiteness is assumed.
+In the coefficient-last coordinates only the coface $`0` involves the coaction of $`M`: it sends
+$`(h_1 \otimes \cdots \otimes h_n) \otimes m` to the sum of the
+$`(m_1 \otimes h_1 \otimes \cdots \otimes h_n) \otimes m_0`, where the coaction of $`m` is the sum
+of the $`m_0 \otimes m_1`. In a positive degree the coface $`j + 1` is the coface $`j` of the
+regular comodule $`H`, tensored with $`M`. The cofaces keep their numbering, so the alternating sum
+has the same signs and the tensor permutation is an isomorphism of cochain complexes. No flatness or
+finiteness is assumed.
 
 ## Main declarations
 
-* `TauCeti.Comodule.hochschildCoefficientLastCochains`: the cochains with the coefficients
+* {forward}`TauCeti.Comodule.hochschildCoefficientLastCochains`: the cochains with the coefficients
   last.
-* `TauCeti.Comodule.hochschildCoefficientLastEquiv`: the tensor permutation, in each degree.
-* `TauCeti.Comodule.hochschildCoefficientLastCoface`: the cofaces with the coefficients last.
-* `TauCeti.Comodule.hochschildCoefficientLastEquiv_comp_hochschildCoface`: the tensor
+* {forward}`TauCeti.Comodule.hochschildCoefficientLastEquiv`: the tensor permutation, in each
+  degree.
+* {forward}`TauCeti.Comodule.hochschildCoefficientLastCoface`: the cofaces with the coefficients
+  last.
+* {forward}`TauCeti.Comodule.hochschildCoefficientLastEquiv_comp_hochschildCoface`: the tensor
   permutation commutes with every coface.
-* `TauCeti.Comodule.hochschildCoefficientLastDifferential`: the alternating sum of the
+* {forward}`TauCeti.Comodule.hochschildCoefficientLastDifferential`: the alternating sum of the
   cofaces with the coefficients last.
-* `TauCeti.Comodule.hochschildCoefficientLastDifferential_succ_tmul`: in a positive degree
-  this differential is the coface `0` minus the differential of the regular comodule `H`,
-  tensored with `M`.
-* `TauCeti.Comodule.hochschildCoefficientLastComplex`: the Hochschild complex with the
+* {forward}`TauCeti.Comodule.hochschildCoefficientLastDifferential_succ_tmul`: in a positive degree
+  this differential is the coface $`0` minus the differential of the regular comodule $`H`,
+  tensored with $`M`.
+* {forward}`TauCeti.Comodule.hochschildCoefficientLastComplex`: the Hochschild complex with the
   coefficients last.
-* `TauCeti.Comodule.hochschildComplexIsoCoefficientLast`: the tensor permutation as an
+* {forward}`TauCeti.Comodule.hochschildComplexIsoCoefficientLast`: the tensor permutation as an
   isomorphism of cochain complexes.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, Part I, §§4.14–4.16.
+* J. C. Jantzen, _Representations of Algebraic Groups_, Part I, §§4.14–4.16.
 -/
 
 public section
@@ -71,9 +79,10 @@ section Cochains
 
 variable [AddCommGroup H] [Module R H]
 
-/-- The module of Hochschild `n`-cochains of `M` with the coefficients last: `M` in degree
-zero, and `(H ⊗ ⋯ ⊗ H) ⊗ M` with `n + 1` factors `H` in degree `n + 1`. The tensor power
-`H ⊗ ⋯ ⊗ H` with `n + 1` factors is the module of Hochschild `n`-cochains of `H`. -/
+/-- The module of Hochschild $`n`-cochains of {lean}`M` with the coefficients last: {lean}`M` in
+degree zero, and $`(H \otimes \cdots \otimes H) \otimes M` with $`n + 1` factors {lean}`H` in degree
+$`n + 1`. The tensor power $`H \otimes \cdots \otimes H` with $`n + 1` factors is the module of
+Hochschild $`n`-cochains of {lean}`H`. -/
 -- Exposed and reducible so that the cochains unfold to `M` and to a tensor product with `M`
 -- in the types of the tensor permutation and of the cofaces. The universe of the tensor
 -- powers is given explicitly: the expected type does not determine it.
@@ -88,16 +97,16 @@ theorem hochschildCoefficientLastCochains_zero :
     hochschildCoefficientLastCochains R H M 0 = ModuleCat.of R M :=
   (rfl)
 
-/-- The Hochschild cochains of degree `n + 1` with the coefficients last are the tensor power
-of `H` with `n + 1` factors, tensored with `M`. -/
+/-- The Hochschild cochains of degree $`n + 1` with the coefficients last are the tensor power
+of {lean}`H` with $`n + 1` factors, tensored with {lean}`M`. -/
 theorem hochschildCoefficientLastCochains_succ (n : ℕ) :
     hochschildCoefficientLastCochains R H M (n + 1) =
       ModuleCat.of R (hochschildCochains R H H n ⊗[R] M) :=
   (rfl)
 
-/-- The tensor permutation moving the coefficients of a Hochschild cochain to the last place.
-It sends `m ⊗ h₁ ⊗ ⋯ ⊗ hₙ` to `(h₁ ⊗ ⋯ ⊗ hₙ) ⊗ m`, keeping the factors `H` in their order,
-and is the identity of `M` in degree zero. -/
+/-- The tensor permutation moving the coefficients of a Hochschild cochain to the last place. It
+sends $`m \otimes h_1 \otimes \cdots \otimes h_n` to $`(h_1 \otimes \cdots \otimes h_n) \otimes m`,
+keeping the factors {lean}`H` in their order, and is the identity of {lean}`M` in degree zero. -/
 noncomputable def hochschildCoefficientLastEquiv :
     ∀ n, hochschildCochains R H M n ≃ₗ[R] hochschildCoefficientLastCochains R H M n
   | 0 => LinearEquiv.refl R M
@@ -105,37 +114,37 @@ noncomputable def hochschildCoefficientLastEquiv :
   | n + 2 => (hochschildCoefficientLastEquiv (n + 1)).rTensor H ≪≫ₗ
       TensorProduct.rightComm R (hochschildCochains.{u, v, v} R H H n) M H
 
-/-- In degree zero the tensor permutation is the identity of `M`. -/
+/-- In degree zero the tensor permutation is the identity of {lean}`M`. -/
 @[simp]
 theorem hochschildCoefficientLastEquiv_zero_apply (m : M) :
     hochschildCoefficientLastEquiv R H M 0 m = m :=
   (rfl)
 
-/-- In degree zero the inverse of the tensor permutation is the identity of `M`. -/
+/-- In degree zero the inverse of the tensor permutation is the identity of {lean}`M`. -/
 @[simp]
 theorem hochschildCoefficientLastEquiv_zero_symm_apply (m : M) :
     (hochschildCoefficientLastEquiv R H M 0).symm m = m :=
   (rfl)
 
-/-- In degree one the tensor permutation is the exchange of `M` with the factor `H`. -/
+/-- In degree one the tensor permutation is the exchange of {lean}`M` with the factor {lean}`H`. -/
 theorem hochschildCoefficientLastEquiv_one :
     hochschildCoefficientLastEquiv R H M 1 = TensorProduct.comm R M H :=
   (rfl)
 
-/-- In degree one the tensor permutation sends `m ⊗ h` to `h ⊗ m`. -/
+/-- In degree one the tensor permutation sends $`m \otimes h` to $`h \otimes m`. -/
 @[simp]
 theorem hochschildCoefficientLastEquiv_one_tmul (m : M) (h : H) :
     hochschildCoefficientLastEquiv R H M 1 (m ⊗ₜ[R] h) = h ⊗ₜ[R] m :=
   (rfl)
 
-/-- In degree one the inverse of the tensor permutation sends `h ⊗ m` to `m ⊗ h`. -/
+/-- In degree one the inverse of the tensor permutation sends $`h \otimes m` to $`m \otimes h`. -/
 @[simp]
 theorem hochschildCoefficientLastEquiv_one_symm_tmul (h : H) (m : M) :
     (hochschildCoefficientLastEquiv R H M 1).symm (h ⊗ₜ[R] m) = m ⊗ₜ[R] h :=
   (rfl)
 
 /-- The tensor permutation in a degree at least two is the tensor permutation one degree
-lower on the factors before the last `H`, followed by the exchange of `M` with that last
+lower on the factors before the last {lean}`H`, followed by the exchange of {lean}`M` with that last
 factor. -/
 theorem hochschildCoefficientLastEquiv_succ_succ (n : ℕ) :
     hochschildCoefficientLastEquiv R H M (n + 2) =
@@ -143,8 +152,8 @@ theorem hochschildCoefficientLastEquiv_succ_succ (n : ℕ) :
         TensorProduct.rightComm R (hochschildCochains R H H n) M H :=
   (rfl)
 
-/-- The tensor permutation of `x ⊗ h` moves the coefficients of `x` to the last place and
-then past `h`. -/
+/-- The tensor permutation of $`x \otimes h` moves the coefficients of {lean}`x` to the last place
+and then past {lean}`h`. -/
 @[simp]
 theorem hochschildCoefficientLastEquiv_succ_succ_tmul (n : ℕ)
     (x : hochschildCochains R H M (n + 1)) (h : H) :
@@ -153,8 +162,8 @@ theorem hochschildCoefficientLastEquiv_succ_succ_tmul (n : ℕ)
         (hochschildCoefficientLastEquiv R H M (n + 1) x ⊗ₜ[R] h) :=
   (rfl)
 
-/-- The inverse of the tensor permutation sends `(t ⊗ h) ⊗ m` to the inverse image of
-`t ⊗ m` one degree lower, tensored with `h`. -/
+/-- The inverse of the tensor permutation sends $`(t \otimes h) \otimes m` to the inverse image of
+$`t \otimes m` one degree lower, tensored with {lean}`h`. -/
 @[simp]
 theorem hochschildCoefficientLastEquiv_succ_succ_symm_tmul (n : ℕ)
     (t : hochschildCochains R H H n) (h : H) (m : M) :
@@ -166,14 +175,15 @@ end Cochains
 
 variable [Ring H] [Bialgebra R H] [Comodule R H M]
 
-/-- The cofaces of the Hochschild cochains with the coefficients last. The coface `0` applies
-the coaction of `M` and places the resulting factor `H` before the first factor `H`: out of
-degree zero it sends `m` to the sum of the `m₁ ⊗ m₀`, and out of degree `n + 1` it sends
-`t ⊗ m` to the sum of the `t' ⊗ m₀`, where the coaction of `m` is the sum of the `m₀ ⊗ m₁` and
-`t'` is `m₁ ⊗ t`, rearranged by the inverse of the tensor permutation of `H`. The last coface
-out of degree zero sends `m` to `1 ⊗ m`. The coface `j + 1` out of degree `n + 1` is the coface
-`j` of the regular comodule `H`, tensored with `M`: it applies the comultiplication to one of
-the factors `H`, or appends the unit of `H` after the last one. -/
+/-- The cofaces of the Hochschild cochains with the coefficients last. The coface $`0` applies the
+coaction of {lean}`M` and places the resulting factor {lean}`H` before the first factor {lean}`H`:
+out of degree zero it sends $`m` to the sum of the $`m_1 \otimes m_0`, and out of degree $`n + 1` it
+sends $`t \otimes m` to the sum of the $`t' \otimes m_0`, where the coaction of $`m` is the sum of
+the $`m_0 \otimes m_1` and $`t'` is $`m_1 \otimes t`, rearranged by the inverse of the tensor
+permutation of {lean}`H`. The last coface out of degree zero sends $`m` to $`1 \otimes m`. The
+coface $`j + 1` out of degree $`n + 1` is the coface $`j` of the regular comodule {lean}`H`,
+tensored with {lean}`M`: it applies the comultiplication to one of the factors {lean}`H`, or appends
+the unit of {lean}`H` after the last one. -/
 noncomputable def hochschildCoefficientLastCoface : ∀ n, Fin (n + 2) →
     (hochschildCoefficientLastCochains R H M n →ₗ[R]
       hochschildCoefficientLastCochains R H M (n + 1))
@@ -187,20 +197,21 @@ noncomputable def hochschildCoefficientLastCoface : ∀ n, Fin (n + 2) →
       (fun j ↦ (hochschildCoface.{u, v, v} R H H n j).rTensor M) i
 
 /-- Out of degree zero, the coface with the coefficients last other than the last is the
-coaction of `M` followed by the exchange of the two factors. -/
+coaction of {lean}`M` followed by the exchange of the two factors. -/
 theorem hochschildCoefficientLastCoface_zero_castSucc (i : Fin 1) :
     hochschildCoefficientLastCoface R H M 0 i.castSucc =
       (TensorProduct.comm R M H).toLinearMap ∘ₗ coact (R := R) (C := H) (M := M) := by
   rw [hochschildCoefficientLastCoface, Fin.lastCases_castSucc]
 
-/-- Out of degree zero, the last coface with the coefficients last sends `m` to `1 ⊗ m`. -/
+/-- Out of degree zero, the last coface with the coefficients last sends {lean}`m` to
+$`1 \otimes m`. -/
 @[simp]
 theorem hochschildCoefficientLastCoface_zero_last_apply (m : M) :
     hochschildCoefficientLastCoface R H M 0 (Fin.last 1) m = (1 : H) ⊗ₜ[R] m := by
   rw [hochschildCoefficientLastCoface, Fin.lastCases_last, TensorProduct.mk_apply]
 
-/-- Out of a positive degree, the coface `0` with the coefficients last applies the coaction
-of `M` and places the resulting factor `H` before the first one. -/
+/-- Out of a positive degree, the coface $`0` with the coefficients last applies the coaction
+of {lean}`M` and places the resulting factor {lean}`H` before the first one. -/
 theorem hochschildCoefficientLastCoface_succ_zero (n : ℕ) :
     hochschildCoefficientLastCoface R H M (n + 1) 0 =
       (hochschildCoefficientLastEquiv R H H (n + 1)).symm.toLinearMap.rTensor M ∘ₗ
@@ -209,7 +220,7 @@ theorem hochschildCoefficientLastCoface_succ_zero (n : ℕ) :
           (hochschildCochains R H H n) :=
   (rfl)
 
-/-- Out of a positive degree, the coface `0` with the coefficients last, on a pure tensor. -/
+/-- Out of a positive degree, the coface $`0` with the coefficients last, on a pure tensor. -/
 theorem hochschildCoefficientLastCoface_succ_zero_tmul (n : ℕ)
     (t : hochschildCochains R H H n) (m : M) :
     hochschildCoefficientLastCoface R H M (n + 1) 0 (t ⊗ₜ[R] m) =
@@ -218,15 +229,15 @@ theorem hochschildCoefficientLastCoface_succ_zero_tmul (n : ℕ)
           (t ⊗ₜ[R] TensorProduct.comm R M H (coact (R := R) (C := H) (M := M) m))) :=
   (rfl)
 
-/-- Out of a positive degree, the coface `j + 1` with the coefficients last is the coface `j`
-of the regular comodule `H`, tensored with `M`. -/
+/-- Out of a positive degree, the coface $`j + 1` with the coefficients last is the coface {lean}`j`
+of the regular comodule {lean}`H`, tensored with {lean}`M`. -/
 theorem hochschildCoefficientLastCoface_succ_succ (n : ℕ) (j : Fin (n + 2)) :
     hochschildCoefficientLastCoface R H M (n + 1) j.succ =
       (hochschildCoface R H H n j).rTensor M :=
   (rfl)
 
 /-- Out of a positive degree, the last coface with the coefficients last appends the unit of
-`H` after the last factor `H`. -/
+{lean}`H` after the last factor {lean}`H`. -/
 @[simp]
 theorem hochschildCoefficientLastCoface_succ_last_tmul (n : ℕ)
     (t : hochschildCochains R H H n) (m : M) :
@@ -241,7 +252,7 @@ theorem hochschildCoefficientLastCoface_succ_last_tmul (n : ℕ)
 -- find them, because it unfolds the cochain modules to tensor products before it looks the
 -- lemmas up.
 
-/-- The last coface, which appends the unit of `H`, commutes with the inverse of the tensor
+/-- The last coface, which appends the unit of {lean}`H`, commutes with the inverse of the tensor
 permutation. -/
 private theorem hochschildCoface_last_comp_symm (n : ℕ) :
     hochschildCoface R H M (n + 1) (Fin.last (n + 2)) ∘ₗ
@@ -254,7 +265,7 @@ private theorem hochschildCoface_last_comp_symm (n : ℕ) :
     hochschildCoefficientLastEquiv_succ_succ_symm_tmul]
 
 omit [Comodule R H M] in
-/-- The comultiplication of the only factor `H` commutes with the inverse of the tensor
+/-- The comultiplication of the only factor {lean}`H` commutes with the inverse of the tensor
 permutation. -/
 private theorem cofreeCoact_comp_symm_one :
     cofreeCoact R H M ∘ₗ (hochschildCoefficientLastEquiv R H M 1).symm.toLinearMap =
@@ -270,7 +281,7 @@ private theorem cofreeCoact_comp_symm_one :
   | add y z hy hz => simp only [TensorProduct.tmul_add, TensorProduct.add_tmul, map_add, hy, hz]
 
 omit [Comodule R H M] in
-/-- The comultiplication of the last of several factors `H` commutes with the inverse of the
+/-- The comultiplication of the last of several factors {lean}`H` commutes with the inverse of the
 tensor permutation. -/
 private theorem cofreeCoact_comp_symm_succ (n : ℕ) :
     cofreeCoact R H (hochschildCochains R H M (n + 1)) ∘ₗ
@@ -287,9 +298,9 @@ private theorem cofreeCoact_comp_symm_succ (n : ℕ) :
       hochschildCoefficientLastEquiv_succ_succ_symm_tmul]
   | add y z hy hz => simp only [TensorProduct.tmul_add, TensorProduct.add_tmul, map_add, hy, hz]
 
-/-- Out of a positive degree, the cofaces other than the coface `0` commute with the inverse
-of the tensor permutation: with the coefficients last, the coface `j + 1` is the coface `j` of
-the regular comodule `H` tensored with `M`. -/
+/-- Out of a positive degree, the cofaces other than the coface $`0` commute with the inverse of the
+tensor permutation: with the coefficients last, the coface $`j + 1` is the coface {lean}`j` of the
+regular comodule {lean}`H` tensored with {lean}`M`. -/
 private theorem hochschildCoface_succ_comp_symm :
     ∀ (n : ℕ) (j : Fin (n + 2)),
       hochschildCoface R H M (n + 1) j.succ ∘ₗ
@@ -336,7 +347,7 @@ private theorem hochschildCoface_succ_comp_symm :
         rw [hochschildCoefficientLastEquiv_succ_succ_symm_tmul, LinearMap.rTensor_tmul, key,
           hochschildCoefficientLastEquiv_succ_succ_symm_tmul]
 
-/-- Out of a positive degree, the coface `0` commutes with the inverse of the tensor
+/-- Out of a positive degree, the coface $`0` commutes with the inverse of the tensor
 permutation. -/
 private theorem hochschildCoface_zero_comp_symm :
     ∀ n : ℕ,
@@ -429,7 +440,7 @@ theorem hochschildCoefficientLastEquiv_hochschildCoface (n : ℕ) (i : Fin (n + 
 /-! ### The differential and the complex -/
 
 /-- The Hochschild differential with the coefficients last: the alternating sum of the
-`n + 2` cofaces with the coefficients last. -/
+$`n + 2` cofaces with the coefficients last. -/
 noncomputable def hochschildCoefficientLastDifferential (n : ℕ) :
     hochschildCoefficientLastCochains R H M n →ₗ[R]
       hochschildCoefficientLastCochains R H M (n + 1) :=
@@ -444,9 +455,9 @@ theorem hochschildCoefficientLastDifferential_apply (n : ℕ)
   rw [hochschildCoefficientLastDifferential, LinearMap.sum_apply]
   exact Finset.sum_congr rfl fun i _ ↦ LinearMap.smul_apply _ _ _
 
-/-- With the coefficients last, the Hochschild differential of `M` out of a positive degree
-is the coface `0` minus the Hochschild differential of the regular comodule `H`, tensored
-with `M`. -/
+/-- With the coefficients last, the Hochschild differential of {lean}`M` out of a positive degree
+is the coface $`0` minus the Hochschild differential of the regular comodule {lean}`H`, tensored
+with {lean}`M`. -/
 theorem hochschildCoefficientLastDifferential_succ_tmul (n : ℕ)
     (t : hochschildCochains R H H n) (m : M) :
     hochschildCoefficientLastDifferential R H M (n + 1) (t ⊗ₜ[R] m) =
@@ -491,8 +502,9 @@ theorem hochschildCoefficientLastDifferential_comp_hochschildCoefficientLastDiff
     hochschildDifferential_comp_hochschildDifferential, LinearMap.zero_apply, map_zero,
     LinearMap.zero_apply]
 
-/-- With the coefficients last, the Hochschild differential in degree zero sends `m` to the
-sum of the `m₁ ⊗ m₀` minus `1 ⊗ m`, where the coaction of `m` is the sum of the `m₀ ⊗ m₁`. -/
+/-- With the coefficients last, the Hochschild differential in degree zero sends {lean}`m` to the
+sum of the $`m_1 \otimes m_0` minus $`1 \otimes m`, where the coaction of {lean}`m` is the sum of
+the $`m_0 \otimes m_1`. -/
 theorem hochschildCoefficientLastDifferential_zero_apply (m : M) :
     hochschildCoefficientLastDifferential R H M 0 m =
       TensorProduct.comm R M H (coact (R := R) (C := H) (M := M) m) - (1 : H) ⊗ₜ[R] m := by
@@ -501,17 +513,18 @@ theorem hochschildCoefficientLastDifferential_zero_apply (m : M) :
     hochschildCoefficientLastCoface_zero_last_apply]
   simp [sub_eq_add_neg]
 
-/-- With the coefficients last, the Hochschild differential in degree zero sends a vector `m`
-of weight `g`, one with coaction `m ↦ m ⊗ g`, to `(g - 1) ⊗ m`. -/
+/-- With the coefficients last, the Hochschild differential in degree zero sends a vector {lean}`m`
+of weight {lean}`g`, one with coaction $`m \mapsto m \otimes g`, to $`(g - 1) \otimes m`. -/
 theorem hochschildCoefficientLastDifferential_zero_apply_of_coact_eq_tmul {m : M} {g : H}
     (h : coact (R := R) (C := H) (M := M) m = m ⊗ₜ[R] g) :
     hochschildCoefficientLastDifferential R H M 0 m = (g - 1) ⊗ₜ[R] m := by
   rw [hochschildCoefficientLastDifferential_zero_apply, h, TensorProduct.comm_tmul,
     ← TensorProduct.sub_tmul]
 
-/-- The Hochschild complex of a comodule `M` with the coefficients last: its term of degree
-zero is `M`, its term of degree `n + 1` is `(H ⊗ ⋯ ⊗ H) ⊗ M` with `n + 1` factors `H`, and its
-differential is the alternating sum of the cofaces with the coefficients last. -/
+/-- The Hochschild complex of a comodule {lean}`M` with the coefficients last: its term of degree
+zero is {lean}`M`, its term of degree $`n + 1` is $`(H \otimes \cdots \otimes H) \otimes M` with
+$`n + 1` factors {lean}`H`, and its differential is the alternating sum of the cofaces with the
+coefficients last. -/
 -- Exposed so that its terms unfold to the cochain modules in the statements below.
 @[expose] noncomputable def hochschildCoefficientLastComplex :
     CochainComplex (ModuleCat.{max v w} R) ℕ :=
@@ -523,7 +536,7 @@ differential is the alternating sum of the cofaces with the coefficients last. -
         hochschildCoefficientLastDifferential_comp_hochschildCoefficientLastDifferential,
         ModuleCat.ofHom_zero]
 
-/-- The term of degree `n` of the Hochschild complex with the coefficients last. -/
+/-- The term of degree {lean}`n` of the Hochschild complex with the coefficients last. -/
 @[simp]
 theorem hochschildCoefficientLastComplex_X (n : ℕ) :
     (hochschildCoefficientLastComplex R H M).X n = hochschildCoefficientLastCochains R H M n :=
@@ -537,7 +550,7 @@ theorem hochschildCoefficientLastComplex_d (n : ℕ) :
       ModuleCat.ofHom (hochschildCoefficientLastDifferential R H M n) := by
   simp [hochschildCoefficientLastComplex]
 
-/-- The tensor permutation is an isomorphism from the Hochschild complex of `M` onto the
+/-- The tensor permutation is an isomorphism from the Hochschild complex of {lean}`M` onto the
 Hochschild complex with the coefficients last. -/
 noncomputable def hochschildComplexIsoCoefficientLast :
     hochschildComplex R H M ≅ hochschildCoefficientLastComplex R H M :=

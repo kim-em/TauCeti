@@ -7,37 +7,50 @@ module
 
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Preadditive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Preadditive and linear structure on finitely generated comodules
 
-This file makes the preadditive and `R`-linear structures on the category of finitely generated
+This file makes the preadditive and $`R`-linear structures on the category of finitely generated
 right comodules over a coalgebra over a commutative ring available from a finite-comodule import.
-The category is a full subcategory of all comodules, so Mathlib transfers the preadditive
-structure from `ComoduleCat`. The forgetful functor to `ModuleCat R` is additive and `R`-linear.
+The category is a full subcategory of all comodules, so Mathlib transfers the preadditive structure
+from {forward_lean (ns := TauCeti.FGComoduleCat)}`ComoduleCat`. The forgetful functor to
+{name}`ModuleCat` over $`R` is additive and $`R`-linear.
 
 It also records concrete simp lemmas computing negation and subtraction through the underlying
-ambient comodule morphism `.hom` and pointwise on elements. The additive monoid, scalar
-multiplication, and their corresponding simp lemmas are available over a commutative semiring
-in `Finite.Basic`.
+ambient comodule morphism {name}`CategoryTheory.InducedCategory.Hom.hom` and pointwise on elements.
+The additive monoid, scalar multiplication, and their corresponding simp lemmas are available over a
+commutative semiring in {module}`TauCeti.Algebra.Coalgebra.Comodule.Finite.Basic`.
 
 ## Main declarations
 
-* `TauCeti.FGComoduleCat.instLinear`: finitely generated comodules form an `R`-linear category.
-* `TauCeti.FGComoduleCat.hom_neg`, `hom_sub`: negation and subtraction agree with those
-  of the ambient `ComoduleCat` morphism underneath.
-* `TauCeti.FGComoduleCat.neg_apply`, `sub_apply`: the same operations computed pointwise.
+* {forward}`TauCeti.FGComoduleCat.instLinear`: finitely generated comodules form an $`R`-linear
+  category.
+* {forward}`TauCeti.FGComoduleCat.hom_neg`,
+  {forward (full := TauCeti.FGComoduleCat.hom_sub)}`hom_sub`: negation and subtraction agree with
+  those of the ambient {forward_lean (ns := TauCeti.FGComoduleCat)}`ComoduleCat` morphism
+  underneath.
+* {forward}`TauCeti.FGComoduleCat.neg_apply`, {name}`sub_apply`: the same operations computed
+  pointwise.
 
 ## References
 
-The transfer mechanism is Mathlib's `ObjectProperty.FullSubcategory` preadditive instance.
+The transfer mechanism is Mathlib's
+{name (full := CategoryTheory.ObjectProperty.FullSubcategory)}`ObjectProperty.FullSubcategory`
+preadditive instance.
 
 ## Implementation notes
 
-Mathlib's `CategoryTheory.Linear.fullSubcategory` would also make `FGComoduleCat R C` linear, but
-with a module structure on morphisms that agrees with `TauCeti.FGComoduleCat.homModule` only up
-to unfolding definitions. `instLinear` uses `homModule` itself, so that the scalar multiplication
-of the linear structure is the one the existing simp lemmas `hom_smul` and `smul_apply` describe.
+Mathlib's {name}`CategoryTheory.Linear.fullSubcategory` would also make
+{name}`TauCeti.FGComoduleCat` over $`R` and $`C` linear, but with a module structure on morphisms
+that agrees with {name}`TauCeti.FGComoduleCat.homModule` only up to unfolding definitions.
+{forward (full := TauCeti.FGComoduleCat.instLinear)}`instLinear` uses
+{name (full := TauCeti.FGComoduleCat.homModule)}`homModule` itself, so that the scalar
+multiplication of the linear structure is the one the existing simp lemmas
+{name (full := TauCeti.FGComoduleCat.hom_smul)}`hom_smul` and {name}`smul_apply` describe.
 -/
 
 public section
@@ -60,8 +73,9 @@ noncomputable instance : HasForget₂ (FGComoduleCat.{u, v, w} R C) (ModuleCat.{
 instance : (forget₂ (FGComoduleCat.{u, v, w} R C) (ModuleCat.{w} R)).Additive :=
   inferInstanceAs ((incl ⋙ forget₂ (ComoduleCat.{u, v, w} R C) (ModuleCat.{w} R)).Additive)
 
-/-- Finitely generated comodules over a coalgebra over a commutative ring `R` form an `R`-linear
-category, with the scalar multiplication `homModule` inherited from all comodules. -/
+/-- Finitely generated comodules over a coalgebra over a commutative ring {lean}`R` form an
+{lean}`R`-linear category, with the scalar multiplication {name}`homModule` inherited from all
+comodules. -/
 instance instLinear : Linear R (FGComoduleCat.{u, v, w} R C) where
   homModule := homModule
   smul_comp _ _ _ r f g := by

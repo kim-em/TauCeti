@@ -9,85 +9,92 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Evaluation
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Corestrict
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Dual
 public import TauCeti.Algebra.HopfAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contravariant duals of comodules
 
-Let `G` be an affine group scheme with coordinate Hopf algebra `H` and let `τ` be an
-anti-automorphism of `G`, for instance the transpose on `GLₙ`. The *contravariant dual* of a
-representation `M` of `G` is the dual space `Hom(M, R)` with the action
+Let $`G` be an affine group scheme with coordinate Hopf algebra $`H` and let $`\tau` be an
+anti-automorphism of $`G`, for instance the transpose on $`\operatorname{GL}_n`. The _contravariant
+dual_ of a representation $`M` of $`G` is the dual space $`\operatorname{Hom}(M, R)` with the action
 
-```text
+```
 (g · φ)(m) = φ(τ(g) m).
 ```
 
-Unlike the ordinary dual `(g · φ)(m) = φ(g⁻¹ m)`, it does not invert the group element, so when
-`τ` fixes a torus pointwise it has the same weights as `M`.
+Unlike the ordinary dual $`(g \cdot \varphi)(m) = \varphi(g^{-1} m)`, it does not invert the group
+element, so when $`\tau` fixes a torus pointwise it has the same weights as $`M`.
 
-The motivating case is a split reductive group over a field with a pinning, and `τ` the
+The motivating case is a split reductive group over a field with a pinning, and $`\tau` the
 associated Chevalley anti-involution, which fixes the split maximal torus pointwise and exchanges
-the two opposite Borel subgroups; on `GLₙ` it is the transpose. For that particular `τ`, and for
-finite-dimensional representations, contravariant duality exchanges the Weyl module and the
-induced module of each dominant weight, and every simple module is self-dual (Jantzen, II.2.12
-and II.2.13). These statements depend on that choice of `τ`: they are not proved in this file and
-do not hold for an arbitrary anti-automorphism.
+the two opposite Borel subgroups; on $`\operatorname{GL}_n` it is the transpose. For that particular
+$`\tau`, and for finite-dimensional representations, contravariant duality exchanges the Weyl module
+and the induced module of each dominant weight, and every simple module is self-dual (Jantzen,
+II.2.12 and II.2.13). These statements depend on that choice of $`\tau`: they are not proved in this
+file and do not hold for an arbitrary anti-automorphism.
 
-Writing `σ(g) = τ(g)⁻¹`, a group automorphism, the contravariant dual is the ordinary dual with
-its action twisted by `σ`. In coordinates, `σ` is a Hopf algebra automorphism `θ` of `H`, and the
-twist is corestriction along `θ`, which only uses that `θ` is a morphism of coalgebras. This file
-therefore defines, for a finite projective right comodule `M` over an arbitrary Hopf algebra `H`
-and an arbitrary coalgebra endomorphism `θ` of `H`, the comodule structure
-`TauCeti.Comodule.contravariantDual M θ` on `Module.Dual R M` whose coaction is characterized by
+Writing $`\sigma(g) = \tau(g)^{-1}`, a group automorphism, the contravariant dual is the ordinary
+dual with its action twisted by $`\sigma`. In coordinates, $`\sigma` is a Hopf algebra automorphism
+$`\theta` of $`H`, and the twist is corestriction along $`\theta`, which only uses that $`\theta` is
+a morphism of coalgebras. This file therefore defines, for a finite projective right comodule $`M`
+over an arbitrary Hopf algebra $`H` and an arbitrary coalgebra endomorphism $`\theta` of $`H`, the
+comodule structure {forward_lean}`TauCeti.Comodule.contravariantDual M θ` on {name}`Module.Dual`
+of $`R` and $`M` whose coaction is characterized by
 
-```text
+```
 Σ φ₀(m) φ₁ = θ(S(c(φ, m))),
 ```
 
-where `c(φ, m)` is the matrix coefficient and `S` the antipode. In the group setting above, the
-coordinate map of `τ` is `θ ∘ S`. No commutativity of `H` is assumed, and for `θ` the identity
-the construction is the ordinary dual. The group-theoretic readings given in the docstrings below
-apply when the Hopf algebras are coordinate Hopf algebras of affine group schemes and the maps
-between them are Hopf algebra morphisms; the statements themselves are algebraic.
+where $`c(\varphi, m)` is the matrix coefficient and $`S` the antipode. In the group setting above,
+the coordinate map of $`\tau` is $`\theta \circ S`. No commutativity of $`H` is assumed, and for
+$`\theta` the identity the construction is the ordinary dual. The group-theoretic readings given in
+the docstrings below apply when the Hopf algebras are coordinate Hopf algebras of affine group
+schemes and the maps between them are Hopf algebra morphisms; the statements themselves are
+algebraic.
 
 ## Main declarations
 
-* `TauCeti.Comodule.contravariantDual`: the contravariant dual comodule structure, explicit and
-  non-global.
-* `TauCeti.Comodule.dualTensorHom_contravariantDual_coact_apply`: its characteristic equation.
-* `TauCeti.Comodule.matrixCoefficient_contravariantDual_eval`: its matrix coefficients are the
-  images under `θ ∘ S` of those of `M`.
-* `TauCeti.Comodule.coefficientMatrix_contravariantDual_dualBasis`: in a dual basis, its
-  coefficient matrix is the transpose of the entrywise image under `θ ∘ S`.
-* `TauCeti.Comodule.corestrict_contravariantDual`: contravariant duality commutes with
-  corestriction along a coalgebra morphism `f` with `f ∘ θ ∘ S = θ' ∘ S ∘ f`. For coordinate Hopf
-  algebras and Hopf algebra morphisms, this is restriction along a group homomorphism
-  intertwining the anti-automorphisms.
-* `TauCeti.Comodule.corestrict_dual`: the case of the ordinary dual and a bialgebra morphism,
-  that is, restriction of representations along a group homomorphism commutes with duals.
-* `TauCeti.Comodule.Hom.contravariantDualMap`: the transpose of a comodule morphism is a morphism
-  of contravariant duals, so contravariant duality reverses arrows.
-* `TauCeti.Comodule.contravariantDualEval`: when `θ ∘ S` is an involution, evaluation is a
-  bijective comodule morphism from `M` to its double contravariant dual, and
-  `TauCeti.Comodule.contravariantDualEval_naturality` is its naturality.
-* `TauCeti.Comodule.Hom.contravariantDualFlip`: when `θ ∘ S` is an involution, a morphism from
-  `M` to the contravariant dual of `N`, that is, a pairing of `M` with `N`, has a transpose from
-  `N` to the contravariant dual of `M`.
-* `TauCeti.Comodule.dualEval`: over a commutative Hopf algebra, evaluation is a comodule morphism
-  from `M` to its double dual, for the dual comodule structures.
-* `TauCeti.Comodule.baseChangeEvaluation_contravariantDual_endOfPoint`: for a bialgebra
-  endomorphism `θ`, the action of a point `g` on the contravariant dual is adjoint to the action
-  of the inverse of the point `g ∘ θ`, which in the group setting is the image of `g` under `τ`.
+* {forward}`TauCeti.Comodule.contravariantDual`: the contravariant dual comodule structure, explicit
+  and non-global.
+* {forward}`TauCeti.Comodule.dualTensorHom_contravariantDual_coact_apply`: its characteristic
+  equation.
+* {forward}`TauCeti.Comodule.matrixCoefficient_contravariantDual_eval`: its matrix coefficients are
+  the images under $`\theta \circ S` of those of $`M`.
+* {forward}`TauCeti.Comodule.coefficientMatrix_contravariantDual_dualBasis`: in a dual basis, its
+  coefficient matrix is the transpose of the entrywise image under $`\theta \circ S`.
+* {forward}`TauCeti.Comodule.corestrict_contravariantDual`: contravariant duality commutes with
+  corestriction along a coalgebra morphism $`f` with
+  $`f \circ \theta \circ S = \theta' \circ S \circ f`. For coordinate Hopf algebras and Hopf algebra
+  morphisms, this is restriction along a group homomorphism intertwining the anti-automorphisms.
+* {forward}`TauCeti.Comodule.corestrict_dual`: the case of the ordinary dual and a bialgebra
+  morphism, that is, restriction of representations along a group homomorphism commutes with duals.
+* {forward}`TauCeti.Comodule.Hom.contravariantDualMap`: the transpose of a comodule morphism is a
+  morphism of contravariant duals, so contravariant duality reverses arrows.
+* {forward}`TauCeti.Comodule.contravariantDualEval`: when $`\theta \circ S` is an involution,
+  evaluation is a bijective comodule morphism from $`M` to its double contravariant dual, and
+  {forward}`TauCeti.Comodule.contravariantDualEval_naturality` is its naturality.
+* {forward}`TauCeti.Comodule.Hom.contravariantDualFlip`: when $`\theta \circ S` is an involution, a
+  morphism from $`M` to the contravariant dual of $`N`, that is, a pairing of $`M` with $`N`, has a
+  transpose from $`N` to the contravariant dual of $`M`.
+* {forward}`TauCeti.Comodule.dualEval`: over a commutative Hopf algebra, evaluation is a comodule
+  morphism from $`M` to its double dual, for the dual comodule structures.
+* {forward}`TauCeti.Comodule.baseChangeEvaluation_contravariantDual_endOfPoint`: for a bialgebra
+  endomorphism $`\theta`, the action of a point $`g` on the contravariant dual is adjoint to the
+  action of the inverse of the point $`g \circ \theta`, which in the group setting is the image of
+  $`g` under $`\tau`.
 
 ## Implementation notes
 
-As for `TauCeti.Comodule.dual`, the structure is a definition rather than an instance, because
-`Module.Dual R M` carries several coactions. The underlying linear map of
-`TauCeti.Comodule.Hom.contravariantDualMap` is `LinearMap.dualMap`, so the exactness properties
-of contravariant duality are those of the transpose of linear maps.
+As for {name}`TauCeti.Comodule.dual`, the structure is a definition rather than an instance, because
+{name}`Module.Dual` of $`R` and $`M` carries several coactions. The underlying linear map of
+{forward}`TauCeti.Comodule.Hom.contravariantDualMap` is {name}`LinearMap.dualMap`, so the exactness
+properties of contravariant duality are those of the transpose of linear maps.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed. (2003), Part II, §§1.16 and
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed. (2003), Part II, §§1.16 and
   2.12-2.13.
 -/
 
@@ -108,25 +115,27 @@ variable [Module.Finite R M] [Module.Projective R M]
 noncomputable section
 
 variable (M) in
-/-- The contravariant dual of a finite projective right comodule `M` over a Hopf algebra `H`,
-with respect to a coalgebra endomorphism `θ` of `H`: the dual comodule corestricted along `θ`.
+/-- The contravariant dual of a finite projective right comodule {lean}`M` over a Hopf algebra
+{lean}`H`, with respect to a coalgebra endomorphism {lean}`θ` of {lean}`H`: the dual comodule
+corestricted along {lean}`θ`.
 
-If `θ` is the coordinate map of a group automorphism `σ`, this is the representation
-`(g · φ)(m) = φ(τ(g) m)` on the dual space, where `τ(g) = σ(g)⁻¹`. It is deliberately not a
-global instance, as `Module.Dual R M` carries several coactions. -/
+If {lean}`θ` is the coordinate map of a group automorphism $`\sigma`, this is the representation
+$`(g \cdot \varphi)(m) = \varphi(\tau(g) m)` on the dual space, where $`\tau(g) = \sigma(g)^{-1}`.
+It is deliberately not a global instance, as {lean}`Module.Dual R M` carries several coactions. -/
 @[instance_reducible]
 def contravariantDual (θ : H →ₗc[R] H) : Comodule R H (Module.Dual R M) :=
   letI : Comodule R H (Module.Dual R M) := dual R H M
   Corestrict θ
 
-/-- The contravariant dual with respect to `θ` is the dual comodule corestricted along `θ`. -/
+/-- The contravariant dual with respect to {lean}`θ` is the dual comodule corestricted along
+{lean}`θ`. -/
 theorem contravariantDual_def (θ : H →ₗc[R] H) :
     contravariantDual M θ =
       letI : Comodule R H (Module.Dual R M) := dual R H M
       Corestrict θ :=
   (rfl)
 
-/-- The coaction of the contravariant dual is the dual coaction followed by `θ` on the
+/-- The coaction of the contravariant dual is the dual coaction followed by {lean}`θ` on the
 coefficient leg. -/
 theorem contravariantDual_coact (θ : H →ₗc[R] H) :
     (contravariantDual M θ).coact =
@@ -136,7 +145,7 @@ theorem contravariantDual_coact (θ : H →ₗc[R] H) :
     (congrArg (θ.toLinearMap.lTensor (Module.Dual R M) ∘ₗ ·) dual_coact)
 
 /-- Characteristic equation for the contravariant dual coaction:
-`Σ φ₀(m) φ₁ = θ(S(c(φ, m)))`. -/
+$`\Sigma \varphi_0(m) \varphi_1 = \theta(S(c(\varphi, m)))`. -/
 theorem dualTensorHom_contravariantDual_coact_apply (θ : H →ₗc[R] H) (φ : Module.Dual R M)
     (m : M) :
     dualTensorHom R M H ((contravariantDual M θ).coact φ) m =
@@ -144,8 +153,8 @@ theorem dualTensorHom_contravariantDual_coact_apply (θ : H →ₗc[R] H) (φ : 
   rw [contravariantDual_coact, LinearMap.comp_apply]
   exact dualTensorHom_lTensor_dualCoact_apply θ.toLinearMap φ m
 
-/-- Pushing the coefficient leg of the contravariant dual coaction along a linear map `f` and
-contracting against a vector `m` gives `f (θ(S(c(φ, m))))`. -/
+/-- Pushing the coefficient leg of the contravariant dual coaction along a linear map {lean}`f` and
+contracting against a vector {lean}`m` gives $`f (\theta(S(c(\varphi, m))))`. -/
 theorem dualTensorHom_lTensor_contravariantDual_coact_apply {N : Type*} [AddCommMonoid N]
     [Module R N] (f : H →ₗ[R] N) (θ : H →ₗc[R] H) (φ : Module.Dual R M) (m : M) :
     dualTensorHom R M N (f.lTensor (Module.Dual R M) ((contravariantDual M θ).coact φ)) m =
@@ -160,8 +169,9 @@ theorem contravariantDual_id : contravariantDual M (CoalgHom.id R H) = dual R H 
   let _ : Comodule R H (Module.Dual R M) := dual R H M
   exact Comodule.ext corestrictCoact_id
 
-/-- Evaluating against `m` gives a coefficient of the contravariant dual equal to the image under
-`θ ∘ S` of the coefficient of `M` indexed by the same functional and vector. -/
+/-- Evaluating against {lean}`m` gives a coefficient of the contravariant dual equal to the image
+under $`\theta \circ S` of the coefficient of {lean}`M` indexed by the same functional and vector.
+-/
 theorem matrixCoefficient_contravariantDual_eval (θ : H →ₗc[R] H) (φ : Module.Dual R M)
     (m : M) :
     (letI : Comodule R H (Module.Dual R M) := contravariantDual M θ
@@ -172,9 +182,9 @@ theorem matrixCoefficient_contravariantDual_eval (θ : H →ₗc[R] H) (φ : Mod
     (congrArg θ (matrixCoefficient_dual_eval φ m))
 
 open scoped Matrix in
-/-- In the dual basis `b.dualBasis` of a finite free comodule, the coefficient matrix of the
-contravariant dual is the transpose of the coefficient matrix of `b` with `θ ∘ S` applied to
-every entry. -/
+/-- In the dual basis {lean}`b.dualBasis` of a finite free comodule, the coefficient matrix of the
+contravariant dual is the transpose of the coefficient matrix of {lean}`b` with $`\theta \circ S`
+applied to every entry. -/
 theorem coefficientMatrix_contravariantDual_dualBasis {ι : Type*} [Finite ι] [DecidableEq ι]
     (θ : H →ₗc[R] H) (b : Module.Basis ι R M) :
     (letI : Comodule R H (Module.Dual R M) := contravariantDual M θ
@@ -185,16 +195,18 @@ theorem coefficientMatrix_contravariantDual_dualBasis {ι : Type*} [Finite ι] [
   rw [coefficientMatrix_dualBasis, ← Matrix.transpose_map, Matrix.map_map]
   rfl
 
-/-- **Contravariant duality commutes with corestriction.** Let `f : H → K` be a coalgebra
-morphism of Hopf algebras, and let `θ` and `θ'` be coalgebra endomorphisms of `H` and `K` with
-`f ∘ θ ∘ S = θ' ∘ S ∘ f`. Then corestricting the contravariant dual of `M` along `f` gives the
-contravariant dual of the corestriction of `M`.
+/-- *Contravariant duality commutes with corestriction.* Let $`f : H \to K` be a coalgebra morphism
+of Hopf algebras, and let {lean}`θ` and {lean}`θ'` be coalgebra endomorphisms of {lean}`H` and
+{lean}`K` with $`f \circ \theta \circ S = \theta' \circ S \circ f`. Then corestricting the
+contravariant dual of {lean}`M` along {lean}`f` gives the contravariant dual of the corestriction of
+{lean}`M`.
 
-If `H` and `K` are coordinate Hopf algebras of affine group schemes and `f`, `θ` and `θ'` are
-Hopf algebra morphisms, then `f` is the coordinate map of a group homomorphism, corestriction
-along `f` is restriction of representations along it, and the hypothesis says that the
-homomorphism intertwines the two anti-automorphisms. For `θ` and `θ'` the identity and `f` a
-bialgebra morphism, this is the compatibility of the ordinary dual with corestriction. -/
+If {lean}`H` and {lean}`K` are coordinate Hopf algebras of affine group schemes and {lean}`f`,
+{lean}`θ` and {lean}`θ'` are Hopf algebra morphisms, then {lean}`f` is the coordinate map of a group
+homomorphism, corestriction along {lean}`f` is restriction of representations along it, and the
+hypothesis says that the homomorphism intertwines the two anti-automorphisms. For {lean}`θ` and
+{lean}`θ'` the identity and {lean}`f` a bialgebra morphism, this is the compatibility of the
+ordinary dual with corestriction. -/
 theorem corestrict_contravariantDual {K : Type*} [Semiring K] [HopfAlgebra R K]
     (f : H →ₗc[R] K) (θ : H →ₗc[R] H) (θ' : K →ₗc[R] K)
     (h : ∀ a, f (θ (HopfAlgebra.antipode R a)) = θ' (HopfAlgebra.antipode R (f a))) :
@@ -209,13 +221,13 @@ theorem corestrict_contravariantDual {K : Type*} [Semiring K] [HopfAlgebra R K]
   rw [dualTensorHom_contravariantDual_coact_apply, f.matrixCoefficient_corestrict, ← h]
   exact dualTensorHom_lTensor_contravariantDual_coact_apply f.toLinearMap θ φ m
 
-/-- **The dual commutes with corestriction along a bialgebra morphism.** For a bialgebra morphism
-`f : H → K` of Hopf algebras, corestricting the dual of `M` along `f` gives the dual of the
-corestriction of `M`.
+/-- *The dual commutes with corestriction along a bialgebra morphism.* For a bialgebra morphism
+$`f : H \to K` of Hopf algebras, corestricting the dual of {lean}`M` along {lean}`f` gives the dual
+of the corestriction of {lean}`M`.
 
-If `H` and `K` are coordinate Hopf algebras of affine group schemes, `f` is the coordinate map of
-a group homomorphism, and this says that restricting representations along it commutes with
-duals. -/
+If {lean}`H` and {lean}`K` are coordinate Hopf algebras of affine group schemes, {lean}`f` is the
+coordinate map of a group homomorphism, and this says that restricting representations along it
+commutes with duals. -/
 theorem corestrict_dual {K : Type*} [Semiring K] [HopfAlgebra R K] (f : H →ₐc[R] K) :
     (letI : Comodule R H (Module.Dual R M) := dual R H M
      (Corestrict f.toCoalgHom : Comodule R K (Module.Dual R M))) =
@@ -233,8 +245,8 @@ section Hom
 variable {N : Type x} [AddCommMonoid N] [Module R N] [Comodule R H N]
 variable [Module.Finite R N] [Module.Projective R N]
 
-/-- The transpose of a morphism `f : M → N` of finite projective comodules, as a morphism from
-the contravariant dual of `N` to the contravariant dual of `M`. -/
+/-- The transpose of a morphism $`f : M \to N` of finite projective comodules, as a morphism from
+the contravariant dual of {lean}`N` to the contravariant dual of {lean}`M`. -/
 def Hom.contravariantDualMap (f : Hom R H M N) (θ : H →ₗc[R] H) :
     letI : Comodule R H (Module.Dual R M) := contravariantDual M θ
     letI : Comodule R H (Module.Dual R N) := contravariantDual N θ
@@ -294,11 +306,12 @@ end Hom
 
 section Eval
 
-/-- **Biduality for the contravariant dual.** If `θ ∘ S` is an involution of `H`, which in the
-group setting says that the anti-automorphism `τ` is an involution, then evaluation is a morphism
-of comodules from `M` to its double contravariant dual.
+/-- *Biduality for the contravariant dual.* If $`\theta \circ S` is an involution of {lean}`H`,
+which in the group setting says that the anti-automorphism $`\tau` is an involution, then evaluation
+is a morphism of comodules from {lean}`M` to its double contravariant dual.
 
-The hypothesis holds when `H` is commutative and `θ` is an involutive bialgebra morphism. -/
+The hypothesis holds when {lean}`H` is commutative and {lean}`θ` is an involutive bialgebra
+morphism. -/
 def contravariantDualEval (θ : H →ₗc[R] H)
     (hθ : ∀ a, θ (HopfAlgebra.antipode R (θ (HopfAlgebra.antipode R a))) = a) :
     letI : Comodule R H (Module.Dual R M) := contravariantDual M θ
@@ -335,7 +348,7 @@ theorem contravariantDualEval_bijective :
     Function.Bijective (contravariantDualEval (M := M) θ hθ) :=
   Module.bijective_dual_eval R M
 
-/-- **Biduality for the contravariant dual is natural**: the double transpose of a comodule
+/-- *Biduality for the contravariant dual is natural*: the double transpose of a comodule
 morphism commutes with the evaluation morphisms. -/
 theorem contravariantDualEval_naturality {N : Type x} [AddCommMonoid N] [Module R N]
     [Comodule R H N] [Module.Finite R N] [Module.Projective R N] (f : Hom R H M N) :
@@ -368,11 +381,12 @@ variable {N : Type x} [AddCommMonoid N] [Module R N] [Comodule R H N]
 variable [Module.Finite R N] [Module.Projective R N]
 variable {θ : H →ₗc[R] H}
 
-/-- **The transpose of a contravariant pairing.** A morphism `φ` from `M` to the contravariant
-dual of `N` is a pairing `(m, n) ↦ φ m n` with `(g m, n) = (m, τ(g) n)` in the group setting. If
-`θ ∘ S` is an involution, the transposed pairing `(n, m) ↦ φ m n` is a morphism from `N` to the
-contravariant dual of `M`: it is the transpose of `φ` composed with the biduality morphism of
-`N`. -/
+/-- *The transpose of a contravariant pairing.* A morphism {lean}`φ` from {lean}`M` to the
+contravariant dual of {lean}`N` is a pairing $`(m, n) \mapsto \varphi m n` with
+$`(g m, n) = (m, \tau(g) n)` in the group setting. If $`\theta \circ S` is an involution, the
+transposed pairing $`(n, m) \mapsto \varphi m n` is a morphism from {lean}`N` to the contravariant
+dual of {lean}`M`: it is the transpose of {lean}`φ` composed with the biduality morphism of
+{lean}`N`. -/
 def Hom.contravariantDualFlip
     (φ : letI : Comodule R H (Module.Dual R N) := contravariantDual N θ
       Hom R H M (Module.Dual R N))
@@ -422,10 +436,10 @@ variable [Module.Finite R M] [Module.Projective R M]
 
 attribute [local instance] dual
 
-/-- **Biduality for the dual comodule.** Over a commutative Hopf algebra, evaluation is a morphism
-of comodules from a finite projective comodule `M` to its double dual, because the antipode of a
-commutative Hopf algebra is an involution. This is `TauCeti.Comodule.contravariantDualEval` for
-the identity of `H`, stated for the dual comodules themselves. -/
+/-- *Biduality for the dual comodule.* Over a commutative Hopf algebra, evaluation is a morphism of
+comodules from a finite projective comodule {lean}`M` to its double dual, because the antipode of a
+commutative Hopf algebra is an involution. This is {name}`TauCeti.Comodule.contravariantDualEval`
+for the identity of {lean}`H`, stated for the dual comodules themselves. -/
 def dualEval : Hom R H M (Module.Dual R (Module.Dual R M)) where
   toLinearMap := Module.Dual.eval R M
   map_coact := by
@@ -456,13 +470,14 @@ section Points
 
 variable {A : Type x} [CommSemiring A] [Algebra R A]
 
-/-- **The action of a point on the contravariant dual.** For a bialgebra endomorphism `θ` of `H`
-and a point `g`, acting by `g` on the contravariant dual is adjoint, under the scalar-extended
-evaluation pairing, to acting on `M` by the inverse of the point `g ∘ θ`.
+/-- *The action of a point on the contravariant dual.* For a bialgebra endomorphism {lean}`θ` of
+{lean}`H` and a point {lean}`g`, acting by {lean}`g` on the contravariant dual is adjoint, under the
+scalar-extended evaluation pairing, to acting on {lean}`M` by the inverse of the point
+$`g \circ \theta`.
 
-If `H` is the coordinate Hopf algebra of an affine group scheme and `θ` is the coordinate map of
-a group automorphism `σ`, the point `g ∘ θ` is `σ(g)`, and its inverse is `τ(g)`: this is the
-formula `(g · φ)(m) = φ(τ(g) m)`. -/
+If {lean}`H` is the coordinate Hopf algebra of an affine group scheme and {lean}`θ` is the
+coordinate map of a group automorphism $`\sigma`, the point $`g \circ \theta` is $`\sigma(g)`, and
+its inverse is $`\tau(g)`: this is the formula $`(g \cdot \varphi)(m) = \varphi(\tau(g) m)`. -/
 theorem baseChangeEvaluation_contravariantDual_endOfPoint (θ : H →ₐc[R] H)
     (g : WithConv (H →ₐ[R] A)) (ξ : A ⊗[R] Module.Dual R M) (z : A ⊗[R] M) :
     (letI : Comodule R H (Module.Dual R M) := contravariantDual M θ.toCoalgHom

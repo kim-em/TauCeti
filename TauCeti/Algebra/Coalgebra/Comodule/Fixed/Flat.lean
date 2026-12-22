@@ -10,24 +10,29 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Fixed.Basic
 
 import Mathlib.RingTheory.Flat.Equalizer
 import Mathlib.RingTheory.Flat.TorsionFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flatness of the quotient by the fixed vectors
 
-Let `R` be a Dedekind domain, let `C` be a flat coalgebra over `R` with a distinguished element `1`,
-and let `M` be a flat right `C`-comodule. The map `m ↦ coact m - m ⊗ 1` embeds the quotient of `M`
-by its fixed vectors into `M ⊗ C`. So this quotient is torsion-free, and it is flat. It follows that
-the fixed vectors stay a submodule of `M` after each change of coefficients, flat or not.
+Let $`R` be a Dedekind domain, let $`C` be a flat coalgebra over $`R` with a distinguished element
+$`1`, and let $`M` be a flat right $`C`-comodule. The map
+$`m \mapsto \operatorname{coact}(m) - m \otimes 1` embeds the quotient of $`M` by its fixed vectors
+into $`M \otimes C`. So this quotient is torsion-free, and it is flat. It follows that the fixed
+vectors stay a submodule of $`M` after each change of coefficients, flat or not.
 
 ## Main results
 
-* `TauCeti.Comodule.flat_quotient_fixedSubcomodule`: the quotient by the fixed vectors is flat.
-* `TauCeti.Comodule.lTensor_subtype_fixedSubcomodule_injective`: the fixed vectors stay a submodule
-  after a change of coefficients.
+* {forward}`TauCeti.Comodule.flat_quotient_fixedSubcomodule`: the quotient by the fixed vectors is
+  flat.
+* {forward}`TauCeti.Comodule.lTensor_subtype_fixedSubcomodule_injective`: the fixed vectors stay a
+  submodule after a change of coefficients.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.10 and I.4.18
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.10 and I.4.18
 -/
 
 public section
@@ -51,13 +56,15 @@ instance flat_quotient_fixedSubcomodule :
   rw [h, LinearMap.eqLocus_eq_ker_sub]
   exact Module.Flat.of_linearEquiv (LinearMap.quotKerEquivRange _)
 
-/-- **Fixed vectors and change of coefficients.** Over a Dedekind domain, the fixed vectors of a
+/-- *Fixed vectors and change of coefficients.* Over a Dedekind domain, the fixed vectors of a
 flat comodule over a flat coalgebra stay a submodule after the tensor product with an arbitrary
 module.
 
-Flatness of the comodule cannot be dropped. Let the group `ℤ/2` act on `ℤ ⊕ ℤ/2` by the map
-`(a, b) ↦ (a, b + a)`. The fixed vectors are `2ℤ ⊕ ℤ/2`. The vector `(2, 0)` gives a nonzero element
-of their tensor product with `ℤ/2`, and its image in `(ℤ ⊕ ℤ/2) ⊗ ℤ/2` is zero. -/
+Flatness of the comodule cannot be dropped. Let the group $`\mathbb{Z}/2` act on
+$`\mathbb{Z} \oplus \mathbb{Z}/2` by the map $`(a, b) \mapsto (a, b + a)`. The fixed vectors are
+$`2\mathbb{Z} \oplus \mathbb{Z}/2`. The vector $`(2, 0)` gives a nonzero element of their tensor
+product with $`\mathbb{Z}/2`, and its image in
+$`(\mathbb{Z} \oplus \mathbb{Z}/2) \otimes \mathbb{Z}/2` is zero. -/
 theorem lTensor_subtype_fixedSubcomodule_injective (N : Type*) [AddCommGroup N] [Module R N] :
     Function.Injective ((fixedSubcomodule R C M).toSubmodule.subtype.lTensor N) :=
   LinearMap.lTensor_injective_of_exact_of_flat (Submodule.mkQ _) (Submodule.mkQ_surjective _)

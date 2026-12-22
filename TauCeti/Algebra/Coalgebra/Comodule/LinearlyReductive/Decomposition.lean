@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive.Cosemisimple
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Isotypic
 public import Mathlib.Algebra.DirectSum.Module
 
+set_option doc.verso true
+
 /-!
 # The simple coefficient decomposition of a linearly reductive coalgebra
 
@@ -25,8 +27,8 @@ coefficient-block decomposition of the algebraic regular representation.
 
 ## References
 
-* M. Sweedler, *Hopf Algebras* (1969), cosemisimple coalgebras.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 12.
+* M. Sweedler, _Hopf Algebras_ (1969), cosemisimple coalgebras.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 12.
 -/
 
 public noncomputable section

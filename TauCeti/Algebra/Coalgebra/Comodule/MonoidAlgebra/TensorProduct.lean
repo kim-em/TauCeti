@@ -7,41 +7,48 @@ module
 
 public import TauCeti.Algebra.Coalgebra.Comodule.MonoidAlgebra.Basic
 import TauCeti.Algebra.Module.GradedModule.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight spaces of a tensor product of comodules over a monoid algebra
 
-For a monoid `G`, the diagonal coaction makes `V ⊗[R] W` a comodule over `R[G]` when `V` and `W`
-are comodules over `R[G]`. This file computes the weight spaces of `V ⊗ W`: the `g`-weight space
-is the sum of the spans of pure tensors of weights `h` and `k` with `h * k = g`. For a group `G`,
-the sum runs over `h`, with `k = h⁻¹ * g`.
+For a monoid $`G`, the diagonal coaction makes $`V \otimes_{R} W` a comodule over $`R[G]` when $`V`
+and $`W` are comodules over $`R[G]`. This file computes the weight spaces of $`V \otimes W`: the
+$`g`-weight space is the sum of the spans of pure tensors of weights $`h` and $`k` with
+$`h \cdot k = g`. For a group $`G`, the sum runs over $`h`, with $`k = h^{-1} \cdot g`.
 
-The weight spaces of a comodule over `R[G]` form a `G`-grading of it
-(`TauCeti.Comodule.isInternal_weightSpace`). The formula says that this grading is compatible
-with tensor products: the grading of `V ⊗ W` is the convolution of the gradings of `V` and `W`.
+The weight spaces of a comodule over $`R[G]` form a $`G`-grading of it
+({name}`TauCeti.Comodule.isInternal_weightSpace`). The formula says that this grading is compatible
+with tensor products: the grading of $`V \otimes W` is the convolution of the gradings of $`V` and
+$`W`.
 
 ## Main results
 
-* `TauCeti.Comodule.weightSpace_tensor_eq_iSup_mul`: the `g`-weight space of `V ⊗ W` is the sum
-  of the spans of pure tensors of weights `h` and `k` with `h * k = g`.
-* `TauCeti.Comodule.weightSpace_tensor_eq_iSup`: for a group `G`, the `g`-weight space of `V ⊗ W`
-  is the sum over `h` of the spans of pure tensors of weights `h` and `h⁻¹ * g`.
+* {forward}`TauCeti.Comodule.weightSpace_tensor_eq_iSup_mul`: the $`g`-weight space of
+  $`V \otimes W` is the sum of the spans of pure tensors of weights $`h` and $`k` with
+  $`h \cdot k = g`.
+* {forward}`TauCeti.Comodule.weightSpace_tensor_eq_iSup`: for a group $`G`, the $`g`-weight space of
+  $`V \otimes W` is the sum over $`h` of the spans of pure tensors of weights $`h` and
+  $`h^{-1} \cdot g`.
 
-* `TauCeti.Comodule.weightTensorEquiv`: the weight-`k` space is the direct sum of the tensor
-  products of the weight spaces at `g` and `g⁻¹ * k`. The inverse tensors the weight projections.
+* {forward}`TauCeti.Comodule.weightTensorEquiv`: the weight-$`k` space is the direct sum of the
+  tensor products of the weight spaces at $`g` and $`g^{-1} \cdot k`. The inverse tensors the weight
+  projections.
 
 ## Implementation notes
 
-The weight decompositions of `V` and `W`, reindexed by `Additive G`, are internal gradings
-(`TauCeti.InternalGrading`). Their tensor product `TauCeti.InternalGrading.tensorProduct` groups
-the pure tensors of weights `h` and `k` by `h * k`. Each of its pieces lies in the weight space of
-the same weight (`TauCeti.Comodule.tmul_mem_weightSpace_tensor`), so it is the weight
-decomposition of `V ⊗ W`. `TauCeti.InternalGrading.tensorProduct_piece_le_of_add_eq` then bounds
-each piece by the displayed sum. The proof uses decidable equality on `G`, which it obtains
-classically.
+The weight decompositions of $`V` and $`W`, reindexed by {forward_lean}`Additive G`, are internal
+gradings ({name}`TauCeti.InternalGrading`). Their tensor product
+{name}`TauCeti.InternalGrading.tensorProduct` groups the pure tensors of weights $`h` and $`k` by
+$`h \cdot k`. Each of its pieces lies in the weight space of the same weight
+({name}`TauCeti.Comodule.tmul_mem_weightSpace_tensor`), so it is the weight decomposition of
+$`V \otimes W`. {name}`TauCeti.InternalGrading.tensorProduct_piece_le_of_add_eq` then bounds each
+piece by the displayed sum. The proof uses decidable equality on $`G`, which it obtains classically.
 
-These results are kept out of `TauCeti.Algebra.Coalgebra.Comodule.MonoidAlgebra.Basic`, so that the
-imports of their proofs do not enter the dependency closure of that file.
+These results are kept out of {module}`TauCeti.Algebra.Coalgebra.Comodule.MonoidAlgebra.Basic`, so
+that the imports of their proofs do not enter the dependency closure of that file.
 -/
 
 public section
@@ -60,8 +67,8 @@ section Monoid
 variable [Monoid G] [Comodule R (MonoidAlgebra R G) V]
 variable (W : Type*) [AddCommMonoid W] [Module R W] [Comodule R (MonoidAlgebra R G) W]
 
-/-- The `g`-weight space of a tensor product is the sum of the submodules spanned by
-pure tensors of weights `h` and `k` with `h * k = g`. -/
+/-- The {lean}`g`-weight space of a tensor product is the sum of the submodules spanned by
+pure tensors of weights $`h` and $`k` with $`h \cdot k = g`. -/
 theorem weightSpace_tensor_eq_iSup_mul (g : G) :
     weightSpace R G (V ⊗[R] W) g =
       ⨆ (h : G) (k : G) (_ : h * k = g),
@@ -102,8 +109,8 @@ section Group
 variable [Group G] [Comodule R (MonoidAlgebra R G) V]
 variable (W : Type*) [AddCommMonoid W] [Module R W] [Comodule R (MonoidAlgebra R G) W]
 
-/-- For a group, the `g`-weight space of a tensor product is the sum over weights `h`
-of the submodules spanned by pure tensors of weights `h` and `h⁻¹ * g`. -/
+/-- For a group, the {lean}`g`-weight space of a tensor product is the sum over weights $`h`
+of the submodules spanned by pure tensors of weights $`h` and $`h^{-1} \cdot g`. -/
 theorem weightSpace_tensor_eq_iSup (g : G) :
     weightSpace R G (V ⊗[R] W) g =
       ⨆ h : G, Submodule.map₂ (TensorProduct.mk R V W)
@@ -194,8 +201,8 @@ private theorem bijective_toModule_weightTensorInclusion (k : G) :
       (congrArg Subtype.val (DirectSum.toModule_lof R g _)).trans
         (weightTensorInclusion_tmul R G V W k g ⟨a, ha⟩ ⟨b, hb⟩)⟩
 
-/-- The weight-`k` space of a tensor product is the direct sum of the tensor products
-with weights `g` and `g⁻¹ * k`. -/
+/-- The weight-{lean}`k` space of a tensor product is the direct sum of the tensor products
+with weights $`g` and $`g^{-1} \cdot k`. -/
 noncomputable def weightTensorEquiv (k : G) :
     (⨁ g, weightSpace R G V g ⊗[R] weightSpace R G W (g⁻¹ * k)) ≃ₗ[R]
       weightSpace R G (V ⊗[R] W) k :=
@@ -210,8 +217,8 @@ theorem coe_weightTensorEquiv_lof_tmul (k g : G)
   rw [weightTensorEquiv, LinearEquiv.ofBijective_apply, DirectSum.toModule_lof]
   exact weightTensorInclusion_tmul R G V W k g a b
 
-/-- The `g`-component of the inverse is the tensor of the weight projections at `g`
-and `g⁻¹ * k`. -/
+/-- The {lean}`g`-component of the inverse is the tensor of the weight projections at {lean}`g`
+and $`g^{-1} \cdot k`. -/
 @[simp]
 theorem weightTensorEquiv_symm_apply (k g : G) (x : weightSpace R G (V ⊗[R] W) k) :
     (weightTensorEquiv R G V W k).symm x g =

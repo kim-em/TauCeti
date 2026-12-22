@@ -13,40 +13,44 @@ import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Basic
 import TauCeti.Algebra.Coalgebra.Subcomodule.Convolution
 import TauCeti.Algebra.Coalgebra.Subcomodule.Finite
 import TauCeti.LinearAlgebra.TensorProduct.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The central character of a simple comodule
 
-A morphism of coalgebras `f : C →ₗc[k] D` is *cocentral* when
+A morphism of coalgebras $`f` from $`C` to $`D` over $`k` is _cocentral_ when
 
-```text
+```
   (f ⊗ id) (Δ x) = (f ⊗ id) (τ (Δ x))    for all x : C,
 ```
 
-where `τ` exchanges the two factors of `C ⊗ C`. For the coordinate Hopf algebras of affine
-groups this says that `f` is the comorphism of a homomorphism `Spec D ⟶ Spec C` with central
-image; the inclusion of a central closed subgroup is the main example.
+where $`\tau` exchanges the two factors of $`C \otimes C`. For the coordinate Hopf algebras of
+affine groups this says that $`f` is the comorphism of a homomorphism
+$`\operatorname{Spec} D \longrightarrow \operatorname{Spec} C` with central image; the inclusion of
+a central closed subgroup is the main example.
 
-Corestricting a `C`-comodule `M` along a cocentral morphism gives a `D`-coaction whose
-contractions against the functionals of `D` commute with the whole convolution action of the
-dual of `C`. When `M` is simple and the base field is algebraically closed, Schur's lemma makes
-each of these contractions a scalar, so the corestricted coaction is `m ↦ m ⊗ χ` for a unique
-group-like element `χ` of `D`. For groups this is the statement that a central subgroup acts on
-an irreducible representation through a character, its central character.
+Corestricting a $`C`-comodule $`M` along a cocentral morphism gives a $`D`-coaction whose
+contractions against the functionals of $`D` commute with the whole convolution action of the dual
+of $`C`. When $`M` is simple and the base field is algebraically closed, Schur's lemma makes each of
+these contractions a scalar, so the corestricted coaction is $`m \mapsto m \otimes \chi` for a
+unique group-like element $`\chi` of $`D`. For groups this is the statement that a central subgroup
+acts on an irreducible representation through a character, its central character.
 
 ## Main declarations
 
-* `TauCeti.Comodule.commute_toConv_comp_of_cocentral`: functionals pulled back along a cocentral
-  morphism are central in the convolution dual.
-* `TauCeti.Comodule.existsUnique_groupLike_corestrictCoact_eq_tmul`: over an algebraically
+* {forward}`TauCeti.Comodule.commute_toConv_comp_of_cocentral`: functionals pulled back along a
+  cocentral morphism are central in the convolution dual.
+* {forward}`TauCeti.Comodule.existsUnique_groupLike_corestrictCoact_eq_tmul`: over an algebraically
   closed field, the corestriction of a simple comodule along a cocentral morphism has a single
   weight.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 12.54, whose proof is this argument for a
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 12.54, whose proof is this argument for a
   commutative group.
-* M. Sweedler, *Hopf Algebras* (1969), Chapter 2.
+* M. Sweedler, _Hopf Algebras_ (1969), Chapter 2.
 -/
 
 public section
@@ -60,8 +64,8 @@ section Commute
 variable {R C D : Type*} [CommSemiring R] [AddCommMonoid C] [Module R C] [Coalgebra R C]
   [AddCommMonoid D] [Module R D] [Coalgebra R D]
 
-/-- **Functionals pulled back along a cocentral coalgebra morphism are central in the
-convolution dual.** -/
+/-- *Functionals pulled back along a cocentral coalgebra morphism are central in the
+convolution dual.* -/
 theorem commute_toConv_comp_of_cocentral (f : C →ₗc[R] D)
     (hf : ∀ x : C, TensorProduct.map f.toLinearMap LinearMap.id (Coalgebra.comul (R := R) x) =
       TensorProduct.map f.toLinearMap LinearMap.id
@@ -97,9 +101,9 @@ variable {k C D M : Type*} [Field k] [IsAlgClosed k]
   [AddCommGroup C] [Module k C] [Coalgebra k C] [AddCommGroup D] [Module k D] [Coalgebra k D]
   [AddCommGroup M] [Module k M] [Comodule k C M] [IsSimpleOrder (Subcomodule k C M)]
 
-/-- **The central character of a simple comodule.** Over an algebraically closed field, the
-corestriction of a simple comodule along a cocentral coalgebra morphism `f : C →ₗc[k] D` is
-`m ↦ m ⊗ χ` for a unique group-like element `χ` of `D`.
+/-- *The central character of a simple comodule.* Over an algebraically closed field, the
+corestriction of a simple comodule along a cocentral coalgebra morphism {lean}`f : C →ₗc[k] D` is
+$`m \mapsto m \otimes \chi` for a unique group-like element $`\chi` of {lean}`D`.
 
 For the coordinate Hopf algebras of affine groups: a central subgroup acts on an irreducible
 representation through a character. -/

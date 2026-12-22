@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Abelian
 public import TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive
 public import TauCeti.Algebra.Homology.ShortComplex.ShortExact
 
+set_option doc.verso true
+
 /-!
 # Linear reductivity and split exact sequences
 
@@ -24,7 +26,7 @@ flat coalgebra over a Noetherian commutative ring.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Section 3.2.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Section 3.2.
 -/
 
 public section

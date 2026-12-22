@@ -12,57 +12,60 @@ public import TauCeti.Algebra.Coalgebra.Subcomodule.Projection
 public import TauCeti.Algebra.HopfAlgebra.Integral.Sweedler
 import TauCeti.Algebra.HopfAlgebra.Cointegral.MonoidAlgebra
 import TauCeti.Algebra.Coalgebra.Subcomodule.Induced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Reynolds operator of a linearly reductive bialgebra
 
-Let `H` be a linearly reductive bialgebra over a field `k`, for instance the coordinate Hopf
-algebra of a linearly reductive affine group `G`, and let `M` be a right `H`-comodule, that is, a
-rational representation of `G`. Every comodule over `H` is a sum of simple subcomodules, and a
-simple subcomodule is either contained in the invariants `M^G` or meets them trivially. So `M` is
-the direct sum of `M^G` and the sum of the simple subcomodules on which `G` acts nontrivially.
-The **Reynolds operator** `M → M` is the projection onto `M^G` along this complement.
+Let $`H` be a linearly reductive bialgebra over a field $`k`, for instance the coordinate Hopf
+algebra of a linearly reductive affine group $`G`, and let $`M` be a right $`H`-comodule, that is, a
+rational representation of $`G`. Every comodule over $`H` is a sum of simple subcomodules, and a
+simple subcomodule is either contained in the invariants $`M^G` or meets them trivially. So $`M` is
+the direct sum of $`M^G` and the sum of the simple subcomodules on which $`G` acts nontrivially.
+The *Reynolds operator* $`M \to M` is the projection onto $`M^G` along this complement.
 
 It is constructed here by averaging the coaction against Sweedler's normalized invariant integral
-`TauCeti.sweedlerIntegral`, which gives the formula `m ↦ ∑ I(m₁) m₀` and makes the operator a
-comodule endomorphism that is natural in `M`. The description of its kernel then identifies it
-with the projection along the nontrivial simple subcomodules. It is the only comodule
-endomorphism of `M` that is a projection onto the invariants.
+{name}`TauCeti.sweedlerIntegral`, which gives the formula $`m \mapsto \sum I(m_1)\, m_0` and makes
+the operator a comodule endomorphism that is natural in $`M`. The description of its kernel then
+identifies it with the projection along the nontrivial simple subcomodules. It is the only comodule
+endomorphism of $`M` that is a projection onto the invariants.
 
-For a monoid algebra `k[G]`, whose comodules are the `G`-graded vector spaces, the Reynolds
-operator is the projection onto the component of weight `1`.
+For a monoid algebra $`k[G]`, whose comodules are the $`G`-graded vector spaces, the Reynolds
+operator is the projection onto the component of weight $`1`.
 
 The Reynolds operator of a comodule algebra, which is linear over the invariants and not
-multiplicative, is treated in `TauCeti.Algebra.Bialgebra.ComoduleAlgebra.Reynolds`.
+multiplicative, is treated in {module -checked}`TauCeti.Algebra.Bialgebra.ComoduleAlgebra.Reynolds`.
 
 ## Main declarations
 
-* `TauCeti.Coalgebra.IsLinearlyReductive.reynolds`: the Reynolds operator, as a comodule
+* {forward}`TauCeti.Coalgebra.IsLinearlyReductive.reynolds`: the Reynolds operator, as a comodule
   endomorphism.
-* `TauCeti.Coalgebra.IsLinearlyReductive.isProj_reynolds`: it is a projection onto the fixed
-  subcomodule.
-* `TauCeti.Coalgebra.IsLinearlyReductive.map_reynolds`: it commutes with every comodule
+* {forward}`TauCeti.Coalgebra.IsLinearlyReductive.isProj_reynolds`: it is a projection onto the
+  fixed subcomodule.
+* {forward}`TauCeti.Coalgebra.IsLinearlyReductive.map_reynolds`: it commutes with every comodule
   morphism; in particular it preserves every subcomodule
-  (`TauCeti.Coalgebra.IsLinearlyReductive.reynolds_mem`).
-* `TauCeti.Coalgebra.IsLinearlyReductive.eq_reynolds`: a comodule endomorphism that is a
+  ({forward}`TauCeti.Coalgebra.IsLinearlyReductive.reynolds_mem`).
+* {forward}`TauCeti.Coalgebra.IsLinearlyReductive.eq_reynolds`: a comodule endomorphism that is a
   projection onto the fixed subcomodule is the Reynolds operator.
-* `TauCeti.Coalgebra.IsLinearlyReductive.ker_reynolds`: its kernel is the sum of the simple
+* {forward}`TauCeti.Coalgebra.IsLinearlyReductive.ker_reynolds`: its kernel is the sum of the simple
   subcomodules that are not fixed.
-* `TauCeti.Coalgebra.IsLinearlyReductive.isCompl_fixedSubcomodule_sSup_isAtom_not_le` and
-  `TauCeti.Coalgebra.IsLinearlyReductive.reynolds_eq_projection`: the fixed subcomodule and the
-  sum of the simple subcomodules that are not fixed are complementary, and the Reynolds operator
+* {forward}`TauCeti.Coalgebra.IsLinearlyReductive.isCompl_fixedSubcomodule_sSup_isAtom_not_le` and
+  {forward}`TauCeti.Coalgebra.IsLinearlyReductive.reynolds_eq_projection`: the fixed subcomodule and
+  the sum of the simple subcomodules that are not fixed are complementary, and the Reynolds operator
   is the projection onto the first along the second.
-* `TauCeti.Coalgebra.IsLinearlyReductive.reynolds_toLinearMap_monoidAlgebra` and
-  `TauCeti.Coalgebra.IsLinearlyReductive.reynolds_apply_monoidAlgebra`: over a monoid algebra,
-  the Reynolds operator is the projection onto the vectors of weight `1`, and on the monoid
-  algebra itself it takes the coefficient at the identity.
+* {forward}`TauCeti.Coalgebra.IsLinearlyReductive.reynolds_toLinearMap_monoidAlgebra` and
+  {forward}`TauCeti.Coalgebra.IsLinearlyReductive.reynolds_apply_monoidAlgebra`: over a monoid
+  algebra, the Reynolds operator is the projection onto the vectors of weight $`1`, and on the
+  monoid algebra itself it takes the coefficient at the identity.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §12.l.
-* D. Mumford, J. Fogarty and F. Kirwan, *Geometric Invariant Theory*, third edition, Chapter 1,
+* J. S. Milne, _Algebraic Groups_ (2017), §12.l.
+* D. Mumford, J. Fogarty and F. Kirwan, _Geometric Invariant Theory_, third edition, Chapter 1,
   §1, Definition 1.5.
-* M. Sweedler, *Hopf Algebras*, W. A. Benjamin, 1969, Chapter XIV.
+* M. Sweedler, _Hopf Algebras_, W. A. Benjamin, 1969, Chapter XIV.
 -/
 
 public section
@@ -82,11 +85,11 @@ section AddCommMonoid
 
 variable (M : Type w) [AddCommMonoid M] [Module k M] [Comodule k H M]
 
-/-- The **Reynolds operator** of a comodule `M` over a linearly reductive bialgebra `H`: the
-average `m ↦ ∑ I(m₁) m₀` of the coaction against Sweedler's normalized invariant integral `I`.
-It is a comodule endomorphism of `M` and a projection onto the invariants
-(`TauCeti.Coalgebra.IsLinearlyReductive.isProj_reynolds`), along the sum of the simple
-subcomodules that are not fixed (`TauCeti.Coalgebra.IsLinearlyReductive.ker_reynolds`). -/
+/-- The *Reynolds operator* of a comodule {lean}`M` over a linearly reductive bialgebra {lean}`H`:
+the average $`m \mapsto \sum I(m_1)\, m_0` of the coaction against Sweedler's normalized invariant
+integral $`I`. It is a comodule endomorphism of {lean}`M` and a projection onto the invariants
+({forward}`TauCeti.Coalgebra.IsLinearlyReductive.isProj_reynolds`), along the sum of the simple
+subcomodules that are not fixed ({forward}`TauCeti.Coalgebra.IsLinearlyReductive.ker_reynolds`). -/
 noncomputable def reynolds : Hom k H M M where
   toLinearMap := coactComponent (sweedlerIntegral hH.sSup_simpleCoefficientSubmodules_eq_top)
   map_coact := LinearMap.ext fun m ↦ by
@@ -123,7 +126,7 @@ theorem reynolds_mem_fixedSubcomodule (m : M) : hH.reynolds M m ∈ fixedSubcomo
   (hH.isProj_reynolds M).map_mem m
 
 /-- The coaction on a value of the Reynolds operator is trivial. This is
-`reynolds_mem_fixedSubcomodule` in the `simp` normal form of membership in the fixed
+{name}`reynolds_mem_fixedSubcomodule` in the {tactic}`simp` normal form of membership in the fixed
 subcomodule. -/
 @[simp]
 theorem coact_reynolds (m : M) :
@@ -153,7 +156,7 @@ theorem range_reynolds : (hH.reynolds M).range = fixedSubcomodule k H M :=
 
 variable {N : Type x} [AddCommMonoid N] [Module k N] [Comodule k H N]
 
-/-- **Naturality of the Reynolds operator**: it commutes with every comodule morphism. -/
+/-- *Naturality of the Reynolds operator*: it commutes with every comodule morphism. -/
 theorem map_reynolds (f : Hom k H M N) (m : M) : f (hH.reynolds M m) = hH.reynolds N (f m) :=
   f.map_coactComponent _ m
 
@@ -167,7 +170,7 @@ theorem reynolds_mem (N : Subcomodule k H M) {m : M} (hm : m ∈ N) : hH.reynold
   rw [Subcomodule.subtype_apply, Subcomodule.subtype_apply] at h
   exact h ▸ (hH.reynolds N ⟨m, hm⟩).property
 
-/-- **Uniqueness of the Reynolds operator**: a comodule endomorphism that is a projection onto
+/-- *Uniqueness of the Reynolds operator*: a comodule endomorphism that is a projection onto
 the invariants is the Reynolds operator. -/
 theorem eq_reynolds {P : Hom k H M M}
     (hP : LinearMap.IsProj (fixedSubcomodule k H M).toSubmodule P.toLinearMap) :
@@ -191,7 +194,7 @@ theorem reynolds_apply_eq_zero_of_isAtom_of_not_le {S : Subcomodule k H M} (hS :
     obtain ⟨y, -, rfl⟩ := Subcomodule.mem_map.mp hx
     exact hH.reynolds_mem_fixedSubcomodule y
 
-/-- **The Reynolds operator projects along the nontrivial simple subcomodules**: its kernel is
+/-- *The Reynolds operator projects along the nontrivial simple subcomodules*: its kernel is
 the sum of the simple subcomodules that are not fixed. -/
 theorem ker_reynolds :
     (hH.reynolds M).ker =
@@ -246,8 +249,8 @@ section MonoidAlgebra
 
 variable {G : Type v} [Monoid G] (hG : IsLinearlyReductive.{u, max u v, u} k (MonoidAlgebra k G))
 
-/-- On a comodule over a monoid algebra `k[G]`, the Reynolds operator is the projection onto the
-vectors of weight `1`. -/
+/-- On a comodule over a monoid algebra $`k[G]`, the Reynolds operator is the projection onto the
+vectors of weight $`1`. -/
 theorem reynolds_toLinearMap_monoidAlgebra (M : Type w) [AddCommMonoid M] [Module k M]
     [Comodule k (MonoidAlgebra k G) M] :
     (hG.reynolds M).toLinearMap = weightProj k G M 1 := by
@@ -261,8 +264,8 @@ theorem reynolds_toLinearMap_monoidAlgebra (M : Type w) [AddCommMonoid M] [Modul
   refine LinearMap.ext fun m ↦ ?_
   rw [reynolds_toLinearMap, h, weightProj_apply, coactComponent_apply]
 
-/-- On the regular comodule of a monoid algebra `k[G]`, the Reynolds operator takes the
-coefficient at the identity of `G`. -/
+/-- On the regular comodule of a monoid algebra $`k[G]`, the Reynolds operator takes the
+coefficient at the identity of {lean}`G`. -/
 theorem reynolds_apply_monoidAlgebra (x : MonoidAlgebra k G) :
     hG.reynolds (MonoidAlgebra k G) x = MonoidAlgebra.single 1 (x.coeff 1) := by
   rw [← Hom.coe_toLinearMap, reynolds_toLinearMap_monoidAlgebra, weightProj_apply]

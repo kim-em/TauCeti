@@ -8,14 +8,16 @@ module
 public import TauCeti.Algebra.Coalgebra.Comodule.Descent
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Matrix
 
+set_option doc.verso true
+
 /-!
 # Descending a finite free comodule by its coefficient matrix
 
 A finite free comodule descends through an injective coalgebra map exactly when
 every entry of its coefficient matrix lies in the image. This is the finite-basis
-form of `CoalgHom.existsUnique_comoduleFactor_iff`.
+form of {name}`CoalgHom.existsUnique_comoduleFactor_iff`.
 
-See Sweedler, *Hopf Algebras*, Chapter 2, for coalgebra corestriction.
+See Sweedler, _Hopf Algebras_, Chapter 2, for coalgebra corestriction.
 -/
 
 public section

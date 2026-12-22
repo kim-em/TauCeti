@@ -9,33 +9,40 @@ public import Mathlib.RingTheory.Noetherian.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Morphism
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Product
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Comap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A common subcomodule for equal matrix coefficients
 
-Let `M` and `N` be comodules over a coalgebra `C` that is flat over a commutative ring `R`, let
-`φ` and `ψ` be functionals on `M` and `N`, and let `m : M` and `n : N`. If the matrix
-coefficients `c(φ, m)` and `c(ψ, n)` are equal, then the pair `(m, n)` lies in a subcomodule `B`
-of the product comodule `M × N` on which `φ ∘ fst` and `ψ ∘ snd` agree. This subcomodule is the
-kernel of the matrix-coefficient morphism of the functional `φ ∘ fst - ψ ∘ snd`. The statements
-do not need finiteness. A second statement adds finiteness of `B` when `M` and `N` are noetherian
-modules.
+Let $`M` and $`N` be comodules over a coalgebra $`C` that is flat over a commutative ring $`R`, let
+$`\varphi` and $`\psi` be functionals on $`M` and $`N`, and let $`m : M` and $`n : N`. If the matrix
+coefficients $`c(\varphi, m)` and $`c(\psi, n)` are equal, then the pair $`(m, n)` lies in a
+subcomodule $`B` of the product comodule $`M \times N` on which $`\varphi \circ \operatorname{fst}`
+and $`\psi \circ \operatorname{snd}` agree. This subcomodule is the kernel of the matrix-coefficient
+morphism of the functional $`\varphi \circ \operatorname{fst} - \psi \circ \operatorname{snd}`. The
+statements do not need finiteness. A second statement adds finiteness of $`B` when $`M` and $`N` are
+noetherian modules.
 
 ## Main results
 
-* `TauCeti.Comodule.mem_ker_matrixCoefficientHom_coprod_neg_iff`: a pair lies in the kernel of
-  the matrix-coefficient morphism of `φ ∘ fst - ψ ∘ snd` exactly when the two coefficients agree.
-* `TauCeti.Comodule.apply_fst_eq_apply_snd_of_mem_ker_matrixCoefficientHom_coprod_neg`: on this
-  kernel the functionals `φ ∘ fst` and `ψ ∘ snd` agree.
-* `TauCeti.Comodule.exists_subcomodule_prod_of_matrixCoefficient_eq`: equal coefficients give a
-  subcomodule of `M × N` that contains the pair and on which the two functionals agree.
-* `TauCeti.Comodule.exists_finite_subcomodule_prod_of_matrixCoefficient_eq`: the same
-  subcomodule is finite when `M` and `N` are noetherian modules.
+* {forward}`TauCeti.Comodule.mem_ker_matrixCoefficientHom_coprod_neg_iff`: a pair lies in the kernel
+  of the matrix-coefficient morphism of
+  $`\varphi \circ \operatorname{fst} - \psi \circ \operatorname{snd}` exactly when the two
+  coefficients agree.
+* {forward}`TauCeti.Comodule.apply_fst_eq_apply_snd_of_mem_ker_matrixCoefficientHom_coprod_neg`: on
+  this kernel the functionals $`\varphi \circ \operatorname{fst}` and
+  $`\psi \circ \operatorname{snd}` agree.
+* {forward}`TauCeti.Comodule.exists_subcomodule_prod_of_matrixCoefficient_eq`: equal coefficients
+  give a subcomodule of $`M \times N` that contains the pair and on which the two functionals agree.
+* {forward}`TauCeti.Comodule.exists_finite_subcomodule_prod_of_matrixCoefficient_eq`: the same
+  subcomodule is finite when $`M` and $`N` are noetherian modules.
 
 ## References
 
-* M. Sweedler, *Hopf Algebras* (1969), Chapter 2.
-* P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor categories* (2015), Section 1.10.
+* M. Sweedler, _Hopf Algebras_ (1969), Chapter 2.
+* P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, _Tensor categories_ (2015), Section 1.10.
 -/
 
 public section
@@ -52,9 +59,9 @@ variable [CommRing R] [AddCommMonoid C] [Module R C] [Coalgebra R C] [Module.Fla
 variable [AddCommMonoid M] [Module R M] [Comodule R C M]
 variable [AddCommMonoid N] [Module R N] [Comodule R C N]
 
-/-- A pair `(m, n)` lies in the kernel of the matrix-coefficient morphism of the functional
-`φ ∘ fst - ψ ∘ snd` on the product comodule exactly when the matrix coefficients `c(φ, m)` and
-`c(ψ, n)` are equal. -/
+/-- A pair $`(m, n)` lies in the kernel of the matrix-coefficient morphism of the functional
+$`\varphi \circ \operatorname{fst} - \psi \circ \operatorname{snd}` on the product comodule exactly
+when the matrix coefficients $`c(\varphi, m)` and $`c(\psi, n)` are equal. -/
 theorem mem_ker_matrixCoefficientHom_coprod_neg_iff (φ : Module.Dual R M) (ψ : Module.Dual R N)
     (m : M) (n : N) :
     (m, n) ∈ Hom.ker (matrixCoefficientHom (C := C) (φ.coprod (-ψ))) ↔
@@ -64,8 +71,10 @@ theorem mem_ker_matrixCoefficientHom_coprod_neg_iff (φ : Module.Dual R M) (ψ :
   rw [Hom.mem_ker, matrixCoefficientHom_apply, matrixCoefficient_prod]
   simp [add_neg_eq_zero]
 
-/-- On the kernel of the matrix-coefficient morphism of `φ ∘ fst - ψ ∘ snd`, the functionals
-`φ ∘ fst` and `ψ ∘ snd` agree, because the counit of `c(ξ, z)` is `ξ z`. -/
+/-- On the kernel of the matrix-coefficient morphism of
+$`\varphi \circ \operatorname{fst} - \psi \circ \operatorname{snd}`, the functionals
+$`\varphi \circ \operatorname{fst}` and $`\psi \circ \operatorname{snd}` agree, because the counit
+of $`c(\xi, z)` is $`\xi z`. -/
 theorem apply_fst_eq_apply_snd_of_mem_ker_matrixCoefficientHom_coprod_neg
     (φ : Module.Dual R M) (ψ : Module.Dual R N) {z : M × N}
     (hz : z ∈ Hom.ker (matrixCoefficientHom (C := C) (φ.coprod (-ψ)))) : φ z.1 = ψ z.2 := by
@@ -83,8 +92,8 @@ theorem exists_subcomodule_prod_of_matrixCoefficient_eq (φ : Module.Dual R M)
     (mem_ker_matrixCoefficientHom_coprod_neg_iff φ ψ m n).2 h,
     fun _ hz => apply_fst_eq_apply_snd_of_mem_ker_matrixCoefficientHom_coprod_neg φ ψ hz⟩
 
-/-- For noetherian modules `M` and `N`, the subcomodule of
-`exists_subcomodule_prod_of_matrixCoefficient_eq` is finite. -/
+/-- For noetherian modules {lean}`M` and {lean}`N`, the subcomodule of
+{name}`exists_subcomodule_prod_of_matrixCoefficient_eq` is finite. -/
 theorem exists_finite_subcomodule_prod_of_matrixCoefficient_eq [IsNoetherian R M]
     [IsNoetherian R N] (φ : Module.Dual R M) (ψ : Module.Dual R N)
     {m : M} {n : N} (h : matrixCoefficient (C := C) φ m = matrixCoefficient (C := C) ψ n) :

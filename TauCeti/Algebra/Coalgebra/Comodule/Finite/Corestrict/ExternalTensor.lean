@@ -8,33 +8,39 @@ module
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Corestrict.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.ExternalTensor
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.RecoverTensorCoaction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Natural tensor coactions are corestricted external tensor products
 
-Let `B`, `C` and `D` be coalgebras over a field `k`. A coalgebra map `f : B ⊗[k] C →ₗc[k] D`
-gives a right `D`-coaction on `M ⊗[k] N` for each finite right `B`-comodule `M` and each finite
-right `C`-comodule `N`: corestrict the external tensor product along `f`. This family is natural
-in `M` and `N`. This file proves that every natural family of tensor coactions arises in this way
-from exactly one coalgebra map, the map `TauCeti.TensorCoaction.coalgHom` recovered from its
-matrix coefficients. The correspondence is compatible with postcomposition by coalgebra maps out
-of `D`, and the identity of `B ⊗[k] C` corresponds to the external tensor product.
+Let $`B`, $`C` and $`D` be coalgebras over a field $`k`. A coalgebra map $`f` from
+$`B \otimes_{k} C` to $`D` gives a right $`D`-coaction on $`M \otimes_{k} N` for each finite right
+$`B`-comodule $`M` and each finite right $`C`-comodule $`N`: corestrict the external tensor product
+along $`f`. This family is natural in $`M` and $`N`. This file proves that every natural family of
+tensor coactions arises in this way from exactly one coalgebra map, the map
+{name}`TauCeti.TensorCoaction.coalgHom` recovered from its matrix coefficients. The correspondence
+is compatible with postcomposition by coalgebra maps out of $`D`, and the identity of
+$`B \otimes_{k} C` corresponds to the external tensor product.
 
 ## Main definitions
 
-* `TauCeti.TensorCoaction.corestrict`: postcompose a natural family with a coalgebra map.
-* `TauCeti.TensorCoaction.external`: the family of external tensor coactions.
-* `CoalgHom.tensorCoaction`: the family attached to a coalgebra map out of `B ⊗[k] C`.
-* `TauCeti.TensorCoaction.equivCoalgHom`: natural tensor coactions are equivalent to coalgebra
-  maps out of `B ⊗[k] C`.
-* `TauCeti.TensorCoaction.bifunctor`: the bifunctor to finite `D`-comodules given by a family.
-* `TauCeti.TensorCoaction.bifunctorIso`: this bifunctor is the external tensor bifunctor followed
-  by corestriction along the recovered coalgebra map.
+* {forward}`TauCeti.TensorCoaction.corestrict`: postcompose a natural family with a coalgebra map.
+* {forward}`TauCeti.TensorCoaction.external`: the family of external tensor coactions.
+* {forward}`CoalgHom.tensorCoaction`: the family attached to a coalgebra map out of
+  $`B \otimes_{k} C`.
+* {forward}`TauCeti.TensorCoaction.equivCoalgHom`: natural tensor coactions are equivalent to
+  coalgebra maps out of $`B \otimes_{k} C`.
+* {forward}`TauCeti.TensorCoaction.bifunctor`: the bifunctor to finite $`D`-comodules given by a
+  family.
+* {forward}`TauCeti.TensorCoaction.bifunctorIso`: this bifunctor is the external tensor bifunctor
+  followed by corestriction along the recovered coalgebra map.
 
 ## References
 
-* P. Deligne and J. S. Milne, *Tannakian Categories*, proof of Proposition 2.16.
-* M. Sweedler, *Hopf Algebras*, Chapter 2.
+* P. Deligne and J. S. Milne, _Tannakian Categories_, proof of Proposition 2.16.
+* M. Sweedler, _Hopf Algebras_, Chapter 2.
 -/
 
 public section
@@ -140,8 +146,8 @@ theorem coalgHom_external : (external k B C).coalgHom = CoalgHom.id k (B ⊗[k] 
 
 end TensorCoaction
 
-/-- The natural tensor coactions attached to a coalgebra map out of `B ⊗[k] C`: corestrict the
-external tensor products along it. -/
+/-- The natural tensor coactions attached to a coalgebra map out of $`B \otimes_{k} C`: corestrict
+the external tensor products along it. -/
 noncomputable def _root_.CoalgHom.tensorCoaction (f : B ⊗[k] C →ₗc[k] D) :
     TensorCoaction (k := k) (B := B) (C := C) (D := D) :=
   (TensorCoaction.external k B C).corestrict f
@@ -155,8 +161,8 @@ theorem _root_.CoalgHom.tensorCoaction_comodule (f : B ⊗[k] C →ₗc[k] D)
       Comodule.Corestrict f :=
   (rfl)
 
-/-- The coefficients of the family attached to `f` are the values of `f` on the tensors of the
-coefficients of the two factors. -/
+/-- The coefficients of the family attached to {lean}`f` are the values of {lean}`f` on the tensors
+of the coefficients of the two factors. -/
 @[simp]
 theorem _root_.CoalgHom.tensorCoaction_coefficient (f : B ⊗[k] C →ₗc[k] D)
     (M : FGComoduleCat.{u, v, v} k B) (N : FGComoduleCat.{u, w, w} k C)
@@ -186,7 +192,7 @@ theorem _root_.CoalgHom.tensorCoaction_comp (g : D →ₗc[k] E) (f : B ⊗[k] C
 namespace TensorCoaction
 
 /-- The coalgebra map recovered from the corestrictions of the external tensor products along
-`f` is `f`. -/
+{lean}`f` is {lean}`f`. -/
 @[simp]
 theorem coalgHom_tensorCoaction (f : B ⊗[k] C →ₗc[k] D) : f.tensorCoaction.coalgHom = f := by
   rw [CoalgHom.tensorCoaction, coalgHom_corestrict, coalgHom_external, CoalgHom.comp_id]
@@ -211,7 +217,8 @@ theorem comodule_eq_corestrict (M : FGComoduleCat.{u, v, v} k B)
       Comodule.Corestrict ρ.coalgHom := by
   rw [← CoalgHom.tensorCoaction_comodule, tensorCoaction_coalgHom]
 
-/-- Natural tensor coactions by `D` are equivalent to coalgebra maps `B ⊗[k] C → D`. -/
+/-- Natural tensor coactions by {lean}`D` are equivalent to coalgebra maps $`B \otimes_{k} C \to D`.
+-/
 noncomputable def equivCoalgHom :
     TensorCoaction (k := k) (B := B) (C := C) (D := D) ≃ (B ⊗[k] C →ₗc[k] D) where
   toFun ρ := ρ.coalgHom
@@ -230,7 +237,7 @@ theorem equivCoalgHom_symm_apply (f : B ⊗[k] C →ₗc[k] D) :
     equivCoalgHom.symm f = f.tensorCoaction :=
   (rfl)
 
-/-- The bifunctor from pairs of finite comodules to finite `D`-comodules given by a natural
+/-- The bifunctor from pairs of finite comodules to finite {lean}`D`-comodules given by a natural
 family of tensor coactions. On morphisms it is the ordinary tensor product of linear maps. -/
 @[expose]
 noncomputable def bifunctor :
@@ -293,12 +300,12 @@ private theorem map_refl_comp_coact (h : ρ.coalgHom = f) (M : FGComoduleCat.{u,
   rw [← h, ρ.tensorCoaction_coalgHom, LinearEquiv.refl_toLinearMap, TensorProduct.map_id,
     LinearMap.id_comp, LinearMap.comp_id]
 
-/-- The bifunctor of a natural family with recovered coalgebra map `f` is the external tensor
-bifunctor followed by corestriction along `f`. The components are the identities of the tensor
+/-- The bifunctor of a natural family with recovered coalgebra map {lean}`f` is the external tensor
+bifunctor followed by corestriction along {lean}`f`. The components are the identities of the tensor
 spaces.
 
-Take `f = ρ.coalgHom` to describe a given family `ρ`, and `ρ = f.tensorCoaction` to describe the
-family attached to a given coalgebra map `f`. -/
+Take {lean}`f = ρ.coalgHom` to describe a given family {lean}`ρ`, and {lean}`ρ = f.tensorCoaction`
+to describe the family attached to a given coalgebra map {lean}`f`. -/
 noncomputable def bifunctorIso (h : ρ.coalgHom = f) :
     ρ.bifunctor ≅
       FGComoduleCat.externalTensorBifunctor.{u, v, v, v} k B C' ⋙ FGComoduleCat.corestrict f :=

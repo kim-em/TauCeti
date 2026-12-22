@@ -10,15 +10,17 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Cointegral
 public import TauCeti.Algebra.Homology.Homotopy
 public import TauCeti.Algebra.HopfAlgebra.Integral.Sweedler
 
+set_option doc.verso true
+
 /-!
 # Algebraic averaging on Hochschild cochains
 
-Let `I : H →ₗ[R] R` be a left invariant integral on a bialgebra. Integrating out the last
-variable of an `(n + 1)`-cochain, with sign `(-1)^(n + 1)`, gives a homotopy for multiplication
-by `I 1` in positive degrees. When `I 1 = 1`, this gives a primitive for every positive-degree
-cocycle. In degree zero the same identity involves averaging the coaction on the coefficients.
-A normalized integral gives a homotopy equivalence between the Hochschild cochain complex and
-the fixed submodule concentrated in degree zero.
+Let $`I`, an $`R`-linear map from $`H` to $`R`, be a left invariant integral on a bialgebra.
+Integrating out the last variable of an $`(n + 1)`-cochain, with sign $`(-1)^{n + 1}`, gives a
+homotopy for multiplication by $`I(1)` in positive degrees. When $`I(1) = 1`, this gives a primitive
+for every positive-degree cocycle. In degree zero the same identity involves averaging the coaction
+on the coefficients. A normalized integral gives a homotopy equivalence between the Hochschild
+cochain complex and the fixed submodule concentrated in degree zero.
 
 Over a field, a linearly reductive bialgebra has Sweedler's normalized invariant integral.
 Its Hochschild cohomology therefore vanishes in positive degrees for arbitrary comodules.
@@ -27,8 +29,8 @@ and splitting extensions by vector groups.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, Part I, §§4.7, 4.14–4.16.
-* M. Sweedler, *Hopf Algebras*, Chapter XIV, for the invariant integral.
+* J. C. Jantzen, _Representations of Algebraic Groups_, Part I, §§4.7, 4.14–4.16.
+* M. Sweedler, _Hopf Algebras_, Chapter XIV, for the invariant integral.
 -/
 
 public noncomputable section
@@ -55,7 +57,7 @@ theorem signedContractLast_def (I : H →ₗ[R] R) (n : ℕ) :
   unfold signedContractLast
   rfl
 
-/-- The signed integral sends `x ⊗ a` to the scalar multiple `(-1)^(n + 1) I(a) x`. -/
+/-- The signed integral sends $`x \otimes a` to the scalar multiple $`(-1)^{n + 1} I(a) x`. -/
 @[simp]
 theorem signedContractLast_tmul (I : H →ₗ[R] R) (n : ℕ) (x : hochschildCochains R H M n) (a : H) :
     signedContractLast M I n (x ⊗ₜ[R] a) = (-1 : R) ^ (n + 1) • (I a • x) := by
@@ -76,7 +78,7 @@ theorem signedContractLast_cochainsMap {N : Type v} [AddCommGroup N] [Module R N
   simp [signedContractLast]
 
 /-- In degree zero, the homotopy measures the difference between scalar multiplication by
-`I 1` and the integral applied to the coaction. -/
+{lean}`I 1` and the integral applied to the coaction. -/
 -- Apply this rule before `hochschildDifferential_zero_apply` and index it independently of the
 -- degree-zero cochain types in the coercions.
 @[simp↓]
@@ -88,7 +90,8 @@ theorem signedContractLast_hochschildDifferential_zero (I : H →ₗ[R] R) (m : 
   simp [signedContractLast, coactComponent_apply]
 
 /-- In positive degrees, integrating a coboundary and differentiating the integral sum to
-multiplication by the mass of the integral. The normalization `I 1 = 1` gives a contraction. -/
+multiplication by the mass of the integral. The normalization {lean}`I 1 = 1` gives a contraction.
+-/
 theorem signedContractLast_hochschildDifferential_add_hochschildDifferential_signedContractLast
     {I : H →ₗ[R] R} (hI : I.IsLeftInvariantIntegral) (n : ℕ)
     (z : hochschildCochains R H M (n + 1)) :
@@ -105,7 +108,7 @@ theorem signedContractLast_hochschildDifferential_add_hochschildDifferential_sig
     rw [sub_self, zero_sub]
     rcases neg_one_pow_eq_or R n with h | h <;> simp [pow_succ, h]
 
-/-- Integrating a cocycle gives a primitive of its multiple by `I 1`. For a normalized
+/-- Integrating a cocycle gives a primitive of its multiple by {lean}`I 1`. For a normalized
 integral this is a primitive of the original cocycle. -/
 theorem hochschildDifferential_signedContractLast_of_cocycle {I : H →ₗ[R] R}
     (hI : I.IsLeftInvariantIntegral) (n : ℕ) {z : hochschildCochains R H M (n + 1)}
@@ -207,8 +210,9 @@ theorem homotopyEquivFixed_hom_f_zero {I : H →ₗ[R] R} (hI : I.IsLeftInvarian
   unfold homotopyEquivFixed
   exact CochainComplex.toSingle₀Equiv_symm_apply_f_zero _
 
-/-- The retraction to the fixed submodule vanishes in positive degrees. Not `@[simp]`:
-`HomologicalComplex.Hom.to_single_f_eq_zero` already proves it. -/
+/-- The retraction to the fixed submodule vanishes in positive degrees. Not {attr}`@[simp]`:
+{name (scope := "TauCeti.Algebra.Homology.Single.Basic")}`HomologicalComplex.Hom.to_single_f_eq_zero`
+already proves it. -/
 theorem homotopyEquivFixed_hom_f_succ {I : H →ₗ[R] R} (hI : I.IsLeftInvariantIntegral)
     (h1 : I 1 = 1) (n : ℕ) : (homotopyEquivFixed M hI h1).hom.f (n + 1) = 0 := by
   unfold homotopyEquivFixed
@@ -231,7 +235,7 @@ theorem homotopyEquivFixed_inv_f_succ {I : H →ₗ[R] R} (hI : I.IsLeftInvarian
   (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℕ) 0 _ (n + 1)
     (Nat.succ_ne_zero n)).eq_of_src _ _
 
-/-- From degree `n + 1` to degree `n`, the homotopy from projection followed by inclusion
+/-- From degree $`n + 1` to degree {lean}`n`, the homotopy from projection followed by inclusion
 to the identity is the negative of the averaging contraction. -/
 @[simp]
 theorem homotopyEquivFixed_homotopyHomInvId_hom_succ {I : H →ₗ[R] R}

@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.ExteriorPower.Basis
 public import TauCeti.Algebra.Coalgebra.Comodule.ExteriorAlgebra.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.OfInjective
 
+set_option doc.verso true
+
 /-!
 # Exterior powers as comodules
 
@@ -24,12 +26,13 @@ stabilizer by the stabilizer of its top exterior line.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §3.2.
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 4.27 and Lemma 4.28.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §3.2.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 4.27 and Lemma 4.28.
 
-The construction uses Mathlib's `DirectSum.subtype_rTensor_injective` and
-`LinearMap.codRestrictOfInjective`, as does the flat-subcomodule construction in
-`TauCeti.Algebra.Coalgebra.Subcomodule.Induced`; the exterior grading replaces flatness here.
+The construction uses Mathlib's {name}`DirectSum.subtype_rTensor_injective` and
+{name}`LinearMap.codRestrictOfInjective`, as does the flat-subcomodule construction in
+{module -checked}`TauCeti.Algebra.Coalgebra.Subcomodule.Induced`; the exterior grading replaces
+flatness here.
 -/
 
 public section
@@ -46,8 +49,8 @@ variable {R H M N P : Type*} [CommRing R] [CommSemiring H] [Bialgebra R H]
 attribute [local instance] exteriorAlgebra
 
 variable (R H M) in
-/-- The coaction on the `n`th exterior power, obtained by restricting the multiplicative
-coaction on the exterior algebra to its homogeneous degree `n`. -/
+/-- The coaction on the {lean}`n`th exterior power, obtained by restricting the multiplicative
+coaction on the exterior algebra to its homogeneous degree {lean}`n`. -/
 noncomputable def exteriorPowerCoact (n : ℕ) :
     (⋀[R]^n M) →ₗ[R] (⋀[R]^n M) ⊗[R] H :=
   LinearMap.codRestrictOfInjective
@@ -67,8 +70,9 @@ theorem subtype_rTensor_exteriorPowerCoact (n : ℕ) (x : ⋀[R]^n M) :
   exact LinearMap.codRestrictOfInjective_comp_apply _ _ _ _ x
 
 variable (R H M) in
-/-- The `n`th exterior power of a comodule. This is not a global instance: select it
-explicitly, as with `Comodule.exteriorAlgebra`. No flatness hypothesis on `H` is needed. -/
+/-- The {lean}`n`th exterior power of a comodule. This is not a global instance: select it
+explicitly, as with {name}`Comodule.exteriorAlgebra`. No flatness hypothesis on {lean}`H` is needed.
+-/
 @[implicit_reducible]
 noncomputable def exteriorPower (n : ℕ) : Comodule R H (⋀[R]^n M) :=
   ofInjective (exteriorPowerCoact R H M n) (⋀[R]^n M).subtype
@@ -106,7 +110,7 @@ theorem exteriorPowerSubtype_apply (n : ℕ) (x : ⋀[R]^n M) :
   (rfl)
 
 /-- The map of exterior powers induced by a comodule morphism, with Mathlib's
-`exteriorPower.map` as its underlying linear map. -/
+{name}`exteriorPower.map` as its underlying linear map. -/
 noncomputable def exteriorPowerMap (n : ℕ) (f : Hom R H M N) :
     Hom R H (⋀[R]^n M) (⋀[R]^n N) where
   toLinearMap := _root_.exteriorPower.map n f.toLinearMap

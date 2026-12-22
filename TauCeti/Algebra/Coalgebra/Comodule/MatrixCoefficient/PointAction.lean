@@ -16,16 +16,19 @@ public import TauCeti.LinearAlgebra.GeneralLinearGroup.Unipotent
 public import TauCeti.LinearAlgebra.Matrix.Triangular
 import Mathlib.RingTheory.Nilpotent.Lemmas
 import TauCeti.RingTheory.FiniteType.PointSeparation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Point actions and coefficient matrices
 
-Let `M` be a finite free comodule over a coalgebra `C`. In a basis `b`, the matrix of the
-endomorphism induced by an algebra-valued point `g : C →ₐ[R] A` is obtained by applying `g`
-entrywise to the coefficient matrix of `M`. Thus the coefficient matrix records all point actions
-simultaneously.
+Let $`M` be a finite free comodule over a coalgebra $`C`. In a basis $`b`, the matrix of the
+endomorphism induced by an algebra-valued point $`g`, an $`R`-algebra homomorphism from $`C` to $`A`
+is obtained by applying $`g` entrywise to the coefficient matrix of $`M`. Thus the coefficient
+matrix records all point actions simultaneously.
 
-When `C` is a reduced finite-type commutative algebra over a field, its points valued in an
+When $`C` is a reduced finite-type commutative algebra over a field, its points valued in an
 algebraically closed extension separate elements. It follows that the coefficient matrix is upper
 triangular, or upper unitriangular, exactly when every point-action matrix has the corresponding
 property. The reverse implications are the important ones: they lift a common invariant flag
@@ -33,30 +36,30 @@ found on geometric points to an actual flag by subcomodules.
 
 ## Main declarations
 
-* `TauCeti.Comodule.toMatrix_endOfPoint`: the matrix of a point action is the evaluated
+* {forward}`TauCeti.Comodule.toMatrix_endOfPoint`: the matrix of a point action is the evaluated
   coefficient matrix.
-* `TauCeti.Comodule.piScalarRight_comp_endOfPoint`: on the column space, a point acts by
+* {forward}`TauCeti.Comodule.piScalarRight_comp_endOfPoint`: on the column space, a point acts by
   multiplication with the evaluated coefficient matrix.
-* `TauCeti.Comodule.isNilpotent_endOfPoint_sub_one_of_isUpperUnitriangular`: a point carrying a
-  coefficient matrix to an upper-unitriangular matrix acts unipotently.
-* `TauCeti.Comodule.charpoly_endOfPoint_comp`: characteristic polynomials of point actions
+* {forward}`TauCeti.Comodule.isNilpotent_endOfPoint_sub_one_of_isUpperUnitriangular`: a point
+  carrying a coefficient matrix to an upper-unitriangular matrix acts unipotently.
+* {forward}`TauCeti.Comodule.charpoly_endOfPoint_comp`: characteristic polynomials of point actions
   commute with scalar extension.
-* `TauCeti.Comodule.mem_aroots_charpoly_endOfPoint_iff`: the roots of the characteristic
+* {forward}`TauCeti.Comodule.mem_aroots_charpoly_endOfPoint_iff`: the roots of the characteristic
   polynomial of a rational point are the eigenvalues of the point after scalar extension.
-* `TauCeti.Comodule.coefficientMatrix_isUpperTriangular_iff_forall_toMatrix_endOfPoint`:
+* {forward}`TauCeti.Comodule.coefficientMatrix_isUpperTriangular_iff_forall_toMatrix_endOfPoint`:
   pointwise detection of upper triangularity.
-* `TauCeti.Comodule.coefficientMatrix_isUpperUnitriangular_iff_forall_toMatrix_endOfPoint`:
+* {forward}`TauCeti.Comodule.coefficientMatrix_isUpperUnitriangular_iff_forall_toMatrix_endOfPoint`:
   pointwise detection of upper unitriangularity.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
 
 This is the point-separation bridge for the Lie–Kolchin theorem. Lie–Kolchin produces a basis in
 which every geometric point acts triangularly; for a unipotent group the diagonal characters are
 trivial, and the results here turn that pointwise statement into the upper-unitriangular comodule
-flag used to embed the group in `Uₙ`.
+flag used to embed the group in $`U_n`.
 -/
 
 public section
@@ -89,9 +92,9 @@ theorem toMatrix_endOfPoint (b : Basis i R M) (g : C →ₐ[R] A) :
     endOfPoint_tmul, coact_basis_eq_sum_coefficientMatrix]
   simp [Finsupp.single_apply]
 
-/-- Under the canonical identification `A ⊗[R] (i → R) ≃ (i → A)`, an algebra-valued point acts
-on a comodule structure on the column space `i → R` by multiplication with the evaluated
-coefficient matrix of the standard basis. -/
+/-- Under the canonical identification $`A \otimes_{R} (i \to R) \simeq (i \to A)`, an
+algebra-valued point acts on a comodule structure on the column space $`i \to R` by multiplication
+with the evaluated coefficient matrix of the standard basis. -/
 theorem piScalarRight_comp_endOfPoint [Comodule R C (i → R)] (g : C →ₐ[R] A) :
     (TensorProduct.piScalarRight R A A i).toLinearMap ∘ₗ endOfPoint (i → R) g =
       Matrix.mulVecLin ((coefficientMatrix (C := C) (Pi.basisFun R i)).map g) ∘ₗ
@@ -150,8 +153,8 @@ theorem charpoly_endOfPoint_comp [Module.Free R M] [Module.Finite R M]
   ext p q
   simp [Matrix.map_apply]
 
-/-- For a `k`-point `γ`, the roots in a field `Ω` of the characteristic polynomial of `γ` on a
-finite-dimensional comodule are the eigenvalues of the induced `Ω`-point. -/
+/-- For a {lean}`k`-point {lean}`γ`, the roots in a field {lean}`Ω` of the characteristic polynomial
+of {lean}`γ` on a finite-dimensional comodule are the eigenvalues of the induced {lean}`Ω`-point. -/
 theorem mem_aroots_charpoly_endOfPoint_iff {k H Ω M : Type*} [Field k] [Semiring H] [Algebra k H]
     [Coalgebra k H] [Field Ω] [Algebra k Ω] [AddCommGroup M] [Module k M] [Comodule k H M]
     [Module.Finite k M] (γ : H →ₐ[k] k) (μ : Ω) :

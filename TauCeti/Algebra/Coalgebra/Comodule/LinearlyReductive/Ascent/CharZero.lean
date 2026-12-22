@@ -12,44 +12,49 @@ public import TauCeti.RingTheory.Semisimple.BaseChange
 public import TauCeti.RingTheory.SimpleModule.Subalgebra
 import TauCeti.Algebra.Coalgebra.Comodule.Convolution.BaseChange
 import TauCeti.Algebra.Coalgebra.Subcomodule.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complete reducibility of a comodule ascends in characteristic zero
 
-Let `C` be a coalgebra over a field `k` of characteristic zero and let `M` be a completely
-reducible `C`-comodule. For every field extension `K` of `k`, the base-changed comodule
-`K ⊗[k] M` over `K ⊗[k] C` is completely reducible.
+Let $`C` be a coalgebra over a field $`k` of characteristic zero and let $`M` be a completely
+reducible $`C`-comodule. For every field extension $`K` of $`k`, the base-changed comodule
+$`K \otimes_{k} M` over $`K \otimes_{k} C` is completely reducible.
 
-A completely reducible comodule is the sum of its simple subcomodules, which are
-finite-dimensional, so it suffices to treat finite-dimensional `M`. Then the convolution algebra
-`C^∨` acts on `M` through a finite-dimensional subalgebra `B` of `End_k(M)`. Complete
-reducibility makes `M` a semisimple `B`-module, and `B` embeds in a finite power of `M`, so `B`
-is a semisimple algebra (`Subalgebra.isSemisimpleRing_of_isSemisimpleModule`). In characteristic
-zero, as over any perfect field, `K ⊗[k] B` is again semisimple
-(`TauCeti.isSemisimpleRing_tensorProduct_of_perfectField`), so `K ⊗[k] M` is a
-semisimple `K ⊗[k] B`-module. Its `K ⊗[k] B`-submodules are exactly its subcomodules: a
-subcomodule is stable under the base changes of the `C^∨`-action, and conversely a subspace stable
-under them is stable under every `K`-linear functional on `K ⊗[k] C`, because the base changes of
-the `k`-linear functionals on `C` separate the points of `K ⊗[k] C` and a functional acts through
-the matrix coefficients (`TauCeti.Comodule.convolutionAction_mem_of_forall_baseChangeDual`). The
-two lattices of submodules are therefore order isomorphic, and complements transfer.
+A completely reducible comodule is the sum of its simple subcomodules, which are finite-dimensional,
+so it suffices to treat finite-dimensional $`M`. Then the convolution algebra $`C^\vee` acts on $`M`
+through a finite-dimensional subalgebra $`B` of $`\operatorname{End}_k(M)`. Complete reducibility
+makes $`M` a semisimple $`B`-module, and $`B` embeds in a finite power of $`M`, so $`B` is a
+semisimple algebra ({name}`Subalgebra.isSemisimpleRing_of_isSemisimpleModule`). In characteristic
+zero, as over any perfect field, $`K \otimes_{k} B` is again semisimple
+({name}`TauCeti.isSemisimpleRing_tensorProduct_of_perfectField`), so $`K \otimes_{k} M` is a
+semisimple $`K \otimes_{k} B`-module. Its $`K \otimes_{k} B`-submodules are exactly its
+subcomodules: a subcomodule is stable under the base changes of the $`C^\vee`-action, and conversely
+a subspace stable under them is stable under every $`K`-linear functional on $`K \otimes_{k} C`,
+because the base changes of the $`k`-linear functionals on $`C` separate the points of
+$`K \otimes_{k} C` and a functional acts through the matrix coefficients
+({name}`TauCeti.Comodule.convolutionAction_mem_of_forall_baseChangeDual`). The two lattices of
+submodules are therefore order isomorphic, and complements transfer.
 
-Characteristic zero is used only for the semisimplicity of `K ⊗[k] B`. Over an imperfect field
-the statement fails: a purely inseparable extension field `B` of `k`, as a comodule over the dual
-coalgebra of `B`, is simple, while `K ⊗[k] B` has nonzero nilpotent radical for `K = B`.
+Characteristic zero is used only for the semisimplicity of $`K \otimes_{k} B`. Over an imperfect
+field the statement fails: a purely inseparable extension field $`B` of $`k`, as a comodule over the
+dual coalgebra of $`B`, is simple, while $`K \otimes_{k} B` has nonzero nilpotent radical for
+$`K = B`.
 
 The descent direction, for any nonzero commutative algebra, is
-`TauCeti.Comodule.IsCompletelyReducible.of_baseChange`.
+{name (scope := "TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive.BaseChange")}`TauCeti.Comodule.IsCompletelyReducible.of_baseChange`.
 
 ## Main results
 
-* `TauCeti.Comodule.IsCompletelyReducible.baseChange`: complete reducibility of a comodule
+* {forward}`TauCeti.Comodule.IsCompletelyReducible.baseChange`: complete reducibility of a comodule
   ascends along field extensions in characteristic zero.
 
 ## References
 
-* N. Bourbaki, *Algebra, Chapter 8*, §12, no. 7.
-* J. S. Milne, *Algebraic Groups* (2017), §4.a and Theorem 22.42.
+* N. Bourbaki, _Algebra, Chapter 8_, §12, no. 7.
+* J. S. Milne, _Algebraic Groups_ (2017), §4.a and Theorem 22.42.
 -/
 
 public section
@@ -68,7 +73,8 @@ variable [Field K] [Algebra k K]
 section CharZero
 
 variable (k C M) in
-/-- The subalgebra of `End_k(M)` through which the convolution algebra of `C` acts on `M`. -/
+/-- The subalgebra of $`\operatorname{End}_k(M)` through which the convolution algebra of {lean}`C`
+acts on {lean}`M`. -/
 private noncomputable abbrev actionRange : Subalgebra k (Module.End k M) :=
   (convolutionAction (R := k) (C := C) (M := M)).range
 
@@ -89,14 +95,15 @@ private theorem isSemisimpleModule_actionRange (h : IsCompletelyReducible k C M)
   exact (l.isSemisimpleModule_iff_of_bijective Function.bijective_id).1 hD
 
 variable (k C M) in
-/-- The action of `K ⊗[k] B` on `K ⊗[k] M`, for `B` the image of the convolution algebra. -/
+/-- The action of $`K \otimes_{k} B` on $`K \otimes_{k} M`, for $`B` the image of the convolution
+algebra. -/
 private noncomputable def baseChangeAction :
     K ⊗[k] actionRange k C M →ₐ[K] Module.End K (K ⊗[k] M) :=
   Algebra.TensorProduct.lift (Algebra.ofId K _)
     ((Module.End.baseChangeHom k K M).comp (actionRange k C M).val)
     fun a _ ↦ by rw [Algebra.ofId_apply]; exact Algebra.commute_algebraMap_left a _
 
-/-- The pure tensor `a ⊗ s` acts as `a` times the base change of `s`. -/
+/-- The pure tensor $`a \otimes s` acts as {lean}`a` times the base change of {lean}`s`. -/
 private theorem baseChangeAction_tmul (a : K) (s : actionRange k C M) :
     baseChangeAction k C M K (a ⊗ₜ[k] s) = a • (s : Module.End k M).baseChange K := by
   rw [baseChangeAction, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply, ← Algebra.smul_def]
@@ -105,9 +112,9 @@ private theorem baseChangeAction_tmul (a : K) (s : actionRange k C M) :
   -- `TensorProduct.liftAux`), so `baseChangeHom s = s.baseChange K` is used by definition.
   rfl
 
-/-- An additive submonoid of `K ⊗[k] M` is stable under the convolution algebra of
-`K ⊗[k] C`, that is, it is a subcomodule, if and only if it is stable under the action of
-`K ⊗[k] B`. -/
+/-- An additive submonoid of $`K \otimes_{k} M` is stable under the convolution algebra of
+$`K \otimes_{k} C`, that is, it is a subcomodule, if and only if it is stable under the action of
+$`K \otimes_{k} B`. -/
 private theorem forall_convolutionAction_mem_iff (P : AddSubmonoid (K ⊗[k] M)) :
     letI := Comodule.baseChange (R := k) (H := C) (M := M) K
     (∀ (g : WithConv (K ⊗[k] C →ₗ[K] K)) {v}, v ∈ P →
@@ -134,7 +141,7 @@ private theorem forall_convolutionAction_mem_iff (P : AddSubmonoid (K ⊗[k] M))
 
 variable [CharZero k]
 
-/-- The finite-dimensional case of `TauCeti.Comodule.IsCompletelyReducible.baseChange`. -/
+/-- The finite-dimensional case of {forward}`TauCeti.Comodule.IsCompletelyReducible.baseChange`. -/
 private theorem IsCompletelyReducible.baseChange_of_finite [Module.Finite k M]
     (h : IsCompletelyReducible k C M) :
     letI := Comodule.baseChange (R := k) (H := C) (M := M) K
@@ -165,13 +172,13 @@ private theorem IsCompletelyReducible.baseChange_of_finite [Module.Finite k M]
   rw [isCompletelyReducible_iff_isSemisimpleModule, isSemisimpleModule_iff]
   exact e.complementedLattice
 
-/-- **Complete reducibility of a comodule ascends along field extensions in characteristic
-zero.** If `M` is a completely reducible comodule over a coalgebra `C` over a field `k` of
-characteristic zero, then `K ⊗[k] M` is a completely reducible comodule over `K ⊗[k] C` for every
-field extension `K` of `k`.
+/-- *Complete reducibility of a comodule ascends along field extensions in characteristic zero.* If
+{lean}`M` is a completely reducible comodule over a coalgebra {lean}`C` over a field {lean}`k` of
+characteristic zero, then $`K \otimes_{k} M` is a completely reducible comodule over
+$`K \otimes_{k} C` for every field extension {lean}`K` of {lean}`k`.
 
-`M` is the sum of its simple subcomodules, which are finite-dimensional, and the base change of
-each of them is completely reducible. -/
+{lean}`M` is the sum of its simple subcomodules, which are finite-dimensional, and the base change
+of each of them is completely reducible. -/
 theorem IsCompletelyReducible.baseChange (h : IsCompletelyReducible k C M) :
     letI := Comodule.baseChange (R := k) (H := C) (M := M) K
     IsCompletelyReducible K (K ⊗[k] C) (K ⊗[k] M) := by

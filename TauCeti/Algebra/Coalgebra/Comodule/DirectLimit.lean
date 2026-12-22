@@ -8,38 +8,41 @@ module
 public import TauCeti.Algebra.Coalgebra.Comodule.Descent
 public import TauCeti.Algebra.Coalgebra.DirectLimit
 public import TauCeti.Algebra.Colimit.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite comodules over a directed colimit of coalgebras descend to a stage
 
-Let `L = colim Cᵢ` be the directed colimit of a directed system of `R`-coalgebras along
-coalgebra morphisms `fᵢⱼ`, which need not be injective. This file shows that finite comodules
-over `L` and the maps between them come from a stage:
+Let $`L = \operatorname{colim}(C_i)` be the directed colimit of a directed system of $`R`-coalgebras
+along coalgebra morphisms $`f_{ij}`, which need not be injective. This file shows that finite
+comodules over $`L` and the maps between them come from a stage:
 
-* a right `L`-comodule `M` that is finitely presented over the ring `R` has a coaction which
-  factors through `M ⊗ Cᵢ` for some `i` as a `Cᵢ`-coaction;
+* a right $`L`-comodule $`M` that is finitely presented over the ring $`R` has a coaction which
+  factors through $`M \otimes C_i` for some $`i` as a $`C_i`-coaction;
 * two such factorizations at the same stage agree at a later stage;
-* a comodule morphism `M → N` between comodules with factorizations at stage `i`, with `M`
-  finite, is a morphism of the corestricted `Cⱼ`-comodules for some later `j`.
+* a comodule morphism $`M \to N` between comodules with factorizations at stage $`i`, with $`M`
+  finite, is a morphism of the corestricted $`C_j`-comodules for some later $`j`.
 
 Over a field, or any Noetherian ring, every finite module is finitely presented
-(`Module.finitePresentation_of_finite`), so every finite `L`-comodule, its
+({name}`Module.finitePresentation_of_finite`), so every finite $`L`-comodule, its
 coaction equations and finitely many maps between such comodules descend to a sufficiently
 large stage. A lift of the coaction to a stage need not be coassociative there, since a
 transition map can identify coefficients; the coassociativity equation holds after passing to a
 later stage. This is the filtered descent used to identify a category with a fibre functor with
 the finite comodules over the colimit of the duals of its finite endomorphism algebras; see
-Huber–Müller-Stach, *Periods and Nori motives*, §7.3, and Deligne–Milne, *Tannakian
+Huber–Müller-Stach, _Periods and Nori motives_, §7.3, and Deligne–Milne, *Tannakian
 categories*, proof of Proposition 2.14.
 
 ## Main results
 
-* `TauCeti.Comodule.exists_comoduleFactor_ofCoalgHom`: a finitely presented comodule over the
-  colimit descends to a stage.
-* `TauCeti.Comodule.exists_lTensor_comp_coact_eq_of_factor`: two descents to the same stage
+* {forward}`TauCeti.Comodule.exists_comoduleFactor_ofCoalgHom`: a finitely presented comodule over
+  the colimit descends to a stage.
+* {forward}`TauCeti.Comodule.exists_lTensor_comp_coact_eq_of_factor`: two descents to the same stage
   agree at a later stage.
-* `TauCeti.Comodule.Hom.exists_map_lTensor_comp_coact_eq`: a comodule morphism out of a finite
-  comodule descends to a later stage.
+* {forward}`TauCeti.Comodule.Hom.exists_map_lTensor_comp_coact_eq`: a comodule morphism out of a
+  finite comodule descends to a later stage.
 -/
 
 public section
@@ -129,8 +132,8 @@ variable {N : Type*} [AddCommMonoid N] [Module R N]
   [Comodule R (Module.DirectLimit C fun i j h ↦ (f i j h : C i →ₗ[R] C j)) N]
 
 /-- A morphism of comodules over a directed colimit of coalgebras, out of a finite comodule,
-descends to a stage: if both comodules descend to a stage `i`, then the morphism commutes with
-the corestricted coactions of some later stage `j`. -/
+descends to a stage: if both comodules descend to a stage {lean}`i`, then the morphism commutes with
+the corestricted coactions of some later stage $`j`. -/
 theorem Hom.exists_map_lTensor_comp_coact_eq [Module.Finite R M]
     (g : Hom R (Module.DirectLimit C fun i j h ↦ (f i j h : C i →ₗ[R] C j)) M N) {i : ι}
     (σ : Comodule R (C i) M) (τ : Comodule R (C i) N)

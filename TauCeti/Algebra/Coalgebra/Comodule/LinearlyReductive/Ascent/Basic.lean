@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive.BaseChange
 public import TauCeti.Algebra.Coalgebra.Comodule.RestrictScalars
 public import Mathlib.RingTheory.HopfAlgebra.TensorProduct
 
+set_option doc.verso true
+
 /-!
 # Linear reductivity is preserved by field extensions
 
@@ -26,8 +28,8 @@ arbitrary-comodule invariant-lifting theorem is essential here.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 12.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 12.
 -/
 
 public section

@@ -8,25 +8,27 @@ module
 public import Mathlib.RingTheory.Coalgebra.TensorProduct
 public import TauCeti.Algebra.Coalgebra.Comodule.Basic
 
+set_option doc.verso true
+
 /-!
 # External tensor products of comodules
 
-For a right `B`-comodule `M` and a right `C`-comodule `N`, the external tensor product is
-a right `B ⊗[R] C`-comodule with coaction
-`m ⊗ n ↦ (m₀ ⊗ n₀) ⊗ (m₁ ⊗ n₁)`.
+For a right $`B`-comodule $`M` and a right $`C`-comodule $`N`, the external tensor product is
+a right $`B \otimes_{R} C`-comodule with coaction
+$`m \otimes n \mapsto (m_0 \otimes n_0) \otimes (m_1 \otimes n_1)`.
 No multiplication on either coefficient coalgebra is required. Tensor products of comodule
-morphisms intertwine these coactions. Corestriction along a coalgebra map `B ⊗[R] C → D`
-therefore gives `D`-coactions natural in both variables.
+morphisms intertwine these coactions. Corestriction along a coalgebra map $`B \otimes_{R} C \to D`
+therefore gives $`D`-coactions natural in both variables.
 
 The comodule structure is not a global instance, since the tensor-product carrier can carry
 other coactions.
 
 ## References
 
-* M. Sweedler, *Hopf Algebras*, Chapter 2.
+* M. Sweedler, _Hopf Algebras_, Chapter 2.
 
 The coassociativity proof adapts the tensor shuffle in Mathlib's tensor-product coalgebra
-(`Mathlib.RingTheory.Coalgebra.TensorProduct`, Amelia Livingston and Andrew Yang).
+({module}`Mathlib.RingTheory.Coalgebra.TensorProduct`, Amelia Livingston and Andrew Yang).
 -/
 
 public section

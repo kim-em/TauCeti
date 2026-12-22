@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Cluster.Seed.Exchange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mutation words and reachable seeds
@@ -16,23 +19,27 @@ seeds of such an evaluation. Forgetting the labels gives seed reachability, an e
 relation because each admitted exchange can be reversed.
 
 On a total class every word acts, following the left-fold convention of
-`TauCeti.YSeed.mutationWord`. The action projects to mutation of the exchange data.
-In a division semiring the admissible seeds form a total class (`isTotal_admissible`),
-so every word acts on them.
+{name (scope := "TauCeti.Algebra.Cluster.YSeed.Word")}`TauCeti.YSeed.mutationWord`. The action
+projects to mutation of the exchange data. In a division semiring the admissible seeds form a total
+class ({forward (full := TauCeti.Seed.isTotal_admissible)}`isTotal_admissible`), so every word acts
+on them.
 
 On any total class, reachability from a seed agrees with the orbit of the word action
-(`IsTotal.reachable_iff`) and with `TauCeti.FoldReachable` (`IsTotal.reachable_iff_foldReachable`).
+({forward (full := TauCeti.Seed.IsTotal.reachable_iff)}`IsTotal.reachable_iff`) and with
+{name}`TauCeti.FoldReachable`
+({forward (full := TauCeti.Seed.IsTotal.reachable_iff_foldReachable)}`IsTotal.reachable_iff_foldReachable`).
 This lets callers compare reachable seeds and their charts by following finite mutation words.
-Frozen coordinates are invariant along these words and quasi-commute with normalized monomials
-and coordinates of every reachable seed.
+Frozen coordinates are invariant along these words and quasi-commute with normalized monomials and
+coordinates of every reachable seed.
 
-Admitted words and reachability transport forward along injective ambient algebra homomorphisms
-and coefficient-system morphisms, and reachability lifts back along injective local ambient maps
-and coefficient-system morphisms (`reachable_map_iff`, `reachable_mapCoefficients_iff`).
+Admitted words and reachability transport forward along injective ambient algebra homomorphisms and
+coefficient-system morphisms, and reachability lifts back along injective local ambient maps and
+coefficient-system morphisms ({forward (full := TauCeti.Seed.reachable_map_iff)}`reachable_map_iff`,
+{forward (full := TauCeti.Seed.reachable_mapCoefficients_iff)}`reachable_mapCoefficients_iff`).
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, Definition 2.4, for the
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, Definition 2.4, for the
   classical total labelled seed-pattern convention generalized by total classes here, in contrast
   with the partial-word relation and reachability closure that track exchange-element
   invertibility at each step.
@@ -269,7 +276,7 @@ theorem Reachable.frozen_monomial_mul_monomial_eq_smul_mul (h : s.Reachable t) {
   exact t.chart.val_monomial_mul_monomial_eq_smul_mul t.isAlt b a
 
 /-- Conjugating any monomial of a reachable seed by a frozen monomial rescales it by
-`u ^ (2 * t.form b a)`. -/
+{lean}`u ^ (2 * t.form b a)`. -/
 theorem Reachable.frozen_monomial_mul_monomial_mul_inv_eq_smul (h : s.Reachable t) {b : I →₀ ℤ}
     (hb : ∀ k, b (row k) = 0) (a : I →₀ ℤ) :
     (s.chart.monomial b : B) * (t.chart.monomial a : B) *
@@ -433,7 +440,7 @@ theorem reachable_iff (s : S) (t : Seed c row u B) :
     s.val.Reachable t ↔ ∃ w, (hS.mutationWord s w).val = t := by
   simp only [reachable_iff_exists_isMutationWord, hS.isMutationWord_iff]
 
-/-- On a total class, seed reachability coincides with `FoldReachable` of the total action. -/
+/-- On a total class, seed reachability coincides with {name}`FoldReachable` of the total action. -/
 theorem reachable_iff_foldReachable (s t : S) :
     s.val.Reachable t.val ↔ FoldReachable hS.mutation s t := by
   simp only [hS.reachable_iff, foldReachable_def, ← hS.mutationWord_eq_foldl, Subtype.ext_iff]

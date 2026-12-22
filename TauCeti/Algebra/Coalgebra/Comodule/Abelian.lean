@@ -12,6 +12,9 @@ public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.AbelianImages
 import Mathlib.CategoryTheory.Preadditive.LeftExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The abelian category of comodules over a flat coalgebra
@@ -22,9 +25,11 @@ category. In particular this applies to any coalgebra over a field, providing th
 structure used in the representation theory of affine groups. Since the forgetful functor is
 exact, exactness of a short complex of comodules can be read off from the underlying linear maps,
 and a short exact sequence of comodules can be built from exact, injective and surjective
-underlying maps (`TauCeti.ComoduleCat.shortComplex_shortExact`).
+underlying maps ({forward}`TauCeti.ComoduleCat.shortComplex_shortExact`).
 
-The comparison argument follows Mathlib's `FGModuleCat` abelian-category construction.
+The comparison argument follows Mathlib's
+{name (scope := "Mathlib.Algebra.Category.FGModuleCat.Basic")}`FGModuleCat` abelian-category
+construction.
 -/
 
 public section

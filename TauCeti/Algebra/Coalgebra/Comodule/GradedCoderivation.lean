@@ -8,25 +8,27 @@ module
 public import TauCeti.Algebra.Coalgebra.Comodule.Cofree.Basic
 public import TauCeti.Algebra.Module.GradedModule.Internal
 
+set_option doc.verso true
+
 /-!
 # Graded coderivations over a right comodule
 
-An operator `D` on a right comodule over a coalgebra with operator `b` is a coderivation
-over `b` when its coaction satisfies the signed co-Leibniz rule. On a homogeneous left
-tensor factor `x`, the term applying `b` to the right factor has the Koszul coefficient
-`(-1) ^ (q * |x|)`, where `q` is the twist parameter (the degree of `b` in graded
-applications). Homogeneity of `D`, with its own degree, is imposed separately.
+An operator $`D` on a right comodule over a coalgebra with operator $`b` is a coderivation
+over $`b` when its coaction satisfies the signed co-Leibniz rule. On a homogeneous left
+tensor factor $`x`, the term applying $`b` to the right factor has the Koszul coefficient
+$`(-1)^{q \cdot |x|}`, where $`q` is the twist parameter (the degree of $`b` in graded
+applications). Homogeneity of $`D`, with its own degree, is imposed separately.
 
 The condition is formulated for any right comodule, so it applies to the cofree bar
-comodule `sM ⊗ Tᶜ(sA)` without constructing a second comodule API.  An odd homogeneous
-coderivation over a square-zero `b` has a square which is a comodule morphism.  This is
-the algebraic step needed to read module Stasheff identities from the components of `D²`.
+comodule $`sM \otimes T^{c}(sA)` without constructing a second comodule API.  An odd homogeneous
+coderivation over a square-zero $`b` has a square which is a comodule morphism.  This is
+the algebraic step needed to read module Stasheff identities from the components of $`D^2`.
 Likewise, the graded commutator of a homogeneous comodule morphism with two coderivations over
-the same operator `b` is a comodule morphism. Its counit component therefore detects compatibility
+the same operator $`b` is a comodule morphism. Its counit component therefore detects compatibility
 with the differentials when the target is cofree.
 
 The sign convention follows Getzler--Jones, *A-infinity algebras and the cyclic bar
-complex*, Sections 1--2, and Keller, *Introduction to A-infinity algebras and modules*,
+complex*, Sections 1--2, and Keller, _Introduction to A-infinity algebras and modules_,
 Sections 3--4.
 -/
 
@@ -44,9 +46,9 @@ variable {R : Type uR} {C : Type uC} {M : Type uM}
   [CommRing R] [AddCommMonoid C] [Module R C] [Coalgebra R C]
   [AddCommMonoid M] [Module R M] [Comodule R C M]
 
-/-- The signed co-Leibniz law for an endomorphism `D` of a right comodule over an operator
-`b` on the coalgebra, with twist parameter `q`. Homogeneity (including the degree of `D`)
-and square-zero conditions are separate: this predicate records exactly the compatibility
+/-- The signed co-Leibniz law for an endomorphism {lean}`D` of a right comodule over an operator
+{lean}`b` on the coalgebra, with twist parameter {lean}`q`. Homogeneity (including the degree of
+{lean}`D`) and square-zero conditions are separate: this predicate records exactly the compatibility
 with the coaction. -/
 def IsGradedCoderivationOver (G : InternalGrading R M ℤ) (q : ℤ)
     (b : C →ₗ[R] C) (D : M →ₗ[R] M) : Prop :=
@@ -82,7 +84,8 @@ theorem isGradedCoderivationOver_iff_coact_apply :
     intro x
     simpa only [IsGradedCoderivationOver, LinearMap.comp_apply, LinearMap.add_apply] using h x
 
-/-- Adding a comodule endomorphism to a coderivation over `b` gives a coderivation over `b`. -/
+/-- Adding a comodule endomorphism to a coderivation over {lean}`b` gives a coderivation over
+{lean}`b`. -/
 theorem IsGradedCoderivationOver.add_of_coact_comp {E : M →ₗ[R] M}
     (h : IsGradedCoderivationOver G q b D)
     (hE : coact (R := R) (C := C) (M := M) ∘ₗ E = E.rTensor C ∘ₗ coact (R := R) (C := C) (M := M)) :
@@ -91,8 +94,8 @@ theorem IsGradedCoderivationOver.add_of_coact_comp {E : M →ₗ[R] M}
   rw [LinearMap.comp_add, h, hE, LinearMap.rTensor_add, LinearMap.add_comp]
   abel
 
-/-- Conversely, if `D` and `D + E` are both coderivations over the same `b`, then `E` commutes
-with the coaction: the co-Leibniz terms of `D` cancel. -/
+/-- Conversely, if {lean}`D` and $`D + E` are both coderivations over the same {lean}`b`, then
+{lean}`E` commutes with the coaction: the co-Leibniz terms of {lean}`D` cancel. -/
 theorem IsGradedCoderivationOver.coact_comp_of_add {E : M →ₗ[R] M}
     (h : IsGradedCoderivationOver G q b D) (h' : IsGradedCoderivationOver G q b (D + E)) :
     coact (R := R) (C := C) (M := M) ∘ₗ E = E.rTensor C ∘ₗ coact (R := R) (C := C) (M := M) := by
@@ -101,10 +104,10 @@ theorem IsGradedCoderivationOver.coact_comp_of_add {E : M →ₗ[R] M}
   rw [LinearMap.comp_add, h, LinearMap.rTensor_add, LinearMap.add_comp] at h'
   exact add_left_cancel (h'.trans (add_right_comm _ _ _))
 
-/-- If the coalgebra operator squares to zero and `(-1) ^ (q * r) = -1`, the square of a
-degree-`r` comodule coderivation with twist `q` commutes with the coaction. In the bar
+/-- If the coalgebra operator squares to zero and $`(-1)^{q \cdot r} = -1`, the square of a
+degree-{lean}`r` comodule coderivation with twist {lean}`q` commutes with the coaction. In the bar
 construction this makes
-`D²` a comodule morphism, so its vanishing can be checked on its cogenerator component. -/
+$`D^2` a comodule morphism, so its vanishing can be checked on its cogenerator component. -/
 theorem IsGradedCoderivationOver.square_commutes_coact_of_negOnePow_eq_neg_one {r : ℤ}
     (h : IsGradedCoderivationOver G q b D)
     (hD : LinearMap.IsHomogeneous D G.piece G.piece r)
@@ -163,7 +166,7 @@ theorem IsGradedCoderivationOver.square_commutes_coact
       (D ∘ₗ D).rTensor C ∘ₗ coact (R := R) (C := C) (M := M) :=
   h.square_commutes_coact_of_negOnePow_eq_neg_one hD (by norm_num) hb
 
-/-- When `(-1) ^ (q * r) = -1` in the coefficient ring, the square of a degree-`r`
+/-- When $`(-1)^{q \cdot r} = -1` in the coefficient ring, the square of a degree-{lean}`r`
 coderivation over a square-zero coalgebra operator is a comodule endomorphism. -/
 def IsGradedCoderivationOver.squareHomOfNegOnePowEqNegOne {r : ℤ}
     (h : IsGradedCoderivationOver G q b D)
@@ -283,7 +286,7 @@ namespace Hom
 variable {N : Type*} [AddCommGroup N] [Module R N]
   [Comodule R C N]
 
-/-- The graded commutator of a degree-`r` comodule morphism with coderivations over the same
+/-- The graded commutator of a degree-{lean}`r` comodule morphism with coderivations over the same
 coalgebra operator is a comodule morphism. The two coalgebra terms cancel by Koszul naturality. -/
 def coderivationComm {r : ℤ} (f : Hom R C M N) (G : InternalGrading R M ℤ)
     (H : InternalGrading R N ℤ)

@@ -10,6 +10,9 @@ public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Adjoin
 public import TauCeti.Algebra.Coalgebra.Comodule.Regular
 public import TauCeti.Algebra.Coalgebra.Subcoalgebra.RegularSubcomodule
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix coefficients of the regular comodule
@@ -17,7 +20,7 @@ public import TauCeti.Algebra.Coalgebra.Subcomodule.Finite
 This file records that the regular right comodule has enough matrix coefficients to recover
 the whole coalgebra, and likewise that the coefficients of its restriction to a subcoalgebra
 recover that subcoalgebra. The key coefficient is the counit: for the regular comodule, the
-matrix coefficient attached to `Coalgebra.counit` and a vector `c` is exactly `c`.
+matrix coefficient attached to {name}`Coalgebra.counit` and a vector $`c` is exactly $`c`.
 Over a commutative semiring, tensors of finite-comodule matrix coefficients determine linear
 maps on the tensor product of two projective coalgebras.
 
@@ -28,23 +31,23 @@ generated-coefficient condition.
 
 ## Main declarations
 
-* `TauCeti.Comodule.regular_matrixCoefficientSet_eq_univ`: every element of a coalgebra is a
-  matrix coefficient of the regular comodule.
-* `TauCeti.Comodule.regular_matrixCoefficientSubmodule_eq_top`: regular coefficients span the
-  whole coalgebra.
-* `TauCeti.Comodule.regular_matrixCoefficientSubalgebra_eq_top`: for a bialgebra or algebra
+* {forward}`TauCeti.Comodule.regular_matrixCoefficientSet_eq_univ`: every element of a coalgebra is
+  a matrix coefficient of the regular comodule.
+* {forward}`TauCeti.Comodule.regular_matrixCoefficientSubmodule_eq_top`: regular coefficients span
+  the whole coalgebra.
+* {forward}`TauCeti.Comodule.regular_matrixCoefficientSubalgebra_eq_top`: for a bialgebra or algebra
   coalgebra, regular coefficients generate the whole algebra.
-* `TauCeti.Subcomodule.toSubmodule_le_matrixCoefficientSubmodule`: a subcomodule of the
+* {forward}`TauCeti.Subcomodule.toSubmodule_le_matrixCoefficientSubmodule`: a subcomodule of the
   regular comodule is contained in the coefficient space of the comodule it carries.
-* `TauCeti.Subcoalgebra.le_matrixCoefficientSubalgebra_toRegularSubcomodule`: a subcoalgebra is
-  contained in the coefficient algebra of its restricted regular comodule.
-* `TauCeti.Subcoalgebra.matrixCoefficientSubmodule_toRegularSubcomodule`: over a field, a
+* {forward}`TauCeti.Subcoalgebra.le_matrixCoefficientSubalgebra_toRegularSubcomodule`: a
+  subcoalgebra is contained in the coefficient algebra of its restricted regular comodule.
+* {forward}`TauCeti.Subcoalgebra.matrixCoefficientSubmodule_toRegularSubcomodule`: over a field, a
   subcoalgebra is exactly the coefficient space of its restricted regular comodule.
 
 ## References
 
 This is the standard observation that the regular comodule's coefficient space is the whole
-coalgebra; see Sweedler, *Hopf Algebras*, Chapter 2.
+coalgebra; see Sweedler, _Hopf Algebras_, Chapter 2.
 -/
 
 public section
@@ -79,7 +82,7 @@ theorem matrixCoefficient_counit_comp_subtype [Module.Flat R C]
 
 /-- Every element of a coalgebra is a matrix coefficient of the regular comodule.
 
-The element `c` is obtained by pairing `c` with the counit functional. -/
+The element {lean}`c` is obtained by pairing {lean}`c` with the counit functional. -/
 theorem mem_regular_matrixCoefficientSet (c : C) :
     c ∈ matrixCoefficientSet (R := R) (C := C) (M := C) := by
   rw [mem_matrixCoefficientSet_iff]
@@ -209,8 +212,8 @@ variable {R : Type u} {C : Type v}
 variable [CommSemiring R] [AddCommMonoid C] [Module R C] [Coalgebra R C] [Module.Flat R C]
 
 /-- A subcomodule of the regular comodule, that is a right coideal, is contained in the space of
-matrix coefficients of the comodule it carries: each of its elements `c` is the coefficient of
-`c` against the restricted counit. -/
+matrix coefficients of the comodule it carries: each of its elements $`c` is the coefficient of
+$`c` against the restricted counit. -/
 theorem toSubmodule_le_matrixCoefficientSubmodule (S : Subcomodule R C C) :
     S.toSubmodule ≤ Comodule.matrixCoefficientSubmodule (R := R) (C := C) (M := S) := by
   intro c hc
@@ -242,9 +245,10 @@ namespace Subcoalgebra
 
 variable {K : Type u} {C : Type v} [Field K] [AddCommGroup C] [Module K C] [Coalgebra K C]
 
-/-- **A subcoalgebra is the coefficient space of its regular comodule.** The matrix coefficients
-of a subcoalgebra `D`, viewed as a subcomodule of the regular comodule, span exactly `D`: the
-coefficient `(φ ⊗ id) Δ(d)` of `d ∈ D` lies in `D` because `Δ(d)` lies in `D ⊗ D`. -/
+/-- *A subcoalgebra is the coefficient space of its regular comodule.* The matrix coefficients of a
+subcoalgebra {lean}`D`, viewed as a subcomodule of the regular comodule, span exactly {lean}`D`: the
+coefficient $`(\varphi \otimes id) \Delta(d)` of $`d \in D` lies in {lean}`D` because $`\Delta(d)`
+lies in $`D \otimes D`. -/
 @[simp]
 theorem matrixCoefficientSubmodule_toRegularSubcomodule (D : Subcoalgebra K C) :
     Comodule.matrixCoefficientSubmodule (R := K) (C := C) (M := D.toRegularSubcomodule) =

@@ -9,32 +9,36 @@ public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 public import TauCeti.Algebra.Coalgebra.Comodule.Evaluation
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Morphism
 import TauCeti.LinearAlgebra.Charpoly.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eigenvalues of points on comodules
 
-A point `g` of a coalgebra `H` with values in a field `Ω` acts on the scalar extension `Ω ⊗ W`
-of every comodule `W` (`TauCeti.Comodule.endOfPoint`). This file compares the eigenvalues of
-these actions. Matrix-coefficient morphisms `W → H` intertwine the action on `W` with right
-translation on the scalar extension of the regular comodule `H`, so every eigenvalue of `g` on
-`W` is an eigenvalue of right translation, and, when `W` is finite-dimensional and `Ω` is
-algebraically closed, the matrix coefficients of `W` are sums of generalized eigenvectors of
-right translation for eigenvalues of `g` on `W`. Over a Hopf algebra the eigenvalues of points are
-nonzero, and the eigenvalues of the inverse point, and of the point on the dual comodule, are the
-inverses of the eigenvalues of the point on the comodule.
+A point $`g` of a coalgebra $`H` with values in a field $`\Omega` acts on the scalar extension
+$`\Omega \otimes W` of every comodule $`W` ({name}`TauCeti.Comodule.endOfPoint`). This file compares
+the eigenvalues of these actions. Matrix-coefficient morphisms $`W \to H` intertwine the action on
+$`W` with right translation on the scalar extension of the regular comodule $`H`, so every
+eigenvalue of $`g` on $`W` is an eigenvalue of right translation, and, when $`W` is
+finite-dimensional and $`\Omega` is algebraically closed, the matrix coefficients of $`W` are sums
+of generalized eigenvectors of right translation for eigenvalues of $`g` on $`W`. Over a Hopf
+algebra the eigenvalues of points are nonzero, and the eigenvalues of the inverse point, and of the
+point on the dual comodule, are the inverses of the eigenvalues of the point on the comodule.
 
 ## Main declarations
 
-* `TauCeti.Comodule.hasEigenvalue_endOfPoint_regular`: an eigenvalue of a point on any comodule is
-  an eigenvalue of right translation on the coordinate algebra.
-* `TauCeti.Comodule.one_tmul_matrixCoefficient_mem_iSup_maxGenEigenspace`: a matrix coefficient
-  of a finite-dimensional comodule is a sum of generalized eigenvectors of right translation, for
-  eigenvalues of the point on the comodule.
-* `TauCeti.Comodule.ne_zero_of_hasEigenvalue_endOfPoint`: eigenvalues of points are nonzero.
-* `TauCeti.Comodule.hasEigenvalue_inv_of_hasEigenvalue_endOfPoint_inv`: the inverse of an
+* {forward}`TauCeti.Comodule.hasEigenvalue_endOfPoint_regular`: an eigenvalue of a point on any
+  comodule is an eigenvalue of right translation on the coordinate algebra.
+* {forward}`TauCeti.Comodule.one_tmul_matrixCoefficient_mem_iSup_maxGenEigenspace`: a matrix
+  coefficient of a finite-dimensional comodule is a sum of generalized eigenvectors of right
+  translation, for eigenvalues of the point on the comodule.
+* {forward}`TauCeti.Comodule.ne_zero_of_hasEigenvalue_endOfPoint`: eigenvalues of points are
+  nonzero.
+* {forward}`TauCeti.Comodule.hasEigenvalue_inv_of_hasEigenvalue_endOfPoint_inv`: the inverse of an
   eigenvalue of the inverse point is an eigenvalue of the point.
-* `TauCeti.Comodule.hasEigenvalue_inv_of_hasEigenvalue_endOfPoint_dual`: every eigenvalue of a
-  point on the dual comodule is the inverse of an eigenvalue on the comodule.
+* {forward}`TauCeti.Comodule.hasEigenvalue_inv_of_hasEigenvalue_endOfPoint_dual`: every eigenvalue
+  of a point on the dual comodule is the inverse of an eigenvalue on the comodule.
 -/
 
 public section
@@ -48,10 +52,10 @@ section Coalgebra
 variable {k H Ω : Type*} [Field k] [Semiring H] [Algebra k H] [Coalgebra k H] [Field Ω]
   [Algebra k Ω]
 
-/-- **Eigenvalues on a comodule are eigenvalues of right translation.** If a point `g` has the
-eigenvalue `ν` on a comodule `W`, then right translation by `g` on the scalar extension of the
-coordinate algebra has the eigenvalue `ν`: a matrix-coefficient morphism `W → H` carries an
-eigenvector to a nonzero eigenvector. -/
+/-- *Eigenvalues on a comodule are eigenvalues of right translation.* If a point {lean}`g` has the
+eigenvalue {lean}`ν` on a comodule {lean}`W`, then right translation by {lean}`g` on the scalar
+extension of the coordinate algebra has the eigenvalue {lean}`ν`: a matrix-coefficient morphism
+$`W \to H` carries an eigenvector to a nonzero eigenvector. -/
 theorem hasEigenvalue_endOfPoint_regular {W : Type*} [AddCommGroup W] [Module k W]
     [Comodule k H W] (g : H →ₐ[k] Ω) {ν : Ω}
     (hν : Module.End.HasEigenvalue (endOfPoint W g) ν) :
@@ -68,10 +72,11 @@ theorem hasEigenvalue_endOfPoint_regular {W : Type*} [AddCommGroup W] [Module k 
   · have h0' : (matrixCoefficientHom (C := H) φ).toLinearMap.baseChange Ω x = 0 := h0
     rw [← counit_baseChange_matrixCoefficientHom (C := H) Ω φ x, h0', map_zero, map_zero]
 
-/-- **Matrix coefficients are sums of generalized eigenvectors of right translation.** For a
-finite-dimensional comodule `W` and a point `g` with values in an algebraically closed field,
-each matrix coefficient of `W` lies in the sum of the generalized eigenspaces of right
-translation by `g` for eigenvalues in any set `S` containing the eigenvalues of `g` on `W`. -/
+/-- *Matrix coefficients are sums of generalized eigenvectors of right translation.* For a
+finite-dimensional comodule {lean}`W` and a point {lean}`g` with values in an algebraically closed
+field, each matrix coefficient of {lean}`W` lies in the sum of the generalized eigenspaces of right
+translation by {lean}`g` for eigenvalues in any set {lean}`S` containing the eigenvalues of
+{lean}`g` on {lean}`W`. -/
 theorem one_tmul_matrixCoefficient_mem_iSup_maxGenEigenspace [IsAlgClosed Ω]
     {W : Type*} [AddCommGroup W] [Module k W] [Comodule k H W] [Module.Finite k W]
     (g : H →ₐ[k] Ω) {S : Set Ω}
@@ -120,8 +125,8 @@ section Inverse
 
 variable {k H Ω : Type*} [CommRing k] [Semiring H] [HopfAlgebra k H] [Field Ω] [Algebra k Ω]
 
-/-- **Eigenvalues of the inverse point.** If the inverse `g⁻¹` of a point has the eigenvalue `ν`
-on a comodule, then `g` has the eigenvalue `ν⁻¹`. -/
+/-- *Eigenvalues of the inverse point.* If the inverse $`g^{-1}` of a point has the eigenvalue
+{lean}`ν` on a comodule, then {lean}`g` has the eigenvalue $`\nu^{-1}`. -/
 theorem hasEigenvalue_inv_of_hasEigenvalue_endOfPoint_inv {V : Type*} [AddCommGroup V]
     [Module k V] [Comodule k H V] (g : WithConv (H →ₐ[k] Ω)) {ν : Ω}
     (hν : Module.End.HasEigenvalue (endOfPoint V (g⁻¹).ofConv) ν) :
@@ -145,9 +150,10 @@ variable {k H Ω : Type*} [Field k] [Semiring H] [HopfAlgebra k H] [Field Ω] [A
 
 attribute [local instance] Comodule.dual
 
-/-- **Eigenvalues on the dual comodule are inverse eigenvalues.** If a point `g` has the
-eigenvalue `ν` on the dual of a finite-dimensional comodule `V`, then `ν⁻¹` is an eigenvalue of
-`g` on `V`. The action on the dual is adjoint to the action of `g⁻¹` on `V`. -/
+/-- *Eigenvalues on the dual comodule are inverse eigenvalues.* If a point {lean}`g` has the
+eigenvalue {lean}`ν` on the dual of a finite-dimensional comodule {lean}`V`, then $`\nu^{-1}` is an
+eigenvalue of {lean}`g` on {lean}`V`. The action on the dual is adjoint to the action of $`g^{-1}`
+on {lean}`V`. -/
 theorem hasEigenvalue_inv_of_hasEigenvalue_endOfPoint_dual {V : Type*} [AddCommGroup V] [Module k V]
     [Comodule k H V] [Module.Finite k V] (g : WithConv (H →ₐ[k] Ω)) {ν : Ω}
     (hν : Module.End.HasEigenvalue (endOfPoint (Module.Dual k V) g.ofConv) ν) :

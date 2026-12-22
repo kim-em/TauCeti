@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Cluster.Seed.UniversalCoefficients.Basic
 public import TauCeti.Algebra.Cluster.Seed.Laurent.Common
 
+set_option doc.verso true
+
 /-!
 # Universal polynomial Laurent coordinates
 
@@ -16,15 +18,16 @@ unique Laurent representatives, with evaluation and exchange laws in the initial
 
 ## References
 
-* L. Chekhov and M. Shapiro, [*Teichmüller spaces of Riemann surfaces with orbifold points of
-  arbitrary order and cluster variables*](https://arxiv.org/abs/1111.3963), §2, and
-  T. Nakanishi, [*Structure of seeds in generalized cluster
-  algebras*](https://arxiv.org/abs/1409.5967), §2, for polynomial exchange patterns.
-* S. Fomin and A. Zelevinsky, [*Cluster algebras IV:
-  Coefficients*](https://arxiv.org/abs/math/0602259), §2, for universal expressions in the
+* L. Chekhov and M. Shapiro, [_Teichmüller spaces of Riemann surfaces with orbifold points of
+  arbitrary order and cluster variables_](https://arxiv.org/abs/1111.3963), §2, and
+  T. Nakanishi, [_Structure of seeds in generalized cluster
+  algebras_](https://arxiv.org/abs/1409.5967), §2, for polynomial exchange patterns.
+* S. Fomin and A. Zelevinsky, [_Cluster algebras IV:
+  Coefficients_](https://arxiv.org/abs/math/0602259), §2, for universal expressions in the
   exchange coefficients.
-* `Seed.Reachable.coordinate_mem_chartAlgebra` in `Seed/Laurent/Common.lean` supplies
-  the rank-free Laurent theorem used to construct `laurentCoord`.
+* {name}`TauCeti.Seed.Reachable.coordinate_mem_chartAlgebra` in
+  {module}`TauCeti.Algebra.Cluster.Seed.Laurent.Common` supplies the rank-free Laurent theorem
+  used to construct {forward}`TauCeti.UniversalCoefficientRing.laurentCoord`.
 -/
 
 public section
@@ -33,8 +36,8 @@ namespace TauCeti.UniversalCoefficientRing
 
 variable {K I : Type*} [Fintype I] [DecidableEq I] [DecidableEq K] {row : K ↪ I}
 
-/-- The unique finite Laurent representative of the `i`-th coordinate of the universal
-polynomial seed after mutating along `w`. -/
+/-- The unique finite Laurent representative of the {lean}`i`-th coordinate of the universal
+polynomial seed after mutating along {lean}`w`. -/
 noncomputable def laurentCoord (B : ExchangeMatrix row) (r : K → ℕ)
     (hr : ∀ k, 0 < r k) (hd : ∀ i k, (r k : ℤ) ∣ B.matrix i k) (w : List K) (i : I) :
     LaurentRing (UniversalCoefficientRing r) I :=
@@ -45,14 +48,14 @@ noncomputable def laurentCoord (B : ExchangeMatrix row) (r : K → ℕ)
   s₀.laurentChartExpansion Set.univ ⟨(t.chart.monomial (Finsupp.single i 1) : _),
     ht.coordinate_mem_chartAlgebra i⟩
 
-/-- The Laurent representative of the reached coordinate of `seedOf d r hdeg`. -/
+/-- The Laurent representative of the reached coordinate of {lean}`seedOf d r hdeg`. -/
 noncomputable abbrev laurentCoordOf {𝕂 : Type*} [CommMonoidWithZero 𝕂]
     (d : ExchangeData 𝕂 row) (r : K → ℕ) (hdeg : ∀ k, (d.polynomial k).degree = r k)
     (w : List K) (i : I) : LaurentRing (UniversalCoefficientRing r) I :=
   laurentCoord d.exchange r (fun k ↦ hdeg k ▸ (d.polynomial k).degree_pos)
     (fun i k ↦ hdeg k ▸ d.degree_dvd i k) w i
 
-/-- Evaluating `laurentCoord` in the universal seed chart recovers the mutated coordinate. -/
+/-- Evaluating {name}`laurentCoord` in the universal seed chart recovers the mutated coordinate. -/
 theorem laurentChart_laurentCoord (B : ExchangeMatrix row) (r : K → ℕ)
     (hr : ∀ k, 0 < r k) (hd : ∀ i k, (r k : ℤ) ∣ B.matrix i k) (w : List K) (i : I) :
     (seed B r hr hd).laurentChart (laurentCoord B r hr hd w i) =
@@ -61,7 +64,7 @@ theorem laurentChart_laurentCoord (B : ExchangeMatrix row) (r : K → ℕ)
         FractionRing (LaurentRing (UniversalCoefficientRing r) I)) :=
   (seed B r hr hd).laurentChart_laurentChartExpansion Set.univ _
 
-/-- Along an explicit admitted mutation word from the universal seed, `laurentCoord` evaluates
+/-- Along an explicit admitted mutation word from the universal seed, {name}`laurentCoord` evaluates
 to the reached coordinate. -/
 theorem laurentChart_laurentCoord_of_isMutationWord (B : ExchangeMatrix row) (r : K → ℕ)
     (hr : ∀ k, 0 < r k) (hd : ∀ i k, (r k : ℤ) ∣ B.matrix i k) {w : List K}
@@ -77,7 +80,7 @@ theorem laurentChart_laurentCoord_of_isMutationWord (B : ExchangeMatrix row) (r 
   rw [ht]
 
 /-- In the initial universal seed's chart, the expansion of a reached coordinate is its
-Laurent representative along the admitted word, for any frozen-inverse selection `S` admitting
+Laurent representative along the admitted word, for any frozen-inverse selection {lean}`S` admitting
 that coordinate. -/
 theorem laurentChartExpansion_coordinate_of_isMutationWord (B : ExchangeMatrix row) (r : K → ℕ)
     (hr : ∀ k, 0 < r k) (hd : ∀ i k, (r k : ℤ) ∣ B.matrix i k) {w : List K}
@@ -91,7 +94,7 @@ theorem laurentChartExpansion_coordinate_of_isMutationWord (B : ExchangeMatrix r
   ((seed B r hr hd).laurentChartExpansion_eq_iff S).2
     (laurentChart_laurentCoord_of_isMutationWord B r hr hd h i)
 
-/-- At the empty word, `laurentCoord` is the initial Laurent variable. -/
+/-- At the empty word, {name}`laurentCoord` is the initial Laurent variable. -/
 @[simp]
 theorem laurentCoord_nil (B : ExchangeMatrix row) (r : K → ℕ)
     (hr : ∀ k, 0 < r k) (hd : ∀ i k, (r k : ℤ) ∣ B.matrix i k) (i : I) :
@@ -113,7 +116,7 @@ theorem laurentCoord_of_notMem_range (B : ExchangeMatrix row) (r : K → ℕ)
       ⟨seed B r hr hd, admissible_seed B hr hd⟩ w).reachable
   rw [hrch.frozen_coordinate_eq hi, Seed.laurentChart_X]
 
-/-- Mutating in direction `k` leaves all other universal Laurent coordinates unchanged. -/
+/-- Mutating in direction {lean}`k` leaves all other universal Laurent coordinates unchanged. -/
 @[simp]
 theorem laurentCoord_append_singleton_of_ne (B : ExchangeMatrix row) (r : K → ℕ)
     (hr : ∀ k, 0 < r k) (hd : ∀ i k, (r k : ℤ) ∣ B.matrix i k) (w : List K)
@@ -148,9 +151,9 @@ theorem laurentCoord_append_singleton_mul (B : ExchangeMatrix row) (r : K → �
   exact (t.map_aeval_eq_laurentChart_toLaurent s.laurentChart _
     (laurentChart_laurentCoord_of_isMutationWord B r hr hd ht) _).symm
 
-/-- `laurentCoord_append_singleton_mul` for the universal seed `seedOf d r hdeg` of exchange data
-`d`: clearing the old coordinate evaluates the ordinary exchange numerator of the mutated
-universal exchange data in the preceding Laurent coordinates. -/
+/-- {name}`laurentCoord_append_singleton_mul` for the universal seed {lean}`seedOf d r hdeg` of
+exchange data {lean}`d`: clearing the old coordinate evaluates the ordinary exchange numerator of
+the mutated universal exchange data in the preceding Laurent coordinates. -/
 theorem laurentCoordOf_append_singleton_mul {𝕂 : Type*} [CommMonoidWithZero 𝕂]
     (d : ExchangeData 𝕂 row) (r : K → ℕ) (hdeg : ∀ k, (d.polynomial k).degree = r k)
     (w : List K) (k : K) :

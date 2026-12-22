@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.BigOperators.Pi
 public import TauCeti.Algebra.Coalgebra.Comodule.Basic
 
+set_option doc.verso true
+
 /-!
 # Additive structure on comodule morphisms
 
@@ -16,8 +18,9 @@ The underlying linear maps already have zero, addition, natural-number scalar
 multiplication, and finite sums; the only point to check is that these operations still
 commute with the coactions.
 
-The `IsZeroApply` and `IsAddApply` instances give pointwise finite sums via Mathlib's
-`sum_apply` and `FunLike.coe_sum`, also for categorical morphisms in `ComoduleCat`.
+The {name}`IsZeroApply` and {name}`IsAddApply` instances give pointwise finite sums via Mathlib's
+{name}`sum_apply` and {name}`FunLike.coe_sum`, also for categorical morphisms in the category of
+comodules.
 -/
 
 public section
@@ -84,7 +87,7 @@ theorem zero_apply (m : M) : (0 : Hom R C M N) m = 0 :=
   rfl
 
 /-- An injective comodule morphism out of a nontrivial comodule is not the zero morphism. This is
-the comodule version of `LinearMap.ne_zero_of_injective`. -/
+the comodule version of {name}`LinearMap.ne_zero_of_injective`. -/
 theorem ne_zero_of_injective [Nontrivial M] {f : Hom R C M N} (hf : Function.Injective f) :
     f ≠ 0 := fun h ↦
   LinearMap.ne_zero_of_injective (f := f.toLinearMap) hf (by rw [h, zero_toLinearMap])
@@ -94,10 +97,11 @@ theorem ne_zero_of_injective [Nontrivial M] {f : Hom R C M N} (hf : Function.Inj
 theorem add_apply (f g : Hom R C M N) (m : M) : (f + g) m = f m + g m :=
   rfl
 
-/-- The zero comodule morphism evaluates pointwise, as required by Mathlib's `FunLike` API. -/
+/-- The zero comodule morphism evaluates pointwise, as required by Mathlib's {name}`FunLike` API. -/
 instance : IsZeroApply (Hom R C M N) where
 
-/-- Addition of comodule morphisms evaluates pointwise, as required by Mathlib's `FunLike` API. -/
+/-- Addition of comodule morphisms evaluates pointwise, as required by Mathlib's {name}`FunLike`
+API. -/
 instance : IsAddApply (Hom R C M N) where
 
 /-- Scalar multiplication of comodule morphisms is pointwise scalar multiplication. -/
@@ -106,7 +110,7 @@ theorem smul_apply (r : R) (f : Hom R C M N) (m : M) : (r • f) m = r • f m :
   rfl
 
 /-- Comodule morphisms form an additive commutative monoid under pointwise zero and
-addition, with the default natural-number scalar multiplication `nsmulRec`. -/
+addition, with the default natural-number scalar multiplication {name}`nsmulRec`. -/
 instance instAddCommMonoid : AddCommMonoid (Hom R C M N) where
   zero := 0
   add := (· + ·)
@@ -131,7 +135,7 @@ additive monoid homomorphism. -/
   map_zero' := zero_toLinearMap
   map_add' := add_toLinearMap
 
-/-- Comodule morphisms form an `R`-module under pointwise scalar multiplication. -/
+/-- Comodule morphisms form an {lean}`R`-module under pointwise scalar multiplication. -/
 instance instModule : Module R (Hom R C M N) :=
   fast_instance%
   Function.Injective.module R toLinearMapAddMonoidHom (fun f g h => by

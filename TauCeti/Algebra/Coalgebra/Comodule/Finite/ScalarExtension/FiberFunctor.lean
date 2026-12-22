@@ -11,30 +11,36 @@ public import TauCeti.Algebra.Category.ModuleCat.Monoidal.ChangeOfRings
 public import TauCeti.Algebra.Category.ModuleCat.Monoidal.ExtendScalars
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.FiberFunctor
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.ScalarExtension.Monoidal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison of two scalar extensions of finite comodules
 
-Let `H` be a coalgebra over a commutative ring `R` and `A` a commutative `R`-algebra. There are two
-functors that extend the scalars of the underlying module of a finite `H`-comodule to `A`:
+Let $`H` be a coalgebra over a commutative ring $`R` and $`A` a commutative $`R`-algebra. There are
+two functors that extend the scalars of the underlying module of a finite $`H`-comodule to $`A`:
 
-* `TauCeti.FGComoduleCat.scalarExtensionFunctor R H A`, with values in `SemimoduleCat A`, which
-  sends `M` to `A ⊗[R] M` for the module structure of `A` given by the algebra `R → A`;
-* `(moduleFiberFunctor R H).scalarExtension A`, with values in `ModuleCat A`, the fibre functor
-  followed by Mathlib's extension of scalars `ModuleCat.extendScalars (algebraMap R A)`.
+* {forward}`TauCeti.FGComoduleCat.scalarExtensionFunctor` applied to $`R`, $`H` and $`A`, with
+  values in {name}`SemimoduleCat` $`A`, which sends $`M` to $`A \otimes_{R} M` for the module
+  structure of $`A` given by the algebra $`R \to A`;
+* {forward_lean (ns := TauCeti.FGComoduleCat)}`(moduleFiberFunctor R H).scalarExtension A`, with
+  values in {name}`ModuleCat` $`A`, the fibre functor followed by Mathlib's extension of scalars
+  {name}`ModuleCat.extendScalars` along {name}`algebraMap` from $`R` to $`A`.
 
-This file identifies them through the equivalence `ModuleCat.equivalenceSemimoduleCat`, by the
-isomorphism that is the identity on pure tensors. When `H` is a bialgebra the identification is
+This file identifies them through the equivalence {name}`ModuleCat.equivalenceSemimoduleCat`, by the
+isomorphism that is the identity on pure tensors. When $`H` is a bialgebra the identification is
 monoidal. It is what makes constructions with a general fibre functor, such as its group of
 tensor automorphisms, comparable with those made directly from finite comodules.
 
 ## Main declarations
 
-* `TauCeti.FGComoduleCat.scalarExtensionForgetEquiv`: the comparison of the underlying modules.
-* `TauCeti.FGComoduleCat.scalarExtensionForgetIso`: the comparison of the two functors.
-* `TauCeti.FGComoduleCat.isMonoidal_scalarExtensionForgetIso_hom`: it is monoidal.
-* `TauCeti.FGComoduleCat.scalarExtensionForgetEquiv_conj_rTensor`: its compatibility with base
-  change of endomorphisms along a morphism of algebras.
+* {forward}`TauCeti.FGComoduleCat.scalarExtensionForgetEquiv`: the comparison of the underlying
+  modules.
+* {forward}`TauCeti.FGComoduleCat.scalarExtensionForgetIso`: the comparison of the two functors.
+* {forward}`TauCeti.FGComoduleCat.isMonoidal_scalarExtensionForgetIso_hom`: it is monoidal.
+* {forward}`TauCeti.FGComoduleCat.scalarExtensionForgetEquiv_conj_rTensor`: its compatibility with
+  base change of endomorphisms along a morphism of algebras.
 -/
 
 public section
@@ -54,13 +60,13 @@ section Coalgebra
 
 variable [AddCommMonoid H] [Module R H] [Coalgebra R H]
 
-/-- The scalar extension of the fibre functor at a finite comodule `M` is `A ⊗[R] M`, by the
-identity on pure tensors. -/
+/-- The scalar extension of the fibre functor at a finite comodule {lean}`M` is $`A \otimes_{R} M`,
+by the identity on pure tensors. -/
 noncomputable def scalarExtensionForgetEquiv (M : FGComoduleCat.{u, v, u} R H) :
     ((moduleFiberFunctor R H).scalarExtension A).obj M ≃ₗ[A] A ⊗[R] M :=
   (ModuleCat.extendScalarsAlgebraMapIso ((moduleFiberFunctor R H).obj M)).toLinearEquiv
 
-/-- `scalarExtensionForgetEquiv` sends `a ⊗ m` to `a ⊗ m`. -/
+/-- {name}`scalarExtensionForgetEquiv` sends $`a \otimes m` to $`a \otimes m`. -/
 -- Not `simp`: `Functor.comp_obj` rewrites the carrier in the type of the left-hand side.
 theorem scalarExtensionForgetEquiv_tmul (M : FGComoduleCat.{u, v, u} R H) (a : A) (m : M) :
     scalarExtensionForgetEquiv R H A M
@@ -68,7 +74,7 @@ theorem scalarExtensionForgetEquiv_tmul (M : FGComoduleCat.{u, v, u} R H) (a : A
         (N := (moduleFiberFunctor R H).obj M) a m) = a ⊗ₜ[R] m :=
   ModuleCat.extendScalarsAlgebraMapIso_hom_tmul ((moduleFiberFunctor R H).obj M) a m
 
-/-- The inverse of `scalarExtensionForgetEquiv` sends `a ⊗ m` to `a ⊗ m`. -/
+/-- The inverse of {name}`scalarExtensionForgetEquiv` sends $`a \otimes m` to $`a \otimes m`. -/
 -- Not `simp`: `Functor.comp_obj` rewrites the carrier in the type of the left-hand side.
 theorem scalarExtensionForgetEquiv_symm_tmul (M : FGComoduleCat.{u, v, u} R H) (a : A) (m : M) :
     (scalarExtensionForgetEquiv R H A M).symm (a ⊗ₜ[R] m) =
@@ -76,7 +82,7 @@ theorem scalarExtensionForgetEquiv_symm_tmul (M : FGComoduleCat.{u, v, u} R H) (
         (N := (moduleFiberFunctor R H).obj M) a m) :=
   ModuleCat.extendScalarsAlgebraMapIso_inv_tmul ((moduleFiberFunctor R H).obj M) a m
 
-/-- `scalarExtensionForgetEquiv` is natural in the finite comodule. -/
+/-- {name}`scalarExtensionForgetEquiv` is natural in the finite comodule. -/
 theorem scalarExtensionForgetEquiv_naturality {M N : FGComoduleCat.{u, v, u} R H} (f : M ⟶ N) :
     (scalarExtensionForgetEquiv R H A N).toLinearMap ∘ₗ
         (((moduleFiberFunctor R H).scalarExtension A).map f).hom =
@@ -84,9 +90,10 @@ theorem scalarExtensionForgetEquiv_naturality {M N : FGComoduleCat.{u, v, u} R H
   congrArg ModuleCat.Hom.hom
     (ModuleCat.extendScalarsAlgebraMapIso_hom_naturality (S := A) ((moduleFiberFunctor R H).map f))
 
-/-- For a morphism of algebras `f : A →ₐ[R] B`, conjugating the extension of scalars of an
-endomorphism `φ` of the scalar extension of `M` to `A` by the composition isomorphism is
-compatible with `φ` along the comparison map `A ⊗[R] M → B ⊗[R] M`. -/
+/-- For a morphism of algebras {lean}`f : A →ₐ[R] B`, conjugating the extension of scalars of an
+endomorphism {lean}`φ` of the scalar extension of {lean}`M` to {lean}`A` by the composition
+isomorphism is compatible with {lean}`φ` along the comparison map
+$`A \otimes_{R} M \to B \otimes_{R} M`. -/
 theorem scalarExtensionForgetEquiv_conj_rTensor {B : Type u} [CommRing B] [Algebra R B]
     (f : A →ₐ[R] B) (M : FGComoduleCat.{u, v, u} R H)
     (φ : ((moduleFiberFunctor R H).scalarExtension A).obj M ⟶
@@ -105,29 +112,30 @@ theorem scalarExtensionForgetEquiv_conj_rTensor {B : Type u} [CommRing B] [Algeb
     (ModuleCat.extendScalarsComp'_conj_extendScalarsAlgebraMapIso_inv_rTensor f
       ((moduleFiberFunctor R H).obj M) φ t)
 
-/-- `scalarExtensionForgetEquiv` as an isomorphism in `SemimoduleCat A`. -/
+/-- {name}`scalarExtensionForgetEquiv` as an isomorphism in {lean}`SemimoduleCat A`. -/
 noncomputable def scalarExtensionForgetObjIso (M : FGComoduleCat.{u, v, u} R H) :
     ((moduleFiberFunctor R H).scalarExtension A ⋙
       ModuleCat.equivalenceSemimoduleCat.functor).obj M ≅ SemimoduleCat.of A (A ⊗[R] M) :=
   (scalarExtensionForgetEquiv R H A M).toModuleIsoₛ
 
-/-- The linear map underlying `scalarExtensionForgetObjIso` is `scalarExtensionForgetEquiv`. -/
+/-- The linear map underlying {name}`scalarExtensionForgetObjIso` is
+{name}`scalarExtensionForgetEquiv`. -/
 @[simp]
 theorem scalarExtensionForgetObjIso_hom_hom (M : FGComoduleCat.{u, v, u} R H) :
     (scalarExtensionForgetObjIso R H A M).hom.hom =
       (scalarExtensionForgetEquiv R H A M).toLinearMap :=
   (rfl)
 
-/-- The linear map underlying the inverse of `scalarExtensionForgetObjIso` is the inverse of
-`scalarExtensionForgetEquiv`. -/
+/-- The linear map underlying the inverse of {name}`scalarExtensionForgetObjIso` is the inverse of
+{name}`scalarExtensionForgetEquiv`. -/
 @[simp]
 theorem scalarExtensionForgetObjIso_inv_hom (M : FGComoduleCat.{u, v, u} R H) :
     (scalarExtensionForgetObjIso R H A M).inv.hom =
       (scalarExtensionForgetEquiv R H A M).symm.toLinearMap :=
   (rfl)
 
-/-- Conjugating an endomorphism by `scalarExtensionForgetObjIso` conjugates its linear map by
-`scalarExtensionForgetEquiv`. -/
+/-- Conjugating an endomorphism by {name}`scalarExtensionForgetObjIso` conjugates its linear map by
+{name}`scalarExtensionForgetEquiv`. -/
 theorem scalarExtensionForgetObjIso_conj_hom (M : FGComoduleCat.{u, v, u} R H)
     (φ : ((moduleFiberFunctor R H).scalarExtension A).obj M ⟶
       ((moduleFiberFunctor R H).scalarExtension A).obj M) :
@@ -138,8 +146,8 @@ theorem scalarExtensionForgetObjIso_conj_hom (M : FGComoduleCat.{u, v, u} R H)
         (scalarExtensionForgetEquiv R H A M).symm.toLinearMap :=
   (rfl)
 
-/-- The scalar extension of the fibre functor, viewed in `SemimoduleCat A`, is
-`scalarExtensionFunctor R H A`. -/
+/-- The scalar extension of the fibre functor, viewed in {lean}`SemimoduleCat A`, is
+{lean}`scalarExtensionFunctor R H A`. -/
 noncomputable def scalarExtensionForgetIso :
     (moduleFiberFunctor R H).scalarExtension A ⋙ ModuleCat.equivalenceSemimoduleCat.functor ≅
       scalarExtensionFunctor R H A :=
@@ -153,7 +161,7 @@ noncomputable def scalarExtensionForgetIso :
     congr 1
     exact SemimoduleCat.hom_ext (scalarExtensionForgetEquiv_naturality R H A f)
 
-/-- The components of `scalarExtensionForgetIso`. -/
+/-- The components of {name}`scalarExtensionForgetIso`. -/
 @[simp]
 theorem scalarExtensionForgetIso_hom_app (M : FGComoduleCat.{u, v, u} R H) :
     (scalarExtensionForgetIso R H A).hom.app M =
@@ -161,7 +169,7 @@ theorem scalarExtensionForgetIso_hom_app (M : FGComoduleCat.{u, v, u} R H) :
         eqToHom (scalarExtensionFunctor_obj R H A M).symm := by
   simp [scalarExtensionForgetIso]
 
-/-- The components of the inverse of `scalarExtensionForgetIso`. -/
+/-- The components of the inverse of {name}`scalarExtensionForgetIso`. -/
 @[simp]
 theorem scalarExtensionForgetIso_inv_app (M : FGComoduleCat.{u, v, u} R H) :
     (scalarExtensionForgetIso R H A).inv.app M =
@@ -175,8 +183,8 @@ section Bialgebra
 
 variable [Semiring H] [Bialgebra R H]
 
-/-- `scalarExtensionForgetEquiv` carries the tensor comparison of the scalar extension of the fibre
-functor to the inverse of `TensorProduct.AlgebraTensorModule.distribBaseChange`. -/
+/-- {name}`scalarExtensionForgetEquiv` carries the tensor comparison of the scalar extension of the
+fibre functor to the inverse of {name}`TensorProduct.AlgebraTensorModule.distribBaseChange`. -/
 theorem scalarExtensionForgetEquiv_μ (M N : FGComoduleCat.{u, v, u} R H)
     (x : ((moduleFiberFunctor R H).scalarExtension A).obj M)
     (y : ((moduleFiberFunctor R H).scalarExtension A).obj N) :

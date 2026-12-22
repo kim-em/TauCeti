@@ -10,14 +10,17 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 import TauCeti.Algebra.Cluster.ExchangeMatrix.Factorization
 
+set_option doc.verso true
+
 /-!
 # Mutation of semifield-valued cluster coordinates
 
-A Y-seed over a coefficient semifield `P` acts on coordinate tuples in another coefficient
-semifield `Q`, given a multiplicative coefficient map `φ : P →* Q`. The exchange uses the
-auxiliary addition of `Q` in its numerator and that of `P` in its normalizer. The coefficient
-map need not preserve addition. Mutation is a bijection between the coordinate copies at the
-original and mutated Y-seeds, with inverse given by the reverse exchange.
+A Y-seed over a coefficient semifield $`P` acts on coordinate tuples in another coefficient
+semifield $`Q`, given a multiplicative coefficient map $`\varphi`, a monoid homomorphism
+({name}`MonoidHom`) from $`P` to $`Q`. The exchange uses the auxiliary addition of $`Q` in its
+numerator and that of $`P` in its normalizer. The coefficient map need not preserve addition.
+Mutation is a bijection between the coordinate copies at the original and mutated Y-seeds, with
+inverse given by the reverse exchange.
 
 These coordinate changes commute with relabelling and with addition-preserving maps of the
 coordinate semifield. A compatible addition-preserving specialization of the coefficient
@@ -29,7 +32,7 @@ coefficients factor the exchange relation and govern the transport of coordinate
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, Definition 2.4,
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, Definition 2.4,
   equation (2.4), for normalized exchange and its coefficient conventions, and
   Propositions 3.9 and 3.12 for hatted coefficients and factored exchange.
 -/
@@ -44,7 +47,7 @@ variable {K K' P P' Q Q' : Type*}
   [Fintype K]
 
 /-- The normalized exchange numerator in a coordinate semifield. Its denominator is the image
-of the auxiliary sum in the coefficient semifield, formed before applying `φ`. -/
+of the auxiliary sum in the coefficient semifield, formed before applying {lean}`φ`. -/
 def pointExchange (s : YSeed K P) (φ : P →* Q) (x : K → Q) (k : K) : Q :=
   (φ (s.coefficient k) * ∏ i, x i ^ (s.exchangeMatrix.matrix i k)⁺ +
     ∏ i, x i ^ (-s.exchangeMatrix.matrix i k)⁺) / φ (s.coefficient k + 1)
@@ -90,7 +93,7 @@ theorem pointExchange_mutation (s : YSeed K P) (φ : P →* Q) (x : K → Q) (k 
     ExchangeMatrix.mutation_matrix, matrixMutation_apply_col, neg_neg, hn, map_div, map_inv]
   simp [div_eq_mul_inv, mul_add, add_mul, mul_comm, mul_left_comm, mul_assoc, add_comm]
 
-/-- Change the coordinate in direction `k` by normalized exchange, fixing all others. -/
+/-- Change the coordinate in direction {lean}`k` by normalized exchange, fixing all others. -/
 def pointMutation (s : YSeed K P) (φ : P →* Q) (k : K) (x : K → Q) : K → Q :=
   Function.update x k (s.pointExchange φ x k / x k)
 
@@ -132,7 +135,7 @@ theorem pointMutation_pointMutation (s : YSeed K P) (φ : P →* Q) (k : K) (x :
     simp
   · simp [pointMutation_of_ne _ _ hi]
 
-/-- The coordinate change between the copies of `Q^K` at adjacent Y-seeds. -/
+/-- The coordinate change between the copies of $`Q^K` at adjacent Y-seeds. -/
 def pointMutationEquiv (s : YSeed K P) (φ : P →* Q) (k : K) : (K → Q) ≃ (K → Q) where
   toFun := s.pointMutation φ k
   invFun := (s.mutation k).pointMutation φ k
@@ -328,8 +331,8 @@ end
 
 /-! ### Hatted coefficients -/
 
-/-- Fomin–Zelevinsky's hatted Y-seed. Its coefficient in direction `j` is the realized
-coefficient multiplied by the coordinate monomial of column `j`. -/
+/-- Fomin–Zelevinsky's hatted Y-seed. Its coefficient in direction $`j` is the realized
+coefficient multiplied by the coordinate monomial of column $`j`. -/
 def hat (s : YSeed K P) (φ : P →* Q) (x : K → Q) : YSeed K Q where
   coefficient j := φ (s.coefficient j) * ∏ i, x i ^ s.exchangeMatrix.matrix i j
   exchangeMatrix := s.exchangeMatrix
@@ -472,7 +475,7 @@ theorem pointMutationWordEquiv_append_singleton_mul (s : YSeed K P) (φ : P →*
 
 /-- Mutating the coordinatewise quotient from the seed hatted by the dividing point gives
 the quotient of the two point mutations from the reference seed. The dividing point and
-its mutated coordinates are realized by the multiplicative map `φ`. -/
+its mutated coordinates are realized by the multiplicative map {lean}`φ`. -/
 theorem pointMutation_hat_div (s : YSeed K T) (ψ : T →* P) (φ : P →* Q)
     (d : K → P) (x : K → Q) (k : K) :
     (s.hat ψ d).pointMutation φ k (fun i ↦ x i / φ (d i)) =
@@ -488,8 +491,8 @@ theorem pointMutation_hat_div (s : YSeed K T) (ψ : T →* P) (φ : P →* Q)
   · simp [hj]
 
 /-- Transporting a quotient from the seed hatted by the dividing point gives the quotient of
-the two transports from the reference seed. The numerator uses `φ.comp ψ`, and the dividing
-point uses `ψ` before its coordinates are realized by `φ`. -/
+the two transports from the reference seed. The numerator uses {lean}`φ.comp ψ`, and the dividing
+point uses {lean}`ψ` before its coordinates are realized by {lean}`φ`. -/
 theorem pointMutationWordEquiv_hat_div (s : YSeed K T) (ψ : T →* P) (φ : P →* Q)
     (d : K → P) (x : K → Q) (w : List K) :
     (s.hat ψ d).pointMutationWordEquiv φ w (fun i ↦ x i / φ (d i)) =

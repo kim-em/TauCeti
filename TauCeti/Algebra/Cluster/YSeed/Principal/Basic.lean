@@ -8,13 +8,16 @@ module
 public import TauCeti.Algebra.Cluster.YSeed.Geometric
 public import TauCeti.Algebra.Cluster.ExchangeMatrix.Compatibility
 
+set_option doc.verso true
+
 /-!
 # Principal tropical coefficients along mutation words
 
 The normalized tropical Y-seed with initial coefficients the generators has extended matrix
-`principalExtension`, the initial principal matrix above an identity block. Reading tropical
-exponents commutes with every finite mutation word. Consequently the coefficient exponent at
-any frozen index is the corresponding entry of the mutated principal extension's frozen block.
+{name (full := TauCeti.ExchangeMatrix.principalExtension)}`principalExtension`, the initial
+principal matrix above an identity block. Reading tropical exponents commutes with every finite
+mutation word. Consequently the coefficient exponent at any frozen index is the corresponding entry
+of the mutated principal extension's frozen block.
 
 Mutable and coefficient indices need not be finite: the tropical exponents still have finite
 support. The comparison retains the original chosen matrix symmetrizer and uses the geometric
@@ -22,7 +25,7 @@ tropical correspondence, rather than another matrix or vector carrier.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, Compositio Mathematica
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, Compositio Mathematica
   143 (2007), §3, principal coefficients.
 -/
 
@@ -34,7 +37,7 @@ namespace ExchangeMatrix
 
 variable {K : Type*} (B : ExchangeMatrix (Function.Embedding.refl K))
 
-/-- The normalized tropical Y-seed with matrix `B` and the principal initial coefficients. -/
+/-- The normalized tropical Y-seed with matrix {lean}`B` and the principal initial coefficients. -/
 noncomputable def principalYSeed : YSeed K (Trop K) where
   coefficient := Trop.generator
   exchangeMatrix := B

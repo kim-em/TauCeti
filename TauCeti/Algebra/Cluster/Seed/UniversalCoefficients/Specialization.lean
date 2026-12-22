@@ -9,6 +9,9 @@ public import TauCeti.Algebra.Cluster.Seed.Laurent.Classical
 
 import TauCeti.Algebra.Cluster.Seed.BaseChange
 import TauCeti.Algebra.Cluster.Seed.Specialization.Classical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Universal specialization of classical polynomial cluster algebras
@@ -19,19 +22,24 @@ in its cluster algebra and extends to a surjective algebra homomorphism after ba
 
 ## References
 
-* S. Fomin and A. Zelevinsky, [*Cluster algebras IV:
-  Coefficients*](https://arxiv.org/abs/math/0602259), §2, for specialization of universal
+* S. Fomin and A. Zelevinsky, [_Cluster algebras IV:
+  Coefficients_](https://arxiv.org/abs/math/0602259), §2, for specialization of universal
   expressions in exchange coefficients.
-* L. Chekhov and M. Shapiro, [*Teichmüller spaces of Riemann surfaces with orbifold points of
-  arbitrary order and cluster variables*](https://arxiv.org/abs/1111.3963), §2, and
-  T. Nakanishi, [*Structure of seeds in generalized cluster
-  algebras*](https://arxiv.org/abs/1409.5967), §2, for polynomial exchange patterns.
-* Mathlib's `AlgHom.liftEquiv` for the extension of specialization to the tensor product.
+* L. Chekhov and M. Shapiro, [_Teichmüller spaces of Riemann surfaces with orbifold points of
+  arbitrary order and cluster variables_](https://arxiv.org/abs/1111.3963), §2, and
+  T. Nakanishi, [_Structure of seeds in generalized cluster
+  algebras_](https://arxiv.org/abs/1409.5967), §2, for polynomial exchange patterns.
+* Mathlib's {name}`AlgHom.liftEquiv` for the extension of specialization to the tensor product.
 * The restriction to the cluster algebra and the surjectivity proof use the shared generator
-  criteria `Seed.clusterAlgebra_ringHom_mem_of_generators` and
-  `Seed.clusterAlgebra_algHom_surjective_of_generators`, as do
-  `Seed.specializeOneChart_mem_clusterAlgebra` and `Seed.specializeOneClusterAlgebra_surjective`
-  in `TauCeti.Algebra.Cluster.Seed.Specialization.Quantum`.
+  criteria
+  {name (full := TauCeti.Seed.clusterAlgebra_ringHom_mem_of_generators)}`Seed.clusterAlgebra_ringHom_mem_of_generators`
+  and
+  {name (full := TauCeti.Seed.clusterAlgebra_algHom_surjective_of_generators)}`Seed.clusterAlgebra_algHom_surjective_of_generators`,
+  as do
+  {name (scope := "TauCeti.Algebra.Cluster.Seed.Specialization.Quantum")}`TauCeti.Seed.specializeOneChart_mem_clusterAlgebra`
+  and
+  {name (scope := "TauCeti.Algebra.Cluster.Seed.Specialization.Quantum")}`TauCeti.Seed.specializeOneClusterAlgebra_surjective`
+  in {module -checked}`TauCeti.Algebra.Cluster.Seed.Specialization.Quantum`.
 -/
 
 public section
@@ -76,8 +84,9 @@ private noncomputable def specializeClusterAlgebraAmbient
       rw [RingHom.toFun_eq_coe, Seed.specializeClusterAlgebraAmbient_algebraMap,
         Algebra.compHom_algebraMap_apply, RingHom.algebraMap_toAlgebra] }
 
-/-- The ambient value of a codomain restriction of `specializeClusterAlgebraAmbient` to a
-`C`-subalgebra of `B`. Both cluster-algebra-valued specializations are such restrictions. -/
+/-- The ambient value of a codomain restriction of {name}`specializeClusterAlgebraAmbient` to a
+{lean}`C`-subalgebra of {lean}`B`. Both cluster-algebra-valued specializations are such
+restrictions. -/
 private theorem val_codRestrict_specializeClusterAlgebraAmbient
     (s : Seed (CoefficientSystem.trivial C) row 1 B) (r : K → ℕ)
     (hdeg : ∀ k, (s.state.polynomial k).degree = r k)
@@ -119,7 +128,7 @@ noncomputable def specializeClusterAlgebraToChart
       rw [Subalgebra.mem_restrictScalars]
       exact Seed.specializeClusterAlgebraAmbient_mem_chartAlgebra _ _ _ _ _ x
 
-/-- The ambient value of `specializeClusterAlgebraToChart` is obtained by expanding in the
+/-- The ambient value of {name}`specializeClusterAlgebraToChart` is obtained by expanding in the
 universal chart, specializing the Laurent coefficients, and evaluating in the target seed's
 initial chart. -/
 @[simp]
@@ -153,7 +162,7 @@ theorem laurentChartExpansion_specializeClusterAlgebraToChart
     (val_codRestrict_specializeClusterAlgebraAmbient s r hdeg S (s.chartAlgebra S) _ x))).trans
     (Seed.laurentChartExpansion_specializeClusterAlgebraAmbient _ _ _ _ _ x)
 
-/-- `specializeClusterAlgebraToChart` specializes scalars along `specialize`. -/
+/-- {name}`specializeClusterAlgebraToChart` specializes scalars along {name}`specialize`. -/
 theorem specializeClusterAlgebraToChart_algebraMap
     (s : Seed (CoefficientSystem.trivial C) row 1 B) (r : K → ℕ)
     (hdeg : ∀ k, (s.state.polynomial k).degree = r k)
@@ -166,8 +175,8 @@ theorem specializeClusterAlgebraToChart_algebraMap
   simpa only [Algebra.compHom_algebraMap_apply, RingHom.algebraMap_toAlgebra] using
     (specializeClusterAlgebraToChart s r hdeg S).commutes u
 
-/-- `specializeClusterAlgebraToChart` maps each universal reached coordinate along `w` to the
-corresponding reached coordinate along `w` in `s.chartAlgebra S`. -/
+/-- {name}`specializeClusterAlgebraToChart` maps each universal reached coordinate along {lean}`w`
+to the corresponding reached coordinate along {lean}`w` in {lean}`s.chartAlgebra S`. -/
 theorem specializeClusterAlgebraToChart_coordinate
     (s : Seed (CoefficientSystem.trivial C) row 1 B) (r : K → ℕ)
     (hdeg : ∀ k, (s.state.polynomial k).degree = r k)
@@ -187,8 +196,8 @@ theorem specializeClusterAlgebraToChart_coordinate
   rw [laurentChartExpansion_coordinate_of_isMutationWord s.state.exchange r _ _ ht₀ S i]
   exact ht.laurentChart_mapRingHom_laurentCoordOf r hdeg i
 
-/-- `specializeClusterAlgebraToChart` maps each inverted universal frozen coordinate to the
-corresponding inverted frozen coordinate of `s`. -/
+/-- {name}`specializeClusterAlgebraToChart` maps each inverted universal frozen coordinate to the
+corresponding inverted frozen coordinate of {lean}`s`. -/
 theorem specializeClusterAlgebraToChart_inv_frozen
     (s : Seed (CoefficientSystem.trivial C) row 1 B) (r : K → ℕ)
     (hdeg : ∀ k, (s.state.polynomial k).degree = r k)
@@ -204,9 +213,9 @@ theorem specializeClusterAlgebraToChart_inv_frozen
     (Seed.specializeClusterAlgebraAmbient_inv_frozen _ _ _ _ _ hj)
 
 /-- For a classical scalar-coefficient seed admitting all finite mutation words, coefficient
-specialization defines an algebra homomorphism into `s.clusterAlgebra S` over the universal
+specialization defines an algebra homomorphism into {lean}`s.clusterAlgebra S` over the universal
 coefficient ring. Surjectivity after base change is
-`baseChangeSpecializeClusterAlgebra_surjective`. -/
+{forward}`baseChangeSpecializeClusterAlgebra_surjective`. -/
 noncomputable def specializeClusterAlgebra
     (s : Seed (CoefficientSystem.trivial C) row 1 B) (r : K → ℕ)
     (hdeg : ∀ k, (s.state.polynomial k).degree = r k)
@@ -234,7 +243,8 @@ noncomputable def specializeClusterAlgebra
         _).symm.trans
         (congrArg Subtype.val (specializeClusterAlgebraToChart_coordinate s r hdeg S hw ht i))
 
-/-- Evaluating `specializeClusterAlgebra` in `B` agrees with `specializeClusterAlgebraToChart`. -/
+/-- Evaluating {name}`specializeClusterAlgebra` in {lean}`B` agrees with
+{name}`specializeClusterAlgebraToChart`. -/
 @[simp]
 theorem val_specializeClusterAlgebra
     (s : Seed (CoefficientSystem.trivial C) row 1 B) (r : K → ℕ)
@@ -247,7 +257,7 @@ theorem val_specializeClusterAlgebra
   (val_codRestrict_specializeClusterAlgebraAmbient s r hdeg S (s.clusterAlgebra S) _ x).trans
     (val_codRestrict_specializeClusterAlgebraAmbient s r hdeg S (s.chartAlgebra S) _ x).symm
 
-/-- `specializeClusterAlgebra` sends scalars through `specialize`. -/
+/-- {name}`specializeClusterAlgebra` sends scalars through {name}`specialize`. -/
 theorem specializeClusterAlgebra_algebraMap
     (s : Seed (CoefficientSystem.trivial C) row 1 B) (r : K → ℕ)
     (hdeg : ∀ k, (s.state.polynomial k).degree = r k)
@@ -261,8 +271,8 @@ theorem specializeClusterAlgebra_algebraMap
   simpa only [Algebra.compHom_algebraMap_apply, RingHom.algebraMap_toAlgebra] using
     (specializeClusterAlgebra s r hdeg hwords S).commutes u
 
-/-- `specializeClusterAlgebra` maps each universal reached coordinate along `w` to the
-corresponding reached coordinate along `w` in `s.clusterAlgebra S`. -/
+/-- {name}`specializeClusterAlgebra` maps each universal reached coordinate along {lean}`w` to the
+corresponding reached coordinate along {lean}`w` in {lean}`s.clusterAlgebra S`. -/
 theorem specializeClusterAlgebra_coordinate
     (s : Seed (CoefficientSystem.trivial C) row 1 B) (r : K → ℕ)
     (hdeg : ∀ k, (s.state.polynomial k).degree = r k)
@@ -282,8 +292,8 @@ theorem specializeClusterAlgebra_coordinate
   rw [val_specializeClusterAlgebra]
   exact congrArg Subtype.val (specializeClusterAlgebraToChart_coordinate s r hdeg S ht₀ ht i)
 
-/-- `specializeClusterAlgebra` maps each inverted universal frozen coordinate to the
-corresponding inverted frozen coordinate of `s`. -/
+/-- {name}`specializeClusterAlgebra` maps each inverted universal frozen coordinate to the
+corresponding inverted frozen coordinate of {lean}`s`. -/
 theorem specializeClusterAlgebra_inv_frozen
     (s : Seed (CoefficientSystem.trivial C) row 1 B) (r : K → ℕ)
     (hdeg : ∀ k, (s.state.polynomial k).degree = r k)
@@ -300,8 +310,8 @@ theorem specializeClusterAlgebra_inv_frozen
   exact congrArg Subtype.val (specializeClusterAlgebraToChart_inv_frozen s r hdeg S hj)
 
 /-- For a classical scalar-coefficient seed admitting every mutation word, this surjective
-`C`-algebra map sends `c ⊗ₜ x` to `c` times the coefficient specialization of `x` in
-`s.clusterAlgebra S`. -/
+{lean}`C`-algebra map sends $`c \otimes x` to $`c` times the coefficient specialization of $`x` in
+{lean}`s.clusterAlgebra S`. -/
 noncomputable def baseChangeSpecializeClusterAlgebra
     (s : Seed (CoefficientSystem.trivial C) row 1 B) (r : K → ℕ)
     (hdeg : ∀ k, (s.state.polynomial k).degree = r k)
@@ -318,7 +328,7 @@ noncomputable def baseChangeSpecializeClusterAlgebra
   AlgHom.liftEquiv (UniversalCoefficientRing r) C _ (s.clusterAlgebra S)
     (specializeClusterAlgebra s r hdeg hwords S)
 
-/-- Evaluating `baseChangeSpecializeClusterAlgebra` on a pure tensor scales the specialized
+/-- Evaluating {name}`baseChangeSpecializeClusterAlgebra` on a pure tensor scales the specialized
 element. -/
 @[simp]
 theorem baseChangeSpecializeClusterAlgebra_tmul
@@ -339,7 +349,7 @@ theorem baseChangeSpecializeClusterAlgebra_tmul
   rw [baseChangeSpecializeClusterAlgebra, AlgHom.liftEquiv_tmul]
 
 /-- Coefficientwise specialization of the universal Laurent expansion after extending
-scalars to `C`. -/
+scalars to {lean}`C`. -/
 noncomputable def baseChangeSpecializeClusterAlgebraExpansion
     (d : ExchangeData C row) (r : K → ℕ)
     (hdeg : ∀ k, (d.polynomial k).degree = r k)
@@ -420,8 +430,8 @@ theorem baseChangeSpecializeClusterAlgebraExpansion_eq_comp
     Subtype.ext (val_specializeClusterAlgebra s r hdeg hwords S x)
   rw [heq, laurentChartExpansion_specializeClusterAlgebraToChart, Subalgebra.inclusion_mk]
 
-/-- `baseChangeSpecializeClusterAlgebra` sends `1 ⊗ₜ x` for each universal reached coordinate along
-`w` to the corresponding reached coordinate of `s`. -/
+/-- {name}`baseChangeSpecializeClusterAlgebra` sends $`1 \otimes x` for each universal reached
+coordinate along {lean}`w` to the corresponding reached coordinate of {lean}`s`. -/
 theorem baseChangeSpecializeClusterAlgebra_one_tmul_coordinate
     (s : Seed (CoefficientSystem.trivial C) row 1 B) (r : K → ℕ)
     (hdeg : ∀ k, (s.state.polynomial k).degree = r k)
@@ -442,8 +452,8 @@ theorem baseChangeSpecializeClusterAlgebra_one_tmul_coordinate
   rw [baseChangeSpecializeClusterAlgebra_tmul, one_smul]
   exact specializeClusterAlgebra_coordinate s r hdeg hwords S ht₀ ht i
 
-/-- `baseChangeSpecializeClusterAlgebra` sends `1 ⊗ₜ x` for each inverted universal frozen
-coordinate to the corresponding inverted frozen coordinate of `s`. -/
+/-- {name}`baseChangeSpecializeClusterAlgebra` sends $`1 \otimes x` for each inverted universal
+frozen coordinate to the corresponding inverted frozen coordinate of {lean}`s`. -/
 theorem baseChangeSpecializeClusterAlgebra_one_tmul_inv_frozen
     (s : Seed (CoefficientSystem.trivial C) row 1 B) (r : K → ℕ)
     (hdeg : ∀ k, (s.state.polynomial k).degree = r k)
@@ -461,7 +471,7 @@ theorem baseChangeSpecializeClusterAlgebra_one_tmul_inv_frozen
   exact specializeClusterAlgebra_inv_frozen s r hdeg hwords S hj
 
 /-- The base-change specialization homomorphism from the universal polynomial cluster algebra is
-surjective onto `s.clusterAlgebra S`. -/
+surjective onto {lean}`s.clusterAlgebra S`. -/
 theorem baseChangeSpecializeClusterAlgebra_surjective
     (s : Seed (CoefficientSystem.trivial C) row 1 B) (r : K → ℕ)
     (hdeg : ∀ k, (s.state.polynomial k).degree = r k)

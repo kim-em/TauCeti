@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Matrix
 public import Mathlib.RingTheory.Bialgebra.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A comodule reconstructed from a multiplicative matrix
@@ -17,9 +20,9 @@ the coefficient-matrix construction.
 
 ## Main declarations
 
-* `TauCeti.Comodule.matrixCoact`: the candidate coaction given by the matrix columns.
-* `TauCeti.Comodule.matrixComodule`: the resulting comodule for a multiplicative matrix.
-* `TauCeti.Comodule.coefficientMatrix_matrixComodule`: its coefficient matrix is the input.
+* {forward}`TauCeti.Comodule.matrixCoact`: the candidate coaction given by the matrix columns.
+* {forward}`TauCeti.Comodule.matrixComodule`: the resulting comodule for a multiplicative matrix.
+* {forward}`TauCeti.Comodule.coefficientMatrix_matrixComodule`: its coefficient matrix is the input.
 -/
 
 public section
@@ -35,17 +38,17 @@ variable (R : Type u) {ι : Type*} [Fintype ι]
 
 /-! ### The comodule of a multiplicative matrix
 
-Only the comultiplication and counit of `S` are used here, so this part asks for a bialgebra. -/
+Only the comultiplication and counit of $`S` are used here, so this part asks for a bialgebra. -/
 
 section CandidateCoaction
 
 variable [CommSemiring R] {S : Type v} [AddCommMonoid S] [Module R S]
 variable (Y : Matrix ι ι S)
 
-/-- The candidate coaction on column vectors determined by a square matrix over an `R`-module: the
-`j`th basis vector goes to the `j`th column of the matrix. This is a linear map for an arbitrary
-matrix; the coassociativity and counit laws that make it a coaction come from the multiplicativity
-hypotheses of `TauCeti.Comodule.matrixComodule`. -/
+/-- The candidate coaction on column vectors determined by a square matrix over an {lean}`R`-module:
+the $`j`th basis vector goes to the $`j`th column of the matrix. This is a linear map for an
+arbitrary matrix; the coassociativity and counit laws that make it a coaction come from the
+multiplicativity hypotheses of {forward}`TauCeti.Comodule.matrixComodule`. -/
 noncomputable def matrixCoact :
     (ι → R) →ₗ[R] (ι → R) ⊗[R] S := by
   classical
@@ -168,7 +171,7 @@ variable (hcounit : ∀ i j, Coalgebra.counit (R := R) (Y i j) =
   (Pi.basisFun R ι).repr ((Pi.basisFun R ι) j) i)
 
 include hcomul hcounit in
-/-- **A multiplicative matrix makes the column space a comodule.** -/
+/-- *A multiplicative matrix makes the column space a comodule.* -/
 @[instance_reducible]
 noncomputable def matrixComodule : TauCeti.Comodule R S (ι → R) where
   coact := matrixCoact R Y

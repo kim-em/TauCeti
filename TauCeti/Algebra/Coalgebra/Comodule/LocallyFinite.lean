@@ -8,19 +8,22 @@ module
 public import TauCeti.Algebra.Coalgebra.Comodule.PointsAction
 public import TauCeti.LinearAlgebra.End.AdicLocallyFinite
 import Mathlib.LinearAlgebra.TensorProduct.Finiteness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local finiteness of point actions on comodules
 
-Every point of a coalgebra `C` acts on the scalar extension of a comodule by a locally finite
-endomorphism, `TauCeti.Comodule.isLocallyFinite_endOfPoint`: the orbit of `1 ⊗ v` consists of
-values of the coaction of `v`, which involves only finitely many vectors. No hypothesis on `C` is
-needed for this, and neither subcomodules nor the covering of a comodule by its finite
+Every point of a coalgebra $`C` acts on the scalar extension of a comodule by a locally finite
+endomorphism, {forward}`TauCeti.Comodule.isLocallyFinite_endOfPoint`: the orbit of $`1 \otimes v`
+consists of values of the coaction of $`v`, which involves only finitely many vectors. No hypothesis
+on $`C` is needed for this, and neither subcomodules nor the covering of a comodule by its finite
 subcomodules enter.
 
 ## Main declarations
 
-* `TauCeti.Comodule.isLocallyFinite_endOfPoint`: a point acts on the scalar extension of a
+* {forward}`TauCeti.Comodule.isLocallyFinite_endOfPoint`: a point acts on the scalar extension of a
   comodule by a locally finite endomorphism.
 -/
 
@@ -39,8 +42,8 @@ variable {R : Type u} [CommSemiring R] {C : Type v} [Semiring C] [Algebra R C] [
   {A : Type x} [CommSemiring A] [Algebra R A]
 
 /-- A point acts on the scalar extension of a comodule by a locally finite endomorphism: the
-orbit of `a ⊗ v` lies in the scalar extension of any finitely generated submodule `N` of the
-comodule for which the coaction of `v` lies in the image of `N ⊗ C`. -/
+orbit of $`a \otimes v` lies in the scalar extension of any finitely generated submodule $`N` of the
+comodule for which the coaction of {lean}`v` lies in the image of $`N \otimes C`. -/
 theorem isLocallyFinite_endOfPoint (g : C →ₐ[R] A) :
     Module.End.IsLocallyFinite (endOfPoint M g) ⊥ := by
   refine Module.End.isLocallyFinite_iff.2 fun n z ↦ ?_

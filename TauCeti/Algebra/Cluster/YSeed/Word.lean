@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Cluster.YSeed.Basic
 public import TauCeti.Algebra.Cluster.ExchangeMatrix.Word.Basic
 
+set_option doc.verso true
+
 /-!
 # Mutation words and reachable Y-seeds
 
@@ -19,7 +21,7 @@ and adjacent equal directions cancel even inside a longer word.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, Definitions 2.3–2.4.
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, Definitions 2.3–2.4.
 -/
 
 public section
@@ -112,7 +114,8 @@ theorem reindex_mutationWord [DecidableEq K'] (e : K ≃ K') (s : YSeed K P) (w 
 
 /-! ### Reachability -/
 
-/-- `Reachable s t` means that `t` is obtained from `s` by a finite mutation word. -/
+/-- {lean}`Reachable s t` means that {lean}`t` is obtained from {lean}`s` by a finite mutation word.
+-/
 def Reachable (s t : YSeed K P) : Prop := FoldReachable mutation s t
 
 /-- Reachability is equivalent to existence of a word taking the initial seed to the target. -/

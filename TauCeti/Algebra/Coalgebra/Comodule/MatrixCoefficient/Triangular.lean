@@ -11,33 +11,36 @@ public import Mathlib.RingTheory.Coalgebra.GroupLike
 public import Mathlib.RingTheory.Bialgebra.Basic
 public import TauCeti.Algebra.Coalgebra.Subcoalgebra.GroupLike
 import Mathlib.Data.Finset.Max
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix coefficients in a triangular basis
 
-In an upper-triangular comodule, the last nonzero coordinate of a vector has a particularly
-simple matrix coefficient: it is that coordinate times the corresponding diagonal entry.
-If the diagonal entries are group-like, normalizing this coordinate gives a group-like
-matrix coefficient of every nonzero vector. For a finite basis they always are
-(`Module.Basis.isGroupLikeElem_coefficientMatrix_diag_of_isUpperTriangular`): in
-`Δ cᵢᵢ = ∑ₗ cᵢₗ ⊗ cₗᵢ` every term with `l ≠ i` has a factor below the diagonal. These are the
-characters through which a group of upper-triangular matrices acts on the successive quotients of
-the flag it preserves.
+In an upper-triangular comodule, the last nonzero coordinate of a vector has a particularly simple
+matrix coefficient: it is that coordinate times the corresponding diagonal entry. If the diagonal
+entries are group-like, normalizing this coordinate gives a group-like matrix coefficient of every
+nonzero vector. For a finite basis they always are
+({forward}`Module.Basis.isGroupLikeElem_coefficientMatrix_diag_of_isUpperTriangular`): in
+$`\Delta c_{ii} = \sum_l c_{il} \otimes c_{li}` every term with $`l \ne i` has a factor below the
+diagonal. These are the characters through which a group of upper-triangular matrices acts on the
+successive quotients of the flag it preserves.
 
 For a Hopf algebra, this coefficient is a unit. Thus the projective orbit of the vector
 avoids a hyperplane, the affine-chart input to the fixed-point argument for solvable groups.
 The coefficient calculation itself needs only a coalgebra.
 
-Over a domain, let `K` be a torsion-free bialgebra spanned by its group-like elements. A
-`K`-comodule whose coefficient matrix is upper triangular with `1` on the diagonal has the
+Over a domain, let $`K` be a torsion-free bialgebra spanned by its group-like elements. A
+$`K`-comodule whose coefficient matrix is upper triangular with $`1` on the diagonal has the
 identity coefficient matrix
-(`Module.Basis.coefficientMatrix_eq_one_of_isUpperTriangular_of_groupLikeSetSpan_eq_top`): the
-comultiplication `Δ cᵢⱼ = ∑ₗ cᵢₗ ⊗ cₗⱼ` and an induction on the column `j` exhibit each
-off-diagonal coefficient as a primitive element, and such a bialgebra has none but `0`
-(`TauCeti.Subcoalgebra.eq_zero_of_groupLikeSetSpan_eq_top_of_comul_eq_tmul_add_tmul`).
+({forward}`Module.Basis.coefficientMatrix_eq_one_of_isUpperTriangular_of_groupLikeSetSpan_eq_top`):
+the comultiplication $`\Delta c_{ij} = \sum_l c_{il} \otimes c_{lj}` and an induction on the column
+$`j` exhibit each off-diagonal coefficient as a primitive element, and such a bialgebra has none but
+$`0` ({name}`TauCeti.Subcoalgebra.eq_zero_of_groupLikeSetSpan_eq_top_of_comul_eq_tmul_add_tmul`).
 Corestriction gives the same conclusion for the image of a coefficient matrix under a coalgebra
-morphism into `K`
-(`Module.Basis.map_coefficientMatrix_eq_one_of_isUpperTriangular_of_groupLikeSetSpan_eq_top`).
+morphism into $`K`
+({forward}`Module.Basis.map_coefficientMatrix_eq_one_of_isUpperTriangular_of_groupLikeSetSpan_eq_top`).
 -/
 
 public section
@@ -55,8 +58,8 @@ variable {R : Type u} {C : Type v} {M : Type w} {ι : Type x}
   [AddCommMonoid M] [Module R M] [Comodule R C M]
   [LinearOrder ι]
 
-/-- If a vector has no coordinates above `i`, its `i`th matrix coefficient is its
-`i`th coordinate times the corresponding diagonal entry. -/
+/-- If a vector has no coordinates above {lean}`i`, its {lean}`i`th matrix coefficient is its
+{lean}`i`th coordinate times the corresponding diagonal entry. -/
 theorem matrixCoefficient_coord_eq_smul_diagonal_of_isUpperTriangular
     (b : Module.Basis ι R M) (hb : (coefficientMatrix (C := C) b).IsUpperTriangular)
     (m : M) (i : ι) (hi : ∀ j, i < j → b.repr m j = 0) :
@@ -75,9 +78,9 @@ theorem matrixCoefficient_coord_eq_smul_diagonal_of_isUpperTriangular
   · intro hi
     rw [Finsupp.notMem_support_iff.mp hi, zero_smul]
 
-/-- **The diagonal entries of an upper-triangular coefficient matrix are group-like.** In
-`Δ cᵢᵢ = ∑ₗ cᵢₗ ⊗ cₗᵢ` the terms with `l < i` vanish in the first factor and those with `i < l`
-in the second, which leaves `cᵢᵢ ⊗ cᵢᵢ`. -/
+/-- *The diagonal entries of an upper-triangular coefficient matrix are group-like.* In
+$`\Delta c_{ii} = \sum_l c_{il} \otimes c_{li}` the terms with $`l < i` vanish in the first factor
+and those with $`i < l` in the second, which leaves $`c_{ii} \otimes c_{ii}`. -/
 theorem isGroupLikeElem_coefficientMatrix_diag_of_isUpperTriangular [Finite ι]
     (b : Module.Basis ι R M) (hb : (coefficientMatrix (C := C) b).IsUpperTriangular) (i : ι) :
     IsGroupLikeElem R (coefficientMatrix (C := C) b i i) := by
@@ -132,10 +135,10 @@ variable {R : Type u} {H : Type v} {K : Type w} {M : Type x} {ι : Type*}
   [AddCommMonoid M] [Module R M]
   [Finite ι] [LinearOrder ι]
 
-/-- **A comodule over a group-like-spanned bialgebra with an upper-triangular basis and diagonal
-coefficients `1` is trivial.** Over a domain, let `K` be a torsion-free bialgebra spanned by its
-group-like elements. If the coefficient matrix of a `K`-comodule is upper triangular with `1` on
-the diagonal, then it is the identity matrix. -/
+/-- *A comodule over a group-like-spanned bialgebra with an upper-triangular basis and diagonal
+coefficients $`1` is trivial.* Over a domain, let {lean}`K` be a torsion-free bialgebra spanned by
+its group-like elements. If the coefficient matrix of a {lean}`K`-comodule is upper triangular with
+$`1` on the diagonal, then it is the identity matrix. -/
 theorem coefficientMatrix_eq_one_of_isUpperTriangular_of_groupLikeSetSpan_eq_top
     [Comodule R K M] (b : Module.Basis ι R M)
     (hb : (coefficientMatrix (C := K) b).IsUpperTriangular)
@@ -170,9 +173,9 @@ theorem coefficientMatrix_eq_one_of_isUpperTriangular_of_groupLikeSetSpan_eq_top
   · rw [Matrix.one_apply_eq, hdiag]
   · rw [Matrix.one_apply_ne hij.ne', hb hij]
 
-/-- **A coalgebra morphism to a group-like-spanned bialgebra trivializes an upper-triangular
-representation.** Over a domain, let `K` be a torsion-free bialgebra spanned by its group-like
-elements. If the image under `f` of a coefficient matrix is upper triangular with `1` on the
+/-- *A coalgebra morphism to a group-like-spanned bialgebra trivializes an upper-triangular
+representation.* Over a domain, let {lean}`K` be a torsion-free bialgebra spanned by its group-like
+elements. If the image under {lean}`f` of a coefficient matrix is upper triangular with $`1` on the
 diagonal, then it is the identity matrix. -/
 theorem map_coefficientMatrix_eq_one_of_isUpperTriangular_of_groupLikeSetSpan_eq_top
     [Comodule R H M] (b : Module.Basis ι R M) (f : H →ₗc[R] K)

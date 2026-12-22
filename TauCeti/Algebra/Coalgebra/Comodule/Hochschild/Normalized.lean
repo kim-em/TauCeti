@@ -7,52 +7,55 @@ module
 
 public import TauCeti.Algebra.Coalgebra.Comodule.Hochschild.Complex
 public import TauCeti.AlgebraicTopology.DoldKan.Cosimplicial.Normalized
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized Hochschild cochains of a comodule
 
-Let `H` be a bialgebra over a commutative ring `R` and `M` a right `H`-comodule. A Hochschild
-cochain in `M ⊗ H ⊗ ⋯ ⊗ H` is *normalized* when applying the counit to any one of the factors `H`
-gives zero. For the coordinate ring of an affine group scheme `G`, where the cochains are the
-functions on `Gⁿ` with values in `M` and the counit evaluates at the identity, these are the
-functions that vanish as soon as one argument is the identity.
+Let $`H` be a bialgebra over a commutative ring $`R` and $`M` a right $`H`-comodule. A Hochschild
+cochain in $`M \otimes H \otimes \cdots \otimes H` is _normalized_ when applying the counit to any
+one of the factors $`H` gives zero. For the coordinate ring of an affine group scheme $`G`, where
+the cochains are the functions on $`G^n` with values in $`M` and the counit evaluates at the
+identity, these are the functions that vanish as soon as one argument is the identity.
 
 The Hochschild differential preserves the normalized cochains, so they form a subcomplex of the
 Hochschild complex. This file proves the normalization theorem: the inclusion of that subcomplex
 is a homotopy equivalence, hence a quasi-isomorphism. Elementwise, every Hochschild cocycle of
 positive degree differs from a normalized cocycle by a coboundary, and a normalized cochain that
-is a coboundary is the coboundary of a normalized cochain. Neither `M` nor `H` is assumed flat or
+is a coboundary is the coboundary of a normalized cochain. Neither $`M` nor $`H` is assumed flat or
 finite.
 
 Normalized cocycles are the ones that occur in practice: a section of an extension of a group
 scheme by a vector group is usually chosen to preserve the identity, and the factor set of such a
-section is a normalized `2`-cocycle. The theorem says that restricting to them does not change
+section is a normalized $`2`-cocycle. The theorem says that restricting to them does not change
 the cohomology.
 
 The results are those of the normalized cochain complex of a cosimplicial module
-(`TauCeti.AlgebraicTopology.DoldKan.Cosimplicial.Normalized`), applied to the cosimplicial module
-`TauCeti.Comodule.hochschildCosimplicial` of Hochschild cochains, whose codegeneracies are the
-maps `TauCeti.Comodule.hochschildCodegeneracy` applying the counit.
+({module}`TauCeti.AlgebraicTopology.DoldKan.Cosimplicial.Normalized`), applied to the cosimplicial
+module {name}`TauCeti.Comodule.hochschildCosimplicial` of Hochschild cochains, whose codegeneracies
+are the maps {name}`TauCeti.Comodule.hochschildCodegeneracy` applying the counit.
 
 ## Main declarations
 
-* `TauCeti.Comodule.hochschildNormalizedCochains`: the submodule of normalized cochains.
-* `TauCeti.Comodule.mem_hochschildNormalizedCochains_succ`: a cochain of positive degree is
+* {forward}`TauCeti.Comodule.hochschildNormalizedCochains`: the submodule of normalized cochains.
+* {forward}`TauCeti.Comodule.mem_hochschildNormalizedCochains_succ`: a cochain of positive degree is
   normalized exactly when every codegeneracy kills it.
-* `TauCeti.Comodule.hochschildDifferential_mem_hochschildNormalizedCochains`: the differential
-  preserves the normalized cochains.
-* `TauCeti.Comodule.hochschildNormalizedComplex`: the normalized Hochschild complex.
-* `TauCeti.Comodule.homotopyEquivHochschildNormalizedComplex`: its inclusion in the Hochschild
-  complex is a homotopy equivalence.
-* `TauCeti.Comodule.exists_hochschildDifferential_add_mem_hochschildNormalizedCochains`,
-  `TauCeti.Comodule.exists_mem_hochschildNormalizedCochains_hochschildDifferential_eq`: the
+* {forward}`TauCeti.Comodule.hochschildDifferential_mem_hochschildNormalizedCochains`: the
+  differential preserves the normalized cochains.
+* {forward}`TauCeti.Comodule.hochschildNormalizedComplex`: the normalized Hochschild complex.
+* {forward}`TauCeti.Comodule.homotopyEquivHochschildNormalizedComplex`: its inclusion in the
+  Hochschild complex is a homotopy equivalence.
+* {forward}`TauCeti.Comodule.exists_hochschildDifferential_add_mem_hochschildNormalizedCochains`,
+  {forward}`TauCeti.Comodule.exists_mem_hochschildNormalizedCochains_hochschildDifferential_eq`: the
   comparison on cocycles and coboundaries.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, Part I, §§4.14–4.16, for the Hochschild
+* J. C. Jantzen, _Representations of Algebraic Groups_, Part I, §§4.14–4.16, for the Hochschild
   complex.
-* S. Mac Lane, *Homology*, Chapter VIII, Section 6, for the normalization theorem.
+* S. Mac Lane, _Homology_, Chapter VIII, Section 6, for the normalization theorem.
 -/
 
 public section
@@ -69,9 +72,10 @@ variable (R : Type u) (H : Type v) (M : Type (max v w))
 variable [CommRing R] [Semiring H] [Bialgebra R H]
 variable [AddCommGroup M] [Module R M] [Comodule R H M]
 
-/-- The normalized Hochschild `n`-cochains of a comodule `M`: the cochains in
-`M ⊗ H ⊗ ⋯ ⊗ H` that vanish when the counit is applied to any one of the `n` factors `H`. They
-are the normalized cochains of the cosimplicial module of Hochschild cochains. -/
+/-- The normalized Hochschild {lean}`n`-cochains of a comodule {lean}`M`: the cochains in
+$`M \otimes H \otimes \cdots \otimes H` that vanish when the counit is applied to any one of the
+{lean}`n` factors {lean}`H`. They are the normalized cochains of the cosimplicial module of
+Hochschild cochains. -/
 -- Exposed so that the terms of the normalized Hochschild complex unfold to these submodules.
 @[expose] noncomputable def hochschildNormalizedCochains (n : ℕ) :
     Submodule R (hochschildCochains R H M n) :=
@@ -93,8 +97,8 @@ theorem mem_hochschildNormalizedCochains_succ {n : ℕ} {x : hochschildCochains 
     exact Eq.congr_left (ConcreteCategory.congr_hom h x)
 
 variable {R H M} in
-/-- A Hochschild `1`-cochain `x : M ⊗ H` is normalized exactly when applying the counit to its
-factor `H` gives zero. -/
+/-- A Hochschild $`1`-cochain $`x : M \otimes H` is normalized exactly when applying the counit to
+its factor {lean}`H` gives zero. -/
 theorem mem_hochschildNormalizedCochains_one {x : hochschildCochains R H M 1} :
     x ∈ hochschildNormalizedCochains R H M 1 ↔ cofreeCounit R H M x = 0 :=
   mem_hochschildNormalizedCochains_succ.trans
@@ -113,15 +117,15 @@ theorem hochschildDifferential_mem_hochschildNormalizedCochains {n : ℕ}
 
 /-! ### The normalized Hochschild complex -/
 
-/-- The normalized Hochschild complex of a comodule `M` over a bialgebra `H`: the subcomplex of
-the Hochschild complex formed by the normalized cochains. -/
+/-- The normalized Hochschild complex of a comodule {lean}`M` over a bialgebra {lean}`H`: the
+subcomplex of the Hochschild complex formed by the normalized cochains. -/
 -- Exposed so that its terms unfold to modules of cochains in the statements below.
 @[expose] noncomputable def hochschildNormalizedComplex :
     CochainComplex (ModuleCat.{max v w} R) ℕ :=
   (hochschildCosimplicial R H M).normalizedCochainComplex
 
-/-- The term of degree `n` of the normalized Hochschild complex is the module of normalized
-`n`-cochains. -/
+/-- The term of degree {lean}`n` of the normalized Hochschild complex is the module of normalized
+{lean}`n`-cochains. -/
 @[simp]
 theorem hochschildNormalizedComplex_X (n : ℕ) :
     (hochschildNormalizedComplex R H M).X n =
@@ -152,7 +156,7 @@ theorem inclusionOfHochschildNormalizedComplex_f (n : ℕ) :
       ModuleCat.ofHom (hochschildNormalizedCochains R H M n).subtype :=
   (hochschildCosimplicial R H M).inclusionOfNormalizedCochainComplex_f n
 
-/-- **The normalization theorem for the Hochschild complex of a comodule.** The inclusion of the
+/-- *The normalization theorem for the Hochschild complex of a comodule.* The inclusion of the
 normalized Hochschild complex in the Hochschild complex is a homotopy equivalence. -/
 noncomputable def homotopyEquivHochschildNormalizedComplex :
     HomotopyEquiv (hochschildNormalizedComplex R H M) (hochschildComplex R H M) :=

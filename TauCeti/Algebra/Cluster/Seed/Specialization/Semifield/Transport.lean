@@ -8,22 +8,30 @@ module
 public import TauCeti.Algebra.Cluster.Seed.Laurent.Classical
 public import TauCeti.Algebra.Cluster.Seed.Normalized
 public import TauCeti.Algebra.Cluster.Seed.Specialization.Classical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient transport of coordinates of normalized binomial seeds
 
-Let `P` be a coefficient semifield and `sP` a normalized binomial seed over the group ring `ℤ[P]`
-with initial data `(B, y)`; by `Seed.clusterAlgebra_le_chartAlgebra_of_commRing`,
-`sP.clusterAlgebra S` lies in `sP.chartAlgebra S`. For a ring homomorphism `ψ : ℤ[P] →+* C'`
-realizing a coefficient-semifield homomorphism `σ` through `φ' : Q' →* C'ˣ`, and a seed `sG` with
-normalized binomial state `(B, σ ∘ y)`, whenever a mutation word `w` exists from both `sP` and
-`sG`, `Seed.specializeClusterAlgebraAmbient` sends each coordinate of `sP` reached along `w` to
-the corresponding coordinate of `sG` reached along `w`
-(`Seed.IsMutationWord.specializeClusterAlgebraAmbient_coordinate_ofNormalizedBinomials`).
+Let $`P` be a coefficient semifield and $`sP` a normalized binomial seed over the group ring
+$`\mathbb{Z}[P]` with initial data $`(B, y)`; by
+{name (full := TauCeti.Seed.clusterAlgebra_le_chartAlgebra_of_commRing)}`Seed.clusterAlgebra_le_chartAlgebra_of_commRing`,
+{name (full := TauCeti.Seed.clusterAlgebra)}`Seed.clusterAlgebra` of $`sP` over $`S` lies in
+{name (full := TauCeti.Seed.chartAlgebra)}`Seed.chartAlgebra` of $`sP` over $`S`. For a ring
+homomorphism $`\psi` from $`\mathbb{Z}[P]` to $`C'` realizing a coefficient-semifield homomorphism
+$`\sigma` through a monoid homomorphism $`\varphi'` from $`Q'` to the units $`C'^{\times}`, and a
+seed $`sG` with normalized binomial state $`(B, \sigma \circ y)`, whenever a mutation word $`w`
+exists from both $`sP` and $`sG`,
+{name (full := TauCeti.Seed.specializeClusterAlgebraAmbient)}`Seed.specializeClusterAlgebraAmbient`
+sends each coordinate of $`sP` reached along $`w` to the corresponding coordinate of $`sG` reached
+along $`w`
+({forward (full := TauCeti.Seed.IsMutationWord.specializeClusterAlgebraAmbient_coordinate_ofNormalizedBinomials)}`Seed.IsMutationWord.specializeClusterAlgebraAmbient_coordinate_ofNormalizedBinomials`).
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, Compos. Math. 143 (2007),
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, Compos. Math. 143 (2007),
   Definition 12.1 and Proposition 12.2.
 -/
 
@@ -43,11 +51,12 @@ variable {P Q' I K F C' G : Type*} [CoefficientSemifield P] [CoefficientSemifiel
   (hψ : ∀ p : P, ψ (MonoidAlgebra.of ℤ P p) = (φ' (σ p) : C'))
 
 include hψ in
-/-- **Coefficient transport of coordinates.** Let `sP` over `ℤ[P]` have normalized binomial state
-`(B, y)`, let `ψ : ℤ[P] →+* C'` send each `p : P` to `φ' (σ p)`, and let `sG` be a seed for the
-realization `φ'` with normalized binomial state `(B, σ ∘ y)`. Along matching mutation words,
-`specializeClusterAlgebraAmbient` sends each coordinate of `sP` to the corresponding coordinate
-of `sG`. -/
+/-- *Coefficient transport of coordinates.* Let {lean}`sP` over $`\mathbb{Z}[P]` have normalized
+binomial state $`(B, y)`, let $`\psi` from $`\mathbb{Z}[P]` to $`C'` send each $`p : P` to
+$`\varphi'(\sigma(p))`, and let {lean}`sG` be a seed for the realization {lean}`φ'` with normalized
+binomial state $`(B, \sigma \circ y)`. Along matching mutation words,
+{name}`specializeClusterAlgebraAmbient` sends each coordinate of {lean}`sP` to the corresponding
+coordinate of {lean}`sG`. -/
 theorem IsMutationWord.specializeClusterAlgebraAmbient_coordinate_ofNormalizedBinomials
     {B : ExchangeMatrix row} {y : K → P}
     {sP : Seed (CoefficientSystem.ofCoefficientSemifield (MonoidAlgebra.of ℤ P).toHomUnits)

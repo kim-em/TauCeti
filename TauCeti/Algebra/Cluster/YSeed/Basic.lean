@@ -11,6 +11,8 @@ public import TauCeti.Algebra.Cluster.ExchangeMatrix.Mutation.Basic
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+
 /-!
 # Y-seeds and coefficient mutation
 
@@ -24,7 +26,7 @@ specialization can be performed before or after a mutation.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, Compos. Math. 143 (2007),
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, Compos. Math. 143 (2007),
   Definition 2.3 and equation (2.3).
 -/
 
@@ -50,8 +52,8 @@ section Mutation
 
 variable [DecidableEq K]
 
-/-- Normalized coefficient mutation, together with matrix mutation, in direction `k`.
-The addition in the normalizer `s.coefficient k + 1` is the auxiliary semifield addition. -/
+/-- Normalized coefficient mutation, together with matrix mutation, in direction {lean}`k`.
+The addition in the normalizer {lean}`s.coefficient k + 1` is the auxiliary semifield addition. -/
 def mutation (s : YSeed K P) (k : K) : YSeed K P where
   coefficient j := if j = k then (s.coefficient k)⁻¹ else
     s.coefficient j * s.coefficient k ^ (s.exchangeMatrix.matrix k j)⁺ *
@@ -235,7 +237,7 @@ theorem reindex_symm (e : K ≃ K') :
     (reindex (P := P) e).symm = reindex e.symm :=
   (rfl)
 
-/-- Relabelling carries mutation in direction `k` to mutation in direction `e k`. -/
+/-- Relabelling carries mutation in direction {lean}`k` to mutation in direction {lean}`e k`. -/
 theorem mutation_reindex [DecidableEq K] [DecidableEq K'] (e : K ≃ K')
     (s : YSeed K P) (k : K) : (reindex e s).mutation (e k) = reindex e (s.mutation k) := by
   ext : 1

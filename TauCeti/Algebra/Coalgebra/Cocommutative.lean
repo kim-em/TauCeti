@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Coalgebra.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cocommutative coalgebras
@@ -15,8 +18,8 @@ transfers across coalgebra equivalences without requiring compatible algebra str
 
 ## Main declarations
 
-* `TauCeti.Coalgebra.IsCocomm.of_surjective`: a surjective image of a cocommutative coalgebra is
-  cocommutative.
+* {forward}`TauCeti.Coalgebra.IsCocomm.of_surjective`: a surjective image of a cocommutative
+  coalgebra is cocommutative.
 -/
 
 public section

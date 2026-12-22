@@ -8,28 +8,32 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.PointConjugation
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.Translation
 public import TauCeti.Algebra.Coalgebra.Comodule.Induced.LeftRegular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Induction from a conjugate subgroup
 
-Let `q : H →ₐc[R] K` be a morphism of Hopf algebras over a commutative ring `R`, with `H`
-commutative and flat, so that `B = Spec K` acts on `G = Spec H` by translations through `q`, and
-let `g` be a point of `G` with values in `R`. Composing `q` with the coordinate automorphism of
-the inner automorphism `x ↦ g x g⁻¹` gives the morphism `b ↦ g b g⁻¹` from `B` to `G`, whose image
-is the conjugate subgroup `g B g⁻¹`, parametrized by `B`.
+Let $`q` from $`H` to $`K` be a morphism of Hopf algebras over a commutative ring $`R`, with $`H`
+commutative and flat, so that $`B = \operatorname{Spec} K` acts on $`G = \operatorname{Spec} H` by
+translations through $`q`, and let $`g` be a point of $`G` with values in $`R`. Composing $`q` with
+the coordinate automorphism of the inner automorphism $`x \mapsto g x g^{-1}` gives the morphism
+$`b \mapsto g b g^{-1}` from $`B` to $`G`, whose image is the conjugate subgroup $`g B g^{-1}`,
+parametrized by $`B`.
 
-For a character `χ` of `B`, right translation by `g`, `(ρ_g f)(x) = f(x g)`, carries the functions
-`f` on `G` with
+For a character $`\chi` of $`B`, right translation by $`g`, $`(\rho_g f)(x) = f(x g)`, carries the
+functions $`f` on $`G` with
 
-```text
+```
 f(x b) = χ(b) f(x)
 ```
 
-onto the functions `F` with `F(x (g b g⁻¹)) = χ(b) F(x)`: indeed
-`(ρ_g f)(x g b g⁻¹) = f(x g b) = χ(b) (ρ_g f)(x)`. Right translations commute with left
+onto the functions $`F` with $`F(x (g b g^{-1})) = \chi(b) F(x)`: indeed
+$`(\rho_g f)(x g b g^{-1}) = f(x g b) = \chi(b) (\rho_g f)(x)`. Right translations commute with left
 translations, so this is an isomorphism of comodules for the left regular coaction
-`(a • f)(x) = f(a⁻¹ x)`. In the language of induced comodules, the comodule induced from a
-character of `B` along `q` is isomorphic to the one induced from the same character along the
+$`(a \cdot f)(x) = f(a^{-1} x)`. In the language of induced comodules, the comodule induced from a
+character of $`B` along $`q` is isomorphic to the one induced from the same character along the
 conjugate morphism: the module induced from a subgroup depends only on the conjugacy class of the
 subgroup, the character being transported along the conjugation.
 
@@ -38,22 +42,24 @@ subgroup, which is its conjugate by a representative of the longest element of t
 
 ## Main declarations
 
-* `GroupLike.rightTranslationAlgHom_mem_rightWeightSubcomodule_iff`: `ρ_g f` has right weight `χ`
-  for the conjugate morphism exactly when `f` has right weight `χ` for `q`; the inverse direction
-  is `GroupLike.rightTranslationAlgHom_inv_mem_rightWeightSubcomodule_iff`.
-* `TauCeti.Comodule.rightWeightPointConjugationHom`, with
-  `TauCeti.Comodule.rightWeightPointConjugationHom_bijective`: right translation by `g`, as an
-  isomorphism of comodules between the functions of right weight `χ` for `q` and for its conjugate.
-* `TauCeti.Comodule.inducedPointConjugationHom`, with
-  `TauCeti.Comodule.inducedPointConjugationHom_bijective`: the resulting isomorphism between the
-  comodules induced from `χ` along `q` and along its conjugate.
-* `TauCeti.Comodule.inducedEval_inducedPointConjugationHom`: it turns evaluation at the identity
-  into evaluation at `g`.
+* {forward}`GroupLike.rightTranslationAlgHom_mem_rightWeightSubcomodule_iff`: $`\rho_g f` has right
+  weight $`\chi` for the conjugate morphism exactly when $`f` has right weight $`\chi` for $`q`; the
+  inverse direction is
+  {forward}`GroupLike.rightTranslationAlgHom_inv_mem_rightWeightSubcomodule_iff`.
+* {forward}`TauCeti.Comodule.rightWeightPointConjugationHom`, with
+  {forward}`TauCeti.Comodule.rightWeightPointConjugationHom_bijective`: right translation by $`g`,
+  as an isomorphism of comodules between the functions of right weight $`\chi` for $`q` and for its
+  conjugate.
+* {forward}`TauCeti.Comodule.inducedPointConjugationHom`, with
+  {forward}`TauCeti.Comodule.inducedPointConjugationHom_bijective`: the resulting isomorphism
+  between the comodules induced from $`\chi` along $`q` and along its conjugate.
+* {forward}`TauCeti.Comodule.inducedEval_inducedPointConjugationHom`: it turns evaluation at the
+  identity into evaluation at $`g`.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., I.3.5 and II.2.1.
-* J. S. Milne, *Algebraic Groups* (2017), Definition 22.21 and Proposition 22.27.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., I.3.5 and II.2.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Definition 22.21 and Proposition 22.27.
 -/
 
 public section
@@ -72,10 +78,10 @@ namespace GroupLike
 
 open TauCeti TauCeti.Comodule TauCeti.HopfAlgebra
 
-/-- **Weight functions for a conjugate subgroup.** The right translate `ρ_g f` satisfies
-`(ρ_g f)(x (g b g⁻¹)) = χ(b) (ρ_g f)(x)` exactly when `f(x b) = χ(b) f(x)`: right translation by
-`g` exchanges the functions of right weight `χ` for `q` and for the composite of `q` with
-conjugation by `g`. -/
+/-- *Weight functions for a conjugate subgroup.* The right translate $`\rho_g f` satisfies
+$`(\rho_g f)(x (g b g^{-1})) = \chi(b) (\rho_g f)(x)` exactly when $`f(x b) = \chi(b) f(x)`: right
+translation by {lean}`g` exchanges the functions of right weight {lean}`χ` for {lean}`q` and for the
+composite of {lean}`q` with conjugation by {lean}`g`. -/
 theorem rightTranslationAlgHom_mem_rightWeightSubcomodule_iff {χ : GroupLike R K}
     {q : H →ₐc[R] K} {g : WithConv (H →ₐ[R] R)} {f : H} :
     rightTranslationAlgHom g f ∈
@@ -97,8 +103,8 @@ theorem rightTranslationAlgHom_mem_rightWeightSubcomodule_iff {χ : GroupLike R 
   rw [mem_rightWeightSubcomodule, mem_rightWeightSubcomodule, key, ← AlgHom.toLinearMap_apply,
     ← LinearMap.rTensor_tmul, (rTensor_rightTranslationAlgHom_injective K g).eq_iff]
 
-/-- A function `F` satisfies `F(x (g b g⁻¹)) = χ(b) F(x)` exactly when its right translate by
-`g⁻¹` satisfies `f(x b) = χ(b) f(x)`. -/
+/-- A function {lean}`F` satisfies $`F(x (g b g^{-1})) = \chi(b) F(x)` exactly when its right
+translate by $`g^{-1}` satisfies $`f(x b) = \chi(b) f(x)`. -/
 theorem rightTranslationAlgHom_inv_mem_rightWeightSubcomodule_iff {χ : GroupLike R K}
     {q : H →ₐc[R] K} {g : WithConv (H →ₐ[R] R)} {F : H} :
     rightTranslationAlgHom g⁻¹ F ∈ χ.rightWeightSubcomodule q ↔
@@ -114,10 +120,10 @@ open TauCeti.HopfAlgebra
 
 variable (χ : GroupLike R K) (q : H →ₐc[R] K) (g : WithConv (H →ₐ[R] R))
 
-/-- **Right translation between weight functions of conjugate subgroups.** Right translation by
-`g`, as a morphism of comodules from the functions with `f(x b) = χ(b) f(x)` to the functions with
-`F(x (g b g⁻¹)) = χ(b) F(x)`, both under left translation. It is bijective
-(`rightWeightPointConjugationHom_bijective`). -/
+/-- *Right translation between weight functions of conjugate subgroups.* Right translation by
+{lean}`g`, as a morphism of comodules from the functions with $`f(x b) = \chi(b) f(x)` to the
+functions with $`F(x (g b g^{-1})) = \chi(b) F(x)`, both under left translation. It is bijective
+({forward}`rightWeightPointConjugationHom_bijective`). -/
 noncomputable def rightWeightPointConjugationHom :
     Hom R H (χ.rightWeightSubcomodule q)
       (χ.rightWeightSubcomodule (q.comp (pointConjugationBialgEquiv g).toBialgHom)) :=
@@ -128,7 +134,7 @@ noncomputable def rightWeightPointConjugationHom :
         GroupLike.rightTranslationAlgHom_mem_rightWeightSubcomodule_iff]
       exact f.property
 
-/-- The comparison `rightWeightPointConjugationHom` is right translation by `g`. -/
+/-- The comparison {name}`rightWeightPointConjugationHom` is right translation by {lean}`g`. -/
 @[simp]
 theorem coe_rightWeightPointConjugationHom_apply (f : χ.rightWeightSubcomodule q) :
     (rightWeightPointConjugationHom χ q g f : H) = rightTranslationAlgHom g (f : H) := by
@@ -136,9 +142,9 @@ theorem coe_rightWeightPointConjugationHom_apply (f : χ.rightWeightSubcomodule 
   rw [rightWeightPointConjugationHom, Hom.codRestrict_apply, Hom.comp_apply,
     Subcomodule.subtype_apply, rightTranslationHom_apply]
 
-/-- **Conjugate subgroups have isomorphic weight functions.** Right translation by `g` is a
-bijection from the functions of right weight `χ` for `q` onto those for the composite of `q` with
-conjugation by `g`. -/
+/-- *Conjugate subgroups have isomorphic weight functions.* Right translation by {lean}`g` is a
+bijection from the functions of right weight {lean}`χ` for {lean}`q` onto those for the composite of
+{lean}`q` with conjugation by {lean}`g`. -/
 theorem rightWeightPointConjugationHom_bijective :
     Function.Bijective (rightWeightPointConjugationHom χ q g) := by
   refine ⟨fun f f' h ↦ Subtype.ext (rightTranslationAlgHom_injective g ?_), fun F ↦ ?_⟩
@@ -150,10 +156,11 @@ theorem rightWeightPointConjugationHom_bijective :
       Subtype.ext (by rw [coe_rightWeightPointConjugationHom_apply,
         rightTranslationAlgHom_rightTranslationAlgHom_inv])⟩
 
-/-- **Induction from a conjugate subgroup.** The morphism of comodules from the comodule induced
-from the character `χ` along `q` to the one induced from `χ` along the composite of `q` with
-conjugation by `g`: on the attached functions with `f(x b) = χ(b)⁻¹ f(x)` it is right translation
-by `g`. It is bijective (`inducedPointConjugationHom_bijective`). -/
+/-- *Induction from a conjugate subgroup.* The morphism of comodules from the comodule induced from
+the character {lean}`χ` along {lean}`q` to the one induced from {lean}`χ` along the composite of
+{lean}`q` with conjugation by {lean}`g`: on the attached functions with
+$`f(x b) = \chi(b)^{-1} f(x)` it is right translation by {lean}`g`. It is bijective
+({forward}`inducedPointConjugationHom_bijective`). -/
 noncomputable def inducedPointConjugationHom :
     letI := groupLike (R := R) (C := K) (M := R) χ
     Hom R H (induced q.toCoalgHom R)
@@ -161,8 +168,9 @@ noncomputable def inducedPointConjugationHom :
   (inducedGroupLikeLeftRegularInv χ (q.comp (pointConjugationBialgEquiv g).toBialgHom)).comp
     ((rightWeightPointConjugationHom χ⁻¹ q g).comp (inducedGroupLikeLeftRegularHom χ q))
 
-/-- The comparison `inducedPointConjugationHom` sends `r ⊗ h` to `1 ⊗ S (ρ_g (r • S h))`, where
-`S` is the antipode and `ρ_g` right translation by `g`. -/
+/-- The comparison {name}`inducedPointConjugationHom` sends $`r \otimes h` to
+$`1 \otimes S(\rho_g(r \cdot S(h)))`, where $`S` is the antipode and $`\rho_g` right translation by
+{lean}`g`. -/
 theorem coe_inducedPointConjugationHom_apply
     (t : letI := groupLike (R := R) (C := K) (M := R) χ; induced q.toCoalgHom R) :
     letI := groupLike (R := R) (C := K) (M := R) χ
@@ -173,8 +181,8 @@ theorem coe_inducedPointConjugationHom_apply
     Hom.comp_apply, coe_rightWeightPointConjugationHom_apply,
     coe_inducedGroupLikeLeftRegularHom_apply]
 
-/-- The function attached to the image of `t` under `inducedPointConjugationHom` is the right
-translate by `g` of the function attached to `t`. -/
+/-- The function attached to the image of {lean}`t` under {name}`inducedPointConjugationHom` is the
+right translate by {lean}`g` of the function attached to {lean}`t`. -/
 theorem coe_inducedGroupLikeLeftRegularHom_inducedPointConjugationHom
     (t : letI := groupLike (R := R) (C := K) (M := R) χ; induced q.toCoalgHom R) :
     letI := groupLike (R := R) (C := K) (M := R) χ
@@ -185,8 +193,8 @@ theorem coe_inducedGroupLikeLeftRegularHom_inducedPointConjugationHom
     inducedGroupLikeLeftRegularHom_inducedGroupLikeLeftRegularInv, Hom.comp_apply,
     coe_rightWeightPointConjugationHom_apply]
 
-/-- **Conjugate subgroups induce isomorphic comodules.** The comparison
-`inducedPointConjugationHom` is bijective. -/
+/-- *Conjugate subgroups induce isomorphic comodules.* The comparison
+{name}`inducedPointConjugationHom` is bijective. -/
 theorem inducedPointConjugationHom_bijective :
     letI := groupLike (R := R) (C := K) (M := R) χ
     Function.Bijective (inducedPointConjugationHom χ q g) :=
@@ -194,10 +202,10 @@ theorem inducedPointConjugationHom_bijective :
     ((rightWeightPointConjugationHom_bijective χ⁻¹ q g).comp
       (inducedGroupLikeLeftRegularHom_bijective χ q))
 
-/-- **Evaluation at the identity becomes evaluation at `g`.** Under
-`inducedPointConjugationHom`, the counit of Frobenius reciprocity `inducedEval` for the conjugate
-subgroup is the value at `g` of the function attached to an element of the comodule induced along
-`q`. -/
+/-- *Evaluation at the identity becomes evaluation at {lean}`g`.* Under
+{name}`inducedPointConjugationHom`, the counit of Frobenius reciprocity {name}`inducedEval` for the
+conjugate subgroup is the value at {lean}`g` of the function attached to an element of the comodule
+induced along {lean}`q`. -/
 theorem inducedEval_inducedPointConjugationHom
     (t : letI := groupLike (R := R) (C := K) (M := R) χ; induced q.toCoalgHom R) :
     letI := groupLike (R := R) (C := K) (M := R) χ

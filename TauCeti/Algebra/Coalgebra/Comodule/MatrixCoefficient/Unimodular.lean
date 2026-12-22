@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Unimodular
 public import TauCeti.Algebra.Coalgebra.Comodule.Evaluation
 
+set_option doc.verso true
+
 /-!
 # Matrix coefficients of a unimodular vector
 
@@ -17,11 +19,11 @@ homogeneous coordinates of a morphism to projective space: they have no common z
 including over nonreduced value algebras.
 
 The result uses the invariant pairing of a comodule with its dual, formalized by
-`Comodule.baseChangeEvaluation_dual_endOfPoint_invariant`.
+{name (full := TauCeti.Comodule.baseChangeEvaluation_dual_endOfPoint_invariant)}`Comodule.baseChangeEvaluation_dual_endOfPoint_invariant`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.d–7.f, projective orbits.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.d–7.f, projective orbits.
 -/
 
 public section

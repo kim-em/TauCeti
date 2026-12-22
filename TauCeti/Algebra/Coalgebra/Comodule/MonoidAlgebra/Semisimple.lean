@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
 public import TauCeti.Algebra.Coalgebra.Comodule.MonoidAlgebra.Basic
 public import TauCeti.LinearAlgebra.Eigenspace.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semisimple point actions on monoid-algebra comodules
@@ -19,22 +22,22 @@ induced endomorphism.
 
 ## Main declarations
 
-* `TauCeti.Comodule.baseChange_weightSpace_le_eigenspace`: the base-changed `x`-weight space is
-  contained in the corresponding eigenspace of the point-action endomorphism.
-* `TauCeti.Comodule.iSup_baseChange_weightSpace_eq_top`: the base-changed weight submodules span the
-  scalar extension.
-* `TauCeti.Comodule.iSup_eigenspace_endOfPoint_eq_top`: the eigenspaces of the point action span the
-  scalar extension.
-* `TauCeti.Comodule.isSemisimple_endOfPoint_monoidAlgebra`: the point-action endomorphism on any
-  comodule over a monoid algebra is semisimple.
+* {forward}`TauCeti.Comodule.baseChange_weightSpace_le_eigenspace`: the base-changed $`x`-weight
+  space is contained in the corresponding eigenspace of the point-action endomorphism.
+* {forward}`TauCeti.Comodule.iSup_baseChange_weightSpace_eq_top`: the base-changed weight submodules
+  span the scalar extension.
+* {forward}`TauCeti.Comodule.iSup_eigenspace_endOfPoint_eq_top`: the eigenspaces of the point action
+  span the scalar extension.
+* {forward}`TauCeti.Comodule.isSemisimple_endOfPoint_monoidAlgebra`: the point-action endomorphism
+  on any comodule over a monoid algebra is semisimple.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §3.2.
-* J. S. Milne, *Algebraic Groups* (2017), §12.c.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §3.2.
+* J. S. Milne, _Algebraic Groups_ (2017), §12.c.
 
-`TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Semisimple` uses these results to show that
-every point of a diagonalizable group is semisimple.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Semisimple` uses these results
+to show that every point of a diagonalizable group is semisimple.
 -/
 
 public section
@@ -54,8 +57,8 @@ section CommRing
 
 variable [CommRing K] [Algebra R K]
 
-/-- The base change to `K` of the `x`-weight submodule is contained in the eigenspace of
-`Comodule.endOfPoint V f` with eigenvalue `f (MonoidAlgebra.single x 1)`. -/
+/-- The base change to {lean}`K` of the {lean}`x`-weight submodule is contained in the eigenspace of
+{lean}`Comodule.endOfPoint V f` with eigenvalue $`f(\operatorname{single}(x, 1))`. -/
 theorem Comodule.baseChange_weightSpace_le_eigenspace (f : MonoidAlgebra R X →ₐ[R] K) (x : X) :
     (weightSpace R X V x).baseChange K ≤
       End.eigenspace (endOfPoint V f) (f (MonoidAlgebra.single x 1)) := by
@@ -99,8 +102,8 @@ section CommRing
 
 variable [CommRing K] [Algebra R K]
 
-/-- The eigenspaces of the point-action endomorphism `Comodule.endOfPoint V f` span the scalar
-extension `K ⊗[R] V`. -/
+/-- The eigenspaces of the point-action endomorphism {lean}`Comodule.endOfPoint V f` span the scalar
+extension $`K \otimes_{R} V`. -/
 theorem Comodule.iSup_eigenspace_endOfPoint_eq_top (f : MonoidAlgebra R X →ₐ[R] K) :
     ⨆ μ : K, End.eigenspace (endOfPoint V f) μ = ⊤ := by
   classical
@@ -116,7 +119,7 @@ end CommRing
 
 variable [Field K] [Algebra R K]
 
-/-- **The point-action endomorphism on any comodule over a monoid algebra is semisimple.** -/
+/-- *The point-action endomorphism on any comodule over a monoid algebra is semisimple.* -/
 theorem Comodule.isSemisimple_endOfPoint_monoidAlgebra (f : MonoidAlgebra R X →ₐ[R] K) :
     End.IsSemisimple (endOfPoint V f) :=
   isSemisimple_of_iSup_eigenspace_eq_top (iSup_eigenspace_endOfPoint_eq_top f)

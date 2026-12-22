@@ -13,60 +13,71 @@ public import Mathlib.RingTheory.Bialgebra.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Fixed.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Hochschild.Complex
 public import TauCeti.Algebra.Coalgebra.Comodule.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hochschild cohomology of a comodule
 
-Let `H` be a bialgebra over a commutative ring `R` and `M` a right `H`-comodule with coaction `ρ`.
-The Hochschild complex `TauCeti.Comodule.hochschildComplex R H M` of
-`TauCeti/Algebra/Coalgebra/Comodule/Hochschild/Complex.lean` has the cochains
-`Cⁿ(H, M) = M ⊗ H^⊗n` in degree `n`, bracketed to the left, and the differential
-`TauCeti.Comodule.hochschildDifferential`, the alternating sum `∑ᵢ (-1)ⁱ δᵢ` of the `n + 2` cofaces
-`δᵢ : Cⁿ(H, M) → Cⁿ⁺¹(H, M)`:
+Let $`H` be a bialgebra over a commutative ring $`R` and $`M` a right $`H`-comodule with coaction
+$`\rho`. The Hochschild complex {name}`TauCeti.Comodule.hochschildComplex` of $`R`, $`H` and $`M`,
+from {module}`TauCeti.Algebra.Coalgebra.Comodule.Hochschild.Complex`, has the cochains
+$`C^n(H, M) = M \otimes H^{\otimes n}` in degree $`n`, bracketed to the left, and the differential
+{name}`TauCeti.Comodule.hochschildDifferential`, the alternating sum $`\sum_i (-1)^i \delta_i` of
+the $`n + 2` cofaces $`\delta_i : C^n(H, M) \to C^{n+1}(H, M)`:
 
-* `δ₀` applies `ρ` to the coefficient factor;
-* for `1 ≤ i ≤ n`, `δᵢ` applies the comultiplication `Δ` to the `i`-th factor of `H`;
-* `δₙ₊₁` appends the unit `1` of `H` at the end.
+* $`\delta_0` applies $`\rho` to the coefficient factor;
+* for $`1 \le i \le n`, $`\delta_i` applies the comultiplication $`\Delta` to the $`i`-th factor of
+  $`H`;
+* $`\delta_{n+1}` appends the unit $`1` of $`H` at the end.
 
-This file defines the cohomology `cohomology R H M n` of this complex, makes the complex
-functorial in coefficient morphisms, which act on the first tensor factor (`cochainComplexMap`),
-and identifies its cohomology in degree zero with the invariants `Mᴴ = {m | ρ m = m ⊗ 1}`,
-naturally in `M` (`cohomologyZeroIso`).
+This file defines the cohomology {forward}`TauCeti.Comodule.Cohomology.cohomology` of this complex
+(of $`R`, $`H`, $`M` in degree $`n`), makes the complex functorial
+in coefficient morphisms, which act on the first tensor factor
+({forward (full := TauCeti.Comodule.Cohomology.cochainComplexMap)}`cochainComplexMap`), and
+identifies its cohomology in degree zero with the invariants
+$`M^H = \{m \mid \rho(m) = m \otimes 1\}`, naturally in $`M`
+({forward (full := TauCeti.Comodule.Cohomology.cohomologyZeroIso)}`cohomologyZeroIso`).
 
-For the coordinate Hopf algebra `H = O(G)` of an affine group scheme, an element of `Cⁿ(H, M)` is
-a regular function of `n` points of `G` with values in `M`, and the differential is the
+For the coordinate Hopf algebra $`H = O(G)` of an affine group scheme, an element of $`C^n(H, M)` is
+a regular function of $`n` points of $`G` with values in $`M`, and the differential is the
 inhomogeneous differential of group cohomology. The Hochschild complex is the invariant complex of
-the cofree resolution `M → M ⊗ H → M ⊗ H ⊗ H → ⋯`; when `H` is flat over `R` its cohomology is the
-rational cohomology `Hⁿ(G, M)`, the right derived functors of `M ↦ Mᴴ` (Jantzen, I.4.14–4.16).
-That comparison, which needs the acyclicity of cofree comodules, is not part of this file.
+the cofree resolution $`M \to M \otimes H \to M \otimes H \otimes H \to \cdots`; when $`H` is flat
+over $`R` its cohomology is the rational cohomology $`H^n(G, M)`, the right derived functors of
+$`M \mapsto M^H` (Jantzen, I.4.14–4.16). That comparison, which needs the acyclicity of cofree
+comodules, is not part of this file.
 
 ## Main definitions
 
-* `TauCeti.Comodule.Cohomology.cohomology`: the cohomology of the Hochschild complex.
-* `TauCeti.Comodule.Cohomology.cochainsMap`: the map on cochains induced by a comodule morphism.
-* `TauCeti.Comodule.Cohomology.cochainComplexMap`: the cochain map induced by a comodule morphism.
-* `TauCeti.Comodule.Cohomology.cocyclesMk`: a cochain with zero differential, as a cocycle.
-* `TauCeti.Comodule.Cohomology.cohomologyZeroIso`: the degree-zero cohomology is `Mᴴ`.
+* {forward}`TauCeti.Comodule.Cohomology.cohomology`: the cohomology of the Hochschild complex.
+* {forward}`TauCeti.Comodule.Cohomology.cochainsMap`: the map on cochains induced by a comodule
+  morphism.
+* {forward}`TauCeti.Comodule.Cohomology.cochainComplexMap`: the cochain map induced by a comodule
+  morphism.
+* {forward}`TauCeti.Comodule.Cohomology.cocyclesMk`: a cochain with zero differential, as a cocycle.
+* {forward}`TauCeti.Comodule.Cohomology.cohomologyZeroIso`: the degree-zero cohomology is $`M^H`.
 
 ## Main results
 
-* `TauCeti.Comodule.Cohomology.hochschildDifferential_comp_cochainsMap`: the maps induced on
-  cochains by a comodule morphism commute with the differential.
-* `TauCeti.Comodule.Cohomology.homologyMap_comp_cohomologyZeroIso_hom`: the identification of
-  `H⁰` with `Mᴴ` is natural in `M`.
+* {forward}`TauCeti.Comodule.Cohomology.hochschildDifferential_comp_cochainsMap`: the maps induced
+  on cochains by a comodule morphism commute with the differential.
+* {forward}`TauCeti.Comodule.Cohomology.homologyMap_comp_cohomologyZeroIso_hom`: the identification
+  of $`H^0` with $`M^H` is natural in $`M`.
 
 ## Implementation notes
 
 The naturality of the differential in the comodule is proved by recursion on the degree:
-`TauCeti.Comodule.hochschildDifferential_succ_tmul` expresses the differential in degree `n + 1`
-through the differential in degree `n` and the reduced comultiplication
-`h ↦ Δ h - 1 ⊗ h - h ⊗ 1` of the last factor, which is natural in the other factors.
+{name}`TauCeti.Comodule.hochschildDifferential_succ_tmul` expresses the differential in degree
+$`n + 1` through the differential in degree $`n` and the reduced comultiplication
+$`h \mapsto \Delta h - 1 \otimes h - h \otimes 1` of the last factor, which is natural in the other
+factors.
 
-The coefficient universe may be larger than the universe of `H`.
+The coefficient universe may be larger than the universe of $`H`.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., Part I, §§4.14–4.16.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., Part I, §§4.14–4.16.
 -/
 
 public section
@@ -90,7 +101,7 @@ section LastFactor
 variable {X Y : Type*} [AddCommGroup X] [Module R X] [AddCommGroup Y] [Module R Y]
 
 variable (X) in
-/-- The reduced comultiplication of the last tensor factor of `X ⊗ H`. -/
+/-- The reduced comultiplication of the last tensor factor of $`X \otimes H`. -/
 private noncomputable def lastComul : X ⊗[R] H →ₗ[R] (X ⊗[R] H) ⊗[R] H :=
   cofreeCoact R H X - ((TensorProduct.mk R X H).flip 1).rTensor H -
     (TensorProduct.mk R (X ⊗[R] H) H).flip 1
@@ -111,8 +122,8 @@ private theorem lastComul_comp_rTensor (f : X →ₗ[R] Y) :
 
 end LastFactor
 
-/-- The Hochschild differential in degree `n + 1` is the differential in degree `n` tensored
-with `H`, plus `(-1)ⁿ⁺¹` times the reduced comultiplication of the last factor. -/
+/-- The Hochschild differential in degree $`n + 1` is the differential in degree {lean}`n` tensored
+with {lean}`H`, plus $`(-1)^{n+1}` times the reduced comultiplication of the last factor. -/
 private theorem hochschildDifferential_succ_eq (n : ℕ) :
     hochschildDifferential.{u, v, max v w} R H M (n + 1) = (hochschildDifferential.{u, v, max v w} R
       H M n).rTensor H +
@@ -123,13 +134,13 @@ private theorem hochschildDifferential_succ_eq (n : ℕ) :
 
 /-! ### The cohomology of the Hochschild complex -/
 
-/-- The `n`-th cohomology `Hⁿ(H, M)` of the Hochschild complex of `M`. -/
+/-- The {lean}`n`-th cohomology $`H^n(H, M)` of the Hochschild complex of {lean}`M`. -/
 noncomputable abbrev cohomology (n : ℕ) : ModuleCat.{max v w} R :=
   (hochschildComplex.{u, v, max v w} R H M).homology n
 
-/-- The kernel of the differential `M → M ⊗ H` of the complex is the module of invariants. The
-kernels agree since `(hochschildComplex R H M).d 0 1` is
-`ModuleCat.ofHom (hochschildDifferential R H M 0)` (`hochschildComplex_d`). -/
+/-- The kernel of the differential $`M \to M \otimes H` of the complex is the module of invariants.
+The kernels agree since {lean}`(hochschildComplex R H M).d 0 1` is
+{lean}`ModuleCat.ofHom (hochschildDifferential R H M 0)` ({name}`hochschildComplex_d`). -/
 private noncomputable def kernelEquivFixed :
     LinearMap.ker ((hochschildComplex.{u, v, max v w} R H M).d 0 (0 + 1)).hom ≃ₗ[R] fixedSubcomodule
       R H M :=
@@ -143,7 +154,7 @@ private noncomputable def kernelEquivFixed :
     exact ker_hochschildDifferential_zero R H M
 
 /-- The degree-zero cohomology of the Hochschild complex is the module of invariants
-`Mᴴ = {m | ρ m = m ⊗ 1}`. -/
+$`M^H = \{m \mid \rho(m) = m \otimes 1\}`. -/
 noncomputable def cohomologyZeroIso :
     cohomology R H M 0 ≅ ModuleCat.of R (fixedSubcomodule R H M) :=
   (hochschildComplex.{u, v, max v w} R H M).isoHomologyπ₀.symm ≪≫
@@ -152,8 +163,8 @@ noncomputable def cohomologyZeroIso :
       (ModuleCat.kernelIsLimit _) ≪≫
     (kernelEquivFixed R H M).toModuleIso
 
-/-- A degree-zero cocycle, viewed in cohomology, is sent by `cohomologyZeroIso` to itself as an
-invariant vector. -/
+/-- A degree-zero cocycle, viewed in cohomology, is sent by {name}`cohomologyZeroIso` to itself as
+an invariant vector. -/
 @[simp]
 theorem coe_cohomologyZeroIso_hom_homologyπ (x : (hochschildComplex.{u, v, max v w} R H M).cycles 0)
   :
@@ -183,7 +194,8 @@ section Cocycles
 
 variable {R H M}
 
-/-- An `n`-cochain whose differential vanishes, as an `n`-cocycle of the Hochschild complex. -/
+/-- An {lean}`n`-cochain whose differential vanishes, as an {lean}`n`-cocycle of the Hochschild
+complex. -/
 noncomputable def cocyclesMk {n : ℕ} (x : hochschildCochains.{u, v, max v w} R H M n)
     (hx : hochschildDifferential.{u, v, max v w} R H M n x = 0) : (hochschildComplex.{u, v, max v w}
       R H M).cycles n :=
@@ -191,8 +203,8 @@ noncomputable def cocyclesMk {n : ℕ} (x : hochschildCochains.{u, v, max v w} R
     rw [hochschildComplex_d]
     exact hx)
 
-/-- `cocyclesMk` is Mathlib's cycle constructor `HomologicalComplex.cyclesMk` for the Hochschild
-complex. -/
+/-- {name}`cocyclesMk` is Mathlib's cycle constructor {name}`HomologicalComplex.cyclesMk` for the
+Hochschild complex. -/
 theorem cocyclesMk_eq_cyclesMk {n : ℕ} (x : hochschildCochains.{u, v, max v w} R H M n)
     (hx : hochschildDifferential.{u, v, max v w} R H M n x = 0) :
     cocyclesMk x hx = (hochschildComplex.{u, v, max v w} R H M).cyclesMk x (n + 1) (by simp) (by
@@ -200,7 +212,7 @@ theorem cocyclesMk_eq_cyclesMk {n : ℕ} (x : hochschildCochains.{u, v, max v w}
       exact hx) :=
   (rfl)
 
-/-- The cocycle `cocyclesMk x hx` is the cochain `x`. -/
+/-- The cocycle {lean}`cocyclesMk x hx` is the cochain {lean}`x`. -/
 @[simp]
 theorem iCycles_cocyclesMk {n : ℕ} (x : hochschildCochains.{u, v, max v w} R H M n)
     (hx : hochschildDifferential.{u, v, max v w} R H M n x = 0) :
@@ -208,7 +220,7 @@ theorem iCycles_cocyclesMk {n : ℕ} (x : hochschildCochains.{u, v, max v w} R H
   (hochschildComplex.{u, v, max v w} R H M).i_cyclesMk x (n + 1) (by simp) _
 
 /-- In degree zero, the class of an invariant vector, as a cocycle, is its preimage under
-`cohomologyZeroIso`. -/
+{name}`cohomologyZeroIso`. -/
 theorem homologyπ_cocyclesMk_zero (m : fixedSubcomodule R H M) :
     ((hochschildComplex.{u, v, max v w} R H M).homologyπ 0).hom
         (cocyclesMk (n := 0) (m : M)
@@ -231,8 +243,9 @@ section Functoriality
 variable {R H M} {N P : Type (max v w)} [AddCommGroup N] [Module R N] [Comodule R H N]
   [AddCommGroup P] [Module R P] [Comodule R H P]
 
-/-- The map `f ⊗ id : M ⊗ H^⊗n → N ⊗ H^⊗n` induced on Hochschild cochains by a comodule morphism
-`f : M → N`, which acts on the first tensor factor. -/
+/-- The map $`f \otimes \operatorname{id} : M \otimes H^{\otimes n} \to N \otimes H^{\otimes n}`
+induced on Hochschild cochains by a comodule morphism $`f : M \to N`, which acts on the first tensor
+factor. -/
 noncomputable def cochainsMap (f : Hom R H M N) :
     (n : ℕ) → (hochschildCochains.{u, v, max v w} R H M n →ₗ[R] hochschildCochains.{u, v, max v w} R
       H N n)
@@ -243,8 +256,8 @@ noncomputable def cochainsMap (f : Hom R H M N) :
 theorem cochainsMap_zero (f : Hom R H M N) : cochainsMap f 0 = f.toLinearMap :=
   (rfl)
 
-/-- In degree `n + 1`, the induced map on cochains is the map in degree `n` tensored with the
-identity of `H`. -/
+/-- In degree $`n + 1`, the induced map on cochains is the map in degree {lean}`n` tensored with the
+identity of {lean}`H`. -/
 theorem cochainsMap_succ (f : Hom R H M N) (n : ℕ) :
     cochainsMap f (n + 1) = (cochainsMap f n).rTensor H :=
   (rfl)
@@ -254,8 +267,8 @@ theorem cochainsMap_succ (f : Hom R H M N) (n : ℕ) :
 theorem cochainsMap_zero_apply (f : Hom R H M N) (m : M) : cochainsMap f 0 m = f m :=
   (rfl)
 
-/-- In degree `n + 1`, the induced map on cochains is the map in degree `n` tensored with the
-identity of `H`. -/
+/-- In degree $`n + 1`, the induced map on cochains is the map in degree {lean}`n` tensored with the
+identity of {lean}`H`. -/
 @[simp]
 theorem cochainsMap_succ_tmul (f : Hom R H M N) (n : ℕ) (x : hochschildCochains.{u, v, max v w} R H
   M n) (h : H) :

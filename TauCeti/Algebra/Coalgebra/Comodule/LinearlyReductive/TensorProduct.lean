@@ -11,24 +11,27 @@ public import TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive.Injective
 public import TauCeti.Algebra.HopfAlgebra.Cointegral.TensorProduct
 import TauCeti.Algebra.Bialgebra.TensorProduct
 
+set_option doc.verso true
+
 /-!
 # Products of linearly reductive groups
 
-Let `H` and `K` be commutative Hopf algebras over a field `k`, the coordinate rings of two affine
-groups. This file proves that the product group is linearly reductive exactly when both factors are.
+Let $`H` and $`K` be commutative Hopf algebras over a field $`k`, the coordinate rings of two
+affine groups. This file proves that the product group is linearly reductive exactly when both
+factors are.
 
-If both factors are linearly reductive, then they have normalized left cointegrals `φ` and `ψ`, and
-`a ⊗ b ↦ φ a * ψ b` is a normalized left cointegral on `H ⊗ K`. Conversely, `H` and `K` are
-subcoalgebras of `H ⊗ K`.
+If both factors are linearly reductive, then they have normalized left cointegrals $`\varphi` and
+$`\psi`, and $`a \otimes b \mapsto \varphi(a) \psi(b)` is a normalized left cointegral on
+$`H \otimes K`. Conversely, $`H` and $`K` are subcoalgebras of $`H \otimes K`.
 
 ## Main results
 
-* `TauCeti.Coalgebra.isLinearlyReductive_tensorProduct_iff`: the product theorem.
+* {forward}`TauCeti.Coalgebra.isLinearlyReductive_tensorProduct_iff`: the product theorem.
 
 ## References
 
-* [J. S. Milne, *Algebraic Groups*, §12.l](https://www.jmilne.org/math/CourseNotes/iAG200.pdf)
-* [L. Fargues, P. Scholze, *Geometrization of the local Langlands correspondence*,
+* [J. S. Milne, _Algebraic Groups_, §12.l](https://www.jmilne.org/math/CourseNotes/iAG200.pdf)
+* [L. Fargues, P. Scholze, _Geometrization of the local Langlands correspondence_,
   Proposition VIII.3.5](https://arxiv.org/abs/2102.13459)
 -/
 
@@ -43,7 +46,7 @@ universe u v w
 variable {k : Type u} [Field k] {H : Type v} [CommSemiring H] [HopfAlgebra k H]
   {K : Type w} [CommSemiring K] [HopfAlgebra k K]
 
-/-- **Products of linearly reductive groups.** The product of two affine groups over a field is
+/-- *Products of linearly reductive groups.* The product of two affine groups over a field is
 linearly reductive exactly when both factors are. -/
 @[simp]
 theorem isLinearlyReductive_tensorProduct_iff :

@@ -14,21 +14,23 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Corestrict
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Preadditive
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Basic
 public import TauCeti.Algebra.HopfAlgebra.FiniteDual.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Modules over a finite algebra are comodules over its dual coalgebra
 
-The linear dual `A^∨ = ConvolutionDual R A` of a finite projective `R`-algebra `A` is a
-coalgebra, with comultiplication transposed from the multiplication of `A`. This file shows that
-left `A`-modules are the same as right `A^∨`-comodules. An algebra action `ρ : A → End_R M`
-gives the coaction
-`m ↦ ∑ᵢ ρ(eᵢ) m ⊗ eᵢ^∨`
-for any finite family `eᵢ ∈ A`, `eᵢ^∨ ∈ A^∨` reconstructing each element of `A`, in
-particular for a basis and its dual basis. Conversely, contracting a coaction against evaluation
-at `a ∈ A` gives the action of `a`. No finiteness condition is imposed on the module. An algebra
-morphism `f : A → B` dualizes to a coalgebra morphism `B^∨ → A^∨`, and restricting an action
-along `f` corresponds to corestricting the coaction along it; `f` need not be injective or
-surjective.
+The linear dual $`A^\vee = \operatorname{ConvolutionDual}(R, A)` of a finite projective $`R`-algebra
+$`A` is a coalgebra, with comultiplication transposed from the multiplication of $`A`. This file
+shows that left $`A`-modules are the same as right $`A^\vee`-comodules. An algebra action
+$`\rho : A \to \operatorname{End}_R M` gives the coaction
+$`m \mapsto \sum_i \rho(e_i) m \otimes e_i^\vee` for any finite family $`e_i \in A`,
+$`e_i^\vee \in A^\vee` reconstructing each element of $`A`, in particular for a basis and its dual
+basis. Conversely, contracting a coaction against evaluation at $`a \in A` gives the action of $`a`.
+No finiteness condition is imposed on the module. An algebra morphism $`f : A \to B` dualizes to a
+coalgebra morphism $`B^\vee \to A^\vee`, and restricting an action along $`f` corresponds to
+corestricting the coaction along it; $`f` need not be injective or surjective.
 
 This is the finite-dimensional step of reconstructing an abelian category with a fibre functor
 as comodules over a coalgebra: a finite piece of such a category is a category of modules over a
@@ -37,33 +39,35 @@ algebras.
 
 ## Main definitions
 
-* `TauCeti.Comodule.ofAlgebraAction`: the right `A^∨`-comodule of an algebra action of `A`.
-* `TauCeti.Comodule.algebraAction`: the algebra action of `A` defined by an `A^∨`-coaction.
-* `TauCeti.Comodule.algebraActionEquiv`: these constructions are inverse bijections.
-* `TauCeti.ComoduleCat.equivalenceModuleCat`: the equivalence between left `A`-modules and right
-  `A^∨`-comodules, over the restriction of scalars to `R`.
-* `TauCeti.FGComoduleCat.equivalenceFGModuleCat`: its restriction to finite modules.
-* `TauCeti.ComoduleCat.ofModuleCatCompForget₂Iso` and
-  `TauCeti.FGComoduleCat.equivalenceFGModuleCatCompForget₂Iso`: the underlying `R`-modules are
-  the restrictions of scalars.
-* `TauCeti.ComoduleCat.restrictScalarsCompOfModuleCatIso`: restriction of scalars along an
+* {forward}`TauCeti.Comodule.ofAlgebraAction`: the right $`A^\vee`-comodule of an algebra action of
+  $`A`.
+* {forward}`TauCeti.Comodule.algebraAction`: the algebra action of $`A` defined by an
+  $`A^\vee`-coaction.
+* {forward}`TauCeti.Comodule.algebraActionEquiv`: these constructions are inverse bijections.
+* {forward}`TauCeti.ComoduleCat.equivalenceModuleCat`: the equivalence between left $`A`-modules and
+  right $`A^\vee`-comodules, over the restriction of scalars to $`R`.
+* {forward}`TauCeti.FGComoduleCat.equivalenceFGModuleCat`: its restriction to finite modules.
+* {forward}`TauCeti.ComoduleCat.ofModuleCatCompForget₂Iso` and
+  {forward}`TauCeti.FGComoduleCat.equivalenceFGModuleCatCompForget₂Iso`: the underlying $`R`-modules
+  are the restrictions of scalars.
+* {forward}`TauCeti.ComoduleCat.restrictScalarsCompOfModuleCatIso`: restriction of scalars along an
   algebra morphism is corestriction along its dual coalgebra morphism.
 
 ## Main statements
 
-* `TauCeti.Comodule.coact_ofAlgebraAction_eq_sum`: the coaction formula in a finite family.
-* `TauCeti.Comodule.map_coact_ofAlgebraAction_iff`: a linear map is a comodule morphism exactly
-  when it intertwines the algebra actions.
-* `TauCeti.Comodule.matrixCoefficient_ofAlgebraAction_apply`: a matrix coefficient evaluates
-  at `a` as the functional applied to the action of `a`.
-* `TauCeti.Comodule.corestrict_ofAlgebraAction`: corestriction along a dual coalgebra morphism
-  is restriction of the action.
+* {forward}`TauCeti.Comodule.coact_ofAlgebraAction_eq_sum`: the coaction formula in a finite family.
+* {forward}`TauCeti.Comodule.map_coact_ofAlgebraAction_iff`: a linear map is a comodule morphism
+  exactly when it intertwines the algebra actions.
+* {forward}`TauCeti.Comodule.matrixCoefficient_ofAlgebraAction_apply`: a matrix coefficient
+  evaluates at $`a` as the functional applied to the action of $`a`.
+* {forward}`TauCeti.Comodule.corestrict_ofAlgebraAction`: corestriction along a dual coalgebra
+  morphism is restriction of the action.
 
 ## References
 
-* M. Sweedler, *Hopf Algebras*, Chapter 2.
-* A. Huber and S. Müller-Stach, *Periods and Nori Motives*, §7.1.
-* P. Deligne and J. S. Milne, *Tannakian categories*, proof of Proposition 2.14.
+* M. Sweedler, _Hopf Algebras_, Chapter 2.
+* A. Huber and S. Müller-Stach, _Periods and Nori Motives_, §7.1.
+* P. Deligne and J. S. Milne, _Tannakian categories_, proof of Proposition 2.14.
 -/
 
 public noncomputable section
@@ -82,23 +86,24 @@ variable {R A M N : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
   [Module.Finite R A] [Module.Projective R A]
   [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
 
-/-- The right comodule over the dual coalgebra `A^∨` of a finite projective algebra `A`
-defined by an algebra action of `A`. Its coaction is `m ↦ ∑ᵢ ρ(eᵢ) m ⊗ eᵢ^∨`, see
-`TauCeti.Comodule.coact_ofAlgebraAction_eq_sum`. -/
+/-- The right comodule over the dual coalgebra $`A^\vee` of a finite projective algebra {lean}`A`
+defined by an algebra action of {lean}`A`. Its coaction is
+$`m \mapsto \sum_i \rho(e_i) m \otimes e_i^\vee`, see
+{forward}`TauCeti.Comodule.coact_ofAlgebraAction_eq_sum`. -/
 @[implicit_reducible]
 def ofAlgebraAction (ρ : A →ₐ[R] Module.End R M) : Comodule R (ConvolutionDual R A) M :=
   ofConvolutionAction (ρ.comp (ConvolutionDual.evalAlgEquiv R A).symm.toAlgHom)
 
-/-- Contracting the coaction defined by an algebra action against evaluation at `a` applies
-the action of `a`. -/
+/-- Contracting the coaction defined by an algebra action against evaluation at {lean}`a` applies
+the action of {lean}`a`. -/
 theorem tensorComponent_ofAlgebraAction (ρ : A →ₐ[R] Module.End R M) (a : A) (m : M) :
     LinearMap.tensorComponent (ConvolutionDual.evalAlgEquiv R A a).ofConv
       ((ofAlgebraAction ρ).coact m) = ρ a m := by
   rw [ofAlgebraAction, tensorComponent_ofConvolutionAction, toConv_ofConv]
   simp
 
-/-- A matrix coefficient of the comodule defined by an algebra action evaluates at `a` by
-applying the action of `a` and then the functional. -/
+/-- A matrix coefficient of the comodule defined by an algebra action evaluates at {lean}`a` by
+applying the action of {lean}`a` and then the functional. -/
 theorem matrixCoefficient_ofAlgebraAction_apply (ρ : A →ₐ[R] Module.End R M)
     (φ : Module.Dual R M) (m : M) (a : A) :
     (letI := ofAlgebraAction ρ
@@ -108,10 +113,11 @@ theorem matrixCoefficient_ofAlgebraAction_apply (ρ : A →ₐ[R] Module.End R M
   rw [ConvolutionDual.evalAlgEquiv_apply_apply, coactComponent_apply] at hc
   exact hc.trans (congrArg φ (tensorComponent_ofAlgebraAction ρ a m))
 
-/-- **The coaction of the dual coalgebra in a finite family.** If `eᵢ ∈ A` and
-`eᵢ^∨ ∈ A^∨` satisfy `∑ᵢ eᵢ^∨(a) eᵢ = a`, then the coaction defined by an algebra action `ρ`
-is `m ↦ ∑ᵢ ρ(eᵢ) m ⊗ eᵢ^∨`. For a finite basis `b`, take `e := b` and
-`e' := fun i => toConv (b.coord i)`. -/
+/-- *The coaction of the dual coalgebra in a finite family.* If $`e_i \in A` and
+$`e_i^\vee \in A^\vee` satisfy $`\sum_i e_i^\vee(a) e_i = a`, then the coaction defined by an
+algebra action {lean}`ρ` is $`m \mapsto \sum_i \rho(e_i) m \otimes e_i^\vee`. For a finite basis
+$`b`, take $`e := b` and $`e'` sending $`i` to {name}`WithConv.toConv` of the coordinate function
+{name}`Module.Basis.coord` of $`b` at $`i`. -/
 theorem coact_ofAlgebraAction_eq_sum {ι : Type*} [Fintype ι] (e : ι → A)
     (e' : ι → ConvolutionDual R A) (he : ∀ a : A, ∑ i, (e' i).ofConv a • e i = a)
     (ρ : A →ₐ[R] Module.End R M) (m : M) :
@@ -123,8 +129,8 @@ theorem coact_ofAlgebraAction_eq_sum {ι : Type*} [Fintype ι] (e : ι → A)
   conv_lhs => rw [← he a]
   simp [map_sum, map_smul]
 
-/-- The algebra action of a finite projective algebra `A` defined by a right coaction of its
-dual coalgebra: `a` acts by contracting the coaction against evaluation at `a`. -/
+/-- The algebra action of a finite projective algebra {lean}`A` defined by a right coaction of its
+dual coalgebra: $`a` acts by contracting the coaction against evaluation at $`a`. -/
 def algebraAction [Comodule R (ConvolutionDual R A) M] : A →ₐ[R] Module.End R M :=
   (convolutionAction (R := R) (C := ConvolutionDual R A) (M := M)).comp
     (ConvolutionDual.evalAlgEquiv R A).toAlgHom
@@ -165,9 +171,9 @@ theorem ofAlgebraAction_algebraAction [σ : Comodule R (ConvolutionDual R A) M] 
   rw [tensorComponent_ofAlgebraAction, algebraAction_apply]
 
 variable (R A M) in
-/-- **Modules over a finite algebra are comodules over its dual coalgebra.** Right coactions of
-the dual coalgebra `A^∨` of a finite projective algebra `A` correspond bijectively to algebra
-actions of `A`. -/
+/-- *Modules over a finite algebra are comodules over its dual coalgebra.* Right coactions of the
+dual coalgebra $`A^\vee` of a finite projective algebra {lean}`A` correspond bijectively to algebra
+actions of {lean}`A`. -/
 def algebraActionEquiv :
     Comodule R (ConvolutionDual R A) M ≃ (A →ₐ[R] Module.End R M) where
   toFun σ := letI := σ; algebraAction
@@ -185,7 +191,7 @@ theorem algebraActionEquiv_apply (σ : Comodule R (ConvolutionDual R A) M) :
 theorem algebraActionEquiv_symm_apply (ρ : A →ₐ[R] Module.End R M) :
     (algebraActionEquiv R A M).symm ρ = ofAlgebraAction ρ := (rfl)
 
-/-- **Morphisms of modules are morphisms of comodules.** A linear map between modules over a
+/-- *Morphisms of modules are morphisms of comodules.* A linear map between modules over a
 finite projective algebra commutes with the coactions of the dual coalgebra exactly when it
 intertwines the actions of the algebra. -/
 theorem map_coact_ofAlgebraAction_iff (ρ : A →ₐ[R] Module.End R M)
@@ -218,9 +224,9 @@ section Transition
 variable {B : Type*} [Semiring B] [Algebra R B] [Module.Finite R B] [Module.Projective R B]
 
 omit [AddCommMonoid N] [Module R N] in
-/-- **Transition maps.** Corestricting the comodule of an action of `B` along the dual
-coalgebra morphism `B^∨ → A^∨` of an algebra morphism `f : A → B` gives the comodule of the
-restricted action of `A`. The morphism `f` need not be injective or surjective. -/
+/-- *Transition maps.* Corestricting the comodule of an action of {lean}`B` along the dual coalgebra
+morphism $`B^\vee \to A^\vee` of an algebra morphism $`f : A \to B` gives the comodule of the
+restricted action of {lean}`A`. The morphism {lean}`f` need not be injective or surjective. -/
 theorem corestrict_ofAlgebraAction (f : A →ₐ[R] B) (τ : B →ₐ[R] Module.End R M) :
     (letI := ofAlgebraAction τ; Corestrict (ConvolutionDual.coalgMap R f)) =
       ofAlgebraAction (τ.comp f) := by
@@ -246,8 +252,8 @@ universe u v w
 variable (R : Type u) [CommRing R] (A : Type v) [Ring A] [Algebra R A]
   [Module.Finite R A] [Module.Projective R A]
 
-/-- **Modules as comodules over the dual coalgebra.** A left `A`-module, regarded as an
-`R`-module by restriction of scalars, with the right coaction of the dual coalgebra `A^∨`
+/-- *Modules as comodules over the dual coalgebra.* A left {lean}`A`-module, regarded as an
+{lean}`R`-module by restriction of scalars, with the right coaction of the dual coalgebra $`A^\vee`
 defined by its action. -/
 @[expose] def ofModuleCat :
     ModuleCat.{w} A ⥤ ComoduleCat.{u, max u v, w} R (ConvolutionDual R A) where
@@ -266,18 +272,20 @@ defined by its action. -/
           (Algebra.lsmul R R _) _).mpr fun a =>
           LinearMap.ext fun m => f.hom.map_smul a m }
 
-/-- The scalars of `R` act on the comodule of an `A`-module through `algebraMap R A`. -/
+/-- The scalars of {lean}`R` act on the comodule of an {lean}`A`-module through
+{lean}`algebraMap R A`. -/
 theorem ofModuleCat_obj_smul (M : ModuleCat.{w} A) (r : R) (m : (ofModuleCat R A).obj M) :
     r • m = algebraMap R A r • (show M from m) :=
   (rfl)
 
-/-- The functor `ofModuleCat` does not change the underlying function of a morphism. -/
+/-- The functor {name}`ofModuleCat` does not change the underlying function of a morphism. -/
 @[simp]
 theorem ofModuleCat_map_apply {M N : ModuleCat.{w} A} (f : M ⟶ N) (m : (ofModuleCat R A).obj M) :
     dsimp% (ofModuleCat R A).map f m = f (show M from m) :=
   (rfl)
 
-/-- The coaction of `ofModuleCat` contracts against evaluation at `a` to the action of `a`. -/
+/-- The coaction of {name}`ofModuleCat` contracts against evaluation at {lean}`a` to the action of
+{lean}`a`. -/
 @[simp]
 theorem tensorComponent_coact_ofModuleCat_obj (M : ModuleCat.{w} A) (a : A)
     (m : (ofModuleCat R A).obj M) :
@@ -285,13 +293,13 @@ theorem tensorComponent_coact_ofModuleCat_obj (M : ModuleCat.{w} A) (a : A)
       (Comodule.coact (R := R) (C := ConvolutionDual R A) m) = a • (show M from m) :=
   Comodule.tensorComponent_ofAlgebraAction _ a m
 
-/-- The left `A`-module underlying a right comodule over the dual coalgebra `A^∨`. -/
+/-- The left {lean}`A`-module underlying a right comodule over the dual coalgebra $`A^\vee`. -/
 @[expose, implicit_reducible]
 def algebraActionModule (M : ComoduleCat.{u, max u v, w} R (ConvolutionDual R A)) : Module A M :=
   Module.compHom M (Comodule.algebraAction (R := R) (A := A) (M := M)).toRingHom
 
-/-- **Comodules over the dual coalgebra as modules.** A right comodule over the dual coalgebra
-`A^∨`, regarded as a left `A`-module through `TauCeti.Comodule.algebraAction`. -/
+/-- *Comodules over the dual coalgebra as modules.* A right comodule over the dual coalgebra
+$`A^\vee`, regarded as a left {lean}`A`-module through {name}`TauCeti.Comodule.algebraAction`. -/
 @[expose] def toModuleCat :
     ComoduleCat.{u, max u v, w} R (ConvolutionDual R A) ⥤ ModuleCat.{w} A where
   obj M :=
@@ -308,14 +316,14 @@ def algebraActionModule (M : ComoduleCat.{u, max u v, w} R (ConvolutionDual R A)
         map_add' := map_add f
         map_smul' a m := Comodule.Hom.map_algebraAction f a m }
 
-/-- The algebra acts on the module of a comodule through `TauCeti.Comodule.algebraAction`. -/
+/-- The algebra acts on the module of a comodule through {name}`TauCeti.Comodule.algebraAction`. -/
 theorem toModuleCat_obj_smul (M : ComoduleCat.{u, max u v, w} R (ConvolutionDual R A)) (a : A)
     (m : (toModuleCat R A).obj M) :
     a • m = Comodule.algebraAction (R := R) (A := A) (M := M) a (show M from m) :=
   (rfl)
 
-/-- The identification of an `A`-module with the module underlying its comodule over the dual
-coalgebra, the unit of `TauCeti.ComoduleCat.equivalenceModuleCat`. It is the identity on
+/-- The identification of an {lean}`A`-module with the module underlying its comodule over the dual
+coalgebra, the unit of {forward}`TauCeti.ComoduleCat.equivalenceModuleCat`. It is the identity on
 elements. -/
 def ofModuleCatUnitLinearEquiv (M : ModuleCat.{w} A) :
     M ≃ₗ[A] (toModuleCat R A).obj ((ofModuleCat R A).obj M) where
@@ -335,7 +343,7 @@ theorem ofModuleCatUnitLinearEquiv_apply (M : ModuleCat.{w} A) (m : M) :
     ofModuleCatUnitLinearEquiv R A M m = m :=
   (rfl)
 
-/-- The underlying linear equivalence of `TauCeti.ComoduleCat.ofModuleCatCounitIso`. -/
+/-- The underlying linear equivalence of {forward}`TauCeti.ComoduleCat.ofModuleCatCounitIso`. -/
 def ofModuleCatCounitLinearEquiv (M : ComoduleCat.{u, max u v, w} R (ConvolutionDual R A)) :
     (ofModuleCat R A).obj ((toModuleCat R A).obj M) ≃ₗ[R] M where
   toFun m := m
@@ -355,9 +363,9 @@ theorem ofModuleCatCounitLinearEquiv_apply
     ofModuleCatCounitLinearEquiv R A M m = m :=
   (rfl)
 
-/-- The comodule of the `A`-module underlying a comodule over the dual coalgebra is the original
-comodule, the counit of `TauCeti.ComoduleCat.equivalenceModuleCat`. It is the identity on
-elements. -/
+/-- The comodule of the {lean}`A`-module underlying a comodule over the dual coalgebra is the
+original comodule, the counit of {forward}`TauCeti.ComoduleCat.equivalenceModuleCat`. It is the
+identity on elements. -/
 def ofModuleCatCounitIso (M : ComoduleCat.{u, max u v, w} R (ConvolutionDual R A)) :
     (ofModuleCat R A).obj ((toModuleCat R A).obj M) ≅ M :=
   isoOfLinearEquiv R (ConvolutionDual R A) (ofModuleCatCounitLinearEquiv R A M) (by
@@ -371,12 +379,12 @@ def ofModuleCatCounitIso (M : ComoduleCat.{u, max u v, w} R (ConvolutionDual R A
     rw [← Comodule.algebraAction_apply]
     exact toModuleCat_obj_smul R A M a m)
 
-/-- **Modules over a finite algebra are comodules over its dual coalgebra.** For a finite
-projective algebra `A` over a commutative ring `R`, left `A`-modules are equivalent to right
-comodules over the dual coalgebra `A^∨`. The coaction is `m ↦ ∑ᵢ eᵢ m ⊗ eᵢ^∨`, and the
-underlying `R`-module is obtained by restriction of scalars, see
-`TauCeti.ComoduleCat.ofModuleCatCompForget₂Iso`. The unit and counit are the identity on
-elements. -/
+/-- *Modules over a finite algebra are comodules over its dual coalgebra.* For a finite projective
+algebra {lean}`A` over a commutative ring {lean}`R`, left {lean}`A`-modules are equivalent to right
+comodules over the dual coalgebra $`A^\vee`. The coaction is
+$`m \mapsto \sum_i e_i m \otimes e_i^\vee`, and the underlying {lean}`R`-module is obtained by
+restriction of scalars, see {forward}`TauCeti.ComoduleCat.ofModuleCatCompForget₂Iso`. The unit and
+counit are the identity on elements. -/
 @[expose] def equivalenceModuleCat :
     ModuleCat.{w} A ≌ ComoduleCat.{u, max u v, w} R (ConvolutionDual R A) where
   functor := ofModuleCat R A
@@ -392,32 +400,32 @@ elements. -/
     ext m
     rfl
 
-/-- The functor of `equivalenceModuleCat` is `ofModuleCat`. -/
+/-- The functor of {name}`equivalenceModuleCat` is {name}`ofModuleCat`. -/
 @[simp]
 theorem equivalenceModuleCat_functor : (equivalenceModuleCat.{u, v, w} R A).functor =
     ofModuleCat R A :=
   rfl
 
-/-- The inverse of `equivalenceModuleCat` is `toModuleCat`. -/
+/-- The inverse of {name}`equivalenceModuleCat` is {name}`toModuleCat`. -/
 @[simp]
 theorem equivalenceModuleCat_inverse : (equivalenceModuleCat.{u, v, w} R A).inverse =
     toModuleCat R A :=
   rfl
 
-/-- The unit of `equivalenceModuleCat` is the identity on elements. -/
+/-- The unit of {name}`equivalenceModuleCat` is the identity on elements. -/
 @[simp]
 theorem equivalenceModuleCat_unitIso_hom_app_apply (M : ModuleCat.{w} A) (m : M) :
     dsimp% ((equivalenceModuleCat R A).unitIso.hom.app M).hom m = m :=
   (rfl)
 
-/-- The inverse of the unit of `equivalenceModuleCat` is the identity on elements. -/
+/-- The inverse of the unit of {name}`equivalenceModuleCat` is the identity on elements. -/
 @[simp]
 theorem equivalenceModuleCat_unitIso_inv_app_apply (M : ModuleCat.{w} A)
     (m : (toModuleCat R A).obj ((ofModuleCat R A).obj M)) :
     dsimp% ((equivalenceModuleCat R A).unitIso.inv.app M).hom m = m :=
   (rfl)
 
-/-- The counit of `equivalenceModuleCat` is the identity on elements. -/
+/-- The counit of {name}`equivalenceModuleCat` is the identity on elements. -/
 @[simp]
 theorem equivalenceModuleCat_counitIso_hom_app_apply
     (M : ComoduleCat.{u, max u v, w} R (ConvolutionDual R A))
@@ -425,15 +433,15 @@ theorem equivalenceModuleCat_counitIso_hom_app_apply
     dsimp% (equivalenceModuleCat R A).counitIso.hom.app M m = m :=
   (rfl)
 
-/-- The inverse of the counit of `equivalenceModuleCat` is the identity on elements. -/
+/-- The inverse of the counit of {name}`equivalenceModuleCat` is the identity on elements. -/
 @[simp]
 theorem equivalenceModuleCat_counitIso_inv_app_apply
     (M : ComoduleCat.{u, max u v, w} R (ConvolutionDual R A)) (m : M) :
     dsimp% (equivalenceModuleCat R A).counitIso.inv.app M m = m :=
   (rfl)
 
-/-- The `R`-module underlying the comodule of an `A`-module is its restriction of scalars. The
-components are the identity on elements. -/
+/-- The {lean}`R`-module underlying the comodule of an {lean}`A`-module is its restriction of
+scalars. The components are the identity on elements. -/
 def ofModuleCatCompForget₂Iso :
     ofModuleCat R A ⋙ forget₂ (ComoduleCat.{u, max u v, w} R (ConvolutionDual R A))
         (ModuleCat.{w} R) ≅
@@ -445,7 +453,7 @@ def ofModuleCatCompForget₂Iso :
       ext m
       rfl
 
-/-- The components of `ofModuleCatCompForget₂Iso` are the identity on elements. -/
+/-- The components of {name}`ofModuleCatCompForget₂Iso` are the identity on elements. -/
 @[simp]
 theorem ofModuleCatCompForget₂Iso_hom_app_apply (M : ModuleCat.{w} A)
     (m : (ofModuleCat R A ⋙ forget₂ (ComoduleCat.{u, max u v, w} R (ConvolutionDual R A))
@@ -453,7 +461,7 @@ theorem ofModuleCatCompForget₂Iso_hom_app_apply (M : ModuleCat.{w} A)
     dsimp% ((ofModuleCatCompForget₂Iso R A).hom.app M).hom m = m :=
   (rfl)
 
-/-- The inverse components of `ofModuleCatCompForget₂Iso` are the identity on elements. -/
+/-- The inverse components of {name}`ofModuleCatCompForget₂Iso` are the identity on elements. -/
 @[simp]
 theorem ofModuleCatCompForget₂Iso_inv_app_apply (M : ModuleCat.{w} A)
     (m : (ModuleCat.restrictScalars.{w} (algebraMap R A)).obj M) :
@@ -464,9 +472,9 @@ section Transition
 
 variable {A} {B : Type*} [Ring B] [Algebra R B] [Module.Finite R B] [Module.Projective R B]
 
-/-- The identification of the comodule of a module restricted along `f : A → B` with the
-corestriction of its comodule along the dual coalgebra morphism `B^∨ → A^∨`. It is the identity
-on elements. -/
+/-- The identification of the comodule of a module restricted along $`f : A \to B` with the
+corestriction of its comodule along the dual coalgebra morphism $`B^\vee \to A^\vee`. It is the
+identity on elements. -/
 private def restrictScalarsLinearEquiv (f : A →ₐ[R] B) (M : ModuleCat.{w} B) :
     (ofModuleCat R A).obj ((ModuleCat.restrictScalars f.toRingHom).obj M) ≃ₗ[R]
       (corestrict (ConvolutionDual.coalgMap R f)).obj ((ofModuleCat R B).obj M) where
@@ -481,8 +489,8 @@ private def restrictScalarsLinearEquiv (f : A →ₐ[R] B) (M : ModuleCat.{w} B)
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- **Transition maps.** Restricting scalars along an algebra morphism `f : A → B` corresponds to
-corestricting comodules along the dual coalgebra morphism `B^∨ → A^∨`. -/
+/-- *Transition maps.* Restricting scalars along an algebra morphism $`f : A \to B` corresponds to
+corestricting comodules along the dual coalgebra morphism $`B^\vee \to A^\vee`. -/
 def restrictScalarsCompOfModuleCatIso (f : A →ₐ[R] B) :
     ModuleCat.restrictScalars.{w} f.toRingHom ⋙ ofModuleCat R A ≅
       ofModuleCat R B ⋙ corestrict (ConvolutionDual.coalgMap R f) :=
@@ -506,14 +514,15 @@ def restrictScalarsCompOfModuleCatIso (f : A →ₐ[R] B) :
       ext m
       rfl
 
-/-- The components of `restrictScalarsCompOfModuleCatIso` are the identity on elements. -/
+/-- The components of {name}`restrictScalarsCompOfModuleCatIso` are the identity on elements. -/
 @[simp]
 theorem restrictScalarsCompOfModuleCatIso_hom_app_apply (f : A →ₐ[R] B) (M : ModuleCat.{w} B)
     (m : (ModuleCat.restrictScalars.{w} f.toRingHom ⋙ ofModuleCat R A).obj M) :
     dsimp% (restrictScalarsCompOfModuleCatIso R f).hom.app M m = m :=
   (rfl)
 
-/-- The inverse components of `restrictScalarsCompOfModuleCatIso` are the identity on elements. -/
+/-- The inverse components of {name}`restrictScalarsCompOfModuleCatIso` are the identity on
+elements. -/
 @[simp]
 theorem restrictScalarsCompOfModuleCatIso_inv_app_apply (f : A →ₐ[R] B) (M : ModuleCat.{w} B)
     (m : (ofModuleCat R B ⋙ corestrict (ConvolutionDual.coalgMap R f)).obj M) :
@@ -531,8 +540,8 @@ universe u v w
 variable (R : Type u) [CommRing R] (A : Type v) [Ring A] [Algebra R A]
   [Module.Finite R A] [Module.Projective R A]
 
-/-- The comodule of an `A`-module over the dual coalgebra is finite over `R` exactly when the
-module is finite over `A`. -/
+/-- The comodule of an {lean}`A`-module over the dual coalgebra is finite over {lean}`R` exactly
+when the module is finite over {lean}`A`. -/
 theorem isFG_inverseImage_ofModuleCat :
     (ComoduleCat.isFG.{u, max u v, w} R (ConvolutionDual R A)).inverseImage
         (ComoduleCat.ofModuleCat R A) = ModuleCat.isFG.{w} A := by
@@ -545,15 +554,15 @@ theorem isFG_inverseImage_ofModuleCat :
       have : Module.Finite A ((ModuleCat.restrictScalars (algebraMap R A)).obj M) := h
       exact Module.Finite.trans A ((ModuleCat.restrictScalars (algebraMap R A)).obj M)⟩
 
-/-- **Finite modules over a finite algebra are finite comodules over its dual coalgebra.** The
-restriction of `TauCeti.ComoduleCat.equivalenceModuleCat` to finitely generated objects. -/
+/-- *Finite modules over a finite algebra are finite comodules over its dual coalgebra.* The
+restriction of {name}`TauCeti.ComoduleCat.equivalenceModuleCat` to finitely generated objects. -/
 def equivalenceFGModuleCat :
     FGModuleCat.{w} A ≌ FGComoduleCat.{u, max u v, w} R (ConvolutionDual R A) :=
   (ComoduleCat.equivalenceModuleCat R A).congrFullSubcategory
     (isFG_inverseImage_ofModuleCat R A)
 
-/-- The `R`-module underlying the finite comodule of a finite `A`-module is its restriction of
-scalars. The components are the identity on elements. -/
+/-- The {lean}`R`-module underlying the finite comodule of a finite {lean}`A`-module is its
+restriction of scalars. The components are the identity on elements. -/
 def equivalenceFGModuleCatCompForget₂Iso :
     (equivalenceFGModuleCat R A).functor ⋙
         forget₂ (FGComoduleCat.{u, max u v, w} R (ConvolutionDual R A)) (ModuleCat.{w} R) ≅

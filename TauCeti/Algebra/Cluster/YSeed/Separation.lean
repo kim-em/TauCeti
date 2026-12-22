@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Cluster.YSeed.Principal.Point
 public import TauCeti.Algebra.Cluster.YSeed.Universal
 
+set_option doc.verso true
+
 /-!
 # Normalization and separation of additions
 
@@ -18,7 +20,7 @@ F-polynomial representative in the coefficient semifield.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, Proposition 3.12 and
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, Proposition 3.12 and
   Theorem 3.7.
 -/
 

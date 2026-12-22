@@ -9,47 +9,52 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Abelian
 public import TauCeti.Algebra.Coalgebra.Comodule.Hochschild.Complex
 public import TauCeti.Algebra.Homology.Single.Kernel
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cobar resolution of a comodule
 
-Let `H` be a coalgebra over a commutative ring `R` and `M` a right `H`-comodule with coaction `ρ`.
-The cobar resolution of `M` is the complex of cofree comodules
+Let $`H` be a coalgebra over a commutative ring $`R` and $`M` a right $`H`-comodule with coaction
+$`\rho`. The cobar resolution of $`M` is the complex of cofree comodules
 
-`M ⊗ H → M ⊗ H ⊗ H → M ⊗ H ⊗ H ⊗ H → ⋯`
+$`M \otimes H \to M \otimes H \otimes H \to M \otimes H \otimes H \otimes H \to \cdots`
 
-whose term of degree `n` is the cofree comodule on the Hochschild cochains `M ⊗ H^⊗n`, with the
-comodule structure on the last factor. Its differential applies `ρ` on `M`, then the
-comultiplication on each factor `H`, with alternating signs. It is augmented by the coaction
-`M → M ⊗ H` (`TauCeti.Comodule.toCobarResolution`).
+whose term of degree $`n` is the cofree comodule on the Hochschild cochains
+$`M \otimes H^{\otimes n}`, with the comodule structure on the last factor. Its differential applies
+$`\rho` on $`M`, then the comultiplication on each factor $`H`, with alternating signs. It is
+augmented by the coaction $`M \to M \otimes H` ({forward}`TauCeti.Comodule.toCobarResolution`).
 
 The augmented complex is exact over any coalgebra: applying the counit to the last factor is a
-contracting homotopy (`TauCeti.Comodule.cofreeCounit_cobarDifferential_succ`). Over a flat
-coalgebra, comodules form an abelian category and the coaction `M[0] ⟶ cobarResolution` is a
-resolution of `M` by cofree comodules. When `H` is a bialgebra, its invariants recover the
-Hochschild complex of `M`:
-an invariant of the cofree comodule `N ⊗ H` is `n ⊗ 1`, and on such elements the cobar
-differential is the Hochschild differential, whose last coface appends `1`. This is the input
-that identifies Hochschild cohomology with the right derived functors of the invariants.
+contracting homotopy ({forward}`TauCeti.Comodule.cofreeCounit_cobarDifferential_succ`). Over a flat
+coalgebra, comodules form an abelian category and the coaction $`M[0] \longrightarrow`
+{forward}`TauCeti.Comodule.cobarResolution` is a resolution of $`M` by cofree comodules. When $`H`
+is a bialgebra, its invariants recover the Hochschild complex of $`M`: an invariant of the cofree
+comodule $`N \otimes H` is $`n \otimes 1`, and on such elements the cobar differential is the
+Hochschild differential, whose last coface appends $`1`. This is the input that identifies
+Hochschild cohomology with the right derived functors of the invariants.
 
 ## Main declarations
 
-* `TauCeti.Comodule.cobarDifferential`: the cobar differential, defined recursively as the
-  coaction in degree zero and, in degree `n + 1`, the previous differential tensored with `H` plus
+* {forward}`TauCeti.Comodule.cobarDifferential`: the cobar differential, defined recursively as the
+  coaction in degree zero and, in degree $`n + 1`, the previous differential tensored with $`H` plus
   the signed cofree coaction.
-* `TauCeti.Comodule.cobarDifferential_eq_sum`: for a bialgebra, the cobar differential is the
-  alternating sum of all Hochschild cofaces but the last.
-* `TauCeti.Comodule.hochschildDifferential_eq_cobarDifferential_add`: the Hochschild differential
-  is the cobar differential plus the signed last coface.
-* `TauCeti.Comodule.cobarDifferential_exact`: exactness at each positive cochain degree.
-* `TauCeti.Comodule.cobarResolution`: the cobar resolution, a complex of cofree comodules.
-* `TauCeti.Comodule.toCobarResolution`: the coaction `M[0] ⟶ cobarResolution`.
-* `TauCeti.Comodule.quasiIso_toCobarResolution`: over a flat coalgebra it is a quasi-isomorphism.
+* {forward}`TauCeti.Comodule.cobarDifferential_eq_sum`: for a bialgebra, the cobar differential is
+  the alternating sum of all Hochschild cofaces but the last.
+* {forward}`TauCeti.Comodule.hochschildDifferential_eq_cobarDifferential_add`: the Hochschild
+  differential is the cobar differential plus the signed last coface.
+* {forward}`TauCeti.Comodule.cobarDifferential_exact`: exactness at each positive cochain degree.
+* {forward}`TauCeti.Comodule.cobarResolution`: the cobar resolution, a complex of cofree comodules.
+* {forward}`TauCeti.Comodule.toCobarResolution`: the coaction $`M[0] \longrightarrow`
+  {forward}`TauCeti.Comodule.cobarResolution`.
+* {forward}`TauCeti.Comodule.quasiIso_toCobarResolution`: over a flat coalgebra it is a
+  quasi-isomorphism.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., Part I, §§4.14–4.16.
-* Y. Doi, *Homological coalgebra*, J. Math. Soc. Japan 33 (1981), §1.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., Part I, §§4.14–4.16.
+* Y. Doi, _Homological coalgebra_, J. Math. Soc. Japan 33 (1981), §1.
 -/
 
 public section
@@ -72,7 +77,7 @@ variable [Comodule R H M]
 /-! ### The cobar differential -/
 
 /-- The cobar differential applies the coefficient coaction in degree zero. In successor
-degrees it tensors the previous differential with `H` and adds the signed cofree coaction. -/
+degrees it tensors the previous differential with {lean}`H` and adds the signed cofree coaction. -/
 noncomputable def cobarDifferential :
     (n : ℕ) → (hochschildCochains R H M n →ₗ[R] hochschildCochains R H M (n + 1))
   | 0 => coact (R := R) (C := H) (M := M)
@@ -85,15 +90,15 @@ theorem cobarDifferential_zero :
     cobarDifferential R H M 0 = coact (R := R) (C := H) (M := M) :=
   (rfl)
 
-/-- The cobar differential in degree `n + 1` is the cobar differential in degree `n` tensored
-with `H`, plus `(-1)ⁿ⁺¹` times the cofree coaction. -/
+/-- The cobar differential in degree $`n + 1` is the cobar differential in degree {lean}`n` tensored
+with {lean}`H`, plus $`(-1)^{n+1}` times the cofree coaction. -/
 theorem cobarDifferential_succ (n : ℕ) :
     cobarDifferential R H M (n + 1) = (cobarDifferential R H M n).rTensor H +
       (-1 : R) ^ (n + 1) • cofreeCoact R H (hochschildCochains R H M n) :=
   (rfl)
 
-/-- The cobar differential in degree `n + 1` on `x ⊗ h` is the cobar differential of `x`
-tensored with `h`, plus `(-1)ⁿ⁺¹` times the comultiplication of `h`. -/
+/-- The cobar differential in degree $`n + 1` on $`x \otimes h` is the cobar differential of
+{lean}`x` tensored with {lean}`h`, plus $`(-1)^{n+1}` times the comultiplication of {lean}`h`. -/
 theorem cobarDifferential_succ_tmul (n : ℕ) (x : hochschildCochains R H M n) (h : H) :
     cobarDifferential R H M (n + 1) (x ⊗ₜ[R] h) =
       (cobarDifferential R H M n x ⊗ₜ[R] h : hochschildCochains R H M (n + 2)) +
@@ -104,8 +109,8 @@ theorem cobarDifferential_succ_tmul (n : ℕ) (x : hochschildCochains R H M n) (
 
 attribute [local instance] cofree
 
-/-- The cobar differential out of degree `n + 1`, as a morphism between the cofree comodules on
-the Hochschild cochains of degrees `n` and `n + 1`. -/
+/-- The cobar differential out of degree $`n + 1`, as a morphism between the cofree comodules on
+the Hochschild cochains of degrees {lean}`n` and $`n + 1`. -/
 noncomputable def cobarHom (n : ℕ) :
     Hom R H (hochschildCochains R H M (n + 1)) (hochschildCochains R H M (n + 2)) where
   toLinearMap := cobarDifferential R H M (n + 1)
@@ -123,7 +128,7 @@ noncomputable def cobarHom (n : ℕ) :
       (coact_coassoc_symm (R := R) (C := H)
         (M := hochschildCochains R H M n ⊗[R] H)).symm
 
-/-- The underlying linear map of `cobarHom` is the cobar differential. -/
+/-- The underlying linear map of {name}`cobarHom` is the cobar differential. -/
 @[simp]
 theorem cobarHom_toLinearMap (n : ℕ) :
     (cobarHom R H M n).toLinearMap = cobarDifferential R H M (n + 1) :=
@@ -165,8 +170,9 @@ theorem cobarDifferential_cobarDifferential (n : ℕ) (x : hochschildCochains R 
     cobarDifferential R H M (n + 1) (cobarDifferential R H M n x) = 0 :=
   LinearMap.congr_fun (cobarDifferential_comp_cobarDifferential R H M n) x
 
-/-- Applying the counit to the last factor is a contracting homotopy of the augmented cobar
-complex: `ε (d x) = d (ε x) + (-1)ⁿ⁺¹ x` for a cochain `x` of degree `n + 1`. -/
+/-- Applying the counit to the last factor is a contracting homotopy of the augmented cobar complex:
+$`\varepsilon (d x) = d (\varepsilon x) + (-1)^{n+1} x` for a cochain {lean}`x` of degree $`n + 1`.
+-/
 theorem cofreeCounit_cobarDifferential_succ (n : ℕ) (x : hochschildCochains R H M (n + 1)) :
     cofreeCounit R H (hochschildCochains R H M (n + 1)) (cobarDifferential R H M (n + 1) x) =
       cobarDifferential R H M n (cofreeCounit R H (hochschildCochains R H M n) x) +
@@ -186,9 +192,9 @@ theorem cofreeCounit_cobarDifferential_succ (n : ℕ) (x : hochschildCochains R 
     rw [map_add, map_add, ha, hb, map_add, map_add, smul_add]
     abel
 
-/-- The augmented cobar complex is exact at the cochains of degree `n + 1`: a cochain with
-zero cobar differential is a cobar differential. No flatness is needed. Injectivity at `M`
-is given separately by `coact_injective`. -/
+/-- The augmented cobar complex is exact at the cochains of degree $`n + 1`: a cochain with
+zero cobar differential is a cobar differential. No flatness is needed. Injectivity at {lean}`M`
+is given separately by {name}`coact_injective`. -/
 theorem cobarDifferential_exact (n : ℕ) :
     Function.Exact (cobarDifferential R H M n) (cobarDifferential R H M (n + 1)) := by
   intro z
@@ -213,24 +219,25 @@ theorem cobarHom_comp_cobarHom (n : ℕ) :
       ComoduleCat.ofHom_apply, cobarHom_apply, cobarHom_apply]
     exact cobarDifferential_cobarDifferential R H M (n + 1) x
 
-/-- The cobar resolution of a comodule `M`: the complex of cofree comodules
-`M ⊗ H → M ⊗ H ⊗ H → ⋯` with the comodule structure on the last factor and the cobar
-differential. Its term of degree `n` is the cofree comodule on the Hochschild `n`-cochains. -/
+/-- The cobar resolution of a comodule {lean}`M`: the complex of cofree comodules
+$`M \otimes H \to M \otimes H \otimes H \to \cdots` with the comodule structure on the last factor
+and the cobar differential. Its term of degree $`n` is the cofree comodule on the Hochschild
+$`n`-cochains. -/
 -- Exposed so that its terms unfold to cofree comodules on cochains in element-level statements.
 @[expose] noncomputable def cobarResolution : CochainComplex (ComoduleCat.{u, v, max v w} R H) ℕ :=
   CochainComplex.of (fun n ↦ ComoduleCat.cofree R H (hochschildCochains R H M n))
     (fun n ↦ ComoduleCat.ofHom (R := R) (C := H) (cobarHom R H M n))
     (cobarHom_comp_cobarHom R H M)
 
-/-- The term of degree `n` of the cobar resolution is the cofree comodule on the Hochschild
-`n`-cochains. -/
+/-- The term of degree {lean}`n` of the cobar resolution is the cofree comodule on the Hochschild
+{lean}`n`-cochains. -/
 @[simp]
 theorem cobarResolution_X (n : ℕ) :
     (cobarResolution R H M).X n = ComoduleCat.cofree R H (hochschildCochains R H M n) :=
   (rfl)
 
-/-- The differential of the cobar resolution out of degree `n` is the cobar differential out of
-the Hochschild cochains of degree `n + 1`, as a morphism of cofree comodules. -/
+/-- The differential of the cobar resolution out of degree {lean}`n` is the cobar differential out
+of the Hochschild cochains of degree $`n + 1`, as a morphism of cofree comodules. -/
 @[simp]
 theorem cobarResolution_d (n : ℕ) :
     (cobarResolution R H M).d n (n + 1) = ComoduleCat.ofHom (R := R) (C := H) (cobarHom R H M n) :=
@@ -245,7 +252,8 @@ theorem cobarResolution_d_apply (n : ℕ) (x : hochschildCochains R H M (n + 1))
   change ComoduleCat.ofHom (R := R) (C := H) (cobarHom R H M n) x = _
   rw [ComoduleCat.ofHom_apply, cobarHom_apply]
 
-/-- The coaction `M[0] ⟶ cobarResolution M`, the augmentation of the cobar resolution. -/
+/-- The coaction $`M[0] \longrightarrow \operatorname{cobarResolution}(M)`, the augmentation of the
+cobar resolution. -/
 noncomputable def toCobarResolution :
     (CochainComplex.single₀ _).obj (ComoduleCat.of R H M) ⟶ cobarResolution R H M :=
   (CochainComplex.fromSingle₀Equiv _ _).symm
@@ -268,8 +276,8 @@ theorem toCobarResolution_f_zero :
 
 variable [Module.Flat R H]
 
-/-- Over a flat coalgebra, the cobar resolution is a resolution of `M`: its augmentation
-`M[0] ⟶ cobarResolution M` is a quasi-isomorphism. -/
+/-- Over a flat coalgebra, the cobar resolution is a resolution of {lean}`M`: its augmentation
+$`M[0] \longrightarrow \operatorname{cobarResolution}(M)` is a quasi-isomorphism. -/
 instance quasiIso_toCobarResolution : QuasiIso (toCobarResolution R H M) := by
   rw [quasiIso_iff]
   rintro (_ | n)
@@ -328,15 +336,15 @@ theorem cobarDifferential_eq_sum (n : ℕ) :
     rw [hochschildCoface_succ_castSucc_last_tmul]
 
 /-- The Hochschild differential is the cobar differential plus the signed last coface, which
-appends the unit of `H`. -/
+appends the unit of {lean}`H`. -/
 theorem hochschildDifferential_eq_cobarDifferential_add (n : ℕ) :
     hochschildDifferential R H M n =
       cobarDifferential R H M n + (-1 : ℤ) ^ (n + 1) • hochschildCoface R H M n (Fin.last _) := by
   simp only [hochschildDifferential_def, Fin.sum_univ_castSucc, cobarDifferential_eq_sum,
     Fin.val_last, Fin.val_castSucc]
 
-/-- The Hochschild differential of a cochain `x` is its cobar differential plus
-`(-1)ⁿ⁺¹ (x ⊗ 1)`. -/
+/-- The Hochschild differential of a cochain {lean}`x` is its cobar differential plus
+$`(-1)^{n+1} (x \otimes 1)`. -/
 theorem hochschildDifferential_apply_eq_cobarDifferential_add (n : ℕ)
     (x : hochschildCochains R H M n) :
     hochschildDifferential R H M n x =
@@ -346,7 +354,8 @@ theorem hochschildDifferential_apply_eq_cobarDifferential_add (n : ℕ)
     LinearMap.smul_apply, hochschildCoface_last_apply, ← Int.cast_smul_eq_zsmul R]
   simp only [Int.cast_pow, Int.cast_neg, Int.cast_one]
 
-/-- The cobar differential of `x ⊗ 1` is `d' x ⊗ 1 + (-1)ⁿ⁺¹ (x ⊗ 1 ⊗ 1)`. -/
+/-- The cobar differential of $`x \otimes 1` is
+$`d' x \otimes 1 + (-1)^{n+1} (x \otimes 1 \otimes 1)`. -/
 theorem cobarDifferential_succ_tmul_one (n : ℕ) (x : hochschildCochains R H M n) :
     cobarDifferential R H M (n + 1) (x ⊗ₜ[R] (1 : H)) =
       (cobarDifferential R H M n x ⊗ₜ[R] (1 : H) : hochschildCochains R H M (n + 2)) +

@@ -11,30 +11,33 @@ public import TauCeti.Algebra.Coalgebra.Subcomodule.Induced
 public import TauCeti.Algebra.TensorProduct.BaseChange
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import TauCeti.Algebra.Coalgebra.Subcomodule.Comap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complete reducibility descends along scalar extension
 
-Let `C` be a coalgebra over a field `k`, let `V` be a `C`-comodule, and let `A` be a nonzero
-commutative `k`-algebra. If the base-changed comodule `A ⊗[k] V` over `A ⊗[k] C` is completely
-reducible, then so is `V`.
+Let $`C` be a coalgebra over a field $`k`, let $`V` be a $`C`-comodule, and let $`A` be a nonzero
+commutative $`k`-algebra. If the base-changed comodule $`A \otimes_{k} V` over $`A \otimes_{k} C` is
+completely reducible, then so is $`V`.
 
 Consequently linear reductivity of a coalgebra descends from any field extension. For coordinate
-Hopf algebras this is the statement that an affine group over `k` is linearly reductive as soon as
+Hopf algebras this is the statement that an affine group over $`k` is linearly reductive as soon as
 it becomes linearly reductive over some extension field; this is how linear reductivity of groups
 which are only diagonalizable after extension, such as non-split tori, is reached.
 
 ## Main declarations
 
-* `TauCeti.Comodule.IsCompletelyReducible.of_baseChange`: complete reducibility of
-  `A ⊗[k] V` over `A ⊗[k] C` implies complete reducibility of `V` over `C`.
-* `TauCeti.Coalgebra.IsLinearlyReductive.of_baseChange`: linear reductivity of `K ⊗[k] C`
-  over a field extension `K` implies linear reductivity of `C`.
+* {forward}`TauCeti.Comodule.IsCompletelyReducible.of_baseChange`: complete reducibility of
+  $`A \otimes_{k} V` over $`A \otimes_{k} C` implies complete reducibility of $`V` over $`C`.
+* {forward}`TauCeti.Coalgebra.IsLinearlyReductive.of_baseChange`: linear reductivity of
+  $`K \otimes_{k} C` over a field extension $`K` implies linear reductivity of $`C`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 12.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Section 3.2.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 12.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Section 3.2.
 -/
 
 public section
@@ -52,8 +55,8 @@ variable [Field k] [AddCommMonoid C] [Module k C] [Coalgebra k C]
 variable [AddCommMonoid V] [Module k V] [Comodule k C V]
 variable [CommRing A] [Algebra k A]
 
-/-- Pairing the scalar factor against a `k`-linear functional `l : A → k` intertwines the
-base-changed coaction on `A ⊗[k] V` with the original coaction on `V`. -/
+/-- Pairing the scalar factor against a {lean}`k`-linear functional $`l : A \to k` intertwines the
+base-changed coaction on $`A \otimes_{k} V` with the original coaction on {lean}`V`. -/
 private theorem coact_lid_rTensor (l : A →ₗ[k] k) (x : A ⊗[k] V) :
     letI := Comodule.baseChange (R := k) (H := C) (M := V) A
     coact (R := k) (C := C) (M := V) (TensorProduct.lid k V (l.rTensor V x)) =
@@ -65,8 +68,9 @@ private theorem coact_lid_rTensor (l : A →ₗ[k] k) (x : A ⊗[k] V) :
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a v => simp
 
-/-- The `k`-linear endomorphism `v ↦ (l ⊗ id) (π (1 ⊗ v))` of `V` obtained from an endomorphism
-`π` of the base-changed comodule and a `k`-linear functional `l : A → k`. -/
+/-- The {lean}`k`-linear endomorphism $`v \mapsto (l \otimes id) (\pi (1 \otimes v))` of {lean}`V`
+obtained from an endomorphism {lean}`π` of the base-changed comodule and a {lean}`k`-linear
+functional $`l : A \to k`. -/
 private noncomputable def descendLinearMap (l : A →ₗ[k] k) (π : A ⊗[k] V →ₗ[A] A ⊗[k] V) :
     V →ₗ[k] V :=
   (TensorProduct.lid k V).toLinearMap ∘ₗ l.rTensor V ∘ₗ π.restrictScalars k ∘ₗ
@@ -76,8 +80,8 @@ private theorem descendLinearMap_apply (l : A →ₗ[k] k) (π : A ⊗[k] V →�
     descendLinearMap A l π v = TensorProduct.lid k V (l.rTensor V (π ((1 : A) ⊗ₜ[k] v))) :=
   rfl
 
-/-- If `π` is a comodule endomorphism of `A ⊗[k] V`, then `v ↦ (l ⊗ id) (π (1 ⊗ v))` is a
-comodule endomorphism of `V`. -/
+/-- If {lean}`π` is a comodule endomorphism of $`A \otimes_{k} V`, then
+$`v \mapsto (l \otimes id) (\pi (1 \otimes v))` is a comodule endomorphism of {lean}`V`. -/
 private noncomputable def descendHom (l : A →ₗ[k] k)
     (π : letI := Comodule.baseChange (R := k) (H := C) (M := V) A
       Hom A (A ⊗[k] C) (A ⊗[k] V) (A ⊗[k] V)) :
@@ -108,9 +112,10 @@ private theorem descendHom_apply (l : A →ₗ[k] k)
   let _ := Comodule.baseChange (R := k) (H := C) (M := V) A
   rw [← Hom.coe_toLinearMap, descendHom_toLinearMap, descendLinearMap_apply, Hom.coe_toLinearMap]
 
-/-- **Complete reducibility descends along scalar extension.** If `A` is a nonzero commutative
-algebra over the field `k` and the base-changed comodule `A ⊗[k] V` over `A ⊗[k] C` is completely
-reducible, then `V` is completely reducible over `C`. -/
+/-- *Complete reducibility descends along scalar extension.* If {lean}`A` is a nonzero commutative
+algebra over the field {lean}`k` and the base-changed comodule $`A \otimes_{k} V` over
+$`A \otimes_{k} C` is completely reducible, then {lean}`V` is completely reducible over {lean}`C`.
+-/
 theorem IsCompletelyReducible.of_baseChange [Nontrivial A]
     (h : letI := Comodule.baseChange (R := k) (H := C) (M := V) A
       IsCompletelyReducible A (A ⊗[k] C) (A ⊗[k] V)) :
@@ -160,11 +165,12 @@ variable {k : Type u} {C : Type v} (K : Type x)
 variable [Field k] [AddCommMonoid C] [Module k C] [Coalgebra k C]
 variable [Field K] [Algebra k K]
 
-/-- **Linear reductivity descends along field extensions.** If the scalar extension `K ⊗[k] C`
-of a coalgebra to an extension field `K` is linearly reductive, then so is `C`.
+/-- *Linear reductivity descends along field extensions.* If the scalar extension $`K \otimes_{k} C`
+of a coalgebra to an extension field {lean}`K` is linearly reductive, then so is {lean}`C`.
 
-Linear reductivity of `K ⊗[k] C` is only required for carriers in the universe of `K`, which by
-`TauCeti.Coalgebra.IsLinearlyReductive.isCompletelyReducible` covers every universe. -/
+Linear reductivity of $`K \otimes_{k} C` is only required for carriers in the universe of {lean}`K`,
+which by {name}`TauCeti.Coalgebra.IsLinearlyReductive.isCompletelyReducible` covers every universe.
+-/
 theorem IsLinearlyReductive.of_baseChange
     (h : IsLinearlyReductive.{x, max x v, x} K (K ⊗[k] C)) :
     IsLinearlyReductive.{u, v, w} k C := by

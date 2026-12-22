@@ -9,29 +9,37 @@ public import TauCeti.Algebra.Cluster.Seed.Laurent.Basic
 public import TauCeti.Algebra.Cluster.Seed.Reindex
 public import TauCeti.Algebra.Cluster.Seed.Word
 public import TauCeti.Algebra.Cluster.UpperBound.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Upper bounds of realized cluster seeds
 
-The upper bound is the intersection of the initial chart and every admitted adjacent
-chart, with the same choice of frozen inverses in each chart. In a total mutation
-family this agrees with `Mutation.upperBound`. Thus three-chart inclusions in that family
-identify the upper bound with the intersection of the charts along all mutation words
+The upper bound is the intersection of the initial chart and every admitted adjacent chart, with the
+same choice of frozen inverses in each chart. In a total mutation family this agrees with
+{name (full := TauCeti.Mutation.upperBound)}`Mutation.upperBound`. Thus three-chart inclusions in
+that family identify the upper bound with the intersection of the charts along all mutation words
 and give Laurent membership of their coordinates.
 
-The upper bound is preserved by simultaneous relabelling (`upperBound_reindex`,
-`upperBound_reindex_image`), morphisms of coefficient systems (`upperBound_mapCoefficients`), and
-injective local ambient algebra maps (`upperBound_map`).
+The upper bound is preserved by simultaneous relabelling
+({forward (full := TauCeti.Seed.upperBound_reindex)}`upperBound_reindex`,
+{forward (full := TauCeti.Seed.upperBound_reindex_image)}`upperBound_reindex_image`), morphisms of
+coefficient systems
+({forward (full := TauCeti.Seed.upperBound_mapCoefficients)}`upperBound_mapCoefficients`), and
+injective local ambient algebra maps
+({forward (full := TauCeti.Seed.upperBound_map)}`upperBound_map`).
 
 An inclusion of the upper bound in the image of an embedded algebra gives an injective
 realization map. The map is an isomorphism when the upper bound contains algebra generators.
 
 The initial and adjacent chart intersection follows Berenstein–Fomin–Zelevinsky,
-*Cluster algebras III: Upper bounds and double Bruhat cells*, Definition 1.1.
+_Cluster algebras III: Upper bounds and double Bruhat cells_, Definition 1.1.
 For invariance and the intersection of reachable charts, see Theorem 1.5 and
 Corollaries 1.7 and 1.9 of that work, and Berenstein–Zelevinsky,
-*Quantum cluster algebras*, Theorem 5.1 and the intersection formula following it.
-The word argument uses the order-theoretic upper-bound lemmas of `TauCeti.Mutation`.
+_Quantum cluster algebras_, Theorem 5.1 and the intersection formula following it.
+The word argument uses the order-theoretic lemmas about {name}`TauCeti.Mutation.upperBound`
+in {module}`TauCeti.Algebra.Cluster.UpperBound.Lattice`.
 -/
 
 public section
@@ -162,7 +170,7 @@ variable {I' K' : Type*} [Fintype I'] [DecidableEq I'] [DecidableEq K']
   {row' : K' ↪ I'} (eI : I ≃ I') (eK : K ≃ K') (hr : ∀ k, eI (row k) = row' (eK k))
 
 /-- Simultaneous relabelling pulls back the frozen inverse set of the upper bound along
-`frozenEquiv`. -/
+{name}`frozenEquiv`. -/
 @[simp]
 theorem upperBound_reindex (s : Seed c row u B)
     (S' : Set {i : I' // i ∉ Set.range row'}) :
@@ -182,7 +190,7 @@ theorem upperBound_reindex (s : Seed c row u B)
     exact hx k t ((isMutation_reindex_iff eI eK hr).mp ht')
 
 /-- Simultaneous relabelling preserves the upper bound when the frozen inverse set is
-transported by `frozenEquiv`. -/
+transported by {name}`frozenEquiv`. -/
 theorem upperBound_reindex_image (s : Seed c row u B)
     (S : Set {i : I // i ∉ Set.range row}) :
     (reindex eI eK hr s).upperBound (frozenEquiv eI eK hr '' S) = s.upperBound S := by
@@ -207,8 +215,9 @@ section Realization
 
 variable {A : Type*} [CommSemiring A] [Algebra R A] [Algebra A B] [IsScalarTower R A B]
 
-/-- Restricting the ambient inclusion `A → B` when `s.upperBound S ≤ range (A → B)` gives an
-injective `R`-algebra homomorphism `s.upperBound S →ₐ[R] A`. -/
+/-- Restricting the ambient inclusion $`A \to B` when
+{lean}`s.upperBound S ≤ (IsScalarTower.toAlgHom R A B).range` gives an injective {lean}`R`-algebra
+homomorphism {lean}`s.upperBound S →ₐ[R] A`. -/
 noncomputable def upperBoundToRing (s : Seed c row u B)
     (S : Set {i : I // i ∉ Set.range row})
     (hinj : Function.Injective (algebraMap A B))
@@ -217,7 +226,8 @@ noncomputable def upperBoundToRing (s : Seed c row u B)
   ((AlgEquiv.ofInjective (IsScalarTower.toAlgHom R A B) hinj).symm.toAlgHom).comp
     (Subalgebra.inclusion hle)
 
-/-- Applying `algebraMap A B` after `upperBoundToRing` recovers the subtype inclusion into `B`. -/
+/-- Applying {lean}`algebraMap A B` after {name}`upperBoundToRing` recovers the subtype inclusion
+into {lean}`B`. -/
 @[simp]
 theorem algebraMap_upperBoundToRing (s : Seed c row u B)
     (S : Set {i : I // i ∉ Set.range row})
@@ -229,7 +239,7 @@ theorem algebraMap_upperBoundToRing (s : Seed c row u B)
     AlgEquiv.apply_symm_apply (AlgEquiv.ofInjective (IsScalarTower.toAlgHom R A B) hinj)
       ⟨z, hle z.property⟩
 
-/-- `upperBoundToRing` is injective. -/
+/-- {name}`upperBoundToRing` is injective. -/
 theorem upperBoundToRing_injective (s : Seed c row u B)
     (S : Set {i : I // i ∉ Set.range row})
     (hinj : Function.Injective (algebraMap A B))
@@ -240,7 +250,7 @@ theorem upperBoundToRing_injective (s : Seed c row u B)
   have := congrArg (algebraMap A B) hxy
   simpa only [algebraMap_upperBoundToRing] using this
 
-/-- On an initial coordinate `x_i ∈ A`, `upperBoundToRing` evaluates to `x_i`. -/
+/-- On an initial coordinate $`x_i \in A`, {name}`upperBoundToRing` evaluates to $`x_i`. -/
 theorem upperBoundToRing_coordinate (s : Seed c row u B)
     (S : Set {i : I // i ∉ Set.range row})
     (hinj : Function.Injective (algebraMap A B))
@@ -250,8 +260,9 @@ theorem upperBoundToRing_coordinate (s : Seed c row u B)
       ⟨(s.chart.monomial (Finsupp.single i 1) : B), s.coordinate_mem_upperBound S i⟩ = r :=
   hinj ((s.algebraMap_upperBoundToRing S hinj hle _).trans hr.symm)
 
-/-- If an `R`-algebra generating set of `A` lies in `s.upperBound S`, and `s.upperBound S ≤ A`,
-then `s.upperBound S` equals the image of `A` in `B`. -/
+/-- If an {lean}`R`-algebra generating set of {lean}`A` lies in {lean}`s.upperBound S`, and
+{lean}`s.upperBound S ≤ (IsScalarTower.toAlgHom R A B).range`, then {lean}`s.upperBound S` equals
+the image of {lean}`A` in {lean}`B`. -/
 theorem upperBound_eq_range_of_adjoin_eq_top (s : Seed c row u B)
     (S : Set {i : I // i ∉ Set.range row})
     (hle : s.upperBound S ≤ (IsScalarTower.toAlgHom R A B).range)
@@ -272,8 +283,9 @@ theorem upperBound_eq_range_of_adjoin_eq_top (s : Seed c row u B)
   · simp only [map_mul] at ha hb ⊢
     exact Subalgebra.mul_mem _ ha hb
 
-/-- When `s.upperBound S ≤ A` and an `R`-algebra generating set of `A` lies in `s.upperBound S`,
-the upper bound is isomorphic to `A` as an `R`-algebra. -/
+/-- When {lean}`s.upperBound S ≤ (IsScalarTower.toAlgHom R A B).range` and an {lean}`R`-algebra
+generating set of {lean}`A` lies in {lean}`s.upperBound S`, the upper bound is isomorphic to
+{lean}`A` as an {lean}`R`-algebra. -/
 noncomputable def upperBoundEquivOfAdjoinEqTop (s : Seed c row u B)
     (S : Set {i : I // i ∉ Set.range row})
     (hinj : Function.Injective (algebraMap A B))
@@ -287,7 +299,7 @@ noncomputable def upperBoundEquivOfAdjoinEqTop (s : Seed c row u B)
         (s.upperBound_eq_range_of_adjoin_eq_top S hle hT hmem).symm ▸ ⟨r, rfl⟩
       exact ⟨⟨algebraMap A B r, hr⟩, hinj (s.algebraMap_upperBoundToRing S hinj hle _)⟩⟩
 
-/-- Applying `upperBoundEquivOfAdjoinEqTop` agrees with `upperBoundToRing`. -/
+/-- Applying {name}`upperBoundEquivOfAdjoinEqTop` agrees with {name}`upperBoundToRing`. -/
 @[simp]
 theorem upperBoundEquivOfAdjoinEqTop_apply (s : Seed c row u B)
     (S : Set {i : I // i ∉ Set.range row})
@@ -298,7 +310,8 @@ theorem upperBoundEquivOfAdjoinEqTop_apply (s : Seed c row u B)
     s.upperBoundEquivOfAdjoinEqTop S hinj hle hT hmem z = s.upperBoundToRing S hinj hle z :=
   (rfl)
 
-/-- The inverse of `upperBoundEquivOfAdjoinEqTop` sends `r ∈ A` to its image in `B`. -/
+/-- The inverse of {name}`upperBoundEquivOfAdjoinEqTop` sends $`r \in A` to its image in {lean}`B`.
+-/
 @[simp]
 theorem coe_upperBoundEquivOfAdjoinEqTop_symm_apply (s : Seed c row u B)
     (S : Set {i : I // i ∉ Set.range row})
@@ -386,7 +399,7 @@ theorem coordinate_foldl_mem_chartAlgebra_of_local (v : V) (p w : List K) (i : I
 
 end Total
 
-/-- If the upper bound with frozen inverse set `S` is invariant along reachability, it is
+/-- If the upper bound with frozen inverse set {lean}`S` is invariant along reachability, it is
 the intersection of the reachable charts with those same inverses. -/
 theorem upperBound_eq_iInf_chartAlgebra_reachable_of_invariant (s : Seed c row u B)
     (S : Set {i : I // i ∉ Set.range row})

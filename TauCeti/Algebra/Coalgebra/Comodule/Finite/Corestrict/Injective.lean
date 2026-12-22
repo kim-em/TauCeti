@@ -11,12 +11,14 @@ import TauCeti.CategoryTheory.Functor.EpiMono
 import TauCeti.Algebra.Coalgebra.Comodule.Finite.Corestrict.Surjective
 import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Transport
 
+set_option doc.verso true
+
 /-!
 # Detecting coalgebra inclusions by corestriction
 
 A coalgebra map is injective exactly when corestriction on finite comodules is full
 and every subobject of a corestricted object lifts over that object. This is the
-coalgebra version of Deligne–Milne, *Tannakian categories*, Proposition 2.21(a).
+coalgebra version of Deligne–Milne, _Tannakian categories_, Proposition 2.21(a).
 
 In fact the lifting condition alone implies injectivity. If a matrix coefficient maps
 to zero, its vector lies in the kernel of the corresponding coefficient map after
@@ -82,7 +84,7 @@ theorem injective_of_subobject_closed (f : C →ₗc[k] D)
   rw [← hy]
   exact (Comodule.matrixCoefficient_map j.hom φ (e.inv y)).trans (by rw [hz]; simp)
 
-/-- **Injectivity criterion for coalgebra maps.** Corestriction is full and lifts
+/-- *Injectivity criterion for coalgebra maps.* Corestriction is full and lifts
 every subobject over its ambient object exactly for injective coalgebra maps. -/
 theorem injective_iff_full_and_subobject_closed (f : C →ₗc[k] D) :
     Function.Injective f ↔ (corestrict.{u, v, w, max u x} f).Full ∧

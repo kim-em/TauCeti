@@ -7,30 +7,33 @@ module
 
 public import TauCeti.Algebra.Coalgebra.Comodule.MonoidAlgebra.Basic
 
+set_option doc.verso true
+
 /-!
 # Regular one-cocycles of diagonalizable groups
 
-For a comodule `V` over `R[G]`, a regular one-cochain is a tensor `b : V ⊗ R[G]`.
-The cocycle identity is `b(gh) = b(g) + g • b(h)`, expressed using comultiplication
-and the coaction. Every such cocycle is a coboundary `b(g) = v - g • v`.
-The coefficient of the identity character in `b` gives a canonical choice of `v`;
+For a comodule $`V` over $`R[G]`, a regular one-cochain is a tensor $`b : V \otimes R[G]`.
+The cocycle identity is $`b(gh) = b(g) + g \cdot b(h)`, expressed using comultiplication
+and the coaction. Every such cocycle is a coboundary $`b(g) = v - g \cdot v`.
+The coefficient of the identity character in $`b` gives a canonical choice of $`v`;
 its invariant weight component vanishes. This proves the vector-group complement
 calculation used when conjugating tori in solvable affine groups.
 
 The result works over any commutative semiring with an additive group of coefficients,
 with no finiteness, smoothness, or characteristic restriction.
-In the group-scheme interpretation `G` is an abelian group
-of characters; the calculation itself only needs an index type with a distinguished `1`.
+In the group-scheme interpretation $`G` is an abelian group
+of characters; the calculation itself only needs an index type with a distinguished $`1`.
 In particular it includes diagonalizable groups that are nonreduced in positive
 characteristic. These are regular cocycles, not arbitrary cocycles of rational-point groups.
 
-The proof uses `Comodule.monoidCoeff`, `Comodule.coact_comp_tensorComponent`, and the
-weight projections from `Comodule.MonoidAlgebra.Basic`.
+The proof uses {name (full := TauCeti.Comodule.monoidCoeff)}`Comodule.monoidCoeff`,
+{name (full := TauCeti.Comodule.coact_comp_tensorComponent)}`Comodule.coact_comp_tensorComponent`,
+and the weight projections from {module}`TauCeti.Algebra.Coalgebra.Comodule.MonoidAlgebra.Basic`.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §3.2.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.4 (rational cohomology).
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §3.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.4 (rational cohomology).
 -/
 
 public section
@@ -44,8 +47,8 @@ universe u v w
 variable {R : Type u} [CommSemiring R] {G : Type v} [One G]
   {V : Type w} [AddCommMonoid V] [Module R V] [Comodule R (MonoidAlgebra R G) V]
 
-/-- The regular one-cocycle identity `b(gh) = b(g) + g • b(h)`, expressed in
-`V ⊗ (R[G] ⊗ R[G])` using the comultiplication and the coaction. -/
+/-- The regular one-cocycle identity $`b(gh) = b(g) + g \cdot b(h)`, expressed in
+$`V \otimes (R[G] \otimes R[G])` using the comultiplication and the coaction. -/
 def IsRegularCocycle₁ (b : V ⊗[R] MonoidAlgebra R G) : Prop :=
   Coalgebra.comul.lTensor V b =
     TensorProduct.assoc R V (MonoidAlgebra R G) (MonoidAlgebra R G)
@@ -62,14 +65,14 @@ theorem isRegularCocycle₁_iff (b : V ⊗[R] MonoidAlgebra R G) :
 
 variable {V : Type w} [AddCommGroup V] [Module R V] [Comodule R (MonoidAlgebra R G) V]
 
-/-- The regular coboundary map, sending `v` to the cochain `g ↦ v - g • v`. -/
+/-- The regular coboundary map, sending $`v` to the cochain $`g \mapsto v - g \cdot v`. -/
 noncomputable def regularCoboundary : V →ₗ[R] V ⊗[R] MonoidAlgebra R G :=
   (TensorProduct.mk R V (MonoidAlgebra R G)).flip (MonoidAlgebra.single 1 1) -
     coact (R := R) (C := MonoidAlgebra R G)
 
 /-- A regular coboundary is the constant cochain minus the coaction.
 
-This is not a `simp` lemma: keeping `regularCoboundary` folded lets the coefficient
+This is not a {tactic}`simp` lemma: keeping {name}`regularCoboundary` folded lets the coefficient
 and cocycle simp lemmas apply. -/
 theorem regularCoboundary_apply (v : V) :
     regularCoboundary (R := R) (G := G) v =

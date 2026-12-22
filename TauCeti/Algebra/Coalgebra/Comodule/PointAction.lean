@@ -9,34 +9,38 @@ public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.PointsAction
 import TauCeti.Algebra.Coalgebra.Comodule.Evaluation
 import TauCeti.RingTheory.FiniteType.PointSeparation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Detecting comodule fixed vectors on geometric points
 
-Let `H` be a reduced commutative bialgebra of finite type over a field `k`, and let `M` be an
-`H`-comodule. A vector `m : M` is fixed by the coaction if and only if every point of `H` valued in
-an algebraically closed extension fixes `1 ⊗ m` in the scalar extension.
+Let $`H` be a reduced commutative bialgebra of finite type over a field $`k`, and let $`M` be an
+$`H`-comodule. A vector $`m : M` is fixed by the coaction if and only if every point of $`H` valued
+in an algebraically closed extension fixes $`1 \otimes m` in the scalar extension.
 
 The reverse implication is the substantive one. Evaluating the pointwise fixed-vector equation
 against every linear functional shows that every geometric point takes the corresponding matrix
-coefficient of `m` to its trivial-comodule value. Reduced finite-type point separation then
-identifies those coefficients in `H`. A finite-dimensional subspace containing the single tensor
-`coact m - m ⊗ 1` has enough coordinate functionals to show that this tensor vanishes.
+coefficient of $`m` to its trivial-comodule value. Reduced finite-type point separation then
+identifies those coefficients in $`H`. A finite-dimensional subspace containing the single tensor
+$`\operatorname{coact}(m) - m \otimes 1` has enough coordinate functionals to show that this tensor
+vanishes.
 
 The representation-level restatements live in
-`TauCeti.Algebra.AlgebraicGroup.Representation.PointsAction.Basic`. This criterion is the bridge
-in the Kolchin induction: a common fixed vector obtained from the geometric point representation is
-thereby promoted to a fixed vector of the comodule itself.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Representation.PointsAction.Basic`. This criterion
+is the bridge in the Kolchin induction: a common fixed vector obtained from the geometric point
+representation is thereby promoted to a fixed vector of the comodule itself.
 
 ## Main declarations
 
-* `TauCeti.Comodule.coact_eq_tmul_one_iff_forall_endOfPoint_tmul_eq`: geometric-point detection of
-  a fixed vector for a bialgebra comodule.
+* {forward}`TauCeti.Comodule.coact_eq_tmul_one_iff_forall_endOfPoint_tmul_eq`: geometric-point
+  detection of a fixed vector for a bialgebra comodule.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
 -/
 
 public section

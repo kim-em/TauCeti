@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.Bialgebra.TensorProduct
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Symmetric
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.MatrixCoefficient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bialgebra laws detected by finite comodules
@@ -19,12 +22,13 @@ left unitor and flip to associativity, a left unit and commutativity on the coal
 For a coalgebra that is projective over a commutative semiring, every element is tested using
 a finite regular subcomodule and its counit; over a field, projectivity is automatic.
 
-`FGComoduleCat.TensorPresentation` records the tensor objects and their module
-identifications. `TensorPresentation.CoefficientCompatibility` asks that the three ordinary
-linear equivalences lift to comodule isomorphisms and that coefficients obey the supplied
-multiplication and unit formulas. No rigidity or antipode is needed.
+{forward (full := TauCeti.FGComoduleCat.TensorPresentation)}`FGComoduleCat.TensorPresentation`
+records the tensor objects and their module identifications.
+{forward (full := TauCeti.FGComoduleCat.TensorPresentation.CoefficientCompatibility)}`TensorPresentation.CoefficientCompatibility`
+asks that the three ordinary linear equivalences lift to comodule isomorphisms and that coefficients
+obey the supplied multiplication and unit formulas. No rigidity or antipode is needed.
 
-The argument is the verification of the algebra laws in Deligne–Milne, *Tannakian categories*,
+The argument is the verification of the algebra laws in Deligne–Milne, _Tannakian categories_,
 Proposition 2.16 and the proof of Theorem 2.11, before constructing the antipode.
 -/
 
@@ -95,13 +99,13 @@ theorem tensorVector_ext {V : Type*} [AddCommMonoid V] [Module K V]
 The algebra laws are conclusions, rather than fields: the coherence hypotheses concern only
 comodule isomorphisms with the ordinary underlying associator, left unitor and flip. -/
 structure CoefficientCompatibility (μ : B ⊗[K] B →ₗ[K] B) (e : B) : Prop where
-  /-- Pure tensor coefficients are multiplied by `μ`. -/
+  /-- Pure tensor coefficients are multiplied by {lean}`μ`. -/
   tensor_coefficient (M N : FGComoduleCat.{u, v, v} K B)
       (φ : Module.Dual K M) (ψ : Module.Dual K N) (m : M) (n : N) :
     Comodule.matrixCoefficient (C := B) (T.tensorFunctional φ ψ) (T.tensorVector m n) =
       μ (Comodule.matrixCoefficient (C := B) φ m ⊗ₜ[K]
         Comodule.matrixCoefficient (C := B) ψ n)
-  /-- The coefficient of the unit vector against the unit coordinate is `e`. -/
+  /-- The coefficient of the unit vector against the unit coordinate is {lean}`e`. -/
   unit_coefficient :
     Comodule.matrixCoefficient (C := B) T.unitEquiv.toLinearMap (T.unitEquiv.symm 1) = e
   /-- The ordinary associator is a comodule isomorphism. -/
@@ -237,9 +241,9 @@ namespace TensorPresentation.CoefficientCompatibility
 variable {T : TensorPresentation (K := K) (B := B)}
 variable {μ : B ⊗[K] B →ₗ[K] B} {e : B} (h : T.CoefficientCompatibility μ e)
 
-/-- The commutative semiring with multiplication `μ` and unit `e`, retaining the original additive
-monoid. The scalar algebra is constructed separately so its module is the original one too.
-The body is exposed to identify its additive operations with those of the input module. -/
+/-- The commutative semiring with multiplication {lean}`μ` and unit {lean}`e`, retaining the
+original additive monoid. The scalar algebra is constructed separately so its module is the original
+one too. The body is exposed to identify its additive operations with those of the input module. -/
 @[instance_reducible, expose]
 noncomputable def commSemiring : CommSemiring B where
   __ := (inferInstance : AddCommMonoid B)
@@ -294,10 +298,10 @@ variable {μ : B ⊗[K] B →ₗc[K] B} {η : K →ₗc[K] B}
 variable (h : T.CoefficientCompatibility μ.toLinearMap (η 1))
 
 /-- A coherent coefficient tensor with coalgebra multiplication and unit defines a commutative
-bialgebra. Install `h.commSemiring` and then `h.bialgebra`; its coalgebra and scalar action are the
-original ones, and its multiplication and unit are characterized by `commSemiring_mul` and
-`commSemiring_one`. Its body is exposed to identify the parent module and coalgebra
-with the input. -/
+bialgebra. Install {lean}`h.commSemiring` and then {lean}`h.bialgebra`; its coalgebra and scalar
+action are the original ones, and its multiplication and unit are characterized by
+{name}`commSemiring_mul` and {name}`commSemiring_one`. Its body is exposed to identify the parent
+module and coalgebra with the input. -/
 @[instance_reducible, expose]
 noncomputable def bialgebra : letI := h.commSemiring; Bialgebra K B := by
   letI := h.commSemiring
@@ -363,7 +367,7 @@ variable {μ : B ⊗[K] B →ₗ[K] B} {e : B} (h : T.CoefficientCompatibility �
 
 /-- The commutative ring obtained from the constructed semiring when the original additive
 monoid is a group. Its exposed body retains the original additive group and the multiplication
-and unit of `commSemiring`. -/
+and unit of {name}`commSemiring`. -/
 @[instance_reducible, expose]
 noncomputable def commRing : CommRing B where
   __ := h.commSemiring

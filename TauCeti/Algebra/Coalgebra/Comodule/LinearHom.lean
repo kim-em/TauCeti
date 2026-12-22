@@ -14,30 +14,34 @@ public import TauCeti.LinearAlgebra.LinearMap.BaseChange
 import TauCeti.LinearAlgebra.TensorProduct.Hom
 import TauCeti.RingTheory.TensorProduct.IsBaseChange
 
+set_option doc.verso true
+
 /-!
 # Linear Hom comodules
 
-For comodules `M` and `N` over a Hopf algebra, with `M` finite projective,
-`Hom_R(M,N)` is a comodule by transport from the diagonal tensor comodule `M* ⊗ N`.
-On algebra-valued points its action is `f ↦ g_N ∘ f ∘ g_M⁻¹`. In particular, taking
-`N = M` gives the conjugation representation on endomorphisms, used to construct
-representations with prescribed normal kernels. For a commutative Hopf algebra, the fixed
-vectors are exactly the comodule morphisms. Postcomposition by a comodule morphism
-is colinear on these Hom spaces. Surjectivity on its invariant vectors lifts the identity
-to an equivariant section, connecting exactness of invariants with splitting.
+For comodules $`M` and $`N` over a Hopf algebra, with $`M` finite projective,
+$`\operatorname{Hom}_R(M,N)` is a comodule by transport from the diagonal tensor comodule
+$`M^* \otimes N`. On algebra-valued points its action is $`f \mapsto g_N \circ f \circ g_M^{-1}`. In
+particular, taking $`N = M` gives the conjugation representation on endomorphisms, used to construct
+representations with prescribed normal kernels. For a commutative Hopf algebra, the fixed vectors
+are exactly the comodule morphisms. Postcomposition by a comodule morphism is colinear on these Hom
+spaces. Surjectivity on its invariant vectors lifts the identity to an equivariant section,
+connecting exactness of invariants with splitting.
 
-The order `M* ⊗ N` is part of this construction. Over a noncommutative Hopf algebra,
-swapping it to `N ⊗ M*` need not be colinear, and the identity endomorphism need not be
+The order $`M^* \otimes N` is part of this construction. Over a noncommutative Hopf algebra,
+swapping it to $`N \otimes M^*` need not be colinear, and the identity endomorphism need not be
 fixed in the former. The fixed-morphism characterization below therefore retains
 commutative coefficients.
 
-The construction uses `Comodule.dual`, `Comodule.tensor`, `Comodule.Transport` and Mathlib's
-`dualTensorHomEquiv`; the point formula uses the existing inverse-point evaluation identity.
+The construction uses {name (full := TauCeti.Comodule.dual)}`Comodule.dual`,
+{name (full := TauCeti.Comodule.tensor)}`Comodule.tensor`,
+{name (full := TauCeti.Comodule.Transport)}`Comodule.Transport` and Mathlib's
+{name}`dualTensorHomEquiv`; the point formula uses the existing inverse-point evaluation identity.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* J. S. Milne, *Algebraic Groups* (2017), §4.a and §5.c.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* J. S. Milne, _Algebraic Groups_ (2017), §4.a and §5.c.
 -/
 
 public section

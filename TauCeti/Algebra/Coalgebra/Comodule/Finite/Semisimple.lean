@@ -7,20 +7,23 @@ module
 
 public import Mathlib.LinearAlgebra.Semisimple
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semisimple endomorphisms of bundled finite comodules
 
-Over a commutative ring, the bundled finitely generated comodule `FGComoduleCat.of N`
-reconstructs its additive group from its module structure. So semisimplicity of an endomorphism
-on the bundled object and on the unbundled comodule `N` use different additive-group instances.
-This file records that the two statements agree, so callers need not rebuild the
-`@`-explicit transport.
+Over a commutative ring, the bundled finitely generated comodule {name}`TauCeti.FGComoduleCat.of`
+applied to $`N` reconstructs its additive group from its module structure. So semisimplicity of an
+endomorphism on the bundled object and on the unbundled comodule $`N` use different additive-group
+instances. This file records that the two statements agree, so callers need not rebuild the
+{kw (of := Lean.Parser.Term.explicit)}`@`-explicit transport.
 
 ## Main declarations
 
-* `TauCeti.isSemisimple_fgComoduleCatOf_iff`: semisimplicity of an endomorphism on
-  `FGComoduleCat.of N` agrees with semisimplicity on `N`.
+* {forward}`TauCeti.isSemisimple_fgComoduleCatOf_iff`: semisimplicity of an endomorphism on
+  {name}`TauCeti.FGComoduleCat.of` applied to $`N` agrees with semisimplicity on $`N`.
 -/
 
 public section

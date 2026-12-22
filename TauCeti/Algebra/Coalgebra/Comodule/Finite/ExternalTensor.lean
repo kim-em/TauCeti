@@ -9,22 +9,25 @@ public import Mathlib.RingTheory.TensorProduct.Finite
 public import TauCeti.Algebra.Coalgebra.Comodule.ExternalTensor
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Basic
 
+set_option doc.verso true
+
 /-!
 # External tensor products of finite comodules
 
-The external tensor product is a bifunctor from finite `B`-comodules and finite `C`-comodules
-to finite `B ⊗[R] C`-comodules. Composing it with corestriction along a coalgebra map
-`f : B ⊗[R] C →ₗc[R] D` gives `D`-coactions on the tensor products of the underlying modules,
+The external tensor product is a bifunctor from finite $`B`-comodules and finite $`C`-comodules to
+finite $`B \otimes_{R} C`-comodules. Composing it with corestriction along a coalgebra map $`f` from
+$`B \otimes_{R} C` to $`D` gives $`D`-coactions on the tensor products of the underlying modules,
 natural in both comodule maps. The coaction is characterized by
-`TauCeti.Comodule.externalTensor_coact`, `of_coact`, and the `corestrict_obj_coact` formula from
-`TauCeti.Algebra.Coalgebra.Comodule.Finite.Corestrict.Basic`; the underlying maps are ordinary
-tensor products.
+{name}`TauCeti.Comodule.externalTensor_coact`, {name}`TauCeti.FGComoduleCat.of_coact`, and the
+{name (scope := "TauCeti.Algebra.Coalgebra.Comodule.Finite.Corestrict.Basic")}`TauCeti.FGComoduleCat.corestrict_obj_coact`
+formula from {module -checked}`TauCeti.Algebra.Coalgebra.Comodule.Finite.Corestrict.Basic`; the
+underlying maps are ordinary tensor products.
 
 This construction needs neither multiplication on the coalgebras nor a field assumption.
 
 ## References
 
-* M. Sweedler, *Hopf Algebras*, Chapter 2.
+* M. Sweedler, _Hopf Algebras_, Chapter 2.
 -/
 
 public section
@@ -94,8 +97,9 @@ variable (R B C)
 
 /-- External tensor product as a bifunctor on finite comodules.
 
-For a coalgebra map `f : B ⊗[R] C →ₗc[R] D`, composing with `corestrict f` gives natural
-`D`-coactions on every tensor product of a finite `B`-comodule and a finite `C`-comodule. -/
+For a coalgebra map $`f` from $`B \otimes_{R} C` to $`D`, composing with
+$`\operatorname{corestrict}(f)` gives natural $`D`-coactions on every tensor product of a finite
+{lean}`B`-comodule and a finite {lean}`C`-comodule. -/
 @[expose]
 noncomputable def externalTensorBifunctor :
     FGComoduleCat.{u, v, x} R B × FGComoduleCat.{u, w, x} R C ⥤

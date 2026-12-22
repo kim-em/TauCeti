@@ -8,41 +8,49 @@ module
 public import Mathlib.RingTheory.Bialgebra.Hom
 public import TauCeti.Algebra.Coalgebra.Comodule.Cohomology.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Corestrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction in the Hochschild cohomology of comodules
 
-A homomorphism of affine monoid schemes `N → G` over `R` corresponds to a bialgebra morphism
-`φ : H → K` of the coordinate rings. A representation `M` of `G` restricts to a representation of
-`N`, which is the corestriction of the comodule `M` along `φ`. This file constructs the restriction
-map from the Hochschild cohomology of `M` over `H` to the Hochschild cohomology of `M` over `K`.
-If `H` and `K` are flat over `R`, the Hochschild complexes compute rational cohomology (see
-`TauCeti.Algebra.Coalgebra.Comodule.Cohomology.Basic`), and the map is the restriction
-`Hⁿ(G, M) → Hⁿ(N, M)` in rational cohomology.
+A homomorphism of affine monoid schemes $`N \to G` over $`R` corresponds to a bialgebra morphism
+$`\varphi : H \to K` of the coordinate rings. A representation $`M` of $`G` restricts to a
+representation of $`N`, which is the corestriction of the comodule $`M` along $`\varphi`. This file
+constructs the restriction map from the Hochschild cohomology of $`M` over $`H` to the Hochschild
+cohomology of $`M` over $`K`. If $`H` and $`K` are flat over $`R`, the Hochschild complexes compute
+rational cohomology (see {module}`TauCeti.Algebra.Coalgebra.Comodule.Cohomology.Basic`), and the map
+is the restriction $`H^n(G, M) \to H^n(N, M)` in rational cohomology.
 
-On cochains the map is `id ⊗ φ ⊗ ⋯ ⊗ φ : M ⊗ H ⊗ ⋯ ⊗ H → M ⊗ K ⊗ ⋯ ⊗ K`. It commutes with all
-cofaces, because `φ` is compatible with the unit and the comultiplication.
+On cochains the map is
+$`id \otimes \varphi \otimes \cdots \otimes \varphi : M \otimes H \otimes \cdots \otimes H \to M \otimes K \otimes \cdots \otimes K`.
+It commutes with all cofaces, because $`\varphi` is compatible with the unit and the
+comultiplication.
 
 ## Main definitions
 
-* `TauCeti.Comodule.Cohomology.cochainsRestrict`: the restriction map on Hochschild cochains.
-* `TauCeti.Comodule.Cohomology.cochainComplexRestrict`: the restriction map of Hochschild complexes.
-* `TauCeti.Comodule.Cohomology.cohomologyRestrict`: the restriction map on cohomology.
+* {forward}`TauCeti.Comodule.Cohomology.cochainsRestrict`: the restriction map on Hochschild
+  cochains.
+* {forward}`TauCeti.Comodule.Cohomology.cochainComplexRestrict`: the restriction map of Hochschild
+  complexes.
+* {forward}`TauCeti.Comodule.Cohomology.cohomologyRestrict`: the restriction map on cohomology.
 
 ## Main results
 
-* `TauCeti.Comodule.Cohomology.cochainsRestrict_comp`: restriction is functorial in the bialgebra.
-* `TauCeti.Comodule.Cohomology.cochainComplexMap_comp_cochainComplexRestrict` and
-  `TauCeti.Comodule.Cohomology.cohomologyRestrict_naturality`: restriction is natural in the
-  coefficients.
-* `TauCeti.Comodule.Cohomology.coe_cohomologyZeroIso_hom_cohomologyRestrict`: in degree zero the map
-  is the inclusion `M^G ⊆ M^N`.
-* `TauCeti.Comodule.Cohomology.isIso_cohomologyRestrict`: restriction along an isomorphism of
-  bialgebras is an isomorphism.
+* {forward}`TauCeti.Comodule.Cohomology.cochainsRestrict_comp`: restriction is functorial in the
+  bialgebra.
+* {forward}`TauCeti.Comodule.Cohomology.cochainComplexMap_comp_cochainComplexRestrict` and
+  {forward}`TauCeti.Comodule.Cohomology.cohomologyRestrict_naturality`: restriction is natural in
+  the coefficients.
+* {forward}`TauCeti.Comodule.Cohomology.coe_cohomologyZeroIso_hom_cohomologyRestrict`: in degree
+  zero the map is the inclusion $`M^G \subseteq M^N`.
+* {forward}`TauCeti.Comodule.Cohomology.isIso_cohomologyRestrict`: restriction along an isomorphism
+  of bialgebras is an isomorphism.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.4.14–4.16 and I.6.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.4.14–4.16 and I.6.
 -/
 
 public section
@@ -63,7 +71,8 @@ section Cochains
 
 variable (M : Type (max v w)) [AddCommGroup M] [Module R M]
 
-/-- The map `id ⊗ φ ⊗ ⋯ ⊗ φ` on Hochschild cochains induced by a bialgebra morphism `φ`. -/
+/-- The map $`id \otimes \varphi \otimes \cdots \otimes \varphi` on Hochschild cochains induced by a
+bialgebra morphism {lean}`φ`. -/
 def cochainsRestrict (φ : H →ₐc[R] K) : (n : ℕ) →
     hochschildCochains.{u, v, max v w} R H M n →ₗ[R] hochschildCochains.{u, v, max v w} R K M n
   | 0 => LinearMap.id
@@ -187,10 +196,10 @@ theorem cochainComplexRestrict_f (φ : H →ₐc[R] K) (n : ℕ) :
       ModuleCat.ofHom (cochainsRestrict.{u, v, w} M φ n) :=
   (rfl)
 
-/-- **The restriction map on Hochschild cohomology**, from `cohomology R H M n` to
-`cohomology R K M n`, for a bialgebra morphism `φ : H → K`. If `H` and `K` are flat over `R`, this
-is the restriction `Hⁿ(G, M) → Hⁿ(N, M)` in rational cohomology for the corresponding homomorphism
-`N → G`. -/
+/-- *The restriction map on Hochschild cohomology*, from {lean}`cohomology R H M n` to
+$`\operatorname{cohomology}(R, K, M, n)`, for a bialgebra morphism $`\varphi : H \to K`. If
+{lean}`H` and {lean}`K` are flat over {lean}`R`, this is the restriction $`H^n(G, M) \to H^n(N, M)`
+in rational cohomology for the corresponding homomorphism $`N \to G`. -/
 def cohomologyRestrict (φ : H →ₐc[R] K) (n : ℕ) :
     letI := Corestrict (M := M) φ.toCoalgHom
     cohomology.{u, v, w} R H M n ⟶ cohomology.{u, v, w} R K M n :=
@@ -214,7 +223,8 @@ theorem isIso_cohomologyRestrict (φ : H →ₐc[R] K) (hφ : Function.Bijective
   have := HomologicalComplex.Hom.isIso_of_components (cochainComplexRestrict.{u, v, w} M φ)
   exact inferInstanceAs (IsIso (HomologicalComplex.homologyMap _ n))
 
-/-- The restriction of the class of a cocycle `x` is the class of the restriction of `x`. -/
+/-- The restriction of the class of a cocycle {lean}`x` is the class of the restriction of
+{lean}`x`. -/
 @[simp]
 theorem cohomologyRestrict_homologyπ_cocyclesMk (φ : H →ₐc[R] K) {n : ℕ}
     (x : hochschildCochains.{u, v, max v w} R H M n) (hx : hochschildDifferential R H M n x = 0) :
@@ -237,7 +247,7 @@ theorem cohomologyRestrict_homologyπ_cocyclesMk (φ : H →ₐc[R] K) {n : ℕ}
     ((hochschildComplex.{u, v, max v w} R K M).iCycles n)).mp inferInstance ?_
   exact hi.trans ((congrArg _ (iCycles_cocyclesMk x hx)).trans (iCycles_cocyclesMk _ _).symm)
 
-/-- In degree zero, restriction is the inclusion of the `G`-invariants in the `N`-invariants. -/
+/-- In degree zero, restriction is the inclusion of the $`G`-invariants in the $`N`-invariants. -/
 @[simp]
 theorem coe_cohomologyZeroIso_hom_cohomologyRestrict (φ : H →ₐc[R] K)
     (x : cohomology.{u, v, w} R H M 0) :

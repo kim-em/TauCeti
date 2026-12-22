@@ -9,17 +9,19 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Fixed.Basic
 public import TauCeti.Algebra.HopfAlgebra.Cointegral.Basic
 public import Mathlib.LinearAlgebra.Projection
 
+set_option doc.verso true
+
 /-!
 # Projecting a comodule onto its invariants
 
 Applying a left cointegral to the coalgebra factor of a right coaction gives an invariant
 vector. For a normalized cointegral this is the Reynolds projection onto the fixed submodule.
-Mathlib's `LinearMap.IsProj` then supplies the retraction, its kernel complement over rings,
+Mathlib's {name}`LinearMap.IsProj` then supplies the retraction, its kernel complement over rings,
 and the characterization of invariants as the vectors fixed by the projection. For a two-sided
 cointegral the average also commutes with the coaction, so it is a comodule endomorphism.
 
 For the coordinate algebra of a linearly reductive group, this is averaging a rational
-representation against the invariant integral (J. S. Milne, *Algebraic Groups*, §12.l).
+representation against the invariant integral (J. S. Milne, _Algebraic Groups_, §12.l).
 -/
 
 public section
@@ -34,7 +36,7 @@ variable {R H : Type*} [CommSemiring R] [AddCommMonoid H] [One H] [Module R H] [
 variable {I : H →ₗ[R] R} {M : Type*} [AddCommMonoid M] [Module R M] [Comodule R H M]
 
 /-- Averaging the first factor of a right coaction against a right cointegral leaves the unit in
-the coalgebra factor: `∑ I(m₁) m₀ ⊗ m₂ = ∑ I(m₁) m₀ ⊗ 1`. -/
+the coalgebra factor: $`\sum I(m_1)\, m_0 \otimes m_2 = \sum I(m_1)\, m_0 \otimes 1`. -/
 theorem rTensor_coactComponent_coact (hI : IsRightCointegral I) (m : M) :
     (coactComponent I).rTensor H (coact (R := R) (C := H) m) =
       coactComponent I m ⊗ₜ[R] (1 : H) := by
@@ -88,8 +90,8 @@ theorem fixedMap_comp_codRestrict_coactComponent (hI : IsLeftCointegral I) (h1 :
     _ = _ := ((hI.isProj_coactComponent h1 N).codRestrict_apply (f m)).symm
 
 /-- Averaging against a two-sided cointegral commutes with the coaction:
-`ρ (∑ I(m₁) m₀) = ∑ I(m₁) m₀ ⊗ m₂`. So the average is a comodule endomorphism, not only a
-linear one. -/
+$`\rho\left(\sum I(m_1)\, m_0\right) = \sum I(m_1)\, m_0 \otimes m_2`. So the average is a comodule
+endomorphism, not only a linear one. -/
 theorem coact_coactComponent_eq_rTensor (hI : IsLeftCointegral I) (hI' : IsRightCointegral I)
     (m : M) :
     coact (coactComponent I m) = (coactComponent I).rTensor H (coact (R := R) (C := H) m) :=

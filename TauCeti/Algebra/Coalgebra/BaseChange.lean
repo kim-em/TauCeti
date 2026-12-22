@@ -10,37 +10,44 @@ public import Mathlib.LinearAlgebra.Dual.BaseChange
 public import Mathlib.RingTheory.Coalgebra.TensorProduct
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
 public import TauCeti.LinearAlgebra.TensorProduct.ScalarExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of coalgebras
 
-This file records formulas for the coalgebra structure on a scalar extension `A ⊗[R] H`.
+This file records formulas for the coalgebra structure on a scalar extension $`A \otimes_{R} H`.
 Cocommutativity can be checked after faithfully flat extension of scalars, without requiring
 an algebra structure on the coalgebra.
 
 ## Main declarations
 
-* `TauCeti.Coalgebra.baseChange_comul_tmul`: the comultiplication of a scalar extension on
+* {forward}`TauCeti.Coalgebra.baseChange_comul_tmul`: the comultiplication of a scalar extension on
   pure tensors.
-* `TauCeti.Coalgebra.baseChange_comul`: the comultiplication of a scalar extension is the scalar
-  extension of the comultiplication, followed by `distribBaseChange`.
-* `TauCeti.Coalgebra.rid_counit_distrib`: contraction against the counit of a scalar
-  extension, after `distribBaseChange`, is the scalar extension of contraction against the
-  counit.
-* `TauCeti.Coalgebra.baseChange_counit_eq_rid`: the counit of a scalar extension is contraction
-  against the original counit.
-* `TauCeti.Coalgebra.baseChange_counit_comul`: over `A`, the counit of `A ⊗[R] A` sends `Δ a`
-  back to `a`.
-* `TensorProduct.AlgebraTensorModule.cancelBaseChangeTensor_lTensor_comul`: cancellation
+* {forward}`TauCeti.Coalgebra.baseChange_comul`: the comultiplication of a scalar extension is the
+  scalar extension of the comultiplication, followed by
+  {forward_lean (ns := TensorProduct.AlgebraTensorModule)}`distribBaseChange`.
+* {forward}`TauCeti.Coalgebra.rid_counit_distrib`: contraction against the counit of a scalar
+  extension, after {forward_lean (ns := TensorProduct.AlgebraTensorModule)}`distribBaseChange`, is
+  the scalar extension of contraction against the counit.
+* {forward}`TauCeti.Coalgebra.baseChange_counit_eq_rid`: the counit of a scalar extension is
+  contraction against the original counit.
+* {forward}`TauCeti.Coalgebra.baseChange_counit_comul`: over $`A`, the counit of $`A \otimes_{R} A`
+  sends $`\Delta a` back to $`a`.
+* {forward}`TensorProduct.AlgebraTensorModule.cancelBaseChangeTensor_lTensor_comul`: cancellation
   commutes with comultiplication on a scalar-extended tensor factor.
-* `TensorProduct.rid_counit_cancelBaseChange`: contraction against the counit commutes
+* {forward}`TensorProduct.rid_counit_cancelBaseChange`: contraction against the counit commutes
   with cancellation of scalar extension.
-* `TensorProduct.counit_eq_dualDistrib`, `TensorProduct.counit_baseChange_eq_dualBaseChange`:
-  counits of tensor products and scalar extensions via `dualDistrib` and `Module.Dual.baseChange`.
-* `LinearMap.counit_rTensor`: the counit of `B ⊗[R] H` on the image of `x ∈ A ⊗[R] H` under
-  `f ⊗ id`, for an `R`-linear map `f : A → B`, is `f` of the counit of `x`.
-* `TauCeti.Coalgebra.IsCocomm.of_baseChange`: cocommutativity descends along a faithfully flat
-  commutative algebra.
+* {forward}`TensorProduct.counit_eq_dualDistrib`,
+  {forward}`TensorProduct.counit_baseChange_eq_dualBaseChange`: counits of tensor products and
+  scalar extensions via {forward_lean (ns := TensorProduct.AlgebraTensorModule)}`dualDistrib` and
+  {name}`Module.Dual.baseChange`.
+* {forward}`LinearMap.counit_rTensor`: the counit of $`B \otimes_{R} H` on the image of
+  $`x \in A \otimes_{R} H` under $`f \otimes id`, for an $`R`-linear map $`f : A \to B`, is $`f` of
+  the counit of $`x`.
+* {forward}`TauCeti.Coalgebra.IsCocomm.of_baseChange`: cocommutativity descends along a faithfully
+  flat commutative algebra.
 -/
 
 public section
@@ -64,7 +71,7 @@ theorem baseChange_comul_tmul (a : A) (h : H) :
     TensorProduct.AlgebraTensorModule.tensorTensorTensorComm_tmul_eq_distribBaseChange, one_mul]
 
 /-- The comultiplication of a base-changed coalgebra is the base change of the comultiplication,
-followed by `distribBaseChange`. -/
+followed by {forward_lean (ns := TensorProduct.AlgebraTensorModule)}`distribBaseChange`. -/
 theorem baseChange_comul :
     Coalgebra.comul (R := A) (A := A ⊗[R] H) =
       (TensorProduct.AlgebraTensorModule.distribBaseChange R A H H).toLinearMap ∘ₗ
@@ -94,15 +101,17 @@ theorem rid_counit_distrib {M : Type*} [AddCommMonoid M] [Module R M] (a : A) (z
       rw [TensorProduct.tmul_smul]
       simp [Algebra.smul_def, mul_comm]
 
-/-- The counit of a scalar extension `A ⊗[R] H` is contraction against the counit of `H`. -/
+/-- The counit of a scalar extension $`A \otimes_{R} H` is contraction against the counit of
+{lean}`H`. -/
 theorem baseChange_counit_eq_rid (x : A ⊗[R] H) :
     Coalgebra.counit (R := A) x = TensorProduct.rid R A (Coalgebra.counit.lTensor A x) := by
   induction x using TensorProduct.inductionOn with
   | tmul a h => simp [TensorProduct.counit_tmul, Algebra.smul_def, mul_comm]
   | add x y hx hy => simp only [map_add, hx, hy]
 
-/-- For a coalgebra `A` over `R` that is also a commutative `R`-algebra, the counit of the scalar
-extension `A ⊗[R] A` over `A` sends `Δ a` back to `a`. -/
+/-- For a coalgebra {lean}`A` over {lean}`R` that is also a commutative {lean}`R`-algebra, the
+counit of the scalar extension $`A \otimes_{R} A` over {lean}`A` sends $`\Delta a` back to
+{lean}`a`. -/
 theorem baseChange_counit_comul [_root_.Coalgebra R A] (a : A) :
     Coalgebra.counit (R := A) (Coalgebra.comul (R := R) a : A ⊗[R] A) = a := by
   simp [baseChange_counit_eq_rid, _root_.Coalgebra.lTensor_counit_comul]
@@ -155,8 +164,8 @@ end TensorProduct
 
 namespace TensorProduct
 
-/-- The counit of `A ⊗[R] B` over `R` is `TensorProduct.dualDistrib` applied to the pure tensor of
-counits. -/
+/-- The counit of $`A \otimes_{R} B` over {lean}`R` is {name}`TensorProduct.dualDistrib` applied to
+the pure tensor of counits. -/
 theorem counit_eq_dualDistrib {R A B : Type*} [CommSemiring R]
     [AddCommMonoid A] [Module R A] [CoalgebraStruct R A]
     [AddCommMonoid B] [Module R B] [CoalgebraStruct R B] :
@@ -164,8 +173,8 @@ theorem counit_eq_dualDistrib {R A B : Type*} [CommSemiring R]
       TensorProduct.dualDistrib R A B (Coalgebra.counit ⊗ₜ[R] Coalgebra.counit) := by
   ext a b; simp [mul_comm]
 
-/-- The counit of a scalar-extended coalgebra `S ⊗[R] B` is `Module.Dual.baseChange S` applied to
-the counit of `B`. -/
+/-- The counit of a scalar-extended coalgebra $`S \otimes_{R} B` is {name}`Module.Dual.baseChange`
+(with scalars $`S`) applied to the counit of {lean}`B`. -/
 theorem counit_baseChange_eq_dualBaseChange {R S B : Type*} [CommSemiring R] [CommSemiring S]
     [Algebra R S] [AddCommMonoid B] [Module R B] [CoalgebraStruct R B] :
     Coalgebra.counit (R := S) (A := S ⊗[R] B) =
@@ -179,7 +188,8 @@ namespace LinearMap
 variable {R A B H : Type*} [CommSemiring R] [CommSemiring A] [Algebra R A] [CommSemiring B]
   [Algebra R B] (f : A →ₗ[R] B) [AddCommMonoid H] [Module R H] [CoalgebraStruct R H]
 
-/-- The counit of `B ⊗[R] H` on the image of `x` under `f ⊗ id` is `f` of the counit of `x`. -/
+/-- The counit of $`B \otimes_{R} H` on the image of {lean}`x` under $`f \otimes id` is {lean}`f` of
+the counit of {lean}`x`. -/
 @[simp]
 theorem counit_rTensor (x : A ⊗[R] H) :
     Coalgebra.counit (R := B) (f.rTensor H x) = f (Coalgebra.counit (R := A) x) := by

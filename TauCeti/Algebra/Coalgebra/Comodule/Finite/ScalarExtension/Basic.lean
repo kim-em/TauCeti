@@ -8,30 +8,33 @@ module
 public import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.ScalarExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of comodules
 
-Let `C` be a coalgebra over a commutative semiring `R`, and let `A` be an
-`R`-algebra. This file restricts scalar extension of the underlying-module functor to finitely
+Let $`C` be a coalgebra over a commutative semiring $`R`, and let $`A` be an
+$`R`-algebra. This file restricts scalar extension of the underlying-module functor to finitely
 generated comodules:
 
-```text
+```
 FGComoduleCat R C ⥤ SemimoduleCat A,    M ↦ A ⊗[R] M.
 ```
 
 No finiteness or bialgebra structure is needed for the construction.
 
-An automorphism of this functor is the same data as a family of `A`-linear automorphisms of the
-scalar extensions that is natural in the comodule, and `autOfComponents` assembles one from the
-other. Nothing beyond the coalgebra structure enters, and the value algebra need not be
-commutative.
+An automorphism of this functor is the same data as a family of $`A`-linear automorphisms of the
+scalar extensions that is natural in the comodule, and
+{forward (full := TauCeti.FGComoduleCat.autOfComponents)}`autOfComponents` assembles one from the
+other. Nothing beyond the coalgebra structure enters, and the value algebra need not be commutative.
 
 ## Main declarations
 
-* `TauCeti.FGComoduleCat.scalarExtensionFunctor`: its restriction to finitely generated
+* {forward}`TauCeti.FGComoduleCat.scalarExtensionFunctor`: its restriction to finitely generated
   comodules.
-* `TauCeti.FGComoduleCat.autOfComponents`: a natural family of linear automorphisms as an
+* {forward}`TauCeti.FGComoduleCat.autOfComponents`: a natural family of linear automorphisms as an
   automorphism of that functor.
 -/
 
@@ -62,7 +65,7 @@ theorem scalarExtensionFunctor_def :
       incl ⋙ ComoduleCat.scalarExtensionFunctor R C A :=
   (rfl)
 
-/-- Finite-comodule scalar extension sends `M` to the semimodule `A ⊗[R] M`. -/
+/-- Finite-comodule scalar extension sends {lean}`M` to the semimodule $`A \otimes_{R} M`. -/
 @[simp]
 theorem scalarExtensionFunctor_obj (M : FGComoduleCat.{u, v, w} R C) :
     (scalarExtensionFunctor R C A).obj M = SemimoduleCat.of A (A ⊗[R] M) :=
@@ -78,7 +81,7 @@ theorem scalarExtensionFunctor_map {M N : FGComoduleCat.{u, v, w} R C} (f : M �
           eqToHom (scalarExtensionFunctor_obj R C A N).symm :=
   ComoduleCat.scalarExtensionFunctor_map R C A f.hom
 
-/-- A family of `A`-linear automorphisms of the scalar extensions of the finitely generated
+/-- A family of {lean}`A`-linear automorphisms of the scalar extensions of the finitely generated
 comodules, natural in the comodule, as an automorphism of the scalar-extension functor. -/
 noncomputable def autOfComponents
     (F : ∀ M : FGComoduleCat.{u, v, w} R C, LinearMap.GeneralLinearGroup A (A ⊗[R] M))
@@ -164,7 +167,7 @@ theorem autOfComponents_mul_natural
   have hGm := LinearMap.congr_fun (hG f) m
   exact hFm.trans (congrArg (F N : Module.End A (A ⊗[R] N)) hGm)
 
-/-- Assembly by `autOfComponents` preserves pointwise multiplication. -/
+/-- Assembly by {name}`autOfComponents` preserves pointwise multiplication. -/
 theorem autOfComponents_mul
     (F G : ∀ M : FGComoduleCat.{u, v, w} R C,
       LinearMap.GeneralLinearGroup A (A ⊗[R] M))

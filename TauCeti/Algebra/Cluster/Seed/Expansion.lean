@@ -9,6 +9,9 @@ public import TauCeti.Algebra.Cluster.BasedChart.Expansion
 public import TauCeti.Algebra.Cluster.Seed.ChartAlgebra
 public import TauCeti.Algebra.Cluster.Seed.Laurent.Chart
 public import TauCeti.Algebra.MvPolynomial.Laurent.Partial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laurent expansions in seed charts
@@ -17,11 +20,12 @@ Elements of a seed chart with selected frozen inverses have unique finite repres
 its based quantum torus. The coefficient support detects exactly which frozen coordinates
 must be inverted. The representative of a one-step replacement is the exchange sum.
 
-At parameter one, `laurentChartExpansion` takes values in the ordinary Laurent ring.
-A Laurent polynomial evaluates into the chart exactly when every supported monomial has
-nonnegative exponents outside the mutable variables and the selected frozen variables.
-`specializeChart` transports elements of a chart algebra along a coefficient ring homomorphism,
-compatibly with composition of coefficient maps.
+At parameter one, {forward (full := TauCeti.Seed.laurentChartExpansion)}`laurentChartExpansion`
+takes values in the ordinary Laurent ring. A Laurent polynomial evaluates into the chart exactly
+when every supported monomial has nonnegative exponents outside the mutable variables and the
+selected frozen variables. {forward (full := TauCeti.Seed.specializeChart)}`specializeChart`
+transports elements of a chart algebra along a coefficient ring homomorphism, compatibly with
+composition of coefficient maps.
 -/
 
 public section
@@ -264,30 +268,30 @@ open LaurentRing
 variable {𝕂' R' D : Type*} [CommMonoidWithZero 𝕂'] [CommSemiring R'] [Semiring D] [Algebra R' D]
   {c' : CoefficientSystem 𝕂' R'}
 
-/-- Specialize elements of `s.chartAlgebra S` along a coefficient ring homomorphism `ψ : R →+* R'`
-by expanding in the initial Laurent chart of `s`, mapping coefficients along `ψ`, and evaluating in
-the initial Laurent chart of `t`. -/
+/-- Specialize elements of {lean}`s.chartAlgebra S` along a coefficient ring homomorphism
+{lean}`ψ : R →+* R'` by expanding in the initial Laurent chart of {lean}`s`, mapping coefficients
+along {lean}`ψ`, and evaluating in the initial Laurent chart of {lean}`t`. -/
 noncomputable def specializeChart (ψ : R →+* R') (s : Seed c row 1 B) (t : Seed c' row 1 D)
     (S : Set {i : I // i ∉ Set.range row}) : s.chartAlgebra S →+* D :=
   (t.laurentChart.toRingHom.comp (AddMonoidAlgebra.mapRingHom (I →₀ ℤ) ψ)).comp
     (s.laurentChartExpansion S).toRingHom
 
-/-- Unfolding `specializeChart`. -/
+/-- Unfolding {name}`specializeChart`. -/
 theorem specializeChart_apply (ψ : R →+* R') (s : Seed c row 1 B) (t : Seed c' row 1 D)
     (S : Set {i : I // i ∉ Set.range row}) (x : s.chartAlgebra S) :
     specializeChart ψ s t S x =
       t.laurentChart (AddMonoidAlgebra.mapRingHom (I →₀ ℤ) ψ (s.laurentChartExpansion S x)) :=
   (rfl)
 
-/-- `specializeChart` acts on ground scalars via `ψ`. -/
+/-- {name}`specializeChart` acts on ground scalars via {lean}`ψ`. -/
 @[simp]
 theorem specializeChart_algebraMap (ψ : R →+* R') (s : Seed c row 1 B) (t : Seed c' row 1 D)
     (S : Set {i : I // i ∉ Set.range row}) (r : R) :
     specializeChart ψ s t S (algebraMap R (s.chartAlgebra S) r) = algebraMap R' D (ψ r) := by
   rw [specializeChart_apply, AlgHom.commutes, laurentChart_mapRingHom_algebraMap]
 
-/-- `specializeChart` sends an initial coordinate of `s` to the corresponding initial coordinate
-of `t`. -/
+/-- {name}`specializeChart` sends an initial coordinate of {lean}`s` to the corresponding initial
+coordinate of {lean}`t`. -/
 @[simp]
 theorem specializeChart_coordinate (ψ : R →+* R') (s : Seed c row 1 B) (t : Seed c' row 1 D)
     (S : Set {i : I // i ∉ Set.range row}) (i : I) :
@@ -296,8 +300,8 @@ theorem specializeChart_coordinate (ψ : R →+* R') (s : Seed c row 1 B) (t : S
       (t.chart.monomial (Finsupp.single i 1) : D) := by
   rw [specializeChart_apply, laurentChartExpansion_coordinate, mapRingHom_X, laurentChart_X]
 
-/-- `specializeChart` sends an admitted inverse initial coordinate of `s` to the inverse of the
-corresponding initial coordinate of `t`. -/
+/-- {name}`specializeChart` sends an admitted inverse initial coordinate of {lean}`s` to the inverse
+of the corresponding initial coordinate of {lean}`t`. -/
 @[simp]
 theorem specializeChart_inv_coordinate (ψ : R →+* R') (s : Seed c row 1 B) (t : Seed c' row 1 D)
     (S : Set {i : I // i ∉ Set.range row}) (i : I)
@@ -308,15 +312,16 @@ theorem specializeChart_inv_coordinate (ψ : R →+* R') (s : Seed c row 1 B) (t
   simpa only [LaurentRing.val_inv_unitX, AddMonoidAlgebra.mapRingHom_single, map_one] using
     t.laurentChart_inv_unitX i
 
-/-- `specializeChart` maps `s.chartAlgebra S` into `t.chartAlgebra S`. -/
+/-- {name}`specializeChart` maps {lean}`s.chartAlgebra S` into {name}`TauCeti.Seed.chartAlgebra` of
+$`t` at $`S`. -/
 theorem specializeChart_mem_chartAlgebra (ψ : R →+* R') (s : Seed c row 1 B) (t : Seed c' row 1 D)
     (S : Set {i : I // i ∉ Set.range row}) (x : s.chartAlgebra S) :
     specializeChart ψ s t S x ∈ t.chartAlgebra S := by
   rw [specializeChart_apply, t.laurentChart_mem_chartAlgebra_iff S]
   exact mapRingHom_mem_partiallyLaurent ψ (s.laurentChartExpansion_mem_partiallyLaurent S x)
 
-/-- Expanding the image under `specializeChart` in the chart of `t` commutes with applying
-`AddMonoidAlgebra.mapRingHom ψ`. -/
+/-- Expanding the image under {name}`specializeChart` in the chart of {lean}`t` commutes with
+applying {lean}`AddMonoidAlgebra.mapRingHom (I →₀ ℤ) ψ`. -/
 @[simp]
 theorem laurentChartExpansion_specializeChart (ψ : R →+* R') (s : Seed c row 1 B)
     (t : Seed c' row 1 D) (S : Set {i : I // i ∉ Set.range row}) (x : s.chartAlgebra S) :
@@ -325,7 +330,7 @@ theorem laurentChartExpansion_specializeChart (ψ : R →+* R') (s : Seed c row 
       AddMonoidAlgebra.mapRingHom (I →₀ ℤ) ψ (s.laurentChartExpansion S x) :=
   (t.laurentChartExpansion_eq_iff S).2 (specializeChart_apply ψ s t S x).symm
 
-/-- Specializing along `ψ` and then along `χ` is specializing along `χ.comp ψ`. -/
+/-- Specializing along {lean}`ψ` and then along {lean}`χ` is specializing along {lean}`χ.comp ψ`. -/
 theorem specializeChart_specializeChart {𝕂'' R'' D' : Type*} [CommMonoidWithZero 𝕂'']
     [CommSemiring R''] [Semiring D'] [Algebra R'' D'] {c'' : CoefficientSystem 𝕂'' R''}
     (ψ : R →+* R') (χ : R' →+* R'') (s : Seed c row 1 B) (t : Seed c' row 1 D)

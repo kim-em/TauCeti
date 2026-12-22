@@ -20,26 +20,29 @@ public import TauCeti.Algebra.Coalgebra.Subcomodule.Basic
 import TauCeti.Algebra.Module.Submodule.Finite
 import TauCeti.LinearAlgebra.LinearIndependent.SpanEq
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Induced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weight decomposition of a comodule over a monoid algebra
 
-Let `R[G]` be the monoid algebra of a type `G` over a commutative semiring `R`. Its coalgebra
-structure makes every `single g 1` a group-like element. This file proves that a right
-`R[G]`-comodule `V` is the internal direct sum of its weight submodules
+Let $`R[G]` be the monoid algebra of a type $`G` over a commutative semiring $`R`. Its coalgebra
+structure makes every $`\operatorname{single}(g, 1)` a group-like element. This file proves that a
+right $`R[G]`-comodule $`V` is the internal direct sum of its weight submodules
 
-`weightSpace R G V g = {v | ρ v = v ⊗ single g 1}`,
+$`\operatorname{weightSpace}(R, G, V, g) = \{v \mid \rho(v) = v \otimes \operatorname{single}(g, 1)\}`,
 
-each of which is a subcomodule. When `G` is a commutative group, `R[G]` is the coordinate Hopf
-algebra of the diagonalizable group `D(G)`, and this says that its representations decompose into
+each of which is a subcomodule. When $`G` is a commutative group, $`R[G]` is the coordinate Hopf
+algebra of the diagonalizable group $`D(G)`, and this says that its representations decompose into
 character spaces.
 
-The proof is the classical one and uses nothing beyond the comodule axioms. Writing the coaction
-of `v` as `ρ v = ∑ g, v g ⊗ single g 1`, which is possible because `R[G]` is free on the
-group-like elements, the counit axiom says that the coefficients sum to `v` and coassociativity
-says that the `h`-coefficient of `v g` is `v g` when `h = g` and `0` otherwise. The coefficient
-maps are therefore orthogonal idempotents with images the weight submodules, which gives both the
-spanning and the independence half of the decomposition.
+The proof is the classical one and uses nothing beyond the comodule axioms. Writing the coaction of
+$`v` as $`\rho(v) = \sum_{g} v(g) \otimes \operatorname{single}(g, 1)`, which is possible because
+$`R[G]` is free on the group-like elements, the counit axiom says that the coefficients sum to $`v`
+and coassociativity says that the $`h`-coefficient of $`v(g)` is $`v(g)` when $`h = g` and $`0`
+otherwise. The coefficient maps are therefore orthogonal idempotents with images the weight
+submodules, which gives both the spanning and the independence half of the decomposition.
 
 The file also shows that every finite-dimensional comodule over a field has a basis of weight
 vectors, whose vectors of a given weight span that weight space, and that a tensor product of
@@ -47,78 +50,81 @@ weight vectors is a weight vector whose weight is the product of their weights.
 
 ## Main definitions
 
-* `TauCeti.Comodule.tensorCoeffEquiv`: the coefficients of an element of `V ⊗[R] R[G]`, as a
-  finitely supported family.
-* `TauCeti.Comodule.weightDecomposition`: the weight components of a comodule, as a linear map to
-  finitely supported families.
-* `TauCeti.Comodule.weightProj`: the projection onto the `g`-weight component.
-* `TauCeti.Comodule.weightSpace`: the `g`-weight submodule, where the coaction is `v ↦ v ⊗ g`.
-* `TauCeti.Comodule.weightSubcomodule`: the weight submodule as a subcomodule.
+* {forward}`TauCeti.Comodule.tensorCoeffEquiv`: the coefficients of an element of
+  $`V \otimes_{R} R[G]`, as a finitely supported family.
+* {forward}`TauCeti.Comodule.weightDecomposition`: the weight components of a comodule, as a linear
+  map to finitely supported families.
+* {forward}`TauCeti.Comodule.weightProj`: the projection onto the $`g`-weight component.
+* {forward}`TauCeti.Comodule.weightSpace`: the $`g`-weight submodule, where the coaction is
+  $`v \mapsto v \otimes g`.
+* {forward}`TauCeti.Comodule.weightSubcomodule`: the weight submodule as a subcomodule.
 
 ## Main results
 
-* `TauCeti.Comodule.weightDecomposition_sum`: the weight components of a vector sum to it.
-* `TauCeti.Comodule.eq_of_forall_rTensor_weightProj_eq`: an element of `V ⊗ N` is determined by
-  its images under the weight projections of `V`.
-* `TauCeti.Comodule.weightProj_weightProj_self` and
-  `TauCeti.Comodule.weightProj_weightProj_of_ne`: the weight projections are orthogonal
+* {forward}`TauCeti.Comodule.weightDecomposition_sum`: the weight components of a vector sum to it.
+* {forward}`TauCeti.Comodule.eq_of_forall_rTensor_weightProj_eq`: an element of $`V \otimes N` is
+  determined by its images under the weight projections of $`V`.
+* {forward}`TauCeti.Comodule.weightProj_weightProj_self` and
+  {forward}`TauCeti.Comodule.weightProj_weightProj_of_ne`: the weight projections are orthogonal
   idempotents.
-* `TauCeti.Comodule.orthogonalIdempotents_toConv_monoidCoeff`: the coefficient functionals of
-  `R[G]` are orthogonal idempotents for convolution.
-* `TauCeti.Comodule.weightProj_mem_weightSpace`: each weight component lies in its weight
+* {forward}`TauCeti.Comodule.orthogonalIdempotents_toConv_monoidCoeff`: the coefficient functionals
+  of $`R[G]` are orthogonal idempotents for convolution.
+* {forward}`TauCeti.Comodule.weightProj_mem_weightSpace`: each weight component lies in its weight
   submodule.
-* `TauCeti.Comodule.isInternal_weightSpace`: **a comodule over a monoid algebra is the internal
-  direct sum of its weight submodules.**
-* `TauCeti.Comodule.endOfPoint_tmul_of_mem_weightSpace`: an algebra map out of `R[G]` acts on the
-  `g`-weight submodule by multiplication by its value at the group-like element `single g 1`.
-* `TauCeti.Comodule.tmul_mem_weightSpace_tensor`: a tensor product of weight vectors of weights
-  `g` and `h` is a weight vector of weight `g * h`.
-* `TauCeti.Comodule.matrixCoefficient_of_mem_weightSpace`: the matrix coefficients of a vector of
-  weight `g` are multiples of `g`.
-* `TauCeti.Comodule.Hom.map_mem_weightSpace`: a comodule morphism preserves the weight
+* {forward}`TauCeti.Comodule.isInternal_weightSpace`: *a comodule over a monoid algebra is the
+  internal direct sum of its weight submodules.*
+* {forward}`TauCeti.Comodule.endOfPoint_tmul_of_mem_weightSpace`: an algebra map out of $`R[G]` acts
+  on the $`g`-weight submodule by multiplication by its value at the group-like element
+  $`\operatorname{single}(g, 1)`.
+* {forward}`TauCeti.Comodule.tmul_mem_weightSpace_tensor`: a tensor product of weight vectors of
+  weights $`g` and $`h` is a weight vector of weight $`g \cdot h`.
+* {forward}`TauCeti.Comodule.matrixCoefficient_of_mem_weightSpace`: the matrix coefficients of a
+  vector of weight $`g` are multiples of $`g`.
+* {forward}`TauCeti.Comodule.Hom.map_mem_weightSpace`: a comodule morphism preserves the weight
   submodules.
-* `TauCeti.Comodule.Hom.weightSpace_eq_comap_of_injective`: an injective comodule morphism pulls
-  the weight submodules of its target back to those of its source; for a subcomodule this is
-  `TauCeti.Comodule.weightSpace_subcomodule`.
-* `TauCeti.Comodule.Hom.weightSpace_eq_map_of_surjective`: a surjective comodule morphism maps the
-  weight submodules of its source onto those of its target.
-* `TauCeti.Comodule.weightProj_mem_subcomodule`: every subcomodule is stable under the weight
-  projections.
-* `Submodule.coact_mem_range_iff_eq_iSup_inf_weightSpace`: a submodule is a subcomodule
+* {forward}`TauCeti.Comodule.Hom.weightSpace_eq_comap_of_injective`: an injective comodule morphism
+  pulls the weight submodules of its target back to those of its source; for a subcomodule this is
+  {forward}`TauCeti.Comodule.weightSpace_subcomodule`.
+* {forward}`TauCeti.Comodule.Hom.weightSpace_eq_map_of_surjective`: a surjective comodule morphism
+  maps the weight submodules of its source onto those of its target.
+* {forward}`TauCeti.Comodule.weightProj_mem_subcomodule`: every subcomodule is stable under the
+  weight projections.
+* {forward}`Submodule.coact_mem_range_iff_eq_iSup_inf_weightSpace`: a submodule is a subcomodule
   exactly when it is the sum of its intersections with the weight submodules.
-* `TauCeti.Comodule.range_weightProj`: the `g`-weight submodule is the range of the `g`-weight
-  projection.
-* `TauCeti.Comodule.finite_setOf_weightSpace_ne_bot`: **a comodule finitely generated as a module
-  has only finitely many weights.**
-* `TauCeti.Comodule.exists_basis_mem_weightSpace`: **every finite-dimensional comodule over
-  `k[G]` has a basis of weight vectors.**
-* `Module.Basis.comoduleWeightSpace_eq_span`: in a basis of weight vectors, the basis vectors of
-  weight `g` span the `g`-weight submodule.
-* `Module.Basis.finrank_comoduleWeightSpace_eq_card`: the dimension of a weight space is the
-  number of basis vectors of that weight.
+* {forward}`TauCeti.Comodule.range_weightProj`: the $`g`-weight submodule is the range of the
+  $`g`-weight projection.
+* {forward}`TauCeti.Comodule.finite_setOf_weightSpace_ne_bot`: *a comodule finitely generated as a
+  module has only finitely many weights.*
+* {forward}`TauCeti.Comodule.exists_basis_mem_weightSpace`: *every finite-dimensional comodule over
+  $`k[G]` has a basis of weight vectors.*
+* {forward}`Module.Basis.comoduleWeightSpace_eq_span`: in a basis of weight vectors, the basis
+  vectors of weight $`g` span the $`g`-weight submodule.
+* {forward}`Module.Basis.finrank_comoduleWeightSpace_eq_card`: the dimension of a weight space is
+  the number of basis vectors of that weight.
 
 ## Implementation notes
 
-The weight decomposition uses only the coalgebra structure of `R[G]`, so there `G` is an
-arbitrary type: no multiplication on `G` and no algebra structure on `R[G]` enter the argument.
-Only the sections on algebra maps out of `R[G]` and on tensor products of weight vectors assume a
-monoid structure on `G`; the latter uses the bialgebra structure of `R[G]`. That `R[G]` is free on
-`G` is used through `TensorProduct.finsuppScalarRight`, which presents `V ⊗[R] R[G]` as the
-finitely supported functions `G →₀ V` and so supplies the finite support of the weight
-decomposition for free; this is also the only place where decidable equality on `G` is used
+The weight decomposition uses only the coalgebra structure of $`R[G]`, so there $`G` is an arbitrary
+type: no multiplication on $`G` and no algebra structure on $`R[G]` enter the argument. Only the
+sections on algebra maps out of $`R[G]` and on tensor products of weight vectors assume a monoid
+structure on $`G`; the latter uses the bialgebra structure of $`R[G]`. That $`R[G]` is free on $`G`
+is used through {name}`TensorProduct.finsuppScalarRight`, which presents $`V \otimes_{R} R[G]` as
+the finitely supported functions $`G \to_0 V` and so supplies the finite support of the weight
+decomposition for free; this is also the only place where decidable equality on $`G` is used
 internally, and it is discharged classically.
 
 ## References
 
-For a commutative group `G`, this specializes to the standard statement that representations of a
-diagonalizable group are diagonalizable; see Waterhouse, *Introduction to Affine Group Schemes*,
-§3.2, and Milne, *Algebraic Groups* (2017), Theorem 12.12.
+For a commutative group $`G`, this specializes to the standard statement that representations of a
+diagonalizable group are diagonalizable; see Waterhouse, _Introduction to Affine Group Schemes_,
+§3.2, and Milne, _Algebraic Groups_ (2017), Theorem 12.12.
 
-The weight projections are the main input to `TauCeti.Coalgebra.isLinearlyReductive_monoidAlgebra`,
-which shows that a monoid algebra over a field is linearly reductive; for a commutative group `G`
-this is the linear reductivity of the diagonalizable group `D(G)`, in particular of a split torus.
-The diagonalizable group `D(G) = Spec R[G]` itself is in
-`TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Basic`.
+The weight projections are the main input to
+{name (scope := "TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive")}`TauCeti.Coalgebra.isLinearlyReductive_monoidAlgebra`,
+which shows that a monoid algebra over a field is linearly reductive; for a commutative group $`G`
+this is the linear reductivity of the diagonalizable group $`D(G)`, in particular of a split torus.
+The diagonalizable group $`D(G) = \operatorname{Spec} R[G]` itself is in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Basic`.
 -/
 
 public section
@@ -151,7 +157,7 @@ variable {R G V}
 
 variable (R G V)
 
-/-- The coefficients of an element of `V ⊗[R] R[G]`, as a finitely supported family. -/
+/-- The coefficients of an element of $`V \otimes_{R} R[G]`, as a finitely supported family. -/
 noncomputable def tensorCoeffEquiv : V ⊗[R] MonoidAlgebra R G ≃ₗ[R] G →₀ V := by
   classical
   exact (LinearEquiv.lTensor V (MonoidAlgebra.coeffLinearEquiv R)).trans
@@ -159,7 +165,8 @@ noncomputable def tensorCoeffEquiv : V ⊗[R] MonoidAlgebra R G ≃ₗ[R] G →�
 
 variable {R G V}
 
-/-- The coefficient family of an element of `V ⊗[R] R[G]` is given by the coefficient maps. -/
+/-- The coefficient family of an element of $`V \otimes_{R} R[G]` is given by the coefficient maps.
+-/
 @[simp]
 theorem tensorCoeffEquiv_apply (t : V ⊗[R] MonoidAlgebra R G) (g : G) :
     tensorCoeffEquiv R G V t g =
@@ -201,7 +208,7 @@ theorem tensorComponent_monoidCoeff_comul (g : G) (a : MonoidAlgebra R G) :
   simpa only [LinearMap.comp_apply, LinearMap.smulRight_apply, monoidCoeff_apply] using
     LinearMap.congr_fun h a
 
-/-- Contracting the last leg of the comultiplication on a tensor with `R[G]` leaves
+/-- Contracting the last leg of the comultiplication on a tensor with $`R[G]` leaves
 its coefficient tensored with the corresponding group-like basis vector. -/
 @[simp]
 theorem tensorComponent_monoidCoeff_comul_lTensor (g : G)
@@ -225,23 +232,24 @@ section Weight
 
 variable [Comodule R (MonoidAlgebra R G) V]
 
-/-- The projection of a comodule over `R[G]` onto its `g`-weight component. -/
+/-- The projection of a comodule over $`R[G]` onto its {lean}`g`-weight component. -/
 noncomputable def weightProj (g : G) : V →ₗ[R] V :=
   coactComponent (R := R) (C := MonoidAlgebra R G) (M := V) (monoidCoeff R G g)
 
 variable {R G V} in
-/-- The `g`-weight component of `v` is the `g`-th coefficient of its coaction.
+/-- The {lean}`g`-weight component of {lean}`v` is the {lean}`g`-th coefficient of its coaction.
 
-This is deliberately not a `simp` lemma: `weightProj_weightProj_self` and
-`weightProj_weightProj_of_ne` are the simp-normal form of a composite of weight projections, and
-they could never fire if `simp` first unfolded every `weightProj` to a coefficient of a coaction. -/
+This is deliberately not a {tactic}`simp` lemma: {forward}`weightProj_weightProj_self` and
+{forward}`weightProj_weightProj_of_ne` are the simp-normal form of a composite of weight
+projections, and they could never fire if {tactic}`simp` first unfolded every {name}`weightProj` to
+a coefficient of a coaction. -/
 theorem weightProj_apply (g : G) (v : V) :
     weightProj R G V g v =
       _root_.LinearMap.tensorComponent (R := R) (M := V) (monoidCoeff R G g)
         (coact (R := R) (C := MonoidAlgebra R G) v) :=
   by rw [weightProj, coactComponent_apply]
 
-/-- The weight components of a comodule over `R[G]`, read off its coaction as a finitely supported
+/-- The weight components of a comodule over $`R[G]`, read off its coaction as a finitely supported
 family. -/
 noncomputable def weightDecomposition : V →ₗ[R] (G →₀ V) :=
   (tensorCoeffEquiv R G V).toLinearMap ∘ₗ coact (R := R) (C := MonoidAlgebra R G) (M := V)
@@ -293,7 +301,7 @@ private theorem totalSum_comp_tensorCoeffEquiv :
 
 variable [Comodule R (MonoidAlgebra R G) V]
 
-/-- **The weight components of a vector sum to it.** This is the counit axiom of the coaction. -/
+/-- *The weight components of a vector sum to it.* This is the counit axiom of the coaction. -/
 theorem weightDecomposition_sum (v : V) :
     (weightDecomposition R G V v).sum (fun _ w => w) = v := by
   classical
@@ -301,8 +309,8 @@ theorem weightDecomposition_sum (v : V) :
     (coact (R := R) (C := MonoidAlgebra R G) v))
   simpa [totalSum_apply, weightDecomposition] using h
 
-/-- **A tensor is determined by its weight components.** Two elements of `V ⊗ N` with the same
-image under `p ⊗ id`, for every weight projection `p` of `V`, are equal. -/
+/-- *A tensor is determined by its weight components.* Two elements of $`V \otimes N` with the same
+image under $`p \otimes id`, for every weight projection $`p` of {lean}`V`, are equal. -/
 theorem eq_of_forall_rTensor_weightProj_eq {N : Type*} [AddCommMonoid N] [Module R N]
     {y y' : V ⊗[R] N}
     (h : ∀ g, (weightProj R G V g).rTensor N y = (weightProj R G V g).rTensor N y') : y = y' := by
@@ -329,15 +337,15 @@ section Coassoc
 
 variable {R G V}
 
-/-- Composed with the comultiplication of `R[G]`, the pair of coefficient maps at equal indices is
-a single coefficient map: the elements `single g 1` are group-like. -/
+/-- Composed with the comultiplication of $`R[G]`, the pair of coefficient maps at equal indices is
+a single coefficient map: the elements $`\operatorname{single}(g, 1)` are group-like. -/
 private theorem coeff_comp_tensorComponent_comp_comul_self (g : G) :
     monoidCoeff R G g ∘ₗ _root_.LinearMap.tensorComponent (monoidCoeff R G g) ∘ₗ
         Coalgebra.comul (R := R) (A := MonoidAlgebra R G) = monoidCoeff R G g := by
   classical
   exact LinearMap.ext fun a ↦ by simp
 
-/-- Composed with the comultiplication of `R[G]`, the pair of coefficient maps at distinct indices
+/-- Composed with the comultiplication of $`R[G]`, the pair of coefficient maps at distinct indices
 vanishes. -/
 private theorem coeff_comp_tensorComponent_comp_comul_of_ne {h g : G} (hne : h ≠ g) :
     monoidCoeff R G h ∘ₗ _root_.LinearMap.tensorComponent (monoidCoeff R G g) ∘ₗ
@@ -346,8 +354,8 @@ private theorem coeff_comp_tensorComponent_comp_comul_of_ne {h g : G} (hne : h �
   exact LinearMap.ext fun a ↦ by simp [hne]
 
 variable (R G) in
-/-- **The coefficient functionals of `R[G]` are orthogonal idempotents for convolution**, because
-each `single g 1` is group-like. -/
+/-- *The coefficient functionals of $`R[G]` are orthogonal idempotents for convolution*, because
+each $`\operatorname{single}(g, 1)` is group-like. -/
 theorem orthogonalIdempotents_toConv_monoidCoeff :
     OrthogonalIdempotents fun g : G ↦ WithConv.toConv (monoidCoeff R G g) := by
   classical
@@ -359,14 +367,14 @@ theorem orthogonalIdempotents_toConv_monoidCoeff :
 
 variable [Comodule R (MonoidAlgebra R G) V]
 
-/-- **The weight projections are idempotent.** -/
+/-- *The weight projections are idempotent.* -/
 @[simp]
 theorem weightProj_weightProj_self (g : G) (v : V) :
     weightProj R G V g (weightProj R G V g v) = weightProj R G V g v := by
   simp only [weightProj, coactComponent_coactComponent,
     coeff_comp_tensorComponent_comp_comul_self]
 
-/-- **The weight projections at distinct indices are orthogonal.** -/
+/-- *The weight projections at distinct indices are orthogonal.* -/
 @[simp]
 theorem weightProj_weightProj_of_ne {h g : G} (hne : h ≠ g) (v : V) :
     weightProj R G V h (weightProj R G V g v) = 0 := by
@@ -382,8 +390,8 @@ section WeightSpace
 
 variable [Comodule R (MonoidAlgebra R G) V]
 
-/-- The `g`-weight submodule of a comodule over `R[G]`: the vectors whose coaction is
-`v ↦ v ⊗ single g 1`. -/
+/-- The {lean}`g`-weight submodule of a comodule over $`R[G]`: the vectors whose coaction is
+{lean}`fun v : V => v ⊗ₜ[R] MonoidAlgebra.single g (1 : R)`. -/
 def weightSpace (g : G) : Submodule R V where
   carrier := {v | coact (R := R) (C := MonoidAlgebra R G) v =
     v ⊗ₜ[R] MonoidAlgebra.single g (1 : R)}
@@ -414,7 +422,7 @@ theorem weightProj_of_mem_of_ne {h g : G} (hne : h ≠ g) {v : V} (hv : v ∈ we
   classical
   simp [weightProj_apply, mem_weightSpace.mp hv, hne]
 
-/-- **Each weight component lies in its weight submodule.** -/
+/-- *Each weight component lies in its weight submodule.* -/
 theorem weightProj_mem_weightSpace (g : G) (v : V) :
     weightProj R G V g v ∈ weightSpace R G V g := by
   classical
@@ -429,8 +437,9 @@ theorem weightProj_mem_weightSpace (g : G) (v : V) :
   rw [mem_weightSpace, coact_eq_symm_weightDecomposition, hsingle,
     tensorCoeffEquiv_symm_single]
 
-/-- The coaction on a weight component is diagonal. This is `weightProj_mem_weightSpace` in the
-`simp` normal form of membership in `weightSpace`, and is what discharges such membership goals. -/
+/-- The coaction on a weight component is diagonal. This is {name}`weightProj_mem_weightSpace` in
+the {tactic}`simp` normal form of membership in {name}`weightSpace`, and is what discharges such
+membership goals. -/
 @[simp]
 theorem coact_weightProj (g : G) (v : V) :
     coact (R := R) (C := MonoidAlgebra R G) (weightProj R G V g v) =
@@ -483,13 +492,13 @@ private theorem weightProj_coeAddMonoidHom (g : G)
 
 variable (R G V)
 
-/-- **A comodule over a monoid algebra is the internal direct sum of its weight submodules.**
-When `G` is a commutative group, this is the weight-space decomposition of a representation of
-the diagonalizable group `D(G) = Spec R[G]`.
+/-- *A comodule over a monoid algebra is the internal direct sum of its weight submodules.*
+When {lean}`G` is a commutative group, this is the weight-space decomposition of a representation of
+the diagonalizable group $`D(G) = \operatorname{Spec} R[G]`.
 
 The independence and spanning statements above are packaged here by hand rather than through
-`DirectSum.isInternal_submodule_of_iSupIndep_of_iSup_eq_top`, which needs a ring: over a semiring
-the lattice-theoretic independence is too weak, whereas the weight projections give the
+{name}`DirectSum.isInternal_submodule_of_iSupIndep_of_iSup_eq_top`, which needs a ring: over a
+semiring the lattice-theoretic independence is too weak, whereas the weight projections give the
 decomposition directly. -/
 theorem isInternal_weightSpace : DirectSum.IsInternal (weightSpace R G V) := by
   classical
@@ -504,8 +513,8 @@ theorem isInternal_weightSpace : DirectSum.IsInternal (weightSpace R G V) := by
 
 end Internal
 
-/-- The `g`-weight submodule as a subcomodule: the decomposition is one of comodules, not merely
-of modules. -/
+/-- The {lean}`g`-weight submodule as a subcomodule: the decomposition is one of comodules, not
+merely of modules. -/
 def weightSubcomodule (g : G) : Subcomodule R (MonoidAlgebra R G) V where
   carrier := weightSpace R G V g
   coact_mem' v hv := by
@@ -574,24 +583,24 @@ theorem map_weightProj (f : Hom R (MonoidAlgebra R G) V W) (g : G) (v : V) :
       (_root_.LinearMap.tensorComponent (R := R) (M := W) (monoidCoeff R G g))
       (f.map_coact_apply v)
 
-/-- A morphism of comodules over `R[G]` sends the `g`-weight submodule into the `g`-weight
-submodule. -/
+/-- A morphism of comodules over $`R[G]` sends the {lean}`g`-weight submodule into the
+{lean}`g`-weight submodule. -/
 theorem map_mem_weightSpace (f : Hom R (MonoidAlgebra R G) V W) {g : G} {v : V}
     (hv : v ∈ weightSpace R G V g) : f v ∈ weightSpace R G W g := by
   rw [mem_weightSpace] at hv ⊢
   rw [← Hom.map_coact_apply f v, hv, TensorProduct.map_tmul]
   rfl
 
-/-- A morphism of comodules over `R[G]` maps the `g`-weight submodule into the `g`-weight
-submodule. -/
+/-- A morphism of comodules over $`R[G]` maps the {lean}`g`-weight submodule into the
+{lean}`g`-weight submodule. -/
 theorem map_weightSpace_le (f : Hom R (MonoidAlgebra R G) V W) (g : G) :
     (weightSpace R G V g).map f.toLinearMap ≤ weightSpace R G W g := by
   rintro _ ⟨v, hv, rfl⟩
   exact f.map_mem_weightSpace hv
 
-/-- **An injective comodule morphism over `R[G]` identifies the `g`-weight submodule of its source
-with the preimage of that of its target.** The morphism commutes with the weight projections, and an
-injective one detects when a vector is fixed by them. -/
+/-- *An injective comodule morphism over $`R[G]` identifies the {lean}`g`-weight submodule of its
+source with the preimage of that of its target.* The morphism commutes with the weight projections,
+and an injective one detects when a vector is fixed by them. -/
 theorem weightSpace_eq_comap_of_injective (f : Hom R (MonoidAlgebra R G) W V)
     (hf : Function.Injective f) (g : G) :
     weightSpace R G W g = (weightSpace R G V g).comap f.toLinearMap := by
@@ -604,9 +613,9 @@ theorem weightSpace_eq_comap_of_injective (f : Hom R (MonoidAlgebra R G) W V)
   rw [← hf h]
   exact weightProj_mem_weightSpace g w
 
-/-- **A surjective comodule morphism over `R[G]` maps the `g`-weight submodule of its source onto
-that of its target.** The morphism commutes with the weight projections, so a weight vector of the
-target is the image of the weight component of any of its preimages. -/
+/-- *A surjective comodule morphism over $`R[G]` maps the {lean}`g`-weight submodule of its source
+onto that of its target.* The morphism commutes with the weight projections, so a weight vector of
+the target is the image of the weight component of any of its preimages. -/
 theorem weightSpace_eq_map_of_surjective (f : Hom R (MonoidAlgebra R G) V W)
     (hf : Function.Surjective f) (g : G) :
     weightSpace R G W g = (weightSpace R G V g).map f.toLinearMap := by
@@ -629,8 +638,8 @@ theorem weightProj_mem_subcomodule (N : Subcomodule R (MonoidAlgebra R G) V)
   rw [← hmap']
   exact (weightProj R G N g (⟨v, hv⟩ : N)).property
 
-/-- The `g`-weight submodule of a subcomodule, with its inherited coaction, is the trace on it of
-the `g`-weight submodule of the ambient comodule. -/
+/-- The {lean}`g`-weight submodule of a subcomodule, with its inherited coaction, is the trace on it
+of the {lean}`g`-weight submodule of the ambient comodule. -/
 @[simp]
 theorem weightSpace_subcomodule (N : Subcomodule R (MonoidAlgebra R G) V) (g : G) :
     letI : Comodule R (MonoidAlgebra R G) N := Subcomodule.instComodule N
@@ -638,9 +647,9 @@ theorem weightSpace_subcomodule (N : Subcomodule R (MonoidAlgebra R G) V) (g : G
   rw [Hom.weightSpace_eq_comap_of_injective (Subcomodule.subtype N)
     (Subcomodule.subtype_injective N) g, Subcomodule.subtype_toLinearMap]
 
-/-- **A submodule is a subcomodule exactly when it is spanned by its weight vectors**: the
-coaction maps `N` into `N ⊗ R[G]` exactly when `N` is the sum of its intersections with the weight
-submodules. -/
+/-- *A submodule is a subcomodule exactly when it is spanned by its weight vectors*: the coaction
+maps {lean}`N` into $`N \otimes R[G]` exactly when {lean}`N` is the sum of its intersections with
+the weight submodules. -/
 theorem _root_.Submodule.coact_mem_range_iff_eq_iSup_inf_weightSpace (N : Submodule R V) :
     (∀ v ∈ N, coact (R := R) (C := MonoidAlgebra R G) v ∈
         LinearMap.range (TensorProduct.map N.subtype (LinearMap.id : MonoidAlgebra R G →ₗ[R] _))) ↔
@@ -666,8 +675,8 @@ theorem _root_.Submodule.coact_mem_range_iff_eq_iSup_inf_weightSpace (N : Submod
 
 variable (R G V)
 
-/-- The `g`-weight submodule is the range of the `g`-weight projection: the projection is
-idempotent with image the submodule it projects onto. -/
+/-- The {lean}`g`-weight submodule is the range of the {lean}`g`-weight projection: the projection
+is idempotent with image the submodule it projects onto. -/
 @[simp]
 theorem range_weightProj (g : G) :
     LinearMap.range (weightProj R G V g) = weightSpace R G V g := by
@@ -680,10 +689,10 @@ private theorem finite_setOf_weightSpace_ne_bot_aux [Module.Finite R V] :
   (iSupIndep_weightSpace R G V).finite_ne_bot_of_fg
     (by rw [iSup_weightSpace_eq_top R G V]; exact Module.Finite.fg_top)
 
-/-- **A comodule over `R[G]` that is finitely generated as a module has only finitely many
-weights.**
+/-- *A comodule over $`R[G]` that is finitely generated as a module has only finitely many
+weights.*
 
-For a representation of the diagonalizable group `D(G)` this is the finiteness of its set of
+For a representation of the diagonalizable group $`D(G)` this is the finiteness of its set of
 weights, and for the adjoint representation of an affine group scheme under a split torus it is
 the finiteness of the set of roots. -/
 theorem finite_setOf_weightSpace_ne_bot [Module.Finite R V] :
@@ -701,9 +710,10 @@ variable {A : Type*} [CommSemiring A] [Algebra R A]
 
 variable {R G V}
 
-/-- **The endomorphism associated to an algebra map out of `R[G]` acts by a scalar on each
-weight submodule.** When `G` is a commutative group, these algebra maps are points of `D(G)`, and
-the scalar `f (single g 1)` is the value of the character `g` at the point `f`. -/
+/-- *The endomorphism associated to an algebra map out of $`R[G]` acts by a scalar on each weight
+submodule.* When {lean}`G` is a commutative group, these algebra maps are points of $`D(G)`, and the
+scalar {lean}`f (MonoidAlgebra.single g (1 : R))` is the value of the character {lean}`g` at the
+point {lean}`f`. -/
 theorem endOfPoint_tmul_of_mem_weightSpace (f : MonoidAlgebra R G →ₐ[R] A) (a : A) {g : G} {v : V}
     (hv : v ∈ weightSpace R G V g) :
     endOfPoint V f (a ⊗ₜ[R] v) = (a * f (MonoidAlgebra.single g (1 : R))) ⊗ₜ[R] v := by
@@ -723,8 +733,8 @@ attribute [local instance] Comodule.tensor
 
 variable {R G V}
 
-/-- **Weights add in a tensor product.** For the diagonal coaction on `V ⊗ W`, the tensor product
-of a vector of weight `g` and a vector of weight `h` has weight `g * h`. -/
+/-- *Weights add in a tensor product.* For the diagonal coaction on $`V \otimes W`, the tensor
+product of a vector of weight {lean}`g` and a vector of weight {lean}`h` has weight $`g \cdot h`. -/
 theorem tmul_mem_weightSpace_tensor {g h : G} {v : V} {w : W}
     (hv : v ∈ weightSpace R G V g) (hw : w ∈ weightSpace R G W h) :
     v ⊗ₜ[R] w ∈ weightSpace R G (V ⊗[R] W) (g * h) := by
@@ -739,7 +749,7 @@ variable [Comodule R (MonoidAlgebra R G) V]
 
 variable {R G V}
 
-/-- The matrix coefficients of a vector of weight `g` are multiples of `g`. -/
+/-- The matrix coefficients of a vector of weight {lean}`g` are multiples of {lean}`g`. -/
 theorem matrixCoefficient_of_mem_weightSpace {g : G} {v : V} (hv : v ∈ weightSpace R G V g)
     (φ : Module.Dual R V) :
     matrixCoefficient (C := MonoidAlgebra R G) φ v = MonoidAlgebra.single g (φ v) := by
@@ -769,7 +779,8 @@ variable {V : Type w} [AddCommMonoid V] [Module R V] [Comodule R (MonoidAlgebra 
 variable {ι : Type*} (b : Basis ι R V) (wt : ι → G) (hb : ∀ i, b i ∈ weightSpace R G V (wt i))
 include hb
 
-/-- In a basis of weight vectors, the basis vectors of weight `g` span the `g`-weight space. -/
+/-- In a basis of weight vectors, the basis vectors of weight {lean}`g` span the {lean}`g`-weight
+space. -/
 theorem _root_.Module.Basis.comoduleWeightSpace_eq_span (g : G) :
     weightSpace R G V g = Submodule.span R (b '' {i | wt i = g}) := by
   classical
@@ -794,7 +805,7 @@ variable {k : Type u} {G : Type v} [Field k]
 variable {V : Type w} [AddCommGroup V] [Module k V] [Comodule k (MonoidAlgebra k G) V]
 
 variable (k G V) in
-/-- **Every finite-dimensional comodule over `k[G]` has a basis of weight vectors.** -/
+/-- *Every finite-dimensional comodule over $`k[G]` has a basis of weight vectors.* -/
 theorem exists_basis_mem_weightSpace [FiniteDimensional k V] :
     ∃ (ι : Type (max v w)) (_ : Fintype ι) (b : Basis ι k V) (wt : ι → G),
       ∀ i, b i ∈ weightSpace k G V (wt i) := by
@@ -804,8 +815,8 @@ theorem exists_basis_mem_weightSpace [FiniteDimensional k V] :
   exact ⟨_, FiniteDimensional.fintypeBasisIndex b, b, Sigma.fst,
     (isInternal_weightSpace k G V).collectedBasis_mem _⟩
 
-/-- **Weight multiplicities count weight basis vectors.** In a basis of weight vectors, the
-dimension of the `g`-weight space is the number of basis vectors of weight `g`. -/
+/-- *Weight multiplicities count weight basis vectors.* In a basis of weight vectors, the
+dimension of the {lean}`g`-weight space is the number of basis vectors of weight {lean}`g`. -/
 theorem _root_.Module.Basis.finrank_comoduleWeightSpace_eq_card {ι : Type*}
     (b : Basis ι k V) (wt : ι → G) (hb : ∀ i, b i ∈ weightSpace k G V (wt i)) (g : G) :
     finrank k (weightSpace k G V g) = Nat.card {i // wt i = g} := by

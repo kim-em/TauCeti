@@ -14,6 +14,9 @@ public import TauCeti.RingTheory.SimpleModule.Isotypic
 import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Trivial
 import TauCeti.Algebra.Coalgebra.Subcomodule.Finite
 import TauCeti.Algebra.Module.Submodule.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple coefficient spaces are isotypic components
@@ -22,42 +25,47 @@ The coefficient space of a simple right comodule is precisely its isotypic compo
 in the regular module over the convolution dual. This comparison works for every coalgebra
 which is projective over its commutative ground ring, in particular over every field and for
 infinite-dimensional coalgebras: it uses the full linear dual, not field-valued points.
-Indeed each matrix-coefficient map `M → C` is a morphism out of the simple module `M`, and
-conversely each copy of `M` inside `C` consists of matrix coefficients of `M`, each element of
-`C` being its own coefficient against the counit.
+Indeed each matrix-coefficient map $`M \to C` is a morphism out of the simple module $`M`, and
+conversely each copy of $`M` inside $`C` consists of matrix coefficients of $`M`, each element of
+$`C` being its own coefficient against the counit.
 
-Consequently the coefficient spaces of pairwise non-isomorphic simple comodules are
-independent, and distinct simple coefficient spaces are independent, even without a
-cosemisimplicity assumption. The independence argument transports Mathlib's
-`sSupIndep_isotypicComponents` through restriction of scalars, using
-`Subcomodule.convolutionSubmoduleOrderIso` to compare the notions of simplicity.
-Two simple comodules which are projective over the ground ring, for instance any two simple
-comodules over a field, have the same coefficient space exactly when they are isomorphic, so
-coefficient spaces label the isomorphism classes of simple comodules.
+Consequently the coefficient spaces of pairwise non-isomorphic simple comodules are independent, and
+distinct simple coefficient spaces are independent, even without a cosemisimplicity assumption. The
+independence argument transports Mathlib's {name}`sSupIndep_isotypicComponents` through restriction
+of scalars, using
+{name (full := TauCeti.Subcomodule.convolutionSubmoduleOrderIso)}`Subcomodule.convolutionSubmoduleOrderIso`
+to compare the notions of simplicity. Two simple comodules which are projective over the ground
+ring, for instance any two simple comodules over a field, have the same coefficient space exactly
+when they are isomorphic, so coefficient spaces label the isomorphism classes of simple comodules.
 
 ## Main declarations
 
-* `matrixCoefficientSubmodule_eq_isotypicComponent`: the coefficient/isotypic comparison.
-* `hom_eq_zero_of_matrixCoefficientSubmodule_ne`: simple comodules with distinct coefficient
-  spaces admit no nonzero comodule morphism between them.
-* `iSupIndep_matrixCoefficientSubmodule`: coefficient spaces of pairwise non-isomorphic simple
-  comodules are independent.
-* `matrixCoefficientSubmodule_eq_iff`: two simple comodules, projective over the ground ring,
-  have the same coefficient space exactly when there is a nonzero morphism between them.
-* `exists_simple_family_pairwise_complete`: a family of simple comodules containing exactly one
-  representative of each simple right coideal up to isomorphism, indexed by the distinct simple
-  coefficient spaces.
-* `finite_of_mem_simpleCoefficientSubmodules`: simple coefficient spaces are finite-dimensional.
-* `sSupIndep_simpleCoefficientSubmodules`: independence of the distinct simple blocks.
-* `isInternal_of_sSup_simpleCoefficientSubmodules_eq_top`: a coalgebra over a field spanned by its
-  distinct simple coefficient spaces is their internal direct sum.
-* `span_singleton_one_mem_simpleCoefficientSubmodules`: over a bialgebra over a field, the line
-  `k · 1` is a simple coefficient space.
+* {forward (full := TauCeti.Comodule.matrixCoefficientSubmodule_eq_isotypicComponent)}`matrixCoefficientSubmodule_eq_isotypicComponent`:
+  the coefficient/isotypic comparison.
+* {forward (full := TauCeti.Comodule.hom_eq_zero_of_matrixCoefficientSubmodule_ne)}`hom_eq_zero_of_matrixCoefficientSubmodule_ne`:
+  simple comodules with distinct coefficient spaces admit no nonzero comodule morphism between them.
+* {forward (full := TauCeti.Comodule.iSupIndep_matrixCoefficientSubmodule)}`iSupIndep_matrixCoefficientSubmodule`:
+  coefficient spaces of pairwise non-isomorphic simple comodules are independent.
+* {forward (full := TauCeti.Comodule.matrixCoefficientSubmodule_eq_iff)}`matrixCoefficientSubmodule_eq_iff`:
+  two simple comodules, projective over the ground ring, have the same coefficient space exactly
+  when there is a nonzero morphism between them.
+* {forward (full := TauCeti.Comodule.exists_simple_family_pairwise_complete)}`exists_simple_family_pairwise_complete`:
+  a family of simple comodules containing exactly one representative of each simple right coideal up
+  to isomorphism, indexed by the distinct simple coefficient spaces.
+* {forward (full := TauCeti.Comodule.finite_of_mem_simpleCoefficientSubmodules)}`finite_of_mem_simpleCoefficientSubmodules`:
+  simple coefficient spaces are finite-dimensional.
+* {forward (full := TauCeti.Comodule.sSupIndep_simpleCoefficientSubmodules)}`sSupIndep_simpleCoefficientSubmodules`:
+  independence of the distinct simple blocks.
+* {forward (full := TauCeti.Comodule.isInternal_of_sSup_simpleCoefficientSubmodules_eq_top)}`isInternal_of_sSup_simpleCoefficientSubmodules_eq_top`:
+  a coalgebra over a field spanned by its distinct simple coefficient spaces is their internal
+  direct sum.
+* {forward (full := TauCeti.Comodule.span_singleton_one_mem_simpleCoefficientSubmodules)}`span_singleton_one_mem_simpleCoefficientSubmodules`:
+  over a bialgebra over a field, the line $`k \cdot 1` is a simple coefficient space.
 
 ## References
 
-* M. Sweedler, *Hopf Algebras*, Chapters II and XIV.
-* J. S. Milne, *Algebraic Groups* (2017), §12, matrix coefficients.
+* M. Sweedler, _Hopf Algebras_, Chapters II and XIV.
+* J. S. Milne, _Algebraic Groups_ (2017), §12, matrix coefficients.
 -/
 
 public noncomputable section
@@ -73,9 +81,9 @@ variable {R C M N : Type*} [CommRing R]
   [AddCommGroup M] [Module R M] [Comodule R C M]
   [AddCommGroup N] [Module R N] [Comodule R C N]
 
-/-- Every copy of `M` inside the regular comodule consists of matrix coefficients of `M`: the
-`M`-isotypic component of `C`, for the convolution-dual action, lies in the coefficient space of
-`M`. No simplicity of `M` is needed. -/
+/-- Every copy of {lean}`M` inside the regular comodule consists of matrix coefficients of
+{lean}`M`: the {lean}`M`-isotypic component of {lean}`C`, for the convolution-dual action, lies in
+the coefficient space of {lean}`M`. No simplicity of {lean}`M` is needed. -/
 theorem isotypicComponent_restrictScalars_le_matrixCoefficientSubmodule :
     (isotypicComponent (WithConv (C →ₗ[R] R)) C M).restrictScalars R ≤
       matrixCoefficientSubmodule (R := R) (C := C) (M := M) := by
@@ -89,9 +97,9 @@ theorem isotypicComponent_restrictScalars_le_matrixCoefficientSubmodule :
   rw [← hfc, ← matrixCoefficient_counit_self (R := R) (C := C) (f _), matrixCoefficient_map]
   exact matrixCoefficient_mem_submodule (R := R) (C := C) _ _
 
-/-- The matrix coefficients of a simple comodule `M` lie in the `M`-isotypic component of the
-regular comodule, since each matrix-coefficient map is a morphism out of the simple module
-`M`. -/
+/-- The matrix coefficients of a simple comodule {lean}`M` lie in the {lean}`M`-isotypic component
+of the regular comodule, since each matrix-coefficient map is a morphism out of the simple module
+{lean}`M`. -/
 theorem matrixCoefficientSubmodule_le_isotypicComponent
     [IsSimpleOrder (Subcomodule R C M)] :
     matrixCoefficientSubmodule (R := R) (C := C) (M := M) ≤
@@ -135,8 +143,8 @@ theorem hom_eq_zero_of_matrixCoefficientSubmodule_ne [IsSimpleOrder (Subcomodule
   by_contra hf
   exact hne (matrixCoefficientSubmodule_eq_of_ne_zero hf)
 
-/-- If the only comodule morphism from a nonzero comodule `M` to `N` is zero, then `M` and `N`
-are not isomorphic as modules over the convolution dual. -/
+/-- If the only comodule morphism from a nonzero comodule {lean}`M` to {lean}`N` is zero, then
+{lean}`M` and {lean}`N` are not isomorphic as modules over the convolution dual. -/
 private theorem not_nonempty_convolutionLinearEquiv [Nontrivial M]
     (h : ∀ f : Hom R C M N, f = 0) : ¬ Nonempty (M ≃ₗ[WithConv (C →ₗ[R] R)] N) := by
   rintro ⟨e⟩
@@ -158,9 +166,9 @@ theorem disjoint_matrixCoefficientSubmodule [IsSimpleOrder (Subcomodule R C M)]
     Submodule.disjoint_restrictScalars_iff]
   exact disjoint_isotypicComponent _ _ M N (not_nonempty_convolutionLinearEquiv h)
 
-/-- **Coefficient spaces of non-isomorphic simple comodules are independent.** For a family of
+/-- *Coefficient spaces of non-isomorphic simple comodules are independent.* For a family of
 simple comodules with no nonzero morphism between distinct members, the coefficient spaces form
-an independent family of submodules of `C`. -/
+an independent family of submodules of {lean}`C`. -/
 theorem iSupIndep_matrixCoefficientSubmodule {ι : Type*} (M : ι → Type*)
     [∀ i, AddCommGroup (M i)] [∀ i, Module R (M i)] [∀ i, Comodule R C (M i)]
     [∀ i, IsSimpleOrder (Subcomodule R C (M i))]
@@ -174,7 +182,7 @@ theorem iSupIndep_matrixCoefficientSubmodule {ι : Type*} (M : ι → Type*)
   simpa only [matrixCoefficientSubmodule_eq_isotypicComponent,
     Submodule.iSupIndep_restrictScalars_iff] using hind
 
-/-- **Coefficient spaces label simple comodules.** Two simple comodules which are projective
+/-- *Coefficient spaces label simple comodules.* Two simple comodules which are projective
 over the ground ring, for instance any two simple comodules over a field, have the same
 coefficient space exactly when there is a nonzero morphism between them, that is, exactly when
 they are isomorphic. -/
@@ -265,9 +273,9 @@ theorem matrixCoefficientSubmodule_mem_simpleCoefficientSubmodules
     ← matrixCoefficientSubmodule_eq_isotypicComponent (M := S)]
   exact ⟨ComoduleCat.of k C S, inferInstance, rfl⟩
 
-/-- **Representatives of the simple comodules.** Over any field there is a family of simple
+/-- *Representatives of the simple comodules.* Over any field there is a family of simple
 comodules, indexed in the universe of the coalgebra, with no nonzero morphism between distinct
-members, such that every simple right coideal of `C` admits a nonzero morphism, necessarily an
+members, such that every simple right coideal of {lean}`C` admits a nonzero morphism, necessarily an
 isomorphism, to one of them. The family is indexed by the distinct simple coefficient spaces. -/
 theorem exists_simple_family_pairwise_complete :
     ∃ (ι : Type v) (M : ι → ComoduleCat.{u, v, v} k C),
@@ -325,8 +333,10 @@ theorem isInternal_of_sSup_simpleCoefficientSubmodules_eq_top
   · exact (sSupIndep_iff _).mp sSupIndep_simpleCoefficientSubmodules
   · rwa [← sSup_eq_iSup']
 
-/-- Over any bialgebra `A` over a field `k`, the line `Submodule.span k {1}` belongs to
-`simpleCoefficientSubmodules k A` as the coefficient space of the trivial rank-one comodule. -/
+/-- Over any bialgebra {lean}`A` over a field {lean}`k`, the line
+{lean}`Submodule.span k ({1} : Set A)` belongs to {lean}`simpleCoefficientSubmodules k A` as the
+coefficient space of the trivial rank-one comodule.
+-/
 theorem span_singleton_one_mem_simpleCoefficientSubmodules {A : Type v} [Ring A] [Bialgebra k A] :
     Submodule.span k ({1} : Set A) ∈ simpleCoefficientSubmodules k A := by
   let _ : Comodule k A k := Comodule.trivial

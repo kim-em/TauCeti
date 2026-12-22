@@ -12,45 +12,51 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Fixed.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Hochschild.Basic
 public import TauCeti.AlgebraicTopology.SimplexCategory.GeneratorsRelations
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hochschild complex of a comodule
 
-Let `H` be a bialgebra over a commutative ring `R` and `M` a right `H`-comodule. The
-Hochschild cochains `M ⊗ H ⊗ ⋯ ⊗ H` with their cofaces and codegeneracies form a cosimplicial
-`R`-module, and the alternating sum of the cofaces is a differential. The resulting cochain
-complex is the Hochschild complex of `M`. Its differential in degree zero is
-`m ↦ ρ(m) - m ⊗ 1`, so its cocycles of degree zero are the invariants of `M`.
+Let $`H` be a bialgebra over a commutative ring $`R` and $`M` a right $`H`-comodule. The Hochschild
+cochains $`M \otimes H \otimes \cdots \otimes H` with their cofaces and codegeneracies form a
+cosimplicial $`R`-module, and the alternating sum of the cofaces is a differential. The resulting
+cochain complex is the Hochschild complex of $`M`. Its differential in degree zero is
+$`m \mapsto \rho(m) - m \otimes 1`, so its cocycles of degree zero are the invariants of $`M`.
 
-For the coordinate ring of an affine group scheme `G` this is the complex of functions on
-the powers of `G` with values in `M`. The complex is defined for every comodule: neither `M`
-nor `H` is assumed flat or finite. For flat `H` its cohomology is the rational cohomology of
-`G` with coefficients in `M` (Jantzen, Part I, §4.16); that comparison is not proved here.
+For the coordinate ring of an affine group scheme $`G` this is the complex of functions on
+the powers of $`G` with values in $`M`. The complex is defined for every comodule: neither $`M`
+nor $`H` is assumed flat or finite. For flat $`H` its cohomology is the rational cohomology of
+$`G` with coefficients in $`M` (Jantzen, Part I, §4.16); that comparison is not proved here.
 
-The cosimplicial module is assembled as `CategoryTheory.Comonad.simplicialResolution` is: the
-cofaces and codegeneracies are lifted through Mathlib's presentation `SimplexCategoryGenRel`
-of the simplex category by generators and relations, and the result is precomposed with
-`SimplexCategoryGenRel.fromSimplexCategory`. The complex and the vanishing of the square of
-its differential come from Mathlib's `AlgebraicTopology.alternatingCofaceMapComplex`.
+The cosimplicial module is assembled as
+{name (scope := "TauCeti.CategoryTheory.Monad.SimplicialResolution.Basic")}`CategoryTheory.Comonad.simplicialResolution`
+is: the cofaces and codegeneracies are lifted through Mathlib's presentation
+{name}`SimplexCategoryGenRel` of the simplex category by generators and relations, and the result is
+precomposed with {name}`SimplexCategoryGenRel.fromSimplexCategory`. The complex and the vanishing of
+the square of its differential come from Mathlib's
+{name}`AlgebraicTopology.alternatingCofaceMapComplex`.
 
 ## Main declarations
 
-* `TauCeti.Comodule.hochschildCosimplicial`: the cosimplicial module of Hochschild cochains.
-* `TauCeti.Comodule.hochschildDifferential`: the alternating sum of the cofaces, as a linear
-  map.
-* `TauCeti.Comodule.hochschildDifferential_comp_hochschildDifferential`: the differential
+* {forward}`TauCeti.Comodule.hochschildCosimplicial`: the cosimplicial module of Hochschild
+  cochains.
+* {forward}`TauCeti.Comodule.hochschildDifferential`: the alternating sum of the cofaces, as a
+  linear map.
+* {forward}`TauCeti.Comodule.hochschildDifferential_comp_hochschildDifferential`: the differential
   squares to zero.
-* `TauCeti.Comodule.hochschildComplex`: the Hochschild complex.
-* `TauCeti.Comodule.ker_hochschildDifferential_zero`: the cocycles of degree zero are the
+* {forward}`TauCeti.Comodule.hochschildComplex`: the Hochschild complex.
+* {forward}`TauCeti.Comodule.ker_hochschildDifferential_zero`: the cocycles of degree zero are the
   fixed subcomodule.
-* `TauCeti.Comodule.hochschildDifferential_succ_tmul`: the differential in degree `n + 1` on
-  `x ⊗ h`, through the differential in degree `n` and the comultiplication of `h`.
-* `TauCeti.Comodule.exactAt_hochschildComplex_succ_iff`: exactness of the complex in a positive
-  degree, in terms of cochains.
+* {forward}`TauCeti.Comodule.hochschildDifferential_succ_tmul`: the differential in degree $`n + 1`
+  on $`x \otimes h`, through the differential in degree $`n` and the comultiplication of $`h`.
+* {forward}`TauCeti.Comodule.exactAt_hochschildComplex_succ_iff`: exactness of the complex in a
+  positive degree, in terms of cochains.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, Part I, §§4.14–4.16.
+* J. C. Jantzen, _Representations of Algebraic Groups_, Part I, §§4.14–4.16.
 -/
 
 public section
@@ -121,8 +127,9 @@ private lemma hochschildPaths_respects : ∀ ⦃a b : Paths FreeSimplexQuiver⦄
   case σ_comp_σ h =>
     exact congrArg ModuleCat.ofHom (hochschildCodegeneracy_comp_hochschildCodegeneracy R H M h)
 
-/-- The cosimplicial module of Hochschild cochains of a comodule `M` over a bialgebra `H`:
-its term of degree `n` is `M ⊗ H ⊗ ⋯ ⊗ H` with `n` factors `H`. -/
+/-- The cosimplicial module of Hochschild cochains of a comodule {lean}`M` over a bialgebra
+{lean}`H`: its term of degree $`n` is $`M \otimes H \otimes \cdots \otimes H` with $`n` factors
+{lean}`H`. -/
 -- Exposed so that its terms unfold to the cochain modules in the statements below.
 @[expose] noncomputable def hochschildCosimplicial :
     CosimplicialObject (ModuleCat.{max v w} R) :=
@@ -130,7 +137,7 @@ its term of degree `n` is `M ⊗ H ⊗ ⋯ ⊗ H` with `n` factors `H`. -/
     CategoryTheory.Quotient.lift _ (Paths.lift (hochschildQuiver R H M))
       (by exact hochschildPaths_respects R H M)
 
-/-- The term of degree `n` of the cosimplicial module is the module of `n`-cochains. -/
+/-- The term of degree {lean}`n` of the cosimplicial module is the module of {lean}`n`-cochains. -/
 @[simp]
 theorem hochschildCosimplicial_obj (n : ℕ) :
     (hochschildCosimplicial R H M).obj (SimplexCategory.mk n) = hochschildCochains R H M n :=
@@ -159,8 +166,8 @@ theorem hochschildCosimplicial_σ {n : ℕ} (i : Fin (n + 1)) :
     (SimplexCategoryGenRel.fromSimplexCategory_map_σ i)).trans <|
     (CategoryTheory.Quotient.lift_map_functor_map ..).trans (hochschildPaths_map R H M (.σ i))
 
-/-- The Hochschild differential out of degree `n`: the alternating sum of the `n + 2`
-cofaces, starting with the coaction of `M` and ending with the map appending the unit. -/
+/-- The Hochschild differential out of degree {lean}`n`: the alternating sum of the $`n + 2`
+cofaces, starting with the coaction of {lean}`M` and ending with the map appending the unit. -/
 noncomputable def hochschildDifferential (n : ℕ) :
     hochschildCochains R H M n →ₗ[R] hochschildCochains R H M (n + 1) :=
   ∑ i : Fin (n + 2), (-1 : ℤ) ^ (i : ℕ) • hochschildCoface R H M n i
@@ -178,13 +185,13 @@ theorem hochschildDifferential_apply (n : ℕ) (x : hochschildCochains R H M n) 
       ∑ i : Fin (n + 2), (-1 : ℤ) ^ (i : ℕ) • hochschildCoface R H M n i x := by
   simp [hochschildDifferential]
 
-/-- The Hochschild complex of a comodule `M` over a bialgebra `H`: the alternating coface
-complex of the cosimplicial module of Hochschild cochains. -/
+/-- The Hochschild complex of a comodule {lean}`M` over a bialgebra {lean}`H`: the alternating
+coface complex of the cosimplicial module of Hochschild cochains. -/
 -- Exposed so that its terms unfold to the cochain modules in the statements below.
 @[expose] noncomputable def hochschildComplex : CochainComplex (ModuleCat.{max v w} R) ℕ :=
   (AlgebraicTopology.alternatingCofaceMapComplex _).obj (hochschildCosimplicial R H M)
 
-/-- The term of degree `n` of the Hochschild complex is the module of `n`-cochains. -/
+/-- The term of degree {lean}`n` of the Hochschild complex is the module of {lean}`n`-cochains. -/
 @[simp]
 theorem hochschildComplex_X (n : ℕ) :
     (hochschildComplex R H M).X n = hochschildCochains R H M n :=
@@ -227,7 +234,7 @@ theorem hochschildDifferential_hochschildDifferential (n : ℕ) (x : hochschildC
   rw [← LinearMap.comp_apply, hochschildDifferential_comp_hochschildDifferential,
     LinearMap.zero_apply]
 
-/-- The Hochschild differential in degree zero is `m ↦ ρ(m) - m ⊗ 1`. -/
+/-- The Hochschild differential in degree zero is $`m \mapsto \rho(m) - m \otimes 1`. -/
 @[simp]
 theorem hochschildDifferential_zero_apply (m : M) :
     hochschildDifferential R H M 0 m =
@@ -236,8 +243,8 @@ theorem hochschildDifferential_zero_apply (m : M) :
     hochschildCoface_zero_castSucc, hochschildCoface_last_apply]
   simp [sub_eq_add_neg]
 
-/-- On a vector of weight `g`, one with coaction `m ↦ m ⊗ g`, the Hochschild differential in
-degree zero is `m ↦ m ⊗ (g - 1)`. -/
+/-- On a vector of weight {lean}`g`, one with coaction $`m \mapsto m \otimes g`, the Hochschild
+differential in degree zero is $`m \mapsto m \otimes (g - 1)`. -/
 theorem hochschildDifferential_zero_apply_of_coact_eq_tmul (H : Type v) [Ring H]
     [Bialgebra R H] [Comodule R H M] {m : M} {g : H}
     (h : coact (R := R) (C := H) (M := M) m = m ⊗ₜ[R] g) :
@@ -259,7 +266,8 @@ theorem hochschildDifferential_zero_eq_zero_of_mem_fixedSubcomodule {m : M}
   rw [← LinearMap.mem_ker, ker_hochschildDifferential_zero]
   exact hm
 
-/-- The Hochschild differential in degree one is `x ↦ (ρ ⊗ id) x - (id ⊗ Δ) x + x ⊗ 1`. -/
+/-- The Hochschild differential in degree one is
+$`x \mapsto (\rho \otimes id) x - (id \otimes \Delta) x + x \otimes 1`. -/
 theorem hochschildDifferential_one_apply (x : M ⊗[R] H) :
     hochschildDifferential R H M 1 x =
       (coact (R := R) (C := H) (M := M)).rTensor H x - cofreeCoact R H M x +
@@ -269,9 +277,9 @@ theorem hochschildDifferential_one_apply (x : M ⊗[R] H) :
     hochschildCoface_succ_castSucc_last, hochschildCoface_last_apply]
   simp [sub_eq_add_neg]
 
-/-- The Hochschild differential in degree `n + 1` is the differential in degree `n` tensored
-with `H`, plus `(-1)ⁿ⁺¹` times the reduced comultiplication `h ↦ Δ h - 1 ⊗ h - h ⊗ 1` of the
-last factor. -/
+/-- The Hochschild differential in degree $`n + 1` is the differential in degree {lean}`n` tensored
+with {lean}`H`, plus $`(-1)^{n+1}` times the reduced comultiplication
+$`h \mapsto \Delta h - 1 \otimes h - h \otimes 1` of the last factor. -/
 theorem hochschildDifferential_succ_tmul (n : ℕ) (x : hochschildCochains R H M n) (h : H) :
     hochschildDifferential R H M (n + 1) (x ⊗ₜ[R] h) =
       (hochschildDifferential R H M n x ⊗ₜ[R] h : hochschildCochains R H M (n + 2)) +
@@ -290,8 +298,8 @@ theorem hochschildDifferential_succ_tmul (n : ℕ) (x : hochschildCochains R H M
   simp only [← TensorProduct.smul_tmul']
   module
 
-/-- The Hochschild complex is exact in degree `n + 1` if and only if every cocycle in that
-degree is the differential of a cochain in degree `n`. -/
+/-- The Hochschild complex is exact in degree $`n + 1` if and only if every cocycle in that
+degree is the differential of a cochain in degree {lean}`n`. -/
 theorem exactAt_hochschildComplex_succ_iff (n : ℕ) :
     (hochschildComplex R H M).ExactAt (n + 1) ↔
       ∀ z : hochschildCochains R H M (n + 1), hochschildDifferential R H M (n + 1) z = 0 →

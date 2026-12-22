@@ -7,31 +7,37 @@ module
 
 public import TauCeti.Algebra.Coalgebra.Comodule.ContravariantDual
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Intertwiner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bases identifying a comodule with its contravariant dual
 
-Let `M` be a finite free right comodule over a Hopf algebra `H` with antipode `S`, let `θ` be a
-coalgebra endomorphism of `H`, and let `b` be a basis of `M` with coefficient matrix `C`. The
-linear map `M → Hom(M, R)` sending `b` to its dual basis is a morphism of comodules from `M` to
-its contravariant dual `TauCeti.Comodule.contravariantDual M θ` as soon as `θ ∘ S` transposes
-`C`, that is `θ(S(Cᵢⱼ)) = Cⱼᵢ`. It is then an isomorphism.
+Let $`M` be a finite free right comodule over a Hopf algebra $`H` with antipode $`S`, let $`\theta`
+be a coalgebra endomorphism of $`H`, and let $`b` be a basis of $`M` with coefficient matrix $`C`.
+The linear map $`M \to \operatorname{Hom}(M, R)` sending $`b` to its dual basis is a morphism of
+comodules from $`M` to its contravariant dual with respect to $`\theta` (the comodule structure
+{name}`TauCeti.Comodule.contravariantDual` on $`\operatorname{Hom}(M, R)`) as soon as
+$`\theta \circ S` transposes $`C`, that is $`\theta(S(C_{ij})) = C_{ji}`. It is then an isomorphism.
 
-In the group setting, where `H` is the coordinate Hopf algebra of an affine group scheme `G` and
-`θ ∘ S` is the coordinate map of an anti-automorphism `τ` of `G`, the map sending `b` to its dual
-basis is the symmetric bilinear form on `M` for which `b` is orthonormal, and the hypothesis says
-that the matrix of `τ(g)` in the basis `b` is the transpose of the matrix of `g`. The conclusion
-is that this form is contravariant: `⟨g v, w⟩ = ⟨v, τ(g) w⟩`.
+In the group setting, where $`H` is the coordinate Hopf algebra of an affine group scheme $`G` and
+$`\theta \circ S` is the coordinate map of an anti-automorphism $`\tau` of $`G`, the map sending
+$`b` to its dual basis is the symmetric bilinear form on $`M` for which $`b` is orthonormal, and the
+hypothesis says that the matrix of $`\tau(g)` in the basis $`b` is the transpose of the matrix of
+$`g`. The conclusion is that this form is contravariant:
+$`\langle g v, w\rangle = \langle v, \tau(g) w\rangle`.
 
 ## Main declarations
 
-* `Module.Basis.toContravariantDual`: the morphism of comodules from `M` to its contravariant
-  dual sending a basis whose coefficient matrix is transposed by `θ ∘ S` to its dual basis.
-* `Module.Basis.toContravariantDual_bijective`: it is bijective.
+* {forward}`Module.Basis.toContravariantDual`: the morphism of comodules from $`M` to its
+  contravariant dual sending a basis whose coefficient matrix is transposed by $`\theta \circ S` to
+  its dual basis.
+* {forward}`Module.Basis.toContravariantDual_bijective`: it is bijective.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed. (2003), Part II, §§2.12-2.13.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed. (2003), Part II, §§2.12-2.13.
 -/
 
 public section
@@ -45,13 +51,13 @@ variable {R H M ι : Type*} [CommSemiring R] [Semiring H] [HopfAlgebra R H]
   [AddCommMonoid M] [Module R M] [Comodule R H M] [Module.Finite R M] [Module.Projective R M]
   [Finite ι] [DecidableEq ι]
 
-/-- **A basis whose coefficient matrix is transposed by `θ ∘ S` identifies a comodule with its
-contravariant dual.** If `θ(S(Cᵢⱼ)) = Cⱼᵢ` for the coefficient matrix `C` of a basis `b` of `M`,
-then the linear map sending `b` to its dual basis is a morphism of comodules from `M` to the
-contravariant dual of `M` with respect to `θ`.
+/-- *A basis whose coefficient matrix is transposed by $`\theta \circ S` identifies a comodule with
+its contravariant dual.* If $`\theta(S(C_{ij})) = C_{ji}` for the coefficient matrix $`C` of a basis
+{lean}`b` of {lean}`M`, then the linear map sending {lean}`b` to its dual basis is a morphism of
+comodules from {lean}`M` to the contravariant dual of {lean}`M` with respect to {lean}`θ`.
 
-In the group setting, the symmetric bilinear form for which `b` is orthonormal is contravariant
-for the anti-automorphism `τ` with coordinate map `θ ∘ S`. -/
+In the group setting, the symmetric bilinear form for which {lean}`b` is orthonormal is
+contravariant for the anti-automorphism $`\tau` with coordinate map $`\theta \circ S`. -/
 noncomputable def toContravariantDual (b : Basis ι R M) (θ : H →ₗc[R] H)
     (h : (coefficientMatrix (C := H) b).map (fun a ↦ θ (HopfAlgebra.antipode R a)) =
       (coefficientMatrix (C := H) b)ᵀ) :
@@ -74,7 +80,7 @@ variable (b : Basis ι R M) (θ : H →ₗc[R] H)
   (h : (coefficientMatrix (C := H) b).map (fun a ↦ θ (HopfAlgebra.antipode R a)) =
     (coefficientMatrix (C := H) b)ᵀ)
 
-/-- The linear map underlying `Module.Basis.toContravariantDual` sends the basis to its dual
+/-- The linear map underlying {name}`Module.Basis.toContravariantDual` sends the basis to its dual
 basis. -/
 @[simp]
 theorem toContravariantDual_toLinearMap :
@@ -82,7 +88,7 @@ theorem toContravariantDual_toLinearMap :
     (b.toContravariantDual θ h).toLinearMap = b.toDual :=
   (rfl)
 
-/-- `Module.Basis.toContravariantDual` sends the basis to its dual basis. -/
+/-- {name}`Module.Basis.toContravariantDual` sends the basis to its dual basis. -/
 @[simp]
 theorem toContravariantDual_apply (m : M) : b.toContravariantDual θ h m = b.toDual m :=
   (rfl)

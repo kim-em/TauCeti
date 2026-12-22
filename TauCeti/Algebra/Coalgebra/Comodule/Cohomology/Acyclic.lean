@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Cohomology.LongExactSequence
 public import TauCeti.Algebra.Coalgebra.Comodule.Hochschild.Cofree
 import Mathlib.Algebra.Group.Ext
 
+set_option doc.verso true
+
 /-!
 # Hochschild acyclicity of cofree and injective comodules
 
@@ -18,7 +20,7 @@ No flatness is required for these vanishing results.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, Part I, §§4.7, 4.14–4.16.
+* J. C. Jantzen, _Representations of Algebraic Groups_, Part I, §§4.7, 4.14–4.16.
 -/
 
 public section

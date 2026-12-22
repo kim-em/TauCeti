@@ -9,31 +9,35 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Convolution.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Adjoin
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The functionals acting trivially on a comodule
 
-Let `M` be a right comodule over a coalgebra `C`. The convolution algebra `C*` acts on `M` by
+Let $`M` be a right comodule over a coalgebra $`C`. The convolution algebra $`C^*` acts on $`M` by
 contracting the coaction. A functional acts as zero exactly when it vanishes on the coefficient
-space of `M` (`TauCeti.Comodule.convolutionAction_eq_zero_iff`): the kernel of the action is the
-annihilator of the coefficient space. So the algebra of endomorphisms of `M` coming from `C*` is
-the quotient of `C*` by that annihilator, which over a field is the dual of the coefficient space.
-In particular it has the dimension of the coefficient space
-(`TauCeti.Comodule.finrank_range_convolutionAction`).
+space of $`M` ({forward}`TauCeti.Comodule.convolutionAction_eq_zero_iff`): the kernel of the action
+is the annihilator of the coefficient space. So the algebra of endomorphisms of $`M` coming from
+$`C^*` is the quotient of $`C^*` by that annihilator, which over a field is the dual of the
+coefficient space. In particular it has the dimension of the coefficient space
+({forward}`TauCeti.Comodule.finrank_range_convolutionAction`).
 
-This is what turns a computation of the image of `C*` in the endomorphisms of `M`, such as the
+This is what turns a computation of the image of $`C^*` in the endomorphisms of $`M`, such as the
 double commutant theorem, into a computation of the coefficient space.
 
 ## Main declarations
 
-* `TauCeti.Comodule.convolutionAction_eq_zero_iff`: a functional acts as zero on a comodule,
-  projective over the base ring, exactly when it vanishes on the coefficient space.
-* `TauCeti.Comodule.finrank_range_convolutionAction`: over a field, the image of the convolution
-  algebra in the endomorphisms of `M` has the dimension of the coefficient space of `M`.
+* {forward}`TauCeti.Comodule.convolutionAction_eq_zero_iff`: a functional acts as zero on a
+  comodule, projective over the base ring, exactly when it vanishes on the coefficient space.
+* {forward}`TauCeti.Comodule.finrank_range_convolutionAction`: over a field, the image of the
+  convolution algebra in the endomorphisms of $`M` has the dimension of the coefficient space of
+  $`M`.
 
 ## References
 
-* M. Sweedler, *Hopf Algebras* (1969), Chapter II, rational modules.
+* M. Sweedler, _Hopf Algebras_ (1969), Chapter II, rational modules.
 -/
 
 public section
@@ -45,8 +49,8 @@ section CommRing
 variable {R C M : Type*} [CommRing R] [AddCommGroup C] [Module R C] [Coalgebra R C]
   [AddCommGroup M] [Module R M] [Comodule R C M]
 
-/-- A functional on a coalgebra acts as zero on a comodule `M`, projective over the base ring,
-exactly when it vanishes on the coefficient space of `M`. -/
+/-- A functional on a coalgebra acts as zero on a comodule {lean}`M`, projective over the base ring,
+exactly when it vanishes on the coefficient space of {lean}`M`. -/
 theorem convolutionAction_eq_zero_iff [Module.Projective R M] {f : WithConv (Module.Dual R C)} :
     convolutionAction (R := R) (C := C) (M := M) f = 0 ↔
       ∀ c ∈ matrixCoefficientSubmodule (R := R) (C := C) (M := M), f.ofConv c = 0 := by
@@ -71,8 +75,9 @@ variable {k C M : Type*} [Field k] [AddCommGroup C] [Module k C] [Coalgebra k C]
   [AddCommGroup M] [Module k M] [Comodule k C M]
 
 /-- Over a field, the image of the convolution algebra of a coalgebra in the endomorphisms of a
-comodule `M` has the dimension of the coefficient space of `M`: it is the quotient of the dual of
-the coalgebra by the annihilator of the coefficient space, hence the dual of that space. -/
+comodule {lean}`M` has the dimension of the coefficient space of {lean}`M`: it is the quotient of
+the dual of the coalgebra by the annihilator of the coefficient space, hence the dual of that space.
+-/
 theorem finrank_range_convolutionAction :
     Module.finrank k
         (LinearMap.range (convolutionAction (R := k) (C := C) (M := M)).toLinearMap) =

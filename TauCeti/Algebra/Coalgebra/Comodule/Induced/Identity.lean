@@ -7,22 +7,24 @@ module
 
 public import TauCeti.Algebra.Coalgebra.Comodule.Induced.Basic
 
+set_option doc.verso true
+
 /-!
 # Induction along the identity coalgebra map
 
-For a flat coalgebra `C` over a commutative ring, the cotensor product `M □_C C` is naturally
-isomorphic to `M`. The forward map evaluates the last factor by the counit, and its inverse
-is the coaction of `M`. These maps are comodule morphisms and commute with coefficient
-morphisms, without a flatness or finiteness assumption on `M`.
+For a flat coalgebra $`C` over a commutative ring, the cotensor product $`M \square_C C` is
+naturally isomorphic to $`M`. The forward map evaluates the last factor by the counit, and its
+inverse is the coaction of $`M`. These maps are comodule morphisms and commute with coefficient
+morphisms, without a flatness or finiteness assumption on $`M`.
 
-The unbundled maps allow independent universes for `C` and `M`. Their bundled isomorphism
+The unbundled maps allow independent universes for $`C` and $`M`. Their bundled isomorphism
 uses a common universe containing the coalgebra, so that both objects belong to the same
 comodule category. This is the identity comparison for algebraic induction.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, Part I, §§3.3–3.4.
-* M. Takeuchi, *Morita theorems for categories of comodules*, J. Fac. Sci. Univ. Tokyo 24
+* J. C. Jantzen, _Representations of Algebraic Groups_, Part I, §§3.3–3.4.
+* M. Takeuchi, _Morita theorems for categories of comodules_, J. Fac. Sci. Univ. Tokyo 24
   (1977), for cotensor induction and reciprocity.
 -/
 
@@ -42,7 +44,7 @@ variable {C : Type v} [AddCommMonoid C] [Module R C] [Coalgebra R C] [Module.Fla
 variable (M : Type w) [AddCommMonoid M] [Module R M] [Comodule R C M]
 
 /-- Counit evaluation identifies identity-induced tensors with their coefficient vectors,
-as a morphism of `C`-comodules. -/
+as a morphism of {lean}`C`-comodules. -/
 noncomputable def inducedIdHom : Hom R C (induced (CoalgHom.id R C) M) M where
   toLinearMap := by
     letI := Corestrict (M := induced (CoalgHom.id R C) M) (CoalgHom.id R C)

@@ -9,18 +9,20 @@ public import TauCeti.Algebra.Coalgebra.Comodule.BaseChange
 public import TauCeti.Algebra.Coalgebra.Comodule.Cofree.Basic
 public import TauCeti.LinearAlgebra.TensorProduct.Tower
 
+set_option doc.verso true
+
 /-!
 # Base change of cofree comodules
 
 There is a canonical comodule morphism from scalar extension of the cofree
-comodule on `M` to the cofree comodule on the scalar extension of `M`. The
+comodule on $`M` to the cofree comodule on the scalar extension of $`M`. The
 comparison distributes scalar extension across the two tensor factors. It preserves
 the counit projection and cofree lifts; these
 are the comparisons needed to base change cotensor equalizers.
 
 ## References
 
-* M. Sweedler, *Hopf Algebras*, Chapter 2.
+* M. Sweedler, _Hopf Algebras_, Chapter 2.
 -/
 
 public section

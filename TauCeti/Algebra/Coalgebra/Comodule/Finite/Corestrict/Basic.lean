@@ -9,6 +9,9 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Corestrict
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Corestrict
 import TauCeti.RingTheory.Flat.Colinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Corestriction of finitely generated comodules
@@ -20,18 +23,18 @@ preserved automatically.
 
 ## Main definitions
 
-* `TauCeti.FGComoduleCat.corestrict`: corestriction as a functor on finitely generated
+* {forward}`TauCeti.FGComoduleCat.corestrict`: corestriction as a functor on finitely generated
   comodules.
-* `CoalgHom.matrixCoefficient_corestrict_mem_range`: matrix coefficients of corestricted
+* {forward}`CoalgHom.matrixCoefficient_corestrict_mem_range`: matrix coefficients of corestricted
   finite comodules lie in the range of the coalgebra map.
-* Compatibility lemmas with `ComoduleCat.corestrict`, the inclusion into all comodules, and
-  the forgetful functor to semimodules.
+* Compatibility lemmas with {name (full := TauCeti.ComoduleCat.corestrict)}`ComoduleCat.corestrict`,
+  the inclusion into all comodules, and the forgetful functor to semimodules.
 
 ## References
 
 This is the standard corestriction of comodules along a coalgebra morphism; see Sweedler,
-*Hopf Algebras*, Chapter 2. The categorical lift reuses Mathlib's
-`ObjectProperty.FullSubcategory` API.
+_Hopf Algebras_, Chapter 2. The categorical lift reuses Mathlib's
+{name (full := CategoryTheory.ObjectProperty.FullSubcategory)}`ObjectProperty.FullSubcategory` API.
 -/
 
 public section
@@ -72,7 +75,8 @@ theorem corestrict_obj_coe (f : C →ₗc[R] D) (M : FGComoduleCat.{u, v, x} R C
     ((corestrict (R := R) (C := C) (D := D) f).obj M : Type x) = M :=
   rfl
 
-/-- The coaction after corestricting a finitely generated comodule is `(id ⊗ f) ∘ ρ`. -/
+/-- The coaction after corestricting a finitely generated comodule is $`(id \otimes f) \circ \rho`.
+-/
 @[simp]
 theorem corestrict_obj_coact (f : C →ₗc[R] D) (M : FGComoduleCat.{u, v, x} R C) :
     Comodule.coact (R := R) (C := D)
@@ -81,7 +85,7 @@ theorem corestrict_obj_coact (f : C →ₗc[R] D) (M : FGComoduleCat.{u, v, x} R
   rfl
 
 /-- The coaction after corestricting a finitely generated comodule evaluates as
-`(id ⊗ f) (ρ m)`. -/
+$`(id \otimes f) (\rho m)`. -/
 theorem corestrict_obj_coact_apply (f : C →ₗc[R] D) (M : FGComoduleCat.{u, v, x} R C) (m : M) :
     Comodule.coact (R := R) (C := D)
         (M := (corestrict (R := R) (C := C) (D := D) f).obj M) m =
@@ -203,8 +207,8 @@ theorem corestrictCompIso_inv_app_toLinearMap (f : C →ₗc[R] D) (g : D →ₗ
     ((f.corestrictCompIso g).inv.app M).hom.toLinearMap = LinearMap.id :=
   (rfl)
 
-/-- Every matrix coefficient of a finite comodule corestricted along `f` lies in the range of
-`f`. -/
+/-- Every matrix coefficient of a finite comodule corestricted along {lean}`f` lies in the range of
+{lean}`f`. -/
 theorem matrixCoefficient_corestrict_mem_range (f : C →ₗc[R] D) (Y : FGComoduleCat.{u, v, x} R C)
     (φ : (FGComoduleCat.corestrict f).obj Y →ₗ[R] R) (y : (FGComoduleCat.corestrict f).obj Y) :
     Comodule.matrixCoefficient (C := D) φ y ∈ LinearMap.range (f : C →ₗ[R] D) := by

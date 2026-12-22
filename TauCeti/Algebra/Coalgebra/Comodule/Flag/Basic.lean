@@ -11,39 +11,43 @@ public import TauCeti.Algebra.Coalgebra.Subcomodule.Coordinate
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Quotient
 public import TauCeti.LinearAlgebra.Matrix.Triangular
 import TauCeti.LinearAlgebra.Basis.Flag
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flags of upper-triangular comodules
 
-Let `M` be a finite free comodule with basis `b₀, ..., bₙ₋₁`. Its coefficient matrix is upper
-triangular with diagonal `c` exactly when, for every `i`, the coaction of `bᵢ` is congruent to
-`bᵢ ⊗ cᵢ` modulo the span of the preceding basis vectors. Thus the standard basis flag is
-comodule-stable and its successive one-dimensional factors have weights `cᵢ`. The unitriangular
-case `c = 1` says those factors are trivial.
+Let $`M` be a finite free comodule with basis $`b_0, \ldots, b_{n-1}`. Its coefficient matrix is
+upper triangular with diagonal $`c` exactly when, for every $`i`, the coaction of $`b_i` is
+congruent to $`b_i \otimes c_i` modulo the span of the preceding basis vectors. Thus the standard
+basis flag is comodule-stable and its successive one-dimensional factors have weights $`c_i`. The
+unitriangular case $`c = 1` says those factors are trivial.
 
 This is the flag interface needed for the Kolchin inductions on unipotent groups. Once such an
 induction supplies successive fixed vectors, the criterion here produces the
-upper-unitriangular coefficient matrix used to embed a faithful representation into `Uₙ`.
+upper-unitriangular coefficient matrix used to embed a faithful representation into $`U_n`.
 
 ## Main declarations
 
-* `TauCeti.Comodule.coefficientMatrix_isUpperTriangular_and_diag_iff`: the
+* {forward}`TauCeti.Comodule.coefficientMatrix_isUpperTriangular_and_diag_iff`: the
   quotient-by-preceding-span criterion for an upper-triangular coefficient matrix with prescribed
   diagonal.
-* `TauCeti.Comodule.coefficientMatrix_isUpperUnitriangular_iff`: its unitriangular special case.
-* `TauCeti.Comodule.coefficientMatrix_isUpperTriangular_iff`: stability of every initial
+* {forward}`TauCeti.Comodule.coefficientMatrix_isUpperUnitriangular_iff`: its unitriangular special
+  case.
+* {forward}`TauCeti.Comodule.coefficientMatrix_isUpperTriangular_iff`: stability of every initial
   basis span characterizes upper triangularity over a commutative semiring.
-* `TauCeti.Comodule.flagSubcomodule`: the standard flag of an upper-triangular comodule, bundled as
-  subcomodules.
-* `TauCeti.Comodule.quotient_mk_basis_ne_zero`: each successive basis class is nonzero in the
-  quotient by the preceding flag term.
-* `TauCeti.Comodule.quotientCoact_flagSubcomodule_mk_basis`: each successive basis class has
-  trivial coaction in that quotient.
+* {forward}`TauCeti.Comodule.flagSubcomodule`: the standard flag of an upper-triangular comodule,
+  bundled as subcomodules.
+* {forward}`TauCeti.Comodule.quotient_mk_basis_ne_zero`: each successive basis class is nonzero in
+  the quotient by the preceding flag term.
+* {forward}`TauCeti.Comodule.quotientCoact_flagSubcomodule_mk_basis`: each successive basis class
+  has trivial coaction in that quotient.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
 -/
 
 public section
@@ -133,7 +137,7 @@ def flagSubcomodule (b : Basis (Fin n) k M)
     apply h
     exact Fin.castSucc_lt_castSucc_iff.mp (lt_of_lt_of_le hj (le_of_not_gt hi))
 
-/-- The underlying submodule of `flagSubcomodule` is the corresponding basis flag. -/
+/-- The underlying submodule of {name}`flagSubcomodule` is the corresponding basis flag. -/
 @[simp]
 theorem flagSubcomodule_toSubmodule (b : Basis (Fin n) k M)
     (h : (coefficientMatrix (C := H) b).IsUpperTriangular) (r : Fin (n + 1)) :

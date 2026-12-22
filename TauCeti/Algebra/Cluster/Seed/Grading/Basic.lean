@@ -114,8 +114,8 @@ theorem IsGrading.mutation {s t : Seed c row u B} {k : K}
   rw [← hd m, ← ExchangeData.dividedColumnVector_def]
   exact hg m
 
-/-- Every coordinate of an adjacent seed is homogeneous in {lean}`(s : Seed c row u B).chart.grade (G := H)`, with degree given
-by {name}`TauCeti.ExchangeMatrix.degreeMutation`. -/
+/-- Every coordinate of an adjacent seed is homogeneous in {lean}`s.chart.grade (G := H)`, with
+degree given by {name}`TauCeti.ExchangeMatrix.degreeMutation`. -/
 theorem IsMutation.coordinate_mem_grade {s t : Seed c row u B} {k : K}
     (h : s.IsMutation k t) (g : (I →₀ ℤ) →ₗ[ℤ] H) (i : I)
     (hg : g (s.state.dividedColumnVector k) = 0) :
@@ -283,8 +283,8 @@ theorem IsMutation.mem_grade_of_mem_range {s t : Seed c row u B} {k : K} (h : s.
     x ∈ s.chart.grade g.toAddMonoidHom d :=
   (h.mem_grade_iff g hg hsx (t.chart.grade_le_range _ d hx) d).mpr hx
 
-/-- An element of {lean}`(htx : Nat)` {lean}`(k : Nat)` {lean}`(s : Nat)` that is homogeneous in {lean}`s` is homogeneous of the
-transported degree in the adjacent chart {lean}`t`. -/
+/-- An element of the range of the evaluation map of the chart of {lean}`t` that is homogeneous in
+{lean}`s` is homogeneous of the transported degree in the adjacent chart {lean}`t`. -/
 theorem IsMutation.mem_grade_of_mem_range_target {s t : Seed c row u B} {k : K}
     (h : s.IsMutation k t) (g : (I →₀ ℤ) →ₗ[ℤ] H)
     (hg : g (s.state.dividedColumnVector k) = 0)

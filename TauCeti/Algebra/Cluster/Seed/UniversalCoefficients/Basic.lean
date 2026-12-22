@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Cluster.Seed.Mutation
 public import TauCeti.Algebra.Cluster.Seed.Laurent.Chart
 public import Mathlib.RingTheory.Localization.FractionRing
 
+set_option doc.verso true
+
 /-!
 # The polynomial seed over universal coefficients
 
@@ -95,8 +97,8 @@ theorem admissible_seed (B : ExchangeMatrix row) (hr : ∀ k, 0 < r k)
   exact ((map_ne_zero_iff _ (seed B r hr hd).chart.algebraMap_injective).2
     (by simpa using h)).isUnit
 
-/-- The universal seed for the exchange matrix and prescribed polynomial degrees of `d`.
-Its state and Laurent chart are given by `seed_state` and `laurentChart_seed`. -/
+/-- The universal seed for the exchange matrix and prescribed polynomial degrees of {lean}`d`.
+Its state and Laurent chart are given by {name}`seed_state` and {name}`laurentChart_seed`. -/
 noncomputable abbrev seedOf {𝕂 : Type*} [CommMonoidWithZero 𝕂]
     (d : ExchangeData 𝕂 row) (r : K → ℕ) (hdeg : ∀ k, (d.polynomial k).degree = r k) :
     Seed (CoefficientSystem.trivial (UniversalCoefficientRing r)) row 1

@@ -7,15 +7,18 @@ module
 
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Matrix
 public import Mathlib.LinearAlgebra.Matrix.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Intertwiners and coefficient matrices
 
-A linear map between finite free native comodules is colinear precisely when its scalar
-matrix intertwines the coefficient matrices, allowing `TauCeti.Comodule.Hom.ofMatrix` to build
-native comodule morphisms directly from intertwining scalar matrices. This permits matrix
-arguments about corepresentations to produce native comodule morphisms, without replacing
-coactions by matrix-only objects. The source and target bases may have different index types.
+A linear map between finite free native comodules is colinear precisely when its scalar matrix
+intertwines the coefficient matrices, allowing {forward}`TauCeti.Comodule.Hom.ofMatrix` to build
+native comodule morphisms directly from intertwining scalar matrices. This permits matrix arguments
+about corepresentations to produce native comodule morphisms, without replacing coactions by
+matrix-only objects. The source and target bases may have different index types.
 -/
 
 public section
@@ -67,8 +70,9 @@ theorem map_coact_iff_coefficientMatrix (b : Basis ι R M) (c : Basis κ R N)
     exact (hleft i j).trans ((congrFun (congrFun h i) j).symm.trans (hright i j).symm)
 
 omit [DecidableEq ι] in
-/-- The coaction fixes the vector with coordinates `x` in the basis `b` exactly when the
-coefficient matrix of `b` fixes the coordinate vector `x`, extended to the coefficient algebra. -/
+/-- The coaction fixes the vector with coordinates {lean}`x` in the basis {lean}`b` exactly when the
+coefficient matrix of {lean}`b` fixes the coordinate vector {lean}`x`, extended to the coefficient
+algebra. -/
 theorem coact_equivFun_symm_eq_tmul_one_iff (b : Basis ι R M) (x : ι → R) :
     coact (R := R) (C := A) (b.equivFun.symm x) = b.equivFun.symm x ⊗ₜ[R] (1 : A) ↔
       (coefficientMatrix (C := A) b).mulVec (algebraMap R A ∘ x) = algebraMap R A ∘ x := by
@@ -108,8 +112,8 @@ theorem coefficientMatrix_mul_toMatrix (f : Hom R A M N) (b : Basis ι R M)
         coefficientMatrix (C := A) b :=
   (b.map_coact_iff_coefficientMatrix c f.toLinearMap).mp f.map_coact
 
-/-- Construct a native comodule morphism `M → N` from a scalar matrix intertwining the
-coefficient matrices of finite bases `b` and `c`. -/
+/-- Construct a native comodule morphism $`M \to N` from a scalar matrix intertwining the
+coefficient matrices of finite bases {lean}`b` and {lean}`c`. -/
 noncomputable def ofMatrix (b : Basis ι R M) (c : Basis κ R N) (X : Matrix κ ι R)
     (hX : coefficientMatrix (C := A) c * X.map (algebraMap R A) =
       X.map (algebraMap R A) * coefficientMatrix (C := A) b) :

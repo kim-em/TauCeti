@@ -8,64 +8,72 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 public import TauCeti.Algebra.Coalgebra.Comodule.Cofree.Points
 public import TauCeti.Algebra.Coalgebra.Comodule.Induced.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cotensor induction on points
 
-Let `f : C → D` be a morphism of bialgebras over a commutative ring `R`, with `C` flat, and let
-`M` be a right `D`-comodule. When `C` and `D` are commutative, `f` is the comorphism of a
-homomorphism `H → G` of affine monoid schemes, `M` is a representation of `H`, and a tensor
-`F : M ⊗[R] C` is an `M`-valued regular function on `G`, with value
-`TauCeti.Comodule.pointCochain M g F : A ⊗[R] M` at a point `g : C →ₐ[R] A` of `G`. A point `h`
-of `H` has the image `f.mapDomain h` in `G`.
+Let $`f : C \to D` be a morphism of bialgebras over a commutative ring $`R`, with $`C` flat, and let
+$`M` be a right $`D`-comodule. When $`C` and $`D` are commutative, $`f` is the comorphism of a
+homomorphism $`H \to G` of affine monoid schemes, $`M` is a representation of $`H`, and a tensor
+$`F : M \otimes_{R} C` is an $`M`-valued regular function on $`G`, with value
+{name}`TauCeti.Comodule.pointCochain` applied to $`M`, $`g` and $`F`, an element of
+$`A \otimes_{R} M`, at a point $`g`, an $`R`-algebra homomorphism from $`C` to $`A`, of $`G`. A
+point $`h` of $`H` has the image {forward}`BialgHom.mapDomain` of $`f` applied to $`h` in $`G`.
 
-This file describes the induced comodule `TauCeti.Comodule.induced f M = M □_D C` in these terms.
-Its elements are the functions `F` that are equivariant under left translation by `H`,
+This file describes the induced comodule $`\operatorname{induced}(f, M) = M \mathbin{\square_D} C`
+in these terms. Its elements are the functions $`F` that are equivariant under left translation by
+$`H`,
 
-```text
+```
 F(h g) = h • F(g)      for all points h of H and g of G with values in the same algebra,
 ```
 
-where `h g` is the product of the image of `h` in `G` with `g`. It suffices to test the universal
-pair of points, the two tensor inclusions into `D ⊗[R] C`, and there is no hypothesis on `M`.
-Testing points with values in `R`, or in fields, is not enough: for `H = G = μ_p` over `𝔽_p`
-every field-valued point is trivial, so every function passes that test, while `Ind_f M` is a
-proper submodule of `M ⊗[R] C` for `M ≠ 0`.
+where $`h g` is the product of the image of $`h` in $`G` with $`g`. It suffices to test the
+universal pair of points, the two tensor inclusions into $`D \otimes_{R} C`, and there is no
+hypothesis on $`M`. Testing points with values in $`R`, or in fields, is not enough: for
+$`H = G = \mu_p` over $`\mathbb{F}_p` every field-valued point is trivial, so every function passes
+that test, while $`\operatorname{Ind}_f M` is a proper submodule of $`M \otimes_{R} C` for
+$`M \ne 0`.
 
-The comodule structure on `Ind_f M` is right translation, `(a • F)(g) = F(g a)`: this holds for
-every subcomodule of the cofree comodule `M ⊗[R] C`, by
-`TauCeti.Comodule.Hom.liftBaseChange_pointCochain_comp_endOfPoint` applied to the inclusion
-`TauCeti.Subcomodule.subtype`. Frobenius reciprocity sends a morphism `u : N → M` of
-`D`-comodules to the family of functions `g ↦ u(g • n)`. Evaluation at the identity,
-`TauCeti.Comodule.inducedEval`, is the value at the identity point, by
-`TauCeti.Comodule.pointCochain_convOne`.
+The comodule structure on $`\operatorname{Ind}_f M` is right translation,
+$`(a \cdot F)(g) = F(g a)`: this holds for every subcomodule of the cofree comodule
+$`M \otimes_{R} C`, by {name}`TauCeti.Comodule.Hom.liftBaseChange_pointCochain_comp_endOfPoint`
+applied to the inclusion {name}`TauCeti.Subcomodule.subtype`. Frobenius reciprocity sends a morphism
+$`u : N \to M` of $`D`-comodules to the family of functions $`g \mapsto u(g \cdot n)`. Evaluation at
+the identity, {name}`TauCeti.Comodule.inducedEval`, is the value at the identity point, by
+{name}`TauCeti.Comodule.pointCochain_convOne`.
 
-For Hopf algebras, the antipode turns `F` into the function `F'(g) = F(g⁻¹)`, the value of
-`(id ⊗ S) F`. The induced functions are then those with `F'(g h) = h⁻¹ • F'(g)`, and a point `a`
-acts by left translation, `(a • F')(g) = F'(a⁻¹ g)`, by
-`TauCeti.Comodule.Hom.liftBaseChange_pointCochain_lTensor_antipode_comp_endOfPoint`. This is the
-convention in which the induced modules of a reductive group are usually written.
+For Hopf algebras, the antipode turns $`F` into the function $`F'(g) = F(g^{-1})`, the value of
+$`(id \otimes S) F`. The induced functions are then those with $`F'(g h) = h^{-1} \cdot F'(g)`, and
+a point $`a` acts by left translation, $`(a \cdot F')(g) = F'(a^{-1} g)`, by
+{name}`TauCeti.Comodule.Hom.liftBaseChange_pointCochain_lTensor_antipode_comp_endOfPoint`. This is
+the convention in which the induced modules of a reductive group are usually written.
 
 ## Main declarations
 
-* `TauCeti.Comodule.pointCochain_mapDomain_convMul_of_mem_induced`: an induced function satisfies
-  `F(h g) = h • F(g)` at every pair of points.
-* `TauCeti.Comodule.mem_induced_iff_pointCochain_of_injective`: a pair of points at which
-  `M ⊗[R] (D ⊗[R] C) → M ⊗[R] A` is injective detects the induced comodule.
-* `TauCeti.Comodule.mem_induced_iff_pointCochain_include` and
-  `TauCeti.Comodule.mem_induced_iff_pointCochain_algEquiv`: the universal pair of points, and
-  every pair that identifies `D ⊗[R] C` with the value algebra, detects the induced comodule.
-* `TauCeti.Comodule.mem_induced_iff_forall_pointCochain`: the induced comodule consists of the
-  functions that are equivariant at every pair of points with values in every commutative algebra.
-* `TauCeti.Comodule.pointCochain_inducedLift`: the function attached to `u` by Frobenius
-  reciprocity is `g ↦ u(g • n)`.
-* `TauCeti.Comodule.pointCochain_lTensor_antipode_convMul_mapDomain_of_mem_induced` and
-  `TauCeti.Comodule.mem_induced_iff_forall_pointCochain_lTensor_antipode`: the induced comodule
-  consists of the functions with `F'(g h) = h⁻¹ • F'(g)`.
+* {forward}`TauCeti.Comodule.pointCochain_mapDomain_convMul_of_mem_induced`: an induced function
+  satisfies $`F(h g) = h \cdot F(g)` at every pair of points.
+* {forward}`TauCeti.Comodule.mem_induced_iff_pointCochain_of_injective`: a pair of points at which
+  $`M \otimes_{R} (D \otimes_{R} C) \to M \otimes_{R} A` is injective detects the induced comodule.
+* {forward}`TauCeti.Comodule.mem_induced_iff_pointCochain_include` and
+  {forward}`TauCeti.Comodule.mem_induced_iff_pointCochain_algEquiv`: the universal pair of points,
+  and every pair that identifies $`D \otimes_{R} C` with the value algebra, detects the induced
+  comodule.
+* {forward}`TauCeti.Comodule.mem_induced_iff_forall_pointCochain`: the induced comodule consists of
+  the functions that are equivariant at every pair of points with values in every commutative
+  algebra.
+* {forward}`TauCeti.Comodule.pointCochain_inducedLift`: the function attached to $`u` by Frobenius
+  reciprocity is $`g \mapsto u(g \cdot n)`.
+* {forward}`TauCeti.Comodule.pointCochain_lTensor_antipode_convMul_mapDomain_of_mem_induced` and
+  {forward}`TauCeti.Comodule.mem_induced_iff_forall_pointCochain_lTensor_antipode`: the induced
+  comodule consists of the functions with $`F'(g h) = h^{-1} \cdot F'(g)`.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., I.3.3–I.3.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., I.3.3–I.3.4.
 -/
 
 public section
@@ -92,8 +100,9 @@ variable [AddCommMonoid D] [Module R D] [Coalgebra R D] [Comodule R D M]
 variable (f : C →ₗc[R] D)
 variable {N : Type*} [AddCommMonoid N] [Module R N] [Comodule R C N]
 
-/-- **Frobenius reciprocity on points.** The element of the induced comodule attached to a
-morphism of `D`-comodules `u : N → M` and a vector `n` is the function `g ↦ u(g • n)`. -/
+/-- *Frobenius reciprocity on points.* The element of the induced comodule attached to a morphism of
+{lean}`D`-comodules $`u : N \to M` and a vector {lean}`n` is the function $`g \mapsto u(g \cdot n)`.
+-/
 theorem pointCochain_inducedLift (u : letI := Corestrict (M := N) f; Hom R D N M)
     (g : C →ₐ[R] A) (n : N) :
     letI := Corestrict (M := N) f
@@ -110,9 +119,9 @@ section Equivariance
 variable [Semiring C] [Bialgebra R C] [Semiring D] [Bialgebra R D]
 variable (f : C →ₐc[R] D)
 
-/-- The value of a function `t : M ⊗[R] C` at the product of the image of a point `h` of `D` with
-a point `g` of `C` is the value at the pair `(h, g)` of `(id ⊗ (f ⊗ id) ∘ Δ) t`, the second map
-of the cotensor equalizer. -/
+/-- The value of a function $`t : M \otimes_{R} C` at the product of the image of a point {lean}`h`
+of {lean}`D` with a point {lean}`g` of {lean}`C` is the value at the pair $`(h, g)` of
+$`(id \otimes (f \otimes id) \circ \Delta) t`, the second map of the cotensor equalizer. -/
 private theorem pointCochain_mapDomain_convMul (h : WithConv (D →ₐ[R] A))
     (g : WithConv (C →ₐ[R] A)) (t : M ⊗[R] C) :
     pointCochain M (f.mapDomain h * g).ofConv t =
@@ -131,9 +140,10 @@ private theorem pointCochain_mapDomain_convMul (h : WithConv (D →ₐ[R] A))
 
 variable [Comodule R D M] [Module.Flat R C]
 
-/-- **Induced functions are equivariant.** An element `t` of the induced comodule `Ind_f M`,
-read as an `M`-valued function, satisfies `t(h g) = h • t(g)` for every point `h` of `D` and
-every point `g` of `C` with values in the same commutative algebra. -/
+/-- *Induced functions are equivariant.* An element {lean}`t` of the induced comodule
+$`\operatorname{Ind}_f M`, read as an {lean}`M`-valued function, satisfies $`t(h g) = h \cdot t(g)`
+for every point {lean}`h` of {lean}`D` and every point {lean}`g` of {lean}`C` with values in the
+same commutative algebra. -/
 theorem pointCochain_mapDomain_convMul_of_mem_induced {t : M ⊗[R] C}
     (ht : t ∈ induced f.toCoalgHom M) (h : WithConv (D →ₐ[R] A)) (g : WithConv (C →ₐ[R] A)) :
     pointCochain M (f.mapDomain h * g).ofConv t =
@@ -141,11 +151,12 @@ theorem pointCochain_mapDomain_convMul_of_mem_induced {t : M ⊗[R] C}
   rw [pointCochain_mapDomain_convMul, endOfPoint_pointCochain, (mem_induced_iff _).mp ht,
     LinearEquiv.apply_symm_apply]
 
-/-- A pair of points `(h, g)` for which `M ⊗[R] (D ⊗[R] C) → M ⊗[R] A` is injective detects
-the induced comodule: a function `t` lies in `Ind_f M` exactly when `t(h g) = h • t(g)`.
+/-- A pair of points $`(h, g)` for which $`M \otimes_{R} (D \otimes_{R} C) \to M \otimes_{R} A` is
+injective detects the induced comodule: a function {lean}`t` lies in $`\operatorname{Ind}_f M`
+exactly when $`t(h g) = h \cdot t(g)`.
 
-The injectivity holds for the universal pair, and for every pair with `D ⊗[R] C → A` injective
-when `M` is flat. -/
+The injectivity holds for the universal pair, and for every pair with $`D \otimes_{R} C \to A`
+injective when {lean}`M` is flat. -/
 theorem mem_induced_iff_pointCochain_of_injective (h : WithConv (D →ₐ[R] A))
     (g : WithConv (C →ₐ[R] A))
     (hinj : Function.Injective
@@ -164,9 +175,10 @@ section Universal
 variable [CommSemiring C] [Bialgebra R C] [CommSemiring D] [Bialgebra R D] [Comodule R D M]
 variable [Module.Flat R C] (f : C →ₐc[R] D)
 
-/-- **The universal pair of points detects the induced comodule.** For commutative `C` and `D`,
-a function `t` lies in `Ind_f M` exactly when `t(h g) = h • t(g)` for the two tensor inclusions
-`h : D → D ⊗[R] C` and `g : C → D ⊗[R] C`. -/
+/-- *The universal pair of points detects the induced comodule.* For commutative {lean}`C` and
+{lean}`D`, a function {lean}`t` lies in $`\operatorname{Ind}_f M` exactly when
+$`t(h g) = h \cdot t(g)` for the two tensor inclusions $`h : D \to D \otimes_{R} C` and
+$`g : C \to D \otimes_{R} C`. -/
 theorem mem_induced_iff_pointCochain_include {t : M ⊗[R] C} :
     t ∈ induced f.toCoalgHom M ↔
       pointCochain M
@@ -181,7 +193,7 @@ theorem mem_induced_iff_pointCochain_include {t : M ⊗[R] C} :
         AlgHom.toLinearMap_id, LinearMap.lTensor_id]
       exact Function.injective_id
 
-/-- A pair of points that identifies `D ⊗[R] C` with the value algebra detects the induced
+/-- A pair of points that identifies $`D \otimes_{R} C` with the value algebra detects the induced
 comodule. Examples are the universal pair and its universe lifts. -/
 theorem mem_induced_iff_pointCochain_algEquiv (e : D ⊗[R] C ≃ₐ[R] A) {t : M ⊗[R] C} :
     t ∈ induced f.toCoalgHom M ↔
@@ -203,12 +215,13 @@ theorem mem_induced_iff_pointCochain_algEquiv (e : D ⊗[R] C ≃ₐ[R] A) {t : 
         ← LinearEquiv.coe_lTensor, LinearEquiv.coe_toLinearMap]
       exact (e.toLinearEquiv.lTensor M).injective
 
-/-- **The induced comodule on points.** For commutative `C` and `D`, the induced comodule
-`Ind_f M` consists of the `M`-valued functions `t` with `t(h g) = h • t(g)` for every point `h`
-of `D` and every point `g` of `C` with values in every commutative algebra.
+/-- *The induced comodule on points.* For commutative {lean}`C` and {lean}`D`, the induced comodule
+$`\operatorname{Ind}_f M` consists of the {lean}`M`-valued functions {lean}`t` with
+$`t(h g) = h \cdot t(g)` for every point $`h` of {lean}`D` and every point $`g` of {lean}`C` with
+values in every commutative algebra.
 
-The value algebras range over a universe containing those of `C` and `D`, so that a universe
-lift of `D ⊗[R] C`, with its universal pair of points, is among them. -/
+The value algebras range over a universe containing those of {lean}`C` and {lean}`D`, so that a
+universe lift of $`D \otimes_{R} C`, with its universal pair of points, is among them. -/
 theorem mem_induced_iff_forall_pointCochain {t : M ⊗[R] C} :
     t ∈ induced f.toCoalgHom M ↔
       ∀ (A : Type max v w y) [CommSemiring A] [Algebra R A] (h : WithConv (D →ₐ[R] A))
@@ -223,19 +236,19 @@ end Universal
 
 /-! ### Inverting the argument
 
-For Hopf algebras, the value of `(id ⊗ S) t` at a point `g` is the value of `t` at `g⁻¹`
-(`TauCeti.Comodule.pointCochain_lTensor_antipode`). The statements above therefore have a second
-form, for the function `t'(g) = t(g⁻¹)`. -/
+For Hopf algebras, the value of $`(id \otimes S) t` at a point $`g` is the value of $`t` at
+$`g^{-1}` ({name}`TauCeti.Comodule.pointCochain_lTensor_antipode`). The statements above therefore
+have a second form, for the function $`t'(g) = t(g^{-1})`. -/
 
 section Antipode
 
 variable [Semiring C] [HopfAlgebra R C] [Semiring D] [HopfAlgebra R D]
 variable [Comodule R D M] [Module.Flat R C] (f : C →ₐc[R] D)
 
-/-- **Induced functions with inverted argument.** For an element `t` of the induced comodule
-`Ind_f M`, the function `t' = (id ⊗ S) t`, with `t'(g) = t(g⁻¹)`, satisfies
-`t'(g h) = h⁻¹ • t'(g)` for every point `g` of `C` and every point `h` of `D` with values in the
-same commutative algebra. -/
+/-- *Induced functions with inverted argument.* For an element {lean}`t` of the induced comodule
+$`\operatorname{Ind}_f M`, the function $`t' = (id \otimes S) t`, with $`t'(g) = t(g^{-1})`,
+satisfies $`t'(g h) = h^{-1} \cdot t'(g)` for every point {lean}`g` of {lean}`C` and every point
+{lean}`h` of {lean}`D` with values in the same commutative algebra. -/
 theorem pointCochain_lTensor_antipode_convMul_mapDomain_of_mem_induced {t : M ⊗[R] C}
     (ht : t ∈ induced f.toCoalgHom M) (h : WithConv (D →ₐ[R] A)) (g : WithConv (C →ₐ[R] A)) :
     pointCochain M (g * f.mapDomain h).ofConv ((HopfAlgebra.antipode R (A := C)).lTensor M t) =
@@ -251,10 +264,11 @@ section AntipodeUniversal
 variable [CommSemiring C] [HopfAlgebra R C] [CommSemiring D] [HopfAlgebra R D]
 variable [Comodule R D M] [Module.Flat R C] (f : C →ₐc[R] D)
 
-/-- **The induced comodule on points, with inverted argument.** For commutative Hopf algebras
-`C` and `D`, a function `t` lies in `Ind_f M` exactly when `t' = (id ⊗ S) t`, with
-`t'(g) = t(g⁻¹)`, satisfies `t'(g h) = h⁻¹ • t'(g)` for every point `g` of `C` and every point
-`h` of `D` with values in every commutative algebra. -/
+/-- *The induced comodule on points, with inverted argument.* For commutative Hopf algebras
+{lean}`C` and {lean}`D`, a function {lean}`t` lies in $`\operatorname{Ind}_f M` exactly when
+$`t' = (id \otimes S) t`, with $`t'(g) = t(g^{-1})`, satisfies $`t'(g h) = h^{-1} \cdot t'(g)` for
+every point $`g` of {lean}`C` and every point $`h` of {lean}`D` with values in every commutative
+algebra. -/
 theorem mem_induced_iff_forall_pointCochain_lTensor_antipode {t : M ⊗[R] C} :
     t ∈ induced f.toCoalgHom M ↔
       ∀ (A : Type max v w y) [CommSemiring A] [Algebra R A] (h : WithConv (D →ₐ[R] A))

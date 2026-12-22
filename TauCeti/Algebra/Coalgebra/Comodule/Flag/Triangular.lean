@@ -8,35 +8,38 @@ module
 public import TauCeti.Algebra.Coalgebra.Comodule.Flag.Extension
 public import TauCeti.Algebra.Coalgebra.Comodule.Weight.Vector
 import TauCeti.Algebra.Coalgebra.Subcomodule.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Building upper-triangular bases from weight vectors
 
-Suppose every nonzero finite-dimensional comodule over a coalgebra has a nonzero weight vector
-with weight drawn from a prescribed set `S`, that is, a vector `v` with coaction `v ↦ v ⊗ c` for
-some `c ∈ S`. Repeatedly choose such a vector and pass to the quotient by its span. Induction on
-dimension, together with the extension basis from
-`TauCeti.Algebra.Coalgebra.Comodule.Flag.Extension`, gives a basis whose coefficient matrix is
-upper triangular with diagonal entries in `S`.
+Suppose every nonzero finite-dimensional comodule over a coalgebra has a nonzero weight vector with
+weight drawn from a prescribed set $`S`, that is, a vector $`v` with coaction
+$`v \mapsto v \otimes c` for some $`c \in S`. Repeatedly choose such a vector and pass to the
+quotient by its span. Induction on dimension, together with the extension basis from
+{module}`TauCeti.Algebra.Coalgebra.Comodule.Flag.Extension`, gives a basis whose coefficient matrix
+is upper triangular with diagonal entries in $`S`.
 
-This is the formal induction step behind both Kolchin arguments. Taking `S = {1}` recovers the
+This is the formal induction step behind both Kolchin arguments. Taking $`S = \{1\}` recovers the
 unitriangular statement used for unipotent groups, where
-Kolchin's theorem supplies genuine fixed vectors; taking `S` to be the set of group-like elements
+Kolchin's theorem supplies genuine fixed vectors; taking $`S` to be the set of group-like elements
 gives the triangular statement Lie--Kolchin needs for solvable groups, where only eigenvectors are
-available and group-like elements survive on the diagonal. When `C` is the coordinate Hopf algebra
+available and group-like elements survive on the diagonal. When $`C` is the coordinate Hopf algebra
 of an affine group, these group-like elements are its diagonal characters.
 
 ## Main declarations
 
-* `TauCeti.Comodule.exists_basis_coefficientMatrix_isUpperTriangular_diag_mem_of_weight_vectors`:
+* {forward}`TauCeti.Comodule.exists_basis_coefficientMatrix_isUpperTriangular_diag_mem_of_weight_vectors`:
   the induction, with the weights confined to a prescribed set.
-* `TauCeti.Comodule.exists_basis_coefficientMatrix_isUpperTriangular_of_weight_vectors`: its
-  group-like specialization, with group-like diagonal coefficients.
+* {forward}`TauCeti.Comodule.exists_basis_coefficientMatrix_isUpperTriangular_of_weight_vectors`:
+  its group-like specialization, with group-like diagonal coefficients.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, §§2.4 and 6.3.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, §§2.4 and 6.3.
 -/
 
 public section
@@ -67,7 +70,7 @@ private def weightSpan (v : M) (c : C)
     simp only [map_smul, TensorProduct.map_tmul, Submodule.coe_subtype,
       LinearMap.id_coe, id_eq, TensorProduct.smul_tmul', hv]
 
-/-- The carrier module of `weightSpan` is the span used to construct it. -/
+/-- The carrier module of {name}`weightSpan` is the span used to construct it. -/
 private theorem weightSpan_toSubmodule (v : M) (c : C)
     (hv : coact (R := k) (C := C) (M := M) v = v ⊗ₜ[k] c) :
     (weightSpan v c hv).toSubmodule = k ∙ v :=
@@ -91,13 +94,13 @@ private theorem weightSpan_finrank (v : M) (c : C)
   rw [← Subcomodule.finrank_toSubmodule, weightSpan_toSubmodule]
   exact finrank_span_singleton hv₀
 
-/-- If every nonzero finite-dimensional `C`-comodule has a nonzero weight vector whose weight lies
-in `S`, then every finite-dimensional `C`-comodule has a basis whose coefficient matrix is upper
-triangular with diagonal entries in `S`.
+/-- If every nonzero finite-dimensional {lean}`C`-comodule has a nonzero weight vector whose weight
+lies in {lean}`S`, then every finite-dimensional {lean}`C`-comodule has a basis whose coefficient
+matrix is upper triangular with diagonal entries in {lean}`S`.
 
 The hypothesis is deliberately uniform in the comodule: the induction applies it to successive
-quotients. The conclusion allows an arbitrary finite index `n`; the exhibited basis itself
-certifies that `n` is the dimension of `M`. -/
+quotients. The conclusion allows an arbitrary finite index $`n`; the exhibited basis itself
+certifies that $`n` is the dimension of {lean}`M`. -/
 theorem exists_basis_coefficientMatrix_isUpperTriangular_diag_mem_of_weight_vectors
     (S : Set C) [FiniteDimensional k M]
     (hweight : ∀ (V : Type w) [AddCommGroup V] [Module k V] [Comodule k C V]
@@ -157,8 +160,8 @@ theorem exists_basis_coefficientMatrix_isUpperTriangular_diag_mem_of_weight_vect
         let b : Basis (Fin 0) k M := finBasisOfFinrankEq k M hzero
         exact ⟨0, b, fun i ↦ Fin.elim0 i, fun i ↦ Fin.elim0 i⟩
 
-/-- If every nonzero finite-dimensional `C`-comodule has a nonzero weight vector, then every
-finite-dimensional `C`-comodule has a basis whose coefficient matrix is upper triangular with
+/-- If every nonzero finite-dimensional {lean}`C`-comodule has a nonzero weight vector, then every
+finite-dimensional {lean}`C`-comodule has a basis whose coefficient matrix is upper triangular with
 group-like diagonal entries. -/
 theorem exists_basis_coefficientMatrix_isUpperTriangular_of_weight_vectors
     [FiniteDimensional k M]

@@ -8,29 +8,35 @@ module
 public import TauCeti.Algebra.Cluster.Seed.Specialization.Semifield.Basic
 
 import TauCeti.Algebra.Cluster.Seed.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of cluster algebras along coefficient realizations
 
-When a commutative ring `C` carries a `ℤ[P]`-algebra structure extending a realization
-`φ : P →* Cˣ`, the ring specialization `Seed.clusterAlgebraHomOfRealization` of the universal
-`ℤ[P]` cluster algebra into the cluster algebra of an admissible generating realized seed `sC`
-extends to a `C`-algebra homomorphism `Seed.baseChangeClusterAlgebraOfRealization` from
-`C ⊗[ℤ[P]] sP.clusterAlgebra S` to `sC.clusterAlgebra S`. It sends `1 ⊗ x_{j;t}` to the
-corresponding coordinate of `sC` and intertwines the Laurent expansions
-`Seed.laurentChartExpansion` of the two initial charts. It is surjective when, in addition to `sC`
-being generating and admissible, `sP` is generating. On pure
-tensors it is compatible with factoring a realization through a coefficient-semifield
-homomorphism, provided the two realized seeds share their Laurent chart. Injectivity is not
-asserted.
+When a commutative ring $`C` carries a $`\mathbb{Z}[P]`-algebra structure extending a realization,
+a monoid homomorphism $`\varphi \colon P \to_{*} C^{\times}`, the ring specialization
+{name (full := TauCeti.Seed.clusterAlgebraHomOfRealization)}`Seed.clusterAlgebraHomOfRealization` of
+the universal $`\mathbb{Z}[P]` cluster algebra into the cluster algebra of an admissible generating
+realized seed $`\mathit{sC}` extends to a $`C`-algebra homomorphism
+{forward (full := TauCeti.Seed.baseChangeClusterAlgebraOfRealization)}`Seed.baseChangeClusterAlgebraOfRealization`
+from $`C \otimes_{\mathbb{Z}[P]} A`, where $`A` is {name}`TauCeti.Seed.clusterAlgebra` of
+$`\mathit{sP}` and $`S`, to {name}`TauCeti.Seed.clusterAlgebra` of $`\mathit{sC}` and $`S`. It sends
+$`1 \otimes x_{j;t}` to the corresponding coordinate of $`\mathit{sC}` and intertwines the Laurent
+expansions {name (full := TauCeti.Seed.laurentChartExpansion)}`Seed.laurentChartExpansion` of the
+two initial charts. It is surjective when, in addition to $`\mathit{sC}` being generating and
+admissible, $`\mathit{sP}` is generating. On pure tensors it is compatible with factoring a
+realization through a coefficient-semifield homomorphism, provided the two realized seeds share
+their Laurent chart. Injectivity is not asserted.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, Compos. Math. 143 (2007),
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, Compos. Math. 143 (2007),
   Remark 12.11, which derives the finite-type tensor-product identification from universal
   coefficients conditional on the cluster-monomial basis conjecture, the finite-type precedent
   for this base change. Here the corresponding map is constructed for every generating admissible
-  realized seed, and shown surjective when moreover the universal seed `sP` is generating.
+  realized seed, and shown surjective when moreover the universal seed $`\mathit{sP}` is generating.
 -/
 
 public section
@@ -76,9 +82,10 @@ private noncomputable def clusterAlgebraAlgHomOfRealization
       simpa [MonoidAlgebra.lift_of] using (hφ p).symm }
 
 include hφ in
-/-- When `C` carries a `ℤ[P]`-algebra structure extending `φ`, the specialization ring
-homomorphism `clusterAlgebraHomOfRealization` extends to a `C`-algebra homomorphism from the base
-change `C ⊗[ℤ[P]] sP.clusterAlgebra S` to `sC.clusterAlgebra S`. -/
+/-- When {lean}`C` carries a $`\mathbb{Z}[P]`-algebra structure extending {lean}`φ`, the
+specialization ring homomorphism {name}`clusterAlgebraHomOfRealization` extends to a
+{lean}`C`-algebra homomorphism from the base change $`C \otimes_{\mathbb{Z}[P]} A`, where $`A` is
+{name}`TauCeti.Seed.clusterAlgebra` of $`\mathit{sP}` and $`S`, to {lean}`sC.clusterAlgebra S`. -/
 noncomputable def baseChangeClusterAlgebraOfRealization
     {B : ExchangeMatrix row} {y : K → P}
     (sP : Seed (CoefficientSystem.ofCoefficientSemifield (MonoidAlgebra.of ℤ P).toHomUnits)
@@ -96,7 +103,7 @@ noncomputable def baseChangeClusterAlgebraOfRealization
   AlgHom.liftEquiv (MonoidAlgebra ℤ P) C _ (sC.clusterAlgebra S)
     (clusterAlgebraAlgHomOfRealization φ hφ sP sC hstateP hsC haC hstateC S)
 
-/-- Evaluating `baseChangeClusterAlgebraOfRealization` on a pure tensor. -/
+/-- Evaluating {name}`baseChangeClusterAlgebraOfRealization` on a pure tensor. -/
 @[simp]
 theorem baseChangeClusterAlgebraOfRealization_tmul
     {B : ExchangeMatrix row} {y : K → P}
@@ -118,8 +125,8 @@ theorem baseChangeClusterAlgebraOfRealization_tmul
   AlgHom.liftEquiv_tmul
     (clusterAlgebraAlgHomOfRealization φ hφ sP sC hstateP hsC haC hstateC S) c x
 
-/-- On pure tensors `1 ⊗ₜ x`, `baseChangeClusterAlgebraOfRealization` sends each coordinate over
-`ℤ[P]` to the corresponding specialized coordinate in `E`. -/
+/-- On pure tensors $`1 \otimes x`, {name}`baseChangeClusterAlgebraOfRealization` sends each
+coordinate over $`\mathbb{Z}[P]` to the corresponding specialized coordinate in {lean}`E`. -/
 theorem val_baseChangeClusterAlgebraOfRealization_one_tmul_coordinate
     {B : ExchangeMatrix row} {y : K → P}
     (sP : Seed (CoefficientSystem.ofCoefficientSemifield (MonoidAlgebra.of ℤ P).toHomUnits)
@@ -144,8 +151,8 @@ section BaseChangeSurjective
 
 open scoped TensorProduct
 
-/-- When the universal `ℤ[P]`-seed `sP` is generating, the base-change homomorphism
-`baseChangeClusterAlgebraOfRealization` is surjective. -/
+/-- When the universal $`\mathbb{Z}[P]`-seed {lean}`sP` is generating, the base-change homomorphism
+{name}`baseChangeClusterAlgebraOfRealization` is surjective. -/
 theorem baseChangeClusterAlgebraOfRealization_surjective
     {P I K F C E : Type*} [CoefficientSemifield P]
     [Fintype I] [DecidableEq I] [DecidableEq K] {row : K ↪ I}
@@ -181,8 +188,8 @@ variable {P I K F C E : Type*} [CoefficientSemifield P]
   [CommRing C] [Algebra (MonoidAlgebra ℤ P) C] [Semiring E] [Algebra C E] (φ : P →* Cˣ)
   (hφ : ∀ p, algebraMap (MonoidAlgebra ℤ P) C (MonoidAlgebra.of ℤ P p) = (φ p : C))
 
-/-- `baseChangeClusterAlgebraOfRealization` intertwines `laurentChartExpansion` with
-`C`-linear extension of `AddMonoidAlgebra.mapRingHom`. -/
+/-- {name}`baseChangeClusterAlgebraOfRealization` intertwines {name}`laurentChartExpansion` with
+{lean}`C`-linear extension of {name}`AddMonoidAlgebra.mapRingHom`. -/
 theorem laurentChartExpansion_inclusion_baseChangeClusterAlgebraOfRealization_tmul
     {B : ExchangeMatrix row} {y : K → P}
     (sP : Seed (CoefficientSystem.ofCoefficientSemifield (MonoidAlgebra.of ℤ P).toHomUnits)
@@ -216,9 +223,10 @@ variable {P Q I K F G C E : Type*} [CoefficientSemifield P] [CoefficientSemifiel
   [CommRing C] [Algebra (MonoidAlgebra ℤ P) C] [Algebra (MonoidAlgebra ℤ Q) C]
   [Semiring E] [Algebra C E]
 
-/-- **Composition law** on pure tensors: base change along `φQ.comp ψ.toMonoidHom` agrees, on
-ambient values, with applying `clusterAlgebraHomOfSemifieldHom` for `ψ` to the second factor
-and then base changing along `φQ`, when the two realized seeds share their Laurent chart. -/
+/-- *Composition law* on pure tensors: base change along {lean}`φQ.comp ψ.toMonoidHom` agrees, on
+ambient values, with applying {name}`clusterAlgebraHomOfSemifieldHom` for {lean}`ψ` to the second
+factor and then base changing along {lean}`φQ`, when the two realized seeds share their Laurent
+chart. -/
 theorem val_baseChangeClusterAlgebraOfRealization_comp_tmul
     (ψ : CoefficientSemifieldHom P Q) (φQ : Q →* Cˣ)
     (hφP : ∀ p, algebraMap (MonoidAlgebra ℤ P) C (MonoidAlgebra.of ℤ P p) = (φQ (ψ p) : C))

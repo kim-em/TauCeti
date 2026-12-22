@@ -16,44 +16,47 @@ import TauCeti.Algebra.Coalgebra.Comodule.Schur
 import TauCeti.Algebra.Coalgebra.Subcomodule.Convolution
 import TauCeti.Algebra.Coalgebra.Subcomodule.Finite
 import TauCeti.RepresentationTheory.Irreducible.Absolute.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolutely simple comodules
 
-A comodule `M` over a coalgebra `C` over a field `k` is *absolutely simple* if `K ⊗[k] M` is a
-simple comodule over `K ⊗[k] C` for every field extension `K` of `k`. For the coordinate ring of an
-affine group these are the absolutely simple rational representations.
+A comodule $`M` over a coalgebra $`C` over a field $`k` is _absolutely simple_ if $`K \otimes_{k} M`
+is a simple comodule over $`K \otimes_{k} C` for every field extension $`K` of $`k`. For the
+coordinate ring of an affine group these are the absolutely simple rational representations.
 
 This file proves that a simple comodule whose comodule endomorphisms are the scalars is absolutely
-simple, and that its base changes again have only scalar endomorphisms. The convolution dual of `C`
-acts on `M`. By the double commutant theorem, `M` is simple with only scalar endomorphisms if and
-only if this representation is absolutely irreducible in Burnside's sense, that is, `M` is nonzero
-and finite-dimensional and the convolution dual acts as every linear endomorphism of `M`
-(`TauCeti.Comodule.isAbsolutelyIrreducible_convolutionAction_iff`). Burnside's criterion passes to
-extensions of scalars, because the base change of a functional on `C` acts on `K ⊗[k] M` as the
-base change of its action on `M`
-(`TauCeti.Comodule.isAbsolutelyIrreducible_convolutionAction_baseChange`).
+simple, and that its base changes again have only scalar endomorphisms. The convolution dual of $`C`
+acts on $`M`. By the double commutant theorem, $`M` is simple with only scalar endomorphisms if and
+only if this representation is absolutely irreducible in Burnside's sense, that is, $`M` is nonzero
+and finite-dimensional and the convolution dual acts as every linear endomorphism of $`M`
+({forward}`TauCeti.Comodule.isAbsolutelyIrreducible_convolutionAction_iff`). Burnside's criterion
+passes to extensions of scalars, because the base change of a functional on $`C` acts on
+$`K \otimes_{k} M` as the base change of its action on $`M`
+({forward}`TauCeti.Comodule.isAbsolutelyIrreducible_convolutionAction_baseChange`).
 
 Over an algebraically closed field the endomorphisms of a simple comodule are scalars by Schur's
 lemma, so every simple comodule is absolutely simple.
 
 ## Main results
 
-* `TauCeti.Comodule.isAbsolutelyIrreducible_convolutionAction_iff`: the convolution action on `M`
-  is absolutely irreducible if and only if `M` is simple with only scalar endomorphisms.
-* `TauCeti.Comodule.isAbsolutelyIrreducible_convolutionAction_baseChange`: absolute irreducibility
-  of the convolution action passes to `K ⊗[k] M`.
-* `TauCeti.Comodule.isSimpleOrder_baseChange_of_forall_exists_eq_smul_id` and
-  `TauCeti.Comodule.exists_eq_smul_id_baseChange_of_forall_exists_eq_smul_id`: if `M` is simple
-  with only scalar endomorphisms, then so is `K ⊗[k] M`.
-* `TauCeti.Comodule.isSimpleOrder_baseChange`: over an algebraically closed field, the base change
-  of a simple comodule to any field extension is simple.
+* {forward}`TauCeti.Comodule.isAbsolutelyIrreducible_convolutionAction_iff`: the convolution action
+  on $`M` is absolutely irreducible if and only if $`M` is simple with only scalar endomorphisms.
+* {forward}`TauCeti.Comodule.isAbsolutelyIrreducible_convolutionAction_baseChange`: absolute
+  irreducibility of the convolution action passes to $`K \otimes_{k} M`.
+* {forward}`TauCeti.Comodule.isSimpleOrder_baseChange_of_forall_exists_eq_smul_id` and
+  {forward}`TauCeti.Comodule.exists_eq_smul_id_baseChange_of_forall_exists_eq_smul_id`: if $`M` is
+  simple with only scalar endomorphisms, then so is $`K \otimes_{k} M`.
+* {forward}`TauCeti.Comodule.isSimpleOrder_baseChange`: over an algebraically closed field, the base
+  change of a simple comodule to any field extension is simple.
 
 ## References
 
-* T. Y. Lam, *A First Course in Noncommutative Rings*, 2nd ed., Springer, 2001, Theorem 7.5.
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed. (2003), Part II, §§2.8–2.9.
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 22.2 and 22.4–22.5.
+* T. Y. Lam, _A First Course in Noncommutative Rings_, 2nd ed., Springer, 2001, Theorem 7.5.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed. (2003), Part II, §§2.8–2.9.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 22.2 and 22.4–22.5.
 -/
 
 public section
@@ -68,9 +71,9 @@ variable {k : Type u} {C : Type v} {M : Type w} [Field k]
   [AddCommGroup C] [Module k C] [Coalgebra k C]
   [AddCommGroup M] [Module k M] [Comodule k C M]
 
-/-- **Burnside's criterion for comodules.** The representation of the convolution dual on a
-comodule `M` over a field is absolutely irreducible if and only if `M` is simple and every
-comodule endomorphism of `M` is a scalar. -/
+/-- *Burnside's criterion for comodules.* The representation of the convolution dual on a comodule
+{lean}`M` over a field is absolutely irreducible if and only if {lean}`M` is simple and every
+comodule endomorphism of {lean}`M` is a scalar. -/
 theorem isAbsolutelyIrreducible_convolutionAction_iff :
     Representation.IsAbsolutelyIrreducible
         (convolutionAction (R := k) (C := C) (M := M) : WithConv (C →ₗ[k] k) →* Module.End k M) ↔
@@ -99,10 +102,11 @@ theorem isAbsolutelyIrreducible_convolutionAction [IsAlgClosed k]
 
 variable (K : Type x) [Field K] [Algebra k K]
 
-/-- **Absolute irreducibility of the convolution action is stable under extension of scalars.**
-If the convolution dual of `C` acts absolutely irreducibly on `M`, then the convolution dual of
-`K ⊗[k] C` acts absolutely irreducibly on `K ⊗[k] M`, for every field extension `K` of `k`: already
-the base changes of the functionals on `C` span the endomorphisms of `K ⊗[k] M`. -/
+/-- *Absolute irreducibility of the convolution action is stable under extension of scalars.* If the
+convolution dual of {lean}`C` acts absolutely irreducibly on {lean}`M`, then the convolution dual of
+$`K \otimes_{k} C` acts absolutely irreducibly on $`K \otimes_{k} M`, for every field extension
+{lean}`K` of {lean}`k`: already the base changes of the functionals on {lean}`C` span the
+endomorphisms of $`K \otimes_{k} M`. -/
 theorem isAbsolutelyIrreducible_convolutionAction_baseChange
     (h : Representation.IsAbsolutelyIrreducible
       (convolutionAction (R := k) (C := C) (M := M) : WithConv (C →ₗ[k] k) →* Module.End k M)) :
@@ -119,9 +123,10 @@ theorem isAbsolutelyIrreducible_convolutionAction_baseChange
     rw [Representation.baseChange_apply]
     exact convolutionAction_baseChangeDual K g⟩
 
-/-- **A simple comodule with only scalar endomorphisms is absolutely simple.** If `M` is a simple
-comodule over a coalgebra `C` over a field `k` and every comodule endomorphism of `M` is a scalar,
-then `K ⊗[k] M` is a simple comodule over `K ⊗[k] C` for every field extension `K` of `k`. -/
+/-- *A simple comodule with only scalar endomorphisms is absolutely simple.* If {lean}`M` is a
+simple comodule over a coalgebra {lean}`C` over a field {lean}`k` and every comodule endomorphism of
+{lean}`M` is a scalar, then $`K \otimes_{k} M` is a simple comodule over $`K \otimes_{k} C` for
+every field extension {lean}`K` of {lean}`k`. -/
 theorem isSimpleOrder_baseChange_of_forall_exists_eq_smul_id [IsSimpleOrder (Subcomodule k C M)]
     (h : ∀ f : Hom k C M M, ∃ c : k, f = c • Hom.id k C M) :
     letI := Comodule.baseChange (R := k) (H := C) (M := M) K
@@ -131,9 +136,10 @@ theorem isSimpleOrder_baseChange_of_forall_exists_eq_smul_id [IsSimpleOrder (Sub
     (isAbsolutelyIrreducible_convolutionAction_baseChange K
       (isAbsolutelyIrreducible_convolutionAction_iff.mpr ⟨inferInstance, h⟩))).1
 
-/-- If `M` is a simple comodule over a coalgebra `C` over a field `k` and every comodule
-endomorphism of `M` is a scalar, then every comodule endomorphism of `K ⊗[k] M` over `K ⊗[k] C` is
-a scalar, for every field extension `K` of `k`. -/
+/-- If {lean}`M` is a simple comodule over a coalgebra {lean}`C` over a field {lean}`k` and every
+comodule endomorphism of {lean}`M` is a scalar, then every comodule endomorphism of
+$`K \otimes_{k} M` over $`K \otimes_{k} C` is a scalar, for every field extension {lean}`K` of
+{lean}`k`. -/
 theorem exists_eq_smul_id_baseChange_of_forall_exists_eq_smul_id
     [IsSimpleOrder (Subcomodule k C M)] (h : ∀ f : Hom k C M M, ∃ c : k, f = c • Hom.id k C M) :
     letI := Comodule.baseChange (R := k) (H := C) (M := M) K
@@ -144,9 +150,10 @@ theorem exists_eq_smul_id_baseChange_of_forall_exists_eq_smul_id
     (isAbsolutelyIrreducible_convolutionAction_baseChange K
       (isAbsolutelyIrreducible_convolutionAction_iff.mpr ⟨inferInstance, h⟩))).2
 
-/-- **Simple comodules over an algebraically closed field are absolutely simple.** If `M` is a
-simple comodule over a coalgebra `C` over an algebraically closed field `k`, then `K ⊗[k] M` is a
-simple comodule over `K ⊗[k] C` for every field extension `K` of `k`. -/
+/-- *Simple comodules over an algebraically closed field are absolutely simple.* If {lean}`M` is a
+simple comodule over a coalgebra {lean}`C` over an algebraically closed field {lean}`k`, then
+$`K \otimes_{k} M` is a simple comodule over $`K \otimes_{k} C` for every field extension {lean}`K`
+of {lean}`k`. -/
 theorem isSimpleOrder_baseChange [IsAlgClosed k] [IsSimpleOrder (Subcomodule k C M)] :
     letI := Comodule.baseChange (R := k) (H := C) (M := M) K
     IsSimpleOrder (Subcomodule K (K ⊗[k] C) (K ⊗[k] M)) :=

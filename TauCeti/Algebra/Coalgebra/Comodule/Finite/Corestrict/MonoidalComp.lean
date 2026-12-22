@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Corestrict.Comp
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Corestrict.StrongMonoidal
 public import TauCeti.CategoryTheory.Monoidal.NaturalTransformation
 
+set_option doc.verso true
+
 /-!
 # Monoidal coherence of corestriction
 
@@ -18,25 +20,26 @@ homomorphism of groups. This file proves that the comparison isomorphisms for eq
 for the identity and for a composite are monoidal. So the restriction of representations is
 functorial in the group, up to monoidal isomorphisms.
 
-For finite sets `I` and the powers `G ^ I` of an affine group, this compares the restrictions of
-representations along the homomorphisms `G ^ J ⟶ G ^ I` for the maps `I → J`. Fargues and Scholze
+For finite sets $`I` and the powers $`G^I` of an affine group, this compares the restrictions of
+representations along the homomorphisms $`G^J \to G^I` for the maps $`I \to J`. Fargues and Scholze
 use these comparisons in the definition of the Hecke action.
 
 ## Main definitions
 
-* `TauCeti.FGComoduleCat.corestrictBialgHomId`: corestriction along the identity is the identity
-  functor.
-* `BialgHom.corestrictCompIso`: corestriction along a composite is successive corestriction.
+* {forward}`TauCeti.FGComoduleCat.corestrictBialgHomId`: corestriction along the identity is the
+  identity functor.
+* {forward}`BialgHom.corestrictCompIso`: corestriction along a composite is successive
+  corestriction.
 
 ## Main results
 
-* `TauCeti.FGComoduleCat.isMonoidal_corestrictCongr_hom`,
-  `TauCeti.FGComoduleCat.isMonoidal_corestrictBialgHomId_hom`,
-  `BialgHom.isMonoidal_corestrictCompIso_hom`: the comparison isomorphisms are monoidal.
+* {forward}`TauCeti.FGComoduleCat.isMonoidal_corestrictCongr_hom`,
+  {forward}`TauCeti.FGComoduleCat.isMonoidal_corestrictBialgHomId_hom`,
+  {forward}`BialgHom.isMonoidal_corestrictCompIso_hom`: the comparison isomorphisms are monoidal.
 
 ## References
 
-* [L. Fargues, P. Scholze, *Geometrization of the local Langlands correspondence*,
+* [L. Fargues, P. Scholze, _Geometrization of the local Langlands correspondence_,
   Section VIII.4](https://arxiv.org/abs/2102.13459)
 -/
 

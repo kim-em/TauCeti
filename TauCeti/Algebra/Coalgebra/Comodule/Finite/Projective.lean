@@ -10,42 +10,46 @@ public import Mathlib.RingTheory.SimpleModule.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Corestrict.StrongMonoidal
 public import TauCeti.CategoryTheory.Monoidal.Subcategory
 import Mathlib.RingTheory.SimpleModule.InjectiveProjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite projective comodules
 
-Let `C` be a bialgebra over a commutative semiring `R`. The finitely generated comodules over `C`
+Let $`C` be a bialgebra over a commutative semiring $`R`. The finitely generated comodules over $`C`
 whose underlying module is projective form a monoidal full subcategory. Corestriction along a
-homomorphism of bialgebras restricts to a monoidal functor between these categories. When `C` is the
-coordinate ring of an affine group `G` over `R`, this is the category of representations of `G` on
-finite projective modules, and corestriction is the restriction of representations along a
+homomorphism of bialgebras restricts to a monoidal functor between these categories. When $`C` is
+the coordinate ring of an affine group $`G` over $`R`, this is the category of representations of
+$`G` on finite projective modules, and corestriction is the restriction of representations along a
 homomorphism of groups.
 
-In this file, a projective comodule is a comodule whose underlying module is projective. This is
-not projectivity as an object of the category of comodules, which can fail over a field. Over a
+In this file, a projective comodule is a comodule whose underlying module is projective. This is not
+projectivity as an object of the category of comodules, which can fail over a field. Over a
 semisimple ring, for example a field, the underlying module of each finitely generated comodule is
-projective. Over `ℤ_ℓ`, these comodules are the lattices. Fargues and Scholze use the
-representations of the groups `(\hat G ⋊ Q)^I` on finite projective modules in the definition of
-excursion data.
+projective. Over $`\mathbb{Z}_\ell`, these comodules are the lattices. Fargues and Scholze use the
+representations of the groups $`(\hat G \rtimes Q)^I` on finite projective modules in the definition
+of excursion data.
 
 ## Main definitions
 
-* `TauCeti.FGComoduleCat.isProjective`: the property that the underlying module is projective. It is
-  closed under isomorphisms, and it is monoidal over a bialgebra.
-* `CoalgHom.corestrictProjective`: corestriction of finite projective comodules.
+* {forward}`TauCeti.FGComoduleCat.isProjective`: the property that the underlying module is
+  projective. It is closed under isomorphisms, and it is monoidal over a bialgebra.
+* {forward}`CoalgHom.corestrictProjective`: corestriction of finite projective comodules.
 
 ## Main results
 
-* `TauCeti.FGComoduleCat.isProjective_eq_top`: over a semisimple ring the underlying module is
-  always projective.
-* `TauCeti.FGComoduleCat.isMonoidal_isProjective`: the underlying module of the unit is projective,
-  and a tensor product of comodules with projective underlying modules has the same property.
-* `BialgHom.monoidalCorestrictProjective`: corestriction of finite projective comodules along a
-  homomorphism of bialgebras is a monoidal functor.
+* {forward}`TauCeti.FGComoduleCat.isProjective_eq_top`: over a semisimple ring the underlying module
+  is always projective.
+* {forward}`TauCeti.FGComoduleCat.isMonoidal_isProjective`: the underlying module of the unit is
+  projective, and a tensor product of comodules with projective underlying modules has the same
+  property.
+* {forward}`BialgHom.monoidalCorestrictProjective`: corestriction of finite projective comodules
+  along a homomorphism of bialgebras is a monoidal functor.
 
 ## References
 
-* [L. Fargues, P. Scholze, *Geometrization of the local Langlands correspondence*,
+* [L. Fargues, P. Scholze, _Geometrization of the local Langlands correspondence_,
   Definition VIII.4.2](https://arxiv.org/abs/2102.13459)
 -/
 
@@ -117,7 +121,7 @@ variable {R : Type u} [CommSemiring R] {C : Type v} {D : Type w} [AddCommMonoid 
 /-- Corestriction along a homomorphism of coalgebras, as a functor between the categories of
 finitely generated comodules whose underlying module is projective. The underlying module does not
 change. The definition is exposed, so that its values on objects and morphisms reduce to those of
-`corestrict` in other statements. -/
+{name}`corestrict` in other statements. -/
 @[expose]
 def corestrictProjective (f : C →ₗc[R] D) :
     (isProjective.{u, v, x} R C).FullSubcategory ⥤ (isProjective.{u, w, x} R D).FullSubcategory :=
@@ -148,30 +152,30 @@ variable {R : Type u} [CommSemiring R] {C : Type v} {D : Type w}
   [Semiring C] [Bialgebra R C] [Semiring D] [Bialgebra R D] (f : C →ₐc[R] D)
 
 /-- Corestriction of finite projective comodules along a homomorphism of bialgebras is monoidal,
-with the tensor comparisons of `corestrict`. -/
+with the tensor comparisons of {name}`corestrict`. -/
 noncomputable instance monoidalCorestrictProjective :
     (corestrictProjective.{u, v, w, u} f.toCoalgHom).Monoidal :=
   (isProjective R D).monoidalLift ((isProjective R C).ι ⋙ corestrict f.toCoalgHom) _
 
-/-- The unit comparison of `corestrictProjective` is that of `corestrict`. -/
+/-- The unit comparison of {name}`corestrictProjective` is that of {name}`corestrict`. -/
 @[simp]
 theorem corestrictProjective_ε_hom :
     (ε (corestrictProjective.{u, v, w, u} f.toCoalgHom)).hom = ε (corestrict f.toCoalgHom) :=
   ((isProjective R D).lift_ε_hom _ _).trans (by simp)
 
-/-- The inverse unit comparison of `corestrictProjective` is that of `corestrict`. -/
+/-- The inverse unit comparison of {name}`corestrictProjective` is that of {name}`corestrict`. -/
 @[simp]
 theorem corestrictProjective_η_hom :
     (η (corestrictProjective.{u, v, w, u} f.toCoalgHom)).hom = η (corestrict f.toCoalgHom) :=
   ((isProjective R D).lift_η_hom _ _).trans (by simp)
 
-/-- The tensor comparison of `corestrictProjective` is that of `corestrict`. -/
+/-- The tensor comparison of {name}`corestrictProjective` is that of {name}`corestrict`. -/
 @[simp]
 theorem corestrictProjective_μ_hom (M N : (isProjective.{u, v, u} R C).FullSubcategory) :
     (μ (corestrictProjective f.toCoalgHom) M N).hom = μ (corestrict f.toCoalgHom) M.obj N.obj :=
   ((isProjective R D).lift_μ_hom _ _ M N).trans (by simp)
 
-/-- The inverse tensor comparison of `corestrictProjective` is that of `corestrict`. -/
+/-- The inverse tensor comparison of {name}`corestrictProjective` is that of {name}`corestrict`. -/
 @[simp]
 theorem corestrictProjective_δ_hom (M N : (isProjective.{u, v, u} R C).FullSubcategory) :
     (δ (corestrictProjective f.toCoalgHom) M N).hom = δ (corestrict f.toCoalgHom) M.obj N.obj :=

@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Cluster.UpperBound.Lattice
 public import Mathlib.Algebra.Ring.Subring.Basic
 
+set_option doc.verso true
+
 /-!
 # From invariant upper bounds to Laurent membership
 

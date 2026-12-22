@@ -10,38 +10,55 @@ public import Mathlib.LinearAlgebra.Prod
 public import Mathlib.LinearAlgebra.TensorProduct.Prod
 public import TauCeti.Algebra.Coalgebra.Comodule.Zero
 public import Mathlib.CategoryTheory.Limits.Constructions.FiniteProductsOfBinaryProducts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of comodules
 
 This file equips the product of two right comodules over a fixed coalgebra with the direct-sum
-coaction. For comodules `M` and `N`, the coaction on `M × N` is
-`ρ(m, n) = (inl ⊗ id) (ρ m) + (inr ⊗ id) (ρ n)`.
+coaction. For comodules $`M` and $`N`, the coaction on $`M \times N` is
+$`\rho(m, n) = (\operatorname{inl} \otimes \operatorname{id})(\rho(m)) + (\operatorname{inr} \otimes \operatorname{id})(\rho(n))`.
 
-The file also records that the four standard linear maps for a product, `fst`, `snd`, `inl`, and
-`inr`, are comodule morphisms for this coaction, and constructs the finite Pi-product comodule
-`TauCeti.Comodule.pi` over an arbitrary finite index type together with its projection, inclusion,
-and lift comodule morphisms.
+The file also records that the four standard linear maps for a product,
+{name (full := LinearMap.fst)}`fst`, {name (full := LinearMap.snd)}`snd`,
+{name (full := LinearMap.inl)}`inl`, and {name (full := LinearMap.inr)}`inr`, are comodule morphisms
+for this coaction, and constructs the finite Pi-product comodule {forward}`TauCeti.Comodule.pi` over
+an arbitrary finite index type together with its projection, inclusion, and lift comodule morphisms.
 
 ## Main declarations
 
-* `TauCeti.Comodule.Prod`: the direct-sum comodule structure on `M × N`.
-* `TauCeti.Comodule.prodFst`, `prodSnd`, `prodInl`, `prodInr`: the four canonical comodule
-  morphisms.
-* `TauCeti.Comodule.pi`: the direct-sum comodule structure on `∀ i, B i` for finite `ι`.
-* `TauCeti.Comodule.piProj`, `piSingle`, `piLift`: the canonical projection, inclusion, and lift
-  comodule morphisms for `TauCeti.Comodule.pi`.
-* `TauCeti.ComoduleCat.prod`: the bundled product comodule, with projections, inclusions,
-  `prodLift`, and `prodDesc`.
-* `TauCeti.ComoduleCat.binaryProductLimitCone`: the bundled product is a limit cone, so it is
-  the categorical binary product; `binaryProductLimitCone_cone_pt`, `_cone_fst`, `_cone_snd`
-  and `_isLimit_lift` describe its point, projections and lift.
+* {forward}`TauCeti.Comodule.Prod`: the direct-sum comodule structure on $`M \times N`.
+* {forward}`TauCeti.Comodule.prodFst`, {forward (full := TauCeti.Comodule.prodSnd)}`prodSnd`,
+  {forward (full := TauCeti.Comodule.prodInl)}`prodInl`,
+  {forward (full := TauCeti.Comodule.prodInr)}`prodInr`: the four canonical comodule morphisms.
+* {forward}`TauCeti.Comodule.pi`: the direct-sum comodule structure on $`\prod_{i} B(i)` for finite
+  $`\iota`.
+* {forward}`TauCeti.Comodule.piProj`, {forward (full := TauCeti.Comodule.piSingle)}`piSingle`,
+  {forward (full := TauCeti.Comodule.piLift)}`piLift`: the canonical projection, inclusion, and lift
+  comodule morphisms for {forward}`TauCeti.Comodule.pi`.
+* {forward}`TauCeti.ComoduleCat.prod`: the bundled product comodule, with projections, inclusions,
+  {forward (full := TauCeti.ComoduleCat.prodLift)}`prodLift`, and
+  {forward (full := TauCeti.ComoduleCat.prodDesc)}`prodDesc`.
+* {forward}`TauCeti.ComoduleCat.binaryProductLimitCone`: the bundled product is a limit cone, so it
+  is the categorical binary product;
+  {forward (full := TauCeti.ComoduleCat.binaryProductLimitCone_cone_pt)}`binaryProductLimitCone_cone_pt`,
+  {forward (full := TauCeti.ComoduleCat.binaryProductLimitCone_cone_fst)}`binaryProductLimitCone_cone_fst`,
+  {forward (full := TauCeti.ComoduleCat.binaryProductLimitCone_cone_snd)}`binaryProductLimitCone_cone_snd`
+  and
+  {forward (full := TauCeti.ComoduleCat.binaryProductLimitCone_isLimit_lift)}`binaryProductLimitCone_isLimit_lift`
+  describe its point, projections and lift.
 
 ## References
 
-The construction is the standard direct sum of comodules; see Sweedler, *Hopf Algebras*, Chapter 2.
-`binaryProductLimitCone` and its characteristic simp lemmas follow Mathlib's
-`ModuleCat.binaryProductLimitCone` and `ModuleCat.binaryProductLimitCone_cone_π_app_left`/`_right`
+The construction is the standard direct sum of comodules; see Sweedler, _Hopf Algebras_, Chapter 2.
+{forward (full := TauCeti.ComoduleCat.binaryProductLimitCone)}`binaryProductLimitCone` and its
+characteristic simp lemmas follow Mathlib's
+{name (scope := "Mathlib.Algebra.Category.ModuleCat.Biproducts")}`ModuleCat.binaryProductLimitCone`,
+{name (scope := "Mathlib.Algebra.Category.ModuleCat.Biproducts")}`ModuleCat.binaryProductLimitCone_cone_π_app_left`
+and
+{name (scope := "Mathlib.Algebra.Category.ModuleCat.Biproducts")}`ModuleCat.binaryProductLimitCone_cone_π_app_right`
 for modules.
 -/
 
@@ -241,7 +258,7 @@ def Prod : Comodule R C (M × N) where
 -- files.
 attribute [local instance] Prod
 
-/-- The coaction in `Comodule.Prod` is `Comodule.prodCoact`. -/
+/-- The coaction in {name}`Comodule.Prod` is {name}`Comodule.prodCoact`. -/
 @[simp]
 theorem Prod_coact :
     coact (R := R) (C := C) (M := M × N) =
@@ -346,9 +363,10 @@ theorem prodInl_add_prodInr (m : M) (n : N) :
     prodInl (R := R) (C := C) (N := N) m + prodInr (R := R) (C := C) (M := M) n = (m, n) := by
   simp
 
-/-- If two vectors `m` and `n` satisfy `∑ m₀ ⊗ g(m₁) = m ⊗ χ` and `∑ n₀ ⊗ g(n₁) = n ⊗ χ` for
-the same `χ`, then so does the pair `(m, n)` in the product comodule: when `m` and `n` span lines
-on which a subgroup acts through the same character, so does `(m, n)`. -/
+/-- If two vectors {lean}`m` and {lean}`n` satisfy $`\sum m_0 \otimes g(m_1) = m \otimes \chi` and
+$`\sum n_0 \otimes g(n_1) = n \otimes \chi` for the same {lean}`χ`, then so does the pair $`(m, n)`
+in the product comodule: when {lean}`m` and {lean}`n` span lines on which a subgroup acts through
+the same character, so does $`(m, n)`. -/
 theorem lTensor_coact_prodMk_eq_tmul {E : Type*} [AddCommMonoid E] [Module R E] {g : C →ₗ[R] E}
     {m : M} {n : N} {χ : E} (hm : g.lTensor M (coact m) = m ⊗ₜ[R] χ)
     (hn : g.lTensor N (coact n) = n ⊗ₜ[R] χ) :
@@ -381,7 +399,7 @@ private theorem prodLeft_map_prod {P : Type*} [AddCommMonoid P] [Module R P]
         simp [prodCoact, prodLeft_map_prod, LinearMap.inl, LinearMap.inr,
           Hom.map_coact_apply] }
 
-/-- The underlying linear map of `Comodule.prodLift`. -/
+/-- The underlying linear map of {name}`Comodule.prodLift`. -/
 @[simp]
 theorem prodLift_toLinearMap {P : Type*} [AddCommMonoid P] [Module R P] [Comodule R C P]
     (f : Hom R C P M) (g : Hom R C P N) :
@@ -389,7 +407,7 @@ theorem prodLift_toLinearMap {P : Type*} [AddCommMonoid P] [Module R P] [Comodul
       f.toLinearMap.prod g.toLinearMap :=
   rfl
 
-/-- Evaluating `Comodule.prodLift` gives the pair of evaluations. -/
+/-- Evaluating {name}`Comodule.prodLift` gives the pair of evaluations. -/
 @[simp]
 theorem prodLift_apply {P : Type*} [AddCommMonoid P] [Module R P] [Comodule R C P]
     (f : Hom R C P M) (g : Hom R C P N) (p : P) :
@@ -409,7 +427,7 @@ theorem prodLift_apply {P : Type*} [AddCommMonoid P] [Module R P] [Comodule R C 
         · ext n
           simp [prodCoact, TensorProduct.map_map, Hom.map_coact_apply, map_zero] }
 
-/-- The underlying linear map of `Comodule.prodDesc`. -/
+/-- The underlying linear map of {name}`Comodule.prodDesc`. -/
 @[simp]
 theorem prodDesc_toLinearMap {P : Type*} [AddCommMonoid P] [Module R P] [Comodule R C P]
     (f : Hom R C M P) (g : Hom R C N P) :
@@ -417,7 +435,7 @@ theorem prodDesc_toLinearMap {P : Type*} [AddCommMonoid P] [Module R P] [Comodul
       LinearMap.coprod f.toLinearMap g.toLinearMap :=
   rfl
 
-/-- Evaluating `Comodule.prodDesc` adds the evaluations of its two components. -/
+/-- Evaluating {name}`Comodule.prodDesc` adds the evaluations of its two components. -/
 @[simp]
 theorem prodDesc_apply {P : Type*} [AddCommMonoid P] [Module R P] [Comodule R C P]
     (f : Hom R C M P) (g : Hom R C N P) (x : M × N) :
@@ -472,25 +490,25 @@ private theorem piCoact_counit (c : ∀ i, Comodule R C (B i)) :
     lTensor_counit_coact]
   simp
 
-/-- The direct-sum comodule structure on a finite Pi-product `∀ i, B i`.
+/-- The direct-sum comodule structure on a finite Pi-product {lean}`∀ i, B i`.
 
-Like `Comodule.Prod`, this is deliberately not a global instance. -/
+Like {name}`Comodule.Prod`, this is deliberately not a global instance. -/
 @[implicit_reducible] def pi (c : ∀ i, Comodule R C (B i)) : Comodule R C (∀ i, B i) where
   coact := piCoact (R := R) (C := C) B c
   coassoc := piCoact_coassoc (R := R) (C := C) B c
   lTensor_counit_comp_coact := piCoact_counit (R := R) (C := C) B c
 
-/-- The coaction in `Comodule.pi` is `Comodule.piCoact`. -/
+/-- The coaction in {name}`Comodule.pi` is {name}`Comodule.piCoact`. -/
 @[simp] theorem pi_coact (c : ∀ i, Comodule R C (B i)) : letI := pi (R := R) (C := C) B c
     coact (R := R) (C := C) (M := ∀ i, B i) = piCoact (R := R) (C := C) B c := by rfl
 
-/-- Evaluating the coaction of `Comodule.pi` sums the coordinate coactions. -/
+/-- Evaluating the coaction of {name}`Comodule.pi` sums the coordinate coactions. -/
 theorem pi_coact_apply (c : ∀ i, Comodule R C (B i)) (f : ∀ i, B i) :
     letI := pi (R := R) (C := C) B c; coact (R := R) (C := C) f =
       ∑ i, TensorProduct.map (LinearMap.single R B i) LinearMap.id ((c i).coact (f i)) := by
   let _ := pi (R := R) (C := C) B c; rw [pi_coact, piCoact_apply]
 
-/-- The `i`-th coordinate projection from the finite Pi-product comodule. -/
+/-- The {lean}`i`-th coordinate projection from the finite Pi-product comodule. -/
 def piProj (c : ∀ i, Comodule R C (B i)) (i : ι) :
     letI := pi (R := R) (C := C) B c; letI := c i; Hom R C (∀ j, B j) (B i) :=
   letI := pi (R := R) (C := C) B c; letI := c i
@@ -505,29 +523,29 @@ def piProj (c : ∀ i, Comodule R C (B i)) (i : ι) :
           LinearMap.zero_apply]
       · exact (absurd (Finset.mem_univ i) ·) }
 
-/-- The underlying linear map of `Comodule.piProj` is `LinearMap.proj`. -/
+/-- The underlying linear map of {name}`Comodule.piProj` is {name}`LinearMap.proj`. -/
 @[simp] theorem piProj_toLinearMap (c : ∀ i, Comodule R C (B i)) (i : ι) :
     letI := pi (R := R) (C := C) B c; letI := c i
     (piProj (R := R) (C := C) B c i).toLinearMap = LinearMap.proj i := by rfl
 
-/-- Evaluating `Comodule.piProj` returns the `i`-th coordinate. -/
+/-- Evaluating {name}`Comodule.piProj` returns the {lean}`i`-th coordinate. -/
 @[simp] theorem piProj_apply (c : ∀ i, Comodule R C (B i)) (i : ι) (f : ∀ j, B j) :
     letI := pi (R := R) (C := C) B c; letI := c i
     piProj (R := R) (C := C) B c i f = f i := by rfl
 
-/-- The `i`-th coordinate inclusion into the finite Pi-product comodule. -/
+/-- The {lean}`i`-th coordinate inclusion into the finite Pi-product comodule. -/
 def piSingle (c : ∀ i, Comodule R C (B i)) (i : ι) :
     letI := c i; letI := pi (R := R) (C := C) B c; Hom R C (B i) (∀ j, B j) :=
   letI := c i; letI := pi (R := R) (C := C) B c
   { toLinearMap := LinearMap.single R B i
     map_coact := by ext x; simp only [LinearMap.comp_apply, pi_coact, piCoact_single] }
 
-/-- The underlying linear map of `Comodule.piSingle` is `LinearMap.single`. -/
+/-- The underlying linear map of {name}`Comodule.piSingle` is {name}`LinearMap.single`. -/
 @[simp] theorem piSingle_toLinearMap (c : ∀ i, Comodule R C (B i)) (i : ι) :
     letI := c i; letI := pi (R := R) (C := C) B c
     (piSingle (R := R) (C := C) B c i).toLinearMap = LinearMap.single R B i := by rfl
 
-/-- Evaluating `Comodule.piSingle` gives `Pi.single`. -/
+/-- Evaluating {name}`Comodule.piSingle` gives {name}`Pi.single`. -/
 @[simp] theorem piSingle_apply (c : ∀ i, Comodule R C (B i)) (i : ι) (x : B i) :
     letI := c i; letI := pi (R := R) (C := C) B c
     piSingle (R := R) (C := C) B c i x = Pi.single i x := by rfl
@@ -558,14 +576,14 @@ def piLift {P : Type*} [AddCommMonoid P] [Module R P] [Comodule R C P]
         rw [← TensorProduct.map_comp, LinearMap.comp_id]
       rw [hcomp, LinearMap.comp_apply, (f i).map_coact_apply p] }
 
-/-- The underlying linear map of `Comodule.piLift` is `LinearMap.pi`. -/
+/-- The underlying linear map of {name}`Comodule.piLift` is {name}`LinearMap.pi`. -/
 @[simp] theorem piLift_toLinearMap {P : Type*} [AddCommMonoid P] [Module R P] [Comodule R C P]
     (c : ∀ i, Comodule R C (B i)) (f : ∀ i, letI := c i; Hom R C P (B i)) :
     letI := pi (R := R) (C := C) B c
     (piLift (R := R) (C := C) B c f).toLinearMap = LinearMap.pi fun i ↦ (f i).toLinearMap := by
   rfl
 
-/-- Evaluating `Comodule.piLift` gives the tuple of evaluations. -/
+/-- Evaluating {name}`Comodule.piLift` gives the tuple of evaluations. -/
 @[simp] theorem piLift_apply {P : Type*} [AddCommMonoid P] [Module R P] [Comodule R C P]
     (c : ∀ i, Comodule R C (B i)) (f : ∀ i, letI := c i; Hom R C P (B i)) (p : P) (i : ι) :
     letI := pi (R := R) (C := C) B c
@@ -767,7 +785,9 @@ theorem prod_hom_ext' {M N P : ComoduleCat.{u, v, w} R C} {f g : prod R C M N �
 open CategoryTheory.Limits
 
 /-- The concrete product of comodules, with its two projections, is a limit cone over
-`pair M N`. This is the comodule analogue of Mathlib's `ModuleCat.binaryProductLimitCone`. -/
+{lean}`pair M N`. This is the comodule analogue of Mathlib's
+{name (scope := "Mathlib.Algebra.Category.ModuleCat.Biproducts")}`ModuleCat.binaryProductLimitCone`.
+-/
 def binaryProductLimitCone (M N : ComoduleCat.{u, v, w} R C) :
     LimitCone (pair M N) where
   cone := BinaryFan.mk (prodFst M N) (prodSnd M N)
@@ -776,30 +796,30 @@ def binaryProductLimitCone (M N : ComoduleCat.{u, v, w} R C) :
     (fun f g _ h₁ h₂ ↦ prod_hom_ext
       (h₁.trans (prodLift_fst f g).symm) (h₂.trans (prodLift_snd f g).symm))
 
-/-- The point of `binaryProductLimitCone M N` is the bundled product comodule. -/
+/-- The point of {lean}`binaryProductLimitCone M N` is the bundled product comodule. -/
 @[simp]
 theorem binaryProductLimitCone_cone_pt (M N : ComoduleCat.{u, v, w} R C) :
     (binaryProductLimitCone M N).cone.pt = prod R C M N :=
   (rfl)
 
-/-- The first projection of `binaryProductLimitCone M N` is `prodFst M N`, transported along
-`binaryProductLimitCone_cone_pt`. -/
+/-- The first projection of {lean}`binaryProductLimitCone M N` is {lean}`prodFst M N`, transported
+along {name}`binaryProductLimitCone_cone_pt`. -/
 @[simp]
 theorem binaryProductLimitCone_cone_fst (M N : ComoduleCat.{u, v, w} R C) :
     BinaryFan.fst (binaryProductLimitCone M N).cone =
       eqToHom (binaryProductLimitCone_cone_pt M N) ≫ prodFst M N :=
   (Category.id_comp _).symm
 
-/-- The second projection of `binaryProductLimitCone M N` is `prodSnd M N`, transported along
-`binaryProductLimitCone_cone_pt`. -/
+/-- The second projection of {lean}`binaryProductLimitCone M N` is {lean}`prodSnd M N`, transported
+along {name}`binaryProductLimitCone_cone_pt`. -/
 @[simp]
 theorem binaryProductLimitCone_cone_snd (M N : ComoduleCat.{u, v, w} R C) :
     BinaryFan.snd (binaryProductLimitCone M N).cone =
       eqToHom (binaryProductLimitCone_cone_pt M N) ≫ prodSnd M N :=
   (Category.id_comp _).symm
 
-/-- The universal lift into `binaryProductLimitCone M N` is `prodLift`, transported along
-`binaryProductLimitCone_cone_pt`. -/
+/-- The universal lift into {lean}`binaryProductLimitCone M N` is {name}`prodLift`, transported
+along {name}`binaryProductLimitCone_cone_pt`. -/
 @[simp]
 theorem binaryProductLimitCone_isLimit_lift (M N : ComoduleCat.{u, v, w} R C)
     (s : BinaryFan M N) :

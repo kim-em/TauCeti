@@ -10,17 +10,20 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Abelian
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Corestrict.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Preadditive
 public import TauCeti.CategoryTheory.Limits.Preserves.Shapes.Biproducts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linearity and exactness of corestriction of finite comodules
 
-Corestriction of finitely generated right comodules along a coalgebra morphism `f : C → D`
-(`TauCeti.FGComoduleCat.corestrict`) leaves the underlying modules and linear maps unchanged:
+Corestriction of finitely generated right comodules along a coalgebra morphism $`f : C \to D`
+({name}`TauCeti.FGComoduleCat.corestrict`) leaves the underlying modules and linear maps unchanged:
 followed by the forgetful functor to modules it is the forgetful functor
-(`TauCeti.FGComoduleCat.corestrictCompForget₂Iso`). Over a Noetherian ring with flat coalgebras,
-finite comodules form abelian categories whose forgetful functors are exact and faithful, hence
-reflect finite limits and colimits; so corestriction preserves finite limits and finite colimits.
-In particular corestriction of finite-dimensional comodules over a field is exact.
+({forward}`TauCeti.FGComoduleCat.corestrictCompForget₂Iso`). Over a Noetherian ring with flat
+coalgebras, finite comodules form abelian categories whose forgetful functors are exact and
+faithful, hence reflect finite limits and colimits; so corestriction preserves finite limits and
+finite colimits. In particular corestriction of finite-dimensional comodules over a field is exact.
 -/
 
 public section
@@ -53,13 +56,13 @@ noncomputable def corestrictCompForget₂Iso (f : C →ₗc[R] D) :
       forget₂ (FGComoduleCat.{u, v, x} R C) (ModuleCat.{x} R) :=
   NatIso.ofComponents (fun _ ↦ Iso.refl _) fun _ ↦ rfl
 
-/-- The components of `corestrictCompForget₂Iso` are identities. -/
+/-- The components of {name}`corestrictCompForget₂Iso` are identities. -/
 @[simp]
 theorem corestrictCompForget₂Iso_hom_app (f : C →ₗc[R] D) (M : FGComoduleCat.{u, v, x} R C) :
     (corestrictCompForget₂Iso f).hom.app M = 𝟙 _ :=
   (rfl)
 
-/-- The inverse components of `corestrictCompForget₂Iso` are identities. -/
+/-- The inverse components of {name}`corestrictCompForget₂Iso` are identities. -/
 @[simp]
 theorem corestrictCompForget₂Iso_inv_app (f : C →ₗc[R] D) (M : FGComoduleCat.{u, v, x} R C) :
     (corestrictCompForget₂Iso f).inv.app M = 𝟙 _ :=

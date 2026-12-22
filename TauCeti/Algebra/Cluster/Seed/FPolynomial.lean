@@ -22,23 +22,27 @@ set_option doc.verso true
 /-!
 # Integral F-polynomials and g-vector factorization
 
-Regrouping the integral principal Laurent coordinates $`X_{j;t} \in \mathbb{Z}[u_i^{\pm1}, x_i^{\pm1}]` inside
-$`\mathbb{Z}[u_i][x_i^{\pm1}]`
+Regrouping the integral principal Laurent coordinates
+$`X_{j;t} \in \mathbb{Z}[u_i^{\pm1}, x_i^{\pm1}]` inside $`\mathbb{Z}[u_i][x_i^{\pm1}]`
 ({forward (full := TauCeti.ExchangeMatrix.principalLaurentPoly)}`ExchangeMatrix.principalLaurentPoly`)
-and setting the mutable variables $`x_i` to one yields the integral F-polynomials $`F_{j;t} \in \mathbb{Z}[u_i]`
+and setting the mutable variables $`x_i` to one yields the integral F-polynomials
+$`F_{j;t} \in \mathbb{Z}[u_i]`
 ({forward (full := TauCeti.ExchangeMatrix.fPolynomial)}`ExchangeMatrix.fPolynomial`).
 
 In the fraction field {forward_lean}`FractionRing (MvPolynomial K ℤ)`, $`F_{j;t}` agrees with the
-subtraction-free representative {name}`TauCeti.ExchangeMatrix.principalFPolynomial` of $`B` applied to $`w` and $`j`
+subtraction-free representative {name}`TauCeti.ExchangeMatrix.principalFPolynomial` of $`B` applied
+to $`w` and $`j`
 ({forward (full := TauCeti.ExchangeMatrix.algebraMap_fPolynomial)}`algebraMap_fPolynomial`), so
 $`F_{j;t} \ne 0` and its specialization at any addition-closed unit subgroup agrees with
-subtraction-free semifield evaluation. Moreover the exchange recurrence of `B.principalLaurent`
-specializes to the normalized polynomial exchange recurrence of `B.fPolynomial`, making each
-$`F_{k;t}` divide the corresponding exchange numerator in $`\mathbb{Z}[u_i]`; after one mutation in
-direction $`k`, $`F_{k;[k]} = 1 + u_k`.
+subtraction-free semifield evaluation. Moreover the exchange recurrence of
+{name (full := TauCeti.ExchangeMatrix.principalLaurent)}`ExchangeMatrix.principalLaurent` at $`B`
+specializes to the normalized polynomial exchange recurrence of
+{forward (full := TauCeti.ExchangeMatrix.fPolynomial)}`ExchangeMatrix.fPolynomial` at $`B`, making
+each $`F_{k;t}` divide the corresponding exchange numerator in $`\mathbb{Z}[u_i]`; after one
+mutation in direction $`k`, $`F_{k;[k]} = 1 + u_k`.
 
-Introducing the hatted principal variables $`\hat{u}_l = u_l \prod_i x_i^{(B_0)_{il}}`, the $`g`-vector
-recurrence yields the factorization $`X_{j;t}(x, u) = x^{g_{j;t}} F_{j;t}(\hat{u})`
+Introducing the hatted principal variables $`\hat{u}_l = u_l \prod_i x_i^{(B_0)_{il}}`, the
+$`g`-vector recurrence yields the factorization $`X_{j;t}(x, u) = x^{g_{j;t}} F_{j;t}(\hat{u})`
 ({forward (full := TauCeti.ExchangeMatrix.principalLaurent_eq_prod_gMatrix_mul_aeval_fPolynomial)}`ExchangeMatrix.principalLaurent_eq_prod_gMatrix_mul_aeval_fPolynomial`),
 which implies homogeneity of $`X_{j;t}` of degree $`g_{j;t}`
 ({forward (full := TauCeti.ExchangeMatrix.principalDegree_eq_gMatrix_col_of_mem_support)}`ExchangeMatrix.principalDegree_eq_gMatrix_col_of_mem_support`),
@@ -106,8 +110,8 @@ theorem principalLaurentPoly_append_singleton_of_ne
     B.principalLaurentPoly (w ++ [k]) j = B.principalLaurentPoly w j := by
   simp [principalLaurentPoly_def, h]
 
-/-- The integral F-polynomial $`F_{j;t} \in \mathbb{Z}[u_i]`, obtained by setting every initial mutable
-variable in {name}`principalLaurentPoly` to $`1`. -/
+/-- The integral F-polynomial $`F_{j;t} \in \mathbb{Z}[u_i]`, obtained by setting every initial
+mutable variable in {name}`principalLaurentPoly` to $`1`. -/
 def fPolynomial (B : ExchangeMatrix (Function.Embedding.refl K)) (w : List K) (j : K) :
     MvPolynomial K ℤ :=
   LaurentRing.aeval (fun _ : K ↦ (1 : (MvPolynomial K ℤ)ˣ)) (B.principalLaurentPoly w j)
@@ -245,8 +249,8 @@ theorem fPolynomial_singleton_self (B : ExchangeMatrix (Function.Embedding.refl 
 
 /-! ### Hatted principal variables, g-vector factorization, and homogeneity -/
 
-/-- The hatted principal coefficient monomial $`\hat{u}_j = u_j \prod_i x_i^{(B_0)_{ij}}` as a unit in
-{lean}`LaurentRing ℤ (K ⊕ K)`. -/
+/-- The hatted principal coefficient monomial $`\hat{u}_j = u_j \prod_i x_i^{(B_0)_{ij}}` as a unit
+in {lean}`LaurentRing ℤ (K ⊕ K)`. -/
 def principalHatVar (B : ExchangeMatrix (Function.Embedding.refl K)) (j : K) :
     (LaurentRing ℤ (K ⊕ K))ˣ :=
   LaurentRing.unitX (R := ℤ) (Sum.inr j) *

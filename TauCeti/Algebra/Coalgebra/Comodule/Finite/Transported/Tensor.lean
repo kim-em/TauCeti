@@ -8,48 +8,54 @@ module
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Corestrict.ExternalTensor
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.MarkedMonoidalEquivalence
 public import TauCeti.Algebra.Coalgebra.Comodule.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor coactions transported across an equivalence
 
-Let `B` be a coalgebra over a field `k`. Let `C` be a monoidal category with an equivalence
-`E : C ≌ FGComoduleCat k B` and a marking `θ` of the underlying space functor `E.functor ⋙ forget₂`
-by a strong monoidal functor `ω`. No multiplication on `B` is assumed. The tensor product of `C`,
-transported across `E`, puts a right `B`-coaction on `M ⊗[k] N` for all finite comodules `M` and
-`N`, naturally in both. The coalgebra map `B ⊗[k] B →ₗc[k] B` recovered from these coactions
-multiplies the matrix coefficients of `E X` and `E Y` to matrix coefficients of `E (X ⊗ Y)`, and
-it is the only linear map which does so. The transported tensor product of finite comodules is
-the external tensor product followed by corestriction along this map. The unit of `C` and the
-associativity and commutativity of the multiplication are treated in
-`TauCeti.Algebra.Coalgebra.Comodule.Finite.Transported.Bialgebra`.
+Let $`B` be a coalgebra over a field $`k`. Let $`C` be a monoidal category with an equivalence
+$`E : C \simeq \operatorname{FGComoduleCat}(k, B)` and a marking $`\theta` of the underlying space
+functor {name}`CategoryTheory.Equivalence.functor` of $`E` composed with
+{name}`CategoryTheory.forget₂` by a strong monoidal functor $`\omega`. No multiplication on $`B` is
+assumed. The tensor product of $`C`, transported across $`E`, puts a right $`B`-coaction on
+$`M \otimes_{k} N` for all finite comodules $`M` and $`N`, naturally in both. The coalgebra map from
+$`B \otimes_{k} B` to $`B` recovered from these coactions multiplies the matrix coefficients of
+$`E(X)` and $`E(Y)` to matrix coefficients of $`E (X \otimes Y)`, and it is the only linear map
+which does so. The transported tensor product of finite comodules is the external tensor product
+followed by corestriction along this map. The unit of $`C` and the associativity and commutativity
+of the multiplication are treated in
+{module -checked}`TauCeti.Algebra.Coalgebra.Comodule.Finite.Transported.Bialgebra`.
 
-The transport step is stated for any three coalgebras and any bifunctor `T` from pairs of finite
+The transport step is stated for any three coalgebras and any bifunctor $`T` from pairs of finite
 comodules over the first two to finite comodules over the third, whose underlying spaces are
 identified naturally with the ordinary tensor products.
 
 ## Main definitions
 
-* `TauCeti.TensorCoaction.ofBifunctor`: the natural tensor coactions given by such a bifunctor `T`.
-* `TauCeti.TensorCoaction.ofBifunctorIso`: the bifunctor of these tensor coactions is `T`.
-* `CategoryTheory.Equivalence.transportedTensorCoaction`: the tensor coactions on finite
-  `B`-comodules transported from `C`.
-* `CategoryTheory.Equivalence.transportedTensorIso`: the transported tensor product is the
+* {forward}`TauCeti.TensorCoaction.ofBifunctor`: the natural tensor coactions given by such a
+  bifunctor $`T`.
+* {forward}`TauCeti.TensorCoaction.ofBifunctorIso`: the bifunctor of these tensor coactions is $`T`.
+* {forward}`CategoryTheory.Equivalence.transportedTensorCoaction`: the tensor coactions on finite
+  $`B`-comodules transported from $`C`.
+* {forward}`CategoryTheory.Equivalence.transportedTensorIso`: the transported tensor product is the
   corestricted external tensor product.
 
 ## Main results
 
-* `CategoryTheory.Equivalence.map_fiberTensorEquiv_coact`: the identifications
-  `E X ⊗ E Y ≃ E (X ⊗ Y)` are colinear for the transported coactions.
-* `CategoryTheory.Equivalence.transportedTensorCoaction_coefficient` and
-  `CategoryTheory.Equivalence.transportedTensorCoaction_coalgHom_unique`: the coefficient formula
-  and the uniqueness of the recovered map.
-* `CategoryTheory.Equivalence.transportedTensorCoaction_linearMap_eq_mul'`: if `B` is a bialgebra
-  whose diagonal tensor coactions are the transported ones, the recovered map is the multiplication
-  of `B`.
+* {forward}`CategoryTheory.Equivalence.map_fiberTensorEquiv_coact`: the identifications
+  $`E X \otimes E Y \simeq E (X \otimes Y)` are colinear for the transported coactions.
+* {forward}`CategoryTheory.Equivalence.transportedTensorCoaction_coefficient` and
+  {forward}`CategoryTheory.Equivalence.transportedTensorCoaction_coalgHom_unique`: the coefficient
+  formula and the uniqueness of the recovered map.
+* {forward}`CategoryTheory.Equivalence.transportedTensorCoaction_linearMap_eq_mul'`: if $`B` is a
+  bialgebra whose diagonal tensor coactions are the transported ones, the recovered map is the
+  multiplication of $`B`.
 
 ## References
 
-* P. Deligne and J. S. Milne, *Tannakian Categories*, Proposition 2.16 and its proof.
+* P. Deligne and J. S. Milne, _Tannakian Categories_, Proposition 2.16 and its proof.
 -/
 
 public section
@@ -81,7 +87,7 @@ variable
     (T.map (Prod.mkHom f g)).hom.toLinearMap ∘ₗ (e M N).toLinearMap =
       (e M' N').toLinearMap ∘ₗ TensorProduct.map f.hom.toLinearMap g.hom.toLinearMap)
 
-/-- The natural tensor coactions obtained from a bifunctor `T` of finite comodules whose
+/-- The natural tensor coactions obtained from a bifunctor {lean}`T` of finite comodules whose
 underlying spaces are identified with the ordinary tensor products, naturally in both
 variables. -/
 noncomputable def ofBifunctor : TensorCoaction (k := k) (B := B) (C := C) (D := D) where
@@ -94,7 +100,7 @@ noncomputable def ofBifunctor : TensorCoaction (k := k) (B := B) (C := C) (D := 
     rwa [Comodule.transportHom_toLinearMap, LinearEquiv.symm_symm, he, ← LinearMap.comp_assoc,
       LinearEquiv.symm_comp, LinearMap.id_comp] at h
 
-/-- The identification of `M ⊗ N` with the space underlying `T (M, N)` is colinear for the
+/-- The identification of $`M \otimes N` with the space underlying $`T(M, N)` is colinear for the
 transported coaction. -/
 theorem map_ofBifunctor_coact (M : FGComoduleCat.{u, v, v} k B)
     (N : FGComoduleCat.{u, w, w} k C) :
@@ -105,7 +111,7 @@ theorem map_ofBifunctor_coact (M : FGComoduleCat.{u, v, v} k B)
   have h := (Comodule.transportInvHom (C := D) (e M N).symm).map_coact
   rwa [Comodule.transportInvHom_toLinearMap, LinearEquiv.symm_symm] at h
 
-/-- The coefficients of the transported coactions are the coefficients of `T (M, N)` at the
+/-- The coefficients of the transported coactions are the coefficients of $`T(M, N)` at the
 corresponding vector and functional. -/
 theorem ofBifunctor_coefficient (M : FGComoduleCat.{u, v, v} k B)
     (N : FGComoduleCat.{u, w, w} k C) (φ : Module.Dual k M) (ψ : Module.Dual k N)
@@ -131,8 +137,8 @@ variable
     (T.map (Prod.mkHom f g)).hom.toLinearMap ∘ₗ (e M N).toLinearMap =
       (e M' N').toLinearMap ∘ₗ TensorProduct.map f.hom.toLinearMap g.hom.toLinearMap)
 
-/-- The bifunctor of the tensor coactions obtained from `T` is isomorphic to `T` through the given
-identifications. -/
+/-- The bifunctor of the tensor coactions obtained from {lean}`T` is isomorphic to {lean}`T` through
+the given identifications. -/
 noncomputable def ofBifunctorIso : (ofBifunctor T e he).bifunctor ≅ T :=
   NatIso.ofComponents
     (fun P => FGComoduleCat.isoOfLinearEquiv (e P.1 P.2) (map_ofBifunctor_coact T e he P.1 P.2))
@@ -142,14 +148,14 @@ noncomputable def ofBifunctorIso : (ofBifunctor T e he).bifunctor ≅ T :=
       -- The linear maps underlying the components are the given `e`, by definition.
       exact (he g.1 g.2).symm
 
-/-- The comparison with `T` is the given identification on underlying spaces. -/
+/-- The comparison with {lean}`T` is the given identification on underlying spaces. -/
 @[simp]
 theorem ofBifunctorIso_hom_app_toLinearMap
     (P : FGComoduleCat.{u, v, v} k B × FGComoduleCat.{u, w, w} k C) :
     ((ofBifunctorIso T e he).hom.app P).hom.toLinearMap = (e P.1 P.2).toLinearMap :=
   (rfl)
 
-/-- The inverse comparison with `T` is the inverse identification on underlying spaces. -/
+/-- The inverse comparison with {lean}`T` is the inverse identification on underlying spaces. -/
 @[simp]
 theorem ofBifunctorIso_inv_app_toLinearMap
     (P : FGComoduleCat.{u, v, v} k B × FGComoduleCat.{u, w, w} k C) :
@@ -168,8 +174,8 @@ variable (E : C ≌ FGComoduleCat.{u, u, u} k B)
 variable (ω : C ⥤ SemimoduleCat.{u} k) [ω.Monoidal]
 variable (θ : E.functor ⋙ forget₂ (FGComoduleCat.{u, u, u} k B) (SemimoduleCat.{u} k) ≅ ω)
 
-/-- The identification of `M ⊗ N` with the space underlying the tensor product of `M` and `N`
-transported across the equivalence `E`. -/
+/-- The identification of $`M \otimes N` with the space underlying the tensor product of {lean}`M`
+and {lean}`N` transported across the equivalence {lean}`E`. -/
 noncomputable def transportedTensorEquiv (M N : FGComoduleCat.{u, u, u} k B) :
     M ⊗[k] N ≃ₗ[k] E.functor.obj (E.inverse.obj M ⊗ E.inverse.obj N) :=
   (TensorProduct.congr
@@ -205,15 +211,15 @@ theorem map_transportedTensorEquiv {M M' N N' : FGComoduleCat.{u, u, u} k B}
     ← LinearMap.comp_assoc, E.functor.map_fiberTensorEquiv, LinearMap.comp_assoc,
     LinearMap.comp_assoc, ← TensorProduct.map_comp, ← TensorProduct.map_comp, h f, h g]
 
-/-- The natural tensor coactions on finite `B`-comodules obtained by transporting the tensor
-product of `C` across an equivalence `E`, using the marking `θ` of a monoidal fibre functor to
-identify the underlying spaces with ordinary tensor products. -/
+/-- The natural tensor coactions on finite {lean}`B`-comodules obtained by transporting the tensor
+product of {lean}`C` across an equivalence {lean}`E`, using the marking {lean}`θ` of a monoidal
+fibre functor to identify the underlying spaces with ordinary tensor products. -/
 noncomputable def transportedTensorCoaction :
     TensorCoaction (k := k) (B := B) (C := B) (D := B) :=
   .ofBifunctor (E.inverse.prod E.inverse ⋙ tensor C ⋙ E.functor)
     (E.transportedTensorEquiv ω θ) (E.map_transportedTensorEquiv ω θ)
 
-/-- The identification of `M ⊗ N` with the transported tensor product is colinear for the
+/-- The identification of $`M \otimes N` with the transported tensor product is colinear for the
 transported tensor coaction. -/
 theorem map_transportedTensorEquiv_coact (M N : FGComoduleCat.{u, u, u} k B) :
     TensorProduct.map (E.transportedTensorEquiv ω θ M N).toLinearMap LinearMap.id ∘ₗ
@@ -224,8 +230,8 @@ theorem map_transportedTensorEquiv_coact (M N : FGComoduleCat.{u, u, u} k B) :
   TensorCoaction.map_ofBifunctor_coact (E.inverse.prod E.inverse ⋙ tensor C ⋙ E.functor)
     (E.transportedTensorEquiv ω θ) (E.map_transportedTensorEquiv ω θ) M N
 
-/-- The fibre identification `E X ⊗ E Y ≃ E (X ⊗ Y)` is colinear for the transported tensor
-coaction. -/
+/-- The fibre identification $`E X \otimes E Y \simeq E (X \otimes Y)` is colinear for the
+transported tensor coaction. -/
 theorem map_fiberTensorEquiv_coact (X Y : C) :
     TensorProduct.map (E.functor.fiberTensorEquiv ω θ X Y).toLinearMap LinearMap.id ∘ₗ
         ((E.transportedTensorCoaction ω θ).comodule (E.functor.obj X) (E.functor.obj Y)).coact =
@@ -254,8 +260,8 @@ theorem map_fiberTensorEquiv_coact (X Y : C) :
   rw [hk, LinearMap.comp_assoc, LinearMap.comp_assoc, ← LinearMap.comp_assoc _ _
     (E.functor.map (E.unitInv.app X ⊗ₘ E.unitInv.app Y)).hom.toLinearMap, hid, LinearMap.id_comp]
 
-/-- The coefficients of the transported tensor coaction on `E X ⊗ E Y` are the coefficients of
-`E (X ⊗ Y)` at the corresponding vector and functional. -/
+/-- The coefficients of the transported tensor coaction on $`E X \otimes E Y` are the coefficients
+of $`E (X \otimes Y)` at the corresponding vector and functional. -/
 @[simp]
 theorem transportedTensorCoaction_coefficient (X Y : C)
     (φ : Module.Dual k (E.functor.obj X)) (ψ : Module.Dual k (E.functor.obj Y))
@@ -267,8 +273,8 @@ theorem transportedTensorCoaction_coefficient (X Y : C)
         (E.functor.fiberTensorEquiv ω θ X Y (m ⊗ₜ[k] n)) :=
   TensorCoaction.coefficient_eq_matrixCoefficient _ _ (E.map_fiberTensorEquiv_coact ω θ X Y) φ ψ m n
 
-/-- A linear map which multiplies the coefficients of `E X` and `E Y` to those of `E (X ⊗ Y)` is
-the map recovered from the transported tensor coaction. -/
+/-- A linear map which multiplies the coefficients of $`E(X)` and $`E(Y)` to those of
+$`E (X \otimes Y)` is the map recovered from the transported tensor coaction. -/
 theorem transportedTensorCoaction_linearMap_unique (F : B ⊗[k] B →ₗ[k] B)
     (hF : ∀ (X Y : C) (φ : Module.Dual k (E.functor.obj X)) (ψ : Module.Dual k (E.functor.obj Y))
       (m : E.functor.obj X) (n : E.functor.obj Y),
@@ -296,8 +302,8 @@ theorem transportedTensorCoaction_linearMap_unique (F : B ⊗[k] B →ₗ[k] B)
   rw [hc, hc] at h
   rw [hm, hn, h, hF, transportedTensorCoaction_coefficient]
 
-/-- A coalgebra map which multiplies the coefficients of `E X` and `E Y` to those of `E (X ⊗ Y)` is
-the coalgebra map recovered from the transported tensor coaction. -/
+/-- A coalgebra map which multiplies the coefficients of $`E(X)` and $`E(Y)` to those of
+$`E (X \otimes Y)` is the coalgebra map recovered from the transported tensor coaction. -/
 theorem transportedTensorCoaction_coalgHom_unique (F : B ⊗[k] B →ₗc[k] B)
     (hF : ∀ (X Y : C) (φ : Module.Dual k (E.functor.obj X)) (ψ : Module.Dual k (E.functor.obj Y))
       (m : E.functor.obj X) (n : E.functor.obj Y),
@@ -311,8 +317,8 @@ theorem transportedTensorCoaction_coalgHom_unique (F : B ⊗[k] B →ₗc[k] B)
     (E.transportedTensorCoaction_linearMap_unique ω θ F.toLinearMap hF).trans
       (TensorCoaction.coalgHom_toLinearMap _).symm
 
-/-- The tensor product of finite comodules transported across `E` is the external tensor product
-followed by corestriction along the recovered coalgebra map `B ⊗ B → B`. -/
+/-- The tensor product of finite comodules transported across {lean}`E` is the external tensor
+product followed by corestriction along the recovered coalgebra map $`B \otimes B \to B`. -/
 noncomputable def transportedTensorIso :
     E.inverse.prod E.inverse ⋙ tensor C ⋙ E.functor ≅
       FGComoduleCat.externalTensorBifunctor.{u, u, u, u} k B B ⋙
@@ -358,9 +364,9 @@ variable (E : C ≌ FGComoduleCat.{u, u, u} k B)
 variable (ω : C ⥤ SemimoduleCat.{u} k) [ω.Monoidal]
 variable (θ : E.functor ⋙ forget₂ (FGComoduleCat.{u, u, u} k B) (SemimoduleCat.{u} k) ≅ ω)
 
-/-- If `B` is already a bialgebra and the marked tensor comparisons are colinear for its diagonal
-tensor coactions, the map recovered from the transported tensor coaction is the multiplication
-of `B`. -/
+/-- If {lean}`B` is already a bialgebra and the marked tensor comparisons are colinear for its
+diagonal tensor coactions, the map recovered from the transported tensor coaction is the
+multiplication of {lean}`B`. -/
 theorem transportedTensorCoaction_linearMap_eq_mul'
     (h : E.functor.MarkedTensorColinear ω θ) :
     (E.transportedTensorCoaction ω θ).linearMap = LinearMap.mul' k B := by

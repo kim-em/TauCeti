@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive
 
+set_option doc.verso true
+
 /-!
 # Linear reductivity and injective coalgebra morphisms
 
@@ -22,8 +24,8 @@ reductivity to quotients in the characteristic-zero reductive-group comparison.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §12.
-* M. Sweedler, *Hopf Algebras*, Chapter 2.
+* J. S. Milne, _Algebraic Groups_ (2017), §12.
+* M. Sweedler, _Hopf Algebras_, Chapter 2.
 -/
 
 public section

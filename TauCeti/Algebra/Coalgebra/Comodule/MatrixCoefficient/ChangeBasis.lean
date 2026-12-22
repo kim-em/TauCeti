@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Intertwiner
 
+set_option doc.verso true
+
 /-!
 # Change of basis for comodule coefficient matrices
 

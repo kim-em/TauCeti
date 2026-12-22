@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Coalgebra.Comodule.Basic
 
+set_option doc.verso true
+
 /-!
 # Inheriting a comodule through an injective map
 
@@ -27,8 +29,8 @@ variable {R C M N : Type*} [CommSemiring R]
   [AddCommMonoid N] [Module R N]
 
 /-- Inherit the comodule laws from an equivariant inclusion. Injectivity after tensoring
-with `C ⊗ C` suffices for coassociativity; injectivity of the inclusion suffices for the
-counit law. In particular, a split inclusion requires no flatness hypothesis on `C`. -/
+with $`C \otimes C` suffices for coassociativity; injectivity of the inclusion suffices for the
+counit law. In particular, a split inclusion requires no flatness hypothesis on {lean}`C`. -/
 @[implicit_reducible]
 def ofInjective (ρ : N →ₗ[R] N ⊗[R] C) (i : N →ₗ[R] M)
     (hi : Function.Injective i) (hiCC : Function.Injective (i.rTensor (C ⊗[R] C)))

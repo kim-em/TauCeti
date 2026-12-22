@@ -11,29 +11,33 @@ public import Mathlib.LinearAlgebra.Dual.BaseChange
 import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Basic
 import TauCeti.LinearAlgebra.Dual.BaseChange
 import Mathlib.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The convolution action after base change
 
-Let `C` be a coalgebra over a commutative semiring `k`, let `M` be a `C`-comodule and let `K` be
-a commutative `k`-algebra. The base change of a `k`-linear functional on `C` is an element of the
-convolution algebra of `K ⊗[k] C`, and it acts on the base-changed comodule `K ⊗[k] M` as the base
-change of its action on `M`.
+Let $`C` be a coalgebra over a commutative semiring $`k`, let $`M` be a $`C`-comodule and let $`K`
+be a commutative $`k`-algebra. The base change of a $`k`-linear functional on $`C` is an element of
+the convolution algebra of $`K \otimes_{k} C`, and it acts on the base-changed comodule
+$`K \otimes_{k} M` as the base change of its action on $`M`.
 
-When `C` is projective over `k` and `K` is a field, the base changes of the functionals on `C`
-separate the points of `K ⊗[k] C` (`TauCeti.Module.Dual.eq_of_baseChange_eq`). Since a functional
-acts through the matrix coefficients, a subspace of `K ⊗[k] M` stable under the base-changed
-actions is then stable under the whole convolution algebra of `K ⊗[k] C`.
+When $`C` is projective over $`k` and $`K` is a field, the base changes of the functionals on $`C`
+separate the points of $`K \otimes_{k} C` ({name}`TauCeti.Module.Dual.eq_of_baseChange_eq`). Since a
+functional acts through the matrix coefficients, a subspace of $`K \otimes_{k} M` stable under the
+base-changed actions is then stable under the whole convolution algebra of $`K \otimes_{k} C`.
 
 ## Main results
 
-* `TauCeti.Comodule.baseChangeDual`: the base change of a functional on `C`, in the convolution
-  algebra of `K ⊗[k] C`; its underlying functional is `Module.Dual.baseChange`
-  (`TauCeti.Comodule.ofConv_baseChangeDual`).
-* `TauCeti.Comodule.convolutionAction_baseChangeDual`: the base change of a functional acts on
-  `K ⊗[k] M` as the base change of its action on `M`.
-* `TauCeti.Comodule.convolutionAction_mem_of_forall_baseChangeDual`: a subspace of `K ⊗[k] M`
-  stable under these base-changed actions is stable under every functional on `K ⊗[k] C`.
+* {forward}`TauCeti.Comodule.baseChangeDual`: the base change of a functional on $`C`, in the
+  convolution algebra of $`K \otimes_{k} C`; its underlying functional is
+  {name}`Module.Dual.baseChange` ({forward}`TauCeti.Comodule.ofConv_baseChangeDual`).
+* {forward}`TauCeti.Comodule.convolutionAction_baseChangeDual`: the base change of a functional acts
+  on $`K \otimes_{k} M` as the base change of its action on $`M`.
+* {forward}`TauCeti.Comodule.convolutionAction_mem_of_forall_baseChangeDual`: a subspace of
+  $`K \otimes_{k} M` stable under these base-changed actions is stable under every functional on
+  $`K \otimes_{k} C`.
 -/
 
 public section
@@ -51,19 +55,20 @@ section CommSemiring
 variable [CommSemiring k] [AddCommMonoid C] [Module k C]
 variable [CommSemiring K] [Algebra k K]
 
-/-- The base change of a `k`-linear functional on a coalgebra, as an element of the convolution
-algebra of the base-changed coalgebra. -/
+/-- The base change of a {lean}`k`-linear functional on a coalgebra, as an element of the
+convolution algebra of the base-changed coalgebra. -/
 noncomputable def baseChangeDual (f : WithConv (C →ₗ[k] k)) :
     WithConv (K ⊗[k] C →ₗ[K] K) :=
   WithConv.toConv (Module.Dual.baseChange K f.ofConv)
 
-/-- The underlying functional of `baseChangeDual K f` is `Module.Dual.baseChange K f`. -/
+/-- The underlying functional of {lean}`baseChangeDual K f` is
+{lean}`Module.Dual.baseChange K f.ofConv`. -/
 @[simp]
 theorem ofConv_baseChangeDual (f : WithConv (C →ₗ[k] k)) :
     (baseChangeDual K f).ofConv = Module.Dual.baseChange K f.ofConv :=
   (rfl)
 
-/-- The base change of a functional evaluates on a pure tensor `a ⊗ c` to `f c • a`. -/
+/-- The base change of a functional evaluates on a pure tensor $`a \otimes c` to {lean}`f c • a`. -/
 theorem baseChangeDual_tmul (f : WithConv (C →ₗ[k] k)) (a : K) (c : C) :
     (baseChangeDual K f).ofConv (a ⊗ₜ[k] c) = f.ofConv c • a := by
   simp
@@ -92,8 +97,9 @@ variable [CommRing k] [AddCommMonoid C] [Module k C] [Module.Projective k C] [Co
 variable [AddCommGroup M] [Module k M] [Comodule k C M]
 variable [Field K] [Algebra k K]
 
-/-- If `C` is projective, a subspace of `K ⊗[k] M` which is stable under the base changes of the
-`k`-linear functionals on `C` is stable under every `K`-linear functional on `K ⊗[k] C`. -/
+/-- If {lean}`C` is projective, a subspace of $`K \otimes_{k} M` which is stable under the base
+changes of the {lean}`k`-linear functionals on {lean}`C` is stable under every {lean}`K`-linear
+functional on $`K \otimes_{k} C`. -/
 theorem convolutionAction_mem_of_forall_baseChangeDual (P : Submodule K (K ⊗[k] M))
     (hP : ∀ f : WithConv (C →ₗ[k] k), ∀ v ∈ P,
       (convolutionAction (R := k) (C := C) (M := M) f).baseChange K v ∈ P)

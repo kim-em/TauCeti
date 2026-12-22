@@ -8,10 +8,12 @@ module
 public import TauCeti.Algebra.Coalgebra.Comodule.Cofree.Fixed
 public import TauCeti.Algebra.Coalgebra.Comodule.Hochschild.Resolution
 
+set_option doc.verso true
+
 /-!
 # Invariants of the cobar resolution
 
-The cofree-invariants identification sends a Hochschild cochain `x` to `x ⊗ 1`.
+The cofree-invariants identification sends a Hochschild cochain $`x` to $`x \otimes 1`.
 It identifies the Hochschild complex with the invariants of the cobar resolution.
 -/
 
@@ -24,7 +26,7 @@ namespace TauCeti.Comodule.Cohomology
 
 universe u v w
 
-/-! ### The invariants of the cobar resolution -/
+/-! ## The invariants of the cobar resolution -/
 
 section CobarResolution
 
@@ -34,9 +36,9 @@ attribute [local instance] cofree
 
 variable (M : Type (max v w)) [AddCommGroup M] [Module R M] [Comodule R H M]
 
-/-- The invariants of the cobar resolution of `M` are the Hochschild complex of `M`: in degree
-`n`, a Hochschild cochain `x` corresponds to the invariant `x ⊗ 1` of the cofree comodule on
-the cochains (`TauCeti.Comodule.cofreeFixedEquiv`). -/
+/-- The invariants of the cobar resolution of {lean}`M` are the Hochschild complex of {lean}`M`: in
+degree $`n`, a Hochschild cochain $`x` corresponds to the invariant $`x \otimes 1` of the cofree
+comodule on the cochains ({name}`TauCeti.Comodule.cofreeFixedEquiv`). -/
 noncomputable def hochschildComplexIsoFixedCobarResolution :
     hochschildComplex.{u, v, max v w} R H M ≅
       ((ComoduleCat.fixedFunctor R H).mapHomologicalComplex _).obj
@@ -60,14 +62,14 @@ noncomputable def hochschildComplexIsoFixedCobarResolution :
       rw [cobarDifferential_succ_tmul_one, hochschildDifferential_apply_eq_cobarDifferential_add,
         TensorProduct.add_tmul, TensorProduct.smul_tmul'])
 
-/-- The comparison in degree `n` is the cofree-invariants identification. -/
+/-- The comparison in degree {lean}`n` is the cofree-invariants identification. -/
 @[simp]
 theorem hochschildComplexIsoFixedCobarResolution_hom_f (n : ℕ) :
     (hochschildComplexIsoFixedCobarResolution R H M).hom.f n =
       (ComoduleCat.fixedFunctorObjCofreeIso R H (hochschildCochains.{u, v, max v w} R H M n)).hom :=
   (rfl)
 
-/-- The inverse comparison in degree `n` is the inverse cofree-invariants identification. -/
+/-- The inverse comparison in degree {lean}`n` is the inverse cofree-invariants identification. -/
 @[simp]
 theorem hochschildComplexIsoFixedCobarResolution_inv_f (n : ℕ) :
     (hochschildComplexIsoFixedCobarResolution R H M).inv.f n =

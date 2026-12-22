@@ -14,31 +14,41 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Preadditive
 public import TauCeti.Algebra.Coalgebra.Comodule.Product
 import TauCeti.CategoryTheory.ObjectProperty.FiniteProducts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of finitely generated comodules
 
-The ambient category `ComoduleCat` has the product comodule on the cartesian product of the
-underlying modules as its categorical binary product. Finite generation is preserved by binary
-products of modules, so finite generation, as an object property of all comodules, is closed
-under binary and finite products. Mathlib's `ObjectProperty` instances for full subcategories
-then give `FGComoduleCat` binary and finite products, created by the inclusion into all
-comodules, and over a commutative ring these products are biproducts. Downstream code uses
-Mathlib's generic `M ⨯ N` / `M ⊞ N` API.
+The ambient category {forward_lean (ns := TauCeti.FGComoduleCat)}`ComoduleCat` has the product
+comodule on the cartesian product of the underlying modules as its categorical binary product.
+Finite generation is preserved by binary products of modules, so finite generation, as an object
+property of all comodules, is closed under binary and finite products. Mathlib's
+{name (full := CategoryTheory.ObjectProperty)}`ObjectProperty` instances for full subcategories then
+give {forward_lean (ns := TauCeti.FGComoduleCat)}`FGComoduleCat` binary and finite products, created
+by the inclusion into all comodules, and over a commutative ring these products are biproducts.
+Downstream code uses Mathlib's generic
+{lean}`fun {𝒞 : Type} [CategoryTheory.Category 𝒞] [CategoryTheory.Limits.HasBinaryProducts 𝒞] (M N : 𝒞) => M ⨯ N`
+/
+{lean}`fun {𝒞 : Type} [CategoryTheory.Category 𝒞] [CategoryTheory.Limits.HasZeroMorphisms 𝒞] [CategoryTheory.Limits.HasBinaryBiproducts 𝒞] (M N : 𝒞) => M ⊞ N`
+API.
 
 ## Main declarations
 
-* `TauCeti.ComoduleCat.isFG_isClosedUnderBinaryProducts`,
-  `TauCeti.ComoduleCat.isFG_isClosedUnderFiniteProducts`: finite generation of comodules is
+* {forward}`TauCeti.ComoduleCat.isFG_isClosedUnderBinaryProducts`,
+  {forward}`TauCeti.ComoduleCat.isFG_isClosedUnderFiniteProducts`: finite generation of comodules is
   closed under binary and finite products.
-* `TauCeti.FGComoduleCat.hasBinaryBiproduct`: the ring/preadditive biproduct instance induced
-  by the binary product.
-* `TauCeti.FGComoduleCat.hasBinaryBiproducts`, `hasFiniteBiproducts`: aggregate
+* {forward}`TauCeti.FGComoduleCat.hasBinaryBiproduct`: the ring/preadditive biproduct instance
+  induced by the binary product.
+* {forward}`TauCeti.FGComoduleCat.hasBinaryBiproducts`,
+  {forward (full := TauCeti.FGComoduleCat.hasFiniteBiproducts)}`hasFiniteBiproducts`: aggregate
   ring/preadditive biproduct infrastructure.
 
 ## References
 
-The products come from the direct-sum comodule in `TauCeti.Algebra.Coalgebra.Comodule.Product`.
+The products come from the direct-sum comodule in
+{module}`TauCeti.Algebra.Coalgebra.Comodule.Product`.
 -/
 
 public section
