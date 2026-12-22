@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Generation
 
+set_option doc.verso true
+
 /-!
 # Determination by signed simple root subgroups
 
@@ -22,15 +24,18 @@ assert that the root-and-torus-generated group contains all points of the group 
 For a proper weight lattice over a general field the actual torus condition is essential;
 agreement on the image of the full-weight parametrization is not a substitute.
 
-The generation inputs are `ChevalleyDatum.rootSubgroupPoints_mem_closure` and
-`ChevalleyDatum.torusPoints_mem_closure_rootSubgroup_of_mem_range`. The equalizer argument
-uses Mathlib's `MonoidHom.eqLocus` and `Subgroup.mem_map_iff_mem`.
+The generation inputs are
+{name (full := TauCeti.DynkinType.ChevalleyDatum.rootSubgroupPoints_mem_closure)}`ChevalleyDatum.rootSubgroupPoints_mem_closure`
+and
+{name (full := TauCeti.DynkinType.ChevalleyDatum.torusPoints_mem_closure_rootSubgroup_of_mem_range)}`ChevalleyDatum.torusPoints_mem_closure_rootSubgroup_of_mem_range`.
+The equalizer argument uses Mathlib's {name}`MonoidHom.eqLocus` and
+{name}`Subgroup.mem_map_iff_mem`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemmas 19 and 28(c), and
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemmas 19 and 28(c), and
   Corollary 5 to Theorem 4′.
-* R. W. Carter, *Simple Groups of Lie Type*, §§6.4 and 7.2.
+* R. W. Carter, _Simple Groups of Lie Type_, §§6.4 and 7.2.
 -/
 
 public section

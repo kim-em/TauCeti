@@ -8,31 +8,34 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Frobenius.FixedPoints
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Torus.Basic
 import TauCeti.Algebra.Group.Units.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius-fixed points of the torus of a Chevalley datum
 
-Let `D` be a Chevalley datum and `A` a commutative ring of exponential characteristic `p`. The
-torus point of the points of `D` over `A` with parameter `s` is fixed by the `p ^ k`-Frobenius
-exactly when `s ^ p ^ k = s`. Consequently, if `f : B →+* A` is injective with range the
-Frobenius-fixed subring of `A`, the Frobenius-fixed points of the torus over `A` are the image
-of the torus of the points over `B`.
+Let $`D` be a Chevalley datum and $`A` a commutative ring of exponential characteristic $`p`. The
+torus point of the points of $`D` over $`A` with parameter $`s` is fixed by the $`p^k`-Frobenius
+exactly when $`s^{p^k} = s`. Consequently, if the ring homomorphism $`f : B \to A` is injective with
+range the Frobenius-fixed subring of $`A`, the Frobenius-fixed points of the torus over $`A` are the
+image of the torus of the points over $`B`.
 
-For `p` prime, `k ≠ 0`, `A` an algebraic closure of `ZMod p` and `B` a field with `q = p ^ k`
-elements, this says that the torus of the finite untwisted group of Lie type is the torus over
-`𝔽_q`.
+For $`p` prime, $`k \ne 0`, $`A` an algebraic closure of {forward_lean}`ZMod p` and $`B` a field
+with $`q = p^k` elements, this says that the torus of the finite untwisted group of Lie type is the
+torus over $`\mathbb{F}_q`.
 
 ## Main results
 
-* `TauCeti.DynkinType.ChevalleyDatum.torusPoints_mem_fixedSubgroup_frobenius_iff`: a torus
+* {forward}`TauCeti.DynkinType.ChevalleyDatum.torusPoints_mem_fixedSubgroup_frobenius_iff`: a torus
   element is Frobenius-fixed exactly when its parameter is.
-* `TauCeti.DynkinType.ChevalleyDatum.map_range_torusPoints_eq_inf_fixedSubgroup_frobenius`:
-  the torus over `B` maps onto the Frobenius-fixed points of the torus over `A`.
+* {forward}`TauCeti.DynkinType.ChevalleyDatum.map_range_torusPoints_eq_inf_fixedSubgroup_frobenius`:
+  the torus over $`B` maps onto the Frobenius-fixed points of the torus over $`A`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapters 10–11.
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.17.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapters 10–11.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.17.
 -/
 
 public section
@@ -44,8 +47,8 @@ universe v w
 variable {t : DynkinType} {ht : t.Valid} (D : ChevalleyDatum t ht)
 variable (p k : ℕ) (A : Type v) [CommRing A] [ExpChar A p]
 
-/-- **A torus element is Frobenius-fixed exactly when its parameter is**: the torus point with
-parameter `s` is fixed by the `p ^ k`-Frobenius if and only if `s ^ p ^ k = s`. -/
+/-- *A torus element is Frobenius-fixed exactly when its parameter is*: the torus point with
+parameter {lean}`s` is fixed by the $`p^k`-Frobenius if and only if $`s^{p^k} = s`. -/
 -- A pre-simplification rule of high priority, so that it is tried before `mem_fixedSubgroup`
 -- turns the membership into an equation between torus elements.
 @[simp↓ high]
@@ -55,11 +58,12 @@ theorem torusPoints_mem_fixedSubgroup_frobenius_iff {s : Fin t.rank → Aˣ} :
 
 variable {p k A} {B : Type w} [CommRing B] {f : B →+* A}
 
-/-- **The torus over the fixed ring maps onto the Frobenius-fixed points of the torus.** If
-`f : B →+* A` is injective with range the Frobenius-fixed subring of `A`, the image of the torus
-of the points over `B` is the group of Frobenius-fixed points of the torus of the points over
-`A`. For `p` prime, `k ≠ 0`, `A` an algebraic closure of `ZMod p` and `B` a field with `p ^ k`
-elements, this is the finite torus `T(𝔽_q)`. -/
+/-- *The torus over the fixed ring maps onto the Frobenius-fixed points of the torus.* If
+{lean}`f : B →+* A` is injective with range the Frobenius-fixed subring of {name}`A`, the image of
+the torus of the points over {name}`B` is the group of Frobenius-fixed points of the torus of the
+points over {name}`A`. For {lean}`p` prime, $`k \ne 0`, {name}`A` an algebraic closure of
+{lean}`ZMod p` and {name}`B` a field with $`p^k` elements, this is the finite torus
+$`T(\mathbb{F}_q)`. -/
 theorem map_range_torusPoints_eq_inf_fixedSubgroup_frobenius (hinj : Function.Injective f)
     (hf : f.range = frobeniusFixedSubring A p k) :
     (D.torusPoints B).range.map ((D.pointsPresentation B).map (D.pointsPresentation A) f) =

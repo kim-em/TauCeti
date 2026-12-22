@@ -19,29 +19,41 @@ set_option doc.verso true
 /-!
 # Standard and based endomorphisms of a Chevalley datum
 
-An endomorphism $`F` of `D.points A` is *standard* (`D.IsStandard F`) if it acts on
-`D.torusPoints A` via an injective character-lattice endomorphism and maps each root subgroup onto a
-root subgroup, and *based* (`D.IsBased F`) if it is standard and maps positive root subgroups onto
-positive ones; for standard $`F` this is equivalent to
-`(D.borelSubgroup A).map F ≤ D.borelSubgroup A`
+An endomorphism $`F` of $`D(A)` is *standard*
+({forward (full := TauCeti.DynkinType.ChevalleyDatum.IsStandard)}`IsStandard`) if it acts on
+{name (full := TauCeti.DynkinType.ChevalleyDatum.torusPoints)}`torusPoints` of $`D` over $`A` via an
+injective character-lattice endomorphism and maps each root subgroup onto a root subgroup, and
+*based* ({forward (full := TauCeti.DynkinType.ChevalleyDatum.IsBased)}`IsBased`) if it is standard
+and maps positive root subgroups onto positive ones; for standard $`F` this is equivalent to
+$`F(\operatorname{borelSubgroup}(A)) \le \operatorname{borelSubgroup}(A)`
 ({forward (full := TauCeti.DynkinType.ChevalleyDatum.isBased_iff_isStandard_and_map_borelSubgroup_le)}`isBased_iff_isStandard_and_map_borelSubgroup_le`).
-Over a perfect ring, `D.frobenius p k A` is based
+Over a perfect ring, $`\operatorname{frobenius}(p, k, A)` is based
 ({forward (full := TauCeti.DynkinType.ChevalleyDatum.isBased_frobenius)}`isBased_frobenius`). Over
-an infinite field $`K`, `hF : D.IsStandard F` has a unique character map `hF.characterMap`, root
-permutation `hF.rootPerm` with positive proportionality
+an infinite field $`K`, a proof $`hF` that $`F` is standard has a unique character map
+{forward}`TauCeti.DynkinType.ChevalleyDatum.IsStandard.characterMap` of $`hF`, root permutation
+{forward}`TauCeti.DynkinType.ChevalleyDatum.IsStandard.rootPerm` of $`hF` with positive
+proportionality
 ({forward (full := TauCeti.DynkinType.ChevalleyDatum.IsStandard.exists_pos_nsmul_characterMap_coordinateRoot)}`IsStandard.exists_pos_nsmul_characterMap_coordinateRoot`)
 and root-permutation rigidity
 ({forward (full := TauCeti.DynkinType.ChevalleyDatum.IsStandard.rootPerm_eq_of_isCharacterMap)}`IsStandard.rootPerm_eq_of_isCharacterMap`),
-and additive root-parameter maps `hF.rootParamHom`
+and additive root-parameter maps
+{forward}`TauCeti.DynkinType.ChevalleyDatum.IsStandard.rootParamHom` of $`hF`
 ({forward (full := TauCeti.DynkinType.ChevalleyDatum.IsStandard.rootSubgroupPoints_rootParamHom)}`IsStandard.rootSubgroupPoints_rootParamHom`),
-while a based $`F` maps `D.positivePoints K` onto itself
+while a based $`F` maps
+{name (full := TauCeti.DynkinType.ChevalleyDatum.positivePoints)}`positivePoints` of $`D` over $`K`
+onto itself
 ({forward (full := TauCeti.DynkinType.ChevalleyDatum.IsBased.map_positivePoints_eq)}`IsBased.map_positivePoints_eq`);
-with `[IsRootableBy Kˣ ℕ]`, $`F` maps `D.rootTorusSubgroup K` (and, when based, `D.borelSubgroup K`)
+with an instance {name}`IsRootableBy` for $`K^\times` and $`\mathbb{N}`, $`F` maps
+{name (full := TauCeti.DynkinType.ChevalleyDatum.rootTorusSubgroup)}`rootTorusSubgroup` of $`D` over
+$`K` (and, when based,
+{name (full := TauCeti.DynkinType.ChevalleyDatum.borelSubgroup)}`borelSubgroup` of $`D` over $`K`)
 onto itself
 ({forward (full := TauCeti.DynkinType.ChevalleyDatum.IsStandard.map_rootTorusSubgroup_eq)}`IsStandard.map_rootTorusSubgroup_eq`,
 {forward (full := TauCeti.DynkinType.ChevalleyDatum.IsBased.map_borelSubgroup_eq)}`IsBased.map_borelSubgroup_eq`),
-and induces `hF.rootUnit` and `hF.fieldEnd` (bundled as the field automorphism `hF.fieldEquiv`)
-satisfying `F (x_α(u)) = x_{hF.rootPerm α}(hF.rootUnit α * hF.fieldEnd α u)`
+and induces {forward}`TauCeti.DynkinType.ChevalleyDatum.IsStandard.rootUnit` of $`hF` and
+{forward}`TauCeti.DynkinType.ChevalleyDatum.IsStandard.fieldEnd` of $`hF` (bundled as the field
+automorphism {forward}`TauCeti.DynkinType.ChevalleyDatum.IsStandard.fieldEquiv` of $`hF`) satisfying
+$`F(x_\alpha(u)) = x_{\operatorname{rootPerm}(\alpha)}(\operatorname{rootUnit}(\alpha) \cdot \operatorname{fieldEnd}(\alpha, u))`
 ({forward (full := TauCeti.DynkinType.ChevalleyDatum.IsStandard.map_rootSubgroupPoints)}`IsStandard.map_rootSubgroupPoints`)
 and field-endomorphism rigidity
 ({forward (full := TauCeti.DynkinType.ChevalleyDatum.IsStandard.fieldEnd_eq_of_isCharacterMap)}`IsStandard.fieldEnd_eq_of_isCharacterMap`).
@@ -345,7 +357,9 @@ private theorem IsStandard.rawRootMap_injective (hF : D.IsStandard F) :
   exact D.eq_of_nsmul_coordinateRoot_eq (Nat.mul_pos hd₂ hm₁)
     (nsmul_eq_nsmul_of_nsmul_eq hrel₁ hrel₂)
 
-/-- *The root permutation `σ : Equiv.Perm (Fin t.numRoots)` of a standard endomorphism.* -/
+/-- *The root permutation
+$`\sigma \in \operatorname{Perm}(\operatorname{Fin}(\operatorname{numRoots}(t)))` of a standard
+endomorphism.* -/
 noncomputable def IsStandard.rootPerm (hF : D.IsStandard F) : Equiv.Perm (Fin t.numRoots) :=
   Equiv.ofBijective hF.rawRootMap (Finite.injective_iff_bijective.mp hF.rawRootMap_injective)
 
@@ -380,7 +394,8 @@ theorem IsStandard.rootPerm_congr (h : F = F') (hF : D.IsStandard F) (hF' : D.Is
   subst h; rfl
 
 /-- *The additive parameter map {lean}`K →+ K` of a standard endomorphism on the {lean}`α`-root
-subgroup*, satisfying `x_{hF.rootPerm α}(hF.rootParamHom α u) = F (x_α(u))`. -/
+subgroup*, satisfying
+$`x_{\operatorname{rootPerm}(\alpha)}(\operatorname{rootParamHom}(\alpha, u)) = F(x_\alpha(u))`. -/
 noncomputable def IsStandard.rootParamHom (hF : D.IsStandard F) (α : Fin t.numRoots) : K →+ K :=
   hF.paramHomOf α (hF.rootPerm α) (hF.map_range_rootSubgroupPoints α)
 
@@ -427,7 +442,8 @@ theorem IsStandard.rootParamHom_torusCharacter_mul (hF : D.IsStandard F)
   hF.paramHomOf_torusCharacter_mul (hF.map_range_rootSubgroupPoints α) s u
 
 /-- *Positive rational proportionality on coordinate roots*:
-`d • φ (D.coordinateRoot (σ α)) = m • D.coordinateRoot α` with $`0 < d` and $`0 < m`. -/
+$`d \bullet \varphi(\operatorname{coordinateRoot}(\sigma(\alpha))) = m \bullet \operatorname{coordinateRoot}(\alpha)`
+with $`0 < d` and $`0 < m`. -/
 theorem IsStandard.exists_pos_nsmul_characterMap_coordinateRoot (hF : D.IsStandard F)
     (α : Fin t.numRoots) : ∃ d m : ℕ, 0 < d ∧ 0 < m ∧
       d • hF.characterMap (D.coordinateRoot (hF.rootPerm α)) = m • D.coordinateRoot α :=
@@ -495,7 +511,7 @@ theorem IsBased.rootPerm_mem_posRoots (hF : D.IsBased F) {α : Fin t.numRoots}
   (((Set.toFinite _).injOn_iff_bijOn_of_mapsTo fun _ hα => hF.rootPerm_mem_posRoots hα).mp
     hF.isStandard.rootPerm.injective.injOn).image_eq
 
-/-- For a based endomorphism, `rootPerm.symm` preserves positive roots. -/
+/-- For a based endomorphism, {lean}`hF.isStandard.rootPerm.symm` preserves positive roots. -/
 theorem IsBased.rootPerm_symm_mem_posRoots (hF : D.IsBased F) {β : Fin t.numRoots}
     (hβ : β ∈ posRoots (t.rationalRootSystem ht) (t.rationalBase ht)) :
     hF.isStandard.rootPerm.symm β ∈ posRoots (t.rationalRootSystem ht) (t.rationalBase ht) := by
@@ -510,7 +526,8 @@ theorem IsBased.map_positivePoints_eq (hF : D.IsBased F) :
       (D.range_rootSubgroupPoints_le_positivePoints K (hF.rootPerm_symm_mem_posRoots hβ))
       (hF.isStandard.rootSubgroupPoints_mem_map_range_rootPerm_symm β u))
 
-/-- For a based endomorphism, `rootPerm α` is positive iff {lean}`α` is positive. -/
+/-- For a based endomorphism, {lean}`hF.isStandard.rootPerm α` is positive iff {lean}`α` is
+positive. -/
 -- Note: `@[simp]` is on `isPos_rootPerm_iff` because `TauCeti.mem_posRoots` simplifies
 -- `∈ posRoots ...` to `(t.rationalBase ht).IsPos`.
 theorem IsBased.rootPerm_mem_posRoots_iff (hF : D.IsBased F) {α : Fin t.numRoots} :
@@ -519,7 +536,8 @@ theorem IsBased.rootPerm_mem_posRoots_iff (hF : D.IsBased F) {α : Fin t.numRoot
   ⟨fun h => let ⟨_, hβ, hβα⟩ := hF.image_rootPerm_posRoots.symm ▸ h
     hF.isStandard.rootPerm.injective hβα ▸ hβ, hF.rootPerm_mem_posRoots⟩
 
-/-- For a based endomorphism, `(t.rationalBase ht).IsPos (rootPerm α)` iff {lean}`α` is positive. -/
+/-- For a based endomorphism, {lean}`(t.rationalBase ht).IsPos (hF.isStandard.rootPerm α)` iff
+{lean}`α` is positive. -/
 @[simp] theorem IsBased.isPos_rootPerm_iff (hF : D.IsBased F) {α : Fin t.numRoots} :
     (t.rationalBase ht).IsPos (hF.isStandard.rootPerm α) ↔ (t.rationalBase ht).IsPos α := by
   simp only [← mem_posRoots]
@@ -610,8 +628,10 @@ private theorem IsStandard.rootParamHom_one_ne_zero (hF : D.IsStandard F) (α) :
   exact (@one_ne_zero K _ _)
     (hu.symm.trans (by simpa [hs, h0] using hF.rootParamHom_torusCharacter_mul α s 1))
 
-/-- *The field endomorphism `g_α : K →+* K` of a standard endomorphism on the {lean}`α`-root
-subgroup*, normalized by `F (x_α(u)) = x_{hF.rootPerm α}(hF.rootUnit α * g_α u)`. -/
+/-- *The field endomorphism $`g_\alpha` (a {lean}`K →+* K`) of a standard endomorphism on
+the {lean}`α`-root subgroup*, normalized by
+$`F(x_\alpha(u)) = x_{\operatorname{rootPerm}(\alpha)}(\operatorname{rootUnit}(\alpha) \cdot g_\alpha(u))`.
+-/
 noncomputable def IsStandard.fieldEnd (hF : D.IsStandard F) (α : Fin t.numRoots) : K →+* K :=
   (AddMonoidHom.mk' (fun u => (hF.rootParamHom α 1)⁻¹ * hF.rootParamHom α u) fun _ _ => by
       rw [map_add, mul_add]).toRingHomOfTorusCharacter
@@ -653,7 +673,7 @@ noncomputable def IsStandard.fieldEquiv (hF : D.IsStandard F) (α : Fin t.numRoo
     hF.fieldEquiv α u = hF.fieldEnd α u := (rfl)
 
 /-- *The scaling unit $`c_{\alpha} : K^x` of a standard endomorphism on the {lean}`α`-root
-subgroup*, defined by `F (x_α(1)) = x_{hF.rootPerm α}(c_α)`
+subgroup*, defined by $`F(x_\alpha(1)) = x_{\operatorname{rootPerm}(\alpha)}(c_\alpha)`
 ({forward}`IsStandard.map_rootSubgroupPoints`). -/
 noncomputable def IsStandard.rootUnit (hF : D.IsStandard F) (α : Fin t.numRoots) : Kˣ :=
   Units.mk0 (hF.rootParamHom α 1) (hF.rootParamHom_one_ne_zero α)
@@ -668,7 +688,8 @@ theorem IsStandard.rootUnit_congr (h : F = F') (hF : D.IsStandard F) (hF' : D.Is
     hF.rootUnit = hF'.rootUnit := by
   subst h; rfl
 
-/-- *Explicit root-subgroup formula*: `F (x_α(u)) = x_{σ α}(c_α * g_α u)`. -/
+/-- *Explicit root-subgroup formula*:
+$`F(x_\alpha(u)) = x_{\sigma(\alpha)}(c_\alpha \cdot g_\alpha(u))`. -/
 theorem IsStandard.map_rootSubgroupPoints (hF : D.IsStandard F) (α : Fin t.numRoots) (u : K) :
     F (D.rootSubgroupPoints α K (ofAdd u)) =
       D.rootSubgroupPoints (hF.rootPerm α) K (ofAdd ((hF.rootUnit α : K) * hF.fieldEnd α u)) := by

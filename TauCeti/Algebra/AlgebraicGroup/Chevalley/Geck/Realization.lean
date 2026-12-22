@@ -9,30 +9,36 @@ public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Geck.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Frobenius.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Torus.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Frobenius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pinned realization of the Geck Chevalley datum
 
 The points of the Geck Chevalley datum and the represented Geck carrier are equal as matrix
-subgroups. The equivalence `DynkinType.geckChevalleyDatumPointsEquiv` makes this identification
-usable without transporting subgroup membership proofs. It preserves the underlying matrix,
-both signs of the numbered simple root subgroups, and change of the coefficient ring. In
-positive characteristic it intertwines the two independently defined Frobenius maps.
+subgroups. The equivalence
+{forward (full := TauCeti.DynkinType.geckChevalleyDatumPointsEquiv)}`DynkinType.geckChevalleyDatumPointsEquiv`
+makes this identification usable without transporting subgroup membership proofs. It preserves the
+underlying matrix, both signs of the numbered simple root subgroups, and change of the coefficient
+ring. In positive characteristic it intertwines the two independently defined Frobenius maps.
 
 The torus comparison retains the distinction between the actual root-lattice torus of the
-adjoint datum and the represented full-weight parametrization. A full-weight parameter `s`
-restricts to the actual torus by evaluating the numbered simple roots at `s`; this restriction
+adjoint datum and the represented full-weight parametrization. A full-weight parameter $`s`
+restricts to the actual torus by evaluating the numbered simple roots at $`s`; this restriction
 need not be surjective. In particular, no simply connected comparison is asserted for adjoint
 forms whose root lattice is proper in the weight lattice.
 
-The construction uses `DynkinType.geckChevalleyDatum_points`, the numbered root-matrix equations
-of `ChevalleyDatum`, and its full-weight torus restriction theorem.
+The construction uses
+{name (full := TauCeti.DynkinType.geckChevalleyDatum_points)}`DynkinType.geckChevalleyDatum_points`,
+the numbered root-matrix equations of {forward_lean (ns := TauCeti.DynkinType)}`ChevalleyDatum`, and
+its full-weight torus restriction theorem.
 
 ## References
 
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups*,
-  Proc. Amer. Math. Soc. **145** (2017), 3233--3247.
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 28 and Corollary 5 to Theorem 4′.
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_,
+  Proc. Amer. Math. Soc. *145* (2017), 3233--3247.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 28 and Corollary 5 to Theorem 4′.
 -/
 
 public section

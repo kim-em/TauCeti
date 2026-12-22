@@ -8,35 +8,39 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Presentation.Basic
 public import Mathlib.LinearAlgebra.RootSystem.Finite.G2
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.NotG2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commutators of root generators in Steinberg's presented group
 
-For a valid Dynkin type `t` and a commutative ring `A`, let `St` be the group presented by
-Steinberg's relations, `TauCeti.DynkinType.steinbergRelators`. If the roots `α` and `β` sum to a
-root, the commutator relations write the commutator of the generators `X_α(u)` and `X_β(v)` as a
-product of generators at roots `jα + kβ` with `j, k > 0`. This file records that shape: the
-commutator lies in every subgroup of `St` containing the generators at all such roots. The roots
-`α` and `β` may have any signs.
+For a valid Dynkin type $`t` and a commutative ring $`A`, let $`\mathrm{St}` be the group presented
+by Steinberg's relations, {name}`TauCeti.DynkinType.steinbergRelators`. If the roots $`\alpha` and
+$`\beta` sum to a root, the commutator relations write the commutator of the generators
+$`X_{\alpha}(u)` and $`X_{\beta}(v)` as a product of generators at roots $`j\alpha + k\beta` with
+$`j, k > 0`. This file records that shape: the commutator lies in every subgroup of $`\mathrm{St}`
+containing the generators at all such roots. The roots $`\alpha` and $`\beta` may have any signs.
 
-Outside `G₂` the relevant relators are the one- and two-factor ones, along the root strings
-`β, α + β, 2α + β` and `α, α + β, α + 2β`. In type `G₂` the lengths of `α`, `β` and `α + β` sort
-the pair into the one-, three- and four-factor relators, using the root-string facts of
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.G2.RootString`.
+Outside $`G_2` the relevant relators are the one- and two-factor ones, along the root strings
+$`\beta, \alpha + \beta, 2\alpha + \beta` and $`\alpha, \alpha + \beta, \alpha + 2\beta`. In type
+$`G_2` the lengths of $`\alpha`, $`\beta` and $`\alpha + \beta` sort the pair into the one-, three-
+and four-factor relators, using the root-string facts of
+{module}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.G2.RootString`.
 
 ## Main results
 
-* `TauCeti.DynkinType.commutatorElement_mem_of_root_eq_add`: the commutator of the generators
-  at roots `α`, `β` with `α + β` a root lies in every subgroup containing the generators at the
-  roots `jα + kβ` with `j, k > 0`. Its two cases are
-  `TauCeti.DynkinType.commutatorElement_mem_of_isNotG2_of_root_eq_add` outside `G₂` and
-  `TauCeti.DynkinType.commutatorElement_mem_of_g2_of_root_eq_add` in type `G₂`.
+* {forward}`TauCeti.DynkinType.commutatorElement_mem_of_root_eq_add`: the commutator of the
+  generators at roots $`\alpha`, $`\beta` with $`\alpha + \beta` a root lies in every subgroup
+  containing the generators at the roots $`j\alpha + k\beta` with $`j, k > 0`. Its two cases are
+  {forward}`TauCeti.DynkinType.commutatorElement_mem_of_isNotG2_of_root_eq_add` outside $`G_2` and
+  {forward}`TauCeti.DynkinType.commutatorElement_mem_of_g2_of_root_eq_add` in type $`G_2`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 15, and Chapter 6, proof of
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 15, and Chapter 6, proof of
   Theorem 8.
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2 and Chapter 12.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2 and Chapter 12.
 -/
 
 public section
@@ -50,10 +54,11 @@ universe u
 
 variable {t : DynkinType} {ht : t.Valid} {A : Type u} [CommRing A]
 
-/-- **Commutators of root generators outside `G₂`.** If the roots `α` and `β` sum to a root `γ`,
-the commutator of the generators at `α` and `β` lies in every subgroup that contains the generators
-at all roots `jα + kβ` with `j, k > 0`: by the root-string relators it is a product of generators
-at `α + β` and possibly `2α + β` or `α + 2β`. -/
+/-- *Commutators of root generators outside $`G_2`.* If the roots {lean}`α` and {lean}`β` sum to a
+root {lean}`γ`, the commutator of the generators at {lean}`α` and {lean}`β` lies in every subgroup
+that contains the generators at all roots $`j\alpha + k\beta` with $`j, k > 0`: by the root-string
+relators it is a product of generators at $`\alpha + \beta` and possibly $`2\alpha + \beta` or
+$`\alpha + 2\beta`. -/
 theorem commutatorElement_mem_of_isNotG2_of_root_eq_add [(t.rationalRootSystem ht).IsNotG2]
     {α β γ : Fin t.numRoots} {H : Subgroup (PresentedGroup (t.steinbergRelators ht A))}
     (hγ : (t.simplyConnectedRootDatum ht).root γ =
@@ -95,10 +100,10 @@ theorem commutatorElement_mem_of_isNotG2_of_root_eq_add [(t.rationalRootSystem h
         (IsSteinbergRelator.commutator_add hγ hdouble hdouble' u v)]
       exact hγH _
 
-/-- In type `G₂`, if the roots `α` and `β` sum to a short root `γ`, the commutator of their
-generators is a product of generators at `γ` and at two or three further roots `jα + kβ` with
-`j, k > 0`, by the three- or four-factor relation. The hypothesis `hmem` is stated for the
-integral roots, in which the relators are written. -/
+/-- In type $`G_2`, if the roots {lean}`α` and {lean}`β` sum to a short root {lean}`γ`, the
+commutator of their generators is a product of generators at {lean}`γ` and at two or three further
+roots $`j\alpha + k\beta` with $`j, k > 0`, by the three- or four-factor relation. The hypothesis
+{lean}`hmem` is stated for the integral roots, in which the relators are written. -/
 private theorem g2_commutatorElement_mem_of_short_sum {ht : G2.Valid} {α β γ : Fin G2.numRoots}
     {H : Subgroup (PresentedGroup (G2.steinbergRelators ht A))} (hγs : g2Length γ = 1)
     (hγ : (G2.simplyConnectedRootDatum ht).root γ =
@@ -155,11 +160,11 @@ private theorem g2_commutatorElement_mem_of_short_sum {ht : G2.Valid} {α β γ 
     have := g2Length_eq_three_of_long_add_long_eq_root α β γ hαl hβl hγn
     omega
 
-/-- **Commutators of root generators in type `G₂`.** If the roots `α` and `β` of `G₂` sum to a
-root `γ`, the commutator of the generators at `α` and `β` lies in every subgroup containing the
-generators at all roots `jα + kβ` with `j, k > 0`: by the relators it is a product of generators
-at `α + β` and, depending on the lengths of `α`, `β` and `γ`, at none, two or three further such
-roots. -/
+/-- *Commutators of root generators in type $`G_2`.* If the roots {lean}`α` and {lean}`β` of $`G_2`
+sum to a root {lean}`γ`, the commutator of the generators at {lean}`α` and {lean}`β` lies in every
+subgroup containing the generators at all roots $`j\alpha + k\beta` with $`j, k > 0`: by the
+relators it is a product of generators at $`\alpha + \beta` and, depending on the lengths of
+{lean}`α`, {lean}`β` and {lean}`γ`, at none, two or three further such roots. -/
 theorem commutatorElement_mem_of_g2_of_root_eq_add {ht : G2.Valid} {α β γ : Fin G2.numRoots}
     {H : Subgroup (PresentedGroup (G2.steinbergRelators ht A))}
     (hγ : (G2.simplyConnectedRootDatum ht).root γ =
@@ -194,9 +199,9 @@ theorem commutatorElement_mem_of_g2_of_root_eq_add {ht : G2.Valid} {α β γ : F
       (by rwa [h2α]) (by rwa [h2β]) u v)]
     exact hmem γ 1 1 one_pos one_pos (by rw [hγ, one_nsmul, one_nsmul]) _
 
-/-- **Commutators of root generators.** If the roots `α` and `β` sum to a root `γ`, the
-commutator of the generators at `α` and `β` lies in every subgroup containing the generators at
-all roots `jα + kβ` with `j, k > 0`. -/
+/-- *Commutators of root generators.* If the roots {lean}`α` and {lean}`β` sum to a root {lean}`γ`,
+the commutator of the generators at {lean}`α` and {lean}`β` lies in every subgroup containing the
+generators at all roots $`j\alpha + k\beta` with $`j, k > 0`. -/
 theorem commutatorElement_mem_of_root_eq_add {α β γ : Fin t.numRoots}
     {H : Subgroup (PresentedGroup (t.steinbergRelators ht A))}
     (hγ : (t.simplyConnectedRootDatum ht).root γ =

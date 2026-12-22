@@ -10,29 +10,35 @@ public import TauCeti.Algebra.AlgebraicGroup.Chevalley.SimplyConnected
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.DiagramAutomorphism.Root.Subgroup
 public import TauCeti.LinearAlgebra.Basis.DiagonalTorus.CharacterMap
 import TauCeti.Algebra.Group.End
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pinned graph automorphisms of Chevalley points
 
-Every numbered diagram symmetry acts on the points of the simply connected Chevalley group
-scheme over every commutative ring. The action preserves the positive and negative simple-root
-parameters, retains the Chevalley signs at general roots, and relabels fundamental-weight torus
-coordinates by the inverse permutation. It is natural in the value ring, so commutes with field
-maps and Frobenius. Consequently, for `σ ^ r = 1` the `r`-th power of the graph–Frobenius map
-`γ_σ ∘ Frob_{p ^ k}` is `Frob_{p ^ (k * r)}` (`chevalleyGraphAut_comp_frobenius_pow`), and the
-graph–Frobenius maps are natural in the value ring (`map_comp_chevalleyGraphAut_comp_frobenius`).
+Every numbered diagram symmetry acts on the points of the simply connected Chevalley group scheme
+over every commutative ring. The action preserves the positive and negative simple-root parameters,
+retains the Chevalley signs at general roots, and relabels fundamental-weight torus coordinates by
+the inverse permutation. It is natural in the value ring, so commutes with field maps and Frobenius.
+Consequently, for $`\sigma^r = 1` the $`r`-th power of the graph–Frobenius map
+$`\gamma_\sigma \circ \operatorname{Frob}_{p^k}` is $`\operatorname{Frob}_{p^{k r}}`
+({forward (full := TauCeti.DynkinType.chevalleyGraphAut_comp_frobenius_pow)}`chevalleyGraphAut_comp_frobenius_pow`),
+and the graph–Frobenius maps are natural in the value ring
+({forward (full := TauCeti.DynkinType.map_comp_chevalleyGraphAut_comp_frobenius)}`map_comp_chevalleyGraphAut_comp_frobenius`).
 
-`chevalleyGraphAut` uses the independently constructed full-weight lattice symmetry
-`scToralDiagramAutPoints`. The proved equality
-`chevalleyGroup_eq_kostantToralPointsSubgroup` identifies its point interface with the
-full-weight Chevalley datum, without changing any underlying matrix. No generation of scheme
-points by root subgroups is assumed. This provides the graph factor for Steinberg maps directly
-on the same point group as the datum's root and torus maps.
+{forward (full := TauCeti.DynkinType.chevalleyGraphAut)}`chevalleyGraphAut` uses the independently
+constructed full-weight lattice symmetry
+{forward_lean (ns := TauCeti.DynkinType)}`scToralDiagramAutPoints`. The proved equality
+{name (full := TauCeti.DynkinType.chevalleyGroup_eq_kostantToralPointsSubgroup)}`chevalleyGroup_eq_kostantToralPointsSubgroup`
+identifies its point interface with the full-weight Chevalley datum, without changing any underlying
+matrix. No generation of scheme points by root subgroups is assumed. This provides the graph factor
+for Steinberg maps directly on the same point group as the datum's root and torus maps.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 10, Theorem 29.
-* R. W. Carter, *Finite Groups of Lie Type*, §§1.15–1.17.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 10, Theorem 29.
+* R. W. Carter, _Finite Groups of Lie Type_, §§1.15–1.17.
 -/
 
 public section
@@ -319,7 +325,7 @@ theorem map_chevalleyGraphAut_symm (hσ : σ ∈ t.diagramSymmetry)
   rw [MulEquiv.apply_symm_apply, ← map_chevalleyGraphAut, MulEquiv.apply_symm_apply]
 
 /-- Graph automorphisms commute with the Frobenius of the full-weight Chevalley datum,
-pointwise: `γ_σ (Frob g) = Frob (γ_σ g)`. -/
+pointwise: $`\gamma_\sigma(\operatorname{Frob}(g)) = \operatorname{Frob}(\gamma_\sigma(g))`. -/
 theorem chevalleyGraphAut_frobenius (hσ : σ ∈ t.diagramSymmetry) (p k : ℕ) (A : Type v)
     [CommRing A] [ExpChar A p] (g : (t.scChevalleyDatum ht).points A) :
     t.chevalleyGraphAut ht hσ A ((t.scChevalleyDatum ht).frobenius p k A g) =
@@ -334,8 +340,9 @@ theorem chevalleyGraphAut_comp_frobenius (hσ : σ ∈ t.diagramSymmetry) (p k :
       ((t.scChevalleyDatum ht).frobenius p k A).comp (t.chevalleyGraphAut ht hσ A).toMonoidHom :=
   MonoidHom.ext (t.chevalleyGraphAut_frobenius ht hσ p k A)
 
-/-- **A power of the graph–Frobenius map is a Frobenius.** If `σ ^ r = 1`, the `r`-th power of
-`γ_σ ∘ Frob_{p ^ k}` is `Frob_{p ^ (k * r)}`, because the two factors commute. -/
+/-- *A power of the graph–Frobenius map is a Frobenius.* If $`\sigma^r = 1`, the {lean}`r`-th power
+of $`\gamma_\sigma \circ \operatorname{Frob}_{p^k}` is $`\operatorname{Frob}_{p^{k r}}`, because the
+two factors commute. -/
 -- Select composition, rather than pointwise operations on bundled homomorphisms.
 theorem chevalleyGraphAut_comp_frobenius_pow (hσ : σ ∈ t.diagramSymmetry) (p k : ℕ) (A : Type v)
     [CommRing A] [ExpChar A p] {r : ℕ} (hr : σ ^ r = 1) :
@@ -358,8 +365,8 @@ theorem chevalleyGraphAut_comp_frobenius_pow (hσ : σ ∈ t.diagramSymmetry) (p
   rw [Function.Commute.comp_iterate (t.chevalleyGraphAut_frobenius ht hσ p k A), hγ,
     Function.id_comp]
 
-/-- A homomorphism of value rings intertwines the graph–Frobenius maps `γ_σ ∘ Frob_{p ^ k}` of
-the two point groups. -/
+/-- A homomorphism of value rings intertwines the graph–Frobenius maps
+$`\gamma_\sigma \circ \operatorname{Frob}_{p^k}` of the two point groups. -/
 theorem map_comp_chevalleyGraphAut_comp_frobenius (hσ : σ ∈ t.diagramSymmetry) {p k : ℕ}
     {A : Type v} {B : Type v'} [CommRing A] [CommRing B] [ExpChar A p] [ExpChar B p]
     (f : A →+* B) :

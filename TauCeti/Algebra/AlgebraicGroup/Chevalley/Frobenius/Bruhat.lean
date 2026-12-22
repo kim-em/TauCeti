@@ -15,19 +15,18 @@ set_option doc.verso true
 # Bruhat decomposition of the Frobenius fixed points of a Chevalley datum
 
 Let $`D` be a Chevalley datum, $`K` a field of exponential characteristic $`p`, and $`F` the
-$`p^k`-power Frobenius `D.frobenius p k K` of `D.points K`. It is the endomorphism induced by the
-ring endomorphism $`\operatorname{iterateFrobenius}(K, p, k)` of $`K`, so
-{module}`TauCeti.Algebra.AlgebraicGroup.Chevalley.Bruhat.FixedPoints` applies to it: a point of the
-extended elementary subgroup fixed by $`F` lies in a double coset
+$`p^k`-power Frobenius $`\operatorname{frobenius}(D, p, k, K)` of $`\operatorname{points}(D, K)`. It
+is the endomorphism induced by the ring endomorphism $`\operatorname{iterateFrobenius}(K, p, k)` of
+$`K`, so {module}`TauCeti.Algebra.AlgebraicGroup.Chevalley.Bruhat.FixedPoints` applies to it: a
+point of the extended elementary subgroup fixed by $`F` lies in a double coset
 
-```
-B^F n B^F
-```
+$$`B^F n B^F`
 
-of the fixed points of the Borel subgroup `B = D.borelSubgroup K`, for an element $`n` of the Weyl
-subgroup `D.weylSubgroup K` fixed by $`F`. This is the split case of the Bruhat decomposition of
-the fixed points of a Steinberg endomorphism. No perfectness or finiteness hypothesis on $`K` is
-used.
+of the fixed points of the Borel subgroup $`B = \operatorname{borelSubgroup}(D, K)`, for an element
+$`n` of the Weyl subgroup
+{name (full := TauCeti.DynkinType.ChevalleyDatum.weylSubgroup)}`ChevalleyDatum.weylSubgroup` of
+$`D` over $`K` fixed by $`F`. This is the split case of the Bruhat decomposition of the fixed
+points of a Steinberg endomorphism. No perfectness or finiteness hypothesis on $`K` is used.
 
 ## Main declarations
 

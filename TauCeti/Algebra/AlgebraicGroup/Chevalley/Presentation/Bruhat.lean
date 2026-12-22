@@ -8,46 +8,58 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Presentation.Borel
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Presentation.SimpleWeyl
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Presentation.Weyl
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Bruhat decomposition of Steinberg's presented group
 
-For a valid Dynkin type `t` and a commutative ring `A`, let `St` be the group presented by
-Steinberg's relations, `TauCeti.DynkinType.steinbergRelators`, with Borel subgroup `B̂`
-(`TauCeti.DynkinType.steinbergBorelSubgroup`) and Weyl subgroup `N̂`
-(`TauCeti.DynkinType.steinbergWeylSubgroup`). This file proves:
+For a valid Dynkin type $`t` and a commutative ring $`A`, let $`\operatorname{St}` be the group
+presented by Steinberg's relations, {name}`TauCeti.DynkinType.steinbergRelators`, with Borel
+subgroup $`\hat{B}` ({name}`TauCeti.DynkinType.steinbergBorelSubgroup`) and Weyl subgroup $`\hat{N}`
+({name}`TauCeti.DynkinType.steinbergWeylSubgroup`). This file proves:
 
-* `B̂` and `N̂` generate `St`, over every commutative ring: a generator `X_γ(u)` at a negative
-  root is the conjugate `W_{-γ}(1) X_{-γ}(-u) W_{-γ}(1)⁻¹` of a positive one by a Weyl element,
-  and every Weyl element lies in `N̂`;
-* over a field `K`, every element of `St` is a product `b n b'` with `b, b' ∈ B̂` and `n ∈ N̂`.
+* $`\hat{B}` and $`\hat{N}` generate $`\operatorname{St}`, over every commutative ring: a generator
+  $`X_{\gamma}(u)` at a negative root is the conjugate
+  $`W_{-\gamma}(1) X_{-\gamma}(-u) W_{-\gamma}(1)^{-1}` of a positive one by a Weyl element, and
+  every Weyl element lies in $`\hat{N}`;
+* over a field $`K`, every element of $`\operatorname{St}` is a product $`b n b'` with
+  $`b, b' \in \hat{B}` and $`n \in \hat{N}`.
 
-The second statement is the Bruhat decomposition `St = B̂ N̂ B̂`, proved inside `St` from its
-relations, as for a group with a `BN`-pair. The set `B̂ N̂ B̂` is stable under left multiplication
-by `B̂`, and by each simple Weyl element `W_{αᵢ}(1)`. Factoring `B̂ = Û⁽ⁱ⁾ T X_{αᵢ}`, with `Û⁽ⁱ⁾`
-and the torus `T` normalized by `W_{αᵢ}(1)`, this reduces to `W_{αᵢ}(1) X_{αᵢ}(a) n ∈ B̂ N̂ B̂` for
-`n ∈ N̂`. Conjugation by `n⁻¹` carries the root generators at `±αᵢ` into those at `±δ` for a root
-`δ`. If `δ` is positive, `W_{αᵢ}(1) X_{αᵢ}(a) n = W_{αᵢ}(1) n (n⁻¹ X_{αᵢ}(a) n)` already lies in
-`B̂ N̂ B̂`. If `δ` is negative, the rank-one identity
-`X_{-αᵢ}(c) = X_{αᵢ}(c⁻¹) W_{αᵢ}(-c⁻¹) X_{αᵢ}(c⁻¹)` for `c ≠ 0`, which is where the field is
-used, gives `W_{αᵢ}(1) B̂ W_{αᵢ}(1) ⊆ B̂ ∪ B̂ W_{αᵢ}(1) B̂`, and the first case finishes.
+The second statement is the Bruhat decomposition $`\operatorname{St} = \hat{B} \hat{N} \hat{B}`,
+proved inside $`\operatorname{St}` from its relations, as for a group with a $`BN`-pair. The set
+$`\hat{B} \hat{N} \hat{B}` is stable under left multiplication by $`\hat{B}`, and by each simple
+Weyl element $`W_{\alpha_i}(1)`. Factoring $`\hat{B} = \hat{U}^{(i)} T X_{\alpha_i}`, with
+$`\hat{U}^{(i)}` and the torus $`T` normalized by $`W_{\alpha_i}(1)`, this reduces to
+$`W_{\alpha_i}(1) X_{\alpha_i}(a) n \in \hat{B} \hat{N} \hat{B}` for $`n \in \hat{N}`. Conjugation
+by $`n^{-1}` carries the root generators at $`\pm\alpha_i` into those at $`\pm\delta` for a root
+$`\delta`. If $`\delta` is positive,
+$`W_{\alpha_i}(1) X_{\alpha_i}(a) n = W_{\alpha_i}(1) n (n^{-1} X_{\alpha_i}(a) n)` already lies in
+$`\hat{B} \hat{N} \hat{B}`. If $`\delta` is negative, the rank-one identity
+$`X_{-\alpha_i}(c) = X_{\alpha_i}(c^{-1}) W_{\alpha_i}(-c^{-1}) X_{\alpha_i}(c^{-1})` for
+$`c \ne 0`, which is where the field is used, gives
+$`W_{\alpha_i}(1) \hat{B} W_{\alpha_i}(1) \subseteq \hat{B} \cup \hat{B} W_{\alpha_i}(1) \hat{B}`,
+and the first case finishes.
 
-Together with the injectivity of Steinberg's homomorphism on `B̂` and on `N̂`, this decomposition
-shows that the homomorphism is injective on all of `St` over a field.
+Together with the injectivity of Steinberg's homomorphism on $`\hat{B}` and on $`\hat{N}`, this
+decomposition shows that the homomorphism is injective on all of $`\operatorname{St}` over a field.
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.DynkinType`.
+All declarations are in the namespace {name}`TauCeti.DynkinType`.
 
-* `steinbergBorelSubgroup_sup_steinbergWeylSubgroup`: `B̂ ⊔ N̂ = ⊤`.
-* `exists_steinbergBorelSubgroup_mul_steinbergWeylSubgroup_mul_steinbergBorelSubgroup_eq`: over
-  a field, every element of `St` is a product `b n b'` with `b, b' ∈ B̂` and `n ∈ N̂`.
+* {forward (full := TauCeti.DynkinType.steinbergBorelSubgroup_sup_steinbergWeylSubgroup)}`steinbergBorelSubgroup_sup_steinbergWeylSubgroup`:
+  $`\hat{B} \sqcup \hat{N} = \top`.
+* {forward (full := TauCeti.DynkinType.exists_steinbergBorelSubgroup_mul_steinbergWeylSubgroup_mul_steinbergBorelSubgroup_eq)}`exists_steinbergBorelSubgroup_mul_steinbergWeylSubgroup_mul_steinbergBorelSubgroup_eq`:
+  over a field, every element of $`\operatorname{St}` is a product $`b n b'` with
+  $`b, b' \in \hat{B}` and $`n \in \hat{N}`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 25, and Chapter 6, proof of
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 25, and Chapter 6, proof of
   Theorem 8.
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 8.2.1 and Chapter 12.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 8.2.1 and Chapter 12.
 -/
 
 public section
@@ -62,7 +74,8 @@ variable {t : DynkinType} {ht : t.Valid} {A : Type u} [CommRing A]
 
 /-! ## Generation by the Borel and Weyl subgroups -/
 
-/-- The negative `-γ` of a negative root `γ` is positive, for the pinned rational base. -/
+/-- The negative $`-\gamma` of a negative root {lean}`γ` is positive, for the pinned rational base.
+-/
 private theorem reflectionPerm_self_mem_posRoots_of_mem_negRoots {γ : Fin t.numRoots}
     (hγ : γ ∈ negRoots (t.rationalRootSystem ht) (t.rationalBase ht)) :
     (t.simplyConnectedRootDatum ht).reflectionPerm γ γ ∈
@@ -71,7 +84,7 @@ private theorem reflectionPerm_self_mem_posRoots_of_mem_negRoots {γ : Fin t.num
   exact (reflectionPerm_self_mem_posRoots_iff_mem_negRoots _ _ γ).mpr hγ
 
 /-- A root generator at a negative root is the conjugate of a positive one by a Weyl element, so
-every root generator lies in `B̂ ⊔ N̂`. -/
+every root generator lies in $`\hat{B} \sqcup \hat{N}`. -/
 private theorem steinbergRootSubgroup_mem_steinbergBorelSubgroup_sup_steinbergWeylSubgroup
     (γ : Fin t.numRoots) (u : A) :
     t.steinbergRootSubgroup ht A γ (ofAdd u) ∈
@@ -90,7 +103,7 @@ private theorem steinbergRootSubgroup_mem_steinbergBorelSubgroup_sup_steinbergWe
       (reflectionPerm_self_mem_posRoots_of_mem_negRoots hγ) _))) (inv_mem hW)
 
 variable (t ht A) in
-/-- **The Borel and Weyl subgroups generate Steinberg's presented group**, over every commutative
+/-- *The Borel and Weyl subgroups generate Steinberg's presented group*, over every commutative
 ring. -/
 @[simp]
 theorem steinbergBorelSubgroup_sup_steinbergWeylSubgroup :
@@ -103,9 +116,9 @@ theorem steinbergBorelSubgroup_sup_steinbergWeylSubgroup :
 
 /-! ## Conjugating root generators by the Weyl subgroup -/
 
-/-- An element `g` of the presented group *permutes the root generators* if for every root `γ`
-there is a root `δ` such that conjugation by `g` carries the generators at `γ` and `-γ` into those
-at `δ` and `-δ`. -/
+/-- An element {lean}`g` of the presented group _permutes the root generators_ if for every root
+$`\gamma` there is a root $`\delta` such that conjugation by {lean}`g` carries the generators at
+$`\gamma` and $`-\gamma` into those at $`\delta` and $`-\delta`. -/
 private def PermutesSteinbergRootSubgroups (g : PresentedGroup (t.steinbergRelators ht A)) :
     Prop :=
   ∀ γ, ∃ δ, (∀ u, ∃ v, g * t.steinbergRootSubgroup ht A γ (ofAdd u) * g⁻¹ =
@@ -143,7 +156,7 @@ private theorem permutesSteinbergRootSubgroups_steinbergWeylElement (i : Fin t.r
   rw [← RootPairing.reflectionPerm_reflectionPerm_self_right]
   exact exists_steinbergWeylElement_simpleIndex_conj_steinbergRootSubgroup i _ 1 u
 
-/-- Every element of the Weyl subgroup `N̂` permutes the root generators. -/
+/-- Every element of the Weyl subgroup $`\hat{N}` permutes the root generators. -/
 private theorem permutesSteinbergRootSubgroups_of_mem_steinbergWeylSubgroup
     {n : PresentedGroup (t.steinbergRelators ht A)} (hn : n ∈ t.steinbergWeylSubgroup ht A) :
     PermutesSteinbergRootSubgroups n := by
@@ -160,8 +173,9 @@ private theorem permutesSteinbergRootSubgroups_of_mem_steinbergWeylSubgroup
 
 /-! ## The Bruhat decomposition over a field -/
 
-/-- An element of `B̂` factors as `v T(s) X_{αᵢ}(a)` with `v ∈ Û⁽ⁱ⁾`; as `W_{αᵢ}(1)` normalizes
-`Û⁽ⁱ⁾` and the torus, `W_{αᵢ}(1) b = b' W_{αᵢ}(1) X_{αᵢ}(a)` with `b' ∈ B̂`. -/
+/-- An element of $`\hat{B}` factors as $`v T(s) X_{\alpha_i}(a)` with $`v \in \hat{U}^{(i)}`; as
+$`W_{\alpha_i}(1)` normalizes $`\hat{U}^{(i)}` and the torus,
+$`W_{\alpha_i}(1) b = b' W_{\alpha_i}(1) X_{\alpha_i}(a)` with $`b' \in \hat{B}`. -/
 private theorem exists_steinbergWeylElement_simpleIndex_mul_eq (i : Fin t.rank)
     {b : PresentedGroup (t.steinbergRelators ht A)} (hb : b ∈ t.steinbergBorelSubgroup ht A) :
     ∃ b' ∈ t.steinbergBorelSubgroup ht A, ∃ a : A,
@@ -195,8 +209,9 @@ private theorem exists_steinbergWeylElement_simpleIndex_mul_eq (i : Fin t.rank)
 
 variable {K : Type u} [Field K]
 
-/-- **The rank-one Bruhat decomposition**: over a field, `W_{αᵢ}(1) X_{αᵢ}(a) W_{αᵢ}(1)` lies in
-`B̂` (when `a = 0`) or in `B̂ W_{αᵢ}(1) B̂`. -/
+/-- *The rank-one Bruhat decomposition*: over a field,
+$`W_{\alpha_i}(1) X_{\alpha_i}(a) W_{\alpha_i}(1)` lies in $`\hat{B}` (when $`a = 0`) or in
+$`\hat{B} W_{\alpha_i}(1) \hat{B}`. -/
 private theorem steinbergWeylElement_mul_steinbergRootSubgroup_mul_steinbergWeylElement_mem
     (i : Fin t.rank) (a : K) :
     t.steinbergWeylElement ht K (t.simpleIndex ht i) 1 *
@@ -234,7 +249,8 @@ private theorem steinbergWeylElement_mul_steinbergRootSubgroup_mul_steinbergWeyl
     _, mul_mem hx (steinbergTorus_mem_steinbergBorelSubgroup t ht K (Pi.mulSingle i (-1))),
     by group⟩
 
-/-- The set `B̂ N̂ B̂` of products `b n b'` with `b, b' ∈ B̂` and `n ∈ N̂`. -/
+/-- The set $`\hat{B} \hat{N} \hat{B}` of products $`b n b'` with $`b, b' \in \hat{B}` and
+$`n \in \hat{N}`. -/
 private def steinbergBruhatSet (t : DynkinType) (ht : t.Valid) (A : Type u) [CommRing A] :
     Set (PresentedGroup (t.steinbergRelators ht A)) :=
   {g | ∃ b ∈ t.steinbergBorelSubgroup ht A, ∃ n ∈ t.steinbergWeylSubgroup ht A,
@@ -252,7 +268,8 @@ private theorem mul_mem_steinbergBruhatSet_right {b g : PresentedGroup (t.steinb
   obtain ⟨b₁, hb₁, n, hn, b₂, hb₂, rfl⟩ := hg
   exact ⟨b₁, hb₁, n, hn, b₂ * b, mul_mem hb₂ hb, by group⟩
 
-/-- For `n ∈ N̂`, the product `W_{αᵢ}(1) X_{αᵢ}(a) n` lies in `B̂ N̂ B̂`. -/
+/-- For $`n \in \hat{N}`, the product $`W_{\alpha_i}(1) X_{\alpha_i}(a) n` lies in
+$`\hat{B} \hat{N} \hat{B}`. -/
 private theorem steinbergWeylElement_mul_steinbergRootSubgroup_mul_mem_steinbergBruhatSet
     (i : Fin t.rank) (a : K) {n : PresentedGroup (t.steinbergRelators ht K)}
     (hn : n ∈ t.steinbergWeylSubgroup ht K) :
@@ -290,7 +307,7 @@ private theorem steinbergWeylElement_mul_steinbergRootSubgroup_mul_mem_steinberg
   rw [← hv, ← steinbergWeylElement_one_conj_steinbergRootSubgroup_self, hB', hb₂']
   group
 
-/-- The set `B̂ N̂ B̂` is stable under left multiplication by `W_{αᵢ}(1)`. -/
+/-- The set $`\hat{B} \hat{N} \hat{B}` is stable under left multiplication by $`W_{\alpha_i}(1)`. -/
 private theorem steinbergWeylElement_mul_mem_steinbergBruhatSet (i : Fin t.rank)
     {g : PresentedGroup (t.steinbergRelators ht K)} (hg : g ∈ steinbergBruhatSet t ht K) :
     t.steinbergWeylElement ht K (t.simpleIndex ht i) 1 * g ∈ steinbergBruhatSet t ht K := by
@@ -305,9 +322,9 @@ private theorem steinbergWeylElement_mul_mem_steinbergBruhatSet (i : Fin t.rank)
         t.steinbergRootSubgroup ht K (t.simpleIndex ht i) (ofAdd a) * n) * b' by group]
   exact mul_mem_steinbergBruhatSet_right hb' (mul_mem_steinbergBruhatSet hb₁ key)
 
-/-- **The Bruhat decomposition of Steinberg's presented group.** Over a field `K`, every element
-of the presented group is a product `b n b'` with `b, b'` in the Borel subgroup `B̂` and `n` in
-the Weyl subgroup `N̂`. -/
+/-- *The Bruhat decomposition of Steinberg's presented group.* Over a field {lean}`K`, every element
+of the presented group is a product $`b n b'` with $`b, b'` in the Borel subgroup $`\hat{B}` and
+$`n` in the Weyl subgroup $`\hat{N}`. -/
 theorem exists_steinbergBorelSubgroup_mul_steinbergWeylSubgroup_mul_steinbergBorelSubgroup_eq
     (g : PresentedGroup (t.steinbergRelators ht K)) :
     ∃ b ∈ t.steinbergBorelSubgroup ht K, ∃ n ∈ t.steinbergWeylSubgroup ht K,

@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Opposite
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Weight.Blocks
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.WeightDegree
 
+set_option doc.verso true
+
 /-!
 # Weight blocks of positive and negative Chevalley points
 
@@ -17,18 +19,20 @@ actual weight spaces. In particular, its restriction to each weight block is the
 including weight spaces of multiplicity greater than one. This is useful for separating
 the positive subgroup from the torus centralizer, without assuming root coordinates or
 Bruhat decomposition. Dually, every negative point is lower unitriangular for the same
-numbering of the weight blocks, which places the big-cell factors `U⁻`, `T` and `U` in the
-block `LDU` shape.
+numbering of the weight blocks, which places the big-cell factors $`U^-`, $`T` and $`U` in the
+block $`LDU` shape.
 
-The root-matrix calculations are `blockUnitriangular_kostantRootSubgroupMatrix` and
-`blockUnitriangular_toDual_kostantRootSubgroupMatrix`; closure under group operations extends
-them to all positive and all negative points. The results hold over every commutative value
-ring.
+The root-matrix calculations are
+{name (full := TauCeti.UniversalEnvelopingAlgebra.blockUnitriangular_kostantRootSubgroupMatrix)}`blockUnitriangular_kostantRootSubgroupMatrix`
+and
+{name (full := TauCeti.UniversalEnvelopingAlgebra.blockUnitriangular_toDual_kostantRootSubgroupMatrix)}`blockUnitriangular_toDual_kostantRootSubgroupMatrix`;
+closure under group operations extends them to all positive and all negative points. The results
+hold over every commutative value ring.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 17.
-* J. C. Jantzen, *Representations of Algebraic Groups*, Part II, Chapter 1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 17.
+* J. C. Jantzen, _Representations of Algebraic Groups_, Part II, Chapter 1.
 -/
 
 public section

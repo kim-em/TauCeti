@@ -9,18 +9,21 @@ public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Datum
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.MinusculeWeightTable
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Representation
 
+set_option doc.verso true
+
 /-!
 # Chevalley data from minuscule weight tables
 
 A minuscule weight table for the transposed Cartan matrix of a valid Dynkin type gives a
-representation of its pinned rational Lie algebra through `DynkinType.serreLiftEquiv`.
-The coordinate lattice is admissible. If the weights span the full weight lattice, this
-representation is faithful and defines a full-weight Chevalley datum.
+representation of its pinned rational Lie algebra through
+{name (full := TauCeti.DynkinType.serreLiftEquiv)}`DynkinType.serreLiftEquiv`. The coordinate
+lattice is admissible. If the weights span the full weight lattice, this representation is faithful
+and defines a full-weight Chevalley datum.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§18 and 27.
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapters 2 and 3.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§18 and 27.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapters 2 and 3.
 -/
 
 public section

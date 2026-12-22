@@ -17,22 +17,24 @@ set_option doc.verso true
 # Frobenius on the points of a Chevalley datum
 
 For a Chevalley datum $`D` and a commutative ring $`A` of exponential characteristic $`p`,
-`D.frobenius p k A` is the endomorphism of the entire point group induced by the
+$`\operatorname{frobenius}_D(p, k, A)` is the endomorphism of the entire point group induced by the
 $`p^k`-power map of $`A`. It raises matrix entries and every root parameter to their
 $`p^k`-th powers, commutes with maps of value rings, and satisfies the usual iteration laws.
 No generation theorem for field-valued points is needed.
 
-The torus equation uses the actual character lattice of $`D`, in its chosen basis, not the
-possibly smaller image of the full-weight parametrization. Its character pullback is
-$`p^k \cdot 1`. In particular, applying this construction to
-`TauCeti.DynkinType.scChevalleyDatum` gives Frobenius on the simply connected Chevalley
-point group, in fundamental-weight coordinates.
+The torus equation uses the actual character lattice of $`D`, in its chosen basis, not the possibly
+smaller image of the full-weight parametrization. Its character pullback is $`p^k \cdot 1`. In
+particular, applying this construction to
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Chevalley.SimplyConnected")}`TauCeti.DynkinType.scChevalleyDatum`
+gives Frobenius on the simply connected Chevalley point group, in fundamental-weight coordinates.
 
 The construction uses
 {name (full := TauCeti.GeneralLinear.IntegralPointsPresentation.map)}`GeneralLinear.IntegralPointsPresentation.map`,
-as in `TauCeti.TypeDSpinCarrier.frobenius`, with the datum's own integral defining ideal. The root
-equation uses the naturality of the all-root divided-power exponentials, so it includes negative and
-nonsimple roots over arbitrary, possibly nonreduced value rings.
+as in
+{name (scope := "TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Frobenius")}`TauCeti.TypeDSpinCarrier.frobenius`,
+with the datum's own integral defining ideal. The root equation uses the naturality of the all-root
+divided-power exponentials, so it includes negative and nonsimple roots over arbitrary, possibly
+nonreduced value rings.
 
 ## References
 

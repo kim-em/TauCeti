@@ -7,32 +7,36 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Frobenius.FixedPoints
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Positive.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius-fixed points of the positive unipotent subgroup of a Chevalley datum
 
-Let `D` be a Chevalley datum, `A` a commutative ring of exponential characteristic `p`, and
-`f : B →+* A` a ring homomorphism whose range is the subring of `A` fixed by `x ↦ x ^ p ^ k`.
-This file shows that the Frobenius-fixed points of the positive unipotent subgroup `U(A)` are
-the image of `U(B)`. No injectivity of `f` is needed.
+Let $`D` be a Chevalley datum, $`A` a commutative ring of exponential characteristic $`p`, and
+$`f \colon B \to A` a ring homomorphism whose range is the subring of $`A` fixed by
+$`x \mapsto x^{p^k}`. This file shows that the Frobenius-fixed points of the positive unipotent
+subgroup $`U(A)` are the image of $`U(B)`. No injectivity of $`f` is needed.
 
-For `p` prime, `k ≠ 0`, `A` an algebraic closure of `ZMod p` and `B` the field with `q = p ^ k`
-elements this is the equality `U^F = U(𝔽_q)` for the Frobenius `F`: the unipotent subgroup of the
-finite group of fixed points is that of the Chevalley datum over `𝔽_q`.
+For $`p` prime, $`k \ne 0`, $`A` an algebraic closure of {forward_lean}`ZMod p` and $`B` the field
+with $`q = p^k` elements this is the equality $`U^F = U(\mathbb{F}_q)` for the Frobenius $`F`: the
+unipotent subgroup of the finite group of fixed points is that of the Chevalley datum over
+$`\mathbb{F}_q`.
 
-The statement rests on uniqueness of coordinates. An element of `U(A)` has unique positive root
+The statement rests on uniqueness of coordinates. An element of $`U(A)` has unique positive root
 coordinates, and these are natural in the value ring, so the Frobenius raises each coordinate to
-its `p ^ k`-th power.
+its $`p^k`-th power.
 
 ## Main results
 
-* `TauCeti.DynkinType.ChevalleyDatum.map_positivePoints_eq_inf_fixedSubgroup_frobenius`:
-  the image of `U(B)` is the group of Frobenius-fixed points of `U(A)`.
+* {forward}`TauCeti.DynkinType.ChevalleyDatum.map_positivePoints_eq_inf_fixedSubgroup_frobenius`:
+  the image of $`U(B)` is the group of Frobenius-fixed points of $`U(A)`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapters 3 and 11.
-* R. W. Carter, *Simple Groups of Lie Type*, Chapters 5 and 8.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapters 3 and 11.
+* R. W. Carter, _Simple Groups of Lie Type_, Chapters 5 and 8.
 -/
 
 public section
@@ -45,10 +49,10 @@ variable {t : DynkinType} {ht : t.Valid} (D : ChevalleyDatum t ht)
 variable {p k : ℕ} {A : Type v} [CommRing A] [ExpChar A p]
 variable {B : Type w} [CommRing B] {f : B →+* A}
 
-/-- **The unipotent subgroup over the fixed ring maps onto the Frobenius-fixed points of the
-unipotent subgroup.** If the range of `f : B →+* A` is the Frobenius-fixed subring of `A`, the
-image of the positive unipotent subgroup `U(B)` is the group of Frobenius-fixed points of
-`U(A)`. -/
+/-- *The unipotent subgroup over the fixed ring maps onto the Frobenius-fixed points of the
+unipotent subgroup.* If the range of {lean}`f : B →+* A` is the Frobenius-fixed subring of
+{name}`A`, the image of the positive unipotent subgroup $`U(B)` is the group of Frobenius-fixed
+points of $`U(A)`. -/
 theorem map_positivePoints_eq_inf_fixedSubgroup_frobenius
     (hf : f.range = frobeniusFixedSubring A p k) :
     (D.positivePoints B).map ((D.pointsPresentation B).map (D.pointsPresentation A) f) =

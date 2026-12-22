@@ -9,33 +9,41 @@ public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Positive.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.OrderedProduct
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Root.Collection.Basic
 import Mathlib.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive-root coordinates in Chevalley groups
 
-For **any** Chevalley datum `D` of **any** valid Dynkin type and **any** commutative ring `A`,
-multiplying the positive root subgroups along any list `l` enumerating every positive root
-exactly once (in any order without repetitions) is a bijection onto the positive point subgroup
-`D.positivePoints A` (`ChevalleyDatum.positiveRootEquiv`). The parameters are indexed only by
-positive roots: there are no unused coordinates at negative roots. The resulting equivalence and
-its inverse commute with changes of the value ring, including noninjective ring maps.
+For *any* Chevalley datum $`D` of *any* valid Dynkin type and *any* commutative ring $`A`,
+multiplying the positive root subgroups along any list $`l` enumerating every positive root exactly
+once (in any order without repetitions) is a bijection onto the positive point subgroup
+{name}`TauCeti.DynkinType.ChevalleyDatum.positivePoints` of $`D` over $`A`
+({forward (full := TauCeti.DynkinType.ChevalleyDatum.positiveRootEquiv)}`ChevalleyDatum.positiveRootEquiv`).
+The parameters are indexed only by positive roots: there are no unused coordinates at negative
+roots. The resulting equivalence and its inverse commute with changes of the value ring, including
+noninjective ring maps.
 
-In particular, every element of `D.positivePoints A` admits a **unique** ordered product
-representation along any such list `l`, the positive point subgroup over a finite commutative
-ring `A` is finite, and `Nat.card (D.positivePoints A) = Nat.card A ^ (posRoots ...).ncard`
-unconditionally.
+In particular, every element of $`\operatorname{positivePoints}(D, A)` admits a *unique* ordered
+product representation along any such list $`l`, the positive point subgroup over a finite
+commutative ring $`A` is finite, and
+$`\operatorname{Nat.card}(\operatorname{positivePoints}(D, A)) = \operatorname{Nat.card}(A)^{N}`
+unconditionally, where $`N` is the number of positive roots
+({forward}`TauCeti.DynkinType.ChevalleyDatum.card_positivePoints`).
 
 This combines the collection theorem
-`mem_iSup_posRoots_chevalleyRootSubgroup_iff_exists_prod` with the integral
-uniqueness theorem `ChevalleyDatum.list_prod_map_rootSubgroupPoints_inj`.
-It gives coordinates for the positive factor in Bruhat and big-cell factorizations. It does
-not identify the entire point group with its elementary subgroup, or assert a
-scheme-theoretic factorization.
+{name (full := TauCeti.DynkinType.mem_iSup_posRoots_chevalleyRootSubgroup_iff_exists_prod)}`mem_iSup_posRoots_chevalleyRootSubgroup_iff_exists_prod`
+with the integral uniqueness theorem
+{name (full := TauCeti.DynkinType.ChevalleyDatum.list_prod_map_rootSubgroupPoints_inj)}`ChevalleyDatum.list_prod_map_rootSubgroupPoints_inj`.
+It gives coordinates for the positive factor in Bruhat and big-cell factorizations. It does not
+identify the entire point group with its elementary subgroup, or assert a scheme-theoretic
+factorization.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 17 and Corollary.
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.3.3.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 17 and Corollary.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.3.3.
 -/
 
 public section
@@ -51,7 +59,7 @@ variable {t : DynkinType} {ht : t.Valid} (D : ChevalleyDatum t ht)
 local notation "PositiveRoot" =>
   {γ // γ ∈ posRoots (t.rationalRootSystem ht) (t.rationalBase ht)}
 
-/-- Multiply positive-root parameters in the order of `l`, as an element of the positive
+/-- Multiply positive-root parameters in the order of {lean}`l`, as an element of the positive
 point subgroup. This is a map of sets, not an assertion that coordinates add under multiplication.
 -/
 noncomputable def positiveRootProduct (l : List PositiveRoot) (A : Type v) [CommRing A]
@@ -78,7 +86,7 @@ theorem positiveRootProduct_congr (l : List PositiveRoot) (A : Type v) [CommRing
   simp only [coe_positiveRootProduct]
   exact congrArg List.prod (List.map_congr_left fun γ hγ => by rw [huv γ hγ])
 
-/-- The empty positive-root product is the identity element of `D.positivePoints A`. -/
+/-- The empty positive-root product is the identity element of {lean}`D.positivePoints A`. -/
 @[simp]
 theorem positiveRootProduct_nil (A : Type v) [CommRing A] (u : PositiveRoot → A) :
     D.positiveRootProduct [] A u = 1 := by
@@ -86,7 +94,7 @@ theorem positiveRootProduct_nil (A : Type v) [CommRing A] (u : PositiveRoot → 
   simp
 
 /-- Prepending a positive root multiplies its root-subgroup element on the left inside
-`D.positivePoints A`. -/
+{lean}`D.positivePoints A`. -/
 @[simp]
 theorem positiveRootProduct_cons (γ : PositiveRoot) (l : List PositiveRoot)
     (A : Type v) [CommRing A] (u : PositiveRoot → A) :
@@ -98,7 +106,7 @@ theorem positiveRootProduct_cons (γ : PositiveRoot) (l : List PositiveRoot)
   simp
 
 /-- Concatenating lists of positive roots multiplies the corresponding positive-root products in
-`D.positivePoints A`. -/
+{lean}`D.positivePoints A`. -/
 @[simp]
 theorem positiveRootProduct_append (l₁ l₂ : List PositiveRoot)
     (A : Type v) [CommRing A] (u : PositiveRoot → A) :
@@ -107,7 +115,7 @@ theorem positiveRootProduct_append (l₁ l₂ : List PositiveRoot)
   ext1
   simp
 
-/-- Zero coordinates evaluate to the identity element of `D.positivePoints A`. -/
+/-- Zero coordinates evaluate to the identity element of {lean}`D.positivePoints A`. -/
 @[simp]
 theorem positiveRootProduct_zero (l : List PositiveRoot) (A : Type v) [CommRing A] :
     D.positiveRootProduct l A 0 = 1 := by
@@ -245,7 +253,8 @@ theorem positiveRootEquiv_apply (l : List PositiveRoot)
     D.positiveRootEquiv l hl hcover A u = D.positiveRootProduct l A u :=
   (rfl)
 
-/-- Coercing the coordinate equivalence to `D.points A` yields the ordered root-subgroup product.
+/-- Coercing the coordinate equivalence to {lean}`D.points A` yields the ordered root-subgroup
+product.
 -/
 @[simp]
 theorem coe_positiveRootEquiv_apply (l : List PositiveRoot)
@@ -271,7 +280,7 @@ theorem positiveRootProduct_positiveRootEquiv_symm
     D.positiveRootProduct l A ((D.positiveRootEquiv l hl hcover A).symm g) = g :=
   (D.positiveRootEquiv l hl hcover A).apply_symm_apply g
 
-/-- Ring homomorphisms commute with `positiveRootEquiv` on positive datum points. -/
+/-- Ring homomorphisms commute with {name}`positiveRootEquiv` on positive datum points. -/
 @[simp]
 theorem map_positiveRootEquiv (l : List PositiveRoot)
     (hl : l.Nodup) (hcover : ∀ γ, γ ∈ l)
@@ -295,14 +304,15 @@ theorem positiveRootEquiv_symm_map (l : List PositiveRoot)
     ((D.positiveRootEquiv l hl hcover A).apply_symm_apply g)).symm.trans
     (D.map_positiveRootEquiv l hl hcover f ((D.positiveRootEquiv l hl hcover A).symm g))
 
-/-- Zero positive-root coordinates map to the identity element of `D.positivePoints A`. -/
+/-- Zero positive-root coordinates map to the identity element of {lean}`D.positivePoints A`. -/
 @[simp]
 theorem positiveRootEquiv_zero (l : List PositiveRoot) (hl : l.Nodup)
     (hcover : ∀ γ, γ ∈ l) (A : Type v) [CommRing A] :
     D.positiveRootEquiv l hl hcover A 0 = 1 :=
   D.positiveRootProduct_zero l A
 
-/-- The identity element of `D.positivePoints A` has all positive-root coordinates equal to zero.
+/-- The identity element of {lean}`D.positivePoints A` has all positive-root coordinates equal to
+zero.
 -/
 @[simp]
 theorem positiveRootEquiv_symm_one (l : List PositiveRoot) (hl : l.Nodup)
@@ -323,8 +333,8 @@ instance finite_positivePoints (A : Type v) [CommRing A] [Finite A] :
     Finite (D.positivePoints A) :=
   Finite.of_equiv _ (D.univPositiveRootEquiv A)
 
-/-- The cardinality of the positive point subgroup of a Chevalley datum is `|A| ^ |Φ⁺|` over every
-commutative ring `A`. -/
+/-- The cardinality of the positive point subgroup of a Chevalley datum is $`|A|^{|\Phi^+|}` over
+every commutative ring {name}`A`. -/
 theorem card_positivePoints (A : Type v) [CommRing A] :
     Nat.card (D.positivePoints A) =
       Nat.card A ^ (posRoots (t.rationalRootSystem ht) (t.rationalBase ht)).ncard := by

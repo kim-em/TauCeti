@@ -9,29 +9,33 @@ public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.Immersion
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Conjugation.Basic
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Injective
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Orbit.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed root subgroups of a Chevalley group scheme
 
-Every root morphism of **any** Chevalley datum `D` is a closed immersion over `ℤ`.
+Every root morphism of *any* Chevalley datum $`D` is a closed immersion over $`\mathbb{Z}`.
 Consequently its additive parameter remains faithful over arbitrary value rings, including
 nonreduced rings and rings of bad characteristic, and across all isogeny types.
 
 ## Main results
 
-* `TauCeti.DynkinType.ChevalleyDatum.rootCoordinateMap_surjective`: the ambient `GL` coordinate
-  map of every root of `D` is unconditionally surjective over `ℤ`.
-* `TauCeti.DynkinType.ChevalleyDatum.chevalleyRootSubgroupToralCoordinateMap_surjective`:
-  every factored root coordinate map of `D` is unconditionally surjective over `ℤ`.
-* `TauCeti.DynkinType.ChevalleyDatum.isClosedImmersion_rootSubgroup`: every root morphism
-  `D.rootSubgroup γ : 𝔾ₐ ⟶ D.groupScheme` is unconditionally a closed immersion over `ℤ`.
-* `TauCeti.DynkinType.ChevalleyDatum.rootSubgroupPoints_injective`: every root subgroup of `D`
-  is injective on `A`-points over every commutative ring.
+* {forward}`TauCeti.DynkinType.ChevalleyDatum.rootCoordinateMap_surjective`: the ambient
+  $`\operatorname{GL}` coordinate map of every root of $`D` is unconditionally surjective over
+  $`\mathbb{Z}`.
+* {forward}`TauCeti.DynkinType.ChevalleyDatum.chevalleyRootSubgroupToralCoordinateMap_surjective`:
+  every factored root coordinate map of $`D` is unconditionally surjective over $`\mathbb{Z}`.
+* {forward}`TauCeti.DynkinType.ChevalleyDatum.isClosedImmersion_rootSubgroup`: every root morphism
+  `D.rootSubgroup γ : 𝔾ₐ ⟶ D.groupScheme` is unconditionally a closed immersion over $`\mathbb{Z}`.
+* {forward}`TauCeti.DynkinType.ChevalleyDatum.rootSubgroupPoints_injective`: every root subgroup of
+  $`D` is injective on $`A`-points over every commutative ring.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 19.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 19.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -151,8 +155,8 @@ private theorem rootCoordinateMap_surjective_of_simple
     simpa only [reflectionPerm_rationalRootSystem] using
       D.coordinateMap_surjective_reflection i γ hγ
 
-/-- The ambient `GL` coordinate map of every root subgroup of a Chevalley datum is unconditionally
-surjective over `ℤ`. -/
+/-- The ambient $`\operatorname{GL}` coordinate map of every root subgroup of a Chevalley datum is
+unconditionally surjective over $`\mathbb{Z}`. -/
 theorem rootCoordinateMap_surjective (γ : Fin t.numRoots) :
     Function.Surjective (C γ).hom := by
   refine D.rootCoordinateMap_surjective_of_simple (fun i => ?_) γ
@@ -169,7 +173,7 @@ theorem rootCoordinateMap_surjective (γ : Fin t.numRoots) :
     (AdditiveGroup.groupScheme_def ℤ) (GeneralLinear.groupScheme_def ℤ D.dim) _).1 hc
 
 /-- The factored root coordinate map of every root of a Chevalley datum is unconditionally
-surjective over `ℤ`. -/
+surjective over $`\mathbb{Z}`. -/
 theorem chevalleyRootSubgroupToralCoordinateMap_surjective (γ : Fin t.numRoots) :
     Function.Surjective
       (chevalleyRootSubgroupToralCoordinateMap D.representation D.lattice
@@ -185,7 +189,7 @@ theorem chevalleyRootSubgroupToralCoordinateMap_surjective (γ : Fin t.numRoots)
   exact CommHopfAlgCat.liftQuotient_surjective_of_surjective _ _ _
     (D.rootCoordinateMap_surjective γ)
 
-/-- Every root morphism of a Chevalley datum is a closed immersion over `ℤ`.
+/-- Every root morphism of a Chevalley datum is a closed immersion over $`\mathbb{Z}`.
 In particular this is scheme-theoretic, including in bad characteristic and after nonreduced
 base change, and does not require generation of all group points by root subgroups. -/
 instance isClosedImmersion_rootSubgroup (γ : Fin t.numRoots) :
@@ -216,7 +220,7 @@ theorem rootSubgroupPoints_inj (γ : Fin t.numRoots) (A : Type v) [CommRing A]
   (D.rootSubgroupPoints_injective γ A).eq_iff
 
 /-- An element of a root subgroup of a Chevalley datum is the identity if and only if its
-parameter is `1`. -/
+parameter is $`1`. -/
 @[simp]
 theorem rootSubgroupPoints_eq_one_iff (γ : Fin t.numRoots) (A : Type v) [CommRing A]
     {u : Multiplicative A} :

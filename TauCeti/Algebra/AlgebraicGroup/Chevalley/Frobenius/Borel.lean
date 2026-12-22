@@ -16,10 +16,10 @@ set_option doc.verso true
 # Frobenius-fixed points of the Borel subgroup of a Chevalley datum
 
 Let $`D` be a Chevalley datum, $`A` a commutative ring of exponential characteristic $`p`, and
-`f : B →+* A` an injective ring homomorphism whose range is the subring of $`A` fixed by
+$`f \colon B \to A` an injective ring homomorphism whose range is the subring of $`A` fixed by
 $`x \mapsto x^{p^k}`. The points of $`D` over $`B` map onto the points over $`A` fixed by the
 $`p^k`-Frobenius ({name}`TauCeti.DynkinType.ChevalleyDatum.pointsMulEquivFixedSubgroupFrobenius`).
-This file shows that the identification respects the Borel subgroup `B = U T`: the
+This file shows that the identification respects the Borel subgroup $`B = U T`: the
 Frobenius-fixed points of the Borel subgroup over $`A` are the image of the Borel subgroup over
 $`B`. Injectivity of $`f` is used for the torus factor: without it, a Frobenius-fixed unit of $`A`
 need not be the image of a unit of $`B`. The corresponding equality for the unipotent subgroup
@@ -32,7 +32,7 @@ Borel subgroup of the finite group of fixed points is that of the Chevalley datu
 $`\mathbb{F}_q`.
 
 The statement rests on uniqueness of the factorization: an element of the Borel subgroup over
-$`A` factors uniquely as `u T(s)`, and the Frobenius preserves both factors.
+$`A` factors uniquely as $`u \, T(s)`, and the Frobenius preserves both factors.
 
 ## Main results
 

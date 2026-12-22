@@ -20,9 +20,11 @@ set_option doc.verso true
 # Rigidity of standard endomorphisms up to the torus
 
 Let $`D` be a Chevalley datum and $`K` an infinite field whose units are divisible, for instance an
-algebraically closed field. A standard endomorphism $`F` of {name (full := TauCeti.DynkinType.ChevalleyDatum.points)}`D.points K` sends each root element
-$`x_{\alpha}(u)` to $`x_{\sigma \alpha}(c_{\alpha} g_{\alpha}(u))`. The root permutation $`\sigma`
-and the field automorphisms $`g_{\alpha}` are determined by the character map of $`F`
+algebraically closed field. A standard endomorphism $`F` of the group
+{name (full := TauCeti.DynkinType.ChevalleyDatum.points)}`ChevalleyDatum.points` of $`K`-points of
+$`D` sends each root element $`x_{\alpha}(u)` to $`x_{\sigma \alpha}(c_{\alpha} g_{\alpha}(u))`. The
+root permutation $`\sigma` and the field automorphisms $`g_{\alpha}` are determined by the
+character map of $`F`
 ({name (full := TauCeti.DynkinType.ChevalleyDatum.IsStandard.rootPerm_eq_of_characterMap_eq)}`IsStandard.rootPerm_eq_of_characterMap_eq`,
 {name (full := TauCeti.DynkinType.ChevalleyDatum.IsStandard.fieldEnd_eq_of_characterMap_eq)}`IsStandard.fieldEnd_eq_of_characterMap_eq`),
 but the scaling units $`c_{\alpha}`
@@ -62,8 +64,9 @@ torus point whenever $`1 - \varphi` is injective
 ({forward (full := TauCeti.DynkinType.ChevalleyDatum.IsStandard.exists_torusPoints_conj_conj_of_isCharacterMap)}`IsStandard.exists_torusPoints_conj_conj_of_isCharacterMap`).
 This holds in particular for Steinberg endomorphisms, with $`\varphi^n = p^r \cdot 1` and $`r > 0`.
 
-All statements are about $`E(K)`. That $`E(K)` is all of {name (full := TauCeti.DynkinType.ChevalleyDatum.points)}`D.points K` is a separate theorem about
-the points of the group scheme over a field, and is not used here.
+All statements are about $`E(K)`. That $`E(K)` is all of the group
+{name (full := TauCeti.DynkinType.ChevalleyDatum.points)}`ChevalleyDatum.points` of $`K`-points of
+$`D` is a separate theorem about the points of the group scheme over a field, and is not used here.
 
 ## Main results
 

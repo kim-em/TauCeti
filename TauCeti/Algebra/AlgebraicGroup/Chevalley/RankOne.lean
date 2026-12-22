@@ -10,6 +10,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.Subgroup
 import TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.Weyl
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Weyl.Bruhat
 
+set_option doc.verso true
+
 /-!
 # Rank-one Bruhat collection in Chevalley data
 
@@ -20,13 +22,13 @@ used in Bruhat decomposition; it asserts neither separation of the cells nor uni
 coordinates, and is not a decomposition of the whole point group in higher rank.
 
 The proof transports the integral Kostant rank-one relations and uses
-`MonoidHom.mem_closure_rankOne_iff`. In particular it does not identify the actual torus with
+{name}`MonoidHom.mem_closure_rankOne_iff`. In particular it does not identify the actual torus with
 the image of the full-weight parametrization, an identification that can fail over a field.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemmas 19–20 and Theorem 4.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.4.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemmas 19–20 and Theorem 4.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.4.
 -/
 
 public section
@@ -117,7 +119,7 @@ theorem weylElement_mul_simpleCorootPoints (s : Aˣ) :
   simpa only [kostantWeylParam_one, map_mul, map_inv, D.matrixMap_coroot i A, D.matrixMap_weyl i A,
     Subgroup.coe_mul, Subgroup.coe_inv] using h
 
-/-- The square of a simple Weyl representative is the coroot value at `-1`. -/
+/-- The square of a simple Weyl representative is the coroot value at $`-1`. -/
 @[simp]
 theorem weylElement_mul_self :
     D.weylElement (t.simpleIndex ht i) A 1 * D.weylElement (t.simpleIndex ht i) A 1 =

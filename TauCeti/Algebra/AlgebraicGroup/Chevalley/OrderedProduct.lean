@@ -11,27 +11,33 @@ import TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.Scheme
 import TauCeti.Algebra.Group.Hom.Rational
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.OrderedProduct
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.WeightDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness and integral recovery of ordered root products for a Chevalley datum
 
-Over every commutative ring and for **any** Chevalley datum `D`, a product of distinct root
+Over every commutative ring and for *any* Chevalley datum $`D`, a product of distinct root
 elements in any fixed order determines all its parameters, provided all its roots have positive
 degree for one rational degree map on integral weights. This covers lists of positive roots, with
 the height degree, and lists of negative roots, with its negative, so also any enumeration of all
-of them, regardless of the isogeny type of `D`.
+of them, regardless of the isogeny type of $`D`.
 
-This is the uniqueness half of positive-root factorization on `D.positivePoints A`, pairing with
-positive-root collection in
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Root.Collection.Basic` to
-build the coordinate bijection `ChevalleyDatum.positiveRootEquiv` in
-`TauCeti.Algebra.AlgebraicGroup.Chevalley.Positive.Coordinates`, and supplying the point-level
-faithfulness needed for scheme-theoretic monomorphicity of `D.rootProduct` in
-`TauCeti.Algebra.AlgebraicGroup.Chevalley.Positive.Scheme`.
+This is the uniqueness half of positive-root factorization on
+$`\operatorname{positivePoints}(D, A)`, pairing with positive-root collection in
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Root.Collection.Basic`
+to build the coordinate bijection
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Chevalley.Positive.Coordinates")}`ChevalleyDatum.positiveRootEquiv`
+in {module -checked}`TauCeti.Algebra.AlgebraicGroup.Chevalley.Positive.Coordinates`, and supplying
+the point-level faithfulness needed for scheme-theoretic monomorphicity of the root product
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.Product.Basic")}`TauCeti.DynkinType.ChevalleyDatum.rootProduct`
+of $`D` in {module -checked}`TauCeti.Algebra.AlgebraicGroup.Chevalley.Positive.Scheme`.
 
-The proof applies `list_prod_map_kostantRootSubgroupParam_inj` to the named all-root
-Chevalley system, with a positive integral multiple of the degree. Thus no restriction on
-characteristic or reducedness is needed.
+The proof applies
+{name (full := TauCeti.UniversalEnvelopingAlgebra.list_prod_map_kostantRootSubgroupParam_inj)}`list_prod_map_kostantRootSubgroupParam_inj`
+to the named all-root Chevalley system, with a positive integral multiple of the degree. Thus no
+restriction on characteristic or reducedness is needed.
 
 With primitive root operators, every parameter belongs to any integral subalgebra containing
 the entries of the product. This supplies polynomial coordinate recovery for closed root-product
@@ -39,19 +45,20 @@ charts without division or restrictions on the value ring.
 
 ## Main results
 
-* `TauCeti.DynkinType.ChevalleyDatum.list_prod_map_rootSubgroupPoints_inj_of_degree`: ordered
-  products of distinct roots of positive degree determine their parameters.
-* `TauCeti.DynkinType.ChevalleyDatum.list_prod_map_rootSubgroupPoints_inj`: an ordered product of
-  distinct positive root elements of `D` determines its parameters over every commutative ring.
+* {forward}`TauCeti.DynkinType.ChevalleyDatum.list_prod_map_rootSubgroupPoints_inj_of_degree`:
+  ordered products of distinct roots of positive degree determine their parameters.
+* {forward}`TauCeti.DynkinType.ChevalleyDatum.list_prod_map_rootSubgroupPoints_inj`: an ordered
+  product of distinct positive root elements of $`D` determines its parameters over every
+  commutative ring.
 
-* `TauCeti.DynkinType.ChevalleyDatum.parameters_mem_of_list_prod_rootSubgroupPoints_mem`:
+* {forward}`TauCeti.DynkinType.ChevalleyDatum.parameters_mem_of_list_prod_rootSubgroupPoints_mem`:
   integral recovery of the parameters from the matrix entries of their ordered product.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 17.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.3.3.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 17.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.3.3.
 -/
 
 public section
@@ -66,7 +73,7 @@ universe v
 
 variable {t : DynkinType} {ht : t.Valid} (D : ChevalleyDatum t ht)
 
-/-- **Uniqueness of ordered root products for a degree.** In the point group of any Chevalley
+/-- *Uniqueness of ordered root products for a degree.* In the point group of any Chevalley
 datum, an ordered product of distinct root elements whose roots all have positive degree for one
 rational degree map on integral weights determines exactly the parameters of the roots occurring
 in the list. The order is arbitrary and the value ring may have nilpotents or positive

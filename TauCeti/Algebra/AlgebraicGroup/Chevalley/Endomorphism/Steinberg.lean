@@ -17,27 +17,30 @@ set_option doc.verso true
 
 Let $`G` be the simply connected Chevalley group of a valid Dynkin type, $`\sigma` a symmetry of its
 diagram with graph automorphism $`\gamma_{\sigma}` ({name}`TauCeti.DynkinType.chevalleyGraphAut`),
-and $`\operatorname{Frob}_q` the $`q = p^k`-th power Frobenius map. The Steinberg endomorphisms of the untwisted
-groups and of the twisted groups $`{}^2A_n`, $`{}^2D_n`, $`{}^3D_4` and $`{}^2E_6` are the composites
-$`F = \gamma_{\sigma} \circ \operatorname{Frob}_q`. This file places them in the theory of standard and based endomorphisms of
+and $`\operatorname{Frob}_q` the $`q = p^k`-th power Frobenius map. The Steinberg endomorphisms of
+the untwisted groups and of the twisted groups $`{}^2A_n`, $`{}^2D_n`, $`{}^3D_4` and $`{}^2E_6` are
+the composites $`F = \gamma_{\sigma} \circ \operatorname{Frob}_q`. This file places them in the
+theory of standard and based endomorphisms of
 {module}`TauCeti.Algebra.AlgebraicGroup.Chevalley.Endomorphism.Standard`.
 
-The graph automorphism acts on the torus through the character map $`\operatorname{weightMap}(\operatorname{diagramAut}(\sigma)^{-1})`,
-which is injective, and sends the root subgroup $`X_{\alpha}` onto $`X_{\rho \alpha}`, where $`\rho`
-is the permutation {name}`TauCeti.DynkinType.diagramRootPerm` of the roots induced by $`\sigma`;
-since $`\rho` permutes the positive roots, $`\gamma_{\sigma}` is based over every commutative ring.
-Over a perfect ring of characteristic $`p` the Frobenius is based too, so $`F` is based, with
-character map $`q \cdot \operatorname{weightMap}(\operatorname{diagramAut}(\sigma)^{-1})`, the composite of the character maps of the two
-factors. Over a perfect infinite field of characteristic $`p` with divisible units, such as an
-algebraic closure of a finite field, the invariants that the theory of standard endomorphisms
-attaches to $`F` are therefore explicit: the root permutation is $`\rho`, the scaling unit at
-$`\alpha` is the Chevalley sign $`\varepsilon_{\alpha} = \pm1` of $`\sigma`, and the field
-endomorphism is $`x \mapsto x^q`, so that
+The graph automorphism acts on the torus through the character map
+$`\operatorname{weightMap}(\operatorname{diagramAut}(\sigma)^{-1})`, which is injective, and sends
+the root subgroup $`X_{\alpha}` onto $`X_{\rho \alpha}`, where $`\rho` is the permutation
+{name}`TauCeti.DynkinType.diagramRootPerm` of the roots induced by $`\sigma`; since $`\rho` permutes
+the positive roots, $`\gamma_{\sigma}` is based over every commutative ring. Over a perfect ring of
+characteristic $`p` the Frobenius is based too, so $`F` is based, with character map
+$`q \cdot \operatorname{weightMap}(\operatorname{diagramAut}(\sigma)^{-1})`, the composite of the
+character maps of the two factors. Over a perfect infinite field of characteristic $`p` with
+divisible units, such as an algebraic closure of a finite field, the invariants that the theory of
+standard endomorphisms attaches to $`F` are therefore explicit: the root permutation is $`\rho`, the
+scaling unit at $`\alpha` is the Chevalley sign $`\varepsilon_{\alpha} = \pm1` of $`\sigma`, and the
+field endomorphism is $`x \mapsto x^q`, so that
 $`F (x_{\alpha}(u)) = x_{\rho \alpha}(\varepsilon_{\alpha} u^q)`.
 
 Finally, some positive power of $`F` is a Frobenius: if $`n` is the order of $`\sigma` then
 $`F^n = \operatorname{Frob}_{q^n}`, which is the group-level form of
-{name (scope := "TauCeti.GroupTheory.SpecificGroups.CFSG.Datum.Assembly")}`TauCeti.ValidLieTypeIndex.exists_pow_datumSteinberg_eq_smulId` for these maps.
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.CFSG.Datum.Assembly")}`TauCeti.ValidLieTypeIndex.exists_pow_datumSteinberg_eq_smulId`
+for these maps.
 
 ## Main results
 
@@ -52,7 +55,8 @@ $`F^n = \operatorname{Frob}_{q^n}`, which is the group-level form of
   {module}`TauCeti.Algebra.AlgebraicGroup.Chevalley.Endomorphism.Standard`, {tactic}`simp` computes
   the invariants of $`F`, as the examples at the end of this file check.
 * {forward}`TauCeti.DynkinType.isCharacterMap_chevalleyGraphAut_comp_frobenius`: $`F` acts on the
-  torus through $`q` times the weight map of the inverse of {name}`TauCeti.DynkinType.diagramAut` at $`\sigma`.
+  torus through $`q` times the weight map of the inverse of {name}`TauCeti.DynkinType.diagramAut` at
+  $`\sigma`.
 * {forward}`TauCeti.DynkinType.isBased_chevalleyGraphAut_comp_frobenius`: over a perfect ring, $`F`
   is based.
 * {forward}`TauCeti.DynkinType.exists_pow_chevalleyGraphAut_comp_frobenius_eq_frobenius`: some
@@ -97,7 +101,8 @@ induced by {lean}`σ`. -/
     fun u => t.chevalleyGraphAut_rootSubgroupPoints ht hσ α A (ofAdd u)
 
 /-- The graph automorphism is standard: it acts on the torus through the injective character map
-$`\operatorname{weightMap}(\operatorname{diagramAut}(\sigma)^{-1})` and carries each root subgroup onto a root subgroup. -/
+$`\operatorname{weightMap}(\operatorname{diagramAut}(\sigma)^{-1})` and carries each root subgroup
+onto a root subgroup. -/
 @[simp] theorem isStandard_chevalleyGraphAut :
     (t.scChevalleyDatum ht).IsStandard
       (t.chevalleyGraphAut ht hσ A : (t.scChevalleyDatum ht).points A →* _) :=
@@ -124,8 +129,9 @@ section Frobenius
 
 variable (p k : ℕ) (A : Type v) [CommRing A] [ExpChar A p]
 
-/-- *The graph–Frobenius map acts on the torus through $`q` times the weight map of the inverse of {name}`TauCeti.DynkinType.diagramAut` at $`\sigma`*, for
-$`q = p^k`, the composite of the character maps of its two factors. -/
+/-- *The graph–Frobenius map acts on the torus through $`q` times the weight map of the inverse of
+{name}`TauCeti.DynkinType.diagramAut` at $`\sigma`*, for $`q = p^k`, the composite of the character
+maps of its two factors. -/
 theorem isCharacterMap_chevalleyGraphAut_comp_frobenius :
     IsCharacterMap ((t.scChevalleyDatum ht).torusPoints A)
       ((t.chevalleyGraphAut ht hσ A : _ →* _).comp ((t.scChevalleyDatum ht).frobenius p k A))
@@ -147,7 +153,8 @@ theorem isCharacterMap_chevalleyGraphAut_comp_frobenius :
   (t.isBased_chevalleyGraphAut_comp_frobenius ht hσ p k A).isStandard
 
 /-- *Some positive power of the graph–Frobenius map is a Frobenius*: the $`n`-th power of
-$`\gamma_{\sigma} \circ \operatorname{Frob}_{p^k}`, for $`n` the order of {lean}`σ`, is $`\operatorname{Frob}_{p^{k n}}`. -/
+$`\gamma_{\sigma} \circ \operatorname{Frob}_{p^k}`, for $`n` the order of {lean}`σ`, is
+$`\operatorname{Frob}_{p^{k n}}`. -/
 -- The `show` types the composite in `Monoid.End`, whose powers are iterates, as in
 -- `TauCeti.DynkinType.chevalleyGraphAut_comp_frobenius_pow`.
 theorem exists_pow_chevalleyGraphAut_comp_frobenius_eq_frobenius :
@@ -169,7 +176,8 @@ section Field
 
 variable {K : Type v} [Field K] [Infinite K]
 
-/-- The character map of the graph automorphism is the weight map of the inverse of {name}`TauCeti.DynkinType.diagramAut` at $`\sigma`. -/
+/-- The character map of the graph automorphism is the weight map of the inverse of
+{name}`TauCeti.DynkinType.diagramAut` at $`\sigma`. -/
 @[simp] theorem IsStandard.characterMap_chevalleyGraphAut :
     (t.isStandard_chevalleyGraphAut ht hσ K).characterMap =
       (t.diagramAut ht hσ)⁻¹.toHom.weightMap :=

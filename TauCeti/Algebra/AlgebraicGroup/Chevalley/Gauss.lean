@@ -10,29 +10,33 @@ public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.Subgroup
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Root.Coroot
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Torus.Gauss
 
+set_option doc.verso true
+
 /-!
 # Gauss factorization at every Chevalley root
 
 For a Chevalley datum, opposite root elements can be collected in either order whenever
-`u = 1 + r * s` is a unit. The resulting three factors are an opposite root element, the
-coroot value at `u` or `u⁻¹`, and a root element. These are the rank-one coordinate changes used in
-big-cell calculations. The formulas hold over every commutative ring, including nonreduced
-rings; neither root parameter needs to be a unit.
+$`u = 1 + r \cdot s` is a unit. The resulting three factors are an opposite root element, the coroot
+value at $`u` or $`u^{-1}`, and a root element. These are the rank-one coordinate changes used in
+big-cell calculations. The formulas hold over every commutative ring, including nonreduced rings;
+neither root parameter needs to be a unit.
 
 The middle factor is evaluated in the datum's actual character-lattice torus, by restricting
 the full-weight coroot parameter. No surjectivity of this restriction, generation of all
 scheme points, or simply connectedness of the datum is assumed.
 
 The proof applies the integral Kostant Gauss identity
-`kostantRootSubgroupParam_mul_kostantRootSubgroupParam_e_f` to the named Chevalley root vectors
-and the chosen root's Killing coroot. Admissibility and the integral coroot coordinates come
-from `kostantForm_chevalleySystem_coroot_apply_mem` and
-`apply_ι_coroot_rootEquiv_of_isCartanWeightVector`.
+{name (full := TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupParam_mul_kostantRootSubgroupParam_e_f)}`kostantRootSubgroupParam_mul_kostantRootSubgroupParam_e_f`
+to the named Chevalley root vectors and the chosen root's Killing coroot. Admissibility and the
+integral coroot coordinates come from
+{name (full := TauCeti.DynkinType.kostantForm_chevalleySystem_coroot_apply_mem)}`kostantForm_chevalleySystem_coroot_apply_mem`
+and
+{name (full := TauCeti.DynkinType.apply_ι_coroot_rootEquiv_of_isCartanWeightVector)}`apply_ι_coroot_rootEquiv_of_isCartanWeightVector`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemmas 19–20, and Chapter 5.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.4.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemmas 19–20, and Chapter 5.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.4.
 -/
 
 public section
@@ -53,7 +57,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 variable {t : DynkinType} {ht : t.Valid} (D : ChevalleyDatum t ht)
 variable (α : Fin t.numRoots) (A : Type v) [CommRing A]
 
-/-- Opposite root elements admit a Gauss factorization if `1 + r * s` is a unit.
+/-- Opposite root elements admit a Gauss factorization if $`1 + r \cdot s` is a unit.
 The coroot is evaluated in the actual torus of the datum, even for a proper weight lattice. -/
 theorem rootSubgroupPoints_mul_opposite_eq_gauss (r s : A) (u : Aˣ)
     (hu : (u : A) = 1 + r * s) :
@@ -120,7 +124,7 @@ theorem rootSubgroupPoints_mul_opposite_eq_gauss (r s : A) (u : Aˣ)
     basisMatrix_kostantTorusPoints] using hm
 
 /-- The reverse-order Gauss factorization has the inverse coroot in the middle.
-Only `1 + r * s`, rather than either additive root parameter, must be invertible. -/
+Only $`1 + r \cdot s`, rather than either additive root parameter, must be invertible. -/
 theorem opposite_mul_rootSubgroupPoints_eq_gauss (r s : A) (u : Aˣ)
     (hu : (u : A) = 1 + r * s) :
     D.rootSubgroupPoints ((t.simplyConnectedRootDatum ht).reflectionPerm α α) A (ofAdd s) *
