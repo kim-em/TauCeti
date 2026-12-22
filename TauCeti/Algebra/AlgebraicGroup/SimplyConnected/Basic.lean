@@ -8,39 +8,44 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Isogeny.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Semisimple.Basic
 import TauCeti.AlgebraicGeometry.GroupScheme.CentralIsogeny.Isomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simply connected semisimple affine groups in Hopf coordinates
 
-A semisimple affine group over a field is **simply connected** when every central isogeny onto
-it is an isomorphism. In coordinate Hopf algebras the arrows reverse: a central isogeny onto the
-group represented by `H` is a finite faithfully flat morphism `H ⟶ K`, and simple connectivity
-says that every such morphism to a semisimple coordinate algebra `K` is an isomorphism.
+A semisimple affine group over a field is *simply connected* when every central isogeny onto it is
+an isomorphism. In coordinate Hopf algebras the arrows reverse: a central isogeny onto the group
+represented by $`H` is a finite faithfully flat morphism $`H \longrightarrow K`, and simple
+connectivity says that every such morphism to a semisimple coordinate algebra $`K` is an
+isomorphism.
 
 The source and target of the isogenies are required to be semisimple. Allowing arbitrary affine
 group schemes would make the definition test central isogenies from nonsmooth finite group
 schemes, which is not the standard notion for semisimple algebraic groups.
 
 This coordinate-Hopf interface is adapted from the scheme-side formalization in
-`TauCeti.AlgebraicGeometry.AffineGroupScheme.SimplyConnected`.
+{module -checked}`TauCeti.AlgebraicGeometry.AffineGroupScheme.SimplyConnected`.
 
-Because a faithfully flat coordinate morphism is injective, the only missing half of bijectivity
-is surjectivity. Thus `simplyConnectedSemisimpleCommHopfAlgProperty_iff_forall_surjective` gives
-the characteristic coordinate criterion: a semisimple group is simply connected exactly when
+Because a faithfully flat coordinate morphism is injective, the only missing half of bijectivity is
+surjectivity. Thus
+{forward (full := TauCeti.simplyConnectedSemisimpleCommHopfAlgProperty_iff_forall_surjective)}`simplyConnectedSemisimpleCommHopfAlgProperty_iff_forall_surjective`
+gives the characteristic coordinate criterion: a semisimple group is simply connected exactly when
 every central-isogeny coordinate map out of it is surjective.
 
 ## Main declarations
 
-* `TauCeti.simplyConnectedSemisimpleCommHopfAlgProperty`: simple connectivity for semisimple
-  finite-type commutative Hopf algebras.
-* `TauCeti.SimplyConnectedSemisimpleCommHopfAlgCat`: the corresponding full subcategory.
-* `TauCeti.simplyConnectedSemisimpleCommHopfAlgProperty_iff_forall_surjective`: the coordinate
-  surjectivity criterion.
+* {forward}`TauCeti.simplyConnectedSemisimpleCommHopfAlgProperty`: simple connectivity for
+  semisimple finite-type commutative Hopf algebras.
+* {forward}`TauCeti.SimplyConnectedSemisimpleCommHopfAlgCat`: the corresponding full subcategory.
+* {forward}`TauCeti.simplyConnectedSemisimpleCommHopfAlgProperty_iff_forall_surjective`: the
+  coordinate surjectivity criterion.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21.4.
-* T. A. Springer, *Linear Algebraic Groups*, §9.6.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.4.
+* T. A. Springer, _Linear Algebraic Groups_, §9.6.
 
 Simply connected covers and their relation to root data are not constructed here.
 -/
@@ -59,9 +64,10 @@ variable {k : Type u} [Field k]
 
 /-- The object property selecting simply connected semisimple affine groups in Hopf coordinates.
 
-For a semisimple coordinate Hopf algebra `H`, arrows reverse under `Spec`, so the central
-isogenies onto the represented group are precisely the coordinate morphisms `H ⟶ K` tested
-here. Requiring `K` to be semisimple is part of the standard definition. -/
+For a semisimple coordinate Hopf algebra $`H`, arrows reverse under $`\operatorname{Spec}`, so the
+central isogenies onto the represented group are precisely the coordinate morphisms
+$`H \longrightarrow K` tested here. Requiring $`K` to be semisimple is part of the standard
+definition. -/
 def simplyConnectedSemisimpleCommHopfAlgProperty (k : Type u) [Field k] :
     ObjectProperty (SemisimpleCommHopfAlgCat.{u} k) :=
   fun H ↦ ∀ (K : SemisimpleCommHopfAlgCat.{u} k) (f : H ⟶ K),

@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.LocallyClosed
 public import TauCeti.AlgebraicGeometry.SchemeTheoreticImage.LocallyClosed
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective orbit schemes
@@ -24,19 +27,21 @@ the homogeneous quotient by the stabilizer of the line. Flatness and that quotie
 comparison are separate results. No smoothness or reducedness hypothesis is imposed on
 the group; when the group is reduced, so is the orbit scheme.
 
-The geometric orbit is closed in projective space if and only if its inclusion is a closed
-immersion (`Comodule.isClosedImmersion_projectiveOrbitι_iff_isClosed`), equivalently the orbit
-scheme is proper over the base field
-(`Comodule.isProper_projectiveOrbitToSpec_iff_isClosedImmersion`,
-`Comodule.isProper_projectiveOrbitToSpec_iff_isClosed`), without reducedness or connectedness
-assumptions on the group.
+The geometric orbit is closed in projective space if and only if its inclusion is a closed immersion
+({forward (full := TauCeti.Comodule.isClosedImmersion_projectiveOrbitι_iff_isClosed)}`Comodule.isClosedImmersion_projectiveOrbitι_iff_isClosed`),
+equivalently the orbit scheme is proper over the base field
+({forward (full := TauCeti.Comodule.isProper_projectiveOrbitToSpec_iff_isClosedImmersion)}`Comodule.isProper_projectiveOrbitToSpec_iff_isClosedImmersion`,
+{forward (full := TauCeti.Comodule.isProper_projectiveOrbitToSpec_iff_isClosed)}`Comodule.isProper_projectiveOrbitToSpec_iff_isClosed`),
+without reducedness or connectedness assumptions on the group.
 
-The construction combines `Comodule.isLocallyClosed_range_projectiveOrbitMap` with
-`Scheme.Hom.locallyClosedImage` and its factorization API.
+The construction combines
+{name (full := TauCeti.Comodule.isLocallyClosed_range_projectiveOrbitMap)}`Comodule.isLocallyClosed_range_projectiveOrbitMap`
+with {name (full := AlgebraicGeometry.Scheme.Hom.locallyClosedImage)}`Scheme.Hom.locallyClosedImage`
+and its factorization API.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.c–7.f, orbits and homogeneous spaces.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.c–7.f, orbits and homogeneous spaces.
 * The Stacks Project, Tag 01R5, scheme-theoretic images.
 -/
 
@@ -149,7 +154,7 @@ theorem projectiveOrbitToSpec_def (m : M) (hm : Module.IsUnimodular k m) :
     projectiveOrbitToSpec (H := H) m hm =
       projectiveOrbitι (H := H) m hm ≫ SymmetricAlgebra.projToSpec k (Module.Dual k M) := (rfl)
 
-/-- The projective orbit scheme is separated over the base field `k`, without reducedness
+/-- The projective orbit scheme is separated over the base field {lean}`k`, without reducedness
 assumptions on the group. -/
 instance instIsSeparatedProjectiveOrbitToSpec (m : M) (hm : Module.IsUnimodular k m) :
     IsSeparated (projectiveOrbitToSpec (H := H) m hm) := by
@@ -165,8 +170,8 @@ theorem isClosedImmersion_projectiveOrbitι_iff_isClosed (m : M) (hm : Module.Is
   exact ⟨fun h ↦ (have := h; (projectiveOrbitι (H := H) m hm).isClosedMap.isClosed_range),
     IsClosedImmersion.of_isPreimmersion _⟩
 
-/-- If the projective orbit scheme is proper over `Spec k`, its immersion into projective space is
-a closed immersion. -/
+/-- If the projective orbit scheme is proper over $`\operatorname{Spec} k`, its immersion into
+projective space is a closed immersion. -/
 theorem isClosedImmersion_projectiveOrbitι_of_isProper (m : M) (hm : Module.IsUnimodular k m)
     [IsProper (projectiveOrbitToSpec (H := H) m hm)] :
     IsClosedImmersion (projectiveOrbitι (H := H) m hm) := by
@@ -179,8 +184,8 @@ theorem isClosedImmersion_projectiveOrbitι_of_isProper (m : M) (hm : Module.IsU
   exact IsClosedImmersion.of_isPreimmersion _
     (projectiveOrbitι (H := H) m hm).isClosedMap.isClosed_range
 
-/-- The projective orbit scheme is proper over `Spec k` if and only if its inclusion into
-projective space is a closed immersion. -/
+/-- The projective orbit scheme is proper over $`\operatorname{Spec} k` if and only if its inclusion
+into projective space is a closed immersion. -/
 theorem isProper_projectiveOrbitToSpec_iff_isClosedImmersion
     (m : M) (hm : Module.IsUnimodular k m) :
     IsProper (projectiveOrbitToSpec (H := H) m hm) ↔
@@ -190,9 +195,9 @@ theorem isProper_projectiveOrbitToSpec_iff_isClosedImmersion
     rw [projectiveOrbitToSpec_def]
     infer_instance⟩
 
-/-- **Properness criterion for projective orbits.** Over an algebraically closed field `k`, the
-projective orbit scheme of a line under a finite-type affine group scheme is proper over `Spec k`
-if and only if the geometric orbit is closed in projective space. -/
+/-- *Properness criterion for projective orbits.* Over an algebraically closed field {lean}`k`, the
+projective orbit scheme of a line under a finite-type affine group scheme is proper over
+$`\operatorname{Spec} k` if and only if the geometric orbit is closed in projective space. -/
 theorem isProper_projectiveOrbitToSpec_iff_isClosed (m : M) (hm : Module.IsUnimodular k m) :
     IsProper (projectiveOrbitToSpec (H := H) m hm) ↔
       IsClosed (Set.range (projectiveOrbitMap (H := H) m hm)) :=
@@ -208,8 +213,8 @@ theorem isProper_projectiveOrbitToSpec_of_isClosed
     IsProper (projectiveOrbitToSpec (H := H) m hm) :=
   (isProper_projectiveOrbitToSpec_iff_isClosed m hm).2 hclosed
 
-/-- If the projective orbit scheme is proper over `Spec k`, its geometric orbit is closed in the
-ambient projective space. -/
+/-- If the projective orbit scheme is proper over $`\operatorname{Spec} k`, its geometric orbit is
+closed in the ambient projective space. -/
 theorem isClosed_range_projectiveOrbitMap_of_isProper (m : M) (hm : Module.IsUnimodular k m)
     [IsProper (projectiveOrbitToSpec (H := H) m hm)] :
     IsClosed (Set.range (projectiveOrbitMap (H := H) m hm)) :=

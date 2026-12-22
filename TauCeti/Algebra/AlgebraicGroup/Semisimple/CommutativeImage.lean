@@ -11,6 +11,8 @@ import TauCeti.Algebra.Bialgebra.GroupLike.Evaluation
 import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
 import Mathlib.RingTheory.HopfAlgebra.GroupLike
 
+set_option doc.verso true
+
 /-!
 # Semisimple groups have no commutative images in characteristic zero
 
@@ -25,8 +27,8 @@ to an algebraic closure and descent give the result over an arbitrary ground fie
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 19 and 21.
-* J. E. Humphreys, *Linear Algebraic Groups*, §27.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 19 and 21.
+* J. E. Humphreys, _Linear Algebraic Groups_, §27.
 -/
 
 public section

@@ -10,27 +10,30 @@ public import TauCeti.Algebra.AlgebraicGroup.Tangent.Equivariance
 public import TauCeti.Algebra.Bialgebra.Quotient
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Order
 
+set_option doc.verso true
+
 /-!
 # Maps between centralizers of Lie algebra elements
 
-A homomorphism of affine groups carries the centralizer of `x` into the centralizer of its
+A homomorphism of affine groups carries the centralizer of $`x` into the centralizer of its
 image under the differential. If the differential is injective, the source centralizer is
 exactly the scheme-theoretic inverse image of the target centralizer. Over a field,
 injectivity survives tensoring with every coefficient algebra, including nonreduced ones.
 Thus this is an equality of defining Hopf ideals, not only an equality on rational points.
 
-The coordinate arrow `φ : H →ₐc[k] K` represents `Spec K → Spec H`. The induced map on
-centralizer coordinate rings has the same contravariant direction. Its computation rule
-records compatibility with the ambient group homomorphism.
+The coordinate arrow $`\varphi`, a $`k`-bialgebra homomorphism from $`H` to $`K`, represents
+$`\operatorname{Spec} K \to \operatorname{Spec} H`. The induced map on centralizer coordinate rings
+has the same contravariant direction. Its computation rule records compatibility with the ambient
+group homomorphism.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 10 and 14.
-* D. H. Collingwood and W. M. McGovern, *Nilpotent Orbits in Semisimple Lie Algebras*,
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 10 and 14.
+* D. H. Collingwood and W. M. McGovern, _Nilpotent Orbits in Semisimple Lie Algebras_,
   Van Nostrand Reinhold, 1993, §1.3.
 
 The construction uses the differential equivariance
-`BialgHom.lTensor_dualCotangentMap_adjointAction`.
+{name}`BialgHom.lTensor_dualCotangentMap_adjointAction`.
 -/
 
 public section
@@ -47,8 +50,9 @@ variable {k H K : Type u} [Field k] [CommRing H] [HopfAlgebra k H]
   [Module.Finite k (Bialgebra.CotangentSpace k H)]
   [Module.Finite k (Bialgebra.CotangentSpace k K)]
 
-/-- A group homomorphism carries the centralizer of `x` into the centralizer of `dφ(x)`.
-In coordinate rings, the target centralizer ideal pulls back into the source ideal. -/
+/-- A group homomorphism carries the centralizer of {lean}`x` into the centralizer of
+$`d\varphi(x)`. In coordinate rings, the target centralizer ideal pulls back into the source ideal.
+-/
 theorem map_centralizerHopfIdeal_le (φ : H →ₐc[k] K)
     (x : Module.Dual k (Bialgebra.CotangentSpace k K)) :
     (centralizerHopfIdeal H (dualCotangentMap φ x)).map φ ≤ centralizerHopfIdeal K x := by
@@ -64,8 +68,8 @@ theorem map_centralizerHopfIdeal_le (φ : H →ₐc[k] K)
   apply (centralizerHopfIdeal_le_ker_iff_adjointAction _ A _).mpr
   rw [← LinearMap.lTensor_tmul, ← lTensor_dualCotangentMap_adjointAction, hfix]
 
-/-- If the differential is injective, centralizing `dφ(x)` is equivalent to centralizing `x`
-for every coefficient algebra. No smoothness or characteristic hypothesis is needed. -/
+/-- If the differential is injective, centralizing $`d\varphi(x)` is equivalent to centralizing
+{lean}`x` for every coefficient algebra. No smoothness or characteristic hypothesis is needed. -/
 theorem centralizerHopfIdeal_le_ker_mapDomain_iff (φ : H →ₐc[k] K)
     (hφ : Function.Injective (dualCotangentMap φ))
     (x : Module.Dual k (Bialgebra.CotangentSpace k K))
@@ -95,9 +99,11 @@ theorem map_centralizerHopfIdeal_eq_of_injective (φ : H →ₐc[k] K)
     CommHopfAlgCat.mem_quotientPointsSubgroup_iff]
   exact φ.centralizerHopfIdeal_le_ker_mapDomain_iff hφ x A g
 
-/-- The coordinate-ring map of the homomorphism `C_Spec K(x) → C_Spec H(dφ(x))`: the quotient
-morphism `CommHopfAlgCat.quotientMap` along `φ`, which exists because `φ` maps the centralizer
-ideal into the centralizer ideal. It exists even when the differential is not injective. -/
+/-- The coordinate-ring map of the homomorphism
+$`C_{\operatorname{Spec} K}(x) \to C_{\operatorname{Spec} H}(d\varphi(x))`: the quotient morphism
+{name}`CommHopfAlgCat.quotientMap` along {lean}`φ`, which exists because {lean}`φ` maps the
+centralizer ideal into the centralizer ideal. It exists even when the differential is not injective.
+-/
 noncomputable def centralizerMap (φ : H →ₐc[k] K)
     (x : Module.Dual k (Bialgebra.CotangentSpace k K)) :
     (H ⧸ (centralizerHopfIdeal H (dualCotangentMap φ x)).toIdeal) →ₐc[k]

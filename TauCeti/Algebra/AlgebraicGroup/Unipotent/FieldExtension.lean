@@ -10,34 +10,42 @@ public import TauCeti.Algebra.Coalgebra.Comodule.BaseChange
 public import TauCeti.Algebra.Coalgebra.Comodule.RestrictScalars
 public import TauCeti.LinearAlgebra.TensorProduct.Tower
 public import Mathlib.RingTheory.HopfAlgebra.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unipotence and extension of the base field
 
-Let `H` be the coordinate Hopf algebra of an affine group `G` over a field `k`, and let `K / k` be
-a field extension. In the comodule sense `TauCeti.unipotentCommHopfAlgProperty`, `G` is unipotent
-exactly when `G_K`, with coordinate Hopf algebra `K ⊗[k] H`, is unipotent (Milne, Corollary 14.9).
+Let $`H` be the coordinate Hopf algebra of an affine group $`G` over a field $`k`, and let $`K / k`
+be a field extension. In the comodule sense {name}`TauCeti.unipotentCommHopfAlgProperty`, $`G` is
+unipotent exactly when $`G_K`, with coordinate Hopf algebra $`K \otimes_{k} H`, is unipotent (Milne,
+Corollary 14.9).
 
-* If `G` is unipotent, so is `G_K`: a `K ⊗[k] H`-comodule `W` is an `H`-comodule over `k` by
-  restriction of scalars (`TauCeti.Comodule.restrictScalars`), possibly infinite-dimensional over
-  `k`, with the same fixed vectors (`TauCeti.Comodule.mem_fixedSubcomodule_restrictScalars_iff`).
-  A unipotent group fixes a nonzero vector of every nonzero comodule, of any dimension.
-* If `G_K` is unipotent, so is `G`: for a nonzero `H`-comodule `M`, the fixed vectors of `M` are
-  the kernel of `φ : m ↦ ρ(m) - m ⊗ 1`, and those of `K ⊗[k] M` (`TauCeti.Comodule.baseChange`)
-  are the kernel of `id_K ⊗ φ`. If `φ` were injective, so would be `id_K ⊗ φ`, since `K` is flat
-  over `k`, and `K ⊗[k] M` would have no nonzero fixed vector.
+* If $`G` is unipotent, so is $`G_K`: a $`K \otimes_{k} H`-comodule $`W` is an $`H`-comodule over
+  $`k` by restriction of scalars ({name}`TauCeti.Comodule.restrictScalars`), possibly
+  infinite-dimensional over $`k`, with the same fixed vectors
+  ({name}`TauCeti.Comodule.mem_fixedSubcomodule_restrictScalars_iff`). A unipotent group fixes a
+  nonzero vector of every nonzero comodule, of any dimension.
+* If $`G_K` is unipotent, so is $`G`: for a nonzero $`H`-comodule $`M`, the fixed vectors of $`M`
+  are the kernel of $`\varphi : m \mapsto \rho(m) - m \otimes 1`, and those of $`K \otimes_{k} M`
+  ({name}`TauCeti.Comodule.baseChange`) are the kernel of $`id_K \otimes \varphi`. If $`\varphi`
+  were injective, so would be $`id_K \otimes \varphi`, since $`K` is flat over $`k`, and
+  $`K \otimes_{k} M` would have no nonzero fixed vector.
 
-No finiteness of `H` is needed in either direction.
+No finiteness of $`H` is needed in either direction.
 
 ## Main results
 
-* `TauCeti.unipotentCommHopfAlgProperty.baseChange`: unipotence is preserved by field extension.
-* `TauCeti.unipotentCommHopfAlgProperty.of_baseChange`: unipotence is reflected by field extension.
-* `TauCeti.unipotentCommHopfAlgProperty.baseChange_iff`: the two together.
+* {forward}`TauCeti.unipotentCommHopfAlgProperty.baseChange`: unipotence is preserved by field
+  extension.
+* {forward}`TauCeti.unipotentCommHopfAlgProperty.of_baseChange`: unipotence is reflected by field
+  extension.
+* {forward}`TauCeti.unipotentCommHopfAlgProperty.baseChange_iff`: the two together.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Corollary 14.9, p. 282.
+* J. S. Milne, _Algebraic Groups_ (2017), Corollary 14.9, p. 282.
 -/
 
 public section
@@ -55,8 +63,8 @@ variable {k : Type u} {K : Type w} {H : Type v} [Field k] [Field K] [Algebra k K
 
 namespace unipotentCommHopfAlgProperty
 
-/-- **Unipotence is preserved by extension of the base field**: if `H` is unipotent over `k`, then
-`K ⊗[k] H` is unipotent over `K`. -/
+/-- *Unipotence is preserved by extension of the base field*: if {lean}`H` is unipotent over
+{lean}`k`, then $`K \otimes_{k} H` is unipotent over {lean}`K`. -/
 theorem baseChange (hH : unipotentCommHopfAlgProperty k (CommHopfAlgCat.of k H)) :
     unipotentCommHopfAlgProperty K (CommHopfAlgCat.of K (K ⊗[k] H)) := by
   refine (unipotentCommHopfAlgProperty_iff K _).mpr fun W _ _ _ _ _ ↦ ?_
@@ -69,8 +77,8 @@ theorem baseChange (hH : unipotentCommHopfAlgProperty k (CommHopfAlgCat.of k H))
 
 end unipotentCommHopfAlgProperty
 
-/-- **Unipotence is reflected by extension of the base field**: if `K ⊗[k] H` is unipotent over
-`K`, then `H` is unipotent over `k`. -/
+/-- *Unipotence is reflected by extension of the base field*: if $`K \otimes_{k} H` is unipotent
+over {lean}`K`, then {lean}`H` is unipotent over {lean}`k`. -/
 theorem unipotentCommHopfAlgProperty.of_baseChange
     (hH : unipotentCommHopfAlgProperty K (CommHopfAlgCat.of K (K ⊗[k] H))) :
     unipotentCommHopfAlgProperty k (CommHopfAlgCat.of k H) := by
@@ -94,8 +102,9 @@ theorem unipotentCommHopfAlgProperty.of_baseChange
     distribBaseChange_baseChange_mk_flip, ← Algebra.TensorProduct.one_def, ← hvc, baseChange_coact,
     baseChangeCoact_apply]
 
-/-- **Unipotence is invariant under extension of the base field** (Milne, Corollary 14.9):
-`K ⊗[k] H` is unipotent over `K` exactly when `H` is unipotent over `k`. -/
+/-- *Unipotence is invariant under extension of the base field* (Milne, Corollary 14.9):
+$`K \otimes_{k} H` is unipotent over {lean}`K` exactly when {lean}`H` is unipotent over {lean}`k`.
+-/
 theorem unipotentCommHopfAlgProperty.baseChange_iff :
     unipotentCommHopfAlgProperty K (CommHopfAlgCat.of K (K ⊗[k] H)) ↔
       unipotentCommHopfAlgProperty k (CommHopfAlgCat.of k H) :=

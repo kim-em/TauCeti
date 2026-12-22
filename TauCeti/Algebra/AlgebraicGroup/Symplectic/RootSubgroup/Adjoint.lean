@@ -8,26 +8,28 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.Adjoint.WeightSpace
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.RootSubgroup.Line
 
+set_option doc.verso true
+
 /-!
 # Integral symplectic adjoint root spaces
 
-For each root of the paired diagonal torus in `Sp₂ₘ`, its represented root-subgroup
-differential identifies `Lie(𝔾ₐ)` with the adjoint root space. The additive tangent
-parameter gives a canonical trivialization of that space, with parameter one equal
-to the existing normalized root vector. These are the root-space trivializations
-needed to normalize a symplectic pinning.
+For each root of the paired diagonal torus in $`\operatorname{Sp}_{2m}`, its represented
+root-subgroup differential identifies $`\operatorname{Lie}(\mathbb{G}_a)` with the adjoint root
+space. The additive tangent parameter gives a canonical trivialization of that space, with parameter
+one equal to the existing normalized root vector. These are the root-space trivializations needed to
+normalize a symplectic pinning.
 
 The results hold over every commutative base ring, including characteristic two and
 rings with nilpotents. After extension to any commutative coefficient algebra, the
 differential image is the scalar extension of the integral adjoint root space.
 No nontriviality, smoothness, or reducedness hypothesis is imposed on the base ring.
 
-The equivalence API follows `SpecialLinear.Root.Adjoint`.
+The equivalence API follows the corresponding adjoint root-space file for the special linear group.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§21.1 and 24.6.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §§21.1 and 24.6.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
 -/
 
 public section
@@ -172,7 +174,7 @@ variable {B : Type v} [CommRing B] [Algebra R B]
 
 /-- Scalar extension of the normalized integral adjoint vector is the root-subgroup
 differential with the same additive parameter. The general pure-tensor simp rule is
-`Derivation.tangentScalarExtensionEquiv_tmul`; this identity is for explicit rewriting. -/
+{name}`Derivation.tangentScalarExtensionEquiv_tmul`; this identity is for explicit rewriting. -/
 theorem tangentScalarExtensionEquiv_tmul_rootVector
     (root : GLSymplecticFin.RootSubgroupIndex m) (c : B) :
     Derivation.tangentScalarExtensionEquiv

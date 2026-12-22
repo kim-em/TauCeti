@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.OneParameter.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.OneParameter
 
+set_option doc.verso true
+
 /-!
 # Uniqueness of intrinsic exponential curves
 
@@ -23,8 +25,8 @@ hypotheses, provided the indicated invariant derivations are locally nilpotent.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 10 and 14.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §17.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 10 and 14.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §17.
 -/
 
 public section

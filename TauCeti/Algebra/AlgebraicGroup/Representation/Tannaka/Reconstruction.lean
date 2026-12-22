@@ -7,15 +7,18 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Tannaka.GlobalFunctional
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Tannaka.Multiplication
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reconstructing algebra-valued points from tensor automorphisms
 
-Let `H` be a commutative Hopf algebra over a field `k`, and let `A` be a commutative
-`k`-algebra. A tensor automorphism of scalar extension on the finite-dimensional
-`H`-comodules determines a linear functional `H → A`. Tensor compatibility makes this
+Let $`H` be a commutative Hopf algebra over a field $`k`, and let $`A` be a commutative
+$`k`-algebra. A tensor automorphism of scalar extension on the finite-dimensional
+$`H`-comodules determines a linear functional $`H \to A`. Tensor compatibility makes this
 functional multiplicative, while compatibility with the tensor unit makes it preserve one.
-It therefore defines an `A`-valued point of the affine group represented by `H`.
+It therefore defines an $`A`-valued point of the affine group represented by $`H`.
 
 This file packages that reconstructed point and proves that reconstructing the tensor
 automorphism induced by a point returns the original point. The converse equality, that the
@@ -24,15 +27,15 @@ matrix-coefficient separation argument developed separately.
 
 ## Main declarations
 
-* `TauCeti.Tannaka.globalFunctional_mul`: the glued functional preserves multiplication.
-* `TauCeti.Tannaka.reconstructedPoint`: the algebra-valued point reconstructed from a tensor
-  automorphism.
-* `TauCeti.Tannaka.reconstructedPoint_fgPointTensorIso`: reconstruction recovers every
+* {forward}`TauCeti.Tannaka.globalFunctional_mul`: the glued functional preserves multiplication.
+* {forward}`TauCeti.Tannaka.reconstructedPoint`: the algebra-valued point reconstructed from a
+  tensor automorphism.
+* {forward}`TauCeti.Tannaka.reconstructedPoint_fgPointTensorIso`: reconstruction recovers every
   algebra-valued point.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §9.4.
+* J. S. Milne, _Algebraic Groups_ (2017), §9.4.
 -/
 
 public section

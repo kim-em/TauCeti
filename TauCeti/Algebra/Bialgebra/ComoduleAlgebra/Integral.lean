@@ -10,28 +10,32 @@ public import TauCeti.Algebra.HopfAlgebra.TensorShear
 public import TauCeti.LinearAlgebra.Charpoly.Projective
 import TauCeti.RingTheory.TensorProduct.Maps
 
+set_option doc.verso true
+
 /-!
 # Integrality over the coinvariants of a finite locally free group action
 
-If a commutative Hopf algebra `H` is finite projective over `R`, every commutative
-`H`-comodule algebra `A` is integral over its coinvariants. No freeness of the action,
+If a commutative Hopf algebra $`H` is finite projective over $`R`, every commutative
+$`H`-comodule algebra $`A` is integral over its coinvariants. No freeness of the action,
 reducedness, finite type, or invertibility of the group order is required.
 
-For `a : A`, multiplication by its coaction on `A ⊗[R] H` has a reversed characteristic
+For $`a : A`, multiplication by its coaction on $`A \otimes_{R} H` has a reversed characteristic
 polynomial with coinvariant coefficients. The Hopf tensor shear identifies its two pullbacks
-along the coaction and the inclusion of `A`. Cayley–Hamilton then gives a monic polynomial
-over the coinvariants annihilating `a`. The reversed characteristic polynomial accommodates
+along the coaction and the inclusion of $`A`. Cayley–Hamilton then gives a monic polynomial
+over the coinvariants annihilating $`a`. The reversed characteristic polynomial accommodates
 finite locally free group schemes whose rank varies over the base. The Cayley–Hamilton descent
 is shared with finite locally free equivalence relations through
-`RingHom.isIntegral_of_coeff_projectiveCharpolyRev_mem_eqLocus`.
+{name}`RingHom.isIntegral_of_coeff_projectiveCharpolyRev_mem_eqLocus`.
 
 ## References
 
-* M. Demazure and A. Grothendieck, *Schémas en groupes (SGA 3)*, Exposé V, §4.
+* M. Demazure and A. Grothendieck, _Schémas en groupes (SGA 3)_, Exposé V, §4.
 * The Stacks Project, Tags 03BH and 03BJ, for the characteristic-polynomial argument for finite
   locally free groupoids. The proof here uses the action groupoid without assuming freeness.
-* Formal precursor: `RingHom.IsSpecEquivRel.coeff_projectiveCharpolyRev_mem_eqLocus` and
-  `RingHom.IsSpecEquivRel.isIntegral`.
+* Formal precursor:
+  {name (scope := "TauCeti.RingTheory.Invariant.EquivalenceRelation.Basic")}`RingHom.IsSpecEquivRel.coeff_projectiveCharpolyRev_mem_eqLocus`
+  and
+  {name (scope := "TauCeti.RingTheory.Invariant.EquivalenceRelation.Basic")}`RingHom.IsSpecEquivRel.isIntegral`.
 -/
 
 public section
@@ -54,8 +58,9 @@ private theorem orbitShear_coact (a : A) :
 
 variable [Module.Finite R H] [Module.Projective R H]
 
-/-- The reversed characteristic polynomial of multiplication by the orbit function `coact a`
-on `A ⊗[R] H` has coinvariant coefficients, even when the action has stabilizers. -/
+/-- The reversed characteristic polynomial of multiplication by the orbit function
+$`\operatorname{coact}(a)` on $`A \otimes_{R} H` has coinvariant coefficients, even when the action
+has stabilizers. -/
 theorem coeff_projectiveCharpolyRev_lmul_coact_mem_coinvariants (a : A) (i : ℕ) :
     (LinearMap.projectiveCharpolyRev
       (Algebra.lmul A (A ⊗[R] H) (Comodule.coact a))).coeff i ∈ coinvariants R H A := by

@@ -9,59 +9,66 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Torus
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.RootSubgroup.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Diagonal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The diagonal torus of the symplectic group scheme
 
 This file promotes the diagonal symplectic matrices
 
-```text
+```
 diag(t₀, …, tₘ₋₁, t₀⁻¹, …, tₘ₋₁⁻¹)
 ```
 
-to a morphism from the rank-`m` split torus to `Sp₂ₘ` over an arbitrary commutative base
-ring. The construction is made simultaneously in the functor-of-points, coordinate-Hopf-algebra,
-and affine-group-scheme models. On algebra-valued points it is injective, natural in the value
-algebra, and conjugates each symplectic root subgroup through its standard root character.
+to a morphism from the rank-$`m` split torus to $`\operatorname{Sp}_{2m}` over an arbitrary
+commutative base ring. The construction is made simultaneously in the functor-of-points,
+coordinate-Hopf-algebra, and affine-group-scheme models. On algebra-valued points it is injective,
+natural in the value algebra, and conjugates each symplectic root subgroup through its standard root
+character.
 
-This is the torus and pinning-equation part of the standard type-`C` pinning. The coordinate
+This is the torus and pinning-equation part of the standard type-$`C` pinning. The coordinate
 morphism is surjective; its closed-subgroup interpretation is developed in
-`TauCeti.Algebra.AlgebraicGroup.Symplectic.DiagonalTorus.ClosedImmersion`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Symplectic.DiagonalTorus.ClosedImmersion`.
 
 ## Main definitions
 
-* `TauCeti.Symplectic.diagonalTorusPoints`: the diagonal-torus homomorphism on algebra-valued
-  points.
-* `TauCeti.Symplectic.diagonalTorusCoordinateMap`: the corresponding coordinate Hopf-algebra map.
-* `TauCeti.Symplectic.diagonalTorusWeight`: the integral weights of the paired coordinates.
-* `TauCeti.Symplectic.diagonalTorus`: the group-scheme morphism from the split torus to `Sp₂ₘ`.
+* {forward}`TauCeti.Symplectic.diagonalTorusPoints`: the diagonal-torus homomorphism on
+  algebra-valued points.
+* {forward}`TauCeti.Symplectic.diagonalTorusCoordinateMap`: the corresponding coordinate
+  Hopf-algebra map.
+* {forward}`TauCeti.Symplectic.diagonalTorusWeight`: the integral weights of the paired coordinates.
+* {forward}`TauCeti.Symplectic.diagonalTorus`: the group-scheme morphism from the split torus to
+  $`\operatorname{Sp}_{2m}`.
 
 ## Main results
 
-* `TauCeti.Symplectic.pointsMulEquiv_diagonalTorusPoints`: the point map is the standard diagonal
-  symplectic matrix.
-* `TauCeti.Symplectic.diagonalTorusPoints_injective` and
-  `TauCeti.Symplectic.mapValue_diagonalTorusPoints`: injectivity and naturality.
-* `TauCeti.Symplectic.diagonalTorusPoints_mul_rootSubgroupPoints_mul_inv`: the pinning equation on
-  every root subgroup.
-* `TauCeti.Symplectic.coordinateMap_comp_diagonalTorusCoordinateMap`: the ambient weight-torus
-  comparison.
-* `TauCeti.Symplectic.coordinateMap_comp_diagonalTorusCoordinateMap_X_castAdd`,
-  `TauCeti.Symplectic.coordinateMap_comp_diagonalTorusCoordinateMap_X_addNat`, and
-  `TauCeti.Symplectic.coordinateMap_comp_diagonalTorusCoordinateMap_X_of_ne`: the coordinate-map
-  formulas on ambient generic matrix entries.
-* `TauCeti.Symplectic.diagonalTorusCoordinateMap_baseChange`: compatibility with scalar extension.
-* `TauCeti.Symplectic.schemePointsMulEquiv_diagonalTorus` and
-  `TauCeti.Symplectic.schemePointsMulEquiv_diagonalTorus_mul_rootSubgroup_mul_inv`: the
+* {forward}`TauCeti.Symplectic.pointsMulEquiv_diagonalTorusPoints`: the point map is the standard
+  diagonal symplectic matrix.
+* {forward}`TauCeti.Symplectic.diagonalTorusPoints_injective` and
+  {forward}`TauCeti.Symplectic.mapValue_diagonalTorusPoints`: injectivity and naturality.
+* {forward}`TauCeti.Symplectic.diagonalTorusPoints_mul_rootSubgroupPoints_mul_inv`: the pinning
+  equation on every root subgroup.
+* {forward}`TauCeti.Symplectic.coordinateMap_comp_diagonalTorusCoordinateMap`: the ambient
+  weight-torus comparison.
+* {forward}`TauCeti.Symplectic.coordinateMap_comp_diagonalTorusCoordinateMap_X_castAdd`,
+  {forward}`TauCeti.Symplectic.coordinateMap_comp_diagonalTorusCoordinateMap_X_addNat`, and
+  {forward}`TauCeti.Symplectic.coordinateMap_comp_diagonalTorusCoordinateMap_X_of_ne`: the
+  coordinate-map formulas on ambient generic matrix entries.
+* {forward}`TauCeti.Symplectic.diagonalTorusCoordinateMap_baseChange`: compatibility with scalar
+  extension.
+* {forward}`TauCeti.Symplectic.schemePointsMulEquiv_diagonalTorus` and
+  {forward}`TauCeti.Symplectic.schemePointsMulEquiv_diagonalTorus_mul_rootSubgroup_mul_inv`: the
   scheme-valued action and pinning equation.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §23 and §24.6.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §26.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §23 and §24.6.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §26.3.
 * The points-map, natural-transformation, coordinate-morphism, and relative-spectrum
   constructions follow the formal template in
-  `TauCeti.Algebra.AlgebraicGroup.GeneralLinear.DiagonalTorus.Basic`.
+  {module}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.DiagonalTorus.Basic`.
 
 -/
 
@@ -80,8 +87,9 @@ section Points
 
 variable {A : Type w} [CommRing A] [Algebra R A]
 
-/-- **The diagonal torus of `Sp₂ₘ` on algebra-valued points.** Under the split-torus and
-symplectic points equivalences it is the standard diagonal matrix with paired inverse entries. -/
+/-- *The diagonal torus of $`\operatorname{Sp}_{2m}` on algebra-valued points.* Under the
+split-torus and symplectic points equivalences it is the standard diagonal matrix with paired
+inverse entries. -/
 noncomputable def diagonalTorusPoints :
     WithConv (MonoidAlgebra R (Multiplicative (ULift.{u} (Fin m) →₀ ℤ)) →ₐ[R] A) →*
       WithConv (coordinateHopfAlgebra R m →ₐ[R] A) :=
@@ -136,7 +144,7 @@ theorem mapValue_diagonalTorusPoints (f : A →ₐ[R] B)
     SplitTorus.pointsMulEquiv (AlgHom.mapValue f t) (ULift.up i)
   exact (SplitTorus.pointsMulEquiv_mapValue f t (ULift.up i)).symm
 
-/-- **The symplectic pinning equation on algebra-valued points.** Conjugation by a diagonal-torus
+/-- *The symplectic pinning equation on algebra-valued points.* Conjugation by a diagonal-torus
 point scales the parameter of every standard root subgroup by its root character. -/
 theorem diagonalTorusPoints_mul_rootSubgroupPoints_mul_inv
     (root : GLSymplecticFin.RootSubgroupIndex m)
@@ -173,7 +181,7 @@ noncomputable def diagonalTorusPointsMap :
     ext t
     exact (mapValue_diagonalTorusPoints f.hom t).symm
 
-/-- The component of the natural diagonal-torus map is `diagonalTorusPoints`. -/
+/-- The component of the natural diagonal-torus map is {name}`diagonalTorusPoints`. -/
 @[simp]
 theorem diagonalTorusPointsMap_app (A : CommAlgCat.{w} R) :
     (diagonalTorusPointsMap (R := R) (m := m)).app A =
@@ -208,7 +216,7 @@ theorem mapPointsFunctor_diagonalTorusCoordinateMap :
           HopfAlgebra.pointsFunctor (R := R) (H := coordinateHopfAlgebra R m)) :=
   CommHopfAlgCat.mapPointsFunctor_homOfPointsMap _
 
-/-- On every value algebra, the coordinate morphism induces `diagonalTorusPoints`. -/
+/-- On every value algebra, the coordinate morphism induces {name}`diagonalTorusPoints`. -/
 @[simp]
 theorem mapPointsFunctor_diagonalTorusCoordinateMap_app
     (A : CommAlgCat.{w} R)
@@ -332,8 +340,9 @@ theorem coordinateMap_comp_diagonalTorusCoordinateMap_X_of_ne
   simp [diagonalTorusGenericMatrix, GLSymplecticFin.coe_diagonal,
       Matrix.GeneralLinearGroup.coe_diagonal_apply_apply, hij]
 
-/-- The standard weights of the paired diagonal torus: `εᵢ` in the first block and
-`-εᵢ` in the second block. These are integral characters, irrespective of the base ring. -/
+/-- The standard weights of the paired diagonal torus: $`\varepsilon_i` in the first block and
+$`-\varepsilon_i` in the second block. These are integral characters, irrespective of the base ring.
+-/
 noncomputable def diagonalTorusWeight : (Fin m ⊕ Fin m) → ULift.{u} (Fin m) →₀ ℤ
   | .inl i => Finsupp.single (ULift.up i) 1
   | .inr i => -Finsupp.single (ULift.up i) 1
@@ -370,8 +379,8 @@ theorem coordinateMap_comp_diagonalTorusCoordinateMap :
   · rw [coordinateMap_comp_diagonalTorusCoordinateMap_X_of_ne _ _ hij]
     simp [hij]
 
-/-- The coordinate restriction from `Sp₂ₘ` to its diagonal torus is surjective over every
-commutative base ring. -/
+/-- The coordinate restriction from $`\operatorname{Sp}_{2m}` to its diagonal torus is surjective
+over every commutative base ring. -/
 theorem diagonalTorusCoordinateMap_surjective :
     Function.Surjective (diagonalTorusCoordinateMap (R := R) (m := m)).hom := by
   have hspan : Submodule.span ℤ
@@ -390,7 +399,7 @@ theorem diagonalTorusCoordinateMap_surjective :
   simp only [_root_.CommHopfAlgCat.hom_comp, BialgHom.coe_comp] at hsurj
   exact hsurj.of_comp
 
-/-- **The symplectic diagonal-torus coordinate morphism commutes with base change.** -/
+/-- *The symplectic diagonal-torus coordinate morphism commutes with base change.* -/
 theorem diagonalTorusCoordinateMap_baseChange
     (R K : Type u) [CommRing R] [CommRing K] [Algebra R K] :
     (coordinateHopfAlgebraBaseChangeIso R K m).inv ≫
@@ -419,8 +428,8 @@ theorem diagonalTorusCoordinateMap_baseChange
   exact GeneralLinear.weightTorusBaseChangeCoordinateMap_eq R K
     (fun i : Fin (m + m) => ⇑(diagonalTorusWeight (finSumFinEquiv.symm i)))
 
-/-- **The diagonal torus of `Sp₂ₘ` as a group-scheme morphism** from the rank-`m` split
-torus. -/
+/-- *The diagonal torus of $`\operatorname{Sp}_{2m}` as a group-scheme morphism* from the
+rank-{lean}`m` split torus. -/
 noncomputable def diagonalTorus :
     SplitTorus.groupScheme R (ULift.{u} (Fin m)) ⟶ groupScheme R m :=
   eqToHom
@@ -474,7 +483,7 @@ private lemma groupSchemePointMulEquiv_comp_diagonalTorus
     _ = _ := congrArg (groupSchemePointMulEquiv m A)
       (mapPointsFunctor_diagonalTorusCoordinateMap_app (CommAlgCat.of R A) q)
 
-/-- **The symplectic diagonal torus on scheme-valued points** is the standard paired diagonal
+/-- *The symplectic diagonal torus on scheme-valued points* is the standard paired diagonal
 matrix. -/
 -- Not `@[simp]`: the reducible symplectic `groupScheme` target prevents this statement from being
 -- in simp normal form.
@@ -498,7 +507,7 @@ theorem schemePointsMulEquiv_diagonalTorus
     schemePointsMulEquiv_groupSchemePointMulEquiv,
     pointsMulEquiv_diagonalTorusPoints, hsource]
 
-/-- **The symplectic pinning equation on scheme-valued points.** Conjugating a root-subgroup
+/-- *The symplectic pinning equation on scheme-valued points.* Conjugating a root-subgroup
 point by a diagonal-torus point scales its additive parameter by the corresponding root
 character. -/
 theorem schemePointsMulEquiv_diagonalTorus_mul_rootSubgroup_mul_inv

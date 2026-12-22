@@ -7,13 +7,16 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Derived.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Solvable.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solvability and the derived closed subgroup
 
-Let `H` be a commutative Hopf algebra. Its derived closed subgroup has coordinate algebra
-`H / CommHopfAlgCat.derivedDefiningIdeal H`. This file proves, over any commutative base and at
-every commutative value algebra, that the point group of `H` is solvable exactly when the point
+Let $`H` be a commutative Hopf algebra. Its derived closed subgroup has coordinate algebra
+$`H / \operatorname{derivedDefiningIdeal}(H)`. This file proves, over any commutative base and at
+every commutative value algebra, that the point group of $`H` is solvable exactly when the point
 group of any closed subgroup containing the derived subgroup is solvable. The derived-subgroup
 and geometric-points statements are immediate specializations.
 
@@ -25,17 +28,18 @@ pointwise commutator subgroup and the points of the derived group is needed.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.isSolvable_points_iff_of_le_derivedDefiningIdeal`: over any
+* {forward}`TauCeti.CommHopfAlgCat.isSolvable_points_iff_of_le_derivedDefiningIdeal`: over any
   commutative base and value algebra, the point group is solvable exactly when any closed subgroup
   containing the derived subgroup has a solvable point group.
-* `TauCeti.CommHopfAlgCat.isSolvable_points_iff_derived`: the derived-subgroup specialization.
-* `TauCeti.geometricallySolvablePointsCommHopfAlgProperty_iff_derived`: geometric-point
+* {forward}`TauCeti.CommHopfAlgCat.isSolvable_points_iff_derived`: the derived-subgroup
+  specialization.
+* {forward}`TauCeti.geometricallySolvablePointsCommHopfAlgProperty_iff_derived`: geometric-point
   solvability is equivalent to geometric-point solvability of the derived closed subgroup.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, Section 2.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, Section 2.4.
 
 This comparison passes solvability between a geometric group and its derived subgroup, and is used
 when reducing arguments by derived length.
@@ -132,7 +136,7 @@ theorem geometricallySolvablePointsCommHopfAlgProperty_iff_of_le_derivedDefining
     (CommAlgCat.of k (AlgebraicClosure k))
 
 /-- An affine group has solvable geometric points if and only if its derived closed subgroup does.
-This is `CommHopfAlgCat.isSolvable_points_iff_derived` specialized to
+This is {name}`CommHopfAlgCat.isSolvable_points_iff_derived` specialized to
 algebraic-closure-valued points. -/
 theorem geometricallySolvablePointsCommHopfAlgProperty_iff_derived
     (k : Type u) [Field k] (H : CommHopfAlgCat.{v} k) :

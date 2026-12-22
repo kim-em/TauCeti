@@ -20,6 +20,8 @@ import TauCeti.Algebra.Lie.Solvable.Basic
 import TauCeti.RingTheory.RingHom.FaithfullyFlat
 import Mathlib.Algebra.Lie.CartanCriterion
 
+set_option doc.verso true
+
 /-!
 # Semisimplicity of the quotient of a reductive group by its center
 
@@ -33,12 +35,14 @@ the center of the source Lie algebra, which is its solvable radical. The target 
 therefore has zero radical. Scalar extension of the given homomorphism and its kernel then
 gives the result over the original field, without a splitting hypothesis.
 
-The proof uses `Center.Lie`, `Reductive.Lie`, `LieIdeal.radical_map_eq`, and Cartier's theorem.
+The proof uses {module}`TauCeti.Algebra.AlgebraicGroup.Center.Lie`,
+{module}`TauCeti.Algebra.AlgebraicGroup.Reductive.Lie`, {name}`LieIdeal.radical_map_eq`, and
+Cartier's theorem.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 19, 21 and 22.
-* A. Borel, *Linear Algebraic Groups*, §14.2.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 19, 21 and 22.
+* A. Borel, _Linear Algebraic Groups_, §14.2.
 -/
 
 public section

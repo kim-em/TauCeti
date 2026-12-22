@@ -18,37 +18,41 @@ import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.AffineQuotient
 import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Induction
 import TauCeti.Algebra.AlgebraicGroup.VectorExtension.KernelAction
 import TauCeti.Algebra.AlgebraicGroup.VectorExtension.Splitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting the unipotent radical
 
-Let `G` be an affine group of finite type over an algebraically closed field of characteristic zero,
-with unipotent radical `U = R_u(G)`. If `G ⧸ U` is linearly reductive, the quotient homomorphism
-`G → G ⧸ U` has a section that is a homomorphism of affine groups, so `U` has a complement: a closed
-subgroup of `G` that maps isomorphically onto `G ⧸ U`. If `G` is connected and solvable, `G ⧸ U` is
-a torus and the complement is a maximal torus.
+Let $`G` be an affine group of finite type over an algebraically closed field of characteristic
+zero, with unipotent radical $`U = R_u(G)`. If $`G / U` is linearly reductive, the quotient
+homomorphism $`G \to G / U` has a section that is a homomorphism of affine groups, so $`U` has a
+complement: a closed subgroup of $`G` that maps isomorphically onto $`G / U`. If $`G` is connected
+and solvable, $`G / U` is a torus and the complement is a maximal torus.
 
-The proof is by induction along the centre of `U`
-(`TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalCenter_induction`). Let `N` be the reduced
-connected centre of `U` and `Q = G ⧸ N`. Then `R_u(Q) = U ⧸ N`, so by induction `G ⧸ U` lifts to a
-closed subgroup `M` of `Q`. The inverse image of `M` in `G` is an extension of `M` by the vector
-group `N` (`TauCeti.CommHopfAlgCat.isShortExact_quotientMap`), which splits as `M` is linearly
-reductive
-(`TauCeti.CommHopfAlgCat.IsShortExact.exists_comp_eq_id_of_linearlyReductive`).
+The proof is by induction along the centre of $`U`
+({name}`TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalCenter_induction`). Let $`N` be the reduced
+connected centre of $`U` and $`Q = G / N`. Then $`R_u(Q) = U / N`, so by induction $`G / U` lifts to
+a closed subgroup $`M` of $`Q`. The inverse image of $`M` in $`G` is an extension of $`M` by the
+vector group $`N` ({name}`TauCeti.CommHopfAlgCat.isShortExact_quotientMap`), which splits as $`M` is
+linearly reductive
+({name}`TauCeti.CommHopfAlgCat.IsShortExact.exists_comp_eq_id_of_linearlyReductive`).
 
 ## Main declarations
 
-In the `TauCeti.FiniteTypeCommHopfAlgCat` namespace:
+In the {name}`TauCeti.FiniteTypeCommHopfAlgCat` namespace:
 
-* `exists_comp_eq_id_of_linearlyReductive`: a quotient homomorphism onto a linearly reductive group
-  whose kernel is the unipotent radical has a section.
-* `exists_isIso_coinvariantsι_unipotentRadical_comp_mkQuotient`: if `G ⧸ R_u(G)` is linearly
-  reductive, the unipotent radical has a complement.
+* {forward (full := TauCeti.FiniteTypeCommHopfAlgCat.exists_comp_eq_id_of_linearlyReductive)}`exists_comp_eq_id_of_linearlyReductive`:
+  a quotient homomorphism onto a linearly reductive group whose kernel is the unipotent radical has
+  a section.
+* {forward (full := TauCeti.FiniteTypeCommHopfAlgCat.exists_isIso_coinvariantsι_unipotentRadical_comp_mkQuotient)}`exists_isIso_coinvariantsι_unipotentRadical_comp_mkQuotient`:
+  if $`G / R_u(G)` is linearly reductive, the unipotent radical has a complement.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 16.33(d), p. 336.
-* G. D. Mostow, *Fully reducible subgroups of algebraic groups*, Amer. J. Math. 78 (1956), 200–221.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 16.33(d), p. 336.
+* G. D. Mostow, _Fully reducible subgroups of algebraic groups_, Amer. J. Math. 78 (1956), 200–221.
 -/
 
 public section
@@ -65,11 +69,12 @@ variable {k : Type u} [Field k] [IsAlgClosed k] [CharZero k]
 
 namespace FiniteTypeCommHopfAlgCat
 
-/-- **A quotient by the unipotent radical splits if it is linearly reductive.** Let `G` be an affine
-group of finite type over an algebraically closed field of characteristic zero, and let
-`G → Spec D` be a quotient homomorphism onto a linearly reductive group whose kernel is the
-unipotent radical, in coordinates an injective morphism `p : D ⟶ O(G)`. Then it has a section that
-is a homomorphism of affine groups, in coordinates a morphism `q` with `p ≫ q = 𝟙 D`. -/
+/-- *A quotient by the unipotent radical splits if it is linearly reductive.* Let {lean}`G` be an
+affine group of finite type over an algebraically closed field of characteristic zero, and let
+$`G \to \operatorname{Spec} D` be a quotient homomorphism onto a linearly reductive group whose
+kernel is the unipotent radical, in coordinates an injective morphism $`p : D \longrightarrow O(G)`.
+Then it has a section that is a homomorphism of affine groups, in coordinates a morphism $`q` with
+$`p \gg q = 𝟙 D`. -/
 theorem exists_comp_eq_id_of_linearlyReductive (G : FiniteTypeCommHopfAlgCat.{u, u} k)
     {D : _root_.CommHopfAlgCat.{u} k} (hD : linearlyReductiveCommHopfAlgProperty k D)
     (p : D ⟶ G.obj) (hp : Function.Injective p.hom)
@@ -117,9 +122,9 @@ theorem exists_comp_eq_id_of_linearlyReductive (G : FiniteTypeCommHopfAlgCat.{u,
     refine ⟨CommHopfAlgCat.mkQuotient G.obj (J.map π.hom) ≫ q, ?_⟩
     simpa [he] using hq
 
-/-- **The unipotent radical has a complement** if the quotient by it is linearly reductive, over an
-algebraically closed field of characteristic zero: some Hopf ideal `J` cuts out a closed subgroup
-that maps isomorphically onto `G ⧸ R_u(G)`. -/
+/-- *The unipotent radical has a complement* if the quotient by it is linearly reductive, over an
+algebraically closed field of characteristic zero: some Hopf ideal $`J` cuts out a closed subgroup
+that maps isomorphically onto $`G / R_u(G)`. -/
 theorem exists_isIso_coinvariantsι_unipotentRadical_comp_mkQuotient
     (G : FiniteTypeCommHopfAlgCat.{u, u} k) :
     letI := (isNormal_unipotentRadicalDefiningIdeal G).isHopfSubalgebra_coinvariants.hopfAlgebra

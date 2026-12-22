@@ -10,49 +10,57 @@ public import TauCeti.Algebra.AlgebraicGroup.Symplectic.Similitude
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.Basic
 import TauCeti.Algebra.AlgebraicGroup.Symplectic.Smooth
 import TauCeti.RingTheory.RingHom.FaithfullyFlat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The exact sequence `1 → Sp₂ₘ → GSp₂ₘ → 𝔾_m → 1`
+# The exact sequence $`1 \to \mathrm{Sp}_{2m} \to \mathrm{GSp}_{2m} \to \mathbb{G}_m \to 1`
 
-Over every commutative ring `R`, the multiplier `ν : GSp₂ₘ → 𝔾_m` of the symplectic similitude
-group scheme is faithfully flat, and its scheme-theoretic kernel is `Sp₂ₘ`, so that
+Over every commutative ring $`R`, the multiplier $`\nu : \mathrm{GSp}_{2m} \to \mathbb{G}_m` of the
+symplectic similitude group scheme is faithfully flat, and its scheme-theoretic kernel is
+$`\mathrm{Sp}_{2m}`, so that
 
-```text
-1 → Sp₂ₘ → GSp₂ₘ → 𝔾_m → 1
+$$`1 \to \mathrm{Sp}_{2m} \to \mathrm{GSp}_{2m} \to \mathbb{G}_m \to 1`
+
+is a short exact sequence of affine groups over $`R`
+({forward}`TauCeti.SymplecticSimilitude.isShortExact_multiplierCoordinateMap`). The kernel is
+identified in general for the similitudes of any constant form
+({name}`TauCeti.ConstantFormSimilitude.multiplierKernelCoordinateIso`); this file proves that $`\nu`
+is a quotient map.
+
+The multiplier has a section on points, $`r \mapsto (\mu(r), r)` for the Siegel cocharacter $`\mu`
+({name}`TauCeti.SymplecticSimilitude.siegelCocharacterPoints`). Hence
+$`(h, r) \mapsto (r, h \mu(r)^{-1})` is an isomorphism of $`R`-schemes
+$`\mathrm{GSp}_{2m} \cong \mathbb{G}_m \times \mathrm{Sp}_{2m}` over $`\mathbb{G}_m`, with inverse
+$`(r, g) \mapsto (g \mu(r), r)`. It is not a homomorphism of groups. On coordinate rings it is an
+$`R`-algebra isomorphism
+
 ```
-
-is a short exact sequence of affine groups over `R`
-(`TauCeti.SymplecticSimilitude.isShortExact_multiplierCoordinateMap`). The kernel is identified in
-general for the similitudes of any constant form
-(`TauCeti.ConstantFormSimilitude.multiplierKernelCoordinateIso`); this file proves that `ν` is a
-quotient map.
-
-The multiplier has a section on points, `r ↦ (μ(r), r)` for the Siegel cocharacter `μ`
-(`TauCeti.SymplecticSimilitude.siegelCocharacterPoints`). Hence `(h, r) ↦ (r, h μ(r)⁻¹)` is an
-isomorphism of `R`-schemes `GSp₂ₘ ≅ 𝔾_m × Sp₂ₘ` over `𝔾_m`, with inverse `(r, g) ↦ (g μ(r), r)`.
-It is not a homomorphism of groups. On coordinate rings it is an `R`-algebra isomorphism
-
-```text
 R[T, T⁻¹] ⊗[R] O(Sp₂ₘ) ≃ O(GSp₂ₘ)
 ```
 
 restricting to the multiplier coordinate morphism on the first factor
-(`TauCeti.SymplecticSimilitude.tensorCoordinateAlgEquiv`). Since `O(Sp₂ₘ)` is faithfully flat
-over `R` (`TauCeti.Symplectic.instFaithfullyFlatCoordinateHopfAlgebra`), base change makes
-`R[T, T⁻¹] ⊗[R] O(Sp₂ₘ)` faithfully flat over `R[T, T⁻¹]`, and so `ν` is faithfully flat.
+({forward}`TauCeti.SymplecticSimilitude.tensorCoordinateAlgEquiv`). Since $`O(\mathrm{Sp}_{2m})` is
+faithfully flat over $`R` ({name}`TauCeti.Symplectic.instFaithfullyFlatCoordinateHopfAlgebra`), base
+change makes $`R[T, T^{-1}] \otimes_R O(\mathrm{Sp}_{2m})` faithfully flat over $`R[T, T^{-1}]`, and
+so $`\nu` is faithfully flat.
 
 ## Main declarations
 
-* `TauCeti.SymplecticSimilitude.tensorCoordinateAlgEquiv`: `R[T, T⁻¹] ⊗[R] O(Sp₂ₘ) ≃ O(GSp₂ₘ)`,
-  computed on points by `hopfIdealPointsSubgroupMulEquiv_comp_tensorCoordinateAlgEquiv_includeRight`
-  and `pointsMulEquiv_comp_tensorCoordinateAlgEquiv_symm`.
-* `TauCeti.SymplecticSimilitude.faithfullyFlat_multiplierCoordinateMap`: `ν` is faithfully flat.
-* `TauCeti.SymplecticSimilitude.isShortExact_multiplierCoordinateMap`: the exact sequence
-  `1 → Sp₂ₘ → GSp₂ₘ → 𝔾_m → 1`.
+* {forward}`TauCeti.SymplecticSimilitude.tensorCoordinateAlgEquiv`:
+  $`R[T, T^{-1}] \otimes_R O(\mathrm{Sp}_{2m}) \simeq O(\mathrm{GSp}_{2m})`, computed on points by
+  {forward (full := TauCeti.SymplecticSimilitude.hopfIdealPointsSubgroupMulEquiv_comp_tensorCoordinateAlgEquiv_includeRight)}`hopfIdealPointsSubgroupMulEquiv_comp_tensorCoordinateAlgEquiv_includeRight`
+  and
+  {forward (full := TauCeti.SymplecticSimilitude.pointsMulEquiv_comp_tensorCoordinateAlgEquiv_symm)}`pointsMulEquiv_comp_tensorCoordinateAlgEquiv_symm`.
+* {forward}`TauCeti.SymplecticSimilitude.faithfullyFlat_multiplierCoordinateMap`: $`\nu` is
+  faithfully flat.
+* {forward}`TauCeti.SymplecticSimilitude.isShortExact_multiplierCoordinateMap`: the exact sequence
+  $`1 \to \mathrm{Sp}_{2m} \to \mathrm{GSp}_{2m} \to \mathbb{G}_m \to 1`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §5.c for exact sequences of algebraic groups.
+* J. S. Milne, _Algebraic Groups_ (2017), §5.c for exact sequences of algebraic groups.
 -/
 
 public section
@@ -66,14 +74,14 @@ namespace TauCeti.SymplecticSimilitude
 
 universe u
 
-/-! ### The coordinate ring of `GSp₂ₘ` as a tensor product -/
+/-! ### The coordinate ring of $`\mathrm{GSp}_{2m}` as a tensor product -/
 
 section Coordinate
 
 variable (R : Type u) [CommRing R] (m : ℕ)
 
 variable {R m} in
-/-- `(h, r) ↦ h μ(r)⁻¹` sends `GSp₂ₘ(A)` to `Sp₂ₘ(A)`. -/
+/-- $`(h, r) \mapsto h \mu(r)^{-1}` sends $`\mathrm{GSp}_{2m}(A)` to $`\mathrm{Sp}_{2m}(A)`. -/
 private theorem fst_mul_siegelCocharacter_inv_mem {A : Type*} [CommRing A] [Algebra R A]
     (p : pointsSubgroup R m A) :
     (p : GL (Fin (m + m)) A × Aˣ).1 * siegelCocharacterFin m (p : GL (Fin (m + m)) A × Aˣ).2⁻¹ ∈
@@ -90,7 +98,8 @@ private theorem fst_mul_siegelCocharacter_inv_mem {A : Type*} [CommRing A] [Alge
   rwa [ConstantForm.hopfIdealPointsSubgroup_definingHopfIdeal]
 
 variable {R m} in
-/-- `(g, r) ↦ (g μ(r), r)` sends `Sp₂ₘ(A) × Aˣ` to `GSp₂ₘ(A)`. -/
+/-- $`(g, r) \mapsto (g \mu(r), r)` sends $`\mathrm{Sp}_{2m}(A) \times A^\times` to
+$`\mathrm{GSp}_{2m}(A)`. -/
 private theorem mul_siegelCocharacter_mem {A : Type*} [CommRing A] [Algebra R A]
     {g : GL (Fin (m + m)) A}
     (hg : g ∈ GeneralLinear.hopfIdealPointsSubgroup (m + m) (Symplectic.definingHopfIdeal R m) A)
@@ -100,25 +109,27 @@ private theorem mul_siegelCocharacter_mem {A : Type*} [CommRing A] [Algebra R A]
   have h := (pointsSubgroup R m A).mul_mem hg (siegelCocharacterPoints R m A r).property
   rwa [coe_siegelCocharacterPoints, Prod.mk_mul_mk, one_mul] at h
 
-/-- The universal point of `GSp₂ₘ`: the similitude `(h, r)` with values in `O(GSp₂ₘ)` given by the
-identity of `O(GSp₂ₘ)`. -/
+/-- The universal point of $`\mathrm{GSp}_{2m}`: the similitude $`(h, r)` with values in
+$`O(\mathrm{GSp}_{2m})` given by the identity of $`O(\mathrm{GSp}_{2m})`. -/
 private noncomputable abbrev universalPoint :
     pointsSubgroup R m (coordinateHopfAlgebra R m) :=
   pointsMulEquiv R m (coordinateHopfAlgebra R m) (toConv (AlgHom.id R (coordinateHopfAlgebra R m)))
 
-/-- The coordinate morphism of `GSp₂ₘ → Sp₂ₘ`, `(h, r) ↦ h μ(r)⁻¹`. -/
+/-- The coordinate morphism of $`\mathrm{GSp}_{2m} \to \mathrm{Sp}_{2m}`,
+$`(h, r) \mapsto h \mu(r)^{-1}`. -/
 private noncomputable def toSymplectic :
     Symplectic.coordinateHopfAlgebra R m →ₐ[R] coordinateHopfAlgebra R m :=
   ((GeneralLinear.hopfIdealPointsSubgroupMulEquiv (m + m) (Symplectic.definingHopfIdeal R m)
       (CommAlgCat.of R (coordinateHopfAlgebra R m))).symm
     ⟨_, fst_mul_siegelCocharacter_inv_mem (universalPoint R m)⟩).ofConv
 
-/-- The universal unit of `R[T, T⁻¹] ⊗[R] O(Sp₂ₘ)`, the image of `T`. -/
+/-- The universal unit of $`R[T, T^{-1}] \otimes_R O(\mathrm{Sp}_{2m})`, the image of $`T`. -/
 private noncomputable abbrev tensorUnit :
     (R[T;T⁻¹] ⊗[R] Symplectic.coordinateHopfAlgebra R m)ˣ :=
   laurentEvalEquiv.symm (Algebra.TensorProduct.includeLeft (S := R))
 
-/-- The coordinate morphism of `𝔾_m × Sp₂ₘ → GSp₂ₘ`, `(r, g) ↦ (g μ(r), r)`. -/
+/-- The coordinate morphism of $`\mathbb{G}_m \times \mathrm{Sp}_{2m} \to \mathrm{GSp}_{2m}`,
+$`(r, g) \mapsto (g \mu(r), r)`. -/
 private noncomputable def fromTensor :
     coordinateHopfAlgebra R m →ₐ[R] R[T;T⁻¹] ⊗[R] Symplectic.coordinateHopfAlgebra R m :=
   ((pointsMulEquiv R m (R[T;T⁻¹] ⊗[R] Symplectic.coordinateHopfAlgebra R m)).symm
@@ -128,14 +139,15 @@ private noncomputable def fromTensor :
       (toConv Algebra.TensorProduct.includeRight)).property
     (tensorUnit R m)⟩).ofConv
 
-/-- The coordinate morphism of `GSp₂ₘ → 𝔾_m × Sp₂ₘ`, `(h, r) ↦ (r, h μ(r)⁻¹)`. -/
+/-- The coordinate morphism of $`\mathrm{GSp}_{2m} \to \mathbb{G}_m \times \mathrm{Sp}_{2m}`,
+$`(h, r) \mapsto (r, h \mu(r)^{-1})`. -/
 private noncomputable def toTensor :
     R[T;T⁻¹] ⊗[R] Symplectic.coordinateHopfAlgebra R m →ₐ[R] coordinateHopfAlgebra R m :=
   Algebra.TensorProduct.productMap
     (multiplierCoordinateMap R (m + m) (JFin m R)).hom.toAlgHom
     (toSymplectic R m)
 
-/-- On points, `toSymplectic` is `(h, r) ↦ h μ(r)⁻¹`. -/
+/-- On points, {name}`toSymplectic` is $`(h, r) \mapsto h \mu(r)^{-1}`. -/
 private theorem hopfIdealPointsSubgroupMulEquiv_comp_toSymplectic {A : Type u} [CommRing A]
     [Algebra R A] (f : coordinateHopfAlgebra R m →ₐ[R] A) :
     (GeneralLinear.hopfIdealPointsSubgroupMulEquiv (m + m) (Symplectic.definingHopfIdeal R m)
@@ -148,7 +160,7 @@ private theorem hopfIdealPointsSubgroupMulEquiv_comp_toSymplectic {A : Type u} [
     MulEquiv.apply_symm_apply, hf]
   simp [map_siegelCocharacterFin]
 
-/-- On points, `fromTensor` is `(r, g) ↦ (g μ(r), r)`. -/
+/-- On points, {name}`fromTensor` is $`(r, g) \mapsto (g \mu(r), r)`. -/
 private theorem pointsMulEquiv_comp_fromTensor {A : Type u} [CommRing A] [Algebra R A]
     (f : R[T;T⁻¹] ⊗[R] Symplectic.coordinateHopfAlgebra R m →ₐ[R] A) :
     (pointsMulEquiv R m A (toConv (f.comp (fromTensor R m))) : GL (Fin (m + m)) A × Aˣ) =
@@ -161,8 +173,8 @@ private theorem pointsMulEquiv_comp_fromTensor {A : Type u} [CommRing A] [Algebr
     laurentEvalEquiv_symm_comp]
   simp only [Prod.map_apply, map_mul, map_siegelCocharacterFin, AlgHom.toRingHom_toMonoidHom]
 
-/-- The multiplier coordinate morphism, read as a unit of `O(GSp₂ₘ)`, is the multiplier of the
-universal point. -/
+/-- The multiplier coordinate morphism, read as a unit of $`O(\mathrm{GSp}_{2m})`, is the multiplier
+of the universal point. -/
 private theorem laurentEvalEquiv_symm_multiplierCoordinateMap :
     laurentEvalEquiv.symm (multiplierCoordinateMap R (m + m) (JFin m R)).hom.toAlgHom =
       (universalPoint R m : GL (Fin (m + m)) (coordinateHopfAlgebra R m) ×
@@ -172,7 +184,8 @@ private theorem laurentEvalEquiv_symm_multiplierCoordinateMap :
   ext
   rw [laurentEvalEquiv_symm_apply, BialgHom.coe_toAlgHom, ← h]
 
-/-- `GSp₂ₘ → 𝔾_m × Sp₂ₘ → GSp₂ₘ` is the identity. -/
+/-- $`\mathrm{GSp}_{2m} \to \mathbb{G}_m \times \mathrm{Sp}_{2m} \to \mathrm{GSp}_{2m}` is the
+identity. -/
 private theorem toTensor_comp_fromTensor :
     (toTensor R m).comp (fromTensor R m) = AlgHom.id R _ := by
   apply ConstantFormSimilitude.coordinateHopfAlgebra_algHom_ext
@@ -182,7 +195,9 @@ private theorem toTensor_comp_fromTensor :
     laurentEvalEquiv_symm_multiplierCoordinateMap, mul_assoc, ← map_mul, inv_mul_cancel, map_one,
     mul_one]
 
-/-- `𝔾_m × Sp₂ₘ → GSp₂ₘ → 𝔾_m × Sp₂ₘ` is the identity. -/
+/-- The composite
+$`\mathbb{G}_m \times \mathrm{Sp}_{2m} \to \mathrm{GSp}_{2m} \to \mathbb{G}_m \times \mathrm{Sp}_{2m}`
+is the identity. -/
 private theorem fromTensor_comp_toTensor :
     (fromTensor R m).comp (toTensor R m) = AlgHom.id R _ := by
   have hL : ((fromTensor R m).comp (toTensor R m)).comp Algebra.TensorProduct.includeLeft =
@@ -205,17 +220,20 @@ private theorem fromTensor_comp_toTensor :
   simpa only [AlgHom.comp_apply, AlgHom.restrictScalars_apply, AlgHom.id_apply] using
     DFunLike.congr_fun hR x
 
-/-- **The coordinate ring of `GSp₂ₘ` is `R[T, T⁻¹] ⊗[R] O(Sp₂ₘ)`**: the coordinate isomorphism of
-the isomorphism of `R`-schemes `GSp₂ₘ ≅ 𝔾_m × Sp₂ₘ`, `(h, r) ↦ (r, h μ(r)⁻¹)`, whose inverse is
-`(r, g) ↦ (g μ(r), r)`. It is not an isomorphism of groups. On the first factor it is the
-multiplier coordinate morphism (`tensorCoordinateAlgEquiv_comp_includeLeft`). -/
+/-- *The coordinate ring of $`\mathrm{GSp}_{2m}` is $`R[T, T^{-1}] \otimes_R O(\mathrm{Sp}_{2m})`*:
+the coordinate isomorphism of the isomorphism of {lean}`R`-schemes
+$`\mathrm{GSp}_{2m} \cong \mathbb{G}_m \times \mathrm{Sp}_{2m}`,
+$`(h, r) \mapsto (r, h \mu(r)^{-1})`, whose inverse is $`(r, g) \mapsto (g \mu(r), r)`. It is not an
+isomorphism of groups. On the first factor it is the multiplier coordinate morphism
+({forward}`tensorCoordinateAlgEquiv_comp_includeLeft`). -/
 noncomputable def tensorCoordinateAlgEquiv :
     R[T;T⁻¹] ⊗[R] Symplectic.coordinateHopfAlgebra R m ≃ₐ[R] coordinateHopfAlgebra R m :=
   AlgEquiv.ofAlgHom (toTensor R m) (fromTensor R m) (toTensor_comp_fromTensor R m)
     (fromTensor_comp_toTensor R m)
 
-/-- On the Laurent factor, `tensorCoordinateAlgEquiv` is the multiplier coordinate morphism: the
-isomorphism `GSp₂ₘ ≅ 𝔾_m × Sp₂ₘ` lies over `𝔾_m`. -/
+/-- On the Laurent factor, {name}`tensorCoordinateAlgEquiv` is the multiplier coordinate morphism:
+the isomorphism $`\mathrm{GSp}_{2m} \cong \mathbb{G}_m \times \mathrm{Sp}_{2m}` lies over
+$`\mathbb{G}_m`. -/
 @[simp]
 theorem tensorCoordinateAlgEquiv_comp_includeLeft :
     (tensorCoordinateAlgEquiv R m).toAlgHom.comp Algebra.TensorProduct.includeLeft =
@@ -224,7 +242,9 @@ theorem tensorCoordinateAlgEquiv_comp_includeLeft :
   rw [tensorCoordinateAlgEquiv, AlgEquiv.toAlgHom_ofAlgHom, toTensor,
     Algebra.TensorProduct.productMap_left]
 
-/-- **On points, the `Sp₂ₘ` component of `GSp₂ₘ ≅ 𝔾_m × Sp₂ₘ` is `(h, r) ↦ h μ(r)⁻¹`.** -/
+/-- *On points, the $`\mathrm{Sp}_{2m}` component of
+$`\mathrm{GSp}_{2m} \cong \mathbb{G}_m \times \mathrm{Sp}_{2m}` is $`(h, r) \mapsto h \mu(r)^{-1}`.*
+-/
 theorem hopfIdealPointsSubgroupMulEquiv_comp_tensorCoordinateAlgEquiv_includeRight
     {A : Type u} [CommRing A] [Algebra R A] (f : coordinateHopfAlgebra R m →ₐ[R] A) :
     (GeneralLinear.hopfIdealPointsSubgroupMulEquiv (m + m) (Symplectic.definingHopfIdeal R m)
@@ -236,8 +256,9 @@ theorem hopfIdealPointsSubgroupMulEquiv_comp_tensorCoordinateAlgEquiv_includeRig
     Algebra.TensorProduct.productMap_right]
   exact hopfIdealPointsSubgroupMulEquiv_comp_toSymplectic R m f
 
-/-- **On points, the inverse of `GSp₂ₘ ≅ 𝔾_m × Sp₂ₘ` is `(r, g) ↦ (g μ(r), r)`**, for `r` the unit
-given by the Laurent factor and `g` the symplectic matrix given by the `Sp₂ₘ` factor. -/
+/-- *On points, the inverse of $`\mathrm{GSp}_{2m} \cong \mathbb{G}_m \times \mathrm{Sp}_{2m}` is
+$`(r, g) \mapsto (g \mu(r), r)`*, for $`r` the unit given by the Laurent factor and $`g` the
+symplectic matrix given by the $`\mathrm{Sp}_{2m}` factor. -/
 theorem pointsMulEquiv_comp_tensorCoordinateAlgEquiv_symm {A : Type u} [CommRing A] [Algebra R A]
     (f : R[T;T⁻¹] ⊗[R] Symplectic.coordinateHopfAlgebra R m →ₐ[R] A) :
     (pointsMulEquiv R m A (toConv (f.comp (tensorCoordinateAlgEquiv R m).symm.toAlgHom)) :
@@ -249,7 +270,8 @@ theorem pointsMulEquiv_comp_tensorCoordinateAlgEquiv_symm {A : Type u} [CommRing
   rw [tensorCoordinateAlgEquiv, AlgEquiv.ofAlgHom_symm, AlgEquiv.toAlgHom_ofAlgHom]
   exact pointsMulEquiv_comp_fromTensor R m f
 
-/-- **The multiplier `ν : GSp₂ₘ → 𝔾_m` is faithfully flat**, over every commutative ring. -/
+/-- *The multiplier $`\nu : \mathrm{GSp}_{2m} \to \mathbb{G}_m` is faithfully flat*, over every
+commutative ring. -/
 theorem faithfullyFlat_multiplierCoordinateMap :
     (multiplierCoordinateMap R (m + m) (JFin m R)).hom.toAlgHom.toRingHom.FaithfullyFlat := by
   have hL : (algebraMap R[T;T⁻¹]
@@ -264,9 +286,10 @@ theorem faithfullyFlat_multiplierCoordinateMap :
   rw [hν]
   exact hL.comp (RingHom.FaithfullyFlat.of_bijective (tensorCoordinateAlgEquiv R m).bijective)
 
-/-- **The exact sequence `1 → Sp₂ₘ → GSp₂ₘ → 𝔾_m → 1`**: over every commutative ring, the
-multiplier `ν : GSp₂ₘ → 𝔾_m` is faithfully flat and the inclusion `h ↦ (h, 1)` identifies `Sp₂ₘ`
-with its scheme-theoretic kernel. -/
+/-- *The exact sequence $`1 \to \mathrm{Sp}_{2m} \to \mathrm{GSp}_{2m} \to \mathbb{G}_m \to 1`*:
+over every commutative ring, the multiplier $`\nu : \mathrm{GSp}_{2m} \to \mathbb{G}_m` is
+faithfully flat and the inclusion $`h \mapsto (h, 1)` identifies $`\mathrm{Sp}_{2m}` with its
+scheme-theoretic kernel. -/
 theorem isShortExact_multiplierCoordinateMap :
     CommHopfAlgCat.IsShortExact (multiplierCoordinateMap R (m + m) (JFin m R))
       (kernelInclusionCoordinateMap R (m + m) (JFin m R)) :=

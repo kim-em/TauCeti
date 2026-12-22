@@ -8,61 +8,74 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.CounitPoints
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Naturality
 public import TauCeti.RingTheory.Derivation.Convolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Logarithmic derivatives of points and the gauge action
 
-Let `H` be a commutative Hopf algebra over `R`, the coordinate ring of an affine group `G`, and
-let `D` be an `R`-derivation of a commutative `R`-algebra `B`. A point `g ∈ G(B)`, an algebra map
-`H → B`, can be differentiated along `D`: the composite `D ∘ g` is a derivation of `H` at the
-point `g`. Translating it back to the identity by the convolution inverse gives the **right
-logarithmic derivative**
+Let $`H` be a commutative Hopf algebra over $`R`, the coordinate ring of an affine group $`G`, and
+let $`D` be an $`R`-derivation of a commutative $`R`-algebra $`B`. A point $`g \in G(B)`, an algebra
+map $`H \to B`, can be differentiated along $`D`: the composite $`D \circ g` is a derivation of $`H`
+at the point $`g`. Translating it back to the identity by the convolution inverse gives the *right
+logarithmic derivative*
 
-`dlog g = (D ∘ g) ⋆ g⁻¹`,
+$`\operatorname{dlog}(g) = (D \circ g) \star g^{-1}`,
 
-a derivation of `H` at the counit, that is, a tangent vector in `Lie(G) (B)`
-(`Derivation.pointRightLogDeriv`). For `G = GLₙ` this is the matrix `(Dg) g⁻¹`
-(`TauCeti.GeneralLinear.tangentMatrix_pointRightLogDeriv`), and for `G = 𝔾ₘ` it is `Du / u`
-(`TauCeti.MultiplicativeGroup.tangentLinearEquiv_pointRightLogDeriv`).
+a derivation of $`H` at the counit, that is, a tangent vector in $`\operatorname{Lie}(G)(B)`
+({forward}`Derivation.pointRightLogDeriv`). For $`G = \operatorname{GL}_n` this is the matrix
+$`(Dg) g^{-1}`
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Gauge")}`TauCeti.GeneralLinear.tangentMatrix_pointRightLogDeriv`),
+and for $`G = \mathbb{G}_m` it is $`Du / u`
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.MultiplicativeGroup.Gauge")}`TauCeti.MultiplicativeGroup.tangentLinearEquiv_pointRightLogDeriv`).
 
 The logarithmic derivative is a crossed homomorphism for the adjoint action,
-`dlog (g h) = dlog g + Ad g (dlog h)`, and it vanishes exactly on the horizontal points, those
-with `D ∘ g = 0`. Twisting the adjoint action by it gives the **gauge action**
+$`\operatorname{dlog}(g h) = \operatorname{dlog}(g) + \operatorname{Ad}(g, \operatorname{dlog}(h))`,
+and it vanishes exactly on the horizontal points, those with $`D \circ g = 0`. Twisting the adjoint
+action by it gives the *gauge action*
 
-`gauge g A = Ad g A - dlog g`
+$`\operatorname{gauge}(g, A) = \operatorname{Ad}(g, A) - \operatorname{dlog}(g)`
 
-of `G(B)` on tangent vectors `A`, which read as the connections `D + A` on the trivial
-`G`-torsor over `B` (`Derivation.pointGauge`). It is a left action,
-`gauge (g h) A = gauge g (gauge h A)`, and `g` carries `A` to `A'` exactly when `g` solves the
-linear differential equation `D ∘ g = g ⋆ A - A' ⋆ g`. Both constructions are natural in `B`
-along algebra maps intertwining the derivations.
+of $`G(B)` on tangent vectors $`A`, which read as the connections $`D + A` on the trivial
+$`G`-torsor over $`B` ({forward}`Derivation.pointGauge`). It is a left action,
+$`\operatorname{gauge}(g(h), A) = \operatorname{gauge}(g, \operatorname{gauge}(h, A))`, and $`g`
+carries $`A` to $`A'` exactly when $`g` solves the linear differential equation
+$`D \circ g = g \star A - A' \star g`. Both constructions are natural in $`B` along algebra maps
+intertwining the derivations.
 
-For `B = R⸨t⸩` and `D = d/dt`, this is the gauge action of the formal loop group `G(R⸨t⸩)` on
-connections `d + A dt` on the punctured formal disc, over every coefficient algebra `R`,
-nonreduced ones included.
+For $`B = R(\!(t)\!)` and $`D = d/dt`, this is the gauge action of the formal loop group
+$`G(R(\!(t)\!))` on connections $`d + A\,dt` on the punctured formal disc, over every coefficient
+algebra $`R`, nonreduced ones included.
 
 ## Main definitions
 
-* `Derivation.pointRightLogDeriv D g`: the right logarithmic derivative `(D ∘ g) ⋆ g⁻¹`.
-* `Derivation.pointGauge D g A`: the gauge action `Ad g A - dlog g`.
-* `Derivation.pointGaugeMulAction D`: the gauge action as a `MulAction`, installed locally.
-* `Derivation.pointGaugeStabilizer D A`: the stabilizer of the connection `D + A`.
+* {forward}`Derivation.pointRightLogDeriv` applied to $`D` and $`g`: the right logarithmic
+  derivative $`(D \circ g) \star g^{-1}`.
+* {forward}`Derivation.pointGauge` applied to $`D`, $`g` and $`A`: the gauge action
+  $`\operatorname{Ad}(g, A) - \operatorname{dlog}(g)`.
+* {forward}`Derivation.pointGaugeMulAction` applied to $`D`: the gauge action as a
+  {name}`MulAction`, installed locally.
+* {forward}`Derivation.pointGaugeStabilizer` applied to $`D` and $`A`: the stabilizer of the
+  connection $`D + A`.
 
 ## Main results
 
-* `Derivation.pointRightLogDeriv_mul`: the crossed-homomorphism law.
-* `Derivation.pointRightLogDeriv_eq_zero_iff`: `dlog g = 0` exactly when `D ∘ g = 0`.
-* `Derivation.mapValue_pointRightLogDeriv`, `Derivation.mapValue_pointGauge`: naturality in
-  the coefficient algebra.
-* `Derivation.pointGauge_one`, `Derivation.pointGauge_mul`: the gauge action is a left action.
-* `Derivation.pointGauge_eq_iff`: gauge transformations are the solutions of a linear
+* {forward}`Derivation.pointRightLogDeriv_mul`: the crossed-homomorphism law.
+* {forward}`Derivation.pointRightLogDeriv_eq_zero_iff`: $`\operatorname{dlog}(g) = 0` exactly when
+  $`D \circ g = 0`.
+* {forward}`Derivation.mapValue_pointRightLogDeriv`, {forward}`Derivation.mapValue_pointGauge`:
+  naturality in the coefficient algebra.
+* {forward}`Derivation.pointGauge_one`, {forward}`Derivation.pointGauge_mul`: the gauge action is a
+  left action.
+* {forward}`Derivation.pointGauge_eq_iff`: gauge transformations are the solutions of a linear
   differential equation.
-* `Derivation.pointGauge_of_isCocomm`: for a commutative group the gauge action is translation
-  by `-dlog g`.
+* {forward}`Derivation.pointGauge_of_isCocomm`: for a commutative group the gauge action is
+  translation by $`-\operatorname{dlog}(g)`.
 
 ## References
 
-* E. Frenkel, *Langlands correspondence for loop groups*, Cambridge Stud. Adv. Math. 103 (2007),
+* E. Frenkel, _Langlands correspondence for loop groups_, Cambridge Stud. Adv. Math. 103 (2007),
   §1.2.4, (1.2-4), and §1.2.6, (1.2-7).
 * E. Frenkel and D. Gaitsgory, *Local geometric Langlands correspondence and affine Kac–Moody
   algebras*, §1.1, (1.2).
@@ -79,8 +92,8 @@ section CommSemiring
 variable {R H B : Type*} [CommSemiring R] [CommSemiring H] [HopfAlgebra R H]
   [CommSemiring B] [Algebra R B] (D : Derivation R B B)
 
-/-- The convolution `(D ∘ g) ⋆ g⁻¹` satisfies the Leibniz rule at the counit:
-composed with the multiplication of `H` it is `1 ⊠ δ + δ ⊠ 1`. -/
+/-- The convolution $`(D \circ g) \star g^{-1}` satisfies the Leibniz rule at the counit:
+composed with the multiplication of {lean}`H` it is $`1 \boxtimes \delta + \delta \boxtimes 1`. -/
 private lemma toConv_dlog_comp_mul' (g : WithConv (H →ₐ[R] B)) :
     toConv ((toConv ((D : B →ₗ[R] B) ∘ₗ g.ofConv.toLinearMap) *
         toConv (g⁻¹).ofConv.toLinearMap).ofConv ∘ₗ LinearMap.mul' R H) =
@@ -99,9 +112,11 @@ private lemma toConv_dlog_comp_mul' (g : WithConv (H →ₐ[R] B)) :
     ofConv_toConv, AlgHom.toConv_toLinearMap_comp_mul' (g⁻¹).ofConv, add_mul,
     WithConv.mulTensor_convMul, WithConv.mulTensor_convMul, algHom_toConv_mul_toConv_inv]
 
-/-- **The right logarithmic derivative of a point** `g ∈ G(B)` along a derivation `D` of `B`:
-the tangent vector `dlog g = (D ∘ g) ⋆ g⁻¹` at the identity, obtained by translating the
-derivative `D ∘ g` of `g` back to the identity by the convolution inverse of `g`. -/
+/-- *The right logarithmic derivative of a point* $`g \in G(B)` along a derivation {lean}`D` of
+{lean}`B`: the tangent vector $`\operatorname{dlog}(g) = (D \circ g) \star g^{-1}` at the identity,
+obtained by translating the derivative $`D \circ g` of {lean}`g` back to the identity by the
+convolution inverse of {lean}`g`.
+-/
 noncomputable def pointRightLogDeriv (g : WithConv (H →ₐ[R] B)) :
     Derivation R H (Bialgebra.CounitAlgebra R H B) :=
   ofConvLeibnizOfApplyOneEqZero
@@ -110,8 +125,8 @@ noncomputable def pointRightLogDeriv (g : WithConv (H →ₐ[R] B)) :
     (by simp [LinearMap.convMul_apply, Algebra.TensorProduct.one_def])
     (toConv_dlog_comp_mul' D g)
 
-/-- The right logarithmic derivative is the convolution `(D ∘ g) ⋆ g⁻¹`, transported into the
-counit algebra. -/
+/-- The right logarithmic derivative is the convolution $`(D \circ g) \star g^{-1}`, transported
+into the counit algebra. -/
 theorem pointRightLogDeriv_apply (g : WithConv (H →ₐ[R] B)) (a : H) :
     D.pointRightLogDeriv g a = (Bialgebra.CounitAlgebra.algEquivSelf R H B).symm
       ((toConv ((D : B →ₗ[R] B) ∘ₗ g.ofConv.toLinearMap) *
@@ -126,7 +141,7 @@ theorem algEquivSelf_pointRightLogDeriv_apply (g : WithConv (H →ₐ[R] B)) (a 
   rw [pointRightLogDeriv_apply, AlgEquiv.apply_symm_apply]
 
 /-- The right logarithmic derivative, read in the coefficient algebra, is the convolution
-`(D ∘ g) ⋆ g⁻¹`. -/
+$`(D \circ g) \star g^{-1}`. -/
 theorem toConv_algEquivSelf_comp_pointRightLogDeriv (g : WithConv (H →ₐ[R] B)) :
     toConv ((Bialgebra.CounitAlgebra.algEquivSelf R H B).toLinearMap ∘ₗ
         ↑(D.pointRightLogDeriv g)) =
@@ -146,8 +161,8 @@ private lemma toConv_algEquivSelf_comp_inj
   ⟨fun h => Derivation.ext fun a => (Bialgebra.CounitAlgebra.algEquivSelf R H B).injective
     (LinearMap.congr_fun (congrArg ofConv h) a), fun h => h ▸ rfl⟩
 
-/-- The adjoint action of a point `g ∈ G(B)`, read in the coefficient algebra, is the
-convolution conjugation `g ⋆ d ⋆ g⁻¹`. -/
+/-- The adjoint action of a point $`g \in G(B)`, read in the coefficient algebra, is the
+convolution conjugation $`g \star d \star g^{-1}`. -/
 theorem toConv_algEquivSelf_comp_adDerivation (g : WithConv (H →ₐ[R] B))
     (d : Derivation R H (Bialgebra.CounitAlgebra R H B)) :
     toConv ((Bialgebra.CounitAlgebra.algEquivSelf R H B).toLinearMap ∘ₗ
@@ -172,8 +187,9 @@ theorem pointRightLogDeriv_one : D.pointRightLogDeriv (1 : WithConv (H →ₐ[R]
   rw [toConv_algEquivSelf_comp_pointRightLogDeriv, h, zero_mul]
   simp
 
-/-- **The logarithmic derivative is a crossed homomorphism** for the adjoint action:
-`dlog (g h) = dlog g + Ad g (dlog h)`. -/
+/-- *The logarithmic derivative is a crossed homomorphism* for the adjoint action:
+$`\operatorname{dlog}(g h) = \operatorname{dlog}(g) + \operatorname{Ad}(g, \operatorname{dlog}(h))`.
+-/
 theorem pointRightLogDeriv_mul (g h : WithConv (H →ₐ[R] B)) :
     D.pointRightLogDeriv (g * h) =
       D.pointRightLogDeriv g +
@@ -200,8 +216,8 @@ theorem pointRightLogDeriv_mul (g h : WithConv (H →ₐ[R] B)) :
         simp only [add_mul, mul_assoc]
     _ = _ := by rw [algHom_toConv_mul_toConv_inv, mul_one]
 
-/-- **Horizontal points**: the logarithmic derivative of `g` vanishes exactly when `g` is
-killed by `D`, that is, when every coordinate of `g` is a constant for `D`. -/
+/-- *Horizontal points*: the logarithmic derivative of {lean}`g` vanishes exactly when {lean}`g` is
+killed by {lean}`D`, that is, when every coordinate of {lean}`g` is a constant for {lean}`D`. -/
 theorem pointRightLogDeriv_eq_zero_iff (g : WithConv (H →ₐ[R] B)) :
     D.pointRightLogDeriv g = 0 ↔ (D : B →ₗ[R] B) ∘ₗ g.ofConv.toLinearMap = 0 := by
   constructor
@@ -223,8 +239,9 @@ section Naturality
 
 variable {C : Type*} [CommSemiring C] [Algebra R C]
 
-/-- The convolution `(D ∘ g) ⋆ g⁻¹` is natural in the coefficient algebra, along an algebra map
-`φ : B → C` intertwining the derivations `D` of `B` and `D'` of `C`. -/
+/-- The convolution $`(D \circ g) \star g^{-1}` is natural in the coefficient algebra, along an
+algebra map $`\varphi : B \to C` intertwining the derivations {lean}`D` of {lean}`B` and {lean}`D'`
+of {lean}`C`. -/
 private lemma toConv_comp_convMul_inv (φ : B →ₐ[R] C) (D' : Derivation R C C)
     (hφ : ∀ b, D' (φ b) = φ (D b)) (g : WithConv (H →ₐ[R] B)) :
     toConv (φ.toLinearMap ∘ₗ (toConv ((D : B →ₗ[R] B) ∘ₗ g.ofConv.toLinearMap) *
@@ -235,9 +252,10 @@ private lemma toConv_comp_convMul_inv (φ : B →ₐ[R] C) (D' : Derivation R C 
   exact congrArg₂ (· * ·) (congrArg toConv (LinearMap.ext fun x => by simp [hφ]))
     (congrArg toConv (LinearMap.ext fun x => by simp))
 
-/-- **Naturality of the logarithmic derivative** in the coefficient algebra: along an algebra
-map `φ : B → C` intertwining the derivations `D` of `B` and `D'` of `C`, the logarithmic
-derivative of the image of `g` is the image of the logarithmic derivative of `g`. -/
+/-- *Naturality of the logarithmic derivative* in the coefficient algebra: along an algebra map
+$`\varphi : B \to C` intertwining the derivations {lean}`D` of {lean}`B` and {lean}`D'` of
+{lean}`C`, the logarithmic derivative of the image of {lean}`g` is the image of the logarithmic
+derivative of {lean}`g`. -/
 theorem mapValue_pointRightLogDeriv (φ : B →ₐ[R] C) (D' : Derivation R C C)
     (hφ : ∀ b, D' (φ b) = φ (D b)) (g : WithConv (H →ₐ[R] B)) :
     mapValue φ (D.pointRightLogDeriv g) = D'.pointRightLogDeriv (AlgHom.mapValue φ g) := by
@@ -257,7 +275,8 @@ section CommRing
 variable {R H B : Type*} [CommRing R] [CommRing H] [HopfAlgebra R H]
   [CommRing B] [Algebra R B] (D : Derivation R B B)
 
-/-- The logarithmic derivative of an inverse: `dlog g⁻¹ = -Ad g⁻¹ (dlog g)`. -/
+/-- The logarithmic derivative of an inverse:
+$`\operatorname{dlog}(g^{-1}) = -\operatorname{Ad}(g^{-1}, \operatorname{dlog}(g))`. -/
 theorem pointRightLogDeriv_inv (g : WithConv (H →ₐ[R] B)) :
     D.pointRightLogDeriv g⁻¹ =
       -adDerivation B ((Bialgebra.CounitAlgebra.pointsMulEquiv R H B).symm g⁻¹)
@@ -266,8 +285,9 @@ theorem pointRightLogDeriv_inv (g : WithConv (H →ₐ[R] B)) :
   rw [inv_mul_cancel, pointRightLogDeriv_one] at h
   exact eq_neg_of_add_eq_zero_left h.symm
 
-/-- **The gauge action** of a point `g ∈ G(B)` on a tangent vector `A`, read as the connection
-`D + A` on the trivial `G`-torsor over `B`: `gauge g A = Ad g A - dlog g`. -/
+/-- *The gauge action* of a point $`g \in G(B)` on a tangent vector {lean}`A`, read as the
+connection $`D + A` on the trivial $`G`-torsor over {lean}`B`:
+$`\operatorname{gauge}(g, A) = \operatorname{Ad}(g, A) - \operatorname{dlog}(g)`. -/
 noncomputable def pointGauge (g : WithConv (H →ₐ[R] B))
     (A : Derivation R H (Bialgebra.CounitAlgebra R H B)) :
     Derivation R H (Bialgebra.CounitAlgebra R H B) :=
@@ -281,14 +301,15 @@ theorem pointGauge_def (g : WithConv (H →ₐ[R] B))
         D.pointRightLogDeriv g :=
   (rfl)
 
-/-- The gauge transform of the trivial connection `D` by `g` is `D - dlog g`. -/
+/-- The gauge transform of the trivial connection {lean}`D` by {lean}`g` is
+$`D - \operatorname{dlog}(g)`. -/
 @[simp]
 theorem pointGauge_zero (g : WithConv (H →ₐ[R] B)) :
     D.pointGauge g 0 = -D.pointRightLogDeriv g := by
   rw [pointGauge_def, ← adRepresentation_apply, map_zero, zero_sub]
 
 /-- For a cocommutative Hopf algebra the adjoint action is trivial, so the gauge action is the
-translation `A ↦ A - dlog g`. -/
+translation $`A \mapsto A - \operatorname{dlog}(g)`. -/
 theorem pointGauge_of_isCocomm [_root_.Coalgebra.IsCocomm R H] (g : WithConv (H →ₐ[R] B))
     (A : Derivation R H (Bialgebra.CounitAlgebra R H B)) :
     D.pointGauge g A = A - D.pointRightLogDeriv g := by
@@ -301,7 +322,8 @@ theorem pointGauge_one (A : Derivation R H (Bialgebra.CounitAlgebra R H B)) :
   rw [pointGauge_def, map_one, ← adRepresentation_apply, map_one, pointRightLogDeriv_one,
     sub_zero, one_apply_eq_self]
 
-/-- **The gauge action is a left action**: `gauge (g h) A = gauge g (gauge h A)`. -/
+/-- *The gauge action is a left action*:
+$`\operatorname{gauge}(g(h), A) = \operatorname{gauge}(g, \operatorname{gauge}(h, A))`. -/
 theorem pointGauge_mul (g h : WithConv (H →ₐ[R] B))
     (A : Derivation R H (Bialgebra.CounitAlgebra R H B)) :
     D.pointGauge (g * h) A = D.pointGauge g (D.pointGauge h A) := by
@@ -321,8 +343,9 @@ theorem pointGauge_pointGauge_inv (g : WithConv (H →ₐ[R] B))
     D.pointGauge g (D.pointGauge g⁻¹ A) = A := by
   rw [← pointGauge_mul, mul_inv_cancel, pointGauge_one]
 
-/-- **Gauge transformations solve a linear differential equation**: `g` carries `A` to `A'`
-exactly when `D ∘ g = g ⋆ A - A' ⋆ g`, with `A` and `A'` read in the coefficient algebra. -/
+/-- *Gauge transformations solve a linear differential equation*: {lean}`g` carries {lean}`A` to
+{lean}`A'` exactly when $`D \circ g = g \star A - A' \star g`, with {lean}`A` and {lean}`A'` read in
+the coefficient algebra. -/
 theorem pointGauge_eq_iff {g : WithConv (H →ₐ[R] B)}
     {A A' : Derivation R H (Bialgebra.CounitAlgebra R H B)} :
     D.pointGauge g A = A' ↔
@@ -346,8 +369,9 @@ theorem pointGauge_eq_iff {g : WithConv (H →ₐ[R] B)}
   · intro h
     rw [h, sub_mul, mul_assoc _ tg, algHom_toConv_mul_toConv_inv, mul_one, sub_sub_cancel]
 
-/-- **Naturality of the gauge action** in the coefficient algebra, along an algebra map
-`φ : B → C` intertwining the derivations `D` of `B` and `D'` of `C`. -/
+/-- *Naturality of the gauge action* in the coefficient algebra, along an algebra map
+$`\varphi : B \to C` intertwining the derivations {lean}`D` of {lean}`B` and {lean}`D'` of
+{lean}`C`. -/
 theorem mapValue_pointGauge {C : Type*} [CommRing C] [Algebra R C] (φ : B →ₐ[R] C)
     (D' : Derivation R C C) (hφ : ∀ b, D' (φ b) = φ (D b)) (g : WithConv (H →ₐ[R] B))
     (A : Derivation R H (Bialgebra.CounitAlgebra R H B)) :
@@ -356,9 +380,9 @@ theorem mapValue_pointGauge {C : Type*} [CommRing C] [Algebra R C] (φ : B →�
     Bialgebra.CounitAlgebra.mapValue_pointsMulEquiv_symm_apply,
     mapValue_pointRightLogDeriv D φ D' hφ]
 
-/-- The gauge action of `G(B)` on the connections `D + A`, packaged as a multiplicative action.
-It depends on the derivation `D`, so it is not an instance; install it locally to use the orbit
-and stabilizer API of `MulAction`. -/
+/-- The gauge action of $`G(B)` on the connections $`D + A`, packaged as a multiplicative action. It
+depends on the derivation {lean}`D`, so it is not an instance; install it locally to use the orbit
+and stabilizer API of {name}`MulAction`. -/
 @[instance_reducible]
 noncomputable def pointGaugeMulAction :
     MulAction (WithConv (H →ₐ[R] B)) (Derivation R H (Bialgebra.CounitAlgebra R H B)) where
@@ -366,23 +390,24 @@ noncomputable def pointGaugeMulAction :
   one_smul := D.pointGauge_one
   mul_smul := D.pointGauge_mul
 
-/-- The scalar action of `Derivation.pointGaugeMulAction` is the gauge action. -/
+/-- The scalar action of {name}`Derivation.pointGaugeMulAction` is the gauge action. -/
 theorem pointGauge_smul_def (g : WithConv (H →ₐ[R] B))
     (A : Derivation R H (Bialgebra.CounitAlgebra R H B)) :
     letI := D.pointGaugeMulAction (H := H)
     g • A = D.pointGauge g A :=
   (rfl)
 
-/-- The stabilizer of the connection `D + A` under the gauge action: its automorphisms as a
-connection on the trivial torsor. It is the `MulAction.stabilizer` of
-`Derivation.pointGaugeMulAction`. -/
+/-- The stabilizer of the connection $`D + A` under the gauge action: its automorphisms as a
+connection on the trivial torsor. It is the {name}`MulAction.stabilizer` of
+{name}`Derivation.pointGaugeMulAction`. -/
 noncomputable def pointGaugeStabilizer (A : Derivation R H (Bialgebra.CounitAlgebra R H B)) :
     Subgroup (WithConv (H →ₐ[R] B)) :=
   letI := D.pointGaugeMulAction (H := H)
   MulAction.stabilizer (WithConv (H →ₐ[R] B)) A
 
-/-- The gauge stabilizer is the `MulAction.stabilizer` of `Derivation.pointGaugeMulAction`, so
-the orbit-stabilizer API of `MulAction` applies to it. -/
+/-- The gauge stabilizer is the {name}`MulAction.stabilizer` of
+{name}`Derivation.pointGaugeMulAction`, so the orbit-stabilizer API of {name}`MulAction` applies to
+it. -/
 theorem stabilizer_pointGaugeMulAction (A : Derivation R H (Bialgebra.CounitAlgebra R H B)) :
     letI := D.pointGaugeMulAction (H := H)
     MulAction.stabilizer (WithConv (H →ₐ[R] B)) A = D.pointGaugeStabilizer A :=
@@ -393,8 +418,8 @@ theorem mem_pointGaugeStabilizer_iff {A : Derivation R H (Bialgebra.CounitAlgebr
     {g : WithConv (H →ₐ[R] B)} : g ∈ D.pointGaugeStabilizer A ↔ D.pointGauge g A = A :=
   Iff.rfl
 
-/-- The automorphisms of the trivial connection `D` are the horizontal points, those killed
-by `D`. -/
+/-- The automorphisms of the trivial connection {lean}`D` are the horizontal points, those killed
+by {lean}`D`. -/
 theorem mem_pointGaugeStabilizer_zero_iff {g : WithConv (H →ₐ[R] B)} :
     g ∈ D.pointGaugeStabilizer 0 ↔ (D : B →ₗ[R] B) ∘ₗ g.ofConv.toLinearMap = 0 := by
   rw [mem_pointGaugeStabilizer_iff, pointGauge_zero, neg_eq_zero, pointRightLogDeriv_eq_zero_iff]

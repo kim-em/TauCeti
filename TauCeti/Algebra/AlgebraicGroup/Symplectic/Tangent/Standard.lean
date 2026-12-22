@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.Tangent.Basic
 public import TauCeti.Algebra.Lie.SkewAdjoint
 
+set_option doc.verso true
+
 /-!
 # Standard-module coordinates for symplectic tangent vectors
 

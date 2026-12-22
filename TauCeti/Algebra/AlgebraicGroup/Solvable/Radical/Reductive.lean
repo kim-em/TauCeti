@@ -11,6 +11,8 @@ import TauCeti.Algebra.AlgebraicGroup.Reductive.NormalSubgroup
 import TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.Normal
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
 
+set_option doc.verso true
+
 /-!
 # The radical of a reductive group
 
@@ -19,19 +21,19 @@ characteristic. The torus need not split over the ground field, and centrality i
 scheme-theoretic: it controls points over arbitrary commutative value algebras.
 
 The radical is a smooth geometrically connected normal subgroup, so
-`TauCeti.reductiveCommHopfAlgProperty.quotient_of_isNormal` makes it reductive.
-The classification of solvable reductive groups in
-`TauCeti.reductiveCommHopfAlgProperty.torus_of_geometricallySolvable` identifies it as a torus.
-Centrality then follows from
-`TauCeti.HopfIdeal.IsNormal.isCentral_of_multiplicativeType`.
+{name}`TauCeti.reductiveCommHopfAlgProperty.quotient_of_isNormal` makes it reductive. The
+classification of solvable reductive groups in
+{name}`TauCeti.reductiveCommHopfAlgProperty.torus_of_geometricallySolvable` identifies it as a
+torus. Centrality then follows from
+{name}`TauCeti.HopfIdeal.IsNormal.isCentral_of_multiplicativeType`.
 
 These results supply the central torus in the reduction of a reductive group to its semisimple
 quotient.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 12 and 19.
-* A. Borel, *Linear Algebraic Groups*, §§11 and 14.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 12 and 19.
+* A. Borel, _Linear Algebraic Groups_, §§11 and 14.
 -/
 
 public section

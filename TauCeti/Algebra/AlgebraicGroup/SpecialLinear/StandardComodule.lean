@@ -8,48 +8,57 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.StandardComodule
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.NonzeroVectors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard representation of the special linear group
 
-The standard representation of `SL_n` is obtained by restricting the standard representation of
-`GL_n` along the determinant-one closed immersion. In coordinate algebras, this is corestriction
-of the standard `O(GL_n)`-comodule along the quotient map
+The standard representation of $`\operatorname{SL}_n` is obtained by restricting the standard
+representation of $`\operatorname{GL}_n` along the determinant-one closed immersion. In coordinate
+algebras, this is corestriction of the standard $`O(\operatorname{GL}_n)`-comodule along the
+quotient map
 
-```text
+```
 O(GL_n) ⟶ O(SL_n).
 ```
 
 This representation is faithful in every rank. Over a field it is simple in every positive rank.
-For `n ≥ 2`, the special linear group acts transitively on nonzero column vectors, so a nonzero
+For $`n \ge 2`, the special linear group acts transitively on nonzero column vectors, so a nonzero
 invariant subspace contains every nonzero vector; rank one follows from one-dimensional submodule
 theory.
 
 ## Main declarations
 
-* `TauCeti.SpecialLinear.standardComodule`: the standard `O(SL_n)`-comodule on `R^n`.
-* `TauCeti.SpecialLinear.coefficientMatrix_basisFun`: its coefficient matrix is the generic
-  matrix of `SL_n`; `map_antipode_coefficientMatrix` identifies its antipode with the adjugate,
-  and `antipode_coefficientMatrix_zero_zero` and its siblings spell this out for `SL₂`.
-* `TauCeti.SpecialLinear.ofConv_coefficientMatrix`: a point evaluates the coefficient matrix to
-  its matrix.
-* `TauCeti.SpecialLinear.isFaithful_standardComodule`: the standard representation is faithful.
-* `TauCeti.SpecialLinear.mulVec_mem`: a standard subcomodule is stable under every determinant-one
-  matrix.
-* `TauCeti.SpecialLinear.instIsSimpleOrderSubcomodule`: over a field, the standard comodule is
-  simple in every positive rank.
+* {forward}`TauCeti.SpecialLinear.standardComodule`: the standard $`O(\operatorname{SL}_n)`-comodule
+  on $`R^n`.
+* {forward}`TauCeti.SpecialLinear.coefficientMatrix_basisFun`: its coefficient matrix is the generic
+  matrix of $`\operatorname{SL}_n`;
+  {forward (full := TauCeti.SpecialLinear.map_antipode_coefficientMatrix)}`map_antipode_coefficientMatrix`
+  identifies its antipode with the adjugate, and
+  {forward (full := TauCeti.SpecialLinear.antipode_coefficientMatrix_zero_zero)}`antipode_coefficientMatrix_zero_zero`
+  and its siblings spell this out for $`\operatorname{SL}_2`.
+* {forward}`TauCeti.SpecialLinear.ofConv_coefficientMatrix`: a point evaluates the coefficient
+  matrix to its matrix.
+* {forward}`TauCeti.SpecialLinear.isFaithful_standardComodule`: the standard representation is
+  faithful.
+* {forward}`TauCeti.SpecialLinear.mulVec_mem`: a standard subcomodule is stable under every
+  determinant-one matrix.
+* {forward}`TauCeti.SpecialLinear.instIsSimpleOrderSubcomodule`: over a field, the standard comodule
+  is simple in every positive rank.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §4.a.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
+* J. S. Milne, _Algebraic Groups_ (2017), §4.a.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
 
 The construction and the invariant-subspace argument extend
-`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.StandardComodule`, with the determinant correction
-supplied by `TauCeti.exists_specialLinearGroup_smul_eq_of_ne_zero`.
+{module}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.StandardComodule`, with the determinant
+correction supplied by {name}`TauCeti.exists_specialLinearGroup_smul_eq_of_ne_zero`.
 
-Faithfulness and simplicity are the representation-theoretic inputs for proving that `SL_n` is
-reductive.
+Faithfulness and simplicity are the representation-theoretic inputs for proving that
+$`\operatorname{SL}_n` is reductive.
 -/
 
 public section
@@ -64,7 +73,8 @@ universe u
 variable (R : Type u) [CommRing R] (n : ℕ)
 
 /-- The standard right comodule of the special linear coordinate Hopf algebra, obtained by
-corestricting the standard `GL_n`-comodule along the determinant-one quotient map. -/
+corestricting the standard $`\operatorname{GL}_n`-comodule along the determinant-one quotient map.
+-/
 @[instance_reducible]
 noncomputable def standardComodule :
     Comodule R (coordinateHopfAlgebra R n) (Fin n → R) :=
@@ -73,8 +83,8 @@ noncomputable def standardComodule :
 
 attribute [local instance] GeneralLinear.standardComodule standardComodule
 
-/-- The standard `SL_n` coaction is the standard `GL_n` coaction followed by the quotient map on
-the coordinate factor. -/
+/-- The standard $`\operatorname{SL}_n` coaction is the standard $`\operatorname{GL}_n` coaction
+followed by the quotient map on the coordinate factor. -/
 @[simp]
 theorem standardComodule_coact :
     let _ := GeneralLinear.standardComodule R n
@@ -92,8 +102,8 @@ theorem standardComodule_coact :
   rw [Comodule.corestrictCoact_apply, LinearMap.comp_apply,
     GeneralLinear.standardComodule_coact]
 
-/-- The coefficient matrix of the standard comodule of `SL_n` is the image of the generic matrix
-of `GL_n` in `O(SL_n)`. -/
+/-- The coefficient matrix of the standard comodule of $`\operatorname{SL}_n` is the image of the
+generic matrix of $`\operatorname{GL}_n` in $`O(\operatorname{SL}_n)`. -/
 theorem coefficientMatrix_basisFun :
     Comodule.coefficientMatrix (C := coordinateHopfAlgebra R n) (Pi.basisFun R (Fin n)) =
       (GeneralLinear.genericMatrix R n).map (coordinateMap R n).hom := by
@@ -102,14 +112,15 @@ theorem coefficientMatrix_basisFun :
   ext i j
   simp
 
-/-- The coefficient matrix of the standard comodule of `SL_n` has determinant one. -/
+/-- The coefficient matrix of the standard comodule of $`\operatorname{SL}_n` has determinant one.
+-/
 theorem det_coefficientMatrix_basisFun :
     (Comodule.coefficientMatrix (C := coordinateHopfAlgebra R n) (Pi.basisFun R (Fin n))).det =
       1 := by
   rw [coefficientMatrix_basisFun, det_map_genericMatrix_coordinateMap]
 
-/-- In `O(SL_n)` the antipode of the coefficient matrix of the standard comodule is its adjugate:
-the inverse of a determinant-one matrix. -/
+/-- In $`O(\operatorname{SL}_n)` the antipode of the coefficient matrix of the standard comodule is
+its adjugate: the inverse of a determinant-one matrix. -/
 theorem map_antipode_coefficientMatrix :
     (Comodule.coefficientMatrix (C := coordinateHopfAlgebra R n) (Pi.basisFun R (Fin n))).map
         (HopfAlgebra.antipode R) =
@@ -118,7 +129,8 @@ theorem map_antipode_coefficientMatrix :
   rw [← Matrix.inv_eq_left_inv (Comodule.map_antipode_mul_coefficientMatrix _), Matrix.inv_def,
     det_coefficientMatrix_basisFun, Ring.inverse_one, one_smul]
 
-/-- In `O(SL₂)` the antipode sends the coordinate `a` of `[[a, b], [c, d]]` to `d`. -/
+/-- In $`O(\operatorname{SL}_2)` the antipode sends the coordinate $`a` of $`[[a, b], [c, d]]` to
+$`d`. -/
 theorem antipode_coefficientMatrix_zero_zero :
     HopfAlgebra.antipode R
         (Comodule.coefficientMatrix (C := coordinateHopfAlgebra R 2) (Pi.basisFun R (Fin 2)) 0 0) =
@@ -126,7 +138,8 @@ theorem antipode_coefficientMatrix_zero_zero :
   simpa [Matrix.adjugate_fin_two] using
     congrFun (congrFun (map_antipode_coefficientMatrix R 2) 0) 0
 
-/-- In `O(SL₂)` the antipode sends the coordinate `b` of `[[a, b], [c, d]]` to `-b`. -/
+/-- In $`O(\operatorname{SL}_2)` the antipode sends the coordinate $`b` of $`[[a, b], [c, d]]` to
+$`-b`. -/
 theorem antipode_coefficientMatrix_zero_one :
     HopfAlgebra.antipode R
         (Comodule.coefficientMatrix (C := coordinateHopfAlgebra R 2) (Pi.basisFun R (Fin 2)) 0 1) =
@@ -134,7 +147,8 @@ theorem antipode_coefficientMatrix_zero_one :
   simpa [Matrix.adjugate_fin_two] using
     congrFun (congrFun (map_antipode_coefficientMatrix R 2) 0) 1
 
-/-- In `O(SL₂)` the antipode sends the coordinate `c` of `[[a, b], [c, d]]` to `-c`. -/
+/-- In $`O(\operatorname{SL}_2)` the antipode sends the coordinate $`c` of $`[[a, b], [c, d]]` to
+$`-c`. -/
 theorem antipode_coefficientMatrix_one_zero :
     HopfAlgebra.antipode R
         (Comodule.coefficientMatrix (C := coordinateHopfAlgebra R 2) (Pi.basisFun R (Fin 2)) 1 0) =
@@ -142,7 +156,8 @@ theorem antipode_coefficientMatrix_one_zero :
   simpa [Matrix.adjugate_fin_two] using
     congrFun (congrFun (map_antipode_coefficientMatrix R 2) 1) 0
 
-/-- In `O(SL₂)` the antipode sends the coordinate `d` of `[[a, b], [c, d]]` to `a`. -/
+/-- In $`O(\operatorname{SL}_2)` the antipode sends the coordinate $`d` of $`[[a, b], [c, d]]` to
+$`a`. -/
 theorem antipode_coefficientMatrix_one_one :
     HopfAlgebra.antipode R
         (Comodule.coefficientMatrix (C := coordinateHopfAlgebra R 2) (Pi.basisFun R (Fin 2)) 1 1) =
@@ -150,7 +165,7 @@ theorem antipode_coefficientMatrix_one_one :
   simpa [Matrix.adjugate_fin_two] using
     congrFun (congrFun (map_antipode_coefficientMatrix R 2) 1) 1
 
-/-- **The standard comodule of `SL_n` is faithful.** -/
+/-- *The standard comodule of $`\operatorname{SL}_n` is faithful.* -/
 theorem isFaithful_standardComodule :
     Comodule.IsFaithful (k := R) (H := coordinateHopfAlgebra R n) (V := Fin n → R) := by
   exact Comodule.isFaithful_corestrict_of_surjective (coordinateMap R n).hom
@@ -162,8 +177,9 @@ section PointAction
 
 variable {A : Type*} [CommRing A] [Algebra R A]
 
-/-- Under the canonical scalar-extension identification `A ⊗[R] R^n ≃ A^n`, a point of
-`SL_n` acts on the standard comodule by multiplication with its determinant-one matrix. -/
+/-- Under the canonical scalar-extension identification $`A \otimes_{R} R^n \simeq A^n`, a point of
+$`\operatorname{SL}_n` acts on the standard comodule by multiplication with its determinant-one
+matrix. -/
 theorem piScalarRight_comp_endOfPoint
     (g : WithConv (coordinateHopfAlgebra R n →ₐ[R] A)) :
     (TensorProduct.piScalarRight R A A (Fin n)).toLinearMap.comp
@@ -192,7 +208,8 @@ theorem piScalarRight_comp_endOfPoint
   exact GeneralLinear.piScalarRight_comp_endOfPoint R n q
 
 variable {R n} in
-/-- A point of `SL_n` takes the coefficient matrix of the standard comodule to its matrix. -/
+/-- A point of $`\operatorname{SL}_n` takes the coefficient matrix of the standard comodule to its
+matrix. -/
 theorem ofConv_coefficientMatrix (g : WithConv (coordinateHopfAlgebra R n →ₐ[R] A))
     (i j : Fin n) :
     g.ofConv (Comodule.coefficientMatrix (C := coordinateHopfAlgebra R n)
@@ -222,7 +239,8 @@ theorem basePointsRepresentation_eq_mulVec
   rw [hg, ← GeneralLinear.pointsMulEquiv_apply, pointsMulEquiv_toGL]
   rfl
 
-/-- A scalar point in the standard representation of `SL_n` has scalar an `n`th root of unity. -/
+/-- A scalar point in the standard representation of $`\operatorname{SL}_n` has scalar an
+{lean}`n`th root of unity. -/
 theorem scalar_pow_eq_one_of_basePointsRepresentation_eq_smul {R : Type u} [CommRing R] {n : ℕ}
     (g : WithConv (coordinateHopfAlgebra R n →ₐ[R] R)) (c : R)
     (hc : Comodule.basePointsRepresentation (R := R) (H := coordinateHopfAlgebra R n)
@@ -241,8 +259,8 @@ theorem scalar_pow_eq_one_of_basePointsRepresentation_eq_smul {R : Type u} [Comm
   rw [hm, Matrix.det_smul] at hd
   simpa using hd
 
-/-- **A subcomodule of the standard comodule of `SL_n` is stable under every determinant-one
-matrix.** -/
+/-- *A subcomodule of the standard comodule of $`\operatorname{SL}_n` is stable under every
+determinant-one matrix.* -/
 theorem mulVec_mem (N : Subcomodule R (coordinateHopfAlgebra R n) (Fin n → R))
     (g : Matrix.SpecialLinearGroup (Fin n) R) {w : Fin n → R} (hw : w ∈ N) :
     (g : Matrix (Fin n) (Fin n) R) *ᵥ w ∈ N := by
@@ -264,8 +282,8 @@ section Simple
 
 variable (k : Type u) [Field k] (m : ℕ) [NeZero m]
 
-/-- **The standard comodule of `SL_m` over a field is simple** for `m ≠ 0`: its only
-subcomodules are the zero comodule and the whole column space. -/
+/-- *The standard comodule of $`\operatorname{SL}_m` over a field is simple* for $`m \ne 0`: its
+only subcomodules are the zero comodule and the whole column space. -/
 instance instIsSimpleOrderSubcomodule :
     IsSimpleOrder (Subcomodule k (coordinateHopfAlgebra k m) (Fin m → k)) := by
   by_cases hm : m = 1

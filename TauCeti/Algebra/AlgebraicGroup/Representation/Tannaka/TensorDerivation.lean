@@ -7,40 +7,49 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Tannaka.BaseChange
 public import TauCeti.LinearAlgebra.End.DualNumber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor derivations of scalar extension and first-order tensor automorphisms
 
-Let `H` be a bialgebra over a commutative semiring `R` and `B` a commutative `R`-algebra. A
-**tensor derivation** of scalar extension `ω_B : M ↦ B ⊗[R] M` on the finite
-`H`-comodules is a family of `B`-linear endomorphisms `D_M` of `B ⊗[R] M`, natural in the
-comodule `M`, satisfying the Leibniz rule
+Let $`H` be a bialgebra over a commutative semiring $`R` and $`B` a commutative $`R`-algebra. A
+*tensor derivation* of scalar extension $`\omega_B : M \mapsto B \otimes_{R} M` on the finite
+$`H`-comodules is a family of $`B`-linear endomorphisms $`D_M` of $`B \otimes_{R} M`, natural in the
+comodule $`M`, satisfying the Leibniz rule
 
-```text
+```
 D_{M ⊗ N} = D_M ⊗ 1 + 1 ⊗ D_N
 ```
 
-under the comparison `(B ⊗ M) ⊗[B] (B ⊗ N) ≃ B ⊗ (M ⊗ N)`, and vanishing on the tensor unit
-(over a ring the last condition follows from the Leibniz rule, but over a semiring it does not:
-when `1 + 1 = 1` the identity family satisfies the Leibniz rule). The tensor derivations form a
-`B`-submodule `TauCeti.Tannaka.tensorDerivations R H B` of all families of endomorphisms.
+under the comparison $`(B \otimes M) \otimes_{B} (B \otimes N) \simeq B \otimes (M \otimes N)`, and
+vanishing on the tensor unit (over a ring the last condition follows from the Leibniz rule, but over
+a semiring it does not: when $`1 + 1 = 1` the identity family satisfies the Leibniz rule). The
+tensor derivations form a $`B`-submodule {forward}`TauCeti.Tannaka.tensorDerivations` of all
+families of endomorphisms.
 
-When `B` is a ring, a tensor derivation `D` gives the tensor automorphism `1 + ε D` of scalar
-extension to the dual numbers `B[ε]` (`TauCeti.Tannaka.firstOrderTensorAut`), and this identifies
-the additive group of tensor derivations with the kernel of the reduction
-`Aut^⊗(ω_{B[ε]}) → Aut^⊗(ω_B)` along `B[ε] → B` (`TauCeti.Tannaka.tensorDerivationsMulEquivKer`).
-The comparison is the componentwise one of `Module.End.firstOrder`: naturality and the tensor
-condition for `1 + ε D` are naturality and the Leibniz rule for `D`. When the points of `Spec H`
-are recovered as tensor automorphisms of scalar extension, as over a field by
-`TauCeti.Tannaka.fgPointTensorIsoEquiv`, this kernel is the kernel of reduction on points, the
-tangent space at the identity; the tensor derivations then describe it from the fiber functor.
+When $`B` is a ring, a tensor derivation $`D` gives the tensor automorphism $`1 + \varepsilon D` of
+scalar extension to the dual numbers $`B[\varepsilon]`
+({forward}`TauCeti.Tannaka.firstOrderTensorAut`), and this identifies the additive group of tensor
+derivations with the kernel of the reduction
+$`\operatorname{Aut}^{\otimes}(\omega_{B[\varepsilon]}) \to \operatorname{Aut}^{\otimes}(\omega_B)`
+along $`B[\varepsilon] \to B` ({forward}`TauCeti.Tannaka.tensorDerivationsMulEquivKer`). The
+comparison is the componentwise one of {name}`Module.End.firstOrder`: naturality and the tensor
+condition for $`1 + \varepsilon D` are naturality and the Leibniz rule for $`D`. When the points of
+$`\operatorname{Spec} H` are recovered as tensor automorphisms of scalar extension, as over a field
+by
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Representation.Tannaka.Equivalence")}`TauCeti.Tannaka.fgPointTensorIsoEquiv`,
+this kernel is the kernel of reduction on points, the tangent space at the identity; the tensor
+derivations then describe it from the fiber functor.
 
 ## Main declarations
 
-* `TauCeti.Tannaka.tensorDerivations`: the tensor derivations of scalar extension to `B`.
-* `TauCeti.Tannaka.firstOrderTensorAut`: the tensor automorphism `1 + ε D` over `B[ε]`.
-* `TauCeti.Tannaka.tensorDerivationsMulEquivKer`: tensor derivations are the tensor automorphisms
-  over `B[ε]` reducing to the identity.
+* {forward}`TauCeti.Tannaka.tensorDerivations`: the tensor derivations of scalar extension to $`B`.
+* {forward}`TauCeti.Tannaka.firstOrderTensorAut`: the tensor automorphism $`1 + \varepsilon D` over
+  $`B[\varepsilon]`.
+* {forward}`TauCeti.Tannaka.tensorDerivationsMulEquivKer`: tensor derivations are the tensor
+  automorphisms over $`B[\varepsilon]` reducing to the identity.
 -/
 
 public section
@@ -60,10 +69,12 @@ section CommSemiring
 
 variable (B : Type u) [CommSemiring B] [Algebra R B]
 
-/-- The **tensor derivations** of scalar extension to `B` on the finite `H`-comodules: the
-families `D` of `B`-linear endomorphisms `D M` of `B ⊗[R] M` that are natural in the finite
-comodule `M`, satisfy the Leibniz rule `D (M ⊗ N) = D M ⊗ 1 + 1 ⊗ D N` under the comparison
-`(B ⊗[R] M) ⊗[B] (B ⊗[R] N) ≃ B ⊗[R] (M ⊗[R] N)`, and vanish on the tensor unit. -/
+/-- The *tensor derivations* of scalar extension to {lean}`B` on the finite {lean}`H`-comodules: the
+families $`D` of {lean}`B`-linear endomorphisms $`D(M)` of $`B \otimes_{R} M` that are natural in
+the finite comodule $`M`, satisfy the Leibniz rule
+$`D (M \otimes N) = D M \otimes 1 + 1 \otimes D N` under the comparison
+$`(B \otimes_{R} M) \otimes_{B} (B \otimes_{R} N) \simeq B \otimes_{R} (M \otimes_{R} N)`, and
+vanish on the tensor unit. -/
 def tensorDerivations :
     Submodule B (∀ M : FGComoduleCat.{u, v, u} R H, Module.End B (B ⊗[R] M)) where
   carrier := {D |
@@ -114,8 +125,8 @@ theorem tensorDerivations_apply_tensorUnit (D : tensorDerivations R H B) :
     D.val (𝟙_ (FGComoduleCat.{u, v, u} R H)) = 0 :=
   D.property.2.2
 
-/-- A component of a tensor automorphism over `B[ε]` reducing to the identity is `1 + ε E` for its
-`ε`-coefficient `E`. -/
+/-- A component of a tensor automorphism over $`B[\varepsilon]` reducing to the identity is
+$`1 + \varepsilon E` for its $`\varepsilon`-coefficient $`E`. -/
 theorem firstOrder_firstOrderCoeff_scalarExtensionComponent
     {η : Aut (FGComoduleCat.scalarExtensionMonoidalFunctor R H B[ε])}
     (hη : η ∈ (tensorAutMapValueHom R H B[ε] B (fstHom R B B)).ker)
@@ -125,8 +136,8 @@ theorem firstOrder_firstOrderCoeff_scalarExtensionComponent
   Module.End.firstOrder_firstOrderCoeff
     ((mem_ker_tensorAutMapValueHom_iff R H B[ε] B (fstHom R B B)).1 hη M)
 
-/-- The `ε`-coefficients of the components of a tensor automorphism over `B[ε]` reducing to the
-identity form a tensor derivation. -/
+/-- The $`\varepsilon`-coefficients of the components of a tensor automorphism over
+$`B[\varepsilon]` reducing to the identity form a tensor derivation. -/
 theorem firstOrderCoeff_scalarExtensionComponent_mem_tensorDerivations
     {η : Aut (FGComoduleCat.scalarExtensionMonoidalFunctor R H B[ε])}
     (hη : η ∈ (tensorAutMapValueHom R H B[ε] B (fstHom R B B)).ker) :
@@ -151,7 +162,7 @@ section CommRing
 
 variable (B : Type u) [CommRing B] [Algebra R B]
 
-/-- The automorphisms `1 + ε (D M)` are natural in the finite comodule `M`. -/
+/-- The automorphisms $`1 + \varepsilon D(M)` are natural in the finite comodule {lean}`M`. -/
 private theorem firstOrderGL_natural (D : tensorDerivations R H B)
     {M N : FGComoduleCat.{u, v, u} R H} (g : M ⟶ N) :
     g.hom.toLinearMap.baseChange B[ε] ∘ₗ
@@ -162,7 +173,7 @@ private theorem firstOrderGL_natural (D : tensorDerivations R H B)
   simpa only [Module.End.coe_firstOrderGL, toAdd_ofAdd] using
     (Module.End.baseChange_comp_firstOrder_iff _ _ _).2 (D.property.1 g)
 
-/-- The automorphisms `1 + ε (D M)` are compatible with the tensor comparison. -/
+/-- The automorphisms $`1 + \varepsilon D(M)` are compatible with the tensor comparison. -/
 private theorem firstOrderGL_tensor (D : tensorDerivations R H B)
     (M N : FGComoduleCat.{u, v, u} R H) :
     (AlgebraTensorModule.distribBaseChange R B[ε] M N).symm.toLinearMap.comp
@@ -177,15 +188,16 @@ private theorem firstOrderGL_tensor (D : tensorDerivations R H B)
   simpa only [Module.End.coe_firstOrderGL, toAdd_ofAdd] using
     (Module.End.distribBaseChange_comp_firstOrder_iff _ _ _).2 (D.property.2.1 M N)
 
-/-- The tensor automorphism `1 + ε D` of scalar extension to the dual numbers `B[ε]` attached to
-a tensor derivation `D`: its component at `M` is `Module.End.firstOrder (D M)`. -/
+/-- The tensor automorphism $`1 + \varepsilon D` of scalar extension to the dual numbers
+$`B[\varepsilon]` attached to a tensor derivation {lean}`D`: its component at $`M` is
+{name}`Module.End.firstOrder` applied to $`D(M)`. -/
 noncomputable def firstOrderTensorAut (D : tensorDerivations R H B) :
     Aut (FGComoduleCat.scalarExtensionMonoidalFunctor R H B[ε]) :=
   monoidalAutOfComponents R H B[ε]
     (fun M ↦ Module.End.firstOrderGL (Multiplicative.ofAdd (D.val M)))
     (firstOrderGL_natural R H B D) (firstOrderGL_tensor R H B D)
 
-/-- The component of `1 + ε D` at `M` is `1 + ε (D M)`. -/
+/-- The component of $`1 + \varepsilon D` at {lean}`M` is $`1 + \varepsilon D(M)`. -/
 @[simp]
 theorem scalarExtensionComponent_firstOrderTensorAut (D : tensorDerivations R H B)
     (M : FGComoduleCat.{u, v, u} R H) :
@@ -199,26 +211,28 @@ theorem scalarExtensionComponent_firstOrderTensorAut (D : tensorDerivations R H 
 theorem firstOrderTensorAut_zero : firstOrderTensorAut R H B 0 = 1 :=
   scalarExtensionComponent_ext _ _ _ _ _ fun M ↦ by simp [Module.End.one_eq_id]
 
-/-- `1 + ε (D + D') = (1 + ε D)(1 + ε D')`. -/
+/-- $`1 + \varepsilon (D + D') = (1 + \varepsilon D)(1 + \varepsilon D')`. -/
 theorem firstOrderTensorAut_add (D D' : tensorDerivations R H B) :
     firstOrderTensorAut R H B (D + D') =
       firstOrderTensorAut R H B D * firstOrderTensorAut R H B D' :=
   scalarExtensionComponent_ext _ _ _ _ _ fun M ↦ by
     simp [Module.End.firstOrder_add, Module.End.mul_eq_comp]
 
-/-- `D ↦ 1 + ε D` is injective. -/
+/-- $`D \mapsto 1 + \varepsilon D` is injective. -/
 theorem firstOrderTensorAut_injective : Function.Injective (firstOrderTensorAut R H B) :=
   fun D D' h ↦ Subtype.ext <| funext fun M ↦ Module.End.firstOrder_injective <| by
     simpa using congrArg (fun η ↦ scalarExtensionComponent R H B[ε] η M) h
 
-/-- The tensor automorphism `1 + ε D` reduces to the identity modulo `ε`. -/
+/-- The tensor automorphism $`1 + \varepsilon D` reduces to the identity modulo $`\varepsilon`. -/
 theorem firstOrderTensorAut_mem_ker (D : tensorDerivations R H B) :
     firstOrderTensorAut R H B D ∈ (tensorAutMapValueHom R H B[ε] B (fstHom R B B)).ker :=
   (mem_ker_tensorAutMapValueHom_iff R H B[ε] B (fstHom R B B)).2 fun M ↦ by simp
 
-/-- **Tensor derivations are first-order tensor automorphisms.** `D ↦ 1 + ε D` is an isomorphism
-from the additive group of tensor derivations of scalar extension to `B` onto the kernel of the
-reduction `Aut^⊗(ω_{B[ε]}) → Aut^⊗(ω_B)` along `B[ε] → B`. -/
+/-- *Tensor derivations are first-order tensor automorphisms.* $`D \mapsto 1 + \varepsilon D` is an
+isomorphism from the additive group of tensor derivations of scalar extension to {lean}`B` onto the
+kernel of the reduction
+$`\operatorname{Aut}^{\otimes}(\omega_{B[\varepsilon]}) \to \operatorname{Aut}^{\otimes}(\omega_B)`
+along $`B[\varepsilon] \to B`. -/
 noncomputable def tensorDerivationsMulEquivKer :
     Multiplicative (tensorDerivations R H B) ≃*
       (tensorAutMapValueHom R H B[ε] B (fstHom R B B)).ker where
@@ -230,7 +244,7 @@ noncomputable def tensorDerivationsMulEquivKer :
     simpa using firstOrder_firstOrderCoeff_scalarExtensionComponent η.property M
   map_mul' D D' := Subtype.ext (firstOrderTensorAut_add R H B D.toAdd D'.toAdd)
 
-/-- The isomorphism `tensorDerivationsMulEquivKer` sends `D` to `1 + ε D`. -/
+/-- The isomorphism {name}`tensorDerivationsMulEquivKer` sends {lean}`D` to $`1 + \varepsilon D`. -/
 @[simp]
 theorem coe_tensorDerivationsMulEquivKer_apply (D : Multiplicative (tensorDerivations R H B)) :
     (tensorDerivationsMulEquivKer R H B D :
@@ -238,7 +252,8 @@ theorem coe_tensorDerivationsMulEquivKer_apply (D : Multiplicative (tensorDeriva
       firstOrderTensorAut R H B D.toAdd := by
   simp [tensorDerivationsMulEquivKer]
 
-/-- The inverse of `tensorDerivationsMulEquivKer` takes the `ε`-coefficients of the components. -/
+/-- The inverse of {name}`tensorDerivationsMulEquivKer` takes the $`\varepsilon`-coefficients of the
+components. -/
 @[simp]
 theorem tensorDerivationsMulEquivKer_symm_apply_apply
     (η : (tensorAutMapValueHom R H B[ε] B (fstHom R B B)).ker) (M : FGComoduleCat.{u, v, u} R H) :

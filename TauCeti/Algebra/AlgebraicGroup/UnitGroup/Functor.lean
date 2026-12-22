@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Category.CommAlgCat.Basic
 public import Mathlib.Algebra.Category.Grp.Adjunctions
 public import Mathlib.RingTheory.TensorProduct.Maps
 
+set_option doc.verso true
+
 /-!
 # The unit group functor
 

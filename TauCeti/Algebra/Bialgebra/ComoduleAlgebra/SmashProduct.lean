@@ -9,13 +9,19 @@ public import TauCeti.Algebra.Bialgebra.ModuleAlgebra.SmashProduct
 public import TauCeti.Algebra.Bialgebra.ComoduleAlgebra.Basic
 import TauCeti.Algebra.Coalgebra.Comodule.Cofree.Basic
 import TauCeti.Algebra.Coalgebra.Comodule.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The right comodule algebra of a smash product
 
-For a `LeftModuleAlgebra` action of `H` on `A`, `SmashProduct.rightCoaction` transports the
-cofree coaction on `A ⊗[R] H` to the smash product. The resulting `ComoduleAlgebra` structure
-is compatible with the smash multiplication (Qi, *Hopfological algebra*, Definition 2.4).
+For a {forward_lean (ns := TauCeti.LeftModuleAlgebra.SmashProduct)}`LeftModuleAlgebra` action of
+$`H` on $`A`,
+{forward (full := TauCeti.LeftModuleAlgebra.SmashProduct.rightCoaction)}`SmashProduct.rightCoaction`
+transports the cofree coaction on $`A \otimes_{R} H` to the smash product. The resulting
+{forward_lean (ns := TauCeti.LeftModuleAlgebra.SmashProduct)}`ComoduleAlgebra` structure is
+compatible with the smash multiplication (Qi, _Hopfological algebra_, Definition 2.4).
 -/
 
 public section
@@ -30,15 +36,16 @@ namespace LeftModuleAlgebra.SmashProduct
 variable {R H A : Type*} [CommSemiring R] [Semiring H] [Bialgebra R H]
   [Semiring A] [Algebra R A] {μ : LeftModuleAlgebra R H A}
 
-/-- The right `H`-coaction of the smash product, transported from the cofree comodule
-`A ⊗[R] H` via `linearEquivTensor`. On pure tensors it is given by `rightCoaction_coact_pure`. -/
+/-- The right {lean}`H`-coaction of the smash product, transported from the cofree comodule
+$`A \otimes_{R} H` via {name}`linearEquivTensor`. On pure tensors it is given by
+{forward}`rightCoaction_coact_pure`. -/
 @[implicit_reducible]
 noncomputable def rightCoaction (μ : LeftModuleAlgebra R H A) : Comodule R H (SmashProduct μ) :=
   letI := Comodule.cofree R H A
   Comodule.Transport (linearEquivTensor μ).symm
 
-/-- On a pure tensor, the right coaction applies comultiplication to the `H` factor
-and pairs the first output with `a` in the smash product. -/
+/-- On a pure tensor, the right coaction applies comultiplication to the {lean}`H` factor
+and pairs the first output with {lean}`a` in the smash product. -/
 @[simp↓]
 theorem rightCoaction_coact_pure (a : A) (h : H) :
     (rightCoaction μ).coact (pure a h) =
@@ -53,8 +60,8 @@ theorem rightCoaction_coact_pure (a : A) (h : H) :
       TensorProduct.mk_apply]
   | add z₁ z₂ ih₁ ih₂ => simp only [tmul_add, map_add, ih₁, ih₂]
 
-/-- The right coaction on `a # h` is the sum of `(a # h₁) ⊗ₜ h₂` over a representation
-of the comultiplication of `h`. -/
+/-- The right coaction on {lean}`pure (μ := μ) a h` is the sum of $`(a \# h_1) \otimes h_2` over a
+representation of the comultiplication of {lean}`h`. -/
 theorem _root_.Coalgebra.Repr.smashProduct_rightCoaction_coact_pure {h : H} {ι : Type*}
     (r : Repr R h ι) (a : A) :
     (rightCoaction μ).coact (pure a h) =
@@ -63,8 +70,8 @@ theorem _root_.Coalgebra.Repr.smashProduct_rightCoaction_coact_pure {h : H} {ι 
     LinearMap.comp_apply, TensorProduct.mk_apply, LinearEquiv.coe_toLinearMap,
     linearEquivTensor_symm_tmul, LinearMap.id_apply]
 
-/-- Multiplying the left inclusion of `a` by the included comultiplication of `h`
-gives the sum of pure smash tensors determined by `r`. -/
+/-- Multiplying the left inclusion of {lean}`a` by the included comultiplication of {lean}`h`
+gives the sum of pure smash tensors determined by {lean}`r`. -/
 private theorem includeLeft_includeA_mul_map_comul {h : H} {ι : Type*}
     (r : Repr R h ι) (a : A) :
     Algebra.TensorProduct.includeLeft (S := R) (B := H) (includeA (μ := μ) a) *
@@ -75,8 +82,8 @@ private theorem includeLeft_includeA_mul_map_comul {h : H} {ι : Type*}
     map_sum, Algebra.TensorProduct.map_tmul, AlgHom.id_apply, Finset.mul_sum,
     Algebra.TensorProduct.tmul_mul_tmul, one_mul, includeA_mul_includeH]
 
-/-- The left inclusion of `A` and the comultiplication of `H`, followed by
-the inclusion into `SmashProduct μ ⊗[R] H`, satisfy the smash-product relation. -/
+/-- The left inclusion of {lean}`A` and the comultiplication of {lean}`H`, followed by
+the inclusion into {lean}`SmashProduct μ ⊗[R] H`, satisfy the smash-product relation. -/
 private theorem smashCompatible_includeLeft_comul :
     μ.SmashCompatible (Algebra.TensorProduct.includeLeft.comp (includeA (μ := μ)))
       ((Algebra.TensorProduct.map (includeH (μ := μ)) (AlgHom.id R H)).comp
@@ -104,8 +111,8 @@ private theorem smashCompatible_includeLeft_comul :
     Algebra.TensorProduct.tmul_mul_tmul, mul_one, includeH_mul_includeA (ℛ R _),
     sum_tmul, includeA_mul_includeH] using hcoassoc
 
-/-- The algebra homomorphism extending the left inclusion of `A` and the
-comultiplication of `H` into `SmashProduct μ ⊗[R] H`. -/
+/-- The algebra homomorphism extending the left inclusion of {lean}`A` and the
+comultiplication of {lean}`H` into {lean}`SmashProduct μ ⊗[R] H`. -/
 private noncomputable def rightCoactionAlgHom (μ : LeftModuleAlgebra R H A) :
     SmashProduct μ →ₐ[R] SmashProduct μ ⊗[R] H :=
   lift (μ := μ) _ _ smashCompatible_includeLeft_comul
@@ -121,7 +128,7 @@ private theorem rightCoactionAlgHom_apply (x : SmashProduct μ) :
       (ℛ R h).smashProduct_rightCoaction_coact_pure]
   | add x y hx hy => simp only [map_add, hx, hy]
 
-/-- The `ComoduleAlgebra` on the smash product with `rightCoaction` as its underlying
+/-- The {name}`ComoduleAlgebra` on the smash product with {name}`rightCoaction` as its underlying
 comodule structure. -/
 @[implicit_reducible]
 noncomputable def rightCoactionComoduleAlgebra : ComoduleAlgebra R H (SmashProduct μ) where
@@ -131,7 +138,7 @@ noncomputable def rightCoactionComoduleAlgebra : ComoduleAlgebra R H (SmashProdu
     ((map_mul (rightCoactionAlgHom μ) a b).trans
       (congrArg₂ (· * ·) (rightCoactionAlgHom_apply a) (rightCoactionAlgHom_apply b)))
 
-/-- The comodule underlying `rightCoactionComoduleAlgebra` is `rightCoaction`. -/
+/-- The comodule underlying {name}`rightCoactionComoduleAlgebra` is {name}`rightCoaction`. -/
 @[simp]
 theorem rightCoactionComoduleAlgebra_toComodule :
     (rightCoactionComoduleAlgebra (μ := μ)).toComodule = rightCoaction μ := (rfl)

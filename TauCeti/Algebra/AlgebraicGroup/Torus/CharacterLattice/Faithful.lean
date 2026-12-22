@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Torus.CharacterLattice.Functoriality
 import TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.Faithful
 
+set_option doc.verso true
+
 /-!
 # Faithfulness of the torus character-lattice functor
 

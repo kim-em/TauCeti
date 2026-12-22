@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Representation.ScalarExtension
 public import TauCeti.Algebra.Coalgebra.Comodule.PointSeparation
 import TauCeti.LinearAlgebra.GeneralLinearGroup.Intertwining
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faithfulness of point automorphisms
@@ -24,21 +27,21 @@ schemes.
 
 ## Main declarations
 
-* `TauCeti.Tannaka.pointNatIsoHom_injective`: point automorphisms on all comodules determine the
-  point.
-* `TauCeti.Tannaka.fgPointNatIsoHom_injective`: point automorphisms on finitely generated
+* {forward}`TauCeti.Tannaka.pointNatIsoHom_injective`: point automorphisms on all comodules
+  determine the point.
+* {forward}`TauCeti.Tannaka.fgPointNatIsoHom_injective`: point automorphisms on finitely generated
   comodules determine the point over a principal ideal domain.
-* `TauCeti.Tannaka.fgPoint_ext_of_forall_ofLinearEquiv_pointsAction`: over a principal ideal
-  domain, points are equal when their general-linear actions agree on every finitely generated
+* {forward}`TauCeti.Tannaka.fgPoint_ext_of_forall_ofLinearEquiv_pointsAction`: over a principal
+  ideal domain, points are equal when their general-linear actions agree on every finitely generated
   comodule.
-* `TauCeti.Tannaka.commute_iff_forall_ofLinearEquiv_pointsAction`: over a principal ideal domain,
-  points commute exactly when their general-linear actions commute on every finitely generated
-  comodule.
+* {forward}`TauCeti.Tannaka.commute_iff_forall_ofLinearEquiv_pointsAction`: over a principal ideal
+  domain, points commute exactly when their general-linear actions commute on every finitely
+  generated comodule.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Sections 4.5 and 9.4.
-* M. Sweedler, *Hopf Algebras*, Chapter 2.
+* J. S. Milne, _Algebraic Groups_ (2017), Sections 4.5 and 9.4.
+* M. Sweedler, _Hopf Algebras_, Chapter 2.
 -/
 
 public section
@@ -57,7 +60,7 @@ variable (A : Type x) [CommSemiring A] [Algebra R A]
 
 /-- The action of algebra-valued points on the scalar-extension functor of all comodules is
 faithful. Equality of natural automorphisms on the regular comodule forces equality of the points
-on its matrix coefficients, which generate `H`. -/
+on its matrix coefficients, which generate {lean}`H`. -/
 theorem pointNatIsoHom_injective :
     Function.Injective (pointNatIsoHom R H A :
       WithConv (H →ₐ[R] A) →*
@@ -113,8 +116,8 @@ theorem fgPointNatIsoHom_injective :
   simpa only [M, LinearEquiv.toModuleIsoₛ_hom, SemimoduleCat.hom_ofHom,
     Comodule.pointsAction_toLinearMap] using congrArg SemimoduleCat.Hom.hom happ
 
-/-- Over a principal ideal domain, when `H` is free as a module, algebra-valued points are equal
-when their actions, viewed in the general linear group, agree on every finitely generated
+/-- Over a principal ideal domain, when {lean}`H` is free as a module, algebra-valued points are
+equal when their actions, viewed in the general linear group, agree on every finitely generated
 comodule. In particular, this applies over a field. -/
 theorem fgPoint_ext_of_forall_ofLinearEquiv_pointsAction
     {g h : WithConv (H →ₐ[R] A)}
@@ -132,8 +135,8 @@ theorem fgPoint_ext_of_forall_ofLinearEquiv_pointsAction
     (LinearMap.GeneralLinearGroup.generalLinearEquiv A _).symm.injective (heq M)
   simp only [haction]
 
-/-- Over a principal ideal domain, when `H` is free as a module, two algebra-valued points commute
-if and only if their actions, viewed in the general linear group, commute on every finitely
+/-- Over a principal ideal domain, when {lean}`H` is free as a module, two algebra-valued points
+commute if and only if their actions, viewed in the general linear group, commute on every finitely
 generated comodule. In particular, this applies over a field. -/
 theorem commute_iff_forall_ofLinearEquiv_pointsAction
     {g h : WithConv (H →ₐ[R] A)} :

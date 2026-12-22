@@ -11,6 +11,9 @@ public import TauCeti.Algebra.Coalgebra.Comodule.LinearHom
 public import TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Order
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linearly reductive closed subgroups as projector stabilizers
@@ -22,15 +25,16 @@ with a tensor in the dual of the finite regular subcomodule tensored with itself
 
 ## Main results
 
-* `HopfIdeal.stabilizerHopfIdeal_eq_of_isProj` identifies the stabilizer Hopf ideal of a given
-  equivariant projector with the defining ideal.
-* `HopfIdeal.exists_finite_subcomodule_projector_stabilizer` obtains such a projector when the
-  defining ideal is finitely generated and the subgroup is linearly reductive.
+* {forward (full := TauCeti.HopfIdeal.stabilizerHopfIdeal_eq_of_isProj)}`HopfIdeal.stabilizerHopfIdeal_eq_of_isProj`
+  identifies the stabilizer Hopf ideal of a given equivariant projector with the defining ideal.
+* {forward (full := TauCeti.HopfIdeal.exists_finite_subcomodule_projector_stabilizer)}`HopfIdeal.exists_finite_subcomodule_projector_stabilizer`
+  obtains such a projector when the defining ideal is finitely generated and the subgroup is
+  linearly reductive.
 
 ## References
 
-* P. Deligne, *Hodge cycles on abelian varieties*, Proposition 3.1(b–c), pp. 22–23,
-  <https://jmilne.org/math/Documents/Deligne82.pdf>. We use the projection onto the defining
+* P. Deligne, _Hodge cycles on abelian varieties_, Proposition 3.1(b–c), pp. 22–23,
+  {url}`https://jmilne.org/math/Documents/Deligne82.pdf`. We use the projection onto the defining
   subspace directly in the endomorphism representation.
 -/
 
@@ -42,9 +46,9 @@ universe u v
 
 variable {k : Type u} [Field k] {H : _root_.CommHopfAlgCat.{v} k}
 
-/-- A projector onto the defining subspace of a finite regular subcomodule `V` containing
-generators of `I` has stabilizer Hopf ideal `I` if it is equivariant for the subgroup action
-obtained by restricting the regular representation to the subgroup. -/
+/-- A projector onto the defining subspace of a finite regular subcomodule {lean}`V` containing
+generators of {lean}`I` has stabilizer Hopf ideal {lean}`I` if it is equivariant for the subgroup
+action obtained by restricting the regular representation to the subgroup. -/
 theorem stabilizerHopfIdeal_eq_of_isProj (I : HopfIdeal k H) (V : Subcomodule k H H)
     [Module.Finite k V] (hgen : I.toIdeal ≤ Ideal.span ((V : Set H) ∩ (I : Set H))) :
     letI : Comodule k (H ⧸ I.toIdeal) V :=
@@ -77,10 +81,10 @@ theorem stabilizerHopfIdeal_eq_of_isProj (I : HopfIdeal k H) (V : Subcomodule k 
     simpa only [Comodule.endOfPoint_corestrict] using
       Comodule.baseChange_comp_endOfPoint p q.ofConv
 
-/-- A linearly reductive closed subgroup with finitely generated defining ideal `I` is the
+/-- A linearly reductive closed subgroup with finitely generated defining ideal {lean}`I` is the
 scheme-theoretic stabilizer of a projector in the conjugation representation on the
-endomorphisms of a finite regular subcomodule `V`. The projector has image the functions in
-`V` vanishing on the subgroup. This characterization holds over every commutative value algebra. -/
+endomorphisms of a finite regular subcomodule $`V`. The projector has image the functions in
+$`V` vanishing on the subgroup. This characterization holds over every commutative value algebra. -/
 theorem exists_finite_subcomodule_projector_stabilizer (I : HopfIdeal k H) (hI : I.toIdeal.FG)
     (hred : Coalgebra.IsLinearlyReductive.{u, v, u} k (H ⧸ I.toIdeal)) :
     ∃ (V : Subcomodule k H H) (hV : Module.Finite k V),

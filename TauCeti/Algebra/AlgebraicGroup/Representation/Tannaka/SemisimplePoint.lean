@@ -7,24 +7,28 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Representation.SemisimplePoint.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Tannaka.JordanDecomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tannakian characterization of semisimple points
 
-Let `H` be a Hopf algebra over a commutative semiring `k`, let `K` be a perfect field equipped with
-a `k`-algebra structure, and let `g : WithConv (H →ₐ[k] K)` be a `K`-valued point. The natural
-automorphism formed from the semisimple factors of the actions of `g` on finitely generated
-comodules equals the original point-action automorphism exactly when `g` is semisimple.
+Let $`H` be a Hopf algebra over a commutative semiring $`k`, let $`K` be a perfect field equipped
+with a $`k`-algebra structure, and let $`g \colon H \to_{k\text{-alg}} K` (viewed in
+{name}`WithConv`) be a $`K`-valued point. The natural automorphism formed from the semisimple
+factors of the actions of $`g` on finitely generated comodules equals the original point-action
+automorphism exactly when $`g` is semisimple.
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.isSemisimplePoint_iff_fgPointSemisimplePartNatIso_eq_fgPointNatIsoHom`:
+* {forward}`TauCeti.HopfAlgebra.isSemisimplePoint_iff_fgPointSemisimplePartNatIso_eq_fgPointNatIsoHom`:
   the intrinsic characterization by the Tannakian semisimple-factor automorphism.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
 -/
 
 public section

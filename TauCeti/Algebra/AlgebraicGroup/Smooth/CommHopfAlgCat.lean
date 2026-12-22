@@ -7,18 +7,21 @@ module
 
 public import Mathlib.RingTheory.Smooth.Basic
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of commutative Hopf algebras
 
-This file records smoothness of a commutative Hopf algebra over a commutative ring `R` as an
-object property. The Hopf algebra structure carries the group law, while `Algebra.Smooth R H`
-records smoothness of the coordinate ring separately.
+This file records smoothness of a commutative Hopf algebra over a commutative ring $`R` as an
+object property. The Hopf algebra structure carries the group law, while {name}`Algebra.Smooth`
+records smoothness of the coordinate ring $`H` over $`R` separately.
 
 ## Main declarations
 
-* `TauCeti.smoothCommHopfAlgProperty`: the object property on `CommHopfAlgCat R` selecting
-  objects whose underlying `R`-algebra is smooth.
+* {forward}`TauCeti.smoothCommHopfAlgProperty`: the object property on {name}`CommHopfAlgCat`
+  over $`R` selecting objects whose underlying $`R`-algebra is smooth.
 -/
 
 public section

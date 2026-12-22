@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.DiagonalTorus.RootLine
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.RootSubgroup.Differential
 
+set_option doc.verso true
+
 /-!
 # Recognition of symplectic root-subgroup tangent images
 
@@ -17,14 +19,18 @@ an entrywise adjoint-weight calculation into membership in the actual scheme-the
 root-subgroup differential, over arbitrary coefficient algebras. The root characters
 are integral, so the criterion distinguishes them even in characteristic two.
 
-The construction combines `Symplectic.existsUnique_eq_tangentMatrix_iff`
-with `Symplectic.range_derivationCompLieHom_rootSubgroup_eq_span`. Its normalization
-is the existing `Symplectic.rootVector`, rather than a separately chosen Lie vector.
+The construction combines
+{name (full := TauCeti.Symplectic.existsUnique_eq_tangentMatrix_iff)}`Symplectic.existsUnique_eq_tangentMatrix_iff`
+with
+{name (full := TauCeti.Symplectic.range_derivationCompLieHom_rootSubgroup_eq_span)}`Symplectic.range_derivationCompLieHom_rootSubgroup_eq_span`.
+Its normalization is the existing
+{name (full := TauCeti.Symplectic.rootVector)}`Symplectic.rootVector`, rather than a separately
+chosen Lie vector.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§21.1 and 24.6.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §§21.1 and 24.6.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
 -/
 
 public section

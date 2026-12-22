@@ -10,13 +10,17 @@ public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Basic
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Image.Unipotent
 import TauCeti.Algebra.AlgebraicGroup.Unipotent.SemidirectProduct
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unipotence of normal products
 
-Let `I` and `J` cut out smooth unipotent closed subgroups of a finite-type affine group, with
-`I` normal. Multiplication is a homomorphism from their conjugation semidirect product into the
-ambient group, and `CommHopfAlgCat.productOfNormal` is its scheme-theoretic image.
+Let $`I` and $`J` cut out smooth unipotent closed subgroups of a finite-type affine group, with $`I`
+normal. Multiplication is a homomorphism from their conjugation semidirect product into the ambient
+group, and {name (full := TauCeti.CommHopfAlgCat.productOfNormal)}`CommHopfAlgCat.productOfNormal`
+is its scheme-theoretic image.
 
 The semidirect-product source is again smooth unipotent. In particular, its coordinate algebra
 is reduced. The coordinate algebra of the multiplication image embeds in that reduced algebra,
@@ -29,15 +33,15 @@ normality of the image are supplied by the normal-product API.
 
 ## Main declarations
 
-* `TauCeti.smoothUnipotentCommHopfAlgProperty.normalSemidirectProduct`: the named normal
+* {forward}`TauCeti.smoothUnipotentCommHopfAlgProperty.normalSemidirectProduct`: the named normal
   semidirect product of two smooth unipotent groups is smooth unipotent.
-* `TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty.productOfNormal`: the multiplication
-  image of two smooth unipotent subgroups has geometrically unipotent points.
+* {forward}`TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty.productOfNormal`: the
+  multiplication image of two smooth unipotent subgroups has geometrically unipotent points.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 6.42 and Sections 5.a, 6.a.
-* A. Borel, *Linear Algebraic Groups*, Proposition 14.4 and Section 11.21.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 6.42 and Sections 5.a, 6.a.
+* A. Borel, _Linear Algebraic Groups_, Proposition 14.4 and Section 11.21.
 
 This supplies the geometric-unipotence part of binary-product closure for connected normal smooth
 unipotent closed subgroups.

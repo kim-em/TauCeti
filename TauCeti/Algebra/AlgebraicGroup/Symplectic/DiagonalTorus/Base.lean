@@ -9,44 +9,53 @@ public import TauCeti.Algebra.AlgebraicGroup.Symplectic.DiagonalTorus.RootDatum
 public import TauCeti.LinearAlgebra.RootSystem.Positive
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Basic
 import TauCeti.Algebra.Group.Submonoid.Telescoping
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A base of the root datum of the symplectic group
 
-For `Sp₂ₘ` with its paired diagonal torus, the roots
+For $`\operatorname{Sp}_{2m}` with its paired diagonal torus, the roots
 
-```text
+```
 α_i = e_i - e_(i+1),  0 ≤ i < m - 1,      α_(m-1) = 2 e_(m-1)
 ```
 
-form a base of `TauCeti.Symplectic.diagonalRootDatum`, with simple coroots `e_i - e_(i+1)` and
-`e_(m-1)`.
+form a base of {name}`TauCeti.Symplectic.diagonalRootDatum`, with simple coroots $`e_i - e_{i+1}`
+and $`e_{m-1}`.
 
-The resulting Cartan matrix is `CartanMatrix.C m`. The positive roots are exactly the positive
-long roots `2 e_i`, the positive sums `e_i + e_j`, and the differences `e_i - e_j` with `i < j`.
+The resulting Cartan matrix is {forward_lean}`CartanMatrix.C m`. The positive roots are exactly the
+positive long roots $`2 e_i`, the positive sums $`e_i + e_j`, and the differences $`e_i - e_j` with
+$`i < j`.
 
 The base equips the diagonal root datum with its simple and positive roots. This is what allows it
-to be compared with the pinned type-`C` root datum up to a labelling of the simple roots, and what
-supplies the positive roots underlying a Borel subgroup and the Bruhat theory of `Sp₂ₘ`.
+to be compared with the pinned type-$`C` root datum up to a labelling of the simple roots, and what
+supplies the positive roots underlying a Borel subgroup and the Bruhat theory of
+$`\operatorname{Sp}_{2m}`.
 
 ## Main declarations
 
-* `TauCeti.Symplectic.diagonalSimpleRootIndex`: the root subgroup of the `i`-th simple root.
-* `TauCeti.Symplectic.diagonalRootBase`: the Bourbaki-numbered base of the diagonal root datum.
-* `TauCeti.Symplectic.mem_diagonalRootBase_support`: its support consists of the simple indices.
-* `TauCeti.Symplectic.hasCartanType_diagonalRootDatum`: this base has Cartan type `Cₘ`.
-* `TauCeti.Symplectic.diagonalRootBase_isPos_positiveLong` and its companions: the positive roots
-  of this base.
-* `TauCeti.soOddBase`: the dual base of the root datum `TauCeti.soOddRootDatum` of `SO_{2m+1}`,
-  on the same support.
+* {forward}`TauCeti.Symplectic.diagonalSimpleRootIndex`: the root subgroup of the $`i`-th simple
+  root.
+* {forward}`TauCeti.Symplectic.diagonalRootBase`: the Bourbaki-numbered base of the diagonal root
+  datum.
+* {forward}`TauCeti.Symplectic.mem_diagonalRootBase_support`: its support consists of the simple
+  indices.
+* {forward}`TauCeti.Symplectic.hasCartanType_diagonalRootDatum`: this base has Cartan type $`C_m`.
+* {forward}`TauCeti.Symplectic.diagonalRootBase_isPos_positiveLong` and its companions: the positive
+  roots of this base.
+* {forward}`TauCeti.soOddBase`: the dual base of the root datum {name}`TauCeti.soOddRootDatum` of
+  $`\operatorname{SO}_{2m+1}`, on the same support.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate III.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, Section 12.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate III.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, Section 12.1.
 
-The organization follows `TauCeti.GeneralLinear.diagonalRootBase` for the diagonal torus of
-`GL_(n+1)`.
+The organization follows
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Base")}`TauCeti.GeneralLinear.diagonalRootBase`
+for the diagonal torus of $`\operatorname{GL}_{n+1}`.
 -/
 
 public section
@@ -63,18 +72,19 @@ variable {m : ℕ}
 
 /-! ### The simple root indices -/
 
-/-- The root subgroup of the `i`-th simple root of `Sp₂ₘ` in Bourbaki numbering: the difference
-root `e_i - e_(i+1)` before the last node, and the long root `2 e_(m-1)` at the last node. -/
+/-- The root subgroup of the {lean}`i`-th simple root of $`\operatorname{Sp}_{2m}` in Bourbaki
+numbering: the difference root $`e_i - e_{i+1}` before the last node, and the long root $`2 e_{m-1}`
+at the last node. -/
 def diagonalSimpleRootIndex (m : ℕ) (i : Fin m) : RootSubgroupIndex m :=
   if h : (i : ℕ) + 1 < m then .difference i ⟨i + 1, h⟩ (by simp [Fin.ext_iff])
   else .positiveLong i
 
-/-- Before the last node, the simple root is the difference root `e_i - e_(i+1)`. -/
+/-- Before the last node, the simple root is the difference root $`e_i - e_{i+1}`. -/
 theorem diagonalSimpleRootIndex_of_lt (i : Fin m) (h : (i : ℕ) + 1 < m) :
     diagonalSimpleRootIndex m i = .difference i ⟨i + 1, h⟩ (by simp [Fin.ext_iff]) := by
   simp [diagonalSimpleRootIndex, h]
 
-/-- At the last node, the simple root is the long root `2 e_(m-1)`. -/
+/-- At the last node, the simple root is the long root $`2 e_{m-1}`. -/
 theorem diagonalSimpleRootIndex_of_not_lt (i : Fin m) (h : ¬(i : ℕ) + 1 < m) :
     diagonalSimpleRootIndex m i = .positiveLong i := by
   simp [diagonalSimpleRootIndex, h]
@@ -93,11 +103,11 @@ private lemma diagonalSimpleRootIndex_mem (i : Fin m) :
     diagonalSimpleRootIndex m i ∈ (diagonalSimpleSupport m : Set (RootSubgroupIndex m)) :=
   (mem_simpleSupport _).2 ⟨i, rfl⟩
 
-/-- The character `e_a` of the diagonal torus. -/
+/-- The character $`e_a` of the diagonal torus. -/
 private noncomputable abbrev character (a : Fin m) : ULift.{u} (Fin m) →₀ ℤ :=
   Finsupp.single (ULift.up a) 1
 
-/-- The cocharacter `e_a` of the diagonal torus. -/
+/-- The cocharacter $`e_a` of the diagonal torus. -/
 private abbrev cocharacter (a : Fin m) : ULift.{u} (Fin m) → ℤ :=
   Pi.single (ULift.up a) 1
 
@@ -149,7 +159,8 @@ private lemma cocharacter_add_mem (a b : Fin m) :
 
 /-! ### Linear independence of the simple roots and coroots -/
 
-/-- The partial coordinate sums `y ↦ (∑_(a ≤ j) y a)_j`, which detect the simple coroots. -/
+/-- The partial coordinate sums $`y \mapsto (\sum_{a \le j} y a)_j`, which detect the simple
+coroots. -/
 private noncomputable def partialSum (m : ℕ) : (ULift.{u} (Fin m) → ℤ) →ₗ[ℤ] (Fin m → ℤ) :=
   LinearMap.pi fun j => ∑ a ∈ Finset.Iic j, LinearMap.proj (ULift.up a)
 
@@ -157,8 +168,8 @@ private lemma partialSum_cocharacter (a j : Fin m) :
     partialSum.{u} m (cocharacter a) j = if a ≤ j then 1 else 0 := by
   simp [partialSum, Pi.single_apply]
 
-/-- The coefficient of the `i`-th simple root under the partial coordinate sums: `2` at the long
-simple root and `1` otherwise. -/
+/-- The coefficient of the {lean}`i`-th simple root under the partial coordinate sums: $`2` at the
+long simple root and $`1` otherwise. -/
 private def simpleCoefficient (i : Fin m) : ℤ := if (i : ℕ) + 1 < m then 1 else 2
 
 private lemma partialSum_coe_root_diagonalSimpleRootIndex (i : Fin m) :
@@ -220,8 +231,8 @@ private lemma linearIndependent_coroot_diagonalSimpleRootIndex (m : ℕ) :
 
 /-! ### The base -/
 
-/-- The Bourbaki-numbered base of the root datum of `Sp₂ₘ` relative to its diagonal torus,
-supported on the roots `e_i - e_(i+1)` for `i < m - 1` and `2 e_(m-1)`. -/
+/-- The Bourbaki-numbered base of the root datum of $`\operatorname{Sp}_{2m}` relative to its
+diagonal torus, supported on the roots $`e_i - e_{i+1}` for $`i < m - 1` and $`2 e_{m-1}`. -/
 noncomputable def diagonalRootBase (m : ℕ) : (diagonalRootDatum.{u} m).Base where
   support := diagonalSimpleSupport m
   linearIndepOn_root :=
@@ -285,7 +296,7 @@ private lemma dotPairing_single (a : Fin m) (n : ℤ) (y : ULift.{u} (Fin m) →
     SplitTorus.dotPairing (Finsupp.single (ULift.up a) n) y = n * y (ULift.up a) := by
   simp [SplitTorus.dotPairing_apply]
 
-/-- The pairings of the simple roots of the diagonal root datum are the entries of the type-`C`
+/-- The pairings of the simple roots of the diagonal root datum are the entries of the type-$`C`
 Cartan matrix. -/
 theorem diagonalRootDatum_pairing_diagonalSimpleRootIndex (i j : Fin m) :
     (diagonalRootDatum.{u} m).pairing (diagonalSimpleRootIndex m i)
@@ -302,8 +313,8 @@ theorem diagonalRootDatum_pairing_diagonalSimpleRootIndex (i j : Fin m) :
       ULift.up_inj, Fin.ext_iff] <;>
     split_ifs <;> omega
 
-/-- **The diagonal root datum of `Sp₂ₘ`, with its Bourbaki-numbered base, has Cartan type
-`Cₘ`.** -/
+/-- *The diagonal root datum of $`\operatorname{Sp}_{2m}`, with its Bourbaki-numbered base, has
+Cartan type $`C_m`.* -/
 theorem hasCartanType_diagonalRootDatum (m : ℕ) :
     HasCartanType (diagonalRootDatum.{u} m) (diagonalRootBase m) (.C m) :=
   hasCartanType_of_pairing_eq (diagonalSimpleRootIndex_injective m) rfl fun i j => by
@@ -312,7 +323,7 @@ theorem hasCartanType_diagonalRootDatum (m : ℕ) :
 
 /-! ### The positive roots -/
 
-/-- The long root `2 eᵢ` is positive. -/
+/-- The long root $`2 e_i` is positive. -/
 @[simp]
 theorem diagonalRootBase_isPos_positiveLong (i : Fin m) :
     (diagonalRootBase.{u} m).IsPos (.positiveLong i) :=
@@ -320,14 +331,14 @@ theorem diagonalRootBase_isPos_positiveLong (i : Fin m) :
     rw [diagonalRootDatum_root_positiveLong, ← one_add_one_eq_two, Finsupp.single_add]
     exact character_add_mem i i)
 
-/-- The long root `-2 eᵢ` is not positive. -/
+/-- The long root $`-2 e_i` is not positive. -/
 @[simp]
 theorem not_diagonalRootBase_isPos_negativeLong (i : Fin m) :
     ¬(diagonalRootBase.{u} m).IsPos (.negativeLong i) :=
   not_isPos_of_root_eq_neg (diagonalRootBase_isPos_positiveLong i) (by
     rw [diagonalRootDatum_root_negativeLong, diagonalRootDatum_root_positiveLong])
 
-/-- The sum root `eᵢ + eⱼ` is positive. -/
+/-- The sum root $`e_i + e_j` is positive. -/
 @[simp]
 theorem diagonalRootBase_isPos_positiveSum {i j : Fin m} (hij : i < j) :
     (diagonalRootBase.{u} m).IsPos (.positiveSum i j hij) :=
@@ -335,14 +346,14 @@ theorem diagonalRootBase_isPos_positiveSum {i j : Fin m} (hij : i < j) :
     rw [diagonalRootDatum_root_positiveSum]
     exact character_add_mem i j)
 
-/-- The sum root `-(eᵢ + eⱼ)` is not positive. -/
+/-- The sum root $`-(e_i + e_j)` is not positive. -/
 @[simp]
 theorem not_diagonalRootBase_isPos_negativeSum {i j : Fin m} (hij : i < j) :
     ¬(diagonalRootBase.{u} m).IsPos (.negativeSum i j hij) :=
   not_isPos_of_root_eq_neg (diagonalRootBase_isPos_positiveSum hij) (by
     rw [diagonalRootDatum_root_negativeSum, diagonalRootDatum_root_positiveSum])
 
-/-- The difference root `eᵢ - eⱼ` is positive exactly when `i < j`. -/
+/-- The difference root $`e_i - e_j` is positive exactly when $`i < j`. -/
 @[simp]
 theorem diagonalRootBase_isPos_difference_iff {i j : Fin m} (hij : i ≠ j) :
     (diagonalRootBase.{u} m).IsPos (.difference i j hij) ↔ i < j := by
@@ -358,7 +369,7 @@ theorem diagonalRootBase_isPos_difference_iff {i j : Fin m} (hij : i ≠ j) :
 
 end TauCeti.Symplectic
 
-/-! ### The dual base of `SO_{2m+1}` -/
+/-! ### The dual base of $`\operatorname{SO}_{2m+1}` -/
 
 namespace TauCeti
 
@@ -366,8 +377,9 @@ universe u
 
 variable (m : ℕ)
 
-/-- **The base of `SO_{2m+1}`**: the dual of `TauCeti.Symplectic.diagonalRootBase`, with simple
-roots `e_i - e_(i+1)` and `e_(m-1)` and simple coroots `e_i - e_(i+1)` and `2 e_(m-1)`. -/
+/-- *The base of $`\operatorname{SO}_{2m+1}`*: the dual of
+{name}`TauCeti.Symplectic.diagonalRootBase`, with simple roots $`e_i - e_{i+1}` and $`e_{m-1}` and
+simple coroots $`e_i - e_{i+1}` and $`2 e_{m-1}`. -/
 noncomputable def soOddBase : (soOddRootDatum.{u} m).Base where
   support := (Symplectic.diagonalRootBase.{u} m).support
   linearIndepOn_root := by
@@ -383,12 +395,14 @@ noncomputable def soOddBase : (soOddRootDatum.{u} m).Base where
     rw [← Symplectic.flip_diagonalRootDatum]
     exact (Symplectic.diagonalRootBase.{u} m).flip.coroot_mem_or_neg_mem
 
-/-- The base of `SO_{2m+1}` has the support of `TauCeti.Symplectic.diagonalRootBase`. -/
+/-- The base of $`\operatorname{SO}_{2m+1}` has the support of
+{name}`TauCeti.Symplectic.diagonalRootBase`. -/
 theorem soOddBase_support :
     (soOddBase.{u} m).support = (Symplectic.diagonalRootBase.{u} m).support :=
   (rfl)
 
-/-- The simple roots of `SO_{2m+1}` are indexed by `TauCeti.Symplectic.diagonalSimpleRootIndex`.
+/-- The simple roots of $`\operatorname{SO}_{2m+1}` are indexed by
+{name}`TauCeti.Symplectic.diagonalSimpleRootIndex`.
 -/
 @[simp]
 theorem mem_soOddBase_support {m : ℕ} (p : GLSymplecticFin.RootSubgroupIndex m) :

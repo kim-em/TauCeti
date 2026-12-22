@@ -9,37 +9,42 @@ public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
 public import TauCeti.Algebra.Bialgebra.GroupLike.Evaluation
 public import TauCeti.Algebra.Bialgebra.MonoidAlgebra.BaseChange
 public import TauCeti.Algebra.Bialgebra.MonoidAlgebra.GroupLike
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of characters of a split bialgebra
 
-Scalar extension sends a group-like element `g` to `1 ⊗ g`. If a commutative bialgebra over
+Scalar extension sends a group-like element $`g` to $`1 \otimes g`. If a commutative bialgebra over
 a domain is torsion-free and spanned by its group-like elements, this map is an equivalence
 for every scalar extension with connected prime spectrum. In particular, extending the
 splitting field of a diagonalizable group does not create new characters. This allows
 characters computed over a splitting field to be compared with geometric characters.
 
-Here `ConnectedSpace (PrimeSpectrum K)` includes nonemptiness of the spectrum and hence
-implies `Nontrivial K`; in particular, the zero ring is excluded.
+Here {name}`ConnectedSpace` ({name}`PrimeSpectrum` $`K`) includes nonemptiness of the spectrum and
+hence implies {forward_lean}`Nontrivial K`; in particular, the zero ring is excluded.
 
-The proof uses `GroupLike.evaluationBialgEquiv` to reconstruct the original bialgebra as
-the monoid algebra of its group-like elements, `MonoidAlgebra.scalarTensorBialgEquiv`
-for scalar extension, and `MonoidAlgebra.groupLikeEquiv` to classify the resulting
-characters. No finite-generation, smoothness, or characteristic hypothesis is needed.
+The proof uses
+{name (full := TauCeti.GroupLike.evaluationBialgEquiv)}`GroupLike.evaluationBialgEquiv` to
+reconstruct the original bialgebra as the monoid algebra of its group-like elements,
+{name}`MonoidAlgebra.scalarTensorBialgEquiv` for scalar extension, and
+{name (full := TauCeti.MonoidAlgebra.groupLikeEquiv)}`MonoidAlgebra.groupLikeEquiv` to classify the
+resulting characters. No finite-generation, smoothness, or characteristic hypothesis is needed.
 
 ## Main declarations
 
-* `TauCeti.groupLikeBaseChange`: the canonical scalar-extension map on characters.
-* `TauCeti.groupLikeBaseChange_injective`: injectivity along a faithfully flat extension.
-* `TauCeti.span_groupLike_eq_top_of_surjective`: spanning by group-like elements descends
+* {forward}`TauCeti.groupLikeBaseChange`: the canonical scalar-extension map on characters.
+* {forward}`TauCeti.groupLikeBaseChange_injective`: injectivity along a faithfully flat extension.
+* {forward}`TauCeti.span_groupLike_eq_top_of_surjective`: spanning by group-like elements descends
   when every extended character descends.
-* `TauCeti.groupLikeBaseChange_bijective`: preservation of characters under the stated
+* {forward}`TauCeti.groupLikeBaseChange_bijective`: preservation of characters under the stated
   spanning, torsion-free, and connected-spectrum hypotheses.
-* `TauCeti.groupLikeBaseChangeEquiv`: the resulting multiplicative equivalence.
+* {forward}`TauCeti.groupLikeBaseChangeEquiv`: the resulting multiplicative equivalence.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Definition 12.7 and Theorems 12.8--12.9.
+* J. S. Milne, _Algebraic Groups_ (2017), Definition 12.7 and Theorems 12.8--12.9.
 -/
 
 public section
@@ -51,7 +56,7 @@ namespace TauCeti
 variable {R K A : Type*} [CommSemiring R] [CommSemiring K] [Algebra R K]
   [Semiring A] [Bialgebra R A]
 
-/-- Scalar extension of a group-like element, sending `g` to `1 ⊗ g`. -/
+/-- Scalar extension of a group-like element, sending $`g` to $`1 \otimes g`. -/
 noncomputable def groupLikeBaseChange :
     _root_.GroupLike R A →* _root_.GroupLike K (K ⊗[R] A) where
   toFun g := ⟨1 ⊗ₜ[R] g.val, {
@@ -112,7 +117,7 @@ variable {R K A : Type*} [CommRing R] [IsDomain R] [CommRing K] [Algebra R K]
 
 /-- Scalar extension preserves the characters of a torsion-free commutative bialgebra
 spanned by group-like elements, provided the extended base has connected prime spectrum.
-The `ConnectedSpace` hypothesis includes nonemptiness, so the extended base is nontrivial. -/
+The {name}`ConnectedSpace` hypothesis includes nonemptiness, so the extended base is nontrivial. -/
 theorem groupLikeBaseChange_bijective
     (hspan : Submodule.span R (Set.range (_root_.GroupLike.val (R := R) (A := A))) = ⊤) :
     Function.Bijective (groupLikeBaseChange (R := R) (K := K) (A := A)) := by

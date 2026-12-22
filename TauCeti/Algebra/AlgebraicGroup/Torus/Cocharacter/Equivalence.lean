@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Torus.Cocharacter.Functoriality
 public import TauCeti.Algebra.AlgebraicGroup.Torus.CharacterLattice.Equivalence
 public import TauCeti.RepresentationTheory.GaloisLattice.Duality
 
+set_option doc.verso true
+
 /-!
 # Classification of tori by cocharacter lattices
 
@@ -19,7 +21,7 @@ contravariantly.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.23 and Corollary 12.24.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.23 and Corollary 12.24.
 -/
 
 public section

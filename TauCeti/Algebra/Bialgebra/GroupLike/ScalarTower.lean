@@ -9,20 +9,24 @@ public import TauCeti.Algebra.Bialgebra.GroupLike.BaseChange
 public import TauCeti.Algebra.Bialgebra.GroupLike.ScalarAut
 import TauCeti.Algebra.Bialgebra.BaseChange
 import TauCeti.LinearAlgebra.TensorProduct.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characters over an extension of a splitting ring
 
-For a tower `k → L → K`, the scalar-tower homomorphism extends characters without any
-splitting assumption, and if `L ⊗[k] A` is spanned by its group-like elements then so is
-`K ⊗[k] A` (`TauCeti.span_groupLike_eq_top_of_scalarTower`). A commutative `k`-bialgebra split
-over `L` has the same characters over `L` and `K`, provided `L` is a domain, `L ⊗[k] A` is
-torsion-free over `L`, and `Spec K` is connected.
-The comparison extends the coefficients of a character, intertwines compatible
-scalar automorphisms of `L` and `K`, and commutes with bialgebra morphisms. This identifies
-splitting-field characters with geometric characters while retaining the Galois action.
+For a tower $`k \to L \to K`, the scalar-tower homomorphism extends characters without any splitting
+assumption, and if $`L \otimes_{k} A` is spanned by its group-like elements then so is
+$`K \otimes_{k} A` ({forward}`TauCeti.span_groupLike_eq_top_of_scalarTower`). A commutative
+$`k`-bialgebra split over $`L` has the same characters over $`L` and $`K`, provided $`L` is a
+domain, $`L \otimes_{k} A` is torsion-free over $`L`, and $`\operatorname{Spec} K` is connected. The
+comparison extends the coefficients of a character, intertwines compatible scalar automorphisms of
+$`L` and $`K`, and commutes with bialgebra morphisms. This identifies splitting-field characters
+with geometric characters while retaining the Galois action.
 
-The construction uses `groupLikeBaseChangeEquiv` and `baseChangeTowerBialgEquiv`.
+The construction uses {name}`TauCeti.groupLikeBaseChangeEquiv` and
+{name}`TauCeti.Bialgebra.TensorProduct.baseChangeTowerBialgEquiv`.
 -/
 
 public section
@@ -68,8 +72,9 @@ theorem _root_.BialgHom.groupLikeScalarTowerHom_mapGroupLike {B : Type*} [Semiri
   | tmul a b => simp only [Algebra.TensorProduct.map_tmul, Bialgebra.TensorProduct.map_tmul,
       IsScalarTower.toAlgHom_apply, AlgHom.id_apply, BialgHom.id_apply]
 
-/-- **Splitting persists up a tower.** If `L ⊗[k] A` is spanned by its group-like elements,
-then so is `K ⊗[k] A` for every `L`-algebra `K`: the extended characters span it. -/
+/-- *Splitting persists up a tower.* If $`L \otimes_{k} A` is spanned by its group-like elements,
+then so is $`K \otimes_{k} A` for every {lean}`L`-algebra {lean}`K`: the extended characters span
+it. -/
 theorem span_groupLike_eq_top_of_scalarTower
     (hspan : Submodule.span L
       (Set.range (_root_.GroupLike.val (R := L) (A := L ⊗[k] A))) = ⊤) :
@@ -114,7 +119,7 @@ theorem val_groupLikeScalarTowerEquiv
 
 /-- Compatible scalar automorphisms commute with extending a character through a tower.
 
-This is an explicit rewrite rule: `simp` cannot infer `σ` from the left-hand side.
+This is an explicit rewrite rule: {tactic}`simp` cannot infer {lean}`σ` from the left-hand side.
 Use it with the chosen compatible automorphisms and their compatibility proof. -/
 theorem groupLikeScalarTowerEquiv_smul
     (hspan : Submodule.span L
@@ -134,7 +139,7 @@ theorem groupLikeScalarTowerEquiv_smul
 /-- The character comparison through a tower commutes with a bialgebra morphism between
 split bialgebras.
 
-This is an explicit rewrite rule: `simp` cannot infer the spanning proof of the source
+This is an explicit rewrite rule: {tactic}`simp` cannot infer the spanning proof of the source
 from the left-hand side. -/
 theorem groupLikeScalarTowerEquiv_mapGroupLike {B : Type*} [CommRing B] [Bialgebra k B]
     [Module.IsTorsionFree L (L ⊗[k] B)]

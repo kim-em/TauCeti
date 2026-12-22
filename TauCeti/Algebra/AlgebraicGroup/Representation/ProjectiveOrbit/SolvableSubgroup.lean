@@ -10,6 +10,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.Natu
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Conjugation
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Separation
 
+set_option doc.verso true
+
 /-!
 # Solvable subgroups and closed projective orbits
 
@@ -24,13 +26,15 @@ subgroup schemes: reducedness of the solvable subgroup upgrades rational-point c
 to an inclusion of defining Hopf ideals. This is the fixed-point step in conjugacy of Borel
 subgroups with projective homogeneous space.
 
-The proof uses `Comodule.exists_fixed_mem_of_isClosed_of_isSolvable`, the rational-point
-description of projective orbits, and `HopfIdeal.le_of_quotientPointsSubgroup_le`.
+The proof uses
+{name (full := TauCeti.Comodule.exists_fixed_mem_of_isClosed_of_isSolvable)}`Comodule.exists_fixed_mem_of_isClosed_of_isSolvable`,
+the rational-point description of projective orbits, and
+{name (full := TauCeti.HopfIdeal.le_of_quotientPointsSubgroup_le)}`HopfIdeal.le_of_quotientPointsSubgroup_le`.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §§10--11.
-* J. S. Milne, *Algebraic Groups* (2017), Theorems 17.5--17.6.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §§10--11.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorems 17.5--17.6.
 -/
 
 public section

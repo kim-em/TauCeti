@@ -9,67 +9,83 @@ public import TauCeti.Algebra.AlgebraicGroup.Symplectic.DiagonalTorus.RootDatum
 public import TauCeti.GroupTheory.Perm.WreathProduct.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Diagonal.WeylGroup
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weyl group of the diagonal torus of the symplectic group
 
-The Weyl group of the type `Cₘ` root datum `TauCeti.Symplectic.diagonalRootDatum` of `Sp₂ₘ` is the
-hyperoctahedral group `Sym(Bool) ≀ Sym(m)` of signed permutations of the coordinates. This file
-constructs that identification integrally, for every rank `m` including `m = 0`.
+The Weyl group of the type $`C_m` root datum {name}`TauCeti.Symplectic.diagonalRootDatum` of
+$`\operatorname{Sp}_{2m}` is the hyperoctahedral group
+$`\operatorname{Sym}(\mathrm{Bool}) \wr \operatorname{Sym}(m)` of signed permutations of the
+coordinates. This file constructs that identification integrally, for every rank $`m` including
+$`m = 0`.
 
-The comparison goes through the signed basis characters `± eₐ` of the character lattice. Every
-root reflection permutes them: the long reflections in `± 2eᵢ` change the sign of `eᵢ`, the
-reflections in `eᵢ - eⱼ` exchange `eᵢ` and `eⱼ`, and those in `± (eᵢ + eⱼ)` exchange `eᵢ` with
-`-eⱼ`. Hence every Weyl element permutes the `2m` signed characters compatibly with negation, and
-it is determined by that permutation. Conversely the sign changes and the transpositions generate
-the hyperoctahedral group, so its imprimitive action on `Fin m × Bool` is exactly the image.
+The comparison goes through the signed basis characters $`\pm e_a` of the character lattice. Every
+root reflection permutes them: the long reflections in $`\pm 2e_i` change the sign of $`e_i`, the
+reflections in $`e_i - e_j` exchange $`e_i` and $`e_j`, and those in $`\pm (e_i + e_j)` exchange
+$`e_i` with $`-e_j`. Hence every Weyl element permutes the $`2m` signed characters compatibly with
+negation, and it is determined by that permutation. Conversely the sign changes and the
+transpositions generate the hyperoctahedral group, so its imprimitive action on
+{forward_lean}`Fin m × Bool` is exactly the image.
 
 Over a domain with a unit different from its inverse, the normalizer quotient of the diagonal torus
-in `Sp₂ₘ(k)` is the same hyperoctahedral group
-(`TauCeti.GLSymplecticFin.diagonalNormalizerQuotientMulEquivWreathProduct`). Composing the two
-identifications, the final section identifies the group-of-points Weyl group `N(T)(k)/T(k)` with
-the Weyl group of the root datum, the class of each Weyl representative `n_α` going to the
-reflection in `α`. In rank zero this comparison holds over every commutative ring,
+in $`\operatorname{Sp}_{2m}(k)` is the same hyperoctahedral group
+({name}`TauCeti.GLSymplecticFin.diagonalNormalizerQuotientMulEquivWreathProduct`). Composing the two
+identifications, the final section identifies the group-of-points Weyl group $`N(T)(k)/T(k)` with
+the Weyl group of the root datum, the class of each Weyl representative $`n_{\alpha}` going to the
+reflection in $`\alpha`. In rank zero this comparison holds over every commutative ring,
 without a separating unit.
 
 ## Main definitions
 
-* `TauCeti.Symplectic.signedCharacter`: the signed basis character `± eₐ` labelled by
-  `(a, s) : Fin m × Bool`.
-* `TauCeti.Symplectic.diagonalWreathProductMulEquivWeylGroup`: the multiplicative equivalence from
-  `Sym(Bool) ≀ Sym(m)` to the Weyl group of `diagonalRootDatum`.
-* `TauCeti.Symplectic.diagonalNormalizerQuotientMulEquivWeylGroup`: the multiplicative equivalence
-  from the normalizer quotient of the diagonal torus in `Sp₂ₘ(k)` to the Weyl group of
-  `diagonalRootDatum`.
+* {forward}`TauCeti.Symplectic.signedCharacter`: the signed basis character $`\pm e_a` labelled by
+  {forward_lean (ns := TauCeti.Symplectic)}`((a, s) : Fin m × Bool)`.
+* {forward}`TauCeti.Symplectic.diagonalWreathProductMulEquivWeylGroup`: the multiplicative
+  equivalence from $`\operatorname{Sym}(\mathrm{Bool}) \wr \operatorname{Sym}(m)` to the Weyl group
+  of {forward_lean (ns := TauCeti.Symplectic)}`diagonalRootDatum`.
+* {forward}`TauCeti.Symplectic.diagonalNormalizerQuotientMulEquivWeylGroup`: the multiplicative
+  equivalence from the normalizer quotient of the diagonal torus in $`\operatorname{Sp}_{2m}(k)` to
+  the Weyl group of {forward_lean (ns := TauCeti.Symplectic)}`diagonalRootDatum`.
 
 ## Main results
 
-* `TauCeti.Symplectic.diagonalWreathProductMulEquivWeylGroup_smul_single`: a signed permutation
-  sends the character `n • eₐ` to `± n • e_{π a}`, the sign being its sign change at `π a`;
-  `TauCeti.Symplectic.diagonalWreathProductMulEquivWeylGroup_smul_apply` is the same action in
-  coordinates, and `TauCeti.Symplectic.diagonalWreathProductMulEquivWeylGroup_smul_signedCharacter`
-  the action on the signed basis characters.
-* `TauCeti.Symplectic.card_weylGroup_diagonalRootDatum`: the Weyl group has `2^m m!` elements.
-* `TauCeti.Symplectic.diagonalWreathProductMulEquivWeylGroup_inl_mulSingle_swap`: the sign change
-  of the `i`-th coordinate is the reflection in the long root `2eᵢ`.
-* `TauCeti.Symplectic.diagonalWreathProductMulEquivWeylGroup_inr_swap`: the transposition of the
-  `i`-th and `j`-th coordinates is the reflection in the short root `eᵢ - eⱼ`.
-* `TauCeti.Symplectic.diagonalNormalizerQuotientMulEquivWeylGroup_smul_single`: a normalizer class
-  moving the coordinate line of `eₐ` to the line of `± e_b` sends `n • eₐ` to `± n • e_b`.
-* `TauCeti.Symplectic.diagonalNormalizerQuotientMulEquivWeylGroup_positiveLongRootWeylElement` and
-  `TauCeti.Symplectic.diagonalNormalizerQuotientMulEquivWeylGroup_differenceShortRootWeylElement`:
-  the classes of the Weyl representatives `n_{2eᵢ}` and `n_{eᵢ-eⱼ}` are the reflections in `2eᵢ`
-  and `eᵢ - eⱼ`; the `_symm_ofIdx_positiveLong` and `_symm_ofIdx_difference` forms state the
-  converse.
+* {forward}`TauCeti.Symplectic.diagonalWreathProductMulEquivWeylGroup_smul_single`: a signed
+  permutation sends the character $`n \cdot e_a` to $`\pm n \cdot e_{\pi a}`, the sign being its
+  sign change at $`\pi a`;
+  {forward}`TauCeti.Symplectic.diagonalWreathProductMulEquivWeylGroup_smul_apply` is the same action
+  in coordinates, and
+  {forward}`TauCeti.Symplectic.diagonalWreathProductMulEquivWeylGroup_smul_signedCharacter` the
+  action on the signed basis characters.
+* {forward}`TauCeti.Symplectic.card_weylGroup_diagonalRootDatum`: the Weyl group has $`2^m m!`
+  elements.
+* {forward}`TauCeti.Symplectic.diagonalWreathProductMulEquivWeylGroup_inl_mulSingle_swap`: the sign
+  change of the $`i`-th coordinate is the reflection in the long root $`2e_i`.
+* {forward}`TauCeti.Symplectic.diagonalWreathProductMulEquivWeylGroup_inr_swap`: the transposition
+  of the $`i`-th and $`j`-th coordinates is the reflection in the short root $`e_i - e_j`.
+* {forward}`TauCeti.Symplectic.diagonalNormalizerQuotientMulEquivWeylGroup_smul_single`: a
+  normalizer class moving the coordinate line of $`e_a` to the line of $`\pm e_b` sends
+  $`n \cdot e_a` to $`\pm n \cdot e_b`.
+* {forward}`TauCeti.Symplectic.diagonalNormalizerQuotientMulEquivWeylGroup_positiveLongRootWeylElement`
+  and
+  {forward}`TauCeti.Symplectic.diagonalNormalizerQuotientMulEquivWeylGroup_differenceShortRootWeylElement`:
+  the classes of the Weyl representatives $`n_{2e_i}` and $`n_{e_i-e_j}` are the reflections in
+  $`2e_i` and $`e_i - e_j`;
+  {forward}`TauCeti.Symplectic.diagonalNormalizerQuotientMulEquivWeylGroup_symm_ofIdx_positiveLong`
+  and
+  {forward}`TauCeti.Symplectic.diagonalNormalizerQuotientMulEquivWeylGroup_symm_ofIdx_difference`
+  state the converse.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate III (the Weyl group of `Cₘ`).
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, Section 12.1.
-* J. S. Milne, *Algebraic Groups* (2017), Example 21.2 and Section 21.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate III (the Weyl group of $`C_m`).
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, Section 12.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Example 21.2 and Section 21.1.
 
-The shape of the comparison follows `TauCeti.SpecialLinear.diagonalPermMulEquivWeylGroup`, and
-the hyperoctahedral group is `TauCeti.WreathProduct` with its imprimitive action.
+The shape of the comparison follows
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.SpecialLinear.DiagonalTorus.WeylGroup.Basic")}`TauCeti.SpecialLinear.diagonalPermMulEquivWeylGroup`,
+and the hyperoctahedral group is {name}`TauCeti.WreathProduct` with its imprimitive action.
 -/
 
 public section
@@ -84,11 +100,12 @@ noncomputable section
 
 variable {m : ℕ}
 
-/-- The signed basis character `± eₐ`: the sign is negative exactly when the `Bool` is `true`. -/
+/-- The signed basis character $`\pm e_a`: the sign is negative exactly when the {name}`Bool` is
+{name}`true`. -/
 def signedCharacter (z : Fin m × Bool) : ULift.{u} (Fin m) →₀ ℤ :=
   Finsupp.single (ULift.up z.1) (if z.2 then -1 else 1)
 
-/-- The coordinates of the signed basis character `± eₐ`. -/
+/-- The coordinates of the signed basis character $`\pm e_a`. -/
 theorem signedCharacter_apply (z : Fin m × Bool) (a : Fin m) :
     signedCharacter.{u} z (ULift.up a) = if a = z.1 then (if z.2 then -1 else 1) else 0 := by
   classical
@@ -119,7 +136,7 @@ private theorem swap_up (i j c : Fin m) :
   simp only [Equiv.swap_apply_def, ULift.up_inj]
   split_ifs <;> rfl
 
-/-- Reflection in the long root `2eᵢ` changes the sign of `eᵢ`. -/
+/-- Reflection in the long root $`2e_i` changes the sign of $`e_i`. -/
 private theorem reflection_positiveLong_signedCharacter (i : Fin m) (z : Fin m × Bool) :
     (diagonalRootDatum.{u} m).reflection (.positiveLong i) (signedCharacter z) =
       signedCharacter (z.1, if z.1 = i then !z.2 else z.2) := by
@@ -129,7 +146,7 @@ private theorem reflection_positiveLong_signedCharacter (i : Fin m) (z : Fin m �
   simp only [ULift.up_inj, signedCharacter_apply]
   cases s <;> split_ifs <;> simp_all
 
-/-- Reflection in the short root `eᵢ - eⱼ` exchanges `eᵢ` and `eⱼ`. -/
+/-- Reflection in the short root $`e_i - e_j` exchanges $`e_i` and $`e_j`. -/
 private theorem reflection_difference_signedCharacter {i j : Fin m} (hij : i ≠ j)
     (z : Fin m × Bool) :
     (diagonalRootDatum.{u} m).reflection (.difference i j hij) (signedCharacter z) =
@@ -264,11 +281,12 @@ private theorem range_signedPerm :
       (fun i j hij ↦ ⟨_, signedPerm_ofIdx_difference hij⟩) x
 
 variable (m) in
-/-- **The Weyl group of `Sp₂ₘ`.** The Weyl group of the type `Cₘ` root datum of the diagonal torus
-of `Sp₂ₘ` is the hyperoctahedral group `Sym(Bool) ≀ Sym(m)` of signed permutations of the
+/-- *The Weyl group of $`\operatorname{Sp}_{2m}`.* The Weyl group of the type $`C_m` root datum of
+the diagonal torus of $`\operatorname{Sp}_{2m}` is the hyperoctahedral group
+$`\operatorname{Sym}(\mathrm{Bool}) \wr \operatorname{Sym}(m)` of signed permutations of the
 coordinates. A signed permutation acts on the character lattice by permuting the coordinate
-characters `eₐ` and changing their signs; see
-`TauCeti.Symplectic.diagonalWreathProductMulEquivWeylGroup_smul_single`. -/
+characters $`e_a` and changing their signs; see
+{forward}`TauCeti.Symplectic.diagonalWreathProductMulEquivWeylGroup_smul_single`. -/
 def diagonalWreathProductMulEquivWeylGroup :
     WreathProduct (Equiv.Perm Bool) (Fin m) ≃* (diagonalRootDatum.{u} m).weylGroup :=
   ((MonoidHom.ofInjective
@@ -284,17 +302,18 @@ private theorem signedPerm_diagonalWreathProductMulEquivWeylGroup
     MonoidHom.apply_ofInjective_symm]
   simp [MonoidHom.ofInjective_apply]
 
-/-- A signed permutation `w` sends the signed basis character labelled `z` to the one labelled by
-the image of `z` under the imprimitive action of `w` on `Fin m × Bool`. -/
+/-- A signed permutation {lean}`w` sends the signed basis character labelled {lean}`z` to the one
+labelled by the image of {lean}`z` under the imprimitive action of {lean}`w` on
+{lean}`Fin m × Bool`. -/
 theorem diagonalWreathProductMulEquivWeylGroup_smul_signedCharacter
     (w : WreathProduct (Equiv.Perm Bool) (Fin m)) (z : Fin m × Bool) :
     diagonalWreathProductMulEquivWeylGroup.{u} m w • signedCharacter z =
       signedCharacter (WreathProduct.imprimitiveToPerm (Equiv.Perm Bool) (Fin m) Bool w z) := by
   rw [← signedPerm_diagonalWreathProductMulEquivWeylGroup.{u}, signedCharacter_signedPerm]
 
-/-- A signed permutation `w` sends the character `n • eₐ` to `± n • e_{π a}`, where `π` is the
-permutation `w.right` of the coordinates and the sign is negative exactly when `w` changes the
-sign of the coordinate `π a`. -/
+/-- A signed permutation {lean}`w` sends the character $`n \cdot e_a` to $`\pm n \cdot e_{\pi a}`,
+where $`\pi` is the permutation {lean}`w.right` of the coordinates and the sign is negative exactly
+when {lean}`w` changes the sign of the coordinate $`\pi a`. -/
 @[simp]
 theorem diagonalWreathProductMulEquivWeylGroup_smul_single
     (w : WreathProduct (Equiv.Perm Bool) (Fin m)) (a : Fin m) (n : ℤ) :
@@ -306,9 +325,9 @@ theorem diagonalWreathProductMulEquivWeylGroup_smul_single
     signedPerm_diagonalWreathProductMulEquivWeylGroup, WreathProduct.imprimitiveToPerm_apply]
   split_ifs with h <;> simp [signedCharacter, h]
 
-/-- In coordinates, the `b`-th coordinate of a character moved by a signed permutation `w` is the
-`π⁻¹ b`-th coordinate of the character, where `π` is `w.right`, negated exactly when `w` changes
-the sign of `b`. -/
+/-- In coordinates, the {lean}`b`-th coordinate of a character moved by a signed permutation
+{lean}`w` is the $`\pi^{-1} b`-th coordinate of the character, where $`\pi` is {lean}`w.right`,
+negated exactly when {lean}`w` changes the sign of {lean}`b`. -/
 @[simp]
 theorem diagonalWreathProductMulEquivWeylGroup_smul_apply
     (w : WreathProduct (Equiv.Perm Bool) (Fin m)) (x : ULift.{u} (Fin m) →₀ ℤ) (b : Fin m) :
@@ -329,7 +348,7 @@ theorem diagonalWreathProductMulEquivWeylGroup_smul_apply
     simp only [Finsupp.single_apply, ULift.up_inj, (w.right).injective.eq_iff]
     split_ifs <;> simp_all
 
-/-- The sign change of the `i`-th coordinate is the reflection in the long root `2eᵢ`. -/
+/-- The sign change of the {lean}`i`-th coordinate is the reflection in the long root $`2e_i`. -/
 @[simp]
 theorem diagonalWreathProductMulEquivWeylGroup_inl_mulSingle_swap (i : Fin m) :
     diagonalWreathProductMulEquivWeylGroup.{u} m
@@ -338,8 +357,8 @@ theorem diagonalWreathProductMulEquivWeylGroup_inl_mulSingle_swap (i : Fin m) :
   apply signedPerm_injective
   rw [signedPerm_diagonalWreathProductMulEquivWeylGroup, signedPerm_ofIdx_positiveLong]
 
-/-- The transposition of the `i`-th and `j`-th coordinates is the reflection in the short root
-`eᵢ - eⱼ`. -/
+/-- The transposition of the {lean}`i`-th and {lean}`j`-th coordinates is the reflection in the
+short root $`e_i - e_j`. -/
 @[simp]
 theorem diagonalWreathProductMulEquivWeylGroup_inr_swap {i j : Fin m} (hij : i ≠ j) :
     diagonalWreathProductMulEquivWeylGroup.{u} m (SemidirectProduct.inr (Equiv.swap i j)) =
@@ -347,7 +366,7 @@ theorem diagonalWreathProductMulEquivWeylGroup_inr_swap {i j : Fin m} (hij : i �
   apply signedPerm_injective
   rw [signedPerm_diagonalWreathProductMulEquivWeylGroup, signedPerm_ofIdx_difference]
 
-/-- The reflection in the long root `2eᵢ` is the sign change of the `i`-th coordinate. -/
+/-- The reflection in the long root $`2e_i` is the sign change of the {lean}`i`-th coordinate. -/
 @[simp]
 theorem diagonalWreathProductMulEquivWeylGroup_symm_ofIdx_positiveLong (i : Fin m) :
     (diagonalWreathProductMulEquivWeylGroup.{u} m).symm
@@ -355,8 +374,8 @@ theorem diagonalWreathProductMulEquivWeylGroup_symm_ofIdx_positiveLong (i : Fin 
       SemidirectProduct.inl (Pi.mulSingle i (Equiv.swap false true)) := by
   rw [MulEquiv.symm_apply_eq, diagonalWreathProductMulEquivWeylGroup_inl_mulSingle_swap]
 
-/-- The reflection in the short root `eᵢ - eⱼ` is the transposition of the `i`-th and `j`-th
-coordinates. -/
+/-- The reflection in the short root $`e_i - e_j` is the transposition of the {lean}`i`-th and
+{lean}`j`-th coordinates. -/
 @[simp]
 theorem diagonalWreathProductMulEquivWeylGroup_symm_ofIdx_difference {i j : Fin m}
     (hij : i ≠ j) :
@@ -366,8 +385,8 @@ theorem diagonalWreathProductMulEquivWeylGroup_symm_ofIdx_difference {i j : Fin 
   rw [MulEquiv.symm_apply_eq, diagonalWreathProductMulEquivWeylGroup_inr_swap hij]
 
 variable (m) in
-/-- **The Weyl group of `Sp₂ₘ` has `2^m m!` elements**, as many as the signed permutations of
-`m` coordinates. -/
+/-- *The Weyl group of $`\operatorname{Sp}_{2m}` has $`2^m m!` elements*, as many as the signed
+permutations of {lean}`m` coordinates. -/
 theorem card_weylGroup_diagonalRootDatum :
     Nat.card (diagonalRootDatum.{u} m).weylGroup = 2 ^ m * m.factorial := by
   rw [← Nat.card_congr (diagonalWreathProductMulEquivWeylGroup.{u} m).toEquiv,
@@ -398,19 +417,20 @@ theorem diagonalNormalizerQuotientMulEquivWeylGroupOfIsEmpty_apply
 variable {k : Type*} [CommRing k] [IsCancelMulZero k] (c : kˣ) (hc : c ≠ c⁻¹)
 
 variable (m) in
-/-- **The Weyl group of `Sp₂ₘ` as a normalizer quotient.** Over a domain with a unit `c ≠ c⁻¹`, the
-normalizer quotient `N(T)(k)/T(k)` of the diagonal torus of `Sp₂ₘ(k)` is the Weyl group of the
-type `Cₘ` root datum `diagonalRootDatum`. Both are identified with the hyperoctahedral group
-`Sym(Bool) ≀ Sym(m)`. -/
+/-- *The Weyl group of $`\operatorname{Sp}_{2m}` as a normalizer quotient.* Over a domain with a
+unit $`c \ne c^{-1}`, the normalizer quotient $`N(T)(k)/T(k)` of the diagonal torus of
+$`\operatorname{Sp}_{2m}(k)` is the Weyl group of the type $`C_m` root datum
+{name}`diagonalRootDatum`. Both are identified with the hyperoctahedral group
+$`\operatorname{Sym}(\mathrm{Bool}) \wr \operatorname{Sym}(m)`. -/
 def diagonalNormalizerQuotientMulEquivWeylGroup :
     Subgroup.normalizerQuotient (GLSymplecticFin.diagonalTorus k m) ≃*
       (diagonalRootDatum.{u} m).weylGroup :=
   (diagonalNormalizerQuotientMulEquivWreathProduct c hc).trans
     (diagonalWreathProductMulEquivWeylGroup m)
 
-/-- If the class `q` moves the coordinate line of the character `eₐ` to the line of `e_b`
-(for `s = false`) or of `-e_b` (for `s = true`), then its Weyl element sends `n • eₐ` to
-`n • e_b` or `-n • e_b` respectively. -/
+/-- If the class {lean}`q` moves the coordinate line of the character $`e_a` to the line of $`e_b`
+(for {lean}`s = false`) or of $`-e_b` (for {lean}`s = true`), then its Weyl element sends
+$`n \cdot e_a` to $`n \cdot e_b` or $`-n \cdot e_b` respectively. -/
 theorem diagonalNormalizerQuotientMulEquivWeylGroup_smul_single
     (q : Subgroup.normalizerQuotient (GLSymplecticFin.diagonalTorus k m)) {a b : Fin m} {s : Bool}
     (h : diagonalNormalizerQuotientPerm c hc q (Fin.castAdd m a) =
@@ -427,7 +447,7 @@ theorem diagonalNormalizerQuotientMulEquivWeylGroup_smul_single
   rw [diagonalNormalizerQuotientMulEquivWeylGroup, MulEquiv.trans_apply,
     diagonalWreathProductMulEquivWeylGroup_smul_single, hmove.2, hmove.1]
 
-/-- The class of the long-root Weyl representative `n_{2eᵢ}` is the reflection in `2eᵢ`. -/
+/-- The class of the long-root Weyl representative $`n_{2e_i}` is the reflection in $`2e_i`. -/
 @[simp]
 theorem diagonalNormalizerQuotientMulEquivWeylGroup_positiveLongRootWeylElement (i : Fin m) :
     diagonalNormalizerQuotientMulEquivWeylGroup.{u} m c hc
@@ -440,8 +460,8 @@ theorem diagonalNormalizerQuotientMulEquivWeylGroup_positiveLongRootWeylElement 
     diagonalNormalizerQuotientMulEquivWreathProduct_positiveLongRootWeylElement,
     diagonalWreathProductMulEquivWeylGroup_inl_mulSingle_swap]
 
-/-- The class of the short-root Weyl representative `n_{eᵢ-eⱼ}` is the reflection in
-`eᵢ - eⱼ`. -/
+/-- The class of the short-root Weyl representative $`n_{e_i-e_j}` is the reflection in
+$`e_i - e_j`. -/
 @[simp]
 theorem diagonalNormalizerQuotientMulEquivWeylGroup_differenceShortRootWeylElement
     {i j : Fin m} (hij : i ≠ j) :
@@ -455,7 +475,7 @@ theorem diagonalNormalizerQuotientMulEquivWeylGroup_differenceShortRootWeylEleme
     diagonalNormalizerQuotientMulEquivWreathProduct_differenceShortRootWeylElement,
     diagonalWreathProductMulEquivWeylGroup_inr_swap]
 
-/-- The reflection in the long root `2eᵢ` is the class of the Weyl representative `n_{2eᵢ}`. -/
+/-- The reflection in the long root $`2e_i` is the class of the Weyl representative $`n_{2e_i}`. -/
 @[simp]
 theorem diagonalNormalizerQuotientMulEquivWeylGroup_symm_ofIdx_positiveLong (i : Fin m) :
     (diagonalNormalizerQuotientMulEquivWeylGroup.{u} m c hc).symm
@@ -467,8 +487,8 @@ theorem diagonalNormalizerQuotientMulEquivWeylGroup_symm_ofIdx_positiveLong (i :
   rw [MulEquiv.symm_apply_eq,
     diagonalNormalizerQuotientMulEquivWeylGroup_positiveLongRootWeylElement]
 
-/-- The reflection in the short root `eᵢ - eⱼ` is the class of the Weyl representative
-`n_{eᵢ-eⱼ}`. -/
+/-- The reflection in the short root $`e_i - e_j` is the class of the Weyl representative
+$`n_{e_i-e_j}`. -/
 @[simp]
 theorem diagonalNormalizerQuotientMulEquivWeylGroup_symm_ofIdx_difference {i j : Fin m}
     (hij : i ≠ j) :

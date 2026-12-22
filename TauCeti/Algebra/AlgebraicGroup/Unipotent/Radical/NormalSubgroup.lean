@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.UnipotentRadical
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.RationalPoint
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
 
+set_option doc.verso true
+
 /-!
 # Unipotent radicals of normal closed subgroups
 
@@ -21,13 +23,13 @@ Conjugation restricts to an automorphism of the normal subgroup, and isomorphism
 the unipotent radical makes its radical stable under that automorphism. Reducedness of the
 ambient group and smoothness of the radical allow rational-point stability to detect
 scheme-theoretic normality. The argument uses the quotient-isomorphism interface in
-`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Basic` and the radical invariance in
-`TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Isomorphism`.
+{module}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Basic` and the radical invariance in
+{module}`TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Isomorphism`.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, §11.21.
-* J. S. Milne, *Algebraic Groups* (2017), §§6.45–6.46 and 19.
+* A. Borel, _Linear Algebraic Groups_, §11.21.
+* J. S. Milne, _Algebraic Groups_ (2017), §§6.45–6.46 and 19.
 -/
 
 public section

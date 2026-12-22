@@ -11,26 +11,28 @@ public import TauCeti.Algebra.AlgebraicGroup.Tangent.Cotangent.Relations
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Torsion
 public import TauCeti.Algebra.Coalgebra.GroupLike.Finite
 public import TauCeti.Algebra.Module.ValuationRing.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite flat Hodge–Tate cokernel bound at every prime
 
-Let `C` be an algebraically closed ultrametric normed field and
-`O` its valuation ring. For a finite flat commutative and cocommutative Hopf `O`-algebra,
-every scalar `κ` satisfying `‖κ‖ ^ (p - 1) ≤ ‖p‖`, with `p` prime and `‖p‖ < 1`, multiplies
-the cotangent space into the span of the displacements of group-like elements.
-Neither completeness nor characteristic zero of `C`, nor a restriction on the rank, is
-required. In particular the
-bound includes `p = 2` with `κ = 2`.
+Let $`C` be an algebraically closed ultrametric normed field and $`O` its valuation ring. For a
+finite flat commutative and cocommutative Hopf $`O`-algebra, every scalar $`\kappa` satisfying
+$`\|\kappa\|^{p - 1} \le \|p\|`, with $`p` prime and $`\|p\| < 1`, multiplies the cotangent space
+into the span of the displacements of group-like elements. Neither completeness nor characteristic
+zero of $`C`, nor a restriction on the rank, is required. In particular the bound includes $`p = 2`
+with $`\kappa = 2`.
 
-Applied to the Cartier dual of a finite flat commutative group `H`, whose group-like elements
-are the points of `H`, the bound says that the cokernel of the linearised character
-differential `O ⊗ H(O) → ω_{H^D}` is killed by `κ`
-(`smul_mem_range_liftBaseChange_characterDifferential`).
+Applied to the Cartier dual of a finite flat commutative group $`H`, whose group-like elements are
+the points of $`H`, the bound says that the cokernel of the linearised character differential
+$`O \otimes H(O) \to \omega_{H^D}` is killed by $`\kappa`
+({forward (full := TauCeti.Bialgebra.smul_mem_range_liftBaseChange_characterDifferential)}`smul_mem_range_liftBaseChange_characterDifferential`).
 
 ## References
 
-* L. Fargues, *La filtration de Harder–Narasimhan des schémas en groupes finis et plats*,
+* L. Fargues, _La filtration de Harder–Narasimhan des schémas en groupes finis et plats_,
   J. reine angew. Math. 645 (2010), 1–39, §9, Théorème 7 (for odd primes),
   https://webusers.imj-prg.fr/~laurent.fargues/HNgp.pdf.
 * L. Fargues, with Y. Tian, *La filtration canonique des points de torsion des groupes
@@ -128,11 +130,11 @@ variable {C : Type*} [NormedField C] [IsUltrametricDist C] [IsAlgClosed C]
 
 local notation "O(" C ")" => Valuation.valuationSubring (NormedField.valuation (K := C))
 
-/-- For a finite flat commutative and cocommutative Hopf algebra over the valuation ring
-of an algebraically closed ultrametric normed field `C`, every scalar `κ` with
-`‖κ‖ ^ (p - 1) ≤ ‖p‖`, where `p` is prime and `‖p‖ < 1`, multiplies each cotangent vector
-into the span of the cotangent displacements of group-like elements.
-This includes `p = 2`; the rank is unrestricted and `C` need not be complete. -/
+/-- For a finite flat commutative and cocommutative Hopf algebra over the valuation ring of an
+algebraically closed ultrametric normed field {lean}`C`, every scalar {lean}`κ` with
+$`\|\kappa\|^{p - 1} \le \|p\|`, where {lean}`p` is prime and $`\|p\| < 1`, multiplies each
+cotangent vector into the span of the cotangent displacements of group-like elements. This includes
+$`p = 2`; the rank is unrestricted and {lean}`C` need not be complete. -/
 theorem smul_mem_span_cotangentMap_groupLike
     (p : ℕ) (hp : p.Prime) (hpC : ‖(p : C)‖ < 1)
     {A : Type*} [CommRing A] [HopfAlgebra O(C) A] [Coalgebra.IsCocomm O(C) A]
@@ -153,11 +155,12 @@ theorem smul_mem_span_cotangentMap_groupLike
   exact smul_mem_span_cotangentMap_groupLike_of_annihilator p hp hpC hq
     finrank_smul_cotangentSpace_eq_zero κ hκ x
 
-/-- **The cokernel of the linearised character differential.** Let `H = Spec A` be a finite flat
-commutative group over the valuation ring `O_C` of an algebraically closed ultrametric normed
-field `C`. The cokernel of the linearisation `O_C ⊗ H(O_C) → ω_{H^D}` of the character
-differential `α_H` is killed by every scalar `κ` with `‖κ‖ ^ (p - 1) ≤ ‖p‖`, where `p` is prime
-and `‖p‖ < 1`. This is `smul_mem_span_cotangentMap_groupLike` for the Cartier dual of `H`. -/
+/-- *The cokernel of the linearised character differential.* Let $`H = \operatorname{Spec} A` be a
+finite flat commutative group over the valuation ring $`O_C` of an algebraically closed ultrametric
+normed field {lean}`C`. The cokernel of the linearisation $`O_C \otimes H(O_C) \to \omega_{H^D}` of
+the character differential $`\alpha_H` is killed by every scalar {lean}`κ` with
+$`\|\kappa\|^{p - 1} \le \|p\|`, where {lean}`p` is prime and $`\|p\| < 1`. This is
+{name}`smul_mem_span_cotangentMap_groupLike` for the Cartier dual of $`H`. -/
 theorem smul_mem_range_liftBaseChange_characterDifferential
     (p : ℕ) (hp : p.Prime) (hpC : ‖(p : C)‖ < 1)
     {A : Type*} [CommRing A] [HopfAlgebra O(C) A] [Coalgebra.IsCocomm O(C) A]

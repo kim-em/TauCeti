@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Connected.GroupScheme
 public import Mathlib.RingTheory.Smooth.Basic
 
+set_option doc.verso true
+
 /-!
 # Smoothness of the identity component
 

@@ -7,35 +7,39 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Tangent
 public import Mathlib.Algebra.Polynomial.Coeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Velocities of polynomial curves through the identity
 
-A polynomial curve in the affine group `Spec H` is an `R[X]`-valued point, that is, an
-algebra homomorphism `γ : H →ₐ[R] R[X]`. When the curve passes through the identity at
-`t = 0`, meaning that evaluation at zero recovers the counit, its velocity at `t = 0` is the
-tangent vector at the identity which sends a coordinate function `h` to the linear coefficient
-of the polynomial `γ h`.
+A polynomial curve in the affine group $`\operatorname{Spec} H` is an $`R[X]`-valued point, that is,
+an algebra homomorphism $`\gamma` from $`H` to $`R[X]` over $`R`. When the curve passes through the
+identity at $`t = 0`, meaning that evaluation at zero recovers the counit, its velocity at $`t = 0`
+is the tangent vector at the identity which sends a coordinate function $`h` to the linear
+coefficient of the polynomial $`\gamma h`.
 
 A curve lying in a closed subgroup has its velocity in the Lie algebra of that subgroup. This
 is the coordinate form of the statement that the derivative at zero of a curve inside a closed
 subgroup is tangent to the subgroup. It is the step from polynomial one-parameter subgroups to
 tangent vectors, and is used to show that the logarithm of a unipotent point of a closed
-subgroup of `GLₙ` lies in its Lie algebra.
+subgroup of $`\operatorname{GL}_n` lies in its Lie algebra.
 
 ## Main declarations
 
-* `TauCeti.Bialgebra.curveVelocity`: the velocity at zero of a polynomial curve through the
+* {forward}`TauCeti.Bialgebra.curveVelocity`: the velocity at zero of a polynomial curve through the
   identity.
-* `TauCeti.Bialgebra.curveVelocity_apply`, `TauCeti.Bialgebra.algEquivSelf_curveVelocity_apply`:
-  the velocity evaluates a coordinate function to the linear coefficient of its pullback.
-* `TauCeti.Bialgebra.curveVelocity_mem_lieSubalgebra`: a curve in a closed subgroup has its
+* {forward}`TauCeti.Bialgebra.curveVelocity_apply`,
+  {forward}`TauCeti.Bialgebra.algEquivSelf_curveVelocity_apply`: the velocity evaluates a coordinate
+  function to the linear coefficient of its pullback.
+* {forward}`TauCeti.Bialgebra.curveVelocity_mem_lieSubalgebra`: a curve in a closed subgroup has its
   velocity in the subgroup's Lie algebra.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §10.a.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §15.
+* J. S. Milne, _Algebraic Groups_ (2017), §10.a.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §15.
 -/
 
 public section
@@ -50,9 +54,9 @@ variable {R H : Type*} [CommSemiring R] [CommSemiring H]
 
 variable [_root_.Bialgebra R H]
 
-/-- The velocity at `t = 0` of a polynomial curve `γ` through the identity: the tangent vector
-at the identity sending a coordinate function `h` to the coefficient of `t` in `γ h`. The
-hypothesis says that `γ` passes through the identity at `t = 0`.
+/-- The velocity at $`t = 0` of a polynomial curve {lean}`γ` through the identity: the tangent
+vector at the identity sending a coordinate function $`h` to the coefficient of $`t` in $`\gamma h`.
+The hypothesis says that {lean}`γ` passes through the identity at $`t = 0`.
 
 The coefficient formula gives the counit-valued Leibniz rule directly, so the construction
 also works over commutative semirings. -/
@@ -77,8 +81,8 @@ noncomputable def curveVelocity (γ : H →ₐ[R] R[X])
     ring
 
 /-- The velocity of a polynomial curve evaluates a coordinate function to the coefficient of
-`t` in its pullback, read through the identification of the counit coefficient algebra with
-`R`. -/
+$`t` in its pullback, read through the identification of the counit coefficient algebra with
+{lean}`R`. -/
 @[simp]
 theorem curveVelocity_apply (γ : H →ₐ[R] R[X])
     (hγ : (aeval (0 : R)).comp γ = Bialgebra.counitAlgHom R H) (h : H) :
@@ -87,10 +91,10 @@ theorem curveVelocity_apply (γ : H →ₐ[R] R[X])
   rfl
 
 /-- The velocity of a polynomial curve evaluates a coordinate function to the coefficient of
-`t` in its pullback.
+$`t` in its pullback.
 
-This is not a `simp` lemma: `CounitAlgebra.algEquivSelf_apply` already rewrites its left-hand
-side. -/
+This is not a {tactic}`simp` lemma: {name}`CounitAlgebra.algEquivSelf_apply` already rewrites its
+left-hand side. -/
 theorem algEquivSelf_curveVelocity_apply (γ : H →ₐ[R] R[X])
     (hγ : (aeval (0 : R)).comp γ = Bialgebra.counitAlgHom R H) (h : H) :
     CounitAlgebra.algEquivSelf R H R (curveVelocity γ hγ h) = (γ h).coeff 1 := by
@@ -101,7 +105,7 @@ end Velocity
 variable {R H : Type*} [CommRing R] [CommRing H]
 
 /-- A polynomial curve through the identity which lies in the closed subgroup cut out by a
-Hopf ideal `I` has its velocity in the Lie algebra of that subgroup. -/
+Hopf ideal {lean}`I` has its velocity in the Lie algebra of that subgroup. -/
 theorem curveVelocity_mem_lieSubalgebra [HopfAlgebra R H] (γ : H →ₐ[R] R[X])
     (hγ : (aeval (0 : R)).comp γ = Bialgebra.counitAlgHom R H) (I : HopfIdeal R H)
     (hI : ∀ x ∈ I, γ x = 0) :

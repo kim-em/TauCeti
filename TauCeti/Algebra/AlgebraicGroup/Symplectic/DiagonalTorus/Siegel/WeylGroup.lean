@@ -7,57 +7,65 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.DiagonalTorus.Siegel.Base
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.IsotropicFlag.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kostant's representatives for the Siegel parabolic
 
-The standard representation of `Sp_{2m}` has the weights `e₀, …, e_{m-1}, -e_{m-1}, …, -e₀` of
-the diagonal torus, in this order on its basis `v₀, …, v_{2m-1}`
-(`TauCeti.Symplectic.siegelWeight`); `v_k` and `v_{2m-1-k}` have opposite weights. The Weyl group
-permutes these weights, and so acts on the indices `0, …, 2m - 1`
-(`TauCeti.Symplectic.siegelWeylPerm`): faithfully, and with image the permutations commuting with
-`k ↦ 2m - 1 - k`. The Weyl group `W_M ≅ S_m` of the Siegel Levi `GL_m` is the stabilizer of the
-indices `0, …, m - 1`.
+The standard representation of $`\operatorname{Sp}_{2m}` has the weights
+$`e_0, \ldots, e_{m-1}, -e_{m-1}, \ldots, -e_0` of the diagonal torus, in this order on its basis
+$`v_0, \ldots, v_{2m-1}` ({forward}`TauCeti.Symplectic.siegelWeight`); $`v_k` and $`v_{2m-1-k}` have
+opposite weights. The Weyl group permutes these weights, and so acts on the indices
+$`0, \ldots, 2m - 1` ({forward}`TauCeti.Symplectic.siegelWeylPerm`): faithfully, and with image the
+permutations commuting with $`k \mapsto 2m - 1 - k`. The Weyl group $`W_M \cong S_m` of the Siegel
+Levi $`\operatorname{GL}_m` is the stabilizer of the indices $`0, \ldots, m - 1`.
 
-Indices start at `0`: the index `k` here is `k + 1` in the numbering `1, …, 2m` of Boxer and
-Pilloni, so that, for instance, their `w⁻¹(m + 1), …, w⁻¹(2m)` are `w⁻¹(m), …, w⁻¹(2m - 1)` here.
+Indices start at $`0`: the index $`k` here is $`k + 1` in the numbering $`1, \ldots, 2m` of Boxer
+and Pilloni, so that, for instance, their $`w^{-1}(m + 1), \ldots, w^{-1}(2m)` are
+$`w^{-1}(m), \ldots, w^{-1}(2m - 1)` here.
 
-For the Siegel base `TauCeti.Symplectic.siegelRootBase` of Boxer and Pilloni, Kostant's
-representatives of the cosets `W_M w` are the `w` with `w⁻¹` minimal in `w⁻¹ W_M`. They are
-exactly the `w` for which `w⁻¹(m), …, w⁻¹(2m - 1)` increase in the cyclic order
-`m ≺ m + 1 ≺ ⋯ ≺ 2m - 1 ≺ 0 ≺ 1 ≺ ⋯ ≺ m - 1` (`TauCeti.Symplectic.siegelCyclicRank`), not in the
-numeric order, and there are `2^m` of them. The Weyl group has `2^m m!` elements
-(`TauCeti.Symplectic.card_weylGroup_diagonalRootDatum`), and the Weyl group of the Siegel Levi
-`m!`.
+For the Siegel base {name}`TauCeti.Symplectic.siegelRootBase` of Boxer and Pilloni, Kostant's
+representatives of the cosets $`W_M w` are the $`w` with $`w^{-1}` minimal in $`w^{-1} W_M`. They
+are exactly the $`w` for which $`w^{-1}(m), \ldots, w^{-1}(2m - 1)` increase in the cyclic order
+$`m \prec m + 1 \prec \cdots \prec 2m - 1 \prec 0 \prec 1 \prec \cdots \prec m - 1`
+({forward}`TauCeti.Symplectic.siegelCyclicRank`), not in the numeric order, and there are $`2^m` of
+them. The Weyl group has $`2^m m!` elements
+({name}`TauCeti.Symplectic.card_weylGroup_diagonalRootDatum`), and the Weyl group of the Siegel Levi
+$`m!`.
 
 ## Main definitions
 
-* `TauCeti.Symplectic.siegelWeight`: the weights of the standard representation, in order; they
-  are the signed basis characters `TauCeti.Symplectic.signedCharacter`, relabelled.
-* `TauCeti.Symplectic.siegelWeylPerm`: the Weyl group as permutations of `0, …, 2m - 1`.
-* `TauCeti.Symplectic.siegelCyclicRank`: the position of an index in the cyclic order.
+* {forward}`TauCeti.Symplectic.siegelWeight`: the weights of the standard representation, in order;
+  they are the signed basis characters {name}`TauCeti.Symplectic.signedCharacter`, relabelled.
+* {forward}`TauCeti.Symplectic.siegelWeylPerm`: the Weyl group as permutations of
+  $`0, \ldots, 2m - 1`.
+* {forward}`TauCeti.Symplectic.siegelCyclicRank`: the position of an index in the cyclic order.
 
 ## Main results
 
-* `TauCeti.Symplectic.siegelWeight_siegelWeylPerm`: `siegelWeylPerm` is the action on weights.
-* `TauCeti.Symplectic.siegelWeylPerm_diagonalNormalizerQuotientMulEquivWeylGroup_flagOrder`: read
-  in the self-dual order `TauCeti.GLSymplecticFin.IsotropicFlag.flagOrder` of the coordinates,
-  `siegelWeylPerm` permutes the indices as the normalizer of the diagonal torus permutes the
-  coordinate lines.
-* `TauCeti.Symplectic.siegelWeylPerm_injective` and
-  `TauCeti.Symplectic.mem_range_siegelWeylPerm_iff`: the Weyl group is the group of permutations
-  commuting with `k ↦ 2m - 1 - k`.
-* `TauCeti.Symplectic.mem_parabolic_siegelLeviSet_iff`: the Weyl group of the Siegel Levi is the
-  stabilizer of `0, …, m - 1`.
-* `TauCeti.Symplectic.isMinimalCosetRep_inv_siegelLeviSet_iff`: the cyclic order criterion.
-* `TauCeti.Symplectic.natCard_parabolic_siegelLeviSet` and
-  `TauCeti.Symplectic.natCard_isMinimalCosetRep_inv_siegelLeviSet`: the counts `m!` and `2^m`.
+* {forward}`TauCeti.Symplectic.siegelWeight_siegelWeylPerm`:
+  {forward (full := TauCeti.Symplectic.siegelWeylPerm)}`siegelWeylPerm` is the action on weights.
+* {forward}`TauCeti.Symplectic.siegelWeylPerm_diagonalNormalizerQuotientMulEquivWeylGroup_flagOrder`:
+  read in the self-dual order {name}`TauCeti.GLSymplecticFin.IsotropicFlag.flagOrder` of the
+  coordinates, {forward (full := TauCeti.Symplectic.siegelWeylPerm)}`siegelWeylPerm` permutes the
+  indices as the normalizer of the diagonal torus permutes the coordinate lines.
+* {forward}`TauCeti.Symplectic.siegelWeylPerm_injective` and
+  {forward}`TauCeti.Symplectic.mem_range_siegelWeylPerm_iff`: the Weyl group is the group of
+  permutations commuting with $`k \mapsto 2m - 1 - k`.
+* {forward}`TauCeti.Symplectic.mem_parabolic_siegelLeviSet_iff`: the Weyl group of the Siegel Levi
+  is the stabilizer of $`0, \ldots, m - 1`.
+* {forward}`TauCeti.Symplectic.isMinimalCosetRep_inv_siegelLeviSet_iff`: the cyclic order criterion.
+* {forward}`TauCeti.Symplectic.natCard_parabolic_siegelLeviSet` and
+  {forward}`TauCeti.Symplectic.natCard_isMinimalCosetRep_inv_siegelLeviSet`: the counts $`m!` and
+  $`2^m`.
 * The genus one and genus two cases, such as
-  `TauCeti.Symplectic.image_siegelWeylPerm_two_pair_isMinimalCosetRep`.
+  {forward}`TauCeti.Symplectic.image_siegelWeylPerm_two_pair_isMinimalCosetRep`.
 
 ## References
 
-* G. Boxer and V. Pilloni, *Higher Hida theory for Siegel modular forms*, §3.1, p. 34; the
+* G. Boxer and V. Pilloni, _Higher Hida theory for Siegel modular forms_, §3.1, p. 34; the
   cyclic order is the one that matches their sign conventions.
 -/
 
@@ -75,8 +83,8 @@ noncomputable section
 
 /-! ### The weights of the standard representation -/
 
-/-- The labelling of the indices `0, …, 2m - 1` by `Fin m × Bool`: `(a, false)` is `a` and
-`(a, true)` is `2m - 1 - a`. -/
+/-- The labelling of the indices $`0, \ldots, 2m - 1` by {lean}`Fin m × Bool`:
+{forward_lean}`(a, false)` is $`a` and {forward_lean}`(a, true)` is $`2m - 1 - a`. -/
 private def siegelCoordEquiv (m : ℕ) : Fin m × Bool ≃ Fin (m + m) :=
   (Equiv.prodComm _ _).trans <| (Equiv.boolProdEquivSum _).trans <|
     (Equiv.sumCongr (Equiv.refl _) Fin.revPerm).trans finSumFinEquiv
@@ -99,8 +107,8 @@ private theorem siegelCoordEquiv_lt_iff (x : Fin m × Bool) :
     (siegelCoordEquiv m x : ℕ) < m ↔ x.2 = false := by
   obtain ⟨a, _ | _⟩ := x <;> simp
 
-/-- The weights `e₀, …, e_{m-1}, -e_{m-1}, …, -e₀` of the standard representation, in order: the
-signed basis character of the label of each index. -/
+/-- The weights $`e_0, \ldots, e_{m-1}, -e_{m-1}, \ldots, -e_0` of the standard representation, in
+order: the signed basis character of the label of each index. -/
 def siegelWeight (m : ℕ) (k : Fin (m + m)) : ULift.{u} (Fin m) →₀ ℤ :=
   signedCharacter ((siegelCoordEquiv m).symm k)
 
@@ -108,7 +116,7 @@ private theorem siegelWeight_siegelCoordEquiv (x : Fin m × Bool) :
     siegelWeight.{u} m (siegelCoordEquiv m x) = signedCharacter x := by
   rw [siegelWeight, Equiv.symm_apply_apply]
 
-/-- The weight of the index `a < m` is `eₐ`. -/
+/-- The weight of the index $`a < m` is $`e_a`. -/
 @[simp]
 theorem siegelWeight_castAdd (a : Fin m) :
     siegelWeight.{u} m (Fin.castAdd m a) = Finsupp.single (ULift.up a) 1 := by
@@ -116,14 +124,14 @@ theorem siegelWeight_castAdd (a : Fin m) :
   ext ⟨b⟩
   simp [signedCharacter_apply, Finsupp.single_apply, eq_comm]
 
-/-- The indices `k` and `2m - 1 - k` carry opposite weights. -/
+/-- The indices {lean}`k` and $`2m - 1 - k` carry opposite weights. -/
 theorem siegelWeight_rev (k : Fin (m + m)) :
     siegelWeight.{u} m k.rev = -siegelWeight.{u} m k := by
   obtain ⟨x, rfl⟩ := (siegelCoordEquiv m).surjective k
   rw [rev_siegelCoordEquiv, siegelWeight_siegelCoordEquiv, siegelWeight_siegelCoordEquiv,
     signedCharacter_not]
 
-/-- The weight of the index `m + a` is `-e_{m-1-a}`. -/
+/-- The weight of the index $`m + a` is $`-e_{m-1-a}`. -/
 @[simp]
 theorem siegelWeight_addNat (a : Fin m) :
     siegelWeight.{u} m (a.addNat m) = -Finsupp.single (ULift.up a.rev) 1 := by
@@ -134,8 +142,8 @@ theorem siegelWeight_addNat (a : Fin m) :
 theorem siegelWeight_injective : Function.Injective (siegelWeight.{u} m) :=
   signedCharacter_injective.comp (siegelCoordEquiv m).symm.injective
 
-/-- The weight of a coordinate line in the self-dual order: the line labelled `(a, t)` has weight
-`eₐ` for `t = false` and `-eₐ` for `t = true`. -/
+/-- The weight of a coordinate line in the self-dual order: the line labelled $`(a, t)` has weight
+$`e_a` for {lean}`t = false` and $`-e_a` for {lean}`t = true`. -/
 theorem siegelWeight_flagOrder_signedCoordinateEquiv (a : Fin m) (t : Bool) :
     siegelWeight.{u} m (GLSymplecticFin.IsotropicFlag.flagOrder m
         (GLSymplecticFin.signedCoordinateEquiv m (a, t))) =
@@ -146,8 +154,9 @@ theorem siegelWeight_flagOrder_signedCoordinateEquiv (a : Fin m) (t : Bool) :
 
 /-! ### The Weyl group as permutations -/
 
-/-- **The Weyl group as permutations of `0, …, 2m - 1`**: `w` sends the index of a weight `μ` of
-the standard representation to the index of `w μ` (`siegelWeight_siegelWeylPerm`). -/
+/-- *The Weyl group as permutations of $`0, \ldots, 2m - 1`*: $`w` sends the index of a weight
+$`\mu` of the standard representation to the index of $`w \mu`
+({forward}`siegelWeight_siegelWeylPerm`). -/
 def siegelWeylPerm (m : ℕ) : (diagonalRootDatum.{u} m).weylGroup →* Equiv.Perm (Fin (m + m)) :=
   (siegelCoordEquiv m).permCongrHom.toMonoidHom.comp <|
     (WreathProduct.imprimitiveToPerm (Equiv.Perm Bool) (Fin m) Bool).comp
@@ -160,7 +169,7 @@ private theorem siegelWeylPerm_siegelCoordEquiv (w : (diagonalRootDatum.{u} m).w
         ((diagonalWreathProductMulEquivWeylGroup.{u} m).symm w) x) := by
   simp [siegelWeylPerm, Equiv.permCongrHom, Equiv.permCongr_apply]
 
-/-- **`siegelWeylPerm` is the action on weights.** -/
+/-- *{name}`siegelWeylPerm` is the action on weights.* -/
 theorem siegelWeight_siegelWeylPerm (w : (diagonalRootDatum.{u} m).weylGroup) (k : Fin (m + m)) :
     siegelWeight.{u} m (siegelWeylPerm.{u} m w k) = w • siegelWeight.{u} m k := by
   obtain ⟨x, rfl⟩ := (siegelCoordEquiv m).surjective k
@@ -168,7 +177,7 @@ theorem siegelWeight_siegelWeylPerm (w : (diagonalRootDatum.{u} m).weylGroup) (k
   rw [siegelWeylPerm_siegelCoordEquiv, MulEquiv.symm_apply_apply, siegelWeight_siegelCoordEquiv,
     siegelWeight_siegelCoordEquiv, diagonalWreathProductMulEquivWeylGroup_smul_signedCharacter]
 
-/-- **The permutation of a Weyl element is the permutation of the coordinate lines** by its
+/-- *The permutation of a Weyl element is the permutation of the coordinate lines* by its
 normalizer class, read in the self-dual order. -/
 theorem siegelWeylPerm_diagonalNormalizerQuotientMulEquivWeylGroup_flagOrder {k : Type*}
     [CommRing k] [IsCancelMulZero k] (c : kˣ) (hc : c ≠ c⁻¹)
@@ -197,21 +206,21 @@ theorem siegelWeylPerm_diagonalNormalizerQuotientMulEquivWeylGroup_flagOrder {k 
   revert σ t
   decide
 
-/-- The Weyl group acts faithfully on `0, …, 2m - 1`. -/
+/-- The Weyl group acts faithfully on $`0, \ldots, 2m - 1`. -/
 theorem siegelWeylPerm_injective : Function.Injective (siegelWeylPerm.{u} m) :=
   (siegelCoordEquiv m).permCongrHom.injective.comp <|
     (WreathProduct.imprimitiveToPerm_injective (Equiv.Perm Bool) (Fin m) Bool).comp
       (diagonalWreathProductMulEquivWeylGroup.{u} m).symm.injective
 
-/-- The Weyl group commutes with `k ↦ 2m - 1 - k`. -/
+/-- The Weyl group commutes with $`k \mapsto 2m - 1 - k`. -/
 theorem siegelWeylPerm_rev (w : (diagonalRootDatum.{u} m).weylGroup) (k : Fin (m + m)) :
     siegelWeylPerm.{u} m w k.rev = (siegelWeylPerm.{u} m w k).rev :=
   siegelWeight_injective (by
     rw [siegelWeight_siegelWeylPerm, siegelWeight_rev, smul_neg, siegelWeight_rev,
       siegelWeight_siegelWeylPerm])
 
-/-- **The Weyl group is the group of permutations of `0, …, 2m - 1` commuting with
-`k ↦ 2m - 1 - k`.** -/
+/-- *The Weyl group is the group of permutations of $`0, \ldots, 2m - 1` commuting with
+$`k \mapsto 2m - 1 - k`.* -/
 theorem mem_range_siegelWeylPerm_iff {σ : Equiv.Perm (Fin (m + m))} :
     σ ∈ (siegelWeylPerm.{u} m).range ↔ ∀ k, σ k.rev = (σ k).rev := by
   refine ⟨by rintro ⟨w, rfl⟩ k; exact siegelWeylPerm_rev w k, fun h ↦ ?_⟩
@@ -225,7 +234,7 @@ theorem mem_range_siegelWeylPerm_iff {σ : Equiv.Perm (Fin (m + m))} :
   rw [siegelWeylPerm_siegelCoordEquiv, MulEquiv.symm_apply_apply, hv]
   simp [e, Equiv.permCongr_apply]
 
-/-- An element of the Weyl group is determined by where it sends `m, …, 2m - 1`. -/
+/-- An element of the Weyl group is determined by where it sends $`m, \ldots, 2m - 1`. -/
 theorem eq_of_forall_siegelWeylPerm_addNat_eq {v w : (diagonalRootDatum.{u} m).weylGroup}
     (h : ∀ a : Fin m, siegelWeylPerm.{u} m v (a.addNat m) = siegelWeylPerm.{u} m w (a.addNat m)) :
     v = w := by
@@ -289,7 +298,7 @@ private theorem parabolic_siegelLeviSet_eq_range :
   · rintro _ ⟨τ, rfl⟩
     exact mem_parabolic_of_inr τ
 
-/-- **The Weyl group of the Siegel Levi is the stabilizer of `0, …, m - 1`.** -/
+/-- *The Weyl group of the Siegel Levi is the stabilizer of $`0, \ldots, m - 1`.* -/
 theorem mem_parabolic_siegelLeviSet_iff {w : (diagonalRootDatum.{u} m).weylGroup} :
     w ∈ (weylCoxeterSystem _ (siegelRootBase.{u} m)).parabolic (siegelLeviSet m) ↔
       ∀ k : Fin (m + m), (k : ℕ) < m → (siegelWeylPerm.{u} m w k : ℕ) < m := by
@@ -313,7 +322,7 @@ theorem mem_parabolic_siegelLeviSet_iff {w : (diagonalRootDatum.{u} m).weylGroup
     rw [← SemidirectProduct.inl_left_mul_inr_right v, hleft]
     simp
 
-/-- **The Weyl group of the Siegel Levi has `m!` elements.** -/
+/-- *The Weyl group of the Siegel Levi has $`m!` elements.* -/
 theorem natCard_parabolic_siegelLeviSet :
     Nat.card ((weylCoxeterSystem _ (siegelRootBase.{u} m)).parabolic (siegelLeviSet m)) =
       m.factorial := by
@@ -325,16 +334,17 @@ theorem natCard_parabolic_siegelLeviSet :
 
 /-! ### Kostant's representatives -/
 
-/-- The position of an index in the cyclic order `m ≺ m + 1 ≺ ⋯ ≺ 2m - 1 ≺ 0 ≺ 1 ≺ ⋯ ≺ m - 1`:
-its image under the rotation `finAddFlip` exchanging the two blocks of `m` indices. -/
+/-- The position of an index in the cyclic order
+$`m \prec m + 1 \prec \cdots \prec 2m - 1 \prec 0 \prec 1 \prec \cdots \prec m - 1`: its image under
+the rotation {name}`finAddFlip` exchanging the two blocks of {lean}`m` indices. -/
 def siegelCyclicRank (m : ℕ) (k : Fin (m + m)) : ℕ := (finAddFlip k).val
 
-/-- The index `a < m` has position `a + m` in the cyclic order. -/
+/-- The index $`a < m` has position $`a + m` in the cyclic order. -/
 @[simp]
 theorem siegelCyclicRank_castAdd (a : Fin m) : siegelCyclicRank m (Fin.castAdd m a) = a + m := by
   rw [siegelCyclicRank, finAddFlip_apply_castAdd, Fin.val_natAdd, add_comm]
 
-/-- The index `m + a` has position `a` in the cyclic order. -/
+/-- The index $`m + a` has position {lean}`a` in the cyclic order. -/
 @[simp]
 theorem siegelCyclicRank_addNat (a : Fin m) : siegelCyclicRank m (a.addNat m) = a := by
   rw [siegelCyclicRank, ← Fin.natAdd_eq_addNat, finAddFlip_apply_natAdd, Fin.val_castAdd]
@@ -343,20 +353,21 @@ theorem siegelCyclicRank_addNat (a : Fin m) : siegelCyclicRank m (a.addNat m) = 
 theorem siegelCyclicRank_injective : Function.Injective (siegelCyclicRank m) :=
   Fin.val_injective.comp finAddFlip.injective
 
-/-- The positions in the cyclic order are `0, …, 2m - 1`. -/
+/-- The positions in the cyclic order are $`0, \ldots, 2m - 1`. -/
 theorem siegelCyclicRank_lt (k : Fin (m + m)) : siegelCyclicRank m k < m + m :=
   (finAddFlip k).isLt
 
-/-- Pairing with the cocharacter `(-1, -2, …, -m)` decreases strictly along the cyclic order. -/
+/-- Pairing with the cocharacter $`(-1, -2, \ldots, -m)` decreases strictly along the cyclic order.
+-/
 private theorem dotPairing_siegelWeight_lt_iff (k l : Fin (m + m)) :
     SplitTorus.dotPairing (siegelWeight.{u} m l) (siegelRegularCocharacter m) <
         SplitTorus.dotPairing (siegelWeight.{u} m k) (siegelRegularCocharacter m) ↔
       siegelCyclicRank m k < siegelCyclicRank m l := by
   induction k using Fin.addCases <;> induction l using Fin.addCases <;> simp <;> omega
 
-/-- A Weyl element `v` keeps the root `eᵢ - eⱼ` positive exactly when it sends `2m - 1 - j`
-before `2m - 1 - i` in the cyclic order: `eᵢ - eⱼ` is the difference of the weights of these two
-indices. -/
+/-- A Weyl element {lean}`v` keeps the root $`e_i - e_j` positive exactly when it sends
+$`2m - 1 - j` before $`2m - 1 - i` in the cyclic order: $`e_i - e_j` is the difference of the
+weights of these two indices. -/
 private theorem siegelRootBase_isPos_weylGroupToPerm_difference_iff
     (v : (diagonalRootDatum.{u} m).weylGroup) {i j : Fin m} (hij : i ≠ j) :
     (siegelRootBase.{u} m).IsPos
@@ -371,9 +382,9 @@ private theorem siegelRootBase_isPos_weylGroupToPerm_difference_iff
     ← siegelWeight_siegelWeylPerm, ← siegelWeight_siegelWeylPerm, map_sub, LinearMap.sub_apply,
     sub_pos, dotPairing_siegelWeight_lt_iff]
 
-/-- **Kostant's representatives for the Siegel parabolic**: `w⁻¹` is minimal in `w⁻¹ W_M`
-exactly when `w⁻¹(m), w⁻¹(m + 1), …, w⁻¹(2m - 1)` increase in the cyclic order
-`m ≺ ⋯ ≺ 2m - 1 ≺ 0 ≺ ⋯ ≺ m - 1`. -/
+/-- *Kostant's representatives for the Siegel parabolic*: $`w^{-1}` is minimal in $`w^{-1} W_M`
+exactly when $`w^{-1}(m), w^{-1}(m + 1), \ldots, w^{-1}(2m - 1)` increase in the cyclic order
+$`m \prec \cdots \prec 2m - 1 \prec 0 \prec \cdots \prec m - 1`. -/
 theorem isMinimalCosetRep_inv_siegelLeviSet_iff {w : (diagonalRootDatum.{u} m).weylGroup} :
     (weylCoxeterSystem _ (siegelRootBase.{u} m)).IsMinimalCosetRep (siegelLeviSet m) w⁻¹ ↔
       StrictMono fun a : Fin m ↦ siegelCyclicRank m (siegelWeylPerm.{u} m w⁻¹ (a.addNat m)) := by
@@ -390,7 +401,7 @@ theorem isMinimalCosetRep_inv_siegelLeviSet_iff {w : (diagonalRootDatum.{u} m).w
     rw [siegelRootBase_isPos_weylGroupToPerm_difference_iff]
     exact h (Fin.rev_lt_rev.mpr hij)
 
-/-- **There are `2^m` Kostant representatives for the Siegel parabolic.** -/
+/-- *There are $`2^m` Kostant representatives for the Siegel parabolic.* -/
 theorem natCard_isMinimalCosetRep_inv_siegelLeviSet :
     Nat.card {w : (diagonalRootDatum.{u} m).weylGroup //
       (weylCoxeterSystem _ (siegelRootBase.{u} m)).IsMinimalCosetRep (siegelLeviSet m) w⁻¹} =
@@ -410,12 +421,12 @@ theorem natCard_isMinimalCosetRep_inv_siegelLeviSet :
 
 /-! ### Genus one and two -/
 
-/-- **Genus one**: both elements of the Weyl group are Kostant representatives. -/
+/-- *Genus one*: both elements of the Weyl group are Kostant representatives. -/
 theorem isMinimalCosetRep_inv_siegelLeviSet_one (w : (diagonalRootDatum.{u} 1).weylGroup) :
     (weylCoxeterSystem _ (siegelRootBase.{u} 1)).IsMinimalCosetRep (siegelLeviSet 1) w⁻¹ :=
   isMinimalCosetRep_inv_siegelLeviSet_iff.mpr (Subsingleton.strictMono _)
 
-/-- **Genus one**: the nontrivial Weyl element swaps `0` and `1`. -/
+/-- *Genus one*: the nontrivial Weyl element swaps $`0` and $`1`. -/
 theorem siegelWeylPerm_one_eq_swap {w : (diagonalRootDatum.{u} 1).weylGroup} (hw : w ≠ 1) :
     siegelWeylPerm.{u} 1 w = Equiv.swap 0 1 := by
   have h1 : siegelWeylPerm.{u} 1 w ≠ 1 := fun h ↦
@@ -433,8 +444,8 @@ private theorem injective_siegelWeylPerm_two_pair :
   fin_cases a
   exacts [h.1, h.2]
 
-/-- **Genus two**: the pairs `(w⁻¹ 2, w⁻¹ 3)` for `w` in the Weyl group are the pairs `(x, y)`
-with `y ≠ x` and `y ≠ 3 - x`. -/
+/-- *Genus two*: the pairs $`(w^{-1} 2, w^{-1} 3)` for $`w` in the Weyl group are the pairs
+$`(x, y)` with $`y \ne x` and $`y \ne 3 - x`. -/
 theorem range_siegelWeylPerm_two_pair :
     (Set.range fun w : (diagonalRootDatum.{u} 2).weylGroup ↦
       (siegelWeylPerm.{u} 2 w⁻¹ 2, siegelWeylPerm.{u} 2 w⁻¹ 3)) =
@@ -451,7 +462,7 @@ theorem range_siegelWeylPerm_two_pair :
       card_weylGroup_diagonalRootDatum, hcard]
     rfl
 
-/-- **Genus two**: there are eight pairs `(w⁻¹ 2, w⁻¹ 3)`, one for each element of the Weyl
+/-- *Genus two*: there are eight pairs $`(w^{-1} 2, w^{-1} 3)`, one for each element of the Weyl
 group. -/
 theorem ncard_range_siegelWeylPerm_two_pair :
     (Set.range fun w : (diagonalRootDatum.{u} 2).weylGroup ↦
@@ -460,8 +471,8 @@ theorem ncard_range_siegelWeylPerm_two_pair :
     card_weylGroup_diagonalRootDatum]
   rfl
 
-/-- **Genus two**: `w` sends `k` into the upper half `2, 3` exactly when `k` is `w⁻¹ 2` or
-`w⁻¹ 3`. -/
+/-- *Genus two*: {lean}`w` sends {lean}`k` into the upper half $`2, 3` exactly when {lean}`k` is
+$`w^{-1} 2` or $`w^{-1} 3`. -/
 @[simp]
 theorem two_le_siegelWeylPerm_two_iff (w : (diagonalRootDatum.{u} 2).weylGroup)
     (k : Fin (2 + 2)) : 2 ≤ (siegelWeylPerm.{u} 2 w k : ℕ) ↔
@@ -479,8 +490,9 @@ private theorem isMinimalCosetRep_inv_siegelLeviSet_two_iff
   rw [isMinimalCosetRep_inv_siegelLeviSet_iff, Fin.strictMono_iff_lt_succ, Fin.forall_fin_one]
   rfl
 
-/-- **Genus two**: the pairs `(w⁻¹ 2, w⁻¹ 3)` of Kostant's representatives `w` are `(2, 3)`,
-`(2, 0)`, `(3, 1)` and `(0, 1)`, the pairs that increase in the cyclic order `2 ≺ 3 ≺ 0 ≺ 1`. -/
+/-- *Genus two*: the pairs $`(w^{-1} 2, w^{-1} 3)` of Kostant's representatives $`w` are $`(2, 3)`,
+$`(2, 0)`, $`(3, 1)` and $`(0, 1)`, the pairs that increase in the cyclic order
+$`2 \prec 3 \prec 0 \prec 1`. -/
 theorem image_siegelWeylPerm_two_pair_isMinimalCosetRep :
     (fun w : (diagonalRootDatum.{u} 2).weylGroup ↦
       (siegelWeylPerm.{u} 2 w⁻¹ 2, siegelWeylPerm.{u} 2 w⁻¹ 3)) ''
@@ -507,8 +519,8 @@ theorem image_siegelWeylPerm_two_pair_isMinimalCosetRep :
     rw [this, Set.ncard_coe_finset]
     exact Finset.card_le_four
 
-/-- **Genus two**: the permutation swapping `0` and `3` comes from a Kostant representative `w`,
-with `(w⁻¹ 2, w⁻¹ 3) = (2, 0)`. -/
+/-- *Genus two*: the permutation swapping $`0` and $`3` comes from a Kostant representative $`w`,
+with $`(w^{-1} 2, w^{-1} 3) = (2, 0)`. -/
 theorem exists_siegelWeylPerm_eq_swap_two :
     ∃ w : (diagonalRootDatum.{u} 2).weylGroup, siegelWeylPerm.{u} 2 w = Equiv.swap 0 3 ∧
       (weylCoxeterSystem _ (siegelRootBase.{u} 2)).IsMinimalCosetRep (siegelLeviSet 2) w⁻¹ ∧
@@ -521,8 +533,8 @@ theorem exists_siegelWeylPerm_eq_swap_two :
   · rw [map_inv, hw, Equiv.swap_inv]
     decide
 
-/-- **Genus two**: the pairs `(w⁻¹ 2, w⁻¹ 3)` that increase in the numeric order are `(2, 3)`,
-`(0, 1)`, `(0, 2)` and `(1, 3)`. -/
+/-- *Genus two*: the pairs $`(w^{-1} 2, w^{-1} 3)` that increase in the numeric order are $`(2, 3)`,
+$`(0, 1)`, $`(0, 2)` and $`(1, 3)`. -/
 theorem setOf_mem_range_siegelWeylPerm_two_pair_lt :
     {q ∈ Set.range fun w : (diagonalRootDatum.{u} 2).weylGroup ↦
       (siegelWeylPerm.{u} 2 w⁻¹ 2, siegelWeylPerm.{u} 2 w⁻¹ 3) | q.1 < q.2} =
@@ -533,7 +545,7 @@ theorem setOf_mem_range_siegelWeylPerm_two_pair_lt :
   revert x y
   decide
 
-/-- **Genus two**: the numeric order does not select Kostant's representatives. -/
+/-- *Genus two*: the numeric order does not select Kostant's representatives. -/
 theorem setOf_mem_range_siegelWeylPerm_two_pair_lt_ne :
     {q ∈ Set.range fun w : (diagonalRootDatum.{u} 2).weylGroup ↦
       (siegelWeylPerm.{u} 2 w⁻¹ 2, siegelWeylPerm.{u} 2 w⁻¹ 3) | q.1 < q.2} ≠

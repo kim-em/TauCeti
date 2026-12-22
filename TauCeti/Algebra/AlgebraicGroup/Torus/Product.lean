@@ -10,6 +10,8 @@ public import TauCeti.Algebra.AlgebraicGroup.FiniteType.Product
 import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Product
 import TauCeti.Algebra.AlgebraicGroup.Torus.Characterization
 
+set_option doc.verso true
+
 /-!
 # Products of tori
 

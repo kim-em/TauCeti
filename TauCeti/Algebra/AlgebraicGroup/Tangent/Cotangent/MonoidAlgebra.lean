@@ -9,23 +9,26 @@ public import TauCeti.Algebra.AlgebraicGroup.Tangent.Cotangent
 public import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
 
 import TauCeti.Algebra.Bialgebra.MonoidAlgebra.GroupLike
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cotangent classes of the standard basis of a monoid algebra
 
-For a commutative monoid `G`, the standard basis elements `[g]` of the monoid algebra `R[G]` are
-group-like, so `g ↦ [[g] - 1]` is an additive map from `G` to the cotangent space at the identity
-of `R[G]`. These classes span the cotangent space, and when `G` is a cyclic group, the class of a
-generator alone spans it.
+For a commutative monoid $`G`, the standard basis elements $`[g]` of the monoid algebra $`R[G]` are
+group-like, so $`g \mapsto [[g] - 1]` is an additive map from $`G` to the cotangent space at the
+identity of $`R[G]`. These classes span the cotangent space, and when $`G` is a cyclic group, the
+class of a generator alone spans it.
 
 ## Main declarations
 
-* `TauCeti.Bialgebra.monoidAlgebraCotangentHom`: the additive map `g ↦ [[g] - 1]` into the
-  cotangent space of a commutative monoid algebra.
-* `TauCeti.Bialgebra.span_range_cotangentMap_single_one_eq_top`: the classes `[g] - 1` span the
-  cotangent space of a commutative monoid algebra.
-* `TauCeti.Bialgebra.span_singleton_cotangentMap_single_one_eq_top_of_forall_mem_zpowers`: the
-  class of `[g] - 1` for a generator `g` of a cyclic group spans the cotangent space.
+* {forward}`TauCeti.Bialgebra.monoidAlgebraCotangentHom`: the additive map $`g \mapsto [[g] - 1]`
+  into the cotangent space of a commutative monoid algebra.
+* {forward}`TauCeti.Bialgebra.span_range_cotangentMap_single_one_eq_top`: the classes $`[g] - 1`
+  span the cotangent space of a commutative monoid algebra.
+* {forward}`TauCeti.Bialgebra.span_singleton_cotangentMap_single_one_eq_top_of_forall_mem_zpowers`:
+  the class of $`[g] - 1` for a generator $`g` of a cyclic group spans the cotangent space.
 -/
 
 public section
@@ -34,22 +37,22 @@ namespace TauCeti.Bialgebra
 
 variable (R : Type*) [CommRing R]
 
-/-- The additive map `g ↦ [[g] - 1]` from a commutative monoid `G` to the cotangent space of its
-monoid algebra: `groupLikeCotangentHom` on the standard basis elements. -/
+/-- The additive map $`g \mapsto [[g] - 1]` from a commutative monoid {lean}`G` to the cotangent
+space of its monoid algebra: {name}`groupLikeCotangentHom` on the standard basis elements. -/
 noncomputable def monoidAlgebraCotangentHom (G : Type*) [CommMonoid G] :
     Additive G →+ CotangentSpace R (MonoidAlgebra R G) :=
   (groupLikeCotangentHom R (MonoidAlgebra R G)).comp (MonoidAlgebra.groupLikeOf R G).toAdditive
 
-/-- `monoidAlgebraCotangentHom` sends `g` to the class of `[g] - 1`. -/
+/-- {name}`monoidAlgebraCotangentHom` sends {lean}`g` to the class of $`[g] - 1`. -/
 @[simp]
 theorem monoidAlgebraCotangentHom_apply {G : Type*} [CommMonoid G] (g : Additive G) :
     monoidAlgebraCotangentHom R G g =
       cotangentMap R (MonoidAlgebra R G) (MonoidAlgebra.single g.toMul 1) := by
   simp [monoidAlgebraCotangentHom]
 
-/-- **The classes `[g] - 1` span the cotangent space of a monoid algebra.** For a commutative
-monoid `G`, the cotangent space at the identity of `R[G]` is spanned by the classes of the
-standard basis elements `[g]`. -/
+/-- *The classes $`[g] - 1` span the cotangent space of a monoid algebra.* For a commutative
+monoid {lean}`G`, the cotangent space at the identity of $`R[G]` is spanned by the classes of the
+standard basis elements $`[g]`. -/
 theorem span_range_cotangentMap_single_one_eq_top (G : Type*) [CommMonoid G] :
     Submodule.span R (Set.range fun h : G ↦
       cotangentMap R (MonoidAlgebra R G) (MonoidAlgebra.single h 1)) = ⊤ := by
@@ -61,9 +64,9 @@ theorem span_range_cotangentMap_single_one_eq_top (G : Type*) [CommMonoid G] :
   | add a b ha hb => simpa only [map_add] using Submodule.add_mem _ ha hb
   | smul r a ha => simpa only [map_smul] using Submodule.smul_mem _ r ha
 
-/-- **A generator of a cyclic group spans the cotangent space of its group algebra.** If `g`
-generates the commutative group `G`, the class of `[g] - 1` spans the cotangent space of `R[G]`:
-for `μ_n`, the class of `t - 1` generates `ω_{μ_n}`. -/
+/-- *A generator of a cyclic group spans the cotangent space of its group algebra.* If {lean}`g`
+generates the commutative group {lean}`G`, the class of $`[g] - 1` spans the cotangent space of
+$`R[G]`: for $`\mu_n`, the class of $`t - 1` generates $`\omega_{\mu_n}`. -/
 theorem span_singleton_cotangentMap_single_one_eq_top_of_forall_mem_zpowers {G : Type*}
     [CommGroup G] (g : G) (hg : ∀ h, h ∈ Subgroup.zpowers g) :
     Submodule.span R {cotangentMap R (MonoidAlgebra R G) (MonoidAlgebra.single g 1)} = ⊤ := by

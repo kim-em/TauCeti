@@ -11,49 +11,56 @@ import TauCeti.Algebra.AlgebraicGroup.Representation.PointsAction.Subcomodule
 import TauCeti.Algebra.Bialgebra.GroupLike.Torsion
 import TauCeti.LinearAlgebra.BilinearForm.TotallyIsotropic
 import TauCeti.RingTheory.FiniteType.PointSeparation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant maximal isotropic subspaces for connected solvable groups
 
 A finite-dimensional representation of a reduced connected solvable affine group over an
 algebraically closed field, with a nondegenerate invariant reflexive (for instance symmetric)
-bilinear form, has an invariant totally isotropic subspace `N` of half the dimension, rounded down:
-`dim M ≤ 2 dim N + 1`. This holds in every characteristic. For alternating forms
-`LinearMap.BilinForm.IsAlt.exists_lagrangian_subcomodule_of_isSolvable` gives the sharper
-Lagrangian statement; the symmetric case is the isotropic-subspace step in conjugating connected
-solvable subgroups of orthogonal groups into the stabilizer of a complete isotropic flag.
+bilinear form, has an invariant totally isotropic subspace $`N` of half the dimension, rounded down:
+$`\dim M \le 2 \dim N + 1`. This holds in every characteristic. For alternating forms
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Solvable.Lagrangian")}`LinearMap.BilinForm.IsAlt.exists_lagrangian_subcomodule_of_isSolvable`
+gives the sharper Lagrangian statement; the symmetric case is the isotropic-subspace step in
+conjugating connected solvable subgroups of orthogonal groups into the stabilizer of a complete
+isotropic flag.
 
-Choose a maximal invariant isotropic subspace `N`. If `Nᗮ / N` has dimension at least two,
-Lie--Kolchin gives a vector `v ∈ Nᗮ \ N` on which the group acts through a character `χ`
-modulo `N`. If `v` is isotropic, `N + k v` is a larger invariant isotropic subspace. Otherwise
-invariance of the form gives `χ² = 1`, and a character of finite order of a reduced connected group
-is trivial (`IsGroupLikeElem.eq_one_of_pow_eq_one`), so `v` is fixed modulo `N`. Repeating the step
-in `(N + k v)ᗮ` gives either an isotropic weight vector or a second fixed vector `v'`, orthogonal to
-`v` and not isotropic; then a combination `v + λ v'` with `λ² = -B(v, v) / B(v', v')` is an
-isotropic fixed vector modulo `N`. Either way `N` was not maximal.
+Choose a maximal invariant isotropic subspace $`N`. If $`N^\perp / N` has dimension at least two,
+Lie--Kolchin gives a vector $`v \in N^\perp \setminus N` on which the group acts through a character
+$`\chi` modulo $`N`. If $`v` is isotropic, $`N + k v` is a larger invariant isotropic subspace.
+Otherwise invariance of the form gives $`\chi^2 = 1`, and a character of finite order of a reduced
+connected group is trivial ({name}`IsGroupLikeElem.eq_one_of_pow_eq_one`), so $`v` is fixed modulo
+$`N`. Repeating the step in $`(N + k v)^\perp` gives either an isotropic weight vector or a second
+fixed vector $`v'`, orthogonal to $`v` and not isotropic; then a combination $`v + \lambda v'` with
+$`\lambda^2 = -B(v, v) / B(v', v')` is an isotropic fixed vector modulo $`N`. Either way $`N` was
+not maximal.
 
 Invariant subspaces are recognized through the action of rational points
-(`TauCeti.Subcomodule.ofBasePointsStable`), which suffices for reduced groups of finite type.
+({name}`TauCeti.Subcomodule.ofBasePointsStable`), which suffices for reduced groups of finite type.
 Lie--Kolchin modulo a subrepresentation is
-`TauCeti.Comodule.exists_weightVector_mod_of_isSolvable`, and adjoining an isotropic weight vector
-is `LinearMap.BilinForm.IsRefl.exists_subcomodule_gt_le_orthogonal`; both are shared with the
-alternating case.
+{name}`TauCeti.Comodule.exists_weightVector_mod_of_isSolvable`, and adjoining an isotropic weight
+vector is {name}`LinearMap.BilinForm.IsRefl.exists_subcomodule_gt_le_orthogonal`; both are shared
+with the alternating case.
 
 ## Main declarations
 
-* `LinearMap.BilinForm.IsRefl.exists_subcomodule_le_orthogonal_of_isSolvable`: an invariant
-  isotropic subrepresentation `N` with `dim Nᗮ ≤ dim N + 1`, for a possibly degenerate form.
-* `LinearMap.BilinForm.IsRefl.exists_maximal_isotropic_subcomodule_of_isSolvable`: for a
-  nondegenerate form, an invariant isotropic subrepresentation `N` with `dim M ≤ 2 dim N + 1`.
+* {forward}`LinearMap.BilinForm.IsRefl.exists_subcomodule_le_orthogonal_of_isSolvable`: an invariant
+  isotropic subrepresentation $`N` with $`\dim N^\perp \le \dim N + 1`, for a possibly degenerate
+  form.
+* {forward}`LinearMap.BilinForm.IsRefl.exists_maximal_isotropic_subcomodule_of_isSolvable`: for a
+  nondegenerate form, an invariant isotropic subrepresentation $`N` with $`\dim M \le 2 \dim N + 1`.
 
 ## References
 
-The plan, a maximal invariant isotropic subspace enlarged by Lie--Kolchin applied to `Nᗮ / N`,
-is that of the alternating case in `TauCeti.Algebra.AlgebraicGroup.Solvable.Lagrangian`. For the
-Lie--Kolchin theorem itself:
+The plan, a maximal invariant isotropic subspace enlarged by Lie--Kolchin applied to $`N^\perp / N`,
+is that of the alternating case in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Solvable.Lagrangian`. For the Lie--Kolchin theorem
+itself:
 
-* J. E. Humphreys, *Linear Algebraic Groups*, Graduate Texts in Mathematics 21 (1975), §17.6.
-* A. Borel, *Linear Algebraic Groups*, 2nd ed., Graduate Texts in Mathematics 126 (1991), §10.5.
+* J. E. Humphreys, _Linear Algebraic Groups_, Graduate Texts in Mathematics 21 (1975), §17.6.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed., Graduate Texts in Mathematics 126 (1991), §10.5.
 -/
 
 public section
@@ -71,9 +78,10 @@ variable {k H M : Type*} [Field k] [IsAlgClosed k] [CommRing H] [HopfAlgebra k H
   [AddCommGroup M] [Module k M] [Comodule k H M] [FiniteDimensional k M]
 
 omit [Group.IsSolvable (WithConv (H →ₐ[k] k))] [FiniteDimensional k M] in
-/-- **A non-isotropic weight vector modulo an isotropic subrepresentation has trivial weight.**
-If `v ⊥ N`, `B(v, v) ≠ 0`, and every rational point moves `v` to `χ(g) v` modulo the isotropic `N`,
-then invariance gives `χ² = 1`, so the group-like weight is `1` on a reduced connected group. -/
+/-- *A non-isotropic weight vector modulo an isotropic subrepresentation has trivial weight.* If
+$`v \bot N`, $`B(v, v) \ne 0`, and every rational point moves {lean}`v` to $`\chi(g) v` modulo the
+isotropic {lean}`N`, then invariance gives $`\chi^2 = 1`, so the group-like weight is $`1` on a
+reduced connected group. -/
 private theorem forall_sub_mem_of_apply_self_ne_zero {B : BilinForm k M} (hB : B.IsRefl)
     (hinv : Representation.IsInvariantForm (Comodule.basePointsRepresentation (H := H) M) B)
     (N : Subcomodule k H M) (hN : N.toSubmodule ≤ B.orthogonal N.toSubmodule) {v : M}
@@ -105,8 +113,9 @@ private theorem forall_sub_mem_of_apply_self_ne_zero {B : BilinForm k M} (hB : B
 
 omit [Algebra.FiniteType k H] [IsReduced H] [ConnectedSpace (PrimeSpectrum H)]
   [Group.IsSolvable (WithConv (H →ₐ[k] k))] [FiniteDimensional k M] in
-/-- Two orthogonal non-isotropic vectors `v, v' ⊥ N`, both fixed by every rational point modulo `N`,
-have an isotropic combination `v + t v'`, again fixed modulo `N` and not in `N`. -/
+/-- Two orthogonal non-isotropic vectors $`v, v' \bot N`, both fixed by every rational point modulo
+{lean}`N`, have an isotropic combination $`v + t v'`, again fixed modulo {lean}`N` and not in
+{lean}`N`. -/
 private theorem exists_isotropic_fixed {B : BilinForm k M} (hB : B.IsRefl)
     (N : Subcomodule k H M) {v v' : M} (hv : v ∈ B.orthogonal N.toSubmodule)
     (hv' : v' ∈ B.orthogonal N.toSubmodule) (hvv : B v v ≠ 0) (hv'v' : B v' v' ≠ 0)
@@ -134,8 +143,8 @@ private theorem exists_isotropic_fixed {B : BilinForm k M} (hB : B.IsRefl)
     simp only [one_smul, map_add, map_smul, smul_sub]
     abel
 
-/-- **Extension step.** An isotropic subrepresentation `N` with `dim Nᗮ ≥ dim N + 2` is properly
-contained in a larger isotropic subrepresentation. -/
+/-- *Extension step.* An isotropic subrepresentation {lean}`N` with $`\dim N^\perp \ge \dim N + 2`
+is properly contained in a larger isotropic subrepresentation. -/
 private theorem exists_isotropic_extension {B : BilinForm k M} (hB : B.IsRefl)
     (hinv : Representation.IsInvariantForm (Comodule.basePointsRepresentation (H := H) M) B)
     (N : Subcomodule k H M) (hN : N.toSubmodule ≤ B.orthogonal N.toSubmodule)
@@ -176,10 +185,10 @@ private theorem exists_isotropic_extension {B : BilinForm k M} (hB : B.IsRefl)
     (hv'O'' v (Submodule.mem_sup_right (Submodule.mem_span_singleton_self v))) hv1 hv'1
   exact hB.exists_subcomodule_gt_le_orthogonal N hN hwO hwN hww hw
 
-/-- **Connected solvable groups preserve an isotropic subspace of corank at most one in its
-orthogonal.** A reflexive bilinear form, possibly degenerate, invariant under a reduced connected
-solvable affine group over an algebraically closed field, has an invariant isotropic subspace `N`
-with `dim Nᗮ ≤ dim N + 1`. -/
+/-- *Connected solvable groups preserve an isotropic subspace of corank at most one in its
+orthogonal.* A reflexive bilinear form, possibly degenerate, invariant under a reduced connected
+solvable affine group over an algebraically closed field, has an invariant isotropic subspace $`N`
+with $`\dim N^\perp \le \dim N + 1`. -/
 theorem IsRefl.exists_subcomodule_le_orthogonal_of_isSolvable {B : BilinForm k M}
     (hB : B.IsRefl)
     (hinv : Representation.IsInvariantForm (Comodule.basePointsRepresentation (H := H) M) B) :
@@ -197,9 +206,9 @@ theorem IsRefl.exists_subcomodule_le_orthogonal_of_isSolvable {B : BilinForm k M
   obtain ⟨U, hNU, hU⟩ := exists_isotropic_extension hB hinv N hN (by omega)
   exact hNU.not_ge (hmax ⟨U, rfl, hU⟩ hNU.le)
 
-/-- **Connected solvable groups preserve a maximal isotropic subspace of a nondegenerate reflexive
-form.** A representation with a nondegenerate invariant reflexive bilinear form has an invariant
-isotropic subspace `N` with `dim M ≤ 2 dim N + 1`; isotropy forces `2 dim N ≤ dim M`. -/
+/-- *Connected solvable groups preserve a maximal isotropic subspace of a nondegenerate reflexive
+form.* A representation with a nondegenerate invariant reflexive bilinear form has an invariant
+isotropic subspace $`N` with $`\dim M \le 2 \dim N + 1`; isotropy forces $`2 \dim N \le \dim M`. -/
 theorem IsRefl.exists_maximal_isotropic_subcomodule_of_isSolvable {B : BilinForm k M}
     (hB : B.IsRefl) (hnd : B.Nondegenerate)
     (hinv : Representation.IsInvariantForm (Comodule.basePointsRepresentation (H := H) M) B) :

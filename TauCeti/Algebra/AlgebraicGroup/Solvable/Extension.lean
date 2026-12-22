@@ -7,38 +7,41 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Kernel
 public import TauCeti.Algebra.AlgebraicGroup.Solvable.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensions of geometrically solvable affine groups
 
-Let `f : H ⟶ K` be a morphism of commutative Hopf algebras over a field `k`. Contravariantly,
-it represents a homomorphism from the affine group represented by `K` to the one represented by
-`H`. This file proves that the source group of geometric points is solvable when the target and
-the scheme-theoretic kernel are solvable.
+Let $`f : H \longrightarrow K` be a morphism of commutative Hopf algebras over a field $`k`.
+Contravariantly, it represents a homomorphism from the affine group represented by $`K` to the one
+represented by $`H`. This file proves that the source group of geometric points is solvable when the
+target and the scheme-theoretic kernel are solvable.
 
 On coordinate rings, the kernel has algebra
 
-```text
+```
 K / K·f(H⁺),
 ```
 
-implemented as `CommHopfAlgCat.quotient K (CommHopfAlgCat.kernelHopfIdeal f)`. Its geometric
-points map injectively into those of `K`, with image exactly the kernel of the map induced by
-`f`. Mathlib's abstract extension theorem for solvable groups then applies directly. Conversely,
+implemented as the quotient of $`K` by the kernel Hopf ideal of $`f`. Its geometric
+points map injectively into those of $`K`, with image exactly the kernel of the map induced by
+$`f`. Mathlib's abstract extension theorem for solvable groups then applies directly. Conversely,
 a closed subgroup of a geometrically solvable affine group has solvable geometric points, so the
 kernel condition is also necessary once the source is solvable.
 
 ## Main declarations
 
-* `TauCeti.geometricallySolvablePointsCommHopfAlgProperty_of_kernel`: geometric solvability is
-  closed under extensions.
-* `TauCeti.geometricallySolvablePointsCommHopfAlgProperty_iff_kernel`: when the target is
+* {forward}`TauCeti.geometricallySolvablePointsCommHopfAlgProperty_of_kernel`: geometric solvability
+  is closed under extensions.
+* {forward}`TauCeti.geometricallySolvablePointsCommHopfAlgProperty_iff_kernel`: when the target is
   geometrically solvable, the source is geometrically solvable exactly when its kernel is.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
 -/
 
 public section
@@ -51,9 +54,10 @@ universe u
 
 /-- Geometric-point solvability is closed under extensions.
 
-For the group homomorphism represented by `f : H ⟶ K`, assume that the target `Spec H` and
-the scheme-theoretic kernel `Spec (K / K·f(H⁺))` have solvable groups of geometric points.
-Then the geometric point group of the source `Spec K` is solvable. -/
+For the group homomorphism represented by $`f : H \longrightarrow K`, assume that the target
+$`\operatorname{Spec} H` and the scheme-theoretic kernel $`\operatorname{Spec} (K / K\cdot f(H^+))`
+have solvable groups of geometric points. Then the geometric point group of the source
+$`\operatorname{Spec} K` is solvable. -/
 theorem geometricallySolvablePointsCommHopfAlgProperty_of_kernel
     (k : Type u) [Field k] {H K : CommHopfAlgCat.{u} k} (f : H ⟶ K)
     (hH : geometricallySolvablePointsCommHopfAlgProperty k H)

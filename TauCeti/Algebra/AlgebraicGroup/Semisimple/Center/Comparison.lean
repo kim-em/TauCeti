@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Semisimple.Center.Adjoint
 import TauCeti.Algebra.AlgebraicGroup.Isogeny.Central
 
+set_option doc.verso true
+
 /-!
 # Isogenies identify adjoint forms
 
@@ -16,18 +18,19 @@ isomorphism between their represented center quotients. Thus the adjoint form is
 of the representative in an isogeny class. The comparison commutes with the quotient
 projections, is uniquely determined by that equation, and respects identity and composition.
 
-For the coordinate arrow `f : H ⟶ K`, compose `f` with the center-quotient inclusion of `H`.
-The composite is an isogeny, hence central in characteristic zero. Since the center quotient
-of `H` is adjoint, the existing central-isogeny comparison gives the isomorphism.
-No centrality hypothesis on the given isogeny or splitting hypothesis on the groups is needed.
+For the coordinate arrow $`f : H \longrightarrow K`, compose $`f` with the center-quotient inclusion
+of $`H`. The composite is an isogeny, hence central in characteristic zero. Since the center
+quotient of $`H` is adjoint, the existing central-isogeny comparison gives the isomorphism. No
+centrality hypothesis on the given isogeny or splitting hypothesis on the groups is needed.
 
 The construction follows the represented-quotient comparison in
-`Center.RepresentableQuotient`, using the centrality theorem from `Isogeny.Central`.
+{module}`TauCeti.Algebra.AlgebraicGroup.Semisimple.Center.RepresentableQuotient`, using the
+centrality theorem from {module}`TauCeti.Algebra.AlgebraicGroup.Isogeny.Central`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21, adjoint groups and isogenies.
-* T. A. Springer, *Linear Algebraic Groups*, §9.6.
+* J. S. Milne, _Algebraic Groups_ (2017), §21, adjoint groups and isogenies.
+* T. A. Springer, _Linear Algebraic Groups_, §9.6.
 -/
 
 public section

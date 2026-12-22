@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.DiagonalTorus.RootDatum
 public import TauCeti.Algebra.Lie.Symplectic.RootLine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symplectic root lines and the characters of matrix entries
@@ -24,12 +27,12 @@ recognizes the root spaces which a symplectic pinning must trivialize.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§21.1 and 24.6.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate III.
+* J. S. Milne, _Algebraic Groups_ (2017), §§21.1 and 24.6.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate III.
 
 The scalar-multiple recognition uses
-`TauCeti.GLSymplecticFin.RootSubgroupIndex.existsUnique_eq_tangentMatrix_iff`.
+{name}`TauCeti.GLSymplecticFin.RootSubgroupIndex.existsUnique_eq_tangentMatrix_iff`.
 -/
 
 public section
@@ -43,8 +46,8 @@ universe u
 variable {m : ℕ}
 
 /-- The integral character of a paired coordinate of the standard symplectic representation.
-The two halves have weights `eᵢ` and `-eᵢ`; a matrix entry `(a, b)` has character
-`pairedCoordinateWeight a - pairedCoordinateWeight b`. -/
+The two halves have weights $`e_i` and $`-e_i`; a matrix entry $`(a, b)` has character
+{forward_lean}`pairedCoordinateWeight a - pairedCoordinateWeight b`. -/
 noncomputable def pairedCoordinateWeight : (Fin m ⊕ Fin m) → (ULift.{u} (Fin m) →₀ ℤ) :=
   Sum.elim (fun i ↦ Finsupp.single (ULift.up i) 1)
     (fun i ↦ Finsupp.single (ULift.up i) (-1))

@@ -8,17 +8,19 @@ module
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.Points
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Tannaka.GroupFunctor
 
+set_option doc.verso true
+
 /-!
 # Tannakian reconstruction of affine group-scheme points
 
 For an affine group scheme over a field, its algebra-valued points are naturally the
 tensor automorphisms of scalar extension on finite comodules of its coordinate Hopf
 algebra. This transports the native reconstruction theorem
-`TauCeti.Tannaka.pointsFunctorIsoTensorAutFunctor` through the scheme/coordinate-point
+{name}`TauCeti.Tannaka.pointsFunctorIsoTensorAutFunctor` through the scheme/coordinate-point
 dictionary, rather than reconstructing points a second time.
 
 The coordinate Hopf algebra and its presentation of the group scheme come from
-`TauCeti.commHopfAlgCatOpEquivAffineGroupSchemeCat`. The comparison retains the universe
+{name}`TauCeti.commHopfAlgCatOpEquivAffineGroupSchemeCat`. The comparison retains the universe
 lift of native Tannakian reconstruction. The component equations characterize both the
 tensor action of a scheme point and the scheme point reconstructed from a tensor
 automorphism. Naturality is in every commutative value algebra, including nonreduced
@@ -26,7 +28,7 @@ algebras, with no finite-type or smoothness hypothesis on the group scheme.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §9.4.
+* J. S. Milne, _Algebraic Groups_ (2017), §9.4.
 -/
 
 public section

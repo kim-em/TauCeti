@@ -10,6 +10,8 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Image.Unipotent
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Construction
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Image.Smooth
 
+set_option doc.verso true
+
 /-!
 # Unipotent radicals and quotient images
 
@@ -19,8 +21,7 @@ ideal containment and triviality gives the other.
 
 ## Main declaration
 
-* `TauCeti.FiniteTypeCommHopfAlgCat.
-    unipotentRadicalDefiningIdeal_eq_kernelHopfIdeal_of_quotient_image_eq_augmentation`:
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalDefiningIdeal_eq_kernelHopfIdeal_of_quotient_image_eq_augmentation`:
   a unipotent-radical candidate kernel is the radical when the radical has trivial image.
 
 This reduction supports identifying kernels of quotient homomorphisms with unipotent radicals.

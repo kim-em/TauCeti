@@ -7,23 +7,27 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.CounitPoints
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Tangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjoint action of the special linear group
 
-The tangent Lie algebra of `SLₙ` is the Lie algebra of trace-zero matrices. Its adjoint
-action is conjugation by the corresponding determinant-one matrix over every commutative
-coefficient algebra, including nonreduced ones. This comparison supports the calculation
-of adjoint weights for `SLₙ`.
+The tangent Lie algebra of $`\operatorname{SL}_n` is the Lie algebra of trace-zero matrices. Its
+adjoint action is conjugation by the corresponding determinant-one matrix over every commutative
+coefficient algebra, including nonreduced ones. This comparison supports the calculation of adjoint
+weights for $`\operatorname{SL}_n`.
 
 ## Main declarations
 
-* `TauCeti.SpecialLinear.tangentMatrix_adDerivation_coe`: identifies the adjoint action
-  on `Lie(SLₙ)` with conjugation by its image in `GLₙ`.
+* {forward}`TauCeti.SpecialLinear.tangentMatrix_adDerivation_coe`: identifies the adjoint action on
+  $`\operatorname{Lie}(\operatorname{SL}_n)` with conjugation by its image in
+  $`\operatorname{GL}_n`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §10.d (the adjoint representation), cf. 10.24.
+* J. S. Milne, _Algebraic Groups_ (2017), §10.d (the adjoint representation), cf. 10.24.
 -/
 
 public section
@@ -35,8 +39,9 @@ open WithConv
 variable {R : Type*} [CommRing R] {B : Type*} [CommRing B] [Algebra R B]
 variable (n : ℕ)
 
-/-- The adjoint action of `SLₙ` on its tangent Lie algebra is conjugation on trace-zero
-matrices by the ambient `GLₙ` point. This holds for every commutative coefficient algebra. -/
+/-- The adjoint action of $`\operatorname{SL}_n` on its tangent Lie algebra is conjugation on
+trace-zero matrices by the ambient $`\operatorname{GL}_n` point. This holds for every commutative
+coefficient algebra. -/
 @[simp]
 theorem tangentMatrix_adDerivation_coe
     (g : WithConv (coordinateHopfAlgebra R n →ₐ[R]

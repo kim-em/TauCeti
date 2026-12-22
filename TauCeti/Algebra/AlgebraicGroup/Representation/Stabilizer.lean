@@ -15,45 +15,49 @@ public import TauCeti.Algebra.Coalgebra.Subcomodule.Basic
 public import TauCeti.Algebra.HopfAlgebra.Antipode
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import TauCeti.LinearAlgebra.TensorProduct.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stabilizer of a subspace of a representation
 
-Let `H` be a commutative Hopf algebra over a field `k` and `M` a right `H`-comodule, that is, a
-representation of the affine group `G = Spec H`. A subspace `W ≤ M` has a stabilizer: the closed
-subgroup of `G` whose points carry `W` onto itself. In coordinates it is cut out by the matrix
-coefficients `c(ψ ∘ q, w)` pairing vectors `w ∈ W` with functionals vanishing on `W` (here
-`q : M → M ⧸ W` is the quotient map), together with their antipodes.
+Let $`H` be a commutative Hopf algebra over a field $`k` and $`M` a right $`H`-comodule, that is, a
+representation of the affine group $`G = \operatorname{Spec} H`. A subspace $`W \le M` has a
+stabilizer: the closed subgroup of $`G` whose points carry $`W` onto itself. In coordinates it is
+cut out by the matrix coefficients $`c(\psi \circ q, w)` pairing vectors $`w \in W` with functionals
+vanishing on $`W` (here $`q : M \to M / W` is the quotient map), together with their antipodes.
 
 This file constructs that Hopf ideal and characterizes it in four ways.
 
-* Its points with values in any commutative `k`-algebra `A` are the points whose action carries
-  `A ⊗ W` onto itself. Its rational points are those carrying `W` itself onto `W`.
-* It is the smallest Hopf ideal containing the coefficients `c(ψ ∘ q, w)`.
-* It is zero, so the stabilizer is all of `G`, exactly when `W` is a subcomodule.
-* Its Lie algebra consists of the tangent vectors whose differentiated action preserves `W`.
+* Its points with values in any commutative $`k`-algebra $`A` are the points whose action carries
+  $`A \otimes W` onto itself. Its rational points are those carrying $`W` itself onto $`W`.
+* It is the smallest Hopf ideal containing the coefficients $`c(\psi \circ q, w)`.
+* It is zero, so the stabilizer is all of $`G`, exactly when $`W` is a subcomodule.
+* Its Lie algebra consists of the tangent vectors whose differentiated action preserves $`W`.
 
-The last statement is the infinitesimal input to the comparison of `G`-stable and
-`Lie(G)`-stable subspaces.
+The last statement is the infinitesimal input to the comparison of $`G`-stable and
+$`\operatorname{Lie}(G)`-stable subspaces.
 
 ## Main declarations
 
-* `Submodule.stabilizerHopfIdeal`: the Hopf ideal of the stabilizer of `W`.
-* `Submodule.stabilizerHopfIdeal_le_ker_iff`: its points are the points carrying `A ⊗ W` onto
-  itself.
-* `Submodule.mem_quotientPointsSubgroup_stabilizerHopfIdeal_iff`: its rational points are the
-  rational points carrying `W` onto itself.
-* `Submodule.stabilizerHopfIdeal_le_iff`: its universal property among Hopf ideals.
-* `Submodule.stabilizerHopfIdeal_eq_bot_iff`: it vanishes exactly when `W` is a subcomodule.
-* `Submodule.stabilizerHopfIdeal_map_of_injective`: an injective morphism of representations
-  does not change stabilizers.
-* `Submodule.mem_lieSubalgebra_stabilizerHopfIdeal_iff`: its Lie algebra is the stabilizer of
-  `W` under the differentiated representation.
+* {forward}`Submodule.stabilizerHopfIdeal`: the Hopf ideal of the stabilizer of $`W`.
+* {forward}`Submodule.stabilizerHopfIdeal_le_ker_iff`: its points are the points carrying
+  $`A \otimes W` onto itself.
+* {forward}`Submodule.mem_quotientPointsSubgroup_stabilizerHopfIdeal_iff`: its rational points are
+  the rational points carrying $`W` onto itself.
+* {forward}`Submodule.stabilizerHopfIdeal_le_iff`: its universal property among Hopf ideals.
+* {forward}`Submodule.stabilizerHopfIdeal_eq_bot_iff`: it vanishes exactly when $`W` is a
+  subcomodule.
+* {forward}`Submodule.stabilizerHopfIdeal_map_of_injective`: an injective morphism of
+  representations does not change stabilizers.
+* {forward}`Submodule.mem_lieSubalgebra_stabilizerHopfIdeal_iff`: its Lie algebra is the stabilizer
+  of $`W` under the differentiated representation.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 4 and 10.
-* J. E. Humphreys, *Linear Algebraic Groups*, §13.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 4 and 10.
+* J. E. Humphreys, _Linear Algebraic Groups_, §13.
 -/
 
 public section
@@ -72,8 +76,8 @@ section Hopf
 variable {k : Type u} (H : Type v) {M : Type w} [Field k] [CommRing H] [HopfAlgebra k H]
 variable [AddCommGroup M] [Module k M] [Comodule k H M]
 
-/-- The matrix coefficients `c(ψ ∘ q, w)` pairing vectors `w ∈ W` with functionals vanishing on
-`W`, where `q : M → M ⧸ W` is the quotient map. -/
+/-- The matrix coefficients $`c(\psi \circ q, w)` pairing vectors $`w \in W` with functionals
+vanishing on {lean}`W`, where $`q : M \to M / W` is the quotient map. -/
 private def stabilizerCoefficients (W : Submodule k M) : Set H :=
   Set.range fun p : Module.Dual k (M ⧸ W) × W ↦
     Comodule.matrixCoefficient (R := k) (C := H) (p.1 ∘ₗ W.mkQ) p.2
@@ -95,15 +99,15 @@ private theorem span_stabilizerGenerators_le_comap_antipode (W : Submodule k M) 
       TauCeti.HopfAlgebra.antipode_antipode]
     exact Ideal.subset_span (Or.inl hz)
 
-/-- Each coefficient `c(ψ ∘ q, w)` lies in the span of the stabilizer generators. -/
+/-- Each coefficient $`c(\psi \circ q, w)` lies in the span of the stabilizer generators. -/
 private theorem matrixCoefficient_mem_span_stabilizerGenerators (W : Submodule k M)
     (ψ : Module.Dual k (M ⧸ W)) {w : M} (hw : w ∈ W) :
     Comodule.matrixCoefficient (R := k) (C := H) (ψ ∘ₗ W.mkQ) w ∈
       Ideal.span (stabilizerGenerators H W) :=
   Ideal.subset_span (Or.inl ⟨(ψ, ⟨w, hw⟩), rfl⟩)
 
-/-- Modulo the stabilizer ideal, the vectors of `W` have coaction in `W ⊗ H`: their images in
-`(M ⧸ W) ⊗ (H ⧸ I)` vanish. -/
+/-- Modulo the stabilizer ideal, the vectors of {lean}`W` have coaction in $`W \otimes H`: their
+images in $`(M / W) \otimes (H / I)` vanish. -/
 private theorem map_mkQ_mkₐ_coact_eq_zero (W : Submodule k M) {w : M} (hw : w ∈ W) :
     TensorProduct.map W.mkQ
         (Ideal.Quotient.mkₐ k (Ideal.span (stabilizerGenerators H W))).toLinearMap
@@ -125,7 +129,8 @@ private theorem map_mkQ_mkₐ_coact_eq_zero (W : Submodule k M) {w : M} (hw : w 
     Ideal.Quotient.eq_zero_iff_mem]
   exact matrixCoefficient_mem_span_stabilizerGenerators W ψ hw
 
-/-- The comultiplication of a coefficient `c(ψ ∘ q, w)` vanishes in `(H ⧸ I) ⊗ (H ⧸ I)`. -/
+/-- The comultiplication of a coefficient $`c(\psi \circ q, w)` vanishes in
+$`(H / I) \otimes (H / I)`. -/
 private theorem map_mkₐ_comul_matrixCoefficient (W : Submodule k M)
     (ψ : Module.Dual k (M ⧸ W)) {w : M} (hw : w ∈ W) :
     Algebra.TensorProduct.map (Ideal.Quotient.mkₐ k (Ideal.span (stabilizerGenerators H W)))
@@ -149,8 +154,8 @@ private theorem map_mkₐ_comul_matrixCoefficient (W : Submodule k M)
     | add x y hx hy => simp only [map_add, hx, hy]
   rw [Comodule.comul_matrixCoefficient, hfactor, map_mkQ_mkₐ_coact_eq_zero W hw, map_zero]
 
-/-- Reduction modulo the stabilizer ideal intertwines the antipode-twisted flip of `H ⊗ H` with
-the induced antipode-twisted flip of the quotient. -/
+/-- Reduction modulo the stabilizer ideal intertwines the antipode-twisted flip of $`H \otimes H`
+with the induced antipode-twisted flip of the quotient. -/
 private theorem map_mkₐ_map_antipode_comm (W : Submodule k M) (t : H ⊗[k] H) :
     Algebra.TensorProduct.map (Ideal.Quotient.mkₐ k (Ideal.span (stabilizerGenerators H W)))
         (Ideal.Quotient.mkₐ k (Ideal.span (stabilizerGenerators H W)))
@@ -169,7 +174,7 @@ private theorem map_mkₐ_map_antipode_comm (W : Submodule k M) (t : H ⊗[k] H)
   | tmul a b => simp
   | add x y hx hy => simp only [map_add, hx, hy]
 
-/-- Every stabilizer generator has comultiplication vanishing in `(H ⧸ I) ⊗ (H ⧸ I)`. -/
+/-- Every stabilizer generator has comultiplication vanishing in $`(H / I) \otimes (H / I)`. -/
 private theorem map_mkₐ_comul_stabilizerGenerators (W : Submodule k M) {x : H}
     (hx : x ∈ stabilizerGenerators H W) :
     Algebra.TensorProduct.map (Ideal.Quotient.mkₐ k (Ideal.span (stabilizerGenerators H W)))
@@ -187,11 +192,11 @@ private theorem counit_stabilizerGenerators (W : Submodule k M) {x : H}
   simp [Comodule.counit_matrixCoefficient, (Submodule.Quotient.mk_eq_zero W).mpr w.property]
 
 variable (H) in
-/-- The Hopf ideal of the stabilizer of a subspace `W` of a comodule `M`.
+/-- The Hopf ideal of the stabilizer of a subspace {lean}`W` of a comodule {lean}`M`.
 
-It is generated by the matrix coefficients `c(ψ ∘ q, w)`, for `w ∈ W` and functionals `ψ` on
-`M ⧸ W`, together with their antipodes. Contravariantly, it cuts out the closed subgroup of
-`Spec H` preserving `W`. -/
+It is generated by the matrix coefficients $`c(\psi \circ q, w)`, for $`w \in W` and functionals
+$`\psi` on $`M / W`, together with their antipodes. Contravariantly, it cuts out the closed subgroup
+of $`\operatorname{Spec} H` preserving {lean}`W`. -/
 def stabilizerHopfIdeal (W : Submodule k M) : HopfIdeal k H :=
   HopfIdeal.ofSpan (stabilizerGenerators H W)
     (fun x hx ↦ by
@@ -214,8 +219,8 @@ private theorem stabilizerHopfIdeal_toIdeal (W : Submodule k M) :
     (W.stabilizerHopfIdeal H).toIdeal = Ideal.span (stabilizerGenerators H W) :=
   HopfIdeal.ofSpan_toIdeal _ _ _ _
 
-/-- A matrix coefficient pairing a vector of `W` with a functional vanishing on `W` lies in the
-stabilizer Hopf ideal. -/
+/-- A matrix coefficient pairing a vector of {lean}`W` with a functional vanishing on {lean}`W` lies
+in the stabilizer Hopf ideal. -/
 theorem matrixCoefficient_mem_stabilizerHopfIdeal (W : Submodule k M)
     (ψ : Module.Dual k (M ⧸ W)) {w : M} (hw : w ∈ W) :
     Comodule.matrixCoefficient (R := k) (C := H) (ψ ∘ₗ W.mkQ) w ∈ W.stabilizerHopfIdeal H := by
@@ -223,7 +228,7 @@ theorem matrixCoefficient_mem_stabilizerHopfIdeal (W : Submodule k M)
   exact matrixCoefficient_mem_span_stabilizerGenerators W ψ hw
 
 /-- The stabilizer Hopf ideal is the smallest Hopf ideal containing the matrix coefficients
-`c(ψ ∘ q, w)`; contravariantly, the stabilizer is the largest closed subgroup on which these
+$`c(\psi \circ q, w)`; contravariantly, the stabilizer is the largest closed subgroup on which these
 coefficients vanish. -/
 theorem stabilizerHopfIdeal_le_iff (W : Submodule k M) (J : HopfIdeal k H) :
     W.stabilizerHopfIdeal H ≤ J ↔
@@ -235,8 +240,8 @@ theorem stabilizerHopfIdeal_le_iff (W : Submodule k M) (J : HopfIdeal k H) :
   · exact h ψ w w.property
   · exact J.antipode_mem (h ψ w w.property)
 
-/-- The stabilizer of `W` is the whole group exactly when `W` is a subcomodule: the coaction of
-every vector of `W` lies in `W ⊗ H`. -/
+/-- The stabilizer of {lean}`W` is the whole group exactly when {lean}`W` is a subcomodule: the
+coaction of every vector of {lean}`W` lies in $`W \otimes H`. -/
 theorem stabilizerHopfIdeal_eq_bot_iff (W : Submodule k M) :
     W.stabilizerHopfIdeal H = ⊥ ↔
       ∀ w ∈ W, Comodule.coact (R := k) (C := H) (M := M) w ∈
@@ -250,8 +255,8 @@ theorem stabilizerHopfIdeal_eq_bot_iff (W : Submodule k M) :
     rw [HopfIdeal.mem_bot]
     exact h w hw ψ
 
-/-- The Lie algebra of the stabilizer of `W` consists of the tangent vectors whose
-differentiated action preserves `W`. -/
+/-- The Lie algebra of the stabilizer of {lean}`W` consists of the tangent vectors whose
+differentiated action preserves {lean}`W`. -/
 theorem mem_lieSubalgebra_stabilizerHopfIdeal_iff (W : Submodule k M)
     (d : Derivation k H (Bialgebra.CounitAlgebra k H k)) :
     d ∈ (W.stabilizerHopfIdeal H).lieSubalgebra (B := k) ↔
@@ -275,8 +280,8 @@ theorem mem_lieSubalgebra_stabilizerHopfIdeal_iff (W : Submodule k M)
     · exact hzero ψ w h
     · rw [Derivation.apply_antipode, hzero ψ w h, neg_zero]
 
-/-- An algebra-valued point lies in the stabilizer of `W` exactly when its action carries the
-scalar extension of `W` onto itself. -/
+/-- An algebra-valued point lies in the stabilizer of {lean}`W` exactly when its action carries the
+scalar extension of {lean}`W` onto itself. -/
 theorem stabilizerHopfIdeal_le_ker_iff (W : Submodule k M) {A : Type*} [CommRing A]
     [Algebra k A] (g : WithConv (H →ₐ[k] A)) :
     (W.stabilizerHopfIdeal H).toIdeal ≤ RingHom.ker (g.ofConv : H →+* A) ↔
@@ -299,8 +304,8 @@ theorem stabilizerHopfIdeal_le_ker_iff (W : Submodule k M) {A : Type*} [CommRing
     · rw [SetLike.mem_coe, RingHom.mem_ker, RingHom.coe_coe, ← hinv]
       exact (mapsTo_endOfPoint_baseChange_iff W (g⁻¹).ofConv).mp hginv ψ w w.property
 
-/-- A rational point lies in the stabilizer of `W` exactly when its action carries `W` onto
-itself. -/
+/-- A rational point lies in the stabilizer of {lean}`W` exactly when its action carries {lean}`W`
+onto itself. -/
 theorem mem_quotientPointsSubgroup_stabilizerHopfIdeal_iff (W : Submodule k M)
     (g : WithConv (H →ₐ[k] k)) :
     g ∈ CommHopfAlgCat.quotientPointsSubgroup (_root_.CommHopfAlgCat.of k H)
@@ -332,8 +337,9 @@ section Map
 variable {V W : Type*} [AddCommGroup V] [Module k V] [Comodule k H V] [AddCommGroup W]
   [Module k W] [Comodule k H W]
 
-/-- **Stabilizers along an injective morphism.** An injective morphism `f : V → W` of
-representations does not change stabilizers: `f(L)` and `L` have the same stabilizer Hopf ideal. -/
+/-- *Stabilizers along an injective morphism.* An injective morphism $`f : V \to W` of
+representations does not change stabilizers: $`f(L)` and {lean}`L` have the same stabilizer Hopf
+ideal. -/
 theorem stabilizerHopfIdeal_map_of_injective (f : Comodule.Hom k H V W)
     (hf : Function.Injective f) (L : Submodule k V) :
     (L.map f.toLinearMap).stabilizerHopfIdeal H = L.stabilizerHopfIdeal H := by

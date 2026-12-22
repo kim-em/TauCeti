@@ -13,45 +13,49 @@ import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints
 import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Logarithm
 import TauCeti.Algebra.AlgebraicGroup.Smooth.CharZero
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperUnitriangular.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commutative unipotent groups in characteristic zero are vector groups
 
-Let `H` be the coordinate Hopf algebra of a commutative affine group of finite type over a field
-`k` of characteristic zero, so that `H` is commutative and cocommutative. If the group is
-unipotent, in the comodule sense `TauCeti.unipotentCommHopfAlgProperty` that every nonzero
-finite-dimensional representation has a nonzero fixed vector, then `H` is the symmetric algebra on
-its primitive elements: the bialgebra map `SymmetricAlgebra k P → H` extending the inclusion of the
-primitive elements `P` is an isomorphism. Geometrically, the group is the vector group of the dual
-of `P`, and the primitive elements are its additive characters, the homomorphisms to `𝔾ₐ`.
+Let $`H` be the coordinate Hopf algebra of a commutative affine group of finite type over a field
+$`k` of characteristic zero, so that $`H` is commutative and cocommutative. If the group is
+unipotent, in the comodule sense {name}`TauCeti.unipotentCommHopfAlgProperty` that every nonzero
+finite-dimensional representation has a nonzero fixed vector, then $`H` is the symmetric algebra on
+its primitive elements: the bialgebra map from {name}`SymmetricAlgebra` $`k` $`P` (the symmetric
+algebra of $`P` over $`k`) to $`H` extending the inclusion of the primitive elements $`P` is an
+isomorphism. Geometrically, the group is the vector group of the dual of $`P`, and the primitive
+elements are its additive characters, the homomorphisms to $`\mathbb{G}_a`.
 
-The proof uses the finite logarithm of a unipotent coefficient matrix. A faithful representation
-of the unipotent group has, in a suitable basis, an upper-unitriangular coefficient matrix `X`
-whose entries generate `H`. Comultiplication acts on `X` as the product `(X ⊗ 1) (1 ⊗ X)`, and
-cocommutativity says that the two factors commute. The logarithm of a product of commuting
-unipotent matrices is the sum of their logarithms, so every entry of `log X` is primitive
-(`TauCeti.Comodule.isPrimitiveElem_log_coefficientMatrix`, in
-TauCeti/Algebra/Coalgebra/Comodule/MatrixCoefficient/Logarithm.lean). Since `X = exp (log X)`, the
-primitive elements generate `H`, which gives surjectivity. Injectivity is the algebraic
+The proof uses the finite logarithm of a unipotent coefficient matrix. A faithful representation of
+the unipotent group has, in a suitable basis, an upper-unitriangular coefficient matrix $`X` whose
+entries generate $`H`. Comultiplication acts on $`X` as the product $`(X \otimes 1) (1 \otimes X)`,
+and cocommutativity says that the two factors commute. The logarithm of a product of commuting
+unipotent matrices is the sum of their logarithms, so every entry of $`\log X` is primitive
+({name}`TauCeti.Comodule.isPrimitiveElem_log_coefficientMatrix`, in
+TauCeti/Algebra/Coalgebra/Comodule/MatrixCoefficient/Logarithm.lean). Since $`X = \exp(\log X)`, the
+primitive elements generate $`H`, which gives surjectivity. Injectivity is the algebraic
 independence of linearly independent primitive elements in characteristic zero,
-`SymmetricAlgebra.liftBialgHom_injective`.
+{name}`SymmetricAlgebra.liftBialgHom_injective`.
 
 Over an algebraically closed field, unipotence in the comodule sense follows from unipotence of
 the rational points, since a Hopf algebra in characteristic zero is reduced (Cartier).
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.liftBialgHom_primitive_bijective`: for a commutative unipotent group over
-  a field of characteristic zero, the symmetric algebra on the primitive elements maps
+* {forward}`TauCeti.HopfAlgebra.liftBialgHom_primitive_bijective`: for a commutative unipotent group
+  over a field of characteristic zero, the symmetric algebra on the primitive elements maps
   bijectively onto the coordinate Hopf algebra.
-* `TauCeti.HopfAlgebra.symmetricAlgebraPrimitiveBialgEquiv`: the corresponding isomorphism of
-  bialgebras.
-* `TauCeti.HopfAlgebra.liftBialgHom_primitive_bijective_of_forall_isUnipotentPoint`: the same
-  over an algebraically closed field when every rational point is unipotent.
+* {forward}`TauCeti.HopfAlgebra.symmetricAlgebraPrimitiveBialgEquiv`: the corresponding isomorphism
+  of bialgebras.
+* {forward}`TauCeti.HopfAlgebra.liftBialgHom_primitive_bijective_of_forall_isUnipotentPoint`: the
+  same over an algebraically closed field when every rational point is unipotent.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §14.c.
+* J. S. Milne, _Algebraic Groups_ (2017), §14.c.
 -/
 
 public section
@@ -66,7 +70,7 @@ variable {k : Type u} {H : Type v} [Field k] [CharZero k] [CommRing H] [_root_.H
   [Coalgebra.IsCocomm k H]
 
 /-- The entries of a cocommutative unipotent coefficient matrix are polynomials in primitive
-elements: they are the entries of `exp (log X)`, and the entries of `log X` are primitive. -/
+elements: they are the entries of $`\exp(\log X)`, and the entries of $`\log X` are primitive. -/
 private theorem coefficientMatrix_mem_adjoin_primitive {M : Type v} [AddCommGroup M]
     [Module k M] [Comodule k H M] {n : ℕ} (b : Basis (Fin n) k M)
     (hb : IsNilpotent (Comodule.coefficientMatrix (C := H) b - 1)) (i j : Fin n) :
@@ -92,8 +96,9 @@ private theorem coefficientMatrix_mem_adjoin_primitive {M : Type v} [AddCommGrou
   rw [hq]
   exact Subalgebra.smul_mem S (Subtype.prop _) _
 
-/-- The primitive elements of `H` generate it as an algebra, when `H` is cocommutative and has a
-representation with surjective coordinate map and upper-unitriangular coefficient matrix. -/
+/-- The primitive elements of {lean}`H` generate it as an algebra, when {lean}`H` is cocommutative
+and has a representation with surjective coordinate map and upper-unitriangular coefficient matrix.
+-/
 private theorem adjoin_primitive_eq_top_of_isUpperUnitriangular {M : Type v} [AddCommGroup M]
     [Module k M] [Comodule k H M] {n : ℕ} (b : Basis (Fin n) k M)
     (hb : (Comodule.coefficientMatrix (C := H) b).IsUpperUnitriangular)
@@ -124,11 +129,11 @@ private theorem adjoin_primitive_eq_top_of_isUpperUnitriangular {M : Type v} [Ad
   rw [hy]
   exact (g y).property
 
-/-- **A commutative unipotent group over a field of characteristic zero is a vector group.** If
-`H` is commutative, cocommutative and of finite type over a field of characteristic zero, and
-unipotent (`unipotentCommHopfAlgProperty`: every nonzero finite-dimensional comodule has a nonzero
-fixed vector), then the symmetric algebra on the primitive elements of `H` maps bijectively onto
-`H`. -/
+/-- *A commutative unipotent group over a field of characteristic zero is a vector group.* If
+{lean}`H` is commutative, cocommutative and of finite type over a field of characteristic zero, and
+unipotent ({name}`unipotentCommHopfAlgProperty`: every nonzero finite-dimensional comodule has a
+nonzero fixed vector), then the symmetric algebra on the primitive elements of {lean}`H` maps
+bijectively onto {lean}`H`. -/
 theorem liftBialgHom_primitive_bijective [Algebra.FiniteType k H]
     (hH : unipotentCommHopfAlgProperty k (CommHopfAlgCat.of k H)) :
     Function.Bijective (SymmetricAlgebra.liftBialgHom (Coalgebra.skewPrimitive k (1 : H) 1).subtype
@@ -149,17 +154,17 @@ theorem liftBialgHom_primitive_bijective [Algebra.FiniteType k H]
   intro p hp
   exact ⟨SymmetricAlgebra.ι k _ ⟨p, hp⟩, SymmetricAlgebra.liftBialgHom_ι _ _ _⟩
 
-/-- **The coordinate Hopf algebra of a commutative unipotent group over a field of characteristic
-zero is the symmetric algebra on its primitive elements.** Here unipotence is
-`unipotentCommHopfAlgProperty`: every nonzero finite-dimensional comodule has a nonzero fixed
+/-- *The coordinate Hopf algebra of a commutative unipotent group over a field of characteristic
+zero is the symmetric algebra on its primitive elements.* Here unipotence is
+{name}`unipotentCommHopfAlgProperty`: every nonzero finite-dimensional comodule has a nonzero fixed
 vector. The isomorphism extends the inclusion of the primitive elements. -/
 noncomputable def symmetricAlgebraPrimitiveBialgEquiv [Algebra.FiniteType k H]
     (hH : unipotentCommHopfAlgProperty k (CommHopfAlgCat.of k H)) :
     SymmetricAlgebra k (Coalgebra.skewPrimitive k (1 : H) 1) ≃ₐc[k] H :=
   BialgEquiv.ofBijective _ (liftBialgHom_primitive_bijective hH)
 
-/-- The isomorphism `symmetricAlgebraPrimitiveBialgEquiv` sends each generator to the primitive
-element it names. -/
+/-- The isomorphism {name}`symmetricAlgebraPrimitiveBialgEquiv` sends each generator to the
+primitive element it names. -/
 @[simp]
 theorem symmetricAlgebraPrimitiveBialgEquiv_ι [Algebra.FiniteType k H]
     (hH : unipotentCommHopfAlgProperty k (CommHopfAlgCat.of k H))
@@ -167,7 +172,7 @@ theorem symmetricAlgebraPrimitiveBialgEquiv_ι [Algebra.FiniteType k H]
     symmetricAlgebraPrimitiveBialgEquiv hH (SymmetricAlgebra.ι k _ p) = p :=
   SymmetricAlgebra.liftBialgHom_ι _ _ p
 
-/-- The inverse of `symmetricAlgebraPrimitiveBialgEquiv` sends a primitive element to the
+/-- The inverse of {name}`symmetricAlgebraPrimitiveBialgEquiv` sends a primitive element to the
 corresponding generator. -/
 @[simp]
 theorem symmetricAlgebraPrimitiveBialgEquiv_symm_apply_coe [Algebra.FiniteType k H]
@@ -176,8 +181,8 @@ theorem symmetricAlgebraPrimitiveBialgEquiv_symm_apply_coe [Algebra.FiniteType k
     (symmetricAlgebraPrimitiveBialgEquiv hH).symm p = SymmetricAlgebra.ι k _ p := by
   rw [← symmetricAlgebraPrimitiveBialgEquiv_ι hH p, BialgEquiv.symm_apply_apply]
 
-/-- **Over an algebraically closed field of characteristic zero, a commutative affine group of
-finite type whose rational points are unipotent is a vector group:** the symmetric algebra on the
+/-- *Over an algebraically closed field of characteristic zero, a commutative affine group of
+finite type whose rational points are unipotent is a vector group:* the symmetric algebra on the
 primitive elements of its coordinate Hopf algebra maps bijectively onto it. -/
 theorem liftBialgHom_primitive_bijective_of_forall_isUnipotentPoint [IsAlgClosed k]
     [Algebra.FiniteType k H] (hH : ∀ g : WithConv (H →ₐ[k] k), IsUnipotentPoint g) :

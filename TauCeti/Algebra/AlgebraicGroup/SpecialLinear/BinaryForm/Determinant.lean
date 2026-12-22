@@ -8,34 +8,37 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.BinaryForm.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Fixed.Basic
 import TauCeti.Algebra.Bialgebra.ComoduleAlgebra.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The determinant invariant of `SL₂` and the invariant tensor of the binary forms
+# The determinant invariant of $`\operatorname{SL}_2` and the invariant tensor of the binary forms
 
-Let `R` be a commutative ring. The group `SL₂` acts on the polynomial functions `R[x, y]` of its
-standard representation (`TauCeti.SpecialLinear.polynomialComodule`), and diagonally on
-`R[x, y] ⊗ R[x, y]`. The determinant `x ⊗ y - y ⊗ x` of two vectors is an invariant of this
-diagonal action, and so are its powers, because the invariants of a comodule algebra form a
-subalgebra. By the binomial theorem the `d`-th power is
+Let $`R` be a commutative ring. The group $`\operatorname{SL}_2` acts on the polynomial functions
+$`R[x, y]` of its standard representation ({name}`TauCeti.SpecialLinear.polynomialComodule`), and
+diagonally on $`R[x, y] \otimes R[x, y]`. The determinant $`x \otimes y - y \otimes x` of two
+vectors is an invariant of this diagonal action, and so are its powers, because the invariants of a
+comodule algebra form a subalgebra. By the binomial theorem the $`d`-th power is
 
-`(x ⊗ y - y ⊗ x)ᵈ = ∑ i ≤ d, (-1)ⁱ (d choose i) xᵈ⁻ⁱ yⁱ ⊗ xⁱ yᵈ⁻ⁱ`,
+$`(x \otimes y - y \otimes x)^d = \sum_{i \le d} (-1)^i \binom{d}{i} x^{d-i} y^i \otimes x^i y^{d-i}`,
 
-a tensor of two binary forms of degree `d`. This file defines it as an element of `R_d ⊗ R_d`,
-where `R_d = R[x, y]_d` is the comodule of binary forms of degree `d`
-(`TauCeti.SpecialLinear.binaryForms`), and proves over a field that it is an invariant of
-`R_d ⊗ R_d`.
+a tensor of two binary forms of degree $`d`. This file defines it as an element of
+$`R_d \otimes R_d`, where $`R_d = R[x, y]_d` is the comodule of binary forms of degree $`d`
+({name}`TauCeti.SpecialLinear.binaryForms`), and proves over a field that it is an invariant of
+$`R_d \otimes R_d`.
 
 ## Main declarations
 
-* `TauCeti.SpecialLinear.X_zero_tmul_X_one_sub_mem_fixedSubcomodule` and
-  `TauCeti.SpecialLinear.X_zero_tmul_X_one_sub_pow_mem_fixedSubcomodule`: the determinant
-  `x ⊗ y - y ⊗ x` and its powers are invariants of `SL₂`.
-* `TauCeti.SpecialLinear.binaryFormsInvariantTensor`: the tensor
-  `∑ i ≤ d, (-1)ⁱ (d choose i) xᵈ⁻ⁱ yⁱ ⊗ xⁱ yᵈ⁻ⁱ` of `R_d ⊗ R_d`.
-* `TauCeti.SpecialLinear.tensorMap_subtype_binaryFormsInvariantTensor`: in `R[x, y] ⊗ R[x, y]` it
-  is `(x ⊗ y - y ⊗ x)ᵈ`.
-* `TauCeti.SpecialLinear.binaryFormsInvariantTensor_mem_fixedSubcomodule`: over a field, it is an
-  invariant of `R_d ⊗ R_d`.
+* {forward}`TauCeti.SpecialLinear.X_zero_tmul_X_one_sub_mem_fixedSubcomodule` and
+  {forward}`TauCeti.SpecialLinear.X_zero_tmul_X_one_sub_pow_mem_fixedSubcomodule`: the determinant
+  $`x \otimes y - y \otimes x` and its powers are invariants of $`\operatorname{SL}_2`.
+* {forward}`TauCeti.SpecialLinear.binaryFormsInvariantTensor`: the tensor
+  $`\sum_{i \le d} (-1)^i \binom{d}{i} x^{d-i} y^i \otimes x^i y^{d-i}` of $`R_d \otimes R_d`.
+* {forward}`TauCeti.SpecialLinear.tensorMap_subtype_binaryFormsInvariantTensor`: in
+  $`R[x, y] \otimes R[x, y]` it is $`(x \otimes y - y \otimes x)^d`.
+* {forward}`TauCeti.SpecialLinear.binaryFormsInvariantTensor_mem_fixedSubcomodule`: over a field, it
+  is an invariant of $`R_d \otimes R_d`.
 -/
 
 public section
@@ -56,9 +59,9 @@ variable (R : Type u) [CommRing R]
 
 /-! ### The invariant determinant -/
 
-/-- **The determinant is an invariant of `SL₂`.** The tensor `x ⊗ y - y ⊗ x`, the determinant of
-two vectors of the standard representation, is fixed by the diagonal coaction of `SL₂` on
-`R[x, y] ⊗ R[x, y]`. -/
+/-- *The determinant is an invariant of $`\operatorname{SL}_2`.* The tensor
+$`x \otimes y - y \otimes x`, the determinant of two vectors of the standard representation, is
+fixed by the diagonal coaction of $`\operatorname{SL}_2` on $`R[x, y] \otimes R[x, y]`. -/
 theorem X_zero_tmul_X_one_sub_mem_fixedSubcomodule :
     (X 0 : MvPolynomial (Fin 2) R) ⊗ₜ[R] (X 1 : MvPolynomial (Fin 2) R) - X 1 ⊗ₜ[R] X 0 ∈
       Comodule.fixedSubcomodule R (coordinateHopfAlgebra R 2)
@@ -85,9 +88,9 @@ theorem X_zero_tmul_X_one_sub_mem_fixedSubcomodule :
     neg_mul, neg_neg, mul_comm e a, mul_comm e c, mul_comm c b, mul_comm b a]
   abel
 
-/-- **The powers of the determinant are invariants of `SL₂`.** The tensor `(x ⊗ y - y ⊗ x)ᵈ` is
-fixed by the diagonal coaction of `SL₂` on `R[x, y] ⊗ R[x, y]`: the invariants of a comodule
-algebra form a subalgebra. -/
+/-- *The powers of the determinant are invariants of $`\operatorname{SL}_2`.* The tensor
+$`(x \otimes y - y \otimes x)^d` is fixed by the diagonal coaction of $`\operatorname{SL}_2` on
+$`R[x, y] \otimes R[x, y]`: the invariants of a comodule algebra form a subalgebra. -/
 theorem X_zero_tmul_X_one_sub_pow_mem_fixedSubcomodule (d : ℕ) :
     ((X 0 : MvPolynomial (Fin 2) R) ⊗ₜ[R] (X 1 : MvPolynomial (Fin 2) R) - X 1 ⊗ₜ[R] X 0) ^ d ∈
       Comodule.fixedSubcomodule R (coordinateHopfAlgebra R 2)
@@ -103,24 +106,26 @@ variable (d : ℕ)
 
 /-! ### The invariant tensor of the binary forms -/
 
-/-- **The invariant tensor of the binary forms of degree `d`**: the tensor
-`∑ i ≤ d, (-1)ⁱ (d choose i) xᵈ⁻ⁱ yⁱ ⊗ xⁱ yᵈ⁻ⁱ` of `R_d ⊗ R_d`. In `R[x, y] ⊗ R[x, y]` it is the
-`d`-th power of the determinant `x ⊗ y - y ⊗ x`
-(`TauCeti.SpecialLinear.tensorMap_subtype_binaryFormsInvariantTensor`). -/
+/-- *The invariant tensor of the binary forms of degree {lean}`d`*: the tensor
+$`\sum_{i \le d} (-1)^i \binom{d}{i} x^{d-i} y^i \otimes x^i y^{d-i}` of $`R_d \otimes R_d`. In
+$`R[x, y] \otimes R[x, y]` it is the {lean}`d`-th power of the determinant
+$`x \otimes y - y \otimes x`
+({forward}`TauCeti.SpecialLinear.tensorMap_subtype_binaryFormsInvariantTensor`). -/
 noncomputable def binaryFormsInvariantTensor : binaryForms R d ⊗[R] binaryForms R d :=
   ∑ i ∈ Finset.range (d + 1), ((-1) ^ i * (d.choose i : R)) •
     (binaryFormsMonomial R d i ⊗ₜ[R] binaryFormsMonomial R d (d - i))
 
-/-- The invariant tensor of the binary forms of degree `d` is the sum
-`∑ i ≤ d, (-1)ⁱ (d choose i) xᵈ⁻ⁱ yⁱ ⊗ xⁱ yᵈ⁻ⁱ`. -/
+/-- The invariant tensor of the binary forms of degree {lean}`d` is the sum
+$`\sum_{i \le d} (-1)^i \binom{d}{i} x^{d-i} y^i \otimes x^i y^{d-i}`. -/
 theorem binaryFormsInvariantTensor_def :
     binaryFormsInvariantTensor R d = ∑ i ∈ Finset.range (d + 1),
       ((-1) ^ i * (d.choose i : R)) •
         (binaryFormsMonomial R d i ⊗ₜ[R] binaryFormsMonomial R d (d - i)) :=
   (rfl)
 
-/-- **The invariant tensor is a power of the determinant.** In `R[x, y] ⊗ R[x, y]` the invariant
-tensor of the binary forms of degree `d` is `(x ⊗ y - y ⊗ x)ᵈ`, by the binomial theorem. -/
+/-- *The invariant tensor is a power of the determinant.* In $`R[x, y] \otimes R[x, y]` the
+invariant tensor of the binary forms of degree {lean}`d` is $`(x \otimes y - y \otimes x)^d`, by the
+binomial theorem. -/
 theorem tensorMap_subtype_binaryFormsInvariantTensor :
     Comodule.Hom.tensorMap (Subcomodule.subtype (binaryForms R d))
         (Subcomodule.subtype (binaryForms R d)) (binaryFormsInvariantTensor R d) =
@@ -147,8 +152,8 @@ section Field
 
 variable (k : Type u) [Field k] (d : ℕ)
 
-/-- **The invariant tensor is invariant.** The invariant tensor of the binary forms of degree `d`
-is fixed by the diagonal coaction of `SL₂` on `R_d ⊗ R_d`. -/
+/-- *The invariant tensor is invariant.* The invariant tensor of the binary forms of degree
+{lean}`d` is fixed by the diagonal coaction of $`\operatorname{SL}_2` on $`R_d \otimes R_d`. -/
 theorem binaryFormsInvariantTensor_mem_fixedSubcomodule :
     binaryFormsInvariantTensor k d ∈ Comodule.fixedSubcomodule k (coordinateHopfAlgebra k 2)
       (binaryForms k d ⊗[k] binaryForms k d) := by

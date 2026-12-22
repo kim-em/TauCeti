@@ -7,23 +7,27 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.UpperTriangular.Borel
 
+set_option doc.verso true
+
 /-!
-# Base change of the upper-triangular Borel of `SLₙ`
+# Base change of the upper-triangular Borel of $`\operatorname{SL}_n`
 
-Scalar extension of the coordinate Hopf algebra of the upper-triangular subgroup of `SLₙ`
-is canonically its coordinate Hopf algebra over the new base. The isomorphism commutes with
-restriction of functions from `SLₙ`, and the induced point equivalence preserves the
-upper-triangular determinant-one matrix over every value algebra. In particular, extending
-the base of the standard Borel does not change its embedding in the special linear group.
+Scalar extension of the coordinate Hopf algebra of the upper-triangular subgroup of
+$`\operatorname{SL}_n` is canonically its coordinate Hopf algebra over the new base. The isomorphism
+commutes with restriction of functions from $`\operatorname{SL}_n`, and the induced point
+equivalence preserves the upper-triangular determinant-one matrix over every value algebra. In
+particular, extending the base of the standard Borel does not change its embedding in the special
+linear group.
 
-No flatness or reducedness assumption on the base extension is needed. The construction
-uses `CommHopfAlgCat.quotientBaseChangeIsoOfMapEq` and the existing equality
-`SpecialLinear.UpperTriangular.map_baseChangeHopfIdeal_definingHopfIdeal`.
+No flatness or reducedness assumption on the base extension is needed. The construction uses
+{name (full := TauCeti.CommHopfAlgCat.quotientBaseChangeIsoOfMapEq)}`CommHopfAlgCat.quotientBaseChangeIsoOfMapEq`
+and the existing equality
+{name (full := TauCeti.SpecialLinear.UpperTriangular.map_baseChangeHopfIdeal_definingHopfIdeal)}`SpecialLinear.UpperTriangular.map_baseChangeHopfIdeal_definingHopfIdeal`.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* J. S. Milne, *Algebraic Groups* (2017), §21, Example 21.2.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §21, Example 21.2.
 -/
 
 public section
@@ -48,9 +52,9 @@ noncomputable def coordinateHopfAlgebraBaseChangeIso :
     (SpecialLinear.coordinateHopfAlgebraBaseChangeIso R K n)
     (map_baseChangeHopfIdeal_definingHopfIdeal R K n)
 
-/-- The Borel base-change isomorphism commutes with restriction of functions from `SLₙ`.
-Contravariantly, this identifies the base change of the Borel inclusion with the inclusion
-constructed over the new base. -/
+/-- The Borel base-change isomorphism commutes with restriction of functions from
+$`\operatorname{SL}_n`. Contravariantly, this identifies the base change of the Borel inclusion with
+the inclusion constructed over the new base. -/
 @[simp, reassoc]
 theorem baseChangeMap_coordinateMap_comp_coordinateHopfAlgebraBaseChangeIso_hom :
     CommHopfAlgCat.baseChangeMap (K := K) (coordinateMap R n) ≫

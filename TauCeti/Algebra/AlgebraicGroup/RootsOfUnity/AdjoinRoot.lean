@@ -9,34 +9,37 @@ public import TauCeti.Algebra.AlgebraicGroup.RootsOfUnity.Basic
 public import Mathlib.RingTheory.AdjoinRoot
 import TauCeti.Algebra.MonoidAlgebra.Etale
 import TauCeti.RingTheory.AdjoinRoot.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The coordinate ring of `μ_N` as `R[X]/(X ^ N - 1)`
+# The coordinate ring of $`\mu_N` as $`R[X]/(X^N - 1)`
 
-The coordinate ring of `μ_N = D(ℤ/N)` over a commutative ring `R` is the group algebra
-`R[Multiplicative (ZMod N)]`. For `N ≠ 0` it is also the classical `R[X]/(X ^ N - 1)`, the standard
-generator corresponding to the class of `X`. Both sides are presented by a single `N`th root of
-unity: an algebra map out of either is determined by the image of its generator, which may be any
-`N`th root of unity.
+The coordinate ring of $`\mu_N = D(\mathbb{Z}/N)` over a commutative ring $`R` is the group algebra
+$`R[\operatorname{Multiplicative}(\operatorname{ZMod}(N))]`. For $`N \ne 0` it is also the classical
+$`R[X]/(X^N - 1)`, the standard generator corresponding to the class of $`X`. Both sides are
+presented by a single $`N`th root of unity: an algebra map out of either is determined by the image
+of its generator, which may be any $`N`th root of unity.
 
 ## Main definitions
 
-* `TauCeti.RootsOfUnityGroup.adjoinRootEquiv`: the `R`-algebra isomorphism
-  `R[X]/(X ^ N - 1) ≃ R[Multiplicative (ZMod N)]` taking the class of `X` to the standard
-  generator.
+* {forward}`TauCeti.RootsOfUnityGroup.adjoinRootEquiv`: the $`R`-algebra isomorphism
+  $`R[X]/(X^N - 1) \simeq R[\operatorname{Multiplicative}(\operatorname{ZMod}(N))]` taking the class
+  of $`X` to the standard generator.
 
 ## Main results
 
-* `TauCeti.RootsOfUnityGroup.adjoinRootEquiv_root`: the equivalence takes the class of `X` to the
-  standard generator.
-* `TauCeti.RootsOfUnityGroup.adjoinRootEquiv_symm_single_generator`: the inverse takes the
-  standard generator to the class of `X`.
-* `TauCeti.RootsOfUnityGroup.isReduced_adjoinRoot_X_pow_sub_one_iff`: over a field `k`, the ring
-  `k[X]/(X ^ n - 1)` is reduced if and only if `n ≠ 0` in `k`.
+* {forward}`TauCeti.RootsOfUnityGroup.adjoinRootEquiv_root`: the equivalence takes the class of $`X`
+  to the standard generator.
+* {forward}`TauCeti.RootsOfUnityGroup.adjoinRootEquiv_symm_single_generator`: the inverse takes the
+  standard generator to the class of $`X`.
+* {forward}`TauCeti.RootsOfUnityGroup.isReduced_adjoinRoot_X_pow_sub_one_iff`: over a field $`k`,
+  the ring $`k[X]/(X^n - 1)` is reduced if and only if $`n \ne 0` in $`k`.
 
 ## References
 
-* L. Fargues and P. Scholze, *Geometrization of the local Langlands correspondence*,
+* L. Fargues and P. Scholze, _Geometrization of the local Langlands correspondence_,
   arXiv:2102.13459 (2021), proof of Theorem VIII.1.3.
 -/
 
@@ -48,8 +51,9 @@ open Polynomial
 
 variable {R : Type*} [CommRing R] (n : ℕ) [NeZero n]
 
-/-- For `n ≠ 0`, the coordinate ring `R[Multiplicative (ZMod n)]` of `μ_n` is `R[X]/(X ^ n - 1)`,
-the class of `X` corresponding to the standard generator (`adjoinRootEquiv_root`). -/
+/-- For $`n \ne 0`, the coordinate ring {lean}`MonoidAlgebra R (Multiplicative (ZMod n))` of
+$`\mu_n` is $`R[X]/(X^n - 1)`, the class of {name}`X` corresponding to the standard generator
+({forward}`adjoinRootEquiv_root`). -/
 noncomputable def adjoinRootEquiv :
     AdjoinRoot (X ^ n - 1 : R[X]) ≃ₐ[R] MonoidAlgebra R (Multiplicative (ZMod n)) :=
   AlgEquiv.ofAlgHom
@@ -64,22 +68,24 @@ noncomputable def adjoinRootEquiv :
       rw [AlgHom.comp_apply, AdjoinRoot.liftAlgHom_root, pointsMulEquiv_symm_apply_single_generator,
         rootsOfUnity.coe_mkOfPowEq, AlgHom.id_apply]))
 
-/-- The equivalence `adjoinRootEquiv` takes the class of `X` to the standard generator. -/
+/-- The equivalence {name}`adjoinRootEquiv` takes the class of {name}`X` to the standard generator.
+-/
 @[simp]
 theorem adjoinRootEquiv_root :
     adjoinRootEquiv (R := R) n (AdjoinRoot.root _) = MonoidAlgebra.single (generator n) 1 := by
   rw [adjoinRootEquiv, AlgEquiv.ofAlgHom_apply, AdjoinRoot.liftAlgHom_root]
 
-/-- The inverse of `adjoinRootEquiv` takes the standard generator to the class of `X`. -/
+/-- The inverse of {name}`adjoinRootEquiv` takes the standard generator to the class of {name}`X`.
+-/
 @[simp]
 theorem adjoinRootEquiv_symm_single_generator :
     (adjoinRootEquiv (R := R) n).symm (MonoidAlgebra.single (generator n) 1) =
       AdjoinRoot.root _ := by
   rw [AlgEquiv.symm_apply_eq, adjoinRootEquiv_root]
 
-/-- Over a field `k`, the coordinate ring `k[X]/(X ^ n - 1)` of `μ_n` is reduced if and only if
-`n` is nonzero in `k`. It is the group algebra of a cyclic group of order `n`, which is reduced
-exactly when `n` is invertible in `k`. -/
+/-- Over a field {lean}`k`, the coordinate ring $`k[X]/(X^n - 1)` of $`\mu_n` is reduced if and only
+if {lean}`n` is nonzero in {lean}`k`. It is the group algebra of a cyclic group of order {lean}`n`,
+which is reduced exactly when {lean}`n` is invertible in {lean}`k`. -/
 theorem isReduced_adjoinRoot_X_pow_sub_one_iff {k : Type*} [Field k] :
     IsReduced (AdjoinRoot (X ^ n - 1 : k[X])) ↔ (n : k) ≠ 0 := by
   have e := adjoinRootEquiv (R := k) n

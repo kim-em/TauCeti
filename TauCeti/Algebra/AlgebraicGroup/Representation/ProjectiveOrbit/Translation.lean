@@ -13,6 +13,8 @@ public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Coordinate.Map
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Naturality
 public import TauCeti.RepresentationTheory.Dual
 
+set_option doc.verso true
+
 /-!
 # Translation invariance of projective orbit images
 
@@ -36,10 +38,13 @@ additionally require compatibility with scalar extension.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.c–7.f.
-* Formal precursors: `HopfAlgebra.leftTranslationAlgEquiv`, `HopfAlgebra.rightTranslationAlgAut`,
-  the scalar-extended evaluation pairing, `Proj.symmetricAlgebraMapIso`, and
-  `Proj.symmetricAlgebraMulAction`.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.c–7.f.
+* Formal precursors:
+  {name (full := TauCeti.HopfAlgebra.leftTranslationAlgEquiv)}`HopfAlgebra.leftTranslationAlgEquiv`,
+  {name (full := TauCeti.HopfAlgebra.rightTranslationAlgAut)}`HopfAlgebra.rightTranslationAlgAut`,
+  the scalar-extended evaluation pairing,
+  {name (full := AlgebraicGeometry.Proj.symmetricAlgebraMapIso)}`Proj.symmetricAlgebraMapIso`, and
+  {name (full := AlgebraicGeometry.Proj.symmetricAlgebraMulAction)}`Proj.symmetricAlgebraMulAction`.
 -/
 
 public section
@@ -107,8 +112,8 @@ theorem rightTranslationAlgHom_matrixCoefficient (g : WithConv (H →ₐ[R] R))
   simpa only [ofConv_toConv, baseChangeEvaluation_endOfPoint_tmul, one_mul,
     AlgHom.id_apply] using heval
 
-/-- Right translation of the homogeneous orbit coordinates of `m` produces the homogeneous orbit
-coordinates of `g • m`. -/
+/-- Right translation of the homogeneous orbit coordinates of {lean}`m` produces the homogeneous
+orbit coordinates of $`g \cdot m`. -/
 theorem rightTranslationAlgHom_comp_orbitCoordinates
     (g : WithConv (H →ₐ[R] R)) (m : M) :
     (HopfAlgebra.rightTranslationAlgHom g).comp (orbitCoordinates (H := H) m) =
@@ -237,8 +242,8 @@ theorem projectivePointTranslation_inv_preimage_basicOpen
 
 variable [Module.Finite R M] [Module.Projective R M]
 
-/-- Precomposing the projective orbit morphism with `Spec.map` of an algebra endomorphism replaces
-the orbit coordinate map by its composition with that endomorphism. -/
+/-- Precomposing the projective orbit morphism with {name}`Spec.map` of an algebra endomorphism
+replaces the orbit coordinate map by its composition with that endomorphism. -/
 private theorem specMap_comp_projectiveOrbitMap (φ : H →ₐ[R] H)
     (m : M) (hm : Module.IsUnimodular R m) :
     Spec.map (CommRingCat.ofHom φ.toRingHom) ≫ projectiveOrbitMap (H := H) m hm =
@@ -255,8 +260,8 @@ private theorem specMap_comp_projectiveOrbitMap (φ : H →ₐ[R] H)
     CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_assoc]
   simp only [AlgHom.toRingHom_eq_coe, AlgHom.comp_toRingHom]
 
-/-- Precomposing the projective orbit map with `PrimeSpectrum.comap` of an algebra automorphism
-leaves its topological image unchanged. -/
+/-- Precomposing the projective orbit map with {name}`PrimeSpectrum.comap` of an algebra
+automorphism leaves its topological image unchanged. -/
 private theorem range_projectiveOrbitMap_comp_comap (φ : H ≃ₐ[R] H)
     (m : M) (hm : Module.IsUnimodular R m) :
     Set.range (projectiveOrbitMap (H := H) m hm ∘
@@ -328,8 +333,8 @@ theorem projectiveOrbitMap_rightTranslation (g : WithConv (H →ₐ[R] R))
   congr 1
   rw [HopfAlgebra.rightTranslationAlgAut_toAlgHom, rightTranslationAlgHom_comp_orbitCoordinates]
 
-/-- Right translation on the prime spectrum evaluates the projective orbit map of `m` as that of
-`g • m`, including at nonclosed points. -/
+/-- Right translation on the prime spectrum evaluates the projective orbit map of {lean}`m` as that
+of $`g \cdot m`, including at nonclosed points. -/
 theorem projectiveOrbitMap_rightTranslation_apply
     (g : WithConv (H →ₐ[R] R)) (m : M) (hm : Module.IsUnimodular R m)
     (x : PrimeSpectrum H) :

@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Bialgebra.ComoduleAlgebra.Basic
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Quotient
 import TauCeti.Algebra.TensorProduct.MapLinear
 
+set_option doc.verso true
+
 /-!
 # Quotients of comodule algebras
 

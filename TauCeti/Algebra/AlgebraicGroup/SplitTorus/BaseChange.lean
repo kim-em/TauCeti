@@ -7,36 +7,44 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.BaseChange
 public import TauCeti.Algebra.Group.FreeAbelianCharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of split-torus points
 
-The rank-`σ` split torus over `k` is the diagonalizable group
-`D(Multiplicative (σ →₀ ℤ))`, represented by the group algebra
-`k[Multiplicative (σ →₀ ℤ)]`. This file records the base-changed functor-of-points
-calculation: if `K` is a `k`-algebra and `A` is a commutative `K`-algebra, then the
-convolution group of `K`-algebra maps out of
-`K ⊗[k] k[Multiplicative (σ →₀ ℤ)]` is the product group `σ → Aˣ`.
+The rank-$`\sigma` split torus over $`k` is the diagonalizable group
+$`D(\operatorname{Multiplicative}(\sigma \to_0 \mathbb{Z}))`, represented by the group algebra
+$`k[\operatorname{Multiplicative}(\sigma \to_0 \mathbb{Z})]`. This file records the base-changed
+functor-of-points calculation: if $`K` is a $`k`-algebra and $`A` is a commutative $`K`-algebra,
+then the convolution group of $`K`-algebra maps out of
+$`K \otimes_k k[\operatorname{Multiplicative}(\sigma \to_0 \mathbb{Z})]` is the product group
+$`\sigma \to A^x`.
 
 The equivalence is the specialization of
-`DiagonalizableGroup.baseChangePointsMulEquiv` to the free abelian character group, followed
-by `freeAbelianCharEquiv`. The pointwise API reads a base-changed point on the standard
-coordinate characters `1 ⊗ single (ofAdd (single i 1)) 1`, records the inverse evaluation,
-and gives the finite-rank specialization.
+{name (full := TauCeti.DiagonalizableGroup.baseChangePointsMulEquiv)}`DiagonalizableGroup.baseChangePointsMulEquiv`
+to the free abelian character group, followed by
+{name (full := TauCeti.freeAbelianCharEquiv)}`freeAbelianCharEquiv`. The pointwise API reads a
+base-changed point on the standard coordinate characters
+$`1 \otimes \operatorname{single}(\operatorname{ofAdd}(\operatorname{single}(i, 1)), 1)`, records
+the inverse evaluation, and gives the finite-rank specialization.
 
 ## Main declarations
 
-* `TauCeti.SplitTorus.baseChangePointsMulEquiv`: the multiplicative equivalence from
-  base-changed points of the rank-`σ` split torus to coordinate families `σ → Aˣ`.
-* `TauCeti.SplitTorus.baseChangePointsMulEquiv_apply_coe`: the equivalence reads a point on
+* {forward}`TauCeti.SplitTorus.baseChangePointsMulEquiv`: the multiplicative equivalence from
+  base-changed points of the rank-$`\sigma` split torus to coordinate families $`\sigma \to A^x`.
+* {forward}`TauCeti.SplitTorus.baseChangePointsMulEquiv_apply_coe`: the equivalence reads a point on
   the base-changed standard coordinate generator.
-* `TauCeti.SplitTorus.baseChangePointsMulEquiv_symm_apply_single_one`: the inverse equivalence
-  takes each standard coordinate generator to the chosen coordinate.
+* {forward}`TauCeti.SplitTorus.baseChangePointsMulEquiv_symm_apply_single_one`: the inverse
+  equivalence takes each standard coordinate generator to the chosen coordinate.
 ## References
 
-The base-change step is Tau Ceti's `DiagonalizableGroup.baseChangePointsMulEquiv`, and the
-free-abelian character calculation is Tau Ceti's `freeAbelianCharEquiv`, built from Mathlib's
-`Finsupp.liftAddHom` and `zmultiplesHom`.
+The base-change step is Tau Ceti's
+{name (full := TauCeti.DiagonalizableGroup.baseChangePointsMulEquiv)}`DiagonalizableGroup.baseChangePointsMulEquiv`,
+and the free-abelian character calculation is Tau Ceti's
+{name (full := TauCeti.freeAbelianCharEquiv)}`freeAbelianCharEquiv`, built from Mathlib's
+{name}`Finsupp.liftAddHom` and {name}`zmultiplesHom`.
 -/
 
 public section
@@ -54,19 +62,19 @@ variable {k : Type u} {K : Type v} {A : Type w} {σ : Type w'}
 variable [CommSemiring k] [CommSemiring K] [CommSemiring A]
 variable [Algebra k K] [Algebra K A] [Algebra k A] [IsScalarTower k K A]
 
-/-- The `A`-points of the base change of the rank-`σ` split torus are coordinate families
-`σ → Aˣ`.
+/-- The {lean}`A`-points of the base change of the rank-{lean}`σ` split torus are coordinate
+families $`\sigma \to A^x`.
 
-The source is the convolution group of `K`-algebra maps out of the base-changed Hopf algebra
-`K ⊗[k] k[Multiplicative (σ →₀ ℤ)]`; the target is the product group of units of the value
-algebra. -/
+The source is the convolution group of {lean}`K`-algebra maps out of the base-changed Hopf algebra
+$`K \otimes_k k[\operatorname{Multiplicative}(\sigma \to_0 \mathbb{Z})]`; the target is the product
+group of units of the value algebra. -/
 noncomputable def baseChangePointsMulEquiv :
     WithConv (K ⊗[k] MonoidAlgebra k (Multiplicative (σ →₀ ℤ)) →ₐ[K] A) ≃* (σ → Aˣ) :=
   (DiagonalizableGroup.baseChangePointsMulEquiv (k := k) (K := K) (A := A)
       (G := Multiplicative (σ →₀ ℤ))).trans freeAbelianCharEquiv
 
 /-- The base-changed split-torus points equivalence reads a point by evaluating it on the
-base-changed standard coordinate generator indexed by `i`. -/
+base-changed standard coordinate generator indexed by {lean}`i`. -/
 @[simp]
 theorem baseChangePointsMulEquiv_apply_coe
     (f : WithConv (K ⊗[k] MonoidAlgebra k (Multiplicative (σ →₀ ℤ)) →ₐ[K] A))
@@ -78,8 +86,8 @@ theorem baseChangePointsMulEquiv_apply_coe
     DiagonalizableGroup.baseChangePointsMulEquiv_apply_coe]
 
 /-- The inverse base-changed split-torus points equivalence sends a pure tensor
-`s ⊗ single (ofAdd m) r` to the scalar multiple of the monomial in the chosen coordinates
-with exponent vector `m`. -/
+{lean}`s ⊗ₜ[k] MonoidAlgebra.single (Multiplicative.ofAdd m) r` to the scalar multiple of the
+monomial in the chosen coordinates with exponent vector {lean}`m`. -/
 @[simp]
 theorem baseChangePointsMulEquiv_symm_apply_tmul_single (c : σ → Aˣ) (s : K)
     (m : σ →₀ ℤ) (r : k) :
@@ -91,7 +99,7 @@ theorem baseChangePointsMulEquiv_symm_apply_tmul_single (c : σ → Aˣ) (s : K)
   simp only [freeAbelianCharEquiv_symm_apply_ofAdd]
 
 /-- The inverse base-changed split-torus points equivalence takes the standard coordinate
-generator indexed by `i` to the chosen coordinate `c i`. -/
+generator indexed by {lean}`i` to the chosen coordinate {lean}`c i`. -/
 theorem baseChangePointsMulEquiv_symm_apply_single_one (c : σ → Aˣ) (i : σ) :
     ((baseChangePointsMulEquiv (k := k) (K := K) (A := A) (σ := σ)).symm c).ofConv
         (1 ⊗ₜ[k] MonoidAlgebra.single (Multiplicative.ofAdd (Finsupp.single i 1)) (1 : k)) =

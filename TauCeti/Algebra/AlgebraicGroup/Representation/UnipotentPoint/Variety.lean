@@ -10,53 +10,59 @@ public import TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 public import TauCeti.Algebra.HopfAlgebra.Antipode
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.RingTheory.Ideal.Quotient.Nilpotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The defining ideal of the unipotent variety
 
-Let `G = Spec H` be an affine group over a field `k`. The **unipotent variety** of `G` is the
-reduced closed subscheme of `G` supported on the geometric unipotent points. This file defines its
-ideal `I_U ⊆ H` intrinsically, as the ideal of functions vanishing at every unipotent point with
-values in the algebraic closure of `k`, without choosing a representation. The unipotent variety
-is then `Spec (H ⧸ I_U)`, and its points with values in a `k`-algebra `B` are the points
-`H →ₐ[k] B` annihilating `I_U`. Over a nonreduced `B` this is a genuine condition on the whole
-ideal: it is not the condition that some faithful representation `ρ` makes `ρ(g) - 1` nilpotent,
-nor the vanishing of the characteristic-polynomial equations of `ρ` alone.
+Let $`G = \operatorname{Spec} H` be an affine group over a field $`k`. The *unipotent variety* of
+$`G` is the reduced closed subscheme of $`G` supported on the geometric unipotent points. This file
+defines its ideal $`I_U \subseteq H` intrinsically, as the ideal of functions vanishing at every
+unipotent point with values in the algebraic closure of $`k`, without choosing a representation. The
+unipotent variety is then $`\operatorname{Spec} (H / I_U)`, and its points with values in a
+$`k`-algebra $`B` are the points ($`k`-algebra homomorphisms from $`H` to $`B`) annihilating $`I_U`.
+Over a nonreduced $`B` this is a genuine condition on the whole ideal: it is not the condition that
+some faithful representation $`\rho` makes $`\rho(g) - 1` nilpotent, nor the vanishing of the
+characteristic-polynomial equations of $`\rho` alone.
 
-When `H` is of finite type, `I_U` is the radical of the unipotence ideal `J_ρ` of every faithful
-finite-dimensional representation `ρ`, it may be computed with the unipotent points valued in any
-algebraically closed extension of `k`, and its points with values in a field are exactly
-the unipotent points.
+When $`H` is of finite type, $`I_U` is the radical of the unipotence ideal $`J_{\rho}` of every
+faithful finite-dimensional representation $`\rho`, it may be computed with the unipotent points
+valued in any algebraically closed extension of $`k`, and its points with values in a field are
+exactly the unipotent points.
 
 The unipotent variety contains the identity, is stable under inversion, and every homomorphism of
 affine groups maps it into the unipotent variety of the target. On coordinate rings, these are the
-containments `I_U ≤ ker ε`, `S⁻¹(I_U) = I_U` for the antipode `S`, and `I_U ≤ f⁻¹(I_U')` for a
-bialgebra morphism `f : H → H'`. Feeding the last two into `Ideal.quotientMapₐ` gives the inversion
-of the unipotent variety and the morphisms between unipotent varieties on coordinate rings.
+containments $`I_U \le \ker \varepsilon`, $`S^{-1}(I_U) = I_U` for the antipode $`S`, and
+$`I_U \le f^{-1}(I_U')` for a bialgebra morphism $`f : H \to H'`. Feeding the last two into
+{name}`Ideal.quotientMapₐ` gives the inversion of the unipotent variety and the morphisms between
+unipotent varieties on coordinate rings.
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.unipotentVarietyIdeal`: the ideal of the unipotent variety.
-* `TauCeti.HopfAlgebra.unipotentVarietyIdeal_isRadical`: it is a radical ideal, so the unipotent
-  variety is reduced.
-* `TauCeti.HopfAlgebra.radical_unipotenceIdeal_eq_unipotentVarietyIdeal`: it is the radical of the
-  unipotence ideal of any faithful representation.
-* `TauCeti.HopfAlgebra.mem_unipotentVarietyIdeal_iff_of_isAlgClosed`: it may be computed with the
-  unipotent points valued in any algebraically closed extension.
-* `TauCeti.HopfAlgebra.unipotentVarietyIdeal_le_ker_iff`: its points with values in a field
+* {forward}`TauCeti.HopfAlgebra.unipotentVarietyIdeal`: the ideal of the unipotent variety.
+* {forward}`TauCeti.HopfAlgebra.unipotentVarietyIdeal_isRadical`: it is a radical ideal, so the
+  unipotent variety is reduced.
+* {forward}`TauCeti.HopfAlgebra.radical_unipotenceIdeal_eq_unipotentVarietyIdeal`: it is the radical
+  of the unipotence ideal of any faithful representation.
+* {forward}`TauCeti.HopfAlgebra.mem_unipotentVarietyIdeal_iff_of_isAlgClosed`: it may be computed
+  with the unipotent points valued in any algebraically closed extension.
+* {forward}`TauCeti.HopfAlgebra.unipotentVarietyIdeal_le_ker_iff`: its points with values in a field
   are the unipotent points.
-* `TauCeti.HopfAlgebra.unipotenceIdeal_le_unipotentVarietyIdeal`: it contains the unipotence ideal
-  of every finite-dimensional representation.
-* `TauCeti.HopfAlgebra.endOfPoint_sub_one_pow_finrank_eq_zero_of_unipotentVarietyIdeal_le_ker`: its
-  points with values in any commutative algebra satisfy `(ρ(g) - 1) ^ dim M = 0` in every
-  finite-dimensional representation `ρ` on `M`.
-* `TauCeti.HopfAlgebra.comap_antipodeAlgHom_unipotentVarietyIdeal`: stability under inversion.
-* `TauCeti.HopfAlgebra.unipotentVarietyIdeal_le_comap`: functoriality along homomorphisms of
-  affine groups.
+* {forward}`TauCeti.HopfAlgebra.unipotenceIdeal_le_unipotentVarietyIdeal`: it contains the
+  unipotence ideal of every finite-dimensional representation.
+* {forward}`TauCeti.HopfAlgebra.endOfPoint_sub_one_pow_finrank_eq_zero_of_unipotentVarietyIdeal_le_ker`:
+  its points with values in any commutative algebra satisfy $`(\rho(g) - 1)^{\dim M} = 0` in every
+  finite-dimensional representation $`\rho` on $`M`.
+* {forward}`TauCeti.HopfAlgebra.comap_antipodeAlgHom_unipotentVarietyIdeal`: stability under
+  inversion.
+* {forward}`TauCeti.HopfAlgebra.unipotentVarietyIdeal_le_comap`: functoriality along homomorphisms
+  of affine groups.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, §4.4 and §4.8.
+* A. Borel, _Linear Algebraic Groups_, §4.4 and §4.8.
 * A. Bertoloni Meli, N. Imai and A. Youcis, *The Jacobson–Morozov morphism for Langlands
   parameters in the relative setting*, §2.1, Proposition 2.3.
 -/
@@ -73,11 +79,12 @@ section Field
 
 variable (k : Type u) (H : Type v) [Field k] [CommRing H] [_root_.HopfAlgebra k H]
 
-/-- The **ideal of the unipotent variety** of the affine group `Spec H` over a field `k`: the
-functions vanishing at every unipotent point with values in the algebraic closure of `k`. Over a
-finite-type `H` it is the radical of the unipotence ideal of any faithful representation
-(`radical_unipotenceIdeal_eq_unipotentVarietyIdeal`), and the algebraic closure may be replaced by
-any algebraically closed extension (`mem_unipotentVarietyIdeal_iff_of_isAlgClosed`). -/
+/-- The *ideal of the unipotent variety* of the affine group $`\operatorname{Spec} H` over a field
+{lean}`k`: the functions vanishing at every unipotent point with values in the algebraic closure of
+{lean}`k`. Over a finite-type {lean}`H` it is the radical of the unipotence ideal of any faithful
+representation ({forward}`radical_unipotenceIdeal_eq_unipotentVarietyIdeal`), and the algebraic
+closure may be replaced by any algebraically closed extension
+({forward}`mem_unipotentVarietyIdeal_iff_of_isAlgClosed`). -/
 def unipotentVarietyIdeal : Ideal H :=
   ⨅ g : {g : WithConv (H →ₐ[k] AlgebraicClosure k) // IsUnipotentPoint g},
     RingHom.ker ((g : WithConv (H →ₐ[k] AlgebraicClosure k)).ofConv : H →+* AlgebraicClosure k)
@@ -141,9 +148,11 @@ theorem comap_antipodeAlgHom_unipotentVarietyIdeal :
   simp
 
 /-- A homomorphism of affine groups maps unipotent varieties into unipotent varieties. For a
-bialgebra morphism `f : H → H'`, the induced homomorphism `Spec H' → Spec H` maps the unipotent
-variety of `Spec H'` into that of `Spec H`: on coordinate rings, `f` pulls the ideal of the
-unipotent variety of `Spec H'` back to an ideal containing that of `Spec H`. -/
+bialgebra morphism $`f : H \to H'`, the induced homomorphism
+$`\operatorname{Spec} H' \to \operatorname{Spec} H` maps the unipotent variety of
+$`\operatorname{Spec} H'` into that of $`\operatorname{Spec} H`: on coordinate rings, {lean}`f`
+pulls the ideal of the unipotent variety of $`\operatorname{Spec} H'` back to an ideal containing
+that of $`\operatorname{Spec} H`. -/
 theorem unipotentVarietyIdeal_le_comap {H' : Type w} [CommRing H'] [_root_.HopfAlgebra k H']
     (f : H →ₐc[k] H') :
     unipotentVarietyIdeal k H ≤
@@ -168,18 +177,19 @@ theorem comap_unipotentVarietyIdeal_bialgEquiv {H' : Type w} [CommRing H']
   rw [BialgHom.mapDomain_apply_apply]
   exact hx g' ((isUnipotentPoint_mapDomain_iff e g').mp hg)
 
-/-- The unipotence ideal of every finite-dimensional representation is contained in the ideal of
-the unipotent variety: unipotent points act unipotently on every representation. Unlike
-`radical_unipotenceIdeal_eq_unipotentVarietyIdeal`, the representation need not be faithful. -/
+/-- The unipotence ideal of every finite-dimensional representation is contained in the ideal of the
+unipotent variety: unipotent points act unipotently on every representation. Unlike
+{forward}`radical_unipotenceIdeal_eq_unipotentVarietyIdeal`, the representation need not be
+faithful. -/
 theorem unipotenceIdeal_le_unipotentVarietyIdeal (M : FGComoduleCat.{u, v, u} k H) :
     Comodule.unipotenceIdeal k H M ≤ unipotentVarietyIdeal k H := fun x hx ↦
   (mem_unipotentVarietyIdeal_iff x).mpr fun g hg ↦
     (Comodule.unipotenceIdeal_le_ker_iff_isUnipotent g).mpr ((isUnipotentPoint_def g).mp hg M) hx
 
-/-- **Points of the unipotent variety act unipotently, with a uniform bound.** Let `g` be a point
-of the unipotent variety with values in any commutative `k`-algebra `B`, possibly nonreduced: an
-algebra homomorphism `H → B` killing its ideal. Then `(ρ(g) - 1) ^ dim M = 0` for every
-finite-dimensional representation `ρ` on `M`. -/
+/-- *Points of the unipotent variety act unipotently, with a uniform bound.* Let {lean}`g` be a
+point of the unipotent variety with values in any commutative {lean}`k`-algebra {lean}`B`, possibly
+nonreduced: an algebra homomorphism $`H \to B` killing its ideal. Then $`(\rho(g) - 1)^{\dim M} = 0`
+for every finite-dimensional representation $`\rho` on {lean}`M`. -/
 theorem endOfPoint_sub_one_pow_finrank_eq_zero_of_unipotentVarietyIdeal_le_ker
     (M : FGComoduleCat.{u, v, u} k H) {B : Type w} [CommRing B] [Algebra k B] (g : H →ₐ[k] B)
     (hg : unipotentVarietyIdeal k H ≤ RingHom.ker (g : H →+* B)) :
@@ -193,9 +203,9 @@ section FiniteType
 
 variable {k H : Type u} [Field k] [CommRing H] [_root_.HopfAlgebra k H] [Algebra.FiniteType k H]
 
-/-- **The unipotent variety is cut out by any faithful representation up to radical.** For a
-faithful finite-dimensional representation `M`, the radical of its unipotence ideal is the ideal
-of the unipotent variety. -/
+/-- *The unipotent variety is cut out by any faithful representation up to radical.* For a faithful
+finite-dimensional representation {lean}`M`, the radical of its unipotence ideal is the ideal of the
+unipotent variety. -/
 theorem radical_unipotenceIdeal_eq_unipotentVarietyIdeal (M : FGComoduleCat.{u, u, u} k H)
     (hM : Comodule.IsFaithful (k := k) (H := H) (V := M)) :
     (Comodule.unipotenceIdeal k H M).radical = unipotentVarietyIdeal k H := by

@@ -7,19 +7,22 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tangent Lie algebra is natural in the coefficient algebra
 
-Postcomposition along a homomorphism of coefficient rings preserves the convolution
-commutator bracket on counit-valued derivations. Thus the functorial linear map
-`Derivation.mapValue` upgrades to a Lie algebra homomorphism. This is the
-Lie-algebra layer of the natural adjoint action constructed in `Tangent.Naturality`.
+Postcomposition along a homomorphism of coefficient rings preserves the convolution commutator
+bracket on counit-valued derivations. Thus the functorial linear map {name}`Derivation.mapValue`
+upgrades to a Lie algebra homomorphism. This is the Lie-algebra layer of the natural adjoint action
+constructed in {module}`TauCeti.Algebra.AlgebraicGroup.Tangent.Naturality`.
 
 ## Main declarations
 
-* `Derivation.mapValue_lie`: postcomposition preserves the tangent bracket.
-* `Derivation.lieMapValue`: change of coefficients as a Lie algebra
+* {forward}`Derivation.mapValue_lie`: postcomposition preserves the tangent bracket.
+* {forward}`Derivation.lieMapValue`: change of coefficients as a Lie algebra
   homomorphism.
 -/
 
@@ -61,7 +64,7 @@ noncomputable def lieMapValue (phi : B →ₐ[R] C) :
   map_lie' := fun {d e} => mapValue_lie (A := A) phi d e
 
 /-- The underlying linear map of change of coefficients on the tangent Lie algebra is
-`mapValue`. -/
+{name}`mapValue`. -/
 @[simp]
 lemma lieMapValue_toLinearMap (phi : B →ₐ[R] C) :
     (lieMapValue (R := R) (A := A) (B := B) (C := C) phi).toLinearMap =

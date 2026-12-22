@@ -11,33 +11,37 @@ public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Reductive.Basic
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.DiagonalTorus.Maximal
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.UpperTriangular.DiagonalTorus
 import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Semisimple.Over
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The special linear group over a ring and its split maximal torus
 
-`SL_n` is a reductive affine group scheme over every commutative ring. The determinant-one
-diagonal matrices give a chosen split maximal torus of `SL_{r+1}` of rank `r`, in the
-fundamental-weight coordinates of type `A_r`.
+$`\operatorname{SL}_n` is a reductive affine group scheme over every commutative ring. The
+determinant-one diagonal matrices give a chosen split maximal torus of $`\operatorname{SL}_{r+1}` of
+rank $`r`, in the fundamental-weight coordinates of type $`A_r`.
 
 Reductivity over the base follows from semisimplicity over the base
-(`TauCeti.SpecialLinear.semisimpleCommHopfAlgPropertyOver_finiteTypeCoordinateHopfAlgebra`).
-The existing diagonal-torus coordinate morphism, its surjectivity, and its maximality over
-fields supply the torus data. In particular these give an integral example over `ℤ` together
-with all its geometric fibers.
+({name}`TauCeti.SpecialLinear.semisimpleCommHopfAlgPropertyOver_finiteTypeCoordinateHopfAlgebra`).
+The existing diagonal-torus coordinate morphism, its surjectivity, and its maximality over fields
+supply the torus data. In particular these give an integral example over $`\mathbb{Z}` together with
+all its geometric fibers.
 
-The chosen torus is compatible with base change: base-changing the torus over `R` to an
-`R`-algebra `S` and transporting it along the base-change isomorphism of coordinate Hopf algebras
-gives the chosen torus over `S` (`splitMaximalTorus_baseChange_comapOfIso`). It lies in the
-upper-triangular subgroup
-(`UpperTriangular.definingHopfIdeal_le_splitMaximalTorus_definingIdeal`), which is a Borel
-subgroup of `SL_{r+1}` over every commutative ring
-(`TauCeti.SpecialLinear.UpperTriangular.isBorelOver_definingHopfIdeal`), so the two form a
-torus contained in a Borel subgroup over the base.
+The chosen torus is compatible with base change: base-changing the torus over $`R` to an
+$`R`-algebra $`S` and transporting it along the base-change isomorphism of coordinate Hopf algebras
+gives the chosen torus over $`S`
+({forward (full := TauCeti.SpecialLinear.splitMaximalTorus_baseChange_comapOfIso)}`splitMaximalTorus_baseChange_comapOfIso`).
+It lies in the upper-triangular subgroup
+({forward (full := TauCeti.SpecialLinear.UpperTriangular.definingHopfIdeal_le_splitMaximalTorus_definingIdeal)}`UpperTriangular.definingHopfIdeal_le_splitMaximalTorus_definingIdeal`),
+which is a Borel subgroup of $`\operatorname{SL}_{r+1}` over every commutative ring
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.SpecialLinear.UpperTriangular.Borel")}`TauCeti.SpecialLinear.UpperTriangular.isBorelOver_definingHopfIdeal`),
+so the two form a torus contained in a Borel subgroup over the base.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes* (2014), Definitions 3.1.1 and 3.2.1.
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 12 and 21.
+* B. Conrad, _Reductive Group Schemes_ (2014), Definitions 3.1.1 and 3.2.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 12 and 21.
 -/
 
 public section
@@ -56,7 +60,7 @@ theorem reductiveCommHopfAlgPropertyOver_finiteTypeCoordinateHopfAlgebra (n : �
   (semisimpleCommHopfAlgPropertyOver_finiteTypeCoordinateHopfAlgebra R n).reductive
 
 /-- The determinant-one diagonal torus, parametrized in fundamental-weight coordinates,
-is a chosen split maximal torus of `SL_{r+1}` over every commutative base ring. -/
+is a chosen split maximal torus of $`\operatorname{SL}_{r+1}` over every commutative base ring. -/
 noncomputable def splitMaximalTorus (r : ℕ) :
     SplitMaximalTorus R (coordinateHopfAlgebra R (r + 1)) r where
   coordinateMap := diagonalTorusCoordinateMap r R
@@ -91,9 +95,9 @@ theorem splitMaximalTorus_definingIdeal (r : ℕ) :
   rw [SplitMaximalTorus.mem_definingIdeal, splitMaximalTorus_coordinateMap,
     mem_diagonalTorusDefiningIdeal]
 
-/-- The chosen split maximal torus of `SL_{r+1}` is compatible with base change: base-changing
-the torus over `R` to `S` and transporting it along the base-change isomorphism of
-special-linear coordinate Hopf algebras gives the chosen torus over `S`. -/
+/-- The chosen split maximal torus of $`\operatorname{SL}_{r+1}` is compatible with base change:
+base-changing the torus over {lean}`R` to {lean}`S` and transporting it along the base-change
+isomorphism of special-linear coordinate Hopf algebras gives the chosen torus over {lean}`S`. -/
 theorem splitMaximalTorus_baseChange_comapOfIso (S : Type u) [CommRing S] [Algebra R S]
     (r : ℕ) :
     ((splitMaximalTorus R r).baseChange S).comapOfIso
@@ -104,8 +108,9 @@ theorem splitMaximalTorus_baseChange_comapOfIso (S : Type u) [CommRing S] [Algeb
     splitMaximalTorus_coordinateMap, splitMaximalTorus_coordinateMap, Iso.symm_hom]
   exact diagonalTorusCoordinateMap_baseChange r R S
 
-/-- **The chosen split maximal torus of `SL_{r+1}` lies in the upper-triangular subgroup**, over
-every commutative base ring. The order of Hopf ideals reverses inclusion of closed subgroups. -/
+/-- *The chosen split maximal torus of $`\operatorname{SL}_{r+1}` lies in the upper-triangular
+subgroup*, over every commutative base ring. The order of Hopf ideals reverses inclusion of closed
+subgroups. -/
 theorem UpperTriangular.definingHopfIdeal_le_splitMaximalTorus_definingIdeal (r : ℕ) :
     UpperTriangular.definingHopfIdeal R (r + 1) ≤ (splitMaximalTorus R r).definingIdeal := by
   rw [splitMaximalTorus_definingIdeal]

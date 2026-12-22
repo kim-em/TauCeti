@@ -11,27 +11,30 @@ public import TauCeti.Algebra.AlgebraicGroup.Symplectic.DiagonalTorus.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.Smooth
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Smooth
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.RootSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoint weight spaces of the symplectic group
 
-The paired diagonal torus acts on the `(i,j)` entry of a symplectic tangent matrix
-through `diagonalTorusWeight i - diagonalTorusWeight j`, where the standard weight
-is `εᵢ` on the first block and `-εᵢ` on the second. A cotangent-dual vector has
-adjoint weight `α` exactly when its matrix entries of every other weight
-vanish. This criterion uses the actual torus coaction and distinguishes characters
-even in characteristic two and over rings with nilpotents. It provides the matrix
-criterion for identifying the root lines and normalizing a symplectic pinning.
+The paired diagonal torus acts on the $`(i,j)` entry of a symplectic tangent matrix through
+{forward_lean (ns := TauCeti.Symplectic)}`diagonalTorusWeight i - diagonalTorusWeight j`, where the
+standard weight is $`\varepsilon_i` on the first block and $`-\varepsilon_i` on the second. A
+cotangent-dual vector has adjoint weight $`\alpha` exactly when its matrix entries of every other
+weight vanish. This criterion uses the actual torus coaction and distinguishes characters even in
+characteristic two and over rings with nilpotents. It provides the matrix criterion for identifying
+the root lines and normalizing a symplectic pinning.
 
 The universal-point argument follows
-`TauCeti.SpecialLinear.mem_adjointWeightSpace_iff` and uses the symplectic
-tangent Lie equivalence, quotient differential equivariance, and the general-linear
-matrix conjugation formula. No field or reducedness assumption is needed.
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Adjoint.Comodule")}`TauCeti.SpecialLinear.mem_adjointWeightSpace_iff`
+and uses the symplectic tangent Lie equivalence, quotient differential equivariance, and the
+general-linear matrix conjugation formula. No field or reducedness assumption is needed.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§21.1 and 24.6.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1 (root spaces and pinnings).
+* J. S. Milne, _Algebraic Groups_ (2017), §§21.1 and 24.6.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1 (root spaces and pinnings).
 -/
 
 public section
@@ -80,7 +83,7 @@ private theorem forall_tangentMatrix_entry_iff
       Equiv.apply_symm_apply] at hh
     exact hh
 
-/-- A symplectic tangent vector transforms by `α` at the universal torus point exactly
+/-- A symplectic tangent vector transforms by {lean}`α` at the universal torus point exactly
 when every entry of a different character vanishes. -/
 theorem adDerivation_universalDiagonalTorus_eq_iff
     (α : Multiplicative (ULift.{u} (Fin m) →₀ ℤ))
@@ -102,7 +105,7 @@ theorem adDerivation_universalDiagonalTorus_eq_iff
     diagonalTorus_weightTorusFactorization]
   exact forall_tangentMatrix_entry_iff α d
 
-/-- A cotangent-dual vector has adjoint weight `α` exactly when every entry of a
+/-- A cotangent-dual vector has adjoint weight {lean}`α` exactly when every entry of a
 different weight in its paired symplectic tangent matrix vanishes. -/
 theorem mem_adjointWeightSpace_iff
     (α : Multiplicative (ULift.{u} (Fin m) →₀ ℤ))

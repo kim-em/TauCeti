@@ -10,26 +10,29 @@ public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Tangent.Basic
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.DiagonalTorus.Base
 public import TauCeti.Algebra.Lie.GeneralLinear.Borel
 
+set_option doc.verso true
+
 /-!
-# The Lie algebra of the upper-triangular subgroup of `SLₙ`
+# The Lie algebra of the upper-triangular subgroup of $`\operatorname{SL}_n`
 
 The differential of the upper-triangular subgroup inclusion identifies its tangent Lie algebra
 with the upper-triangular trace-zero matrices. This holds over every commutative base ring and
-every coefficient algebra, including in characteristics dividing `n`.
+every coefficient algebra, including in characteristics dividing $`n`.
 
-Over a nontrivial coefficient ring, the normalized matrix unit at a root of the diagonal root
-datum of `SL_{r+1}` lies in this Lie algebra exactly when the root is positive for the
-consecutive-root base. Thus the chosen upper-triangular Borel selects the existing positive
-system, and contains the matrix units at its simple roots. This containment supplies the
-Lie-algebra condition on the normalized simple-root vectors in a standard pinning.
+Over a nontrivial coefficient ring, the normalized matrix unit at a root of the diagonal root datum
+of $`\operatorname{SL}_{r+1}` lies in this Lie algebra exactly when the root is positive for the
+consecutive-root base. Thus the chosen upper-triangular Borel selects the existing positive system,
+and contains the matrix units at its simple roots. This containment supplies the Lie-algebra
+condition on the normalized simple-root vectors in a standard pinning.
 
-The matrix Lie algebra reuses `TauCeti.upperTriangular`; the tangent equivalence restricts
-`SpecialLinear.tangentLieEquivSl` along `HopfIdeal.quotientLieEquiv`.
+The matrix Lie algebra reuses {name}`TauCeti.upperTriangular`; the tangent equivalence restricts
+{name (full := TauCeti.SpecialLinear.tangentLieEquivSl)}`SpecialLinear.tangentLieEquivSl` along
+{name (full := TauCeti.HopfIdeal.quotientLieEquiv)}`HopfIdeal.quotientLieEquiv`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §10.a and §21, Example 21.2.
-* B. Conrad, *Reductive Group Schemes*, §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §10.a and §21, Example 21.2.
+* B. Conrad, _Reductive Group Schemes_, §5.1.
 -/
 
 public section
@@ -42,7 +45,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable (n : ℕ) (B : Type w) [CommRing B]
 
-/-- The upper-triangular trace-zero matrices, as a Lie subalgebra of `slₙ`. -/
+/-- The upper-triangular trace-zero matrices, as a Lie subalgebra of $`sl_n`. -/
 def matrixLieSubalgebra : LieSubalgebra B (LieAlgebra.SpecialLinear.sl (Fin n) B) :=
   (TauCeti.upperTriangular B (Fin n)).comap (LieAlgebra.SpecialLinear.sl (Fin n) B).incl
 
@@ -56,11 +59,11 @@ theorem mem_matrixLieSubalgebra_iff (X : LieAlgebra.SpecialLinear.sl (Fin n) B) 
 
 variable {B} {R : Type u} [CommRing R] [Algebra R B]
 
-/-- A tangent vector to `SLₙ` belongs to the Lie algebra of the upper-triangular closed subgroup
-exactly when its tangent matrix vanishes below the diagonal.
+/-- A tangent vector to $`\operatorname{SL}_n` belongs to the Lie algebra of the upper-triangular
+closed subgroup exactly when its tangent matrix vanishes below the diagonal.
 
-Use this for explicit rewriting: `HopfIdeal.mem_lieSubalgebra_iff` already determines the
-`simp` normal form of membership. -/
+Use this for explicit rewriting: {name}`HopfIdeal.mem_lieSubalgebra_iff` already determines the
+{tactic}`simp` normal form of membership. -/
 theorem mem_lieSubalgebra_definingHopfIdeal_iff
     (d : Derivation R (SpecialLinear.coordinateHopfAlgebra R n)
       (Bialgebra.CounitAlgebra R (SpecialLinear.coordinateHopfAlgebra R n) B)) :
@@ -102,8 +105,8 @@ theorem map_lieSubalgebra_definingHopfIdeal :
       ← SpecialLinear.tangentLieEquivSl_apply, LieEquiv.apply_symm_apply]
     exact (mem_matrixLieSubalgebra_iff n B X).mp hX
 
-/-- The tangent Lie algebra of the upper-triangular subgroup of `SLₙ` is the Lie algebra of
-upper-triangular trace-zero matrices over the coefficient algebra. -/
+/-- The tangent Lie algebra of the upper-triangular subgroup of $`\operatorname{SL}_n` is the Lie
+algebra of upper-triangular trace-zero matrices over the coefficient algebra. -/
 noncomputable def tangentLieEquiv :
     Derivation R (coordinateHopfAlgebra R n)
         (Bialgebra.CounitAlgebra R (coordinateHopfAlgebra R n) B) ≃ₗ⁅B⁆
@@ -112,7 +115,8 @@ noncomputable def tangentLieEquiv :
     ((SpecialLinear.tangentLieEquivSl (R := R) (B := B) n).ofSubalgebras _ _
       (map_lieSubalgebra_definingHopfIdeal n))
 
-/-- The tangent equivalence is compatible with the differential of the inclusion into `SLₙ`. -/
+/-- The tangent equivalence is compatible with the differential of the inclusion into
+$`\operatorname{SL}_n`. -/
 @[simp]
 theorem tangentLieEquiv_apply_coe
     (d : Derivation R (coordinateHopfAlgebra R n)
@@ -166,11 +170,11 @@ theorem single_castSucc_succ_mem_matrixLieSubalgebra (r : ℕ) (i : Fin r) :
       matrixLieSubalgebra (r + 1) B := by
   exact single_mem_matrixLieSubalgebra (r + 1) i.castSucc i.succ Fin.castSucc_lt_succ 1
 
-/-- The normalized root tangent vector to `SL_{r+1}` lies in the Lie algebra of its chosen
-upper-triangular Borel exactly when the root is positive.
+/-- The normalized root tangent vector to $`\operatorname{SL}_{r+1}` lies in the Lie algebra of its
+chosen upper-triangular Borel exactly when the root is positive.
 
-Use this for explicit rewriting: `HopfIdeal.mem_lieSubalgebra_iff` already determines the
-`simp` normal form of membership. -/
+Use this for explicit rewriting: {name}`HopfIdeal.mem_lieSubalgebra_iff` already determines the
+{tactic}`simp` normal form of membership. -/
 theorem tangentLieEquivSl_symm_single_mem_lieSubalgebra_iff_isPos [Nontrivial B] (r : ℕ)
     (p : SplitTorus.CoordinateRootIndex (Fin (r + 1))) :
     (SpecialLinear.tangentLieEquivSl (R := R) (B := B) (r + 1)).symm

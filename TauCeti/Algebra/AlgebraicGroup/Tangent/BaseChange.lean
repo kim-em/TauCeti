@@ -7,45 +7,52 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Cotangent
 public import Mathlib.RingTheory.Bialgebra.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the cotangent space at the identity
 
-For a commutative bialgebra `A` over `R`, the cotangent space at the identity
-`ω = I ⧸ I ^ 2`, with `I = ker ε` the augmentation ideal, is the conormal module `e^* Ω¹` of the
-affine monoid `Spec A` along its identity section `e`; for a Hopf algebra it is the module of
-invariant differentials of the affine group `Spec A`. This file proves that its formation
-commutes with **every** base change `R → S`: the canonical map
-`S ⊗[R] (I ⧸ I ^ 2) → I_S ⧸ I_S ^ 2`, where `I_S` is the augmentation ideal of `S ⊗[R] A`, is an
-isomorphism of `S`-modules.
+For a commutative bialgebra $`A` over $`R`, the cotangent space at the identity $`\omega = I / I^2`,
+with $`I = \ker \varepsilon` the augmentation ideal, is the conormal module $`e^* \Omega^1` of the
+affine monoid $`\operatorname{Spec} A` along its identity section $`e`; for a Hopf algebra it is the
+module of invariant differentials of the affine group $`\operatorname{Spec} A`. This file proves
+that its formation commutes with *every* base change $`R \to S`: the canonical map
+$`S \otimes_{R} (I / I^2) \to I_S / I_S^2`, where $`I_S` is the augmentation ideal of
+$`S \otimes_{R} A`, is an isomorphism of $`S`-modules.
 
-No flatness or finiteness is needed. Mathlib's `Ideal.tensorCotangentEquiv` gives the comparison
-for the base change of an arbitrary ideal only when `S` is flat over `R`. For an augmentation ideal
-the counit splits `A = R ⊕ I`, and the inverse map is the base change of the universal
-displacement `a ↦ [a - ε a]` (`TauCeti.Bialgebra.cotangentMap`), which satisfies the Leibniz rule
-for the action through the counit and therefore kills `I_S ^ 2`.
+No flatness or finiteness is needed. Mathlib's
+{name (scope := "Mathlib.RingTheory.Ideal.CotangentBaseChange")}`Ideal.tensorCotangentEquiv` gives
+the comparison for the base change of an arbitrary ideal only when $`S` is flat over $`R`. For an
+augmentation ideal the counit splits $`A = R \oplus I`, and the inverse map is the base change of
+the universal displacement $`a \mapsto [a - \varepsilon a]`
+({name}`TauCeti.Bialgebra.cotangentMap`), which satisfies the Leibniz rule for the action through
+the counit and therefore kills $`I_S^2`.
 
-For the coordinate Hopf algebra of a finite locally free group scheme `H` over `Spec R`, this is
-the base change isomorphism `ω_H ⊗ O_{S'} ≅ ω_{H_{S'}}` for the conormal module `ω_H = e^* Ω¹`,
-along an arbitrary affine `S' = Spec S → Spec R`, including the reduction maps
-`O_C → O_C ⧸ p ^ n` used for truncated levels of p-divisible groups.
+For the coordinate Hopf algebra of a finite locally free group scheme $`H` over
+$`\operatorname{Spec} R`, this is the base change isomorphism
+$`\omega_H \otimes O_{S'} \cong \omega_{H_{S'}}` for the conormal module $`\omega_H = e^* \Omega^1`,
+along an arbitrary affine $`S' = \operatorname{Spec} S \to \operatorname{Spec} R`, including the
+reduction maps $`O_C \to O_C / p^n` used for truncated levels of p-divisible groups.
 
 ## Main declarations
 
-* `TauCeti.Bialgebra.cotangentSpaceBaseChangeEquiv`: the `S`-linear equivalence
-  `S ⊗[R] CotangentSpace R A ≃ₗ[S] CotangentSpace S (S ⊗[R] A)`.
-* `TauCeti.Bialgebra.cotangentSpaceBaseChangeEquiv_tmul_cotangentMap`: the equivalence sends
-  `s ⊗ [a - ε a]` to `s • [1 ⊗ a - ε a]`.
-* `TauCeti.Bialgebra.cotangentSpaceBaseChangeEquiv_symm_cotangentMap`: its inverse sends the
-  class of `w ∈ S ⊗[R] A` to the base change of the universal displacement applied to `w`.
-* `TauCeti.Bialgebra.cotangentSpaceBaseChangeEquiv_baseChange_cotangentSpaceMap`: naturality in
-  bialgebra morphisms `A → A'`.
-* `TauCeti.Bialgebra.baseChange_cotangentMap_mul`: the base change of the universal displacement
-  satisfies the Leibniz rule for the action through the counit of `S ⊗[R] A`.
+* {forward}`TauCeti.Bialgebra.cotangentSpaceBaseChangeEquiv`: the $`S`-linear equivalence
+  $`S \otimes_{R} \operatorname{CotangentSpace}_R(A) \simeq_{S} \operatorname{CotangentSpace}_S(S \otimes_{R} A)`.
+* {forward}`TauCeti.Bialgebra.cotangentSpaceBaseChangeEquiv_tmul_cotangentMap`: the equivalence
+  sends $`s \otimes [a - \varepsilon a]` to $`s \cdot [1 \otimes a - \varepsilon a]`.
+* {forward}`TauCeti.Bialgebra.cotangentSpaceBaseChangeEquiv_symm_cotangentMap`: its inverse sends
+  the class of $`w \in S \otimes_{R} A` to the base change of the universal displacement applied to
+  $`w`.
+* {forward}`TauCeti.Bialgebra.cotangentSpaceBaseChangeEquiv_baseChange_cotangentSpaceMap`:
+  naturality in bialgebra morphisms $`A \to A'`.
+* {forward}`TauCeti.Bialgebra.baseChange_cotangentMap_mul`: the base change of the universal
+  displacement satisfies the Leibniz rule for the action through the counit of $`S \otimes_{R} A`.
 
 ## References
 
-* L. Fargues, *La filtration canonique des points de torsion des groupes p-divisibles*,
+* L. Fargues, _La filtration canonique des points de torsion des groupes p-divisibles_,
   Ann. Sci. ÉNS 44 (2011), §2.1.1.
 -/
 
@@ -77,7 +84,7 @@ theorem augmentationIdeal_baseChange :
   exact congrArg RingHom.ker h
 
 /-- The base change of the universal displacement satisfies the Leibniz rule for the action of
-`S ⊗[R] A` on `S ⊗[R] CotangentSpace R A` through the counit. -/
+$`S \otimes_{R} A` on {lean}`S ⊗[R] CotangentSpace R A` through the counit. -/
 theorem baseChange_cotangentMap_mul (x y : S ⊗[R] A) :
     (cotangentMap R A).baseChange S (x * y) =
       counit (R := S) x • (cotangentMap R A).baseChange S y +
@@ -94,7 +101,7 @@ theorem baseChange_cotangentMap_mul (x y : S ⊗[R] A) :
       ac_rfl
 
 /-- The inverse of the base change comparison: the base change of the universal displacement,
-restricted to the augmentation ideal of `S ⊗[R] A`, kills products and so descends to the
+restricted to the augmentation ideal of $`S \otimes_{R} A`, kills products and so descends to the
 cotangent space. -/
 private noncomputable def cotangentSpaceBaseChangeInv :
     CotangentSpace S (S ⊗[R] A) →ₗ[S] S ⊗[R] CotangentSpace R A :=
@@ -120,8 +127,9 @@ private lemma cotangentSpaceBaseChangeInv_cotangentMap (w : S ⊗[R] A) :
   rw [cotangentMap_apply, cotangentSpaceBaseChangeInv_toCotangent]
   simp [Algebra.algebraMap_eq_smul_one, Algebra.TensorProduct.one_def]
 
-/-- The `R`-linear comparison `CotangentSpace R A → CotangentSpace S (S ⊗[R] A)` induced by
-`a ↦ 1 ⊗ a`, which sends the augmentation ideal of `A` into that of `S ⊗[R] A`. -/
+/-- The {lean}`R`-linear comparison {lean}`CotangentSpace R A → CotangentSpace S (S ⊗[R] A)` induced
+by $`a \mapsto 1 \otimes a`, which sends the augmentation ideal of {lean}`A` into that of
+$`S \otimes_{R} A`. -/
 private noncomputable def cotangentSpaceToBaseChange :
     CotangentSpace R A →ₗ[R] CotangentSpace S (S ⊗[R] A) :=
   Ideal.mapCotangent _ _ (Algebra.TensorProduct.includeRight : A →ₐ[R] S ⊗[R] A) fun a ha ↦ by
@@ -139,8 +147,8 @@ private lemma cotangentSpaceToBaseChange_cotangentMap (a : A) :
     TensorProduct.counit_tmul, CommSemiring.counit_apply, Algebra.smul_def, mul_one,
     ← IsScalarTower.algebraMap_apply]
 
-/-- The forward comparison applied to the base change of the universal displacement of `w` is the
-universal displacement of `w` in `S ⊗[R] A`. -/
+/-- The forward comparison applied to the base change of the universal displacement of {lean}`w` is
+the universal displacement of {lean}`w` in $`S \otimes_{R} A`. -/
 private lemma liftBaseChange_baseChange_cotangentMap (w : S ⊗[R] A) :
     (cotangentSpaceToBaseChange R S A).liftBaseChange S ((cotangentMap R A).baseChange S w) =
       cotangentMap S (S ⊗[R] A) w := by
@@ -151,11 +159,13 @@ private lemma liftBaseChange_baseChange_cotangentMap (w : S ⊗[R] A) :
       cotangentSpaceToBaseChange_cotangentMap, ← LinearMap.map_smul, smul_tmul', smul_eq_mul,
       mul_one]
 
-/-- **Base change of the cotangent space at the identity.** For a commutative bialgebra `A` over
-`R` and any commutative `R`-algebra `S`, the cotangent space at the identity of `S ⊗[R] A` over
-`S` is the base change of that of `A`. On generators, `s ⊗ [a - ε a]` corresponds to
-`s • [1 ⊗ a - ε a]` (`TauCeti.Bialgebra.cotangentSpaceBaseChangeEquiv_tmul_cotangentMap`).
-Unlike `Ideal.tensorCotangentEquiv`, no flatness of `S` over `R` is needed. -/
+/-- *Base change of the cotangent space at the identity.* For a commutative bialgebra {lean}`A` over
+{lean}`R` and any commutative {lean}`R`-algebra {lean}`S`, the cotangent space at the identity of
+$`S \otimes_{R} A` over {lean}`S` is the base change of that of {lean}`A`. On generators,
+$`s \otimes [a - \varepsilon a]` corresponds to $`s \cdot [1 \otimes a - \varepsilon a]`
+({forward}`TauCeti.Bialgebra.cotangentSpaceBaseChangeEquiv_tmul_cotangentMap`). Unlike
+{name (scope := "Mathlib.RingTheory.Ideal.CotangentBaseChange")}`Ideal.tensorCotangentEquiv`, no
+flatness of {lean}`S` over {lean}`R` is needed. -/
 noncomputable def cotangentSpaceBaseChangeEquiv :
     S ⊗[R] CotangentSpace R A ≃ₗ[S] CotangentSpace S (S ⊗[R] A) :=
   LinearEquiv.ofLinearMap ((cotangentSpaceToBaseChange R S A).liftBaseChange S)
@@ -171,7 +181,8 @@ noncomputable def cotangentSpaceBaseChangeEquiv :
       simp [cotangentSpaceToBaseChange_cotangentMap, cotangentSpaceBaseChangeInv_cotangentMap,
         smul_tmul'])
 
-/-- The base change comparison sends `s ⊗ [a - ε a]` to `s • [1 ⊗ a - ε a]`. -/
+/-- The base change comparison sends $`s \otimes [a - \varepsilon a]` to
+$`s \cdot [1 \otimes a - \varepsilon a]`. -/
 @[simp]
 theorem cotangentSpaceBaseChangeEquiv_tmul_cotangentMap (s : S) (a : A) :
     cotangentSpaceBaseChangeEquiv R S A (s ⊗ₜ cotangentMap R A a) =
@@ -179,9 +190,9 @@ theorem cotangentSpaceBaseChangeEquiv_tmul_cotangentMap (s : S) (a : A) :
   rw [cotangentSpaceBaseChangeEquiv, LinearEquiv.coe_ofLinearMap, LinearMap.liftBaseChange_tmul,
     cotangentSpaceToBaseChange_cotangentMap]
 
-/-- The inverse of the base change comparison sends the class of `w ∈ S ⊗[R] A` to the base change
-of the universal displacement applied to `w`. This characterizes the comparison, since the
-classes of elements of `S ⊗[R] A` exhaust its cotangent space. -/
+/-- The inverse of the base change comparison sends the class of $`w \in S \otimes_{R} A` to the
+base change of the universal displacement applied to {lean}`w`. This characterizes the comparison,
+since the classes of elements of $`S \otimes_{R} A` exhaust its cotangent space. -/
 @[simp]
 theorem cotangentSpaceBaseChangeEquiv_symm_cotangentMap (w : S ⊗[R] A) :
     (cotangentSpaceBaseChangeEquiv R S A).symm (cotangentMap S (S ⊗[R] A) w) =
@@ -190,7 +201,7 @@ theorem cotangentSpaceBaseChangeEquiv_symm_cotangentMap (w : S ⊗[R] A) :
     liftBaseChange_baseChange_cotangentMap]
 
 /-- The base change comparison sends the base change of the universal displacement to the
-universal displacement of `S ⊗[R] A`. -/
+universal displacement of $`S \otimes_{R} A`. -/
 @[simp]
 theorem cotangentSpaceBaseChangeEquiv_baseChange_cotangentMap (w : S ⊗[R] A) :
     cotangentSpaceBaseChangeEquiv R S A ((cotangentMap R A).baseChange S w) =
@@ -201,9 +212,9 @@ section Map
 
 variable {R S A} {A' : Type*} [CommRing A'] [Bialgebra R A']
 
-/-- **Naturality of the base change comparison.** For a bialgebra morphism `φ : A → A'`, the base
-change of the cotangent map of `φ` corresponds to the cotangent map of the base-changed morphism
-`S ⊗[R] A → S ⊗[R] A'`. -/
+/-- *Naturality of the base change comparison.* For a bialgebra morphism $`\varphi : A \to A'`, the
+base change of the cotangent map of {lean}`φ` corresponds to the cotangent map of the base-changed
+morphism $`S \otimes_{R} A \to S \otimes_{R} A'`. -/
 theorem cotangentSpaceBaseChangeEquiv_baseChange_cotangentSpaceMap (φ : A →ₐc[R] A')
     (z : S ⊗[R] CotangentSpace R A) :
     cotangentSpaceBaseChangeEquiv R S A' ((cotangentSpaceMap φ).baseChange S z) =

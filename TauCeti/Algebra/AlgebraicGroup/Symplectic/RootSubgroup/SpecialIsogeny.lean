@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Symplectic.SpecialIsogeny
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.RootSubgroup.Basic
 public import TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.Frobenius
 
+set_option doc.verso true
+
 /-!
 # Simple root equations for the exceptional isogeny of Sp₄
 
@@ -17,18 +19,18 @@ subgroups. On the short root parameter it applies Frobenius; on the long root pa
 acts identically. The same formulas hold for the negative simple roots.
 
 This file proves these identities for coordinate Hopf-algebra morphisms and group-scheme
-morphisms over `𝔽₂`. In particular they retain the infinitesimal information in the
-Frobenius factor and hold on nonreduced value algebras. The simple roots are `e₀ - e₁`
-and `2e₁` in the paired diagonal coordinates of the standard symplectic pinning.
+morphisms over $`\mathbb{F}_2`. In particular they retain the infinitesimal information in the
+Frobenius factor and hold on nonreduced value algebras. The simple roots are $`e_0 - e_1`
+and $`2e_1` in the paired diagonal coordinates of the standard symplectic pinning.
 
-The matrix identities are `TauCeti.specialIsogeny_differenceShortRootUnit` and its three
+The matrix identities are {name}`TauCeti.specialIsogeny_differenceShortRootUnit` and its three
 signed counterparts. We evaluate them on the universal additive-group point to obtain
 the coordinate identities, and then apply relative spectrum.
 
 ## References
 
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS 80 (1968), §11.
-* R. W. Carter, *Simple Groups of Lie Type*, §§12.3 and 13.4.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS 80 (1968), §11.
+* R. W. Carter, _Simple Groups of Lie Type_, §§12.3 and 13.4.
 -/
 
 public section

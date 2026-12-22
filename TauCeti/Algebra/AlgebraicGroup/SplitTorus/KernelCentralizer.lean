@@ -10,63 +10,78 @@ public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Cocharacter
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Maximal
 public import TauCeti.Algebra.AlgebraicGroup.Torus.Characterization
 import TauCeti.Algebra.MonoidAlgebra.MapDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Centralizers of character kernels of a split maximal torus
 
-Let `T = D(X)` be a chosen split maximal torus of an affine group `G = Spec H` over a commutative
-ring `R`, with character lattice `X = ℤ^r` written additively, and let `α ∈ X`. This file
-attaches to `α` the two subgroups of `G` from which the rank-one structure along a root `α` is
-built.
+Let $`T = D(X)` be a chosen split maximal torus of an affine group $`G = \operatorname{Spec} H` over
+a commutative ring $`R`, with character lattice $`X = \mathbb{Z}^r` written additively, and let
+$`\alpha \in X`. This file attaches to $`\alpha` the two subgroups of $`G` from which the rank-one
+structure along a root $`\alpha` is built.
 
-* The kernel `ker α` of the character is the diagonalizable subgroup `D(X ⧸ ℤα)` of `T`. Its
-  centralizer `Z_G(ker α)` is `SplitMaximalTorus.centralizerKerHopfIdeal`.
-* The characters of `ker α` modulo torsion form the lattice `(X ⧸ ℤα) ⧸ torsion`, which is free.
-  The corresponding subgroup `T_α = D((X ⧸ ℤα) ⧸ torsion)` of `ker α` is therefore a split torus
-  (`SplitMaximalTorus.splitTorus_kerTorus`). Over a field, `T_α` is classically
-  `((ker α)°)_red`: the quotient `ker α ⧸ T_α` is the finite diagonalizable group whose character
-  group is the torsion of `X ⧸ ℤα`. In characteristic zero this is `(ker α)°`, but in
-  characteristic `p` the identity component can be larger: for `T = 𝔾ₘ` and `α = p`, `ker α = μₚ`
-  is connected while `T_α` is trivial. These identifications are not proved here. The centralizer
-  `Z_G(T_α)` is `SplitMaximalTorus.centralizerKerTorusHopfIdeal`.
+* The kernel $`\ker \alpha` of the character is the diagonalizable subgroup
+  $`D(X / \mathbb{Z}\alpha)` of $`T`. Its centralizer $`Z_G(\ker \alpha)` is
+  {forward (full := TauCeti.SplitMaximalTorus.centralizerKerHopfIdeal)}`SplitMaximalTorus.centralizerKerHopfIdeal`.
+* The characters of $`\ker \alpha` modulo torsion form the lattice
+  $`(X / \mathbb{Z}\alpha) / \operatorname{torsion}`, which is free. The corresponding subgroup
+  $`T_{\alpha} = D((X / \mathbb{Z}\alpha) / \operatorname{torsion})` of $`\ker \alpha` is therefore
+  a split torus
+  ({forward (full := TauCeti.SplitMaximalTorus.splitTorus_kerTorus)}`SplitMaximalTorus.splitTorus_kerTorus`).
+  Over a field, $`T_{\alpha}` is classically $`((\ker \alpha)^{\circ})_{\mathrm{red}}`: the quotient
+  $`\ker \alpha / T_{\alpha}` is the finite diagonalizable group whose character group is the
+  torsion of $`X / \mathbb{Z}\alpha`. In characteristic zero this is $`(\ker \alpha)^{\circ}`, but
+  in characteristic $`p` the identity component can be larger: for $`T = \mathbb{G}_m` and
+  $`\alpha = p`, $`\ker \alpha = \mu_p` is connected while $`T_{\alpha}` is trivial. These
+  identifications are not proved here. The centralizer $`Z_G(T_{\alpha})` is
+  {forward (full := TauCeti.SplitMaximalTorus.centralizerKerTorusHopfIdeal)}`SplitMaximalTorus.centralizerKerTorusHopfIdeal`.
 
-A character `χ` vanishes on `T_α` exactly when some positive multiple of `χ` lies in `ℤα`
-(`SplitMaximalTorus.ofAdd_mem_ker_kerTorusCharacterMap_iff`), so `T_α` is cut out by the
-characters lying on the rational line through `α`.
+A character $`\chi` vanishes on $`T_{\alpha}` exactly when some positive multiple of $`\chi` lies in
+$`\mathbb{Z}\alpha`
+({forward (full := TauCeti.SplitMaximalTorus.ofAdd_mem_ker_kerTorusCharacterMap_iff)}`SplitMaximalTorus.ofAdd_mem_ker_kerTorusCharacterMap_iff`),
+so $`T_{\alpha}` is cut out by the characters lying on the rational line through $`\alpha`.
 
-Both centralizers contain `T`, and the inclusions `T_α ⊆ ker α ⊆ T` give
-`Z_G(T) ⊆ Z_G(ker α) ⊆ Z_G(T_α)`. Their Lie algebras are read off from the weight decomposition
-`𝔤 = ⨁ χ, 𝔤_χ` of `Lie G` under `T`:
+Both centralizers contain $`T`, and the inclusions $`T_{\alpha} \subseteq \ker \alpha \subseteq T`
+give $`Z_G(T) \subseteq Z_G(\ker \alpha) \subseteq Z_G(T_{\alpha})`. Their Lie algebras are read off
+from the weight decomposition $`\mathfrak{g} = \bigoplus \chi, \mathfrak{g}_{\chi}` of
+$`\operatorname{Lie} G` under $`T`:
 
-`Lie Z_G(ker α) = ⨆ n : ℤ, 𝔤_{nα}`, `Lie Z_G(T_α) = ⨆ {χ | ∃ n > 0, n • χ ∈ ℤα}, 𝔤_χ`.
+$`\operatorname{Lie} Z_G(\ker \alpha) = \bigsqcup_{n \in \mathbb{Z}} \mathfrak{g}_{n\alpha}`,
+$`\operatorname{Lie} Z_G(T_{\alpha}) = \bigsqcup_{\chi \in \{\chi \mid \exists n > 0,\ n \chi \in \mathbb{Z}\alpha\}} \mathfrak{g}_{\chi}`.
 
-Classically, when `G` is connected reductive over an algebraically closed field and `α` is a root,
-`Z_G(T_α)` is the connected reductive subgroup of semisimple rank one inside which the root group
-`U_α` and the coroot of `α` are constructed; that theory is not developed here.
-Nothing here assumes a field, smoothness, reductivity, or that `α` is a root; the Lie-algebra
-statements assume only that the augmentation cotangent module of `H` is finite projective.
+Classically, when $`G` is connected reductive over an algebraically closed field and $`\alpha` is a
+root, $`Z_G(T_{\alpha})` is the connected reductive subgroup of semisimple rank one inside which the
+root group $`U_{\alpha}` and the coroot of $`\alpha` are constructed; that theory is not developed
+here. Nothing here assumes a field, smoothness, reductivity, or that $`\alpha` is a root; the
+Lie-algebra statements assume only that the augmentation cotangent module of $`H` is finite
+projective.
 
 ## Main declarations
 
-* `TauCeti.SplitMaximalTorus.kerCoordinateMap`, `TauCeti.SplitMaximalTorus.kerTorusCoordinateMap`:
-  the closed immersions `ker α → G` and `T_α → G`, in coordinates.
-* `TauCeti.SplitMaximalTorus.splitTorus_kerTorus`: `T_α` is a split torus.
-* `TauCeti.SplitMaximalTorus.centralizerKerHopfIdeal`: the centralizer `Z_G(ker α)`.
-* `TauCeti.SplitMaximalTorus.centralizerKerTorusHopfIdeal`: the centralizer `Z_G(T_α)`.
-* `TauCeti.SplitMaximalTorus.centralizerKerHopfIdeal_le_definingIdeal`,
-  `TauCeti.SplitMaximalTorus.centralizerKerHopfIdeal_le_centralizerHopfIdeal` and
-  `TauCeti.SplitMaximalTorus.centralizerKerTorusHopfIdeal_le_centralizerKerHopfIdeal`: the
-  containments `T ⊆ Z_G(ker α)` and `Z_G(T) ⊆ Z_G(ker α) ⊆ Z_G(T_α)`.
-* `TauCeti.SplitMaximalTorus.centralizerKerHopfIdeal_toIdeal_le_ker_cocharacter`: the image `λ`
-  in `G` of a cocharacter of `T` factors through `Z_G(ker α)`.
-* `TauCeti.SplitMaximalTorus.lieSubalgebra_centralizerKerHopfIdeal_toSubmodule` and
-  `TauCeti.SplitMaximalTorus.lieSubalgebra_centralizerKerTorusHopfIdeal_toSubmodule`: their Lie
-  algebras.
+* {forward}`TauCeti.SplitMaximalTorus.kerCoordinateMap`,
+  {forward}`TauCeti.SplitMaximalTorus.kerTorusCoordinateMap`: the closed immersions
+  $`\ker \alpha \to G` and $`T_{\alpha} \to G`, in coordinates.
+* {forward}`TauCeti.SplitMaximalTorus.splitTorus_kerTorus`: $`T_{\alpha}` is a split torus.
+* {forward}`TauCeti.SplitMaximalTorus.centralizerKerHopfIdeal`: the centralizer $`Z_G(\ker \alpha)`.
+* {forward}`TauCeti.SplitMaximalTorus.centralizerKerTorusHopfIdeal`: the centralizer
+  $`Z_G(T_{\alpha})`.
+* {forward}`TauCeti.SplitMaximalTorus.centralizerKerHopfIdeal_le_definingIdeal`,
+  {forward}`TauCeti.SplitMaximalTorus.centralizerKerHopfIdeal_le_centralizerHopfIdeal` and
+  {forward}`TauCeti.SplitMaximalTorus.centralizerKerTorusHopfIdeal_le_centralizerKerHopfIdeal`: the
+  containments $`T \subseteq Z_G(\ker \alpha)` and
+  $`Z_G(T) \subseteq Z_G(\ker \alpha) \subseteq Z_G(T_{\alpha})`.
+* {forward}`TauCeti.SplitMaximalTorus.centralizerKerHopfIdeal_toIdeal_le_ker_cocharacter`: the image
+  $`\lambda` in $`G` of a cocharacter of $`T` factors through $`Z_G(\ker \alpha)`.
+* {forward}`TauCeti.SplitMaximalTorus.lieSubalgebra_centralizerKerHopfIdeal_toSubmodule` and
+  {forward}`TauCeti.SplitMaximalTorus.lieSubalgebra_centralizerKerTorusHopfIdeal_toSubmodule`: their
+  Lie algebras.
 
 ## References
 
-* T. A. Springer, *Linear Algebraic Groups*, 2nd ed. (1998), §7.1.
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §13.18.
+* T. A. Springer, _Linear Algebraic Groups_, 2nd ed. (1998), §7.1.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §13.18.
 -/
 
 public section
@@ -81,31 +96,35 @@ variable {R : Type u} [CommRing R] {H : CommHopfAlgCat.{u} R} [Algebra.FiniteTyp
 
 /-! ### The kernel of a character and its torus -/
 
-/-- The character group of `ker α`: the characters of the split torus modulo `ℤα`. -/
+/-- The character group of $`\ker \alpha`: the characters of the split torus modulo
+$`\mathbb{Z}\alpha`. -/
 abbrev KerCharacterGroup (α : ULift.{u} (Fin r) →₀ ℤ) : Type u :=
   Multiplicative (ULift.{u} (Fin r) →₀ ℤ) ⧸ Subgroup.zpowers (Multiplicative.ofAdd α)
 
-/-- The character group of the torus `T_α`: the characters of `ker α` modulo torsion. -/
+/-- The character group of the torus $`T_{\alpha}`: the characters of $`\ker \alpha` modulo torsion.
+-/
 abbrev KerTorusCharacterGroup (α : ULift.{u} (Fin r) →₀ ℤ) : Type u :=
   KerCharacterGroup α ⧸ CommGroup.torsion (KerCharacterGroup α)
 
-/-- Restriction of characters from the split torus to the torus `T_α`. -/
+/-- Restriction of characters from the split torus to the torus $`T_{\alpha}`. -/
 noncomputable def kerTorusCharacterMap (α : ULift.{u} (Fin r) →₀ ℤ) :
     Multiplicative (ULift.{u} (Fin r) →₀ ℤ) →* KerTorusCharacterGroup α :=
   (QuotientGroup.mk' _).comp (QuotientGroup.mk' _)
 
-/-- Restriction to `T_α` sends a character to its class modulo `ℤα` and torsion. -/
+/-- Restriction to $`T_{\alpha}` sends a character to its class modulo $`\mathbb{Z}\alpha` and
+torsion. -/
 theorem kerTorusCharacterMap_apply (α : ULift.{u} (Fin r) →₀ ℤ)
     (χ : Multiplicative (ULift.{u} (Fin r) →₀ ℤ)) :
     kerTorusCharacterMap α χ = ((χ : KerCharacterGroup α) : KerTorusCharacterGroup α) :=
   (rfl)
 
-/-- The restriction map to the characters of `T_α` is surjective. -/
+/-- The restriction map to the characters of $`T_{\alpha}` is surjective. -/
 theorem kerTorusCharacterMap_surjective (α : ULift.{u} (Fin r) →₀ ℤ) :
     Function.Surjective (kerTorusCharacterMap α) :=
   (QuotientGroup.mk'_surjective _).comp (QuotientGroup.mk'_surjective _)
 
-/-- **A character vanishes on `T_α` exactly when a positive multiple of it lies in `ℤα`.** -/
+/-- *A character vanishes on $`T_{\alpha}` exactly when a positive multiple of it lies in
+$`\mathbb{Z}\alpha`.* -/
 theorem ofAdd_mem_ker_kerTorusCharacterMap_iff (α χ : ULift.{u} (Fin r) →₀ ℤ) :
     Multiplicative.ofAdd χ ∈ (kerTorusCharacterMap α).ker ↔
       ∃ n : ℕ, 0 < n ∧ ∃ m : ℤ, n • χ = m • α := by
@@ -117,42 +136,44 @@ theorem ofAdd_mem_ker_kerTorusCharacterMap_iff (α χ : ULift.{u} (Fin r) →₀
   refine exists_congr fun m ↦ ?_
   rw [← ofAdd_zsmul, ← ofAdd_nsmul, EmbeddingLike.apply_eq_iff_eq, eq_comm]
 
-/-- The characters of `T_α` form a finitely generated torsion-free group. -/
+/-- The characters of $`T_{\alpha}` form a finitely generated torsion-free group. -/
 noncomputable abbrev kerTorusCharacterFGGroup (α : ULift.{u} (Fin r) →₀ ℤ) : FGCommGrpCat.{u} :=
   FGCommGrpCat.of (KerTorusCharacterGroup α)
 
-/-- **`T_α` is a split torus**: its character group is finitely generated and torsion-free, hence
-free. -/
+/-- *$`T_{\alpha}` is a split torus*: its character group is finitely generated and torsion-free,
+hence free. -/
 theorem splitTorus_kerTorus (α : ULift.{u} (Fin r) →₀ ℤ) :
     splitTorusCommHopfAlgProperty R
       (DiagonalizableGroup.coordinateRing R (kerTorusCharacterFGGroup α)) :=
   splitTorusCommHopfAlgProperty_coordinateRing R (kerTorusCharacterFGGroup α)
 
-/-- Restriction of functions on `G` to `ker α`, the composite of restriction to `T` and
-restriction of characters to `ker α`. -/
+/-- Restriction of functions on $`G` to $`\ker \alpha`, the composite of restriction to {lean}`T`
+and restriction of characters to $`\ker \alpha`. -/
 noncomputable def kerCoordinateMap (T : SplitMaximalTorus R H r) (α : ULift.{u} (Fin r) →₀ ℤ) :
     H →ₐc[R] MonoidAlgebra R (KerCharacterGroup α) :=
   (MonoidAlgebra.mapDomainBialgHom R (QuotientGroup.mk' _)).comp T.coordinateMap.hom
 
-/-- Restriction to `ker α` is restriction to `T` followed by passing to classes modulo `ℤα`. -/
+/-- Restriction to $`\ker \alpha` is restriction to {lean}`T` followed by passing to classes modulo
+$`\mathbb{Z}\alpha`. -/
 theorem kerCoordinateMap_def (T : SplitMaximalTorus R H r) (α : ULift.{u} (Fin r) →₀ ℤ) :
     T.kerCoordinateMap α =
       (MonoidAlgebra.mapDomainBialgHom R (QuotientGroup.mk' _)).comp T.coordinateMap.hom :=
   (rfl)
 
-/-- Restriction of functions on `G` to `T_α`. -/
+/-- Restriction of functions on $`G` to $`T_{\alpha}`. -/
 noncomputable def kerTorusCoordinateMap (T : SplitMaximalTorus R H r)
     (α : ULift.{u} (Fin r) →₀ ℤ) : H →ₐc[R] MonoidAlgebra R (KerTorusCharacterGroup α) :=
   (MonoidAlgebra.mapDomainBialgHom R (kerTorusCharacterMap α)).comp T.coordinateMap.hom
 
-/-- Restriction to `T_α` is restriction to `T` followed by restriction of characters. -/
+/-- Restriction to $`T_{\alpha}` is restriction to {lean}`T` followed by restriction of characters.
+-/
 theorem kerTorusCoordinateMap_def (T : SplitMaximalTorus R H r) (α : ULift.{u} (Fin r) →₀ ℤ) :
     T.kerTorusCoordinateMap α =
       (MonoidAlgebra.mapDomainBialgHom R (kerTorusCharacterMap α)).comp T.coordinateMap.hom :=
   (rfl)
 
-/-- `T_α → G` factors through `ker α → G`: restriction to `T_α` is restriction to `ker α` followed
-by restriction of characters modulo torsion. -/
+/-- $`T_{\alpha} \to G` factors through $`\ker \alpha \to G`: restriction to $`T_{\alpha}` is
+restriction to $`\ker \alpha` followed by restriction of characters modulo torsion. -/
 theorem kerTorusCoordinateMap_eq_comp (T : SplitMaximalTorus R H r)
     (α : ULift.{u} (Fin r) →₀ ℤ) :
     T.kerTorusCoordinateMap α =
@@ -160,49 +181,50 @@ theorem kerTorusCoordinateMap_eq_comp (T : SplitMaximalTorus R H r)
   rw [kerTorusCoordinateMap, kerCoordinateMap, kerTorusCharacterMap,
     MonoidAlgebra.mapDomainBialgHom_comp, BialgHom.comp_assoc]
 
-/-- `ker α` is a closed subgroup of `G`. -/
+/-- $`\ker \alpha` is a closed subgroup of $`G`. -/
 theorem kerCoordinateMap_surjective (T : SplitMaximalTorus R H r)
     (α : ULift.{u} (Fin r) →₀ ℤ) : Function.Surjective (T.kerCoordinateMap α) :=
   (MonoidAlgebra.mapDomain_surjective (QuotientGroup.mk'_surjective _)).comp T.surjective
 
-/-- `T_α` is a closed subgroup of `G`. -/
+/-- $`T_{\alpha}` is a closed subgroup of $`G`. -/
 theorem kerTorusCoordinateMap_surjective (T : SplitMaximalTorus R H r)
     (α : ULift.{u} (Fin r) →₀ ℤ) : Function.Surjective (T.kerTorusCoordinateMap α) :=
   (MonoidAlgebra.mapDomain_surjective (kerTorusCharacterMap_surjective α)).comp T.surjective
 
 /-! ### The two centralizers -/
 
-/-- **The centralizer `Z_G(ker α)` of the kernel of a character** of a split maximal torus. -/
+/-- *The centralizer $`Z_G(\ker \alpha)` of the kernel of a character* of a split maximal torus. -/
 noncomputable def centralizerKerHopfIdeal (T : SplitMaximalTorus R H r)
     (α : ULift.{u} (Fin r) →₀ ℤ) : HopfIdeal R H :=
   BialgHom.centralizerHopfIdeal (T.kerCoordinateMap α)
 
-/-- `Z_G(ker α)` is the centralizer of the diagonalizable subgroup `ker α → G`. -/
+/-- $`Z_G(\ker \alpha)` is the centralizer of the diagonalizable subgroup $`\ker \alpha \to G`. -/
 theorem centralizerKerHopfIdeal_def (T : SplitMaximalTorus R H r) (α : ULift.{u} (Fin r) →₀ ℤ) :
     T.centralizerKerHopfIdeal α = BialgHom.centralizerHopfIdeal (T.kerCoordinateMap α) :=
   (rfl)
 
-/-- **The centralizer `Z_G(T_α)` of the torus of the kernel of a character** of a split maximal
-torus. -/
+/-- *The centralizer $`Z_G(T_{\alpha})` of the torus of the kernel of a character* of a split
+maximal torus. -/
 noncomputable def centralizerKerTorusHopfIdeal (T : SplitMaximalTorus R H r)
     (α : ULift.{u} (Fin r) →₀ ℤ) : HopfIdeal R H :=
   BialgHom.centralizerHopfIdeal (T.kerTorusCoordinateMap α)
 
-/-- `Z_G(T_α)` is the centralizer of the diagonalizable subgroup `T_α → G`. -/
+/-- $`Z_G(T_{\alpha})` is the centralizer of the diagonalizable subgroup $`T_{\alpha} \to G`. -/
 theorem centralizerKerTorusHopfIdeal_def (T : SplitMaximalTorus R H r)
     (α : ULift.{u} (Fin r) →₀ ℤ) :
     T.centralizerKerTorusHopfIdeal α = BialgHom.centralizerHopfIdeal (T.kerTorusCoordinateMap α) :=
   (rfl)
 
-/-- **`Z_G(T) ⊆ Z_G(ker α)`**: a point centralizing the torus centralizes the kernel of each of its
-characters. -/
+/-- *$`Z_G(T) \subseteq Z_G(\ker \alpha)`*: a point centralizing the torus centralizes the kernel of
+each of its characters. -/
 theorem centralizerKerHopfIdeal_le_centralizerHopfIdeal (T : SplitMaximalTorus R H r)
     (α : ULift.{u} (Fin r) →₀ ℤ) :
     T.centralizerKerHopfIdeal α ≤ BialgHom.centralizerHopfIdeal T.coordinateMap.hom := by
   rw [centralizerKerHopfIdeal_def, kerCoordinateMap_def]
   exact BialgHom.centralizerHopfIdeal_comp_le _ _
 
-/-- **`T ⊆ Z_G(ker α)`**: the torus centralizes the kernel of each of its characters. -/
+/-- *$`T \subseteq Z_G(\ker \alpha)`*: the torus centralizes the kernel of each of its characters.
+-/
 theorem centralizerKerHopfIdeal_le_definingIdeal (T : SplitMaximalTorus R H r)
     (α : ULift.{u} (Fin r) →₀ ℤ) : T.centralizerKerHopfIdeal α ≤ T.definingIdeal := by
   intro x hx
@@ -210,9 +232,9 @@ theorem centralizerKerHopfIdeal_le_definingIdeal (T : SplitMaximalTorus R H r)
   exact (T.mem_definingIdeal x).2 <| (HopfIdeal.mem_kerOfSurjective _ T.surjective).1 <|
     BialgHom.centralizerHopfIdeal_comp_le_kerOfSurjective _ T.surjective _ hx
 
-/-- **`λ` factors through `Z_G(ker α)`**: the cocharacter kills the equations of the centralizer,
-since it factors through the split maximal torus, which centralizes `ker α`. So `λ` descends to a
-cocharacter of `Z_G(ker α)`. -/
+/-- *$`\lambda` factors through $`Z_G(\ker \alpha)`*: the cocharacter kills the equations of the
+centralizer, since it factors through the split maximal torus, which centralizes $`\ker \alpha`. So
+$`\lambda` descends to a cocharacter of $`Z_G(\ker \alpha)`. -/
 theorem centralizerKerHopfIdeal_toIdeal_le_ker_cocharacter (T : SplitMaximalTorus R H r)
     (α : ULift.{u} (Fin r) →₀ ℤ)
     (ψ : Multiplicative (ULift.{u} (Fin r) →₀ ℤ) →* Multiplicative ℤ) :
@@ -223,14 +245,14 @@ theorem centralizerKerHopfIdeal_toIdeal_le_ker_cocharacter (T : SplitMaximalToru
   exact (T.mem_definingIdeal x).1 <|
     T.centralizerKerHopfIdeal_le_definingIdeal α (HopfIdeal.mem_toIdeal.mp hx)
 
-/-- **`Z_G(ker α) ⊆ Z_G(T_α)`**, since `T_α ⊆ ker α`. -/
+/-- *$`Z_G(\ker \alpha) \subseteq Z_G(T_{\alpha})`*, since $`T_{\alpha} \subseteq \ker \alpha`. -/
 theorem centralizerKerTorusHopfIdeal_le_centralizerKerHopfIdeal (T : SplitMaximalTorus R H r)
     (α : ULift.{u} (Fin r) →₀ ℤ) :
     T.centralizerKerTorusHopfIdeal α ≤ T.centralizerKerHopfIdeal α := by
   rw [centralizerKerTorusHopfIdeal_def, kerTorusCoordinateMap_eq_comp, centralizerKerHopfIdeal_def]
   exact BialgHom.centralizerHopfIdeal_comp_le _ _
 
-/-- **`T ⊆ Z_G(T_α)`**. -/
+/-- *$`T \subseteq Z_G(T_{\alpha})`*. -/
 theorem centralizerKerTorusHopfIdeal_le_definingIdeal (T : SplitMaximalTorus R H r)
     (α : ULift.{u} (Fin r) →₀ ℤ) : T.centralizerKerTorusHopfIdeal α ≤ T.definingIdeal :=
   (T.centralizerKerTorusHopfIdeal_le_centralizerKerHopfIdeal α).trans
@@ -241,7 +263,7 @@ private noncomputable def kerCharacterZeroLift (r : ℕ) :
       Multiplicative (ULift.{u} (Fin r) →₀ ℤ) :=
   QuotientGroup.lift _ (MonoidHom.id _) (by simp)
 
-/-- The kernel of the zero character is the whole torus, so `Z_G(ker 0) = Z_G(T)`. -/
+/-- The kernel of the zero character is the whole torus, so $`Z_G(\ker 0) = Z_G(T)`. -/
 @[simp]
 theorem centralizerKerHopfIdeal_zero (T : SplitMaximalTorus R H r) :
     T.centralizerKerHopfIdeal 0 = BialgHom.centralizerHopfIdeal T.coordinateMap.hom := by
@@ -249,7 +271,7 @@ theorem centralizerKerHopfIdeal_zero (T : SplitMaximalTorus R H r) :
   exact BialgHom.centralizerHopfIdeal_mapDomainBialgHom_comp_eq_of_leftInverse T.coordinateMap.hom
     (QuotientGroup.mk' _) (kerCharacterZeroLift r) (QuotientGroup.lift_comp_mk' _ _ _)
 
-/-- The torus of the kernel of the zero character is the whole torus, so `Z_G(T_0) = Z_G(T)`. -/
+/-- The torus of the kernel of the zero character is the whole torus, so $`Z_G(T_0) = Z_G(T)`. -/
 @[simp]
 theorem centralizerKerTorusHopfIdeal_zero (T : SplitMaximalTorus R H r) :
     T.centralizerKerTorusHopfIdeal 0 = BialgHom.centralizerHopfIdeal T.coordinateMap.hom := by
@@ -273,7 +295,8 @@ theorem centralizerKerTorusHopfIdeal_zero (T : SplitMaximalTorus R H r) :
   exact BialgHom.centralizerHopfIdeal_mapDomainBialgHom_comp_eq_of_leftInverse T.coordinateMap.hom
     (kerTorusCharacterMap 0) g hgf
 
-/-- The kernel of `-α` is the kernel of `α`, so `Z_G(ker (-α)) = Z_G(ker α)`. -/
+/-- The kernel of $`-\alpha` is the kernel of {lean}`α`, so
+$`Z_G(\ker (-\alpha)) = Z_G(\ker \alpha)`. -/
 @[simp]
 theorem centralizerKerHopfIdeal_neg (T : SplitMaximalTorus R H r) (α : ULift.{u} (Fin r) →₀ ℤ) :
     T.centralizerKerHopfIdeal (-α) = T.centralizerKerHopfIdeal α := by
@@ -286,7 +309,8 @@ theorem centralizerKerHopfIdeal_neg (T : SplitMaximalTorus R H r) (α : ULift.{u
     (BialgHom.centralizerHopfIdeal_mapDomainBialgHom_mk'_comp_anti _ h.ge)
     (BialgHom.centralizerHopfIdeal_mapDomainBialgHom_mk'_comp_anti _ h.le)
 
-/-- The torus of the kernel of `-α` is that of `α`, so `Z_G(T_{-α}) = Z_G(T_α)`. -/
+/-- The torus of the kernel of $`-\alpha` is that of {lean}`α`, so
+$`Z_G(T_{-\alpha}) = Z_G(T_{\alpha})`. -/
 @[simp]
 theorem centralizerKerTorusHopfIdeal_neg (T : SplitMaximalTorus R H r)
     (α : ULift.{u} (Fin r) →₀ ℤ) :
@@ -319,8 +343,8 @@ section Lie
 variable [Module.Finite R (Bialgebra.CotangentSpace R H)]
   [Module.Projective R (Bialgebra.CotangentSpace R H)]
 
-/-- A tangent vector lies in the Lie algebra of `Z_G(ker α)` exactly when it is a sum of weight
-vectors of `T` whose weights are multiples of `α`. -/
+/-- A tangent vector lies in the Lie algebra of $`Z_G(\ker \alpha)` exactly when it is a sum of
+weight vectors of {lean}`T` whose weights are multiples of {lean}`α`. -/
 theorem cotangentLinearEquiv_mem_lieSubalgebra_centralizerKerHopfIdeal_iff
     (T : SplitMaximalTorus R H r) (α : ULift.{u} (Fin r) →₀ ℤ)
     (x : Module.Dual R (Bialgebra.CotangentSpace R H)) :
@@ -338,8 +362,9 @@ theorem cotangentLinearEquiv_mem_lieSubalgebra_centralizerKerHopfIdeal_iff
   -- `Multiplicative (ULift (Fin r) →₀ ℤ)` by definition.
   exact Iff.rfl
 
-/-- **The Lie algebra of `Z_G(ker α)` is `⨆ n : ℤ, 𝔤_{nα}`**, the sum of the weight spaces of `T`
-on the multiples of `α`, transported along cotangent duality. -/
+/-- *The Lie algebra of $`Z_G(\ker \alpha)` is
+$`\bigsqcup_{n \in \mathbb{Z}} \mathfrak{g}_{n\alpha}`*, the sum of the weight spaces of {lean}`T`
+on the multiples of {lean}`α`, transported along cotangent duality. -/
 theorem lieSubalgebra_centralizerKerHopfIdeal_toSubmodule (T : SplitMaximalTorus R H r)
     (α : ULift.{u} (Fin r) →₀ ℤ) :
     ((T.centralizerKerHopfIdeal α).lieSubalgebra (B := R)).toSubmodule =
@@ -353,8 +378,8 @@ theorem lieSubalgebra_centralizerKerHopfIdeal_toSubmodule (T : SplitMaximalTorus
     ← cotangentLinearEquiv_mem_lieSubalgebra_centralizerKerHopfIdeal_iff,
     LinearEquiv.apply_symm_apply]
 
-/-- A tangent vector lies in the Lie algebra of `Z_G(T_α)` exactly when it is a sum of weight
-vectors of `T` whose weights have a positive multiple in `ℤα`. -/
+/-- A tangent vector lies in the Lie algebra of $`Z_G(T_{\alpha})` exactly when it is a sum of
+weight vectors of {lean}`T` whose weights have a positive multiple in $`\mathbb{Z}\alpha`. -/
 theorem cotangentLinearEquiv_mem_lieSubalgebra_centralizerKerTorusHopfIdeal_iff
     (T : SplitMaximalTorus R H r) (α : ULift.{u} (Fin r) →₀ ℤ)
     (x : Module.Dual R (Bialgebra.CotangentSpace R H)) :
@@ -370,8 +395,9 @@ theorem cotangentLinearEquiv_mem_lieSubalgebra_centralizerKerTorusHopfIdeal_iff
   -- `Multiplicative (ULift (Fin r) →₀ ℤ)` by definition.
   exact Iff.rfl
 
-/-- **The Lie algebra of `Z_G(T_α)`** is the sum of the weight spaces `𝔤_χ` of `T` over the
-characters `χ` with a positive multiple in `ℤα`, transported along cotangent duality. -/
+/-- *The Lie algebra of $`Z_G(T_{\alpha})`* is the sum of the weight spaces $`\mathfrak{g}_{\chi}`
+of {lean}`T` over the characters $`\chi` with a positive multiple in $`\mathbb{Z}\alpha`,
+transported along cotangent duality. -/
 theorem lieSubalgebra_centralizerKerTorusHopfIdeal_toSubmodule (T : SplitMaximalTorus R H r)
     (α : ULift.{u} (Fin r) →₀ ℤ) :
     ((T.centralizerKerTorusHopfIdeal α).lieSubalgebra (B := R)).toSubmodule =

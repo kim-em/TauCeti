@@ -13,13 +13,16 @@ import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Central.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.FiniteType
 import TauCeti.Algebra.AlgebraicGroup.Trivial
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Candidates for the unipotent radical
 
-Let `H` be the coordinate Hopf algebra of a finite-type affine group over a field. A candidate
+Let $`H` be the coordinate Hopf algebra of a finite-type affine group over a field. A candidate
 for its unipotent radical is a connected normal smooth unipotent closed subgroup. In Hopf
-coordinates this is a normal Hopf ideal `I` whose quotient `H/I` is geometrically connected,
+coordinates this is a normal Hopf ideal $`I` whose quotient $`H/I` is geometrically connected,
 smooth, and geometrically unipotent.
 
 This file proves the boundedness step in the standard maximal-dimension construction. The
@@ -33,19 +36,19 @@ a maximal-dimension candidate contains every other one and is the unipotent radi
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.IsUnipotentRadicalCandidate`: a connected normal smooth unipotent closed
-  subgroup in coordinate-Hopf-algebra form.
-* `TauCeti.HopfIdeal.isUnipotentRadicalCandidate_augmentation`: the identity subgroup is a
+* {forward}`TauCeti.HopfIdeal.IsUnipotentRadicalCandidate`: a connected normal smooth unipotent
+  closed subgroup in coordinate-Hopf-algebra form.
+* {forward}`TauCeti.HopfIdeal.isUnipotentRadicalCandidate_augmentation`: the identity subgroup is a
   candidate.
-* `TauCeti.HopfIdeal.finrank_quotientLie_le`: the Lie dimension of a closed subgroup is bounded
-  by that of the ambient affine group.
-* `TauCeti.HopfIdeal.exists_isUnipotentRadicalCandidate_maximal_finrank_quotientLie`: existence of a
-  candidate of maximal Lie dimension.
+* {name}`TauCeti.HopfIdeal.finrank_quotientLie_le`: the Lie dimension of a closed subgroup is
+  bounded by that of the ambient affine group.
+* {forward}`TauCeti.HopfIdeal.exists_isUnipotentRadicalCandidate_maximal_finrank_quotientLie`:
+  existence of a candidate of maximal Lie dimension.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 6.42 and §§6.45–6.46.
-* A. Borel, *Linear Algebraic Groups*, §11.21.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 6.42 and §§6.45–6.46.
+* A. Borel, _Linear Algebraic Groups_, §11.21.
 
 This supplies the maximal-dimension choice used after closure of connected normal smooth unipotent
 subgroups under binary products.
@@ -65,7 +68,7 @@ namespace HopfIdeal
 
 variable {k : Type u} [Field k]
 
-/-- A Hopf ideal cuts out an **unipotent-radical candidate** when the represented closed subgroup
+/-- A Hopf ideal cuts out an *unipotent-radical candidate* when the represented closed subgroup
 is normal, geometrically connected, smooth, and geometrically unipotent.
 
 Normality is a property of the ideal in the ambient coordinate Hopf algebra. The other three

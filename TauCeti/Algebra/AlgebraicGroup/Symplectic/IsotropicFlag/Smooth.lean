@@ -9,24 +9,26 @@ public import TauCeti.Algebra.AlgebraicGroup.Symplectic.IsotropicFlag.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.Smooth
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.IsotropicFlag.Lift
 
+set_option doc.verso true
+
 /-!
 # Smoothness of the symplectic isotropic flag subgroup
 
-The standard complete isotropic flag stabilizer in `Sp₂ₘ` is smooth over every commutative
-ring. Its matrix points lift across square-zero quotients by lifting the upper-triangular
-Levi factor and the symmetric upper-unipotent block. Finite presentation follows from the
-finite set of flag equations in the smooth symplectic coordinate algebra.
+The standard complete isotropic flag stabilizer in $`\operatorname{Sp}_{2m}` is smooth over every
+commutative ring. Its matrix points lift across square-zero quotients by lifting the
+upper-triangular Levi factor and the symmetric upper-unipotent block. Finite presentation follows
+from the finite set of flag equations in the smooth symplectic coordinate algebra.
 
 This gives the smoothness condition needed to recognize the flag stabilizer as a Borel
 subgroup and to use it in a symplectic pinning. Characteristic two requires no exception.
 
 The infinitesimal criterion follows the organization of
-`TauCeti.Algebra.AlgebraicGroup.Symplectic.Smooth`.
+{module}`TauCeti.Algebra.AlgebraicGroup.Symplectic.Smooth`.
 
 ## References
 
 * SGA 3, Exposé XXII, for the split symplectic group and its Borel subgroups.
-* J. S. Milne, *Algebraic Groups* (2017), §24.6.
+* J. S. Milne, _Algebraic Groups_ (2017), §24.6.
 -/
 
 public section
@@ -59,16 +61,17 @@ private instance instFormallySmoothCoordinateHopfAlgebra :
   rw [hg, ← AlgHom.toRingHom_eq_coe, Ideal.Quotient.mkₐ_toRingHom]
   exact ht
 
-/-- The coordinate algebra of the standard complete isotropic flag stabilizer in `Sp₂ₘ`
-is smooth over every commutative base ring, in every rank. -/
+/-- The coordinate algebra of the standard complete isotropic flag stabilizer in
+$`\operatorname{Sp}_{2m}` is smooth over every commutative base ring, in every rank. -/
 instance instSmoothCoordinateHopfAlgebra :
     Algebra.Smooth R (coordinateHopfAlgebra R m) := by
   let _ : Algebra.FinitePresentation R (coordinateHopfAlgebra R m) :=
     Algebra.FinitePresentation.quotient (definingHopfIdeal_toIdeal_fg R m)
   exact ⟨inferInstance, inferInstance⟩
 
-/-- The commutative Hopf algebra representing the standard complete isotropic flag stabilizer
-in `Sp₂ₘ` satisfies the smoothness object property over every commutative base ring. -/
+/-- The commutative Hopf algebra representing the standard complete isotropic flag stabilizer in
+$`\operatorname{Sp}_{2m}` satisfies the smoothness object property over every commutative base ring.
+-/
 theorem smoothCommHopfAlgProperty_coordinateHopfAlgebra :
     smoothCommHopfAlgProperty R (coordinateHopfAlgebra R m) := by
   rw [smoothCommHopfAlgProperty_iff]

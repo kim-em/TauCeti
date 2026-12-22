@@ -7,18 +7,21 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.Translation
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right translation on the coordinate algebra of the special linear group
 
-A rational point `g` of `SLₙ` acts on the coordinate algebra by right translation,
-`(ρ_g f)(x) = f(x g)`. On the generic matrix this is right multiplication by the matrix of `g`:
-the entry `xᵢⱼ` is sent to `∑ₗ xᵢₗ gₗⱼ`.
+A rational point $`g` of $`\operatorname{SL}_n` acts on the coordinate algebra by right translation,
+$`(\rho_g f)(x) = f(x g)`. On the generic matrix this is right multiplication by the matrix of $`g`:
+the entry $`x_{ij}` is sent to $`\sum_{l} x_{il} g_{lj}`.
 
 ## Main declarations
 
-* `TauCeti.SpecialLinear.map_rightTranslationAlgHom_genericMatrix`: right translation by `g` maps
-  the generic matrix to its product with the matrix of `g`.
+* {forward}`TauCeti.SpecialLinear.map_rightTranslationAlgHom_genericMatrix`: right translation by
+  $`g` maps the generic matrix to its product with the matrix of $`g`.
 -/
 
 public section
@@ -31,8 +34,8 @@ universe u
 
 variable {R : Type u} [CommRing R] {n : ℕ}
 
-/-- **Right translation of the generic matrix.** Right translation by a rational point `g` of
-`SLₙ` multiplies the generic matrix on the right by the matrix of `g`. -/
+/-- *Right translation of the generic matrix.* Right translation by a rational point {lean}`g` of
+$`\operatorname{SL}_n` multiplies the generic matrix on the right by the matrix of {lean}`g`. -/
 theorem map_rightTranslationAlgHom_genericMatrix
     (g : WithConv (coordinateHopfAlgebra R n →ₐ[R] R)) :
     ((GeneralLinear.genericMatrix R n).map (coordinateMap R n).hom).map

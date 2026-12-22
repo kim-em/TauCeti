@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Torus.CharacterLattice.Faithful
 public import TauCeti.Algebra.AlgebraicGroup.Torus.CharacterLattice.EssentialImage
 import TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.Character.SeparableDescent
 
+set_option doc.verso true
+
 /-!
 # Tori and Galois lattices over arbitrary fields
 
@@ -23,7 +25,7 @@ a finite splitting field is needed to recover a morphism from its character map.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.23 and Corollary 12.24.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.23 and Corollary 12.24.
 -/
 
 public section

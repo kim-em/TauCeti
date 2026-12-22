@@ -11,23 +11,31 @@ public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.DiagonalTorus.Basic
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Tangent.Basic
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Diagonal.Basic
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Differential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple-coroot cocharacters of the special linear group
 
-`SpecialLinear.diagonalTorusCoordinateMap r R` parametrizes the determinant-one diagonal torus of
-`SL_{r+1}` in fundamental-weight coordinates, whose dual basis is the basis of simple coroots.
-Restricting to the `i`-th torus coordinate defines `simpleCorootCocharacter r R i :
-O(SL_{r+1}) →ₐc[R] R[T;T⁻¹]` over any commutative ring `R`, sending `u : Aˣ` on `A`-points to
-`Matrix.SpecialLinearGroup.diag2nUnit _ u` (`pointsMulEquiv_pointsHom_simpleCorootCocharacter`) and
-sending a tangent vector `d` of `𝔾ₘ` to `singleSubSingle i.castSucc i.succ _`
-(`tangentMatrix_derivationComp_simpleCorootCocharacter`). Downstream,
-`TauCeti/Algebra/AlgebraicGroup/Tangent/Lie/Sl2Triple/Cocharacter.lean` specializes `r = 1, i = 0`
-to attach the neutral cocharacter `𝔾ₘ ⟶ G` to an integrated `sl₂` triple.
+{name (full := TauCeti.SpecialLinear.diagonalTorusCoordinateMap)}`SpecialLinear.diagonalTorusCoordinateMap`
+for $`r` and $`R` parametrizes the determinant-one diagonal torus of $`\operatorname{SL}_{r+1}` in
+fundamental-weight coordinates, whose dual basis is the basis of simple coroots. Restricting to the
+$`i`-th torus coordinate defines
+{forward (full := TauCeti.SpecialLinear.simpleCorootCocharacter)}`simpleCorootCocharacter`
+$`r\ R\ i`, an $`R`-bialgebra homomorphism $`\mathcal{O}(\operatorname{SL}_{r+1}) \to R[T, T^{-1}]`,
+over any commutative ring $`R`, sending $`u : A^x` on $`A`-points to $`\operatorname{diag2nUnit}(u)`
+({forward (full := TauCeti.SpecialLinear.pointsMulEquiv_pointsHom_simpleCorootCocharacter)}`pointsMulEquiv_pointsHom_simpleCorootCocharacter`)
+and sending a tangent vector $`d` of $`\mathbb{G}_m` to
+$`\operatorname{singleSubSingle}(\operatorname{castSucc}(i), \operatorname{succ}(i), d)`
+({forward (full := TauCeti.SpecialLinear.tangentMatrix_derivationComp_simpleCorootCocharacter)}`tangentMatrix_derivationComp_simpleCorootCocharacter`).
+Downstream, {module -checked}`TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Sl2Triple.Cocharacter`
+specializes $`r = 1, i = 0` to attach the neutral cocharacter $`\mathbb{G}_m \longrightarrow G` to
+an integrated $`sl_2` triple.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Ch. 12, 21; J. E. Humphreys, *Linear Algebraic Groups*,
+* J. S. Milne, _Algebraic Groups_ (2017), Ch. 12, 21; J. E. Humphreys, _Linear Algebraic Groups_,
   §26.3.
 -/
 
@@ -42,14 +50,14 @@ universe u v
 
 variable (r : ℕ) (R : Type u) [CommRing R]
 
-/-- **The `i`-th simple-coroot cocharacter of `SL_{r+1}`**, restricting the `i`-th coordinate of
-`diagonalTorusCoordinateMap r R`. -/
+/-- *The {lean}`i`-th simple-coroot cocharacter of $`\operatorname{SL}_{r+1}`*, restricting the
+{lean}`i`-th coordinate of {lean}`diagonalTorusCoordinateMap r R`. -/
 noncomputable def simpleCorootCocharacter (i : Fin r) :
     coordinateHopfAlgebra R (r + 1) →ₐc[R] LaurentPolynomial R :=
   (diagonalTorusCoordinateMap r R).hom.cocharacter
     (FunLike.evalAddMonoidHom (ULift.{u} (Fin r) →₀ ℤ) (ULift.up i)).toMultiplicative
 
-/-- Unfolding `simpleCorootCocharacter` via `diagonalTorusCoordinateMap`. -/
+/-- Unfolding {name}`simpleCorootCocharacter` via {name}`diagonalTorusCoordinateMap`. -/
 theorem simpleCorootCocharacter_def (i : Fin r) : simpleCorootCocharacter r R i =
     (diagonalTorusCoordinateMap r R).hom.cocharacter
       (FunLike.evalAddMonoidHom (ULift.{u} (Fin r) →₀ ℤ) (ULift.up i)).toMultiplicative := by rfl
@@ -73,7 +81,9 @@ private theorem weight_eq_ite (r : ℕ) (a : Fin (r + 1)) (i : Fin r) :
   · subst h2; exact weight_succ r i
   · exact weight_of_ne h1 h2
 
-/-- On `A`-points, `simpleCorootCocharacter r R i` sends `u : Aˣ` to `diag2nUnit _ u`. -/
+/-- On {lean}`A`-points, {lean}`simpleCorootCocharacter r R i` sends $`u : A^x` to
+$`\operatorname{diag2nUnit}(u)`.
+-/
 @[simp] theorem pointsMulEquiv_pointsHom_simpleCorootCocharacter {A : Type v} [CommRing A]
     [Algebra R A] (i : Fin r) (u : Aˣ) : pointsMulEquiv (R := R) (A := A) (r + 1)
       (Cocharacter.pointsHom A (simpleCorootCocharacter r R i) u) =
@@ -106,7 +116,7 @@ private theorem weight_eq_ite (r : ℕ) (a : Fin (r + 1)) (i : Fin r) :
     simp only [↓reduceIte, one_mul]; rw [weight_eq_ite]; split_ifs <;> simp
   exact fun a b ↦ congr_fun (congr_fun (congrArg (Units.val : GL (Fin (r + 1)) A → _) hGL) a) b
 
-/-- Differential of `simpleCorootCocharacter r R i` on tangent vectors of `𝔾ₘ`. -/
+/-- Differential of {lean}`simpleCorootCocharacter r R i` on tangent vectors of $`\mathbb{G}_m`. -/
 @[simp] theorem tangentMatrix_derivationComp_simpleCorootCocharacter {B : Type v} [CommRing B]
     [Algebra R B] (i : Fin r)
     (d : Derivation R (LaurentPolynomial R) (Bialgebra.CounitAlgebra R (LaurentPolynomial R) B)) :

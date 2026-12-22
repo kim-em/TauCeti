@@ -9,13 +9,16 @@ public import Mathlib.RingTheory.Bialgebra.Hom
 public import TauCeti.Algebra.Bialgebra.ComoduleAlgebra.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Corestrict
 
+set_option doc.verso true
+
 /-!
 # Corestriction of comodule algebras
 
-A bialgebra morphism corestricts a comodule algebra by applying that morphism to the
-coefficient factor of the coaction. In particular, a quotient of a coordinate Hopf algebra
-restricts the regular action to the closed subgroup it represents. This uses the comodule
-corestriction `Comodule.Corestrict`, retaining the original algebra structure.
+A bialgebra morphism corestricts a comodule algebra by applying that morphism to the coefficient
+factor of the coaction. In particular, a quotient of a coordinate Hopf algebra restricts the regular
+action to the closed subgroup it represents. This uses the comodule corestriction
+{name (full := TauCeti.Comodule.Corestrict)}`Comodule.Corestrict`, retaining the original algebra
+structure.
 -/
 
 public section
@@ -44,7 +47,7 @@ theorem toComodule_corestrict (f : H →ₐc[R] K) :
     (Corestrict (A := A) f).toComodule = Comodule.Corestrict f.toCoalgHom := by
   rfl
 
-/-- The corestricted coaction applies `id ⊗ f` to the original coaction. -/
+/-- The corestricted coaction applies $`id \otimes f` to the original coaction. -/
 theorem corestrict_coact_apply (f : H →ₐc[R] K) (a : A) :
     letI := Corestrict (A := A) f
     Comodule.coact (R := R) (C := K) a =
@@ -54,7 +57,7 @@ theorem corestrict_coact_apply (f : H →ₐc[R] K) (a : A) :
   exact (DFunLike.congr_fun
     (Algebra.TensorProduct.toLinearMap_map (AlgHom.id R A) f.toAlgHom) _).symm
 
-/-- The corestricted algebra coaction is the original coaction followed by `id ⊗ f`. -/
+/-- The corestricted algebra coaction is the original coaction followed by $`id \otimes f`. -/
 @[simp]
 theorem corestrict_coactAlgHom (f : H →ₐc[R] K) :
     letI := Corestrict (A := A) f

@@ -9,22 +9,24 @@ public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.GraphAutomorphism
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.DiagonalTorus.Basic
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Relabel
 
+set_option doc.verso true
+
 /-!
 # The type-A graph automorphism on the standard torus
 
-The signed reverse inverse transpose automorphism of `SL_{r+1}` preserves its chosen
-diagonal torus. In fundamental-weight coordinates it reverses the `r` coordinates.
+The signed reverse inverse transpose automorphism of $`\operatorname{SL}_{r+1}` preserves its chosen
+diagonal torus. In fundamental-weight coordinates it reverses the $`r` coordinates.
 Together with the existing equations on the numbered simple-root subgroups, this
 gives the torus and root-subgroup parts of the standard pinning calculation.
 
 The calculation works over every commutative base ring, including nonreduced rings.
-It uses the matrix identity `TauCeti.typeAGraphAutomorphism_diagGL` and the standard
-weights of `TauCeti.SlStd`.
+It uses the matrix identity {name}`TauCeti.typeAGraphAutomorphism_diagGL` and the standard
+weights of {forward}`TauCeti.SlStd`.
 
 ## References
 
-* R. W. Carter, *Finite Groups of Lie Type*, §1.15.
-* R. Steinberg, *Lectures on Chevalley Groups*, §10.
+* R. W. Carter, _Finite Groups of Lie Type_, §1.15.
+* R. Steinberg, _Lectures on Chevalley Groups_, §10.
 -/
 
 public section
@@ -53,7 +55,7 @@ theorem diagonalTorusRevPerm_symm_apply (i : ULift.{u} (Fin r)) :
   simp [diagonalTorusRevPerm, Fin.revPerm_symm]
 
 /-- The graph automorphism acts on the standard diagonal torus by reversing its
-fundamental-weight coordinates. This equality holds on points over every `R`-algebra. -/
+fundamental-weight coordinates. This equality holds on points over every {lean}`R`-algebra. -/
 @[simp]
 theorem typeAGraphAutomorphism_diagonalTorusPoints
     (A : Type w) [CommRing A] [Algebra R A]

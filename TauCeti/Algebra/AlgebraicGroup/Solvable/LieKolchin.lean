@@ -24,23 +24,26 @@ import TauCeti.Algebra.Coalgebra.Comodule.Flag.Extension
 import TauCeti.Algebra.Coalgebra.Comodule.Transport
 import TauCeti.Algebra.Coalgebra.Subcomodule.Finrank
 import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Exists
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lie--Kolchin theorem
 
-Let `H` be the coordinate Hopf algebra of a reduced affine group of finite type over an
-algebraically closed field. This file proves the Lie--Kolchin theorem: if `H` has connected
+Let $`H` be the coordinate Hopf algebra of a reduced affine group of finite type over an
+algebraically closed field. This file proves the Lie--Kolchin theorem: if $`H` has connected
 spectrum and its group of rational points is solvable, then every nonzero finite-dimensional
-`H`-comodule has a weight vector, and every finite-dimensional comodule is upper
+$`H`-comodule has a weight vector, and every finite-dimensional comodule is upper
 triangularizable with characters on the diagonal.
 
 The file first proves the representation-theoretic reduction to the derived subgroup: if the
 derived closed subgroup has only unipotent points, the same conclusions hold. The abstract
-argument applies to a representation `ρ` and a normal subgroup `N` containing the commutator
-subgroup. Kolchin gives a nonzero vector fixed by `N`. The whole group preserves the space of
-`N`-fixed vectors, and its action there factors through the commutative quotient `G/N`.
+argument applies to a representation $`\rho` and a normal subgroup $`N` containing the commutator
+subgroup. Kolchin gives a nonzero vector fixed by $`N`. The whole group preserves the space of
+$`N`-fixed vectors, and its action there factors through the commutative quotient $`G/N`.
 Simultaneous triangularization of commuting operators then gives a common eigenvector. For an
-affine group, take `N` to be the points of the scheme-theoretic derived subgroup. Point
+affine group, take $`N` to be the points of the scheme-theoretic derived subgroup. Point
 separation promotes the resulting point-stable eigenline to a one-dimensional subcomodule.
 
 For a connected group, a nonzero joint weight of the abstract commutator subgroup also
@@ -48,45 +51,45 @@ supplies an ambient weight vector: the joint weight is trivial, so the action on
 space factors through a commutative quotient. The Lie--Kolchin theorem follows by induction on
 the derived length of the group of rational points. The derived closed subgroup of a reduced
 connected group is again reduced and connected, and its rational points have strictly smaller
-derived length (`TauCeti.CommHopfAlgCat.derivedSeries_points_derived_eq_bot`). A weight vector
+derived length ({name}`TauCeti.CommHopfAlgCat.derivedSeries_points_derived_eq_bot`). A weight vector
 for the derived subgroup, supplied by induction, is a joint eigenvector of the abstract
 commutator subgroup, and hence yields an ambient weight vector.
 
 ## Main declarations
 
-* `TauCeti.Comodule.hasNonzeroWeightVector_of_nonzeroJointWeight_commutator`: a commutator
+* {forward}`TauCeti.Comodule.hasNonzeroWeightVector_of_nonzeroJointWeight_commutator`: a commutator
   joint weight supplies an ambient weight vector for a connected group.
-* `TauCeti.Comodule.hasNonzeroWeightVector_of_forall_isUnipotentPoint_derived`: unipotence of the
-  derived subgroup supplies a weight vector in every nonzero finite-dimensional comodule.
-* `TauCeti.Comodule.hasNonzeroWeightVector_of_geometricallyUnipotent_derived`: the same conclusion
-  phrased using the geometric-unipotence object property.
-* `exists_basis_coefficientMatrix_isUpperTriangular_of_forall_isUnipotentPoint_derived`:
+* {forward}`TauCeti.Comodule.hasNonzeroWeightVector_of_forall_isUnipotentPoint_derived`: unipotence
+  of the derived subgroup supplies a weight vector in every nonzero finite-dimensional comodule.
+* {forward}`TauCeti.Comodule.hasNonzeroWeightVector_of_geometricallyUnipotent_derived`: the same
+  conclusion phrased using the geometric-unipotence object property.
+* {forward (full := TauCeti.Comodule.exists_basis_coefficientMatrix_isUpperTriangular_of_forall_isUnipotentPoint_derived)}`exists_basis_coefficientMatrix_isUpperTriangular_of_forall_isUnipotentPoint_derived`:
   the resulting Lie--Kolchin upper-triangular basis.
-* `exists_basis_coefficientMatrix_isUpperTriangular_of_geometricallyUnipotent_derived`:
+* {forward (full := TauCeti.Comodule.exists_basis_coefficientMatrix_isUpperTriangular_of_geometricallyUnipotent_derived)}`exists_basis_coefficientMatrix_isUpperTriangular_of_geometricallyUnipotent_derived`:
   the geometric-unipotence formulation of that basis theorem.
-* `TauCeti.Comodule.hasNonzeroWeightVector_of_isSolvable`: every nonzero finite-dimensional
+* {forward}`TauCeti.Comodule.hasNonzeroWeightVector_of_isSolvable`: every nonzero finite-dimensional
   representation of a connected solvable group has a weight vector.
-* `TauCeti.Comodule.hasNonzeroWeightVector_of_geometricallySolvable`: the same conclusion
+* {forward}`TauCeti.Comodule.hasNonzeroWeightVector_of_geometricallySolvable`: the same conclusion
   stated with the geometric connectedness and solvability object properties.
-* `TauCeti.Comodule.exists_basis_coefficientMatrix_isUpperTriangular_of_isSolvable`: **the
-  Lie--Kolchin theorem**, every finite-dimensional representation of a connected solvable group
+* {forward}`TauCeti.Comodule.exists_basis_coefficientMatrix_isUpperTriangular_of_isSolvable`: *the
+  Lie--Kolchin theorem*, every finite-dimensional representation of a connected solvable group
   is upper triangularizable.
-* `TauCeti.Comodule.exists_basis_coefficientMatrix_isUpperTriangular_first_span_of_isSolvable`:
+* {forward}`TauCeti.Comodule.exists_basis_coefficientMatrix_isUpperTriangular_first_span_of_isSolvable`:
   an upper-triangular basis whose first vector spans a prescribed one-dimensional subcomodule.
-* `exists_basis_coefficientMatrix_isUpperTriangular_of_geometricallySolvable`: the same theorem
-  stated with the geometric connectedness and solvability object properties.
-* `TauCeti.Comodule.exists_weightVector_mod_of_isSolvable`: for subrepresentations `N < O`, a
-  vector of `O` outside `N` that is a weight vector modulo `N`.
+* {forward (full := TauCeti.Comodule.exists_basis_coefficientMatrix_isUpperTriangular_of_geometricallySolvable)}`exists_basis_coefficientMatrix_isUpperTriangular_of_geometricallySolvable`:
+  the same theorem stated with the geometric connectedness and solvability object properties.
+* {forward}`TauCeti.Comodule.exists_weightVector_mod_of_isSolvable`: for subrepresentations
+  $`N < O`, a vector of $`O` outside $`N` that is a weight vector modulo $`N`.
 
-The corresponding declarations taking `I` and `hID` apply to any closed subgroup containing the
-derived subgroup.
+The corresponding declarations taking $`I` and the hypothesis hID that $`I` contains the derived
+subgroup apply to any closed subgroup containing the derived subgroup.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, Theorem 6.3.1.
-* A. Borel, *Linear Algebraic Groups*, Section 10.5.
-* J. E. Humphreys, *Linear Algebraic Groups*, Section 17.6.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, Theorem 6.3.1.
+* A. Borel, _Linear Algebraic Groups_, Section 10.5.
+* J. E. Humphreys, _Linear Algebraic Groups_, Section 17.6.
 -/
 
 public section
@@ -231,8 +234,8 @@ theorem hasNonzeroWeightVector_of_forall_isUnipotentPoint_of_le_derivedDefiningI
 finite-dimensional representation has a nonzero weight vector.
 
 This is the representation-theoretic reduction in Lie--Kolchin. The hypothesis concerns the
-coordinate algebra `H / derivedDefiningIdeal H` of the scheme-theoretic derived subgroup, not
-merely the abstract commutator subgroup of `H(k)`.
+coordinate algebra $`H / \operatorname{derivedDefiningIdeal}(H)` of the scheme-theoretic derived
+subgroup, not merely the abstract commutator subgroup of $`H(k)`.
 -/
 theorem hasNonzeroWeightVector_of_forall_isUnipotentPoint_derived
     [FiniteDimensional k M] [Nontrivial M]
@@ -286,7 +289,7 @@ theorem exists_basis_coefficientMatrix_isUpperTriangular_of_unipotentPoints_of_l
       hasNonzeroWeightVector_of_forall_isUnipotentPoint_of_le_derivedDefiningIdeal
         (M := V) I hID hI
 
-/-- **Lie--Kolchin under unipotence of the derived subgroup.** If every point of the derived
+/-- *Lie--Kolchin under unipotence of the derived subgroup.* If every point of the derived
 closed subgroup of a reduced finite-type affine group over an algebraically closed field is
 unipotent, then every finite-dimensional representation admits a basis in which its coefficient
 matrix is upper triangular, with characters on the diagonal. -/
@@ -318,7 +321,7 @@ theorem exists_basis_coefficientMatrix_isUpperTriangular_of_geometricallyUnipote
       hasNonzeroWeightVector_of_geometricallyUnipotent_of_le_derivedDefiningIdeal
         (M := V) I hID hI
 
-/-- **Geometric Lie--Kolchin reduction.** If the derived closed subgroup of a reduced
+/-- *Geometric Lie--Kolchin reduction.* If the derived closed subgroup of a reduced
 finite-type affine group over an algebraically closed field is geometrically unipotent, then every
 finite-dimensional representation admits an upper-triangular basis with characters on the
 diagonal. -/
@@ -334,8 +337,8 @@ theorem exists_basis_coefficientMatrix_isUpperTriangular_of_geometricallyUnipote
     (CommHopfAlgCat.derivedDefiningIdeal H) le_rfl hderived
 
 -- The proof is by induction on derived length; the derived subgroup decreases it by one.
-/-- If the rational points of a reduced connected affine group have derived length at most `n`,
-every nonzero finite-dimensional representation has a weight vector. -/
+/-- If the rational points of a reduced connected affine group have derived length at most
+{lean}`n`, every nonzero finite-dimensional representation has a weight vector. -/
 private theorem hasNonzeroWeightVector_of_derivedSeries_eq_bot (n : ℕ) :
     ∀ (H : Type v) [CommRing H] [HopfAlgebra k H] [Algebra.FiniteType k H] [IsReduced H]
       [ConnectedSpace (PrimeSpectrum H)],
@@ -387,7 +390,7 @@ private theorem hasNonzeroWeightVector_of_derivedSeries_eq_bot (n : ℕ) :
     exact hasNonzeroWeightVector_of_nonzeroJointWeight_commutator
       ⟨χ, (Submodule.ne_bot_iff _).mpr ⟨v, hχ, hv⟩⟩
 
-/-- **Lie--Kolchin, weight-vector form.** If the rational points of a reduced connected affine
+/-- *Lie--Kolchin, weight-vector form.* If the rational points of a reduced connected affine
 group of finite type over an algebraically closed field form a solvable group, every nonzero
 finite-dimensional representation has a nonzero weight vector: a line on which the group acts
 through a character. -/
@@ -398,7 +401,7 @@ theorem hasNonzeroWeightVector_of_isSolvable
   obtain ⟨n, hn⟩ := Group.IsSolvable.solvable (G := WithConv (H →ₐ[k] k))
   exact hasNonzeroWeightVector_of_derivedSeries_eq_bot n H hn M
 
-/-- **Lie--Kolchin, geometric weight-vector form.** Over an algebraically closed field, every
+/-- *Lie--Kolchin, geometric weight-vector form.* Over an algebraically closed field, every
 nonzero finite-dimensional representation of a reduced, geometrically connected, geometrically
 solvable affine group of finite type has a nonzero weight vector. -/
 theorem hasNonzeroWeightVector_of_geometricallySolvable
@@ -411,7 +414,7 @@ theorem hasNonzeroWeightVector_of_geometricallySolvable
   let _ : Group.IsSolvable (WithConv (H →ₐ[k] k)) := hsolv.isSolvable
   exact hasNonzeroWeightVector_of_isSolvable
 
-/-- **The Lie--Kolchin theorem.** If the rational points of a reduced connected affine group of
+/-- *The Lie--Kolchin theorem.* If the rational points of a reduced connected affine group of
 finite type over an algebraically closed field form a solvable group, every finite-dimensional
 representation admits a basis in which its coefficient matrix is upper triangular, with
 characters on the diagonal. -/
@@ -424,7 +427,7 @@ theorem exists_basis_coefficientMatrix_isUpperTriangular_of_isSolvable
   exists_basis_coefficientMatrix_isUpperTriangular_of_weight_vectors
     fun _ _ _ _ _ _ ↦ hasNonzeroWeightVector_of_isSolvable
 
-/-- **Lie--Kolchin with a prescribed first line.** A one-dimensional subcomodule of a
+/-- *Lie--Kolchin with a prescribed first line.* A one-dimensional subcomodule of a
 finite-dimensional representation of a reduced connected solvable affine group can be the
 first line of an upper-triangular basis. The remaining basis vectors lift an upper-triangular
 basis of the quotient by that line. -/
@@ -459,7 +462,7 @@ theorem exists_isGroupLikeElem_matrixCoefficient_of_isSolvable
     exists_basis_coefficientMatrix_isUpperTriangular_of_isSolvable (k := k) (H := H) (M := M)
   exact b.exists_isGroupLikeElem_matrixCoefficient_of_isUpperTriangular hb hdiag hm
 
-/-- **The Lie--Kolchin theorem for the geometric object properties.** Over an algebraically
+/-- *The Lie--Kolchin theorem for the geometric object properties.* Over an algebraically
 closed field, every finite-dimensional representation of a reduced, geometrically connected,
 geometrically solvable affine group of finite type admits a basis in which its coefficient
 matrix is upper triangular, with characters on the diagonal.
@@ -476,10 +479,10 @@ theorem exists_basis_coefficientMatrix_isUpperTriangular_of_geometricallySolvabl
   exact exists_basis_coefficientMatrix_isUpperTriangular_of_weight_vectors
     fun _ _ _ _ _ _ ↦ hasNonzeroWeightVector_of_geometricallySolvable hconn hsolv
 
-/-- **Lie--Kolchin modulo a subrepresentation.** For subrepresentations `N < O` of a
-finite-dimensional representation of a reduced connected solvable affine group, some `v ∈ O`
-outside `N` is a weight vector modulo `N`: every rational point moves `v` to a multiple of `v`
-modulo `N`, through a group-like weight. It lifts a weight vector of `O / N`. -/
+/-- *Lie--Kolchin modulo a subrepresentation.* For subrepresentations $`N < O` of a
+finite-dimensional representation of a reduced connected solvable affine group, some $`v \in O`
+outside {lean}`N` is a weight vector modulo {lean}`N`: every rational point moves $`v` to a multiple
+of $`v` modulo {lean}`N`, through a group-like weight. It lifts a weight vector of $`O / N`. -/
 theorem exists_weightVector_mod_of_isSolvable
     [FiniteDimensional k M] [ConnectedSpace (PrimeSpectrum H)]
     [Group.IsSolvable (WithConv (H →ₐ[k] k))] (N O : Subcomodule k H M)

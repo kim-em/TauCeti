@@ -9,67 +9,77 @@ public import TauCeti.Algebra.Bialgebra.ComoduleAlgebra.Galois
 public import TauCeti.Algebra.Coalgebra.Comodule.Antipode
 public import TauCeti.Algebra.Coalgebra.Comodule.TensorProduct
 public import TauCeti.RingTheory.TensorProduct.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent of relative Hopf modules along Hopf–Galois extensions
 
-Let `H` be a commutative Hopf algebra over `R` and `A` a commutative `H`-comodule algebra, so
-that the affine group scheme `G = Spec H` acts on `X = Spec A`. A **relative Hopf module** (an
-`(A, H)`-Hopf module) is an `A`-module `N` with a right `H`-comodule structure for which the
-action `A ⊗[R] N → N` is a morphism of comodules, `coact (a • n) = ∑ a₀ • n₀ ⊗ a₁ n₁`
-(`TauCeti.IsRelativeHopfModule`). It is a `G`-equivariant quasi-coherent module on `X`; for
-instance `A` is a relative Hopf module over itself.
+Let $`H` be a commutative Hopf algebra over $`R` and $`A` a commutative $`H`-comodule algebra, so
+that the affine group scheme $`G = \operatorname{Spec} H` acts on $`X = \operatorname{Spec} A`. A
+*relative Hopf module* (an $`(A, H)`-Hopf module) is an $`A`-module $`N` with a right $`H`-comodule
+structure for which the action $`A \otimes_{R} N \to N` is a morphism of comodules,
+$`\operatorname{coact}(a \cdot n) = \sum a_0 \cdot n_0 \otimes a_1 n_1`
+({forward}`TauCeti.IsRelativeHopfModule`). It is a $`G`-equivariant quasi-coherent module on $`X`;
+for instance $`A` is a relative Hopf module over itself.
 
-Let `B` be an algebra acting on `A` by coinvariants, so that `X → Spec B` is `G`-invariant. The
-**Galois map** of `N`,
+Let $`B` be an algebra acting on $`A` by coinvariants, so that $`X \to \operatorname{Spec} B` is
+$`G`-invariant. The *Galois map* of $`N`,
 
-  `A ⊗[B] N → N ⊗[R] H,  a ⊗ n ↦ a • coact n`
+  $`A \otimes_{B} N \to N \otimes_{R} H, \quad a \otimes n \mapsto a \cdot \operatorname{coact}(n)`
 
-(`TauCeti.IsRelativeHopfModule.galoisMap`), compares the pullbacks of `N` along the two
-projections `X ×_{Spec B} X ⇉ X`, transported along `X × G → X ×_{Spec B} X`,
-`(x, g) ↦ (x, x g)`. For `N = A` it is the Galois map `TauCeti.ComoduleAlgebra.galoisMap` of `A`,
-and the first theorem says that when this one is bijective, the Galois map of every relative Hopf
-module is bijective (`TauCeti.IsRelativeHopfModule.galoisMap_bijective`). Its inverse is
-`n ⊗ h ↦ ∑ β⁻¹(1 ⊗ S n₁ h) • (1 ⊗ n₀)`, where `β` is the Galois map of `A` and `S` the antipode.
+({forward}`TauCeti.IsRelativeHopfModule.galoisMap`), compares the pullbacks of $`N` along the two
+projections $`X \times_{\operatorname{Spec} B} X \rightrightarrows X`, transported along
+$`X \times G \to X \times_{\operatorname{Spec} B} X`, $`(x, g) \mapsto (x, x g)`. For $`N = A` it is
+the Galois map {name}`TauCeti.ComoduleAlgebra.galoisMap` of $`A`, and the first theorem says that
+when this one is bijective, the Galois map of every relative Hopf module is bijective
+({forward}`TauCeti.IsRelativeHopfModule.galoisMap_bijective`). Its inverse is
+$`n \otimes h \mapsto \sum \beta^{-1}(1 \otimes S(n_1) h) \cdot (1 \otimes n_0)`, where $`\beta` is
+the Galois map of $`A` and $`S` the antipode.
 
-The second theorem is the descent of relative Hopf modules. The **coinvariants**
-`N^{co H} = {n | coact n = n ⊗ 1}` form a `B`-submodule
-(`TauCeti.IsRelativeHopfModule.coinvariants`). If `A` is flat over `B` and the Galois map of `A`
-is bijective, for instance if `A` is a faithfully flat `H`-Galois extension of `B`, then
-`a ⊗ n ↦ a • n` is an isomorphism `A ⊗[B] N^{co H} ≃ N`
-(`TauCeti.IsRelativeHopfModule.baseChangeCoinvariantsEquiv`). Geometrically, every
-`G`-equivariant quasi-coherent module on a `G`-torsor `X → Y = Spec B` is the pullback of a
-quasi-coherent module on `Y`, namely of its coinvariants. By flatness, `A ⊗[B] N^{co H}` is the
-equalizer of the maps `A ⊗[B] N ⇉ A ⊗[B] (N ⊗[R] H)` induced by the coaction and by
-`n ↦ n ⊗ 1`, and the Galois map of `N` carries this equalizer onto the elements `n ⊗ 1` of
-`N ⊗[R] H`, that is, onto `N`.
+The second theorem is the descent of relative Hopf modules. The *coinvariants*
+$`N^{co H} = \{n \mid \operatorname{coact}(n) = n \otimes 1\}` form a $`B`-submodule
+({forward}`TauCeti.IsRelativeHopfModule.coinvariants`). If $`A` is flat over $`B` and the Galois map
+of $`A` is bijective, for instance if $`A` is a faithfully flat $`H`-Galois extension of $`B`, then
+$`a \otimes n \mapsto a \cdot n` is an isomorphism $`A \otimes_{B} N^{co H} \simeq N`
+({forward}`TauCeti.IsRelativeHopfModule.baseChangeCoinvariantsEquiv`). Geometrically, every
+$`G`-equivariant quasi-coherent module on a $`G`-torsor $`X \to Y = \operatorname{Spec} B` is the
+pullback of a quasi-coherent module on $`Y`, namely of its coinvariants. By flatness,
+$`A \otimes_{B} N^{co H}` is the equalizer of the maps
+$`A \otimes_{B} N \rightrightarrows A \otimes_{B} (N \otimes_{R} H)` induced by the coaction and by
+$`n \mapsto n \otimes 1`, and the Galois map of $`N` carries this equalizer onto the elements
+$`n \otimes 1` of $`N \otimes_{R} H`, that is, onto $`N`.
 
 ## Main definitions
 
-* `TauCeti.IsRelativeHopfModule`: an `A`-module with a compatible right `H`-comodule structure.
-* `TauCeti.IsRelativeHopfModule.tensorSMul`: the action `(a ⊗ h) • (n ⊗ h') = a • n ⊗ h h'`, with
-  `TauCeti.IsRelativeHopfModule.coact_smul_eq_tensorSMul`.
-* `TauCeti.IsRelativeHopfModule.galoisMap`: the Galois map `A ⊗[B] N → N ⊗[R] H`.
-* `TauCeti.IsRelativeHopfModule.coinvariants`: the `B`-submodule `N^{co H}`.
-* `TauCeti.IsRelativeHopfModule.baseChangeCoinvariantsEquiv`: the descent isomorphism
-  `A ⊗[B] N^{co H} ≃ₗ[A] N`.
+* {forward}`TauCeti.IsRelativeHopfModule`: an $`A`-module with a compatible right $`H`-comodule
+  structure.
+* {forward}`TauCeti.IsRelativeHopfModule.tensorSMul`: the action
+  $`(a \otimes h) \cdot (n \otimes h') = a \cdot n \otimes h h'`, with
+  {forward}`TauCeti.IsRelativeHopfModule.coact_smul_eq_tensorSMul`.
+* {forward}`TauCeti.IsRelativeHopfModule.galoisMap`: the Galois map
+  $`A \otimes_{B} N \to N \otimes_{R} H`.
+* {forward}`TauCeti.IsRelativeHopfModule.coinvariants`: the $`B`-submodule $`N^{co H}`.
+* {forward}`TauCeti.IsRelativeHopfModule.baseChangeCoinvariantsEquiv`: the descent isomorphism
+  $`A \otimes_{B} N^{co H} \simeq_{A} N`, an $`A`-linear equivalence.
 
 ## Main results
 
-* `TauCeti.IsRelativeHopfModule.tensor`: the tensor product of a relative Hopf module with a
-  comodule is a relative Hopf module.
-* `TauCeti.IsRelativeHopfModule.galoisMap_bijective`: the Galois map of a relative Hopf module
-  is bijective when that of `A` is.
-* `TauCeti.IsRelativeHopfModule.baseChangeCoinvariantsEquiv_tmul`: the descent isomorphism is
-  `a ⊗ n ↦ a • n`.
+* {forward}`TauCeti.IsRelativeHopfModule.tensor`: the tensor product of a relative Hopf module with
+  a comodule is a relative Hopf module.
+* {forward}`TauCeti.IsRelativeHopfModule.galoisMap_bijective`: the Galois map of a relative Hopf
+  module is bijective when that of $`A` is.
+* {forward}`TauCeti.IsRelativeHopfModule.baseChangeCoinvariantsEquiv_tmul`: the descent isomorphism
+  is $`a \otimes n \mapsto a \cdot n`.
 
 ## References
 
-* H.-J. Schneider, *Principal homogeneous spaces for arbitrary Hopf algebras*, Israel J. Math.
-  **72** (1990), 167–195, Theorem I.
-* S. Montgomery, *Hopf Algebras and Their Actions on Rings*, CBMS Regional Conference Series in
+* H.-J. Schneider, _Principal homogeneous spaces for arbitrary Hopf algebras_, Israel J. Math.
+  *72* (1990), 167–195, Theorem I.
+* S. Montgomery, _Hopf Algebras and Their Actions on Rings_, CBMS Regional Conference Series in
   Mathematics 82, AMS, 1993, §8.5 (relative Hopf modules, Theorem 8.5.6).
-* M. Takeuchi, *Relative Hopf modules — equivalences and freeness criteria*, J. Algebra **60**
+* M. Takeuchi, _Relative Hopf modules — equivalences and freeness criteria_, J. Algebra *60*
   (1979), 452–471.
 -/
 
@@ -85,13 +95,14 @@ variable (R H A N : Type*) [CommSemiring R] [Semiring H] [Bialgebra R H]
   [Semiring A] [Algebra R A] [ComoduleAlgebra R H A]
   [AddCommMonoid N] [Module R N] [Module A N] [IsScalarTower R A N] [Comodule R H N]
 
-/-- A **relative Hopf module** over a comodule algebra `A`: an `A`-module `N` with a right
-`H`-comodule structure for which the action `A ⊗[R] N → N` is a morphism of comodules, for the
-diagonal coaction `TauCeti.Comodule.tensorCoact` on `A ⊗[R] N`. That is,
-`coact (a • n) = ∑ a₀ • n₀ ⊗ a₁ n₁`. For commutative `H` and `A` it is a quasi-coherent module on
-`Spec A` which is equivariant for the action of `Spec H`. -/
+/-- A *relative Hopf module* over a comodule algebra {lean}`A`: an {lean}`A`-module {lean}`N` with a
+right {lean}`H`-comodule structure for which the action $`A \otimes_{R} N \to N` is a morphism of
+comodules, for the diagonal coaction {name}`TauCeti.Comodule.tensorCoact` on $`A \otimes_{R} N`.
+That is, $`\operatorname{coact}(a \cdot n) = \sum a_0 \cdot n_0 \otimes a_1 n_1`. For commutative
+{lean}`H` and {lean}`A` it is a quasi-coherent module on $`\operatorname{Spec} A` which is
+equivariant for the action of $`\operatorname{Spec} H`. -/
 class IsRelativeHopfModule : Prop where
-  /-- The coaction of `a • n` is `∑ a₀ • n₀ ⊗ a₁ n₁`. -/
+  /-- The coaction of $`a \cdot n` is $`\sum a_0 \cdot n_0 \otimes a_1 n_1`. -/
   coact_smul (a : A) (n : N) :
     Comodule.coact (R := R) (C := H) (a • n) =
       (TensorProduct.lift (Algebra.lsmul R R N).toLinearMap).rTensor H
@@ -112,8 +123,9 @@ instance IsRelativeHopfModule.self : IsRelativeHopfModule R H A A where
 
 -- The diagonal coaction on a tensor product is not a global instance; see `Comodule.tensor`.
 attribute [local instance] Comodule.tensor in
-/-- The tensor product `N ⊗[R] V` of a relative Hopf module `N` with a comodule `V`, with the
-diagonal coaction and the action of `A` on `N`, is a relative Hopf module. -/
+/-- The tensor product $`N \otimes_{R} V` of a relative Hopf module {lean}`N` with a comodule
+{lean}`V`, with the diagonal coaction and the action of {lean}`A` on {lean}`N`, is a relative Hopf
+module. -/
 theorem IsRelativeHopfModule.tensor (V : Type*) [IsRelativeHopfModule R H A N]
     [AddCommMonoid V] [Module R V] [Comodule R H V] :
     IsRelativeHopfModule R H A (N ⊗[R] V) where
@@ -145,12 +157,13 @@ variable {R H A B N : Type*} [CommSemiring R] [Semiring H] [Bialgebra R H]
   [Semiring A] [Algebra R A] [AddCommMonoid N] [Module R N] [Module A N] [IsScalarTower R A N]
 
 variable (R H A N) in
-/-- The action `(a ⊗ h) • (n ⊗ h') = a • n ⊗ h h'` of `A ⊗[R] H` on `N ⊗[R] H`. -/
+/-- The action $`(a \otimes h) \cdot (n \otimes h') = a \cdot n \otimes h h'` of $`A \otimes_{R} H`
+on $`N \otimes_{R} H`. -/
 noncomputable abbrev tensorSMul : A ⊗[R] H →ₗ[R] N ⊗[R] H →ₗ[R] N ⊗[R] H :=
   TensorProduct.map₂ (Algebra.lsmul R R N).toLinearMap (LinearMap.mul R H)
 
-/-- The action of `A ⊗[R] H` on `N ⊗[R] H`, written with the action of `A` on `N` and the map
-`TauCeti.Comodule.tensorCombine`. -/
+/-- The action of $`A \otimes_{R} H` on $`N \otimes_{R} H`, written with the action of {lean}`A` on
+{lean}`N` and the map {name}`TauCeti.Comodule.tensorCombine`. -/
 theorem rTensor_lsmul_tensorCombine_tmul (x : A ⊗[R] H) (y : N ⊗[R] H) :
     (TensorProduct.lift (Algebra.lsmul R R N).toLinearMap).rTensor H
         (Comodule.tensorCombine (x ⊗ₜ[R] y)) = tensorSMul R H A N x y := by
@@ -161,15 +174,15 @@ theorem rTensor_lsmul_tensorCombine_tmul (x : A ⊗[R] H) (y : N ⊗[R] H) :
 
 variable [ComoduleAlgebra R H A] [Comodule R H N] [IsRelativeHopfModule R H A N]
 
-/-- The defining identity of a relative Hopf module, through the action of `A ⊗[R] H` on
-`N ⊗[R] H`. -/
+/-- The defining identity of a relative Hopf module, through the action of $`A \otimes_{R} H` on
+$`N \otimes_{R} H`. -/
 theorem coact_smul_eq_tensorSMul (a : A) (n : N) :
     Comodule.coact (R := R) (C := H) (a • n) =
       tensorSMul R H A N (Comodule.coact (R := R) (C := H) a)
         (Comodule.coact (R := R) (C := H) n) := by
   rw [coact_smul, Comodule.tensorCoact_tmul, rTensor_lsmul_tensorCombine_tmul]
 
-/-- The coaction of a relative Hopf module is linear over the coinvariants of `A`. -/
+/-- The coaction of a relative Hopf module is linear over the coinvariants of {lean}`A`. -/
 theorem coact_smul_of_mem_coinvariants {a : A} (ha : a ∈ ComoduleAlgebra.coinvariants R H A)
     (n : N) :
     Comodule.coact (R := R) (C := H) (a • n) = a • Comodule.coact (R := R) (C := H) n := by
@@ -182,8 +195,8 @@ variable [CommSemiring B] [Algebra R B] [Algebra B A]
   (hB : ∀ b : B, algebraMap B A b ∈ ComoduleAlgebra.coinvariants R H A)
 
 variable (B N) in
-/-- The coaction of a relative Hopf module, as a `B`-linear map for an algebra `B` acting on `A`
-by coinvariants. -/
+/-- The coaction of a relative Hopf module, as a {lean}`B`-linear map for an algebra {lean}`B`
+acting on {lean}`A` by coinvariants. -/
 noncomputable def coactLinearMap : N →ₗ[B] N ⊗[R] H where
   toFun := Comodule.coact (R := R) (C := H)
   map_add' := map_add _
@@ -197,10 +210,11 @@ theorem coactLinearMap_apply (n : N) :
   (rfl)
 
 variable (B N) in
-/-- The **coinvariants** `N^{co H} = {n | coact n = n ⊗ 1}` of a relative Hopf module, the
-equalizer of the coaction and `n ↦ n ⊗ 1`, as a submodule over an algebra `B` acting on `A` by
-coinvariants. Its underlying set is the fixed subcomodule `TauCeti.Comodule.fixedSubcomodule`
-(`TauCeti.IsRelativeHopfModule.coe_coinvariants`). -/
+/-- The *coinvariants* $`N^{co H} = \{n \mid \operatorname{coact}(n) = n \otimes 1\}` of a relative
+Hopf module, the equalizer of the coaction and $`n \mapsto n \otimes 1`, as a submodule over an
+algebra {lean}`B` acting on {lean}`A` by coinvariants. Its underlying set is the fixed subcomodule
+{name}`TauCeti.Comodule.fixedSubcomodule`
+({forward}`TauCeti.IsRelativeHopfModule.coe_coinvariants`). -/
 noncomputable def coinvariants : Submodule B N :=
   LinearMap.eqLocus (coactLinearMap B N hB)
     ((TensorProduct.AlgebraTensorModule.mk R B N H).flip 1)
@@ -228,9 +242,11 @@ variable {R H A B N : Type*} [CommSemiring R] [Semiring H] [Bialgebra R H]
   (hB : ∀ b : B, algebraMap B A b ∈ ComoduleAlgebra.coinvariants R H A)
 
 variable (B N) in
-/-- The **Galois map** `A ⊗[B] N → N ⊗[R] H`, `a ⊗ n ↦ a • coact n`, of a relative Hopf module,
-for an algebra `B` acting on `A` by coinvariants. For `N = A` it is the Galois map
-`TauCeti.ComoduleAlgebra.galoisMap` of `A` (`TauCeti.IsRelativeHopfModule.galoisMap_self`). -/
+/-- The *Galois map* $`A \otimes_{B} N \to N \otimes_{R} H`,
+$`a \otimes n \mapsto a \cdot \operatorname{coact}(n)`, of a relative Hopf module, for an algebra
+{lean}`B` acting on {lean}`A` by coinvariants. For $`N = A` it is the Galois map
+{name}`TauCeti.ComoduleAlgebra.galoisMap` of {lean}`A`
+({forward}`TauCeti.IsRelativeHopfModule.galoisMap_self`). -/
 noncomputable def galoisMap : A ⊗[B] N →ₗ[A] N ⊗[R] H :=
   (coactLinearMap B N hB).liftBaseChange A
 
@@ -239,8 +255,8 @@ theorem galoisMap_tmul (a : A) (n : N) :
     galoisMap B N hB (a ⊗ₜ n) = a • Comodule.coact (R := R) (C := H) n :=
   (rfl)
 
-/-- The Galois map of `A`, as a relative Hopf module over itself, is the Galois map of the
-comodule algebra `A`. -/
+/-- The Galois map of {lean}`A`, as a relative Hopf module over itself, is the Galois map of the
+comodule algebra {lean}`A`. -/
 theorem galoisMap_self [IsScalarTower R B A] :
     galoisMap B A hB = (ComoduleAlgebra.galoisMap B hB).toLinearMap := by
   ext a
@@ -258,7 +274,7 @@ variable {R H A B N : Type*} [CommSemiring R] [CommSemiring H] [HopfAlgebra R H]
   {hB : ∀ b : B, algebraMap B A b ∈ ComoduleAlgebra.coinvariants R H A}
 
 variable (R B N) in
-/-- `(x ⊗ y) ⊗ n ↦ x ⊗ y • n`. -/
+/-- $`(x \otimes y) \otimes n \mapsto x \otimes y \cdot n`. -/
 private noncomputable abbrev actOne : (A ⊗[B] A) ⊗[R] N →ₗ[R] A ⊗[B] N :=
   ((((LinearMap.id : N →ₗ[R] N).liftBaseChange A).restrictScalars B).lTensor A ∘ₗ
     (TensorProduct.AlgebraTensorModule.assoc R B B A A N).toLinearMap).restrictScalars R
@@ -280,7 +296,8 @@ private theorem galoisMap_actOne (z : A ⊗[B] A) (n : N) :
 
 variable (hβ : Function.Bijective (ComoduleAlgebra.galoisMap B hB))
 
-/-- The inverse `A ⊗[R] H → A ⊗[B] A` of the Galois map of `A`, restricted to `H`. -/
+/-- The inverse $`A \otimes_{R} H \to A \otimes_{B} A` of the Galois map of {lean}`A`, restricted to
+{lean}`H`. -/
 private noncomputable def translation : H →ₗ[R] A ⊗[B] A :=
   ((AlgEquiv.ofBijective _ hβ).symm.toLinearMap.restrictScalars R) ∘ₗ
     (Algebra.TensorProduct.includeRight : H →ₐ[R] A ⊗[R] H).toLinearMap
@@ -293,7 +310,7 @@ private theorem galoisMap_translation (h : H) :
   exact (AlgEquiv.ofBijective _ hβ).apply_symm_apply (1 ⊗ₜ h)
 
 variable (N) in
-/-- `h ⊗ n ↦ β⁻¹(1 ⊗ h) • (1 ⊗ n)`. -/
+/-- $`h \otimes n \mapsto \beta^{-1}(1 \otimes h) \cdot (1 \otimes n)`. -/
 private noncomputable def translationAct : H ⊗[R] N →ₗ[R] A ⊗[B] N :=
   actOne R B N ∘ₗ (translation hβ).rTensor N
 
@@ -312,7 +329,8 @@ private theorem galoisMap_translationAct (t : H ⊗[R] N) :
       Comodule.mulCoact_tmul]
 
 variable (N) in
-/-- The inverse of the Galois map of `N`: `n ⊗ h ↦ ∑ β⁻¹(1 ⊗ S n₁ h) • (1 ⊗ n₀)`. -/
+/-- The inverse of the Galois map of {lean}`N`:
+$`n \otimes h \mapsto \sum \beta^{-1}(1 \otimes S(n_1) h) \cdot (1 \otimes n_0)`. -/
 private noncomputable def galoisMapInv : N ⊗[R] H →ₗ[R] A ⊗[B] N :=
   translationAct N hβ ∘ₗ (Comodule.mulCoactEquiv R H N).symm.toLinearMap
 
@@ -328,7 +346,8 @@ private theorem galoisMapInv_mulCoact (t : H ⊗[R] N) :
       LinearEquiv.coe_toLinearMap,
     LinearEquiv.symm_apply_apply]
 
-/-- For `N = A`, `translationAct` is `h ⊗ x ↦ β⁻¹(1 ⊗ h) (1 ⊗ x)`. -/
+/-- For $`N = A`, {name}`translationAct` is
+$`h \otimes x \mapsto \beta^{-1}(1 \otimes h) (1 \otimes x)`. -/
 private theorem translationAct_self_tmul (h : H) (x : A) :
     translationAct A hβ (h ⊗ₜ x) = translation hβ h * (1 ⊗ₜ x) := by
   rw [translationAct_tmul]
@@ -336,7 +355,8 @@ private theorem translationAct_self_tmul (h : H) (x : A) :
   | add z z' hz hz' => simp only [TensorProduct.add_tmul, map_add, add_mul, hz, hz']
   | tmul y y' => simp
 
-/-- The element `a ⊗ 1` of `A ⊗[B] A` is `∑ β⁻¹(1 ⊗ S a₁) (1 ⊗ a₀)`. -/
+/-- The element $`a \otimes 1` of $`A \otimes_{B} A` is
+$`\sum \beta^{-1}(1 \otimes S(a_1)) (1 \otimes a_0)`. -/
 private theorem translationAct_antipodeShear_coact (a : A) :
     translationAct A hβ
         (Comodule.antipodeShear R H A (Comodule.coact (R := R) (C := H) a ⊗ₜ 1)) =
@@ -371,9 +391,11 @@ private theorem galoisMapInv_surjective : Function.Surjective (galoisMapInv N h�
     exact key n _
 
 include hβ in
-/-- **The Galois map of a relative Hopf module is bijective** when the Galois map of `A` is.
-Geometrically: over a torsor `Spec A → Spec B` under `Spec H`, the two pullbacks of an
-equivariant module to `Spec A ×_{Spec B} Spec A` are identified through the action. -/
+/-- *The Galois map of a relative Hopf module is bijective* when the Galois map of {lean}`A` is.
+Geometrically: over a torsor $`\operatorname{Spec} A \to \operatorname{Spec} B` under
+$`\operatorname{Spec} H`, the two pullbacks of an equivariant module to
+$`\operatorname{Spec} A \times_{\operatorname{Spec} B} \operatorname{Spec} A` are identified through
+the action. -/
 theorem galoisMap_bijective : Function.Bijective (galoisMap B N hB) := by
   refine ⟨fun x x' hx ↦ ?_, fun y ↦ ⟨_, galoisMap_galoisMapInv hβ y⟩⟩
   obtain ⟨y, rfl⟩ := galoisMapInv_surjective hβ x
@@ -393,14 +415,15 @@ variable {R H A B N : Type*} [CommSemiring R] [CommSemiring H] [HopfAlgebra R H]
   {hB : ∀ b : B, algebraMap B A b ∈ ComoduleAlgebra.coinvariants R H A}
 
 omit [IsScalarTower R B A] in
-/-- The coinvariants are the equalizer of the coaction and `n ↦ n ⊗ 1`. -/
+/-- The coinvariants are the equalizer of the coaction and $`n \mapsto n \otimes 1`. -/
 private theorem exact_coinvariants :
     Function.Exact (coinvariants B N hB).subtype
       (coactLinearMap B N hB - (TensorProduct.AlgebraTensorModule.mk R B N H).flip 1) := by
   intro n
   simp [sub_eq_zero]
 
-/-- `A ⊗[B] (N ⊗[R] H) → (N ⊗[R] H) ⊗[R] H`, the Galois map on the first two factors. -/
+/-- $`A \otimes_{B} (N \otimes_{R} H) \to (N \otimes_{R} H) \otimes_{R} H`, the Galois map on the
+first two factors. -/
 private noncomputable def galoisMapRTensor : A ⊗[B] (N ⊗[R] H) →ₗ[R] (N ⊗[R] H) ⊗[R] H :=
   ((galoisMap B N hB).restrictScalars R).rTensor H ∘ₗ
     ((TensorProduct.AlgebraTensorModule.assoc R B A A N H).symm.toLinearMap.restrictScalars R)
@@ -416,8 +439,8 @@ private theorem galoisMapRTensor_injective
     (galoisMap_bijective hβ)).rTensor H).injective
   exact h.comp (TensorProduct.AlgebraTensorModule.assoc R B A A N H).symm.injective
 
-/-- The coaction on the right factor of `A ⊗[B] N`, read through the Galois map, is
-`Δ` on the last factor. -/
+/-- The coaction on the right factor of $`A \otimes_{B} N`, read through the Galois map, is
+$`\Delta` on the last factor. -/
 private theorem galoisMapRTensor_lTensor_coact (x : A ⊗[B] N) :
     galoisMapRTensor (hB := hB) ((coactLinearMap B N hB).lTensor A x) =
       (TensorProduct.assoc R N H H).symm
@@ -455,7 +478,7 @@ private theorem galoisMapRTensor_lTensor_tmulOne (x : A ⊗[B] N) :
   | tmul a n => exact galoisMapRTensor_tmul a n 1
 
 omit [IsScalarTower R B A] in
-/-- The action map `A ⊗[B] N → N` is the Galois map followed by the counit. -/
+/-- The action map $`A \otimes_{B} N \to N` is the Galois map followed by the counit. -/
 private theorem liftBaseChange_id_eq (x : A ⊗[B] N) :
     (LinearMap.id : N →ₗ[B] N).liftBaseChange A x = TensorProduct.rid R N
       ((Coalgebra.counit (R := R) (A := H)).lTensor N (galoisMap B N hB x)) := by
@@ -471,8 +494,8 @@ private theorem liftBaseChange_id_eq (x : A ⊗[B] N) :
       | tmul m c => simp [TensorProduct.smul_tmul', smul_comm a]
     simp [this]
 
-/-- An element of `A ⊗[B] N` whose Galois map is `n ⊗ 1` is equalized by the coaction and
-`n ↦ n ⊗ 1`. -/
+/-- An element of $`A \otimes_{B} N` whose Galois map is $`n \otimes 1` is equalized by the coaction
+and $`n \mapsto n \otimes 1`. -/
 private theorem lTensor_coact_eq_of_galoisMap_eq
     (hβ : Function.Bijective (ComoduleAlgebra.galoisMap B hB))
     {x : A ⊗[B] N} {n : N} (hx : galoisMap B N hB x = n ⊗ₜ 1) :
@@ -482,8 +505,8 @@ private theorem lTensor_coact_eq_of_galoisMap_eq
   rw [galoisMapRTensor_lTensor_coact, galoisMapRTensor_lTensor_tmulOne, hx, LinearMap.lTensor_tmul,
     Bialgebra.comul_one, Algebra.TensorProduct.one_def, TensorProduct.assoc_symm_tmul]
 
-/-- Conversely, the Galois map of an element of `A ⊗[B] N` equalized by the coaction and
-`n ↦ n ⊗ 1` is `n ⊗ 1`, for its image `n` under the action map. -/
+/-- Conversely, the Galois map of an element of $`A \otimes_{B} N` equalized by the coaction and
+$`n \mapsto n \otimes 1` is $`n \otimes 1`, for its image $`n` under the action map. -/
 private theorem galoisMap_eq_of_lTensor_coact_eq {x : A ⊗[B] N}
     (hx : (coactLinearMap B N hB).lTensor A x =
       ((TensorProduct.AlgebraTensorModule.mk R B N H).flip 1).lTensor A x) :
@@ -511,10 +534,10 @@ private theorem galoisMap_eq_of_lTensor_coact_eq {x : A ⊗[B] N}
 
 variable [Module.Flat B A]
 
-/-- **Descent along a Hopf–Galois extension.** If `A` is flat over an algebra `B` acting by
-coinvariants and the Galois map `A ⊗[B] A → A ⊗[R] H` is bijective, then every relative Hopf
-module `N` is the base change of its coinvariants: `a ⊗ n ↦ a • n` is an isomorphism
-`A ⊗[B] N^{co H} ≃ N`. -/
+/-- *Descent along a Hopf–Galois extension.* If {lean}`A` is flat over an algebra {lean}`B` acting
+by coinvariants and the Galois map $`A \otimes_{B} A \to A \otimes_{R} H` is bijective, then every
+relative Hopf module {lean}`N` is the base change of its coinvariants:
+$`a \otimes n \mapsto a \cdot n` is an isomorphism $`A \otimes_{B} N^{co H} \simeq N`. -/
 noncomputable def baseChangeCoinvariantsEquiv
     (hβ : Function.Bijective (ComoduleAlgebra.galoisMap B hB)) :
     A ⊗[B] coinvariants B N hB ≃ₗ[A] N :=

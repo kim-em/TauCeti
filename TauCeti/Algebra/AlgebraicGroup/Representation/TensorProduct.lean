@@ -9,19 +9,22 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.Differential
 public import TauCeti.Algebra.AlgebraicGroup.Representation.PointsAction.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.TensorProduct
 import TauCeti.Algebra.Coalgebra.Comodule.TensorProduct.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points and tangent vectors acting on a tensor product of comodules
 
-The tensor product `M ⊗ N` of two comodules over a bialgebra `H` carries the diagonal coaction
-`m ⊗ n ↦ m₀ ⊗ n₀ ⊗ m₁ n₁` (`TauCeti.Comodule.tensor`). This file computes the two actions that a
-comodule representation induces on it:
+The tensor product $`M \otimes N` of two comodules over a bialgebra $`H` carries the diagonal
+coaction $`m \otimes n \mapsto m_0 \otimes n_0 \otimes m_1 n_1` ({name}`TauCeti.Comodule.tensor`).
+This file computes the two actions that a comodule representation induces on it:
 
-* a base-valued point `g` of `H` acts **diagonally**, `g • (m ⊗ n) = g • m ⊗ g • n`, because `g`
-  is multiplicative;
-* a tangent vector `d` at the identity acts by the **Leibniz rule**,
-  `d • (m ⊗ n) = d • m ⊗ n + m ⊗ d • n`, because `d` is a derivation into the counit
-  coefficients.
+* a base-valued point $`g` of $`H` acts *diagonally*,
+  $`g \cdot (m \otimes n) = g \cdot m \otimes g \cdot n`, because $`g` is multiplicative;
+* a tangent vector $`d` at the identity acts by the *Leibniz rule*,
+  $`d \cdot (m \otimes n) = d \cdot m \otimes n + m \otimes d \cdot n`, because $`d` is a derivation
+  into the counit coefficients.
 
 The first is the statement that the comodule tensor product integrates the tensor product of
 group representations; the second, that differentiating a representation turns tensor products
@@ -29,15 +32,15 @@ of representations of the group into tensor products of representations of its L
 
 ## Main results
 
-* `TauCeti.Comodule.basePointsRepresentation_tensor_tmul`: a base-valued point acts diagonally on
-  the tensor product comodule.
-* `TauCeti.Comodule.differential_tensor_tmul`: a tangent vector acts on the tensor product
+* {forward}`TauCeti.Comodule.basePointsRepresentation_tensor_tmul`: a base-valued point acts
+  diagonally on the tensor product comodule.
+* {forward}`TauCeti.Comodule.differential_tensor_tmul`: a tangent vector acts on the tensor product
   comodule by the Leibniz rule.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.7 and I.7.11.
-* J. S. Milne, *Algebraic Groups* (2017), §§4.5 and 10.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.7 and I.7.11.
+* J. S. Milne, _Algebraic Groups_ (2017), §§4.5 and 10.
 -/
 
 public section
@@ -54,9 +57,9 @@ variable {R H V W : Type*} [CommSemiring R] [Semiring H] [HopfAlgebra R H]
 variable [AddCommMonoid V] [Module R V] [Comodule R H V]
 variable [AddCommMonoid W] [Module R W] [Comodule R H W]
 
-/-- **A point acts diagonally on a tensor product of comodules**: a base-valued point `g` of the
-Hopf algebra `H` acts on the diagonal tensor product comodule `V ⊗ W` by
-`g • (v ⊗ w) = g • v ⊗ g • w`. -/
+/-- *A point acts diagonally on a tensor product of comodules*: a base-valued point {lean}`g` of the
+Hopf algebra {lean}`H` acts on the diagonal tensor product comodule $`V \otimes W` by
+$`g \cdot (v \otimes w) = g \cdot v \otimes g \cdot w`. -/
 theorem basePointsRepresentation_tensor_tmul (g : WithConv (H →ₐ[R] R)) (v : V) (w : W) :
     basePointsRepresentation (H := H) (V ⊗[R] W) g (v ⊗ₜ w) =
       basePointsRepresentation (H := H) V g v ⊗ₜ basePointsRepresentation (H := H) W g w := by
@@ -73,8 +76,9 @@ variable {R H V W : Type*} [CommRing R] [CommRing H] [Bialgebra R H]
 variable [AddCommGroup V] [Module R V] [Comodule R H V]
 variable [AddCommGroup W] [Module R W] [Comodule R H W]
 
-/-- **The Leibniz rule for a tensor product of comodules**: a tangent vector `d` at the identity
-acts on the diagonal tensor product comodule `V ⊗ W` by `d • (v ⊗ w) = d • v ⊗ w + v ⊗ d • w`. -/
+/-- *The Leibniz rule for a tensor product of comodules*: a tangent vector {lean}`d` at the identity
+acts on the diagonal tensor product comodule $`V \otimes W` by
+$`d \cdot (v \otimes w) = d \cdot v \otimes w + v \otimes d \cdot w`. -/
 theorem differential_tensor_tmul (d : Derivation R H (Bialgebra.CounitAlgebra R H R)) (v : V)
     (w : W) :
     differential (R := R) (H := H) (M := V ⊗[R] W) d (v ⊗ₜ w) =
@@ -84,7 +88,7 @@ theorem differential_tensor_tmul (d : Derivation R H (Bialgebra.CounitAlgebra R 
   simp only [← coactComponent_apply, coactComponent_counit, LinearMap.id_apply]
 
 /-- The Leibniz rule for a tensor product of comodules, as an identity of linear maps:
-a tangent vector acts on `V ⊗ W` by `d ⊗ 1 + 1 ⊗ d`. -/
+a tangent vector acts on $`V \otimes W` by $`d \otimes 1 + 1 \otimes d`. -/
 theorem differential_tensor (d : Derivation R H (Bialgebra.CounitAlgebra R H R)) :
     differential (R := R) (H := H) (M := V ⊗[R] W) d =
       (differential (R := R) (H := H) (M := V) d).rTensor W +

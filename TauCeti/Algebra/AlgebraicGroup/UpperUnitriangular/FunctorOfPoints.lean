@@ -6,11 +6,14 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.UpperUnitriangular.Coordinate.HopfAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The functor of points of the upper-unitriangular group
 
-For a commutative ring `R`, this file identifies the convolution group of algebra-valued points
+For a commutative ring $`R`, this file identifies the convolution group of algebra-valued points
 of the upper-unitriangular coordinate Hopf algebra with the existing upper-unitriangular matrix
 group. The equivalence is natural in the commutative value algebra.
 
@@ -18,17 +21,17 @@ The construction includes empty finite index types and zero rings.
 
 ## Main declarations
 
-* `TauCeti.UpperUnitriangular.pointsMulEquiv`: its convolution points are the existing
-  `TauCeti.upperUnitriangularGroup`.
-* `TauCeti.UpperUnitriangular.pointToUpperUnitriangular_mapValue`: the point identification is
+* {forward}`TauCeti.UpperUnitriangular.pointsMulEquiv`: its convolution points are the existing
+  {name}`TauCeti.upperUnitriangularGroup`.
+* {forward}`TauCeti.UpperUnitriangular.pointToUpperUnitriangular_mapValue`: the point identification
+  is natural in the value algebra.
+* {forward}`TauCeti.UpperUnitriangular.pointsMulEquiv_mapValue`: the bundled point equivalence is
   natural in the value algebra.
-* `TauCeti.UpperUnitriangular.pointsMulEquiv_mapValue`: the bundled point equivalence is natural
-  in the value algebra.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, Section 2.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, Section 2.4.
 -/
 
 public section
@@ -104,9 +107,10 @@ noncomputable def upperUnitriangularToPoint
       ij.val.1 ij.val.2).comp
         (coordinateHopfAlgebraAlgEquiv R m).symm.toAlgHom)
 
-/-- The point associated to an upper-unitriangular matrix sends each strict-upper coordinate
-to the corresponding entry. This is the special case of `upperUnitriangularToPoint_apply_eq_aeval`
-at `MvPolynomial.X ij`, so `simp` already proves it and it is not tagged `@[simp]`. -/
+/-- The point associated to an upper-unitriangular matrix sends each strict-upper coordinate to the
+corresponding entry. This is the special case of {forward}`upperUnitriangularToPoint_apply_eq_aeval`
+at {lean}`(MvPolynomial.X ij : MvPolynomial (Index m) R)`, so {tactic}`simp` already proves it and
+it is not tagged {attr}`@[simp]`. -/
 theorem upperUnitriangularToPoint_apply_X
     (g : upperUnitriangularGroup m A) (ij : Index m) :
     (upperUnitriangularToPoint R m g).ofConv
@@ -170,14 +174,14 @@ noncomputable def pointsMulEquiv :
   right_inv := pointToUpperUnitriangular_upperUnitriangularToPoint R m
   map_mul' := pointToUpperUnitriangular_mul R m
 
-/-- The forward map of `pointsMulEquiv` is evaluation on the generic matrix. -/
+/-- The forward map of {name}`pointsMulEquiv` is evaluation on the generic matrix. -/
 @[simp low]
 theorem pointsMulEquiv_apply
     (f : WithConv (coordinateHopfAlgebra R m →ₐ[R] A)) :
     pointsMulEquiv R m f = pointToUpperUnitriangular R m f :=
   (rfl)
 
-/-- The inverse map of `pointsMulEquiv` is polynomial evaluation on strict-upper entries. -/
+/-- The inverse map of {name}`pointsMulEquiv` is polynomial evaluation on strict-upper entries. -/
 @[simp low]
 theorem pointsMulEquiv_symm_apply (g : upperUnitriangularGroup m A) :
     (pointsMulEquiv R m).symm g = upperUnitriangularToPoint R m g :=
@@ -198,8 +202,8 @@ theorem pointToUpperUnitriangular_mapValue {B : Type*} [CommRing B] [Algebra R B
     AlgHom.toRingHom_eq_coe, RingHom.coe_coe]
 
 /-- Reading a point as an upper-unitriangular matrix commutes with post-composition by a map of
-value algebras. This is `pointToUpperUnitriangular_mapValue` in the form `simp` reaches: `simp`
-rewrites `AlgHom.mapValue φ f` to `toConv (φ.comp f.ofConv)`. -/
+value algebras. This is {name}`pointToUpperUnitriangular_mapValue` in the form {tactic}`simp`
+reaches: {tactic}`simp` rewrites {lean}`AlgHom.mapValue φ f` to {lean}`toConv (φ.comp f.ofConv)`. -/
 @[simp]
 theorem pointToUpperUnitriangular_toConv_comp {B : Type*} [CommRing B] [Algebra R B]
     (φ : A →ₐ[R] B) (f : WithConv (coordinateHopfAlgebra R m →ₐ[R] A)) :

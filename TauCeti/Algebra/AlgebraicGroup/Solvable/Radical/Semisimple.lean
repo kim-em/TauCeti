@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Semisimple.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.Construction
 import TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The solvable radical and semisimplicity
@@ -18,20 +21,20 @@ and triviality of the solvable radical after base change to an algebraic closure
 
 ## Main declarations
 
-* `semisimpleCommHopfAlgProperty_iff_solvableRadicalDefiningIdeal_baseChange_eq_augmentation`:
+* {forward (full := TauCeti.semisimpleCommHopfAlgProperty_iff_solvableRadicalDefiningIdeal_baseChange_eq_augmentation)}`semisimpleCommHopfAlgProperty_iff_solvableRadicalDefiningIdeal_baseChange_eq_augmentation`:
   semisimplicity is equivalent to smoothness, geometric connectedness, and triviality of the
   geometric solvable radical.
-* `TauCeti.semisimpleCommHopfAlgProperty.solvableRadicalDefiningIdeal_eq_augmentation`: the
+* {forward}`TauCeti.semisimpleCommHopfAlgProperty.solvableRadicalDefiningIdeal_eq_augmentation`: the
   solvable radical over the ground field of a semisimple group is trivial.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Sections 6.45--6.46 and 21.10.
-* A. Borel, *Linear Algebraic Groups*, Section 11.21.
+* J. S. Milne, _Algebraic Groups_ (2017), Sections 6.45--6.46 and 21.10.
+* A. Borel, _Linear Algebraic Groups_, Section 11.21.
 
 The equivalence follows the formal pattern of
-`TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Reductive.Basic`, applied to the existing
-universal definition of semisimplicity.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Reductive.Basic`, applied to the
+existing universal definition of semisimplicity.
 -/
 
 public section

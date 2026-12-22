@@ -9,17 +9,20 @@ public import TauCeti.Algebra.AlgebraicGroup.SpecialOrthogonal.Center
 public import TauCeti.Algebra.AlgebraicGroup.SpecialOrthogonal.Semisimple
 public import TauCeti.Algebra.AlgebraicGroup.Adjoint.Basic
 
+set_option doc.verso true
+
 /-!
 # Odd-dimensional special orthogonal groups are adjoint
 
-Over a field of characteristic different from two, `SOₙ` is semisimple for `n ≥ 3`.
-In odd dimension its scheme-theoretic center is trivial, making it an adjoint semisimple group.
-This combines the semisimplicity theorem in `SpecialOrthogonal.Semisimple` with the calculation
-of universal central points in `SpecialOrthogonal.Center`.
+Over a field of characteristic different from two, $`\operatorname{SO}_n` is semisimple for
+$`n \ge 3`. In odd dimension its scheme-theoretic center is trivial, making it an adjoint semisimple
+group. This combines the semisimplicity theorem in
+{module}`TauCeti.Algebra.AlgebraicGroup.SpecialOrthogonal.Semisimple` with the calculation of
+universal central points in {module}`TauCeti.Algebra.AlgebraicGroup.SpecialOrthogonal.Center`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 21 and 24.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 21 and 24.
 -/
 
 public section
@@ -28,8 +31,8 @@ namespace TauCeti.SpecialOrthogonal
 
 universe u
 
-/-- Odd-dimensional `SOₙ`, for `n ≥ 3`, is adjoint semisimple over every field of
-characteristic different from two. -/
+/-- Odd-dimensional $`\operatorname{SO}_n`, for $`n \ge 3`, is adjoint semisimple over every field
+of characteristic different from two. -/
 theorem adjointSemisimpleCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra_of_odd
     (k : Type u) [Field k] [NeZero (2 : k)] (n : ℕ) (hn : 3 ≤ n) (hodd : Odd n) :
     adjointSemisimpleCommHopfAlgProperty k

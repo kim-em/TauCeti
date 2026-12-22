@@ -10,46 +10,50 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Conjugation
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Diagonal.TitsSystem
 import TauCeti.GroupTheory.TitsSystem.Parabolic.Normalizer
 import TauCeti.GroupTheory.GroupAction.Stabilizer.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Pointwise normalizers of closed overgroups of the upper-triangular subgroup of `SLₙ₊₁`
+# Pointwise normalizers of closed overgroups of the upper-triangular subgroup of
+$`\operatorname{SL}_{n+1}`
 
-A closed subgroup scheme of `SLₙ₊₁` containing the upper-triangular subgroup has no additional
-rational points in its normalizer: its defining Hopf ideal is fixed by conjugation by a rational
-point `g` exactly when `g` belongs to the subgroup. Equivalently, the stabilizer of that ideal
-under the rational-point conjugation action is the subgroup of rational points it cuts out. In
-particular the upper-triangular Borel subgroup of `SLₙ₊₁` is its own normalizer on rational points,
-which is the hypothesis of the classification of equivariant morphisms between quotients by
-overgroups of a Borel subgroup
-(`HopfIdeal.IsBorelOverAlgClosed.isModHom_iff_exists_eq_fppfHomogeneousQuotientSchemeMap`).
+A closed subgroup scheme of $`\operatorname{SL}_{n+1}` containing the upper-triangular subgroup has
+no additional rational points in its normalizer: its defining Hopf ideal is fixed by conjugation by
+a rational point $`g` exactly when $`g` belongs to the subgroup. Equivalently, the stabilizer of
+that ideal under the rational-point conjugation action is the subgroup of rational points it cuts
+out. In particular the upper-triangular Borel subgroup of $`\operatorname{SL}_{n+1}` is its own
+normalizer on rational points, which is the hypothesis of the classification of equivariant
+morphisms between quotients by overgroups of a Borel subgroup
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Homogeneous.Scheme.Borel")}`TauCeti.HopfIdeal.IsBorelOverAlgClosed.isModHom_iff_exists_eq_fppfHomogeneousQuotientSchemeMap`).
 
 The point subgroup is self-normalizing by the special-linear Tits system and
-`TitsSystem.normalizer_eq_of_subgroupB_le`. The converse at the level of ideals uses conjugation on
-all value algebras, not point separation, so no smoothness or reducedness assumption on the closed
-subgroup is required, even in positive characteristic. These are pointwise statements, not
-assertions about normalizer subgroup schemes.
+{name (full := TauCeti.TitsSystem.normalizer_eq_of_subgroupB_le)}`TitsSystem.normalizer_eq_of_subgroupB_le`.
+The converse at the level of ideals uses conjugation on all value algebras, not point separation, so
+no smoothness or reducedness assumption on the closed subgroup is required, even in positive
+characteristic. These are pointwise statements, not assertions about normalizer subgroup schemes.
 
 The statements hold over every field, including the fields with two and three elements: the Tits
 system is built from the monomial matrices.
 
 ## Main declarations
 
-* `TauCeti.SpecialLinear.UpperTriangular.normalizer_quotientPointsSubgroup`: the rational points
-  of a closed overgroup of the upper-triangular subgroup form a self-normalizing subgroup.
-* `TauCeti.SpecialLinear.UpperTriangular.conjugate_eq_self_iff`: a rational point fixes the
+* {forward}`TauCeti.SpecialLinear.UpperTriangular.normalizer_quotientPointsSubgroup`: the rational
+  points of a closed overgroup of the upper-triangular subgroup form a self-normalizing subgroup.
+* {forward}`TauCeti.SpecialLinear.UpperTriangular.conjugate_eq_self_iff`: a rational point fixes the
   defining ideal of such an overgroup exactly when it is one of its rational points.
-* `TauCeti.SpecialLinear.UpperTriangular.stabilizer_eq_quotientPointsSubgroup`: the same statement
-  for the conjugation action on Hopf ideals.
-* `TauCeti.SpecialLinear.UpperTriangular.conjugate_eq_conjugate_iff_inv_mul_mem`: two rational
-  conjugates of such an overgroup coincide exactly when the conjugating points lie in the same
-  coset of its rational points.
+* {forward}`TauCeti.SpecialLinear.UpperTriangular.stabilizer_eq_quotientPointsSubgroup`: the same
+  statement for the conjugation action on Hopf ideals.
+* {forward}`TauCeti.SpecialLinear.UpperTriangular.conjugate_eq_conjugate_iff_inv_mul_mem`: two
+  rational conjugates of such an overgroup coincide exactly when the conjugating points lie in the
+  same coset of its rational points.
 
 ## References
 
-* T. A. Springer, *Linear Algebraic Groups*, second edition (1998), §8.3.
-* J. S. Milne, *Algebraic Groups* (2017), Corollary 17.49.
+* T. A. Springer, _Linear Algebraic Groups_, second edition (1998), §8.3.
+* J. S. Milne, _Algebraic Groups_ (2017), Corollary 17.49.
 * The argument is the special-linear counterpart of
-  `TauCeti.Algebra.AlgebraicGroup.GeneralLinear.UpperTriangular.Normalizer`.
+  {module -checked}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.UpperTriangular.Normalizer`.
 -/
 
 public section
@@ -62,7 +66,8 @@ variable {k : Type u} [Field k] {n : ℕ}
 variable (I : HopfIdeal k (SpecialLinear.coordinateHopfAlgebra k (n + 1)))
 
 /-- The rational-point subgroup of any closed overgroup of the upper-triangular subgroup of
-`SLₙ₊₁` is self-normalizing. No reducedness hypothesis on the subgroup scheme is needed. -/
+$`\operatorname{SL}_{n+1}` is self-normalizing. No reducedness hypothesis on the subgroup scheme is
+needed. -/
 theorem normalizer_quotientPointsSubgroup (hI : I ≤ definingHopfIdeal k (n + 1)) :
     Subgroup.normalizer
         (CommHopfAlgCat.quotientPointsSubgroup (SpecialLinear.coordinateHopfAlgebra k (n + 1)) I
@@ -82,7 +87,7 @@ theorem normalizer_quotientPointsSubgroup (hI : I ≤ definingHopfIdeal k (n + 1
   rw [Subgroup.map_equiv_normalizer_eq, (slTitsSystem k n).normalizer_eq_of_subgroupB_le hB]
 
 /-- A rational point fixes the defining ideal of a closed overgroup of the upper-triangular
-subgroup of `SLₙ₊₁` exactly when it belongs to that closed subgroup. -/
+subgroup of $`\operatorname{SL}_{n+1}` exactly when it belongs to that closed subgroup. -/
 theorem conjugate_eq_self_iff (hI : I ≤ definingHopfIdeal k (n + 1))
     (g : WithConv (SpecialLinear.coordinateHopfAlgebra k (n + 1) →ₐ[k] k)) :
     I.conjugate g = I ↔
@@ -91,7 +96,8 @@ theorem conjugate_eq_self_iff (hI : I ≤ definingHopfIdeal k (n + 1))
   HopfIdeal.conjugate_eq_self_iff_of_normalizer_eq (normalizer_quotientPointsSubgroup I hI) g
 
 /-- Under rational-point conjugation, the stabilizer of the ideal of a closed overgroup of the
-upper-triangular subgroup of `SLₙ₊₁` is precisely its subgroup of rational points. -/
+upper-triangular subgroup of $`\operatorname{SL}_{n+1}` is precisely its subgroup of rational
+points. -/
 theorem stabilizer_eq_quotientPointsSubgroup (hI : I ≤ definingHopfIdeal k (n + 1)) :
     MulAction.stabilizer (WithConv (SpecialLinear.coordinateHopfAlgebra k (n + 1) →ₐ[k] k)) I =
       CommHopfAlgCat.quotientPointsSubgroup (SpecialLinear.coordinateHopfAlgebra k (n + 1)) I
@@ -99,10 +105,10 @@ theorem stabilizer_eq_quotientPointsSubgroup (hI : I ≤ definingHopfIdeal k (n 
   HopfIdeal.stabilizer_eq_quotientPointsSubgroup_of_normalizer_eq
     (normalizer_quotientPointsSubgroup I hI)
 
-/-- Two rational conjugates of a closed overgroup of the upper-triangular subgroup of `SLₙ₊₁`
-coincide exactly when the conjugating points agree modulo its rational points. For the
-upper-triangular subgroup itself, the conjugates `g B g⁻¹` are thus indexed by the cosets
-`g B(k)`. -/
+/-- Two rational conjugates of a closed overgroup of the upper-triangular subgroup of
+$`\operatorname{SL}_{n+1}` coincide exactly when the conjugating points agree modulo its rational
+points. For the upper-triangular subgroup itself, the conjugates $`g B g^{-1}` are thus indexed by
+the cosets $`g B(k)`. -/
 theorem conjugate_eq_conjugate_iff_inv_mul_mem (hI : I ≤ definingHopfIdeal k (n + 1))
     (g h : WithConv (SpecialLinear.coordinateHopfAlgebra k (n + 1) →ₐ[k] k)) :
     I.conjugate g = I.conjugate h ↔

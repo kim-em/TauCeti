@@ -12,6 +12,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.Lie
 import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Adjoint.Quotient
 import TauCeti.Algebra.AlgebraicGroup.Smooth.CharZero
 
+set_option doc.verso true
+
 /-!
 # Normal subgroups with solvable Lie algebra
 
@@ -24,15 +26,16 @@ For a connected ambient group, the Lie algebra of its solvable radical is exactl
 radical of its Lie algebra. This comparison links group-theoretic semisimplicity with
 Lie-algebra semisimplicity and Cartan's criterion.
 
-This is the passage from a normal subgroup realizing a solvable Lie ideal to containment
-of that ideal in `Lie(R(G))`. It uses the solvable-Lie-algebra criterion from `Solvable.Lie`,
-the invariance of the Lie algebra under passage to the identity component, and the universal
-property of the group radical. Smoothness follows from Cartier's theorem.
+This is the passage from a normal subgroup realizing a solvable Lie ideal to containment of that
+ideal in $`\operatorname{Lie}(R(G))`. It uses the solvable-Lie-algebra criterion from
+{module}`TauCeti.Algebra.AlgebraicGroup.Solvable.Lie`, the invariance of the Lie algebra under
+passage to the identity component, and the universal property of the group radical. Smoothness
+follows from Cartier's theorem.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 10 and 22.
-* J. E. Humphreys, *Linear Algebraic Groups*, §13.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 10 and 22.
+* J. E. Humphreys, _Linear Algebraic Groups_, §13.
 -/
 
 public section

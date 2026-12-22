@@ -7,31 +7,37 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.FiniteType.CommHopfAlgCat
 public import TauCeti.Algebra.AlgebraicGroup.FunctorOfPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trivial affine group
 
 This file records the functor-of-points calculation for the trivial affine group scheme. Its
-coordinate Hopf algebra is the base ring `R`, with Mathlib's canonical Hopf algebra structure
-on `R` over itself. For every commutative `R`-algebra `A`, there is exactly one `R`-algebra
-homomorphism `R →ₐ[R] A`, namely `Algebra.ofId R A`; consequently the convolution group of
-`A`-points is the one-element group `PUnit`.
+coordinate Hopf algebra is the base ring $`R`, with Mathlib's canonical Hopf algebra structure on
+$`R` over itself. For every commutative $`R`-algebra $`A`, there is exactly one $`R`-algebra
+homomorphism
+{lean}`∀ (R A : Type) [CommSemiring R] [CommSemiring A] [Algebra R A], Subsingleton (R →ₐ[R] A)`,
+namely {name}`Algebra.ofId` applied to $`R` and $`A`; consequently the convolution group of
+$`A`-points is the one-element group {name}`PUnit`.
 
-The scheme `Spec R` over `Spec R` represents the trivial group-valued functor and is the
-terminal affine group scheme over `R`.
+The scheme $`\operatorname{Spec} R` over $`\operatorname{Spec} R` represents the trivial
+group-valued functor and is the terminal affine group scheme over $`R`.
 
 ## Main declarations
 
-* `TauCeti.TrivialGroup.finiteTypeCoordinateHopfAlgebra`: the coordinate Hopf algebra `R` of the
-  trivial group, as a finite-type Hopf algebra.
-* `TauCeti.TrivialGroup.pointsMulEquiv`: the convolution group of points is `PUnit`.
-* `TauCeti.TrivialGroup.pointsMulEquiv_mapValue`: the equivalence is natural in the value
+* {forward}`TauCeti.TrivialGroup.finiteTypeCoordinateHopfAlgebra`: the coordinate Hopf algebra $`R`
+  of the trivial group, as a finite-type Hopf algebra.
+* {forward}`TauCeti.TrivialGroup.pointsMulEquiv`: the convolution group of points is {name}`PUnit`.
+* {forward}`TauCeti.TrivialGroup.pointsMulEquiv_mapValue`: the equivalence is natural in the value
   algebra.
 
 ## References
 
-This uses Mathlib's `Algebra.ofId`, its `Subsingleton (R →ₐ[R] A)` instance, and the
-canonical Hopf algebra structure on `R` over itself from `Mathlib.RingTheory.HopfAlgebra.Basic`.
+This uses Mathlib's {name}`Algebra.ofId`, its instance {name}`Algebra.subsingleton_id` (there is at
+most one $`R`-algebra map $`R \to A`), and the canonical Hopf algebra
+structure on $`R` over itself from {module}`Mathlib.RingTheory.HopfAlgebra.Basic`.
 -/
 
 public section
@@ -49,7 +55,7 @@ section Semiring
 
 variable [Semiring A] [Algebra R A]
 
-/-- The underlying algebra map of a convolution point out of the base ring is `Algebra.ofId`.
+/-- The underlying algebra map of a convolution point out of the base ring is {name}`Algebra.ofId`.
 The value algebra need not be commutative. -/
 @[simp]
 theorem ofConv_eq_ofId (f : WithConv (R →ₐ[R] A)) :
@@ -83,21 +89,22 @@ namespace TrivialGroup
 
 /-- The functor of points of the trivial affine group is the one-element group.
 
-The source is the convolution group of `R`-algebra maps out of the Hopf algebra `R`; since
-there is only one such algebra map, the convolution group is multiplicatively equivalent to
-`PUnit`. -/
+The source is the convolution group of {lean}`R`-algebra maps out of the Hopf algebra {lean}`R`;
+since there is only one such algebra map, the convolution group is multiplicatively equivalent to
+{name}`PUnit`. -/
 noncomputable def pointsMulEquiv : WithConv (R →ₐ[R] A) ≃* PUnit.{1} :=
   letI : Unique (R →ₐ[R] A) :=
     { default := Algebra.ofId R A, uniq _ := Subsingleton.elim _ _ }
   MulEquiv.ofUnique
 
-/-- The equivalence sends every convolution point to the unique element of `PUnit`. -/
+/-- The equivalence sends every convolution point to the unique element of {name}`PUnit`. -/
 @[simp]
 theorem pointsMulEquiv_apply (f : WithConv (R →ₐ[R] A)) :
     pointsMulEquiv (R := R) (A := A) f = PUnit.unit :=
   Subsingleton.elim _ _
 
-/-- The inverse equivalence sends the unique element of `PUnit` to `Algebra.ofId R A`. -/
+/-- The inverse equivalence sends the unique element of {name}`PUnit` to {lean}`Algebra.ofId R A`.
+-/
 @[simp]
 theorem pointsMulEquiv_symm_apply (u : PUnit.{1}) :
     (pointsMulEquiv (R := R) (A := A)).symm u = toConv (Algebra.ofId R A) :=
@@ -123,8 +130,8 @@ theorem mapValue_pointsMulEquiv_symm_apply (φ : A →ₐ[R] B) (u : PUnit.{1}) 
 
 end Naturality
 
-/-- The coordinate Hopf algebra `K` of the trivial affine group over `K`, as a finite-type Hopf
-algebra. -/
+/-- The coordinate Hopf algebra {lean}`K` of the trivial affine group over {lean}`K`, as a
+finite-type Hopf algebra. -/
 noncomputable abbrev finiteTypeCoordinateHopfAlgebra (K : Type u) [CommRing K] :
     FiniteTypeCommHopfAlgCat.{u, u} K :=
   FiniteTypeCommHopfAlgCat.of K K

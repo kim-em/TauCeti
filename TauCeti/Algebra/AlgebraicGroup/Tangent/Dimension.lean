@@ -9,37 +9,40 @@ public import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.RingTheory.SimpleModule.InjectiveProjective
 import Mathlib.RingTheory.TensorProduct.Finite
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Cotangent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimensions of tangent Lie algebras
 
-For an affine monoid over a field, the tangent Lie algebra is the linear dual of the
-augmentation cotangent space. This file records the resulting equality of their `Module.finrank`
-values and shows that the tangent Lie algebra of a finite-type affine monoid is finite-dimensional.
-Without a finiteness hypothesis, this equality uses Mathlib's convention that the `finrank` of an
-infinite-dimensional space is zero.
+For an affine monoid over a field, the tangent Lie algebra is the linear dual of the augmentation
+cotangent space. This file records the resulting equality of their {name}`Module.finrank` values and
+shows that the tangent Lie algebra of a finite-type affine monoid is finite-dimensional. Without a
+finiteness hypothesis, this equality uses Mathlib's convention that the
+{name (full := Module.finrank)}`finrank` of an infinite-dimensional space is zero.
 
 When the cotangent space is finite-dimensional, tangent vectors with values in an extension field
-`K` are the scalar extension of base-field tangent vectors; projectivity is automatic over a
-field. Consequently their dimension over `K` is the dimension of the original tangent space over
-`k`:
+$`K` are the scalar extension of base-field tangent vectors; projectivity is automatic over a
+field. Consequently their dimension over $`K` is the dimension of the original tangent space over
+$`k`:
 
-```text
+```
 dim_K Lie(G)(K) = dim_k Lie(G)(k).
 ```
 
 ## Main declarations
 
-* `Derivation.finrank_eq_finrank_cotangentSpace`: tangent and cotangent `finrank` values
-  agree.
-* `Derivation.instFiniteDimensionalDerivationCounitAlgebra`: tangent spaces with
+* {forward}`Derivation.finrank_eq_finrank_cotangentSpace`: tangent and cotangent
+  {name (full := Module.finrank)}`finrank` values agree.
+* {forward}`Derivation.instFiniteDimensionalDerivationCounitAlgebra`: tangent spaces with
   coefficient-field values are finite-dimensional when the augmentation cotangent space is.
-* `Derivation.finrank_tangent_baseChange`: tangent dimension is invariant under extension
+* {forward}`Derivation.finrank_tangent_baseChange`: tangent dimension is invariant under extension
   of the coefficient field.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§10 and 12.
+* J. S. Milne, _Algebraic Groups_ (2017), §§10 and 12.
 -/
 
 public section
@@ -56,8 +59,9 @@ variable {k : Type u} [Field k]
 variable {H : Type v} [CommRing H] [Bialgebra k H]
 
 /-- The augmentation cotangent space and tangent Lie algebra at the identity have the same
-`Module.finrank` over the base field. Without a finiteness hypothesis, this is an equality in
-Mathlib's finite-rank convention, where infinite-dimensional spaces have `finrank` zero. -/
+{name}`Module.finrank` over the base field. Without a finiteness hypothesis, this is an equality in
+Mathlib's finite-rank convention, where infinite-dimensional spaces have
+{name (full := Module.finrank)}`finrank` zero. -/
 @[simp]
 theorem finrank_eq_finrank_cotangentSpace :
     Module.finrank k
@@ -79,11 +83,12 @@ noncomputable instance instFiniteDimensionalDerivationCounitAlgebra
   exact Module.Finite.equiv
     (tangentScalarExtensionEquiv (R := k) (A := H) (B := K))
 
-/-- **Tangent dimension is invariant under extension of the coefficient field.**
+/-- *Tangent dimension is invariant under extension of the coefficient field.*
 
-Here `Derivation k H (CounitAlgebra k H K)` is the `K`-valued tangent space of the affine
-monoid represented by `H`. This holds without finiteness of the augmentation cotangent space,
-in Mathlib's finite-rank convention, where infinite-dimensional spaces have `finrank` zero. -/
+Here {lean}`Derivation k H (Bialgebra.CounitAlgebra k H K)` is the {lean}`K`-valued tangent space of
+the affine monoid represented by {lean}`H`. This holds without finiteness of the augmentation
+cotangent space, in Mathlib's finite-rank convention, where infinite-dimensional spaces have
+{name (full := Module.finrank)}`finrank` zero. -/
 @[simp]
 theorem finrank_tangent_baseChange :
     Module.finrank K

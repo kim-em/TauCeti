@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Scheme
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear maps of split-torus character lattices
@@ -16,18 +19,20 @@ monomial map prescribed by the images of the standard basis characters.
 
 ## Main definitions
 
-* `TauCeti.SplitTorus.characterMapOfLinearMap`: the homomorphism of character groups induced by
-  an integral linear map between coordinate lattices.
-* `TauCeti.SplitTorus.ofLinearMap`: the resulting contravariant morphism of split tori.
-* `TauCeti.SplitTorus.powEnd`: the coordinatewise integer power endomorphism of a split torus.
+* {forward}`TauCeti.SplitTorus.characterMapOfLinearMap`: the homomorphism of character groups
+  induced by an integral linear map between coordinate lattices.
+* {forward}`TauCeti.SplitTorus.ofLinearMap`: the resulting contravariant morphism of split tori.
+* {forward}`TauCeti.SplitTorus.powEnd`: the coordinatewise integer power endomorphism of a split
+  torus.
 
 ## Main results
 
-* `TauCeti.SplitTorus.characterMapOfLinearMap_injective`: an injective lattice map induces an
-  injective map of character groups.
-* `TauCeti.SplitTorus.schemePointsMulEquiv_ofLinearMap`: the induced map on points is the Laurent
-  monomial specified by the image of a basis character.
-* `TauCeti.SplitTorus.schemePointsMulEquiv_powEnd`: `powEnd n` raises every coordinate to `n`.
+* {forward}`TauCeti.SplitTorus.characterMapOfLinearMap_injective`: an injective lattice map induces
+  an injective map of character groups.
+* {forward}`TauCeti.SplitTorus.schemePointsMulEquiv_ofLinearMap`: the induced map on points is the
+  Laurent monomial specified by the image of a basis character.
+* {forward}`TauCeti.SplitTorus.schemePointsMulEquiv_powEnd`:
+  {name (full := TauCeti.SplitTorus.powEnd)}`powEnd` $`n` raises every coordinate to $`n`.
 -/
 
 public section
@@ -52,8 +57,8 @@ noncomputable def characterMapOfLinearMap (f : (sigma → ℤ) →ₗ[ℤ] (tau 
     ((Finsupp.linearEquivFunOnFinite ℤ ℤ tau).symm.toLinearMap.comp
       (f.comp (Finsupp.linearEquivFunOnFinite ℤ ℤ sigma).toLinearMap)).toAddMonoidHom
 
-/-- The additive representative of `characterMapOfLinearMap f` is obtained by transporting
-`f` across the finite-support/function equivalence. -/
+/-- The additive representative of {lean}`characterMapOfLinearMap f` is obtained by transporting
+{lean}`f` across the finite-support/function equivalence. -/
 @[simp]
 theorem characterMapOfLinearMap_ofAdd (f : (sigma → ℤ) →ₗ[ℤ] (tau → ℤ))
     (x : sigma →₀ ℤ) :
@@ -99,7 +104,7 @@ noncomputable def characterGroupMapOfLinearMap (f : (sigma → ℤ) →ₗ[ℤ] 
     characterGroup sigma ⟶ characterGroup tau :=
   FGCommGrpCat.ofHom (characterMapOfLinearMap f)
 
-/-- The underlying monoid homomorphism of `characterGroupMapOfLinearMap`. -/
+/-- The underlying monoid homomorphism of {name}`characterGroupMapOfLinearMap`. -/
 @[simp]
 theorem hom_hom_characterGroupMapOfLinearMap
     (f : (sigma → ℤ) →ₗ[ℤ] (tau → ℤ)) :
@@ -130,9 +135,9 @@ theorem characterGroupMapOfLinearMap_id :
   apply FGCommGrpCat.hom_ext
   simp
 
-/-- **The contravariant split-torus morphism induced by an integral map of coordinate character
-lattices.** If `f : X^*(T_sigma) → X^*(T_tau)`, then `ofLinearMap R f` is the corresponding
-morphism `T_tau → T_sigma`. -/
+/-- *The contravariant split-torus morphism induced by an integral map of coordinate character
+lattices.* If $`f : X^*(T_\sigma) \to X^*(T_\tau)`, then {lean}`ofLinearMap R f` is the
+corresponding morphism $`T_\tau \to T_\sigma`. -/
 noncomputable def ofLinearMap (R : Type u) [CommRing R]
     (f : (sigma → ℤ) →ₗ[ℤ] (tau → ℤ)) :
     groupScheme R tau ⟶ groupScheme R sigma :=
@@ -159,8 +164,8 @@ theorem ofLinearMap_id :
   rw [ofLinearMap, characterGroupMapOfLinearMap_id,
     DiagonalizableGroup.groupSchemeMap_id]
 
-/-- On scheme-valued points, `ofLinearMap R f` is the Laurent monomial map prescribed by the
-images under `f` of the standard basis characters. -/
+/-- On scheme-valued points, {lean}`ofLinearMap R f` is the Laurent monomial map prescribed by the
+images under {lean}`f` of the standard basis characters. -/
 @[simp]
 theorem schemePointsMulEquiv_ofLinearMap
     (f : (sigma → ℤ) →ₗ[ℤ] (tau → ℤ))
@@ -183,7 +188,7 @@ theorem schemePointsMulEquiv_ofLinearMap
   rw [freeAbelianCharEquiv.symm_apply_apply] at h
   simpa only [schemePointsMulEquiv_eq_freeAbelianCharEquiv] using h
 
-/-- The coordinatewise `n`-th power endomorphism of a split torus. -/
+/-- The coordinatewise {lean}`n`-th power endomorphism of a split torus. -/
 noncomputable def powEnd (R : Type u) [CommRing R] (sigma : Type u) [Finite sigma] (n : ℤ) :
     groupScheme R sigma ⟶ groupScheme R sigma :=
   ofLinearMap R (n • LinearMap.id)
@@ -215,7 +220,8 @@ private theorem smul_linearMap_id_apply_single [DecidableEq sigma] (n : ℤ) (i 
   ext j
   simp [Pi.single_apply]
 
-/-- On scheme-valued points, `powEnd n` raises every coordinate to the integer power `n`. -/
+/-- On scheme-valued points, {name (full := TauCeti.SplitTorus.powEnd)}`powEnd` $`n` raises every
+coordinate to the integer power {lean}`n`. -/
 @[simp]
 theorem schemePointsMulEquiv_powEnd (n : ℤ)
     (p : (Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of R)) ⟶

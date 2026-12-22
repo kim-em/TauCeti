@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Adjoint.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Cotangent
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Representation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjoint action on the cotangent-dual Lie algebra
@@ -18,17 +21,17 @@ convolution conjugation, so it preserves the Lie bracket.
 
 ## Main declarations
 
-* `Derivation.adjointLieEquiv`: every algebra-valued point acts by Lie algebra
+* {forward}`Derivation.adjointLieEquiv`: every algebra-valued point acts by Lie algebra
   automorphisms on the scalar-extended tangent space.
-* `Derivation.adjointActionHom_bracket`: the established adjoint action preserves brackets.
-* `Derivation.endOfPoint_adjointComodule_bracket`: so does the point action of the adjoint
+* {forward}`Derivation.adjointActionHom_bracket`: the established adjoint action preserves brackets.
+* {forward}`Derivation.endOfPoint_adjointComodule_bracket`: so does the point action of the adjoint
   comodule.
-* `Derivation.endOfPoint_adjointComodule_comp_baseChange_ad`: a point fixing `x` commutes with
-  `ad x`.
+* {forward}`Derivation.endOfPoint_adjointComodule_comp_baseChange_ad`: a point fixing $`x` commutes
+  with $`\operatorname{ad}(x)`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §10.a and item 10.20.
+* J. S. Milne, _Algebraic Groups_ (2017), §10.a and item 10.20.
 -/
 
 public section
@@ -74,8 +77,9 @@ theorem endOfPoint_adjointComodule_bracket
     adjointComodule_endOfPoint_eq_adjointActionHom, adjointComodule_endOfPoint_eq_adjointActionHom,
     adjointActionHom_bracket]
 
-/-- A point of the adjoint comodule that fixes `1 ⊗ x` commutes with the base change of `ad x`,
-since it preserves brackets and the base change of `ad x` is the bracket with `1 ⊗ x`. -/
+/-- A point of the adjoint comodule that fixes $`1 \otimes x` commutes with the base change of
+$`\operatorname{ad}(x)`, since it preserves brackets and the base change of $`\operatorname{ad}(x)`
+is the bracket with $`1 \otimes x`. -/
 theorem endOfPoint_adjointComodule_comp_baseChange_ad
     (A : CommAlgCat.{w} R) (g : HopfAlgebra.points (H := H) A)
     (x : Module.Dual R (Bialgebra.CotangentSpace R H))

@@ -12,23 +12,25 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.UnipotentGener
 import Mathlib.RingTheory.Localization.Away.Basic
 import TauCeti.RingTheory.Spectrum.Prime.Topology
 
+set_option doc.verso true
+
 /-!
 # Geometric connectedness of the symplectic flag stabilizer
 
-The standard complete isotropic flag stabilizer in `Sp₂ₘ` is geometrically connected
-over every field. Its matrices have the form `[A, A S; 0, (A⁻¹)ᵀ]`, where `A` is
-invertible upper triangular and `S` is symmetric. Polynomial coordinates for `A` and
-`S`, localized at `det A`, give a domain containing the flag coordinate algebra as
-a retract. This works in characteristic two because symmetric matrices are
-parametrized by their upper triangle, without dividing by two.
+The standard complete isotropic flag stabilizer in $`\operatorname{Sp}_{2m}` is geometrically
+connected over every field. Its matrices have the form
+$`\begin{pmatrix} A & A S \\ 0 & (A^{-1})^{T} \end{pmatrix}`, where $`A` is invertible upper
+triangular and $`S` is symmetric. Polynomial coordinates for $`A` and $`S`, localized at $`\det A`,
+give a domain containing the flag coordinate algebra as a retract. This works in characteristic two
+because symmetric matrices are parametrized by their upper triangle, without dividing by two.
 
 The coordinate-ring retraction argument follows
-`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.UpperTriangular.Connected`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.UpperTriangular.Connected`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §24.6.
-* T. A. Springer, *Linear Algebraic Groups*, §6.2.
+* J. S. Milne, _Algebraic Groups_ (2017), §24.6.
+* T. A. Springer, _Linear Algebraic Groups_, §6.2.
 -/
 
 public section
@@ -286,8 +288,8 @@ private theorem triangularMatrix_det_ne_zero [Nontrivial R] :
   rw [map_zero, AlgHom.map_det, AlgHom.mapMatrix_apply, hmatrix, Matrix.det_one] at h
   exact one_ne_zero h
 
-/-- The standard complete isotropic flag stabilizer of `Sp₂ₘ` is geometrically connected
-over every field, including characteristic two and rank zero. -/
+/-- The standard complete isotropic flag stabilizer of $`\operatorname{Sp}_{2m}` is geometrically
+connected over every field, including characteristic two and rank zero. -/
 theorem geometricallyConnectedCommHopfAlgProperty_coordinateHopfAlgebra
     (k : Type u) [Field k] :
     geometricallyConnectedCommHopfAlgProperty k (coordinateHopfAlgebra k m) := by

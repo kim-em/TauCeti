@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.Torus.Characterization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recognising a torus from a splitting field
@@ -15,19 +18,19 @@ field. In practice a torus is produced together with a splitting field that is m
 finite Galois extension over which the coordinate Hopf algebra becomes a group algebra. This file
 converts such data into the definition.
 
-Concretely, if `L / k` is algebraic and `L ⊗[k] H` is a split torus, then `H` is a torus
-over `k`.
+Concretely, if $`L / k` is algebraic and $`L \otimes_{k} H` is a split torus, then $`H` is a torus
+over $`k`.
 
 ## Main declaration
 
-* `TauCeti.torusCommHopfAlgProperty.of_baseChange`: a finite-type commutative Hopf algebra that
-  becomes a split torus over an algebraic extension is a torus.
-* `TauCeti.torusCommHopfAlgProperty.of_baseChange_iso_coordinateRing`: the corresponding
+* {forward}`TauCeti.torusCommHopfAlgProperty.of_baseChange`: a finite-type commutative Hopf algebra
+  that becomes a split torus over an algebraic extension is a torus.
+* {forward}`TauCeti.torusCommHopfAlgProperty.of_baseChange_iso_coordinateRing`: the corresponding
   coordinate-ring criterion.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Definition 12.17 and Theorem 12.23.
+* J. S. Milne, _Algebraic Groups_ (2017), Definition 12.17 and Theorem 12.23.
 -/
 
 public section
@@ -40,8 +43,8 @@ universe u
 
 namespace torusCommHopfAlgProperty
 
-/-- **A finite-type commutative Hopf algebra that becomes a split torus over an algebraic
-extension is a torus.** -/
+/-- *A finite-type commutative Hopf algebra that becomes a split torus over an algebraic
+extension is a torus.* -/
 theorem of_baseChange
     (k L : Type u) [Field k] [Field L] [Algebra k L] [Algebra.IsAlgebraic k L]
     (H : FiniteTypeCommHopfAlgCat.{u, u} k)
@@ -59,11 +62,11 @@ theorem of_baseChange
     (FiniteTypeCommHopfAlgCat.baseChangeTowerIso (E := L) k (AlgebraicClosure k) H)
     (hH.baseChange (AlgebraicClosure k))
 
-/-- **A finite-type commutative Hopf algebra that becomes a torsion-free diagonalizable
-coordinate ring over an algebraic extension is a torus.**
+/-- *A finite-type commutative Hopf algebra that becomes a torsion-free diagonalizable
+coordinate ring over an algebraic extension is a torus.*
 
-Torsion freeness of the character group `G` distinguishes tori among the groups of multiplicative
-type; finite generation then supplies the split-torus property. -/
+Torsion freeness of the character group {lean}`G` distinguishes tori among the groups of
+multiplicative type; finite generation then supplies the split-torus property. -/
 theorem of_baseChange_iso_coordinateRing
     (k L : Type u) [Field k] [Field L] [Algebra k L] [Algebra.IsAlgebraic k L]
     (H : FiniteTypeCommHopfAlgCat.{u, u} k) (G : FGCommGrpCat.{u}) [IsMulTorsionFree G]

@@ -8,50 +8,53 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Scheme.Points
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Scheme.ClosedImmersion
 public import TauCeti.Algebra.AlgebraicGroup.RootsOfUnity.Inclusion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The roots-of-unity group scheme
 
-For a commutative ring `R` and a natural number `n`, the roots-of-unity group scheme is the
+For a commutative ring $`R` and a natural number $`n`, the roots-of-unity group scheme is the
 diagonalizable group
 
-`mu_n = D(ULift (Multiplicative (ZMod n)))`.
+$`\mu_n = D(\operatorname{ULift}(\operatorname{Multiplicative}(\operatorname{ZMod}(n))))`.
 
-The universe lift places the character group in the universe of `R`, as required by the
+The universe lift places the character group in the universe of $`R`, as required by the
 current scheme-level diagonalizable-group API. This file synchronizes that presentation with
 the existing group-algebra and functor-of-points presentations:
 
-* scheme-valued points of `mu_n` are the subgroup `rootsOfUnity n A` of the units of a value
-  algebra `A`;
-* the quotient of lifted character groups induced by `Z -> Z/n` gives a group-scheme morphism
-  `mu_n -> G_m` whose action on points is the usual inclusion of roots of unity into units;
+* scheme-valued points of $`mu_n` are the subgroup $`\operatorname{rootsOfUnity}(n, A)` of the units
+  of a value algebra $`A`;
+* the quotient of lifted character groups induced by $`Z \to Z/n` gives a group-scheme morphism
+  $`mu_n \to G_m` whose action on points is the usual inclusion of roots of unity into units;
 * this morphism is a closed immersion, since its coordinate map is the surjective group-algebra
   map induced by the quotient of character groups.
 
-All statements include `n = 0`, `n = 1`, and the zero base and value rings. The classical
-quotient presentation by `T ^ n - 1` and the realization as the kernel of the power map are
+All statements include $`n = 0`, $`n = 1`, and the zero base and value rings. The classical
+quotient presentation by $`T^n - 1` and the realization as the kernel of the power map are
 separate constructions.
 
-This keeps the Hopf-algebra, group-scheme, and functor-of-points descriptions of `mu_n`
+This keeps the Hopf-algebra, group-scheme, and functor-of-points descriptions of $`mu_n`
 synchronized.
 
 ## Main declarations
 
-* `TauCeti.RootsOfUnityGroup.characterGroup`: the same-universe character group of `mu_n`.
-* `TauCeti.RootsOfUnityGroup.groupScheme`: `mu_n` as a diagonalizable group scheme.
-* `TauCeti.RootsOfUnityGroup.schemePointsMulEquiv`: scheme-valued points are `n`th roots of
-  unity.
-* `TauCeti.RootsOfUnityGroup.characterQuotient`: the lifted quotient of character groups
-  defining `mu_n -> G_m` contravariantly.
-* `TauCeti.RootsOfUnityGroup.inclusionGroupSchemeMap`: the group-scheme inclusion
-  `mu_n -> G_m`.
-* `TauCeti.RootsOfUnityGroup.isClosedImmersion_inclusionGroupSchemeMap`: the inclusion is a
+* {forward}`TauCeti.RootsOfUnityGroup.characterGroup`: the same-universe character group of $`mu_n`.
+* {forward}`TauCeti.RootsOfUnityGroup.groupScheme`: $`mu_n` as a diagonalizable group scheme.
+* {forward}`TauCeti.RootsOfUnityGroup.schemePointsMulEquiv`: scheme-valued points are $`n`th roots
+  of unity.
+* {forward}`TauCeti.RootsOfUnityGroup.characterQuotient`: the lifted quotient of character groups
+  defining $`mu_n \to G_m` contravariantly.
+* {forward}`TauCeti.RootsOfUnityGroup.inclusionGroupSchemeMap`: the group-scheme inclusion
+  $`mu_n \to G_m`.
+* {forward}`TauCeti.RootsOfUnityGroup.isClosedImmersion_inclusionGroupSchemeMap`: the inclusion is a
   closed immersion.
 
 ## References
 
-Milne, *Algebraic Groups*, Definition 12.7 and Theorems 12.8--12.9, describes the
-contravariant construction `D(M)` and its behavior on quotients of character groups.
+Milne, _Algebraic Groups_, Definition 12.7 and Theorems 12.8--12.9, describes the
+contravariant construction $`D(M)` and its behavior on quotients of character groups.
 -/
 
 public section
@@ -67,18 +70,19 @@ universe u v
 
 namespace RootsOfUnityGroup
 
-/-- The cyclic character group `Multiplicative (ZMod n)` is finitely generated for every
-`n`, including `n = 0`, as a quotient of `Multiplicative Z`. -/
+/-- The cyclic character group {lean}`Multiplicative (ZMod n)` is finitely generated for every
+{lean}`n`, including $`n = 0`, as a quotient of {forward_lean}`Multiplicative Z`. -/
 noncomputable instance instFGMultiplicativeZMod (n : ℕ) :
     Group.FG (Multiplicative (ZMod n)) :=
   Group.fg_of_surjective (toMultiplicativeZMod_surjective n)
 
-/-- The character group defining `mu_n`, lifted into the universe of the base ring. -/
+/-- The character group defining $`mu_n`, lifted into the universe of the base ring. -/
 noncomputable abbrev characterGroup (n : ℕ) : FGCommGrpCat.{u} :=
   FGCommGrpCat.of (ULift.{u} (Multiplicative (ZMod n)))
 
 /-- The roots-of-unity group scheme
-`mu_n = D(ULift (Multiplicative (ZMod n)))` over `Spec R`. -/
+$`\mu_n = D(\operatorname{ULift}(\operatorname{Multiplicative}(\operatorname{ZMod}(n))))` over
+$`\operatorname{Spec} R`. -/
 noncomputable abbrev groupScheme (R : Type u) [CommRing R] (n : ℕ) :
     Grp (Over (Spec (CommRingCat.of R))) :=
   DiagonalizableGroup.groupScheme R (characterGroup n)
@@ -86,18 +90,18 @@ noncomputable abbrev groupScheme (R : Type u) [CommRing R] (n : ℕ) :
 variable {R A B : Type u} [CommRing R] [CommRing A] [CommRing B]
 variable [Algebra R A] [Algebra R B]
 
-/-- Transporting a character from an unlifted group back across `MulEquiv.ulift` preserves
+/-- Transporting a character from an unlifted group back across {name}`MulEquiv.ulift` preserves
 its value on lifted elements. This isolates the universe-transport computation used below. -/
 private theorem monoidHomCongrLeft_ulift_symm_apply_up {G : Type v} [CommGroup G]
     (χ : G →* Aˣ) (g : G) :
     (((MulEquiv.ulift : ULift.{u} G ≃* G).monoidHomCongrLeft).symm χ) (ULift.up g) = χ g :=
   rfl
 
-/-- Scheme-valued points of `mu_n` over `Spec R` are the `n`th roots of unity in the value
-algebra.
+/-- Scheme-valued points of $`mu_n` over $`\operatorname{Spec} R` are the {lean}`n`th roots of unity
+in the value algebra.
 
 The corresponding root of unity is obtained by evaluating the character at the lifted standard
-generator of `Multiplicative (ZMod n)`. -/
+generator of {lean}`Multiplicative (ZMod n)`. -/
 noncomputable def schemePointsMulEquiv (n : ℕ) :
     ((Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of R)) ⟶
       (groupScheme R n).X) ≃* rootsOfUnity n A :=
@@ -109,7 +113,7 @@ noncomputable def schemePointsMulEquiv (n : ℕ) :
       (G := Multiplicative (ZMod n))).symm).trans
     (RootsOfUnityGroup.pointsMulEquiv (R := R) (A := A) n)
 
-/-- A scheme-valued point of `mu_n`, viewed as a root of unity, is obtained by evaluating
+/-- A scheme-valued point of $`mu_n`, viewed as a root of unity, is obtained by evaluating
 its coordinate-algebra point on the lifted standard generator. -/
 @[simp]
 theorem schemePointsMulEquiv_apply_coe (n : ℕ)
@@ -209,8 +213,8 @@ theorem schemePointsMulEquiv_mapValue (n : ℕ) (phi : A →ₐ[R] B)
 
 /-! ### The closed inclusion into the multiplicative group scheme -/
 
-/-- The quotient `Multiplicative Z -> Multiplicative (ZMod n)`, transported between the
-same-universe character groups defining `G_m` and `mu_n`.
+/-- The quotient {forward_lean}`Multiplicative Z -> Multiplicative (ZMod n)`, transported between
+the same-universe character groups defining $`G_m` and $`mu_n`.
 
 This lifted lattice map is public so later scheme-kernel constructions can reuse the exact
 coordinate map without reconstructing universe transports from the scheme morphism. -/
@@ -231,7 +235,7 @@ theorem characterQuotient_apply_up (n : ℕ) (x : Multiplicative ℤ) :
       ULift.up (toMultiplicativeZMod n x) := by
   rfl
 
-/-- The lifted character quotient defining `mu_n -> G_m` is surjective for every `n`. -/
+/-- The lifted character quotient defining $`mu_n \to G_m` is surjective for every {lean}`n`. -/
 theorem characterQuotient_surjective (n : ℕ) :
     Function.Surjective (characterQuotient.{u} n).hom.hom := by
   intro y
@@ -239,20 +243,20 @@ theorem characterQuotient_surjective (n : ℕ) :
   obtain ⟨x, hx⟩ := toMultiplicativeZMod_surjective n y
   exact ⟨ULift.up x, congrArg ULift.up hx⟩
 
-/-- The group-scheme morphism `mu_n -> G_m` induced contravariantly by the lifted quotient
+/-- The group-scheme morphism $`mu_n \to G_m` induced contravariantly by the lifted quotient
 of character groups. -/
 noncomputable def inclusionGroupSchemeMap (R : Type u) [CommRing R] (n : ℕ) :
     groupScheme R n ⟶ DiagonalizableGroup.multiplicativeGroupScheme R :=
   DiagonalizableGroup.groupSchemeMap R (characterQuotient n)
 
 /-- The roots-of-unity group-scheme inclusion is the contravariant diagonalizable image of
-`characterQuotient`. -/
+{name}`characterQuotient`. -/
 theorem inclusionGroupSchemeMap_def (n : ℕ) :
     inclusionGroupSchemeMap R n =
       DiagonalizableGroup.groupSchemeMap R (characterQuotient n) := by
   rfl
 
-/-- On scheme-valued points, `mu_n -> G_m` is the established inclusion of roots of unity
+/-- On scheme-valued points, $`mu_n \to G_m` is the established inclusion of roots of unity
 into units. -/
 @[simp high]
 theorem multiplicativeGroupSchemePointsMulEquiv_inclusionGroupSchemeMap (n : ℕ)
@@ -287,7 +291,7 @@ theorem multiplicativeGroupSchemePointsMulEquiv_inclusionGroupSchemeMap (n : ℕ
     _ = (schemePointsMulEquiv (R := R) (A := A) n p : Aˣ) := by
       rfl
 
-/-- The group-scheme morphism `mu_n -> G_m` is a closed immersion. -/
+/-- The group-scheme morphism $`mu_n \to G_m` is a closed immersion. -/
 instance isClosedImmersion_inclusionGroupSchemeMap (n : ℕ) :
     IsClosedImmersion (inclusionGroupSchemeMap R n).hom.hom.left := by
   rw [inclusionGroupSchemeMap]

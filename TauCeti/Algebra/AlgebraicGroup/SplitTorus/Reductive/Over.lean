@@ -9,20 +9,23 @@ public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.Reductive.Over
 public import TauCeti.Algebra.AlgebraicGroup.Torus.Reductive
 public import TauCeti.AlgebraicGeometry.GroupScheme.Diagonalizable.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A split torus is reductive over a ring
 
-The split torus `𝔾_m^n` is a reductive affine group scheme over every commutative base ring
-(`TauCeti.SplitTorus.reductiveCommHopfAlgPropertyOver_coordinateRing`): it is smooth over the
-base (`TauCeti.SplitTorus.algebraSmooth_coordinateRing`, from
-`TauCeti.GroupScheme.algebraSmooth_monoidAlgebra`), and its geometric fibers are split tori
-over fields (`TauCeti.DiagonalizableGroup.baseChangeCoordinateRingIso`), which are reductive
-(`TauCeti.splitTorusCommHopfAlgProperty.reductive`).
+The split torus $`\mathbb{G}_m^n` is a reductive affine group scheme over every commutative base
+ring ({forward}`TauCeti.SplitTorus.reductiveCommHopfAlgPropertyOver_coordinateRing`): it is smooth
+over the base ({forward}`TauCeti.SplitTorus.algebraSmooth_coordinateRing`, from
+{name}`TauCeti.GroupScheme.algebraSmooth_monoidAlgebra`), and its geometric fibers are split tori
+over fields ({name}`TauCeti.DiagonalizableGroup.baseChangeCoordinateRingIso`), which are reductive
+({name}`TauCeti.splitTorusCommHopfAlgProperty.reductive`).
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes* (2014), Definition 3.1.1.
+* B. Conrad, _Reductive Group Schemes_ (2014), Definition 3.1.1.
 -/
 
 public section
@@ -42,7 +45,7 @@ theorem algebraSmooth_coordinateRing (R : Type u) [CommRing R] (σ : Type u) [Fi
   change Algebra.Smooth R (MonoidAlgebra R (Multiplicative (σ →₀ ℤ)))
   exact GroupScheme.algebraSmooth_monoidAlgebra (σ →₀ ℤ) R
 
-/-- **The split torus `𝔾_m^n` is reductive over every commutative ring.** -/
+/-- *The split torus $`\mathbb{G}_m^n` is reductive over every commutative ring.* -/
 theorem reductiveCommHopfAlgPropertyOver_coordinateRing (R : Type u) [CommRing R] (n : ℕ) :
     reductiveCommHopfAlgPropertyOver R
       (DiagonalizableGroup.coordinateRing R (characterGroup (ULift.{u} (Fin n)))) := by

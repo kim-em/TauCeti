@@ -9,25 +9,29 @@ public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Basic
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.ModularGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Weyl point of `SL₂`
+# The Weyl point of $`\operatorname{SL}_2`
 
-Over a commutative ring `R`, the matrix `w = [[0, -1], [1, 0]]`, the image of `ModularGroup.S`,
-is a rational point of `SL₂`. It normalizes the diagonal torus, on which it acts by inversion, and
-represents the nontrivial element of the Weyl group; conjugation by it exchanges the
-upper-triangular and the lower-triangular Borel subgroups.
+Over a commutative ring $`R`, the matrix $`w = [[0, -1], [1, 0]]`, the image of
+{name}`ModularGroup.S`, is a rational point of $`\operatorname{SL}_2`. It normalizes the diagonal
+torus, on which it acts by inversion, and represents the nontrivial element of the Weyl group;
+conjugation by it exchanges the upper-triangular and the lower-triangular Borel subgroups.
 
 ## Main declarations
 
-* `TauCeti.SpecialLinear.weylPoint`: the rational point `[[0, -1], [1, 0]]` of `SL₂`.
-* `TauCeti.SpecialLinear.pointsMulEquiv_mapValue_weylPoint`: extended to any commutative algebra,
-  it is still the image of `ModularGroup.S`.
-* `TauCeti.SpecialLinear.coe_pointsMulEquiv_mapValue_weylPoint`: its matrix.
+* {forward}`TauCeti.SpecialLinear.weylPoint`: the rational point $`[[0, -1], [1, 0]]` of
+  $`\operatorname{SL}_2`.
+* {forward}`TauCeti.SpecialLinear.pointsMulEquiv_mapValue_weylPoint`: extended to any commutative
+  algebra, it is still the image of {name}`ModularGroup.S`.
+* {forward}`TauCeti.SpecialLinear.coe_pointsMulEquiv_mapValue_weylPoint`: its matrix.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Example 21.2.
+* J. S. Milne, _Algebraic Groups_ (2017), Example 21.2.
 -/
 
 public section
@@ -40,13 +44,13 @@ universe u w
 
 variable (R : Type u) [CommRing R]
 
-/-- The Weyl point of `SL₂`: the rational point with matrix `[[0, -1], [1, 0]]`, the image of
-`ModularGroup.S`. It normalizes the diagonal torus and represents the nontrivial element of the
-Weyl group. -/
+/-- The Weyl point of $`\operatorname{SL}_2`: the rational point with matrix $`[[0, -1], [1, 0]]`,
+the image of {name}`ModularGroup.S`. It normalizes the diagonal torus and represents the nontrivial
+element of the Weyl group. -/
 noncomputable def weylPoint : WithConv (coordinateHopfAlgebra R 2 →ₐ[R] R) :=
   (pointsMulEquiv (R := R) (A := R) 2).symm ((ModularGroup.S : SL(2, ℤ)) : SL(2, R))
 
-/-- The matrix of the Weyl point is the image of `ModularGroup.S`. -/
+/-- The matrix of the Weyl point is the image of {name}`ModularGroup.S`. -/
 @[simp]
 theorem pointsMulEquiv_weylPoint :
     pointsMulEquiv (R := R) (A := R) 2 (weylPoint R) = ((ModularGroup.S : SL(2, ℤ)) : SL(2, R)) :=
@@ -54,7 +58,8 @@ theorem pointsMulEquiv_weylPoint :
 
 variable {A : Type w} [CommRing A] [Algebra R A]
 
-/-- The Weyl point, extended to a commutative algebra, is the image of `ModularGroup.S` there. -/
+/-- The Weyl point, extended to a commutative algebra, is the image of {name}`ModularGroup.S` there.
+-/
 theorem pointsMulEquiv_mapValue_weylPoint :
     pointsMulEquiv (R := R) (A := A) 2
         (AlgHom.mapValue (H := coordinateHopfAlgebra R 2) (Algebra.ofId R A) (weylPoint R)) =
@@ -62,7 +67,7 @@ theorem pointsMulEquiv_mapValue_weylPoint :
   rw [pointsMulEquiv_mapValue, pointsMulEquiv_weylPoint,
     Matrix.SpecialLinearGroup.map_intCast_coe]
 
-/-- The matrix of the Weyl point, extended to a commutative algebra, is `[[0, -1], [1, 0]]`. -/
+/-- The matrix of the Weyl point, extended to a commutative algebra, is $`[[0, -1], [1, 0]]`. -/
 theorem coe_pointsMulEquiv_mapValue_weylPoint :
     (pointsMulEquiv (R := R) (A := A) 2
         (AlgHom.mapValue (H := coordinateHopfAlgebra R 2) (Algebra.ofId R A) (weylPoint R)) :

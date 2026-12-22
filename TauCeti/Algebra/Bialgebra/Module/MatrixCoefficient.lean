@@ -9,60 +9,72 @@ public import TauCeti.Algebra.Bialgebra.Module.TensorProduct
 public import TauCeti.Algebra.HopfAlgebra.FiniteDual.Basic
 public import TauCeti.Algebra.HopfAlgebra.FiniteDual.Subcoalgebra
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix coefficients of modules in the convolution dual
 
-Let `A` be an algebra over a commutative semiring `R` and `M` an `A`-module. A functional
-`φ : M →ₗ[R] R` and a vector `m : M` define the *matrix coefficient*
+Let $`A` be an algebra over a commutative semiring $`R` and $`M` an $`A`-module. A functional
+$`\varphi`, an $`R`-linear map from $`M` to $`R`, and a vector $`m : M` define the _matrix
+coefficient_
 
-`c_{φ,m}(a) = φ (a • m)`,
+$`c_{\varphi,m}(a) = \varphi (a \cdot m)`,
 
-an element of the full linear dual of `A`, here viewed in the convolution dual
-`TauCeti.ConvolutionDual R A`. No finiteness of `A` is assumed: the convolution dual of an
-infinite-dimensional algebra carrying a coalgebra structure is an algebra, but it carries no
-coalgebra structure in general. The matrix coefficients of finite-dimensional modules are the
-functions on which a coalgebra structure can be described directly, through the subcoalgebras of
-the finite dual of `TauCeti.Algebra.HopfAlgebra.FiniteDual.Subcoalgebra`; this file records the
+an element of the full linear dual of $`A`, here viewed in the convolution dual
+{name}`TauCeti.ConvolutionDual` of $`R` and $`A`. No finiteness of $`A` is assumed: the convolution
+dual of an infinite-dimensional algebra carrying a coalgebra structure is an algebra, but it carries
+no coalgebra structure in general. The matrix coefficients of finite-dimensional modules are the
+functions on which a coalgebra structure can be described directly, through the subcoalgebras of the
+finite dual of {module}`TauCeti.Algebra.HopfAlgebra.FiniteDual.Subcoalgebra`; this file records the
 identities used for that purpose.
 
-* Over a finite basis `b` of `M`, `c_{φ,m}(x y) = ∑ᵢ c_{φ,bᵢ}(x) c_{bᵢ*,m}(y)`
-  (`TauCeti.ConvolutionDual.matrixCoefficient_apply_mul`), so transposing multiplication
-  sends `c_{φ,m}` to the image of `∑ᵢ c_{φ,bᵢ} ⊗ c_{bᵢ*,m}` in the dual of `A ⊗ A`
-  (`TauCeti.ConvolutionDual.ofConv_matrixCoefficient_comp_mul'`), and `c_{φ,m}(1) = φ m`.
-  Hence the matrix coefficients of a finite free module span a subcoalgebra of the finite dual
-  (`TauCeti.ConvolutionDual.isSubcoalgebra_matrixCoefficientSubmodule`), and over a field the
-  comultiplication of any subcoalgebra of the finite dual containing them is
-  `Δ(c_{φ,m}) = ∑ᵢ c_{φ,bᵢ} ⊗ c_{bᵢ*,m}`
-  (`TauCeti.ConvolutionDual.IsSubcoalgebra.comul_matrixCoefficient`).
-* For a bialgebra `H`, convolution of matrix coefficients is the matrix coefficient of the
-  coproduct tensor product module `TauCeti.BialgebraModule.Tensor`:
-  `c_{φ,m} * c_{ψ,n} = c_{φ⊗ψ, m⊗n}` (`TauCeti.ConvolutionDual.matrixCoefficient_mul`), and the
-  unit of the convolution algebra, the counit of `H`, is a matrix coefficient of the trivial
-  module `TauCeti.BialgebraModule.Trivial` (`TauCeti.ConvolutionDual.one_eq_matrixCoefficient`).
+* Over a finite basis $`b` of $`M`,
+  $`c_{\varphi,m}(x y) = \sum_i c_{\varphi,b_i}(x)\, c_{b_i^*,m}(y)`
+  ({forward}`TauCeti.ConvolutionDual.matrixCoefficient_apply_mul`), so transposing multiplication
+  sends $`c_{\varphi,m}` to the image of $`\sum_i c_{\varphi,b_i} \otimes c_{b_i^*,m}` in the dual
+  of $`A \otimes A` ({forward}`TauCeti.ConvolutionDual.ofConv_matrixCoefficient_comp_mul'`), and
+  $`c_{\varphi,m}(1) = \varphi m`. Hence the matrix coefficients of a finite free module span a
+  subcoalgebra of the finite dual
+  ({forward}`TauCeti.ConvolutionDual.isSubcoalgebra_matrixCoefficientSubmodule`), and over a field
+  the comultiplication of any subcoalgebra of the finite dual containing them is
+  $`\Delta(c_{\varphi,m}) = \sum_i c_{\varphi,b_i} \otimes c_{b_i^*,m}`
+  ({forward}`TauCeti.ConvolutionDual.IsSubcoalgebra.comul_matrixCoefficient`).
+* For a bialgebra $`H`, convolution of matrix coefficients is the matrix coefficient of the
+  coproduct tensor product module {name}`TauCeti.BialgebraModule.Tensor`:
+  $`c_{\varphi,m} \cdot c_{\psi,n} = c_{\varphi\otimes\psi, m\otimes n}`
+  ({forward}`TauCeti.ConvolutionDual.matrixCoefficient_mul`), and the unit of the convolution
+  algebra, the counit of $`H`, is a matrix coefficient of the trivial module
+  {name}`TauCeti.BialgebraModule.Trivial`
+  ({forward}`TauCeti.ConvolutionDual.one_eq_matrixCoefficient`).
 
-The span `TauCeti.ConvolutionDual.matrixCoefficientSubmodule R A M` of all matrix coefficients of
-`M` depends only on `M` up to isomorphism. A quotient of `M`, and over a field a submodule of `M`,
-has no matrix coefficients beyond those of `M`. The span for a product of modules is the sum of the
-spans of the factors, and, for a bialgebra, the product of the spans for two modules lies in the
-span for their coproduct tensor product, while the trivial module contributes the scalars. These are
-the closure properties making the span of the matrix coefficients of a family of modules closed
+The span {forward_lean (ns := TauCeti.ConvolutionDual)}`matrixCoefficientSubmodule R A M` of all
+matrix coefficients of $`M` depends only on $`M` up to isomorphism. A quotient of $`M`, and over a
+field a submodule of $`M`, has no matrix coefficients beyond those of $`M`. The span for a product
+of modules is the sum
+of the spans of the factors, and, for a bialgebra, the product of the spans for two modules lies in
+the span for their coproduct tensor product, while the trivial module contributes the scalars. These
+are the closure properties making the span of the matrix coefficients of a family of modules closed
 under finite products and tensor products, and containing the trivial module, a subalgebra of the
 convolution dual, such as the algebra of representative functions of a quantized enveloping algebra
 spanned by the coefficients of its finite-dimensional type 1 modules.
 
 ## Main definitions
 
-* `TauCeti.ConvolutionDual.matrixCoefficient`: the matrix coefficient `c_{φ,m}`.
-* `TauCeti.ConvolutionDual.matrixCoefficientBilinear`, `matrixCoefficientTensor`: bilinearity in
-  the functional and the vector, and the induced map `Module.Dual R M ⊗[R] M → A*`.
-* `TauCeti.ConvolutionDual.matrixCoefficientSubmodule`: the span of the matrix coefficients of `M`.
+* {forward}`TauCeti.ConvolutionDual.matrixCoefficient`: the matrix coefficient $`c_{\varphi,m}`.
+* {forward}`TauCeti.ConvolutionDual.matrixCoefficientBilinear`,
+  {forward (full := TauCeti.ConvolutionDual.matrixCoefficientTensor)}`matrixCoefficientTensor`:
+  bilinearity in the functional and the vector, and the induced map
+  $`\operatorname{Dual}_R(M) \otimes_R M \to A^*`.
+* {forward}`TauCeti.ConvolutionDual.matrixCoefficientSubmodule`: the span of the matrix coefficients
+  of $`M`.
 
 ## References
 
-* J. C. Jantzen, *Lectures on Quantum Groups*, Graduate Studies in Mathematics 6, AMS, 1996,
+* J. C. Jantzen, _Lectures on Quantum Groups_, Graduate Studies in Mathematics 6, AMS, 1996,
   Lemma 7.10 and §7.11.
-* M. E. Sweedler, *Hopf Algebras*, W. A. Benjamin, 1969, Chapter VI.
+* M. E. Sweedler, _Hopf Algebras_, W. A. Benjamin, 1969, Chapter VI.
 -/
 
 public section
@@ -77,8 +89,9 @@ variable {R : Type*} (A : Type*) {M N : Type*} [CommSemiring R] [Semiring A] [Al
   [AddCommMonoid M] [Module R M] [Module A M] [IsScalarTower R A M]
   [AddCommMonoid N] [Module R N] [Module A N] [IsScalarTower R A N]
 
-/-- The matrix coefficient `a ↦ φ (a • m)` of a module `M` over `A`, attached to a functional
-`φ` and a vector `m`, as an element of the convolution dual of `A`. -/
+/-- The matrix coefficient $`a \mapsto \varphi (a \cdot m)` of a module {lean}`M` over {lean}`A`,
+attached to a functional {lean}`φ` and a vector {lean}`m`, as an element of the convolution dual of
+{lean}`A`. -/
 noncomputable def matrixCoefficient (φ : Module.Dual R M) (m : M) : ConvolutionDual R A :=
   WithConv.toConv (φ ∘ₗ (LinearMap.id : A →ₗ[R] A).smulRight m)
 
@@ -133,7 +146,8 @@ theorem matrixCoefficient_smul_right (r : R) (φ : Module.Dual R M) (m : M) :
     matrixCoefficient A φ (r • m) = r • matrixCoefficient A φ m :=
   (matrixCoefficientBilinear A φ).map_smul r m
 
-/-- The linear map `Module.Dual R M ⊗[R] M → A*` induced by the matrix coefficients. -/
+/-- The linear map $`\operatorname{Dual}_R(M) \otimes_R M \to A^*` induced by the matrix
+coefficients. -/
 noncomputable def matrixCoefficientTensor : Module.Dual R M ⊗[R] M →ₗ[R] ConvolutionDual R A :=
   TensorProduct.lift (matrixCoefficientBilinear A)
 
@@ -142,14 +156,14 @@ theorem matrixCoefficientTensor_tmul (φ : Module.Dual R M) (m : M) :
     matrixCoefficientTensor A (φ ⊗ₜ m) = matrixCoefficient A φ m := (rfl)
 
 /-- Matrix coefficients are natural in module maps: transporting the functional back along an
-`A`-linear map gives the matrix coefficient at the image vector. -/
+{lean}`A`-linear map gives the matrix coefficient at the image vector. -/
 @[simp]
 theorem matrixCoefficient_comp (g : M →ₗ[A] N) (ψ : Module.Dual R N) (m : M) :
     matrixCoefficient A (ψ ∘ₗ g.restrictScalars R) m = matrixCoefficient A ψ (g m) :=
   WithConv.ofConv_injective <| LinearMap.ext fun a => by simp
 
-/-- Over a finite basis `b` of `M`, a matrix coefficient evaluated at a product is
-`c_{φ,m}(x y) = ∑ᵢ c_{φ,bᵢ}(x) c_{bᵢ*,m}(y)`. -/
+/-- Over a finite basis {lean}`b` of {lean}`M`, a matrix coefficient evaluated at a product is
+$`c_{\varphi,m}(x y) = \sum_i c_{\varphi,b_i}(x)\, c_{b_i^*,m}(y)`. -/
 theorem matrixCoefficient_apply_mul {ι : Type*} [Fintype ι] (b : Module.Basis ι R M)
     (φ : Module.Dual R M) (m : M) (x y : A) :
     matrixCoefficient A φ m (x * y) =
@@ -160,7 +174,8 @@ theorem matrixCoefficient_apply_mul {ι : Type*} [Fintype ι] (b : Module.Basis 
   simp [mul_smul, h, mul_comm]
 
 /-- Transposing multiplication sends a matrix coefficient to the image of
-`∑ᵢ c_{φ,bᵢ} ⊗ c_{bᵢ*,m}` in the dual of `A ⊗ A`, for any finite basis `b` of `M`. -/
+$`\sum_i c_{\varphi,b_i} \otimes c_{b_i^*,m}` in the dual of $`A \otimes A`, for any finite basis
+{lean}`b` of {lean}`M`. -/
 theorem ofConv_matrixCoefficient_comp_mul' {ι : Type*} [Fintype ι] (b : Module.Basis ι R M)
     (φ : Module.Dual R M) (m : M) :
     (matrixCoefficient A φ m).ofConv ∘ₗ LinearMap.mul' R A =
@@ -172,7 +187,8 @@ theorem ofConv_matrixCoefficient_comp_mul' {ι : Type*} [Fintype ι] (b : Module
   simp only [matrixCoefficient_apply] at this
   simp [map_sum, TensorProduct.dualDistrib_apply, this]
 
-/-- The span of the matrix coefficients of an `A`-module `M` in the convolution dual of `A`. -/
+/-- The span of the matrix coefficients of an {lean}`A`-module {lean}`M` in the convolution dual of
+{lean}`A`. -/
 noncomputable def matrixCoefficientSubmodule (R A M : Type*) [CommSemiring R] [Semiring A]
     [Algebra R A] [AddCommMonoid M] [Module R M] [Module A M] [IsScalarTower R A M] :
     Submodule R (ConvolutionDual R A) :=
@@ -206,7 +222,7 @@ theorem matrixCoefficientSubmodule_le_iff {P : Submodule R (ConvolutionDual R A)
   ⟨fun hP φ m => hP (matrixCoefficient_mem_submodule A φ m), matrixCoefficientSubmodule_le A⟩
 
 /-- The span of the matrix coefficients is the range of the induced map on
-`Module.Dual R M ⊗[R] M`. -/
+{lean}`Module.Dual R M ⊗[R] M`. -/
 theorem range_matrixCoefficientTensor :
     LinearMap.range (matrixCoefficientTensor (R := R) (M := M) A) =
       matrixCoefficientSubmodule R A M := by
@@ -217,14 +233,14 @@ theorem range_matrixCoefficientTensor :
   simp
 
 /-- An element of the convolution dual lies in the span of the matrix coefficients iff it is the
-image of a tensor under `matrixCoefficientTensor`. -/
+image of a tensor under {name}`matrixCoefficientTensor`. -/
 theorem mem_matrixCoefficientSubmodule_iff {c : ConvolutionDual R A} :
     c ∈ matrixCoefficientSubmodule R A M ↔
       ∃ t : Module.Dual R M ⊗[R] M, matrixCoefficientTensor A t = c := by
   rw [← range_matrixCoefficientTensor, LinearMap.mem_range]
 
-/-- A property of the convolution dual holding on all matrix coefficients of `M`, preserved by
-`0`, addition and scalar multiplication, holds on the span of the matrix coefficients. -/
+/-- A property of the convolution dual holding on all matrix coefficients of {lean}`M`, preserved by
+$`0`, addition and scalar multiplication, holds on the span of the matrix coefficients. -/
 @[elab_as_elim]
 theorem matrixCoefficientSubmodule_induction {P : (c : ConvolutionDual R A) →
       c ∈ matrixCoefficientSubmodule R A M → Prop}
@@ -248,7 +264,7 @@ instance [Module.Finite R M] [Module.Projective R M] :
   rw [← range_matrixCoefficientTensor]
   exact Module.Finite.range _
 
-/-- A quotient of `M` has no new matrix coefficients. -/
+/-- A quotient of {lean}`M` has no new matrix coefficients. -/
 theorem matrixCoefficientSubmodule_le_of_surjective (g : M →ₗ[A] N)
     (hg : Function.Surjective g) :
     matrixCoefficientSubmodule R A N ≤ matrixCoefficientSubmodule R A M :=
@@ -283,8 +299,8 @@ theorem matrixCoefficientSubmodule_prod :
     (matrixCoefficient_mem_submodule A _ _)
 
 /-- The matrix coefficients of a finite free module span a subcoalgebra of the finite dual: over a
-finite basis `b`, the transposed product of `c_{φ,m}` is the pairing of
-`∑ᵢ c_{φ,bᵢ} ⊗ c_{bᵢ*,m}`. -/
+finite basis $`b`, the transposed product of $`c_{\varphi,m}` is the pairing of
+$`\sum_i c_{\varphi,b_i} \otimes c_{b_i^*,m}`. -/
 theorem isSubcoalgebra_matrixCoefficientSubmodule [Module.Free R M] [Module.Finite R M] :
     IsSubcoalgebra (matrixCoefficientSubmodule R A M) := by
   rw [isSubcoalgebra_iff_le_comap]
@@ -302,8 +318,8 @@ variable {K : Type*} (A : Type*) {M N : Type*} [Field K] [Semiring A] [Algebra K
   [AddCommGroup M] [Module K M] [Module A M] [IsScalarTower K A M]
   [AddCommGroup N] [Module K N] [Module A N] [IsScalarTower K A N]
 
-/-- Over a field, a submodule of `N`, or any module embedding into `N`, has no new matrix
-coefficients: every functional extends along an injective linear map. -/
+/-- Over a field, a submodule of {lean}`N`, or any module embedding into {lean}`N`, has no new
+matrix coefficients: every functional extends along an injective linear map. -/
 theorem matrixCoefficientSubmodule_le_of_injective (g : M →ₗ[A] N) (hg : Function.Injective g) :
     matrixCoefficientSubmodule K A M ≤ matrixCoefficientSubmodule K A N := by
   obtain ⟨r, hr⟩ := (g.restrictScalars K).exists_leftInverse_of_injective
@@ -314,9 +330,10 @@ theorem matrixCoefficientSubmodule_le_of_injective (g : M →ₗ[A] N) (hg : Fun
   rw [h, matrixCoefficient_comp]
   exact matrixCoefficient_mem_submodule A _ _
 
-/-- In a subcoalgebra of the finite dual containing the matrix coefficients of `M`, the
-comultiplication of a matrix coefficient is `Δ(c_{φ,m}) = ∑ᵢ c_{φ,bᵢ} ⊗ c_{bᵢ*,m}` over any
-finite basis `b` of `M`. -/
+/-- In a subcoalgebra of the finite dual containing the matrix coefficients of {lean}`M`, the
+comultiplication of a matrix coefficient is
+$`\Delta(c_{\varphi,m}) = \sum_i c_{\varphi,b_i} \otimes c_{b_i^*,m}` over any finite basis
+{lean}`b` of {lean}`M`. -/
 theorem IsSubcoalgebra.comul_matrixCoefficient {C : Submodule K (ConvolutionDual K A)}
     (hC : IsSubcoalgebra C) (hM : matrixCoefficientSubmodule K A M ≤ C) {ι : Type*} [Fintype ι]
     (b : Module.Basis ι K M) (φ : Module.Dual K M) (m : M) :
@@ -337,8 +354,8 @@ variable {R : Type*} (H : Type*) {M N : Type*} [CommSemiring R] [Semiring H] [Bi
   [AddCommMonoid M] [Module R M] [Module H M] [IsScalarTower R H M]
   [AddCommMonoid N] [Module R N] [Module H N] [IsScalarTower R H N]
 
-/-- The convolution product of two matrix coefficients is the matrix coefficient of the
-coproduct tensor product module: `c_{φ,m} * c_{ψ,n} = c_{φ⊗ψ, m⊗n}`. -/
+/-- The convolution product of two matrix coefficients is the matrix coefficient of the coproduct
+tensor product module: $`c_{\varphi,m} \cdot c_{\psi,n} = c_{\varphi\otimes\psi, m\otimes n}`. -/
 theorem matrixCoefficient_mul (φ : Module.Dual R M) (ψ : Module.Dual R N) (m : M) (n : N) :
     matrixCoefficient H φ m * matrixCoefficient H ψ n =
       matrixCoefficient H
@@ -352,8 +369,8 @@ theorem matrixCoefficient_mul (φ : Module.Dual R M) (ψ : Module.Dual R N) (m :
   rw [𝓡.convMul_apply, matrixCoefficient_apply, smul_tmul_eq_sum 𝓡]
   simp [map_sum, TensorProduct.dualDistrib_apply]
 
-/-- The unit of the convolution dual, the counit of `H`, is the matrix coefficient of the
-trivial module at `1`. -/
+/-- The unit of the convolution dual, the counit of {lean}`H`, is the matrix coefficient of the
+trivial module at $`1`. -/
 theorem one_eq_matrixCoefficient :
     (1 : ConvolutionDual R H) =
       matrixCoefficient H (trivialEquiv R H).toLinearMap ((trivialEquiv R H).symm 1) :=

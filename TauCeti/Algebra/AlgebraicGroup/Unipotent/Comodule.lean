@@ -13,68 +13,74 @@ import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.PointAction
 import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Triangular
 import TauCeti.Algebra.Coalgebra.Subcomodule.Corestrict
 import TauCeti.Algebra.Coalgebra.Comodule.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unipotent affine groups: the comodule definition
 
-An affine group `G` over a field `k`, with coordinate Hopf algebra `H`, is unipotent when every
-nonzero representation of `G` has a nonzero fixed vector, that is, every nonzero `H`-comodule `M`
-contains some `v ≠ 0` with coaction `v ↦ v ⊗ 1` (Milne, *Algebraic Groups*, 6.45, p. 135). The
-object property `TauCeti.unipotentCommHopfAlgProperty` asks this of the finite-dimensional
-comodules in the universe of `k`; this is equivalent to the condition on all comodules in all
-universes (`unipotentCommHopfAlgProperty.hasNonzeroFixedVector`), since a nonzero vector lies in a
-finite-dimensional subcomodule. Unlike the geometric-point criterion
-`TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty`, this definition sees the infinitesimal
-structure of nonreduced groups. The property is closed under isomorphisms of commutative Hopf
-algebras, by corestricting comodules along the inverse isomorphism.
+An affine group $`G` over a field $`k`, with coordinate Hopf algebra $`H`, is unipotent when every
+nonzero representation of $`G` has a nonzero fixed vector, that is, every nonzero $`H`-comodule $`M`
+contains some $`v \ne 0` with coaction $`v \mapsto v \otimes 1` (Milne, _Algebraic Groups_, 6.45, p.
+135). The object property {forward}`TauCeti.unipotentCommHopfAlgProperty` asks this of the
+finite-dimensional comodules in the universe of $`k`; this is equivalent to the condition on all
+comodules in all universes
+({forward (full := TauCeti.unipotentCommHopfAlgProperty.hasNonzeroFixedVector)}`unipotentCommHopfAlgProperty.hasNonzeroFixedVector`),
+since a nonzero vector lies in a finite-dimensional subcomodule. Unlike the geometric-point
+criterion {name}`TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty`, this definition sees the
+infinitesimal structure of nonreduced groups. The property is closed under isomorphisms of
+commutative Hopf algebras, by corestricting comodules along the inverse isomorphism.
 
-Equivalently, every finite-dimensional representation has a basis in which its coefficient matrix
-is upper unitriangular (`unipotentCommHopfAlgProperty_iff_forall_exists_basis`; the forward
-direction, for comodules in every universe, is
-`unipotentCommHopfAlgProperty.exists_basis_coefficientMatrix_isUpperUnitriangular`). So every
-point of `G`, with values in any commutative `k`-algebra, is a unipotent element
-(`unipotentCommHopfAlgProperty.isUnipotentPoint`), and dually to the fixed vector every nonzero
-finite-dimensional representation has a nonzero invariant linear functional, the last coordinate
-in such a basis
-(`unipotentCommHopfAlgProperty.exists_dual_ne_zero_matrixCoefficient_eq_smul_one`). Over an
-algebraically closed field, for a reduced finite-type `H`, the converse holds by Kolchin's
+Equivalently, every finite-dimensional representation has a basis in which its coefficient matrix is
+upper unitriangular
+({forward (full := TauCeti.unipotentCommHopfAlgProperty_iff_forall_exists_basis)}`unipotentCommHopfAlgProperty_iff_forall_exists_basis`;
+the forward direction, for comodules in every universe, is
+{forward (full := TauCeti.unipotentCommHopfAlgProperty.exists_basis_coefficientMatrix_isUpperUnitriangular)}`unipotentCommHopfAlgProperty.exists_basis_coefficientMatrix_isUpperUnitriangular`).
+So every point of $`G`, with values in any commutative $`k`-algebra, is a unipotent element
+({forward (full := TauCeti.unipotentCommHopfAlgProperty.isUnipotentPoint)}`unipotentCommHopfAlgProperty.isUnipotentPoint`),
+and dually to the fixed vector every nonzero finite-dimensional representation has a nonzero
+invariant linear functional, the last coordinate in such a basis
+({forward (full := TauCeti.unipotentCommHopfAlgProperty.exists_dual_ne_zero_matrixCoefficient_eq_smul_one)}`unipotentCommHopfAlgProperty.exists_dual_ne_zero_matrixCoefficient_eq_smul_one`).
+Over an algebraically closed field, for a reduced finite-type $`H`, the converse holds by Kolchin's
 theorem, so there the comodule and geometric-point definitions agree
-(`unipotentCommHopfAlgProperty_iff_geometricallyUnipotentPoints`).
+({forward (full := TauCeti.unipotentCommHopfAlgProperty_iff_geometricallyUnipotentPoints)}`unipotentCommHopfAlgProperty_iff_geometricallyUnipotentPoints`).
 
-A group-like element `c ≠ 1` of `H`, that is, a nontrivial character of `G`, rules out
-unipotence: the one-dimensional comodule `k_c` has no nonzero fixed vector
-(`not_unipotentCommHopfAlgProperty_of_isGroupLikeElem`), so the only character of a unipotent group
-is trivial (`unipotentCommHopfAlgProperty.eq_one_of_isGroupLikeElem`).
+A group-like element $`c \ne 1` of $`H`, that is, a nontrivial character of $`G`, rules out
+unipotence: the one-dimensional comodule $`k_c` has no nonzero fixed vector
+({forward (full := TauCeti.not_unipotentCommHopfAlgProperty_of_isGroupLikeElem)}`not_unipotentCommHopfAlgProperty_of_isGroupLikeElem`),
+so the only character of a unipotent group is trivial
+({forward (full := TauCeti.unipotentCommHopfAlgProperty.eq_one_of_isGroupLikeElem)}`unipotentCommHopfAlgProperty.eq_one_of_isGroupLikeElem`).
 
 ## Main declarations
 
-* `TauCeti.unipotentCommHopfAlgProperty`: unipotence of an affine group, by fixed vectors.
-* `TauCeti.unipotentCommHopfAlgProperty.hasNonzeroFixedVector`: every nonzero comodule, in any
-  universe and of any dimension, has a nonzero fixed vector.
-* `TauCeti.unipotentCommHopfAlgProperty.exists_mem_ne_zero_lTensor_coact_eq_tmul_one`: a nonzero
-  subrepresentation of a representation of a larger group contains a nonzero vector fixed by a
-  unipotent subgroup.
-* `TauCeti.unipotentCommHopfAlgProperty.exists_basis_coefficientMatrix_isUpperUnitriangular`:
+* {forward}`TauCeti.unipotentCommHopfAlgProperty`: unipotence of an affine group, by fixed vectors.
+* {forward}`TauCeti.unipotentCommHopfAlgProperty.hasNonzeroFixedVector`: every nonzero comodule, in
+  any universe and of any dimension, has a nonzero fixed vector.
+* {forward}`TauCeti.unipotentCommHopfAlgProperty.exists_mem_ne_zero_lTensor_coact_eq_tmul_one`: a
+  nonzero subrepresentation of a representation of a larger group contains a nonzero vector fixed by
+  a unipotent subgroup.
+* {forward}`TauCeti.unipotentCommHopfAlgProperty.exists_basis_coefficientMatrix_isUpperUnitriangular`:
   upper-unitriangular bases of finite-dimensional comodules.
-* `TauCeti.unipotentCommHopfAlgProperty.exists_dual_ne_zero_matrixCoefficient_eq_smul_one`
+* {forward}`TauCeti.unipotentCommHopfAlgProperty.exists_dual_ne_zero_matrixCoefficient_eq_smul_one`
   and
-  `TauCeti.unipotentCommHopfAlgProperty.exists_dual_ne_zero_map_matrixCoefficient_eq_smul_one`:
-  a nonzero finite-dimensional representation has a nonzero invariant linear functional, also for
-  a unipotent subgroup of a larger group.
-* `TauCeti.unipotentCommHopfAlgProperty_iff_forall_exists_basis`: unipotence is equivalent to
-  every finite-dimensional representation being upper unitriangular in some basis.
-* `TauCeti.unipotentCommHopfAlgProperty.isUnipotentPoint`: every point of a unipotent group is
-  unipotent.
-* `TauCeti.unipotentCommHopfAlgProperty_iff_geometricallyUnipotentPoints`: over an algebraically
-  closed field, for reduced finite-type groups, the two definitions agree.
-* `TauCeti.not_unipotentCommHopfAlgProperty_of_isGroupLikeElem`: a nontrivial character excludes
-  unipotence.
-* `TauCeti.unipotentCommHopfAlgProperty.eq_one_of_isGroupLikeElem`: the only character of a
+  {forward}`TauCeti.unipotentCommHopfAlgProperty.exists_dual_ne_zero_map_matrixCoefficient_eq_smul_one`:
+  a nonzero finite-dimensional representation has a nonzero invariant linear functional, also for a
+  unipotent subgroup of a larger group.
+* {forward}`TauCeti.unipotentCommHopfAlgProperty_iff_forall_exists_basis`: unipotence is equivalent
+  to every finite-dimensional representation being upper unitriangular in some basis.
+* {forward}`TauCeti.unipotentCommHopfAlgProperty.isUnipotentPoint`: every point of a unipotent group
+  is unipotent.
+* {forward}`TauCeti.unipotentCommHopfAlgProperty_iff_geometricallyUnipotentPoints`: over an
+  algebraically closed field, for reduced finite-type groups, the two definitions agree.
+* {forward}`TauCeti.not_unipotentCommHopfAlgProperty_of_isGroupLikeElem`: a nontrivial character
+  excludes unipotence.
+* {forward}`TauCeti.unipotentCommHopfAlgProperty.eq_one_of_isGroupLikeElem`: the only character of a
   unipotent group is trivial.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), 6.45, p. 135, and Proposition 14.3, p. 280.
+* J. S. Milne, _Algebraic Groups_ (2017), 6.45, p. 135, and Proposition 14.3, p. 280.
 -/
 
 public section
@@ -89,17 +95,17 @@ universe u v w
 
 noncomputable section
 
-/-- **Unipotent affine groups.** A commutative Hopf algebra `H` over a field `k` is unipotent when
-every nonzero finite-dimensional `H`-comodule has a nonzero fixed vector `v`, with coaction
-`v ↦ v ⊗ 1`. The comodules range over the universe of `k`;
-`unipotentCommHopfAlgProperty.hasNonzeroFixedVector` gives every nonzero comodule in every
+/-- *Unipotent affine groups.* A commutative Hopf algebra $`H` over a field {lean}`k` is unipotent
+when every nonzero finite-dimensional $`H`-comodule has a nonzero fixed vector $`v`, with coaction
+$`v \mapsto v \otimes 1`. The comodules range over the universe of {lean}`k`;
+{forward}`unipotentCommHopfAlgProperty.hasNonzeroFixedVector` gives every nonzero comodule in every
 universe. -/
 def unipotentCommHopfAlgProperty (k : Type u) [Field k] :
     CategoryTheory.ObjectProperty (CommHopfAlgCat.{v} k) :=
   fun H ↦ ∀ (M : Type u) [AddCommGroup M] [Module k M] [Comodule k H M] [FiniteDimensional k M]
     [Nontrivial M], HasNonzeroFixedVector k H M
 
-/-- Membership in `unipotentCommHopfAlgProperty`. -/
+/-- Membership in {name}`unipotentCommHopfAlgProperty`. -/
 @[simp]
 theorem unipotentCommHopfAlgProperty_iff (k : Type u) [Field k] (H : CommHopfAlgCat.{v} k) :
     unipotentCommHopfAlgProperty k H ↔
@@ -132,7 +138,7 @@ variable (hH : unipotentCommHopfAlgProperty k (CommHopfAlgCat.of k H))
 include hH
 
 /-- A nonzero finite-dimensional comodule over a unipotent group, in any universe, has a nonzero
-fixed vector: transport it to coordinates `Fin n → k`. -/
+fixed vector: transport it to coordinates {forward_lean}`Fin n → k`. -/
 private theorem hasNonzeroFixedVector_of_finiteDimensional {M : Type w} [AddCommGroup M]
     [Module k M] [Comodule k H M] [FiniteDimensional k M] [Nontrivial M] :
     HasNonzeroFixedVector k H M := by
@@ -142,18 +148,18 @@ private theorem hasNonzeroFixedVector_of_finiteDimensional {M : Type w} [AddComm
   exact hasNonzeroFixedVector_of_injective (transportInvHom e) (transportInvHom_injective e)
     (hH (Fin (Module.finrank k M) → k))
 
-/-- **Every nonzero representation of a unipotent group has a nonzero fixed vector**, in any
+/-- *Every nonzero representation of a unipotent group has a nonzero fixed vector*, in any
 universe and of any dimension: a nonzero vector lies in a finite-dimensional subcomodule. -/
 theorem hasNonzeroFixedVector {M : Type w} [AddCommGroup M] [Module k M] [Comodule k H M]
     [Nontrivial M] : HasNonzeroFixedVector k H M :=
   hasNonzeroFixedVector_of_forall_subcomodule fun _ _ _ ↦
     hasNonzeroFixedVector_of_finiteDimensional hH
 
-/-- **A nonzero subrepresentation contains a nonzero vector fixed by a unipotent subgroup.** Let
-`M` be a representation of an affine group `G = Spec C` over a field, and let the unipotent group
-`U = Spec H` map to `G` through a coalgebra morphism `g : C →ₗc[k] H`. Every nonzero subcomodule
-`W` of `M` contains a nonzero vector `v` fixed by `U`: its coaction restricted to `H` is
-`v ⊗ 1`. -/
+/-- *A nonzero subrepresentation contains a nonzero vector fixed by a unipotent subgroup.* Let
+{lean}`M` be a representation of an affine group $`G = \operatorname{Spec} C` over a field, and let
+the unipotent group $`U = \operatorname{Spec} H` map to $`G` through a coalgebra morphism
+{lean}`g : C →ₗc[k] H`. Every nonzero subcomodule {lean}`W` of {lean}`M` contains a nonzero vector
+$`v` fixed by $`U`: its coaction restricted to {lean}`H` is $`v \otimes 1`. -/
 theorem exists_mem_ne_zero_lTensor_coact_eq_tmul_one {C : Type*} [AddCommGroup C] [Module k C]
     [Coalgebra k C] {M : Type w} [AddCommGroup M] [Module k M] [Comodule k C M]
     (g : C →ₗc[k] H) {W : Subcomodule k C M} (hW : W ≠ ⊥) :
@@ -165,7 +171,7 @@ theorem exists_mem_ne_zero_lTensor_coact_eq_tmul_one {C : Type*} [AddCommGroup C
   obtain ⟨n, hn, hnc⟩ := hasNonzeroFixedVector_iff.mp (hH.hasNonzeroFixedVector (M := W))
   exact ⟨n, n.property, fun h ↦ hn (Subtype.ext h), W.map_id_coact_coe_eq_tmul_one g hnc⟩
 
-/-- **Every finite-dimensional representation of a unipotent group is unipotent**: it has a basis
+/-- *Every finite-dimensional representation of a unipotent group is unipotent*: it has a basis
 in which its coefficient matrix is upper unitriangular. -/
 theorem exists_basis_coefficientMatrix_isUpperUnitriangular {M : Type w} [AddCommGroup M]
     [Module k M] [Comodule k H M] [FiniteDimensional k M] :
@@ -174,10 +180,10 @@ theorem exists_basis_coefficientMatrix_isUpperUnitriangular {M : Type w} [AddCom
   exists_basis_coefficientMatrix_isUpperUnitriangular_of_fixed_vectors fun _ _ _ _ _ _ ↦
     hasNonzeroFixedVector_of_finiteDimensional hH
 
-/-- **Every nonzero finite-dimensional representation of a unipotent group has a nonzero invariant
-linear functional**: a functional `φ ≠ 0` all of whose matrix coefficients `g ↦ φ(g m)` are the
-constant functions `φ(m)`. In a basis with upper unitriangular coefficient matrix, the last
-coordinate is such a functional. -/
+/-- *Every nonzero finite-dimensional representation of a unipotent group has a nonzero invariant
+linear functional*: a functional $`\varphi \ne 0` all of whose matrix coefficients
+$`g \mapsto \varphi(g m)` are the constant functions $`\varphi(m)`. In a basis with upper
+unitriangular coefficient matrix, the last coordinate is such a functional. -/
 theorem exists_dual_ne_zero_matrixCoefficient_eq_smul_one {M : Type w} [AddCommGroup M]
     [Module k M] [Comodule k H M] [FiniteDimensional k M] [Nontrivial M] :
     ∃ φ : Module.Dual k M, φ ≠ 0 ∧ ∀ m, matrixCoefficient (C := H) φ m = φ m • (1 : H) := by
@@ -191,10 +197,11 @@ theorem exists_dual_ne_zero_matrixCoefficient_eq_smul_one {M : Type w} [AddCommG
       (Fin.last n) fun j hj ↦ absurd hj (Fin.le_last j).not_gt, hb.apply_diag,
       Module.Basis.coord_apply]
 
-/-- **Every nonzero finite-dimensional representation has a nonzero linear functional invariant
-under a unipotent subgroup.** Let `f : C → H` be a morphism of coalgebras into the coordinate ring
-of a unipotent group. A nonzero finite-dimensional `C`-comodule has a functional `φ ≠ 0` all of
-whose matrix coefficients restrict along `f` to the constant functions `φ(m)`. -/
+/-- *Every nonzero finite-dimensional representation has a nonzero linear functional invariant under
+a unipotent subgroup.* Let $`f : C \to H` be a morphism of coalgebras into the coordinate ring of a
+unipotent group. A nonzero finite-dimensional {lean}`C`-comodule has a functional $`\varphi \ne 0`
+all of whose matrix coefficients restrict along {lean}`f` to the constant functions $`\varphi(m)`.
+-/
 theorem exists_dual_ne_zero_map_matrixCoefficient_eq_smul_one {C : Type*} [AddCommMonoid C]
     [Module k C] [Coalgebra k C] (f : C →ₗc[k] H) {M : Type w} [AddCommGroup M] [Module k M]
     [Comodule k C M] [FiniteDimensional k M] [Nontrivial M] :
@@ -203,9 +210,9 @@ theorem exists_dual_ne_zero_map_matrixCoefficient_eq_smul_one {C : Type*} [AddCo
   obtain ⟨φ, hφ, h⟩ := exists_dual_ne_zero_matrixCoefficient_eq_smul_one hH (M := M)
   exact ⟨φ, hφ, fun m ↦ by rw [← f.matrixCoefficient_corestrict, h]⟩
 
-/-- **Every point of a unipotent group is unipotent**, with values in any commutative
-`k`-algebra: in an upper-unitriangular basis of a finite-dimensional comodule the point acts by
-an upper-unitriangular matrix. -/
+/-- *Every point of a unipotent group is unipotent*, with values in any commutative
+{lean}`k`-algebra: in an upper-unitriangular basis of a finite-dimensional comodule the point acts
+by an upper-unitriangular matrix. -/
 theorem isUnipotentPoint {K : Type w} [CommRing K] [Algebra k K] (g : WithConv (H →ₐ[k] K)) :
     HopfAlgebra.IsUnipotentPoint g := by
   rw [HopfAlgebra.isUnipotentPoint_iff_forall_isNilpotent_endOfPoint_sub_one]
@@ -220,10 +227,10 @@ theorem geometricallyUnipotentPoints :
 
 end unipotentCommHopfAlgProperty
 
-/-- **Unitriangular representations make a group unipotent**: if every finite-dimensional
-comodule in the universe of `k` has a basis in which its coefficient matrix is upper
-unitriangular, then `H` is unipotent. The first basis vector of a nonzero comodule is fixed, since
-the first column of an upper-unitriangular matrix is `(1, 0, …, 0)`. -/
+/-- *Unitriangular representations make a group unipotent*: if every finite-dimensional comodule in
+the universe of {lean}`k` has a basis in which its coefficient matrix is upper unitriangular, then
+{lean}`H` is unipotent. The first basis vector of a nonzero comodule is fixed, since the first
+column of an upper-unitriangular matrix is $`(1, 0, \ldots, 0)`. -/
 theorem unipotentCommHopfAlgProperty_of_forall_exists_basis
     (h : ∀ (M : Type u) [AddCommGroup M] [Module k M] [Comodule k H M] [FiniteDimensional k M],
       ∃ (n : ℕ) (b : Module.Basis (Fin n) k M),
@@ -239,9 +246,9 @@ theorem unipotentCommHopfAlgProperty_of_forall_exists_basis
     rw [((Matrix.isUpperUnitriangular_iff _).mp hb).1 hzi, TensorProduct.tmul_zero]
   · simp
 
-/-- **Unipotence by unitriangular representations**: `H` is unipotent exactly when every
-finite-dimensional comodule in the universe of `k` has a basis in which its coefficient matrix is
-upper unitriangular. -/
+/-- *Unipotence by unitriangular representations*: {lean}`H` is unipotent exactly when every
+finite-dimensional comodule in the universe of {lean}`k` has a basis in which its coefficient matrix
+is upper unitriangular. -/
 theorem unipotentCommHopfAlgProperty_iff_forall_exists_basis :
     unipotentCommHopfAlgProperty k (CommHopfAlgCat.of k H) ↔
       ∀ (M : Type u) [AddCommGroup M] [Module k M] [Comodule k H M] [FiniteDimensional k M],
@@ -250,7 +257,7 @@ theorem unipotentCommHopfAlgProperty_iff_forall_exists_basis :
   ⟨fun hH _ _ _ _ _ ↦ hH.exists_basis_coefficientMatrix_isUpperUnitriangular,
     unipotentCommHopfAlgProperty_of_forall_exists_basis⟩
 
-/-- **Kolchin's criterion**: over an algebraically closed field, a reduced finite-type affine group
+/-- *Kolchin's criterion*: over an algebraically closed field, a reduced finite-type affine group
 whose rational points are all unipotent is unipotent. -/
 theorem unipotentCommHopfAlgProperty_of_forall_isUnipotentPoint [IsAlgClosed k]
     [Algebra.FiniteType k H] [IsReduced H]
@@ -268,9 +275,9 @@ theorem unipotentCommHopfAlgProperty_iff_geometricallyUnipotentPoints [IsAlgClos
     unipotentCommHopfAlgProperty_of_forall_isUnipotentPoint
       (geometricallyUnipotentPointsCommHopfAlgProperty.forall_isUnipotentPoint h)⟩
 
-/-- **A nontrivial character excludes unipotence.** If `H` has a group-like element `c ≠ 1`, then
-the one-dimensional comodule `k` with coaction `1 ↦ 1 ⊗ c` has no nonzero fixed vector, so `H` is
-not unipotent. -/
+/-- *A nontrivial character excludes unipotence.* If {lean}`H` has a group-like element $`c \ne 1`,
+then the one-dimensional comodule {lean}`k` with coaction $`1 \mapsto 1 \otimes c` has no nonzero
+fixed vector, so {lean}`H` is not unipotent. -/
 theorem not_unipotentCommHopfAlgProperty_of_isGroupLikeElem {c : H} (hc : IsGroupLikeElem k c)
     (hc1 : c ≠ 1) : ¬ unipotentCommHopfAlgProperty k (CommHopfAlgCat.of k H) := by
   intro hH
@@ -286,7 +293,7 @@ theorem not_unipotentCommHopfAlgProperty_of_isGroupLikeElem {c : H} (hc : IsGrou
   rw [TensorProduct.lid_tmul, TensorProduct.lid_tmul] at h
   exact hc1 (smul_right_injective H hv h)
 
-/-- **A unipotent group has no nontrivial characters**: its only group-like element is `1`. -/
+/-- *A unipotent group has no nontrivial characters*: its only group-like element is $`1`. -/
 theorem unipotentCommHopfAlgProperty.eq_one_of_isGroupLikeElem
     (hH : unipotentCommHopfAlgProperty k (CommHopfAlgCat.of k H)) {c : H}
     (hc : IsGroupLikeElem k c) : c = 1 :=

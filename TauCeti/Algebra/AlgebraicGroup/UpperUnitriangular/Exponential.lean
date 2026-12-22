@@ -7,29 +7,35 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.UpperUnitriangular.Coordinate.Bialgebra
 public import TauCeti.LinearAlgebra.Matrix.Exponential.UpperTriangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial exponential coordinates on the upper-unitriangular group
 
-Over a commutative rational algebra, finite exponential and logarithm give inverse regular
-maps between strictly upper-triangular matrices and upper-unitriangular matrices. Both
-spaces have polynomial coordinate ring `CoordinateRing R m`, with one variable per entry
-strictly above the diagonal. In the first space the generic matrix is `genericMatrix R m - 1`;
-in the second it is `genericMatrix R m`.
+Over a commutative rational algebra, finite exponential and logarithm give inverse regular maps
+between strictly upper-triangular matrices and upper-unitriangular matrices. Both spaces have
+polynomial coordinate ring $`\operatorname{CoordinateRing}(R, m)`, with one variable per entry
+strictly above the diagonal. In the first space the generic matrix is
+$`\operatorname{genericMatrix}(R, m) - 1`; in the second it is
+$`\operatorname{genericMatrix}(R, m)`.
 
-`expPullback` and `logPullback` are the pullbacks on these coordinate rings, and
-`expCoordinateEquiv` packages their two-sided inverse identities. They describe an isomorphism
-of affine schemes, without asserting compatibility with addition and matrix multiplication.
-The evaluation equations hold over every commutative value algebra, including nonreduced
-algebras. Empty finite index types are included.
+{forward (full := TauCeti.UpperUnitriangular.expPullback)}`expPullback` and
+{forward (full := TauCeti.UpperUnitriangular.logPullback)}`logPullback` are the pullbacks on these
+coordinate rings, and
+{forward (full := TauCeti.UpperUnitriangular.expCoordinateEquiv)}`expCoordinateEquiv` packages their
+two-sided inverse identities. They describe an isomorphism of affine schemes, without asserting
+compatibility with addition and matrix multiplication. The evaluation equations hold over every
+commutative value algebra, including nonreduced algebras. Empty finite index types are included.
 
 This uses the finite exponential/logarithm inverse identities in
-`TauCeti.RingTheory.Nilpotent.Log` and the existing polynomial coordinates of
-`TauCeti.UpperUnitriangular`.
+{module}`TauCeti.RingTheory.Nilpotent.Log` and the existing polynomial coordinates of
+{name}`TauCeti.UpperUnitriangular.CoordinateRing`.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §17.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §17.
 -/
 
 public section
@@ -43,13 +49,13 @@ universe u v w
 variable (R : Type u) [CommRing R] [Algebra ℚ R]
 variable (m : Type v) [Fintype m] [LinearOrder m]
 
-/-- Pullback by the finite exponential from strictly upper-triangular matrices to `U_m`.
+/-- Pullback by the finite exponential from strictly upper-triangular matrices to $`U_m`.
 The source and target are polynomial rings on the same strict-upper indices. -/
 noncomputable def expPullback : CoordinateRing R m →ₐ[R] CoordinateRing R m :=
   MvPolynomial.aeval fun ij : Index m ↦
     IsNilpotent.exp (genericMatrix R m - 1) ij.val.1 ij.val.2
 
-/-- Pullback by the finite logarithm from `U_m` to strictly upper-triangular matrices. -/
+/-- Pullback by the finite logarithm from $`U_m` to strictly upper-triangular matrices. -/
 noncomputable def logPullback : CoordinateRing R m →ₐ[R] CoordinateRing R m :=
   MvPolynomial.aeval fun ij : Index m ↦
     IsNilpotent.log (genericMatrix R m) ij.val.1 ij.val.2

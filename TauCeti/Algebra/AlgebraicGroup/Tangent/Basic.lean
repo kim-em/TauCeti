@@ -12,57 +12,70 @@ public import TauCeti.Algebra.AlgebraicGroup.FunctorOfPoints
 public import TauCeti.Algebra.Coalgebra.Convolution
 import TauCeti.Algebra.DualNumber.Convolution
 public import TauCeti.RingTheory.Derivation.TrivSqZeroExt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tangent space at the identity point
 
-For a bialgebra `A` over `R`, the identity `B`-point of the functor of points is the
-counit followed by the structure map — the unit of the convolution
-monoid whenever the latter exists. This file packages `B` as an `A`-algebra through that point
-(`Bialgebra.CounitAlgebra`), so that the derivation dictionary
-`TauCeti.derivationToTrivSqZeroExtEquivLift` applies verbatim at
-`DualNumber B = TrivSqZeroExt B B`: derivations of `A` at the identity point are the
-dual-number points lying over the identity (the dictionary applied at `Bialgebra.CounitAlgebra`).
+For a bialgebra $`A` over $`R`, the identity $`B`-point of the functor of points is the counit
+followed by the structure map — the unit of the convolution monoid whenever the latter exists. This
+file packages $`B` as an $`A`-algebra through that point
+({forward (full := TauCeti.Bialgebra.CounitAlgebra)}`Bialgebra.CounitAlgebra`), so that the
+derivation dictionary {name}`TauCeti.derivationToTrivSqZeroExtEquivLift` applies verbatim at
+{forward_lean}`DualNumber B = TrivSqZeroExt B B`: derivations of $`A` at the identity point are the
+dual-number points lying over the identity (the dictionary applied at
+{forward (full := TauCeti.Bialgebra.CounitAlgebra)}`Bialgebra.CounitAlgebra`).
 
-For `A` a Hopf algebra and `B` commutative, the dual-number points form a convolution
-group, reduction of the infinitesimal part is a group homomorphism
-(`dualNumberReduction`), and its kernel `tangentKer` is multiplicatively equivalent to
-the additive monoid of derivations at the identity
-(`derivationMulEquivTangentKer`); in particular the kernel is a commutative group
-(the `CommGroup (tangentKer R A B)` instance).
+For $`A` a Hopf algebra and $`B` commutative, the dual-number points form a convolution group,
+reduction of the infinitesimal part is a group homomorphism
+({forward (full := TauCeti.dualNumberReduction)}`dualNumberReduction`), and its kernel
+{forward (full := TauCeti.tangentKer)}`tangentKer` is multiplicatively equivalent to the additive
+monoid of derivations at the identity
+({forward (full := TauCeti.derivationMulEquivTangentKer)}`derivationMulEquivTangentKer`); in
+particular the kernel is a commutative group (the {name}`CommGroup` structure on
+{forward}`TauCeti.tangentKer` of $`R`, $`A`, $`B` instance).
 
-This identifies counit-valued derivations with the first-order infinitesimal kernel.
-The additive wrapper of the kernel inherits its natural `B`-module structure through this
-identification, and `derivationLinearEquivTangentKer` records the resulting linear equivalence.
-No Lie bracket or functoriality in `B` is constructed here — first-order commutativity of the
-kernel says nothing about the Lie bracket, which appears at second order.
+This identifies counit-valued derivations with the first-order infinitesimal kernel. The additive
+wrapper of the kernel inherits its natural $`B`-module structure through this identification, and
+{forward (full := TauCeti.derivationLinearEquivTangentKer)}`derivationLinearEquivTangentKer` records
+the resulting linear equivalence. No Lie bracket or functoriality in $`B` is constructed here —
+first-order commutativity of the kernel says nothing about the Lie bracket, which appears at second
+order.
 
-The synonym `CounitAlgebra` is a fresh scope for the point-induced algebra structure,
-as the dictionary requires; it does not install instances on `B` itself, and
-`Bialgebra.CounitAlgebra.algEquivSelf` transports back to `B` as an `R`-algebra.
-An algebra homomorphism between coefficient algebras transports these synonyms via
-`Bialgebra.CounitAlgebra.mapAlgHom`; `Bialgebra.CounitAlgebra.map` records that this
-transport is linear for the actions induced by the counit. More generally, any `R`-linear map of
-coefficients is linear for these actions (`Bialgebra.CounitAlgebra.mapLinear`).
+The synonym {forward (full := TauCeti.Bialgebra.CounitAlgebra)}`CounitAlgebra` is a fresh scope for
+the point-induced algebra structure, as the dictionary requires; it does not install instances on
+$`B` itself, and
+{forward (full := TauCeti.Bialgebra.CounitAlgebra.algEquivSelf)}`Bialgebra.CounitAlgebra.algEquivSelf`
+transports back to $`B` as an $`R`-algebra. An algebra homomorphism between coefficient algebras
+transports these synonyms via
+{forward (full := TauCeti.Bialgebra.CounitAlgebra.mapAlgHom)}`Bialgebra.CounitAlgebra.mapAlgHom`;
+{forward (full := TauCeti.Bialgebra.CounitAlgebra.map)}`Bialgebra.CounitAlgebra.map` records that
+this transport is linear for the actions induced by the counit. More generally, any $`R`-linear map
+of coefficients is linear for these actions
+({forward (full := TauCeti.Bialgebra.CounitAlgebra.mapLinear)}`Bialgebra.CounitAlgebra.mapLinear`).
 
 ## The exterior convolution product
 
-This file *applies* the exterior convolution product `WithConv.mulTensor` — two
-convolution linear maps applied legwise on `A ⊗[R] A` and multiplied in the coefficients
-— to counit-valued derivations. The product itself, together with its normalization rules
-(zero, addition, scalars) and its multiplicativity for convolution, is defined generically
-in `TauCeti/Algebra/Coalgebra/Convolution.lean`. Composing with the multiplication of `A` lands in
-this product's image: an algebra-map point satisfies `g ∘ mul = g ⊠ g`
-(`AlgHom.toConv_toLinearMap_comp_mul'`), and a counit-valued derivation satisfies the
-Leibniz rule `d ∘ mul = 1 ⊠ d + d ⊠ 1` (`Derivation.toConv_coe_comp_mul'`). For commutative `B`,
-read in `B` as the linear map `δ = algEquivSelf ∘ d`, the Leibniz rule is
-`δ ∘ mul = 1 ⊠ δ + δ ⊠ 1` (`Derivation.toConv_algEquivSelf_comp_comp_mul'`); `d` is determined by
-`δ` (`Derivation.toConv_algEquivSelf_comp_injective`), and conversely every linear map `A → B`
-satisfying this identity is a counit-valued derivation (`Derivation.ofConvLeibniz`; over a
-commutative semiring `B`, given also `δ 1 = 0`, `Derivation.ofConvLeibnizOfApplyOneEqZero`). This
-calculus lives here, at the tangent level, because every later structure on the tangent
-space — the Lie bracket and the adjoint action alike — is a composition-level
-consequence of these three identities.
+This file _applies_ the exterior convolution product {name}`WithConv.mulTensor` — two convolution
+linear maps applied legwise on $`A \otimes_{R} A` and multiplied in the coefficients — to
+counit-valued derivations. The product itself, together with its normalization rules (zero,
+addition, scalars) and its multiplicativity for convolution, is defined generically in
+{module}`TauCeti.Algebra.Coalgebra.Convolution`. Composing with the multiplication of $`A` lands in
+this product's image: an algebra-map point satisfies $`g \circ \operatorname{mul} = g \boxtimes g`
+({name}`AlgHom.toConv_toLinearMap_comp_mul'`), and a counit-valued derivation satisfies the Leibniz
+rule $`d \circ \operatorname{mul} = 1 \boxtimes d + d \boxtimes 1`
+({forward}`Derivation.toConv_coe_comp_mul'`). For commutative $`B`, read in $`B` as the linear map
+$`\delta = \operatorname{algEquivSelf} \circ d`, the Leibniz rule is
+$`\delta \circ \operatorname{mul} = 1 \boxtimes \delta + \delta \boxtimes 1`
+({forward}`Derivation.toConv_algEquivSelf_comp_comp_mul'`); $`d` is determined by $`\delta`
+({forward}`Derivation.toConv_algEquivSelf_comp_injective`), and conversely every linear map
+$`A \to B` satisfying this identity is a counit-valued derivation
+({forward}`Derivation.ofConvLeibniz`; over a commutative semiring $`B`, given also $`\delta 1 = 0`,
+{forward}`Derivation.ofConvLeibnizOfApplyOneEqZero`). This calculus lives here, at the tangent
+level, because every later structure on the tangent space — the Lie bracket and the adjoint action
+alike — is a composition-level consequence of these three identities.
 
 -/
 
@@ -76,11 +89,12 @@ section BialgebraPoint
 
 variable (R A B : Type*) [CommSemiring R] [Semiring B] [Algebra R B]
 
-/-- Type synonym: `B` as an `A`-algebra through the identity point of the functor of
-points — the counit followed by the structure map, which is the convolution unit
-whenever `B` is commutative (`toAlgHom_eq_one_ofConv`); at semiring `B` the
-convolution monoid does not exist and the composite is its generalization.
-Derivations of `A` valued in `Bialgebra.CounitAlgebra R A B` are the tangent vectors
+/-- Type synonym: {lean}`B` as an $`A`-algebra through the identity point of the functor of points —
+the counit followed by the structure map, which is the convolution unit whenever {lean}`B` is
+commutative
+({forward (full := TauCeti.Bialgebra.CounitAlgebra.toAlgHom_eq_one_ofConv)}`toAlgHom_eq_one_ofConv`);
+at semiring {lean}`B` the convolution monoid does not exist and the composite is its generalization.
+Derivations of $`A` valued in {forward_lean}`Bialgebra.CounitAlgebra R A B` are the tangent vectors
 at the identity. -/
 -- `@[expose]` is mandated by the compiler for a type synonym carrying instances under
 -- the module system (locally inferred compilation type differs from type that would
@@ -95,14 +109,14 @@ instance : Semiring (CounitAlgebra R A B) := inferInstanceAs (Semiring B)
 
 instance : Algebra R (CounitAlgebra R A B) := inferInstanceAs (Algebra R B)
 
-/-- The base `R`-algebra map of the coefficient synonym agrees with that of `B` itself:
-the synonym changes only the `A`-algebra structure. -/
+/-- The base {lean}`R`-algebra map of the coefficient synonym agrees with that of {lean}`B` itself:
+the synonym changes only the {lean}`A`-algebra structure. -/
 @[simp]
 lemma algebraMap_base (r : R) :
     algebraMap R (CounitAlgebra R A B) r = algebraMap R B r := rfl
 
-/-- The canonical `R`-algebra identification of the counit-point coefficient algebra
-with `B` itself. -/
+/-- The canonical {lean}`R`-algebra identification of the counit-point coefficient algebra
+with {lean}`B` itself. -/
 def algEquivSelf : CounitAlgebra R A B ≃ₐ[R] B := AlgEquiv.refl
 
 @[simp]
@@ -129,13 +143,13 @@ variable {R A B : Type*}
 
 namespace Bialgebra.CounitAlgebra
 
-/-- The coefficient synonym is a module over the coefficients, inherited from `B`.
-Its lower priority lets `Algebra.toModule` remain canonical when the coefficient and base rings
+/-- The coefficient synonym is a module over the coefficients, inherited from {lean}`B`. Its lower
+priority lets {name}`Algebra.toModule` remain canonical when the coefficient and base rings
 coincide. -/
 instance (priority := 100) [Semiring B] : Module B (CounitAlgebra R A B) :=
   inferInstanceAs (Module B B)
 
-/-- Base and coefficient scalars commute on the synonym, inherited from `B`. -/
+/-- Base and coefficient scalars commute on the synonym, inherited from {lean}`B`. -/
 instance [CommSemiring R] [Semiring B] [Algebra R B] :
     SMulCommClass R B (CounitAlgebra R A B) :=
   inferInstanceAs (SMulCommClass R B B)
@@ -146,7 +160,7 @@ instance [CommSemiring R] [Semiring B] [Algebra R B] :
   inferInstanceAs (IsScalarTower R B B)
 
 /-- Coefficient scalars associate with the synonym's multiplication, inherited from
-`B`. -/
+{lean}`B`. -/
 instance instIsScalarTowerSemiring [Semiring B] :
     IsScalarTower B (CounitAlgebra R A B) (CounitAlgebra R A B) :=
   inferInstanceAs (IsScalarTower B B B)
@@ -163,10 +177,10 @@ namespace Bialgebra.CounitAlgebra
 
 variable {R A B : Type*}
 
-/-- The counit-point coefficient synonym is a ring whenever `B` is. -/
+/-- The counit-point coefficient synonym is a ring whenever {lean}`B` is. -/
 instance [Ring B] : Ring (CounitAlgebra R A B) := inferInstanceAs (Ring B)
 
-/-- The counit-point coefficient synonym is a commutative ring whenever `B` is. -/
+/-- The counit-point coefficient synonym is a commutative ring whenever {lean}`B` is. -/
 instance [CommRing B] : CommRing (CounitAlgebra R A B) := inferInstanceAs (CommRing B)
 
 end Bialgebra.CounitAlgebra
@@ -195,7 +209,7 @@ noncomputable instance : IsScalarTower R A (CounitAlgebra R A B) :=
     simp
 
 /-- Scalars of the coefficient algebra commute with the bialgebra scalar action, because
-the latter multiplies by a central element — the image of the counit in `B`. -/
+the latter multiplies by a central element — the image of the counit in {lean}`B`. -/
 instance : SMulCommClass B A (CounitAlgebra R A B) where
   smul_comm b a x := by
     -- The bialgebra scalar action multiplies by a central element, so it commutes
@@ -230,7 +244,7 @@ section DerivationCoefficients
 variable {R A B : Type*} [CommSemiring R] [CommSemiring A] [Bialgebra R A]
   [Semiring B] [Algebra R B]
 
-/-- Counit-valued derivations carry their pointwise `B`-module structure through the
+/-- Counit-valued derivations carry their pointwise {lean}`B`-module structure through the
 coefficient type synonym. This keeps the coefficient action compatible with the base action
 when the two rings coincide. -/
 noncomputable instance : Module B
@@ -258,7 +272,8 @@ lemma Bialgebra.CounitAlgebra.algEquivSelf_apply_mul
   simp only [d.leibniz, map_add, Bialgebra.CounitAlgebra.algEquivSelf_smul]
 
 /-- The Leibniz rule of a counit-valued derivation with coefficients in the base ring, for the
-linear functional `δ = algEquivSelf ∘ d`: `δ (a * b) = δ a * ε b + ε a * δ b`. This is the
+linear functional $`\delta = \operatorname{algEquivSelf} \circ d`:
+$`\delta(a \cdot b) = \delta(a) \cdot \varepsilon(b) + \varepsilon(a) \cdot \delta(b)`. This is the
 splitting hypothesis of the contraction lemmas for tensor products and products. -/
 lemma Bialgebra.CounitAlgebra.algEquivSelf_comp_apply_mul
     (d : Derivation R A (Bialgebra.CounitAlgebra R A R)) (a b : A) :
@@ -342,9 +357,9 @@ section CounitAlgebraMap
 variable {R A B C : Type*} [CommSemiring R] [CommSemiring A] [Bialgebra R A]
   [Semiring B] [Algebra R B] [Semiring C] [Algebra R C]
 
-/-- An `R`-linear map of coefficient algebras, regarded as a linear map for the `A`-module
-structures induced by the counit. The map need not be multiplicative, because `A` acts on the
-coefficients through the counit, which takes values in `R`. -/
+/-- An {lean}`R`-linear map of coefficient algebras, regarded as a linear map for the
+{lean}`A`-module structures induced by the counit. The map need not be multiplicative, because
+{lean}`A` acts on the coefficients through the counit, which takes values in {lean}`R`. -/
 noncomputable def mapLinear (f : B →ₗ[R] C) :
     CounitAlgebra R A B →ₗ[A] CounitAlgebra R A C where
   toFun b := (algEquivSelf R A C).symm (f (algEquivSelf R A B b))
@@ -354,16 +369,17 @@ noncomputable def mapLinear (f : B →ₗ[R] C) :
     simp only [RingHom.id_apply, algEquivSelf_smul, AlgEquiv.apply_symm_apply]
     rw [← Algebra.smul_def, ← Algebra.smul_def, map_smul]
 
-/-- The coefficient map `mapLinear f` is `f` after identifying the counit coefficient modules
-with the coefficient algebras.
+/-- The coefficient map {lean}`mapLinear (A := A) f` is {lean}`f` after identifying the counit
+coefficient modules with the coefficient algebras.
 
-This is not a `simp` lemma: `CounitAlgebra.algEquivSelf_apply` already rewrites its left-hand
-side, and `mapLinear_apply` is the `simp` form. -/
+This is not a {tactic}`simp` lemma: {name}`CounitAlgebra.algEquivSelf_apply` already rewrites its
+left-hand side, and {forward}`mapLinear_apply` is the {tactic}`simp` form. -/
 theorem algEquivSelf_mapLinear (f : B →ₗ[R] C) (b : CounitAlgebra R A B) :
     algEquivSelf R A C (mapLinear (A := A) f b) = f (algEquivSelf R A B b) :=
   (algEquivSelf R A C).apply_symm_apply _
 
-/-- The coefficient map `mapLinear f` acts by `f` on the underlying coefficients. -/
+/-- The coefficient map {lean}`mapLinear (A := A) f` acts by {lean}`f` on the underlying
+coefficients. -/
 @[simp]
 theorem mapLinear_apply (f : B →ₗ[R] C) (b : CounitAlgebra R A B) :
     mapLinear (A := A) f b = f b := by
@@ -392,7 +408,7 @@ lemma mapLinear_comp {D : Type*} [Semiring D] [Algebra R D]
     algEquivSelf_mapLinear, algEquivSelf_mapLinear]
 
 /-- An algebra map between coefficient algebras, regarded as a linear map for the
-`A`-module structures induced by the counit: the coefficient map `mapLinear` of its
+{lean}`A`-module structures induced by the counit: the coefficient map {name}`mapLinear` of its
 underlying linear map. -/
 noncomputable def map (phi : B →ₐ[R] C) :
     CounitAlgebra R A B →ₗ[A] CounitAlgebra R A C :=
@@ -452,7 +468,7 @@ instance : CommSemiring (Bialgebra.CounitAlgebra R A B) :=
   inferInstanceAs (CommSemiring B)
 
 /-- Reduction of dual-number points to their classical part, as a homomorphism of
-convolution monoids: postcomposition with the infinitesimal augmentation `B[ε] → B`.
+convolution monoids: postcomposition with the infinitesimal augmentation $`B[\varepsilon] \to B`.
 For a Hopf algebra its kernel is the tangent space at the identity. -/
 noncomputable def dualNumberReduction :
     WithConv (A →ₐ[R] DualNumber (Bialgebra.CounitAlgebra R A B)) →*
@@ -460,7 +476,7 @@ noncomputable def dualNumberReduction :
   AlgHom.mapValue (TrivSqZeroExt.fstHom R (Bialgebra.CounitAlgebra R A B)
     (Bialgebra.CounitAlgebra R A B))
 
-/-- `dualNumberReduction` is postcomposition with the classical-part projection. -/
+/-- {name}`dualNumberReduction` is postcomposition with the classical-part projection. -/
 theorem dualNumberReduction_def :
     dualNumberReduction R A B =
       AlgHom.mapValue (TrivSqZeroExt.fstHom R (Bialgebra.CounitAlgebra R A B)
@@ -486,8 +502,8 @@ section BialgebraCommTargetPoint
 variable (R A B : Type*) [CommSemiring R] [CommSemiring A] [Bialgebra R A]
   [CommSemiring B] [Algebra R B]
 
-/-- Where the convolution monoid exists — commutative `B` — the identity point through
-which `CounitAlgebra` is built is the convolution unit. -/
+/-- Where the convolution monoid exists — commutative {lean}`B` — the identity point through
+which {name}`CounitAlgebra` is built is the convolution unit. -/
 lemma Bialgebra.CounitAlgebra.toAlgHom_eq_one_ofConv :
     IsScalarTower.toAlgHom R A (Bialgebra.CounitAlgebra R A B) =
       (1 : WithConv (A →ₐ[R] Bialgebra.CounitAlgebra R A B)).ofConv := by
@@ -502,7 +518,8 @@ section InclusionComponents
 variable {R A C : Type*} [CommSemiring R] [Semiring A] [Bialgebra R A] [CommSemiring C]
   [Algebra R C]
 
-/-- The first component of the inclusion of a point `g` into the dual-number points is `g`. -/
+/-- The first component of the inclusion of a point {lean}`g` into the dual-number points is
+{lean}`g`. -/
 lemma _root_.WithConv.fstHom_comp_mapValue_inlAlgHom (g : WithConv (A →ₐ[R] C)) :
     (TrivSqZeroExt.fstHom R C C).toLinearMap ∘ₗ
         (AlgHom.mapValue (H := A) (TrivSqZeroExt.inlAlgHom R C C) g).ofConv.toLinearMap =
@@ -510,7 +527,7 @@ lemma _root_.WithConv.fstHom_comp_mapValue_inlAlgHom (g : WithConv (A →ₐ[R] 
   ext x
   simp [AlgHom.mapValue_apply]
 
-/-- The second component of the inclusion of a point into the dual-number points is `0`. -/
+/-- The second component of the inclusion of a point into the dual-number points is $`0`. -/
 lemma _root_.WithConv.sndHom_comp_mapValue_inlAlgHom (g : WithConv (A →ₐ[R] C)) :
     (TrivSqZeroExt.sndHom C C).restrictScalars R ∘ₗ
         (AlgHom.mapValue (H := A) (TrivSqZeroExt.inlAlgHom R C C) g).ofConv.toLinearMap = 0 := by
@@ -527,7 +544,7 @@ variable {R A B : Type*} [CommSemiring R] [CommSemiring A] [HopfAlgebra R A]
   [CommSemiring B] [Algebra R B]
 
 variable (R A B) in
-/-- The tangent subgroup: dual-number points of `A` lying over the identity point, as
+/-- The tangent subgroup: dual-number points of {lean}`A` lying over the identity point, as
 the kernel of the reduction inside the convolution group. Over commutative rings this
 is the additive group of the tangent space at the identity of the corresponding affine
 group scheme; the Lie bracket is second-order data and is not carried by this
@@ -537,7 +554,7 @@ noncomputable def tangentKer :
   (dualNumberReduction R A B).ker
 
 variable (R A B) in
-/-- `tangentKer` is the kernel of the dual-number reduction. -/
+/-- {name}`tangentKer` is the kernel of the dual-number reduction. -/
 theorem tangentKer_def :
     tangentKer R A B =
       ((dualNumberReduction R A B).ker :
@@ -548,8 +565,8 @@ theorem tangentKer_def :
     Subgroup (WithConv (A →ₐ[R] DualNumber (Bialgebra.CounitAlgebra R A B)))) = _
   rfl
 
-/-- The classical part of any tangent-kernel point is the identity point: pointwise, the
-first component of its value at `x` is `algebraMap R _ (counit x)`. -/
+/-- The classical part of any tangent-kernel point is the identity point: pointwise, the first
+component of its value at {lean}`x` is $`\operatorname{algebraMap}(\operatorname{counit}(x))`. -/
 @[simp]
 lemma fst_apply_of_mem_tangentKer
     {ψ : WithConv (A →ₐ[R] DualNumber (CounitAlgebra R A B))}
@@ -631,7 +648,7 @@ noncomputable def derivationMulEquivTangentKer :
       simp
 
 variable (R A B) in
-/-- Membership in the tangent subgroup: a dual-number point lies in `tangentKer` iff
+/-- Membership in the tangent subgroup: a dual-number point lies in {name}`tangentKer` iff
 its classical part is the identity point of the tower. -/
 @[simp]
 lemma mem_tangentKer_iff {ψ : WithConv (A →ₐ[R] DualNumber (CounitAlgebra R A B))} :
@@ -672,7 +689,7 @@ lemma derivationMulEquivTangentKer_symm_apply
   simp [derivationMulEquivTangentKer,
     derivationToTrivSqZeroExtEquivLift_symm_apply]
 
-/-- The counit coefficient of the dual-number point of a tangent vector `d` is the counit. -/
+/-- The counit coefficient of the dual-number point of a tangent vector {lean}`d` is the counit. -/
 @[simp]
 theorem _root_.Derivation.fstHom_comp_derivationMulEquivTangentKer
     (d : Derivation R A (Bialgebra.CounitAlgebra R A B)) :
@@ -685,7 +702,8 @@ theorem _root_.Derivation.fstHom_comp_derivationMulEquivTangentKer
     Bialgebra.CounitAlgebra.algebraMap_base] using
       derivationMulEquivTangentKer_apply_fst (Multiplicative.ofAdd d) x
 
-/-- The infinitesimal coefficient of the dual-number point of a tangent vector `d` is `d`. -/
+/-- The infinitesimal coefficient of the dual-number point of a tangent vector {lean}`d` is
+{lean}`d`. -/
 @[simp]
 theorem _root_.Derivation.sndHom_comp_derivationMulEquivTangentKer
     (d : Derivation R A (Bialgebra.CounitAlgebra R A B)) :
@@ -699,14 +717,14 @@ theorem _root_.Derivation.sndHom_comp_derivationMulEquivTangentKer
 
 /-- The tangent subgroup is abelian: first-order infinitesimal points commute, because
 multiplication corresponds to addition of derivations under
-`derivationMulEquivTangentKer`. -/
+{name}`derivationMulEquivTangentKer`. -/
 noncomputable instance : CommGroup (tangentKer R A B) :=
   { (tangentKer R A B).toGroup with
     mul_comm x y := by
       refine (derivationMulEquivTangentKer R A B).symm.injective ?_
       rw [map_mul, map_mul, mul_comm] }
 
-/-- The natural `B`-module structure on the tangent kernel, written additively and
+/-- The natural {lean}`B`-module structure on the tangent kernel, written additively and
 transported from counit-valued derivations. -/
 noncomputable instance : Module B (Additive (tangentKer R A B)) :=
   ((AddEquiv.additiveMultiplicative _).symm.trans
@@ -721,8 +739,8 @@ noncomputable def derivationLinearEquivTangentKer :
   (((AddEquiv.additiveMultiplicative _).symm.trans
     (derivationMulEquivTangentKer R A B).toAdditive).symm.linearEquiv B).symm
 
-/-- Applying `derivationLinearEquivTangentKer` and removing the additive type tag
-recovers `derivationMulEquivTangentKer`. -/
+/-- Applying {name}`derivationLinearEquivTangentKer` and removing the additive type tag
+recovers {name}`derivationMulEquivTangentKer`. -/
 @[simp]
 lemma derivationLinearEquivTangentKer_apply_toMul
     (d : Derivation R A (Bialgebra.CounitAlgebra R A B)) :
@@ -732,8 +750,8 @@ lemma derivationLinearEquivTangentKer_apply_toMul
   -- The remaining reduction only removes the generated additive/multiplicative type tags.
   rfl
 
-/-- Applying the inverse of `derivationLinearEquivTangentKer` recovers the derivation
-underlying the inverse of `derivationMulEquivTangentKer`. -/
+/-- Applying the inverse of {name}`derivationLinearEquivTangentKer` recovers the derivation
+underlying the inverse of {name}`derivationMulEquivTangentKer`. -/
 @[simp]
 lemma derivationLinearEquivTangentKer_symm_apply_toAdd
     (ψ : Additive (tangentKer R A B)) :
@@ -755,8 +773,8 @@ lemma derivationLinearEquivTangentKer_apply_snd
   rw [derivationLinearEquivTangentKer_apply_toMul]
   simpa only [toAdd_ofAdd] using derivationMulEquivTangentKer_apply_snd (.ofAdd d) a
 
-/-- The inverse linear equivalence evaluates a tangent point at `a` by taking its
-second component at `a`. -/
+/-- The inverse linear equivalence evaluates a tangent point at {lean}`a` by taking its
+second component at {lean}`a`. -/
 lemma derivationLinearEquivTangentKer_symm_apply
     (ψ : Additive (tangentKer R A B)) (a : A) :
     (derivationLinearEquivTangentKer R A B).symm ψ a =
@@ -765,7 +783,7 @@ lemma derivationLinearEquivTangentKer_symm_apply
   exact derivationMulEquivTangentKer_symm_apply ψ.toMul a
 
 /-- Scalar multiplication on the additive tangent kernel multiplies its second component,
-viewed in `B` through `Bialgebra.CounitAlgebra.algEquivSelf`. -/
+viewed in {lean}`B` through {name}`Bialgebra.CounitAlgebra.algEquivSelf`. -/
 @[simp]
 lemma tangentKer_smul_apply_snd
     (b : B) (ψ : Additive (tangentKer R A B)) (a : A) :
@@ -793,7 +811,7 @@ open WithConv
 variable {R A B : Type*} [CommRing R] [CommRing A] [HopfAlgebra R A] [CommRing B]
   [Algebra R B]
 
-/-- The inverse of the dual-number point of `d` is the dual-number point of `-d`. -/
+/-- The inverse of the dual-number point of {lean}`d` is the dual-number point of $`-d`. -/
 theorem _root_.Derivation.derivationMulEquivTangentKer_val_inv
     (d : Derivation R A (Bialgebra.CounitAlgebra R A B)) :
     (derivationMulEquivTangentKer R A B (Multiplicative.ofAdd d)).val⁻¹ =
@@ -820,7 +838,7 @@ namespace Derivation
 open TauCeti
 
 /-- The Leibniz rule in convolution form: composing a counit-valued derivation with
-the multiplication of `A` is the exterior product against the convolution unit, on
+the multiplication of {lean}`A` is the exterior product against the convolution unit, on
 either side. -/
 @[simp]
 lemma toConv_coe_comp_mul'
@@ -838,7 +856,7 @@ lemma toConv_coe_comp_mul'
   exact d.leibniz x y
 
 /-- A counit-valued derivation is determined by its convolution element
-`algEquivSelf ∘ d : A → B`. -/
+$`\operatorname{algEquivSelf} \circ d : A \to B`. -/
 theorem toConv_algEquivSelf_comp_injective :
     Function.Injective fun d : Derivation R A (Bialgebra.CounitAlgebra R A B) =>
       toConv ((Bialgebra.CounitAlgebra.algEquivSelf R A B).toLinearMap ∘ₗ
@@ -858,10 +876,11 @@ variable {R A B : Type*} [CommSemiring R] [CommSemiring A] [Bialgebra R A]
 
 namespace Derivation
 
-/-- **The Leibniz rule in plain coefficients.** A tangent vector `d` with values in `B`, read in
-`B` as the linear map `δ = algEquivSelf ∘ d`, satisfies `δ ∘ mul = 1 ⊠ δ + δ ⊠ 1` in the
-convolution algebra. It is stated with `δ.ofConv ∘ mul`, the form of the Leibniz hypothesis of
-`Derivation.ofConvLeibniz`. -/
+/-- *The Leibniz rule in plain coefficients.* A tangent vector {lean}`d` with values in {lean}`B`,
+read in {lean}`B` as the linear map $`\delta = \operatorname{algEquivSelf} \circ d`, satisfies
+$`\delta \circ \operatorname{mul} = 1 \boxtimes \delta + \delta \boxtimes 1` in the convolution
+algebra. It is stated with $`\operatorname{ofConv}(\delta) \circ \operatorname{mul}`, the form of
+the Leibniz hypothesis of {forward}`Derivation.ofConvLeibniz`. -/
 theorem toConv_algEquivSelf_comp_comp_mul' [CommSemiring B] [Algebra R B]
     (d : Derivation R A (Bialgebra.CounitAlgebra R A B)) :
     toConv ((toConv ((Bialgebra.CounitAlgebra.algEquivSelf R A B).toLinearMap ∘ₗ
@@ -877,10 +896,11 @@ theorem toConv_algEquivSelf_comp_comp_mul' [CommSemiring B] [Algebra R B]
     Bialgebra.CounitAlgebra.algEquivSelf_apply_mul]
   ring
 
-/-- **A tangent vector from the Leibniz rule in plain coefficients**, over a commutative semiring.
-A linear map `δ : A → B` with `δ 1 = 0` and `δ ∘ mul = 1 ⊠ δ + δ ⊠ 1` in the convolution algebra,
-read in the counit algebra, is a counit-valued derivation. Over a ring the condition `δ 1 = 0`
-follows from the Leibniz rule (`Derivation.ofConvLeibniz`). -/
+/-- *A tangent vector from the Leibniz rule in plain coefficients*, over a commutative semiring. A
+linear map $`\delta : A \to B` with {lean}`δ 1 = 0` and
+$`\delta \circ \operatorname{mul} = 1 \boxtimes \delta + \delta \boxtimes 1` in the convolution
+algebra, read in the counit algebra, is a counit-valued derivation. Over a ring the condition
+{lean}`δ 1 = 0` follows from the Leibniz rule ({forward}`Derivation.ofConvLeibniz`). -/
 noncomputable def ofConvLeibnizOfApplyOneEqZero [CommSemiring B] [Algebra R B]
     (δ : WithConv (A →ₗ[R] B)) (h1 : δ.ofConv 1 = 0)
     (hδ : toConv (δ.ofConv ∘ₗ LinearMap.mul' R A) = mulTensor 1 δ + mulTensor δ 1) :
@@ -898,7 +918,8 @@ noncomputable def ofConvLeibnizOfApplyOneEqZero [CommSemiring B] [Algebra R B]
       Bialgebra.CounitAlgebra.algEquivSelf_smul, AlgEquiv.apply_symm_apply, h]
     ring
 
-/-- `Derivation.ofConvLeibnizOfApplyOneEqZero δ` is `δ`, transported into the counit algebra. -/
+/-- {lean}`Derivation.ofConvLeibnizOfApplyOneEqZero δ` is {lean}`δ`, transported into the counit
+algebra. -/
 @[simp]
 theorem ofConvLeibnizOfApplyOneEqZero_apply [CommSemiring B] [Algebra R B]
     (δ : WithConv (A →ₗ[R] B)) (h1 : δ.ofConv 1 = 0)
@@ -907,7 +928,7 @@ theorem ofConvLeibnizOfApplyOneEqZero_apply [CommSemiring B] [Algebra R B]
       (Bialgebra.CounitAlgebra.algEquivSelf R A B).symm (δ.ofConv a) :=
   (rfl)
 
-/-- The convolution element of `Derivation.ofConvLeibnizOfApplyOneEqZero δ` is `δ`. -/
+/-- The convolution element of {lean}`Derivation.ofConvLeibnizOfApplyOneEqZero δ` is {lean}`δ`. -/
 @[simp]
 theorem toConv_algEquivSelf_comp_ofConvLeibnizOfApplyOneEqZero [CommSemiring B] [Algebra R B]
     (δ : WithConv (A →ₗ[R] B)) (h1 : δ.ofConv 1 = 0)
@@ -924,8 +945,9 @@ namespace WithConv
 
 variable [CommRing B] [Algebra R B]
 
-/-- A linear map `δ : A → B` satisfying the Leibniz rule `δ ∘ mul = 1 ⊠ δ + δ ⊠ 1` vanishes at `1`:
-at `1 ⊗ 1` the rule reads `δ 1 = 2 δ 1`. -/
+/-- A linear map $`\delta : A \to B` satisfying the Leibniz rule
+$`\delta \circ \operatorname{mul} = 1 \boxtimes \delta + \delta \boxtimes 1` vanishes at $`1`: at
+$`1 \otimes 1` the rule reads $`\delta 1 = 2 \delta 1`. -/
 theorem ofConv_apply_one_eq_zero_of_comp_mul' {δ : WithConv (A →ₗ[R] B)}
     (hδ : toConv (δ.ofConv ∘ₗ LinearMap.mul' R A) = mulTensor 1 δ + mulTensor δ 1) :
     δ.ofConv 1 = 0 := by
@@ -941,23 +963,24 @@ namespace Derivation
 
 variable [CommRing B] [Algebra R B]
 
-/-- **A tangent vector from the Leibniz rule in plain coefficients.** A linear map `δ : A → B`
-with `δ ∘ mul = 1 ⊠ δ + δ ⊠ 1` in the convolution algebra, read in the counit algebra, is a
-counit-valued derivation; this is the converse of `Derivation.toConv_algEquivSelf_comp_comp_mul'`.
+/-- *A tangent vector from the Leibniz rule in plain coefficients.* A linear map $`\delta : A \to B`
+with $`\delta \circ \operatorname{mul} = 1 \boxtimes \delta + \delta \boxtimes 1` in the convolution
+algebra, read in the counit algebra, is a counit-valued derivation; this is the converse of
+{name}`Derivation.toConv_algEquivSelf_comp_comp_mul'`.
 -/
 noncomputable def ofConvLeibniz (δ : WithConv (A →ₗ[R] B))
     (hδ : toConv (δ.ofConv ∘ₗ LinearMap.mul' R A) = mulTensor 1 δ + mulTensor δ 1) :
     Derivation R A (Bialgebra.CounitAlgebra R A B) :=
   ofConvLeibnizOfApplyOneEqZero δ (WithConv.ofConv_apply_one_eq_zero_of_comp_mul' hδ) hδ
 
-/-- `Derivation.ofConvLeibniz δ` is `δ`, transported into the counit algebra. -/
+/-- {lean}`Derivation.ofConvLeibniz δ` is {lean}`δ`, transported into the counit algebra. -/
 @[simp]
 theorem ofConvLeibniz_apply (δ : WithConv (A →ₗ[R] B))
     (hδ : toConv (δ.ofConv ∘ₗ LinearMap.mul' R A) = mulTensor 1 δ + mulTensor δ 1) (a : A) :
     ofConvLeibniz δ hδ a = (Bialgebra.CounitAlgebra.algEquivSelf R A B).symm (δ.ofConv a) :=
   (rfl)
 
-/-- The convolution element of `Derivation.ofConvLeibniz δ` is `δ`. -/
+/-- The convolution element of {lean}`Derivation.ofConvLeibniz δ` is {lean}`δ`. -/
 @[simp]
 theorem toConv_algEquivSelf_comp_ofConvLeibniz (δ : WithConv (A →ₗ[R] B))
     (hδ : toConv (δ.ofConv ∘ₗ LinearMap.mul' R A) = mulTensor 1 δ + mulTensor δ 1) :

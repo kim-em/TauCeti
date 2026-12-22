@@ -13,23 +13,25 @@ import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Yoneda
 import TauCeti.Algebra.AlgebraicGroup.Symplectic.Smooth
 import TauCeti.RingTheory.RingHom.Power
 
+set_option doc.verso true
+
 /-!
 # The exceptional endomorphism of the symplectic group scheme
 
-The polynomial special endomorphism of `Sp₄` in characteristic two is represented by an
-endomorphism of its coordinate Hopf algebra over `𝔽₂`. Its square is Frobenius, and it is
-finite and faithfully flat. Thus the
-minor construction acts on the group scheme, including its infinitesimal points, rather
-than just on points over fields.
+The polynomial special endomorphism of $`\operatorname{Sp}_4` in characteristic two is represented
+by an endomorphism of its coordinate Hopf algebra over $`\mathbb{F}_2`. Its square is Frobenius, and
+it is finite and faithfully flat. Thus the minor construction acts on the group scheme, including
+its infinitesimal points, rather than just on points over fields.
 
-The construction uses the naturality of `TauCeti.specialIsogeny` and full faithfulness of
-`CommHopfAlgCat.pointsFunctor`. The matrix construction and its root equations are in
-`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.SpecialIsogeny`.
+The construction uses the naturality of {name}`TauCeti.specialIsogeny` and full faithfulness of
+{name (full := TauCeti.CommHopfAlgCat.pointsFunctor)}`CommHopfAlgCat.pointsFunctor`. The matrix
+construction and its root equations are in
+{module}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.SpecialIsogeny`.
 
 ## References
 
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS 80 (1968), §11.
-* R. W. Carter, *Simple Groups of Lie Type*, §§12.3 and 13.4.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS 80 (1968), §11.
+* R. W. Carter, _Simple Groups of Lie Type_, §§12.3 and 13.4.
 -/
 
 public section
@@ -90,7 +92,9 @@ private def specialIsogenyPointsMap :
       ((mapValue_specialIsogenyPoints f q).symm.trans
         (HopfAlgebra.pointsFunctor_map_eq_mapValue f (specialIsogenyPoints A q)).symm)
 
-/-- The coordinate Hopf-algebra endomorphism of the exceptional `Sp₄` isogeny over `𝔽₂`. -/
+/-- The coordinate Hopf-algebra endomorphism of the exceptional $`\operatorname{Sp}_4` isogeny over
+$`\mathbb{F}_2`.
+-/
 def specialIsogenyCoordinateMap : S ⟶ S :=
   CommHopfAlgCat.homOfPointsMap specialIsogenyPointsMap
 
@@ -171,7 +175,7 @@ theorem isIsogeny_specialIsogenyCoordinateMap :
   exact (CommHopfAlgCat.isIsogeny_iff_finite_and_dominant specialIsogenyCoordinateMap).mpr
     ⟨finite_specialIsogenyCoordinateMap, hinv.surjective.denseRange⟩
 
-/-- The special endomorphism of the group scheme `Sp₄` over `𝔽₂`. -/
+/-- The special endomorphism of the group scheme $`\operatorname{Sp}_4` over $`\mathbb{F}_2`. -/
 def specialIsogenyHom : groupScheme 𝔽₂ 2 ⟶ groupScheme 𝔽₂ 2 :=
   eqToHom (groupScheme_def 𝔽₂ 2) ≫
     (AlgebraicGeometry.hopfSpec (CommRingCat.of 𝔽₂)).map specialIsogenyCoordinateMap.op ≫

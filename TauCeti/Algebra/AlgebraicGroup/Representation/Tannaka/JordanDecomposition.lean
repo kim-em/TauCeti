@@ -8,15 +8,18 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Tannaka.Monoidal
 public import TauCeti.LinearAlgebra.JordanChevalley.Functoriality
 public import TauCeti.LinearAlgebra.JordanChevalley.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jordan factors of point actions
 
-Let `H` be a Hopf algebra over a commutative semiring `k`, let `K` be a perfect extension field,
-and let `g : H →ₐ[k] K` be a `K`-valued point. On every finite-dimensional `H`-comodule, `g`
-acts by a linear automorphism after scalar extension to `K`. This file packages the semisimple
-and unipotent parts of those automorphisms as natural automorphisms of the finite-comodule scalar
-extension functor.
+Let $`H` be a Hopf algebra over a commutative semiring $`k`, let $`K` be a perfect extension field,
+and let $`g`, a $`k`-algebra homomorphism from $`H` to $`K`, be a $`K`-valued point. On every
+finite-dimensional $`H`-comodule, $`g` acts by a linear automorphism after scalar extension to $`K`.
+This file packages the semisimple and unipotent parts of those automorphisms as natural
+automorphisms of the finite-comodule scalar extension functor.
 
 Naturality is substantive: a comodule morphism need be neither injective nor surjective. It follows
 from functoriality of the multiplicative Jordan--Chevalley decomposition under arbitrary
@@ -30,20 +33,22 @@ actions on representations to points of the original affine group.
 
 ## Main declarations
 
-* `TauCeti.Tannaka.fgPointSemisimplePartNatIso`: the natural semisimple part of a point action.
-* `TauCeti.Tannaka.fgPointUnipotentPartNatIso`: the natural unipotent part of a point action.
-* `TauCeti.Tannaka.fgPointSemisimplePartTensorIso`: the semisimple factors as a tensor
+* {forward}`TauCeti.Tannaka.fgPointSemisimplePartNatIso`: the natural semisimple part of a point
+  action.
+* {forward}`TauCeti.Tannaka.fgPointUnipotentPartNatIso`: the natural unipotent part of a point
+  action.
+* {forward}`TauCeti.Tannaka.fgPointSemisimplePartTensorIso`: the semisimple factors as a tensor
   automorphism.
-* `TauCeti.Tannaka.fgPointUnipotentPartTensorIso`: the unipotent factors as a tensor
+* {forward}`TauCeti.Tannaka.fgPointUnipotentPartTensorIso`: the unipotent factors as a tensor
   automorphism.
-* `TauCeti.Tannaka.fgPointSemisimplePartNatIso_mul_fgPointUnipotentPartNatIso`: their product is
-  the original point action.
-* `TauCeti.Tannaka.fgPointSemisimplePartTensorIso_mul_fgPointUnipotentPartTensorIso`: the same
-  factorization among tensor automorphisms.
+* {forward}`TauCeti.Tannaka.fgPointSemisimplePartNatIso_mul_fgPointUnipotentPartNatIso`: their
+  product is the original point action.
+* {forward}`TauCeti.Tannaka.fgPointSemisimplePartTensorIso_mul_fgPointUnipotentPartTensorIso`: the
+  same factorization among tensor automorphisms.
 
 ## References
 
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
 -/
 
 public section

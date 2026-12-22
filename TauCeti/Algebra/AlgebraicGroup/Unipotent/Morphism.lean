@@ -8,64 +8,72 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Comodule
 public import TauCeti.Algebra.Coalgebra.Subcoalgebra.GroupLike
 import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Triangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotients of unipotent groups and homomorphisms to and from diagonalizable groups
 
-Let `H` be the coordinate Hopf algebra of a unipotent affine group `G` over a field `k`, in the
-comodule sense `TauCeti.unipotentCommHopfAlgProperty`: every nonzero finite-dimensional
+Let $`H` be the coordinate Hopf algebra of a unipotent affine group $`G` over a field $`k`, in the
+comodule sense {name}`TauCeti.unipotentCommHopfAlgProperty`: every nonzero finite-dimensional
 representation has a nonzero fixed vector.
 
-A quotient `G → Q` is represented by an injective morphism of Hopf algebras `k[Q] → k[G]`. A
-representation of `Q` is a representation of `G` by corestricting the coaction, and a vector fixed
-by `G` is fixed by `Q`, since tensoring with `M` over a field preserves the injectivity of
-`k[Q] → k[G]`. So **quotients of unipotent groups are unipotent**
-(`TauCeti.unipotentCommHopfAlgProperty.of_injective`; Milne, Corollary 14.7). The argument only
-uses that `k[Q] → k[G]` is an injective coalgebra map sending `1` to `1`
-(`TauCeti.unipotentCommHopfAlgProperty.of_coalgHom_injective`).
+A quotient $`G \to Q` is represented by an injective morphism of Hopf algebras $`k[Q] \to k[G]`. A
+representation of $`Q` is a representation of $`G` by corestricting the coaction, and a vector fixed
+by $`G` is fixed by $`Q`, since tensoring with $`M` over a field preserves the injectivity of
+$`k[Q] \to k[G]`. So *quotients of unipotent groups are unipotent*
+({forward}`TauCeti.unipotentCommHopfAlgProperty.of_injective`; Milne, Corollary 14.7). The argument
+only uses that $`k[Q] \to k[G]` is an injective coalgebra map sending $`1` to $`1`
+({forward}`TauCeti.unipotentCommHopfAlgProperty.of_coalgHom_injective`).
 
-A character of `G` is a group-like element of `H`, and a nontrivial one excludes unipotence, so
+A character of $`G` is a group-like element of $`H`, and a nontrivial one excludes unipotence, so
 the only character of a unipotent group is trivial
-(`TauCeti.unipotentCommHopfAlgProperty.eq_one_of_isGroupLikeElem`). A homomorphism `G → D` to a
-diagonalizable group, whose coordinate Hopf algebra `A` is spanned by its group-like elements, is
-given by a morphism `A → H` of bialgebras; it sends each group-like element to a character of `G`,
-hence to `1`. So **every homomorphism from a unipotent group to a diagonalizable group is
-trivial**: the morphism is `algebraMap k H ∘ counit`
-(`TauCeti.unipotentCommHopfAlgProperty.apply_eq_algebraMap_counit_of_groupLikeSetSpan_eq_top`;
-Milne, Corollary 14.18, for diagonalizable targets). This only uses that `A` is a coalgebra and
-that the morphism preserves the coalgebra structure. Applied to the identity of `H`, it shows that
+({name}`TauCeti.unipotentCommHopfAlgProperty.eq_one_of_isGroupLikeElem`). A homomorphism $`G \to D`
+to a diagonalizable group, whose coordinate Hopf algebra $`A` is spanned by its group-like elements,
+is given by a morphism $`A \to H` of bialgebras; it sends each group-like element to a character of
+$`G`, hence to $`1`. So *every homomorphism from a unipotent group to a diagonalizable group is
+trivial*: the morphism is {name}`algebraMap` from $`k` to $`H` composed with
+{name (full := Coalgebra.counit)}`counit`
+({forward}`TauCeti.unipotentCommHopfAlgProperty.apply_eq_algebraMap_counit_of_groupLikeSetSpan_eq_top`;
+Milne, Corollary 14.18, for diagonalizable targets). This only uses that $`A` is a coalgebra and
+that the morphism preserves the coalgebra structure. Applied to the identity of $`H`, it shows that
 a group which is both unipotent and diagonalizable is trivial
-(`TauCeti.unipotentCommHopfAlgProperty.algebraMap_bijective_of_groupLikeSetSpan_eq_top`).
+({forward}`TauCeti.unipotentCommHopfAlgProperty.algebraMap_bijective_of_groupLikeSetSpan_eq_top`).
 
-In the other direction, a homomorphism `D → G` from a diagonalizable group is given by a morphism
-`φ : H → K` of bialgebras, where `K` is spanned by its group-like elements. Every element of `H`
-is a matrix coefficient of a finite-dimensional subcomodule of the regular comodule, which has an
-upper-unitriangular coefficient matrix because `G` is unipotent. A bialgebra spanned by its
-group-like elements has no nonzero primitive elements, so `φ` sends that matrix to the identity
-matrix. So **every homomorphism from a diagonalizable group to a unipotent group is trivial**
-(`TauCeti.unipotentCommHopfAlgProperty.bialgHom_eq_unit_comp_counit_of_groupLikeSetSpan_eq_top`).
-The argument only uses that `φ` is a morphism of coalgebras with `φ 1 = 1`
-(`apply_eq_algebraMap_counit_of_map_one_of_groupLikeSetSpan_eq_top` in the same namespace).
-Unlike the statement for reduced groups with unipotent points in
-`TauCeti.Algebra.AlgebraicGroup.Unipotent.Diagonalizable`, it holds over every field and assumes
-neither reducedness nor finite type of `G`.
+In the other direction, a homomorphism $`D \to G` from a diagonalizable group is given by a morphism
+$`\varphi : H \to K` of bialgebras, where $`K` is spanned by its group-like elements. Every element
+of $`H` is a matrix coefficient of a finite-dimensional subcomodule of the regular comodule, which
+has an upper-unitriangular coefficient matrix because $`G` is unipotent. A bialgebra spanned by its
+group-like elements has no nonzero primitive elements, so $`\varphi` sends that matrix to the
+identity matrix. So *every homomorphism from a diagonalizable group to a unipotent group is trivial*
+({forward}`TauCeti.unipotentCommHopfAlgProperty.bialgHom_eq_unit_comp_counit_of_groupLikeSetSpan_eq_top`).
+The argument only uses that $`\varphi` is a morphism of coalgebras with $`\varphi 1 = 1`
+({forward (full := TauCeti.unipotentCommHopfAlgProperty.apply_eq_algebraMap_counit_of_map_one_of_groupLikeSetSpan_eq_top)}`apply_eq_algebraMap_counit_of_map_one_of_groupLikeSetSpan_eq_top`
+in the same namespace). Unlike the statement for reduced groups with unipotent points in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Unipotent.Diagonalizable`, it holds over every
+field and assumes neither reducedness nor finite type of $`G`.
 
 ## Main declarations
 
-In the `TauCeti.unipotentCommHopfAlgProperty` namespace:
+In the {name}`TauCeti.unipotentCommHopfAlgProperty` namespace:
 
-* `of_coalgHom_injective`: unipotence pulls back along an injective coalgebra map preserving `1`.
-* `of_injective`: a quotient of a unipotent group is unipotent.
-* `apply_eq_algebraMap_counit_of_groupLikeSetSpan_eq_top`: homomorphisms from a unipotent group to
-  a diagonalizable group are trivial.
-* `algebraMap_bijective_of_groupLikeSetSpan_eq_top`: a unipotent diagonalizable group is trivial.
-* `apply_eq_algebraMap_counit_of_map_one_of_groupLikeSetSpan_eq_top` and
-  `bialgHom_eq_unit_comp_counit_of_groupLikeSetSpan_eq_top`: homomorphisms from a diagonalizable
-  group to a unipotent group are trivial.
+* {forward (full := TauCeti.unipotentCommHopfAlgProperty.of_coalgHom_injective)}`of_coalgHom_injective`:
+  unipotence pulls back along an injective coalgebra map preserving $`1`.
+* {forward (full := TauCeti.unipotentCommHopfAlgProperty.of_injective)}`of_injective`: a quotient of
+  a unipotent group is unipotent.
+* {forward (full := TauCeti.unipotentCommHopfAlgProperty.apply_eq_algebraMap_counit_of_groupLikeSetSpan_eq_top)}`apply_eq_algebraMap_counit_of_groupLikeSetSpan_eq_top`:
+  homomorphisms from a unipotent group to a diagonalizable group are trivial.
+* {forward (full := TauCeti.unipotentCommHopfAlgProperty.algebraMap_bijective_of_groupLikeSetSpan_eq_top)}`algebraMap_bijective_of_groupLikeSetSpan_eq_top`:
+  a unipotent diagonalizable group is trivial.
+* {forward (full := TauCeti.unipotentCommHopfAlgProperty.apply_eq_algebraMap_counit_of_map_one_of_groupLikeSetSpan_eq_top)}`apply_eq_algebraMap_counit_of_map_one_of_groupLikeSetSpan_eq_top`
+  and
+  {forward (full := TauCeti.unipotentCommHopfAlgProperty.bialgHom_eq_unit_comp_counit_of_groupLikeSetSpan_eq_top)}`bialgHom_eq_unit_comp_counit_of_groupLikeSetSpan_eq_top`:
+  homomorphisms from a diagonalizable group to a unipotent group are trivial.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Corollary 14.7, p. 282, and Corollary 14.18, p. 284.
+* J. S. Milne, _Algebraic Groups_ (2017), Corollary 14.7, p. 282, and Corollary 14.18, p. 284.
 -/
 
 public section
@@ -85,10 +93,11 @@ namespace unipotentCommHopfAlgProperty
 variable (hH : unipotentCommHopfAlgProperty k (CommHopfAlgCat.of k H))
 include hH
 
-/-- **Unipotence pulls back along injective unital coalgebra maps.** If `f : A → H` is an injective
-morphism of coalgebras with `f 1 = 1` between commutative Hopf algebras, and `H` is unipotent, then
-so is `A`. The map need not be multiplicative: this applies to the inclusion of the coalgebra
-`k[x]/(xᵖ)` of `αₚ` into `k[x]` as `span {1, x, …, xᵖ⁻¹}`. -/
+/-- *Unipotence pulls back along injective unital coalgebra maps.* If $`f : A \to H` is an injective
+morphism of coalgebras with {lean}`f 1 = 1` between commutative Hopf algebras, and {lean}`H` is
+unipotent, then so is {lean}`A`. The map need not be multiplicative: this applies to the inclusion
+of the coalgebra $`k[x]/(x^p)` of $`\alpha_p` into $`k[x]` as
+$`\operatorname{span}\{1, x, \ldots, x^{p-1}\}`. -/
 theorem of_coalgHom_injective {A : Type w} [CommRing A] [HopfAlgebra k A] (f : A →ₗc[k] H)
     (hf : Function.Injective f) (h1 : f 1 = 1) :
     unipotentCommHopfAlgProperty k (CommHopfAlgCat.of k A) := by
@@ -106,17 +115,19 @@ theorem of_coalgHom_injective {A : Type w} [CommRing A] [HopfAlgebra k A] (f : A
   rw [LinearMap.lTensor_def, hvc]
   simp [h1]
 
-/-- **A quotient of a unipotent group is unipotent.** If `f : A → H` is an injective morphism of
-Hopf algebras, representing a quotient of the group of `H`, and `H` is unipotent, then so is
-`A`. -/
+/-- *A quotient of a unipotent group is unipotent.* If $`f : A \to H` is an injective morphism of
+Hopf algebras, representing a quotient of the group of {lean}`H`, and {lean}`H` is unipotent, then
+so is {lean}`A`. -/
 theorem of_injective {A : Type w} [CommRing A] [HopfAlgebra k A] (f : A →ₐc[k] H)
     (hf : Function.Injective f) : unipotentCommHopfAlgProperty k (CommHopfAlgCat.of k A) :=
   hH.of_coalgHom_injective f.toCoalgHom hf (map_one f)
 
-/-- **Every homomorphism from a unipotent group to a diagonalizable group is trivial.** If the
-coalgebra `A` is spanned by its group-like elements, in the sense of
-`TauCeti.DiagonalizableGroup.groupLikeSpannedProperty`, and `H` is unipotent, then every coalgebra
-morphism `f : A → H`, in particular every bialgebra morphism, is `algebraMap k H ∘ counit`. -/
+/-- *Every homomorphism from a unipotent group to a diagonalizable group is trivial.* If the
+coalgebra {lean}`A` is spanned by its group-like elements, in the sense of
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.EssentialImage")}`TauCeti.DiagonalizableGroup.groupLikeSpannedProperty`,
+and {lean}`H` is unipotent, then every coalgebra morphism $`f : A \to H`, in particular every
+bialgebra morphism, is {name}`algebraMap` from $`k` to $`H` composed with
+{name (full := Coalgebra.counit)}`counit`. -/
 theorem apply_eq_algebraMap_counit_of_groupLikeSetSpan_eq_top {A : Type w} [AddCommGroup A]
     [Module k A] [Coalgebra k A] (hA : Subcoalgebra.groupLikeSetSpan (R := k) (C := A) Set.univ = ⊤)
     {F : Type*} [FunLike F A H] [CoalgHomClass F k A H] (f : F) (a : A) :
@@ -126,7 +137,7 @@ theorem apply_eq_algebraMap_counit_of_groupLikeSetSpan_eq_top {A : Type w} [AddC
       simp [Subcoalgebra.groupLikeBasis_apply, hH.eq_one_of_isGroupLikeElem
         (g.isGroupLikeElem_val.map f), g.isGroupLikeElem_val.counit_eq_one]) a
 
-/-- **A group that is both unipotent and diagonalizable is trivial.** If `H` is unipotent and
+/-- *A group that is both unipotent and diagonalizable is trivial.* If {lean}`H` is unipotent and
 spanned by its group-like elements, then it is the base field. -/
 theorem algebraMap_bijective_of_groupLikeSetSpan_eq_top
     (hspan : Subcoalgebra.groupLikeSetSpan (R := k) (C := H) Set.univ = ⊤) :
@@ -134,11 +145,13 @@ theorem algebraMap_bijective_of_groupLikeSetSpan_eq_top
   ⟨Bialgebra.algebraMap_injective H, fun a ↦ ⟨Coalgebra.counit a,
     (hH.apply_eq_algebraMap_counit_of_groupLikeSetSpan_eq_top hspan (CoalgHom.id k H) a).symm⟩⟩
 
-/-- **Every homomorphism from a diagonalizable group to a unipotent group is trivial**, on
-coalgebras. If `H` is unipotent and the bialgebra `K` is spanned by its group-like elements, then
-every coalgebra morphism `f : H → K` with `f 1 = 1` is `algebraMap k K ∘ counit`. Neither
-smoothness nor finite type is assumed, so this applies to `αₚ`. The hypothesis `f 1 = 1` cannot be
-dropped: `c ↦ counit c • g` is a coalgebra morphism for every group-like element `g` of `K`. -/
+/-- *Every homomorphism from a diagonalizable group to a unipotent group is trivial*, on coalgebras.
+If {lean}`H` is unipotent and the bialgebra {lean}`K` is spanned by its group-like elements, then
+every coalgebra morphism $`f : H \to K` with {lean}`f 1 = 1` is
+{lean}`(algebraMap k K : k → K) ∘ (Coalgebra.counit : H → k)`. Neither smoothness nor finite type is
+assumed, so this applies to $`\alpha_p`. The hypothesis {lean}`f 1 = 1` cannot be dropped:
+$`c \mapsto \operatorname{counit}(c) \cdot g` is a coalgebra morphism for every group-like element
+$`g` of {lean}`K`. -/
 theorem apply_eq_algebraMap_counit_of_map_one_of_groupLikeSetSpan_eq_top {K : Type w} [Ring K]
     [Bialgebra k K] (hK : Subcoalgebra.groupLikeSetSpan (R := k) (C := K) Set.univ = ⊤)
     (f : H →ₗc[k] K) (h1 : f 1 = 1) (c : H) : f c = algebraMap k K (Coalgebra.counit c) := by
@@ -160,9 +173,9 @@ theorem apply_eq_algebraMap_counit_of_map_one_of_groupLikeSetSpan_eq_top {K : Ty
       simp [LinearMap.mem_eqLocus, hij, counit_coefficientMatrix, Matrix.one_apply]
   simpa using LinearMap.mem_eqLocus.mp (hle (S.toSubmodule_le_matrixCoefficientSubmodule hc))
 
-/-- **Every homomorphism from a diagonalizable group to a unipotent group is trivial.** If `H` is
-unipotent and the bialgebra `K` is spanned by its group-like elements, then every bialgebra
-morphism `H → K` is the counit followed by the unit. -/
+/-- *Every homomorphism from a diagonalizable group to a unipotent group is trivial.* If {lean}`H`
+is unipotent and the bialgebra {lean}`K` is spanned by its group-like elements, then every bialgebra
+morphism $`H \to K` is the counit followed by the unit. -/
 theorem bialgHom_eq_unit_comp_counit_of_groupLikeSetSpan_eq_top {K : Type w} [Ring K]
     [Bialgebra k K] (hK : Subcoalgebra.groupLikeSetSpan (R := k) (C := K) Set.univ = ⊤)
     (φ : H →ₐc[k] K) :

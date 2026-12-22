@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Symplectic.Transvection.Basic
 public import TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.Closure
 import TauCeti.Algebra.AlgebraicGroup.Hopf.KernelPoints
 
+set_option doc.verso true
+
 /-!
 # Scheme-theoretic closure of powers of a symplectic transvection
 
@@ -18,7 +20,7 @@ of a nonzero step forces this polynomial to vanish identically.
 
 ## References
 
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*, Invent. Math.
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_, Invent. Math.
   221 (2020), §2.7, proof of Lemma 2.13.
 -/
 
@@ -32,7 +34,7 @@ variable {k : Type*} [Field k] [CharZero k]
 
 namespace Symplectic
 
-/-- **Closure of powers of a transvection.** The vanishing Hopf ideal of the powers
+/-- *Closure of powers of a transvection.* The vanishing Hopf ideal of the powers
 of a transvection with a nonzero step is precisely the defining ideal of the
 one-parameter subgroup. This also covers the zero direction. -/
 theorem vanishingIdeal_zpowers_symplecticTransvection {m : ℕ} (v : Fin (m + m) → k)

@@ -9,52 +9,60 @@ public import Mathlib.RingTheory.RootsOfUnity.Basic
 public import Mathlib.SetTheory.Cardinal.Finite
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Basic
 import TauCeti.Data.ZMod.MonoidHomEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The roots-of-unity group scheme
 
-This file records the functor-of-points calculation for the diagonalizable group
-`D(Multiplicative (ZMod n))`. For positive `n`, this is the usual finite diagonalizable group
-scheme `μ_n`: for every commutative `R`-algebra `A`, its convolution group of `A`-points is the
-group of `n`th roots of unity in `A`.
+This file records the functor-of-points calculation for the diagonalizable group $`D` of
+{forward_lean}`Multiplicative (ZMod n)`. For positive $`n`, this is the usual finite diagonalizable
+group scheme $`\mu_n`: for every commutative $`R`-algebra $`A`, its convolution group of $`A`-points
+is the group of $`n`th roots of unity in $`A`.
 
-The result is deliberately just the points calculation. The represented Hopf algebra is the
-group algebra `R[Multiplicative (ZMod n)]`; identifying it with the more classical
-coordinate ring `R[X]/(X^n - 1)` is separate quotient-polynomial infrastructure
-(`TauCeti.RootsOfUnityGroup.adjoinRootEquiv`).
+The result is deliberately just the points calculation. The represented Hopf algebra is the group
+algebra $`R[\operatorname{Multiplicative}(\operatorname{ZMod}(n))]`; identifying it with the more
+classical coordinate ring $`R[X]/(X^n - 1)` is separate quotient-polynomial infrastructure
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.RootsOfUnity.AdjoinRoot")}`TauCeti.RootsOfUnityGroup.adjoinRootEquiv`).
 
 ## Main definitions
 
-* `TauCeti.RootsOfUnityGroup.generator_pow_val`: every element of `Multiplicative (ZMod n)` is
-  the power of the standard generator given by its `ZMod.val`.
-* `TauCeti.RootsOfUnityGroup.generator_pow_eq_one`: the standard cyclic generator is
-  `n`-torsion.
-* `TauCeti.RootsOfUnityGroup.single_generator_pow_eq_one`: the standard group-algebra generator
-  is an `n`th root of unity.
-* `TauCeti.RootsOfUnityGroup.characterMulEquivRootsOfUnity`: the multiplicative equivalence from
-  characters `Multiplicative (ZMod n) →* Aˣ` to `rootsOfUnity n A`, given by the value on the
-  standard generator.
-* `TauCeti.RootsOfUnityGroup.pointsMulEquiv`: the multiplicative equivalence from
-  convolution points of `R[Multiplicative (ZMod n)]` to `rootsOfUnity n A`.
-* `TauCeti.RootsOfUnityGroup.pointsMulEquiv_apply`: the equivalence sends a point to its
-  value on the standard generator `single (ofAdd 1) 1`.
-* `TauCeti.RootsOfUnityGroup.pointsMulEquiv_symm_apply_single_generator_smul`: the inverse
+* {forward}`TauCeti.RootsOfUnityGroup.generator_pow_val`: every element of
+  {forward_lean}`Multiplicative (ZMod n)` is the power of the standard generator given by its
+  {name}`ZMod.val`.
+* {forward}`TauCeti.RootsOfUnityGroup.generator_pow_eq_one`: the standard cyclic generator is
+  $`n`-torsion.
+* {forward}`TauCeti.RootsOfUnityGroup.single_generator_pow_eq_one`: the standard group-algebra
+  generator is an $`n`th root of unity.
+* {forward}`TauCeti.RootsOfUnityGroup.characterMulEquivRootsOfUnity`: the multiplicative equivalence
+  from characters $`\operatorname{Multiplicative}(\operatorname{ZMod}(n)) \to A^\times` (monoid
+  homomorphisms) to $`\operatorname{rootsOfUnity}(n, A)`, given by the value on the standard
+  generator.
+* {forward}`TauCeti.RootsOfUnityGroup.pointsMulEquiv`: the multiplicative equivalence from
+  convolution points of $`R[\operatorname{Multiplicative}(\operatorname{ZMod}(n))]` to
+  $`\operatorname{rootsOfUnity}(n, A)`.
+* {forward}`TauCeti.RootsOfUnityGroup.pointsMulEquiv_apply`: the equivalence sends a point to its
+  value on the standard generator
+  {forward_lean}`MonoidAlgebra.single (Multiplicative.ofAdd (1 : ZMod n)) (1 : ℕ)`.
+* {forward}`TauCeti.RootsOfUnityGroup.pointsMulEquiv_symm_apply_single_generator_smul`: the inverse
   equivalence evaluates scalar multiples of the standard generator.
-* `TauCeti.RootsOfUnityGroup.pointsMulEquiv_symm_apply_single_zmod_val`: the inverse
+* {forward}`TauCeti.RootsOfUnityGroup.pointsMulEquiv_symm_apply_single_zmod_val`: the inverse
   equivalence evaluates any cyclic group-algebra generator as the corresponding power of
   the chosen root of unity.
-* `TauCeti.RootsOfUnityGroup.pointsMulEquiv_symm_apply_single_generator`: the inverse
+* {forward}`TauCeti.RootsOfUnityGroup.pointsMulEquiv_symm_apply_single_generator`: the inverse
   equivalence sends a root of unity to the point taking the standard generator to it.
-* `TauCeti.RootsOfUnityGroup.algHom_ext`: an algebra map out of the coordinate ring is determined
-  by its value on the standard generator.
+* {forward}`TauCeti.RootsOfUnityGroup.algHom_ext`: an algebra map out of the coordinate ring is
+  determined by its value on the standard generator.
 
 ## References
 
 The diagonalizable-group points calculation is Tau Ceti's
-`DiagonalizableGroup.pointsMulEquiv`. The cyclic character group calculation
-`characterMulEquivRootsOfUnity` uses Mathlib's
-`IsCyclic.monoidHomMulEquivRootsOfUnityOfGenerator`, from
-`Mathlib.RingTheory.RootsOfUnity.Basic`.
+{name (full := TauCeti.DiagonalizableGroup.pointsMulEquiv)}`DiagonalizableGroup.pointsMulEquiv`. The
+cyclic character group calculation
+{forward (full := TauCeti.RootsOfUnityGroup.characterMulEquivRootsOfUnity)}`characterMulEquivRootsOfUnity`
+uses Mathlib's {name}`IsCyclic.monoidHomMulEquivRootsOfUnityOfGenerator`, from
+{module}`Mathlib.RingTheory.RootsOfUnity.Basic`.
 -/
 
 public section
@@ -67,16 +75,16 @@ namespace RootsOfUnityGroup
 
 universe u v
 
-/-- The standard generator of the character group defining `μ_n = D(ℤ/n)`. -/
+/-- The standard generator of the character group defining $`\mu_n = D(\mathbb{Z}/n)`. -/
 abbrev generator (n : ℕ) : Multiplicative (ZMod n) :=
   Multiplicative.ofAdd 1
 
-/-- The standard generator of `ℤ/n` is `n`-torsion. -/
+/-- The standard generator of $`\mathbb{Z}/n` is {lean}`n`-torsion. -/
 @[simp]
 theorem generator_pow_eq_one (n : ℕ) : generator n ^ n = 1 := by
   simp [generator, ← ofAdd_nsmul]
 
-/-- The standard group-algebra generator is an `n`th root of unity. -/
+/-- The standard group-algebra generator is an {lean}`n`th root of unity. -/
 @[simp high] -- Simplify the relation before `MonoidAlgebra.single_pow` expands the power.
 theorem single_generator_pow_eq_one {R : Type*} [Semiring R] (n : ℕ) :
     MonoidAlgebra.single (generator n) (1 : R) ^ n = 1 := by
@@ -86,8 +94,8 @@ section Characters
 
 variable {A : Type v} [CommMonoid A]
 
-/-- The characters of `ℤ/n` with values in `Aˣ` are the `n`th roots of unity in `A`, a character
-corresponding to its value on the standard generator. -/
+/-- The characters of $`\mathbb{Z}/n` with values in $`A^x` are the {lean}`n`th roots of unity in
+{lean}`A`, a character corresponding to its value on the standard generator. -/
 noncomputable def characterMulEquivRootsOfUnity (n : ℕ) :
     (Multiplicative (ZMod n) →* Aˣ) ≃* rootsOfUnity n A :=
   let hcard : Nat.card (Multiplicative (ZMod n)) = n :=
@@ -98,7 +106,7 @@ noncomputable def characterMulEquivRootsOfUnity (n : ℕ) :
       (MulEquiv.subgroupCongr (by rw [hcard]))).trans
     (rootsOfUnityUnitsMulEquiv A n)
 
-/-- A character of `ℤ/n` corresponds to its value on the standard generator. -/
+/-- A character of $`\mathbb{Z}/n` corresponds to its value on the standard generator. -/
 @[simp]
 lemma characterMulEquivRootsOfUnity_apply (n : ℕ)
     (χ : Multiplicative (ZMod n) →* Aˣ) :
@@ -109,8 +117,8 @@ lemma characterMulEquivRootsOfUnity_apply (n : ℕ)
   unfold characterMulEquivRootsOfUnity
   rfl
 
-/-- The character of `ℤ/n` corresponding to an `n`th root of unity `ζ` takes the standard
-generator to `ζ`. -/
+/-- The character of $`\mathbb{Z}/n` corresponding to an {lean}`n`th root of unity {lean}`ζ` takes
+the standard generator to {lean}`ζ`. -/
 @[simp]
 lemma characterMulEquivRootsOfUnity_symm_apply_generator
     (n : ℕ) (ζ : rootsOfUnity n A) :
@@ -122,8 +130,8 @@ lemma characterMulEquivRootsOfUnity_symm_apply_generator
 
 end Characters
 
-/-- Every element of `Multiplicative (ZMod n)` is the standard generator raised to the `ZMod.val`
-of its additive counterpart. -/
+/-- Every element of {lean}`Multiplicative (ZMod n)` is the standard generator raised to the
+{name}`ZMod.val` of its additive counterpart. -/
 lemma generator_pow_val (n : ℕ) [NeZero n] (x : Multiplicative (ZMod n)) :
     generator n ^ (Multiplicative.toAdd x).val = x := by
   rw [generator, ← ofAdd_nsmul, nsmul_one, ZMod.natCast_zmod_val, ofAdd_toAdd]
@@ -131,11 +139,11 @@ lemma generator_pow_val (n : ℕ) [NeZero n] (x : Multiplicative (ZMod n)) :
 variable {R : Type u} {A : Type v} [CommSemiring R] [CommSemiring A] [Algebra R A]
 variable {B : Type*} [CommSemiring B] [Algebra R B]
 
-/-- The functor of points of `μ_n = D(ℤ/n)` is the group of `n`th roots of unity.
+/-- The functor of points of $`\mu_n = D(\mathbb{Z}/n)` is the group of {lean}`n`th roots of unity.
 
-The source is the convolution group of `R`-algebra maps out of the group algebra
-`R[Multiplicative (ZMod n)]`, and the target is Mathlib's subgroup of units whose `n`th power
-is one. -/
+The source is the convolution group of {lean}`R`-algebra maps out of the group algebra
+$`R[\operatorname{Multiplicative}(\operatorname{ZMod}(n))]`, and the target is Mathlib's subgroup of
+units whose {lean}`n`th power is one. -/
 noncomputable def pointsMulEquiv (n : ℕ) :
     WithConv (MonoidAlgebra R (Multiplicative (ZMod n)) →ₐ[R] A) ≃*
       rootsOfUnity n A :=
@@ -193,11 +201,11 @@ lemma pointsMulEquiv_symm_apply_single_generator_smul (n : ℕ) (ζ : rootsOfUni
   rw [map_smul]
   rw [pointsMulEquiv_symm_apply_single_generator]
 
-/-- The inverse `μ_n` points equivalence evaluates the group-like generator indexed by
-`x : Multiplicative (ZMod n)` as the corresponding power of the chosen root of unity.
+/-- The inverse $`\mu_n` points equivalence evaluates the group-like generator indexed by
+{lean}`x : Multiplicative (ZMod n)` as the corresponding power of the chosen root of unity.
 
-For `x = generator n`, this specializes to
-`RootsOfUnityGroup.pointsMulEquiv_symm_apply_single_generator`. -/
+For {lean}`x = generator n`, this specializes to
+{name}`RootsOfUnityGroup.pointsMulEquiv_symm_apply_single_generator`. -/
 lemma pointsMulEquiv_symm_apply_single_zmod_val (n : ℕ) [NeZero n] (ζ : rootsOfUnity n A)
     (x : Multiplicative (ZMod n)) :
     ((pointsMulEquiv (R := R) (A := A) n).symm ζ).ofConv
@@ -210,8 +218,8 @@ lemma pointsMulEquiv_symm_apply_single_zmod_val (n : ℕ) [NeZero n] (ζ : roots
   rw [hsingle, map_pow, pointsMulEquiv_symm_apply_single_generator]
   rw [Units.val_pow_eq_pow_val]
 
-/-- The inverse `μ_n` points equivalence evaluates scalar multiples of the group-like generator
-indexed by `x : Multiplicative (ZMod n)` by scalar multiplication of the corresponding power
+/-- The inverse $`\mu_n` points equivalence evaluates scalar multiples of the group-like generator
+indexed by {lean}`x : Multiplicative (ZMod n)` by scalar multiplication of the corresponding power
 of the chosen root of unity. -/
 @[simp]
 lemma pointsMulEquiv_symm_apply_single_zmod_val_smul (n : ℕ) [NeZero n] (ζ : rootsOfUnity n A)
@@ -224,7 +232,7 @@ lemma pointsMulEquiv_symm_apply_single_zmod_val_smul (n : ℕ) [NeZero n] (ζ : 
   rw [show MonoidAlgebra.single x r = r • MonoidAlgebra.single x (1 : R) by simp]
   rw [map_smul, pointsMulEquiv_symm_apply_single_zmod_val]
 
-/-- The previous normal form, specialized to an additive residue class `j : ZMod n`. -/
+/-- The previous normal form, specialized to an additive residue class {lean}`j : ZMod n`. -/
 lemma pointsMulEquiv_symm_apply_single_ofAdd_val (n : ℕ) [NeZero n] (ζ : rootsOfUnity n A)
     (j : ZMod n) :
     ((pointsMulEquiv (R := R) (A := A) n).symm ζ).ofConv
@@ -234,7 +242,7 @@ lemma pointsMulEquiv_symm_apply_single_ofAdd_val (n : ℕ) [NeZero n] (ζ : root
     pointsMulEquiv_symm_apply_single_zmod_val (R := R) (A := A) n ζ
       (Multiplicative.ofAdd j), toAdd_ofAdd]
 
-/-- The scalar version of `pointsMulEquiv_symm_apply_single_ofAdd_val`. -/
+/-- The scalar version of {name}`pointsMulEquiv_symm_apply_single_ofAdd_val`. -/
 lemma pointsMulEquiv_symm_apply_single_ofAdd_val_smul (n : ℕ) [NeZero n] (ζ : rootsOfUnity n A)
     (j : ZMod n) (r : R) :
     ((pointsMulEquiv (R := R) (A := A) n).symm ζ).ofConv
@@ -244,16 +252,17 @@ lemma pointsMulEquiv_symm_apply_single_ofAdd_val_smul (n : ℕ) [NeZero n] (ζ :
     pointsMulEquiv_symm_apply_single_zmod_val_smul (R := R) (A := A) n ζ
       (Multiplicative.ofAdd j) r, toAdd_ofAdd]
 
-/-- An `R`-algebra map out of the coordinate ring `R[Multiplicative (ZMod n)]` of `μ_n` is
-determined by its value on the standard generator. -/
+/-- An {lean}`R`-algebra map out of the coordinate ring
+$`R[\operatorname{Multiplicative}(\operatorname{ZMod}(n))]` of $`\mu_n` is determined by its value
+on the standard generator. -/
 theorem algHom_ext (n : ℕ) {f₁ f₂ : MonoidAlgebra R (Multiplicative (ZMod n)) →ₐ[R] A}
     (h : f₁ (MonoidAlgebra.single (generator n) 1) = f₂ (MonoidAlgebra.single (generator n) 1)) :
     f₁ = f₂ :=
   congrArg ofConv <| (pointsMulEquiv (R := R) (A := A) n).injective <|
     Subtype.ext <| Units.ext <| by simpa only [pointsMulEquiv_apply] using h
 
-/-- Naturality of the inverse `μ_n` points equivalence in the value algebra: post-composing
-the point attached to `ζ` gives the point attached to the image of `ζ`. -/
+/-- Naturality of the inverse $`\mu_n` points equivalence in the value algebra: post-composing
+the point attached to {lean}`ζ` gives the point attached to the image of {lean}`ζ`. -/
 lemma mapValue_pointsMulEquiv_symm_apply (n : ℕ) (φ : A →ₐ[R] B) (ζ : rootsOfUnity n A) :
     AlgHom.mapValue (H := MonoidAlgebra R (Multiplicative (ZMod n))) φ
         ((pointsMulEquiv (R := R) (A := A) n).symm ζ) =
@@ -263,7 +272,7 @@ lemma mapValue_pointsMulEquiv_symm_apply (n : ℕ) (φ : A →ₐ[R] B) (ζ : ro
   rw [pointsMulEquiv_mapValue]
   simp
 
-/-- Naturality of the inverse `μ_n` points equivalence, evaluated on an arbitrary cyclic
+/-- Naturality of the inverse $`\mu_n` points equivalence, evaluated on an arbitrary cyclic
 group-algebra generator. -/
 lemma mapValue_pointsMulEquiv_symm_apply_single_zmod_val (n : ℕ) [NeZero n] (φ : A →ₐ[R] B)
     (ζ : rootsOfUnity n A) (x : Multiplicative (ZMod n)) :
@@ -274,7 +283,7 @@ lemma mapValue_pointsMulEquiv_symm_apply_single_zmod_val (n : ℕ) [NeZero n] (�
   rw [mapValue_pointsMulEquiv_symm_apply, pointsMulEquiv_symm_apply_single_zmod_val]
   simp [map_pow]
 
-/-- Naturality of the inverse `μ_n` points equivalence on scalar multiples of arbitrary cyclic
+/-- Naturality of the inverse $`\mu_n` points equivalence on scalar multiples of arbitrary cyclic
 group-algebra generators. -/
 lemma mapValue_pointsMulEquiv_symm_apply_single_zmod_val_smul (n : ℕ) [NeZero n] (φ : A →ₐ[R] B)
     (ζ : rootsOfUnity n A) (x : Multiplicative (ZMod n)) (r : R) :

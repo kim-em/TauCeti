@@ -11,18 +11,21 @@ import TauCeti.Algebra.AlgebraicGroup.Symplectic.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.Symplectic.Semisimple.Basic
 import TauCeti.Algebra.AlgebraicGroup.Symplectic.Smooth
 
+set_option doc.verso true
+
 /-!
 # The symplectic group is semisimple over a ring
 
-The standard symplectic group `Sp₂ₘ` is a semisimple group scheme over every commutative ring, in
-every rank and without a restriction on characteristic. Its coordinate algebra is smooth over the
-base, and every geometric fiber is identified with the symplectic group over that field, which is
-semisimple by `TauCeti.Symplectic.semisimpleCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra`.
+The standard symplectic group $`\operatorname{Sp}_{2m}` is a semisimple group scheme over every
+commutative ring, in every rank and without a restriction on characteristic. Its coordinate algebra
+is smooth over the base, and every geometric fiber is identified with the symplectic group over that
+field, which is semisimple by
+{name}`TauCeti.Symplectic.semisimpleCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra`.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes* (2014), Definition 3.1.1 and Example 3.2.3.
-* J. S. Milne, *Algebraic Groups* (2017), §24.6.
+* B. Conrad, _Reductive Group Schemes_ (2014), Definition 3.1.1 and Example 3.2.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §24.6.
 -/
 
 public section
@@ -33,7 +36,7 @@ namespace TauCeti.Symplectic
 
 universe u
 
-/-- **The standard symplectic group is semisimple over every commutative base ring**, in every
+/-- *The standard symplectic group is semisimple over every commutative base ring*, in every
 rank and without a restriction on characteristic: it is smooth over the base and each geometric
 fiber is the standard symplectic group over that field. -/
 theorem semisimpleCommHopfAlgPropertyOver_finiteTypeCoordinateHopfAlgebra

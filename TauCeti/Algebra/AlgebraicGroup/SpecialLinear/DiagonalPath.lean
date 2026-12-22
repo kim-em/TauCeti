@@ -7,17 +7,20 @@ module
 
 public import TauCeti.Algebra.Polynomial.Laurent.Basic
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Diagonal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A Laurent-polynomial path in the special linear group
 
 Specializing the generic Laurent unit in the two-coordinate unit diagonal family recovers
-Mathlib's `Matrix.SpecialLinearGroup.diag2n` matrix. This supplies the diagonal one-parameter
-family used to prove connectedness of `SLₙ`.
+Mathlib's {name}`Matrix.SpecialLinearGroup.diag2n` matrix. This supplies the diagonal one-parameter
+family used to prove connectedness of $`\operatorname{SL}_n`.
 
 ## Main declarations
 
-* `TauCeti.SpecialLinear.map_diag2nUnit_genericUnit`: specialization of the generic Laurent
+* {forward}`TauCeti.SpecialLinear.map_diag2nUnit_genericUnit`: specialization of the generic Laurent
   matrix.
 -/
 
@@ -31,8 +34,8 @@ universe u v
 
 noncomputable section
 
-/-- Evaluating the generic Laurent diagonal matrix at a unit `b` gives the ordinary
-two-coordinate diagonal matrix with entries `b` and `b⁻¹`. -/
+/-- Evaluating the generic Laurent diagonal matrix at a unit {lean}`b` gives the ordinary
+two-coordinate diagonal matrix with entries {lean}`b` and $`b^{-1}`. -/
 theorem map_diag2nUnit_genericUnit
     {K : Type u} [Field K] {m : Type v} [Fintype m] [DecidableEq m]
     {i j : m} (hij : i ≠ j) (b : Kˣ) :

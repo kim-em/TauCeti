@@ -8,37 +8,45 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.Pinning.Congruence
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.Smooth
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.IsotropicFlag.Antidiagonal.Congr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symplectic group of the antidiagonal form
 
-Flag varieties, Schubert cells and many representation-theoretic sources write `Sp₂ₘ` as the group
-preserving the antidiagonal alternating form `Q = TauCeti.JAntidiag m R`. The carrier of `Sp₂ₘ`
-in Tau Ceti is instead the constant-form subgroup scheme of `TauCeti.JFin m R`. The explicit signed
-permutation `P = TauCeti.antidiagCongr m R` satisfies `P Q Pᵀ = JFin m R`
-(`TauCeti.antidiagCongr_mul_JAntidiag_mul_transpose`), so conjugation by `P` identifies the
-subgroup scheme preserving `Q` with `Sp₂ₘ` (`TauCeti.ConstantForm.groupSchemeCongr`). This file
-records the consequences:
+Flag varieties, Schubert cells and many representation-theoretic sources write
+$`\operatorname{Sp}_{2m}` as the group preserving the antidiagonal alternating form $`Q` =
+{name}`TauCeti.JAntidiag` applied to $`m` and $`R`. The carrier of $`\operatorname{Sp}_{2m}` in Tau
+Ceti is instead the constant-form subgroup scheme of {name}`TauCeti.JFin` applied to $`m` and $`R`.
+The explicit signed permutation $`P` = {name}`TauCeti.antidiagCongr` applied to $`m` and $`R`
+satisfies $`P Q P^{\mathsf{T}}` = {name (full := TauCeti.JFin)}`JFin` applied to $`m` and $`R`
+({name}`TauCeti.antidiagCongr_mul_JAntidiag_mul_transpose`), so conjugation by $`P` identifies the
+subgroup scheme preserving $`Q` with $`\operatorname{Sp}_{2m}`
+({name}`TauCeti.ConstantForm.groupSchemeCongr`). This file records the consequences:
 
-* the subgroup scheme preserving `Q` is smooth
-  (`TauCeti.Symplectic.instSmoothCoordinateHopfAlgebraJAntidiag`);
-* it carries the standard pinning of `Sp₂ₘ` transported along `P`
-  (`TauCeti.Symplectic.antidiagPinning`), whose torus and Borel subgroup are the pullbacks of the
-  diagonal torus and of the isotropic-flag Borel subgroup of `Sp₂ₘ`
-  (`TauCeti.Symplectic.constantFormPinning_torus`, `TauCeti.Symplectic.constantFormPinning_borel`,
-  which apply to it directly since it is an abbreviation).
+* the subgroup scheme preserving $`Q` is smooth
+  ({forward}`TauCeti.Symplectic.instSmoothCoordinateHopfAlgebraJAntidiag`);
+* it carries the standard pinning of $`\operatorname{Sp}_{2m}` transported along $`P`
+  ({forward}`TauCeti.Symplectic.antidiagPinning`), whose torus and Borel subgroup are the pullbacks
+  of the diagonal torus and of the isotropic-flag Borel subgroup of $`\operatorname{Sp}_{2m}`
+  ({name}`TauCeti.Symplectic.constantFormPinning_torus`,
+  {name}`TauCeti.Symplectic.constantFormPinning_borel`, which apply to it directly since it is an
+  abbreviation).
 
-On points, the identification sends a matrix `M` preserving `JFin` to `P⁻¹ M P`
-(`TauCeti.ConstantForm.pointsMulEquiv_mapPointsFunctor_coordinateHopfAlgebraCongr`). By
-`TauCeti.antidiagCongr_inv_mul_diagonal_mul` and
-`TauCeti.blockTriangular_antidiagCongr_inv_mul_mul_iff`, this conjugation turns the diagonal
-torus `diag(t₁, …, t_m, t₁⁻¹, …, t_m⁻¹)` into `diag(t₁, …, t_m, t_m⁻¹, …, t₁⁻¹)` and the
-isotropic-flag condition into upper triangularity.
+On points, the identification sends a matrix $`M` preserving
+{forward_lean (ns := TauCeti.Symplectic)}`JFin` to $`P^{-1} M P`
+({name}`TauCeti.ConstantForm.pointsMulEquiv_mapPointsFunctor_coordinateHopfAlgebraCongr`). By
+{name}`TauCeti.antidiagCongr_inv_mul_diagonal_mul` and
+{name}`TauCeti.blockTriangular_antidiagCongr_inv_mul_mul_iff`, this conjugation turns the diagonal
+torus $`\operatorname{diag}(t_1, \ldots, t_m, t_1^{-1}, \ldots, t_m^{-1})` into
+$`\operatorname{diag}(t_1, \ldots, t_m, t_m^{-1}, \ldots, t_1^{-1})` and the isotropic-flag
+condition into upper triangularity.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), 2.10.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1, for transporting pinnings.
+* J. S. Milne, _Algebraic Groups_ (2017), 2.10.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1, for transporting pinnings.
 -/
 
 public section
@@ -51,17 +59,17 @@ universe u
 
 variable (R : Type u) [CommRing R] (m : ℕ)
 
-/-- The subgroup scheme preserving the antidiagonal form is smooth, being isomorphic to `Sp₂ₘ`
-by the signed permutation congruence `TauCeti.antidiagCongr`. -/
+/-- The subgroup scheme preserving the antidiagonal form is smooth, being isomorphic to
+$`\operatorname{Sp}_{2m}` by the signed permutation congruence {name}`TauCeti.antidiagCongr`. -/
 instance instSmoothCoordinateHopfAlgebraJAntidiag :
     Algebra.Smooth R (ConstantForm.coordinateHopfAlgebra R (m + m) (JAntidiag m R)) :=
   ConstantForm.smooth_of_congr (antidiagCongr m R) antidiagCongr_mul_JAntidiag_mul_transpose
 
-/-- **The pinning of the antidiagonal model.** The standard pinning of `Sp₂ₘ` transported to the
-subgroup scheme preserving the antidiagonal form along the signed permutation congruence
-`TauCeti.antidiagCongr`. Its torus and Borel subgroup are computed by
-`TauCeti.Symplectic.constantFormPinning_torus` and
-`TauCeti.Symplectic.constantFormPinning_borel`. -/
+/-- *The pinning of the antidiagonal model.* The standard pinning of $`\operatorname{Sp}_{2m}`
+transported to the subgroup scheme preserving the antidiagonal form along the signed permutation
+congruence {name}`TauCeti.antidiagCongr`. Its torus and Borel subgroup are computed by
+{name}`TauCeti.Symplectic.constantFormPinning_torus` and
+{name}`TauCeti.Symplectic.constantFormPinning_borel`. -/
 noncomputable abbrev antidiagPinning [Nontrivial R] [ConnectedSpace (PrimeSpectrum R)] :
     Pinning R (ConstantForm.coordinateHopfAlgebra R (m + m) (JAntidiag m R)) m :=
   constantFormPinning (antidiagCongr m R) antidiagCongr_mul_JAntidiag_mul_transpose

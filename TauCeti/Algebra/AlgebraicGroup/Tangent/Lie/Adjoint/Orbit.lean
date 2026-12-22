@@ -7,43 +7,48 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Orbit.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Adjoint.Centralizer.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoint orbits as homogeneous spaces
 
-Let `G = Spec H` be an affine group of finite type over a field `k`, with Lie algebra `𝔤`. The
-adjoint orbit `Oₓ` of `x ∈ 𝔤` is the orbit of `x` under the adjoint representation. It is realized
-as the orbit of the line through `(x, 1)` in the projective completion `P(𝔤 × k)` of `𝔤`, and it
-lies in the affine chart `𝔤` (`TauCeti.Comodule.range_projectiveOrbitMap_subset_basicOpen_snd`).
-Its stabilizer is the centralizer `C_G(x)`.
+Let $`G = \operatorname{Spec} H` be an affine group of finite type over a field $`k`, with Lie
+algebra $`\mathfrak{g}`. The adjoint orbit $`O_x` of $`x \in \mathfrak{g}` is the orbit of $`x`
+under the adjoint representation. It is realized as the orbit of the line through $`(x, 1)` in the
+projective completion $`P(\mathfrak{g} \times k)` of $`\mathfrak{g}`, and it lies in the affine
+chart $`\mathfrak{g}` ({name}`TauCeti.Comodule.range_projectiveOrbitMap_subset_basicOpen_snd`). Its
+stabilizer is the centralizer $`C_G(x)`.
 
 For a reduced group over an algebraically closed field:
 
-* the orbit scheme of `x` represents the fppf homogeneous quotient `G / C_G(x)`;
-* `dim Oₓ + dim C_G(x) = dim G`;
-* in characteristic zero, where every group of finite type is reduced, `dim Oₓ = dim [𝔤, x]`,
-  the rank of `ad x`. Here `[𝔤, x]` is the image of `x` under the differentiated adjoint action,
-  the expected tangent space of the orbit at `x`.
+* the orbit scheme of $`x` represents the fppf homogeneous quotient $`G / C_G(x)`;
+* $`\dim O_x + \dim C_G(x) = \dim G`;
+* in characteristic zero, where every group of finite type is reduced,
+  $`\dim O_x = \dim [\mathfrak{g}, x]`, the rank of $`\operatorname{ad}(x)`. Here
+  $`[\mathfrak{g}, x]` is the image of $`x` under the differentiated adjoint action, the expected
+  tangent space of the orbit at $`x`.
 
 These are the orbit and dimension statements behind the classification of nilpotent orbits, where
-`x` is a nilpotent element of a semisimple Lie algebra. Smoothness of the orbit scheme and the
+$`x` is a nilpotent element of a semisimple Lie algebra. Smoothness of the orbit scheme and the
 identification of its tangent spaces are not proved here.
 
 ## Main declarations
 
-* `TauCeti.fppfHomogeneousQuotientIsoAdjointOrbitPoints`: `G / C_G(x)` is represented by the
-  adjoint orbit scheme of `x`.
-* `TauCeti.topologicalKrullDim_range_projectiveOrbitMap_add_ringKrullDim_centralizerHopfIdeal`:
-  `dim Oₓ + dim C_G(x) = dim G`.
-* `TauCeti.topologicalKrullDim_range_projectiveOrbitMap_mk_one_eq_finrank_range_ad`: in
-  characteristic zero, `dim Oₓ = dim [𝔤, x]`.
+* {forward}`TauCeti.fppfHomogeneousQuotientIsoAdjointOrbitPoints`: $`G / C_G(x)` is represented by
+  the adjoint orbit scheme of $`x`.
+* {forward}`TauCeti.topologicalKrullDim_range_projectiveOrbitMap_add_ringKrullDim_centralizerHopfIdeal`:
+  $`\dim O_x + \dim C_G(x) = \dim G`.
+* {forward}`TauCeti.topologicalKrullDim_range_projectiveOrbitMap_mk_one_eq_finrank_range_ad`: in
+  characteristic zero, $`\dim O_x = \dim [\mathfrak{g}, x]`.
 
 ## References
 
-* D. H. Collingwood and W. M. McGovern, *Nilpotent Orbits in Semisimple Lie Algebras*, Van
+* D. H. Collingwood and W. M. McGovern, _Nilpotent Orbits in Semisimple Lie Algebras_, Van
   Nostrand Reinhold, 1993, Chapter 1, for adjoint orbits and centralizers.
-* J. E. Humphreys, *Linear Algebraic Groups*, GTM 21, §8.3, for orbit dimensions.
-* J. S. Milne, *Algebraic Groups* (2017), §7.c and Chapter 10.
+* J. E. Humphreys, _Linear Algebraic Groups_, GTM 21, §8.3, for orbit dimensions.
+* J. S. Milne, _Algebraic Groups_ (2017), §7.c and Chapter 10.
 -/
 
 public section
@@ -61,10 +66,10 @@ section Quotient
 variable {k : Type u} [Field k] [IsAlgClosed k] {H : _root_.CommHopfAlgCat.{u} k}
   [Algebra.FiniteType k H] [_root_.IsReduced H]
 
-/-- **The adjoint orbit is the homogeneous space of the centralizer.** For a reduced affine group
-`G` of finite type over an algebraically closed field, the fppf homogeneous quotient `G / C_G(x)`
-is isomorphic to the sheaf of points of the adjoint orbit scheme of `x`, the projective orbit
-scheme of the line through `(x, 1)` in `P(𝔤 × k)`. -/
+/-- *The adjoint orbit is the homogeneous space of the centralizer.* For a reduced affine group
+$`G` of finite type over an algebraically closed field, the fppf homogeneous quotient $`G / C_G(x)`
+is isomorphic to the sheaf of points of the adjoint orbit scheme of {lean}`x`, the projective orbit
+scheme of the line through $`(x, 1)` in $`P(\mathfrak{g} \times k)`. -/
 noncomputable def fppfHomogeneousQuotientIsoAdjointOrbitPoints
     (x : Module.Dual k (Bialgebra.CotangentSpace k H)) :
     CommHopfAlgCat.fppfHomogeneousQuotient H (centralizerHopfIdeal H x) ≅
@@ -75,8 +80,8 @@ noncomputable def fppfHomogeneousQuotientIsoAdjointOrbitPoints
     rw [centralizerHopfIdeal_def]
     exact Comodule.coset_stabilizerHopfIdeal_eq_iff_exists_units_matrixCoefficient x A g h
 
-/-- The isomorphism `G / C_G(x) ≅ Oₓ` restricts to the orbit map `g ↦ Ad(g) x` along the
-projection `G ⟶ G / C_G(x)`. -/
+/-- The isomorphism $`G / C_G(x) \cong O_x` restricts to the orbit map
+$`g \mapsto \operatorname{Ad}(g)(x)` along the projection $`G \longrightarrow G / C_G(x)`. -/
 @[reassoc (attr := simp)]
 theorem fppfHomogeneousQuotientProjection_comp_fppfHomogeneousQuotientIsoAdjointOrbitPoints_hom
     (x : Module.Dual k (Bialgebra.CotangentSpace k H)) :
@@ -96,9 +101,9 @@ section Dimension
 variable {k H : Type u} [Field k] [IsAlgClosed k] [CommRing H] [HopfAlgebra k H]
   [Algebra.FiniteType k H]
 
-/-- **The dimension of an adjoint orbit.** For a reduced affine group `G` of finite type over an
-algebraically closed field, the adjoint orbit `Oₓ` of `x` satisfies
-`dim Oₓ + dim C_G(x) = dim G`. -/
+/-- *The dimension of an adjoint orbit.* For a reduced affine group $`G` of finite type over an
+algebraically closed field, the adjoint orbit $`O_x` of {lean}`x` satisfies
+$`\dim O_x + \dim C_G(x) = \dim G`. -/
 theorem topologicalKrullDim_range_projectiveOrbitMap_add_ringKrullDim_centralizerHopfIdeal
     [_root_.IsReduced H] (x : Module.Dual k (Bialgebra.CotangentSpace k H)) :
     topologicalKrullDim (Set.range (Comodule.projectiveOrbitMap (H := H)
@@ -108,10 +113,10 @@ theorem topologicalKrullDim_range_projectiveOrbitMap_add_ringKrullDim_centralize
   rw [centralizerHopfIdeal_def]
   exact Comodule.topologicalKrullDim_range_projectiveOrbitMap_add_ringKrullDim_stabilizerHopfIdeal x
 
-/-- **The dimension of an adjoint orbit in characteristic zero.** For an affine group `G` of finite
-type over an algebraically closed field of characteristic zero, the adjoint orbit of `x` has the
-dimension of `[𝔤, x]`, the rank of `ad x`. No reducedness hypothesis is needed: such a group is
-reduced by Cartier's theorem. -/
+/-- *The dimension of an adjoint orbit in characteristic zero.* For an affine group $`G` of finite
+type over an algebraically closed field of characteristic zero, the adjoint orbit of {lean}`x` has
+the dimension of $`[\mathfrak{g}, x]`, the rank of $`\operatorname{ad}(x)`. No reducedness
+hypothesis is needed: such a group is reduced by Cartier's theorem. -/
 theorem topologicalKrullDim_range_projectiveOrbitMap_mk_one_eq_finrank_range_ad [CharZero k]
     (x : Module.Dual k (Bialgebra.CotangentSpace k H)) :
     topologicalKrullDim (Set.range (Comodule.projectiveOrbitMap (H := H)

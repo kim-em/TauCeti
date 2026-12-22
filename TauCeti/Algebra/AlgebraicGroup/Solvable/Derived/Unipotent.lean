@@ -13,6 +13,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Construction
 import TauCeti.Algebra.AlgebraicGroup.Unipotent.ClosedSubgroup
 import TauCeti.Algebra.AlgebraicGroup.Unipotent.Reduced
 
+set_option doc.verso true
+
 /-!
 # The derived subgroup of a connected solvable group is unipotent
 
@@ -27,8 +29,8 @@ unipotence of the derived subgroup, rather than just unipotence in ambient repre
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, §10.5.
-* J. S. Milne, *Algebraic Groups* (2017), §§6d and 16.
+* A. Borel, _Linear Algebraic Groups_, §10.5.
+* J. S. Milne, _Algebraic Groups_ (2017), §§6d and 16.
 -/
 
 public section

@@ -7,63 +7,70 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Section
 public import TauCeti.Algebra.AlgebraicGroup.Representation.PointsAction.VectorExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A vector extension is a twisted product
 
-Let `1 → V → G → Q → 1` be an extension of affine groups over a commutative ring `R` whose kernel
-is the vector group `V = Spec (Sym P)` of a finite projective module `P`. On coordinate Hopf
-algebras it is given by `p : O(Q) → O(G)` and `i : O(G) → Sym P`
-(`TauCeti.CommHopfAlgCat.IsShortExact`), and the points of `V` over a commutative `R`-algebra `A`
-are written in the tensor coordinates `A ⊗[R] P*` (`TauCeti.AdditiveGroup.tensorPointsMulEquiv`).
-Let `s` be a regular section of `G → Q`, that is, a section of the underlying affine schemes; one
-always exists (`TauCeti.CommHopfAlgCat.IsShortExact.regularVectorSection`).
+Let $`1 \to V \to G \to Q \to 1` be an extension of affine groups over a commutative ring $`R` whose
+kernel is the vector group $`V = \operatorname{Spec}(\operatorname{Sym} P)` of a finite projective
+module $`P`. On coordinate Hopf algebras it is given by $`p : O(Q) \to O(G)` and
+$`i : O(G) \to \operatorname{Sym} P` ({name}`TauCeti.CommHopfAlgCat.IsShortExact`), and the points
+of $`V` over a commutative $`R`-algebra $`A` are written in the tensor coordinates
+$`A \otimes_{R} P^*` ({name}`TauCeti.AdditiveGroup.tensorPointsMulEquiv`). Let $`s` be a regular
+section of $`G \to Q`, that is, a section of the underlying affine schemes; one always exists
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.VectorExtension.Section")}`TauCeti.CommHopfAlgCat.IsShortExact.regularVectorSection`).
 
-This file identifies `G` with the product `V × Q`, as a scheme and as an extension. A point
-`(x, g)` of `V × Q` corresponds to the point `i(x) · s(g)` of `G`.
+This file identifies $`G` with the product $`V \times Q`, as a scheme and as an extension. A point
+$`(x, g)` of $`V \times Q` corresponds to the point $`i(x) \cdot s(g)` of $`G`.
 
-* As a scheme, `G` is the product `V × Q`: the general isomorphism
-  `TauCeti.CommHopfAlgCat.IsShortExact.sectionProductAlgEquiv` of coordinate algebras
-  `O(G) ≃ Sym P ⊗ O(Q)` induces the bijection of this file on points.
-* The kernel is the set of points `(x, 1)` when `s` preserves the identity, and the quotient map
+* As a scheme, $`G` is the product $`V \times Q`: the general isomorphism
+  {name}`TauCeti.CommHopfAlgCat.IsShortExact.sectionProductAlgEquiv` of coordinate algebras
+  $`O(G) \simeq \operatorname{Sym} P \otimes O(Q)` induces the bijection of this file on points.
+* The kernel is the set of points $`(x, 1)` when $`s` preserves the identity, and the quotient map
   is the second projection.
-* Suppose that `Q` acts linearly on `V` through a comodule structure on `P*` over `O(Q)`, in the
-  sense that conjugation by a point `e` of `G` acts on `V` as the image of `e` in `Q` acts on
-  `P*`. Then the group law of `G` is
-  `(x, g) (y, j) = (x + g • y + c(g, j), g j)`,
-  where `c` is the regular factor set `TauCeti.CommHopfAlgCat.IsShortExact.vectorFactorSet` of the
-  section, an algebraic two-cocycle of `Q` with coefficients in `P*`
-  (`TauCeti.CommHopfAlgCat.IsShortExact.hochschildDifferential_vectorFactorSet`). The inverse is
-  `(x, g)⁻¹ = (-(g⁻¹ • (x + c(g, g⁻¹))), g⁻¹)` when `s` preserves the identity.
+* Suppose that $`Q` acts linearly on $`V` through a comodule structure on $`P^*` over $`O(Q)`, in
+  the sense that conjugation by a point $`e` of $`G` acts on $`V` as the image of $`e` in $`Q` acts
+  on $`P^*`. Then the group law of $`G` is $`(x, g) (y, j) = (x + g \cdot y + c(g, j), g j)`, where
+  $`c` is the regular factor set {name}`TauCeti.CommHopfAlgCat.IsShortExact.vectorFactorSet` of the
+  section, an algebraic two-cocycle of $`Q` with coefficients in $`P^*`
+  ({name}`TauCeti.CommHopfAlgCat.IsShortExact.hochschildDifferential_vectorFactorSet`). The inverse
+  is $`(x, g)^{-1} = (-(g^{-1} \cdot (x + c(g, g^{-1}))), g^{-1})` when $`s` preserves the identity.
 
-All identifications are natural in the value algebra `A`. The sign convention is the one of
-`TauCeti.GroupExtension.factorSetFun`: `s(g) s(j) = i(c(g, j)) s(g j)`. A second regular section
-`t(g) = i(a(g)) · s(g)` changes the coordinates by the shear `(x, g) ↦ (x + a(g), g)`.
+All identifications are natural in the value algebra $`A`. The sign convention is the one of
+{name}`TauCeti.GroupExtension.factorSetFun`: $`s(g)\, s(j) = i(c(g, j))\, s(g j)`. A second regular
+section $`t(g) = i(a(g)) \cdot s(g)` changes the coordinates by the shear
+$`(x, g) \mapsto (x + a(g), g)`.
 
 The hypothesis on the conjugation action is stated as in
-`TauCeti.CommHopfAlgCat.IsShortExact.hochschildDifferential_vectorFactorSet`; the lemma
-`conjAct_vectorPointsExtension` of the same namespace derives it from the elementwise formula
-`e · i(x) · e⁻¹ = i(π(e) • x)`.
+{name}`TauCeti.CommHopfAlgCat.IsShortExact.hochschildDifferential_vectorFactorSet`; the lemma
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.VectorExtension.Splitting")}`TauCeti.CommHopfAlgCat.IsShortExact.conjAct_vectorPointsExtension`
+of the same namespace derives it from the elementwise formula
+$`e \cdot i(x) \cdot e^{-1} = i(\pi(e) \cdot x)`.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.IsShortExact.vectorProductPointsEquiv`: the bijection
-  `(A ⊗[R] P*) × Q(A) ≃ G(A)`, `(x, g) ↦ i(x) · s(g)`.
-* `vectorProductPointsEquiv_eq_toConv_comp_sectionProductAlgHom` in the same namespace: the
-  bijection is induced by the isomorphism of schemes `V × Q ≅ G`.
-* `TauCeti.CommHopfAlgCat.IsShortExact.mapValue_vectorProductPointsEquiv`: naturality in `A`.
-* `TauCeti.CommHopfAlgCat.IsShortExact.vectorProductPointsEquiv_mul_vectorProductPointsEquiv`:
-  **the twisted product law.**
-* `TauCeti.CommHopfAlgCat.IsShortExact.vectorProductPointsEquiv_eq_of_mapDomain_mul_eq`: the
-  change of coordinates between two regular sections.
-* `TauCeti.CommHopfAlgCat.IsShortExact.vectorProductPointsEquiv_zero_one` and
-  `TauCeti.CommHopfAlgCat.IsShortExact.inv_vectorProductPointsEquiv`: the identity and the
+* {forward}`TauCeti.CommHopfAlgCat.IsShortExact.vectorProductPointsEquiv`: the bijection
+  $`(A \otimes_{R} P^*) \times Q(A) \simeq G(A)`, $`(x, g) \mapsto i(x) \cdot s(g)`.
+* {forward (full := TauCeti.CommHopfAlgCat.IsShortExact.vectorProductPointsEquiv_eq_toConv_comp_sectionProductAlgHom)}`vectorProductPointsEquiv_eq_toConv_comp_sectionProductAlgHom`
+  in the same namespace: the bijection is induced by the isomorphism of schemes
+  $`V \times Q \cong G`.
+* {forward}`TauCeti.CommHopfAlgCat.IsShortExact.mapValue_vectorProductPointsEquiv`: naturality in
+  $`A`.
+* {forward}`TauCeti.CommHopfAlgCat.IsShortExact.vectorProductPointsEquiv_mul_vectorProductPointsEquiv`:
+  *the twisted product law.*
+* {forward}`TauCeti.CommHopfAlgCat.IsShortExact.vectorProductPointsEquiv_eq_of_mapDomain_mul_eq`:
+  the change of coordinates between two regular sections.
+* {forward}`TauCeti.CommHopfAlgCat.IsShortExact.vectorProductPointsEquiv_zero_one` and
+  {forward}`TauCeti.CommHopfAlgCat.IsShortExact.inv_vectorProductPointsEquiv`: the identity and the
   inverse in product coordinates.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§15.9–15.10.
-* G. McNinch, *Levi decompositions of a linear algebraic group*, Transform. Groups 15 (2010),
+* J. S. Milne, _Algebraic Groups_ (2017), §§15.9–15.10.
+* G. McNinch, _Levi decompositions of a linear algebraic group_, Transform. Groups 15 (2010),
   §§2.2–2.3.
 -/
 
@@ -82,18 +89,19 @@ variable {R : Type u} [CommRing R] {D E : _root_.CommHopfAlgCat.{u} R}
   (h : IsShortExact p i) (s : E →ₐ[R] D)
   (hs : s.comp p.hom.toAlgHom = AlgHom.id R D)
 
-/-- **Product coordinates on a vector extension.** For an extension `1 → V → G → Q → 1` by the
-vector group `V = Spec (Sym P)` with a regular section `s`, the points of `G` over a commutative
-algebra `A` are the pairs of a vector `x` in `A ⊗[R] P*` and a point `g` of `Q`, through
-`(x, g) ↦ i(x) · s(g)`. This is a bijection of sets; the group law it transports is the twisted
-product law
-`TauCeti.CommHopfAlgCat.IsShortExact.vectorProductPointsEquiv_mul_vectorProductPointsEquiv`. -/
+/-- *Product coordinates on a vector extension.* For an extension $`1 \to V \to G \to Q \to 1` by
+the vector group $`V = \operatorname{Spec}(\operatorname{Sym} P)` with a regular section {lean}`s`,
+the points of $`G` over a commutative algebra {lean}`A` are the pairs of a vector $`x` in
+$`A \otimes_{R} P^*` and a point $`g` of $`Q`, through $`(x, g) \mapsto i(x) \cdot s(g)`. This is a
+bijection of sets; the group law it transports is the twisted product law
+{forward}`TauCeti.CommHopfAlgCat.IsShortExact.vectorProductPointsEquiv_mul_vectorProductPointsEquiv`.
+-/
 noncomputable def vectorProductPointsEquiv (A : CommAlgCat.{u} R) :
     (A ⊗[R] Module.Dual R P) × WithConv (D →ₐ[R] A) ≃ WithConv (E →ₐ[R] A) :=
   (Equiv.prodCongr (Multiplicative.ofAdd.trans (AdditiveGroup.tensorPointsMulEquiv P A).toEquiv)
     (Equiv.refl _)).trans (h.sectionProductPointsEquiv s hs A)
 
-/-- The point with product coordinates `(x, g)` is `i(x) · s(g)`. -/
+/-- The point with product coordinates $`(x, g)` is $`i(x) \cdot s(g)`. -/
 theorem vectorProductPointsEquiv_apply (A : CommAlgCat.{u} R)
     (q : (A ⊗[R] Module.Dual R P) × WithConv (D →ₐ[R] A)) :
     h.vectorProductPointsEquiv s hs A q =
@@ -104,9 +112,9 @@ theorem vectorProductPointsEquiv_apply (A : CommAlgCat.{u} R)
     Equiv.trans_apply, MulEquiv.toEquiv_eq_coe, MulEquiv.coe_toEquiv, Equiv.refl_apply,
     sectionProductPointsEquiv_apply, vectorPointsExtension_inl, vectorPointsSection_apply]
 
-/-- The isomorphism of schemes `V × Q ≅ G` of
-`TauCeti.CommHopfAlgCat.IsShortExact.sectionProductAlgEquiv`, with coordinate map
-`sectionProductAlgHom i s`, induces the product coordinates on points. -/
+/-- The isomorphism of schemes $`V \times Q \cong G` of
+{name}`TauCeti.CommHopfAlgCat.IsShortExact.sectionProductAlgEquiv`, with coordinate map
+{lean}`sectionProductAlgHom i s`, induces the product coordinates on points. -/
 theorem vectorProductPointsEquiv_eq_toConv_comp_sectionProductAlgHom (A : CommAlgCat.{u} R)
     (x : A ⊗[R] Module.Dual R P) (g : WithConv (D →ₐ[R] A)) :
     h.vectorProductPointsEquiv s hs A (x, g) =
@@ -123,14 +131,14 @@ theorem vectorProductPointsEquiv_symm_apply_snd (A : CommAlgCat.{u} R)
     ((h.vectorProductPointsEquiv s hs A).symm e).2 = BialgHom.mapDomain p.hom e :=
   h.sectionProductPointsEquiv_symm_apply_snd s hs e
 
-/-- The quotient map sends the point with product coordinates `(x, g)` to `g`. -/
+/-- The quotient map sends the point with product coordinates $`(x, g)` to $`g`. -/
 theorem mapDomain_hom_vectorProductPointsEquiv (A : CommAlgCat.{u} R)
     (q : (A ⊗[R] Module.Dual R P) × WithConv (D →ₐ[R] A)) :
     BialgHom.mapDomain p.hom (h.vectorProductPointsEquiv s hs A q) = q.2 := by
   rw [← h.vectorProductPointsEquiv_symm_apply_snd s hs, Equiv.symm_apply_apply]
 
-/-- The vector coordinate `x` of a point `e` of a vector extension is determined by
-`i(x) = e · s(π(e))⁻¹`, where `π` is the quotient map. -/
+/-- The vector coordinate $`x` of a point {lean}`e` of a vector extension is determined by
+$`i(x) = e \cdot s(\pi(e))^{-1}`, where $`\pi` is the quotient map. -/
 theorem inl_vectorProductPointsEquiv_symm_apply_fst (A : CommAlgCat.{u} R)
     (e : WithConv (E →ₐ[R] A)) :
     (h.vectorPointsExtension s hs A).inl
@@ -149,7 +157,7 @@ theorem mapValue_vectorProductPointsEquiv {A B : CommAlgCat.{u} R} (φ : A ⟶ B
   rw [vectorProductPointsEquiv_apply, vectorProductPointsEquiv_apply, map_mul,
     h.mapValue_vectorPointsExtension_inl s hs φ, h.mapValue_vectorPointsSection s hs φ]
 
-/-- The points of the kernel have product coordinates `(x, 1)`, when the regular section
+/-- The points of the kernel have product coordinates $`(x, 1)`, when the regular section
 preserves the identity. -/
 theorem vectorProductPointsEquiv_one_right
     (hunit : (Bialgebra.counitAlgHom R D).comp s = Bialgebra.counitAlgHom R E)
@@ -158,22 +166,24 @@ theorem vectorProductPointsEquiv_one_right
       (h.vectorPointsExtension s hs A).inl (Multiplicative.ofAdd x) := by
   rw [vectorProductPointsEquiv_apply, h.vectorPointsSection_one s hs hunit A, mul_one]
 
-/-- The values of the regular section have product coordinates `(0, g)`. -/
+/-- The values of the regular section have product coordinates $`(0, g)`. -/
 theorem vectorProductPointsEquiv_zero_left (A : CommAlgCat.{u} R) (g : WithConv (D →ₐ[R] A)) :
     h.vectorProductPointsEquiv s hs A (0, g) = h.vectorPointsSection s hs A g := by
   rw [vectorProductPointsEquiv_apply, ofAdd_zero, map_one, one_mul]
 
-/-- The identity of a vector extension has product coordinates `(0, 1)`, when the regular section
+/-- The identity of a vector extension has product coordinates $`(0, 1)`, when the regular section
 preserves the identity. -/
 theorem vectorProductPointsEquiv_zero_one
     (hunit : (Bialgebra.counitAlgHom R D).comp s = Bialgebra.counitAlgHom R E)
     (A : CommAlgCat.{u} R) : h.vectorProductPointsEquiv s hs A (0, 1) = 1 := by
   rw [vectorProductPointsEquiv_zero_left, h.vectorPointsSection_one s hs hunit A]
 
-/-- **Change of regular section.** If a second regular section `t` differs from `s` by a regular
-one-cochain `a` with values in the kernel, `t(g) = i(a(g)) · s(g)`, then the product coordinates
-of the two sections differ by the shear `(x, g) ↦ (x + a(g), g)`. Any two regular sections are
-related in this way (`exists_mapDomain_mul_eq_of_comp_eq_id` in this namespace). -/
+/-- *Change of regular section.* If a second regular section {lean}`t` differs from {lean}`s` by a
+regular one-cochain {lean}`a` with values in the kernel, $`t(g) = i(a(g)) \cdot s(g)`, then the
+product coordinates of the two sections differ by the shear $`(x, g) \mapsto (x + a(g), g)`. Any two
+regular sections are related in this way
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.VectorExtension.Splitting")}`TauCeti.CommHopfAlgCat.IsShortExact.exists_mapDomain_mul_eq_of_comp_eq_id`
+in this namespace). -/
 theorem vectorProductPointsEquiv_eq_of_mapDomain_mul_eq {t : E →ₐ[R] D}
     (ht : t.comp p.hom.toAlgHom = AlgHom.id R D) (a : Module.Dual R P ⊗[R] D)
     (ha : ∀ (A : CommAlgCat.{u} R) (g : WithConv (D →ₐ[R] A)),
@@ -199,9 +209,9 @@ variable [Comodule R D (Module.Dual R P)]
 
 include hact
 
-/-- **A vector extension is a twisted product.** In the product coordinates of a regular section,
-the group law of an extension `1 → V → G → Q → 1` by a vector group on which `Q` acts linearly is
-`(x, g) (y, j) = (x + g • y + c(g, j), g j)`, where `c` is the regular factor set of the
+/-- *A vector extension is a twisted product.* In the product coordinates of a regular section, the
+group law of an extension $`1 \to V \to G \to Q \to 1` by a vector group on which $`Q` acts linearly
+is $`(x, g) (y, j) = (x + g \cdot y + c(g, j), g j)`, where $`c` is the regular factor set of the
 section. -/
 theorem vectorProductPointsEquiv_mul_vectorProductPointsEquiv (A : CommAlgCat.{u} R)
     (x y : A ⊗[R] Module.Dual R P) (g j : WithConv (D →ₐ[R] A)) :
@@ -216,7 +226,8 @@ theorem vectorProductPointsEquiv_mul_vectorProductPointsEquiv (A : CommAlgCat.{u
     h.pointTwoCochain_vectorFactorSet s hs A g j, ofAdd_add, ofAdd_add, ofAdd_toAdd]
 
 /-- The inverse of a point of a vector extension in product coordinates:
-`(x, g)⁻¹ = (-(g⁻¹ • (x + c(g, g⁻¹))), g⁻¹)`, when the regular section preserves the identity. -/
+$`(x, g)^{-1} = (-(g^{-1} \cdot (x + c(g, g^{-1}))), g^{-1})`, when the regular section preserves
+the identity. -/
 theorem inv_vectorProductPointsEquiv
     (hunit : (Bialgebra.counitAlgHom R D).comp s = Bialgebra.counitAlgHom R E)
     (A : CommAlgCat.{u} R) (x : A ⊗[R] Module.Dual R P) (g : WithConv (D →ₐ[R] A)) :

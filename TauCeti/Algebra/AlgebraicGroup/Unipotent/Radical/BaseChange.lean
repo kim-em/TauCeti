@@ -10,19 +10,22 @@ public import TauCeti.Algebra.AlgebraicGroup.FiniteType.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Construction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the unipotent radical
 
-Let `H` be a finite-type commutative Hopf algebra over a field `k`. Extension to a field `K`
+Let $`H` be a finite-type commutative Hopf algebra over a field $`k`. Extension to a field $`K`
 sends every connected normal smooth unipotent closed subgroup of the affine group represented by
-`H` to another such subgroup. In particular, the base change of the unipotent radical is contained
+$`H` to another such subgroup. In particular, the base change of the unipotent radical is contained
 in the unipotent radical formed after base change.
 
 In coordinate rings, closed-subgroup containment reverses the order on defining ideals, so the
 conclusion is
 
-```text
+```
   unipotentRadicalDefiningIdeal (K ⊗[k] H) ≤
     baseChangeHopfIdeal (unipotentRadicalDefiningIdeal H).
 ```
@@ -37,29 +40,29 @@ smooth unipotent closed subgroups, which is how the generated Chevalley subgroup
 reduced to an algebraic closure.
 
 Equality along separable algebraic extensions is proved in
-`TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Descent`
-(`TauCeti.FiniteTypeCommHopfAlgCat.baseChangeHopfIdeal_unipotentRadicalDefiningIdeal`), whereas it
-can fail along inseparable extensions
-(`WeilRestriction.not_pseudoReductive_baseChange_multiplicativeGroup_of_isPurelyInseparable`).
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Descent`
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Descent")}`TauCeti.FiniteTypeCommHopfAlgCat.baseChangeHopfIdeal_unipotentRadicalDefiningIdeal`),
+whereas it can fail along inseparable extensions
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.MultiplicativeGroup.WeilRestriction.PseudoReductive")}`WeilRestriction.not_pseudoReductive_baseChange_multiplicativeGroup_of_isPurelyInseparable`).
 
 ## Main declarations
 
-* `TauCeti.smoothUnipotentCommHopfAlgProperty.quotient_baseChangeHopfIdeal`: scalar extension
-  preserves smooth unipotence of the quotient by a Hopf ideal.
-* `TauCeti.HopfIdeal.eq_augmentation_of_isNormal_of_smoothUnipotent_of_baseChange`: triviality of
-  normal smooth unipotent closed subgroups descends from a field extension to the ground field.
-* `TauCeti.HopfIdeal.IsUnipotentRadicalCandidate.baseChange`: scalar extension preserves
+* {forward}`TauCeti.smoothUnipotentCommHopfAlgProperty.quotient_baseChangeHopfIdeal`: scalar
+  extension preserves smooth unipotence of the quotient by a Hopf ideal.
+* {forward}`TauCeti.HopfIdeal.eq_augmentation_of_isNormal_of_smoothUnipotent_of_baseChange`:
+  triviality of normal smooth unipotent closed subgroups descends from a field extension to the
+  ground field.
+* {forward}`TauCeti.HopfIdeal.IsUnipotentRadicalCandidate.baseChange`: scalar extension preserves
   unipotent-radical candidates.
-* `TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalDefiningIdeal_baseChange_le`: the
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalDefiningIdeal_baseChange_le`: the
   base-changed unipotent radical is contained in the radical after base change.
-* `TauCeti.FiniteTypeCommHopfAlgCat.
-    unipotentRadicalDefiningIdeal_eq_augmentation_of_baseChange_eq_augmentation`:
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalDefiningIdeal_eq_augmentation_of_baseChange_eq_augmentation`:
   triviality of the unipotent radical after a field extension descends to the ground field.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 6.42 and Sections 6.45--6.46.
-* A. Borel, *Linear Algebraic Groups*, Section 11.21.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 6.42 and Sections 6.45--6.46.
+* A. Borel, _Linear Algebraic Groups_, Section 11.21.
 -/
 
 public section
@@ -93,9 +96,9 @@ namespace HopfIdeal
 variable {k : Type u} [Field k] (K : Type u) [Field K] [Algebra k K]
 variable {H : FiniteTypeCommHopfAlgCat.{u, u} k}
 
-/-- **Triviality of normal smooth unipotent closed subgroups descends along a field extension.**
-If every normal smooth unipotent closed subgroup of the base change of `H` to `K` is trivial, then
-so is every normal smooth unipotent closed subgroup of `H`.
+/-- *Triviality of normal smooth unipotent closed subgroups descends along a field extension.* If
+every normal smooth unipotent closed subgroup of the base change of {lean}`H` to {lean}`K` is
+trivial, then so is every normal smooth unipotent closed subgroup of {lean}`H`.
 
 The conclusion is stated contravariantly: the subgroup's defining Hopf ideal is the augmentation
 ideal. -/

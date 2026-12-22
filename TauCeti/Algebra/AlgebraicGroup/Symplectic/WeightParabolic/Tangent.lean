@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Parabolic.Tangent
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.Tangent.Basic
 
+set_option doc.verso true
+
 /-!
 # Tangent equations of symplectic weight-parabolic intersections
 
@@ -16,16 +18,17 @@ filtration-preserving symplectic tangent matrices. The equations are stated in p
 coordinates, so the same criterion can be used for self-dual flag orders rather than
 mistakenly imposing upper triangularity in the original paired basis order.
 
-On coordinate rings the intersection is the image of the general-linear parabolic's
-Hopf ideal under the symplectic quotient map. The calculation uses
-`HopfIdeal.lieSubalgebra_map` and the general-linear weight-parabolic tangent criterion.
-It requires neither smoothness of the intersection nor a reduced coefficient ring.
-These tangent equations determine containment of adjoint root spaces in flag stabilizers.
+On coordinate rings the intersection is the image of the general-linear parabolic's Hopf ideal under
+the symplectic quotient map. The calculation uses
+{name (full := TauCeti.HopfIdeal.lieSubalgebra_map)}`HopfIdeal.lieSubalgebra_map` and the
+general-linear weight-parabolic tangent criterion. It requires neither smoothness of the
+intersection nor a reduced coefficient ring. These tangent equations determine containment of
+adjoint root spaces in flag stabilizers.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§10.a and 24.6.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §§10.a and 24.6.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
 -/
 
 public section

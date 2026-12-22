@@ -11,24 +11,26 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Tangent
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Zero
 public import Mathlib.Algebra.Lie.Semisimple.Defs
 
+set_option doc.verso true
+
 /-!
 # The Lie algebra of a solvable-radical candidate
 
-The tangent Lie ideal of a smooth geometrically connected solvable normal closed subgroup
-lies in the solvable radical of the ambient Lie algebra. This applies in particular to the
-group's solvable radical, using
-`FiniteTypeCommHopfAlgCat.isSolvableRadicalCandidate_solvableRadicalDefiningIdeal`.
+The tangent Lie ideal of a smooth geometrically connected solvable normal closed subgroup lies in
+the solvable radical of the ambient Lie algebra. This applies in particular to the group's solvable
+radical, using
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.Construction")}`FiniteTypeCommHopfAlgCat.isSolvableRadicalCandidate_solvableRadicalDefiningIdeal`.
 
 Normality makes the tangent image an ideal. Its solvability follows from
-`geometricallySolvablePointsCommHopfAlgProperty.isSolvable_lieAlgebra`, and the universal
-property of the Lie radical gives the containment. No characteristic assumption or
-smoothness of the ambient group is needed. If the ambient Lie radical vanishes, every such
-subgroup is trivial: its Lie algebra is zero and its coordinate algebra is connected.
-Equality with the Lie radical is not asserted.
+{name (full := TauCeti.geometricallySolvablePointsCommHopfAlgProperty.isSolvable_lieAlgebra)}`geometricallySolvablePointsCommHopfAlgProperty.isSolvable_lieAlgebra`,
+and the universal property of the Lie radical gives the containment. No characteristic assumption or
+smoothness of the ambient group is needed. If the ambient Lie radical vanishes, every such subgroup
+is trivial: its Lie algebra is zero and its coordinate algebra is connected. Equality with the Lie
+radical is not asserted.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 10 and 16.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 10 and 16.
 -/
 
 public section

@@ -12,42 +12,48 @@ import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Separation
 import TauCeti.Algebra.AlgebraicGroup.Torus.SmoothConnected
 import TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.FieldPoints
 import TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.MaximalTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximality of the diagonal torus in the special linear group
 
-Over any field, the diagonal torus of `SL_{r+1}` is a maximal torus. Over an algebraically closed
-field it is moreover maximal among reduced commutative closed subgroup schemes: a competing
-subgroup need not be a torus, or even connected.
+Over any field, the diagonal torus of $`\operatorname{SL}_{r+1}` is a maximal torus. Over an
+algebraically closed field it is moreover maximal among reduced commutative closed subgroup schemes:
+a competing subgroup need not be a torus, or even connected.
 
-The points of the closed subgroup `TauCeti.SpecialLinear.diagonalTorusDefiningIdeal` are exactly
-the points with diagonal matrix. Maximality is proved on algebraically closed points. A reduced
-commutative closed subgroup containing the diagonal torus has commutative point group containing
-all determinant-one diagonal matrices. Transported into the standard type `A_r` carrier, the
-maximality of its weight torus among commutative subgroups shows that every point of the subgroup
-is diagonal, and therefore already a point of the torus. Reduced finite-type point separation
-turns this equality of point groups into an equality of defining Hopf ideals, and maximality over
-an arbitrary field descends from an algebraic closure.
+The points of the closed subgroup {name}`TauCeti.SpecialLinear.diagonalTorusDefiningIdeal` are
+exactly the points with diagonal matrix. Maximality is proved on algebraically closed points. A
+reduced commutative closed subgroup containing the diagonal torus has commutative point group
+containing all determinant-one diagonal matrices. Transported into the standard type $`A_r` carrier,
+the maximality of its weight torus among commutative subgroups shows that every point of the
+subgroup is diagonal, and therefore already a point of the torus. Reduced finite-type point
+separation turns this equality of point groups into an equality of defining Hopf ideals, and
+maximality over an arbitrary field descends from an algebraic closure.
 
 ## Main declarations
 
-* `TauCeti.SpecialLinear.quotientPointsSubgroup_diagonalTorusDefiningIdeal`: the points of the
-  diagonal torus are the range of the diagonal-torus point morphism.
-* `TauCeti.SpecialLinear.mem_quotientPointsSubgroup_diagonalTorusDefiningIdeal_iff`: a point lies
-  in the diagonal torus exactly when its matrix is diagonal.
-* `TauCeti.SpecialLinear.map_quotientPointsSubgroup_diagonalTorusDefiningIdeal`: over every value
-  algebra `A`, the points of the diagonal torus are the diagonal torus of `SL_{r+1}(A)`.
-* `TauCeti.SpecialLinear.eq_diagonalTorusDefiningIdeal_of_le_of_isCocomm`: over an algebraically
-  closed field, no larger reduced commutative closed subgroup contains the diagonal torus.
-* `TauCeti.SpecialLinear.isMaximalTorus_diagonalTorusDefiningIdeal`: **the diagonal torus of
-  `SL_{r+1}` is a maximal torus**, over every field.
+* {forward}`TauCeti.SpecialLinear.quotientPointsSubgroup_diagonalTorusDefiningIdeal`: the points of
+  the diagonal torus are the range of the diagonal-torus point morphism.
+* {forward}`TauCeti.SpecialLinear.mem_quotientPointsSubgroup_diagonalTorusDefiningIdeal_iff`: a
+  point lies in the diagonal torus exactly when its matrix is diagonal.
+* {forward}`TauCeti.SpecialLinear.map_quotientPointsSubgroup_diagonalTorusDefiningIdeal`: over every
+  value algebra $`A`, the points of the diagonal torus are the diagonal torus of
+  $`\operatorname{SL}_{r+1}(A)`.
+* {forward}`TauCeti.SpecialLinear.eq_diagonalTorusDefiningIdeal_of_le_of_isCocomm`: over an
+  algebraically closed field, no larger reduced commutative closed subgroup contains the diagonal
+  torus.
+* {forward}`TauCeti.SpecialLinear.isMaximalTorus_diagonalTorusDefiningIdeal`: *the diagonal torus of
+  $`\operatorname{SL}_{r+1}` is a maximal torus*, over every field.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 17 and 21.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §§15.3 and 26.3.
-* The argument follows `TauCeti.Algebra.AlgebraicGroup.GeneralLinear.DiagonalTorus.Maximal` and
-  `TauCeti.Algebra.AlgebraicGroup.Symplectic.DiagonalTorus.Maximal`.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 17 and 21.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §§15.3 and 26.3.
+* The argument follows
+  {module -checked}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.DiagonalTorus.Maximal` and
+  {module -checked}`TauCeti.Algebra.AlgebraicGroup.Symplectic.DiagonalTorus.Maximal`.
 -/
 
 public section
@@ -66,7 +72,8 @@ section CommRing
 
 variable (R : Type u) [CommRing R]
 
-/-- The points cut out by `diagonalTorusDefiningIdeal` are exactly the diagonal-torus points. -/
+/-- The points cut out by {name}`diagonalTorusDefiningIdeal` are exactly the diagonal-torus points.
+-/
 theorem quotientPointsSubgroup_diagonalTorusDefiningIdeal (A : CommAlgCat.{w} R) :
     CommHopfAlgCat.quotientPointsSubgroup (coordinateHopfAlgebra R (r + 1))
         (diagonalTorusDefiningIdeal r R) A =
@@ -74,8 +81,8 @@ theorem quotientPointsSubgroup_diagonalTorusDefiningIdeal (A : CommAlgCat.{w} R)
   rw [diagonalTorusDefiningIdeal_eq_ker]
   exact HopfIdeal.quotientPointsSubgroup_kerOfSurjective_eq_range_mapPointsFunctor _ _ A
 
-/-- **Membership in the diagonal torus of `SL_{r+1}` on points.** A point lies in the torus
-exactly when its matrix is diagonal. -/
+/-- *Membership in the diagonal torus of $`\operatorname{SL}_{r+1}` on points.* A point lies in the
+torus exactly when its matrix is diagonal. -/
 @[simp↓]
 theorem mem_quotientPointsSubgroup_diagonalTorusDefiningIdeal_iff (A : Type w) [CommRing A]
     [Algebra R A]
@@ -107,8 +114,8 @@ theorem mem_quotientPointsSubgroup_diagonalTorusDefiningIdeal_iff (A : Type w) [
     rw [torusCharacter_diagonalTorusWeight]
     exact SlStd.torusCharacter_partialProd r t hprod l
 
-/-- Under `pointsMulEquiv`, the points cut out by `diagonalTorusDefiningIdeal` over any value
-algebra `A` are the diagonal torus of `SL_{r+1}(A)`. -/
+/-- Under {name}`pointsMulEquiv`, the points cut out by {name}`diagonalTorusDefiningIdeal` over any
+value algebra {lean}`A` are the diagonal torus of $`\operatorname{SL}_{r+1}(A)`. -/
 theorem map_quotientPointsSubgroup_diagonalTorusDefiningIdeal (A : Type w) [CommRing A]
     [Algebra R A] :
     (CommHopfAlgCat.quotientPointsSubgroup (coordinateHopfAlgebra R (r + 1))
@@ -124,12 +131,12 @@ end CommRing
 
 variable (k : Type u) [Field k] [IsAlgClosed k]
 
-/-- **The diagonal torus of `SL_{r+1}` is maximal among reduced commutative closed subgroup
-schemes over an algebraically closed field.**
+/-- *The diagonal torus of $`\operatorname{SL}_{r+1}` is maximal among reduced commutative closed
+subgroup schemes over an algebraically closed field.*
 
-If `I` cuts out a reduced commutative closed subgroup containing the diagonal torus, then `I` is
-the diagonal-torus defining ideal. Containment is written contravariantly as
-`I ≤ diagonalTorusDefiningIdeal r k`; commutativity is the cocommutativity of the quotient
+If {lean}`I` cuts out a reduced commutative closed subgroup containing the diagonal torus, then
+{lean}`I` is the diagonal-torus defining ideal. Containment is written contravariantly as
+{lean}`I ≤ diagonalTorusDefiningIdeal r k`; commutativity is the cocommutativity of the quotient
 coordinate Hopf algebra. -/
 theorem eq_diagonalTorusDefiningIdeal_of_le_of_isCocomm
     (I : HopfIdeal k (coordinateHopfAlgebra k (r + 1)))
@@ -173,7 +180,8 @@ theorem eq_diagonalTorusDefiningIdeal_of_le_of_isCocomm
     exact HopfIdeal.isReduced_quotient_kerOfSurjective _ _
   exact HopfIdeal.eq_of_quotientPointsSubgroup_eq hpoints
 
-/-- The diagonal torus of `SL_{r+1}` is a maximal torus over an algebraically closed field. -/
+/-- The diagonal torus of $`\operatorname{SL}_{r+1}` is a maximal torus over an algebraically closed
+field. -/
 private theorem isMaximalTorus_diagonalTorusDefiningIdeal_of_isAlgClosed :
     HopfIdeal.IsMaximalTorus k (coordinateHopfAlgebra k (r + 1))
       (diagonalTorusDefiningIdeal r k) := by
@@ -187,7 +195,7 @@ private theorem isMaximalTorus_diagonalTorusDefiningIdeal_of_isAlgClosed :
   exact (eq_diagonalTorusDefiningIdeal_of_le_of_isCocomm r k I hID).ge
 
 omit [IsAlgClosed k] in
-/-- **The diagonal torus of `SL_{r+1}` is a maximal torus over every field.** -/
+/-- *The diagonal torus of $`\operatorname{SL}_{r+1}` is a maximal torus over every field.* -/
 @[grind =>]
 theorem isMaximalTorus_diagonalTorusDefiningIdeal :
     HopfIdeal.IsMaximalTorus k (coordinateHopfAlgebra k (r + 1))

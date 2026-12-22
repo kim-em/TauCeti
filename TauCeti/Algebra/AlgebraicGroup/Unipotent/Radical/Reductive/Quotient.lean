@@ -8,31 +8,32 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Image
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Reductive.Basic
 
+set_option doc.verso true
+
 /-!
 # Unipotent radicals and reductive quotients
 
 This file applies ground-field triviality of the radical of a reductive group to an exact-sequence
 criterion. Suppose a homomorphism of affine groups is represented contravariantly by an injective
-coordinate map `f : D ⟶ H`. If its
-kernel is connected, normal, smooth, and unipotent, and the quotient group represented by `D` is
-reductive, then the kernel is the unipotent radical of the group represented by `H`.
+coordinate map $`f : D \longrightarrow H`. If its
+kernel is connected, normal, smooth, and unipotent, and the quotient group represented by $`D` is
+reductive, then the kernel is the unipotent radical of the group represented by $`H`.
 
 The reverse containment sends the unipotent radical through the quotient map. Its
-scheme-theoretic image remains connected, smooth, and unipotent; injectivity of `f` makes it
+scheme-theoretic image remains connected, smooth, and unipotent; injectivity of $`f` makes it
 normal in the quotient. Reductivity therefore makes that image trivial.
 
 ## Main declarations
 
 * The trivial-radical criterion identifies a connected normal smooth unipotent kernel with the
   radical when the target radical is trivial.
-* `TauCeti.FiniteTypeCommHopfAlgCat.
-    unipotentRadicalDefiningIdeal_eq_kernelHopfIdeal_of_reductive`:
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalDefiningIdeal_eq_kernelHopfIdeal_of_reductive`:
   a connected normal smooth unipotent kernel with reductive quotient is the unipotent radical.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 6.42 and §§6.45--6.46.
-* A. Borel, *Linear Algebraic Groups*, §11.21.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 6.42 and §§6.45--6.46.
+* A. Borel, _Linear Algebraic Groups_, §11.21.
 -/
 
 public section

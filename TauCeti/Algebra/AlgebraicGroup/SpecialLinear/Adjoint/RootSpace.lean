@@ -9,29 +9,33 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Adjoint.WeightSpace
 
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Adjoint.Basic
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.DiagonalTorus.RootDatum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral adjoint root lines of the special linear group
 
-The diagonal torus of `SL_{r+1}` acts on its tangent Lie algebra by conjugation. Over any
-commutative base ring, its root character `ε_i - ε_j` has exactly the matrix-unit line
-`R E_ij` as its eigenspace. The assertion uses the universal torus point over its coordinate
-ring, rather than just rational points: distinct characters remain distinguishable in
+The diagonal torus of $`\operatorname{SL}_{r+1}` acts on its tangent Lie algebra by conjugation.
+Over any commutative base ring, its root character $`\varepsilon_i - \varepsilon_j` has exactly the
+matrix-unit line $`R E_{ij}` as its eigenspace. The assertion uses the universal torus point over
+its coordinate ring, rather than just rational points: distinct characters remain distinguishable in
 small characteristic and over nonreduced rings.
 
-`adDerivation_universalDiagonalTorus_eq_iff` characterizes every character's eigenspace by
-vanishing of matrix entries of the wrong weight. `adDerivation_universalDiagonalTorus_root_iff`
+{forward (full := TauCeti.SpecialLinear.adDerivation_universalDiagonalTorus_eq_iff)}`adDerivation_universalDiagonalTorus_eq_iff`
+characterizes every character's eigenspace by vanishing of matrix entries of the wrong weight.
+{forward (full := TauCeti.SpecialLinear.adDerivation_universalDiagonalTorus_root_iff)}`adDerivation_universalDiagonalTorus_root_iff`
 identifies each root eigenspace with the span of the normalized matrix unit in the existing
-tangent-matrix equivalence. In particular, this supplies the integral root-line calculation
-needed to normalize root vectors in a pinning.
+tangent-matrix equivalence. In particular, this supplies the integral root-line calculation needed
+to normalize root vectors in a pinning.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21.1 and Example 21.2.
-* B. Conrad, *Reductive Group Schemes*, §5.1 (root spaces and pinnings).
+* J. S. Milne, _Algebraic Groups_ (2017), §21.1 and Example 21.2.
+* B. Conrad, _Reductive Group Schemes_, §5.1 (root spaces and pinnings).
 * The entrywise character comparison follows
-  `TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Adjoint.Classification`, here applied to
-  the tangent Lie functor over arbitrary commutative rings.
+  {module -checked}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Adjoint.Classification`, here
+  applied to the tangent Lie functor over arbitrary commutative rings.
 -/
 
 public section
@@ -65,7 +69,7 @@ private theorem pointInCounitAlgebra_universalDiagonalTorus :
   -- The remaining coercion is the algebra-hom component of the categorical morphism.
   rfl
 
-/-- A tangent vector transforms by the character `α` of the diagonal torus exactly
+/-- A tangent vector transforms by the character {lean}`α` of the diagonal torus exactly
 when all its entries of a different character vanish. The action is tested at the universal
 torus point, after extending the coefficients to the torus coordinate algebra. -/
 theorem adDerivation_universalDiagonalTorus_eq_iff
@@ -91,8 +95,8 @@ theorem adDerivation_universalDiagonalTorus_eq_iff
     HopfIdeal.adDerivation_universalWeightTorus_eq_iff (definingHopfIdeal R (r + 1))
       (diagonalTorusWeight r) (diagonalTorusCoordinateMap r R).hom hπ α d
 
-/-- The adjoint eigenspace of every root of `SL_{r+1}` over any commutative base ring is
-exactly the line spanned by its normalized matrix unit. The tangent-matrix equivalence
+/-- The adjoint eigenspace of every root of $`\operatorname{SL}_{r+1}` over any commutative base
+ring is exactly the line spanned by its normalized matrix unit. The tangent-matrix equivalence
 identifies this with a line in the tangent Lie algebra of the group scheme. -/
 @[simp]
 theorem adDerivation_universalDiagonalTorus_root_iff

@@ -15,6 +15,8 @@ public import TauCeti.Algebra.Category.CommAlgCat.RestrictScalars
 public import TauCeti.RingTheory.TensorProduct.BaseChange.ScalarTower
 public import TauCeti.RingTheory.TensorProduct.Pi
 
+set_option doc.verso true
+
 /-!
 # Products and base change of unit groups
 
@@ -22,9 +24,9 @@ The unit group of a finite product of algebras is the product of their unit grou
 Tensoring the projections with a test algebra gives a multiplicative equivalence on
 units. For a binary product the two algebras can belong to distinct universes.
 
-Extending scalars from `R` to `S` amounts to evaluating the original functor on
-`S`-algebras viewed as `R`-algebras. The comparison on units comes from the tensor
-map sending `a ⊗ₜ t` to `(1 ⊗ₜ a) ⊗ₜ t`.
+Extending scalars from $`R` to $`S` amounts to evaluating the original functor on
+$`S`-algebras viewed as $`R`-algebras. The comparison on units comes from the tensor
+map sending $`a \otimes t` to $`(1 \otimes a) \otimes t`.
 -/
 
 public section
@@ -50,7 +52,7 @@ def piMulEquiv : ((∀ i, A i) ⊗[R] S)ˣ ≃* ∀ i, (A i ⊗[R] S)ˣ := by
 
 variable {R A S} {T : Type*} [Semiring T] [Algebra R T]
 
-/-- The component at `i` is induced by evaluation at that index. -/
+/-- The component at {lean}`i` is induced by evaluation at that index. -/
 @[simp]
 theorem coe_piMulEquiv_apply (x : ((∀ i, A i) ⊗[R] S)ˣ) (i : ι) :
     (piMulEquiv R A S x i : A i ⊗[R] S) =
@@ -122,7 +124,7 @@ variable (R S A T : Type*) [CommSemiring R] [CommSemiring S] [Algebra R S] [Semi
     [Algebra R A] [Semiring T] [Algebra R T] [Algebra S T] [IsScalarTower R S T]
 
 /-- Evaluating after scalar extension is induced by the map
-`a ⊗ₜ t ↦ (1 ⊗ₜ a) ⊗ₜ t`. -/
+$`a \otimes t \mapsto (1 \otimes a) \otimes t`. -/
 def baseChangeMulEquiv : (A ⊗[R] T)ˣ ≃* ((S ⊗[R] A) ⊗[S] T)ˣ :=
   Units.mapEquiv (Algebra.TensorProduct.insertBaseChangeLeft R S A T).toMulEquiv
 
@@ -144,7 +146,7 @@ theorem coe_baseChangeMulEquiv_symm (x : ((S ⊗[R] A) ⊗[S] T)ˣ) :
 variable {R S A T} {U : Type*} [Semiring U] [Algebra R U] [Algebra S U]
     [IsScalarTower R S U]
 
-/-- The identification after extension of scalars commutes with maps of `S`-algebras. -/
+/-- The identification after extension of scalars commutes with maps of {lean}`S`-algebras. -/
 theorem baseChangeMulEquiv_map (g : T →ₐ[S] U) (x : (A ⊗[R] T)ˣ) :
     baseChangeMulEquiv R S A U (Units.map
       (Algebra.TensorProduct.map (AlgHom.id R A) (g.restrictScalars R) : _ →* A ⊗[R] U) x) =
@@ -278,7 +280,8 @@ variable {K L C T ι : Type*} [CommRing K] [CommRing L] [Algebra K L] [Ring C] [
     [CommRing T] [Algebra K T] [Algebra L T] [IsScalarTower K L T] [Finite ι]
 
 /-- Pulling a point back along the coordinate-ring comparison and restricting along
-`x ↦ 1 ⊗ₜ x` undoes the scalar-extension comparison on units. -/
+$`x \mapsto 1 \otimes x` (that is, {name}`Algebra.TensorProduct.includeRight`) undoes the
+scalar-extension comparison on units. -/
 theorem pointsEquiv_comp_baseChangeEquiv (b : Module.Basis ι K C)
     (g : CoordinateRing (Algebra.TensorProduct.basis L b) →ₐ[L] T) :
     pointsEquiv b T (((g.comp (baseChangeEquiv b L).toAlgHom).restrictScalars K).comp

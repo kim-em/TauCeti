@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Cotangent
 
+set_option doc.verso true
+
 /-!
 # Linear relations for the cotangent displacement
 

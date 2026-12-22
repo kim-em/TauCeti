@@ -10,46 +10,49 @@ public import TauCeti.Algebra.AlgebraicGroup.FiniteType.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.Construction
 public import TauCeti.Algebra.AlgebraicGroup.Solvable.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the solvable radical
 
-Let `H` be a finite-type commutative Hopf algebra over a field `k`. Extension to a field `K`
+Let $`H` be a finite-type commutative Hopf algebra over a field $`k`. Extension to a field $`K`
 sends every connected normal smooth solvable closed subgroup of the affine group represented by
-`H` to another such subgroup. In particular, the base change of the solvable radical is contained
+$`H` to another such subgroup. In particular, the base change of the solvable radical is contained
 in the solvable radical formed after base change.
 
 In coordinate rings, closed-subgroup containment reverses the order on defining ideals, so the
 conclusion is
 
-```text
+```
   solvableRadicalDefiningIdeal (K ⊗[k] H) ≤
     baseChangeHopfIdeal (solvableRadicalDefiningIdeal H).
 ```
 
 The four candidate conditions use their corresponding base-change theorems. The quotient by a
 base-changed ideal is identified with the base change of the original quotient by
-`CommHopfAlgCat.quotientBaseChangeIso`; finite-type Nullstellensatz makes the universal
-derived-word defect nilpotent, so that condition also survives arbitrary field extension.
+{name (full := TauCeti.CommHopfAlgCat.quotientBaseChangeIso)}`CommHopfAlgCat.quotientBaseChangeIso`;
+finite-type Nullstellensatz makes the universal derived-word defect nilpotent, so that condition
+also survives arbitrary field extension.
 
-Equality requires descent of an arbitrary radical candidate over `K` and is not asserted here.
+Equality requires descent of an arbitrary radical candidate over $`K` and is not asserted here.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.IsSolvableRadicalCandidate.baseChange`: scalar extension preserves
+* {forward}`TauCeti.HopfIdeal.IsSolvableRadicalCandidate.baseChange`: scalar extension preserves
   solvable-radical candidates.
-* `TauCeti.FiniteTypeCommHopfAlgCat.solvableRadicalDefiningIdeal_baseChange_le`: the base-changed
-  solvable radical is contained in the radical after base change.
-* `TauCeti.FiniteTypeCommHopfAlgCat.
-    solvableRadicalDefiningIdeal_eq_augmentation_of_baseChange_eq_augmentation`: triviality of
-  the solvable radical after a field extension descends to the ground field.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.solvableRadicalDefiningIdeal_baseChange_le`: the
+  base-changed solvable radical is contained in the radical after base change.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.solvableRadicalDefiningIdeal_eq_augmentation_of_baseChange_eq_augmentation`:
+  triviality of the solvable radical after a field extension descends to the ground field.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 6.42 and Sections 6.45--6.46.
-* A. Borel, *Linear Algebraic Groups*, Section 11.21.
-* `TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.BaseChange`: proves the analogous descent of
-  radical triviality for the unipotent radical.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 6.42 and Sections 6.45--6.46.
+* A. Borel, _Linear Algebraic Groups_, Section 11.21.
+* {module -checked}`TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.BaseChange`: proves the
+  analogous descent of radical triviality for the unipotent radical.
 -/
 
 public section

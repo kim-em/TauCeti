@@ -10,43 +10,49 @@ public import TauCeti.Algebra.Bialgebra.ComoduleAlgebra.PointHom
 public import TauCeti.Algebra.Coalgebra.Comodule.EvalBaseChange
 public import TauCeti.LinearAlgebra.TensorProduct.EvalBaseChange
 public import TauCeti.LinearAlgebra.TensorProduct.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The action of arrows on the fibres of a relative Hopf module
 
-Let `H` be a bialgebra, let `A` be a commutative right `H`-comodule algebra, and let `N` be a
-relative Hopf module over `A`. The fibre of `N` at a point `A → S` is the `S`-module `S ⊗[A] N`. An
-arrow `(φ, g)` from the point of `S` to the point of `T` (`TauCeti.ComoduleAlgebra.PointHom`) acts
-on the fibres by the `φ`-semilinear map
+Let $`H` be a bialgebra, let $`A` be a commutative right $`H`-comodule algebra, and let $`N` be a
+relative Hopf module over $`A`. The fibre of $`N` at a point $`A \to S` is the $`S`-module
+$`S \otimes_{A} N`. An arrow $`(\varphi, g)` from the point of $`S` to the point of $`T`
+({name}`TauCeti.ComoduleAlgebra.PointHom`) acts on the fibres by the $`\varphi`-semilinear map
 
-`S ⊗[A] N → T ⊗[A] N`, `s ⊗ n ↦ ∑ φ (s) * g (n₁) ⊗ n₀`.
+$`S \otimes_{A} N \to T \otimes_{A} N`,
+$`s \otimes n \mapsto \sum \varphi(s) \cdot g(n_1) \otimes n_0`.
 
 This file constructs the map and proves that it respects identities, composition and the morphisms
-of relative Hopf modules. If `H` is a Hopf algebra and `φ` is bijective, then the map is
-bijective. For `S = T` with the same point `q` and `φ = id`, it is the linear action of the
-stabilizer of `q` on the fibre at `q`. For a general endomorphism `φ` of `T` it is the
-`φ`-semilinear action of a point `g` that moves `q` to `φ ∘ q`. The universal arrow `A → A ⊗[R] H`
-gives back the coaction of `N`
-(`TauCeti.IsRelativeHopfModule.fiberMap_universal_one_tmul`).
+of relative Hopf modules. If $`H` is a Hopf algebra and $`\varphi` is bijective, then the map is
+bijective. For $`S = T` with the same point $`q` and $`\varphi = id`, it is the linear action of the
+stabilizer of $`q` on the fibre at $`q`. For a general endomorphism $`\varphi` of $`T` it is the
+$`\varphi`-semilinear action of a point $`g` that moves $`q` to $`\varphi \circ q`. The universal
+arrow $`A \to A \otimes_{R} H` gives back the coaction of $`N`
+({forward}`TauCeti.IsRelativeHopfModule.fiberMap_universal_one_tmul`).
 
-For `A = R` and `φ = id` this is the action `TauCeti.Comodule.endOfPoint` of the points of a
-bialgebra on the scalar extension of a comodule.
+For $`A = R` and $`\varphi = id` this is the action
+{name (scope := "TauCeti.Algebra.Coalgebra.Comodule.PointsAction")}`TauCeti.Comodule.endOfPoint` of
+the points of a bialgebra on the scalar extension of a comodule.
 
 ## Main definitions
 
-* `TauCeti.IsRelativeHopfModule.fiberMap`: the action of an arrow on the fibres.
+* {forward}`TauCeti.IsRelativeHopfModule.fiberMap`: the action of an arrow on the fibres.
 
 ## Main results
 
-* `TauCeti.IsRelativeHopfModule.fiberMap_refl`, `TauCeti.IsRelativeHopfModule.fiberMap_trans`: the
-  action respects identities and composition.
-* `TauCeti.IsRelativeHopfModule.baseChange_fiberMap`: the action is natural.
-* `TauCeti.IsRelativeHopfModule.fiberMap_bijective`: an arrow with a bijective algebra morphism acts
-  by a bijection.
+* {forward}`TauCeti.IsRelativeHopfModule.fiberMap_refl`,
+  {forward}`TauCeti.IsRelativeHopfModule.fiberMap_trans`: the action respects identities and
+  composition.
+* {forward}`TauCeti.IsRelativeHopfModule.baseChange_fiberMap`: the action is natural.
+* {forward}`TauCeti.IsRelativeHopfModule.fiberMap_bijective`: an arrow with a bijective algebra
+  morphism acts by a bijection.
 
 ## References
 
-* P. Deligne, *Catégories tannakiennes*, The Grothendieck Festschrift II, 1990, §§1.6-1.7, for the
+* P. Deligne, _Catégories tannakiennes_, The Grothendieck Festschrift II, 1990, §§1.6-1.7, for the
   representations of a groupoid.
 -/
 
@@ -72,7 +78,8 @@ variable [Semiring H] [Bialgebra R H] [CommSemiring A] [Algebra R A] [ComoduleAl
   {N : Type*} [AddCommMonoid N] [Module R N] [Module A N] [IsScalarTower R A N] [Comodule R H N]
   [IsRelativeHopfModule R H A N]
 
-/-- The evaluation of the coaction at a point `g` is semilinear for `a ↦ ∑ a₀ * g (a₁)`. -/
+/-- The evaluation of the coaction at a point {lean}`g` is semilinear for
+$`a \mapsto \sum a_0 \cdot g(a_1)`. -/
 theorem evalBaseChange_coact_smul (g : H →ₐ[R] T) (a : A) (n : N) :
     evalBaseChange A N g.toLinearMap (coact (a • n)) =
       productMap (IsScalarTower.toAlgHom R A T) g (coact (R := R) (C := H) a) •
@@ -87,8 +94,8 @@ theorem evalBaseChange_coact_smul (g : H →ₐ[R] T) (a : A) (n : N) :
       simp [TensorProduct.smul_tmul', Algebra.smul_def, mul_assoc]
 
 variable (N) in
-/-- The action `s ⊗ n ↦ ∑ φ (s) * g (n₁) ⊗ n₀` of an arrow `(φ, g)` on the fibres of a relative Hopf
-module. -/
+/-- The action $`s \otimes n \mapsto \sum \varphi(s) \cdot g(n_1) \otimes n_0` of an arrow
+$`(\varphi, g)` on the fibres of a relative Hopf module. -/
 noncomputable def fiberMap (x : PointHom R H A S T) :
     S ⊗[A] N →ₛₗ[(x.toAlgHom : S →+* T)] T ⊗[A] N :=
   LinearMap.liftBaseChangeSemilinear
@@ -115,8 +122,8 @@ theorem fiberMap_refl [IsScalarTower R A S] (z : S ⊗[A] N) :
     rw [fiberMap_tmul, PointHom.refl_point, evalBaseChange_one_coact, TensorProduct.smul_tmul',
       smul_eq_mul, mul_one, PointHom.refl_toAlgHom, AlgHom.id_apply]
 
-/-- **The action on points is associative.** An arrow `(ψ, k)` moves the action of a point `g` to
-the action of the point `k * (ψ ∘ g)`. -/
+/-- *The action on points is associative.* An arrow $`(\psi, k)` moves the action of a point
+{lean}`g` to the action of the point $`k \cdot (\psi \circ g)`. -/
 theorem fiberMap_evalBaseChange_coact (y : PointHom R H A T U) (g : H →ₐ[R] T) (n : N) :
     fiberMap N y (evalBaseChange A N g.toLinearMap (coact (R := R) (C := H) n)) =
       evalBaseChange A N (toConv y.point * toConv (y.toAlgHom.comp g)).ofConv.toLinearMap
@@ -135,7 +142,7 @@ theorem fiberMap_evalBaseChange_coact (y : PointHom R H A T U) (g : H →ₐ[R] 
   rw [h₁, evalBaseChange_convMul, ofConv_toConv, ofConv_toConv]
   exact congrArg _ (LinearMap.congr_fun (Comodule.coassoc (R := R) (C := H) (M := N)) n)
 
-/-- **The action respects composition.** The composite of two arrows acts as the composite of their
+/-- *The action respects composition.* The composite of two arrows acts as the composite of their
 actions. -/
 theorem fiberMap_trans (x : PointHom R H A S T) (y : PointHom R H A T U) (z : S ⊗[A] N) :
     fiberMap N (x.trans y) z = fiberMap N y (fiberMap N x z) := by
@@ -145,7 +152,7 @@ theorem fiberMap_trans (x : PointHom R H A S T) (y : PointHom R H A T U) (z : S 
     rw [fiberMap_tmul, fiberMap_tmul, map_smulₛₗ, fiberMap_evalBaseChange_coact,
       PointHom.trans_point, PointHom.trans_toAlgHom, AlgHom.comp_apply, RingHom.coe_coe]
 
-/-- **The action is natural.** It commutes with the scalar extensions of an `A`-linear map that
+/-- *The action is natural.* It commutes with the scalar extensions of an {lean}`A`-linear map that
 respects the coactions. -/
 theorem baseChange_fiberMap {N' : Type*} [AddCommMonoid N'] [Module R N'] [Module A N']
     [IsScalarTower R A N'] [Comodule R H N'] [IsRelativeHopfModule R H A N'] (f : N →ₗ[A] N')
@@ -160,7 +167,8 @@ theorem baseChange_fiberMap {N' : Type*} [AddCommMonoid N'] [Module R N'] [Modul
 
 end Bialgebra
 
-/-- The universal arrow gives back the coaction: it sends `1 ⊗ n` to `∑ (1 ⊗ n₁) ⊗ n₀`. -/
+/-- The universal arrow gives back the coaction: it sends $`1 \otimes n` to
+$`\sum (1 \otimes n_1) \otimes n_0`. -/
 theorem fiberMap_universal_one_tmul [CommSemiring H] [Bialgebra R H] [CommSemiring A] [Algebra R A]
     [ComoduleAlgebra R H A] {N : Type*} [AddCommMonoid N] [Module R N] [Module A N]
     [IsScalarTower R A N] [Comodule R H N] [IsRelativeHopfModule R H A N] (n : N) :
@@ -168,8 +176,8 @@ theorem fiberMap_universal_one_tmul [CommSemiring H] [Bialgebra R H] [CommSemiri
       evalBaseChange A N (includeRight : H →ₐ[R] A ⊗[R] H).toLinearMap (coact n) := by
   rw [fiberMap_tmul, map_one, one_smul, PointHom.universal_point]
 
-/-- **Invertible arrows act by bijections.** If `H` is a Hopf algebra and the algebra morphism of
-an arrow is bijective, then the action on the fibres is bijective. -/
+/-- *Invertible arrows act by bijections.* If {lean}`H` is a Hopf algebra and the algebra morphism
+of an arrow is bijective, then the action on the fibres is bijective. -/
 theorem fiberMap_bijective [Semiring H] [HopfAlgebra R H] [CommSemiring A] [Algebra R A]
     [ComoduleAlgebra R H A] [CommSemiring S] [Algebra R S] [Algebra A S] [IsScalarTower R A S]
     [CommSemiring T] [Algebra R T] [Algebra A T] [IsScalarTower R A T]

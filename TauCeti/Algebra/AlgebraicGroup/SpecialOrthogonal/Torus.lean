@@ -9,40 +9,43 @@ public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Yoneda
 public import TauCeti.Algebra.AlgebraicGroup.SpecialOrthogonal.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.Torus.Reductive
 public import TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The special orthogonal group `SO₂` as a torus
+# The special orthogonal group $`\operatorname{SO}_2` as a torus
 
-Suppose a commutative ring `R` contains a square root `i` of `-1` and an element `half` with
-`2 * half = 1`. The standard special orthogonal group `SO₂` is then the rank-one split torus.
-On points, the identification sends a torus coordinate `u` to
+Suppose a commutative ring $`R` contains a square root $`i` of $`-1` and an element $`\mathrm{half}`
+with $`2 \cdot \mathrm{half} = 1`. The standard special orthogonal group $`\operatorname{SO}_2` is
+then the rank-one split torus. On points, the identification sends a torus coordinate $`u` to
 
-```text
-half * (u + u⁻¹)       -i * half * (u - u⁻¹)
-i * half * (u - u⁻¹)   half * (u + u⁻¹).
-```
+$$`\begin{pmatrix}
+\mathrm{half} \cdot (u + u^{-1}) & -i \cdot \mathrm{half} \cdot (u - u^{-1}) \\
+i \cdot \mathrm{half} \cdot (u - u^{-1}) & \mathrm{half} \cdot (u + u^{-1})
+\end{pmatrix}.`
 
 The pointwise equivalence is natural in the value algebra. Full faithfulness of the functor of
-points therefore recovers an isomorphism between the coordinate Hopf algebra of the rank-one
-split torus and `O(SO₂)`. Over a field of characteristic different from two, an algebraic closure
-contains the required square root, so `SO₂` is a (possibly non-split) one-dimensional torus over
-the original field. In particular it is reductive.
+points therefore recovers an isomorphism between the coordinate Hopf algebra of the rank-one split
+torus and $`O(\operatorname{SO}_2)`. Over a field of characteristic different from two, an algebraic
+closure contains the required square root, so $`\operatorname{SO}_2` is a (possibly non-split)
+one-dimensional torus over the original field. In particular it is reductive.
 
 ## Main declarations
 
-* `TauCeti.SpecialOrthogonal.splitTorusPointsMulEquiv`: the natural pointwise identification of
-  the rank-one split torus with `SO₂`.
-* `TauCeti.SpecialOrthogonal.splitTorusCoordinateIso`: the corresponding coordinate Hopf-algebra
-  isomorphism.
-* `TauCeti.SpecialOrthogonal.torusCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra_two`:
-  `SO₂` is a torus over every field of characteristic different from two.
-* `TauCeti.SpecialOrthogonal.reductiveCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra_two`:
-  `SO₂` is reductive under the same hypothesis.
+* {forward}`TauCeti.SpecialOrthogonal.splitTorusPointsMulEquiv`: the natural pointwise
+  identification of the rank-one split torus with $`\operatorname{SO}_2`.
+* {forward}`TauCeti.SpecialOrthogonal.splitTorusCoordinateIso`: the corresponding coordinate
+  Hopf-algebra isomorphism.
+* {forward}`TauCeti.SpecialOrthogonal.torusCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra_two`:
+  $`\operatorname{SO}_2` is a torus over every field of characteristic different from two.
+* {forward}`TauCeti.SpecialOrthogonal.reductiveCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra_two`:
+  $`\operatorname{SO}_2` is reductive under the same hypothesis.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§2.3, 12 and 18.c.
-* T. A. Springer, *Linear Algebraic Groups*, §7.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §§2.3, 12 and 18.c.
+* T. A. Springer, _Linear Algebraic Groups_, §7.3.
 -/
 
 public section
@@ -84,8 +87,8 @@ private theorem map_rankOneCoordinatesSpecialOrthogonalMulEquiv
 
 variable (i half : R) (hi : i ^ 2 = -1) (hhalf : 2 * half = 1)
 
-/-- **The points of the rank-one split torus are naturally the points of `SO₂`** when the base
-contains a square root of `-1` and a half. -/
+/-- *The points of the rank-one split torus are naturally the points of $`\operatorname{SO}_2`* when
+the base contains a square root of $`-1` and a half. -/
 def splitTorusPointsMulEquiv (A : Type v) [CommRing A] [Algebra R A] :
     WithConv ((DiagonalizableGroup.coordinateRing R
       (SplitTorus.characterGroup (ULift.{u} (Fin 1)))) →ₐ[R] A) ≃*
@@ -174,7 +177,7 @@ theorem splitTorusPointsMulEquiv_mapValue
   exact (SplitTorus.pointsMulEquiv_mapValue f t j).symm
 
 /-- The natural isomorphism between the group-valued functors of points of the rank-one split
-torus and `SO₂`. -/
+torus and $`\operatorname{SO}_2`. -/
 def splitTorusPointsNatIso :
     HopfAlgebra.pointsFunctor.{u} (R := R) (H := (DiagonalizableGroup.coordinateRing R
         (SplitTorus.characterGroup (ULift.{u} (Fin 1)))).obj) ≅
@@ -188,7 +191,7 @@ def splitTorusPointsNatIso :
       exact (splitTorusPointsMulEquiv_mapValue R i half hi hhalf f.hom t).symm)
 
 /-- The forward component of the natural split-torus identification is the pointwise
-equivalence `splitTorusPointsMulEquiv`. -/
+equivalence {name}`splitTorusPointsMulEquiv`. -/
 -- Not `@[simp]`: `simp` does not rewrite with it, even as a pre-lemma; use `rw`.
 theorem splitTorusPointsNatIso_hom_app_apply
     (A : CommAlgCat.{u} R)
@@ -200,7 +203,7 @@ theorem splitTorusPointsNatIso_hom_app_apply
   unfold splitTorusPointsNatIso; rfl
 
 /-- The inverse component of the natural split-torus identification is the inverse pointwise
-equivalence `splitTorusPointsMulEquiv`. -/
+equivalence {name}`splitTorusPointsMulEquiv`. -/
 -- Not `@[simp]`: `simp` does not rewrite with it, even as a pre-lemma; use `rw`.
 theorem splitTorusPointsNatIso_inv_app_apply
     (A : CommAlgCat.{u} R)
@@ -209,8 +212,8 @@ theorem splitTorusPointsNatIso_inv_app_apply
       (splitTorusPointsMulEquiv R i half hi hhalf A).symm s := by
   unfold splitTorusPointsNatIso; rfl
 
-/-- **The coordinate Hopf algebra of `SO₂` is the coordinate Hopf algebra of the rank-one split
-torus** when the base contains a square root of `-1` and a half. -/
+/-- *The coordinate Hopf algebra of $`\operatorname{SO}_2` is the coordinate Hopf algebra of the
+rank-one split torus* when the base contains a square root of $`-1` and a half. -/
 def splitTorusCoordinateIso :
     (DiagonalizableGroup.coordinateRing R
         (SplitTorus.characterGroup (ULift.{u} (Fin 1)))).obj ≅
@@ -272,8 +275,8 @@ theorem mapPointsFunctor_splitTorusCoordinateIso_inv_app_apply
   rw [hmap]
   exact splitTorusPointsNatIso_hom_app_apply R i half hi hhalf A t
 
-/-- The finite-type coordinate Hopf algebra of `SO₂` is isomorphic to the standard rank-one
-split-torus coordinate Hopf algebra under the same splitting hypotheses. -/
+/-- The finite-type coordinate Hopf algebra of $`\operatorname{SO}_2` is isomorphic to the standard
+rank-one split-torus coordinate Hopf algebra under the same splitting hypotheses. -/
 def finiteTypeSplitTorusCoordinateIso :
     DiagonalizableGroup.coordinateRing R
         (SplitTorus.characterGroup (ULift.{u} (Fin 1))) ≅
@@ -281,8 +284,8 @@ def finiteTypeSplitTorusCoordinateIso :
   ObjectProperty.isoMk _ <| (splitTorusCoordinateIso R i half hi hhalf) ≪≫
     eqToIso (finiteTypeCoordinateHopfAlgebra_obj R 2).symm
 
-/-- The underlying morphism of `finiteTypeSplitTorusCoordinateIso` is the split-torus coordinate
-isomorphism followed by the identification of the finite-type package with its object. -/
+/-- The underlying morphism of {name}`finiteTypeSplitTorusCoordinateIso` is the split-torus
+coordinate isomorphism followed by the identification of the finite-type package with its object. -/
 theorem finiteTypeSplitTorusCoordinateIso_hom_hom :
     (finiteTypeSplitTorusCoordinateIso R i half hi hhalf).hom.hom =
       (splitTorusCoordinateIso R i half hi hhalf).hom ≫
@@ -290,8 +293,8 @@ theorem finiteTypeSplitTorusCoordinateIso_hom_hom :
   unfold finiteTypeSplitTorusCoordinateIso
   rfl
 
-/-- When the base contains a square root of `-1` and a half, `SO₂` is a split torus.
-`finiteTypeSplitTorusCoordinateIso` identifies it with the rank-one split torus. -/
+/-- When the base contains a square root of $`-1` and a half, $`\operatorname{SO}_2` is a split
+torus. {name}`finiteTypeSplitTorusCoordinateIso` identifies it with the rank-one split torus. -/
 theorem splitTorusCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra_two
     (i half : R) (hi : i ^ 2 = -1) (hhalf : 2 * half = 1) :
     splitTorusCommHopfAlgProperty R (finiteTypeCoordinateHopfAlgebra R 2) := by
@@ -302,10 +305,10 @@ section Field
 
 variable (k : Type u) [Field k] [NeZero (2 : k)]
 
-/-- **The standard two-dimensional special orthogonal group is a torus** over every field of
-characteristic different from two. It need not be split over the ground field.
-In characteristic two the statement fails: the rank-two scheme is not smooth there, so it is not a
-torus (see the module docstring of `TauCeti.Algebra.AlgebraicGroup.SpecialOrthogonal.Reductive`). -/
+/-- *The standard two-dimensional special orthogonal group is a torus* over every field of
+characteristic different from two. It need not be split over the ground field. In characteristic two
+the statement fails: the rank-two scheme is not smooth there, so it is not a torus (see the module
+docstring of {module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialOrthogonal.Reductive`). -/
 theorem torusCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra_two :
     torusCommHopfAlgProperty k (finiteTypeCoordinateHopfAlgebra k 2) := by
   let K := AlgebraicClosure k
@@ -320,11 +323,11 @@ theorem torusCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra_two :
     finiteTypeSplitTorusCoordinateIso K i half hi hhalf ≪≫
       (finiteTypeCoordinateHopfAlgebraBaseChangeIso k K 2).symm⟩⟩
 
-/-- **The standard two-dimensional special orthogonal group is reductive** over every field of
+/-- *The standard two-dimensional special orthogonal group is reductive* over every field of
 characteristic different from two.
 In characteristic two the statement fails: the rank-two scheme is not smooth there, so it is not
 reductive (see the module docstring of
-`TauCeti.Algebra.AlgebraicGroup.SpecialOrthogonal.Reductive`). -/
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialOrthogonal.Reductive`). -/
 theorem reductiveCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra_two :
     reductiveCommHopfAlgProperty k (finiteTypeCoordinateHopfAlgebra k 2) :=
   (torusCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra_two k).reductive

@@ -19,6 +19,8 @@ import TauCeti.RingTheory.KrullDimension.FiniteType
 import TauCeti.RingTheory.RegularLocalRing.Basic
 import TauCeti.RingTheory.Smooth.Regular
 
+set_option doc.verso true
+
 /-!
 # Smoothness detected by Lie dimension
 
@@ -36,13 +38,14 @@ criterion over an arbitrary field.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§1.e and 10.a.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §11.
+* J. S. Milne, _Algebraic Groups_ (2017), §§1.e and 10.a.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §11.
 
-The formal ingredients are `TauCeti.HopfAlgebra.isRegularLocalRing_augmentationStalk_iff`,
-`TauCeti.IsRegularLocalRing.isDomain`, and Mathlib's `isReduced_ofLocalizationMaximal`.
-The translation calculation uses `TauCeti.HopfAlgebra.counitAlgHom_comp_rightTranslationAlgHom`,
-as in the proof of `TauCeti.HopfAlgebra.height_kernel_eq_height_augmentation`.
+The formal ingredients are {name}`TauCeti.HopfAlgebra.isRegularLocalRing_augmentationStalk_iff`,
+{name}`TauCeti.IsRegularLocalRing.isDomain`, and Mathlib's {name}`isReduced_ofLocalizationMaximal`.
+The translation calculation uses
+{name}`TauCeti.HopfAlgebra.counitAlgHom_comp_rightTranslationAlgHom`, as in the proof of
+{name}`TauCeti.HopfAlgebra.height_kernel_eq_height_augmentation`.
 -/
 
 public section

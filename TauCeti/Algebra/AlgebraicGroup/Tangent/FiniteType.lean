@@ -9,6 +9,9 @@ public import Mathlib.RingTheory.FiniteType
 public import Mathlib.RingTheory.FinitePresentation
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Cotangent
 public import TauCeti.RingTheory.Ideal.Cotangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of the tangent space of a finite-type affine monoid
@@ -20,13 +23,13 @@ tangent space and the adjoint representation.
 
 ## Main declarations
 
-* `TauCeti.Bialgebra.instModuleFiniteCotangentSpace`: the specialization to the counit of a
+* {forward}`TauCeti.Bialgebra.instModuleFiniteCotangentSpace`: the specialization to the counit of a
   finite-type commutative bialgebra.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§12 and 14.
-* Mathlib's `Algebra.FinitePresentation.ker_fG_of_surjective` supplies finite generation
+* J. S. Milne, _Algebraic Groups_ (2017), §§12 and 14.
+* Mathlib's {name}`Algebra.FinitePresentation.ker_fG_of_surjective` supplies finite generation
   of the augmentation kernel in a polynomial presentation.
 -/
 

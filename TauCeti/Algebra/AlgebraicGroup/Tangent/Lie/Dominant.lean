@@ -16,6 +16,8 @@ import TauCeti.Algebra.AlgebraicGroup.Smooth.Injective
 import TauCeti.RingTheory.FiniteType.PointSeparation
 import TauCeti.RingTheory.Ideal.Maps
 
+set_option doc.verso true
+
 /-!
 # Differentials of dominant homomorphisms of affine groups
 
@@ -31,7 +33,7 @@ algebraically closed extension therefore implies surjectivity of the Lie differe
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §1.e and §5.
+* J. S. Milne, _Algebraic Groups_ (2017), §1.e and §5.
 -/
 
 public section
@@ -140,10 +142,10 @@ theorem derivationCompLieHom_surjective_of_injective (f : H ⟶ K) (hf : Functio
     f.hom.derivationComp_surjective_of_cotangentSpaceMap_injective
       (cotangentSpaceMap_injective_of_injective f hf) B
 
-/-- Over a field of characteristic zero, suppose the points valued in a commutative algebra `A`
-separate the coordinate functions of the target group. Surjectivity on these points implies
-surjectivity of the Lie differential for every commutative algebra `B`, including nonreduced
-algebras. -/
+/-- Over a field of characteristic zero, suppose the points valued in a commutative algebra
+{lean}`A` separate the coordinate functions of the target group. Surjectivity on these points
+implies surjectivity of the Lie differential for every commutative algebra {lean}`B`, including
+nonreduced algebras. -/
 theorem derivationCompLieHom_surjective_of_separating_points (f : H ⟶ K)
     (A : CommAlgCat.{v} k)
     (hA : Function.Injective (fun x : H ↦ fun a : H →ₐ[k] A ↦ a x))

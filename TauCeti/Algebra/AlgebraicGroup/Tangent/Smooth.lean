@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.FiniteType
 public import TauCeti.RingTheory.Ideal.Cotangent.Smooth
 
+set_option doc.verso true
+
 /-!
 # Finite projective cotangent spaces of smooth affine monoids
 
@@ -17,15 +19,16 @@ formal smoothness supplies projectivity; the hypotheses are kept separate. No
 noetherianity or reducedness is assumed.
 
 For a smooth affine group these instances provide the input to
-`Derivation.tangentScalarExtensionEquiv` and `Derivation.adjointComodule`: its Lie algebra
-is the dual of the augmentation cotangent space, and its algebra-valued tangent spaces
-are scalar extensions of that one module. In particular, the adjoint weight-space API
-applies to smooth groups over `ℤ`, such as the special linear group.
+{name}`Derivation.tangentScalarExtensionEquiv` and
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Tangent.Representation")}`Derivation.adjointComodule`:
+its Lie algebra is the dual of the augmentation cotangent space, and its algebra-valued tangent
+spaces are scalar extensions of that one module. In particular, the adjoint weight-space API applies
+to smooth groups over $`\mathbb{Z}`, such as the special linear group.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes*, §3.1.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §3.2.
+* B. Conrad, _Reductive Group Schemes_, §3.1.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §3.2.
 -/
 
 public section

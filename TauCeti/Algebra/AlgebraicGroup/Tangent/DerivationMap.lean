@@ -6,31 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differential on derivations
 
-A morphism `φ : A' →ₐc[R] A` of bialgebras sends a counit-valued derivation of `A` to
-one of `A'` by precomposition. The construction splits the transport into the two halves
-Mathlib provides: restricting the domain along `φ` (`Derivation.compAlgebraMap`, over
-local scalar-tower instances for `φ`), and moving the coefficients across the canonical
-identification of the two counit coefficient algebras, which is `A'`-linear precisely
-because bialgebra morphisms intertwine counits (`LinearEquiv.compDer`). The Leibniz rule
+A morphism $`\varphi \colon A' \to A` of $`R`-bialgebras sends a counit-valued derivation of
+$`A` to one of $`A'` by precomposition. The construction splits the transport into the two halves
+Mathlib provides: restricting the domain along $`\varphi` ({name}`Derivation.compAlgebraMap`, over
+local scalar-tower instances for $`\varphi`), and moving the coefficients across the canonical
+identification of the two counit coefficient algebras, which is $`A'`-linear precisely
+because bialgebra morphisms intertwine counits ({name}`LinearEquiv.compDer`). The Leibniz rule
 therefore comes from those two facts and is not reproved here.
 
 ## Main declarations
 
-* `TauCeti.derivationComp`: precomposition of counit-valued derivations along a
-  bialgebra morphism, as an `R`-linear map — the derivation form of the differential.
-* `TauCeti.derivationComp_apply`, `TauCeti.algEquivSelf_derivationComp_apply`,
-  `TauCeti.derivationComp_id`, `TauCeti.derivationComp_comp`: it acts by precomposition,
-  functorially and compatibly with the counit coefficient identifications.
-* `TauCeti.derivationComp_injective_of_surjective`: precomposition along a surjective
+* {forward}`TauCeti.derivationComp`: precomposition of counit-valued derivations along a
+  bialgebra morphism, as an $`R`-linear map — the derivation form of the differential.
+* {forward}`TauCeti.derivationComp_apply`, {forward}`TauCeti.algEquivSelf_derivationComp_apply`,
+  {forward}`TauCeti.derivationComp_id`, {forward}`TauCeti.derivationComp_comp`: it acts by
+  precomposition, functorially and compatibly with the counit coefficient identifications.
+* {forward}`TauCeti.derivationComp_injective_of_surjective`: precomposition along a surjective
   bialgebra morphism is injective.
 
 The intertwining with the tangent dictionaries is
-`TauCeti.tangentKerMap_derivationMulEquivTangentKer` in
-`TauCeti.Algebra.AlgebraicGroup.Tangent.Map`.
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Tangent.Map")}`TauCeti.tangentKerMap_derivationMulEquivTangentKer`
+in {module -checked}`TauCeti.Algebra.AlgebraicGroup.Tangent.Map`.
 -/
 
 public section
@@ -45,12 +48,13 @@ variable {R A A' B : Type*} [CommSemiring R]
   [CommSemiring A] [Bialgebra R A] [CommSemiring A'] [Bialgebra R A']
   [Semiring B] [Algebra R B]
 
-/-- **The two counit coefficient algebras agree, `A'`-linearly.** `Bialgebra.CounitAlgebra R A B`
-and `Bialgebra.CounitAlgebra R A' B` are both copies of `B`, and the identification between them is
-`A'`-linear exactly because a bialgebra morphism intertwines the counits
-(`BialgHom.counitAlgHom_comp`). The `A'`-algebra structure on the `A`-side copy is not the global
-one, so it is taken as an instance argument together with `hmap`, which says its structure map
-factors through `φ` — the only property of it this construction uses. -/
+/-- *The two counit coefficient algebras agree, {lean}`A'`-linearly.*
+{lean}`Bialgebra.CounitAlgebra R A B` and {lean}`Bialgebra.CounitAlgebra R A' B` are both copies of
+{lean}`B`, and the identification between them is {lean}`A'`-linear exactly because a bialgebra
+morphism intertwines the counits ({name}`BialgHom.counitAlgHom_comp`). The {lean}`A'`-algebra
+structure on the {lean}`A`-side copy is not the global one, so it is taken as an instance argument
+together with {lean}`hmap`, which says its structure map factors through {lean}`φ` — the only
+property of it this construction uses. -/
 private noncomputable def counitAlgebraCongr (φ : A' →ₐc[R] A)
     [Algebra A' (Bialgebra.CounitAlgebra R A B)]
     (hmap : ∀ a : A', algebraMap A' (Bialgebra.CounitAlgebra R A B) a =
@@ -69,7 +73,7 @@ private noncomputable def counitAlgebraCongr (φ : A' →ₐc[R] A)
       (DFunLike.congr_fun (BialgHom.counitAlgHom_comp φ) a))
 
 
-/-- Implementation of the bundled `derivationComp`, which is the API. -/
+/-- Implementation of the bundled {forward}`derivationComp`, which is the API. -/
 private noncomputable def derivationCompAux (φ : A' →ₐc[R] A)
     (d : Derivation R A (Bialgebra.CounitAlgebra R A B)) :
     Derivation R A' (Bialgebra.CounitAlgebra R A' B) := by
@@ -128,12 +132,12 @@ private lemma derivationCompAux_apply (φ : A' →ₐc[R] A)
   -- definitional in Mathlib's `compAlgebraMap`.
   exact (Bialgebra.CounitAlgebra.algEquivSelf_symm_apply R A' B _).trans rfl
 
-/-- Precomposition of counit-valued derivations along a bialgebra morphism, as an
-`R`-linear map: the derivation form of the differential, sending an `R`-derivation
-`d : A → B` at the identity point of `A` to `a ↦ d (φ a)` at the identity point of
-`A'`.
+/-- Precomposition of counit-valued derivations along a bialgebra morphism, as an {lean}`R`-linear
+map: the derivation form of the differential, sending an {lean}`R`-derivation $`d : A \to B` at the
+identity point of {lean}`A` to $`a \mapsto d(\varphi(a))` at the identity point of {lean}`A'`.
 
-(The commutativity hypotheses on `A` and `A'` are those of `Derivation` itself.) -/
+(The commutativity hypotheses on {lean}`A` and {lean}`A'` are those of {name}`Derivation` itself.)
+-/
 noncomputable def derivationComp (φ : A' →ₐc[R] A) :
     Derivation R A (Bialgebra.CounitAlgebra R A B) →ₗ[R]
       Derivation R A' (Bialgebra.CounitAlgebra R A' B) where
@@ -208,18 +212,18 @@ theorem derivationComp_comp {A'' : Type*} [CommSemiring A''] [Bialgebra R A'']
   -- The residual is the definitional identification of the coefficient indexings.
   rfl
 
-/-- **Precomposition along a section undoes precomposition along its retraction.** If
-`φ.comp χ` is the identity — so `χ` is a section of `φ` — then `derivationComp χ` undoes
-`derivationComp φ`. -/
+/-- *Precomposition along a section undoes precomposition along its retraction.* If {lean}`φ.comp χ`
+is the identity — so {lean}`χ` is a section of {lean}`φ` — then {lean}`derivationComp (B := B) χ`
+undoes {lean}`derivationComp (B := B) φ`. -/
 theorem derivationComp_derivationComp_eq_self_of_comp_eq_id (φ : A' →ₐc[R] A) (χ : A →ₐc[R] A')
     (h : φ.comp χ = BialgHom.id R A)
     (d : Derivation R A (Bialgebra.CounitAlgebra R A B)) :
     derivationComp (B := B) χ (derivationComp (B := B) φ d) = d := by
   rw [← LinearMap.comp_apply, ← derivationComp_comp, h, derivationComp_id, LinearMap.id_apply]
 
-/-- **A composite landing in the base kills every derivation.** If `φ ∘ χ` sends each element to
-the scalar multiple of `1` given by its counit, then precomposing along `χ` after `φ` annihilates
-derivations. -/
+/-- *A composite landing in the base kills every derivation.* If $`\varphi \circ \chi` sends each
+element to the scalar multiple of $`1` given by its counit, then precomposing along {lean}`χ` after
+{lean}`φ` annihilates derivations. -/
 theorem derivationComp_derivationComp_eq_zero_of_comp_eq_counit_smul_one {A'' : Type*}
     [CommSemiring A''] [Bialgebra R A''] (φ : A' →ₐc[R] A) (χ : A'' →ₐc[R] A')
     (hcomp : ∀ a : A'', (φ : A' →ₐ[R] A) ((χ : A'' →ₐ[R] A') a) = counit (R := R) a • 1)

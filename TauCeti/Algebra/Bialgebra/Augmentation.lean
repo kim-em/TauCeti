@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.Bialgebra.Hom
 public import TauCeti.AlgebraicGeometry.AugmentationPoint.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The augmentation point of a commutative bialgebra
@@ -17,9 +20,10 @@ group.
 
 ## Main declarations
 
-* `TauCeti.Bialgebra.augmentationPoint`: the point of the affine spectrum defined by the counit.
-* `BialgHom.comap_augmentationPoint`: a morphism of commutative bialgebras pulls the augmentation
-  point of its target back to that of its source.
+* {forward}`TauCeti.Bialgebra.augmentationPoint`: the point of the affine spectrum defined by the
+  counit.
+* {forward}`BialgHom.comap_augmentationPoint`: a morphism of commutative bialgebras pulls the
+  augmentation point of its target back to that of its source.
 -/
 
 public section
@@ -33,9 +37,9 @@ universe u v
 variable (k : Type u) [CommRing k] [IsDomain k]
 variable (H : Type v) [CommRing H] [Bialgebra k H]
 
-/-- The point of `Spec H` defined by the counit of a commutative bialgebra over an integral
-domain. For a Hopf algebra over a field, this is the identity point of the represented affine
-group. -/
+/-- The point of $`\operatorname{Spec} H` defined by the counit of a commutative bialgebra over an
+integral domain. For a Hopf algebra over a field, this is the identity point of the represented
+affine group. -/
 abbrev augmentationPoint : Spec (CommRingCat.of H) :=
   AlgHom.kernelPoint (_root_.Bialgebra.counitAlgHom k H)
 

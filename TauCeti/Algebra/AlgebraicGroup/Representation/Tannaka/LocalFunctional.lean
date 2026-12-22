@@ -6,39 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Tannaka.Monoidal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local functionals from tensor automorphisms
 
-Let `H` be a bialgebra over a commutative semiring `k`, and let `A` be a commutative
-`k`-algebra. A tensor automorphism `η` of scalar extension on the finitely generated
-`H`-comodules acts, in particular, on every finite subcomodule `N` of the regular comodule `H`.
-Applying that component to `1 ⊗ n` and then applying the counit to the `N`-factor gives a linear
-functional
+Let $`H` be a bialgebra over a commutative semiring $`k`, and let $`A` be a commutative
+$`k`-algebra. A tensor automorphism $`\eta` of scalar extension on the finitely generated
+$`H`-comodules acts, in particular, on every finite subcomodule $`N` of the regular comodule $`H`.
+Applying that component to $`1 \otimes n` and then applying the counit to the $`N`-factor gives a
+linear functional
 
-```text
+```
 g_{η,N} : N → A.
 ```
 
-Naturality of `η` under inclusions of finite subcomodules makes these functionals compatible.
-They therefore form exactly the local data needed to reconstruct one linear map `H → A` from
+Naturality of $`\eta` under inclusions of finite subcomodules makes these functionals compatible.
+They therefore form exactly the local data needed to reconstruct one linear map $`H \to A` from
 the directed union of the finite subcomodules. The separate directed-union construction can then
 glue them; tensor and unit compatibility will supply the algebra-map laws.
 
 ## Main declarations
 
-* `TauCeti.Tannaka.counitEvaluation`: counit evaluation after scalar extension on a regular
+* {forward}`TauCeti.Tannaka.counitEvaluation`: counit evaluation after scalar extension on a regular
   subcomodule.
-* `TauCeti.Tannaka.localFunctional`: the functional extracted from one finite subcomodule.
-* `TauCeti.Tannaka.localFunctional_eq_comp_inclusion`: compatibility under inclusion.
-* `TauCeti.Tannaka.localFunctional_fgPointTensorIso`: a point recovers its restriction to every
-  finite subcomodule.
+* {forward}`TauCeti.Tannaka.localFunctional`: the functional extracted from one finite subcomodule.
+* {forward}`TauCeti.Tannaka.localFunctional_eq_comp_inclusion`: compatibility under inclusion.
+* {forward}`TauCeti.Tannaka.localFunctional_fgPointTensorIso`: a point recovers its restriction to
+  every finite subcomodule.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §9.4.
-* `Mathlib/RepresentationTheory/Tannaka.lean`: the naturality and monoidal-transport pattern is
-  adapted here from the proof of `map_mul_toRightFDRepComp`.
+* J. S. Milne, _Algebraic Groups_ (2017), §9.4.
+* {module -checked}`Mathlib.RepresentationTheory.Tannaka`: the naturality and monoidal-transport
+  pattern is adapted here from the proof of
+  {name (scope := "Mathlib.RepresentationTheory.Tannaka")}`TannakaDuality.FiniteGroup.map_mul_toRightFDRepComp`.
 -/
 
 public section
@@ -102,7 +106,7 @@ variable (k H A : Type u) [CommSemiring k] [Semiring H] [Bialgebra k H]
   [Module.Flat k H] [CommSemiring A] [Algebra k A]
 
 /-- The linear functional on a finite subcomodule of the regular comodule extracted from a
-tensor automorphism. It applies the automorphism to `1 ⊗ n` and then evaluates the regular
+tensor automorphism. It applies the automorphism to $`1 \otimes n` and then evaluates the regular
 coordinate by the counit. -/
 noncomputable def localFunctional
     (η : Aut (FGComoduleCat.scalarExtensionMonoidalFunctor k H A))
@@ -163,8 +167,8 @@ section Point
 variable (k H A : Type u) [CommSemiring k] [Semiring H] [HopfAlgebra k H] [Module.Flat k H]
   [CommSemiring A] [Algebra k A]
 
-/-- For a tensor automorphism induced by an algebra-valued point `g`, the local functional is
-the restriction of `g` to the chosen finite subcomodule of the regular comodule. -/
+/-- For a tensor automorphism induced by an algebra-valued point {lean}`g`, the local functional is
+the restriction of {lean}`g` to the chosen finite subcomodule of the regular comodule. -/
 @[simp]
 theorem localFunctional_fgPointTensorIso
     (g : WithConv (H →ₐ[k] A))

@@ -11,6 +11,8 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Transport
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Kernel
 public import TauCeti.Algebra.Lie.Solvable.Basic
 
+set_option doc.verso true
+
 /-!
 # The adjoint representation modulo a Lie ideal
 
@@ -25,11 +27,11 @@ component, allowing comparison with the solvable radical of the algebraic group.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 10 and 22.
-* J. E. Humphreys, *Linear Algebraic Groups*, §13.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 10 and 22.
+* J. E. Humphreys, _Linear Algebraic Groups_, §13.
 
-The construction uses `LieIdeal.toAdjointSubcomodule` and the quotient-comodule construction.
-The radical case uses `LieAlgebra.hasTrivialRadical_quotient_radical`.
+The construction uses {name}`LieIdeal.toAdjointSubcomodule` and the quotient-comodule construction.
+The radical case uses {name}`LieAlgebra.hasTrivialRadical_quotient_radical`.
 -/
 
 public section

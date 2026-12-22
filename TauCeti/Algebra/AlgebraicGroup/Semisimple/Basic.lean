@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Radical.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Solvable.Basic
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semisimple affine groups
@@ -29,27 +32,28 @@ algebraic closure of the ground field via the counit.
 
 ## Main declarations
 
-* `TauCeti.semisimpleCommHopfAlgProperty`: semisimplicity for finite-type commutative Hopf
+* {forward}`TauCeti.semisimpleCommHopfAlgProperty`: semisimplicity for finite-type commutative Hopf
   algebras over a field.
-* `TauCeti.SemisimpleCommHopfAlgCat`: the full subcategory of semisimple coordinate Hopf
+* {forward}`TauCeti.SemisimpleCommHopfAlgCat`: the full subcategory of semisimple coordinate Hopf
   algebras.
-* `TauCeti.semisimpleCommHopfAlgProperty_of_geometricFiber_iso`: establish semisimplicity
+* {forward}`TauCeti.semisimpleCommHopfAlgProperty_of_geometricFiber_iso`: establish semisimplicity
   using an isomorphic coordinate model of the geometric fibre.
-* `TauCeti.semisimpleCommHopfAlgProperty_of_geometricFiber_iso_of_isReduced_isSolvable`: the
-  same, with the candidate subgroups presented as reduced, connected, and with solvable points.
-* `TauCeti.semisimpleCommHopfAlgProperty.eq_augmentation`: every connected normal smooth
+* {forward}`TauCeti.semisimpleCommHopfAlgProperty_of_geometricFiber_iso_of_isReduced_isSolvable`:
+  the same, with the candidate subgroups presented as reduced, connected, and with solvable points.
+* {forward}`TauCeti.semisimpleCommHopfAlgProperty.eq_augmentation`: every connected normal smooth
   solvable closed subgroup of a semisimple group's geometric fibre is trivial.
-* `TauCeti.semisimpleCommHopfAlgProperty.geometricFiberCounitBialgEquiv`: a semisimple group
-  with solvable geometric fibre has trivial geometric fibre.
+* {forward}`TauCeti.semisimpleCommHopfAlgProperty.geometricFiberCounitBialgEquiv`: a semisimple
+  group with solvable geometric fibre has trivial geometric fibre.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§6.46 and 21.10.
-* T. A. Springer, *Linear Algebraic Groups*, Chapter 8.
+* J. S. Milne, _Algebraic Groups_ (2017), §§6.46 and 21.10.
+* T. A. Springer, _Linear Algebraic Groups_, Chapter 8.
 
 The formal construction and proof structure were adapted from
-`TauCeti.Algebra.AlgebraicGroup.Reductive.Basic`; their common normal-subgroup-freeness
-infrastructure is factored through `TauCeti.Algebra.AlgebraicGroup.Radical.Basic`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Reductive.Basic`; their common
+normal-subgroup-freeness infrastructure is factored through
+{module}`TauCeti.Algebra.AlgebraicGroup.Radical.Basic`.
 
 The definition states triviality of the geometric radical through its defining universal property.
 -/
@@ -68,8 +72,8 @@ noncomputable section
 
 The first two conjuncts express smoothness and geometric connectedness of the ambient group. The
 last says that every connected normal smooth closed subgroup with solvable geometric points is
-the identity subgroup. A Hopf ideal `I` cuts out that subgroup contravariantly, so identity means
-`I` is the augmentation ideal, not the zero ideal. -/
+the identity subgroup. A Hopf ideal $`I` cuts out that subgroup contravariantly, so identity means
+$`I` is the augmentation ideal, not the zero ideal. -/
 def semisimpleCommHopfAlgProperty (k : Type u) [Field k] :
     ObjectProperty (FiniteTypeCommHopfAlgCat.{u, u} k) :=
   geometricNormalSubgroupFreeCommHopfAlgProperty k <|
@@ -146,7 +150,7 @@ theorem semisimpleCommHopfAlgProperty_of_geometricFiber_iso
   intro I hI hconn hP
   exact htrivial I hI hconn ((smoothCommHopfAlgProperty_iff _).mp hP.1) hP.2
 
-/-- A form of `semisimpleCommHopfAlgProperty_of_geometricFiber_iso` whose triviality test
+/-- A form of {name}`semisimpleCommHopfAlgProperty_of_geometricFiber_iso` whose triviality test
 receives the geometric conditions on a candidate subgroup in the form used by point-based
 arguments: its coordinate ring is reduced with connected prime spectrum, and its group of points
 over the algebraic closure is solvable. -/

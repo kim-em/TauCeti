@@ -8,57 +8,65 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.ConstantForm.Basic
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Naturality
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The symplectic subgroup scheme of `GL₂ₘ`
+# The symplectic subgroup scheme of $`\operatorname{GL}_{2m}`
 
-For a commutative ring `R` and `m : ℕ`, the symplectic subgroup scheme `Sp₂ₘ` of `GL (m + m)`
-is the subgroup scheme preserving the standard alternating form `Jₘ`: the specialization of
-`TauCeti.ConstantForm` at `C = Jₘ`, cut out of `GL (m + m)` by the entries of
+For a commutative ring $`R` and $`m : \mathbb{N}`, the symplectic subgroup scheme
+$`\operatorname{Sp}_{2m}` of $`\operatorname{GL} (m + m)` is the subgroup scheme preserving the
+standard alternating form $`J_m`: the specialization of the general constant-form construction at
+$`C = J_m`, cut out of $`\operatorname{GL} (m + m)` by the entries of
 
-```text
+```
 X Jₘ Xᵀ - Jₘ
 ```
 
-for `X` the localized generic matrix and `Jₘ` the standard alternating form in `Fin (m + m)`
-coordinates. On every commutative `R`-algebra `A`, its points are the existing subgroup
-`TauCeti.GLSymplecticFin m A`, equivalently `TauCeti.GLSymplectic (Fin m) A`, and that
-identification is what this file adds to the general construction.
+for $`X` the localized generic matrix and $`J_m` the standard alternating form in
+{forward_lean}`Fin (m + m)` coordinates. On every commutative $`R`-algebra $`A`, its points are the
+existing subgroup {name}`TauCeti.GLSymplecticFin` at $`m` and $`A`, equivalently
+{forward_lean}`TauCeti.GLSymplectic (Fin m) A`, and that identification is what this file adds to
+the general construction.
 
-Together with `TauCeti.GLSymplectic`, this provides the construction and the points identification
-of `Sp₂ₘ`; its smoothness is proved in `TauCeti.Algebra.AlgebraicGroup.Symplectic.Smooth`.
+Together with {name}`TauCeti.GLSymplectic`, this provides the construction and the points
+identification of $`\operatorname{Sp}_{2m}`; its smoothness is proved in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Symplectic.Smooth`.
 
-The Hopf-ideal closure conditions, the quotient, the group scheme with its closed immersion
-into `GL (m + m)`, and the ambient membership criterion `M C Mᵀ = C` all come from
-`TauCeti.ConstantForm`, which proves them for an arbitrary constant matrix `C` (local finite
-type is the generic instance for Hopf-ideal quotients of the ambient coordinate algebra); no
-invertibility or nondegeneracy of `Jₘ` is used anywhere. The construction includes `m = 0` and
+The Hopf-ideal closure conditions, the quotient, the group scheme with its closed immersion into
+$`\operatorname{GL} (m + m)`, and the ambient membership criterion $`M C M^T = C` all come from the
+general constant-form construction, which proves them for an arbitrary constant matrix $`C` (local
+finite type is the generic instance for Hopf-ideal quotients of the ambient coordinate algebra); no
+invertibility or nondegeneracy of $`J_m` is used anywhere. The construction includes $`m = 0` and
 the zero ring.
 
 ## Main declarations
 
-* `TauCeti.Symplectic.relationMatrix`: the matrix of defining relations `X Jₘ Xᵀ - Jₘ`.
-* `TauCeti.Symplectic.definingHopfIdeal`: the Hopf ideal its entries generate.
-* `TauCeti.Symplectic.coordinateHopfAlgebra` and `TauCeti.Symplectic.coordinateMap`: the
-  symplectic coordinate Hopf algebra, the quotient by the defining Hopf ideal, and the
-  quotient morphism onto it.
-* `TauCeti.Symplectic.groupScheme` and `TauCeti.Symplectic.inclusion`: the symplectic subgroup
-  scheme and its closed immersion into the general linear group scheme.
-* `TauCeti.Symplectic.pointsMulEquiv`: the group of algebra-valued points of the symplectic
-  coordinate Hopf algebra is `TauCeti.GLSymplecticFin`, and
-  `TauCeti.Symplectic.pointsMulEquivGLSymplectic` reads it in `Fin m ⊕ Fin m` coordinates.
-* `TauCeti.Symplectic.pointsMulEquiv_apply_entry`: each matrix entry of a point is
+* {forward}`TauCeti.Symplectic.relationMatrix`: the matrix of defining relations $`X J_m X^T - J_m`.
+* {forward}`TauCeti.Symplectic.definingHopfIdeal`: the Hopf ideal its entries generate.
+* {forward}`TauCeti.Symplectic.coordinateHopfAlgebra` and
+  {forward}`TauCeti.Symplectic.coordinateMap`: the symplectic coordinate Hopf algebra, the quotient
+  by the defining Hopf ideal, and the quotient morphism onto it.
+* {forward}`TauCeti.Symplectic.groupScheme` and {forward}`TauCeti.Symplectic.inclusion`: the
+  symplectic subgroup scheme and its closed immersion into the general linear group scheme.
+* {forward}`TauCeti.Symplectic.pointsMulEquiv`: the group of algebra-valued points of the symplectic
+  coordinate Hopf algebra is {name}`TauCeti.GLSymplecticFin`, and
+  {forward}`TauCeti.Symplectic.pointsMulEquivGLSymplectic` reads it in {forward_lean}`Fin m ⊕ Fin m`
+  coordinates.
+* {forward}`TauCeti.Symplectic.pointsMulEquiv_apply_entry`: each matrix entry of a point is
   evaluation of the corresponding coordinate in the quotient Hopf algebra.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §2.3 and §24.6: `Sp₂ₙ` as the subgroup of `GL₂ₙ`
-  preserving a nondegenerate alternating form, cut out by the entries of the form relation.
+* J. S. Milne, _Algebraic Groups_ (2017), §2.3 and §24.6: $`\operatorname{Sp}_{2n}` as the subgroup
+  of $`\operatorname{GL}_{2n}` preserving a nondegenerate alternating form, cut out by the entries
+  of the form relation.
 * The Stacks Project, [Tag 022W](https://stacks.math.columbia.edu/tag/022W), for the ambient
   general linear group scheme.
 
 The closure computations this file relies on, and the framing identities behind them, are
-proved for an arbitrary constant form in `TauCeti.ConstantForm`.
+proved for an arbitrary constant form in the general constant-form construction.
 -/
 
 public section
@@ -74,14 +82,15 @@ variable (R : Type u) [CommRing R] (m : ℕ)
 
 /-! ### The symplectic specialization of the constant-form construction -/
 
-/-- **The matrix of defining relations** of the symplectic subgroup scheme: `X Jₘ Xᵀ - Jₘ` over
-the coordinate Hopf algebra of `GL (m + m)`, the constant-form relation matrix at `C = Jₘ`. -/
+/-- *The matrix of defining relations* of the symplectic subgroup scheme: $`X J_m X^T - J_m` over
+the coordinate Hopf algebra of $`\operatorname{GL} (m + m)`, the constant-form relation matrix at
+$`C = J_m`. -/
 noncomputable abbrev relationMatrix :
     Matrix (Fin (m + m)) (Fin (m + m)) (GeneralLinear.coordinateHopfAlgebra R (m + m)) :=
   ConstantForm.relationMatrix R (m + m) (JFin m R)
 
 /-- The relation matrix is the standard alternating form transported by the generic matrix,
-minus the form: `X Jₘ Xᵀ - Jₘ`. -/
+minus the form: $`X J_m X^T - J_m`. -/
 theorem relationMatrix_def :
     relationMatrix R m =
       GeneralLinear.genericMatrix R (m + m) *
@@ -94,18 +103,19 @@ theorem relationMatrix_def :
 noncomputable abbrev relationSet : Set (GeneralLinear.coordinateHopfAlgebra R (m + m)) :=
   ConstantForm.relationSet R (m + m) (JFin m R)
 
-/-- **The symplectic Hopf ideal**: the ideal of the coordinate Hopf algebra of `GL (m + m)`
-generated by the entries of `X Jₘ Xᵀ - Jₘ`. -/
+/-- *The symplectic Hopf ideal*: the ideal of the coordinate Hopf algebra of
+$`\operatorname{GL} (m + m)` generated by the entries of $`X J_m X^T - J_m`. -/
 noncomputable abbrev definingHopfIdeal :
     HopfIdeal R (GeneralLinear.coordinateHopfAlgebra R (m + m)) :=
   ConstantForm.definingHopfIdeal R (m + m) (JFin m R)
 
-/-- The coordinate Hopf algebra of the symplectic subgroup scheme of `GL (m + m)`. -/
+/-- The coordinate Hopf algebra of the symplectic subgroup scheme of $`\operatorname{GL} (m + m)`.
+-/
 noncomputable abbrev coordinateHopfAlgebra : _root_.CommHopfAlgCat.{u} R :=
   ConstantForm.coordinateHopfAlgebra R (m + m) (JFin m R)
 
-/-- The quotient coordinate morphism from `O(GL (m + m))` to the symplectic coordinate Hopf
-algebra. -/
+/-- The quotient coordinate morphism from $`O(\operatorname{GL} (m + m))` to the symplectic
+coordinate Hopf algebra. -/
 noncomputable abbrev coordinateMap :
     GeneralLinear.coordinateHopfAlgebra R (m + m) ⟶ coordinateHopfAlgebra R m :=
   ConstantForm.coordinateMap R (m + m) (JFin m R)
@@ -118,7 +128,7 @@ theorem coordinateMap_def :
         (definingHopfIdeal R m) :=
   ConstantForm.coordinateMap_def R (m + m) (JFin m R)
 
-/-- The symplectic subgroup scheme of `GL (m + m)`. -/
+/-- The symplectic subgroup scheme of $`\operatorname{GL} (m + m)`. -/
 noncomputable abbrev groupScheme := ConstantForm.groupScheme R (m + m) (JFin m R)
 
 /-- The symplectic group scheme is the quotient spectrum of its coordinate Hopf algebra. -/
@@ -191,8 +201,8 @@ private noncomputable def glSymplecticFinToPointsSubgroup (g : GLSymplecticFin m
       rw [MulEquiv.apply_symm_apply]
       exact g.property)⟩
 
-/-- The subgroup of `GL (m + m) (A)` cut out by the symplectic Hopf ideal is
-`TauCeti.GLSymplecticFin m A`. -/
+/-- The subgroup of $`\operatorname{GL}(m + m, A)` cut out by the symplectic Hopf ideal is
+{lean}`TauCeti.GLSymplecticFin m A`. -/
 private noncomputable def definingPointsSubgroupMulEquiv :
     CommHopfAlgCat.quotientPointsSubgroup
         (GeneralLinear.coordinateHopfAlgebra R (m + m)) (definingHopfIdeal R m)
@@ -210,7 +220,7 @@ private noncomputable def definingPointsSubgroupMulEquiv :
     apply Subtype.ext
     exact map_mul (GeneralLinear.pointsMulEquiv (R := R) (A := A) (m + m)) g.val h.val
 
-/-- **The points identification**: the group of algebra-valued points of the symplectic
+/-- *The points identification*: the group of algebra-valued points of the symplectic
 coordinate Hopf algebra is the symplectic subgroup of the general linear group. -/
 noncomputable def pointsMulEquiv :
     HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R m) (CommAlgCat.of R A) ≃*
@@ -232,7 +242,7 @@ private theorem pointsMulEquiv_apply_eq
   rfl
 
 /-- Under the symplectic and general-linear point equivalences, the quotient-point inclusion is
-the ordinary inclusion of symplectic matrices into `GL (m + m)`. -/
+the ordinary inclusion of symplectic matrices into $`\operatorname{GL} (m + m)`. -/
 theorem pointsMulEquiv_coe
     (f : HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R m) (CommAlgCat.of R A)) :
     GeneralLinear.pointsMulEquiv (m + m)
@@ -293,15 +303,15 @@ theorem pointsMulEquiv_mapValue (phi : A →ₐ[R] B)
   rw [← hcoe_lhs, hnatural,
     GeneralLinear.pointsMulEquiv_mapValue, hcoe_rhs, GLSymplecticFin.coe_map]
 
-/-- The points identification, read in `Fin m ⊕ Fin m` coordinates: the points of the symplectic
-coordinate Hopf algebra are `TauCeti.GLSymplectic (Fin m) A`. -/
+/-- The points identification, read in {lean}`Fin m ⊕ Fin m` coordinates: the points of the
+symplectic coordinate Hopf algebra are {lean}`TauCeti.GLSymplectic (Fin m) A`. -/
 noncomputable def pointsMulEquivGLSymplectic :
     HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R m) (CommAlgCat.of R A) ≃*
       GLSymplectic (Fin m) A :=
   (pointsMulEquiv R m).trans (GLSymplecticFin.mulEquivGLSymplectic m A)
 
-/-- On underlying general-linear elements, the `Fin m ⊕ Fin m` reading of a point is the
-reindexing of its `Fin (m + m)` reading. -/
+/-- On underlying general-linear elements, the {lean}`Fin m ⊕ Fin m` reading of a point is the
+reindexing of its {lean}`Fin (m + m)` reading. -/
 @[simp]
 theorem coe_pointsMulEquivGLSymplectic
     (f : HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R m) (CommAlgCat.of R A)) :
@@ -311,7 +321,8 @@ theorem coe_pointsMulEquivGLSymplectic
         (pointsMulEquiv R m (A := A) f : GL (Fin (m + m)) A) :=
   GLSymplecticFin.coe_mulEquivGLSymplectic m A (pointsMulEquiv R m (A := A) f)
 
-/-- The `Fin m ⊕ Fin m` reading of the points identification is natural in the value algebra. -/
+/-- The {lean}`Fin m ⊕ Fin m` reading of the points identification is natural in the value algebra.
+-/
 theorem pointsMulEquivGLSymplectic_mapValue (phi : A →ₐ[R] B)
     (f : WithConv (coordinateHopfAlgebra R m →ₐ[R] A)) :
     pointsMulEquivGLSymplectic R m (A := B)

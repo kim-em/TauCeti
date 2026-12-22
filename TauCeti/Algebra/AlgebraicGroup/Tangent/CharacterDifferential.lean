@@ -11,45 +11,52 @@ public import TauCeti.Algebra.HopfAlgebra.FiniteDual.Characters
 public import TauCeti.RingTheory.Kaehler.Section
 
 import TauCeti.Algebra.AlgebraicGroup.Tangent.Cotangent.MonoidAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The character differential of a finite locally free group
 
-Let `H = Spec A` be a finite locally free commutative group over a commutative ring `R`, so that
-`A` is a finite projective, commutative and cocommutative Hopf `R`-algebra. The coordinate algebra
-of the Cartier dual `H^D` is the convolution dual `A^∨` of `A`, and an `R`-point `x : A →ₐ[R] R`
-of `H` is a group-like element `g_x` of `A^∨`, that is, a character of `H^D`. The
-*character differential*, or finite-level Hodge–Tate map,
-`α_H : H(R) → ω_{H^D}` sends `x` to the pullback `x^*(dt/t)` of the invariant differential of
-`𝔾_m` along this character. On coordinate algebras, `α_H(x)` is the class of `g_x - 1` in the
-augmentation cotangent space `ω_{H^D} = I/I²` of `A^∨`.
+Let $`H = \operatorname{Spec} A` be a finite locally free commutative group over a commutative ring
+$`R`, so that $`A` is a finite projective, commutative and cocommutative Hopf $`R`-algebra. The
+coordinate algebra of the Cartier dual $`H^D` is the convolution dual $`A^\vee` of $`A`, and an
+$`R`-point $`x` (an $`R`-algebra homomorphism from $`A` to $`R`) of $`H` is a group-like element
+$`g_x` of $`A^\vee`, that is, a character of $`H^D`. The _character differential_, or finite-level
+Hodge–Tate map, $`\alpha_H : H(R) \to \omega_{H^D}` sends $`x` to the pullback $`x^*(dt/t)` of the
+invariant differential of $`\mathbb{G}_m` along this character. On coordinate algebras,
+$`\alpha_H(x)` is the class of $`g_x - 1` in the augmentation cotangent space
+$`\omega_{H^D} = I/I^2` of $`A^\vee`.
 
-The character differential is additive in `x` and natural in `H`. For a finite diagonalizable
-group such as `μ_n`, whose Cartier dual is constant and hence étale, it vanishes. For a finite
-constant group, the character differential of an element `g` is the class of `[g] - 1` in the
-cotangent space of the group algebra, so a generator of a cyclic group such as `ℤ/n` gives a
-generator of `ω_{μ_n}`.
+The character differential is additive in $`x` and natural in $`H`. For a finite diagonalizable
+group such as $`\mu_n`, whose Cartier dual is constant and hence étale, it vanishes. For a finite
+constant group, the character differential of an element $`g` is the class of $`[g] - 1` in the
+cotangent space of the group algebra, so a generator of a cyclic group such as $`\mathbb{Z}/n` gives
+a generator of $`\omega_{\mu_n}`.
 
-Its linearisation `R ⊗ H(R) → ω_{H^D}` is
-`(characterDifferential R A).toIntLinearMap.liftBaseChange R`, with image the span of the image
-of `α_H` (`LinearMap.range_liftBaseChange`).
+Its linearisation $`R \otimes H(R) \to \omega_{H^D}` is {name}`LinearMap.liftBaseChange` over $`R`
+of {name}`AddMonoidHom.toIntLinearMap` applied to {forward}`TauCeti.Bialgebra.characterDifferential`
+for $`R` and $`A`, with image the span of the image of $`\alpha_H`
+({name}`LinearMap.range_liftBaseChange`).
 
 ## Main declarations
 
-* `TauCeti.Bialgebra.characterDifferential`: the character differential `α_H : H(R) → ω_{H^D}`.
-* `TauCeti.Bialgebra.characterDifferential_comp`: naturality, `α_{H'}(f x) = (f^D)^* α_H(x)`.
-* `TauCeti.Bialgebra.characterDifferential_monoidAlgebra`: the character differential of a finite
-  diagonalizable group vanishes.
-* `TauCeti.Bialgebra.characterDifferential_toPoints`,
-  `TauCeti.Bialgebra.span_singleton_characterDifferential_toPoints_eq_top_of_forall_mem_zpowers`:
-  for a finite constant group, a point `g` maps to the class of `[g] - 1`, and a generator of a
-  cyclic group spans `ω_{H^D}`.
+* {forward}`TauCeti.Bialgebra.characterDifferential`: the character differential
+  $`\alpha_H : H(R) \to \omega_{H^D}`.
+* {forward}`TauCeti.Bialgebra.characterDifferential_comp`: naturality,
+  $`\alpha_{H'}(f(x)) = (f^D)^* \alpha_H(x)`.
+* {forward}`TauCeti.Bialgebra.characterDifferential_monoidAlgebra`: the character differential of a
+  finite diagonalizable group vanishes.
+* {forward}`TauCeti.Bialgebra.characterDifferential_toPoints`,
+  {forward}`TauCeti.Bialgebra.span_singleton_characterDifferential_toPoints_eq_top_of_forall_mem_zpowers`:
+  for a finite constant group, a point $`g` maps to the class of $`[g] - 1`, and a generator of a
+  cyclic group spans $`\omega_{H^D}`.
 
 ## References
 
-* L. Fargues, *La filtration de Harder–Narasimhan des schémas en groupes finis et plats*,
+* L. Fargues, _La filtration de Harder–Narasimhan des schémas en groupes finis et plats_,
   J. reine angew. Math. 645 (2010), 1–39, §9.2, Définition 17.
-* P. Scholze and J. Weinstein, *Moduli of p-divisible groups*, Cambridge J. Math. 1 (2013),
+* P. Scholze and J. Weinstein, _Moduli of p-divisible groups_, Cambridge J. Math. 1 (2013),
   145–237, §5.1.
 -/
 
@@ -65,17 +72,18 @@ variable (R : Type*) [CommRing R]
 variable (A : Type*) [Semiring A] [_root_.Bialgebra R A] [IsCocomm R A]
   [Module.Finite R A] [Module.Projective R A]
 
-/-- **The character differential** `α_H : H(R) → ω_{H^D}`, for `H = Spec A`. An `R`-point `x` of
-`H` is a group-like element `g_x` of the convolution dual `A^∨`, the coordinate algebra of the
-Cartier dual `H^D` (`TauCeti.ConvolutionDual.algHomMulEquivGroupLike`), and `α_H(x)` is the class
-of `g_x - 1` in the augmentation cotangent space `ω_{H^D}` of `A^∨`. It is additive for the group
-law of `H(R)`, which is convolution of points. -/
+/-- *The character differential* $`\alpha_H : H(R) \to \omega_{H^D}`, for
+$`H = \operatorname{Spec} A`. An {lean}`R`-point $`x` of $`H` is a group-like element $`g_x` of the
+convolution dual $`A^\vee`, the coordinate algebra of the Cartier dual $`H^D`
+({name}`TauCeti.ConvolutionDual.algHomMulEquivGroupLike`), and $`\alpha_H(x)` is the class of
+$`g_x - 1` in the augmentation cotangent space $`\omega_{H^D}` of $`A^\vee`. It is additive for the
+group law of $`H(R)`, which is convolution of points. -/
 noncomputable def characterDifferential :
     Additive (WithConv (A →ₐ[R] R)) →+ CotangentSpace R (ConvolutionDual R A) :=
   (groupLikeCotangentHom R (ConvolutionDual R A)).comp
     (ConvolutionDual.algHomMulEquivGroupLike R A).toAdditive.toAddMonoidHom
 
-/-- The character differential of a point `x` is the cotangent class of `x`, viewed as a
+/-- The character differential of a point {lean}`x` is the cotangent class of {lean}`x`, viewed as a
 group-like element of the convolution dual. -/
 @[simp]
 theorem characterDifferential_ofMul (x : WithConv (A →ₐ[R] R)) :
@@ -103,10 +111,10 @@ theorem range_characterDifferential :
 variable {R A} {A' : Type*} [Semiring A'] [_root_.Bialgebra R A'] [IsCocomm R A']
   [Module.Finite R A'] [Module.Projective R A']
 
-/-- **Naturality of the character differential.** A homomorphism `f : H → H'` of finite locally
-free groups, given on coordinate algebras by `φ : A' → A`, has Cartier dual `f^D : H'^D → H^D`,
-given on coordinate algebras by `ConvolutionDual.map R φ : A^∨ → A'^∨`. Then
-`α_{H'}(f x) = (f^D)^* α_H(x)` in `ω_{H'^D}`. -/
+/-- *Naturality of the character differential.* A homomorphism $`f : H \to H'` of finite locally
+free groups, given on coordinate algebras by $`\varphi : A' \to A`, has Cartier dual
+$`f^D : H'^D \to H^D`, given on coordinate algebras by {lean}`ConvolutionDual.map R φ`, from
+$`A^\vee` to $`A'^\vee`. Then $`\alpha_{H'}(f(x)) = (f^D)^* \alpha_H(x)` in $`\omega_{H'^D}`. -/
 theorem characterDifferential_comp (φ : A' →ₐc[R] A) (x : A →ₐ[R] R) :
     characterDifferential R A' (Additive.ofMul (WithConv.toConv (x.comp (φ : A' →ₐ[R] A)))) =
       cotangentSpaceMap (ConvolutionDual.map R φ)
@@ -123,21 +131,21 @@ section Examples
 
 variable (R : Type*) [CommRing R] (G : Type*) [Finite G]
 
-/-- **The character differential of a finite diagonalizable group vanishes.** For `H = D(G)`, with
-coordinate algebra the group algebra `R[G]` (for instance `μ_n`, with `G = ℤ/n`), the Cartier dual
-is the constant group `G`, which is étale, so `ω_{H^D} = 0`. The statement holds for every finite
-monoid `G`. -/
+/-- *The character differential of a finite diagonalizable group vanishes.* For $`H = D(G)`, with
+coordinate algebra the group algebra $`R[G]` (for instance $`\mu_n`, with $`G = \mathbb{Z}/n`), the
+Cartier dual is the constant group {lean}`G`, which is étale, so $`\omega_{H^D} = 0`. The statement
+holds for every finite monoid {lean}`G`. -/
 @[simp]
 theorem characterDifferential_monoidAlgebra [Monoid G] :
     characterDifferential R (MonoidAlgebra R G) = 0 := by
   ext x
   exact Subsingleton.elim (α := CotangentSpace R (ConstantGroup.coordinateRing R G)) _ _
 
-/-- **The character differential of a finite constant group.** For the constant group `G`, the
-Cartier dual is the diagonalizable group `D(G)` with coordinate algebra `R[G]`, identified with the
-double dual by `ConvolutionDual.evalBialgEquiv`. Under this identification the point `g` has
-character differential the class of `[g] - 1` in `ω_{D(G)}`. The statement holds for every finite
-commutative monoid `G`. -/
+/-- *The character differential of a finite constant group.* For the constant group {lean}`G`, the
+Cartier dual is the diagonalizable group $`D(G)` with coordinate algebra $`R[G]`, identified with
+the double dual by {name}`ConvolutionDual.evalBialgEquiv`. Under this identification the point
+{lean}`g` has character differential the class of $`[g] - 1` in $`\omega_{D(G)}`. The statement
+holds for every finite commutative monoid {lean}`G`. -/
 theorem characterDifferential_toPoints [CommMonoid G] (g : G) :
     characterDifferential R (ConstantGroup.coordinateRing R G)
         (Additive.ofMul (ConstantGroup.toPoints R G g)) =
@@ -150,9 +158,9 @@ theorem characterDifferential_toPoints [CommMonoid G] (g : G) :
   ext f
   simp
 
-/-- **A generator of a finite cyclic constant group spans `ω_{H^D}`.** For the constant group
-`ℤ/n`, the character differential of `1` generates the conormal module `ω_{μ_n}` of its Cartier
-dual. -/
+/-- *A generator of a finite cyclic constant group spans $`\omega_{H^D}`.* For the constant group
+$`\mathbb{Z}/n`, the character differential of $`1` generates the conormal module $`\omega_{\mu_n}`
+of its Cartier dual. -/
 theorem span_singleton_characterDifferential_toPoints_eq_top_of_forall_mem_zpowers [CommGroup G]
     (g : G) (hg : ∀ h, h ∈ Subgroup.zpowers g) :
     Submodule.span R {(characterDifferential R (ConstantGroup.coordinateRing R G)

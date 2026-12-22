@@ -10,6 +10,8 @@ import TauCeti.Algebra.AlgebraicGroup.Semisimple.Isogeny.Source
 import TauCeti.RingTheory.TensorProduct.Descent
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Descent
 
+set_option doc.verso true
+
 /-!
 # Descent of simple connectivity
 
@@ -19,10 +21,10 @@ one can establish simple connectivity over an algebraic closure and descend to t
 
 For a central isogeny onto the original group, scalar extension preserves the central isogeny,
 smoothness, and geometric connectedness of its source. The extended source is semisimple by
-`semisimpleCommHopfAlgProperty.of_isIsogeny`, since its target is semisimple. Thus simple
-connectivity of the extended group makes the coordinate map surjective, and faithful flatness
-reflects surjectivity. This argument does not require a general preservation theorem for
-semisimplicity under field extension.
+{name (full := TauCeti.semisimpleCommHopfAlgProperty.of_isIsogeny)}`semisimpleCommHopfAlgProperty.of_isIsogeny`,
+since its target is semisimple. Thus simple connectivity of the extended group makes the coordinate
+map surjective, and faithful flatness reflects surjectivity. This argument does not require a
+general preservation theorem for semisimplicity under field extension.
 
 The semisimplicity proof for the scalar extension is an explicit argument because the existing
 simple-connectivity property is defined on the category of semisimple groups. It is part of
@@ -30,11 +32,12 @@ saying that the scalar extension is simply connected, rather than a condition on
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21.4, simply connected semisimple groups.
-* T. A. Springer, *Linear Algebraic Groups*, §9.6.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.4, simply connected semisimple groups.
+* T. A. Springer, _Linear Algebraic Groups_, §9.6.
 
-The proof uses the coordinate surjectivity criterion from `SimplyConnected.Basic`, preservation
-of central isogenies under base change, and Mathlib's faithfully flat descent of surjectivity.
+The proof uses the coordinate surjectivity criterion from
+{module}`TauCeti.Algebra.AlgebraicGroup.SimplyConnected.Basic`, preservation of central isogenies
+under base change, and Mathlib's faithfully flat descent of surjectivity.
 -/
 
 public section
@@ -48,7 +51,7 @@ universe u
 variable {k L : Type u} [Field k] [Field L] [Algebra k L]
   {H : SemisimpleCommHopfAlgCat.{u} k}
 
-/-- **Simple connectivity descends along any field extension.** If the scalar extension of a
+/-- *Simple connectivity descends along any field extension.* If the scalar extension of a
 semisimple affine group is semisimple and simply connected, the original group is simply
 connected. The semisimplicity proof supplies the object on which the extended simple-connectivity
 property is evaluated and is inferred from that hypothesis. -/

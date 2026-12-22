@@ -7,23 +7,27 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.KilledByRank
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Convolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rank annihilates the cotangent space of a finite flat commutative group
 
-Deligne's theorem says that a finite flat commutative group scheme of constant rank `n` is
-killed by `n`. Since convolution induces addition on cotangent spaces, its cotangent space at
-the identity is also killed by `n`. This gives an annihilator for the module of invariant
+Deligne's theorem says that a finite flat commutative group scheme of constant rank $`n` is
+killed by $`n`. Since convolution induces addition on cotangent spaces, its cotangent space at
+the identity is also killed by $`n`. This gives an annihilator for the module of invariant
 differentials over an arbitrary commutative base ring, without assuming it is a field or
-that `n` is invertible.
+that $`n` is invertible.
 
-The general criterion `nsmul_cotangentSpace_eq_zero_of_convPow_id_eq_one` only requires a
-commutative bialgebra whose universal point has trivial `n`-th convolution power. The rank results
-reuse Deligne's theorem on points, in both the free and constant-stalk-rank forms.
+The general criterion
+{forward (full := TauCeti.Bialgebra.nsmul_cotangentSpace_eq_zero_of_convPow_id_eq_one)}`nsmul_cotangentSpace_eq_zero_of_convPow_id_eq_one`
+only requires a commutative bialgebra whose universal point has trivial $`n`-th convolution power.
+The rank results reuse Deligne's theorem on points, in both the free and constant-stalk-rank forms.
 
 ## References
 
-* J. Tate and F. Oort, *Group schemes of prime order*, Ann. Sci. École Norm. Sup. (4) 3 (1970),
+* J. Tate and F. Oort, _Group schemes of prime order_, Ann. Sci. École Norm. Sup. (4) 3 (1970),
   1–21, §1, especially Deligne's theorem on p. 4:
   https://www.numdam.org/item/ASENS_1970_4_3_1_1_0/.
 -/
@@ -38,8 +42,8 @@ section Bialgebra
 
 variable {R A : Type*} [CommRing R] [CommRing A] [Bialgebra R A]
 
-/-- If the universal point of a commutative bialgebra has trivial `n`-th convolution power,
-then `n` annihilates its cotangent space at the identity. -/
+/-- If the universal point of a commutative bialgebra has trivial {lean}`n`-th convolution power,
+then {lean}`n` annihilates its cotangent space at the identity. -/
 theorem nsmul_cotangentSpace_eq_zero_of_convPow_id_eq_one {n : ℕ}
     (hn : toConv (_root_.AlgHom.id R A) ^ n = 1) (x : CotangentSpace R A) : n • x = 0 := by
   obtain ⟨a, rfl⟩ := cotangentMap_surjective R A x
@@ -55,7 +59,7 @@ variable {R A : Type*} [CommRing R] [CommRing A] [HopfAlgebra R A]
   [Coalgebra.IsCocomm R A]
 
 /-- The rank of a free commutative and cocommutative Hopf algebra annihilates its cotangent
-space at the identity. For an infinite free module, `Module.finrank` is zero. -/
+space at the identity. For an infinite free module, {name}`Module.finrank` is zero. -/
 theorem finrank_smul_cotangentSpace_eq_zero [Module.Free R A] (x : CotangentSpace R A) :
     (Module.finrank R A : R) • x = 0 := by
   simpa only [Nat.cast_smul_eq_nsmul] using

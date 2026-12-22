@@ -13,6 +13,8 @@ import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Smooth
 import TauCeti.Algebra.AlgebraicGroup.Smooth.CharZero
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
 
+set_option doc.verso true
+
 /-!
 # Smoothness of dominant homomorphisms in characteristic zero
 

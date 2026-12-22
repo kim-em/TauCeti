@@ -8,18 +8,19 @@ module
 public import Mathlib.RingTheory.Finiteness.Descent
 public import TauCeti.Algebra.Bialgebra.ComoduleAlgebra.Galois
 
+set_option doc.verso true
+
 /-!
 # Finiteness of faithfully flat Galois extensions
 
-For a commutative comodule algebra `A` over a bialgebra `H`, a bijective Galois map identifies
-`A ⊗[B] A` with `A ⊗[R] H`. If `A` is faithfully flat over `B`, finiteness and finite
-presentation of `H` descend to `A/B`. In particular, a torsor under a finite locally free
-affine group scheme has a finitely presented quotient projection, as required for the fppf
-topology.
+For a commutative comodule algebra $`A` over a bialgebra $`H`, a bijective Galois map identifies
+$`A \otimes_{B} A` with $`A \otimes_{R} H`. If $`A` is faithfully flat over $`B`, finiteness and
+finite presentation of $`H` descend to $`A/B`. In particular, a torsor under a finite locally free
+affine group scheme has a finitely presented quotient projection, as required for the fppf topology.
 
 ## References
 
-* S. Montgomery, *Hopf Algebras and Their Actions on Rings*, §8.1.
+* S. Montgomery, _Hopf Algebras and Their Actions on Rings_, §8.1.
 -/
 
 public section

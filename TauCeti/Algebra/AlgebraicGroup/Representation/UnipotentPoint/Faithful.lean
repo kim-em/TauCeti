@@ -9,6 +9,9 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.Faithful.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Representation.UnipotentPoint.Basic
 public import Mathlib.FieldTheory.Perfect
 import TauCeti.Algebra.AlgebraicGroup.Representation.JordanDecomposition.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Detecting unipotent points in a faithful representation
@@ -27,17 +30,19 @@ unipotent point.
 
 With this bridge, a point of a group given with a faithful representation can be tested for
 unipotence in that one representation instead of in every representation. The upper-unitriangular
-embedding characterization is in `TauCeti.Algebra.AlgebraicGroup.Unipotent.Embedding`.
+embedding characterization is in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Unipotent.Embedding`.
 
 ## Main declaration
 
-* `TauCeti.HopfAlgebra.isUnipotentPoint_iff_isUnipotent_pointsAction_of_isFaithful`: a faithful
-  finite-dimensional representation detects unipotence of points over a perfect value field.
+* {forward}`TauCeti.HopfAlgebra.isUnipotentPoint_iff_isUnipotent_pointsAction_of_isFaithful`: a
+  faithful finite-dimensional representation detects unipotence of points over a perfect value
+  field.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
 -/
 
 public section
@@ -53,8 +58,8 @@ variable {k H K : Type u} [Field k] [CommRing H] [_root_.HopfAlgebra k H]
 
 noncomputable section
 
-/-- **Over a perfect value field, a faithful finite-dimensional representation detects unipotent
-points.**
+/-- *Over a perfect value field, a faithful finite-dimensional representation detects unipotent
+points.*
 
 The forward implication is the defining universal property of a unipotent point. For the
 converse, faithfulness ensures that the comodule's matrix coefficients and their antipode images

@@ -8,23 +8,26 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.BinaryForm.Basic
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Comap
 
+set_option doc.verso true
+
 /-!
 # Frobenius submodules of binary forms
 
-In characteristic `p`, the homogeneous polynomials in `x^p` and `y^p` form a rational
-`SL₂`-subrepresentation of the binary forms of degree `p * m`. In positive degree this
-subrepresentation is nonzero and proper: it contains `y^(p*m)` but misses
-`x * y^(p*m-1)`. Thus binary forms of positive degree divisible by the characteristic
-are not simple, over every field, including imperfect and finite fields.
+In characteristic $`p`, the homogeneous polynomials in $`x^p` and $`y^p` form a rational
+$`\operatorname{SL}_2`-subrepresentation of the binary forms of degree $`p \cdot m`. In positive
+degree this subrepresentation is nonzero and proper: it contains $`y^{p\cdot m}` but misses
+$`x \cdot y^{p\cdot m-1}`. Thus binary forms of positive degree divisible by the characteristic are
+not simple, over every field, including imperfect and finite fields.
 
-The construction uses `Comodule.polynomialCoact_expand_mem`, so stability is a statement
-about the universal coaction, rather than just the action of rational points. Substitution
-`MvPolynomial.expand p` leaves coefficients unchanged; no extraction of pth roots in the
-coefficient field is needed. Degree zero is treated separately.
+The construction uses
+{name (full := TauCeti.Comodule.polynomialCoact_expand_mem)}`Comodule.polynomialCoact_expand_mem`,
+so stability is a statement about the universal coaction, rather than just the action of rational
+points. Substitution {name}`MvPolynomial.expand` $`p` leaves coefficients unchanged; no extraction
+of pth roots in the coefficient field is needed. Degree zero is treated separately.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., II.2.16 and II.3.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., II.2.16 and II.3.
 -/
 
 public section
@@ -39,7 +42,7 @@ variable (k : Type u) [Field k] (p : ℕ) [Fact p.Prime] [CharP k p]
 
 attribute [local instance] GeneralLinear.standardComodule standardComodule polynomialComodule
 
-/-- The homogeneous binary forms of degree `p * m` in `x^p` and `y^p`, as a rational
+/-- The homogeneous binary forms of degree $`p \cdot m` in $`x^p` and $`y^p`, as a rational
 subrepresentation. This construction retains the original coefficient field. -/
 noncomputable def frobeniusBinaryForms (m : ℕ) :
     Subcomodule k (coordinateHopfAlgebra k 2) (MvPolynomial (Fin 2) k) := by
@@ -55,7 +58,7 @@ noncomputable def frobeniusBinaryForms (m : ℕ) :
   exact (S.comap (binaryForms k (p * m)).subtype).map (binaryForms k (p * m)).subtype
 
 variable {k p} in
-/-- A Frobenius binary form is homogeneous of degree `p * m` and is a polynomial in the
+/-- A Frobenius binary form is homogeneous of degree $`p \cdot m` and is a polynomial in the
 pth powers of the variables, with coefficients in the original field. -/
 @[simp]
 theorem mem_frobeniusBinaryForms {m : ℕ} {f : MvPolynomial (Fin 2) k} :
@@ -87,8 +90,8 @@ theorem frobeniusBinaryForms_ne_bot (m : ℕ) : frobeniusBinaryForms k p m ≠ �
   exact Subcomodule.ne_bot_iff.mpr ⟨_, X_one_pow_mem_frobeniusBinaryForms k p m,
     pow_ne_zero _ (MvPolynomial.X_ne_zero 1)⟩
 
-/-- The monomial with `x`-exponent one is absent from the Frobenius
-subrepresentation. Its coefficient cannot occur after expansion by `p`. -/
+/-- The monomial with $`x`-exponent one is absent from the Frobenius
+subrepresentation. Its coefficient cannot occur after expansion by {lean}`p`. -/
 theorem X_zero_mul_X_one_pow_notMem_frobeniusBinaryForms (m : ℕ) :
     (MvPolynomial.X 0 * MvPolynomial.X 1 ^ (p * m - 1) : MvPolynomial (Fin 2) k) ∉
       frobeniusBinaryForms k p m := by

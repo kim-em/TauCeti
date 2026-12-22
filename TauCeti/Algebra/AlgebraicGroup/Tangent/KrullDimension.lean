@@ -13,6 +13,8 @@ import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.BaseChange
 import TauCeti.RingTheory.FiniteType.PointSeparation
 import TauCeti.RingTheory.KrullDimension.FiniteType
 
+set_option doc.verso true
+
 /-!
 # Krull dimension and Lie dimension of an affine group
 
@@ -27,8 +29,8 @@ These are the dimension comparisons underlying the tangent-space criterion for s
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §10.a.
-* M. F. Atiyah and I. G. Macdonald, *Introduction to Commutative Algebra*, Chapter 11.
+* J. S. Milne, _Algebraic Groups_ (2017), §10.a.
+* M. F. Atiyah and I. G. Macdonald, _Introduction to Commutative Algebra_, Chapter 11.
 -/
 
 public section

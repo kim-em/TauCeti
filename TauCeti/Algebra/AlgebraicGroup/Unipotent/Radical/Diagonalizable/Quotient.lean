@@ -9,11 +9,13 @@ public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Quotient
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Semisimple
 import TauCeti.Algebra.AlgebraicGroup.Smooth.GeometricallyReduced
 
+set_option doc.verso true
+
 /-!
 # Unipotent radicals from geometrically semisimple quotients
 
-Let `H` represent a finite-type affine group and let a morphism from a coordinate algebra with
-geometrically semisimple points to `H` represent a quotient homomorphism from that group. If its
+Let $`H` represent a finite-type affine group and let a morphism from a coordinate algebra with
+geometrically semisimple points to $`H` represent a quotient homomorphism from that group. If its
 kernel is connected, normal, smooth, and unipotent, then that kernel is the unipotent radical.
 
 Indeed, the kernel is contained in the radical by maximality. In the other direction, the image
@@ -22,14 +24,13 @@ hence trivial. This forces the radical to lie in the kernel.
 
 ## Main declaration
 
-* `TauCeti.FiniteTypeCommHopfAlgCat.
-    unipotentRadicalDefiningIdeal_eq_kernelHopfIdeal_of_geometricallySemisimple`:
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalDefiningIdeal_eq_kernelHopfIdeal_of_geometricallySemisimple`:
   a unipotent kernel with geometrically semisimple target is the unipotent radical.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 12.40 and §§6.45--6.46.
-* A. Borel, *Linear Algebraic Groups*, §11.21.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 12.40 and §§6.45--6.46.
+* A. Borel, _Linear Algebraic Groups_, §11.21.
 -/
 
 public section

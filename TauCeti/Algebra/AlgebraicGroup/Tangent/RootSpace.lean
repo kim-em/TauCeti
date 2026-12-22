@@ -10,86 +10,98 @@ public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Normalizer.Char
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Adjoint.Cotangent
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Equivariance
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Etale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight spaces of the adjoint representation
 
-Let `G = Spec H` be an affine group scheme over `R` whose augmentation cotangent space is finite
-projective, so that its Lie algebra is the single `R`-module
-`Module.Dual R (Bialgebra.CotangentSpace R H)` carrying the adjoint comodule of
-`TauCeti.Algebra.AlgebraicGroup.Tangent.Representation`. Let `π : H →ₐc[R] R[M]` be a morphism of
-coordinate bialgebras, that is, a homomorphism `D(M) → G` of affine group schemes out of the
-diagonalizable group on a commutative group `M` written multiplicatively.
+Let $`G = \operatorname{Spec} H` be an affine group scheme over $`R` whose augmentation cotangent
+space is finite projective, so that its Lie algebra is the single $`R`-module given by the
+$`R`-dual ({name}`Module.Dual`) of the cotangent space
+{name (full := TauCeti.Bialgebra.CotangentSpace)}`Bialgebra.CotangentSpace` of $`H`, carrying the
+adjoint comodule of {module}`TauCeti.Algebra.AlgebraicGroup.Tangent.Representation`. Let a bialgebra
+homomorphism $`\pi` from $`H` to $`R[M]` be a morphism of coordinate bialgebras, that is, a
+homomorphism $`D(M) \to G` of affine group schemes out of the diagonalizable group on a commutative
+group $`M` written multiplicatively.
 
-Restricting the adjoint representation along `π` decomposes the Lie algebra into weight
-submodules, indexed by `M`. This file names them: `adjointWeightSpace π α` is the `α`-weight
-submodule `𝔤_α`, `nontrivialAdjointWeights π` is the set of nontrivial characters whose weight
-submodule is nonzero, and the Lie algebra is spanned by `𝔤_1` together with the `𝔤_α` for
-`α ∈ nontrivialAdjointWeights π`. A point of `D(M)` acts on `𝔤_α` by the value of `α` at that
-point, and the Lie bracket sends `𝔤_α × 𝔤_β` into `𝔤_{αβ}`.
+Restricting the adjoint representation along $`\pi` decomposes the Lie algebra into weight
+submodules, indexed by $`M`. This file names them: {forward}`Derivation.adjointWeightSpace`, at
+$`\pi` and $`\alpha`, is the $`\alpha`-weight submodule $`\mathfrak{g}_{\alpha}`,
+{forward}`Derivation.nontrivialAdjointWeights`, at $`\pi`, is the set of nontrivial characters
+whose weight submodule is nonzero, and the Lie algebra is spanned by $`\mathfrak{g}_1` together with
+the $`\mathfrak{g}_{\alpha}` for $`\alpha \in \operatorname{nontrivialAdjointWeights}(\pi)`. A point
+of $`D(M)` acts on $`\mathfrak{g}_{\alpha}` by the value of $`\alpha` at that point, and the Lie
+bracket sends $`\mathfrak{g}_{\alpha} \times \mathfrak{g}_{\beta}` into
+$`\mathfrak{g}_{\alpha\beta}`.
 
-Nothing here asserts that `π` is a closed immersion, that `D(M)` is a torus, let alone a maximal
-one, or that `G` is reductive. When `π` does exhibit a split maximal torus `T` in a reductive `G`,
-`nontrivialAdjointWeights π` is the set of roots of the split pair `(G, T)`. The character and
-cocharacter lattices of the root datum `(X*(T), Φ, X_*(T), Φ^∨)`, with their pairing, are in
-`TauCeti.Algebra.AlgebraicGroup.Cocharacter`; this file supplies the weight decomposition from
-which `Φ` is read off.
+Nothing here asserts that $`\pi` is a closed immersion, that $`D(M)` is a torus, let alone a maximal
+one, or that $`G` is reductive. When $`\pi` does exhibit a split maximal torus $`T` in a reductive
+$`G`, {forward}`Derivation.nontrivialAdjointWeights` at $`\pi` is the set of roots of the split
+pair $`(G, T)`. The character and cocharacter lattices of the root datum
+$`(X^*(T), \Phi, X_*(T), \Phi^\vee)`, with their pairing, are in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Cocharacter`; this file supplies the weight
+decomposition from which $`\Phi` is read off.
 
 ## Main definitions
 
-* `Derivation.adjointWeightSpace`: the `α`-weight submodule `𝔤_α` of the Lie algebra of
-  `G` under a homomorphism from a diagonalizable group.
-* `Derivation.nontrivialAdjointWeights`: the nontrivial characters whose adjoint weight
+* {forward}`Derivation.adjointWeightSpace`: the $`\alpha`-weight submodule $`\mathfrak{g}_{\alpha}`
+  of the Lie algebra of $`G` under a homomorphism from a diagonalizable group.
+* {forward}`Derivation.nontrivialAdjointWeights`: the nontrivial characters whose adjoint weight
   submodule is nonzero.
 
 ## Main results
 
-* `Derivation.isInternal_adjointWeightSpace`: **the Lie algebra of `G` is the internal
-  direct sum of its weight submodules.**
-* `Derivation.adjointWeightSpace_mapDomainBialgHom_comp`: restricting along `D(N) → D(M)` for
-  `q : M →* N`, the `n`-weight space is the sum of the `m`-weight spaces with `q m = n`.
-* `Derivation.sup_iSup_adjointWeightSpace_eq_top`: the trivial weight submodule together
-  with the submodules indexed by `nontrivialAdjointWeights π` exhaust the Lie algebra.
-* `Derivation.iSup_adjointWeightSpace_eq_top_iff`: a sum of weight submodules over a predicate is
-  the whole Lie algebra exactly when the weight submodules off the predicate vanish.
-* `Derivation.nontrivialAdjointWeights_eq_empty_iff`: there are no nontrivial adjoint weights
-  exactly when the trivial weight submodule is the whole Lie algebra.
-* `Derivation.iSup_adjointWeightSpace_eq_sup_iSup`: when the nontrivial weights are in the range
-  of `f`, a sum of weight submodules over a predicate is a sum over the trivial weight and `f`.
-* `Derivation.finite_nontrivialAdjointWeights`: **the set of nontrivial adjoint weights is
-  finite.**
-* `Derivation.endOfPoint_tmul_of_mem_adjointWeightSpace`: a point of `D(M)` acts on the
-  `α`-weight submodule by the value of `α` at that point.
-* `Derivation.mem_adjointWeightSpace_iff_universalPointAction`: weight-space membership can be
-  tested using the universal point of `D(M)`.
-* `Derivation.lie_mem_adjointWeightSpace_mul`: the adjoint weight decomposition is a Lie
-  grading: `[𝔤_α, 𝔤_β] ⊆ 𝔤_{αβ}`.
-* `Derivation.image_nontrivialAdjointWeights`: inverse conjugation by a normalizing rational
-  point permutes the nontrivial adjoint weights, hence the roots of a split reductive pair.
-* `Derivation.image_nontrivialAdjointWeights_normalizerCharacterHom`: the actual character
+* {forward}`Derivation.isInternal_adjointWeightSpace`: *the Lie algebra of $`G` is the internal
+  direct sum of its weight submodules.*
+* {forward}`Derivation.adjointWeightSpace_mapDomainBialgHom_comp`: restricting along
+  $`D(N) \to D(M)` for a monoid homomorphism $`q` from $`M` to $`N`, the $`n`-weight space is the
+  sum of the $`m`-weight spaces with $`q(m) = n`.
+* {forward}`Derivation.sup_iSup_adjointWeightSpace_eq_top`: the trivial weight submodule together
+  with the submodules indexed by {forward}`Derivation.nontrivialAdjointWeights` at $`\pi` exhaust
+  the Lie algebra.
+* {forward}`Derivation.iSup_adjointWeightSpace_eq_top_iff`: a sum of weight submodules over a
+  predicate is the whole Lie algebra exactly when the weight submodules off the predicate vanish.
+* {forward}`Derivation.nontrivialAdjointWeights_eq_empty_iff`: there are no nontrivial adjoint
+  weights exactly when the trivial weight submodule is the whole Lie algebra.
+* {forward}`Derivation.iSup_adjointWeightSpace_eq_sup_iSup`: when the nontrivial weights are in the
+  range of $`f`, a sum of weight submodules over a predicate is a sum over the trivial weight and
+  $`f`.
+* {forward}`Derivation.finite_nontrivialAdjointWeights`: *the set of nontrivial adjoint weights is
+  finite.*
+* {forward}`Derivation.endOfPoint_tmul_of_mem_adjointWeightSpace`: a point of $`D(M)` acts on the
+  $`\alpha`-weight submodule by the value of $`\alpha` at that point.
+* {forward}`Derivation.mem_adjointWeightSpace_iff_universalPointAction`: weight-space membership can
+  be tested using the universal point of $`D(M)`.
+* {forward}`Derivation.lie_mem_adjointWeightSpace_mul`: the adjoint weight decomposition is a Lie
+  grading: $`[\mathfrak{g}_{\alpha}, \mathfrak{g}_{\beta}] \subseteq \mathfrak{g}_{\alpha\beta}`.
+* {forward}`Derivation.image_nontrivialAdjointWeights`: inverse conjugation by a normalizing
+  rational point permutes the nontrivial adjoint weights, hence the roots of a split reductive pair.
+* {forward}`Derivation.image_nontrivialAdjointWeights_normalizerCharacterHom`: the actual character
   action of the scheme normalizer preserves the nontrivial adjoint weights.
-* `BialgHom.normalizerAdjointWeightSpaceEquiv`: the adjoint action of a normalizing rational
-  point, as a linear equivalence `𝔤_α ≃ 𝔤_{wα}`.
-* `Derivation.dualCotangentMap_mem_adjointWeightSpace_iff`: the differential of a closed
-  immersion `Spec L → Spec H` detects the adjoint weight spaces of a diagonalizable subgroup of
-  `Spec L`.
-* `BialgHom.dualCotangentMap_mem_adjointWeightSpace_iff_of_injective`: more generally, an
+* {forward}`BialgHom.normalizerAdjointWeightSpaceEquiv`: the adjoint action of a normalizing
+  rational point, as a linear equivalence $`\mathfrak{g}_{\alpha} \simeq \mathfrak{g}_{w\alpha}`.
+* {forward}`Derivation.dualCotangentMap_mem_adjointWeightSpace_iff`: the differential of a closed
+  immersion $`\operatorname{Spec} L \to \operatorname{Spec} H` detects the adjoint weight spaces of
+  a diagonalizable subgroup of $`\operatorname{Spec} L`.
+* {forward}`BialgHom.dualCotangentMap_mem_adjointWeightSpace_iff_of_injective`: more generally, an
   injective differential detects these weight spaces.
-* `BialgHom.map_dualCotangentMap_adjointWeightSpace_of_bijective` and
-  `BialgHom.adjointWeightSpaceEquivOfBijective`: a bijective differential identifies
+* {forward}`BialgHom.map_dualCotangentMap_adjointWeightSpace_of_bijective` and
+  {forward}`BialgHom.adjointWeightSpaceEquivOfBijective`: a bijective differential identifies
   corresponding weight spaces over a commutative base ring.
-* `Derivation.map_dualCotangentMap_adjointWeightSpace` and `Derivation.adjointWeightSpaceEquiv`:
-  the differential of an isomorphism carries each weight space onto the corresponding weight
-  space for the transported diagonalizable subgroup.
-* `Derivation.adjointWeightSpace_comp_bialgEquiv_eq_bot_iff_of_characterEquiv`: a weight space
-  vanishes exactly when its transport along a bialgebra equivalence does, for a character group
-  in any universe.
+* {forward}`Derivation.map_dualCotangentMap_adjointWeightSpace` and
+  {forward}`Derivation.adjointWeightSpaceEquiv`: the differential of an isomorphism carries each
+  weight space onto the corresponding weight space for the transported diagonalizable subgroup.
+* {forward}`Derivation.adjointWeightSpace_comp_bialgEquiv_eq_bot_iff_of_characterEquiv`: a weight
+  space vanishes exactly when its transport along a bialgebra equivalence does, for a character
+  group in any universe.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21.1 (the roots of a split reductive group).
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §3.2.
-* B. Conrad, *Reductive Group Schemes* (SGA3 exposition), §3.2.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.1 (the roots of a split reductive group).
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §3.2.
+* B. Conrad, _Reductive Group Schemes_ (SGA3 exposition), §3.2.
 -/
 
 public section
@@ -111,9 +123,9 @@ variable [Module.Finite R (Bialgebra.CotangentSpace R H)]
 variable [Module.Projective R (Bialgebra.CotangentSpace R H)]
 variable {M : Type w} [CommGroup M]
 
-/-- The `α`-weight submodule `𝔤_α` of the Lie algebra of `G = Spec H` under a homomorphism
-`D(M) → G` with coordinate morphism `π`: the part of the Lie algebra on which `D(M)` acts through
-the character `α`. -/
+/-- The {lean}`α`-weight submodule $`\mathfrak{g}_{\alpha}` of the Lie algebra of
+$`G = \operatorname{Spec} H` under a homomorphism $`D(M) \to G` with coordinate morphism {lean}`π`:
+the part of the Lie algebra on which $`D(M)` acts through the character {lean}`α`. -/
 noncomputable def adjointWeightSpace (π : H →ₐc[R] MonoidAlgebra R M) (α : M) :
     Submodule R (Module.Dual R (Bialgebra.CotangentSpace R H)) :=
   letI : Comodule R H (Module.Dual R (Bialgebra.CotangentSpace R H)) :=
@@ -128,8 +140,8 @@ theorem adjointWeightSpace_eq_weightSpace (π : H →ₐc[R] MonoidAlgebra R M) 
         π.toCoalgHom α :=
   (rfl)
 
-/-- Membership in the `α`-weight submodule, in terms of the adjoint coaction: pushing the adjoint
-coaction of `x` through `π` must give `x ⊗ α`. -/
+/-- Membership in the {lean}`α`-weight submodule, in terms of the adjoint coaction: pushing the
+adjoint coaction of {lean}`x` through {lean}`π` must give $`x \otimes \alpha`. -/
 @[simp]
 theorem mem_adjointWeightSpace {π : H →ₐc[R] MonoidAlgebra R M} {α : M}
     {x : Module.Dual R (Bialgebra.CotangentSpace R H)} :
@@ -170,9 +182,9 @@ theorem adjointWeightSpace_domCongr {N : Type*} [CommGroup N] (e : M ≃* N)
   rw [← hcomp, ← hsingle]
   exact T.injective.eq_iff
 
-/-- **Pushing the characters forward along a homomorphism `q : M →* N` collects adjoint weight
-spaces.** The `n`-weight space for `D(N) → D(M) → G` is the sum of the `m`-weight spaces for
-`D(M) → G` over the characters `m` with `q m = n`. -/
+/-- *Pushing the characters forward along a homomorphism {lean}`q : M →* N` collects adjoint weight
+spaces.* The {lean}`n`-weight space for $`D(N) \to D(M) \to G` is the sum of the $`m`-weight spaces
+for $`D(M) \to G` over the characters $`m` with $`q(m) = n`. -/
 theorem adjointWeightSpace_mapDomainBialgHom_comp {N : Type*} [CommGroup N]
     (π : H →ₐc[R] MonoidAlgebra R M) (q : M →* N) (n : N) :
     adjointWeightSpace ((MonoidAlgebra.mapDomainBialgHom R q).comp π) n =
@@ -182,10 +194,11 @@ theorem adjointWeightSpace_mapDomainBialgHom_comp {N : Type*} [CommGroup N]
     q n
 
 /-- Membership in an adjoint weight space can be tested on the universal point of the
-diagonalizable group. The universal point acts on a weight vector of weight `alpha` by the
-group-algebra basis element `[alpha]`.
+diagonalizable group. The universal point acts on a weight vector of weight {lean}`alpha` by the
+group-algebra basis element {lean}`[alpha]`.
 
-This is the converse to `endOfPoint_tmul_of_mem_adjointWeightSpace` at the universal point. -/
+This is the converse to {forward}`endOfPoint_tmul_of_mem_adjointWeightSpace` at the universal point.
+-/
 theorem mem_adjointWeightSpace_iff_universalPointAction
     {R H : Type u} [CommRing R] [CommRing H] [HopfAlgebra R H]
     [Module.Finite R (Bialgebra.CotangentSpace R H)]
@@ -249,8 +262,8 @@ theorem mem_adjointWeightSpace_iff_universalPointAction
     apply (TensorProduct.comm R V K).injective
     rw [hcore, hx, TensorProduct.comm_tmul]
 
-/-- **The Lie algebra of `G` is the internal direct sum of its weight submodules under a
-homomorphism from a diagonalizable group.** -/
+/-- *The Lie algebra of $`G` is the internal direct sum of its weight submodules under a
+homomorphism from a diagonalizable group.* -/
 theorem isInternal_adjointWeightSpace (π : H →ₐc[R] MonoidAlgebra R M) :
     DirectSum.IsInternal (adjointWeightSpace π) :=
   letI : Comodule R H (Module.Dual R (Bialgebra.CotangentSpace R H)) :=
@@ -258,9 +271,9 @@ theorem isInternal_adjointWeightSpace (π : H →ₐc[R] MonoidAlgebra R M) :
   DiagonalizableGroup.isInternal_weightSpace (Module.Dual R (Bialgebra.CotangentSpace R H))
     π.toCoalgHom
 
-/-- The nontrivial characters of `D(M)` whose adjoint weight submodule in the Lie algebra of `G`
-is nonzero. When `π` exhibits a split maximal torus `T` in a reductive `G`, these are the roots of
-the split pair `(G, T)`. -/
+/-- The nontrivial characters of $`D(M)` whose adjoint weight submodule in the Lie algebra of $`G`
+is nonzero. When {lean}`π` exhibits a split maximal torus $`T` in a reductive $`G`, these are the
+roots of the split pair $`(G, T)`. -/
 def nontrivialAdjointWeights (π : H →ₐc[R] MonoidAlgebra R M) : Set M :=
   {α | α ≠ 1 ∧ adjointWeightSpace π α ≠ ⊥}
 
@@ -304,8 +317,9 @@ theorem image_nontrivialAdjointWeights_normalizerCharacterHom
   image_nontrivialAdjointWeights π g (π.normalizerCharacterHom hπ g)
     (π.normalizerCharacterHom_comp hπ g)
 
-/-- The **adjoint action of a normalizing rational point** identifies the weight space `𝔤_α` with
-`𝔤_{wα}`, where `w` is the induced automorphism of the character group. -/
+/-- The *adjoint action of a normalizing rational point* identifies the weight space
+$`\mathfrak{g}_{\alpha}` with $`\mathfrak{g}_{w\alpha}`, where $`w` is the induced automorphism of
+the character group. -/
 noncomputable def _root_.BialgHom.normalizerAdjointWeightSpaceEquiv
     [ConnectedSpace (PrimeSpectrum R)]
     (π : H →ₐc[R] MonoidAlgebra R M) (hπ : Function.Surjective π)
@@ -331,7 +345,7 @@ theorem adjointWeightSpace_eq_bot_of_notMem_nontrivialAdjointWeights
   by_contra hbot
   exact h ⟨hα, hbot⟩
 
-/-- **The set of nontrivial adjoint weights is finite.** The Lie algebra is finitely generated, so
+/-- *The set of nontrivial adjoint weights is finite.* The Lie algebra is finitely generated, so
 only finitely many weight submodules are nonzero. -/
 theorem finite_nontrivialAdjointWeights (π : H →ₐc[R] MonoidAlgebra R M) :
     (nontrivialAdjointWeights π).Finite :=
@@ -342,8 +356,8 @@ theorem finite_nontrivialAdjointWeights (π : H →ₐc[R] MonoidAlgebra R M) :
       (Module.Dual R (Bialgebra.CotangentSpace R H)) π.toCoalgHom)
     fun _ hα => hα.2
 
-/-- **The Lie algebra is spanned by the trivial weight submodule together with the submodules
-indexed by the nontrivial adjoint weights.** -/
+/-- *The Lie algebra is spanned by the trivial weight submodule together with the submodules
+indexed by the nontrivial adjoint weights.* -/
 theorem sup_iSup_adjointWeightSpace_eq_top (π : H →ₐc[R] MonoidAlgebra R M) :
     (adjointWeightSpace π 1 ⊔
       ⨆ α ∈ nontrivialAdjointWeights π, adjointWeightSpace π α) = ⊤ := by
@@ -360,8 +374,8 @@ theorem sup_iSup_adjointWeightSpace_eq_top (π : H →ₐc[R] MonoidAlgebra R M)
         (le_iSup₂ (f := fun β (_ : β ∈ nontrivialAdjointWeights π) => adjointWeightSpace π β)
           α ⟨hα, hbot⟩)
 
-/-- **A sum of weight submodules over a predicate is the whole Lie algebra exactly when every
-weight submodule off the predicate vanishes.** -/
+/-- *A sum of weight submodules over a predicate is the whole Lie algebra exactly when every
+weight submodule off the predicate vanishes.* -/
 theorem iSup_adjointWeightSpace_eq_top_iff (π : H →ₐc[R] MonoidAlgebra R M) (p : M → Prop) :
     ⨆ (χ) (_ : p χ), adjointWeightSpace π χ = ⊤ ↔ ∀ χ, ¬p χ → adjointWeightSpace π χ = ⊥ := by
   refine ⟨fun h χ hχ ↦ by_contra fun hne ↦ hχ ?_, fun h ↦ ?_⟩
@@ -374,8 +388,8 @@ theorem iSup_adjointWeightSpace_eq_top_iff (π : H →ₐc[R] MonoidAlgebra R M)
     · rw [h χ hχ]
       exact bot_le
 
-/-- **There are no nontrivial adjoint weights exactly when the trivial weight submodule is the
-whole Lie algebra**, that is, when `D(M)` acts trivially on the Lie algebra of `G`. -/
+/-- *There are no nontrivial adjoint weights exactly when the trivial weight submodule is the
+whole Lie algebra*, that is, when $`D(M)` acts trivially on the Lie algebra of $`G`. -/
 theorem nontrivialAdjointWeights_eq_empty_iff (π : H →ₐc[R] MonoidAlgebra R M) :
     nontrivialAdjointWeights π = ∅ ↔ adjointWeightSpace π 1 = ⊤ := by
   have h := iSup_adjointWeightSpace_eq_top_iff π (· = 1)
@@ -383,10 +397,10 @@ theorem nontrivialAdjointWeights_eq_empty_iff (π : H →ₐc[R] MonoidAlgebra R
   rw [h, Set.eq_empty_iff_forall_notMem]
   exact forall_congr' fun χ ↦ by rw [mem_nontrivialAdjointWeights, not_and, not_not]
 
-/-- **A sum of weight submodules over a predicate, through a parametrization of the nontrivial
-weights.** When every nontrivial adjoint weight is in the range of `f`, the sum of the weight
-submodules over the characters satisfying `p` is the trivial weight submodule, if `p` holds there,
-together with the weight submodules of the `f i` satisfying `p`. -/
+/-- *A sum of weight submodules over a predicate, through a parametrization of the nontrivial
+weights.* When every nontrivial adjoint weight is in the range of {lean}`f`, the sum of the weight
+submodules over the characters satisfying {lean}`p` is the trivial weight submodule, if {lean}`p`
+holds there, together with the weight submodules of the $`f(i)` satisfying {lean}`p`. -/
 theorem iSup_adjointWeightSpace_eq_sup_iSup {ι : Type*} (π : H →ₐc[R] MonoidAlgebra R M)
     {f : ι → M} (hf : nontrivialAdjointWeights π ⊆ Set.range f) (p : M → Prop) :
     ⨆ (χ) (_ : p χ), adjointWeightSpace π χ =
@@ -405,8 +419,8 @@ theorem iSup_adjointWeightSpace_eq_sup_iSup {ι : Type*} (π : H →ₐc[R] Mono
   · rw [adjointWeightSpace_eq_bot_of_notMem_nontrivialAdjointWeights h1 hχ']
     exact bot_le
 
-/-- **A point of `D(M)` acts on the `α`-weight submodule `𝔤_α` by the value of the character
-`α` at that point.** -/
+/-- *A point of $`D(M)` acts on the {lean}`α`-weight submodule $`\mathfrak{g}_{\alpha}` by the value
+of the character {lean}`α` at that point.* -/
 theorem endOfPoint_tmul_of_mem_adjointWeightSpace {A : Type*} [CommSemiring A] [Algebra R A]
     (π : H →ₐc[R] MonoidAlgebra R M) (f : MonoidAlgebra R M →ₐ[R] A) (a : A) {α : M}
     {x : Module.Dual R (Bialgebra.CotangentSpace R H)} (hx : x ∈ adjointWeightSpace π α) :
@@ -447,10 +461,12 @@ private theorem map_universalAdjointAction_eq_single_of_mem_adjointWeightSpace
   rw [hπ] at h
   exact h
 
-/-- **The bracket of an `α`-weight vector and a `β`-weight vector has weight `α * β`.**
+/-- *The bracket of an {lean}`α`-weight vector and a {lean}`β`-weight vector has weight
+$`\alpha \cdot \beta`.*
 
 For a split pair this is the root-space grading relation
-`[𝔤_α, 𝔤_β] ⊆ 𝔤_{αβ}` (with characters written multiplicatively). -/
+$`[\mathfrak{g}_{\alpha}, \mathfrak{g}_{\beta}] \subseteq \mathfrak{g}_{\alpha\beta}` (with
+characters written multiplicatively). -/
 theorem lie_mem_adjointWeightSpace_mul {π : H →ₐc[R] MonoidAlgebra R M} {α β : M}
     {x y : Module.Dual R (Bialgebra.CotangentSpace R H)}
     (hx : x ∈ adjointWeightSpace π α) (hy : y ∈ adjointWeightSpace π β) :
@@ -558,10 +574,12 @@ theorem _root_.BialgHom.dualCotangentMap_mem_adjointWeightSpace_iff_of_injective
   simpa [A] using
     (mem_adjointWeightSpace_iff_universalPointAction (π.comp φ) α _).mp hy
 
-/-- **The differential of a closed immersion detects adjoint weight spaces.** Let
-`φ : H →ₐc[R] L` be surjective, so that it represents a closed immersion `Spec L → Spec H`, and let
-`π` represent a homomorphism `D(M) → Spec L`. A tangent vector of `Spec L` has weight `α` exactly
-when its image under the differential of `φ` has weight `α` for the composite `D(M) → Spec H`. -/
+/-- *The differential of a closed immersion detects adjoint weight spaces.* Let
+{lean}`φ : H →ₐc[R] L` be surjective, so that it represents a closed immersion
+$`\operatorname{Spec} L \to \operatorname{Spec} H`, and let {lean}`π` represent a homomorphism
+$`D(M) \to \operatorname{Spec} L`. A tangent vector of $`\operatorname{Spec} L` has weight {lean}`α`
+exactly when its image under the differential of {lean}`φ` has weight {lean}`α` for the composite
+$`D(M) \to \operatorname{Spec} H`. -/
 theorem dualCotangentMap_mem_adjointWeightSpace_iff (φ : H →ₐc[R] L)
     (hφ : Function.Surjective φ) (π : L →ₐc[R] MonoidAlgebra R M) (α : M)
     (y : Module.Dual R (Bialgebra.CotangentSpace R L)) :
@@ -667,8 +685,8 @@ theorem dualCotangentMap_mem_adjointWeightSpace_iff_of_characterEquiv
 
 /-- An adjoint weight space vanishes exactly when the weight space of the same character for the
 diagonalizable subgroup transported along a bialgebra equivalence vanishes. As in
-`dualCotangentMap_mem_adjointWeightSpace_iff_of_characterEquiv`, a character equivalence into the
-coefficient-ring universe lets the character group lie in any universe. -/
+{name}`dualCotangentMap_mem_adjointWeightSpace_iff_of_characterEquiv`, a character equivalence into
+the coefficient-ring universe lets the character group lie in any universe. -/
 theorem adjointWeightSpace_comp_bialgEquiv_eq_bot_iff_of_characterEquiv
     {R H L N : Type u} {M : Type v} [CommRing R] [CommRing H] [CommRing L]
     [HopfAlgebra R H] [HopfAlgebra R L] [CommGroup M] [CommGroup N]

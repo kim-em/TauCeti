@@ -6,25 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.Torus.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of tori
 
 Tori remain tori under arbitrary field extensions: embed an algebraic closure of the smaller
 field into one of the larger field, extend the splitting along that embedding with
-`TauCeti.splitTorusCommHopfAlgProperty.baseChange`, and transport it through the two
+{name}`TauCeti.splitTorusCommHopfAlgProperty.baseChange`, and transport it through the two
 base-change towers.
 
 This is the scalar-extension step used to descend maximality of tori along an arbitrary field
-extension in `TauCeti.Algebra.AlgebraicGroup.Torus.Maximal`.
+extension in {module -checked}`TauCeti.Algebra.AlgebraicGroup.Torus.Maximal`.
 
 ## Main declarations
 
-* `TauCeti.torusCommHopfAlgProperty.baseChange`: field extension preserves tori.
+* {forward}`TauCeti.torusCommHopfAlgProperty.baseChange`: field extension preserves tori.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Definitions 12.14 and 12.17.
+* J. S. Milne, _Algebraic Groups_ (2017), Definitions 12.14 and 12.17.
 -/
 
 public section

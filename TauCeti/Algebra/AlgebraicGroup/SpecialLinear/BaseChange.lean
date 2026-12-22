@@ -8,31 +8,33 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Coordinate.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the special linear group
 
-For a morphism of commutative rings `R → K`, scalar extension of the coordinate Hopf algebra
-of `SLₙ` is canonically the coordinate Hopf algebra constructed directly over `K`.
+For a morphism of commutative rings $`R \to K`, scalar extension of the coordinate Hopf algebra
+of $`\operatorname{SL}_n` is canonically the coordinate Hopf algebra constructed directly over $`K`.
 
-The proof starts from the corresponding base-change isomorphism for `GLₙ`. It sends the
-base-changed generic determinant to the generic determinant over `K`, and therefore carries the
-base change of the determinant-one Hopf ideal onto the determinant-one Hopf ideal over `K`.
-The result then follows from the general theorem that a Hopf-ideal quotient commutes with base
-change.
+The proof starts from the corresponding base-change isomorphism for $`\operatorname{GL}_n`. It sends
+the base-changed generic determinant to the generic determinant over $`K`, and therefore carries the
+base change of the determinant-one Hopf ideal onto the determinant-one Hopf ideal over $`K`. The
+result then follows from the general theorem that a Hopf-ideal quotient commutes with base change.
 
 ## Main declarations
 
-* `TauCeti.SpecialLinear.coordinateHopfAlgebraBaseChangeIso`: base change of the coordinate Hopf
-  algebra of `SLₙ`.
-* `TauCeti.SpecialLinear.finiteTypeCoordinateHopfAlgebraBaseChangeIso`: the finite-type form of
-  the same isomorphism.
-* `TauCeti.SpecialLinear.finiteTypeCoordinateHopfAlgebraBaseChangeIso_hom`: its underlying
+* {forward}`TauCeti.SpecialLinear.coordinateHopfAlgebraBaseChangeIso`: base change of the coordinate
+  Hopf algebra of $`\operatorname{SL}_n`.
+* {forward}`TauCeti.SpecialLinear.finiteTypeCoordinateHopfAlgebraBaseChangeIso`: the finite-type
+  form of the same isomorphism.
+* {forward}`TauCeti.SpecialLinear.finiteTypeCoordinateHopfAlgebraBaseChangeIso_hom`: its underlying
   commutative-Hopf-algebra morphism.
 
 ## References
 
-* J. S. Milne, *Basic Theory of Affine Group Schemes*, Chapter IV, §1.8.
+* J. S. Milne, _Basic Theory of Affine Group Schemes_, Chapter IV, §1.8.
 * The Stacks Project, Tags [01JO](https://stacks.math.columbia.edu/tag/01JO) and
   [022W](https://stacks.math.columbia.edu/tag/022W).
 -/
@@ -113,7 +115,7 @@ theorem coordinateHopfAlgebraBaseChangeIso_hom_tmul_coordinateMap
   rw [CommHopfAlgCat.baseChangeMap_apply_tmul (K := K)] at h
   exact h
 
-/-- The finite-type coordinate Hopf algebra of `SLₙ` commutes with base change. -/
+/-- The finite-type coordinate Hopf algebra of $`\operatorname{SL}_n` commutes with base change. -/
 noncomputable def finiteTypeCoordinateHopfAlgebraBaseChangeIso :
     FiniteTypeCommHopfAlgCat.baseChange (K := K) (finiteTypeCoordinateHopfAlgebra R n) ≅
       finiteTypeCoordinateHopfAlgebra K n :=

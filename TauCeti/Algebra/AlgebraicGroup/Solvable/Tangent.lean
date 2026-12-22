@@ -13,6 +13,8 @@ import TauCeti.Algebra.AlgebraicGroup.FiniteType.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.BaseChange
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
 
+set_option doc.verso true
+
 /-!
 # Lie algebras of solvable affine groups
 
@@ -23,8 +25,8 @@ group. The differential is injective and the upper triangular tangent Lie algebr
 Scalar extension and faithful-flat descent of Lie solvability give the general field case.
 
 In characteristic zero this completes the equivalence between geometric solvability of a
-geometrically connected group and solvability of its Lie algebra. The reverse implication
-is `geometricallySolvablePointsCommHopfAlgProperty.of_geometricallyConnected_of_isSolvable_lie`.
+geometrically connected group and solvability of its Lie algebra. The reverse implication is
+{name (full := TauCeti.geometricallySolvablePointsCommHopfAlgProperty.of_geometricallyConnected_of_isSolvable_lie)}`geometricallySolvablePointsCommHopfAlgProperty.of_geometricallyConnected_of_isSolvable_lie`.
 This comparison is used when relating solvable group radicals to Lie-algebra radicals.
 
 Reducedness is essential in positive characteristic: geometric points alone do not detect
@@ -33,8 +35,8 @@ since a finite group has zero Lie algebra.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 10 and 16.
-* J. E. Humphreys, *Linear Algebraic Groups*, §13.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 10 and 16.
+* J. E. Humphreys, _Linear Algebraic Groups_, §13.
 -/
 
 public section

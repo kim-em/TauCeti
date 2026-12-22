@@ -11,20 +11,22 @@ public import TauCeti.Algebra.AlgebraicGroup.RootsOfUnity.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Center
 
+set_option doc.verso true
+
 /-!
 # The scheme-theoretic center of the symplectic group
 
-In positive rank the center of `Sp₂ₘ` is `μ₂`. A square root of one acts by its scalar
-matrix. The matrix-center calculation holds over every commutative value algebra, so
-universal centrality identifies the full represented center, including its nonreduced
-structure in characteristic two. Over a field we obtain an isomorphism of coordinate
-Hopf algebras with the group algebra of `Multiplicative (ZMod 2)`.
+In positive rank the center of $`\operatorname{Sp}_{2m}` is $`\mu_2`. A square root of one acts by
+its scalar matrix. The matrix-center calculation holds over every commutative value algebra, so
+universal centrality identifies the full represented center, including its nonreduced structure in
+characteristic two. Over a field we obtain an isomorphism of coordinate Hopf algebras with the group
+algebra of {lean}`Multiplicative (ZMod 2)`.
 
 This identifies the central subgroup used in forming the adjoint symplectic group.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 21, the classical semisimple groups.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 21, the classical semisimple groups.
 -/
 
 public section
@@ -39,7 +41,7 @@ noncomputable section
 
 variable (m : ℕ)
 
-/-- Send a `μ₂`-point to its scalar symplectic point. -/
+/-- Send a $`\mu_2`-point to its scalar symplectic point. -/
 def rootsOfUnityScalarPoints {R : Type u} [CommRing R]
     {A : Type v} [CommRing A] [Algebra R A] :
     WithConv (MonoidAlgebra R (Multiplicative (ZMod 2)) →ₐ[R] A) →*
@@ -176,7 +178,7 @@ theorem rootsOfUnityScalarCenterHom_bijective (hm : m ≠ 0)
       (HopfAlgebra.mem_center.mp g.property)
     exact ⟨f, Subtype.ext hf⟩
 
-/-- Scalar square roots of one identify `μ₂` with the universal symplectic center
+/-- Scalar square roots of one identify $`\mu_2` with the universal symplectic center
 pointwise over any commutative base ring. -/
 def rootsOfUnityScalarCenterMulEquiv (hm : m ≠ 0)
     (A : Type v) [CommRing A] [Algebra R A] :
@@ -244,7 +246,7 @@ private def scalarCenterEquiv (hm : m ≠ 0) (A : CommAlgCat.{u} k) :=
   (rootsOfUnityScalarCenterMulEquiv hm A).trans <| MulEquiv.subgroupCongr
     (CommHopfAlgCat.centerPointsSubgroup_eq_center (coordinateHopfAlgebra k m) A).symm
 
-/-- Scalar square roots of one identify the `μ₂` point functor with the represented
+/-- Scalar square roots of one identify the $`\mu_2` point functor with the represented
 center of the positive-rank symplectic group. -/
 def rootsOfUnityScalarCenterNatIso (hm : m ≠ 0) :
     HopfAlgebra.pointsFunctor (R := k) (H := MonoidAlgebra k (Multiplicative (ZMod 2))) ≅
@@ -262,7 +264,7 @@ def rootsOfUnityScalarCenterNatIso (hm : m ≠ 0) :
       AlgHom.mapValue φ.hom (rootsOfUnityScalarPoints m f)
     exact (mapValue_rootsOfUnityScalarPoints m φ.hom f).symm)
 
-/-- The natural center comparison sends a `μ₂`-point to its scalar symplectic point. -/
+/-- The natural center comparison sends a $`\mu_2`-point to its scalar symplectic point. -/
 -- As for the symplectic points comparison, simplify before reducing the bundled types.
 @[simp↓]
 theorem rootsOfUnityScalarCenterNatIso_hom_app_apply (hm : m ≠ 0) (A : CommAlgCat.{u} k)
@@ -292,8 +294,8 @@ theorem rootsOfUnityScalarCenterNatIso_inv_app_apply (hm : m ≠ 0) (A : CommAlg
   change (rootsOfUnityScalarCenterMulEquiv (R := k) hm A).symm _ = _
   exact rootsOfUnityScalarCenterMulEquiv_symm_apply hm A _
 
-/-- The full center of `Sp₂ₘ` in positive rank is `μ₂`, as an isomorphism of coordinate
-Hopf algebras. This includes characteristic two and nonreduced value algebras. -/
+/-- The full center of $`\operatorname{Sp}_{2m}` in positive rank is $`\mu_2`, as an isomorphism of
+coordinate Hopf algebras. This includes characteristic two and nonreduced value algebras. -/
 def centerCoordinateIsoGroupAlgebra (hm : m ≠ 0) :
     CommHopfAlgCat.quotient (coordinateHopfAlgebra k m)
         (CommHopfAlgCat.centerDefiningIdeal (coordinateHopfAlgebra k m)) ≅

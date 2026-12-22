@@ -8,11 +8,14 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.Pinning.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Pinning.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.RootSubgroup.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the standard symplectic pinning
 
-The standard pinning of `Sp₂ₘ` commutes with scalar extension between nontrivial
+The standard pinning of $`\mathrm{Sp}_{2m}` commutes with scalar extension between nontrivial
 commutative rings with connected spectra. Bourbaki numbering identifies its simple
 roots over both bases. The root-space comparison preserves the chosen rank-one
 trivializations and agrees, after inclusion into the ambient cotangent dual, with
@@ -20,21 +23,23 @@ geometric tangent base change. In particular, the integral generators specialize
 with their normalization intact, also in characteristic two and over nonreduced rings.
 
 The other data of the pinning already commute with base change:
-`Symplectic.splitMaximalTorus_baseChange_comapOfIso` treats the parametrized torus,
-and `Symplectic.IsotropicFlag.map_baseChangeHopfIdeal_definingHopfIdeal` treats the
-Borel. Together with the root-space comparison, these identify all the chosen data
-of the integral pinning after extension to a connected nontrivial base. Along an injective
-map `R → K` they identify the whole pinning:
-`Symplectic.comapOfIso_baseChange_standardPinning` shows that the base change
-`Pinning.baseChange` of the standard pinning over `R`, transported along the coordinate
-base-change isomorphism, is the standard pinning over `K`.
+{name (full := TauCeti.Symplectic.splitMaximalTorus_baseChange_comapOfIso)}`Symplectic.splitMaximalTorus_baseChange_comapOfIso`
+treats the parametrized torus, and
+{name (full := TauCeti.Symplectic.IsotropicFlag.map_baseChangeHopfIdeal_definingHopfIdeal)}`Symplectic.IsotropicFlag.map_baseChangeHopfIdeal_definingHopfIdeal`
+treats the Borel. Together with the root-space comparison, these identify all the chosen data of the
+integral pinning after extension to a connected nontrivial base. Along an injective map $`R \to K`
+they identify the whole pinning:
+{forward (full := TauCeti.Symplectic.comapOfIso_baseChange_standardPinning)}`Symplectic.comapOfIso_baseChange_standardPinning`
+shows that the base change {name (full := TauCeti.Pinning.baseChange)}`Pinning.baseChange` of the
+standard pinning over $`R`, transported along the coordinate base-change isomorphism, is the
+standard pinning over $`K`.
 
 ## References
 
-* `SpecialLinear.Pinning.BaseChange`: the corresponding comparison for the
-  standard special-linear pinning.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* J. S. Milne, *Algebraic Groups* (2017), §§21.1 and 24.6.
+* {module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Pinning.BaseChange`: the
+  corresponding comparison for the standard special-linear pinning.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §§21.1 and 24.6.
 -/
 
 public section
@@ -119,9 +124,10 @@ variable (R K : Type u) [CommRing R] [CommRing K] [Algebra R K] [FaithfulSMul R 
   [Nontrivial R] [Nontrivial K]
   [ConnectedSpace (PrimeSpectrum R)] [ConnectedSpace (PrimeSpectrum K)] (m : ℕ)
 
-/-- **The base change of the standard pinning of `Sp_{2m}` is the standard pinning** over the new
-ring: transported along the coordinate base-change isomorphism, the base change
-`Pinning.baseChange` of the standard pinning over `R` is the standard pinning over `K`. -/
+/-- *The base change of the standard pinning of $`\mathrm{Sp}_{2m}` is the standard pinning* over
+the new ring: transported along the coordinate base-change isomorphism, the base change
+{name}`Pinning.baseChange` of the standard pinning over {lean}`R` is the standard pinning over
+{lean}`K`. -/
 theorem comapOfIso_baseChange_standardPinning :
     ((standardPinning R m).baseChange K).comapOfIso
         (coordinateHopfAlgebraBaseChangeIso R K m).symm = standardPinning K m := by

@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Torus.AlgebraicallyClosed
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Differential
 
+set_option doc.verso true
+
 /-!
 # Differentiated torus actions
 
@@ -18,13 +20,14 @@ The representation can have arbitrary dimension, and the homomorphism from the t
 need not be a closed immersion.
 
 The eigenspace decomposition is transported from
-`DiagonalizableGroup.iSup_eigenspace_differential_eq_top` through a splitting isomorphism.
-It applies in every characteristic, even when distinct characters have equal differentials.
+{name (full := TauCeti.DiagonalizableGroup.iSup_eigenspace_differential_eq_top)}`DiagonalizableGroup.iSup_eigenspace_differential_eq_top`
+through a splitting isomorphism. It applies in every characteristic, even when distinct characters
+have equal differentials.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2 and I.7.
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 12 and 22.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2 and I.7.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 12 and 22.
 -/
 
 public section

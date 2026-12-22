@@ -8,34 +8,42 @@ module
 public import TauCeti.LinearAlgebra.TensorProduct.Tower
 public import TauCeti.Algebra.Bialgebra.ComoduleAlgebra.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of comodule algebras
 
-Let `H` be a commutative bialgebra over `R`, and let `A` and `B` be right `H`-comodule algebras.
-The diagonal coaction `a ⊗ b ↦ (a₀ ⊗ b₀) ⊗ a₁ b₁` of `TauCeti.Comodule.tensor` on `A ⊗[R] B` is
-again multiplicative and unital, so `A ⊗[R] B` is a comodule algebra. Geometrically, if the affine
-monoid scheme `Spec H` acts on `Spec A` and on `Spec B`, it acts diagonally on their product.
+Let $`H` be a commutative bialgebra over $`R`, and let $`A` and $`B` be right $`H`-comodule
+algebras. The diagonal coaction $`a \otimes b \mapsto (a_0 \otimes b_0) \otimes a_1 b_1` of
+{name}`TauCeti.Comodule.tensor` on $`A \otimes_{R} B` is again multiplicative and unital, so
+$`A \otimes_{R} B` is a comodule algebra. Geometrically, if the affine monoid scheme
+$`\operatorname{Spec} H` acts on $`\operatorname{Spec} A` and on $`\operatorname{Spec} B`, it acts
+diagonally on their product.
 
-Commutativity of `H` is what makes the multiplication `H ⊗ H → H`, through which the two
+Commutativity of $`H` is what makes the multiplication $`H \otimes H \to H`, through which the two
 coefficients are combined, an algebra homomorphism.
 
-In particular the fixed vectors of the diagonal coaction form a subalgebra of `A ⊗[R] B`
-(`TauCeti.ComoduleAlgebra.coinvariants`): products and powers of invariant tensors are invariant.
+In particular the fixed vectors of the diagonal coaction form a subalgebra of $`A \otimes_{R} B`
+({name}`TauCeti.ComoduleAlgebra.coinvariants`): products and powers of invariant tensors are
+invariant.
 
-For comodules `V` and `W`, the diagonal coaction commutes with the scalar-extension multiplication
-`tmulBaseChange` from `(A ⊗ V) × (A ⊗ W)` to `A ⊗ (V ⊗ W)`. This gives the tensor comparison for
-the contracted product of `V ⊗ W`.
+For comodules $`V` and $`W`, the diagonal coaction commutes with the scalar-extension multiplication
+{name (full := TensorProduct.AlgebraTensorModule.tmulBaseChange)}`tmulBaseChange` from
+$`(A \otimes V) \times (A \otimes W)` to $`A \otimes (V \otimes W)`. This gives the tensor
+comparison for the contracted product of $`V \otimes W`.
 
 ## Main declarations
 
-* `TauCeti.Comodule.tensorCombine_mul`: the map `(a ⊗ c) ⊗ (b ⊗ d) ↦ (a ⊗ b) ⊗ cd` is
-  multiplicative.
-* `TauCeti.Comodule.tensorCoact_one_tmul`: the diagonal coaction of `1 ⊗ v`.
-* `TauCeti.Comodule.isRightComoduleAlgebra_tensor`: the diagonal coaction on a tensor product of
-  comodule algebras is unital and multiplicative.
-* `TauCeti.ComoduleAlgebra.tensor`: the tensor product of two comodule algebras.
-* `TauCeti.Comodule.coact_tmulBaseChange`: scalar-extension multiplication respects coactions.
+* {forward}`TauCeti.Comodule.tensorCombine_mul`: the map
+  $`(a \otimes c) \otimes (b \otimes d) \mapsto (a \otimes b) \otimes cd` is multiplicative.
+* {forward}`TauCeti.Comodule.tensorCoact_one_tmul`: the diagonal coaction of $`1 \otimes v`.
+* {forward}`TauCeti.Comodule.isRightComoduleAlgebra_tensor`: the diagonal coaction on a tensor
+  product of comodule algebras is unital and multiplicative.
+* {forward}`TauCeti.ComoduleAlgebra.tensor`: the tensor product of two comodule algebras.
+* {forward}`TauCeti.Comodule.coact_tmulBaseChange`: scalar-extension multiplication respects
+  coactions.
 -/
 
 public section
@@ -51,8 +59,9 @@ variable {R : Type u} {H : Type v} {A : Type w} {B : Type x} [CommSemiring R] [C
 
 namespace Comodule
 
-/-- Over a commutative algebra `H`, the map `(a ⊗ c) ⊗ (b ⊗ d) ↦ (a ⊗ b) ⊗ cd` combining two
-coacted tensor factors is multiplicative. -/
+/-- Over a commutative algebra {lean}`H`, the map
+$`(a \otimes c) \otimes (b \otimes d) \mapsto (a \otimes b) \otimes cd` combining two coacted tensor
+factors is multiplicative. -/
 theorem tensorCombine_mul [Algebra R H] (s t : (A ⊗[R] H) ⊗[R] (B ⊗[R] H)) :
     tensorCombine (R := R) (C := H) (M := A) (N := B) (s * t) =
       tensorCombine (R := R) (C := H) (M := A) (N := B) s *
@@ -68,8 +77,8 @@ theorem tensorCombine_mul [Algebra R H] (s t : (A ⊗[R] H) ⊗[R] (B ⊗[R] H))
 
 variable [Bialgebra R H] [ComoduleAlgebra R H A] [ComoduleAlgebra R H B]
 
-/-- **The tensor product of two comodule algebras is a comodule algebra.** Over a commutative
-bialgebra, the diagonal coaction on `A ⊗[R] B` is unital and multiplicative. -/
+/-- *The tensor product of two comodule algebras is a comodule algebra.* Over a commutative
+bialgebra, the diagonal coaction on $`A \otimes_{R} B` is unital and multiplicative. -/
 theorem isRightComoduleAlgebra_tensor : IsRightComoduleAlgebra (tensor R H A B) where
   coact_one := by
     rw [tensor_coact, Algebra.TensorProduct.one_def, tensorCoact_tmul, ComoduleAlgebra.coact_one,
@@ -87,7 +96,8 @@ theorem isRightComoduleAlgebra_tensor : IsRightComoduleAlgebra (tensor R H A B) 
           tensorCoact_tmul, ComoduleAlgebra.coact_mul, ComoduleAlgebra.coact_mul,
           ← Algebra.TensorProduct.tmul_mul_tmul, tensorCombine_mul]
 
-/-- The coaction of `1 ⊗ v` is the image of the coaction of `v` under `v' ↦ 1 ⊗ v'`. -/
+/-- The coaction of $`1 \otimes v` is the image of the coaction of {lean}`v` under
+$`v' \mapsto 1 \otimes v'`. -/
 theorem tensorCoact_one_tmul {R H A V : Type*} [CommSemiring R] [Semiring H] [Bialgebra R H]
     [Semiring A] [Algebra R A] [ComoduleAlgebra R H A] [AddCommMonoid V] [Module R V]
     [Comodule R H V] (v : V) :
@@ -106,8 +116,8 @@ variable [Bialgebra R H] [ComoduleAlgebra R H A] [ComoduleAlgebra R H B]
 
 variable (R H A B) in
 /-- The tensor product of two comodule algebras over a commutative bialgebra, with the diagonal
-coaction `a ⊗ b ↦ (a₀ ⊗ b₀) ⊗ a₁ b₁`. Its underlying comodule is `Comodule.tensor R H A B`, and
-like that comodule it is deliberately not a global instance. -/
+coaction $`a \otimes b \mapsto (a_0 \otimes b_0) \otimes a_1 b_1`. Its underlying comodule is
+{lean}`Comodule.tensor R H A B`, and like that comodule it is deliberately not a global instance. -/
 @[expose, implicit_reducible]
 noncomputable def tensor : ComoduleAlgebra R H (A ⊗[R] B) where
   toComodule := Comodule.tensor R H A B
@@ -131,7 +141,7 @@ attribute [local instance] Comodule.tensor
 
 omit [ComoduleAlgebra R H A] [Comodule R H V] [Comodule R H W] in
 /-- Scalar-extension multiplication is compatible with the combination of coefficients.
-This uses that `H` is commutative. -/
+This uses that {lean}`H` is commutative. -/
 private theorem map_tmulBaseChange_tensorCombine (p q : A ⊗[R] H) (r : V ⊗[R] H) (s : W ⊗[R] H) :
     TensorProduct.map (TensorProduct.lift ((tmulBaseChange R A V W).restrictScalars₁₂ R R))
         LinearMap.id

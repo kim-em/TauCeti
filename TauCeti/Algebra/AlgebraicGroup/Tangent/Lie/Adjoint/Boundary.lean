@@ -10,6 +10,9 @@ public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Adjoint.Regular
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Orbit.ClosureOrder
 import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.ClosedOrbit
 import TauCeti.RingTheory.KrullDimension.FiniteType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Centralizers along the boundary of an adjoint orbit
@@ -18,7 +21,7 @@ For a finite-type affine group over an algebraically closed field of characteris
 a rational point in the boundary of an adjoint orbit has a strictly larger centralizer,
 both as a Lie algebra and as an algebraic group. The orbits here are the full scheme-point
 images in the projective completion of the Lie algebra; the boundary condition concerns
-the point represented by `(y, 1)`, so it is a degeneration inside the Lie algebra.
+the point represented by $`(y, 1)`, so it is a degeneration inside the Lie algebra.
 The scheme-theoretic centralizer comparison also holds in arbitrary characteristic when
 the group is reduced.
 
@@ -27,9 +30,9 @@ of any adjoint orbit. If a regular element lies in an orbit closure, it already 
 orbit. These results apply to nilpotent orbits without assuming nilpotence, connectedness,
 or semisimplicity of the acting group.
 
-In the closure order on adjoint orbits (`TauCeti.Comodule.VectorOrbit` for the adjoint
-representation), an orbit lying strictly below the orbit of `x` has dimension smaller than
-`dim [𝔤, x]` (`TauCeti.finrank_range_ad_lt_of_mk_lt_mk`).
+In the closure order on adjoint orbits ({name}`TauCeti.Comodule.VectorOrbit` for the adjoint
+representation), an orbit lying strictly below the orbit of $`x` has dimension smaller than
+$`\dim [\mathfrak{g}, x]` ({forward}`TauCeti.finrank_range_ad_lt_of_mk_lt_mk`).
 
 The proof uses the strict dimension drop for projective boundary orbits, the adjoint orbit
 dimension formula, and rank-nullity. It compares dimensions, without asserting an inclusion
@@ -37,9 +40,9 @@ between the two centralizer subgroups.
 
 ## References
 
-* D. H. Collingwood and W. M. McGovern, *Nilpotent Orbits in Semisimple Lie Algebras*,
+* D. H. Collingwood and W. M. McGovern, _Nilpotent Orbits in Semisimple Lie Algebras_,
   Van Nostrand Reinhold, 1993, Chapter 1 and §4.1.
-* J. E. Humphreys, *Linear Algebraic Groups*, GTM 21, §8.3.
+* J. E. Humphreys, _Linear Algebraic Groups_, GTM 21, §8.3.
 -/
 
 public section
@@ -128,9 +131,9 @@ theorem mem_adjointOrbit_of_mem_closure_of_isCentralizerRegular [CharZero k]
   have hlt := finrank_ker_ad_lt_of_mem_adjointOrbit_boundary ⟨hyClosure, h⟩
   exact (LieAlgebra.isCentralizerRegular_iff_forall_finrank_ker_le.mp hy x).not_gt hlt
 
-/-- **Strictly smaller adjoint orbits have strictly smaller dimension.** In characteristic zero,
-if the adjoint orbit of `y` lies strictly below the adjoint orbit of `x` in the closure order,
-then `[𝔤, y]` has smaller dimension than `[𝔤, x]`. -/
+/-- *Strictly smaller adjoint orbits have strictly smaller dimension.* In characteristic zero, if
+the adjoint orbit of {lean}`y` lies strictly below the adjoint orbit of {lean}`x` in the closure
+order, then $`[\mathfrak{g}, y]` has smaller dimension than $`[\mathfrak{g}, x]`. -/
 theorem finrank_range_ad_lt_of_mk_lt_mk [CharZero k]
     {x y : Module.Dual k (Bialgebra.CotangentSpace k H)}
     (h : (Comodule.VectorOrbit.mk y :

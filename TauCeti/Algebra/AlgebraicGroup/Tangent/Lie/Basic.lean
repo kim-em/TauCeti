@@ -7,52 +7,59 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Basic
 public import Mathlib.Algebra.Lie.Abelian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lie algebra of the tangent space at the identity
 
-Counit-valued derivations of a bialgebra `A` — the tangent vectors at the identity
-point (`TauCeti.Bialgebra.CounitAlgebra`) — are closed under the commutator of the
-convolution product: for derivations `d₁ d₂` the linear map `d₁ ⋆ d₂ - d₂ ⋆ d₁` is
-again a derivation. This equips the tangent space with `LieRing` and `LieAlgebra R`
-structures: the Lie algebra of the corresponding affine monoid scheme — of the affine
-group scheme, when `A` is a Hopf algebra.
+Counit-valued derivations of a bialgebra $`A` — the tangent vectors at the identity point
+({name}`TauCeti.Bialgebra.CounitAlgebra`) — are closed under the commutator of the convolution
+product: for derivations $`d_1 d_2` the linear map $`d_1 \star d_2 - d_2 \star d_1` is again a
+derivation. This equips the tangent space with {name}`LieRing` and {forward_lean}`LieAlgebra R`
+structures: the Lie algebra of the corresponding affine monoid scheme — of the affine group scheme,
+when $`A` is a Hopf algebra.
 
-The closure proof is composition-level, with no Sweedler-style computation.
-Multiplication of the bialgebra is a coalgebra morphism (`Bialgebra.mulCoalgHom`), so
-precomposing with it is multiplicative into the convolution algebra on `A ⊗[R] A`
-(`LinearMap.convMul_comp_coalgHom_distrib`). There the Leibniz rule for `d` reads
-`d ∘ mul = 1 ⊠ d + d ⊠ 1` for the exterior convolution product `⊠` of two factors on
-the two tensor legs, and `⊠` is itself multiplicative (`TensorProduct.map_convMul_map`
-pushed through `Algebra.TensorProduct.lmul'`). Expanding, the cross terms
-`d₁ ⊠ d₂ + d₂ ⊠ d₁` of the two composite products coincide and cancel in the
-commutator. Commutativity of `B` matters to closure itself, not only to this route:
-over a noncommutative coefficient ring the commutator of counit-valued derivations
-need not satisfy the Leibniz rule, the obstruction being the value commutators
-`⁅d₁ x, d₂ y⁆`.
+The closure proof is composition-level, with no Sweedler-style computation. Multiplication of the
+bialgebra is a coalgebra morphism ({name}`Bialgebra.mulCoalgHom`), so precomposing with it is
+multiplicative into the convolution algebra on $`A \otimes_{R} A`
+({name}`LinearMap.convMul_comp_coalgHom_distrib`). There the Leibniz rule for $`d` reads
+$`d \circ \operatorname{mul} = 1 \boxtimes d + d \boxtimes 1` for the exterior convolution product
+$`\boxtimes` of two factors on the two tensor legs, and $`\boxtimes` is itself multiplicative
+({name}`TensorProduct.map_convMul_map` pushed through {name}`Algebra.TensorProduct.lmul'`).
+Expanding, the cross terms $`d_1 \boxtimes d_2 + d_2 \boxtimes d_1` of the two composite products
+coincide and cancel in the commutator. Commutativity of $`B` matters to closure itself, not only to
+this route: over a noncommutative coefficient ring the commutator of counit-valued derivations need
+not satisfy the Leibniz rule, the obstruction being the value commutators $`[d_1(x), d_2(y)]`.
 
 ## Main declarations
 
-* `Derivation.instBracketCounitAlgebra`, `Derivation.instLieRingCounitAlgebra`, and
-  `Derivation.instLieAlgebraCounitAlgebra`: the `Bracket`, `LieRing`, and `LieAlgebra R` instances
-  on `Derivation R A (Bialgebra.CounitAlgebra R A B)`;
-* `Derivation.coe_bracket`, `Derivation.bracket_apply`: the bracket
+* {forward}`Derivation.instBracketCounitAlgebra`, {forward}`Derivation.instLieRingCounitAlgebra`,
+  and {forward}`Derivation.instLieAlgebraCounitAlgebra`: the {name}`Bracket`, {name}`LieRing`, and
+  {forward_lean}`LieAlgebra R` instances on {name}`Derivation` from $`A` to
+  {name (full := TauCeti.Bialgebra.CounitAlgebra)}`Bialgebra.CounitAlgebra` of $`R`, $`A`, $`B` over
+  $`R`;
+* {forward}`Derivation.coe_bracket`, {forward}`Derivation.bracket_apply`: the bracket
   is the convolution commutator.
-* `Derivation.instIsLieAbelianCounitAlgebra`: the tangent Lie algebra of a commutative
+* {forward}`Derivation.instIsLieAbelianCounitAlgebra`: the tangent Lie algebra of a commutative
   affine monoid is abelian.
 
-No antipode enters: everything is stated over a bialgebra. The bracket and its
-vanishing for cocommutative bialgebras need only commutative semirings `R` and `A`
-and a commutative coefficient ring `B`. The Lie ring and Lie algebra instances assume
-rings `R` and `A` to use Mathlib's additive group structure on derivations. This bracket
-is the convolution commutator; it cannot collide with Mathlib's composition-commutator
-`LieRing (Derivation R A A)`, even at `B = A`: the two carrier types differ in their
-`Module A` instance argument — the coefficient action
-here is through the counit (`a • m = algebraMap R B (counit a) * m`,
-`Bialgebra.CounitAlgebra.algebraMap_apply`), not multiplication — so neither
-elaboration nor instance search can identify the types, and no diamond exists. The
-`CounitAlgebra` suffix also distinguishes their declaration names from Mathlib's
-`Derivation.instBracket`, `Derivation.instLieRing`, and `Derivation.instLieAlgebra`.
+No antipode enters: everything is stated over a bialgebra. The bracket and its vanishing for
+cocommutative bialgebras need only commutative semirings $`R` and $`A` and a commutative coefficient
+ring $`B`. The Lie ring and Lie algebra instances assume rings $`R` and $`A` to use Mathlib's
+additive group structure on derivations. This bracket is the convolution commutator; it cannot
+collide with Mathlib's composition-commutator {name}`LieRing` instance on {name}`Derivation` from
+$`A` to $`A` over $`R`, even at $`B = A`: the two carrier types differ in their
+{forward_lean}`Module A` instance argument — the coefficient action here is through the counit
+($`a \bullet m = \operatorname{algebraMap}(R, B)(\operatorname{counit}(a)) \cdot m`,
+{name (full := TauCeti.Bialgebra.CounitAlgebra.algebraMap_apply)}`Bialgebra.CounitAlgebra.algebraMap_apply`),
+not multiplication — so neither elaboration nor instance search can identify the types, and no
+diamond exists. The {name (full := TauCeti.Bialgebra.CounitAlgebra)}`CounitAlgebra` suffix also
+distinguishes their declaration names from Mathlib's
+{name (scope := "Mathlib.RingTheory.Derivation.Lie")}`Derivation.instBracket`,
+{name (scope := "Mathlib.RingTheory.Derivation.Lie")}`Derivation.instLieRing`, and
+{name (scope := "Mathlib.RingTheory.Derivation.Lie")}`Derivation.instLieAlgebra`.
 -/
 
 public section
@@ -67,8 +74,8 @@ variable {R A B : Type*} [CommSemiring R] [CommSemiring A] [Bialgebra R A]
   [CommRing B] [Algebra R B]
 
 /-- The convolution square of the Leibniz rule: composing a convolution product of two
-derivations with the multiplication of `A` expands into exterior products, with the
-symmetric cross terms `d₁ ⊠ d₂ + d₂ ⊠ d₁` exposed. -/
+derivations with the multiplication of {lean}`A` expands into exterior products, with the
+symmetric cross terms $`d_1 \boxtimes d_2 + d_2 \boxtimes d_1` exposed. -/
 private lemma convMul_comp_mul'
     (d₁ d₂ : Derivation R A (Bialgebra.CounitAlgebra R A B)) :
     toConv ((toConv (↑d₁ : A →ₗ[R] Bialgebra.CounitAlgebra R A B) *

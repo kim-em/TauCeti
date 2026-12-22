@@ -8,34 +8,39 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Weight.TensorProduct
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Representation.Equivariance
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.RootSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoint weight vectors shift the weights of a representation
 
-Let `G = Spec H` be an affine group scheme whose augmentation cotangent space is finite
-projective, `π : H →ₐc[R] R[M]` the coordinate morphism of a homomorphism `D(M) → G` from a
-diagonalizable group, and `V` a representation of `G`. A vector `x` of the adjoint weight space
-`𝔤_α` acts through the differentiated representation by a map sending the weight space `V_μ`
-into `V_{μα}` (characters written multiplicatively). This is the weight shift by which root
-vectors raise and lower weights in highest weight theory.
+Let $`G = \operatorname{Spec} H` be an affine group scheme whose augmentation cotangent space is
+finite projective, $`\pi` a bialgebra homomorphism over $`R` from $`H` to $`R[M]` the coordinate
+morphism of a homomorphism $`D(M) \to G` from a diagonalizable group, and $`V` a representation of
+$`G`. A vector $`x` of the adjoint weight space $`\mathfrak{g}_{\alpha}` acts through the
+differentiated representation by a map sending the weight space $`V_{\mu}` into $`V_{\mu\alpha}`
+(characters written multiplicatively). This is the weight shift by which root vectors raise and
+lower weights in highest weight theory.
 
 It follows from the equivariance of the differentiated action, a morphism of comodules
-`𝔤 ⊗ V → V` (`TauCeti.Comodule.differentialHom`), because weights multiply on tensor products and
-morphisms of comodules preserve weight spaces. The base ring `R` is any commutative ring, `M` any
-commutative group, and `V` any comodule, of any rank.
+$`\mathfrak{g} \otimes V \to V` ({name}`TauCeti.Comodule.differentialHom`), because weights multiply
+on tensor products and morphisms of comodules preserve weight spaces. The base ring $`R` is any
+commutative ring, $`M` any commutative group, and $`V` any comodule, of any rank.
 
 ## Main results
 
-* `Derivation.differential_mem_weightSpace_mul`: a vector of `𝔤_α` sends a vector of weight `μ`
-  to one of weight `μ * α`.
-* `Derivation.map_differential_weightSpace_le`: the same statement for the weight submodules.
-* `Derivation.differential_mem_weightSpace_of_mem_adjointWeightSpace_one`: a vector of the
+* {forward}`Derivation.differential_mem_weightSpace_mul`: a vector of $`\mathfrak{g}_{\alpha}` sends
+  a vector of weight $`\mu` to one of weight $`\mu \cdot \alpha`.
+* {forward}`Derivation.map_differential_weightSpace_le`: the same statement for the weight
+  submodules.
+* {forward}`Derivation.differential_mem_weightSpace_of_mem_adjointWeightSpace_one`: a vector of the
   trivial adjoint weight space preserves every weight space.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §20.1.
-* J. C. Jantzen, *Representations of Algebraic Groups*, Part II, Chapter 1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §20.1.
+* J. C. Jantzen, _Representations of Algebraic Groups_, Part II, Chapter 1.
 -/
 
 public section
@@ -50,9 +55,9 @@ variable [Module.Projective R (Bialgebra.CotangentSpace R H)]
 variable {M : Type*} [CommGroup M]
 variable {V : Type*} [AddCommGroup V] [Module R V] [Comodule R H V]
 
-/-- **Adjoint weight vectors shift weights.** A vector `x` of the adjoint weight space `𝔤_α`
-acts through the differentiated representation by sending a vector of weight `μ` to a vector of
-weight `μ * α`. -/
+/-- *Adjoint weight vectors shift weights.* A vector {lean}`x` of the adjoint weight space
+$`\mathfrak{g}_{\alpha}` acts through the differentiated representation by sending a vector of
+weight {lean}`μ` to a vector of weight $`\mu \cdot \alpha`. -/
 theorem differential_mem_weightSpace_mul {π : H →ₐc[R] MonoidAlgebra R M} {α μ : M}
     {x : Module.Dual R (Bialgebra.CotangentSpace R H)} (hx : x ∈ adjointWeightSpace π α)
     {v : V} (hv : v ∈ DiagonalizableGroup.weightSpace V π.toCoalgHom μ) :
@@ -67,8 +72,8 @@ theorem differential_mem_weightSpace_mul {π : H →ₐc[R] MonoidAlgebra R M} {
   exact DiagonalizableGroup.map_mem_weightSpace π.toCoalgHom Comodule.differentialHom
     (DiagonalizableGroup.tmul_mem_weightSpace_tensor π hx hv)
 
-/-- A vector `x` of the adjoint weight space `𝔤_α` maps the weight submodule `V_μ` into
-`V_{μα}` under the differentiated representation. -/
+/-- A vector {lean}`x` of the adjoint weight space $`\mathfrak{g}_{\alpha}` maps the weight
+submodule $`V_{\mu}` into $`V_{\mu\alpha}` under the differentiated representation. -/
 theorem map_differential_weightSpace_le {π : H →ₐc[R] MonoidAlgebra R M} {α : M}
     {x : Module.Dual R (Bialgebra.CotangentSpace R H)} (hx : x ∈ adjointWeightSpace π α)
     (μ : M) :
@@ -79,8 +84,8 @@ theorem map_differential_weightSpace_le {π : H →ₐc[R] MonoidAlgebra R M} {�
   rintro _ ⟨v, hv, rfl⟩
   exact differential_mem_weightSpace_mul hx hv
 
-/-- A vector of the trivial adjoint weight space `𝔤_1`, on which the diagonalizable group acts
-trivially, preserves every weight space under the differentiated representation. -/
+/-- A vector of the trivial adjoint weight space $`\mathfrak{g}_1`, on which the diagonalizable
+group acts trivially, preserves every weight space under the differentiated representation. -/
 theorem differential_mem_weightSpace_of_mem_adjointWeightSpace_one
     {π : H →ₐc[R] MonoidAlgebra R M} {μ : M}
     {x : Module.Dual R (Bialgebra.CotangentSpace R H)} (hx : x ∈ adjointWeightSpace π 1)

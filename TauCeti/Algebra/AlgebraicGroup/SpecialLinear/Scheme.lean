@@ -9,25 +9,32 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Scheme
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Scheme.Kernel
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Basic
 import TauCeti.CategoryTheory.Comma.Over
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The special linear group scheme
 
-This file presents the special linear group scheme `SLₙ` as the closed subgroup scheme of
-`GeneralLinear.groupScheme R n` cut out by the determinant-one condition.
+This file presents the special linear group scheme $`\operatorname{SL}_n` as the closed subgroup
+scheme of {name (full := TauCeti.GeneralLinear.groupScheme)}`GeneralLinear.groupScheme` applied to
+$`R` and $`n` cut out by the determinant-one condition.
 
 ## Main declarations
 
-* `TauCeti.SpecialLinear.groupScheme`: the special linear group scheme.
-* `TauCeti.SpecialLinear.isAffine_groupScheme`: it is affine.
-* `TauCeti.SpecialLinear.groupSchemeι`: the closed immersion `SLₙ ⟶ GLₙ`.
-* `TauCeti.SpecialLinear.groupSchemePointMulEquiv`: the spectrum-points equivalence for `SLₙ`.
-* `TauCeti.SpecialLinear.schemePointsMulEquiv`: the group of scheme-valued points of `SLₙ` is
-  `Matrix.SpecialLinearGroup (Fin n) A`.
+* {forward}`TauCeti.SpecialLinear.groupScheme`: the special linear group scheme.
+* {forward}`TauCeti.SpecialLinear.isAffine_groupScheme`: it is affine.
+* {forward}`TauCeti.SpecialLinear.groupSchemeι`: the closed immersion
+  $`\operatorname{SL}_n \longrightarrow \operatorname{GL}_n`.
+* {forward}`TauCeti.SpecialLinear.groupSchemePointMulEquiv`: the spectrum-points equivalence for
+  $`\operatorname{SL}_n`.
+* {forward}`TauCeti.SpecialLinear.schemePointsMulEquiv`: the group of scheme-valued points of
+  $`\operatorname{SL}_n` is {name}`Matrix.SpecialLinearGroup` with index type
+  $`\operatorname{Fin}(n)` over $`A`.
 
 ## References
 
-* J. S. Milne, *Basic Theory of Affine Group Schemes*, Chapter IV, §1.7, pp. 49–50.
+* J. S. Milne, _Basic Theory of Affine Group Schemes_, Chapter IV, §1.7, pp. 49–50.
 -/
 
 public section
@@ -45,7 +52,7 @@ variable (R : Type u) [CommRing R] (n : ℕ)
 
 /-- The special linear group scheme obtained by applying relative spectrum to the determinant-one
 coordinate Hopf algebra, which is the kernel Hopf-ideal quotient of
-`GeneralLinear.coordinateHopfAlgebra`. -/
+{name}`GeneralLinear.coordinateHopfAlgebra`. -/
 noncomputable def groupScheme : Grp (Over (Spec (CommRingCat.of R))) :=
   (AlgebraicGeometry.hopfSpec (CommRingCat.of R)).obj
     (Opposite.op (coordinateHopfAlgebra R n))
@@ -155,8 +162,9 @@ noncomputable def schemePointsMulEquiv :
   (groupSchemePointMulEquiv n A).symm.trans
     (pointsMulEquiv (R := R) (A := A) n)
 
-/-- Evaluating the scheme-points equivalence on a point presented by `groupSchemePointMulEquiv`
-gives the determinant-one matrix of the underlying algebra point. -/
+/-- Evaluating the scheme-points equivalence on a point presented by
+{name}`groupSchemePointMulEquiv` gives the determinant-one matrix of the underlying algebra point.
+-/
 @[simp↓]
 theorem schemePointsMulEquiv_groupSchemePointMulEquiv
     (q : WithConv (coordinateHopfAlgebra R n →ₐ[R] A)) :
@@ -198,7 +206,7 @@ private lemma groupSchemePointMulEquiv_comp_groupSchemeι
       (groupSchemePointMulEquiv_apply_left n A) (coordinateMap R n) q
 
 /-- Composing a special-linear scheme point with the named inclusion into the general-linear
-group scheme is Mathlib's canonical inclusion `Matrix.SpecialLinearGroup.toGL`. -/
+group scheme is Mathlib's canonical inclusion {name}`Matrix.SpecialLinearGroup.toGL`. -/
 @[simp]
 theorem schemePointsMulEquiv_comp_groupSchemeι
     (p : (Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of R)) ⟶
@@ -212,8 +220,8 @@ theorem schemePointsMulEquiv_comp_groupSchemeι
   exact pointsMulEquiv_toGL (R := R) (A := A) n q
 
 /-- The scheme-valued point identification is covariantly natural in the value algebra. An
-`R`-algebra map `A → B` becomes precomposition by the reversed spectrum map and acts entrywise on
-the corresponding determinant-one matrix. -/
+{lean}`R`-algebra map $`A \to B` becomes precomposition by the reversed spectrum map and acts
+entrywise on the corresponding determinant-one matrix. -/
 theorem schemePointsMulEquiv_mapValue {B : Type u} [CommRing B] [Algebra R B] (φ : A →ₐ[R] B)
     (p : (Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of R)) ⟶
       (groupScheme R n).X) :

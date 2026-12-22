@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.OneParameter
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.PointConjugation
 
+set_option doc.verso true
+
 /-!
 # Naturality of polynomial exponentials
 
@@ -21,13 +23,13 @@ conjugating a tangent vector and then exponentiating gives the conjugate exponen
 These intrinsic comparisons allow exponential curves to be transported between coordinate
 models without choosing a common matrix realization.
 
-The proofs use `BialgHom.map_leftInvariantDerivation`, `Derivation.map_taylorExp`, and
-the coefficient formula for `TauCeti.Bialgebra.expPointPolynomial`.
+The proofs use {name}`BialgHom.map_leftInvariantDerivation`, {name}`Derivation.map_taylorExp`, and
+the coefficient formula for {name}`TauCeti.Bialgebra.expPointPolynomial`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 10 and 14.
-* G. Freudenburg, *Algebraic Theory of Locally Nilpotent Derivations*, Chapter 1.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 10 and 14.
+* G. Freudenburg, _Algebraic Theory of Locally Nilpotent Derivations_, Chapter 1.
 -/
 
 public section

@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.Representation.UnipotentPoint.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unipotent points and algebraic characters
@@ -23,13 +26,13 @@ finite-type affine group.
 
 ## Main declaration
 
-* `TauCeti.HopfAlgebra.IsUnipotentPoint.apply_groupLike_eq_one`: a unipotent point evaluates
-  every group-like element at one.
+* {forward}`TauCeti.HopfAlgebra.IsUnipotentPoint.apply_groupLike_eq_one`: a unipotent point
+  evaluates every group-like element at one.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
 -/
 
 public section

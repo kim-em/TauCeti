@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Basic
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.FiniteType
 
+set_option doc.verso true
+
 /-!
 # Universe lifting of split-torus coordinate algebras
 
@@ -16,8 +18,8 @@ the two split-torus coordinate Hopf algebras. On points, this identification rea
 coordinate tuple at the lifted indices. This is the adapter used by chosen split maximal tori.
 
 The coordinate construction follows
-`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.MaximalTorus`, using Mathlib's
-`MonoidAlgebra.domCongrBialgEquiv` and `Finsupp.domCongr`.
+{module -checked}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.MaximalTorus`, using Mathlib's
+{name}`MonoidAlgebra.domCongrBialgEquiv` and {name}`Finsupp.domCongr`.
 -/
 
 public section
@@ -28,7 +30,7 @@ universe u v
 
 variable (R : Type u) [CommRing R] (n : ℕ)
 
-/-- Lift the coordinate indices of a rank-`n` split torus to the base ring's universe. -/
+/-- Lift the coordinate indices of a rank-{lean}`n` split torus to the base ring's universe. -/
 noncomputable def uliftCoordinateRingIso :
     (DiagonalizableGroup.coordinateRing R (characterGroup (Fin n))).obj ≅
       (DiagonalizableGroup.coordinateRing R (characterGroup (ULift.{u} (Fin n)))).obj :=

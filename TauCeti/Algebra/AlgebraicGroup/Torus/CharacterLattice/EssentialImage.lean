@@ -10,6 +10,8 @@ import TauCeti.Algebra.AlgebraicGroup.GroupAlgebra.Galois.Torus
 import TauCeti.Algebra.AlgebraicGroup.GroupAlgebra.Galois.GeometricCharacter
 import TauCeti.RepresentationTheory.GaloisLattice.SeparableActionField
 
+set_option doc.verso true
+
 /-!
 # Every Galois lattice is the character lattice of a torus
 
@@ -19,12 +21,14 @@ produces a torus. Its geometric characters recover the given representation, inc
 the absolute-Galois action. Thus the character-lattice functor is essentially surjective
 over every field, including imperfect fields.
 
-The finite extension is `GaloisLatticeCat.separableActionField`; the torus and its
-character comparison use the invariant group-algebra constructions of `GaloisDescent`.
+The finite extension is
+{name (full := TauCeti.GaloisLatticeCat.separableActionField)}`GaloisLatticeCat.separableActionField`;
+the torus and its character comparison use the invariant group-algebra constructions of the Galois
+descent development.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.23 and Corollary 12.24.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.23 and Corollary 12.24.
 -/
 
 public section

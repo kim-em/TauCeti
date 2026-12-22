@@ -10,6 +10,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.LieContainment
 import Mathlib.Algebra.Lie.CartanCriterion
 
+set_option doc.verso true
+
 /-!
 # Recognizing semisimple affine groups by their Lie algebras
 
@@ -19,18 +21,18 @@ holds, so this gives a Lie-algebra criterion for group-theoretic semisimplicity 
 splitting or algebraic-closedness hypothesis. Geometric connectedness is essential: the Lie
 algebra cannot detect an extra finite étale component group.
 
-The sufficient criterion eliminates every connected smooth solvable normal subgroup of the
-geometric fibre. Its tangent ideal lies in the ambient Lie radical, which vanishes by
-Mathlib's Killing-form criterion; the connected zero-tangent theorem then makes the subgroup
-trivial. The converse uses `Solvable.Radical.LieContainment` to identify the group and Lie
-radicals, followed by Cartan's criterion. These results permit recognition from explicit
-tangent matrix calculations.
+The sufficient criterion eliminates every connected smooth solvable normal subgroup of the geometric
+fibre. Its tangent ideal lies in the ambient Lie radical, which vanishes by Mathlib's Killing-form
+criterion; the connected zero-tangent theorem then makes the subgroup trivial. The converse uses
+{module}`TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.LieContainment` to identify the group and
+Lie radicals, followed by Cartan's criterion. These results permit recognition from explicit tangent
+matrix calculations.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §13.
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 10 and 22.
-* Mathlib's `Algebra.Lie.CartanCriterion`: Cartan's criterion.
+* J. E. Humphreys, _Linear Algebraic Groups_, §13.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 10 and 22.
+* Mathlib's {module}`Mathlib.Algebra.Lie.CartanCriterion`: Cartan's criterion.
 -/
 
 public section

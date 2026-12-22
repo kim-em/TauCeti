@@ -11,6 +11,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Torus.Characterization
 public import TauCeti.Algebra.Coalgebra.Comodule.Weight.CompletelyReducible
 import TauCeti.Algebra.Coalgebra.Comodule.Weight.Decomposition
 
+set_option doc.verso true
+
 /-!
 # Connected solvable linearly reductive groups are tori
 
@@ -26,8 +28,8 @@ Hopf algebra, so the group is diagonalizable. Reducedness and connectedness then
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.12, §12.l and §16.a.
-* T. A. Springer, *Linear Algebraic Groups*, Theorem 6.3.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.12, §12.l and §16.a.
+* T. A. Springer, _Linear Algebraic Groups_, Theorem 6.3.1.
 -/
 
 public section

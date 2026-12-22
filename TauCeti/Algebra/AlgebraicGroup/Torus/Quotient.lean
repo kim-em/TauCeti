@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Torus.Characterization
 import TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.Quotient
 
+set_option doc.verso true
+
 /-!
 # Quotients of algebraic tori
 

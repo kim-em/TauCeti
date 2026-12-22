@@ -8,13 +8,16 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.Torus.Maximal
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.CoordinateIso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chosen split maximal tori over a ring
 
-`SplitMaximalTorus R H r` is a closed immersion of the standard rank-`r` split torus into
-the affine group with coordinate algebra `H`, maximal on every geometric fiber. It carries
-the coordinate morphism itself, rather than an existence assertion. The corresponding Hopf
+{forward}`SplitMaximalTorus` of $`R`, $`H` and $`r` is a closed immersion of the standard rank-$`r`
+split torus into the affine group with coordinate algebra $`H`, maximal on every geometric fiber. It
+carries the coordinate morphism itself, rather than an existence assertion. The corresponding Hopf
 ideal and its quotient presentation are recovered from that morphism.
 
 Maximality on geometric fibers is essential: maximality merely among tori over the base
@@ -22,32 +25,36 @@ does not imply this condition. A chosen split maximal torus does not include a p
 trivializations of the root spaces over the base.
 
 Chosen split maximal tori are transported along isomorphisms of coordinate Hopf algebras
-(`SplitMaximalTorus.comapOfIso`) and base-changed along ring maps `R → S`
-(`SplitMaximalTorus.baseChange`). The base-changed torus is cut out by the base change of the
-original defining ideal, and its geometric fibers are geometric fibers of the original torus, so
-a torus chosen over `ℤ` specializes to every commutative ring.
+({forward (full := TauCeti.SplitMaximalTorus.comapOfIso)}`SplitMaximalTorus.comapOfIso`) and
+base-changed along ring maps $`R \to S`
+({forward (full := TauCeti.SplitMaximalTorus.baseChange)}`SplitMaximalTorus.baseChange`). The
+base-changed torus is cut out by the base change of the original defining ideal, and its geometric
+fibers are geometric fibers of the original torus, so a torus chosen over $`\mathbb{Z}` specializes
+to every commutative ring.
 
 ## Main declarations
 
-* `TauCeti.SplitMaximalTorus`: a chosen split maximal torus of an affine group over a ring.
-* `TauCeti.SplitMaximalTorus.ofSurjective`: construction from a surjective map in unlifted
+* {forward}`TauCeti.SplitMaximalTorus`: a chosen split maximal torus of an affine group over a ring.
+* {forward}`TauCeti.SplitMaximalTorus.ofSurjective`: construction from a surjective map in unlifted
   finite-rank coordinates and geometric-fiber maximality of its kernel.
-* `TauCeti.SplitMaximalTorus.comapOfIso`: transport along an isomorphism of coordinate Hopf
+* {forward}`TauCeti.SplitMaximalTorus.comapOfIso`: transport along an isomorphism of coordinate Hopf
   algebras.
-* `TauCeti.SplitMaximalTorus.baseChange`: base change along `R → S`.
-* `TauCeti.SplitMaximalTorus.baseChange_coordinateMap_hom_one_tmul`: the base-changed torus
-  restricts `1 ⊗ h` to the coefficient image of the restriction of `h`.
-* `TauCeti.SplitMaximalTorus.definingIdeal_baseChange`: the base-changed torus is cut out by the
-  base change of the defining ideal.
-* `TauCeti.SplitMaximalTorus.comapOfIso_baseChange_self`, `baseChange_baseChange` and
-  `baseChange_comapOfIso`: base change of tori is trivial along the identity, composes in stages
-  and commutes with transport along isomorphisms.
+* {forward}`TauCeti.SplitMaximalTorus.baseChange`: base change along $`R \to S`.
+* {forward}`TauCeti.SplitMaximalTorus.baseChange_coordinateMap_hom_one_tmul`: the base-changed torus
+  restricts $`1 \otimes h` to the coefficient image of the restriction of $`h`.
+* {forward}`TauCeti.SplitMaximalTorus.definingIdeal_baseChange`: the base-changed torus is cut out
+  by the base change of the defining ideal.
+* {forward}`TauCeti.SplitMaximalTorus.comapOfIso_baseChange_self`,
+  {forward (full := TauCeti.SplitMaximalTorus.baseChange_baseChange)}`baseChange_baseChange` and
+  {forward (full := TauCeti.SplitMaximalTorus.baseChange_comapOfIso)}`baseChange_comapOfIso`: base
+  change of tori is trivial along the identity, composes in stages and commutes with transport along
+  isomorphisms.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes* (2014), Definition 3.2.1 and Example 3.2.3.
+* B. Conrad, _Reductive Group Schemes_ (2014), Definition 3.2.1 and Example 3.2.3.
 * The unlifted-coordinate constructor abstracts the construction in
-  `TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.MaximalTorus`.
+  {module -checked}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.MaximalTorus`.
 -/
 
 public section
@@ -58,12 +65,12 @@ namespace TauCeti
 
 universe u
 
-/-- A parametrized split maximal torus of an affine group over `R`. The coordinate map is
+/-- A parametrized split maximal torus of an affine group over {lean}`R`. The coordinate map is
 surjective, expressing a closed immersion, and its defining ideal is maximal as a torus
 on every geometric fiber. -/
 structure SplitMaximalTorus (R : Type u) [CommRing R]
     (H : CommHopfAlgCat.{u} R) [Algebra.FiniteType R H] (r : ℕ) where
-  /-- Restriction of functions to the chosen rank-`r` split torus. -/
+  /-- Restriction of functions to the chosen rank-{lean}`r` split torus. -/
   coordinateMap : H ⟶
     (DiagonalizableGroup.coordinateRing R (SplitTorus.characterGroup (ULift.{u} (Fin r)))).obj
   /-- The chosen torus is a closed subgroup. -/
@@ -119,7 +126,7 @@ theorem splitTorus_quotient (T : SplitMaximalTorus R H r) :
   rw [splitTorusCommHopfAlgProperty_iff]
   exact ⟨r, ⟨T.coordinateIso.symm⟩⟩
 
-/-- The chosen torus is maximal after extension to any algebraically closed field over `R`. -/
+/-- The chosen torus is maximal after extension to any algebraically closed field over {lean}`R`. -/
 theorem isMaximalTorus_geometricFiber (T : SplitMaximalTorus R H r)
     (k : Type u) [Field k] [Algebra R k] [IsAlgClosed k] :
     HopfIdeal.IsMaximalTorus k (CommHopfAlgCat.baseChange (K := k) H)
@@ -162,7 +169,7 @@ variable (hmax : ∀ (k : Type u) [Field k] [Algebra R k] [IsAlgClosed k],
     HopfIdeal.IsMaximalTorus k (CommHopfAlgCat.baseChange (K := k) H)
       (CommHopfAlgCat.baseChangeHopfIdeal (K := k) (HopfIdeal.kerOfSurjective π.hom hπ)))
 
-/-- The coordinate map of `ofSurjective` is the original map followed by universe lifting. -/
+/-- The coordinate map of {name}`ofSurjective` is the original map followed by universe lifting. -/
 @[simp]
 theorem ofSurjective_coordinateMap :
     (ofSurjective π hπ hmax).coordinateMap =
@@ -181,8 +188,9 @@ section ComapOfIso
 
 variable {L : CommHopfAlgCat.{u} R} [Algebra.FiniteType R L]
 
-/-- Transport of a chosen split maximal torus across an isomorphism `e : H ≅ L` of coordinate
-Hopf algebras: the torus of `L` becomes a torus of `H` by restricting functions along `e`. -/
+/-- Transport of a chosen split maximal torus across an isomorphism $`e : H \cong L` of coordinate
+Hopf algebras: the torus of {lean}`L` becomes a torus of {lean}`H` by restricting functions along
+{lean}`e`. -/
 noncomputable def comapOfIso (T : SplitMaximalTorus R L r) (e : H ≅ L) :
     SplitMaximalTorus R H r where
   coordinateMap := e.hom ≫ T.coordinateMap
@@ -202,7 +210,7 @@ noncomputable def comapOfIso (T : SplitMaximalTorus R L r) (e : H ≅ L) :
     rw [hker, CommHopfAlgCat.baseChangeHopfIdeal_comapOfSurjective]
     exact (T.isMaximalTorus_geometricFiber k).comapOfIso ek
 
-/-- The transported torus has coordinate map `e.hom ≫ T.coordinateMap`. -/
+/-- The transported torus has coordinate map {lean}`e.hom ≫ T.coordinateMap`. -/
 @[simp]
 theorem comapOfIso_coordinateMap (T : SplitMaximalTorus R L r) (e : H ≅ L) :
     (T.comapOfIso e).coordinateMap = e.hom ≫ T.coordinateMap :=
@@ -216,7 +224,7 @@ theorem hom_comapOfIso_coordinateMap (T : SplitMaximalTorus R L r) (e : H ≅ L)
   rw [comapOfIso_coordinateMap, CommHopfAlgCat.hom_comp, CommHopfAlgCat.coe_ofIso]
 
 /-- The defining ideal of the transported torus is the pullback of the original defining ideal
-along `e`. -/
+along {lean}`e`. -/
 @[simp]
 theorem definingIdeal_comapOfIso (T : SplitMaximalTorus R L r) (e : H ≅ L) :
     (T.comapOfIso e).definingIdeal =
@@ -244,8 +252,8 @@ private theorem kerOfSurjective_baseChangeMap_comp (T : SplitMaximalTorus R H r)
         (SplitTorus.characterGroup (ULift.{u} (Fin r)))) T.surjective hT
       (by rw [Iso.refl_inv, Category.id_comp]))).symm
 
-/-- **Base change of a chosen split maximal torus** along `R → S`. Its coordinate map is the
-base change of the original one, read in the standard split-torus coordinates over `S`; its
+/-- *Base change of a chosen split maximal torus* along $`R \to S`. Its coordinate map is the
+base change of the original one, read in the standard split-torus coordinates over {lean}`S`; its
 geometric fibers are geometric fibers of the original torus. -/
 noncomputable def baseChange (T : SplitMaximalTorus R H r) :
     SplitMaximalTorus S (CommHopfAlgCat.baseChange (K := S) H) r where
@@ -276,8 +284,8 @@ theorem baseChange_coordinateMap (T : SplitMaximalTorus R H r) :
           (SplitTorus.characterGroup (ULift.{u} (Fin r)))).hom :=
   (rfl)
 
-/-- The base-changed torus restricts `1 ⊗ h` to the restriction of `h` to the original torus,
-with its coefficients mapped along `R → S`. -/
+/-- The base-changed torus restricts $`1 \otimes h` to the restriction of {lean}`h` to the original
+torus, with its coefficients mapped along $`R \to S`. -/
 theorem baseChange_coordinateMap_hom_one_tmul (T : SplitMaximalTorus R H r) (h : H) :
     (T.baseChange S).coordinateMap.hom (1 ⊗ₜ h) =
       MonoidAlgebra.mapAlgHom _ (Algebra.ofId R S) (T.coordinateMap.hom h) := by
@@ -293,8 +301,8 @@ theorem definingIdeal_baseChange (T : SplitMaximalTorus R H r) :
       CommHopfAlgCat.baseChangeHopfIdeal (K := S) T.definingIdeal :=
   kerOfSurjective_baseChangeMap_comp S T (T.baseChange S).surjective
 
-/-- **Base change along the identity is trivial**: the base change of a torus along `R → R`,
-transported along `H ≅ R ⊗[R] H`, is the original torus. -/
+/-- *Base change along the identity is trivial*: the base change of a torus along $`R \to R`,
+transported along $`H \cong R \otimes_{R} H`, is the original torus. -/
 @[simp]
 theorem comapOfIso_baseChange_self (T : SplitMaximalTorus R H r) :
     (T.baseChange R).comapOfIso (CommHopfAlgCat.baseChangeSelfIso H).symm = T := by
@@ -304,9 +312,9 @@ theorem comapOfIso_baseChange_self (T : SplitMaximalTorus R H r) :
     CommHopfAlgCat.baseChangeSelfIso_inv_apply, baseChange_coordinateMap_hom_one_tmul,
     Algebra.ofId_self, MonoidAlgebra.mapAlgHom_id, AlgHom.id_apply]
 
-/-- **Base change of tori composes in stages**: for a tower `R → S → S'`, base-changing a torus to
-`S` and then to `S'` gives its base change to `S'`, transported along the tower identification
-`S' ⊗[S] (S ⊗[R] H) ≅ S' ⊗[R] H`. -/
+/-- *Base change of tori composes in stages*: for a tower $`R \to S \to S'`, base-changing a torus
+to {lean}`S` and then to {lean}`S'` gives its base change to {lean}`S'`, transported along the tower
+identification $`S' \otimes_{S} (S \otimes_{R} H) \cong S' \otimes_{R} H`. -/
 theorem baseChange_baseChange (S' : Type u) [CommRing S'] [Algebra R S'] [Algebra S S']
     [IsScalarTower R S S'] (T : SplitMaximalTorus R H r) :
     (T.baseChange S).baseChange S' =
@@ -328,8 +336,9 @@ theorem baseChange_baseChange (S' : Type u) [CommRing S'] [Algebra R S'] [Algebr
 
 variable {L : CommHopfAlgCat.{u} R} [Algebra.FiniteType R L]
 
-/-- **Base change commutes with transport along isomorphisms**: base-changing a torus transported
-along `e : H ≅ L` gives the transport of the base-changed torus along the base change of `e`. -/
+/-- *Base change commutes with transport along isomorphisms*: base-changing a torus transported
+along $`e : H \cong L` gives the transport of the base-changed torus along the base change of
+{lean}`e`. -/
 theorem baseChange_comapOfIso (T : SplitMaximalTorus R L r) (e : H ≅ L) :
     (T.comapOfIso e).baseChange S =
       (T.baseChange S).comapOfIso ((CommHopfAlgCat.baseChangeFunctor (K := S)).mapIso e) := by

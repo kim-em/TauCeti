@@ -12,6 +12,9 @@ import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Image
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Image.Smooth
 import TauCeti.Algebra.AlgebraicGroup.Solvable.Reduced
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solvable radicals under quotient homomorphisms
@@ -30,24 +33,24 @@ opposite to the homomorphisms of represented groups.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.IsSolvableRadicalCandidate.comap_of_injective`: the image of a candidate
-  under a schematically dominant homomorphism is a candidate in the target.
-* `TauCeti.FiniteTypeCommHopfAlgCat.solvableRadicalDefiningIdeal_le_comap`: the image of the
-  source radical lies in the target radical.
-* `TauCeti.FiniteTypeCommHopfAlgCat.solvableRadicalDefiningIdeal_eq_augmentation_of_finite_kernel`:
+* {forward}`TauCeti.HopfIdeal.IsSolvableRadicalCandidate.comap_of_injective`: the image of a
+  candidate under a schematically dominant homomorphism is a candidate in the target.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.solvableRadicalDefiningIdeal_le_comap`: the image of
+  the source radical lies in the target radical.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.solvableRadicalDefiningIdeal_eq_augmentation_of_finite_kernel`:
   a dominant homomorphism with finite kernel and trivial target radical has trivial source radical.
-* `TauCeti.FiniteTypeCommHopfAlgCat.solvableRadicalDefiningIdeal_eq_kernelHopfIdeal_of_semisimple`:
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.solvableRadicalDefiningIdeal_eq_kernelHopfIdeal_of_semisimple`:
   a connected smooth solvable kernel with semisimple quotient is the radical.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§6.45--6.46 and 21.10.
-* A. Borel, *Linear Algebraic Groups*, §11.21.
+* J. S. Milne, _Algebraic Groups_ (2017), §§6.45--6.46 and 21.10.
+* A. Borel, _Linear Algebraic Groups_, §11.21.
 
 The kernel criterion follows the existing unipotent-radical argument in
-`TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Reductive.Quotient`, using geometric
-solvability in place of unipotence. The image comparison is stated separately so it also applies
-when the target radical is nontrivial.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Reductive.Quotient`, using
+geometric solvability in place of unipotence. The image comparison is stated separately so it also
+applies when the target radical is nontrivial.
 -/
 
 public section
@@ -65,7 +68,8 @@ variable {H D : FiniteTypeCommHopfAlgCat.{u, u} k} {I : HopfIdeal k H}
 
 /-- The image of a connected normal smooth solvable subgroup under a schematically dominant
 homomorphism is a connected normal smooth solvable subgroup of the target. Coordinate arrows
-reverse: injectivity of `f : D ⟶ H` expresses dominance of `Spec H ⟶ Spec D`. -/
+reverse: injectivity of $`f : D \longrightarrow H` expresses dominance of
+$`\operatorname{Spec} H \longrightarrow \operatorname{Spec} D`. -/
 theorem comap_of_injective (hI : IsSolvableRadicalCandidate H I)
     (f : D.obj ⟶ H.obj) (hf : Function.Injective f.hom) :
     IsSolvableRadicalCandidate D (I.comap f.hom) := by

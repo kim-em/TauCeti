@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.UnitGroup.Points
 import Mathlib.RingTheory.Localization.BaseChange
 import Mathlib.RingTheory.TensorProduct.MvPolynomial
 
+set_option doc.verso true
+
 /-!
 # Scalar extension of the coordinate ring of units
 

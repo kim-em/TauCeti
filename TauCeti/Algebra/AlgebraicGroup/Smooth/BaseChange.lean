@@ -9,35 +9,42 @@ public import TauCeti.Algebra.AlgebraicGroup.FiniteType.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.Smooth.CommHopfAlgCat
 import Mathlib.RingTheory.Etale.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of affine groups and closed subgroups under base change
 
 Smoothness of a bundled finite-type coordinate Hopf algebra after base change gives smoothness of
-its underlying tensor-product algebra (`FiniteTypeCommHopfAlgCat.smooth_baseChange_obj`), matching
-the hypothesis of faithfully flat smoothness descent.
+its underlying tensor-product algebra
+({forward (full := TauCeti.FiniteTypeCommHopfAlgCat.smooth_baseChange_obj)}`FiniteTypeCommHopfAlgCat.smooth_baseChange_obj`),
+matching the hypothesis of faithfully flat smoothness descent.
 
-Likewise, a closed subgroup cut out by a Hopf ideal `J` is smooth exactly when the closed subgroup
-cut out by its base change `J_K` along a faithfully flat extension `k → K` is smooth. The
-coordinate quotient of `J_K` is identified with the base change of the coordinate quotient of `J`
-by `CommHopfAlgCat.quotientBaseChangeIso`. Smoothness is preserved by base change, and descends
-along the faithfully flat extension by Mathlib's
-`Algebra.Smooth.of_smooth_tensorProduct_of_faithfullyFlat`.
+Likewise, a closed subgroup cut out by a Hopf ideal $`J` is smooth exactly when the closed subgroup
+cut out by its base change $`J_K` along a faithfully flat extension $`k \to K` is smooth. The
+coordinate quotient of $`J_K` is identified with the base change of the coordinate quotient of $`J`
+by
+{name (full := TauCeti.CommHopfAlgCat.quotientBaseChangeIso)}`CommHopfAlgCat.quotientBaseChangeIso`.
+Smoothness is preserved by base change, and descends along the faithfully flat extension by
+Mathlib's {name}`Algebra.Smooth.of_smooth_tensorProduct_of_faithfullyFlat`.
 
 ## Main declarations
 
-* `TauCeti.smoothCommHopfAlgProperty_quotient_baseChange_iff`: smoothness of a closed subgroup is
-  equivalent to smoothness of its faithfully flat base change.
-* `TauCeti.FiniteTypeCommHopfAlgCat.smooth_baseChange_obj`: smoothness of `baseChange H` gives
-  smoothness of `K ⊗[k] H.obj`.
-* `TauCeti.FiniteTypeCommHopfAlgCat.smooth_baseChange_of_obj`: conversely, smoothness of
-  `K ⊗[k] H.obj` gives smoothness of `baseChange H`.
-* `TauCeti.FiniteTypeCommHopfAlgCat.smooth_baseChange_iff`: smoothness of a finite-type affine
-  group scheme is equivalent to smoothness of its faithfully flat base change.
+* {forward}`TauCeti.smoothCommHopfAlgProperty_quotient_baseChange_iff`: smoothness of a closed
+  subgroup is equivalent to smoothness of its faithfully flat base change.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.smooth_baseChange_obj`: smoothness of
+  $`\operatorname{baseChange}(H)` gives smoothness of the base change
+  $`K \otimes_k \operatorname{obj}(H)`.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.smooth_baseChange_of_obj`: conversely, smoothness of
+  the base change $`K \otimes_k \operatorname{obj}(H)` gives smoothness of
+  $`\operatorname{baseChange}(H)`.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.smooth_baseChange_iff`: smoothness of a finite-type
+  affine group scheme is equivalent to smoothness of its faithfully flat base change.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §1.g.
+* J. S. Milne, _Algebraic Groups_ (2017), §1.g.
 -/
 
 public section
@@ -54,8 +61,8 @@ section Quotient
 variable {k : Type u} {K : Type w} [CommRing k] [CommRing K] [Algebra k K]
 variable {H : _root_.CommHopfAlgCat.{v} k}
 
-/-- Along a faithfully flat extension `k → K`, the closed subgroup cut out by a Hopf ideal `J` is
-smooth exactly when the closed subgroup cut out by its base change `J_K` is smooth. -/
+/-- Along a faithfully flat extension $`k \to K`, the closed subgroup cut out by a Hopf ideal
+{lean}`J` is smooth exactly when the closed subgroup cut out by its base change $`J_K` is smooth. -/
 theorem smoothCommHopfAlgProperty_quotient_baseChange_iff [Module.FaithfullyFlat k K]
     (J : HopfIdeal k H) :
     smoothCommHopfAlgProperty K
@@ -83,16 +90,16 @@ namespace FiniteTypeCommHopfAlgCat
 
 variable {k : Type u} {K : Type w} [CommRing k] [CommRing K] [Algebra k K]
 
-/-- Smoothness of the bundled finite-type base change `K ⊗[k] H` gives smoothness of the underlying
-tensor-product `K`-algebra `K ⊗[k] H.obj`. -/
+/-- Smoothness of the bundled finite-type base change $`K \otimes_{k} H` gives smoothness of the
+underlying tensor-product {lean}`K`-algebra {lean}`K ⊗[k] H.obj`. -/
 theorem smooth_baseChange_obj {H : FiniteTypeCommHopfAlgCat.{u, v} k}
     (hH : Algebra.Smooth K (baseChange (K := K) H)) :
     Algebra.Smooth K (K ⊗[k] H.obj) := by
   let _ : Algebra.Smooth K (CommHopfAlgCat.baseChange (K := K) H.obj) := hH
   exact Algebra.Smooth.of_equiv (CommHopfAlgCat.baseChangeAlgEquiv (K := K) H.obj)
 
-/-- Smoothness of the underlying tensor-product `K`-algebra `K ⊗[k] H.obj` gives smoothness of the
-bundled finite-type base change `K ⊗[k] H`. -/
+/-- Smoothness of the underlying tensor-product {lean}`K`-algebra {lean}`K ⊗[k] H.obj` gives
+smoothness of the bundled finite-type base change $`K \otimes_{k} H`. -/
 theorem smooth_baseChange_of_obj {H : FiniteTypeCommHopfAlgCat.{u, v} k}
     (hH : Algebra.Smooth K (K ⊗[k] H.obj)) :
     Algebra.Smooth K (baseChange (K := K) H) := by

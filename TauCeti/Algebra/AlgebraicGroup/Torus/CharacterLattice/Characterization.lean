@@ -10,6 +10,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Torus.Characterization
 import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.CharacterLattice.Torsion
 import TauCeti.Algebra.Group.Equiv.Pow
 
+set_option doc.verso true
+
 /-!
 # Detecting tori by geometric characters
 
@@ -19,7 +21,7 @@ algebraic closure. No perfectness assumption on the ground field is needed.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §12.d.
+* J. S. Milne, _Algebraic Groups_ (2017), §12.d.
 -/
 
 public section

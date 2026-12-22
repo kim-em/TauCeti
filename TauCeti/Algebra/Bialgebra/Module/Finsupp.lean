@@ -8,19 +8,22 @@ module
 public import TauCeti.Algebra.Bialgebra.Module.TensorProduct
 public import Mathlib.LinearAlgebra.DirectSum.Finsupp
 
+set_option doc.verso true
+
 /-!
 # Coproduct tensors and finitely supported functions
 
-Tensoring a module of finitely supported functions `ι →₀ M` over a bialgebra distributes over
-the index type, compatibly with the coproduct action. In particular a coproduct tensor product
-with a free module `ι →₀ H` is a direct sum of copies of the tensor product with `H`. This is
-the step that reduces statements about tensor products with arbitrary projective modules to
-the regular module.
+Tensoring a module of finitely supported functions $`\iota \to_0 M` over a bialgebra distributes
+over the index type, compatibly with the coproduct action. In particular a coproduct tensor product
+with a free module $`\iota \to_0 H` is a direct sum of copies of the tensor product with $`H`. This
+is the step that reduces statements about tensor products with arbitrary projective modules to the
+regular module.
 
-The underlying equivalences are Mathlib's `TensorProduct.finsuppLeft` and
-`TensorProduct.finsuppRight`. The inverse comparisons are sums of tensor products of the
-insertions `Finsupp.lsingle`, which makes them `H`-linear. The finite-product analogues are
-`TauCeti.BialgebraModule.piLeft` and `TauCeti.BialgebraModule.piRight`.
+The underlying equivalences are Mathlib's {name}`TensorProduct.finsuppLeft` and
+{name}`TensorProduct.finsuppRight`. The inverse comparisons are sums of tensor products of the
+insertions {name}`Finsupp.lsingle`, which makes them $`H`-linear. The finite-product analogues are
+{name (scope := "TauCeti.Algebra.Bialgebra.Module.Pi")}`TauCeti.BialgebraModule.piLeft` and
+{name (scope := "TauCeti.Algebra.Bialgebra.Module.Pi")}`TauCeti.BialgebraModule.piRight`.
 -/
 
 public noncomputable section
@@ -74,7 +77,7 @@ left factor. -/
     rw [hs, LinearEquiv.apply_symm_apply]
     by_cases hji : j = i <;> simp [hji]
 
-/-- Each coordinate of `finsuppLeft` is the tensor product of the corresponding evaluation
+/-- Each coordinate of {name}`finsuppLeft` is the tensor product of the corresponding evaluation
 with the identity. -/
 theorem finsuppLeft_apply (x : Tensor R H (ι →₀ M) N) (i : ι) :
     finsuppLeft R H ι M N x i = tensorMap R H (FunLike.evalLinearMap _ _ i) LinearMap.id x := by
@@ -127,7 +130,7 @@ right factor. -/
     rw [hs, LinearEquiv.apply_symm_apply]
     by_cases hji : j = i <;> simp [hji]
 
-/-- Each coordinate of `finsuppRight` is the tensor product of the identity with the
+/-- Each coordinate of {name}`finsuppRight` is the tensor product of the identity with the
 corresponding evaluation. -/
 theorem finsuppRight_apply (x : Tensor R H N (ι →₀ M)) (i : ι) :
     finsuppRight R H ι M N x i = tensorMap R H LinearMap.id (FunLike.evalLinearMap _ _ i) x := by

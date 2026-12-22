@@ -7,41 +7,49 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.FunctorOfPoints
 public import TauCeti.Algebra.Bialgebra.ComoduleAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arrows between the points of a comodule algebra
 
-Let `H` be a bialgebra and let `A` be a commutative right `H`-comodule algebra. For commutative `H`,
-the affine monoid scheme `G = Spec H` acts on `X = Spec A`. Let `S` and `T` be commutative
-`A`-algebras, that is, points of `X`. A `PointHom R H A S T` is an `R`-algebra morphism `φ : S → T`
-with a point `g : H → T` of `G`, such that
+Let $`H` be a bialgebra and let $`A` be a commutative right $`H`-comodule algebra. For commutative
+$`H`, the affine monoid scheme $`G = \operatorname{Spec} H` acts on $`X = \operatorname{Spec} A`.
+Let $`S` and $`T` be commutative $`A`-algebras, that is, points of $`X`. A
+{forward}`TauCeti.ComoduleAlgebra.PointHom` $`R\ H\ A\ S\ T` is an $`R`-algebra morphism
+$`\varphi : S \to T` with a point $`g : H \to T` of $`G`, such that
 
-`φ (a) = ∑ a₀ * g (a₁)` for all `a` in `A`.
+$`\varphi(a) = \sum a_0 \cdot g(a_1)` for all $`a` in $`A`.
 
-So `g` moves the point of `T` to the composite of the point of `S` with `φ`. These are the arrows of
-the action category over varying rings. If `H` is a Hopf algebra, then an arrow with a bijective `φ`
-is invertible, so the arrows with `φ = id` form the action groupoid. Such an arrow is a point of `G`
-that moves one `T`-valued point of `X` to another one. For `S = T` with the same point
-`q : A → T`, the arrows with `φ = id` are the elements of the stabilizer of `q`. An arrow with a
-general endomorphism `φ` of `T` is a point `g` that moves `q` to `φ ∘ q`.
+So $`g` moves the point of $`T` to the composite of the point of $`S` with $`\varphi`. These are the
+arrows of the action category over varying rings. If $`H` is a Hopf algebra, then an arrow with a
+bijective $`\varphi` is invertible, so the arrows with $`\varphi = id` form the action groupoid.
+Such an arrow is a point of $`G` that moves one $`T`-valued point of $`X` to another one. For
+$`S = T` with the same point $`q : A \to T`, the arrows with $`\varphi = id` are the elements of the
+stabilizer of $`q`. An arrow with a general endomorphism $`\varphi` of $`T` is a point $`g` that
+moves $`q` to $`\varphi \circ q`.
 
 ## Main definitions
 
-* `TauCeti.ComoduleAlgebra.PointHom`: an arrow between two points.
-* `TauCeti.ComoduleAlgebra.PointHom.refl`, `TauCeti.ComoduleAlgebra.PointHom.trans`: the identity
-  and the composition `(φ, g) ≫ (ψ, k) = (ψ ∘ φ, k * (ψ ∘ g))`.
-* `TauCeti.ComoduleAlgebra.PointHom.symm`: for a Hopf algebra `H` and a bijective `φ`, the inverse
-  arrow.
-* `TauCeti.ComoduleAlgebra.PointHom.universal`: the arrow from `A` to `A ⊗[R] H` given by the
-  coaction.
-* `TauCeti.ComoduleAlgebra.PointHom.ofAlgHom`: the arrow of a morphism of `A`-algebras, with the
-  unit point of `G`. It is the change of the ring of a point, for example to a geometric point.
-* `TauCeti.ComoduleAlgebra.stabilizer`: the stabilizer of a point `A → T`, a submonoid of the points
-  of `H` with values in `T`, and `TauCeti.ComoduleAlgebra.PointHom.ofStabilizer`: its arrows.
+* {forward}`TauCeti.ComoduleAlgebra.PointHom`: an arrow between two points.
+* {forward}`TauCeti.ComoduleAlgebra.PointHom.refl`,
+  {forward}`TauCeti.ComoduleAlgebra.PointHom.trans`: the identity and the composition
+  $`(\varphi, g) \gg (\psi, k) = (\psi \circ \varphi, k \cdot (\psi \circ g))`.
+* {forward}`TauCeti.ComoduleAlgebra.PointHom.symm`: for a Hopf algebra $`H` and a bijective
+  $`\varphi`, the inverse arrow.
+* {forward}`TauCeti.ComoduleAlgebra.PointHom.universal`: the arrow from $`A` to $`A \otimes_{R} H`
+  given by the coaction.
+* {forward}`TauCeti.ComoduleAlgebra.PointHom.ofAlgHom`: the arrow of a morphism of $`A`-algebras,
+  with the unit point of $`G`. It is the change of the ring of a point, for example to a geometric
+  point.
+* {forward}`TauCeti.ComoduleAlgebra.stabilizer`: the stabilizer of a point $`A \to T`, a submonoid
+  of the points of $`H` with values in $`T`, and
+  {forward}`TauCeti.ComoduleAlgebra.PointHom.ofStabilizer`: its arrows.
 
 ## References
 
-* P. Deligne, *Catégories tannakiennes*, The Grothendieck Festschrift II, 1990, §1.6, for groupoids
+* P. Deligne, _Catégories tannakiennes_, The Grothendieck Festschrift II, 1990, §1.6, for groupoids
   that act on a scheme.
 -/
 
@@ -61,7 +69,8 @@ section Eval
 variable [Semiring H] [Bialgebra R H] [Semiring A] [Algebra R A] [ComoduleAlgebra R H A]
   [CommSemiring T] [Algebra R T]
 
-/-- The action on points is associative: `∑ (a₀₀ * g (a₀₁)) * k (a₁) = ∑ a₀ * (g * k) (a₁)`. -/
+/-- The action on points is associative:
+$`\sum (a_{00} \cdot g(a_{01})) \cdot k(a_1) = \sum a_0 \cdot (g * k)(a_1)`. -/
 theorem productMap_productMap_comp_coact (q : A →ₐ[R] T) (g k : H →ₐ[R] T) (a : A) :
     productMap ((productMap q g).comp (coactAlgHom R H A)) k (coact (R := R) (C := H) a) =
       productMap q (toConv g * toConv k).ofConv (coact (R := R) (C := H) a) := by
@@ -90,7 +99,7 @@ theorem productMap_productMap_comp_coact (q : A →ₐ[R] T) (g k : H →ₐ[R] 
   exact congrArg (productMap q (Algebra.TensorProduct.lift g k fun _ _ ↦ .all _ _))
     (LinearMap.congr_fun (Comodule.coassoc (R := R) (C := H) (M := A)) a)
 
-/-- The unit of the monoid of points fixes each point: `∑ a₀ * ε (a₁) = a`. -/
+/-- The unit of the monoid of points fixes each point: $`\sum a_0 \cdot \varepsilon(a_1) = a`. -/
 theorem productMap_one_coact (q : A →ₐ[R] T) (a : A) :
     productMap q (1 : WithConv (H →ₐ[R] T)).ofConv (coact (R := R) (C := H) a) = q a := by
   have h (z : A ⊗[R] H) : productMap q (1 : WithConv (H →ₐ[R] T)).ofConv z =
@@ -116,8 +125,9 @@ variable {R H A T : Type*} [CommSemiring R] [Semiring H] [Bialgebra R H]
   [CommSemiring A] [Algebra R A] [ComoduleAlgebra R H A] [CommSemiring T] [Algebra R T]
 
 variable (R H A T) in
-/-- The stabilizer of the point `A → T` of a comodule algebra: the points `g` of `H` with values in
-`T` such that `∑ a₀ * g (a₁) = a` in `T` for all `a` in `A`. -/
+/-- The stabilizer of the point $`A \to T` of a comodule algebra: the points $`g` of {lean}`H` with
+values in {lean}`T` such that $`\sum a_0 \cdot g(a_1) = a` in {lean}`T` for all $`a` in {lean}`A`.
+-/
 noncomputable def stabilizer [Algebra A T] [IsScalarTower R A T] :
     Submonoid (WithConv (H →ₐ[R] T)) where
   carrier := {g | ∀ a, productMap (IsScalarTower.toAlgHom R A T) g.ofConv
@@ -141,17 +151,18 @@ theorem mem_stabilizer [Algebra A T] [IsScalarTower R A T] {g : WithConv (H →�
 end Stabilizer
 
 variable (R H A S T) in
-/-- An arrow from the point `A → S` to the point `A → T` of a comodule algebra `A`: an algebra
-morphism `φ : S → T` and a point `g : H → T` with `φ (a) = ∑ a₀ * g (a₁)` for all `a` in `A`. -/
+/-- An arrow from the point $`A \to S` to the point $`A \to T` of a comodule algebra {lean}`A`: an
+algebra morphism $`\varphi : S \to T` and a point $`g : H \to T` with
+$`\varphi(a) = \sum a_0 \cdot g(a_1)` for all $`a` in {lean}`A`. -/
 @[ext]
 structure PointHom [Semiring H] [Bialgebra R H] [CommSemiring A] [Algebra R A]
     [ComoduleAlgebra R H A] [CommSemiring S] [Algebra R S] [Algebra A S]
     [CommSemiring T] [Algebra R T] [Algebra A T] [IsScalarTower R A T] where
   /-- The morphism of the rings of the two points. -/
   toAlgHom : S →ₐ[R] T
-  /-- The `T`-valued point of `G = Spec H`. -/
+  /-- The {lean}`T`-valued point of $`G = \operatorname{Spec} H`. -/
   point : H →ₐ[R] T
-  /-- The point of `G` moves the point of `T` to the image of the point of `S`. -/
+  /-- The point of $`G` moves the point of {lean}`T` to the image of the point of {lean}`S`. -/
   toAlgHom_algebraMap (a : A) : toAlgHom (algebraMap A S a) =
     productMap (IsScalarTower.toAlgHom R A T) point (coact (R := R) (C := H) a)
 
@@ -167,7 +178,8 @@ variable [Semiring H] [Bialgebra R H] [CommSemiring A] [Algebra R A] [ComoduleAl
   [CommSemiring U] [Algebra R U] [Algebra A U] [IsScalarTower R A U]
 
 variable (R H A S) in
-/-- The identity arrow of a point: the identity of `S` and the unit of the monoid of points. -/
+/-- The identity arrow of a point: the identity of {lean}`S` and the unit of the monoid of points.
+-/
 noncomputable def refl : PointHom R H A S S where
   toAlgHom := AlgHom.id R S
   point := (1 : WithConv (H →ₐ[R] S)).ofConv
@@ -181,7 +193,8 @@ theorem refl_toAlgHom : (refl R H A S).toAlgHom = AlgHom.id R S :=
 theorem refl_point : (refl R H A S).point = (1 : WithConv (H →ₐ[R] S)).ofConv :=
   (rfl)
 
-/-- The composite of two arrows: `(φ, g)` followed by `(ψ, k)` is `(ψ ∘ φ, k * (ψ ∘ g))`. -/
+/-- The composite of two arrows: $`(\varphi, g)` followed by $`(\psi, k)` is
+$`(\psi \circ \varphi, k \cdot (\psi \circ g))`. -/
 noncomputable def trans (x : PointHom R H A S T) (y : PointHom R H A T U) : PointHom R H A S U where
   toAlgHom := y.toAlgHom.comp x.toAlgHom
   point := (toConv y.point * toConv (y.toAlgHom.comp x.point)).ofConv
@@ -230,7 +243,8 @@ theorem trans_assoc {V : Type*} [CommSemiring V] [Algebra R V] [Algebra A V] [Is
   rw [AlgHom.comp_convMul_distrib, toConv_ofConv, mul_assoc, AlgHom.comp_assoc]
 
 variable (R H) in
-/-- The arrow of a morphism `ψ : S → T` of `A`-algebras, with the unit of the monoid of points. -/
+/-- The arrow of a morphism $`\psi : S \to T` of {lean}`A`-algebras, with the unit of the monoid of
+points. -/
 noncomputable def ofAlgHom (ψ : S →ₐ[A] T) : PointHom R H A S T where
   toAlgHom := ψ.restrictScalars R
   point := (1 : WithConv (H →ₐ[R] T)).ofConv
@@ -267,7 +281,8 @@ theorem ofStabilizer_point (g : stabilizer R H A T) : (ofStabilizer g).point = g
 theorem ofStabilizer_one : ofStabilizer (1 : stabilizer R H A T) = refl R H A T :=
   PointHom.ext rfl rfl
 
-/-- The arrow of a product `g * k` is the arrow of `k` followed by the arrow of `g`. -/
+/-- The arrow of a product $`g \cdot k` is the arrow of {lean}`k` followed by the arrow of
+{lean}`g`. -/
 theorem ofStabilizer_mul (g k : stabilizer R H A T) :
     ofStabilizer (g * k) = (ofStabilizer k).trans (ofStabilizer g) := by
   refine PointHom.ext (AlgHom.id_comp _).symm ?_
@@ -275,8 +290,9 @@ theorem ofStabilizer_mul (g k : stabilizer R H A T) :
     ofStabilizer_point, toConv_ofConv, toConv_ofConv, Submonoid.coe_mul]
 
 variable (R H A) in
-/-- The universal arrow, from the point `id : A → A` to the point `a ↦ a ⊗ 1` of `A ⊗[R] H`. Its
-algebra morphism is the coaction, and its point of `G` is `h ↦ 1 ⊗ h`. -/
+/-- The universal arrow, from the point $`id : A \to A` to the point $`a \mapsto a \otimes 1` of
+$`A \otimes_{R} H`. Its algebra morphism is the coaction, and its point of $`G` is
+$`h \mapsto 1 \otimes h`. -/
 noncomputable def universal {H : Type*} [CommSemiring H] [Bialgebra R H] [ComoduleAlgebra R H A] :
     PointHom R H A A (A ⊗[R] H) where
   toAlgHom := coactAlgHom R H A
@@ -304,8 +320,9 @@ variable [Semiring H] [HopfAlgebra R H] [CommSemiring A] [Algebra R A] [Comodule
   [CommSemiring S] [Algebra R S] [Algebra A S] [IsScalarTower R A S]
   [CommSemiring T] [Algebra R T] [Algebra A T] [IsScalarTower R A T]
 
-/-- The inverse of an arrow `(φ, g)` with a bijective `φ`: it is `(φ⁻¹, φ⁻¹ ∘ g⁻¹)` for the inverse
-`g⁻¹ = g ∘ antipode` of `g` in the group of points of `H`. -/
+/-- The inverse of an arrow $`(\varphi, g)` with a bijective $`\varphi`: it is
+$`(\varphi^{-1}, \varphi^{-1} \circ g^{-1})` for the inverse
+$`g^{-1} = g \circ \operatorname{antipode}` of $`g` in the group of points of {lean}`H`. -/
 noncomputable def symm (x : PointHom R H A S T) (hx : Function.Bijective x.toAlgHom) :
     PointHom R H A T S where
   toAlgHom := (AlgEquiv.ofBijective x.toAlgHom hx).symm

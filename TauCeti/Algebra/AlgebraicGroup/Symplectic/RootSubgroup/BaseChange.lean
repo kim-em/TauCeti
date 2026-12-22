@@ -9,14 +9,16 @@ public import TauCeti.Algebra.AlgebraicGroup.Symplectic.RootSubgroup.Adjoint
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.Tangent.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.CoordinateBaseChange
 
+set_option doc.verso true
+
 /-!
 # Base change of symplectic root subgroups
 
-The canonical coordinate-Hopf-algebra identifications for `Sp₂ₘ` and `𝔾ₐ` carry
-scalar extension of every normalized symplectic root map to the root map constructed
-over the new base. This includes both long-root families and all three short-root
-families. In particular, the integral root maps retain their parameter and signs in
-positive characteristic and over nonreduced rings. No flatness assumption is needed.
+The canonical coordinate-Hopf-algebra identifications for $`\operatorname{Sp}_{2m}` and
+$`\mathbb{G}_a` carry scalar extension of every normalized symplectic root map to the root map
+constructed over the new base. This includes both long-root families and all three short-root
+families. In particular, the integral root maps retain their parameter and signs in positive
+characteristic and over nonreduced rings. No flatness assumption is needed.
 
 This supplies the root-map compatibility used when transporting symplectic pinnings
 between bases.
@@ -25,10 +27,11 @@ so the chosen root-space generators agree under geometric base change.
 
 ## References
 
-* `SpecialLinear.RootSubgroup.BaseChange`, `GeneralLinear.Root.BaseChange`, and
-  `SpecialLinear.Root.BaseChange`: the corresponding root-map and root-vector comparisons.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* J. S. Milne, *Algebraic Groups* (2017), §§21 and 24.6.
+* the module SpecialLinear.RootSubgroup.BaseChange, the module GeneralLinear.Root.BaseChange, and
+  {module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Root.BaseChange`: the
+  corresponding root-map and root-vector comparisons.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §§21 and 24.6.
 -/
 
 public section
@@ -43,8 +46,8 @@ universe u v
 variable (R : Type u) (K : Type max u v) [CommRing R] [CommRing K] [Algebra R K]
 variable {m : ℕ}
 
-/-- Every normalized symplectic root map commutes with arbitrary base extension,
-under the canonical coordinate-algebra identifications of `Sp₂ₘ` and `𝔾ₐ`. -/
+/-- Every normalized symplectic root map commutes with arbitrary base extension, under the canonical
+coordinate-algebra identifications of $`\operatorname{Sp}_{2m}` and $`\mathbb{G}_a`. -/
 -- Instantiate the ring arguments when rewriting: the extension ring has a `max` universe.
 @[reassoc]
 theorem baseChangeMap_rootSubgroupCoordinateMap_comp_baseChangeIso_hom

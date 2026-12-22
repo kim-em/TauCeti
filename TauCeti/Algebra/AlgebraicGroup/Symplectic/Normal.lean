@@ -13,13 +13,15 @@ import TauCeti.Algebra.AlgebraicGroup.Symplectic.Smooth
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Simple
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
 
+set_option doc.verso true
+
 /-!
 # Proper normal subgroups of the symplectic group
 
 Over a field, every proper reduced closed normal subgroup of the standard symplectic group
 is central. In characteristic zero this applies to every closed normal subgroup by Cartier's
 theorem. In positive rank the scheme-theoretic center is the group of square roots of unity
-(`TauCeti.Symplectic.centerCoordinateIsoGroupAlgebra`).
+({name}`TauCeti.Symplectic.centerCoordinateIsoGroupAlgebra`).
 
 Over the algebraic closure the group of points of a proper normal subgroup is proper and normal.
 The symplectic group over this infinite field is perfect. Its action on projective space shows
@@ -29,8 +31,8 @@ containment of the whole subgroup scheme in the center.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 24, the symplectic groups.
-* D. E. Taylor, *The Geometry of the Classical Groups* (1992), Chapter 8.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 24, the symplectic groups.
+* D. E. Taylor, _The Geometry of the Classical Groups_ (1992), Chapter 8.
 -/
 
 public section

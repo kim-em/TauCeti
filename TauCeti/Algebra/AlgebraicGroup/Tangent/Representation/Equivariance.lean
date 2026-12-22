@@ -7,21 +7,26 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Differential
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Representation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differentiated action is equivariant for the adjoint representation
 
-Let `G = Spec H` be an affine group scheme over a commutative ring `R` whose augmentation
-cotangent space is finite projective, so that its Lie algebra `𝔤` is the dual of the cotangent
-space with the adjoint comodule, and let `V` be a representation of `G`. The differentiated
-action `𝔤 × V → V` satisfies `g · (X · v) = (Ad(g) X) · (g · v)` for every point `g` of `G`:
-it is a morphism of representations `𝔤 ⊗ V → V`, where `𝔤 ⊗ V` carries the diagonal action.
-This file proves the statement in coordinates, as a morphism of comodules
-(`TauCeti.Comodule.differentialHom`).
+Let $`G = \operatorname{Spec} H` be an affine group scheme over a commutative ring $`R` whose
+augmentation cotangent space is finite projective, so that its Lie algebra $`\mathfrak{g}` is the
+dual of the cotangent space with the adjoint comodule, and let $`V` be a representation of $`G`. The
+differentiated action $`\mathfrak{g} \times V \to V` satisfies
+$`g \cdot (X \cdot v) = (\operatorname{Ad}(g) X) \cdot (g \cdot v)` for every point $`g` of $`G`: it
+is a morphism of representations $`\mathfrak{g} \otimes V \to V`, where $`\mathfrak{g} \otimes V`
+carries the diagonal action. This file proves the statement in coordinates, as a morphism of
+comodules ({forward}`TauCeti.Comodule.differentialHom`).
 
 The coordinate form of the adjoint coaction that the proof uses is the conjugation formula
-`Derivation.matrixCoefficient_eval_adjointComodule`: evaluating the adjoint coaction of `x`
-at `f ∈ H` gives `∑ f₁ x(f₂) S(f₃)`, the convolution `id ⋆ x ⋆ S` evaluated at `f`.
+{forward}`Derivation.matrixCoefficient_eval_adjointComodule`: evaluating the adjoint coaction of
+$`x` at $`f \in H` gives $`\sum f_1 \, x(f_2) \, S(f_3)`, the convolution
+$`\operatorname{id} \star x \star S` evaluated at $`f`.
 
 A morphism of comodules preserves the weight spaces of a diagonalizable subgroup, so the
 equivariance is what makes the Lie algebra act on weight spaces by shifting the weights by the
@@ -29,15 +34,15 @@ roots.
 
 ## Main declarations
 
-* `Derivation.matrixCoefficient_eval_adjointComodule`: the adjoint coaction as convolution
+* {forward}`Derivation.matrixCoefficient_eval_adjointComodule`: the adjoint coaction as convolution
   conjugation by the universal point.
-* `TauCeti.Comodule.differentialHom`: the differentiated action as a morphism of comodules
-  `𝔤 ⊗ V → V`.
+* {forward}`TauCeti.Comodule.differentialHom`: the differentiated action as a morphism of comodules
+  $`\mathfrak{g} \otimes V \to V`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 10.
-* J. C. Jantzen, *Representations of Algebraic Groups*, Part I, Chapter 7.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 10.
+* J. C. Jantzen, _Representations of Algebraic Groups_, Part I, Chapter 7.
 -/
 
 public section
@@ -56,9 +61,9 @@ variable [Module.Projective R (Bialgebra.CotangentSpace R H)]
 
 attribute [local instance] adjointComodule
 
-/-- **The adjoint coaction in coordinates.** Evaluating the adjoint coaction of `x` in the
-cotangent dual at `f ∈ H` gives `∑ f₁ x(f₂) S(f₃)`: the adjoint action of the universal point
-is convolution conjugation. -/
+/-- *The adjoint coaction in coordinates.* Evaluating the adjoint coaction of {lean}`x` in the
+cotangent dual at $`f \in H` gives $`\sum f_1 \, x(f_2) \, S(f_3)`: the adjoint action of the
+universal point is convolution conjugation. -/
 theorem matrixCoefficient_eval_adjointComodule
     (x : Module.Dual R (Bialgebra.CotangentSpace R H)) (f : H) :
     Comodule.matrixCoefficient (C := H)
@@ -122,8 +127,8 @@ variable {V : Type w} [AddCommGroup V] [Module R V] [Comodule R H V]
 attribute [local instance] Derivation.adjointComodule tensor
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- The differentiated action as a bilinear map `𝔤 × V → V`, the Lie algebra being the
-cotangent dual. -/
+/-- The differentiated action as a bilinear map $`\mathfrak{g} \times V \to V`, the Lie algebra
+being the cotangent dual. -/
 private noncomputable def differentialBilinear :
     Module.Dual R (Bialgebra.CotangentSpace R H) →ₗ[R] V →ₗ[R] V :=
   (differential (R := R) (H := H) (M := V)).toLinearMap ∘ₗ
@@ -131,7 +136,8 @@ private noncomputable def differentialBilinear :
 
 omit [Module.Finite R (Bialgebra.CotangentSpace R H)]
   [Module.Projective R (Bialgebra.CotangentSpace R H)] in
-/-- The action of `y` is contraction of the coaction against `y ∘ cotangentMap`. -/
+/-- The action of {lean}`y` is contraction of the coaction against $`y` composed with
+{name}`Bialgebra.cotangentMap`. -/
 private theorem differentialBilinear_apply (y : Module.Dual R (Bialgebra.CotangentSpace R H))
     (m : V) :
     differentialBilinear y m =
@@ -142,15 +148,16 @@ private theorem differentialBilinear_apply (y : Module.Dual R (Bialgebra.Cotange
   ext a
   simp
 
-/-- The pairing `y ⊗ h ↦ (f ↦ y(f) h)` of the cotangent dual and `H`, through which the adjoint
-coaction is read off in coordinates: the dual tensor contraction precomposed with the cotangent
-map. -/
+/-- The pairing $`y \otimes h \mapsto (f \mapsto y(f) h)` of the cotangent dual and {lean}`H`,
+through which the adjoint coaction is read off in coordinates: the dual tensor contraction
+precomposed with the cotangent map. -/
 private noncomputable def coactEval :
     Module.Dual R (Bialgebra.CotangentSpace R H) ⊗[R] H →ₗ[R] H →ₗ[R] H :=
   LinearMap.lcomp R H (Bialgebra.cotangentMap R H) ∘ₗ
     dualTensorHom R (Bialgebra.CotangentSpace R H) H
 
-/-- The adjoint coaction, paired with `H`, is convolution conjugation by the universal point. -/
+/-- The adjoint coaction, paired with {lean}`H`, is convolution conjugation by the universal point.
+-/
 private theorem coactEval_coact (x : Module.Dual R (Bialgebra.CotangentSpace R H)) :
     coactEval (coact (R := R) (C := H) x) =
       (toConv (LinearMap.id : H →ₗ[R] H) *
@@ -165,10 +172,10 @@ private theorem coactEval_coact (x : Module.Dual R (Bialgebra.CotangentSpace R H
 
 omit [Module.Finite R (Bialgebra.CotangentSpace R H)]
   [Module.Projective R (Bialgebra.CotangentSpace R H)] in
-/-- Pairing `c` in the cotangent dual tensor `H` with the coaction of `v` through the
-differentiated action is the coaction followed by the convolution of `coactEval c` with the
-identity. On `y ⊗ h` both sides contract the coaction on the left against `y ∘ cotangentMap`
-and multiply by `h`. -/
+/-- Pairing {lean}`c` in the cotangent dual tensor {lean}`H` with the coaction of {lean}`v` through
+the differentiated action is the coaction followed by the convolution of {lean}`coactEval c` with
+the identity. On $`y \otimes h` both sides contract the coaction on the left against
+$`y` composed with {name}`Bialgebra.cotangentMap` and multiply by $`h`. -/
 private theorem map_differentialBilinear_tensorCombine
     (c : Module.Dual R (Bialgebra.CotangentSpace R H) ⊗[R] H) (v : V) :
     TensorProduct.map (TensorProduct.lift differentialBilinear) LinearMap.id
@@ -194,10 +201,11 @@ private theorem map_differentialBilinear_tensorCombine
     | add a b ha hb => simp only [tmul_add, map_add, ha, hb]
     | tmul m c => simp [tensorCombine_tmul_tmul, differentialBilinear_apply, ξ]
 
-/-- **The differentiated action is a morphism of comodules** `𝔤 ⊗ V → V`, where the Lie algebra
-`𝔤`, the cotangent dual, carries the adjoint comodule and `𝔤 ⊗ V` the diagonal one: it sends
-`x ⊗ v` to the action of the tangent vector `x` on `v`. In terms of points,
-`g · (X · v) = (Ad(g) X) · (g · v)`. -/
+/-- *The differentiated action is a morphism of comodules* $`\mathfrak{g} \otimes V \to V`, where
+the Lie algebra $`\mathfrak{g}`, the cotangent dual, carries the adjoint comodule and
+$`\mathfrak{g} \otimes V` the diagonal one: it sends $`x \otimes v` to the action of the tangent
+vector $`x` on $`v`. In terms of points,
+$`g \cdot (X \cdot v) = (\operatorname{Ad}(g) X) \cdot (g \cdot v)`. -/
 noncomputable def differentialHom :
     Hom R H (Module.Dual R (Bialgebra.CotangentSpace R H) ⊗[R] V) V where
   toLinearMap := TensorProduct.lift differentialBilinear
@@ -215,8 +223,8 @@ noncomputable def differentialHom :
     rw [map_differentialBilinear_tensorCombine, hcancel, LinearMap.id_mul_algebraLinearMap_comp,
       TensorProduct.lift.tmul, differentialBilinear_apply, coact_coactComponent]
 
-/-- The differentiated action, as a morphism of comodules, sends `x ⊗ v` to the action of the
-tangent vector `x` on `v`. -/
+/-- The differentiated action, as a morphism of comodules, sends $`x \otimes v` to the action of the
+tangent vector {lean}`x` on {lean}`v`. -/
 @[simp]
 theorem differentialHom_tmul (x : Module.Dual R (Bialgebra.CotangentSpace R H)) (v : V) :
     differentialHom (x ⊗ₜ[R] v) =

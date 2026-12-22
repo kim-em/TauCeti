@@ -11,44 +11,52 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Smooth.LieAlgebra
 public import TauCeti.Algebra.AlgebraicGroup.Smooth.CharZero
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.FiniteType
 public import TauCeti.Algebra.Lie.Killing.Perfect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homomorphisms determined by their differentials
 
 Over any field of characteristic zero, two homomorphisms from a geometrically connected finite-type
 affine group agree if their differentials at the identity agree. Their scheme-theoretic equalizer
-has the full Lie algebra. Cartier's theorem makes it smooth, so `HopfIdeal.finrank_quotientLie_lt`
+has the full Lie algebra. Cartier's theorem makes it smooth, so
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Dimension")}`TauCeti.HopfIdeal.finrank_quotientLie_lt`
 forces it to be the whole source group.
 
 A homomorphism from a geometrically connected finite-type affine group over a characteristic-zero
 field is trivial if its differential at the identity is zero. This follows by comparing it with the
 trivial homomorphism, whose differential is zero.
 
-The same smooth closed-subgroup criterion also yields closed-subgroup factorization via Lie
-algebras (`TauCeti.CommHopfAlgCat.existsUnique_hom_of_surjective_of_derivationCompLieHom_eq`): a
-morphism from a geometrically connected finite-type affine group `Spec K` into `Spec A` factors
-uniquely through a closed subgroup `Spec B ↪ Spec A` (represented contravariantly by a surjective
-Hopf-algebra map `q : A →ₐc[k] B`) whenever its differential factors through the differential of
-`q`.
+The same smooth closed-subgroup criterion also yields closed-subgroup factorization via Lie algebras
+({forward}`TauCeti.CommHopfAlgCat.existsUnique_hom_of_surjective_of_derivationCompLieHom_eq`): a
+morphism from a geometrically connected finite-type affine group $`\operatorname{Spec} K` into
+$`\operatorname{Spec} A` factors uniquely through a closed subgroup
+$`\operatorname{Spec} B \hookrightarrow \operatorname{Spec} A` (represented contravariantly by a
+surjective Hopf-algebra map $`q` from $`A` to $`B` over $`k`) whenever its differential factors
+through the differential of $`q`.
 
-The statements are expressed contravariantly on coordinate Hopf algebras: `f : H ⟶ K`
-represents a morphism from `Spec K` to `Spec H`. Triviality is the counit followed by the
-unit. No finite-type hypothesis on the target group `Spec H` is needed.
+The statements are expressed contravariantly on coordinate Hopf algebras: $`f : H \longrightarrow K`
+represents a morphism from $`\operatorname{Spec} K` to $`\operatorname{Spec} H`. Triviality is the
+counit followed by the unit. No finite-type hypothesis on the target group $`\operatorname{Spec} H`
+is needed.
 
 Consequently, over any characteristic-zero field a homomorphism from a geometrically connected
 finite-type affine group with nondegenerate Killing form to a commutative affine group is
 trivial: its differential maps a perfect Lie algebra to an abelian one. This supplies the
 vanishing of commutative images for semisimple groups.
 
-The equalizer comparison uses `HopfIdeal.mem_lieSubalgebra_equalizer_iff` and the smooth
-closed-subgroup criterion `HopfIdeal.eq_bot_of_lieSubalgebra_eq_top_of_charZero`
-from `HopfIdeal.Smooth.LieAlgebra`.
+The equalizer comparison uses
+{name (full := TauCeti.HopfIdeal.mem_lieSubalgebra_equalizer_iff)}`HopfIdeal.mem_lieSubalgebra_equalizer_iff`
+and the smooth closed-subgroup criterion
+{name (full := TauCeti.HopfIdeal.eq_bot_of_lieSubalgebra_eq_top_of_charZero)}`HopfIdeal.eq_bot_of_lieSubalgebra_eq_top_of_charZero`
+from {module}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Smooth.LieAlgebra`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 10.
-* J. E. Humphreys, *Linear Algebraic Groups*, §13.
-* A. Borel, *Linear Algebraic Groups*, 2nd ed., §7.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 10.
+* J. E. Humphreys, _Linear Algebraic Groups_, §13.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed., §7.1.
 -/
 
 public section
@@ -91,12 +99,14 @@ namespace TauCeti.CommHopfAlgCat
 
 universe u v w
 
-/-- **Factorization of a homomorphism into a closed subgroup via Lie algebras (Borel §7.1).**
+/-- *Factorization of a homomorphism into a closed subgroup via Lie algebras (Borel §7.1).*
 
-Over any field `k` of characteristic zero, a coordinate morphism `ρ : A →ₐc[k] K` from a
-geometrically connected finite-type affine group `Spec K` into `Spec A` factors uniquely through a
-surjective morphism `q : A →ₐc[k] B` (a closed subgroup `Spec B ↪ Spec A`) with prescribed
-differential `L : Lie(Spec K) →ₗ⁅k⁆ Lie(Spec B)` whenever `dρ = dq ∘ L`. -/
+Over any field {lean}`k` of characteristic zero, a coordinate morphism {lean}`ρ : A →ₐc[k] K` from a
+geometrically connected finite-type affine group $`\operatorname{Spec} K` into
+$`\operatorname{Spec} A` factors uniquely through a surjective morphism {lean}`q : A →ₐc[k] B` (a
+closed subgroup $`\operatorname{Spec} B \hookrightarrow \operatorname{Spec} A`) with prescribed
+differential $`L`, a $`k`-Lie algebra map from $`\operatorname{Lie}(\operatorname{Spec} K)` to
+$`\operatorname{Lie}(\operatorname{Spec} B)` whenever $`d\rho = dq \circ L`. -/
 theorem existsUnique_hom_of_surjective_of_derivationCompLieHom_eq
     {k : Type u} {A : Type w} {B : Type v} [Field k] [CharZero k] {K : _root_.CommHopfAlgCat.{v} k}
     [Algebra.FiniteType k K] [CommRing A] [HopfAlgebra k A] [CommRing B] [HopfAlgebra k B]

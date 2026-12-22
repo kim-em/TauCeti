@@ -11,28 +11,31 @@ public import TauCeti.Algebra.AlgebraicGroup.Derived.Character
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Perfect
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 
+set_option doc.verso true
+
 /-!
 # Special linear groups are scheme-theoretically perfect
 
-Over every field, the scheme-theoretic derived subgroup of `SLₙ` is the whole group.
-Consequently every homomorphism from `SLₙ` to a commutative affine group is trivial,
-and every character is one. These statements include all characteristics and ranks.
+Over every field, the scheme-theoretic derived subgroup of $`\operatorname{SL}_n` is the whole
+group. Consequently every homomorphism from $`\operatorname{SL}_n` to a commutative affine group is
+trivial, and every character is one. These statements include all characteristics and ranks.
 
-Perfectness of the matrix group over an algebraic closure, together with reduced finite-type
-point separation, proves the equality of defining Hopf ideals. It is essential to pass to the
-algebraic closure: `SL₂(𝔽₂)` and `SL₂(𝔽₃)` are not perfect as abstract groups. No assertion
-of perfectness of rational-point groups over the original field is made here.
+Perfectness of the matrix group over an algebraic closure, together with reduced finite-type point
+separation, proves the equality of defining Hopf ideals. It is essential to pass to the algebraic
+closure: $`\operatorname{SL}_2(\mathbb{F}_2)` and $`\operatorname{SL}_2(\mathbb{F}_3)` are not
+perfect as abstract groups. No assertion of perfectness of rational-point groups over the original
+field is made here.
 
 The proof follows the algebraic-closure point-separation argument of
-`TauCeti.GeneralLinear.derivedDefiningIdeal_eq_specialLinear_definingHopfIdeal`, using
-`Matrix.SpecialLinearGroup.commutator_eq_top` in place of the general-linear determinant kernel.
-The universal property of the affine abelianization supplies the statement about commutative
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Derived")}`TauCeti.GeneralLinear.derivedDefiningIdeal_eq_specialLinear_definingHopfIdeal`,
+using {name}`Matrix.SpecialLinearGroup.commutator_eq_top` in place of the general-linear determinant
+kernel. The universal property of the affine abelianization supplies the statement about commutative
 images.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§6d and 21.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 10.
+* J. S. Milne, _Algebraic Groups_ (2017), §§6d and 21.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 10.
 -/
 
 public section
@@ -45,9 +48,9 @@ universe u
 
 variable (k : Type u) [Field k] (n : ℕ)
 
-/-- **The scheme-theoretic derived subgroup of `SLₙ` is `SLₙ` over every field.**
-The zero Hopf ideal defines the whole group, so this retains the full subgroup scheme structure,
-including its points with values in nonreduced algebras. -/
+/-- *The scheme-theoretic derived subgroup of $`\operatorname{SL}_n` is $`\operatorname{SL}_n` over
+every field.* The zero Hopf ideal defines the whole group, so this retains the full subgroup scheme
+structure, including its points with values in nonreduced algebras. -/
 @[simp]
 theorem derivedDefiningIdeal_eq_bot :
     CommHopfAlgCat.derivedDefiningIdeal (R := k) (coordinateHopfAlgebra k n) = ⊥ := by
@@ -64,8 +67,8 @@ theorem derivedDefiningIdeal_eq_bot :
   rw [map_commutator_of_surjective e.surjective, hSL,
     Subgroup.map_top_of_surjective e.toMonoidHom e.surjective]
 
-/-- Every homomorphism from `SLₙ` to a commutative affine group is trivial, in every
-characteristic. The target need not be of finite type. -/
+/-- Every homomorphism from $`\operatorname{SL}_n` to a commutative affine group is trivial, in
+every characteristic. The target need not be of finite type. -/
 theorem hom_eq_unit_comp_counit {C : _root_.CommHopfAlgCat.{u} k}
     [Coalgebra.IsCocomm k C] (f : C ⟶ coordinateHopfAlgebra k n) :
     f = _root_.CommHopfAlgCat.ofHom

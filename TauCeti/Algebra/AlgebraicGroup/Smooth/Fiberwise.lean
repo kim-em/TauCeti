@@ -11,14 +11,18 @@ public import Mathlib.FieldTheory.IsAlgClosed.Basic
 import TauCeti.Algebra.AlgebraicGroup.Smooth.Product
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.RingTheory.Etale.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth affine group schemes with prescribed geometric fibers
 
-Given a property `P k` of finite-type affine groups over each field `k`, a finite-type affine
-group scheme over `Spec R` is smooth with geometric fibers in `P` when it is smooth over `R` and
-each scalar extension `k ⊗[R] H` to an algebraically closed field `k` satisfies `P k`. Reductive
-and semisimple group schemes over a ring are the instances of this construction.
+Given a property $`P(k)` of finite-type affine groups over each field $`k`, a finite-type affine
+group scheme over $`\operatorname{Spec} R` is smooth with geometric fibers in $`P` when it is smooth
+over $`R` and each scalar extension $`k \otimes_{R} H` to an algebraically closed field $`k`
+satisfies $`P(k)`. Reductive and semisimple group schemes over a ring are the instances of this
+construction.
 
 The construction inherits invariance under coordinate-Hopf-algebra isomorphism and stability under
 arbitrary base change from the fieldwise property, and it is stable under direct products when
@@ -28,19 +32,19 @@ extensions of algebraically closed fields.
 
 ## Main declarations
 
-* `TauCeti.smoothFiberwiseCommHopfAlgPropertyOver`: smooth affine group schemes over a ring whose
-  geometric fibers satisfy a given fieldwise property.
-* `TauCeti.smoothFiberwiseCommHopfAlgPropertyOver.baseChange`: the condition is preserved by
-  arbitrary base change.
-* `TauCeti.smoothFiberwiseCommHopfAlgPropertyOver.tensorProduct`: the condition is preserved by
-  direct products when the fieldwise property is.
-* `TauCeti.smoothFiberwiseCommHopfAlgPropertyOver.of_baseChange_of_faithfullyFlat`: the condition
-  descends along faithfully flat base change when the fieldwise property descends along
+* {forward}`TauCeti.smoothFiberwiseCommHopfAlgPropertyOver`: smooth affine group schemes over a ring
+  whose geometric fibers satisfy a given fieldwise property.
+* {forward}`TauCeti.smoothFiberwiseCommHopfAlgPropertyOver.baseChange`: the condition is preserved
+  by arbitrary base change.
+* {forward}`TauCeti.smoothFiberwiseCommHopfAlgPropertyOver.tensorProduct`: the condition is
+  preserved by direct products when the fieldwise property is.
+* {forward}`TauCeti.smoothFiberwiseCommHopfAlgPropertyOver.of_baseChange_of_faithfullyFlat`: the
+  condition descends along faithfully flat base change when the fieldwise property descends along
   extensions of algebraically closed fields.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes* (2014), Definition 3.1.1.
+* B. Conrad, _Reductive Group Schemes_ (2014), Definition 3.1.1.
 -/
 
 public section
@@ -53,8 +57,8 @@ namespace TauCeti
 universe u
 
 /-- A finite-type affine group scheme over a commutative ring is smooth with geometric fibers in
-`P` when it is smooth and its scalar extension to every algebraically closed field `k` satisfies
-`P k`. -/
+{lean}`P` when it is smooth and its scalar extension to every algebraically closed field $`k`
+satisfies $`P(k)`. -/
 def smoothFiberwiseCommHopfAlgPropertyOver
     (P : ∀ (k : Type u) [Field k], ObjectProperty (FiniteTypeCommHopfAlgCat.{u, u} k))
     (R : Type u) [CommRing R] : ObjectProperty (FiniteTypeCommHopfAlgCat.{u, u} R) :=
@@ -62,7 +66,7 @@ def smoothFiberwiseCommHopfAlgPropertyOver
     ∀ (k : Type u) [Field k] [Algebra R k] [IsAlgClosed k],
       P k (FiniteTypeCommHopfAlgCat.baseChange (K := k) H)
 
-/-- The geometric-fiber characterization of `smoothFiberwiseCommHopfAlgPropertyOver`. -/
+/-- The geometric-fiber characterization of {name}`smoothFiberwiseCommHopfAlgPropertyOver`. -/
 @[simp]
 theorem smoothFiberwiseCommHopfAlgPropertyOver_iff
     (P : ∀ (k : Type u) [Field k], ObjectProperty (FiniteTypeCommHopfAlgCat.{u, u} k))
@@ -96,7 +100,8 @@ instance [∀ (k : Type u) [Field k], (P k).IsClosedUnderIsomorphisms] :
 theorem smooth (hH : smoothFiberwiseCommHopfAlgPropertyOver P R H) : Algebra.Smooth R H :=
   hH.1
 
-/-- Every geometric fiber of a group scheme with geometric fibers in `P` satisfies `P`. -/
+/-- Every geometric fiber of a group scheme with geometric fibers in {lean}`P` satisfies {lean}`P`.
+-/
 theorem geometricFiber (hH : smoothFiberwiseCommHopfAlgPropertyOver P R H)
     (k : Type u) [Field k] [Algebra R k] [IsAlgClosed k] :
     P k (FiniteTypeCommHopfAlgCat.baseChange (K := k) H) :=
@@ -117,7 +122,7 @@ theorem baseChange [∀ (k : Type u) [Field k], (P k).IsClosedUnderIsomorphisms]
   exact (P k).prop_of_iso (FiniteTypeCommHopfAlgCat.baseChangeTowerIso (E := S) R k H).symm
     (hH.geometricFiber k)
 
-/-- **Direct products preserve smoothness with prescribed geometric fibers** when the fieldwise
+/-- *Direct products preserve smoothness with prescribed geometric fibers* when the fieldwise
 property is preserved by direct products over algebraically closed fields. The tensor product is
 the coordinate Hopf algebra of the direct product of groups. -/
 theorem tensorProduct [∀ (k : Type u) [Field k], (P k).IsClosedUnderIsomorphisms]
@@ -131,10 +136,10 @@ theorem tensorProduct [∀ (k : Type u) [Field k], (P k).IsClosedUnderIsomorphis
     (P k).prop_of_iso (FiniteTypeCommHopfAlgCat.baseChangeTensorProductIso k H K).symm
       (hP k _ _ (hH.geometricFiber k) (hK.geometricFiber k))⟩
 
-/-- **Smoothness with prescribed geometric fibers descends along faithfully flat base change**
-when the fieldwise property descends along extensions of algebraically closed fields: if `R → S`
-is faithfully flat and `S ⊗[R] H` is smooth over `S` with geometric fibers in `P`, then so is `H`
-over `R`. -/
+/-- *Smoothness with prescribed geometric fibers descends along faithfully flat base change* when
+the fieldwise property descends along extensions of algebraically closed fields: if $`R \to S` is
+faithfully flat and $`S \otimes_{R} H` is smooth over {lean}`S` with geometric fibers in {lean}`P`,
+then so is {lean}`H` over {lean}`R`. -/
 theorem of_baseChange_of_faithfullyFlat [∀ (k : Type u) [Field k], (P k).IsClosedUnderIsomorphisms]
     (hP : ∀ (k K : Type u) [Field k] [Field K] [Algebra k K] [IsAlgClosed k] [IsAlgClosed K]
       (G : FiniteTypeCommHopfAlgCat.{u, u} k),

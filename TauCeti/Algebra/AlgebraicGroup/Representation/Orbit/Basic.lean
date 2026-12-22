@@ -26,8 +26,8 @@ line through $`(v, 1)`. A point fixes that line exactly when it fixes $`v`, beca
 rescale the trivial coordinate. So the projective orbit machinery applies with the stabilizer
 $`\operatorname{Stab}_G(v)` of $`v` as the line stabilizer.
 
-* The whole orbit lies in the affine chart $`M = \{t \ne 0\}` of $`P(M \times k)`, where $`t` is the
-  trivial coordinate: $`t` pulls back to the constant function $`1` on $`G`.
+* The whole orbit lies in the affine chart $`M = \{t \neq 0\}` of $`P(M \times k)`, where $`t` is
+  the trivial coordinate: $`t` pulls back to the constant function $`1` on $`G`.
 * The matrix coefficients of $`(v, 1)` detect the left cosets of $`\operatorname{Stab}_G(v)` over
   every value algebra, including nonreduced ones.
 * Hence, for a reduced group of finite type over an algebraically closed field, the orbit scheme
@@ -42,10 +42,9 @@ $`\operatorname{Stab}_G(v)` of $`v` as the line stabilizer.
   characteristic zero this applies to every vector $`v` with $`\mathfrak{g} \cdot v = M`: the orbit
   of such a vector is open, and any two such vectors are conjugate.
 
-The rational orbits form the quotient
-{forward (full := TauCeti.Comodule.VectorOrbit)}`Comodule.VectorOrbit` of $`M` by conjugacy under
-the rational points of $`G`, and each orbit has a geometric image in $`P(M \times k)`, the image of
-the projective orbit morphism of any of its vectors.
+The rational orbits form the quotient {forward}`TauCeti.Comodule.VectorOrbit` of $`M` by conjugacy
+under the rational points of $`G`, and each orbit has a geometric image in $`P(M \times k)`, the
+image of the projective orbit morphism of any of its vectors.
 
 Applied to the adjoint representation, these statements describe the adjoint orbit of an element
 of the Lie algebra as the homogeneous space of its centralizer.
@@ -111,7 +110,7 @@ variable {k H M : Type u} [Field k] [CommRing H] [HopfAlgebra k H]
   [AddCommGroup M] [Module k M] [Comodule k H M] [Module.Finite k M]
 
 /-- *The orbit of a vector lies in the affine chart.* The orbit of the line through $`(v, 1)` lies
-in the standard open $`M = \{t \ne 0\}` of $`P(M \times k)`, where $`t` is the trivial coordinate.
+in the standard open $`M = \{t \neq 0\}` of $`P(M \times k)`, where $`t` is the trivial coordinate.
 This holds at every scheme point, since $`t` pulls back to the constant function $`1`. -/
 theorem range_projectiveOrbitMap_subset_basicOpen_snd (v : M) :
     Set.range (projectiveOrbitMap (H := H) ((v, 1) : M × k) (Module.isUnimodular_mk_one v)) ⊆

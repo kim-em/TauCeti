@@ -7,15 +7,18 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Stabilizer
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stabilizers of coordinate subspaces
 
-Let `M` be a representation of an affine group `G = Spec H` over a field `k`, with a finite
-basis `b`. The span of the basis vectors indexed by a subset `s` has a stabilizer, the closed
-subgroup cut out by `Submodule.stabilizerHopfIdeal`. This file computes it in coordinates: a
-closed subgroup stabilizes the coordinate subspace exactly when the entries of the coefficient
-matrix of `b` in the rows outside `s` and the columns inside `s` vanish on it.
+Let $`M` be a representation of an affine group $`G = \operatorname{Spec} H` over a field $`k`, with
+a finite basis $`b`. The span of the basis vectors indexed by a subset $`s` has a stabilizer, the
+closed subgroup cut out by {name}`Submodule.stabilizerHopfIdeal`. This file computes it in
+coordinates: a closed subgroup stabilizes the coordinate subspace exactly when the entries of the
+coefficient matrix of $`b` in the rows outside $`s` and the columns inside $`s` vanish on it.
 
 This is the Hopf-ideal form of the familiar statement that a matrix preserves the span of some
 basis vectors when its columns at those vectors have no entries outside them. It identifies
@@ -24,13 +27,13 @@ general linear group, with closed subgroups defined by vanishing matrix entries.
 
 ## Main declarations
 
-* `Module.Basis.stabilizerHopfIdeal_span_image_le_iff`: the closed subgroup cut out by a Hopf
-  ideal `I` stabilizes a coordinate subspace exactly when the off-block coefficient entries lie
-  in `I`.
+* {forward}`Module.Basis.stabilizerHopfIdeal_span_image_le_iff`: the closed subgroup cut out by a
+  Hopf ideal $`I` stabilizes a coordinate subspace exactly when the off-block coefficient entries
+  lie in $`I`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 4 and 10.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 4 and 10.
 -/
 
 public section
@@ -42,9 +45,9 @@ namespace Module.Basis
 variable {k : Type*} {H : Type*} {M : Type*} {ι : Type*} [Field k] [CommRing H]
   [HopfAlgebra k H] [AddCommGroup M] [Module k M] [Comodule k H M]
 
-/-- **The stabilizer of a coordinate subspace.** The closed subgroup cut out by `I` stabilizes
-the span of the basis vectors indexed by `s` exactly when every entry of the coefficient matrix
-in a row outside `s` and a column inside `s` lies in `I`. -/
+/-- *The stabilizer of a coordinate subspace.* The closed subgroup cut out by {lean}`I` stabilizes
+the span of the basis vectors indexed by {lean}`s` exactly when every entry of the coefficient
+matrix in a row outside {lean}`s` and a column inside {lean}`s` lies in {lean}`I`. -/
 theorem stabilizerHopfIdeal_span_image_le_iff [Finite ι] (b : Basis ι k M) (s : Set ι)
     (I : HopfIdeal k H) :
     (Submodule.span k (b '' s)).stabilizerHopfIdeal H ≤ I ↔

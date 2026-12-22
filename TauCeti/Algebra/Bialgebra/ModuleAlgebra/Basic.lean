@@ -9,24 +9,26 @@ public import Mathlib.RingTheory.Bialgebra.Hom
 public import Mathlib.Algebra.Algebra.Subalgebra.Basic
 public import Mathlib.Algebra.Module.BigOperators
 
+set_option doc.verso true
+
 /-!
 # Left module algebras
 
-A left module algebra over a bialgebra `H` is an algebra `A` with an `R`-linear
-`H`-action for which multiplication and the unit are equivariant. The action is
-bundled as an algebra homomorphism into `Module.End R A`; in particular it is not
-an action by algebra endomorphisms. The product law uses comultiplication and is
-independent of a representation of the coproduct.
+A left module algebra over a bialgebra $`H` is an algebra $`A` with an $`R`-linear $`H`-action for
+which multiplication and the unit are equivariant. The action is bundled as an algebra homomorphism
+into {name}`Module.End` (the $`R`-linear endomorphisms of $`A`); in particular it is not an action
+by algebra endomorphisms. The product law uses comultiplication and is independent of a
+representation of the coproduct.
 
-This file provides the product law in Sweedler form for any `Coalgebra.Repr`,
+This file provides the product law in Sweedler form for any {name}`Coalgebra.Repr`,
 restriction along bialgebra homomorphisms, the trivial action, the invariant
 subalgebra, and equivariant algebra maps. These are the action data used in the
 construction of smash products.
 
 ## References
 
-* S. Montgomery, *Hopf Algebras and Their Actions on Rings*, §4.1.
-* Y. Qi, *Hopfological algebra*, Example 2.8.
+* S. Montgomery, _Hopf Algebras and Their Actions on Rings_, §4.1.
+* Y. Qi, _Hopfological algebra_, Example 2.8.
 -/
 
 public section
@@ -40,7 +42,7 @@ variable (R H A : Type*) [CommSemiring R] [Semiring H] [Bialgebra R H]
   [Semiring A] [Algebra R A]
 
 /-- A left module algebra over a bialgebra. The action on a product is obtained
-by applying the two legs of the coproduct, then multiplying in `A`. -/
+by applying the two legs of the coproduct, then multiplying in {lean}`A`. -/
 structure LeftModuleAlgebra where
   /-- The unital, associative, bilinear left action. -/
   action : H →ₐ[R] Module.End R A
@@ -131,7 +133,7 @@ theorem restrict_restrict {L : Type*} [Semiring L] [Bialgebra R L]
   ext
   rfl
 
-/-- The invariant subalgebra consists of the elements on which `H` acts through
+/-- The invariant subalgebra consists of the elements on which {lean}`H` acts through
 its counit, not the elements fixed by every element of the underlying monoid. -/
 def invariants (μ : LeftModuleAlgebra R H A) : Subalgebra R A where
   carrier := {a | ∀ h, μ.action h a = counit (R := R) h • a}

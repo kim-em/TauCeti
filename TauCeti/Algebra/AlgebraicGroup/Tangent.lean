@@ -15,19 +15,25 @@ public import TauCeti.Algebra.AlgebraicGroup.Tangent.KrullDimension
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Map
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Naturality
 
+set_option doc.verso true
+
 /-!
 # The tangent space at the identity
 
 Aggregator for the tangent-level theory: the counit-valued derivations
-(`Tangent.Basic`), the points valued in the counit algebra (`Tangent.CounitPoints`),
-their description by the cotangent space
-(`Tangent.Cotangent`), finiteness at an identity of finite type
-(`Tangent.FiniteType`), tangent dimensions and their invariance under coefficient-field extension
-(`Tangent.Dimension`), the Krull-dimension bound and regularity criterion at the identity
-(`Tangent.KrullDimension`), functoriality in the bialgebra
-(`Tangent.DerivationMap`, `Tangent.Map`) and coefficient algebra
-(`Tangent.Naturality`), and the adjoint action of the points
-(`Tangent.Adjoint`), including equivariance of the differential
-(`Tangent.Equivariance`).
-The Lie-algebra structure lives in the `Tangent.Lie` aggregator.
+({module}`TauCeti.Algebra.AlgebraicGroup.Tangent.Basic`), the points valued in the counit algebra
+({module}`TauCeti.Algebra.AlgebraicGroup.Tangent.CounitPoints`), their description by the cotangent
+space ({module}`TauCeti.Algebra.AlgebraicGroup.Tangent.Cotangent`), finiteness at an identity of
+finite type ({module}`TauCeti.Algebra.AlgebraicGroup.Tangent.FiniteType`), tangent dimensions and
+their invariance under coefficient-field extension
+({module}`TauCeti.Algebra.AlgebraicGroup.Tangent.Dimension`), the Krull-dimension bound and
+regularity criterion at the identity
+({module}`TauCeti.Algebra.AlgebraicGroup.Tangent.KrullDimension`), functoriality in the bialgebra
+({module}`TauCeti.Algebra.AlgebraicGroup.Tangent.DerivationMap`,
+{module}`TauCeti.Algebra.AlgebraicGroup.Tangent.Map`) and coefficient algebra
+({module}`TauCeti.Algebra.AlgebraicGroup.Tangent.Naturality`), and the adjoint action of the points
+({module}`TauCeti.Algebra.AlgebraicGroup.Tangent.Adjoint`), including equivariance of the
+differential ({module}`TauCeti.Algebra.AlgebraicGroup.Tangent.Equivariance`). The Lie-algebra
+structure lives in the
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Tangent.Lie` aggregator.
 -/

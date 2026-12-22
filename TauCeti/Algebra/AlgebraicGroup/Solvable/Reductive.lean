@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Solvable.Derived.Unipotent
 public import TauCeti.Algebra.AlgebraicGroup.Reductive.Basic
 import TauCeti.Algebra.Coalgebra.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Solvable reductive groups are commutative
 
@@ -23,8 +25,8 @@ original field.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, §11.
-* J. S. Milne, *Algebraic Groups* (2017), §§16 and 19.
+* A. Borel, _Linear Algebraic Groups_, §11.
+* J. S. Milne, _Algebraic Groups_ (2017), §§16 and 19.
 -/
 
 public section

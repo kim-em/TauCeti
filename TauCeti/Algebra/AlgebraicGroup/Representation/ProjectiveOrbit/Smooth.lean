@@ -10,6 +10,9 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.Dimension
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Locus.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.RelativeDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth projective orbit schemes
@@ -17,27 +20,28 @@ import TauCeti.AlgebraicGeometry.Morphisms.Smooth.RelativeDimension
 The locally closed projective orbit scheme of a line in a finite-dimensional representation of
 a reduced affine group over an algebraically closed field is smooth over that field. No
 connectedness assumption on the group is needed. Its structural morphism is smooth of relative
-dimension `n` exactly when the orbit has dimension `n`.
+dimension $`n` exactly when the orbit has dimension $`n`.
 
 These results concern the existing scheme-theoretic orbit image, not only its rational points.
-They apply to vector orbits using the line through `(v, 1)` in the projective completion, and in
+They apply to vector orbits using the line through $`(v, 1)` in the projective completion, and in
 particular to adjoint orbits. They do not assert smoothness of the projection from the group to
 the orbit: in positive characteristic its stabilizer can be nonreduced.
 
-The smooth-locus argument uses `Scheme.Hom.smooth_of_transitive_on_closedPoints` and the existing
-projective orbit translations. The relative-dimension characterization uses the equality of the
-local dimensions at closed orbit points with the global orbit dimension.
+The smooth-locus argument uses
+{name (full := AlgebraicGeometry.Scheme.Hom.smooth_of_transitive_on_closedPoints)}`Scheme.Hom.smooth_of_transitive_on_closedPoints`
+and the existing projective orbit translations. The relative-dimension characterization uses the
+equality of the local dimensions at closed orbit points with the global orbit dimension.
 
 ## Main results
 
-* `TauCeti.Comodule.smooth_projectiveOrbitToSpec`: projective orbit schemes are smooth.
-* `TauCeti.Comodule.smoothOfRelativeDimension_projectiveOrbitToSpec_iff`: their relative dimension
-  is their orbit dimension, also for disconnected groups.
+* {forward}`TauCeti.Comodule.smooth_projectiveOrbitToSpec`: projective orbit schemes are smooth.
+* {forward}`TauCeti.Comodule.smoothOfRelativeDimension_projectiveOrbitToSpec_iff`: their relative
+  dimension is their orbit dimension, also for disconnected groups.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.c–7.f.
-* J. E. Humphreys, *Linear Algebraic Groups*, GTM 21, §8.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.c–7.f.
+* J. E. Humphreys, _Linear Algebraic Groups_, GTM 21, §8.3.
 -/
 
 public section
@@ -61,8 +65,9 @@ instance smooth_projectiveOrbitToSpec (m : M) (hm : Module.IsUnimodular k m) :
   obtain ⟨g, hg⟩ := exists_projectiveOrbitTranslation_eq_of_mem_closedPoints m hm hy hz
   exact ⟨projectiveOrbitTranslation m hm g, projectiveOrbitTranslation_hom_toSpec m hm g, hg⟩
 
-/-- The orbit of a line is smooth of relative dimension `n` precisely when its topological
-image in projective space has dimension `n`. Connectedness of the acting group is not required. -/
+/-- The orbit of a line is smooth of relative dimension {lean}`n` precisely when its topological
+image in projective space has dimension {lean}`n`. Connectedness of the acting group is not
+required. -/
 theorem smoothOfRelativeDimension_projectiveOrbitToSpec_iff
     (m : M) (hm : Module.IsUnimodular k m) (n : ℕ) :
     SmoothOfRelativeDimension n (projectiveOrbitToSpec (H := H) m hm) ↔

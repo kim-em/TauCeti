@@ -7,25 +7,28 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.DerivationMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differential of a Hopf-algebra morphism on tangent spaces
 
-A morphism `φ : A' →ₐc[R] A` of Hopf algebras induces, contravariantly on coordinate
-rings and hence covariantly on the corresponding affine group schemes `Spec A → Spec A'`,
-a map of tangent groups at the identity — over rings these are the classical tangent
-spaces — by precomposition of dual-number points. The
-coefficient algebras `Bialgebra.CounitAlgebra R A B` and `Bialgebra.CounitAlgebra R A' B`
-share the carrier `B` and its `R`-algebra structure, and the identity points correspond
-under `φ` because bialgebra morphisms intertwine counits; so precomposition restricts to
-the tangent kernels.
+A morphism $`\varphi \colon A' \to A` of $`R`-Hopf algebras (a {name}`BialgHom` over $`R`) induces,
+contravariantly on coordinate rings and hence covariantly on the corresponding affine group schemes
+$`\operatorname{Spec} A \to \operatorname{Spec} A'`, a map of tangent groups at the identity — over
+rings these are the classical tangent spaces — by precomposition of dual-number points. The
+coefficient algebras {forward_lean (ns := TauCeti)}`Bialgebra.CounitAlgebra R A B` and
+{forward_lean (ns := TauCeti)}`Bialgebra.CounitAlgebra R A' B` share the carrier $`B` and its
+$`R`-algebra structure, and the identity points correspond under $`\varphi` because bialgebra
+morphisms intertwine counits; so precomposition restricts to the tangent kernels.
 
 ## Main declarations
 
-* `TauCeti.tangentKerMap`: the differential, as a group homomorphism between tangent
+* {forward}`TauCeti.tangentKerMap`: the differential, as a group homomorphism between tangent
   kernels.
-* `TauCeti.tangentKerMap_id` and `TauCeti.tangentKerMap_comp`: functoriality.
-* `TauCeti.tangentKerMap_derivationMulEquivTangentKer`: the differential is
+* {forward}`TauCeti.tangentKerMap_id` and {forward}`TauCeti.tangentKerMap_comp`: functoriality.
+* {forward}`TauCeti.tangentKerMap_derivationMulEquivTangentKer`: the differential is
   compatible with the derivation–tangent dictionary — transporting a derivation to a
   tangent point and mapping it forward is precomposition of derivations.
 -/
@@ -43,10 +46,11 @@ variable {R A A' B : Type*} [CommSemiring R]
   [CommSemiring B] [Algebra R B]
 
 /-- The differential of a Hopf-algebra morphism on tangent kernels: a morphism
-`φ : A' →ₐc[R] A` of Hopf algebras sends a dual-number point of `A` over the identity to
-a dual-number point of `A'` over the identity by precomposition. The coefficient
-identification `Bialgebra.CounitAlgebra R A B = B = Bialgebra.CounitAlgebra R A' B` is
-definitional, and the identity points correspond because `φ` intertwines the counits. -/
+{lean}`φ : A' →ₐc[R] A` of Hopf algebras sends a dual-number point of {lean}`A` over the identity to
+a dual-number point of {lean}`A'` over the identity by precomposition. The coefficient
+identification {lean}`Bialgebra.CounitAlgebra R A B = B` and
+{lean}`B = Bialgebra.CounitAlgebra R A' B` is definitional, and the identity points correspond
+because {lean}`φ` intertwines the counits. -/
 noncomputable def tangentKerMap (φ : A' →ₐc[R] A) :
     tangentKer R A B →* tangentKer R A' B :=
   (((BialgHom.mapDomain (A := DualNumber (Bialgebra.CounitAlgebra R A' B)) φ).comp
@@ -72,8 +76,8 @@ noncomputable def tangentKerMap (φ : A' →ₐc[R] A) :
       ((congrArg (BialgHom.mapDomain (A := Bialgebra.CounitAlgebra R A' B) φ)
         (hred.trans hψ)).trans (map_one _))
 
-/-- The differential acts by precomposition on dual-number points. Not a `simp` lemma:
-the pointwise form `tangentKerMap_apply_val_ofConv` is the canonical reduction rule, and
+/-- The differential acts by precomposition on dual-number points. Not a {tactic}`simp` lemma:
+the pointwise form {forward}`tangentKerMap_apply_val_ofConv` is the canonical reduction rule, and
 tagging both would leave its left-hand side reducible. -/
 lemma tangentKerMap_apply_val (φ : A' →ₐc[R] A) (ψ : tangentKer R A B) :
     (tangentKerMap φ ψ).val =
@@ -116,9 +120,9 @@ lemma tangentKerMap_comp {A'' : Type*} [CommSemiring A''] [HopfAlgebra R A'']
   -- The coefficient indexings share the same carrier and inherited instances.
   rfl
 
-/-- The differential intertwines the tangent dictionaries: the image of the dual-number
-point of a derivation `d` under `tangentKerMap φ` is the point of the precomposed
-derivation `derivationComp φ d`. -/
+/-- The differential intertwines the tangent dictionaries: the image of the dual-number point of a
+derivation {lean}`d` under {lean}`tangentKerMap (B := B) φ` is the point of the precomposed
+derivation {lean}`derivationComp φ d`. -/
 @[simp]
 theorem tangentKerMap_derivationMulEquivTangentKer (φ : A' →ₐc[R] A)
     (d : Multiplicative (Derivation R A (Bialgebra.CounitAlgebra R A B))) :

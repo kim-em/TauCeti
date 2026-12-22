@@ -12,28 +12,33 @@ public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Cotangent
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Representation
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Differential
 import TauCeti.Algebra.AlgebraicGroup.Representation.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiating the adjoint comodule
 
-The differentiated action of the adjoint comodule is the Lie bracket on the dual of the
-augmentation cotangent space (`Derivation.differential_adjointComodule`, packaged as `LieAlgebra.ad`
-via `TauCeti.differential_adjointComodule_cotangentLinearEquiv`). This connects the dual-number
-description of the infinitesimal adjoint action with the differentiated representation used to study
-invariant subspaces. Restricting the adjoint comodule to a closed subgroup, the differentiated
-action of a tangent vector of the subgroup is the bracket with its image under the differential of
-the inclusion (`TauCeti.differential_corestrict_adjointComodule`).
-In a finite basis, `Derivation.tangentMatrixLieHom_adjointCoordinateBialgHom` identifies
-`GeneralLinear.tangentMatrixLieHom` of the adjoint coordinate morphism with the matrix of
-`LieAlgebra.ad`, using `Derivation.tangentMatrix_comp_coordinateBialgHom`.
+The differentiated action of the adjoint comodule is the Lie bracket on the dual of the augmentation
+cotangent space ({forward}`Derivation.differential_adjointComodule`, packaged as
+{name}`LieAlgebra.ad` via {forward}`TauCeti.differential_adjointComodule_cotangentLinearEquiv`).
+This connects the dual-number description of the infinitesimal adjoint action with the
+differentiated representation used to study invariant subspaces. Restricting the adjoint comodule to
+a closed subgroup, the differentiated action of a tangent vector of the subgroup is the bracket with
+its image under the differential of the inclusion
+({forward}`TauCeti.differential_corestrict_adjointComodule`). In a finite basis,
+{forward}`Derivation.tangentMatrixLieHom_adjointCoordinateBialgHom` identifies
+{name (full := TauCeti.GeneralLinear.tangentMatrixLieHom)}`GeneralLinear.tangentMatrixLieHom` of the
+adjoint coordinate morphism with the matrix of {name}`LieAlgebra.ad`, using
+{name}`Derivation.tangentMatrix_comp_coordinateBialgHom`.
 
-On the native counit-derivation Lie algebra, transport along `Derivation.cotangentDualLieEquiv`
-identifies the differential with `LieAlgebra.ad`
-(`TauCeti.differential_transport_adjointComodule_eq_ad`).
+On the native counit-derivation Lie algebra, transport along
+{name}`Derivation.cotangentDualLieEquiv` identifies the differential with {name}`LieAlgebra.ad`
+({forward}`TauCeti.differential_transport_adjointComodule_eq_ad`).
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §10.d, 10.18–10.23.
+* J. S. Milne, _Algebraic Groups_ (2017), §10.d, 10.18–10.23.
 -/
 
 public section
@@ -97,9 +102,9 @@ theorem differential_adjointComodule (d : Derivation R H (Bialgebra.CounitAlgebr
   simp only [snd_add, snd_inl, snd_inr, zero_add, cotangentDualLieEquiv_apply]
 
 attribute [local instance 100] LieRing.ofAssociativeRing in
-/-- In a basis `b` of the dual cotangent space, the differential of the adjoint
-coordinate morphism is the matrix of the bracket action `ad` of the tangent vector `d`
-(Milne, *Algebraic Groups*, Theorem 10.23). -/
+/-- In a basis {lean}`b` of the dual cotangent space, the differential of the adjoint coordinate
+morphism is the matrix of the bracket action {name (full := LieAlgebra.ad)}`ad` of the tangent
+vector {lean}`d` (Milne, _Algebraic Groups_, Theorem 10.23). -/
 theorem tangentMatrixLieHom_adjointCoordinateBialgHom {n : ℕ}
     (d : Derivation R H (Bialgebra.CounitAlgebra R H R))
     (b : Module.Basis (Fin n) R (Module.Dual R (Bialgebra.CotangentSpace R H))) :
@@ -122,7 +127,8 @@ variable [Module.Projective R (Bialgebra.CotangentSpace R H)]
 
 attribute [local instance] Derivation.adjointComodule
 
-/-- The differentiated adjoint representation at `cotangentLinearEquiv x` is `ad x`. -/
+/-- The differentiated adjoint representation at $`\operatorname{cotangentLinearEquiv}(x)` is
+$`\operatorname{ad}(x)`. -/
 @[simp]
 theorem differential_adjointComodule_cotangentLinearEquiv
     (x : Module.Dual R (Bialgebra.CotangentSpace R H)) :
@@ -135,8 +141,8 @@ theorem differential_adjointComodule_cotangentLinearEquiv
     LieEquiv.symm_apply_apply, LieAlgebra.ad_apply]
 
 /-- When the augmentation cotangent space is finite projective, the differentiated adjoint
-comodule, transported along `Derivation.cotangentDualLieEquiv` to the native counit-derivation
-Lie algebra, is `LieAlgebra.ad` (Milne, *Algebraic Groups*, Theorem 10.23). -/
+comodule, transported along {name}`Derivation.cotangentDualLieEquiv` to the native counit-derivation
+Lie algebra, is {name}`LieAlgebra.ad` (Milne, _Algebraic Groups_, Theorem 10.23). -/
 @[simp]
 theorem differential_transport_adjointComodule_eq_ad :
     @Comodule.differential R H _ _ _ _ _ _
@@ -149,9 +155,9 @@ theorem differential_transport_adjointComodule_eq_ad :
   simpa only [LinearEquiv.conj_apply_apply, LieAlgebra.ad_apply, LieEquiv.apply_symm_apply]
     using DFunLike.congr_fun (LieAlgebra.conj_ad_apply e (e.symm d)) x
 
-/-- **The restricted adjoint representation differentiates to the bracket.** A tangent vector `d`
-of the closed subgroup cut out by `J` acts on `𝔤` by the bracket with its image in `𝔤` under the
-differential of the inclusion. -/
+/-- *The restricted adjoint representation differentiates to the bracket.* A tangent vector
+{lean}`d` of the closed subgroup cut out by {lean}`J` acts on $`\mathfrak{g}` by the bracket with
+its image in $`\mathfrak{g}` under the differential of the inclusion. -/
 theorem differential_corestrict_adjointComodule (J : HopfIdeal R H)
     (d : Derivation R (H ⧸ J.toIdeal) (Bialgebra.CounitAlgebra R (H ⧸ J.toIdeal) R))
     (y : Module.Dual R (Bialgebra.CotangentSpace R H)) :

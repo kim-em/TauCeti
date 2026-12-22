@@ -9,60 +9,64 @@ public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.BinaryForm.Basic
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.DiagonalTorus.StandardComodule
 public import TauCeti.Algebra.Coalgebra.Comodule.MonoidAlgebra.Character
 public import TauCeti.Algebra.Coalgebra.Comodule.SymmetricAlgebra.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torus weights and formal characters of binary forms
 
-The group `SL₂` acts on the binary forms `k[x, y]_d` of degree `d`, the polynomial functions of
-degree `d` on its standard representation. This file computes the action of the diagonal torus
-`T = {diag(t, t⁻¹)}`: the monomial `xⁱ yʲ` is a weight vector, scaled by `tʲ⁻ⁱ`. The character
-lattice of `T` is free of rank one on the fundamental weight, so the weights are integers and the
-monomial `xⁱ yᵈ⁻ⁱ` has weight `d - 2i`.
+The group $`\operatorname{SL}_2` acts on the binary forms $`k[x, y]_d` of degree $`d`, the
+polynomial functions of degree $`d` on its standard representation. This file computes the action of
+the diagonal torus $`T = \{\operatorname{diag}(t, t^{-1})\}`: the monomial $`x^i y^j` is a weight
+vector, scaled by $`t^{j-i}`. The character lattice of $`T` is free of rank one on the fundamental
+weight, so the weights are integers and the monomial $`x^i y^{d-i}` has weight $`d - 2i`.
 
-Consequently the binary forms of degree `d` have the weights `d, d - 2, …, -d`, each of
-multiplicity one, and their formal character is `e(d) + e(d - 2) + ⋯ + e(-d)`, the Weyl character
-of highest weight `d`. This is the character of the induced module of highest weight `d` in every
-characteristic. The simple socle of the binary forms, the simple module of highest weight `d`, is
-spanned by the monomials `xⁱ yᵈ⁻ⁱ` whose binomial coefficient `d choose i` is nonzero in `k`, so
-its character keeps exactly the weights `d - 2i` with `d choose i ≠ 0`. In characteristic zero
-that is the whole Weyl character; in characteristic `p` it is a proper part of it as soon as some
-`d choose i` is divisible by `p`. For example the simple module of highest weight `4` in
-characteristic `3` has the weights `±4` and `±2` and misses the weight `0`, and the simple module
-of highest weight `2` in characteristic `2` has the weights `±2` only.
+Consequently the binary forms of degree $`d` have the weights $`d, d - 2, \ldots, -d`, each of
+multiplicity one, and their formal character is $`e(d) + e(d - 2) + \cdots + e(-d)`, the Weyl
+character of highest weight $`d`. This is the character of the induced module of highest weight $`d`
+in every characteristic. The simple socle of the binary forms, the simple module of highest weight
+$`d`, is spanned by the monomials $`x^i y^{d-i}` whose binomial coefficient $`\binom{d}{i}` is
+nonzero in $`k`, so its character keeps exactly the weights $`d - 2i` with $`\binom{d}{i} \neq 0`.
+In characteristic zero that is the whole Weyl character; in characteristic $`p` it is a proper part
+of it as soon as some $`\binom{d}{i}` is divisible by $`p`. For example the simple module of highest
+weight $`4` in characteristic $`3` has the weights $`\pm4` and $`\pm2` and misses the weight $`0`,
+and the simple module of highest weight $`2` in characteristic $`2` has the weights $`\pm2` only.
 
-The torus action is computed once for `SL_{r+1}`: the standard representation is diagonal on the
-diagonal torus, so by `TauCeti.Comodule.corestrict_polynomial_eq_ofWeights` its polynomial
-functions are diagonal in the monomial basis. The characters then follow from
-`TauCeti.Subcomodule.formalCharacter_of_corestrict_eq_ofWeights`, which reads off the formal
+The torus action is computed once for $`\operatorname{SL}_{r+1}`: the standard representation is
+diagonal on the diagonal torus, so by {name}`TauCeti.Comodule.corestrict_polynomial_eq_ofWeights`
+its polynomial functions are diagonal in the monomial basis. The characters then follow from
+{name}`TauCeti.Subcomodule.formalCharacter_of_corestrict_eq_ofWeights`, which reads off the formal
 character of a subrepresentation spanned by part of a weight basis.
 
-A character of `T` is written `TauCeti.SplitTorus.weightCharacter fun _ ↦ n`, the character
-`diag(t, t⁻¹) ↦ tⁿ`, for an integer `n`.
+A character of $`T` is written
+{forward_lean}`TauCeti.SplitTorus.weightCharacter fun _ ↦ n`, the character
+$`\operatorname{diag}(t, t^{-1}) \mapsto t^n`, for an integer $`n`.
 
 ## Main results
 
-* `TauCeti.SpecialLinear.corestrict_polynomialComodule_diagonalTorusCoordinateMap_eq_ofWeights`:
-  on the diagonal torus of `SL_{r+1}`, polynomial functions on the standard representation are
-  diagonal in the monomial basis.
-* `TauCeti.SpecialLinear.corestrict_polynomialComodule_two_diagonalTorusCoordinateMap_eq_ofWeights`:
-  for `SL₂`, the monomial `xⁱ yʲ` has weight `j - i`.
-* `TauCeti.SpecialLinear.formalCharacter_binaryForms`: the formal character of the binary forms
-  of degree `d` is `∑ i ≤ d, e(d - 2i)`.
-* `TauCeti.SpecialLinear.finrank_weightSpace_binaryForms`: each weight `d - 2i`, `i ≤ d`, has
-  multiplicity one.
-* `TauCeti.SpecialLinear.formalCharacter_binaryFormsSocle`: the formal character of the simple
-  socle is the sum of the `e(d - 2i)` with `d choose i` nonzero in `k`;
-  `TauCeti.SpecialLinear.formalCharacter_binaryFormsSocle_of_charP` restates it in
-  characteristic `p`, and `TauCeti.SpecialLinear.finrank_weightSpace_binaryFormsSocle` gives the
-  multiplicities.
-* `TauCeti.SpecialLinear.formalCharacter_binaryFormsSocle_four_of_charP_three` and
-  `TauCeti.SpecialLinear.formalCharacter_binaryFormsSocle_two_of_charP_two`: the two examples
-  above.
+* {forward}`TauCeti.SpecialLinear.corestrict_polynomialComodule_diagonalTorusCoordinateMap_eq_ofWeights`:
+  on the diagonal torus of $`\operatorname{SL}_{r+1}`, polynomial functions on the standard
+  representation are diagonal in the monomial basis.
+* {forward}`TauCeti.SpecialLinear.corestrict_polynomialComodule_two_diagonalTorusCoordinateMap_eq_ofWeights`:
+  for $`\operatorname{SL}_2`, the monomial $`x^i y^j` has weight $`j - i`.
+* {forward}`TauCeti.SpecialLinear.formalCharacter_binaryForms`: the formal character of the binary
+  forms of degree $`d` is $`\sum_{i \le d} e(d - 2i)`.
+* {forward}`TauCeti.SpecialLinear.finrank_weightSpace_binaryForms`: each weight $`d - 2i`,
+  $`i \le d`, has multiplicity one.
+* {forward}`TauCeti.SpecialLinear.formalCharacter_binaryFormsSocle`: the formal character of the
+  simple socle is the sum of the $`e(d - 2i)` with $`\binom{d}{i}` nonzero in $`k`;
+  {forward}`TauCeti.SpecialLinear.formalCharacter_binaryFormsSocle_of_charP` restates it in
+  characteristic $`p`, and {forward}`TauCeti.SpecialLinear.finrank_weightSpace_binaryFormsSocle`
+  gives the multiplicities.
+* {forward}`TauCeti.SpecialLinear.formalCharacter_binaryFormsSocle_four_of_charP_three` and
+  {forward}`TauCeti.SpecialLinear.formalCharacter_binaryFormsSocle_two_of_charP_two`: the two
+  examples above.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed. (2003), Part II, Chapter 2
-  (simple modules and the example of `SL₂`) and Chapter 5 (formal characters).
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed. (2003), Part II, Chapter 2
+  (simple modules and the example of $`\operatorname{SL}_2`) and Chapter 5 (formal characters).
 -/
 
 public section
@@ -79,11 +83,11 @@ section Polynomial
 
 variable (r : ℕ) (R : Type u) [CommRing R]
 
-/-- **The diagonal torus of `SL_{r+1}` acts diagonally on polynomial functions.** Corestricted
-along the coordinate morphism of the diagonal torus, the comodule of polynomial functions on the
-standard representation of `SL_{r+1}` is diagonal in the monomial basis: the coordinate function
-`X a` has weight `-ε_a`, the inverse of the `a`-th standard weight, and a monomial has the product
-of the weights of its variables. -/
+/-- *The diagonal torus of $`\operatorname{SL}_{r+1}` acts diagonally on polynomial functions.*
+Corestricted along the coordinate morphism of the diagonal torus, the comodule of polynomial
+functions on the standard representation of $`\operatorname{SL}_{r+1}` is diagonal in the monomial
+basis: the coordinate function {name}`MvPolynomial.X` $`a` has weight $`-\varepsilon_a`, the inverse
+of the $`a`-th standard weight, and a monomial has the product of the weights of its variables. -/
 theorem corestrict_polynomialComodule_diagonalTorusCoordinateMap_eq_ofWeights :
     letI := polynomialComodule R (r + 1)
     Comodule.Corestrict (M := MvPolynomial (Fin (r + 1)) R)
@@ -102,8 +106,8 @@ end Polynomial
 
 section Monomial
 
-/-- In the fundamental-weight coordinate of the diagonal torus of `SL₂`, the monomial `xⁱ yʲ`
-has weight `j - i`. -/
+/-- In the fundamental-weight coordinate of the diagonal torus of $`\operatorname{SL}_2`, the
+monomial $`x^i y^j` has weight $`j - i`. -/
 private theorem monomialWeight_inv_weightCharacter_diagonalTorusWeight (m : Fin 2 →₀ ℕ) :
     ComoduleAlgebra.monomialWeight
         (fun a ↦ (SplitTorus.weightCharacter (diagonalTorusWeight.{u} 1 a))⁻¹) m =
@@ -116,10 +120,11 @@ private theorem monomialWeight_inv_weightCharacter_diagonalTorusWeight (m : Fin 
 
 variable (R : Type u) [CommRing R]
 
-/-- **Torus weights of binary monomials.** Corestricted along the coordinate morphism of the
-diagonal torus `{diag(t, t⁻¹)}` of `SL₂`, the comodule of polynomial functions on the standard
-representation is diagonal in the monomial basis, and the monomial `xⁱ yʲ` has weight `j - i` in
-the fundamental-weight coordinate of the character lattice: the torus scales it by `tʲ⁻ⁱ`. -/
+/-- *Torus weights of binary monomials.* Corestricted along the coordinate morphism of the diagonal
+torus $`\{\operatorname{diag}(t, t^{-1})\}` of $`\operatorname{SL}_2`, the comodule of polynomial
+functions on the standard representation is diagonal in the monomial basis, and the monomial
+$`x^i y^j` has weight $`j - i` in the fundamental-weight coordinate of the character lattice: the
+torus scales it by $`t^{j-i}`. -/
 theorem corestrict_polynomialComodule_two_diagonalTorusCoordinateMap_eq_ofWeights :
     letI := polynomialComodule R 2
     Comodule.Corestrict (M := MvPolynomial (Fin 2) R)
@@ -140,7 +145,7 @@ variable {k : Type u} [Field k] {d : ℕ}
 attribute [local instance] polynomialComodule
 
 /-- The formal character on the diagonal torus of a subrepresentation of the polynomial functions
-spanned by the monomials `xⁱ yᵈ⁻ⁱ` with `P i`. -/
+spanned by the monomials $`x^i y^{d-i}` with $`P(i)`. -/
 private theorem formalCharacter_of_toSubmodule_eq_restrictSupport
     (N : Subcomodule k (coordinateHopfAlgebra k 2) (MvPolynomial (Fin 2) k))
     [FiniteDimensional k N] (P : ℕ → Prop) [DecidablePred P]
@@ -178,8 +183,8 @@ private theorem formalCharacter_of_toSubmodule_eq_restrictSupport
   exact congrArg (fun z : ℤ ↦ MonoidAlgebra.single
     (SplitTorus.weightCharacter fun _ : ULift.{u} (Fin 1) ↦ z) (1 : ℤ)) hw
 
-/-- The multiplicity of the character `t ↦ tᵈ⁻²ⁱ` in a sum of such characters over a set `S` of
-indices is one or zero according to whether `i` lies in `S`. -/
+/-- The multiplicity of the character $`t \mapsto t^{d-2i}` in a sum of such characters over a set
+{lean}`S` of indices is one or zero according to whether {lean}`i` lies in {lean}`S`. -/
 private theorem coeff_sum_single_weightCharacter (S : Finset ℕ) (i : ℕ) :
     (∑ j ∈ S, MonoidAlgebra.single
         (SplitTorus.weightCharacter fun _ : ULift.{u} (Fin 1) ↦ (d : ℤ) - 2 * j) (1 : ℤ)).coeff
@@ -194,10 +199,10 @@ private theorem coeff_sum_single_weightCharacter (S : Finset ℕ) (i : ℕ) :
 
 variable (k d)
 
-/-- **The formal character of the binary forms.** On the diagonal torus `{diag(t, t⁻¹)}` of
-`SL₂` the binary forms of degree `d` have the formal character `e(d) + e(d - 2) + ⋯ + e(-d)`,
-the Weyl character of highest weight `d`: the monomial `xⁱ yᵈ⁻ⁱ` spans the weight space of weight
-`d - 2i`. -/
+/-- *The formal character of the binary forms.* On the diagonal torus
+$`\{\operatorname{diag}(t, t^{-1})\}` of $`\operatorname{SL}_2` the binary forms of degree {lean}`d`
+have the formal character $`e(d) + e(d - 2) + \cdots + e(-d)`, the Weyl character of highest weight
+{lean}`d`: the monomial $`x^i y^{d-i}` spans the weight space of weight $`d - 2i`. -/
 theorem formalCharacter_binaryForms :
     letI : Comodule k (MonoidAlgebra k (Multiplicative (ULift.{u} (Fin 1) →₀ ℤ)))
         (binaryForms k d) :=
@@ -214,8 +219,8 @@ theorem formalCharacter_binaryForms :
   rwa [Finset.filter_true_of_mem fun _ _ ↦ trivial] at h
 
 variable {d} in
-/-- **The weights of the binary forms have multiplicity one.** For `i ≤ d` the weight space of
-weight `d - 2i` of the binary forms of degree `d` is a line, spanned by `xⁱ yᵈ⁻ⁱ`. -/
+/-- *The weights of the binary forms have multiplicity one.* For $`i \le d` the weight space of
+weight $`d - 2i` of the binary forms of degree {lean}`d` is a line, spanned by $`x^i y^{d-i}`. -/
 theorem finrank_weightSpace_binaryForms {i : ℕ} (hi : i ≤ d) :
     letI : Comodule k (MonoidAlgebra k (Multiplicative (ULift.{u} (Fin 1) →₀ ℤ)))
         (binaryForms k d) :=
@@ -229,11 +234,11 @@ theorem finrank_weightSpace_binaryForms {i : ℕ} (hi : i ≤ d) :
     coeff_sum_single_weightCharacter, ite_eq_left (Finset.mem_range.mpr (Nat.lt_succ_iff.mpr hi)),
     Nat.cast_one]
 
-/-- **The formal character of the simple socle of the binary forms.** On the diagonal torus of
-`SL₂` the socle `L(d)` of the binary forms of degree `d` has as formal character the sum of the
-`e(d - 2i)` over the `0 ≤ i ≤ d` whose binomial coefficient `d choose i` is nonzero in `k`. In
-characteristic zero this is the whole Weyl character; in general it is the character of the
-simple module of highest weight `d`. -/
+/-- *The formal character of the simple socle of the binary forms.* On the diagonal torus of
+$`\operatorname{SL}_2` the socle $`L(d)` of the binary forms of degree {lean}`d` has as formal
+character the sum of the $`e(d - 2i)` over the $`0 \le i \le d` whose binomial coefficient
+$`\binom{d}{i}` is nonzero in {lean}`k`. In characteristic zero this is the whole Weyl character; in
+general it is the character of the simple module of highest weight {lean}`d`. -/
 theorem formalCharacter_binaryFormsSocle [DecidableEq k] :
     letI : Comodule k (MonoidAlgebra k (Multiplicative (ULift.{u} (Fin 1) →₀ ℤ)))
         (binaryFormsSocle k d) :=
@@ -245,9 +250,9 @@ theorem formalCharacter_binaryFormsSocle [DecidableEq k] :
   formalCharacter_of_toSubmodule_eq_restrictSupport (binaryFormsSocle k d)
     (fun i ↦ (d.choose i : k) ≠ 0) (binaryFormsSocle_toSubmodule k d)
 
-/-- **The formal character of the simple socle in characteristic `p`** is the sum of the
-`e(d - 2i)` over the `0 ≤ i ≤ d` whose binomial coefficient `d choose i` is not divisible by
-`p`. -/
+/-- *The formal character of the simple socle in characteristic {lean}`p`* is the sum of the
+$`e(d - 2i)` over the $`0 \le i \le d` whose binomial coefficient $`\binom{d}{i}` is not divisible
+by {lean}`p`. -/
 theorem formalCharacter_binaryFormsSocle_of_charP (p : ℕ) [CharP k p] :
     letI : Comodule k (MonoidAlgebra k (Multiplicative (ULift.{u} (Fin 1) →₀ ℤ)))
         (binaryFormsSocle k d) :=
@@ -261,9 +266,9 @@ theorem formalCharacter_binaryFormsSocle_of_charP (p : ℕ) [CharP k p] :
     Finset.filter_congr fun i _ ↦ (CharP.cast_eq_zero_iff k p (d.choose i)).not]
 
 variable {d} in
-/-- **Weight multiplicities of the simple socle.** The weight `d - 2i` occurs in the socle of the
-binary forms of degree `d` with multiplicity one when `d choose i` is nonzero in `k`, and does
-not occur otherwise. -/
+/-- *Weight multiplicities of the simple socle.* The weight $`d - 2i` occurs in the socle of the
+binary forms of degree {lean}`d` with multiplicity one when $`\binom{d}{i}` is nonzero in {lean}`k`,
+and does not occur otherwise. -/
 theorem finrank_weightSpace_binaryFormsSocle [DecidableEq k] (i : ℕ) :
     letI : Comodule k (MonoidAlgebra k (Multiplicative (ULift.{u} (Fin 1) →₀ ℤ)))
         (binaryFormsSocle k d) :=
@@ -288,8 +293,9 @@ theorem finrank_weightSpace_binaryFormsSocle [DecidableEq k] (i : ℕ) :
   · rw [ite_eq_right (hmem.not.mpr (not_not.mpr h)), ite_eq_left h, Nat.cast_zero]
   · rw [ite_eq_left (hmem.mpr h), ite_eq_right h, Nat.cast_one]
 
-/-- In characteristic `3` the simple module of highest weight `4`, the socle of the binary
-quartics, has the weights `±4` and `±2`, each of multiplicity one, and misses the weight `0`. -/
+/-- In characteristic $`3` the simple module of highest weight $`4`, the socle of the binary
+quartics, has the weights $`\pm4` and $`\pm2`, each of multiplicity one, and misses the weight $`0`.
+-/
 theorem formalCharacter_binaryFormsSocle_four_of_charP_three [CharP k 3] :
     letI : Comodule k (MonoidAlgebra k (Multiplicative (ULift.{u} (Fin 1) →₀ ℤ)))
         (binaryFormsSocle k 4) :=
@@ -304,8 +310,8 @@ theorem formalCharacter_binaryFormsSocle_four_of_charP_three [CharP k 3] :
     show (Finset.range (4 + 1)).filter (fun i ↦ ¬3 ∣ Nat.choose 4 i) = {0, 1, 3, 4} by decide]
   simp [add_assoc]
 
-/-- In characteristic `2` the simple module of highest weight `2`, the socle of the binary
-quadratic forms, has the weights `±2` only: it is the Frobenius twist of the standard
+/-- In characteristic $`2` the simple module of highest weight $`2`, the socle of the binary
+quadratic forms, has the weights $`\pm2` only: it is the Frobenius twist of the standard
 representation. -/
 theorem formalCharacter_binaryFormsSocle_two_of_charP_two [CharP k 2] :
     letI : Comodule k (MonoidAlgebra k (Multiplicative (ULift.{u} (Fin 1) →₀ ℤ)))

@@ -8,29 +8,32 @@ module
 public import Mathlib.LinearAlgebra.PerfectPairing.Basic
 public import TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.Cocharacter
 public import TauCeti.Algebra.AlgebraicGroup.Torus.CharacterLattice.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cocharacter lattices of tori
 
 The geometric cocharacter lattice, its dual comparison, Galois action, and evaluation pairing are
 defined for every group of multiplicative type in
-`TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.Cocharacter`. This file specializes that API to
-tori and uses the finite freeness of their character lattices to prove perfectness, finite
+{module}`TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.Cocharacter`. This file specializes that
+API to tori and uses the finite freeness of their character lattices to prove perfectness, finite
 freeness, and rank equality for their cocharacter lattices.
 
 ## Main declarations
 
-* `TauCeti.TorusCommHopfAlgCat.toMultiplicativeTypeCommHopfAlgCat`: a torus regarded as a group of
-  multiplicative type.
-* `TauCeti.TorusCommHopfAlgCat.instCharacterCocharacterPairingIsPerfPair`: the character--
+* {forward}`TauCeti.TorusCommHopfAlgCat.toMultiplicativeTypeCommHopfAlgCat`: a torus regarded as a
+  group of multiplicative type.
+* {forward}`TauCeti.TorusCommHopfAlgCat.instCharacterCocharacterPairingIsPerfPair`: the character--
   cocharacter pairing of a torus is perfect.
-* `TauCeti.TorusCommHopfAlgCat.cocharacterLattice_module_free` and
-  `TauCeti.TorusCommHopfAlgCat.cocharacterLattice_module_finite`: the cocharacter lattice is
-  finite free over `ℤ`.
+* {forward}`TauCeti.TorusCommHopfAlgCat.cocharacterLattice_module_free` and
+  {forward}`TauCeti.TorusCommHopfAlgCat.cocharacterLattice_module_finite`: the cocharacter lattice
+  is finite free over $`\mathbb{Z}`.
 
 ## References
 
-See J. S. Milne, *Algebraic Groups* (2017), Definitions 12.14 and 12.17.
+See J. S. Milne, _Algebraic Groups_ (2017), Definitions 12.14 and 12.17.
 -/
 
 public section

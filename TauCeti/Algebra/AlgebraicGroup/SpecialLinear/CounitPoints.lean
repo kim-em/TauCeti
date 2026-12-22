@@ -7,19 +7,23 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Adjoint.Basic
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counit-valued points of the special linear group
 
-A point of `SLₙ` valued in the counit algebra determines a determinant-one matrix. Its image
-under the closed-subgroup inclusion is the corresponding counit-valued point of `GLₙ`.
+A point of $`\operatorname{SL}_n` valued in the counit algebra determines a determinant-one matrix.
+Its image under the closed-subgroup inclusion is the corresponding counit-valued point of
+$`\operatorname{GL}_n`.
 
 ## Main declarations
 
-* `TauCeti.SpecialLinear.counitPointsMulEquiv`: the determinant-one matrix of a counit-valued
-  point.
-* `TauCeti.SpecialLinear.toGL_counitPointsMulEquiv`: compatibility with the inclusion into
-  `GLₙ`.
+* {forward}`TauCeti.SpecialLinear.counitPointsMulEquiv`: the determinant-one matrix of a
+  counit-valued point.
+* {forward}`TauCeti.SpecialLinear.toGL_counitPointsMulEquiv`: compatibility with the inclusion into
+  $`\operatorname{GL}_n`.
 -/
 
 public section
@@ -31,7 +35,7 @@ open WithConv
 variable {R : Type*} [CommRing R] {B : Type*} [CommRing B] [Algebra R B]
 variable (n : ℕ)
 
-/-- The determinant-one matrix of a point of `SLₙ` valued in its counit algebra. -/
+/-- The determinant-one matrix of a point of $`\operatorname{SL}_n` valued in its counit algebra. -/
 noncomputable def counitPointsMulEquiv :
     WithConv (coordinateHopfAlgebra R n →ₐ[R]
         Bialgebra.CounitAlgebra R (coordinateHopfAlgebra R n) B) ≃*
@@ -48,7 +52,8 @@ theorem counitPointsMulEquiv_eq_pointsMulEquiv
       ((Bialgebra.CounitAlgebra.pointsMulEquiv R (coordinateHopfAlgebra R n) B) g) :=
   (rfl)
 
-/-- The image in `GLₙ` of a counit-valued `SLₙ` point is its canonical inclusion. -/
+/-- The image in $`\operatorname{GL}_n` of a counit-valued $`\operatorname{SL}_n` point is its
+canonical inclusion. -/
 @[simp]
 theorem toGL_counitPointsMulEquiv
     (g : WithConv (coordinateHopfAlgebra R n →ₐ[R]

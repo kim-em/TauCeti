@@ -7,42 +7,48 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Tannaka.Reconstruction
 import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Morphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise Tannakian reconstruction for commutative Hopf algebras
 
-Let `H` be a commutative Hopf algebra over a field `k`, and let `A` be a commutative
-`k`-algebra. This file identifies the `A`-valued points of `H` with the tensor automorphisms of
-scalar extension on finite-dimensional `H`-comodules.
+Let $`H` be a commutative Hopf algebra over a field $`k`, and let $`A` be a commutative
+$`k`-algebra. This file identifies the $`A`-valued points of $`H` with the tensor automorphisms of
+scalar extension on finite-dimensional $`H`-comodules.
 
-The identification here is for one fixed value algebra `A`; naturality in `A`, and hence the
+The identification here is for one fixed value algebra $`A`; naturality in $`A`, and hence the
 statement identifying the two functors of points, is in
-`TauCeti.Algebra.AlgebraicGroup.Representation.Tannaka.GroupFunctor`. Nothing in this file is
-stated in terms of affine group schemes: the reconstruction is at the level of the coordinate
-Hopf algebra, and passing to `TauCeti.AffineGroupSchemeCat` goes through the anti-equivalence in
-`TauCeti.AlgebraicGeometry.AffineGroupScheme.Equivalence`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Representation.Tannaka.GroupFunctor`. Nothing in
+this file is stated in terms of affine group schemes: the reconstruction is at the level of the
+coordinate Hopf algebra, and passing to
+{name (scope := "TauCeti.AlgebraicGeometry.AffineGroupScheme.Basic")}`TauCeti.AffineGroupSchemeCat`
+goes through the anti-equivalence in
+{module -checked}`TauCeti.AlgebraicGeometry.AffineGroupScheme.Equivalence`.
 
 The remaining inverse direction in the reconstruction theorem is detected by matrix
-coefficients. For a finite comodule `M`, every coefficient map is a comodule morphism from `M`
+coefficients. For a finite comodule $`M`, every coefficient map is a comodule morphism from $`M`
 to a finite subcomodule of the regular comodule. Naturality compares an arbitrary tensor
 automorphism on these two objects. Applying the counit then reads the comparison as the global
 functional used to reconstruct the point, and the scalar-extended dual separates elements of
-`A ⊗[k] M`.
+$`A \otimes_{k} M`.
 
 ## Main declarations
 
-* `TauCeti.Tannaka.fgPointTensorIso_reconstructedPoint`: reconstruction is a right inverse to
-  the point action.
-* `TauCeti.Tannaka.endOfPoint_reconstructedPoint`: a reconstructed point acts through the
+* {forward}`TauCeti.Tannaka.fgPointTensorIso_reconstructedPoint`: reconstruction is a right inverse
+  to the point action.
+* {forward}`TauCeti.Tannaka.endOfPoint_reconstructedPoint`: a reconstructed point acts through the
   corresponding tensor-automorphism component.
-* `TauCeti.Tannaka.fgPointTensorIsoEquiv`: the Tannakian equivalence, for a fixed value algebra,
-  between algebra-valued points and tensor automorphisms of finite-comodule scalar extension.
+* {forward}`TauCeti.Tannaka.fgPointTensorIsoEquiv`: the Tannakian equivalence, for a fixed value
+  algebra, between algebra-valued points and tensor automorphisms of finite-comodule scalar
+  extension.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §9.4.
-* `Mathlib/RepresentationTheory/Tannaka.lean`: the final `MulEquiv.ofBijective` packaging follows
-  the finite-group Tannaka theorem there.
+* J. S. Milne, _Algebraic Groups_ (2017), §9.4.
+* {module -checked}`Mathlib.RepresentationTheory.Tannaka`: the final {name}`MulEquiv.ofBijective`
+  packaging follows the finite-group Tannaka theorem there.
 -/
 
 public section
@@ -79,8 +85,8 @@ private theorem counitEvaluation_matrixCoefficientSubcoalgebraHom
   rw [hcomp, LinearMap.baseChange_comp]
   exact Comodule.counit_baseChange_matrixCoefficientHom (C := H) A phi z
 
-/-- The local functional of the corestricted coefficient morphism at `phi` is `phi` applied to the
-component of `eta` on `M`. -/
+/-- The local functional of the corestricted coefficient morphism at {lean}`phi` is {lean}`phi`
+applied to the component of {lean}`eta` on {lean}`M`. -/
 private theorem localFunctional_matrixCoefficientSubcoalgebraHom
     (eta : Aut (FGComoduleCat.scalarExtensionMonoidalFunctor k H A))
     (M : FGComoduleCat.{u, u, u} k H) (m : M) (phi : Module.Dual k M) :

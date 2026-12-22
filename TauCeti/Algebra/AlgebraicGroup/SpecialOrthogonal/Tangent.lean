@@ -10,21 +10,23 @@ public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Tangent.Basic
 public import TauCeti.Algebra.AlgebraicGroup.SpecialOrthogonal.Basic
 public import TauCeti.LinearAlgebra.Matrix.Alternating.Basic
 
+set_option doc.verso true
+
 /-!
 # The tangent Lie algebra of the special orthogonal group
 
-When `2` is invertible, differentiating the orthogonality and determinant-one equations identifies
-the tangent Lie algebra of `SOₙ` with the skew-symmetric matrices. This is the classical
-orthogonal Lie algebra and gives a concrete model for studying representations of `SOₙ` in
-characteristic zero.
+When $`2` is invertible, differentiating the orthogonality and determinant-one equations identifies
+the tangent Lie algebra of $`\operatorname{SO}_n` with the skew-symmetric matrices. This is the
+classical orthogonal Lie algebra and gives a concrete model for studying representations of
+$`\operatorname{SO}_n` in characteristic zero.
 
-The proof combines the existing tangent criteria for a constant-form subgroup and `SLₙ`. The
-orthogonality equation forces trace zero when `2` is invertible, so the determinant condition adds
-no further tangent vectors.
+The proof combines the existing tangent criteria for a constant-form subgroup and
+$`\operatorname{SL}_n`. The orthogonality equation forces trace zero when $`2` is invertible, so the
+determinant condition adds no further tangent vectors.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§10 and 21.
+* J. S. Milne, _Algebraic Groups_ (2017), §§10 and 21.
 -/
 
 public section
@@ -68,7 +70,8 @@ theorem mem_lieSubalgebra_definingHopfIdeal_iff [Invertible (2 : B)]
     exact ⟨by rw [hskew, add_neg_cancel],
       Matrix.trace_eq_zero_of_transpose_eq_neg _ hskew⟩
 
-/-- The tangent matrix of `SOₙ`, as a skew-symmetric matrix in Mathlib's orthogonal Lie algebra. -/
+/-- The tangent matrix of $`\operatorname{SO}_n`, as a skew-symmetric matrix in Mathlib's orthogonal
+Lie algebra. -/
 noncomputable def tangentMatrix :
     Derivation R (coordinateHopfAlgebra R n)
       (Bialgebra.CounitAlgebra R (coordinateHopfAlgebra R n) B) →ₗ[B]
@@ -85,8 +88,8 @@ noncomputable def tangentMatrix :
       transpose_tangentMatrix_eq_neg_of_mem n _
         (HopfIdeal.quotientLieEquiv (B := B) (definingHopfIdeal R n) d).property
 
-/-- The underlying matrix of `tangentMatrix` is the ambient tangent matrix after quotienting by
-the special-orthogonal defining ideal. -/
+/-- The underlying matrix of {name}`tangentMatrix` is the ambient tangent matrix after quotienting
+by the special-orthogonal defining ideal. -/
 @[simp]
 theorem tangentMatrix_apply_coe
     (d : Derivation R (coordinateHopfAlgebra R n)
@@ -106,7 +109,7 @@ theorem tangentMatrix_lie
     GeneralLinear.tangentMatrix_lie, LieSubalgebra.coe_bracket]
 
 /-- The general-linear tangent equivalence carries the special-orthogonal tangent image
-onto the skew-symmetric matrix Lie algebra when `2` is invertible. -/
+onto the skew-symmetric matrix Lie algebra when $`2` is invertible. -/
 theorem map_lieSubalgebra_definingHopfIdeal [Invertible (2 : B)] :
     (HopfIdeal.lieSubalgebra (B := B) (definingHopfIdeal R n)).map
         (GeneralLinear.tangentLieEquivMatrix (R := R) (B := B) n).toLieHom =
@@ -124,8 +127,8 @@ theorem map_lieSubalgebra_definingHopfIdeal [Invertible (2 : B)] :
       ← GeneralLinear.tangentLieEquivMatrix_apply, LieEquiv.apply_symm_apply]
     exact hX
 
-/-- The tangent Lie algebra of `SOₙ` is the classical orthogonal Lie algebra, whenever `2` is
-invertible in the coefficient algebra. -/
+/-- The tangent Lie algebra of $`\operatorname{SO}_n` is the classical orthogonal Lie algebra,
+whenever $`2` is invertible in the coefficient algebra. -/
 noncomputable def tangentLieEquivSo [Invertible (2 : B)] :
     Derivation R (coordinateHopfAlgebra R n)
       (Bialgebra.CounitAlgebra R (coordinateHopfAlgebra R n) B) ≃ₗ⁅B⁆

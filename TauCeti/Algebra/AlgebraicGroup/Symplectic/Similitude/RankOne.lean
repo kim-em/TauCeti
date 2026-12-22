@@ -8,18 +8,21 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.Similitude
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Determinant
 import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Yoneda
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The coordinate Hopf algebra of `GSp₂`
+# The coordinate Hopf algebra of $`\operatorname{GSp}_2`
 
-Over a commutative ring, the projection `(h, r) ↦ h` identifies `GSp₂` with `GL₂` because
-the unique multiplier of an invertible two-by-two matrix is its determinant.
-`TauCeti.SymplecticSimilitude.coordinateIsoGLTwo` realizes this identification on
-coordinate Hopf algebras. Its inverse pulls back functions along the matrix projection,
-and its forward map sends the multiplier to the generic determinant.
+Over a commutative ring, the projection $`(h, r) \mapsto h` identifies $`\operatorname{GSp}_2` with
+$`\operatorname{GL}_2` because the unique multiplier of an invertible two-by-two matrix is its
+determinant. {forward}`TauCeti.SymplecticSimilitude.coordinateIsoGLTwo` realizes this identification
+on coordinate Hopf algebras. Its inverse pulls back functions along the matrix projection, and its
+forward map sends the multiplier to the generic determinant.
 
 The construction uses the rank-one point equivalence
-`TauCeti.SymplecticSimilitude.pointsMulEquivGLTwo` and the fully faithful functor of points.
+{name}`TauCeti.SymplecticSimilitude.pointsMulEquivGLTwo` and the fully faithful functor of points.
 -/
 
 public section
@@ -33,7 +36,8 @@ universe u
 
 variable (R : Type u) [CommRing R]
 
-/-- The canonical Hopf-algebra isomorphism `O(GSp₂) ≅ O(GL₂)` over any commutative base ring. -/
+/-- The canonical Hopf-algebra isomorphism $`O(\operatorname{GSp}_2) \cong O(\operatorname{GL}_2)`
+over any commutative base ring. -/
 noncomputable def coordinateIsoGLTwo :
     coordinateHopfAlgebra R 1 ≅ GeneralLinear.coordinateHopfAlgebra R 2 := by
   let f := inl R 2 ≫ coordinateMap R 2 (JFin 1 R)
@@ -50,7 +54,8 @@ noncomputable def coordinateIsoGLTwo :
   haveI := CommHopfAlgCat.isIso_of_isIso_mapPointsFunctor f
   exact (asIso f).symm
 
-/-- The inverse is pullback along the matrix projection `GSp₂ → GL₂`. -/
+/-- The inverse is pullback along the matrix projection
+$`\operatorname{GSp}_2 \to \operatorname{GL}_2`. -/
 -- Keep the inverse intact for the generic isomorphism cancellation lemmas.
 theorem coordinateIsoGLTwo_inv :
     (coordinateIsoGLTwo R).inv = inl R 2 ≫ coordinateMap R 2 (JFin 1 R) := by

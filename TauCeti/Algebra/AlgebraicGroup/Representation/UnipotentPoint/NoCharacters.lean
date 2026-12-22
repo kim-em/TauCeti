@@ -7,13 +7,16 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Representation.UnipotentPoint.Character
 public import TauCeti.RingTheory.FiniteType.PointSeparation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characters of a unipotent affine group
 
-Let `H` be the reduced finite-type coordinate Hopf algebra of an affine group over a field `k`,
-and let `K` be an algebraically closed extension of `k`. If every `K`-valued point of the group is
-unipotent, then every group-like element of `H` is one. In geometric language, every algebraic
+Let $`H` be the reduced finite-type coordinate Hopf algebra of an affine group over a field $`k`,
+and let $`K` be an algebraically closed extension of $`k`. If every $`K`-valued point of the group
+is unipotent, then every group-like element of $`H` is one. In geometric language, every algebraic
 character of the group is trivial.
 
 The argument combines two independent inputs. A unipotent point evaluates every group-like
@@ -24,17 +27,17 @@ hypothesis is already strong enough.
 
 ## Main results
 
-* `TauCeti.GroupLike.eq_one_of_forall_algHom_apply_eq_one`: a group-like element evaluated as one
-  at every algebraically closed point is one.
-* `TauCeti.groupLike_eq_one_of_forall_isUnipotentPoint`: every algebraic character is trivial when
-  all algebraically closed points are unipotent.
-* `TauCeti.subsingleton_groupLike_of_forall_isUnipotentPoint`: the character group is
+* {forward}`TauCeti.GroupLike.eq_one_of_forall_algHom_apply_eq_one`: a group-like element evaluated
+  as one at every algebraically closed point is one.
+* {forward}`TauCeti.groupLike_eq_one_of_forall_isUnipotentPoint`: every algebraic character is
+  trivial when all algebraically closed points are unipotent.
+* {forward}`TauCeti.subsingleton_groupLike_of_forall_isUnipotentPoint`: the character group is
   subsingleton under the same hypotheses.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, Section 2.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, Section 2.4.
 -/
 
 public section
@@ -71,8 +74,8 @@ variable {k : Type u} {H : Type v} {K : Type w}
   [Field k] [CommRing H] [HopfAlgebra k H] [Algebra.FiniteType k H]
   [IsReduced H] [Field K] [Algebra k K] [IsAlgClosed K]
 
-/-- **A reduced finite-type affine group whose algebraically closed points are all unipotent has
-no nontrivial algebraic characters.** Every group-like element of its coordinate Hopf algebra is
+/-- *A reduced finite-type affine group whose algebraically closed points are all unipotent has
+no nontrivial algebraic characters.* Every group-like element of its coordinate Hopf algebra is
 one. -/
 theorem groupLike_eq_one_of_forall_isUnipotentPoint
     (hH : ∀ g : WithConv (H →ₐ[k] K), HopfAlgebra.IsUnipotentPoint g)

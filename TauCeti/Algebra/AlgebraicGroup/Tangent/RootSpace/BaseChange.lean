@@ -11,48 +11,54 @@ public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Weight.BaseChan
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Maximal
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of adjoint weight spaces and roots
 
-Let `G = Spec H` be an affine group over `R` with finite projective cotangent space, let
-`π : H → R[M]` be the coordinate morphism of a homomorphism `D(M) → G`, and let `S` be a
-commutative `R`-algebra. Base change gives `G_S = Spec (S ⊗[R] H)` and a homomorphism
-`πS : S ⊗[R] H → S[M]` agreeing with `π` on `1 ⊗ h`. The Lie algebra of `G_S` is the scalar
-extension of that of `G` (`Derivation.cotangentDualBaseChangeEquiv`), compatibly with the
-adjoint representations (`Derivation.map_coact_cotangentDualBaseChangeEquiv`).
+Let $`G = \operatorname{Spec} H` be an affine group over $`R` with finite projective cotangent
+space, let $`\pi : H \to R[M]` be the coordinate morphism of a homomorphism $`D(M) \to G`, and let
+$`S` be a commutative $`R`-algebra. Base change gives $`G_S = \operatorname{Spec} (S \otimes_{R} H)`
+and a homomorphism $`\pi_S : S \otimes_{R} H \to S[M]` agreeing with $`\pi` on $`1 \otimes h`. The
+Lie algebra of $`G_S` is the scalar extension of that of $`G`
+({name}`Derivation.cotangentDualBaseChangeEquiv`), compatibly with the adjoint representations
+({name}`Derivation.map_coact_cotangentDualBaseChangeEquiv`).
 
-This file deduces that **the adjoint weight spaces and the roots commute with base change**:
+This file deduces that *the adjoint weight spaces and the roots commute with base change*:
 
-* every weight space `𝔤_{S,α}` of `G_S` is the image of the base change of `𝔤_α`, with no flatness
-  assumption;
-* `S ⊗[R] 𝔤_α ≃ₗ[S] 𝔤_{S,α}`, again without flatness since `𝔤_α` is a direct summand, so a free
-  root space keeps its rank;
-* when `R → S` is injective, for instance faithfully flat, `G_S` and `G` have the same nontrivial
-  adjoint weights: the Lie algebra is projective, so its scalar extension along `R → S` is
-  injective.
+* every weight space $`\mathfrak{g}_{S,\alpha}` of $`G_S` is the image of the base change of
+  $`\mathfrak{g}_{\alpha}`, with no flatness assumption;
+* $`S \otimes_{R} \mathfrak{g}_{\alpha} \simeq_{S} \mathfrak{g}_{S,\alpha}`, again without flatness
+  since $`\mathfrak{g}_{\alpha}` is a direct summand, so a free root space keeps its rank;
+* when $`R \to S` is injective, for instance faithfully flat, $`G_S` and $`G` have the same
+  nontrivial adjoint weights: the Lie algebra is projective, so its scalar extension along
+  $`R \to S` is injective.
 
-For a chosen split maximal torus `T` (`TauCeti.SplitMaximalTorus`) and its base change
-`T.baseChange S` these specialize to the root spaces and the roots of the split pair `(G, T)`:
-`TauCeti.SplitMaximalTorus.adjointWeightSpace_baseChange` and
-`TauCeti.SplitMaximalTorus.nontrivialAdjointWeights_baseChange`.
+For a chosen split maximal torus $`T` ({name}`TauCeti.SplitMaximalTorus`) and its base change
+{name}`TauCeti.SplitMaximalTorus.baseChange` of $`T` to $`S` these specialize to the root spaces and
+the roots of the split pair $`(G, T)`:
+{forward}`TauCeti.SplitMaximalTorus.adjointWeightSpace_baseChange` and
+{forward}`TauCeti.SplitMaximalTorus.nontrivialAdjointWeights_baseChange`.
 
 ## Main results
 
-* `Derivation.adjointWeightSpace_baseChange`: `𝔤_{S,α}` is the image of `(𝔤_α).baseChange S`.
-* `Derivation.adjointWeightSpaceBaseChangeEquiv`: the linear equivalence
-  `S ⊗[R] 𝔤_α ≃ₗ[S] 𝔤_{S,α}`.
-* `Derivation.finrank_adjointWeightSpace_baseChange`: a free weight space keeps its rank.
-* `Derivation.nontrivialAdjointWeights_baseChange`: along an injective map `R → S`, the nontrivial
-  adjoint weights are unchanged.
-* `TauCeti.SplitMaximalTorus.adjointWeightSpace_baseChange`,
-  `TauCeti.SplitMaximalTorus.finrank_adjointWeightSpace_baseChange` and
-  `TauCeti.SplitMaximalTorus.nontrivialAdjointWeights_baseChange`: the root spaces, their
+* {forward}`Derivation.adjointWeightSpace_baseChange`: $`\mathfrak{g}_{S,\alpha}` is the image of
+  the base change of $`\mathfrak{g}_{\alpha}` to $`S` ({name}`Submodule.baseChange`).
+* {forward}`Derivation.adjointWeightSpaceBaseChangeEquiv`: the linear equivalence
+  $`S \otimes_{R} \mathfrak{g}_{\alpha} \simeq_{S} \mathfrak{g}_{S,\alpha}`.
+* {forward}`Derivation.finrank_adjointWeightSpace_baseChange`: a free weight space keeps its rank.
+* {forward}`Derivation.nontrivialAdjointWeights_baseChange`: along an injective map $`R \to S`, the
+  nontrivial adjoint weights are unchanged.
+* {forward}`TauCeti.SplitMaximalTorus.adjointWeightSpace_baseChange`,
+  {forward}`TauCeti.SplitMaximalTorus.finrank_adjointWeightSpace_baseChange` and
+  {forward}`TauCeti.SplitMaximalTorus.nontrivialAdjointWeights_baseChange`: the root spaces, their
   dimensions and the roots of a chosen split maximal torus commute with base change.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21.a (the roots of a split reductive group).
+* J. S. Milne, _Algebraic Groups_ (2017), §21.a (the roots of a split reductive group).
 -/
 
 public section
@@ -73,11 +79,12 @@ variable {R S : Type u} {H : Type v} [CommRing R] [CommRing S] [Algebra R S] [Co
   [Module.Projective S (Bialgebra.CotangentSpace S (S ⊗[R] H))]
 variable {M : Type*} [CommGroup M]
 
-/-- **Adjoint weight spaces commute with base change.** If `πS : S ⊗[R] H → S[M]` agrees with
-`π : H → R[M]` on `1 ⊗ h`, then the `α`-weight space of the Lie algebra of `Spec (S ⊗[R] H)` is
-the image of the base change of the `α`-weight space of the Lie algebra of `Spec H`.
+/-- *Adjoint weight spaces commute with base change.* If $`\pi_S : S \otimes_{R} H \to S[M]` agrees
+with $`\pi : H \to R[M]` on $`1 \otimes h`, then the {lean}`α`-weight space of the Lie algebra of
+$`\operatorname{Spec} (S \otimes_{R} H)` is the image of the base change of the {lean}`α`-weight
+space of the Lie algebra of $`\operatorname{Spec} H`.
 
-No flatness of `S` over `R` is assumed. -/
+No flatness of {lean}`S` over {lean}`R` is assumed. -/
 theorem adjointWeightSpace_baseChange (π : H →ₐc[R] MonoidAlgebra R M)
     (πS : S ⊗[R] H →ₐc[S] MonoidAlgebra S M)
     (hπ : ∀ h, πS (1 ⊗ₜ h) = MonoidAlgebra.mapAlgHom M (Algebra.ofId R S) (π h)) (α : M) :
@@ -101,9 +108,9 @@ theorem adjointWeightSpace_baseChange (π : H →ₐc[R] MonoidAlgebra R M)
   exact (Submodule.map_comap_eq_of_surjective (cotangentDualBaseChangeEquiv R S H).surjective
     _).symm
 
-/-- The scalar extension of the adjoint weight space `𝔤_α` is the adjoint weight space of the
-base change, through the comparison of Lie algebras. No flatness is needed, since `𝔤_α` is a
-direct summand of the Lie algebra. -/
+/-- The scalar extension of the adjoint weight space $`\mathfrak{g}_{\alpha}` is the adjoint weight
+space of the base change, through the comparison of Lie algebras. No flatness is needed, since
+$`\mathfrak{g}_{\alpha}` is a direct summand of the Lie algebra. -/
 noncomputable def adjointWeightSpaceBaseChangeEquiv (π : H →ₐc[R] MonoidAlgebra R M)
     (πS : S ⊗[R] H →ₐc[S] MonoidAlgebra S M)
     (hπ : ∀ h, πS (1 ⊗ₜ h) = MonoidAlgebra.mapAlgHom M (Algebra.ofId R S) (π h)) (α : M) :
@@ -114,7 +121,8 @@ noncomputable def adjointWeightSpaceBaseChangeEquiv (π : H →ₐc[R] MonoidAlg
     (((cotangentDualBaseChangeEquiv R S H).submoduleMap _).trans
       (LinearEquiv.ofEq _ _ (adjointWeightSpace_baseChange π πS hπ α).symm))
 
-/-- The equivalence `S ⊗[R] 𝔤_α ≃ₗ[S] 𝔤_{S,α}` is the comparison of Lie algebras. -/
+/-- The equivalence $`S \otimes_{R} \mathfrak{g}_{\alpha} \simeq_{S} \mathfrak{g}_{S,\alpha}` is the
+comparison of Lie algebras. -/
 @[simp]
 theorem coe_adjointWeightSpaceBaseChangeEquiv_tmul (π : H →ₐc[R] MonoidAlgebra R M)
     (πS : S ⊗[R] H →ₐc[S] MonoidAlgebra S M)
@@ -128,7 +136,7 @@ theorem coe_adjointWeightSpaceBaseChangeEquiv_tmul (π : H →ₐc[R] MonoidAlge
     LinearEquiv.coe_ofEq_apply, LinearEquiv.submoduleMap_apply]
   rw [LinearEquiv.ofBijective_apply, Submodule.coe_toBaseChange_tmul]
 
-/-- **A free adjoint weight space keeps its rank under base change** to a nontrivial ring. In
+/-- *A free adjoint weight space keeps its rank under base change* to a nontrivial ring. In
 particular the dimension of a root space does not change under extension of the base field. -/
 theorem finrank_adjointWeightSpace_baseChange [Nontrivial S]
     (π : H →ₐc[R] MonoidAlgebra R M) (πS : S ⊗[R] H →ₐc[S] MonoidAlgebra S M)
@@ -143,7 +151,7 @@ section FaithfulSMul
 
 variable [FaithfulSMul R S]
 
-/-- Along an injective scalar map `R → S`, for instance a faithfully flat one, an adjoint weight
+/-- Along an injective scalar map $`R \to S`, for instance a faithfully flat one, an adjoint weight
 space vanishes after base change exactly when the original one does. -/
 theorem adjointWeightSpace_baseChange_eq_bot_iff (π : H →ₐc[R] MonoidAlgebra R M)
     (πS : S ⊗[R] H →ₐc[S] MonoidAlgebra S M)
@@ -156,9 +164,9 @@ theorem adjointWeightSpace_baseChange_eq_bot_iff (π : H →ₐc[R] MonoidAlgebr
     LinearMap.ker_eq_bot.mpr (Module.Flat.tensorProduct_mk_injective R
       (Module.Dual R (Bialgebra.CotangentSpace R H)) S), le_bot_iff]
 
-/-- **The nontrivial adjoint weights are invariant under base change along an injective scalar
-map**, in particular under every faithfully flat base change, every field extension and the map
-from `ℤ` to a ring of characteristic zero. For a split maximal torus of a reductive group these
+/-- *The nontrivial adjoint weights are invariant under base change along an injective scalar map*,
+in particular under every faithfully flat base change, every field extension and the map from
+$`\mathbb{Z}` to a ring of characteristic zero. For a split maximal torus of a reductive group these
 are the roots. -/
 theorem nontrivialAdjointWeights_baseChange (π : H →ₐc[R] MonoidAlgebra R M)
     (πS : S ⊗[R] H →ₐc[S] MonoidAlgebra S M)
@@ -184,7 +192,7 @@ variable [Module.Finite R (Bialgebra.CotangentSpace R H)]
   [Module.Finite S (Bialgebra.CotangentSpace S (S ⊗[R] H))]
   [Module.Projective S (Bialgebra.CotangentSpace S (S ⊗[R] H))]
 
-/-- **The root spaces of a chosen split maximal torus commute with base change**: each weight space
+/-- *The root spaces of a chosen split maximal torus commute with base change*: each weight space
 of the base-changed torus on the Lie algebra of the base-changed group is the image of the base
 change of the corresponding weight space. -/
 theorem adjointWeightSpace_baseChange (T : SplitMaximalTorus R H r)
@@ -194,17 +202,17 @@ theorem adjointWeightSpace_baseChange (T : SplitMaximalTorus R H r)
         (Derivation.cotangentDualBaseChangeEquiv R S H).toLinearMap :=
   Derivation.adjointWeightSpace_baseChange _ _ (baseChange_coordinateMap_hom_one_tmul S T) α
 
-/-- **The roots of a chosen split maximal torus are invariant under base change along an injective
-scalar map**, in particular under every faithfully flat base change, every field extension and the
-map from `ℤ` to a ring of characteristic zero. -/
+/-- *The roots of a chosen split maximal torus are invariant under base change along an injective
+scalar map*, in particular under every faithfully flat base change, every field extension and the
+map from $`\mathbb{Z}` to a ring of characteristic zero. -/
 theorem nontrivialAdjointWeights_baseChange [FaithfulSMul R S]
     (T : SplitMaximalTorus R H r) :
     Derivation.nontrivialAdjointWeights (T.baseChange S).coordinateMap.hom =
       Derivation.nontrivialAdjointWeights T.coordinateMap.hom :=
   Derivation.nontrivialAdjointWeights_baseChange _ _ (baseChange_coordinateMap_hom_one_tmul S T)
 
-/-- **The dimension of a free root space of a chosen split maximal torus is unchanged by base
-change** to a nontrivial ring, in particular by every field extension. -/
+/-- *The dimension of a free root space of a chosen split maximal torus is unchanged by base
+change* to a nontrivial ring, in particular by every field extension. -/
 theorem finrank_adjointWeightSpace_baseChange [Nontrivial S]
     (T : SplitMaximalTorus R H r) (α : SplitTorus.characterGroup (ULift.{u} (Fin r)))
     [Module.Free R (Derivation.adjointWeightSpace T.coordinateMap.hom α)] :

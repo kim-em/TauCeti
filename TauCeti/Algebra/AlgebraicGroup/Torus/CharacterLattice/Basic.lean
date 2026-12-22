@@ -8,13 +8,16 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.CharacterLattice
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.CharacterLattice.Continuous
 public import TauCeti.Algebra.AlgebraicGroup.Torus.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The character lattice of a torus
 
 The geometric characters of a torus are the group-like elements of its coordinate algebra after
 extension to an algebraic closure. The generic construction and its absolute-Galois action are in
-`TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.CharacterLattice.Basic`.
+{module}`TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.CharacterLattice.Basic`.
 
 The defining splitting over the algebraic closure identifies the underlying additive character
 group, noncanonically, with a finite-rank free abelian group. The absolute-Galois action and its
@@ -23,16 +26,17 @@ equivariant classification of non-split tori is not formalized here.
 
 ## Main declarations
 
-* `TauCeti.exists_characterLattice_addEquiv_of_torus`: the character lattice of any torus is
-  finite-rank free.
-* `TauCeti.characterLattice_module_free_of_torus`: a torus character lattice is a free `ℤ`-module.
-* `TauCeti.characterLattice_module_finite_of_torus`: a torus character lattice is a finite
-  `ℤ`-module.
+* {forward}`TauCeti.exists_characterLattice_addEquiv_of_torus`: the character lattice of any torus
+  is finite-rank free.
+* {forward}`TauCeti.characterLattice_module_free_of_torus`: a torus character lattice is a free
+  $`\mathbb{Z}`-module.
+* {forward}`TauCeti.characterLattice_module_finite_of_torus`: a torus character lattice is a finite
+  $`\mathbb{Z}`-module.
 
 ## References
 
-See J. S. Milne, *Algebraic Groups* (2017), Definitions 12.14 and 12.17, and W. C. Waterhouse,
-*Introduction to Affine Group Schemes*, Chapter 2.
+See J. S. Milne, _Algebraic Groups_ (2017), Definitions 12.14 and 12.17, and W. C. Waterhouse,
+_Introduction to Affine Group Schemes_, Chapter 2.
 -/
 
 public section
@@ -55,14 +59,14 @@ theorem exists_characterLattice_addEquiv_of_torus (k : Type u) [Field k]
       ((AddEquiv.additiveMultiplicative (ULift.{u} (Fin n) →₀ ℤ)).trans
         (Finsupp.domCongr Equiv.ulift))⟩⟩
 
-/-- The character lattice of a torus is a free `ℤ`-module. -/
+/-- The character lattice of a torus is a free $`\mathbb{Z}`-module. -/
 theorem characterLattice_module_free_of_torus (k : Type u) [Field k]
     (H : FiniteTypeCommHopfAlgCat.{u, u} k) (hH : torusCommHopfAlgProperty k H) :
     Module.Free ℤ (CommHopfAlgCat.additiveCharacterGroup H.obj) := by
   obtain ⟨n, ⟨e⟩⟩ := exists_characterLattice_addEquiv_of_torus k H hH
   exact Module.Free.of_equiv e.toIntLinearEquiv.symm
 
-/-- The character lattice of a torus is a finite `ℤ`-module. -/
+/-- The character lattice of a torus is a finite $`\mathbb{Z}`-module. -/
 theorem characterLattice_module_finite_of_torus (k : Type u) [Field k]
     (H : FiniteTypeCommHopfAlgCat.{u, u} k) (hH : torusCommHopfAlgProperty k H) :
     Module.Finite ℤ (CommHopfAlgCat.additiveCharacterGroup H.obj) := by

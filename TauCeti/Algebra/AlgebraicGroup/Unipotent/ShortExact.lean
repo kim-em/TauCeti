@@ -8,36 +8,39 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Exact
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Comodule
 import TauCeti.Algebra.AlgebraicGroup.Representation.Normal.ShortExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensions of unipotent groups are unipotent
 
-Let `1 → N → G → Q → 1` be a short exact sequence of affine groups over a field `k`, given on
-coordinate Hopf algebras by `p : O(Q) → O(G)` and `i : O(G) → O(N)`
-(`TauCeti.CommHopfAlgCat.IsShortExact`). If `N` and `Q` are unipotent, in the comodule sense
-`TauCeti.unipotentCommHopfAlgProperty` that every nonzero finite-dimensional representation has a
-nonzero fixed vector, then so is `G` (Milne, Corollary 14.7).
+Let $`1 \to N \to G \to Q \to 1` be a short exact sequence of affine groups over a field $`k`, given
+on coordinate Hopf algebras by $`p : O(Q) \to O(G)` and $`i : O(G) \to O(N)`
+({name}`TauCeti.CommHopfAlgCat.IsShortExact`). If $`N` and $`Q` are unipotent, in the comodule sense
+{name}`TauCeti.unipotentCommHopfAlgProperty` that every nonzero finite-dimensional representation
+has a nonzero fixed vector, then so is $`G` (Milne, Corollary 14.7).
 
-Let `M` be a nonzero finite-dimensional representation of `G`. The vectors of `M` fixed by `N`
-form a subrepresentation `M^N` of `G` on which `G` acts through `Q`
-(`TauCeti.CommHopfAlgCat.IsShortExact.fixedSubcomodule` and
-`TauCeti.CommHopfAlgCat.IsShortExact.existsUnique_comoduleFactor`). It is nonzero because `N` is
-unipotent. As `Q` is unipotent, `M^N` has a nonzero vector fixed by `Q`, and it is then fixed by
-`G`.
+Let $`M` be a nonzero finite-dimensional representation of $`G`. The vectors of $`M` fixed by $`N`
+form a subrepresentation $`M^N` of $`G` on which $`G` acts through $`Q`
+({name}`TauCeti.CommHopfAlgCat.IsShortExact.fixedSubcomodule` and
+{name}`TauCeti.CommHopfAlgCat.IsShortExact.existsUnique_comoduleFactor`). It is nonzero because $`N`
+is unipotent. As $`Q` is unipotent, $`M^N` has a nonzero vector fixed by $`Q`, and it is then fixed
+by $`G`.
 
 No smoothness, reducedness or finite type is assumed. Together with
-`TauCeti.unipotentCommHopfAlgProperty.of_injective`, which gives unipotence of the quotient `Q`,
-this is the extension part of the stability of unipotence under subgroups, quotients and
-extensions.
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Unipotent.Morphism")}`TauCeti.unipotentCommHopfAlgProperty.of_injective`,
+which gives unipotence of the quotient $`Q`, this is the extension part of the stability of
+unipotence under subgroups, quotients and extensions.
 
 ## Main declarations
 
-* `TauCeti.unipotentCommHopfAlgProperty.of_isShortExact`: an extension of a unipotent group by a
-  unipotent group is unipotent.
+* {forward}`TauCeti.unipotentCommHopfAlgProperty.of_isShortExact`: an extension of a unipotent group
+  by a unipotent group is unipotent.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Corollary 14.7, p. 282.
+* J. S. Milne, _Algebraic Groups_ (2017), Corollary 14.7, p. 282.
 -/
 
 public section
@@ -58,7 +61,7 @@ namespace CommHopfAlgCat.IsShortExact
 
 variable {p : Q ⟶ G} {i : G ⟶ N}
 
-/-- A nonzero representation of `G` has a nonzero vector fixed by a unipotent `N`. -/
+/-- A nonzero representation of {lean}`G` has a nonzero vector fixed by a unipotent {lean}`N`. -/
 private theorem nontrivial_fixedSubcomodule (h : IsShortExact p i)
     (hN : unipotentCommHopfAlgProperty k N) (M : Type u) [AddCommGroup M] [Module k M]
     [Comodule k G M] [FiniteDimensional k M] [Nontrivial M] :
@@ -73,9 +76,9 @@ end CommHopfAlgCat.IsShortExact
 
 namespace unipotentCommHopfAlgProperty
 
-/-- **An extension of a unipotent group by a unipotent group is unipotent.** If
-`1 → N → G → Q → 1` is a short exact sequence of affine groups over a field, with `N` and `Q`
-unipotent, then `G` is unipotent (Milne, Corollary 14.7). -/
+/-- *An extension of a unipotent group by a unipotent group is unipotent.* If
+$`1 \to N \to G \to Q \to 1` is a short exact sequence of affine groups over a field, with {lean}`N`
+and {lean}`Q` unipotent, then {lean}`G` is unipotent (Milne, Corollary 14.7). -/
 theorem of_isShortExact {p : Q ⟶ G} {i : G ⟶ N} (h : CommHopfAlgCat.IsShortExact p i)
     (hQ : unipotentCommHopfAlgProperty k Q) (hN : unipotentCommHopfAlgProperty k N) :
     unipotentCommHopfAlgProperty k G := by

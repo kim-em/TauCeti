@@ -10,13 +10,15 @@ public import TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.Semisimple
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.BaseChange
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
 
+set_option doc.verso true
+
 /-!
 # Normal closed subgroups of semisimple affine groups
 
-A smooth geometrically connected normal closed subgroup of a semisimple affine group is
-semisimple, over every field and in every characteristic. Closed subgroups are represented by
-Hopf quotients; `CommHopfAlgCat.quotientBaseChangeIso` identifies their geometric fibres with
-quotients of the base-changed ambient Hopf algebra.
+A smooth geometrically connected normal closed subgroup of a semisimple affine group is semisimple,
+over every field and in every characteristic. Closed subgroups are represented by Hopf quotients;
+{name (full := TauCeti.CommHopfAlgCat.quotientBaseChangeIso)}`CommHopfAlgCat.quotientBaseChangeIso`
+identifies their geometric fibres with quotients of the base-changed ambient Hopf algebra.
 
 Smoothness and geometric connectedness of the subgroup are explicit: normal closed subgroups of
 semisimple groups can be disconnected or infinitesimal. No perfection of the ground field is
@@ -26,8 +28,8 @@ connectedness have been established.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, §14.
-* J. S. Milne, *Algebraic Groups* (2017), §21.
+* A. Borel, _Linear Algebraic Groups_, §14.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.
 -/
 
 public section
@@ -43,7 +45,7 @@ noncomputable section
 variable {k : Type u} [Field k] {H : FiniteTypeCommHopfAlgCat.{u, u} k}
 
 /-- A smooth geometrically connected normal closed subgroup of a semisimple affine group is
-semisimple. Hopf quotients represent closed subgroups, so the conclusion is on `H ⧸ I`. -/
+semisimple. Hopf quotients represent closed subgroups, so the conclusion is on $`H / I`. -/
 theorem quotient_of_isNormal (hH : semisimpleCommHopfAlgProperty k H)
     (I : HopfIdeal k H) (hI : I.IsNormal)
     (hsmooth : Algebra.Smooth k (FiniteTypeCommHopfAlgCat.quotient H I))

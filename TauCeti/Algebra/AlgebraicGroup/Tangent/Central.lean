@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Naturality
 
+set_option doc.verso true
+
 /-!
 # Universally invariant tangent vectors
 
@@ -15,14 +17,14 @@ defines a universally central dual-number point. This criterion uses arbitrary v
 algebras, including nonreduced ones, and needs neither smoothness nor finite type.
 
 The dual-number dictionary and adjoint calculation are those of
-`TauCeti.derivationMulEquivTangentKer` and `Derivation.snd_conjugate_tangentPoint`.
-The universal property `DualNumber.lift` allows specialization of the infinitesimal parameter
+{name}`TauCeti.derivationMulEquivTangentKer` and {name}`Derivation.snd_conjugate_tangentPoint`.
+The universal property {name}`DualNumber.lift` allows specialization of the infinitesimal parameter
 to any square-zero element, rather than testing centrality only against constant points.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §10, tangent spaces and the adjoint action.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.7.
+* J. S. Milne, _Algebraic Groups_ (2017), §10, tangent spaces and the adjoint action.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.7.
 -/
 
 public section
@@ -38,7 +40,7 @@ variable {R : Type u} {H : Type v} {B : Type w}
 
 /-- A tangent vector fixed by every adjoint action after every change of coefficients
 defines a universally central dual-number point. The coefficient algebras range over all
-commutative `R`-algebras in universe `max v w`, including nonreduced ones. -/
+commutative {lean}`R`-algebras in universe $`\max(v, w)`, including nonreduced ones. -/
 theorem isCentralPoint_tangentPoint_of_forall_adDerivation_eq_self
     (d : Derivation R H (Bialgebra.CounitAlgebra R H B))
     (hd : ∀ (A : Type (max v w)) [CommRing A] [Algebra R A] (φ : B →ₐ[R] A)

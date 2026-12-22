@@ -12,37 +12,41 @@ import Mathlib.Algebra.CharP.Lemmas
 import TauCeti.Algebra.AlgebraicGroup.Representation.Embedding
 import TauCeti.Algebra.AlgebraicGroup.Representation.Faithful.Basic
 import TauCeti.Algebra.Ring.SubOnePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unipotent points in positive characteristic
 
-Over a value ring of characteristic `p > 0`, a unipotent point of an affine group of finite type
-has order a power of `p`. In a faithful finite-dimensional representation the point acts as
-`1 + N` with `N` nilpotent, and `(1 + N) ^ p ^ n = 1 + N ^ p ^ n = 1` once `N ^ n = 0`; a
+Over a value ring of characteristic $`p > 0`, a unipotent point of an affine group of finite type
+has order a power of $`p`. In a faithful finite-dimensional representation the point acts as
+$`1 + N` with $`N` nilpotent, and $`(1 + N)^{p^n} = 1 + N^{p^n} = 1` once $`N^n = 0`; a
 faithful representation separates points.
 
-Conversely, a point killed by a power `p ^ n` is unipotent, without any finiteness hypothesis:
-in every representation it acts by some `1 + N` with `(1 + N) ^ p ^ n = 1`, and the same binomial
-expansion gives `N ^ p ^ n = 0`.
+Conversely, a point killed by a power $`p^n` is unipotent, without any finiteness hypothesis:
+in every representation it acts by some $`1 + N` with $`(1 + N)^{p^n} = 1`, and the same binomial
+expansion gives $`N^{p^n} = 0`.
 
 Over a value field of characteristic zero the opposite happens: a nonidentity unipotent point has
-infinite order, see `TauCeti.HopfAlgebra.IsUnipotentPoint.eq_one_of_isOfFinOrder`.
+infinite order, see
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Representation.FiniteOrder")}`TauCeti.HopfAlgebra.IsUnipotentPoint.eq_one_of_isOfFinOrder`.
 
 ## Main declaration
 
-* `TauCeti.HopfAlgebra.IsUnipotentPoint.exists_pow_char_pow_eq_one`: a unipotent point in
-  characteristic `p` is killed by a power of `p`.
-* `TauCeti.HopfAlgebra.isUnipotentPoint_of_pow_char_pow_eq_one`: conversely, a point killed by a
-  power of `p` is unipotent.
-* `TauCeti.HopfAlgebra.isUnipotentPoint_iff_exists_pow_char_pow_eq_one`: for affine groups of
-  finite type, the unipotent points in characteristic `p` are those of `p`-power order.
-* `TauCeti.HopfAlgebra.isPGroup_of_forall_isUnipotentPoint`: for affine groups of finite type, a
-  subgroup of unipotent points in characteristic `p` is a `p`-group.
+* {forward}`TauCeti.HopfAlgebra.IsUnipotentPoint.exists_pow_char_pow_eq_one`: a unipotent point in
+  characteristic $`p` is killed by a power of $`p`.
+* {forward}`TauCeti.HopfAlgebra.isUnipotentPoint_of_pow_char_pow_eq_one`: conversely, a point killed
+  by a power of $`p` is unipotent.
+* {forward}`TauCeti.HopfAlgebra.isUnipotentPoint_iff_exists_pow_char_pow_eq_one`: for affine groups
+  of finite type, the unipotent points in characteristic $`p` are those of $`p`-power order.
+* {forward}`TauCeti.HopfAlgebra.isPGroup_of_forall_isUnipotentPoint`: for affine groups of finite
+  type, a subgroup of unipotent points in characteristic $`p` is a $`p`-group.
 
 ## References
 
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
-* J. S. Milne, *Algebraic Groups* (2017), §9.d.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
+* J. S. Milne, _Algebraic Groups_ (2017), §9.d.
 -/
 
 public section
@@ -57,10 +61,10 @@ universe u v
 variable {k H : Type u} {K : Type v} [Field k] [CommRing H] [_root_.HopfAlgebra k H]
   [Algebra.FiniteType k H] [CommRing K] [Algebra k K]
 
-/-- **A unipotent point in characteristic `p` is killed by a power of `p`.** Over a commutative
-value ring of characteristic `p`, some power `p ^ n` kills a unipotent point of an affine group of
-finite type. For `p > 0` this says the point has `p`-power order; for `p = 0` the conclusion is the
-tautology `g ^ 0 = 1`, and no order statement follows. -/
+/-- *A unipotent point in characteristic {lean}`p` is killed by a power of {lean}`p`.* Over a
+commutative value ring of characteristic {lean}`p`, some power $`p^n` kills a unipotent point of an
+affine group of finite type. For $`p > 0` this says the point has {lean}`p`-power order; for
+$`p = 0` the conclusion is the tautology $`g^0 = 1`, and no order statement follows. -/
 theorem exists_pow_char_pow_eq_one (p : ℕ) [CharP K p]
     {g : WithConv (H →ₐ[k] K)} (hg : IsUnipotentPoint g) :
     ∃ n : ℕ, g ^ p ^ n = 1 := by
@@ -97,9 +101,9 @@ section General
 variable {k : Type u} {H : Type v} {K : Type w} [CommSemiring k] [Semiring H]
   [_root_.HopfAlgebra k H] [CommRing K] [Algebra k K]
 
-/-- **A point of `p`-power order in characteristic `p` is unipotent.** Over a commutative value
-ring of characteristic `p`, a point killed by some power `p ^ n` acts on every finitely generated
-comodule by `1 + N` with `N ^ p ^ n = 0`. -/
+/-- *A point of {lean}`p`-power order in characteristic {lean}`p` is unipotent.* Over a commutative
+value ring of characteristic {lean}`p`, a point killed by some power $`p^n` acts on every finitely
+generated comodule by $`1 + N` with $`N^{p^n} = 0`. -/
 theorem isUnipotentPoint_of_pow_char_pow_eq_one (p : ℕ) [Fact p.Prime] [CharP K p]
     {g : WithConv (H →ₐ[k] K)} {n : ℕ} (hg : g ^ p ^ n = 1) : IsUnipotentPoint g := by
   have hprime : p.Prime := Fact.out
@@ -120,8 +124,8 @@ theorem isUnipotentPoint_of_pow_char_pow_eq_one (p : ℕ) [Fact p.Prime] [CharP 
 
 end General
 
-/-- **In characteristic `p`, the unipotent points of an affine group of finite type are those of
-`p`-power order.** -/
+/-- *In characteristic {lean}`p`, the unipotent points of an affine group of finite type are those
+of {lean}`p`-power order.* -/
 theorem isUnipotentPoint_iff_exists_pow_char_pow_eq_one {k H : Type u} {K : Type v} [Field k]
     [CommRing H] [_root_.HopfAlgebra k H] [Algebra.FiniteType k H] [CommRing K] [Algebra k K]
     (p : ℕ) [Fact p.Prime] [CharP K p] {g : WithConv (H →ₐ[k] K)} :
@@ -134,9 +138,10 @@ section PGroup
 variable {k H : Type u} {K : Type v} [Field k] [CommRing H] [_root_.HopfAlgebra k H]
   [Algebra.FiniteType k H] [CommRing K] [Algebra k K] {S : Subgroup (WithConv (H →ₐ[k] K))}
 
-/-- **A group of unipotent points in characteristic `p` is a `p`-group.** Over a commutative value
-ring of characteristic `p`, every element of a subgroup of unipotent points of an affine group of
-finite type has `p`-power order. For `p = 0` this is no restriction on the subgroup. -/
+/-- *A group of unipotent points in characteristic {lean}`p` is a {lean}`p`-group.* Over a
+commutative value ring of characteristic {lean}`p`, every element of a subgroup of unipotent points
+of an affine group of finite type has {lean}`p`-power order. For $`p = 0` this is no restriction on
+the subgroup. -/
 theorem isPGroup_of_forall_isUnipotentPoint (p : ℕ) [CharP K p]
     (hS : ∀ g ∈ S, IsUnipotentPoint g) : IsPGroup p S := fun g ↦
   (IsUnipotentPoint.exists_pow_char_pow_eq_one p (hS g g.property)).imp fun n hn ↦

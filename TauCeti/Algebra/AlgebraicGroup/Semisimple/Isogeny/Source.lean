@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Semisimple.Isogeny.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.Quotient
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semisimplicity of the source of an isogeny
@@ -29,22 +32,22 @@ extension to an algebraic closure, keeping the geometric notion of semisimplicit
 
 ## Main declarations
 
-* `TauCeti.FiniteTypeCommHopfAlgCat.solvableRadicalDefiningIdeal_eq_augmentation_of_finite_kernel`:
-  a dominant homomorphism with finite kernel to a group with trivial radical has trivial
-  source radical.
-* `TauCeti.semisimpleCommHopfAlgProperty.of_isIsogeny`: the smooth geometrically connected
+* {name}`TauCeti.FiniteTypeCommHopfAlgCat.solvableRadicalDefiningIdeal_eq_augmentation_of_finite_kernel`:
+  a dominant homomorphism with finite kernel to a group with trivial radical has trivial source
+  radical.
+* {forward}`TauCeti.semisimpleCommHopfAlgProperty.of_isIsogeny`: the smooth geometrically connected
   source of an isogeny to a semisimple group is semisimple.
-* `TauCeti.semisimpleCommHopfAlgProperty_iff_of_isCentralIsogeny`: semisimplicity is
+* {forward}`TauCeti.semisimpleCommHopfAlgProperty_iff_of_isCentralIsogeny`: semisimplicity is
   invariant under a central isogeny with smooth geometrically connected source.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 21, semisimple groups and isogenies.
-* A. Borel, *Linear Algebraic Groups*, §11, solvable radicals.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 21, semisimple groups and isogenies.
+* A. Borel, _Linear Algebraic Groups_, §11, solvable radicals.
 
-The radical-image step uses
-`TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.Quotient`; the finite-kernel step uses
-`TauCeti.HopfIdeal.augmentation_eq_bot_of_moduleFinite`.
+The radical-image step uses {module}`TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.Quotient`; the
+finite-kernel step uses
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Connected.Finite")}`TauCeti.HopfIdeal.augmentation_eq_bot_of_moduleFinite`.
 -/
 
 public section
@@ -82,7 +85,7 @@ end semisimpleCommHopfAlgProperty
 /-- Semisimplicity is invariant under a central isogeny whose source is smooth and
 geometrically connected. No hypothesis on the smoothness of its kernel is needed.
 
-Use `rw [semisimpleCommHopfAlgProperty_iff_of_isCentralIsogeny f hf hsmooth hconnected]`
+Use {tactic}`rw [semisimpleCommHopfAlgProperty_iff_of_isCentralIsogeny f hf hsmooth hconnected]`
 to transport semisimplicity along a specified central isogeny. -/
 theorem semisimpleCommHopfAlgProperty_iff_of_isCentralIsogeny
     {k : Type u} [Field k] {Q G : FiniteTypeCommHopfAlgCat.{u, u} k}

@@ -7,43 +7,46 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Adjoint
 import TauCeti.Algebra.DualNumber.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the tangent and adjoint actions in the coefficient algebra
 
-For a bialgebra `A` over `R`, the tangent space is naturally a functor of the
+For a bialgebra $`A` over $`R`, the tangent space is naturally a functor of the
 coefficient algebra:
 
-`B ↦ Derivation R A (Bialgebra.CounitAlgebra R A B)`.
+$`B \mapsto \operatorname{Derivation}_R(A, \operatorname{CounitAlgebra}_R(A, B))`.
 
-An `R`-algebra homomorphism `φ : B →ₐ[R] C`, and indeed any `R`-linear map of coefficients,
+An $`R`-algebra homomorphism $`\varphi : B \to C`, and indeed any $`R`-linear map of coefficients,
 postcomposes a counit-valued derivation. The underlying maps of counit algebras are defined in
-`Tangent.Basic`; this file packages postcomposition as `Derivation.mapValueLinear` and
-`Derivation.mapValue`, proves its
-functoriality, and, when `A` is a Hopf algebra, shows that it intertwines the adjoint
-actions at `B` and `C`.
+{module}`TauCeti.Algebra.AlgebraicGroup.Tangent.Basic`; this file packages postcomposition as
+{forward}`Derivation.mapValueLinear` and {forward}`Derivation.mapValue`, proves its functoriality,
+and, when $`A` is a Hopf algebra, shows that it intertwines the adjoint actions at $`B` and $`C`.
 Together, these statements make the valuewise representations in
-`Tangent.Adjoint` into a natural action on the Lie functor.
+{module}`TauCeti.Algebra.AlgebraicGroup.Tangent.Adjoint` into a natural action on the Lie functor.
 
 ## Main declarations
 
-* `TauCeti.Bialgebra.CounitAlgebra.mapAlgHom`: the coefficient algebra map.
-* `TauCeti.Bialgebra.CounitAlgebra.map`: the same map, linear over the bialgebra
+* {name}`TauCeti.Bialgebra.CounitAlgebra.mapAlgHom`: the coefficient algebra map.
+* {name}`TauCeti.Bialgebra.CounitAlgebra.map`: the same map, linear over the bialgebra
   through the counit actions.
-* `Derivation.mapValueLinear`: postcomposition of counit-valued derivations with an `R`-linear
-  map of coefficients. For instance a `ℚ`-linear form `ℝ → ℚ` turns real tangent vectors of a
-  group over `ℚ` into rational ones.
-* `Derivation.mapValue`: postcomposition of counit-valued derivations with an algebra
+* {forward}`Derivation.mapValueLinear`: postcomposition of counit-valued derivations with an
+  $`R`-linear map of coefficients. For instance a $`\mathbb{Q}`-linear form
+  $`\mathbb{R} \to \mathbb{Q}` turns real tangent vectors of a group over $`\mathbb{Q}` into
+  rational ones.
+* {forward}`Derivation.mapValue`: postcomposition of counit-valued derivations with an algebra
   homomorphism.
-* `Derivation.mapValue_adDerivation`: the adjoint action commutes with
+* {forward}`Derivation.mapValue_adDerivation`: the adjoint action commutes with
   change of coefficient algebra.
 
 The Lie-bracket compatibility, which requires additive inverses, is in
-`Tangent.Lie.Naturality`.
+the module on naturality of the Lie bracket.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §14.
+* J. S. Milne, _Algebraic Groups_ (2017), §14.
 -/
 
 public section
@@ -58,7 +61,7 @@ section Bialgebra
 
 variable [Bialgebra R A] [Semiring B] [Algebra R B] [Semiring C] [Algebra R C]
 
-/-- Postcomposition of a counit-valued derivation with an `R`-linear map of coefficients. The
+/-- Postcomposition of a counit-valued derivation with an {lean}`R`-linear map of coefficients. The
 map of coefficients need not be multiplicative, because the coordinate algebra acts on the
 coefficients through the counit. -/
 noncomputable def mapValueLinear (f : B →ₗ[R] C) :
@@ -77,8 +80,9 @@ theorem mapValueLinear_apply (f : B →ₗ[R] C)
 /-- Postcomposition with a linear map of coefficients acts pointwise, after identifying the counit
 coefficient modules with the coefficient algebras.
 
-This is not a `simp` lemma: `CounitAlgebra.algEquivSelf_apply` already rewrites its left-hand
-side. -/
+This is not a {tactic}`simp` lemma:
+{name (full := TauCeti.Bialgebra.CounitAlgebra.algEquivSelf_apply)}`CounitAlgebra.algEquivSelf_apply`
+already rewrites its left-hand side. -/
 theorem algEquivSelf_mapValueLinear_apply (f : B →ₗ[R] C)
     (d : Derivation R A (Bialgebra.CounitAlgebra R A B)) (a : A) :
     Bialgebra.CounitAlgebra.algEquivSelf R A C (mapValueLinear f d a) =
@@ -111,14 +115,15 @@ theorem mapValueLinear_comp {D : Type*} [Semiring D] [Algebra R D]
   rfl
 
 /-- Postcomposition of a counit-valued derivation along an algebra homomorphism of
-coefficients: the postcomposition `mapValueLinear` with its underlying linear map. This is the
+coefficients: the postcomposition {name}`mapValueLinear` with its underlying linear map. This is the
 functorial map on tangent vectors. -/
 noncomputable def mapValue (phi : B →ₐ[R] C) :
     Derivation R A (Bialgebra.CounitAlgebra R A B) →ₗ[R]
       Derivation R A (Bialgebra.CounitAlgebra R A C) :=
   mapValueLinear phi.toLinearMap
 
-/-- Postcomposition with the underlying linear map of an algebra homomorphism is `mapValue`. -/
+/-- Postcomposition with the underlying linear map of an algebra homomorphism is {name}`mapValue`.
+-/
 @[simp]
 theorem mapValueLinear_toLinearMap (phi : B →ₐ[R] C) :
     mapValueLinear (A := A) phi.toLinearMap = mapValue phi :=
@@ -179,7 +184,7 @@ theorem eq_of_forall_mapValue_eq {ι : Type*} {C : ι → Type*} [∀ i, Semirin
   exact hi
 
 open TrivSqZeroExt in
-/-- The counit coefficient of the constant dual-number lift of `e` is `e`. -/
+/-- The counit coefficient of the constant dual-number lift of {lean}`e` is {lean}`e`. -/
 theorem fstHom_comp_mapValue_inlAlgHom (e : Derivation R A (Bialgebra.CounitAlgebra R A B)) :
     (fstHom R (Bialgebra.CounitAlgebra R A B) (Bialgebra.CounitAlgebra R A B)).toLinearMap ∘ₗ
         ((Bialgebra.CounitAlgebra.algEquivSelf R A
@@ -196,7 +201,7 @@ theorem fstHom_comp_mapValue_inlAlgHom (e : Derivation R A (Bialgebra.CounitAlge
     Bialgebra.CounitAlgebra.algEquivSelf_symm_apply]
 
 open TrivSqZeroExt in
-/-- The infinitesimal coefficient of the constant dual-number lift of `e` vanishes. -/
+/-- The infinitesimal coefficient of the constant dual-number lift of {lean}`e` vanishes. -/
 theorem sndHom_comp_mapValue_inlAlgHom (e : Derivation R A (Bialgebra.CounitAlgebra R A B)) :
     ((sndHom (Bialgebra.CounitAlgebra R A B) (Bialgebra.CounitAlgebra R A B)).restrictScalars
         R) ∘ₗ
@@ -220,7 +225,7 @@ variable [HopfAlgebra R A] [CommSemiring B] [Algebra R B]
   [CommSemiring C] [Algebra R C]
 
 open TrivSqZeroExt in
-/-- Specializing a coefficient-extended tangent point by `DualNumber.lift` agrees with
+/-- Specializing a coefficient-extended tangent point by {name}`DualNumber.lift` agrees with
 mapping the original tangent point along the corresponding dual-number algebra map. -/
 theorem mapValue_lift_tangentPoint
     (d : Derivation R A (Bialgebra.CounitAlgebra R A B))
@@ -261,8 +266,8 @@ theorem mapValue_lift_tangentPoint
   congr 1
   exact (Bialgebra.CounitAlgebra.algEquivSelf R A C).commutes _
 
-/-- **The adjoint action is natural in the coefficient algebra.** Mapping a point and
-a tangent vector along `phi` and then applying the adjoint action gives the same
+/-- *The adjoint action is natural in the coefficient algebra.* Mapping a point and
+a tangent vector along {lean}`phi` and then applying the adjoint action gives the same
 result as applying the action first and postcomposing the resulting derivation. -/
 @[simp]
 theorem mapValue_adDerivation (phi : B →ₐ[R] C)

@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Symplectic.IsotropicFlag.Basic
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.SchemePoints
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.Scheme
 
+set_option doc.verso true
+
 /-!
 # Scheme-valued points of the symplectic isotropic flag subgroup
 

@@ -7,16 +7,18 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Tangent.Basic
 
+set_option doc.verso true
+
 /-!
 # The cotangent-dual Lie algebra of the special linear group
 
-The dual of the augmentation cotangent space of `SLₙ` is canonically the classical
+The dual of the augmentation cotangent space of $`\operatorname{SL}_n` is canonically the classical
 Lie algebra of trace-zero matrices. This identifies the cotangent-dual model used
 for algebraic adjoint orbits and centralizers with the matrix model, preserving
-both scalar multiplication and the Lie bracket. The equivalence includes `n = 0`.
+both scalar multiplication and the Lie bracket. The equivalence includes $`n = 0`.
 
-The construction composes `Derivation.cotangentDualLieEquiv` with
-`TauCeti.SpecialLinear.tangentLieEquivSl`; its matrix is the existing tangent matrix.
+The construction composes {name}`Derivation.cotangentDualLieEquiv` with
+{name}`TauCeti.SpecialLinear.tangentLieEquivSl`; its matrix is the existing tangent matrix.
 -/
 
 public section
@@ -27,7 +29,8 @@ universe u
 
 variable {R : Type u} [CommRing R] (n : ℕ)
 
-/-- The cotangent-dual Lie algebra of `SLₙ` is the Lie algebra of trace-zero matrices. -/
+/-- The cotangent-dual Lie algebra of $`\operatorname{SL}_n` is the Lie algebra of trace-zero
+matrices. -/
 noncomputable def cotangentDualLieEquivSl :
     Module.Dual R (Bialgebra.CotangentSpace R (coordinateHopfAlgebra R n)) ≃ₗ⁅R⁆
       LieAlgebra.SpecialLinear.sl (Fin n) R :=

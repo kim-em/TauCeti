@@ -9,24 +9,27 @@ public import TauCeti.CategoryTheory.Monoidal.NaturalTransformation
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Tannaka.PointFaithful
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.ScalarExtension.Monoidal
 import TauCeti.CategoryTheory.EqToHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor automorphisms from algebraic-group points
 
-Let `H` be a Hopf algebra over a commutative semiring `R`, and let `A` be a commutative
-`R`-algebra. Scalar extension of finite `H`-comodules is a strong monoidal functor
+Let $`H` be a Hopf algebra over a commutative semiring $`R`, and let $`A` be a commutative
+$`R`-algebra. Scalar extension of finite $`H`-comodules is a strong monoidal functor
 
-```text
+```
 FGComoduleCat R H ⥤ SemimoduleCat A,    M ↦ A ⊗[R] M.
 ```
 
-Every `A`-valued point of `H` already acts naturally on this functor. This file proves that
+Every $`A`-valued point of $`H` already acts naturally on this functor. This file proves that
 the action preserves the tensor product and tensor unit, and therefore packages it as an
 automorphism of the corresponding bundled lax monoidal functor. Over a principal ideal domain,
-when `H` is free as an `R`-module, this map from points to tensor automorphisms is injective.
+when $`H` is free as an $`R`-module, this map from points to tensor automorphisms is injective.
 
 Assembling an automorphism of scalar extension from a natural family of linear automorphisms is
-`TauCeti.FGComoduleCat.autOfComponents`, which needs only the coalgebra structure; adding the
+{name}`TauCeti.FGComoduleCat.autOfComponents`, which needs only the coalgebra structure; adding the
 tensor comparison upgrades it to a tensor automorphism here; the tensor-unit comparison follows.
 
 This is the faithful direction of the tensor-automorphism formulation of Tannakian
@@ -35,33 +38,37 @@ separate theorem.
 
 ## Main declarations
 
-* `TauCeti.Tannaka.monoidalAutOfComponents`: the same, with the tensor condition, as a tensor
-  automorphism.
-* `TauCeti.Tannaka.scalarExtensionComponent`: a tensor-automorphism component transported to an
-  explicit scalar-extension tensor product.
-* `TauCeti.Tannaka.scalarExtensionComponent_tensor`: the elementwise tensor law for transported
-  components.
-* `TauCeti.Tannaka.scalarExtensionComponent_one` and
-  `TauCeti.Tannaka.scalarExtensionComponent_mul`: transported components are multiplicative in
-  the tensor automorphism.
-* `TauCeti.Tannaka.scalarExtensionComponentGL`: a transported component as an element of the
-  general linear group of the scalar extension.
-* `TauCeti.Tannaka.scalarExtensionComponent_tensorUnit` and
-  `TauCeti.Tannaka.distribBaseChange_comp_scalarExtensionComponent`: the unit and tensor halves
-  of the monoidal condition, read off the transported components.
-* `TauCeti.Tannaka.isMonoidal_fgPointNatIsoHom_hom`: point actions on finite comodules preserve the
-  tensor unit and tensor product.
-* `TauCeti.Tannaka.fgPointTensorIsoHom`: points act on finite-comodule scalar extension by
+* {forward}`TauCeti.Tannaka.monoidalAutOfComponents`: the same, with the tensor condition, as a
+  tensor automorphism.
+* {forward}`TauCeti.Tannaka.scalarExtensionComponent`: a tensor-automorphism component transported
+  to an explicit scalar-extension tensor product.
+* {forward}`TauCeti.Tannaka.scalarExtensionComponent_tensor`: the elementwise tensor law for
+  transported components.
+* {forward}`TauCeti.Tannaka.scalarExtensionComponent_one` and
+  {forward}`TauCeti.Tannaka.scalarExtensionComponent_mul`: transported components are multiplicative
+  in the tensor automorphism.
+* {forward}`TauCeti.Tannaka.scalarExtensionComponentGL`: a transported component as an element of
+  the general linear group of the scalar extension.
+* {forward}`TauCeti.Tannaka.scalarExtensionComponent_tensorUnit` and
+  {forward}`TauCeti.Tannaka.distribBaseChange_comp_scalarExtensionComponent`: the unit and tensor
+  halves of the monoidal condition, read off the transported components.
+* {forward}`TauCeti.Tannaka.isMonoidal_fgPointNatIsoHom_hom`: point actions on finite comodules
+  preserve the tensor unit and tensor product.
+* {forward}`TauCeti.Tannaka.fgPointTensorIsoHom`: points act on finite-comodule scalar extension by
   tensor automorphisms.
-* `TauCeti.Tannaka.fgPointTensorIsoHom_injective`: this action is faithful over a principal
+* {forward}`TauCeti.Tannaka.fgPointTensorIsoHom_injective`: this action is faithful over a principal
   ideal domain when the Hopf algebra is free.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§4.5 and 9.4.
-* `Mathlib/RepresentationTheory/Tannaka.lean`: the bundled monoidal forgetful functor `forget`,
-  point homomorphism `equivHom`, and tensor step in `map_mul_toRightFDRepComp` provide the formal
-  pattern adapted here to comodules and scalar extension.
+* J. S. Milne, _Algebraic Groups_ (2017), §§4.5 and 9.4.
+* {module -checked}`Mathlib.RepresentationTheory.Tannaka`: the bundled monoidal forgetful functor
+  {name (scope := "Mathlib.RepresentationTheory.Tannaka")}`TannakaDuality.FiniteGroup.forget`, point
+  homomorphism
+  {name (scope := "Mathlib.RepresentationTheory.Tannaka")}`TannakaDuality.FiniteGroup.equivHom`, and
+  tensor step in
+  {name (scope := "Mathlib.RepresentationTheory.Tannaka")}`TannakaDuality.FiniteGroup.map_mul_toRightFDRepComp`
+  provide the formal pattern adapted here to comodules and scalar extension.
 -/
 
 public section
@@ -80,7 +87,7 @@ variable (H : Type v) [Semiring H] [Bialgebra R H]
 variable (A : Type u) [CommSemiring A] [Algebra R A]
 
 /-- The component of a tensor automorphism, transported from the object chosen by the
-scalar-extension functor to the explicit tensor product `A ⊗[R] M`. -/
+scalar-extension functor to the explicit tensor product $`A \otimes_{R} M`. -/
 noncomputable def scalarExtensionComponent
     (η : Aut (FGComoduleCat.scalarExtensionMonoidalFunctor R H A))
     (M : FGComoduleCat.{u, v, u} R H) :
@@ -262,7 +269,7 @@ theorem scalarExtensionComponent_one (M : FGComoduleCat.{u, v, u} R H) :
   simpa only [SemimoduleCat.hom_ofHom] using congrArg SemimoduleCat.Hom.hom h
 
 /-- Multiplying tensor automorphisms composes their transported components: multiplication in
-`Aut` is reverse composition, and the object transports between the two components cancel. -/
+{name}`Aut` is reverse composition, and the object transports between the two components cancel. -/
 @[simp]
 theorem scalarExtensionComponent_mul
     (η θ : Aut (FGComoduleCat.scalarExtensionMonoidalFunctor R H A))
@@ -343,8 +350,8 @@ theorem scalarExtensionComponent_tensorUnit
       (FGComoduleCat.scalarExtensionFunctor_obj R H A (𝟙_ (FGComoduleCat R H))).symm _).mpr rfl
   simpa only [SemimoduleCat.hom_ofHom] using congrArg SemimoduleCat.Hom.hom h
 
-/-- Composite form of the tensor law for transported components: the scalar-extension
-tensorator intertwines the components at `M` and `N` with the component at `M ⊗ N`. -/
+/-- Composite form of the tensor law for transported components: the scalar-extension tensorator
+intertwines the components at {lean}`M` and {lean}`N` with the component at $`M \otimes N`. -/
 theorem distribBaseChange_comp_scalarExtensionComponent
     (η : Aut (FGComoduleCat.scalarExtensionMonoidalFunctor R H A))
     (M N : FGComoduleCat.{u, v, u} R H) :
@@ -381,8 +388,8 @@ theorem scalarExtensionComponent_eq_of_hom_app
         eqToHom hM) x = _
   simp
 
-/-- A family of `A`-linear automorphisms of the scalar extensions of the finite comodules that is
-natural in the comodule and compatible with the tensor comparison, as a tensor automorphism of
+/-- A family of {lean}`A`-linear automorphisms of the scalar extensions of the finite comodules that
+is natural in the comodule and compatible with the tensor comparison, as a tensor automorphism of
 scalar extension. It automatically preserves the tensor unit. -/
 noncomputable def monoidalAutOfComponents
     (F : ∀ M : FGComoduleCat.{u, v, u} R H, LinearMap.GeneralLinearGroup A (A ⊗[R] M))

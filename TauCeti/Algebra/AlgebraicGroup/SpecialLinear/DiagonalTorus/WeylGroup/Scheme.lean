@@ -8,77 +8,85 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Normalizer.FormalCharacter
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.DiagonalTorus.Centralizer
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.DiagonalTorus.WeylGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The scheme-theoretic Weyl group of the diagonal torus of `SL_{r+1}`
+# The scheme-theoretic Weyl group of the diagonal torus of $`\operatorname{SL}_{r+1}`
 
-Let `T ⊆ SL_{r+1}` be the diagonal torus over a commutative ring `R`, with character group
-`X = ℤ^r` in fundamental-weight coordinates (written `Multiplicative (ULift (Fin r) →₀ ℤ)`). Its
-Weyl group `BialgHom.weylGroup` consists of the automorphisms of `X` induced by inverse
-conjugation by rational points normalizing the closed subgroup scheme `T`.
+Let $`T \subseteq \operatorname{SL}_{r+1}` be the diagonal torus over a commutative ring $`R`, with
+character group $`X = \mathbb{Z}^r` in fundamental-weight coordinates (written
+{forward_lean}`Multiplicative (ULift (Fin r) →₀ ℤ)`). Its Weyl group {name}`BialgHom.weylGroup`
+consists of the automorphisms of $`X` induced by inverse conjugation by rational points normalizing
+the closed subgroup scheme $`T`.
 
 Conjugation by a determinant-one monomial matrix
-`Matrix.GeneralLinearGroup.diagonal d * permutationGL σ` permutes the
-diagonal entries of the generic point of `T`, which are the characters of the standard weights
-`ε₀, …, ε_r`. So it normalizes `T` scheme-theoretically and acts on `X` as the Weyl element of the
-diagonal root datum attached to `σ` (`TauCeti.SpecialLinear.diagonalPermCharacterAut`), which
-sends `ε_k` to `ε_{σ k}`. Over a domain these are the only elements of the Weyl group: if the
-inverse conjugate of the generic diagonal matrix over `R[X]` is again diagonal, then, since its
+$`\operatorname{diagonal}(d) \cdot \operatorname{permutationGL}(\sigma)` permutes the diagonal
+entries of the generic point of $`T`, which are the characters of the standard weights
+$`\varepsilon_0, \ldots, \varepsilon_r`. So it normalizes $`T` scheme-theoretically and acts on $`X`
+as the Weyl element of the diagonal root datum attached to $`\sigma`
+({name}`TauCeti.SpecialLinear.diagonalPermCharacterAut`), which sends $`\varepsilon_k` to
+$`\varepsilon_{\sigma k}`. Over a domain these are the only elements of the Weyl group: if the
+inverse conjugate of the generic diagonal matrix over $`R[X]` is again diagonal, then, since its
 entries are distinct, the conjugating matrix is monomial, and its permutation part determines the
-character automorphism, because the standard weights span `X`.
+character automorphism, because the standard weights span $`X`.
 
-Hence, over every domain `R`, the scheme-theoretic Weyl group of `T` is the Weyl group of the
-diagonal root datum of `SL_{r+1}`, compatibly with the two actions on the character lattice.
-Since `T` is its own scheme-theoretic centralizer, this group is the quotient `N(R) / T(R)` of
-the rational points of the scheme normalizer by the rational points of the torus, which is
-thereby the Weyl group of the root datum; it has `(r + 1)!` elements. No separation hypothesis on
-the rational points of the torus is needed: for `SL₂` over the fields with two and three elements
-the rational diagonal matrices are central, so that the normalizer of the group `T(R)` is the
-whole group, while `N(R) / T(R)` has two elements.
+Hence, over every domain $`R`, the scheme-theoretic Weyl group of $`T` is the Weyl group of the
+diagonal root datum of $`\operatorname{SL}_{r+1}`, compatibly with the two actions on the character
+lattice. Since $`T` is its own scheme-theoretic centralizer, this group is the quotient
+$`N(R) / T(R)` of the rational points of the scheme normalizer by the rational points of the torus,
+which is thereby the Weyl group of the root datum; it has $`(r + 1)!` elements. No separation
+hypothesis on the rational points of the torus is needed: for $`\operatorname{SL}_2` over the fields
+with two and three elements the rational diagonal matrices are central, so that the normalizer of
+the group $`T(R)` is the whole group, while $`N(R) / T(R)` has two elements.
 
 Consequently the formal character of every finite-dimensional rational representation of
-`SL_{r+1}` over a field, restricted to the diagonal torus, is invariant under the Weyl group.
+$`\operatorname{SL}_{r+1}` over a field, restricted to the diagonal torus, is invariant under the
+Weyl group.
 
 ## Main results
 
-* `TauCeti.SpecialLinear.diagonalTorusCoordinateMap_comp_pointConjugationAlgHom_of_toGL_eq`:
-  inverse conjugation by a determinant-one monomial matrix restricts to the diagonal torus as
-  the coordinate map of the Weyl element of its permutation.
-* `TauCeti.SpecialLinear.mem_normalizerPoints_diagonalTorusCoordinateMap_of_toGL_eq` and
-  `TauCeti.SpecialLinear.normalizerCharacterHom_diagonalTorusCoordinateMap_of_toGL_eq`:
+* {forward}`TauCeti.SpecialLinear.diagonalTorusCoordinateMap_comp_pointConjugationAlgHom_of_toGL_eq`:
+  inverse conjugation by a determinant-one monomial matrix restricts to the diagonal torus as the
+  coordinate map of the Weyl element of its permutation.
+* {forward}`TauCeti.SpecialLinear.mem_normalizerPoints_diagonalTorusCoordinateMap_of_toGL_eq` and
+  {forward}`TauCeti.SpecialLinear.normalizerCharacterHom_diagonalTorusCoordinateMap_of_toGL_eq`:
   determinant-one monomial matrices are rational points of the scheme normalizer of the diagonal
   torus, and act on its characters through their permutation.
-* `TauCeti.SpecialLinear.mem_weylGroup_diagonalTorusCoordinateMap_iff`: over a domain, the Weyl
-  group of the diagonal torus consists exactly of the automorphisms attached to permutations.
-* `TauCeti.SpecialLinear.permMulEquivDiagonalTorusWeylGroup`: over a domain, the Weyl group of
-  the diagonal torus is isomorphic to the symmetric group on the coordinate lines.
-* `TauCeti.SpecialLinear.diagonalTorusWeylGroupMulEquivWeylGroup`: over a domain, the equivalence
-  from the scheme-theoretic Weyl group of the diagonal torus to the Weyl group of
-  `TauCeti.SpecialLinear.diagonalRootDatum`, with
-  `TauCeti.SpecialLinear.diagonalTorusWeylGroupMulEquivWeylGroup_smul`, the compatibility of the
-  two actions on the character lattice.
-* `TauCeti.SpecialLinear.diagonalNormalizerPointsQuotientMulEquivWeylGroup`: over a domain, the
-  equivalence from the quotient `N(R) / T(R)` of rational points to the Weyl group of
-  `TauCeti.SpecialLinear.diagonalRootDatum`.
-* `TauCeti.SpecialLinear.diagonalNormalizerPointsQuotientMulEquivWeylGroup_mk_smul`: the class of
-  a normalizing point acts on characters through inverse conjugation.
-* `TauCeti.SpecialLinear.diagonalNormalizerPointsQuotientMulEquivWeylGroup_mk_of_toGL_eq` and
-  `TauCeti.SpecialLinear.diagonalNormalizerPointsQuotientMulEquivWeylGroup_mk_of_toGL_eq_swap`:
-  the class of a monomial matrix is the Weyl element of its permutation, and root reflections
-  are the classes of the monomial matrices over transpositions.
-* `TauCeti.SpecialLinear.natCard_diagonalNormalizerPointsQuotient`: the quotient `N(R) / T(R)`
-  has `(r + 1)!` elements.
-* `TauCeti.SpecialLinear.mapDomain_diagonalPermCharacterAut_formalCharacter`: the formal character
-  of a finite-dimensional rational representation of `SL_{r+1}` is Weyl invariant.
+* {forward}`TauCeti.SpecialLinear.mem_weylGroup_diagonalTorusCoordinateMap_iff`: over a domain, the
+  Weyl group of the diagonal torus consists exactly of the automorphisms attached to permutations.
+* {forward}`TauCeti.SpecialLinear.permMulEquivDiagonalTorusWeylGroup`: over a domain, the Weyl group
+  of the diagonal torus is isomorphic to the symmetric group on the coordinate lines.
+* {forward}`TauCeti.SpecialLinear.diagonalTorusWeylGroupMulEquivWeylGroup`: over a domain, the
+  equivalence from the scheme-theoretic Weyl group of the diagonal torus to the Weyl group of
+  {name}`TauCeti.SpecialLinear.diagonalRootDatum`, with
+  {forward}`TauCeti.SpecialLinear.diagonalTorusWeylGroupMulEquivWeylGroup_smul`, the compatibility
+  of the two actions on the character lattice.
+* {forward}`TauCeti.SpecialLinear.diagonalNormalizerPointsQuotientMulEquivWeylGroup`: over a domain,
+  the equivalence from the quotient $`N(R) / T(R)` of rational points to the Weyl group of
+  {name}`TauCeti.SpecialLinear.diagonalRootDatum`.
+* {forward}`TauCeti.SpecialLinear.diagonalNormalizerPointsQuotientMulEquivWeylGroup_mk_smul`: the
+  class of a normalizing point acts on characters through inverse conjugation.
+* {forward}`TauCeti.SpecialLinear.diagonalNormalizerPointsQuotientMulEquivWeylGroup_mk_of_toGL_eq`
+  and
+  {forward}`TauCeti.SpecialLinear.diagonalNormalizerPointsQuotientMulEquivWeylGroup_mk_of_toGL_eq_swap`:
+  the class of a monomial matrix is the Weyl element of its permutation, and root reflections are
+  the classes of the monomial matrices over transpositions.
+* {forward}`TauCeti.SpecialLinear.natCard_diagonalNormalizerPointsQuotient`: the quotient
+  $`N(R) / T(R)` has $`(r + 1)!` elements.
+* {forward}`TauCeti.SpecialLinear.mapDomain_diagonalPermCharacterAut_formalCharacter`: the formal
+  character of a finite-dimensional rational representation of $`\operatorname{SL}_{r+1}` is Weyl
+  invariant.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Example 21.2 and §21.1.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §§16.1 and 26.3.
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed. (2003), Part II, §1.4.
+* J. S. Milne, _Algebraic Groups_ (2017), Example 21.2 and §21.1.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §§16.1 and 26.3.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed. (2003), Part II, §1.4.
 * The file follows the general-linear case in
-  `TauCeti.Algebra.AlgebraicGroup.GeneralLinear.DiagonalTorus.WeylGroup` and
-  `TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.WeylGroup`.
+  {module -checked}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.DiagonalTorus.WeylGroup` and
+  {module -checked}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.WeylGroup`.
 -/
 
 public section
@@ -95,8 +103,8 @@ variable {r : ℕ} {R : Type u} [CommRing R]
 
 /-! ### The generic point of the diagonal torus -/
 
-/-- The diagonal entries of the matrix of a point `f` of the diagonal torus: the values of `f` on
-the characters of the standard weights. -/
+/-- The diagonal entries of the matrix of a point {lean}`f` of the diagonal torus: the values of
+{lean}`f` on the characters of the standard weights. -/
 private noncomputable def weightValue {A : Type w} [CommRing A] [Algebra R A]
     (f : MonoidAlgebra R (Multiplicative (ULift.{u} (Fin r) →₀ ℤ)) →ₐ[R] A) (k : Fin (r + 1)) :
     Aˣ :=
@@ -121,7 +129,7 @@ private theorem weightValue_id_injective [Nontrivial R] :
 
 /-- The matrix of a point of the diagonal torus is the diagonal matrix of its values on the
 characters of the standard weights. This restates
-`toGL_pointsMulEquiv_mapPointsFunctor_diagonalTorusCoordinateMap` for a bare algebra map. -/
+{name}`toGL_pointsMulEquiv_mapPointsFunctor_diagonalTorusCoordinateMap` for a bare algebra map. -/
 private theorem toGL_pointsMulEquiv_toConv_comp_diagonalTorusCoordinateMap
     {A : Type w} [CommRing A] [Algebra R A]
     (f : MonoidAlgebra R (Multiplicative (ULift.{u} (Fin r) →₀ ℤ)) →ₐ[R] A) :
@@ -134,8 +142,9 @@ private theorem toGL_pointsMulEquiv_toConv_comp_diagonalTorusCoordinateMap
   exact congrArg Matrix.GeneralLinearGroup.diagonal
     (funext fun k ↦ (charOfPoint_weightCharacter (toConv f) _).symm)
 
-/-- Inverse conjugation by a rational point `g`, evaluated at the generic point of the diagonal
-torus, is the generic diagonal matrix conjugated by the inverse of the matrix of `g`. -/
+/-- Inverse conjugation by a rational point {lean}`g`, evaluated at the generic point of the
+diagonal torus, is the generic diagonal matrix conjugated by the inverse of the matrix of {lean}`g`.
+-/
 private theorem toGL_pointsMulEquiv_toConv_diagonalTorusCoordinateMap_comp_pointConjugationAlgHom
     (g : WithConv (coordinateHopfAlgebra R (r + 1) →ₐ[R] R)) :
     Matrix.SpecialLinearGroup.toGL (pointsMulEquiv (R := R)
@@ -159,10 +168,11 @@ private theorem toGL_pointsMulEquiv_toConv_diagonalTorusCoordinateMap_comp_point
 
 /-! ### Monomial matrices normalize the diagonal torus -/
 
-/-- **Inverse conjugation by a determinant-one monomial matrix restricts to the diagonal torus
-through its permutation.** If the matrix of a rational point `g` of `SL_{r+1}` is the product of
-a diagonal matrix and the permutation matrix of `σ`, then `g` satisfies the normalization
-equation, over every commutative ring, for the character automorphism attached to `σ`. -/
+/-- *Inverse conjugation by a determinant-one monomial matrix restricts to the diagonal torus
+through its permutation.* If the matrix of a rational point {lean}`g` of $`\operatorname{SL}_{r+1}`
+is the product of a diagonal matrix and the permutation matrix of {lean}`σ`, then {lean}`g`
+satisfies the normalization equation, over every commutative ring, for the character automorphism
+attached to {lean}`σ`. -/
 theorem diagonalTorusCoordinateMap_comp_pointConjugationAlgHom_of_toGL_eq
     (g : WithConv (coordinateHopfAlgebra R (r + 1) →ₐ[R] R)) (d : Fin (r + 1) → Rˣ)
     (σ : Equiv.Perm (Fin (r + 1)))
@@ -188,8 +198,8 @@ theorem diagonalTorusCoordinateMap_comp_pointConjugationAlgHom_of_toGL_eq
     MonoidAlgebra.domCongr_single, diagonalPermCharacterAut_weightCharacter,
     Equiv.Perm.inv_def, Equiv.apply_symm_apply]
 
-/-- **Determinant-one monomial matrices normalize the diagonal torus of `SL_{r+1}`
-scheme-theoretically**: over every commutative ring, a rational point whose matrix is the
+/-- *Determinant-one monomial matrices normalize the diagonal torus of $`\operatorname{SL}_{r+1}`
+scheme-theoretically*: over every commutative ring, a rational point whose matrix is the
 product of a diagonal matrix and a permutation matrix lies in the rational normalizer of the
 closed subgroup scheme of diagonal matrices. -/
 theorem mem_normalizerPoints_diagonalTorusCoordinateMap_of_toGL_eq
@@ -207,8 +217,8 @@ section WeylGroup
 variable [ConnectedSpace (PrimeSpectrum R)]
 
 /-- A normalizing rational point whose matrix is the product of a diagonal matrix and the
-permutation matrix of `σ` acts on the characters of the diagonal torus of `SL_{r+1}` by the
-character automorphism attached to `σ`. -/
+permutation matrix of {lean}`σ` acts on the characters of the diagonal torus of
+$`\operatorname{SL}_{r+1}` by the character automorphism attached to {lean}`σ`. -/
 theorem normalizerCharacterHom_diagonalTorusCoordinateMap_of_toGL_eq
     (g : BialgHom.normalizerPoints (diagonalTorusCoordinateMap r R).hom
       (diagonalTorusCoordinateMap_surjective r R)) (d : Fin (r + 1) → Rˣ)
@@ -222,9 +232,10 @@ theorem normalizerCharacterHom_diagonalTorusCoordinateMap_of_toGL_eq
   (BialgHom.normalizerCharacterHom_unique _ _ g _
     (diagonalTorusCoordinateMap_comp_pointConjugationAlgHom_of_toGL_eq _ d σ hg)).symm
 
-/-- **Coordinate permutations lie in the Weyl group of the diagonal torus of `SL_{r+1}`**: a
-determinant-one monomial matrix with permutation part `σ` normalizes the diagonal torus
-scheme-theoretically and acts on its characters by the automorphism attached to `σ`. -/
+/-- *Coordinate permutations lie in the Weyl group of the diagonal torus of
+$`\operatorname{SL}_{r+1}`*: a determinant-one monomial matrix with permutation part {lean}`σ`
+normalizes the diagonal torus scheme-theoretically and acts on its characters by the automorphism
+attached to {lean}`σ`. -/
 theorem diagonalPermCharacterAut_mem_weylGroup (σ : Equiv.Perm (Fin (r + 1))) :
     diagonalPermCharacterAut.{u} r σ ∈
       BialgHom.weylGroup (diagonalTorusCoordinateMap r R).hom
@@ -238,13 +249,13 @@ theorem diagonalPermCharacterAut_mem_weylGroup (σ : Equiv.Perm (Fin (r + 1))) :
 
 /-- The character automorphisms attached to coordinate permutations, as a homomorphism from the
 symmetric group on the coordinate lines into the Weyl group of the diagonal torus of
-`SL_{r+1}`. -/
+$`\operatorname{SL}_{r+1}`. -/
 noncomputable def permToDiagonalTorusWeylGroup :
     Equiv.Perm (Fin (r + 1)) →* BialgHom.weylGroup (diagonalTorusCoordinateMap r R).hom
       (diagonalTorusCoordinateMap_surjective r R) :=
   (diagonalPermCharacterAut.{u} r).codRestrict _ diagonalPermCharacterAut_mem_weylGroup
 
-/-- The Weyl element attached to `σ` is the character automorphism attached to `σ`. -/
+/-- The Weyl element attached to {lean}`σ` is the character automorphism attached to {lean}`σ`. -/
 @[simp]
 theorem coe_permToDiagonalTorusWeylGroup_apply (σ : Equiv.Perm (Fin (r + 1))) :
     (permToDiagonalTorusWeylGroup (R := R) σ :
@@ -265,8 +276,8 @@ section Domain
 
 variable [IsDomain R]
 
-/-- Over a domain, **every element of the Weyl group of the diagonal torus of `SL_{r+1}` is
-attached to a coordinate permutation.** -/
+/-- Over a domain, *every element of the Weyl group of the diagonal torus of
+$`\operatorname{SL}_{r+1}` is attached to a coordinate permutation.* -/
 theorem exists_diagonalPermCharacterAut_eq_of_mem_weylGroup
     {w : MulAut (Multiplicative (ULift.{u} (Fin r) →₀ ℤ))}
     (hw : w ∈ BialgHom.weylGroup (diagonalTorusCoordinateMap r R).hom
@@ -309,8 +320,8 @@ theorem exists_diagonalPermCharacterAut_eq_of_mem_weylGroup
   rintro _ ⟨k, rfl⟩
   exact (diagonalPermCharacterAut_weightCharacter ρ⁻¹ k).trans (hent k).symm
 
-/-- Over a domain, **the Weyl group of the diagonal torus of `SL_{r+1}` consists exactly of the
-character automorphisms attached to coordinate permutations.** -/
+/-- Over a domain, *the Weyl group of the diagonal torus of $`\operatorname{SL}_{r+1}` consists
+exactly of the character automorphisms attached to coordinate permutations.* -/
 theorem mem_weylGroup_diagonalTorusCoordinateMap_iff
     {w : MulAut (Multiplicative (ULift.{u} (Fin r) →₀ ℤ))} :
     w ∈ BialgHom.weylGroup (diagonalTorusCoordinateMap r R).hom
@@ -320,9 +331,9 @@ theorem mem_weylGroup_diagonalTorusCoordinateMap_iff
   rintro ⟨σ, rfl⟩
   exact diagonalPermCharacterAut_mem_weylGroup σ
 
-/-- Over a domain, **the Weyl group of the diagonal torus of `SL_{r+1}` is the symmetric group**
-on the coordinate lines: a permutation `σ` corresponds to the character automorphism induced by
-the determinant-one monomial matrices with permutation part `σ`. -/
+/-- Over a domain, *the Weyl group of the diagonal torus of $`\operatorname{SL}_{r+1}` is the
+symmetric group* on the coordinate lines: a permutation $`\sigma` corresponds to the character
+automorphism induced by the determinant-one monomial matrices with permutation part $`\sigma`. -/
 noncomputable def permMulEquivDiagonalTorusWeylGroup :
     Equiv.Perm (Fin (r + 1)) ≃* BialgHom.weylGroup (diagonalTorusCoordinateMap r R).hom
       (diagonalTorusCoordinateMap_surjective r R) :=
@@ -331,14 +342,16 @@ noncomputable def permMulEquivDiagonalTorusWeylGroup :
       obtain ⟨σ, hσ⟩ := exists_diagonalPermCharacterAut_eq_of_mem_weylGroup w.property
       exact ⟨σ, Subtype.ext hσ⟩⟩
 
-/-- The isomorphism with the symmetric group sends `σ` to the Weyl element attached to `σ`. -/
+/-- The isomorphism with the symmetric group sends {lean}`σ` to the Weyl element attached to
+{lean}`σ`. -/
 @[simp]
 theorem permMulEquivDiagonalTorusWeylGroup_apply (σ : Equiv.Perm (Fin (r + 1))) :
     permMulEquivDiagonalTorusWeylGroup (R := R) σ = permToDiagonalTorusWeylGroup σ :=
   MulEquiv.ofBijective_apply _ _ σ
 
-/-- Over a domain, **the Weyl-invariant functions on the diagonal torus of `SL_{r+1}`** are
-those fixed by the character automorphism attached to every coordinate permutation. -/
+/-- Over a domain, *the Weyl-invariant functions on the diagonal torus of
+$`\operatorname{SL}_{r+1}`* are those fixed by the character automorphism attached to every
+coordinate permutation. -/
 theorem mem_weylInvariants_diagonalTorusCoordinateMap_iff
     {p : MonoidAlgebra R (Multiplicative (ULift.{u} (Fin r) →₀ ℤ))} :
     p ∈ BialgHom.weylInvariants (diagonalTorusCoordinateMap r R).hom
@@ -352,18 +365,18 @@ theorem mem_weylInvariants_diagonalTorusCoordinateMap_iff
 
 /-! ### Comparison with the Weyl group of the root datum -/
 
-/-- **The scheme-theoretic Weyl group of the diagonal torus of `SL_{r+1}` is the Weyl group of
-its root datum**, over every domain: the group `BialgHom.weylGroup` of automorphisms of the
-character lattice induced by the rational points of the scheme normalizer is identified with the
-Weyl group of `diagonalRootDatum`, through the coordinate permutations. -/
+/-- *The scheme-theoretic Weyl group of the diagonal torus of $`\operatorname{SL}_{r+1}` is the Weyl
+group of its root datum*, over every domain: the group {name}`BialgHom.weylGroup` of automorphisms
+of the character lattice induced by the rational points of the scheme normalizer is identified with
+the Weyl group of {name}`diagonalRootDatum`, through the coordinate permutations. -/
 noncomputable def diagonalTorusWeylGroupMulEquivWeylGroup :
     BialgHom.weylGroup (diagonalTorusCoordinateMap r R).hom
         (diagonalTorusCoordinateMap_surjective r R) ≃* (diagonalRootDatum.{u} r).weylGroup :=
   (permMulEquivDiagonalTorusWeylGroup (R := R) (r := r)).symm.trans
     (diagonalPermMulEquivWeylGroup r)
 
-/-- The Weyl element induced by the determinant-one monomial matrices with permutation part `σ`
-corresponds to the root-datum Weyl element attached to `σ`. -/
+/-- The Weyl element induced by the determinant-one monomial matrices with permutation part
+{lean}`σ` corresponds to the root-datum Weyl element attached to {lean}`σ`. -/
 @[simp]
 theorem diagonalTorusWeylGroupMulEquivWeylGroup_permToDiagonalTorusWeylGroup
     (σ : Equiv.Perm (Fin (r + 1))) :
@@ -372,8 +385,8 @@ theorem diagonalTorusWeylGroupMulEquivWeylGroup_permToDiagonalTorusWeylGroup
   rw [← permMulEquivDiagonalTorusWeylGroup_apply, diagonalTorusWeylGroupMulEquivWeylGroup,
     MulEquiv.trans_apply, MulEquiv.symm_apply_apply]
 
-/-- **The identification intertwines the two actions on the character lattice**: the root-datum
-Weyl element attached to `w` acts on a character as `w` does. -/
+/-- *The identification intertwines the two actions on the character lattice*: the root-datum
+Weyl element attached to {lean}`w` acts on a character as {lean}`w` does. -/
 @[simp]
 theorem diagonalTorusWeylGroupMulEquivWeylGroup_smul
     (w : BialgHom.weylGroup (diagonalTorusCoordinateMap r R).hom
@@ -401,11 +414,12 @@ theorem diagonalTorusWeylGroupMulEquivWeylGroup_symm_ofIdx
 
 /-! ### The Weyl quotient of the scheme normalizer -/
 
-/-- **The Weyl quotient `N(R) / T(R)` of `SL_{r+1}` is the Weyl group of its root datum**, over
-every domain `R`. Here `N(R)` is the group of rational points normalizing the closed subgroup
-scheme `T` of diagonal matrices, and `T(R)` is the group of rational points of `T`. For `SL₂`
-over a field with two or three elements `T(R)` is central, so that the normalizer of `T(R)` in
-`SL₂(R)` is the whole group, whereas `N(R)` is the group of monomial matrices. -/
+/-- *The Weyl quotient $`N(R) / T(R)` of $`\operatorname{SL}_{r+1}` is the Weyl group of its root
+datum*, over every domain {lean}`R`. Here $`N(R)` is the group of rational points normalizing the
+closed subgroup scheme $`T` of diagonal matrices, and $`T(R)` is the group of rational points of
+$`T`. For $`\operatorname{SL}_2` over a field with two or three elements $`T(R)` is central, so that
+the normalizer of $`T(R)` in $`\operatorname{SL}_2(R)` is the whole group, whereas $`N(R)` is the
+group of monomial matrices. -/
 noncomputable def diagonalNormalizerPointsQuotientMulEquivWeylGroup :
     BialgHom.normalizerPoints (diagonalTorusCoordinateMap r R).hom
           (diagonalTorusCoordinateMap_surjective r R) ⧸
@@ -419,9 +433,9 @@ noncomputable def diagonalNormalizerPointsQuotientMulEquivWeylGroup :
     (BialgHom.normalizerQuotientCentralizerEquiv _ _).trans
       diagonalTorusWeylGroupMulEquivWeylGroup
 
-/-- **The Weyl quotient acts on characters as the root-datum Weyl group does**: the root-datum
-Weyl element attached to the class of a normalizing rational point `g` acts on a character as
-inverse conjugation by `g` does on the characters of the diagonal torus. -/
+/-- *The Weyl quotient acts on characters as the root-datum Weyl group does*: the root-datum
+Weyl element attached to the class of a normalizing rational point {lean}`g` acts on a character as
+inverse conjugation by {lean}`g` does on the characters of the diagonal torus. -/
 @[simp]
 theorem diagonalNormalizerPointsQuotientMulEquivWeylGroup_mk_smul
     (g : BialgHom.normalizerPoints (diagonalTorusCoordinateMap r R).hom
@@ -435,11 +449,12 @@ theorem diagonalNormalizerPointsQuotientMulEquivWeylGroup_mk_smul
     diagonalTorusWeylGroupMulEquivWeylGroup_smul,
     BialgHom.coe_normalizerQuotientCentralizerEquiv_mk]
 
-/-- **The Weyl element of a monomial matrix is that of its permutation.** If the matrix of a
-normalizing rational point `g` is the product of a diagonal matrix and the permutation matrix of
-`σ`, its class corresponds to the root-datum Weyl element attached to `σ`. Over a field every
-normalizing rational point has such a matrix
-(`TauCeti.SpecialLinear.map_normalizerPoints_diagonalTorusCoordinateMap`). -/
+/-- *The Weyl element of a monomial matrix is that of its permutation.* If the matrix of a
+normalizing rational point {lean}`g` is the product of a diagonal matrix and the permutation matrix
+of {lean}`σ`, its class corresponds to the root-datum Weyl element attached to {lean}`σ`. Over a
+field every normalizing rational point has such a matrix
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.SpecialLinear.DiagonalTorus.Normalizer")}`TauCeti.SpecialLinear.map_normalizerPoints_diagonalTorusCoordinateMap`).
+-/
 theorem diagonalNormalizerPointsQuotientMulEquivWeylGroup_mk_of_toGL_eq
     (g : BialgHom.normalizerPoints (diagonalTorusCoordinateMap r R).hom
       (diagonalTorusCoordinateMap_surjective r R)) (d : Fin (r + 1) → Rˣ)
@@ -458,9 +473,9 @@ theorem diagonalNormalizerPointsQuotientMulEquivWeylGroup_mk_of_toGL_eq
     normalizerCharacterHom_diagonalTorusCoordinateMap_of_toGL_eq g d σ hg,
     coe_permToDiagonalTorusWeylGroup_apply]
 
-/-- **Root reflections are the classes of the monomial matrices over transpositions.** If the
-matrix of a normalizing rational point `g` is the product of a diagonal matrix and the
-permutation matrix of the transposition of the two coordinate lines of a root, the class of `g`
+/-- *Root reflections are the classes of the monomial matrices over transpositions.* If the matrix
+of a normalizing rational point {lean}`g` is the product of a diagonal matrix and the permutation
+matrix of the transposition of the two coordinate lines of a root, the class of {lean}`g`
 corresponds to the reflection in that root. -/
 theorem diagonalNormalizerPointsQuotientMulEquivWeylGroup_mk_of_toGL_eq_swap
     (g : BialgHom.normalizerPoints (diagonalTorusCoordinateMap r R).hom
@@ -474,9 +489,9 @@ theorem diagonalNormalizerPointsQuotientMulEquivWeylGroup_mk_of_toGL_eq_swap
   rw [diagonalNormalizerPointsQuotientMulEquivWeylGroup_mk_of_toGL_eq g d _ hg,
     diagonalPermMulEquivWeylGroup_swap _ _ p.property]
 
-/-- **The Weyl quotient `N(R) / T(R)` of `SL_{r+1}` has `(r + 1)!` elements**, over every domain;
-in particular for `SL₂` over the fields with two and three elements, where the group of rational
-diagonal matrices is central. -/
+/-- *The Weyl quotient $`N(R) / T(R)` of $`\operatorname{SL}_{r+1}` has $`(r + 1)!` elements*, over
+every domain; in particular for $`\operatorname{SL}_2` over the fields with two and three elements,
+where the group of rational diagonal matrices is central. -/
 theorem natCard_diagonalNormalizerPointsQuotient :
     Nat.card (BialgHom.normalizerPoints (diagonalTorusCoordinateMap r R).hom
           (diagonalTorusCoordinateMap_surjective r R) ⧸
@@ -496,10 +511,10 @@ section FormalCharacter
 variable {k : Type u} [Field k] (V : Type v) [AddCommGroup V] [Module k V]
   [Comodule k (coordinateHopfAlgebra k (r + 1)) V] [FiniteDimensional k V]
 
-/-- **Formal characters of rational representations of `SL_{r+1}` are Weyl invariant.**
-Restricted to the diagonal torus, the formal character of a finite-dimensional rational
-representation of `SL_{r+1}` over a field is invariant under the character automorphism attached
-to every permutation of the coordinate lines. -/
+/-- *Formal characters of rational representations of $`\operatorname{SL}_{r+1}` are Weyl
+invariant.* Restricted to the diagonal torus, the formal character of a finite-dimensional rational
+representation of $`\operatorname{SL}_{r+1}` over a field is invariant under the character
+automorphism attached to every permutation of the coordinate lines. -/
 theorem mapDomain_diagonalPermCharacterAut_formalCharacter (σ : Equiv.Perm (Fin (r + 1))) :
     letI : Comodule k (MonoidAlgebra k (Multiplicative (ULift.{u} (Fin r) →₀ ℤ))) V :=
       Comodule.Corestrict (M := V) (diagonalTorusCoordinateMap r k).hom.toCoalgHom

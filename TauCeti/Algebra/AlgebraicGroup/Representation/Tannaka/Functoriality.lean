@@ -13,66 +13,77 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.Tannaka.Equivalence
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Tannaka.Evaluation
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Corestrict.Basic
 public import TauCeti.LinearAlgebra.TensorProduct.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of Tannakian reconstruction in tensor functors
 
-Let `U : FGComoduleCat R H₁ ⥤ FGComoduleCat R H₂` be a lax monoidal functor between categories
-of finite comodules, together with a monoidal isomorphism
+Let $`U : \operatorname{FGComoduleCat}(R, H_1) \to \operatorname{FGComoduleCat}(R, H_2)` be a lax
+monoidal functor between categories of finite comodules, together with a monoidal isomorphism
 
-```text
+```
 e : U ⋙ forget₂ _ (SemimoduleCat R) ≅ forget₂ _ (SemimoduleCat R)
 ```
 
-identifying the fibre of `U M` with the fibre of `M`. Conjugating by `e` transports a tensor
-automorphism of scalar extension on `H₂`-comodules to one on `H₁`-comodules: its component at
-`M` is the evaluation `TauCeti.Tannaka.tensorAutEvaluation` at `U M`, read through `A ⊗ e_M`,
-and these components are assembled into a tensor automorphism by
-`TauCeti.Tannaka.monoidalAutOfComponents`. This gives a group homomorphism
-`tensorAutRestrict U e A`, compatible with change of the value algebra `A`
-(`TauCeti.Tannaka.tensorAutMapValue`); only the bialgebra structures are used.
+identifying the fibre of $`U(M)` with the fibre of $`M`. Conjugating by $`e` transports a tensor
+automorphism of scalar extension on $`H_2`-comodules to one on $`H_1`-comodules: its component at
+$`M` is the evaluation {name}`TauCeti.Tannaka.tensorAutEvaluation` at $`U(M)`, read through
+$`A \otimes e_M`, and these components are assembled into a tensor automorphism by
+{name}`TauCeti.Tannaka.monoidalAutOfComponents`. This gives a group homomorphism
+{forward}`TauCeti.Tannaka.tensorAutRestrict` applied to $`U`, $`e` and $`A`, compatible with change
+of the value algebra $`A` ({name}`TauCeti.Tannaka.tensorAutMapValue`); only the bialgebra structures
+are used.
 
-For commutative Hopf algebras over a field, tensor automorphisms of scalar extension are the
-points of the coordinate Hopf algebra (`TauCeti.Tannaka.fgPointTensorIsoEquiv`). Restriction
-along `U` therefore becomes a natural map of group-valued points functors `G₂ → G₁`
-(`pointsMapOfFunctor U e`), and the fully faithful functor of points
-(`TauCeti.CommHopfAlgCat.homOfPointsMap`) recovers from it a bialgebra morphism
-`bialgHomOfFunctor U e : H₁ →ₐc[k] H₂` of coordinate algebras: on points it is precomposition
-(`tensorAutRestrict_fgPointTensorIso`). Equivalently, `bialgHomOfFunctor U e` is the unique
-bialgebra morphism `φ` for which every comparison `e_M` is a comodule map from `U M` to `M` with
-coaction pushed forward along `φ` (`eq_bialgHomOfFunctor_iff`); bundled, the comparisons form a
-natural isomorphism from `U` to corestriction along `φ` (`fiberIsoCorestrict`). The identity
-functor gives the identity, and composing functors composes the coordinate maps in the same order
-(`bialgHomOfFunctor_comp`), while the maps of points compose in the opposite order
-(`tensorAutRestrict_comp`, `pointsMapOfFunctor_comp`).
+For commutative Hopf algebras over a field, tensor automorphisms of scalar extension are the points
+of the coordinate Hopf algebra ({name}`TauCeti.Tannaka.fgPointTensorIsoEquiv`). Restriction along
+$`U` therefore becomes a natural map of group-valued points functors $`G_2 \to G_1`
+({forward}`TauCeti.Tannaka.pointsMapOfFunctor` applied to $`U` and $`e`), and the fully faithful
+functor of points ({name}`TauCeti.CommHopfAlgCat.homOfPointsMap`) recovers from it a
+$`k`-bialgebra morphism {forward}`TauCeti.Tannaka.bialgHomOfFunctor` applied to $`U` and $`e`, from
+$`H_1` to $`H_2`, of coordinate algebras: on points it is precomposition
+({forward (full := TauCeti.Tannaka.tensorAutRestrict_fgPointTensorIso)}`tensorAutRestrict_fgPointTensorIso`).
+Equivalently, {forward}`TauCeti.Tannaka.bialgHomOfFunctor` applied to $`U` and $`e` is the unique
+bialgebra morphism $`\varphi` for which every comparison $`e_M` is a comodule map from $`U(M)` to
+$`M` with coaction pushed forward along $`\varphi`
+({forward (full := TauCeti.Tannaka.eq_bialgHomOfFunctor_iff)}`eq_bialgHomOfFunctor_iff`); bundled,
+the comparisons form a natural isomorphism from $`U` to corestriction along $`\varphi`
+({forward (full := TauCeti.Tannaka.fiberIsoCorestrict)}`fiberIsoCorestrict`). The identity functor
+gives the identity, and composing functors composes the coordinate maps in the same order
+({forward (full := TauCeti.Tannaka.bialgHomOfFunctor_comp)}`bialgHomOfFunctor_comp`), while the maps
+of points compose in the opposite order
+({forward (full := TauCeti.Tannaka.tensorAutRestrict_comp)}`tensorAutRestrict_comp`,
+{forward (full := TauCeti.Tannaka.pointsMapOfFunctor_comp)}`pointsMapOfFunctor_comp`).
 
 ## Main declarations
 
-* `TauCeti.Tannaka.fiberLinearEquiv`: the fibre comparison of `e` at a comodule.
-* `TauCeti.Tannaka.tensorAutRestrict`: restriction of tensor automorphisms along `U`.
-* `TauCeti.Tannaka.tensorAutRestrict_id` and `TauCeti.Tannaka.tensorAutRestrict_comp`: its
-  identity and composition laws.
-* `TauCeti.Tannaka.pointsMapOfFunctor`: restriction along `U` as a natural map of points
-  functors, with its identity and composition laws `TauCeti.Tannaka.pointsMapOfFunctor_id` and
-  `TauCeti.Tannaka.pointsMapOfFunctor_comp`.
-* `TauCeti.Tannaka.bialgHomOfFunctor`: the induced morphism of coordinate Hopf algebras.
-* `TauCeti.Tannaka.mapPointsFunctor_bialgHomOfFunctor`,
-  `TauCeti.Tannaka.tensorAutRestrict_fgPointTensorIso` and
-  `TauCeti.Tannaka.mapDomain_bialgHomOfFunctor`: on points it is restriction along `U`.
-* `TauCeti.Tannaka.eq_bialgHomOfFunctor_iff`: its characterization by the coactions.
-* `TauCeti.Tannaka.fiberIsoCorestrict`: the fibre comparisons as a natural isomorphism from `U`
-  to corestriction along `bialgHomOfFunctor U e`.
-* `TauCeti.Tannaka.bialgHomOfFunctor_id` and `TauCeti.Tannaka.bialgHomOfFunctor_comp`: its
-  identity and composition laws.
+* {forward}`TauCeti.Tannaka.fiberLinearEquiv`: the fibre comparison of $`e` at a comodule.
+* {forward}`TauCeti.Tannaka.tensorAutRestrict`: restriction of tensor automorphisms along $`U`.
+* {forward}`TauCeti.Tannaka.tensorAutRestrict_id` and
+  {forward}`TauCeti.Tannaka.tensorAutRestrict_comp`: its identity and composition laws.
+* {forward}`TauCeti.Tannaka.pointsMapOfFunctor`: restriction along $`U` as a natural map of points
+  functors, with its identity and composition laws {forward}`TauCeti.Tannaka.pointsMapOfFunctor_id`
+  and {forward}`TauCeti.Tannaka.pointsMapOfFunctor_comp`.
+* {forward}`TauCeti.Tannaka.bialgHomOfFunctor`: the induced morphism of coordinate Hopf algebras.
+* {forward}`TauCeti.Tannaka.mapPointsFunctor_bialgHomOfFunctor`,
+  {forward}`TauCeti.Tannaka.tensorAutRestrict_fgPointTensorIso` and
+  {forward}`TauCeti.Tannaka.mapDomain_bialgHomOfFunctor`: on points it is restriction along $`U`.
+* {forward}`TauCeti.Tannaka.eq_bialgHomOfFunctor_iff`: its characterization by the coactions.
+* {forward}`TauCeti.Tannaka.fiberIsoCorestrict`: the fibre comparisons as a natural isomorphism from
+  $`U` to corestriction along {forward}`TauCeti.Tannaka.bialgHomOfFunctor` applied to $`U` and
+  $`e`.
+* {forward}`TauCeti.Tannaka.bialgHomOfFunctor_id` and
+  {forward}`TauCeti.Tannaka.bialgHomOfFunctor_comp`: its identity and composition laws.
 
 ## References
 
-* P. Deligne and J. S. Milne, *Tannakian categories*, §2, Corollary 2.9 and Proposition 2.21.
-* J. S. Milne, *Algebraic Groups* (2017), §9.4.
-* The constructions reuse `TauCeti.Tannaka.tensorAutEvaluation`,
-  `TauCeti.Tannaka.monoidalAutOfComponents`, `TauCeti.Tannaka.tensorAutMapValue`,
-  `TauCeti.Tannaka.fgPointTensorIsoEquiv`, `TauCeti.CommHopfAlgCat.homOfPointsMap` and
-  `TauCeti.Comodule.baseChange_comp_endOfPoint_of_coact`.
+* P. Deligne and J. S. Milne, _Tannakian categories_, §2, Corollary 2.9 and Proposition 2.21.
+* J. S. Milne, _Algebraic Groups_ (2017), §9.4.
+* The constructions reuse {name}`TauCeti.Tannaka.tensorAutEvaluation`,
+  {name}`TauCeti.Tannaka.monoidalAutOfComponents`, {name}`TauCeti.Tannaka.tensorAutMapValue`,
+  {name}`TauCeti.Tannaka.fgPointTensorIsoEquiv`, {name}`TauCeti.CommHopfAlgCat.homOfPointsMap` and
+  {name}`TauCeti.Comodule.baseChange_comp_endOfPoint_of_coact`.
 -/
 
 public section
@@ -93,8 +104,8 @@ variable (U : FGComoduleCat.{u, v, u} R H₁ ⥤ FGComoduleCat.{u, w, u} R H₂)
 variable (e : U ⋙ forget₂ (FGComoduleCat.{u, w, u} R H₂) (SemimoduleCat.{u} R) ≅
     forget₂ (FGComoduleCat.{u, v, u} R H₁) (SemimoduleCat.{u} R))
 
-/-- The fibre comparison `e_M : U M ≃ M` of a natural isomorphism of fibre functors, as a linear
-equivalence between the underlying modules of the comodules `U M` and `M`. -/
+/-- The fibre comparison $`e_M : U M \simeq M` of a natural isomorphism of fibre functors, as a
+linear equivalence between the underlying modules of the comodules $`U(M)` and {lean}`M`. -/
 noncomputable def fiberLinearEquiv (M : FGComoduleCat.{u, v, u} R H₁) : U.obj M ≃ₗ[R] M :=
   (e.app M).toLinearEquivₛ
 
@@ -104,21 +115,21 @@ theorem fiberLinearEquiv_toLinearMap (M : FGComoduleCat.{u, v, u} R H₁) :
     (fiberLinearEquiv U e M).toLinearMap = (e.hom.app M).hom :=
   (rfl)
 
-/-- Evaluation form of `fiberLinearEquiv_toLinearMap`. -/
+/-- Evaluation form of {name}`fiberLinearEquiv_toLinearMap`. -/
 @[simp]
 theorem fiberLinearEquiv_apply (M : FGComoduleCat.{u, v, u} R H₁) (x : U.obj M) :
     fiberLinearEquiv U e M x = (e.hom.app M).hom x :=
   (rfl)
 
-/-- The fibre comparisons are natural: they intertwine `U g` with `g`. -/
+/-- The fibre comparisons are natural: they intertwine {lean}`U.map g` with {lean}`g`. -/
 theorem fiberLinearEquiv_comp_map {M N : FGComoduleCat.{u, v, u} R H₁} (g : M ⟶ N) :
     (fiberLinearEquiv U e N).toLinearMap ∘ₗ (U.map g).hom.toLinearMap =
       g.hom.toLinearMap ∘ₗ (fiberLinearEquiv U e M).toLinearMap := by
   simpa [fiberLinearEquiv_toLinearMap] using
     congrArg SemimoduleCat.Hom.hom (e.hom.naturality g)
 
-/-- For a monoidal comparison, the fibre comparison at `M ⊗ N` turns the tensorator of `U` into
-the tensor product of the fibre comparisons at `M` and `N`. -/
+/-- For a monoidal comparison, the fibre comparison at $`M \otimes N` turns the tensorator of
+{lean}`U` into the tensor product of the fibre comparisons at {lean}`M` and {lean}`N`. -/
 theorem fiberLinearEquiv_comp_μ [U.LaxMonoidal] [NatTrans.IsMonoidal e.hom]
     (M N : FGComoduleCat.{u, v, u} R H₁) :
     (fiberLinearEquiv U e (M ⊗ N)).toLinearMap ∘ₗ
@@ -142,8 +153,8 @@ theorem fiberLinearEquiv_comp_μ [U.LaxMonoidal] [NatTrans.IsMonoidal e.hom]
 
 variable (A : Type u) [CommSemiring A] [Algebra R A]
 
-/-- The component at `M` of the restriction of tensor automorphisms along `U`: evaluation at
-`U M`, transported along `A ⊗ e_M`. -/
+/-- The component at {lean}`M` of the restriction of tensor automorphisms along {lean}`U`:
+evaluation at $`U(M)`, transported along $`A \otimes e_M`. -/
 private noncomputable def restrictComponentGL (M : FGComoduleCat.{u, v, u} R H₁) :
     Aut (FGComoduleCat.scalarExtensionMonoidalFunctor R H₂ A) →*
       LinearMap.GeneralLinearGroup A (A ⊗[R] M) :=
@@ -151,7 +162,8 @@ private noncomputable def restrictComponentGL (M : FGComoduleCat.{u, v, u} R H�
     ((fiberLinearEquiv U e M).baseChange R A _ _)).toMonoidHom.comp
       (tensorAutEvaluation R H₂ A (U.obj M))
 
-/-- The restricted component intertwines the original component at `U M` along `A ⊗ e_M`. -/
+/-- The restricted component intertwines the original component at $`U(M)` along $`A \otimes e_M`.
+-/
 private theorem restrictComponentGL_comp_baseChange
     (η : Aut (FGComoduleCat.scalarExtensionMonoidalFunctor R H₂ A))
     (M : FGComoduleCat.{u, v, u} R H₁) :
@@ -231,9 +243,9 @@ private theorem restrictComponentGL_tensor [U.LaxMonoidal] [NatTrans.IsMonoidal 
 
 variable [U.LaxMonoidal] [NatTrans.IsMonoidal e.hom]
 
-/-- Restriction of tensor automorphisms of scalar extension along a lax monoidal functor `U`
-whose fibres are identified with the original fibres by the monoidal isomorphism `e`: the
-component at `M` is the component at `U M`, transported along `A ⊗ e_M`. -/
+/-- Restriction of tensor automorphisms of scalar extension along a lax monoidal functor {lean}`U`
+whose fibres are identified with the original fibres by the monoidal isomorphism {lean}`e`: the
+component at $`M` is the component at $`U(M)`, transported along $`A \otimes e_M`. -/
 noncomputable def tensorAutRestrict :
     Aut (FGComoduleCat.scalarExtensionMonoidalFunctor R H₂ A) →*
       Aut (FGComoduleCat.scalarExtensionMonoidalFunctor R H₁ A) where
@@ -250,9 +262,9 @@ noncomputable def tensorAutRestrict :
       scalarExtensionComponent_monoidalAutOfComponents, map_mul]
     rfl
 
-/-- The characteristic property of restriction: the component at `M` of the restricted tensor
-automorphism corresponds to the component at `U M` along `A ⊗ e_M`. Since `A ⊗ e_M` is
-surjective, this determines the restriction. -/
+/-- The characteristic property of restriction: the component at {lean}`M` of the restricted tensor
+automorphism corresponds to the component at $`U(M)` along $`A \otimes e_M`. Since $`A \otimes e_M`
+is surjective, this determines the restriction. -/
 theorem scalarExtensionComponent_tensorAutRestrict_comp_baseChange
     (η : Aut (FGComoduleCat.scalarExtensionMonoidalFunctor R H₂ A))
     (M : FGComoduleCat.{u, v, u} R H₁) :
@@ -263,8 +275,8 @@ theorem scalarExtensionComponent_tensorAutRestrict_comp_baseChange
   rw [tensorAutRestrict, MonoidHom.coe_mk, OneHom.coe_mk,
     scalarExtensionComponent_monoidalAutOfComponents, restrictComponentGL_comp_baseChange]
 
-/-- The component at `M` of the restricted tensor automorphism is the component at `U M`,
-conjugated by `A ⊗ e_M`. -/
+/-- The component at {lean}`M` of the restricted tensor automorphism is the component at $`U(M)`,
+conjugated by $`A \otimes e_M`. -/
 @[simp]
 theorem scalarExtensionComponent_tensorAutRestrict
     (η : Aut (FGComoduleCat.scalarExtensionMonoidalFunctor R H₂ A))
@@ -283,8 +295,8 @@ theorem scalarExtensionComponent_tensorAutRestrict
 
 variable (B : Type u) [CommSemiring B] [Algebra R B]
 
-/-- Restriction along `U` commutes with base change of tensor automorphisms along a morphism of
-value algebras. -/
+/-- Restriction along {lean}`U` commutes with base change of tensor automorphisms along a morphism
+of value algebras. -/
 theorem tensorAutMapValue_tensorAutRestrict (f : A →ₐ[R] B)
     (η : Aut (FGComoduleCat.scalarExtensionMonoidalFunctor R H₂ A)) :
     tensorAutMapValue R H₁ A B f (tensorAutRestrict U e A η) =
@@ -383,8 +395,9 @@ variable (e : U ⋙ forget₂ (FGComoduleCat.{u, w, u} R H₂) (SemimoduleCat.{u
     forget₂ (FGComoduleCat.{u, v, u} R H₁) (SemimoduleCat.{u} R))
 variable (A : Type u) [CommSemiring A] [Algebra R A]
 
-/-- If every fibre comparison `e_M` is a comodule map from `U M` to `M` with coaction pushed
-forward along `ψ`, then restriction along `U` acts on points by precomposition with `ψ`. -/
+/-- If every fibre comparison $`e_M` is a comodule map from $`U(M)` to $`M` with coaction pushed
+forward along {lean}`ψ`, then restriction along {lean}`U` acts on points by precomposition with
+{lean}`ψ`. -/
 theorem tensorAutRestrict_fgPointTensorIso_of_coact [U.LaxMonoidal] [NatTrans.IsMonoidal e.hom]
     (ψ : H₁ →ₐc[R] H₂)
     (hψ : ∀ (M : FGComoduleCat.{u, v, u} R H₁) (x : U.obj M),
@@ -415,8 +428,8 @@ variable (U : FGComoduleCat.{u, u, u} k H₁ ⥤ FGComoduleCat.{u, u, u} k H₂)
 variable (e : U ⋙ forget₂ (FGComoduleCat.{u, u, u} k H₂) (SemimoduleCat.{u} k) ≅
     forget₂ (FGComoduleCat.{u, u, u} k H₁) (SemimoduleCat.{u} k)) [NatTrans.IsMonoidal e.hom]
 
-/-- Restriction along `U`, read on points through Tannakian reconstruction, commutes with change
-of the value algebra. -/
+/-- Restriction along {lean}`U`, read on points through Tannakian reconstruction, commutes with
+change of the value algebra. -/
 private theorem restrictPoints_mapValue (A B : Type u) [CommRing A] [Algebra k A] [CommRing B]
     [Algebra k B] (f : A →ₐ[k] B) (g : WithConv (H₂ →ₐ[k] A)) :
     (fgPointTensorIsoEquiv k H₁ B).symm
@@ -430,9 +443,9 @@ private theorem restrictPoints_mapValue (A B : Type u) [CommRing A] [Algebra k A
     fgPointTensorIsoEquiv_apply (H := H₂), fgPointTensorIsoEquiv_apply (H := H₂),
     tensorAutMapValue_fgPointTensorIso]
 
-/-- Restriction of tensor automorphisms along `U`, read on points through Tannakian
+/-- Restriction of tensor automorphisms along {lean}`U`, read on points through Tannakian
 reconstruction, as a natural transformation of group-valued points functors. This is the
-morphism of affine group schemes `G₂ → G₁` in the functor-of-points model. -/
+morphism of affine group schemes $`G_2 \to G_1` in the functor-of-points model. -/
 noncomputable def pointsMapOfFunctor :
     HopfAlgebra.pointsFunctor (R := k) (H := H₂) ⟶
       HopfAlgebra.pointsFunctor (R := k) (H := H₁) where
@@ -442,8 +455,8 @@ noncomputable def pointsMapOfFunctor :
     ext g
     exact restrictPoints_mapValue U e A B f.hom g
 
-/-- On points of a value algebra `A`, `pointsMapOfFunctor U e` is restriction of tensor
-automorphisms along `U`, read through `fgPointTensorIsoEquiv`. -/
+/-- On points of a value algebra {lean}`A`, {lean}`pointsMapOfFunctor U e` is restriction of tensor
+automorphisms along {lean}`U`, read through {name}`fgPointTensorIsoEquiv`. -/
 theorem pointsMapOfFunctor_app_apply (A : CommAlgCat.{u} k) (g : WithConv (H₂ →ₐ[k] A)) :
     (pointsMapOfFunctor U e).app A g =
       (fgPointTensorIsoEquiv k H₁ A).symm
@@ -452,16 +465,17 @@ theorem pointsMapOfFunctor_app_apply (A : CommAlgCat.{u} k) (g : WithConv (H₂ 
   rfl
 
 /-- The morphism of coordinate Hopf algebras induced by a lax monoidal functor
-`U : FGComoduleCat k H₁ ⥤ FGComoduleCat k H₂` with a monoidal identification `e` of fibre
-functors: the coordinate morphism that `pointsMapOfFunctor U e` comes from. On points it is
-restriction of tensor automorphisms along `U` (`tensorAutRestrict_fgPointTensorIso`), and it is
-characterized by the coactions in `eq_bialgHomOfFunctor_iff`. -/
+{lean}`U : FGComoduleCat k H₁ ⥤ FGComoduleCat k H₂` with a monoidal identification {lean}`e` of
+fibre functors: the coordinate morphism that {lean}`pointsMapOfFunctor U e` comes from. On points it
+is restriction of tensor automorphisms along {lean}`U`
+({forward}`tensorAutRestrict_fgPointTensorIso`), and it is characterized by the coactions in
+{forward}`eq_bialgHomOfFunctor_iff`. -/
 noncomputable def bialgHomOfFunctor : H₁ →ₐc[k] H₂ :=
   (CommHopfAlgCat.homOfPointsMap (H := _root_.CommHopfAlgCat.of k H₂)
     (K := _root_.CommHopfAlgCat.of k H₁) (pointsMapOfFunctor U e)).hom
 
-/-- The defining property of `bialgHomOfFunctor U e`: precomposition with it is
-`pointsMapOfFunctor U e`. -/
+/-- The defining property of {lean}`bialgHomOfFunctor U e`: precomposition with it is
+{lean}`pointsMapOfFunctor U e`. -/
 @[simp]
 theorem mapPointsFunctor_bialgHomOfFunctor :
     _root_.CommHopfAlgCat.Hom.mapPointsFunctor
@@ -469,7 +483,8 @@ theorem mapPointsFunctor_bialgHomOfFunctor :
       pointsMapOfFunctor U e :=
   CommHopfAlgCat.mapPointsFunctor_homOfPointsMap _
 
-/-- Restriction along `U` acts on points by precomposition with `bialgHomOfFunctor U e`. -/
+/-- Restriction along {lean}`U` acts on points by precomposition with {lean}`bialgHomOfFunctor U e`.
+-/
 @[simp]
 theorem tensorAutRestrict_fgPointTensorIso (A : Type u) [CommRing A] [Algebra k A]
     (g : WithConv (H₂ →ₐ[k] A)) :
@@ -482,8 +497,8 @@ theorem tensorAutRestrict_fgPointTensorIso (A : Type u) [CommRing A] [Algebra k 
     h.trans (pointsMapOfFunctor_app_apply U e (CommAlgCat.of k A) g)
   rw [h', ← fgPointTensorIsoEquiv_apply (H := H₁), MulEquiv.apply_symm_apply]
 
-/-- The map of points induced by `bialgHomOfFunctor U e` is restriction of tensor automorphisms
-along `U`, read through Tannakian reconstruction. -/
+/-- The map of points induced by {lean}`bialgHomOfFunctor U e` is restriction of tensor
+automorphisms along {lean}`U`, read through Tannakian reconstruction. -/
 theorem mapDomain_bialgHomOfFunctor (A : Type u) [CommRing A] [Algebra k A] :
     (bialgHomOfFunctor U e).mapDomain =
       ((fgPointTensorIsoEquiv k H₁ A).symm.toMonoidHom.comp (tensorAutRestrict U e A)).comp
@@ -493,8 +508,8 @@ theorem mapDomain_bialgHomOfFunctor (A : Type u) [CommRing A] [Algebra k A] :
     MulEquiv.coe_toMonoidHom, fgPointTensorIsoEquiv_apply, tensorAutRestrict_fgPointTensorIso,
     ← fgPointTensorIsoEquiv_apply, MulEquiv.symm_apply_apply]
 
-/-- Every fibre comparison `e_M` is a comodule map from `U M` to `M` with coaction pushed forward
-along `bialgHomOfFunctor U e`. -/
+/-- Every fibre comparison $`e_M` is a comodule map from $`U(M)` to {lean}`M` with coaction pushed
+forward along {lean}`bialgHomOfFunctor U e`. -/
 theorem rTensor_coact_fiberLinearEquiv (M : FGComoduleCat.{u, u, u} k H₁) (x : U.obj M) :
     (fiberLinearEquiv U e M).toLinearMap.rTensor H₂ (Comodule.coact (R := k) (C := H₂) x) =
       (bialgHomOfFunctor U e : H₁ →ₗ[k] H₂).lTensor M
@@ -514,8 +529,10 @@ theorem rTensor_coact_fiberLinearEquiv (M : FGComoduleCat.{u, u, u} k H₁) (x :
   rw [LinearMap.baseChange_eq_lTensor, LinearMap.lTensor_comm] at h
   exact (TensorProduct.comm k _ _).injective h.symm
 
-/-- `bialgHomOfFunctor U e` is the unique bialgebra morphism `ψ` for which every fibre comparison
-`e_M` is a comodule map from `U M` to `M` with coaction pushed forward along `ψ`. -/
+/-- {lean}`bialgHomOfFunctor U e` is the unique bialgebra morphism {lean}`ψ` for which every fibre
+comparison $`e_M` is a comodule map from $`U(M)` to $`M` with coaction pushed forward along
+{lean}`ψ`.
+-/
 theorem eq_bialgHomOfFunctor_iff (ψ : H₁ →ₐc[k] H₂) :
     ψ = bialgHomOfFunctor U e ↔ ∀ (M : FGComoduleCat.{u, u, u} k H₁) (x : U.obj M),
       (fiberLinearEquiv U e M).toLinearMap.rTensor H₂ (Comodule.coact (R := k) (C := H₂) x) =
@@ -531,9 +548,9 @@ theorem eq_bialgHomOfFunctor_iff (ψ : H₁ →ₐc[k] H₂) :
   simp only [BialgHom.mapDomain_apply, ofConv_toConv, AlgHom.id_comp] at h
   exact BialgHom.ext fun x => DFunLike.congr_fun h x
 
-/-- The fibre comparisons, bundled as a natural isomorphism from `U` to corestriction along
-`bialgHomOfFunctor U e`: each `e_M` is a comodule isomorphism from `U M` to `M` corestricted to
-`H₂`. -/
+/-- The fibre comparisons, bundled as a natural isomorphism from {lean}`U` to corestriction along
+{lean}`bialgHomOfFunctor U e`: each $`e_M` is a comodule isomorphism from $`U(M)` to $`M`
+corestricted to {lean}`H₂`. -/
 noncomputable def fiberIsoCorestrict :
     U ≅ FGComoduleCat.corestrict (bialgHomOfFunctor U e).toCoalgHom :=
   NatIso.ofComponents
@@ -543,7 +560,7 @@ noncomputable def fiberIsoCorestrict :
       ext x
       exact LinearMap.congr_fun (fiberLinearEquiv_comp_map U e g) x)
 
-/-- The component of `fiberIsoCorestrict U e` at `M` is the fibre comparison `e_M`. -/
+/-- The component of {lean}`fiberIsoCorestrict U e` at {lean}`M` is the fibre comparison $`e_M`. -/
 @[simp]
 theorem fiberIsoCorestrict_hom_app_toLinearMap (M : FGComoduleCat.{u, u, u} k H₁) :
     ((fiberIsoCorestrict U e).hom.app M).hom.toLinearMap = (fiberLinearEquiv U e M).toLinearMap :=

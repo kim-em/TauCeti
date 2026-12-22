@@ -9,19 +9,21 @@ public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.LinearlyReductive.Bas
 public import TauCeti.Algebra.AlgebraicGroup.LinearlyReductive.AdditiveSubgroup
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Transvection
 
+set_option doc.verso true
+
 /-!
 # Linear reductivity of special linear groups detects characteristic zero
 
-For `n ≥ 2`, the group `SLₙ` over a field is linearly reductive exactly in characteristic
-zero. The elementary transvections embed the additive group of the field in its rational
-points, giving the positive-characteristic obstruction. Thus these smooth connected
-reductive groups distinguish reductivity from linear reductivity in positive characteristic.
-The characteristic-zero direction is the complete reducibility theorem in
-`SpecialLinear.LinearlyReductive.Basic`.
+For $`n \ge 2`, the group $`\operatorname{SL}_n` over a field is linearly reductive exactly in
+characteristic zero. The elementary transvections embed the additive group of the field in its
+rational points, giving the positive-characteristic obstruction. Thus these smooth connected
+reductive groups distinguish reductivity from linear reductivity in positive characteristic. The
+characteristic-zero direction is the complete reducibility theorem in
+{module}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.LinearlyReductive.Basic`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §12.g and Chapter 22.
+* J. S. Milne, _Algebraic Groups_ (2017), §12.g and Chapter 22.
 -/
 
 public section
@@ -32,7 +34,8 @@ universe u
 
 variable (k : Type u) [Field k] (n : ℕ)
 
-/-- For `n ≥ 2`, `SLₙ` is linearly reductive exactly when the field has characteristic zero. -/
+/-- For $`n \ge 2`, $`\operatorname{SL}_n` is linearly reductive exactly when the field has
+characteristic zero. -/
 theorem linearlyReductiveCommHopfAlgProperty_coordinateHopfAlgebra_iff (hn : 2 ≤ n) :
     linearlyReductiveCommHopfAlgProperty k (coordinateHopfAlgebra k n) ↔ CharZero k := by
   constructor
@@ -52,7 +55,7 @@ theorem linearlyReductiveCommHopfAlgProperty_coordinateHopfAlgebra_iff (hn : 2 �
     let _ := h
     exact linearlyReductiveCommHopfAlgProperty_coordinateHopfAlgebra k n
 
-/-- In positive characteristic, `SLₙ` is not linearly reductive for `n ≥ 2`. -/
+/-- In positive characteristic, $`\operatorname{SL}_n` is not linearly reductive for $`n \ge 2`. -/
 theorem not_linearlyReductiveCommHopfAlgProperty_coordinateHopfAlgebra
     (p : ℕ) [NeZero p] [CharP k p] (hn : 2 ≤ n) :
     ¬ linearlyReductiveCommHopfAlgProperty k (coordinateHopfAlgebra k n) := by

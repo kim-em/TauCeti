@@ -10,54 +10,61 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Subgroup
 -- The symplectic scheme and its point equivalence identify the target of the root maps.
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.Scheme
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Lie
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root subgroups of the symplectic group
 
-For `i : Fin m`, the elementary matrices
+For $`i : \operatorname{Fin}(m)`, the elementary matrices
 
-```text
+```
 x_{2eᵢ}(c)  = 1 + c E_{i,m+i},
 x_{-2eᵢ}(c) = 1 + c E_{m+i,i}
 ```
 
-preserve the standard alternating form. For distinct `i,j`, products of two commuting elementary
-matrices similarly give the short roots `eᵢ-eⱼ`, `eᵢ+eⱼ`, and `-eᵢ-eⱼ`. This file promotes all
-five families to affine group-scheme morphisms `𝔾ₐ → Sp₂ₘ` over an arbitrary commutative base
-ring.
+preserve the standard alternating form. For distinct $`i,j`, products of two commuting elementary
+matrices similarly give the short roots $`e_i-e_j`, $`e_i+e_j`, and $`-e_i-e_j`. This file promotes
+all five families to affine group-scheme morphisms $`\mathbb{G}_a \to \operatorname{Sp}_{2m}` over
+an arbitrary commutative base ring.
 
 The construction first selects the matrix homomorphism through
-`TauCeti.GLSymplecticFin.RootSubgroupIndex`. One shared pipeline constructs its natural map on
+{name}`TauCeti.GLSymplecticFin.RootSubgroupIndex`. One shared pipeline constructs its natural map on
 algebra-valued points, recovers the coordinate Hopf-algebra morphism by full faithfulness of the
 functor of points, and applies relative spectrum. The long-root composites with the closed immersion
-`Sp₂ₘ → GL₂ₘ` are proved to be the corresponding general-linear root subgroups. Thus the
-factorization through the symplectic equations is recorded scheme-theoretically, over every base.
+$`\operatorname{Sp}_{2m} \to \operatorname{GL}_{2m}` are proved to be the corresponding
+general-linear root subgroups. Thus the factorization through the symplectic equations is recorded
+scheme-theoretically, over every base.
 
 ## Main definitions
 
-* `TauCeti.Symplectic.rootSubgroupPoints`, `TauCeti.Symplectic.rootSubgroupPointsMap`,
-  `TauCeti.Symplectic.rootSubgroupCoordinateMap` and `TauCeti.Symplectic.rootSubgroup`: the shared
-  pipeline for a root index, on points, as a natural transformation, on coordinate Hopf algebras,
-  and as an affine group-scheme morphism.
-* `TauCeti.Symplectic.mapValue_rootSubgroupPoints_parameter`: specialization of a root point
-  along a homomorphism of value algebras, in terms of its matrix parameter.
-* `TauCeti.Symplectic.positiveLongRootSubgroupPoints` and
-  `TauCeti.Symplectic.negativeLongRootSubgroupPoints`: the homomorphisms on algebra-valued points.
-* `TauCeti.Symplectic.positiveLongRootSubgroupCoordinateMap` and
-  `TauCeti.Symplectic.negativeLongRootSubgroupCoordinateMap`: their coordinate morphisms.
-* `TauCeti.Symplectic.positiveLongRootSubgroup` and
-  `TauCeti.Symplectic.negativeLongRootSubgroup`: the affine group-scheme morphisms.
-* `TauCeti.Symplectic.shortRootSubgroup`: the affine group-scheme morphism for any short root.
-* `TauCeti.Symplectic.schemePointsMulEquiv_rootSubgroup`: the root subgroup's action on
+* {forward}`TauCeti.Symplectic.rootSubgroupPoints`,
+  {forward}`TauCeti.Symplectic.rootSubgroupPointsMap`,
+  {forward}`TauCeti.Symplectic.rootSubgroupCoordinateMap` and
+  {forward}`TauCeti.Symplectic.rootSubgroup`: the shared pipeline for a root index, on points, as a
+  natural transformation, on coordinate Hopf algebras, and as an affine group-scheme morphism.
+* {forward}`TauCeti.Symplectic.mapValue_rootSubgroupPoints_parameter`: specialization of a root
+  point along a homomorphism of value algebras, in terms of its matrix parameter.
+* {forward}`TauCeti.Symplectic.positiveLongRootSubgroupPoints` and
+  {forward}`TauCeti.Symplectic.negativeLongRootSubgroupPoints`: the homomorphisms on algebra-valued
+  points.
+* {forward}`TauCeti.Symplectic.positiveLongRootSubgroupCoordinateMap` and
+  {forward}`TauCeti.Symplectic.negativeLongRootSubgroupCoordinateMap`: their coordinate morphisms.
+* {forward}`TauCeti.Symplectic.positiveLongRootSubgroup` and
+  {forward}`TauCeti.Symplectic.negativeLongRootSubgroup`: the affine group-scheme morphisms.
+* {forward}`TauCeti.Symplectic.shortRootSubgroup`: the affine group-scheme morphism for any short
+  root.
+* {forward}`TauCeti.Symplectic.schemePointsMulEquiv_rootSubgroup`: the root subgroup's action on
   scheme-valued points.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21 and §24.6.
-* R. W. Carter, *Simple Groups of Lie Type* (1972), §11.3.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §26.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §21 and §24.6.
+* R. W. Carter, _Simple Groups of Lie Type_ (1972), §11.3.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §26.3.
 * The scheme-points root-subgroup construction follows the formal template in
-  `TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Subgroup`.
+  {module}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Subgroup`.
 -/
 
 public section
@@ -76,7 +83,7 @@ section Points
 variable {A : Type w} [CommRing A] [Algebra R A]
 variable {B : Type v} [CommRing B] [Algebra R B]
 
-/-- The homomorphism on `A`-valued points selected by a symplectic root index. -/
+/-- The homomorphism on {lean}`A`-valued points selected by a symplectic root index. -/
 noncomputable def rootSubgroupPoints (root : GLSymplecticFin.RootSubgroupIndex m) :
     WithConv (AdditiveGroup.coordinateHopfAlgebra R →ₐ[R] A) →*
       WithConv (coordinateHopfAlgebra R m →ₐ[R] A) :=
@@ -113,8 +120,8 @@ theorem mapValue_rootSubgroupPoints (root : GLSymplecticFin.RootSubgroupIndex m)
   rw [toAdd_ofAdd, AdditiveGroup.toAdd_gaPointsMulEquiv_mapValue]
   rfl
 
-/-- Mapping a root point with parameter `c` along a homomorphism of value algebras
-specializes the selected root matrix at the image of `c`. -/
+/-- Mapping a root point with parameter {lean}`c` along a homomorphism of value algebras
+specializes the selected root matrix at the image of {lean}`c`. -/
 theorem mapValue_rootSubgroupPoints_parameter (root : GLSymplecticFin.RootSubgroupIndex m)
     (φ : A →ₐ[R] B) (c : A) :
     AlgHom.mapValue (H := coordinateHopfAlgebra R m) φ
@@ -126,15 +133,15 @@ theorem mapValue_rootSubgroupPoints_parameter (root : GLSymplecticFin.RootSubgro
   rw [pointsMulEquiv_rootSubgroupPoints, MulEquiv.apply_symm_apply, MulEquiv.apply_symm_apply,
     toAdd_ofAdd]
 
-/-- The positive long-root homomorphism on `A`-points, sending `c` to
-`1 + c E_{i,m+i}` in `Sp₂ₘ(A)`. -/
+/-- The positive long-root homomorphism on {lean}`A`-points, sending $`c` to
+$`1 + c E_{i,m+i}` in $`\operatorname{Sp}_{2m}(A)`. -/
 noncomputable def positiveLongRootSubgroupPoints (i : Fin m) :
     WithConv (AdditiveGroup.coordinateHopfAlgebra R →ₐ[R] A) →*
       WithConv (coordinateHopfAlgebra R m →ₐ[R] A) :=
   rootSubgroupPoints (.positiveLong i)
 
-/-- The negative long-root homomorphism on `A`-points, sending `c` to
-`1 + c E_{m+i,i}` in `Sp₂ₘ(A)`. -/
+/-- The negative long-root homomorphism on {lean}`A`-points, sending $`c` to
+$`1 + c E_{m+i,i}` in $`\operatorname{Sp}_{2m}(A)`. -/
 noncomputable def negativeLongRootSubgroupPoints (i : Fin m) :
     WithConv (AdditiveGroup.coordinateHopfAlgebra R →ₐ[R] A) →*
       WithConv (coordinateHopfAlgebra R m →ₐ[R] A) :=
@@ -238,13 +245,13 @@ noncomputable def rootSubgroupPointsMap (root : GLSymplecticFin.RootSubgroupInde
     ext q
     exact (mapValue_rootSubgroupPoints root φ.hom q).symm
 
-/-- The natural transformation of group-valued points for the positive long root `2eᵢ`. -/
+/-- The natural transformation of group-valued points for the positive long root $`2e_i`. -/
 noncomputable def positiveLongRootSubgroupPointsMap (i : Fin m) :
     HopfAlgebra.pointsFunctor (R := R) (H := AdditiveGroup.coordinateHopfAlgebra R) ⟶
       HopfAlgebra.pointsFunctor (R := R) (H := coordinateHopfAlgebra R m) :=
   rootSubgroupPointsMap (.positiveLong i)
 
-/-- The natural transformation of group-valued points for the negative long root `-2eᵢ`. -/
+/-- The natural transformation of group-valued points for the negative long root $`-2e_i`. -/
 noncomputable def negativeLongRootSubgroupPointsMap (i : Fin m) :
     HopfAlgebra.pointsFunctor (R := R) (H := AdditiveGroup.coordinateHopfAlgebra R) ⟶
       HopfAlgebra.pointsFunctor (R := R) (H := coordinateHopfAlgebra R m) :=
@@ -544,7 +551,7 @@ private lemma groupSchemePointMulEquiv_comp_rootSubgroup
       (AdditiveGroup.groupSchemePointMulEquiv_apply_left A)
       (rootSubgroupCoordinateMap root) q
 
-/-- **A symplectic root subgroup on scheme-valued points** is its standard root matrix. -/
+/-- *A symplectic root subgroup on scheme-valued points* is its standard root matrix. -/
 -- Not `@[simp]`: the reducible symplectic `groupScheme` target prevents this statement from being
 -- in simp normal form.
 theorem schemePointsMulEquiv_rootSubgroup
@@ -561,7 +568,7 @@ theorem schemePointsMulEquiv_rootSubgroup
 
 end SchemePoints
 
-/-- **The positive long-root subgroup of `Sp₂ₘ` attached to `2eᵢ`**, as an affine
+/-- *The positive long-root subgroup of $`\operatorname{Sp}_{2m}` attached to $`2e_i`*, as an affine
 group-scheme morphism. -/
 noncomputable def positiveLongRootSubgroup (i : Fin m) :
     AdditiveGroup.groupScheme R ⟶ groupScheme R m :=
@@ -577,8 +584,8 @@ theorem positiveLongRootSubgroup_def (i : Fin m) :
         eqToHom (groupScheme_def R m).symm := by
   rw [positiveLongRootSubgroup, positiveLongRootSubgroupCoordinateMap, rootSubgroup_def]
 
-/-- **The negative long-root subgroup of `Sp₂ₘ` attached to `-2eᵢ`**, as an affine
-group-scheme morphism. -/
+/-- *The negative long-root subgroup of $`\operatorname{Sp}_{2m}` attached to $`-2e_i`*, as an
+affine group-scheme morphism. -/
 noncomputable def negativeLongRootSubgroup (i : Fin m) :
     AdditiveGroup.groupScheme R ⟶ groupScheme R m :=
   rootSubgroup (.negativeLong i)
@@ -593,7 +600,8 @@ theorem negativeLongRootSubgroup_def (i : Fin m) :
         eqToHom (groupScheme_def R m).symm := by
   rw [negativeLongRootSubgroup, negativeLongRootSubgroupCoordinateMap, rootSubgroup_def]
 
-/-- The affine group-scheme morphism `𝔾ₐ → Sp₂ₘ` attached to a short root. -/
+/-- The affine group-scheme morphism $`\mathbb{G}_a \to \operatorname{Sp}_{2m}` attached to a short
+root. -/
 noncomputable def shortRootSubgroup (family : GLSymplecticFin.ShortRootFamily) (hij : i ≠ j) :
     AdditiveGroup.groupScheme R ⟶ groupScheme R m :=
   rootSubgroup (.short family i j hij)

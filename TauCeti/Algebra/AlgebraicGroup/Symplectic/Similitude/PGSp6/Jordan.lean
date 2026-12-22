@@ -16,69 +16,81 @@ import TauCeti.LinearAlgebra.Matrix.Alternating.Basic
 import TauCeti.LinearAlgebra.Matrix.Alternating.ModIdeal
 import TauCeti.LinearAlgebra.Matrix.Minor
 import TauCeti.LinearAlgebra.Matrix.Pfaffian.Congruence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The fifteen-dimensional Jordan model of `PGSp₆`
+# The fifteen-dimensional Jordan model of $`\operatorname{PGSp}_6`
 
-Let `V = F⁶` with basis `e₁, …, e₆`. The exterior square `∧²V` is fifteen-dimensional, and its
-elements are the alternating `6 × 6` matrices, with `xᵢⱼ = eᵢ ∧ eⱼ` the matrix with entry `1` at
-`(i, j)` and `-1` at `(j, i)`. The Pfaffian is a cubic form on `∧²V`, and with the unit
-`e = x₁₆ + x₂₅ + x₃₄` Gan and Savin use `∧²V` as a model of the cubic Jordan algebra of `3 × 3`
-hermitian matrices over the split quaternions, through which `PGSp₆` sits inside the exceptional
-group of type `E₇` attached to that Jordan algebra. This file sets up the Jordan model and
-identifies the stabilizer of the unit among the isometries of the Pfaffian.
+Let $`V = F^6` with basis $`e_1, \ldots, e_6`. The exterior square $`\wedge^2 V` is
+fifteen-dimensional, and its elements are the alternating $`6 \times 6` matrices, with
+$`x_{ij} = e_i \land e_j` the matrix with entry $`1` at $`(i, j)` and $`-1` at $`(j, i)`. The
+Pfaffian is a cubic form on $`\wedge^2 V`, and with the unit $`e = x_{16} + x_{25} + x_{34}` Gan and
+Savin use $`\wedge^2 V` as a model of the cubic Jordan algebra of $`3 \times 3` hermitian matrices
+over the split quaternions, through which $`\operatorname{PGSp}_6` sits inside the exceptional group
+of type $`E_7` attached to that Jordan algebra. This file sets up the Jordan model and identifies
+the stabilizer of the unit among the isometries of the Pfaffian.
 
-The unit is the antidiagonal symplectic form `TauCeti.JAntidiag 3`
-(`TauCeti.PGSp6.jordanDiagonal_one_one_one`). The Pfaffian is normalized at the unit, `Pf e = 1`
-(`TauCeti.PGSp6.pfaffian_JAntidiag_three`), and more generally `Pf (a x₁₆ + b x₂₅ + c x₃₄) = a b c`
-(`TauCeti.PGSp6.pfaffian_jordanDiagonal`); for instance the diagonal element with coordinates
-`(1, 2, 3)` has Pfaffian `6`.
+The unit is the antidiagonal symplectic form {lean}`TauCeti.JAntidiag 3`
+({forward}`TauCeti.PGSp6.jordanDiagonal_one_one_one`). The Pfaffian is normalized at the unit,
+$`\operatorname{Pf}(e) = 1` ({forward}`TauCeti.PGSp6.pfaffian_JAntidiag_three`), and more generally
+$`\operatorname{Pf}(a x_{16} + b x_{25} + c x_{34}) = a b c`
+({forward}`TauCeti.PGSp6.pfaffian_jordanDiagonal`); for instance the diagonal element with
+coordinates $`(1, 2, 3)` has Pfaffian $`6`.
 
-The group `GL₆ × 𝔾_m` acts on `6 × 6` matrices by the twisted exterior-square action
-`(h, r) • x = r⁻¹ (h x hᵀ)` (`TauCeti.PGSp6.jordanRep`), preserving the alternating ones, which
-form the subrepresentation `∧²V ⊗ ν⁻¹` (`TauCeti.PGSp6.jordanSubrep`) for the character
-`ν (h, r) = r`. Since `Pf (B A Bᵀ) = det B Pf A` (`Matrix.pfaffian_mul_mul_transpose`), the action
-of `(h, r)` multiplies the Pfaffian by `r⁻³ det h` (`TauCeti.PGSp6.pfaffian_jordanRep`). Hence:
+The group $`\operatorname{GL}_6 \times \mathbb{G}_m` acts on $`6 \times 6` matrices by the twisted
+exterior-square action $`(h, r) \cdot x = r^{-1} (h x h^T)` ({forward}`TauCeti.PGSp6.jordanRep`),
+preserving the alternating ones, which form the subrepresentation $`\wedge^2 V \otimes \nu^{-1}`
+({forward}`TauCeti.PGSp6.jordanSubrep`) for the character $`\nu (h, r) = r`. Since
+$`\operatorname{Pf}(B A B^T) = \det B \operatorname{Pf} A`
+({name}`Matrix.pfaffian_mul_mul_transpose`), the action of $`(h, r)` multiplies the Pfaffian by
+$`r^{-3} \det h` ({forward}`TauCeti.PGSp6.pfaffian_jordanRep`). Hence:
 
-* the pairs whose action preserves the Pfaffian are those with `det h = r³`, the subgroup
-  `TauCeti.PGSp6.jordanStructureGroup`; its elements `(h, 1)` are the matrices of determinant
-  one (`TauCeti.PGSp6.mk_one_mem_jordanStructureGroup_iff`), and `-1` acts trivially, so `SL₆`
-  acts through `SL₆ / μ₂`, the reduced structure group of the cubic form;
-* the pairs fixing the unit `e` are the similitudes `h e hᵀ = r e` of the symplectic form `e`,
-  which pairs `e₁, e₂, e₃` with `e₆, e₅, e₄` (`TauCeti.PGSp6.jordanRep_JAntidiag_three_eq_iff`);
-  they satisfy `det h = r³` (`TauCeti.PGSp6.det_eq_pow_three_of_mem_pointsSubgroup`), so they lie
-  in the structure group (`TauCeti.PGSp6.pointsSubgroup_le_jordanStructureGroup`);
-* the twist makes the central pairs `(z, z²)` act trivially (`TauCeti.PGSp6.jordanRep_scalar`), and
-  they form the kernel of the action on `∧²V ⊗ ν⁻¹`
-  (`TauCeti.PGSp6.ker_toRepresentation_jordanSubrep`), so the similitude group `GSp₆` acts on
-  `∧²V` through its quotient by the central pairs, and faithfully on that quotient: this is the
-  action of `PGSp₆`.
+* the pairs whose action preserves the Pfaffian are those with $`\det h = r^3`, the subgroup
+  {forward}`TauCeti.PGSp6.jordanStructureGroup`; its elements $`(h, 1)` are the matrices of
+  determinant one ({forward}`TauCeti.PGSp6.mk_one_mem_jordanStructureGroup_iff`), and $`-1` acts
+  trivially, so $`\operatorname{SL}_6` acts through $`\operatorname{SL}_6 / \mu_2`, the reduced
+  structure group of the cubic form;
+* the pairs fixing the unit $`e` are the similitudes $`h e h^T = r e` of the symplectic form $`e`,
+  which pairs $`e_1, e_2, e_3` with $`e_6, e_5, e_4`
+  ({forward}`TauCeti.PGSp6.jordanRep_JAntidiag_three_eq_iff`); they satisfy $`\det h = r^3`
+  ({forward}`TauCeti.PGSp6.det_eq_pow_three_of_mem_pointsSubgroup`), so they lie in the structure
+  group ({forward}`TauCeti.PGSp6.pointsSubgroup_le_jordanStructureGroup`);
+* the twist makes the central pairs $`(z, z^2)` act trivially
+  ({forward}`TauCeti.PGSp6.jordanRep_scalar`), and they form the kernel of the action on
+  $`\wedge^2 V \otimes \nu^{-1}` ({forward}`TauCeti.PGSp6.ker_toRepresentation_jordanSubrep`), so
+  the similitude group $`\operatorname{GSp}_6` acts on $`\wedge^2 V` through its quotient by the
+  central pairs, and faithfully on that quotient: this is the action of $`\operatorname{PGSp}_6`.
 
-The similitude group is `TauCeti.ConstantFormSimilitude.pointsSubgroup` for the form `e`.
+The similitude group is {name}`TauCeti.ConstantFormSimilitude.pointsSubgroup` for the form $`e`.
 
 ## Main declarations
 
-* `TauCeti.PGSp6.jordanDiagonal`: the diagonal elements; the unit is `TauCeti.JAntidiag 3`.
-* `TauCeti.PGSp6.jordanRep`: the twisted exterior-square action of `GL₆ × 𝔾_m` on matrices, and
-  `TauCeti.PGSp6.jordanSubrep`: its subrepresentation `∧²F⁶ ⊗ ν⁻¹` on alternating matrices.
-* `TauCeti.PGSp6.jordanStructureGroup`: the pairs with `det h = r³`, characterized by
-  `TauCeti.PGSp6.mem_jordanStructureGroup_iff_forall_pfaffian` as the pairs preserving the
+* {forward}`TauCeti.PGSp6.jordanDiagonal`: the diagonal elements; the unit is
+  {lean}`TauCeti.JAntidiag 3`.
+* {forward}`TauCeti.PGSp6.jordanRep`: the twisted exterior-square action of
+  $`\operatorname{GL}_6 \times \mathbb{G}_m` on matrices, and {forward}`TauCeti.PGSp6.jordanSubrep`:
+  its subrepresentation $`\wedge^2 F^6 \otimes \nu^{-1}` on alternating matrices.
+* {forward}`TauCeti.PGSp6.jordanStructureGroup`: the pairs with $`\det h = r^3`, characterized by
+  {forward}`TauCeti.PGSp6.mem_jordanStructureGroup_iff_forall_pfaffian` as the pairs preserving the
   Pfaffian.
 
 ## Main results
 
-* `TauCeti.PGSp6.pfaffian_jordanRep`: the action of `(h, r)` multiplies the Pfaffian by
-  `r⁻³ det h`.
-* `TauCeti.PGSp6.jordanRep_JAntidiag_three_eq_iff`: the stabilizer of the unit is the similitude
-  group of `e`, which lies in the structure group
-  (`TauCeti.PGSp6.pointsSubgroup_le_jordanStructureGroup`).
-* `TauCeti.PGSp6.ker_toRepresentation_jordanSubrep`: the kernel of the action on `∧²F⁶ ⊗ ν⁻¹` is
-  the group of central pairs `(z, z²)`.
+* {forward}`TauCeti.PGSp6.pfaffian_jordanRep`: the action of $`(h, r)` multiplies the Pfaffian by
+  $`r^{-3} \det h`.
+* {forward}`TauCeti.PGSp6.jordanRep_JAntidiag_three_eq_iff`: the stabilizer of the unit is the
+  similitude group of $`e`, which lies in the structure group
+  ({forward}`TauCeti.PGSp6.pointsSubgroup_le_jordanStructureGroup`).
+* {forward}`TauCeti.PGSp6.ker_toRepresentation_jordanSubrep`: the kernel of the action on
+  $`\wedge^2 F^6 \otimes \nu^{-1}` is the group of central pairs $`(z, z^2)`.
 
 ## References
 
-* W. T. Gan and G. Savin, *Howe duality and dichotomy for exceptional theta correspondences*,
-  arXiv:2102.00372v1, §9 (the Jordan algebra `∧²F⁶`, its Pfaffian and the group `PGSp₆`).
+* W. T. Gan and G. Savin, _Howe duality and dichotomy for exceptional theta correspondences_,
+  arXiv:2102.00372v1, §9 (the Jordan algebra $`\wedge^2 F^6`, its Pfaffian and the group
+  $`\operatorname{PGSp}_6`).
 -/
 
 public section
@@ -91,9 +103,9 @@ variable {R : Type*} [CommRing R]
 
 /-! ### Diagonal elements and the unit -/
 
-/-- The diagonal element `a x₁₆ + b x₂₅ + c x₃₄` of `∧²F⁶`, as an alternating `6 × 6` matrix: the
-basis vectors `e₁, …, e₆` are the indices `0, …, 5`, and `xᵢⱼ` has entry `1` at `(i, j)` and `-1`
-at `(j, i)`. -/
+/-- The diagonal element $`a x_{16} + b x_{25} + c x_{34}` of $`\wedge^2 F^6`, as an alternating
+$`6 \times 6` matrix: the basis vectors $`e_1, \ldots, e_6` are the indices $`0, \ldots, 5`, and
+$`x_{ij}` has entry $`1` at $`(i, j)` and $`-1` at $`(j, i)`. -/
 def jordanDiagonal (a b c : R) : Matrix (Fin 6) (Fin 6) R :=
   !![0, 0, 0, 0, 0, a;
      0, 0, 0, 0, b, 0;
@@ -123,14 +135,14 @@ theorem transpose_jordanDiagonal (a b c : R) :
 theorem jordanDiagonal_apply_self (a b c : R) (i : Fin 6) : jordanDiagonal a b c i i = 0 := by
   fin_cases i <;> simp [jordanDiagonal]
 
-/-- **The Pfaffian of a diagonal element** `a x₁₆ + b x₂₅ + c x₃₄` is `a b c`. -/
+/-- *The Pfaffian of a diagonal element* $`a x_{16} + b x_{25} + c x_{34}` is {lean}`a * b * c`. -/
 @[simp]
 theorem pfaffian_jordanDiagonal (a b c : R) : (jordanDiagonal a b c).pfaffian = a * b * c := by
   simp [jordanDiagonal, pfaffian_succ_row, Fin.sum_univ_succ, Fin.succAbove]
   ring
 
-/-- **The unit** `e = x₁₆ + x₂₅ + x₃₄` of the Jordan model is the antidiagonal symplectic form
-`TauCeti.JAntidiag 3`, pairing `e₁, e₂, e₃` with `e₆, e₅, e₄`. -/
+/-- *The unit* $`e = x_{16} + x_{25} + x_{34}` of the Jordan model is the antidiagonal symplectic
+form {lean}`TauCeti.JAntidiag 3`, pairing $`e_1, e_2, e_3` with $`e_6, e_5, e_4`. -/
 theorem jordanDiagonal_one_one_one : jordanDiagonal (1 : R) 1 1 = JAntidiag 3 R := by
   -- compare entries over the index type `Fin (3 + 3)` of `JAntidiag 3`, split into its halves
   ext i j
@@ -140,16 +152,17 @@ theorem jordanDiagonal_one_one_one : jordanDiagonal (1 : R) 1 1 = JAntidiag 3 R 
       JAntidiag_addNat_castAdd, JAntidiag_addNat_addNat] <;>
     fin_cases a <;> fin_cases b <;> simp [jordanDiagonal, Fin.rev]
 
-/-- The Pfaffian is normalized at the unit: `Pf(e) = 1`. -/
+/-- The Pfaffian is normalized at the unit: $`\operatorname{Pf}(e) = 1`. -/
 @[simp]
 theorem pfaffian_JAntidiag_three : (JAntidiag 3 R).pfaffian = 1 := by
   rw [← jordanDiagonal_one_one_one, pfaffian_jordanDiagonal, mul_one, mul_one]
 
-/-! ### The twisted action of `GL₆ × 𝔾_m` -/
+/-! ### The twisted action of $`\operatorname{GL}_6 \times \mathbb{G}_m` -/
 
-/-- **The twisted exterior-square action** of `GL₆ × 𝔾_m` on all `6 × 6` matrices,
-`(h, r) • x = r⁻¹ (h x hᵀ)`. Its subrepresentation on the alternating matrices is the Jordan model
-`∧²F⁶ ⊗ ν⁻¹` (`TauCeti.PGSp6.jordanSubrep`), where `ν` is the character `(h, r) ↦ r`. -/
+/-- *The twisted exterior-square action* of $`\operatorname{GL}_6 \times \mathbb{G}_m` on all
+$`6 \times 6` matrices, $`(h, r) \cdot x = r^{-1} (h x h^T)`. Its subrepresentation on the
+alternating matrices is the Jordan model $`\wedge^2 F^6 \otimes \nu^{-1}`
+({forward}`TauCeti.PGSp6.jordanSubrep`), where $`\nu` is the character $`(h, r) \mapsto r`. -/
 def jordanRep : Representation R (GL (Fin 6) R × Rˣ) (Matrix (Fin 6) (Fin 6) R) where
   toFun p :=
     { toFun x := ((p.2⁻¹ : Rˣ) : R) • ((p.1 : Matrix (Fin 6) (Fin 6) R) * x * (p.1 : Matrix _ _ R)ᵀ)
@@ -168,14 +181,14 @@ theorem jordanRep_apply (p : GL (Fin 6) R × Rˣ) (x : Matrix (Fin 6) (Fin 6) R)
       ((p.2⁻¹ : Rˣ) : R) • ((p.1 : Matrix (Fin 6) (Fin 6) R) * x * (p.1 : Matrix _ _ R)ᵀ) :=
   (rfl)
 
-/-- The twisted action of `(h, r)` sends `x` to `y` exactly when `h x hᵀ = r y`. -/
+/-- The twisted action of $`(h, r)` sends {lean}`x` to {lean}`y` exactly when $`h x h^T = r y`. -/
 theorem jordanRep_apply_eq_iff {p : GL (Fin 6) R × Rˣ} {x y : Matrix (Fin 6) (Fin 6) R} :
     jordanRep p x = y ↔
       (p.1 : Matrix (Fin 6) (Fin 6) R) * x * (p.1 : Matrix _ _ R)ᵀ = (p.2 : R) • y := by
   rw [jordanRep_apply, ← Units.smul_def, inv_smul_eq_iff, Units.smul_def]
 
-/-- **The Jordan model** `∧²F⁶ ⊗ ν⁻¹`: the alternating matrices (`xᵀ = -x` with zero diagonal),
-as a subrepresentation of the twisted action `TauCeti.PGSp6.jordanRep`. -/
+/-- *The Jordan model* $`\wedge^2 F^6 \otimes \nu^{-1}`: the alternating matrices ($`x^T = -x` with
+zero diagonal), as a subrepresentation of the twisted action {name}`TauCeti.PGSp6.jordanRep`. -/
 def jordanSubrep : Subrepresentation (jordanRep (R := R)) where
   toSubmodule :=
     { carrier := {x | xᵀ = -x ∧ ∀ i, x i i = 0}
@@ -196,13 +209,14 @@ theorem mem_jordanSubrep_iff {x : Matrix (Fin 6) (Fin 6) R} :
 theorem jordanDiagonal_mem_jordanSubrep (a b c : R) : jordanDiagonal a b c ∈ jordanSubrep :=
   mem_jordanSubrep_iff.mpr ⟨transpose_jordanDiagonal a b c, jordanDiagonal_apply_self a b c⟩
 
-/-- The unit `e` lies in the Jordan model. -/
+/-- The unit $`e` lies in the Jordan model. -/
 theorem JAntidiag_three_mem_jordanSubrep : JAntidiag 3 R ∈ jordanSubrep := by
   rw [← jordanDiagonal_one_one_one]
   exact jordanDiagonal_mem_jordanSubrep 1 1 1
 
-/-- **The Pfaffian under the twisted action**: `Pf (r⁻¹ (h x hᵀ)) = r⁻³ det h Pf x` for an
-alternating `x`. -/
+/-- *The Pfaffian under the twisted action*:
+$`\operatorname{Pf}(r^{-1} (h x h^T)) = r^{-3} \det h \operatorname{Pf} x` for an alternating
+{lean}`x`. -/
 theorem pfaffian_jordanRep (p : GL (Fin 6) R × Rˣ) {x : Matrix (Fin 6) (Fin 6) R}
     (hx : x ∈ jordanSubrep) :
     (jordanRep p x).pfaffian =
@@ -213,11 +227,12 @@ theorem pfaffian_jordanRep (p : GL (Fin 6) R × Rˣ) {x : Matrix (Fin 6) (Fin 6)
 
 /-! ### The structure group -/
 
-/-- **The structure group of the Pfaffian** inside `GL₆ × 𝔾_m`: the pairs `(h, r)` with
-`det h = r³`, which are exactly those whose twisted action preserves the Pfaffian of every
-alternating matrix (`TauCeti.PGSp6.mem_jordanStructureGroup_iff_forall_pfaffian`). The pairs
-`(h, 1)` in it are the matrices of determinant one
-(`TauCeti.PGSp6.mk_one_mem_jordanStructureGroup_iff`). -/
+/-- *The structure group of the Pfaffian* inside $`\operatorname{GL}_6 \times \mathbb{G}_m`: the
+pairs $`(h, r)` with $`\det h = r^3`, which are exactly those whose twisted action preserves the
+Pfaffian of every alternating matrix
+({forward}`TauCeti.PGSp6.mem_jordanStructureGroup_iff_forall_pfaffian`). The pairs $`(h, 1)` in it
+are the matrices of determinant one ({forward}`TauCeti.PGSp6.mk_one_mem_jordanStructureGroup_iff`).
+-/
 def jordanStructureGroup : Subgroup (GL (Fin 6) R × Rˣ) :=
   MonoidHom.ker (GeneralLinearGroup.det.comp (MonoidHom.fst (GL (Fin 6) R) Rˣ) /
     (powMonoidHom 3 : Rˣ →* Rˣ).comp (MonoidHom.snd (GL (Fin 6) R) Rˣ))
@@ -227,13 +242,13 @@ theorem mem_jordanStructureGroup_iff {p : GL (Fin 6) R × Rˣ} :
     p ∈ jordanStructureGroup ↔ (p.1 : Matrix (Fin 6) (Fin 6) R).det = (p.2 : R) ^ 3 := by
   simp [jordanStructureGroup, div_eq_one, Units.ext_iff]
 
-/-- The elements `(h, 1)` of the structure group are the matrices of determinant one. -/
+/-- The elements $`(h, 1)` of the structure group are the matrices of determinant one. -/
 theorem mk_one_mem_jordanStructureGroup_iff {h : GL (Fin 6) R} :
     (h, 1) ∈ jordanStructureGroup ↔ (h : Matrix (Fin 6) (Fin 6) R).det = 1 := by
   simp [mem_jordanStructureGroup_iff]
 
-/-- **The structure group is the isometry group of the Pfaffian** among the twisted actions: a
-pair `(h, r)` satisfies `det h = r³` exactly when its twisted action preserves the Pfaffian of
+/-- *The structure group is the isometry group of the Pfaffian* among the twisted actions: a
+pair $`(h, r)` satisfies $`\det h = r^3` exactly when its twisted action preserves the Pfaffian of
 every alternating matrix. -/
 theorem mem_jordanStructureGroup_iff_forall_pfaffian {p : GL (Fin 6) R × Rˣ} :
     p ∈ jordanStructureGroup ↔ ∀ x ∈ jordanSubrep, (jordanRep p x).pfaffian = x.pfaffian := by
@@ -248,21 +263,21 @@ theorem mem_jordanStructureGroup_iff_forall_pfaffian {p : GL (Fin 6) R × Rˣ} :
 
 /-! ### The stabilizer of the unit -/
 
-/-- A pair `(h, r)` is a similitude of the symplectic form `e` when `h e hᵀ = r e`. -/
+/-- A pair $`(h, r)` is a similitude of the symplectic form $`e` when $`h e h^T = r e`. -/
 theorem mem_pointsSubgroup_JAntidiag_three_iff {p : GL (Fin 6) R × Rˣ} :
     p ∈ ConstantFormSimilitude.pointsSubgroup R 6 (JAntidiag 3 R) R ↔
       (p.1 : Matrix (Fin 6) (Fin 6) R) * JAntidiag 3 R * (p.1 : Matrix (Fin 6) (Fin 6) R)ᵀ =
         (p.2 : R) • JAntidiag 3 R := by
   simp [ConstantFormSimilitude.mem_pointsSubgroup_iff]
 
-/-- **The stabilizer of the unit is the similitude group** `GSp₆` of the symplectic form `e`:
-the twisted action of `(h, r)` fixes `e` exactly when `h e hᵀ = r e`. -/
+/-- *The stabilizer of the unit is the similitude group* $`\operatorname{GSp}_6` of the symplectic
+form $`e`: the twisted action of $`(h, r)` fixes $`e` exactly when $`h e h^T = r e`. -/
 theorem jordanRep_JAntidiag_three_eq_iff {p : GL (Fin 6) R × Rˣ} :
     jordanRep p (JAntidiag 3 R) = JAntidiag 3 R ↔
       p ∈ ConstantFormSimilitude.pointsSubgroup R 6 (JAntidiag 3 R) R := by
   rw [mem_pointsSubgroup_JAntidiag_three_iff, jordanRep_apply_eq_iff]
 
-/-- A similitude `(h, r)` of `e` has determinant `det h = r³`. -/
+/-- A similitude $`(h, r)` of $`e` has determinant $`\det h = r^3`. -/
 theorem det_eq_pow_three_of_mem_pointsSubgroup {p : GL (Fin 6) R × Rˣ}
     (hp : p ∈ ConstantFormSimilitude.pointsSubgroup R 6 (JAntidiag 3 R) R) :
     (p.1 : Matrix (Fin 6) (Fin 6) R).det = (p.2 : R) ^ 3 :=
@@ -271,7 +286,7 @@ theorem det_eq_pow_three_of_mem_pointsSubgroup {p : GL (Fin 6) R × Rˣ}
     (by rw [pfaffian_JAntidiag_three]; exact one_mem _)
     (mem_pointsSubgroup_JAntidiag_three_iff.mp hp)
 
-/-- **The stabilizer of the unit preserves the Pfaffian**: the similitude group of `e` lies in
+/-- *The stabilizer of the unit preserves the Pfaffian*: the similitude group of $`e` lies in
 the structure group. -/
 theorem pointsSubgroup_le_jordanStructureGroup :
     ConstantFormSimilitude.pointsSubgroup R 6 (JAntidiag 3 R) R ≤ jordanStructureGroup :=
@@ -279,8 +294,9 @@ theorem pointsSubgroup_le_jordanStructureGroup :
 
 /-! ### The action of the centre -/
 
-/-- **The twist kills the centre**: the scalar `z` acts on `∧²F⁶` by `z²`, which the twist by
-`ν⁻¹ = z⁻²` cancels, so the action of the similitude group factors through `PGSp₆`. -/
+/-- *The twist kills the centre*: the scalar {lean}`z` acts on $`\wedge^2 F^6` by $`z^2`, which the
+twist by $`\nu^{-1} = z^{-2}` cancels, so the action of the similitude group factors through
+$`\operatorname{PGSp}_6`. -/
 @[simp]
 theorem jordanRep_scalar (z : Rˣ) : jordanRep (GeneralLinearGroup.scalar (Fin 6) z, z ^ 2) = 1 := by
   have hz : ((z⁻¹ : Rˣ) : R) ^ 2 * ((z : R) * z) = 1 := by
@@ -288,14 +304,14 @@ theorem jordanRep_scalar (z : Rˣ) : jordanRep (GeneralLinearGroup.scalar (Fin 6
   ext x : 1
   simp [← smul_one_eq_diagonal, smul_smul, hz]
 
-/-- The central pair `(z, z²)` is a similitude of `e`. -/
+/-- The central pair $`(z, z^2)` is a similitude of $`e`. -/
 theorem mk_scalar_mem_pointsSubgroup (z : Rˣ) :
     (GeneralLinearGroup.scalar (Fin 6) z, z ^ 2) ∈
       ConstantFormSimilitude.pointsSubgroup R 6 (JAntidiag 3 R) R := by
   rw [← jordanRep_JAntidiag_three_eq_iff, jordanRep_scalar, one_apply_eq_self]
 
-/-- **Only the centre acts trivially on `∧²F⁶ ⊗ ν⁻¹`**: `(h, r)` fixes every alternating matrix
-exactly when `h` is a scalar `z` and `r = z²`. -/
+/-- *Only the centre acts trivially on $`\wedge^2 F^6 \otimes \nu^{-1}`*: $`(h, r)` fixes every
+alternating matrix exactly when $`h` is a scalar $`z` and $`r = z^2`. -/
 theorem forall_jordanRep_eq_self_iff {p : GL (Fin 6) R × Rˣ} :
     (∀ x ∈ jordanSubrep, jordanRep p x = x) ↔
       ∃ z : Rˣ, p = (GeneralLinearGroup.scalar (Fin 6) z, z ^ 2) := by
@@ -326,9 +342,11 @@ theorem forall_jordanRep_eq_self_iff {p : GL (Fin 6) R × Rˣ} :
   · simp [h, hh, smul_one_eq_diagonal]
   · simp [hc]
 
-/-- **The kernel of the action on `∧²F⁶ ⊗ ν⁻¹` is the centre** `{(z, z²)}`. Together with
-`TauCeti.PGSp6.jordanRep_JAntidiag_three_eq_iff`, the stabilizer `GSp₆` of the unit acts on the
-Jordan model through its quotient `PGSp₆` by the central pairs, and faithfully on that quotient. -/
+/-- *The kernel of the action on $`\wedge^2 F^6 \otimes \nu^{-1}` is the centre* $`\{(z, z^2)\}`.
+Together with {name}`TauCeti.PGSp6.jordanRep_JAntidiag_three_eq_iff`, the stabilizer
+$`\operatorname{GSp}_6` of the unit acts on the Jordan model through its quotient
+$`\operatorname{PGSp}_6` by the central pairs, and faithfully on that quotient.
+-/
 theorem ker_toRepresentation_jordanSubrep :
     (jordanSubrep (R := R)).toRepresentation.ker =
       ((GeneralLinearGroup.scalar (Fin 6)).prod (powMonoidHom 2)).range := by

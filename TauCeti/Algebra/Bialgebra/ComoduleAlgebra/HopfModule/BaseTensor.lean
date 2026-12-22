@@ -7,44 +7,52 @@ module
 
 public import TauCeti.Algebra.Bialgebra.ComoduleAlgebra.HopfModule
 public import TauCeti.Algebra.Coalgebra.Comodule.OfSurjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tensor product of relative Hopf modules over the comodule algebra
 
-Let `H` be a commutative bialgebra and let `A` be a commutative right `H`-comodule algebra. This
-file gives the tensor product `M ⊗[A] N` of two relative Hopf modules the diagonal coaction
+Let $`H` be a commutative bialgebra and let $`A` be a commutative right $`H`-comodule algebra. This
+file gives the tensor product $`M \otimes_{A} N` of two relative Hopf modules the diagonal coaction
 
-`m ⊗ n ↦ ∑ (m₀ ⊗ n₀) ⊗ m₁ n₁`,
+$`m \otimes n \mapsto \sum (m_0 \otimes n_0) \otimes m_1 n_1`,
 
-and proves that the result is again a relative Hopf module over `A`. Geometrically, this is the
-tensor product of two quasi-coherent modules on `Spec A` that are equivariant for `Spec H`.
+and proves that the result is again a relative Hopf module over $`A`. Geometrically, this is the
+tensor product of two quasi-coherent modules on $`\operatorname{Spec} A` that are equivariant for
+$`\operatorname{Spec} H`.
 
-The coaction is the one of the comodule `M ⊗[R] N` (`TauCeti.Comodule.tensor`), which descends along
-the surjection `M ⊗[R] N → M ⊗[A] N`. The comodule laws follow from the surjection.
+The coaction is the one of the comodule $`M \otimes_{R} N` ({name}`TauCeti.Comodule.tensor`), which
+descends along the surjection $`M \otimes_{R} N \to M \otimes_{A} N`. The comodule laws follow from
+the surjection.
 
-The associator, the two unit isomorphisms and the symmetry of `A`-modules are morphisms of
-comodules, and so is the tensor product of two `A`-linear morphisms of comodules. The unit is `A`
+The associator, the two unit isomorphisms and the symmetry of $`A`-modules are morphisms of
+comodules, and so is the tensor product of two $`A`-linear morphisms of comodules. The unit is $`A`
 with its own coaction.
 
 ## Main definitions
 
-* `TauCeti.IsRelativeHopfModule.baseTensorCoact`: the diagonal coaction on `M ⊗[A] N`.
-* `TauCeti.IsRelativeHopfModule.baseTensor`: the comodule structure on `M ⊗[A] N`.
-* `TauCeti.IsRelativeHopfModule.tensorToBaseTensor`: the surjection `M ⊗[R] N → M ⊗[A] N` as a
-  morphism of comodules.
-* `TauCeti.IsRelativeHopfModule.baseTensorMap`, `TauCeti.IsRelativeHopfModule.baseTensorAssoc`,
-  `TauCeti.IsRelativeHopfModule.baseTensorLid`, `TauCeti.IsRelativeHopfModule.baseTensorRid`,
-  `TauCeti.IsRelativeHopfModule.baseTensorComm`: the tensor product of morphisms and the structure
-  isomorphisms, as morphisms of comodules.
+* {forward}`TauCeti.IsRelativeHopfModule.baseTensorCoact`: the diagonal coaction on
+  $`M \otimes_{A} N`.
+* {forward}`TauCeti.IsRelativeHopfModule.baseTensor`: the comodule structure on $`M \otimes_{A} N`.
+* {forward}`TauCeti.IsRelativeHopfModule.tensorToBaseTensor`: the surjection
+  $`M \otimes_{R} N \to M \otimes_{A} N` as a morphism of comodules.
+* {forward}`TauCeti.IsRelativeHopfModule.baseTensorMap`,
+  {forward}`TauCeti.IsRelativeHopfModule.baseTensorAssoc`,
+  {forward}`TauCeti.IsRelativeHopfModule.baseTensorLid`,
+  {forward}`TauCeti.IsRelativeHopfModule.baseTensorRid`,
+  {forward}`TauCeti.IsRelativeHopfModule.baseTensorComm`: the tensor product of morphisms and the
+  structure isomorphisms, as morphisms of comodules.
 
 ## Main results
 
-* `TauCeti.IsRelativeHopfModule.isRelativeHopfModule_baseTensor`: `M ⊗[A] N` is a relative Hopf
-  module.
+* {forward}`TauCeti.IsRelativeHopfModule.isRelativeHopfModule_baseTensor`: $`M \otimes_{A} N` is a
+  relative Hopf module.
 
 ## References
 
-* P. Deligne, *Catégories tannakiennes*, The Grothendieck Festschrift II, 1990, §1.7, for the tensor
+* P. Deligne, _Catégories tannakiennes_, The Grothendieck Festschrift II, 1990, §1.7, for the tensor
   product of representations of a groupoid.
 -/
 
@@ -68,7 +76,8 @@ variable {R H A M N P M' N' : Type*} [CommSemiring R] [CommSemiring H] [Bialgebr
   [AddCommMonoid N'] [Module R N'] [Module A N'] [IsScalarTower R A N']
 
 variable (R H A M N) in
-/-- The map `(m ⊗ h) ⊗ (n ⊗ h') ↦ (m ⊗ n) ⊗ h h'` with values in `(M ⊗[A] N) ⊗[R] H`. -/
+/-- The map $`(m \otimes h) \otimes (n \otimes h') \mapsto (m \otimes n) \otimes h h'` with values
+in $`(M \otimes_{A} N) \otimes_{R} H`. -/
 private noncomputable abbrev combine : (M ⊗[R] H) ⊗[R] (N ⊗[R] H) →ₗ[R] (M ⊗[A] N) ⊗[R] H :=
   (mapOfCompatibleSMul A R R M N).rTensor H ∘ₗ tensorCombine
 
@@ -152,7 +161,8 @@ variable {R H A M N P M' N' : Type*} [CommSemiring R] [CommSemiring H] [Bialgebr
   [IsRelativeHopfModule R H A N]
 
 variable (R H A M N) in
-/-- The diagonal coaction `m ⊗ n ↦ ∑ (m₀ ⊗ n₀) ⊗ m₁ n₁` on the tensor product over `A`. -/
+/-- The diagonal coaction $`m \otimes n \mapsto \sum (m_0 \otimes n_0) \otimes m_1 n_1` on the
+tensor product over {lean}`A`. -/
 noncomputable def baseTensorCoact : M ⊗[A] N →ₗ[R] (M ⊗[A] N) ⊗[R] H where
   __ := TensorProduct.liftAddHom
     { toFun := fun m ↦ ((mapOfCompatibleSMul A R R M N).rTensor H ∘ₗ
@@ -178,7 +188,7 @@ theorem baseTensorCoact_tmul (m : M) (n : N) :
       (tensorCombine (R := R) (coact (R := R) (C := H) m ⊗ₜ coact (R := R) (C := H) n)) := by
   simp [baseTensorCoact]
 
-/-- The coaction on `M ⊗[A] N` is the image of the coaction on `M ⊗[R] N`. -/
+/-- The coaction on $`M \otimes_{A} N` is the image of the coaction on $`M \otimes_{R} N`. -/
 theorem baseTensorCoact_comp_mapOfCompatibleSMul :
     baseTensorCoact R H A M N ∘ₗ mapOfCompatibleSMul A R R M N =
       (mapOfCompatibleSMul A R R M N).rTensor H ∘ₗ tensorCoact (R := R) (C := H) :=
@@ -187,8 +197,8 @@ theorem baseTensorCoact_comp_mapOfCompatibleSMul :
 attribute [local instance] Comodule.tensor
 
 variable (R H A M N) in
-/-- The comodule structure on `M ⊗[A] N` with the diagonal coaction. Like
-`TauCeti.Comodule.tensor`, it is not a global instance. -/
+/-- The comodule structure on $`M \otimes_{A} N` with the diagonal coaction. Like
+{name}`TauCeti.Comodule.tensor`, it is not a global instance. -/
 @[expose, implicit_reducible]
 noncomputable def baseTensor : Comodule R H (M ⊗[A] N) :=
   Comodule.ofSurjective (mapOfCompatibleSMul A R R M N)
@@ -197,14 +207,14 @@ noncomputable def baseTensor : Comodule R H (M ⊗[A] N) :=
 
 attribute [local instance] baseTensor
 
-/-- The coaction of `TauCeti.IsRelativeHopfModule.baseTensor` is the diagonal coaction. -/
+/-- The coaction of {name}`TauCeti.IsRelativeHopfModule.baseTensor` is the diagonal coaction. -/
 @[simp]
 theorem baseTensor_coact :
     coact (R := R) (C := H) (M := M ⊗[A] N) = baseTensorCoact R H A M N :=
   rfl
 
 variable (R H A M N) in
-/-- The surjection `M ⊗[R] N → M ⊗[A] N` is a morphism of comodules. -/
+/-- The surjection $`M \otimes_{R} N \to M \otimes_{A} N` is a morphism of comodules. -/
 noncomputable def tensorToBaseTensor : Comodule.Hom R H (M ⊗[R] N) (M ⊗[A] N) :=
   Comodule.ofSurjectiveHom _ _ _ _
 
@@ -222,7 +232,7 @@ private theorem baseTensorCoact_tmul_eq_combine (m : M) (n : N) :
     baseTensorCoact R H A M N (m ⊗ₜ n) = combine R H A M N (coact m ⊗ₜ coact n) := by
   rw [baseTensorCoact_tmul, LinearMap.comp_apply]
 
-/-- A linear map out of `M ⊗[A] N` respects the coactions if it does so on pure tensors. -/
+/-- A linear map out of $`M \otimes_{A} N` respects the coactions if it does so on pure tensors. -/
 private theorem map_coact_of_tmul {Q : Type*} [AddCommMonoid Q] [Module R Q] [Comodule R H Q]
     (g : M ⊗[A] N →ₗ[R] Q)
     (h : ∀ m n, g.rTensor H (combine R H A M N (coact m ⊗ₜ coact n)) = coact (g (m ⊗ₜ n))) :
@@ -233,7 +243,7 @@ private theorem map_coact_of_tmul {Q : Type*} [AddCommMonoid Q] [Module R Q] [Co
   | add z w hz hw => simp only [map_add, hz, hw]
   | tmul m n => rw [baseTensorCoact_tmul_eq_combine, h]
 
-/-- **The tensor product over `A` of two relative Hopf modules is a relative Hopf module.** -/
+/-- *The tensor product over {lean}`A` of two relative Hopf modules is a relative Hopf module.* -/
 theorem isRelativeHopfModule_baseTensor :
     letI := baseTensor R H A M N
     IsRelativeHopfModule R H A (M ⊗[A] N) where
@@ -252,15 +262,17 @@ variable [AddCommMonoid M'] [Module R M'] [Module A M'] [IsScalarTower R A M']
   [Module A N'] [IsScalarTower R A N'] [Comodule R H N'] [IsRelativeHopfModule R H A N']
 
 omit [ComoduleAlgebra R H A] [IsRelativeHopfModule R H A M] [IsRelativeHopfModule R H A M'] in
-/-- The compatibility with the coactions, for the `A`-linear map of a morphism of comodules. -/
+/-- The compatibility with the coactions, for the {lean}`A`-linear map of a morphism of comodules.
+-/
 private theorem coact_apply_of_toLinearMap_eq (f : M →ₗ[A] M') (φ : Comodule.Hom R H M M')
     (hf : φ.toLinearMap = f.restrictScalars R) (m : M) :
     coact (R := R) (C := H) (f m) = (f.restrictScalars R).rTensor H (coact m) := by
   rw [LinearMap.rTensor_def, ← hf, φ.map_coact_apply, ← φ.coe_toLinearMap, hf,
     LinearMap.restrictScalars_apply]
 
-/-- **The tensor product of two morphisms.** If two `A`-linear maps `f` and `g` are the linear maps
-of the morphisms of comodules `φ` and `ψ`, then `f ⊗ g` is a morphism of comodules. -/
+/-- *The tensor product of two morphisms.* If two {lean}`A`-linear maps {lean}`f` and {lean}`g` are
+the linear maps of the morphisms of comodules {lean}`φ` and {lean}`ψ`, then $`f \otimes g` is a
+morphism of comodules. -/
 noncomputable def baseTensorMap (f : M →ₗ[A] M') (g : N →ₗ[A] N') (φ : Comodule.Hom R H M M')
     (ψ : Comodule.Hom R H N N') (hf : φ.toLinearMap = f.restrictScalars R)
     (hg : ψ.toLinearMap = g.restrictScalars R) :

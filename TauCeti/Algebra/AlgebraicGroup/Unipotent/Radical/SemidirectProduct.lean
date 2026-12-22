@@ -8,37 +8,43 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Coinvariants.Exactness
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Product.Split
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Construction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semidirect decompositions over the unipotent radical
 
-Let `G` be a geometrically reduced affine group of finite type over a field `k`, with unipotent
-radical `R_u(G)`, and let `T ⊆ G` be a closed subgroup. If the composite `T → G → G ⧸ R_u(G)`
-with the affine quotient is an isomorphism, then multiplication is an isomorphism
+Let $`G` be a geometrically reduced affine group of finite type over a field $`k`, with unipotent
+radical $`R_u(G)`, and let $`T \subseteq G` be a closed subgroup. If the composite
+$`T \to G \to G / R_u(G)` with the affine quotient is an isomorphism, then multiplication is an
+isomorphism
 
-```text
+```
 R_u(G) ⋊ T ≅ G.
 ```
 
-For a smooth connected solvable group over an algebraically closed field, whose quotient
-`G ⧸ G_u` is a torus (`TauCeti.FiniteTypeCommHopfAlgCat.torus_coinvariants_unipotentRadical`),
-this criterion yields the decomposition `G = G_u ⋊ T` of Milne, Theorem 16.33(d), for every
-maximal torus `T` that maps isomorphically onto `G ⧸ G_u`.
+For a smooth connected solvable group over an algebraically closed field, whose quotient $`G / G_u`
+is a torus
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.Solvable.UnipotentRadical.Basic")}`TauCeti.FiniteTypeCommHopfAlgCat.torus_coinvariants_unipotentRadical`),
+this criterion yields the decomposition $`G = G_u \rtimes T` of Milne, Theorem 16.33(d), for every
+maximal torus $`T` that maps isomorphically onto $`G / G_u`.
 
 The proof applies the split-extension criterion
-`TauCeti.CommHopfAlgCat.isIso_productMapOfNormal_of_isIso` to the quotient map, whose kernel is
-`R_u(G)` by exactness of the affine quotient for geometrically reduced groups
-(`TauCeti.CommHopfAlgCat.kernelHopfIdeal_coinvariantsι_eq_of_isGeometricallyReduced`).
+{name}`TauCeti.CommHopfAlgCat.isIso_productMapOfNormal_of_isIso` to the quotient map, whose kernel
+is $`R_u(G)` by exactness of the affine quotient for geometrically reduced groups
+({name}`TauCeti.CommHopfAlgCat.kernelHopfIdeal_coinvariantsι_eq_of_isGeometricallyReduced`).
 
 ## Main declarations
 
-* `TauCeti.FiniteTypeCommHopfAlgCat.isIso_productMapOfNormal_unipotentRadical_of_isIso`: if
-  `T → G ⧸ R_u(G)` is an isomorphism, then multiplication `R_u(G) ⋊ T → G` is an isomorphism.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.isIso_productMapOfNormal_unipotentRadical_of_isIso`: if
+  $`T \to G / R_u(G)` is an isomorphism, then multiplication $`R_u(G) \rtimes T \to G` is an
+  isomorphism.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 16.33(d).
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), Theorem 10.6(4).
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 16.33(d).
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), Theorem 10.6(4).
 -/
 
 public section
@@ -52,10 +58,10 @@ universe u
 
 variable {k : Type u} [Field k]
 
-/-- **A closed subgroup mapping isomorphically onto `G ⧸ R_u(G)` is a complement to the unipotent
-radical.** For a geometrically reduced affine group `G` of finite type over a field and a closed
-subgroup `T` cut out by `J`, if the composite `T → G → G ⧸ R_u(G)` is an isomorphism, then
-multiplication `R_u(G) ⋊ T → G` is an isomorphism of affine groups. -/
+/-- *A closed subgroup mapping isomorphically onto $`G / R_u(G)` is a complement to the unipotent
+radical.* For a geometrically reduced affine group {lean}`G` of finite type over a field and a
+closed subgroup $`T` cut out by {lean}`J`, if the composite $`T \to G \to G / R_u(G)` is an
+isomorphism, then multiplication $`R_u(G) \rtimes T \to G` is an isomorphism of affine groups. -/
 theorem isIso_productMapOfNormal_unipotentRadical_of_isIso
     (G : FiniteTypeCommHopfAlgCat.{u, u} k) [Algebra.IsGeometricallyReduced k G]
     (J : HopfIdeal k G)

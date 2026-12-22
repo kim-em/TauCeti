@@ -8,35 +8,40 @@ module
 public import TauCeti.Algebra.Bialgebra.ComoduleAlgebra.Basic
 public import TauCeti.Algebra.Bialgebra.DirectLimit
 import TauCeti.Algebra.Colimit.DirectLimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Directed colimits of comodule algebras
 
-Let `(Hᵢ, fᵢⱼ)` be a directed system of `R`-bialgebras, and let `(Aᵢ, gᵢⱼ)` be a directed system of
-`R`-algebras. Let each `Aᵢ` be a right `Hᵢ`-comodule algebra, and let the transition maps respect
-the coactions. Then the colimit `DirectLimit A g` is a right comodule algebra over the bialgebra
-`DirectLimit H f` (`DirectLimit.instBialgebra`). Its coaction is the unique linear map whose
-restriction to each `Aᵢ` is the coaction of `Aᵢ` followed by the maps to the colimits.
+Let $`(H_i, f_{ij})` be a directed system of $`R`-bialgebras, and let $`(A_i, g_{ij})` be a directed
+system of $`R`-algebras. Let each $`A_i` be a right $`H_i`-comodule algebra, and let the transition
+maps respect the coactions. Then the colimit {name}`DirectLimit` $`A` $`g` is a right comodule
+algebra over the bialgebra {name}`DirectLimit` $`H` $`f` ({name}`DirectLimit.instBialgebra`). Its
+coaction is the unique linear map whose restriction to each $`A_i` is the coaction of $`A_i`
+followed by the maps to the colimits.
 
-For commutative algebras this is the action of an inverse limit of affine monoid schemes `Spec Hᵢ`
-(group schemes when the `Hᵢ` are Hopf algebras) on an inverse limit of affine schemes `Spec Aᵢ`,
-for example on a tower of torsors.
+For commutative algebras this is the action of an inverse limit of affine monoid schemes
+$`\operatorname{Spec} H_i` (group schemes when the $`H_i` are Hopf algebras) on an inverse limit of
+affine schemes $`\operatorname{Spec} A_i`, for example on a tower of torsors.
 
 ## Main definitions
 
-* `TauCeti.ComoduleAlgebra.directLimitCoact`: the coaction on the colimit.
-* `TauCeti.ComoduleAlgebra.directLimit`: the comodule algebra structure on the colimit.
+* {forward}`TauCeti.ComoduleAlgebra.directLimitCoact`: the coaction on the colimit.
+* {forward}`TauCeti.ComoduleAlgebra.directLimit`: the comodule algebra structure on the colimit.
 
 ## Main results
 
-* `TauCeti.ComoduleAlgebra.directLimitCoact_mk`: the coaction on the image of a stage.
-* `TauCeti.ComoduleAlgebra.directLimitCoact_unique`: the restrictions to the stages determine the
-  coaction.
-* `TauCeti.ComoduleAlgebra.coact_directLimit`: the coaction of the comodule algebra structure.
+* {forward}`TauCeti.ComoduleAlgebra.directLimitCoact_mk`: the coaction on the image of a stage.
+* {forward}`TauCeti.ComoduleAlgebra.directLimitCoact_unique`: the restrictions to the stages
+  determine the coaction.
+* {forward}`TauCeti.ComoduleAlgebra.coact_directLimit`: the coaction of the comodule algebra
+  structure.
 
 ## References
 
-* S. Montgomery, *Hopf Algebras and Their Actions on Rings*, CBMS Regional Conference Series in
+* S. Montgomery, _Hopf Algebras and Their Actions on Rings_, CBMS Regional Conference Series in
   Mathematics 82, AMS, 1993, §4.1, for comodule algebras.
 -/
 
@@ -54,7 +59,7 @@ variable {R : Type*} [CommSemiring R] {ι : Type*} [Preorder ι] [IsDirectedOrde
   (f : ∀ i j, i ≤ j → H i →ₐc[R] H j) [DirectedSystem H (f · · ·)]
   (g : ∀ i j, i ≤ j → A i →ₐ[R] A j) [DirectedSystem A (g · · ·)]
 
-/-- The coaction on a directed colimit of comodule algebras. The hypothesis `hg` says that the
+/-- The coaction on a directed colimit of comodule algebras. The hypothesis {lean}`hg` says that the
 transition maps respect the coactions. -/
 noncomputable def directLimitCoact
     (hg : ∀ i j h x, coact (R := R) (C := H j) (g i j h x) =
@@ -140,8 +145,8 @@ noncomputable def directLimit : ComoduleAlgebra R (DirectLimit H f) (DirectLimit
     induction a, b using DirectLimit.induction₂ with | _ i x y
     simp_rw [DirectLimit.mul_def, directLimitCoact_mk_eq_algebraMap, coact_mul, map_mul]
 
-/-- The coaction of the comodule algebra `TauCeti.ComoduleAlgebra.directLimit` is
-`TauCeti.ComoduleAlgebra.directLimitCoact`. -/
+/-- The coaction of the comodule algebra {name}`TauCeti.ComoduleAlgebra.directLimit` is
+{name}`TauCeti.ComoduleAlgebra.directLimitCoact`. -/
 @[simp]
 theorem coact_directLimit (x : DirectLimit A g) :
     letI := directLimit hg

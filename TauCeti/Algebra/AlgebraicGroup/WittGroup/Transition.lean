@@ -8,74 +8,82 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.WittGroup.Frobenius
 public import TauCeti.RingTheory.WittVector.Truncated.Verschiebung
 import TauCeti.Data.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Truncation, Verschiebung, inclusion and Frobenius between the Witt groups
 
-Fix a prime `p`. The Witt vector groups `W_n` of the various lengths `n`
-(`TauCeti.WittGroup.coordinateHopfAlgebra`) are related by two homomorphisms of group schemes,
-defined over every commutative ring `R`:
+Fix a prime $`p`. The Witt vector groups $`W_n` of the various lengths $`n`
+({name}`TauCeti.WittGroup.coordinateHopfAlgebra`) are related by two homomorphisms of group schemes,
+defined over every commutative ring $`R`:
 
-* the *truncation* `r : W_m → W_n` for `n ≤ m`, forgetting the Witt coordinates of index at least
-  `n`; contravariantly it sends each coordinate `X_i` of `W_n` to the coordinate `X_i` of `W_m`;
-* the *Verschiebung* `v : W_n → W_{n+1}`, `(a_0, …, a_{n-1}) ↦ (0, a_0, …, a_{n-1})`;
-  contravariantly it sends `X_0` to `0` and `X_{i+1}` to `X_i`; more generally its iterate
-  `v^k : W_n → W_{n+k}` inserts `k` zero coordinates, and contravariantly sends `X_j` to `0` for
-  `j < k` and `X_{i+k}` to `X_i`.
+* the _truncation_ $`r : W_m \to W_n` for $`n \le m`, forgetting the Witt coordinates of index at
+  least $`n`; contravariantly it sends each coordinate $`X_i` of $`W_n` to the coordinate $`X_i` of
+  $`W_m`;
+* the _Verschiebung_ $`v : W_n \to W_{n+1}`,
+  $`(a_0, \ldots, a_{n-1}) \mapsto (0, a_0, \ldots, a_{n-1})`; contravariantly it sends $`X_0` to
+  $`0` and $`X_{i+1}` to $`X_i`; more generally its iterate $`v^k : W_n \to W_{n+k}` inserts $`k`
+  zero coordinates, and contravariantly sends $`X_j` to $`0` for $`j < k` and $`X_{i+k}` to $`X_i`.
 
 Both are homomorphisms because truncation and Verschiebung of truncated Witt vectors are additive,
-and they commute: `r ∘ v = v ∘ r` as maps `W_m → W_{n+1}`; for `m = n + 1` both sides are the
-Verschiebung endomorphism of `W_{n+1}`. The composite `r ∘ v^k : W_n → W_{n+k} → W_k` is
-trivial.
-Over a base of characteristic `p` they also commute with the iterated Frobenius `F^k`
-(`TauCeti.WittGroup.iterateFrobenius`), which acts on every coordinate by the `p^k`-th power, so
-they restrict to the finite Witt groups `W_n^m = ker(F^m : W_n → W_n)`
-(`TauCeti.WittGroup.frobeniusKernelHopfAlgebra`). Between these there are two further maps:
+and they commute: $`r \circ v = v \circ r` as maps $`W_m \to W_{n+1}`; for $`m = n + 1` both sides
+are the Verschiebung endomorphism of $`W_{n+1}`. The composite
+$`r \circ v^k : W_n \to W_{n+k} \to W_k` is trivial. Over a base of characteristic $`p` they also
+commute with the iterated Frobenius $`F^k` ({name}`TauCeti.WittGroup.iterateFrobenius`), which acts
+on every coordinate by the $`p^k`-th power, so they restrict to the finite Witt groups
+$`W_n^m = \ker(F^m : W_n \to W_n)` ({name}`TauCeti.WittGroup.frobeniusKernelHopfAlgebra`). Between
+these there are two further maps:
 
-* the *inclusion* `i : W_n^m ↪ W_n^{m'}` for `m ≤ m'`;
-* the *Frobenius* `f : W_n^{m+k} → W_n^m` induced by `F^k`, which maps `W_n^{m+k}` into `W_n^m`.
+* the _inclusion_ $`i : W_n^m \hookrightarrow W_n^{m'}` for $`m \le m'`;
+* the _Frobenius_ $`f : W_n^{m+k} \to W_n^m` induced by $`F^k`, which maps $`W_n^{m+k}` into
+  $`W_n^m`.
 
-They satisfy `i ∘ f = F^k` on `W_n^{m+k}` and `f ∘ i = F^k` on `W_n^m`, and `r` and `v` commute
-with one another and with each of `i` and `f`. In particular the `W_n^m` form a direct system
-under `v` and `i`: the contravariant Dieudonné module of a local–local finite commutative group
-scheme `G` over a perfect field is the colimit of the groups `Hom(G, W_n^m)` along this system.
+They satisfy $`i \circ f = F^k` on $`W_n^{m+k}` and $`f \circ i = F^k` on $`W_n^m`, and $`r` and
+$`v` commute with one another and with each of $`i` and $`f`. In particular the $`W_n^m` form a
+direct system under $`v` and $`i`: the contravariant Dieudonné module of a local–local finite
+commutative group scheme $`G` over a perfect field is the colimit of the groups
+$`\operatorname{Hom}(G, W_n^m)` along this system.
 
 All maps are stated contravariantly, as morphisms of coordinate Hopf algebras, and each map of
-finite Witt groups is characterized by its compatibility with the inclusions `W_n^m ↪ W_n`, that
-is, with the quotient maps of coordinate Hopf algebras.
+finite Witt groups is characterized by its compatibility with the inclusions
+$`W_n^m \hookrightarrow W_n`, that is, with the quotient maps of coordinate Hopf algebras.
 
 ## Main declarations
 
-* `TauCeti.WittGroup.truncation`, `TauCeti.WittGroup.verschiebung`: the maps `r` and `v` between
-  Witt groups; on points they are `TruncatedWittVector.truncate` and
-  `TruncatedWittVector.verschiebung`
-  (`TauCeti.WittGroup.toAdd_pointsMulEquiv_mapDomain_truncation`,
-  `TauCeti.WittGroup.toAdd_pointsMulEquiv_mapDomain_verschiebung`).
-* `TauCeti.WittGroup.iterateVerschiebung`: the iterated Verschiebung `v^k`, which on points is
-  `TruncatedWittVector.iterateVerschiebung`
-  (`TauCeti.WittGroup.toAdd_pointsMulEquiv_mapDomain_iterateVerschiebung`). The Verschiebung `v`
-  is its case `k = 1` (`TauCeti.WittGroup.iterateVerschiebung_one`), and
-  `TauCeti.WittGroup.iterateVerschiebung_zero` and `TauCeti.WittGroup.iterateVerschiebung_succ`
-  give `v^0 = 1` and `v^{k+1} = v ∘ v^k`.
-* `TauCeti.WittGroup.truncation_comp_verschiebung`: `r ∘ v = v ∘ r`.
-* `TauCeti.WittGroup.truncation_comp_iterateVerschiebung_eq_unit_comp_counit`:
-  `r ∘ v^k : W_n → W_k` is trivial.
-* `TauCeti.WittGroup.frobeniusKernelTruncation`, `TauCeti.WittGroup.frobeniusKernelVerschiebung`,
-  `TauCeti.WittGroup.frobeniusKernelInclusion`,
-  `TauCeti.WittGroup.frobeniusKernelIterateFrobenius`,
-  `TauCeti.WittGroup.frobeniusKernelIterateVerschiebung`: the maps `r`, `v`, `i`, `f` and `v^k`
-  between finite Witt groups, with their action on the classes of functions on `W_n`
-  (`TauCeti.WittGroup.frobeniusKernelTruncation_hom_mk` and its siblings).
-* `TauCeti.WittGroup.mkQuotient_comp_frobeniusKernelInclusion_comp_frobeniusKernelIterateFrobenius`
+* {forward}`TauCeti.WittGroup.truncation`, {forward}`TauCeti.WittGroup.verschiebung`: the maps $`r`
+  and $`v` between Witt groups; on points they are {name}`TruncatedWittVector.truncate` and
+  {name}`TruncatedWittVector.verschiebung`
+  ({forward}`TauCeti.WittGroup.toAdd_pointsMulEquiv_mapDomain_truncation`,
+  {forward}`TauCeti.WittGroup.toAdd_pointsMulEquiv_mapDomain_verschiebung`).
+* {forward}`TauCeti.WittGroup.iterateVerschiebung`: the iterated Verschiebung $`v^k`, which on
+  points is {name}`TruncatedWittVector.iterateVerschiebung`
+  ({forward}`TauCeti.WittGroup.toAdd_pointsMulEquiv_mapDomain_iterateVerschiebung`). The
+  Verschiebung $`v` is its case $`k = 1` ({forward}`TauCeti.WittGroup.iterateVerschiebung_one`), and
+  {forward}`TauCeti.WittGroup.iterateVerschiebung_zero` and
+  {forward}`TauCeti.WittGroup.iterateVerschiebung_succ` give $`v^0 = 1` and
+  $`v^{k+1} = v \circ v^k`.
+* {forward}`TauCeti.WittGroup.truncation_comp_verschiebung`: $`r \circ v = v \circ r`.
+* {forward}`TauCeti.WittGroup.truncation_comp_iterateVerschiebung_eq_unit_comp_counit`:
+  $`r \circ v^k : W_n \to W_k` is trivial.
+* {forward}`TauCeti.WittGroup.frobeniusKernelTruncation`,
+  {forward}`TauCeti.WittGroup.frobeniusKernelVerschiebung`,
+  {forward}`TauCeti.WittGroup.frobeniusKernelInclusion`,
+  {forward}`TauCeti.WittGroup.frobeniusKernelIterateFrobenius`,
+  {forward}`TauCeti.WittGroup.frobeniusKernelIterateVerschiebung`: the maps $`r`, $`v`, $`i`, $`f`
+  and $`v^k` between finite Witt groups, with their action on the classes of functions on $`W_n`
+  ({forward}`TauCeti.WittGroup.frobeniusKernelTruncation_hom_mk` and its siblings).
+* {forward}`TauCeti.WittGroup.mkQuotient_comp_frobeniusKernelInclusion_comp_frobeniusKernelIterateFrobenius`
   and
-  `TauCeti.WittGroup.mkQuotient_comp_frobeniusKernelIterateFrobenius_comp_frobeniusKernelInclusion`:
-  `i ∘ f = F^k` and `f ∘ i = F^k`.
+  {forward}`TauCeti.WittGroup.mkQuotient_comp_frobeniusKernelIterateFrobenius_comp_frobeniusKernelInclusion`:
+  $`i \circ f = F^k` and $`f \circ i = F^k`.
 
 ## References
 
-* R. Pink, *Finite group schemes*, lecture course WS 2004/05, ETH Zürich lecture notes, §22,
-  <https://people.math.ethz.ch/~pink/ftp/FGS/CompleteNotes.pdf>.
-* M. Demazure, *Lectures on p-divisible groups*, Lecture Notes in Mathematics 302, Springer,
+* R. Pink, _Finite group schemes_, lecture course WS 2004/05, ETH Zürich lecture notes, §22,
+  {url}`https://people.math.ethz.ch/~pink/ftp/FGS/CompleteNotes.pdf`.
+* M. Demazure, _Lectures on p-divisible groups_, Lecture Notes in Mathematics 302, Springer,
   1972, Chapter III, §1.
 -/
 
@@ -98,8 +106,8 @@ section Truncation
 
 variable {n m : ℕ}
 
-/-- The coordinate algebra map `X_i ↦ X_i` from `W_n` to `W_m`, for `n ≤ m`. It underlies the
-truncation `TauCeti.WittGroup.truncation`. -/
+/-- The coordinate algebra map $`X_i \mapsto X_i` from $`W_n` to $`W_m`, for $`n \le m`. It
+underlies the truncation {forward}`TauCeti.WittGroup.truncation`. -/
 private def truncationAlgHom (h : n ≤ m) :
     coordinateHopfAlgebra p n R →ₐ[R] coordinateHopfAlgebra p m R :=
   (aeval fun i ↦ coordinateAlgEquiv p m R (X (Fin.castLE h i))).comp
@@ -116,8 +124,8 @@ private theorem counitAlgHom_comp_truncationAlgHom (h : n ≤ m) :
   refine coordinateHopfAlgebra_algHom_ext p n R fun i ↦ ?_
   simp [truncationAlgHom_X]
 
-/-- The coordinate map `X_i ↦ X_i` is compatible with the comultiplications: truncating a sum of
-Witt vectors is the sum of the truncations. -/
+/-- The coordinate map $`X_i \mapsto X_i` is compatible with the comultiplications: truncating a sum
+of Witt vectors is the sum of the truncations. -/
 private theorem map_comp_comul_truncationAlgHom (h : n ≤ m) :
     (Algebra.TensorProduct.map (truncationAlgHom p R h) (truncationAlgHom p R h)).comp
         (Bialgebra.comulAlgHom R (coordinateHopfAlgebra p n R)) =
@@ -128,15 +136,15 @@ private theorem map_comp_comul_truncationAlgHom (h : n ≤ m) :
     rw [← TruncatedWittVector.coeff_truncate h, map_add]
     congr 2 <;> ext j <;> simp
 
-/-- **The truncation `r : W_m → W_n`** of Witt vector groups, for `n ≤ m`, as a morphism of
-coordinate Hopf algebras from `W_n` to `W_m`: it sends each coordinate `X_i` of `W_n` to the
-coordinate `X_i` of `W_m`. On `A`-points it forgets the Witt coordinates of index at least `n`
-(`TauCeti.WittGroup.toAdd_pointsMulEquiv_mapDomain_truncation`). -/
+/-- *The truncation $`r : W_m \to W_n`* of Witt vector groups, for $`n \le m`, as a morphism of
+coordinate Hopf algebras from $`W_n` to $`W_m`: it sends each coordinate $`X_i` of $`W_n` to the
+coordinate $`X_i` of $`W_m`. On $`A`-points it forgets the Witt coordinates of index at least
+{lean}`n` ({forward}`TauCeti.WittGroup.toAdd_pointsMulEquiv_mapDomain_truncation`). -/
 def truncation (h : n ≤ m) : coordinateHopfAlgebra p n R ⟶ coordinateHopfAlgebra p m R :=
   _root_.CommHopfAlgCat.ofHom <| BialgHom.ofAlgHom (truncationAlgHom p R h)
     (counitAlgHom_comp_truncationAlgHom p R h) (map_comp_comul_truncationAlgHom p R h)
 
-/-- The truncation sends the coordinate `X_i` of `W_n` to the coordinate `X_i` of `W_m`. -/
+/-- The truncation sends the coordinate $`X_i` of $`W_n` to the coordinate $`X_i` of $`W_m`. -/
 @[simp]
 theorem truncation_hom_X (h : n ≤ m) (i : Fin n) :
     (truncation p R h).hom (coordinateAlgEquiv p n R (X i)) =
@@ -148,14 +156,14 @@ theorem truncation_hom_X (h : n ≤ m) (i : Fin n) :
 theorem truncation_refl : truncation p R (le_refl n) = 𝟙 _ :=
   coordinateHopfAlgebra_hom_ext p n R fun i ↦ by simp
 
-/-- Truncations compose: truncating from `W_k` to `W_m` and then to `W_n` is truncating from
-`W_k` to `W_n`. -/
+/-- Truncations compose: truncating from $`W_k` to $`W_m` and then to $`W_n` is truncating from
+$`W_k` to $`W_n`. -/
 @[reassoc (attr := simp)]
 theorem truncation_comp_truncation {k : ℕ} (h : n ≤ m) (h' : m ≤ k) :
     truncation p R h ≫ truncation p R h' = truncation p R (h.trans h') :=
   coordinateHopfAlgebra_hom_ext p n R fun i ↦ by simp
 
-/-- On coordinate polynomials, the truncation renames the coordinates along `Fin.castLE h`. -/
+/-- On coordinate polynomials, the truncation renames the coordinates along {lean}`Fin.castLE h`. -/
 private theorem truncation_hom_comp_coordinateAlgEquiv (h : n ≤ m) :
     ((truncation p R h).hom : coordinateHopfAlgebra p n R →ₐ[R] coordinateHopfAlgebra p m R).comp
         (coordinateAlgEquiv p n R).toAlgHom =
@@ -167,8 +175,8 @@ private theorem truncation_hom_coordinateAlgEquiv (h : n ≤ m) (q : MvPolynomia
       coordinateAlgEquiv p m R (rename (Fin.castLE h) q) :=
   AlgHom.congr_fun (truncation_hom_comp_coordinateAlgEquiv p R h) q
 
-/-- The coordinate map of the truncation `r : W_m → W_n` is injective: it renames the
-coordinates along the injection `Fin.castLE h`, so the truncation is an epimorphism. -/
+/-- The coordinate map of the truncation $`r : W_m \to W_n` is injective: it renames the
+coordinates along the injection {lean}`Fin.castLE h`, so the truncation is an epimorphism. -/
 theorem truncation_injective (h : n ≤ m) : Function.Injective (truncation p R h).hom := by
   intro a b hab
   obtain ⟨q, rfl⟩ := (coordinateAlgEquiv p n R).surjective a
@@ -177,11 +185,11 @@ theorem truncation_injective (h : n ≤ m) : Function.Injective (truncation p R 
   exact congrArg _ <| rename_injective _ (Fin.castLE_injective h)
     ((coordinateAlgEquiv p m R).injective hab)
 
-/-- **The truncation on points.** On an `A`-point of `W_m`, the truncation `r : W_m → W_n` is the
-truncation of truncated Witt vectors.
+/-- *The truncation on points.* On an {lean}`A`-point of $`W_m`, the truncation $`r : W_m \to W_n`
+is the truncation of truncated Witt vectors.
 
-This is not a `simp` lemma: the `@[simp]` lemma `BialgHom.mapDomain_apply` already rewrites its
-left-hand side. -/
+This is not a {tactic}`simp` lemma: the {attr}`@[simp]` lemma {name}`BialgHom.mapDomain_apply`
+already rewrites its left-hand side. -/
 theorem toAdd_pointsMulEquiv_mapDomain_truncation {A : Type v} [CommRing A] [Algebra R A]
     (h : n ≤ m) (F : WithConv (coordinateHopfAlgebra p m R →ₐ[R] A)) :
     (pointsMulEquiv (BialgHom.mapDomain (truncation p R h).hom F)).toAdd =
@@ -195,9 +203,9 @@ section IterateVerschiebung
 
 variable (n k : ℕ)
 
-/-- The coordinate algebra map from `W_{n+k}` to `W_n` sending `X_j` to `0` for `j < k` and
-`X_{i+k}` to `X_i`. It underlies the iterated Verschiebung
-`TauCeti.WittGroup.iterateVerschiebung`. -/
+/-- The coordinate algebra map from $`W_{n+k}` to $`W_n` sending $`X_j` to $`0` for $`j < k` and
+$`X_{i+k}` to $`X_i`. It underlies the iterated Verschiebung
+{forward}`TauCeti.WittGroup.iterateVerschiebung`. -/
 private def iterateVerschiebungAlgHom :
     coordinateHopfAlgebra p (n + k) R →ₐ[R] coordinateHopfAlgebra p n R :=
   (aeval fun j : Fin (n + k) ↦
@@ -256,30 +264,30 @@ private theorem map_comp_comul_iterateVerschiebungAlgHom :
       rw [TruncatedWittVector.iterateVerschiebung_coeff_addNat, iterateVerschiebungAlgHom_X_addNat,
         Bialgebra.comulAlgHom_apply, coordinateHopfAlgebra_comul_X]
 
-/-- **The iterated Verschiebung `v^k : W_n → W_{n+k}`** of Witt vector groups, as a morphism of
-coordinate Hopf algebras from `W_{n+k}` to `W_n`: it sends the coordinates `X_j` with `j < k` to
-`0` and `X_{i+k}` to `X_i`. On `A`-points it inserts `k` zero Witt coordinates,
-`(a_0, …, a_{n-1}) ↦ (0, …, 0, a_0, …, a_{n-1})`
-(`TauCeti.WittGroup.toAdd_pointsMulEquiv_mapDomain_iterateVerschiebung`). -/
+/-- *The iterated Verschiebung $`v^k : W_n \to W_{n+k}`* of Witt vector groups, as a morphism of
+coordinate Hopf algebras from $`W_{n+k}` to $`W_n`: it sends the coordinates $`X_j` with $`j < k` to
+$`0` and $`X_{i+k}` to $`X_i`. On $`A`-points it inserts {lean}`k` zero Witt coordinates,
+$`(a_0, \ldots, a_{n-1}) \mapsto (0, \ldots, 0, a_0, \ldots, a_{n-1})`
+({forward}`TauCeti.WittGroup.toAdd_pointsMulEquiv_mapDomain_iterateVerschiebung`). -/
 def iterateVerschiebung : coordinateHopfAlgebra p (n + k) R ⟶ coordinateHopfAlgebra p n R :=
   _root_.CommHopfAlgCat.ofHom <| BialgHom.ofAlgHom (iterateVerschiebungAlgHom p R n k)
     (counitAlgHom_comp_iterateVerschiebungAlgHom p R n k)
     (map_comp_comul_iterateVerschiebungAlgHom p R n k)
 
-/-- The iterated Verschiebung `v^k` kills the coordinates `X_j` of `W_{n+k}` with `j < k`. -/
+/-- The iterated Verschiebung $`v^k` kills the coordinates $`X_j` of $`W_{n+k}` with $`j < k`. -/
 theorem iterateVerschiebung_hom_X_of_lt (j : Fin (n + k)) (hj : (j : ℕ) < k) :
     (iterateVerschiebung p R n k).hom (coordinateAlgEquiv p (n + k) R (X j)) = 0 :=
   iterateVerschiebungAlgHom_X_of_lt p R n k j hj
 
-/-- The iterated Verschiebung `v^k` sends the coordinate `X_{i+k}` of `W_{n+k}` to the coordinate
-`X_i` of `W_n`. -/
+/-- The iterated Verschiebung $`v^k` sends the coordinate $`X_{i+k}` of $`W_{n+k}` to the coordinate
+$`X_i` of $`W_n`. -/
 @[simp]
 theorem iterateVerschiebung_hom_X_addNat (i : Fin n) :
     (iterateVerschiebung p R n k).hom (coordinateAlgEquiv p (n + k) R (X (i.addNat k))) =
       coordinateAlgEquiv p n R (X i) :=
   iterateVerschiebungAlgHom_X_addNat p R n k i
 
-/-- On coordinate polynomials renamed along `Fin.addNat`, the iterated Verschiebung undoes the
+/-- On coordinate polynomials renamed along {name}`Fin.addNat`, the iterated Verschiebung undoes the
 renaming. -/
 private theorem iterateVerschiebung_hom_comp_coordinateAlgEquiv_comp_rename :
     ((iterateVerschiebung p R n k).hom :
@@ -288,7 +296,7 @@ private theorem iterateVerschiebung_hom_comp_coordinateAlgEquiv_comp_rename :
       (coordinateAlgEquiv p n R).toAlgHom :=
   algHom_ext fun i ↦ by simp
 
-/-- The coordinate map of the iterated Verschiebung `v^k : W_n → W_{n+k}` is surjective: the
+/-- The coordinate map of the iterated Verschiebung $`v^k : W_n \to W_{n+k}` is surjective: the
 iterated Verschiebung is a closed immersion. -/
 theorem iterateVerschiebung_surjective : Function.Surjective (iterateVerschiebung p R n k).hom := by
   intro y
@@ -296,11 +304,11 @@ theorem iterateVerschiebung_surjective : Function.Surjective (iterateVerschiebun
   exact ⟨coordinateAlgEquiv p (n + k) R (rename (Fin.addNat · k) q),
     AlgHom.congr_fun (iterateVerschiebung_hom_comp_coordinateAlgEquiv_comp_rename p R n k) q⟩
 
-/-- **The iterated Verschiebung on points.** On an `A`-point of `W_n`, the iterated Verschiebung
-`v^k : W_n → W_{n+k}` is the iterated Verschiebung of truncated Witt vectors.
+/-- *The iterated Verschiebung on points.* On an {lean}`A`-point of $`W_n`, the iterated
+Verschiebung $`v^k : W_n \to W_{n+k}` is the iterated Verschiebung of truncated Witt vectors.
 
-This is not a `simp` lemma: the `@[simp]` lemma `BialgHom.mapDomain_apply` already rewrites its
-left-hand side. -/
+This is not a {tactic}`simp` lemma: the {attr}`@[simp]` lemma {name}`BialgHom.mapDomain_apply`
+already rewrites its left-hand side. -/
 theorem toAdd_pointsMulEquiv_mapDomain_iterateVerschiebung {A : Type v} [CommRing A]
     [Algebra R A] (F : WithConv (coordinateHopfAlgebra p n R →ₐ[R] A)) :
     (pointsMulEquiv (BialgHom.mapDomain (iterateVerschiebung p R n k).hom F)).toAdd =
@@ -312,8 +320,9 @@ theorem toAdd_pointsMulEquiv_mapDomain_iterateVerschiebung {A : Type v} [CommRin
       TruncatedWittVector.iterateVerschiebung_coeff_of_lt _ _ _ _ hj]
   | haddNat i => simp
 
-/-- The composite `r ∘ v^k : W_n → W_{n+k} → W_k` of the iterated Verschiebung and the truncation
-is the trivial homomorphism: `v^k` inserts `k` zero Witt coordinates, which `r` keeps. -/
+/-- The composite $`r \circ v^k : W_n \to W_{n+k} \to W_k` of the iterated Verschiebung and the
+truncation is the trivial homomorphism: $`v^k` inserts {lean}`k` zero Witt coordinates, which $`r`
+keeps. -/
 theorem truncation_comp_iterateVerschiebung_eq_unit_comp_counit :
     truncation p R (Nat.le_add_left k n) ≫ iterateVerschiebung p R n k =
       _root_.CommHopfAlgCat.ofHom
@@ -327,43 +336,44 @@ section Verschiebung
 
 variable (n : ℕ)
 
-/-- **The Verschiebung `v : W_n → W_{n+1}`** of Witt vector groups, the iterated Verschiebung
-`TauCeti.WittGroup.iterateVerschiebung` with `k = 1`, as a morphism of coordinate Hopf algebras
-from `W_{n+1}` to `W_n`: it sends the coordinate `X_0` to `0` and `X_{i+1}` to `X_i`. On
-`A`-points it is the Verschiebung `(a_0, …, a_{n-1}) ↦ (0, a_0, …, a_{n-1})` of truncated Witt
-vectors (`TauCeti.WittGroup.toAdd_pointsMulEquiv_mapDomain_verschiebung`). -/
+/-- *The Verschiebung $`v : W_n \to W_{n+1}`* of Witt vector groups, the iterated Verschiebung
+{name}`TauCeti.WittGroup.iterateVerschiebung` with $`k = 1`, as a morphism of coordinate Hopf
+algebras from $`W_{n+1}` to $`W_n`: it sends the coordinate $`X_0` to $`0` and $`X_{i+1}` to $`X_i`.
+On $`A`-points it is the Verschiebung $`(a_0, \ldots, a_{n-1}) \mapsto (0, a_0, \ldots, a_{n-1})` of
+truncated Witt vectors ({forward}`TauCeti.WittGroup.toAdd_pointsMulEquiv_mapDomain_verschiebung`).
+-/
 def verschiebung : coordinateHopfAlgebra p (n + 1) R ⟶ coordinateHopfAlgebra p n R :=
   iterateVerschiebung p R n 1
 
-/-- The iterated Verschiebung `v^1` is the Verschiebung `v`. -/
+/-- The iterated Verschiebung $`v^1` is the Verschiebung $`v`. -/
 @[simp]
 theorem iterateVerschiebung_one : iterateVerschiebung p R n 1 = verschiebung p R n :=
   (rfl)
 
-/-- The Verschiebung kills the coordinate `X_0` of `W_{n+1}`. -/
+/-- The Verschiebung kills the coordinate $`X_0` of $`W_{n+1}`. -/
 @[simp]
 theorem verschiebung_hom_X_zero :
     (verschiebung p R n).hom (coordinateAlgEquiv p (n + 1) R (X 0)) = 0 :=
   iterateVerschiebung_hom_X_of_lt p R n 1 0 Nat.one_pos
 
-/-- The Verschiebung sends the coordinate `X_{i+1}` of `W_{n+1}` to the coordinate `X_i` of
-`W_n`. -/
+/-- The Verschiebung sends the coordinate $`X_{i+1}` of $`W_{n+1}` to the coordinate $`X_i` of
+$`W_n`. -/
 @[simp]
 theorem verschiebung_hom_X_succ (i : Fin n) :
     (verschiebung p R n).hom (coordinateAlgEquiv p (n + 1) R (X i.succ)) =
       coordinateAlgEquiv p n R (X i) :=
   iterateVerschiebung_hom_X_addNat p R n 1 i
 
-/-- The coordinate map of the Verschiebung `v : W_n → W_{n+1}` is surjective, since each
-coordinate `X_i` of `W_n` is the image of `X_{i+1}`: the Verschiebung is a closed immersion. -/
+/-- The coordinate map of the Verschiebung $`v : W_n \to W_{n+1}` is surjective, since each
+coordinate $`X_i` of $`W_n` is the image of $`X_{i+1}`: the Verschiebung is a closed immersion. -/
 theorem verschiebung_surjective : Function.Surjective (verschiebung p R n).hom :=
   iterateVerschiebung_surjective p R n 1
 
-/-- **The Verschiebung on points.** On an `A`-point of `W_n`, the Verschiebung
-`v : W_n → W_{n+1}` is the Verschiebung of truncated Witt vectors.
+/-- *The Verschiebung on points.* On an {lean}`A`-point of $`W_n`, the Verschiebung
+$`v : W_n \to W_{n+1}` is the Verschiebung of truncated Witt vectors.
 
-This is not a `simp` lemma: the `@[simp]` lemma `BialgHom.mapDomain_apply` already rewrites its
-left-hand side. -/
+This is not a {tactic}`simp` lemma: the {attr}`@[simp]` lemma {name}`BialgHom.mapDomain_apply`
+already rewrites its left-hand side. -/
 theorem toAdd_pointsMulEquiv_mapDomain_verschiebung {A : Type v} [CommRing A] [Algebra R A]
     (F : WithConv (coordinateHopfAlgebra p n R →ₐ[R] A)) :
     (pointsMulEquiv (BialgHom.mapDomain (verschiebung p R n).hom F)).toAdd =
@@ -371,9 +381,9 @@ theorem toAdd_pointsMulEquiv_mapDomain_verschiebung {A : Type v} [CommRing A] [A
   ext j
   cases j using Fin.cases <;> simp
 
-/-- **Truncation commutes with Verschiebung**: `r ∘ v = v ∘ r` as maps `W_{m} → W_{n+1}`, for
-`n ≤ m`. For `m = n + 1` both sides are the Verschiebung endomorphism
-`(a_0, …, a_n) ↦ (0, a_0, …, a_{n-1})` of `W_{n+1}`. -/
+/-- *Truncation commutes with Verschiebung*: $`r \circ v = v \circ r` as maps $`W_m \to W_{n+1}`,
+for $`n \le m`. For $`m = n + 1` both sides are the Verschiebung endomorphism
+$`(a_0, \ldots, a_n) \mapsto (0, a_0, \ldots, a_{n-1})` of $`W_{n+1}`. -/
 @[reassoc]
 theorem truncation_comp_verschiebung {m : ℕ} (h : n ≤ m) :
     truncation p R (Nat.succ_le_succ h) ≫ verschiebung p R m =
@@ -381,13 +391,13 @@ theorem truncation_comp_verschiebung {m : ℕ} (h : n ≤ m) :
   coordinateHopfAlgebra_hom_ext p (n + 1) R fun j ↦ by
     cases j using Fin.cases <;> simp
 
-/-- The iterated Verschiebung `v^0` is the identity. -/
+/-- The iterated Verschiebung $`v^0` is the identity. -/
 @[simp]
 theorem iterateVerschiebung_zero : iterateVerschiebung p R n 0 = 𝟙 _ :=
   coordinateHopfAlgebra_hom_ext p n R fun i ↦ by
     simpa using iterateVerschiebung_hom_X_addNat p R n 0 i
 
-/-- The iterated Verschiebung satisfies `v^{k+1} = v ∘ v^k : W_n → W_{n+k} → W_{n+k+1}`. -/
+/-- The iterated Verschiebung satisfies $`v^{k+1} = v \circ v^k : W_n \to W_{n+k} \to W_{n+k+1}`. -/
 theorem iterateVerschiebung_succ (k : ℕ) :
     iterateVerschiebung p R n (k + 1) = verschiebung p R (n + k) ≫ iterateVerschiebung p R n k :=
   coordinateHopfAlgebra_hom_ext p (n + k + 1) R fun j ↦ by
@@ -409,13 +419,14 @@ section Frobenius
 
 variable [CharP R p] {n : ℕ}
 
-/-- The truncation commutes with the iterated Frobenius: `F^k ∘ r = r ∘ F^k`. -/
+/-- The truncation commutes with the iterated Frobenius: $`F^k \circ r = r \circ F^k`. -/
 @[reassoc]
 theorem iterateFrobenius_comp_truncation {m : ℕ} (h : n ≤ m) (k : ℕ) :
     iterateFrobenius p n R k ≫ truncation p R h = truncation p R h ≫ iterateFrobenius p m R k :=
   coordinateHopfAlgebra_hom_ext p n R fun i ↦ by simp
 
-/-- The iterated Verschiebung commutes with the iterated Frobenius: `F^l ∘ v^k = v^k ∘ F^l`. -/
+/-- The iterated Verschiebung commutes with the iterated Frobenius:
+$`F^l \circ v^k = v^k \circ F^l`. -/
 @[reassoc]
 theorem iterateFrobenius_comp_iterateVerschiebung (k l : ℕ) :
     iterateFrobenius p (n + k) R l ≫ iterateVerschiebung p R n k =
@@ -426,7 +437,7 @@ theorem iterateFrobenius_comp_iterateVerschiebung (k l : ℕ) :
       simp [iterateVerschiebung_hom_X_of_lt p R n k j hj, Fact.out (p := p.Prime) |>.ne_zero]
     | haddNat i => simp
 
-/-- The Verschiebung commutes with the iterated Frobenius: `F^k ∘ v = v ∘ F^k`. -/
+/-- The Verschiebung commutes with the iterated Frobenius: $`F^k \circ v = v \circ F^k`. -/
 @[reassoc]
 theorem iterateFrobenius_comp_verschiebung (k : ℕ) :
     iterateFrobenius p (n + 1) R k ≫ verschiebung p R n =
@@ -441,10 +452,10 @@ variable [CharP R p]
 
 open _root_.CommHopfAlgCat _root_.TauCeti.CommHopfAlgCat
 
-/-- **The truncation `r : W_{n'}^m → W_n^m`** of finite Witt groups, for `n ≤ n'`: the
-restriction of the truncation `TauCeti.WittGroup.truncation`, as a morphism of coordinate Hopf
-algebras from `W_n^m` to `W_{n'}^m`
-(`TauCeti.WittGroup.mkQuotient_comp_frobeniusKernelTruncation`). -/
+/-- *The truncation $`r : W_{n'}^m \to W_n^m`* of finite Witt groups, for $`n \le n'`: the
+restriction of the truncation {name}`TauCeti.WittGroup.truncation`, as a morphism of coordinate Hopf
+algebras from $`W_n^m` to $`W_{n'}^m`
+({forward}`TauCeti.WittGroup.mkQuotient_comp_frobeniusKernelTruncation`). -/
 def frobeniusKernelTruncation {n n' : ℕ} (h : n ≤ n') (m : ℕ) :
     frobeniusKernelHopfAlgebra p n R m ⟶ frobeniusKernelHopfAlgebra p n' R m :=
   quotientMap _ _ (truncation p R h) <| by
@@ -452,13 +463,13 @@ def frobeniusKernelTruncation {n n' : ℕ} (h : n ≤ n') (m : ℕ) :
     exact kernelHopfIdeal_comp_le _ _
 
 /-- The truncation of finite Witt groups is the restriction of the truncation of Witt groups:
-`ι ∘ r = r ∘ ι` for the inclusions `ι : W_n^m ↪ W_n`. -/
+$`\iota \circ r = r \circ \iota` for the inclusions $`\iota : W_n^m \hookrightarrow W_n`. -/
 @[reassoc (attr := simp)]
 theorem mkQuotient_comp_frobeniusKernelTruncation {n n' : ℕ} (h : n ≤ n') (m : ℕ) :
     mkQuotient _ _ ≫ frobeniusKernelTruncation p R h m = truncation p R h ≫ mkQuotient _ _ :=
   mkQuotient_comp_quotientMap _ _ _ _
 
-/-- The truncation of finite Witt groups sends the class of a function on `W_n` to the class of
+/-- The truncation of finite Witt groups sends the class of a function on $`W_n` to the class of
 its pullback along the truncation. -/
 @[simp]
 theorem frobeniusKernelTruncation_hom_mk {n n' : ℕ} (h : n ≤ n') (m : ℕ)
@@ -485,25 +496,26 @@ theorem frobeniusKernelTruncation_comp_frobeniusKernelTruncation {n n' n'' : ℕ
   ext1
   simp
 
-/-- **The iterated Verschiebung `v^k : W_n^m → W_{n+k}^m`** of finite Witt groups: the restriction
-of the iterated Verschiebung `TauCeti.WittGroup.iterateVerschiebung`, as a morphism of coordinate
-Hopf algebras from `W_{n+k}^m` to `W_n^m`
-(`TauCeti.WittGroup.mkQuotient_comp_frobeniusKernelIterateVerschiebung`). -/
+/-- *The iterated Verschiebung $`v^k : W_n^m \to W_{n+k}^m`* of finite Witt groups: the restriction
+of the iterated Verschiebung {name}`TauCeti.WittGroup.iterateVerschiebung`, as a morphism of
+coordinate Hopf algebras from $`W_{n+k}^m` to $`W_n^m`
+({forward}`TauCeti.WittGroup.mkQuotient_comp_frobeniusKernelIterateVerschiebung`). -/
 def frobeniusKernelIterateVerschiebung (n k m : ℕ) :
     frobeniusKernelHopfAlgebra p (n + k) R m ⟶ frobeniusKernelHopfAlgebra p n R m :=
   quotientMap _ _ (iterateVerschiebung p R n k) <| by
     rw [← kernelHopfIdeal_comp, iterateFrobenius_comp_iterateVerschiebung]
     exact kernelHopfIdeal_comp_le _ _
 
-/-- The iterated Verschiebung of finite Witt groups is the restriction of the iterated
-Verschiebung of Witt groups: `ι ∘ v^k = v^k ∘ ι` for the inclusions `ι : W_n^m ↪ W_n`. -/
+/-- The iterated Verschiebung of finite Witt groups is the restriction of the iterated Verschiebung
+of Witt groups: $`\iota \circ v^k = v^k \circ \iota` for the inclusions
+$`\iota : W_n^m \hookrightarrow W_n`. -/
 @[reassoc (attr := simp)]
 theorem mkQuotient_comp_frobeniusKernelIterateVerschiebung (n k m : ℕ) :
     mkQuotient _ _ ≫ frobeniusKernelIterateVerschiebung p R n k m =
       iterateVerschiebung p R n k ≫ mkQuotient _ _ :=
   mkQuotient_comp_quotientMap _ _ _ _
 
-/-- The iterated Verschiebung of finite Witt groups sends the class of a function on `W_{n+k}` to
+/-- The iterated Verschiebung of finite Witt groups sends the class of a function on $`W_{n+k}` to
 the class of its pullback along the iterated Verschiebung. -/
 @[simp]
 theorem frobeniusKernelIterateVerschiebung_hom_mk (n k m : ℕ)
@@ -514,34 +526,35 @@ theorem frobeniusKernelIterateVerschiebung_hom_mk (n k m : ℕ)
         ((iterateVerschiebung p R n k).hom y) :=
   quotientMap_mk _ _ _ _ y
 
-/-- The coordinate map of the iterated Verschiebung `v^k : W_n^m → W_{n+k}^m` of finite Witt
+/-- The coordinate map of the iterated Verschiebung $`v^k : W_n^m \to W_{n+k}^m` of finite Witt
 groups is surjective: it is a closed immersion. -/
 theorem frobeniusKernelIterateVerschiebung_surjective (n k m : ℕ) :
     Function.Surjective (frobeniusKernelIterateVerschiebung p R n k m).hom :=
   quotientMap_surjective _ _ _ _ (iterateVerschiebung_surjective p R n k)
 
-/-- **The Verschiebung `v : W_n^m → W_{n+1}^m`** of finite Witt groups: the iterated
-Verschiebung `TauCeti.WittGroup.frobeniusKernelIterateVerschiebung` with `k = 1`, which restricts
-the Verschiebung `TauCeti.WittGroup.verschiebung`, as a morphism of coordinate Hopf algebras from
-`W_{n+1}^m` to `W_n^m` (`TauCeti.WittGroup.mkQuotient_comp_frobeniusKernelVerschiebung`). -/
+/-- *The Verschiebung $`v : W_n^m \to W_{n+1}^m`* of finite Witt groups: the iterated Verschiebung
+{name}`TauCeti.WittGroup.frobeniusKernelIterateVerschiebung` with $`k = 1`, which restricts the
+Verschiebung {name}`TauCeti.WittGroup.verschiebung`, as a morphism of coordinate Hopf algebras from
+$`W_{n+1}^m` to $`W_n^m` ({forward}`TauCeti.WittGroup.mkQuotient_comp_frobeniusKernelVerschiebung`).
+-/
 def frobeniusKernelVerschiebung (n m : ℕ) :
     frobeniusKernelHopfAlgebra p (n + 1) R m ⟶ frobeniusKernelHopfAlgebra p n R m :=
   frobeniusKernelIterateVerschiebung p R n 1 m
 
-/-- The iterated Verschiebung `v^1` of finite Witt groups is the Verschiebung `v`. -/
+/-- The iterated Verschiebung $`v^1` of finite Witt groups is the Verschiebung $`v`. -/
 @[simp]
 theorem frobeniusKernelIterateVerschiebung_one (n m : ℕ) :
     frobeniusKernelIterateVerschiebung p R n 1 m = frobeniusKernelVerschiebung p R n m :=
   (rfl)
 
 /-- The Verschiebung of finite Witt groups is the restriction of the Verschiebung of Witt
-groups: `ι ∘ v = v ∘ ι` for the inclusions `ι : W_n^m ↪ W_n`. -/
+groups: $`\iota \circ v = v \circ \iota` for the inclusions $`\iota : W_n^m \hookrightarrow W_n`. -/
 @[reassoc (attr := simp)]
 theorem mkQuotient_comp_frobeniusKernelVerschiebung (n m : ℕ) :
     mkQuotient _ _ ≫ frobeniusKernelVerschiebung p R n m = verschiebung p R n ≫ mkQuotient _ _ :=
   mkQuotient_comp_frobeniusKernelIterateVerschiebung p R n 1 m
 
-/-- The Verschiebung of finite Witt groups sends the class of a function on `W_{n+1}` to the class
+/-- The Verschiebung of finite Witt groups sends the class of a function on $`W_{n+1}` to the class
 of its pullback along the Verschiebung. -/
 @[simp]
 theorem frobeniusKernelVerschiebung_hom_mk (n m : ℕ) (y : coordinateHopfAlgebra p (n + 1) R) :
@@ -551,14 +564,14 @@ theorem frobeniusKernelVerschiebung_hom_mk (n m : ℕ) (y : coordinateHopfAlgebr
         ((verschiebung p R n).hom y) :=
   frobeniusKernelIterateVerschiebung_hom_mk p R n 1 m y
 
-/-- The coordinate map of the Verschiebung `v : W_n^m → W_{n+1}^m` of finite Witt groups is
-surjective: like the Verschiebung of Witt groups (`TauCeti.WittGroup.verschiebung_surjective`), it
-is a closed immersion. -/
+/-- The coordinate map of the Verschiebung $`v : W_n^m \to W_{n+1}^m` of finite Witt groups is
+surjective: like the Verschiebung of Witt groups
+({name}`TauCeti.WittGroup.verschiebung_surjective`), it is a closed immersion. -/
 theorem frobeniusKernelVerschiebung_surjective (n m : ℕ) :
     Function.Surjective (frobeniusKernelVerschiebung p R n m).hom :=
   frobeniusKernelIterateVerschiebung_surjective p R n 1 m
 
-/-- The iterated Verschiebung `v^0` of finite Witt groups is the identity. -/
+/-- The iterated Verschiebung $`v^0` of finite Witt groups is the identity. -/
 @[simp]
 theorem frobeniusKernelIterateVerschiebung_zero (n m : ℕ) :
     frobeniusKernelIterateVerschiebung p R n 0 m = 𝟙 _ := by
@@ -566,7 +579,7 @@ theorem frobeniusKernelIterateVerschiebung_zero (n m : ℕ) :
   exact (mkQuotient_comp_frobeniusKernelIterateVerschiebung p R n 0 m).trans (by simp)
 
 /-- The iterated Verschiebung of finite Witt groups satisfies
-`v^{k+1} = v ∘ v^k : W_n^m → W_{n+k}^m → W_{n+k+1}^m`. -/
+$`v^{k+1} = v \circ v^k : W_n^m \to W_{n+k}^m \to W_{n+k+1}^m`. -/
 theorem frobeniusKernelIterateVerschiebung_succ (n k m : ℕ) :
     frobeniusKernelIterateVerschiebung p R n (k + 1) m =
       frobeniusKernelVerschiebung p R (n + k) m ≫ frobeniusKernelIterateVerschiebung p R n k m := by
@@ -576,21 +589,22 @@ theorem frobeniusKernelIterateVerschiebung_succ (n k m : ℕ) :
       ← mkQuotient_comp_frobeniusKernelIterateVerschiebung,
       ← mkQuotient_comp_frobeniusKernelVerschiebung_assoc]
 
-/-- **The inclusion `i : W_n^m ↪ W_n^{m'}`** of finite Witt groups, for `m ≤ m'`, as a morphism
-of coordinate Hopf algebras from `W_n^{m'}` to `W_n^m`: it is compatible with the inclusions of
-both groups into `W_n` (`TauCeti.WittGroup.mkQuotient_comp_frobeniusKernelInclusion`). -/
+/-- *The inclusion $`i : W_n^m \hookrightarrow W_n^{m'}`* of finite Witt groups, for $`m \le m'`, as
+a morphism of coordinate Hopf algebras from $`W_n^{m'}` to $`W_n^m`: it is compatible with the
+inclusions of both groups into $`W_n`
+({forward}`TauCeti.WittGroup.mkQuotient_comp_frobeniusKernelInclusion`). -/
 def frobeniusKernelInclusion (n : ℕ) {m m' : ℕ} (h : m ≤ m') :
     frobeniusKernelHopfAlgebra p n R m' ⟶ frobeniusKernelHopfAlgebra p n R m :=
   quotientMapOfLe _ (kernelHopfIdeal_iterateFrobenius_antitone p n R h)
 
-/-- The inclusion of finite Witt groups commutes with their inclusions into `W_n`. -/
+/-- The inclusion of finite Witt groups commutes with their inclusions into $`W_n`. -/
 @[reassoc (attr := simp)]
 theorem mkQuotient_comp_frobeniusKernelInclusion (n : ℕ) {m m' : ℕ} (h : m ≤ m') :
     mkQuotient _ _ ≫ frobeniusKernelInclusion p R n h = mkQuotient _ _ :=
   mkQuotient_comp_quotientMapOfLe _ (kernelHopfIdeal_iterateFrobenius_antitone p n R h)
 
-/-- The inclusion of finite Witt groups sends the class of a function on `W_n` modulo `W_n^{m'}`
-to its class modulo `W_n^m`. -/
+/-- The inclusion of finite Witt groups sends the class of a function on $`W_n` modulo $`W_n^{m'}`
+to its class modulo $`W_n^m`. -/
 @[simp]
 theorem frobeniusKernelInclusion_hom_mk (n : ℕ) {m m' : ℕ} (h : m ≤ m')
     (y : coordinateHopfAlgebra p n R) :
@@ -605,8 +619,9 @@ theorem frobeniusKernelInclusion_refl (n m : ℕ) :
     frobeniusKernelInclusion p R n (le_refl m) = 𝟙 _ :=
   quotientMapOfLe_refl _ _
 
-/-- Inclusions of finite Witt groups compose: `W_n^m ↪ W_n^{m'} ↪ W_n^{m''}` is the inclusion
-`W_n^m ↪ W_n^{m''}`. -/
+/-- Inclusions of finite Witt groups compose:
+$`W_n^m \hookrightarrow W_n^{m'} \hookrightarrow W_n^{m''}` is the inclusion
+$`W_n^m \hookrightarrow W_n^{m''}`. -/
 @[reassoc (attr := simp)]
 theorem frobeniusKernelInclusion_comp_frobeniusKernelInclusion (n : ℕ) {m m' m'' : ℕ}
     (h : m ≤ m') (h' : m' ≤ m'') :
@@ -615,30 +630,30 @@ theorem frobeniusKernelInclusion_comp_frobeniusKernelInclusion (n : ℕ) {m m' m
   quotientMapOfLe_comp _ (kernelHopfIdeal_iterateFrobenius_antitone p n R h')
     (kernelHopfIdeal_iterateFrobenius_antitone p n R h)
 
-/-- The coordinate map of the inclusion `W_n^m ↪ W_n^{m'}` is surjective: the inclusion is a
-closed immersion. -/
+/-- The coordinate map of the inclusion $`W_n^m \hookrightarrow W_n^{m'}` is surjective: the
+inclusion is a closed immersion. -/
 theorem frobeniusKernelInclusion_surjective (n : ℕ) {m m' : ℕ} (h : m ≤ m') :
     Function.Surjective (frobeniusKernelInclusion p R n h).hom :=
   quotientMapOfLe_surjective _ (kernelHopfIdeal_iterateFrobenius_antitone p n R h)
 
-/-- **The Frobenius `f : W_n^{m+k} → W_n^m`** of finite Witt groups: the iterated Frobenius `F^k`
-of `W_n` maps `W_n^{m+k}` into `W_n^m`. As a morphism of coordinate Hopf algebras from `W_n^m`
-to `W_n^{m+k}`, it sends the class of each coordinate `X_i` to the class of `X_i^{p^k}`
-(`TauCeti.WittGroup.mkQuotient_comp_frobeniusKernelIterateFrobenius`). -/
+/-- *The Frobenius $`f : W_n^{m+k} \to W_n^m`* of finite Witt groups: the iterated Frobenius $`F^k`
+of $`W_n` maps $`W_n^{m+k}` into $`W_n^m`. As a morphism of coordinate Hopf algebras from $`W_n^m`
+to $`W_n^{m+k}`, it sends the class of each coordinate $`X_i` to the class of $`X_i^{p^k}`
+({forward}`TauCeti.WittGroup.mkQuotient_comp_frobeniusKernelIterateFrobenius`). -/
 def frobeniusKernelIterateFrobenius (n m k : ℕ) :
     frobeniusKernelHopfAlgebra p n R m ⟶ frobeniusKernelHopfAlgebra p n R (m + k) :=
   quotientMap _ _ (iterateFrobenius p n R k) <| by
     rw [← kernelHopfIdeal_comp, ← iterateFrobenius_add]
 
-/-- The Frobenius of finite Witt groups is the restriction of the iterated Frobenius of `W_n`:
-`ι ∘ f = F^k ∘ ι` for the inclusions `ι : W_n^m ↪ W_n`. -/
+/-- The Frobenius of finite Witt groups is the restriction of the iterated Frobenius of $`W_n`:
+$`\iota \circ f = F^k \circ \iota` for the inclusions $`\iota : W_n^m \hookrightarrow W_n`. -/
 @[reassoc (attr := simp)]
 theorem mkQuotient_comp_frobeniusKernelIterateFrobenius (n m k : ℕ) :
     mkQuotient _ _ ≫ frobeniusKernelIterateFrobenius p R n m k =
       iterateFrobenius p n R k ≫ mkQuotient _ _ :=
   mkQuotient_comp_quotientMap _ _ _ _
 
-/-- The Frobenius of finite Witt groups sends the class of a function on `W_n` to the class of its
+/-- The Frobenius of finite Witt groups sends the class of a function on $`W_n` to the class of its
 pullback along the iterated Frobenius. -/
 @[simp]
 theorem frobeniusKernelIterateFrobenius_hom_mk (n m k : ℕ) (y : coordinateHopfAlgebra p n R) :
@@ -648,15 +663,15 @@ theorem frobeniusKernelIterateFrobenius_hom_mk (n m k : ℕ) (y : coordinateHopf
         ((iterateFrobenius p n R k).hom y) :=
   quotientMap_mk _ _ _ _ y
 
-/-- The Frobenius `f : W_n^m → W_n^m` of exponent `0` is the identity. -/
+/-- The Frobenius $`f : W_n^m \to W_n^m` of exponent $`0` is the identity. -/
 @[simp]
 theorem frobeniusKernelIterateFrobenius_zero (n m : ℕ) :
     frobeniusKernelIterateFrobenius p R n m 0 = 𝟙 _ := by
   ext1
   simp
 
-/-- **`i ∘ f = F^k`**: the Frobenius `f : W_n^{m+k} → W_n^m` followed by the inclusion
-`i : W_n^m ↪ W_n^{m+k}` is the restriction of `F^k` to `W_n^{m+k}`. -/
+/-- *$`i \circ f = F^k`*: the Frobenius $`f : W_n^{m+k} \to W_n^m` followed by the inclusion
+$`i : W_n^m \hookrightarrow W_n^{m+k}` is the restriction of $`F^k` to $`W_n^{m+k}`. -/
 theorem mkQuotient_comp_frobeniusKernelInclusion_comp_frobeniusKernelIterateFrobenius
     (n m k : ℕ) :
     mkQuotient _ _ ≫ frobeniusKernelInclusion p R n (Nat.le_add_right m k) ≫
@@ -664,8 +679,8 @@ theorem mkQuotient_comp_frobeniusKernelInclusion_comp_frobeniusKernelIterateFrob
       iterateFrobenius p n R k ≫ mkQuotient _ _ := by
   simp
 
-/-- **`f ∘ i = F^k`**: the inclusion `i : W_n^m ↪ W_n^{m+k}` followed by the Frobenius
-`f : W_n^{m+k} → W_n^m` is the restriction of `F^k` to `W_n^m`. -/
+/-- *$`f \circ i = F^k`*: the inclusion $`i : W_n^m \hookrightarrow W_n^{m+k}` followed by the
+Frobenius $`f : W_n^{m+k} \to W_n^m` is the restriction of $`F^k` to $`W_n^m`. -/
 theorem mkQuotient_comp_frobeniusKernelIterateFrobenius_comp_frobeniusKernelInclusion
     (n m k : ℕ) :
     mkQuotient _ _ ≫ frobeniusKernelIterateFrobenius p R n m k ≫
@@ -673,7 +688,7 @@ theorem mkQuotient_comp_frobeniusKernelIterateFrobenius_comp_frobeniusKernelIncl
       iterateFrobenius p n R k ≫ mkQuotient _ _ := by
   simp
 
-/-- **`r ∘ v = v ∘ r`** on finite Witt groups: truncation commutes with Verschiebung. -/
+/-- *$`r \circ v = v \circ r`* on finite Witt groups: truncation commutes with Verschiebung. -/
 @[reassoc]
 theorem frobeniusKernelTruncation_comp_frobeniusKernelVerschiebung {n n' : ℕ} (h : n ≤ n')
     (m : ℕ) :
@@ -682,8 +697,8 @@ theorem frobeniusKernelTruncation_comp_frobeniusKernelVerschiebung {n n' : ℕ} 
   ext1
   simpa using truncation_comp_verschiebung_assoc p R n h _
 
-/-- The Verschiebung commutes with the inclusions of finite Witt groups, so the `W_n^m` form a
-direct system under `v` and `i`. -/
+/-- The Verschiebung commutes with the inclusions of finite Witt groups, so the $`W_n^m` form a
+direct system under $`v` and $`i`. -/
 @[reassoc]
 theorem frobeniusKernelInclusion_comp_frobeniusKernelVerschiebung (n : ℕ) {m m' : ℕ}
     (h : m ≤ m') :

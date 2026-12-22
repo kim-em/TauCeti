@@ -16,40 +16,42 @@ import TauCeti.Algebra.AlgebraicGroup.Solvable.Extension
 import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Reduction
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
 import TauCeti.RingTheory.TensorProduct.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semisimplicity of central quotients
 
-Let `f : G → Q` be a central isogeny of affine groups over a field. If `G` is semisimple, then so
-is `Q`. Applied to the projection of a semisimple group onto its adjoint quotient, or to
-`SLₙ → PGLₙ`, this shows that the target is semisimple.
+Let $`f : G \to Q` be a central isogeny of affine groups over a field. If $`G` is semisimple, then
+so is $`Q`. Applied to the projection of a semisimple group onto its adjoint quotient, or to
+$`\operatorname{SL}_n \to \operatorname{PGL}_n`, this shows that the target is semisimple.
 
-The coordinate morphism `O(Q) → O(G)` is injective, so smoothness and geometric connectedness
-pass from `G` to `Q`. The substance is the triviality of the solvable radical of `Q` over an
-algebraic closure. Over an algebraically closed field, this holds for a faithfully flat
-homomorphism with central kernel from a reduced finite-type group with trivial solvable radical;
-the homomorphism need not be finite. Let `S ⊆ Q` be connected, normal, smooth and solvable,
-with preimage `P ⊆ G`. The identity component `(P_red)°` of its reduction is a connected smooth
-subgroup of `G`. It is normal because
-conjugation by a rational point is an automorphism of `P_red`, and normality of reduced subgroups
-can be tested on rational points. It is solvable because it is an extension of a subgroup of `S`
-by a subgroup of the central kernel. Semisimplicity of `G` makes it trivial, so `P_red` is
-finite. Faithful flatness embeds `O(S)` into `O(P_red)`, so `S` is a finite connected reduced
-group, hence trivial.
+The coordinate morphism $`O(Q) \to O(G)` is injective, so smoothness and geometric connectedness
+pass from $`G` to $`Q`. The substance is the triviality of the solvable radical of $`Q` over an
+algebraic closure. Over an algebraically closed field, this holds for a faithfully flat homomorphism
+with central kernel from a reduced finite-type group with trivial solvable radical; the homomorphism
+need not be finite. Let $`S \subseteq Q` be connected, normal, smooth and solvable, with preimage
+$`P \subseteq G`. The identity component $`(P_{\mathrm{red}})^\circ` of its reduction is a connected
+smooth subgroup of $`G`. It is normal because conjugation by a rational point is an automorphism of
+$`P_{\mathrm{red}}`, and normality of reduced subgroups can be tested on rational points. It is
+solvable because it is an extension of a subgroup of $`S` by a subgroup of the central kernel.
+Semisimplicity of $`G` makes it trivial, so $`P_{\mathrm{red}}` is finite. Faithful flatness embeds
+$`O(S)` into $`O(P_{\mathrm{red}})`, so $`S` is a finite connected reduced group, hence trivial.
 
 ## Main declarations
 
-* `TauCeti.FiniteTypeCommHopfAlgCat.solvableRadicalDefiningIdeal_eq_augmentation_of_isCentral`:
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.solvableRadicalDefiningIdeal_eq_augmentation_of_isCentral`:
   over an algebraically closed field, triviality of the solvable radical passes from a reduced
   finite-type group to the target of a faithfully flat homomorphism with central kernel.
-* `TauCeti.semisimpleCommHopfAlgProperty.of_isCentralIsogeny`: the target of a central isogeny
-  from a semisimple group is semisimple.
+* {forward}`TauCeti.semisimpleCommHopfAlgProperty.of_isCentralIsogeny`: the target of a central
+  isogeny from a semisimple group is semisimple.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§6.45–6.46 and 21.10, for radicals and semisimple
+* J. S. Milne, _Algebraic Groups_ (2017), §§6.45–6.46 and 21.10, for radicals and semisimple
   groups.
-* J. E. Humphreys, *Linear Algebraic Groups*, §19, for radicals under surjective homomorphisms.
+* J. E. Humphreys, _Linear Algebraic Groups_, §19, for radicals under surjective homomorphisms.
 -/
 
 public section
@@ -70,40 +72,44 @@ namespace HopfIdeal
 variable {k : Type u} [Field k] [IsAlgClosed k]
 variable (G : FiniteTypeCommHopfAlgCat.{u, u} k) (P : HopfIdeal k G)
 
-/-- The coordinate algebra of the reduction `P_red` of the closed subgroup cut out by `P`. -/
+/-- The coordinate algebra of the reduction $`P_{\mathrm{red}}` of the closed subgroup cut out by
+{lean}`P`. -/
 private abbrev reducedQuotient : FiniteTypeCommHopfAlgCat.{u, u} k :=
   FiniteTypeCommHopfAlgCat.quotient (FiniteTypeCommHopfAlgCat.quotient G P)
     (reduction k (FiniteTypeCommHopfAlgCat.quotient G P))
 
-/-- The coordinate map from `G` onto `P_red`. -/
+/-- The coordinate map from {lean}`G` onto $`P_{\mathrm{red}}`. -/
 private abbrev toReducedQuotient : G.obj ⟶ (reducedQuotient G P).obj :=
   CommHopfAlgCat.mkQuotient G.obj P ≫
     CommHopfAlgCat.mkQuotient (CommHopfAlgCat.quotient G.obj P)
       (reduction k (FiniteTypeCommHopfAlgCat.quotient G P))
 
-/-- The coordinate map onto `P_red` is surjective. -/
+/-- The coordinate map onto $`P_{\mathrm{red}}` is surjective. -/
 private theorem toReducedQuotient_surjective :
     Function.Surjective (toReducedQuotient G P).hom :=
   (CommHopfAlgCat.mkQuotient_surjective _ _).comp (CommHopfAlgCat.mkQuotient_surjective _ _)
 
-/-- An element of `G` vanishes on `P_red` exactly when its class modulo `P` is nilpotent. -/
+/-- An element of {lean}`G` vanishes on $`P_{\mathrm{red}}` exactly when its class modulo {lean}`P`
+is nilpotent. -/
 private theorem toReducedQuotient_eq_zero_iff (y : G) :
     (toReducedQuotient G P).hom y = 0 ↔
       IsNilpotent ((CommHopfAlgCat.mkQuotient G.obj P).hom y) := by
   rw [CommHopfAlgCat.comp_apply, CommHopfAlgCat.mkQuotient_eq_zero_iff, mem_reduction]
 
-/-- The Hopf ideal of the identity component of `P_red`, as a closed subgroup of `G`. -/
+/-- The Hopf ideal of the identity component of $`P_{\mathrm{red}}`, as a closed subgroup of
+{lean}`G`. -/
 private abbrev reducedIdentityComponent : HopfIdeal k G :=
   (HopfAlgebra.identityComponentHopfIdeal (k := k) (H := reducedQuotient G P)).comapOfSurjective
     (toReducedQuotient G P).hom (toReducedQuotient_surjective G P)
 
-/-- The coordinate algebra of `(P_red)°`, computed in `G` and in `P_red`. -/
+/-- The coordinate algebra of $`(P_{\mathrm{red}})^\circ`, computed in {lean}`G` and in
+$`P_{\mathrm{red}}`. -/
 private abbrev reducedIdentityComponentIso :
     CommHopfAlgCat.quotient G.obj (reducedIdentityComponent G P) ≅
       (FiniteTypeCommHopfAlgCat.identityComponent (reducedQuotient G P)).obj :=
   CommHopfAlgCat.Hom.quotientIsoOfSurjective _ (toReducedQuotient_surjective G P) _
 
-/-- Over an algebraically closed field, the reduced group `P_red` is smooth. -/
+/-- Over an algebraically closed field, the reduced group $`P_{\mathrm{red}}` is smooth. -/
 private instance : Algebra.Smooth k (reducedQuotient G P) :=
   (smoothCommHopfAlgProperty_iff _).mp
     (smoothCommHopfAlgProperty_of_perfectField_of_isReduced k (reducedQuotient G P).obj)
@@ -112,8 +118,8 @@ private instance : Algebra.Smooth k
     (FiniteTypeCommHopfAlgCat.identityComponent (reducedQuotient G P)).obj :=
   FiniteTypeCommHopfAlgCat.smooth_identityComponent (reducedQuotient G P)
 
-/-- The subgroup `(P_red)°` lies in the subgroup cut out by `P`: as Hopf ideals,
-`P ≤ (P_red)°`. -/
+/-- The subgroup $`(P_{\mathrm{red}})^\circ` lies in the subgroup cut out by {lean}`P`: as Hopf
+ideals, $`P \le (P_{\mathrm{red}})^\circ`. -/
 private theorem le_reducedIdentityComponent : P ≤ reducedIdentityComponent G P := by
   intro x hx
   rw [mem_comapOfSurjective]
@@ -123,7 +129,7 @@ private theorem le_reducedIdentityComponent : P ≤ reducedIdentityComponent G P
   rw [h0]
   exact zero_mem _
 
-/-- The subgroup `(P_red)°` is geometrically connected. -/
+/-- The subgroup $`(P_{\mathrm{red}})^\circ` is geometrically connected. -/
 private theorem geometricallyConnected_reducedIdentityComponent :
     geometricallyConnectedCommHopfAlgProperty k
       (CommHopfAlgCat.quotient G.obj (reducedIdentityComponent G P)) :=
@@ -131,7 +137,7 @@ private theorem geometricallyConnected_reducedIdentityComponent :
     (reducedIdentityComponentIso G P).symm
     (FiniteTypeCommHopfAlgCat.geometricallyConnected_identityComponent _)
 
-/-- The subgroup `(P_red)°` is smooth. -/
+/-- The subgroup $`(P_{\mathrm{red}})^\circ` is smooth. -/
 private theorem smooth_reducedIdentityComponent :
     Algebra.Smooth k (CommHopfAlgCat.quotient G.obj (reducedIdentityComponent G P)) :=
   (smoothCommHopfAlgProperty_iff _).mp <|
@@ -143,8 +149,9 @@ private instance :
   let _ := smooth_reducedIdentityComponent G P
   isReduced_of_smooth k _
 
-/-- If `P` is normal in a reduced group, then so is `(P_red)°`: conjugation by a rational point
-induces an automorphism of `P_red`, which preserves its identity component. -/
+/-- If {lean}`P` is normal in a reduced group, then so is $`(P_{\mathrm{red}})^\circ`: conjugation
+by a rational point induces an automorphism of $`P_{\mathrm{red}}`, which preserves its identity
+component. -/
 private theorem isNormal_reducedIdentityComponent [IsReduced G] (hP : P.IsNormal) :
     (reducedIdentityComponent G P).IsNormal := by
   apply isNormal_of_forall_le_conjugate
@@ -192,7 +199,7 @@ private theorem isNormal_reducedIdentityComponent [IsReduced G] (hP : P.IsNormal
   rw [hψ, CommHopfAlgCat.mkQuotient_eq_zero_iff] at hx'
   exact mem_conjugate.mpr (mem_comapOfSurjective.mpr hx')
 
-/-- If `(P_red)°` is trivial, then `P_red` is finite. -/
+/-- If $`(P_{\mathrm{red}})^\circ` is trivial, then $`P_{\mathrm{red}}` is finite. -/
 private theorem moduleFinite_reducedQuotient
     (h : reducedIdentityComponent G P = augmentation k G) :
     Module.Finite k (reducedQuotient G P) := by
@@ -207,9 +214,10 @@ namespace CommHopfAlgCat
 
 variable {k : Type u} [Field k]
 
-/-- Let `f` represent a homomorphism `G → Q` with central kernel, and let `S ⊆ Q` be cut out by
-`J`. Every closed subgroup of `G` lying inside the preimage of `S` has solvable geometric points
-when `S` does: it is an extension of a subgroup of `S` by a central, hence commutative, group. -/
+/-- Let {lean}`f` represent a homomorphism $`G \to Q` with central kernel, and let $`S \subseteq Q`
+be cut out by {lean}`J`. Every closed subgroup of {lean}`G` lying inside the preimage of $`S` has
+solvable geometric points when $`S` does: it is an extension of a subgroup of $`S` by a central,
+hence commutative, group. -/
 private theorem geometricallySolvablePoints_quotient_of_map_le {Q G : _root_.CommHopfAlgCat.{u} k}
     (f : Q ⟶ G) (hcentral : (kernelHopfIdeal f).IsCentral) {J : HopfIdeal k Q}
     {I : HopfIdeal k G} (hJI : J.map f.hom ≤ I)
@@ -252,9 +260,10 @@ namespace FiniteTypeCommHopfAlgCat
 
 variable {k : Type u} [Field k] [IsAlgClosed k]
 
-/-- Let `f` represent a faithfully flat homomorphism `G → Q`, and let `S ⊆ Q` be a connected
-smooth subgroup cut out by `J`. If the reduced preimage `P_red` of `S` is finite, then `S` is
-trivial: faithful flatness embeds the coordinate ring of `S` into that of `P_red`. -/
+/-- Let {lean}`f` represent a faithfully flat homomorphism $`G \to Q`, and let $`S \subseteq Q` be a
+connected smooth subgroup cut out by {lean}`J`. If the reduced preimage $`P_{\mathrm{red}}` of $`S`
+is finite, then $`S` is trivial: faithful flatness embeds the coordinate ring of $`S` into that of
+$`P_{\mathrm{red}}`. -/
 private theorem eq_augmentation_of_moduleFinite_reducedQuotient
     {Q G : FiniteTypeCommHopfAlgCat.{u, u} k} (f : Q.obj ⟶ G.obj)
     (hf : f.hom.toAlgHom.toRingHom.FaithfullyFlat) {J : HopfIdeal k Q}
@@ -300,10 +309,10 @@ private theorem eq_augmentation_of_moduleFinite_reducedQuotient
   rw [hbot, HopfIdeal.mem_bot, CommHopfAlgCat.mkQuotient_eq_zero_iff] at hy'
   exact hy'
 
-/-- **Trivial solvable radicals pass to central quotients.** Over an algebraically closed field,
-let `f` represent a faithfully flat homomorphism `G → Q` with central kernel, from a reduced
-finite-type affine group `G` with trivial solvable radical. Then the solvable radical of `Q` is
-trivial as well. The homomorphism need not be finite. -/
+/-- *Trivial solvable radicals pass to central quotients.* Over an algebraically closed field, let
+{lean}`f` represent a faithfully flat homomorphism $`G \to Q` with central kernel, from a reduced
+finite-type affine group {lean}`G` with trivial solvable radical. Then the solvable radical of
+{lean}`Q` is trivial as well. The homomorphism need not be finite. -/
 theorem solvableRadicalDefiningIdeal_eq_augmentation_of_isCentral
     {Q G : FiniteTypeCommHopfAlgCat.{u, u} k} [IsReduced G] (f : Q.obj ⟶ G.obj)
     (hf : f.hom.toAlgHom.toRingHom.FaithfullyFlat)
@@ -329,8 +338,8 @@ namespace semisimpleCommHopfAlgProperty
 
 variable {k : Type u} [Field k] {Q G : FiniteTypeCommHopfAlgCat.{u, u} k}
 
-/-- **The target of a central isogeny from a semisimple group is semisimple.** If `f` represents
-a central isogeny `G → Q` and `G` is semisimple, then so is `Q`. -/
+/-- *The target of a central isogeny from a semisimple group is semisimple.* If {lean}`f` represents
+a central isogeny $`G \to Q` and {lean}`G` is semisimple, then so is {lean}`Q`. -/
 theorem of_isCentralIsogeny (hG : semisimpleCommHopfAlgProperty k G) (f : Q.obj ⟶ G.obj)
     (hf : CommHopfAlgCat.IsCentralIsogeny f) : semisimpleCommHopfAlgProperty k Q := by
   have hG' :=

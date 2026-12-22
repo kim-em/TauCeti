@@ -8,11 +8,14 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.UpperUnitriangular.Scheme
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.Connected
 import Mathlib.RingTheory.TensorProduct.MvPolynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The upper-unitriangular group is geometrically connected
 
-The coordinate ring of the upper-unitriangular group `U_m` is the polynomial algebra on the
+The coordinate ring of the upper-unitriangular group $`U_m` is the polynomial algebra on the
 strictly upper-triangular matrix entries. After every field extension it remains a polynomial
 algebra over a field, hence a domain. Its prime spectrum is therefore connected.
 
@@ -22,15 +25,15 @@ group scheme.
 
 ## Main declarations
 
-* `TauCeti.UpperUnitriangular.geometricallyConnectedCommHopfAlgProperty_coordinateHopfAlgebra`:
-  the coordinate Hopf algebra of `U_m` is geometrically connected.
-* `TauCeti.UpperUnitriangular.geometricallyConnected_groupScheme`: the structural morphism of
-  the upper-unitriangular group scheme is geometrically connected.
+* {forward}`TauCeti.UpperUnitriangular.geometricallyConnectedCommHopfAlgProperty_coordinateHopfAlgebra`:
+  the coordinate Hopf algebra of $`U_m` is geometrically connected.
+* {forward}`TauCeti.UpperUnitriangular.geometricallyConnected_groupScheme`: the structural morphism
+  of the upper-unitriangular group scheme is geometrically connected.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, Section 2.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, Section 2.4.
 -/
 
 public section
@@ -56,7 +59,7 @@ private noncomputable def coordinateRingBaseChangeEquiv
       ((MvPolynomial.scalarRTensorAlgEquiv
         (R := k) (N := K) (σ := Index m)).restrictScalars k)).toRingEquiv
 
-/-- **The upper-unitriangular coordinate Hopf algebra is geometrically connected.** After every
+/-- *The upper-unitriangular coordinate Hopf algebra is geometrically connected.* After every
 field extension its coordinate ring is a polynomial algebra over a field, hence a domain with
 connected prime spectrum. -/
 theorem geometricallyConnectedCommHopfAlgProperty_coordinateHopfAlgebra
@@ -67,7 +70,7 @@ theorem geometricallyConnectedCommHopfAlgProperty_coordinateHopfAlgebra
   exact (PrimeSpectrum.homeomorphOfRingEquiv
     (coordinateRingBaseChangeEquiv k m K)).connectedSpace_iff.mpr inferInstance
 
-/-- **The upper-unitriangular group scheme is geometrically connected over a field.** This is the
+/-- *The upper-unitriangular group scheme is geometrically connected over a field.* This is the
 scheme-side form of geometric connectedness of its coordinate Hopf algebra. -/
 theorem geometricallyConnected_groupScheme
     (k : Type u) [Field k] (m : Type) [Fintype m] [LinearOrder m] :

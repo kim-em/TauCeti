@@ -8,31 +8,38 @@ module
 public import Mathlib.Algebra.Lie.Sl2
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Adjoint.Cotangent
 import TauCeti.Algebra.Lie.Sl2.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base-valued rational points act by Lie automorphisms on the tangent Lie algebra
 
-For a commutative Hopf algebra `H` over `R` with finite projective augmentation cotangent space,
-`Derivation.adjointLieEquiv` gives the Lie-automorphism action of `A`-valued points on the scalar
-extension `A ⊗[R] Lie(G)` for `A : CommAlgCat.{max u v} R`. Specializing along `R → ULift R` and
-contracting the scalar factor shows that every base-valued point `g : WithConv (H →ₐ[R] R)` acts
-directly on the unextended Lie algebra `Module.Dual R (Bialgebra.CotangentSpace R H)` by a Lie
-algebra automorphism (`Derivation.basePointsAdjointLieEquiv`), with `R` and `H` in independent
-universes. Consequently, base-valued points carry `sl₂` triples in `Lie(G)` to `sl₂` triples
-(`IsSl2Triple.basePointsRepresentation_adjointComodule`).
+For a commutative Hopf algebra $`H` over $`R` with finite projective augmentation cotangent space,
+{name}`Derivation.adjointLieEquiv` gives the Lie-automorphism action of $`A`-valued points on the
+scalar extension $`A \otimes_{R} \operatorname{Lie}(G)` for $`A` an object of {name}`CommAlgCat`
+over $`R` in universe $`\max(u, v)`. Specializing along {forward_lean}`R → ULift R` and contracting
+the scalar factor shows that every base-valued point $`g` in {name}`WithConv` of the $`R`-algebra
+homomorphisms from $`H` to $`R` acts directly on the unextended Lie algebra the $`R`-linear dual of
+the cotangent space of $`H` over $`R` by a Lie algebra automorphism
+({forward}`Derivation.basePointsAdjointLieEquiv`), with $`R` and $`H` in independent universes.
+Consequently, base-valued points carry $`sl_2` triples in $`\operatorname{Lie}(G)` to $`sl_2`
+triples ({forward}`IsSl2Triple.basePointsRepresentation_adjointComodule`).
 
 ## Main declarations
 
-* `Derivation.basePointsRepresentation_adjointComodule_bracket`: `basePointsRepresentation` of the
+* {forward}`Derivation.basePointsRepresentation_adjointComodule_bracket`:
+  {name (full := TauCeti.Comodule.basePointsRepresentation)}`basePointsRepresentation` of the
   adjoint comodule preserves the Lie bracket.
-* `Derivation.basePointsAdjointLieEquiv`: the Lie algebra automorphism of
-  `Module.Dual R (Bialgebra.CotangentSpace R H)` attached to a base-valued point.
-* `IsSl2Triple.basePointsRepresentation_adjointComodule`: the base-point adjoint action carries
-  `sl₂` triples to `sl₂` triples.
+* {forward}`Derivation.basePointsAdjointLieEquiv`: the Lie algebra automorphism of
+  {forward_lean (ns := TauCeti)}`Module.Dual R (Bialgebra.CotangentSpace R H)`
+  attached to a base-valued point.
+* {forward}`IsSl2Triple.basePointsRepresentation_adjointComodule`: the base-point adjoint action
+  carries $`sl_2` triples to $`sl_2` triples.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §10.a and item 10.20.
+* J. S. Milne, _Algebraic Groups_ (2017), §10.a and item 10.20.
 -/
 
 public section
@@ -86,8 +93,8 @@ noncomputable def basePointsAdjointLieEquiv (g : WithConv (H →ₐ[R] R)) :
     left_inv := Representation.inv_self_apply _ g
     right_inv := Representation.self_inv_apply _ g }
 
-/-- `Derivation.basePointsAdjointLieEquiv` acts by `Comodule.basePointsRepresentation` of the
-adjoint comodule. -/
+/-- {name}`Derivation.basePointsAdjointLieEquiv` acts by {name}`Comodule.basePointsRepresentation`
+of the adjoint comodule. -/
 @[simp]
 theorem basePointsAdjointLieEquiv_apply (g : WithConv (H →ₐ[R] R))
     (x : Module.Dual R (Bialgebra.CotangentSpace R H)) :
@@ -97,8 +104,8 @@ theorem basePointsAdjointLieEquiv_apply (g : WithConv (H →ₐ[R] R))
   let := adjointComodule (R := R) (H := H)
   rfl
 
-/-- The underlying linear map of `Derivation.basePointsAdjointLieEquiv` is the base-point action of
-the adjoint comodule. -/
+/-- The underlying linear map of {name}`Derivation.basePointsAdjointLieEquiv` is the base-point
+action of the adjoint comodule. -/
 @[simp]
 theorem basePointsAdjointLieEquiv_toLinearMap (g : WithConv (H →ₐ[R] R)) :
     letI := adjointComodule (R := R) (H := H)
@@ -126,7 +133,7 @@ theorem basePointsAdjointLieEquiv_mul (g h : WithConv (H →ₐ[R] R)) :
   refine LieEquiv.ext fun x ↦ ?_
   simp [mul_apply_eq_comp]
 
-/-- The inverse of the adjoint Lie automorphism of `g` is the automorphism of `g⁻¹`. -/
+/-- The inverse of the adjoint Lie automorphism of {lean}`g` is the automorphism of $`g^{-1}`. -/
 @[simp]
 theorem basePointsAdjointLieEquiv_symm (g : WithConv (H →ₐ[R] R)) :
     (basePointsAdjointLieEquiv (R := R) (H := H) g).symm =
@@ -152,8 +159,8 @@ variable {R : Type u} {H : Type v} [CommRing R] [CommRing H] [HopfAlgebra R H]
 variable [Module.Finite R (Bialgebra.CotangentSpace R H)]
 variable [Module.Projective R (Bialgebra.CotangentSpace R H)]
 
-/-- Acting by a base-valued point under the adjoint representation carries an `sl₂` triple in the
-tangent Lie algebra to an `sl₂` triple. -/
+/-- Acting by a base-valued point under the adjoint representation carries an $`sl_2` triple in the
+tangent Lie algebra to an $`sl_2` triple. -/
 theorem basePointsRepresentation_adjointComodule
     {h e f : Module.Dual R (Bialgebra.CotangentSpace R H)} (t : IsSl2Triple h e f)
     (g : WithConv (H →ₐ[R] R)) :

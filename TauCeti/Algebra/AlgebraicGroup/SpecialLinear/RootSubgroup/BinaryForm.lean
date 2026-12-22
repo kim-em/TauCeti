@@ -8,23 +8,28 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.BinaryForm.Basic
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.RootSubgroup.Invariants
 import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Binary forms as functions on `SL₂ / N⁺`
+# Binary forms as functions on $`\operatorname{SL}_2 / N^+`
 
-Evaluating a polynomial function on the standard representation of `SLₙ` at the `j`-th column of
-a matrix is the pullback along the orbit map `g ↦ g eⱼ`. It is a comodule morphism from the
-polynomial functions, with their contragredient action `(g • f)(v) = f(g⁻¹ v)`, to the functions
-on `SLₙ` under left translation `(g • φ)(x) = φ(g⁻¹ x)`.
+Evaluating a polynomial function on the standard representation of $`\operatorname{SL}_n` at the
+$`j`-th column of a matrix is the pullback along the orbit map $`g \mapsto g e_j`. It is a comodule
+morphism from the polynomial functions, with their contragredient action
+$`(g \cdot f)(v) = f(g^{-1} v)`, to the functions on $`\operatorname{SL}_n` under left translation
+$`(g \cdot \varphi)(x) = \varphi(g^{-1} x)`.
 
-For `SL₂` and the first column `(a, c)`, this identifies the binary forms of degree `d` with the
-degree-`d` polynomials in `a` and `c`, as rational representations under left translation:
+For $`\operatorname{SL}_2` and the first column $`(a, c)`, this identifies the binary forms of
+degree $`d` with the degree-$`d` polynomials in $`a` and $`c`, as rational representations under
+left translation:
 
-* the map `f ↦ f(a, c)` is injective, because `a` and `c` are algebraically independent;
-* its image is the algebra `O(SL₂)^{N⁺}` of functions invariant under right translation by the
-  upper unipotent subgroup `N⁺`;
-* right translation by `diag(t, t⁻¹)` scales the first column by `t`, so it acts on the image of
-  the degree-`d` forms by the character `t ↦ tᵈ`, including `d = 0`.
+* the map $`f \mapsto f(a, c)` is injective, because $`a` and $`c` are algebraically independent;
+* its image is the algebra $`O(\operatorname{SL}_2)^{N^+}` of functions invariant under right
+  translation by the upper unipotent subgroup $`N^+`;
+* right translation by $`\operatorname{diag}(t, t^{-1})` scales the first column by $`t`, so it acts
+  on the image of the degree-$`d` forms by the character $`t \mapsto t^d`, including $`d = 0`.
 
 All statements hold over every commutative ring, and invariance and equivariance are meant
 scheme-theoretically, through coactions or points over every commutative algebra. Over a finite
@@ -32,23 +37,26 @@ field this is stronger than a statement about rational points.
 
 ## Main declarations
 
-* `TauCeti.SpecialLinear.columnOrbitHom_two_zero_injective`: for `SL₂`, evaluation at the first
-  column, `TauCeti.SpecialLinear.columnOrbitHom R 2 0`, is injective.
-* `TauCeti.SpecialLinear.range_columnOrbitHom_two_zero_eq_coinvariants`: its range is
-  `O(SL₂)^{N⁺}`.
-* `TauCeti.SpecialLinear.ofConv_mul_columnOrbitHom_two_zero_of_upperTriangular`: right translation
-  by an upper-triangular point with first column `(t, 0)` acts on the degree-`d` forms by `tᵈ`.
-* `TauCeti.SpecialLinear.ofConv_mul_columnOrbitHom_two_zero_of_diagonal`: in particular, right
-  translation by `diag(t, t⁻¹)` acts on the degree-`d` forms by `tᵈ`.
-* `TauCeti.SpecialLinear.binaryFormFunctions`: the degree-`d` polynomials in `a` and `c`, as a
-  subcomodule of the left regular comodule; it is the injective image of the binary forms
-  `R[x, y]_d` under `columnOrbitHom`.
-* `TauCeti.SpecialLinear.binaryFormFunctionsEquiv`: the binary forms of degree `d` are linearly
-  equivalent to `binaryFormFunctions R d` through the comodule morphism `columnOrbitHom`.
+* {forward}`TauCeti.SpecialLinear.columnOrbitHom_two_zero_injective`: for $`\operatorname{SL}_2`,
+  evaluation at the first column, {forward}`TauCeti.SpecialLinear.columnOrbitHom` applied to $`R`,
+  $`2` and $`0`, is injective.
+* {forward}`TauCeti.SpecialLinear.range_columnOrbitHom_two_zero_eq_coinvariants`: its range is
+  $`O(\operatorname{SL}_2)^{N^+}`.
+* {forward}`TauCeti.SpecialLinear.ofConv_mul_columnOrbitHom_two_zero_of_upperTriangular`: right
+  translation by an upper-triangular point with first column $`(t, 0)` acts on the degree-$`d` forms
+  by $`t^d`.
+* {forward}`TauCeti.SpecialLinear.ofConv_mul_columnOrbitHom_two_zero_of_diagonal`: in particular,
+  right translation by $`\operatorname{diag}(t, t^{-1})` acts on the degree-$`d` forms by $`t^d`.
+* {forward}`TauCeti.SpecialLinear.binaryFormFunctions`: the degree-$`d` polynomials in $`a` and
+  $`c`, as a subcomodule of the left regular comodule; it is the injective image of the binary forms
+  $`R[x, y]_d` under {forward_lean (ns := TauCeti.SpecialLinear)}`columnOrbitHom`.
+* {forward}`TauCeti.SpecialLinear.binaryFormFunctionsEquiv`: the binary forms of degree $`d` are
+  linearly equivalent to {forward}`TauCeti.SpecialLinear.binaryFormFunctions` of $`R` and $`d`
+  through the comodule morphism {forward_lean (ns := TauCeti.SpecialLinear)}`columnOrbitHom`.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., II.2.16.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., II.2.16.
 -/
 
 public section
@@ -81,8 +89,8 @@ private theorem columnOrbitHom_two_zero_apply (f : MvPolynomial (Fin 2) R) :
   refine congrArg (MvPolynomial.aeval · f) (funext fun i ↦ ?_)
   fin_cases i <;> rfl
 
-/-- **Evaluation at the first column of `SL₂` is injective**: the entries `a` and `c` are
-algebraically independent over every commutative ring. -/
+/-- *Evaluation at the first column of $`\operatorname{SL}_2` is injective*: the entries $`a` and
+$`c` are algebraically independent over every commutative ring. -/
 theorem columnOrbitHom_two_zero_injective :
     letI := polynomialComodule R 2
     letI := Comodule.leftRegular R (coordinateHopfAlgebra R 2)
@@ -94,9 +102,9 @@ theorem columnOrbitHom_two_zero_injective :
   exact (algebraicIndependent_iff_injective_aeval.mp
     (algebraicIndependent_genericMatrix_col_zero_two (R := R))) h
 
-/-- **The right invariants of the upper unipotent subgroup are the polynomials in the first
-column.** The range of evaluation at the first column of `SL₂` is the algebra of functions
-invariant under right translation by `N⁺`. -/
+/-- *The right invariants of the upper unipotent subgroup are the polynomials in the first column.*
+The range of evaluation at the first column of $`\operatorname{SL}_2` is the algebra of functions
+invariant under right translation by $`N^+`. -/
 theorem range_columnOrbitHom_two_zero_eq_coinvariants :
     letI := polynomialComodule R 2
     letI := Comodule.leftRegular R (coordinateHopfAlgebra R 2)
@@ -112,12 +120,12 @@ theorem range_columnOrbitHom_two_zero_eq_coinvariants :
     AlgHom.mem_range]
   exact exists_congr fun f ↦ by rw [columnOrbitHom_two_zero_apply]
 
-/-- **Right translation by the upper Borel subgroup on binary forms.** Right translation by an
-upper-triangular point `h` with first column `(t, 0)` scales the first column by `t`, so it
-multiplies the image of a binary form of degree `d` by `tᵈ`. The statement holds for points `x`
-and `h` over every commutative `R`-algebra `A`. The product `x * h` is the convolution product,
-which `pointsMulEquiv` sends to the matrix product of `x` and `h`, so this is right translation by
-`B⁺ = T N⁺` on the functor of points. -/
+/-- *Right translation by the upper Borel subgroup on binary forms.* Right translation by an
+upper-triangular point {lean}`h` with first column $`(t, 0)` scales the first column by {lean}`t`,
+so it multiplies the image of a binary form of degree {lean}`d` by $`t^d`. The statement holds for
+points {lean}`x` and {lean}`h` over every commutative {lean}`R`-algebra {lean}`A`. The product
+$`x \cdot h` is the convolution product, which {name}`pointsMulEquiv` sends to the matrix product of
+{lean}`x` and {lean}`h`, so this is right translation by $`B^+ = T N^+` on the functor of points. -/
 theorem ofConv_mul_columnOrbitHom_two_zero_of_upperTriangular {A : Type v} [CommRing A]
     [Algebra R A]
     (x h : WithConv (coordinateHopfAlgebra R 2 →ₐ[R] A)) (t : A)
@@ -150,9 +158,9 @@ theorem ofConv_mul_columnOrbitHom_two_zero_of_upperTriangular {A : Type v} [Comm
     fin_cases i <;> exact hcol _
   rw [hvec, ((mem_binaryForms).mp hf).aeval_smul_of_algebra, smul_eq_mul]
 
-/-- **Right translation by the diagonal torus on binary forms.** Right translation by
-`diag(t, t⁻¹)` acts on the image of the binary forms of degree `d` by the character `t ↦ tᵈ`,
-including `d = 0`. -/
+/-- *Right translation by the diagonal torus on binary forms.* Right translation by
+$`\operatorname{diag}(t, t^{-1})` acts on the image of the binary forms of degree {lean}`d` by the
+character $`t \mapsto t^d`, including $`d = 0`. -/
 theorem ofConv_mul_columnOrbitHom_two_zero_of_diagonal {A : Type v} [CommRing A] [Algebra R A]
     (x h : WithConv (coordinateHopfAlgebra R 2 →ₐ[R] A)) (t : Aˣ)
     (hh : (pointsMulEquiv (R := R) (A := A) 2 h : Matrix (Fin 2) (Fin 2) A) =
@@ -164,9 +172,9 @@ theorem ofConv_mul_columnOrbitHom_two_zero_of_diagonal {A : Type v} [CommRing A]
   ofConv_mul_columnOrbitHom_two_zero_of_upperTriangular x h t (by simp [hh]) (by simp [hh]) hf
 
 variable (R) in
-/-- The degree-`d` polynomials in the first-column entries `a` and `c`, as a subcomodule of the
-functions on `SL₂` under left translation: the image of the binary forms of degree `d` under
-evaluation at the first column. -/
+/-- The degree-{lean}`d` polynomials in the first-column entries $`a` and $`c`, as a subcomodule of
+the functions on $`\operatorname{SL}_2` under left translation: the image of the binary forms of
+degree {lean}`d` under evaluation at the first column. -/
 def binaryFormFunctions (d : ℕ) :
     letI := Comodule.leftRegular R (coordinateHopfAlgebra R 2)
     Subcomodule R (coordinateHopfAlgebra R 2) (coordinateHopfAlgebra R 2) :=
@@ -174,8 +182,8 @@ def binaryFormFunctions (d : ℕ) :
   letI := Comodule.leftRegular R (coordinateHopfAlgebra R 2)
   (binaryForms R d).map (columnOrbitHom R 2 0)
 
-/-- A function on `SL₂` is a degree-`d` function of the first column exactly when it is a binary
-form of degree `d` evaluated at `(a, c)`. -/
+/-- A function on $`\operatorname{SL}_2` is a degree-{lean}`d` function of the first column exactly
+when it is a binary form of degree {lean}`d` evaluated at $`(a, c)`. -/
 @[simp]
 theorem mem_binaryFormFunctions {d : ℕ} {φ : coordinateHopfAlgebra R 2} :
     letI := polynomialComodule R 2
@@ -188,10 +196,11 @@ theorem mem_binaryFormFunctions {d : ℕ} {φ : coordinateHopfAlgebra R 2} :
   exact exists_congr fun f ↦ and_congr_left fun _ ↦ mem_binaryForms
 
 variable (R) in
-/-- **Binary forms are the degree-`d` functions of the first column.** Evaluation at the first
-column `(a, c)` is a linear equivalence from the binary forms of degree `d` onto
-`binaryFormFunctions R d`. Its underlying map is the comodule morphism `columnOrbitHom R 2 0`, so
-it intertwines the coaction on binary forms with left translation on `O(SL₂)`. -/
+/-- *Binary forms are the degree-{lean}`d` functions of the first column.* Evaluation at the first
+column $`(a, c)` is a linear equivalence from the binary forms of degree {lean}`d` onto
+{lean}`binaryFormFunctions R d`. Its underlying map is the comodule morphism
+{lean}`columnOrbitHom R 2 0`, so it intertwines the coaction on binary forms with left translation
+on $`O(\operatorname{SL}_2)`. -/
 def binaryFormFunctionsEquiv (d : ℕ) :
     letI := polynomialComodule R 2
     letI := Comodule.leftRegular R (coordinateHopfAlgebra R 2)
@@ -201,7 +210,7 @@ def binaryFormFunctionsEquiv (d : ℕ) :
   Submodule.equivMapOfInjective (columnOrbitHom R 2 0).toLinearMap
     columnOrbitHom_two_zero_injective (binaryForms R d).toSubmodule
 
-/-- The identification of binary forms with first-column functions is evaluation at `(a, c)`. -/
+/-- The identification of binary forms with first-column functions is evaluation at $`(a, c)`. -/
 @[simp]
 theorem coe_binaryFormFunctionsEquiv_apply {d : ℕ} (f : binaryForms R d) :
     letI := polynomialComodule R 2

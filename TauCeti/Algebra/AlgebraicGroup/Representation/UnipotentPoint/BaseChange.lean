@@ -10,43 +10,49 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.UnipotentPoint.Basic
 import Mathlib.RingTheory.TensorProduct.Finite
 import TauCeti.Algebra.AlgebraicGroup.Representation.Faithful.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.Representation.UnipotentPoint.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unipotent points under base change
 
-Under the base-change adjunction `AlgHom.baseChangePointsMulEquiv` along `k → K → R`, unipotence of
-points is reflected in general and preserved for finite-type affine groups over fields.
+Under the base-change adjunction
+{name (full := TauCeti.AlgHom.baseChangePointsMulEquiv)}`AlgHom.baseChangePointsMulEquiv` along
+$`k \to K \to R`, unipotence of points is reflected in general and preserved for finite-type affine
+groups over fields.
 
-Reflection requires no commutativity of `H`, field, finite-type, or perfectness hypotheses: for
-every finitely generated `H`-comodule `M`, subtracting the identity from the action of the
-base-changed point on `K ⊗[k] M` is nilpotent if and only if subtracting the identity from the
-original point's action on `M` is nilpotent
-(`TauCeti.Comodule.isNilpotent_endOfPoint_liftEquiv_sub_one_iff`).
+Reflection requires no commutativity of $`H`, field, finite-type, or perfectness hypotheses: for
+every finitely generated $`H`-comodule $`M`, subtracting the identity from the action of the
+base-changed point on $`K \otimes_{k} M` is nilpotent if and only if subtracting the identity from
+the original point's action on $`M` is nilpotent
+({name}`TauCeti.Comodule.isNilpotent_endOfPoint_liftEquiv_sub_one_iff`).
 
-For a finite-type affine group over a field `k` and a tower of field extensions `k → K → R`, choose
-a faithful finite-dimensional `H`-comodule `M` (`TauCeti.Comodule.exists_isFaithful`). Its scalar
-extension `K ⊗[k] M` remains faithful over `K ⊗[k] H`, so the unipotence-ideal criterion
-(`TauCeti.Comodule.unipotenceIdeal_le_ker_iff_isUnipotentPoint`, which incorporates value-field
-naturality to an algebraic closure) detects unipotence of the base-changed point directly over `R`
-without assuming `k`, `K`, or `R` perfect.
+For a finite-type affine group over a field $`k` and a tower of field extensions $`k \to K \to R`,
+choose a faithful finite-dimensional $`H`-comodule $`M`
+({name}`TauCeti.Comodule.exists_isFaithful`). Its scalar extension $`K \otimes_{k} M` remains
+faithful over $`K \otimes_{k} H`, so the unipotence-ideal criterion
+({name}`TauCeti.Comodule.unipotenceIdeal_le_ker_iff_isUnipotentPoint`, which incorporates
+value-field naturality to an algebraic closure) detects unipotence of the base-changed point
+directly over $`R` without assuming $`k`, $`K`, or $`R` perfect.
 
 The formal structure parallels
-`TauCeti.Algebra.AlgebraicGroup.Representation.SemisimplePoint.BaseChange`, with value-field
-naturality eliminating the perfectness hypothesis required in the semisimple case.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Representation.SemisimplePoint.BaseChange`, with
+value-field naturality eliminating the perfectness hypothesis required in the semisimple case.
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.IsUnipotentPoint.of_baseChangePointsMulEquiv`: the base-change adjunction on
-  points reflects unipotence for arbitrary Hopf algebras over commutative semirings.
-* `TauCeti.HopfAlgebra.IsUnipotentPoint.baseChangePointsMulEquiv`: for finite-type coordinate Hopf
-  algebras over fields, the base-change adjunction preserves unipotent points.
-* `TauCeti.HopfAlgebra.isUnipotentPoint_baseChangePointsMulEquiv_iff`: unipotence of field-valued
-  points is invariant under the base-change adjunction, with no perfectness assumption.
+* {forward}`TauCeti.HopfAlgebra.IsUnipotentPoint.of_baseChangePointsMulEquiv`: the base-change
+  adjunction on points reflects unipotence for arbitrary Hopf algebras over commutative semirings.
+* {forward}`TauCeti.HopfAlgebra.IsUnipotentPoint.baseChangePointsMulEquiv`: for finite-type
+  coordinate Hopf algebras over fields, the base-change adjunction preserves unipotent points.
+* {forward}`TauCeti.HopfAlgebra.isUnipotentPoint_baseChangePointsMulEquiv_iff`: unipotence of
+  field-valued points is invariant under the base-change adjunction, with no perfectness assumption.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
 -/
 
 public section
@@ -67,8 +73,8 @@ variable [CommSemiring k] [Semiring H] [_root_.HopfAlgebra k H]
 variable [CommSemiring K] [Algebra k K]
 variable [CommRing R] [Algebra k R] [Algebra K R] [IsScalarTower k K R]
 
-/-- The base-change adjunction on `R`-valued points along `k → K → R` reflects unipotence, with no
-commutativity, field, finite-type, or perfectness assumptions. -/
+/-- The base-change adjunction on {lean}`R`-valued points along $`k \to K \to R` reflects
+unipotence, with no commutativity, field, finite-type, or perfectness assumptions. -/
 theorem IsUnipotentPoint.of_baseChangePointsMulEquiv
     {g : WithConv (H →ₐ[k] R)}
     (hg : IsUnipotentPoint (AlgHom.baseChangePointsMulEquiv (K := K) g)) :
@@ -91,9 +97,9 @@ variable [Field R] [Algebra k R] [Algebra K R] [IsScalarTower k K R]
 
 attribute [local instance 1100] Module.Free.of_divisionRing
 
-/-- For a finite-type coordinate Hopf algebra over a field `k` and a tower of field extensions
-`k → K → R`, the base-change adjunction on points preserves unipotence. Neither `k`, `K`, nor `R`
-is required to be perfect. -/
+/-- For a finite-type coordinate Hopf algebra over a field {lean}`k` and a tower of field extensions
+$`k \to K \to R`, the base-change adjunction on points preserves unipotence. Neither {lean}`k`,
+{lean}`K`, nor {lean}`R` is required to be perfect. -/
 theorem IsUnipotentPoint.baseChangePointsMulEquiv
     {g : WithConv (H →ₐ[k] R)} (hg : IsUnipotentPoint g) :
     IsUnipotentPoint (AlgHom.baseChangePointsMulEquiv (K := K) g) := by
@@ -113,7 +119,7 @@ theorem IsUnipotentPoint.baseChangePointsMulEquiv
     g).mpr ((isUnipotentPoint_iff_forall_isNilpotent_endOfPoint_sub_one g).mp hg M)
 
 /-- Unipotence of field-valued points of a finite-type affine group is invariant under the
-base-change adjunction along `k → K → R`, with no perfectness assumption on the fields. -/
+base-change adjunction along $`k \to K \to R`, with no perfectness assumption on the fields. -/
 @[simp]
 theorem isUnipotentPoint_baseChangePointsMulEquiv_iff
     (g : WithConv (H →ₐ[k] R)) :

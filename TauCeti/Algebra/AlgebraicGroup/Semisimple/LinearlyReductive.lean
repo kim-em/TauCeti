@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Semisimple.Lie
 public import TauCeti.Algebra.AlgebraicGroup.Representation.CompleteReducibility
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semisimple affine groups are linearly reductive in characteristic zero
@@ -15,20 +18,23 @@ Every finite-dimensional rational representation of a semisimple affine group ov
 of characteristic zero is completely reducible. The ground field need not be algebraically
 closed, and the group need not split.
 
-The Lie-algebra comparison is in `Semisimple.Lie`. Linear reductivity supplies complete
-reducibility for rational representations of semisimple groups over the original field.
+The Lie-algebra comparison is in {module}`TauCeti.Algebra.AlgebraicGroup.Semisimple.Lie`. Linear
+reductivity supplies complete reducibility for rational representations of semisimple groups over
+the original field.
 
 ## Main declarations
 
-* `TauCeti.semisimpleCommHopfAlgProperty.linearlyReductive`: semisimple affine groups in
+* {forward}`TauCeti.semisimpleCommHopfAlgProperty.linearlyReductive`: semisimple affine groups in
   characteristic zero are linearly reductive.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §13.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 22.
-* `Semisimple.Lie`: semisimplicity of the tangent Lie algebra.
-* `Representation.CompleteReducibility`: the comodule form of Weyl's theorem.
+* J. E. Humphreys, _Linear Algebraic Groups_, §13.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 22.
+* {module}`TauCeti.Algebra.AlgebraicGroup.Semisimple.Lie`: semisimplicity of the tangent Lie
+  algebra.
+* {module}`TauCeti.Algebra.AlgebraicGroup.Representation.CompleteReducibility`: the comodule form of
+  Weyl's theorem.
 -/
 
 public section
@@ -40,7 +46,7 @@ universe u
 variable {k : Type u} [Field k] [CharZero k]
 variable {H : FiniteTypeCommHopfAlgCat.{u, u} k}
 
-/-- **Semisimple affine groups are linearly reductive in characteristic zero.** Every
+/-- *Semisimple affine groups are linearly reductive in characteristic zero.* Every
 finite-dimensional rational representation is completely reducible, without a splitting or
 algebraic-closedness assumption on the field. -/
 theorem linearlyReductive (hH : semisimpleCommHopfAlgProperty k H) :

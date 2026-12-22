@@ -6,37 +6,47 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Bialgebra.ModuleAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covariance and compatible actions for left module algebras
 
-This file defines the covariance relation `TauCeti.LeftModuleAlgebra.SmashCompatible`, proves its
-closure under postcomposition and right tensoring via comultiplication, and defines compatible `A`-
-and `H`-module structures on an `R`-module `M` (`TauCeti.LeftModuleAlgebra.IsCompatibleAction`),
-expressing the smash-product Leibniz law `h • (a • m) = ∑ (h₁ · a) • (h₂ • m)` independently of
-the smash-product construction.
+This file defines the covariance relation {forward}`TauCeti.LeftModuleAlgebra.SmashCompatible`,
+proves its closure under postcomposition and right tensoring via comultiplication, and defines
+compatible $`A`- and $`H`-module structures on an $`R`-module $`M`
+({forward}`TauCeti.LeftModuleAlgebra.IsCompatibleAction`), expressing the smash-product Leibniz law
+$`h \bullet (a \bullet m) = \sum (h_1 \cdot a) \bullet (h_2 \bullet m)` independently of the
+smash-product construction.
 
 ## Main definitions
 
-* `TauCeti.LeftModuleAlgebra.SmashCompatible`: the covariance relation
-  `fH(h) fA(a) = Σ fA(h₁ · a) fH(h₂)` for a pair of algebra maps.
-* `TauCeti.LeftModuleAlgebra.IsCompatibleAction`: predicate on `R`-compatible `Module A M` and
-  `Module H M` instances expressing the smash-product Leibniz law via `SmashCompatible`.
+* {forward}`TauCeti.LeftModuleAlgebra.SmashCompatible`: the covariance relation
+  $`\operatorname{fH}(h) \operatorname{fA}(a) = \sum \operatorname{fA}(h_1 \cdot a) \operatorname{fH}(h_2)`
+  for a pair of algebra maps.
+* {forward}`TauCeti.LeftModuleAlgebra.IsCompatibleAction`: predicate on $`R`-compatible
+  {name}`Module` $`A` $`M` and {name}`Module` $`H` $`M` instances expressing the smash-product
+  Leibniz law via {forward (full := TauCeti.LeftModuleAlgebra.SmashCompatible)}`SmashCompatible`.
 
 ## Main results
 
-* `TauCeti.LeftModuleAlgebra.SmashCompatible.includeLeft_map_comul`: closure of `SmashCompatible`
-  under right tensoring with `H` via comultiplication.
-* `TauCeti.LeftModuleAlgebra.smashCompatible_lsmul_action`: left multiplication by `A` and
-  `μ.action` form a `SmashCompatible` pair in `Module.End R A`.
-* `TauCeti.LeftModuleAlgebra.IsCompatibleAction.smul_smul_eq_sum` and
-  `TauCeti.LeftModuleAlgebra.isCompatibleAction_iff_sum`: Sweedler-form characterizations of
-  `IsCompatibleAction` in any `Coalgebra.Repr`.
+* {forward}`TauCeti.LeftModuleAlgebra.SmashCompatible.includeLeft_map_comul`: closure of
+  {forward (full := TauCeti.LeftModuleAlgebra.SmashCompatible)}`SmashCompatible` under right
+  tensoring with $`H` via comultiplication.
+* {forward}`TauCeti.LeftModuleAlgebra.smashCompatible_lsmul_action`: left multiplication by $`A` and
+  the action {name (full := TauCeti.LeftModuleAlgebra.action)}`action` of a module algebra $`\mu`
+  form a {forward (full := TauCeti.LeftModuleAlgebra.SmashCompatible)}`SmashCompatible` pair in
+  {name}`Module.End` $`R` $`A`.
+* {forward}`TauCeti.LeftModuleAlgebra.IsCompatibleAction.smul_smul_eq_sum` and
+  {forward}`TauCeti.LeftModuleAlgebra.isCompatibleAction_iff_sum`: Sweedler-form characterizations
+  of {forward (full := TauCeti.LeftModuleAlgebra.IsCompatibleAction)}`IsCompatibleAction` in any
+  {name}`Coalgebra.Repr`.
 
 ## References
 
-* S. Montgomery, *Hopf Algebras and Their Actions on Rings*, §4.1.
-* Y. Qi, *Hopfological algebra*, Example 2.8 and §5.1.
+* S. Montgomery, _Hopf Algebras and Their Actions on Rings_, §4.1.
+* Y. Qi, _Hopfological algebra_, Example 2.8 and §5.1.
 -/
 
 public section
@@ -62,23 +72,25 @@ section SmashCompatible
 variable (μ : LeftModuleAlgebra R H A) {C D : Type*}
   [Semiring C] [Algebra R C] [Semiring D] [Algebra R D]
 
-/-- A pair of algebra maps out of `A` and `H` is smash-compatible when it satisfies the
-covariance relation `fH(h) fA(a) = Σ fA(h₁ · a) fH(h₂)`, stated without a choice of
-representation of `Δ h`. These are the pairs that factor through the smash product. -/
+/-- A pair of algebra maps out of {lean}`A` and {lean}`H` is smash-compatible when it satisfies the
+covariance relation
+$`\operatorname{fH}(h) \operatorname{fA}(a) = \sum \operatorname{fA}(h_1 \cdot a) \operatorname{fH}(h_2)`,
+stated without a choice of representation of $`\Delta h`. These are the pairs that factor through
+the smash product. -/
 def SmashCompatible (fA : A →ₐ[R] C) (fH : H →ₐ[R] C) : Prop :=
   ∀ h a, fH h * fA a = LinearMap.mul' R C (TensorProduct.map
     (fA.toLinearMap ∘ₗ LinearMap.applyₗ a ∘ₗ μ.action.toLinearMap) fH.toLinearMap (comul h))
 
 variable {μ}
 
-/-- The covariance relation in any representation of `Δ h`. -/
+/-- The covariance relation in any representation of $`\Delta h`. -/
 theorem SmashCompatible.mul_eq_sum {fA : A →ₐ[R] C} {fH : H →ₐ[R] C}
     (hc : μ.SmashCompatible fA fH) {h : H} {ι : Type*} (r : Repr R h ι) (a : A) :
     fH h * fA a = ∑ i ∈ r.index, fA (μ.action (r.left i) a) * fH (r.right i) := by
   simp [hc h a, ← r.eq, map_sum]
 
 /-- Smash compatibility is the covariance relation in any family of finite representations of
-`Δ h`. -/
+$`\Delta h`. -/
 theorem smashCompatible_iff {fA : A →ₐ[R] C} {fH : H →ₐ[R] C}
     {ι : H → Type*} (r : ∀ h, Repr R h (ι h)) :
     μ.SmashCompatible fA fH ↔ ∀ h a,
@@ -95,8 +107,9 @@ theorem SmashCompatible.comp {fA : A →ₐ[R] C} {fH : H →ₐ[R] C}
 
 end SmashCompatible
 
-/-- Tensoring a `SmashCompatible` pair `(fA, fH)` on the right with an `R`-algebra homomorphism
-`gH : H →ₐ[R] D` via the comultiplication of `H` yields a `SmashCompatible` pair in `C ⊗[R] D`. -/
+/-- Tensoring a {name}`SmashCompatible` pair {lean}`(fA, fH)` on the right with an {lean}`R`-algebra
+homomorphism {lean}`gH : H →ₐ[R] D` via the comultiplication of {lean}`H` yields a
+{name}`SmashCompatible` pair in $`C \otimes_{R} D`. -/
 theorem SmashCompatible.includeLeft_map_comul {μ : LeftModuleAlgebra R H A} {C D : Type*}
     [Semiring C] [Algebra R C] [Semiring D] [Algebra R D] {fA : A →ₐ[R] C} {fH : H →ₐ[R] C}
     (hf : μ.SmashCompatible fA fH) (gH : H →ₐ[R] D) :
@@ -140,7 +153,8 @@ theorem SmashCompatible.includeLeft_map_comul {μ : LeftModuleAlgebra R H A} {C 
             Bialgebra.comulAlgHom_apply, ← (r₂ i).eq, map_sum, Algebra.TensorProduct.map_tmul,
             Finset.mul_sum, Algebra.TensorProduct.tmul_mul_tmul, one_mul]
 
-/-- Left multiplication by `A` and `μ.action` form a `SmashCompatible` pair in `Module.End R A`. -/
+/-- Left multiplication by {lean}`A` and {lean}`μ.action` form a {name}`SmashCompatible` pair in
+{lean}`Module.End R A`. -/
 theorem smashCompatible_lsmul_action (μ : LeftModuleAlgebra R H A) :
     μ.SmashCompatible (Algebra.lsmul R R A) μ.action := by
   rw [smashCompatible_iff (ℛ R)]
@@ -148,19 +162,21 @@ theorem smashCompatible_lsmul_action (μ : LeftModuleAlgebra R H A) :
   ext b
   simpa [LinearMap.sum_apply] using μ.action_mul_eq_sum (ℛ R h) a b
 
-/-! ### Compatible `A`- and `H`-actions -/
+/-! ### Compatible $`A`- and $`H`-actions -/
 
-/-- Predicate expressing that `R`-compatible `A`- and `H`-module structures on `M` satisfy the
-smash-product Leibniz law `h • (a • m) = ∑ (h₁ · a) • (h₂ • m)`, formulated without choosing a
-coproduct representation. -/
+/-- Predicate expressing that {lean}`R`-compatible {lean}`A`- and {lean}`H`-module structures on
+{lean}`M` satisfy the smash-product Leibniz law
+$`h \bullet (a \bullet m) = \sum (h_1 \cdot a) \bullet (h_2 \bullet m)`, formulated without choosing
+a coproduct representation. -/
 @[mk_iff]
 class IsCompatibleAction (μ : LeftModuleAlgebra R H A) (M : Type*)
     [AddCommMonoid M] [Module R M] [Module A M] [IsScalarTower R A M]
     [Module H M] [IsScalarTower R H M] : Prop where
-  /-- The `A`-action and `H`-action form a `SmashCompatible` pair in `Module.End R M`. -/
+  /-- The {lean}`A`-action and {lean}`H`-action form a {name}`SmashCompatible` pair in
+  {lean}`Module.End R M`. -/
   smashCompatible : μ.SmashCompatible (Algebra.lsmul R (A := A) R M) (Algebra.lsmul R (A := H) R M)
 
-/-- The smash-product Leibniz law in any finite representation of `comul h`. -/
+/-- The smash-product Leibniz law in any finite representation of $`\operatorname{comul}(h)`. -/
 theorem IsCompatibleAction.smul_smul_eq_sum {μ : LeftModuleAlgebra R H A} {M : Type*}
     [AddCommMonoid M] [Module R M] [Module A M] [IsScalarTower R A M]
     [Module H M] [IsScalarTower R H M] [hc : μ.IsCompatibleAction M]
@@ -168,7 +184,8 @@ theorem IsCompatibleAction.smul_smul_eq_sum {μ : LeftModuleAlgebra R H A} {M : 
     h • (a • m) = ∑ i ∈ r.index, μ.action (r.left i) a • (r.right i • m) := by
   simpa [LinearMap.sum_apply] using DFunLike.congr_fun (hc.smashCompatible.mul_eq_sum r a) m
 
-/-- Characterization of `IsCompatibleAction` using a family of finite coproduct representations. -/
+/-- Characterization of {name}`IsCompatibleAction` using a family of finite coproduct
+representations. -/
 theorem isCompatibleAction_iff_sum (μ : LeftModuleAlgebra R H A) (M : Type*)
     [AddCommMonoid M] [Module R M] [Module A M] [IsScalarTower R A M]
     [Module H M] [IsScalarTower R H M] {ι : H → Type*} (r : ∀ h, Coalgebra.Repr R h (ι h)) :

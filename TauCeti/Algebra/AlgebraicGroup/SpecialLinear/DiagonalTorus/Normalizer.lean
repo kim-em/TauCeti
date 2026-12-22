@@ -13,46 +13,52 @@ public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Diagonal.TitsSyste
 import Mathlib.FieldTheory.Finite.Basic
 import TauCeti.Algebra.Ring.Card
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The rational normalizer of the diagonal torus of `SLₙ` is the determinant-one monomial subgroup
+# The rational normalizer of the diagonal torus of $`\operatorname{SL}_n` is the determinant-one
+monomial subgroup
 
-Let `T ⊆ SL_{r+1}` be the diagonal torus over a field `k`. The rational points of `SL_{r+1}` that
-normalize the subgroup scheme `T` are the determinant-one monomial matrices, over every field: a
-matrix normalizes `T` exactly when it normalizes the determinant-one diagonal matrices over an
-algebraic closure of `k`, and there the normalizer of the diagonal matrices is the group of
-determinant-one monomial matrices.
+Let $`T \subseteq \operatorname{SL}_{r+1}` be the diagonal torus over a field $`k`. The rational
+points of $`\operatorname{SL}_{r+1}` that normalize the subgroup scheme $`T` are the determinant-one
+monomial matrices, over every field: a matrix normalizes $`T` exactly when it normalizes the
+determinant-one diagonal matrices over an algebraic closure of $`k`, and there the normalizer of the
+diagonal matrices is the group of determinant-one monomial matrices.
 
-Consequently the subgroup `N` of the Tits system `TauCeti.slTitsSystem` is the group of rational
-points of the scheme normalizer of `T`, over every field. It is the normalizer
-of the group `T(k)` of rational diagonal matrices exactly when `T(k)` separates the coordinates.
-For `SL₂` this fails over `𝔽₂` and `𝔽₃`: there `T(k)` is the centre
-(`Matrix.SpecialLinearGroup.diagonalTorus_two_eq_center_iff`), so its normalizer is all of
-`SL₂(k)` (`Matrix.SpecialLinearGroup.normalizer_diagonalTorus_two_eq_top`), while the rational
-points of the scheme normalizer are the determinant-one monomial matrices, a proper subgroup. The
-file ends with these statements over `ZMod 3`.
+Consequently the subgroup $`N` of the Tits system {name}`TauCeti.slTitsSystem` is the group of
+rational points of the scheme normalizer of $`T`, over every field. It is the normalizer of the
+group $`T(k)` of rational diagonal matrices exactly when $`T(k)` separates the coordinates. For
+$`\operatorname{SL}_2` this fails over $`\mathbb{F}_2` and $`\mathbb{F}_3`: there $`T(k)` is the
+centre ({name}`Matrix.SpecialLinearGroup.diagonalTorus_two_eq_center_iff`), so its normalizer is all
+of $`\operatorname{SL}_2(k)`
+({name}`Matrix.SpecialLinearGroup.normalizer_diagonalTorus_two_eq_top`), while the rational points
+of the scheme normalizer are the determinant-one monomial matrices, a proper subgroup. The file ends
+with these statements over {lean}`ZMod 3`.
 
 ## Main declarations
 
-* `TauCeti.SpecialLinear.conjugate_diagonalTorusDefiningIdeal_eq_self_iff`: a rational point of
-  `SL_{r+1}` normalizes the diagonal torus exactly when its matrix is monomial.
-* `TauCeti.SpecialLinear.map_normalizerPoints_diagonalTorusCoordinateMap` and
-  `TauCeti.SpecialLinear.map_quotientPointsSubgroup_normalizer_diagonalTorusDefiningIdeal`: the
-  rational normalizer of the diagonal torus, and the group of rational points of its scheme
+* {forward}`TauCeti.SpecialLinear.conjugate_diagonalTorusDefiningIdeal_eq_self_iff`: a rational
+  point of $`\operatorname{SL}_{r+1}` normalizes the diagonal torus exactly when its matrix is
+  monomial.
+* {forward}`TauCeti.SpecialLinear.map_normalizerPoints_diagonalTorusCoordinateMap` and
+  {forward}`TauCeti.SpecialLinear.map_quotientPointsSubgroup_normalizer_diagonalTorusDefiningIdeal`:
+  the rational normalizer of the diagonal torus, and the group of rational points of its scheme
   normalizer, are the group of determinant-one monomial matrices.
-* `TauCeti.SpecialLinear.slTitsSystem_subgroupN_eq_map_normalizerPoints`: the subgroup `N` of the
-  standard Tits system is the rational normalizer of the diagonal torus.
-* `TauCeti.SpecialLinear.map_normalizerPoints_diagonalTorusCoordinateMap_eq_normalizer_iff`: the
-  rational normalizer is the normalizer of the rational diagonal matrices exactly when these
+* {forward}`TauCeti.SpecialLinear.slTitsSystem_subgroupN_eq_map_normalizerPoints`: the subgroup $`N`
+  of the standard Tits system is the rational normalizer of the diagonal torus.
+* {forward}`TauCeti.SpecialLinear.map_normalizerPoints_diagonalTorusCoordinateMap_eq_normalizer_iff`:
+  the rational normalizer is the normalizer of the rational diagonal matrices exactly when these
   separate coordinates.
-* `TauCeti.SpecialLinear.map_normalizerPoints_diagonalTorusCoordinateMap_one_ne_normalizer`: for
-  `SL₂` over a field in which every unit has square one, the rational normalizer is not the
-  normalizer of the rational diagonal matrices.
+* {forward}`TauCeti.SpecialLinear.map_normalizerPoints_diagonalTorusCoordinateMap_one_ne_normalizer`:
+  for $`\operatorname{SL}_2` over a field in which every unit has square one, the rational
+  normalizer is not the normalizer of the rational diagonal matrices.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §1.j, Example 17.42 and §21.1.
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §8.10 and Example 14.20.
+* J. S. Milne, _Algebraic Groups_ (2017), §1.j, Example 17.42 and §21.1.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §8.10 and Example 14.20.
 -/
 
 public section
@@ -65,9 +71,10 @@ universe u
 
 variable (k : Type u) [Field k] (r : ℕ)
 
-/-- **A rational point of `SL_{r+1}` normalizes the diagonal torus exactly when it is monomial.**
-Over every field `k`, conjugation by a rational point `g` fixes the Hopf ideal of the diagonal
-torus exactly when the matrix of `g` has a single nonzero entry in every row and column. -/
+/-- *A rational point of $`\operatorname{SL}_{r+1}` normalizes the diagonal torus exactly when it is
+monomial.* Over every field {lean}`k`, conjugation by a rational point {lean}`g` fixes the Hopf
+ideal of the diagonal torus exactly when the matrix of {lean}`g` has a single nonzero entry in every
+row and column. -/
 theorem conjugate_diagonalTorusDefiningIdeal_eq_self_iff
     (g : WithConv (coordinateHopfAlgebra k (r + 1) →ₐ[k] k)) :
     (diagonalTorusDefiningIdeal r k).conjugate g = diagonalTorusDefiningIdeal r k ↔
@@ -94,8 +101,8 @@ theorem conjugate_diagonalTorusDefiningIdeal_eq_self_iff
     ← map_quotientPointsSubgroup_diagonalTorusDefiningIdeal r k (AlgebraicClosure k),
     ← Subgroup.map_equiv_normalizer_eq, Subgroup.mem_map_equiv, MulEquiv.symm_apply_apply]
 
-/-- **The rational normalizer of the diagonal torus of `SL_{r+1}` is the group of determinant-one
-monomial matrices**, over every field. -/
+/-- *The rational normalizer of the diagonal torus of $`\operatorname{SL}_{r+1}` is the group of
+determinant-one monomial matrices*, over every field. -/
 theorem map_normalizerPoints_diagonalTorusCoordinateMap :
     (BialgHom.normalizerPoints (diagonalTorusCoordinateMap r k).hom
         (diagonalTorusCoordinateMap_surjective r k)).map
@@ -106,8 +113,9 @@ theorem map_normalizerPoints_diagonalTorusCoordinateMap :
     conjugate_diagonalTorusDefiningIdeal_eq_self_iff, MulEquiv.apply_symm_apply,
     Subgroup.mem_comap]
 
-/-- **The rational points of the scheme normalizer of the diagonal torus of `SL_{r+1}` form the
-group of determinant-one monomial matrices**, over every field. -/
+/-- *The rational points of the scheme normalizer of the diagonal torus of
+$`\operatorname{SL}_{r+1}` form the group of determinant-one monomial matrices*, over every field.
+-/
 theorem map_quotientPointsSubgroup_normalizer_diagonalTorusDefiningIdeal :
     (CommHopfAlgCat.quotientPointsSubgroup (coordinateHopfAlgebra k (r + 1))
         (diagonalTorusDefiningIdeal r k).normalizer (CommAlgCat.of k k)).map
@@ -118,9 +126,9 @@ theorem map_quotientPointsSubgroup_normalizer_diagonalTorusDefiningIdeal :
     conjugate_diagonalTorusDefiningIdeal_eq_self_iff, MulEquiv.apply_symm_apply,
     Subgroup.mem_comap]
 
-/-- **The subgroup `N` of the standard Tits system of `SL_{r+1}` is the rational normalizer of the
-diagonal torus**: over every field, it is the group of rational points normalizing the subgroup
-scheme of diagonal matrices. -/
+/-- *The subgroup $`N` of the standard Tits system of $`\operatorname{SL}_{r+1}` is the rational
+normalizer of the diagonal torus*: over every field, it is the group of rational points normalizing
+the subgroup scheme of diagonal matrices. -/
 theorem slTitsSystem_subgroupN_eq_map_normalizerPoints :
     (slTitsSystem k r).subgroupN =
       (BialgHom.normalizerPoints (diagonalTorusCoordinateMap r k).hom
@@ -128,8 +136,8 @@ theorem slTitsSystem_subgroupN_eq_map_normalizerPoints :
         (pointsMulEquiv (R := k) (A := k) (r + 1)).toMonoidHom := by
   rw [slTitsSystem_subgroupN, map_normalizerPoints_diagonalTorusCoordinateMap]
 
-/-- **The rational normalizer of the diagonal torus of `SL_{r+1}` is the normalizer of the group
-of rational diagonal matrices exactly when these separate coordinates.** -/
+/-- *The rational normalizer of the diagonal torus of $`\operatorname{SL}_{r+1}` is the normalizer
+of the group of rational diagonal matrices exactly when these separate coordinates.* -/
 theorem map_normalizerPoints_diagonalTorusCoordinateMap_eq_normalizer_iff :
     (BialgHom.normalizerPoints (diagonalTorusCoordinateMap r k).hom
         (diagonalTorusCoordinateMap_surjective r k)).map
@@ -140,10 +148,10 @@ theorem map_normalizerPoints_diagonalTorusCoordinateMap_eq_normalizer_iff :
   rw [map_normalizerPoints_diagonalTorusCoordinateMap, eq_comm,
     Matrix.SpecialLinearGroup.normalizer_diagonalTorus_eq_comap_monomialGL_iff]
 
-/-- For `SL₂` over a field in which every unit has square one, such as the fields with two and
-three elements, the rational normalizer of the diagonal torus is not the normalizer of the group
-of rational diagonal matrices: that group is central, so every matrix normalizes it, while a
-transvection does not normalize the torus. -/
+/-- For $`\operatorname{SL}_2` over a field in which every unit has square one, such as the fields
+with two and three elements, the rational normalizer of the diagonal torus is not the normalizer of
+the group of rational diagonal matrices: that group is central, so every matrix normalizes it, while
+a transvection does not normalize the torus. -/
 theorem map_normalizerPoints_diagonalTorusCoordinateMap_one_ne_normalizer
     (h : ∀ a : kˣ, a ^ 2 = 1) :
     (BialgHom.normalizerPoints (diagonalTorusCoordinateMap 1 k).hom

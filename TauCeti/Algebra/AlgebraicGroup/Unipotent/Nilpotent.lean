@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Embedding
 public import TauCeti.Algebra.AlgebraicGroup.UpperUnitriangular.Nilpotent
 import TauCeti.RepresentationTheory.Unipotent.Solvable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nilpotence of the rational points of a unipotent group
@@ -18,20 +21,20 @@ theorem embed the rational points into an upper-unitriangular matrix group.
 
 For a reduced group over an algebraically closed field, a separate coordinate-algebra argument
 allows the field and coordinate ring to lie in independent universes: precomposition with a
-surjective coordinate map from `O(U_n)` injects the rational points into the nilpotent group
-`U_n(k)`.
+surjective coordinate map from $`O(U_n)` injects the rational points into the nilpotent group
+$`U_n(k)`.
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.isNilpotent_points_of_forall_isUnipotentPoint`: the group of rational
-  points of a finite-type affine group with unipotent rational points is nilpotent.
-* `TauCeti.HopfAlgebra.isNilpotent_points_of_forall_isUnipotentPoint_of_isAlgClosed`: the
+* {forward}`TauCeti.HopfAlgebra.isNilpotent_points_of_forall_isUnipotentPoint`: the group of
+  rational points of a finite-type affine group with unipotent rational points is nilpotent.
+* {forward}`TauCeti.HopfAlgebra.isNilpotent_points_of_forall_isUnipotentPoint_of_isAlgClosed`: the
   independent-universe version for reduced groups over an algebraically closed field.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 14.21: a unipotent group is nilpotent.
-* A. Borel, *Linear Algebraic Groups*, §4.8.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 14.21: a unipotent group is nilpotent.
+* A. Borel, _Linear Algebraic Groups_, §4.8.
 -/
 
 public section
@@ -73,7 +76,7 @@ theorem isNilpotent_points_of_forall_isUnipotentPoint
 
 variable {k H : Type*} [Field k] [CommRing H] [_root_.HopfAlgebra k H]
 
-/-- **The rational points of a unipotent group are nilpotent.** A reduced finite-type affine group
+/-- *The rational points of a unipotent group are nilpotent.* A reduced finite-type affine group
 over an algebraically closed field whose rational points are all unipotent has a nilpotent group
 of rational points. The field and coordinate ring may lie in independent universes. -/
 theorem isNilpotent_points_of_forall_isUnipotentPoint_of_isAlgClosed

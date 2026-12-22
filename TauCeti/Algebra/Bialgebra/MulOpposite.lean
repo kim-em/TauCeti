@@ -9,13 +9,16 @@ public import Mathlib.Algebra.Algebra.Opposite
 public import Mathlib.LinearAlgebra.TensorProduct.Opposite
 public import Mathlib.RingTheory.Bialgebra.Basic
 public import TauCeti.Algebra.Coalgebra.MulOpposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Opposite bialgebras
 
-For an `R`-bialgebra `A`, the multiplicative opposite `Aᵐᵒᵖ` (equipped with Mathlib's coalgebra
-structure from `Mathlib.RingTheory.Coalgebra.MulOpposite`) is again an `R`-bialgebra
-(`MulOpposite.instBialgebra`).
+For an $`R`-bialgebra $`A`, the multiplicative opposite $`A^{mop}` (equipped with Mathlib's
+coalgebra structure from {module}`Mathlib.RingTheory.Coalgebra.MulOpposite`) is again an
+$`R`-bialgebra ({forward}`MulOpposite.instBialgebra`).
 -/
 
 @[expose] public section

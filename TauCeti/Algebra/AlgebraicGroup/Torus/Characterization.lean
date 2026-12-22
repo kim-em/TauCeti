@@ -12,6 +12,9 @@ import TauCeti.Algebra.AlgebraicGroup.GeometricallyReduced.BaseChange
 import TauCeti.Algebra.MonoidAlgebra.Torsion
 import TauCeti.RingTheory.Spectrum.Prime.Topology
 import TauCeti.GroupTheory.FiniteAbelian.TorsionFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characterization of tori among groups of multiplicative type
@@ -23,19 +26,20 @@ generation then identifies it with a finite-rank free abelian group.
 
 ## Main declarations
 
-* `TauCeti.splitTorusCommHopfAlgProperty_coordinateRing`: the coordinate Hopf algebra of a
+* {forward}`TauCeti.splitTorusCommHopfAlgProperty_coordinateRing`: the coordinate Hopf algebra of a
   finitely generated torsion-free commutative group is a split torus.
-* `TauCeti.splitTorusCommHopfAlgProperty.groupLikeSpanned`: every split torus is diagonalizable.
-* `iff_multiplicativeType_and_geometricallyConnected_and_geometricallyReduced`: a finite-type
-  commutative Hopf algebra over a field is a torus exactly when it is of multiplicative type,
-  geometrically connected, and geometrically reduced.
-* `TauCeti.splitTorusCommHopfAlgProperty.of_groupLikeSetSpan_eq_top`: a reduced connected
+* {forward}`TauCeti.splitTorusCommHopfAlgProperty.groupLikeSpanned`: every split torus is
+  diagonalizable.
+* {forward (full := TauCeti.torusCommHopfAlgProperty.iff_multiplicativeType_and_geometricallyConnected_and_geometricallyReduced)}`iff_multiplicativeType_and_geometricallyConnected_and_geometricallyReduced`:
+  a finite-type commutative Hopf algebra over a field is a torus exactly when it is of
+  multiplicative type, geometrically connected, and geometrically reduced.
+* {forward}`TauCeti.splitTorusCommHopfAlgProperty.of_groupLikeSetSpan_eq_top`: a reduced connected
   diagonalizable group is a split torus.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Definitions 12.14 and 12.17.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 2.
+* J. S. Milne, _Algebraic Groups_ (2017), Definitions 12.14 and 12.17.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 2.
 -/
 
 public section
@@ -46,8 +50,8 @@ namespace TauCeti
 
 universe u
 
-/-- **The coordinate Hopf algebra of a finitely generated torsion-free commutative group is a
-split torus.** Such a `G` is free of some finite rank `n`, which is then the rank of the split
+/-- *The coordinate Hopf algebra of a finitely generated torsion-free commutative group is a
+split torus.* Such a {lean}`G` is free of some finite rank $`n`, which is then the rank of the split
 torus. -/
 theorem splitTorusCommHopfAlgProperty_coordinateRing (K : Type u) [CommRing K]
     (G : FGCommGrpCat.{u}) [IsMulTorsionFree G] :
@@ -60,7 +64,7 @@ theorem splitTorusCommHopfAlgProperty_coordinateRing (K : Type u) [CommRing K]
       ((AddEquiv.toMultiplicative ((Finsupp.domCongr Equiv.ulift).trans
         (Finsupp.linearEquivFunOnFinite ℤ ℤ (Fin n)).toAddEquiv)).trans e.symm))⟩⟩
 
-/-- **Every split torus is diagonalizable:** its coordinate Hopf algebra is spanned by its
+/-- *Every split torus is diagonalizable:* its coordinate Hopf algebra is spanned by its
 group-like elements. -/
 @[grind →]
 theorem splitTorusCommHopfAlgProperty.groupLikeSpanned
@@ -74,8 +78,8 @@ theorem splitTorusCommHopfAlgProperty.groupLikeSpanned
 
 namespace torusCommHopfAlgProperty
 
-/-- **A finite-type commutative Hopf algebra over a field is a torus if and only if it is a
-group of multiplicative type, geometrically connected, and geometrically reduced.** -/
+/-- *A finite-type commutative Hopf algebra over a field is a torus if and only if it is a
+group of multiplicative type, geometrically connected, and geometrically reduced.* -/
 theorem iff_multiplicativeType_and_geometricallyConnected_and_geometricallyReduced
     (k : Type u) [Field k] (H : FiniteTypeCommHopfAlgCat.{u, u} k) :
     torusCommHopfAlgProperty k H ↔
@@ -116,7 +120,7 @@ theorem iff_multiplicativeType_and_geometricallyConnected_and_geometricallyReduc
 
 end torusCommHopfAlgProperty
 
-/-- **A reduced connected diagonalizable group is a split torus.**
+/-- *A reduced connected diagonalizable group is a split torus.*
 Diagonalizability is expressed by the group-like elements spanning the coordinate Hopf
 algebra. -/
 theorem splitTorusCommHopfAlgProperty.of_groupLikeSetSpan_eq_top {k : Type u} [Field k]

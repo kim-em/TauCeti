@@ -10,54 +10,57 @@ public import TauCeti.Algebra.AlgebraicGroup.UpperUnitriangular.Scheme
 public import TauCeti.Algebra.Coalgebra.Subcoalgebra.GroupLike
 import TauCeti.Algebra.Bialgebra.Hom.Basic
 import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Triangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representations with upper-unitriangular coefficient matrices
 
-Let `M` be a finite free comodule over a commutative Hopf algebra `H`. If the coefficient matrix
-of `M` in a basis `b` is upper unitriangular, evaluation at its strict-upper entries defines a
+Let $`M` be a finite free comodule over a commutative Hopf algebra $`H`. If the coefficient matrix
+of $`M` in a basis $`b` is upper unitriangular, evaluation at its strict-upper entries defines a
 coordinate Hopf-algebra morphism
 
-```text
+```
 O(U_n) ⟶ H.
 ```
 
-This morphism factors the usual coordinate morphism `O(GL_n) ⟶ H` through the quotient
-`O(GL_n) ⟶ O(U_n)`. Consequently, if `M` is faithful, the represented affine group embeds as
-a closed subgroup of `U_n`.
+This morphism factors the usual coordinate morphism $`O(\operatorname{GL}_n) \longrightarrow H`
+through the quotient $`O(\operatorname{GL}_n) \longrightarrow O(U_n)`. Consequently, if $`M` is
+faithful, the represented affine group embeds as a closed subgroup of $`U_n`.
 
 Over a domain, such a group admits only trivial homomorphisms from diagonalizable groups: when the
-coordinate morphism `O(GL_n) ⟶ H` is surjective, every bialgebra morphism from `H` to a
-torsion-free bialgebra spanned by its group-like elements is the counit followed by the unit,
-since it sends the coefficient matrix to the identity.
+coordinate morphism $`O(\operatorname{GL}_n) \longrightarrow H` is surjective, every bialgebra
+morphism from $`H` to a torsion-free bialgebra spanned by its group-like elements is the counit
+followed by the unit, since it sends the coefficient matrix to the identity.
 
 This is the coordinate-algebra bridge used by the upper-unitriangular embedding characterization in
-`TauCeti.Algebra.AlgebraicGroup.Unipotent.Embedding`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Unipotent.Embedding`.
 
 ## Main declarations
 
-* `TauCeti.Comodule.upperUnitriangularCoordinateBialgHom`: the coordinate morphism to an
+* {forward}`TauCeti.Comodule.upperUnitriangularCoordinateBialgHom`: the coordinate morphism to an
   upper-unitriangular representation.
-* `TauCeti.Comodule.upperUnitriangularCoordinateBialgHom_X`: its value on strict-upper
+* {forward}`TauCeti.Comodule.upperUnitriangularCoordinateBialgHom_X`: its value on strict-upper
   coordinate generators.
-* `TauCeti.Comodule.upperUnitriangularCoordinateBialgHom_comp_coordinateMap`: its factorization of
-  the general-linear coordinate morphism.
-* `TauCeti.Comodule.upperUnitriangularCoordinateGroupSchemeHom`: the corresponding group-scheme
-  morphism into `U_n`.
-* `TauCeti.Comodule.isClosedImmersion_upperUnitriangularCoordinateGroupSchemeHom_iff_isFaithful`:
-  the morphism into `U_n` is a closed immersion exactly when the comodule is faithful.
+* {forward}`TauCeti.Comodule.upperUnitriangularCoordinateBialgHom_comp_coordinateMap`: its
+  factorization of the general-linear coordinate morphism.
+* {forward}`TauCeti.Comodule.upperUnitriangularCoordinateGroupSchemeHom`: the corresponding
+  group-scheme morphism into $`U_n`.
+* {forward}`TauCeti.Comodule.isClosedImmersion_upperUnitriangularCoordinateGroupSchemeHom_iff_isFaithful`:
+  the morphism into $`U_n` is a closed immersion exactly when the comodule is faithful.
 
-In the `Module.Basis` namespace:
+In the {name}`Module.Basis` namespace:
 
-* `bialgHom_eq_unit_comp_counit_of_isUpperUnitriangular_of_surjective_of_groupLikeSetSpan_eq_top`:
-  over a domain, if an upper-unitriangular representation of `H` has surjective coordinate
-  morphism, then every bialgebra morphism from `H` to a torsion-free bialgebra spanned by its
+* {forward (full := Module.Basis.bialgHom_eq_unit_comp_counit_of_isUpperUnitriangular_of_surjective_of_groupLikeSetSpan_eq_top)}`bialgHom_eq_unit_comp_counit_of_isUpperUnitriangular_of_surjective_of_groupLikeSetSpan_eq_top`:
+  over a domain, if an upper-unitriangular representation of $`H` has surjective coordinate
+  morphism, then every bialgebra morphism from $`H` to a torsion-free bialgebra spanned by its
   group-like elements is the counit followed by the unit.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
 -/
 
 public section
@@ -79,7 +82,7 @@ variable [CommRing R] [CommRing H] [HopfAlgebra R H]
 variable [AddCommMonoid M] [Module R M] [Comodule R H M]
 variable [Fintype m] [LinearOrder m]
 
-/-- Evaluate the strict-upper coordinates of `O(U_n)` at the corresponding entries of the
+/-- Evaluate the strict-upper coordinates of $`O(U_n)` at the corresponding entries of the
 coefficient matrix. The upper-unitriangular hypothesis is used below to prove this algebra map
 respects the coalgebra structure. -/
 private def upperUnitriangularCoordinateAlgHom
@@ -134,7 +137,7 @@ private theorem upperUnitriangularCoordinateAlgHom_comul
   exact (comul_coefficientMatrix_eq_sum (C := H) b ij.val.1 ij.val.2).symm
 
 /-- The coordinate Hopf-algebra morphism of a comodule whose coefficient matrix is upper
-unitriangular in the chosen basis. It sends each strict-upper coordinate of `U_n` to the
+unitriangular in the chosen basis. It sends each strict-upper coordinate of $`U_n` to the
 corresponding matrix coefficient. -/
 def upperUnitriangularCoordinateBialgHom
     (b : Basis m R M) (h : (coefficientMatrix (C := H) b).IsUpperUnitriangular) :
@@ -173,7 +176,7 @@ theorem upperUnitriangularCoordinateBialgHom_genericMatrix_apply
     h.coe_toGL]
 
 /-- The coordinate morphism of an upper-unitriangular representation factors the ordinary
-general-linear coordinate morphism through `O(U_n)`. -/
+general-linear coordinate morphism through $`O(U_n)`. -/
 theorem upperUnitriangularCoordinateBialgHom_comp_coordinateMap
     (b : Basis (Fin n) R M) (h : (coefficientMatrix (C := H) b).IsUpperUnitriangular) :
     (upperUnitriangularCoordinateBialgHom (H := H) b h).comp
@@ -200,7 +203,7 @@ theorem upperUnitriangularCoordinateBialgHom_comp_coordinateMap
   exact AlgHom.congr_fun hAlg x
 
 /-- If the ordinary coordinate morphism of an upper-unitriangular representation is surjective,
-then its factored coordinate morphism `O(U_n) ⟶ H` is surjective. -/
+then its factored coordinate morphism $`O(U_n) \longrightarrow H` is surjective. -/
 theorem upperUnitriangularCoordinateBialgHom_surjective_of_coordinateBialgHom_surjective
     (b : Basis (Fin n) R M) (h : (coefficientMatrix (C := H) b).IsUpperUnitriangular)
     (hsurj : Function.Surjective (coordinateBialgHom (H := H) b)) :
@@ -240,7 +243,7 @@ theorem upperUnitriangularCoordinateBialgHom_surjective_iff_isFaithful
 
 variable {m : Type} [Fintype m] [LinearOrder m]
 
-/-- The morphism from the affine group represented by `H` to the upper-unitriangular group
+/-- The morphism from the affine group represented by {lean}`H` to the upper-unitriangular group
 associated to a basis in which the coefficient matrix is upper unitriangular. -/
 def upperUnitriangularCoordinateGroupSchemeHom
     (b : Basis m R M) (h : (coefficientMatrix (C := H) b).IsUpperUnitriangular) :
@@ -260,8 +263,8 @@ theorem upperUnitriangularCoordinateGroupSchemeHom_def
         eqToHom (UpperUnitriangular.groupScheme_def R m).symm :=
   (rfl)
 
-/-- Composing the upper-unitriangular representation with `U_n ⟶ GL_n` recovers the usual
-general-linear representation. -/
+/-- Composing the upper-unitriangular representation with $`U_n \longrightarrow \operatorname{GL}_n`
+recovers the usual general-linear representation. -/
 theorem upperUnitriangularCoordinateGroupSchemeHom_comp_inclusion
     (b : Basis (Fin n) R M) (h : (coefficientMatrix (C := H) b).IsUpperUnitriangular) :
     upperUnitriangularCoordinateGroupSchemeHom (H := H) b h ≫
@@ -292,7 +295,7 @@ theorem isClosedImmersion_upperUnitriangularCoordinateGroupSchemeHom_iff
   exact CommHopfAlgCat.isClosedImmersion_hopfSpec_map_comp_eqToHom_iff
     (UpperUnitriangular.groupScheme_def R m) _
 
-/-- The morphism into `U_n` defined by an upper-unitriangular coefficient matrix is a closed
+/-- The morphism into $`U_n` defined by an upper-unitriangular coefficient matrix is a closed
 immersion exactly when the comodule is faithful. -/
 theorem isClosedImmersion_upperUnitriangularCoordinateGroupSchemeHom_iff_isFaithful
     (b : Basis (Fin n) R M) (h : (coefficientMatrix (C := H) b).IsUpperUnitriangular) :
@@ -318,11 +321,11 @@ variable {R : Type u} {H : Type v} {K : Type w} {M : Type x} [CommRing R] [IsDom
   [CommRing H] [HopfAlgebra R H] [Ring K] [Bialgebra R K] [Module.IsTorsionFree R K]
   [AddCommMonoid M] [Module R M] [Comodule R H M] {n : ℕ}
 
-/-- **A group with a faithful upper-unitriangular representation admits only trivial
-homomorphisms from diagonalizable groups.** Over a domain, suppose that an `H`-comodule has an
-upper-unitriangular coefficient matrix whose coordinate morphism `O(GLₙ) → H` is surjective. Then
-every bialgebra morphism from `H` to a torsion-free bialgebra spanned by its group-like elements
-is the counit followed by the unit. -/
+/-- *A group with a faithful upper-unitriangular representation admits only trivial homomorphisms
+from diagonalizable groups.* Over a domain, suppose that an {lean}`H`-comodule has an
+upper-unitriangular coefficient matrix whose coordinate morphism $`O(\operatorname{GL}_n) \to H` is
+surjective. Then every bialgebra morphism from {lean}`H` to a torsion-free bialgebra spanned by its
+group-like elements is the counit followed by the unit. -/
 theorem
     bialgHom_eq_unit_comp_counit_of_isUpperUnitriangular_of_surjective_of_groupLikeSetSpan_eq_top
     (b : Module.Basis (Fin n) R M) (hb : (coefficientMatrix (C := H) b).IsUpperUnitriangular)

@@ -8,40 +8,45 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.DiagonalTorus.Conjugacy
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.DiagonalTorus.Maximal
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Diagonal.Diagonalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Conjugating diagonalizable subgroups of `Sp₂ₘ` into the diagonal torus
+# Conjugating diagonalizable subgroups of $`\operatorname{Sp}_{2m}` into the diagonal torus
 
-Over a field `k`, every diagonalizable closed subgroup of `Sp₂ₘ` is conjugate, by a rational
-point of `Sp₂ₘ`, into the paired diagonal torus. In Hopf coordinates, a closed subgroup is
-diagonalizable when the group-like elements span its quotient coordinate Hopf algebra, and
-containment is reversed: the conclusion reads `(diagonalTorusDefiningIdeal k m).conjugate g ≤ I`.
+Over a field $`k`, every diagonalizable closed subgroup of $`\operatorname{Sp}_{2m}` is conjugate,
+by a rational point of $`\operatorname{Sp}_{2m}`, into the paired diagonal torus. In Hopf
+coordinates, a closed subgroup is diagonalizable when the group-like elements span its quotient
+coordinate Hopf algebra, and containment is reversed: the conclusion reads
+$`(\operatorname{diagonalTorusDefiningIdeal}(k, m))^{g} \le I`, with $`(\cdot)^{g}` the conjugate by
+$`g`.
 
-As a consequence, every split maximal torus of `Sp₂ₘ` is conjugate to the diagonal torus, and
-any two split maximal tori are conjugate over the base field. Over an algebraically closed field
-every torus is split, so the maximal tori are exactly the conjugates of the diagonal torus, and
-any two maximal tori are conjugate.
+As a consequence, every split maximal torus of $`\operatorname{Sp}_{2m}` is conjugate to the
+diagonal torus, and any two split maximal tori are conjugate over the base field. Over an
+algebraically closed field every torus is split, so the maximal tori are exactly the conjugates of
+the diagonal torus, and any two maximal tori are conjugate.
 
 ## Main declarations
 
-* `TauCeti.Symplectic.exists_conjugate_diagonalTorusDefiningIdeal_le`: a diagonalizable closed
-  subgroup of `Sp₂ₘ` is contained in a conjugate of the diagonal torus.
-* `TauCeti.Symplectic.exists_eq_conjugate_diagonalTorusDefiningIdeal_of_isMaximalTorus`: a split
-  maximal torus of `Sp₂ₘ` is a conjugate of the diagonal torus.
-* `TauCeti.Symplectic.exists_conjugate_eq_of_isMaximalTorus_of_split`: any two split maximal tori
-  of `Sp₂ₘ` over a field are conjugate.
-* `TauCeti.Symplectic.isMaximalTorus_iff_exists_eq_conjugate_diagonalTorusDefiningIdeal`: over an
-  algebraically closed field, the maximal tori are exactly those conjugates.
-* `TauCeti.Symplectic.exists_conjugate_eq_of_isMaximalTorus`: any two maximal tori of `Sp₂ₘ` over
-  an algebraically closed field are conjugate.
+* {forward}`TauCeti.Symplectic.exists_conjugate_diagonalTorusDefiningIdeal_le`: a diagonalizable
+  closed subgroup of $`\operatorname{Sp}_{2m}` is contained in a conjugate of the diagonal torus.
+* {forward}`TauCeti.Symplectic.exists_eq_conjugate_diagonalTorusDefiningIdeal_of_isMaximalTorus`: a
+  split maximal torus of $`\operatorname{Sp}_{2m}` is a conjugate of the diagonal torus.
+* {forward}`TauCeti.Symplectic.exists_conjugate_eq_of_isMaximalTorus_of_split`: any two split
+  maximal tori of $`\operatorname{Sp}_{2m}` over a field are conjugate.
+* {forward}`TauCeti.Symplectic.isMaximalTorus_iff_exists_eq_conjugate_diagonalTorusDefiningIdeal`:
+  over an algebraically closed field, the maximal tori are exactly those conjugates.
+* {forward}`TauCeti.Symplectic.exists_conjugate_eq_of_isMaximalTorus`: any two maximal tori of
+  $`\operatorname{Sp}_{2m}` over an algebraically closed field are conjugate.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.12 and Section 17.a.
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), Proposition 8.4.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.12 and Section 17.a.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), Proposition 8.4.
 * The Hopf-ideal argument follows the general-linear and special-linear cases,
-  `TauCeti.GeneralLinear.exists_conjugate_diagonalTorusDefiningIdeal_le` and
-  `TauCeti.SpecialLinear.exists_conjugate_diagonalTorusDefiningIdeal_le`.
+  {name}`TauCeti.GeneralLinear.exists_conjugate_diagonalTorusDefiningIdeal_le` and
+  {name (scope := "TauCeti.Algebra.AlgebraicGroup.SpecialLinear.DiagonalTorus.Conjugacy")}`TauCeti.SpecialLinear.exists_conjugate_diagonalTorusDefiningIdeal_le`.
 -/
 
 public section
@@ -56,11 +61,14 @@ noncomputable section
 
 variable {k : Type u} [Field k] {m : ℕ}
 
-/-- **A diagonalizable closed subgroup of `Sp₂ₘ` is conjugate into the diagonal torus.**
+/-- *A diagonalizable closed subgroup of $`\operatorname{Sp}_{2m}` is conjugate into the diagonal
+torus.*
 
-If the quotient coordinate Hopf algebra of `I` is spanned by its group-like elements, then some
-rational point `g` of `Sp₂ₘ` conjugates the diagonal torus to a closed subgroup containing the one
-cut out by `I`. Containment of closed subgroups is the reversed inequality of Hopf ideals. -/
+If the quotient coordinate Hopf algebra of {lean}`I` is spanned by its group-like elements, then
+some rational point $`g` of $`\operatorname{Sp}_{2m}` conjugates the diagonal torus to a closed
+subgroup containing the one cut out by {lean}`I`. Containment of closed subgroups is the reversed
+inequality of Hopf ideals.
+-/
 theorem exists_conjugate_diagonalTorusDefiningIdeal_le
     (I : HopfIdeal k (coordinateHopfAlgebra k m))
     (hI : DiagonalizableGroup.groupLikeSpannedProperty k
@@ -107,9 +115,9 @@ theorem exists_conjugate_diagonalTorusDefiningIdeal_le
       CommHopfAlgCat.Hom.mapPointsFunctor_app_apply_apply, hx, map_zero]
   simpa using HopfIdeal.conjugate_mono g⁻¹ hle
 
-/-- **Split maximal tori of `Sp₂ₘ` are conjugate to the diagonal torus.** A maximal torus of
-`Sp₂ₘ` over `k` which is split over `k` is the conjugate of the diagonal torus by a rational
-point. -/
+/-- *Split maximal tori of $`\operatorname{Sp}_{2m}` are conjugate to the diagonal torus.* A maximal
+torus of $`\operatorname{Sp}_{2m}` over {lean}`k` which is split over {lean}`k` is the conjugate of
+the diagonal torus by a rational point. -/
 theorem exists_eq_conjugate_diagonalTorusDefiningIdeal_of_isMaximalTorus
     {I : HopfIdeal k (coordinateHopfAlgebra k m)}
     (hI : HopfIdeal.IsMaximalTorus k (coordinateHopfAlgebra k m) I)
@@ -122,8 +130,8 @@ theorem exists_eq_conjugate_diagonalTorusDefiningIdeal_of_isMaximalTorus
     (diagonalTorusDefiningIdeal k m) (isMaximalTorus_diagonalTorusDefiningIdeal k m)
     (exists_conjugate_diagonalTorusDefiningIdeal_le I) hI hsplit
 
-/-- **Any two split maximal tori of `Sp₂ₘ` over a field are conjugate** by a rational point of
-`Sp₂ₘ`. -/
+/-- *Any two split maximal tori of $`\operatorname{Sp}_{2m}` over a field are conjugate* by a
+rational point of $`\operatorname{Sp}_{2m}`. -/
 theorem exists_conjugate_eq_of_isMaximalTorus_of_split
     {I J : HopfIdeal k (coordinateHopfAlgebra k m)}
     (hI : HopfIdeal.IsMaximalTorus k (coordinateHopfAlgebra k m) I)
@@ -140,9 +148,9 @@ theorem exists_conjugate_eq_of_isMaximalTorus_of_split
     (exists_conjugate_diagonalTorusDefiningIdeal_le I)
     (exists_conjugate_diagonalTorusDefiningIdeal_le J) hI hJ hsplitI hsplitJ
 
-/-- **Maximal tori of `Sp₂ₘ` over an algebraically closed field are exactly the conjugates of the
-diagonal torus.** The equality is an equality of defining Hopf ideals, hence of closed subgroup
-schemes, rather than only of their rational points. -/
+/-- *Maximal tori of $`\operatorname{Sp}_{2m}` over an algebraically closed field are exactly the
+conjugates of the diagonal torus.* The equality is an equality of defining Hopf ideals, hence of
+closed subgroup schemes, rather than only of their rational points. -/
 theorem isMaximalTorus_iff_exists_eq_conjugate_diagonalTorusDefiningIdeal [IsAlgClosed k]
     (I : HopfIdeal k (coordinateHopfAlgebra k m)) :
     HopfIdeal.IsMaximalTorus k (coordinateHopfAlgebra k m) I ↔
@@ -152,8 +160,8 @@ theorem isMaximalTorus_iff_exists_eq_conjugate_diagonalTorusDefiningIdeal [IsAlg
     (diagonalTorusDefiningIdeal k m) (isMaximalTorus_diagonalTorusDefiningIdeal k m)
     I (exists_conjugate_diagonalTorusDefiningIdeal_le I)
 
-/-- **Any two maximal tori of `Sp₂ₘ` over an algebraically closed field are conjugate** by a
-rational point of `Sp₂ₘ`. -/
+/-- *Any two maximal tori of $`\operatorname{Sp}_{2m}` over an algebraically closed field are
+conjugate* by a rational point of $`\operatorname{Sp}_{2m}`. -/
 theorem exists_conjugate_eq_of_isMaximalTorus [IsAlgClosed k]
     {I J : HopfIdeal k (coordinateHopfAlgebra k m)}
     (hI : HopfIdeal.IsMaximalTorus k (coordinateHopfAlgebra k m) I)

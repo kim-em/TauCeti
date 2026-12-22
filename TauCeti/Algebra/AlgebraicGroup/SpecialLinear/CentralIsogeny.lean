@@ -12,47 +12,54 @@ import Mathlib.RingTheory.AdjoinRoot
 import TauCeti.Algebra.AlgebraicGroup.ProjectiveGeneralLinear.Quotient
 import TauCeti.Algebra.AlgebraicGroup.ProjectiveGeneralLinear.Reduced
 import TauCeti.Algebra.AlgebraicGroup.GeometricallyReduced.FaithfullyFlat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `SLₙ → PGLₙ` is a central isogeny
+# $`\operatorname{SL}_n \to \operatorname{PGL}_n` is a central isogeny
 
-The conjugation homomorphism `SLₙ → PGLₙ` is the central isogeny from the simply connected form to
-the adjoint form of type `Aₙ₋₁` (for `n ≥ 1`). Over every commutative base ring, and in every rank,
-this file proves:
+The conjugation homomorphism $`\operatorname{SL}_n \to \operatorname{PGL}_n` is the central isogeny
+from the simply connected form to the adjoint form of type $`A_{n-1}` (for $`n \ge 1`). Over every
+commutative base ring, and in every rank, this file proves:
 
-* its coordinate morphism `O(PGLₙ) → O(SLₙ)` is finite;
+* its coordinate morphism $`O(\operatorname{PGL}_n) \to O(\operatorname{SL}_n)` is finite;
 * its scheme-theoretic kernel is central;
-* every point of `PGLₙ` lifts to `SLₙ` after a faithfully flat, finitely presented extension of
-  its value algebra. Hence `PGLₙ` is the fppf quotient of `SLₙ` by that kernel, and the coordinate
-  morphism is injective, that is, `SLₙ → PGLₙ` is schematically dominant.
+* every point of $`\operatorname{PGL}_n` lifts to $`\operatorname{SL}_n` after a faithfully flat,
+  finitely presented extension of its value algebra. Hence $`\operatorname{PGL}_n` is the fppf
+  quotient of $`\operatorname{SL}_n` by that kernel, and the coordinate morphism is injective, that
+  is, $`\operatorname{SL}_n \to \operatorname{PGL}_n` is schematically dominant.
 
-Over a field these give the three conditions of `TauCeti.CommHopfAlgCat.IsCentralIsogeny`:
-faithful flatness follows from injectivity and geometric reducedness of `PGLₙ`.
+Over a field these give the three conditions of {name}`TauCeti.CommHopfAlgCat.IsCentralIsogeny`:
+faithful flatness follows from injectivity and geometric reducedness of $`\operatorname{PGL}_n`.
 
 ## Main declarations
 
-* `TauCeti.SpecialLinear.finite_conjugationMap`: the coordinate morphism of `SLₙ → PGLₙ` is
-  finite.
-* `TauCeti.SpecialLinear.isCentral_kernelHopfIdeal_conjugationMap`: the kernel of `SLₙ → PGLₙ`
-  is central.
-* `TauCeti.SpecialLinear.exists_lift_conjugationMap`: points of `PGLₙ` lift to `SLₙ`
-  fppf-locally.
-* `TauCeti.SpecialLinear.isIso_kernelFppfQuotientHom_conjugationMap`: `PGLₙ` is the fppf quotient
-  of `SLₙ` by the kernel of `SLₙ → PGLₙ`.
-* `TauCeti.SpecialLinear.injective_conjugationMap`: `SLₙ → PGLₙ` is schematically dominant.
-* `TauCeti.SpecialLinear.isCentralIsogeny_conjugationMap`: over a field, `SLₙ → PGLₙ` is a
-  central isogeny.
+* {forward}`TauCeti.SpecialLinear.finite_conjugationMap`: the coordinate morphism of
+  $`\operatorname{SL}_n \to \operatorname{PGL}_n` is finite.
+* {forward}`TauCeti.SpecialLinear.isCentral_kernelHopfIdeal_conjugationMap`: the kernel of
+  $`\operatorname{SL}_n \to \operatorname{PGL}_n` is central.
+* {forward}`TauCeti.SpecialLinear.exists_lift_conjugationMap`: points of $`\operatorname{PGL}_n`
+  lift to $`\operatorname{SL}_n` fppf-locally.
+* {forward}`TauCeti.SpecialLinear.isIso_kernelFppfQuotientHom_conjugationMap`:
+  $`\operatorname{PGL}_n` is the fppf quotient of $`\operatorname{SL}_n` by the kernel of
+  $`\operatorname{SL}_n \to \operatorname{PGL}_n`.
+* {forward}`TauCeti.SpecialLinear.injective_conjugationMap`:
+  $`\operatorname{SL}_n \to \operatorname{PGL}_n` is schematically dominant.
+* {forward}`TauCeti.SpecialLinear.isCentralIsogeny_conjugationMap`: over a field,
+  $`\operatorname{SL}_n \to \operatorname{PGL}_n` is a central isogeny.
 
 ## Implementation notes
 
-A point of `PGLₙ` lifts Zariski-locally to a point `g` of `GLₙ`
-(`TauCeti.ProjectiveGeneralLinear.exists_lift_conjugationMap`). Adjoining an `n`-th root `s` of
-`(det g)⁻¹` is a free extension of rank `n`, hence faithfully flat and finitely presented, and over
-it `s • g` has determinant one and the same inner automorphism of the matrix algebra as `g`.
+A point of $`\operatorname{PGL}_n` lifts Zariski-locally to a point $`g` of $`\operatorname{GL}_n`
+({name}`TauCeti.ProjectiveGeneralLinear.exists_lift_conjugationMap`). Adjoining an $`n`-th root $`s`
+of $`(\det g)^{-1}` is a free extension of rank $`n`, hence faithfully flat and finitely presented,
+and over it $`s \cdot g` has determinant one and the same inner automorphism of the matrix algebra
+as $`g`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Examples 5.49 and 21.4, and Proposition 1.70.
+* J. S. Milne, _Algebraic Groups_ (2017), Examples 5.49 and 21.4, and Proposition 1.70.
 -/
 
 public section
@@ -71,8 +78,9 @@ section Ring
 
 variable (R : Type u) [CommRing R]
 
-/-- **`SLₙ → PGLₙ` is finite**: the special-linear coordinate Hopf algebra is a finite module over
-the coordinate Hopf algebra of `PGLₙ`, over every commutative ring and in every rank. -/
+/-- *$`\operatorname{SL}_n \to \operatorname{PGL}_n` is finite*: the special-linear coordinate Hopf
+algebra is a finite module over the coordinate Hopf algebra of $`\operatorname{PGL}_n`, over every
+commutative ring and in every rank. -/
 theorem finite_conjugationMap : (conjugationMap n R).hom.toAlgHom.Finite := by
   let P := ProjectiveGeneralLinear.coordinateHopfAlgebra n R
   let S := coordinateHopfAlgebra R n
@@ -116,8 +124,9 @@ theorem finite_conjugationMap : (conjugationMap n R).hom.toAlgHom.Finite := by
   have : Algebra.FiniteType P S := .of_restrictScalars_finiteType R P S
   exact Algebra.IsIntegral.finite
 
-/-- **The kernel of `SLₙ → PGLₙ` is central**, over every commutative ring and in every rank:
-its points are central special-linear matrices, and this persists under extension of values. -/
+/-- *The kernel of $`\operatorname{SL}_n \to \operatorname{PGL}_n` is central*, over every
+commutative ring and in every rank: its points are central special-linear matrices, and this
+persists under extension of values. -/
 theorem isCentral_kernelHopfIdeal_conjugationMap :
     (CommHopfAlgCat.kernelHopfIdeal (conjugationMap n R)).IsCentral := by
   rw [CommHopfAlgCat.isCentral_iff_forall_isCentralPoint]
@@ -136,8 +145,8 @@ section Lift
 
 variable {R : Type u} [CommRing R]
 
-/-- A point `z` of `GLₙ` and a determinant-one matrix `h` with the same inner automorphism of the
-matrix algebra have the same image in `PGLₙ`. -/
+/-- A point {lean}`z` of $`\operatorname{GL}_n` and a determinant-one matrix {lean}`h` with the same
+inner automorphism of the matrix algebra have the same image in $`\operatorname{PGL}_n`. -/
 private theorem comp_conjugationMap_eq_of_innerAut_eq {B : CommAlgCat.{u} R}
     (z : GeneralLinear.coordinateHopfAlgebra R n →ₐ[R] B)
     (h : Matrix.SpecialLinearGroup (Fin n) B)
@@ -154,10 +163,11 @@ private theorem comp_conjugationMap_eq_of_innerAut_eq {B : CommAlgCat.{u} R}
   rw [pointsMulEquiv_conjugationMap, MulEquiv.apply_symm_apply, hh, ← ofConv_toConv z,
     ProjectiveGeneralLinear.pointsMulEquiv_conjugationMap, toConv_ofConv]
 
-/-- Over a nontrivial value algebra and in positive rank, every point `z` of `GLₙ` has the same
-image in `PGLₙ` as a point of `SLₙ`, after adjoining an `n`-th root `s` of the inverse determinant
-of `z`: the matrix `s • z` has determinant one and the same inner automorphism as `z`. This
-extension is free of rank `n`, hence faithfully flat and finitely presented. -/
+/-- Over a nontrivial value algebra and in positive rank, every point {lean}`z` of
+$`\operatorname{GL}_n` has the same image in $`\operatorname{PGL}_n` as a point of
+$`\operatorname{SL}_n`, after adjoining an {lean}`n`-th root $`s` of the inverse determinant of
+{lean}`z`: the matrix $`s \cdot z` has determinant one and the same inner automorphism as {lean}`z`.
+This extension is free of rank {lean}`n`, hence faithfully flat and finitely presented. -/
 private theorem exists_rescale_conjugationMap {B : CommAlgCat.{u} R} [Nontrivial B] (hn : n ≠ 0)
     (z : GeneralLinear.coordinateHopfAlgebra R n →ₐ[R] B) :
     ∃ (C : CommAlgCat.{u} R) (ψ : B ⟶ C) (w : coordinateHopfAlgebra R n →ₐ[R] C),
@@ -202,8 +212,9 @@ private theorem exists_rescale_conjugationMap {B : CommAlgCat.{u} R} [Nontrivial
   rw [hgh, map_mul, (Matrix.GeneralLinearGroup.innerAut_eq_one_iff c).2 hc, one_mul,
     ← ofConv_toConv z, ← AlgHom.mapValue_apply, GeneralLinear.pointsMulEquiv_mapValue]
 
-/-- **Points of `PGLₙ` lift to `SLₙ` fppf-locally.** Every point of `PGLₙ` lifts through
-`SLₙ → PGLₙ` after a faithfully flat, finitely presented extension of its value algebra. -/
+/-- *Points of $`\operatorname{PGL}_n` lift to $`\operatorname{SL}_n` fppf-locally.* Every point of
+$`\operatorname{PGL}_n` lifts through $`\operatorname{SL}_n \to \operatorname{PGL}_n` after a
+faithfully flat, finitely presented extension of its value algebra. -/
 theorem exists_lift_conjugationMap (A : CommAlgCat.{u} R)
     (y : ProjectiveGeneralLinear.coordinateHopfAlgebra n R →ₐ[R] A) :
     ∃ (B : CommAlgCat.{u} R) (φ : A ⟶ B) (z : coordinateHopfAlgebra R n →ₐ[R] B),
@@ -228,16 +239,18 @@ theorem exists_lift_conjugationMap (A : CommAlgCat.{u} R)
     RingHom.FinitePresentation.comp hψfp hfp, ?_⟩
   rw [hw, hz, CommAlgCat.hom_comp, AlgHom.comp_assoc]
 
-/-- **`SLₙ → PGLₙ` is an fppf quotient map**: over any commutative ring, the comparison from the
-fppf quotient of `SLₙ` by the kernel of the conjugation homomorphism to `PGLₙ` is an isomorphism of
-group objects in fppf sheaves. -/
+/-- *$`\operatorname{SL}_n \to \operatorname{PGL}_n` is an fppf quotient map*: over any commutative
+ring, the comparison from the fppf quotient of $`\operatorname{SL}_n` by the kernel of the
+conjugation homomorphism to $`\operatorname{PGL}_n` is an isomorphism of group objects in fppf
+sheaves. -/
 instance isIso_kernelFppfQuotientHom_conjugationMap :
     IsIso (CommHopfAlgCat.kernelFppfQuotientHom (conjugationMap n R)) :=
   CommHopfAlgCat.isIso_kernelFppfQuotientHom_of_exists_lift _ (exists_lift_conjugationMap n)
 
 variable (R) in
-/-- **`SLₙ → PGLₙ` is schematically dominant**: over any commutative ring, its coordinate morphism
-`O(PGLₙ) → O(SLₙ)` is injective. -/
+/-- *$`\operatorname{SL}_n \to \operatorname{PGL}_n` is schematically dominant*: over any
+commutative ring, its coordinate morphism $`O(\operatorname{PGL}_n) \to O(\operatorname{SL}_n)` is
+injective. -/
 theorem injective_conjugationMap : Function.Injective (conjugationMap n R).hom := by
   -- Lift the universal point of `PGLₙ` to `SLₙ` over a faithfully flat extension.
   obtain ⟨B, φ, z, hflat, -, hz⟩ := exists_lift_conjugationMap n
@@ -247,9 +260,9 @@ theorem injective_conjugationMap : Function.Injective (conjugationMap n R).hom :
 
 end Lift
 
-/-- **`SLₙ → PGLₙ` is a central isogeny** over a field, in every rank: it is finite with central
-kernel, and faithfully flat because it is schematically dominant and `PGLₙ` is geometrically
-reduced. -/
+/-- *$`\operatorname{SL}_n \to \operatorname{PGL}_n` is a central isogeny* over a field, in every
+rank: it is finite with central kernel, and faithfully flat because it is schematically dominant and
+$`\operatorname{PGL}_n` is geometrically reduced. -/
 theorem isCentralIsogeny_conjugationMap (k : Type u) [Field k] :
     CommHopfAlgCat.IsCentralIsogeny (conjugationMap n k) := by
   have hinj := injective_conjugationMap n k

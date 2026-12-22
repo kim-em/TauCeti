@@ -6,31 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Tannaka.LocalFunctional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unit law for Tannakian local functionals
 
-Let `H` be a commutative Hopf algebra over a field `k`, and let `A` be a commutative
-`k`-algebra. A tensor automorphism of scalar extension on the finite-dimensional
-`H`-comodules determines compatible linear functionals on the finite subcomodules of the
+Let $`H` be a commutative Hopf algebra over a field $`k`, and let $`A` be a commutative
+$`k`-algebra. A tensor automorphism of scalar extension on the finite-dimensional
+$`H`-comodules determines compatible linear functionals on the finite subcomodules of the
 regular comodule. This file proves the tensor-unit part of the algebra-map laws for those
-functionals: whenever a finite regular subcomodule contains `1`, its local functional sends
-that element to `1 : A`.
+functionals: whenever a finite regular subcomodule contains $`1`, its local functional sends
+that element to $`1 : A`.
 
 The proof maps the trivial tensor-unit comodule into the chosen regular subcomodule by
-`r ↦ r • 1`. Naturality transports the tensor automorphism along this map, while its
+$`r \mapsto r \cdot 1`. Naturality transports the tensor automorphism along this map, while its
 monoidal unit axiom says that its component on the tensor unit fixes the canonical generator.
 The resulting theorem is the unit-law prerequisite for gluing the local functionals into the
 algebra-valued point in Tannakian reconstruction.
 
 ## Main declaration
 
-* `TauCeti.Tannaka.localFunctional_one`: every local functional sends the unit of a finite
+* {forward}`TauCeti.Tannaka.localFunctional_one`: every local functional sends the unit of a finite
   regular subcomodule to one.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §9.4.
+* J. S. Milne, _Algebraic Groups_ (2017), §9.4.
 -/
 
 public section
@@ -121,7 +124,7 @@ private theorem map_regularUnitHom_ε_one
       ((eqToIso hN).hom_inv_id_apply _).symm
     _ = _ := h
 
-/-- The transported component of a tensor automorphism fixes `1 ⊗ 1` in every finite
+/-- The transported component of a tensor automorphism fixes $`1 \otimes 1` in every finite
 regular subcomodule containing the unit. -/
 @[simp]
 theorem scalarExtensionComponent_one_tmul
@@ -163,8 +166,8 @@ theorem scalarExtensionComponent_one_tmul
     ((eqToIso hN).inv_hom_id_apply _)
 
 /-- A local functional extracted from a tensor automorphism sends the unit of every finite
-regular subcomodule containing it to `1`. This is the tensor-unit law needed to upgrade the
-glued functional on `H` to an algebra homomorphism. -/
+regular subcomodule containing it to $`1`. This is the tensor-unit law needed to upgrade the
+glued functional on {lean}`H` to an algebra homomorphism. -/
 @[simp high]
 theorem localFunctional_one
     (η : Aut (FGComoduleCat.scalarExtensionMonoidalFunctor k H A))

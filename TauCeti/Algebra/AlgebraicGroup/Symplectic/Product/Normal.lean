@@ -14,11 +14,13 @@ import TauCeti.Algebra.AlgebraicGroup.Smooth.Product
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Separation
 import TauCeti.Algebra.AlgebraicGroup.Symplectic.Smooth
 
+set_option doc.verso true
+
 /-!
 # Closed normal subgroups of finite symplectic products
 
 Lawrence and Venkatesh use normality and the almost simplicity of the symplectic factors
-in the proof of Theorem 8.1 of *Diophantine problems and p-adic period mappings*, §8.5,
+in the proof of Theorem 8.1 of _Diophantine problems and p-adic period mappings_, §8.5,
 p. 46 (arXiv:1807.02721v3). Commutators supported at a single coordinate, perfectness and
 simplicity modulo the center give the result here in every characteristic. Noncentrality
 can be tested over a different coefficient algebra for each positive-rank factor.

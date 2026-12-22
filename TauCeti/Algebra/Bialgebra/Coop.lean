@@ -7,13 +7,16 @@ module
 
 public import Mathlib.RingTheory.Bialgebra.Basic
 public import TauCeti.Algebra.Coalgebra.Coop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Co-opposite bialgebras
 
-For an `R`-bialgebra `A`, the co-opposite `TauCeti.Coop A` (equipped with the coalgebra
-structure from `TauCeti.Algebra.Coalgebra.Coop`) is again an `R`-bialgebra
-(`TauCeti.Coop.instBialgebra`).
+For an $`R`-bialgebra $`A`, the co-opposite {forward_lean}`TauCeti.Coop A` (equipped with the
+coalgebra structure from {module}`TauCeti.Algebra.Coalgebra.Coop`) is again an $`R`-bialgebra
+({forward}`TauCeti.Coop.instBialgebra`).
 -/
 
 @[expose] public section

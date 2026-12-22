@@ -15,6 +15,8 @@ import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Preimage
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Smooth
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Coinvariants.Exactness
 
+set_option doc.verso true
+
 /-!
 # The solvable radical of the affine quotient by the radical
 
@@ -28,14 +30,15 @@ These statements hold over every field. They concern the radical over the ground
 identifying a quotient as semisimple additionally requires the corresponding geometric
 statement after scalar extension. No commutation of radicals with scalar extension is assumed.
 
-The preimage argument uses `CommHopfAlgCat.prop_quotient_map_of_kernel` to express the inverse
-image as an extension of the given subgroup by the original kernel. Smoothness, connectedness and
-solvability each follow from closure under such extensions.
+The preimage argument uses
+{name (full := TauCeti.CommHopfAlgCat.prop_quotient_map_of_kernel)}`CommHopfAlgCat.prop_quotient_map_of_kernel`
+to express the inverse image as an extension of the given subgroup by the original kernel.
+Smoothness, connectedness and solvability each follow from closure under such extensions.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 5 and 19.
-* A. Borel, *Linear Algebraic Groups*, §11.21.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 5 and 19.
+* A. Borel, _Linear Algebraic Groups_, §11.21.
 -/
 
 public section

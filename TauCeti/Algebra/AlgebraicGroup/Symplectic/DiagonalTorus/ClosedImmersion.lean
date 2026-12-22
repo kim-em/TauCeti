@@ -9,14 +9,16 @@ public import TauCeti.Algebra.AlgebraicGroup.Symplectic.DiagonalTorus.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Torus.Basic
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Scheme.Classification
 
+set_option doc.verso true
+
 /-!
 # The diagonal torus as a closed subgroup of the symplectic group
 
-Over every commutative ring, the diagonal map from the rank-`m` split torus to `Sp₂ₘ` is a
-closed immersion. Its defining Hopf ideal is the kernel of restriction to diagonal coordinates,
-the quotient is isomorphic to the split-torus coordinate Hopf algebra, and the ideal is
-compatible with scalar extension. These constructions make the diagonal torus available as a
-closed subgroup when studying maximal tori and pinnings.
+Over every commutative ring, the diagonal map from the rank-$`m` split torus to
+$`\operatorname{Sp}_{2m}` is a closed immersion. Its defining Hopf ideal is the kernel of
+restriction to diagonal coordinates, the quotient is isomorphic to the split-torus coordinate Hopf
+algebra, and the ideal is compatible with scalar extension. These constructions make the diagonal
+torus available as a closed subgroup when studying maximal tori and pinnings.
 -/
 
 public section
@@ -29,7 +31,8 @@ universe u
 
 variable (R : Type u) [CommRing R] (m : ℕ)
 
-/-- The diagonal split torus is a closed subgroup of `Sp₂ₘ` over every commutative ring. -/
+/-- The diagonal split torus is a closed subgroup of $`\operatorname{Sp}_{2m}` over every
+commutative ring. -/
 instance isClosedImmersion_diagonalTorus :
     IsClosedImmersion (diagonalTorus (R := R) (m := m)).hom.hom.left := by
   -- Scheme packaging follows `GeneralLinear.DiagonalTorus.ClosedImmersion`.
@@ -39,7 +42,7 @@ instance isClosedImmersion_diagonalTorus :
       (SplitTorus.characterGroup (ULift.{u} (Fin m)))) (groupScheme_def R m) _).2
     diagonalTorusCoordinateMap_surjective
 
-/-- The diagonal split torus, bundled as a closed subgroup scheme of `Sp₂ₘ`. -/
+/-- The diagonal split torus, bundled as a closed subgroup scheme of $`\operatorname{Sp}_{2m}`. -/
 noncomputable def diagonalTorusClosedSubgroup : ClosedSubgroupScheme (groupScheme R m) :=
   ClosedSubgroupScheme.mk (diagonalTorus (R := R) (m := m))
 
@@ -76,7 +79,8 @@ theorem hopfIdealOrderIsoClosedSubgroup_symm_apply_diagonalTorusClosedSubgroup :
       (ClosedSubgroupScheme.mkIso (diagonalTorus (R := R) (m := m))).symm)
   simp [diagonalTorusClosedSubgroup, diagonalTorus_def]
 
-/-- The quotient by the diagonal-torus ideal is the rank-`m` split-torus coordinate algebra. -/
+/-- The quotient by the diagonal-torus ideal is the rank-{lean}`m` split-torus coordinate algebra.
+-/
 noncomputable def diagonalTorusCoordinateIso :
     FiniteTypeCommHopfAlgCat.quotient ⟨coordinateHopfAlgebra R m,
         (finiteTypeCommHopfAlgProperty_iff _).2 inferInstance⟩

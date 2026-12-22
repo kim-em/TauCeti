@@ -10,16 +10,20 @@ public import TauCeti.Algebra.AlgebraicGroup.Tangent.Representation
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.FiniteType
 public import TauCeti.Algebra.AlgebraicGroup.Representation.PointsAction.Basic
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.DominantPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariance of the differential for the adjoint action
 
 A morphism of affine group schemes intertwines conjugation. Differentiating at the identity says
 that its differential intertwines the corresponding adjoint actions. In coordinate rings, a
-bialgebra morphism `φ : A' →ₐc[R] A` acts on both points and tangent derivations by precomposition,
-and the compatibility is
+bialgebra morphism
+{lean}`fun {R A A' : Type} [CommSemiring R] [CommSemiring A] [HopfAlgebra R A] [CommSemiring A'] [HopfAlgebra R A'] (φ : A' →ₐc[R] A) => φ`
+acts on both points and tangent derivations by precomposition, and the compatibility is
 
-```text
+```
 dφ (Ad(g)(d)) = Ad(g ∘ φ)(dφ(d)).
 ```
 
@@ -30,13 +34,13 @@ corresponding orbits; an injective differential also reflects conjugacy.
 
 ## Main declarations
 
-* `TauCeti.derivationComp_adDerivation`: the differential intertwines the adjoint action.
-* `BialgHom.lTensor_dualCotangentMap_adjointAction`: the same equivariance on scalar
+* {forward}`TauCeti.derivationComp_adDerivation`: the differential intertwines the adjoint action.
+* {forward}`BialgHom.lTensor_dualCotangentMap_adjointAction`: the same equivariance on scalar
   extensions of cotangent duals.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §14.
+* J. S. Milne, _Algebraic Groups_ (2017), §14.
 -/
 
 public section
@@ -79,11 +83,11 @@ private lemma convTriple_comp_apply (φ : A' →ₐc[R] A)
   rw [hinner] at houter
   exact houter
 
-/-- **The differential of a Hopf-algebra morphism intertwines the adjoint actions.**
+/-- *The differential of a Hopf-algebra morphism intertwines the adjoint actions.*
 
-Contravariantly, `φ : A' →ₐc[R] A` represents a morphism `Spec A → Spec A'`.
-Precomposing both a point and a tangent derivation with `φ` commutes with convolution
-conjugation. -/
+Contravariantly, {lean}`φ : A' →ₐc[R] A` represents a morphism
+$`\operatorname{Spec} A \to \operatorname{Spec} A'`. Precomposing both a point and a tangent
+derivation with {lean}`φ` commutes with convolution conjugation. -/
 @[simp]
 theorem derivationComp_adDerivation (φ : A' →ₐc[R] A)
     (g : WithConv (A →ₐ[R] Bialgebra.CounitAlgebra R A B))

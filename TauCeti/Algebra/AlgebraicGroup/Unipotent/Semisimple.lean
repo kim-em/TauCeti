@@ -12,6 +12,9 @@ public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Basic
 public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Augmentation
 public import TauCeti.LinearAlgebra.GeneralLinearGroup.Basic
 public import TauCeti.RingTheory.FiniteType.PointSeparation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semisimple unipotent affine groups are trivial
@@ -20,7 +23,7 @@ A point that is both semisimple and unipotent is the identity. This file
 turns that pointwise fact into a scheme-theoretic rigidity statement: if a reduced finite-type
 commutative Hopf algebra has only semisimple and unipotent geometric points, then its counit is an
 isomorphism with the base field. Reducedness is essential because geometric points do not detect
-infinitesimal group schemes such as `μₚ` and `αₚ` in characteristic `p`.
+infinitesimal group schemes such as $`\mu_p` and $`\alpha_p` in characteristic $`p`.
 
 The main application is to diagonalizable groups. Every point of a diagonalizable group is
 semisimple, and semisimplicity is reflected by a closed immersion. It follows that every reduced
@@ -29,17 +32,17 @@ trivial group.
 
 ## Main declarations
 
-* `TauCeti.FiniteTypeCommHopfAlgCat.counitBialgEquivOfGeometricallySemisimpleUnipotent`: the
-  counit equivalence for a reduced group with semisimple and unipotent geometric points.
-* `TauCeti.DiagonalizableGroup.quotientCounitBialgEquivOfGeometricallyUnipotent`: a reduced
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.counitBialgEquivOfGeometricallySemisimpleUnipotent`:
+  the counit equivalence for a reduced group with semisimple and unipotent geometric points.
+* {forward}`TauCeti.DiagonalizableGroup.quotientCounitBialgEquivOfGeometricallyUnipotent`: a reduced
   unipotent closed subgroup of a finite-type diagonalizable group is trivial.
-* `TauCeti.DiagonalizableGroup.eq_augmentation_of_geometricallyUnipotent`: its
+* {forward}`TauCeti.DiagonalizableGroup.eq_augmentation_of_geometricallyUnipotent`: its
   defining Hopf ideal is the augmentation ideal.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 12.40.
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 12.40.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
 -/
 
 public section
@@ -189,9 +192,9 @@ variable (k : Type u) [Field k]
 /-- A reduced finite-type closed subgroup of a diagonalizable group is trivial when all of its
 geometric points are unipotent.
 
-The closed subgroup is represented by the quotient of `k[G]` by `I`. No normality or connectedness
-hypothesis is needed: every quotient point embeds into the diagonalizable ambient group, hence is
-semisimple, and a semisimple unipotent point is the identity. -/
+The closed subgroup is represented by the quotient of $`k[G]` by {lean}`I`. No normality or
+connectedness hypothesis is needed: every quotient point embeds into the diagonalizable ambient
+group, hence is semisimple, and a semisimple unipotent point is the identity. -/
 noncomputable def quotientCounitBialgEquivOfGeometricallyUnipotent
     (G : FGCommGrpCat.{u})
     (I : HopfIdeal k (coordinateRing k G))

@@ -21,63 +21,67 @@ import TauCeti.Algebra.AlgebraicGroup.Solvable.FaithfullyFlat
 import TauCeti.Algebra.AlgebraicGroup.Torus.AlgebraicallyClosed
 import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Character
 import TauCeti.Algebra.AlgebraicGroup.Unipotent.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unipotent radical of a connected solvable group
 
-Let `G` be a smooth geometrically connected affine group of finite type over a perfect field `k`
-whose geometric points form a solvable group. Then the affine quotient `G ⧸ R_u(G)` of `G` by its
+Let $`G` be a smooth geometrically connected affine group of finite type over a perfect field $`k`
+whose geometric points form a solvable group. Then the affine quotient $`G / R_u(G)` of $`G` by its
 unipotent radical is a torus
-(`TauCeti.FiniteTypeCommHopfAlgCat.torus_coinvariants_unipotentRadical_of_perfectField`, Milne,
-Theorem 16.33).
+({forward}`TauCeti.FiniteTypeCommHopfAlgCat.torus_coinvariants_unipotentRadical_of_perfectField`,
+Milne, Theorem 16.33).
 
-In the special case where `G` is a reduced connected affine group of finite type over an
-algebraically closed field `k`, whose group of rational points is solvable, this file proves the
-structure theorem for the unipotent part of `G`:
+In the special case where $`G` is a reduced connected affine group of finite type over an
+algebraically closed field $`k`, whose group of rational points is solvable, this file proves the
+structure theorem for the unipotent part of $`G`:
 
-* the affine quotient `G ⧸ R_u(G)` of `G` by its unipotent radical is a torus;
-* a rational point of `G` is unipotent exactly when it lies in `R_u(G)`, so the unipotent
-  rational points of `G` form the rational points of a smooth connected normal closed subgroup;
-* `R_u(G)` is the common kernel of the characters of `G`, scheme-theoretically.
+* the affine quotient $`G / R_u(G)` of $`G` by its unipotent radical is a torus;
+* a rational point of $`G` is unipotent exactly when it lies in $`R_u(G)`, so the unipotent
+  rational points of $`G` form the rational points of a smooth connected normal closed subgroup;
+* $`R_u(G)` is the common kernel of the characters of $`G`, scheme-theoretically.
 
-The quotient `G ⧸ R_u(G)` is reductive
-(`TauCeti.FiniteTypeCommHopfAlgCat.reductive_coinvariants_unipotentRadical`) and solvable, so it
-is a torus by `TauCeti.reductiveCommHopfAlgProperty.torus_of_geometricallySolvable`. A unipotent
-point of `G` maps to a unipotent point of this torus, which is also semisimple and hence trivial,
-so it lies in the kernel `R_u(G)` of the quotient map. Conversely, points of the smooth unipotent
-group `R_u(G)` are unipotent.
+The quotient $`G / R_u(G)` is reductive
+({name}`TauCeti.FiniteTypeCommHopfAlgCat.reductive_coinvariants_unipotentRadical`) and solvable, so
+it is a torus by {name}`TauCeti.reductiveCommHopfAlgProperty.torus_of_geometricallySolvable`. A
+unipotent point of $`G` maps to a unipotent point of this torus, which is also semisimple and hence
+trivial, so it lies in the kernel $`R_u(G)` of the quotient map. Conversely, points of the smooth
+unipotent group $`R_u(G)` are unipotent.
 
-Over any field, the characters of `G` are trivial on `R_u(G)`
-(`TauCeti.FiniteTypeCommHopfAlgCat.characterKernelIdeal_le_unipotentRadicalDefiningIdeal`). In
-the other direction, the coordinate ring of the torus `G ⧸ R_u(G)` is spanned by its characters,
-which are characters of `G`; hence every point on which all characters of `G` are trivial is
+Over any field, the characters of $`G` are trivial on $`R_u(G)`
+({name}`TauCeti.FiniteTypeCommHopfAlgCat.characterKernelIdeal_le_unipotentRadicalDefiningIdeal`). In
+the other direction, the coordinate ring of the torus $`G / R_u(G)` is spanned by its characters,
+which are characters of $`G`; hence every point on which all characters of $`G` are trivial is
 killed by the quotient map, over every commutative value algebra. This gives the equality of Hopf
 ideals, without a reducedness assumption on the common kernel of characters.
 
-For commutative `G` see
-`TauCeti.HopfAlgebra.Point.mem_quotientPointsSubgroup_unipotentRadical_iff`. The weaker statement
-that the common kernel of characters has only unipotent points is
-`TauCeti.CommHopfAlgCat.geometricallyUnipotentPointsCommHopfAlgProperty_characterKernelIdeal`.
+For commutative $`G` see
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Representation.JordanDecomposition.Radical")}`TauCeti.HopfAlgebra.Point.mem_quotientPointsSubgroup_unipotentRadical_iff`.
+The weaker statement that the common kernel of characters has only unipotent points is
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Solvable.CharacterKernel")}`TauCeti.CommHopfAlgCat.geometricallyUnipotentPointsCommHopfAlgProperty_characterKernelIdeal`.
 
 ## Main declarations
 
-* `TauCeti.FiniteTypeCommHopfAlgCat.torus_coinvariants_unipotentRadical_of_perfectField`: over a
-  perfect field, `G ⧸ R_u(G)` is a torus for smooth connected solvable `G` (Milne, Theorem 16.33).
-* `TauCeti.FiniteTypeCommHopfAlgCat.torus_coinvariants_unipotentRadical`: over an algebraically
-  closed field, `G ⧸ R_u(G)` is a torus.
-* `TauCeti.FiniteTypeCommHopfAlgCat.groupLikeSpannedProperty_coinvariants_unipotentRadical`:
-  `G ⧸ R_u(G)` is spanned by its characters.
-* `TauCeti.FiniteTypeCommHopfAlgCat.mem_quotientPointsSubgroup_unipotentRadical_iff`: a rational
-  point lies in `R_u(G)` exactly when it is unipotent.
-* `TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalDefiningIdeal_eq_characterKernelIdeal`:
-  `R_u(G)` is the common kernel of the characters of `G`.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.torus_coinvariants_unipotentRadical_of_perfectField`:
+  over a perfect field, $`G / R_u(G)` is a torus for smooth connected solvable $`G` (Milne, Theorem
+  16.33).
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.torus_coinvariants_unipotentRadical`: over an
+  algebraically closed field, $`G / R_u(G)` is a torus.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.groupLikeSpannedProperty_coinvariants_unipotentRadical`:
+  $`G / R_u(G)` is spanned by its characters.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.mem_quotientPointsSubgroup_unipotentRadical_iff`: a
+  rational point lies in $`R_u(G)` exactly when it is unipotent.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalDefiningIdeal_eq_characterKernelIdeal`:
+  $`R_u(G)` is the common kernel of the characters of $`G`.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), Theorem 10.6.
-* T. A. Springer, *Linear Algebraic Groups*, 2nd ed. (1998), Theorem 6.3.5.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), Theorem 19.3.
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 16.33, pp. 335–336.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), Theorem 10.6.
+* T. A. Springer, _Linear Algebraic Groups_, 2nd ed. (1998), Theorem 6.3.5.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), Theorem 19.3.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 16.33, pp. 335–336.
 -/
 
 public section
@@ -90,7 +94,7 @@ universe u
 
 variable {k : Type u} [Field k]
 
-/-- **The quotient of a smooth connected solvable group by its unipotent radical is a torus**
+/-- *The quotient of a smooth connected solvable group by its unipotent radical is a torus*
 over a perfect field, in every characteristic (Milne, Theorem 16.33). -/
 theorem torus_coinvariants_unipotentRadical_of_perfectField [PerfectField k]
     (G : FiniteTypeCommHopfAlgCat.{u, u} k) [Algebra.Smooth k G]
@@ -115,7 +119,7 @@ variable [IsAlgClosed k]
 variable [IsReduced G] [ConnectedSpace (PrimeSpectrum G)]
 variable [Group.IsSolvable (WithConv (G →ₐ[k] k))]
 
-/-- **The quotient of a reduced connected solvable group by its unipotent radical is a torus**,
+/-- *The quotient of a reduced connected solvable group by its unipotent radical is a torus*,
 over an algebraically closed field and in every characteristic. -/
 theorem torus_coinvariants_unipotentRadical :
     let hR := isNormal_unipotentRadicalDefiningIdeal G
@@ -132,7 +136,7 @@ theorem torus_coinvariants_unipotentRadical :
     geometricallySolvablePointsCommHopfAlgProperty_of_isAlgClosed G.obj
   exact torus_coinvariants_unipotentRadical_of_perfectField G hconnected hsolv
 
-/-- The torus `G ⧸ R_u(G)` of a reduced connected solvable group is spanned by its characters,
+/-- The torus $`G / R_u(G)` of a reduced connected solvable group is spanned by its characters,
 over an algebraically closed field. -/
 theorem groupLikeSpannedProperty_coinvariants_unipotentRadical :
     let hR := isNormal_unipotentRadicalDefiningIdeal G
@@ -143,8 +147,8 @@ theorem groupLikeSpannedProperty_coinvariants_unipotentRadical :
     DiagonalizableGroup.groupLikeSpannedProperty k Q :=
   (torusCommHopfAlgProperty.split k _ (torus_coinvariants_unipotentRadical G)).groupLikeSpanned k _
 
-/-- **The unipotent rational points of a reduced connected solvable group are the rational points
-of its unipotent radical**, over an algebraically closed field and in every characteristic. In
+/-- *The unipotent rational points of a reduced connected solvable group are the rational points
+of its unipotent radical*, over an algebraically closed field and in every characteristic. In
 particular the unipotent rational points form a subgroup. -/
 @[simp]
 theorem mem_quotientPointsSubgroup_unipotentRadical_iff (g : WithConv (G →ₐ[k] k)) :
@@ -170,8 +174,8 @@ theorem mem_quotientPointsSubgroup_unipotentRadical_iff (g : WithConv (G →ₐ[
   have hmem := (CommHopfAlgCat.mapPointsFunctor_app_eq_one_iff ι (CommAlgCat.of k k) g).mp h1
   rwa [CommHopfAlgCat.kernelHopfIdeal_coinvariantsι_eq_of_isGeometricallyReduced hR] at hmem
 
-/-- **The unipotent radical of a reduced connected solvable group is the common kernel of its
-characters**, scheme-theoretically, over an algebraically closed field and in every
+/-- *The unipotent radical of a reduced connected solvable group is the common kernel of its
+characters*, scheme-theoretically, over an algebraically closed field and in every
 characteristic. -/
 theorem unipotentRadicalDefiningIdeal_eq_characterKernelIdeal :
     unipotentRadicalDefiningIdeal G = _root_.CommHopfAlgCat.characterKernelIdeal G.obj := by

@@ -9,12 +9,14 @@ public import TauCeti.Algebra.Bialgebra.ComoduleAlgebra.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.PointsAction
 public import TauCeti.Algebra.Coalgebra.Comodule.TensorProduct
 
+set_option doc.verso true
+
 /-!
 # Equivariant points of a comodule algebra
 
 Let `G = Spec H` act on `X = Spec A`, let `G' = Spec H'` be a second affine monoid scheme, and let
 `π : G → G'` be a homomorphism. An `A`-point `x` of `G'` is a morphism `x : X → G'`. It is
-**equivariant** when `x (p · g) = π(g)⁻¹ * x p * π(g)`, for the action of `G` on `G'` by
+*equivariant* when `x (p · g) = π(g)⁻¹ * x p * π(g)`, for the action of `G` on `G'` by
 conjugation through `π`. The definition here uses no inverse: it says
 `π(g) * x (p · g) = x p * π(g)`.
 
@@ -42,7 +44,7 @@ So the equivariant points act on the bundle on `X / G` which `V` defines, and on
 
 ## References
 
-* [L. Fargues, P. Scholze, *Geometrization of the local Langlands correspondence*,
+* [L. Fargues, P. Scholze, _Geometrization of the local Langlands correspondence_,
   Chapter X, introduction](https://arxiv.org/abs/2102.13459)
 -/
 
@@ -64,9 +66,10 @@ variable {R H' : Type*} {H : Type v} {A : Type w} [CommSemiring R] [CommSemiring
   [Bialgebra R H] [Semiring H'] [Bialgebra R H'] [CommSemiring A] [Algebra R A]
   [ComoduleAlgebra R H A]
 
-/-- The **equivariant points**: the `A`-points `x` of `Spec H'` with
-`π(g) * x (p · g) = x p * π(g)` for the universal pair of a point `p` of `Spec A` and a point `g` of
-`Spec H`. Here `π : H' → H` is a morphism of algebras, so `π : Spec H → Spec H'` need not be a
+/-- The *equivariant points*: the {lean}`A`-points $`x` of $`\operatorname{Spec} H'` with
+$`\pi(g) \cdot x(p \cdot g) = x(p) \cdot \pi(g)` for the universal pair of a point $`p` of
+$`\operatorname{Spec} A` and a point $`g` of $`\operatorname{Spec} H`. Here $`\pi : H' \to H` is a
+morphism of algebras, so $`\pi : \operatorname{Spec} H \to \operatorname{Spec} H'` need not be a
 homomorphism. -/
 def equivariantPoints (π : H' →ₐ[R] H) : Submonoid (WithConv (H' →ₐ[R] A)) where
   carrier := {x | SemiconjBy (toConv (includeRight.comp π)) (AlgHom.mapValue (coactAlgHom R H A) x)
@@ -86,8 +89,9 @@ theorem mem_equivariantPoints {π : H' →ₐ[R] H} {x : WithConv (H' →ₐ[R] 
           toConv (includeRight.comp π) :=
   Iff.rfl
 
-/-- An equivariant point satisfies `π(g) * x (p · g) = x p * π(g)` for all points `p` of `Spec A`
-and `g` of `Spec H` with values in a commutative algebra. -/
+/-- An equivariant point satisfies $`\pi(g) \cdot x(p \cdot g) = x(p) \cdot \pi(g)` for all points
+{lean}`p` of $`\operatorname{Spec} A` and {lean}`g` of $`\operatorname{Spec} H` with values in a
+commutative algebra. -/
 theorem mul_comp_coactAlgHom_of_mem_equivariantPoints {S : Type*} [CommSemiring S] [Algebra R S]
     {π : H' →ₐ[R] H} {x : WithConv (H' →ₐ[R] A)} (hx : x ∈ equivariantPoints π)
     (p : A →ₐ[R] S) (g : H →ₐ[R] S) :
@@ -101,9 +105,9 @@ theorem mul_comp_coactAlgHom_of_mem_equivariantPoints {S : Type*} [CommSemiring 
     Algebra.TensorProduct.lift_comp_includeLeft,
     Algebra.TensorProduct.lift_comp_includeRight'] using h
 
-/-- **Equivariance on points.** A point `x` is equivariant exactly when
-`π(g) * x (p · g) = x p * π(g)` for all points `p` of `Spec A` and `g` of `Spec H` with values in
-the same commutative algebra. -/
+/-- *Equivariance on points.* A point {lean}`x` is equivariant exactly when
+$`\pi(g) \cdot x(p \cdot g) = x(p) \cdot \pi(g)` for all points $`p` of $`\operatorname{Spec} A` and
+$`g` of $`\operatorname{Spec} H` with values in the same commutative algebra. -/
 theorem mem_equivariantPoints_iff_forall {π : H' →ₐ[R] H} {x : WithConv (H' →ₐ[R] A)} :
     x ∈ equivariantPoints π ↔
       ∀ (S : Type max v w) [CommSemiring S] [Algebra R S] (p : A →ₐ[R] S) (g : H →ₐ[R] S),
@@ -124,8 +128,9 @@ variable {R H' H A V : Type*} [CommSemiring R] [CommSemiring H] [Bialgebra R H]
   [Semiring H'] [Bialgebra R H'] [CommSemiring A] [Algebra R A]
   [AddCommMonoid V] [Module R V] [Comodule R H V] [ComoduleAlgebra R H A]
 
-/-- **An equivariant point respects the coaction of `A ⊗[R] V`.** Here `V` is a comodule over `H'`,
-and `H` coacts on `V` through `π : H' → H`, which is the hypothesis `hV`. -/
+/-- *An equivariant point respects the coaction of $`A \otimes_{R} V`.* Here {lean}`V` is a comodule
+over {lean}`H'`, and {lean}`H` coacts on {lean}`V` through $`\pi : H' \to H`, which is the
+hypothesis {lean}`hV`. -/
 theorem tensorCoact_endOfPoint_of_mem_equivariantPoints [Comodule R H' V] {π : H' →ₐ[R] H}
     (hV : ∀ v : V, coact (R := R) (C := H) v =
       π.toLinearMap.lTensor V (coact (R := R) (C := H') v))
@@ -147,8 +152,8 @@ theorem tensorCoact_endOfPoint_of_mem_equivariantPoints [Comodule R H' V] {π : 
   rw [← toLinearMap_coactAlgHom R H A, hn]
   exact LinearMap.congr_fun h _
 
-/-- An equivariant point preserves the coinvariants of `A ⊗[R] V`, that is, the sections of the
-bundle on the quotient. -/
+/-- An equivariant point preserves the coinvariants of $`A \otimes_{R} V`, that is, the sections of
+the bundle on the quotient. -/
 theorem tensorCoact_endOfPoint_eq_tmul_one_of_mem_equivariantPoints [Comodule R H' V]
     {π : H' →ₐ[R] H}
     (hV : ∀ v : V, coact (R := R) (C := H) v =

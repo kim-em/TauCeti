@@ -7,37 +7,43 @@ module
 
 public import TauCeti.Algebra.Polynomial.Laurent.Basic
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Borel.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The coordinate algebra of the standard Borel subgroup of `SL₂`
+# The coordinate algebra of the standard Borel subgroup of $`\operatorname{SL}_2`
 
-The coordinate algebra of the upper-triangular determinant-one subgroup of `SL₂` has the explicit
-presentation
+The coordinate algebra of the upper-triangular determinant-one subgroup of $`\operatorname{SL}_2`
+has the explicit presentation
 
-```text
+```
 R[T, T⁻¹][X],
 ```
 
-where `T` is the upper-left diagonal entry and `X` is the upper-right entry.
+where $`T` is the upper-left diagonal entry and $`X` is the upper-right entry.
 
-The subgroup here is, by definition, the case `n = 2` of the upper-triangular subgroup of `SLₙ`
-(`TauCeti.SpecialLinear.Borel.definingHopfIdeal`), so the results for every `n` apply to it: it is
-smooth, with solvable points (`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.UpperTriangular.Basic`),
-geometrically connected (`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.UpperTriangular.Connected`),
-and its coordinate algebra commutes with base change
-(`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.UpperTriangular.BaseChange`). That it is a Borel
-subgroup, and that over an algebraically closed field the Borel subgroups are exactly its
-conjugates, is proved in `TauCeti.Algebra.AlgebraicGroup.SpecialLinear.UpperTriangular.Borel`.
+The subgroup here is, by definition, the case $`n = 2` of the upper-triangular subgroup of
+$`\operatorname{SL}_n` ({name}`TauCeti.SpecialLinear.Borel.definingHopfIdeal`), so the results for
+every $`n` apply to it: it is smooth, with solvable points
+({module}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.UpperTriangular.Basic`), geometrically
+connected
+({module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.UpperTriangular.Connected`), and its
+coordinate algebra commutes with base change
+({module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.UpperTriangular.BaseChange`). That
+it is a Borel subgroup, and that over an algebraically closed field the Borel subgroups are exactly
+its conjugates, is proved in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.UpperTriangular.Borel`.
 
 ## Main declarations
 
-* `TauCeti.SpecialLinear.Borel.coordinateAlgEquiv`: the presentation of the coordinate algebra as
-  `R[T, T⁻¹][X]`.
+* {forward}`TauCeti.SpecialLinear.Borel.coordinateAlgEquiv`: the presentation of the coordinate
+  algebra as $`R[T, T^{-1}][X]`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 12 and 21.
-* T. A. Springer, *Linear Algebraic Groups*, Sections 6.2--6.3.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 12 and 21.
+* T. A. Springer, _Linear Algebraic Groups_, Sections 6.2--6.3.
 -/
 
 public section
@@ -97,7 +103,8 @@ theorem tautologicalPoint_def :
   unfold tautologicalPoint
   rfl
 
-/-- The upper-left diagonal coordinate of the standard `SL₂` Borel, bundled as a unit. -/
+/-- The upper-left diagonal coordinate of the standard $`\operatorname{SL}_2` Borel, bundled as a
+unit. -/
 def diagonalUnit : (coordinateHopfAlgebra R)ˣ :=
   SL2Borel.diag (tautologicalPoint R)
 
@@ -107,7 +114,7 @@ theorem diagonalUnit_val :
       (tautologicalPoint R : Matrix (Fin 2) (Fin 2) (coordinateHopfAlgebra R)) 0 0 :=
   SL2Borel.diag_val (tautologicalPoint R)
 
-/-- The upper-right coordinate of the standard `SL₂` Borel. -/
+/-- The upper-right coordinate of the standard $`\operatorname{SL}_2` Borel. -/
 def upperRightCoordinate : coordinateHopfAlgebra R :=
   SL2Borel.upperRight (tautologicalPoint R)
 
@@ -202,9 +209,9 @@ private theorem coordinateToPresentation_comp_presentationToCoordinate :
     rw [SL2Borel.map_apply, presentationPoint, SL2Borel.coe_mk] at h
     exact h
 
-/-- **Polynomial-Laurent coordinates on the standard `SL₂` Borel.** Its coordinate algebra is
-`R[T, T⁻¹][X]`: `T` records the upper-left diagonal unit and `X` records the free upper-right
-entry. -/
+/-- *Polynomial-Laurent coordinates on the standard $`\operatorname{SL}_2` Borel.* Its coordinate
+algebra is $`R[T, T^{-1}][X]`: $`T` records the upper-left diagonal unit and $`X` records the free
+upper-right entry. -/
 def coordinateAlgEquiv :
     coordinateHopfAlgebra R ≃ₐ[R] Polynomial (LaurentPolynomial R) :=
   AlgEquiv.ofAlgHom (coordinateToPresentation R) (presentationToCoordinate R)

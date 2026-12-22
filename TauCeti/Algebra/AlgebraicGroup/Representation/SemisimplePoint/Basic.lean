@@ -12,49 +12,54 @@ public import TauCeti.LinearAlgebra.JordanChevalley.Functoriality
 public import TauCeti.LinearAlgebra.JordanChevalley.ScalarExtension
 import TauCeti.Algebra.Coalgebra.Subcomodule.PointsAction
 import TauCeti.LinearAlgebra.GeneralLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semisimple points of a Hopf algebra
 
-Let `H` be a Hopf algebra over a commutative semiring `k` and let `K` be a field equipped with a
-`k`-algebra structure. A `K`-valued point `g : WithConv (H →ₐ[k] K)` acts on the scalar extension
-of every finitely generated `H`-comodule. This file calls `g` **semisimple** when every one of those
-linear automorphisms is semisimple. The `WithConv` wrapper supplies the convolution group
-structure from the antipode of `H`; all group operations in the closure API below refer to that
-convolution law.
+Let $`H` be a Hopf algebra over a commutative semiring $`k` and let $`K` be a field equipped with a
+$`k`-algebra structure. A $`K`-valued point $`g` in {name}`WithConv` of the type of $`k`-algebra
+homomorphisms from $`H` to $`K` acts on the scalar extension of every finitely generated
+$`H`-comodule. This file calls $`g` *semisimple* when every one of those linear automorphisms is
+semisimple. The {name}`WithConv` wrapper supplies the convolution group structure from the antipode
+of $`H`; all group operations in the closure API below refer to that convolution law.
 
-For the commutative coordinate Hopf algebra of an affine group scheme, taking `K` to be an
-algebraic closure of `k` gives the representation-theoretic definition of a geometric semisimple
+For the commutative coordinate Hopf algebra of an affine group scheme, taking $`K` to be an
+algebraic closure of $`k` gives the representation-theoretic definition of a geometric semisimple
 element. Semisimple points contain the identity and are closed under inverses and integer powers.
 Products of commuting semisimple points are semisimple over a perfect field, and semisimplicity is
 invariant under conjugation.
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.IsSemisimplePoint`: a point acts semisimply in every finitely generated
-  comodule.
-* `TauCeti.HopfAlgebra.isSemisimplePoint_iff_forall_isSemisimple_endOfPoint`: the equivalent
-  formulation using the underlying comodule action endomorphisms.
-* `TauCeti.HopfAlgebra.IsSemisimplePoint.isSemisimple_endOfPoint`: over a projective Hopf
+* {forward}`TauCeti.HopfAlgebra.IsSemisimplePoint`: a point acts semisimply in every finitely
+  generated comodule.
+* {forward}`TauCeti.HopfAlgebra.isSemisimplePoint_iff_forall_isSemisimple_endOfPoint`: the
+  equivalent formulation using the underlying comodule action endomorphisms.
+* {forward}`TauCeti.HopfAlgebra.IsSemisimplePoint.isSemisimple_endOfPoint`: over a projective Hopf
   algebra, a semisimple point acts semisimply on the scalar extension of every comodule.
-* `TauCeti.HopfAlgebra.IsSemisimplePoint.isSemisimple_basePointsRepresentation`: a semisimple
-  base-valued point acts semisimply on every finite-dimensional comodule.
-* `TauCeti.HopfAlgebra.IsSemisimplePoint.inv`, `.mul_of_commute`, and `.zpow`: closure under
-  inversion, commuting products, and integer powers.
-* `TauCeti.HopfAlgebra.IsSemisimplePoint.mapDomain`: precomposition by a bialgebra morphism
+* {forward}`TauCeti.HopfAlgebra.IsSemisimplePoint.isSemisimple_basePointsRepresentation`: a
+  semisimple base-valued point acts semisimply on every finite-dimensional comodule.
+* {forward}`TauCeti.HopfAlgebra.IsSemisimplePoint.inv`,
+  {forward}`TauCeti.HopfAlgebra.IsSemisimplePoint.mul_of_commute`, and
+  {forward}`TauCeti.HopfAlgebra.IsSemisimplePoint.zpow`: closure under inversion, commuting
+  products, and integer powers.
+* {forward}`TauCeti.HopfAlgebra.IsSemisimplePoint.mapDomain`: precomposition by a bialgebra morphism
   preserves semisimple points.
-* `TauCeti.HopfAlgebra.IsSemisimplePoint.mapValue`: postcomposition into a larger field preserves
-  semisimple points when the source field is perfect.
-* `TauCeti.HopfAlgebra.isSemisimplePoint_mapDomain_iff`: invariance of point semisimplicity under
-  bialgebra isomorphisms.
-* `TauCeti.HopfAlgebra.isSemisimplePoint_pointsMulEquiv_iff`: over a perfect field, a point of a
-  product affine group is semisimple if and only if both component points are semisimple.
-* `TauCeti.HopfAlgebra.isSemisimplePoint_conj_iff`: invariance under conjugation.
+* {forward}`TauCeti.HopfAlgebra.IsSemisimplePoint.mapValue`: postcomposition into a larger field
+  preserves semisimple points when the source field is perfect.
+* {forward}`TauCeti.HopfAlgebra.isSemisimplePoint_mapDomain_iff`: invariance of point semisimplicity
+  under bialgebra isomorphisms.
+* {forward}`TauCeti.HopfAlgebra.isSemisimplePoint_pointsMulEquiv_iff`: over a perfect field, a point
+  of a product affine group is semisimple if and only if both component points are semisimple.
+* {forward}`TauCeti.HopfAlgebra.isSemisimplePoint_conj_iff`: invariance under conjugation.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
 
 This supplies the intrinsic semisimple-element predicate used for the Jordan decomposition. It uses
 the representation--comodule dictionary.
@@ -74,14 +79,14 @@ universe u v w x
 variable {k : Type u} {H : Type v} {K : Type x}
 variable [CommSemiring k] [Semiring H] [_root_.HopfAlgebra k H] [Field K] [Algebra k K]
 
-/-- A point `g : WithConv (H →ₐ[k] K)` of a Hopf algebra is semisimple when it acts by a
+/-- A point {lean}`g : WithConv (H →ₐ[k] K)` of a Hopf algebra is semisimple when it acts by a
 semisimple linear automorphism on the scalar extension of every finitely generated comodule. The
-point type carries the convolution group structure supplied by the antipode of `H`, and the closure
-properties below use this group law.
+point type carries the convolution group structure supplied by the antipode of {lean}`H`, and the
+closure properties below use this group law.
 
-When `H` is the commutative coordinate Hopf algebra of an affine group over `k` and `K` is an
-algebraic closure, this is the standard representation-theoretic definition of a geometric
-semisimple element. -/
+When {lean}`H` is the commutative coordinate Hopf algebra of an affine group over {lean}`k` and
+{lean}`K` is an algebraic closure, this is the standard representation-theoretic definition of a
+geometric semisimple element. -/
 def IsSemisimplePoint (g : WithConv (H →ₐ[k] K)) : Prop :=
   ∀ M : FGComoduleCat.{u, v, u} k H,
     GeneralLinearGroup.IsSemisimple
@@ -206,8 +211,8 @@ theorem IsSemisimplePoint.isSemisimple_endOfPoint [Module.Projective k H]
     (isSemisimplePoint_iff_forall_isSemisimple_endOfPoint g).1 hg
       (FGComoduleCat.of (R := k) (C := H) N)
 
-/-- The action of a base-valued point on `k ⊗[k] M` is semisimple exactly when its action on the
-original comodule `M` is semisimple. -/
+/-- The action of a base-valued point on $`k \otimes_{k} M` is semisimple exactly when its action on
+the original comodule {lean}`M` is semisimple. -/
 theorem isSemisimple_endOfPoint_iff_basePointsRepresentation
     {k : Type u} [Field k] {H : Type v} [Semiring H] [HopfAlgebra k H]
     {M : Type u} [AddCommGroup M] [Module k M] [Comodule k H M]

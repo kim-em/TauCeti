@@ -14,73 +14,83 @@ import TauCeti.Algebra.AlgebraicGroup.Product
 import TauCeti.Algebra.AlgebraicGroup.VectorExtension.Splitting
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Projective
 import TauCeti.RingTheory.RingHom.FaithfullyFlat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The vector extension of a regular two-cocycle
 
-Let `Q` be an affine group over a commutative ring `R`, with coordinate Hopf algebra `D`, acting
-linearly on the vector group `𝕍 = Spec (Sym P)` of a finite projective module `P` through a
-comodule structure on the dual `P*` over `D`. The points of `𝕍` over a commutative `R`-algebra
-`A` are `A ⊗[R] P*` (`TauCeti.AdditiveGroup.tensorPointsMulEquiv`).
+Let $`Q` be an affine group over a commutative ring $`R`, with coordinate Hopf algebra $`D`, acting
+linearly on the vector group $`\mathbb{V} = \operatorname{Spec}(\operatorname{Sym} P)` of a finite
+projective module $`P` through a comodule structure on the dual $`P^*` over $`D`. The points of
+$`\mathbb{V}` over a commutative $`R`-algebra $`A` are $`A \otimes_{R} P^*`
+({name}`TauCeti.AdditiveGroup.tensorPointsMulEquiv`).
 
-An extension `1 → 𝕍 → E → Q → 1` inducing this action, with a regular section `s` of `E → Q`,
-has a factor set: a regular two-cocycle `c` of `Q` with coefficients in `P*`
-(`TauCeti.CommHopfAlgCat.IsShortExact.vectorFactorSet`), normalized when `s` preserves the
-identity. This file proves the converse: **every normalized regular two-cocycle is the factor set
-of an extension.** For `c` in `(P* ⊗[R] D) ⊗[R] D` closed for the Hochschild differential and
-with `c(1, 1) = 0`, it constructs
+An extension $`1 \to \mathbb{V} \to E \to Q \to 1` inducing this action, with a regular section $`s`
+of $`E \to Q`, has a factor set: a regular two-cocycle $`c` of $`Q` with coefficients in $`P^*`
+({name}`TauCeti.CommHopfAlgCat.IsShortExact.vectorFactorSet`), normalized when $`s` preserves the
+identity. This file proves the converse: *every normalized regular two-cocycle is the factor set of
+an extension.* For $`c` in $`(P^* \otimes_{R} D) \otimes_{R} D` closed for the Hochschild
+differential and with $`c(1, 1) = 0`, it constructs
 
-* a commutative Hopf algebra `D.vectorExtension P c hc hc₁`, the coordinate algebra of an affine
-  group `E_c`, whose underlying algebra is `Sym P ⊗[R] D`
-  (`CommHopfAlgCat.vectorExtensionAlgEquiv`): as a scheme, `E_c = 𝕍 × Q`;
-* an isomorphism between the group of `A`-points of `E_c` and the twisted product
-  `(A ⊗[R] P*) ×_c Q(A)`, in which `(v, g) (w, h) = (v + g • w + c(g, h), g h)`
-  (`CommHopfAlgCat.vectorExtensionPointsMulEquiv`, with the multiplication of the twisted product
-  recorded in `TauCeti.Comodule.toAdd_pointFactorSet_mul_left`), natural in `A`;
-* the projection `E_c → Q` and the inclusion `𝕍 → E_c`, as morphisms of Hopf algebras
-  `CommHopfAlgCat.vectorExtensionRightHom` and `CommHopfAlgCat.vectorExtensionInl`, and the
-  regular section `g ↦ (0, g)` of the projection (`CommHopfAlgCat.vectorExtensionSection`);
+* a commutative Hopf algebra {forward}`CommHopfAlgCat.vectorExtension` (of $`D`, $`P`, $`c` and
+  the two hypotheses on $`c`), the coordinate algebra of an affine group $`E_c`, whose underlying
+  algebra is $`\operatorname{Sym} P \otimes_{R} D`
+  ({forward}`CommHopfAlgCat.vectorExtensionAlgEquiv`): as a scheme, $`E_c = \mathbb{V} \times Q`;
+* an isomorphism between the group of $`A`-points of $`E_c` and the twisted product
+  $`(A \otimes_{R} P^*) \times_c Q(A)`, in which $`(v, g) (w, h) = (v + g \cdot w + c(g, h), g h)`
+  ({forward}`CommHopfAlgCat.vectorExtensionPointsMulEquiv`, with the multiplication of the twisted
+  product recorded in {name}`TauCeti.Comodule.toAdd_pointFactorSet_mul_left`), natural in $`A`;
+* the projection $`E_c \to Q` and the inclusion $`\mathbb{V} \to E_c`, as morphisms of Hopf algebras
+  {forward}`CommHopfAlgCat.vectorExtensionRightHom` and
+  {forward}`CommHopfAlgCat.vectorExtensionInl`, and the regular section $`g \mapsto (0, g)` of the
+  projection ({forward}`CommHopfAlgCat.vectorExtensionSection`);
 
 and proves that
 
-* `1 → 𝕍 → E_c → Q → 1` is a short exact sequence of affine groups
-  (`CommHopfAlgCat.isShortExact_vectorExtension`): the projection is faithfully flat, the
-  inclusion is a closed immersion, and `𝕍` is the scheme-theoretic kernel;
-* conjugation by `E_c` on `𝕍` is the given action of `Q` on `P*`
-  (`CommHopfAlgCat.mul_mapDomain_vectorExtensionInl_mul_inv`);
-* the section preserves the identity (`CommHopfAlgCat.counitAlgHom_comp_vectorExtensionSection`)
-  and its factor set is `c` (`CommHopfAlgCat.vectorFactorSet_vectorExtension`).
+* $`1 \to \mathbb{V} \to E_c \to Q \to 1` is a short exact sequence of affine groups
+  ({forward}`CommHopfAlgCat.isShortExact_vectorExtension`): the projection is faithfully flat, the
+  inclusion is a closed immersion, and $`\mathbb{V}` is the scheme-theoretic kernel;
+* conjugation by $`E_c` on $`\mathbb{V}` is the given action of $`Q` on $`P^*`
+  ({forward}`CommHopfAlgCat.mul_mapDomain_vectorExtensionInl_mul_inv`);
+* the section preserves the identity
+  ({forward}`CommHopfAlgCat.counitAlgHom_comp_vectorExtensionSection`) and its factor set is $`c`
+  ({forward}`CommHopfAlgCat.vectorFactorSet_vectorExtension`).
 
-`CommHopfAlgCat.exists_isShortExact_vectorFactorSet_eq` states the conclusion without reference
-to the construction.
+{forward}`CommHopfAlgCat.exists_isShortExact_vectorFactorSet_eq` states the conclusion without
+reference to the construction.
 
-The Hopf algebra structure on `Sym P ⊗[R] D` is not written down. The twisted products of points
-form a functor from commutative `R`-algebras to groups
-(`TauCeti.Comodule.pointExtensionFunctor`), whose underlying set-valued functor is corepresented
-by `Sym P ⊗[R] D`, and `CategoryTheory.Functor.commHopfAlgCatOfCorepresentableBy` transports the
-group laws.
-Faithful flatness of the projection uses that `Sym P` is a projective, hence flat, module, and
-that the projection has a section.
+The Hopf algebra structure on $`\operatorname{Sym} P \otimes_{R} D` is not written down. The twisted
+products of points form a functor from commutative $`R`-algebras to groups
+({name}`TauCeti.Comodule.pointExtensionFunctor`), whose underlying set-valued functor is
+corepresented by $`\operatorname{Sym} P \otimes_{R} D`, and
+{name}`CategoryTheory.Functor.commHopfAlgCatOfCorepresentableBy` transports the group laws. Faithful
+flatness of the projection uses that $`\operatorname{Sym} P` is a projective, hence flat, module,
+and that the projection has a section.
 
 ## Main declarations
 
-* `CommHopfAlgCat.vectorExtension`: the coordinate Hopf algebra of the extension with factor
-  set `c`.
-* `CommHopfAlgCat.vectorExtensionAlgEquiv`: its underlying algebra is `Sym P ⊗[R] D`.
-* `CommHopfAlgCat.vectorExtensionPointsMulEquiv`: its groups of points are the twisted products.
-* `CommHopfAlgCat.vectorExtensionRightHom`, `CommHopfAlgCat.vectorExtensionInl` and
-  `CommHopfAlgCat.vectorExtensionSection`: the projection, the kernel inclusion and the regular
-  section.
-* `CommHopfAlgCat.isShortExact_vectorExtension`: exactness.
-* `CommHopfAlgCat.vectorFactorSet_vectorExtension`: **the factor set of the section is `c`.**
-* `CommHopfAlgCat.exists_isShortExact_vectorFactorSet_eq`: every normalized regular two-cocycle
-  is the factor set of a vector extension inducing the given action.
+* {forward}`CommHopfAlgCat.vectorExtension`: the coordinate Hopf algebra of the extension with
+  factor set $`c`.
+* {forward}`CommHopfAlgCat.vectorExtensionAlgEquiv`: its underlying algebra is
+  $`\operatorname{Sym} P \otimes_{R} D`.
+* {forward}`CommHopfAlgCat.vectorExtensionPointsMulEquiv`: its groups of points are the twisted
+  products.
+* {forward}`CommHopfAlgCat.vectorExtensionRightHom`, {forward}`CommHopfAlgCat.vectorExtensionInl`
+  and {forward}`CommHopfAlgCat.vectorExtensionSection`: the projection, the kernel inclusion and the
+  regular section.
+* {forward}`CommHopfAlgCat.isShortExact_vectorExtension`: exactness.
+* {forward}`CommHopfAlgCat.vectorFactorSet_vectorExtension`: *the factor set of the section is
+  $`c`.*
+* {forward}`CommHopfAlgCat.exists_isShortExact_vectorFactorSet_eq`: every normalized regular
+  two-cocycle is the factor set of a vector extension inducing the given action.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§15.9–15.10.
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., Part I, §§4.14–4.16.
-* G. McNinch, *Levi decompositions of a linear algebraic group*, Transform. Groups 15 (2010),
+* J. S. Milne, _Algebraic Groups_ (2017), §§15.9–15.10.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., Part I, §§4.14–4.16.
+* G. McNinch, _Levi decompositions of a linear algebraic group_, Transform. Groups 15 (2010),
   §§2.2–2.3.
 -/
 
@@ -103,8 +113,9 @@ variable {R : Type u} [CommRing R] (D : _root_.CommHopfAlgCat.{u} R)
   (hc₁ : Comodule.pointTwoCochain (Module.Dual R P) (1 : WithConv (D →ₐ[R] R)).ofConv
     (1 : WithConv (D →ₐ[R] R)).ofConv c = 0)
 
-/-- An algebra homomorphism from `Sym P ⊗[R] D` to `A` is a pair of a point of the vector group,
-in tensor coordinates, and a point of the quotient: an element of the twisted product. -/
+/-- An algebra homomorphism from $`\operatorname{Sym} P \otimes_{R} D` to {lean}`A` is a pair of a
+point of the vector group, in tensor coordinates, and a point of the quotient: an element of the
+twisted product. -/
 private noncomputable def vectorExtensionHomEquiv (A : CommAlgCat.{u} R) :
     (CommAlgCat.of R (SymmetricAlgebra R P ⊗[R] D) ⟶ A) ≃
       (Comodule.pointFactorSet (Module.Dual R P) c hc hc₁ A).Extension :=
@@ -135,7 +146,7 @@ private theorem vectorExtensionHomEquiv_symm_apply (A : CommAlgCat.{u} R)
   simp [vectorExtensionHomEquiv, AffineGroup.Product.pointsMulEquiv_symm_apply]
 
 /-- The underlying set-valued functor of the twisted products of points is corepresented by
-`Sym P ⊗[R] D`. -/
+$`\operatorname{Sym} P \otimes_{R} D`. -/
 private noncomputable def vectorExtensionCorepresentableBy :
     (Comodule.pointExtensionFunctor (Module.Dual R P) c hc hc₁ ⋙
       forget GrpCat.{u}).CorepresentableBy (CommAlgCat.of R (SymmetricAlgebra R P ⊗[R] D)) where
@@ -153,27 +164,28 @@ private noncomputable def vectorExtensionCorepresentableBy :
         vectorExtensionHomEquiv_right, AlgHom.mapValue_apply, ofConv_toConv, CommAlgCat.hom_comp,
         AlgHom.comp_assoc]
 
-/-- The coordinate Hopf algebra of the extension of the affine group of `D` by the vector group
-of a finite projective module `P` with factor set a normalized regular two-cocycle `c`: the
-algebra `Sym P ⊗[R] D`, with the Hopf algebra structure whose groups of points are the twisted
-products `(A ⊗[R] P*) ×_c Q(A)` (`CommHopfAlgCat.vectorExtensionPointsMulEquiv`). The hypothesis
-`hc` says that `c` is closed for the Hochschild differential of the comodule `P*`, and `hc₁`
-that `c(1, 1) = 0`. -/
+/-- The coordinate Hopf algebra of the extension of the affine group of {lean}`D` by the vector
+group of a finite projective module {lean}`P` with factor set a normalized regular two-cocycle
+{lean}`c`: the algebra $`\operatorname{Sym} P \otimes_{R} D`, with the Hopf algebra structure whose
+groups of points are the twisted products $`(A \otimes_{R} P^*) \times_c Q(A)`
+({forward}`CommHopfAlgCat.vectorExtensionPointsMulEquiv`). The hypothesis {lean}`hc` says that
+{lean}`c` is closed for the Hochschild differential of the comodule $`P^*`, and {lean}`hc₁` that
+$`c(1, 1) = 0`. -/
 noncomputable def vectorExtension : CommHopfAlgCat.{u} R :=
   (Comodule.pointExtensionFunctor (Module.Dual R P) c hc hc₁).commHopfAlgCatOfCorepresentableBy
     (vectorExtensionCorepresentableBy D P c hc hc₁)
 
 /-- The underlying algebra of the coordinate Hopf algebra of a vector extension is
-`Sym P ⊗[R] D`: as a scheme, the extension is the product of the vector group and the
-quotient. -/
+$`\operatorname{Sym} P \otimes_{R} D`: as a scheme, the extension is the product of the vector group
+and the quotient. -/
 noncomputable def vectorExtensionAlgEquiv :
     D.vectorExtension P c hc hc₁ ≃ₐ[R] SymmetricAlgebra R P ⊗[R] D :=
   Functor.commHopfAlgCatOfCorepresentableByAlgEquiv _ _
 
-/-- The group of `A`-points of the vector extension with factor set `c` is the twisted product
-`(A ⊗[R] P*) ×_c Q(A)` of `TauCeti.Comodule.pointFactorSet`. Its components are
-`CommHopfAlgCat.vectorExtensionPointsMulEquiv_left` and
-`CommHopfAlgCat.vectorExtensionPointsMulEquiv_right`. -/
+/-- The group of {lean}`A`-points of the vector extension with factor set {lean}`c` is the twisted
+product $`(A \otimes_{R} P^*) \times_c Q(A)` of {name}`TauCeti.Comodule.pointFactorSet`. Its
+components are {forward}`CommHopfAlgCat.vectorExtensionPointsMulEquiv_left` and
+{forward}`CommHopfAlgCat.vectorExtensionPointsMulEquiv_right`. -/
 noncomputable def vectorExtensionPointsMulEquiv (A : CommAlgCat.{u} R) :
     WithConv (D.vectorExtension P c hc hc₁ →ₐ[R] A) ≃*
       (Comodule.pointFactorSet (Module.Dual R P) c hc hc₁ A).Extension :=
@@ -188,7 +200,7 @@ private theorem vectorExtensionPointsMulEquiv_apply (A : CommAlgCat.{u} R)
   Functor.commHopfAlgCatOfCorepresentableByPointsMulEquiv_apply _
     (vectorExtensionCorepresentableBy D P c hc hc₁) A x
 
-/-- The vector component of a point of the vector extension is its restriction to `Sym P`, in
+/-- The vector component of a point of the vector extension is its restriction to {lean}`Sym P`, in
 tensor coordinates. -/
 @[simp]
 theorem vectorExtensionPointsMulEquiv_left (A : CommAlgCat.{u} R)
@@ -201,7 +213,7 @@ theorem vectorExtensionPointsMulEquiv_left (A : CommAlgCat.{u} R)
     AlgHom.comp_assoc]
 
 /-- The component in the quotient of a point of the vector extension is its restriction
-to `D`. -/
+to {lean}`D`. -/
 @[simp]
 theorem vectorExtensionPointsMulEquiv_right (A : CommAlgCat.{u} R)
     (x : WithConv (D.vectorExtension P c hc hc₁ →ₐ[R] A)) :
@@ -211,8 +223,8 @@ theorem vectorExtensionPointsMulEquiv_right (A : CommAlgCat.{u} R)
   rw [vectorExtensionPointsMulEquiv_apply, vectorExtensionHomEquiv_right, CommAlgCat.hom_ofHom,
     AlgHom.comp_assoc]
 
-/-- The point of the vector extension with components `(v, g)` is the algebra homomorphism on
-`Sym P ⊗[R] D` with restrictions `v` and `g`. -/
+/-- The point of the vector extension with components $`(v, g)` is the algebra homomorphism on
+$`\operatorname{Sym} P \otimes_{R} D` with restrictions $`v` and $`g`. -/
 theorem ofConv_vectorExtensionPointsMulEquiv_symm_apply (A : CommAlgCat.{u} R)
     (y : (Comodule.pointFactorSet (Module.Dual R P) c hc hc₁ A).Extension) :
     ((D.vectorExtensionPointsMulEquiv P c hc hc₁ A).symm y).ofConv =
@@ -266,13 +278,13 @@ private noncomputable def vectorExtensionRightHomPointsMap :
 
 /-- The projection of the vector extension onto the quotient, as a morphism of coordinate Hopf
 algebras. On points it is the second projection of the twisted product
-(`CommHopfAlgCat.mapDomain_vectorExtensionRightHom`). -/
+({forward}`CommHopfAlgCat.mapDomain_vectorExtensionRightHom`). -/
 noncomputable def vectorExtensionRightHom : D ⟶ D.vectorExtension P c hc hc₁ :=
   (vectorExtensionRightHomPointsMap D P c hc hc₁).homToCommHopfAlgCatOfCorepresentableBy
 
 /-- The inclusion of the vector group into the vector extension, as a morphism of coordinate
-Hopf algebras. On points it is `v ↦ (v, 1)`
-(`CommHopfAlgCat.vectorExtensionPointsMulEquiv_mapDomain_vectorExtensionInl`). -/
+Hopf algebras. On points it is $`v \mapsto (v, 1)`
+({forward}`CommHopfAlgCat.vectorExtensionPointsMulEquiv_mapDomain_vectorExtensionInl`). -/
 noncomputable def vectorExtensionInl :
     D.vectorExtension P c hc hc₁ ⟶ CommHopfAlgCat.of R (SymmetricAlgebra R P) :=
   (vectorExtensionInlPointsMap D P c hc hc₁).homFromCommHopfAlgCatOfCorepresentableBy
@@ -286,7 +298,8 @@ theorem mapDomain_vectorExtensionRightHom (A : CommAlgCat.{u} R)
   (NatTrans.mapDomain_homToCommHopfAlgCatOfCorepresentableBy
     (vectorExtensionRightHomPointsMap D P c hc hc₁) A x).trans (FactorSet.rightHom_apply _ _)
 
-/-- On points, the inclusion of the vector group into the vector extension is `v ↦ (v, 1)`. -/
+/-- On points, the inclusion of the vector group into the vector extension is $`v \mapsto (v, 1)`.
+-/
 theorem vectorExtensionPointsMulEquiv_mapDomain_vectorExtensionInl (A : CommAlgCat.{u} R)
     (v : WithConv (SymmetricAlgebra R P →ₐ[R] A)) :
     D.vectorExtensionPointsMulEquiv P c hc hc₁ A
@@ -295,7 +308,7 @@ theorem vectorExtensionPointsMulEquiv_mapDomain_vectorExtensionInl (A : CommAlgC
   (MulEquiv.eq_symm_apply _).mp (NatTrans.mapDomain_homFromCommHopfAlgCatOfCorepresentableBy
     (vectorExtensionInlPointsMap D P c hc hc₁) A v)
 
-/-- On coordinate algebras, the projection of the vector extension is the inclusion of `D` as
+/-- On coordinate algebras, the projection of the vector extension is the inclusion of {lean}`D` as
 the second tensor factor. -/
 theorem vectorExtensionRightHom_hom :
     ((D.vectorExtensionRightHom P c hc hc₁).hom : D →ₐ[R] D.vectorExtension P c hc hc₁) =
@@ -323,9 +336,9 @@ theorem vectorExtensionInl_hom :
   simpa only [BialgHom.mapDomain_apply, ofConv_toConv, AlgHom.id_comp, FactorSet.inl_left,
     MulEquiv.apply_symm_apply] using h'
 
-/-- The regular section `g ↦ (0, g)` of the projection of the vector extension, as a
+/-- The regular section $`g \mapsto (0, g)` of the projection of the vector extension, as a
 homomorphism of coordinate algebras: it evaluates the first tensor factor at the origin of the
-vector group. It is not a morphism of Hopf algebras unless `c` vanishes. -/
+vector group. It is not a morphism of Hopf algebras unless {lean}`c` vanishes. -/
 noncomputable def vectorExtensionSection : D.vectorExtension P c hc hc₁ →ₐ[R] D :=
   (Algebra.TensorProduct.productMap
     ((Algebra.ofId R D).comp (Bialgebra.counitAlgHom R (SymmetricAlgebra R P)))
@@ -349,7 +362,7 @@ theorem vectorExtensionSection_comp_vectorExtensionRightHom :
     ← AlgHom.comp_assoc _ _ Algebra.TensorProduct.includeRight, AlgEquiv.comp_symm,
     AlgHom.id_comp, Algebra.TensorProduct.productMap_right]
 
-/-- On points, the regular section is the canonical section `g ↦ (1, g)` of the twisted
+/-- On points, the regular section is the canonical section $`g \mapsto (1, g)` of the twisted
 product. -/
 @[simp]
 theorem vectorExtensionPointsMulEquiv_toConv_comp_vectorExtensionSection (A : CommAlgCat.{u} R)
@@ -364,7 +377,7 @@ theorem vectorExtensionPointsMulEquiv_toConv_comp_vectorExtensionSection (A : Co
     ← AlgHom.comp_assoc, Algebra.comp_ofId, AlgHom.comp_id]
 
 /-- The projection of a vector extension onto the quotient is faithfully flat: it is flat
-because `Sym P` is a projective module, and it has a section. -/
+because {lean}`Sym P` is a projective module, and it has a section. -/
 theorem faithfullyFlat_vectorExtensionRightHom :
     (D.vectorExtensionRightHom P c hc hc₁).hom.toAlgHom.toRingHom.FaithfullyFlat := by
   let := Algebra.TensorProduct.rightAlgebra (R := R) (A := SymmetricAlgebra R P) (B := D)
@@ -422,8 +435,8 @@ theorem ker_vectorExtensionInl :
         (e : D.vectorExtension P c hc hc₁ →+* SymmetricAlgebra R P ⊗[R] D))
     (Algebra.TensorProduct.rid R R (SymmetricAlgebra R P)).toRingEquiv
 
-/-- **The vector extension of a normalized regular two-cocycle is an extension**: the vector
-group, the group `E_c` and the quotient form a short exact sequence of affine groups. -/
+/-- *The vector extension of a normalized regular two-cocycle is an extension*: the vector
+group, the group $`E_c` and the quotient form a short exact sequence of affine groups. -/
 theorem isShortExact_vectorExtension :
     IsShortExact (D.vectorExtensionRightHom P c hc hc₁)
       (D.vectorExtensionInl P c hc hc₁) where
@@ -432,7 +445,7 @@ theorem isShortExact_vectorExtension :
   ker_eq := D.ker_vectorExtensionInl P c hc hc₁
 
 /-- The kernel inclusion of the extension of point groups of a vector extension is the
-inclusion `v ↦ (v, 1)` of the twisted product. -/
+inclusion $`v \mapsto (v, 1)` of the twisted product. -/
 theorem vectorExtensionPointsMulEquiv_vectorPointsExtension_inl (A : CommAlgCat.{u} R)
     (x : Multiplicative (A ⊗[R] Module.Dual R P)) :
     D.vectorExtensionPointsMulEquiv P c hc hc₁ A
@@ -444,7 +457,7 @@ theorem vectorExtensionPointsMulEquiv_vectorPointsExtension_inl (A : CommAlgCat.
     vectorExtensionPointsMulEquiv_mapDomain_vectorExtensionInl, MulEquiv.symm_apply_apply]
 
 /-- The section of the extension of point groups of a vector extension is the canonical
-section `g ↦ (1, g)` of the twisted product. -/
+section $`g \mapsto (1, g)` of the twisted product. -/
 theorem vectorExtensionPointsMulEquiv_vectorPointsSection (A : CommAlgCat.{u} R)
     (g : WithConv (D →ₐ[R] A)) :
     D.vectorExtensionPointsMulEquiv P c hc hc₁ A
@@ -456,7 +469,7 @@ theorem vectorExtensionPointsMulEquiv_vectorPointsSection (A : CommAlgCat.{u} R)
     vectorExtensionPointsMulEquiv_toConv_comp_vectorExtensionSection]
 
 /-- On every pair of algebra-valued points, the factor set of the regular section of the vector
-extension of `c` is the value of `c`. -/
+extension of {lean}`c` is the value of {lean}`c`. -/
 @[simp]
 theorem factorSetFun_vectorPointsSection_vectorExtension (A : CommAlgCat.{u} R)
     (g j : WithConv (D →ₐ[R] A)) :
@@ -476,9 +489,9 @@ theorem factorSetFun_vectorPointsSection_vectorExtension (A : CommAlgCat.{u} R)
   exact congrArg _ (Multiplicative.toAdd.injective
     (Comodule.toAdd_pointFactorSet_apply (Module.Dual R P) c hc hc₁ A (g, j)))
 
-/-- **The factor set of the vector extension of `c` is `c`**: the regular factor set
-`TauCeti.CommHopfAlgCat.IsShortExact.vectorFactorSet` of the regular section
-`CommHopfAlgCat.vectorExtensionSection` is the two-cocycle the extension was built from. -/
+/-- *The factor set of the vector extension of {lean}`c` is {lean}`c`*: the regular factor set
+{name}`TauCeti.CommHopfAlgCat.IsShortExact.vectorFactorSet` of the regular section
+{name}`CommHopfAlgCat.vectorExtensionSection` is the two-cocycle the extension was built from. -/
 @[simp]
 theorem vectorFactorSet_vectorExtension :
     (D.isShortExact_vectorExtension P c hc hc₁).vectorFactorSet
@@ -494,9 +507,9 @@ theorem vectorFactorSet_vectorExtension :
   rw [factorSetFun_vectorPointsSection_vectorExtension] at h
   exact h
 
-/-- **Conjugation in the vector extension is the given linear action**: conjugating a point `x`
-of the vector group by a point `e` of the vector extension gives the image of `x` under the
-action on `P*` of the image of `e` in the quotient. -/
+/-- *Conjugation in the vector extension is the given linear action*: conjugating a point {lean}`x`
+of the vector group by a point {lean}`e` of the vector extension gives the image of {lean}`x` under
+the action on $`P^*` of the image of {lean}`e` in the quotient. -/
 theorem mul_mapDomain_vectorExtensionInl_mul_inv (A : CommAlgCat.{u} R)
     (e : WithConv (D.vectorExtension P c hc hc₁ →ₐ[R] A)) (x : A ⊗[R] Module.Dual R P) :
     e * BialgHom.mapDomain (D.vectorExtensionInl P c hc hc₁).hom
@@ -512,9 +525,9 @@ theorem mul_mapDomain_vectorExtensionInl_mul_inv (A : CommAlgCat.{u} R)
     points_smul_def, toAdd_ofAdd]
 
 /-- Conjugation by a point of the vector extension acts on the vector group as the image of the
-point in the quotient acts on `P*` through the given comodule structure. This is the hypothesis
+point in the quotient acts on $`P^*` through the given comodule structure. This is the hypothesis
 on the conjugation action of
-`TauCeti.CommHopfAlgCat.IsShortExact.hochschildDifferential_vectorFactorSet`. -/
+{name}`TauCeti.CommHopfAlgCat.IsShortExact.hochschildDifferential_vectorFactorSet`. -/
 theorem conjAct_vectorPointsExtension_vectorExtension (A : CommAlgCat.{u} R)
     (e : WithConv (D.vectorExtension P c hc hc₁ →ₐ[R] A)) (x : A ⊗[R] Module.Dual R P) :
     ((D.isShortExact_vectorExtension P c hc hc₁).vectorPointsExtension
@@ -542,16 +555,16 @@ theorem counitAlgHom_comp_vectorExtensionSection :
   simpa only [ofConv_toConv, TauCeti.Bialgebra.ofConv_one_eq_counitAlgHom] using h'
 
 include hc hc₁ in
-/-- **Every normalized regular two-cocycle is the factor set of a vector extension.** Let the
-affine group of `D` act on the vector group of a finite projective module `P` through a comodule
-structure on `P*`, and let `c` be a regular two-cochain with coefficients in `P*` that is closed
-for the Hochschild differential and satisfies `c(1, 1) = 0`. Then there are an extension of the
-affine group of `D` by the vector group and a regular section `s` preserving the identity such
-that conjugation induces the given action and the factor set of `s` is `c`.
+/-- *Every normalized regular two-cocycle is the factor set of a vector extension.* Let the affine
+group of {lean}`D` act on the vector group of a finite projective module {lean}`P` through a
+comodule structure on $`P^*`, and let {lean}`c` be a regular two-cochain with coefficients in $`P^*`
+that is closed for the Hochschild differential and satisfies $`c(1, 1) = 0`. Then there are an
+extension of the affine group of {lean}`D` by the vector group and a regular section $`s` preserving
+the identity such that conjugation induces the given action and the factor set of $`s` is {lean}`c`.
 
 Conversely, the factor set of such a section is closed
-(`TauCeti.CommHopfAlgCat.IsShortExact.hochschildDifferential_vectorFactorSet`) and normalized
-(`TauCeti.CommHopfAlgCat.IsShortExact.pointTwoCochain_vectorFactorSet_one_left`). -/
+({name}`TauCeti.CommHopfAlgCat.IsShortExact.hochschildDifferential_vectorFactorSet`) and normalized
+({name}`TauCeti.CommHopfAlgCat.IsShortExact.pointTwoCochain_vectorFactorSet_one_left`). -/
 theorem exists_isShortExact_vectorFactorSet_eq :
     ∃ (E : CommHopfAlgCat.{u} R) (p : D ⟶ E)
       (i : E ⟶ CommHopfAlgCat.of R (SymmetricAlgebra R P)) (h : IsShortExact p i)

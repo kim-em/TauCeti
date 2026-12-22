@@ -14,38 +14,45 @@ import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Integral
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.SymmetricAlgebra.Basic
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Reduced
 import TauCeti.Topology.Constructible.Jacobson
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective orbits of transitive actions on lines
 
-Let `G = Spec H` be an affine group of finite type over an algebraically closed field `k`, acting
-on a finite-dimensional representation `M`, and let `m` be a unimodular vector of `M`. Suppose the
-rational points of `G` carry the line `k ∙ m` onto every line of `M`. Then the projective orbit
-of `[m]` is the whole projective space `P(M)`, including its nonclosed points: the orbit contains
-every closed point of `P(M)`, and constructible subsets of the Jacobson space `P(M)` are
-determined by their closed points. Consequently the orbit scheme of `[m]` is all
-of `P(M)` (`Comodule.isIso_projectiveOrbitι_of_forall_exists_span_eq`) and is proper over `k`.
+Let $`G = \operatorname{Spec} H` be an affine group of finite type over an algebraically closed
+field $`k`, acting on a finite-dimensional representation $`M`, and let $`m` be a unimodular vector
+of $`M`. Suppose the rational points of $`G` carry the line $`k \cdot m` onto every line of $`M`.
+Then the projective orbit of $`[m]` is the whole projective space $`P(M)`, including its nonclosed
+points: the orbit contains every closed point of $`P(M)`, and constructible subsets of the Jacobson
+space $`P(M)` are determined by their closed points. Consequently the orbit scheme of $`[m]` is all
+of $`P(M)`
+({forward (full := TauCeti.Comodule.isIso_projectiveOrbitι_of_forall_exists_span_eq)}`Comodule.isIso_projectiveOrbitι_of_forall_exists_span_eq`)
+and is proper over $`k`.
 
-For a reduced group the orbit scheme of `[m]` represents the homogeneous quotient
-`G / Stab_G(k ∙ m)` by the stabilizer of the line
-(`Comodule.fppfHomogeneousQuotientIsoLineOrbitPoints`). For a transitive action this quotient is
-therefore the projective space `P(M)`, and every closed subgroup containing `Stab_G(k ∙ m)` has a
-proper homogeneous quotient. For the standard representation of `SL₂` this identifies the flag
-variety `SL₂/B` with the projective line.
+For a reduced group the orbit scheme of $`[m]` represents the homogeneous quotient
+$`G / \operatorname{Stab}_G(k \cdot m)` by the stabilizer of the line
+({name (full := TauCeti.Comodule.fppfHomogeneousQuotientIsoLineOrbitPoints)}`Comodule.fppfHomogeneousQuotientIsoLineOrbitPoints`).
+For a transitive action this quotient is therefore the projective space $`P(M)`, and every closed
+subgroup containing $`\operatorname{Stab}_G(k \cdot m)` has a proper homogeneous quotient. For the
+standard representation of $`\operatorname{SL}_2` this identifies the flag variety
+$`\operatorname{SL}_2/B` with the projective line.
 
 ## Main declarations
 
-* `Comodule.range_projectiveOrbitMap_eq_univ_of_forall_exists_span_eq`: for a transitive action
-  on lines, the orbit of `[m]` is all of `P(M)`.
-* `Comodule.isIso_projectiveOrbitι_of_forall_exists_span_eq`: the orbit scheme is then the whole
-  projective space.
-* `Comodule.isProper_projectiveOrbitToSpec_of_le_stabilizerHopfIdeal_of_forall_exists_span_eq`:
-  every projective orbit representing `G/Q`, for `Q ⊇ Stab_G(k ∙ m)`, is proper over `k`.
+* {forward (full := TauCeti.Comodule.range_projectiveOrbitMap_eq_univ_of_forall_exists_span_eq)}`Comodule.range_projectiveOrbitMap_eq_univ_of_forall_exists_span_eq`:
+  for a transitive action on lines, the orbit of $`[m]` is all of $`P(M)`.
+* {forward (full := TauCeti.Comodule.isIso_projectiveOrbitι_of_forall_exists_span_eq)}`Comodule.isIso_projectiveOrbitι_of_forall_exists_span_eq`:
+  the orbit scheme is then the whole projective space.
+* {forward (full := TauCeti.Comodule.isProper_projectiveOrbitToSpec_of_le_stabilizerHopfIdeal_of_forall_exists_span_eq)}`Comodule.isProper_projectiveOrbitToSpec_of_le_stabilizerHopfIdeal_of_forall_exists_span_eq`:
+  every projective orbit representing $`G/Q`, for $`Q \supseteq \operatorname{Stab}_G(k \cdot m)`,
+  is proper over $`k`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.c–7.f and Theorem 17.16.
-* J. E. Humphreys, *Linear Algebraic Groups*, GTM 21, §21.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.c–7.f and Theorem 17.16.
+* J. E. Humphreys, _Linear Algebraic Groups_, GTM 21, §21.3.
 -/
 
 public section
@@ -60,9 +67,9 @@ variable {k : Type u} [Field k] [IsAlgClosed k] {H : _root_.CommHopfAlgCat.{u} k
   [Algebra.FiniteType k H]
   {M : Type u} [AddCommGroup M] [Module k M] [Comodule k H M] [Module.Finite k M]
 
-/-- **A transitive action on lines has a single projective orbit.** If the rational points of `G`
-carry the line `k ∙ m` onto every line of `M`, the projective orbit of `[m]` is the whole
-projective space `P(M)`, including its nonclosed points. -/
+/-- *A transitive action on lines has a single projective orbit.* If the rational points of $`G`
+carry the line $`k \cdot m` onto every line of {lean}`M`, the projective orbit of $`[m]` is the
+whole projective space $`P(M)`, including its nonclosed points. -/
 theorem range_projectiveOrbitMap_eq_univ_of_forall_exists_span_eq (m : M)
     (hm : Module.IsUnimodular k m)
     (htrans : ∀ v : M, v ≠ 0 →
@@ -83,7 +90,7 @@ theorem range_projectiveOrbitMap_eq_univ_of_forall_exists_span_eq (m : M)
   exact ((isConstructible_range_projectiveOrbitMap (H := H) m hm).eq_iff_inter_closedPoints_eq
     IsConstructible.univ).mpr (by rw [Set.univ_inter, Set.inter_eq_right.mpr hclosed])
 
-/-- For a transitive action on lines, the inclusion of the orbit scheme of `[m]` into projective
+/-- For a transitive action on lines, the inclusion of the orbit scheme of $`[m]` into projective
 space is a closed immersion. -/
 theorem isClosedImmersion_projectiveOrbitι_of_forall_exists_span_eq (m : M)
     (hm : Module.IsUnimodular k m)
@@ -94,9 +101,9 @@ theorem isClosedImmersion_projectiveOrbitι_of_forall_exists_span_eq (m : M)
     range_projectiveOrbitMap_eq_univ_of_forall_exists_span_eq m hm htrans]
   exact isClosed_univ
 
-/-- **For a transitive action on lines the orbit scheme is the projective space.** If the rational
-points of `G` carry the line `k ∙ m` onto every line of `M`, the inclusion of the orbit scheme of
-`[m]` into `P(M)` is an isomorphism of schemes. -/
+/-- *For a transitive action on lines the orbit scheme is the projective space.* If the rational
+points of $`G` carry the line $`k \cdot m` onto every line of {lean}`M`, the inclusion of the orbit
+scheme of $`[m]` into $`P(M)` is an isomorphism of schemes. -/
 theorem isIso_projectiveOrbitι_of_forall_exists_span_eq (m : M) (hm : Module.IsUnimodular k m)
     (htrans : ∀ v : M, v ≠ 0 →
       ∃ g : WithConv (H →ₐ[k] k), k ∙ basePointsRepresentation M g m = k ∙ v) :
@@ -107,7 +114,7 @@ theorem isIso_projectiveOrbitι_of_forall_exists_span_eq (m : M) (hm : Module.Is
       range_projectiveOrbitMap_eq_univ_of_forall_exists_span_eq m hm htrans]⟩
   exact isIso_of_isClosedImmersion_of_surjective _
 
-/-- For a transitive action on lines, the orbit scheme of `[m]` is proper over `k`. -/
+/-- For a transitive action on lines, the orbit scheme of $`[m]` is proper over {lean}`k`. -/
 theorem isProper_projectiveOrbitToSpec_of_forall_exists_span_eq (m : M)
     (hm : Module.IsUnimodular k m)
     (htrans : ∀ v : M, v ≠ 0 →
@@ -116,10 +123,10 @@ theorem isProper_projectiveOrbitToSpec_of_forall_exists_span_eq (m : M)
   have := isClosedImmersion_projectiveOrbitι_of_forall_exists_span_eq m hm htrans
   exact (isProper_projectiveOrbitToSpec_iff_isClosedImmersion m hm).mpr this
 
-/-- **Quotients by overgroups of a line stabilizer of a transitive action are proper.** Let the
-rational points of a reduced group `G` carry the line `k ∙ m` onto every line of `M`. If `Q` is a
-closed subgroup containing the stabilizer of `k ∙ m`, then every projective orbit representing
-`G/Q` is proper over the base field. -/
+/-- *Quotients by overgroups of a line stabilizer of a transitive action are proper.* Let the
+rational points of a reduced group $`G` carry the line $`k \cdot m` onto every line of {lean}`M`. If
+$`Q` is a closed subgroup containing the stabilizer of $`k \cdot m`, then every projective orbit
+representing $`G/Q` is proper over the base field. -/
 theorem isProper_projectiveOrbitToSpec_of_le_stabilizerHopfIdeal_of_forall_exists_span_eq
     [_root_.IsReduced H] (m : M) (hm : Module.IsUnimodular k m)
     (htrans : ∀ v : M, v ≠ 0 →

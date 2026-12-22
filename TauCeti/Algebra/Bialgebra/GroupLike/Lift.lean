@@ -7,21 +7,24 @@ module
 
 public import TauCeti.Algebra.Bialgebra.GroupLike.Evaluation
 public import TauCeti.Algebra.Bialgebra.GroupLike.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending homomorphisms of group-like elements
 
 Evaluation commutes with every bialgebra homomorphism
-(`BialgHom.comp_liftGroupLikeBialgHom`).
+({forward}`BialgHom.comp_liftGroupLikeBialgHom`).
 
 When group-like elements form a basis of a bialgebra over a commutative semiring, every
 monoid homomorphism from its group-like elements extends uniquely to a bialgebra homomorphism.
 Over a domain, linear independence follows from torsion-freeness by
-`linearIndep_groupLikeVal`. Only the source needs the basis hypotheses. This is the
+{name}`linearIndep_groupLikeVal`. Only the source needs the basis hypotheses. This is the
 coordinate-algebra extension step in descent of morphisms between groups of multiplicative type.
 
-The construction uses `TauCeti.GroupLike.evaluationBialgEquivOfLinearIndependentOfSpanEqTop`
-and Mathlib's `MonoidAlgebra.mapDomainBialgHom`. See Milne, *Algebraic Groups* (2017), §12.
+The construction uses {name}`TauCeti.GroupLike.evaluationBialgEquivOfLinearIndependentOfSpanEqTop`
+and Mathlib's {name}`MonoidAlgebra.mapDomainBialgHom`. See Milne, _Algebraic Groups_ (2017), §12.
 -/
 
 public section

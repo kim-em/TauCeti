@@ -9,6 +9,9 @@ public import Mathlib.LinearAlgebra.Basis.Defs
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Cocharacter
 public import TauCeti.Algebra.AlgebraicGroup.MultiplicativeGroup.Tangent
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangent coordinates of a split torus
@@ -19,12 +22,18 @@ The coordinate vectors are the differentials of its coordinate cocharacters.
 
 ## Main declarations
 
-* `derivation_ext`: coordinate monomials determine tangent derivations, even in infinite rank.
-* `tangentLinearEquiv`: the coordinate equivalence over any commutative coefficient algebra.
-* `tangentBasis_apply`: the basis vectors are the coordinate-cocharacter differentials.
-* `tangentLinearEquiv_symm_apply`: the finite coordinate decomposition.
-* `range_derivationCompLieHom`: the tangent image is spanned by the cocharacter differentials.
-* `linearIndependent_derivationCompLieHom_cocharacter`: independence under injective differentials.
+* {forward (full := TauCeti.SplitTorus.derivation_ext)}`derivation_ext`: coordinate monomials
+  determine tangent derivations, even in infinite rank.
+* {forward (full := TauCeti.SplitTorus.tangentLinearEquiv)}`tangentLinearEquiv`: the coordinate
+  equivalence over any commutative coefficient algebra.
+* {forward (full := TauCeti.SplitTorus.tangentBasis_apply)}`tangentBasis_apply`: the basis vectors
+  are the coordinate-cocharacter differentials.
+* {forward (full := TauCeti.SplitTorus.tangentLinearEquiv_symm_apply)}`tangentLinearEquiv_symm_apply`:
+  the finite coordinate decomposition.
+* {forward (full := TauCeti.SplitTorus.range_derivationCompLieHom)}`range_derivationCompLieHom`: the
+  tangent image is spanned by the cocharacter differentials.
+* {forward (full := TauCeti.SplitTorus.linearIndependent_derivationCompLieHom_cocharacter)}`linearIndependent_derivationCompLieHom_cocharacter`:
+  independence under injective differentials.
 -/
 
 public section
@@ -162,8 +171,8 @@ theorem tangentBasis_repr_apply [Finite I] (d : Derivation R A C) (i : I) :
         (d (MonoidAlgebra.single (Multiplicative.ofAdd (Finsupp.single i 1)) 1)) := by
   rw [← Module.Basis.equivFun_apply, tangentBasis_equivFun, tangentLinearEquiv_apply]
 
-/-- The tangent basis vector of index `i` is the differential of the corresponding
-coordinate cocharacter, evaluated on the Laurent tangent vector with value one on `T`. -/
+/-- The tangent basis vector of index {lean}`i` is the differential of the corresponding
+coordinate cocharacter, evaluated on the Laurent tangent vector with value one on $`T`. -/
 theorem tangentBasis_apply [Finite I] (i : I) :
     tangentBasis (R := R) (B := B) i =
       derivationCompLieHom

@@ -10,6 +10,9 @@ public import TauCeti.Algebra.Coalgebra.BaseChange
 public import Mathlib.RingTheory.Bialgebra.TensorProduct
 import Mathlib.RingTheory.Flat.Basic
 import TauCeti.Algebra.TensorProduct.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galois descent of bialgebra morphisms
@@ -26,13 +29,13 @@ Neither finite type nor commutativity of the bialgebras is required.
 
 ## Main declarations
 
-* `BialgHom.galoisDescend`: descent of an equivariant bialgebra morphism.
-* `BialgHom.map_galoisDescend`: scalar extension recovers the original morphism.
-* `BialgHom.existsUnique_map_eq_iff`: equivariance characterizes unique descent.
+* {forward}`BialgHom.galoisDescend`: descent of an equivariant bialgebra morphism.
+* {forward}`BialgHom.map_galoisDescend`: scalar extension recovers the original morphism.
+* {forward}`BialgHom.existsUnique_map_eq_iff`: equivariance characterizes unique descent.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Appendix A.64.
+* J. S. Milne, _Algebraic Groups_ (2017), Appendix A.64.
 -/
 
 public section

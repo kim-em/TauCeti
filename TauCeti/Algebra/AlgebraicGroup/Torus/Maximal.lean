@@ -10,31 +10,34 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Separation
 public import TauCeti.Algebra.AlgebraicGroup.Torus.Basic
 import TauCeti.Algebra.AlgebraicGroup.Torus.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.Torus.SmoothConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximal tori in Hopf coordinates
 
 A closed subgroup of an affine group is encoded contravariantly by a Hopf ideal in its
 coordinate algebra. This file defines a maximal torus to be a torus closed subgroup which is
-not properly contained in another torus. Thus, if `I` is maximal and `J ≤ I` defines a torus,
-then `I = J`.
+not properly contained in another torus. Thus, if $`I` is maximal and $`J \le I` defines a torus,
+then $`I = J`.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.IsMaximalTorus`: maximality among torus Hopf ideals.
-* `TauCeti.HopfIdeal.isMaximalTorus_of_maximal_points`: maximal commutativity of geometric
+* {forward}`TauCeti.HopfIdeal.IsMaximalTorus`: maximality among torus Hopf ideals.
+* {forward}`TauCeti.HopfIdeal.isMaximalTorus_of_maximal_points`: maximal commutativity of geometric
   points implies maximality of a torus.
-* `TauCeti.HopfIdeal.isMaximalTorus_of_baseChange`: maximality descends along any
+* {forward}`TauCeti.HopfIdeal.isMaximalTorus_of_baseChange`: maximality descends along any
   field extension, allowing an isomorphism of the base-changed ambient coordinate Hopf algebra.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§12 and 17.
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §8.
+* J. S. Milne, _Algebraic Groups_ (2017), §§12 and 17.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §8.
 
 The isomorphism-invariance API follows the formal organization of
-`TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Isomorphism` and
-`TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.Isomorphism`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Isomorphism` and
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.Isomorphism`.
 -/
 
 public section
@@ -50,8 +53,8 @@ namespace HopfIdeal
 /-- A Hopf ideal defines a maximal torus when its quotient coordinate Hopf algebra is a torus
 and every torus closed subgroup containing it is equal to it.
 
-Because coordinate rings reverse arrows, `J ≤ I` says that the subgroup cut out by `I` is
-contained in the subgroup cut out by `J`. -/
+Because coordinate rings reverse arrows, $`J \le I` says that the subgroup cut out by {lean}`I` is
+contained in the subgroup cut out by $`J`. -/
 def IsMaximalTorus (k : Type u) [Field k] (H : _root_.CommHopfAlgCat.{u} k)
     [Algebra.FiniteType k H] (I : HopfIdeal k H) : Prop :=
   Minimal (fun J : HopfIdeal k H ↦
@@ -75,10 +78,11 @@ theorem isMaximalTorus_iff (k : Type u) [Field k] (H : _root_.CommHopfAlgCat.{u}
             J ≤ I → I ≤ J :=
   Iff.rfl
 
-/-- A torus `T` in an affine group `H` over `k` is maximal if, for an algebraically closed
-extension `K` of `k`, an injective homomorphism from the `K`-points of `H` into a group `G` maps
-the `K`-points of `T` onto a maximal commutative subgroup of `G`. The base field itself need not
-be algebraically closed. -/
+/-- A torus {lean}`T` in an affine group {lean}`H` over {lean}`k` is maximal if, for an
+algebraically closed extension {lean}`K` of {lean}`k`, an injective homomorphism from the
+{lean}`K`-points of {lean}`H` into a group {lean}`G` maps the {lean}`K`-points of {lean}`T` onto a
+maximal commutative subgroup of {lean}`G`. The base field itself need not be algebraically closed.
+-/
 theorem isMaximalTorus_of_maximal_points {k : Type u} [Field k]
     {K : Type*} [Field K] [Algebra k K] [IsAlgClosed K]
     {H : _root_.CommHopfAlgCat.{u} k} [Algebra.FiniteType k H]
@@ -130,9 +134,10 @@ theorem comapOfIso_iff (e : H ≅ K) (I : HopfIdeal k K.obj) :
 
 end IsMaximalTorus
 
-/-- **Maximality of a torus descends along any field extension.** If `I` cuts out a torus over
-`k` and its base change to `K`, transported along an isomorphism `e` of the ambient coordinate
-Hopf algebra, is a maximal torus over `K`, then `I` is a maximal torus over `k`. -/
+/-- *Maximality of a torus descends along any field extension.* If {lean}`I` cuts out a torus over
+{lean}`k` and its base change to {lean}`K`, transported along an isomorphism {lean}`e` of the
+ambient coordinate Hopf algebra, is a maximal torus over {lean}`K`, then {lean}`I` is a maximal
+torus over {lean}`k`. -/
 theorem isMaximalTorus_of_baseChange {k : Type u} [Field k]
     {K : Type u} [Field K] [Algebra k K]
     {H : _root_.CommHopfAlgCat.{u} k} [Algebra.FiniteType k H]

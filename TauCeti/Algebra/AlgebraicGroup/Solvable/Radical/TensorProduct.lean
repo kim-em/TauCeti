@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.Quotient
 public import TauCeti.Algebra.AlgebraicGroup.FiniteType.Product
 
+set_option doc.verso true
+
 /-!
 # Trivial solvable radicals of direct products
 
@@ -16,14 +18,14 @@ The groups themselves need not be smooth or connected. A connected normal smooth
 subgroup of the product has such an image in each factor, so both projection images are
 trivial. The tensor-product universal property then makes the subgroup itself trivial.
 
-This is the radical calculation used to assemble semisimple groups from their factors.
-It uses `HopfIdeal.IsSolvableRadicalCandidate.comap_of_injective` for the projection images
-and retains the scheme-theoretic subgroup throughout.
+This is the radical calculation used to assemble semisimple groups from their factors. It uses
+{name (full := TauCeti.HopfIdeal.IsSolvableRadicalCandidate.comap_of_injective)}`HopfIdeal.IsSolvableRadicalCandidate.comap_of_injective`
+for the projection images and retains the scheme-theoretic subgroup throughout.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 6 and 21.
-* T. A. Springer, *Linear Algebraic Groups*, Chapter 8.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 6 and 21.
+* T. A. Springer, _Linear Algebraic Groups_, Chapter 8.
 -/
 
 public section

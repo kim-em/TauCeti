@@ -10,25 +10,32 @@ public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Smooth
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the special-linear tangent Lie algebra
 
-The coefficient-valued Lie algebra of `SLₙ` over `R` identifies with the Lie algebra
-of `SLₙ` over an `R`-algebra `K`. Both are the trace-zero matrices over `K`.
-`tangentCoefficientLieEquiv` implements this identification, and
-`tangentBaseChangeLieEquiv_symm_derivationComp` proves that it agrees with the
-canonical coordinate Hopf-algebra base-change isomorphism. Thus it can transport
-root vectors using their matrix normalization without replacing geometric base change
-by an unrelated abstract isomorphism. `cotangentDualBaseChangeEquiv` gives the
-corresponding scalar-extension comparison of the cotangent dual. No flatness or
+The coefficient-valued Lie algebra of $`\operatorname{SL}_n` over $`R` identifies with the Lie
+algebra of $`\operatorname{SL}_n` over an $`R`-algebra $`K`. Both are the trace-zero matrices over
+$`K`.
+{forward (full := TauCeti.SpecialLinear.tangentCoefficientLieEquiv)}`tangentCoefficientLieEquiv`
+implements this identification, and
+{forward (full := TauCeti.SpecialLinear.tangentBaseChangeLieEquiv_symm_derivationComp)}`tangentBaseChangeLieEquiv_symm_derivationComp`
+proves that it agrees with the canonical coordinate Hopf-algebra base-change isomorphism. Thus it
+can transport root vectors using their matrix normalization without replacing geometric base change
+by an unrelated abstract isomorphism.
+{forward (full := TauCeti.SpecialLinear.cotangentDualBaseChangeEquiv)}`cotangentDualBaseChangeEquiv`
+gives the corresponding scalar-extension comparison of the cotangent dual. No flatness or
 characteristic assumption is needed.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §10.a and §21, Example 21.2.
-* The construction uses `SpecialLinear.tangentLieEquivSl` and
-  `TauCeti.tangentBaseChangeLieEquiv`.
+* J. S. Milne, _Algebraic Groups_ (2017), §10.a and §21, Example 21.2.
+* The construction uses
+  {name (full := TauCeti.SpecialLinear.tangentLieEquivSl)}`SpecialLinear.tangentLieEquivSl` and
+  {name}`TauCeti.tangentBaseChangeLieEquiv`.
 -/
 
 public section
@@ -45,8 +52,9 @@ noncomputable section
 variable (R : Type u) (K : Type v) [CommRing R] [CommRing K] [Algebra R K]
 variable (n : ℕ)
 
-/-- Coefficient-valued tangent vectors to `SLₙ` identify with tangent vectors to
-`SLₙ` over the coefficient ring, preserving their trace-zero matrices and Lie bracket. -/
+/-- Coefficient-valued tangent vectors to $`\operatorname{SL}_n` identify with tangent vectors to
+$`\operatorname{SL}_n` over the coefficient ring, preserving their trace-zero matrices and Lie
+bracket. -/
 def tangentCoefficientLieEquiv :
     Derivation R (coordinateHopfAlgebra R n)
         (Bialgebra.CounitAlgebra R (coordinateHopfAlgebra R n) K) ≃ₗ⁅K⁆
@@ -138,9 +146,9 @@ theorem derivationComp_tangentCoefficientLieEquiv
   rw [tangentBaseChangeLieEquiv_symm_derivationComp, LieEquiv.symm_apply_apply,
     LieEquiv.symm_apply_apply]
 
-/-- **The cotangent-dual comparison is geometric base change**: across the canonical coordinate
-base-change isomorphism, `cotangentDualBaseChangeEquiv` is the comparison of Lie algebras
-`Derivation.cotangentDualBaseChangeEquiv` of the coordinate Hopf algebra. -/
+/-- *The cotangent-dual comparison is geometric base change*: across the canonical coordinate
+base-change isomorphism, {name}`cotangentDualBaseChangeEquiv` is the comparison of Lie algebras
+{name}`Derivation.cotangentDualBaseChangeEquiv` of the coordinate Hopf algebra. -/
 theorem dualCotangentMap_coordinateHopfAlgebraBaseChangeIso_inv_cotangentDualBaseChangeEquiv
     (z : K ⊗[R] Module.Dual R (Bialgebra.CotangentSpace R (coordinateHopfAlgebra R n))) :
     Derivation.dualCotangentMap (coordinateHopfAlgebraBaseChangeIso R K n).inv.hom

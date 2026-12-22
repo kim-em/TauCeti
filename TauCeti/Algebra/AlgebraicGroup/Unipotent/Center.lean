@@ -11,36 +11,41 @@ import TauCeti.Algebra.AlgebraicGroup.Center.Nilpotent
 import TauCeti.Algebra.AlgebraicGroup.Connected.AlgebraicallyClosed
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Vanishing
 import TauCeti.Algebra.AlgebraicGroup.Unipotent.ClosedSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The centre of a unipotent group
 
-Let `U` be a unipotent closed subgroup of a finite-type affine group over an algebraically closed
-field `k`, cut out by a Hopf ideal `I`, and let `Z(U)°_red` be its reduced connected centre, cut
-out by `I.reducedConnectedCenter`. This file shows:
+Let $`U` be a unipotent closed subgroup of a finite-type affine group over an algebraically closed
+field $`k`, cut out by a Hopf ideal $`I`, and let $`Z(U)^\circ_{\mathrm{red}}` be its reduced
+connected centre, cut out by
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Center.Connected")}`HopfIdeal.reducedConnectedCenter`
+of $`I`. This file shows:
 
-* `Z(U)°_red` is smooth and unipotent;
-* in characteristic zero, `Z(U)°_red` is a vector group, the spectrum of the symmetric algebra on
-  the primitive elements of its coordinate ring;
-* when `U` is reduced and connected, `Z(U)°_red` is nontrivial as soon as `U` is: a nontrivial
-  reduced connected unipotent group has nilpotent rational points, hence a nontrivial smooth
-  connected central subgroup, which lies in its reduced connected centre.
+* $`Z(U)^\circ_{\mathrm{red}}` is smooth and unipotent;
+* in characteristic zero, $`Z(U)^\circ_{\mathrm{red}}` is a vector group, the spectrum of the
+  symmetric algebra on the primitive elements of its coordinate ring;
+* when $`U` is reduced and connected, $`Z(U)^\circ_{\mathrm{red}}` is nontrivial as soon as $`U` is:
+  a nontrivial reduced connected unipotent group has nilpotent rational points, hence a nontrivial
+  smooth connected central subgroup, which lies in its reduced connected centre.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.smoothUnipotent_reducedConnectedCenter`: the reduced connected centre of a
-  unipotent closed subgroup is smooth and unipotent.
-* `TauCeti.HopfIdeal.liftBialgHom_primitive_bijective_reducedConnectedCenter`: in characteristic
-  zero, it is a vector group.
-* `TauCeti.HopfIdeal.reducedConnectedCenter_eq_augmentation_iff_of_geometricallyUnipotent`: the
-  reduced connected centre of a reduced connected unipotent closed subgroup is trivial exactly
+* {forward}`TauCeti.HopfIdeal.smoothUnipotent_reducedConnectedCenter`: the reduced connected centre
+  of a unipotent closed subgroup is smooth and unipotent.
+* {forward}`TauCeti.HopfIdeal.liftBialgHom_primitive_bijective_reducedConnectedCenter`: in
+  characteristic zero, it is a vector group.
+* {forward}`TauCeti.HopfIdeal.reducedConnectedCenter_eq_augmentation_iff_of_geometricallyUnipotent`:
+  the reduced connected centre of a reduced connected unipotent closed subgroup is trivial exactly
   when the subgroup is.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 14.21 for the nilpotence of unipotent
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 14.21 for the nilpotence of unipotent
   groups and §14.c for commutative unipotent groups in characteristic zero.
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §10.6.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §10.6.
 -/
 
 public section
@@ -69,8 +74,8 @@ private theorem geometricallyUnipotent_reducedConnectedCenter
     (CommHopfAlgCat.quotientMapOfLe H.obj I.le_reducedConnectedCenter)
     (CommHopfAlgCat.quotientMapOfLe_surjective _ _) hI
 
-/-- **The reduced connected centre of a unipotent closed subgroup is smooth and unipotent.** Over
-an algebraically closed field, if every geometric point of the closed subgroup cut out by `I` is
+/-- *The reduced connected centre of a unipotent closed subgroup is smooth and unipotent.* Over an
+algebraically closed field, if every geometric point of the closed subgroup cut out by {lean}`I` is
 unipotent, the reduced connected centre of that subgroup is a smooth unipotent group. -/
 theorem smoothUnipotent_reducedConnectedCenter
     (hI : geometricallyUnipotentPointsCommHopfAlgProperty k
@@ -81,10 +86,10 @@ theorem smoothUnipotent_reducedConnectedCenter
     (geometricallyUnipotentPointsCommHopfAlgProperty_iff k _).mp
       (geometricallyUnipotent_reducedConnectedCenter hI)⟩
 
-/-- **The reduced connected centre of a unipotent group is a vector group in characteristic
-zero.** Over an algebraically closed field of characteristic zero, if every geometric point of
-the closed subgroup cut out by `I` is unipotent, the symmetric algebra on the primitive elements
-of the coordinate Hopf algebra of its reduced connected centre maps bijectively onto it. -/
+/-- *The reduced connected centre of a unipotent group is a vector group in characteristic zero.*
+Over an algebraically closed field of characteristic zero, if every geometric point of the closed
+subgroup cut out by {lean}`I` is unipotent, the symmetric algebra on the primitive elements of the
+coordinate Hopf algebra of its reduced connected centre maps bijectively onto it. -/
 theorem liftBialgHom_primitive_bijective_reducedConnectedCenter [CharZero k]
     (hI : geometricallyUnipotentPointsCommHopfAlgProperty k
       (FiniteTypeCommHopfAlgCat.quotient H I).obj) :
@@ -94,8 +99,8 @@ theorem liftBialgHom_primitive_bijective_reducedConnectedCenter [CharZero k]
   HopfAlgebra.liftBialgHom_primitive_bijective_of_forall_isUnipotentPoint
     (geometricallyUnipotent_reducedConnectedCenter hI).forall_isUnipotentPoint
 
-/-- **The centre of a nontrivial connected unipotent group is nontrivial.** Over an
-algebraically closed field, if the closed subgroup cut out by `I` is reduced and geometrically
+/-- *The centre of a nontrivial connected unipotent group is nontrivial.* Over an
+algebraically closed field, if the closed subgroup cut out by {lean}`I` is reduced and geometrically
 connected and all its geometric points are unipotent, its reduced connected centre is trivial
 exactly when the subgroup is trivial. -/
 theorem reducedConnectedCenter_eq_augmentation_iff_of_geometricallyUnipotent

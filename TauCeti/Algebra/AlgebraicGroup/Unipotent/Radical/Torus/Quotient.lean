@@ -16,28 +16,30 @@ import TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.Recognition
 import TauCeti.Algebra.AlgebraicGroup.Torus.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Diagonalizable.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unipotent radical when the quotient is a torus
 
-Over any field, a connected normal smooth unipotent subgroup of a geometrically reduced group
-whose affine quotient is of multiplicative type, for instance a torus, is the unipotent radical
-(`TauCeti.FiniteTypeCommHopfAlgCat.
-unipotentRadicalDefiningIdeal_eq_of_multiplicativeType_coinvariants`). If `G ⧸ R_u(G)` is a
-torus, the formation of `R_u(G)` therefore commutes with every field extension
-(`TauCeti.FiniteTypeCommHopfAlgCat.baseChangeHopfIdeal_unipotentRadicalDefiningIdeal_of_torus`): a
-torus stays a torus after extension of scalars, and the image in a group with semisimple geometric
-points of the smooth unipotent radical of `G_K` is trivial.
+Over any field, a connected normal smooth unipotent subgroup of a geometrically reduced group whose
+affine quotient is of multiplicative type, for instance a torus, is the unipotent radical
+({forward}`TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalDefiningIdeal_eq_of_multiplicativeType_coinvariants`).
+If $`G / R_u(G)` is a torus, the formation of $`R_u(G)` therefore commutes with every field
+extension
+({forward}`TauCeti.FiniteTypeCommHopfAlgCat.baseChangeHopfIdeal_unipotentRadicalDefiningIdeal_of_torus`):
+a torus stays a torus after extension of scalars, and the image in a group with semisimple geometric
+points of the smooth unipotent radical of $`G_K` is trivial.
 
 ## Main declarations
 
-* `TauCeti.FiniteTypeCommHopfAlgCat.
-    unipotentRadicalDefiningIdeal_eq_of_multiplicativeType_coinvariants`
-* `TauCeti.FiniteTypeCommHopfAlgCat.baseChangeHopfIdeal_unipotentRadicalDefiningIdeal_of_torus`
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalDefiningIdeal_eq_of_multiplicativeType_coinvariants`
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.baseChangeHopfIdeal_unipotentRadicalDefiningIdeal_of_torus`
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 16.33, pp. 335–336.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 16.33, pp. 335–336.
 -/
 
 public section
@@ -54,7 +56,7 @@ namespace FiniteTypeCommHopfAlgCat
 
 variable {k : Type u} [Field k]
 
-/-- **Uniqueness of the unipotent radical with quotient of multiplicative type.** Over any field, a
+/-- *Uniqueness of the unipotent radical with quotient of multiplicative type.* Over any field, a
 connected normal smooth unipotent subgroup of a geometrically reduced group whose affine quotient
 is of multiplicative type, for instance a torus, is the unipotent radical. -/
 theorem unipotentRadicalDefiningIdeal_eq_of_multiplicativeType_coinvariants
@@ -80,9 +82,9 @@ theorem unipotentRadicalDefiningIdeal_eq_of_multiplicativeType_coinvariants
   rw [unipotentRadicalDefiningIdeal_eq_kernelHopfIdeal_of_geometricallySemisimple H D hD
     (CommHopfAlgCat.coinvariantsι hI.isNormal) (by rwa [hker]), hker]
 
-/-- **Base change of the unipotent radical with torus quotient.** Over any field, if the affine
+/-- *Base change of the unipotent radical with torus quotient.* Over any field, if the affine
 quotient of a smooth group by its unipotent radical is a torus, then the formation of the unipotent
-radical commutes with every field extension `K / k`. -/
+radical commutes with every field extension $`K / k`. -/
 theorem baseChangeHopfIdeal_unipotentRadicalDefiningIdeal_of_torus
     {K : Type u} [Field K] [Algebra k K]
     (H : FiniteTypeCommHopfAlgCat.{u, u} k) [Algebra.Smooth k H] :

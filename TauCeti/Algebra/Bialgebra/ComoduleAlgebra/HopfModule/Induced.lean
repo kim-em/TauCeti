@@ -7,43 +7,48 @@ module
 
 public import TauCeti.Algebra.Bialgebra.ComoduleAlgebra.HopfModule
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative Hopf modules induced from the base of a Hopf–Galois extension
 
-Let `A` be a comodule algebra over a bialgebra `H`, and let `B` be a commutative algebra that acts
-on `A` by coinvariants. For a `B`-module `M`, the `A`-module `A ⊗[B] M` is a relative Hopf module
-with the coaction `a ⊗ m ↦ (a₀ ⊗ m) ⊗ a₁`. Geometrically, it is the pullback of a quasi-coherent
-module along the invariant morphism `Spec A → Spec B`, with its canonical equivariant structure.
+Let $`A` be a comodule algebra over a bialgebra $`H`, and let $`B` be a commutative algebra that
+acts on $`A` by coinvariants. For a $`B`-module $`M`, the $`A`-module $`A \otimes_{B} M` is a
+relative Hopf module with the coaction $`a \otimes m \mapsto (a_0 \otimes m) \otimes a_1`.
+Geometrically, it is the pullback of a quasi-coherent module along the invariant morphism
+$`\operatorname{Spec} A \to \operatorname{Spec} B`, with its canonical equivariant structure.
 
-Let `H` be a commutative Hopf algebra and let `A` be commutative. If `A` is faithfully flat over `B`
-and the Galois map of `A` is bijective, then `m ↦ 1 ⊗ m` is an isomorphism from `M` onto the
-coinvariants of `A ⊗[B] M`. Together with
-`TauCeti.IsRelativeHopfModule.baseChangeCoinvariantsEquiv`,
-this gives both isomorphisms of the descent of modules along the torsor `Spec A → Spec B`.
+Let $`H` be a commutative Hopf algebra and let $`A` be commutative. If $`A` is faithfully flat over
+$`B` and the Galois map of $`A` is bijective, then $`m \mapsto 1 \otimes m` is an isomorphism from
+$`M` onto the coinvariants of $`A \otimes_{B} M`. Together with
+{name}`TauCeti.IsRelativeHopfModule.baseChangeCoinvariantsEquiv`, this gives both isomorphisms of
+the descent of modules along the torsor $`\operatorname{Spec} A \to \operatorname{Spec} B`.
 
-The proof uses the other isomorphism. For `N = A ⊗[B] M`, the composite
-`A ⊗[B] M → A ⊗[B] N^{co H} ≃ N` is the identity. So `M → N^{co H}` is bijective after the
-faithfully flat base change to `A`.
+The proof uses the other isomorphism. For $`N = A \otimes_{B} M`, the composite
+$`A \otimes_{B} M \to A \otimes_{B} N^{co H} \simeq N` is the identity. So $`M \to N^{co H}` is
+bijective after the faithfully flat base change to $`A`.
 
 ## Main definitions
 
-* `TauCeti.IsRelativeHopfModule.inducedCoact`, `TauCeti.IsRelativeHopfModule.inducedComodule`:
-  the coaction on `A ⊗[B] M` and the comodule structure that it defines.
-* `TauCeti.IsRelativeHopfModule.coinvariantsInducedEquiv`: the isomorphism
-  `M ≃ₗ[B] (A ⊗[B] M)^{co H}`.
+* {forward}`TauCeti.IsRelativeHopfModule.inducedCoact`,
+  {forward}`TauCeti.IsRelativeHopfModule.inducedComodule`: the coaction on $`A \otimes_{B} M` and
+  the comodule structure that it defines.
+* {forward}`TauCeti.IsRelativeHopfModule.coinvariantsInducedEquiv`: the isomorphism
+  $`M \simeq_{B} (A \otimes_{B} M)^{\operatorname{co} H}` of $`B`-modules.
 
 ## Main results
 
-* `TauCeti.IsRelativeHopfModule.induced`: `A ⊗[B] M` is a relative Hopf module.
-* `TauCeti.IsRelativeHopfModule.inducedCoact_lTensor`: a `B`-linear map `M → M'` induces a map
-  `A ⊗[B] M → A ⊗[B] M'` that respects the coactions.
+* {forward}`TauCeti.IsRelativeHopfModule.induced`: $`A \otimes_{B} M` is a relative Hopf module.
+* {forward}`TauCeti.IsRelativeHopfModule.inducedCoact_lTensor`: a $`B`-linear map $`M \to M'`
+  induces a map $`A \otimes_{B} M \to A \otimes_{B} M'` that respects the coactions.
 
 ## References
 
-* H.-J. Schneider, *Principal homogeneous spaces for arbitrary Hopf algebras*, Israel J. Math.
-  **72** (1990), 167–195, Theorem I.
-* S. Montgomery, *Hopf Algebras and Their Actions on Rings*, CBMS Regional Conference Series in
+* H.-J. Schneider, _Principal homogeneous spaces for arbitrary Hopf algebras_, Israel J. Math.
+  *72* (1990), 167–195, Theorem I.
+* S. Montgomery, _Hopf Algebras and Their Actions on Rings_, CBMS Regional Conference Series in
   Mathematics 82, AMS, 1993, Theorem 8.5.6.
 -/
 
@@ -63,13 +68,14 @@ variable {R H A B : Type*} (M : Type*) {M' : Type*} [CommSemiring R] [Semiring H
   [AddCommMonoid M] [Module B M] [AddCommMonoid M'] [Module B M']
   (hB : ∀ b : B, algebraMap B A b ∈ ComoduleAlgebra.coinvariants R H A)
 
-/-- The coaction `a ⊗ m ↦ (a₀ ⊗ m) ⊗ a₁` on `A ⊗[B] M`, for an algebra `B` acting on `A` by
-coinvariants. -/
+/-- The coaction $`a \otimes m \mapsto (a_0 \otimes m) \otimes a_1` on $`A \otimes_{B} M`, for an
+algebra {lean}`B` acting on {lean}`A` by coinvariants. -/
 noncomputable def inducedCoact : A ⊗[B] M →ₗ[R] (A ⊗[B] M) ⊗[R] H :=
   ((TensorProduct.AlgebraTensorModule.rightComm B R B A H M).toLinearMap ∘ₗ
     (coactLinearMap B A hB).rTensor M).restrictScalars R
 
-/-- The coaction of `a ⊗ m` is the image of the coaction of `a` under the map `a' ↦ a' ⊗ m`. -/
+/-- The coaction of $`a \otimes m` is the image of the coaction of {lean}`a` under the map
+$`a' \mapsto a' \otimes m`. -/
 @[simp]
 theorem inducedCoact_tmul (a : A) (m : M) :
     inducedCoact M hB (a ⊗ₜ[B] m) =
@@ -81,8 +87,9 @@ theorem inducedCoact_tmul (a : A) (m : M) :
   | add x y hx hy => simp only [TensorProduct.add_tmul, map_add, hx, hy]
   | tmul a h => simp
 
-/-- The comodule structure on `A ⊗[B] M` with the coaction `a ⊗ m ↦ (a₀ ⊗ m) ⊗ a₁`. It depends on
-the proof that `B` acts by coinvariants, so it is not a global instance. -/
+/-- The comodule structure on $`A \otimes_{B} M` with the coaction
+$`a \otimes m \mapsto (a_0 \otimes m) \otimes a_1`. It depends on the proof that {lean}`B` acts by
+coinvariants, so it is not a global instance. -/
 @[implicit_reducible]
 noncomputable def inducedComodule : Comodule R H (A ⊗[B] M) where
   coact := inducedCoact M hB
@@ -121,16 +128,16 @@ noncomputable def inducedComodule : Comodule R H (A ⊗[B] M) where
         ← LinearMap.rTensor_comp_lTensor, LinearMap.comp_apply, hA]
       simp
 
-/-- The coaction of `TauCeti.IsRelativeHopfModule.inducedComodule` is
-`TauCeti.IsRelativeHopfModule.inducedCoact`. -/
+/-- The coaction of {name}`TauCeti.IsRelativeHopfModule.inducedComodule` is
+{name}`TauCeti.IsRelativeHopfModule.inducedCoact`. -/
 @[simp]
 theorem coact_inducedComodule (x : A ⊗[B] M) :
     letI := inducedComodule M hB
     coact (R := R) (C := H) x = inducedCoact M hB x :=
   (rfl)
 
-/-- The `A`-module `A ⊗[B] M`, with the coaction `a ⊗ m ↦ (a₀ ⊗ m) ⊗ a₁`, is a relative Hopf
-module. -/
+/-- The {lean}`A`-module $`A \otimes_{B} M`, with the coaction
+$`a \otimes m \mapsto (a_0 \otimes m) \otimes a_1`, is a relative Hopf module. -/
 theorem induced :
     letI := inducedComodule M hB
     IsRelativeHopfModule R H A (A ⊗[B] M) := by
@@ -149,8 +156,8 @@ theorem induced :
       | tmul a' h' => simp [TensorProduct.smul_tmul']
 
 variable {M} in
-/-- A `B`-linear map `f : M → M'` induces a map `A ⊗[B] M → A ⊗[B] M'` that respects the
-coactions. -/
+/-- A {lean}`B`-linear map $`f : M \to M'` induces a map $`A \otimes_{B} M \to A \otimes_{B} M'`
+that respects the coactions. -/
 theorem inducedCoact_lTensor (f : M →ₗ[B] M') (x : A ⊗[B] M) :
     inducedCoact M' hB (f.lTensor A x) =
       ((f.lTensor A).restrictScalars R).rTensor H (inducedCoact M hB x) := by
@@ -164,7 +171,7 @@ theorem inducedCoact_lTensor (f : M →ₗ[B] M') (x : A ⊗[B] M) :
     rw [LinearMap.lTensor_tmul, inducedCoact_tmul, inducedCoact_tmul, h,
       LinearMap.rTensor_comp_apply]
 
-/-- The elements `1 ⊗ m` of `A ⊗[B] M` are coinvariant. -/
+/-- The elements $`1 \otimes m` of $`A \otimes_{B} M` are coinvariant. -/
 theorem one_tmul_mem_coinvariants (m : M) :
     letI := inducedComodule M hB
     haveI := induced M hB
@@ -184,9 +191,10 @@ variable {R H A B : Type*} (M : Type*) [CommSemiring R] [CommSemiring H] [HopfAl
   [AddCommGroup M] [Module B M]
   {hB : ∀ b : B, algebraMap B A b ∈ ComoduleAlgebra.coinvariants R H A}
 
-/-- **Descent along a faithfully flat Hopf–Galois extension.** If `A` is faithfully flat over an
-algebra `B` acting by coinvariants and the Galois map `A ⊗[B] A → A ⊗[R] H` is bijective, then
-`m ↦ 1 ⊗ m` is an isomorphism from a `B`-module `M` onto the coinvariants of `A ⊗[B] M`. -/
+/-- *Descent along a faithfully flat Hopf–Galois extension.* If {lean}`A` is faithfully flat over an
+algebra {lean}`B` acting by coinvariants and the Galois map $`A \otimes_{B} A \to A \otimes_{R} H`
+is bijective, then $`m \mapsto 1 \otimes m` is an isomorphism from a {lean}`B`-module {lean}`M` onto
+the coinvariants of $`A \otimes_{B} M`. -/
 noncomputable def coinvariantsInducedEquiv
     (hβ : Function.Bijective (ComoduleAlgebra.galoisMap B hB)) :
     letI := inducedComodule M hB
@@ -215,7 +223,8 @@ noncomputable def coinvariantsInducedEquiv
     let : AddCommGroup (coinvariants B (A ⊗[B] M) hB) := Module.addCommMonoidToAddCommGroup B
     exact (Module.FaithfullyFlat.lTensor_bijective_iff_bijective B A η).1 hbij
 
-/-- The isomorphism `TauCeti.IsRelativeHopfModule.coinvariantsInducedEquiv` is `m ↦ 1 ⊗ m`. -/
+/-- The isomorphism {name}`TauCeti.IsRelativeHopfModule.coinvariantsInducedEquiv` is
+$`m \mapsto 1 \otimes m`. -/
 @[simp]
 theorem coe_coinvariantsInducedEquiv (hβ : Function.Bijective (ComoduleAlgebra.galoisMap B hB))
     (m : M) : (coinvariantsInducedEquiv M hβ m : A ⊗[B] M) = 1 ⊗ₜ m :=

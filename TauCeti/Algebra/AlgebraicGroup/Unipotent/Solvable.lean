@@ -9,6 +9,9 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.Faithful.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Solvable.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Basic
 public import TauCeti.RepresentationTheory.Unipotent.Solvable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solvability of geometrically unipotent affine groups
@@ -20,14 +23,14 @@ solvable.
 
 ## Main declaration
 
-* `TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty.geometricallySolvable`: a
+* {forward}`TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty.geometricallySolvable`: a
   geometrically unipotent finite-type affine group has a solvable group of geometric points.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, §4.8, Theorem, whose "in particular, `G` is a nilpotent
+* A. Borel, _Linear Algebraic Groups_, §4.8, Theorem, whose "in particular, $`G` is a nilpotent
   group" is the classical form of what is proved here.
-* T. A. Springer, *Linear Algebraic Groups*, Corollary 2.4.13: a unipotent linear algebraic group
+* T. A. Springer, _Linear Algebraic Groups_, Corollary 2.4.13: a unipotent linear algebraic group
   is nilpotent, hence solvable.
 -/
 

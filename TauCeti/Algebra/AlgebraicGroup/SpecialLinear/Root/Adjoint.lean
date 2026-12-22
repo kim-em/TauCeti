@@ -7,13 +7,16 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Adjoint.Classification
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Root.Differential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Adjoint roots, root spaces, and root-subgroup differentials of `SLₙ`
+# Adjoint roots, root spaces, and root-subgroup differentials of $`\operatorname{SL}_n`
 
-The differential of the elementary root subgroup `xᵢⱼ : 𝔾ₐ → SLₙ` identifies
-`Lie(𝔾ₐ)` with the corresponding weight space of the integral adjoint comodule.
-The additive unit tangent vector maps to the normalized root vector `Eᵢⱼ`.
+The differential of the elementary root subgroup $`x_{ij} : \mathbb{G}_a \to \operatorname{SL}_n`
+identifies $`\operatorname{Lie}(\mathbb{G}_a)` with the corresponding weight space of the integral
+adjoint comodule. The additive unit tangent vector maps to the normalized root vector $`E_{ij}`.
 This connects the root subgroup and root-vector normalizations used in a pinning.
 
 The identification persists after extension to every commutative coefficient algebra:
@@ -21,20 +24,23 @@ the differential's image is the scalar extension of the adjoint root line. The b
 ring and coefficient algebra may have nilpotents or zero divisors.
 
 Over every nontrivial commutative base ring, the nontrivial adjoint weights of
-`SL_{r+1}` are exactly the roots of `diagonalRootDatum`. The root indices are
-canonically equivalent to the full nontrivial weight set, identifying the root
-lines to which a pinning assigns generators.
+$`\operatorname{SL}_{r+1}` are exactly the roots of
+{forward_lean (ns := TauCeti.SpecialLinear)}`diagonalRootDatum`. The root indices are canonically
+equivalent to the full nontrivial weight set, identifying the root lines to which a pinning assigns
+generators.
 
-The calculation combines `tangentMatrix_derivationComp_rootSubgroup` with
-`adjointWeightSpace_root_eq_span` and the existing cotangent-duality and tangent
-scalar-extension equivalences.
+The calculation combines
+{name (full := TauCeti.SpecialLinear.tangentMatrix_derivationComp_rootSubgroup)}`tangentMatrix_derivationComp_rootSubgroup`
+with
+{name (full := TauCeti.SpecialLinear.adjointWeightSpace_root_eq_span)}`adjointWeightSpace_root_eq_span`
+and the existing cotangent-duality and tangent scalar-extension equivalences.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21.1 and Example 21.2.
-* B. Conrad, *Reductive Group Schemes*, §5.1 (root subgroups and pinnings).
+* J. S. Milne, _Algebraic Groups_ (2017), §21.1 and Example 21.2.
+* B. Conrad, _Reductive Group Schemes_, §5.1 (root subgroups and pinnings).
 * The root-index API follows
-  `TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Adjoint`.
+  {module -checked}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Adjoint`.
 -/
 
 public section
@@ -130,9 +136,9 @@ theorem rootDifferentialEquiv_symm_apply
 
 variable {B : Type v} [CommRing B] [Algebra R B]
 
-/-- After coefficient extension, the root vector with parameter `c` is the
-root-subgroup differential of the additive tangent vector with parameter `c`.
-For simplification, `Derivation.tangentScalarExtensionEquiv_tmul` is the general
+/-- After coefficient extension, the root vector with parameter {lean}`c` is the
+root-subgroup differential of the additive tangent vector with parameter {lean}`c`.
+For simplification, {name}`Derivation.tangentScalarExtensionEquiv_tmul` is the general
 pure-tensor normal form; this identity is for explicit rewriting. -/
 theorem tangentScalarExtensionEquiv_tmul_rootVector
     (p : SplitTorus.CoordinateRootIndex (Fin (r + 1))) (c : B) :
@@ -175,7 +181,7 @@ theorem range_derivationCompLieHom_rootSubgroup_eq_adjointWeightSpace_baseChange
 variable [Nontrivial R]
 
 /-- Every root of the diagonal root datum occurs as a nontrivial adjoint weight of
-`SL_{r+1}`. -/
+$`\operatorname{SL}_{r+1}`. -/
 @[simp↓ 1100]
 theorem ofAdd_root_mem_nontrivialAdjointWeights
     (p : SplitTorus.CoordinateRootIndex (Fin (r + 1))) :
@@ -190,7 +196,7 @@ theorem ofAdd_root_mem_nontrivialAdjointWeights
     exact (Submodule.ne_bot_iff _).mpr
       ⟨rootVector p, Submodule.mem_span_singleton_self _, rootVector_ne_zero p⟩
 
-/-- The nontrivial adjoint weights of `SL_{r+1}` relative to its diagonal torus are
+/-- The nontrivial adjoint weights of $`\operatorname{SL}_{r+1}` relative to its diagonal torus are
 exactly the roots of its diagonal root datum. No field or reducedness assumption is needed. -/
 theorem mem_nontrivialAdjointWeights_iff_exists_diagonalRoot
     (α : Multiplicative (ULift.{u} (Fin r) →₀ ℤ)) :
@@ -240,7 +246,7 @@ theorem range_ofAdd_diagonalRootDatum_root_eq_nontrivialAdjointWeights :
   exact exists_congr fun p ↦ eq_comm
 
 /-- Ordered pairs of distinct matrix indices canonically index all nontrivial adjoint
-weights of `SL_{r+1}`. -/
+weights of $`\operatorname{SL}_{r+1}`. -/
 def diagonalRootIndexEquivNontrivialAdjointWeights :
     SplitTorus.CoordinateRootIndex (Fin (r + 1)) ≃
       {α // α ∈ Derivation.nontrivialAdjointWeights (diagonalTorusCoordinateMap r R).hom} :=

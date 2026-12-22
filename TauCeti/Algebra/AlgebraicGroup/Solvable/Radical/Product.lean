@@ -11,14 +11,18 @@ import TauCeti.Algebra.AlgebraicGroup.Connected.Product
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Product.Properties
 import TauCeti.Algebra.AlgebraicGroup.Smooth.Product
 import TauCeti.Algebra.AlgebraicGroup.Solvable.NormalProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of solvable-radical candidates
 
-Let `I` and `J` cut out connected normal smooth solvable closed subgroups of a finite-type
-affine group. Since `I` is normal, multiplication on the two subgroups is a homomorphism after
-their product is equipped with the conjugation semidirect-product law. Its scheme-theoretic image
-is the closed subgroup represented by `CommHopfAlgCat.productOfNormal`.
+Let $`I` and $`J` cut out connected normal smooth solvable closed subgroups of a finite-type affine
+group. Since $`I` is normal, multiplication on the two subgroups is a homomorphism after their
+product is equipped with the conjugation semidirect-product law. Its scheme-theoretic image is the
+closed subgroup represented by
+{name (full := TauCeti.CommHopfAlgCat.productOfNormal)}`CommHopfAlgCat.productOfNormal`.
 
 The semidirect-product source is geometrically connected, smooth, and solvable. These properties
 descend to its scheme-theoretic image; for solvability, the source's smoothness lets the
@@ -27,20 +31,21 @@ of the product, this proves that solvable-radical candidates are closed under bi
 
 ## Main declarations
 
-The declarations are in `TauCeti.HopfIdeal.IsSolvableRadicalCandidate`.
+The declarations are in {name}`TauCeti.HopfIdeal.IsSolvableRadicalCandidate`.
 
-* `geometricallyConnected_productOfNormal`: the multiplication image of two candidates is
-  geometrically connected.
-* `smooth_productOfNormal`: the multiplication image of two candidates is smooth.
-* `geometricallySolvable_productOfNormal`: the multiplication image of two candidates has
-  solvable geometric points.
-* `productOfNormal`: solvable-radical candidates are closed under scheme-theoretic
-  multiplication images.
+* {forward (full := TauCeti.HopfIdeal.IsSolvableRadicalCandidate.geometricallyConnected_productOfNormal)}`geometricallyConnected_productOfNormal`:
+  the multiplication image of two candidates is geometrically connected.
+* {forward (full := TauCeti.HopfIdeal.IsSolvableRadicalCandidate.smooth_productOfNormal)}`smooth_productOfNormal`:
+  the multiplication image of two candidates is smooth.
+* {forward (full := TauCeti.HopfIdeal.IsSolvableRadicalCandidate.geometricallySolvable_productOfNormal)}`geometricallySolvable_productOfNormal`:
+  the multiplication image of two candidates has solvable geometric points.
+* {forward (full := TauCeti.HopfIdeal.IsSolvableRadicalCandidate.productOfNormal)}`productOfNormal`:
+  solvable-radical candidates are closed under scheme-theoretic multiplication images.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 6.42 and Sections 5.a, 6.a.
-* A. Borel, *Linear Algebraic Groups*, §11.21.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 6.42 and Sections 5.a, 6.a.
+* A. Borel, _Linear Algebraic Groups_, §11.21.
 
 This proves binary-product closure for connected normal smooth solvable closed subgroups: the
 closure input that makes a maximal-dimensional candidate the solvable radical.

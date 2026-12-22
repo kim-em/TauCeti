@@ -11,41 +11,45 @@ import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Connected
 import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Smooth
 import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Faithful
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The special linear group is reductive
 
-The coordinate Hopf algebra of `SL_n` is reductive over every field and in every natural rank.
-The proof uses the geometric definition, so it works in arbitrary characteristic.
+The coordinate Hopf algebra of $`\operatorname{SL}_n` is reductive over every field and in every
+natural rank. The proof uses the geometric definition, so it works in arbitrary characteristic.
 
-Smoothness and geometric connectedness are established directly for the special-linear
-coordinate algebra. Over an algebraically closed field, smoothness makes a subgroup coordinate
-ring reduced, while geometric unipotence says that all of its points act unipotently. The general
+Smoothness and geometric connectedness are established directly for the special-linear coordinate
+algebra. Over an algebraically closed field, smoothness makes a subgroup coordinate ring reduced,
+while geometric unipotence says that all of its points act unipotently. The general
 normal-invariants theorem then makes the subgroup act trivially on every completely reducible
-ambient representation. The standard representation of `SL_n` is simple in positive rank, hence
-completely reducible, and it is faithful in every rank. Faithfulness therefore identifies the
-subgroup's defining ideal with the augmentation ideal. The zero-rank case is handled directly
-using the zero-dimensional standard representation.
+ambient representation. The standard representation of $`\operatorname{SL}_n` is simple in positive
+rank, hence completely reducible, and it is faithful in every rank. Faithfulness therefore
+identifies the subgroup's defining ideal with the augmentation ideal. The zero-rank case is handled
+directly using the zero-dimensional standard representation.
 
 The final theorem transports the normal-subgroup argument across the canonical identification
 
-`AlgebraicClosure k ⊗[k] O(SL_n) ≃ O(SL_n, AlgebraicClosure k)`.
+$`\operatorname{AlgebraicClosure}(k) \otimes_k O(SL_n) \simeq O(SL_n, \operatorname{AlgebraicClosure}(k))`.
 
 Its final reductivity assembly is adapted from
-`TauCeti.GeneralLinear.reductiveCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra`, with the
-common geometric-fibre transport factored through the generic reductivity API.
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Reductive.Basic")}`TauCeti.GeneralLinear.reductiveCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra`,
+with the common geometric-fibre transport factored through the generic reductivity API.
 
 ## Main declaration
 
-* `TauCeti.SpecialLinear.eq_augmentation_of_isNormal_of_smoothUnipotent`: a normal smooth
-  unipotent closed subgroup of `SL_n` over an algebraically closed field is the identity subgroup.
-* `TauCeti.SpecialLinear.reductiveCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra`:
-  **`SL_n` is reductive.**
+* {forward}`TauCeti.SpecialLinear.eq_augmentation_of_isNormal_of_smoothUnipotent`: a normal smooth
+  unipotent closed subgroup of $`\operatorname{SL}_n` over an algebraically closed field is the
+  identity subgroup.
+* {forward}`TauCeti.SpecialLinear.reductiveCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra`:
+  *$`\operatorname{SL}_n` is reductive.*
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§4.a, 5, 19.b, and Chapter 14.
-* T. A. Springer, *Linear Algebraic Groups*, §§2.2 and 2.4.
+* J. S. Milne, _Algebraic Groups_ (2017), §§4.a, 5, 19.b, and Chapter 14.
+* T. A. Springer, _Linear Algebraic Groups_, §§2.2 and 2.4.
 -/
 
 public section
@@ -67,8 +71,8 @@ private noncomputable def coordinateHopfAlgebraFiniteTypeObjIso
     coordinateHopfAlgebra R n ≅ (finiteTypeCoordinateHopfAlgebra R n).obj :=
   eqToIso (finiteTypeCoordinateHopfAlgebra_obj R n).symm
 
-/-- A normal smooth unipotent closed subgroup of `SL_n` over an algebraically closed field is
-trivial. No positivity hypothesis on `n` is needed. -/
+/-- A normal smooth unipotent closed subgroup of $`\operatorname{SL}_n` over an algebraically closed
+field is trivial. No positivity hypothesis on {lean}`n` is needed. -/
 theorem eq_augmentation_of_isNormal_of_smoothUnipotent
     (k : Type u) [Field k] [IsAlgClosed k] (n : Nat)
     (I : HopfIdeal k (finiteTypeCoordinateHopfAlgebra k n)) (hI : I.IsNormal)
@@ -92,7 +96,7 @@ theorem eq_augmentation_of_isNormal_of_smoothUnipotent
     k H (Fin n → k) (finiteTypeCoordinateHopfAlgebra k n) e hcr
       (isFaithful_standardComodule k n) I hI hU
 
-/-- **The special linear group is reductive over every field.** -/
+/-- *The special linear group is reductive over every field.* -/
 theorem reductiveCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra
     (k : Type u) [Field k] (n : Nat) :
     reductiveCommHopfAlgProperty k (finiteTypeCoordinateHopfAlgebra k n) := by

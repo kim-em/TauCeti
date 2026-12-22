@@ -7,44 +7,52 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Scheme.Points
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Cocharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite-rank split torus as a group scheme
 
-For a finite index type `sigma`, the split torus with character lattice `sigma →₀ ℤ` is
-the diagonalizable group scheme
-`D(Multiplicative (sigma →₀ ℤ))`. This file synchronizes that scheme presentation with
-the existing functor-of-points and character--cocharacter APIs:
+For a finite index type $`\sigma`, the split torus with character lattice $`\sigma \to_0 \mathbb{Z}`
+is the diagonalizable group scheme $`D(\operatorname{Multiplicative}(\sigma \to_0 \mathbb{Z}))`.
+This file synchronizes that scheme presentation with the existing functor-of-points and
+character--cocharacter APIs:
 
-* its scheme-valued points over an `R`-algebra `A` are the coordinate family `sigma → Aˣ`;
-* a character `m : sigma →₀ ℤ` is an actual group-scheme morphism to `𝔾ₘ`, acting on
-  points by the Laurent monomial `∏ i, x_i ^ m_i`;
-* a cocharacter is an actual group-scheme morphism from `𝔾ₘ`, acting coordinatewise by
+* its scheme-valued points over an $`R`-algebra $`A` are the coordinate family
+  $`\sigma \to A^\times`;
+* a character $`m : \sigma \to_0 \mathbb{Z}` is an actual group-scheme morphism to
+  $`\mathbb{G}_m`, acting on points by the Laurent monomial $`\prod_i x_i^{m_i}`;
+* a cocharacter is an actual group-scheme morphism from $`\mathbb{G}_m`, acting coordinatewise by
   integer powers;
 * their composite is the power map whose exponent is the existing perfect lattice pairing.
 
 The scheme-valued point comparison uses the same-universe diagonalizable-group bridge from
-`DiagonalizableGroup.Scheme.Points`; this is why both the base ring and finite index type live
-in the same universe. Ordinary character and cocharacter exponents remain in `ℤ`.
+{module}`TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Scheme.Points`; this is why both the
+base ring and finite index type live in the same universe. Ordinary character and cocharacter
+exponents remain in $`\mathbb{Z}`.
 
 ## Main declarations
 
-* `TauCeti.SplitTorus.groupScheme`: the finite-rank split torus group scheme.
-* `TauCeti.SplitTorus.schemePointsMulEquiv`: its scheme-valued points are `sigma → Aˣ`.
-* `TauCeti.SplitTorus.schemePointsMulEquiv_eq_freeAbelianCharEquiv`: the scheme-points
+* {forward}`TauCeti.SplitTorus.groupScheme`: the finite-rank split torus group scheme.
+* {forward}`TauCeti.SplitTorus.schemePointsMulEquiv`: its scheme-valued points are
+  $`\sigma \to A^\times`.
+* {forward}`TauCeti.SplitTorus.schemePointsMulEquiv_eq_freeAbelianCharEquiv`: the scheme-points
   equivalence factors through the diagonalizable-group character equivalence.
-* `TauCeti.SplitTorus.characterGroupSchemeMap`: a lattice character as a group-scheme
-  morphism to `𝔾ₘ`.
-* `TauCeti.SplitTorus.cocharacterGroupSchemeMap`: a lattice cocharacter as a group-scheme
-  morphism from `𝔾ₘ`.
-* `TauCeti.SplitTorus.cocharacterGroupSchemeMap_comp_characterGroupSchemeMap`: composition
+* {forward}`TauCeti.SplitTorus.characterGroupSchemeMap`: a lattice character as a group-scheme
+  morphism to $`\mathbb{G}_m`.
+* {forward}`TauCeti.SplitTorus.cocharacterGroupSchemeMap`: a lattice cocharacter as a group-scheme
+  morphism from $`\mathbb{G}_m`.
+* {forward}`TauCeti.SplitTorus.cocharacterGroupSchemeMap_comp_characterGroupSchemeMap`: composition
   realizes the perfect lattice pairing as a power map.
 
 ## References
 
-Milne, *Algebraic Groups*, Definition 12.7 and Theorems 12.8--12.9, describes split tori
-through diagonalizable groups. The coordinate computations reuse Tau Ceti's
-`freeAbelianCharEquiv`, `SplitTorus.cocharEquiv`, and `SplitTorus.latticePairing`.
+Milne, _Algebraic Groups_, Definition 12.7 and Theorems 12.8--12.9, describes split tori through
+diagonalizable groups. The coordinate computations reuse Tau Ceti's
+{name (full := TauCeti.freeAbelianCharEquiv)}`freeAbelianCharEquiv`,
+{name (full := TauCeti.SplitTorus.cocharEquiv)}`SplitTorus.cocharEquiv`, and
+{name (full := TauCeti.SplitTorus.latticePairing)}`SplitTorus.latticePairing`.
 -/
 
 public section
@@ -62,8 +70,8 @@ namespace SplitTorus
 variable {R A B sigma : Type u} [CommRing R] [CommRing A] [CommRing B]
 variable [Algebra R A] [Algebra R B]
 
-/-- The finite-rank split torus with character lattice `sigma →₀ ℤ`, as a group scheme
-over `Spec R`. -/
+/-- The finite-rank split torus with character lattice {lean}`sigma →₀ ℤ`, as a group scheme
+over $`\operatorname{Spec} R`. -/
 noncomputable abbrev groupScheme (R sigma : Type u) [CommRing R] [Finite sigma] :
     Grp (Over (Spec (CommRingCat.of R))) :=
   DiagonalizableGroup.groupScheme R (characterGroup sigma)
@@ -86,8 +94,8 @@ theorem schemePointsMulEquiv_eq_freeAbelianCharEquiv [Finite sigma]
           (R := R) (A := A) (characterGroup sigma) p) := by
   rw [schemePointsMulEquiv, MulEquiv.trans_apply]
 
-/-- The `i`-th coordinate of a scheme-valued point is its value on the group-algebra
-monomial for the `i`-th standard character. -/
+/-- The {lean}`i`-th coordinate of a scheme-valued point is its value on the group-algebra
+monomial for the {lean}`i`-th standard character. -/
 @[simp]
 theorem schemePointsMulEquiv_apply_coe [Finite sigma]
     (p : (Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of R)) ⟶
@@ -129,7 +137,7 @@ theorem schemePointsMulEquiv_mapValue [Finite sigma] (phi : A →ₐ[R] B)
     schemePointsMulEquiv, MulEquiv.trans_apply]
   exact freeAbelianCharEquiv_comp (Units.map phi.toMonoidHom) _ i
 
-/-! ### Characters and cocharacters as group-scheme morphisms -/
+/-! # Characters and cocharacters as group-scheme morphisms -/
 
 /-- A character in the split torus character lattice gives a group-scheme morphism to
 the multiplicative group scheme. -/
@@ -147,7 +155,7 @@ theorem characterGroupSchemeMap_def [Finite sigma] (m : sigma →₀ ℤ) :
   rfl
 
 /-- On scheme-valued points, a split-torus character is the Laurent monomial with exponent
-vector `m`. -/
+vector {lean}`m`. -/
 @[simp high]
 theorem multiplicativeGroupSchemePointsMulEquiv_characterGroupSchemeMap [Finite sigma]
     (m : sigma →₀ ℤ)

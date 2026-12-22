@@ -10,15 +10,19 @@ public import Mathlib.CategoryTheory.ObjectProperty.CompleteLattice
 public import TauCeti.Algebra.AlgebraicGroup.FiniteType.CommHopfAlgCat
 public import TauCeti.Algebra.AlgebraicGroup.Representation.JordanDecomposition.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Smooth.CommHopfAlgCat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth unipotent affine groups
 
 A smooth finite-type affine group over a field is unipotent when every point over an algebraic
-closure is a unipotent element. On coordinate Hopf algebras, a geometric point is an algebra map
-`H →ₐ[k] AlgebraicClosure k`, and its action on every finite-dimensional comodule supplies the
-representation-theoretic test for unipotence. Smoothness is included explicitly because geometric
-points alone do not detect infinitesimal structure in nonreduced group schemes.
+closure is a unipotent element. On coordinate Hopf algebras, a geometric point is an algebra map of
+$`k`-algebras from $`H` to {name}`AlgebraicClosure` $`k`, and its action on every finite-dimensional
+comodule supplies the representation-theoretic test for unipotence. Smoothness is included
+explicitly because geometric points alone do not detect infinitesimal structure in nonreduced group
+schemes.
 
 This file packages the geometric-point criterion as an object property on commutative Hopf
 algebras, separately from smoothness, and combines the two properties for the finite-type smooth
@@ -26,30 +30,32 @@ case. It also packages the smooth conjunction as a full subcategory. The equival
 and Jordan-factor characterizations make the pointwise property usable without unfolding it.
 
 This pointwise criterion is not offered as a definition for nonreduced group schemes: for example,
-both `αₚ` and `μₚ` have only the identity as an algebraic-closure-valued point in characteristic
-`p`, although only `αₚ` is unipotent scheme-theoretically. The scheme-theoretic definition, by
-nonzero fixed vectors of comodules, is `TauCeti.unipotentCommHopfAlgProperty` in
-`TauCeti.Algebra.AlgebraicGroup.Unipotent.Comodule`; it rules out `μₚ`, whose coordinate Hopf
-algebra has a group-like element different from `1`.
+both $`\alpha_p` and $`\mu_p` have only the identity as an algebraic-closure-valued point in
+characteristic $`p`, although only $`\alpha_p` is unipotent scheme-theoretically. The
+scheme-theoretic definition, by nonzero fixed vectors of comodules, is
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Unipotent.Comodule")}`TauCeti.unipotentCommHopfAlgProperty`
+in {module -checked}`TauCeti.Algebra.AlgebraicGroup.Unipotent.Comodule`; it rules out $`\mu_p`,
+whose coordinate Hopf algebra has a group-like element different from $`1`.
 
 ## Main declarations
 
-* `TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty`: the property that every geometric
-  point is unipotent; this is used together with smoothness.
-* `TauCeti.smoothUnipotentCommHopfAlgProperty`: the geometric unipotence property for smooth
-  finite-type commutative Hopf algebras over a field.
-* `geometricallyUnipotentPointsCommHopfAlgProperty_iff_forall_isNilpotent_endOfPoint_sub_one`:
+* {forward}`TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty`: the property that every
+  geometric point is unipotent; this is used together with smoothness.
+* {forward}`TauCeti.smoothUnipotentCommHopfAlgProperty`: the geometric unipotence property for
+  smooth finite-type commutative Hopf algebras over a field.
+* {forward (full := TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty_iff_forall_isNilpotent_endOfPoint_sub_one)}`geometricallyUnipotentPointsCommHopfAlgProperty_iff_forall_isNilpotent_endOfPoint_sub_one`:
   the criterion that every geometric point acts with nilpotent difference from the identity.
-* `TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty_iff_forall_unipotentPart_eq_self` and
-  `TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty_iff_forall_semisimplePart_eq_one`: the
-  pointwise Jordan characterizations.
-* `TauCeti.SmoothUnipotentCommHopfAlgCat`: the full subcategory of smooth unipotent coordinate
-  Hopf algebras.
+* {forward}`TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty_iff_forall_unipotentPart_eq_self`
+  and
+  {forward}`TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty_iff_forall_semisimplePart_eq_one`:
+  the pointwise Jordan characterizations.
+* {forward}`TauCeti.SmoothUnipotentCommHopfAlgCat`: the full subcategory of smooth unipotent
+  coordinate Hopf algebras.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
 -/
 
 public section
@@ -63,7 +69,7 @@ universe u v
 /-- The object property asserting that every algebraic-closure-valued point acts unipotently in
 every finite-dimensional representation.
 
-Smoothness is not part of this property; `smoothUnipotentCommHopfAlgProperty` adds it. The
+Smoothness is not part of this property; {forward}`smoothUnipotentCommHopfAlgProperty` adds it. The
 geometric-point criterion is not by itself a definition of unipotence for nonreduced group schemes,
 whose infinitesimal structure is invisible to algebraic-closure-valued points. -/
 def geometricallyUnipotentPointsCommHopfAlgProperty (k : Type u) [Field k] :

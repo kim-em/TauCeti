@@ -7,19 +7,23 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.ConstantForm.PolynomialPresentation
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The polynomial presentation of the symplectic coordinate algebra
 
-The coordinate algebra of `Sp₂ₘ` is the polynomial algebra on the matrix entries modulo the
-entries of `X Jₘ Xᵀ - Jₘ`, over every commutative ring and for every `m`, including `m = 0`.
-This is the constant-form presentation `TauCeti.ConstantForm.polynomialPresentation` at
-`C = Jₘ`, whose determinant is a unit. No determinant localization is needed: `X Jₘ Xᵀ = Jₘ`
-makes `-Jₘ Xᵀ Jₘ` an inverse of `X` in the polynomial quotient.
+The coordinate algebra of $`\operatorname{Sp}_{2m}` is the polynomial algebra on the matrix entries
+modulo the entries of $`X J_m X^T - J_m`, over every commutative ring and for every $`m`, including
+$`m = 0`. This is the constant-form presentation {name}`TauCeti.ConstantForm.polynomialPresentation`
+at $`C = J_m`, whose determinant is a unit. No determinant localization is needed:
+$`X J_m X^T = J_m` makes $`-J_m X^T J_m` an inverse of $`X` in the polynomial quotient.
 
 ## Main declarations
 
-* `TauCeti.Symplectic.polynomialPresentation`: the polynomial presentation of `O(Sp₂ₘ)`.
+* {forward}`TauCeti.Symplectic.polynomialPresentation`: the polynomial presentation of
+  $`O(\operatorname{Sp}_{2m})`.
 -/
 
 public section
@@ -30,8 +34,9 @@ universe u
 
 variable (R : Type u) [CommRing R] (m : ℕ)
 
-/-- The coordinate algebra of `Sp₂ₘ` is the polynomial algebra on the matrix entries modulo the
-entries of `X Jₘ Xᵀ - Jₘ`, over every commutative ring and for every `m`. -/
+/-- The coordinate algebra of $`\operatorname{Sp}_{2m}` is the polynomial algebra on the matrix
+entries modulo the entries of $`X J_m X^T - J_m`, over every commutative ring and for every
+{lean}`m`. -/
 noncomputable abbrev polynomialPresentation :
     coordinateHopfAlgebra R m ≃ₐ[R]
       MvPolynomial (Fin (m + m) × Fin (m + m)) R ⧸

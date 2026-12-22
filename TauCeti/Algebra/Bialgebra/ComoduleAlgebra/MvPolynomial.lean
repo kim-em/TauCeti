@@ -9,36 +9,41 @@ public import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
 public import TauCeti.Algebra.Bialgebra.ComoduleAlgebra.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.GroupLike
 public import TauCeti.RingTheory.MvPolynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonal actions of diagonalizable groups on affine space
 
-Let `G` be a commutative monoid and `w : σ → G` a family of weights. The polynomial ring
-`MvPolynomial σ R` is a comodule algebra over the monoid algebra `R[G]`, with the coaction
-sending the variable `X i` to `X i ⊗ [w i]` (`TauCeti.ComoduleAlgebra.mvPolynomialWeight`). Its
-underlying comodule is `TauCeti.Comodule.ofWeights` on the monomial basis.
-When `G` is a commutative group, this is the action of the diagonalizable group `D(G) = Spec R[G]`
-on the affine space `𝔸^σ` in which `D(G)` scales the `i`th coordinate by the character `w i`. For
-`G = Multiplicative ℤ`, so that `D(G)` is the multiplicative group `𝔾ₘ`, these are the linear
-actions of `𝔾ₘ` on affine space with weights `w`.
+Let $`G` be a commutative monoid and $`w : \sigma \to G` a family of weights. The polynomial ring
+$`\operatorname{MvPolynomial}(\sigma, R)` is a comodule algebra over the monoid algebra $`R[G]`,
+with the coaction sending the variable $`X_i` to $`X i \otimes [w i]`
+({forward}`TauCeti.ComoduleAlgebra.mvPolynomialWeight`). Its underlying comodule is
+{name}`TauCeti.Comodule.ofWeights` on the monomial basis. When $`G` is a commutative group, this is
+the action of the diagonalizable group $`D(G) = \operatorname{Spec} R[G]` on the affine space
+$`\mathbb{A}^{\sigma}` in which $`D(G)` scales the $`i`th coordinate by the character $`w(i)`. For
+{forward_lean}`G = Multiplicative ℤ`, so that $`D(G)` is the multiplicative group $`\mathbb{G}_m`,
+these are the linear actions of $`\mathbb{G}_m` on affine space with weights $`w`.
 
-A monomial `X^s` is a weight vector of weight `∏ i, w i ^ s i`, which is Mathlib's
-`Finsupp.weight` read multiplicatively
-(`TauCeti.ComoduleAlgebra.mvPolynomialWeight_coact_monomial`), and a polynomial is invariant
-exactly when every monomial in its support has weight `1`, that is, when it is weighted
-homogeneous of degree `0`
-(`TauCeti.ComoduleAlgebra.mem_coinvariants_mvPolynomialWeight_iff`). For `𝔾ₘ` acting on `𝔸²`
-with weights `1` and `-1`, the invariants are the polynomials in `x y`
-(`TauCeti.QuotientExamples.coinvariants_mvPolynomialWeight_one_neg_one_eq_adjoin`).
+A monomial $`X^s` is a weight vector of weight $`\prod_i w(i)^{s(i)}`, which is Mathlib's
+{name}`Finsupp.weight` read multiplicatively
+({forward}`TauCeti.ComoduleAlgebra.mvPolynomialWeight_coact_monomial`), and a polynomial is
+invariant exactly when every monomial in its support has weight $`1`, that is, when it is weighted
+homogeneous of degree $`0`
+({forward}`TauCeti.ComoduleAlgebra.mem_coinvariants_mvPolynomialWeight_iff`). For $`\mathbb{G}_m`
+acting on $`\mathbb{A}^2` with weights $`1` and $`-1`, the invariants are the polynomials in $`xy`
+({name (scope := "TauCeti.AlgebraicGeometry.Quotient.Examples")}`TauCeti.QuotientExamples.coinvariants_mvPolynomialWeight_one_neg_one_eq_adjoin`).
 
 ## Main declarations
 
-* `TauCeti.ComoduleAlgebra.monomialWeight`: the weight of a monomial.
-* `TauCeti.ComoduleAlgebra.mvPolynomialWeight`: the comodule algebra structure on
-  `MvPolynomial σ R` over `R[G]` given by the weights `w`.
-* `TauCeti.ComoduleAlgebra.mvPolynomialWeight_coact_monomial`: monomials are weight vectors.
-* `TauCeti.ComoduleAlgebra.mem_coinvariants_mvPolynomialWeight_iff`: the invariants are the
-  weighted homogeneous polynomials of degree `0`.
+* {forward}`TauCeti.ComoduleAlgebra.monomialWeight`: the weight of a monomial.
+* {forward}`TauCeti.ComoduleAlgebra.mvPolynomialWeight`: the comodule algebra structure on
+  $`\operatorname{MvPolynomial}(\sigma, R)` over $`R[G]` given by the weights $`w`.
+* {forward}`TauCeti.ComoduleAlgebra.mvPolynomialWeight_coact_monomial`: monomials are weight
+  vectors.
+* {forward}`TauCeti.ComoduleAlgebra.mem_coinvariants_mvPolynomialWeight_iff`: the invariants are the
+  weighted homogeneous polynomials of degree $`0`.
 -/
 
 public section
@@ -51,40 +56,41 @@ open _root_.MvPolynomial
 
 variable {R σ G : Type*} [CommSemiring R] [CommMonoid G]
 
-/-- The weight `∏ i, w i ^ s i` of the monomial with exponent `s`: Mathlib's `Finsupp.weight`
-with weights `w`, read multiplicatively through `Additive G`. -/
+/-- The weight $`\prod_i w(i)^{s(i)}` of the monomial with exponent {lean}`s`: Mathlib's
+{name}`Finsupp.weight` with weights {lean}`w`, read multiplicatively through {lean}`Additive G`. -/
 noncomputable def monomialWeight (w : σ → G) (s : σ →₀ ℕ) : G :=
   (Finsupp.weight (Additive.ofMul ∘ w) s).toMul
 
 theorem monomialWeight_def (w : σ → G) (s : σ →₀ ℕ) :
     monomialWeight w s = (Finsupp.weight (Additive.ofMul ∘ w) s).toMul := (rfl)
 
-/-- The weight of a monomial is the product `∏ i, w i ^ s i` over the support of `s`. -/
+/-- The weight of a monomial is the product $`\prod_i w(i)^{s(i)}` over the support of {lean}`s`. -/
 theorem monomialWeight_eq_prod (w : σ → G) (s : σ →₀ ℕ) :
     monomialWeight w s = s.prod fun i n ↦ w i ^ n := by
   simp [monomialWeight_def, Finsupp.weight_apply, Finsupp.sum, Finsupp.prod, toMul_sum]
 
-/-- The constant monomial has weight `1`: `map_zero` for `Finsupp.weight`, read
+/-- The constant monomial has weight $`1`: {name}`map_zero` for {name}`Finsupp.weight`, read
 multiplicatively. -/
 @[simp]
 theorem monomialWeight_zero (w : σ → G) : monomialWeight w 0 = 1 := by
   rw [monomialWeight_def, map_zero, toMul_zero]
 
-/-- The weight of a product of monomials is the product of their weights: `map_add` for
-`Finsupp.weight`, read multiplicatively. -/
+/-- The weight of a product of monomials is the product of their weights: {name}`map_add` for
+{name}`Finsupp.weight`, read multiplicatively. -/
 @[simp]
 theorem monomialWeight_add (w : σ → G) (s t : σ →₀ ℕ) :
     monomialWeight w (s + t) = monomialWeight w s * monomialWeight w t := by
   rw [monomialWeight_def, map_add, toMul_add, monomialWeight_def, monomialWeight_def]
 
-/-- The monomial `X i ^ n` has weight `w i ^ n`: `Finsupp.weight_single`, read
+/-- The monomial $`X i^n` has weight {lean}`w i ^ n`: {name}`Finsupp.weight_single`, read
 multiplicatively. -/
 @[simp]
 theorem monomialWeight_single (w : σ → G) (i : σ) (n : ℕ) :
     monomialWeight w (Finsupp.single i n) = w i ^ n := by
   rw [monomialWeight_def, Finsupp.weight_single, toMul_nsmul, Function.comp_apply, toMul_ofMul]
 
-/-- The coaction with weights `w`, as an algebra homomorphism: it sends `X i` to `X i ⊗ [w i]`. -/
+/-- The coaction with weights {lean}`w`, as an algebra homomorphism: it sends $`X_i` to
+$`X i \otimes [w i]`. -/
 noncomputable def mvPolynomialWeightCoact (w : σ → G) :
     MvPolynomial σ R →ₐ[R] MvPolynomial σ R ⊗[R] MonoidAlgebra R G :=
   aeval fun i ↦ X i ⊗ₜ[R] MonoidAlgebra.single (w i) 1
@@ -108,7 +114,8 @@ theorem mvPolynomialWeightCoact_monomial (w : σ → G) (s : σ →₀ ℕ) (c :
       Algebra.TensorProduct.tmul_pow, Algebra.TensorProduct.tmul_mul_tmul]
     simp [MonoidAlgebra.single_pow]
 
-/-- The diagonal comodule on the monomial basis has coaction `mvPolynomialWeightCoact w`. -/
+/-- The diagonal comodule on the monomial basis has coaction
+{lean}`mvPolynomialWeightCoact (R := R) w`. -/
 theorem ofWeights_basisMonomials_coact (w : σ → G) :
     (Comodule.ofWeights (basisMonomials σ R) (monomialWeight w)).coact =
       (mvPolynomialWeightCoact (R := R) w).toLinearMap :=
@@ -116,9 +123,10 @@ theorem ofWeights_basisMonomials_coact (w : σ → G) :
     rw [Comodule.ofWeights_coact_basis, AlgHom.toLinearMap_apply, coe_basisMonomials,
       mvPolynomialWeightCoact_monomial]
 
-/-- **The diagonal action with weights `w`** of the diagonalizable monoid `D(G) = Spec R[G]` on
-the affine space `Spec (MvPolynomial σ R)`, as a comodule algebra structure: the coaction sends
-`X i` to `X i ⊗ [w i]`. The underlying comodule is `Comodule.ofWeights` on the monomial basis.
+/-- *The diagonal action with weights {lean}`w`* of the diagonalizable monoid
+$`D(G) = \operatorname{Spec} R[G]` on the affine space $`\operatorname{Spec}` of
+{lean}`MvPolynomial σ R`, as a comodule algebra structure: the coaction sends $`X_i` to
+$`X i \otimes [w i]`. The underlying comodule is {name}`Comodule.ofWeights` on the monomial basis.
 
 This is not an instance, since it depends on the weights. -/
 @[implicit_reducible]
@@ -129,14 +137,14 @@ noncomputable def mvPolynomialWeight (w : σ → G) :
     coact_mul a b := by
       simp only [ofWeights_basisMonomials_coact, AlgHom.toLinearMap_apply, map_mul] }
 
-/-- The coaction of `mvPolynomialWeight w` is the algebra homomorphism
-`mvPolynomialWeightCoact w`. -/
+/-- The coaction of {lean}`mvPolynomialWeight (R := R) w` is the algebra homomorphism
+{lean}`mvPolynomialWeightCoact (R := R) w`. -/
 theorem mvPolynomialWeight_coact (w : σ → G) (p : MvPolynomial σ R) :
     letI := mvPolynomialWeight (R := R) w
     Comodule.coact (R := R) (C := MonoidAlgebra R G) p = mvPolynomialWeightCoact w p :=
   LinearMap.congr_fun (ofWeights_basisMonomials_coact w) p
 
-/-- The variable `X i` has weight `w i`. -/
+/-- The variable $`X_i` has weight {lean}`w i`. -/
 @[simp]
 theorem mvPolynomialWeight_coact_X (w : σ → G) (i : σ) :
     letI := mvPolynomialWeight (R := R) w
@@ -144,8 +152,8 @@ theorem mvPolynomialWeight_coact_X (w : σ → G) (i : σ) :
       X i ⊗ₜ[R] MonoidAlgebra.single (w i) 1 := by
   rw [mvPolynomialWeight_coact, mvPolynomialWeightCoact_X]
 
-/-- **Monomials are weight vectors**: the monomial with exponent `s` has weight
-`monomialWeight w s = ∏ i, w i ^ s i`. -/
+/-- *Monomials are weight vectors*: the monomial with exponent {lean}`s` has weight
+{lean}`monomialWeight w s`, that is $`\prod_i w(i)^{s(i)}`. -/
 @[simp]
 theorem mvPolynomialWeight_coact_monomial (w : σ → G) (s : σ →₀ ℕ) (c : R) :
     letI := mvPolynomialWeight (R := R) w
@@ -153,8 +161,8 @@ theorem mvPolynomialWeight_coact_monomial (w : σ → G) (s : σ →₀ ℕ) (c 
       monomial s c ⊗ₜ[R] MonoidAlgebra.single (monomialWeight w s) 1 := by
   rw [mvPolynomialWeight_coact, mvPolynomialWeightCoact_monomial]
 
-/-- **The invariants of a diagonal action** are the polynomials all of whose monomials have
-weight `1`: the weighted homogeneous polynomials of degree `0` for the weights `w`, read
+/-- *The invariants of a diagonal action* are the polynomials all of whose monomials have
+weight $`1`: the weighted homogeneous polynomials of degree $`0` for the weights {lean}`w`, read
 additively. -/
 theorem mem_coinvariants_mvPolynomialWeight_iff (w : σ → G) {p : MvPolynomial σ R} :
     letI := mvPolynomialWeight (R := R) w

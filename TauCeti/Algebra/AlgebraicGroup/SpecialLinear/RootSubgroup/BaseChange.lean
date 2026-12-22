@@ -9,24 +9,25 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.RootSubgroup.Basic
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Base change of special-linear root subgroups
 
-The elementary root maps `xᵢⱼ : 𝔾ₐ → SLₙ` are compatible with arbitrary base
-extension. The canonical identifications of the scalar-extended coordinate Hopf
-algebras with those constructed over the new ring preserve the normalized root maps.
-Thus extending an integral elementary root subgroup gives the chosen elementary root
-subgroup over the new base, including in positive characteristic and over rings with
-nilpotents.
+The elementary root maps $`x_{ij} : \mathbb{G}_a \to \operatorname{SL}_n` are compatible with
+arbitrary base extension. The canonical identifications of the scalar-extended coordinate Hopf
+algebras with those constructed over the new ring preserve the normalized root maps. Thus extending
+an integral elementary root subgroup gives the chosen elementary root subgroup over the new base,
+including in positive characteristic and over rings with nilpotents.
 
 The compatibility follows from the general-linear root-map calculation and
-`coordinateMap_comp_rootSubgroupCoordinateMap`, using the surjective determinant-one
-quotient. No new presentation of the root maps is introduced.
+{name (full := TauCeti.SpecialLinear.coordinateMap_comp_rootSubgroupCoordinateMap)}`coordinateMap_comp_rootSubgroupCoordinateMap`,
+using the surjective determinant-one quotient. No new presentation of the root maps is introduced.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* J. S. Milne, *Algebraic Groups* (2017), §21, Example 21.2.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §21, Example 21.2.
 -/
 
 public section
@@ -42,7 +43,7 @@ variable {n : ℕ} {i j : Fin n}
 
 /-- The normalized special-linear root map commutes with scalar extension under
 the canonical coordinate-algebra identifications. In particular, this identifies
-the base change of each integral root subgroup with the root subgroup over `K`. -/
+the base change of each integral root subgroup with the root subgroup over {lean}`K`. -/
 -- Supply the ring arguments explicitly when rewriting: the extension ring
 -- lives in a `max` universe, which prevents reliable global simp matching.
 @[reassoc]

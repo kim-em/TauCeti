@@ -9,6 +9,9 @@ public import TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.Construction
 public import TauCeti.Algebra.AlgebraicGroup.Torus.Basic
 import TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.Characteristic
 import TauCeti.Algebra.AlgebraicGroup.Torus.SmoothConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The solvable radical of a torus
@@ -19,8 +22,8 @@ radical is zero.
 
 ## Main declarations
 
-* `TauCeti.torusCommHopfAlgProperty.solvableRadicalDefiningIdeal_eq_bot`: the solvable radical of
-  a torus is the whole torus.
+* {forward}`TauCeti.torusCommHopfAlgProperty.solvableRadicalDefiningIdeal_eq_bot`: the solvable
+  radical of a torus is the whole torus.
 -/
 
 public section
@@ -33,12 +36,14 @@ namespace torusCommHopfAlgProperty
 
 variable {k : Type u} [Field k] {G : FiniteTypeCommHopfAlgCat.{u, u} k}
 
-/-- **The solvable radical of a torus is the whole torus.** A torus is smooth, geometrically
-connected and commutative, hence geometrically solvable. Consequently, over an algebraically
-closed field a torus is its own unique Borel subgroup and its only parabolic subgroup, and its only
-proper homogeneous quotient is the point (see
-`HopfIdeal.isParabolicOverAlgClosed_iff_eq_bot_of_solvableRadicalDefiningIdeal_eq_bot` and
-`HopfIdeal.isProper_projectiveOrbitToSpec_iff_eq_bot_of_solvableRadicalDefiningIdeal_eq_bot`). -/
+/-- *The solvable radical of a torus is the whole torus.* A torus is smooth, geometrically connected
+and commutative, hence geometrically solvable. Consequently, over an algebraically closed field a
+torus is its own unique Borel subgroup and its only parabolic subgroup, and its only proper
+homogeneous quotient is the point (see
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Parabolic.Solvable")}`TauCeti.HopfIdeal.isParabolicOverAlgClosed_iff_eq_bot_of_solvableRadicalDefiningIdeal_eq_bot`
+and
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Parabolic.Solvable")}`TauCeti.HopfIdeal.isProper_projectiveOrbitToSpec_iff_eq_bot_of_solvableRadicalDefiningIdeal_eq_bot`).
+-/
 @[grind →]
 theorem solvableRadicalDefiningIdeal_eq_bot (hG : torusCommHopfAlgProperty k G) :
     FiniteTypeCommHopfAlgCat.solvableRadicalDefiningIdeal G = ⊥ := by

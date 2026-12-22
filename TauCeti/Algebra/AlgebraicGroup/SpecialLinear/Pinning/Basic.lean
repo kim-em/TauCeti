@@ -12,26 +12,30 @@ public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.UpperTriangular.Tange
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Root.Adjoint
 public import TauCeti.LinearAlgebra.RootSystem.Positive
 
+set_option doc.verso true
+
 /-!
 # The standard pinning of the special linear group
 
-For `SL_{r+1}`, the determinant-one diagonal torus and upper-triangular Borel determine
-the consecutive simple roots `ε_i - ε_(i+1)`. The normalized matrix units `E_(i,i+1)`
-trivialize their integral adjoint root spaces and give the standard pinning. This works
-over every nontrivial commutative ring with connected spectrum, in particular over `ℤ`,
-with no restriction on characteristic or reducedness. The weight characterizations below
-do not require connectedness of the base.
+For $`\operatorname{SL}_{r+1}`, the determinant-one diagonal torus and upper-triangular Borel
+determine the consecutive simple roots $`\varepsilon_i - \varepsilon_{i+1}`. The normalized matrix
+units $`E_{i,i+1}` trivialize their integral adjoint root spaces and give the standard pinning. This
+works over every nontrivial commutative ring with connected spectrum, in particular over
+$`\mathbb{Z}`, with no restriction on characteristic or reducedness. The weight characterizations
+below do not require connectedness of the base.
 
-The positive-root and simple-root characterizations identify the intrinsic definitions
-with the base of `SpecialLinear.diagonalRootDatum`. The construction uses
-`SpecialLinear.rootSpaceEquiv`, `SpecialLinear.splitMaximalTorus`, and the existing
-upper-triangular tangent calculation. Indecomposability of the base is supplied by
-`TauCeti.mem_support_iff_isPos_and_forall_ne_add`.
+The positive-root and simple-root characterizations identify the intrinsic definitions with the base
+of {name (full := TauCeti.SpecialLinear.diagonalRootDatum)}`SpecialLinear.diagonalRootDatum`. The
+construction uses
+{name (full := TauCeti.SpecialLinear.rootSpaceEquiv)}`SpecialLinear.rootSpaceEquiv`,
+{name (full := TauCeti.SpecialLinear.splitMaximalTorus)}`SpecialLinear.splitMaximalTorus`, and the
+existing upper-triangular tangent calculation. Indecomposability of the base is supplied by
+{name}`TauCeti.mem_support_iff_isPos_and_forall_ne_add`.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* J. S. Milne, *Algebraic Groups* (2017), §21.1 and Example 21.2.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.1 and Example 21.2.
 -/
 
 public section
@@ -144,7 +148,7 @@ def diagonalSimpleRootEquiv :
         obtain ⟨i, hi⟩ := (isSimpleRoot_iff_exists_diagonalSimpleRoot α.val).mp α.property
         exact ⟨i, Subtype.ext hi.symm⟩
 
-/-- The intrinsic simple root at number `i` is the consecutive coordinate difference. -/
+/-- The intrinsic simple root at number {lean}`i` is the consecutive coordinate difference. -/
 @[simp]
 theorem diagonalSimpleRootEquiv_apply (i : Fin r) :
     (diagonalSimpleRootEquiv (R := R) i).val =
@@ -152,8 +156,8 @@ theorem diagonalSimpleRootEquiv_apply (i : Fin r) :
 
 variable [ConnectedSpace (PrimeSpectrum R)]
 
-/-- The standard integral pinning of `SL_{r+1}`: diagonal torus, upper-triangular Borel,
-and normalized consecutive matrix-unit root vectors. -/
+/-- The standard integral pinning of $`\operatorname{SL}_{r+1}`: diagonal torus, upper-triangular
+Borel, and normalized consecutive matrix-unit root vectors. -/
 def standardPinning (R : Type u) [CommRing R] [Nontrivial R]
     [ConnectedSpace (PrimeSpectrum R)] (r : ℕ) :
     Pinning R (coordinateHopfAlgebra R (r + 1)) r where

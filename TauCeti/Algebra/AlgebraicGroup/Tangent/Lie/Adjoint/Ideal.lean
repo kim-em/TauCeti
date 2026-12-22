@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Adjoint.Differential
 public import TauCeti.Algebra.AlgebraicGroup.Representation.LieStable
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.FiniteType
 
+set_option doc.verso true
+
 /-!
 # Lie ideals as adjoint subrepresentations
 
@@ -21,12 +23,12 @@ adjoint subrepresentation, an input to the comparison of group and Lie-algebra r
 Over an arbitrary commutative ring, an adjoint subcomodule is still a Lie ideal. The converse
 uses characteristic zero and connectedness through the equivalence between Lie-stable
 subspaces and subcomodules, via
-`Submodule.coact_mem_range_of_forall_differential_mem`.
+{name}`Submodule.coact_mem_range_of_forall_differential_mem`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 10 and 22.
-* J. E. Humphreys, *Linear Algebraic Groups*, §13.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 10 and 22.
+* J. E. Humphreys, _Linear Algebraic Groups_, §13.
 -/
 
 public section

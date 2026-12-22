@@ -12,6 +12,9 @@ public import TauCeti.Algebra.AlgebraicGroup.Tangent.InvariantDerivation
 public import TauCeti.LinearAlgebra.Matrix.Triangular
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Unipotent.Exponential
 import TauCeti.Algebra.AlgebraicGroup.Representation.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangent matrices of representations
@@ -29,23 +32,23 @@ needed.
 
 ## Main declarations
 
-* `Derivation.tangentMatrix_derivationComp_coordinateBialgHom_apply`: tangent matrix entries
-  are derivatives of coefficient-matrix entries.
-* `tangentMatrix_derivationComp_coordinateBialgHom_apply_eq_zero_of_isUpperUnitriangular` in
-  `Derivation`: the tangent matrix of an upper-unitriangular representation is strictly upper
-  triangular.
-* `Derivation.isNilpotent_tangentMatrix_derivationComp_coordinateBialgHom_of_isUpperUnitriangular`:
+* {forward}`Derivation.tangentMatrix_derivationComp_coordinateBialgHom_apply`: tangent matrix
+  entries are derivatives of coefficient-matrix entries.
+* {forward (full := Derivation.tangentMatrix_derivationComp_coordinateBialgHom_apply_eq_zero_of_isUpperUnitriangular)}`tangentMatrix_derivationComp_coordinateBialgHom_apply_eq_zero_of_isUpperUnitriangular`
+  in {name}`Derivation`: the tangent matrix of an upper-unitriangular representation is strictly
+  upper triangular.
+* {forward}`Derivation.isNilpotent_tangentMatrix_derivationComp_coordinateBialgHom_of_isUpperUnitriangular`:
   that tangent matrix is nilpotent.
-* `Derivation.exists_iterate_leftInvariantDerivation_eq_zero_of_isUpperUnitriangular`:
+* {forward}`Derivation.exists_iterate_leftInvariantDerivation_eq_zero_of_isUpperUnitriangular`:
   a faithful upper-unitriangular representation gives locally nilpotent invariant derivations.
-* `Derivation.exists_iterate_leftInvariantDerivation_eq_zero_of_isNilpotent_differential`:
+* {forward}`Derivation.exists_iterate_leftInvariantDerivation_eq_zero_of_isNilpotent_differential`:
   a surjective coordinate representation with nilpotent differentiated action makes the invariant
   derivation locally nilpotent.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §17.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 14.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §17.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 14.
 -/
 
 public section
@@ -117,9 +120,10 @@ section Differential
 variable {R H M : Type*} [CommRing R] [CommRing H] [HopfAlgebra R H]
 variable [AddCommGroup M] [Module R M] [Comodule R H M] {n : ℕ}
 
-/-- **Nilpotence in a faithful representation forces local nilpotence of the invariant derivation.**
-If the coordinate map of a finite basis `b` is surjective and `Comodule.differential d` is
-nilpotent on `M`, then `Bialgebra.leftInvariantDerivation d` is locally nilpotent on `H`. -/
+/-- *Nilpotence in a faithful representation forces local nilpotence of the invariant derivation.*
+If the coordinate map of a finite basis {lean}`b` is surjective and
+{lean}`Comodule.differential (R := R) (H := H) (M := M) d` is nilpotent on {lean}`M`, then
+{lean}`Bialgebra.leftInvariantDerivation d` is locally nilpotent on {lean}`H`. -/
 theorem exists_iterate_leftInvariantDerivation_eq_zero_of_isNilpotent_differential
     (d : Derivation R H (Bialgebra.CounitAlgebra R H R)) (b : Module.Basis (Fin n) R M)
     (hf : Function.Surjective (Comodule.coordinateBialgHom (H := H) b))

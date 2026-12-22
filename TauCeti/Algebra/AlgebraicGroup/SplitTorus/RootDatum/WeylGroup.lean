@@ -8,33 +8,36 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Group
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.RootDatum.Basic
 import Mathlib.GroupTheory.Perm.Sign
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weyl groups of coordinate-difference root data
 
-For a finite coordinate type `σ`, the roots of `SplitTorus.coordinateRootDatum σ` are all
-differences `e_i - e_j`. Its root reflections are therefore exactly the transpositions of the
-coordinates. Since transpositions generate the finite symmetric group, the Weyl group of this
-root datum is canonically isomorphic to `Equiv.Perm σ`.
+For a finite coordinate type $`\sigma`, the roots of $`\operatorname{coordinateRootDatum}(\sigma)`
+are all differences $`e_i - e_j`. Its root reflections are therefore exactly the transpositions of
+the coordinates. Since transpositions generate the finite symmetric group, the Weyl group of this
+root datum is canonically isomorphic to {forward_lean}`Equiv.Perm σ`.
 
 The equivalence constructed here is characterized both on reflections and on its actions on the
 character lattice and the root-index type.
 
 ## Main declarations
 
-* `TauCeti.SplitTorus.coordinatePermMulEquivWeylGroup`: the canonical multiplicative
+* {forward}`TauCeti.SplitTorus.coordinatePermMulEquivWeylGroup`: the canonical multiplicative
   equivalence from coordinate permutations to the Weyl group.
-* `TauCeti.SplitTorus.coordinatePermMulEquivWeylGroup_swap` and
-  `coordinatePermMulEquivWeylGroup_symm_ofIdx`: coordinate transpositions correspond to root
-  reflections in both directions.
-* `TauCeti.SplitTorus.coordinatePermMulEquivWeylGroup_smul_apply` and
-  `coordinatePermMulEquivWeylGroup_indexEquiv_apply`: the induced actions on characters and root
-  indices.
+* {forward}`TauCeti.SplitTorus.coordinatePermMulEquivWeylGroup_swap` and
+  {forward (full := TauCeti.SplitTorus.coordinatePermMulEquivWeylGroup_symm_ofIdx)}`coordinatePermMulEquivWeylGroup_symm_ofIdx`:
+  coordinate transpositions correspond to root reflections in both directions.
+* {forward}`TauCeti.SplitTorus.coordinatePermMulEquivWeylGroup_smul_apply` and
+  {forward (full := TauCeti.SplitTorus.coordinatePermMulEquivWeylGroup_indexEquiv_apply)}`coordinatePermMulEquivWeylGroup_indexEquiv_apply`:
+  the induced actions on characters and root indices.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Example 19.7 and Section 21.1.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), Sections 16.1 and 26.3.
+* J. S. Milne, _Algebraic Groups_ (2017), Example 19.7 and Section 21.1.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), Sections 16.1 and 26.3.
 -/
 
 public section
@@ -225,7 +228,8 @@ private theorem coordinatePermMulEquivWeylGroup_val (e : Equiv.Perm σ) :
     coordinatePermRootDatumAutHom, MonoidHom.coe_mk, OneHom.coe_mk]
 
 /-- The underlying root-datum automorphism pushes each character coordinate forward along the
-permutation; equivalently, its value at `a` is the original value at `e.symm a`. -/
+permutation; equivalently, its value at $`a` is the original value at {lean}`e.symm` applied to
+$`a`. -/
 @[simp]
 theorem coordinatePermMulEquivWeylGroup_weightMap_apply
     (e : Equiv.Perm σ) (x : σ →₀ ℤ) :
@@ -243,7 +247,7 @@ theorem coordinatePermMulEquivWeylGroup_coweightMap_apply
   simp only [LinearEquiv.coe_toLinearMap, LinearEquiv.piCongrLeft'_apply, Equiv.symm_symm]
 
 /-- The Weyl-group action is the restriction of Mathlib's root-datum automorphism action, which
-is implemented by `RootPairing.Equiv.weightHom`. -/
+is implemented by {name}`RootPairing.Equiv.weightHom`. -/
 private theorem coordinateRootDatumWeylGroup_smul_eq_weightMap
     (w : (coordinateRootDatum σ).weylGroup) (x : σ →₀ ℤ) :
     w • x = w.val.weightMap x := by

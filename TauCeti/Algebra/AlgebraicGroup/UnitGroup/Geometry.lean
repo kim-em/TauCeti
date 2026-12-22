@@ -10,6 +10,8 @@ public import TauCeti.Algebra.AlgebraicGroup.UnitGroup.BaseChange
 public import TauCeti.RingTheory.KrullDimension.FiniteType
 public import TauCeti.RingTheory.Spectrum.Prime.Polynomial
 
+set_option doc.verso true
+
 /-!
 # Geometry of the unit group
 

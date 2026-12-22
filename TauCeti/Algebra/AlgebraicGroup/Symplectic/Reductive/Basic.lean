@@ -12,12 +12,15 @@ import TauCeti.Algebra.AlgebraicGroup.Symplectic.Connected
 import TauCeti.Algebra.AlgebraicGroup.Symplectic.Smooth
 import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Faithful
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symplectic group is reductive
 
-The coordinate Hopf algebra of the standard symplectic group `Sp₂ₘ` is reductive over every
-field, in every natural rank and in arbitrary characteristic.
+The coordinate Hopf algebra of the standard symplectic group $`\mathrm{Sp}_{2m}` is reductive over
+every field, in every natural rank and in arbitrary characteristic.
 
 The coordinate algebra is smooth and geometrically connected. To eliminate a normal smooth
 unipotent closed subgroup over an algebraically closed field, use the standard representation.
@@ -28,19 +31,19 @@ representation is faithful in every rank, the subgroup is the identity subgroup.
 The result over an arbitrary field follows by transporting this argument across the canonical
 base-change identification
 
-`AlgebraicClosure k ⊗[k] O(Sp₂ₘ) ≃ O(Sp₂ₘ, AlgebraicClosure k)`.
+$`\operatorname{AlgebraicClosure}(k) \otimes_k O(\mathrm{Sp}_{2m}) \simeq O(\mathrm{Sp}_{2m}, \operatorname{AlgebraicClosure}(k))`.
 
 ## Main declarations
 
-* `TauCeti.Symplectic.eq_augmentation_of_isNormal_of_smoothUnipotent`: a normal smooth
-  unipotent closed subgroup of `Sp₂ₘ` over an algebraically closed field is trivial.
-* `TauCeti.Symplectic.reductiveCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra`:
-  `Sp₂ₘ` is reductive over every field.
+* {forward}`TauCeti.Symplectic.eq_augmentation_of_isNormal_of_smoothUnipotent`: a normal smooth
+  unipotent closed subgroup of $`\mathrm{Sp}_{2m}` over an algebraically closed field is trivial.
+* {forward}`TauCeti.Symplectic.reductiveCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra`:
+  $`\mathrm{Sp}_{2m}` is reductive over every field.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§19.b and 24.6.
-* T. A. Springer, *Linear Algebraic Groups*, §§2.2, 2.4, and Chapter 8.
+* J. S. Milne, _Algebraic Groups_ (2017), §§19.b and 24.6.
+* T. A. Springer, _Linear Algebraic Groups_, §§2.2, 2.4, and Chapter 8.
 -/
 
 public section
@@ -65,8 +68,8 @@ private noncomputable def coordinateHopfAlgebraFiniteTypeObjIso
 -- The normal-unipotent elimination below adapts the proof architecture from
 -- `TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Reductive.Basic` and
 -- `TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Reductive.Basic`.
-/-- A normal smooth unipotent closed subgroup of `Sp₂ₘ` over an algebraically closed field is
-trivial. No positivity hypothesis on `m` is needed. -/
+/-- A normal smooth unipotent closed subgroup of $`\mathrm{Sp}_{2m}` over an algebraically closed
+field is trivial. No positivity hypothesis on {lean}`m` is needed. -/
 theorem eq_augmentation_of_isNormal_of_smoothUnipotent
     (k : Type u) [Field k] [IsAlgClosed k] (m : Nat)
     (I : HopfIdeal k (finiteTypeCoordinateHopfAlgebra k m)) (hI : I.IsNormal)
@@ -98,7 +101,7 @@ theorem eq_augmentation_of_isNormal_of_smoothUnipotent
     k H (Fin (m + m) → k) (finiteTypeCoordinateHopfAlgebra k m) e hcr
       (isFaithful_standardComodule k m) I hI hU
 
-/-- **The standard symplectic group is reductive over every field.** -/
+/-- *The standard symplectic group is reductive over every field.* -/
 theorem reductiveCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra
     (k : Type u) [Field k] (m : Nat) :
     reductiveCommHopfAlgProperty k (finiteTypeCoordinateHopfAlgebra k m) := by

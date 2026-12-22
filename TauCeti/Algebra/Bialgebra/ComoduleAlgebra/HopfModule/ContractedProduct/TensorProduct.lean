@@ -7,27 +7,34 @@ module
 
 public import TauCeti.Algebra.Bialgebra.ComoduleAlgebra.HopfModule.ContractedProduct
 public import TauCeti.Algebra.Bialgebra.ComoduleAlgebra.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The contracted product and tensor products
 
-Let `A` be a commutative comodule algebra over a commutative bialgebra `H`, and let `V` and `W` be
-comodules over `H`. The multiplication of `A` gives a morphism from the tensor product of the
-contracted products `(A ⊗ V)^{co H}` and `(A ⊗ W)^{co H}` to the contracted product
-`(A ⊗ (V ⊗ W))^{co H}`. It sends `(a ⊗ v) ⊗ (b ⊗ w)` to `ab ⊗ (v ⊗ w)`.
+Let $`A` be a commutative comodule algebra over a commutative bialgebra $`H`, and let $`V` and $`W`
+be comodules over $`H`. The multiplication of $`A` gives a morphism from the tensor product of the
+contracted products $`(A \otimes V)^{co H}` and $`(A \otimes W)^{co H}` to the contracted product
+$`(A \otimes (V \otimes W))^{co H}`. It sends $`(a \otimes v) \otimes (b \otimes w)` to
+$`ab \otimes (v \otimes w)`.
 
-If `A` is the algebra of a torsor, then this morphism is an isomorphism. After the faithfully flat
-base change to `A` it becomes the isomorphism `(A ⊗ V) ⊗[A] (A ⊗ W) ≃ A ⊗ (V ⊗ W)`.
+If $`A` is the algebra of a torsor, then this morphism is an isomorphism. After the faithfully flat
+base change to $`A` it becomes the isomorphism
+$`(A \otimes V) \otimes_{A} (A \otimes W) \simeq A \otimes (V \otimes W)`.
 
 ## Main definitions and results
 
-* `TauCeti.ComoduleAlgebra.contractedProductTensorHom`: the morphism above.
-* `TauCeti.ComoduleAlgebra.contractedProductTensorHom_map`: it is natural in both comodules.
-* `TauCeti.ComoduleAlgebra.contractedProductTensorEquiv`: it is an isomorphism for a torsor.
+* {forward}`TauCeti.ComoduleAlgebra.contractedProductTensorHom`: the morphism above.
+* {forward}`TauCeti.ComoduleAlgebra.contractedProductTensorHom_map`: it is natural in both
+  comodules.
+* {forward}`TauCeti.ComoduleAlgebra.contractedProductTensorEquiv`: it is an isomorphism for a
+  torsor.
 
 ## References
 
-* P. Deligne, J. S. Milne, *Tannakian Categories*, in Hodge Cycles, Motives, and Shimura
+* P. Deligne, J. S. Milne, _Tannakian Categories_, in Hodge Cycles, Motives, and Shimura
   Varieties, Lecture Notes in Mathematics 900, Springer, 1982, §3.
 -/
 
@@ -64,10 +71,10 @@ theorem distribBaseChange_symm_tmul_mem_contractedProduct {x : A ⊗[R] V}
 
 
 variable (V W) in
-/-- **The tensor comparison map for the contracted product.** The morphism from the tensor product
-over `B` of the contracted products with `V` and `W` to the contracted product with `V ⊗ W`.
-It sends
-`(a ⊗ v) ⊗ (b ⊗ w)` to `ab ⊗ (v ⊗ w)`. -/
+/-- *The tensor comparison map for the contracted product.* The morphism from the tensor product
+over {lean}`B` of the contracted products with {lean}`V` and {lean}`W` to the contracted product
+with $`V \otimes W`. It sends $`(a \otimes v) \otimes (b \otimes w)` to $`ab \otimes (v \otimes w)`.
+-/
 noncomputable def contractedProductTensorHom :
     contractedProduct B V hB ⊗[B] contractedProduct B W hB →ₗ[B]
       contractedProduct B (V ⊗[R] W) hB :=
@@ -90,7 +97,7 @@ theorem coe_contractedProductTensorHom_tmul (x : contractedProduct B V hB)
       (contractedProduct B W hB).subtype (contractedProduct B (V ⊗[R] W) hB).subtype
       Subtype.val_injective (tmulBaseChange R A V W) _ x y
 
-/-- The morphism `TauCeti.ComoduleAlgebra.contractedProductTensorHom` is natural in both
+/-- The morphism {name}`TauCeti.ComoduleAlgebra.contractedProductTensorHom` is natural in both
 comodules. -/
 theorem contractedProductTensorHom_map (f : Comodule.Hom R H V V') (g : Comodule.Hom R H W W')
     (z : contractedProduct B V hB ⊗[B] contractedProduct B W hB) :
@@ -119,8 +126,8 @@ variable {R H A B V W : Type*} [CommSemiring R] [CommSemiring H] [HopfAlgebra R 
   {hB : ∀ b : B, algebraMap B A b ∈ coinvariants R H A}
 
 omit [Module.FaithfullyFlat B A] in
-/-- After the base change to `A`, the morphism `contractedProductTensorHom` is the isomorphism
-`(A ⊗ V) ⊗[A] (A ⊗ W) ≃ A ⊗ (V ⊗ W)`. -/
+/-- After the base change to {lean}`A`, the morphism {name}`contractedProductTensorHom` is the
+isomorphism $`(A \otimes V) \otimes_{A} (A \otimes W) \simeq A \otimes (V \otimes W)`. -/
 theorem baseChangeContractedProductEquiv_lTensor_contractedProductTensorHom [Module.Flat B A]
     (hβ : Function.Bijective (galoisMap B hB))
     (z : A ⊗[B] (contractedProduct B V hB ⊗[B] contractedProduct B W hB)) :
@@ -138,7 +145,7 @@ theorem baseChangeContractedProductEquiv_lTensor_contractedProductTensorHom [Mod
       simp [LinearMap.lTensor_tmul, baseChangeContractedProductEquiv_tmul,
         ← TensorProduct.smul_tmul']
 
-/-- For a torsor, the morphism `contractedProductTensorHom` is bijective. -/
+/-- For a torsor, the morphism {name}`contractedProductTensorHom` is bijective. -/
 theorem contractedProductTensorHom_bijective (hβ : Function.Bijective (galoisMap B hB)) :
     Function.Bijective (contractedProductTensorHom V W hB) := by
   -- The lemmas on faithfully flat modules need additive groups.
@@ -152,8 +159,9 @@ theorem contractedProductTensorHom_bijective (hβ : Function.Bijective (galoisMa
     (baseChangeContractedProductEquiv V hβ) (baseChangeContractedProductEquiv W hβ)).trans
       (distribBaseChange R A V W).symm)).bijective
 
-/-- **The contracted product of a torsor respects tensor products.** For a torsor, the contracted
-product with `V ⊗ W` is the tensor product over `B` of the contracted products with `V` and `W`. -/
+/-- *The contracted product of a torsor respects tensor products.* For a torsor, the contracted
+product with $`V \otimes W` is the tensor product over {lean}`B` of the contracted products with
+{lean}`V` and {lean}`W`. -/
 noncomputable def contractedProductTensorEquiv (hβ : Function.Bijective (galoisMap B hB)) :
     contractedProduct B V hB ⊗[B] contractedProduct B W hB ≃ₗ[B]
       contractedProduct B (V ⊗[R] W) hB :=

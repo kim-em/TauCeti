@@ -12,62 +12,79 @@ public import TauCeti.RepresentationTheory.Dual
 public import TauCeti.RepresentationTheory.GaloisLattice.Basic
 public import TauCeti.RepresentationTheory.Smooth.Basic
 import TauCeti.Algebra.MonoidAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The character lattice of the Serre torus of a CM field
 
-Let `L` be a CM field, `ℚ^al` the algebraic closure of `ℚ`, and `E = Hom_ℚ(L, ℚ^al)` its set of
-embeddings, on which `Gal(ℚ^al/ℚ)` acts by postcomposition and complex conjugation `c` of `L` acts
-by precomposition, `φ ↦ φ ∘ c`. The **Serre torus** `S^L` is the `ℚ`-torus whose character lattice
-is the Galois sublattice of the permutation lattice `ℤ[E]`
+Let $`L` be a CM field, $`\mathbb{Q}^{\mathrm{al}}` the algebraic closure of $`\mathbb{Q}`, and
+$`E = \operatorname{Hom}_{\mathbb{Q}}(L, \mathbb{Q}^{\mathrm{al}})` its set of embeddings, on which
+$`\operatorname{Gal}(\mathbb{Q}^{\mathrm{al}}/\mathbb{Q})` acts by postcomposition and complex
+conjugation $`c` of $`L` acts by precomposition, $`\varphi \mapsto \varphi \circ c`. The *Serre
+torus* $`S^L` is the $`\mathbb{Q}`-torus whose character lattice is the Galois sublattice of the
+permutation lattice $`\mathbb{Z}[E]`
 ```
 X^*(S^L) = {χ ∈ ℤ[E] | (σ - 1)(c + 1) χ = 0 for every σ ∈ Gal(ℚ^al/ℚ)}.
 ```
-Since `Gal(ℚ^al/ℚ)` acts transitively on `E`, the condition says that the sum `χ(φ) + χ(φ ∘ c)` of
-the coefficients on each conjugate pair of embeddings is a constant, the **weight** of `χ`.
+Since $`\operatorname{Gal}(\mathbb{Q}^{\mathrm{al}}/\mathbb{Q})` acts transitively on $`E`, the
+condition says that the sum $`\chi(\varphi) + \chi(\varphi \circ c)` of the coefficients on each
+conjugate pair of embeddings is a constant, the *weight* of $`\chi`.
 
-This file constructs that lattice as an integral Galois lattice over `ℚ`, together with the
-functional `χ ↦ χ(ι₀)` attached to an embedding `ι₀ : L → ℚ^al`. This functional is the universal
-cocharacter `μ^L` of `S^L`: it is fixed by the stabilizer of `ι₀`, and with the lift `τ` of
-complex conjugation it satisfies `(σ - 1)(τ + 1) μ^L = 0`. Conversely, a functional `μ` on any
-integral `Gal(ℚ^al/ℚ)`-representation `M` with these two properties is `μ^L ∘ f` for a unique
-equivariant `f : M → X^*(S^L)`. Through the anti-equivalence between tori and Galois lattices this
-is the universal property of `(S^L, μ^L)` among `ℚ`-tori with a cocharacter defined over `ι₀(L)`
-satisfying the Serre relation.
+This file constructs that lattice as an integral Galois lattice over $`\mathbb{Q}`, together with
+the functional $`\chi \mapsto \chi(\iota_0)` attached to an embedding
+$`\iota_0 : L \to \mathbb{Q}^{\mathrm{al}}`. This functional is the universal cocharacter $`\mu^L`
+of $`S^L`: it is fixed by the stabilizer of $`\iota_0`, and with the lift $`\tau` of complex
+conjugation it satisfies $`(\sigma - 1)(\tau + 1) \mu^L = 0`. Conversely, a functional $`\mu` on any
+integral $`\operatorname{Gal}(\mathbb{Q}^{\mathrm{al}}/\mathbb{Q})`-representation $`M` with these
+two properties is $`\mu^L \circ f` for a unique equivariant $`f : M \to X^*(S^L)`. Through the
+anti-equivalence between tori and Galois lattices this is the universal property of $`(S^L, \mu^L)`
+among $`\mathbb{Q}`-tori with a cocharacter defined over $`\iota_0(L)` satisfying the Serre
+relation.
 
 ## Main definitions
 
-* `TauCeti.SerreTorus.conjEmbedding L`: the involution `φ ↦ φ ∘ c` of `E`.
-* `TauCeti.SerreTorus.conj L`: the induced involution of `ℤ[E]`.
-* `TauCeti.SerreTorus.characterSubrep L`: the sublattice `X^*(S^L)` of `ℤ[E]`.
-* `TauCeti.SerreTorus.characterLattice L`: `X^*(S^L)` as an object of `GaloisLatticeCat ℚ`.
-* `TauCeti.SerreTorus.weight L`: the weight `X^*(S^L) → ℤ`.
-* `TauCeti.SerreTorus.universalCocharacter L ι₀`: the functional `χ ↦ χ(ι₀)` on `X^*(S^L)`.
-* `TauCeti.SerreTorus.lift ρ ι₀ τ μ`: the equivariant map from a representation `ρ` to
-  `X^*(S^L)` attached to a functional `μ` satisfying the Serre relation.
+* {forward}`TauCeti.SerreTorus.conjEmbedding` $`L`: the involution
+  $`\varphi \mapsto \varphi \circ c` of $`E`.
+* {forward}`TauCeti.SerreTorus.conj` $`L`: the induced involution of $`\mathbb{Z}[E]`.
+* {forward}`TauCeti.SerreTorus.characterSubrep` $`L`: the sublattice $`X^*(S^L)` of
+  $`\mathbb{Z}[E]`.
+* {forward}`TauCeti.SerreTorus.characterLattice` $`L`: $`X^*(S^L)` as an object of
+  {forward_lean (ns := TauCeti.SerreTorus)}`GaloisLatticeCat ℚ`.
+* {forward}`TauCeti.SerreTorus.weight` $`L`: the weight $`X^*(S^L) \to \mathbb{Z}`.
+* {forward}`TauCeti.SerreTorus.universalCocharacter` applied to L and ι₀: the functional
+  $`\chi \mapsto \chi(\iota_0)` on $`X^*(S^L)`.
+* {forward}`TauCeti.SerreTorus.lift` applied to ρ, ι₀, τ and μ: the equivariant map from a
+  representation $`\rho` to $`X^*(S^L)` attached to a functional $`\mu` satisfying the Serre
+  relation.
 
 ## Main results
 
-* `TauCeti.SerreTorus.mem_characterSubrep_iff`: `χ ∈ X^*(S^L)` exactly when the sums
-  `χ(φ) + χ(φ ∘ c)` are all equal.
-* `TauCeti.SerreTorus.mem_characterSubrep_iff_forall_smul`: equivalently, `(c + 1) χ` is fixed by
-  every `σ ∈ Gal(ℚ^al/ℚ)`, which is the defining relation of Milne and Shih.
-* `TauCeti.SerreTorus.characterSubrep_eq_top_of_finrank_eq_two`: for an imaginary quadratic field
-  `X^*(S^L)` is the whole permutation lattice `ℤ[E]`, the character lattice of `Res_{L/ℚ} 𝔾ₘ`.
-* `TauCeti.SerreTorus.universalCocharacter_add_dual_eq_weight`: `μ^L + τ μ^L` is the weight.
-* `TauCeti.SerreTorus.universalCocharacter_comp_lift` and `TauCeti.SerreTorus.eq_lift`: the
-  universal property of `μ^L`; `TauCeti.SerreTorus.eq_of_universalCocharacter_comp_eq` is its
-  uniqueness half, with no hypothesis on the cocharacter;
-  `TauCeti.SerreTorus.dual_universalCocharacter_comp_of_smul_eq` and
-  `TauCeti.SerreTorus.dual_universalCocharacter_comp_add_dual` show that its hypotheses are
+* {forward}`TauCeti.SerreTorus.mem_characterSubrep_iff`: $`\chi \in X^*(S^L)` exactly when the sums
+  $`\chi(\varphi) + \chi(\varphi \circ c)` are all equal.
+* {forward}`TauCeti.SerreTorus.mem_characterSubrep_iff_forall_smul`: equivalently, $`(c + 1) \chi`
+  is fixed by every $`\sigma \in \operatorname{Gal}(\mathbb{Q}^{\mathrm{al}}/\mathbb{Q})`, which is
+  the defining relation of Milne and Shih.
+* {forward}`TauCeti.SerreTorus.characterSubrep_eq_top_of_finrank_eq_two`: for an imaginary quadratic
+  field $`X^*(S^L)` is the whole permutation lattice $`\mathbb{Z}[E]`, the character lattice of
+  $`\operatorname{Res}_{L/\mathbb{Q}} \mathbb{G}_m`.
+* {forward}`TauCeti.SerreTorus.universalCocharacter_add_dual_eq_weight`: $`\mu^L + \tau \mu^L` is
+  the weight.
+* {forward}`TauCeti.SerreTorus.universalCocharacter_comp_lift` and
+  {forward}`TauCeti.SerreTorus.eq_lift`: the universal property of $`\mu^L`;
+  {forward}`TauCeti.SerreTorus.eq_of_universalCocharacter_comp_eq` is its uniqueness half, with no
+  hypothesis on the cocharacter;
+  {forward}`TauCeti.SerreTorus.dual_universalCocharacter_comp_of_smul_eq` and
+  {forward}`TauCeti.SerreTorus.dual_universalCocharacter_comp_add_dual` show that its hypotheses are
   necessary.
 
 ## References
 
-* J. S. Milne and K.-y. Shih, *Langlands's construction of the Taniyama group*, in *Hodge cycles,
+* J. S. Milne and K.-y. Shih, _Langlands's construction of the Taniyama group_, in *Hodge cycles,
   motives, and Shimura varieties*, Lecture Notes in Math. 900 (1982), §1, equations (1.1)–(1.3),
   pp. 230–232.
-* J. S. Milne, *Complex multiplication* (2006), Chapter I, §5, *The Serre group*.
+* J. S. Milne, _Complex multiplication_ (2006), Chapter I, §5, _The Serre group_.
 -/
 
 public section
@@ -78,8 +95,8 @@ namespace TauCeti.SerreTorus
 
 variable (L : Type) [Field L] [NumberField L] [IsCMField L]
 
-/-- The involution `φ ↦ φ ∘ c` of the embeddings of a CM field `L` into `ℚ^al`, where `c` is the
-complex conjugation of `L`. -/
+/-- The involution $`\varphi \mapsto \varphi \circ c` of the embeddings of a CM field {lean}`L` into
+$`\mathbb{Q}^{\mathrm{al}}`, where $`c` is the complex conjugation of {lean}`L`. -/
 noncomputable def conjEmbedding (φ : L →ₐ[ℚ] AlgebraicClosure ℚ) : L →ₐ[ℚ] AlgebraicClosure ℚ :=
   φ.comp ((IsCMField.complexConj L).restrictScalars ℚ).toAlgHom
 
@@ -115,7 +132,7 @@ theorem conjEmbedding_ne (φ : L →ₐ[ℚ] AlgebraicClosure ℚ) : conjEmbeddi
 
 variable (L)
 
-/-- The involution of `ℤ[E]` induced by complex conjugation of the embeddings. -/
+/-- The involution of $`\mathbb{Z}[E]` induced by complex conjugation of the embeddings. -/
 noncomputable def conj : ℤ[L →ₐ[ℚ] AlgebraicClosure ℚ] →ₗ[ℤ] ℤ[L →ₐ[ℚ] AlgebraicClosure ℚ] :=
   mapDomainLinearMap ℤ ℤ (conjEmbedding L)
 
@@ -130,10 +147,10 @@ theorem coeff_conj (χ : ℤ[L →ₐ[ℚ] AlgebraicClosure ℚ]) (φ : L →ₐ
 
 variable (L)
 
-/-- The character lattice of the Serre torus `S^L`, as a subrepresentation of the permutation
-lattice `ℤ[E]`: the characters `χ` whose sums `χ(φ) + χ(φ ∘ c)` over conjugate pairs of
-embeddings are all equal. See `mem_characterSubrep_iff_forall_smul` for the equivalent relation
-`(σ - 1)(c + 1) χ = 0` of Milne and Shih. -/
+/-- The character lattice of the Serre torus $`S^L`, as a subrepresentation of the permutation
+lattice $`\mathbb{Z}[E]`: the characters $`\chi` whose sums $`\chi(\varphi) + \chi(\varphi \circ c)`
+over conjugate pairs of embeddings are all equal. See {forward}`mem_characterSubrep_iff_forall_smul`
+for the equivalent relation $`(\sigma - 1)(c + 1) \chi = 0` of Milne and Shih. -/
 noncomputable def characterSubrep :
     Subrepresentation (Representation.ofMulAction ℤ (Field.absoluteGaloisGroup ℚ)
       (L →ₐ[ℚ] AlgebraicClosure ℚ)) where
@@ -153,14 +170,16 @@ noncomputable def characterSubrep :
 
 variable {L}
 
-/-- A character lies in `X^*(S^L)` exactly when the sums `χ(φ) + χ(φ ∘ c)` over conjugate pairs
-of embeddings all take the same value `w`. -/
+/-- A character lies in $`X^*(S^L)` exactly when the sums $`\chi(\varphi) + \chi(\varphi \circ c)`
+over conjugate pairs of embeddings all take the same value $`w`. -/
 theorem mem_characterSubrep_iff {χ : ℤ[L →ₐ[ℚ] AlgebraicClosure ℚ]} :
     χ ∈ characterSubrep L ↔ ∃ w : ℤ, ∀ φ, χ.coeff φ + χ.coeff (conjEmbedding L φ) = w :=
   Iff.rfl
 
-/-- **The Serre relation.** A character lies in `X^*(S^L)` exactly when `(c + 1) χ` is fixed by
-every element of `Gal(ℚ^al/ℚ)`, that is, when `(σ - 1)(c + 1) χ = 0` for every `σ`. -/
+/-- *The Serre relation.* A character lies in $`X^*(S^L)` exactly when $`(c + 1) \chi` is fixed by
+every element of $`\operatorname{Gal}(\mathbb{Q}^{\mathrm{al}}/\mathbb{Q})`, that is, when
+$`(\sigma - 1)(c + 1) \chi = 0` for every $`\sigma`.
+-/
 theorem mem_characterSubrep_iff_forall_smul {χ : ℤ[L →ₐ[ℚ] AlgebraicClosure ℚ]} :
     χ ∈ characterSubrep L ↔
       ∀ σ : Field.absoluteGaloisGroup ℚ,
@@ -178,8 +197,8 @@ theorem mem_characterSubrep_iff_forall_smul {χ : ℤ[L →ₐ[ℚ] AlgebraicClo
     have := congr_arg (fun ψ ↦ ψ.coeff (σ • φ₀)) (h σ)
     simpa [Representation.coeff_ofMulAction] using this.symm
 
-/-- `Gal(ℚ^al/ℚ)` acts on the coefficients of a character of `S^L` through its action on the
-embeddings. -/
+/-- $`\operatorname{Gal}(\mathbb{Q}^{\mathrm{al}}/\mathbb{Q})` acts on the coefficients of a
+character of $`S^L` through its action on the embeddings. -/
 theorem coeff_toRepresentation_apply (σ : Field.absoluteGaloisGroup ℚ)
     (χ : (characterSubrep L).toSubmodule) (φ : L →ₐ[ℚ] AlgebraicClosure ℚ) :
     ((characterSubrep L).toRepresentation σ χ).val.coeff φ = χ.val.coeff (σ⁻¹ • φ) :=
@@ -190,7 +209,8 @@ variable (L)
 -- The body is exposed so that the representation of `characterLattice L` is
 -- `(characterSubrep L).toRepresentation` by definition: equivariant maps into it, as in
 -- `TauCeti.SerreTorus.homEquiv`, are stated against that representation.
-/-- **The character lattice of the Serre torus** `S^L`, as an integral Galois lattice over `ℚ`. -/
+/-- *The character lattice of the Serre torus* $`S^L`, as an integral Galois lattice over
+$`\mathbb{Q}`. -/
 @[expose] noncomputable def characterLattice : GaloisLatticeCat ℚ where
   obj := Rep.of (characterSubrep L).toRepresentation
   property := by
@@ -201,12 +221,13 @@ variable (L)
       fun φ : L →ₐ[ℚ] AlgebraicClosure ℚ ↦ φ.isOpen_stabilizer_absoluteGaloisGroup
     exact Representation.IsSmooth.isOpen_stabilizer (ρ := (characterSubrep L).toRepresentation) χ
 
-/-- The underlying module of `characterLattice L` is `characterSubrep L`. -/
+/-- The underlying module of {lean}`characterLattice L` is {lean}`characterSubrep L`. -/
 theorem characterLattice_obj :
     (characterLattice L).obj = Rep.of (characterSubrep L).toRepresentation :=
   (rfl)
 
-/-- **The weight** of a character of `S^L`: the common value of the sums `χ(φ) + χ(φ ∘ c)`. -/
+/-- *The weight* of a character of $`S^L`: the common value of the sums
+$`\chi(\varphi) + \chi(\varphi \circ c)`. -/
 noncomputable def weight : (characterSubrep L).toSubmodule →ₗ[ℤ] ℤ :=
   let φ₀ := Classical.arbitrary (L →ₐ[ℚ] AlgebraicClosure ℚ)
   (FunLike.evalLinearMap ℤ ((L →ₐ[ℚ] AlgebraicClosure ℚ) →₀ ℤ) φ₀ +
@@ -215,7 +236,7 @@ noncomputable def weight : (characterSubrep L).toSubmodule →ₗ[ℤ] ℤ :=
 
 variable {L}
 
-/-- The sum of the coefficients of a character of `S^L` on each conjugate pair of embeddings is
+/-- The sum of the coefficients of a character of $`S^L` on each conjugate pair of embeddings is
 its weight. -/
 theorem coeff_add_coeff_conjEmbedding (χ : (characterSubrep L).toSubmodule)
     (φ : L →ₐ[ℚ] AlgebraicClosure ℚ) :
@@ -223,7 +244,7 @@ theorem coeff_add_coeff_conjEmbedding (χ : (characterSubrep L).toSubmodule)
   obtain ⟨w, hw⟩ := χ.property
   simp [weight, hw]
 
-/-- The weight is invariant under `Gal(ℚ^al/ℚ)`. -/
+/-- The weight is invariant under $`\operatorname{Gal}(\mathbb{Q}^{\mathrm{al}}/\mathbb{Q})`. -/
 @[simp]
 theorem weight_apply_toRepresentation (σ : Field.absoluteGaloisGroup ℚ)
     (χ : (characterSubrep L).toSubmodule) :
@@ -232,9 +253,9 @@ theorem weight_apply_toRepresentation (σ : Field.absoluteGaloisGroup ℚ)
   rw [← coeff_add_coeff_conjEmbedding _ φ, ← coeff_add_coeff_conjEmbedding _ (σ⁻¹ • φ)]
   simp
 
-/-- **`S^L` of an imaginary quadratic field.** If `[L : ℚ] = 2`, every character satisfies the
-Serre relation, so `X^*(S^L)` is the whole permutation lattice `ℤ[E]`, the character lattice of
-`Res_{L/ℚ} 𝔾ₘ`. -/
+/-- *$`S^L` of an imaginary quadratic field.* If $`[L : \mathbb{Q}] = 2`, every character satisfies
+the Serre relation, so $`X^*(S^L)` is the whole permutation lattice $`\mathbb{Z}[E]`, the character
+lattice of $`\operatorname{Res}_{L/\mathbb{Q}} \mathbb{G}_m`. -/
 theorem characterSubrep_eq_top_of_finrank_eq_two (h : Module.finrank ℚ L = 2) :
     characterSubrep L = ⊤ := by
   classical
@@ -257,8 +278,9 @@ theorem characterSubrep_eq_top_of_finrank_eq_two (h : Module.finrank ℚ L = 2) 
   · rw [conjEmbedding_conjEmbedding, add_comm]
 
 variable (L) in
-/-- **The universal cocharacter** `μ^L` of `S^L` attached to an embedding `ι₀ : L → ℚ^al`, as the
-functional `χ ↦ χ(ι₀)` on the character lattice. -/
+/-- *The universal cocharacter* $`\mu^L` of $`S^L` attached to an embedding
+$`\iota_0 : L \to \mathbb{Q}^{\mathrm{al}}`, as the functional $`\chi \mapsto \chi(\iota_0)` on the
+character lattice. -/
 noncomputable def universalCocharacter (ι₀ : L →ₐ[ℚ] AlgebraicClosure ℚ) :
     Module.Dual ℤ (characterSubrep L).toSubmodule :=
   FunLike.evalLinearMap ℤ ((L →ₐ[ℚ] AlgebraicClosure ℚ) →₀ ℤ) ι₀ ∘ₗ
@@ -270,7 +292,8 @@ theorem universalCocharacter_apply (ι₀ : L →ₐ[ℚ] AlgebraicClosure ℚ)
     universalCocharacter L ι₀ χ = χ.val.coeff ι₀ :=
   (rfl)
 
-/-- The universal cocharacter is defined over `ι₀(L)`: it is fixed by the stabilizer of `ι₀`. -/
+/-- The universal cocharacter is defined over $`\iota_0(L)`: it is fixed by the stabilizer of
+{lean}`ι₀`. -/
 theorem dual_universalCocharacter_of_smul_eq {ι₀ : L →ₐ[ℚ] AlgebraicClosure ℚ}
     {σ : Field.absoluteGaloisGroup ℚ} (hσ : σ • ι₀ = ι₀) :
     (characterSubrep L).toRepresentation.dual σ (universalCocharacter L ι₀) =
@@ -279,9 +302,10 @@ theorem dual_universalCocharacter_of_smul_eq {ι₀ : L →ₐ[ℚ] AlgebraicClo
   simp only [Representation.dual_apply_apply, universalCocharacter_apply,
     coeff_toRepresentation_apply, inv_inv, hσ]
 
-/-- **The weight relation.** If `τ ∈ Gal(ℚ^al/ℚ)` lifts complex conjugation along `ι₀`, then
-`μ^L + τ μ^L` is the weight. Since the weight is `Gal(ℚ^al/ℚ)`-invariant, `μ^L` satisfies the Serre
-relation `(σ - 1)(τ + 1) μ^L = 0`. -/
+/-- *The weight relation.* If $`\tau \in \operatorname{Gal}(\mathbb{Q}^{\mathrm{al}}/\mathbb{Q})`
+lifts complex conjugation along {lean}`ι₀`, then $`\mu^L + \tau \mu^L` is the weight. Since the
+weight is $`\operatorname{Gal}(\mathbb{Q}^{\mathrm{al}}/\mathbb{Q})`-invariant, $`\mu^L` satisfies
+the Serre relation $`(\sigma - 1)(\tau + 1) \mu^L = 0`. -/
 theorem universalCocharacter_add_dual_eq_weight {ι₀ : L →ₐ[ℚ] AlgebraicClosure ℚ}
     {τ : Field.absoluteGaloisGroup ℚ} (hτ : τ • ι₀ = conjEmbedding L ι₀) :
     universalCocharacter L ι₀ +
@@ -292,7 +316,8 @@ theorem universalCocharacter_add_dual_eq_weight {ι₀ : L →ₐ[ℚ] Algebraic
     coeff_toRepresentation_apply, inv_inv, hτ]
   exact coeff_add_coeff_conjEmbedding χ ι₀
 
-/-- The weight is fixed by the contragredient action of `Gal(ℚ^al/ℚ)`. -/
+/-- The weight is fixed by the contragredient action of
+$`\operatorname{Gal}(\mathbb{Q}^{\mathrm{al}}/\mathbb{Q})`. -/
 theorem dual_weight (σ : Field.absoluteGaloisGroup ℚ) :
     (characterSubrep L).toRepresentation.dual σ (weight L) = weight L := by
   ext χ
@@ -306,8 +331,9 @@ variable {M : Type*} [AddCommGroup M] [Module ℤ M]
   (ρ : Representation ℤ (Field.absoluteGaloisGroup ℚ) M)
   {ι₀ : L →ₐ[ℚ] AlgebraicClosure ℚ} {τ : Field.absoluteGaloisGroup ℚ} {μ : Module.Dual ℤ M}
 
-/-- Auxiliary construction for `lift`: the vector of `ℤ[E]` attached to `m : M` by a functional
-`μ`, whose coefficient at `σ • ι₀` is `μ(σ⁻¹ m)` for a choice of such `σ`. -/
+/-- Auxiliary construction for {forward}`lift`: the vector of $`\mathbb{Z}[E]` attached to $`m : M`
+by a functional {lean}`μ`, whose coefficient at $`\sigma \cdot \iota_0` is $`\mu(\sigma^{-1} m)` for
+a choice of such $`\sigma`. -/
 private noncomputable def liftAux (ι₀ : L →ₐ[ℚ] AlgebraicClosure ℚ) (μ : Module.Dual ℤ M) :
     M →ₗ[ℤ] ℤ[L →ₐ[ℚ] AlgebraicClosure ℚ] :=
   (coeffFunLinearEquiv ℤ).symm.toLinearMap ∘ₗ
@@ -315,7 +341,8 @@ private noncomputable def liftAux (ι₀ : L →ₐ[ℚ] AlgebraicClosure ℚ) (
       μ ∘ₗ ρ (MulAction.exists_smul_eq (Field.absoluteGaloisGroup ℚ) ι₀ φ).choose⁻¹
 
 omit [IsCMField L] in
-/-- The coefficient of `liftAux` at `φ`, in terms of the chosen element carrying `ι₀` to `φ`. -/
+/-- The coefficient of {name}`liftAux` at {lean}`φ`, in terms of the chosen element carrying
+{lean}`ι₀` to {lean}`φ`. -/
 private theorem liftAux_coeff (ι₀ : L →ₐ[ℚ] AlgebraicClosure ℚ) (μ : Module.Dual ℤ M) (m : M)
     (φ : L →ₐ[ℚ] AlgebraicClosure ℚ) :
     (liftAux ρ ι₀ μ m).coeff φ =
@@ -323,8 +350,9 @@ private theorem liftAux_coeff (ι₀ : L →ₐ[ℚ] AlgebraicClosure ℚ) (μ :
   simp [liftAux]
 
 omit [IsCMField L] in
-/-- If `μ` is fixed by the stabilizer of `ι₀`, the coefficient of `liftAux` at `σ • ι₀` is
-`μ(σ⁻¹ m)` for every `σ`, not only for the chosen one. -/
+/-- If {lean}`μ` is fixed by the stabilizer of {lean}`ι₀`, the coefficient of {name}`liftAux` at
+$`\sigma \cdot \iota_0` is $`\mu(\sigma^{-1} m)` for every {lean}`σ`, not only for the chosen one.
+-/
 private theorem coeff_liftAux (hstab : ∀ σ, σ • ι₀ = ι₀ → ρ.dual σ μ = μ)
     (σ : Field.absoluteGaloisGroup ℚ) (m : M) :
     (liftAux ρ ι₀ μ m).coeff (σ • ι₀) = μ (ρ σ⁻¹ m) := by
@@ -335,7 +363,7 @@ private theorem coeff_liftAux (hstab : ∀ σ, σ • ι₀ = ι₀ → ρ.dual 
   rw [liftAux_coeff, h]
 
 omit [IsCMField L] in
-/-- `liftAux` is equivariant. -/
+/-- {name}`liftAux` is equivariant. -/
 private theorem liftAux_apply (hstab : ∀ σ, σ • ι₀ = ι₀ → ρ.dual σ μ = μ)
     (g : Field.absoluteGaloisGroup ℚ) (m : M) :
     liftAux ρ ι₀ μ (ρ g m) = Representation.ofMulAction ℤ _ _ g (liftAux ρ ι₀ μ m) := by
@@ -343,9 +371,9 @@ private theorem liftAux_apply (hstab : ∀ σ, σ • ι₀ = ι₀ → ρ.dual 
   obtain ⟨σ, rfl⟩ := MulAction.exists_smul_eq (Field.absoluteGaloisGroup ℚ) ι₀ φ
   simp [Representation.coeff_ofMulAction, smul_smul, coeff_liftAux ρ hstab]
 
-/-- Under the Serre relation, `liftAux` takes values in the Serre character lattice: the pair of
-embeddings `σ • ι₀` and `σ • τ • ι₀` contributes `(μ + τ μ)(σ⁻¹ m)`, which the relation makes
-independent of `σ`. -/
+/-- Under the Serre relation, {name}`liftAux` takes values in the Serre character lattice: the pair
+of embeddings $`\sigma \cdot \iota_0` and $`\sigma \cdot \tau \cdot \iota_0` contributes
+$`(\mu + \tau \mu)(\sigma^{-1} m)`, which the relation makes independent of $`\sigma`. -/
 private theorem liftAux_mem (hτ : τ • ι₀ = conjEmbedding L ι₀)
     (hstab : ∀ σ, σ • ι₀ = ι₀ → ρ.dual σ μ = μ)
     (hrel : ∀ σ, ρ.dual σ (μ + ρ.dual τ μ) = μ + ρ.dual τ μ) (m : M) :
@@ -357,10 +385,11 @@ private theorem liftAux_mem (hτ : τ • ι₀ = conjEmbedding L ι₀)
   simpa [← hτ, smul_smul, coeff_liftAux ρ hstab] using h
 
 variable (ι₀ τ μ) in
-/-- **The map to the Serre character lattice** attached to a functional `μ` on an integral
-`Gal(ℚ^al/ℚ)`-representation `M` that is fixed by the stabilizer of `ι₀` and satisfies the Serre
-relation `(σ - 1)(τ + 1) μ = 0` for a lift `τ` of complex conjugation. Its value at `m` has
-coefficient `μ(σ⁻¹ m)` at `σ • ι₀`; see `coeff_lift`. -/
+/-- *The map to the Serre character lattice* attached to a functional {lean}`μ` on an integral
+$`\operatorname{Gal}(\mathbb{Q}^{\mathrm{al}}/\mathbb{Q})`-representation {lean}`M` that is fixed by
+the stabilizer of {lean}`ι₀` and satisfies the Serre relation $`(\sigma - 1)(\tau + 1) \mu = 0` for
+a lift {lean}`τ` of complex conjugation. Its value at $`m` has coefficient $`\mu(\sigma^{-1} m)` at
+$`\sigma \cdot \iota_0`; see {forward}`coeff_lift`. -/
 noncomputable def lift (hτ : τ • ι₀ = conjEmbedding L ι₀)
     (hstab : ∀ σ, σ • ι₀ = ι₀ → ρ.dual σ μ = μ)
     (hrel : ∀ σ, ρ.dual σ (μ + ρ.dual τ μ) = μ + ρ.dual τ μ) :
@@ -373,22 +402,23 @@ noncomputable def lift (hτ : τ • ι₀ = conjEmbedding L ι₀)
 variable (hτ : τ • ι₀ = conjEmbedding L ι₀) (hstab : ∀ σ, σ • ι₀ = ι₀ → ρ.dual σ μ = μ)
   (hrel : ∀ σ, ρ.dual σ (μ + ρ.dual τ μ) = μ + ρ.dual τ μ)
 
-/-- The coefficient of `lift` at the embedding `σ • ι₀` is `μ(σ⁻¹ m)`. -/
+/-- The coefficient of {name}`lift` at the embedding $`\sigma \cdot \iota_0` is
+$`\mu(\sigma^{-1} m)`. -/
 theorem coeff_lift (σ : Field.absoluteGaloisGroup ℚ) (m : M) :
     (lift ρ ι₀ τ μ hτ hstab hrel m).val.coeff (σ • ι₀) = μ (ρ σ⁻¹ m) :=
   coeff_liftAux ρ hstab σ m
 
-/-- **The universal property, existence.** `μ` factors through the universal cocharacter along
-`lift`. -/
+/-- *The universal property, existence.* {lean}`μ` factors through the universal cocharacter along
+{name}`lift`. -/
 @[simp]
 theorem universalCocharacter_comp_lift :
     universalCocharacter L ι₀ ∘ₗ (lift ρ ι₀ τ μ hτ hstab hrel).toLinearMap = μ := by
   ext m
   simpa using coeff_lift ρ hτ hstab hrel 1 m
 
-/-- **The universal property, uniqueness.** An equivariant map to the Serre character lattice is
-determined by its composite with the universal cocharacter, since `Gal(ℚ^al/ℚ)` acts transitively
-on the embeddings. -/
+/-- *The universal property, uniqueness.* An equivariant map to the Serre character lattice is
+determined by its composite with the universal cocharacter, since
+$`\operatorname{Gal}(\mathbb{Q}^{\mathrm{al}}/\mathbb{Q})` acts transitively on the embeddings. -/
 theorem eq_of_universalCocharacter_comp_eq
     {f g : ρ.IntertwiningMap (characterSubrep L).toRepresentation}
     (h : universalCocharacter L ι₀ ∘ₗ f.toLinearMap = universalCocharacter L ι₀ ∘ₗ g.toLinearMap) :
@@ -398,16 +428,16 @@ theorem eq_of_universalCocharacter_comp_eq
   obtain ⟨σ, rfl⟩ := MulAction.exists_smul_eq (Field.absoluteGaloisGroup ℚ) ι₀ φ
   simpa [Representation.IntertwiningMap.isIntertwining] using LinearMap.congr_fun h (ρ σ⁻¹ m)
 
-/-- The equivariant map `lift` is the only one whose composite with the universal cocharacter is
-`μ`. -/
+/-- The equivariant map {name}`lift` is the only one whose composite with the universal cocharacter
+is {lean}`μ`. -/
 theorem eq_lift (f : ρ.IntertwiningMap (characterSubrep L).toRepresentation)
     (hf : universalCocharacter L ι₀ ∘ₗ f.toLinearMap = μ) :
     f = lift ρ ι₀ τ μ hτ hstab hrel :=
   eq_of_universalCocharacter_comp_eq ρ <|
     hf.trans (universalCocharacter_comp_lift ρ hτ hstab hrel).symm
 
-/-- **The universal property, necessity.** The composite of the universal cocharacter with an
-equivariant map is fixed by the stabilizer of `ι₀`. -/
+/-- *The universal property, necessity.* The composite of the universal cocharacter with an
+equivariant map is fixed by the stabilizer of {lean}`ι₀`. -/
 theorem dual_universalCocharacter_comp_of_smul_eq
     (f : ρ.IntertwiningMap (characterSubrep L).toRepresentation)
     {σ : Field.absoluteGaloisGroup ℚ} (hσ : σ • ι₀ = ι₀) :
@@ -418,7 +448,7 @@ theorem dual_universalCocharacter_comp_of_smul_eq
   simp only [LinearMap.dualMap_apply', dual_universalCocharacter_of_smul_eq hσ] at h
   exact h.symm
 
-/-- **The universal property, necessity.** The composite of the universal cocharacter with an
+/-- *The universal property, necessity.* The composite of the universal cocharacter with an
 equivariant map satisfies the Serre relation. -/
 theorem dual_universalCocharacter_comp_add_dual
     (f : ρ.IntertwiningMap (characterSubrep L).toRepresentation)

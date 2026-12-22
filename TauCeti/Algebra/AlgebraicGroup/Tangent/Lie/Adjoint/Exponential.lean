@@ -22,86 +22,103 @@ import TauCeti.Algebra.Lie.AdjointAction.CentralizerFiltration
 import TauCeti.Algebra.Lie.Sl2.JacobsonMorozov
 import TauCeti.RepresentationTheory.Lie.AdNilpotent
 import TauCeti.RingTheory.Nilpotent.Log
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoint action of exponential points and subgroup realization of inner automorphisms
 
-Let `G = Spec H` be an affine group over a ring or field `k` with augmentation cotangent space
-`Bialgebra.CotangentSpace` and Lie algebra `𝔤 = Module.Dual k (Bialgebra.CotangentSpace k H)`.
-Because the differentiated adjoint representation is the Lie bracket
-(`Derivation.differential_adjointComodule`), the general comodule exponential formula
-(`TauCeti.Comodule.basePointsRepresentation_expPoint`) shows that whenever `x ∈ 𝔤` is
-`ad`-nilpotent and its left-invariant derivation on `H` is locally nilpotent, the rational point
-`exp x` acts on `𝔤` as `exp (ad x)` (and the one-parameter subgroup `exp (t x)` acts as
-`exp (t • ad x)`).
+Let $`G = \operatorname{Spec} H` be an affine group over a ring or field $`k` with augmentation
+cotangent space {name (full := TauCeti.Bialgebra.CotangentSpace)}`Bialgebra.CotangentSpace` and Lie
+algebra $`\mathfrak{g}`, the {name}`Module.Dual` over $`k` of
+{name (full := TauCeti.Bialgebra.CotangentSpace)}`Bialgebra.CotangentSpace` $`k` $`H`. Because the
+differentiated adjoint representation is the Lie bracket
+({name}`Derivation.differential_adjointComodule`), the general comodule exponential formula
+({name}`TauCeti.Comodule.basePointsRepresentation_expPoint`) shows that whenever
+$`x \in \mathfrak{g}` is {name}`LieAlgebra.ad`-nilpotent and its left-invariant derivation on $`H`
+is locally nilpotent, the rational point $`\exp x` acts on $`\mathfrak{g}` as
+$`\exp(\operatorname{ad}(x))` (and the one-parameter subgroup $`\exp(t(x))` acts as
+$`\exp(t \cdot ad(x))`).
 
-Over a field `k` of characteristic zero, local nilpotence of the left-invariant derivation on `H`
+Over a field $`k` of characteristic zero, local nilpotence of the left-invariant derivation on $`H`
 holds in two geometric settings, with no finite-dimensionality, finite-type, or
-algebraic-closedness assumption on `G`:
+algebraic-closedness assumption on $`G`:
 
-1. **Kostant's centralizer subgroup `expAdSubgroup k e` (for any affine group `G`).** Every
-   generator `y ∈ ker (ad e) ⊓ [e, 𝔤]` has the form `⁅e, z⁆` with `⁅e, ⁅e, z⁆⁆ = 0`, so its image in
-   every finite-dimensional representation of `𝔤` is nilpotent by Jacobson's lemma
-   (`LinearMap.isNilpotent_lie_of_lie_lie_eq_zero`), giving a locally nilpotent left-invariant
-   derivation on `H` without any Killing, finite-dimensional cotangent space, finite-type, or
-   algebraic-closedness assumption
-   (`TauCeti.exists_iterate_leftInvariantDerivation_eq_zero_of_mem_ker_inf_range`). Assuming
-   `Module.Finite k (Bialgebra.CotangentSpace k H)`, `expAdSubgroup k e` is realized inside any
-   closed subgroup whose Lie algebra contains `Lie(C_G(e))`, in particular `C_G(e)(k)`, lifting
-   Kostant's conjugacy of `sl₂` triples sharing `e` to rational points of `C_G(e)` and such closed
-   subgroups. When `G` is of finite type, this specializes to the connected centralizer
-   `C_G(e)°(k)`.
-2. **The inner automorphism group `Int(𝔤)` (when `𝔤` is Killing).** Every `ad`-nilpotent element
-   `x ∈ 𝔤` acts nilpotently on every finite-dimensional representation of `𝔤`
-   (`TauCeti.isNilpotent_apply_of_isNilpotent_ad`). Thus `x` induces a locally nilpotent
-   left-invariant derivation on `H`
-   (`TauCeti.exists_iterate_leftInvariantDerivation_cotangentDualLieEquiv_eq_zero`) and yields the
-   packaged exponential point `TauCeti.expAdPoint hx : G(k)` with no finite-type or
-   finite-dimensional cotangent space assumption. Assuming
-   `Module.Finite k (Bialgebra.CotangentSpace k H)`, `Int(𝔤)` is realized inside any closed subgroup
-   with full Lie algebra (and, under `Algebra.FiniteType k H`, inside `G(k)` with `expAdPoint hx`
-   acting as `exp (ad x)`). When `G` is of finite type, `expAdPoint hx` lands in `G°(k)` (and
-   `C_G(y)°(k)` when `⁅x, y⁆ = 0`), and `Int(𝔤)` is realized in `G°(k)`.
+1. *Kostant's centralizer subgroup $`\operatorname{expAdSubgroup}(k, e)` (for any affine group
+   $`G`).* Every generator $`y \in \ker(ad(e)) \sqcap [e, \mathfrak{g}]` has the form $`[e, z]` with
+   $`[e, [e, z]] = 0`, so its image in every finite-dimensional representation of $`\mathfrak{g}` is
+   nilpotent by Jacobson's lemma ({name}`LinearMap.isNilpotent_lie_of_lie_lie_eq_zero`), giving a
+   locally nilpotent left-invariant derivation on $`H` without any Killing, finite-dimensional
+   cotangent space, finite-type, or algebraic-closedness assumption
+   ({forward}`TauCeti.exists_iterate_leftInvariantDerivation_eq_zero_of_mem_ker_inf_range`).
+   Assuming {name}`Module.Finite` $`k`
+   ({name (full := TauCeti.Bialgebra.CotangentSpace)}`Bialgebra.CotangentSpace` $`k` $`H`),
+   $`\operatorname{expAdSubgroup}(k, e)` is realized inside any closed subgroup whose Lie algebra
+   contains $`\operatorname{Lie}(C_G(e))`, in particular $`C_G(e)(k)`, lifting Kostant's conjugacy
+   of $`sl_2` triples sharing $`e` to rational points of $`C_G(e)` and such closed subgroups. When
+   $`G` is of finite type, this specializes to the connected centralizer $`C_G(e)^\circ(k)`.
+2. *The inner automorphism group $`\operatorname{Int}(\mathfrak{g})` (when $`\mathfrak{g}` is
+   Killing).* Every {name}`LieAlgebra.ad`-nilpotent element $`x \in \mathfrak{g}` acts nilpotently
+   on every finite-dimensional representation of $`\mathfrak{g}`
+   ({name}`TauCeti.isNilpotent_apply_of_isNilpotent_ad`). Thus $`x` induces a locally nilpotent
+   left-invariant derivation on $`H`
+   ({forward}`TauCeti.exists_iterate_leftInvariantDerivation_cotangentDualLieEquiv_eq_zero`) and
+   yields the packaged exponential point {forward}`TauCeti.expAdPoint` $`hx` in $`G(k)` with no
+   finite-type or finite-dimensional cotangent space assumption. Assuming {name}`Module.Finite` $`k`
+   ({name (full := TauCeti.Bialgebra.CotangentSpace)}`Bialgebra.CotangentSpace` $`k` $`H`),
+   $`\operatorname{Int}(\mathfrak{g})` is realized inside any closed subgroup with full Lie algebra
+   (and, under {name}`Algebra.FiniteType` $`k` $`H`, inside $`G(k)` with
+   {forward (full := TauCeti.expAdPoint)}`expAdPoint` $`hx` acting as
+   $`\exp(\operatorname{ad}(x))`). When $`G` is of finite type,
+   {forward (full := TauCeti.expAdPoint)}`expAdPoint` $`hx` lands in $`G^\circ(k)` (and
+   $`C_G(y)^\circ(k)` when $`[x, y] = 0`), and $`\operatorname{Int}(\mathfrak{g})` is realized in
+   $`G^\circ(k)`.
 
 ## Main declarations
 
-* `TauCeti.basePointsRepresentation_adjoint_expPoint`,
-  `TauCeti.basePointsRepresentation_adjoint_expPoint_eq_expAd`, and
-  `TauCeti.basePointsRepresentation_adjoint_expPointAt`: when `x` is `ad`-nilpotent and its
-  left-invariant derivation is locally nilpotent, `exp x` and `exp (t x)` act on `𝔤` as
-  `IsNilpotent.exp (ad x)` (equivalently `TauCeti.expAd x`) and `IsNilpotent.exp (t • ad x)`.
-* `TauCeti.exists_iterate_leftInvariantDerivation_eq_zero_of_mem_ker_inf_range`,
-  `TauCeti.map_expAdSubgroup_le_map_quotientPointsSubgroup`, and
-  `TauCeti.exists_mem_quotientPointsSubgroup_basePointsRepresentation_eq_of_mem_expAdSubgroup`:
-  elements of `ker (ad e) ⊓ [e, 𝔤]` have locally nilpotent invariant vector fields, and (when the
-  cotangent space is finite-dimensional) `expAdSubgroup k e` is realized in any closed subgroup
-  whose Lie algebra contains `Lie(C_G(e))`.
-* `IsSl2Triple.exists_mem_quotientPointsSubgroup_basePointsRepresentation_e_eq_of_lieSubalgebra_le`:
-  **Kostant's conjugacy theorem at fixed `e`** in any closed subgroup containing `Lie(C_G(e))`
-  (when the cotangent space is finite-dimensional), specialized to `C_G(e)(k)` in
-  `IsSl2Triple.exists_mem_quotientPointsSubgroup_centralizerHopfIdeal_basePointsRepresentation_e_eq`
-  and (for finite-type `G`) to `C_G(e)°(k)` in
-  `IsSl2Triple.exists_mem_quotientPointsSubgroup_centralizer_identityComponent_eq`.
-* `TauCeti.exists_iterate_leftInvariantDerivation_cotangentDualLieEquiv_eq_zero`,
-  `TauCeti.intLieAlgebra_le_map_quotientPointsSubgroup`,
-  `TauCeti.exists_mem_quotientPointsSubgroup_basePointsRepresentation_eq_smul_of_mem_intLieAlgebra`,
-  `TauCeti.expAdPoint`, `TauCeti.expAdPoint_mem_identityComponent`,
-  `TauCeti.expAdPoint_mem_centralizer_identityComponent`,
-  `TauCeti.intLieAlgebra_le_range_basePointsRepresentation`, and
-  `TauCeti.intLieAlgebra_le_map_quotientPointsSubgroup_identityComponent`:
-  when `𝔤` is Killing, `ad`-nilpotent elements integrate to `G` (via `TauCeti.expAdPoint`, without
-  finite-type hypotheses), `Int(𝔤)` is realized by closed subgroups with full Lie algebra when the
-  cotangent space is finite-dimensional, and (when `G` is of finite type) `expAdPoint` and
-  `Int(𝔤)` land in `G°(k)`.
+* {forward}`TauCeti.basePointsRepresentation_adjoint_expPoint`,
+  {forward}`TauCeti.basePointsRepresentation_adjoint_expPoint_eq_expAd`, and
+  {forward}`TauCeti.basePointsRepresentation_adjoint_expPointAt`: when $`x` is
+  {name}`LieAlgebra.ad`-nilpotent and its left-invariant derivation is locally nilpotent, $`\exp x`
+  and $`\exp(t(x))` act on $`\mathfrak{g}` as {name}`IsNilpotent.exp` $`(\operatorname{ad}(x))`
+  (equivalently {name}`TauCeti.expAd` $`x`) and {name}`IsNilpotent.exp`
+  $`(t \cdot \operatorname{ad}(x))`.
+* {forward}`TauCeti.exists_iterate_leftInvariantDerivation_eq_zero_of_mem_ker_inf_range`,
+  {forward}`TauCeti.map_expAdSubgroup_le_map_quotientPointsSubgroup`, and
+  {forward}`TauCeti.exists_mem_quotientPointsSubgroup_basePointsRepresentation_eq_of_mem_expAdSubgroup`:
+  elements of $`\ker(ad(e)) \sqcap [e, \mathfrak{g}]` have locally nilpotent invariant vector
+  fields, and (when the cotangent space is finite-dimensional) $`\operatorname{expAdSubgroup}(k, e)`
+  is realized in any closed subgroup whose Lie algebra contains $`\operatorname{Lie}(C_G(e))`.
+* {forward}`IsSl2Triple.exists_mem_quotientPointsSubgroup_basePointsRepresentation_e_eq_of_lieSubalgebra_le`:
+  *Kostant's conjugacy theorem at fixed $`e`* in any closed subgroup containing
+  $`\operatorname{Lie}(C_G(e))` (when the cotangent space is finite-dimensional), specialized to
+  $`C_G(e)(k)` in
+  {forward}`IsSl2Triple.exists_mem_quotientPointsSubgroup_centralizerHopfIdeal_basePointsRepresentation_e_eq`
+  and (for finite-type $`G`) to $`C_G(e)^\circ(k)` in
+  {forward}`IsSl2Triple.exists_mem_quotientPointsSubgroup_centralizer_identityComponent_eq`.
+* {forward}`TauCeti.exists_iterate_leftInvariantDerivation_cotangentDualLieEquiv_eq_zero`,
+  {forward}`TauCeti.intLieAlgebra_le_map_quotientPointsSubgroup`,
+  {forward}`TauCeti.exists_mem_quotientPointsSubgroup_basePointsRepresentation_eq_smul_of_mem_intLieAlgebra`,
+  {forward}`TauCeti.expAdPoint`, {forward}`TauCeti.expAdPoint_mem_identityComponent`,
+  {forward}`TauCeti.expAdPoint_mem_centralizer_identityComponent`,
+  {forward}`TauCeti.intLieAlgebra_le_range_basePointsRepresentation`, and
+  {forward}`TauCeti.intLieAlgebra_le_map_quotientPointsSubgroup_identityComponent`: when
+  $`\mathfrak{g}` is Killing, {name}`LieAlgebra.ad`-nilpotent elements integrate to $`G` (via
+  {forward}`TauCeti.expAdPoint`, without finite-type hypotheses),
+  $`\operatorname{Int}(\mathfrak{g})` is realized by closed subgroups with full Lie algebra when the
+  cotangent space is finite-dimensional, and (when $`G` is of finite type)
+  {forward (full := TauCeti.expAdPoint)}`expAdPoint` and $`\operatorname{Int}(\mathfrak{g})` land in
+  $`G^\circ(k)`.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups* (2nd ed.), Springer GTM 126, §7.3.
+* A. Borel, _Linear Algebraic Groups_ (2nd ed.), Springer GTM 126, §7.3.
 * B. Kostant, *The principal three-dimensional subgroup and the Betti numbers of a complex simple
-  Lie group*, Amer. J. Math. **81** (1959), 973–1032, §3.
-* D. H. Collingwood and W. M. McGovern, *Nilpotent Orbits in Semisimple Lie Algebras*, Van
+  Lie group*, Amer. J. Math. *81* (1959), 973–1032, §3.
+* D. H. Collingwood and W. M. McGovern, _Nilpotent Orbits in Semisimple Lie Algebras_, Van
   Nostrand Reinhold, 1993, §3.4 and Theorem 3.4.10.
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 10 and 14.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 10 and 14.
 -/
 
 public section
@@ -112,8 +129,8 @@ namespace TauCeti.Comodule
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- **An `ad`-nilpotent element of a Killing Lie algebra acts nilpotently on every
-finite-dimensional comodule.** -/
+/-- *An {name}`LieAlgebra.ad`-nilpotent element of a Killing Lie algebra acts nilpotently on every
+finite-dimensional comodule.* -/
 theorem isNilpotent_differential_cotangentDualLieEquiv_of_isNilpotent_ad
     {k H M : Type*} [Field k] [CharZero k] [CommRing H] [Bialgebra k H]
     [LieAlgebra.IsKilling k (Module.Dual k (Bialgebra.CotangentSpace k H))]
@@ -145,8 +162,9 @@ section ModuleRat
 
 variable [Module ℚ (Module.Dual R (Bialgebra.CotangentSpace R H))]
 
-/-- **When an `ad`-nilpotent tangent vector `x` has locally nilpotent left-invariant derivation, its
-exponential one-parameter subgroup acts on `𝔤` as `exp (t • ad x)`.** -/
+/-- *When an {name}`LieAlgebra.ad`-nilpotent tangent vector {lean}`x` has locally nilpotent
+left-invariant derivation, its exponential one-parameter subgroup acts on $`\mathfrak{g}` as
+$`\exp(t \cdot ad(x))`.* -/
 theorem basePointsRepresentation_adjoint_expPointAt
     {x : Module.Dual R (Bialgebra.CotangentSpace R H)}
     (hd : ∀ a : H, ∃ n,
@@ -163,8 +181,9 @@ theorem basePointsRepresentation_adjoint_expPointAt
   rw [Comodule.basePointsRepresentation_expPointAt_of_isNilpotent _ hd hnil t,
     Derivation.cotangentDualLieEquiv_apply, differential_adjointComodule_cotangentLinearEquiv]
 
-/-- **When an `ad`-nilpotent tangent vector `x` has locally nilpotent left-invariant derivation, its
-exponential point acts on `𝔤` as `exp (ad x)`.** -/
+/-- *When an {name}`LieAlgebra.ad`-nilpotent tangent vector {lean}`x` has locally nilpotent
+left-invariant derivation, its exponential point acts on $`\mathfrak{g}` as
+$`\exp(\operatorname{ad}(x))`.* -/
 theorem basePointsRepresentation_adjoint_expPoint
     {x : Module.Dual R (Bialgebra.CotangentSpace R H)}
     (hd : ∀ a : H, ∃ n,
@@ -179,8 +198,9 @@ theorem basePointsRepresentation_adjoint_expPoint
 
 end ModuleRat
 
-/-- **When an `ad`-nilpotent tangent vector `x` has locally nilpotent left-invariant derivation, its
-exponential point acts on `𝔤` as `TauCeti.expAd x`.** -/
+/-- *When an {name}`LieAlgebra.ad`-nilpotent tangent vector {lean}`x` has locally nilpotent
+left-invariant derivation, its exponential point acts on $`\mathfrak{g}` as {name}`TauCeti.expAd`
+$`x`.* -/
 theorem basePointsRepresentation_adjoint_expPoint_eq_expAd
     [LieAlgebra ℚ (Module.Dual R (Bialgebra.CotangentSpace R H))]
     {x : Module.Dual R (Bialgebra.CotangentSpace R H)}
@@ -201,9 +221,9 @@ section KerInfRange
 
 variable {k : Type u} {H : Type v} [Field k] [CharZero k] [CommRing H] [HopfAlgebra k H]
 
-/-- **Every element of `ker (ad e) ⊓ [e, 𝔤]` has a locally nilpotent left-invariant derivation.**
-No Killing or reductivity hypothesis is required: Jacobson's lemma shows nilpotence on every
-finite-dimensional subcomodule of `H`. -/
+/-- *Every element of $`\ker(ad(e)) \sqcap [e, \mathfrak{g}]` has a locally nilpotent left-invariant
+derivation.* No Killing or reductivity hypothesis is required: Jacobson's lemma shows nilpotence on
+every finite-dimensional subcomodule of {lean}`H`. -/
 theorem exists_iterate_leftInvariantDerivation_eq_zero_of_mem_ker_inf_range
     {e y : Module.Dual k (Bialgebra.CotangentSpace k H)}
     (hy : y ∈ LinearMap.ker (LieAlgebra.ad k (Module.Dual k (Bialgebra.CotangentSpace k H)) e) ⊓
@@ -225,8 +245,8 @@ section ExpAdSubgroup
 variable {k : Type u} {H : Type u} [Field k] [CharZero k] [CommRing H] [HopfAlgebra k H]
   [Module.Finite k (Bialgebra.CotangentSpace k H)]
 
-/-- **Kostant's subgroup `expAdSubgroup k e` lies in the adjoint image of any closed subgroup whose
-Lie algebra contains `Lie(C_G(e))`.** -/
+/-- *Kostant's subgroup {lean}`expAdSubgroup k e` lies in the adjoint image of any closed subgroup
+whose Lie algebra contains $`\operatorname{Lie}(C_G(e))`.* -/
 theorem map_expAdSubgroup_le_map_quotientPointsSubgroup
     [LieAlgebra ℚ (Module.Dual k (Bialgebra.CotangentSpace k H))]
     (e : Module.Dual k (Bialgebra.CotangentSpace k H)) {J : HopfIdeal k H}
@@ -255,8 +275,8 @@ theorem map_expAdSubgroup_le_map_quotientPointsSubgroup
   refine LinearEquiv.ext fun z ↦ ?_
   simpa using basePointsRepresentation_adjoint_expPoint_eq_expAd hd hy z
 
-/-- **Kostant's subgroup `expAdSubgroup k e` is realized by rational points of any closed subgroup
-whose Lie algebra contains `Lie(C_G(e))`.** -/
+/-- *Kostant's subgroup {lean}`expAdSubgroup k e` is realized by rational points of any closed
+subgroup whose Lie algebra contains $`\operatorname{Lie}(C_G(e))`.* -/
 theorem exists_mem_quotientPointsSubgroup_basePointsRepresentation_eq_of_mem_expAdSubgroup
     [LieAlgebra ℚ (Module.Dual k (Bialgebra.CotangentSpace k H))]
     {e : Module.Dual k (Bialgebra.CotangentSpace k H)} {J : HopfIdeal k H}
@@ -281,8 +301,8 @@ section IsKilling
 
 variable {k : Type u} [Field k] [CharZero k]
 
-/-- **An `ad`-nilpotent element of a Killing tangent Lie algebra induces a locally nilpotent
-left-invariant derivation on `H`.** -/
+/-- *An {name}`LieAlgebra.ad`-nilpotent element of a Killing tangent Lie algebra induces a locally
+nilpotent left-invariant derivation on {lean}`H`.* -/
 theorem exists_iterate_leftInvariantDerivation_cotangentDualLieEquiv_eq_zero
     {H : Type v} [CommRing H] [HopfAlgebra k H]
     [LieAlgebra.IsKilling k (Module.Dual k (Bialgebra.CotangentSpace k H))]
@@ -297,8 +317,8 @@ theorem exists_iterate_leftInvariantDerivation_cotangentDualLieEquiv_eq_zero
   have : Module.Finite k N := hN
   exact Comodule.isNilpotent_differential_cotangentDualLieEquiv_of_isNilpotent_ad hx
 
-/-- **Every inner automorphism in `Int(𝔤)` lies in the adjoint image of any closed subgroup with
-full Lie algebra.** -/
+/-- *Every inner automorphism in $`\operatorname{Int}(\mathfrak{g})` lies in the adjoint image of
+any closed subgroup with full Lie algebra.* -/
 theorem intLieAlgebra_le_map_quotientPointsSubgroup
     {H : Type u} [CommRing H] [HopfAlgebra k H]
     [Module.Finite k (Bialgebra.CotangentSpace k H)]
@@ -322,8 +342,8 @@ theorem intLieAlgebra_le_map_quotientPointsSubgroup
   intro y
   simpa using basePointsRepresentation_adjoint_expPoint_eq_expAd hd hx y
 
-/-- **Every inner automorphism in `Int(𝔤)` is realized by a rational point of any closed subgroup
-with full Lie algebra.** -/
+/-- *Every inner automorphism in $`\operatorname{Int}(\mathfrak{g})` is realized by a rational point
+of any closed subgroup with full Lie algebra.* -/
 theorem exists_mem_quotientPointsSubgroup_basePointsRepresentation_eq_smul_of_mem_intLieAlgebra
     {H : Type u} [CommRing H] [HopfAlgebra k H]
     [Module.Finite k (Bialgebra.CotangentSpace k H)]
@@ -353,7 +373,8 @@ variable {k H : Type u} [Field k] [CharZero k] [CommRing H] [HopfAlgebra k H]
 local notation "𝔤" => Module.Dual k (Bialgebra.CotangentSpace k H)
 
 omit [Algebra.FiniteType k H] in
-/-- **The exponential `k`-point `exp x ∈ G(k)` attached to an `ad`-nilpotent element `x ∈ 𝔤`.** -/
+/-- *The exponential {lean}`k`-point $`\exp x \in G(k)` attached to an
+{name}`LieAlgebra.ad`-nilpotent element $`x \in \mathfrak{g}`.* -/
 noncomputable def expAdPoint {x : 𝔤} (hx : IsNilpotent (LieAlgebra.ad k 𝔤 x)) :
     WithConv (H →ₐ[k] k) :=
   letI : Algebra ℚ H := Algebra.compHom H (algebraMap ℚ k)
@@ -361,7 +382,8 @@ noncomputable def expAdPoint {x : 𝔤} (hx : IsNilpotent (LieAlgebra.ad k 𝔤 
     (exists_iterate_leftInvariantDerivation_cotangentDualLieEquiv_eq_zero hx))
 
 omit [Algebra.FiniteType k H] in
-/-- **`expAdPoint` unfolds to the Taylor exponential point of `cotangentDualLieEquiv x`.** -/
+/-- *{name}`expAdPoint` unfolds to the Taylor exponential point of
+$`\operatorname{cotangentDualLieEquiv}(x)`.* -/
 theorem expAdPoint_def {x : 𝔤} (hx : IsNilpotent (LieAlgebra.ad k 𝔤 x)) :
     expAdPoint (H := H) hx =
       let : Algebra ℚ H := Algebra.compHom H (algebraMap ℚ k)
@@ -370,7 +392,7 @@ theorem expAdPoint_def {x : 𝔤} (hx : IsNilpotent (LieAlgebra.ad k 𝔤 x)) :
   (rfl)
 
 omit [Algebra.FiniteType k H] in
-/-- **The exponential of `0 ∈ 𝔤` is the identity point of `G(k)`.** -/
+/-- *The exponential of $`0 \in \mathfrak{g}` is the identity point of $`G(k)`.* -/
 @[simp]
 theorem expAdPoint_zero (h0 : IsNilpotent (LieAlgebra.ad k 𝔤 (0 : 𝔤))) :
     expAdPoint (H := H) h0 = 1 := by
@@ -379,8 +401,8 @@ theorem expAdPoint_zero (h0 : IsNilpotent (LieAlgebra.ad k 𝔤 (0 : 𝔤))) :
   rfl
 
 omit [Algebra.FiniteType k H] in
-/-- **On any finite-dimensional comodule, `expAdPoint hx` acts by the operator exponential of its
-differentiated action.** -/
+/-- *On any finite-dimensional comodule, {lean}`expAdPoint hx` acts by the operator exponential of
+its differentiated action.* -/
 theorem Comodule.basePointsRepresentation_expAdPoint
     {M : Type v} [AddCommGroup M] [Module k M] [Module ℚ M] [FiniteDimensional k M]
     [Comodule k H M] {x : 𝔤} (hx : IsNilpotent (LieAlgebra.ad k 𝔤 x)) :
@@ -392,7 +414,8 @@ theorem Comodule.basePointsRepresentation_expAdPoint
     (exists_iterate_leftInvariantDerivation_cotangentDualLieEquiv_eq_zero hx)
     (Comodule.isNilpotent_differential_cotangentDualLieEquiv_of_isNilpotent_ad hx)
 
-/-- **The adjoint action of `expAdPoint hx` on `𝔤` is the operator exponential `exp (ad x)`.** -/
+/-- *The adjoint action of {lean}`expAdPoint hx` on $`\mathfrak{g}` is the operator exponential
+$`\exp(\operatorname{ad}(x))`.* -/
 @[simp]
 theorem basePointsRepresentation_expAdPoint {x : 𝔤} (hx : IsNilpotent (LieAlgebra.ad k 𝔤 x)) :
     Comodule.basePointsRepresentation (R := k) (H := H) 𝔤 (expAdPoint hx) =
@@ -402,7 +425,8 @@ theorem basePointsRepresentation_expAdPoint {x : 𝔤} (hx : IsNilpotent (LieAlg
   exact basePointsRepresentation_adjoint_expPoint
     (exists_iterate_leftInvariantDerivation_cotangentDualLieEquiv_eq_zero hx) hx
 
-/-- **Two `ad`-nilpotent elements have the same exponential point if and only if they are equal.**
+/-- *Two {name}`LieAlgebra.ad`-nilpotent elements have the same exponential point if and only if
+they are equal.*
 -/
 @[simp]
 theorem expAdPoint_eq_iff {x y : 𝔤} (hx : IsNilpotent (LieAlgebra.ad k 𝔤 x))
@@ -423,7 +447,8 @@ theorem expAdPoint_eq_iff {x y : 𝔤} (hx : IsNilpotent (LieAlgebra.ad k 𝔤 x
       congrArg (@IsNilpotent.log (Module.End k 𝔤) _ Algebra.toModule) had
   exact LieModule.IsFaithful.injective_toEnd (R := k) (L := 𝔤) (M := 𝔤) hlog
 
-/-- **The exponential point of an `ad`-nilpotent element is `1` if and only if the element is `0`.**
+/-- *The exponential point of an {name}`LieAlgebra.ad`-nilpotent element is $`1` if and only if the
+element is $`0`.*
 -/
 @[simp]
 theorem expAdPoint_eq_one_iff {x : 𝔤} (hx : IsNilpotent (LieAlgebra.ad k 𝔤 x)) :
@@ -431,8 +456,8 @@ theorem expAdPoint_eq_one_iff {x : 𝔤} (hx : IsNilpotent (LieAlgebra.ad k 𝔤
   rw [← expAdPoint_zero (k := k) (H := H) (by simp), expAdPoint_eq_iff]
 
 omit [Algebra.FiniteType k H] in
-/-- **If `x` lies in the Lie algebra of a closed subgroup `Spec (H / I)`, then `expAdPoint hx`
-lies in that subgroup's `k`-points.** -/
+/-- *If {lean}`x` lies in the Lie algebra of a closed subgroup $`\operatorname{Spec} (H / I)`, then
+{lean}`expAdPoint hx` lies in that subgroup's {lean}`k`-points.* -/
 theorem expAdPoint_mem_quotientPointsSubgroup (I : HopfIdeal k H)
     {x : 𝔤} (hx : IsNilpotent (LieAlgebra.ad k 𝔤 x))
     (hxI : Derivation.cotangentDualLieEquiv (R := k) (H := H) x ∈ I.lieSubalgebra (B := k)) :
@@ -442,7 +467,8 @@ theorem expAdPoint_mem_quotientPointsSubgroup (I : HopfIdeal k H)
   exact I.toConv_expPoint_mem_quotientPointsSubgroup hxI
     (exists_iterate_leftInvariantDerivation_cotangentDualLieEquiv_eq_zero hx)
 
-/-- **As a Lie automorphism, `expAdPoint hx` acts on `𝔤` by `expAd x`.** -/
+/-- *As a Lie automorphism, {lean}`expAdPoint hx` acts on $`\mathfrak{g}` by
+$`\operatorname{expAd}(x)`.* -/
 theorem basePointsAdjointLieEquiv_expAdPoint [LieAlgebra ℚ 𝔤]
     {x : 𝔤} (hx : IsNilpotent (LieAlgebra.ad k 𝔤 x)) :
     Derivation.basePointsAdjointLieEquiv (R := k) (H := H) (expAdPoint hx) =
@@ -453,7 +479,8 @@ theorem basePointsAdjointLieEquiv_expAdPoint [LieAlgebra ℚ 𝔤]
   congr!
   exact Subsingleton.elim _ _
 
-/-- **As a linear automorphism unit, `expAdPoint hx` acts on `𝔤` by `expAd x`.** -/
+/-- *As a linear automorphism unit, {lean}`expAdPoint hx` acts on $`\mathfrak{g}` by
+$`\operatorname{expAd}(x)`.* -/
 theorem toHomUnits_basePointsRepresentation_expAdPoint [LieAlgebra ℚ 𝔤]
     {x : 𝔤} (hx : IsNilpotent (LieAlgebra.ad k 𝔤 x)) :
     (Comodule.basePointsRepresentation (R := k) (H := H) 𝔤).toHomUnits (expAdPoint hx) =
@@ -465,7 +492,8 @@ theorem toHomUnits_basePointsRepresentation_expAdPoint [LieAlgebra ℚ 𝔤]
   congr!
   exact Subsingleton.elim _ _
 
-/-- **Every inner automorphism in `Int(𝔤)` is the adjoint action of a `k`-point of `G`.** -/
+/-- *Every inner automorphism in $`\operatorname{Int}(\mathfrak{g})` is the adjoint action of a
+{lean}`k`-point of $`G`.* -/
 theorem intLieAlgebra_le_range_basePointsRepresentation [LieAlgebra ℚ 𝔤] :
     intLieAlgebra k 𝔤 ≤
       (Comodule.basePointsRepresentation (R := k) (H := H) 𝔤).toHomUnits.range :=
@@ -482,7 +510,7 @@ variable {k : Type u} [Field k] [CharZero k]
 
 local notation "𝔤" => Module.Dual k (Bialgebra.CotangentSpace k H)
 
-/-- **`expAdPoint hx` lies in the identity component `G°(k)`.** -/
+/-- *{lean}`expAdPoint hx` lies in the identity component $`G^\circ(k)`.* -/
 theorem expAdPoint_mem_identityComponent {x : 𝔤} (hx : IsNilpotent (LieAlgebra.ad k 𝔤 x)) :
     expAdPoint (H := H.obj) hx ∈
       CommHopfAlgCat.quotientPointsSubgroup H.obj
@@ -492,7 +520,9 @@ theorem expAdPoint_mem_identityComponent {x : 𝔤} (hx : IsNilpotent (LieAlgebr
       rw [HopfIdeal.lieSubalgebra_identityComponentHopfIdeal_eq_top]
       exact LieSubalgebra.mem_top _)
 
-/-- **If `⁅x, y⁆ = 0`, `expAdPoint hx` lies in the connected centralizer `C_G(y)°(k)`.** -/
+/-- *If {lean}`⁅x, y⁆ = 0`, {lean}`expAdPoint hx` lies in the connected centralizer
+$`C_G(y)^\circ(k)`.*
+-/
 theorem expAdPoint_mem_centralizer_identityComponent {x y : 𝔤}
     (hx : IsNilpotent (LieAlgebra.ad k 𝔤 x)) (hxy : ⁅x, y⁆ = 0) :
     expAdPoint (H := H.obj) hx ∈
@@ -504,7 +534,8 @@ theorem expAdPoint_mem_centralizer_identityComponent {x y : 𝔤}
         mem_lieSubalgebra_centralizerHopfIdeal_iff, ← LieEquiv.map_lie, ← lie_skew, hxy, neg_zero,
         map_zero])
 
-/-- **Every inner automorphism in `Int(𝔤)` is the adjoint action of a point in `G°(k)`.** -/
+/-- *Every inner automorphism in $`\operatorname{Int}(\mathfrak{g})` is the adjoint action of a
+point in $`G^\circ(k)`.* -/
 theorem intLieAlgebra_le_map_quotientPointsSubgroup_identityComponent [LieAlgebra ℚ 𝔤] :
     intLieAlgebra k 𝔤 ≤
       (CommHopfAlgCat.quotientPointsSubgroup H.obj
@@ -515,7 +546,8 @@ theorem intLieAlgebra_le_map_quotientPointsSubgroup_identityComponent [LieAlgebr
     (HopfIdeal.lieSubalgebra_identityComponentHopfIdeal_eq_top (k := k) (H := H))
 
 omit [LieAlgebra.IsKilling k (Module.Dual k (Bialgebra.CotangentSpace k H))] in
-/-- **Kostant's subgroup `expAdSubgroup k e` is realized by rational points of `C_G(e)°`.** -/
+/-- *Kostant's subgroup {lean}`expAdSubgroup k e` is realized by rational points of
+$`C_G(e)^\circ`.* -/
 theorem map_expAdSubgroup_le_map_quotientPointsSubgroup_centralizer_identityComponent
     [LieAlgebra ℚ 𝔤] (e : 𝔤) :
     (expAdSubgroup k e).map
@@ -545,10 +577,11 @@ variable {k : Type u} {H : Type u} [Field k] [CharZero k] [CommRing H] [HopfAlge
   [Module.Finite k (Bialgebra.CotangentSpace k H)]
   {h e f h' f' : Module.Dual k (Bialgebra.CotangentSpace k H)}
 
-/-- **Kostant's conjugacy theorem at fixed `e` in any closed subgroup whose Lie algebra contains
-`Lie(C_G(e))`.** Two `sl₂` triples `(h, e, f)` and `(h', e, f')` in `Lie(G)` sharing `e` are
-conjugate by a rational point of `J`. Neither algebraic closedness of `k` nor a Killing hypothesis
-on `Lie(G)` is required. -/
+/-- *Kostant's conjugacy theorem at fixed {lean}`e` in any closed subgroup whose Lie algebra
+contains $`\operatorname{Lie}(C_G(e))`.* Two $`sl_2` triples $`(h, e, f)` and $`(h', e, f')` in
+$`\operatorname{Lie}(G)` sharing {lean}`e` are conjugate by a rational point of {lean}`J`. Neither
+algebraic closedness of {lean}`k` nor a Killing hypothesis on $`\operatorname{Lie}(G)` is required.
+-/
 theorem exists_mem_quotientPointsSubgroup_basePointsRepresentation_e_eq_of_lieSubalgebra_le
     (t : IsSl2Triple h e f) (t' : IsSl2Triple h' e f') {J : HopfIdeal k H}
     (hlie : (centralizerHopfIdeal H e).lieSubalgebra (B := k) ≤ J.lieSubalgebra (B := k)) :
@@ -564,9 +597,9 @@ theorem exists_mem_quotientPointsSubgroup_basePointsRepresentation_e_eq_of_lieSu
     exists_mem_quotientPointsSubgroup_basePointsRepresentation_eq_of_mem_expAdSubgroup hlie hφ
   exact ⟨g, hg, (hgx e).trans hφe, (hgx h).trans hφh, (hgx f).trans hφf⟩
 
-/-- **Kostant's conjugacy theorem at fixed `e` in `C_G(e)(k)`.** Over any field of characteristic
-zero, two `sl₂` triples `(h, e, f)` and `(h', e, f')` in `Lie(G)` sharing `e` are conjugate by a
-rational point of the centralizer `C_G(e)`. -/
+/-- *Kostant's conjugacy theorem at fixed {lean}`e` in $`C_G(e)(k)`.* Over any field of
+characteristic zero, two $`sl_2` triples $`(h, e, f)` and $`(h', e, f')` in $`\operatorname{Lie}(G)`
+sharing {lean}`e` are conjugate by a rational point of the centralizer $`C_G(e)`. -/
 theorem exists_mem_quotientPointsSubgroup_centralizerHopfIdeal_basePointsRepresentation_e_eq
     (t : IsSl2Triple h e f) (t' : IsSl2Triple h' e f') :
     ∃ g ∈ CommHopfAlgCat.quotientPointsSubgroup (_root_.CommHopfAlgCat.of k H)
@@ -579,10 +612,10 @@ theorem exists_mem_quotientPointsSubgroup_centralizerHopfIdeal_basePointsReprese
 
 end Subgroup
 
-/-- **Kostant's conjugacy theorem at fixed nilpositive element, in `C_G(e)°(k)`.** Over a
-field `k` of characteristic zero, if `G = Spec H` is of finite type, any two
-`sl₂` triples `(h, e, f)` and `(h', e, f')` in `Lie(G)` sharing `e` are conjugate by a rational
-point of the connected centralizer `C_G(e)°`. -/
+/-- *Kostant's conjugacy theorem at fixed nilpositive element, in $`C_G(e)^\circ(k)`.* Over a field
+{lean}`k` of characteristic zero, if $`G = \operatorname{Spec} H` is of finite type, any two $`sl_2`
+triples $`(h, e, f)` and $`(h', e, f')` in $`\operatorname{Lie}(G)` sharing {lean}`e` are conjugate
+by a rational point of the connected centralizer $`C_G(e)^\circ`. -/
 theorem exists_mem_quotientPointsSubgroup_centralizer_identityComponent_eq
     {k : Type u} [Field k] [CharZero k]
     {H : FiniteTypeCommHopfAlgCat.{u, u} k}

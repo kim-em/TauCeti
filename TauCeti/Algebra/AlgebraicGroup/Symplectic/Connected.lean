@@ -11,33 +11,36 @@ import TauCeti.Algebra.AlgebraicGroup.BaseChange.Naturality
 import TauCeti.Algebra.AlgebraicGroup.Connected.AlgebraicallyClosed
 import TauCeti.Algebra.AlgebraicGroup.Symplectic.RootSubgroup.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.EuclideanGeneration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric connectedness of the symplectic group
 
-The coordinate Hopf algebra of the standard symplectic group `Sp_{2m}` is geometrically connected
-over every field. The proof uses idempotents and algebraically closed points, avoiding an explicit
-presentation of the coordinate algebra as an integral domain.
+The coordinate Hopf algebra of the standard symplectic group $`\operatorname{Sp}_{2m}` is
+geometrically connected over every field. The proof uses idempotents and algebraically closed
+points, avoiding an explicit presentation of the coordinate algebra as an integral domain.
 
 The formal proof architecture is adapted from
-`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Connected`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Connected`.
 
 Over an algebraically closed extension, an idempotent in a finite-type coordinate algebra is
 constant once right translation by every rational point fixes it. Every standard symplectic root
 subgroup is connected to the identity by its parameter over the polynomial ring. The root-subgroup
-generation theorem for `Sp_{2m}` therefore makes every rational-point translation fix every
-idempotent. This argument includes rank zero, where the family of roots is empty and the
+generation theorem for $`\operatorname{Sp}_{2m}` therefore makes every rational-point translation
+fix every idempotent. This argument includes rank zero, where the family of roots is empty and the
 generation theorem still applies.
 
 ## Main declaration
 
-* `TauCeti.Symplectic.geometricallyConnectedCommHopfAlgProperty_coordinateHopfAlgebra`:
-  `Sp_{2m}` is geometrically connected.
+* {forward}`TauCeti.Symplectic.geometricallyConnectedCommHopfAlgProperty_coordinateHopfAlgebra`:
+  $`\operatorname{Sp}_{2m}` is geometrically connected.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §5.2.
-* J. E. Humphreys, *Linear Algebraic Groups*, §26.
+* R. W. Carter, _Simple Groups of Lie Type_, §5.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, §26.
 -/
 
 public section
@@ -119,7 +122,8 @@ private theorem rightTranslationAlgHom_eq_self
   have hg : E g ∈ P := by rw [hP]; exact Subgroup.mem_top _
   simpa only [MulEquiv.symm_apply_apply] using (mem_P _).mp hg
 
-/-- The coordinate Hopf algebra of `Sp_{2m}` is geometrically connected over every field. -/
+/-- The coordinate Hopf algebra of $`\operatorname{Sp}_{2m}` is geometrically connected over every
+field. -/
 theorem geometricallyConnectedCommHopfAlgProperty_coordinateHopfAlgebra
     (k : Type u) [Field k] (m : ℕ) :
     geometricallyConnectedCommHopfAlgProperty k (coordinateHopfAlgebra k m) := by

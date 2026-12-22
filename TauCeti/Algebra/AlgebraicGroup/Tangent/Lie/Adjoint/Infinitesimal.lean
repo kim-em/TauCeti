@@ -10,17 +10,19 @@ public import TauCeti.Algebra.AlgebraicGroup.Tangent.Naturality
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.CounitPoints
 import TauCeti.Algebra.DualNumber.Convolution
 
+set_option doc.verso true
+
 /-!
 # The infinitesimal adjoint action
 
 The differential of the adjoint representation is the adjoint representation of the Lie
-algebra. Concretely, the dual-number point associated to a tangent vector `d` acts on a
-constant tangent vector `e` by `e + ε[d,e]`. This identifies the convolution commutator
+algebra. Concretely, the dual-number point associated to a tangent vector $`d` acts on a
+constant tangent vector $`e` by $`e + \varepsilon[d,e]`. This identifies the convolution commutator
 with the infinitesimal change of the group adjoint action, over any commutative base ring.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §10.d, 10.18–10.23.
+* J. S. Milne, _Algebraic Groups_ (2017), §10.d, 10.18–10.23.
 -/
 
 public section
@@ -32,8 +34,8 @@ open TauCeti WithConv TrivSqZeroExt
 variable {R H B : Type*} [CommRing R] [CommRing H] [HopfAlgebra R H]
   [CommRing B] [Algebra R B]
 
-/-- The adjoint action of the dual-number point of `d` on the constant lift of `e`
-is `e + ε[d,e]`. Thus the differential of the group adjoint action is the Lie bracket. -/
+/-- The adjoint action of the dual-number point of {lean}`d` on the constant lift of {lean}`e`
+is $`e + \varepsilon[d,e]`. Thus the differential of the group adjoint action is the Lie bracket. -/
 -- Apply before the general adjoint and coefficient-map evaluation rules expand the input.
 @[simp↓]
 theorem adDerivation_dualNumber_apply

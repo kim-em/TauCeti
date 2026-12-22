@@ -9,30 +9,34 @@ public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.DiagonalTorus.Basic
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.StandardComodule
 public import TauCeti.Algebra.Coalgebra.Comodule.MonoidAlgebra.Character
 import all TauCeti.Algebra.AlgebraicGroup.SpecialLinear.StandardComodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The diagonal torus of `SL_{r+1}` on the standard representation
+# The diagonal torus of $`\operatorname{SL}_{r+1}` on the standard representation
 
-Restricted to the diagonal torus of `SL_{r+1}`, the standard representation is diagonal in the
-standard basis: the `a`-th basis vector has weight `ε_a`, the `a`-th standard weight
-`TauCeti.SpecialLinear.diagonalTorusWeight r a` in fundamental-weight coordinates. In terms of
-comodules, corestricting the standard comodule of `O(SL_{r+1})` along the coordinate morphism of
-the diagonal torus gives the diagonal comodule `TauCeti.Comodule.ofWeights` with these weights
-(`TauCeti.SpecialLinear.corestrict_standardComodule_diagonalTorusCoordinateMap_eq_ofWeights`).
+Restricted to the diagonal torus of $`\operatorname{SL}_{r+1}`, the standard representation is
+diagonal in the standard basis: the $`a`-th basis vector has weight $`\varepsilon_a`, the $`a`-th
+standard weight {forward_lean}`TauCeti.SpecialLinear.diagonalTorusWeight r a` in fundamental-weight
+coordinates. In terms of comodules, corestricting the standard comodule of
+$`O(\operatorname{SL}_{r+1})` along the coordinate morphism of the diagonal torus gives the diagonal
+comodule {name}`TauCeti.Comodule.ofWeights` with these weights
+({forward}`TauCeti.SpecialLinear.corestrict_standardComodule_diagonalTorusCoordinateMap_eq_ofWeights`).
 
 Over a field, the formal character of the standard representation is therefore the sum of the
-standard weights (`TauCeti.SpecialLinear.formalCharacter_standardComodule`). For `SL₂` the
-character lattice is free on the fundamental weight, the standard weights are that weight and its
-negative, and the formal character is `t + t⁻¹`
-(`TauCeti.SpecialLinear.formalCharacter_standardComodule_two`).
+standard weights ({forward}`TauCeti.SpecialLinear.formalCharacter_standardComodule`). For
+$`\operatorname{SL}_2` the character lattice is free on the fundamental weight, the standard weights
+are that weight and its negative, and the formal character is $`t + t^{-1}`
+({forward}`TauCeti.SpecialLinear.formalCharacter_standardComodule_two`).
 
 This is the input for computing the torus weights of the representations built from the standard
 one, such as its polynomial functions.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed. (2003), Part II, Chapter 1 (the
-  root datum and the weights of `SL_n`) and Chapter 5 (formal characters).
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed. (2003), Part II, Chapter 1 (the
+  root datum and the weights of $`\operatorname{SL}_n`) and Chapter 5 (formal characters).
 -/
 
 public section
@@ -43,10 +47,10 @@ universe u
 
 variable (r : ℕ) (R : Type u) [CommRing R]
 
-/-- **The standard representation of `SL_{r+1}` is diagonal on the diagonal torus.** Corestricting
-the standard comodule of `O(SL_{r+1})` along the coordinate morphism of the diagonal torus gives
-the comodule which is diagonal in the standard basis, the `a`-th basis vector having the standard
-weight `ε_a`. -/
+/-- *The standard representation of $`\operatorname{SL}_{r+1}` is diagonal on the diagonal torus.*
+Corestricting the standard comodule of $`O(\operatorname{SL}_{r+1})` along the coordinate morphism
+of the diagonal torus gives the comodule which is diagonal in the standard basis, the $`a`-th basis
+vector having the standard weight $`\varepsilon_a`. -/
 theorem corestrict_standardComodule_diagonalTorusCoordinateMap_eq_ofWeights :
     letI := standardComodule R (r + 1)
     Comodule.Corestrict (M := Fin (r + 1) → R) (diagonalTorusCoordinateMap r R).hom.toCoalgHom =
@@ -62,8 +66,8 @@ section Character
 
 variable (k : Type u) [Field k]
 
-/-- **The formal character of the standard representation of `SL_{r+1}`** on the diagonal torus
-is the sum of the standard weights `ε₀, …, ε_r`. -/
+/-- *The formal character of the standard representation of $`\operatorname{SL}_{r+1}`* on the
+diagonal torus is the sum of the standard weights $`\varepsilon_0, \ldots, \varepsilon_r`. -/
 theorem formalCharacter_standardComodule :
     letI := standardComodule k (r + 1)
     letI : Comodule k (MonoidAlgebra k (Multiplicative (ULift.{u} (Fin r) →₀ ℤ)))
@@ -74,9 +78,9 @@ theorem formalCharacter_standardComodule :
   rw [corestrict_standardComodule_diagonalTorusCoordinateMap_eq_ofWeights]
   exact Comodule.formalCharacter_ofWeights _ _
 
-/-- **The standard representation of `SL₂` has formal character `t + t⁻¹`**: on the diagonal
-torus `{diag(t, t⁻¹)}` its weights are the fundamental weight and its negative, each of
-multiplicity one. -/
+/-- *The standard representation of $`\operatorname{SL}_2` has formal character $`t + t^{-1}`*: on
+the diagonal torus $`\{\operatorname{diag}(t, t^{-1})\}` its weights are the fundamental weight and
+its negative, each of multiplicity one. -/
 theorem formalCharacter_standardComodule_two :
     letI := standardComodule k 2
     letI : Comodule k (MonoidAlgebra k (Multiplicative (ULift.{u} (Fin 1) →₀ ℤ))) (Fin 2 → k) :=

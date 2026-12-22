@@ -10,26 +10,30 @@ public import TauCeti.Algebra.AlgebraicGroup.Tangent.Adjoint
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Map
 import TauCeti.Algebra.AlgebraicGroup.Tangent.Conjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjoint action respects the Lie bracket
 
-`Derivation.adDerivation` conjugates a tangent vector by a point of the Hopf algebra.
-`Tangent.Adjoint` shows that this is an action by linear automorphisms; this file adds the
-Lie-bracket compatibility and bundles each `Ad g` as a Lie automorphism rather than merely
-an automorphism of the module. It also records that the Lie differential of conjugation by a
-rational point is the corresponding adjoint Lie automorphism.
+{name}`Derivation.adDerivation` conjugates a tangent vector by a point of the Hopf algebra.
+{module}`TauCeti.Algebra.AlgebraicGroup.Tangent.Adjoint` shows that this is an action by linear
+automorphisms; this file adds the Lie-bracket compatibility and bundles each $`\operatorname{Ad}(g)`
+as a Lie automorphism rather than merely an automorphism of the module. It also records that the Lie
+differential of conjugation by a rational point is the corresponding adjoint Lie automorphism.
 
-It is kept out of `Tangent.Adjoint` so that the non-Lie tangent aggregator does not re-export
-the Lie-algebra structure.
+It is kept out of {module}`TauCeti.Algebra.AlgebraicGroup.Tangent.Adjoint` so that the non-Lie
+tangent aggregator does not re-export the Lie-algebra structure.
 
 ## Main results
 
-* `Derivation.adDerivation_lie`: `Ad g ⁅d₁, d₂⁆ = ⁅Ad g d₁, Ad g d₂⁆`.
-* `Derivation.adDerivationLieEquiv`: the adjoint action on counit-valued derivations,
+* {forward}`Derivation.adDerivation_lie`:
+  $`\operatorname{Ad}(g)[d_1, d_2] = [\operatorname{Ad}(g)(d_1), \operatorname{Ad}(g)(d_2)]`.
+* {forward}`Derivation.adDerivationLieEquiv`: the adjoint action on counit-valued derivations,
   bundled as a Lie automorphism.
-* `TauCeti.derivationCompLieHom_pointConjugationBialgEquiv`: the Lie differential of conjugation
-  by a rational point is `Derivation.adDerivationLieEquiv`.
+* {forward}`TauCeti.derivationCompLieHom_pointConjugationBialgEquiv`: the Lie differential of
+  conjugation by a rational point is {forward}`Derivation.adDerivationLieEquiv`.
 -/
 
 public section
@@ -47,9 +51,9 @@ variable {R A B : Type*} [CommSemiring R] [CommSemiring A] [HopfAlgebra R A]
   [CommRing B] [Algebra R B]
 
 variable (B) in
-/-- **The adjoint action is by Lie automorphisms.** `Ad g` is conjugation `g ⋆ · ⋆ g⁻¹` in the
-convolution ring, and conjugation by a unit preserves the commutator, so it respects the
-bracket of tangent vectors. -/
+/-- *The adjoint action is by Lie automorphisms.* $`\operatorname{Ad}(g)` is conjugation
+$`g \star \cdot \star g^{-1}` in the convolution ring, and conjugation by a unit preserves the
+commutator, so it respects the bracket of tangent vectors. -/
 @[simp]
 theorem adDerivation_lie (g : WithConv (A →ₐ[R] Bialgebra.CounitAlgebra R A B))
     (d₁ d₂ : Derivation R A (Bialgebra.CounitAlgebra R A B)) :
@@ -110,7 +114,7 @@ theorem adDerivationLieEquiv_apply
   simp only [LinearMap.GeneralLinearGroup.coe_toLinearEquiv,
     Representation.asGroupHom_apply, adRepresentation_apply]
 
-/-- **The Lie differential of conjugation by a rational point is the adjoint Lie automorphism.** -/
+/-- *The Lie differential of conjugation by a rational point is the adjoint Lie automorphism.* -/
 theorem _root_.TauCeti.derivationCompLieHom_pointConjugationBialgEquiv
     (g : WithConv (A →ₐ[R] R)) :
     derivationCompLieHom (B := B) (HopfAlgebra.pointConjugationBialgEquiv g).toBialgHom =

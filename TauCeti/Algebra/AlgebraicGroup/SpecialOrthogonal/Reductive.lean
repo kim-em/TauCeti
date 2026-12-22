@@ -13,13 +13,17 @@ import TauCeti.Algebra.AlgebraicGroup.SpecialOrthogonal.Torus
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Faithful
 import TauCeti.Algebra.AlgebraicGroup.SpecialOrthogonal.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.SpecialOrthogonal.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reductivity of the special orthogonal groups
 
-Let `SOₙ` be the special orthogonal group of the standard symmetric form over a field of
-characteristic different from two. In dimension at least three, every normal smooth unipotent
-closed subgroup of `SOₙ` is trivial. Equivalently, its unipotent radical is trivial.
+Let $`\operatorname{SO}_n` be the special orthogonal group of the standard symmetric form over a
+field of characteristic different from two. In dimension at least three, every normal smooth
+unipotent closed subgroup of $`\operatorname{SO}_n` is trivial. Equivalently, its unipotent radical
+is trivial.
 
 The standard representation supplies the decisive input. It is faithful in every dimension and
 simple in dimension at least three, hence completely reducible. The general normal-invariants
@@ -31,35 +35,39 @@ reductivity follows in dimension at least three. Together with the dimension-zer
 dimension-one cases, where the group is special linear, and the dimension-two case, where it is a
 torus, this makes every standard special orthogonal group reductive away from characteristic two.
 
-Here `SOₙ` is the determinant-one group of the standard symmetric bilinear form, and in
-characteristic two and rank at least two it is not the special orthogonal group of a nondegenerate
-quadratic form. In rank two it is not even smooth over a field of characteristic two: on its
-coordinate ring the function `x₀₀ + x₀₁ + 1` squares to zero, because `x₀₀² + x₀₁² = 1`, and it is
-not zero, because it takes the value `ε` at the point `diag(1 + ε, 1 + ε)` over the dual numbers. So
-the coordinate ring is not reduced, the scheme is not smooth, and it is neither a torus nor
-reductive. Its points also contain the additive group, through `a ↦ [[1 + a, a], [a, 1 + a]]`.
-Nothing is claimed here in rank at least three. For a nondegenerate quadratic form `q` of positive
-even rank, the special orthogonal group is the kernel of the Dickson invariant on `O(q)` (Conrad,
-Definition C.2.10); it is the kernel of the determinant on `O(q)` when `2` is invertible, whereas in
-characteristic two the determinant is trivial on `O(q)` (Conrad, Corollary C.3.2).
+Here $`\operatorname{SO}_n` is the determinant-one group of the standard symmetric bilinear form,
+and in characteristic two and rank at least two it is not the special orthogonal group of a
+nondegenerate quadratic form. In rank two it is not even smooth over a field of characteristic two:
+on its coordinate ring the function $`x_{00} + x_{01} + 1` squares to zero, because
+$`x_{00}^2 + x_{01}^2 = 1`, and it is not zero, because it takes the value $`\varepsilon` at the
+point $`\operatorname{diag}(1 + \varepsilon, 1 + \varepsilon)` over the dual numbers. So the
+coordinate ring is not reduced, the scheme is not smooth, and it is neither a torus nor reductive.
+Its points also contain the additive group, through $`a \mapsto [[1 + a, a], [a, 1 + a]]`. Nothing
+is claimed here in rank at least three. For a nondegenerate quadratic form $`q` of positive even
+rank, the special orthogonal group is the kernel of the Dickson invariant on $`O(q)` (Conrad,
+Definition C.2.10); it is the kernel of the determinant on $`O(q)` when $`2` is invertible, whereas
+in characteristic two the determinant is trivial on $`O(q)` (Conrad, Corollary C.3.2).
 
 ## Main declarations
 
-* `TauCeti.SpecialOrthogonal.eq_augmentation_of_isNormal_of_smoothUnipotent_of_three_le`:
-  every normal smooth unipotent closed subgroup of `SOₙ` is trivial when `3 ≤ n`.
-* `TauCeti.SpecialOrthogonal.reductiveCommHopfAlgProperty_iff_geometricallyConnected_of_three_le`:
-  in these dimensions and characteristics, `SOₙ` is reductive exactly when it is geometrically
-  connected.
-* `TauCeti.SpecialOrthogonal.reductiveCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra`: `SOₙ`
-  is reductive in every dimension, over every field of characteristic different from two.
+* {forward}`TauCeti.SpecialOrthogonal.eq_augmentation_of_isNormal_of_smoothUnipotent_of_three_le`:
+  every normal smooth unipotent closed subgroup of $`\operatorname{SO}_n` is trivial when
+  $`3 \le n`.
+* {forward}`TauCeti.SpecialOrthogonal.reductiveCommHopfAlgProperty_iff_geometricallyConnected_of_three_le`:
+  in these dimensions and characteristics, $`\operatorname{SO}_n` is reductive exactly when it is
+  geometrically connected.
+* {forward}`TauCeti.SpecialOrthogonal.reductiveCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra`:
+  $`\operatorname{SO}_n` is reductive in every dimension, over every field of characteristic
+  different from two.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§ 4.a, 19.b, and 21.
-* T. A. Springer, *Linear Algebraic Groups*, §§ 2.2, 2.4, and Chapter 8.
-* B. Conrad, *Reductive group schemes*, in *Autour des schémas en groupes I*, Panoramas et Synthèses
+* J. S. Milne, _Algebraic Groups_ (2017), §§ 4.a, 19.b, and 21.
+* T. A. Springer, _Linear Algebraic Groups_, §§ 2.2, 2.4, and Chapter 8.
+* B. Conrad, _Reductive group schemes_, in _Autour des schémas en groupes I_, Panoramas et Synthèses
   42–43 (2014), Appendix C, Definition C.2.10 and Corollary C.3.2.
-* Formal proof architecture: `TauCeti.Algebra.AlgebraicGroup.Symplectic.Reductive.Basic`.
+* Formal proof architecture:
+  {module -checked}`TauCeti.Algebra.AlgebraicGroup.Symplectic.Reductive.Basic`.
 -/
 
 public section
@@ -81,15 +89,15 @@ private noncomputable def coordinateHopfAlgebraFiniteTypeObjIso
     coordinateHopfAlgebra R n ≅ (finiteTypeCoordinateHopfAlgebra R n).obj :=
   eqToIso (finiteTypeCoordinateHopfAlgebra_obj R n).symm
 
-/-- **Every normal smooth unipotent closed subgroup of `SOₙ` is trivial in dimension at least
-three**, over an algebraically closed field of characteristic different from two.
+/-- *Every normal smooth unipotent closed subgroup of $`\operatorname{SO}_n` is trivial in dimension
+at least three*, over an algebraically closed field of characteristic different from two.
 
 The conclusion is contravariant: the defining Hopf ideal of the subgroup is the augmentation
 ideal of the special-orthogonal coordinate algebra.
 The theorem makes no claim in characteristic two, where this scheme, the determinant-one group of
 the standard symmetric bilinear form, is not the special orthogonal group of a nondegenerate
 quadratic form. Whether the conclusion persists there is not addressed: the rank-two example of the
-module docstring lies outside the range `3 ≤ n`. -/
+module docstring lies outside the range $`3 \le n`. -/
 theorem eq_augmentation_of_isNormal_of_smoothUnipotent_of_three_le
     (k : Type u) [Field k] [IsAlgClosed k] [NeZero (2 : k)] (n : Nat) (hn : 3 ≤ n)
     (I : HopfIdeal k (finiteTypeCoordinateHopfAlgebra k n)) (hI : I.IsNormal)
@@ -113,15 +121,15 @@ theorem eq_augmentation_of_isNormal_of_smoothUnipotent_of_three_le
       (isCompletelyReducible_standardComodule_of_three_le k n hn)
       (isFaithful_standardComodule k n) I hI hU
 
-/-- **In dimension at least three and characteristic different from two, `SOₙ` is reductive
-if and only if it is geometrically connected.**
+/-- *In dimension at least three and characteristic different from two, $`\operatorname{SO}_n` is
+reductive if and only if it is geometrically connected.*
 
 Smoothness and triviality of every normal smooth unipotent subgroup of the geometric fibre are
 automatic under these hypotheses, so geometric connectedness is the only remaining condition.
 The theorem makes no claim in characteristic two, where this scheme, the determinant-one group of
 the standard symmetric bilinear form, is not the special orthogonal group of a nondegenerate
 quadratic form. Whether the conclusion persists there is not addressed: the rank-two example of the
-module docstring lies outside the range `3 ≤ n`. -/
+module docstring lies outside the range $`3 \le n`. -/
 theorem reductiveCommHopfAlgProperty_iff_geometricallyConnected_of_three_le
     (k : Type u) [Field k] [NeZero (2 : k)] (n : Nat) (hn : 3 ≤ n) :
     reductiveCommHopfAlgProperty k (finiteTypeCoordinateHopfAlgebra k n) ↔
@@ -148,7 +156,7 @@ theorem reductiveCommHopfAlgProperty_iff_geometricallyConnected_of_three_le
     exact eq_augmentation_of_isNormal_of_smoothUnipotent_of_three_le
       (AlgebraicClosure k) n hn I hI hU
 
-/-- **Every standard special orthogonal group is reductive**, over every field of characteristic
+/-- *Every standard special orthogonal group is reductive*, over every field of characteristic
 different from two.
 
 The dimension-zero and dimension-one groups are special linear, the dimension-two group is a

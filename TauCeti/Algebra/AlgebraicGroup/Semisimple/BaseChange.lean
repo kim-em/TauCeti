@@ -9,6 +9,9 @@ public import TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.Semisimple
 import TauCeti.Algebra.AlgebraicGroup.Connected.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.Smooth.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semisimplicity under extension of the base field
@@ -19,29 +22,29 @@ closed, the extension may be transcendental or inseparable, and the group need n
 particular, one can establish semisimplicity on a split model over an extension and descend to
 the original group.
 
-A group `G` over `k` is semisimple when it is smooth and geometrically connected and the solvable
-radical of `G` over `AlgebraicClosure k` is trivial. Smoothness and geometric connectedness are
-insensitive to field extension. For an extension `K / k`, the field `AlgebraicClosure K` is an
-extension of `AlgebraicClosure k`, which is perfect, and the solvable radical commutes with
-every extension of a perfect field
-(`TauCeti.FiniteTypeCommHopfAlgCat.IsRadicalFamily.baseChangeHopfIdeal_eq_of_perfectField`). So
-the solvable radical over `AlgebraicClosure K` is trivial exactly when the solvable radical over
-`AlgebraicClosure k` is. The solvable radical over the ground field itself need not commute with
-an inseparable extension; semisimplicity is a condition on the geometric fibre, which is why it
-does.
+A group $`G` over $`k` is semisimple when it is smooth and geometrically connected and the solvable
+radical of $`G` over {name}`AlgebraicClosure` of $`k` is trivial. Smoothness and geometric
+connectedness are insensitive to field extension. For an extension $`K / k`, the field
+{name}`AlgebraicClosure` of $`K` is an extension of $`\operatorname{AlgebraicClosure}(k)`, which is
+perfect, and the solvable radical commutes with every extension of a perfect field
+({name}`TauCeti.FiniteTypeCommHopfAlgCat.IsRadicalFamily.baseChangeHopfIdeal_eq_of_perfectField`).
+So the solvable radical over {name}`AlgebraicClosure` of $`K` is trivial exactly when the solvable
+radical over $`\operatorname{AlgebraicClosure}(k)` is. The solvable radical over the ground field
+itself need not commute with an inseparable extension; semisimplicity is a condition on the
+geometric fibre, which is why it does.
 
 ## Main declarations
 
-* `TauCeti.semisimpleCommHopfAlgProperty.baseChange_iff`: a finite-type affine group is semisimple
-  exactly when it becomes semisimple after a field extension.
-* `TauCeti.semisimpleCommHopfAlgProperty.baseChange`: preservation of semisimplicity.
-* `TauCeti.semisimpleCommHopfAlgProperty.of_baseChange`: descent of semisimplicity.
+* {forward}`TauCeti.semisimpleCommHopfAlgProperty.baseChange_iff`: a finite-type affine group is
+  semisimple exactly when it becomes semisimple after a field extension.
+* {forward}`TauCeti.semisimpleCommHopfAlgProperty.baseChange`: preservation of semisimplicity.
+* {forward}`TauCeti.semisimpleCommHopfAlgProperty.of_baseChange`: descent of semisimplicity.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Definitions 6.44–6.46 and Chapter 19 (Proposition 19.1
+* J. S. Milne, _Algebraic Groups_ (2017), Definitions 6.44–6.46 and Chapter 19 (Proposition 19.1
   for the solvable radical under separable extensions).
-* A. Borel, *Linear Algebraic Groups*, §11.21.
+* A. Borel, _Linear Algebraic Groups_, §11.21.
 -/
 
 public section
@@ -55,7 +58,7 @@ variable {H : FiniteTypeCommHopfAlgCat.{u, u} k}
 
 -- The defining simp lemma `semisimpleCommHopfAlgProperty_iff` already expands the left-hand side,
 -- so adding this equivalence to the simp set would violate simpNF.
-/-- **Semisimplicity is invariant under every field extension.** A finite-type affine group over
+/-- *Semisimplicity is invariant under every field extension.* A finite-type affine group over
 a field is semisimple exactly when it becomes semisimple after a field extension, which may be
 transcendental or inseparable. -/
 theorem baseChange_iff (H : FiniteTypeCommHopfAlgCat.{u, u} k) :

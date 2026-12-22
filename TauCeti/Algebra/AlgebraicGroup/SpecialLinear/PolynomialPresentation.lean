@@ -6,33 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The polynomial presentation of the special linear coordinate algebra
 
-The coordinate algebra of `SLₙ` is canonically `R[Xᵢⱼ] / (det X - 1)`. This identifies the
-existing determinant-kernel quotient of `O(GLₙ)` with a polynomial quotient, removing the
-determinant localization. The equivalence sends each generic matrix entry to the corresponding
-polynomial class; its inverse evaluates polynomials at the generic matrix of `SLₙ`.
+The coordinate algebra of $`\operatorname{SL}_n` is canonically $`R[X_{ij}] / (\det X - 1)`. This
+identifies the existing determinant-kernel quotient of $`O(\operatorname{GL}_n)` with a polynomial
+quotient, removing the determinant localization. The equivalence sends each generic matrix entry to
+the corresponding polynomial class; its inverse evaluates polynomials at the generic matrix of
+$`\operatorname{SL}_n`.
 
-The construction works over every commutative ring, including the zero ring, and in every
-rank, including zero. It uses the algebra-valued points equivalence: the generic matrix in
-the polynomial quotient has determinant one, so it gives a point of the existing `SLₙ`
-coordinate Hopf algebra. The two inverse identities follow on the matrix entries, which
-generate that algebra.
+The construction works over every commutative ring, including the zero ring, and in every rank,
+including zero. It uses the algebra-valued points equivalence: the generic matrix in the polynomial
+quotient has determinant one, so it gives a point of the existing $`\operatorname{SL}_n` coordinate
+Hopf algebra. The two inverse identities follow on the matrix entries, which generate that algebra.
 
 ## Main declarations
 
-* `TauCeti.SpecialLinear.polynomialPresentation`: the polynomial presentation of `O(SLₙ)`.
-* `TauCeti.SpecialLinear.polynomialPresentation_genericMatrix`: its value on a matrix entry.
-* `TauCeti.SpecialLinear.polynomialPresentation_symm_mk`: its inverse on a polynomial class.
+* {forward}`TauCeti.SpecialLinear.polynomialPresentation`: the polynomial presentation of
+  $`O(\operatorname{SL}_n)`.
+* {forward}`TauCeti.SpecialLinear.polynomialPresentation_genericMatrix`: its value on a matrix
+  entry.
+* {forward}`TauCeti.SpecialLinear.polynomialPresentation_symm_mk`: its inverse on a polynomial
+  class.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §2.a, the matrix-group coordinate descriptions.
+* J. S. Milne, _Algebraic Groups_ (2017), §2.a, the matrix-group coordinate descriptions.
 
-The construction uses `TauCeti.SpecialLinear.pointsMulEquiv` and the generic-entry generation
-theorem `TauCeti.SpecialLinear.adjoin_range_map_genericMatrix`.
+The construction uses {name}`TauCeti.SpecialLinear.pointsMulEquiv` and the generic-entry generation
+theorem {name}`TauCeti.SpecialLinear.adjoin_range_map_genericMatrix`.
 -/
 
 public section
@@ -106,8 +112,8 @@ private theorem toPolynomialQuotient_comp_fromPolynomialQuotient :
   simp only [AlgHom.comp_apply, Ideal.Quotient.mkₐ_eq_mk, AlgHom.id_apply]
   rw [fromPolynomialQuotient_mk, MvPolynomial.aeval_X, toPolynomialQuotient_genericMatrix]
 
-/-- The coordinate algebra of `SLₙ` is the polynomial algebra on its matrix entries modulo
-the single relation `det X = 1`, over any commutative ring and in every rank. -/
+/-- The coordinate algebra of $`\operatorname{SL}_n` is the polynomial algebra on its matrix entries
+modulo the single relation $`\det X = 1`, over any commutative ring and in every rank. -/
 noncomputable def polynomialPresentation :
     coordinateHopfAlgebra R n ≃ₐ[R]
       MvPolynomial (Fin n × Fin n) R ⧸
@@ -127,7 +133,7 @@ theorem polynomialPresentation_genericMatrix (i j : Fin n) :
   toPolynomialQuotient_genericMatrix R n i j
 
 /-- The inverse polynomial presentation evaluates a representative at the generic matrix
-of `SLₙ`. -/
+of $`\operatorname{SL}_n`. -/
 @[simp]
 theorem polynomialPresentation_symm_mk (p : MvPolynomial (Fin n × Fin n) R) :
     (polynomialPresentation R n).symm (Ideal.Quotient.mk _ p) =

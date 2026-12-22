@@ -8,39 +8,43 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Augmentation
 public import TauCeti.Algebra.AlgebraicGroup.Isogeny.Basic
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Center.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite flatness of the center of the special linear group
 
-For a positive integer `n`, the center of `SLₙ` is the finite diagonalizable group `μₙ`.
-The preceding center calculation identifies its coordinate Hopf algebra with the group algebra
-`k[Multiplicative (ZMod n)]`. The standard group-algebra basis therefore makes this coordinate
-ring finite free of rank `n` over `k`.
+For a positive integer $`n`, the center of $`\operatorname{SL}_n` is the finite diagonalizable group
+$`\mu_n`. The preceding center calculation identifies its coordinate Hopf algebra with the group
+algebra $`k[\operatorname{Multiplicative}(\operatorname{ZMod}(n))]`. The standard group-algebra
+basis therefore makes this coordinate ring finite free of rank $`n` over $`k`.
 
 This file transports the standard group-algebra basis across
-`SpecialLinear.centerCoordinateIsoGroupAlgebra` to the represented center of `SLₙ`. It follows
-that the center coordinate ring is finite free and faithfully flat of rank `n`. In particular,
-the structure morphism from that center to the trivial group is a central isogeny. This is the
-finite-kernel input for the standard central isogeny from `SLₙ` to its adjoint form.
+{name (full := TauCeti.SpecialLinear.centerCoordinateIsoGroupAlgebra)}`SpecialLinear.centerCoordinateIsoGroupAlgebra`
+to the represented center of $`\operatorname{SL}_n`. It follows that the center coordinate ring is
+finite free and faithfully flat of rank $`n`. In particular, the structure morphism from that center
+to the trivial group is a central isogeny. This is the finite-kernel input for the standard central
+isogeny from $`\operatorname{SL}_n` to its adjoint form.
 
-No reducedness or smoothness assertion is made: when the characteristic divides `n`, `μₙ` is
+No reducedness or smoothness assertion is made: when the characteristic divides $`n`, $`\mu_n` is
 finite flat but nonreduced, exactly as the group-scheme statement requires.
 
 ## Main declarations
 
-* `TauCeti.SpecialLinear.moduleFinite_centerCoordinate`: the represented center of `SLₙ` is
-  finite over the ground field.
-* `TauCeti.SpecialLinear.moduleFaithfullyFlat_centerCoordinate`: it is faithfully flat.
-* `TauCeti.SpecialLinear.finrank_centerCoordinate`: its rank is `n`.
-* `TauCeti.SpecialLinear.centerDefiningIdeal_ne_augmentation`: for `1 < n`, the scheme-theoretic
-  center `Z(SLₙ) = μₙ` is nontrivial over every field.
-* `TauCeti.SpecialLinear.isCentralIsogeny_centerStructureMorphism`: the center's structure
+* {forward}`TauCeti.SpecialLinear.moduleFinite_centerCoordinate`: the represented center of
+  $`\operatorname{SL}_n` is finite over the ground field.
+* {forward}`TauCeti.SpecialLinear.moduleFaithfullyFlat_centerCoordinate`: it is faithfully flat.
+* {forward}`TauCeti.SpecialLinear.finrank_centerCoordinate`: its rank is $`n`.
+* {forward}`TauCeti.SpecialLinear.centerDefiningIdeal_ne_augmentation`: for $`1 < n`, the
+  scheme-theoretic center $`Z(\operatorname{SL}_n) = \mu_n` is nontrivial over every field.
+* {forward}`TauCeti.SpecialLinear.isCentralIsogeny_centerStructureMorphism`: the center's structure
   morphism is a central isogeny.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Examples 2.4 and 5.49, and §21.4.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 3.
+* J. S. Milne, _Algebraic Groups_ (2017), Examples 2.4 and 5.49, and §21.4.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 3.
 -/
 
 public section
@@ -66,7 +70,8 @@ private noncomputable def centerCoordinateLinearEquiv (hn : 0 < n) :
     (centerCoordinateIsoGroupAlgebra n hn).hom.hom.toLinearMap
     (ConcreteCategory.bijective_of_isIso (centerCoordinateIsoGroupAlgebra n hn).hom)
 
-/-- The represented center coordinate algebra of `SLₙ` is a free module over the ground field. -/
+/-- The represented center coordinate algebra of $`\operatorname{SL}_n` is a free module over the
+ground field. -/
 theorem moduleFree_centerCoordinate (hn : 0 < n) :
     Module.Free k
       (CommHopfAlgCat.quotient (coordinateHopfAlgebra k n)
@@ -75,8 +80,8 @@ theorem moduleFree_centerCoordinate (hn : 0 < n) :
     infer_instance
   exact Module.Free.of_equiv (centerCoordinateLinearEquiv n hn).symm
 
-/-- The represented center coordinate algebra of `SLₙ` is finite as a module over the ground
-field. -/
+/-- The represented center coordinate algebra of $`\operatorname{SL}_n` is finite as a module over
+the ground field. -/
 theorem moduleFinite_centerCoordinate (hn : 0 < n) :
     Module.Finite k
       (CommHopfAlgCat.quotient (coordinateHopfAlgebra k n)
@@ -86,16 +91,16 @@ theorem moduleFinite_centerCoordinate (hn : 0 < n) :
     infer_instance
   exact Module.Finite.equiv (centerCoordinateLinearEquiv n hn).symm
 
-/-- The represented center coordinate algebra of `SLₙ` is a finite-type algebra over the ground
-field. -/
+/-- The represented center coordinate algebra of $`\operatorname{SL}_n` is a finite-type algebra
+over the ground field. -/
 theorem finiteType_centerCoordinate (hn : 0 < n) :
     Algebra.FiniteType k
       (CommHopfAlgCat.quotient (coordinateHopfAlgebra k n)
         (CommHopfAlgCat.centerDefiningIdeal (coordinateHopfAlgebra k n))) := by
   exact (moduleFinite_centerCoordinate n hn).finiteType
 
-/-- The represented center coordinate algebra of `SLₙ` is faithfully flat over the ground
-field. -/
+/-- The represented center coordinate algebra of $`\operatorname{SL}_n` is faithfully flat over the
+ground field. -/
 theorem moduleFaithfullyFlat_centerCoordinate (hn : 0 < n) :
     Module.FaithfullyFlat k
       (CommHopfAlgCat.quotient (coordinateHopfAlgebra k n)
@@ -106,7 +111,8 @@ theorem moduleFaithfullyFlat_centerCoordinate (hn : 0 < n) :
   exact Module.FaithfullyFlat.of_linearEquiv k
     (MonoidAlgebra k (Multiplicative (ZMod n))) (centerCoordinateLinearEquiv n hn)
 
-/-- The represented center coordinate algebra of `SLₙ` has rank `n` over the ground field. -/
+/-- The represented center coordinate algebra of $`\operatorname{SL}_n` has rank {lean}`n` over the
+ground field. -/
 theorem finrank_centerCoordinate (hn : 0 < n) :
     Module.finrank k
       (CommHopfAlgCat.quotient (coordinateHopfAlgebra k n)
@@ -116,7 +122,8 @@ theorem finrank_centerCoordinate (hn : 0 < n) :
     Module.finrank_eq_card_basis (MonoidAlgebra.basis (Multiplicative (ZMod n)) k)]
   simp
 
-/-- For `1 < n`, the scheme-theoretic center `Z(SLₙ) = μₙ` is nontrivial over every field. -/
+/-- For $`1 < n`, the scheme-theoretic center $`Z(\operatorname{SL}_n) = \mu_n` is nontrivial over
+every field. -/
 theorem centerDefiningIdeal_ne_augmentation {n : ℕ} (hn : 1 < n) :
     CommHopfAlgCat.centerDefiningIdeal (coordinateHopfAlgebra k n) ≠
       HopfIdeal.augmentation k (coordinateHopfAlgebra k n) := by
@@ -126,8 +133,9 @@ theorem centerDefiningIdeal_ne_augmentation {n : ℕ} (hn : 1 < n) :
   rw [heq, haug] at hrank
   omega
 
-/-- The structure morphism from the represented center of `SLₙ` to the trivial group is a
-central isogeny. The kernel is the center itself, identified with the finite flat group `μₙ`. -/
+/-- The structure morphism from the represented center of $`\operatorname{SL}_n` to the trivial
+group is a central isogeny. The kernel is the center itself, identified with the finite flat group
+$`\mu_n`. -/
 theorem isCentralIsogeny_centerStructureMorphism (hn : 0 < n) :
     CommHopfAlgCat.IsCentralIsogeny
       (CommHopfAlgCat.ofHom

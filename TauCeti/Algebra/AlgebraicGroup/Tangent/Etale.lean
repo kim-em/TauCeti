@@ -16,6 +16,8 @@ import Mathlib.RingTheory.Ideal.Pure
 import Mathlib.RingTheory.SimpleModule.InjectiveProjective
 import Mathlib.RingTheory.Etale.Descent
 
+set_option doc.verso true
+
 /-!
 # Étale affine groups and their Lie algebras
 
@@ -31,8 +33,8 @@ cotangent space is idempotence of the augmentation ideal, which is preserved by 
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§2 and 10.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §§6 and 11.
+* J. S. Milne, _Algebraic Groups_ (2017), §§2 and 10.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §§6 and 11.
 -/
 
 public section

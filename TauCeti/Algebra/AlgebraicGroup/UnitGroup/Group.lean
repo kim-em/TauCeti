@@ -11,18 +11,20 @@ public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Yoneda
 import TauCeti.Algebra.Coalgebra.Convolution
 import TauCeti.CategoryTheory.Yoneda
 
+set_option doc.verso true
+
 /-!
 # The affine group of units of a finite free algebra
 
-The functor `S ↦ (A ⊗[R] S)ˣ` takes values in groups, including when `A` is noncommutative.
-For `A` finite free over `R`, its underlying set-valued functor is corepresented by the
-localization of a polynomial ring at the generic determinant of left multiplication.
+The functor $`S \mapsto (A \otimes_{R} S)^x` takes values in groups, including when $`A` is
+noncommutative. For $`A` finite free over $`R`, its underlying set-valued functor is corepresented
+by the localization of a polynomial ring at the generic determinant of left multiplication.
 
-The group-valued Yoneda theorem `TauCeti.CommHopfAlgCat.essImage_pointsFunctor` upgrades this
+The group-valued Yoneda theorem {name}`TauCeti.CommHopfAlgCat.essImage_pointsFunctor` upgrades this
 set-valued corepresentation to a group-valued one by a commutative Hopf algebra.
 Uniqueness of corepresenting objects identifies the underlying algebra with the
 coordinate ring of the principal open, for any choice of finite basis.
-The comparison recovers the explicit point correspondence of `TauCeti.UnitGroup.pointsEquiv`.
+The comparison recovers the explicit point correspondence of {name}`TauCeti.UnitGroup.pointsEquiv`.
 In coordinates, multiplication is given by the structure constants of the basis, the identity
 by the coefficients of one, and inversion by the coefficients of the inverse universal unit.
 -/
@@ -77,7 +79,7 @@ theorem mem_essImage_pointsFunctor :
 def coordinateHopfAlgebra : _root_.CommHopfAlgCat.{u} R :=
   (mem_essImage_pointsFunctor R A).choose.unop
 
-/-- The identification with units is an isomorphism of *group*-valued functors. -/
+/-- The identification with units is an isomorphism of _group_-valued functors. -/
 def pointsFunctorIso :
     CommHopfAlgCat.pointsFunctor.obj (op (coordinateHopfAlgebra R A)) ≅ functor.{u,u,u} R A :=
   (mem_essImage_pointsFunctor R A).choose_spec.some

@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Symplectic.IsotropicFlag.RootSubgro
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.WeightParabolic.Tangent
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.RootSubgroup.Differential
 
+set_option doc.verso true
+
 /-!
 # Positive symplectic root vectors in the isotropic flag Lie algebra
 
@@ -20,7 +22,7 @@ It identifies which represented root-subgroup differentials lie in the flag Lie 
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§21.1 and 24.6.
+* J. S. Milne, _Algebraic Groups_ (2017), §§21.1 and 24.6.
 -/
 
 public section

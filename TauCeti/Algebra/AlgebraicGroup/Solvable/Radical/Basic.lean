@@ -8,13 +8,16 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Central.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Solvable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Candidates for the solvable radical
 
-Let `H` be the coordinate Hopf algebra of a finite-type affine group over a field. A candidate
+Let $`H` be the coordinate Hopf algebra of a finite-type affine group over a field. A candidate
 for its solvable radical is a connected normal smooth solvable closed subgroup. In Hopf
-coordinates this is a normal Hopf ideal `I` whose quotient `H/I` is geometrically connected,
+coordinates this is a normal Hopf ideal $`I` whose quotient $`H/I` is geometrically connected,
 smooth, and has a solvable group of geometric points.
 
 This file proves the boundedness step in the maximal-dimension construction. Every
@@ -25,28 +28,28 @@ and one of the candidates has maximal Lie dimension.
 
 A maximal-dimensional candidate is the solvable radical once candidates are closed under
 scheme-theoretic multiplication images. That closure is
-`TauCeti.HopfIdeal.IsSolvableRadicalCandidate.productOfNormal` in
-`TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.Product`.
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.Product")}`TauCeti.HopfIdeal.IsSolvableRadicalCandidate.productOfNormal`
+in {module -checked}`TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.Product`.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.IsSolvableRadicalCandidate`: a connected normal smooth solvable closed
+* {forward}`TauCeti.HopfIdeal.IsSolvableRadicalCandidate`: a connected normal smooth solvable closed
   subgroup in coordinate-Hopf-algebra form.
-* `TauCeti.HopfIdeal.IsUnipotentRadicalCandidate.isSolvableRadicalCandidate`: every
+* {forward}`TauCeti.HopfIdeal.IsUnipotentRadicalCandidate.isSolvableRadicalCandidate`: every
   unipotent-radical candidate is a solvable-radical candidate.
-* `TauCeti.HopfIdeal.IsCentral.isSolvableRadicalCandidate`: every smooth geometrically
+* {forward}`TauCeti.HopfIdeal.IsCentral.isSolvableRadicalCandidate`: every smooth geometrically
   connected central closed subgroup is a solvable-radical candidate.
-* `TauCeti.HopfIdeal.isSolvableRadicalCandidate_augmentation`: the identity subgroup is a
+* {forward}`TauCeti.HopfIdeal.isSolvableRadicalCandidate_augmentation`: the identity subgroup is a
   candidate.
-* `TauCeti.HopfIdeal.exists_isSolvableRadicalCandidate_maximal_finrank_quotientLie`: existence of
-  a solvable-radical candidate of maximal Lie dimension.
+* {forward}`TauCeti.HopfIdeal.exists_isSolvableRadicalCandidate_maximal_finrank_quotientLie`:
+  existence of a solvable-radical candidate of maximal Lie dimension.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 6.42 and §§6.45–6.46.
-* A. Borel, *Linear Algebraic Groups*, §11.21.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 6.42 and §§6.45–6.46.
+* A. Borel, _Linear Algebraic Groups_, §11.21.
 
-The radical `R(G)` is the greatest connected normal smooth solvable closed subgroup; the
+The radical $`R(G)` is the greatest connected normal smooth solvable closed subgroup; the
 maximal-dimension candidate constructed here is the first step in its construction.
 -/
 
@@ -62,7 +65,7 @@ namespace HopfIdeal
 
 variable {k : Type u} [Field k]
 
-/-- A Hopf ideal cuts out a **solvable-radical candidate** when the represented closed subgroup
+/-- A Hopf ideal cuts out a *solvable-radical candidate* when the represented closed subgroup
 is normal, geometrically connected, smooth, and has a solvable group of geometric points.
 
 Normality is a property of the ideal in the ambient coordinate Hopf algebra. The other three

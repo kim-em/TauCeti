@@ -9,35 +9,39 @@ public import Mathlib.RingTheory.Flat.Basic
 public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 public import TauCeti.Algebra.Bialgebra.ComoduleAlgebra.Basic
 public import TauCeti.RingTheory.TensorProduct.MulRight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariants of a normal affine scheme are normal
 
-Let `H` be a bialgebra over a commutative semiring `R`, flat as an `R`-module, and let `A` be a
-commutative `H`-comodule algebra: an action of the affine monoid scheme
-`G = Spec H` on the affine scheme `X = Spec A`. A quotient of invariant functions which
-lies in `A` is itself invariant (`TauCeti.ComoduleAlgebra.mem_coinvariants_of_mul_mem`, stated for
-any comodule algebra `A` that is a ring): if `b`
-and `a * b` are invariant and `b` is a non-zero-divisor, then `a` is invariant, because
-multiplication by `b ⊗ 1` is injective on `A ⊗[R] H` by flatness of `H`.
+Let $`H` be a bialgebra over a commutative semiring $`R`, flat as an $`R`-module, and let $`A` be a
+commutative $`H`-comodule algebra: an action of the affine monoid scheme
+$`G = \operatorname{Spec} H` on the affine scheme $`X = \operatorname{Spec} A`. A quotient of
+invariant functions which lies in $`A` is itself invariant
+({forward}`TauCeti.ComoduleAlgebra.mem_coinvariants_of_mul_mem`, stated for any comodule algebra
+$`A` that is a ring): if $`b` and $`a \cdot b` are invariant and $`b` is a non-zero-divisor, then
+$`a` is invariant, because multiplication by $`b \otimes 1` is injective on $`A \otimes_{R} H` by
+flatness of $`H`.
 
-Consequently, if `A` is an integrally closed domain, so is the ring of invariants `A^{co H}`
-(`TauCeti.ComoduleAlgebra.isIntegrallyClosed_coinvariants`): an element of the fraction field of
-`A^{co H}` which is integral over `A^{co H}` is integral over `A`, hence lies in `A`, and it is then
-a quotient of invariants lying in `A`. Geometrically, the affine quotient `X // G` of a normal
-integral affine scheme is normal. No reductivity hypothesis is needed. Over a field every `H` is
-flat.
+Consequently, if $`A` is an integrally closed domain, so is the ring of invariants $`A^{co H}`
+({forward}`TauCeti.ComoduleAlgebra.isIntegrallyClosed_coinvariants`): an element of the fraction
+field of $`A^{co H}` which is integral over $`A^{co H}` is integral over $`A`, hence lies in $`A`,
+and it is then a quotient of invariants lying in $`A`. Geometrically, the affine quotient $`X // G`
+of a normal integral affine scheme is normal. No reductivity hypothesis is needed. Over a field
+every $`H` is flat.
 
 ## Main results
 
-* `TauCeti.ComoduleAlgebra.mem_coinvariants_of_mul_mem`: invariants are closed under division
-  inside `A`.
-* `TauCeti.ComoduleAlgebra.isIntegrallyClosed_coinvariants`: the invariants of an integrally closed
-  domain are integrally closed.
+* {forward}`TauCeti.ComoduleAlgebra.mem_coinvariants_of_mul_mem`: invariants are closed under
+  division inside $`A`.
+* {forward}`TauCeti.ComoduleAlgebra.isIntegrallyClosed_coinvariants`: the invariants of an
+  integrally closed domain are integrally closed.
 
 ## References
 
-* D. Mumford, J. Fogarty, F. Kirwan, *Geometric Invariant Theory*, third edition, Springer (1994),
+* D. Mumford, J. Fogarty, F. Kirwan, _Geometric Invariant Theory_, third edition, Springer (1994),
   Chapter 0, §2.
 -/
 
@@ -52,8 +56,8 @@ section Ring
 variable {R : Type*} {H : Type*} {A : Type*} [CommSemiring R] [Semiring H] [Bialgebra R H]
   [Module.Flat R H] [Ring A] [Algebra R A] [ComoduleAlgebra R H A]
 
-/-- **Invariants are closed under division inside `A`**: if a non-zero-divisor `b` and `a * b` are
-invariant, then so is `a`. -/
+/-- *Invariants are closed under division inside {lean}`A`*: if a non-zero-divisor {lean}`b` and
+$`a \cdot b` are invariant, then so is {lean}`a`. -/
 theorem mem_coinvariants_of_mul_mem {a b : A} (hb : b ∈ coinvariants R H A)
     (hb0 : b ∈ nonZeroDivisors A) (hab : a * b ∈ coinvariants R H A) :
     a ∈ coinvariants R H A := by
@@ -70,7 +74,7 @@ end Ring
 variable {R : Type*} {H : Type*} {A : Type*} [CommRing R] [Semiring H] [Bialgebra R H]
   [Module.Flat R H] [CommRing A] [Algebra R A] [ComoduleAlgebra R H A]
 
-/-- **The invariants of an integrally closed domain are integrally closed**: the affine quotient
+/-- *The invariants of an integrally closed domain are integrally closed*: the affine quotient
 of a normal integral affine scheme by a flat affine monoid scheme is normal. -/
 theorem isIntegrallyClosed_coinvariants [IsDomain A] [IsIntegrallyClosed A] :
     IsIntegrallyClosed (coinvariants R H A) := by

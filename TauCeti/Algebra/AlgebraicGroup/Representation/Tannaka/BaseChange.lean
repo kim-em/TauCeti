@@ -7,41 +7,45 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Tannaka.Monoidal
 public import TauCeti.LinearAlgebra.End.ScalarExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of tensor automorphisms of scalar extension
 
-Let `H` be a bialgebra over a commutative semiring `R`, and let `f : A →ₐ[R] B` be a morphism
-of commutative `R`-algebras. A tensor automorphism of scalar extension on the finite
-`H`-comodules has, at each comodule `M`, an `A`-linear automorphism of `A ⊗[R] M`. Base changing
-those components along `f` produces a tensor automorphism over `B`, and this is functorial in the
-value algebra. No antipode is needed for the assembly or base change: these use only the monoidal
+Let $`H` be a bialgebra over a commutative semiring $`R`, and let $`f \colon A \to B` be a morphism
+of commutative $`R`-algebras. A tensor automorphism of scalar extension on the finite $`H`-comodules
+has, at each comodule $`M`, an $`A`-linear automorphism of $`A \otimes_{R} M`. Base changing those
+components along $`f` produces a tensor automorphism over $`B`, and this is functorial in the value
+algebra. No antipode is needed for the assembly or base change: these use only the monoidal
 structure on finite comodules. Compatibility with the point action additionally assumes a Hopf
 algebra, whose antipode makes each point action invertible.
 
 The base-changed family is natural in the comodule and compatible with the tensor comparison,
-because base change of endomorphisms (`Module.End.mapValue`) preserves both. Feeding it to
-`TauCeti.Tannaka.monoidalAutOfComponents` produces the base-changed tensor automorphism.
+because base change of endomorphisms ({name}`Module.End.mapValue`) preserves both. Feeding it to
+{name}`TauCeti.Tannaka.monoidalAutOfComponents` produces the base-changed tensor automorphism.
 
-Compatibility with the point action is `tensorAutMapValue_fgPointTensorIso`: pushing a point
-forward along `f` and acting agrees with acting and then base changing the tensor automorphism.
-Together with reconstruction this makes the Tannakian equivalence natural in the value algebra;
-see `TauCeti.Algebra.AlgebraicGroup.Representation.Tannaka.GroupFunctor`.
+Compatibility with the point action is
+{forward (full := TauCeti.Tannaka.tensorAutMapValue_fgPointTensorIso)}`tensorAutMapValue_fgPointTensorIso`:
+pushing a point forward along $`f` and acting agrees with acting and then base changing the tensor
+automorphism. Together with reconstruction this makes the Tannakian equivalence natural in the value
+algebra; see {module -checked}`TauCeti.Algebra.AlgebraicGroup.Representation.Tannaka.GroupFunctor`.
 
 ## Main declarations
 
-* `TauCeti.Tannaka.tensorAutMapValue`: base change of tensor automorphisms along a morphism of
-  value algebras.
-* `TauCeti.Tannaka.scalarExtensionComponent_tensorAutMapValue_comp_rTensor`: the transport
+* {forward}`TauCeti.Tannaka.tensorAutMapValue`: base change of tensor automorphisms along a morphism
+  of value algebras.
+* {forward}`TauCeti.Tannaka.scalarExtensionComponent_tensorAutMapValue_comp_rTensor`: the transport
   square characterizing the base-changed components.
-* `TauCeti.Tannaka.mem_ker_tensorAutMapValueHom_iff`: the kernel of base change consists of the
-  tensor automorphisms whose components base change to the identity.
-* `TauCeti.Tannaka.tensorAutMapValue_fgPointTensorIso`: base change is compatible with the point
-  action.
+* {forward}`TauCeti.Tannaka.mem_ker_tensorAutMapValueHom_iff`: the kernel of base change consists of
+  the tensor automorphisms whose components base change to the identity.
+* {forward}`TauCeti.Tannaka.tensorAutMapValue_fgPointTensorIso`: base change is compatible with the
+  point action.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §9.4.
+* J. S. Milne, _Algebraic Groups_ (2017), §9.4.
 -/
 
 public section
@@ -141,15 +145,15 @@ noncomputable def tensorAutMapValueHom (f : A →ₐ[R] B) :
       scalarExtensionComponent_tensorAutMapValue, ← Module.End.mul_eq_comp,
       ← Module.End.mul_eq_comp, Module.End.mapValue_mul]
 
-/-- The bundled base-change homomorphism acts by `tensorAutMapValue`. -/
+/-- The bundled base-change homomorphism acts by {name}`tensorAutMapValue`. -/
 @[simp]
 theorem tensorAutMapValueHom_apply (f : A →ₐ[R] B)
     (η : Aut (FGComoduleCat.scalarExtensionMonoidalFunctor R H A)) :
     tensorAutMapValueHom R H A B f η = tensorAutMapValue R H A B f η := by
   simp [tensorAutMapValueHom]
 
-/-- A tensor automorphism lies in the kernel of base change along `f` exactly when the base change
-of each of its components is the identity. -/
+/-- A tensor automorphism lies in the kernel of base change along {lean}`f` exactly when the base
+change of each of its components is the identity. -/
 theorem mem_ker_tensorAutMapValueHom_iff (f : A →ₐ[R] B)
     {η : Aut (FGComoduleCat.scalarExtensionMonoidalFunctor R H A)} :
     η ∈ (tensorAutMapValueHom R H A B f).ker ↔
@@ -205,7 +209,8 @@ variable (A : Type u) [CommSemiring A] [Algebra R A]
 variable (B : Type u) [CommSemiring B] [Algebra R B]
 
 /-- Base change of tensor automorphisms is compatible with the point action: pushing an
-algebra-valued point forward along `f` and acting agrees with acting and then base changing. -/
+algebra-valued point forward along {lean}`f` and acting agrees with acting and then base changing.
+-/
 @[simp]
 theorem tensorAutMapValue_fgPointTensorIso (f : A →ₐ[R] B) (g : WithConv (H →ₐ[R] A)) :
     tensorAutMapValue R H A B f (fgPointTensorIso R H A g) =

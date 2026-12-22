@@ -8,36 +8,43 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Center.Quotient
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Center.Basic
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projective special linear point functor
 
-The represented center of `SLₙ` maps isomorphically onto the ordinary center of its group of
-points. Consequently, its pointwise center quotient is Mathlib's projective special linear group
-`PSL(Fin n, A)` over every commutative value algebra `A`. This file proves that identification
-and packages it naturally in `A`.
+The represented center of $`\operatorname{SL}_n` maps isomorphically onto the ordinary center of its
+group of points. Consequently, its pointwise center quotient is Mathlib's projective special linear
+group {name}`Matrix.ProjectiveSpecialLinearGroup`, written
+$`\operatorname{PSL}(\operatorname{Fin} n, A)` over every commutative value algebra $`A`. This file
+proves that identification and packages it naturally in $`A`.
 
-Over an algebraically closed field, Mathlib's canonical inclusion from `PSLₙ` to `PGLₙ` is
-bijective. Composing it with the pointwise quotient identification gives the expected
-`SLₙ / Z(SLₙ) ≅ PGLₙ` on field-valued points.
+Over an algebraically closed field, Mathlib's canonical inclusion from $`\operatorname{PSL}_n` to
+$`\operatorname{PGL}_n` is bijective. Composing it with the pointwise quotient identification gives
+the expected $`\operatorname{SL}_n / Z(\operatorname{SL}_n) \cong \operatorname{PGL}_n` on
+field-valued points.
 
 These are identifications of pointwise quotients before fppf sheafification. They do not assert
 that the pointwise quotient is already an fppf sheaf, or construct a representing Hopf algebra.
 
 ## Main declarations
 
-* `TauCeti.SpecialLinear.centerPointwiseQuotientIsoPSL`: the objectwise group isomorphism.
-* `TauCeti.SpecialLinear.pslPointsFunctor`: projective special linear groups under extension of
-  scalars.
-* `TauCeti.SpecialLinear.centerPointwiseQuotientNatIsoPSL`: the natural pointwise identification.
-* `TauCeti.SpecialLinear.centerPointwiseQuotientIsoPGLOfAlgClosed`: the resulting identification
-  with `PGLₙ` over an algebraically closed field.
+* {forward}`TauCeti.SpecialLinear.centerPointwiseQuotientIsoPSL`: the objectwise group isomorphism.
+* {forward}`TauCeti.SpecialLinear.pslPointsFunctor`: projective special linear groups under
+  extension of scalars.
+* {forward}`TauCeti.SpecialLinear.centerPointwiseQuotientNatIsoPSL`: the natural pointwise
+  identification.
+* {forward}`TauCeti.SpecialLinear.centerPointwiseQuotientIsoPGLOfAlgClosed`: the resulting
+  identification with $`\operatorname{PGL}_n` over an algebraically closed field.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Examples 5.49 and 21.4.
+* J. S. Milne, _Algebraic Groups_ (2017), Examples 5.49 and 21.4.
 * The quotient equivalence, point functor, naturality proof, and natural isomorphism adapt the
-  corresponding constructions in `TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Projective`.
+  corresponding constructions in
+  {module -checked}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Projective`.
 -/
 
 public section
@@ -54,8 +61,8 @@ variable (n : ℕ)
 
 variable {k : Type u} [Field k]
 
-/-- Under the standard equivalence between `SLₙ`-points and determinant-one matrices, the
-represented center maps onto the ordinary group-theoretic center. -/
+/-- Under the standard equivalence between $`\operatorname{SL}_n`-points and determinant-one
+matrices, the represented center maps onto the ordinary group-theoretic center. -/
 theorem map_centerPointsSubgroup_pointsMulEquiv_eq_center (A : CommAlgCat.{u} k) :
     (CommHopfAlgCat.centerPointsSubgroup (coordinateHopfAlgebra k n) A).map
         (pointsMulEquiv (R := k) (A := A) n) =
@@ -92,8 +99,8 @@ theorem map_centerPointsSubgroup_pointsMulEquiv_eq_center (A : CommAlgCat.{u} k)
         ((x : Matrix.SpecialLinearGroup (Fin n) A) : Matrix (Fin n) (Fin n) A))
       ((Matrix.SpecialLinearGroup.centerMulEquivRootsOfUnityFin n hn A).symm_apply_apply c)
 
-/-- The pointwise quotient of `SLₙ` by its represented center is the projective special linear
-group over the same value algebra. -/
+/-- The pointwise quotient of $`\operatorname{SL}_n` by its represented center is the projective
+special linear group over the same value algebra. -/
 noncomputable def centerPointwiseQuotientIsoPSL (A : CommAlgCat.{u} k) :
     CommHopfAlgCat.centerPointwiseQuotient (coordinateHopfAlgebra k n) A ≅
       GrpCat.of (Matrix.ProjectiveSpecialLinearGroup (Fin n) A) := by
@@ -112,8 +119,8 @@ noncomputable def centerPointwiseQuotientIsoPSL (A : CommAlgCat.{u} k) :
     (pointsMulEquiv (R := k) (A := A) n)
     (map_centerPointsSubgroup_pointsMulEquiv_eq_center n A)).toGrpIso
 
-/-- The quotient equivalence sends the class of an `SLₙ`-point to the class of its associated
-determinant-one matrix. -/
+/-- The quotient equivalence sends the class of an $`\operatorname{SL}_n`-point to the class of its
+associated determinant-one matrix. -/
 @[simp]
 theorem centerPointwiseQuotientIsoPSL_hom_mk (A : CommAlgCat.{u} k)
     (q : HopfAlgebra.points (R := k) (H := coordinateHopfAlgebra k n) A) :
@@ -134,7 +141,7 @@ theorem centerPointwiseQuotientIsoPSL_hom_mk (A : CommAlgCat.{u} k)
     (map_centerPointsSubgroup_pointsMulEquiv_eq_center n A) q
 
 /-- The inverse quotient equivalence sends the class of a determinant-one matrix to the class of
-its associated `SLₙ`-point. -/
+its associated $`\operatorname{SL}_n`-point. -/
 @[simp]
 theorem centerPointwiseQuotientIsoPSL_inv_mk (A : CommAlgCat.{u} k)
     (g : Matrix.SpecialLinearGroup (Fin n) A) :
@@ -147,7 +154,8 @@ theorem centerPointwiseQuotientIsoPSL_inv_mk (A : CommAlgCat.{u} k)
   rw [MulEquiv.apply_symm_apply] at h
   rw [← h, Iso.hom_inv_id_apply]
 
-/-- The presheaf `A ↦ PSL(Fin n, A)`, with maps induced by entrywise extension of scalars. -/
+/-- The presheaf $`A \mapsto \operatorname{PSL}(\operatorname{Fin} n, A)`, with maps induced by
+entrywise extension of scalars. -/
 noncomputable def pslPointsFunctor {R : Type u} [CommRing R] :
     CommAlgCat.{w} R ⥤ GrpCat.{w} where
   obj A := GrpCat.of (Matrix.ProjectiveSpecialLinearGroup (Fin n) A)
@@ -159,14 +167,14 @@ noncomputable def pslPointsFunctor {R : Type u} [CommRing R] :
     apply GrpCat.hom_ext
     exact (projectiveMap_comp n φ.hom.toRingHom ψ.hom.toRingHom).symm
 
-/-- The objects of `pslPointsFunctor` are Mathlib's projective special linear groups. -/
+/-- The objects of {name}`pslPointsFunctor` are Mathlib's projective special linear groups. -/
 @[simp]
 theorem pslPointsFunctor_obj {R : Type u} [CommRing R] (A : CommAlgCat.{w} R) :
     (pslPointsFunctor n).obj A =
       GrpCat.of (Matrix.ProjectiveSpecialLinearGroup (Fin n) A) :=
   by unfold pslPointsFunctor; rfl
 
-/-- The maps of `pslPointsFunctor` are induced by entrywise extension of scalars. -/
+/-- The maps of {name}`pslPointsFunctor` are induced by entrywise extension of scalars. -/
 @[simp]
 theorem pslPointsFunctor_map {R : Type u} [CommRing R]
     {A B : CommAlgCat.{w} R} (φ : A ⟶ B) :
@@ -216,8 +224,8 @@ theorem centerPointwiseQuotientIsoPSL_hom_naturality
   exact congrArg QuotientGroup.mk
     (SpecialLinear.pointsMulEquiv_mapValue (R := k) (A := A) (B := B) n φ.hom q)
 
-/-- The pointwise center quotient of `SLₙ` is naturally isomorphic to the presheaf with values
-Mathlib's projective special linear groups. -/
+/-- The pointwise center quotient of $`\operatorname{SL}_n` is naturally isomorphic to the presheaf
+with values Mathlib's projective special linear groups. -/
 noncomputable def centerPointwiseQuotientNatIsoPSL :
     CommHopfAlgCat.pointwiseQuotientFunctor
         (coordinateHopfAlgebra k n)
@@ -320,8 +328,9 @@ theorem centerPointwiseQuotientNatIsoPSL_inv_app_mk (A : CommAlgCat.{u} k)
   simp only [GrpCat.hom_comp, MonoidHom.comp_apply] at h
   rw [h, centerPointwiseQuotientIsoPSL_inv_mk]
 
-/-- Over an algebraically closed field, the pointwise center quotient of `SLₙ` is `PGLₙ`.
-This uses Mathlib's canonical isomorphism between projective general and special linear groups. -/
+/-- Over an algebraically closed field, the pointwise center quotient of $`\operatorname{SL}_n` is
+$`\operatorname{PGL}_n`. This uses Mathlib's canonical isomorphism between projective general and
+special linear groups. -/
 noncomputable def centerPointwiseQuotientIsoPGLOfAlgClosed
     (F : Type u) [Field F] [IsAlgClosed F] [Algebra k F] :
     CommHopfAlgCat.centerPointwiseQuotient
@@ -331,8 +340,8 @@ noncomputable def centerPointwiseQuotientIsoPGLOfAlgClosed
     (Matrix.ProjectiveSpecialLinearGroup.isoPSLOfAlgClosed
       (n := Fin n) (F := F)).symm.toGrpIso
 
-/-- The algebraically closed-field identification sends an `SLₙ`-point to the projective class
-of its underlying invertible matrix. -/
+/-- The algebraically closed-field identification sends an $`\operatorname{SL}_n`-point to the
+projective class of its underlying invertible matrix. -/
 @[simp]
 theorem centerPointwiseQuotientIsoPGLOfAlgClosed_hom_mk
     (F : Type u) [Field F] [IsAlgClosed F] [Algebra k F]
@@ -351,7 +360,7 @@ theorem centerPointwiseQuotientIsoPGLOfAlgClosed_hom_mk
   simpa [centerPointwiseQuotientIsoPGLOfAlgClosed] using h
 
 /-- The inverse algebraically closed-field identification sends the projective class of a
-determinant-one matrix to the quotient class of its associated `SLₙ`-point. -/
+determinant-one matrix to the quotient class of its associated $`\operatorname{SL}_n`-point. -/
 @[simp]
 theorem centerPointwiseQuotientIsoPGLOfAlgClosed_inv_mk_toGL
     (F : Type u) [Field F] [IsAlgClosed F] [Algebra k F]

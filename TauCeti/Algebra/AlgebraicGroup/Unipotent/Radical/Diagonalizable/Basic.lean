@@ -14,50 +14,57 @@ import TauCeti.Algebra.AlgebraicGroup.Torus.AlgebraicallyClosed
 import TauCeti.Algebra.AlgebraicGroup.Torus.Characterization
 import TauCeti.Algebra.AlgebraicGroup.Unipotent.Diagonalizable
 import TauCeti.RingTheory.TensorProduct.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonalizable subgroups meet the unipotent radical trivially
 
-Let `G` be a finite-type affine group over an algebraically closed field `k`. The unipotent
-radical `R_u(G)` is smooth with unipotent points, so every diagonalizable closed subgroup of it
-is trivial (`algebraMap_bijective_of_groupLikeSetSpan_eq_top_of_surjective` in the
-`TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty` namespace).
-The intersection of a diagonalizable closed subgroup `D` with `R_u(G)` is a closed subgroup of
-both, hence diagonalizable and contained in a reduced unipotent group, hence trivial.
+Let $`G` be a finite-type affine group over an algebraically closed field $`k`. The unipotent
+radical $`R_u(G)` is smooth with unipotent points, so every diagonalizable closed subgroup of it is
+trivial
+({name (full := TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty.algebraMap_bijective_of_groupLikeSetSpan_eq_top_of_surjective)}`algebraMap_bijective_of_groupLikeSetSpan_eq_top_of_surjective`
+in the {name}`TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty` namespace). The intersection
+of a diagonalizable closed subgroup $`D` with $`R_u(G)` is a closed subgroup of both, hence
+diagonalizable and contained in a reduced unipotent group, hence trivial.
 
-In Hopf coordinates, if `D` and `R_u(G)` are cut out by the Hopf ideals `I` and `I_u`, their
-intersection is cut out by `I ⊔ I_u`, and the statement is `I ⊔ I_u = augmentation`. This is the
-scheme-theoretic statement: it also excludes infinitesimal intersections such as `μₚ`.
+In Hopf coordinates, if $`D` and $`R_u(G)` are cut out by the Hopf ideals $`I` and $`I_u`, their
+intersection is cut out by $`I \sqcup I_u`, and the statement is
+$`I \sqcup I_u = \operatorname{augmentation}`. This is the scheme-theoretic statement: it also
+excludes infinitesimal intersections such as $`\mu_p`.
 
-The argument uses nothing about `R_u(G)` beyond smoothness and unipotence: it is the
-specialisation to `R_u(G)` of
-`TauCeti.FiniteTypeCommHopfAlgCat.sup_eq_augmentation_of_groupLikeSpanned_of_smoothUnipotent`,
+The argument uses nothing about $`R_u(G)` beyond smoothness and unipotence: it is the
+specialisation to $`R_u(G)` of
+{name}`TauCeti.FiniteTypeCommHopfAlgCat.sup_eq_augmentation_of_groupLikeSpanned_of_smoothUnipotent`,
 for any closed subgroup with smooth unipotent coordinate algebra.
 
-Over an algebraically closed field every torus is split, hence diagonalizable, so a torus of `G`
-meets `R_u(G)` trivially. When `G` is reduced, the composite `D → G → G ⧸ R_u(G)` therefore has
-trivial scheme-theoretic kernel. For a smooth connected solvable group and a maximal torus `T`
-this is the first half of the decomposition `G = R_u(G) ⋊ T` (Milne, Theorem 16.33(d)). The two
-intersection theorems need no solvability, smoothness or connectedness of `G`; the kernel theorems
-assume `G` reduced (over the algebraically closed `k`, equivalently smooth), which identifies the
-kernel of `G → G ⧸ R_u(G)` with `R_u(G)`.
+Over an algebraically closed field every torus is split, hence diagonalizable, so a torus of $`G`
+meets $`R_u(G)` trivially. When $`G` is reduced, the composite $`D \to G \to G / R_u(G)` therefore
+has trivial scheme-theoretic kernel. For a smooth connected solvable group and a maximal torus $`T`
+this is the first half of the decomposition $`G = R_u(G) \rtimes T` (Milne, Theorem 16.33(d)). The
+two intersection theorems need no solvability, smoothness or connectedness of $`G`; the kernel
+theorems assume $`G` reduced (over the algebraically closed $`k`, equivalently smooth), which
+identifies the kernel of $`G \to G / R_u(G)` with $`R_u(G)`.
 
 ## Main declarations
 
-In the `TauCeti.FiniteTypeCommHopfAlgCat` namespace:
+In the {name}`TauCeti.FiniteTypeCommHopfAlgCat` namespace:
 
-* `sup_unipotentRadicalDefiningIdeal_eq_augmentation_of_groupLikeSpanned`: a diagonalizable
-  closed subgroup meets the unipotent radical trivially.
-* `sup_unipotentRadicalDefiningIdeal_eq_augmentation_of_torus`: a torus meets the unipotent
-  radical trivially.
-* the `_of_groupLikeSpanned` and `_of_torus` forms of
-  `kernelHopfIdeal_coinvariantsι_unipotentRadical_comp_mkQuotient_eq_augmentation`: for reduced
-  `G`, a diagonalizable closed subgroup, or a torus, maps to `G ⧸ R_u(G)` with trivial kernel.
+* {forward (full := TauCeti.FiniteTypeCommHopfAlgCat.sup_unipotentRadicalDefiningIdeal_eq_augmentation_of_groupLikeSpanned)}`sup_unipotentRadicalDefiningIdeal_eq_augmentation_of_groupLikeSpanned`:
+  a diagonalizable closed subgroup meets the unipotent radical trivially.
+* {forward (full := TauCeti.FiniteTypeCommHopfAlgCat.sup_unipotentRadicalDefiningIdeal_eq_augmentation_of_torus)}`sup_unipotentRadicalDefiningIdeal_eq_augmentation_of_torus`:
+  a torus meets the unipotent radical trivially.
+* {forward (full := TauCeti.FiniteTypeCommHopfAlgCat.kernelHopfIdeal_coinvariantsι_unipotentRadical_comp_mkQuotient_eq_augmentation_of_groupLikeSpanned)}`kernelHopfIdeal_coinvariantsι_unipotentRadical_comp_mkQuotient_eq_augmentation_of_groupLikeSpanned`
+  and
+  {forward (full := TauCeti.FiniteTypeCommHopfAlgCat.kernelHopfIdeal_coinvariantsι_unipotentRadical_comp_mkQuotient_eq_augmentation_of_torus)}`kernelHopfIdeal_coinvariantsι_unipotentRadical_comp_mkQuotient_eq_augmentation_of_torus`:
+  for reduced $`G`, a diagonalizable closed subgroup, or a torus, maps to $`G / R_u(G)` with trivial
+  kernel.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Corollary 14.18 and Theorem 16.33.
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), Theorem 10.6.
+* J. S. Milne, _Algebraic Groups_ (2017), Corollary 14.18 and Theorem 16.33.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), Theorem 10.6.
 -/
 
 public section
@@ -70,10 +77,10 @@ universe u
 
 variable {k : Type u} [Field k] [IsAlgClosed k] (G : FiniteTypeCommHopfAlgCat.{u, u} k)
 
-/-- **A diagonalizable closed subgroup meets the unipotent radical trivially**, over an
-algebraically closed field and scheme-theoretically. If the Hopf ideal `I` cuts out a closed
-subgroup whose coordinate algebra is spanned by its group-like elements, then `I` and the defining
-ideal of the unipotent radical together generate the augmentation ideal. -/
+/-- *A diagonalizable closed subgroup meets the unipotent radical trivially*, over an algebraically
+closed field and scheme-theoretically. If the Hopf ideal {lean}`I` cuts out a closed subgroup whose
+coordinate algebra is spanned by its group-like elements, then {lean}`I` and the defining ideal of
+the unipotent radical together generate the augmentation ideal. -/
 theorem sup_unipotentRadicalDefiningIdeal_eq_augmentation_of_groupLikeSpanned
     {I : HopfIdeal k G}
     (hI : DiagonalizableGroup.groupLikeSpannedProperty k (quotient G I)) :
@@ -81,20 +88,20 @@ theorem sup_unipotentRadicalDefiningIdeal_eq_augmentation_of_groupLikeSpanned
   sup_eq_augmentation_of_groupLikeSpanned_of_smoothUnipotent G hI
     (smoothUnipotent_unipotentRadical G)
 
-/-- **A torus meets the unipotent radical trivially**, over an algebraically closed field and
-scheme-theoretically: if the Hopf ideal `I` cuts out a torus, then `I` and the defining ideal of
-the unipotent radical together generate the augmentation ideal. -/
+/-- *A torus meets the unipotent radical trivially*, over an algebraically closed field and
+scheme-theoretically: if the Hopf ideal {lean}`I` cuts out a torus, then {lean}`I` and the defining
+ideal of the unipotent radical together generate the augmentation ideal. -/
 theorem sup_unipotentRadicalDefiningIdeal_eq_augmentation_of_torus {I : HopfIdeal k G}
     (hI : torusCommHopfAlgProperty k (quotient G I)) :
     I ⊔ unipotentRadicalDefiningIdeal G = HopfIdeal.augmentation k G :=
   sup_unipotentRadicalDefiningIdeal_eq_augmentation_of_groupLikeSpanned G
     ((torusCommHopfAlgProperty.split k _ hI).groupLikeSpanned k _)
 
-/-- **A diagonalizable closed subgroup of a reduced group maps to the quotient by the unipotent
-radical with trivial kernel**, over an algebraically closed field and scheme-theoretically. If
-the Hopf ideal `I` cuts out a closed subgroup `D` whose coordinate algebra is spanned by its
-group-like elements, the coordinate map of the composite `D → G → G ⧸ R_u(G)` has kernel Hopf
-ideal the augmentation ideal. Here `O(G ⧸ R_u(G))` is the Hopf subalgebra of right
+/-- *A diagonalizable closed subgroup of a reduced group maps to the quotient by the unipotent
+radical with trivial kernel*, over an algebraically closed field and scheme-theoretically. If
+the Hopf ideal {lean}`I` cuts out a closed subgroup $`D` whose coordinate algebra is spanned by its
+group-like elements, the coordinate map of the composite $`D \to G \to G / R_u(G)` has kernel Hopf
+ideal the augmentation ideal. Here $`O(G / R_u(G))` is the Hopf subalgebra of right
 coinvariants. -/
 theorem
 kernelHopfIdeal_coinvariantsι_unipotentRadical_comp_mkQuotient_eq_augmentation_of_groupLikeSpanned
@@ -109,9 +116,9 @@ kernelHopfIdeal_coinvariantsι_unipotentRadical_comp_mkQuotient_eq_augmentation_
       (isNormal_unipotentRadicalDefiningIdeal G)]
   exact sup_unipotentRadicalDefiningIdeal_eq_augmentation_of_groupLikeSpanned G hI
 
-/-- **A torus of a reduced group maps to the quotient by the unipotent radical with trivial
-kernel**, over an algebraically closed field and scheme-theoretically: if the Hopf ideal `I` cuts
-out a torus `T`, the coordinate map of the composite `T → G → G ⧸ R_u(G)` has kernel Hopf ideal the
+/-- *A torus of a reduced group maps to the quotient by the unipotent radical with trivial kernel*,
+over an algebraically closed field and scheme-theoretically: if the Hopf ideal {lean}`I` cuts out a
+torus $`T`, the coordinate map of the composite $`T \to G \to G / R_u(G)` has kernel Hopf ideal the
 augmentation ideal. -/
 theorem kernelHopfIdeal_coinvariantsι_unipotentRadical_comp_mkQuotient_eq_augmentation_of_torus
     [IsReduced G] {I : HopfIdeal k G} (hI : torusCommHopfAlgProperty k (quotient G I)) :

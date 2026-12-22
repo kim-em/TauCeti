@@ -8,41 +8,47 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Tannaka.GroupFunctor
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.ScalarExtension.FiberFunctor
 public import TauCeti.CategoryTheory.Tannaka.TensorAutFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor automorphisms of the fibre functor of finite comodules
 
-Let `H` be a bialgebra over a commutative ring `R`. Two group functors on commutative `R`-algebras
-describe the tensor automorphisms of the finite `H`-comodules:
+Let $`H` be a bialgebra over a commutative ring $`R`. Two group functors on commutative
+$`R`-algebras describe the tensor automorphisms of the finite $`H`-comodules:
 
-* `(FGComoduleCat.moduleFiberFunctor R H).tensorAutFunctor`, the instance of the construction
-  `CategoryTheory.Functor.tensorAutFunctor` for an arbitrary fibre functor, which uses Mathlib's
-  extension of scalars `ModuleCat.extendScalars`;
-* `TauCeti.Tannaka.tensorAutFunctor R H`, which uses the scalar extension
-  `A ⊗[R] M` of finite comodules with values in semimodules.
+* the tensor-automorphism functor of {name}`TauCeti.FGComoduleCat.moduleFiberFunctor` applied to
+  $`R` and $`H`, the instance of the construction {name}`CategoryTheory.Functor.tensorAutFunctor`
+  for an arbitrary fibre functor, which uses Mathlib's extension of scalars
+  {name}`ModuleCat.extendScalars`;
+* {forward}`TauCeti.Tannaka.tensorAutFunctor` applied to $`R` and $`H`, which uses the scalar
+  extension $`A \otimes_{R} M` of finite comodules with values in semimodules.
 
-This file identifies them. Both take values in `GrpCat.{max (u + 1) v}` for `R : Type u` and
-`H : Type v`, so no universe lift is needed. When `H` is a commutative Hopf algebra over a field,
-the known reconstruction of `H` from its finite comodules
-(`TauCeti.Tannaka.pointsFunctorIsoTensorAutFunctor`) then shows that `H` represents the tensor
-automorphisms of the fibre functor. The first functor is invariant under monoidal equivalences of
-the source category (`CategoryTheory.Functor.tensorAutFunctorIsoOfIso`), so this carries over to
-every fibre functor on a monoidal category `D` with a monoidal equivalence `e` from `D` to the
-finite comodules of `H` and a monoidal isomorphism between the fibre functor and
-`e.functor ⋙ FGComoduleCat.moduleFiberFunctor R H`.
+This file identifies them. Both take values in {forward_lean}`GrpCat.{max (u + 1) v}` for
+$`R : \operatorname{Type} u` and $`H : \operatorname{Type} v`, so no universe lift is needed. When
+$`H` is a commutative Hopf algebra over a field, the known reconstruction of $`H` from its finite
+comodules ({name}`TauCeti.Tannaka.pointsFunctorIsoTensorAutFunctor`) then shows that $`H` represents
+the tensor automorphisms of the fibre functor. The first functor is invariant under monoidal
+equivalences of the source category ({name}`CategoryTheory.Functor.tensorAutFunctorIsoOfIso`), so
+this carries over to every fibre functor on a monoidal category $`D` with a monoidal equivalence
+$`e` from $`D` to the finite comodules of $`H` and a monoidal isomorphism between the fibre functor
+and the composite of the functor of $`e` with {name}`TauCeti.FGComoduleCat.moduleFiberFunctor`
+applied to $`R` and $`H`.
 
 ## Main declarations
 
-* `TauCeti.Tannaka.fiberFunctorTensorAutEquiv`: the isomorphism of groups for one value algebra.
-* `TauCeti.Tannaka.fiberFunctorTensorAutFunctorIso`: the isomorphism of group functors.
-* `TauCeti.Tannaka.pointsFunctorIsoFiberFunctorTensorAutFunctor`: the functor of points of a
-  commutative Hopf algebra over a field is the tensor-automorphism functor of its fibre functor.
+* {forward}`TauCeti.Tannaka.fiberFunctorTensorAutEquiv`: the isomorphism of groups for one value
+  algebra.
+* {forward}`TauCeti.Tannaka.fiberFunctorTensorAutFunctorIso`: the isomorphism of group functors.
+* {forward}`TauCeti.Tannaka.pointsFunctorIsoFiberFunctorTensorAutFunctor`: the functor of points of
+  a commutative Hopf algebra over a field is the tensor-automorphism functor of its fibre functor.
 
 ## References
 
-* P. Deligne, J. S. Milne, *Tannakian categories*, in *Hodge cycles, motives, and Shimura
+* P. Deligne, J. S. Milne, _Tannakian categories_, in *Hodge cycles, motives, and Shimura
   varieties*, Lecture Notes in Math. 900 (1982), §2, Proposition 2.8.
-* J. S. Milne, *Algebraic Groups* (2017), §9.4.
+* J. S. Milne, _Algebraic Groups_ (2017), §9.4.
 -/
 
 public section
@@ -60,8 +66,8 @@ variable (R : Type u) [CommRing R]
 variable (H : Type v) [Semiring H] [Bialgebra R H]
 variable (A : Type u) [CommRing A] [Algebra R A]
 
-/-- The monoidal automorphisms of the scalar extension to `A` of the fibre functor of finite
-comodules are the tensor automorphisms of scalar extension of finite comodules to `A`. -/
+/-- The monoidal automorphisms of the scalar extension to {lean}`A` of the fibre functor of finite
+comodules are the tensor automorphisms of scalar extension of finite comodules to {lean}`A`. -/
 noncomputable def fiberFunctorTensorAutEquiv :
     Aut (LaxMonoidalFunctor.of ((FGComoduleCat.moduleFiberFunctor R H).scalarExtension A)) ≃*
       Aut (FGComoduleCat.scalarExtensionMonoidalFunctor R H A) :=
@@ -73,8 +79,8 @@ noncomputable def fiberFunctorTensorAutEquiv :
       (FGComoduleCat.scalarExtensionForgetIso R H A)
       (FGComoduleCat.isMonoidal_scalarExtensionForgetIso_hom R H A)))
 
-/-- The transported components of the tensor automorphism attached to `η` are the components of
-`η`, conjugated by the identification of the two scalar extensions. -/
+/-- The transported components of the tensor automorphism attached to {lean}`η` are the components
+of {lean}`η`, conjugated by the identification of the two scalar extensions. -/
 @[simp]
 theorem scalarExtensionComponent_fiberFunctorTensorAutEquiv
     (η : Aut (LaxMonoidalFunctor.of ((FGComoduleCat.moduleFiberFunctor R H).scalarExtension A)))
@@ -122,8 +128,9 @@ theorem scalarExtensionComponent_fiberFunctorTensorAutEquiv
   -- `exact` does and `rw` and `simp` do not.
   exact Category.assoc _ _ _
 
-/-- The components of the monoidal automorphism attached to a tensor automorphism `θ` are the
-transported components of `θ`, conjugated by the identification of the two scalar extensions. -/
+/-- The components of the monoidal automorphism attached to a tensor automorphism {lean}`θ` are the
+transported components of {lean}`θ`, conjugated by the identification of the two scalar extensions.
+-/
 @[simp]
 theorem fiberFunctorTensorAutEquiv_symm_apply_asIso_hom_hom_app_hom
     (θ : Aut (FGComoduleCat.scalarExtensionMonoidalFunctor R H A))
@@ -138,7 +145,7 @@ theorem fiberFunctorTensorAutEquiv_symm_apply_asIso_hom_hom_app_hom
   exact LinearMap.ext fun x ↦ ((e.symm_apply_apply _).trans
     (congrArg (η.asIso.hom.hom.app M).hom (e.symm_apply_apply x))).symm
 
-/-- `fiberFunctorTensorAutEquiv` commutes with base change of the value algebra. -/
+/-- {name}`fiberFunctorTensorAutEquiv` commutes with base change of the value algebra. -/
 theorem fiberFunctorTensorAutEquiv_tensorAutMapValue {B : Type u} [CommRing B] [Algebra R B]
     (f : A →ₐ[R] B)
     (η : Aut (LaxMonoidalFunctor.of ((FGComoduleCat.moduleFiberFunctor R H).scalarExtension A))) :
@@ -155,8 +162,8 @@ theorem fiberFunctorTensorAutEquiv_tensorAutMapValue {B : Type u} [CommRing B] [
   exact FGComoduleCat.scalarExtensionForgetEquiv_conj_rTensor R H A f M
     (η.asIso.hom.hom.app M) t
 
-/-- The tensor-automorphism functor of the fibre functor of finite `H`-comodules is the
-tensor-automorphism functor of the bialgebra `H`. -/
+/-- The tensor-automorphism functor of the fibre functor of finite {lean}`H`-comodules is the
+tensor-automorphism functor of the bialgebra {lean}`H`. -/
 noncomputable def fiberFunctorTensorAutFunctorIso :
     (FGComoduleCat.moduleFiberFunctor R H).tensorAutFunctor ≅ tensorAutFunctor R H :=
   NatIso.ofComponents
@@ -174,8 +181,8 @@ noncomputable def fiberFunctorTensorAutFunctorIso :
       Category.id_comp]
     exact (reassoc_of% h) _
 
-/-- The components of `fiberFunctorTensorAutFunctorIso` are the isomorphisms
-`fiberFunctorTensorAutEquiv`. -/
+/-- The components of {name}`fiberFunctorTensorAutFunctorIso` are the isomorphisms
+{name}`fiberFunctorTensorAutEquiv`. -/
 @[simp]
 theorem fiberFunctorTensorAutFunctorIso_hom_app (A : CommAlgCat.{u} R) :
     (fiberFunctorTensorAutFunctorIso R H).hom.app A =
@@ -183,8 +190,8 @@ theorem fiberFunctorTensorAutFunctorIso_hom_app (A : CommAlgCat.{u} R) :
         eqToHom (tensorAutFunctor_obj R H A).symm :=
   (rfl)
 
-/-- The components of the inverse of `fiberFunctorTensorAutFunctorIso` are the inverses of the
-isomorphisms `fiberFunctorTensorAutEquiv`. -/
+/-- The components of the inverse of {name}`fiberFunctorTensorAutFunctorIso` are the inverses of the
+isomorphisms {name}`fiberFunctorTensorAutEquiv`. -/
 @[simp]
 theorem fiberFunctorTensorAutFunctorIso_inv_app (A : CommAlgCat.{u} R) :
     (fiberFunctorTensorAutFunctorIso R H).inv.app A =
@@ -197,18 +204,18 @@ section Reconstruction
 
 variable (k H : Type u) [Field k] [CommRing H] [HopfAlgebra k H]
 
-/-- A commutative Hopf algebra `H` over a field represents the tensor automorphisms of the fibre
-functor of its finite comodules: the functor of points of `H`, after the universe lift that
-`pointsFunctorIsoTensorAutFunctor` needs, is the tensor-automorphism functor of the fibre
+/-- A commutative Hopf algebra {lean}`H` over a field represents the tensor automorphisms of the
+fibre functor of its finite comodules: the functor of points of {lean}`H`, after the universe lift
+that {name}`pointsFunctorIsoTensorAutFunctor` needs, is the tensor-automorphism functor of the fibre
 functor. -/
 noncomputable def pointsFunctorIsoFiberFunctorTensorAutFunctor :
     HopfAlgebra.pointsFunctor (R := k) (H := H) ⋙ GrpCat.uliftFunctor.{u + 1, u} ≅
       (FGComoduleCat.moduleFiberFunctor k H).tensorAutFunctor :=
   pointsFunctorIsoTensorAutFunctor k H ≪≫ (fiberFunctorTensorAutFunctorIso k H).symm
 
-/-- The monoidal automorphism attached to a point of `H` corresponds to the tensor action of the
-point on finite comodules. Not a `simp` lemma, for the same reason as
-`pointsFunctorIsoTensorAutFunctor_hom_app_apply`. -/
+/-- The monoidal automorphism attached to a point of {lean}`H` corresponds to the tensor action of
+the point on finite comodules. Not a {tactic}`simp` lemma, for the same reason as
+{name}`pointsFunctorIsoTensorAutFunctor_hom_app_apply`. -/
 theorem fiberFunctorTensorAutEquiv_pointsFunctorIsoFiberFunctorTensorAutFunctor_hom_app_apply
     (A : CommAlgCat.{u} k) (x : ULift.{u + 1} (WithConv (H →ₐ[k] A))) :
     fiberFunctorTensorAutEquiv k H A
@@ -217,9 +224,10 @@ theorem fiberFunctorTensorAutEquiv_pointsFunctorIsoFiberFunctorTensorAutFunctor_
   rw [← pointsFunctorIsoTensorAutFunctor_hom_app_apply]
   exact (fiberFunctorTensorAutEquiv k H A).apply_symm_apply _
 
-/-- The inverse of `pointsFunctorIsoFiberFunctorTensorAutFunctor` reconstructs the point of `H`
-from the tensor automorphism of finite comodules that corresponds to a monoidal automorphism of the
-fibre functor. Not a `simp` lemma, for the same reason as the previous one. -/
+/-- The inverse of {name}`pointsFunctorIsoFiberFunctorTensorAutFunctor` reconstructs the point of
+{lean}`H` from the tensor automorphism of finite comodules that corresponds to a monoidal
+automorphism of the fibre functor. Not a {tactic}`simp` lemma, for the same reason as the previous
+one. -/
 theorem pointsFunctorIsoFiberFunctorTensorAutFunctor_inv_app_apply (A : CommAlgCat.{u} k)
     (η : Aut (LaxMonoidalFunctor.of ((FGComoduleCat.moduleFiberFunctor k H).scalarExtension A))) :
     ((pointsFunctorIsoFiberFunctorTensorAutFunctor k H).inv.app A η).down =

@@ -16,24 +16,36 @@ import TauCeti.Algebra.Coalgebra.Comodule.Inverse
 import TauCeti.Algebra.Coalgebra.Comodule.Product
 import TauCeti.Algebra.Coalgebra.Comodule.Transport
 import TauCeti.Algebra.Lie.Sl2.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integrating finite-dimensional `sl₂`-modules to rational `SL₂`-representations
+# Integrating finite-dimensional $`sl_2`-modules to rational $`\operatorname{SL}_2`-representations
 
-Every finite-dimensional `sl (Fin 2) k`-module over a characteristic-zero field `k` integrates to a
-unique rational `SL₂`-representation (`comoduleOfLieModule`, `existsUnique_comodule_of_lieModule`),
-functorially in Lie-module homomorphisms (`comoduleHomOfLieModuleHom`, preserving identity and
-composition) and preserving invariant subspaces (`exists_subcomodule_comoduleOfLieModule_iff`),
-without assuming algebraic closure of `k` or restricting the module universe. In particular,
-`binaryFormsEquivSl2Std k d` promotes to mutually inverse `O(SL₂)`-comodule homomorphisms between
-`binaryForms k d` and `Sl2Std k d` (`binaryFormsToSl2StdComoduleHom`,
-`sl2StdToBinaryFormsComoduleHom`). Downstream, `Sl2Triple/Basic.lean` uses this to integrate `sl₂`
-triples to `SL₂ ⟶ G`; `comoduleOfLieModule` is a `def` (installed locally via `letI`) rather than a
-global `instance` to avoid comodule diamonds on a single `k`-vector space.
+Every finite-dimensional $`\operatorname{sl}(\operatorname{Fin}(2), k)`-module over a
+characteristic-zero field $`k` integrates to a unique rational $`\operatorname{SL}_2`-representation
+({forward (full := TauCeti.SpecialLinear.comoduleOfLieModule)}`comoduleOfLieModule`,
+{forward (full := TauCeti.SpecialLinear.existsUnique_comodule_of_lieModule)}`existsUnique_comodule_of_lieModule`),
+functorially in Lie-module homomorphisms
+({forward (full := TauCeti.SpecialLinear.comoduleHomOfLieModuleHom)}`comoduleHomOfLieModuleHom`,
+preserving identity and composition) and preserving invariant subspaces
+({forward (full := TauCeti.SpecialLinear.exists_subcomodule_comoduleOfLieModule_iff)}`exists_subcomodule_comoduleOfLieModule_iff`),
+without assuming algebraic closure of $`k` or restricting the module universe. In particular,
+$`\operatorname{binaryFormsEquivSl2Std}(k, d)` promotes to mutually inverse
+$`O(\operatorname{SL}_2)`-comodule homomorphisms between $`\operatorname{binaryForms}(k, d)` and
+{forward_lean (ns := TauCeti.SpecialLinear)}`Sl2Std k d`
+({forward (full := TauCeti.SpecialLinear.binaryFormsToSl2StdComoduleHom)}`binaryFormsToSl2StdComoduleHom`,
+{forward (full := TauCeti.SpecialLinear.sl2StdToBinaryFormsComoduleHom)}`sl2StdToBinaryFormsComoduleHom`).
+Downstream, the Sl2Triple basic file uses this to integrate $`sl_2` triples to
+$`\operatorname{SL}_2 \longrightarrow G`;
+{forward (full := TauCeti.SpecialLinear.comoduleOfLieModule)}`comoduleOfLieModule` is a definition
+(installed locally via {tactic}`letI`) rather than a global {attr}`instance` to avoid comodule
+diamonds on a single $`k`-vector space.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, 2nd ed., §7; J. S. Milne, *Algebraic Groups*, §12, §22.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed., §7; J. S. Milne, _Algebraic Groups_, §12, §22.
 -/
 
 public section
@@ -47,9 +59,10 @@ universe u w w'
 
 attribute [local instance] polynomialComodule
 
-/-- **Existence and uniqueness of rational `SL₂`-integration.** Every finite-dimensional
-`sl (Fin 2) k`-module over a characteristic-zero field carries a unique `O(SL₂)`-comodule structure
-whose differential agrees with the Lie-module action across `tangentLieEquivSl 2`. -/
+/-- *Existence and uniqueness of rational $`\operatorname{SL}_2`-integration.* Every
+finite-dimensional {lean}`LieAlgebra.SpecialLinear.sl (Fin 2) k`-module over a characteristic-zero
+field carries a unique $`O(\operatorname{SL}_2)`-comodule structure whose differential agrees with
+the Lie-module action across $`\operatorname{tangentLieEquivSl}(2)`. -/
 theorem existsUnique_comodule_of_lieModule (k : Type u) [Field k] [CharZero k] (M : Type w)
     [AddCommGroup M] [Module k M] [Module.Finite k M] [LieRingModule (SpecialLinear.sl (Fin 2) k) M]
     [LieModule k (SpecialLinear.sl (Fin 2) k) M] :
@@ -85,10 +98,12 @@ theorem existsUnique_comodule_of_lieModule (k : Type u) [Field k] [CharZero k] (
     (geometricallyConnectedCommHopfAlgProperty_coordinateHopfAlgebra k 2) fun d m ↦
       (hc' d m).trans (hcM d m).symm⟩
 
-/-- **The canonical `O(SL₂)`-comodule integrating a finite-dimensional `sl (Fin 2) k`-module.**
-Over a characteristic-zero field `k`, this is the unique `O(SL₂)`-comodule structure on `M` whose
-`Comodule.differential` recovers the `sl (Fin 2) k`-action across `tangentLieEquivSl 2`
-(`differential_comoduleOfLieModule`, `eq_comoduleOfLieModule_iff`). -/
+/-- *The canonical $`O(\operatorname{SL}_2)`-comodule integrating a finite-dimensional
+{lean}`LieAlgebra.SpecialLinear.sl (Fin 2) k`-module.* Over a characteristic-zero field {lean}`k`,
+this is the unique $`O(\operatorname{SL}_2)`-comodule structure on {lean}`M` whose
+{name}`Comodule.differential` recovers the {lean}`LieAlgebra.SpecialLinear.sl (Fin 2) k`-action
+across $`\operatorname{tangentLieEquivSl}(2)` ({forward}`differential_comoduleOfLieModule`,
+{forward}`eq_comoduleOfLieModule_iff`). -/
 @[implicit_reducible] noncomputable def comoduleOfLieModule (k : Type u) [Field k] [CharZero k]
     (M : Type w) [AddCommGroup M] [Module k M] [Module.Finite k M]
     [LieRingModule (SpecialLinear.sl (Fin 2) k) M] [LieModule k (SpecialLinear.sl (Fin 2) k) M] :
@@ -101,7 +116,8 @@ variable {k : Type u} [Field k] [CharZero k] {M : Type w} [AddCommGroup M] [Modu
   [Module.Finite k N] [LieRingModule (SpecialLinear.sl (Fin 2) k) N]
   [LieModule k (SpecialLinear.sl (Fin 2) k) N]
 
-/-- The differential of `comoduleOfLieModule` agrees with `sl (Fin 2) k` via `tangentLieEquivSl`. -/
+/-- The differential of {name}`comoduleOfLieModule` agrees with
+{lean}`LieAlgebra.SpecialLinear.sl (Fin 2) k` via {name}`tangentLieEquivSl`. -/
 theorem differential_comoduleOfLieModule (d : Derivation k (coordinateHopfAlgebra k 2)
     (Bialgebra.CounitAlgebra k (coordinateHopfAlgebra k 2) k)) (m : M) :
     letI := comoduleOfLieModule k M
@@ -109,14 +125,14 @@ theorem differential_comoduleOfLieModule (d : Derivation k (coordinateHopfAlgebr
       ⁅tangentLieEquivSl (R := k) (B := k) 2 d, m⁆ :=
   (existsUnique_comodule_of_lieModule k M).choose_spec.1 d m
 
-/-- Evaluating `Comodule.differential` for `comoduleOfLieModule` at `(tangentLieEquivSl 2).symm A`
-recovers `⁅A, m⁆`. -/
+/-- Evaluating {name}`Comodule.differential` for {name}`comoduleOfLieModule` at
+{lean}`(tangentLieEquivSl (R := k) (B := k) 2).symm A` recovers {lean}`⁅A, m⁆`. -/
 theorem differential_comoduleOfLieModule_symm (A : SpecialLinear.sl (Fin 2) k) (m : M) :
     letI := comoduleOfLieModule k M; Comodule.differential (R := k) (H := coordinateHopfAlgebra k 2)
       ((tangentLieEquivSl (R := k) (B := k) 2).symm A) m = ⁅A, m⁆ := by
   let _ := comoduleOfLieModule k M; rw [differential_comoduleOfLieModule, LieEquiv.apply_symm_apply]
 
-/-- Uniqueness characterization of `comoduleOfLieModule k M` by its differential. -/
+/-- Uniqueness characterization of {lean}`comoduleOfLieModule k M` by its differential. -/
 theorem eq_comoduleOfLieModule_iff (c : Comodule k (coordinateHopfAlgebra k 2) M) :
     c = comoduleOfLieModule k M ↔
       ∀ (d : Derivation k (coordinateHopfAlgebra k 2)
@@ -126,8 +142,10 @@ theorem eq_comoduleOfLieModule_iff (c : Comodule k (coordinateHopfAlgebra k 2) M
   ⟨fun h ↦ h ▸ differential_comoduleOfLieModule,
     (existsUnique_comodule_of_lieModule k M).choose_spec.2 c⟩
 
-/-- **Functoriality of `SL₂`-integration.** Every `sl (Fin 2) k`-module homomorphism between
-finite-dimensional `sl (Fin 2) k`-modules is a morphism of `O(SL₂)`-comodules. -/
+/-- *Functoriality of $`\operatorname{SL}_2`-integration.* Every
+{lean}`LieAlgebra.SpecialLinear.sl (Fin 2) k`-module homomorphism between finite-dimensional
+{lean}`LieAlgebra.SpecialLinear.sl (Fin 2) k`-modules is a morphism of
+$`O(\operatorname{SL}_2)`-comodules. -/
 noncomputable def comoduleHomOfLieModuleHom (f : M →ₗ⁅k,SpecialLinear.sl (Fin 2) k⁆ N) :
     letI := comoduleOfLieModule k M; letI := comoduleOfLieModule k N
     Comodule.Hom k (coordinateHopfAlgebra k 2) M N :=
@@ -144,14 +162,14 @@ noncomputable def comoduleHomOfLieModuleHom (f : M →ₗ⁅k,SpecialLinear.sl (
     (m : M) : letI := comoduleOfLieModule k M; letI := comoduleOfLieModule k N
     comoduleHomOfLieModuleHom f m = f m := by rfl
 
-/-- `comoduleHomOfLieModuleHom` preserves the identity morphism. -/
+/-- {name}`comoduleHomOfLieModuleHom` preserves the identity morphism. -/
 @[simp] theorem comoduleHomOfLieModuleHom_id :
     letI := comoduleOfLieModule k M
     comoduleHomOfLieModuleHom (LieModuleHom.id : M →ₗ⁅k,SpecialLinear.sl (Fin 2) k⁆ M) =
       Comodule.Hom.id k (coordinateHopfAlgebra k 2) M :=
   letI := comoduleOfLieModule k M; Comodule.Hom.ext fun _ ↦ rfl
 
-/-- `comoduleHomOfLieModuleHom` preserves composition of Lie-module homomorphisms. -/
+/-- {name}`comoduleHomOfLieModuleHom` preserves composition of Lie-module homomorphisms. -/
 @[simp] theorem comoduleHomOfLieModuleHom_comp
     {P : Type*} [AddCommGroup P] [Module k P] [Module.Finite k P]
     [LieRingModule (SpecialLinear.sl (Fin 2) k) P] [LieModule k (SpecialLinear.sl (Fin 2) k) P]
@@ -162,9 +180,11 @@ noncomputable def comoduleHomOfLieModuleHom (f : M →ₗ⁅k,SpecialLinear.sl (
   letI := comoduleOfLieModule k M; letI := comoduleOfLieModule k N
   letI := comoduleOfLieModule k P; Comodule.Hom.ext fun _ ↦ rfl
 
-/-- **Comodule promotion of `binaryFormsEquivSl2Std k d`.** Over a characteristic-zero field `k`,
-the canonical linear equivalence `binaryFormsEquivSl2Std k d : binaryForms k d ≃ₗ[k] Sl2Std k d`
-is a morphism of `O(SL₂)`-comodules into `Sl2Std k d` equipped with `comoduleOfLieModule`. -/
+/-- *Comodule promotion of {lean}`binaryFormsEquivSl2Std k d`.* Over a characteristic-zero field
+{lean}`k`, the canonical linear equivalence
+{lean}`binaryFormsEquivSl2Std k d : binaryForms k d ≃ₗ[k] Sl2Std k d` is a morphism of
+$`O(\operatorname{SL}_2)`-comodules into {lean}`Sl2Std k d` equipped with
+{name}`comoduleOfLieModule`. -/
 noncomputable def binaryFormsToSl2StdComoduleHom (k : Type u) [Field k] [CharZero k] (d : ℕ) :
     letI := comoduleOfLieModule k (Sl2Std k d)
     Comodule.Hom k (coordinateHopfAlgebra k 2) (binaryForms k d) (Sl2Std k d) :=
@@ -176,8 +196,9 @@ noncomputable def binaryFormsToSl2StdComoduleHom (k : Type u) [Field k] [CharZer
         rw [differential_comoduleOfLieModule, LinearEquiv.coe_toLinearMap,
           binaryFormsEquivSl2Std_differential]⟩
 
-/-- The inverse of `binaryFormsEquivSl2Std k d` as a morphism of `O(SL₂)`-comodules from
-`Sl2Std k d` (equipped with `comoduleOfLieModule`) to `binaryForms k d`. -/
+/-- The inverse of {lean}`binaryFormsEquivSl2Std k d` as a morphism of
+$`O(\operatorname{SL}_2)`-comodules from {lean}`Sl2Std k d` (equipped with
+{name}`comoduleOfLieModule`) to {lean}`binaryForms k d`. -/
 noncomputable def sl2StdToBinaryFormsComoduleHom (k : Type u) [Field k] [CharZero k] (d : ℕ) :
     letI := comoduleOfLieModule k (Sl2Std k d)
     Comodule.Hom k (coordinateHopfAlgebra k 2) (Sl2Std k d) (binaryForms k d) :=
@@ -204,7 +225,8 @@ noncomputable def sl2StdToBinaryFormsComoduleHom (k : Type u) [Field k] [CharZer
     letI := comoduleOfLieModule k (Sl2Std k d)
     sl2StdToBinaryFormsComoduleHom k d v = (binaryFormsEquivSl2Std k d).symm v := by rfl
 
-/-- `sl2StdToBinaryFormsComoduleHom` is left inverse to `binaryFormsToSl2StdComoduleHom`. -/
+/-- {name}`sl2StdToBinaryFormsComoduleHom` is left inverse to
+{name}`binaryFormsToSl2StdComoduleHom`. -/
 theorem sl2StdToBinaryFormsComoduleHom_comp_binaryFormsToSl2StdComoduleHom (d : ℕ) :
     letI := comoduleOfLieModule k (Sl2Std k d)
     (sl2StdToBinaryFormsComoduleHom k d).comp (binaryFormsToSl2StdComoduleHom k d) =
@@ -212,7 +234,8 @@ theorem sl2StdToBinaryFormsComoduleHom_comp_binaryFormsToSl2StdComoduleHom (d : 
   letI := comoduleOfLieModule k (Sl2Std k d)
   Comodule.Hom.ext fun g ↦ (binaryFormsEquivSl2Std k d).symm_apply_apply g
 
-/-- `sl2StdToBinaryFormsComoduleHom` is right inverse to `binaryFormsToSl2StdComoduleHom`. -/
+/-- {name}`sl2StdToBinaryFormsComoduleHom` is right inverse to
+{name}`binaryFormsToSl2StdComoduleHom`. -/
 theorem binaryFormsToSl2StdComoduleHom_comp_sl2StdToBinaryFormsComoduleHom (d : ℕ) :
     letI := comoduleOfLieModule k (Sl2Std k d)
     (binaryFormsToSl2StdComoduleHom k d).comp (sl2StdToBinaryFormsComoduleHom k d) =
@@ -220,8 +243,8 @@ theorem binaryFormsToSl2StdComoduleHom_comp_sl2StdToBinaryFormsComoduleHom (d : 
   letI := comoduleOfLieModule k (Sl2Std k d)
   Comodule.Hom.ext fun v ↦ (binaryFormsEquivSl2Std k d).apply_symm_apply v
 
-/-- A `k`-submodule of `M` underlies an `O(SL₂)`-subcomodule for `comoduleOfLieModule k M` iff it is
-`sl (Fin 2) k`-stable. -/
+/-- A {lean}`k`-submodule of {lean}`M` underlies an $`O(\operatorname{SL}_2)`-subcomodule for
+{lean}`comoduleOfLieModule k M` iff it is {lean}`LieAlgebra.SpecialLinear.sl (Fin 2) k`-stable. -/
 theorem exists_subcomodule_comoduleOfLieModule_iff (S : Submodule k M) :
     letI := comoduleOfLieModule k M
     (∃ W : Subcomodule k (coordinateHopfAlgebra k 2) M, W.toSubmodule = S) ↔

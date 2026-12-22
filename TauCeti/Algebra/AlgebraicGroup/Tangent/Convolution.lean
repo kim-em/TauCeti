@@ -7,20 +7,22 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Cotangent
 
+set_option doc.verso true
+
 /-!
 # Convolution acts additively on cotangent spaces
 
-For counit-preserving algebra maps from a bialgebra to a commutative bialgebra, convolution
-becomes addition after applying the cotangent displacement. In particular, the multiplication-by-`n`
-map of an affine monoid induces multiplication by `n` on its cotangent space at the identity.
+For counit-preserving algebra maps from a bialgebra to a commutative bialgebra, convolution becomes
+addition after applying the cotangent displacement. In particular, the multiplication-by-$`n` map of
+an affine monoid induces multiplication by $`n` on its cotangent space at the identity.
 
 The displacement formulas need no cocommutativity. For bundled bialgebra maps, the source is
 cocommutative so that their convolution is again a bialgebra map.
 
 ## References
 
-* J. Tate and F. Oort, *Group schemes of prime order*, Ann. Sci. École Norm. Sup. (4) 3 (1970),
-  1–21, §1, for the convolution description of multiplication-by-`n`:
+* J. Tate and F. Oort, _Group schemes of prime order_, Ann. Sci. École Norm. Sup. (4) 3 (1970),
+  1–21, §1, for the convolution description of multiplication-by-$`n`:
   https://www.numdam.org/item/ASENS_1970_4_3_1_1_0/.
 -/
 

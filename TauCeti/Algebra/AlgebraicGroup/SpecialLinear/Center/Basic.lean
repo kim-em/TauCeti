@@ -10,38 +10,41 @@ public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Yoneda
 public import TauCeti.Algebra.AlgebraicGroup.RootsOfUnity.Basic
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Basic
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The center of the special linear group
 
-For a field `k` and a positive integer `n`, this file identifies the center of the special
-linear group scheme `SLₙ` with the roots-of-unity group scheme `μₙ`. A root of unity acts by
-its scalar matrix. Mathlib's equivalence
-`Matrix.SpecialLinearGroup.center_equiv_rootsOfUnity'` supplies the matrix-theoretic
+For a field $`k` and a positive integer $`n`, this file identifies the center of the special linear
+group scheme $`\operatorname{SL}_n` with the roots-of-unity group scheme $`\mu_n`. A root of unity
+acts by its scalar matrix. Mathlib's equivalence
+{name}`Matrix.SpecialLinearGroup.center_equiv_rootsOfUnity'` supplies the matrix-theoretic
 classification of the center; universal centrality then upgrades it to the represented center.
 
 The natural pointwise equivalence and full faithfulness of the Hopf-algebra functor of points
 give an isomorphism
 
-```text
+```
   k[SLₙ] / I(Z(SLₙ)) ≅ k[Multiplicative (ZMod n)]
 ```
 
 of commutative Hopf algebras. This is the center calculation used by the standard central
-isogeny from `SLₙ` toward its adjoint form.
+isogeny from $`\operatorname{SL}_n` toward its adjoint form.
 
 ## Main declarations
 
-* `TauCeti.SpecialLinear.rootsOfUnityScalarPoints`: the scalar-matrix map from `μₙ`-points to
-  `SLₙ`-points.
-* `TauCeti.SpecialLinear.rootsOfUnityScalarCenterNatIso`: the natural isomorphism from `μₙ`-points
-  to the represented center of `SLₙ`.
-* `TauCeti.SpecialLinear.centerCoordinateIsoGroupAlgebra`: the center coordinate Hopf algebra of
-  `SLₙ` is the group algebra of `Multiplicative (ZMod n)`.
+* {forward}`TauCeti.SpecialLinear.rootsOfUnityScalarPoints`: the scalar-matrix map from
+  $`\mu_n`-points to $`\operatorname{SL}_n`-points.
+* {forward}`TauCeti.SpecialLinear.rootsOfUnityScalarCenterNatIso`: the natural isomorphism from
+  $`\mu_n`-points to the represented center of $`\operatorname{SL}_n`.
+* {forward}`TauCeti.SpecialLinear.centerCoordinateIsoGroupAlgebra`: the center coordinate Hopf
+  algebra of $`\operatorname{SL}_n` is the group algebra of {forward_lean}`Multiplicative (ZMod n)`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Examples 2.4 and 5.49, and §18.a.
+* J. S. Milne, _Algebraic Groups_ (2017), Examples 2.4 and 5.49, and §18.a.
 -/
 
 public section
@@ -56,7 +59,8 @@ universe u v w
 
 variable (n : ℕ)
 
-/-- The scalar-matrix homomorphism from `n`th roots of unity to `SL(Fin n, A)`. -/
+/-- The scalar-matrix homomorphism from {lean}`n`th roots of unity to
+$`\operatorname{SL}(\operatorname{Fin} n, A)`. -/
 noncomputable def rootsOfUnityScalarSL {A : Type v} [CommRing A] :
     rootsOfUnity n A →* Matrix.SpecialLinearGroup (Fin n) A where
   toFun ζ := (⟨Matrix.scalar (Fin n) ((ζ : Aˣ) : A), by
@@ -76,7 +80,7 @@ noncomputable def rootsOfUnityScalarSL {A : Type v} [CommRing A] :
         Matrix.scalar (Fin n) (((ξ : Aˣ) : A))
     simp
 
-/-- The underlying matrix of `rootsOfUnityScalarSL` is the corresponding scalar matrix. -/
+/-- The underlying matrix of {name}`rootsOfUnityScalarSL` is the corresponding scalar matrix. -/
 @[simp]
 theorem coe_rootsOfUnityScalarSL {A : Type v} [CommRing A] (ζ : rootsOfUnity n A) :
     ((rootsOfUnityScalarSL n ζ : Matrix.SpecialLinearGroup (Fin n) A) :
@@ -92,7 +96,7 @@ noncomputable def rootsOfUnityScalarPoints
     (rootsOfUnityScalarSL n).comp
       (RootsOfUnityGroup.pointsMulEquiv (R := R) (A := A) n).toMonoidHom
 
-/-- Under the standard point equivalences, `rootsOfUnityScalarPoints` is the scalar matrix
+/-- Under the standard point equivalences, {name}`rootsOfUnityScalarPoints` is the scalar matrix
 attached to a root of unity. -/
 @[simp]
 theorem pointsMulEquiv_rootsOfUnityScalarPoints
@@ -116,7 +120,7 @@ theorem coe_pointsMulEquiv_rootsOfUnityScalarPoints
         ((RootsOfUnityGroup.pointsMulEquiv (R := R) (A := A) n f : Aˣ) : A) := by
   rw [pointsMulEquiv_rootsOfUnityScalarPoints, coe_rootsOfUnityScalarSL]
 
-/-- For `0 < n`, the scalar roots-of-unity map is injective. -/
+/-- For $`0 < n`, the scalar roots-of-unity map is injective. -/
 theorem rootsOfUnityScalarPoints_injective (hn : 0 < n)
     {R : Type u} [CommRing R] {A : Type v} [CommRing A] [Algebra R A] :
     Function.Injective (rootsOfUnityScalarPoints (R := R) n (A := A)) := by
@@ -180,7 +184,7 @@ noncomputable def rootsOfUnityScalarCenterHom
     (HopfAlgebra.center S (coordinateHopfAlgebra S n) A)
     fun f ↦ HopfAlgebra.mem_center.mpr (isCentralPoint_rootsOfUnityScalarPoints n f)
 
-/-- The value of `rootsOfUnityScalarCenterHom` is the underlying scalar point. -/
+/-- The value of {name}`rootsOfUnityScalarCenterHom` is the underlying scalar point. -/
 @[simp]
 theorem coe_rootsOfUnityScalarCenterHom_apply
     (A : Type u) [CommRing A] [Algebra S A]
@@ -188,7 +192,8 @@ theorem coe_rootsOfUnityScalarCenterHom_apply
     (rootsOfUnityScalarCenterHom n A f).val = rootsOfUnityScalarPoints n f := by
   rfl
 
-/-- For `0 < n`, scalar roots of unity give every universally central point of `SLₙ`. -/
+/-- For $`0 < n`, scalar roots of unity give every universally central point of
+$`\operatorname{SL}_n`. -/
 theorem rootsOfUnityScalarCenterHom_bijective (hn : 0 < n)
     (A : Type u) [CommRing A] [Algebra S A] :
     Function.Bijective (rootsOfUnityScalarCenterHom (S := S) n A) := by
@@ -219,8 +224,8 @@ theorem rootsOfUnityScalarCenterHom_bijective (hn : 0 < n)
         (((x : Matrix.SpecialLinearGroup (Fin n) A) : Matrix (Fin n) (Fin n) A)))
         ((Matrix.SpecialLinearGroup.centerMulEquivRootsOfUnityFin n hn A).symm_apply_apply c)
 
-/-- For `0 < n`, scalar roots of unity identify `μₙ` with the universal center of `SLₙ`
-pointwise over any commutative base ring. -/
+/-- For $`0 < n`, scalar roots of unity identify $`\mu_n` with the universal center of
+$`\operatorname{SL}_n` pointwise over any commutative base ring. -/
 noncomputable def rootsOfUnityScalarCenterMulEquiv (hn : 0 < n)
     (A : Type u) [CommRing A] [Algebra S A] :
     WithConv (MonoidAlgebra S (Multiplicative (ZMod n)) →ₐ[S] A) ≃*
@@ -228,7 +233,7 @@ noncomputable def rootsOfUnityScalarCenterMulEquiv (hn : 0 < n)
   MulEquiv.ofBijective (rootsOfUnityScalarCenterHom (S := S) n A)
     (rootsOfUnityScalarCenterHom_bijective (S := S) n hn A)
 
-/-- The forward map of `rootsOfUnityScalarCenterMulEquiv` is the scalar-point map. -/
+/-- The forward map of {name}`rootsOfUnityScalarCenterMulEquiv` is the scalar-point map. -/
 @[simp]
 theorem rootsOfUnityScalarCenterMulEquiv_apply (hn : 0 < n)
     (A : Type u) [CommRing A] [Algebra S A]
@@ -236,7 +241,8 @@ theorem rootsOfUnityScalarCenterMulEquiv_apply (hn : 0 < n)
     (rootsOfUnityScalarCenterMulEquiv n hn A f).val = rootsOfUnityScalarPoints n f := by
   rfl
 
-/-- Read the root of unity from the upper-left entry of a universally central `SLₙ`-point. -/
+/-- Read the root of unity from the upper-left entry of a universally central
+$`\operatorname{SL}_n`-point. -/
 noncomputable def rootsOfUnityOfCenterPoint (hn : 0 < n)
     {A : Type u} [CommRing A] [Algebra S A]
     (g : HopfAlgebra.center S (coordinateHopfAlgebra S n) A) : rootsOfUnity n A :=
@@ -275,7 +281,8 @@ theorem rootsOfUnityScalarCenterMulEquiv_symm_apply (hn : 0 < n)
 
 variable {k : Type u} [Field k]
 
-/-- Every roots-of-unity scalar point is a point of the represented center of `SLₙ`. -/
+/-- Every roots-of-unity scalar point is a point of the represented center of
+$`\operatorname{SL}_n`. -/
 theorem rootsOfUnityScalarPoints_mem_centerPointsSubgroup
     {A : Type u} [CommRing A] [Algebra k A]
     (f : WithConv (MonoidAlgebra k (Multiplicative (ZMod n)) →ₐ[k] A)) :
@@ -284,8 +291,8 @@ theorem rootsOfUnityScalarPoints_mem_centerPointsSubgroup
   (CommHopfAlgCat.mem_centerPointsSubgroup_iff _ _ _).2
     (isCentralPoint_rootsOfUnityScalarPoints n f)
 
-/-- For every value algebra, scalar roots of unity identify `μₙ` with the represented center
-of `SLₙ`. -/
+/-- For every value algebra, scalar roots of unity identify $`\mu_n` with the represented center
+of $`\operatorname{SL}_n`. -/
 noncomputable def rootsOfUnityScalarCenterIso (hn : 0 < n) (A : CommAlgCat.{u} k) :
     HopfAlgebra.points (R := k)
         (H := MonoidAlgebra k (Multiplicative (ZMod n))) A ≅
@@ -294,7 +301,7 @@ noncomputable def rootsOfUnityScalarCenterIso (hn : 0 < n) (A : CommAlgCat.{u} k
     MulEquiv.subgroupCongr
       (CommHopfAlgCat.centerPointsSubgroup_eq_center (coordinateHopfAlgebra k n) A).symm).toGrpIso
 
-/-- The forward component of `rootsOfUnityScalarCenterIso` is the scalar-matrix map. -/
+/-- The forward component of {name}`rootsOfUnityScalarCenterIso` is the scalar-matrix map. -/
 @[simp]
 theorem rootsOfUnityScalarCenterIso_hom_apply (hn : 0 < n) (A : CommAlgCat.{u} k)
     (f : HopfAlgebra.points (R := k)
@@ -320,8 +327,8 @@ theorem rootsOfUnityScalarCenterIso_inv_apply (hn : 0 < n) (A : CommAlgCat.{u} k
   rw [rootsOfUnityScalarCenterMulEquiv_symm_apply]
   congr 2
 
-/-- Scalar roots of unity identify the `μₙ` point functor with the represented center
-subfunctor of `SLₙ`. -/
+/-- Scalar roots of unity identify the $`\mu_n` point functor with the represented center
+subfunctor of $`\operatorname{SL}_n`. -/
 noncomputable def rootsOfUnityScalarCenterNatIso (hn : 0 < n) :
     HopfAlgebra.pointsFunctor (R := k)
         (H := MonoidAlgebra k (Multiplicative (ZMod n))) ≅
@@ -346,7 +353,7 @@ noncomputable def rootsOfUnityScalarCenterNatIso (hn : 0 < n) :
       _ = _ := congrArg (AlgHom.mapValue φ.hom)
         (rootsOfUnityScalarCenterIso_hom_apply n hn A f).symm)
 
-/-- The natural isomorphism sends a `μₙ`-point to its scalar matrix. -/
+/-- The natural isomorphism sends a $`\mu_n`-point to its scalar matrix. -/
 @[simp]
 theorem rootsOfUnityScalarCenterNatIso_hom_app_apply
     (hn : 0 < n) (A : CommAlgCat.{u} k)
@@ -380,8 +387,8 @@ theorem rootsOfUnityScalarCenterNatIso_inv_app_apply
             exact g.property⟩ : HopfAlgebra.center k (coordinateHopfAlgebra k n) A)) := by
   exact rootsOfUnityScalarCenterIso_inv_apply n hn A g
 
-/-- The point functor of `μₙ` is naturally isomorphic to the point functor represented by the
-center coordinate Hopf algebra of `SLₙ`. -/
+/-- The point functor of $`\mu_n` is naturally isomorphic to the point functor represented by the
+center coordinate Hopf algebra of $`\operatorname{SL}_n`. -/
 noncomputable def rootsOfUnityScalarCenterCoordinatePointsNatIso (hn : 0 < n) :
     (CommHopfAlgCat.pointsFunctor (R := k)).obj
         (Opposite.op (CommHopfAlgCat.of k
@@ -394,8 +401,8 @@ noncomputable def rootsOfUnityScalarCenterCoordinatePointsNatIso (hn : 0 < n) :
       (coordinateHopfAlgebra k n)
       (CommHopfAlgCat.centerDefiningIdeal (coordinateHopfAlgebra k n))).symm
 
-/-- For `0 < n`, the coordinate Hopf algebra of the center of `SLₙ` is the group algebra of
-`Multiplicative (ZMod n)`, the coordinate Hopf algebra of `μₙ`. -/
+/-- For $`0 < n`, the coordinate Hopf algebra of the center of $`\operatorname{SL}_n` is the group
+algebra of {lean}`Multiplicative (ZMod n)`, the coordinate Hopf algebra of $`\mu_n`. -/
 noncomputable def centerCoordinateIsoGroupAlgebra (hn : 0 < n) :
     CommHopfAlgCat.quotient (coordinateHopfAlgebra k n)
         (CommHopfAlgCat.centerDefiningIdeal (coordinateHopfAlgebra k n)) ≅
@@ -404,7 +411,7 @@ noncomputable def centerCoordinateIsoGroupAlgebra (hn : 0 < n) :
     (CommHopfAlgCat.pointsFunctor (R := k))).preimageIso
       (rootsOfUnityScalarCenterCoordinatePointsNatIso n hn)
 
-/-- Applying the functor of points to `centerCoordinateIsoGroupAlgebra` recovers the
+/-- Applying the functor of points to {name}`centerCoordinateIsoGroupAlgebra` recovers the
 scalar-matrix natural isomorphism used to construct it. -/
 theorem pointsFunctor_mapIso_centerCoordinateIsoGroupAlgebra (hn : 0 < n) :
     (CommHopfAlgCat.pointsFunctor (R := k)).mapIso

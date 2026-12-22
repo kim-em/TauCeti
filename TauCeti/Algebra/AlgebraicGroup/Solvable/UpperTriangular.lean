@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.UpperTriangular.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Solvable.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Solvable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric solvability of upper-triangular general linear groups
@@ -18,14 +21,15 @@ abelian and whose upper-unitriangular kernel is nilpotent.
 
 ## Main declarations
 
-* `isSolvable_points`: every algebra-valued point group is solvable.
-* `geometricallySolvablePointsCommHopfAlgProperty_coordinateHopfAlgebra`: the upper-triangular
-  affine group has solvable geometric points.
+* {forward (full := TauCeti.GeneralLinear.UpperTriangular.isSolvable_points)}`isSolvable_points`:
+  every algebra-valued point group is solvable.
+* {forward (full := TauCeti.GeneralLinear.UpperTriangular.geometricallySolvablePointsCommHopfAlgProperty_coordinateHopfAlgebra)}`geometricallySolvablePointsCommHopfAlgProperty_coordinateHopfAlgebra`:
+  the upper-triangular affine group has solvable geometric points.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, Sections 2.4 and 6.3.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, Sections 2.4 and 6.3.
 -/
 
 public section

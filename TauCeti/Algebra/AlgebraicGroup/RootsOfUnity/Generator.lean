@@ -10,55 +10,61 @@ public import TauCeti.Algebra.AlgebraicGroup.RootsOfUnity.AdjoinRoot
 import TauCeti.Algebra.Polynomial.XPow.SubC
 import TauCeti.RingTheory.AdjoinRoot.Basic
 import TauCeti.RingTheory.Norm.FullSetOfSections.AdjoinRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Generators of `μ_N`
+# Generators of $`\mu_N`
 
-The coordinate ring of `μ_N = D(ℤ/N)` over a commutative ring `R` is the group algebra
-`R[Multiplicative (ZMod N)]`. For `N ≠ 0` it is also the classical `R[X]/(X ^ N - 1)`, the standard
-generator corresponding to the class of `X` (`TauCeti.RootsOfUnityGroup.adjoinRootEquiv`). Through
-this presentation, the criterion for full sets of sections of `R[X]/(g)`
-(`TauCeti.isFullSetOfSections_iff_eq_prod_X_sub_C`) describes the Katz–Mazur generators of `μ_N`
-(`TauCeti.IsAGenerator`): for a finite monoid `A`, a homomorphism `φ : A → μ_N(R)` is an
-`A`-generator if and only if
+The coordinate ring of $`\mu_N = D(\mathbb{Z}/N)` over a commutative ring $`R` is the group algebra
+$`R[\operatorname{Multiplicative}(\operatorname{ZMod}(N))]`. For $`N \ne 0` it is also the classical
+$`R[X]/(X^N - 1)`, the standard generator corresponding to the class of $`X`
+({name}`TauCeti.RootsOfUnityGroup.adjoinRootEquiv`). Through this presentation, the criterion for
+full sets of sections of $`R[X]/(g)` ({name}`TauCeti.isFullSetOfSections_iff_eq_prod_X_sub_C`)
+describes the Katz–Mazur generators of $`\mu_N` ({name}`TauCeti.IsAGenerator`): for a finite monoid
+$`A`, a homomorphism $`\varphi : A \to \mu_N(R)` is an $`A`-generator if and only if
 
-  `X ^ N - 1 = ∏ a, (X - φ(a))`
+  $`X^N - 1 = \prod_a (X - \varphi(a))`
 
-in `R[X]`, the points of `μ_N` being read as `N`th roots of unity in `R`.
+in $`R[X]`, the points of $`\mu_N` being read as $`N`th roots of unity in $`R`.
 
-In characteristic `p` this gives generators which are not injective. The trivial homomorphism
-from any monoid of order `p ^ k` is a generator of `μ_{p ^ k}`, since `X ^ (p ^ k) - 1` is
-`(X - 1) ^ (p ^ k)`.
+In characteristic $`p` this gives generators which are not injective. The trivial homomorphism
+from any monoid of order $`p^k` is a generator of $`\mu_{p^k}`, since $`X^{p^k} - 1` is
+$`(X - 1)^{p^k}`.
 
-The file also proves the generator statements in the example by which Katz and Mazur show that
-the converse of their transitivity theorem for generators in an exact sequence
-`0 → G₁ → G → G₂ → 0` fails. Over an `𝔽_p`-algebra, let `ζ` be a point of `μ_{p²}` with
-`ζ ^ p = 1`. The homomorphism `ℤ/p × ℤ/p → μ_{p²}`, `(a, b) ↦ ζ ^ a`, is a generator of `μ_{p²}`.
-In the exact sequence `0 → μ_p → μ_{p²} → μ_p → 0`, whose second map is the `p`th power, it
-restricts on `ℤ/p × 0` to `a ↦ ζ ^ a` into `μ_p`, and induces the trivial homomorphism on the
-quotient `ℤ/p`. The trivial homomorphism is a generator of `μ_p`, but `a ↦ ζ ^ a` need not be:
-over `𝔽_p[X]/(X ^ p - 1)` with `ζ` the class of `X`, it is not, because the sum
-`1 + ζ + ⋯ + ζ ^ (p - 1)` of its values is nonzero, while the values of a generator of `μ_p` sum
-to `0`, minus the coefficient of `X ^ (p - 1)` in `X ^ p - 1`. Only the three generator statements
-are proved here; the exact sequence and the maps relating the three homomorphisms are not
-formalized.
+The file also proves the generator statements in the example by which Katz and Mazur show that the
+converse of their transitivity theorem for generators in an exact sequence
+$`0 \to G_1 \to G \to G_2 \to 0` fails. Over an $`\mathbb{F}_p`-algebra, let $`\zeta` be a point of
+$`\mu_{p^2}` with $`\zeta^p = 1`. The homomorphism
+$`\mathbb{Z}/p \times \mathbb{Z}/p \to \mu_{p^2}`, $`(a, b) \mapsto \zeta^a`, is a generator of
+$`\mu_{p^2}`. In the exact sequence $`0 \to \mu_p \to \mu_{p^2} \to \mu_p \to 0`, whose second map
+is the $`p`th power, it restricts on $`\mathbb{Z}/p \times 0` to $`a \mapsto \zeta^a` into $`\mu_p`,
+and induces the trivial homomorphism on the quotient $`\mathbb{Z}/p`. The trivial homomorphism is a
+generator of $`\mu_p`, but $`a \mapsto \zeta^a` need not be: over $`\mathbb{F}_p[X]/(X^p - 1)` with
+$`\zeta` the class of $`X`, it is not, because the sum $`1 + \zeta + \cdots + \zeta^{p - 1}` of its
+values is nonzero, while the values of a generator of $`\mu_p` sum to $`0`, minus the coefficient of
+$`X^{p - 1}` in $`X^p - 1`. Only the three generator statements are proved here; the exact sequence
+and the maps relating the three homomorphisms are not formalized.
 
 ## Main results
 
-* `TauCeti.RootsOfUnityGroup.isAGenerator_iff_X_pow_sub_one_eq_prod`: a homomorphism to the points
-  of `μ_N` is a generator if and only if `X ^ N - 1` is the product of the `X - φ(a)`.
-* `TauCeti.RootsOfUnityGroup.isAGenerator_one_of_card_eq`: in characteristic `p`, the trivial
-  homomorphism from a monoid of order `p ^ k` is a generator of `μ_{p ^ k}`.
-* `TauCeti.RootsOfUnityGroup.isAGenerator_comp_fst`: over an `𝔽_p`-algebra, for every
-  homomorphism `χ : ℤ/p → μ_{p²}(R)`, the homomorphism `(a, b) ↦ χ(a)` from `ℤ/p × ℤ/p` is a
-  generator of `μ_{p²}`.
-* `TauCeti.RootsOfUnityGroup.not_isAGenerator_of_eq_root`: over `𝔽_p[X]/(X ^ p - 1)`, the
-  homomorphism `ℤ/p → μ_p` taking `1` to the class of `X` is not a generator of `μ_p`, and
-  `TauCeti.RootsOfUnityGroup.exists_not_isAGenerator` exhibits it.
+* {forward}`TauCeti.RootsOfUnityGroup.isAGenerator_iff_X_pow_sub_one_eq_prod`: a homomorphism to the
+  points of $`\mu_N` is a generator if and only if $`X^N - 1` is the product of the
+  $`X - \varphi(a)`.
+* {forward}`TauCeti.RootsOfUnityGroup.isAGenerator_one_of_card_eq`: in characteristic $`p`, the
+  trivial homomorphism from a monoid of order $`p^k` is a generator of $`\mu_{p^k}`.
+* {forward}`TauCeti.RootsOfUnityGroup.isAGenerator_comp_fst`: over an $`\mathbb{F}_p`-algebra, for
+  every homomorphism $`\chi : \mathbb{Z}/p \to \mu_{p^2}(R)`, the homomorphism
+  $`(a, b) \mapsto \chi(a)` from $`\mathbb{Z}/p \times \mathbb{Z}/p` is a generator of $`\mu_{p^2}`.
+* {forward}`TauCeti.RootsOfUnityGroup.not_isAGenerator_of_eq_root`: over
+  $`\mathbb{F}_p[X]/(X^p - 1)`, the homomorphism $`\mathbb{Z}/p \to \mu_p` taking $`1` to the class
+  of $`X` is not a generator of $`\mu_p`, and
+  {forward}`TauCeti.RootsOfUnityGroup.exists_not_isAGenerator` exhibits it.
 
 ## References
 
-* N. M. Katz, B. Mazur, *Arithmetic Moduli of Elliptic Curves*, Annals of Mathematics Studies
+* N. M. Katz, B. Mazur, _Arithmetic Moduli of Elliptic Curves_, Annals of Mathematics Studies
   108, Princeton University Press, 1985, §1.10 (generators) and §1.11 (generators in exact
   sequences, and the examples 1.11.4–1.11.5).
 -/
@@ -73,9 +79,10 @@ section Generator
 
 variable {R : Type*} [CommRing R] {A : Type*} [Monoid A] [Fintype A]
 
-/-- **Generators of `μ_n`.** For `n ≠ 0`, a homomorphism `φ` from a finite monoid `A` to the points
-of `μ_n` is an `A`-generator if and only if `X ^ n - 1 = ∏ a, (X - φ(a))`, where `φ(a)` is read as
-an `n`th root of unity through its value on the standard generator. -/
+/-- *Generators of $`\mu_n`.* For $`n \ne 0`, a homomorphism {lean}`φ` from a finite monoid
+{lean}`A` to the points of $`\mu_n` is an {lean}`A`-generator if and only if
+$`X^n - 1 = \prod_a (X - \varphi(a))`, where $`\varphi(a)` is read as an {lean}`n`th root of unity
+through its value on the standard generator. -/
 theorem isAGenerator_iff_X_pow_sub_one_eq_prod (n : ℕ) [NeZero n]
     {φ : A →* WithConv (MonoidAlgebra R (Multiplicative (ZMod n)) →ₐ[R] R)} :
     IsAGenerator φ ↔
@@ -84,22 +91,24 @@ theorem isAGenerator_iff_X_pow_sub_one_eq_prod (n : ℕ) [NeZero n]
     isFullSetOfSections_iff_eq_prod_X_sub_C (monic_X_pow_sub_one (NeZero.ne n))]
   simp
 
-/-- **Trivial generators in characteristic `p`.** If `R` has exponential characteristic `p` and the
-finite monoid `A` has order `p ^ k`, the trivial homomorphism from `A` is an `A`-generator of
-`μ_{p ^ k}`: its values are all `1`, and `X ^ (p ^ k) - 1 = (X - 1) ^ (p ^ k)`. -/
+/-- *Trivial generators in characteristic {lean}`p`.* If {lean}`R` has exponential characteristic
+{lean}`p` and the finite monoid {lean}`A` has order $`p^k`, the trivial homomorphism from {lean}`A`
+is an {lean}`A`-generator of $`\mu_{p^k}`: its values are all $`1`, and
+$`X^{p^k} - 1 = (X - 1)^{p^k}`. -/
 theorem isAGenerator_one_of_card_eq (p : ℕ) [ExpChar R p] {k : ℕ} (hA : Fintype.card A = p ^ k) :
     IsAGenerator (1 : A →* WithConv (MonoidAlgebra R (Multiplicative (ZMod (p ^ k))) →ₐ[R] R)) := by
   have : NeZero (p ^ k) := ⟨pow_ne_zero _ (expChar_pos R p).ne'⟩
   rw [isAGenerator_iff_X_pow_sub_one_eq_prod]
   simp [hA, sub_pow_expChar_pow]
 
-/-- **A generator of `μ_{p²}` whose restriction can fail to be a generator** (Katz–Mazur 1.11.4).
-Over a ring of characteristic `p`, for every homomorphism `χ : ℤ/p → μ_{p²}(R)`, the homomorphism
-`(a, b) ↦ χ(a)` from `ℤ/p × ℤ/p` is a generator of `μ_{p²}`. Writing `ζ = χ(1)`, a point of
-`μ_{p²}` with `ζ ^ p = 1`, this is `(a, b) ↦ ζ ^ a`; it is a generator because
-`∏ a, (X - ζ ^ a) ^ p = ∏ a, (X ^ p - 1) = X ^ (p²) - 1` in characteristic `p`. Its restriction
-`a ↦ ζ ^ a` to `ℤ/p × 0`, into `μ_p`, need not be a generator: `not_isAGenerator_of_eq_root` gives
-an example. -/
+/-- *A generator of $`\mu_{p^2}` whose restriction can fail to be a generator* (Katz–Mazur 1.11.4).
+Over a ring of characteristic {lean}`p`, for every homomorphism
+$`\chi : \mathbb{Z}/p \to \mu_{p^2}(R)`, the homomorphism $`(a, b) \mapsto \chi(a)` from
+$`\mathbb{Z}/p \times \mathbb{Z}/p` is a generator of $`\mu_{p^2}`. Writing $`\zeta = \chi(1)`, a
+point of $`\mu_{p^2}` with $`\zeta^p = 1`, this is $`(a, b) \mapsto \zeta^a`; it is a generator
+because $`\prod_a (X - \zeta^a)^p = \prod_a (X^p - 1) = X^{p^2} - 1` in characteristic {lean}`p`.
+Its restriction $`a \mapsto \zeta^a` to $`\mathbb{Z}/p \times 0`, into $`\mu_p`, need not be a
+generator: {forward}`not_isAGenerator_of_eq_root` gives an example. -/
 theorem isAGenerator_comp_fst (p : ℕ) [Fact p.Prime] [CharP R p]
     (χ : Multiplicative (ZMod p) →*
       WithConv (MonoidAlgebra R (Multiplicative (ZMod (p ^ 2))) →ₐ[R] R)) :
@@ -117,11 +126,12 @@ theorem isAGenerator_comp_fst (p : ℕ) [Fact p.Prime] [CharP R p]
   simp only [hp, map_one, Finset.prod_const, Finset.card_univ, Fintype.card_multiplicative,
     ZMod.card, sub_pow_char, one_pow, ← pow_mul, sq]
 
-/-- **A non-generator of `μ_p`** (Katz–Mazur 1.11.4–1.11.5). Over `R = 𝔽_p[X]/(X ^ p - 1)`, let
-`χ : ℤ/p → μ_p(R)` take `1` to the class `θ` of `X`, so that `χ(a) = θ ^ a`. Then `χ` is not a
-generator of `μ_p`: a generator would give `X ^ p - 1 = ∏ a, (X - θ ^ a)`, but the coefficients of
-`X ^ (p - 1)` differ, the right-hand one being `-(1 + θ + ⋯ + θ ^ (p - 1)) ≠ 0`. For `ζ = θ`, the
-homomorphism `(a, b) ↦ ζ ^ a` into `μ_{p²}` is a generator by `isAGenerator_comp_fst`; this is
+/-- *A non-generator of $`\mu_p`* (Katz–Mazur 1.11.4–1.11.5). Over $`R = \mathbb{F}_p[X]/(X^p - 1)`,
+let $`\chi : \mathbb{Z}/p \to \mu_p(R)` take $`1` to the class $`\theta` of {name}`X`, so that
+$`\chi(a) = \theta^a`. Then {lean}`χ` is not a generator of $`\mu_p`: a generator would give
+$`X^p - 1 = \prod_a (X - \theta^a)`, but the coefficients of $`X^{p - 1}` differ, the right-hand one
+being $`-(1 + \theta + \cdots + \theta^{p - 1}) \ne 0`. For $`\zeta = \theta`, the homomorphism
+$`(a, b) \mapsto \zeta^a` into $`\mu_{p^2}` is a generator by {name}`isAGenerator_comp_fst`; this is
 the half of Katz and Mazur's example in which the subgroup term fails to be a generator. -/
 theorem not_isAGenerator_of_eq_root (p : ℕ) [Fact p.Prime]
     {χ : Multiplicative (ZMod p) →* WithConv (MonoidAlgebra (AdjoinRoot (X ^ p - 1 : (ZMod p)[X]))
@@ -160,9 +170,10 @@ theorem not_isAGenerator_of_eq_root (p : ℕ) [Fact p.Prime]
   rw [← AdjoinRoot.mk_eq_zero, map_sum]
   simpa using hcoeff
 
-/-- The homomorphism `ℤ/p → μ_p` of `not_isAGenerator_of_eq_root` exists: over
-`𝔽_p[X]/(X ^ p - 1)` there is a homomorphism `a ↦ θ ^ a` from `ℤ/p` to the points of `μ_p`, where
-`θ` is the class of `X`, and it is not a generator of `μ_p`. -/
+/-- The homomorphism $`\mathbb{Z}/p \to \mu_p` of {name}`not_isAGenerator_of_eq_root` exists: over
+$`\mathbb{F}_p[X]/(X^p - 1)` there is a homomorphism $`a \mapsto \theta^a` from $`\mathbb{Z}/p` to
+the points of $`\mu_p`, where $`\theta` is the class of {name}`X`, and it is not a generator of
+$`\mu_p`. -/
 theorem exists_not_isAGenerator (p : ℕ) [Fact p.Prime] :
     ∃ χ : Multiplicative (ZMod p) →* WithConv (MonoidAlgebra (AdjoinRoot (X ^ p - 1 : (ZMod p)[X]))
       (Multiplicative (ZMod p)) →ₐ[AdjoinRoot (X ^ p - 1 : (ZMod p)[X])]

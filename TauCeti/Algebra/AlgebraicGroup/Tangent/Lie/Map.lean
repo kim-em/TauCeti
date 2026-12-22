@@ -9,24 +9,27 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.DerivationMap
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differential is a Lie algebra morphism
 
 Precomposition of counit-valued derivations along a bialgebra morphism
-(`TauCeti.derivationComp`) preserves the convolution commutator: the differential of a
-morphism of affine monoid schemes is a morphism of Lie algebras. The bracket identity uses
-only the coalgebra half of the morphism — it intertwines the convolution products
-termwise; the algebra half already entered in `derivationComp`, which needs
-`d (φ (x * y)) = d (φ x * φ y)` to produce a derivation at all.
+({name}`TauCeti.derivationComp`) preserves the convolution commutator: the differential of a
+morphism of affine monoid schemes is a morphism of Lie algebras. The bracket identity uses only the
+coalgebra half of the morphism — it intertwines the convolution products termwise; the algebra half
+already entered in {name (full := TauCeti.derivationComp)}`derivationComp`, which needs
+$`d(\varphi(x \cdot y)) = d(\varphi(x) \cdot \varphi(y))` to produce a derivation at all.
 
 ## Main declarations
 
-* `TauCeti.derivationComp_bracket`: the differential preserves the bracket.
-* `TauCeti.derivationCompLieHom`: the differential as a morphism of Lie algebras.
-* `TauCeti.derivationCompLieHom_injective_of_surjective`: the differential of a surjective
+* {forward}`TauCeti.derivationComp_bracket`: the differential preserves the bracket.
+* {forward}`TauCeti.derivationCompLieHom`: the differential as a morphism of Lie algebras.
+* {forward}`TauCeti.derivationCompLieHom_injective_of_surjective`: the differential of a surjective
   bialgebra morphism is injective.
-* `TauCeti.derivationCompLieHom_bijective_of_surjective_of_finrank_eq`: a surjective
+* {forward}`TauCeti.derivationCompLieHom_bijective_of_surjective_of_finrank_eq`: a surjective
   bialgebra morphism between equal-dimensional tangent Lie algebras induces a bijection.
 -/
 
@@ -47,9 +50,9 @@ section Transport
 -- below, being a commutator, asks for a ring.
 variable [Semiring B] [Algebra R B]
 
-/-- **Precomposing both slots by `φ` is multiplication of the transported derivations.** The two
+/-- *Precomposing both slots by {lean}`φ` is multiplication of the transported derivations.* The two
 sides differ only by which counit coefficient algebra they are read in, and those are the same
-`B`. -/
+{lean}`B`. -/
 private theorem mul'_comp_map_derivationComp (φ : A' →ₐc[R] A)
     (e₁ e₂ : Derivation R A (Bialgebra.CounitAlgebra R A B)) :
     LinearMap.mul' R (Bialgebra.CounitAlgebra R A B) ∘ₗ

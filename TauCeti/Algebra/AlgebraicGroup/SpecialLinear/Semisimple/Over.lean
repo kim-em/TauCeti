@@ -11,18 +11,20 @@ import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Semisimple.Basic
 import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Smooth
 
+set_option doc.verso true
+
 /-!
 # The special linear group is semisimple over a ring
 
-`SL_n` is a semisimple group scheme over every commutative ring, in every rank and without a
-restriction on characteristic. Its coordinate algebra is smooth over the base, and every
-geometric fiber is identified with the special linear group over that field, which is semisimple
-by `TauCeti.SpecialLinear.semisimpleCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra`.
+$`\operatorname{SL}_n` is a semisimple group scheme over every commutative ring, in every rank and
+without a restriction on characteristic. Its coordinate algebra is smooth over the base, and every
+geometric fiber is identified with the special linear group over that field, which is semisimple by
+{name}`TauCeti.SpecialLinear.semisimpleCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra`.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes* (2014), Definition 3.1.1.
-* J. E. Humphreys, *Linear Algebraic Groups*, §§19 and 27.
+* B. Conrad, _Reductive Group Schemes_ (2014), Definition 3.1.1.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§19 and 27.
 -/
 
 public section
@@ -33,7 +35,7 @@ namespace TauCeti.SpecialLinear
 
 universe u
 
-/-- **The special linear group is semisimple over every commutative base ring**, in every rank and
+/-- *The special linear group is semisimple over every commutative base ring*, in every rank and
 without a restriction on characteristic: it is smooth over the base and each geometric fiber is
 the special linear group over that field. -/
 theorem semisimpleCommHopfAlgPropertyOver_finiteTypeCoordinateHopfAlgebra

@@ -7,14 +7,19 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Kernel
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.ClosedSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensions of smooth unipotent affine groups
 
-Let `f : H ⟶ K` be a morphism of commutative Hopf algebras over a field `k`. In the
-contravariant affine-group dictionary it represents a homomorphism `Spec K ⟶ Spec H`. This
-file proves the pointwise extension principle: a point of `Spec K` is unipotent when its image in
-`Spec H` is unipotent and every point in the kernel of the homomorphism is unipotent.
+Let $`f : H \longrightarrow K` be a morphism of commutative Hopf algebras over a field $`k`. In the
+contravariant affine-group dictionary it represents a homomorphism
+$`\operatorname{Spec} K \longrightarrow \operatorname{Spec} H`. This file proves the pointwise
+extension principle: a point of $`\operatorname{Spec} K` is unipotent when its image in
+$`\operatorname{Spec} H` is unipotent and every point in the kernel of the homomorphism is
+unipotent.
 
 The proof uses Jordan decomposition rather than a chosen representation. Naturality sends the
 semisimple part of the original point to the semisimple part of its unipotent image, hence to the
@@ -23,30 +28,32 @@ point is unipotent, this semisimple point is both semisimple and unipotent, so i
 
 On coordinate rings, the kernel closed subgroup has algebra
 
-```text
+```
 K / K·f(H⁺),
 ```
 
-implemented as `CommHopfAlgCat.quotient K (CommHopfAlgCat.kernelHopfIdeal f)`. The resulting
-object-property theorem says that geometric-point unipotence of `Spec K` is equivalent to that of
-the kernel whenever `Spec H` is geometrically unipotent. The final statements combine this with
-the explicit smoothness hypothesis used by `smoothUnipotentCommHopfAlgProperty`.
+implemented as {forward}`CommHopfAlgCat.quotient` of $`K` by
+{forward}`CommHopfAlgCat.kernelHopfIdeal` of $`f`. The resulting object-property theorem says that
+geometric-point unipotence of $`\operatorname{Spec} K` is equivalent to that of the kernel whenever
+$`\operatorname{Spec} H` is geometrically unipotent. The final statements combine this with the
+explicit smoothness hypothesis used by
+{forward_lean (ns := TauCeti.HopfAlgebra.IsUnipotentPoint)}`smoothUnipotentCommHopfAlgProperty`.
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.IsUnipotentPoint.of_mapDomain_of_kernel`: the pointwise extension
+* {forward}`TauCeti.HopfAlgebra.IsUnipotentPoint.of_mapDomain_of_kernel`: the pointwise extension
   principle.
-* `TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty_of_kernel`: geometric-point
+* {forward}`TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty_of_kernel`: geometric-point
   unipotence is closed under extensions.
-* `TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty_iff_kernel`: when the target is
+* {forward}`TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty_iff_kernel`: when the target is
   geometrically unipotent, the source is geometrically unipotent exactly when its kernel is.
-* `TauCeti.smoothUnipotentCommHopfAlgProperty_iff_smooth_and_kernel`: the corresponding
+* {forward}`TauCeti.smoothUnipotentCommHopfAlgProperty_iff_smooth_and_kernel`: the corresponding
   characterization for a smooth finite-type source.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
 
 This supplies the extension-closure step for the unipotent radical. Together with closed-subgroup
 and product closure, it is part of the subgroup calculus needed to construct and compare connected
@@ -71,9 +78,9 @@ variable [Field L] [Algebra k L] [PerfectField L]
 /-- A point is unipotent when its image is unipotent and every point in the kernel of the
 coordinate morphism is unipotent.
 
-Here the kernel hypothesis is expressed pointwise: it applies to precisely those `K`-points whose
-precomposition along `f` is the identity `H`-point. The object-level results below identify this
-condition with points of the quotient by `CommHopfAlgCat.kernelHopfIdeal`. -/
+Here the kernel hypothesis is expressed pointwise: it applies to precisely those {lean}`K`-points
+whose precomposition along {lean}`f` is the identity {lean}`H`-point. The object-level results below
+identify this condition with points of the quotient by {name}`CommHopfAlgCat.kernelHopfIdeal`. -/
 theorem IsUnipotentPoint.of_mapDomain_of_kernel
     (f : H →ₐc[k] K) (g : WithConv (K →ₐ[k] L))
     (himage : IsUnipotentPoint (BialgHom.mapDomain f g))
@@ -98,9 +105,10 @@ end HopfAlgebra
 
 /-- Geometric-point unipotence is closed under extensions.
 
-For the group homomorphism represented by `f : H ⟶ K`, assume that the target `Spec H` and
-the kernel `Spec (K / K·f(H⁺))` have only unipotent geometric points. Then every geometric
-point of the source `Spec K` is unipotent. -/
+For the group homomorphism represented by $`f : H \longrightarrow K`, assume that the target
+$`\operatorname{Spec} H` and the kernel $`\operatorname{Spec} (K / K\cdot f(H^+))` have only
+unipotent geometric points. Then every geometric point of the source $`\operatorname{Spec} K` is
+unipotent. -/
 theorem geometricallyUnipotentPointsCommHopfAlgProperty_of_kernel
     (k : Type u) [Field k] {H K : CommHopfAlgCat.{u} k} (f : H ⟶ K)
     (hH : geometricallyUnipotentPointsCommHopfAlgProperty k H)

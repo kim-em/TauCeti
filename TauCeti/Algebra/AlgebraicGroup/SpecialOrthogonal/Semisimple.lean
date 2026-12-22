@@ -16,14 +16,18 @@ import TauCeti.Algebra.AlgebraicGroup.SpecialOrthogonal.Reductive
 import TauCeti.Algebra.AlgebraicGroup.SpecialOrthogonal.Smooth
 import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Semisimple.Basic
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The special orthogonal group is semisimple outside dimension two
 
-Let `SOₙ` be the special orthogonal group of the standard symmetric form over a field of
-characteristic different from two. It is semisimple for every `n ≠ 2`. The dimension-zero and
-dimension-one groups are the special linear groups `SL₀` and `SL₁`. Dimension two must be
-excluded: `SO₂` is a torus, hence not semisimple.
+Let $`\operatorname{SO}_n` be the special orthogonal group of the standard symmetric form over a
+field of characteristic different from two. It is semisimple for every $`n \ne 2`. The
+dimension-zero and dimension-one groups are the special linear groups $`\operatorname{SL}_0` and
+$`\operatorname{SL}_1`. Dimension two must be excluded: $`\operatorname{SO}_2` is a torus, hence not
+semisimple.
 
 From dimension three on, a connected reduced normal solvable subgroup acts by scalars on the
 standard representation, which is simple in these dimensions. Preservation of the symmetric form
@@ -31,25 +35,27 @@ restricts those scalars to square roots of one. A regular function with finite i
 connected affine scheme is constant, so the subgroup acts trivially. Faithfulness of the standard
 representation identifies its defining ideal with the augmentation ideal.
 
-The argument is `HopfIdeal.eq_augmentation_of_isFaithful_of_isNormal_of_isSolvable_of_pow_eq_one`
+The argument is
+{name (full := TauCeti.HopfIdeal.eq_augmentation_of_isFaithful_of_isNormal_of_isSolvable_of_pow_eq_one)}`HopfIdeal.eq_augmentation_of_isFaithful_of_isNormal_of_isSolvable_of_pow_eq_one`
 applied to the standard special orthogonal comodule, as in
-`TauCeti.Algebra.AlgebraicGroup.Symplectic.Semisimple.Basic` with the alternating form replaced by
-the symmetric form. The characteristic restriction is the one under which `SOₙ` is known to be
-smooth and geometrically connected.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Symplectic.Semisimple.Basic` with the alternating
+form replaced by the symmetric form. The characteristic restriction is the one under which
+$`\operatorname{SO}_n` is known to be smooth and geometrically connected.
 
 ## Main declarations
 
-* `TauCeti.SpecialOrthogonal.eq_augmentation_of_isNormal_of_isSolvable_of_three_le`: a connected
-  reduced normal solvable closed subgroup of `SOₙ` over an algebraically closed field of
-  characteristic different from two is trivial when `3 ≤ n`.
-* `TauCeti.SpecialOrthogonal.semisimpleCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra`:
-  **`SOₙ` is semisimple when `n ≠ 2`**, over every field of characteristic different from two.
+* {forward}`TauCeti.SpecialOrthogonal.eq_augmentation_of_isNormal_of_isSolvable_of_three_le`: a
+  connected reduced normal solvable closed subgroup of $`\operatorname{SO}_n` over an algebraically
+  closed field of characteristic different from two is trivial when $`3 \le n`.
+* {forward}`TauCeti.SpecialOrthogonal.semisimpleCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra`:
+  *$`\operatorname{SO}_n` is semisimple when $`n \ne 2`*, over every field of characteristic
+  different from two.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§19.b and 21, and Chapter 24.
-* J. E. Humphreys, *Linear Algebraic Groups*, §§19 and 27.
-* T. A. Springer, *Linear Algebraic Groups*, §§2.2, 2.4, and Chapter 8.
+* J. S. Milne, _Algebraic Groups_ (2017), §§19.b and 21, and Chapter 24.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§19 and 27.
+* T. A. Springer, _Linear Algebraic Groups_, §§2.2, 2.4, and Chapter 8.
 -/
 
 public section
@@ -66,9 +72,9 @@ attribute [local instance] standardComodule
 
 variable {k : Type u} [Field k] [IsAlgClosed k] [NeZero (2 : k)]
 
-/-- Every connected reduced normal solvable closed subgroup of `SOₙ`, `3 ≤ n`, over an
-algebraically closed field of characteristic different from two is trivial. Reducedness may be
-supplied by smoothness, but is the only subgroup regularity needed here. -/
+/-- Every connected reduced normal solvable closed subgroup of $`\operatorname{SO}_n`, $`3 \le n`,
+over an algebraically closed field of characteristic different from two is trivial. Reducedness may
+be supplied by smoothness, but is the only subgroup regularity needed here. -/
 theorem eq_augmentation_of_isNormal_of_isSolvable_of_three_le
     (n : ℕ) (hn : 3 ≤ n) (I : HopfIdeal k (coordinateHopfAlgebra k n)) (hI : I.IsNormal)
     [IsReduced (CommHopfAlgCat.quotient (coordinateHopfAlgebra k n) I)]
@@ -90,9 +96,9 @@ theorem eq_augmentation_of_isNormal_of_isSolvable_of_three_le
     (V := Fin n → k) I hI (isFaithful_standardComodule k n) two_pos
     fun g c hc ↦ scalar_sq_eq_one_of_basePointsRepresentation_eq_smul k n (by omega) _ c hc
 
-/-- **The special orthogonal group is semisimple in every dimension other than two**, over every
-field of characteristic different from two. `SO₀` and `SO₁` are special linear groups; `SO₂` is a
-torus, which is not semisimple. -/
+/-- *The special orthogonal group is semisimple in every dimension other than two*, over every field
+of characteristic different from two. $`\operatorname{SO}_0` and $`\operatorname{SO}_1` are special
+linear groups; $`\operatorname{SO}_2` is a torus, which is not semisimple. -/
 theorem semisimpleCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra
     (k : Type u) [Field k] [NeZero (2 : k)] (n : ℕ) (hn : n ≠ 2) :
     semisimpleCommHopfAlgProperty k (finiteTypeCoordinateHopfAlgebra k n) :=

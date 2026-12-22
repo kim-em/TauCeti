@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.Embedding
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.UpperTriangular.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Flag.Triangular
 
+set_option doc.verso true
+
 /-!
 # Upper triangular embeddings from weight vectors
 
@@ -18,13 +20,16 @@ group. A finite-dimensional subcomodule of the regular comodule generates the co
 algebra by its coefficients. The weight-vector hypothesis triangularizes this comodule, so
 its faithful coordinate morphism factors through the upper triangular quotient.
 
-This combines `Comodule.exists_finite_subcomodule_matrixCoefficientSubalgebra_eq_top` with
-`Comodule.exists_basis_coefficientMatrix_isUpperTriangular_of_weight_vectors`. It applies
-both to Lie--Kolchin triangularization and to triangularization of the differentiated action.
+This combines
+{name (full := TauCeti.Comodule.exists_finite_subcomodule_matrixCoefficientSubalgebra_eq_top)}`Comodule.exists_finite_subcomodule_matrixCoefficientSubalgebra_eq_top`
+with
+{name (full := TauCeti.Comodule.exists_basis_coefficientMatrix_isUpperTriangular_of_weight_vectors)}`Comodule.exists_basis_coefficientMatrix_isUpperTriangular_of_weight_vectors`.
+It applies both to Lie--Kolchin triangularization and to triangularization of the differentiated
+action.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 4 and 16.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 4 and 16.
 -/
 
 public section

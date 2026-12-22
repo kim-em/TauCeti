@@ -6,15 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Bialgebra.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bialgebra equivalences
 
-Bialgebra equivalences `A₁ ≃ₐc[R] A₁'` and `A₂ ≃ₐc[R] A₂'` identify the bialgebra homomorphisms
-`A₁ →ₐc[R] A₂` with the bialgebra homomorphisms `A₁' →ₐc[R] A₂'`, by conjugation. This is the
-bialgebra analogue of Mathlib's `AlgEquiv.arrowCongr`. It is used to compare functors of bialgebra
-homomorphisms whose values are only identified up to canonical bialgebra isomorphisms, such as
-iterated base changes.
+Bialgebra equivalences $`A_1 \simeq_{\mathrm{ac}[R]} A_1'` and $`A_2 \simeq_{\mathrm{ac}[R]} A_2'`
+identify the bialgebra homomorphisms from $`A_1` to $`A_2` over $`R` with the bialgebra
+homomorphisms from $`A_1'` to $`A_2'` over $`R`, by conjugation. This is the bialgebra analogue of
+Mathlib's {name}`AlgEquiv.arrowCongr`. It is used to compare functors of bialgebra homomorphisms
+whose values are only identified up to canonical bialgebra isomorphisms, such as iterated base
+changes.
 
 A bialgebra whose structure map is surjective is trivial: its counit is a bialgebra equivalence
 with the base ring. The structure map of a bialgebra is always injective, so surjectivity is the
@@ -22,18 +26,19 @@ whole condition. This is the common form of the statement that an affine group i
 
 ## Main definitions
 
-* `BialgEquiv.arrowCongr`: the bijection `(A₁ →ₐc[R] A₂) ≃ (A₁' →ₐc[R] A₂')` induced by two
-  bialgebra equivalences.
-* `Bialgebra.counitBialgEquivOfSurjective`: the counit as a bialgebra equivalence with the base
-  ring, when the structure map is surjective.
+* {forward}`BialgEquiv.arrowCongr`: the bijection
+  $`(A_1 \to_{\mathrm{ac}[R]} A_2) \simeq (A_1' \to_{\mathrm{ac}[R]} A_2')` induced by two bialgebra
+  equivalences.
+* {forward}`Bialgebra.counitBialgEquivOfSurjective`: the counit as a bialgebra equivalence with the
+  base ring, when the structure map is surjective.
 
 ## Main results
 
-* `BialgEquiv.arrowCongr_apply` and `BialgEquiv.arrowCongr_symm_apply`: it and its inverse are
-  conjugation by the two equivalences.
-* `Bialgebra.counitBialgEquivOfSurjective_apply` and
-  `Bialgebra.counitBialgEquivOfSurjective_symm_apply`: the counit equivalence is the counit, and
-  its inverse is the structure map.
+* {forward}`BialgEquiv.arrowCongr_apply` and {forward}`BialgEquiv.arrowCongr_symm_apply`: it and its
+  inverse are conjugation by the two equivalences.
+* {forward}`Bialgebra.counitBialgEquivOfSurjective_apply` and
+  {forward}`Bialgebra.counitBialgEquivOfSurjective_symm_apply`: the counit equivalence is the
+  counit, and its inverse is the structure map.
 -/
 
 public section
@@ -44,22 +49,23 @@ variable {R A₁ A₂ A₁' A₂' : Type*} [CommSemiring R] [Semiring A₁] [Sem
   [Semiring A₂'] [Algebra R A₁] [Algebra R A₂] [Algebra R A₁'] [Algebra R A₂']
   [CoalgebraStruct R A₁] [CoalgebraStruct R A₂] [CoalgebraStruct R A₁'] [CoalgebraStruct R A₂']
 
-/-- If `A₁` is equivalent to `A₁'` and `A₂` is equivalent to `A₂'` as bialgebras, then the type of
-bialgebra homomorphisms `A₁ →ₐc[R] A₂` is equivalent to the type of bialgebra homomorphisms
-`A₁' →ₐc[R] A₂'`. -/
+/-- If {lean}`A₁` is equivalent to {lean}`A₁'` and {lean}`A₂` is equivalent to {lean}`A₂'` as
+bialgebras, then the type of bialgebra homomorphisms {lean}`A₁ →ₐc[R] A₂` is equivalent to the type
+of bialgebra homomorphisms {lean}`A₁' →ₐc[R] A₂'`. -/
 def arrowCongr (e₁ : A₁ ≃ₐc[R] A₁') (e₂ : A₂ ≃ₐc[R] A₂') : (A₁ →ₐc[R] A₂) ≃ (A₁' →ₐc[R] A₂') where
   toFun f := e₂.toBialgHom.comp (f.comp e₁.symm.toBialgHom)
   invFun f := e₂.symm.toBialgHom.comp (f.comp e₁.toBialgHom)
   left_inv f := by ext; simp
   right_inv f := by ext; simp
 
-/-- `BialgEquiv.arrowCongr e₁ e₂` sends `f` to `e₂ ∘ f ∘ e₁⁻¹`. -/
+/-- {lean}`BialgEquiv.arrowCongr e₁ e₂` sends {lean}`f` to $`e_2 \circ f \circ e_1^{-1}`. -/
 @[simp]
 theorem arrowCongr_apply (e₁ : A₁ ≃ₐc[R] A₁') (e₂ : A₂ ≃ₐc[R] A₂') (f : A₁ →ₐc[R] A₂) :
     arrowCongr e₁ e₂ f = e₂.toBialgHom.comp (f.comp e₁.symm.toBialgHom) :=
   (rfl)
 
-/-- The inverse of `BialgEquiv.arrowCongr e₁ e₂` sends `f` to `e₂⁻¹ ∘ f ∘ e₁`. -/
+/-- The inverse of {lean}`BialgEquiv.arrowCongr e₁ e₂` sends {lean}`f` to
+$`e_2^{-1} \circ f \circ e_1`. -/
 @[simp]
 theorem arrowCongr_symm_apply (e₁ : A₁ ≃ₐc[R] A₁') (e₂ : A₂ ≃ₐc[R] A₂') (f : A₁' →ₐc[R] A₂') :
     (arrowCongr e₁ e₂).symm f = e₂.symm.toBialgHom.comp (f.comp e₁.toBialgHom) :=

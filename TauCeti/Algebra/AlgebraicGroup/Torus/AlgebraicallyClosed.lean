@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Torus.Basic
 import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Tori over algebraically closed fields
 
@@ -18,7 +20,7 @@ tori in general linear groups.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Definitions 12.14 and 12.17.
+* J. S. Milne, _Algebraic Groups_ (2017), Definitions 12.14 and 12.17.
 -/
 
 public section

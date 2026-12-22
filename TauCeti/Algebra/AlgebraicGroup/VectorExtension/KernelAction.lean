@@ -9,34 +9,40 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.PointsAction.VectorE
 import TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.Linearity
 import TauCeti.Algebra.AlgebraicGroup.VectorExtension.Section
 import TauCeti.Algebra.Coalgebra.Comodule.Yoneda
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The action of the quotient on the kernel of a vector extension
 
-Let `1 → N → E → D → 1` be a short exact sequence of affine groups in which `N = Spec (Sym P)` is
-the vector group of a finite projective module `P`. As `N` is commutative, conjugation in `E`
-defines an action of `D` on `N`. Over a commutative `ℚ`-algebra every homomorphism of vector groups
-is linear, so this action is a representation of `D` on the dual module of `P`, whose scalar
-extensions are the points of `N`.
+Let $`1 \to N \to E \to D \to 1` be a short exact sequence of affine groups in which
+$`N = \operatorname{Spec}(\operatorname{Sym} P)` is the vector group of a finite projective module
+$`P`. As $`N` is commutative, conjugation in $`E` defines an action of $`D` on $`N`. Over a
+commutative $`\mathbb{Q}`-algebra every homomorphism of vector groups is linear, so this action is a
+representation of $`D` on the dual module of $`P`, whose scalar extensions are the points of $`N`.
 
 The action is constructed on points, naturally in the value algebra: conjugation descends from the
-points of `E` to those of `D` (`TauCeti.GroupExtension.conjActOfSection`), and is linear
-(`TauCeti.AdditiveGroup.linearAutOfNaturality`). It is turned into a comodule structure by the
-Yoneda lemma (`TauCeti.Comodule.dualOfNaturality`).
+points of $`E` to those of $`D` ({name}`TauCeti.GroupExtension.conjActOfSection`), and is linear
+({name}`TauCeti.AdditiveGroup.linearAutOfNaturality`). It is turned into a comodule structure by the
+Yoneda lemma ({name}`TauCeti.Comodule.dualOfNaturality`).
 
 ## Main declarations
 
-In the `TauCeti.CommHopfAlgCat.IsShortExact` namespace:
+In the {name}`TauCeti.CommHopfAlgCat.IsShortExact` namespace:
 
-* `kernelComodule`: the representation of `D` on the dual module of `P`, for an extension of `D` by
-  the vector group of `P`.
-* `conjAct_eq_endOfPoint_kernelComodule`: the points of `E` act on those of `N` through it.
-* `conj_eq_endOfPoint_kernelComodule`: the same, as conjugation in the points of `E`, in the form
-  taken by the splitting theorems for vector extensions.
+* {forward (full := TauCeti.CommHopfAlgCat.IsShortExact.kernelComodule)}`kernelComodule`: the
+  representation of $`D` on the dual module of $`P`, for an extension of $`D` by the vector group of
+  $`P`.
+* {forward (full := TauCeti.CommHopfAlgCat.IsShortExact.conjAct_eq_endOfPoint_kernelComodule)}`conjAct_eq_endOfPoint_kernelComodule`:
+  the points of $`E` act on those of $`N` through it.
+* {forward (full := TauCeti.CommHopfAlgCat.IsShortExact.conj_eq_endOfPoint_kernelComodule)}`conj_eq_endOfPoint_kernelComodule`:
+  the same, as conjugation in the points of $`E`, in the form taken by the splitting theorems for
+  vector extensions.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 15.31.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 15.31.
 -/
 
 public section
@@ -94,7 +100,8 @@ private theorem mapValue_pointsAct (A B : Type u) [CommRing A] [Algebra R A] [Co
     (congrArg Multiplicative.ofAdd (h.rTensor_conjAct s hs (CommAlgCat.ofHom φ) e x))
 
 /-- The action of the points of the quotient on the points of the vector group: as the kernel is
-commutative, conjugation descends to the quotient (`TauCeti.GroupExtension.conjActOfSection`). -/
+commutative, conjugation descends to the quotient ({name}`TauCeti.GroupExtension.conjActOfSection`).
+-/
 private noncomputable def quotientPointsAct (A : Type u) [CommRing A] [Algebra R A] :
     WithConv (D →ₐ[R] A) →* MulAut (WithConv (SymmetricAlgebra R P →ₐ[R] A)) :=
   (MulAut.congr (AdditiveGroup.tensorPointsMulEquiv P A)).toMonoidHom.comp
@@ -120,8 +127,8 @@ section Linear
 
 variable [Algebra ℚ R]
 
-/-- The linear action of the quotient on the linear maps `P →ₗ[R] A` of the points of the kernel,
-induced by conjugation (`TauCeti.AdditiveGroup.linearAutOfNaturality`). -/
+/-- The linear action of the quotient on the linear maps {lean}`P →ₗ[R] A` of the points of the
+kernel, induced by conjugation ({name}`TauCeti.AdditiveGroup.linearAutOfNaturality`). -/
 private noncomputable def quotientAct (A : Type u) [CommRing A] [Algebra R A] :
     WithConv (D →ₐ[R] A) →* Module.End A (P →ₗ[R] A) :=
   LinearEquiv.automorphismGroup.toLinearMapMonoidHom.comp
@@ -144,21 +151,23 @@ private theorem quotientAct_mapDomain_baseChangeLinearMapEquiv (A : Type u) [Com
     ← quotientPointsAct_mapDomain]
   exact AdditiveGroup.linearAutOfNaturality_apply _ (h.mapValue_quotientPointsAct s hs) A _ _
 
-/-- **The representation on the kernel of a vector extension.** Over a commutative `ℚ`-algebra,
-let `1 → N → E → D → 1` be an extension of an affine group `D` by the vector group
-`N = Spec (Sym P)` of a finite projective module `P`. The points of `N` are the scalar extensions
-of the dual module of `P`. As `N` is commutative, conjugation in `E` defines an action of `D` on
-`N`; it is linear, so it is a comodule structure over the coordinate algebra of `D` on the dual
-module of `P`. The points of `E` act by conjugation through it
-(`conjAct_eq_endOfPoint_kernelComodule`). -/
+/-- *The representation on the kernel of a vector extension.* Over a commutative
+$`\mathbb{Q}`-algebra, let $`1 \to N \to E \to D \to 1` be an extension of an affine group {lean}`D`
+by the vector group $`N = \operatorname{Spec}(\operatorname{Sym} P)` of a finite projective module
+{lean}`P`. The points of $`N` are the scalar extensions of the dual module of {lean}`P`. As $`N` is
+commutative, conjugation in {lean}`E` defines an action of {lean}`D` on $`N`; it is linear, so it is
+a comodule structure over the coordinate algebra of {lean}`D` on the dual module of {lean}`P`. The
+points of {lean}`E` act by conjugation through it ({forward}`conjAct_eq_endOfPoint_kernelComodule`).
+-/
 @[instance_reducible]
 noncomputable def kernelComodule : Comodule R D (Module.Dual R P) :=
   Comodule.dualOfNaturality
     (h.quotientAct_mapValue h.regularVectorSection h.regularVectorSection_comp)
 
-/-- Conjugation by a point `e` of an extension by a vector group is the action of the image of `e`
-in the quotient, through the representation `kernelComodule` on the kernel. The conjugation action
-does not depend on the section `s`, which only enters the bundled extension of point groups. -/
+/-- Conjugation by a point {lean}`e` of an extension by a vector group is the action of the image of
+{lean}`e` in the quotient, through the representation {name}`kernelComodule` on the kernel. The
+conjugation action does not depend on the section {lean}`s`, which only enters the bundled extension
+of point groups. -/
 theorem conjAct_eq_endOfPoint_kernelComodule (A : CommAlgCat.{u} R) (e : WithConv (E →ₐ[R] A))
     (x : A ⊗[R] Module.Dual R P) :
     letI := h.kernelComodule
@@ -181,10 +190,12 @@ theorem conjAct_eq_endOfPoint_kernelComodule (A : CommAlgCat.{u} R) (e : WithCon
   exact (Comodule.baseChangeLinearMapEquiv_endOfPoint_dualOfNaturality
     (h.quotientAct_mapValue s₀ hs₀) A _ x).symm
 
-/-- Conjugation by a point `e` of an extension by a vector group acts on the points of the kernel
-through the representation `kernelComodule`, as the image of `e` in the quotient. This is the
-linear-action hypothesis of the splitting and conjugacy theorems for vector extensions, such as
-`TauCeti.CommHopfAlgCat.IsShortExact.exists_comp_eq_id_of_linearlyReductive`. -/
+/-- Conjugation by a point {lean}`e` of an extension by a vector group acts on the points of the
+kernel through the representation {name}`kernelComodule`, as the image of {lean}`e` in the quotient.
+This is the linear-action hypothesis of the splitting and conjugacy theorems for vector extensions,
+such as
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.VectorExtension.Splitting")}`TauCeti.CommHopfAlgCat.IsShortExact.exists_comp_eq_id_of_linearlyReductive`.
+-/
 theorem conj_eq_endOfPoint_kernelComodule (A : CommAlgCat.{u} R) (e : WithConv (E →ₐ[R] A))
     (x : A ⊗[R] Module.Dual R P) :
     letI := h.kernelComodule

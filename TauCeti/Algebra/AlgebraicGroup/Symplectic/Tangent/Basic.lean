@@ -8,27 +8,34 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.ConstantForm.Tangent
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.Basic
 public import TauCeti.Algebra.Lie.Symplectic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tangent Lie algebra of the symplectic group scheme
 
-The closed immersion `Sp₂ₘ → GL₂ₘ` identifies counit-valued tangent derivations
-with matrices satisfying `X J + J Xᵀ = 0`. Reindexing these matrices in
-`Fin m ⊕ Fin m` coordinates identifies the convolution Lie bracket with the
-commutator bracket in Mathlib's `LieAlgebra.Symplectic.sp`.
+The closed immersion $`\operatorname{Sp}_{2m} \to \operatorname{GL}_{2m}` identifies counit-valued
+tangent derivations with matrices satisfying $`X J + J X^T = 0`. Reindexing these matrices in
+{forward_lean}`Fin m ⊕ Fin m` coordinates identifies the convolution Lie bracket with the commutator
+bracket in Mathlib's {name}`LieAlgebra.Symplectic.sp`.
 
 The equivalence works over every commutative base ring and every commutative
 coefficient algebra. In particular it includes characteristic two, nilpotents,
 and rank zero. It supplies matrix coordinates for root-subgroup differentials
 and adjoint root spaces of the symplectic group.
 
-The construction follows `SpecialLinear.tangentLieEquivSl`, using
-`ConstantForm.mem_lieSubalgebra_definingHopfIdeal_iff` and the existing
-`GeneralLinear.tangentLieEquivMatrix` and `HopfIdeal.quotientLieEquiv`.
+The construction follows
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Tangent.Basic")}`TauCeti.SpecialLinear.tangentLieEquivSl`,
+using
+{name (full := TauCeti.ConstantForm.mem_lieSubalgebra_definingHopfIdeal_iff)}`ConstantForm.mem_lieSubalgebra_definingHopfIdeal_iff`
+and the existing
+{name (full := TauCeti.GeneralLinear.tangentLieEquivMatrix)}`GeneralLinear.tangentLieEquivMatrix`
+and {name (full := TauCeti.HopfIdeal.quotientLieEquiv)}`HopfIdeal.quotientLieEquiv`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§10.a and 24.6.
+* J. S. Milne, _Algebraic Groups_ (2017), §§10.a and 24.6.
 -/
 
 public section
@@ -134,7 +141,7 @@ theorem tangentMatrix_lie
     LieRing.of_associative_ring_bracket, Matrix.submatrix_sub, Pi.sub_apply,
     ← Matrix.submatrix_mul_equiv _ _ _ finSumFinEquiv _]
 
-/-- The tangent Lie algebra of `Sp₂ₘ` is the classical symplectic Lie algebra,
+/-- The tangent Lie algebra of $`\operatorname{Sp}_{2m}` is the classical symplectic Lie algebra,
 over any commutative coefficient algebra, including in characteristic two. -/
 noncomputable def tangentLieEquivSp :
     Derivation R (coordinateHopfAlgebra R m)

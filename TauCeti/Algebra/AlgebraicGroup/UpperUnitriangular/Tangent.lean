@@ -9,15 +9,18 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Tangent
 public import TauCeti.Algebra.AlgebraicGroup.UpperUnitriangular.Scheme
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 import TauCeti.RingTheory.MvPolynomial.DualNumber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tangent space of the upper-unitriangular group
 
-The coordinate ring of the upper-unitriangular group `U_m` is the polynomial ring on the entries
+The coordinate ring of the upper-unitriangular group $`U_m` is the polynomial ring on the entries
 strictly above the diagonal, and the identity is the origin of these coordinates. A tangent
-vector at the identity, with values in a commutative algebra `A`, is therefore determined by its
+vector at the identity, with values in a commutative algebra $`A`, is therefore determined by its
 values on the coordinates, and every family of values occurs: the tangent space is the space of
-strictly upper-triangular matrices with entries in `A`, here indexed by the pairs `i < j`.
+strictly upper-triangular matrices with entries in $`A`, here indexed by the pairs $`i < j`.
 
 A tangent vector acts on a polynomial through the homogeneous component of degree one of the
 polynomial, evaluated at the coordinates of the vector. This is the formula that turns the
@@ -26,19 +29,19 @@ parts of its equations.
 
 ## Main declarations
 
-* `TauCeti.UpperUnitriangular.tangentCoordinates`: the values of a tangent vector on the
-  coordinates of `U_m`.
-* `TauCeti.UpperUnitriangular.algEquivSelf_apply_eq_aeval_tangentCoordinates`: a tangent vector
-  sends a polynomial to the value of its linear part at the coordinates of the vector.
-* `TauCeti.UpperUnitriangular.tangentCoordinatesEquiv`: the tangent space of `U_m` is the space of
-  families indexed by the pairs `i < j`.
-* `TauCeti.UpperUnitriangular.tangentMatrix_derivationComp_coordinateMap`: the differential of
-  the inclusion `Uₙ → GLₙ` sends a tangent vector to the strictly upper-triangular matrix of its
-  coordinates.
+* {forward}`TauCeti.UpperUnitriangular.tangentCoordinates`: the values of a tangent vector on the
+  coordinates of $`U_m`.
+* {forward}`TauCeti.UpperUnitriangular.algEquivSelf_apply_eq_aeval_tangentCoordinates`: a tangent
+  vector sends a polynomial to the value of its linear part at the coordinates of the vector.
+* {forward}`TauCeti.UpperUnitriangular.tangentCoordinatesEquiv`: the tangent space of $`U_m` is the
+  space of families indexed by the pairs $`i < j`.
+* {forward}`TauCeti.UpperUnitriangular.tangentMatrix_derivationComp_coordinateMap`: the differential
+  of the inclusion $`U_n \to \operatorname{GL}_n` sends a tangent vector to the strictly
+  upper-triangular matrix of its coordinates.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §10.b.
+* J. S. Milne, _Algebraic Groups_ (2017), §10.b.
 -/
 
 public section
@@ -52,8 +55,8 @@ universe u v w
 variable (R : Type u) [CommRing R] (m : Type v) [Fintype m] [LinearOrder m]
 variable {A : Type w} [CommRing A] [Algebra R A]
 
-/-- The coordinates of a tangent vector to `U_m` at the identity: its values on the polynomial
-coordinates, one for each pair `i < j`. -/
+/-- The coordinates of a tangent vector to $`U_m` at the identity: its values on the polynomial
+coordinates, one for each pair $`i < j`. -/
 noncomputable def tangentCoordinates :
     Derivation R (coordinateHopfAlgebra R m)
         (Bialgebra.CounitAlgebra R (coordinateHopfAlgebra R m) A) →ₗ[A] Index m → A where
@@ -67,7 +70,7 @@ noncomputable def tangentCoordinates :
     exact algEquivSelf_derivation_smul_apply b d _
 
 variable {R m} in
-/-- A coordinate of a tangent vector to `U_m` is its value on the corresponding polynomial
+/-- A coordinate of a tangent vector to $`U_m` is its value on the corresponding polynomial
 coordinate. -/
 theorem tangentCoordinates_apply
     (d : Derivation R (coordinateHopfAlgebra R m)
@@ -78,7 +81,7 @@ theorem tangentCoordinates_apply
   (rfl)
 
 variable {R m} in
-/-- **A tangent vector to `U_m` at the identity sees only the linear part of a polynomial**: its
+/-- *A tangent vector to $`U_m` at the identity sees only the linear part of a polynomial*: its
 value on a polynomial in the coordinates is the value of the homogeneous component of degree one
 at the coordinates of the tangent vector. -/
 theorem algEquivSelf_apply_eq_aeval_tangentCoordinates
@@ -134,16 +137,17 @@ private theorem tangentCoordinates_bijective :
       AlgHom.comp_apply, AlgEquiv.toAlgHom_apply, AlgEquiv.symm_apply_apply,
       MvPolynomial.aeval_X, snd_inr, AlgEquiv.apply_symm_apply]
 
-/-- The tangent space of `U_m` at the identity, with values in a commutative algebra `A`, is the
-space of families of elements of `A` indexed by the pairs `i < j`: the strictly upper-triangular
-matrices. -/
+/-- The tangent space of $`U_m` at the identity, with values in a commutative algebra {lean}`A`, is
+the space of families of elements of {lean}`A` indexed by the pairs $`i < j`: the strictly
+upper-triangular matrices. -/
 noncomputable def tangentCoordinatesEquiv :
     Derivation R (coordinateHopfAlgebra R m)
         (Bialgebra.CounitAlgebra R (coordinateHopfAlgebra R m) A) ≃ₗ[A] (Index m → A) :=
   LinearEquiv.ofBijective (tangentCoordinates R m) (tangentCoordinates_bijective R m)
 
 variable {R m} in
-/-- The forward map of `tangentCoordinatesEquiv` reads off the coordinates of a tangent vector. -/
+/-- The forward map of {name}`tangentCoordinatesEquiv` reads off the coordinates of a tangent
+vector. -/
 @[simp]
 theorem tangentCoordinatesEquiv_apply
     (d : Derivation R (coordinateHopfAlgebra R m)
@@ -151,14 +155,14 @@ theorem tangentCoordinatesEquiv_apply
     tangentCoordinatesEquiv R m d = tangentCoordinates R m d := by
   rw [tangentCoordinatesEquiv, LinearEquiv.ofBijective_apply]
 
-/-- The coordinates of the tangent vector to `U_m` with prescribed coordinates. -/
+/-- The coordinates of the tangent vector to $`U_m` with prescribed coordinates. -/
 @[simp]
 theorem tangentCoordinates_tangentCoordinatesEquiv_symm (x : Index m → A) :
     tangentCoordinates R m ((tangentCoordinatesEquiv R m).symm x) = x := by
   rw [← tangentCoordinatesEquiv_apply, LinearEquiv.apply_symm_apply]
 
-/-- **The differential of the inclusion `Uₙ → GLₙ` sends a tangent vector to the strictly
-upper-triangular matrix of its coordinates.** -/
+/-- *The differential of the inclusion $`U_n \to \operatorname{GL}_n` sends a tangent vector to the
+strictly upper-triangular matrix of its coordinates.* -/
 theorem tangentMatrix_derivationComp_coordinateMap (n : ℕ)
     (d : Derivation R (coordinateHopfAlgebra R (Fin n))
       (Bialgebra.CounitAlgebra R (coordinateHopfAlgebra R (Fin n)) A)) (i j : Fin n) :
@@ -173,8 +177,8 @@ theorem tangentMatrix_derivationComp_coordinateMap (n : ℕ)
     · rw [genericMatrix_apply_eq_zero_of_gt R (Fin n) hji, map_zero, map_zero, map_zero]
 
 variable {R} in
-/-- The differential of the inclusion `Uₙ → GLₙ` sends the tangent vector whose coordinates are
-the entries of a strictly upper-triangular matrix to that matrix. -/
+/-- The differential of the inclusion $`U_n \to \operatorname{GL}_n` sends the tangent vector whose
+coordinates are the entries of a strictly upper-triangular matrix to that matrix. -/
 theorem tangentMatrix_derivationComp_coordinateMap_tangentCoordinatesEquiv_symm
     {n : ℕ} {M : Matrix (Fin n) (Fin n) A} (hM : M.IsUpperTriangular) (hdiag : ∀ i, M i i = 0) :
     GeneralLinear.tangentMatrix n (derivationComp (B := A) (coordinateMap R n).hom

@@ -9,6 +9,9 @@ public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.SemidirectProduct
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Product
 public import TauCeti.GroupTheory.SemidirectProduct
 public import TauCeti.RepresentationTheory.Unipotent.NormalJoin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth unipotence of semidirect products
@@ -26,15 +29,15 @@ tensor product of the coordinate algebras.
 
 ## Main declarations
 
-* `TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty.semidirectProduct`: internal
+* {forward}`TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty.semidirectProduct`: internal
   semidirect products preserve geometric-point unipotence.
-* `TauCeti.smoothUnipotentCommHopfAlgProperty.semidirectProduct`: internal semidirect products of
-  smooth unipotent affine groups are smooth unipotent.
+* {forward}`TauCeti.smoothUnipotentCommHopfAlgProperty.semidirectProduct`: internal semidirect
+  products of smooth unipotent affine groups are smooth unipotent.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, Proposition 2.4.12.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, Proposition 2.4.12.
 
 This supplies the smooth-unipotence step for the unipotent radical. The binary product of two
 radical candidates is formed as the image of multiplication from their conjugation semidirect

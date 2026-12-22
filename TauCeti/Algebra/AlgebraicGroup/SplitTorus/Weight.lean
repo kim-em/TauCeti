@@ -7,44 +7,48 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Basic
 public import TauCeti.LinearAlgebra.Basis.DiagonalTorus.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weights of the split torus as characters
 
-The character lattice of the rank-`σ` split torus is `σ →₀ ℤ`, while a weight of a
-representation written in a basis is an exponent vector `μ : σ → ℤ`, the datum
-`TauCeti.torusCharacter` evaluates at a point. For finite `σ` these are the same thing, and this
-file records the translation:
+The character lattice of the rank-$`\sigma` split torus is {forward_lean}`σ →₀ ℤ`, while a weight of
+a representation written in a basis is an exponent vector $`\mu : \sigma \to \mathbb{Z}`, the datum
+{name}`TauCeti.torusCharacter` evaluates at a point. For finite $`\sigma` these are the same thing,
+and this file records the translation:
 
-* `TauCeti.SplitTorus.weightCharacter` turns an exponent vector into a character;
-* `TauCeti.SplitTorus.charOfPoint_weightCharacter` says that evaluating that character at a point
-  of the torus gives the monomial `∏ j, s j ^ μ j` in the coordinates `s` of the point;
-* `TauCeti.SplitTorus.closure_range_weightCharacter_eq_top_iff` says that a family of weights
-  generates the character group exactly when it spans the lattice of exponent vectors.
+* {forward}`TauCeti.SplitTorus.weightCharacter` turns an exponent vector into a character;
+* {forward}`TauCeti.SplitTorus.charOfPoint_weightCharacter` says that evaluating that character at a
+  point of the torus gives the monomial $`\prod_j s_j^{\mu_j}` in the coordinates $`s` of the point;
+* {forward}`TauCeti.SplitTorus.closure_range_weightCharacter_eq_top_iff` says that a family of
+  weights generates the character group exactly when it spans the lattice of exponent vectors.
 
 The last statement is the hypothesis under which a diagonal representation with these weights is
 faithful, so it is what turns a spanning set of weights into a closed immersion of the torus.
 
 ## Main declarations
 
-* `TauCeti.SplitTorus.weightCharacter`: the character of `𝔾ₘ^σ` with a prescribed exponent
-  vector.
+* {forward}`TauCeti.SplitTorus.weightCharacter`: the character of $`\mathbb{G}_m^{\sigma}` with a
+  prescribed exponent vector.
 
 ## Main results
 
-* `TauCeti.SplitTorus.apply_weightCharacter`: evaluation of a weight character under an
+* {forward}`TauCeti.SplitTorus.apply_weightCharacter`: evaluation of a weight character under an
   arbitrary multiplicative character.
-* `TauCeti.SplitTorus.charOfPoint_weightCharacter`: the value of a weight character at a point.
-* `TauCeti.SplitTorus.weightCharacter_neg` and
-  `TauCeti.SplitTorus.single_weightCharacter_mul_single_weightCharacter_neg`: the character of the
-  negative exponent vector is the inverse character, and the two multiply to one in the group
+* {forward}`TauCeti.SplitTorus.charOfPoint_weightCharacter`: the value of a weight character at a
+  point.
+* {forward}`TauCeti.SplitTorus.weightCharacter_neg` and
+  {forward}`TauCeti.SplitTorus.single_weightCharacter_mul_single_weightCharacter_neg`: the character
+  of the negative exponent vector is the inverse character, and the two multiply to one in the group
   algebra of the character lattice.
-* `TauCeti.SplitTorus.closure_range_weightCharacter_eq_top_iff`: weights generate the character
-  group exactly when they span the lattice of exponent vectors.
+* {forward}`TauCeti.SplitTorus.closure_range_weightCharacter_eq_top_iff`: weights generate the
+  character group exactly when they span the lattice of exponent vectors.
 
 ## References
 
-Milne, *Algebraic Groups* (2017), §12.c, describes the character lattice of a split torus.
+Milne, _Algebraic Groups_ (2017), §12.c, describes the character lattice of a split torus.
 -/
 
 public section
@@ -60,8 +64,8 @@ universe u v w
 variable {R : Type u} {A : Type v} {σ : Type w}
 variable [CommSemiring R] [CommRing A] [Algebra R A] [Fintype σ]
 
-/-- The character of the rank-`σ` split torus with exponent vector `μ`, that is, the Laurent
-monomial `∏ j, x_j ^ μ j`. -/
+/-- The character of the rank-{lean}`σ` split torus with exponent vector {lean}`μ`, that is, the
+Laurent monomial $`\prod_j x_j^{\mu(j)}`. -/
 noncomputable def weightCharacter (μ : σ → ℤ) : Multiplicative (σ →₀ ℤ) :=
   Multiplicative.ofAdd (Finsupp.equivFunOnFinite.symm μ)
 
@@ -85,7 +89,7 @@ theorem toAdd_weightCharacter (μ : σ → ℤ) (j : σ) :
 theorem weightCharacter_injective : Function.Injective (weightCharacter (σ := σ)) :=
   Multiplicative.ofAdd.injective.comp Finsupp.equivFunOnFinite.symm.injective
 
-/-- Relabelling the exponent coordinates along `e` relabels the weight character. -/
+/-- Relabelling the exponent coordinates along {lean}`e` relabels the weight character. -/
 theorem toMultiplicative_domCongr_weightCharacter {τ : Type*} [Fintype τ] (e : σ ≃ τ)
     (μ : σ → ℤ) :
     AddEquiv.toMultiplicative (Finsupp.domCongr e) (weightCharacter μ) =
@@ -128,7 +132,7 @@ theorem apply_weightCharacter
   rw [torusCharacter_def, Finsupp.prod_fintype _ _ fun _ => zpow_zero _]
   exact Finset.prod_congr rfl fun j _ => by simp
 
-/-- **The value of a weight character at a point of the split torus** is the corresponding
+/-- *The value of a weight character at a point of the split torus* is the corresponding
 monomial in the coordinates of the point. -/
 @[simp]
 theorem charOfPoint_weightCharacter
@@ -138,8 +142,8 @@ theorem charOfPoint_weightCharacter
   have hcoord := pointsMulEquiv_eq_freeAbelianCharEquiv (R := R) (A := A) q
   rw [← DiagonalizableGroup.pointsMulEquiv_apply, apply_weightCharacter, ← hcoord]
 
-/-- **A family of weights generates the character group of the split torus exactly when it spans
-the lattice of exponent vectors.** -/
+/-- *A family of weights generates the character group of the split torus exactly when it spans
+the lattice of exponent vectors.* -/
 theorem closure_range_weightCharacter_eq_top_iff {η : Type*} (wt : η → σ → ℤ) :
     Subgroup.closure (Set.range fun x => weightCharacter (wt x)) = ⊤ ↔
       Submodule.span ℤ (Set.range wt) = ⊤ := by

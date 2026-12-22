@@ -10,18 +10,20 @@ public import TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.Scheme
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Transvection
 import TauCeti.AlgebraicGeometry.AffineGroupScheme.ClosedImmersion
 
+set_option doc.verso true
+
 /-!
 # Symplectic transvections as morphisms of group schemes
 
-For a fixed direction `v`, the matrices `1 + r v (vᵀ J)` form a natural
+For a fixed direction $`v`, the matrices $`1 + r\, v (v^{T} J)` form a natural
 family of homomorphisms from the additive group to the symplectic group.
-A vector pairing to one with `v` recovers the parameter from the matrix
+A vector pairing to one with $`v` recovers the parameter from the matrix
 entries, making the group-scheme morphism a closed immersion. Such a partner
 exists for every nonzero direction over a field.
 
 ## References
 
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*, Invent. Math.
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_, Invent. Math.
   221 (2020), §2.7, (2.4) and proof of Lemma 2.13.
 -/
 
@@ -42,7 +44,7 @@ open GLSymplecticFin
 
 variable (v : Fin (m + m) → R)
 
-/-- The transvection homomorphism from additive points to symplectic points over `A`,
+/-- The transvection homomorphism from additive points to symplectic points over {lean}`A`,
 with direction extended from the base. -/
 noncomputable def transvectionPoints {A : Type w} [CommRing A] [Algebra R A] :
     WithConv (AdditiveGroup.coordinateHopfAlgebra R →ₐ[R] A) →*

@@ -11,31 +11,40 @@ public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Equalizer
 public import TauCeti.Algebra.MonoidAlgebra.MapDomain
 public import TauCeti.Algebra.MonoidAlgebra.Smooth
 import TauCeti.Algebra.Bialgebra.MonoidAlgebra.Augmentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Fixed-point subgroup of `𝔾ₘ` under inversion is `μ₂`
+# Fixed-point subgroup of $`\mathbb{G}_m` under inversion is $`\mu_2`
 
-On `MonoidAlgebra R (Multiplicative ℤ)` (coordinate Hopf algebra of `𝔾ₘ`), inversion `t ↦ t⁻¹` is
-`MonoidAlgebra.mapDomainBialgHom R (MulEquiv.inv _)`. Its equalizer Hopf ideal with `id` has
-underlying ideal `(single (ofAdd 2) 1 - 1)` (`equalizer_inv_monoidAlgebra_int_toIdeal`), giving a
-canonical bialgebra isomorphism `(𝔾ₘ)^{-1} ≃ μ₂` (`quotientEqualizerInvMonoidAlgebraIntBialgEquiv`,
-`quotientEqualizerInvMonoidAlgebraIntBialgEquiv_mk`). This quotient is étale when `IsUnit (2 : R)`
-(`etale_quotient_equalizer_inv_monoidAlgebra_int`) and smooth over a field `k` iff `IsUnit (2 : k)`
-(`smooth_quotient_equalizer_inv_monoidAlgebra_int_iff`), showing sharpness of tameness in
-Edixhoven's fixed-point smoothness theorem.
+On $`\operatorname{MonoidAlgebra}(R, \operatorname{Multiplicative}(\mathbb{Z}))` (coordinate Hopf
+algebra of $`\mathbb{G}_m`), inversion $`t \mapsto t^{-1}` is
+{name}`MonoidAlgebra.mapDomainBialgHom` applied to {name}`MulEquiv.inv`. Its equalizer Hopf ideal
+with {name}`id` has underlying ideal $`(\operatorname{single}(\operatorname{ofAdd}(2), 1) - 1)`
+({forward (full := TauCeti.RootsOfUnityGroup.equalizer_inv_monoidAlgebra_int_toIdeal)}`equalizer_inv_monoidAlgebra_int_toIdeal`),
+giving a canonical bialgebra isomorphism $`(\mathbb{G}_m)^{-1} \simeq \mu_2`
+({forward (full := TauCeti.RootsOfUnityGroup.quotientEqualizerInvMonoidAlgebraIntBialgEquiv)}`quotientEqualizerInvMonoidAlgebraIntBialgEquiv`,
+{forward (full := TauCeti.RootsOfUnityGroup.quotientEqualizerInvMonoidAlgebraIntBialgEquiv_mk)}`quotientEqualizerInvMonoidAlgebraIntBialgEquiv_mk`).
+This quotient is étale when $`2` is a unit in $`R`
+({forward (full := TauCeti.RootsOfUnityGroup.etale_quotient_equalizer_inv_monoidAlgebra_int)}`etale_quotient_equalizer_inv_monoidAlgebra_int`)
+and smooth over a field $`k` iff $`2` is a unit in $`k`
+({forward (full := TauCeti.RootsOfUnityGroup.smooth_quotient_equalizer_inv_monoidAlgebra_int_iff)}`smooth_quotient_equalizer_inv_monoidAlgebra_int_iff`),
+showing sharpness of tameness in Edixhoven's fixed-point smoothness theorem.
 
 ## Main declarations
 
-* `TauCeti.RootsOfUnityGroup.quotientEqualizerInvMonoidAlgebraIntBialgEquiv`: canonical bialgebra
-  isomorphism between the inversion-fixed quotient of `R[Multiplicative ℤ]` and
-  `R[Multiplicative (ZMod 2)]`.
-* `TauCeti.RootsOfUnityGroup.equalizer_inv_monoidAlgebra_int_toIdeal` and
-  `TauCeti.RootsOfUnityGroup.smooth_quotient_equalizer_inv_monoidAlgebra_int_iff`.
+* {forward}`TauCeti.RootsOfUnityGroup.quotientEqualizerInvMonoidAlgebraIntBialgEquiv`: canonical
+  bialgebra isomorphism between the inversion-fixed quotient of
+  $`R[\operatorname{Multiplicative}(\mathbb{Z})]` and
+  $`R[\operatorname{Multiplicative}(\operatorname{ZMod}(2))]`.
+* {forward}`TauCeti.RootsOfUnityGroup.equalizer_inv_monoidAlgebra_int_toIdeal` and
+  {forward}`TauCeti.RootsOfUnityGroup.smooth_quotient_equalizer_inv_monoidAlgebra_int_iff`.
 
 ## References
 
-* B. Edixhoven, *Néron models and tame ramification*, Compositio Math. 81 (1992), Prop. 3.4, p. 295.
-* J. S. Milne, *Algebraic Groups*, Cambridge University Press (2017), §1.h and §12.
+* B. Edixhoven, _Néron models and tame ramification_, Compositio Math. 81 (1992), Prop. 3.4, p. 295.
+* J. S. Milne, _Algebraic Groups_, Cambridge University Press (2017), §1.h and §12.
 -/
 
 public section
@@ -46,7 +55,7 @@ open HopfIdeal _root_.MonoidAlgebra _root_.TauCeti.MonoidAlgebra Multiplicative
 
 universe u
 
-/-- **The fixed-point ideal of inversion on `𝔾ₘ` is `(T² - 1)`.** -/
+/-- *The fixed-point ideal of inversion on $`\mathbb{G}_m` is $`(T^2 - 1)`.* -/
 theorem equalizer_inv_monoidAlgebra_int_toIdeal (R : Type u) [CommRing R] :
     (equalizer
       (mapDomainBialgHom R (MulEquiv.inv (Multiplicative ℤ) : Multiplicative ℤ →* Multiplicative ℤ))
@@ -80,8 +89,10 @@ theorem equalizer_inv_monoidAlgebra_int_toIdeal (R : Type u) [CommRing R] :
         mul_one, MonoidAlgebra.one_def]
     rwa [BialgHom.id_apply, hcalc] at hmul
 
-/-- The equalizer Hopf ideal of inversion on `𝔾ₘ` equals the kernel Hopf ideal of the coordinate
-surjection `R[Multiplicative ℤ] ↠ R[Multiplicative (ZMod 2)]`. -/
+/-- The equalizer Hopf ideal of inversion on $`\mathbb{G}_m` equals the kernel Hopf ideal of the
+coordinate surjection
+$`R[\operatorname{Multiplicative}(\mathbb{Z})] \twoheadrightarrow R[\operatorname{Multiplicative}(\operatorname{ZMod}(2))]`.
+-/
 theorem equalizer_inv_monoidAlgebra_int_eq_kerOfSurjective (R : Type u) [CommRing R] :
     equalizer
       (mapDomainBialgHom R (MulEquiv.inv (Multiplicative ℤ) : Multiplicative ℤ →* Multiplicative ℤ))
@@ -96,7 +107,7 @@ theorem equalizer_inv_monoidAlgebra_int_eq_kerOfSurjective (R : Type u) [CommRin
         (_root_.MonoidAlgebra.mapDomain_surjective (toMultiplicativeZMod_surjective 2))).symm
   exact le_antisymm (toIdeal_le_toIdeal.mp hEq.le) (toIdeal_le_toIdeal.mp hEq.ge)
 
-/-- **Fixed-point subgroup of `𝔾ₘ` under inversion is `μ₂`.** -/
+/-- *Fixed-point subgroup of $`\mathbb{G}_m` under inversion is $`\mu_2`.* -/
 noncomputable def quotientEqualizerInvMonoidAlgebraIntBialgEquiv (R : Type u) [CommRing R] :
     (MonoidAlgebra R (Multiplicative ℤ) ⧸
       (equalizer
@@ -110,8 +121,8 @@ noncomputable def quotientEqualizerInvMonoidAlgebraIntBialgEquiv (R : Type u) [C
       (_root_.MonoidAlgebra.mapDomain_surjective (toMultiplicativeZMod_surjective 2))
       (equalizer_inv_monoidAlgebra_int_eq_kerOfSurjective R).symm)
 
-/-- `quotientEqualizerInvMonoidAlgebraIntBialgEquiv` acts on cosets via
-`mapDomainBialgHom R (toMultiplicativeZMod 2)`. -/
+/-- {name}`quotientEqualizerInvMonoidAlgebraIntBialgEquiv` acts on cosets via
+{lean}`mapDomainBialgHom R (toMultiplicativeZMod 2)`. -/
 @[simp]
 theorem quotientEqualizerInvMonoidAlgebraIntBialgEquiv_mk (R : Type u) [CommRing R]
     (x : MonoidAlgebra R (Multiplicative ℤ)) :
@@ -131,8 +142,9 @@ theorem quotientEqualizerInvMonoidAlgebraIntBialgEquiv_mk (R : Type u) [CommRing
     quotientEqualizerInvMonoidAlgebraIntBialgEquiv, ← TauCeti.CommHopfAlgCat.coe_ofIso,
     BialgEquiv.coe_toBialgHom] using congrArg (fun m ↦ m.hom x) h
 
-/-- On basis elements, `quotientEqualizerInvMonoidAlgebraIntBialgEquiv` sends the coset of
-`single (ofAdd k) r` to `single (ofAdd (k : ZMod 2)) r`. Not `@[simp]` because `_mk` simplifies. -/
+/-- On basis elements, {name}`quotientEqualizerInvMonoidAlgebraIntBialgEquiv` sends the coset of
+{lean}`single (ofAdd k) r` to {lean}`single (ofAdd (k : ZMod 2)) r`. Not {attr}`@[simp]` because
+{name}`quotientEqualizerInvMonoidAlgebraIntBialgEquiv_mk` simplifies. -/
 theorem quotientEqualizerInvMonoidAlgebraIntBialgEquiv_mk_single (R : Type u) [CommRing R]
     (k : ℤ) (r : R) :
     quotientEqualizerInvMonoidAlgebraIntBialgEquiv R
@@ -144,8 +156,8 @@ theorem quotientEqualizerInvMonoidAlgebraIntBialgEquiv_mk_single (R : Type u) [C
         (single (ofAdd k) r)) =
       single (ofAdd (k : ZMod 2)) r := by simp
 
-/-- The inverse of `quotientEqualizerInvMonoidAlgebraIntBialgEquiv` lifts
-`single (ofAdd (k : ZMod 2)) r` to the coset of `single (ofAdd k) r`. -/
+/-- The inverse of {name}`quotientEqualizerInvMonoidAlgebraIntBialgEquiv` lifts
+{lean}`single (ofAdd (k : ZMod 2)) r` to the coset of {lean}`single (ofAdd k) r`. -/
 @[simp]
 theorem quotientEqualizerInvMonoidAlgebraIntBialgEquiv_symm_single_ofAdd_intCast
     (R : Type u) [CommRing R] (k : ℤ) (r : R) :
@@ -159,7 +171,8 @@ theorem quotientEqualizerInvMonoidAlgebraIntBialgEquiv_symm_single_ofAdd_intCast
   (quotientEqualizerInvMonoidAlgebraIntBialgEquiv R).symm_apply_eq.mpr
     (quotientEqualizerInvMonoidAlgebraIntBialgEquiv_mk_single R k r).symm
 
-/-- When `2` is invertible in `R`, the inversion-fixed quotient of `𝔾ₘ` is étale over `R`. -/
+/-- When $`2` is invertible in {lean}`R`, the inversion-fixed quotient of $`\mathbb{G}_m` is étale
+over {lean}`R`. -/
 theorem etale_quotient_equalizer_inv_monoidAlgebra_int (R : Type u) [CommRing R]
     (h2 : IsUnit (2 : R)) :
     Algebra.Etale R
@@ -173,8 +186,9 @@ theorem etale_quotient_equalizer_inv_monoidAlgebra_int (R : Type u) [CommRing R]
       (by simpa [Nat.card_eq_fintype_card, Fintype.card_multiplicative] using h2)
   exact Algebra.Etale.of_equiv (quotientEqualizerInvMonoidAlgebraIntBialgEquiv R).symm.toAlgEquiv
 
-/-- **Sharpness of tameness for inversion on `𝔾ₘ`.** Over a field `k`, the inversion-fixed subgroup
-quotient of `𝔾ₘ` (`μ₂`) is smooth over `k` if and only if `2` is invertible in `k`. -/
+/-- *Sharpness of tameness for inversion on $`\mathbb{G}_m`.* Over a field {lean}`k`, the
+inversion-fixed subgroup quotient of $`\mathbb{G}_m` ($`\mu_2`) is smooth over {lean}`k` if and only
+if $`2` is invertible in {lean}`k`. -/
 theorem smooth_quotient_equalizer_inv_monoidAlgebra_int_iff (k : Type u) [Field k] :
     Algebra.Smooth k
       (MonoidAlgebra k (Multiplicative ℤ) ⧸

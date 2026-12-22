@@ -9,28 +9,31 @@ public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Naturality
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Cotangent
 public import Mathlib.Algebra.Lie.BaseChange
 public import Mathlib.Algebra.Lie.TransferInstance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cotangent-dual model of the tangent Lie algebra
 
-For a commutative bialgebra `H` over `R`, the tangent space at the identity has two models:
-counit-valued derivations of `H`, and the linear dual of the augmentation cotangent space
-`ker(ε) / ker(ε)²`. The existing linear equivalence between them transports the convolution
-commutator to the cotangent-dual model. This file records the resulting Lie algebra structure and
-packages the comparison as a Lie equivalence.
+For a commutative bialgebra $`H` over $`R`, the tangent space at the identity has two models:
+counit-valued derivations of $`H`, and the linear dual of the augmentation cotangent space
+$`\ker(\varepsilon) / \ker(\varepsilon)^2`. The existing linear equivalence between them transports
+the convolution commutator to the cotangent-dual model. This file records the resulting Lie algebra
+structure and packages the comparison as a Lie equivalence.
 
 ## Main declarations
 
-* `Derivation.cotangentDualLieEquiv`: the cotangent dual is canonically the tangent Lie
+* {forward}`Derivation.cotangentDualLieEquiv`: the cotangent dual is canonically the tangent Lie
   algebra of counit-valued derivations.
-* `Derivation.tangentScalarExtensionLieEquiv`: scalar extension of the cotangent-dual
+* {forward}`Derivation.tangentScalarExtensionLieEquiv`: scalar extension of the cotangent-dual
   Lie algebra agrees with coefficient-valued tangent derivations.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §10.a and item 10.20.
+* J. S. Milne, _Algebraic Groups_ (2017), §10.a and item 10.20.
 
-This identifies the fixed module used by the adjoint representation with `Lie(G)`.
+This identifies the fixed module used by the adjoint representation with $`\operatorname{Lie}(G)`.
 -/
 
 public section
@@ -52,13 +55,13 @@ variable [Bialgebra R H]
 section Base
 
 /-- The Lie ring structure on the dual augmentation cotangent space, transported from
-counit-valued derivations through `cotangentLinearEquiv`. -/
+counit-valued derivations through {name}`cotangentLinearEquiv`. -/
 noncomputable instance instLieRingCotangentDual :
     LieRing (Module.Dual R (Bialgebra.CotangentSpace R H)) :=
   (cotangentLinearEquiv (R := R) (A := H) (B := R)).toAddEquiv.lieRing
 
 /-- The Lie algebra structure on the dual augmentation cotangent space, transported from
-counit-valued derivations through `cotangentLinearEquiv`. -/
+counit-valued derivations through {name}`cotangentLinearEquiv`. -/
 noncomputable instance instLieAlgebraCotangentDual :
     LieAlgebra R (Module.Dual R (Bialgebra.CotangentSpace R H)) :=
   (cotangentLinearEquiv (R := R) (A := H) (B := R)).lieAlgebra

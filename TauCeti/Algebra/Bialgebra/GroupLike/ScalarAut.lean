@@ -9,21 +9,26 @@ public import Mathlib.RingTheory.Bialgebra.TensorProduct
 public import TauCeti.Algebra.Bialgebra.GroupLike.Map
 public import TauCeti.Algebra.Coalgebra.GroupLike.ScalarAut
 public import TauCeti.Algebra.GroupAction.TypeTags
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar automorphisms on group-like elements of base-changed bialgebras
 
-For a commutative semiring extension `L/K` and a `K`-bialgebra `A`, the scalar-factor action on
-group-like elements of `L ⊗[K] A` respects multiplication. `Additive.distribMulAction` transports
-that action to their additive form. The underlying action is defined for coalgebras in
-`TauCeti.Algebra.Coalgebra.GroupLike.ScalarAut`.
+For a commutative semiring extension $`L/K` and a $`K`-bialgebra $`A`, the scalar-factor action on
+group-like elements of $`L \otimes_{K} A` respects multiplication. {name}`Additive.distribMulAction`
+transports that action to their additive form. The underlying action is defined for coalgebras in
+{module}`TauCeti.Algebra.Coalgebra.GroupLike.ScalarAut`.
 
 ## Main declarations
 
-* `TauCeti.ScalarAut.instGroupLikeDistribMulAction`: the induced action on group-like elements.
-* `BialgHom.mapGroupLike_baseChangeMap_smul`: the map on group-like elements induced by a
+* {forward}`TauCeti.ScalarAut.instGroupLikeDistribMulAction`: the induced action on group-like
+  elements.
+* {forward}`BialgHom.mapGroupLike_baseChangeMap_smul`: the map on group-like elements induced by a
   scalar-extended bialgebra morphism is equivariant.
-* `BialgHom.map_smul_iff_groupLike`: equivariance can be checked on spanning group-like elements.
+* {forward}`BialgHom.map_smul_iff_groupLike`: equivariance can be checked on spanning group-like
+  elements.
 -/
 
 public section

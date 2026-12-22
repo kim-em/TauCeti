@@ -11,28 +11,33 @@ public import TauCeti.Algebra.TensorProduct.BaseChange
 public import Mathlib.RingTheory.Bialgebra.TensorProduct
 
 import Mathlib.RingTheory.Flat.Equalizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of comodule algebras and coinvariants
 
-Extending both a bialgebra `H` and a comodule algebra `A` from `R` to `S` gives an
-`S ⊗[R] H`-comodule algebra `S ⊗[R] A`. The underlying comodule is
-`TauCeti.Comodule.baseChange`, equipped with its algebra structure by
-`TauCeti.ComoduleAlgebra.scalarExtension`.
+Extending both a bialgebra $`H` and a comodule algebra $`A` from $`R` to $`S` gives an
+$`S \otimes_{R} H`-comodule algebra $`S \otimes_{R} A`. The underlying comodule is
+{name}`TauCeti.Comodule.baseChange`, equipped with its algebra structure by
+{forward}`TauCeti.ComoduleAlgebra.scalarExtension`.
 
-For flat `S`, the canonical map on coinvariants is an algebra equivalence
-`S ⊗[R] coinvariants R H A ≃ₐ[S] coinvariants S (S ⊗[R] H) (S ⊗[R] A)`.
+For flat $`S`, the canonical map on coinvariants is an $`S`-algebra equivalence
+{forward}`TauCeti.ComoduleAlgebra.coinvariantsScalarExtensionEquiv`,
+$`S \otimes_{R} \operatorname{coinvariants}_{R}(H, A) \simeq_{S\text{-alg}}
+\operatorname{coinvariants}_{S}(S \otimes_{R} H, S \otimes_{R} A)`.
 This follows by expressing coinvariants as an equalizer and applying Mathlib's
-`AlgHom.tensorEqualizerEquiv`. The equivalence identifies functions invariant under an
+{name}`AlgHom.tensorEqualizerEquiv`. The equivalence identifies functions invariant under an
 affine monoid action after flat base change with the scalar extension of the original
 invariant algebra.
 
-For arbitrary `S` the same construction gives the canonical map
-`TauCeti.ComoduleAlgebra.coinvariantsScalarExtension`, which is in general not bijective.
+For arbitrary $`S` the same construction gives the canonical map
+{forward}`TauCeti.ComoduleAlgebra.coinvariantsScalarExtension`, which is in general not bijective.
 
 ## References
 
-* C. S. Seshadri, *Geometric reductivity over arbitrary base* (1977), Lemma 2,
+* C. S. Seshadri, _Geometric reductivity over arbitrary base_ (1977), Lemma 2,
   as cited by Böckle–Harris–Khare–Thorne for flat base change of invariants.
 -/
 
@@ -64,7 +69,7 @@ private theorem baseChangeCoact_eq (z : S ⊗[R] A) :
   | add z z' hz hz' => simp only [map_add, hz, hz']
 
 /-- Extend the scalars of both the coefficient bialgebra and its comodule algebra.
-The underlying comodule is `Comodule.baseChange`. Select the structure as a local
+The underlying comodule is {name}`Comodule.baseChange`. Select the structure as a local
 instance, since an algebra may carry several coactions. -/
 @[instance_reducible]
 noncomputable def scalarExtension : ComoduleAlgebra S (S ⊗[R] H) (S ⊗[R] A) where
@@ -75,7 +80,7 @@ noncomputable def scalarExtension : ComoduleAlgebra S (S ⊗[R] H) (S ⊗[R] A) 
   coact_mul z z' := by
     simp only [Comodule.baseChange_coact, baseChangeCoact_eq, map_mul]
 
-/-- The scalar-extended coaction is the original coaction tensored with `S`, followed by
+/-- The scalar-extended coaction is the original coaction tensored with {lean}`S`, followed by
 distribution of scalar extension over the tensor product. -/
 theorem coact_scalarExtension (z : S ⊗[R] A) :
     letI := scalarExtension (R := R) (H := H) (A := A) S
@@ -88,9 +93,9 @@ theorem coact_scalarExtension (z : S ⊗[R] A) :
 
 variable (R H A) in
 /-- The canonical map from the scalar extension of the coinvariants to the coinvariants of the
-scalar extension, for an arbitrary commutative algebra of scalars. For commutative `H` and `A` and
-flat `S`, it agrees with the isomorphism `coinvariantsScalarExtensionEquiv`
-(`coinvariantsScalarExtensionEquiv_apply`). -/
+scalar extension, for an arbitrary commutative algebra of scalars. For commutative {lean}`H` and
+{lean}`A` and flat {lean}`S`, it agrees with the isomorphism
+{forward}`coinvariantsScalarExtensionEquiv` ({forward}`coinvariantsScalarExtensionEquiv_apply`). -/
 noncomputable def coinvariantsScalarExtension :
     letI := scalarExtension (R := R) (H := H) (A := A) S
     S ⊗[R] coinvariants R H A →ₐ[S] coinvariants S (S ⊗[R] H) (S ⊗[R] A) := by
@@ -103,7 +108,7 @@ noncomputable def coinvariantsScalarExtension :
   | add z z' hz hz' => simp only [map_add, hz, hz', TensorProduct.add_tmul]
 
 /-- Under the ambient inclusion, the canonical map is tensoring the inclusion of the original
-coinvariants with `S`. -/
+coinvariants with {lean}`S`. -/
 @[simp]
 theorem coe_coinvariantsScalarExtension (z : S ⊗[R] coinvariants R H A) :
     letI := scalarExtension (R := R) (H := H) (A := A) S
@@ -158,7 +163,7 @@ noncomputable def coinvariantsScalarExtensionEquiv [Module.Flat R S] :
     (Subalgebra.equivOfEq _ _ (scalarExtension_coinvariants_eq_equalizer S).symm)
 
 /-- Under the ambient inclusion, the flat scalar-extension equivalence is tensoring the
-inclusion of the original coinvariants with `S`. -/
+inclusion of the original coinvariants with {lean}`S`. -/
 @[simp]
 theorem coe_coinvariantsScalarExtensionEquiv [Module.Flat R S]
     (z : S ⊗[R] coinvariants R H A) :

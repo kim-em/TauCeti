@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.InvariantForm
 public import TauCeti.Algebra.AlgebraicGroup.Solvable.LieKolchin
 import TauCeti.Algebra.AlgebraicGroup.Representation.PointsAction.Subcomodule
 
+set_option doc.verso true
+
 /-!
 # Invariant Lagrangians for connected solvable groups
 
@@ -17,10 +19,10 @@ group over an algebraically closed field has an invariant Lagrangian, in every
 characteristic. More generally, an invariant alternating form, even a degenerate one,
 admits a subrepresentation equal to its orthogonal complement.
 
-Choose a maximal invariant isotropic subspace `W`. Its orthogonal complement is invariant.
-If `W` is smaller than `Wᗮ`, Lie--Kolchin gives an eigenline in `Wᗮ/W`; its inverse image
-is a larger invariant isotropic subspace, a contradiction. For a nondegenerate form the
-resulting subspace has half the dimension of the representation.
+Choose a maximal invariant isotropic subspace $`W`. Its orthogonal complement is invariant. If $`W`
+is smaller than $`W^\perp`, Lie--Kolchin gives an eigenline in $`W^\perp/W`; its inverse image is a
+larger invariant isotropic subspace, a contradiction. For a nondegenerate form the resulting
+subspace has half the dimension of the representation.
 
 An invariant Lagrangian allows ordinary Lie--Kolchin triangularization inside it. This
 is the isotropic-subspace step in constructing complete invariant isotropic flags and
@@ -28,8 +30,8 @@ conjugating solvable subgroups of symplectic groups into flag stabilizers.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §10.5 and §11.
-* J. S. Milne, *Algebraic Groups* (2017), §16 and §24.6.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §10.5 and §11.
+* J. S. Milne, _Algebraic Groups_ (2017), §16 and §24.6.
 -/
 
 public section

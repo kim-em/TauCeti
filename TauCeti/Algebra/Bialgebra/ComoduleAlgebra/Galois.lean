@@ -10,60 +10,69 @@ public import TauCeti.Algebra.Bialgebra.ComoduleAlgebra.Basic
 public import TauCeti.Algebra.HopfAlgebra.TensorShear
 
 import Mathlib.RingTheory.TensorProduct.IncludeLeftSubRight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galois maps and faithfully flat descent for comodule algebras
 
-Let `H` be an `R`-bialgebra, `A` a right `H`-comodule algebra, and `B` an algebra over which `A` is
-an algebra, acting by coinvariants. Geometrically `q : X ⟶ Y = Spec B` is a `G`-invariant morphism
-for `G = Spec H` acting on `X = Spec A`. The **Galois map**
+Let $`H` be an $`R`-bialgebra, $`A` a right $`H`-comodule algebra, and $`B` an algebra over which
+$`A` is an algebra, acting by coinvariants. Geometrically
+$`q : X \longrightarrow Y = \operatorname{Spec} B` is a $`G`-invariant morphism for
+$`G = \operatorname{Spec} H` acting on $`X = \operatorname{Spec} A`. The *Galois map*
 
-  `β : A ⊗[B] A → A ⊗[R] H,  a ⊗ a' ↦ (a ⊗ 1) ρ(a')`
+  $`\beta : A \otimes_{B} A \to A \otimes_{R} H, a \otimes a' \mapsto (a \otimes 1) \rho(a')`
 
-is the coordinate map of `X × G ⟶ X ×_Y X`, `(x, g) ↦ (x, x g)`. When `A` is faithfully flat
-over `B` and `β` is bijective, `A` is an `H`-Galois extension of `B`: `X ⟶ Y` is a `G`-torsor
-for the faithfully flat topology, trivialised by its own base change `X ×_Y X ≅ X × G`.
+is the coordinate map of $`X \times G \longrightarrow X \times_Y X`, $`(x, g) \mapsto (x, x g)`.
+When $`A` is faithfully flat over $`B` and $`\beta` is bijective, $`A` is an $`H`-Galois extension
+of $`B`: $`X \longrightarrow Y` is a $`G`-torsor for the faithfully flat topology, trivialised by
+its own base change $`X \times_Y X \cong X \times G`.
 
-The main result says that the base of a torsor is recovered as the invariant algebra: if `A` is
-faithfully flat over `B` and `β` is injective, then `B` maps isomorphically onto `A^{co H}`
-(`TauCeti.ComoduleAlgebra.coinvariants_eq_range`). The proof is faithfully flat descent: for
-`a ∈ A^{co H}`, both `a ⊗ 1` and `1 ⊗ a` are sent by `β` to `a ⊗ 1`, so they agree in
-`A ⊗[B] A`, and the equalizer of `A ⇉ A ⊗[B] A` is `B`. Consequently `Spec A ⟶ Spec B` is a
-categorical quotient in affine schemes: an invariant algebra map into `A` factors uniquely
-through `B` (`TauCeti.ComoduleAlgebra.existsUnique_comp_eq`).
+The main result says that the base of a torsor is recovered as the invariant algebra: if $`A` is
+faithfully flat over $`B` and $`\beta` is injective, then $`B` maps isomorphically onto $`A^{co H}`
+({forward}`TauCeti.ComoduleAlgebra.coinvariants_eq_range`). The proof is faithfully flat descent:
+for $`a \in A^{co H}`, both $`a \otimes 1` and $`1 \otimes a` are sent by $`\beta` to
+$`a \otimes 1`, so they agree in $`A \otimes_{B} A`, and the equalizer of
+$`A \rightrightarrows A \otimes_{B} A` is $`B`. Consequently
+$`\operatorname{Spec} A \longrightarrow \operatorname{Spec} B` is a categorical quotient in affine
+schemes: an invariant algebra map into $`A` factors uniquely through $`B`
+({forward}`TauCeti.ComoduleAlgebra.existsUnique_comp_eq`).
 
-For a commutative Hopf algebra `H`, the Galois map of the regular comodule algebra `H` over `R`
-is the tensor shear `HopfAlgebra.tensorShearMulRight`, which is bijective
-(`TauCeti.ComoduleAlgebra.galoisMap_self_bijective`). When `H` is moreover faithfully flat over
-`R` (for instance when `R` is a field), `H` is therefore an `H`-Galois extension of `R`: the
-trivial torsor `G ⟶ Spec R`.
+For a commutative Hopf algebra $`H`, the Galois map of the regular comodule algebra $`H` over $`R`
+is the tensor shear
+{name (full := TauCeti.HopfAlgebra.tensorShearMulRight)}`HopfAlgebra.tensorShearMulRight`, which is
+bijective ({forward}`TauCeti.ComoduleAlgebra.galoisMap_self_bijective`). When $`H` is moreover
+faithfully flat over $`R` (for instance when $`R` is a field), $`H` is therefore an $`H`-Galois
+extension of $`R`: the trivial torsor $`G \longrightarrow \operatorname{Spec} R`.
 
 ## Main definitions
 
-* `TauCeti.ComoduleAlgebra.coactAlgHomOver`: the coaction as a `B`-algebra homomorphism, for an
-  algebra `B` acting by coinvariants.
-* `TauCeti.ComoduleAlgebra.galoisMap`: the Galois map `A ⊗[B] A → A ⊗[R] H`.
-* `TauCeti.ComoduleAlgebra.coinvariantsEquiv`: for a faithfully flat extension with injective
-  Galois map, the algebra isomorphism `B ≃ A^{co H}`.
+* {forward}`TauCeti.ComoduleAlgebra.coactAlgHomOver`: the coaction as a $`B`-algebra homomorphism,
+  for an algebra $`B` acting by coinvariants.
+* {forward}`TauCeti.ComoduleAlgebra.galoisMap`: the Galois map
+  $`A \otimes_{B} A \to A \otimes_{R} H`.
+* {forward}`TauCeti.ComoduleAlgebra.coinvariantsEquiv`: for a faithfully flat extension with
+  injective Galois map, the algebra isomorphism $`B \simeq A^{co H}`.
 
 ## Main results
 
-* `TauCeti.ComoduleAlgebra.coinvariants_eq_range`: if `A` is faithfully flat over `B` and the
-  Galois map is injective, the coinvariants are exactly the image of `B`.
-* `TauCeti.ComoduleAlgebra.existsUnique_comp_eq`: under the same hypotheses, every invariant
-  algebra map into `A` factors uniquely through `B`.
-* `TauCeti.ComoduleAlgebra.surjective_galoisMap_of_surjective_galoisMap`: if the Galois map over
-  `B` is surjective, so is the Galois map over the base ring.
-* `TauCeti.ComoduleAlgebra.galoisMap_self_bijective`: the regular comodule algebra of a
+* {forward}`TauCeti.ComoduleAlgebra.coinvariants_eq_range`: if $`A` is faithfully flat over $`B` and
+  the Galois map is injective, the coinvariants are exactly the image of $`B`.
+* {forward}`TauCeti.ComoduleAlgebra.existsUnique_comp_eq`: under the same hypotheses, every
+  invariant algebra map into $`A` factors uniquely through $`B`.
+* {forward}`TauCeti.ComoduleAlgebra.surjective_galoisMap_of_surjective_galoisMap`: if the Galois map
+  over $`B` is surjective, so is the Galois map over the base ring.
+* {forward}`TauCeti.ComoduleAlgebra.galoisMap_self_bijective`: the regular comodule algebra of a
   commutative Hopf algebra has bijective Galois map.
 
 ## References
 
-* S. Montgomery, *Hopf Algebras and Their Actions on Rings*, CBMS Regional Conference Series in
+* S. Montgomery, _Hopf Algebras and Their Actions on Rings_, CBMS Regional Conference Series in
   Mathematics 82, AMS, 1993, §8.1 (Hopf–Galois extensions).
-* H. F. Kreimer and M. Takeuchi, *Hopf algebras and Galois extensions of an algebra*, Indiana Univ.
-  Math. J. **30** (1981), 675–692.
-* M. Demazure and A. Grothendieck, *Schémas en groupes (SGA 3)*, Exposé IV, §5 (torsors) and
+* H. F. Kreimer and M. Takeuchi, _Hopf algebras and Galois extensions of an algebra_, Indiana Univ.
+  Math. J. *30* (1981), 675–692.
+* M. Demazure and A. Grothendieck, _Schémas en groupes (SGA 3)_, Exposé IV, §5 (torsors) and
   Exposé V, §4.
 -/
 
@@ -85,13 +94,14 @@ variable {R : Type u} {H : Type v} {A : Type w} [CommSemiring R] [Semiring H]
   [Bialgebra R H] [CommSemiring A] [Algebra R A] [ComoduleAlgebra R H A]
   (B : Type x) [CommSemiring B] [Algebra R B] [Algebra B A] [IsScalarTower R B A]
 
-/-- The coinvariants act on `A` by coinvariants, so that they are a base for the Galois map
-`TauCeti.ComoduleAlgebra.galoisMap`. -/
+/-- The coinvariants act on {lean}`A` by coinvariants, so that they are a base for the Galois map
+{forward}`TauCeti.ComoduleAlgebra.galoisMap`. -/
 theorem algebraMap_coinvariants_mem (c : coinvariants R H A) :
     algebraMap (coinvariants R H A) A c ∈ coinvariants R H A :=
   c.property
 
-/-- The coaction, regarded as a `B`-algebra homomorphism when `B` acts on `A` by coinvariants. -/
+/-- The coaction, regarded as a {lean}`B`-algebra homomorphism when {lean}`B` acts on {lean}`A` by
+coinvariants. -/
 noncomputable def coactAlgHomOver (hB : ∀ b : B, algebraMap B A b ∈ coinvariants R H A) :
     A →ₐ[B] A ⊗[R] H where
   toRingHom := (coactAlgHom R H A).toRingHom
@@ -103,10 +113,11 @@ theorem coactAlgHomOver_apply (hB : ∀ b : B, algebraMap B A b ∈ coinvariants
     coactAlgHomOver B hB a = Comodule.coact (R := R) (C := H) a :=
   coactAlgHom_apply a
 
-/-- The **Galois map** `A ⊗[B] A → A ⊗[R] H`, `a ⊗ a' ↦ (a ⊗ 1) coact(a')`, of a comodule
-algebra `A` over an algebra `B` acting by coinvariants. It is the coordinate map of
-`(x, g) ↦ (x, x g) : Spec A × Spec H ⟶ Spec A ×_{Spec B} Spec A`, and it is linear over the
-first copy of `A`. -/
+/-- The *Galois map* $`A \otimes_{B} A \to A \otimes_{R} H`,
+$`a \otimes a' \mapsto (a \otimes 1) \operatorname{coact}(a')`, of a comodule algebra {lean}`A` over
+an algebra {lean}`B` acting by coinvariants. It is the coordinate map of
+$`(x, g) \mapsto (x, x g) : \operatorname{Spec} A \times \operatorname{Spec} H \longrightarrow \operatorname{Spec} A \times_{\operatorname{Spec} B} \operatorname{Spec} A`,
+and it is linear over the first copy of {lean}`A`. -/
 noncomputable def galoisMap (hB : ∀ b : B, algebraMap B A b ∈ coinvariants R H A) :
     A ⊗[B] A →ₐ[A] A ⊗[R] H :=
   Algebra.TensorProduct.lift (Algebra.ofId A _) (coactAlgHomOver B hB) fun a _ ↦
@@ -120,7 +131,8 @@ theorem galoisMap_tmul (hB : ∀ b : B, algebraMap B A b ∈ coinvariants R H A)
       (a ⊗ₜ[R] 1) * Comodule.coact (R := R) (C := H) a' := by
   simp [galoisMap, coactAlgHomOver, Algebra.TensorProduct.algebraMap_apply]
 
-/-- The Galois map sends `a ⊗ 1` to `a ⊗ 1`: it restricts to `a ↦ a ⊗ 1` on the first factor. -/
+/-- The Galois map sends $`a \otimes 1` to $`a \otimes 1`: it restricts to $`a \mapsto a \otimes 1`
+on the first factor. -/
 theorem galoisMap_comp_includeLeft (hB : ∀ b : B, algebraMap B A b ∈ coinvariants R H A) :
     ((galoisMap B hB).restrictScalars R).comp
         (Algebra.TensorProduct.includeLeft : A →ₐ[R] A ⊗[B] A) =
@@ -134,9 +146,10 @@ theorem galoisMap_comp_includeRight (hB : ∀ b : B, algebraMap B A b ∈ coinva
       coactAlgHom R H A :=
   AlgHom.ext fun a ↦ by simp [← Algebra.TensorProduct.one_def]
 
-/-- If the Galois map over an algebra `B` acting by coinvariants is surjective, so is the Galois map
-`A ⊗[R] A → A ⊗[R] H` over the base ring, which factors through it via `A ⊗[R] A → A ⊗[B] A`:
-the action of `Spec H` on the total space of a torsor is free. -/
+/-- If the Galois map over an algebra {lean}`B` acting by coinvariants is surjective, so is the
+Galois map $`A \otimes_{R} A \to A \otimes_{R} H` over the base ring, which factors through it via
+$`A \otimes_{R} A \to A \otimes_{B} A`: the action of $`\operatorname{Spec} H` on the total space of
+a torsor is free. -/
 theorem surjective_galoisMap_of_surjective_galoisMap
     (hB : ∀ b : B, algebraMap B A b ∈ coinvariants R H A)
     (h : Function.Surjective (galoisMap B hB)) :
@@ -158,10 +171,11 @@ variable {R : Type u} {H : Type v} {A : Type w} [CommSemiring R] [Semiring H] [B
   {B : Type x} [CommRing B] [Algebra R B] [Algebra B A] [IsScalarTower R B A]
   [Module.FaithfullyFlat B A]
 
-/-- **The base of a torsor is its invariant algebra.** Let `A` be a comodule algebra which is
-faithfully flat over an algebra `B` acting by coinvariants. If the Galois map
-`A ⊗[B] A → A ⊗[R] H` is injective, in particular if `A` is an `H`-Galois extension of `B`, then
-the coinvariants of `A` are exactly the image of `B`. -/
+/-- *The base of a torsor is its invariant algebra.* Let {lean}`A` be a comodule algebra which is
+faithfully flat over an algebra {lean}`B` acting by coinvariants. If the Galois map
+$`A \otimes_{B} A \to A \otimes_{R} H` is injective, in particular if {lean}`A` is an
+{lean}`H`-Galois extension of {lean}`B`, then the coinvariants of {lean}`A` are exactly the image of
+{lean}`B`. -/
 theorem coinvariants_eq_range (hB : ∀ b : B, algebraMap B A b ∈ coinvariants R H A)
     (hinj : Function.Injective (galoisMap B hB)) :
     coinvariants R H A = (IsScalarTower.toAlgHom R B A).range := by
@@ -176,8 +190,8 @@ theorem coinvariants_eq_range (hB : ∀ b : B, algebraMap B A b ∈ coinvariants
   · rintro _ ⟨b, rfl⟩
     exact hB b
 
-/-- For a faithfully flat comodule algebra over `B` with injective Galois map, the isomorphism
-`B ≃ A^{co H}` induced by the algebra map `B → A`. -/
+/-- For a faithfully flat comodule algebra over {lean}`B` with injective Galois map, the isomorphism
+$`B \simeq A^{co H}` induced by the algebra map $`B \to A`. -/
 noncomputable def coinvariantsEquiv (hB : ∀ b : B, algebraMap B A b ∈ coinvariants R H A)
     (hinj : Function.Injective (galoisMap B hB)) : B ≃ₐ[R] coinvariants R H A :=
   (AlgEquiv.ofInjective (IsScalarTower.toAlgHom R B A)
@@ -197,10 +211,11 @@ theorem algebraMap_coinvariantsEquiv_symm_apply
     algebraMap B A ((coinvariantsEquiv hB hinj).symm a) = a := by
   rw [← coe_coinvariantsEquiv_apply hB hinj, AlgEquiv.apply_symm_apply]
 
-/-- **The categorical quotient in affine schemes.** Let `A` be a comodule algebra which is
-faithfully flat over `B`, acting by coinvariants, with injective Galois map. An algebra map
-`φ : C → A` which is invariant, in the sense that `coact ∘ φ = (· ⊗ 1) ∘ φ`, factors uniquely
-through `B`. -/
+/-- *The categorical quotient in affine schemes.* Let {lean}`A` be a comodule algebra which is
+faithfully flat over {lean}`B`, acting by coinvariants, with injective Galois map. An algebra map
+$`\varphi : C \to A` which is invariant, in the sense that
+$`\operatorname{coact} \circ \varphi = (\cdot \otimes 1) \circ \varphi`, factors uniquely through
+{lean}`B`. -/
 theorem existsUnique_comp_eq (hB : ∀ b : B, algebraMap B A b ∈ coinvariants R H A)
     (hinj : Function.Injective (galoisMap B hB)) {C : Type*} [Semiring C] [Algebra R C]
     (φ : C →ₐ[R] A)
@@ -220,10 +235,11 @@ section Hopf
 
 variable {R : Type u} {H : Type v} [CommSemiring R] [CommSemiring H] [HopfAlgebra R H]
 
-/-- **The trivial torsor.** For a commutative Hopf algebra `H`, the Galois map of the regular
-comodule algebra `H` over `R` is the tensor shear `a ⊗ b ↦ (a ⊗ 1) Δ b`, which is bijective. When
-`H` is faithfully flat over `R`, the action of `Spec H` on itself by right translation therefore
-makes it a torsor over `Spec R`. -/
+/-- *The trivial torsor.* For a commutative Hopf algebra {lean}`H`, the Galois map of the regular
+comodule algebra {lean}`H` over {lean}`R` is the tensor shear
+$`a \otimes b \mapsto (a \otimes 1) \Delta b`, which is bijective. When {lean}`H` is faithfully flat
+over {lean}`R`, the action of $`\operatorname{Spec} H` on itself by right translation therefore
+makes it a torsor over $`\operatorname{Spec} R`. -/
 theorem galoisMap_self_bijective :
     Function.Bijective (galoisMap R fun r ↦ (coinvariants R H H).algebraMap_mem r) := by
   have h : (galoisMap R fun r ↦ (coinvariants R H H).algebraMap_mem r).restrictScalars R =

@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Representation.JordanDecomposition.Naturality
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed subgroups of smooth unipotent affine groups
@@ -17,30 +20,31 @@ coordinate Hopf algebras. This file proves that geometric-point unipotence desce
 morphism. Consequently, a smooth closed subgroup of a smooth unipotent affine group is again
 smooth unipotent.
 
-The pointwise argument uses naturality and uniqueness of Jordan decomposition. If `f : H ⟶ K`
-is surjective and a `K`-point `g` becomes unipotent after precomposition with `f`, naturality says
-that the semisimple part of `g` also becomes the identity after precomposition. Surjectivity makes
-precomposition injective on points, so the semisimple part of `g` was already the identity.
+The pointwise argument uses naturality and uniqueness of Jordan decomposition. If
+$`f : H \longrightarrow K` is surjective and a $`K`-point $`g` becomes unipotent after
+precomposition with $`f`, naturality says that the semisimple part of $`g` also becomes the identity
+after precomposition. Surjectivity makes precomposition injective on points, so the semisimple part
+of $`g` was already the identity.
 
 Smoothness of the subgroup is retained as an explicit hypothesis. It cannot be deduced from the
-closed immersion: in positive characteristic, the nonsmooth group scheme `αₚ` is a closed subgroup
-of the smooth unipotent group `𝔾ₐ`.
+closed immersion: in positive characteristic, the nonsmooth group scheme $`\alpha_p` is a closed
+subgroup of the smooth unipotent group $`\mathbb{G}_a`.
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.isUnipotentPoint_mapDomain_iff_of_surjective`: unipotence is reflected by
-  precomposition with a surjective coordinate morphism.
-* `TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty_of_surjective`: geometric unipotence
-  descends to a quotient coordinate Hopf algebra.
-* `TauCeti.smoothUnipotentCommHopfAlgProperty_of_surjective`: a smooth quotient of a
+* {forward}`TauCeti.HopfAlgebra.isUnipotentPoint_mapDomain_iff_of_surjective`: unipotence is
+  reflected by precomposition with a surjective coordinate morphism.
+* {forward}`TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty_of_surjective`: geometric
+  unipotence descends to a quotient coordinate Hopf algebra.
+* {forward}`TauCeti.smoothUnipotentCommHopfAlgProperty_of_surjective`: a smooth quotient of a
   geometrically unipotent finite-type coordinate Hopf algebra is smooth unipotent.
-* `TauCeti.smoothUnipotentCommHopfAlgProperty_quotient`: the preceding result for the quotient by
-  a Hopf ideal, hence for a smooth closed subgroup scheme.
+* {forward}`TauCeti.smoothUnipotentCommHopfAlgProperty_quotient`: the preceding result for the
+  quotient by a Hopf ideal, hence for a smooth closed subgroup scheme.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
 
 This supplies a basic input for comparing connected normal unipotent closed subgroups in the
 construction of the unipotent radical.
@@ -123,8 +127,9 @@ theorem smoothUnipotentCommHopfAlgProperty_of_surjective
 /-- A smooth Hopf-ideal quotient of a geometrically unipotent finite-type coordinate Hopf algebra is
 smooth unipotent.
 
-The spectrum of `H ⧸ I` is the closed subgroup scheme cut out by `I`; thus this is the coordinate
-form of closure of smooth unipotent affine groups under smooth closed subgroup schemes. -/
+The spectrum of $`H / I` is the closed subgroup scheme cut out by {lean}`I`; thus this is the
+coordinate form of closure of smooth unipotent affine groups under smooth closed subgroup schemes.
+-/
 theorem smoothUnipotentCommHopfAlgProperty_quotient
     (k : Type u) [Field k] (H : FiniteTypeCommHopfAlgCat.{u, u} k)
     (I : HopfIdeal k H) (hH : geometricallyUnipotentPointsCommHopfAlgProperty k H.obj)

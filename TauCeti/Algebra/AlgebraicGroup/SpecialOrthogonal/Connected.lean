@@ -13,43 +13,45 @@ import TauCeti.Algebra.AlgebraicGroup.BaseChange.Naturality
 import TauCeti.Algebra.AlgebraicGroup.Connected.AlgebraicallyClosed
 import TauCeti.Algebra.Polynomial.Laurent.Basic
 import TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.Generation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric connectedness of the special orthogonal groups
 
-The coordinate Hopf algebra of the standard group `SOₙ` is geometrically connected in every
-dimension away from characteristic two, and in dimension two over every field. Connectedness is
-tested by
-idempotents: over an algebraically closed extension an idempotent regular function is constant
-once right translation by every rational point fixes it, and a rational point which is joined to
-the identity by a path (a point over a domain specializing to it at one parameter and to the
-identity at another) translates every idempotent to itself.
+The coordinate Hopf algebra of the standard group $`\operatorname{SO}_n` is geometrically connected
+in every dimension away from characteristic two, and in dimension two over every field.
+Connectedness is tested by idempotents: over an algebraically closed extension an idempotent regular
+function is constant once right translation by every rational point fixes it, and a rational point
+which is joined to the identity by a path (a point over a domain specializing to it at one parameter
+and to the identity at another) translates every idempotent to itself.
 
 In every dimension, away from characteristic two, the paths come from reflections. Cartan-Dieudonné
 writes a special orthogonal matrix as a product of pairs of reflections, and the points fixing a
 given idempotent form a subgroup, so it is enough to join each product of two reflections to the
-identity. Reflecting in a fixed anisotropic vector `v` and then in a vector moving along a
-Laurent-polynomial family through the plane spanned by `v` and `w` does exactly that, by
-`TauCeti.exists_laurentPath_reflectionMatrix_mul`.
+identity. Reflecting in a fixed anisotropic vector $`v` and then in a vector moving along a
+Laurent-polynomial family through the plane spanned by $`v` and $`w` does exactly that, by
+{name}`TauCeti.exists_laurentPath_reflectionMatrix_mul`.
 
-Rank two is also treated in characteristic two, where that argument needs an invertible two but
-the determinant-one model of `SO₂` is still geometrically connected: after extending to an
-algebraically closed field, every rational point lies on the affine-line path of matrices
-`!![1 + tb, tb; -tb, 1 + tb]`. That model is nonreduced in characteristic two, but its underlying
-space is still connected.
+Rank two is also treated in characteristic two, where that argument needs an invertible two but the
+determinant-one model of $`\operatorname{SO}_2` is still geometrically connected: after extending to
+an algebraically closed field, every rational point lies on the affine-line path of matrices
+$`\begin{pmatrix} 1 + tb & tb \\ -tb & 1 + tb \end{pmatrix}`. That model is nonreduced in
+characteristic two, but its underlying space is still connected.
 
 ## Main declarations
 
-* `TauCeti.SpecialOrthogonal.geometricallyConnectedCommHopfAlgProperty_coordinateHopfAlgebra_two`:
-  `SO₂` is geometrically connected over every field.
-* `TauCeti.SpecialOrthogonal.geometricallyConnectedCommHopfAlgProperty_coordinateHopfAlgebra`:
-  `SOₙ` is geometrically connected in every dimension over a field of characteristic different
-  from two.
+* {forward}`TauCeti.SpecialOrthogonal.geometricallyConnectedCommHopfAlgProperty_coordinateHopfAlgebra_two`:
+  $`\operatorname{SO}_2` is geometrically connected over every field.
+* {forward}`TauCeti.SpecialOrthogonal.geometricallyConnectedCommHopfAlgProperty_coordinateHopfAlgebra`:
+  $`\operatorname{SO}_n` is geometrically connected in every dimension over a field of
+  characteristic different from two.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§2.3, 2.a and 18.c.
-* T. A. Springer, *Linear Algebraic Groups*, §2.2.
+* J. S. Milne, _Algebraic Groups_ (2017), §§2.3, 2.a and 18.c.
+* T. A. Springer, _Linear Algebraic Groups_, §2.2.
 -/
 
 public section
@@ -68,7 +70,7 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K]
 local instance : IsScalarTower k K (LaurentPolynomial K) :=
   IsScalarTower.of_algebraMap_eq (by simp)
 
-/-- Base-changed `SOₙ` points identified with special orthogonal matrices. -/
+/-- Base-changed $`\operatorname{SO}_n` points identified with special orthogonal matrices. -/
 private def baseChangePointsMulEquiv (n : ℕ)
     (A : Type u) [CommRing A] [Algebra k A] [Algebra K A] [IsScalarTower k K A] :
     WithConv (K ⊗[k] coordinateHopfAlgebra k n →ₐ[K] A) ≃*
@@ -91,7 +93,7 @@ private theorem baseChangePointsMulEquiv_mapValue (n : ℕ)
     baseChangePointsMulEquiv, MulEquiv.trans_apply]
   exact pointsMulEquiv_mapValue (R := k) (n := n) (phi.restrictScalars k) _
 
-/-- The characteristic-two affine-line path with parameter `b`. -/
+/-- The characteristic-two affine-line path with parameter {lean}`b`. -/
 private noncomputable def charTwoMatrixPath (b : K) (h2 : (2 : K) = 0) :
     Matrix.specialOrthogonalGroup (Fin 2) (Polynomial K) := by
   let _ : CharP K 2 := CharTwo.of_one_ne_zero_of_two_eq_zero one_ne_zero h2
@@ -164,9 +166,9 @@ section Reflections
 
 variable (n : ℕ)
 
-/-- **Right translation by a product of two reflections fixes every idempotent.** The
+/-- *Right translation by a product of two reflections fixes every idempotent.* The
 Laurent-polynomial family joining that point to the identity is a path in the sense of
-`TauCeti.HopfAlgebra.rightTranslationAlgHom_eq_self_of_path`, evaluated at the two units the
+{name}`TauCeti.HopfAlgebra.rightTranslationAlgHom_eq_self_of_path`, evaluated at the two units the
 family singles out. -/
 private theorem rightTranslationAlgHom_eq_self_of_reflectionPair
     [Invertible (2 : K)] [IsAlgClosed K]
@@ -190,8 +192,8 @@ private theorem rightTranslationAlgHom_eq_self_of_reflectionPair
     rw [Matrix.SpecialOrthogonalGroup.coe_map, Submonoid.coe_one]
     exact (hM (laurentEval a)).1 (by simp)
 
-/-- Right translation by any rational point of `SOₙ` fixes every idempotent: the points fixing a
-given idempotent form a subgroup, and products of two reflections generate. -/
+/-- Right translation by any rational point of $`\operatorname{SO}_n` fixes every idempotent: the
+points fixing a given idempotent form a subgroup, and products of two reflections generate. -/
 private theorem rightTranslationAlgHom_eq_self_of_invertibleTwo
     [Invertible (2 : K)] [IsAlgClosed K]
     (e : K ⊗[k] coordinateHopfAlgebra k n) (he : IsIdempotentElem e)
@@ -249,8 +251,8 @@ private theorem rightTranslationAlgHom_eq_self
     let _ : Invertible (2 : K) := invertibleOfNonzero h2K
     exact rightTranslationAlgHom_eq_self_of_invertibleTwo (k := k) (K := K) 2 e he g
 
-/-- The coordinate Hopf algebra of the standard `SO₂` is geometrically connected over every
-field. -/
+/-- The coordinate Hopf algebra of the standard $`\operatorname{SO}_2` is geometrically connected
+over every field. -/
 theorem geometricallyConnectedCommHopfAlgProperty_coordinateHopfAlgebra_two
     (k : Type u) [Field k] :
     geometricallyConnectedCommHopfAlgProperty k (coordinateHopfAlgebra k 2) := by
@@ -274,8 +276,8 @@ section CharNeTwo
 
 variable (n : ℕ)
 
-/-- **The coordinate Hopf algebra of `SOₙ` is geometrically connected over every field of
-characteristic different from two**, in every dimension. -/
+/-- *The coordinate Hopf algebra of $`\operatorname{SO}_n` is geometrically connected over every
+field of characteristic different from two*, in every dimension. -/
 theorem geometricallyConnectedCommHopfAlgProperty_coordinateHopfAlgebra
     (k : Type u) [Field k] [NeZero (2 : k)] (n : ℕ) :
     geometricallyConnectedCommHopfAlgProperty k (coordinateHopfAlgebra k n) := by

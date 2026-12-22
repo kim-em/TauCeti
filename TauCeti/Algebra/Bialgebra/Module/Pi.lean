@@ -8,12 +8,14 @@ module
 public import TauCeti.Algebra.Bialgebra.Module.TensorProduct
 public import Mathlib.LinearAlgebra.TensorProduct.Pi
 
+set_option doc.verso true
+
 /-!
 # Coproduct tensors and finite products
 
 Tensoring a finite product of modules over a bialgebra distributes over that product.
-The underlying equivalences are Mathlib's `TensorProduct.piLeft` and
-`TensorProduct.piRight`; the component maps are tensor products of module projections.
+The underlying equivalences are Mathlib's {name}`TensorProduct.piLeft` and
+{name}`TensorProduct.piRight`; the component maps are tensor products of module projections.
 These equivalences let one iterate finite module decompositions without losing the
 coproduct action.
 -/
@@ -41,7 +43,7 @@ def piLeft : Tensor R H (∀ i, M i) N ≃ₗ[H] ∀ i, Tensor R H (M i) N :=
       | htmul m n => simp [e, TensorProduct.piLeft]
       | hadd x y hx hy => simp only [map_add, Pi.add_apply, hx, hy])
 
-/-- Each component of `piLeft` is the tensor product of the corresponding projection
+/-- Each component of {name}`piLeft` is the tensor product of the corresponding projection
 with the identity. -/
 theorem piLeft_apply (x : Tensor R H (∀ i, M i) N) (i : ι) :
     piLeft R H M N x i = tensorMap R H (LinearMap.proj i) LinearMap.id x := (rfl)
@@ -82,7 +84,7 @@ def piRight : Tensor R H N (∀ i, M i) ≃ₗ[H] ∀ i, Tensor R H N (M i) :=
       | htmul n m => simp [e]
       | hadd x y hx hy => simp only [map_add, Pi.add_apply, hx, hy])
 
-/-- Each component of `piRight` is the tensor product of the identity with the
+/-- Each component of {name}`piRight` is the tensor product of the identity with the
 corresponding projection. -/
 theorem piRight_apply (x : Tensor R H N (∀ i, M i)) (i : ι) :
     piRight R H M N x i = tensorMap R H LinearMap.id (LinearMap.proj i) x := (rfl)

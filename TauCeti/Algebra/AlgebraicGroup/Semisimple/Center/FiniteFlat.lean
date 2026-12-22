@@ -9,6 +9,9 @@ public import TauCeti.Algebra.AlgebraicGroup.Isogeny.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Semisimple.Center.Finite
 public import TauCeti.Algebra.HopfAlgebra.FiniteDual.CartierDuality.Basic
 import Mathlib.LinearAlgebra.Basis.VectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The center of a semisimple group is finite locally free
@@ -25,15 +28,15 @@ finite-flat inputs needed when constructing the quotient of a semisimple group b
 
 ## Main declarations
 
-* `TauCeti.semisimpleCommHopfAlgProperty.centerFiniteLocallyFree`: the center, packaged as a
-  finite locally free bicommutative Hopf algebra.
-* `TauCeti.semisimpleCommHopfAlgProperty.isCentralIsogeny_centerStructureMorphism`: the center's
-  structure morphism to the trivial group is a central isogeny.
+* {forward}`TauCeti.semisimpleCommHopfAlgProperty.centerFiniteLocallyFree`: the center, packaged as
+  a finite locally free bicommutative Hopf algebra.
+* {forward}`TauCeti.semisimpleCommHopfAlgProperty.isCentralIsogeny_centerStructureMorphism`: the
+  center's structure morphism to the trivial group is a central isogeny.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 2.21 and §21.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapters 2 and 6.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 2.21 and §21.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapters 2 and 6.
 -/
 
 public section

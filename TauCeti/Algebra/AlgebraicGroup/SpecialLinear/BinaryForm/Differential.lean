@@ -14,23 +14,34 @@ public import TauCeti.Algebra.Coalgebra.Subcomodule.Induced
 public import TauCeti.Algebra.Lie.Sl2.Standard
 public import TauCeti.RingTheory.MvPolynomial.BinaryMonomial
 import TauCeti.Algebra.AlgebraicGroup.Representation.ComoduleAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The differentiated representation of `SL₂` on binary forms
+# The differentiated representation of $`\operatorname{SL}_2` on binary forms
 
-The homogeneous binary forms `TauCeti.SpecialLinear.binaryForms R d` realize `Sl2Std R d = V(d)` as
-an explicit rational `SL₂`-representation, supplying the building blocks used by
-`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Tangent.Integration` to integrate finite-dimensional
-`sl₂`-modules to `O(SL₂)`-comodules. Differentiating `X 0` and `X 1`
-(`differential_polynomialComodule_X_zero`, `differential_polynomialComodule_X_one`), the signed
-monomial basis `binaryFormsSignedBasis` gives `binaryFormsEquivSl2Std : binaryForms R d ≃ₗ[R]
-Sl2Std R d` over any commutative ring `R`, intertwining `Comodule.differential` with `sl (Fin 2) R`
-(`binaryFormsEquivSl2Std_differential`); `polynomialComodule R 2` is supplied locally via `letI`.
+The homogeneous binary forms {name}`TauCeti.SpecialLinear.binaryForms` of $`R` and $`d` realize
+$`\operatorname{Sl2Std}(R, d) = V(d)` as an explicit rational $`\operatorname{SL}_2`-representation,
+supplying the building blocks used by
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Tangent.Integration` to integrate
+finite-dimensional $`sl_2`-modules to $`O(\operatorname{SL}_2)`-comodules. Differentiating $`X(0)`
+and $`X(1)`
+({forward (full := TauCeti.SpecialLinear.differential_polynomialComodule_X_zero)}`differential_polynomialComodule_X_zero`,
+{forward (full := TauCeti.SpecialLinear.differential_polynomialComodule_X_one)}`differential_polynomialComodule_X_one`),
+the signed monomial basis
+{forward (full := TauCeti.SpecialLinear.binaryFormsSignedBasis)}`binaryFormsSignedBasis` gives
+{forward (full := TauCeti.SpecialLinear.binaryFormsEquivSl2Std)}`binaryFormsEquivSl2Std` :
+{forward_lean (ns := TauCeti.SpecialLinear)}`binaryForms R d ≃ₗ[R] Sl2Std R d` over any commutative
+ring $`R`, intertwining {name (full := TauCeti.Comodule.differential)}`Comodule.differential` with
+{name (full := LieAlgebra.SpecialLinear.sl)}`sl` of $`\operatorname{Fin}(2)` and $`R`
+({forward (full := TauCeti.SpecialLinear.binaryFormsEquivSl2Std_differential)}`binaryFormsEquivSl2Std_differential`);
+$`\operatorname{polynomialComodule}(R, 2)` is supplied locally via {tactic}`letI`.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., I.7 and II.2.16.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §7.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., I.7 and II.2.16.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §7.2.
 -/
 
 public section
@@ -58,8 +69,8 @@ private theorem coord_differential_standard_two (x : Derivation R (coordinateHop
     coefficientMatrix_basisFun, Matrix.map_apply, GeneralLinear.genericMatrix_apply,
     tangentMatrix_apply]
 
-/-- **Infinitesimal action of `SL₂` on `X 0`**: `x` with matrix `A` sends `X 0` to
-`-A₀₀ X 0 - A₀₁ X 1`. -/
+/-- *Infinitesimal action of $`\operatorname{SL}_2` on $`X(0)`*: {lean}`x` with matrix $`A` sends
+$`X(0)` to $`-A_{00} X 0 - A_{01} X 1`. -/
 theorem differential_polynomialComodule_X_zero (x : Derivation R (coordinateHopfAlgebra R 2)
     (Bialgebra.CounitAlgebra R (coordinateHopfAlgebra R 2) R)) :
     letI := polynomialComodule R 2
@@ -72,8 +83,8 @@ theorem differential_polynomialComodule_X_zero (x : Derivation R (coordinateHopf
     coord_differential_standard_two, coord_differential_standard_two, neg_add, neg_smul,
     sub_eq_add_neg]
 
-/-- **Infinitesimal action of `SL₂` on `X 1`**: `x` with matrix `A` sends `X 1` to
-`-A₁₀ X 0 + A₀₀ X 1`. -/
+/-- *Infinitesimal action of $`\operatorname{SL}_2` on $`X(1)`*: {lean}`x` with matrix $`A` sends
+$`X(1)` to $`-A_{10} X 0 + A_{00} X 1`. -/
 theorem differential_polynomialComodule_X_one (x : Derivation R (coordinateHopfAlgebra R 2)
     (Bialgebra.CounitAlgebra R (coordinateHopfAlgebra R 2) R)) :
     letI := polynomialComodule R 2
@@ -97,14 +108,16 @@ variable {R : Type u} [CommRing R]
 
 attribute [local instance] polynomialComodule
 
-/-- The signed monomial basis `wᵢ = (-1)ⁱ X 0 ^ i * X 1 ^ (d - i)` of `binaryForms R d`. -/
+/-- The signed monomial basis $`w_i = (-1)^i X(0)^i \cdot X(1)^{d - i}` of {lean}`binaryForms R d`.
+-/
 noncomputable def binaryFormsSignedBasis (R : Type u) [CommRing R] (d : ℕ) :
     Basis (Fin (d + 1)) R (binaryForms R d) :=
   ((binaryFormMonomialBasis R d).map
     ((LinearEquiv.ofEq _ _ (binaryForms_toSubmodule R d).symm).trans
       (binaryForms R d).toSubmoduleEquiv.symm)).unitsSMul fun i ↦ (-1 : Rˣ) ^ (i : ℕ)
 
-/-- The `i`-th vector of `binaryFormsSignedBasis R d` is `(-1)ⁱ X 0 ^ i * X 1 ^ (d - i)`. -/
+/-- The {lean}`i`-th vector of {lean}`binaryFormsSignedBasis R d` is
+$`(-1)^i X(0)^i \cdot X(1)^{d - i}`. -/
 @[simp] theorem coe_binaryFormsSignedBasis_apply (d : ℕ) (i : Fin (d + 1)) :
     ((binaryFormsSignedBasis R d i : binaryForms R d) : MvPolynomial (Fin 2) R) =
       (-1 : R) ^ (i : ℕ) • (X 0 ^ (i : ℕ) * X 1 ^ (d - i)) := by
@@ -112,13 +125,13 @@ noncomputable def binaryFormsSignedBasis (R : Type u) [CommRing R] (d : ℕ) :
     Module.Basis.map_apply, Subcomodule.coe_toSubmoduleEquiv_symm_apply,
     coe_binaryFormMonomialBasis]
 
-/-- At `i = 0`, the signed monomial basis vector is the highest-weight monomial `yᵈ`. -/
+/-- At $`i = 0`, the signed monomial basis vector is the highest-weight monomial $`y^d`. -/
 @[simp] theorem binaryFormsSignedBasis_zero (d : ℕ) :
     binaryFormsSignedBasis R d 0 = ⟨X 1 ^ d, X_one_pow_mem_binaryForms⟩ :=
   Subtype.ext <| by rw [coe_binaryFormsSignedBasis_apply]; simp
 
-/-- **The canonical `R`-linear equivalence `binaryForms R d ≃ₗ[R] Sl2Std R d`** sending
-`(-1)ⁱ X 0 ^ i * X 1 ^ (d - i)` to `Sl2Std.basis R d i`. -/
+/-- *The canonical {lean}`R`-linear equivalence {lean}`binaryForms R d ≃ₗ[R] Sl2Std R d`* sending
+$`(-1)^i X(0)^i \cdot X(1)^{d - i}` to the $`i`-th vector of the basis {lean}`Sl2Std.basis R d`. -/
 noncomputable def binaryFormsEquivSl2Std (R : Type u) [CommRing R] (d : ℕ) :
     binaryForms R d ≃ₗ[R] Sl2Std R d :=
   (binaryFormsSignedBasis R d).equiv (Sl2Std.basis R d) (Equiv.refl (Fin (d + 1)))
@@ -131,7 +144,8 @@ noncomputable def binaryFormsEquivSl2Std (R : Type u) [CommRing R] (d : ℕ) :
     (binaryFormsEquivSl2Std R d).symm (Sl2Std.basis R d i) = binaryFormsSignedBasis R d i := by
   simp [binaryFormsEquivSl2Std]
 
-/-- `binaryFormsEquivSl2Std` sends the highest-weight monomial `yᵈ` to `Sl2Std.basis R d 0`. -/
+/-- {name}`binaryFormsEquivSl2Std` sends the highest-weight monomial $`y^d` to
+{lean}`Sl2Std.basis R d 0`. -/
 @[simp] theorem binaryFormsEquivSl2Std_X_one_pow (d : ℕ) :
     binaryFormsEquivSl2Std R d ⟨X 1 ^ d, X_one_pow_mem_binaryForms⟩ = Sl2Std.basis R d 0 := by
   rw [← binaryFormsSignedBasis_zero, binaryFormsEquivSl2Std_signedBasis]
@@ -232,8 +246,9 @@ private theorem binaryFormsEquivSl2Std_differential_basis (d : ℕ) (k : Fin 3) 
   | 2 => rw [differential_slFinTwoBasis_two_signedBasis, (binaryFormsEquivSl2Std R d).map_smul,
       binaryFormsEquivSl2Std_signedBasis, Sl2Std.lie_slFinTwoBasis_two, Sl2Std.diag_basis]
 
-/-- **Equivariance of `binaryFormsEquivSl2Std`.** Over every commutative ring `R`,
-`binaryFormsEquivSl2Std R d` intertwines `Comodule.differential` with `sl (Fin 2) R`. -/
+/-- *Equivariance of {name}`binaryFormsEquivSl2Std`.* Over every commutative ring {lean}`R`,
+{lean}`binaryFormsEquivSl2Std R d` intertwines {name}`Comodule.differential` with
+{name (full := LieAlgebra.SpecialLinear.sl)}`sl` of $`\operatorname{Fin}(2)` and $`R`. -/
 theorem binaryFormsEquivSl2Std_differential (d : ℕ)
     (x : Derivation R (coordinateHopfAlgebra R 2)
       (Bialgebra.CounitAlgebra R (coordinateHopfAlgebra R 2) R)) (f : binaryForms R d) :
@@ -250,7 +265,8 @@ theorem binaryFormsEquivSl2Std_differential (d : ℕ)
   rw [LieEquiv.coe_toLinearEquiv, binaryFormsEquivSl2Std_signedBasis,
     binaryFormsEquivSl2Std_differential_basis]
 
-/-- Inverse form of `binaryFormsEquivSl2Std_differential` on `(binaryFormsEquivSl2Std R d).symm`. -/
+/-- Inverse form of {name}`binaryFormsEquivSl2Std_differential` on
+{lean}`(binaryFormsEquivSl2Std R d).symm`. -/
 theorem differential_binaryFormsEquivSl2Std_symm (d : ℕ)
     (A : SpecialLinear.sl (Fin 2) R) (v : Sl2Std R d) :
     Comodule.differential (R := R) (H := coordinateHopfAlgebra R 2)

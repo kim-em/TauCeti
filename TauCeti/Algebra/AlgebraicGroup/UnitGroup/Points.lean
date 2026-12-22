@@ -8,26 +8,30 @@ module
 public import Mathlib.RingTheory.Localization.Away.Basic
 public import TauCeti.RingTheory.Norm.Generic
 import TauCeti.RingTheory.Localization.AlgHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Units of a finite free algebra as a principal open
 
-Let `A` be an associative algebra with a finite basis `b` over a commutative ring `R`.
-The determinant `N` of left multiplication by the universal element is a polynomial in
-the coordinates. The principal open `D(N)` represents the units of `A`. Over an arbitrary
-commutative `R`-algebra `S` one must require the determinant to be a unit of `S`.
+Let $`A` be an associative algebra with a finite basis $`b` over a commutative ring $`R`.
+The determinant $`N` of left multiplication by the universal element is a polynomial in
+the coordinates. The principal open $`D(N)` represents the units of $`A`. Over an arbitrary
+commutative $`R`-algebra $`S` one must require the determinant to be a unit of $`S`.
 The weaker condition that it be nonzero does suffice over fields. The generic determinant
 evaluates to one at the identity and is nonzero over any nontrivial base ring.
 
-* `TauCeti.UnitGroup.pointsEquiv` identifies the `S`-points with `(A ⊗[R] S)ˣ`.
-* `TauCeti.UnitGroup.pointsEquiv_comp` proves naturality in `S`.
-* `TauCeti.UnitGroup.basePointsEquiv` specializes this identification to `Aˣ`.
+* {forward}`TauCeti.UnitGroup.pointsEquiv` identifies the $`S`-points with $`(A \otimes_{R} S)^x`.
+* {forward}`TauCeti.UnitGroup.pointsEquiv_comp` proves naturality in $`S`.
+* {forward}`TauCeti.UnitGroup.basePointsEquiv` specializes this identification to $`A^x`.
 
-For the commutative case see `TauCeti.Algebra.WeilRestriction.multiplicativeGroupAlgEquiv`.
+For the commutative case see
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.MultiplicativeGroup.WeilRestriction.Coordinate")}`TauCeti.Algebra.WeilRestriction.multiplicativeGroupAlgEquiv`.
 
 ## References
 
-* P. Gille, *Torsors over affine curves* (PCMI, July 2024),
+* P. Gille, _Torsors over affine curves_ (PCMI, July 2024),
   [§2.2(c)](https://www.ias.edu/sites/default/files/pcmi5juillet%20Gille.pdf), the GL₁ construction.
 -/
 
@@ -48,7 +52,7 @@ abbrev CoordinateRing [Finite ι] := Localization.Away b.normForm
 variable {S : Type*} [CommRing S] [Algebra R S]
 
 variable (S) in
-/-- The points of the principal open `D(N)` are exactly the units after scalar extension. -/
+/-- The points of the principal open $`D(N)` are exactly the units after scalar extension. -/
 def pointsEquiv [Finite ι] : (CoordinateRing b →ₐ[R] S) ≃ (A ⊗[R] S)ˣ := by
   let j := IsScalarTower.toAlgHom R (MvPolynomial ι R) (CoordinateRing b)
   let e := Equiv.ofInjective (fun f : CoordinateRing b →ₐ[R] S ↦ f.comp j)
@@ -108,7 +112,7 @@ theorem pointsEquiv_comp {T : Type*} [CommRing T] [Algebra R T]
   apply Units.ext
   simp
 
-/-- Over the base ring, the principal open recovers the group of units of `A`. -/
+/-- Over the base ring, the principal open recovers the group of units of {lean}`A`. -/
 def basePointsEquiv : (CoordinateRing b →ₐ[R] R) ≃ Aˣ :=
   (pointsEquiv b R).trans (Units.mapEquiv (Algebra.TensorProduct.rid R R A).toMulEquiv).toEquiv
 

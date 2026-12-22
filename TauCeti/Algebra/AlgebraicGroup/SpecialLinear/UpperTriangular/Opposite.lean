@@ -9,46 +9,51 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Conjugation
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.UpperTriangular.Character
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.WeylPoint
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.ModularGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The lower-triangular subgroup of `SL₂`, as a conjugate of the upper-triangular subgroup
+# The lower-triangular subgroup of $`\operatorname{SL}_2`, as a conjugate of the upper-triangular
+subgroup
 
-Let `B ⊆ SL₂` be the subgroup scheme of upper-triangular matrices over a commutative ring `R`, and
-let `w = [[0, -1], [1, 0]]` be the Weyl point `TauCeti.SpecialLinear.weylPoint` of `SL₂`.
-Conjugation by `w` is
+Let $`B \subseteq \operatorname{SL}_2` be the subgroup scheme of upper-triangular matrices over a
+commutative ring $`R`, and let $`w = [[0, -1], [1, 0]]` be the Weyl point
+{name}`TauCeti.SpecialLinear.weylPoint` of $`\operatorname{SL}_2`. Conjugation by $`w` is
 
-```text
+```
 w [[x₁₁, x₁₂], [x₂₁, x₂₂]] w⁻¹ = [[x₂₂, -x₂₁], [-x₁₂, x₁₁]],
 ```
 
-so `B⁻ = w B w⁻¹` is the subgroup scheme of lower-triangular matrices, the Borel subgroup opposite
-to `B` with respect to the diagonal torus. This file describes `B⁻` through the morphism
-`b ↦ w b w⁻¹` from `B` to `SL₂`, whose coordinate morphism is the quotient map of `B` composed with
-the coordinate automorphism of conjugation by `w`. Its kernel is the conjugate
-`TauCeti.HopfIdeal.conjugate` of the Hopf ideal of `B`, and the points of that ideal are exactly
-the lower-triangular matrices.
+so $`B^- = w B w^{-1}` is the subgroup scheme of lower-triangular matrices, the Borel subgroup
+opposite to $`B` with respect to the diagonal torus. This file describes $`B^-` through the morphism
+$`b \mapsto w b w^{-1}` from $`B` to $`\operatorname{SL}_2`, whose coordinate morphism is the
+quotient map of $`B` composed with the coordinate automorphism of conjugation by $`w`. Its kernel is
+the conjugate {name}`TauCeti.HopfIdeal.conjugate` of the Hopf ideal of $`B`, and the points of that
+ideal are exactly the lower-triangular matrices.
 
-The parametrization exchanges the two diagonal entries: the first diagonal character `χ` of `B`,
-`χ [[t, u], [0, t⁻¹]] = t`, takes at `b` the value of the *second* diagonal entry of
-`w b w⁻¹ = [[t⁻¹, 0], [-u, t]]`, the inverse of its first diagonal entry.
+The parametrization exchanges the two diagonal entries: the first diagonal character $`\chi` of
+$`B`, $`\chi [[t, u], [0, t^{-1}]] = t`, takes at $`b` the value of the _second_ diagonal entry of
+$`w b w^{-1} = [[t^{-1}, 0], [-u, t]]`, the inverse of its first diagonal entry.
 
 ## Main declarations
 
-* `TauCeti.SpecialLinear.UpperTriangular.oppositeCoordinateMap`: the coordinate morphism of
-  `b ↦ w b w⁻¹`, from `O(SL₂)` to the coordinate Hopf algebra of `B`.
-* `TauCeti.SpecialLinear.UpperTriangular.oppositeCoordinateMap_eq_zero_iff`: its kernel is the
-  conjugate by `w` of the Hopf ideal of `B`.
-* `TauCeti.SpecialLinear.UpperTriangular.mem_quotientPointsSubgroup_conjugate_weylPoint_iff`: a
-  point of `SL₂` lies in `w B w⁻¹` exactly when its matrix is lower triangular.
-* `TauCeti.SpecialLinear.UpperTriangular.coe_pointsMulEquiv_comp_oppositeCoordinateMap`: the
-  matrix of `w b w⁻¹`.
-* `TauCeti.SpecialLinear.UpperTriangular.coe_pointsMulEquiv_comp_oppositeCoordinateMap_one_one`:
-  the second diagonal entry of `w b w⁻¹` is the first diagonal character of `B`.
+* {forward}`TauCeti.SpecialLinear.UpperTriangular.oppositeCoordinateMap`: the coordinate morphism of
+  $`b \mapsto w b w^{-1}`, from $`O(\operatorname{SL}_2)` to the coordinate Hopf algebra of $`B`.
+* {forward}`TauCeti.SpecialLinear.UpperTriangular.oppositeCoordinateMap_eq_zero_iff`: its kernel is
+  the conjugate by $`w` of the Hopf ideal of $`B`.
+* {forward}`TauCeti.SpecialLinear.UpperTriangular.mem_quotientPointsSubgroup_conjugate_weylPoint_iff`:
+  a point of $`\operatorname{SL}_2` lies in $`w B w^{-1}` exactly when its matrix is lower
+  triangular.
+* {forward}`TauCeti.SpecialLinear.UpperTriangular.coe_pointsMulEquiv_comp_oppositeCoordinateMap`:
+  the matrix of $`w b w^{-1}`.
+* {forward}`TauCeti.SpecialLinear.UpperTriangular.coe_pointsMulEquiv_comp_oppositeCoordinateMap_one_one`:
+  the second diagonal entry of $`w b w^{-1}` is the first diagonal character of $`B`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Example 21.2 and Section 21.e.
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., II.1.8.
+* J. S. Milne, _Algebraic Groups_ (2017), Example 21.2 and Section 21.e.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., II.1.8.
 -/
 
 public section
@@ -63,30 +68,32 @@ variable (R : Type u) [CommRing R] {A : Type w} [CommRing A] [Algebra R A]
 
 namespace UpperTriangular
 
-/-- The coordinate morphism of the lower-triangular subgroup `B⁻ = w B w⁻¹` of `SL₂`, parametrized
-by the upper-triangular subgroup `B` through `b ↦ w b w⁻¹`, where `w` is the Weyl point: the
-quotient map of `B` composed with the coordinate automorphism of conjugation by `w`. -/
+/-- The coordinate morphism of the lower-triangular subgroup $`B^- = w B w^{-1}` of
+$`\operatorname{SL}_2`, parametrized by the upper-triangular subgroup $`B` through
+$`b \mapsto w b w^{-1}`, where $`w` is the Weyl point: the quotient map of $`B` composed with the
+coordinate automorphism of conjugation by $`w`. -/
 noncomputable abbrev oppositeCoordinateMap :
     SpecialLinear.coordinateHopfAlgebra R 2 →ₐc[R] coordinateHopfAlgebra R 2 :=
   (coordinateMap R 2).hom.comp (HopfAlgebra.pointConjugationBialgEquiv (weylPoint R)).toBialgHom
 
-/-- The morphism `b ↦ w b w⁻¹` is a closed immersion: its coordinate morphism is surjective. -/
+/-- The morphism $`b \mapsto w b w^{-1}` is a closed immersion: its coordinate morphism is
+surjective. -/
 theorem oppositeCoordinateMap_surjective : Function.Surjective (oppositeCoordinateMap R) := by
   rw [BialgHom.coe_comp]
   exact (CommHopfAlgCat.mkQuotient_surjective _ _).comp
     (HopfAlgebra.pointConjugationBialgEquiv_surjective (weylPoint R))
 
 variable {R} in
-/-- **The kernel of the opposite coordinate morphism.** A function vanishes on `w B w⁻¹` exactly
-when it lies in the conjugate by `w` of the Hopf ideal of the upper-triangular subgroup. -/
+/-- *The kernel of the opposite coordinate morphism.* A function vanishes on $`w B w^{-1}` exactly
+when it lies in the conjugate by $`w` of the Hopf ideal of the upper-triangular subgroup. -/
 theorem oppositeCoordinateMap_eq_zero_iff {f : SpecialLinear.coordinateHopfAlgebra R 2} :
     oppositeCoordinateMap R f = 0 ↔ f ∈ (definingHopfIdeal R 2).conjugate (weylPoint R) := by
   rw [HopfIdeal.mem_conjugate, BialgHom.comp_apply, CommHopfAlgCat.mkQuotient_eq_zero_iff,
     ← HopfAlgebra.pointConjugationBialgEquiv_toAlgHom, BialgHom.coe_toAlgHom]
 
-/-- **The conjugate of the upper-triangular subgroup by the Weyl point is the lower-triangular
-subgroup.** A point of `SL₂` belongs to `w B w⁻¹` exactly when the upper-right entry of its matrix
-vanishes. -/
+/-- *The conjugate of the upper-triangular subgroup by the Weyl point is the lower-triangular
+subgroup.* A point of $`\operatorname{SL}_2` belongs to $`w B w^{-1}` exactly when the upper-right
+entry of its matrix vanishes. -/
 theorem mem_quotientPointsSubgroup_conjugate_weylPoint_iff
     (g : HopfAlgebra.points (R := R) (H := SpecialLinear.coordinateHopfAlgebra R 2)
       (CommAlgCat.of R A)) :
@@ -107,9 +114,9 @@ theorem mem_quotientPointsSubgroup_conjugate_weylPoint_iff
   · intro h i j hij
     fin_cases i <;> fin_cases j <;> simp_all
 
-/-- **The matrix of `w b w⁻¹`.** For a point `b` of the upper-triangular subgroup with matrix
-`[[t, u], [0, s]]`, the point `w b w⁻¹` of `SL₂` has the lower-triangular matrix
-`[[s, 0], [-u, t]]`. -/
+/-- *The matrix of $`w b w^{-1}`.* For a point {lean}`b` of the upper-triangular subgroup with
+matrix $`[[t, u], [0, s]]`, the point $`w b w^{-1}` of $`\operatorname{SL}_2` has the
+lower-triangular matrix $`[[s, 0], [-u, t]]`. -/
 theorem coe_pointsMulEquiv_comp_oppositeCoordinateMap
     (b : HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R 2) (CommAlgCat.of R A)) :
     (SpecialLinear.pointsMulEquiv (R := R) (A := A) 2
@@ -149,9 +156,9 @@ theorem coe_pointsMulEquiv_comp_oppositeCoordinateMap
   ext i j
   fin_cases i <;> fin_cases j <;> simp [hlow]
 
-/-- **The diagonal character through the opposite parametrization.** The second diagonal entry of
-the lower-triangular matrix `w b w⁻¹`, that is, the inverse of its first diagonal entry, is the
-value at `b` of the first diagonal character of the upper-triangular subgroup. -/
+/-- *The diagonal character through the opposite parametrization.* The second diagonal entry of
+the lower-triangular matrix $`w b w^{-1}`, that is, the inverse of its first diagonal entry, is the
+value at {lean}`b` of the first diagonal character of the upper-triangular subgroup. -/
 theorem coe_pointsMulEquiv_comp_oppositeCoordinateMap_one_one
     (b : HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R 2) (CommAlgCat.of R A)) :
     (SpecialLinear.pointsMulEquiv (R := R) (A := A) 2

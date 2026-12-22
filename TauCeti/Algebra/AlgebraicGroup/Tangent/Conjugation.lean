@@ -10,6 +10,9 @@ public import TauCeti.Algebra.AlgebraicGroup.Hopf.PointConjugation
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Adjoint
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.DerivationMap
 import TauCeti.Algebra.DualNumber.Convolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiating universal conjugation
@@ -19,16 +22,17 @@ its second factor against a tangent derivation gives the adjoint action of that 
 This coordinate formula allows one to compute infinitesimal conjugation families without
 choosing a matrix representation.
 
-In particular, differentiating the inner automorphism `HopfAlgebra.pointConjugationBialgEquiv g`
-of a rational point `g` recovers the adjoint action `Derivation.adDerivation B` at `g`
-(`TauCeti.derivationComp_pointConjugationBialgEquiv`).
+In particular, differentiating the inner automorphism
+{name}`TauCeti.HopfAlgebra.pointConjugationBialgEquiv` $`g`
+of a rational point $`g` recovers the adjoint action {name}`Derivation.adDerivation` (with algebra
+$`B`) at $`g` ({forward}`TauCeti.derivationComp_pointConjugationBialgEquiv`).
 
-The calculation uses `Derivation.snd_conjugate_tangentPoint` and
-`TauCeti.HopfAlgebra.productMap_comp_conjugationAlgHom`.
+The calculation uses {name}`Derivation.snd_conjugate_tangentPoint` and
+{name}`TauCeti.HopfAlgebra.productMap_comp_conjugationAlgHom`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§10 and 14.
+* J. S. Milne, _Algebraic Groups_ (2017), §§10 and 14.
 -/
 
 public section
@@ -74,9 +78,10 @@ namespace TauCeti
 variable {R H B : Type*} [CommSemiring R] [CommSemiring H] [HopfAlgebra R H]
   [CommSemiring B] [Algebra R B]
 
-/-- **The differential of conjugation by a rational point is the adjoint action.** Precomposing a
-counit-valued derivation with the inner automorphism `HopfAlgebra.pointConjugationBialgEquiv g`
-gives `Derivation.adDerivation B` at `g` (extended to `Bialgebra.CounitAlgebra R H B`). -/
+/-- *The differential of conjugation by a rational point is the adjoint action.* Precomposing a
+counit-valued derivation with the inner automorphism
+{lean}`HopfAlgebra.pointConjugationBialgEquiv g` gives {name}`Derivation.adDerivation` (with algebra
+$`B`) at {lean}`g` (extended to {lean}`Bialgebra.CounitAlgebra R H B`). -/
 theorem derivationComp_pointConjugationBialgEquiv
     (g : WithConv (H →ₐ[R] R))
     (d : Derivation R H (Bialgebra.CounitAlgebra R H B)) :

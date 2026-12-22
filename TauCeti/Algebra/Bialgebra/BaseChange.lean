@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Coalgebra.BaseChange
 public import Mathlib.RingTheory.Bialgebra.TensorProduct
 public import TauCeti.Algebra.TensorProduct.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of bialgebras
@@ -16,42 +19,44 @@ Scalar extension preserves the bialgebra operations. Algebra homomorphisms betwe
 extensions preserve the counit and comultiplication exactly when their restrictions to the
 original algebras do, with the scalar factors multiplied for the comultiplication.
 
-For a tower of commutative semirings `k → L → K` and a `k`-bialgebra `H`, extending `H` to `L`
-and then to `K` agrees with extending it to `K` in one step. This file upgrades the algebra
-equivalence `TauCeti.Algebra.TensorProduct.baseChangeTowerAlgEquiv` to a bialgebra equivalence
+For a tower of commutative semirings $`k \to L \to K` and a $`k`-bialgebra $`H`, extending $`H` to
+$`L` and then to $`K` agrees with extending it to $`K` in one step. This file upgrades the algebra
+equivalence {name}`TauCeti.Algebra.TensorProduct.baseChangeTowerAlgEquiv` to a bialgebra equivalence
 
-```text
+```
 K ⊗[L] (L ⊗[k] H) ≃ₐc[K] K ⊗[k] H.
 ```
 
-When `H` is commutative, contravariantly this is the statement that the geometric fibre of the
-affine monoid scheme represented by `H` — an affine group scheme when `H` is moreover a Hopf
+When $`H` is commutative, contravariantly this is the statement that the geometric fibre of the
+affine monoid scheme represented by $`H` — an affine group scheme when $`H` is moreover a Hopf
 algebra — may be computed through an intermediate field: it is what lets a group split by a finite
 Galois extension be recognised over an algebraic closure.
 
 ## Main declarations
 
-* `TensorProduct.comulAlgHom_baseChange`: the comultiplication on a scalar extension.
-* `AlgHom.map_comp_comulAlgHom_baseChange_iff`: test preservation of comultiplication on the
+* {forward}`TensorProduct.comulAlgHom_baseChange`: the comultiplication on a scalar extension.
+* {forward}`AlgHom.map_comp_comulAlgHom_baseChange_iff`: test preservation of comultiplication on
+  the original algebra.
+* {forward}`AlgHom.counitAlgHom_comp_baseChange_iff`: test preservation of the counit on the
   original algebra.
-* `AlgHom.counitAlgHom_comp_baseChange_iff`: test preservation of the counit on the original
-  algebra.
-* `BialgEquiv.baseChange`: the base change `A ⊗[R] H ≃ₐc[A] A ⊗[R] G` of a bialgebra equivalence
-  `H ≃ₐc[R] G`.
+* {forward}`BialgEquiv.baseChange`: the base change
+  $`A \otimes_R H \simeq_{\mathrm{ac}[A]} A \otimes_R G` of a bialgebra equivalence
+  $`H \simeq_{\mathrm{ac}[R]} G`.
 
-* `TauCeti.Bialgebra.TensorProduct.baseChangeTowerBialgEquiv`: the tower comparison as a
+* {forward}`TauCeti.Bialgebra.TensorProduct.baseChangeTowerBialgEquiv`: the tower comparison as a
   bialgebra equivalence.
-* `TauCeti.Bialgebra.TensorProduct.baseChangeTowerBialgEquiv_tmul`: its value on nested pure
-  tensors.
-* `TauCeti.Bialgebra.TensorProduct.baseChangeTowerBialgEquiv_symm_tmul`: the value of its
+* {forward}`TauCeti.Bialgebra.TensorProduct.baseChangeTowerBialgEquiv_tmul`: its value on nested
+  pure tensors.
+* {forward}`TauCeti.Bialgebra.TensorProduct.baseChangeTowerBialgEquiv_symm_tmul`: the value of its
   inverse on pure tensors.
-* `TensorProduct.baseChangeTowerBialgEquiv_symm_map`: its inverse is natural in the outer ring.
+* {forward}`TensorProduct.baseChangeTowerBialgEquiv_symm_map`: its inverse is natural in the outer
+  ring.
 
 ## References
 
 * This formalization is adapted from the sibling comparison
-  `TauCeti.Bialgebra.TensorProduct.baseChangeTensorBialgEquiv` between base change and tensor
-  products.
+  {name (scope := "TauCeti.Algebra.Bialgebra.TensorProduct")}`TauCeti.Bialgebra.TensorProduct.baseChangeTensorBialgEquiv`
+  between base change and tensor products.
 -/
 
 public section
@@ -133,10 +138,10 @@ private theorem coe_tensorProduct_map (e : H ≃ₐc[R] G) :
   | add x y hx hy => simp only [map_add, hx, hy]
 
 variable (A) in
-/-- **Base change of a bialgebra equivalence.** An equivalence `e : H ≃ₐc[R] G` of bialgebras over
-`R` induces an equivalence `A ⊗[R] H ≃ₐc[A] A ⊗[R] G` of bialgebras over a commutative `R`-algebra
-`A`, whose underlying map is the base change of `e` as a linear equivalence
-(`BialgEquiv.coe_baseChange`). -/
+/-- *Base change of a bialgebra equivalence.* An equivalence {lean}`e : H ≃ₐc[R] G` of bialgebras
+over {lean}`R` induces an equivalence {lean}`A ⊗[R] H ≃ₐc[A] A ⊗[R] G` of bialgebras over a
+commutative {lean}`R`-algebra {lean}`A`, whose underlying map is the base change of {lean}`e` as a
+linear equivalence ({forward}`BialgEquiv.coe_baseChange`). -/
 noncomputable def baseChange (e : H ≃ₐc[R] G) : A ⊗[R] H ≃ₐc[A] A ⊗[R] G :=
   BialgEquiv.ofBijective (Bialgebra.TensorProduct.map (BialgHom.id A A) e.toBialgHom) <| by
     rw [coe_tensorProduct_map]
@@ -203,11 +208,12 @@ private theorem baseChangeTowerAlgEquiv_map_comp_comul :
             k L H H K)
           (s ⊗ₜ[L] (l ⊗ₜ[k] Coalgebra.comul (R := k) h))
 
-/-- **Base change of bialgebras composes in stages.** For a tower `k → L → K`, extending a
-`k`-bialgebra `H` to `L` and then to `K` is extending it to `K` in one step.
+/-- *Base change of bialgebras composes in stages.* For a tower $`k \to L \to K`, extending a
+{lean}`k`-bialgebra {lean}`H` to {lean}`L` and then to {lean}`K` is extending it to {lean}`K` in one
+step.
 
 The underlying algebra equivalence is
-`TauCeti.Algebra.TensorProduct.baseChangeTowerAlgEquiv`; the content added here is that it
+{name}`TauCeti.Algebra.TensorProduct.baseChangeTowerAlgEquiv`; the content added here is that it
 respects the counit and the comultiplication. -/
 noncomputable def baseChangeTowerBialgEquiv :
     K ⊗[L] (L ⊗[k] H) ≃ₐc[K] K ⊗[k] H :=
@@ -245,8 +251,8 @@ theorem baseChangeTowerBialgEquiv_symm_tmul (s : K) (h : H) :
   apply EquivLike.injective (baseChangeTowerBialgEquiv k L H K)
   simp only [BialgEquiv.apply_symm_apply, baseChangeTowerBialgEquiv_tmul, one_smul]
 
-/-- The inverse tower comparison is natural in the outer ring: for an `L`-algebra homomorphism
-`f : K →ₐ[L] K'`, it intertwines the two scalar extensions along `f`. -/
+/-- The inverse tower comparison is natural in the outer ring: for an {lean}`L`-algebra homomorphism
+{lean}`f : K →ₐ[L] K'`, it intertwines the two scalar extensions along {lean}`f`. -/
 theorem _root_.TensorProduct.baseChangeTowerBialgEquiv_symm_map {K' : Type*} [CommSemiring K']
     [Algebra k K'] [Algebra L K'] [IsScalarTower k L K'] (f : K →ₐ[L] K') (x : K ⊗[k] H) :
     (baseChangeTowerBialgEquiv k L H K').symm

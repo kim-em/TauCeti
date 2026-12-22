@@ -8,47 +8,67 @@ module
 public import Mathlib.RingTheory.Bialgebra.Equiv
 public import TauCeti.Algebra.Bialgebra.ModuleAlgebra.Compatibility
 public import Mathlib.RingTheory.Flat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smash product of a module algebra
 
-For a left module algebra `A` over a bialgebra `H`, the smash product `A # H` is the
-`R`-module `A ⊗ H` with the product `(a # h)(b # l) = Σ a (h₁ · b) # h₂ l` and unit `1 # 1`.
-It is the algebra whose modules are the `A`-modules with a compatible `H`-action, and the
-algebra over which relative hopfological categories of `A`-modules are formed.
+For a left module algebra $`A` over a bialgebra $`H`, the smash product $`A \# H` is the $`R`-module
+$`A \otimes H` with the product $`(a \# h)(b \# l) = \sum a (h_1 \cdot b) \# h_2 l` and unit
+$`1 \# 1`. It is the algebra whose modules are the $`A`-modules with a compatible $`H`-action, and
+the algebra over which relative hopfological categories of $`A`-modules are formed.
 
 ## Construction
 
-Rather than checking associativity of the formula directly, the smash product is realised
-through its left regular representation. The algebra maps `a ↦ (a ⊗ 1) · -` and
-`h ↦ (b ⊗ l ↦ Σ (h₁ · b) ⊗ h₂ l)` into `End_R (A ⊗ H)` satisfy the covariance relation
-`L_h L_a = Σ L_{h₁ · a} L_{h₂}`, so the operators `L_a L_h` span a subalgebra. Evaluation at
-`1 ⊗ 1` identifies this subalgebra with `A ⊗ H`, and the product of two such operators is the
-operator of the smash-product formula. The ring axioms are inherited from `End_R (A ⊗ H)`.
+Rather than checking associativity of the formula directly, the smash product is realised through
+its left regular representation. The algebra maps $`a \mapsto (a \otimes 1) \cdot -` and
+$`h \mapsto (b \otimes l \mapsto \Sigma (h_1 \cdot b) \otimes h_2 l)` into
+$`\operatorname{End}_R (A \otimes H)` satisfy the covariance relation
+$`L_h L_a = \Sigma L_{h_1 \cdot a} L_{h_2}`, so the operators $`L_a L_h` span a subalgebra.
+Evaluation at $`1 \otimes 1` identifies this subalgebra with $`A \otimes H`, and the product of two
+such operators is the operator of the smash-product formula. The ring axioms are inherited from
+$`\operatorname{End}_R (A \otimes H)`.
 
 ## Main definitions and results
 
-* `TauCeti.LeftModuleAlgebra.SmashProduct μ`: the smash product `A # H`, an `R`-algebra.
-* `SmashProduct.linearEquivTensor`: its underlying `R`-module is `A ⊗ H`.
-* `SmashProduct.pure a h`: the element `a # h`, with the product formula
-  `SmashProduct.pure_mul_pure` and unit `SmashProduct.pure_one_one`.
-* `SmashProduct.includeA` and `SmashProduct.includeH`: the algebra maps `a ↦ a # 1` and
-  `h ↦ 1 # h`, related by the covariance law `SmashProduct.includeH_mul_includeA`.
-* `LeftModuleAlgebra.SmashCompatible`: the covariance relation
-  `fH(h) fA(a) = Σ fA(h₁ · a) fH(h₂)` for a pair of algebra maps (re-exported from
-  `TauCeti.Algebra.Bialgebra.ModuleAlgebra.Compatibility`).
-* `SmashProduct.lift` and `SmashProduct.liftEquiv`: the universal property, under which algebra
-  maps out of `A # H` are the same as covariant pairs.
-* `SmashProduct.includeA_injective`, and `SmashProduct.includeH_injective` for flat `H` and
-  `R → A` injective.
-* `SmashProduct.mapBialg`, `SmashProduct.map`, and `SmashProduct.congr`: joint and fixed-bialgebra
-  functoriality in bialgebra and equivariant algebra maps and equivalences.
-* `SmashProduct.trivialAlgEquiv`: for the trivial action, `A # H ≅ A ⊗ H` as algebras.
+* {forward_lean (ns := TauCeti.LeftModuleAlgebra)}`SmashProduct μ`: the smash product
+  $`A \# H`, an $`R`-algebra.
+* {forward (full := TauCeti.LeftModuleAlgebra.SmashProduct.linearEquivTensor)}`SmashProduct.linearEquivTensor`:
+  its underlying $`R`-module is $`A \otimes H`.
+* {forward (full := TauCeti.LeftModuleAlgebra.SmashProduct.pure)}`SmashProduct.pure` applied to $`a`
+  and $`h`: the element $`a \# h`, with the product formula
+  {forward (full := TauCeti.LeftModuleAlgebra.SmashProduct.pure_mul_pure)}`SmashProduct.pure_mul_pure`
+  and unit
+  {forward (full := TauCeti.LeftModuleAlgebra.SmashProduct.pure_one_one)}`SmashProduct.pure_one_one`.
+* {forward (full := TauCeti.LeftModuleAlgebra.SmashProduct.includeA)}`SmashProduct.includeA` and
+  {forward (full := TauCeti.LeftModuleAlgebra.SmashProduct.includeH)}`SmashProduct.includeH`: the
+  algebra maps $`a \mapsto a \# 1` and $`h \mapsto 1 \# h`, related by the covariance law
+  {forward (full := TauCeti.LeftModuleAlgebra.SmashProduct.includeH_mul_includeA)}`SmashProduct.includeH_mul_includeA`.
+* {name (full := TauCeti.LeftModuleAlgebra.SmashCompatible)}`LeftModuleAlgebra.SmashCompatible`: the
+  covariance relation
+  $`\operatorname{fH}(h) \operatorname{fA}(a) = \sum \operatorname{fA}(h_1 \cdot a) \operatorname{fH}(h_2)`
+  for a pair of algebra maps (re-exported from
+  {module}`TauCeti.Algebra.Bialgebra.ModuleAlgebra.Compatibility`).
+* {forward (full := TauCeti.LeftModuleAlgebra.SmashProduct.lift)}`SmashProduct.lift` and
+  {forward (full := TauCeti.LeftModuleAlgebra.SmashProduct.liftEquiv)}`SmashProduct.liftEquiv`: the
+  universal property, under which algebra maps out of $`A \# H` are the same as covariant pairs.
+* {forward (full := TauCeti.LeftModuleAlgebra.SmashProduct.includeA_injective)}`SmashProduct.includeA_injective`,
+  and
+  {forward (full := TauCeti.LeftModuleAlgebra.SmashProduct.includeH_injective)}`SmashProduct.includeH_injective`
+  for flat $`H` and $`R \to A` injective.
+* {forward (full := TauCeti.LeftModuleAlgebra.SmashProduct.mapBialg)}`SmashProduct.mapBialg`,
+  {forward (full := TauCeti.LeftModuleAlgebra.SmashProduct.map)}`SmashProduct.map`, and
+  {forward (full := TauCeti.LeftModuleAlgebra.SmashProduct.congr)}`SmashProduct.congr`: joint and
+  fixed-bialgebra functoriality in bialgebra and equivariant algebra maps and equivalences.
+* {forward (full := TauCeti.LeftModuleAlgebra.SmashProduct.trivialAlgEquiv)}`SmashProduct.trivialAlgEquiv`:
+  for the trivial action, $`A \# H \cong A \otimes H` as algebras.
 
 ## References
 
-* S. Montgomery, *Hopf Algebras and Their Actions on Rings*, CBMS 82, §4.1.
-* Y. Qi, *Hopfological algebra*, Compos. Math. 150 (2014), Example 2.8.
+* S. Montgomery, _Hopf Algebras and Their Actions on Rings_, CBMS 82, §4.1.
+* Y. Qi, _Hopfological algebra_, Compos. Math. 150 (2014), Example 2.8.
 -/
 
 public section
@@ -65,11 +85,11 @@ variable {R H A : Type*} [CommSemiring R] [Semiring H] [Bialgebra R H]
 
 /-! ### The left regular representation -/
 
-/-- Left multiplication by `a ⊗ 1` on `A ⊗ H`. -/
+/-- Left multiplication by $`a \otimes 1` on $`A \otimes H`. -/
 private noncomputable def regA : A →ₐ[R] Module.End R (A ⊗[R] H) :=
   (Algebra.lmul R (A ⊗[R] H)).comp Algebra.TensorProduct.includeLeft
 
-/-- The operator `b ⊗ l ↦ Σ (h₁ · b) ⊗ h₂ l` on `A ⊗ H`. -/
+/-- The operator $`b \otimes l \mapsto \Sigma (h_1 \cdot b) \otimes h_2 l` on $`A \otimes H`. -/
 private noncomputable def regH : H →ₐ[R] Module.End R (A ⊗[R] H) :=
   (Module.endTensorEndAlgHom (R := R) (S := R) (A := R)).comp
     ((Algebra.TensorProduct.map μ.action (Algebra.lmul R H)).comp (Bialgebra.comulAlgHom R H))
@@ -96,7 +116,7 @@ private theorem regH_mul_regA {h : H} {ι : Type*} (r : Repr R h ι) (a : A) :
   rw [hA] at hc
   exact hc.mul_eq_sum r a
 
-/-- The regular representation, `a ⊗ h ↦ L_a L_h`. -/
+/-- The regular representation, $`a \otimes h \mapsto L_a L_h`. -/
 private noncomputable def reg : A ⊗[R] H →ₗ[R] Module.End R (A ⊗[R] H) :=
   TensorProduct.lift ((LinearMap.mul R _).compl₁₂ (regA (H := H)).toLinearMap
     μ.regH.toLinearMap)
@@ -115,7 +135,7 @@ private theorem reg_apply_one (x : A ⊗[R] H) : μ.reg x (1 ⊗ₜ[R] 1) = x :=
 private theorem reg_injective : Function.Injective μ.reg := fun x y hxy => by
   rw [← μ.reg_apply_one x, hxy, μ.reg_apply_one]
 
-/-- The regular representation is multiplicative for the product `x * y = L_x y`. -/
+/-- The regular representation is multiplicative for the product $`x \cdot y = L_x(y)`. -/
 private theorem reg_reg (x y : A ⊗[R] H) : μ.reg (μ.reg x y) = μ.reg x * μ.reg y := by
   induction x using TensorProduct.inductionOn with
   | add x x' hx hx' => simp [hx, hx', add_mul]
@@ -135,16 +155,18 @@ private theorem regH_eq_reg (h : H) : μ.regH h = μ.reg (1 ⊗ₜ[R] h) := by
   simp [reg_tmul]
 
 /-- The smash product realised by operators: the image of the left regular representation
-`a ⊗ h ↦ L_a L_h`, a subalgebra of `End_R (A ⊗ H)` which evaluation at `1 ⊗ 1` identifies with
-`A ⊗ H`. This is an implementation detail of `SmashProduct`: it is public only because the
-instances on `SmashProduct` unfold to it, and should be accessed through the `SmashProduct` API. -/
+$`a \otimes h \mapsto L_a L_h`, a subalgebra of $`\operatorname{End}_R (A \otimes H)` which
+evaluation at $`1 \otimes 1` identifies with $`A \otimes H`. This is an implementation detail of
+{forward}`SmashProduct`: it is public only because the instances on {forward}`SmashProduct` unfold
+to it, and should be accessed through the {forward}`SmashProduct` API. -/
 noncomputable def smashSubalgebra : Subalgebra R (Module.End R (A ⊗[R] H)) :=
   (LinearMap.range μ.reg).toSubalgebra ⟨1 ⊗ₜ[R] 1, by simp [reg_tmul]⟩ <| by
     rintro _ _ ⟨x, rfl⟩ ⟨y, rfl⟩
     exact ⟨μ.reg x y, μ.reg_reg x y⟩
 
-/-- The smash product `A # H` of a left module algebra `A` over a bialgebra `H`: the algebra
-with underlying module `A ⊗ H` and product `(a # h)(b # l) = Σ a (h₁ · b) # h₂ l`. -/
+/-- The smash product $`A \# H` of a left module algebra {lean}`A` over a bialgebra {lean}`H`: the
+algebra with underlying module $`A \otimes H` and product
+$`(a \# h)(b \# l) = \sum a (h_1 \cdot b) \# h_2 l`. -/
 def SmashProduct : Type _ :=
   μ.smashSubalgebra
 
@@ -167,7 +189,7 @@ noncomputable instance {R H A : Type*} [CommSemiring R] [Semiring H] [Bialgebra 
       neg_add_cancel := fun f => Subtype.ext (neg_add_cancel (f : Module.End R (A ⊗[R] H))) }
   inferInstanceAs (Ring μ.smashSubalgebra)
 
-/-- The underlying `R`-module of `A # H` is `A ⊗ H`. -/
+/-- The underlying {lean}`R`-module of $`A \# H` is $`A \otimes H`. -/
 noncomputable def linearEquivTensor : SmashProduct μ ≃ₗ[R] A ⊗[R] H :=
   μ.smashSubalgebra.toSubmoduleEquiv.symm ≪≫ₗ
     LinearEquiv.ofEq _ _ (Submodule.toSubalgebra_toSubmodule _ _ _) ≪≫ₗ
@@ -182,7 +204,7 @@ private theorem coe_linearEquivTensor_symm (x : A ⊗[R] H) :
     (((linearEquivTensor μ).symm x : SmashProduct μ) : μ.smashSubalgebra).val = μ.reg x :=
   rfl
 
-/-- The product of `A # H` is the composition of operators. -/
+/-- The product of $`A \# H` is the composition of operators. -/
 private theorem val_mul (x y : SmashProduct μ) :
     ((x * y : SmashProduct μ) : μ.smashSubalgebra).val =
       (x : μ.smashSubalgebra).val * (y : μ.smashSubalgebra).val :=
@@ -199,7 +221,7 @@ private theorem linearEquivTensor_mul (x y : SmashProduct μ) :
         coe_linearEquivTensor_symm, μ.reg_reg]
   simp only [h, LinearEquiv.apply_symm_apply]
 
-/-- The element `a # h` of the smash product. -/
+/-- The element $`a \# h` of the smash product. -/
 noncomputable def pure (a : A) (h : H) : SmashProduct μ :=
   (linearEquivTensor μ).symm (a ⊗ₜ[R] h)
 
@@ -217,8 +239,8 @@ theorem linearEquivTensor_symm_tmul (a : A) (h : H) :
     (linearEquivTensor μ).symm (a ⊗ₜ[R] h) = pure a h :=
   (rfl)
 
-/-- The product formula `(a # h)(b # l) = Σ a (h₁ · b) # h₂ l`, in any representation of
-`Δ h`. -/
+/-- The product formula $`(a \# h)(b \# l) = \sum a (h_1 \cdot b) \# h_2 l`, in any representation
+of $`\Delta h`. -/
 theorem pure_mul_pure {h : H} {ι : Type*} (r : Repr R h ι) (a b : A) (l : H) :
     pure (μ := μ) a h * pure b l =
       ∑ i ∈ r.index, pure (a * μ.action (r.left i) b) (r.right i * l) := by
@@ -227,7 +249,7 @@ theorem pure_mul_pure {h : H} {ι : Type*} (r : Repr R h ι) (a b : A) (l : H) :
     mul_apply_eq_comp, μ.regH_tmul r]
   simp [regA_tmul]
 
-/-- The unit of the smash product is `1 # 1`. -/
+/-- The unit of the smash product is $`1 \# 1`. -/
 @[simp]
 theorem pure_one_one : pure (μ := μ) 1 1 = 1 :=
   Subtype.ext (by
@@ -263,11 +285,11 @@ theorem pure_smul_left (c : R) (a : A) (h : H) : pure (μ := μ) (c • a) h = c
 theorem pure_smul_right (c : R) (a : A) (h : H) : pure (μ := μ) a (c • h) = c • pure a h := by
   simp only [← linearEquivTensor_symm_tmul, TensorProduct.tmul_smul, map_smul]
 
-/-- The algebra map `a ↦ a # 1`. -/
+/-- The algebra map $`a \mapsto a \# 1`. -/
 noncomputable def includeA : A →ₐ[R] SmashProduct μ :=
   regA.codRestrict μ.smashSubalgebra fun a => ⟨a ⊗ₜ[R] 1, (μ.regA_eq_reg a).symm⟩
 
-/-- The algebra map `h ↦ 1 # h`. -/
+/-- The algebra map $`h \mapsto 1 \# h`. -/
 noncomputable def includeH : H →ₐ[R] SmashProduct μ :=
   μ.regH.codRestrict μ.smashSubalgebra fun h => ⟨1 ⊗ₜ[R] h, (μ.regH_eq_reg h).symm⟩
 
@@ -305,14 +327,15 @@ theorem linearEquivTensor_includeH (h : H) :
 theorem linearEquivTensor_one : linearEquivTensor μ 1 = 1 ⊗ₜ[R] 1 := by
   rw [← pure_one_one, linearEquivTensor_pure]
 
-/-- The covariance relation `(1 # h)(a # 1) = Σ (h₁ · a # 1)(1 # h₂)` in the smash product. -/
+/-- The covariance relation $`(1 \# h)(a \# 1) = \sum (h_1 \cdot a \# 1)(1 \# h_2)` in the smash
+product. -/
 theorem includeH_mul_includeA {h : H} {ι : Type*} (r : Repr R h ι) (a : A) :
     includeH (μ := μ) h * includeA a =
       ∑ i ∈ r.index, includeA (μ.action (r.left i) a) * includeH (r.right i) := by
   rw [includeH_eq_pure, includeA_eq_pure, pure_mul_pure r]
   simp only [one_mul, mul_one, includeA_mul_includeH]
 
-/-- Induction on the smash product: a property of sums of elements `a # h`. -/
+/-- Induction on the smash product: a property of sums of elements $`a \# h`. -/
 @[elab_as_elim]
 theorem inductionOn {motive : SmashProduct μ → Prop} (x : SmashProduct μ)
     (pure : ∀ a h, motive (pure a h)) (add : ∀ x y, motive x → motive y → motive (x + y)) :
@@ -322,7 +345,7 @@ theorem inductionOn {motive : SmashProduct μ → Prop} (x : SmashProduct μ)
   | tmul a h => exact pure a h
   | add x y hx hy => simpa only [map_add] using add _ _ hx hy
 
-/-- Two `R`-linear maps out of `A # H` agree when they agree on pure elements `a # h`. -/
+/-- Two {lean}`R`-linear maps out of $`A \# H` agree when they agree on pure elements $`a \# h`. -/
 @[ext]
 theorem lhom_ext {M : Type*} [AddCommMonoid M] [Module R M]
     {f g : SmashProduct μ →ₗ[R] M} (h : ∀ a x, f (pure a x) = g (pure a x)) : f = g :=
@@ -342,7 +365,8 @@ theorem smashCompatible_includeA_includeH :
     μ.SmashCompatible (includeA (μ := μ)) includeH :=
   (smashCompatible_iff (ℛ R)).mpr fun h a => includeH_mul_includeA (ℛ R h) a
 
-/-- The linear map `a # h ↦ fA(a) fH(h)` underlying `SmashProduct.lift`. -/
+/-- The linear map $`a \# h \mapsto \operatorname{fA}(a) \operatorname{fH}(h)` underlying
+{forward}`SmashProduct.lift`. -/
 private noncomputable def liftLinear (fA : A →ₐ[R] C) (fH : H →ₐ[R] C) :
     SmashProduct μ →ₗ[R] C :=
   TensorProduct.lift ((LinearMap.mul R C).compl₁₂ fA.toLinearMap fH.toLinearMap) ∘ₗ
@@ -366,7 +390,7 @@ private theorem liftLinear_mul {fA : A →ₐ[R] C} {fH : H →ₐ[R] C}
       simp only [Finset.mul_sum, Finset.sum_mul, mul_assoc]
 
 /-- The algebra map out of the smash product determined by a smash-compatible pair:
-`a # h ↦ fA(a) fH(h)`. -/
+$`a \# h \mapsto \operatorname{fA}(a) \operatorname{fH}(h)`. -/
 noncomputable def lift (fA : A →ₐ[R] C) (fH : H →ₐ[R] C) (hc : μ.SmashCompatible fA fH) :
     SmashProduct μ →ₐ[R] C :=
   AlgHom.ofLinearMap (liftLinear fA fH)
@@ -398,7 +422,8 @@ theorem lift_comp_includeH {fA : A →ₐ[R] C} {fH : H →ₐ[R] C} (hc : μ.Sm
     (lift fA fH hc).comp includeH = fH :=
   AlgHom.ext (lift_includeH hc)
 
-/-- Algebra maps out of the smash product are determined by their restrictions to `A` and `H`. -/
+/-- Algebra maps out of the smash product are determined by their restrictions to {lean}`A` and
+{lean}`H`. -/
 @[ext]
 theorem algHom_ext {f g : SmashProduct μ →ₐ[R] C} (hA : f.comp includeA = g.comp includeA)
     (hH : f.comp includeH = g.comp includeH) : f = g := by
@@ -409,8 +434,8 @@ theorem algHom_ext {f g : SmashProduct μ →ₐ[R] C} (hA : f.comp includeA = g
     exact congr($(congr($hA a)) * $(congr($hH h)))
   | add x y hx hy => rw [map_add, map_add, hx, hy]
 
-/-- Uniqueness in the universal property: an algebra map out of `A # H` whose restrictions to
-`A` and `H` are `fA` and `fH` is `lift fA fH hc`. -/
+/-- Uniqueness in the universal property: an algebra map out of $`A \# H` whose restrictions to
+{lean}`A` and {lean}`H` are {lean}`fA` and {lean}`fH` is {lean}`lift fA fH hc`. -/
 theorem lift_unique {fA : A →ₐ[R] C} {fH : H →ₐ[R] C} (hc : μ.SmashCompatible fA fH)
     (f : SmashProduct μ →ₐ[R] C) (hA : f.comp includeA = fA) (hH : f.comp includeH = fH) :
     f = lift fA fH hc :=
@@ -421,8 +446,8 @@ theorem lift_comp_includeA_includeH (f : SmashProduct μ →ₐ[R] C) :
     lift (f.comp includeA) (f.comp includeH) (smashCompatible_includeA_includeH.comp f) = f :=
   (lift_unique _ f rfl rfl).symm
 
-/-- The universal property of the smash product: algebra maps out of `A # H` correspond to
-smash-compatible pairs of algebra maps out of `A` and `H`. -/
+/-- The universal property of the smash product: algebra maps out of $`A \# H` correspond to
+smash-compatible pairs of algebra maps out of {lean}`A` and {lean}`H`. -/
 noncomputable def liftEquiv :
     {p : (A →ₐ[R] C) × (H →ₐ[R] C) // μ.SmashCompatible p.1 p.2} ≃ (SmashProduct μ →ₐ[R] C) where
   toFun p := lift p.val.1 p.val.2 p.property
@@ -444,13 +469,14 @@ theorem coe_liftEquiv_symm_apply (f : SmashProduct μ →ₐ[R] C) :
 /-! ### Injectivity of the inclusions -/
 
 variable (μ) in
-/-- The `R`-linear retraction `A # H →ₗ[R] A` sending `a # h` to `counit h • a`. -/
+/-- The {lean}`R`-linear retraction from $`A \# H` to $`A` sending $`a \# h` to
+$`\operatorname{counit}(h) \cdot a`. -/
 noncomputable def retractA : SmashProduct μ →ₗ[R] A :=
   (TensorProduct.rid R A).toLinearMap ∘ₗ
     (counit (R := R) (A := H)).lTensor A ∘ₗ (linearEquivTensor μ).toLinearMap
 
-/-- `retractA μ` acts by contracting the `H` tensor factor of `linearEquivTensor μ` against
-`Coalgebra.counit`. -/
+/-- {lean}`retractA μ` acts by contracting the {lean}`H` tensor factor of
+{lean}`linearEquivTensor μ` against {name}`Coalgebra.counit`. -/
 theorem retractA_apply (x : SmashProduct μ) :
     retractA μ x =
       TensorProduct.rid R A ((counit (R := R) (A := H)).lTensor A (linearEquivTensor μ x)) := by
@@ -470,12 +496,12 @@ theorem retractA_comp_includeA :
     (retractA μ).comp includeA.toLinearMap = LinearMap.id :=
   LinearMap.ext retractA_includeA
 
-/-- The map `a ↦ a # 1` is injective for every module algebra. -/
+/-- The map $`a \mapsto a \# 1` is injective for every module algebra. -/
 theorem includeA_injective : Function.Injective (includeA (μ := μ)) :=
   Function.LeftInverse.injective retractA_includeA
 
-/-- The map `h ↦ 1 # h` is injective when `H` is flat and `R → A` is injective, for instance
-for a nonzero algebra over a field. -/
+/-- The map $`h \mapsto 1 \# h` is injective when {lean}`H` is flat and $`R \to A` is injective, for
+instance for a nonzero algebra over a field. -/
 theorem includeH_injective [Module.Flat R H] (hA : Function.Injective (algebraMap R A)) :
     Function.Injective (includeH (μ := μ)) := by
   intro h l hhl
@@ -488,8 +514,8 @@ theorem includeH_injective [Module.Flat R H] (hA : Function.Injective (algebraMa
     (Module.Flat.rTensor_preserves_injective_linearMap (Algebra.linearMap R A) hA this)
 
 variable (μ) in
-/-- The `R`-linear map `A # H →ₗ[R] H` induced by a linear functional `φ : A →ₗ[R] R`,
-sending `a # h` to `φ a • h`. -/
+/-- The {lean}`R`-linear map from $`A \# H` to $`H` induced by a linear functional
+{lean}`φ : A →ₗ[R] R`, sending $`a \# h` to $`\varphi a \cdot h`. -/
 noncomputable def retractH (φ : A →ₗ[R] R) : SmashProduct μ →ₗ[R] H :=
   (TensorProduct.lid R H).toLinearMap ∘ₗ φ.rTensor H ∘ₗ (linearEquivTensor μ).toLinearMap
 
@@ -503,8 +529,9 @@ theorem retractH_includeH {φ : A →ₗ[R] R} (hφ : φ 1 = 1) (h : H) :
     retractH μ φ (includeH h) = h := by
   simp [includeH_eq_pure, hφ]
 
-/-- If `1 : A` admits an `R`-linear functional sending it to `1 : R`, then
-`includeH : H →ₐ[R] A # H` (`h ↦ 1 # h`) is injective, without flatness hypotheses on `H`. -/
+/-- If $`1 : A` admits an {lean}`R`-linear functional sending it to $`1 : R`, then
+{lean}`(includeH : H →ₐ[R] SmashProduct μ)` ($`h \mapsto 1 \# h`) is injective, without flatness
+hypotheses on {lean}`H`. -/
 theorem includeH_injective_of_apply_one_eq_one (φ : A →ₗ[R] R) (hφ : φ 1 = 1) :
     Function.Injective (includeH (μ := μ)) :=
   Function.LeftInverse.injective (retractH_includeH hφ)
@@ -518,9 +545,9 @@ variable {K : Type*} [Semiring K] [Bialgebra R K]
   {B : Type*} [Semiring B] [Algebra R B]
   {E : Type*} [Semiring E] [Algebra R E]
 
-/-- Joint functoriality of the smash product: a bialgebra homomorphism `g : K →ₐc[R] H` and an
-equivariant algebra homomorphism `f : Hom μ (ν.restrict g)` induce an `R`-algebra homomorphism
-`A # K →ₐ[R] B # H` sending `a # k` to `f a # g k`. -/
+/-- Joint functoriality of the smash product: a bialgebra homomorphism {lean}`g : K →ₐc[R] H` and an
+equivariant algebra homomorphism {lean}`f : Hom μ (ν.restrict g)` induce an {lean}`R`-algebra
+homomorphism from $`A \# K` to $`B \# H` sending $`a \# k` to $`f(a) \# g(k)`. -/
 noncomputable def mapBialg {μ : LeftModuleAlgebra R K A} {ν : LeftModuleAlgebra R H B}
     (g : K →ₐc[R] H) (f : Hom μ (ν.restrict g)) :
     SmashProduct μ →ₐ[R] SmashProduct ν :=
@@ -579,8 +606,8 @@ theorem mapBialg_comp {μ : LeftModuleAlgebra R L A} {ν : LeftModuleAlgebra R K
       mapBialg (g₂.comp g₁) ⟨f₂.toAlgHom.comp f₁.toAlgHom, fun _ _ => by simp⟩ := by
   ext <;> simp
 
-/-- Algebra equivalence `A # K ≃ₐ[R] B # H` induced by a bialgebra equivalence `g : K ≃ₐc[R] H`
-and an equivariant algebra equivalence `f : A ≃ₐ[R] B`. -/
+/-- Algebra equivalence of $`R`-algebras between $`A \# K` and $`B \# H` induced by a bialgebra
+equivalence {lean}`g : K ≃ₐc[R] H` and an equivariant algebra equivalence {lean}`f : A ≃ₐ[R] B`. -/
 noncomputable def congr {μ : LeftModuleAlgebra R K A} {ν : LeftModuleAlgebra R H B}
     (g : K ≃ₐc[R] H) (f : A ≃ₐ[R] B) (hf : ∀ k a, f (μ.action k a) = ν.action (g k) (f a)) :
     SmashProduct μ ≃ₐ[R] SmashProduct ν :=
@@ -632,14 +659,15 @@ theorem congr_symm_includeH {μ : LeftModuleAlgebra R K A} {ν : LeftModuleAlgeb
     (congr g f hf).symm (includeH h) = includeH (g.symm h) := by
   simp [includeH_eq_pure]
 
-/-- The inverse of `SmashProduct.congr` is `SmashProduct.congr` of the inverse equivalences. -/
+/-- The inverse of {name}`SmashProduct.congr` is {name}`SmashProduct.congr` of the inverse
+equivalences. -/
 theorem congr_symm {μ : LeftModuleAlgebra R K A} {ν : LeftModuleAlgebra R H B}
     (g : K ≃ₐc[R] H) (f : A ≃ₐ[R] B) (hf : ∀ k a, f (μ.action k a) = ν.action (g k) (f a)) :
     (congr g f hf).symm = congr g.symm f.symm (fun _ _ => f.injective (by simp [hf])) := by
   apply AlgEquiv.coe_toAlgHom_injective
   ext <;> simp
 
-/-- `SmashProduct.congr` of identity equivalences is the identity algebra equivalence. -/
+/-- {name}`SmashProduct.congr` of identity equivalences is the identity algebra equivalence. -/
 @[simp]
 theorem congr_refl (μ : LeftModuleAlgebra R H A) :
     congr (BialgEquiv.refl R H) (AlgEquiv.refl : A ≃ₐ[R] A) (fun _ _ => by simp) =
@@ -656,7 +684,8 @@ private theorem coe_restrict_id_symm_rec {ν' : LeftModuleAlgebra R H B} (e : ν
   subst e
   rfl
 
-/-- An equivariant algebra map `A → B` induces `A # H → B # H`, `a # h ↦ f(a) # h`. -/
+/-- An equivariant algebra map $`A \to B` induces $`A \# H \to B \# H`, $`a \# h \mapsto f(a) \# h`.
+-/
 noncomputable def map (f : Hom μ ν) : SmashProduct μ →ₐ[R] SmashProduct ν :=
   mapBialg (BialgHom.id R H) ((LeftModuleAlgebra.restrict_id ν).symm ▸ f)
 
@@ -683,7 +712,8 @@ theorem map_comp {E : Type*} [Semiring E] [Algebra R E] {ξ : LeftModuleAlgebra 
   ext <;> simp
 
 variable (R H A) in
-/-- For the trivial action `h · a = ε(h) a`, the smash product is the tensor product algebra. -/
+/-- For the trivial action $`h \cdot a = \varepsilon(h) a`, the smash product is the tensor product
+algebra. -/
 noncomputable def trivialAlgEquiv :
     SmashProduct (trivial (R := R) (H := H) (A := A)) ≃ₐ[R] A ⊗[R] H :=
   AlgEquiv.ofAlgHom
@@ -711,8 +741,8 @@ theorem trivialAlgEquiv_symm_tmul (a : A) (h : H) :
   rw [AlgEquiv.symm_apply_eq, trivialAlgEquiv_pure]
 
 variable (R H) in
-/-- For the base ring `A = R` with the trivial action, `R # H` is canonically isomorphic as an
-`R`-algebra to `H`, with inverse `includeH` (`h ↦ 1 # h`). -/
+/-- For the base ring $`A = R` with the trivial action, $`R \# H` is canonically isomorphic as an
+{lean}`R`-algebra to {lean}`H`, with inverse {name}`includeH` ($`h \mapsto 1 \# h`). -/
 noncomputable def baseAlgEquiv :
     SmashProduct (trivial (R := R) (H := H) (A := R)) ≃ₐ[R] H :=
   (trivialAlgEquiv R H R).trans (Algebra.TensorProduct.lid R H)

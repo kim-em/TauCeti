@@ -8,16 +8,19 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Faithful.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Representation.JordanDecomposition.Naturality
 
+set_option doc.verso true
+
 /-!
 # Detecting semisimple points in a faithful representation
 
 Over a perfect value field, semisimplicity can be tested in one faithful finite-dimensional
 representation. The proof uses the Jordan decomposition and injectivity of the faithful point
-action, as in `TauCeti.Algebra.AlgebraicGroup.Representation.UnipotentPoint.Faithful`.
+action, as in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Representation.UnipotentPoint.Faithful`.
 
 ## References
 
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
 -/
 
 public section

@@ -14,30 +14,36 @@ import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Reductive.Basic
 import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Smooth
 import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The special linear group is semisimple
 
-The group `SL_n` is semisimple over every field, including in characteristics dividing `n`.
-A connected smooth normal solvable subgroup acts by scalars on the simple standard
-representation. Determinant one restricts those scalars to the finite set of `n`th roots
-of unity. A regular function with finite image on a reduced connected affine scheme is
-constant, so the subgroup acts trivially. Faithfulness of the standard representation
-identifies its defining ideal with the augmentation ideal.
+The group $`\operatorname{SL}_n` is semisimple over every field, including in characteristics
+dividing $`n`. A connected smooth normal solvable subgroup acts by scalars on the simple standard
+representation. Determinant one restricts those scalars to the finite set of $`n`th roots of unity.
+A regular function with finite image on a reduced connected affine scheme is constant, so the
+subgroup acts trivially. Faithfulness of the standard representation identifies its defining ideal
+with the augmentation ideal.
 
-The argument is `HopfIdeal.eq_augmentation_of_isFaithful_of_isNormal_of_isSolvable_of_pow_eq_one`
-applied to the standard special-linear comodule. Reducedness of the subgroup is needed: this
-does not assert triviality of nonreduced connected central subgroup schemes such as `μ_p` in
-`SL_p`. The zero-rank case uses the faithful zero-dimensional representation separately.
+The argument is
+{name (full := TauCeti.HopfIdeal.eq_augmentation_of_isFaithful_of_isNormal_of_isSolvable_of_pow_eq_one)}`HopfIdeal.eq_augmentation_of_isFaithful_of_isNormal_of_isSolvable_of_pow_eq_one`
+applied to the standard special-linear comodule. Reducedness of the subgroup is needed: this does
+not assert triviality of nonreduced connected central subgroup schemes such as $`\mu_p` in
+$`\operatorname{SL}_p`. The zero-rank case uses the faithful zero-dimensional representation
+separately.
 
-Over a perfect field, semisimplicity makes the reduced connected center of `SL_n` trivial
-(`SpecialLinear.reducedConnectedCenterDefiningIdeal_eq_augmentation`), although the center
-`μ_n` itself is not trivial for `n > 1`.
+Over a perfect field, semisimplicity makes the reduced connected center of $`\operatorname{SL}_n`
+trivial
+({forward (full := TauCeti.SpecialLinear.reducedConnectedCenterDefiningIdeal_eq_augmentation)}`SpecialLinear.reducedConnectedCenterDefiningIdeal_eq_augmentation`),
+although the center $`\mu_n` itself is not trivial for $`n > 1`.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §§19 and 27.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 21.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§19 and 27.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 21.
 -/
 
 public section
@@ -55,9 +61,9 @@ attribute [local instance] standardComodule
 
 variable {k : Type u} [Field k] [IsAlgClosed k]
 
-/-- Every connected reduced normal solvable closed subgroup of `SL_n` over an algebraically
-closed field is trivial. Reducedness may be supplied by smoothness, but is the only subgroup
-regularity needed here. -/
+/-- Every connected reduced normal solvable closed subgroup of $`\operatorname{SL}_n` over an
+algebraically closed field is trivial. Reducedness may be supplied by smoothness, but is the only
+subgroup regularity needed here. -/
 theorem eq_augmentation_of_isNormal_of_isSolvable
     (n : ℕ) (I : HopfIdeal k (coordinateHopfAlgebra k n)) (hI : I.IsNormal)
     [IsReduced (CommHopfAlgCat.quotient (coordinateHopfAlgebra k n) I)]
@@ -80,7 +86,7 @@ theorem eq_augmentation_of_isNormal_of_isSolvable
       (V := Fin (m + 1) → k) I hI (isFaithful_standardComodule k (m + 1)) (Nat.succ_pos m)
       fun g c hc ↦ scalar_pow_eq_one_of_basePointsRepresentation_eq_smul _ c hc
 
-/-- **The special linear group is semisimple over every field and in every rank.** -/
+/-- *The special linear group is semisimple over every field and in every rank.* -/
 theorem semisimpleCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra
     (k : Type u) [Field k] (n : ℕ) :
     semisimpleCommHopfAlgProperty k (finiteTypeCoordinateHopfAlgebra k n) := by
@@ -96,9 +102,9 @@ theorem semisimpleCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra
     hred.smooth hred.geometricallyConnected e fun I hI _ _ _ ↦
       eq_augmentation_of_isNormal_of_isSolvable n I hI
 
-/-- Over a perfect field, the reduced connected center of `SL_n` is trivial, in every rank and
-characteristic. In characteristic `p` the center `μ_p` of `SL_p` is connected and not reduced;
-it is its reduction that is trivial. -/
+/-- Over a perfect field, the reduced connected center of $`\operatorname{SL}_n` is trivial, in
+every rank and characteristic. In characteristic $`p` the center $`\mu_p` of $`\operatorname{SL}_p`
+is connected and not reduced; it is its reduction that is trivial. -/
 @[simp]
 theorem reducedConnectedCenterDefiningIdeal_eq_augmentation
     (k : Type u) [Field k] [PerfectField k] (n : ℕ) :

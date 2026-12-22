@@ -25,17 +25,21 @@ properness descent for projective orbit models of homogeneous quotients:
 * *Subgroup functoriality
   ({forward (full := TauCeti.Comodule.projectiveOrbitQuotientMap)}`projectiveOrbitQuotientMap`):*
   Without reducedness assumptions on $`G`, for closed subgroups $`P \subseteq Q` ($`J \le I`), any
-  projective-orbit models `eI` and `eJ` of $`G/P` and $`G/Q` induce a surjective $`k`-scheme
-  morphism `projectiveOrbitQuotientMap hJI eI eJ`, uniquely determined by compatibility with
+  projective-orbit models $`eI` and $`eJ` of $`G/P` and $`G/Q` induce a surjective $`k`-scheme
+  morphism
+  {forward (full := TauCeti.Comodule.projectiveOrbitQuotientMap)}`projectiveOrbitQuotientMap`
+  applied to $`hJI`, $`eI` and $`eJ`, uniquely determined by compatibility with
   {forward (full := TauCeti.Comodule.projectiveOrbitQuotientProjection)}`projectiveOrbitQuotientProjection`
   ({forward (full := TauCeti.Comodule.eq_projectiveOrbitQuotientMap_iff)}`eq_projectiveOrbitQuotientMap_iff`),
   functorial in subgroup chains, and giving canonical comparison isomorphisms
   {forward (full := TauCeti.Comodule.projectiveOrbitQuotientIso)}`projectiveOrbitQuotientIso`.
-* *Chevalley orbit compatibility:* When $`G` is reduced (`[IsReduced H]`), on Chevalley's
-  `fppfHomogeneousQuotientIsoProjectiveOrbitPoints`,
+* *Chevalley orbit compatibility:* When $`G` is reduced ($`\operatorname{IsReduced}(H)`), on
+  Chevalley's
+  {name (full := TauCeti.Comodule.fppfHomogeneousQuotientIsoProjectiveOrbitPoints)}`fppfHomogeneousQuotientIsoProjectiveOrbitPoints`,
   {forward (full := TauCeti.Comodule.projectiveOrbitQuotientProjection)}`projectiveOrbitQuotientProjection`
-  is `toProjectiveOrbit m hm`, descended left translation is `projectiveOrbitTranslation m hm g`,
-  and {forward (full := TauCeti.Comodule.projectiveOrbitQuotientMap)}`projectiveOrbitQuotientMap`
+  is {name (full := TauCeti.Comodule.toProjectiveOrbit)}`toProjectiveOrbit` applied to $`m` and
+  $`hm`, descended left translation is $`\operatorname{projectiveOrbitTranslation}(m, hm, g)`, and
+  {forward (full := TauCeti.Comodule.projectiveOrbitQuotientMap)}`projectiveOrbitQuotientMap`
   intertwines both.
 * *Properness and closedness descent:* Without reducedness assumptions on $`G`, for $`J \le I`, if a
   projective orbit representing $`G/P` is proper over $`\operatorname{Spec} k` (equivalently, closed
@@ -44,8 +48,10 @@ properness descent for projective orbit models of homogeneous quotients:
 
 ## Main declarations
 
-* {forward}`TauCeti.Comodule.specPointsHomEquiv_toProjectiveOrbit`: identifies `toProjectiveOrbit`
-  over $`\operatorname{Spec} k` with `toProjectiveOrbitPoints`.
+* {forward}`TauCeti.Comodule.specPointsHomEquiv_toProjectiveOrbit`: identifies
+  {name (full := TauCeti.Comodule.toProjectiveOrbit)}`toProjectiveOrbit` over
+  $`\operatorname{Spec} k` with
+  {name (full := TauCeti.Comodule.toProjectiveOrbitPoints)}`toProjectiveOrbitPoints`.
 * {forward}`TauCeti.Comodule.projectiveOrbitQuotientProjection`,
   {forward}`TauCeti.Comodule.projectiveOrbitQuotient_hom_ext`: the epimorphic scheme projection
   $`\operatorname{Spec} H \longrightarrow \operatorname{projectiveOrbitScheme}(m, hm)` and its
@@ -82,8 +88,8 @@ section SingleOrbit
 
 variable {M : Type u} [AddCommGroup M] [Module k M] [Comodule k H M] [Module.Finite k M]
 
-/-- `specPointsHomEquiv` sends {name}`toProjectiveOrbit` over $`\operatorname{Spec} k` to
-{name}`toProjectiveOrbitPoints`. -/
+/-- {name (full := CommHopfAlgCat.specPointsHomEquiv)}`specPointsHomEquiv` sends
+{name}`toProjectiveOrbit` over $`\operatorname{Spec} k` to {name}`toProjectiveOrbitPoints`. -/
 @[simp] theorem specPointsHomEquiv_toProjectiveOrbit (m : M) (hm : Module.IsUnimodular k m) :
     CommHopfAlgCat.specPointsHomEquiv H (Over.mk (projectiveOrbitToSpec (H := H) m hm))
         (Over.homMk (toProjectiveOrbit (H := H) m hm)
@@ -152,8 +158,8 @@ instance epi_projectiveOrbitQuotientProjection :
     Epi (projectiveOrbitQuotientProjection I m hm e) :=
   CommHopfAlgCat.epi_representedQuotientProjection_left H I e
 
-/-- Scheme morphisms out of `projectiveOrbitScheme m hm` are determined by their composites with
-{lean}`projectiveOrbitQuotientProjection I m hm e`. -/
+/-- Scheme morphisms out of {lean}`projectiveOrbitScheme (H := H) m hm` are determined by their
+composites with {lean}`projectiveOrbitQuotientProjection I m hm e`. -/
 theorem projectiveOrbitQuotient_hom_ext {Y : Scheme.{u}}
     {f₁ f₂ : projectiveOrbitScheme (H := H) m hm ⟶ Y}
     (h : projectiveOrbitQuotientProjection I m hm e ≫ f₁ =
@@ -183,7 +189,9 @@ variable [_root_.IsReduced H] (I : HopfIdeal k H) (m : M) (hm : Module.IsUnimodu
       fppfHomogeneousQuotientProjection_comp_toProjectiveOrbitPoints])
 
 /-- For a reduced group $`G` and Chevalley's representing isomorphism, the underlying scheme
-morphism of `representedQuotientProjection` is {name}`toProjectiveOrbit`. -/
+morphism of
+{name (full := CommHopfAlgCat.representedQuotientProjection)}`representedQuotientProjection` is
+{name}`toProjectiveOrbit`. -/
 theorem representedQuotientProjection_fppfHomogeneousQuotientIsoProjectiveOrbitPoints_left :
     (CommHopfAlgCat.representedQuotientProjection H I
       (fppfHomogeneousQuotientIsoProjectiveOrbitPoints I m hm hcoset)).left =
@@ -304,7 +312,7 @@ instance instSurjectiveProjectiveOrbitQuotientMap :
 end MapLemmas
 
 /-- On a single projective-orbit model, {name}`projectiveOrbitQuotientMap` for {lean}`le_refl I` is
-`𝟙 _`. -/
+{lean}`(𝟙 _ : projectiveOrbitScheme (H := H) m₁ hm₁ ⟶ _)`. -/
 @[simp] theorem projectiveOrbitQuotientMap_refl (I : HopfIdeal k H)
     (eI : CommHopfAlgCat.fppfHomogeneousQuotient H I ≅
       projectiveOrbitPointsSheaf (H := H) m₁ hm₁) :

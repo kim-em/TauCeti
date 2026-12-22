@@ -8,37 +8,42 @@ module
 public import Mathlib.Algebra.Category.CommBialgCat
 public import Mathlib.LinearAlgebra.Matrix.MvPolynomial
 public import TauCeti.LinearAlgebra.Matrix.Triangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The upper-unitriangular coordinate bialgebra
 
-For a commutative semiring `R`, the coordinate ring of the upper-unitriangular matrix monoid
-`U_m` is the polynomial algebra on entries strictly above the diagonal. Its generic matrix has
+For a commutative semiring $`R`, the coordinate ring of the upper-unitriangular matrix monoid
+$`U_m` is the polynomial algebra on entries strictly above the diagonal. Its generic matrix has
 ones on the diagonal and zeros below it. Matrix multiplication and the identity matrix give its
 comultiplication and counit.
 
 The coordinate-bialgebra constructions form the semiring-level dependency layer for the
 upper-unitriangular coordinate Hopf algebra. This file also gives the commutative-ring evaluation
-lemma `map_aeval_genericMatrix_sub_one` for the generic matrix minus the identity.
-The antipode and finite-type Hopf package are constructed separately over commutative rings.
+lemma
+{forward (full := TauCeti.UpperUnitriangular.map_aeval_genericMatrix_sub_one)}`map_aeval_genericMatrix_sub_one`
+for the generic matrix minus the identity. The antipode and finite-type Hopf package are constructed
+separately over commutative rings.
 
 ## Main declarations
 
-* `TauCeti.UpperUnitriangular.CoordinateRing`: the polynomial coordinate ring of `U_m`.
-* `TauCeti.UpperUnitriangular.genericMatrix`: the generic upper-unitriangular matrix.
-* `TauCeti.UpperUnitriangular.comul` and `TauCeti.UpperUnitriangular.counit`: the raw structure
-  maps.
-* `TauCeti.UpperUnitriangular.comul_coassoc`: the comultiplication is coassociative.
-* `TauCeti.UpperUnitriangular.comul_rTensor_counit` and
-  `TauCeti.UpperUnitriangular.comul_lTensor_counit`: the two counit laws.
+* {forward}`TauCeti.UpperUnitriangular.CoordinateRing`: the polynomial coordinate ring of $`U_m`.
+* {forward}`TauCeti.UpperUnitriangular.genericMatrix`: the generic upper-unitriangular matrix.
+* {forward}`TauCeti.UpperUnitriangular.comul` and {forward}`TauCeti.UpperUnitriangular.counit`: the
+  raw structure maps.
+* {forward}`TauCeti.UpperUnitriangular.comul_coassoc`: the comultiplication is coassociative.
+* {forward}`TauCeti.UpperUnitriangular.comul_rTensor_counit` and
+  {forward}`TauCeti.UpperUnitriangular.comul_lTensor_counit`: the two counit laws.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, Section 2.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, Section 2.4.
 
-The construction follows the coordinate-bialgebra layout of `TauCeti.MatrixMonoid` in
-`MatrixMonoid.Bialgebra`.
+The construction follows the coordinate-bialgebra layout of {forward}`TauCeti.MatrixMonoid` in
+the module MatrixMonoid.Bialgebra.
 -/
 
 public section
@@ -104,7 +109,7 @@ theorem map_aeval_genericMatrix {A : Type w} [CommSemiring A] [Algebra R A]
 
 variable [Fintype m]
 
-/-- Matrix-multiplication comultiplication on the coordinate ring of `U_m`. -/
+/-- Matrix-multiplication comultiplication on the coordinate ring of $`U_m`. -/
 noncomputable def comul :
     CoordinateRing R m →ₐ[R] CoordinateRing R m ⊗[R] CoordinateRing R m :=
   MvPolynomial.aeval fun ij : Index m =>
@@ -116,7 +121,7 @@ noncomputable def comul :
           CoordinateRing R m ⊗[R] CoordinateRing R m)) ij.val.1 ij.val.2
 
 omit [Fintype m] in
-/-- Identity-matrix counit on the coordinate ring of `U_m`. -/
+/-- Identity-matrix counit on the coordinate ring of $`U_m`. -/
 noncomputable def counit : CoordinateRing R m →ₐ[R] R :=
   MvPolynomial.aeval fun ij : Index m => (1 : Matrix m m R) ij.val.1 ij.val.2
 

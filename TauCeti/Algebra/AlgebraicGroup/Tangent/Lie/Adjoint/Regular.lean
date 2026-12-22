@@ -7,30 +7,36 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Adjoint.Centralizer.Basic
 public import TauCeti.Algebra.Lie.AdjointAction.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular elements of the Lie algebra of an affine group
 
-Let `G = Spec H` be a finite-type affine group over a field `k` of characteristic zero, with Lie
-algebra `𝔤`. An element `x ∈ 𝔤` is regular (`LieAlgebra.IsCentralizerRegular`) when its
-centralizer `ker (ad x)` in `𝔤` has minimal dimension. By Cartier's theorem the scheme-theoretic
-centralizer `C_G(x)` is smooth with Lie algebra `ker (ad x)`, so `dim C_G(x) = dim ker (ad x)`
-(`TauCeti.ringKrullDim_quotient_centralizerHopfIdeal`). Hence the regular elements are exactly
-the elements whose group centralizer `C_G(x)` has minimal dimension
-(`Module.Dual.isCentralizerRegular_iff_forall_ringKrullDim_le`). Dimensions are Krull dimensions of
-coordinate rings.
+Let $`G = \operatorname{Spec} H` be a finite-type affine group over a field $`k` of characteristic
+zero, with Lie algebra $`\mathfrak{g}`. An element $`x \in \mathfrak{g}` is regular
+({name}`LieAlgebra.IsCentralizerRegular`) when its centralizer $`\ker(\operatorname{ad}(x))` in
+$`\mathfrak{g}` has minimal dimension. By Cartier's theorem the scheme-theoretic centralizer
+$`C_G(x)` is smooth with Lie algebra $`\ker(\operatorname{ad}(x))`, so
+$`\dim C_G(x) = \dim \ker(\operatorname{ad}(x))`
+({name}`TauCeti.ringKrullDim_quotient_centralizerHopfIdeal`). Hence the regular elements are exactly
+the elements whose group centralizer $`C_G(x)` has minimal dimension
+({forward}`Module.Dual.isCentralizerRegular_iff_forall_ringKrullDim_le`). Dimensions are Krull
+dimensions of coordinate rings.
 
 In positive characteristic a centralizer can be nonreduced, its Lie algebra can be larger than its
 dimension, and the two notions need not agree; the comparison is stated in characteristic zero.
 
 ## Main results
 
-* `Module.Dual.isCentralizerRegular_iff_forall_ringKrullDim_le`: in characteristic zero,
-  `x ∈ 𝔤` is regular exactly when `C_G(x)` has minimal dimension among the centralizers `C_G(y)`.
+* {forward}`Module.Dual.isCentralizerRegular_iff_forall_ringKrullDim_le`: in characteristic zero,
+  $`x \in \mathfrak{g}` is regular exactly when $`C_G(x)` has minimal dimension among the
+  centralizers $`C_G(y)`.
 
 ## References
 
-* D. H. Collingwood and W. M. McGovern, *Nilpotent Orbits in Semisimple Lie Algebras*, Van
+* D. H. Collingwood and W. M. McGovern, _Nilpotent Orbits in Semisimple Lie Algebras_, Van
   Nostrand Reinhold, 1993, §1.3 and Chapter 4.
 -/
 
@@ -45,10 +51,10 @@ universe u
 variable {k : Type u} [Field k] [CharZero k] {H : Type u} [CommRing H] [HopfAlgebra k H]
   [Algebra.FiniteType k H]
 
-/-- **Regular elements have centralizers of minimal dimension.** Over a field of characteristic
-zero, an element `x` of the Lie algebra of a finite-type affine group `G` is regular, in the sense
-that `ker (ad x)` has minimal dimension, exactly when its centralizer `C_G(x)` has minimal dimension
-among the centralizers of elements of the Lie algebra. -/
+/-- *Regular elements have centralizers of minimal dimension.* Over a field of characteristic zero,
+an element {lean}`x` of the Lie algebra of a finite-type affine group $`G` is regular, in the sense
+that $`\ker(\operatorname{ad}(x))` has minimal dimension, exactly when its centralizer $`C_G(x)` has
+minimal dimension among the centralizers of elements of the Lie algebra. -/
 theorem isCentralizerRegular_iff_forall_ringKrullDim_le
     (x : Module.Dual k (Bialgebra.CotangentSpace k H)) :
     LieAlgebra.IsCentralizerRegular k x ↔

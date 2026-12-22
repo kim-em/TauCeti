@@ -11,37 +11,41 @@ public import TauCeti.Algebra.AlgebraicGroup.Torus.Maximal
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Separation
 import TauCeti.Algebra.AlgebraicGroup.Torus.SmoothConnected
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Diagonal.Centralizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximality of the diagonal torus in the symplectic group
 
-Over any field, the paired diagonal torus of `Sp₂ₘ` is a maximal torus. Over an algebraically
-closed field it is more: no reduced commutative closed subgroup scheme properly contains it. That
-is stronger than maximality among tori, because a competing subgroup here need not be a torus, or
-even connected.
+Over any field, the paired diagonal torus of $`\operatorname{Sp}_{2m}` is a maximal torus. Over an
+algebraically closed field it is more: no reduced commutative closed subgroup scheme properly
+contains it. That is stronger than maximality among tori, because a competing subgroup here need not
+be a torus, or even connected.
 
 The defining Hopf ideal and its split-torus quotient are the ones already attached to the
-diagonal torus in `TauCeti.Algebra.AlgebraicGroup.Symplectic.DiagonalTorus.ClosedImmersion`.
+diagonal torus in {module}`TauCeti.Algebra.AlgebraicGroup.Symplectic.DiagonalTorus.ClosedImmersion`.
 
 ## Main declarations
 
-* `TauCeti.Symplectic.quotientPointsSubgroup_diagonalTorusDefiningIdeal`: the points cut out by
-  the diagonal-torus ideal are the range of the diagonal-torus point morphism.
-* `TauCeti.Symplectic.eq_diagonalTorusDefiningIdeal_of_le_of_isCocomm`: over an algebraically
-  closed field, no larger reduced commutative closed subgroup contains the diagonal torus.
-* `TauCeti.Symplectic.isMaximalTorus_diagonalTorusDefiningIdeal`: **the diagonal torus of `Sp₂ₘ`
-  is a maximal torus**, over every field.
+* {forward}`TauCeti.Symplectic.quotientPointsSubgroup_diagonalTorusDefiningIdeal`: the points cut
+  out by the diagonal-torus ideal are the range of the diagonal-torus point morphism.
+* {forward}`TauCeti.Symplectic.eq_diagonalTorusDefiningIdeal_of_le_of_isCocomm`: over an
+  algebraically closed field, no larger reduced commutative closed subgroup contains the diagonal
+  torus.
+* {forward}`TauCeti.Symplectic.isMaximalTorus_diagonalTorusDefiningIdeal`: *the diagonal torus of
+  $`\operatorname{Sp}_{2m}` is a maximal torus*, over every field.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §17 and §23.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §16.1 and §26.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §17 and §23.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §16.1 and §26.3.
 * The Hopf-ideal organization follows the formal template in
-  `TauCeti.Algebra.AlgebraicGroup.GeneralLinear.DiagonalTorus.Maximal`.
+  {module -checked}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.DiagonalTorus.Maximal`.
 * Maximality descends from an algebraic closure by
-  `TauCeti.HopfIdeal.isMaximalTorus_of_baseChange`.
+  {name}`TauCeti.HopfIdeal.isMaximalTorus_of_baseChange`.
 * The matrix centralizer input is
-  `TauCeti.GLSymplecticFin.centralizer_diagonalTorus`.
+  {name}`TauCeti.GLSymplecticFin.centralizer_diagonalTorus`.
 -/
 
 public section
@@ -67,7 +71,8 @@ private theorem diagonalTorusDefiningIdeal_eq_ker :
   ext x
   rw [mem_diagonalTorusDefiningIdeal, HopfIdeal.mem_kerOfSurjective]
 
-/-- The points cut out by `diagonalTorusDefiningIdeal` are exactly the diagonal-torus points. -/
+/-- The points cut out by {name}`diagonalTorusDefiningIdeal` are exactly the diagonal-torus points.
+-/
 @[simp]
 theorem quotientPointsSubgroup_diagonalTorusDefiningIdeal (A : CommAlgCat.{u} R) :
     CommHopfAlgCat.quotientPointsSubgroup (coordinateHopfAlgebra R m)
@@ -106,8 +111,8 @@ private theorem pointsMulEquiv_diagonalTorusPoints_symm (t : Fin m → kˣ) :
 variable [IsAlgClosed k]
 
 omit [IsAlgClosed k] in
-/-- Every diagonal symplectic matrix is the image of a `k`-point cut out by
-`diagonalTorusDefiningIdeal`. -/
+/-- Every diagonal symplectic matrix is the image of a {lean}`k`-point cut out by
+{name}`diagonalTorusDefiningIdeal`. -/
 private theorem diagonalTorus_le_map_quotientPointsSubgroup :
     GLSymplecticFin.diagonalTorus k m ≤
       (CommHopfAlgCat.quotientPointsSubgroup (coordinateHopfAlgebra k m)
@@ -123,12 +128,12 @@ private theorem diagonalTorus_le_map_quotientPointsSubgroup :
   rw [quotientPointsSubgroup_diagonalTorusDefiningIdeal]
   exact ⟨q, mapPointsFunctor_diagonalTorusCoordinateMap_app (CommAlgCat.of k k) q⟩
 
-/-- **The diagonal torus of `Sp₂ₘ` is maximal among reduced commutative closed subgroup schemes
-over an algebraically closed field.**
+/-- *The diagonal torus of $`\operatorname{Sp}_{2m}` is maximal among reduced commutative closed
+subgroup schemes over an algebraically closed field.*
 
-If `I` cuts out a reduced commutative closed subgroup containing the diagonal torus, then `I` is
-the diagonal-torus defining ideal. Containment is written contravariantly as
-`I ≤ diagonalTorusDefiningIdeal k m`; commutativity is the cocommutativity of the quotient
+If {lean}`I` cuts out a reduced commutative closed subgroup containing the diagonal torus, then
+{lean}`I` is the diagonal-torus defining ideal. Containment is written contravariantly as
+{lean}`I ≤ diagonalTorusDefiningIdeal k m`; commutativity is the cocommutativity of the quotient
 coordinate Hopf algebra. -/
 theorem eq_diagonalTorusDefiningIdeal_of_le_of_isCocomm
     (I : HopfIdeal k (coordinateHopfAlgebra k m))
@@ -161,7 +166,8 @@ theorem eq_diagonalTorusDefiningIdeal_of_le_of_isCocomm
     isReduced_quotient_diagonalTorusDefiningIdeal k m
   exact HopfIdeal.eq_of_quotientPointsSubgroup_eq hpoints
 
-/-- The diagonal torus of `Sp₂ₘ` is a maximal torus over an algebraically closed field. -/
+/-- The diagonal torus of $`\operatorname{Sp}_{2m}` is a maximal torus over an algebraically closed
+field. -/
 private theorem isMaximalTorus_diagonalTorusDefiningIdeal_of_isAlgClosed :
     HopfIdeal.IsMaximalTorus k (coordinateHopfAlgebra k m)
       (diagonalTorusDefiningIdeal k m) := by
@@ -177,7 +183,7 @@ private theorem isMaximalTorus_diagonalTorusDefiningIdeal_of_isAlgClosed :
   exact le_rfl
 
 omit [IsAlgClosed k] in
-/-- **The diagonal torus of `Sp₂ₘ` is a maximal torus over every field.** -/
+/-- *The diagonal torus of $`\operatorname{Sp}_{2m}` is a maximal torus over every field.* -/
 @[grind =>]
 theorem isMaximalTorus_diagonalTorusDefiningIdeal :
     HopfIdeal.IsMaximalTorus k (coordinateHopfAlgebra k m)

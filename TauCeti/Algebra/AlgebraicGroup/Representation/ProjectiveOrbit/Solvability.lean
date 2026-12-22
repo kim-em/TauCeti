@@ -11,19 +11,22 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.TriangularEmbedding
 public import TauCeti.Algebra.AlgebraicGroup.Solvable.UpperTriangular
 import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.ClosedOrbit
 import TauCeti.Algebra.Coalgebra.Subcomodule.PointSeparation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solvability detected by closed projective orbits
 
-Let `G` be an affine group of finite type over an algebraically closed field `k`. A closed orbit
-of a line `[m]` in the projective space of a finite-dimensional representation is *trivial* when
-the line is a subrepresentation, that is, when the stabilizer of `k ∙ m` is all of `G`. This file
-shows that `G` is solvable exactly when every closed projective orbit is trivial, provided `G` is
-reduced and connected.
+Let $`G` be an affine group of finite type over an algebraically closed field $`k`. A closed orbit
+of a line $`[m]` in the projective space of a finite-dimensional representation is _trivial_ when
+the line is a subrepresentation, that is, when the stabilizer of $`k \cdot m` is all of $`G`. This
+file shows that $`G` is solvable exactly when every closed projective orbit is trivial, provided
+$`G` is reduced and connected.
 
 If every closed orbit is trivial, then every nonzero finite-dimensional representation has a
 weight vector: the whole projective space is a nonempty closed invariant set, so it contains a
-closed orbit, whose line is then a subrepresentation. By the triangular embedding criterion, `G`
+closed orbit, whose line is then a subrepresentation. By the triangular embedding criterion, $`G`
 is then a closed subgroup of an upper-triangular group, hence solvable. This direction needs
 neither reducedness nor connectedness. Conversely, for a reduced connected solvable group the Borel
 fixed-point theorem makes every closed orbit a single point, so its line is stable under all
@@ -36,21 +39,22 @@ conjugate of that proper subgroup.
 
 ## Main declarations
 
-* `TauCeti.Comodule.isSolvable_points_of_forall_stabilizerHopfIdeal_eq_bot_of_isClosed`: if every
-  closed projective orbit of an affine group is trivial, its points with values in every
+* {forward}`TauCeti.Comodule.isSolvable_points_of_forall_stabilizerHopfIdeal_eq_bot_of_isClosed`: if
+  every closed projective orbit of an affine group is trivial, its points with values in every
   commutative algebra form a solvable group.
-* `TauCeti.Comodule.isSolvable_iff_forall_stabilizerHopfIdeal_eq_bot_of_isClosed`: **a reduced
-  connected group is solvable exactly when all of its closed projective orbits are trivial.**
-* `TauCeti.Comodule.mem_quotientPointsSubgroup_stabilizerHopfIdeal_span_iff`: the rational points
-  of the stabilizer of `k ∙ m` are the rational points fixing the orbit base point `[m]`.
-* `TauCeti.HopfIdeal.exists_ne_bot_forall_exists_conjugate_le_of_not_isSolvable`: **an
+* {forward}`TauCeti.Comodule.isSolvable_iff_forall_stabilizerHopfIdeal_eq_bot_of_isClosed`: *a
+  reduced connected group is solvable exactly when all of its closed projective orbits are trivial.*
+* {forward}`TauCeti.Comodule.mem_quotientPointsSubgroup_stabilizerHopfIdeal_span_iff`: the rational
+  points of the stabilizer of $`k \cdot m` are the rational points fixing the orbit base point
+  $`[m]`.
+* {forward}`TauCeti.HopfIdeal.exists_ne_bot_forall_exists_conjugate_le_of_not_isSolvable`: *an
   affine group that is not solvable has a proper closed subgroup containing a conjugate of
-  every reduced connected solvable closed subgroup.**
+  every reduced connected solvable closed subgroup.*
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §§10.4 and 11.1.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 16 and Theorem 17.5.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §§10.4 and 11.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 16 and Theorem 17.5.
 -/
 
 public section
@@ -63,8 +67,8 @@ universe u w
 
 variable {k H : Type u} [Field k] [CommRing H] [HopfAlgebra k H]
 
-/-- The rational points of the stabilizer of the line `k ∙ m` are exactly the rational points
-fixing the base point `[m]` of its projective orbit. -/
+/-- The rational points of the stabilizer of the line $`k \cdot m` are exactly the rational points
+fixing the base point $`[m]` of its projective orbit. -/
 theorem mem_quotientPointsSubgroup_stabilizerHopfIdeal_span_iff
     {M : Type u} [AddCommGroup M] [Module k M] [Comodule k H M] [Module.Finite k M]
     (m : M) (hm : Module.IsUnimodular k m) (g : WithConv (H →ₐ[k] k)) :
@@ -77,7 +81,7 @@ theorem mem_quotientPointsSubgroup_stabilizerHopfIdeal_span_iff
 
 variable [IsAlgClosed k] [Algebra.FiniteType k H]
 
-/-- **Solvability from trivial closed orbits.** If the line of every closed projective orbit of
+/-- *Solvability from trivial closed orbits.* If the line of every closed projective orbit of
 an affine group of finite type over an algebraically closed field is a
 subrepresentation, then the points of the group with values in every commutative algebra form a
 solvable group. -/
@@ -107,7 +111,7 @@ theorem isSolvable_points_of_forall_stabilizerHopfIdeal_eq_bot_of_isClosed
     (f := BialgHom.mapDomain (A := A) f.hom)
     (CommHopfAlgCat.Hom.mapPointsFunctor_app_injective_of_surjective f hf (CommAlgCat.of k A))
 
-/-- **Closed-orbit criterion for solvability.** A reduced connected affine group of finite type
+/-- *Closed-orbit criterion for solvability.* A reduced connected affine group of finite type
 over an algebraically closed field is solvable exactly when the line of each of its closed
 projective orbits is a subrepresentation. -/
 theorem isSolvable_iff_forall_stabilizerHopfIdeal_eq_bot_of_isClosed
@@ -137,7 +141,7 @@ universe u
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {H : FiniteTypeCommHopfAlgCat.{u, u} k}
 
-/-- **A proper subgroup containing all connected solvable subgroups up to conjugacy.** An
+/-- *A proper subgroup containing all connected solvable subgroups up to conjugacy.* An
 affine group of finite type over an algebraically closed field whose rational points
 do not form a solvable group has a proper closed subgroup containing a conjugate of every reduced
 connected closed subgroup with solvable rational points. -/

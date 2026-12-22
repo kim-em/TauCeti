@@ -7,38 +7,41 @@ module
 
 public import Mathlib.RingTheory.Flat.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Representation.UnipotentPoint.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of unipotent points in the value algebra
 
 A point of an affine group remains unipotent after extending its value algebra. More precisely,
-postcomposing a point `g : H →ₐ[R] A` with `φ : A →ₐ[R] B` extends every point action
-from `A ⊗[R] V` to `B ⊗[R] V`, so nilpotence of the difference from the identity is
-preserved. If `φ` is injective and `V` is flat over `R`, this extension also reflects
-nilpotence. Consequently, over a field, unipotence of a point is invariant under every injective
-extension of its value algebra, in particular under field extensions.
+postcomposing a point $`g`, an $`R`-algebra homomorphism from $`H` to $`A`, with an $`R`-algebra
+homomorphism $`\varphi` from $`A` to $`B` extends every point action from $`A \otimes_{R} V` to
+$`B \otimes_{R} V`, so nilpotence of the difference from the identity is preserved. If $`\varphi` is
+injective and $`V` is flat over $`R`, this extension also reflects nilpotence. Consequently, over a
+field, unipotence of a point is invariant under every injective extension of its value algebra, in
+particular under field extensions.
 
-The proof uses the existing intertwining identity
-`TauCeti.Comodule.rTensor_comp_endOfPoint`. It first upgrades that identity from point actions to
-their powers after subtracting the identity. Preservation follows because pure tensors in the
-larger scalar extension are scalar multiples of tensors coming from the smaller one; reflection
-uses flatness to make the comparison map injective.
+The proof uses the existing intertwining identity {name}`TauCeti.Comodule.rTensor_comp_endOfPoint`.
+It first upgrades that identity from point actions to their powers after subtracting the identity.
+Preservation follows because pure tensors in the larger scalar extension are scalar multiples of
+tensors coming from the smaller one; reflection uses flatness to make the comparison map injective.
 
 ## Main declarations
 
-* `TauCeti.Comodule.isNilpotent_endOfPoint_comp`: nilpotence of a point action is preserved by
-  postcomposition in the value algebra.
-* `TauCeti.Comodule.isNilpotent_endOfPoint_comp_iff_of_injective`: under flatness, an injective
-  postcomposition preserves and reflects nilpotence.
-* `TauCeti.HopfAlgebra.IsUnipotentPoint.mapValue`: unipotent points remain unipotent after changing
-  the value algebra.
-* `TauCeti.HopfAlgebra.isUnipotentPoint_mapValue_iff_of_injective`: over a field, injective changes
-  of the value algebra preserve and reflect unipotence.
+* {forward}`TauCeti.Comodule.isNilpotent_endOfPoint_comp`: nilpotence of a point action is preserved
+  by postcomposition in the value algebra.
+* {forward}`TauCeti.Comodule.isNilpotent_endOfPoint_comp_iff_of_injective`: under flatness, an
+  injective postcomposition preserves and reflects nilpotence.
+* {forward}`TauCeti.HopfAlgebra.IsUnipotentPoint.mapValue`: unipotent points remain unipotent after
+  changing the value algebra.
+* {forward}`TauCeti.HopfAlgebra.isUnipotentPoint_mapValue_iff_of_injective`: over a field, injective
+  changes of the value algebra preserve and reflect unipotence.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
 
 This supplies value-field naturality for the geometric unipotence criterion. It is needed to compare
 geometric points across algebraic closures and field extensions.

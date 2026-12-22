@@ -7,37 +7,46 @@ module
 
 public import TauCeti.Algebra.Bialgebra.ModuleAlgebra.SmashProduct
 public import TauCeti.Algebra.Module.LinearMap.Equivariant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Modules over the smash product
 
-Let `H` be an `R`-bialgebra and `A` a left `H`-module algebra (`TauCeti.LeftModuleAlgebra R H A`).
-Left modules over the smash product `A # H` (`SmashProduct μ`) correspond bijectively to `R`-modules
-equipped with an `A`-action and an `H`-action satisfying the smash-product Leibniz law
+Let $`H` be an $`R`-bialgebra and $`A` a left $`H`-module algebra ({name}`TauCeti.LeftModuleAlgebra`
+applied to $`R`, $`H`, $`A`). Left modules over the smash product $`A \# H` (`SmashProduct μ`)
+correspond bijectively to $`R`-modules equipped with an $`A`-action and an $`H`-action satisfying
+the smash-product Leibniz law
 
-`h • (a • m) = ∑ (h₁ · a) • (h₂ • m)`,
+$`h \bullet (a \bullet m) = \sum (h_1 \cdot a) \bullet (h_2 \bullet m)`,
 
-and `A # H`-linear maps are `A`-linear maps that commute with the `H`-action.
+and $`A \# H`-linear maps are $`A`-linear maps that commute with the $`H`-action.
 
 ## Main definitions
 
-* `TauCeti.LeftModuleAlgebra.IsSmashModule`: compatibility mixin relating `Module A M`,
-  `Module H M`, and `Module (SmashProduct μ) M` by `(a # h) • m = a • (h • m)`.
-* `TauCeti.LeftModuleAlgebra.toEndAlgHom`: the canonical `R`-algebra homomorphism
-  `A # H →ₐ[R] Module.End R A` sending `a # h` to `b ↦ a * (h · b)`.
-* `TauCeti.LeftModuleAlgebra.SmashProduct.moduleOfCompatible`, `moduleA`, and `moduleH`:
-  passage between compatible `(A, H)`-actions and `A # H`-module structures.
-* `TauCeti.LeftModuleAlgebra.SmashProduct.CompatibleActionData` and
-  `TauCeti.LeftModuleAlgebra.SmashProduct.moduleEquiv`: bijection between `R`-compatible
-  `Module (SmashProduct μ) M` structures and compatible `(Module A M, Module H M)` pairs.
-* `TauCeti.LeftModuleAlgebra.SmashProduct.linearMapEquiv`: `R`-linear isomorphism between
-  `M →ₗ[SmashProduct μ] N` and the submodule `TauCeti.equivariantLinearMaps R H A M N` of
-  `H`-equivariant `A`-linear maps `M →ₗ[A] N`.
+* {forward}`TauCeti.LeftModuleAlgebra.IsSmashModule`: compatibility mixin relating
+  $`\operatorname{Module}(A, M)`, $`\operatorname{Module}(H, M)`, and
+  $`\operatorname{Module}(\operatorname{SmashProduct}(\mu), M)` by
+  $`(a \# h) \bullet m = a \bullet (h \bullet m)`.
+* {forward}`TauCeti.LeftModuleAlgebra.toEndAlgHom`: the canonical $`R`-algebra homomorphism
+  `A # H →ₐ[R] Module.End R A` sending $`a \# h` to $`b \mapsto a \cdot (h \cdot b)`.
+* {forward}`TauCeti.LeftModuleAlgebra.SmashProduct.moduleOfCompatible`,
+  {forward}`TauCeti.LeftModuleAlgebra.SmashProduct.moduleA`, and
+  {forward}`TauCeti.LeftModuleAlgebra.SmashProduct.moduleH`: passage between compatible
+  $`(A, H)`-actions and $`A \# H`-module structures.
+* {forward}`TauCeti.LeftModuleAlgebra.SmashProduct.CompatibleActionData` and
+  {forward}`TauCeti.LeftModuleAlgebra.SmashProduct.moduleEquiv`: bijection between $`R`-compatible
+  $`\operatorname{Module}(\operatorname{SmashProduct}(\mu), M)` structures and compatible
+  $`(\operatorname{Module}(A, M), \operatorname{Module}(H, M))` pairs.
+* {forward}`TauCeti.LeftModuleAlgebra.SmashProduct.linearMapEquiv`: $`R`-linear isomorphism between
+  the $`A \# H`-linear maps from $`M` to $`N` and the submodule
+  `TauCeti.equivariantLinearMaps R H A M N` of $`H`-equivariant $`A`-linear maps from $`M` to $`N`.
 
 ## References
 
-* S. Montgomery, *Hopf Algebras and Their Actions on Rings*, §4.1.
-* Y. Qi, *Hopfological algebra*, Example 2.8 and §5.1.
+* S. Montgomery, _Hopf Algebras and Their Actions on Rings_, §4.1.
+* Y. Qi, _Hopfological algebra_, Example 2.8 and §5.1.
 -/
 
 public section
@@ -54,10 +63,10 @@ universe u v w x y
 variable {R : Type u} {H : Type v} {A : Type w}
   [CommSemiring R] [Semiring H] [Bialgebra R H] [Semiring A] [Algebra R A]
 
-/-! ### Canonical left `A # H`-action on `A` -/
+/-! ### Canonical left $`A \# H`-action on $`A` -/
 
-/-- The canonical `R`-algebra homomorphism `A # H →ₐ[R] Module.End R A` sending `a # h` to
-`b ↦ a * (h · b)`. -/
+/-- The canonical {lean}`R`-algebra homomorphism `A # H →ₐ[R] Module.End R A` sending $`a \# h` to
+$`b \mapsto a \cdot (h \cdot b)`. -/
 noncomputable def toEndAlgHom (μ : LeftModuleAlgebra R H A) :
     SmashProduct μ →ₐ[R] Module.End R A :=
   SmashProduct.lift (Algebra.lsmul R R A) μ.action μ.smashCompatible_lsmul_action
@@ -89,11 +98,11 @@ theorem toEndAlgHom_includeH (μ : LeftModuleAlgebra R H A) (h : H) (b : A) :
 
 /-! ### Smash-product modules -/
 
-/-- Compatibility mixin relating `Module A M`, `Module H M`, and `Module (SmashProduct μ) M` by
-`(a # h) • m = a • (h • m)`. -/
+/-- Compatibility mixin relating {lean}`Module A M`, {lean}`Module H M`, and
+{lean}`Module (SmashProduct μ) M` by $`(a \# h) \bullet m = a \bullet (h \bullet m)`. -/
 class IsSmashModule (μ : LeftModuleAlgebra R H A) (M : Type*)
     [AddCommMonoid M] [Module A M] [Module H M] [Module (SmashProduct μ) M] : Prop where
-  /-- Pure smash elements act as `H` followed by `A`. -/
+  /-- Pure smash elements act as {lean}`H` followed by {lean}`A`. -/
   pure_smul : ∀ (a : A) (h : H) (m : M), SmashProduct.pure (μ := μ) a h • m = a • (h • m)
 
 namespace IsSmashModule
@@ -111,7 +120,7 @@ theorem includeA_smul (a : A) (m : M) : SmashProduct.includeA (μ := μ) a • m
 theorem includeH_smul (h : H) (m : M) : SmashProduct.includeH (μ := μ) h • m = h • m := by
   simp [SmashProduct.includeH_eq_pure]
 
-/-- An `R`-compatible `IsSmashModule` satisfies `IsCompatibleAction`. -/
+/-- An {lean}`R`-compatible {name}`IsSmashModule` satisfies {name}`IsCompatibleAction`. -/
 instance toIsCompatibleAction [Module R M] [IsScalarTower R A M] [IsScalarTower R H M] :
     μ.IsCompatibleAction M := by
   let _ : IsScalarTower R (SmashProduct μ) M := IsScalarTower.of_algebraMap_smul fun r m => by
@@ -135,8 +144,8 @@ section ModuleEquivalence
 
 variable (μ : LeftModuleAlgebra R H A) (M : Type x)
 
-/-- The `R`-algebra homomorphism `A # H →ₐ[R] Module.End R M` induced by compatible `A`- and
-`H`-actions on `M`. -/
+/-- The {lean}`R`-algebra homomorphism `A # H →ₐ[R] Module.End R M` induced by compatible {lean}`A`-
+and {lean}`H`-actions on {lean}`M`. -/
 noncomputable def lsmulAlgHom [AddCommMonoid M] [Module R M]
     [Module A M] [IsScalarTower R A M] [Module H M] [IsScalarTower R H M]
     [hc : μ.IsCompatibleAction M] : SmashProduct μ →ₐ[R] Module.End R M :=
@@ -177,7 +186,8 @@ theorem lsmulAlgHom_includeH [AddCommMonoid M] [Module R M]
     lsmulAlgHom μ M (includeH h) m = h • m := by
   simp [includeH_eq_pure]
 
-/-- Left `A # H`-module structure on `M` assembled from compatible `A`- and `H`-actions. -/
+/-- Left $`A \# H`-module structure on {lean}`M` assembled from compatible {lean}`A`- and
+{lean}`H`-actions. -/
 @[instance_reducible]
 noncomputable def moduleOfCompatible [AddCommMonoid M] [Module R M]
     [Module A M] [IsScalarTower R A M] [Module H M] [IsScalarTower R H M]
@@ -209,12 +219,12 @@ theorem isSmashModule_moduleOfCompatible [AddCommMonoid M] [Module R M]
   let _ := moduleOfCompatible μ M
   exact ⟨fun a h m => lsmulAlgHom_pure μ M a h m⟩
 
-/-- Restriction of scalars of an `A # H`-module along `includeA : A →ₐ[R] A # H`. -/
+/-- Restriction of scalars of an $`A \# H`-module along `includeA : A →ₐ[R] A # H`. -/
 @[instance_reducible]
 noncomputable def moduleA [AddCommMonoid M] [Module (SmashProduct μ) M] : Module A M :=
   Module.compHom M (includeA (μ := μ)).toRingHom
 
-/-- Restriction of scalars of an `A # H`-module along `includeH : H →ₐ[R] A # H`. -/
+/-- Restriction of scalars of an $`A \# H`-module along `includeH : H →ₐ[R] A # H`. -/
 @[instance_reducible]
 noncomputable def moduleH [AddCommMonoid M] [Module (SmashProduct μ) M] : Module H M :=
   Module.compHom M (includeH (μ := μ)).toRingHom
@@ -256,18 +266,18 @@ theorem isScalarTower_moduleH [AddCommMonoid M] [Module R M]
   refine IsScalarTower.of_algebraMap_smul fun r m => ?_
   rw [moduleH_smul, AlgHom.commutes, algebraMap_smul]
 
-/-- Bundled data of `R`-compatible `Module A M` and `Module H M` structures satisfying
-`μ.IsCompatibleAction M`. -/
+/-- Bundled data of {lean}`R`-compatible {lean}`Module A M` and {lean}`Module H M` structures
+satisfying `μ.IsCompatibleAction M`. -/
 structure CompatibleActionData [AddCommMonoid M] [Module R M] where
-  /-- The underlying `A`-module structure on `M`. -/
+  /-- The underlying {lean}`A`-module structure on {lean}`M`. -/
   moduleA : Module A M
-  /-- `R`-compatibility of `moduleA`. -/
+  /-- {lean}`R`-compatibility of {name}`moduleA`. -/
   towerA : @IsScalarTower R A M _ moduleA.toSMul _
-  /-- The underlying `H`-module structure on `M`. -/
+  /-- The underlying {lean}`H`-module structure on {lean}`M`. -/
   moduleH : Module H M
-  /-- `R`-compatibility of `moduleH`. -/
+  /-- {lean}`R`-compatibility of {name}`moduleH`. -/
   towerH : @IsScalarTower R H M _ moduleH.toSMul _
-  /-- The smash-product Leibniz law between `moduleA` and `moduleH`. -/
+  /-- The smash-product Leibniz law between {name}`moduleA` and {name}`moduleH`. -/
   compatible : @IsCompatibleAction R H A _ _ _ _ _ μ M _ _ moduleA towerA moduleH towerH
 
 @[ext]
@@ -341,8 +351,8 @@ private theorem ofSmashModule_toSmashModule [AddCommMonoid M] [Module R M]
     rw [moduleH_smul]
     exact (moduleOfCompatible_smul μ M (includeH h) x).trans (lsmulAlgHom_includeH μ M h x)
 
-/-- Bijection between `R`-compatible left `A # H`-module structures on `M` and compatible pairs of
-`R`-compatible `A`- and `H`-module structures on `M`. -/
+/-- Bijection between {lean}`R`-compatible left $`A \# H`-module structures on {lean}`M` and
+compatible pairs of {lean}`R`-compatible {lean}`A`- and {lean}`H`-module structures on {lean}`M`. -/
 noncomputable def moduleEquiv [AddCommMonoid M] [Module R M] :
     { m : Module (SmashProduct μ) M // @IsScalarTower R (SmashProduct μ) M _ m.toSMul _ } ≃
       CompatibleActionData μ M where
@@ -377,7 +387,7 @@ theorem moduleEquiv_symm_apply_val [AddCommMonoid M] [Module R M]
 
 end ModuleEquivalence
 
-/-! ### `A # H`-linear maps -/
+/-! ### $`A \# H`-linear maps -/
 
 section LinearMaps
 
@@ -391,7 +401,7 @@ local instance : LinearMap.CompatibleSMul M N A (SmashProduct μ) :=
 local instance : LinearMap.CompatibleSMul M N H (SmashProduct μ) :=
   ⟨fun f h m => by simp only [← IsSmashModule.includeH_smul (μ := μ), f.map_smul]⟩
 
-/-- An `H`-equivariant `A`-linear map upgrades to an `A # H`-linear map. -/
+/-- An {lean}`H`-equivariant {lean}`A`-linear map upgrades to an $`A \# H`-linear map. -/
 def mkLinearMap (f : M →ₗ[A] N) (hf : ∀ (h : H) (m : M), f (h • m) = h • f m) :
     M →ₗ[SmashProduct μ] N where
   toFun := f
@@ -411,8 +421,8 @@ theorem mkLinearMap_apply (f : M →ₗ[A] N)
   (rfl)
 
 variable (R μ M N) in
-/-- `R`-linear equivalence between `A # H`-linear maps `M →ₗ[SmashProduct μ] N` and
-`H`-equivariant `A`-linear maps `M →ₗ[A] N`. -/
+/-- {lean}`R`-linear equivalence between $`A \# H`-linear maps {lean}`M →ₗ[SmashProduct μ] N` and
+{lean}`H`-equivariant {lean}`A`-linear maps {lean}`M →ₗ[A] N`. -/
 noncomputable def linearMapEquiv [Module R N] [IsScalarTower R A N] [SMulCommClass R H N]
     [IsScalarTower R (SmashProduct μ) N] :
     (M →ₗ[SmashProduct μ] N) ≃ₗ[R] equivariantLinearMaps R H A M N where

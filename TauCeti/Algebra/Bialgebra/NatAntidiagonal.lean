@@ -7,24 +7,30 @@ module
 
 public import Mathlib.RingTheory.TensorProduct.Maps
 public import TauCeti.Algebra.BigOperators.NatAntidiagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coalgebra laws on a family with antidiagonal coproduct
 
-Let `a : ℕ → A` be a family in an `R`-algebra, and let `Δ : A → A ⊗ A` and `ε : A → R` be algebra
-homomorphisms with `Δ(a n) = ∑_{i + j = n} a i ⊗ a j` and `ε(a n) = δ_{n0}`. This file checks the
-laws of a cocommutative coalgebra on every `a n`: coassociativity, the two counit laws and
-cocommutativity. When the `a n` generate `A` as an algebra, as the complete homogeneous or
+Let $`a : \mathbb{N} \to A` be a family in an $`R`-algebra, and let $`\Delta : A \to A \otimes A`
+and $`\varepsilon : A \to R` be algebra homomorphisms with
+$`\Delta(a n) = \sum_{i + j = n} a i \otimes a j` and $`\varepsilon(a n) = \delta_{n_0}`. This file
+checks the laws of a cocommutative coalgebra on every $`a(n)`: coassociativity, the two counit laws
+and cocommutativity. When the $`a(n)` generate $`A` as an algebra, as the complete homogeneous or
 elementary symmetric functions do, these pointwise identities are what a bialgebra built with
-`Bialgebra.ofAlgHom` needs, after the extensionality principle of `A`.
+{name (scope := "Mathlib.RingTheory.Bialgebra.Basic")}`Bialgebra.ofAlgHom` needs, after the
+extensionality principle of $`A`.
 
 ## Main results
 
-* `TauCeti.Bialgebra.coassoc_apply_of_comul_eq_sum_antidiagonal`: coassociativity on `a n`.
-* `TauCeti.Bialgebra.rTensor_counit_comul_apply_of_eq_sum_antidiagonal` and
-  `TauCeti.Bialgebra.lTensor_counit_comul_apply_of_eq_sum_antidiagonal`: the two counit laws on
-  `a n`.
-* `TauCeti.Bialgebra.comm_comul_apply_of_eq_sum_antidiagonal`: cocommutativity on `a n`.
+* {forward}`TauCeti.Bialgebra.coassoc_apply_of_comul_eq_sum_antidiagonal`: coassociativity on
+  $`a(n)`.
+* {forward}`TauCeti.Bialgebra.rTensor_counit_comul_apply_of_eq_sum_antidiagonal` and
+  {forward}`TauCeti.Bialgebra.lTensor_counit_comul_apply_of_eq_sum_antidiagonal`: the two counit
+  laws on $`a(n)`.
+* {forward}`TauCeti.Bialgebra.comm_comul_apply_of_eq_sum_antidiagonal`: cocommutativity on $`a(n)`.
 -/
 
 public section
@@ -36,9 +42,10 @@ namespace TauCeti.Bialgebra
 variable {R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
   {Δ : A →ₐ[R] A ⊗[R] A} {ε : A →ₐ[R] R} {a : ℕ → A}
 
-/-- **Coassociativity on a family with antidiagonal coproduct**: if
-`Δ(a n) = ∑_{i + j = n} a i ⊗ a j` for all `n`, then `(Δ ⊗ id) ∘ Δ` and `(id ⊗ Δ) ∘ Δ` agree on
-every `a n`, up to the associator. -/
+/-- *Coassociativity on a family with antidiagonal coproduct*: if
+$`\Delta(a n) = \sum_{i + j = n} a i \otimes a j` for all {lean}`n`, then
+$`(\Delta \otimes id) \circ \Delta` and $`(id \otimes \Delta) \circ \Delta` agree on every
+{lean}`a n`, up to the associator. -/
 theorem coassoc_apply_of_comul_eq_sum_antidiagonal
     (hΔ : ∀ n, Δ (a n) = ∑ p ∈ antidiagonal n, a p.1 ⊗ₜ[R] a p.2) (n : ℕ) :
     Algebra.TensorProduct.assoc R R R A A A (Algebra.TensorProduct.map Δ (.id R A) (Δ (a n))) =
@@ -48,9 +55,9 @@ theorem coassoc_apply_of_comul_eq_sum_antidiagonal
   exact Finset.Nat.sum_antidiagonal_sum_antidiagonal_fst _ fun i j k =>
     a i ⊗ₜ[R] (a j ⊗ₜ[R] a k)
 
-/-- **The left counit law on a family with antidiagonal coproduct**: if
-`Δ(a n) = ∑_{i + j = n} a i ⊗ a j` and `ε(a n) = δ_{n0}` for all `n`, then `(ε ⊗ id) ∘ Δ` sends
-`a n` to `1 ⊗ a n`. -/
+/-- *The left counit law on a family with antidiagonal coproduct*: if
+$`\Delta(a n) = \sum_{i + j = n} a i \otimes a j` and $`\varepsilon(a n) = \delta_{n_0}` for all
+{lean}`n`, then $`(\varepsilon \otimes id) \circ \Delta` sends {lean}`a n` to $`1 \otimes a n`. -/
 theorem rTensor_counit_comul_apply_of_eq_sum_antidiagonal
     (hΔ : ∀ n, Δ (a n) = ∑ p ∈ antidiagonal n, a p.1 ⊗ₜ[R] a p.2)
     (hε : ∀ n, ε (a n) = if n = 0 then 1 else 0) (n : ℕ) :
@@ -60,9 +67,9 @@ theorem rTensor_counit_comul_apply_of_eq_sum_antidiagonal
   · have hp1 : p.1 ≠ 0 := fun h => hne (Prod.ext h (by simpa [h] using (mem_antidiagonal.mp hp)))
     simp [hε, hp1]
 
-/-- **The right counit law on a family with antidiagonal coproduct**: if
-`Δ(a n) = ∑_{i + j = n} a i ⊗ a j` and `ε(a n) = δ_{n0}` for all `n`, then `(id ⊗ ε) ∘ Δ` sends
-`a n` to `a n ⊗ 1`. -/
+/-- *The right counit law on a family with antidiagonal coproduct*: if
+$`\Delta(a n) = \sum_{i + j = n} a i \otimes a j` and $`\varepsilon(a n) = \delta_{n_0}` for all
+{lean}`n`, then $`(id \otimes \varepsilon) \circ \Delta` sends {lean}`a n` to $`a n \otimes 1`. -/
 theorem lTensor_counit_comul_apply_of_eq_sum_antidiagonal
     (hΔ : ∀ n, Δ (a n) = ∑ p ∈ antidiagonal n, a p.1 ⊗ₜ[R] a p.2)
     (hε : ∀ n, ε (a n) = if n = 0 then 1 else 0) (n : ℕ) :
@@ -72,8 +79,9 @@ theorem lTensor_counit_comul_apply_of_eq_sum_antidiagonal
   · have hp2 : p.2 ≠ 0 := fun h => hne (Prod.ext (by simpa [h] using (mem_antidiagonal.mp hp)) h)
     simp [hε, hp2]
 
-/-- **Cocommutativity on a family with antidiagonal coproduct**: if
-`Δ(a n) = ∑_{i + j = n} a i ⊗ a j` for all `n`, then swapping the tensor factors fixes `Δ(a n)`. -/
+/-- *Cocommutativity on a family with antidiagonal coproduct*: if
+$`\Delta(a n) = \sum_{i + j = n} a i \otimes a j` for all {lean}`n`, then swapping the tensor
+factors fixes $`\Delta(a n)`. -/
 theorem comm_comul_apply_of_eq_sum_antidiagonal
     (hΔ : ∀ n, Δ (a n) = ∑ p ∈ antidiagonal n, a p.1 ⊗ₜ[R] a p.2) (n : ℕ) :
     Algebra.TensorProduct.comm R A A (Δ (a n)) = Δ (a n) := by

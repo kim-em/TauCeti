@@ -10,6 +10,8 @@ import TauCeti.Algebra.AlgebraicGroup.Center.Connected
 import TauCeti.Algebra.AlgebraicGroup.Center.Finite
 import TauCeti.Algebra.AlgebraicGroup.Center.Descent
 
+set_option doc.verso true
+
 /-!
 # The center of a semisimple group is finite
 
@@ -24,8 +26,8 @@ finiteness descends to the ground field.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21.
-* T. A. Springer, *Linear Algebraic Groups*, §8.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.
+* T. A. Springer, _Linear Algebraic Groups_, §8.1.
 -/
 
 public section

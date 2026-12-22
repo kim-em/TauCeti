@@ -9,6 +9,9 @@ public import TauCeti.Algebra.AlgebraicGroup.Derived.Series.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.Derived.Series.PointClosure
 public import TauCeti.Algebra.AlgebraicGroup.Smooth.GeometricallyReduced
 public import TauCeti.Algebra.AlgebraicGroup.Solvable.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solvability and termination of the derived series
@@ -22,37 +25,37 @@ derived series reach the identity at the same index. Thus the scheme-theoretic s
 exactly when the rational-point group is solvable. This applies in particular to reduced finite-type
 affine groups over algebraically closed fields.
 
-Over an arbitrary field `k`, the same comparison holds for a geometrically reduced finite-type
-affine group, with the group of points over an algebraic closure of `k` in place of the rational
+Over an arbitrary field $`k`, the same comparison holds for a geometrically reduced finite-type
+affine group, with the group of points over an algebraic closure of $`k` in place of the rational
 points: the derived series commutes with extension of the base field
-(`CommHopfAlgCat.derivedSeriesDefiningIdeal_baseChange_eq_augmentation_iff`), which reduces the
-statement to the algebraically closed case. So such a group has solvable geometric points exactly
-when its scheme-theoretic derived series terminates. This covers smooth groups over any field,
-and reduced finite-type groups over a perfect field
-(`TauCeti.instIsGeometricallyReducedOfPerfectField`).
+({name}`CommHopfAlgCat.derivedSeriesDefiningIdeal_baseChange_eq_augmentation_iff`), which reduces
+the statement to the algebraically closed case. So such a group has solvable geometric points
+exactly when its scheme-theoretic derived series terminates. This covers smooth groups over any
+field, and reduced finite-type groups over a perfect field
+({name (scope := "TauCeti.RingTheory.TensorProduct.Reduced")}`TauCeti.instIsGeometricallyReducedOfPerfectField`).
 
-Geometric reducedness cannot be dropped. In characteristic `p > 2` the kernel of the Frobenius
-endomorphism of `SL₂` has a single geometric point, while its scheme-theoretic derived subgroup
-is the whole kernel, as the Lie algebra `𝔰𝔩₂` is perfect.
+Geometric reducedness cannot be dropped. In characteristic $`p > 2` the kernel of the Frobenius
+endomorphism of $`\operatorname{SL}_2` has a single geometric point, while its scheme-theoretic
+derived subgroup is the whole kernel, as the Lie algebra $`\mathfrak{sl}_2` is perfect.
 
 ## Main results
 
-* `CommHopfAlgCat.derivedSeries_points_eq_bot_of_derivedSeriesDefiningIdeal_eq_augmentation`: if
-  the scheme-theoretic derived series reaches the identity at index `n`, so does the derived
+* {forward}`CommHopfAlgCat.derivedSeries_points_eq_bot_of_derivedSeriesDefiningIdeal_eq_augmentation`:
+  if the scheme-theoretic derived series reaches the identity at index $`n`, so does the derived
   series of every group of points.
-* `CommHopfAlgCat.derivedSeriesDefiningIdeal_eq_augmentation_iff_of_isGeometricallyReduced`: for a
-  geometrically reduced finite-type affine group over a field, the scheme-theoretic derived series
-  and the derived series of the geometric points reach the identity at the same index.
-* `iff_exists_derivedSeriesDefiningIdeal_eq_augmentation`, in the namespace
-  `TauCeti.geometricallySolvablePointsCommHopfAlgProperty`: such a group has solvable geometric
-  points exactly when its scheme-theoretic derived series terminates.
-* `iff_exists_derivedSeriesDefiningIdeal_eq_augmentation_of_smooth`, in the same namespace: the
-  same equivalence for a smooth affine group over any field.
+* {forward}`CommHopfAlgCat.derivedSeriesDefiningIdeal_eq_augmentation_iff_of_isGeometricallyReduced`:
+  for a geometrically reduced finite-type affine group over a field, the scheme-theoretic derived
+  series and the derived series of the geometric points reach the identity at the same index.
+* {forward (full := TauCeti.geometricallySolvablePointsCommHopfAlgProperty.iff_exists_derivedSeriesDefiningIdeal_eq_augmentation)}`iff_exists_derivedSeriesDefiningIdeal_eq_augmentation`,
+  in the namespace {name}`TauCeti.geometricallySolvablePointsCommHopfAlgProperty`: such a group has
+  solvable geometric points exactly when its scheme-theoretic derived series terminates.
+* {forward (full := TauCeti.geometricallySolvablePointsCommHopfAlgProperty.iff_exists_derivedSeriesDefiningIdeal_eq_augmentation_of_smooth)}`iff_exists_derivedSeriesDefiningIdeal_eq_augmentation_of_smooth`,
+  in the same namespace: the same equivalence for a smooth affine group over any field.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, §10.5.
-* J. S. Milne, *Algebraic Groups* (2017), §6d.
+* A. Borel, _Linear Algebraic Groups_, §10.5.
+* J. S. Milne, _Algebraic Groups_ (2017), §6d.
 -/
 
 public section
@@ -62,7 +65,7 @@ open scoped TensorProduct
 
 namespace CommHopfAlgCat
 
-/-- If the scheme-theoretic derived series reaches the identity at index `n`, then so does the
+/-- If the scheme-theoretic derived series reaches the identity at index {lean}`n`, then so does the
 derived series of the group of points over every commutative value algebra. No hypothesis on the
 affine group or on the base ring is needed. -/
 theorem derivedSeries_points_eq_bot_of_derivedSeriesDefiningIdeal_eq_augmentation

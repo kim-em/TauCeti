@@ -15,6 +15,8 @@ import TauCeti.Algebra.AlgebraicGroup.Solvable.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.Tangent.FiniteType
 
+set_option doc.verso true
+
 /-!
 # Solvable groups from solvable Lie algebras
 
@@ -37,11 +39,11 @@ is essential: finite groups in characteristic zero have zero Lie algebra.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 10, solvability and Lie algebras.
-* J. E. Humphreys, *Linear Algebraic Groups*, §13.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 10, solvability and Lie algebras.
+* J. E. Humphreys, _Linear Algebraic Groups_, §13.
 * The eigenline argument uses Mathlib's
-  `LieModule.exists_nontrivial_weightSpace_of_isSolvable`; integration of the eigenline uses
-  `Submodule.exists_subcomodule_iff_forall_differential_mem`.
+  {name}`LieModule.exists_nontrivial_weightSpace_of_isSolvable`; integration of the eigenline uses
+  {name}`Submodule.exists_subcomodule_iff_forall_differential_mem`.
 -/
 
 public section

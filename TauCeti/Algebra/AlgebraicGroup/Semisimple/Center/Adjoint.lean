@@ -9,22 +9,25 @@ public import TauCeti.Algebra.AlgebraicGroup.Semisimple.Center.RepresentableQuot
 public import TauCeti.Algebra.AlgebraicGroup.Adjoint.Basic
 import TauCeti.Algebra.AlgebraicGroup.Isogeny.FiniteCenter
 
+set_option doc.verso true
+
 /-!
 # The adjoint center quotient in characteristic zero
 
-The represented quotient of a semisimple affine group by its full scheme-theoretic center
-is adjoint in characteristic zero. Its semisimplicity and its presentation as the fppf
-center quotient are already established in `Semisimple.Center.RepresentableQuotient`.
-Here the inverse image of its finite center is a finite normal subgroup of the original
-connected group, hence central by Cartier's theorem and finite-normal-subgroup centrality.
-Since the quotient kills the entire original center, its own center is trivial.
+The represented quotient of a semisimple affine group by its full scheme-theoretic center is adjoint
+in characteristic zero. Its semisimplicity and its presentation as the fppf center quotient are
+already established in
+{module}`TauCeti.Algebra.AlgebraicGroup.Semisimple.Center.RepresentableQuotient`. Here the inverse
+image of its finite center is a finite normal subgroup of the original connected group, hence
+central by Cartier's theorem and finite-normal-subgroup centrality. Since the quotient kills the
+entire original center, its own center is trivial.
 
 This gives the adjoint form together with the existing canonical central-isogeny projection;
 it does not require a split torus or a choice of root datum.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21, adjoint groups and central isogenies.
+* J. S. Milne, _Algebraic Groups_ (2017), §21, adjoint groups and central isogenies.
 -/
 
 public section

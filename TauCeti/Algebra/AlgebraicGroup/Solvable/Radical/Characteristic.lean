@@ -6,33 +6,37 @@ Authors: Codex
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.Construction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # When the solvable radical is the whole group
 
-Let `H` be the coordinate Hopf algebra of a finite-type affine group over a field. The
-solvable radical of `H` is the whole represented group exactly when `H` itself is geometrically
+Let $`H` be the coordinate Hopf algebra of a finite-type affine group over a field. The
+solvable radical of $`H` is the whole represented group exactly when $`H` itself is geometrically
 connected, smooth, and has a solvable group of geometric points. In Hopf coordinates, the whole
 closed subgroup is cut out by the zero Hopf ideal, so this criterion says that
-`solvableRadicalDefiningIdeal H = ⊥`.
+$`\operatorname{solvableRadicalDefiningIdeal}(H) = \bot`.
 
 Applying the criterion to the solvable radical itself shows that the construction is idempotent:
-the solvable radical of `R(H)` is all of `R(H)`.
+the solvable radical of $`R(H)` is all of $`R(H)`.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.isSolvableRadicalCandidate_bot_iff`: the whole group is a
+* {forward}`TauCeti.HopfIdeal.isSolvableRadicalCandidate_bot_iff`: the whole group is a
   solvable-radical candidate exactly under the expected three conditions.
-* `TauCeti.FiniteTypeCommHopfAlgCat.solvableRadicalDefiningIdeal_eq_bot_iff`: the solvable
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.solvableRadicalDefiningIdeal_eq_bot_iff`: the solvable
   radical is the whole group exactly when the ambient group is connected, smooth, and solvable.
-* `TauCeti.FiniteTypeCommHopfAlgCat.solvableRadicalDefiningIdeal_solvableRadical_eq_bot`:
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.solvableRadicalDefiningIdeal_solvableRadical_eq_bot`:
   taking the solvable radical twice does not shrink it further.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 6.42 and Sections 6.45--6.46.
-* A. Borel, *Linear Algebraic Groups*, Section 11.21.
-* Formal template: `TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Characteristic`.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 6.42 and Sections 6.45--6.46.
+* A. Borel, _Linear Algebraic Groups_, Section 11.21.
+* Formal template:
+  {module -checked}`TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Characteristic`.
 
 This supplies the characteristic and idempotence API for the solvable-radical construction.
 -/

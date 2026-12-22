@@ -10,6 +10,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Symplectic.DiagonalTorus.Base
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.RootSubgroup.Basic
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Basic
 
+set_option doc.verso true
+
 /-!
 # Positive root subgroups of the symplectic isotropic flag subgroup
 
@@ -20,12 +22,12 @@ is a closed immersion. On algebra-valued points it gives the usual symplectic ro
 The construction reuses the flag subgroup's defining Hopf ideal and quotient coordinate
 algebra, together with the ambient symplectic root-coordinate maps. The factorization follows
 the formal template in
-`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.UpperTriangular.RootSubgroup`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.UpperTriangular.RootSubgroup`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §24.6.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §24.6.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
 -/
 
 public section

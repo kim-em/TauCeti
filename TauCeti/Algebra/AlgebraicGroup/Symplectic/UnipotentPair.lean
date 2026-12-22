@@ -13,6 +13,8 @@ import TauCeti.Algebra.AlgebraicGroup.Connected.Product
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Smooth.LieAlgebra
 import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Dominant
 
+set_option doc.verso true
+
 /-!
 # An unbalanced unipotent pair in a product of symplectic groups
 
@@ -25,7 +27,7 @@ pair is required at a rational point over the base field.
 
 ## References
 
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*,
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_,
   §2.7, Lemma 2.12 (the two-factor argument).
 -/
 
@@ -75,7 +77,7 @@ theorem _root_.BialgHom.derivationCompLieHom_prod_surjective_of_unbalanced_unipo
       by simpa only [hxb, GLSymplecticFin.toIsometryEquiv_toLinearEquiv] using
         g.tangentLieEquivSkewAdjoint_derivationCompLieHom_adDerivation x d⟩
 
-/-- **An unbalanced unipotent pair forces the full product.** Over a field of characteristic
+/-- *An unbalanced unipotent pair forces the full product.* Over a field of characteristic
 zero, let a closed subgroup of
 the square of the standard symplectic group project surjectively on geometric points
 to each factor. If the subgroup contains a rational point with

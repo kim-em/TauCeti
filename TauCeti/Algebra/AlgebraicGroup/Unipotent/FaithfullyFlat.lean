@@ -7,20 +7,23 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.FaithfullyFlatPoints
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unipotence under faithfully flat morphisms
 
-Let `f : H ⟶ K` be a finite-type faithfully flat morphism of commutative Hopf algebras over a
-field. Contravariantly, every algebraically closed point of `Spec H` lifts to a point of
-`Spec K`, so geometric unipotence descends from `K` to `H`.
+Let $`f : H \longrightarrow K` be a finite-type faithfully flat morphism of commutative Hopf
+algebras over a field. Contravariantly, every algebraically closed point of $`\operatorname{Spec} H`
+lifts to a point of $`\operatorname{Spec} K`, so geometric unipotence descends from $`K` to $`H`.
 
 Unipotence is preserved when a point is precomposed with a Hopf-algebra morphism. Point lifting
-along `f` therefore transfers geometric unipotence from its source affine group to its target.
+along $`f` therefore transfers geometric unipotence from its source affine group to its target.
 
 ## Main declaration
 
-* `TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty.of_faithfullyFlat`: geometric
+* {forward}`TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty.of_faithfullyFlat`: geometric
   unipotence descends along a finite-type faithfully flat coordinate morphism.
 
 ## References

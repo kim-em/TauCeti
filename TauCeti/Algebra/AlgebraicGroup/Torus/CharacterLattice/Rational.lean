@@ -9,29 +9,32 @@ public import TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.Character.Ration
 public import TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.GaloisModule
 public import TauCeti.Algebra.AlgebraicGroup.Torus.Characterization
 public import TauCeti.Algebra.AlgebraicGroup.Torus.Cocharacter.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Split tori and the Galois action on characters and cocharacters
 
-A torus over a field `k` is split exactly when the absolute Galois group acts trivially on its
+A torus over a field $`k` is split exactly when the absolute Galois group acts trivially on its
 character lattice, or equivalently on its cocharacter lattice. The character form follows from
 the diagonalizability criterion for groups of multiplicative type
-(`TauCeti.multiplicativeTypeCommHopfAlgProperty.groupLikeSpannedProperty_iff_forall_smul_eq`),
+({name}`TauCeti.multiplicativeTypeCommHopfAlgProperty.groupLikeSpannedProperty_iff_forall_smul_eq`),
 since a reduced connected diagonalizable group is a split torus. The cocharacter form uses the
 perfect, Galois-invariant pairing between characters and cocharacters of a torus.
 
 ## Main declarations
 
-* `TauCeti.torusCommHopfAlgProperty.splitTorusCommHopfAlgProperty_iff_forall_smul_eq`: a torus is
-  split exactly when the Galois action on its character lattice is trivial.
-* `TauCeti.TorusCommHopfAlgCat.forall_smul_cocharacter_eq_iff`: a Galois element fixes every
-  cocharacter of a torus exactly when it fixes every character.
-* `TauCeti.TorusCommHopfAlgCat.splitTorusCommHopfAlgProperty_iff_forall_smul_cocharacter_eq`: a
-  torus is split exactly when the Galois action on its cocharacter lattice is trivial.
+* {forward}`TauCeti.torusCommHopfAlgProperty.splitTorusCommHopfAlgProperty_iff_forall_smul_eq`: a
+  torus is split exactly when the Galois action on its character lattice is trivial.
+* {forward}`TauCeti.TorusCommHopfAlgCat.forall_smul_cocharacter_eq_iff`: a Galois element fixes
+  every cocharacter of a torus exactly when it fixes every character.
+* {forward}`TauCeti.TorusCommHopfAlgCat.splitTorusCommHopfAlgProperty_iff_forall_smul_cocharacter_eq`:
+  a torus is split exactly when the Galois action on its cocharacter lattice is trivial.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §12.g, Corollary 12.24.
+* J. S. Milne, _Algebraic Groups_ (2017), §12.g, Corollary 12.24.
 -/
 
 public section
@@ -44,8 +47,8 @@ namespace torusCommHopfAlgProperty
 
 variable {k : Type u} [Field k] {H : FiniteTypeCommHopfAlgCat.{u, u} k}
 
-/-- **A torus is split exactly when the absolute Galois group acts trivially on its character
-lattice.** This holds over every field. -/
+/-- *A torus is split exactly when the absolute Galois group acts trivially on its character
+lattice.* This holds over every field. -/
 theorem splitTorusCommHopfAlgProperty_iff_forall_smul_eq (hH : torusCommHopfAlgProperty k H) :
     splitTorusCommHopfAlgProperty k H ↔
       ∀ (σ : Field.absoluteGaloisGroup k) (χ : CommHopfAlgCat.geometricCharacterGroup H.obj),
@@ -86,8 +89,8 @@ theorem forall_smul_cocharacter_eq_iff (T : TorusCommHopfAlgCat k)
     MultiplicativeTypeCommHopfAlgCat.characterCocharacterPairing_galois_invariant _ σ _ f
   simpa only [LinearMap.toPerfPair_apply, hf, hσχ] using hP
 
-/-- **A torus is split exactly when the absolute Galois group acts trivially on its cocharacter
-lattice.** This holds over every field. -/
+/-- *A torus is split exactly when the absolute Galois group acts trivially on its cocharacter
+lattice.* This holds over every field. -/
 theorem splitTorusCommHopfAlgProperty_iff_forall_smul_cocharacter_eq (T : TorusCommHopfAlgCat k) :
     splitTorusCommHopfAlgProperty k T.obj ↔
       ∀ (σ : Field.absoluteGaloisGroup k) (f : MultiplicativeTypeCommHopfAlgCat.cocharacterLattice

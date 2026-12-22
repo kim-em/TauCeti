@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Yoneda
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.RootSubgroup.Basic
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.GraphAutomorphism
 
+set_option doc.verso true
+
 /-!
 # The represented type-A graph involution of the special linear group
 
@@ -19,16 +21,16 @@ These coordinate identities hold over the base ring itself, so they retain the s
 structure in positive characteristic and over nonreduced rings.
 
 The construction recovers the coordinate automorphism from the natural matrix involution
-using `TauCeti.CommHopfAlgCat.pointsFunctor`. It uses the determinant-one presentation of
-`SLₙ`, independently of a presentation by generators of a Kostant carrier.
+using {name}`TauCeti.CommHopfAlgCat.pointsFunctor`. It uses the determinant-one presentation of
+$`\operatorname{SL}_n`, independently of a presentation by generators of a Kostant carrier.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Chapter 12.
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* The matrix normalization is `Matrix.SpecialLinearGroup.typeAGraphAutomorphism`.
+* R. W. Carter, _Simple Groups of Lie Type_, Chapter 12.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* The matrix normalization is {name}`Matrix.SpecialLinearGroup.typeAGraphAutomorphism`.
   The represented construction follows the Yoneda approach of
-  `TauCeti.Algebra.AlgebraicGroup.GeneralLinear.GraphAutomorphism`.
+  {module -checked}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.GraphAutomorphism`.
 -/
 
 public section
@@ -67,7 +69,8 @@ private theorem typeAGraphPointsMulEquiv_natural
     pointsMulEquiv_mapValue, pointsMulEquiv_typeAGraphPointsMulEquiv]
   exact (Matrix.SpecialLinearGroup.map_typeAGraphAutomorphism r φ.toRingHom _).symm
 
-/-- The natural graph involution on the group-valued functor represented by `SL_{r+1}`. -/
+/-- The natural graph involution on the group-valued functor represented by
+$`\operatorname{SL}_{r+1}`. -/
 private noncomputable def typeAGraphPointsNatIso :
     HopfAlgebra.pointsFunctor (R := R) (H := coordinateHopfAlgebra R (r + 1)) ≅
       HopfAlgebra.pointsFunctor (R := R) (H := coordinateHopfAlgebra R (r + 1)) :=
@@ -78,7 +81,7 @@ private noncomputable def typeAGraphPointsNatIso :
     -- and postcomposition. The explicitly typed naturality theorem avoids unfolding them.
     exact typeAGraphPointsMulEquiv_natural R r φ.hom f)
 
-/-- The coordinate Hopf-algebra automorphism of `SL_{r+1}` induced by signed reverse
+/-- The coordinate Hopf-algebra automorphism of $`\operatorname{SL}_{r+1}` induced by signed reverse
 inverse transpose. It is defined over every commutative base ring. -/
 noncomputable def typeAGraphCoordinateIso :
     coordinateHopfAlgebra R (r + 1) ≅ coordinateHopfAlgebra R (r + 1) :=

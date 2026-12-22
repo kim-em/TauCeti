@@ -11,15 +11,18 @@ public import Mathlib.RingTheory.HopfAlgebra.TensorProduct
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Product
 public import TauCeti.GroupTheory.Solvable.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric solvability of affine groups
 
-For a commutative Hopf algebra `H` over a field `k`, this file records the geometric-points
-solvability condition: the convolution group of `AlgebraicClosure k`-valued points of `H` is a
-solvable abstract group. Smoothness and finite type are deliberately not built into this property;
-consumers must state them separately when interpreting it as the classical notion of a solvable
-algebraic group.
+For a commutative Hopf algebra $`H` over a field $`k`, this file records the geometric-points
+solvability condition: the convolution group of {name}`AlgebraicClosure` $`k`-valued points of $`H`
+is a solvable abstract group. Smoothness and finite type are deliberately not built into this
+property; consumers must state them separately when interpreting it as the classical notion of a
+solvable algebraic group.
 
 The property is invariant under coordinate-Hopf-algebra isomorphisms. It is preserved by closed
 subgroups, represented contravariantly by surjective coordinate morphisms, and a product has the
@@ -28,23 +31,23 @@ Lie--Kolchin theory and the construction of the solvable radical.
 
 ## Main declarations
 
-* `TauCeti.geometricallySolvablePointsCommHopfAlgProperty`: solvability of the geometric point
-  group.
-* `TauCeti.geometricallySolvablePointsCommHopfAlgProperty_of_isAlgClosed`: over an algebraically
-  closed field, solvability of rational points implies geometric solvability.
-* `TauCeti.geometricallySolvablePointsCommHopfAlgProperty.isSolvable`: geometric solvability
-  implies solvability of rational points.
-* `TauCeti.geometricallySolvablePointsCommHopfAlgProperty_of_isCocomm`: commutative affine
+* {forward}`TauCeti.geometricallySolvablePointsCommHopfAlgProperty`: solvability of the geometric
+  point group.
+* {forward}`TauCeti.geometricallySolvablePointsCommHopfAlgProperty_of_isAlgClosed`: over an
+  algebraically closed field, solvability of rational points implies geometric solvability.
+* {forward}`TauCeti.geometricallySolvablePointsCommHopfAlgProperty.isSolvable`: geometric
+  solvability implies solvability of rational points.
+* {forward}`TauCeti.geometricallySolvablePointsCommHopfAlgProperty_of_isCocomm`: commutative affine
   groups have solvable geometric points.
-* `TauCeti.geometricallySolvablePointsCommHopfAlgProperty_of_surjective`: closure under closed
-  subgroups.
-* `TauCeti.geometricallySolvablePointsCommHopfAlgProperty_tensorProduct_iff`: solvability of a
-  product is equivalent to solvability of both factors.
+* {forward}`TauCeti.geometricallySolvablePointsCommHopfAlgProperty_of_surjective`: closure under
+  closed subgroups.
+* {forward}`TauCeti.geometricallySolvablePointsCommHopfAlgProperty_tensorProduct_iff`: solvability
+  of a product is equivalent to solvability of both factors.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
 -/
 
 public section

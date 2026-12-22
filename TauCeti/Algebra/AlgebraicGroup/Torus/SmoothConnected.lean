@@ -10,6 +10,9 @@ public import TauCeti.Algebra.AlgebraicGroup.Smooth.GeometricallyReduced
 public import TauCeti.Algebra.AlgebraicGroup.Torus.Basic
 import TauCeti.Algebra.AlgebraicGroup.Connected.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.GeometricallyReduced.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness and connectedness of tori
@@ -20,15 +23,16 @@ affine group over a field implies smoothness, so every torus is smooth.
 
 ## Main declarations
 
-* `TauCeti.torusCommHopfAlgProperty.geometricallyConnected`: every torus is geometrically
+* {forward}`TauCeti.torusCommHopfAlgProperty.geometricallyConnected`: every torus is geometrically
   connected.
-* `TauCeti.torusCommHopfAlgProperty.geometricallyReduced`: every torus is geometrically reduced.
-* `TauCeti.torusCommHopfAlgProperty.smooth`: every torus is smooth.
+* {forward}`TauCeti.torusCommHopfAlgProperty.geometricallyReduced`: every torus is geometrically
+  reduced.
+* {forward}`TauCeti.torusCommHopfAlgProperty.smooth`: every torus is smooth.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Definitions 12.14 and 12.17.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 2.
+* J. S. Milne, _Algebraic Groups_ (2017), Definitions 12.14 and 12.17.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 2.
 -/
 
 public section
@@ -38,7 +42,7 @@ namespace TauCeti
 
 universe u
 
-/-- **Every torus over a field is geometrically connected.** -/
+/-- *Every torus over a field is geometrically connected.* -/
 @[grind →]
 theorem torusCommHopfAlgProperty.geometricallyConnected
     (k : Type u) [Field k] (H : FiniteTypeCommHopfAlgCat.{u, u} k)
@@ -54,7 +58,7 @@ theorem torusCommHopfAlgProperty.geometricallyConnected
     (DiagonalizableGroup.geometricallyConnected_coordinateRing
       (AlgebraicClosure k) (SplitTorus.characterGroup (ULift.{u} (Fin n))))
 
-/-- **Every torus over a field is geometrically reduced.** -/
+/-- *Every torus over a field is geometrically reduced.* -/
 @[grind →]
 theorem torusCommHopfAlgProperty.geometricallyReduced
     (k : Type u) [Field k] (H : FiniteTypeCommHopfAlgCat.{u, u} k)
@@ -70,7 +74,7 @@ theorem torusCommHopfAlgProperty.geometricallyReduced
     (DiagonalizableGroup.geometricallyReduced_coordinateRing
       (AlgebraicClosure k) (SplitTorus.characterGroup (ULift.{u} (Fin n))))
 
-/-- **Every torus over a field is smooth.** -/
+/-- *Every torus over a field is smooth.* -/
 @[grind →]
 theorem torusCommHopfAlgProperty.smooth
     (k : Type u) [Field k] (H : FiniteTypeCommHopfAlgCat.{u, u} k)

@@ -11,47 +11,53 @@ import Mathlib.RingTheory.Finiteness.Descent
 import TauCeti.LinearAlgebra.LinearMap.Ker
 import TauCeti.RingTheory.Finiteness.Descent
 import TauCeti.RingTheory.Flat.ProjectiveDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The contracted product of a torsor with a representation
 
-Let `H` be a commutative Hopf algebra over `R` and `G = Spec H`. Let `A` be a commutative
-`H`-comodule algebra and `B` an algebra that acts on `A` by coinvariants, so that
-`Q = Spec A → Spec B` is invariant under `G`. For an `H`-comodule `V`, that is, a representation
-of `G`, the tensor product `A ⊗[R] V` with the diagonal coaction is a relative Hopf module. Its
-coinvariants `(A ⊗[R] V)^{co H}` are the `B`-module of the **contracted product** `Q ×^G V`
-(`TauCeti.ComoduleAlgebra.contractedProduct`).
+Let $`H` be a commutative Hopf algebra over $`R` and $`G = \operatorname{Spec} H`. Let $`A` be a
+commutative $`H`-comodule algebra and $`B` an algebra that acts on $`A` by coinvariants, so that
+$`Q = \operatorname{Spec} A \to \operatorname{Spec} B` is invariant under $`G`. For an $`H`-comodule
+$`V`, that is, a representation of $`G`, the tensor product $`A \otimes_{R} V` with the diagonal
+coaction is a relative Hopf module. Its coinvariants $`(A \otimes_{R} V)^{co H}` are the $`B`-module
+of the *contracted product* $`Q \times^G V` ({forward}`TauCeti.ComoduleAlgebra.contractedProduct`).
 
-If `Q` is a `G`-torsor, that is, if `A` is faithfully flat over `B` and the Galois map of `A` is
-bijective, then the contracted product is a form of `V`: after the base change to `A` it becomes
-`A ⊗[R] V` (`TauCeti.ComoduleAlgebra.baseChangeContractedProductEquiv`). By faithfully flat descent
-the contracted product of a finite comodule is finite, and that of a finite projective comodule is
-finite projective. The contracted product is an exact functor on the short exact sequences that stay
-exact after tensoring with `A`, for instance on those with a projective quotient.
+If $`Q` is a $`G`-torsor, that is, if $`A` is faithfully flat over $`B` and the Galois map of $`A`
+is bijective, then the contracted product is a form of $`V`: after the base change to $`A` it
+becomes $`A \otimes_{R} V` ({forward}`TauCeti.ComoduleAlgebra.baseChangeContractedProductEquiv`). By
+faithfully flat descent the contracted product of a finite comodule is finite, and that of a finite
+projective comodule is finite projective. The contracted product is an exact functor on the short
+exact sequences that stay exact after tensoring with $`A`, for instance on those with a projective
+quotient.
 
 ## Main definitions
 
-* `TauCeti.ComoduleAlgebra.contractedProduct`: the `B`-module `(A ⊗[R] V)^{co H}`.
-* `TauCeti.ComoduleAlgebra.contractedProductMap`: its action on morphisms of comodules.
-* `TauCeti.ComoduleAlgebra.baseChangeContractedProductEquiv`: the isomorphism
-  `A ⊗[B] (A ⊗[R] V)^{co H} ≃ₗ[A] A ⊗[R] V` for a torsor.
+* {forward}`TauCeti.ComoduleAlgebra.contractedProduct`: the $`B`-module $`(A \otimes_{R} V)^{co H}`.
+* {forward}`TauCeti.ComoduleAlgebra.contractedProductMap`: its action on morphisms of comodules.
+* {forward}`TauCeti.ComoduleAlgebra.baseChangeContractedProductEquiv`: the isomorphism
+  $`A \otimes_{B} (A \otimes_{R} V)^{co H} \simeq_{A} A \otimes_{R} V`, $`A`-linear for a torsor.
 
 ## Main results
 
-* `TauCeti.ComoduleAlgebra.finite_contractedProduct` and
-  `TauCeti.ComoduleAlgebra.projective_contractedProduct`: the contracted product of a torsor with a
-  finite comodule is finite, and with a finite projective comodule it is finite projective.
-* `TauCeti.ComoduleAlgebra.contractedProductMap_injective`,
-  `TauCeti.ComoduleAlgebra.exact_contractedProductMap` and
-  `TauCeti.ComoduleAlgebra.contractedProductMap_surjective`: exactness of the contracted product.
+* {forward}`TauCeti.ComoduleAlgebra.finite_contractedProduct` and
+  {forward}`TauCeti.ComoduleAlgebra.projective_contractedProduct`: the contracted product of a
+  torsor with a finite comodule is finite, and with a finite projective comodule it is finite
+  projective.
+* {forward}`TauCeti.ComoduleAlgebra.contractedProductMap_injective`,
+  {forward}`TauCeti.ComoduleAlgebra.exact_contractedProductMap` and
+  {forward}`TauCeti.ComoduleAlgebra.contractedProductMap_surjective`: exactness of the contracted
+  product.
 
 ## References
 
-* P. Deligne and J. S. Milne, *Tannakian Categories*, in *Hodge Cycles, Motives, and Shimura
+* P. Deligne and J. S. Milne, _Tannakian Categories_, in *Hodge Cycles, Motives, and Shimura
   Varieties*, LNM 900, Springer, 1982, Theorem 3.2.
-* P. Scholze and J. Weinstein, *Berkeley Lectures on p-adic Geometry*, Annals of Mathematics
+* P. Scholze and J. Weinstein, _Berkeley Lectures on p-adic Geometry_, Annals of Mathematics
   Studies 207, 2020, Appendix to Lecture 19, Theorem 19.5.1.
-* S. Montgomery, *Hopf Algebras and Their Actions on Rings*, CBMS Regional Conference Series in
+* S. Montgomery, _Hopf Algebras and Their Actions on Rings_, CBMS Regional Conference Series in
   Mathematics 82, AMS, 1993, §8.5.
 -/
 
@@ -79,9 +85,10 @@ variable {R H A : Type*} (B V : Type*) {W X : Type*} [CommSemiring R] [Semiring 
   [AddCommMonoid X] [Module R X] [Comodule R H X]
   (hB : ∀ b : B, algebraMap B A b ∈ coinvariants R H A)
 
-/-- The **contracted product** of `Spec A` with the representation `V` of `Spec H`: the
-`B`-submodule `(A ⊗[R] V)^{co H}` of the coinvariants of `A ⊗[R] V` for the diagonal coaction, for
-an algebra `B` acting on `A` by coinvariants. -/
+/-- The *contracted product* of $`\operatorname{Spec} A` with the representation {lean}`V` of
+$`\operatorname{Spec} H`: the {lean}`B`-submodule $`(A \otimes_{R} V)^{co H}` of the coinvariants of
+$`A \otimes_{R} V` for the diagonal coaction, for an algebra {lean}`B` acting on {lean}`A` by
+coinvariants. -/
 noncomputable def contractedProduct : Submodule B (A ⊗[R] V) :=
   IsRelativeHopfModule.coinvariants (A := A) B (A ⊗[R] V) hB
 
@@ -93,8 +100,8 @@ theorem mem_contractedProduct {x : A ⊗[R] V} :
       Comodule.tensorCoact (R := R) (C := H) x = x ⊗ₜ (1 : H) := by
   rw [contractedProduct, IsRelativeHopfModule.mem_coinvariants, Comodule.tensor_coact]
 
-/-- A morphism of comodules `f : V → W` maps the contracted product with `V` to the contracted
-product with `W`. -/
+/-- A morphism of comodules $`f : V \to W` maps the contracted product with {lean}`V` to the
+contracted product with {lean}`W`. -/
 theorem lTensor_mem_contractedProduct (f : Comodule.Hom R H V W) {x : A ⊗[R] V}
     (hx : x ∈ contractedProduct B V hB) :
     f.toLinearMap.lTensor A x ∈ contractedProduct B W hB := by
@@ -104,8 +111,8 @@ theorem lTensor_mem_contractedProduct (f : Comodule.Hom R H V W) {x : A ⊗[R] V
     Comodule.Hom.id_toLinearMap] at h
   exact h.symm
 
-/-- The action of the contracted product on a morphism of comodules `f : V → W`, the restriction of
-`a ⊗ v ↦ a ⊗ f v`. -/
+/-- The action of the contracted product on a morphism of comodules $`f : V \to W`, the restriction
+of $`a \otimes v \mapsto a \otimes f v`. -/
 noncomputable def contractedProductMap (f : Comodule.Hom R H V W) :
     contractedProduct B V hB →ₗ[B] contractedProduct B W hB :=
   (TensorProduct.AlgebraTensorModule.lTensor B A f.toLinearMap).restrict
@@ -116,7 +123,7 @@ theorem coe_contractedProductMap (f : Comodule.Hom R H V W) (x : contractedProdu
     (contractedProductMap hB f x : A ⊗[R] W) = f.toLinearMap.lTensor A x :=
   (rfl)
 
-/-- The identity of `V` acts as the identity. -/
+/-- The identity of {lean}`V` acts as the identity. -/
 -- Simplify before `ComoduleCat.ofHom_id` rewrites the identity in categorical form.
 @[simp↓]
 theorem contractedProductMap_id :
@@ -133,8 +140,8 @@ theorem contractedProductMap_comp (g : Comodule.Hom R H W X) (f : Comodule.Hom R
   ext x
   simp [LinearMap.lTensor_comp_apply]
 
-/-- The contracted product preserves the injectivity of `f` when tensoring with `A` does, for
-instance when `A` is flat over `R` or `f` has a linear retraction. -/
+/-- The contracted product preserves the injectivity of {lean}`f` when tensoring with {lean}`A`
+does, for instance when {lean}`A` is flat over {lean}`R` or {lean}`f` has a linear retraction. -/
 theorem contractedProductMap_injective {f : Comodule.Hom R H V W}
     (hf : Function.Injective (f.toLinearMap.lTensor A)) :
     Function.Injective (contractedProductMap hB f) :=
@@ -157,9 +164,9 @@ section Flat
 variable [Module.Flat B A]
 
 variable (V) in
-/-- **The contracted product is a form of `V`.** If `A` is flat over `B` and the Galois map of `A`
-is bijective, then `a ⊗ x ↦ a • x` is an isomorphism from the base change of the contracted product
-to `A` onto `A ⊗[R] V`. -/
+/-- *The contracted product is a form of {lean}`V`.* If {lean}`A` is flat over {lean}`B` and the
+Galois map of {lean}`A` is bijective, then $`a \otimes x \mapsto a \cdot x` is an isomorphism from
+the base change of the contracted product to {lean}`A` onto $`A \otimes_{R} V`. -/
 noncomputable def baseChangeContractedProductEquiv
     (hβ : Function.Bijective (galoisMap B hB)) :
     A ⊗[B] contractedProduct B V hB ≃ₗ[A] A ⊗[R] V :=
@@ -171,9 +178,9 @@ theorem baseChangeContractedProductEquiv_tmul (hβ : Function.Bijective (galoisM
     baseChangeContractedProductEquiv V hβ (a ⊗ₜ x) = a • (x : A ⊗[R] V) :=
   IsRelativeHopfModule.baseChangeCoinvariantsEquiv_tmul hβ a x
 
-/-- The isomorphism `TauCeti.ComoduleAlgebra.baseChangeContractedProductEquiv` is natural in the
-comodule: it identifies the base change of `contractedProductMap hB f` with the base change of
-`f`. -/
+/-- The isomorphism {name}`TauCeti.ComoduleAlgebra.baseChangeContractedProductEquiv` is natural in
+the comodule: it identifies the base change of {lean}`contractedProductMap hB f` with the base
+change of {lean}`f`. -/
 theorem baseChangeContractedProductEquiv_comp_lTensor (hβ : Function.Bijective (galoisMap B hB))
     (f : Comodule.Hom R H V W) :
     (baseChangeContractedProductEquiv W hβ).toLinearMap ∘ₗ
@@ -183,8 +190,8 @@ theorem baseChangeContractedProductEquiv_comp_lTensor (hβ : Function.Bijective 
   ext x
   simp
 
-/-- The isomorphism `TauCeti.ComoduleAlgebra.baseChangeContractedProductEquiv` is natural in the
-comodule, on elements. -/
+/-- The isomorphism {name}`TauCeti.ComoduleAlgebra.baseChangeContractedProductEquiv` is natural in
+the comodule, on elements. -/
 theorem baseChangeContractedProductEquiv_lTensor (hβ : Function.Bijective (galoisMap B hB))
     (f : Comodule.Hom R H V W) (x : A ⊗[B] contractedProduct B V hB) :
     baseChangeContractedProductEquiv W hβ ((contractedProductMap hB f).lTensor A x) =
@@ -219,8 +226,9 @@ theorem projective_contractedProduct [Module.Finite R V] [Module.Projective R V]
   have : Module.Projective A (A ⊗[B] contractedProduct B V hB) := .of_equiv e.symm
   exact Module.Projective.of_projective_tensorProduct B _ A
 
-/-- The contracted product with a torsor preserves the surjectivity of `f` when tensoring with `A`
-does, in particular when `f` is surjective (`LinearMap.lTensor_surjective`). -/
+/-- The contracted product with a torsor preserves the surjectivity of {lean}`f` when tensoring with
+{lean}`A` does, in particular when {lean}`f` is surjective ({name}`LinearMap.lTensor_surjective`).
+-/
 theorem contractedProductMap_surjective (hβ : Function.Bijective (galoisMap B hB))
     {f : Comodule.Hom R H V W} (hf : Function.Surjective (f.toLinearMap.lTensor A)) :
     Function.Surjective (contractedProductMap hB f) := by
@@ -232,8 +240,8 @@ theorem contractedProductMap_surjective (hβ : Function.Bijective (galoisMap B h
   simpa only [Function.comp_def, baseChangeContractedProductEquiv_lTensor] using
     hf.comp (baseChangeContractedProductEquiv V hβ).surjective
 
-/-- The contracted product with a torsor preserves the exactness of `V → W → X` when tensoring with
-`A` does, for instance when `A` is flat over `R`. -/
+/-- The contracted product with a torsor preserves the exactness of $`V \to W \to X` when tensoring
+with {lean}`A` does, for instance when {lean}`A` is flat over {lean}`R`. -/
 theorem exact_contractedProductMap (hβ : Function.Bijective (galoisMap B hB))
     {f : Comodule.Hom R H V W} {g : Comodule.Hom R H W X}
     (h : Function.Exact (f.toLinearMap.lTensor A) (g.toLinearMap.lTensor A)) :
@@ -259,7 +267,7 @@ variable {R H A B V W X : Type*} [CommRing R] [CommSemiring H] [HopfAlgebra R H]
   {hB : ∀ b : B, algebraMap B A b ∈ coinvariants R H A}
 
 /-- The contracted product with a torsor is right exact: it preserves the exactness of
-`V → W → X → 0`. -/
+$`V \to W \to X \to 0`. -/
 theorem exact_contractedProductMap_of_surjective (hβ : Function.Bijective (galoisMap B hB))
     {f : Comodule.Hom R H V W} {g : Comodule.Hom R H W X} (hfg : Function.Exact f g)
     (hg : Function.Surjective g) :

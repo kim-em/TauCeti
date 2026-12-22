@@ -7,11 +7,14 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Center.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Semisimple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Central closed subgroups of semisimple affine groups
 
-Let `H` be the coordinate Hopf algebra of a semisimple affine group over a field `k`. This file
+Let $`H` be the coordinate Hopf algebra of a semisimple affine group over a field $`k`. This file
 proves that every smooth geometrically connected central closed subgroup of the geometric fibre
 is trivial.
 
@@ -28,14 +31,14 @@ constructed, no separate solvability argument is needed to show that it is trivi
 
 ## Main declarations
 
-* `TauCeti.semisimpleCommHopfAlgProperty.eq_augmentation_of_isCentral`: every smooth
+* {forward}`TauCeti.semisimpleCommHopfAlgProperty.eq_augmentation_of_isCentral`: every smooth
   geometrically connected central closed subgroup of a semisimple group's geometric fibre is
   trivial.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§21.10 and 21.15.
-* T. A. Springer, *Linear Algebraic Groups*, §8.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §§21.10 and 21.15.
+* T. A. Springer, _Linear Algebraic Groups_, §8.1.
 
 This is the central-subgroup triviality step used in proving that the centre of a semisimple group
 is finite and in constructing its adjoint form.
@@ -53,11 +56,11 @@ namespace semisimpleCommHopfAlgProperty
 
 variable {k : Type u} [Field k] {H : FiniteTypeCommHopfAlgCat.{u, u} k}
 
-/-- **A smooth geometrically connected central closed subgroup of a semisimple affine group's
-geometric fibre is trivial.**
+/-- *A smooth geometrically connected central closed subgroup of a semisimple affine group's
+geometric fibre is trivial.*
 
-The Hopf ideal `I` cuts out the subgroup contravariantly. Thus triviality is the equality of `I`
-with the augmentation ideal. Centrality supplies both normality and cocommutativity of the
+The Hopf ideal {lean}`I` cuts out the subgroup contravariantly. Thus triviality is the equality of
+{lean}`I` with the augmentation ideal. Centrality supplies both normality and cocommutativity of the
 quotient; the latter makes its geometric point group commutative and therefore solvable. -/
 theorem eq_augmentation_of_isCentral
     (hH : semisimpleCommHopfAlgProperty k H)

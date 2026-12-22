@@ -8,35 +8,39 @@ module
 public import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
 public import TauCeti.Algebra.Coalgebra.Subcoalgebra.GroupLike
 public import TauCeti.Algebra.Coalgebra.Subcoalgebra.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluation of the group-like monoid algebra
 
-For a bialgebra `H` over a commutative semiring `R`, Mathlib's
-`MonoidAlgebra.liftGroupLikeBialgHom` sends each basis element of `R[GroupLike R H]` to
-the corresponding group-like element of `H`. Its image is the span of the group-like
-elements, both as a module and as a coalgebra. It is injective exactly when these
-elements are linearly independent.
+For a bialgebra $`H` over a commutative semiring $`R`, Mathlib's
+{name}`MonoidAlgebra.liftGroupLikeBialgHom` sends each basis element of
+$`R[\operatorname{GroupLike}(R, H)]` to the corresponding group-like element of $`H`. Its image is
+the span of the group-like elements, both as a module and as a coalgebra. It is injective exactly
+when these elements are linearly independent.
 
-If the group-like elements are linearly independent and span `H`, evaluation gives
-a bialgebra equivalence. Linear independence is automatic when `R` is a commutative ring
-without zero divisors and `H` is torsion-free over `R`.
+If the group-like elements are linearly independent and span $`H`, evaluation gives
+a bialgebra equivalence. Linear independence is automatic when $`R` is a commutative ring
+without zero divisors and $`H` is torsion-free over $`R`.
 
 ## Main declarations
 
-* `GroupLike.liftGroupLikeBialgHom_single` and
-  `MonoidAlgebra.liftGroupLikeBialgHom_apply_eq_sum` describe evaluation on a single term
+* {forward}`GroupLike.liftGroupLikeBialgHom_single` and
+  {forward}`MonoidAlgebra.liftGroupLikeBialgHom_apply_eq_sum` describe evaluation on a single term
   and on an arbitrary finite linear combination.
-* `TauCeti.GroupLike.range_liftGroupLikeBialgHom` and
-  `TauCeti.GroupLike.map_top_liftGroupLikeBialgHom` identify the linear and coalgebra images.
-* `TauCeti.GroupLike.evaluationBialgEquivOfLinearIndependentOfSpanEqTop` gives the equivalence
-  from independence and spanning.
-* `TauCeti.GroupLike.evaluationBialgEquiv` specializes this equivalence to torsion-free
+* {forward}`TauCeti.GroupLike.range_liftGroupLikeBialgHom` and
+  {forward}`TauCeti.GroupLike.map_top_liftGroupLikeBialgHom` identify the linear and coalgebra
+  images.
+* {forward}`TauCeti.GroupLike.evaluationBialgEquivOfLinearIndependentOfSpanEqTop` gives the
+  equivalence from independence and spanning.
+* {forward}`TauCeti.GroupLike.evaluationBialgEquiv` specializes this equivalence to torsion-free
   bialgebras over commutative rings without zero divisors.
 
 ## References
 
-Over a domain, the independence statement extends Milne, *Algebraic Groups*, Proposition 4.23.
+Over a domain, the independence statement extends Milne, _Algebraic Groups_, Proposition 4.23.
 Reconstruction in the spanning case is the bialgebra form of Definition 12.7 and Theorem 12.8.
 -/
 

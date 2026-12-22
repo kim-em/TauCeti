@@ -15,19 +15,22 @@ import TauCeti.Algebra.Coalgebra.Comodule.Transport
 import TauCeti.Algebra.Coalgebra.Subcomodule.Induced
 import TauCeti.CategoryTheory.Comma.Over
 import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Kolchin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Embedding unipotent affine groups in upper-unitriangular groups
 
-Let `H` be a reduced finite-type commutative Hopf algebra over an algebraically closed field `k`.
-If every `k`-valued point of `H` is unipotent, Kolchin's common fixed vector theorem gives a
-nonzero fixed vector in every nonzero finite-dimensional `H`-comodule. Point separation promotes
-the pointwise fixed-vector equation to the comodule equation `v ↦ v ⊗ 1`. Induction on dimension
-then produces a basis in which the coefficient matrix is upper unitriangular.
+Let $`H` be a reduced finite-type commutative Hopf algebra over an algebraically closed field $`k`.
+If every $`k`-valued point of $`H` is unipotent, Kolchin's common fixed vector theorem gives a
+nonzero fixed vector in every nonzero finite-dimensional $`H`-comodule. Point separation promotes
+the pointwise fixed-vector equation to the comodule equation $`v \mapsto v \otimes 1`. Induction on
+dimension then produces a basis in which the coefficient matrix is upper unitriangular.
 
 Applying this to a faithful finite-dimensional subcomodule of the regular comodule gives a closed
-immersion of the represented affine group into some upper-unitriangular group `U_n`. The geometric
-unipotence property implies the required hypothesis on `k`-points by extension to the chosen
+immersion of the represented affine group into some upper-unitriangular group $`U_n`. The geometric
+unipotence property implies the required hypothesis on $`k`-points by extension to the chosen
 algebraic closure.
 
 Reducedness is explicit in this file because it is exactly the hypothesis used by point
@@ -35,25 +38,26 @@ separation.
 
 ## Main declarations
 
-* `TauCeti.Comodule.hasNonzeroFixedVector_of_forall_isNilpotent_endOfPoint_sub_one`: Kolchin's
-  theorem promoted from point actions to a comodule fixed vector.
-* `TauCeti.Comodule.exists_basis_coefficientMatrix_isUpperUnitriangular_of_forall_isUnipotentPoint`:
+* {forward}`TauCeti.Comodule.hasNonzeroFixedVector_of_forall_isNilpotent_endOfPoint_sub_one`:
+  Kolchin's theorem promoted from point actions to a comodule fixed vector.
+* {forward}`TauCeti.Comodule.exists_basis_coefficientMatrix_isUpperUnitriangular_of_forall_isUnipotentPoint`:
   every finite-dimensional comodule has an upper-unitriangular basis.
-* `TauCeti.Comodule.exists_coordinateBialgHom_surjective_of_forall_isUnipotentPoint`:
+* {forward}`TauCeti.Comodule.exists_coordinateBialgHom_surjective_of_forall_isUnipotentPoint`:
   an upper-unitriangular realization with surjective coordinate map in independent universes.
-* `iff_exists_isClosedImmersion_upperUnitriangularCoordinateGroupSchemeHom` in the
-  `TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty` namespace: the upper-unitriangular
-  embedding characterization.
-* `iff_exists_isClosedImmersion_upperUnitriangularGroupScheme` in that namespace: the represented
-  affine group is geometrically unipotent exactly when it embeds as a closed subgroup of some
-  `U_n`.
+* {forward (full := TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty.iff_exists_isClosedImmersion_upperUnitriangularCoordinateGroupSchemeHom)}`iff_exists_isClosedImmersion_upperUnitriangularCoordinateGroupSchemeHom`
+  in the {name}`TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty` namespace: the
+  upper-unitriangular embedding characterization.
+* {forward (full := TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty.iff_exists_isClosedImmersion_upperUnitriangularGroupScheme)}`iff_exists_isClosedImmersion_upperUnitriangularGroupScheme`
+  in that namespace: the represented affine group is geometrically unipotent exactly when it embeds
+  as a closed subgroup of some $`U_n`.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, Proposition 2.4.12: a subgroup of `GLₙ` consisting
-  of unipotent matrices is conjugate into `Uₙ`. A. Borel, *Linear Algebraic Groups*, §4.8 has the
-  same statement, with its Corollary the closed-subgroup form proved here.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, Proposition 2.4.12: a subgroup of
+  $`\operatorname{GL}_n` consisting of unipotent matrices is conjugate into $`U_n`. A. Borel,
+  _Linear Algebraic Groups_, §4.8 has the same statement, with its Corollary the closed-subgroup
+  form proved here.
 -/
 
 public section
@@ -242,7 +246,7 @@ theorem exists_isClosedImmersion_upperUnitriangularCoordinateGroupSchemeHom
     (forall_isUnipotentPoint hH)
 
 /-- A geometrically unipotent reduced finite-type affine group over an algebraically closed field
-embeds as a closed subgroup of some upper-unitriangular group `U_n`. -/
+embeds as a closed subgroup of some upper-unitriangular group $`U_n`. -/
 theorem exists_isClosedImmersion_upperUnitriangularGroupScheme
     [IsAlgClosed k] [Algebra.FiniteType k H] [IsReduced H]
     (hH : geometricallyUnipotentPointsCommHopfAlgProperty k (CommHopfAlgCat.of k H)) :
@@ -280,7 +284,7 @@ theorem of_isClosedImmersion_upperUnitriangularGroupScheme
       n k
 
 /-- A reduced finite-type affine group over an algebraically closed field is geometrically
-unipotent if and only if it embeds as a closed subgroup of some upper-unitriangular group `U_n`. -/
+unipotent if and only if it embeds as a closed subgroup of some upper-unitriangular group $`U_n`. -/
 theorem iff_exists_isClosedImmersion_upperUnitriangularGroupScheme
     [IsAlgClosed k] [Algebra.FiniteType k H] [IsReduced H] :
     geometricallyUnipotentPointsCommHopfAlgProperty k (CommHopfAlgCat.of k H) ↔
@@ -294,7 +298,7 @@ theorem iff_exists_isClosedImmersion_upperUnitriangularGroupScheme
 
 /-- A reduced finite-type affine group over an algebraically closed field has only unipotent
 points if and only if a finite-dimensional subcomodule of its regular comodule has an
-upper-unitriangular basis whose coordinate morphism is a closed immersion into `U_n`. -/
+upper-unitriangular basis whose coordinate morphism is a closed immersion into $`U_n`. -/
 theorem iff_exists_isClosedImmersion_upperUnitriangularCoordinateGroupSchemeHom
     [IsAlgClosed k] [Algebra.FiniteType k H] [IsReduced H] :
     geometricallyUnipotentPointsCommHopfAlgProperty k (CommHopfAlgCat.of k H) ↔

@@ -9,12 +9,14 @@ public import TauCeti.Algebra.MonoidAlgebra.Augmentation.Basic
 public import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
 import TauCeti.Algebra.MonoidAlgebra.MapDomain
 
+set_option doc.verso true
+
 /-!
 # The monoid-algebra counit is the coefficient sum
 
 This identifies the bialgebra counit with the augmentation used in the ideal-theoretic
 exactness of monoid algebras, and the bialgebra map induced by a monoid homomorphism with the
-ring map `MonoidAlgebra.mapDomainRingHom` appearing there. In particular, a surjective monoid
+ring map {name}`MonoidAlgebra.mapDomainRingHom` appearing there. In particular, a surjective monoid
 homomorphism induces a surjective bialgebra map of monoid algebras.
 -/
 
@@ -31,7 +33,7 @@ theorem counitAlgHom_toRingHom (R M : Type*) [CommSemiring R] [Monoid M] :
   apply MonoidAlgebra.ringHom_ext <;> intro <;> simp
 
 /-- The bialgebra map of monoid algebras induced by a monoid homomorphism is, as a ring
-homomorphism, `MonoidAlgebra.mapDomainRingHom`. -/
+homomorphism, {name}`MonoidAlgebra.mapDomainRingHom`. -/
 @[simp]
 theorem mapDomainBialgHom_toRingHom (R : Type*) {M N : Type*} [CommSemiring R] [Monoid M]
     [Monoid N] (f : M →* N) :

@@ -9,28 +9,31 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.Basi
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Normal.SubgroupWeights
 public import TauCeti.RingTheory.GradedAlgebra.HomogeneousLocalization.Basic
 public import Mathlib.RingTheory.HopfAlgebra.GroupLike
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semi-invariant projective orbit coordinates
 
 If a vector transforms through a character of a closed subgroup, its homogeneous orbit
-coordinates of degree `n` transform through the `n`th power of that character. Consequently
+coordinates of degree $`n` transform through the $`n`th power of that character. Consequently
 homogeneous fractions of degree zero are invariant under right multiplication by the subgroup.
 These are the local coordinate identities needed to descend projective orbit morphisms to
 homogeneous quotients. They apply to nonreduced subgroups and value algebras.
 
 ## Main results
 
-* `HopfIdeal.convMul_apply_orbitCoordinates_of_mem_weightSpace`: homogeneous orbit coordinates
-  transform by the corresponding power of the subgroup character.
-* `HopfIdeal.isUnit_convMul_apply_orbitCoordinates_iff`: right subgroup translation preserves
-  membership in a standard projective chart.
-* `HopfIdeal.awayLift_convMul_apply_orbitCoordinates_eq`: the two translated points give the same
-  map on the chart, including its nilpotent functions.
+* {forward (full := TauCeti.HopfIdeal.convMul_apply_orbitCoordinates_of_mem_weightSpace)}`HopfIdeal.convMul_apply_orbitCoordinates_of_mem_weightSpace`:
+  homogeneous orbit coordinates transform by the corresponding power of the subgroup character.
+* {forward (full := TauCeti.HopfIdeal.isUnit_convMul_apply_orbitCoordinates_iff)}`HopfIdeal.isUnit_convMul_apply_orbitCoordinates_iff`:
+  right subgroup translation preserves membership in a standard projective chart.
+* {forward (full := TauCeti.HopfIdeal.awayLift_convMul_apply_orbitCoordinates_eq)}`HopfIdeal.awayLift_convMul_apply_orbitCoordinates_eq`:
+  the two translated points give the same map on the chart, including its nilpotent functions.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.d–7.f.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.d–7.f.
 -/
 
 public section
@@ -46,8 +49,8 @@ variable {R : Type u} {H : Type v} {M : Type w}
 variable [CommRing R] [CommRing H] [HopfAlgebra R H]
 variable [AddCommMonoid M] [Module R M] [Comodule R H M]
 
-/-- Degree-`n` homogeneous orbit coordinates of a subgroup weight vector are right
-semi-invariants of character `χⁿ`. -/
+/-- Degree-{lean}`n` homogeneous orbit coordinates of a subgroup weight vector are right
+semi-invariants of character $`\chi^n`. -/
 theorem map_comul_orbitCoordinates_of_mem_weightSpace
     (I : HopfIdeal R H) (χ : GroupLike R (H ⧸ I.toIdeal))
     {m : M} (hm : m ∈ I.weightSpace M χ) {n : ℕ}
@@ -73,7 +76,7 @@ section Points
 variable {A : Type x} [CommSemiring A] [Algebra R A]
 
 /-- Right multiplication by a subgroup point rescales a homogeneous orbit coordinate of
-degree `n` by the `n`th power of the value of the subgroup character. -/
+degree {lean}`n` by the {lean}`n`th power of the value of the subgroup character. -/
 theorem convMul_apply_orbitCoordinates_of_mem_weightSpace
     (I : HopfIdeal R H) (χ : GroupLike R (H ⧸ I.toIdeal))
     {m : M} (hm : m ∈ I.weightSpace M χ)

@@ -11,6 +11,8 @@ import TauCeti.Algebra.AlgebraicGroup.Connected.Product
 import TauCeti.Algebra.AlgebraicGroup.Smooth.Product
 import TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.Isomorphism
 
+set_option doc.verso true
+
 /-!
 # Products of semisimple affine groups
 
@@ -19,14 +21,15 @@ Smoothness and geometric connectedness are stable under products. After extendin
 to an algebraic closure, the solvable radical of each factor is trivial; the direct-product
 radical calculation therefore gives semisimplicity of the product.
 
-This permits semisimple factors to be assembled without restrictions on the characteristic
-or on splitting over the ground field. The proof uses the geometric radical criterion from
-`Solvable.Radical.Semisimple` and the base-change tensor comparison from `FiniteType.BaseChange`.
+This permits semisimple factors to be assembled without restrictions on the characteristic or on
+splitting over the ground field. The proof uses the geometric radical criterion from
+{module}`TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.Semisimple` and the base-change tensor
+comparison from {module}`TauCeti.Algebra.AlgebraicGroup.FiniteType.BaseChange`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 21.
-* T. A. Springer, *Linear Algebraic Groups*, Chapter 8.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 21.
+* T. A. Springer, _Linear Algebraic Groups_, Chapter 8.
 -/
 
 public section

@@ -9,13 +9,15 @@ public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Adjoint.Centralizer.Bas
 public import TauCeti.Algebra.Lie.Killing.JordanDecomposition.Centralizer
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Separation
 
+set_option doc.verso true
+
 /-!
 # Scheme centralizers and internal Jordan decomposition
 
 For a finite-type affine group in characteristic zero whose Lie algebra has nondegenerate
 Killing form, the centralizer of an element is the scheme-theoretic intersection of the
 centralizers of its internal nilpotent and semisimple parts. We prove equality of the defining
-Hopf ideals, not only equality of `k`-points. Consequently the comparison holds on points
+Hopf ideals, not only equality of $`k`-points. Consequently the comparison holds on points
 valued in arbitrary commutative algebras, including nonreduced ones.
 
 The proof uses equivariance of the internal Jordan decomposition for the actual adjoint point
@@ -24,8 +26,8 @@ separate their defining ideals.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §15.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §5.4.
+* J. E. Humphreys, _Linear Algebraic Groups_, §15.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §5.4.
 -/
 
 public section

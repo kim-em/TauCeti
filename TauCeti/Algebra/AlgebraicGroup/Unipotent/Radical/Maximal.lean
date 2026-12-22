@@ -7,28 +7,31 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Product.Maximal
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximal-dimensional unipotent-radical candidates
 
-Let `H` be the coordinate Hopf algebra of a finite-type affine group over a field. The existing
-maximal-dimension construction chooses a connected normal smooth unipotent closed subgroup `U`
+Let $`H` be the coordinate Hopf algebra of a finite-type affine group over a field. The existing
+maximal-dimension construction chooses a connected normal smooth unipotent closed subgroup $`U`
 whose Lie dimension is at least that of every other such subgroup. The existing product theorem
-shows that the scheme-theoretic product `UV` is another candidate containing both `U` and `V`.
+shows that the scheme-theoretic product $`UV` is another candidate containing both $`U` and $`V`.
 
 The general maximal-dimension theorem for product-closed families now applies: smoothness and
-connectedness upgrade equality of tangent-space dimensions to `UV = U`. Consequently `U`
+connectedness upgrade equality of tangent-space dimensions to $`UV = U`. Consequently $`U`
 contains every candidate.
 
 ## Main declaration
 
-* `TauCeti.HopfIdeal.IsUnipotentRadicalCandidate.le_of_finrank_maximal`: a
+* {forward}`TauCeti.HopfIdeal.IsUnipotentRadicalCandidate.le_of_finrank_maximal`: a
   maximal-dimensional unipotent-radical candidate is the greatest candidate.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 6.42 and Sections 5.a, 6.a, 10.a.
-* A. Borel, *Linear Algebraic Groups*, Section 11.21.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 6.42 and Sections 5.a, 6.a, 10.a.
+* A. Borel, _Linear Algebraic Groups_, Section 11.21.
 
 This supplies the maximal-dimension step for the unipotent radical. The shared argument also
 supplies the corresponding comparison step for the solvable radical.
@@ -49,8 +52,8 @@ variable {H : FiniteTypeCommHopfAlgCat.{u, u} k} {I J : HopfIdeal k H}
 
 /-- A maximal-dimensional unipotent-radical candidate is the greatest candidate.
 
-The order on Hopf ideals reverses inclusion of the represented closed subgroups: `I ≤ J` says
-that the subgroup defined by `I` contains the subgroup defined by `J`. -/
+The order on Hopf ideals reverses inclusion of the represented closed subgroups: $`I \le J` says
+that the subgroup defined by {lean}`I` contains the subgroup defined by {lean}`J`. -/
 theorem le_of_finrank_maximal
     (hI : IsUnipotentRadicalCandidate H I)
     (hmax : ∀ K : HopfIdeal k H, IsUnipotentRadicalCandidate H K →

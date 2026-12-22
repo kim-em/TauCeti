@@ -10,53 +10,62 @@ public import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
 public import Mathlib.RingTheory.GradedAlgebra.Basic
 public import TauCeti.Algebra.Bialgebra.ComoduleAlgebra.HopfModule
 public import TauCeti.Algebra.Coalgebra.Comodule.MonoidAlgebra.Additive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comodule algebras over an additive monoid algebra are graded algebras
 
-Let `ι` be an additive monoid and `R[ι] = AddMonoidAlgebra R ι` its monoid algebra, a bialgebra in
-which every `single i 1` is group-like. A right `R[ι]`-comodule is the same as an `ι`-graded
-module (`TauCeti.Comodule.addMonoidAlgebraEquiv`). This file adds the multiplicative structure:
+Let $`\iota` be an additive monoid and $`R[\iota] =` {name}`AddMonoidAlgebra` $`R` $`\iota` its
+monoid algebra, a bialgebra in which every {name}`AddMonoidAlgebra.single` $`i` $`1` is group-like.
+A right $`R[\iota]`-comodule is the same as an $`\iota`-graded module
+({name}`TauCeti.Comodule.addMonoidAlgebraEquiv`). This file adds the multiplicative structure:
 
-* a coaction of `R[ι]` on an `R`-algebra `A` is multiplicative and unital exactly when its weight
-  submodules form a graded monoid, so comodule algebra structures on `A` over `R[ι]` are the
-  gradings of `A` as an `R`-algebra (`TauCeti.ComoduleAlgebra.addMonoidAlgebraEquiv`);
-* given such a comodule algebra, an `A`-module `M` with a coaction of `R[ι]` is a relative Hopf
-  module exactly when the weight submodules of `M` are compatible with those of `A`
-  (`TauCeti.Comodule.isRelativeHopfModule_iff_gradedSMul`), so relative Hopf module structures
-  on `M` over a graded algebra `(A, 𝒜)` are the gradings of `M` compatible with `𝒜`
-  (`TauCeti.GradedAlgebra.relativeHopfModuleEquiv`).
+* a coaction of $`R[\iota]` on an $`R`-algebra $`A` is multiplicative and unital exactly when its
+  weight submodules form a graded monoid, so comodule algebra structures on $`A` over $`R[\iota]`
+  are the gradings of $`A` as an $`R`-algebra
+  ({forward}`TauCeti.ComoduleAlgebra.addMonoidAlgebraEquiv`);
+* given such a comodule algebra, an $`A`-module $`M` with a coaction of $`R[\iota]` is a relative
+  Hopf module exactly when the weight submodules of $`M` are compatible with those of $`A`
+  ({forward}`TauCeti.Comodule.isRelativeHopfModule_iff_gradedSMul`), so relative Hopf module
+  structures on $`M` over a graded algebra $`(A, \mathcal{A})` are the gradings of $`M` compatible
+  with $`\mathcal{A}` ({forward}`TauCeti.GradedAlgebra.relativeHopfModuleEquiv`).
 
-For `ι = ℤ`, `R[ℤ]` is the Laurent polynomial ring `R[T;T⁻¹]`, the coordinate Hopf algebra of the
-multiplicative group `𝔾_m`. In the standard dictionary, which is not formalized here, a comodule
-algebra over `R[ℤ]` is an action of `𝔾_m` on `Spec A`, with `A_d` the functions `a` satisfying
-`a(t · x) = tᵈ a(x)`, and relative Hopf modules model `𝔾_m`-equivariant quasi-coherent sheaves on
-`Spec A`. The results here are the algebraic statements: comodule algebras are gradings, and
-relative Hopf modules are compatible gradings. The consequence for `M = A` over a connected
-spectrum is in `TauCeti.Algebra.Bialgebra.ComoduleAlgebra.Grading.Connected`.
+For $`\iota = \mathbb{Z}`, $`R[\mathbb{Z}]` is the Laurent polynomial ring $`R[T;T^{-1}]`, the
+coordinate Hopf algebra of the multiplicative group $`\mathbb{G}_m`. In the standard dictionary,
+which is not formalized here, a comodule algebra over $`R[\mathbb{Z}]` is an action of
+$`\mathbb{G}_m` on $`\operatorname{Spec} A`, with $`A_d` the functions $`a` satisfying
+$`a(t \cdot x) = t^d a(x)`, and relative Hopf modules model $`\mathbb{G}_m`-equivariant
+quasi-coherent sheaves on $`\operatorname{Spec} A`. The results here are the algebraic statements:
+comodule algebras are gradings, and relative Hopf modules are compatible gradings. The consequence
+for $`M = A` over a connected spectrum is in
+{module -checked}`TauCeti.Algebra.Bialgebra.ComoduleAlgebra.Grading.Connected`.
 
 ## Main definitions
 
-* `TauCeti.GradedAlgebra.comoduleAlgebra 𝒜`: the comodule algebra structure of a graded algebra,
-  in which `a ∈ 𝒜 i` coacts as `a ↦ a ⊗ single i 1`.
-* `TauCeti.ComoduleAlgebra.gradedAlgebra`: the grading of a comodule algebra over `R[ι]` by its
-  weight submodules.
-* `TauCeti.ComoduleAlgebra.addMonoidAlgebraEquiv`: comodule algebra structures on `A` over
-  `R[ι]` are the internal gradings of `A` making it a graded monoid.
-* `TauCeti.GradedAlgebra.relativeHopfModuleEquiv`: relative Hopf module structures on `M` over
-  `(A, comoduleAlgebra 𝒜)` are the internal gradings of `M` compatible with `𝒜`.
+* {forward}`TauCeti.GradedAlgebra.comoduleAlgebra` 𝒜: the comodule algebra structure of a graded
+  algebra, in which $`a \in \mathcal{A} i` coacts as
+  $`a \mapsto a \otimes \operatorname{single}(i, 1)`.
+* {forward}`TauCeti.ComoduleAlgebra.gradedAlgebra`: the grading of a comodule algebra over
+  $`R[\iota]` by its weight submodules.
+* {forward}`TauCeti.ComoduleAlgebra.addMonoidAlgebraEquiv`: comodule algebra structures on $`A` over
+  $`R[\iota]` are the internal gradings of $`A` making it a graded monoid.
+* {forward}`TauCeti.GradedAlgebra.relativeHopfModuleEquiv`: relative Hopf module structures on $`M`
+  over $`(A, \operatorname{comoduleAlgebra}(\mathcal{A}))` are the internal gradings of $`M`
+  compatible with $`\mathcal{A}`.
 
 ## Main results
 
-* `TauCeti.Comodule.isRightComoduleAlgebra_iff_gradedMonoid`: a coaction of `R[ι]` on `A` is
-  multiplicative and unital iff its weight submodules form a graded monoid.
-* `TauCeti.Comodule.isRelativeHopfModule_iff_gradedSMul`: an `A`-module with a coaction of
-  `R[ι]` is a relative Hopf module iff its weight submodules are compatible with those of `A`.
+* {forward}`TauCeti.Comodule.isRightComoduleAlgebra_iff_gradedMonoid`: a coaction of $`R[\iota]` on
+  $`A` is multiplicative and unital iff its weight submodules form a graded monoid.
+* {forward}`TauCeti.Comodule.isRelativeHopfModule_iff_gradedSMul`: an $`A`-module with a coaction of
+  $`R[\iota]` is a relative Hopf module iff its weight submodules are compatible with those of $`A`.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.11.
-* S. Montgomery, *Hopf Algebras and Their Actions on Rings*, CBMS Regional Conference Series in
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.11.
+* S. Montgomery, _Hopf Algebras and Their Actions on Rings_, CBMS Regional Conference Series in
   Mathematics 82, AMS, 1993, §4.1 and §8.5.
 -/
 
@@ -71,7 +80,7 @@ variable {R ι A : Type*} [CommSemiring R] [AddMonoid ι] [Semiring A] [Algebra 
 namespace Comodule
 
 omit [AddMonoid ι] in
-/-- To prove a property of every element of a comodule over `R[ι]` that is preserved by sums,
+/-- To prove a property of every element of a comodule over $`R[\iota]` that is preserved by sums,
 it suffices to prove it on the weight submodules. -/
 private theorem addWeightSpace_induction {V : Type*} [AddCommMonoid V] [Module R V]
     [Comodule R (AddMonoidAlgebra R ι) V] {P : V → Prop} (zero : P 0)
@@ -80,15 +89,16 @@ private theorem addWeightSpace_induction {V : Type*} [AddCommMonoid V] [Module R
   Submodule.iSup_induction (addWeightSpace R ι V) (motive := P)
     (by simp [iSup_addWeightSpace_eq_top]) mem zero add
 
-/-- The product of two weight vectors: in `A ⊗ R[ι]`, `(a ⊗ single i 1) (b ⊗ single j 1)` is
-`a b ⊗ single (i + j) 1`. -/
+/-- The product of two weight vectors: in $`A \otimes R[\iota]`,
+$`(a \otimes \operatorname{single}(i, 1))(b \otimes \operatorname{single}(j, 1))` is
+$`a b \otimes \operatorname{single}(i + j, 1)`. -/
 private theorem tmul_single_mul_tmul_single (a b : A) (i j : ι) :
     (a ⊗ₜ[R] AddMonoidAlgebra.single i (1 : R)) * (b ⊗ₜ[R] AddMonoidAlgebra.single j (1 : R)) =
       (a * b) ⊗ₜ[R] AddMonoidAlgebra.single (i + j) (1 : R) := by
   simp [Algebra.TensorProduct.tmul_mul_tmul, AddMonoidAlgebra.single_mul_single]
 
-/-- **A coaction of `R[ι]` on an algebra is multiplicative and unital exactly when its weight
-submodules form a graded monoid.** -/
+/-- *A coaction of $`R[\iota]` on an algebra is multiplicative and unital exactly when its weight
+submodules form a graded monoid.* -/
 theorem isRightComoduleAlgebra_iff_gradedMonoid (ρ : Comodule R (AddMonoidAlgebra R ι) A) :
     IsRightComoduleAlgebra ρ ↔ (letI := ρ; SetLike.GradedMonoid (addWeightSpace R ι A)) := by
   let := ρ
@@ -113,8 +123,9 @@ theorem isRightComoduleAlgebra_iff_gradedMonoid (ρ : Comodule R (AddMonoidAlgeb
 
 variable {M : Type*} [AddCommMonoid M] [Module R M] [Module A M] [IsScalarTower R A M]
 
-/-- **An `A`-module with a coaction of `R[ι]` is a relative Hopf module exactly when its weight
-submodules are compatible with those of `A`**: `a ∈ A_i` and `m ∈ M_j` give `a • m ∈ M_{i+j}`. -/
+/-- *An {lean}`A`-module with a coaction of $`R[\iota]` is a relative Hopf module exactly when its
+weight submodules are compatible with those of {lean}`A`*: $`a \in A_i` and $`m \in M_j` give
+$`a \cdot m \in M_{i+j}`. -/
 theorem isRelativeHopfModule_iff_gradedSMul [ComoduleAlgebra R (AddMonoidAlgebra R ι) A]
     [Comodule R (AddMonoidAlgebra R ι) M] :
     IsRelativeHopfModule R (AddMonoidAlgebra R ι) A M ↔
@@ -151,13 +162,13 @@ end Comodule
 
 namespace ComoduleAlgebra
 
-/-- The weight submodules of a comodule algebra over `R[ι]` form a graded monoid. -/
+/-- The weight submodules of a comodule algebra over $`R[\iota]` form a graded monoid. -/
 instance gradedMonoid_addWeightSpace [ComoduleAlgebra R (AddMonoidAlgebra R ι) A] :
     SetLike.GradedMonoid (Comodule.addWeightSpace R ι A) :=
   (Comodule.isRightComoduleAlgebra_iff_gradedMonoid _).mp isRightComoduleAlgebra
 
-/-- The weight submodules of a relative Hopf module over `R[ι]` are compatible with those of the
-comodule algebra. -/
+/-- The weight submodules of a relative Hopf module over $`R[\iota]` are compatible with those of
+the comodule algebra. -/
 instance gradedSMul_addWeightSpace {M : Type*} [AddCommMonoid M] [Module R M] [Module A M]
     [IsScalarTower R A M] [ComoduleAlgebra R (AddMonoidAlgebra R ι) A]
     [Comodule R (AddMonoidAlgebra R ι) M] [IsRelativeHopfModule R (AddMonoidAlgebra R ι) A M] :
@@ -166,18 +177,20 @@ instance gradedSMul_addWeightSpace {M : Type*} [AddCommMonoid M] [Module R M] [M
 
 variable [DecidableEq ι]
 
-/-- **A comodule algebra over `R[ι]` is graded by its weight submodules.** For `ι = ℤ`, an action
-of `𝔾_m` on `Spec A` makes `A` a `ℤ`-graded algebra. -/
+/-- *A comodule algebra over $`R[\iota]` is graded by its weight submodules.* For
+$`\iota = \mathbb{Z}`, an action of $`\mathbb{G}_m` on $`\operatorname{Spec} A` makes {lean}`A` a
+$`\mathbb{Z}`-graded algebra. -/
 @[instance_reducible]
 noncomputable def gradedAlgebra [ComoduleAlgebra R (AddMonoidAlgebra R ι) A] :
     GradedAlgebra (Comodule.addWeightSpace R ι A) :=
   { (Comodule.isInternal_addWeightSpace R ι A).chooseDecomposition with }
 
 variable (R ι A) in
-/-- **Comodule algebras over `R[ι]` are `ι`-graded algebras.** Comodule algebra structures on
-`A` over `R[ι]` correspond, by taking weight submodules, to the internal decompositions of `A`
-indexed by `ι` that make it a graded monoid. For `ι = ℤ`, actions of `𝔾_m` on `Spec A` are
-`ℤ`-gradings of `A`. -/
+/-- *Comodule algebras over $`R[\iota]` are {lean}`ι`-graded algebras.* Comodule algebra structures
+on {lean}`A` over $`R[\iota]` correspond, by taking weight submodules, to the internal
+decompositions of {lean}`A` indexed by {lean}`ι` that make it a graded monoid. For
+$`\iota = \mathbb{Z}`, actions of $`\mathbb{G}_m` on $`\operatorname{Spec} A` are
+$`\mathbb{Z}`-gradings of {lean}`A`. -/
 noncomputable def addMonoidAlgebraEquiv :
     ComoduleAlgebra R (AddMonoidAlgebra R ι) A ≃
       {𝒜 : ι → Submodule R A // DirectSum.IsInternal 𝒜 ∧ SetLike.GradedMonoid 𝒜} :=
@@ -210,9 +223,10 @@ namespace GradedAlgebra
 
 variable [DecidableEq ι] (𝒜 : ι → Submodule R A) [GradedAlgebra 𝒜]
 
-/-- **The comodule algebra structure of a graded algebra**: `a ∈ 𝒜 i` coacts as
-`a ↦ a ⊗ single i 1`. For `ι = ℤ`, this is the action of `𝔾_m` on `Spec A` in which `t` acts on
-the functions of degree `d` by `tᵈ`. -/
+/-- *The comodule algebra structure of a graded algebra*: $`a \in \mathcal{A} i` coacts as
+$`a \mapsto a \otimes \operatorname{single}(i, 1)`. For $`\iota = \mathbb{Z}`, this is the action of
+$`\mathbb{G}_m` on $`\operatorname{Spec} A` in which $`t` acts on the functions of degree $`d` by
+$`t^d`. -/
 @[instance_reducible]
 noncomputable def comoduleAlgebra : ComoduleAlgebra R (AddMonoidAlgebra R ι) A :=
   IsRightComoduleAlgebra.toComoduleAlgebra
@@ -230,15 +244,17 @@ theorem toComodule_comoduleAlgebra :
   IsRightComoduleAlgebra.toComoduleAlgebra_toComodule _
 
 /-- The comodule algebra attached to the grading of a graded algebra by
-`TauCeti.ComoduleAlgebra.addMonoidAlgebraEquiv` is `TauCeti.GradedAlgebra.comoduleAlgebra`. -/
+{name}`TauCeti.ComoduleAlgebra.addMonoidAlgebraEquiv` is
+{name}`TauCeti.GradedAlgebra.comoduleAlgebra`. -/
 theorem addMonoidAlgebraEquiv_symm_eq_comoduleAlgebra :
     (ComoduleAlgebra.addMonoidAlgebraEquiv R ι A).symm
         ⟨𝒜, DirectSum.Decomposition.isInternal 𝒜, inferInstance⟩ = comoduleAlgebra 𝒜 :=
   ComoduleAlgebra.ext <| by
     rw [ComoduleAlgebra.toComodule_addMonoidAlgebraEquiv_symm_apply, toComodule_comoduleAlgebra]
 
-/-- The coaction of a homogeneous element of degree `i` is `a ↦ a ⊗ single i 1`.
-Supply the degree explicitly when rewriting: the coaction of zero does not determine it. -/
+/-- The coaction of a homogeneous element of degree {lean}`i` is
+$`a \mapsto a \otimes \operatorname{single}(i, 1)`. Supply the degree explicitly when rewriting: the
+coaction of zero does not determine it. -/
 theorem coact_comoduleAlgebra_of_mem {i : ι} {a : A} (ha : a ∈ 𝒜 i) :
     letI := comoduleAlgebra 𝒜
     Comodule.coact (R := R) (C := AddMonoidAlgebra R ι) a =
@@ -256,12 +272,14 @@ theorem addWeightSpace_comoduleAlgebra (i : ι) :
 
 variable (M : Type*) [AddCommMonoid M] [Module R M] [Module A M] [IsScalarTower R A M]
 
-/-- **Relative Hopf modules over a graded algebra are compatibly graded modules.** Over the
-comodule algebra of a graded algebra `(A, 𝒜)`, relative Hopf module structures on the `A`-module
-`M` correspond, by taking weight submodules, to the internal gradings `ℳ` of `M` with
-`𝒜 i • ℳ j ⊆ ℳ (i + j)`. For `ι = ℤ` and `M = A`, the relative Hopf module structures on `A`
-(the algebraic counterpart of `𝔾_m`-equivariant structures on the structure sheaf of `Spec A`)
-are the gradings of the `A`-module `A` compatible with `𝒜`. -/
+/-- *Relative Hopf modules over a graded algebra are compatibly graded modules.* Over the comodule
+algebra of a graded algebra $`(A, \mathcal{A})`, relative Hopf module structures on the
+{lean}`A`-module {lean}`M` correspond, by taking weight submodules, to the internal gradings
+$`\mathcal{M}` of {lean}`M` with $`\mathcal{A} i \cdot \mathcal{M} j \subseteq \mathcal{M} (i + j)`.
+For $`\iota = \mathbb{Z}` and $`M = A`, the relative Hopf module structures on {lean}`A` (the
+algebraic counterpart of $`\mathbb{G}_m`-equivariant structures on the structure sheaf of
+$`\operatorname{Spec} A`) are the gradings of the {lean}`A`-module {lean}`A` compatible with
+{lean}`𝒜`. -/
 noncomputable def relativeHopfModuleEquiv :
     {c : Comodule R (AddMonoidAlgebra R ι) M //
       letI := comoduleAlgebra 𝒜; letI := c; IsRelativeHopfModule R (AddMonoidAlgebra R ι) A M} ≃

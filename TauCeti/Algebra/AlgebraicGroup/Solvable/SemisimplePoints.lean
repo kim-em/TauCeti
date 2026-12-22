@@ -16,32 +16,35 @@ import TauCeti.Algebra.AlgebraicGroup.Solvable.Derived.PointCommutator
 import TauCeti.Algebra.AlgebraicGroup.Solvable.Reduced
 import TauCeti.Algebra.AlgebraicGroup.Unipotent.Semisimple
 import TauCeti.Algebra.Coalgebra.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected solvable groups with semisimple points are commutative
 
-Let `G` be a geometrically reduced, geometrically connected affine group of finite type over a
-field whose geometric points are semisimple and form a solvable group. Then `G` is commutative.
+Let $`G` be a geometrically reduced, geometrically connected affine group of finite type over a
+field whose geometric points are semisimple and form a solvable group. Then $`G` is commutative.
 
-Over an algebraic closure the geometric fibre of `G` is a reduced connected solvable group, and
+Over an algebraic closure the geometric fibre of $`G` is a reduced connected solvable group, and
 a unipotent point of it is semisimple, hence trivial. A reduced connected solvable group over an
 algebraically closed field whose only unipotent rational point is the identity is commutative
-(`TauCeti.HopfAlgebra.isCocomm_of_forall_isUnipotentPoint_eq_one`), and commutativity descends
+({name}`TauCeti.HopfAlgebra.isCocomm_of_forall_isUnipotentPoint_eq_one`), and commutativity descends
 to the ground field.
 
 No torus enters the statement or its proof. The recognition of tori among such groups is
-`TauCeti.torusCommHopfAlgProperty_iff_geometricallySolvable_and_geometricallySemisimplePoints`.
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Solvable.Torus")}`TauCeti.torusCommHopfAlgProperty_iff_geometricallySolvable_and_geometricallySemisimplePoints`.
 
 ## Main declarations
 
-* `TauCeti.geometricallySolvablePointsCommHopfAlgProperty.isCocomm_of_geometricallySemisimplePoints`
+* {forward}`TauCeti.geometricallySolvablePointsCommHopfAlgProperty.isCocomm_of_geometricallySemisimplePoints`
   states that a geometrically reduced, geometrically connected affine group of finite type whose
   geometric points are semisimple and form a solvable group is commutative.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), Theorem 10.6.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), Theorem 19.3.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), Theorem 10.6.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), Theorem 19.3.
 -/
 
 public section

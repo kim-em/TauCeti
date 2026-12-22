@@ -6,33 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Bialgebra.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The universal property of a bialgebra quotient
 
-For a two-sided ideal `J` of an `R`-bialgebra `H` whose underlying `R`-submodule is a coideal,
-Mathlib equips the quotient ring `H ⧸ J` with the structure of an `R`-bialgebra, descending the
-comultiplication and counit from `H` (see `Mathlib.RingTheory.Bialgebra.Quotient`). This file
-supplies the matching **universal property** that Mathlib lacks: `Bialgebra.Quotient.liftBialgHom`,
-the unique bialgebra morphism `H ⧸ J →ₐc[R] K` induced from a bialgebra morphism `H →ₐc[R] K` which
-kills `J`.
+For a two-sided ideal $`J` of an $`R`-bialgebra $`H` whose underlying $`R`-submodule is a coideal,
+Mathlib equips the quotient ring $`H / J` with the structure of an $`R`-bialgebra, descending the
+comultiplication and counit from $`H` (see {module}`Mathlib.RingTheory.Bialgebra.Quotient`). This
+file supplies the matching *universal property* that Mathlib lacks:
+{forward}`Bialgebra.Quotient.liftBialgHom`, the unique bialgebra morphism from $`H / J` to $`K` over
+$`R` induced from a bialgebra morphism from $`H` to $`K` over $`R` which kills $`J`.
 
-The construction uses only the bialgebra-quotient structure — a two-sided ideal `J` that is a
+The construction uses only the bialgebra-quotient structure — a two-sided ideal $`J` that is a
 coideal — so neither an antipode nor a Hopf-algebra structure is required. For the underlying ideal
-of a `TauCeti.HopfIdeal`, use `Bialgebra.Quotient.liftBialgHom I.toIdeal` directly.
+of a {name (scope := "TauCeti.Algebra.HopfAlgebra.HopfIdeal.Basic")}`TauCeti.HopfIdeal`, use
+{forward}`Bialgebra.Quotient.liftBialgHom` applied to
+{name (scope := "TauCeti.Algebra.HopfAlgebra.HopfIdeal.Basic")}`TauCeti.HopfIdeal.toIdeal` of $`I`
+directly.
 
 ## Main definitions
 
-* `Bialgebra.Quotient.liftBialgHom`: the bialgebra morphism `H ⧸ J →ₐc[R] K` induced from a
-  bialgebra morphism `f : H →ₐc[R] K` which kills the two-sided coideal `J`, together with its
-  computation lemmas (`liftBialgHom_mk`, `liftBialgHom_comp_mkBialgHom`) and its uniqueness
-  characterization (`liftBialgHom_unique`).
+* {forward}`Bialgebra.Quotient.liftBialgHom`: the bialgebra morphism from $`H / J` to $`K` over $`R`
+  induced from a bialgebra morphism $`f` from $`H` to $`K` over $`R` which kills the two-sided
+  coideal $`J`, together with its computation lemmas
+  ({forward (full := Bialgebra.Quotient.liftBialgHom_mk)}`liftBialgHom_mk`,
+  {forward (full := Bialgebra.Quotient.liftBialgHom_comp_mkBialgHom)}`liftBialgHom_comp_mkBialgHom`)
+  and its uniqueness characterization
+  ({forward (full := Bialgebra.Quotient.liftBialgHom_unique)}`liftBialgHom_unique`).
 
 ## References
 
 The construction descends an algebra homomorphism through the algebra quotient
-`Ideal.Quotient.liftₐ` and upgrades it to a bialgebra morphism via `BialgHom.ofAlgHom`, on top of
-Mathlib's quotient bialgebra machinery (`Mathlib.RingTheory.Bialgebra.Quotient`).
+{name}`Ideal.Quotient.liftₐ` and upgrades it to a bialgebra morphism via {name}`BialgHom.ofAlgHom`,
+on top of Mathlib's quotient bialgebra machinery ({module}`Mathlib.RingTheory.Bialgebra.Quotient`).
 -/
 
 public section
@@ -61,8 +70,8 @@ instance instRingHomSurjectiveMkBialgHom :
     RingHomSurjective (mkBialgHom (R := R) J : H →+* H ⧸ J) :=
   ⟨mkBialgHom_surjective (R := R) J⟩
 
-/-- A bialgebra morphism out of `H` which kills a two-sided coideal `J` factors through the
-quotient bialgebra `H ⧸ J`. -/
+/-- A bialgebra morphism out of {lean}`H` which kills a two-sided coideal {lean}`J` factors through
+the quotient bialgebra $`H / J`. -/
 noncomputable def liftBialgHom (f : H →ₐc[R] K)
     (hf : J ≤ RingHom.ker f.toAlgHom.toRingHom) : H ⧸ J →ₐc[R] K :=
   BialgHom.ofAlgHom

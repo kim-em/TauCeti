@@ -11,28 +11,31 @@ import TauCeti.AlgebraicGeometry.AffineGroupScheme.ClosedImmersion
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.DiagonalTorus.Base
 import TauCeti.LinearAlgebra.Matrix.Triangular
 
+set_option doc.verso true
+
 /-!
 # Positive root subgroups in the special-linear Borel
 
-The elementary root map `xᵢⱼ : 𝔾ₐ → SLₙ` factors through the upper-triangular closed
-subgroup when `i < j`. The factored map is a closed immersion and recovers the original
-map after inclusion in `SLₙ`. Over a nontrivial base ring, the converse holds: a root
-map factors through this subgroup exactly when the root is positive for the consecutive
-root base. Thus this is containment of represented root subgroups, over arbitrary rings,
+The elementary root map $`x_{ij} : \mathbb{G}_a \to \operatorname{SL}_n` factors through the
+upper-triangular closed subgroup when $`i < j`. The factored map is a closed immersion and recovers
+the original map after inclusion in $`\operatorname{SL}_n`. Over a nontrivial base ring, the
+converse holds: a root map factors through this subgroup exactly when the root is positive for the
+consecutive root base. Thus this is containment of represented root subgroups, over arbitrary rings,
 rather than a test of rational points or of tangent vectors alone.
 
 On points over any commutative coefficient algebra, a negative root element lies in the
 upper-triangular subgroup exactly when its additive parameter is zero. This also covers
 nonreduced coefficient algebras and the zero ring.
 
-The construction uses `CommHopfAlgCat.liftQuotient` and the existing special-linear
-root map. The general-linear analogue is
-`GeneralLinear.UpperTriangular.rootSubgroupCoordinateMap`.
+The construction uses
+{name (full := TauCeti.CommHopfAlgCat.liftQuotient)}`CommHopfAlgCat.liftQuotient` and the existing
+special-linear root map. The general-linear analogue is
+{name (full := TauCeti.GeneralLinear.UpperTriangular.rootSubgroupCoordinateMap)}`GeneralLinear.UpperTriangular.rootSubgroupCoordinateMap`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21, Example 21.2.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1 (root subgroups and pinnings).
+* J. S. Milne, _Algebraic Groups_ (2017), §21, Example 21.2.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1 (root subgroups and pinnings).
 -/
 
 public section
@@ -94,7 +97,7 @@ theorem definingHopfIdeal_le_ker_rootSubgroupCoordinateMap (hij : i < j) :
   exact hmem x hx
 
 /-- Over a nontrivial base, a root map kills the Borel's defining ideal exactly when
-its row precedes its column. Testing the root element with parameter `1` detects the
+its row precedes its column. Testing the root element with parameter $`1` detects the
 negative roots. -/
 @[simp]
 theorem definingHopfIdeal_le_ker_rootSubgroupCoordinateMap_iff [Nontrivial R] (hij : i ≠ j) :
@@ -125,7 +128,7 @@ theorem definingHopfIdeal_le_ker_rootSubgroupCoordinateMap_iff [Nontrivial R] (h
   simpa only [f, MulEquiv.apply_symm_apply, toAdd_ofAdd, one_ne_zero,
     or_false] using hmem
 
-/-- The coordinate morphism `O(B) → O(𝔾ₐ)` of a positive root subgroup of the
+/-- The coordinate morphism $`O(B) \to O(\mathbb{G}_a)` of a positive root subgroup of the
 upper-triangular determinant-one subgroup. -/
 noncomputable def rootSubgroupCoordinateMap (hij : i < j) :
     coordinateHopfAlgebra R n ⟶ AdditiveGroup.coordinateHopfAlgebra R :=
@@ -196,7 +199,8 @@ theorem rootSubgroupCoordinateMap_surjective (hij : i < j) :
   exact CommHopfAlgCat.liftQuotient_surjective_of_surjective _ _ _
     (SpecialLinear.rootSubgroupCoordinateMap_surjective hij.ne)
 
-/-- The positive root map into the represented upper-triangular subgroup of `SLₙ`. -/
+/-- The positive root map into the represented upper-triangular subgroup of $`\operatorname{SL}_n`.
+-/
 noncomputable def rootSubgroup (hij : i < j) :
     AdditiveGroup.groupScheme R ⟶
       CommHopfAlgCat.quotientSpec (SpecialLinear.coordinateHopfAlgebra R n)
@@ -204,7 +208,7 @@ noncomputable def rootSubgroup (hij : i < j) :
   eqToHom (AdditiveGroup.groupScheme_def R) ≫
     (hopfSpec (CommRingCat.of R)).map (rootSubgroupCoordinateMap R hij).op
 
-/-- Inclusion of a factored positive root subgroup in `SLₙ` recovers the elementary
+/-- Inclusion of a factored positive root subgroup in $`\operatorname{SL}_n` recovers the elementary
 root map. -/
 @[reassoc (attr := simp)]
 theorem rootSubgroup_comp_quotientSpecι (hij : i < j) :
@@ -219,7 +223,7 @@ theorem rootSubgroup_comp_quotientSpecι (hij : i < j) :
     congrArg (fun g ↦ eqToHom (AdditiveGroup.groupScheme_def R) ≫ g ≫
       eqToHom (SpecialLinear.groupScheme_def R n).symm) hcomp
 
-/-- Each positive root map identifies `𝔾ₐ` with a closed subgroup scheme of the Borel. -/
+/-- Each positive root map identifies $`\mathbb{G}_a` with a closed subgroup scheme of the Borel. -/
 instance isClosedImmersion_rootSubgroup (hij : i < j) :
     IsClosedImmersion (rootSubgroup R hij).hom.hom.left := by
   rw [rootSubgroup]

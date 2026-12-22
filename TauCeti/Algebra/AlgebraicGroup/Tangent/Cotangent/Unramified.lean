@@ -11,6 +11,8 @@ import TauCeti.Algebra.AlgebraicGroup.FunctorOfPoints
 import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Augmentation
 import TauCeti.RingTheory.Kaehler.Section
 
+set_option doc.verso true
+
 /-!
 # Detecting formal unramifiedness at the identity
 

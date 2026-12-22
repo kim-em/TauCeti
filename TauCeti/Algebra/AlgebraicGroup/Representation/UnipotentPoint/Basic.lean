@@ -10,21 +10,24 @@ public import TauCeti.LinearAlgebra.GeneralLinearGroup.Unipotent
 import TauCeti.Algebra.Coalgebra.Subcomodule.PointsAction
 import TauCeti.LinearAlgebra.GeneralLinearGroup.Basic
 import TauCeti.LinearAlgebra.GeneralLinearGroup.Intertwining
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unipotent points of an affine group
 
-Let `H` be a Hopf algebra over a commutative semiring `k` and let `K` be a commutative
-`k`-algebra. A
-`K`-valued point `g : H →ₐ[k] K` acts on the scalar extension of every finitely generated
-`H`-comodule. Over a field, these are the finite-dimensional representations relevant to the
-geometric definition. This file calls `g` **unipotent** when every one of those linear
-automorphisms is unipotent, meaning that its difference from the identity is nilpotent.
+Let $`H` be a Hopf algebra over a commutative semiring $`k` and let $`K` be a commutative
+$`k`-algebra. A $`K`-valued point $`g`, a $`k`-algebra homomorphism from $`H` to $`K`, acts on the
+scalar extension of every finitely generated $`H`-comodule. Over a field, these are the
+finite-dimensional representations relevant to the geometric definition. This file calls $`g`
+*unipotent* when every one of those linear automorphisms is unipotent, meaning that its difference
+from the identity is nilpotent.
 
-For the commutative coordinate Hopf algebra of an affine group scheme, taking `K` to be an algebraic
-closure of `k` is precisely the representation-theoretic definition of a geometric unipotent
-element. The quantification over all finitely generated comodules is essential: testing nilpotence
-in the reduced coordinate ring would instead give a vacuous condition.
+For the commutative coordinate Hopf algebra of an affine group scheme, taking $`K` to be an
+algebraic closure of $`k` is precisely the representation-theoretic definition of a geometric
+unipotent element. The quantification over all finitely generated comodules is essential: testing
+nilpotence in the reduced coordinate ring would instead give a vacuous condition.
 
 The predicate is immediately exercised by its basic group-theoretic API. The identity is
 unipotent, as are inverses and natural or integer powers of unipotent points. Products are
@@ -35,26 +38,30 @@ bialgebra morphisms, and hence invariant under bialgebra isomorphisms.
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.IsUnipotentPoint`: a point acts unipotently in every finitely generated
-  comodule.
-* `TauCeti.HopfAlgebra.isUnipotentPoint_iff_forall_isNilpotent_endOfPoint_sub_one`: the equivalent
-  nilpotence formulation using the underlying comodule action endomorphisms.
-* `TauCeti.HopfAlgebra.IsUnipotentPoint.exists_pow_endOfPoint_sub_one_apply_eq_zero`: over a
-  projective Hopf algebra, a unipotent point acts locally unipotently on the scalar extension of
+* {forward}`TauCeti.HopfAlgebra.IsUnipotentPoint`: a point acts unipotently in every finitely
+  generated comodule.
+* {forward}`TauCeti.HopfAlgebra.isUnipotentPoint_iff_forall_isNilpotent_endOfPoint_sub_one`: the
+  equivalent nilpotence formulation using the underlying comodule action endomorphisms.
+* {forward}`TauCeti.HopfAlgebra.IsUnipotentPoint.exists_pow_endOfPoint_sub_one_apply_eq_zero`: over
+  a projective Hopf algebra, a unipotent point acts locally unipotently on the scalar extension of
   every comodule.
-* `TauCeti.HopfAlgebra.IsUnipotentPoint.inv`, `.mul_of_commute`, `.pow`, and `.zpow`: closure under
-  inversion, commuting products, and natural or integer powers.
-* `TauCeti.HopfAlgebra.isUnipotentPoint_inv_iff`: a point is unipotent exactly when its inverse is.
-* `TauCeti.HopfAlgebra.isUnipotentPoint_conj_iff`: invariance under conjugation.
-* `TauCeti.HopfAlgebra.IsUnipotentPoint.mapDomain`: functoriality under precomposition by a
+* {forward}`TauCeti.HopfAlgebra.IsUnipotentPoint.inv`,
+  {forward}`TauCeti.HopfAlgebra.IsUnipotentPoint.mul_of_commute`,
+  {forward}`TauCeti.HopfAlgebra.IsUnipotentPoint.pow`, and
+  {forward}`TauCeti.HopfAlgebra.IsUnipotentPoint.zpow`: closure under inversion, commuting products,
+  and natural or integer powers.
+* {forward}`TauCeti.HopfAlgebra.isUnipotentPoint_inv_iff`: a point is unipotent exactly when its
+  inverse is.
+* {forward}`TauCeti.HopfAlgebra.isUnipotentPoint_conj_iff`: invariance under conjugation.
+* {forward}`TauCeti.HopfAlgebra.IsUnipotentPoint.mapDomain`: functoriality under precomposition by a
   bialgebra morphism.
-* `TauCeti.HopfAlgebra.isUnipotentPoint_mapDomain_iff`: invariance under a bialgebra
+* {forward}`TauCeti.HopfAlgebra.isUnipotentPoint_mapDomain_iff`: invariance under a bialgebra
   isomorphism of the coordinate algebra.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
 -/
 
 public section
@@ -73,10 +80,10 @@ variable [CommSemiring k] [Semiring H] [_root_.HopfAlgebra k H] [CommRing K] [Al
 /-- A point of a Hopf algebra valued in a commutative algebra is unipotent when it acts by a
 unipotent linear automorphism on the scalar extension of every finitely generated comodule.
 
-When `k` is a field, these comodules are the finite-dimensional representations. Thus, when `H`
-is the commutative coordinate Hopf algebra of an affine group over `k` and `K` is an algebraic
-closure, this is the standard representation-theoretic definition of a geometric unipotent
-element. -/
+When {lean}`k` is a field, these comodules are the finite-dimensional representations. Thus, when
+{lean}`H` is the commutative coordinate Hopf algebra of an affine group over {lean}`k` and {lean}`K`
+is an algebraic closure, this is the standard representation-theoretic definition of a geometric
+unipotent element. -/
 def IsUnipotentPoint (g : WithConv (H →ₐ[k] K)) : Prop :=
   ∀ M : FGComoduleCat.{u, v, u} k H,
     GeneralLinearGroup.IsUnipotent
@@ -211,8 +218,8 @@ theorem isUnipotentPoint_conj_iff (g h : WithConv (H →ₐ[k] K)) :
       (LinearMap.GeneralLinearGroup.ofLinearEquiv (Comodule.pointsAction M g))
       (LinearMap.GeneralLinearGroup.ofLinearEquiv (Comodule.pointsAction M h))).mpr (hg M)
 
-/-- A unipotent point acts on every finitely generated comodule through an endomorphism `ρ x`
-with `ρ x - 1` nilpotent. -/
+/-- A unipotent point acts on every finitely generated comodule through an endomorphism $`\rho x`
+with $`\rho x - 1` nilpotent. -/
 theorem IsUnipotentPoint.isNilpotent_pointsRepresentation_sub_one {x : WithConv (H →ₐ[k] K)}
     (hx : IsUnipotentPoint x) (M : FGComoduleCat.{u, v, u} k H) :
     _root_.IsNilpotent (Comodule.pointsRepresentation (R := k) (H := H) (A := K) M x - 1) := by

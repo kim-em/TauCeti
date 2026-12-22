@@ -8,25 +8,30 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.ProjectiveGeneralLinear.Conjugation
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Projective
 
+set_option doc.verso true
+
 /-!
 # Conjugation from the special linear group to the projective general linear group
 
-Construct the coordinate morphism of `SLₙ → PGLₙ` by restricting the general linear
-conjugation morphism. In coordinates, it sends the generic matrix of `PGLₙ ⊆ GL_{n²}` to
-the conjugation matrix of the generic matrix of `SLₙ` and its inverse. Over every commutative
-value algebra it sends a determinant-one matrix to its inner automorphism of the matrix
-algebra. Over a field, its scheme-theoretic kernel is the represented centre of `SLₙ`, which
-for positive `n` is `μₙ`. This identifies the whole kernel scheme, including its infinitesimal
-structure when the characteristic divides `n`.
+Construct the coordinate morphism of $`\operatorname{SL}_n \to \operatorname{PGL}_n` by restricting
+the general linear conjugation morphism. In coordinates, it sends the generic matrix of
+$`\operatorname{PGL}_n \subseteq \operatorname{GL}_{n^2}` to the conjugation matrix of the generic
+matrix of $`\operatorname{SL}_n` and its inverse. Over every commutative value algebra it sends a
+determinant-one matrix to its inner automorphism of the matrix algebra. Over a field, its
+scheme-theoretic kernel is the represented centre of $`\operatorname{SL}_n`, which for positive $`n`
+is $`\mu_n`. This identifies the whole kernel scheme, including its infinitesimal structure when the
+characteristic divides $`n`.
 
-The morphism is surjective on algebraically closed field-valued points. That it is a central
-isogeny over a field is proved in `TauCeti.Algebra.AlgebraicGroup.SpecialLinear.CentralIsogeny`.
+The morphism is surjective on algebraically closed field-valued points. That it is a central isogeny
+over a field is proved in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.CentralIsogeny`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Examples 5.49 and 21.4.
+* J. S. Milne, _Algebraic Groups_ (2017), Examples 5.49 and 21.4.
 
-The construction reuses `ProjectiveGeneralLinear.conjugationMap`.
+The construction reuses
+{name (full := TauCeti.ProjectiveGeneralLinear.conjugationMap)}`ProjectiveGeneralLinear.conjugationMap`.
 -/
 
 public section
@@ -41,7 +46,8 @@ noncomputable section
 
 variable (n : ℕ)
 
-/-- The coordinate morphism of `SLₙ → PGLₙ`, given by conjugation on the matrix algebra. -/
+/-- The coordinate morphism of $`\operatorname{SL}_n \to \operatorname{PGL}_n`, given by conjugation
+on the matrix algebra. -/
 def conjugationMap (R : Type u) [CommRing R] :
     ProjectiveGeneralLinear.coordinateHopfAlgebra n R ⟶ coordinateHopfAlgebra R n :=
   ProjectiveGeneralLinear.conjugationMap n R ≫ coordinateMap R n
@@ -51,9 +57,10 @@ theorem conjugationMap_def (R : Type u) [CommRing R] :
     conjugationMap n R =
       ProjectiveGeneralLinear.conjugationMap n R ≫ coordinateMap R n := (rfl)
 
-/-- **`SLₙ → PGLₙ` in coordinates**: the conjugation homomorphism sends the generic matrix of
-`GL_{n²}`, read in `O(PGLₙ)`, to the conjugation matrix of the generic matrix `X` of `SLₙ`, whose
-entry at `((p, q), (i, j))` is `Xₚᵢ (X⁻¹)ⱼq`. -/
+/-- *$`\operatorname{SL}_n \to \operatorname{PGL}_n` in coordinates*: the conjugation homomorphism
+sends the generic matrix of $`\operatorname{GL}_{n^2}`, read in $`O(\operatorname{PGL}_n)`, to the
+conjugation matrix of the generic matrix $`X` of $`\operatorname{SL}_n`, whose entry at
+$`((p, q), (i, j))` is $`X_{pi} (X^{-1})_jq`. -/
 theorem map_genericMatrix_conjugationMap (R : Type u) [CommRing R] :
     (GeneralLinear.genericMatrix R (n * n)).map
         (CommHopfAlgCat.mkQuotient _ (ProjectiveGeneralLinear.definingHopfIdeal n R) ≫
@@ -108,8 +115,9 @@ theorem mem_quotientPointsSubgroup_kernelHopfIdeal_conjugationMap_iff
     ← Matrix.GeneralLinearGroup.innerAut_eq_one_iff,
     ← pointsMulEquiv_conjugationMap, MulEquiv.map_eq_one_iff]
 
-/-- Over a field, the kernel of `SLₙ → PGLₙ` is the represented centre of `SLₙ`.
-The equality is of defining Hopf ideals, so also detects nonreduced central subgroup schemes. -/
+/-- Over a field, the kernel of $`\operatorname{SL}_n \to \operatorname{PGL}_n` is the represented
+centre of $`\operatorname{SL}_n`. The equality is of defining Hopf ideals, so also detects
+nonreduced central subgroup schemes. -/
 theorem kernelHopfIdeal_conjugationMap {k : Type u} [Field k] :
     CommHopfAlgCat.kernelHopfIdeal (conjugationMap n k) =
       CommHopfAlgCat.centerDefiningIdeal (coordinateHopfAlgebra k n) := by
@@ -143,8 +151,8 @@ theorem kernelHopfIdeal_conjugationMap {k : Type u} [Field k] :
     intro A g hg
     exact (CommHopfAlgCat.mem_centerPointsSubgroup_iff _ A g).mp ((hmem A g).mp hg)
 
-/-- Conjugation from `SLₙ` to `PGLₙ` is surjective on algebraically closed field-valued points,
-in every characteristic and also in rank zero. -/
+/-- Conjugation from $`\operatorname{SL}_n` to $`\operatorname{PGL}_n` is surjective on
+algebraically closed field-valued points, in every characteristic and also in rank zero. -/
 theorem mapPointsFunctor_conjugationMap_app_surjective {R : Type u} [CommRing R]
     (K : Type w) [Field K] [IsAlgClosed K] [Algebra R K] :
     Function.Surjective

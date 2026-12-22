@@ -9,49 +9,56 @@ public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Cocharacter
 public import TauCeti.LinearAlgebra.RootSystem.Reduced
 import Mathlib.LinearAlgebra.RootSystem.Basic
 import TauCeti.LinearAlgebra.RootSystem.Swap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coordinate-difference root datum
 
-For a finite coordinate type `σ`, this file constructs the root datum whose roots and coroots are
-the vectors `e_i - e_j`, indexed by ordered pairs `i ≠ j`. The character and cocharacter lattices
-are the standard split-torus coordinate lattices
+For a finite coordinate type $`\sigma`, this file constructs the root datum whose roots and coroots
+are the vectors $`e_i - e_j`, indexed by ordered pairs $`i \ne j`. The character and cocharacter
+lattices are the standard split-torus coordinate lattices
 
-```text
+```
 σ →₀ ℤ,    σ → ℤ,
 ```
 
-with `SplitTorus.dotPairing`. Reflections act by transposing the two coordinates that index the
-reflecting root. The construction is independent of any choice of an enumeration of `σ`.
+with {name (full := TauCeti.SplitTorus.dotPairing)}`SplitTorus.dotPairing`. Reflections act by
+transposing the two coordinates that index the reflecting root. The construction is independent of
+any choice of an enumeration of $`\sigma`.
 
 ## Main declarations
 
-* `TauCeti.SplitTorus.CoordinateRootIndex`: ordered pairs of distinct coordinates.
-* `TauCeti.SplitTorus.coordinatePermRootIndex`: simultaneous application of a coordinate
+* {forward}`TauCeti.SplitTorus.CoordinateRootIndex`: ordered pairs of distinct coordinates.
+* {forward}`TauCeti.SplitTorus.coordinatePermRootIndex`: simultaneous application of a coordinate
   permutation to both entries of a root index.
-* `TauCeti.SplitTorus.coordinateRoot` and `coordinateCoroot`: the vectors `e_i - e_j`, defined
-  for arbitrary pairs of coordinates.
-* `TauCeti.SplitTorus.coordinateRootDatum`: the resulting reduced root datum.
-* `TauCeti.SplitTorus.coordinateRootDatum_coroot'_apply`: the coroot indexed by `(i, j)` evaluates
-  a character `x` to `x i - x j`.
-* `TauCeti.SplitTorus.coordinateRootDatum_root'_apply`: the root indexed by `(i, j)` evaluates a
-  cocharacter `y` to `y i - y j`.
-* `TauCeti.SplitTorus.coordinateRootDatum_pairing_apply`: the closed formula for its Cartan
+* {forward}`TauCeti.SplitTorus.coordinateRoot` and
+  {forward (full := TauCeti.SplitTorus.coordinateCoroot)}`coordinateCoroot`: the vectors
+  $`e_i - e_j`, defined for arbitrary pairs of coordinates.
+* {forward}`TauCeti.SplitTorus.coordinateRootDatum`: the resulting reduced root datum.
+* {forward}`TauCeti.SplitTorus.coordinateRootDatum_coroot'_apply`: the coroot indexed by $`(i, j)`
+  evaluates a character $`x` to $`x(i) - x(j)`.
+* {forward}`TauCeti.SplitTorus.coordinateRootDatum_root'_apply`: the root indexed by $`(i, j)`
+  evaluates a cocharacter $`y` to $`y(i) - y(j)`.
+* {forward}`TauCeti.SplitTorus.coordinateRootDatum_pairing_apply`: the closed formula for its Cartan
   integers.
-* `TauCeti.SplitTorus.coordinateRootDatum_reflection_apply` and
-  `coordinateRootDatum_coreflection_apply`: reflections transpose arbitrary character and
-  cocharacter coordinates.
-* `TauCeti.SplitTorus.coordinateRootDatum_reflectionPerm`: reflections transpose coordinates.
+* {forward}`TauCeti.SplitTorus.coordinateRootDatum_reflection_apply` and
+  {forward (full := TauCeti.SplitTorus.coordinateRootDatum_coreflection_apply)}`coordinateRootDatum_coreflection_apply`:
+  reflections transpose arbitrary character and cocharacter coordinates.
+* {forward}`TauCeti.SplitTorus.coordinateRootDatum_reflectionPerm`: reflections transpose
+  coordinates.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Example 19.7.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), Sections 16.1 and 26.3.
+* J. S. Milne, _Algebraic Groups_ (2017), Example 19.7.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), Sections 16.1 and 26.3.
 
 The ordered-pair construction and its proof plan are adapted from the formal template in
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.A.Basic`.
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.A.Basic`.
 
-This is the coordinate-lattice construction used by the diagonal-torus root datum of `GL_n`.
+This is the coordinate-lattice construction used by the diagonal-torus root datum of
+$`\operatorname{GL}_n`.
 -/
 
 public section
@@ -65,7 +72,7 @@ noncomputable section
 
 variable {σ : Type*}
 
-/-- Ordered pairs of distinct coordinates, indexing the roots `e_i - e_j`. -/
+/-- Ordered pairs of distinct coordinates, indexing the roots $`e_i - e_j`. -/
 abbrev CoordinateRootIndex (σ : Type*) := {p : σ × σ // p.1 ≠ p.2}
 
 /-- A coordinate permutation acts on a root index by applying it to both entries. -/
@@ -139,7 +146,7 @@ theorem coordinatePermRootIndexHom_injective :
         (not_not.mp (not_exists.mp hi b))⟩
     exact hsub.elim _ _
 
-/-- The character-lattice vector `e_i - e_j`, defined for any two coordinates. -/
+/-- The character-lattice vector $`e_i - e_j`, defined for any two coordinates. -/
 noncomputable def coordinateRoot (i j : σ) : σ →₀ ℤ := by
   classical
   exact Finsupp.single i 1 - Finsupp.single j 1
@@ -148,7 +155,7 @@ noncomputable def coordinateRoot (i j : σ) : σ →₀ ℤ := by
 theorem coordinateRoot_def (i j : σ) :
     coordinateRoot i j = Finsupp.single i 1 - Finsupp.single j 1 := (rfl)
 
-/-- The cocharacter-lattice vector `e_i - e_j`, defined for any two coordinates. -/
+/-- The cocharacter-lattice vector $`e_i - e_j`, defined for any two coordinates. -/
 noncomputable def coordinateCoroot (i j : σ) : σ → ℤ :=
   ⇑(coordinateRoot i j)
 
@@ -209,7 +216,7 @@ private theorem coordinateCoroot_injective :
   apply DFunLike.coe_injective
   simpa only [coe_coordinateRoot] using hpq
 
-/-- The injective root family used internally to construct `coordinateRootDatum`. -/
+/-- The injective root family used internally to construct {forward}`coordinateRootDatum`. -/
 private def coordinateRootEmbedding : CoordinateRootIndex σ ↪ σ →₀ ℤ :=
   ⟨fun p ↦ coordinateRoot p.val.1 p.val.2, coordinateRoot_injective⟩
 
@@ -218,7 +225,7 @@ private theorem coordinateRootEmbedding_apply (p : CoordinateRootIndex σ) :
     coordinateRootEmbedding p = coordinateRoot p.val.1 p.val.2 :=
   rfl
 
-/-- The injective coroot family used internally to construct `coordinateRootDatum`. -/
+/-- The injective coroot family used internally to construct {forward}`coordinateRootDatum`. -/
 private def coordinateCorootEmbedding : CoordinateRootIndex σ ↪ σ → ℤ :=
   ⟨fun p ↦ coordinateCoroot p.val.1 p.val.2, coordinateCoroot_injective⟩
 
@@ -269,8 +276,8 @@ private theorem coordinateCoroot_reflection [DecidableEq σ]
   exact h
 
 open Classical in
-/-- The reduced root datum of all coordinate differences `e_i - e_j` on a finite coordinate
-type `σ`, paired by the split-torus dot product. -/
+/-- The reduced root datum of all coordinate differences $`e_i - e_j` on a finite coordinate
+type {lean}`σ`, paired by the split-torus dot product. -/
 noncomputable def coordinateRootDatum (σ : Type*) [Finite σ] :
     RootDatum (CoordinateRootIndex σ) (σ →₀ ℤ) (σ → ℤ) :=
   RootPairing.mk' dotPairing coordinateRootEmbedding coordinateCorootEmbedding
@@ -293,7 +300,7 @@ theorem coordinateRootDatum_toLinearMap [Finite σ] :
     rw [coordinateRootDatum]
     simp only [RootPairing.mk']
 
-/-- The roots of the coordinate root datum are the vectors `e_i - e_j`. -/
+/-- The roots of the coordinate root datum are the vectors $`e_i - e_j`. -/
 @[simp]
 theorem coordinateRootDatum_root [Finite σ] (p : CoordinateRootIndex σ) :
     (coordinateRootDatum σ).root p = coordinateRoot p.val.1 p.val.2 :=
@@ -302,7 +309,7 @@ theorem coordinateRootDatum_root [Finite σ] (p : CoordinateRootIndex σ) :
     rw [coordinateRootDatum]
     simp only [RootPairing.mk', coordinateRootEmbedding_apply]
 
-/-- The coroots of the coordinate root datum are the vectors `e_i - e_j`. -/
+/-- The coroots of the coordinate root datum are the vectors $`e_i - e_j`. -/
 @[simp]
 theorem coordinateRootDatum_coroot [Finite σ] (p : CoordinateRootIndex σ) :
     (coordinateRootDatum σ).coroot p = coordinateCoroot p.val.1 p.val.2 :=
@@ -312,7 +319,7 @@ theorem coordinateRootDatum_coroot [Finite σ] (p : CoordinateRootIndex σ) :
     simp only [RootPairing.mk', coordinateCorootEmbedding_apply]
 
 /-- The root-datum pairing is the split-torus coordinate dot product. This bridge is not a simp
-lemma; `coordinateRootDatum_pairing_apply` is the normal-form simp theorem. -/
+lemma; {forward}`coordinateRootDatum_pairing_apply` is the normal-form simp theorem. -/
 theorem coordinateRootDatum_pairing [Finite σ] (p q : CoordinateRootIndex σ) :
     (coordinateRootDatum σ).pairing p q =
       dotPairing (coordinateRoot p.val.1 p.val.2) (coordinateCoroot q.val.1 q.val.2) :=
@@ -339,11 +346,11 @@ theorem coordinateRootDatum_pairing_comm [Finite σ] (p q : CoordinateRootIndex 
 instance isReduced_coordinateRootDatum [Finite σ] : (coordinateRootDatum σ).IsReduced :=
   RootPairing.isReduced_of_pairing_comm _ coordinateRootDatum_pairing_comm
 
-/-- The coroot indexed by `p = (i, j)` evaluates a character `x` to the difference `x i - x j`
-of two of its coordinates.
+/-- The coroot indexed by $`p = (i, j)` evaluates a character {lean}`x` to the difference
+$`x(i) - x(j)` of two of its coordinates.
 
-Not `@[simp]`: `RootPairing.coroot'` is an `abbrev`, so `simp` would unfold the left-hand side
-before this lemma could fire. -/
+Not {attr}`@[simp]`: {name}`RootPairing.coroot'` is an {name}`Lean.Parser.Command.abbrev`, so
+{tactic}`simp` would unfold the left-hand side before this lemma could fire. -/
 theorem coordinateRootDatum_coroot'_apply [Finite σ] (p : CoordinateRootIndex σ) (x : σ →₀ ℤ) :
     (coordinateRootDatum σ).coroot' p x = x p.val.1 - x p.val.2 := by
   classical
@@ -353,8 +360,8 @@ theorem coordinateRootDatum_coroot'_apply [Finite σ] (p : CoordinateRootIndex �
     x.sum_fintype (fun i c ↦ c * coordinateCoroot p.val.1 p.val.2 i) (by simp)]
   simp [coordinateCoroot_apply, mul_sub, mul_ite]
 
-/-- The root indexed by `p = (i, j)` evaluates a cocharacter `y` to the difference `y i - y j` of
-two of its coordinates. -/
+/-- The root indexed by $`p = (i, j)` evaluates a cocharacter {lean}`y` to the difference
+$`y(i) - y(j)` of two of its coordinates. -/
 @[simp]
 theorem coordinateRootDatum_root'_apply [Finite σ] (p : CoordinateRootIndex σ) (y : σ → ℤ) :
     (coordinateRootDatum σ).root' p y = y p.val.1 - y p.val.2 := by
@@ -362,8 +369,8 @@ theorem coordinateRootDatum_root'_apply [Finite σ] (p : CoordinateRootIndex σ)
   simp [RootPairing.root', dotPairing_apply, coordinateRoot]
 
 open Classical in
-/-- Reflection in the coordinate root indexed by `p` precomposes an arbitrary character with the
-transposition of the two coordinates of `p`. -/
+/-- Reflection in the coordinate root indexed by {lean}`p` precomposes an arbitrary character with
+the transposition of the two coordinates of {lean}`p`. -/
 @[simp]
 theorem coordinateRootDatum_reflection_apply [Finite σ] (p : CoordinateRootIndex σ)
     (x : σ →₀ ℤ) (a : σ) :
@@ -374,8 +381,8 @@ theorem coordinateRootDatum_reflection_apply [Finite σ] (p : CoordinateRootInde
     (apply_swap_eq (fun b : σ ↦ x b) p.val.1 p.val.2 a).symm
 
 open Classical in
-/-- Coreflection in the coordinate root indexed by `p` precomposes an arbitrary cocharacter with
-the transposition of the two coordinates of `p`. -/
+/-- Coreflection in the coordinate root indexed by {lean}`p` precomposes an arbitrary cocharacter
+with the transposition of the two coordinates of {lean}`p`. -/
 @[simp]
 theorem coordinateRootDatum_coreflection_apply [Finite σ] (p : CoordinateRootIndex σ)
     (x : σ → ℤ) (a : σ) :

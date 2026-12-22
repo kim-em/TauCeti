@@ -8,14 +8,17 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.FaithfullyFlatPoints
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Image.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Solvable.SemidirectProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solvability under faithfully flat affine group morphisms
 
-Let `f : H ⟶ K` be a finite-type faithfully flat morphism of commutative Hopf algebras over a
-field. Contravariantly, every algebraically closed point of `Spec H` lifts to a point of
-`Spec K`. The resulting homomorphism on point groups is therefore surjective, so solvability of
-the source affine group descends to the target.
+Let $`f : H \longrightarrow K` be a finite-type faithfully flat morphism of commutative Hopf
+algebras over a field. Contravariantly, every algebraically closed point of $`\operatorname{Spec} H`
+lifts to a point of $`\operatorname{Spec} K`. The resulting homomorphism on point groups is
+therefore surjective, so solvability of the source affine group descends to the target.
 
 This applies in particular to the canonical inclusion of the coordinate algebra of a
 scheme-theoretic image into the coordinate algebra of its source. Combining image descent with
@@ -25,22 +28,22 @@ inclusion is faithfully flat.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.isSolvable_points_of_faithfullyFlat`: solvability of point groups
+* {forward}`TauCeti.CommHopfAlgCat.isSolvable_points_of_faithfullyFlat`: solvability of point groups
   descends along a finite-type faithfully flat coordinate morphism.
-* `TauCeti.geometricallySolvablePointsCommHopfAlgProperty.of_faithfullyFlat`: geometric
+* {forward}`TauCeti.geometricallySolvablePointsCommHopfAlgProperty.of_faithfullyFlat`: geometric
   solvability descends along such a morphism.
-* `TauCeti.geometricallySolvablePointsCommHopfAlgProperty.image_of_faithfullyFlat`: a
+* {forward}`TauCeti.geometricallySolvablePointsCommHopfAlgProperty.image_of_faithfullyFlat`: a
   faithfully flat scheme-theoretic image of a solvable affine group is solvable.
-* `TauCeti.geometricallySolvablePointsCommHopfAlgProperty.productOfNormal_of_faithfullyFlat`:
-  the multiplication image of two solvable closed subgroups, the first normal, is solvable under
-  the corresponding faithful-flatness hypothesis.
+* {forward}`TauCeti.geometricallySolvablePointsCommHopfAlgProperty.productOfNormal_of_faithfullyFlat`:
+  the multiplication image of two solvable closed subgroups, the first normal, is solvable under the
+  corresponding faithful-flatness hypothesis.
 
 ## References
 
 * The Stacks Project, Tags 00HQ and 00FV, for algebraically closed points of faithfully flat
   finite-type algebras.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, Section 2.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, Section 2.4.
 
 Together with the semidirect-product source construction, this reduces binary-product closure of
 solvable subgroup schemes to faithful flatness of the canonical source-to-image morphism.

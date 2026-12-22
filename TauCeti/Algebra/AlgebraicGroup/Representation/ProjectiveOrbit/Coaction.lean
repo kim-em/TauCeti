@@ -16,16 +16,16 @@ set_option doc.verso true
 /-!
 # Orbit coordinates intertwine coactions
 
-The orbit coordinates {name}`TauCeti.Comodule.orbitCoordinates` $`m` of a vector $`m` pull a
-polynomial function $`f` on a comodule $`V` back to the function $`g \mapsto f(g m)` on the group.
-This file proves that this pullback is equivariant scheme-theoretically: it intertwines the
-contragredient coaction on polynomial functions, {name}`TauCeti.Comodule.polynomial`, with left
-translation on the group, the coaction {name}`TauCeti.Comodule.leftRegular`. The base-valued-point
-shadow of this statement is
+The orbit coordinates {name}`TauCeti.Comodule.orbitCoordinates` of a vector $`m` pull a
+polynomial function $`f` on a comodule $`V` back to the function $`g \mapsto f(g m)` on the
+group. This file proves that this pullback is equivariant scheme-theoretically: it intertwines
+the contragredient coaction on polynomial functions, {name}`TauCeti.Comodule.polynomial`, with
+left translation on the group, the coaction {name}`TauCeti.Comodule.leftRegular`. The
+base-valued-point shadow of this statement is
 {name (scope := "TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.Translation")}`TauCeti.Comodule.leftTranslationAlgEquiv_comp_orbitCoordinates`.
 
 The statement is made in the coordinates of a finite basis $`b`, where the polynomial functions are
-$`\operatorname{MvPolynomial}(\iota, R)` and the orbit coordinates send $`X_i` to the matrix
+$`\operatorname{MvPolynomial}(\iota, R)` and the orbit coordinates send $`X(i)` to the matrix
 coefficient $`c(b^*_i, m)`.
 
 ## Main declarations
@@ -53,7 +53,7 @@ variable {R H V ι : Type*} [CommSemiring R] [CommSemiring H] [HopfAlgebra R H]
 
 variable (H) in
 /-- The orbit coordinates of a vector {lean}`m` in the coordinates of a basis {lean}`b`: the algebra
-homomorphism {lean}`MvPolynomial ι R →ₐ[R] H` sending $`X_i` to the matrix coefficient
+homomorphism {lean}`MvPolynomial ι R →ₐ[R] H` sending $`X(i)` to the matrix coefficient
 $`c(b^*_i, m)`. On points it sends a polynomial function $`f` to the function $`g \mapsto f(g m)`.
 -/
 noncomputable def polynomialOrbitCoordinates (b : Basis ι R V) (m : V) :

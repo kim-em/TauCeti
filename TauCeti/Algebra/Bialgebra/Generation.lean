@@ -14,38 +14,41 @@ import TauCeti.Algebra.Coalgebra.Convolution
 import TauCeti.LinearAlgebra.TensorProduct.Separation
 import TauCeti.RingTheory.FiniteType.AlgHom
 import TauCeti.RingTheory.TensorProduct.IsDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Submonoids of rational points of an affine monoid containing basic open points
 
-Let `G` be an affine monoid of finite type over an algebraically closed field `k`, with coordinate
-bialgebra `H`, and let `S` be a set of rational points of `G` closed under multiplication. Recall
-that `S` *contains basic open points* of an ideal `J` of `H` (`Set.ContainsBasicOpenPoints`) if it
-contains every rational point of the zero locus of `J` outside the zero locus of some function not
-in `J`.
+Let $`G` be an affine monoid of finite type over an algebraically closed field $`k`, with coordinate
+bialgebra $`H`, and let $`S` be a set of rational points of $`G` closed under multiplication. Recall
+that $`S` _contains basic open points_ of an ideal $`J` of $`H`
+({name}`Set.ContainsBasicOpenPoints`) if it contains every rational point of the zero locus of $`J`
+outside the zero locus of some function not in $`J`.
 
-If `S` contains basic open points of two prime ideals, then it contains basic open points of their
+If $`S` contains basic open points of two prime ideals, then it contains basic open points of their
 product ideal, which cuts out the closure of the product of the two irreducible closed subschemes:
 by Chevalley's theorem a generic point of this closure is a product of generic points of the
 factors. As the product ideal of two ideals in the augmentation ideal lies in both, a prime ideal
 of least height among those in the augmentation ideal basic open points of which lie in a
-submonoid `S` is the least such ideal.
+submonoid $`S` is the least such ideal.
 
 This is the part of the generation theorem for affine groups
-(`TauCeti.HopfAlgebra.exists_hopfIdeal_isPrime_forall_mem_of_toIdeal_le_ker`) that does not use
-inversion.
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Generation")}`TauCeti.HopfAlgebra.exists_hopfIdeal_isPrime_forall_mem_of_toIdeal_le_ker`)
+that does not use inversion.
 
 ## Main declarations
 
-* `Set.ContainsBasicOpenPoints.productIdeal`: containing basic open points is stable under the
-  product of prime ideals.
-* `Submonoid.exists_isLeast_isPrime_containsBasicOpenPoints`: the least prime ideal in the
+* {forward}`Set.ContainsBasicOpenPoints.productIdeal`: containing basic open points is stable under
+  the product of prime ideals.
+* {forward}`Submonoid.exists_isLeast_isPrime_containsBasicOpenPoints`: the least prime ideal in the
   augmentation ideal basic open points of which lie in a given submonoid.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, Proposition I.2.2.
-* J. E. Humphreys, *Linear Algebraic Groups*, Sections 7.4 and 7.5.
+* A. Borel, _Linear Algebraic Groups_, Proposition I.2.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, Sections 7.4 and 7.5.
 -/
 
 public section
@@ -100,11 +103,11 @@ theorem Set.ContainsBasicOpenPoints.productIdeal {S : Set (WithConv (H →ₐ[k]
     simp [z₂, Ideal.Quotient.eq_zero_iff_mem.mpr hx]) (right_ne_zero_of_mul hne)
   exact hz ▸ hS z₁ hz₁ z₂ hz₂
 
-/-- For a submonoid `S` of rational points of an affine monoid of finite type over an
-algebraically closed field, there is a least ideal among the prime ideals `J` inside the
-augmentation ideal such that `S` contains basic open points of `J`. It cuts out the largest
-integral closed subscheme through the identity in which `S` contains a dense open set of rational
-points. -/
+/-- For a submonoid {lean}`S` of rational points of an affine monoid of finite type over an
+algebraically closed field, there is a least ideal among the prime ideals $`J` inside the
+augmentation ideal such that {lean}`S` contains basic open points of $`J`. It cuts out the largest
+integral closed subscheme through the identity in which {lean}`S` contains a dense open set of
+rational points. -/
 theorem Submonoid.exists_isLeast_isPrime_containsBasicOpenPoints
     (S : Submonoid (WithConv (H →ₐ[k] k))) :
     ∃ P : Ideal H, IsLeast {J : Ideal H | J.IsPrime ∧

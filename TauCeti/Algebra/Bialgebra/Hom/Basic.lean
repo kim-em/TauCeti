@@ -9,36 +9,42 @@ public import Mathlib.Order.DirectedInverseSystem
 public import Mathlib.RingTheory.Bialgebra.Hom
 public import Mathlib.RingTheory.Ideal.Maps
 public import TauCeti.Algebra.TensorProduct.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic facts about bialgebra morphisms
 
-`BialgHom.toCoalgHom_eq_ofClass` identifies the structure projection to a coalgebra morphism
-with the coercion `CoalgHom.ofClass`. `BialgHom.toCoalgHom_toLinearMap` identifies the linear map
-underlying that coalgebra morphism with the linear map underlying the bialgebra morphism; it
-complements Mathlib's `BialgHom.toAlgHom_toLinearMap`, which concerns the algebra morphism.
+{forward}`BialgHom.toCoalgHom_eq_ofClass` identifies the structure projection to a coalgebra
+morphism with the coercion {name}`CoalgHom.ofClass`. {forward}`BialgHom.toCoalgHom_toLinearMap`
+identifies the linear map underlying that coalgebra morphism with the linear map underlying the
+bialgebra morphism; it complements Mathlib's {name}`BialgHom.toAlgHom_toLinearMap`, which concerns
+the algebra morphism.
 
-`BialgHom.id_toRingHom` and `BialgHom.comp_toRingHom` identify the direct ring-homomorphism
-coercions of the identity and composition. They complement Mathlib's `BialgHom.id_toAlgHom`
-and `BialgHom.comp_toAlgHom`, which concern the algebra-homomorphism coercions.
+{forward}`BialgHom.id_toRingHom` and {forward}`BialgHom.comp_toRingHom` identify the direct
+ring-homomorphism coercions of the identity and composition. They complement Mathlib's
+{name}`BialgHom.id_toAlgHom` and {name}`BialgHom.comp_toAlgHom`, which concern the
+algebra-homomorphism coercions.
 
-The ordinary kernel of a bialgebra morphism is killed by the counit, and its comultiplication
-lies in the kernel of the tensor-square map. These facts require only the algebra and coalgebra
+The ordinary kernel of a bialgebra morphism is killed by the counit, and its comultiplication lies
+in the kernel of the tensor-square map. These facts require only the algebra and coalgebra
 structures used to define a bialgebra morphism, without an antipode. Over a commutative ring, the
-kernel of a surjective bialgebra morphism `f : A →ₐc[R] B` is a coideal: its comultiplication lies
-in `ker f ⊗ A + A ⊗ ker f`
-(`BialgHom.comul_mem_leftTensorIdeal_sup_rightTensorIdeal_of_surjective`).
-`BialgHom.mem_ker_toAlgHom_toRingHom` reads membership in the kernel of the underlying ring
+kernel of a surjective bialgebra morphism $`f` from $`A` to $`B` over $`R` is a coideal: its
+comultiplication lies in $`\ker f \otimes A + A \otimes \ker f`
+({forward}`BialgHom.comul_mem_leftTensorIdeal_sup_rightTensorIdeal_of_surjective`).
+{forward}`BialgHom.mem_ker_toAlgHom_toRingHom` reads membership in the kernel of the underlying ring
 homomorphism as vanishing under the bialgebra morphism.
 
-`Bialgebra.unitBialgHom_apply` evaluates Mathlib's unit bialgebra morphism as the structure map.
-`BialgHom.comulAlgHom_apply_map` evaluates the comultiplication at the image of a bialgebra
-morphism.
+{forward}`Bialgebra.unitBialgHom_apply` evaluates Mathlib's unit bialgebra morphism as the structure
+map. {forward}`BialgHom.comulAlgHom_apply_map` evaluates the comultiplication at the image of a
+bialgebra morphism.
 
-A sequence of bialgebra morphisms `g n : A n →ₐc[R] A (n + 1)` determines, for `i ≤ j`, the
-composite `BialgHom.natLERec g i j : A i →ₐc[R] A j`. These composites form a directed system over
-`ℕ` (`BialgHom.natLERec.directedSystem`), which is how sequential directed colimits of bialgebras
-are usually presented.
+A sequence of bialgebra morphisms $`g(n)` from $`A(n)` to $`A(n + 1)` determines, for $`i \le j`,
+the composite {forward}`BialgHom.natLERec`, an $`R`-bialgebra morphism from $`A(i)` to $`A(j)`.
+These composites form a directed system over $`\mathbb{N}`
+({forward}`BialgHom.natLERec.directedSystem`), which is how sequential directed colimits of
+bialgebras are usually presented.
 -/
 
 public section
@@ -118,9 +124,9 @@ namespace BialgHom
 variable {R A B : Type*} [CommRing R] [Ring A] [Ring B] [Algebra R A] [Algebra R B]
   [CoalgebraStruct R A] [CoalgebraStruct R B]
 
-/-- The kernel of a surjective bialgebra morphism `f : A →ₐc[R] B` is a coideal: the
-comultiplication of an element of the kernel lies in `ker f ⊗ A + A ⊗ ker f`. Surjectivity
-identifies this ideal with the kernel of the tensor-square map. -/
+/-- The kernel of a surjective bialgebra morphism {lean}`f : A →ₐc[R] B` is a coideal: the
+comultiplication of an element of the kernel lies in $`\ker f \otimes A + A \otimes \ker f`.
+Surjectivity identifies this ideal with the kernel of the tensor-square map. -/
 theorem comul_mem_leftTensorIdeal_sup_rightTensorIdeal_of_surjective (f : A →ₐc[R] B)
     (hf : Function.Surjective f) {x : A} (hx : x ∈ RingHom.ker (f.toAlgHom : A →+* B)) :
     Coalgebra.comul (R := R) x ∈
@@ -147,7 +153,7 @@ namespace BialgHom
 variable {R A B : Type*} [CommSemiring R] [Semiring A] [Bialgebra R A] [Semiring B]
   [Bialgebra R B]
 
-/-- The comultiplication of `B` at `f a` is `(f ⊗ f) (Δ a)`. -/
+/-- The comultiplication of {lean}`B` at {lean}`f a` is $`(f \otimes f) (\Delta a)`. -/
 theorem comulAlgHom_apply_map (f : A →ₐc[R] B) (a : A) :
     Bialgebra.comulAlgHom R B (f a) =
       Algebra.TensorProduct.map (f : A →ₐ[R] B) (f : A →ₐ[R] B) (Bialgebra.comulAlgHom R A a) :=
@@ -160,11 +166,13 @@ namespace BialgHom
 variable {R : Type*} [CommSemiring R] {A : ℕ → Type*} [∀ n, Semiring (A n)]
   [∀ n, Bialgebra R (A n)] (g : ∀ n, A n →ₐc[R] A (n + 1))
 
-/-- The composite `A i →ₐc[R] A j`, for `i ≤ j`, of a sequence of bialgebra morphisms
-`g k : A k →ₐc[R] A (k + 1)` for `i ≤ k < j`. These are the transition maps of the directed system
-generated by `g` (`BialgHom.natLERec.directedSystem`). This is the bialgebra version of Mathlib's
-`FirstOrder.Language.DirectedSystem.natLERec` and of `StarAlgHom.natLERec`, whose construction
-through `Nat.leRecOn` it follows. -/
+/-- The composite {lean}`A i →ₐc[R] A j`, for $`i \le j`, of a sequence of bialgebra morphisms
+{lean}`fun k => (g k : A k →ₐc[R] A (k + 1))` for $`i \le k < j`. These are the transition maps of
+the directed system generated by {lean}`g` ({forward}`BialgHom.natLERec.directedSystem`). This is
+the bialgebra version of Mathlib's
+{name (scope := "Mathlib.ModelTheory.DirectLimit")}`FirstOrder.Language.DirectedSystem.natLERec` and
+of {name (scope := "TauCeti.Algebra.Star.StarAlgHom")}`StarAlgHom.natLERec`, whose construction
+through {name}`Nat.leRecOn` it follows. -/
 noncomputable def natLERec (i j : ℕ) (h : i ≤ j) : A i →ₐc[R] A j :=
   Nat.leRecOn h (fun {k} φ ↦ (g k).comp φ) (BialgHom.id R _)
 
@@ -173,12 +181,12 @@ noncomputable def natLERec (i j : ℕ) (h : i ≤ j) : A i →ₐc[R] A j :=
 theorem natLERec_self (i : ℕ) : natLERec g i i le_rfl = BialgHom.id R _ :=
   Nat.leRecOn_self _
 
-/-- The composite to the stage after `k` is `g k` after the composite to `k`. -/
+/-- The composite to the stage after {lean}`k` is {lean}`g k` after the composite to {lean}`k`. -/
 theorem natLERec_succ {i k : ℕ} (h : i ≤ k) :
     natLERec g i (k + 1) (h.trans k.le_succ) = (g k).comp (natLERec g i k h) :=
   Nat.leRecOn_succ h _
 
-/-- The composite from a stage to the next one is `g`. -/
+/-- The composite from a stage to the next one is {lean}`g`. -/
 @[simp]
 theorem natLERec_self_succ (n : ℕ) (h : n ≤ n + 1) : natLERec g n (n + 1) h = g n := by
   rw [natLERec_succ g le_rfl, natLERec_self, BialgHom.comp_id]

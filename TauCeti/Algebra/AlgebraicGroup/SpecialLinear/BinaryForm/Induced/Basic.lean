@@ -11,71 +11,83 @@ import TauCeti.Algebra.AlgebraicGroup.CharacterValue
 import TauCeti.Algebra.Polynomial.Laurent.Basic
 import TauCeti.Algebra.Polynomial.Laurent.Coeff
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.UnipotentCharts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Binary forms are the induced modules of `SL₂`
+# Binary forms are the induced modules of $`\operatorname{SL}_2`
 
-Let `B ⊆ SL₂` be the subgroup scheme of upper-triangular matrices over a commutative ring `R`, and
-let `χ` be its first diagonal character, `χ [[t, u], [0, t⁻¹]] = t`
-(`TauCeti.SpecialLinear.UpperTriangular.diagonalGroupLike R 2 0`). For an integer `n`, the
-functions `f` on `SL₂` with
+Let $`B \subseteq \operatorname{SL}_2` be the subgroup scheme of upper-triangular matrices over a
+commutative ring $`R`, and let $`\chi` be its first diagonal character,
+$`\chi [[t, u], [0, t^{-1}]] = t`
+({forward_lean}`TauCeti.SpecialLinear.UpperTriangular.diagonalGroupLike R 2 0`). For an integer
+$`n`, the functions $`f` on $`\operatorname{SL}_2` with
 
-```text
+```
 f(g b) = χ(b)ⁿ f(g),        (a • f)(g) = f(a⁻¹ g),
 ```
 
-form the rational `SL₂`-module induced from the character `χ⁻ⁿ` of `B`. This file computes it for
-every `n`, over every commutative ring:
+form the rational $`\operatorname{SL}_2`-module induced from the character $`\chi^{-n}` of $`B`.
+This file computes it for every $`n`, over every commutative ring:
 
-* for `n = d ≥ 0` it is the module of binary forms of degree `d`: the functions are the
-  polynomials `p(a, c)` in the first column `(a, c)` of the generic matrix, with `p` homogeneous
-  of degree `d` (`binaryFormFunctions_eq_rightWeightSubcomodule`);
-* for `n < 0` it is zero (`rightWeightSubcomodule_diagonalGroupLike_zpow_eq_bot_of_neg`).
+* for $`n = d \ge 0` it is the module of binary forms of degree $`d`: the functions are the
+  polynomials $`p(a, c)` in the first column $`(a, c)` of the generic matrix, with $`p` homogeneous
+  of degree $`d`
+  ({forward (full := TauCeti.SpecialLinear.binaryFormFunctions_eq_rightWeightSubcomodule)}`binaryFormFunctions_eq_rightWeightSubcomodule`);
+* for $`n < 0` it is zero
+  ({forward (full := TauCeti.SpecialLinear.rightWeightSubcomodule_diagonalGroupLike_zpow_eq_bot_of_neg)}`rightWeightSubcomodule_diagonalGroupLike_zpow_eq_bot_of_neg`).
 
 Consequently evaluation at the first column, composed with the antipode, is an isomorphism of
-comodules from the binary forms `R[x, y]_d`, with `(g • f)(v) = f(g⁻¹ v)`, onto the comodule
-induced from `χ⁻ᵈ` in the sense of the cotensor product (`binaryFormsInducedHom`,
-`binaryFormsInducedHom_bijective`), and the comodule induced from `χⁿ` with `n > 0` is zero
-(`induced_diagonalGroupLike_zpow_eq_bot_of_pos`). Under this isomorphism the counit of Frobenius
-reciprocity, evaluation at the identity, is `f ↦ f(1, 0)` (`inducedEval_binaryFormsInducedHom`).
+comodules from the binary forms $`R[x, y]_d`, with $`(g \cdot f)(v) = f(g^{-1} v)`, onto the
+comodule induced from $`\chi^{-d}` in the sense of the cotensor product
+({forward (full := TauCeti.SpecialLinear.binaryFormsInducedHom)}`binaryFormsInducedHom`,
+{forward (full := TauCeti.SpecialLinear.binaryFormsInducedHom_bijective)}`binaryFormsInducedHom_bijective`),
+and the comodule induced from $`\chi^n` with $`n > 0` is zero
+({forward (full := TauCeti.SpecialLinear.induced_diagonalGroupLike_zpow_eq_bot_of_pos)}`induced_diagonalGroupLike_zpow_eq_bot_of_pos`).
+Under this isomorphism the counit of Frobenius reciprocity, evaluation at the identity, is
+$`f \mapsto f(1, 0)`
+({forward (full := TauCeti.SpecialLinear.inducedEval_binaryFormsInducedHom)}`inducedEval_binaryFormsInducedHom`).
 
-This file works with the upper-triangular subgroup `B` throughout. The other common
-normalization takes the roots of the opposite, lower-triangular Borel subgroup `B⁻` as negative
-and induces from `B⁻`. Conjugation by the Weyl element `[[0, -1], [1, 0]]` carries the results of
-this file to that normalization: this is proved in
-`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.BinaryForm.Induced.Opposite`, where the module induced
-from the `n`-th power of the fundamental dominant weight of `B⁻` is shown to be zero for `n < 0`
-and to be the module of binary forms of degree `d` for `n = d ≥ 0`, over every commutative ring.
+This file works with the upper-triangular subgroup $`B` throughout. The other common normalization
+takes the roots of the opposite, lower-triangular Borel subgroup $`B^-` as negative and induces from
+$`B^-`. Conjugation by the Weyl element $`[[0, -1], [1, 0]]` carries the results of this file to
+that normalization: this is proved in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.BinaryForm.Induced.Opposite`, where
+the module induced from the $`n`-th power of the fundamental dominant weight of $`B^-` is shown to
+be zero for $`n < 0` and to be the module of binary forms of degree $`d` for $`n = d \ge 0`, over
+every commutative ring.
 
 ## Main declarations
 
-* `TauCeti.SpecialLinear.binaryFormFunctions_eq_rightWeightSubcomodule`: the degree-`d`
-  polynomials in the first column are exactly the functions with `f(g b) = χ(b)ᵈ f(g)`.
-* `TauCeti.SpecialLinear.rightWeightSubcomodule_diagonalGroupLike_zpow_eq_bot_of_neg`: there is no
-  nonzero function with `f(g b) = χ(b)ⁿ f(g)` when `n < 0`.
-* `TauCeti.SpecialLinear.not_isOfFinOrder_diagonalGroupLike_two_zero`: the character `χ` has
-  infinite order over a nonzero ring.
-* `TauCeti.SpecialLinear.binaryFormsInducedHom`, with
-  `TauCeti.SpecialLinear.binaryFormsInducedHom_bijective`: the isomorphism of comodules from the
-  binary forms of degree `d` onto the comodule induced from the character `χ⁻ᵈ`.
-* `TauCeti.SpecialLinear.inducedEval_binaryFormsInducedHom`: evaluation at the identity is
-  `f ↦ f(1, 0)`.
-* `TauCeti.SpecialLinear.induced_diagonalGroupLike_zpow_eq_bot_of_pos`: the comodule induced
-  from `χⁿ` with `n > 0` is zero.
+* {forward}`TauCeti.SpecialLinear.binaryFormFunctions_eq_rightWeightSubcomodule`: the degree-$`d`
+  polynomials in the first column are exactly the functions with $`f(g b) = \chi(b)^d f(g)`.
+* {forward}`TauCeti.SpecialLinear.rightWeightSubcomodule_diagonalGroupLike_zpow_eq_bot_of_neg`:
+  there is no nonzero function with $`f(g b) = \chi(b)^n f(g)` when $`n < 0`.
+* {forward}`TauCeti.SpecialLinear.not_isOfFinOrder_diagonalGroupLike_two_zero`: the character
+  $`\chi` has infinite order over a nonzero ring.
+* {forward}`TauCeti.SpecialLinear.binaryFormsInducedHom`, with
+  {forward}`TauCeti.SpecialLinear.binaryFormsInducedHom_bijective`: the isomorphism of comodules
+  from the binary forms of degree $`d` onto the comodule induced from the character $`\chi^{-d}`.
+* {forward}`TauCeti.SpecialLinear.inducedEval_binaryFormsInducedHom`: evaluation at the identity is
+  $`f \mapsto f(1, 0)`.
+* {forward}`TauCeti.SpecialLinear.induced_diagonalGroupLike_zpow_eq_bot_of_pos`: the comodule
+  induced from $`\chi^n` with $`n > 0` is zero.
 
 ## Implementation notes
 
-A function with `f(g b) = χ(b)ⁿ f(g)` is invariant under right translation by the upper unipotent
-subgroup `N⁺`, on which `χ` is trivial, so it is a polynomial `p(a, c)` in the first column
-(`TauCeti.SpecialLinear.range_columnOrbitHom_two_zero_eq_coinvariants`). Translating the generic
-point by the generic diagonal point `diag(T, T⁻¹)` over the Laurent polynomial ring `O(SL₂)[T, T⁻¹]`
-multiplies the degree-`e` part of `p(a, c)` by `Tᵉ` and `f` by `Tⁿ`; comparing coefficients, `p`
-is homogeneous of degree `n`, and is zero when `n < 0`.
+A function with $`f(g b) = \chi(b)^n f(g)` is invariant under right translation by the upper
+unipotent subgroup $`N^+`, on which $`\chi` is trivial, so it is a polynomial $`p(a, c)` in the
+first column ({name}`TauCeti.SpecialLinear.range_columnOrbitHom_two_zero_eq_coinvariants`).
+Translating the generic point by the generic diagonal point $`\operatorname{diag}(T, T^{-1})` over
+the Laurent polynomial ring $`O(\operatorname{SL}_2)[T, T^{-1}]` multiplies the degree-$`e` part of
+$`p(a, c)` by $`T^e` and $`f` by $`T^n`; comparing coefficients, $`p` is homogeneous of degree $`n`,
+and is zero when $`n < 0`.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., II.2.16 and Proposition II.2.6.
-* J. S. Milne, *Algebraic Groups* (2017), Definition 22.21 and Proposition 22.27.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., II.2.16 and Proposition II.2.6.
+* J. S. Milne, _Algebraic Groups_ (2017), Definition 22.21 and Proposition 22.27.
 -/
 
 public section
@@ -93,10 +105,10 @@ variable {R : Type u} [CommRing R]
 
 attribute [local instance] GeneralLinear.standardComodule standardComodule
 
-/-! ### Functions of weight `χⁿ` -/
+/-! ### Functions of weight $`\chi^n` -/
 
-/-- Right translation by an upper-triangular point with first diagonal entry `t` multiplies a
-function of right weight `χⁿ` by `tⁿ`. -/
+/-- Right translation by an upper-triangular point with first diagonal entry {lean}`t` multiplies a
+function of right weight $`\chi^n` by $`t^n`. -/
 private theorem ofConv_mul_of_mem_rightWeightSubcomodule_zpow {A : Type v} [CommRing A]
     [Algebra R A] {n : ℤ} {F : coordinateHopfAlgebra R 2}
     (hF : F ∈ (UpperTriangular.diagonalGroupLike R 2 0 ^ n).rightWeightSubcomodule
@@ -123,7 +135,7 @@ private theorem ofConv_mul_of_mem_rightWeightSubcomodule_zpow {A : Type v} [Comm
   rw [CommHopfAlgCat.quotientPointsHom_apply]
   exact key
 
-/-- A function of right weight `χⁿ` is invariant under right translation by the upper unipotent
+/-- A function of right weight $`\chi^n` is invariant under right translation by the upper unipotent
 subgroup, on which the diagonal character is trivial. -/
 private theorem mem_coinvariants_of_mem_rightWeightSubcomodule_zpow {n : ℤ}
     {F : coordinateHopfAlgebra R 2}
@@ -140,8 +152,8 @@ private theorem mem_coinvariants_of_mem_rightWeightSubcomodule_zpow {n : ℤ}
   exact h
 
 open scoped LaurentPolynomial in
-/-- If `p(a, c)` has right weight `χⁿ`, then `p` has no homogeneous component of a degree other
-than `n`. -/
+/-- If $`p(a, c)` has right weight $`\chi^n`, then {lean}`p` has no homogeneous component of a
+degree other than {lean}`n`. -/
 private theorem homogeneousComponent_eq_zero_of_columnOrbitHom_mem_rightWeightSubcomodule_zpow
     {n : ℤ} {p : MvPolynomial (Fin 2) R}
     (hp : letI := polynomialComodule R 2
@@ -199,8 +211,8 @@ private theorem homogeneousComponent_eq_zero_of_columnOrbitHom_mem_rightWeightSu
     rw [ite_eq_left (Nat.lt_succ_iff.mpr (not_lt.mp hle)), ite_eq_right he.symm] at h4
     exact columnOrbitHom_two_zero_injective (h4.trans (map_zero _).symm)
 
-/-- A function of right weight `χⁿ` is a polynomial `p(a, c)` in the first column, and `p` has no
-homogeneous component of a degree other than `n`. -/
+/-- A function of right weight $`\chi^n` is a polynomial $`p(a, c)` in the first column, and $`p`
+has no homogeneous component of a degree other than {lean}`n`. -/
 private theorem exists_columnOrbitHom_eq_of_mem_rightWeightSubcomodule_zpow {n : ℤ}
     {F : coordinateHopfAlgebra R 2}
     (hF : F ∈ (UpperTriangular.diagonalGroupLike R 2 0 ^ n).rightWeightSubcomodule
@@ -217,10 +229,10 @@ private theorem exists_columnOrbitHom_eq_of_mem_rightWeightSubcomodule_zpow {n :
   exact ⟨p, rfl, fun e he ↦
     homogeneousComponent_eq_zero_of_columnOrbitHom_mem_rightWeightSubcomodule_zpow hF he⟩
 
-/-- **Binary forms are the functions of weight `χᵈ`.** The polynomials of degree `d` in the first
-column `(a, c)` of the generic matrix of `SL₂` are exactly the functions `f` with
-`f(g b) = χ(b)ᵈ f(g)` for `b` in the upper-triangular subgroup, where `χ` is its first diagonal
-character. This holds over every commutative ring. -/
+/-- *Binary forms are the functions of weight $`\chi^d`.* The polynomials of degree {lean}`d` in the
+first column $`(a, c)` of the generic matrix of $`\operatorname{SL}_2` are exactly the functions
+$`f` with $`f(g b) = \chi(b)^d f(g)` for $`b` in the upper-triangular subgroup, where $`\chi` is its
+first diagonal character. This holds over every commutative ring. -/
 theorem binaryFormFunctions_eq_rightWeightSubcomodule (d : ℕ) :
     binaryFormFunctions R d =
       (UpperTriangular.diagonalGroupLike R 2 0 ^ d).rightWeightSubcomodule
@@ -241,8 +253,8 @@ theorem binaryFormFunctions_eq_rightWeightSubcomodule (d : ℕ) :
         MvPolynomial.homogeneousComponent_eq_zero d p (by simpa using hd)]
     exact MvPolynomial.homogeneousComponent_isHomogeneous d p
 
-/-- **No functions of negative weight.** For `n < 0` the only function `f` on `SL₂` with
-`f(g b) = χ(b)ⁿ f(g)` for `b` in the upper-triangular subgroup is zero. -/
+/-- *No functions of negative weight.* For $`n < 0` the only function $`f` on $`\operatorname{SL}_2`
+with $`f(g b) = \chi(b)^n f(g)` for $`b` in the upper-triangular subgroup is zero. -/
 theorem rightWeightSubcomodule_diagonalGroupLike_zpow_eq_bot_of_neg {n : ℤ} (hn : n < 0) :
     (UpperTriangular.diagonalGroupLike R 2 0 ^ n).rightWeightSubcomodule
       (UpperTriangular.coordinateMap R 2).hom = ⊥ := by
@@ -258,9 +270,10 @@ theorem rightWeightSubcomodule_diagonalGroupLike_zpow_eq_bot_of_neg {n : ℤ} (h
   · rw [Subcomodule.mem_bot.mp hF]
     exact zero_mem _
 
-/-- **The first diagonal character of the upper-triangular subgroup of `SL₂` has infinite order**
-over a nonzero ring: the function `aᵈ` has weight `χᵈ`, and it is not constant for `d > 0`. So the
-powers `χⁿ`, `n : ℤ`, are pairwise distinct (`injective_zpow_iff_not_isOfFinOrder`). -/
+/-- *The first diagonal character of the upper-triangular subgroup of $`\operatorname{SL}_2` has
+infinite order* over a nonzero ring: the function $`a^d` has weight $`\chi^d`, and it is not
+constant for $`d > 0`. So the powers $`\chi^n`, $`n : \mathbb{Z}`, are pairwise distinct
+({name}`injective_zpow_iff_not_isOfFinOrder`). -/
 theorem not_isOfFinOrder_diagonalGroupLike_two_zero [Nontrivial R] :
     ¬IsOfFinOrder (UpperTriangular.diagonalGroupLike R 2 0) := by
   let _ := polynomialComodule R 2
@@ -281,11 +294,11 @@ theorem not_isOfFinOrder_diagonalGroupLike_two_zero [Nontrivial R] :
 /-! ### The induced comodules -/
 
 variable (R) in
-/-- **Binary forms are induced from the upper-triangular subgroup.** The comodule morphism
-`f ↦ 1 ⊗ S (f(a, c))` from the binary forms of degree `d` to the comodule induced from the
-character `χ⁻ᵈ` of the upper-triangular subgroup of `SL₂`, where `(a, c)` is the first column of
-the generic matrix and `S` the antipode. It is bijective
-(`binaryFormsInducedHom_bijective`). -/
+/-- *Binary forms are induced from the upper-triangular subgroup.* The comodule morphism
+$`f \mapsto 1 \otimes S (f(a, c))` from the binary forms of degree {lean}`d` to the comodule induced
+from the character $`\chi^{-d}` of the upper-triangular subgroup of $`\operatorname{SL}_2`, where
+$`(a, c)` is the first column of the generic matrix and $`S` the antipode. It is bijective
+({forward}`binaryFormsInducedHom_bijective`). -/
 noncomputable def binaryFormsInducedHom (d : ℕ) :
     letI := polynomialComodule R 2
     letI := Comodule.groupLike (R := R) (C := UpperTriangular.coordinateHopfAlgebra R 2) (M := R)
@@ -301,7 +314,8 @@ noncomputable def binaryFormsInducedHom (d : ℕ) :
         ← binaryFormFunctions_eq_rightWeightSubcomodule]
       exact mem_binaryFormFunctions.mpr ⟨f, mem_binaryForms.mp f.property, rfl⟩)
 
-/-- The comparison `binaryFormsInducedHom` sends a binary form `f` to `1 ⊗ S (f(a, c))`. -/
+/-- The comparison {name}`binaryFormsInducedHom` sends a binary form {lean}`f` to
+$`1 \otimes S (f(a, c))`. -/
 theorem coe_binaryFormsInducedHom_apply {d : ℕ} (f : binaryForms R d) :
     letI := polynomialComodule R 2
     letI := Comodule.leftRegular R (coordinateHopfAlgebra R 2)
@@ -315,8 +329,8 @@ theorem coe_binaryFormsInducedHom_apply {d : ℕ} (f : binaryForms R d) :
     Comodule.coe_inducedGroupLikeLeftRegularInv_apply, Comodule.Hom.codRestrict_apply,
     Comodule.Hom.comp_apply, Subcomodule.subtype_apply]
 
-/-- **The binary forms of degree `d` are the comodule induced from `χ⁻ᵈ`**: the comparison
-`binaryFormsInducedHom` is bijective, over every commutative ring. -/
+/-- *The binary forms of degree {lean}`d` are the comodule induced from $`\chi^{-d}`*: the
+comparison {name}`binaryFormsInducedHom` is bijective, over every commutative ring. -/
 theorem binaryFormsInducedHom_bijective (d : ℕ) :
     letI := polynomialComodule R 2
     letI := Comodule.groupLike (R := R) (C := UpperTriangular.coordinateHopfAlgebra R 2) (M := R)
@@ -346,9 +360,9 @@ theorem binaryFormsInducedHom_bijective (d : ℕ) :
       ← Comodule.coe_inducedGroupLikeLeftRegularInv_apply,
       Comodule.inducedGroupLikeLeftRegularInv_inducedGroupLikeLeftRegularHom]
 
-/-- **Evaluation at the identity.** Under `binaryFormsInducedHom`, the counit of Frobenius
-reciprocity `Comodule.inducedEval` is the value `f(1, 0)` of a binary form at the first basis
-vector, that is, its coefficient of `xᵈ`. -/
+/-- *Evaluation at the identity.* Under {name}`binaryFormsInducedHom`, the counit of Frobenius
+reciprocity {name}`Comodule.inducedEval` is the value $`f(1, 0)` of a binary form at the first basis
+vector, that is, its coefficient of $`x^d`. -/
 theorem inducedEval_binaryFormsInducedHom {d : ℕ} (f : binaryForms R d) :
     letI := polynomialComodule R 2
     letI := Comodule.groupLike (R := R) (C := UpperTriangular.coordinateHopfAlgebra R 2) (M := R)
@@ -372,9 +386,9 @@ theorem inducedEval_binaryFormsInducedHom {d : ℕ} (f : binaryForms R d) :
   refine congrArg (MvPolynomial.eval · (f : MvPolynomial (Fin 2) R)) (funext fun i ↦ ?_)
   fin_cases i <;> simp
 
-/-- **Induction from a positive power of the diagonal character vanishes.** For `n > 0` the
-comodule induced from the character `χⁿ` of the upper-triangular subgroup of `SL₂` is zero: its
-functions satisfy `f(g b) = χ(b)⁻ⁿ f(g)`. -/
+/-- *Induction from a positive power of the diagonal character vanishes.* For $`n > 0` the comodule
+induced from the character $`\chi^n` of the upper-triangular subgroup of $`\operatorname{SL}_2` is
+zero: its functions satisfy $`f(g b) = \chi(b)^{-n} f(g)`. -/
 theorem induced_diagonalGroupLike_zpow_eq_bot_of_pos {n : ℤ} (hn : 0 < n) :
     letI := Comodule.groupLike (R := R) (C := UpperTriangular.coordinateHopfAlgebra R 2) (M := R)
       (UpperTriangular.diagonalGroupLike R 2 0 ^ n)

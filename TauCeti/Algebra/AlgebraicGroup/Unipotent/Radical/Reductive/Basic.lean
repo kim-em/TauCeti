@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Reductive.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Construction
 import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unipotent radical and reductivity
@@ -20,16 +23,16 @@ ground field is trivial.
 
 ## Main declarations
 
-* `reductiveCommHopfAlgProperty_iff_unipotentRadicalDefiningIdeal_baseChange_eq_augmentation`:
-  reductivity is equivalent to smoothness, geometric connectedness, and triviality of the
-  geometric unipotent radical.
-* `TauCeti.reductiveCommHopfAlgProperty.unipotentRadicalDefiningIdeal_eq_augmentation`:
+* {forward (full := TauCeti.reductiveCommHopfAlgProperty_iff_unipotentRadicalDefiningIdeal_baseChange_eq_augmentation)}`reductiveCommHopfAlgProperty_iff_unipotentRadicalDefiningIdeal_baseChange_eq_augmentation`:
+  reductivity is equivalent to smoothness, geometric connectedness, and triviality of the geometric
+  unipotent radical.
+* {forward}`TauCeti.reductiveCommHopfAlgProperty.unipotentRadicalDefiningIdeal_eq_augmentation`:
   a reductive group's unipotent radical over the ground field is trivial.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§6.45--6.46.
-* A. Borel, *Linear Algebraic Groups*, §11.21.
+* J. S. Milne, _Algebraic Groups_ (2017), §§6.45--6.46.
+* A. Borel, _Linear Algebraic Groups_, §11.21.
 -/
 
 public section

@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Symplectic.IsotropicFlag.Tangent
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.Adjoint.WeightSpace
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.RootSubgroup.Line
 
+set_option doc.verso true
+
 /-!
 # Positive adjoint weights of the symplectic flag subgroup
 
@@ -23,9 +25,10 @@ maximal torus.
 
 ## References
 
-* `TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Pinning.Basic`, the special-linear precedent.
-* J. S. Milne, *Algebraic Groups* (2017), §§21.1 and 24.6.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
+* {module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Pinning.Basic`, the special-linear
+  precedent.
+* J. S. Milne, _Algebraic Groups_ (2017), §§21.1 and 24.6.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
 -/
 
 public section

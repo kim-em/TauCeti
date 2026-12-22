@@ -9,26 +9,30 @@ public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Center
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Coinvariants.Exactness
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Coinvariants.ShortExact
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.FormallySmooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Induction along the centre of the unipotent radical
 
-Let `G` be a reduced affine group of finite type over an algebraically closed field, with unipotent
-radical `U = R_u(G)`, and let `N` be the reduced connected centre of `U`. Then `N` is a connected
-normal smooth unipotent subgroup of `G`, and it is trivial exactly when `U` is. So if `U` is
-nontrivial, the Lie algebra of `G ⧸ N` has smaller dimension than that of `G`, and a property of
-reduced affine groups can be proved by induction: for groups with trivial unipotent radical, and by
-passing from `G ⧸ N` to `G`. In characteristic zero `N` is a vector group, so this reduces questions
-about the unipotent radical to questions about vector groups.
+Let $`G` be a reduced affine group of finite type over an algebraically closed field, with unipotent
+radical $`U = R_u(G)`, and let $`N` be the reduced connected centre of $`U`. Then $`N` is a
+connected normal smooth unipotent subgroup of $`G`, and it is trivial exactly when $`U` is. So if
+$`U` is nontrivial, the Lie algebra of $`G / N` has smaller dimension than that of $`G`, and a
+property of reduced affine groups can be proved by induction: for groups with trivial unipotent
+radical, and by passing from $`G / N` to $`G`. In characteristic zero $`N` is a vector group, so
+this reduces questions about the unipotent radical to questions about vector groups.
 
 ## Main declarations
 
-* `TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalCenter_induction`: the induction principle.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalCenter_induction`: the induction
+  principle.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), the proof of Theorem 16.33, pp. 335–336.
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §10.6.
+* J. S. Milne, _Algebraic Groups_ (2017), the proof of Theorem 16.33, pp. 335–336.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §10.6.
 -/
 
 public section
@@ -43,11 +47,12 @@ variable {k : Type u} [Field k] [IsAlgClosed k]
 
 namespace FiniteTypeCommHopfAlgCat
 
-/-- **Induction along the centre of the unipotent radical.** Over an algebraically closed field, a
+/-- *Induction along the centre of the unipotent radical.* Over an algebraically closed field, a
 property of reduced affine groups of finite type holds for all of them if it holds for those with
-trivial unipotent radical, and if it passes from the quotient `Q = G ⧸ N` to `G` whenever `R_u(G)`
-is nontrivial and `N` is its reduced connected centre. The quotient is given by a faithfully flat
-homomorphism `G → Q` with kernel `N`, in coordinates `p : O(Q) ⟶ O(G)`. -/
+trivial unipotent radical, and if it passes from the quotient $`Q = G / N` to {lean}`G` whenever
+$`R_u(G)` is nontrivial and $`N` is its reduced connected centre. The quotient is given by a
+faithfully flat homomorphism $`G \to Q` with kernel $`N`, in coordinates
+$`p : O(Q) \longrightarrow O(G)`. -/
 theorem unipotentRadicalCenter_induction {motive : FiniteTypeCommHopfAlgCat.{u, u} k → Prop}
     (trivial : ∀ (G : FiniteTypeCommHopfAlgCat.{u, u} k) [IsReduced G],
       unipotentRadicalDefiningIdeal G = HopfIdeal.augmentation k G → motive G)

@@ -10,6 +10,9 @@ public import TauCeti.Algebra.AlgebraicGroup.Solvable.LieKolchin
 public import TauCeti.Algebra.AlgebraicGroup.Representation.UnipotentPoint.Character
 import TauCeti.Algebra.AlgebraicGroup.Unipotent.ClosedSubgroup
 import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.PointAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The character kernel of a connected solvable group is unipotent
@@ -19,17 +22,18 @@ finite type is unipotent precisely when every algebraic character evaluates to o
 common kernel of characters has geometrically unipotent points. No smoothness or reducedness
 of that kernel is assumed. Trivial character values imply unipotence for points valued in any
 commutative algebra, reduced or not
-(`TauCeti.HopfAlgebra.isUnipotentPoint_of_forall_apply_groupLike_eq_one`).
+({forward}`TauCeti.HopfAlgebra.isUnipotentPoint_of_forall_apply_groupLike_eq_one`).
 
-Lie--Kolchin makes every representation upper triangular with characters on the diagonal;
-trivial character values make its point action upper unitriangular. The triangular argument is
-shared with `CommHopfAlgCat.isUnipotentPoint_derived_of_isSolvable`. The kernel identifies the
-unipotent obstruction to detecting a connected solvable group by its characters.
+Lie--Kolchin makes every representation upper triangular with characters on the diagonal; trivial
+character values make its point action upper unitriangular. The triangular argument is shared with
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Solvable.Derived.Unipotent")}`CommHopfAlgCat.isUnipotentPoint_derived_of_isSolvable`.
+The kernel identifies the unipotent obstruction to detecting a connected solvable group by its
+characters.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, §10.
-* T. A. Springer, *Linear Algebraic Groups*, §6.3.
+* A. Borel, _Linear Algebraic Groups_, §10.
+* T. A. Springer, _Linear Algebraic Groups_, §6.3.
 -/
 
 public section

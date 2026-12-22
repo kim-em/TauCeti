@@ -6,23 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.Pinning.Antidiagonal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points of the torus and Borel subgroup of the antidiagonal symplectic pinning
 
-The pinning `TauCeti.Symplectic.antidiagPinning` of the subgroup scheme preserving the antidiagonal
-alternating form `Q = TauCeti.JAntidiag m R` is the standard pinning of `Sp₂ₘ` transported along
-conjugation by the signed permutation `P = TauCeti.antidiagCongr m R`, with `P Q Pᵀ = JFin m R`.
-On algebra-valued points, the transport sends a matrix `M` preserving `JFin` to `P⁻¹ M P`
-(`TauCeti.Symplectic.constantFormPinning_torus_points`,
-`TauCeti.Symplectic.mem_quotientPointsSubgroup_constantFormPinning_borel_iff`). This file computes
-the points of the transported torus and Borel subgroup as matrices:
+The pinning {name}`TauCeti.Symplectic.antidiagPinning` of the subgroup scheme preserving the
+antidiagonal alternating form $`Q` =
+{forward_lean (ns := TauCeti.Symplectic)}`TauCeti.JAntidiag m R` is the standard pinning of
+$`\mathrm{Sp}_{2m}` transported along conjugation by the signed permutation $`P` =
+{forward_lean (ns := TauCeti.Symplectic)}`TauCeti.antidiagCongr m R`, with $`P Q P^{\mathsf{T}}` =
+{forward_lean (ns := TauCeti.Symplectic)}`JFin m R`. On algebra-valued points, the transport sends a
+matrix $`M` preserving {forward_lean (ns := TauCeti.Symplectic)}`JFin` to $`P^{-1} M P`
+({name}`TauCeti.Symplectic.constantFormPinning_torus_points`,
+{name}`TauCeti.Symplectic.mem_quotientPointsSubgroup_constantFormPinning_borel_iff`). This file
+computes the points of the transported torus and Borel subgroup as matrices:
 
-* the torus point of `t = (t₁, …, t_m)` is `diag(t₁, …, t_m, t_m⁻¹, …, t₁⁻¹)`, the diagonal torus
-  `diag(t₁, …, t_m, t₁⁻¹, …, t_m⁻¹)` of the `JFin` model with its entries in flag order
-  (`TauCeti.Symplectic.antidiagPinning_torus_points`);
-* a point of the group preserving `Q` lies in the Borel subgroup exactly when its matrix is upper
-  triangular (`TauCeti.Symplectic.mem_quotientPointsSubgroup_antidiagPinning_borel_iff`).
+* the torus point of $`t = (t_1, \ldots, t_m)` is
+  $`\operatorname{diag}(t_1, \ldots, t_m, t_m^{-1}, \ldots, t_1^{-1})`, the diagonal torus
+  $`\operatorname{diag}(t_1, \ldots, t_m, t_1^{-1}, \ldots, t_m^{-1})` of the
+  {forward_lean (ns := TauCeti.Symplectic)}`JFin` model with its entries in flag order
+  ({forward}`TauCeti.Symplectic.antidiagPinning_torus_points`);
+* a point of the group preserving $`Q` lies in the Borel subgroup exactly when its matrix is upper
+  triangular ({forward}`TauCeti.Symplectic.mem_quotientPointsSubgroup_antidiagPinning_borel_iff`).
 
 So over every connected nontrivial ring this is the pinning with the diagonal torus and the upper
 triangular Borel subgroup, the convention for the symplectic group of the antidiagonal form used
@@ -30,11 +38,11 @@ by Cai, Friedberg and Kaplan.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1, for transporting pinnings.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1, for transporting pinnings.
 * Y. Cai, S. Friedberg, E. Kaplan, *Doubling constructions: local and global theory, with an
-  application to global functoriality for non-generic cuspidal representations*, Ann. of Math.
-  §1, for `Sp₂ₘ` defined by the antidiagonal form with its diagonal torus and upper triangular
-  Borel subgroup.
+  application to global functoriality for non-generic cuspidal representations*, Ann. of Math. §1,
+  for $`\mathrm{Sp}_{2m}` defined by the antidiagonal form with its diagonal torus and upper
+  triangular Borel subgroup.
 -/
 
 public section
@@ -49,9 +57,10 @@ universe u v
 
 variable (R : Type u) [CommRing R] [Nontrivial R] [ConnectedSpace (PrimeSpectrum R)] (m : ℕ)
 
-/-- **The torus of the antidiagonal pinning on points.** The point of the transported torus given
-by `t = (t₁, …, t_m)` has matrix `diag(t₁, …, t_m, t_m⁻¹, …, t₁⁻¹)`: the symplectic diagonal
-coordinates `(t₁, …, t_m, t₁⁻¹, …, t_m⁻¹)` read in the flag order. -/
+/-- *The torus of the antidiagonal pinning on points.* The point of the transported torus given by
+$`t = (t_1, \ldots, t_m)` has matrix
+$`\operatorname{diag}(t_1, \ldots, t_m, t_m^{-1}, \ldots, t_1^{-1})`: the symplectic diagonal
+coordinates $`(t_1, \ldots, t_m, t_1^{-1}, \ldots, t_m^{-1})` read in the flag order. -/
 theorem antidiagPinning_torus_points (A : Type v) [CommRing A] [Algebra R A]
     (t : HopfAlgebra.points (R := R)
       (H := MonoidAlgebra R (Multiplicative (ULift.{u} (Fin m) →₀ ℤ))) (CommAlgCat.of R A)) :
@@ -67,7 +76,7 @@ theorem antidiagPinning_torus_points (A : Type v) [CommRing A] [Algebra R A]
   rw [constantFormPinning_torus_points, map_antidiagCongr]
   exact antidiagCongr_inv_mul_diagonal_mul _
 
-/-- **The Borel subgroup of the antidiagonal pinning on points.** A point of the subgroup scheme
+/-- *The Borel subgroup of the antidiagonal pinning on points.* A point of the subgroup scheme
 preserving the antidiagonal form lies in the transported Borel subgroup exactly when its matrix
 is upper triangular. -/
 theorem mem_quotientPointsSubgroup_antidiagPinning_borel_iff (A : Type v) [CommRing A]

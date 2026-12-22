@@ -8,22 +8,25 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Root.Adjoint
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Tangent.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Scalar extension of special-linear adjoint root vectors
 
-Scalar extension of the cotangent-dual model of `Lie(SLₙ)` agrees with the same
-model constructed over the new base ring. The comparison sends each normalized
-matrix-unit root vector to the corresponding root vector over that ring, retaining
-its parameter. This identifies the actual generators used in integral pinnings.
+Scalar extension of the cotangent-dual model of $`\operatorname{Lie}(\operatorname{SL}_n)` agrees
+with the same model constructed over the new base ring. The comparison sends each normalized
+matrix-unit root vector to the corresponding root vector over that ring, retaining its parameter.
+This identifies the actual generators used in integral pinnings.
 
-The ambient comparison combines `Derivation.tangentScalarExtensionEquiv`,
-`SpecialLinear.tangentCoefficientLieEquiv`, and cotangent duality. The geometric
-compatibility of the middle comparison is proved in `SpecialLinear.Tangent.BaseChange`.
+The ambient comparison combines {name}`Derivation.tangentScalarExtensionEquiv`,
+{name (full := TauCeti.SpecialLinear.tangentCoefficientLieEquiv)}`SpecialLinear.tangentCoefficientLieEquiv`,
+and cotangent duality. The geometric compatibility of the middle comparison is proved in
+{module}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Tangent.BaseChange`.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* J. S. Milne, *Algebraic Groups* (2017), §21, Example 21.2.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §21, Example 21.2.
 -/
 
 public section

@@ -7,21 +7,26 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.DiagonalTorus.RootDatum
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.A.Positive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The simple roots of the special linear group
 
-The roots `ε_i - ε_(i+1)` form the Bourbaki-numbered base of the diagonal root datum of
-`SL_{r+1}`. Its Cartan matrix is `CartanMatrix.A r`, and its positive roots are precisely
-`ε_a - ε_b` with `a < b`. This fixes the choice of positive roots corresponding to upper
-triangular matrices, for use in the standard Borel and Weyl-group descriptions.
+The roots $`\varepsilon_i - \varepsilon_{i+1}` form the Bourbaki-numbered base of the diagonal root
+datum of $`\operatorname{SL}_{r+1}`. Its Cartan matrix is {forward_lean}`CartanMatrix.A r`, and its
+positive roots are precisely $`\varepsilon_a - \varepsilon_b` with $`a < b`. This fixes the choice
+of positive roots corresponding to upper triangular matrices, for use in the standard Borel and
+Weyl-group descriptions.
 
-Under `diagonalRootDatumEquiv`, this base corresponds to `DynkinType.typeASimplyConnectedBase`.
+Under {forward_lean (ns := TauCeti.SpecialLinear)}`diagonalRootDatumEquiv`, this base corresponds to
+{name (full := TauCeti.DynkinType.typeASimplyConnectedBase)}`DynkinType.typeASimplyConnectedBase`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate I.
-* J. S. Milne, *Algebraic Groups* (2017), §21, Example 21.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate I.
+* J. S. Milne, _Algebraic Groups_ (2017), §21, Example 21.2.
 -/
 
 public section
@@ -32,7 +37,8 @@ open DynkinType
 
 universe u
 
-/-- The root index of the `i`-th simple root `ε_i - ε_(i+1)` of `SL_{r+1}`. -/
+/-- The root index of the {lean}`i`-th simple root $`\varepsilon_i - \varepsilon_{i+1}` of
+$`\operatorname{SL}_{r+1}`. -/
 def diagonalSimpleRootIndex (r : ℕ) (i : Fin r) :
     SplitTorus.CoordinateRootIndex (Fin (r + 1)) :=
   ⟨(i.castSucc, i.succ), Fin.castSucc_lt_succ.ne⟩
@@ -49,7 +55,7 @@ theorem diagonalSimpleRootIndex_injective (r : ℕ) :
   intro i j h
   exact Fin.castSucc_injective r (congrArg (fun p => p.val.1) h)
 
-/-- The Bourbaki base of the diagonal root datum of `SL_{r+1}`. -/
+/-- The Bourbaki base of the diagonal root datum of $`\operatorname{SL}_{r+1}`. -/
 noncomputable def diagonalRootBase (r : ℕ) : (diagonalRootDatum.{u} r).Base :=
   (typeASimplyConnectedBase r).map (diagonalRootDatumEquiv r)
 
@@ -79,7 +85,7 @@ theorem diagonalRootBase_support (r : ℕ) :
   ext p
   rw [mem_diagonalRootBase_support, mem_simpleSupport]
 
-/-- The simple-root pairings are the entries of the type-`A_r` Cartan matrix. -/
+/-- The simple-root pairings are the entries of the type-$`A_r` Cartan matrix. -/
 theorem diagonalRootDatum_pairing_diagonalSimpleRootIndex (r : ℕ) (i j : Fin r) :
     (diagonalRootDatum.{u} r).pairing (diagonalSimpleRootIndex r i)
       (diagonalSimpleRootIndex r j) = CartanMatrix.A r i j := by
@@ -88,15 +94,16 @@ theorem diagonalRootDatum_pairing_diagonalSimpleRootIndex (r : ℕ) (i j : Fin r
     Fin.val_castSucc, Fin.val_succ]
   split_ifs <;> omega
 
-/-- The diagonal root datum of `SL_{r+1}` with its consecutive-root base has Cartan type `A_r`. -/
+/-- The diagonal root datum of $`\operatorname{SL}_{r+1}` with its consecutive-root base has Cartan
+type $`A_r`. -/
 theorem hasCartanType_diagonalRootDatum (r : ℕ) :
     HasCartanType (diagonalRootDatum.{u} r) (diagonalRootBase r) (.A r) :=
   hasCartanType_of_pairing_eq (diagonalSimpleRootIndex_injective r)
     (diagonalRootBase_support r) fun i j => by
       simpa using diagonalRootDatum_pairing_diagonalSimpleRootIndex.{u} r i j
 
-/-- A root of the diagonal torus of `SL_{r+1}` is positive exactly when its row index is
-smaller than its column index. -/
+/-- A root of the diagonal torus of $`\operatorname{SL}_{r+1}` is positive exactly when its row
+index is smaller than its column index. -/
 @[simp] theorem diagonalRootBase_isPos_iff (r : ℕ)
     (p : SplitTorus.CoordinateRootIndex (Fin (r + 1))) :
     (diagonalRootBase.{u} r).IsPos p ↔ p.val.1 < p.val.2 := by

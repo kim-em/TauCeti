@@ -8,33 +8,37 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.SpecialOrthogonal.StandardComodule
 public import TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive
 public import TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.CoordinateRotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Irreducibility of the special orthogonal standard comodule
 
-Over a field of characteristic different from two, the standard representation of `SOₙ` is
-irreducible in dimension at least three. Coordinate half-turns isolate a chosen coordinate of a
-vector in an invariant subspace, and coordinate rotations then carry that standard basis vector to
-every other one. Thus every nonzero subcomodule is the whole standard representation.
+Over a field of characteristic different from two, the standard representation of
+$`\operatorname{SO}_n` is irreducible in dimension at least three. Coordinate half-turns isolate a
+chosen coordinate of a vector in an invariant subspace, and coordinate rotations then carry that
+standard basis vector to every other one. Thus every nonzero subcomodule is the whole standard
+representation.
 
-The dimension bound is sharp for this argument and for the statement: over an algebraically
-closed field, the standard representation of `SO₂` is the sum of two one-dimensional characters.
-That representation is completely reducible but not irreducible.
+The dimension bound is sharp for this argument and for the statement: over an algebraically closed
+field, the standard representation of $`\operatorname{SO}_2` is the sum of two one-dimensional
+characters. That representation is completely reducible but not irreducible.
 
 ## Main declarations
 
-* `TauCeti.SpecialOrthogonal.isSimpleOrder_subcomodule_of_three_le`: the subcomodules of the
-  standard representation form a simple order in dimension at least three.
-* `TauCeti.SpecialOrthogonal.isCompletelyReducible_standardComodule_of_three_le`: the standard
-  representation is completely reducible in those dimensions.
+* {forward}`TauCeti.SpecialOrthogonal.isSimpleOrder_subcomodule_of_three_le`: the subcomodules of
+  the standard representation form a simple order in dimension at least three.
+* {forward}`TauCeti.SpecialOrthogonal.isCompletelyReducible_standardComodule_of_three_le`: the
+  standard representation is completely reducible in those dimensions.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§2.3 and 4.a.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
+* J. S. Milne, _Algebraic Groups_ (2017), §§2.3 and 4.a.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
 
 The proof uses the point-action interface of
-`TauCeti.Algebra.AlgebraicGroup.SpecialOrthogonal.StandardComodule`.
+{module}`TauCeti.Algebra.AlgebraicGroup.SpecialOrthogonal.StandardComodule`.
 -/
 
 public section
@@ -53,7 +57,7 @@ variable (k : Type u) [Field k] (n : ℕ) [NeZero (2 : k)]
 
 attribute [local instance] standardComodule
 
-/-- Three distinguished coordinates in `Fin n`, available when `3 ≤ n`. -/
+/-- Three distinguished coordinates in {lean}`Fin n`, available when $`3 \le n`. -/
 private def firstThree (hn : 3 ≤ n) : Fin 3 ↪ Fin n := Fin.castLEEmb hn
 
 /-- The first three distinguished coordinates are pairwise distinct. -/
@@ -139,8 +143,8 @@ private theorem single_one_mem_of_ne_bot
     simpa only [g, Matrix.mulVec_single, MulOpposite.op_one, one_smul,
       coordinateRotation_col_left] using hrotated
 
-/-- **The standard comodule of `SOₙ` is simple in dimension at least three** over a field in
-characteristic different from two. -/
+/-- *The standard comodule of $`\operatorname{SO}_n` is simple in dimension at least three* over a
+field in characteristic different from two. -/
 theorem isSimpleOrder_subcomodule_of_three_le (hn : 3 ≤ n) :
     IsSimpleOrder (Subcomodule k (coordinateHopfAlgebra k n) (Fin n → k)) := by
   refine { exists_pair_ne := ⟨⊥, ⊤, ?_⟩, eq_bot_or_eq_top := ?_ }
@@ -161,8 +165,8 @@ theorem isSimpleOrder_subcomodule_of_three_le (hn : 3 ≤ n) :
         rw [← Subcomodule.mem_toSubmodule, htop]
         simp
 
-/-- **The standard comodule of `SOₙ` is completely reducible in dimension at least three** over
-a field of characteristic different from two. -/
+/-- *The standard comodule of $`\operatorname{SO}_n` is completely reducible in dimension at least
+three* over a field of characteristic different from two. -/
 theorem isCompletelyReducible_standardComodule_of_three_le (hn : 3 ≤ n) :
     Comodule.IsCompletelyReducible k (coordinateHopfAlgebra k n) (Fin n → k) := by
   let _ : IsSimpleOrder (Subcomodule k (coordinateHopfAlgebra k n) (Fin n → k)) :=

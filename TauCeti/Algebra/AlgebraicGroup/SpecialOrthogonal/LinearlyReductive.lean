@@ -15,42 +15,48 @@ import TauCeti.Algebra.AlgebraicGroup.SpecialOrthogonal.LowRank
 import TauCeti.Algebra.AlgebraicGroup.SpecialOrthogonal.Tangent
 import TauCeti.Algebra.AlgebraicGroup.SpecialOrthogonal.Torus
 import TauCeti.Algebra.Lie.Orthogonal.Killing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complete reducibility for special orthogonal groups in characteristic zero
 
 In characteristic zero every finite-dimensional representation of the standard special orthogonal
-group `SOₙ` is completely reducible, in every dimension.
+group $`\operatorname{SO}_n` is completely reducible, in every dimension.
 
-From dimension three on, the argument is Lie-algebraic. The tangent Lie algebra of `SOₙ` is
-Mathlib's `LieAlgebra.Orthogonal.so (Fin n) k`, which has trivial radical
-(`TauCeti.hasTrivialRadical_so`) and hence nondegenerate Killing form. Since `SOₙ` is
-geometrically connected, Weyl's complete reducibility theorem for comodules applies.
+From dimension three on, the argument is Lie-algebraic. The tangent Lie algebra of
+$`\operatorname{SO}_n` is Mathlib's {name}`LieAlgebra.Orthogonal.so` applied to
+$`\operatorname{Fin}(n)` and $`k`, which has trivial radical ({name}`TauCeti.hasTrivialRadical_so`)
+and hence nondegenerate Killing form. Since $`\operatorname{SO}_n` is geometrically connected,
+Weyl's complete reducibility theorem for comodules applies.
 
-The irreducibility of the standard module behind this needs `n ≥ 3`, and dimension two is
-genuinely different: `so₂` is a nonzero abelian Lie algebra in characteristic zero, so its Killing
-form vanishes. The low dimensions are covered by existing results instead: `SO₀` and `SO₁` are the
-special linear groups `SL₀` and `SL₁`, and `SO₂` is a torus.
+The irreducibility of the standard module behind this needs $`n \ge 3`, and dimension two is
+genuinely different: $`so_2` is a nonzero abelian Lie algebra in characteristic zero, so its Killing
+form vanishes. The low dimensions are covered by existing results instead: $`\operatorname{SO}_0`
+and $`\operatorname{SO}_1` are the special linear groups $`\operatorname{SL}_0` and
+$`\operatorname{SL}_1`, and $`\operatorname{SO}_2` is a torus.
 
 This is a concrete case of, but does not prove, the general equivalence between reductivity and
 linear reductivity in characteristic zero.
 
 The argument follows the symplectic case in
-`TauCeti/Algebra/AlgebraicGroup/Symplectic/LinearlyReductive.lean`
-(`TauCeti.Symplectic.linearlyReductiveCommHopfAlgProperty_coordinateHopfAlgebra`), with the
-orthogonal Lie algebra in place of `sp₂ₘ`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Symplectic.LinearlyReductive`
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.Symplectic.LinearlyReductive")}`TauCeti.Symplectic.linearlyReductiveCommHopfAlgProperty_coordinateHopfAlgebra`),
+with the orthogonal Lie algebra in place of $`sp_{2m}`.
 
 ## Main declarations
 
-* `TauCeti.SpecialOrthogonal.isKilling_tangent_of_three_le`: the tangent Lie algebra of `SOₙ` has
-  nondegenerate Killing form in characteristic zero, for `n ≥ 3`.
-* `TauCeti.SpecialOrthogonal.linearlyReductiveCommHopfAlgProperty_coordinateHopfAlgebra`:
-  the coordinate Hopf algebra of `SOₙ` is linearly reductive in characteristic zero.
+* {forward}`TauCeti.SpecialOrthogonal.isKilling_tangent_of_three_le`: the tangent Lie algebra of
+  $`\operatorname{SO}_n` has nondegenerate Killing form in characteristic zero, for $`n \ge 3`.
+* {forward}`TauCeti.SpecialOrthogonal.linearlyReductiveCommHopfAlgProperty_coordinateHopfAlgebra`:
+  the coordinate Hopf algebra of $`\operatorname{SO}_n` is linearly reductive in characteristic
+  zero.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §13.
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapter I, §6, for Cartan's criterion.
+* J. E. Humphreys, _Linear Algebraic Groups_, §13.
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapter I, §6, for Cartan's criterion.
 -/
 
 public section
@@ -63,8 +69,8 @@ universe u
 
 variable (k : Type u) [Field k] [CharZero k]
 
-/-- The tangent Lie algebra of `SOₙ` has nondegenerate Killing form in characteristic zero, in
-dimension at least three. -/
+/-- The tangent Lie algebra of $`\operatorname{SO}_n` has nondegenerate Killing form in
+characteristic zero, in dimension at least three. -/
 theorem isKilling_tangent_of_three_le (n : ℕ) (hn : 3 ≤ n) :
     LieAlgebra.IsKilling k
       (Derivation k (coordinateHopfAlgebra k n)
@@ -74,11 +80,11 @@ theorem isKilling_tangent_of_three_le (n : ℕ) (hn : 3 ≤ n) :
     hasTrivialRadical_so k (by rwa [Fintype.card_fin])
   exact LieEquiv.isKilling (tangentLieEquivSo (R := k) (B := k) n).symm
 
-/-- **`SOₙ` is linearly reductive in characteristic zero**, in every dimension. Every
+/-- *$`\operatorname{SO}_n` is linearly reductive in characteristic zero*, in every dimension. Every
 finite-dimensional comodule over its coordinate Hopf algebra is completely reducible.
 
-`SO₀` and `SO₁` are special linear and `SO₂` is a torus; from dimension three on the Killing form
-of the tangent Lie algebra is nondegenerate. -/
+$`\operatorname{SO}_0` and $`\operatorname{SO}_1` are special linear and $`\operatorname{SO}_2` is a
+torus; from dimension three on the Killing form of the tangent Lie algebra is nondegenerate. -/
 theorem linearlyReductiveCommHopfAlgProperty_coordinateHopfAlgebra (n : ℕ) :
     linearlyReductiveCommHopfAlgProperty k (coordinateHopfAlgebra k n) := by
   rw [← finiteTypeCoordinateHopfAlgebra_obj]

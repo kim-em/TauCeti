@@ -10,57 +10,65 @@ public import TauCeti.Algebra.AlgebraicGroup.Symplectic.DiagonalTorus.WeylGroup
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Vector.Parabolic
 import TauCeti.Algebra.Group.Submonoid.Telescoping
 import TauCeti.Order.Fin.Adjacent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Siegel base of the symplectic root datum
 
-Boxer and Pilloni use the Borel subgroup of `Sp_{2m}` that lies in the opposite Siegel parabolic
-and is upper triangular on each diagonal block. On the root datum
-`TauCeti.Symplectic.diagonalRootDatum` of the diagonal torus, whose weights `eₐ` are indexed from
-`a = 0` (their `e_{a+1}`), its positive roots are the compact roots `eᵢ - eⱼ` with `i < j` and the
-noncompact roots `-eᵢ - eⱼ` with `i ≤ j`. This file builds that base,
-`TauCeti.Symplectic.siegelRootBase`, as the image of the Bourbaki base
-`TauCeti.Symplectic.diagonalRootBase` under the signed permutation `eₐ ↦ -e_{m-1-a}`. Its simple
-roots are `eᵢ - e_{i+1}` and `-2e₀`; the first ones are the simple roots of the Siegel Levi
-subgroup `GL_m` (`TauCeti.Symplectic.siegelLeviSet`), whose roots are the compact roots.
+Boxer and Pilloni use the Borel subgroup of $`\operatorname{Sp}_{2m}` that lies in the opposite
+Siegel parabolic and is upper triangular on each diagonal block. On the root datum
+{name}`TauCeti.Symplectic.diagonalRootDatum` of the diagonal torus, whose weights $`e_a` are indexed
+from $`a = 0` (their $`e_{a+1}`), its positive roots are the compact roots $`e_i - e_j` with
+$`i < j` and the noncompact roots $`-e_i - e_j` with $`i \le j`. This file builds that base,
+{forward}`TauCeti.Symplectic.siegelRootBase`, as the image of the Bourbaki base
+{name}`TauCeti.Symplectic.diagonalRootBase` under the signed permutation $`e_a \mapsto -e_{m-1-a}`.
+Its simple roots are $`e_i - e_{i+1}` and $`-2e_0`; the first ones are the simple roots of the
+Siegel Levi subgroup $`\operatorname{GL}_m` ({forward}`TauCeti.Symplectic.siegelLeviSet`), whose
+roots are the compact roots.
 
-With `2ρ` the sum of the positive roots and `2ρ_nc` that of the noncompact ones:
-* there are `m²` positive roots, `m (m - 1) / 2` compact and `m (m + 1) / 2` noncompact;
-* `2ρ = -2 (e₀ + 2 e₁ + ⋯ + m e_{m-1})`, that is `ρ = (-1, -2, …, -m)`;
-* `2ρ_nc = -(m + 1) (e₀ + ⋯ + e_{m-1})`, that is `ρ_nc = (-(m + 1) / 2, …, -(m + 1) / 2)`;
-* a weight `k` is dominant exactly when `0 ≥ k₀ ≥ ⋯ ≥ k_{m-1}`, and dominant for the Levi
-  subgroup exactly when `k₀ ≥ ⋯ ≥ k_{m-1}`.
+With $`2\rho` the sum of the positive roots and $`2\rho_{nc}` that of the noncompact ones:
+* there are $`m^2` positive roots, $`m(m - 1) / 2` compact and $`m(m + 1) / 2` noncompact;
+* $`2\rho = -2 (e_0 + 2 e_1 + \cdots + m e_{m-1})`, that is $`\rho = (-1, -2, \ldots, -m)`;
+* $`2\rho_{nc} = -(m + 1) (e_0 + \cdots + e_{m-1})`, that is
+  $`\rho_{nc} = (-(m + 1) / 2, \ldots, -(m + 1) / 2)`;
+* a weight $`k` is dominant exactly when $`0 \ge k_0 \ge \cdots \ge k_{m-1}`, and dominant for the
+  Levi subgroup exactly when $`k_0 \ge \cdots \ge k_{m-1}`.
 
-The file treats `Sp_{2m}`; the central coordinate of the similitude group `GSp_{2m}` does not
-appear.
+The file treats $`\operatorname{Sp}_{2m}`; the central coordinate of the similitude group
+$`\operatorname{GSp}_{2m}` does not appear.
 
 ## Main definitions
 
-* `TauCeti.Symplectic.siegelFlip`: the signed permutation `eₐ ↦ -e_{m-1-a}`.
-* `TauCeti.Symplectic.siegelRootBase`: the base of Boxer and Pilloni.
-* `TauCeti.Symplectic.siegelLeviSet`: the simple roots `eᵢ - e_{i+1}` of the Siegel Levi subgroup.
+* {forward}`TauCeti.Symplectic.siegelFlip`: the signed permutation $`e_a \mapsto -e_{m-1-a}`.
+* {forward}`TauCeti.Symplectic.siegelRootBase`: the base of Boxer and Pilloni.
+* {forward}`TauCeti.Symplectic.siegelLeviSet`: the simple roots $`e_i - e_{i+1}` of the Siegel Levi
+  subgroup.
 
 ## Main results
 
-* `TauCeti.Symplectic.mem_siegelRootBase_support`: the simple roots.
-* `TauCeti.Symplectic.siegelRootBase_isPos_iff`: a root is positive exactly when it pairs
-  positively with the cocharacter `(-1, -2, …, -m)`.
-* `TauCeti.Symplectic.posRoots_inter_leviRoots_siegelLeviSet` and
-  `TauCeti.Symplectic.unipotentRoots_siegelLeviSet`: the compact and the noncompact positive
-  roots.
-* `TauCeti.Symplectic.ncard_posRoots_diagonalRootDatum` (for every base),
-  `TauCeti.Symplectic.ncard_posRoots_inter_leviRoots_siegelLeviSet` and
-  `TauCeti.Symplectic.ncard_unipotentRoots_siegelLeviSet`: their numbers.
-* `TauCeti.Symplectic.twoWeylVector_siegelRootBase_apply` and
-  `TauCeti.Symplectic.twoParabolicWeylVector_siegelLeviSet_apply`: the coordinates of `2ρ` and
-  `2ρ_nc`.
-* `TauCeti.Symplectic.mem_dominantChamber_siegelRootBase_iff` and
-  `TauCeti.Symplectic.forall_mem_siegelLeviSet_coroot'_nonneg_iff`: the two dominance cones.
-* The genus one and genus two cases, such as `TauCeti.Symplectic.posRoots_siegelRootBase_two`.
+* {forward}`TauCeti.Symplectic.mem_siegelRootBase_support`: the simple roots.
+* {forward}`TauCeti.Symplectic.siegelRootBase_isPos_iff`: a root is positive exactly when it pairs
+  positively with the cocharacter $`(-1, -2, \ldots, -m)`.
+* {forward}`TauCeti.Symplectic.posRoots_inter_leviRoots_siegelLeviSet` and
+  {forward}`TauCeti.Symplectic.unipotentRoots_siegelLeviSet`: the compact and the noncompact
+  positive roots.
+* {forward}`TauCeti.Symplectic.ncard_posRoots_diagonalRootDatum` (for every base),
+  {forward}`TauCeti.Symplectic.ncard_posRoots_inter_leviRoots_siegelLeviSet` and
+  {forward}`TauCeti.Symplectic.ncard_unipotentRoots_siegelLeviSet`: their numbers.
+* {forward}`TauCeti.Symplectic.twoWeylVector_siegelRootBase_apply` and
+  {forward}`TauCeti.Symplectic.twoParabolicWeylVector_siegelLeviSet_apply`: the coordinates of
+  $`2\rho` and $`2\rho_{nc}`.
+* {forward}`TauCeti.Symplectic.mem_dominantChamber_siegelRootBase_iff` and
+  {forward}`TauCeti.Symplectic.forall_mem_siegelLeviSet_coroot'_nonneg_iff`: the two dominance
+  cones.
+* The genus one and genus two cases, such as
+  {forward}`TauCeti.Symplectic.posRoots_siegelRootBase_two`.
 
 ## References
 
-* G. Boxer and V. Pilloni, *Higher Hida theory for Siegel modular forms*, §3.1, pp. 33–34.
+* G. Boxer and V. Pilloni, _Higher Hida theory for Siegel modular forms_, §3.1, pp. 33–34.
 -/
 
 public section
@@ -77,24 +85,24 @@ noncomputable section
 
 /-! ### The base -/
 
-/-- The signed permutation `eₐ ↦ -e_{m-1-a}` of the weights of the diagonal torus. It carries the
-Bourbaki base to the Siegel base. -/
+/-- The signed permutation $`e_a \mapsto -e_{m-1-a}` of the weights of the diagonal torus. It
+carries the Bourbaki base to the Siegel base. -/
 def siegelFlip (m : ℕ) : (diagonalRootDatum.{u} m).weylGroup :=
   diagonalWreathProductMulEquivWeylGroup m ⟨fun _ ↦ Equiv.swap false true, Fin.revPerm⟩
 
-/-- The signed permutation `siegelFlip m` sends `n eₐ` to `-n e_{m-1-a}`. -/
+/-- The signed permutation {lean}`siegelFlip m` sends $`n e_a` to $`-n e_{m-1-a}`. -/
 @[simp]
 theorem siegelFlip_smul_single (a : Fin m) (n : ℤ) :
     siegelFlip.{u} m • Finsupp.single (ULift.up a) n = Finsupp.single (ULift.up a.rev) (-n) := by
   rw [siegelFlip, diagonalWreathProductMulEquivWeylGroup_smul_single]
   simp
 
-/-- **The Siegel base** of Boxer and Pilloni: its positive roots are `eᵢ - eⱼ` for `i < j` and
-`-eᵢ - eⱼ` for `i ≤ j`. -/
+/-- *The Siegel base* of Boxer and Pilloni: its positive roots are $`e_i - e_j` for $`i < j` and
+$`-e_i - e_j` for $`i \le j`. -/
 def siegelRootBase (m : ℕ) : (diagonalRootDatum.{u} m).Base :=
   (diagonalRootBase m).map (siegelFlip.{u} m : (diagonalRootDatum.{u} m).Aut)
 
-/-- The Siegel base is the image of the Bourbaki base under `siegelFlip`. -/
+/-- The Siegel base is the image of the Bourbaki base under {name}`siegelFlip`. -/
 theorem siegelRootBase_def (m : ℕ) :
     siegelRootBase.{u} m =
       (diagonalRootBase m).map (siegelFlip.{u} m : (diagonalRootDatum.{u} m).Aut) := by
@@ -122,7 +130,7 @@ private theorem indexEquiv_siegelFlip_positiveLong (i : Fin m) :
   rw [root_indexEquiv_siegelFlip, diagonalRootDatum_root_positiveLong,
     siegelFlip_smul_single, diagonalRootDatum_root_negativeLong, Finsupp.single_neg]
 
-/-- **The simple roots of the Siegel base** are `eᵢ - e_{i+1}` and `-2e₀`. -/
+/-- *The simple roots of the Siegel base* are $`e_i - e_{i+1}` and $`-2e_0`. -/
 theorem mem_siegelRootBase_support {p : RootSubgroupIndex m} :
     p ∈ (siegelRootBase.{u} m).support ↔
       (∃ (i : Fin m) (h : (i : ℕ) + 1 < m), p = .difference i ⟨i + 1, h⟩ (by simp [Fin.ext_iff]))
@@ -152,7 +160,7 @@ theorem mem_siegelRootBase_support {p : RootSubgroupIndex m} :
       simp only [RootSubgroupIndex.negativeLong.injEq, Fin.ext_iff, Fin.val_rev]
       omega
 
-/-- The root `eᵢ - e_{i+1}` is simple. -/
+/-- The root $`e_i - e_{i+1}` is simple. -/
 theorem difference_mem_siegelRootBase_support (i : Fin m) (h : (i : ℕ) + 1 < m) :
     RootSubgroupIndex.difference i ⟨i + 1, h⟩ (by simp [Fin.ext_iff]) ∈
       (siegelRootBase.{u} m).support :=
@@ -160,18 +168,18 @@ theorem difference_mem_siegelRootBase_support (i : Fin m) (h : (i : ℕ) + 1 < m
 
 /-! ### Positive roots -/
 
-/-- The cocharacter `(-1, -2, …, -m)`, positive on exactly the positive roots of the Siegel
+/-- The cocharacter $`(-1, -2, \ldots, -m)`, positive on exactly the positive roots of the Siegel
 base. -/
 def siegelRegularCocharacter (m : ℕ) : ULift.{u} (Fin m) → ℤ := fun a ↦ -((a.down : ℤ) + 1)
 
-/-- The coordinate of `(-1, -2, …, -m)` at `eₐ` is `-(a + 1)`. -/
+/-- The coordinate of $`(-1, -2, \ldots, -m)` at $`e_a` is $`-(a + 1)`. -/
 @[simp]
 theorem siegelRegularCocharacter_apply (a : Fin m) :
     siegelRegularCocharacter.{u} m (ULift.up a) = -((a : ℤ) + 1) := by
   simp only [siegelRegularCocharacter]
 
-/-- **A root is positive for the Siegel base** exactly when it pairs positively with the
-cocharacter `(-1, -2, …, -m)`. -/
+/-- *A root is positive for the Siegel base* exactly when it pairs positively with the
+cocharacter $`(-1, -2, \ldots, -m)`. -/
 theorem siegelRootBase_isPos_iff (p : RootSubgroupIndex m) :
     (siegelRootBase.{u} m).IsPos p ↔
       0 < SplitTorus.dotPairing ((diagonalRootDatum.{u} m).root p)
@@ -186,14 +194,14 @@ theorem siegelRootBase_isPos_iff (p : RootSubgroupIndex m) :
     simp only [RootPairing.root', diagonalRootDatum_toLinearMap] at this
     omega
 
-/-- The root `eᵢ - eⱼ` is positive exactly when `i < j`. -/
+/-- The root $`e_i - e_j` is positive exactly when $`i < j`. -/
 @[simp]
 theorem siegelRootBase_isPos_difference_iff {i j : Fin m} (hij : i ≠ j) :
     (siegelRootBase.{u} m).IsPos (.difference i j hij) ↔ i < j := by
   rw [siegelRootBase_isPos_iff, Fin.lt_def]
   simp
 
-/-- The root `-2eᵢ` is positive. -/
+/-- The root $`-2e_i` is positive. -/
 @[simp]
 theorem siegelRootBase_isPos_negativeLong (i : Fin m) :
     (siegelRootBase.{u} m).IsPos (.negativeLong i) := by
@@ -201,14 +209,14 @@ theorem siegelRootBase_isPos_negativeLong (i : Fin m) :
   simp
   omega
 
-/-- The root `2eᵢ` is not positive. -/
+/-- The root $`2e_i` is not positive. -/
 @[simp]
 theorem not_siegelRootBase_isPos_positiveLong (i : Fin m) :
     ¬(siegelRootBase.{u} m).IsPos (.positiveLong i) := by
   rw [siegelRootBase_isPos_iff]
   simp
 
-/-- The root `-eᵢ - eⱼ` is positive. -/
+/-- The root $`-e_i - e_j` is positive. -/
 @[simp]
 theorem siegelRootBase_isPos_negativeSum {i j : Fin m} (hij : i < j) :
     (siegelRootBase.{u} m).IsPos (.negativeSum i j hij) := by
@@ -216,7 +224,7 @@ theorem siegelRootBase_isPos_negativeSum {i j : Fin m} (hij : i < j) :
   simp
   omega
 
-/-- The root `eᵢ + eⱼ` is not positive. -/
+/-- The root $`e_i + e_j` is not positive. -/
 @[simp]
 theorem not_siegelRootBase_isPos_positiveSum {i j : Fin m} (hij : i < j) :
     ¬(siegelRootBase.{u} m).IsPos (.positiveSum i j hij) := by
@@ -226,18 +234,18 @@ theorem not_siegelRootBase_isPos_positiveSum {i j : Fin m} (hij : i < j) :
 
 /-! ### The Siegel Levi subgroup -/
 
-/-- The simple roots `eᵢ - e_{i+1}` of the Siegel Levi subgroup `GL_m`. -/
+/-- The simple roots $`e_i - e_{i+1}` of the Siegel Levi subgroup $`\operatorname{GL}_m`. -/
 def siegelLeviSet (m : ℕ) : Set (siegelRootBase.{u} m).support :=
   {j | ∃ (i : Fin m) (h : (i : ℕ) + 1 < m),
     (j : RootSubgroupIndex m) = .difference i ⟨i + 1, h⟩ (by simp [Fin.ext_iff])}
 
-/-- The simple roots of the Siegel Levi subgroup are the roots `eᵢ - e_{i+1}`. -/
+/-- The simple roots of the Siegel Levi subgroup are the roots $`e_i - e_{i+1}`. -/
 theorem mem_siegelLeviSet {j : (siegelRootBase.{u} m).support} :
     j ∈ siegelLeviSet m ↔ ∃ (i : Fin m) (h : (i : ℕ) + 1 < m),
       (j : RootSubgroupIndex m) = .difference i ⟨i + 1, h⟩ (by simp [Fin.ext_iff]) :=
   Iff.rfl
 
-/-- **The roots of the Siegel Levi subgroup** are the roots `eᵢ - eⱼ`. -/
+/-- *The roots of the Siegel Levi subgroup* are the roots $`e_i - e_j`. -/
 theorem mem_leviRoots_siegelLeviSet_iff {p : RootSubgroupIndex m} :
     p ∈ leviRoots _ (siegelRootBase.{u} m) (siegelLeviSet m) ↔
       ∃ (i j : Fin m) (hij : i ≠ j), p = .difference i j hij := by
@@ -277,7 +285,7 @@ theorem mem_leviRoots_siegelLeviSet_iff {p : RootSubgroupIndex m} :
     · rw [← neg_sub]
       exact neg_mem (key h)
 
-/-- **The compact positive roots** are the roots `eᵢ - eⱼ` with `i < j`. -/
+/-- *The compact positive roots* are the roots $`e_i - e_j` with $`i < j`. -/
 theorem posRoots_inter_leviRoots_siegelLeviSet :
     posRoots _ (siegelRootBase.{u} m) ∩ leviRoots _ (siegelRootBase.{u} m) (siegelLeviSet m) =
       Set.range fun q : {q : Fin m × Fin m // q.1 < q.2} ↦
@@ -290,7 +298,7 @@ theorem posRoots_inter_leviRoots_siegelLeviSet :
   · rintro ⟨⟨⟨i, j⟩, h⟩, rfl⟩
     exact ⟨(siegelRootBase_isPos_difference_iff _).mpr h, i, j, _, rfl⟩
 
-/-- **The noncompact positive roots** are the roots `-2eᵢ` and `-eᵢ - eⱼ` with `i < j`. -/
+/-- *The noncompact positive roots* are the roots $`-2e_i` and $`-e_i - e_j` with $`i < j`. -/
 theorem unipotentRoots_siegelLeviSet :
     unipotentRoots _ (siegelRootBase.{u} m) (siegelLeviSet m) =
       Set.range RootSubgroupIndex.negativeLong ∪
@@ -307,7 +315,7 @@ theorem unipotentRoots_siegelLeviSet :
 
 /-! ### Counting the positive roots -/
 
-/-- There are `m²` positive roots, for every base. -/
+/-- There are $`m^2` positive roots, for every base. -/
 theorem ncard_posRoots_diagonalRootDatum (b : (diagonalRootDatum.{u} m).Base) :
     (posRoots _ b).ncard = m ^ 2 := by
   have := two_mul_ncard_posRoots (diagonalRootDatum.{u} m) b
@@ -344,20 +352,21 @@ private theorem two_mul_ncard_noncompact :
     2 * (unipotentRoots _ (siegelRootBase.{u} m) (siegelLeviSet m)).ncard = m * (m + 1) := by
   rw [ncard_noncompact_eq, Nat.two_mul_choose_two, Nat.add_sub_cancel, mul_comm]
 
-/-- There are `m (m - 1) / 2` compact positive roots. -/
+/-- There are $`m(m - 1) / 2` compact positive roots. -/
 theorem ncard_posRoots_inter_leviRoots_siegelLeviSet :
     (posRoots _ (siegelRootBase.{u} m) ∩
         leviRoots _ (siegelRootBase.{u} m) (siegelLeviSet m)).ncard = m * (m - 1) / 2 := by
   rw [ncard_compact_eq, Nat.choose_two_right]
 
-/-- There are `m (m + 1) / 2` noncompact positive roots, the dimension of the Siegel space. -/
+/-- There are $`m(m + 1) / 2` noncompact positive roots, the dimension of the Siegel space. -/
 theorem ncard_unipotentRoots_siegelLeviSet :
     (unipotentRoots _ (siegelRootBase.{u} m) (siegelLeviSet m)).ncard = m * (m + 1) / 2 := by
   rw [← two_mul_ncard_noncompact, Nat.mul_div_cancel_left _ two_pos]
 
 /-! ### The Weyl vectors -/
 
-/-- **The Weyl vector**: the coordinate of `2ρ` at `eₐ` is `-2 (a + 1)`, so `ρ = (-1, …, -m)`. -/
+/-- *The Weyl vector*: the coordinate of $`2\rho` at $`e_a` is $`-2 (a + 1)`, so
+$`\rho = (-1, \ldots, -m)`. -/
 theorem twoWeylVector_siegelRootBase_apply (a : Fin m) :
     twoWeylVector (diagonalRootDatum.{u} m) (siegelRootBase.{u} m) (ULift.up a) =
       -2 * ((a : ℤ) + 1) := by
@@ -377,7 +386,7 @@ theorem twoWeylVector_siegelRootBase_apply (a : Fin m) :
     push_cast at h' ⊢
     linarith
 
-/-- The Weyl group of the Siegel Levi fixes `2ρ_nc`, so its coordinates are all equal. -/
+/-- The Weyl group of the Siegel Levi fixes $`2\rho_{nc}`, so its coordinates are all equal. -/
 private theorem twoParabolicWeylVector_siegelLeviSet_apply_eq (h0 : 0 < m) (b : ℕ) (hb : b < m) :
     twoParabolicWeylVector (diagonalRootDatum.{u} m) (siegelRootBase.{u} m) (siegelLeviSet m)
         (ULift.up ⟨b, hb⟩) =
@@ -397,7 +406,7 @@ private theorem twoParabolicWeylVector_siegelLeviSet_apply_eq (h0 : 0 < m) (b : 
       diagonalRootDatum_reflection_difference_apply, Equiv.swap_apply_left] at h
     exact h
 
-/-- **The noncompact Weyl vector**: every coordinate of `2ρ_nc` is `-(m + 1)`. -/
+/-- *The noncompact Weyl vector*: every coordinate of $`2\rho_{nc}` is $`-(m + 1)`. -/
 theorem twoParabolicWeylVector_siegelLeviSet_apply (a : Fin m) :
     twoParabolicWeylVector (diagonalRootDatum.{u} m) (siegelRootBase.{u} m) (siegelLeviSet m)
       (ULift.up a) = -((m : ℤ) + 1) := by
@@ -426,8 +435,8 @@ theorem twoParabolicWeylVector_siegelLeviSet_apply (a : Fin m) :
 
 /-! ### Dominant weights -/
 
-/-- **Dominant weights**: a weight `k` is dominant for the Siegel base exactly when
-`0 ≥ k₀ ≥ k₁ ≥ ⋯ ≥ k_{m-1}`. -/
+/-- *Dominant weights*: a weight $`k` is dominant for the Siegel base exactly when
+$`0 \ge k_0 \ge k_1 \ge \cdots \ge k_{m-1}`. -/
 theorem mem_dominantChamber_siegelRootBase_iff {x : ULift.{u} (Fin m) →₀ ℤ} :
     x ∈ dominantChamber (diagonalRootDatum.{u} m) (siegelRootBase.{u} m) ↔
       Antitone (fun a : Fin m ↦ x (ULift.up a)) ∧ ∀ a : Fin m, x (ULift.up a) ≤ 0 := by
@@ -450,7 +459,8 @@ theorem mem_dominantChamber_siegelRootBase_iff {x : ULift.{u} (Fin m) →₀ ℤ
     · rw [diagonalRootDatum_coroot'_negativeLong_apply]
       linarith [hnonpos ⟨0, h⟩]
 
-/-- **Weights dominant for the Levi subgroup** are those with `k₀ ≥ k₁ ≥ ⋯ ≥ k_{m-1}`. -/
+/-- *Weights dominant for the Levi subgroup* are those with $`k_0 \ge k_1 \ge \cdots \ge k_{m-1}`.
+-/
 theorem forall_mem_siegelLeviSet_coroot'_nonneg_iff {x : ULift.{u} (Fin m) →₀ ℤ} :
     (∀ j ∈ siegelLeviSet m, 0 ≤ (diagonalRootDatum.{u} m).coroot' j x) ↔
       Antitone (fun a : Fin m ↦ x (ULift.up a)) := by
@@ -466,14 +476,14 @@ theorem forall_mem_siegelLeviSet_coroot'_nonneg_iff {x : ULift.{u} (Fin m) →�
 
 /-! ### Genus one and two -/
 
-/-- **Genus one**: there is no compact root. -/
+/-- *Genus one*: there is no compact root. -/
 theorem posRoots_inter_leviRoots_siegelLeviSet_one :
     posRoots _ (siegelRootBase.{u} 1) ∩ leviRoots _ (siegelRootBase.{u} 1) (siegelLeviSet 1) =
       ∅ := by
   rw [posRoots_inter_leviRoots_siegelLeviSet, Set.range_eq_empty_iff]
   exact ⟨fun q ↦ lt_irrefl q.val.1 (Subsingleton.elim q.val.2 q.val.1 ▸ q.property)⟩
 
-/-- **Genus one**: the only positive root, `-2e₀`, is noncompact. -/
+/-- *Genus one*: the only positive root, $`-2e_0`, is noncompact. -/
 theorem unipotentRoots_siegelLeviSet_one :
     unipotentRoots _ (siegelRootBase.{u} 1) (siegelLeviSet 1) = {.negativeLong 0} := by
   have : IsEmpty {q : Fin 1 × Fin 1 // q.1 < q.2} :=
@@ -481,14 +491,14 @@ theorem unipotentRoots_siegelLeviSet_one :
   rw [unipotentRoots_siegelLeviSet, Set.range_unique, Set.range_eq_empty, Set.union_empty]
   rfl
 
-/-- **Genus one**: `2ρ = -2e₀`. -/
+/-- *Genus one*: $`2\rho = -2e_0`. -/
 theorem twoWeylVector_siegelRootBase_one :
     twoWeylVector _ (siegelRootBase.{u} 1) = Finsupp.single (ULift.up 0) (-2) := by
   refine Finsupp.ext fun ⟨a⟩ ↦ ?_
   rw [twoWeylVector_siegelRootBase_apply, Subsingleton.elim a 0]
   simp
 
-/-- **Genus one**: `2ρ_nc = -2e₀`. -/
+/-- *Genus one*: $`2\rho_{nc} = -2e_0`. -/
 theorem twoParabolicWeylVector_siegelLeviSet_one :
     twoParabolicWeylVector _ (siegelRootBase.{u} 1) (siegelLeviSet 1) =
       Finsupp.single (ULift.up 0) (-2) := by
@@ -496,19 +506,19 @@ theorem twoParabolicWeylVector_siegelLeviSet_one :
   rw [twoParabolicWeylVector_siegelLeviSet_apply, Subsingleton.elim a 0]
   simp
 
-/-- **Genus one**: `k e₀` is dominant exactly when `k ≤ 0`. -/
+/-- *Genus one*: $`k e_0` is dominant exactly when $`k \le 0`. -/
 theorem mem_dominantChamber_siegelRootBase_one_iff {x : ULift.{u} (Fin 1) →₀ ℤ} :
     x ∈ dominantChamber _ (siegelRootBase.{u} 1) ↔ x (ULift.up 0) ≤ 0 := by
   rw [mem_dominantChamber_siegelRootBase_iff, Fin.forall_fin_one]
   exact and_iff_right (Subsingleton.antitone _)
 
-/-- **Genus one**: every weight is dominant for the Levi subgroup. -/
+/-- *Genus one*: every weight is dominant for the Levi subgroup. -/
 theorem coroot'_nonneg_of_mem_siegelLeviSet_one (x : ULift.{u} (Fin 1) →₀ ℤ)
     {j : (siegelRootBase.{u} 1).support} (hj : j ∈ siegelLeviSet 1) :
     0 ≤ (diagonalRootDatum.{u} 1).coroot' j x :=
   forall_mem_siegelLeviSet_coroot'_nonneg_iff.mpr (Subsingleton.antitone _) j hj
 
-/-- **Genus two**: the positive roots are `e₀ - e₁`, `-2e₀`, `-e₀ - e₁` and `-2e₁`. -/
+/-- *Genus two*: the positive roots are $`e_0 - e_1`, $`-2e_0`, $`-e_0 - e_1` and $`-2e_1`. -/
 theorem posRoots_siegelRootBase_two :
     posRoots _ (siegelRootBase.{u} 2) = {.difference 0 1 (by decide), .negativeLong 0,
       .negativeSum 0 1 (by decide), .negativeLong 1} := by
@@ -521,7 +531,7 @@ theorem posRoots_siegelRootBase_two :
   | positiveSum i j hij => simp
   | negativeSum i j hij => revert hij; fin_cases i <;> fin_cases j <;> simp
 
-/-- **Genus two**: the simple roots are `e₀ - e₁` and `-2e₀`. -/
+/-- *Genus two*: the simple roots are $`e_0 - e_1` and $`-2e_0`. -/
 theorem coe_siegelRootBase_two_support :
     ((siegelRootBase.{u} 2).support : Set (RootSubgroupIndex 2)) =
       {.difference 0 1 (by decide), .negativeLong 0} := by
@@ -536,21 +546,21 @@ theorem coe_siegelRootBase_two_support :
     · exact Or.inl ⟨0, by decide, rfl⟩
     · exact Or.inr ⟨by decide, rfl⟩
 
-/-- **Genus two**: `2ρ = -2e₀ - 4e₁`. -/
+/-- *Genus two*: $`2\rho = -2e_0 - 4e_1`. -/
 theorem twoWeylVector_siegelRootBase_two :
     twoWeylVector _ (siegelRootBase.{u} 2) =
       Finsupp.single (ULift.up 0) (-2) + Finsupp.single (ULift.up 1) (-4) := by
   ext ⟨a⟩
   fin_cases a <;> simp [twoWeylVector_siegelRootBase_apply]
 
-/-- **Genus two**: `2ρ_nc = -3e₀ - 3e₁`. -/
+/-- *Genus two*: $`2\rho_{nc} = -3e_0 - 3e_1`. -/
 theorem twoParabolicWeylVector_siegelLeviSet_two :
     twoParabolicWeylVector _ (siegelRootBase.{u} 2) (siegelLeviSet 2) =
       Finsupp.single (ULift.up 0) (-3) + Finsupp.single (ULift.up 1) (-3) := by
   ext ⟨a⟩
   fin_cases a <;> simp [twoParabolicWeylVector_siegelLeviSet_apply]
 
-/-- **Genus two**: `k₀ e₀ + k₁ e₁` is dominant exactly when `0 ≥ k₀ ≥ k₁`. -/
+/-- *Genus two*: $`k_0 e_0 + k_1 e_1` is dominant exactly when $`0 \ge k_0 \ge k_1`. -/
 theorem mem_dominantChamber_siegelRootBase_two_iff {x : ULift.{u} (Fin 2) →₀ ℤ} :
     x ∈ dominantChamber _ (siegelRootBase.{u} 2) ↔
       x (ULift.up 1) ≤ x (ULift.up 0) ∧ x (ULift.up 0) ≤ 0 := by

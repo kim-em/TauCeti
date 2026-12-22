@@ -23,25 +23,28 @@ import TauCeti.RingTheory.KrullDimension.Quotient
 import TauCeti.RingTheory.RegularLocalRing.Basic
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
 import TauCeti.RingTheory.Smooth.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartier's theorem
 
-**Every affine group scheme of finite type over a field of characteristic zero is smooth.**
-In Hopf coordinates: a finite-type commutative Hopf algebra over a field of characteristic zero
-is smooth, and in particular reduced. Nonreduced groups such as `μ_p` and `αₚ` therefore occur
-only in positive characteristic.
+*Every affine group scheme of finite type over a field of characteristic zero is smooth.* In Hopf
+coordinates: a finite-type commutative Hopf algebra over a field of characteristic zero is smooth,
+and in particular reduced. Nonreduced groups such as $`\mu_p` and $`\alpha_p` therefore occur only
+in positive characteristic.
 
-The proof runs over an algebraically closed field `k` first. Let `H` be the coordinate ring and
-`N` its nilradical, a Hopf ideal since `k` is perfect.
+The proof runs over an algebraically closed field $`k` first. Let $`H` be the coordinate ring and
+$`N` its nilradical, a Hopf ideal since $`k` is perfect.
 
-* Every tangent vector at the identity extends to an invariant derivation of `H`, and in
+* Every tangent vector at the identity extends to an invariant derivation of $`H`, and in
   characteristic zero derivations send nilpotent functions into the augmentation ideal. Hence
-  `N` lies in the square of the augmentation ideal, and the reduced group `H ⧸ N` has the same
-  Lie algebra as `H`.
-* The reduced group is smooth over `k`, so it is regular at the identity, and its Lie algebra has
-  dimension `dim (H ⧸ N) = dim H`.
-* So the Lie algebra of `H` has dimension `dim H`, which makes the local ring of `H` at the
+  $`N` lies in the square of the augmentation ideal, and the reduced group $`H / N` has the same
+  Lie algebra as $`H`.
+* The reduced group is smooth over $`k`, so it is regular at the identity, and its Lie algebra has
+  dimension $`\dim (H / N) = \dim H`.
+* So the Lie algebra of $`H` has dimension $`\dim H`, which makes the local ring of $`H` at the
   identity regular, hence a domain. Each nilpotent function is then killed by a function not
   vanishing at the identity.
 * Translating by rational points moves the identity to every closed point, so each nilpotent
@@ -53,16 +56,16 @@ which for finite-type Hopf algebras is equivalent to smoothness.
 
 ## Main results
 
-* `TauCeti.smoothCommHopfAlgProperty_of_charZero`: **Cartier's theorem**, a finite-type
+* {forward}`TauCeti.smoothCommHopfAlgProperty_of_charZero`: *Cartier's theorem*, a finite-type
   commutative Hopf algebra over a field of characteristic zero is smooth.
-* `TauCeti.HopfAlgebra.isReduced_of_charZero`: such a Hopf algebra is reduced.
-* `TauCeti.HopfAlgebra.finrank_lie_eq_ringKrullDim_of_charZero`: the dimension of such a group is
-  the dimension of its Lie algebra.
+* {forward}`TauCeti.HopfAlgebra.isReduced_of_charZero`: such a Hopf algebra is reduced.
+* {forward}`TauCeti.HopfAlgebra.finrank_lie_eq_ringKrullDim_of_charZero`: the dimension of such a
+  group is the dimension of its Lie algebra.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 3 (Cartier's theorem).
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §11.4.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 3 (Cartier's theorem).
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §11.4.
 -/
 
 public section
@@ -146,7 +149,7 @@ private theorem isReduced_of_isAlgClosed_of_charZero (k : Type u) [Field k] [IsA
 
 end HopfAlgebra
 
-/-- **Cartier's theorem**: a finite-type commutative Hopf algebra over a field of characteristic
+/-- *Cartier's theorem*: a finite-type commutative Hopf algebra over a field of characteristic
 zero is smooth. Equivalently, every affine group scheme of finite type over such a field is
 smooth. -/
 theorem smoothCommHopfAlgProperty_of_charZero (k : Type u) [Field k] [CharZero k]
@@ -165,7 +168,7 @@ theorem smoothCommHopfAlgProperty_of_charZero (k : Type u) [Field k] [CharZero k
       (Module.Flat.lTensor_preserves_injective_linearMap _ (algebraMap K L).injective)
   exact isReduced_of_injective f hf
 
-/-- **A finite-type commutative Hopf algebra over a field of characteristic zero is reduced**:
+/-- *A finite-type commutative Hopf algebra over a field of characteristic zero is reduced*:
 affine group schemes of finite type in characteristic zero have no nilpotent functions. -/
 theorem HopfAlgebra.isReduced_of_charZero (k : Type u) [Field k] [CharZero k] (H : Type v)
     [CommRing H] [_root_.HopfAlgebra k H] [Algebra.FiniteType k H] : IsReduced H := by
@@ -182,7 +185,7 @@ theorem HopfIdeal.isReduced_quotient_of_charZero {k : Type u} [Field k] [CharZer
     IsReduced (_root_.CommHopfAlgCat.quotient H I) :=
   HopfAlgebra.isReduced_of_charZero k (_root_.CommHopfAlgCat.quotient H I)
 
-/-- **Lie dimension in characteristic zero.** The Lie algebra of a finite-type affine group over a
+/-- *Lie dimension in characteristic zero.* The Lie algebra of a finite-type affine group over a
 field of characteristic zero has the dimension of the group, since the group is smooth. -/
 theorem HopfAlgebra.finrank_lie_eq_ringKrullDim_of_charZero (k : Type u) [Field k] [CharZero k]
     (H : Type v) [CommRing H] [_root_.HopfAlgebra k H] [Algebra.FiniteType k H] :

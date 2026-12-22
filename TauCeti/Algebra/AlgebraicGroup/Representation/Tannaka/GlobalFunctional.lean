@@ -7,38 +7,40 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Tannaka.Unit
 public import TauCeti.Algebra.Coalgebra.Subcomodule.DirectedUnion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global functionals from tensor automorphisms
 
-Let `H` be a Hopf algebra over a field `k`, and let `A` be a commutative `k`-algebra. A tensor
-automorphism of scalar extension on the finite-dimensional `H`-comodules determines a compatible
+Let $`H` be a Hopf algebra over a field $`k`, and let $`A` be a commutative $`k`-algebra. A tensor
+automorphism of scalar extension on the finite-dimensional $`H`-comodules determines a compatible
 linear functional on every finite subcomodule of the regular comodule. Since these subcomodules
-cover `H`, the local functionals glue uniquely to a linear map
+cover $`H`, the local functionals glue uniquely to a linear map
 
-```text
-g_η : H → A.
-```
+$$`g_{\eta} : H \to A.`
 
-This file performs that gluing, proves that `g_η` preserves one, and proves that a tensor
-automorphism arising from an `A`-valued point recovers the underlying linear map of that point.
-Tensor compatibility will next show that `g_η` preserves multiplication, upgrading it to an
+This file performs that gluing, proves that $`g_{\eta}` preserves one, and proves that a tensor
+automorphism arising from an $`A`-valued point recovers the underlying linear map of that point.
+Tensor compatibility will next show that $`g_{\eta}` preserves multiplication, upgrading it to an
 algebra-valued point.
 
 ## Main declarations
 
-* `TauCeti.Tannaka.globalFunctional`: the linear map obtained by gluing the local functionals.
-* `TauCeti.Tannaka.globalFunctional_comp_subtype`: its restriction to a finite regular
+* {forward}`TauCeti.Tannaka.globalFunctional`: the linear map obtained by gluing the local
+  functionals.
+* {forward}`TauCeti.Tannaka.globalFunctional_comp_subtype`: its restriction to a finite regular
   subcomodule is the prescribed local functional.
-* `TauCeti.Tannaka.globalFunctional_unique`: the restriction property uniquely characterizes
-  the global functional.
-* `TauCeti.Tannaka.globalFunctional_one`: the global functional preserves the unit.
-* `TauCeti.Tannaka.globalFunctional_fgPointTensorIso`: a point-induced tensor automorphism
+* {forward}`TauCeti.Tannaka.globalFunctional_unique`: the restriction property uniquely
+  characterizes the global functional.
+* {forward}`TauCeti.Tannaka.globalFunctional_one`: the global functional preserves the unit.
+* {forward}`TauCeti.Tannaka.globalFunctional_fgPointTensorIso`: a point-induced tensor automorphism
   recovers the point's underlying linear map.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §9.4.
+* J. S. Milne, _Algebraic Groups_ (2017), §9.4.
 -/
 
 public section

@@ -9,44 +9,48 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.PointsAction.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Comodule.Monoidal
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.ScalarExtension.Monoidal
 public import TauCeti.CategoryTheory.Monoidal.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension and its point automorphisms
 
-Let `H` be a Hopf algebra over a commutative semiring `R`, and let `A` be a commutative
-`R`-algebra. Scalar extension of the underlying-module functor is constructed for all comodules
-in `TauCeti.Algebra.Coalgebra.Comodule.ScalarExtension` and restricted to finitely generated
-comodules in `TauCeti.Algebra.Coalgebra.Comodule.Finite.ScalarExtension.Basic`:
+Let $`H` be a Hopf algebra over a commutative semiring $`R`, and let $`A` be a commutative
+$`R`-algebra. Scalar extension of the underlying-module functor is constructed for all comodules
+in {module}`TauCeti.Algebra.Coalgebra.Comodule.ScalarExtension` and restricted to finitely generated
+comodules in {module}`TauCeti.Algebra.Coalgebra.Comodule.Finite.ScalarExtension.Basic`:
 
-```text
+```
 FGComoduleCat R H ⥤ SemimoduleCat A,    M ↦ A ⊗[R] M.
 ```
 
-Every `A`-valued point of `H` acts naturally and invertibly on the all-comodule functor: its
-component at `M` is the usual point action on `A ⊗[R] M`. These automorphisms form a group
+Every $`A`-valued point of $`H` acts naturally and invertibly on the all-comodule functor: its
+component at $`M` is the usual point action on $`A \otimes_{R} M`. These automorphisms form a group
 homomorphism, which restricts by precomposition to the finite-comodule functor.
 
 This is the base change of the neutral underlying-module functor, without a faithfulness claim:
-scalar extension along an arbitrary `R → A` need not be faithful.
+scalar extension along an arbitrary $`R \to A` need not be faithful.
 
 The finite natural point-representation category also has a scalar-extension lax monoidal
 functor, transported from finite comodules along their monoidal equivalence. Its underlying
-modules are `A ⊗[R] V`, and its morphisms are base changes of the underlying linear maps.
+modules are $`A \otimes_{R} V`, and its morphisms are base changes of the underlying linear maps.
 Together, these constructions supply categorical infrastructure for Tannakian reconstruction.
 
 ## Main declarations
 
-* `TauCeti.FGPointRepresentationCat.scalarExtensionMonoidalFunctor`: scalar extension on
+* {forward}`TauCeti.FGPointRepresentationCat.scalarExtensionMonoidalFunctor`: scalar extension on
   finite natural point representations, with its tensor and unit comparisons.
-* `TauCeti.Tannaka.pointNatIso`: the point action as a natural automorphism of the functor.
-* `TauCeti.Tannaka.pointNatIsoHom`: points acting on all comodules, as a group homomorphism.
-* `TauCeti.Tannaka.fgPointNatIsoHom`: the induced action on finitely generated comodules.
+* {forward}`TauCeti.Tannaka.pointNatIso`: the point action as a natural automorphism of the functor.
+* {forward}`TauCeti.Tannaka.pointNatIsoHom`: points acting on all comodules, as a group
+  homomorphism.
+* {forward}`TauCeti.Tannaka.fgPointNatIsoHom`: the induced action on finitely generated comodules.
 
 ## References
 
 This is the scalar-extended underlying-module functor and point action used in Tannakian
 reconstruction; see
-J. S. Milne, *Algebraic Groups* (2017), §§4.5 and 9.4. The construction reuses Mathlib's
+J. S. Milne, _Algebraic Groups_ (2017), §§4.5 and 9.4. The construction reuses Mathlib's
 linear-map base change and Tau Ceti's finite-comodule category and point action.
 -/
 
@@ -63,7 +67,7 @@ variable (R : Type u) [CommSemiring R]
 variable (H : Type v) [Semiring H] [HopfAlgebra R H]
 variable (A : Type x) [CommSemiring A] [Algebra R A]
 
-/-- An `A`-valued point of `H` acts by an automorphism on the scalar extension of each
+/-- An {lean}`A`-valued point of {lean}`H` acts by an automorphism on the scalar extension of each
 comodule. -/
 private noncomputable def pointIso (g : WithConv (H →ₐ[R] A))
     (M : ComoduleCat.{u, v, w} R H) :

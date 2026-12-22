@@ -6,6 +6,9 @@ Authors: Codex
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Construction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphism invariance of the unipotent radical
@@ -22,20 +25,20 @@ unfolding the chosen defining ideals.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.IsUnipotentRadicalCandidate.comapOfIso`: transport a radical candidate
+* {forward}`TauCeti.HopfIdeal.IsUnipotentRadicalCandidate.comapOfIso`: transport a radical candidate
   across an ambient isomorphism.
-* `TauCeti.FiniteTypeCommHopfAlgCat.comapOfSurjective_unipotentRadicalDefiningIdeal`: the defining
-  ideal of the unipotent radical is invariant under isomorphism.
-* `TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalIsoOfIso`: the induced isomorphism of
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.comapOfSurjective_unipotentRadicalDefiningIdeal`: the
+  defining ideal of the unipotent radical is invariant under isomorphism.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalIsoOfIso`: the induced isomorphism of
   unipotent radicals.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 6.42 and Sections 6.45--6.46.
-* A. Borel, *Linear Algebraic Groups*, Section 11.21.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 6.42 and Sections 6.45--6.46.
+* A. Borel, _Linear Algebraic Groups_, Section 11.21.
 
 The formal organization follows the existing center-isomorphism interface in
-`TauCeti.Algebra.AlgebraicGroup.Center.Isomorphism`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Center.Isomorphism`.
 
 This supplies the isomorphism-invariance interface of the unipotent-radical construction. It lets
 the radical be used independently of a chosen coordinate presentation.

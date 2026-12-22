@@ -9,24 +9,27 @@ public import TauCeti.Algebra.AlgebraicGroup.SpecialOrthogonal.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Center.Basic
 public import TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.Center
 
+set_option doc.verso true
+
 /-!
 # The scheme-theoretic center of the special orthogonal group
 
-Over a commutative value algebra where two is a non-zero-divisor, universal centrality
-of an `SOₙ`-point is equivalent to membership in the center of its special orthogonal matrix group.
-For `n ≥ 3`, the matrix-center computation in
-`TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.Center` identifies these as the scalar
-matrices `c • 1` with `c² = 1` and `c^n = 1`; for `n ≤ 2` the matrix group is commutative.
+Over a commutative value algebra where two is a non-zero-divisor, universal centrality of an
+$`\operatorname{SO}_n`-point is equivalent to membership in the center of its special orthogonal
+matrix group. For $`n \ge 3`, the matrix-center computation in
+{module}`TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.Center` identifies these as the scalar
+matrices $`c \cdot 1` with $`c^2 = 1` and $`c^n = 1`; for $`n \le 2` the matrix group is
+commutative.
 
-In odd dimension these conditions force `c = 1`. Thus the full scheme-theoretic center of `SOₙ` for
-odd `n`, dimension one included, is trivial over every field of characteristic different from two: a
-universally central point has central matrix in every dimension. The argument allows nonreduced
-value algebras, retaining the infinitesimal information absent from a calculation on field-valued
-points alone.
+In odd dimension these conditions force $`c = 1`. Thus the full scheme-theoretic center of
+$`\operatorname{SO}_n` for odd $`n`, dimension one included, is trivial over every field of
+characteristic different from two: a universally central point has central matrix in every
+dimension. The argument allows nonreduced value algebras, retaining the infinitesimal information
+absent from a calculation on field-valued points alone.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §2.3 and Chapter 21.
+* J. S. Milne, _Algebraic Groups_ (2017), §2.3 and Chapter 21.
 -/
 
 public section
@@ -88,8 +91,8 @@ theorem eq_one_of_isCentralPoint_of_odd (hodd : Odd n)
 
 end Ring
 
-/-- The full scheme-theoretic center of odd-dimensional `SOₙ` is trivial over every field of
-characteristic different from two. -/
+/-- The full scheme-theoretic center of odd-dimensional $`\operatorname{SO}_n` is trivial over every
+field of characteristic different from two. -/
 theorem centerDefiningIdeal_eq_augmentation_of_odd (k : Type u) [Field k] [NeZero (2 : k)]
     (n : ℕ) (hodd : Odd n) :
     CommHopfAlgCat.centerDefiningIdeal (coordinateHopfAlgebra k n) =

@@ -10,25 +10,31 @@ public import TauCeti.Algebra.AlgebraicGroup.Symplectic.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.Smooth
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the symplectic tangent Lie algebra
 
-Coefficient-valued tangent vectors to `Sp₂ₘ` over `R` identify with tangent vectors
-of `Sp₂ₘ` over the coefficient ring `K`: both are symplectic matrices over `K`.
-`tangentCoefficientLieEquiv` preserves those matrices and the Lie bracket. Its
-compatibility with the canonical coordinate-algebra base-change isomorphism
-certifies that this is the geometric comparison, not just an abstract isomorphism.
-`cotangentDualBaseChangeEquiv` gives the resulting scalar extension of the
-cotangent dual, used to compare normalized root vectors and pinnings.
+Coefficient-valued tangent vectors to $`\operatorname{Sp}_{2m}` over $`R` identify with tangent
+vectors of $`\operatorname{Sp}_{2m}` over the coefficient ring $`K`: both are symplectic matrices
+over $`K`.
+{forward (full := TauCeti.Symplectic.tangentCoefficientLieEquiv)}`tangentCoefficientLieEquiv`
+preserves those matrices and the Lie bracket. Its compatibility with the canonical
+coordinate-algebra base-change isomorphism certifies that this is the geometric comparison, not just
+an abstract isomorphism.
+{forward (full := TauCeti.Symplectic.cotangentDualBaseChangeEquiv)}`cotangentDualBaseChangeEquiv`
+gives the resulting scalar extension of the cotangent dual, used to compare normalized root vectors
+and pinnings.
 
 All comparisons include characteristic two, nonflat base changes and rank zero.
 
 ## References
 
-* `SpecialLinear.Tangent.BaseChange`: the corresponding tangent comparison for
-  special-linear groups.
-* J. S. Milne, *Algebraic Groups* (2017), §§10.a and 24.6.
+* {module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Tangent.BaseChange`: the
+  corresponding tangent comparison for special-linear groups.
+* J. S. Milne, _Algebraic Groups_ (2017), §§10.a and 24.6.
 -/
 
 public section
@@ -148,9 +154,9 @@ theorem derivationComp_tangentCoefficientLieEquiv
   rw [tangentBaseChangeLieEquiv_symm_derivationComp, LieEquiv.symm_apply_apply,
     LieEquiv.symm_apply_apply]
 
-/-- **The cotangent-dual comparison is geometric base change**: across the canonical coordinate
-base-change isomorphism, `cotangentDualBaseChangeEquiv` is the comparison of Lie algebras
-`Derivation.cotangentDualBaseChangeEquiv` of the coordinate Hopf algebra. -/
+/-- *The cotangent-dual comparison is geometric base change*: across the canonical coordinate
+base-change isomorphism, {name}`cotangentDualBaseChangeEquiv` is the comparison of Lie algebras
+{name}`Derivation.cotangentDualBaseChangeEquiv` of the coordinate Hopf algebra. -/
 theorem dualCotangentMap_coordinateHopfAlgebraBaseChangeIso_inv_cotangentDualBaseChangeEquiv
     (z : K ⊗[R] Module.Dual R (Bialgebra.CotangentSpace R (coordinateHopfAlgebra R m))) :
     Derivation.dualCotangentMap (coordinateHopfAlgebraBaseChangeIso R K m).inv.hom

@@ -11,27 +11,35 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Basic
 public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Kernel
 import TauCeti.AlgebraicGeometry.AffineGroupScheme.ClosedImmersion
 import TauCeti.Algebra.AlgebraicGroup.Hopf.KernelPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed additive root subgroups of the special linear group
 
-The elementary root map `xᵢⱼ : 𝔾ₐ → SLₙ` is a closed immersion over every commutative ring.
-Its composite with `SLₙ → GLₙ` is the general-linear root map, so the surjectivity of that
-coordinate morphism gives surjectivity of the special-linear coordinate morphism as well.
+The elementary root map $`x_{ij} : \mathbb{G}_a \to \operatorname{SL}_n` is a closed immersion over
+every commutative ring. Its composite with $`\operatorname{SL}_n \to \operatorname{GL}_n` is the
+general-linear root map, so the surjectivity of that coordinate morphism gives surjectivity of the
+special-linear coordinate morphism as well.
 
-Thus `rootSubgroupClosedSubgroup` is a closed subgroup scheme isomorphic to `𝔾ₐ` through
-its specified root map, as required to use the elementary root maps in a pinning.
-The isomorphism `rootSubgroupClosedSubgroupIso` records this parametrization, and its
-inverse followed by the inclusion recovers the original root map.
+Thus
+{forward (full := TauCeti.SpecialLinear.rootSubgroupClosedSubgroup)}`rootSubgroupClosedSubgroup` is
+a closed subgroup scheme isomorphic to $`\mathbb{G}_a` through its specified root map, as required
+to use the elementary root maps in a pinning. The isomorphism
+{forward (full := TauCeti.SpecialLinear.rootSubgroupClosedSubgroupIso)}`rootSubgroupClosedSubgroupIso`
+records this parametrization, and its inverse followed by the inclusion recovers the original root
+map.
 
 On coordinate rings, the closed root subgroup is cut out by the Hopf ideal
-`rootSubgroupHopfIdeal`, the kernel of the surjective coordinate morphism `O(SLₙ) → O(𝔾ₐ)`;
-its points are exactly the elementary transvections `1 + t Eᵢⱼ`.
+{forward (full := TauCeti.SpecialLinear.rootSubgroupHopfIdeal)}`rootSubgroupHopfIdeal`, the kernel
+of the surjective coordinate morphism $`O(\operatorname{SL}_n) \to O(\mathbb{G}_a)`; its points are
+exactly the elementary transvections $`1 + t E_{ij}`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21.
-* R. W. Carter, *Simple Groups of Lie Type* (1972), §11.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.
+* R. W. Carter, _Simple Groups of Lie Type_ (1972), §11.3.
 -/
 
 public section
@@ -44,7 +52,8 @@ universe u
 
 variable {R : Type u} [CommRing R] {N : ℕ} {i j : Fin N}
 
-/-- Every elementary root map identifies `𝔾ₐ` with a closed subscheme of `SLₙ`. -/
+/-- Every elementary root map identifies $`\mathbb{G}_a` with a closed subscheme of
+$`\operatorname{SL}_n`. -/
 instance isClosedImmersion_rootSubgroup (hij : i ≠ j) :
     IsClosedImmersion (rootSubgroup (R := R) hij).hom.hom.left := by
   rw [rootSubgroup_def]
@@ -52,8 +61,8 @@ instance isClosedImmersion_rootSubgroup (hij : i ≠ j) :
     (AdditiveGroup.groupScheme_def R) (groupScheme_def R N) _).mpr
     (rootSubgroupCoordinateMap_surjective hij)
 
-/-- The closed additive root subgroup of `SLₙ` attached to `εᵢ - εⱼ`, with its elementary
-parametrization. -/
+/-- The closed additive root subgroup of $`\operatorname{SL}_n` attached to
+$`\varepsilon_i - \varepsilon_j`, with its elementary parametrization. -/
 noncomputable def rootSubgroupClosedSubgroup (hij : i ≠ j) :
     ClosedSubgroupScheme (groupScheme R N) :=
   ClosedSubgroupScheme.mk (rootSubgroup hij)
@@ -64,7 +73,7 @@ theorem coe_rootSubgroupClosedSubgroup (hij : i ≠ j) :
     (rootSubgroupClosedSubgroup (R := R) hij).val = Subobject.mk (rootSubgroup hij) :=
   ClosedSubgroupScheme.coe_mk _
 
-/-- The closed special-linear root subgroup is canonically isomorphic to `𝔾ₐ`. -/
+/-- The closed special-linear root subgroup is canonically isomorphic to $`\mathbb{G}_a`. -/
 noncomputable def rootSubgroupClosedSubgroupIso (hij : i ≠ j) :
     ((rootSubgroupClosedSubgroup (R := R) hij).val :
       Grp (Over (Spec (CommRingCat.of R)))) ≅ AdditiveGroup.groupScheme R :=
@@ -80,8 +89,9 @@ theorem rootSubgroupClosedSubgroupIso_inv_comp_arrow (hij : i ≠ j) :
 
 /-! ### The Hopf ideal of a root subgroup -/
 
-/-- The Hopf ideal of the closed root subgroup `xᵢⱼ(𝔾ₐ) ⊆ SLₙ`: the kernel of the surjective
-root-subgroup coordinate morphism `O(SLₙ) → O(𝔾ₐ)`. -/
+/-- The Hopf ideal of the closed root subgroup
+$`x_{ij}(\mathbb{G}_a) \subseteq \operatorname{SL}_n`: the kernel of the surjective root-subgroup
+coordinate morphism $`O(\operatorname{SL}_n) \to O(\mathbb{G}_a)`. -/
 noncomputable def rootSubgroupHopfIdeal (hij : i ≠ j) :
     HopfIdeal R (coordinateHopfAlgebra R N) :=
   HopfIdeal.kerOfSurjective (rootSubgroupCoordinateMap hij).hom
@@ -96,8 +106,8 @@ theorem mem_rootSubgroupHopfIdeal (hij : i ≠ j) {h : coordinateHopfAlgebra R N
 
 variable {A : Type u} [CommRing A] [Algebra R A]
 
-/-- The points of `SLₙ` lying in the root subgroup `xᵢⱼ(𝔾ₐ)` are exactly the elementary
-transvections `1 + t Eᵢⱼ`. -/
+/-- The points of $`\operatorname{SL}_n` lying in the root subgroup $`x_{ij}(\mathbb{G}_a)` are
+exactly the elementary transvections $`1 + t E_{ij}`. -/
 theorem mem_quotientPointsSubgroup_rootSubgroupHopfIdeal_iff (hij : i ≠ j)
     (g : HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R N) (CommAlgCat.of R A)) :
     g ∈ CommHopfAlgCat.quotientPointsSubgroup (coordinateHopfAlgebra R N)

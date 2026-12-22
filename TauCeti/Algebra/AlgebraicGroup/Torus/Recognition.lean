@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.Recognition
 public import TauCeti.Algebra.AlgebraicGroup.Torus.Characterization
 import TauCeti.Algebra.AlgebraicGroup.GeometricallyReduced.CommHopfAlgCat
 
+set_option doc.verso true
+
 /-!
 # Recognizing tori from semisimple geometric points
 
@@ -19,7 +21,7 @@ multiplicative-type characterization of tori. No perfectness or splitting assump
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§12.c and 12.d.
+* J. S. Milne, _Algebraic Groups_ (2017), §§12.c and 12.d.
 -/
 
 public section

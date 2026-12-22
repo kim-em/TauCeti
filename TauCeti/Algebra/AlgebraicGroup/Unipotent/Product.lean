@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.FiniteType.Product
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of smooth unipotent affine groups
@@ -15,13 +18,11 @@ The tensor product of two commutative Hopf algebras is the coordinate algebra of
 product of their affine group schemes. This file proves that the representation-theoretic
 unipotence condition is preserved and reflected by this product.
 
-For points `g` and `h` of the two factors, the corresponding product point factors as
+For points $`g` and $`h` of the two factors, the corresponding product point factors as
 
-```text
-(g, h) = (g, 1) * (1, h).
-```
+$$`(g, h) = (g, 1) \cdot (1, h).`
 
-The two factors commute. Each is unipotent because it is obtained from `g` or `h` by
+The two factors commute. Each is unipotent because it is obtained from $`g` or $`h` by
 precomposition with the bialgebra projection that applies the counit to the other tensor factor.
 Thus their product is unipotent. Conversely, the two components of a unipotent product point are
 unipotent by precomposition with the coordinate inclusions.
@@ -31,17 +32,17 @@ shows that direct products of smooth unipotent affine groups are smooth unipoten
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.isUnipotentPoint_pointsMulEquiv_iff`: a product point is unipotent exactly
-  when both of its components are.
-* `TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty.tensorProduct`: geometric-point
+* {forward}`TauCeti.HopfAlgebra.isUnipotentPoint_pointsMulEquiv_iff`: a product point is unipotent
+  exactly when both of its components are.
+* {forward}`TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty.tensorProduct`: geometric-point
   unipotence is closed under products.
-* `TauCeti.smoothUnipotentCommHopfAlgProperty.tensorProduct`: smooth unipotent finite-type affine
-  groups are closed under products.
+* {forward}`TauCeti.smoothUnipotentCommHopfAlgProperty.tensorProduct`: smooth unipotent finite-type
+  affine groups are closed under products.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
 
 This establishes the basic product closure needed to assemble unipotent groups from simpler
 factors.

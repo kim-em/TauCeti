@@ -10,33 +10,36 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.UpperTriangular.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Solvable.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.IsotropicFlag.Basic
 
+set_option doc.verso true
+
 /-!
 # The standard complete isotropic flag subgroup of the symplectic group
 
-In paired coordinates `e₀, …, eₘ₋₁, f₀, …, fₘ₋₁`, the standard complete isotropic flag
-is spanned successively by `e₀`, by `e₀, e₁`, and so on. Its self-dual completion orders
-the full basis as `e₀, …, eₘ₋₁, fₘ₋₁, …, f₀`. This file constructs the finite-type
-closed subgroup of `Sp₂ₘ` whose matrices are upper triangular in this order. In the
-original paired order these matrices have upper-triangular upper-left block,
+In paired coordinates $`e_0, \ldots, e_{m-1}, f_0, \ldots, f_{m-1}`, the standard complete isotropic
+flag is spanned successively by $`e_0`, by $`e_0, e_1`, and so on. Its self-dual completion orders
+the full basis as $`e_0, \ldots, e_{m-1}, f_{m-1}, \ldots, f_0`. This file constructs the
+finite-type closed subgroup of $`\operatorname{Sp}_{2m}` whose matrices are upper triangular in this
+order. In the original paired order these matrices have upper-triangular upper-left block,
 lower-triangular lower-right block, and zero lower-left block.
 
-The quotient Hopf algebra represents these matrices over every commutative algebra,
-including nonreduced algebras and characteristic two. Its algebra-valued point groups
-are solvable. The diagonal symplectic torus factorization is developed in
-`TauCeti.Algebra.AlgebraicGroup.Symplectic.IsotropicFlag.DiagonalTorus`. Positive root subgroup
-factorizations are developed in
-`TauCeti.Algebra.AlgebraicGroup.Symplectic.IsotropicFlag.RootSubgroup`.
-These constructions provide the flag subgroup used in the standard symplectic pinning;
-no smoothness, connectedness, or Borel maximality assertion is made here.
+The quotient Hopf algebra represents these matrices over every commutative algebra, including
+nonreduced algebras and characteristic two. Its algebra-valued point groups are solvable. The
+diagonal symplectic torus factorization is developed in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Symplectic.IsotropicFlag.DiagonalTorus`. Positive
+root subgroup factorizations are developed in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Symplectic.IsotropicFlag.RootSubgroup`. These
+constructions provide the flag subgroup used in the standard symplectic pinning; no smoothness,
+connectedness, or Borel maximality assertion is made here.
 
-The construction uses `GeneralLinear.weightParabolicDefiningHopfIdeal`; the quotient
-points arguments follow
-`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.UpperTriangular.Basic`.
+The construction uses
+{name (full := TauCeti.GeneralLinear.weightParabolicDefiningHopfIdeal)}`GeneralLinear.weightParabolicDefiningHopfIdeal`;
+the quotient points arguments follow
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.UpperTriangular.Basic`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §24.6 (symplectic groups and isotropic flags).
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1 (pinnings).
+* J. S. Milne, _Algebraic Groups_ (2017), §24.6 (symplectic groups and isotropic flags).
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1 (pinnings).
 -/
 
 public section
@@ -71,9 +74,10 @@ theorem weights_lt_weights_iff (i j : Fin (m + m)) :
 theorem weights_injective : Function.Injective (weights m) :=
   (GeneralLinear.UpperTriangular.weights_injective (m + m)).comp (flagOrder m).injective
 
-/-- The Hopf ideal cutting out the standard complete isotropic flag subgroup in `Sp₂ₘ`.
-It is the image of `GeneralLinear.weightParabolicDefiningHopfIdeal` for the
-upper-triangular weights composed with `flagOrder m`, under symplectic coordinate restriction. -/
+/-- The Hopf ideal cutting out the standard complete isotropic flag subgroup in
+$`\operatorname{Sp}_{2m}`. It is the image of {name}`GeneralLinear.weightParabolicDefiningHopfIdeal`
+for the upper-triangular weights composed with {lean}`flagOrder m`, under symplectic coordinate
+restriction. -/
 noncomputable def definingHopfIdeal : HopfIdeal R (Symplectic.coordinateHopfAlgebra R m) :=
   (GeneralLinear.weightParabolicDefiningHopfIdeal R (weights m)).map
     (Symplectic.coordinateMap R m).hom
@@ -109,8 +113,8 @@ noncomputable abbrev coordinateMap :
     Symplectic.coordinateHopfAlgebra R m ⟶ coordinateHopfAlgebra R m :=
   CommHopfAlgCat.mkQuotient (Symplectic.coordinateHopfAlgebra R m) (definingHopfIdeal R m)
 
-/-- The closed subgroup scheme of `Sp₂ₘ` of symplectic matrices preserving the standard
-complete isotropic flag. -/
+/-- The closed subgroup scheme of $`\operatorname{Sp}_{2m}` of symplectic matrices preserving the
+standard complete isotropic flag. -/
 noncomputable abbrev groupScheme :=
   CommHopfAlgCat.quotientSpec (Symplectic.coordinateHopfAlgebra R m) (definingHopfIdeal R m)
 

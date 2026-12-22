@@ -12,53 +12,58 @@ import TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.TensorPoints
 import TauCeti.Algebra.AlgebraicGroup.Smooth.CharZero
 import TauCeti.Algebra.AlgebraicGroup.Unipotent.Diagonalizable
 import TauCeti.Algebra.Coalgebra.Comodule.Yoneda
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonalizable subgroups modulo the centre of the unipotent radical
 
-Let `G` be a finite-type affine group over an algebraically closed field `k` of characteristic
-zero, with unipotent radical `U = R_u(G)`, and let `N = Z(U)°_red` be the reduced connected centre
-of `U`. Then `N` is a vector group on which `G` acts linearly by conjugation
-(`TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalCenterConjLinearAut`). This file proves the
-vector-group step of the conjugacy of maximal tori in a connected solvable group (Milne, the
-proof of Theorem 16.33(d)): two diagonalizable closed subgroups `T` and `T'` of `G` with the same
-image modulo `N`, in the sense that `N(A) ⊔ T(A) = N(A) ⊔ T'(A)` for every commutative
-`k`-algebra `A`, are conjugate by a rational point of `N`
-(`TauCeti.FiniteTypeCommHopfAlgCat.exists_eq_conjugate_of_reducedConnectedCenter_sup_eq`).
+Let $`G` be a finite-type affine group over an algebraically closed field $`k` of characteristic
+zero, with unipotent radical $`U = R_u(G)`, and let $`N = Z(U)^{\circ}_{\mathrm{red}}` be the
+reduced connected centre of $`U`. Then $`N` is a vector group on which $`G` acts linearly by
+conjugation ({name}`TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalCenterConjLinearAut`). This
+file proves the vector-group step of the conjugacy of maximal tori in a connected solvable group
+(Milne, the proof of Theorem 16.33(d)): two diagonalizable closed subgroups $`T` and $`T'` of $`G`
+with the same image modulo $`N`, in the sense that $`N(A) \sqcup T(A) = N(A) \sqcup T'(A)` for every
+commutative $`k`-algebra $`A`, are conjugate by a rational point of $`N`
+({forward}`TauCeti.FiniteTypeCommHopfAlgCat.exists_eq_conjugate_of_reducedConnectedCenter_sup_eq`).
 
 The statement is the general conjugacy theorem
-`TauCeti.HopfIdeal.exists_eq_conjugate_kerOfSurjective_of_vectorGroup` for the vector group `N`.
-Its hypotheses are supplied as follows.
+{name}`TauCeti.HopfIdeal.exists_eq_conjugate_kerOfSurjective_of_vectorGroup` for the vector group
+$`N`. Its hypotheses are supplied as follows.
 
-* The diagonalizable subgroup `T` is the diagonalizable group `D(X)` of the group `X` of
+* The diagonalizable subgroup $`T` is the diagonalizable group $`D(X)` of the group $`X` of
   group-like elements of its coordinate algebra
-  (`TauCeti.DiagonalizableGroup.groupLikeSpannedProperty.exists_kerOfSurjective_eq`).
-* The space `P` of primitive elements of the coordinate algebra of `N` is finite-dimensional,
-  since `N` is the vector group of `P` and of finite type
-  (`TauCeti.FiniteTypeCommHopfAlgCat.finite_skewPrimitive_unipotentRadicalCenter`).
-  The points `N(A)` are then the scalar extensions `A ⊗[k] P*` of the dual space `P*`
-  (`TauCeti.AdditiveGroup.tensorPointsMulEquiv`), and the linear maps `P →ₗ[k] A` they induce are
-  computed by the `A`-linear equivalence `TauCeti.Module.Dual.baseChangeLinearMapEquiv`.
-* Conjugation by `T` acts on these points by `A`-linear automorphisms, naturally in `A`; by the
-  Yoneda lemma (`TauCeti.Comodule.dualOfNaturality`) this is the action of a comodule structure on
-  `P*` over the coordinate algebra `k[X]` of `T`, so `T` acts on `N` through a representation.
-* The diagonalizable subgroup `T'` meets the smooth unipotent subgroup `N` trivially
-  (`TauCeti.FiniteTypeCommHopfAlgCat.sup_eq_augmentation_of_groupLikeSpanned_of_smoothUnipotent`).
+  ({name}`TauCeti.DiagonalizableGroup.groupLikeSpannedProperty.exists_kerOfSurjective_eq`).
+* The space $`P` of primitive elements of the coordinate algebra of $`N` is finite-dimensional,
+  since $`N` is the vector group of $`P` and of finite type
+  ({name}`TauCeti.FiniteTypeCommHopfAlgCat.finite_skewPrimitive_unipotentRadicalCenter`). The points
+  $`N(A)` are then the scalar extensions $`A \otimes_{k} P^*` of the dual space $`P^*`
+  ({name}`TauCeti.AdditiveGroup.tensorPointsMulEquiv`), and the $`k`-linear maps $`P \to A`
+  they induce are computed by the $`A`-linear equivalence
+  {name}`TauCeti.Module.Dual.baseChangeLinearMapEquiv`.
+* Conjugation by $`T` acts on these points by $`A`-linear automorphisms, naturally in $`A`; by the
+  Yoneda lemma ({name}`TauCeti.Comodule.dualOfNaturality`) this is the action of a comodule
+  structure on $`P^*` over the coordinate algebra $`k[X]` of $`T`, so $`T` acts on $`N` through a
+  representation.
+* The diagonalizable subgroup $`T'` meets the smooth unipotent subgroup $`N` trivially
+  ({name}`TauCeti.FiniteTypeCommHopfAlgCat.sup_eq_augmentation_of_groupLikeSpanned_of_smoothUnipotent`).
 
-Coordinate rings reverse arrows: the subgroups `N`, `T` and `T'` are cut out by Hopf ideals of
-the coordinate algebra of `G`, and the conjugate of `T` by a rational point `y` is cut out by
-`TauCeti.HopfIdeal.conjugate`.
+Coordinate rings reverse arrows: the subgroups $`N`, $`T` and $`T'` are cut out by Hopf ideals of
+the coordinate algebra of $`G`, and the conjugate of $`T` by a rational point $`y` is cut out by
+{name}`TauCeti.HopfIdeal.conjugate`.
 
 ## Main declarations
 
-* `TauCeti.FiniteTypeCommHopfAlgCat.exists_eq_conjugate_of_reducedConnectedCenter_sup_eq`: two
-  diagonalizable subgroups with the same image modulo the reduced connected centre of the
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.exists_eq_conjugate_of_reducedConnectedCenter_sup_eq`:
+  two diagonalizable subgroups with the same image modulo the reduced connected centre of the
   unipotent radical are conjugate by a rational point of that centre.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), the proof of Theorem 16.33(d), p. 336.
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §10.6.
+* J. S. Milne, _Algebraic Groups_ (2017), the proof of Theorem 16.33(d), p. 336.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §10.6.
 -/
 
 public section
@@ -83,8 +88,8 @@ unipotent radical, the additive characters of this vector group. -/
 private abbrev centerPrimitive : Submodule k (G ⧸ (centerIdeal G).toIdeal) :=
   Coalgebra.skewPrimitive k (1 : G ⧸ (centerIdeal G).toIdeal) 1
 
-/-- A point `n` of the centre has tensor coordinates `x` exactly when the linear map it induces on
-the primitive elements is the one attached to `x`. -/
+/-- A point {lean}`n` of the centre has tensor coordinates {lean}`x` exactly when the linear map it
+induces on the primitive elements is the one attached to {lean}`x`. -/
 private theorem eq_mapDomain_tensorPointsMulEquiv_iff (A : Type u) [CommRing A] [Algebra k A]
     (x : A ⊗[k] Module.Dual k (centerPrimitive G))
     (n : WithConv (G ⧸ (centerIdeal G).toIdeal →ₐ[k] A)) :
@@ -105,7 +110,7 @@ private theorem eq_mapDomain_tensorPointsMulEquiv_iff (A : Type u) [CommRing A] 
   · exact (hn p).trans (LinearMap.congr_fun h p)
 
 /-- The identification of the scalar extensions of the dual of the primitive elements with the
-points of the centre inside the points of `G`. -/
+points of the centre inside the points of {lean}`G`. -/
 private def centerPointsEquiv (A : Type u) [CommRing A] [Algebra k A] :
     Multiplicative (A ⊗[k] Module.Dual k (centerPrimitive G)) ≃*
       CommHopfAlgCat.quotientPointsSubgroup (_root_.CommHopfAlgCat.of k G) (centerIdeal G)
@@ -143,8 +148,8 @@ section Action
 
 variable {X : Type u} [CommGroup X] (π : G →ₐc[k] MonoidAlgebra k X)
 
-/-- The action of the points of the diagonalizable group `D(X)`, through `π`, on the linear maps
-of the points of the centre, by conjugation. -/
+/-- The action of the points of the diagonalizable group $`D(X)`, through {lean}`π`, on the linear
+maps of the points of the centre, by conjugation. -/
 private def centerAction (A : Type u) [CommRing A] [Algebra k A] :
     WithConv (MonoidAlgebra k X →ₐ[k] A) →* Module.End A (centerPrimitive G →ₗ[k] A) :=
   LinearEquiv.automorphismGroup.toLinearMapMonoidHom.comp
@@ -165,7 +170,7 @@ private theorem centerAction_mapValue (A B : Type u) [CommRing A] [Algebra k A] 
   rw [centerAction_apply, centerAction_apply, unipotentRadicalCenterConjLinearAut_mapValue,
     BialgHom.mapDomain_mapValue_apply]
 
-/-- Conjugation by the points of `D(X)` acts on the points of the centre through the comodule
+/-- Conjugation by the points of $`D(X)` acts on the points of the centre through the comodule
 structure defined by the conjugation action. -/
 private theorem centerPointsEquiv_endOfPoint (A : Type u) [CommRing A] [Algebra k A]
     (t : WithConv (MonoidAlgebra k X →ₐ[k] A)) (x : A ⊗[k] Module.Dual k (centerPrimitive G)) :
@@ -186,13 +191,14 @@ private theorem centerPointsEquiv_endOfPoint (A : Type u) [CommRing A] [Algebra 
 
 end Action
 
-/-- **Diagonalizable subgroups with the same image modulo the centre of the unipotent radical
-are conjugate by a rational point of the centre.** Let `G` be a finite-type affine group over an
-algebraically closed field of characteristic zero, and let `N` be the reduced connected centre of
-its unipotent radical, a vector group on which `G` acts linearly by conjugation. If the Hopf
-ideals `J` and `J'` cut out diagonalizable closed subgroups `T` and `T'` with the same image
-modulo `N`, that is `N(A) ⊔ T(A) = N(A) ⊔ T'(A)` for every commutative `k`-algebra `A`
-(`himage`), then `T'` is the conjugate of `T` by a rational point `y` of `N`.
+/-- *Diagonalizable subgroups with the same image modulo the centre of the unipotent radical are
+conjugate by a rational point of the centre.* Let {lean}`G` be a finite-type affine group over an
+algebraically closed field of characteristic zero, and let $`N` be the reduced connected centre of
+its unipotent radical, a vector group on which {lean}`G` acts linearly by conjugation. If the Hopf
+ideals {lean}`J` and {lean}`J'` cut out diagonalizable closed subgroups $`T` and $`T'` with the same
+image modulo $`N`, that is $`N(A) \sqcup T(A) = N(A) \sqcup T'(A)` for every commutative
+{lean}`k`-algebra $`A` ({lean}`himage`), then $`T'` is the conjugate of $`T` by a rational point
+$`y` of $`N`.
 
 This is the vector-group step in the conjugacy of maximal tori of a connected solvable group
 (Milne, the proof of Theorem 16.33(d)). -/

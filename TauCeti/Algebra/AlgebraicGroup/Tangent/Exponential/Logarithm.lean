@@ -9,48 +9,50 @@ public import TauCeti.Algebra.AlgebraicGroup.Hopf.Translation
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.DerivationMap
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Exponential.Basic
 public import TauCeti.RingTheory.Derivation.UnipotentLog
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Logarithms of locally unipotent points
 
-Let `H` be a commutative Hopf algebra over `R`, the coordinate ring of an affine group `G`, which
-is also a `ℚ`-algebra. Call a point `g : H →ₐ[R] R` of `G` *locally unipotent* when its right
-translation `ρ_g`, an algebra automorphism of `H`, is locally unipotent: every function is killed
-by some power of `ρ_g - 1`.
+Let $`H` be a commutative Hopf algebra over $`R`, the coordinate ring of an affine group $`G`, which
+is also a $`\mathbb{Q}`-algebra. Call a point $`g` of $`G`, an $`R`-algebra homomorphism
+$`g \colon H \to R`, _locally unipotent_ when its right translation $`\rho_g`, an algebra
+automorphism of $`H`, is locally unipotent: every function is killed by some power of $`\rho_g - 1`.
 
-The logarithm `log ρ_g` of the translation is then a locally nilpotent derivation of `H`. It
-commutes with left translations, because `ρ_g` does, so it is the left-invariant vector field of
+The logarithm $`\log \rho_g` of the translation is then a locally nilpotent derivation of $`H`. It
+commutes with left translations, because $`\rho_g` does, so it is the left-invariant vector field of
 its value at the identity, the tangent vector
 
-```text
-log g = ε ∘ log ρ_g.
-```
+$$`\log g = \varepsilon \circ \log \rho_g.`
 
-This is `TauCeti.HopfAlgebra.logPoint`. It is defined from the group alone, with no faithful
-representation, and it is inverse to the exponential `TauCeti.Bialgebra.expPoint` of tangent
-vectors with locally nilpotent invariant vector field: `exp (log g) = g` and `log (exp d) = d`.
-Every homomorphism of affine groups preserves locally unipotent points
-(`BialgHom.exists_pow_rightTranslationAlgHom_mapDomain_sub_one_apply_eq_zero`) and commutes with
-logarithms through its differential.
+This is {forward}`TauCeti.HopfAlgebra.logPoint`. It is defined from the group alone, with no
+faithful representation, and it is inverse to the exponential {name}`TauCeti.Bialgebra.expPoint` of
+tangent vectors with locally nilpotent invariant vector field: $`\exp(\log g) = g` and
+$`\log(\exp d) = d`. Every homomorphism of affine groups preserves locally unipotent points
+({name}`BialgHom.exists_pow_rightTranslationAlgHom_mapDomain_sub_one_apply_eq_zero`) and commutes
+with logarithms through its differential.
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.logPoint`: the logarithm of a locally unipotent point, a tangent vector at
-  the identity.
-* `TauCeti.HopfAlgebra.leftInvariantDerivation_logPoint`: its left-invariant vector field is the
-  logarithm of right translation by the point.
-* `TauCeti.HopfAlgebra.expPoint_logPoint` and `TauCeti.HopfAlgebra.logPoint_expPoint`: the
-  exponential and the logarithm are inverse to each other.
-* `TauCeti.HopfAlgebra.expPointEquiv`: the bijection between tangent vectors with locally
+* {forward}`TauCeti.HopfAlgebra.logPoint`: the logarithm of a locally unipotent point, a tangent
+  vector at the identity.
+* {forward}`TauCeti.HopfAlgebra.leftInvariantDerivation_logPoint`: its left-invariant vector field
+  is the logarithm of right translation by the point.
+* {forward}`TauCeti.HopfAlgebra.expPoint_logPoint` and
+  {forward}`TauCeti.HopfAlgebra.logPoint_expPoint`: the exponential and the logarithm are inverse to
+  each other.
+* {forward}`TauCeti.HopfAlgebra.expPointEquiv`: the bijection between tangent vectors with locally
   nilpotent invariant vector field and locally unipotent points.
-* `BialgHom.derivationComp_logPoint`: the differential of a homomorphism carries the logarithm
-  of a point to the logarithm of its image.
+* {forward}`BialgHom.derivationComp_logPoint`: the differential of a homomorphism carries the
+  logarithm of a point to the logarithm of its image.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 14.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §15.
-* G. Freudenburg, *Algebraic Theory of Locally Nilpotent Derivations*, Encyclopaedia of
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 14.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §15.
+* G. Freudenburg, _Algebraic Theory of Locally Nilpotent Derivations_, Encyclopaedia of
   Mathematical Sciences 136, Springer (2006), Chapter 1.
 -/
 
@@ -67,8 +69,9 @@ section Log
 variable (g : WithConv (H →ₐ[R] R))
   (hg : ∀ x, ∃ n : ℕ, (((rightTranslationAlgHom g).toLinearMap - 1) ^ n) x = 0)
 
-/-- **The logarithm of a locally unipotent point** `g` of an affine group: the tangent vector
-`ε ∘ log ρ_g` at the identity, where `log ρ_g` is the logarithm of right translation by `g`. -/
+/-- *The logarithm of a locally unipotent point* {lean}`g` of an affine group: the tangent vector
+$`\varepsilon \circ \log \rho_g` at the identity, where $`\log \rho_g` is the logarithm of right
+translation by {lean}`g`. -/
 noncomputable def logPoint : Derivation R H (Bialgebra.CounitAlgebra R H R) :=
   (Algebra.linearMap H (Bialgebra.CounitAlgebra R H R)).compDer
     ((rightTranslationAlgHom g).locallyUnipotentLog hg)
@@ -82,7 +85,7 @@ theorem algEquivSelf_logPoint_apply (x : H) :
     Bialgebra.CounitAlgebra.algEquivSelf_smul, map_one, mul_one, Algebra.algebraMap_self,
     RingHom.id_apply]
 
-/-- **The invariant vector field of the logarithm of a point** is the logarithm of right
+/-- *The invariant vector field of the logarithm of a point* is the logarithm of right
 translation by the point. -/
 @[simp]
 theorem leftInvariantDerivation_logPoint :
@@ -96,14 +99,14 @@ theorem leftInvariantDerivation_logPoint :
   exact Module.End.map_locallyUnipotentLog _ hg h (Coalgebra.comul (R := R))
     (comul_rightTranslationAlgHom g) x
 
-/-- **The invariant vector field of the logarithm of a point is locally nilpotent.** -/
+/-- *The invariant vector field of the logarithm of a point is locally nilpotent.* -/
 theorem exists_iterate_leftInvariantDerivation_logPoint_eq_zero (x : H) :
     ∃ n, (Bialgebra.leftInvariantDerivation (logPoint g hg))^[n] x = 0 := by
   rw [leftInvariantDerivation_logPoint]
   exact AlgHom.exists_iterate_locallyUnipotentLog_eq_zero _ hg x
 
-/-- **The exponential of the logarithm.** The exponential of the logarithm of a locally unipotent
-point `g` is `g`. -/
+/-- *The exponential of the logarithm.* The exponential of the logarithm of a locally unipotent
+point {lean}`g` is {lean}`g`. -/
 @[simp]
 theorem expPoint_logPoint
     (h : ∀ x, ∃ n, (Bialgebra.leftInvariantDerivation (logPoint g hg))^[n] x = 0) :
@@ -113,7 +116,7 @@ theorem expPoint_logPoint
       (leftInvariantDerivation_logPoint g hg),
     AlgHom.taylorExp_locallyUnipotentLog, counitAlgHom_comp_rightTranslationAlgHom]
 
-/-- **The logarithm of the identity point is zero.** -/
+/-- *The logarithm of the identity point is zero.* -/
 @[simp]
 theorem logPoint_one
     (h : ∀ x, ∃ n : ℕ,
@@ -130,8 +133,8 @@ section Exp
 variable (d : Derivation R H (Bialgebra.CounitAlgebra R H R))
   (hd : ∀ h, ∃ n, (Bialgebra.leftInvariantDerivation d)^[n] h = 0)
 
-/-- **The logarithm of the exponential.** The logarithm of the exponential of a tangent vector `d`
-with locally nilpotent invariant vector field is `d`. -/
+/-- *The logarithm of the exponential.* The logarithm of the exponential of a tangent vector
+{lean}`d` with locally nilpotent invariant vector field is {lean}`d`. -/
 @[simp]
 theorem logPoint_expPoint
     (h : ∀ x, ∃ n : ℕ,
@@ -145,7 +148,7 @@ theorem logPoint_expPoint
 
 end Exp
 
-/-- **The exponential bijection.** The exponential is a bijection from the tangent vectors whose
+/-- *The exponential bijection.* The exponential is a bijection from the tangent vectors whose
 left-invariant vector field is locally nilpotent to the locally unipotent points; its inverse is
 the logarithm. -/
 noncomputable def expPointEquiv :
@@ -186,8 +189,9 @@ open TauCeti TauCeti.HopfAlgebra
 variable {R H K : Type*} [CommRing R] [CommRing H] [CommRing K] [HopfAlgebra R H]
   [HopfAlgebra R K] [Algebra ℚ H] [Algebra ℚ K] (f : H →ₐc[R] K) (g : WithConv (K →ₐ[R] R))
 
-/-- **Naturality of the logarithm.** The differential of a homomorphism of affine groups carries
-the logarithm of a locally unipotent point to the logarithm of its image: `df ∘ log = log ∘ f`. -/
+/-- *Naturality of the logarithm.* The differential of a homomorphism of affine groups carries the
+logarithm of a locally unipotent point to the logarithm of its image:
+$`df \circ \log = \log \circ f`. -/
 theorem derivationComp_logPoint
     (hg : ∀ y, ∃ n : ℕ, (((rightTranslationAlgHom g).toLinearMap - 1) ^ n) y = 0)
     (hgf : ∀ x, ∃ n : ℕ, (((rightTranslationAlgHom (mapDomain f g)).toLinearMap - 1) ^ n) x = 0) :

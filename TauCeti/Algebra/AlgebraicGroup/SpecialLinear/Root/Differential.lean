@@ -10,21 +10,25 @@ public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.RootSubgroup.Basic
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Tangent.Basic
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Differential
 
+set_option doc.verso true
+
 /-!
 # Differential of a special-linear root subgroup
 
-The differential at the identity of the represented morphism `xᵢⱼ : 𝔾ₐ → SLₙ` is
-the map `c ↦ c Eᵢⱼ` into the trace-zero matrices. In particular, the unit tangent
-vector gives the normalized root vector used in the standard type-A pinning.
+The differential at the identity of the represented morphism
+$`x_{ij} : \mathbb{G}_a \to \operatorname{SL}_n` is the map $`c \mapsto c E_{ij}` into the
+trace-zero matrices. In particular, the unit tangent vector gives the normalized root vector used in
+the standard type-A pinning.
 
-The calculation uses the coordinate factorization through `SLₙ → GLₙ` and
-`GeneralLinear.tangentMatrix_derivationComp_rootSubgroup`. It holds over every commutative base ring
-and every commutative coefficient algebra, without smoothness or characteristic
-assumptions.
+The calculation uses the coordinate factorization through
+$`\operatorname{SL}_n \to \operatorname{GL}_n` and
+{name (full := TauCeti.GeneralLinear.tangentMatrix_derivationComp_rootSubgroup)}`GeneralLinear.tangentMatrix_derivationComp_rootSubgroup`.
+It holds over every commutative base ring and every commutative coefficient algebra, without
+smoothness or characteristic assumptions.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.
 -/
 
 public section
@@ -36,8 +40,9 @@ universe u v
 variable {R : Type u} [CommRing R] {B : Type v} [CommRing B] [Algebra R B]
 variable {n : ℕ} {i j : Fin n}
 
-/-- In the special linear Lie algebra, the differential of `xᵢⱼ : 𝔾ₐ → SLₙ` is
-Mathlib's linear map `c ↦ c Eᵢⱼ` of off-diagonal single-entry matrices. -/
+/-- In the special linear Lie algebra, the differential of
+$`x_{ij} : \mathbb{G}_a \to \operatorname{SL}_n` is Mathlib's linear map $`c \mapsto c E_{ij}` of
+off-diagonal single-entry matrices. -/
 @[simp]
 theorem tangentMatrix_derivationComp_rootSubgroup (hij : i ≠ j)
     (d : Derivation R (AdditiveGroup.coordinateHopfAlgebra R)
@@ -97,8 +102,9 @@ private theorem tangentMatrix_smul_derivationComp_rootSubgroup_unit (hij : i ≠
     LinearEquiv.apply_symm_apply]
   simpa using ((LieAlgebra.SpecialLinear.single i j hij (R := B)).map_smul c 1).symm
 
-/-- The image of the root-subgroup differential is the line spanned by the image of the
-unit tangent vector. This characterizes the normalized root vector inside `Lie(SLₙ)`. -/
+/-- The image of the root-subgroup differential is the line spanned by the image of the unit tangent
+vector. This characterizes the normalized root vector inside
+$`\operatorname{Lie}(\operatorname{SL}_n)`. -/
 theorem range_derivationCompLieHom_rootSubgroup_eq_span (hij : i ≠ j) :
     (derivationCompLieHom (B := B)
         (rootSubgroupCoordinateMap (R := R) (N := n) hij).hom).range.toSubmodule =

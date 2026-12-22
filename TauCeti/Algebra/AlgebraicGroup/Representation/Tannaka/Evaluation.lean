@@ -10,6 +10,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.Faithful.Basic
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.ScalarExtension
 import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.PointAction
 
+set_option doc.verso true
+
 /-!
 # Evaluating tensor automorphisms in a faithful representation
 
@@ -25,9 +27,10 @@ all components of a tensor automorphism; this is stronger than testing field-val
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 4 and 9, especially §9.4.
-* The constructions use `TauCeti.Tannaka.fgPointTensorIsoEquiv`,
-  `TauCeti.Comodule.coordinateBialgHom`, and the matrix-coefficient criterion for faithfulness.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 4 and 9, especially §9.4.
+* The constructions use {name}`TauCeti.Tannaka.fgPointTensorIsoEquiv`,
+  {name}`TauCeti.Comodule.coordinateBialgHom`, and the matrix-coefficient criterion for
+  faithfulness.
 -/
 
 public section

@@ -9,61 +9,68 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.VectorStabilizer
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Adjoint.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Adjoint.Fixed
 import TauCeti.Algebra.AlgebraicGroup.Tangent.FiniteType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The centralizer of a Lie algebra element
 
-Let `G = Spec H` be an affine group over a field `k` whose Lie algebra `𝔤` is finite-dimensional.
-The centralizer `C_G(x)` of `x ∈ 𝔤` is the stabilizer of `x` under the adjoint representation:
-the closed subgroup whose points fix `x` under `Ad`. Its points with values in any commutative
-`k`-algebra are the points whose adjoint action fixes the constant extension of `x`, so this is
-the scheme-theoretic centralizer.
+Let $`G = \operatorname{Spec} H` be an affine group over a field $`k` whose Lie algebra
+$`\mathfrak{g}` is finite-dimensional. The centralizer $`C_G(x)` of $`x \in \mathfrak{g}` is the
+stabilizer of $`x` under the adjoint representation: the closed subgroup whose points fix $`x` under
+$`\operatorname{Ad}`. Its points with values in any commutative $`k`-algebra are the points whose
+adjoint action fixes the constant extension of $`x`, so this is the scheme-theoretic centralizer.
 
-The main result identifies its Lie algebra with the kernel of `ad x`
-(`TauCeti.lieSubalgebra_centralizerHopfIdeal`). The proof differentiates the adjoint
-representation, whose differential is the adjoint action of `𝔤` on itself. No smoothness,
-connectedness or characteristic assumption is needed. For a connected group over an
+The main result identifies its Lie algebra with the kernel of $`\operatorname{ad}(x)`
+({forward}`TauCeti.lieSubalgebra_centralizerHopfIdeal`). The proof differentiates the adjoint
+representation, whose differential is the adjoint action of $`\mathfrak{g}` on itself. No
+smoothness, connectedness or characteristic assumption is needed. For a connected group over an
 algebraically closed field of characteristic zero, the centralizer is the whole group exactly when
-`x` is central in `𝔤`.
+$`x` is central in $`\mathfrak{g}`.
 
 Over a field of characteristic zero the centralizer is smooth, by Cartier's theorem, so its
-dimension is `dim ker (ad x)` (`TauCeti.ringKrullDim_quotient_centralizerHopfIdeal`). By rank and
-nullity, `dim G = dim C_G(x) + dim [𝔤, x]`
-(`TauCeti.ringKrullDim_quotient_centralizerHopfIdeal_add_finrank_range_ad`). Since `[𝔤, x]` is the
-tangent space at `x` to the adjoint orbit of `x`, this is the infinitesimal form of the orbit
-dimension formula `dim (G • x) = dim G - dim C_G(x)`.
+dimension is $`\dim \ker(\operatorname{ad}(x))`
+({forward}`TauCeti.ringKrullDim_quotient_centralizerHopfIdeal`). By rank and nullity,
+$`\dim G = \dim C_G(x) + \dim [\mathfrak{g}, x]`
+({forward}`TauCeti.ringKrullDim_quotient_centralizerHopfIdeal_add_finrank_range_ad`). Since
+$`[\mathfrak{g}, x]` is the tangent space at $`x` to the adjoint orbit of $`x`, this is the
+infinitesimal form of the orbit dimension formula $`\dim (G \cdot x) = \dim G - \dim C_G(x)`.
 
-The Lie algebra `𝔤` is modelled as the dual of the augmentation cotangent space, which carries
-the adjoint comodule; `Derivation.cotangentDualLieEquiv` identifies it with the counit-valued
-derivations, where closed subgroups have their Lie subalgebras.
+The Lie algebra $`\mathfrak{g}` is modelled as the dual of the augmentation cotangent space, which
+carries the adjoint comodule; {name}`Derivation.cotangentDualLieEquiv` identifies it with the
+counit-valued derivations, where closed subgroups have their Lie subalgebras.
 
 ## Main declarations
 
-* `TauCeti.centralizerHopfIdeal`: the Hopf ideal of the centralizer of `x ∈ 𝔤`.
-* `TauCeti.centralizerHopfIdeal_le_ker_iff`: its algebra-valued points are the points whose
-  adjoint action fixes `x`.
-* `TauCeti.mem_quotientPointsSubgroup_centralizerHopfIdeal_iff`: a base-field point lies
-  in the centralizer exactly when its adjoint Lie automorphism fixes `x`.
-* `TauCeti.mem_quotientPointsSubgroup_centralizerHopfIdeal_iff_endOfPoint` and
-  `TauCeti.mem_quotientPointsSubgroup_centralizerHopfIdeal_iff_basePointsRepresentation`: an
-  algebra-valued point lies in the centralizer exactly when its adjoint action fixes `1 ⊗ x`, and
-  a rational point exactly when its adjoint action fixes `x`.
-* `TauCeti.mem_lieSubalgebra_centralizerHopfIdeal_iff` and
-  `TauCeti.lieSubalgebra_centralizerHopfIdeal`: its Lie algebra is the kernel of `ad x`.
-* `TauCeti.centralizerHopfIdeal_eq_bot_iff_mem_center`: for a connected group over an
+* {forward}`TauCeti.centralizerHopfIdeal`: the Hopf ideal of the centralizer of
+  $`x \in \mathfrak{g}`.
+* {forward}`TauCeti.centralizerHopfIdeal_le_ker_iff`: its algebra-valued points are the points whose
+  adjoint action fixes $`x`.
+* {forward}`TauCeti.mem_quotientPointsSubgroup_centralizerHopfIdeal_iff`: a base-field point lies
+  in the centralizer exactly when its adjoint Lie automorphism fixes $`x`.
+* {forward}`TauCeti.mem_quotientPointsSubgroup_centralizerHopfIdeal_iff_endOfPoint` and
+  {forward}`TauCeti.mem_quotientPointsSubgroup_centralizerHopfIdeal_iff_basePointsRepresentation`:
+  an algebra-valued point lies in the centralizer exactly when its adjoint action fixes
+  $`1 \otimes x`, and a rational point exactly when its adjoint action fixes $`x`.
+* {forward}`TauCeti.mem_lieSubalgebra_centralizerHopfIdeal_iff` and
+  {forward}`TauCeti.lieSubalgebra_centralizerHopfIdeal`: its Lie algebra is the kernel of
+  $`\operatorname{ad}(x)`.
+* {forward}`TauCeti.centralizerHopfIdeal_eq_bot_iff_mem_center`: for a connected group over an
   algebraically closed field of characteristic zero, the centralizer is the whole group exactly
-  when `x` is central.
-* `TauCeti.ringKrullDim_quotient_centralizerHopfIdeal` and
-  `TauCeti.ringKrullDim_quotient_centralizerHopfIdeal_add_finrank_range_ad`: in characteristic
-  zero, `dim C_G(x) = dim ker (ad x)` and `dim G = dim C_G(x) + rank (ad x)`.
+  when $`x` is central.
+* {forward}`TauCeti.ringKrullDim_quotient_centralizerHopfIdeal` and
+  {forward}`TauCeti.ringKrullDim_quotient_centralizerHopfIdeal_add_finrank_range_ad`: in
+  characteristic zero, $`\dim C_G(x) = \dim \ker(\operatorname{ad}(x))` and
+  $`\dim G = \dim C_G(x) + \operatorname{rank}(\operatorname{ad}(x))`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 10, in particular the Lie algebra of a
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 10, in particular the Lie algebra of a
   stabilizer.
-* J. E. Humphreys, *Linear Algebraic Groups*, §13.
-* D. H. Collingwood and W. M. McGovern, *Nilpotent Orbits in Semisimple Lie Algebras*, Van
-  Nostrand Reinhold, 1993, §1.3, for centralizers of elements of `𝔤`.
+* J. E. Humphreys, _Linear Algebraic Groups_, §13.
+* D. H. Collingwood and W. M. McGovern, _Nilpotent Orbits in Semisimple Lie Algebras_, Van
+  Nostrand Reinhold, 1993, §1.3, for centralizers of elements of $`\mathfrak{g}`.
 -/
 
 public section
@@ -82,23 +89,24 @@ variable {k : Type u} [Field k] (H : Type u) [CommRing H] [HopfAlgebra k H]
 
 attribute [local instance] Derivation.adjointComodule
 
-/-- The Hopf ideal of the centralizer of an element `x` of the Lie algebra, the stabilizer of `x`
-under the adjoint representation. Contravariantly, it cuts out the closed subgroup of `Spec H`
-fixing `x` under `Ad`. -/
+/-- The Hopf ideal of the centralizer of an element {lean}`x` of the Lie algebra, the stabilizer of
+{lean}`x` under the adjoint representation. Contravariantly, it cuts out the closed subgroup of
+$`\operatorname{Spec} H` fixing {lean}`x` under $`\operatorname{Ad}`. -/
 noncomputable def centralizerHopfIdeal (x : Module.Dual k (Bialgebra.CotangentSpace k H)) :
     HopfIdeal k H :=
   Comodule.stabilizerHopfIdeal k H x
 
-/-- The centralizer of `x` is the stabilizer of `x` under the adjoint comodule. Rewriting with this
-transfers the defining equations and universal property of `Comodule.stabilizerHopfIdeal`. -/
+/-- The centralizer of {lean}`x` is the stabilizer of {lean}`x` under the adjoint comodule.
+Rewriting with this transfers the defining equations and universal property of
+{name}`Comodule.stabilizerHopfIdeal`. -/
 theorem centralizerHopfIdeal_def (x : Module.Dual k (Bialgebra.CotangentSpace k H)) :
     centralizerHopfIdeal H x = Comodule.stabilizerHopfIdeal k H x :=
   (rfl)
 
 variable {H}
 
-/-- An algebra-valued point lies in the centralizer of `x` exactly when its adjoint action fixes
-the constant extension of `x`. The value algebra may be nonreduced. -/
+/-- An algebra-valued point lies in the centralizer of {lean}`x` exactly when its adjoint action
+fixes the constant extension of {lean}`x`. The value algebra may be nonreduced. -/
 theorem centralizerHopfIdeal_le_ker_iff (x : Module.Dual k (Bialgebra.CotangentSpace k H))
     {A : Type u} [CommRing A] [Algebra k A] (g : WithConv (H →ₐ[k] A)) :
     (centralizerHopfIdeal H x).toIdeal ≤ RingHom.ker (g.ofConv : H →+* A) ↔
@@ -113,7 +121,7 @@ theorem centralizerHopfIdeal_le_ker_iff (x : Module.Dual k (Bialgebra.CotangentS
     Derivation.tangentScalarExtensionEquiv_tmul, one_smul]
 
 /-- A base-field point lies in the centralizer exactly when its adjoint Lie automorphism,
-transported through the cotangent-dual identification, fixes `x`. -/
+transported through the cotangent-dual identification, fixes {lean}`x`. -/
 theorem mem_quotientPointsSubgroup_centralizerHopfIdeal_iff
     (x : Module.Dual k (Bialgebra.CotangentSpace k H))
     (g : HopfAlgebra.points (H := H) (CommAlgCat.of k k)) :
@@ -135,8 +143,8 @@ theorem mem_quotientPointsSubgroup_centralizerHopfIdeal_iff
     Algebra.ofId_self, Derivation.mapValue_id, LinearMap.id_apply,
     Derivation.cotangentDualLieEquiv_apply]
 
-/-- An algebra-valued point lies in the centralizer of `x` exactly when its adjoint action fixes
-the constant extension `1 ⊗ x`. The value algebra may be nonreduced. -/
+/-- An algebra-valued point lies in the centralizer of {lean}`x` exactly when its adjoint action
+fixes the constant extension $`1 \otimes x`. The value algebra may be nonreduced. -/
 theorem mem_quotientPointsSubgroup_centralizerHopfIdeal_iff_endOfPoint
     (x : Module.Dual k (Bialgebra.CotangentSpace k H))
     {A : Type*} [CommRing A] [Algebra k A] (g : WithConv (H →ₐ[k] A)) :
@@ -146,7 +154,8 @@ theorem mem_quotientPointsSubgroup_centralizerHopfIdeal_iff_endOfPoint
         1 ⊗ₜ[k] x :=
   Comodule.mem_quotientPointsSubgroup_stabilizerHopfIdeal_iff_endOfPoint x g
 
-/-- A rational point lies in the centralizer of `x` exactly when its adjoint action fixes `x`. -/
+/-- A rational point lies in the centralizer of {lean}`x` exactly when its adjoint action fixes
+{lean}`x`. -/
 theorem mem_quotientPointsSubgroup_centralizerHopfIdeal_iff_basePointsRepresentation
     (x : Module.Dual k (Bialgebra.CotangentSpace k H)) (g : WithConv (H →ₐ[k] k)) :
     g ∈ CommHopfAlgCat.quotientPointsSubgroup (_root_.CommHopfAlgCat.of k H)
@@ -154,8 +163,8 @@ theorem mem_quotientPointsSubgroup_centralizerHopfIdeal_iff_basePointsRepresenta
       Comodule.basePointsRepresentation (Module.Dual k (Bialgebra.CotangentSpace k H)) g x = x :=
   Comodule.mem_quotientPointsSubgroup_stabilizerHopfIdeal_iff x g
 
-/-- An algebra-valued point centralizes `x` precisely when its adjoint action fixes `1 ⊗ x`.
-This criterion retains the equations over nonreduced coefficient algebras. -/
+/-- An algebra-valued point centralizes {lean}`x` precisely when its adjoint action fixes
+$`1 \otimes x`. This criterion retains the equations over nonreduced coefficient algebras. -/
 theorem centralizerHopfIdeal_le_ker_iff_adjointAction
     (x : Module.Dual k (Bialgebra.CotangentSpace k H))
     (A : CommAlgCat.{u} k) (g : WithConv (H →ₐ[k] A)) :
@@ -167,20 +176,20 @@ theorem centralizerHopfIdeal_le_ker_iff_adjointAction
     CommHopfAlgCat.mem_quotientPointsSubgroup_iff]
   simp only [IsMemLE.le_iff_mem_imp_mem, HopfIdeal.mem_toIdeal, RingHom.mem_ker, RingHom.coe_coe]
 
-/-- The centralizer of `x` is the whole group exactly when `x` is fixed by the adjoint
+/-- The centralizer of {lean}`x` is the whole group exactly when {lean}`x` is fixed by the adjoint
 coaction. -/
 theorem centralizerHopfIdeal_eq_bot_iff (x : Module.Dual k (Bialgebra.CotangentSpace k H)) :
     centralizerHopfIdeal H x = ⊥ ↔ Comodule.coact (R := k) (C := H) x = x ⊗ₜ[k] (1 : H) :=
   Comodule.stabilizerHopfIdeal_eq_bot_iff x
 
-/-- The centralizer of `0` is the whole group. -/
+/-- The centralizer of $`0` is the whole group. -/
 @[simp]
 theorem centralizerHopfIdeal_zero :
     centralizerHopfIdeal H (0 : Module.Dual k (Bialgebra.CotangentSpace k H)) = ⊥ :=
   Comodule.stabilizerHopfIdeal_zero
 
-/-- A tangent vector lies in the Lie algebra of the centralizer of `x` exactly when it commutes
-with `x`. -/
+/-- A tangent vector lies in the Lie algebra of the centralizer of {lean}`x` exactly when it
+commutes with {lean}`x`. -/
 theorem mem_lieSubalgebra_centralizerHopfIdeal_iff
     (x : Module.Dual k (Bialgebra.CotangentSpace k H))
     (d : Derivation k H (Bialgebra.CounitAlgebra k H k)) :
@@ -192,8 +201,8 @@ theorem mem_lieSubalgebra_centralizerHopfIdeal_iff
   rw [← (Derivation.cotangentDualLieEquiv (R := k) (H := H)).injective.eq_iff]
   simp
 
-/-- **The Lie algebra of a centralizer.** The Lie algebra of the centralizer of `x` is the kernel
-of `ad x`. -/
+/-- *The Lie algebra of a centralizer.* The Lie algebra of the centralizer of {lean}`x` is the
+kernel of $`\operatorname{ad}(x)`. -/
 theorem lieSubalgebra_centralizerHopfIdeal (x : Module.Dual k (Bialgebra.CotangentSpace k H)) :
     ((centralizerHopfIdeal H x).lieSubalgebra (B := k)).toSubmodule =
       LinearMap.ker (LieAlgebra.ad k (Derivation k H (Bialgebra.CounitAlgebra k H k))
@@ -217,7 +226,7 @@ variable {k : Type u} [Field k] [CharZero k] [IsAlgClosed k]
 variable {H : FiniteTypeCommHopfAlgCat.{u, u} k} [ConnectedSpace (PrimeSpectrum H)]
 
 /-- For a connected affine group over an algebraically closed field of characteristic zero, the
-centralizer of `x` is the whole group exactly when `x` is central in the Lie algebra. -/
+centralizer of {lean}`x` is the whole group exactly when {lean}`x` is central in the Lie algebra. -/
 theorem centralizerHopfIdeal_eq_bot_iff_mem_center
     (x : Module.Dual k (Bialgebra.CotangentSpace k H)) :
     centralizerHopfIdeal H x = ⊥ ↔
@@ -236,8 +245,8 @@ attribute [local instance] Derivation.adjointComodule
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 omit [CharZero k] in
-/-- The differentiated adjoint representation, applied to `x`, is `-ad x` read through the
-identification of tangent vectors with the cotangent dual. -/
+/-- The differentiated adjoint representation, applied to {lean}`x`, is $`-\operatorname{ad}(x)`
+read through the identification of tangent vectors with the cotangent dual. -/
 private theorem differential_adjointComodule_flip
     (x : Module.Dual k (Bialgebra.CotangentSpace k H)) :
     (Comodule.differential (R := k) (H := H)
@@ -249,9 +258,9 @@ private theorem differential_adjointComodule_flip
     ← lie_skew]
   simp
 
-/-- **The dimension of a centralizer.** Over a field of characteristic zero, the centralizer
-`C_G(x)` of an element `x` of the Lie algebra of a finite-type affine group `G` has dimension
-`dim ker (ad x)`. -/
+/-- *The dimension of a centralizer.* Over a field of characteristic zero, the centralizer $`C_G(x)`
+of an element {lean}`x` of the Lie algebra of a finite-type affine group $`G` has dimension
+$`\dim \ker(\operatorname{ad}(x))`. -/
 theorem ringKrullDim_quotient_centralizerHopfIdeal
     (x : Module.Dual k (Bialgebra.CotangentSpace k H)) :
     ringKrullDim (H ⧸ (centralizerHopfIdeal H x).toIdeal) =
@@ -261,9 +270,10 @@ theorem ringKrullDim_quotient_centralizerHopfIdeal
     differential_adjointComodule_flip, LinearMap.ker_neg, LinearMap.ker_comp,
     Submodule.comap_equiv_eq_map_symm, LinearEquiv.finrank_map_eq]
 
-/-- **The dimension of a centralizer and of `[𝔤, x]`.** Over a field of characteristic zero, the
-dimension of a finite-type affine group `G` is the dimension of the centralizer `C_G(x)` of an
-element `x` of its Lie algebra `𝔤` plus the rank of `ad x`, the dimension of `[𝔤, x]`. -/
+/-- *The dimension of a centralizer and of $`[\mathfrak{g}, x]`.* Over a field of characteristic
+zero, the dimension of a finite-type affine group $`G` is the dimension of the centralizer $`C_G(x)`
+of an element {lean}`x` of its Lie algebra $`\mathfrak{g}` plus the rank of $`\operatorname{ad}(x)`,
+the dimension of $`[\mathfrak{g}, x]`. -/
 theorem ringKrullDim_quotient_centralizerHopfIdeal_add_finrank_range_ad
     (x : Module.Dual k (Bialgebra.CotangentSpace k H)) :
     ringKrullDim (H ⧸ (centralizerHopfIdeal H x).toIdeal) +

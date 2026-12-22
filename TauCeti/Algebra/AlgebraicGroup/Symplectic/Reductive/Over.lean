@@ -9,22 +9,24 @@ public import TauCeti.Algebra.AlgebraicGroup.Reductive.Over
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.Reductive.Basic
 import TauCeti.Algebra.AlgebraicGroup.Symplectic.Semisimple.Over
 
+set_option doc.verso true
+
 /-!
 # The symplectic group is reductive over a ring
 
-The standard symplectic group `Sp₂ₘ` is reductive over every commutative base ring, including
-in characteristic two. Its coordinate algebra is smooth over the base, and every geometric
-fiber is identified with the symplectic group constructed over that field. This supplies the
-reductivity certificate for an integral symplectic pinning and its specializations.
+The standard symplectic group $`\operatorname{Sp}_{2m}` is reductive over every commutative base
+ring, including in characteristic two. Its coordinate algebra is smooth over the base, and every
+geometric fiber is identified with the symplectic group constructed over that field. This supplies
+the reductivity certificate for an integral symplectic pinning and its specializations.
 
 The proof deduces it from semisimplicity over the base,
-`Symplectic.semisimpleCommHopfAlgPropertyOver_finiteTypeCoordinateHopfAlgebra`, as in
-`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Reductive.Over`.
+{name (full := TauCeti.Symplectic.semisimpleCommHopfAlgPropertyOver_finiteTypeCoordinateHopfAlgebra)}`Symplectic.semisimpleCommHopfAlgPropertyOver_finiteTypeCoordinateHopfAlgebra`,
+as in {module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Reductive.Over`.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes* (2014), Definition 3.1.1 and Example 3.2.3.
-* J. S. Milne, *Algebraic Groups* (2017), §24.6.
+* B. Conrad, _Reductive Group Schemes_ (2014), Definition 3.1.1 and Example 3.2.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §24.6.
 -/
 
 public section

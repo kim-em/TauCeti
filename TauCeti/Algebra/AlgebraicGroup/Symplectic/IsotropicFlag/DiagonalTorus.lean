@@ -8,23 +8,26 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.IsotropicFlag.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.DiagonalTorus.ClosedImmersion
 
+set_option doc.verso true
+
 /-!
 # The diagonal torus in the symplectic isotropic flag subgroup
 
-The standard diagonal torus of `Sp₂ₘ` factors through the standard complete isotropic
-flag subgroup over every commutative ring. The factored coordinate restriction is
-surjective, so the torus inclusion is a closed immersion. Its composite with the flag
-subgroup inclusion recovers the ambient symplectic torus, and its algebra-valued points
-are the same diagonal symplectic matrices.
+The standard diagonal torus of $`\operatorname{Sp}_{2m}` factors through the standard complete
+isotropic flag subgroup over every commutative ring. The factored coordinate restriction is
+surjective, so the torus inclusion is a closed immersion. Its composite with the flag subgroup
+inclusion recovers the ambient symplectic torus, and its algebra-valued points are the same diagonal
+symplectic matrices.
 
 The factorization follows
-`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.UpperTriangular.DiagonalTorus`, using
-`CommHopfAlgCat.liftQuotient` and `Symplectic.diagonalTorusCoordinateMap`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.UpperTriangular.DiagonalTorus`, using
+{name (full := TauCeti.CommHopfAlgCat.liftQuotient)}`CommHopfAlgCat.liftQuotient` and
+{name (full := TauCeti.Symplectic.diagonalTorusCoordinateMap)}`Symplectic.diagonalTorusCoordinateMap`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §24.6 (symplectic groups and isotropic flags).
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1 (pinnings).
+* J. S. Milne, _Algebraic Groups_ (2017), §24.6 (symplectic groups and isotropic flags).
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1 (pinnings).
 -/
 
 public section

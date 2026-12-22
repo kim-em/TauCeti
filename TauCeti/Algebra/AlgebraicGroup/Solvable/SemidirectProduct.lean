@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.SemidirectProduct
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Product.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Solvable.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solvability of semidirect products of affine groups
@@ -24,16 +27,16 @@ normal closed subgroup with another closed subgroup.
 
 ## Main declarations
 
-* `TauCeti.geometricallySolvablePointsCommHopfAlgProperty.semidirectProduct`: internal
+* {forward}`TauCeti.geometricallySolvablePointsCommHopfAlgProperty.semidirectProduct`: internal
   semidirect products preserve solvability of geometric points.
-* `TauCeti.geometricallySolvablePointsCommHopfAlgProperty.normalSemidirectProduct`: the
+* {forward}`TauCeti.geometricallySolvablePointsCommHopfAlgProperty.normalSemidirectProduct`: the
   conjugation semidirect-product source attached to two closed subgroups has solvable geometric
   points when both subgroups do.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, Section 2.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, Section 2.4.
 
 This supplies the source-side extension step for the solvable radical.
 -/

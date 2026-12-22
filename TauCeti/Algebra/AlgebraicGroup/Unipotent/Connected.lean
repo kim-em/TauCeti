@@ -12,6 +12,8 @@ import TauCeti.Algebra.AlgebraicGroup.ConstantGroup.Points
 import TauCeti.Algebra.AlgebraicGroup.Representation.FiniteOrder
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
 
+set_option doc.verso true
+
 /-!
 # Unipotent groups in characteristic zero are connected
 
@@ -24,12 +26,12 @@ It follows over any characteristic-zero field that a smooth unipotent affine gro
 geometrically connected. This supplies the connectedness condition when applying the
 unipotent radical's maximality to a smooth normal unipotent subgroup. No ambient connectedness
 or commutativity is required. The characteristic assumption is essential: the constant group
-of order `p` in characteristic `p` is unipotent and disconnected.
+of order $`p` in characteristic $`p` is unipotent and disconnected.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 14, unipotent groups in characteristic zero.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §8.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 14, unipotent groups in characteristic zero.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §8.
 -/
 
 public section

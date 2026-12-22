@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Semisimple.CommutativeImage
 public import TauCeti.Algebra.AlgebraicGroup.Derived.Perfect
 
+set_option doc.verso true
+
 /-!
 # Semisimple groups equal their derived subgroup in characteristic zero
 
@@ -16,13 +18,14 @@ its derived defining ideal is zero, and the canonical inclusion of its derived g
 is an isomorphism. No algebraic-closure or splitness assumption on the ground field is needed.
 This does not assert that its group of rational points is perfect.
 
-The input is the vanishing of commutative images from `Semisimple.CommutativeImage`.
-The criterion in `Derived.Perfect` then applies to the affine abelianization.
+The input is the vanishing of commutative images from
+{module}`TauCeti.Algebra.AlgebraicGroup.Semisimple.CommutativeImage`. The criterion in
+{module}`TauCeti.Algebra.AlgebraicGroup.Derived.Perfect` then applies to the affine abelianization.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 19 and 21.
-* J. E. Humphreys, *Linear Algebraic Groups*, §27.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 19 and 21.
+* J. E. Humphreys, _Linear Algebraic Groups_, §27.
 -/
 
 public section

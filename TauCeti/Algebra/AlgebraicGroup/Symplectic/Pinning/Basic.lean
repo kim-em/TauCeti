@@ -13,25 +13,28 @@ public import TauCeti.Algebra.AlgebraicGroup.Symplectic.IsotropicFlag.PositiveRo
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.RootSubgroup.Adjoint
 public import TauCeti.LinearAlgebra.RootSystem.Positive
 
+set_option doc.verso true
+
 /-!
 # The standard integral pinning of the symplectic group
 
-The paired diagonal torus and the complete isotropic flag Borel of `Sp₂ₘ` select the
-Bourbaki-numbered type-C simple roots: the consecutive differences and the final long
-root `2e_(m-1)`. Their normalized root-subgroup differentials trivialize the adjoint
-root spaces and define a pinning over every nontrivial commutative ring with connected
-spectrum. This includes `ℤ` and characteristic two, and also rank zero.
+The paired diagonal torus and the complete isotropic flag Borel of $`\operatorname{Sp}_{2m}` select
+the Bourbaki-numbered type-C simple roots: the consecutive differences and the final long root
+$`2e_{m-1}`. Their normalized root-subgroup differentials trivialize the adjoint root spaces and
+define a pinning over every nontrivial commutative ring with connected spectrum. This includes
+$`\mathbb{Z}` and characteristic two, and also rank zero.
 
-The simple-root characterizations identify the intrinsically defined simple roots
-with the diagonal root base. The construction assembles the existing split maximal
-torus, reductivity and Borel results, and the integral root-space trivializations.
-It follows `TauCeti.SpecialLinear.standardPinning` and its numbering interface.
+The simple-root characterizations identify the intrinsically defined simple roots with the diagonal
+root base. The construction assembles the existing split maximal torus, reductivity and Borel
+results, and the integral root-space trivializations. It follows
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Pinning.Basic")}`TauCeti.SpecialLinear.standardPinning`
+and its numbering interface.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* J. S. Milne, *Algebraic Groups* (2017), §§21.1 and 24.6.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate III.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §§21.1 and 24.6.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate III.
 -/
 
 public section
@@ -117,7 +120,7 @@ def diagonalSimpleRootEquiv :
         obtain ⟨i, hi⟩ := (isSimpleRoot_iff_exists_diagonalSimpleRoot α.val).mp α.property
         exact ⟨i, Subtype.ext hi.symm⟩
 
-/-- The intrinsic simple root at number `i` is the numbered type-C character. -/
+/-- The intrinsic simple root at number {lean}`i` is the numbered type-C character. -/
 @[simp]
 theorem diagonalSimpleRootEquiv_apply (i : Fin m) :
     (diagonalSimpleRootEquiv (R := R) i).val =
@@ -125,8 +128,8 @@ theorem diagonalSimpleRootEquiv_apply (i : Fin m) :
 
 variable [ConnectedSpace (PrimeSpectrum R)]
 
-/-- The standard integral pinning of `Sp₂ₘ`: paired diagonal torus, isotropic flag Borel,
-and normalized root-subgroup differentials. -/
+/-- The standard integral pinning of $`\operatorname{Sp}_{2m}`: paired diagonal torus, isotropic
+flag Borel, and normalized root-subgroup differentials. -/
 def standardPinning (R : Type u) [CommRing R] [Nontrivial R]
     [ConnectedSpace (PrimeSpectrum R)] (m : ℕ) :
     Pinning R (coordinateHopfAlgebra R m) m where

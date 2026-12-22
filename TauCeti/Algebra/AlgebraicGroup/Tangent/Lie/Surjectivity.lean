@@ -11,6 +11,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Connected.CommHopfAlgCat
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Smooth.LieAlgebra
 import TauCeti.Algebra.AlgebraicGroup.Connected.Product
 
+set_option doc.verso true
+
 /-!
 # Surjectivity on geometric points from surjectivity of the differential
 

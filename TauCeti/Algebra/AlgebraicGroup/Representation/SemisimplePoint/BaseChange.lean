@@ -11,6 +11,8 @@ import TauCeti.Algebra.AlgebraicGroup.Representation.Faithful.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.Representation.Embedding
 import TauCeti.Algebra.Coalgebra.Comodule.Finite.Semisimple
 
+set_option doc.verso true
+
 /-!
 # Semisimple points under base change
 
@@ -22,7 +24,7 @@ geometric fibre without requiring the original field to be perfect.
 
 ## References
 
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
 -/
 
 public section

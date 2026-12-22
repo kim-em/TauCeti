@@ -7,24 +7,26 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Adjoint.Comodule
 
+set_option doc.verso true
+
 /-!
 # Entrywise classification of special-linear adjoint weights
 
-A nonzero matrix entry of an adjoint weight vector of `SL_{r+1}` determines its
+A nonzero matrix entry of an adjoint weight vector of $`\operatorname{SL}_{r+1}` determines its
 character as the difference of the corresponding diagonal torus weights. This
 entrywise criterion holds over every commutative base ring and supplies the
 classification of the full root set in
-`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Root.Adjoint`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Root.Adjoint`.
 
 Weight membership is tested by the torus coaction, so it retains information that
 rational points alone may lose over rings with nilpotents or in positive characteristic.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21.1 and Example 21.2.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.1 and Example 21.2.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
 * The entrywise argument follows
-  `TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Adjoint.Classification`.
+  {module -checked}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Adjoint.Classification`.
 -/
 
 public section

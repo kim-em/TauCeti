@@ -8,41 +8,45 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Stabilizer
 public import TauCeti.Algebra.AlgebraicGroup.Representation.PointsAction.BaseChange
 public import TauCeti.LinearAlgebra.TensorProduct.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stabilizers under corestriction and base change
 
-Let `W` be a subspace of a representation `M` of an affine group `G = Spec H` over a field `k`.
-The points of `G` in the stabilizer of `W` are detected by their action on `W`
-(`Submodule.stabilizerHopfIdeal_le_ker_iff`). This file transports that criterion along the two
-standard operations on representations.
+Let $`W` be a subspace of a representation $`M` of an affine group $`G = \operatorname{Spec} H` over
+a field $`k`. The points of $`G` in the stabilizer of $`W` are detected by their action on $`W`
+({name}`Submodule.stabilizerHopfIdeal_le_ker_iff`). This file transports that criterion along the
+two standard operations on representations.
 
-* **Restriction along a homomorphism.** A homomorphism `G' → G`, with coordinate morphism
-  `φ : H → H'`, makes `M` a representation of `G'` by corestriction along `φ`. A point of `G'`
-  lies in the stabilizer of `W` for this representation exactly when its image in `G` lies in the
-  stabilizer of `W`.
-* **Extension of scalars.** For an extension `K / k`, a point of `G_K` lies in the stabilizer of
-  `W_K ≤ K ⊗[k] M` exactly when the corresponding point of `G` lies in the stabilizer of `W`.
+* *Restriction along a homomorphism.* A homomorphism $`G' \to G`, with coordinate morphism
+  $`\varphi : H \to H'`, makes $`M` a representation of $`G'` by corestriction along $`\varphi`. A
+  point of $`G'` lies in the stabilizer of $`W` for this representation exactly when its image in
+  $`G` lies in the stabilizer of $`W`.
+* *Extension of scalars.* For an extension $`K / k`, a point of $`G_K` lies in the stabilizer of
+  $`W_K \le K \otimes_{k} M` exactly when the corresponding point of $`G` lies in the stabilizer of
+  $`W`.
 
-Evaluating at the universal point, represented by the identity map of the coordinate algebra,
-gives the special cases about whole stabilizers: `W` is a subrepresentation of the restriction
-exactly when the image of `G'` stabilizes `W`, and `W_K` is a subrepresentation of `K ⊗[k] M`
-exactly when `W` is a subrepresentation of `M`.
+Evaluating at the universal point, represented by the identity map of the coordinate algebra, gives
+the special cases about whole stabilizers: $`W` is a subrepresentation of the restriction exactly
+when the image of $`G'` stabilizes $`W`, and $`W_K` is a subrepresentation of $`K \otimes_{k} M`
+exactly when $`W` is a subrepresentation of $`M`.
 
 ## Main declarations
 
-* `Submodule.stabilizerHopfIdeal_corestrict_le_ker_iff`: the stabilizer under restriction along a
-  homomorphism.
-* `Submodule.stabilizerHopfIdeal_corestrict_eq_bot_iff`: `W` is a subrepresentation of the
-  restriction exactly when the image of the homomorphism stabilizes `W`.
-* `Submodule.stabilizerHopfIdeal_baseChange_le_ker_iff`: the stabilizer under extension of
+* {forward}`Submodule.stabilizerHopfIdeal_corestrict_le_ker_iff`: the stabilizer under restriction
+  along a homomorphism.
+* {forward}`Submodule.stabilizerHopfIdeal_corestrict_eq_bot_iff`: $`W` is a subrepresentation of the
+  restriction exactly when the image of the homomorphism stabilizes $`W`.
+* {forward}`Submodule.stabilizerHopfIdeal_baseChange_le_ker_iff`: the stabilizer under extension of
   scalars.
-* `Submodule.stabilizerHopfIdeal_baseChange_eq_bot_iff`: `W_K` is a subrepresentation exactly when
-  `W` is.
+* {forward}`Submodule.stabilizerHopfIdeal_baseChange_eq_bot_iff`: $`W_K` is a subrepresentation
+  exactly when $`W` is.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 4 and 10.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 4 and 10.
 -/
 
 public section
@@ -57,10 +61,10 @@ section Corestrict
 variable {k H₁ H₂ M : Type*} [Field k] [CommRing H₁] [HopfAlgebra k H₁] [CommRing H₂]
   [HopfAlgebra k H₂] [AddCommGroup M] [Module k M] [Comodule k H₁ M]
 
-/-- **The stabilizer under restriction along a homomorphism.** Let `φ : H₁ → H₂` be the coordinate
-morphism of a homomorphism `G₂ → G₁`, and regard the representation `M` of `G₁` as a
-representation of `G₂` by corestriction. A point `g` of `G₂` stabilizes `W` exactly when its image
-`g ∘ φ` in `G₁` does. -/
+/-- *The stabilizer under restriction along a homomorphism.* Let $`\varphi : H_1 \to H_2` be the
+coordinate morphism of a homomorphism $`G_2 \to G_1`, and regard the representation {lean}`M` of
+$`G_1` as a representation of $`G_2` by corestriction. A point {lean}`g` of $`G_2` stabilizes
+{lean}`W` exactly when its image $`g \circ \varphi` in $`G_1` does. -/
 theorem stabilizerHopfIdeal_corestrict_le_ker_iff (W : Submodule k M) (φ : H₁ →ₐc[k] H₂)
     {A : Type*} [CommRing A] [Algebra k A] (g : H₂ →ₐ[k] A) :
     (letI : Comodule k H₂ M := Comodule.Corestrict φ.toCoalgHom;
@@ -72,9 +76,9 @@ theorem stabilizerHopfIdeal_corestrict_le_ker_iff (W : Submodule k M) (φ : H₁
   rw [WithConv.ofConv_toConv] at h₁ h₂
   rw [h₂, h₁, Comodule.endOfPoint_corestrict]
 
-/-- **Subrepresentations of a restriction.** `W` is a subrepresentation of `M` regarded as a
-representation of `G₂` through `φ` exactly when the image of `G₂` stabilizes `W`:
-`φ` kills the defining Hopf ideal of the stabilizer of `W` in `G₁`. -/
+/-- *Subrepresentations of a restriction.* {lean}`W` is a subrepresentation of {lean}`M` regarded as
+a representation of $`G_2` through {lean}`φ` exactly when the image of $`G_2` stabilizes {lean}`W`:
+{lean}`φ` kills the defining Hopf ideal of the stabilizer of {lean}`W` in $`G_1`. -/
 theorem stabilizerHopfIdeal_corestrict_eq_bot_iff (W : Submodule k M) (φ : H₁ →ₐc[k] H₂) :
     (letI : Comodule k H₂ M := Comodule.Corestrict φ.toCoalgHom;
       W.stabilizerHopfIdeal H₂ = ⊥) ↔
@@ -92,9 +96,9 @@ section BaseChange
 variable {k K H M : Type*} [Field k] [Field K] [Algebra k K] [CommRing H] [HopfAlgebra k H]
   [AddCommGroup M] [Module k M] [Comodule k H M]
 
-/-- **The stabilizer under extension of scalars.** For an extension `K / k`, a point `f` of
-`G_K = Spec (K ⊗[k] H)` stabilizes `W_K ≤ K ⊗[k] M` exactly when the corresponding point
-`h ↦ f (1 ⊗ h)` of `G` stabilizes `W`. -/
+/-- *The stabilizer under extension of scalars.* For an extension $`K / k`, a point {lean}`f` of
+$`G_K = \operatorname{Spec} (K \otimes_{k} H)` stabilizes $`W_K \le K \otimes_{k} M` exactly when
+the corresponding point $`h \mapsto f (1 \otimes h)` of $`G` stabilizes {lean}`W`. -/
 theorem stabilizerHopfIdeal_baseChange_le_ker_iff (W : Submodule k M) {A : Type*} [CommRing A]
     [Algebra k A] [Algebra K A] [IsScalarTower k K A] (f : K ⊗[k] H →ₐ[K] A) :
     (letI := Comodule.baseChange (R := k) (H := H) (M := M) K;
@@ -118,8 +122,9 @@ theorem stabilizerHopfIdeal_baseChange_le_ker_iff (W : Submodule k M) {A : Type*
     map_comp]
   exact (map_injective_of_injective e.injective).eq_iff.symm
 
-/-- **Subrepresentations under extension of scalars.** For an extension `K / k`, `W_K` is a
-subrepresentation of `K ⊗[k] M` exactly when `W` is a subrepresentation of `M`. -/
+/-- *Subrepresentations under extension of scalars.* For an extension $`K / k`, $`W_K` is a
+subrepresentation of $`K \otimes_{k} M` exactly when {lean}`W` is a subrepresentation of {lean}`M`.
+-/
 theorem stabilizerHopfIdeal_baseChange_eq_bot_iff (W : Submodule k M) :
     (letI := Comodule.baseChange (R := k) (H := H) (M := M) K;
       (W.baseChange K).stabilizerHopfIdeal (K ⊗[k] H) = ⊥) ↔ W.stabilizerHopfIdeal H = ⊥ := by

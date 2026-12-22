@@ -8,55 +8,57 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Exponential.Uniqueness
 import TauCeti.Algebra.Group.ForwardDiff
 import Mathlib.Algebra.Polynomial.Bivariate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponentials of commuting tangent vectors
 
-Let `H` be a commutative bialgebra over `R`, the coordinate ring of an affine monoid `G`, which is
-also a `ℚ`-algebra, and let `d` and `e` be tangent vectors at the identity whose left-invariant
-vector fields `D` and `E` are locally nilpotent, so that the exponential points
-`exp d = ε ∘ exp D` and `exp e = ε ∘ exp E` of `TauCeti.Bialgebra.expPoint` are defined. In
-general their product in `G(R)` is `ε ∘ exp D ∘ exp E`
-(`TauCeti.Bialgebra.toConv_expPoint_mul_toConv_expPoint`).
+Let $`H` be a commutative bialgebra over $`R`, the coordinate ring of an affine monoid $`G`, which
+is also a $`\mathbb{Q}`-algebra, and let $`d` and $`e` be tangent vectors at the identity whose
+left-invariant vector fields $`D` and $`E` are locally nilpotent, so that the exponential points
+$`\exp d = \varepsilon \circ \exp D` and $`\exp e = \varepsilon \circ \exp E` of
+{name}`TauCeti.Bialgebra.expPoint` are defined. In general their product in $`G(R)` is
+$`\varepsilon \circ \exp D \circ \exp E`
+({name}`TauCeti.Bialgebra.toConv_expPoint_mul_toConv_expPoint`).
 
-Suppose that `d` and `e` commute: `D` and `E` commute, equivalently `⁅d, e⁆ = 0`
-(`TauCeti.Bialgebra.commute_leftInvariantDerivation_iff`). Then `D + E` is locally nilpotent and
-`exp (D + E) = exp D ∘ exp E`, so
+Suppose that $`d` and $`e` commute: $`D` and $`E` commute, equivalently $`[d, e] = 0`
+({name}`TauCeti.Bialgebra.commute_leftInvariantDerivation_iff`). Then $`D + E` is locally nilpotent
+and $`\exp (D + E) = \exp D \circ \exp E`, so
 
-```text
-exp (d + e) = exp d * exp e.
-```
+$$`\exp (d + e) = \exp d \cdot \exp e.`
 
-The same holds for the polynomial one-parameter subgroups `t ↦ exp (t d)` of
-`TauCeti.Bialgebra.expPointAt` over every commutative `R`-algebra `B`, reduced or not:
-`exp (s d)` and `exp (t e)` commute in `G(B)` for all `s, t : B`, and
-`exp (t (d + e)) = exp (t d) * exp (t e)`. These are identities between polynomials in `s` and
-`t` with coefficients in `R`; they hold at natural number parameters by the statement on
-`R`-points, and a polynomial over a `ℚ`-algebra vanishing at all natural numbers is zero.
+The same holds for the polynomial one-parameter subgroups $`t \mapsto \exp(t(d))` of
+{name}`TauCeti.Bialgebra.expPointAt` over every commutative $`R`-algebra $`B`, reduced or not:
+$`\exp(s(d))` and $`\exp(t(e))` commute in $`G(B)` for all $`s, t : B`, and
+$`\exp(t(d + e)) = \exp(t(d)) \cdot \exp(t(e))`. These are identities between polynomials in $`s`
+and $`t` with coefficients in $`R`; they hold at natural number parameters by the statement on
+$`R`-points, and a polynomial over a $`\mathbb{Q}`-algebra vanishing at all natural numbers is zero.
 
 When all tangent vectors commute, as for a commutative affine monoid, and all their invariant
 vector fields are locally nilpotent, as for a finite-type group with unipotent points over an
 algebraically closed field of characteristic zero, the exponential is an injective homomorphism
-from the additive group of the tangent space to `G(R)`.
+from the additive group of the tangent space to $`G(R)`.
 
 ## Main declarations
 
-* `TauCeti.Bialgebra.toConv_expPoint_add_of_commute`: `exp (d + e) = exp d * exp e` for commuting
-  tangent vectors.
-* `TauCeti.Bialgebra.commute_toConv_expPoint`: the exponentials of commuting tangent vectors
-  commute.
-* `TauCeti.Bialgebra.commute_expPointAt`: the one-parameter subgroups of commuting tangent
+* {forward}`TauCeti.Bialgebra.toConv_expPoint_add_of_commute`: $`\exp (d + e) = \exp d \cdot \exp e`
+  for commuting tangent vectors.
+* {forward}`TauCeti.Bialgebra.commute_toConv_expPoint`: the exponentials of commuting tangent
+  vectors commute.
+* {forward}`TauCeti.Bialgebra.commute_expPointAt`: the one-parameter subgroups of commuting tangent
   vectors commute, over every commutative value algebra.
-* `TauCeti.Bialgebra.expPointAt_add_of_commute`: `exp (t (d + e)) = exp (t d) * exp (t e)` over
-  every commutative value algebra.
-* `TauCeti.Bialgebra.expPointMonoidHom`: the exponential as a homomorphism from the tangent
+* {forward}`TauCeti.Bialgebra.expPointAt_add_of_commute`:
+  $`\exp(t(d + e)) = \exp(t(d)) \cdot \exp(t(e))` over every commutative value algebra.
+* {forward}`TauCeti.Bialgebra.expPointMonoidHom`: the exponential as a homomorphism from the tangent
   space, when the tangent space is abelian and every invariant vector field is locally nilpotent;
-  `TauCeti.Bialgebra.expPointMonoidHom_injective`: it is injective.
+  {forward}`TauCeti.Bialgebra.expPointMonoidHom_injective`: it is injective.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §14.c.
-* G. Freudenburg, *Algebraic Theory of Locally Nilpotent Derivations*, Encyclopaedia of
+* J. S. Milne, _Algebraic Groups_ (2017), §14.c.
+* G. Freudenburg, _Algebraic Theory of Locally Nilpotent Derivations_, Encyclopaedia of
   Mathematical Sciences 136, Springer (2006), Chapter 1.
 -/
 
@@ -72,9 +74,10 @@ variable [Algebra ℚ H] {d e : Derivation R H (CounitAlgebra R H R)}
   (hd : ∀ h, ∃ n, (leftInvariantDerivation d)^[n] h = 0)
   (he : ∀ h, ∃ n, (leftInvariantDerivation e)^[n] h = 0)
 
-/-- **The exponential of a sum of commuting tangent vectors** is the product of their
-exponentials: `exp (d + e) = exp d * exp e` when the left-invariant vector fields of `d` and
-`e` commute, equivalently when `⁅d, e⁆ = 0` (`commute_leftInvariantDerivation_iff`). -/
+/-- *The exponential of a sum of commuting tangent vectors* is the product of their exponentials:
+$`\exp (d + e) = \exp d \cdot \exp e` when the left-invariant vector fields of {lean}`d` and
+{lean}`e` commute, equivalently when {lean}`⁅d, e⁆ = 0`
+({name}`commute_leftInvariantDerivation_iff`). -/
 theorem toConv_expPoint_add_of_commute
     (hde : Commute (leftInvariantDerivation d : Module.End R H) (leftInvariantDerivation e)) :
     toConv (expPoint (d + e) (exists_iterate_leftInvariantDerivation_add_eq_zero hde hd he)) =
@@ -92,22 +95,22 @@ theorem commute_toConv_expPoint
   simp only [add_comm d e]
 
 /-- At parameters in the base ring, the one-parameter subgroups of two commuting tangent vectors
-commute. The general case `commute_expPointAt` is deduced from this one. -/
+commute. The general case {forward}`commute_expPointAt` is deduced from this one. -/
 private theorem commute_expPointAt_base
     (hde : Commute (leftInvariantDerivation d : Module.End R H) (leftInvariantDerivation e))
     (s t : R) : Commute (expPointAt d hd s) (expPointAt e he t) := by
   rw [expPointAt_eq_toConv_expPoint, expPointAt_eq_toConv_expPoint]
   exact commute_toConv_expPoint _ _ (commute_leftInvariantDerivation_smul hde s t)
 
-/-- The polynomial curve `t ↦ exp (t d)`, as a point with values in polynomials, evaluates to
-the curve at each parameter. -/
+/-- The polynomial curve $`t \mapsto \exp(t(d))`, as a point with values in polynomials, evaluates
+to the curve at each parameter. -/
 private theorem mapValue_aeval_toConv_expPointPolynomial {B : Type*} [CommRing B] [Algebra R B]
     (t : B) :
     AlgHom.mapValue (aeval t) (toConv (expPointPolynomial d hd)) = expPointAt d hd t := by
   rw [AlgHom.mapValue_apply, ofConv_toConv, expPointAt_def]
 
-/-- The curve `s ↦ exp (s d)` as a point with values in polynomials in two parameters, placed in
-the inner variable, evaluates to the curve at the first parameter. -/
+/-- The curve $`s \mapsto \exp(s(d))` as a point with values in polynomials in two parameters,
+placed in the inner variable, evaluates to the curve at the first parameter. -/
 private theorem mapValue_aevalAeval_mapValue_CAlgHom {B : Type*} [CommRing B] [Algebra R B]
     (s t : B) :
     AlgHom.mapValue (aevalAeval s t)
@@ -117,8 +120,8 @@ private theorem mapValue_aevalAeval_mapValue_CAlgHom {B : Type*} [CommRing B] [A
     simp
   rw [AlgHom.mapValue_mapValue, hs, mapValue_aeval_toConv_expPointPolynomial]
 
-/-- The curve `t ↦ exp (t d)` as a point with values in polynomials in two parameters, placed in
-the outer variable, evaluates to the curve at the second parameter. -/
+/-- The curve $`t \mapsto \exp(t(d))` as a point with values in polynomials in two parameters,
+placed in the outer variable, evaluates to the curve at the second parameter. -/
 private theorem mapValue_aevalAeval_mapValue_mapAlgHom {B : Type*} [CommRing B] [Algebra R B]
     (s t : B) :
     AlgHom.mapValue (aevalAeval s t)
@@ -130,7 +133,7 @@ private theorem mapValue_aevalAeval_mapValue_mapAlgHom {B : Type*} [CommRing B] 
   rw [AlgHom.mapValue_mapValue, ht, mapValue_aeval_toConv_expPointPolynomial]
 
 /-- Two points with values in polynomials over the base ring are equal when they agree at every
-natural number parameter: their coordinates are polynomials over a `ℚ`-algebra. -/
+natural number parameter: their coordinates are polynomials over a $`\mathbb{Q}`-algebra. -/
 private theorem eq_of_forall_mapValue_aeval_natCast_eq {f g : WithConv (H →ₐ[R] R[X])}
     (hfg : ∀ n : ℕ, AlgHom.mapValue (aeval (n : R)) f = AlgHom.mapValue (aeval (n : R)) g) :
     f = g := by
@@ -175,8 +178,9 @@ private theorem commute_mapValue_expPointPolynomial
     mapValue_aevalAeval_mapValue_mapAlgHom]
   exact (commute_expPointAt_base hd he hde m n).eq
 
-/-- **The one-parameter subgroups of two commuting tangent vectors commute**: `exp (s d)` and
-`exp (t e)` commute for all parameters `s` and `t` in every commutative value algebra. -/
+/-- *The one-parameter subgroups of two commuting tangent vectors commute*: $`\exp(s(d))` and
+$`\exp(t(e))` commute for all parameters {lean}`s` and {lean}`t` in every commutative value algebra.
+-/
 theorem commute_expPointAt
     (hde : Commute (leftInvariantDerivation d : Module.End R H) (leftInvariantDerivation e))
     {B : Type*} [CommRing B] [Algebra R B] (s t : B) :
@@ -187,7 +191,7 @@ theorem commute_expPointAt
 
 /-- At parameters in the base ring, the one-parameter subgroup of a sum of commuting tangent
 vectors is the product of their one-parameter subgroups. The general case
-`expPointAt_add_of_commute` is deduced from this one. -/
+{forward}`expPointAt_add_of_commute` is deduced from this one. -/
 private theorem expPointAt_add_of_commute_base
     (hde : Commute (leftInvariantDerivation d : Module.End R H) (leftInvariantDerivation e))
     (t : R) :
@@ -208,9 +212,9 @@ private theorem toConv_expPointPolynomial_add_of_commute
   simp only [map_mul, mapValue_aeval_toConv_expPointPolynomial]
   exact expPointAt_add_of_commute_base hd he hde n
 
-/-- **The one-parameter subgroup of a sum of commuting tangent vectors** is the product of their
-one-parameter subgroups: `exp (t (d + e)) = exp (t d) * exp (t e)`, for every parameter `t` in
-every commutative value algebra. -/
+/-- *The one-parameter subgroup of a sum of commuting tangent vectors* is the product of their
+one-parameter subgroups: $`\exp(t(d + e)) = \exp(t(d)) \cdot \exp(t(e))`, for every parameter
+{lean}`t` in every commutative value algebra. -/
 theorem expPointAt_add_of_commute
     (hde : Commute (leftInvariantDerivation d : Module.End R H) (leftInvariantDerivation e))
     {B : Type*} [CommRing B] [Algebra R B] (t : B) :
@@ -226,10 +230,10 @@ variable [IsLieAbelian (Derivation R H (CounitAlgebra R H R))]
   (hH : ∀ (d : Derivation R H (CounitAlgebra R H R)) (h : H),
     ∃ n, (leftInvariantDerivation d)^[n] h = 0)
 
-/-- **The exponential homomorphism of an abelian tangent space.** When all tangent vectors at
-the identity commute, as for a commutative affine monoid, and all their left-invariant vector
-fields are locally nilpotent, the exponential `d ↦ exp d` is a homomorphism from the additive
-group of the tangent space to the monoid of points. -/
+/-- *The exponential homomorphism of an abelian tangent space.* When all tangent vectors at the
+identity commute, as for a commutative affine monoid, and all their left-invariant vector fields are
+locally nilpotent, the exponential $`d \mapsto \exp d` is a homomorphism from the additive group of
+the tangent space to the monoid of points. -/
 noncomputable def expPointMonoidHom :
     Multiplicative (Derivation R H (CounitAlgebra R H R)) →* WithConv (H →ₐ[R] R) where
   toFun d := toConv (expPoint d.toAdd (hH d.toAdd))

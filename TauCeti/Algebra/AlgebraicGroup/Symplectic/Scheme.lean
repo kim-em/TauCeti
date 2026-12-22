@@ -6,25 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scheme-valued points of the symplectic group
 
-This file identifies scheme-valued points of `Sp₂ₘ` with the standard symplectic matrix group.
-This interface lets group-scheme morphisms and identities, including root-subgroup and torus
-actions, be computed as explicit symplectic matrix equations.
+This file identifies scheme-valued points of $`\operatorname{Sp}_{2m}` with the standard symplectic
+matrix group. This interface lets group-scheme morphisms and identities, including root-subgroup and
+torus actions, be computed as explicit symplectic matrix equations.
 
 ## Main declarations
 
-* `TauCeti.Symplectic.groupSchemePointMulEquiv`: the spectrum-points equivalence for the
+* {forward}`TauCeti.Symplectic.groupSchemePointMulEquiv`: the spectrum-points equivalence for the
   symplectic coordinate Hopf algebra.
-* `TauCeti.Symplectic.schemePointsMulEquiv`: scheme-valued points of `Sp₂ₘ` are
-  `TauCeti.GLSymplecticFin`.
+* {forward}`TauCeti.Symplectic.schemePointsMulEquiv`: scheme-valued points of
+  $`\operatorname{Sp}_{2m}` are {name}`TauCeti.GLSymplecticFin`.
 
 ## References
 
 * The scheme-points interface follows the formal template in
-  `TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Scheme`.
+  {module}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Scheme`.
 -/
 
 public section
@@ -69,7 +72,8 @@ lemma groupSchemePointMulEquiv_apply_left
       (coordinateHopfAlgebra R m) A (groupScheme_def R m)
         (groupScheme_X_left R m) f
 
-/-- The group of scheme-valued points of `Sp₂ₘ` is the standard symplectic matrix group. -/
+/-- The group of scheme-valued points of $`\operatorname{Sp}_{2m}` is the standard symplectic matrix
+group. -/
 noncomputable def schemePointsMulEquiv :
     ((Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of R)) ⟶
       (groupScheme R m).X) ≃* GLSymplecticFin m A :=
@@ -116,8 +120,9 @@ private lemma groupSchemePointMulEquiv_comp_inclusion
       (GeneralLinear.groupSchemePointMulEquiv_apply_left (m + m) A)
       (groupSchemePointMulEquiv_apply_left m A) (coordinateMap R m) q
 
-/-- Composing a symplectic scheme point with `Sp_(2m) ⟶ GL_(2m)` is the ordinary inclusion
-of its symplectic matrix into the general linear group. -/
+/-- Composing a symplectic scheme point with
+$`\operatorname{Sp}_{2m} \longrightarrow \operatorname{GL}_{2m}` is the ordinary inclusion of its
+symplectic matrix into the general linear group. -/
 @[simp]
 theorem schemePointsMulEquiv_comp_inclusion
     (p : (Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of R)) ⟶

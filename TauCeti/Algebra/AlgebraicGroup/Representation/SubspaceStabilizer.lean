@@ -11,6 +11,8 @@ public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Regular
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Finite
 import TauCeti.LinearAlgebra.TensorProduct.Kernel
 
+set_option doc.verso true
+
 /-!
 # Closed subgroups as stabilizers of subspaces
 
@@ -26,9 +28,9 @@ orbits in projective space.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 4.27, the subspace-stabilizer step
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 4.27, the subspace-stabilizer step
   in the proof of Chevalley's theorem. See also the updated text:
-  <https://www.jmilne.org/math/Books/iAG2022.pdf>.
+  {url}`https://www.jmilne.org/math/Books/iAG2022.pdf`.
 -/
 
 public section

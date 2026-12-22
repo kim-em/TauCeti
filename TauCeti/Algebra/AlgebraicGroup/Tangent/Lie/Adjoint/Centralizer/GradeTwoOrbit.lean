@@ -13,71 +13,79 @@ public import TauCeti.Algebra.Lie.Sl2.WeightedDiagram.Finite
 import TauCeti.Algebra.AlgebraicGroup.Representation.PointsAction.Hom
 import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Adjoint.BasePoints
 import TauCeti.Algebra.Coalgebra.Subcomodule.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Openness of the grade-two centralizer orbit and conjugacy of `sl₂` triples sharing `h`
+# Openness of the grade-two centralizer orbit and conjugacy of $`sl_2` triples sharing $`h`
 
-Let `G = Spec H` be an affine group of finite type over an algebraically closed field `k` of
-characteristic zero, with Lie algebra `𝔤`, and let `(h, e, f)` be an `sl₂` triple in `𝔤`. Consider
-any closed subgroup `K ⊆ C_G(h)` whose Lie algebra contains `𝔤(0) = ker (ad h)`, such as the full
-centralizer `C_G(h)` or its identity component `C_G(h)°`.
+Let $`G = \operatorname{Spec} H` be an affine group of finite type over an algebraically closed
+field $`k` of characteristic zero, with Lie algebra $`\mathfrak{g}`, and let $`(h, e, f)` be an
+$`sl_2` triple in $`\mathfrak{g}`. Consider any closed subgroup $`K \subseteq C_G(h)` whose Lie
+algebra contains $`\mathfrak{g}(0) = \ker(ad(h))`, such as the full centralizer $`C_G(h)` or its
+identity component $`C_G(h)^\circ`.
 
-By `IsSl2Triple.range_differential_flip_eigenspace_two_eq_top_of_lieSubalgebra_le`, the
-differentiated action of `Lie(K)` at `e` sweeps out the entire grade-two eigenspace
-`𝔤(2) = ker (ad h - 2)`. Applying the characteristic-zero vector-orbit dimension and density theory
-(`TauCeti.Comodule.topologicalKrullDim_range_projectiveOrbitMap_mk_one_eq_finrank_range` and
-`TauCeti.Comodule.isOpen_range_projectiveOrbitMap_mk_one_of_range_eq_top`) to the restricted
-representation of `K` on `𝔤(2)` yields the Malcev–Kostant change-of-triple theorem at fixed neutral
-element:
+By {name}`IsSl2Triple.range_differential_flip_eigenspace_two_eq_top_of_lieSubalgebra_le`, the
+differentiated action of $`\operatorname{Lie}(K)` at $`e` sweeps out the entire grade-two eigenspace
+$`\mathfrak{g}(2) = \ker(ad(h) - 2)`. Applying the characteristic-zero vector-orbit dimension and
+density theory
+({name}`TauCeti.Comodule.topologicalKrullDim_range_projectiveOrbitMap_mk_one_eq_finrank_range` and
+{name}`TauCeti.Comodule.isOpen_range_projectiveOrbitMap_mk_one_of_range_eq_top`) to the restricted
+representation of $`K` on $`\mathfrak{g}(2)` yields the Malcev–Kostant change-of-triple theorem at
+fixed neutral element:
 
-* the `K`-orbit of `e` in `P(𝔤(2) × k)` has full dimension `dim 𝔤(2)`, and is open and dense in
-  `P(𝔤(2) × k)`;
-* for any second `sl₂` triple `(h, e', f')` sharing `h`, the topological `K`-orbit images of `e` and
-  `e'` in `P(𝔤(2) × k)` (including nonclosed points) coincide, and some `k`-point `g ∈ K(k)` carries
-  `(h, e, f)` to `(h, e', f')` under `Ad(g)`: first `g` carries `e` to `e'` while fixing `h`, and
-  then `Ad(g) f = f'` follows because `(h, e')` uniquely determines its lowering partner
-  (`IsSl2Triple.f_eq_of_isSl2Triple`);
-* consequently, `e` and `e'` have the same topological adjoint `G`-orbit image in `P(𝔤 × k)`,
-  including nonclosed points.
+* the $`K`-orbit of $`e` in $`P(\mathfrak{g}(2) \times k)` has full dimension
+  $`\dim \mathfrak{g}(2)`, and is open and dense in $`P(\mathfrak{g}(2) \times k)`;
+* for any second $`sl_2` triple $`(h, e', f')` sharing $`h`, the topological $`K`-orbit images of
+  $`e` and $`e'` in $`P(\mathfrak{g}(2) \times k)` (including nonclosed points) coincide, and some
+  $`k`-point $`g \in K(k)` carries $`(h, e, f)` to $`(h, e', f')` under $`\operatorname{Ad}(g)`:
+  first $`g` carries $`e` to $`e'` while fixing $`h`, and then $`\operatorname{Ad}(g) f = f'`
+  follows because $`(h, e')` uniquely determines its lowering partner
+  ({name}`IsSl2Triple.f_eq_of_isSl2Triple`);
+* consequently, $`e` and $`e'` have the same topological adjoint $`G`-orbit image in
+  $`P(\mathfrak{g} \times k)`, including nonclosed points.
 
-For two `sl₂` triples whose neutral elements are dominant with respect to a fixed base of a Cartan
+For two $`sl_2` triples whose neutral elements are dominant with respect to a fixed base of a Cartan
 subalgebra, equal weighted Dynkin diagrams force the neutral elements to coincide
-(`RootPairing.Base.weightedDynkinDiagram_injective`), so the shared-`h` results immediately give
-`C_G(h)°(k)`-conjugacy of the two triples and equality of the topological adjoint `G`-orbit images
-(including nonclosed points) of their nilpositive elements.
+({name}`RootPairing.Base.weightedDynkinDiagram_injective`), so the shared-$`h` results immediately
+give $`C_G(h)^\circ(k)`-conjugacy of the two triples and equality of the topological adjoint
+$`G`-orbit images (including nonclosed points) of their nilpositive elements.
 
 ## Main declarations
 
-* `IsSl2Triple.topologicalKrullDim_range_projectiveOrbitMap_eigenspace_two_of_lieSubalgebra_le`,
-  `IsSl2Triple.closure_range_projectiveOrbitMap_eigenspace_two_eq_univ_of_lieSubalgebra_le`, and
-  `IsSl2Triple.isOpen_range_projectiveOrbitMap_eigenspace_two_of_lieSubalgebra_le`: full dimension,
-  density, and openness of the `K`-orbit of `e` in `P(𝔤(2) × k)` for any closed subgroup
-  `K ⊆ C_G(h)` whose Lie algebra contains `𝔤(0)`.
-* `IsSl2Triple.range_projectiveOrbitMap_eigenspace_two_eq_of_lieSubalgebra_le` and
-  `IsSl2Triple.exists_mem_quotientPointsSubgroup_basePointsRepresentation_eq_of_lieSubalgebra_le`:
-  equality of the topological grade-two `K`-orbit images (including nonclosed points) and
-  `K(k)`-conjugacy of `sl₂` triples sharing `h`.
-* `IsSl2Triple.isOpen_range_projectiveOrbitMap_eigenspace_two`,
-  `IsSl2Triple.exists_mem_quotientPointsSubgroup_centralizerHopfIdeal_basePointsRepresentation_eq`,
-  `IsSl2Triple.isOpen_range_projectiveOrbitMap_eigenspace_two_identityComponent`, and
-  `IsSl2Triple.exists_mem_quotientPointsSubgroup_identityComponent_basePointsRepresentation_eq`:
-  specializations to `C_G(h)` and to the connected centralizer `C_G(h)°`.
-* `IsSl2Triple.range_projectiveOrbitMap_adjoint_eq` and `IsSl2Triple.vectorOrbit_mk_eq`: two `sl₂`
-  triples sharing `h` have nilpositive elements in the same rational adjoint `G`-orbit and with the
-  same topological adjoint `G`-orbit image in `P(𝔤 × k)`, including nonclosed points.
-* `IsSl2Triple.exists_mem_quotientPointsSubgroup_identityComponent_of_weightedDynkinDiagram_eq`
-  and `IsSl2Triple.range_projectiveOrbitMap_adjoint_eq_of_weightedDynkinDiagram_eq`: triples whose
-  neutral elements are dominant in the same Weyl chamber and have equal weighted Dynkin diagrams
-  share their neutral element, hence are conjugate under `C_G(h₁)°(k)` and have nilpositive elements
-  with the same topological adjoint `G`-orbit image in `P(𝔤 × k)`, including nonclosed points.
+* {forward}`IsSl2Triple.topologicalKrullDim_range_projectiveOrbitMap_eigenspace_two_of_lieSubalgebra_le`,
+  {forward}`IsSl2Triple.closure_range_projectiveOrbitMap_eigenspace_two_eq_univ_of_lieSubalgebra_le`,
+  and {forward}`IsSl2Triple.isOpen_range_projectiveOrbitMap_eigenspace_two_of_lieSubalgebra_le`:
+  full dimension, density, and openness of the $`K`-orbit of $`e` in $`P(\mathfrak{g}(2) \times k)`
+  for any closed subgroup $`K \subseteq C_G(h)` whose Lie algebra contains $`\mathfrak{g}(0)`.
+* {forward}`IsSl2Triple.range_projectiveOrbitMap_eigenspace_two_eq_of_lieSubalgebra_le` and
+  {forward}`IsSl2Triple.exists_mem_quotientPointsSubgroup_basePointsRepresentation_eq_of_lieSubalgebra_le`:
+  equality of the topological grade-two $`K`-orbit images (including nonclosed points) and
+  $`K(k)`-conjugacy of $`sl_2` triples sharing $`h`.
+* {forward}`IsSl2Triple.isOpen_range_projectiveOrbitMap_eigenspace_two`,
+  {forward}`IsSl2Triple.exists_mem_quotientPointsSubgroup_centralizerHopfIdeal_basePointsRepresentation_eq`,
+  {forward}`IsSl2Triple.isOpen_range_projectiveOrbitMap_eigenspace_two_identityComponent`, and
+  {forward}`IsSl2Triple.exists_mem_quotientPointsSubgroup_identityComponent_basePointsRepresentation_eq`:
+  specializations to $`C_G(h)` and to the connected centralizer $`C_G(h)^\circ`.
+* {forward}`IsSl2Triple.range_projectiveOrbitMap_adjoint_eq` and
+  {forward}`IsSl2Triple.vectorOrbit_mk_eq`: two $`sl_2` triples sharing $`h` have nilpositive
+  elements in the same rational adjoint $`G`-orbit and with the same topological adjoint $`G`-orbit
+  image in $`P(\mathfrak{g} \times k)`, including nonclosed points.
+* {forward}`IsSl2Triple.exists_mem_quotientPointsSubgroup_identityComponent_of_weightedDynkinDiagram_eq`
+  and {forward}`IsSl2Triple.range_projectiveOrbitMap_adjoint_eq_of_weightedDynkinDiagram_eq`:
+  triples whose neutral elements are dominant in the same Weyl chamber and have equal weighted
+  Dynkin diagrams share their neutral element, hence are conjugate under $`C_G(h_1)^\circ(k)` and
+  have nilpositive elements with the same topological adjoint $`G`-orbit image in
+  $`P(\mathfrak{g} \times k)`, including nonclosed points.
 
 ## References
 
 * B. Kostant, *The principal three-dimensional subgroup and the Betti numbers of a complex simple
-  Lie group*, Amer. J. Math. **81** (1959), 973–1032, Theorem 3.6 and §4.
-* D. H. Collingwood and W. M. McGovern, *Nilpotent Orbits in Semisimple Lie Algebras*,
+  Lie group*, Amer. J. Math. *81* (1959), 973–1032, Theorem 3.6 and §4.
+* D. H. Collingwood and W. M. McGovern, _Nilpotent Orbits in Semisimple Lie Algebras_,
   Van Nostrand Reinhold, 1993, Lemma 3.4.6, Theorem 3.4.10, and Theorem 3.5.4.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 10.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 10.
 -/
 
 public section
@@ -97,9 +105,10 @@ variable {k : Type u} [Field k] [CharZero k] [IsAlgClosed k]
   {H : Type u} [CommRing H] [HopfAlgebra k H] [Algebra.FiniteType k H]
   {h e f e' f' : Module.Dual k (Bialgebra.CotangentSpace k H)}
 
-/-- **Dimension of the grade-two centralizer orbit.** For any closed subgroup `K = Spec (H ⧸ J)` of
-`C_G(h)` whose Lie algebra contains `𝔤(0)`, the `K`-orbit of `e` in `P(𝔤(2) × k)` has full dimension
-`dim 𝔤(2)`. -/
+/-- *Dimension of the grade-two centralizer orbit.* For any closed subgroup
+$`K = \operatorname{Spec} (H / J)` of $`C_G(h)` whose Lie algebra contains $`\mathfrak{g}(0)`, the
+$`K`-orbit of {lean}`e` in $`P(\mathfrak{g}(2) \times k)` has full dimension
+$`\dim \mathfrak{g}(2)`. -/
 theorem topologicalKrullDim_range_projectiveOrbitMap_eigenspace_two_of_lieSubalgebra_le
     (t : IsSl2Triple h e f) {J : HopfIdeal k H} (hJ : centralizerHopfIdeal H h ≤ J)
     (hlie : (centralizerHopfIdeal H h).lieSubalgebra (B := k) ≤ J.lieSubalgebra (B := k)) :
@@ -118,9 +127,10 @@ theorem topologicalKrullDim_range_projectiveOrbitMap_eigenspace_two_of_lieSubalg
   rw [← Subcomodule.finrank_toSubmodule, (centralizerAdHom h hJ).eigenspace_toSubmodule 2,
     centralizerAdHom_toLinearMap]
 
-/-- **Density of the grade-two centralizer orbit.** For any closed subgroup `K = Spec (H ⧸ J)` of
-`C_G(h)` whose Lie algebra contains `𝔤(0)`, the `K`-orbit of `e` is dense in the projective
-completion `P(𝔤(2) × k)` of `𝔤(2)`. -/
+/-- *Density of the grade-two centralizer orbit.* For any closed subgroup
+$`K = \operatorname{Spec} (H / J)` of $`C_G(h)` whose Lie algebra contains $`\mathfrak{g}(0)`, the
+$`K`-orbit of {lean}`e` is dense in the projective completion $`P(\mathfrak{g}(2) \times k)` of
+$`\mathfrak{g}(2)`. -/
 theorem closure_range_projectiveOrbitMap_eigenspace_two_eq_univ_of_lieSubalgebra_le
     (t : IsSl2Triple h e f) {J : HopfIdeal k H} (hJ : centralizerHopfIdeal H h ≤ J)
     (hlie : (centralizerHopfIdeal H h).lieSubalgebra (B := k) ≤ J.lieSubalgebra (B := k)) :
@@ -134,8 +144,9 @@ theorem closure_range_projectiveOrbitMap_eigenspace_two_eq_univ_of_lieSubalgebra
   exact Comodule.closure_range_projectiveOrbitMap_mk_one_eq_univ_of_range_eq_top _
     (t.range_differential_flip_eigenspace_two_eq_top_of_lieSubalgebra_le hJ hlie)
 
-/-- **Openness of the grade-two centralizer orbit.** For any closed subgroup `K = Spec (H ⧸ J)` of
-`C_G(h)` whose Lie algebra contains `𝔤(0)`, the `K`-orbit of `e` is open in `P(𝔤(2) × k)`. -/
+/-- *Openness of the grade-two centralizer orbit.* For any closed subgroup
+$`K = \operatorname{Spec} (H / J)` of $`C_G(h)` whose Lie algebra contains $`\mathfrak{g}(0)`, the
+$`K`-orbit of {lean}`e` is open in $`P(\mathfrak{g}(2) \times k)`. -/
 theorem isOpen_range_projectiveOrbitMap_eigenspace_two_of_lieSubalgebra_le
     (t : IsSl2Triple h e f) {J : HopfIdeal k H} (hJ : centralizerHopfIdeal H h ≤ J)
     (hlie : (centralizerHopfIdeal H h).lieSubalgebra (B := k) ≤ J.lieSubalgebra (B := k)) :
@@ -149,9 +160,10 @@ theorem isOpen_range_projectiveOrbitMap_eigenspace_two_of_lieSubalgebra_le
   exact Comodule.isOpen_range_projectiveOrbitMap_mk_one_of_range_eq_top _
     (t.range_differential_flip_eigenspace_two_eq_top_of_lieSubalgebra_le hJ hlie)
 
-/-- **Coincidence of grade-two centralizer orbits.** For any closed subgroup `K = Spec (H ⧸ J)` of
-`C_G(h)` whose Lie algebra contains `𝔤(0)` and any two `sl₂` triples `(h, e, f)` and `(h, e', f')`
-sharing `h`, the topological `K`-orbit images of `e` and `e'` in `P(𝔤(2) × k)`, including nonclosed
+/-- *Coincidence of grade-two centralizer orbits.* For any closed subgroup
+$`K = \operatorname{Spec} (H / J)` of $`C_G(h)` whose Lie algebra contains $`\mathfrak{g}(0)` and
+any two $`sl_2` triples $`(h, e, f)` and $`(h, e', f')` sharing {lean}`h`, the topological
+$`K`-orbit images of {lean}`e` and {lean}`e'` in $`P(\mathfrak{g}(2) \times k)`, including nonclosed
 points, coincide. -/
 theorem range_projectiveOrbitMap_eigenspace_two_eq_of_lieSubalgebra_le
     (t : IsSl2Triple h e f) (t' : IsSl2Triple h e' f') {J : HopfIdeal k H}
@@ -171,10 +183,11 @@ theorem range_projectiveOrbitMap_eigenspace_two_eq_of_lieSubalgebra_le
     (t.range_differential_flip_eigenspace_two_eq_top_of_lieSubalgebra_le hJ hlie)
     (t'.range_differential_flip_eigenspace_two_eq_top_of_lieSubalgebra_le hJ hlie)
 
-/-- **Conjugacy of `sl₂` triples sharing `h` under a centralizer subgroup with Lie algebra `𝔤(0)`.**
-If `K = Spec (H ⧸ J)` is a closed subgroup of `C_G(h)` whose Lie algebra contains `𝔤(0)` and
-`(h, e, f)`, `(h, e', f')` are two `sl₂` triples sharing `h`, then some `k`-point `g ∈ K(k)` fixes
-`h` and carries `e` to `e'` and `f` to `f'` under the adjoint action. -/
+/-- *Conjugacy of $`sl_2` triples sharing {lean}`h` under a centralizer subgroup with Lie algebra
+$`\mathfrak{g}(0)`.* If $`K = \operatorname{Spec} (H / J)` is a closed subgroup of $`C_G(h)` whose
+Lie algebra contains $`\mathfrak{g}(0)` and $`(h, e, f)`, $`(h, e', f')` are two $`sl_2` triples
+sharing {lean}`h`, then some {lean}`k`-point $`g \in K(k)` fixes {lean}`h` and carries {lean}`e` to
+{lean}`e'` and {lean}`f` to {lean}`f'` under the adjoint action. -/
 theorem exists_mem_quotientPointsSubgroup_basePointsRepresentation_eq_of_lieSubalgebra_le
     (t : IsSl2Triple h e f) (t' : IsSl2Triple h e' f') {J : HopfIdeal k H}
     (hJ : centralizerHopfIdeal H h ≤ J)
@@ -218,9 +231,10 @@ theorem exists_mem_quotientPointsSubgroup_basePointsRepresentation_eq_of_lieSuba
     exact tg.f_eq_of_isSl2Triple k t'
   exact ⟨g, hgJ, hgh, hge, hgf⟩
 
-/-! ### Specializations to `C_G(h)` -/
+/-! ### Specializations to $`C_G(h)` -/
 
-/-- The `C_G(h)`-orbit of `e` in `P(𝔤(2) × k)` has full dimension `dim 𝔤(2)`. -/
+/-- The $`C_G(h)`-orbit of {lean}`e` in $`P(\mathfrak{g}(2) \times k)` has full dimension
+$`\dim \mathfrak{g}(2)`. -/
 theorem topologicalKrullDim_range_projectiveOrbitMap_eigenspace_two (t : IsSl2Triple h e f) :
     letI := Comodule.Corestrict (M := Module.Dual k (Bialgebra.CotangentSpace k H))
       (Bialgebra.Quotient.mkBialgHom (R := k) (centralizerHopfIdeal H h).toIdeal).toCoalgHom
@@ -232,7 +246,7 @@ theorem topologicalKrullDim_range_projectiveOrbitMap_eigenspace_two (t : IsSl2Tr
         ((LieAlgebra.ad k (Module.Dual k (Bialgebra.CotangentSpace k H)) h).eigenspace 2) :=
   t.topologicalKrullDim_range_projectiveOrbitMap_eigenspace_two_of_lieSubalgebra_le le_rfl le_rfl
 
-/-- The `C_G(h)`-orbit of `e` is dense in `P(𝔤(2) × k)`. -/
+/-- The $`C_G(h)`-orbit of {lean}`e` is dense in $`P(\mathfrak{g}(2) \times k)`. -/
 theorem closure_range_projectiveOrbitMap_eigenspace_two_eq_univ (t : IsSl2Triple h e f) :
     letI := Comodule.Corestrict (M := Module.Dual k (Bialgebra.CotangentSpace k H))
       (Bialgebra.Quotient.mkBialgHom (R := k) (centralizerHopfIdeal H h).toIdeal).toCoalgHom
@@ -241,7 +255,7 @@ theorem closure_range_projectiveOrbitMap_eigenspace_two_eq_univ (t : IsSl2Triple
         (Module.isUnimodular_mk_one _))) = Set.univ :=
   t.closure_range_projectiveOrbitMap_eigenspace_two_eq_univ_of_lieSubalgebra_le le_rfl le_rfl
 
-/-- The `C_G(h)`-orbit of `e` is open in `P(𝔤(2) × k)`. -/
+/-- The $`C_G(h)`-orbit of {lean}`e` is open in $`P(\mathfrak{g}(2) \times k)`. -/
 theorem isOpen_range_projectiveOrbitMap_eigenspace_two (t : IsSl2Triple h e f) :
     letI := Comodule.Corestrict (M := Module.Dual k (Bialgebra.CotangentSpace k H))
       (Bialgebra.Quotient.mkBialgHom (R := k) (centralizerHopfIdeal H h).toIdeal).toCoalgHom
@@ -250,8 +264,8 @@ theorem isOpen_range_projectiveOrbitMap_eigenspace_two (t : IsSl2Triple h e f) :
         (Module.isUnimodular_mk_one _))) :=
   t.isOpen_range_projectiveOrbitMap_eigenspace_two_of_lieSubalgebra_le le_rfl le_rfl
 
-/-- Two `sl₂` triples sharing `h` have the same topological `C_G(h)`-orbit image in `P(𝔤(2) × k)`,
-including nonclosed points. -/
+/-- Two $`sl_2` triples sharing {lean}`h` have the same topological $`C_G(h)`-orbit image in
+$`P(\mathfrak{g}(2) \times k)`, including nonclosed points. -/
 theorem range_projectiveOrbitMap_eigenspace_two_eq
     (t : IsSl2Triple h e f) (t' : IsSl2Triple h e' f') :
     letI := Comodule.Corestrict (M := Module.Dual k (Bialgebra.CotangentSpace k H))
@@ -264,7 +278,7 @@ theorem range_projectiveOrbitMap_eigenspace_two_eq
         (Module.isUnimodular_mk_one _)) :=
   t.range_projectiveOrbitMap_eigenspace_two_eq_of_lieSubalgebra_le t' le_rfl le_rfl
 
-/-- Any two `sl₂` triples sharing `h` are conjugate by a rational point of `C_G(h)`. -/
+/-- Any two $`sl_2` triples sharing {lean}`h` are conjugate by a rational point of $`C_G(h)`. -/
 theorem exists_mem_quotientPointsSubgroup_centralizerHopfIdeal_basePointsRepresentation_eq
     (t : IsSl2Triple h e f) (t' : IsSl2Triple h e' f') :
     ∃ g ∈ CommHopfAlgCat.quotientPointsSubgroup (_root_.CommHopfAlgCat.of k H)
@@ -276,9 +290,9 @@ theorem exists_mem_quotientPointsSubgroup_centralizerHopfIdeal_basePointsReprese
   t.exists_mem_quotientPointsSubgroup_basePointsRepresentation_eq_of_lieSubalgebra_le t' le_rfl
     le_rfl
 
-/-- **Two `sl₂` triples sharing `h` have the same adjoint `G`-orbit image.** Their nilpositive
-elements have identical topological adjoint orbit images in `P(𝔤 × k)`, including nonclosed
-points. -/
+/-- *Two $`sl_2` triples sharing {lean}`h` have the same adjoint $`G`-orbit image.* Their
+nilpositive elements have identical topological adjoint orbit images in $`P(\mathfrak{g} \times k)`,
+including nonclosed points. -/
 theorem range_projectiveOrbitMap_adjoint_eq (t : IsSl2Triple h e f) (t' : IsSl2Triple h e' f') :
     Set.range (Comodule.projectiveOrbitMap (H := H)
         ((e, 1) : Module.Dual k (Bialgebra.CotangentSpace k H) × k)
@@ -290,8 +304,8 @@ theorem range_projectiveOrbitMap_adjoint_eq (t : IsSl2Triple h e f) (t' : IsSl2T
     t.exists_mem_quotientPointsSubgroup_centralizerHopfIdeal_basePointsRepresentation_eq t'
   exact (Comodule.range_projectiveOrbitMap_mk_one_basePointsRepresentation g e).symm
 
-/-- **Two `sl₂` triples sharing `h` have nilpositive elements in the same rational adjoint
-`G`-orbit.** -/
+/-- *Two $`sl_2` triples sharing {lean}`h` have nilpositive elements in the same rational adjoint
+$`G`-orbit.* -/
 theorem vectorOrbit_mk_eq (t : IsSl2Triple h e f) (t' : IsSl2Triple h e' f') :
     Comodule.VectorOrbit.mk (k := k) (H := H) e =
       Comodule.VectorOrbit.mk (k := k) (H := H) e' := by
@@ -308,8 +322,8 @@ variable {k : Type u} [Field k] [CharZero k] [IsAlgClosed k]
   {h e f e' f' : Module.Dual k (Bialgebra.CotangentSpace k H)}
 
 omit [IsAlgClosed k] in
-/-- For the connected centralizer `C_G(h)°`, the differential at `e` of the orbit map on `𝔤(2)` is
-onto. -/
+/-- For the connected centralizer $`C_G(h)^\circ`, the differential at {lean}`e` of the orbit map on
+$`\mathfrak{g}(2)` is onto. -/
 theorem range_differential_flip_eigenspace_two_identityComponent_eq_top (t : IsSl2Triple h e f) :
     letI := Comodule.Corestrict (M := Module.Dual k (Bialgebra.CotangentSpace k H))
       (Bialgebra.Quotient.mkBialgHom (R := k)
@@ -323,7 +337,8 @@ theorem range_differential_flip_eigenspace_two_identityComponent_eq_top (t : IsS
     (centralizerHopfIdeal H h).le_identityComponent
     (centralizerHopfIdeal H h).lieSubalgebra_identityComponent.ge
 
-/-- The `C_G(h)°`-orbit of `e` in `P(𝔤(2) × k)` has full dimension `dim 𝔤(2)`. -/
+/-- The $`C_G(h)^\circ`-orbit of {lean}`e` in $`P(\mathfrak{g}(2) \times k)` has full dimension
+$`\dim \mathfrak{g}(2)`. -/
 theorem topologicalKrullDim_range_projectiveOrbitMap_eigenspace_two_identityComponent
     (t : IsSl2Triple h e f) :
     letI := Comodule.Corestrict (M := Module.Dual k (Bialgebra.CotangentSpace k H))
@@ -340,7 +355,7 @@ theorem topologicalKrullDim_range_projectiveOrbitMap_eigenspace_two_identityComp
     (centralizerHopfIdeal H h).le_identityComponent
     (centralizerHopfIdeal H h).lieSubalgebra_identityComponent.ge
 
-/-- The `C_G(h)°`-orbit of `e` is dense in `P(𝔤(2) × k)`. -/
+/-- The $`C_G(h)^\circ`-orbit of {lean}`e` is dense in $`P(\mathfrak{g}(2) \times k)`. -/
 theorem closure_range_projectiveOrbitMap_eigenspace_two_identityComponent_eq_univ
     (t : IsSl2Triple h e f) :
     letI := Comodule.Corestrict (M := Module.Dual k (Bialgebra.CotangentSpace k H))
@@ -355,8 +370,8 @@ theorem closure_range_projectiveOrbitMap_eigenspace_two_identityComponent_eq_uni
     (centralizerHopfIdeal H h).le_identityComponent
     (centralizerHopfIdeal H h).lieSubalgebra_identityComponent.ge
 
-/-- **Openness of the connected centralizer orbit on `𝔤(2)`.** The `C_G(h)°`-orbit of `e` is open
-in `P(𝔤(2) × k)`. -/
+/-- *Openness of the connected centralizer orbit on $`\mathfrak{g}(2)`.* The $`C_G(h)^\circ`-orbit
+of {lean}`e` is open in $`P(\mathfrak{g}(2) \times k)`. -/
 theorem isOpen_range_projectiveOrbitMap_eigenspace_two_identityComponent
     (t : IsSl2Triple h e f) :
     letI := Comodule.Corestrict (M := Module.Dual k (Bialgebra.CotangentSpace k H))
@@ -371,8 +386,8 @@ theorem isOpen_range_projectiveOrbitMap_eigenspace_two_identityComponent
     (centralizerHopfIdeal H h).le_identityComponent
     (centralizerHopfIdeal H h).lieSubalgebra_identityComponent.ge
 
-/-- Two `sl₂` triples sharing `h` have the same topological `C_G(h)°`-orbit image in `P(𝔤(2) × k)`,
-including nonclosed points. -/
+/-- Two $`sl_2` triples sharing {lean}`h` have the same topological $`C_G(h)^\circ`-orbit image in
+$`P(\mathfrak{g}(2) \times k)`, including nonclosed points. -/
 theorem range_projectiveOrbitMap_eigenspace_two_identityComponent_eq
     (t : IsSl2Triple h e f) (t' : IsSl2Triple h e' f') :
     letI := Comodule.Corestrict (M := Module.Dual k (Bialgebra.CotangentSpace k H))
@@ -392,9 +407,9 @@ theorem range_projectiveOrbitMap_eigenspace_two_identityComponent_eq
     (centralizerHopfIdeal H h).le_identityComponent
     (centralizerHopfIdeal H h).lieSubalgebra_identityComponent.ge
 
-/-- **Malcev–Kostant conjugacy at fixed neutral element.** Any two `sl₂` triples `(h, e, f)` and
-`(h, e', f')` in `Lie(G)` sharing `h` are conjugate by a rational point of the connected
-centralizer `C_G(h)°`. -/
+/-- *Malcev–Kostant conjugacy at fixed neutral element.* Any two $`sl_2` triples $`(h, e, f)` and
+$`(h, e', f')` in $`\operatorname{Lie}(G)` sharing {lean}`h` are conjugate by a rational point of
+the connected centralizer $`C_G(h)^\circ`. -/
 theorem exists_mem_quotientPointsSubgroup_identityComponent_basePointsRepresentation_eq
     (t : IsSl2Triple h e f) (t' : IsSl2Triple h e' f') :
     ∃ g ∈ CommHopfAlgCat.quotientPointsSubgroup H.obj
@@ -411,12 +426,13 @@ end IdentityComponent
 
 section WeightedDynkinDiagram
 
-/-- **Conjugacy of dominant `sl₂` triples with equal weighted Dynkin diagrams.** Over an
-algebraically closed field `k` of characteristic zero, if `G = Spec H` is of finite type with
-Killing Lie algebra `𝔤` and two `sl₂` triples `(h₁, e₁, f₁)` and `(h₂, e₂, f₂)` in `𝔤` have
-neutral elements dominant with respect to the same root-system base `b` of a Cartan subalgebra `𝔥`
-and equal weighted Dynkin diagrams, then some rational point `g` of the connected centralizer
-`C_G(h₁)°` carries `(h₁, e₁, f₁)` to `(h₂, e₂, f₂)` under the adjoint action. -/
+/-- *Conjugacy of dominant $`sl_2` triples with equal weighted Dynkin diagrams.* Over an
+algebraically closed field {lean}`k` of characteristic zero, if $`G = \operatorname{Spec} H` is of
+finite type with Killing Lie algebra $`\mathfrak{g}` and two $`sl_2` triples $`(h_1, e_1, f_1)` and
+$`(h_2, e_2, f_2)` in $`\mathfrak{g}` have neutral elements dominant with respect to the same
+root-system base {lean}`b` of a Cartan subalgebra {lean}`𝔥` and equal weighted Dynkin diagrams, then
+some rational point $`g` of the connected centralizer $`C_G(h_1)^\circ` carries $`(h_1, e_1, f_1)`
+to $`(h_2, e_2, f_2)` under the adjoint action. -/
 theorem exists_mem_quotientPointsSubgroup_identityComponent_of_weightedDynkinDiagram_eq
     {k : Type u} [Field k] [CharZero k] [IsAlgClosed k]
     {H : FiniteTypeCommHopfAlgCat.{u, u} k}
@@ -443,12 +459,13 @@ theorem exists_mem_quotientPointsSubgroup_identityComponent_of_weightedDynkinDia
   obtain rfl := b.weightedDynkinDiagram_injective hdiag
   exact t₁.exists_mem_quotientPointsSubgroup_identityComponent_basePointsRepresentation_eq t₂
 
-/-- **Adjoint orbit image equality for dominant `sl₂` triples with equal weighted Dynkin
-diagrams.** Over an algebraically closed field `k` of characteristic zero, if `G = Spec H` is of
-finite type with Killing Lie algebra `𝔤` and two `sl₂` triples `(h₁, e₁, f₁)` and `(h₂, e₂, f₂)`
-in `𝔤` have neutral elements dominant with respect to the same root-system base `b` of a Cartan
-subalgebra `𝔥` and equal weighted Dynkin diagrams, then `e₁` and `e₂` have the same topological
-adjoint `G`-orbit image in `P(𝔤 × k)`, including nonclosed points. -/
+/-- *Adjoint orbit image equality for dominant $`sl_2` triples with equal weighted Dynkin diagrams.*
+Over an algebraically closed field {lean}`k` of characteristic zero, if $`G = \operatorname{Spec} H`
+is of finite type with Killing Lie algebra $`\mathfrak{g}` and two $`sl_2` triples
+$`(h_1, e_1, f_1)` and $`(h_2, e_2, f_2)` in $`\mathfrak{g}` have neutral elements dominant with
+respect to the same root-system base {lean}`b` of a Cartan subalgebra {lean}`𝔥` and equal weighted
+Dynkin diagrams, then {lean}`e₁` and {lean}`e₂` have the same topological adjoint $`G`-orbit image
+in $`P(\mathfrak{g} \times k)`, including nonclosed points. -/
 theorem range_projectiveOrbitMap_adjoint_eq_of_weightedDynkinDiagram_eq
     {k : Type u} [Field k] [CharZero k] [IsAlgClosed k]
     {H : Type u} [CommRing H] [HopfAlgebra k H] [Algebra.FiniteType k H]

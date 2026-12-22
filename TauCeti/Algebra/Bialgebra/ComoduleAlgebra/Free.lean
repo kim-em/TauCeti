@@ -8,60 +8,70 @@ module
 public import Mathlib.RingTheory.RingHom.FaithfullyFlat
 public import TauCeti.Algebra.Bialgebra.ComoduleAlgebra.Galois
 public import TauCeti.RingTheory.Invariant.EquivalenceRelation.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free actions of finite locally free group schemes are torsors over their invariants
 
-Let `H` be a commutative Hopf algebra over `R` and `A` a commutative `H`-comodule algebra, so
-that the affine group scheme `G = Spec H` acts on `X = Spec A` by `X × G ⟶ X`. The action is
-**free** when `X × G ⟶ X × X`, `(x, g) ↦ (x, x g)`, is a closed immersion, that is, when the
-Galois map over the base ring `A ⊗[R] A → A ⊗[R] H`, `a ⊗ a' ↦ (a ⊗ 1) coact(a')`, is surjective.
+Let $`H` be a commutative Hopf algebra over $`R` and $`A` a commutative $`H`-comodule algebra, so
+that the affine group scheme $`G = \operatorname{Spec} H` acts on $`X = \operatorname{Spec} A` by
+$`X \times G \longrightarrow X`. The action is *free* when $`X \times G \longrightarrow X \times X`,
+$`(x, g) \mapsto (x, x g)`, is a closed immersion, that is, when the Galois map over the base ring
+$`A \otimes_{R} A \to A \otimes_{R} H`,
+$`a \otimes a' \mapsto (a \otimes 1) \operatorname{coact}(a')`, is surjective.
 
-This file proves the Hopf–Galois criterion for a finite locally free `G`: if `H` is a finite
-projective `R`-module, the action is free if and only if `A` is faithfully flat over the
-coinvariants `A^{co H}` and the Galois map `A ⊗[A^{co H}] A → A ⊗[R] H` is bijective
-(`TauCeti.ComoduleAlgebra.surjective_galoisMap_iff`); the converse direction holds for any
-torsor (`TauCeti.ComoduleAlgebra.surjective_galoisMap_of_surjective_galoisMap`). So for a free
-action `X ⟶ Spec A^{co H}` is a `G`-torsor, and the results on Hopf–Galois extensions apply to
-it: `Spec A^{co H}` is the categorical quotient of `X` by `G` in schemes
-(`TauCeti.ComoduleAlgebra.existsUnique_SpecMap_comp_eq`), the projection is finite
-(`TauCeti.ComoduleAlgebra.finite_of_bijective_galoisMap`), and it represents the fppf quotient
-sheaf (`TauCeti.ComoduleAlgebra.existsUnique_fppfYoneda_comp_eq_of_bijective_galoisMap`).
+This file proves the Hopf–Galois criterion for a finite locally free $`G`: if $`H` is a finite
+projective $`R`-module, the action is free if and only if $`A` is faithfully flat over the
+coinvariants $`A^{co H}` and the Galois map $`A \otimes_{A^{co H}} A \to A \otimes_{R} H` is
+bijective ({forward}`TauCeti.ComoduleAlgebra.surjective_galoisMap_iff`); the converse direction
+holds for any torsor ({name}`TauCeti.ComoduleAlgebra.surjective_galoisMap_of_surjective_galoisMap`).
+So for a free action $`X \longrightarrow \operatorname{Spec} A^{co H}` is a $`G`-torsor, and the
+results on Hopf–Galois extensions apply to it: $`\operatorname{Spec} A^{co H}` is the categorical
+quotient of $`X` by $`G` in schemes
+({name (scope := "TauCeti.AlgebraicGeometry.Quotient.HopfGalois.Basic")}`TauCeti.ComoduleAlgebra.existsUnique_SpecMap_comp_eq`),
+the projection is finite
+({name (scope := "TauCeti.Algebra.Bialgebra.ComoduleAlgebra.Finiteness")}`TauCeti.ComoduleAlgebra.finite_of_bijective_galoisMap`),
+and it represents the fppf quotient sheaf
+({name (scope := "TauCeti.AlgebraicGeometry.Quotient.HopfGalois.Fppf")}`TauCeti.ComoduleAlgebra.existsUnique_fppfYoneda_comp_eq_of_bijective_galoisMap`).
 
-The proof reduces to the quotient of an affine scheme by a finite locally free equivalence
-relation (SGA 3, Exposé V, Théorème 4.1). The two maps `s, t : A → A ⊗[R] H`, `a ↦ a ⊗ 1` and the
-coaction, are the projection and the action `X × G ⇉ X`. They form an equivalence relation
-(`TauCeti.ComoduleAlgebra.isSpecEquivRel_of_surjective_galoisMap`): on `T`-points the pair
-`(x, g)` relates `x` to `x g`, reflexivity is the unit of `G`, symmetry sends `(x, g)` to
-`(x g, g⁻¹)` using the antipode, transitivity sends `(x, g)` and `(x g, g')` to `(x, g g')`
-using the comultiplication, and freeness says that `(x, g)` is determined by `(x, x g)`. The
-ring of invariants `{a : s a = t a}` of this relation is `A^{co H}`
-(`TauCeti.ComoduleAlgebra.eqLocus_coactAlgHom`), and `A ⊗[R] H` is finite projective over `A`
-through `s` because `H` is finite projective over `R`. So `A` is faithfully flat over `A^{co H}`
-(`RingHom.IsSpecEquivRel.faithfullyFlat`) and the relation is the kernel pair of
-`X ⟶ Spec A^{co H}` (`RingHom.IsSpecEquivRel.isPushout`), which is bijectivity of the Galois map.
+The proof reduces to the quotient of an affine scheme by a finite locally free equivalence relation
+(SGA 3, Exposé V, Théorème 4.1). The two maps $`s, t : A \to A \otimes_{R} H`,
+$`a \mapsto a \otimes 1` and the coaction, are the projection and the action
+$`X \times G \rightrightarrows X`. They form an equivalence relation
+({forward}`TauCeti.ComoduleAlgebra.isSpecEquivRel_of_surjective_galoisMap`): on $`T`-points the pair
+$`(x, g)` relates $`x` to $`x g`, reflexivity is the unit of $`G`, symmetry sends $`(x, g)` to
+$`(x g, g^{-1})` using the antipode, transitivity sends $`(x, g)` and $`(x g, g')` to $`(x, g g')`
+using the comultiplication, and freeness says that $`(x, g)` is determined by $`(x, x g)`. The ring
+of invariants $`\{a \mid s(a) = t(a)\}` of this relation is $`A^{co H}`
+({name}`TauCeti.ComoduleAlgebra.eqLocus_coactAlgHom`), and $`A \otimes_{R} H` is finite projective
+over $`A` through $`s` because $`H` is finite projective over $`R`. So $`A` is faithfully flat over
+$`A^{co H}` ({name}`RingHom.IsSpecEquivRel.faithfullyFlat`) and the relation is the kernel pair of
+$`X \longrightarrow \operatorname{Spec} A^{co H}` ({name}`RingHom.IsSpecEquivRel.isPushout`), which
+is bijectivity of the Galois map.
 
 ## Main results
 
-* `TauCeti.ComoduleAlgebra.isSpecEquivRel_of_surjective_galoisMap`: a free action is an
+* {forward}`TauCeti.ComoduleAlgebra.isSpecEquivRel_of_surjective_galoisMap`: a free action is an
   equivalence relation.
-* `TauCeti.ComoduleAlgebra.bijective_galoisMap_of_isPushout` identifies the Galois map with the
-  comparison of two pushouts.
-* `TauCeti.ComoduleAlgebra.faithfullyFlat_coinvariants_of_isSpecEquivRel` and
-  `TauCeti.ComoduleAlgebra.bijective_galoisMap_coinvariants_of_isSpecEquivRel` give the
+* {forward}`TauCeti.ComoduleAlgebra.bijective_galoisMap_of_isPushout` identifies the Galois map with
+  the comparison of two pushouts.
+* {forward}`TauCeti.ComoduleAlgebra.faithfullyFlat_coinvariants_of_isSpecEquivRel` and
+  {forward}`TauCeti.ComoduleAlgebra.bijective_galoisMap_coinvariants_of_isSpecEquivRel` give the
   torsor conclusions for finite locally free affine equivalence relations.
-* `TauCeti.ComoduleAlgebra.faithfullyFlat_coinvariants_of_surjective_galoisMap` and
-  `TauCeti.ComoduleAlgebra.bijective_galoisMap_coinvariants_of_surjective_galoisMap`: a free action
-  of a finite locally free group scheme is a torsor over the coinvariants.
-* `TauCeti.ComoduleAlgebra.surjective_galoisMap_iff`: the Hopf–Galois criterion.
+* {forward}`TauCeti.ComoduleAlgebra.faithfullyFlat_coinvariants_of_surjective_galoisMap` and
+  {forward}`TauCeti.ComoduleAlgebra.bijective_galoisMap_coinvariants_of_surjective_galoisMap`: a
+  free action of a finite locally free group scheme is a torsor over the coinvariants.
+* {forward}`TauCeti.ComoduleAlgebra.surjective_galoisMap_iff`: the Hopf–Galois criterion.
 
 ## References
 
-* M. Demazure and A. Grothendieck, *Schémas en groupes (SGA 3)*, Exposé V, Théorème 4.1 and
+* M. Demazure and A. Grothendieck, _Schémas en groupes (SGA 3)_, Exposé V, Théorème 4.1 and
   Exposé IV, §5.
-* H. F. Kreimer and M. Takeuchi, *Hopf algebras and Galois extensions of an algebra*, Indiana Univ.
-  Math. J. **30** (1981), 675–692.
-* S. Montgomery, *Hopf Algebras and Their Actions on Rings*, CBMS Regional Conference Series in
+* H. F. Kreimer and M. Takeuchi, _Hopf algebras and Galois extensions of an algebra_, Indiana Univ.
+  Math. J. *30* (1981), 675–692.
+* S. Montgomery, _Hopf Algebras and Their Actions on Rings_, CBMS Regional Conference Series in
   Mathematics 82, AMS, 1993, §8.1.
 -/
 
@@ -80,8 +90,9 @@ variable {R : Type*} {H A : Type u} [CommSemiring R] [CommRing H] [HopfAlgebra R
 
 /-! ### The action groupoid
 
-A point `x : A ⊗[R] H →+* T` of `Spec A × Spec H` is a pair `(u, g)`, with `u = x ∘ s` and `g` the
-restriction of `x` to `H`, and it relates `u` to `x ∘ t = u g`. -/
+A point ring homomorphism $`x` from $`A \otimes_{R} H` to $`T` of
+$`\operatorname{Spec} A \times \operatorname{Spec} H` is a pair $`(u, g)`, with $`u = x \circ s` and
+$`g` the restriction of $`x` to $`H`, and it relates $`u` to $`x \circ t = u g`. -/
 
 variable {T : Type u} [CommRing T]
 
@@ -211,9 +222,10 @@ private theorem exists_comp_algebraMap_eq_and_comp_coactAlgHom_eq_trans (x y : A
     simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, coactAlgHom_apply]
     rw [hz, ← Comodule.coassoc_apply, LinearEquiv.symm_apply_apply, hΨ]
 
-/-- **A free action is an equivalence relation.** If the Galois map `A ⊗[R] A → A ⊗[R] H` is
-surjective, then the projection and the action `Spec (A ⊗[R] H) ⇉ Spec A`, given by `a ↦ a ⊗ 1`
-and the coaction, form an equivalence relation. -/
+/-- *A free action is an equivalence relation.* If the Galois map
+$`A \otimes_{R} A \to A \otimes_{R} H` is surjective, then the projection and the action
+$`\operatorname{Spec}(A \otimes_{R} H) \rightrightarrows \operatorname{Spec} A`, given by
+$`a \mapsto a \otimes 1` and the coaction, form an equivalence relation. -/
 theorem isSpecEquivRel_of_surjective_galoisMap
     (hfree : Function.Surjective (galoisMap R fun r ↦ (coinvariants R H A).algebraMap_mem r)) :
     (algebraMap A (A ⊗[R] H)).IsSpecEquivRel (coactAlgHom R H A).toRingHom := by
@@ -242,7 +254,7 @@ variable [CommSemiring R] [Bialgebra R H] [Algebra R A] [ComoduleAlgebra R H A]
   {B : Type u} [CommRing B] [Algebra R B] [Algebra B A] [IsScalarTower R B A]
 
 /-- If the projection and coaction give the pushout of the scalar map along itself,
-the Galois map over `B` is bijective. -/
+the Galois map over {lean}`B` is bijective. -/
 theorem bijective_galoisMap_of_isPushout
     {hB : ∀ b : B, algebraMap B A b ∈ coinvariants R H A}
     (h : IsPushout (CommRingCat.ofHom (algebraMap B A)) (CommRingCat.ofHom (algebraMap B A))
@@ -272,7 +284,7 @@ private noncomputable def eqLocusEquiv :
   RingEquiv.subsemiringCongr (SetLike.coe_injective eqLocus_coactAlgHom)
 
 /-- If the projection and coaction give a finite locally free affine equivalence relation,
-then `A` is faithfully flat over its coinvariants (SGA 3, Exposé V, Théorème 4.1). -/
+then {lean}`A` is faithfully flat over its coinvariants (SGA 3, Exposé V, Théorème 4.1). -/
 theorem faithfullyFlat_coinvariants_of_isSpecEquivRel
     [Module.Finite A (A ⊗[R] H)] [Module.Projective A (A ⊗[R] H)]
     (h : (algebraMap A (A ⊗[R] H)).IsSpecEquivRel (coactAlgHom R H A).toRingHom) :
@@ -299,31 +311,36 @@ section Ring
 variable {R : Type*} {H A : Type u} [CommRing R] [CommRing H] [HopfAlgebra R H] [CommRing A]
   [Algebra R A] [ComoduleAlgebra R H A] [Module.Finite R H] [Module.Projective R H]
 
-/-- **A free action is a torsor over the coinvariants: faithful flatness.** Let `H` be a
-commutative Hopf algebra which is a finite projective `R`-module and `A` a commutative
-`H`-comodule algebra on which the action is free, in the sense that the Galois map
-`A ⊗[R] A → A ⊗[R] H` is surjective. Then `A` is faithfully flat over its coinvariants. -/
+/-- *A free action is a torsor over the coinvariants: faithful flatness.* Let {lean}`H` be a
+commutative Hopf algebra which is a finite projective {lean}`R`-module and {lean}`A` a commutative
+{lean}`H`-comodule algebra on which the action is free, in the sense that the Galois map
+$`A \otimes_{R} A \to A \otimes_{R} H` is surjective. Then {lean}`A` is faithfully flat over its
+coinvariants. -/
 theorem faithfullyFlat_coinvariants_of_surjective_galoisMap
     (hfree : Function.Surjective (galoisMap R fun r ↦ (coinvariants R H A).algebraMap_mem r)) :
     Module.FaithfullyFlat (coinvariants R H A) A :=
   faithfullyFlat_coinvariants_of_isSpecEquivRel (isSpecEquivRel_of_surjective_galoisMap hfree)
 
-/-- **A free action is a torsor over the coinvariants: the Galois isomorphism.** Let `H` be a
-commutative Hopf algebra which is a finite projective `R`-module and `A` a commutative
-`H`-comodule algebra on which the action is free, in the sense that the Galois map
-`A ⊗[R] A → A ⊗[R] H` is surjective. Then the Galois map `A ⊗[A^{co H}] A → A ⊗[R] H` over the
-coinvariants is bijective: `Spec A × Spec H ≅ Spec A ×_{Spec A^{co H}} Spec A`. -/
+/-- *A free action is a torsor over the coinvariants: the Galois isomorphism.* Let {lean}`H` be a
+commutative Hopf algebra which is a finite projective {lean}`R`-module and {lean}`A` a commutative
+{lean}`H`-comodule algebra on which the action is free, in the sense that the Galois map
+$`A \otimes_{R} A \to A \otimes_{R} H` is surjective. Then the Galois map
+$`A \otimes_{A^{co H}} A \to A \otimes_{R} H` over the coinvariants is bijective:
+$`\operatorname{Spec} A \times \operatorname{Spec} H \cong \operatorname{Spec} A \times_{\operatorname{Spec} A^{co H}} \operatorname{Spec} A`.
+-/
 theorem bijective_galoisMap_coinvariants_of_surjective_galoisMap
     (hfree : Function.Surjective (galoisMap R fun r ↦ (coinvariants R H A).algebraMap_mem r)) :
     Function.Bijective (galoisMap (coinvariants R H A) algebraMap_coinvariants_mem) :=
   bijective_galoisMap_coinvariants_of_isSpecEquivRel (isSpecEquivRel_of_surjective_galoisMap hfree)
 
-/-- **The Hopf–Galois criterion.** Let `H` be a commutative Hopf algebra which is a finite
-projective `R`-module, so that `G = Spec H` is a finite locally free group scheme over `Spec R`,
-and let `A` be a commutative `H`-comodule algebra. The action of `G` on `Spec A` is free, in the
-sense that the Galois map `A ⊗[R] A → A ⊗[R] H` is surjective, if and only if `A` is faithfully
-flat over its coinvariants `A^{co H}` and the Galois map `A ⊗[A^{co H}] A → A ⊗[R] H` is
-bijective, that is, `Spec A ⟶ Spec A^{co H}` is a `G`-torsor. -/
+/-- *The Hopf–Galois criterion.* Let {lean}`H` be a commutative Hopf algebra which is a finite
+projective {lean}`R`-module, so that $`G = \operatorname{Spec} H` is a finite locally free group
+scheme over $`\operatorname{Spec} R`, and let {lean}`A` be a commutative {lean}`H`-comodule algebra.
+The action of $`G` on $`\operatorname{Spec} A` is free, in the sense that the Galois map
+$`A \otimes_{R} A \to A \otimes_{R} H` is surjective, if and only if {lean}`A` is faithfully flat
+over its coinvariants $`A^{co H}` and the Galois map $`A \otimes_{A^{co H}} A \to A \otimes_{R} H`
+is bijective, that is, $`\operatorname{Spec} A \longrightarrow \operatorname{Spec} A^{co H}` is a
+$`G`-torsor. -/
 theorem surjective_galoisMap_iff :
     Function.Surjective (galoisMap R fun r ↦ (coinvariants R H A).algebraMap_mem r) ↔
       Module.FaithfullyFlat (coinvariants R H A) A ∧

@@ -7,11 +7,14 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Product.Maximal
 public import TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximal-dimensional solvable-radical candidates
 
-Let `H` be the coordinate Hopf algebra of a finite-type affine group over a field. A
+Let $`H` be the coordinate Hopf algebra of a finite-type affine group over a field. A
 solvable-radical candidate is a connected normal smooth solvable closed subgroup. Such candidates
 are closed under scheme-theoretic multiplication images, so the general maximal-dimension theorem
 for product-closed families applies: a candidate of maximal Lie dimension contains every other
@@ -19,17 +22,17 @@ candidate.
 
 ## Main declaration
 
-* `TauCeti.HopfIdeal.IsSolvableRadicalCandidate.le_of_finrank_maximal`: a
+* {forward}`TauCeti.HopfIdeal.IsSolvableRadicalCandidate.le_of_finrank_maximal`: a
   maximal-dimensional solvable-radical candidate is the greatest candidate.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 6.42 and Sections 5.a, 6.a, 10.a.
-* A. Borel, *Linear Algebraic Groups*, Section 11.21.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 6.42 and Sections 5.a, 6.a, 10.a.
+* A. Borel, _Linear Algebraic Groups_, Section 11.21.
 
 The specialization follows the formal pattern of
-`TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Maximal`, using the shared theorem in
-`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Product.Maximal`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Maximal`, using the shared
+theorem in {module}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Product.Maximal`.
 
 This is the maximal-dimension comparison used to construct the solvable radical.
 -/
@@ -49,8 +52,8 @@ variable {H : FiniteTypeCommHopfAlgCat.{u, u} k} {I J : HopfIdeal k H}
 
 /-- A maximal-dimensional solvable-radical candidate is the greatest candidate.
 
-The order on Hopf ideals reverses inclusion of represented closed subgroups: `I ≤ J` says
-that the subgroup cut out by `I` contains the subgroup cut out by `J`. -/
+The order on Hopf ideals reverses inclusion of represented closed subgroups: $`I \le J` says
+that the subgroup cut out by {lean}`I` contains the subgroup cut out by {lean}`J`. -/
 theorem le_of_finrank_maximal
     (hI : IsSolvableRadicalCandidate H I)
     (hmax : ∀ K : HopfIdeal k H, IsSolvableRadicalCandidate H K →

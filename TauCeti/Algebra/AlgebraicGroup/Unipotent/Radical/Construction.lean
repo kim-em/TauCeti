@@ -7,44 +7,47 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Scheme.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Maximal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unipotent radical of an affine group
 
-Let `H` be the coordinate Hopf algebra of a finite-type affine group over a field. A connected
-normal smooth unipotent closed subgroup is represented contravariantly by a normal Hopf ideal `I`
-whose quotient `H/I` is geometrically connected, smooth, and geometrically unipotent. The
+Let $`H` be the coordinate Hopf algebra of a finite-type affine group over a field. A connected
+normal smooth unipotent closed subgroup is represented contravariantly by a normal Hopf ideal $`I`
+whose quotient $`H/I` is geometrically connected, smooth, and geometrically unipotent. The
 maximal-dimension construction and its product theorem show that one such ideal is contained in
 every other one. This file chooses that unique ideal and packages its quotient as the unipotent
-radical of `H`.
+radical of $`H`.
 
 The order on Hopf ideals reverses inclusion of represented closed subgroups. Thus
-`unipotentRadicalDefiningIdeal_le` says precisely that every connected normal smooth unipotent
-closed subgroup lies in the unipotent radical. The chosen ideal is canonical because this
-universal property determines it uniquely.
+{forward (full := TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalDefiningIdeal_le)}`unipotentRadicalDefiningIdeal_le`
+says precisely that every connected normal smooth unipotent closed subgroup lies in the unipotent
+radical. The chosen ideal is canonical because this universal property determines it uniquely.
 
-Over a nonperfect field this construction is the `k`-unipotent radical: no claim is made that it
+Over a nonperfect field this construction is the $`k`-unipotent radical: no claim is made that it
 commutes with extension to an algebraic closure. Applying the construction directly to the
 geometric fibre gives the geometric unipotent radical.
 
 ## Main declarations
 
-* `TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalDefiningIdeal`: the Hopf ideal cutting out
-  the unipotent radical.
-* `TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalDefiningIdeal_le`: the radical's defining
-  ideal is below every candidate ideal, so every candidate subgroup lies in the radical.
-* `TauCeti.FiniteTypeCommHopfAlgCat.eq_unipotentRadicalDefiningIdeal_iff`: the choice-free
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalDefiningIdeal`: the Hopf ideal cutting
+  out the unipotent radical.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalDefiningIdeal_le`: the radical's
+  defining ideal is below every candidate ideal, so every candidate subgroup lies in the radical.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.eq_unipotentRadicalDefiningIdeal_iff`: the choice-free
   universal property characterizing the radical's defining ideal.
-* `TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalDefiningIdeal_eq_augmentation_iff`: the
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalDefiningIdeal_eq_augmentation_iff`: the
   radical is trivial exactly when every candidate subgroup is trivial.
-* `TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadical`: the coordinate Hopf algebra of the
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadical`: the coordinate Hopf algebra of the
   unipotent radical.
-* `TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalSpec`: its affine group scheme.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalSpec`: its affine group scheme.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 6.42 and §§6.45--6.46.
-* A. Borel, *Linear Algebraic Groups*, §11.21.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 6.42 and §§6.45--6.46.
+* A. Borel, _Linear Algebraic Groups_, §11.21.
 -/
 
 public section
@@ -61,11 +64,11 @@ namespace FiniteTypeCommHopfAlgCat
 
 variable {k : Type u} [Field k]
 
-/-- The Hopf ideal cutting out the `k`-unipotent radical of a finite-type affine group.
+/-- The Hopf ideal cutting out the {lean}`k`-unipotent radical of a finite-type affine group.
 
 It is the unique unipotent-radical candidate contained in every other candidate. Since Hopf-ideal
 order reverses closed-subgroup inclusion, its represented subgroup is the greatest connected
-normal smooth unipotent closed subgroup defined over `k`. -/
+normal smooth unipotent closed subgroup defined over {lean}`k`. -/
 noncomputable def unipotentRadicalDefiningIdeal
     (H : FiniteTypeCommHopfAlgCat.{u, u} k) : HopfIdeal k H :=
   Classical.choose
@@ -165,7 +168,7 @@ theorem smoothUnipotent_unipotentRadical (H : FiniteTypeCommHopfAlgCat.{u, u} k)
     smoothUnipotentCommHopfAlgProperty k (unipotentRadical H) :=
   (isUnipotentRadicalCandidate_unipotentRadicalDefiningIdeal H).smoothUnipotent
 
-/-- Every point of the unipotent radical with values in the algebraic closure of `k` is
+/-- Every point of the unipotent radical with values in the algebraic closure of {lean}`k` is
 unipotent. -/
 theorem geometricallyUnipotent_unipotentRadical (H : FiniteTypeCommHopfAlgCat.{u, u} k) :
     geometricallyUnipotentPointsCommHopfAlgProperty k (unipotentRadical H).obj :=

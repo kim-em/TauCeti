@@ -8,28 +8,31 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.IsotropicFlag.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Base change of the standard symplectic isotropic flag subgroup
 
-For any homomorphism of commutative rings `R → K`, the scalar extension of the coordinate
-Hopf algebra of the standard complete isotropic flag stabilizer in `Sp₂ₘ` is canonically
-the coordinate Hopf algebra of that stabilizer over `K`. The comparison commutes with
-coordinate restriction from the symplectic group. Thus geometric fibers of the flag
-subgroup can be studied using its explicit matrix presentation over the residue field.
-The induced point equivalence preserves the flag-preserving symplectic matrix over every
-commutative value algebra.
+For any homomorphism of commutative rings $`R \to K`, the scalar extension of the coordinate Hopf
+algebra of the standard complete isotropic flag stabilizer in $`\operatorname{Sp}_{2m}` is
+canonically the coordinate Hopf algebra of that stabilizer over $`K`. The comparison commutes with
+coordinate restriction from the symplectic group. Thus geometric fibers of the flag subgroup can be
+studied using its explicit matrix presentation over the residue field. The induced point equivalence
+preserves the flag-preserving symplectic matrix over every commutative value algebra.
 
-The defining equations are the matrix entries below the diagonal in the self-dual flag
-order. Transporting these equations uses the general-linear and symplectic base-change
-comparisons; the quotient construction uses `CommHopfAlgCat.quotientBaseChangeIsoOfMapEq`.
+The defining equations are the matrix entries below the diagonal in the self-dual flag order.
+Transporting these equations uses the general-linear and symplectic base-change comparisons; the
+quotient construction uses
+{name (full := TauCeti.CommHopfAlgCat.quotientBaseChangeIsoOfMapEq)}`CommHopfAlgCat.quotientBaseChangeIsoOfMapEq`.
 The defining-ideal proof follows
-`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.UpperTriangular.Borel`; the matrix-point
-interface follows `TauCeti.Algebra.AlgebraicGroup.SpecialLinear.UpperTriangular.BaseChange`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.UpperTriangular.Borel`; the
+matrix-point interface follows
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.UpperTriangular.BaseChange`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §24.6 (symplectic groups and isotropic flags).
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1 (Borel subgroups over a base).
+* J. S. Milne, _Algebraic Groups_ (2017), §24.6 (symplectic groups and isotropic flags).
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1 (Borel subgroups over a base).
 -/
 
 public section

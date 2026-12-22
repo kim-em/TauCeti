@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Representation.ScalarExtension
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Tannaka.GroupFunctor
 
+set_option doc.verso true
+
 /-!
 # Tannakian reconstruction using natural point representations
 
@@ -16,13 +18,13 @@ categories. Precomposing scalar extension with this equivalence identifies their
 automorphisms. Thus Tannakian reconstruction may be used with natural actions on every
 algebra-valued point group, rather than with a chosen coordinate coaction.
 
-The comparison uses `TauCeti.fgPointRepresentationCategoryEquivalence` and the existing
-`TauCeti.Tannaka.fgPointTensorIsoEquiv`. No finite-type, smoothness or reducedness hypothesis
+The comparison uses {name}`TauCeti.fgPointRepresentationCategoryEquivalence` and the existing
+{name}`TauCeti.Tannaka.fgPointTensorIsoEquiv`. No finite-type, smoothness or reducedness hypothesis
 on the affine group is needed.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §9.4.
+* J. S. Milne, _Algebraic Groups_ (2017), §9.4.
 -/
 
 public section

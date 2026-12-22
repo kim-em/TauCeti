@@ -12,56 +12,61 @@ public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Augmentation
 import TauCeti.Algebra.Coalgebra.Basic
 import TauCeti.Algebra.Coalgebra.Subcoalgebra.Finite
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A linearly reductive unipotent affine group is trivial
 
-Let `H` be a reduced finite-type commutative Hopf algebra over an algebraically closed field `k`
+Let $`H` be a reduced finite-type commutative Hopf algebra over an algebraically closed field $`k`
 all of whose points are unipotent. Kolchin's theorem, in the form already available from
-`TauCeti.Algebra.AlgebraicGroup.Unipotent.Embedding`, gives a nonzero fixed vector in every
-nonzero finite-dimensional comodule, hence in every nonzero subcomodule of one. If `H` is also
+{module}`TauCeti.Algebra.AlgebraicGroup.Unipotent.Embedding`, gives a nonzero fixed vector in every
+nonzero finite-dimensional comodule, hence in every nonzero subcomodule of one. If $`H` is also
 linearly reductive, the fixed subcomodule of a finite-dimensional comodule has a subcomodule
 complement, which then has no nonzero fixed vector and so vanishes: the coaction of every
 finite-dimensional comodule is trivial.
 
-Applying this to the finite-dimensional subcoalgebras of the regular comodule, which exhaust `H`
-over a field, gives `Δ h = h ⊗ 1` for every `h`, hence `h = ε(h) · 1`. So the counit is injective,
-the augmentation ideal vanishes, and the counit is a bialgebra equivalence `H ≃ k`; equivalently
-the group of points over every commutative value algebra is trivial.
+Applying this to the finite-dimensional subcoalgebras of the regular comodule, which exhaust $`H`
+over a field, gives $`\Delta h = h \otimes 1` for every $`h`, hence $`h = \varepsilon(h) \cdot 1`.
+So the counit is injective, the augmentation ideal vanishes, and the counit is a bialgebra
+equivalence $`H \simeq k`; equivalently the group of points over every commutative value algebra is
+trivial.
 
 Smoothness may replace reducedness, since a smooth algebra over a field is reduced, so the result
 is also given for the object properties
-`TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty` and
-`TauCeti.linearlyReductiveCommHopfAlgProperty`.
+{name}`TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty` and
+{name}`TauCeti.linearlyReductiveCommHopfAlgProperty`.
 
 ## Main declarations
 
-* `TauCeti.Comodule.exists_mem_ne_zero_coact_eq_tmul_one_of_forall_isUnipotentPoint`: every
+* {forward}`TauCeti.Comodule.exists_mem_ne_zero_coact_eq_tmul_one_of_forall_isUnipotentPoint`: every
   nonzero subcomodule of a comodule over a unipotent group has a nonzero fixed vector.
-* `TauCeti.Comodule.coact_eq_tmul_one_of_isCompletelyReducible_of_forall_isUnipotentPoint`: a
-  unipotent group acts trivially on every completely reducible representation.
-* `TauCeti.HopfAlgebra.comul_eq_tmul_one_of_isLinearlyReductive_of_forall_exists_fixed`: the
-  regular comodule of a linearly reductive coalgebra with enough fixed vectors is trivial; this is
-  the step of the argument that does not mention unipotence.
-* `TauCeti.HopfAlgebra.comul_eq_tmul_one_of_isLinearlyReductive_of_forall_isUnipotentPoint` and
-  `TauCeti.HopfAlgebra.eq_counit_smul_one_of_isLinearlyReductive_of_forall_isUnipotentPoint`: the
-  coordinate algebra of a linearly reductive unipotent group is spanned by `1`.
-* `TauCeti.HopfAlgebra.counitBialgEquivOfIsLinearlyReductiveOfForallIsUnipotentPoint`: **a
-  linearly reductive unipotent affine group is trivial**, together with its smooth form
-  `TauCeti.HopfAlgebra.counitBialgEquivOfSmoothOfIsLinearlyReductiveOfForallIsUnipotentPoint` and
-  the object-property form
-  `counitBialgEquivOfLinearlyReductive` in the
-  `TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty` namespace.
-* `TauCeti.HopfAlgebra.subsingleton_algHom_of_isLinearlyReductive_of_forall_isUnipotentPoint`: the
-  functor-of-points form of triviality.
+* {forward}`TauCeti.Comodule.coact_eq_tmul_one_of_isCompletelyReducible_of_forall_isUnipotentPoint`:
+  a unipotent group acts trivially on every completely reducible representation.
+* {forward}`TauCeti.HopfAlgebra.comul_eq_tmul_one_of_isLinearlyReductive_of_forall_exists_fixed`:
+  the regular comodule of a linearly reductive coalgebra with enough fixed vectors is trivial; this
+  is the step of the argument that does not mention unipotence.
+* {forward}`TauCeti.HopfAlgebra.comul_eq_tmul_one_of_isLinearlyReductive_of_forall_isUnipotentPoint`
+  and
+  {forward}`TauCeti.HopfAlgebra.eq_counit_smul_one_of_isLinearlyReductive_of_forall_isUnipotentPoint`:
+  the coordinate algebra of a linearly reductive unipotent group is spanned by $`1`.
+* {forward}`TauCeti.HopfAlgebra.counitBialgEquivOfIsLinearlyReductiveOfForallIsUnipotentPoint`: *a
+  linearly reductive unipotent affine group is trivial*, together with its smooth form
+  {forward}`TauCeti.HopfAlgebra.counitBialgEquivOfSmoothOfIsLinearlyReductiveOfForallIsUnipotentPoint`
+  and the object-property form
+  {forward (full := TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty.counitBialgEquivOfLinearlyReductive)}`counitBialgEquivOfLinearlyReductive`
+  in the {name}`TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty` namespace.
+* {forward}`TauCeti.HopfAlgebra.subsingleton_algHom_of_isLinearlyReductive_of_forall_isUnipotentPoint`:
+  the functor-of-points form of triviality.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Corollary 12.45 and §22.42: a linearly reductive group
+* J. S. Milne, _Algebraic Groups_ (2017), Corollary 12.45 and §22.42: a linearly reductive group
   has no nontrivial unipotent normal subgroup, of which this is the case where the whole group is
   unipotent.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §3.2 and §8.3.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §3.2 and §8.3.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
 -/
 
 public section
@@ -119,11 +124,11 @@ namespace HopfAlgebra
 
 variable (k' : Type u) (H' : Type v) [Field k'] [AddCommGroup H'] [Module k' H']
   [Coalgebra k' H'] [One H'] in
-/-- If `H` is linearly reductive and every nonzero subcomodule of a finite-dimensional comodule
-contains a nonzero fixed vector, then comultiplication sends every element `h` to `h ⊗ 1`: the
-regular comodule is trivial.
+/-- If $`H` is linearly reductive and every nonzero subcomodule of a finite-dimensional comodule
+contains a nonzero fixed vector, then comultiplication sends every element {lean}`h` to
+$`h \otimes 1`: the regular comodule is trivial.
 
-This is the coalgebra-level core of the triviality theorem. The element `h` lies in a
+This is the coalgebra-level core of the triviality theorem. The element {lean}`h` lies in a
 finite-dimensional subcoalgebra, hence in a finite-dimensional subcomodule of the regular
 comodule, on which complete reducibility and the supply of fixed vectors force the coaction to be
 trivial. Unipotence enters only through that supply of fixed vectors. -/
@@ -150,8 +155,8 @@ theorem comul_eq_tmul_one_of_isLinearlyReductive_of_forall_exists_fixed
 
 variable (k H) in
 /-- In a linearly reductive reduced finite-type commutative Hopf algebra over an algebraically
-closed field with unipotent points, comultiplication sends every element `h` to `h ⊗ 1`: the
-regular comodule is trivial. -/
+closed field with unipotent points, comultiplication sends every element {lean}`h` to
+$`h \otimes 1`: the regular comodule is trivial. -/
 theorem comul_eq_tmul_one_of_isLinearlyReductive_of_forall_isUnipotentPoint
     [IsAlgClosed k] [Algebra.FiniteType k H] [IsReduced H]
     (hlr : Coalgebra.IsLinearlyReductive.{u, v, u} k H)
@@ -162,7 +167,7 @@ theorem comul_eq_tmul_one_of_isLinearlyReductive_of_forall_isUnipotentPoint
       Comodule.exists_mem_ne_zero_coact_eq_tmul_one_of_forall_isUnipotentPoint hH N hN) h
 
 variable (k H) in
-/-- Under the same hypotheses every element is a scalar multiple of `1`, the scalar being its
+/-- Under the same hypotheses every element is a scalar multiple of $`1`, the scalar being its
 counit. -/
 theorem eq_counit_smul_one_of_isLinearlyReductive_of_forall_isUnipotentPoint
     [IsAlgClosed k] [Algebra.FiniteType k H] [IsReduced H]
@@ -186,7 +191,7 @@ theorem augmentation_eq_bot_of_isLinearlyReductive_of_forall_isUnipotentPoint
     zero_smul]
 
 variable (k H) in
-/-- **A linearly reductive unipotent affine group is trivial.**
+/-- *A linearly reductive unipotent affine group is trivial.*
 
 A reduced finite-type commutative Hopf algebra over an algebraically closed field, all of whose
 points are unipotent, is bialgebra-equivalent to the ground field via its counit as soon as it is
@@ -238,7 +243,7 @@ theorem subsingleton_algHom_of_isLinearlyReductive_of_forall_isUnipotentPoint
 
 variable (k H) in
 /-- The smooth form of
-`TauCeti.HopfAlgebra.counitBialgEquivOfIsLinearlyReductiveOfForallIsUnipotentPoint`: over a
+{name}`TauCeti.HopfAlgebra.counitBialgEquivOfIsLinearlyReductiveOfForallIsUnipotentPoint`: over a
 field, smoothness supplies the reducedness hypothesis. -/
 def counitBialgEquivOfSmoothOfIsLinearlyReductiveOfForallIsUnipotentPoint
     [IsAlgClosed k] [Algebra.FiniteType k H] (hsm : Algebra.Smooth k H)
@@ -281,8 +286,8 @@ end HopfAlgebra
 
 namespace geometricallyUnipotentPointsCommHopfAlgProperty
 
-/-- **A smooth linearly reductive unipotent affine group of finite type over an algebraically
-closed field is trivial**, stated for the object properties on commutative Hopf algebras: the
+/-- *A smooth linearly reductive unipotent affine group of finite type over an algebraically
+closed field is trivial*, stated for the object properties on commutative Hopf algebras: the
 counit is a bialgebra equivalence onto the ground field. -/
 def counitBialgEquivOfLinearlyReductive [IsAlgClosed k] [Algebra.FiniteType k H]
     (hu : geometricallyUnipotentPointsCommHopfAlgProperty k (CommHopfAlgCat.of k H))

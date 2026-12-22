@@ -10,6 +10,8 @@ public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.UpperTriangular
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Kernel
 import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Yoneda
 
+set_option doc.verso true
+
 /-!
 # The represented diagonal Levi projection of the special-linear Borel
 
@@ -19,19 +21,22 @@ endomorphism. This endomorphism is idempotent. Its image on every algebra-valued
 consists exactly of diagonal matrices, and its scheme-theoretic kernel has exactly the
 upper-unitriangular matrices as its algebra-valued points.
 
-Together with `existsUnique_unipotent_mul_diagonal`, this gives the diagonal Levi projection
-and the unique unipotent-times-diagonal factorization over arbitrary commutative rings. In
-particular the kernel computation retains infinitesimal points; it does not rely on testing
-only field-valued points. Identifying this kernel with the unipotent radical requires its
-geometric properties in addition to this projection.
+Together with
+{name (full := TauCeti.SpecialLinear.UpperTriangular.existsUnique_unipotent_mul_diagonal)}`existsUnique_unipotent_mul_diagonal`,
+this gives the diagonal Levi projection and the unique unipotent-times-diagonal factorization over
+arbitrary commutative rings. In particular the kernel computation retains infinitesimal points; it
+does not rely on testing only field-valued points. Identifying this kernel with the unipotent
+radical requires its geometric properties in addition to this projection.
 
-The construction uses `CommHopfAlgCat.homOfPointsMap` and the existing natural equivalence
-`SpecialLinear.UpperTriangular.pointsMulEquiv`.
+The construction uses
+{name (full := TauCeti.CommHopfAlgCat.homOfPointsMap)}`CommHopfAlgCat.homOfPointsMap` and the
+existing natural equivalence
+{name (full := TauCeti.SpecialLinear.UpperTriangular.pointsMulEquiv)}`SpecialLinear.UpperTriangular.pointsMulEquiv`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 13 and 17.
-* T. A. Springer, *Linear Algebraic Groups*, §6.3.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 13 and 17.
+* T. A. Springer, _Linear Algebraic Groups_, §6.3.
 -/
 
 public section
@@ -83,7 +88,8 @@ private def diagonalProjectionPointsMap :
     exact (diagonalProjectionPointsHom_mapValue R n f.hom g).symm
 
 /-- The coordinate Hopf-algebra endomorphism representing diagonal Levi projection of the
-upper-triangular subgroup of `SLₙ`. Its direction is opposite to the group-scheme projection. -/
+upper-triangular subgroup of $`\operatorname{SL}_n`. Its direction is opposite to the group-scheme
+projection. -/
 def diagonalProjectionCoordinateMap : coordinateHopfAlgebra R n ⟶ coordinateHopfAlgebra R n :=
   CommHopfAlgCat.homOfPointsMap (diagonalProjectionPointsMap R n)
 

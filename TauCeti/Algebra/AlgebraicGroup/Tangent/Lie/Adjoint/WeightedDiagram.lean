@@ -19,101 +19,112 @@ import TauCeti.Algebra.Lie.Sl2.Principal
 import TauCeti.Algebra.Lie.Sl2.JacobsonMorozov
 import TauCeti.Algebra.Lie.Sl2.RangeKer
 import TauCeti.Algebra.Lie.Sl2.WeightedDiagram.Dominant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classification and finiteness of nilpotent orbits via weighted Dynkin diagrams
 
-Let `G = Spec H` be an affine group of finite type over an algebraically closed field `k` of
-characteristic zero whose Lie algebra `𝔤 = (𝔪 / 𝔪²)*` has nondegenerate Killing form. Fix a Cartan
-subalgebra `𝔥` of `𝔤` and a base `b` of its root system.
+Let $`G = \operatorname{Spec} H` be an affine group of finite type over an algebraically closed
+field $`k` of characteristic zero whose Lie algebra
+$`\mathfrak{g} = (\mathfrak{m} / \mathfrak{m}^2)^*` has nondegenerate Killing form. Fix a Cartan
+subalgebra $`\mathfrak{h}` of $`\mathfrak{g}` and a base $`b` of its root system.
 
-Combining dominant-chamber normalization under `Int(𝔤)` with the integration of `Int(𝔤)` into
-any closed subgroup with full Lie algebra
-(`TauCeti.exists_mem_quotientPointsSubgroup_basePointsRepresentation_eq_smul_of_mem_intLieAlgebra`)
-and into `G°(k)` (`TauCeti.intLieAlgebra_le_map_quotientPointsSubgroup_identityComponent`), every
-`sl₂` triple in `𝔤` is conjugate into `RootPairing.Base.dominantNeutralElements b` under any
-closed subgroup with full Lie algebra via
-`IsSl2Triple.exists_mem_quotientPointsSubgroup_basePointsRepresentation_mem_dominantNeutralElements`
-and in particular under `G°(k)`
-(`IsSl2Triple.exists_mem_quotientPointsSubgroup_identityComponent_dominantNeutralElements`).
-Applying the Jacobson–Morozov theorem therefore carries every nonzero `ad`-nilpotent element of `𝔤`
-to the nilpositive element of a dominant `sl₂` triple under any closed subgroup with full Lie
-algebra, under `G°(k)`
-(`TauCeti.exists_mem_identityComponent_isSl2Triple_basePointsRepresentation_of_isNilpotent_ad`), and
-under `G(k)`
-(`TauCeti.exists_basePointsRepresentation_isSl2Triple_of_isNilpotent_ad`). Together with
+Combining dominant-chamber normalization under $`\operatorname{Int}(\mathfrak{g})` with the
+integration of $`\operatorname{Int}(\mathfrak{g})` into any closed subgroup with full Lie algebra
+({name}`TauCeti.exists_mem_quotientPointsSubgroup_basePointsRepresentation_eq_smul_of_mem_intLieAlgebra`)
+and into $`G^\circ(k)`
+({name}`TauCeti.intLieAlgebra_le_map_quotientPointsSubgroup_identityComponent`), every $`sl_2`
+triple in $`\mathfrak{g}` is conjugate into {name}`RootPairing.Base.dominantNeutralElements` of $`b`
+under any closed subgroup with full Lie algebra via
+{forward}`IsSl2Triple.exists_mem_quotientPointsSubgroup_basePointsRepresentation_mem_dominantNeutralElements`
+and in particular under $`G^\circ(k)`
+({forward}`IsSl2Triple.exists_mem_quotientPointsSubgroup_identityComponent_dominantNeutralElements`).
+Applying the Jacobson–Morozov theorem therefore carries every nonzero
+{name}`LieAlgebra.ad`-nilpotent element of $`\mathfrak{g}` to the nilpositive element of a dominant
+$`sl_2` triple under any closed subgroup with full Lie algebra, under $`G^\circ(k)`
+({forward}`TauCeti.exists_mem_identityComponent_isSl2Triple_basePointsRepresentation_of_isNilpotent_ad`),
+and under $`G(k)`
+({forward}`TauCeti.exists_basePointsRepresentation_isSl2Triple_of_isNilpotent_ad`). Together with
 Malcev–Kostant conjugacy at a shared neutral element
-(`IsSl2Triple.exists_mem_quotientPointsSubgroup_centralizerHopfIdeal_basePointsRepresentation_eq`),
-every `h ∈ b.dominantNeutralElements` determines a well-defined nonzero rational adjoint orbit
-`b.dominantVectorOrbit h` (`RootPairing.Base.dominantVectorOrbit`), exhausting the nonzero
-nilpotent `G(k)`-orbits. Consequently `G(k)` has only finitely many nilpotent orbits in `𝔤`
-(`TauCeti.Comodule.VectorOrbit.finite_setOf_isNilpotentAd`), with bounds
-`3 ^ finrank k 𝔥 - 1` and `3 ^ finrank k 𝔥`
-(`TauCeti.Comodule.VectorOrbit.ncard_setOf_isNilpotentAd_and_ne_mk_zero_le`,
-`TauCeti.Comodule.VectorOrbit.ncard_setOf_isNilpotentAd_le`), without assuming `G` is connected.
+({name}`IsSl2Triple.exists_mem_quotientPointsSubgroup_centralizerHopfIdeal_basePointsRepresentation_eq`),
+every $`h` in {name}`RootPairing.Base.dominantNeutralElements` of $`b` determines a well-defined
+nonzero rational adjoint orbit {forward}`RootPairing.Base.dominantVectorOrbit` applied to $`b` and
+$`h` ({forward}`RootPairing.Base.dominantVectorOrbit`), exhausting the nonzero nilpotent
+$`G(k)`-orbits. Consequently $`G(k)` has only finitely many nilpotent orbits in $`\mathfrak{g}`
+({forward}`TauCeti.Comodule.VectorOrbit.finite_setOf_isNilpotentAd`), with bounds
+$`3^{\operatorname{finrank}_k \mathfrak{h}} - 1` and $`3^{\operatorname{finrank}_k \mathfrak{h}}`
+({forward}`TauCeti.Comodule.VectorOrbit.ncard_setOf_isNilpotentAd_and_ne_mk_zero_le`,
+{forward}`TauCeti.Comodule.VectorOrbit.ncard_setOf_isNilpotentAd_le`), without assuming $`G` is
+connected.
 
-A nonzero `ad`-nilpotent element with minimal centralizer dimension is conjugate to the
-nilpositive element of a triple whose dominant neutral element is `2ρ^∨`
-(`IsSl2Triple.isCentralizerRegular_e_iff`), and two triples with a shared neutral element are
-conjugate. So the regular nilpotent elements form a single `G(k)`-orbit
-(`TauCeti.Comodule.VectorOrbit.mk_eq_mk_of_isCentralizerRegular`), again without assuming
+A nonzero {name}`LieAlgebra.ad`-nilpotent element with minimal centralizer dimension is conjugate to
+the nilpositive element of a triple whose dominant neutral element is $`2\rho^\vee`
+({name}`IsSl2Triple.isCentralizerRegular_e_iff`), and two triples with a shared neutral element are
+conjugate. So the regular nilpotent elements form a single $`G(k)`-orbit
+({forward}`TauCeti.Comodule.VectorOrbit.mk_eq_mk_of_isCentralizerRegular`), again without assuming
 connectedness.
 
-When `G` is connected, `O(𝔤)^G = S(𝔤*)^𝔤` (`TauCeti.adjointInvariantPolynomials_eq_lieInvariants`),
-so `b.dominantVectorOrbit` is injective (`RootPairing.Base.dominantVectorOrbit_injective`), two
-dominant `sl₂` triples have `G(k)`-conjugate nilpositive elements—and identical topological adjoint
-orbit images in `P(𝔤 × k)`—if and only if their weighted Dynkin diagrams coincide
-(`IsSl2Triple.exists_basePointsRepresentation_eq_iff_weightedDynkinDiagram_eq`,
-`IsSl2Triple.range_projectiveOrbitMap_adjoint_eq_iff_weightedDynkinDiagram_eq`), and we obtain the
-explicit equivalence `RootPairing.Base.optionDominantNeutralElementsEquivNilpotentOrbit`, the
-injective invariant `RootPairing.Base.nilpotentOrbitWeightedDynkinDiagram`, and the exact nilpotent
-orbit counts (`TauCeti.Comodule.VectorOrbit.ncard_setOf_isNilpotentAd_and_ne_mk_zero_eq`,
-`TauCeti.Comodule.VectorOrbit.ncard_setOf_isNilpotentAd_eq`).
+When $`G` is connected, $`O(\mathfrak{g})^G = S(\mathfrak{g}^*)^{\mathfrak{g}}`
+({name}`TauCeti.adjointInvariantPolynomials_eq_lieInvariants`), so
+{forward}`RootPairing.Base.dominantVectorOrbit` of $`b` is injective
+({forward}`RootPairing.Base.dominantVectorOrbit_injective`), two dominant $`sl_2` triples have
+$`G(k)`-conjugate nilpositive elements—and identical topological adjoint orbit images in
+$`P(\mathfrak{g} \times k)`—if and only if their weighted Dynkin diagrams coincide
+({forward}`IsSl2Triple.exists_basePointsRepresentation_eq_iff_weightedDynkinDiagram_eq`,
+{forward}`IsSl2Triple.range_projectiveOrbitMap_adjoint_eq_iff_weightedDynkinDiagram_eq`), and we
+obtain the explicit equivalence
+{forward}`RootPairing.Base.optionDominantNeutralElementsEquivNilpotentOrbit`, the injective
+invariant {forward}`RootPairing.Base.nilpotentOrbitWeightedDynkinDiagram`, and the exact nilpotent
+orbit counts ({forward}`TauCeti.Comodule.VectorOrbit.ncard_setOf_isNilpotentAd_and_ne_mk_zero_eq`,
+{forward}`TauCeti.Comodule.VectorOrbit.ncard_setOf_isNilpotentAd_eq`).
 
 ## Main declarations
 
-* `RootPairing.Base.dominantVectorOrbit`, `RootPairing.Base.dominantVectorOrbit_eq_mk`,
-  `RootPairing.Base.exists_isSl2Triple_and_dominantVectorOrbit_eq_mk`, and
-  `RootPairing.Base.dominantVectorOrbit_eq_mk_iff`: the rational adjoint `G`-orbit attached to a
-  dominant neutral element, and its characterization.
-* Dominant-chamber conjugacy for `sl₂` triples (closed subgroups with full Lie algebra and
-  `G°(k)`):
-`IsSl2Triple.exists_mem_quotientPointsSubgroup_basePointsRepresentation_mem_dominantNeutralElements`
-  and `IsSl2Triple.exists_mem_quotientPointsSubgroup_identityComponent_dominantNeutralElements`.
-* Dominant-chamber conjugacy for nonzero `ad`-nilpotent elements (closed subgroups, `G°(k)`,
-  `G(k)`):
-`TauCeti.exists_mem_quotientPointsSubgroup_isSl2Triple_basePointsRepresentation_of_isNilpotent_ad`,
-  `TauCeti.exists_mem_identityComponent_isSl2Triple_basePointsRepresentation_of_isNilpotent_ad`, and
-  `TauCeti.exists_basePointsRepresentation_isSl2Triple_of_isNilpotent_ad`.
-* `TauCeti.Comodule.VectorOrbit.finite_setOf_isNilpotentAd`,
-  `TauCeti.Comodule.VectorOrbit.ncard_setOf_isNilpotentAd_and_ne_mk_zero_le` and
-  `TauCeti.Comodule.VectorOrbit.ncard_setOf_isNilpotentAd_le`: finiteness and `3 ^ rank` bounds for
-  nilpotent `G(k)`-orbits without assuming connectedness.
-* `TauCeti.Comodule.VectorOrbit.finite_setOf_le_of_isNilpotentAd` and
-  `TauCeti.Comodule.VectorOrbit.finite_setOf_lt_of_isNilpotentAd`: finiteness of orbits below a
-  nilpotent orbit in the closure order, making the decomposition of the `k`-rational vectors
-  `{y : 𝔤 | mk y ≤ O}` in
-  `TauCeti.Comodule.VectorOrbit.setOf_mk_le_eq_union_biUnion_of_isNilpotentAd`
-  a finite union.
-* `TauCeti.Comodule.VectorOrbit.mk_eq_mk_of_isCentralizerRegular`: any two regular `ad`-nilpotent
-  elements are `G(k)`-conjugate.
-* `RootPairing.Base.dominantVectorOrbit_injective`,
-  `IsSl2Triple.exists_basePointsRepresentation_eq_iff_weightedDynkinDiagram_eq`,
-  `IsSl2Triple.range_projectiveOrbitMap_adjoint_eq_iff_weightedDynkinDiagram_eq`,
-  `RootPairing.Base.optionDominantNeutralElementsEquivNilpotentOrbit`,
-  `RootPairing.Base.nilpotentOrbitWeightedDynkinDiagram`,
-  `TauCeti.Comodule.VectorOrbit.ncard_setOf_isNilpotentAd_and_ne_mk_zero_eq` and
-  `TauCeti.Comodule.VectorOrbit.ncard_setOf_isNilpotentAd_eq`: complete
-  weighted-Dynkin-diagram classification and exact orbit counts for connected `G`.
+* {forward}`RootPairing.Base.dominantVectorOrbit`,
+  {forward}`RootPairing.Base.dominantVectorOrbit_eq_mk`,
+  {forward}`RootPairing.Base.exists_isSl2Triple_and_dominantVectorOrbit_eq_mk`, and
+  {forward}`RootPairing.Base.dominantVectorOrbit_eq_mk_iff`: the rational adjoint $`G`-orbit
+  attached to a dominant neutral element, and its characterization.
+* Dominant-chamber conjugacy for $`sl_2` triples (closed subgroups with full Lie algebra and
+  $`G^\circ(k)`):
+  {forward}`IsSl2Triple.exists_mem_quotientPointsSubgroup_basePointsRepresentation_mem_dominantNeutralElements`
+  and
+  {forward}`IsSl2Triple.exists_mem_quotientPointsSubgroup_identityComponent_dominantNeutralElements`.
+* Dominant-chamber conjugacy for nonzero {name}`LieAlgebra.ad`-nilpotent elements (closed subgroups,
+  $`G^\circ(k)`, $`G(k)`):
+  {forward}`TauCeti.exists_mem_quotientPointsSubgroup_isSl2Triple_basePointsRepresentation_of_isNilpotent_ad`,
+  {forward}`TauCeti.exists_mem_identityComponent_isSl2Triple_basePointsRepresentation_of_isNilpotent_ad`,
+  and {forward}`TauCeti.exists_basePointsRepresentation_isSl2Triple_of_isNilpotent_ad`.
+* {forward}`TauCeti.Comodule.VectorOrbit.finite_setOf_isNilpotentAd`,
+  {forward}`TauCeti.Comodule.VectorOrbit.ncard_setOf_isNilpotentAd_and_ne_mk_zero_le` and
+  {forward}`TauCeti.Comodule.VectorOrbit.ncard_setOf_isNilpotentAd_le`: finiteness and
+  $`3^{\operatorname{rank}}` bounds for nilpotent $`G(k)`-orbits without assuming connectedness.
+* {forward}`TauCeti.Comodule.VectorOrbit.finite_setOf_le_of_isNilpotentAd` and
+  {forward}`TauCeti.Comodule.VectorOrbit.finite_setOf_lt_of_isNilpotentAd`: finiteness of orbits
+  below a nilpotent orbit in the closure order, making the decomposition of the $`k`-rational
+  vectors $`\{y \in \mathfrak{g} \mid \operatorname{mk}(y) \le O\}` in
+  {name}`TauCeti.Comodule.VectorOrbit.setOf_mk_le_eq_union_biUnion_of_isNilpotentAd` a finite union.
+* {forward}`TauCeti.Comodule.VectorOrbit.mk_eq_mk_of_isCentralizerRegular`: any two regular
+  {name}`LieAlgebra.ad`-nilpotent elements are $`G(k)`-conjugate.
+* {forward}`RootPairing.Base.dominantVectorOrbit_injective`,
+  {forward}`IsSl2Triple.exists_basePointsRepresentation_eq_iff_weightedDynkinDiagram_eq`,
+  {forward}`IsSl2Triple.range_projectiveOrbitMap_adjoint_eq_iff_weightedDynkinDiagram_eq`,
+  {forward}`RootPairing.Base.optionDominantNeutralElementsEquivNilpotentOrbit`,
+  {forward}`RootPairing.Base.nilpotentOrbitWeightedDynkinDiagram`,
+  {forward}`TauCeti.Comodule.VectorOrbit.ncard_setOf_isNilpotentAd_and_ne_mk_zero_eq` and
+  {forward}`TauCeti.Comodule.VectorOrbit.ncard_setOf_isNilpotentAd_eq`: complete
+  weighted-Dynkin-diagram classification and exact orbit counts for connected $`G`.
 
 ## References
 
-* D. H. Collingwood and W. M. McGovern, *Nilpotent Orbits in Semisimple Lie Algebras*, Van
+* D. H. Collingwood and W. M. McGovern, _Nilpotent Orbits in Semisimple Lie Algebras_, Van
   Nostrand Reinhold, 1993, Theorems 3.2.10, 3.5.4, and §6.2.
-* E. B. Dynkin, *Semisimple subalgebras of semisimple Lie algebras*, Mat. Sb. **30** (1952),
-  349–462; Amer. Math. Soc. Transl. (2) **6** (1957), 111–244.
+* E. B. Dynkin, _Semisimple subalgebras of semisimple Lie algebras_, Mat. Sb. *30* (1952),
+  349–462; Amer. Math. Soc. Transl. (2) *6* (1957), 111–244.
 * B. Kostant, *The principal three-dimensional subgroup and the Betti numbers of a complex simple
-  Lie group*, Amer. J. Math. **81** (1959), 973–1032, §4.
+  Lie group*, Amer. J. Math. *81* (1959), 973–1032, §4.
 -/
 
 public section
@@ -134,16 +145,17 @@ variable {k : Type u} [Field k] [CharZero k] [IsAlgClosed k]
   [LieAlgebra.IsKilling k (Module.Dual k (Bialgebra.CotangentSpace k H))]
   {𝔥 : LieSubalgebra k (Module.Dual k (Bialgebra.CotangentSpace k H))} [𝔥.IsCartanSubalgebra]
 
-/-- **The rational nilpotent `G`-orbit attached to a dominant neutral element.** Because any two
-`sl₂` triples sharing `h` are `C_G(h)`-conjugate (`IsSl2Triple.vectorOrbit_mk_eq`), the rational
-orbit of `e` depends only on `h`. -/
+/-- *The rational nilpotent $`G`-orbit attached to a dominant neutral element.* Because any two
+$`sl_2` triples sharing {lean}`h` are $`C_G(h)`-conjugate ({name}`IsSl2Triple.vectorOrbit_mk_eq`),
+the rational orbit of $`e` depends only on {lean}`h`. -/
 noncomputable def dominantVectorOrbit (b : (LieAlgebra.IsKilling.rootSystem 𝔥).Base)
     (h : b.dominantNeutralElements) :
     Comodule.VectorOrbit k H (Module.Dual k (Bialgebra.CotangentSpace k H)) :=
   Comodule.VectorOrbit.mk (((b.mem_dominantNeutralElements_iff h.val).mp h.property).1.choose)
 
-/-- For any `sl₂` triple `(h, e, f)` with `h ∈ b.dominantNeutralElements`, `b.dominantVectorOrbit`
-is the rational adjoint orbit of `e`. -/
+/-- For any $`sl_2` triple $`(h, e, f)` with $`h` in
+{name}`RootPairing.Base.dominantNeutralElements` of $`b`, {lean}`b.dominantVectorOrbit` is the
+rational adjoint orbit of {lean}`e`. -/
 theorem dominantVectorOrbit_eq_mk (b : (LieAlgebra.IsKilling.rootSystem 𝔥).Base)
     {h : b.dominantNeutralElements} {e f : Module.Dual k (Bialgebra.CotangentSpace k H)}
     (t : IsSl2Triple (h : Module.Dual k (Bialgebra.CotangentSpace k H)) e f) :
@@ -151,8 +163,8 @@ theorem dominantVectorOrbit_eq_mk (b : (LieAlgebra.IsKilling.rootSystem 𝔥).Ba
   have hex := ((b.mem_dominantNeutralElements_iff h.val).mp h.property).1
   exact hex.choose_spec.choose_spec.vectorOrbit_mk_eq t
 
-/-- Every dominant neutral element `h` belongs to an `sl₂` triple `(h, e, f)` whose nilpositive
-element represents `b.dominantVectorOrbit h`. -/
+/-- Every dominant neutral element {lean}`h` belongs to an $`sl_2` triple $`(h, e, f)` whose
+nilpositive element represents {lean}`b.dominantVectorOrbit h`. -/
 theorem exists_isSl2Triple_and_dominantVectorOrbit_eq_mk
     (b : (LieAlgebra.IsKilling.rootSystem 𝔥).Base) (h : b.dominantNeutralElements) :
     ∃ e f : Module.Dual k (Bialgebra.CotangentSpace k H),
@@ -161,8 +173,9 @@ theorem exists_isSl2Triple_and_dominantVectorOrbit_eq_mk
   obtain ⟨e, f, t⟩ := ((b.mem_dominantNeutralElements_iff h.val).mp h.property).1
   exact ⟨e, f, t, b.dominantVectorOrbit_eq_mk t⟩
 
-/-- A vector `x ∈ 𝔤` lies in `b.dominantVectorOrbit h` if and only if some rational point of `G`
-conjugates `x` to the nilpositive element of an `sl₂` triple with neutral element `h`. -/
+/-- A vector $`x \in \mathfrak{g}` lies in {lean}`b.dominantVectorOrbit h` if and only if some
+rational point of $`G` conjugates {lean}`x` to the nilpositive element of an $`sl_2` triple with
+neutral element {lean}`h`. -/
 theorem dominantVectorOrbit_eq_mk_iff (b : (LieAlgebra.IsKilling.rootSystem 𝔥).Base)
     {h : b.dominantNeutralElements} {x : Module.Dual k (Bialgebra.CotangentSpace k H)} :
     b.dominantVectorOrbit h = Comodule.VectorOrbit.mk (k := k) (H := H) x ↔
@@ -192,7 +205,7 @@ theorem dominantVectorOrbit_ne_mk_zero (b : (LieAlgebra.IsKilling.rootSystem �
   rw [map_zero] at hg
   exact t.e_ne_zero hg.symm
 
-/-- Every dominant nilpotent orbit is `ad`-nilpotent. -/
+/-- Every dominant nilpotent orbit is {name}`LieAlgebra.ad`-nilpotent. -/
 @[simp]
 theorem isNilpotentAd_dominantVectorOrbit (b : (LieAlgebra.IsKilling.rootSystem 𝔥).Base)
     (h : b.dominantNeutralElements) :
@@ -214,8 +227,8 @@ variable {k : Type u} [Field k] [CharZero k] [IsAlgClosed k]
   [LieAlgebra.IsKilling k (Module.Dual k (Bialgebra.CotangentSpace k H))]
   {𝔥 : LieSubalgebra k (Module.Dual k (Bialgebra.CotangentSpace k H))} [𝔥.IsCartanSubalgebra]
 
-/-- **Every `sl₂` triple is conjugate into the dominant chamber by any closed subgroup with full
-Lie algebra.** -/
+/-- *Every $`sl_2` triple is conjugate into the dominant chamber by any closed subgroup with full
+Lie algebra.* -/
 theorem exists_mem_quotientPointsSubgroup_basePointsRepresentation_mem_dominantNeutralElements
     (b : (LieAlgebra.IsKilling.rootSystem 𝔥).Base) {J : HopfIdeal k H}
     (hJ : J.lieSubalgebra (B := k) = ⊤)
@@ -239,7 +252,7 @@ theorem exists_mem_quotientPointsSubgroup_basePointsRepresentation_mem_dominantN
 
 end Subgroup
 
-/-- **Every `sl₂` triple is `G°(k)`-conjugate to one with dominant neutral element.** -/
+/-- *Every $`sl_2` triple is $`G^\circ(k)`-conjugate to one with dominant neutral element.* -/
 theorem exists_mem_quotientPointsSubgroup_identityComponent_dominantNeutralElements
     {k : Type u} [Field k] [CharZero k] [IsAlgClosed k]
     {H : FiniteTypeCommHopfAlgCat.{u, u} k}
@@ -270,8 +283,9 @@ variable {k : Type u} [Field k] [CharZero k] [IsAlgClosed k]
   [LieAlgebra.IsKilling k (Module.Dual k (Bialgebra.CotangentSpace k H))]
   {𝔥 : LieSubalgebra k (Module.Dual k (Bialgebra.CotangentSpace k H))} [𝔥.IsCartanSubalgebra]
 
-/-- **Dominant neutral elements surject onto nonzero nilpotent `G`-orbits.** No connectedness
-assumption on `G` is needed: `G⁰(k)` already conjugates every triple into the dominant chamber. -/
+/-- *Dominant neutral elements surject onto nonzero nilpotent $`G`-orbits.* No connectedness
+assumption on $`G` is needed: $`G^0(k)` already conjugates every triple into the dominant chamber.
+-/
 theorem range_dominantVectorOrbit (b : (LieAlgebra.IsKilling.rootSystem 𝔥).Base) :
     Set.range b.dominantVectorOrbit =
       {O : Comodule.VectorOrbit k H (Module.Dual k (Bialgebra.CotangentSpace k H)) |
@@ -291,7 +305,7 @@ theorem range_dominantVectorOrbit (b : (LieAlgebra.IsKilling.rootSystem 𝔥).Ba
     refine ⟨⟨h₀, hh₀⟩, ?_⟩
     rw [b.dominantVectorOrbit_eq_mk t', Comodule.VectorOrbit.mk_basePointsRepresentation]
 
-/-- **All nilpotent `G`-orbits are the zero orbit together with the dominant nilpotent orbits.** -/
+/-- *All nilpotent $`G`-orbits are the zero orbit together with the dominant nilpotent orbits.* -/
 theorem insert_mk_zero_range_dominantVectorOrbit (b : (LieAlgebra.IsKilling.rootSystem 𝔥).Base) :
     insert (Comodule.VectorOrbit.mk (k := k) (H := H) 0) (Set.range b.dominantVectorOrbit) =
       {O : Comodule.VectorOrbit k H (Module.Dual k (Bialgebra.CotangentSpace k H)) |
@@ -314,8 +328,8 @@ variable {k : Type u} [Field k] [CharZero k] [IsAlgClosed k]
   {H : Type u} [CommRing H] [HopfAlgebra k H] [Module.Finite k (Bialgebra.CotangentSpace k H)]
   [LieAlgebra.IsKilling k (Module.Dual k (Bialgebra.CotangentSpace k H))]
 
-/-- **Every nonzero `ad`-nilpotent element is conjugate by any closed subgroup with full Lie
-algebra to the nilpositive element of a dominant `sl₂` triple.** -/
+/-- *Every nonzero {name}`LieAlgebra.ad`-nilpotent element is conjugate by any closed subgroup with
+full Lie algebra to the nilpositive element of a dominant $`sl_2` triple.* -/
 theorem exists_mem_quotientPointsSubgroup_isSl2Triple_basePointsRepresentation_of_isNilpotent_ad
     {𝔥 : LieSubalgebra k (Module.Dual k (Bialgebra.CotangentSpace k H))} [𝔥.IsCartanSubalgebra]
     (b : (LieAlgebra.IsKilling.rootSystem 𝔥).Base) {J : HopfIdeal k H}
@@ -342,8 +356,8 @@ variable {k : Type u} [Field k] [CharZero k] [IsAlgClosed k]
   {H : FiniteTypeCommHopfAlgCat.{u, u} k}
   [LieAlgebra.IsKilling k (Module.Dual k (Bialgebra.CotangentSpace k H))]
 
-/-- **Every nonzero `ad`-nilpotent element is `G⁰(k)`-conjugate to the nilpositive element of a
-dominant `sl₂` triple.** -/
+/-- *Every nonzero {name}`LieAlgebra.ad`-nilpotent element is $`G^0(k)`-conjugate to the nilpositive
+element of a dominant $`sl_2` triple.* -/
 theorem exists_mem_identityComponent_isSl2Triple_basePointsRepresentation_of_isNilpotent_ad
     {𝔥 : LieSubalgebra k (Module.Dual k (Bialgebra.CotangentSpace k H))} [𝔥.IsCartanSubalgebra]
     (b : (LieAlgebra.IsKilling.rootSystem 𝔥).Base)
@@ -369,8 +383,8 @@ variable {k H : Type u} [Field k] [CharZero k] [IsAlgClosed k] [CommRing H] [Hop
 
 local notation "𝔤" => Module.Dual k (Bialgebra.CotangentSpace k H)
 
-/-- **Every nonzero `ad`-nilpotent element is `G(k)`-conjugate to the nilpositive element of a
-dominant `sl₂` triple.** -/
+/-- *Every nonzero {name}`LieAlgebra.ad`-nilpotent element is $`G(k)`-conjugate to the nilpositive
+element of a dominant $`sl_2` triple.* -/
 theorem exists_basePointsRepresentation_isSl2Triple_of_isNilpotent_ad
     {𝔥 : LieSubalgebra k 𝔤} [𝔥.IsCartanSubalgebra]
     (b : (LieAlgebra.IsKilling.rootSystem 𝔥).Base) {e : 𝔤}
@@ -384,9 +398,11 @@ theorem exists_basePointsRepresentation_isSl2Triple_of_isNilpotent_ad
 
 namespace Comodule.VectorOrbit
 
-/-- **Bound on nonzero nilpotent orbits.** Over an algebraically closed field of characteristic
-zero, `G(k)` has at most `3 ^ finrank k 𝔥 - 1` nonzero nilpotent adjoint orbits in `𝔤`, for any
-Cartan subalgebra `𝔥` of `𝔤`. No connectedness hypothesis on `G` is needed. -/
+/-- *Bound on nonzero nilpotent orbits.* Over an algebraically closed field of characteristic zero,
+$`G(k)` has at most $`3^{\operatorname{finrank}_k \mathfrak{h}} - 1` nonzero nilpotent adjoint
+orbits in $`\mathfrak{g}`, for any Cartan subalgebra {lean}`𝔥` of $`\mathfrak{g}`. No connectedness
+hypothesis on $`G` is needed.
+-/
 theorem ncard_setOf_isNilpotentAd_and_ne_mk_zero_le (𝔥 : LieSubalgebra k 𝔤)
     [𝔥.IsCartanSubalgebra] :
     {O : VectorOrbit k H 𝔤 | O.IsNilpotentAd ∧ O ≠ mk 0}.ncard ≤ 3 ^ Module.finrank k 𝔥 - 1 := by
@@ -399,7 +415,7 @@ theorem ncard_setOf_isNilpotentAd_and_ne_mk_zero_le (𝔥 : LieSubalgebra k 𝔤
   have hbound := b.ncard_dominantNeutralElements_add_one_le
   omega
 
-/-- **Finiteness of nilpotent orbits.** Over an algebraically closed field of characteristic zero,
+/-- *Finiteness of nilpotent orbits.* Over an algebraically closed field of characteristic zero,
 an affine group of finite type whose Lie algebra has nondegenerate Killing form has only finitely
 many nilpotent rational adjoint orbits. No connectedness hypothesis is needed. -/
 theorem finite_setOf_isNilpotentAd : {O : VectorOrbit k H 𝔤 | O.IsNilpotentAd}.Finite := by
@@ -412,8 +428,8 @@ theorem finite_setOf_isNilpotentAd : {O : VectorOrbit k H 𝔤 | O.IsNilpotentAd
 instance : Finite {O : VectorOrbit k H 𝔤 // O.IsNilpotentAd} :=
   finite_setOf_isNilpotentAd.to_subtype
 
-/-- **Bound on all nilpotent orbits.** Including the zero orbit, `G(k)` has at most
-`3 ^ finrank k 𝔥` nilpotent adjoint orbits in `𝔤`. -/
+/-- *Bound on all nilpotent orbits.* Including the zero orbit, $`G(k)` has at most
+$`3^{\operatorname{finrank}_k \mathfrak{h}}` nilpotent adjoint orbits in $`\mathfrak{g}`. -/
 theorem ncard_setOf_isNilpotentAd_le (𝔥 : LieSubalgebra k 𝔤) [𝔥.IsCartanSubalgebra] :
     {O : VectorOrbit k H 𝔤 | O.IsNilpotentAd}.ncard ≤ 3 ^ Module.finrank k 𝔥 := by
   have heq : {O : VectorOrbit k H 𝔤 | O.IsNilpotentAd} =
@@ -428,22 +444,22 @@ theorem ncard_setOf_isNilpotentAd_le (𝔥 : LieSubalgebra k 𝔤) [𝔥.IsCarta
   rw [heq]
   omega
 
-/-- **A nilpotent orbit closure contains only finitely many orbits.** No connectedness hypothesis
-on `G` is needed. -/
+/-- *A nilpotent orbit closure contains only finitely many orbits.* No connectedness hypothesis
+on $`G` is needed. -/
 theorem finite_setOf_le_of_isNilpotentAd {O : VectorOrbit k H 𝔤} (hO : O.IsNilpotentAd) :
     {O' : VectorOrbit k H 𝔤 | O' ≤ O}.Finite :=
   finite_setOf_isNilpotentAd.subset fun _ hle ↦ hO.of_le hle
 
-/-- **A nilpotent orbit boundary contains only finitely many orbits.** No connectedness hypothesis
-on `G` is needed. -/
+/-- *A nilpotent orbit boundary contains only finitely many orbits.* No connectedness hypothesis
+on $`G` is needed. -/
 theorem finite_setOf_lt_of_isNilpotentAd {O : VectorOrbit k H 𝔤} (hO : O.IsNilpotentAd) :
     {O' : VectorOrbit k H 𝔤 | O' < O}.Finite :=
   (finite_setOf_le_of_isNilpotentAd hO).subset fun (_ : VectorOrbit k H 𝔤) (hlt : _ < O) ↦
     hlt.le
 
-/-- **The regular nilpotent orbit is unique.** Over an algebraically closed field of characteristic
-zero, two `ad`-nilpotent elements of `𝔤` with minimal centralizer dimension lie in the same
-`G(k)`-orbit. No connectedness hypothesis on `G` is needed. -/
+/-- *The regular nilpotent orbit is unique.* Over an algebraically closed field of characteristic
+zero, two {name}`LieAlgebra.ad`-nilpotent elements of $`\mathfrak{g}` with minimal centralizer
+dimension lie in the same $`G(k)`-orbit. No connectedness hypothesis on $`G` is needed. -/
 theorem mk_eq_mk_of_isCentralizerRegular {e₁ e₂ : 𝔤} (he₁ : IsNilpotent (LieAlgebra.ad k 𝔤 e₁))
     (he₂ : IsNilpotent (LieAlgebra.ad k 𝔤 e₂)) (hr₁ : LieAlgebra.IsCentralizerRegular k e₁)
     (hr₂ : LieAlgebra.IsCentralizerRegular k e₂) :
@@ -495,7 +511,7 @@ local notation "𝔤" => Module.Dual k (Bialgebra.CotangentSpace k H)
 
 namespace IsSl2Triple
 
-/-- **Uniqueness of dominant neutral elements under `G(k)`-conjugacy for connected `G`.** -/
+/-- *Uniqueness of dominant neutral elements under $`G(k)`-conjugacy for connected $`G`.* -/
 theorem eq_of_mem_dominantNeutralElements_of_basePointsRepresentation_eq
     (b : (LieAlgebra.IsKilling.rootSystem 𝔥).Base) {h₁ h₂ : 𝔥} {e₁ f₁ e₂ f₂ : 𝔤}
     (t₁ : IsSl2Triple (h₁ : 𝔤) e₁ f₁) (t₂ : IsSl2Triple (h₂ : 𝔤) e₂ f₂)
@@ -508,11 +524,11 @@ theorem eq_of_mem_dominantNeutralElements_of_basePointsRepresentation_eq
       rw [Derivation.basePointsAdjointLieEquiv_apply]
       exact lift_eval_basePointsRepresentation_of_mem_lieInvariants hp g z
 
-/-- **Classification of nilpositive elements by weighted Dynkin diagrams.** For a connected affine
-group `G` over an algebraically closed field of characteristic zero with Killing Lie algebra `𝔤`,
-two `sl₂` triples `(h₁, e₁, f₁)` and `(h₂, e₂, f₂)` with dominant neutral elements in the same Weyl
-chamber have `G(k)`-conjugate nilpositive elements if and only if their weighted Dynkin diagrams
-coincide. -/
+/-- *Classification of nilpositive elements by weighted Dynkin diagrams.* For a connected affine
+group $`G` over an algebraically closed field of characteristic zero with Killing Lie algebra
+$`\mathfrak{g}`, two $`sl_2` triples $`(h_1, e_1, f_1)` and $`(h_2, e_2, f_2)` with dominant neutral
+elements in the same Weyl chamber have $`G(k)`-conjugate nilpositive elements if and only if their
+weighted Dynkin diagrams coincide. -/
 theorem exists_basePointsRepresentation_eq_iff_weightedDynkinDiagram_eq
     (b : (LieAlgebra.IsKilling.rootSystem 𝔥).Base) {h₁ h₂ : 𝔥} {e₁ f₁ e₂ f₂ : 𝔤}
     (t₁ : IsSl2Triple (h₁ : 𝔤) e₁ f₁) (t₂ : IsSl2Triple (h₂ : 𝔤) e₂ f₂)
@@ -530,10 +546,10 @@ theorem exists_basePointsRepresentation_eq_iff_weightedDynkinDiagram_eq
         (H := FiniteTypeCommHopfAlgCat.of k H) (h₁ := ⟨h₁, hh₁⟩) (h₂ := ⟨h₂, hh₂⟩) t₂ hdiag
     exact ⟨g, hge⟩
 
-/-- **Geometric adjoint orbit classification by weighted Dynkin diagrams.** For a connected Killing
-affine group `G`, two `sl₂` triples with dominant neutral elements have identical topological
-adjoint `G`-orbit images in `P(𝔤 × k)` (including nonclosed points) if and only if their weighted
-Dynkin diagrams coincide. -/
+/-- *Geometric adjoint orbit classification by weighted Dynkin diagrams.* For a connected Killing
+affine group $`G`, two $`sl_2` triples with dominant neutral elements have identical topological
+adjoint $`G`-orbit images in $`P(\mathfrak{g} \times k)` (including nonclosed points) if and only if
+their weighted Dynkin diagrams coincide. -/
 theorem range_projectiveOrbitMap_adjoint_eq_iff_weightedDynkinDiagram_eq
     {b : (LieAlgebra.IsKilling.rootSystem 𝔥).Base} {h₁ h₂ : b.dominantNeutralElements}
     {e₁ f₁ e₂ f₂ : Module.Dual k (Bialgebra.CotangentSpace k H)}
@@ -555,8 +571,8 @@ end IsSl2Triple
 
 namespace RootPairing.Base
 
-/-- **Distinct dominant neutral elements give distinct nilpotent `G`-orbits when `G` is
-connected.** -/
+/-- *Distinct dominant neutral elements give distinct nilpotent $`G`-orbits when $`G` is
+connected.* -/
 theorem dominantVectorOrbit_injective (b : (LieAlgebra.IsKilling.rootSystem 𝔥).Base) :
     Function.Injective b.dominantVectorOrbit := by
   intro h₁ h₂ horb
@@ -568,16 +584,16 @@ theorem dominantVectorOrbit_injective (b : (LieAlgebra.IsKilling.rootSystem 𝔥
     (t₁.eq_of_mem_dominantNeutralElements_of_basePointsRepresentation_eq b t₂
       h₁.property h₂.property hge)
 
-/-- Distinct dominant neutral elements determine distinct rational nilpotent `G`-orbits when `G` is
-connected. -/
+/-- Distinct dominant neutral elements determine distinct rational nilpotent $`G`-orbits when $`G`
+is connected. -/
 @[simp]
 theorem dominantVectorOrbit_inj (b : (LieAlgebra.IsKilling.rootSystem 𝔥).Base)
     {h₁ h₂ : b.dominantNeutralElements} :
     b.dominantVectorOrbit h₁ = b.dominantVectorOrbit h₂ ↔ h₁ = h₂ :=
   b.dominantVectorOrbit_injective.eq_iff
 
-/-- **Every nonzero nilpotent element in the Lie algebra of a connected Killing group lies in the
-orbit of a nilpositive partner of a unique dominant neutral element.** -/
+/-- *Every nonzero nilpotent element in the Lie algebra of a connected Killing group lies in the
+orbit of a nilpositive partner of a unique dominant neutral element.* -/
 theorem existsUnique_dominantVectorOrbit_eq_of_isNilpotent_ad
     (b : (LieAlgebra.IsKilling.rootSystem 𝔥).Base)
     {e : Module.Dual k (Bialgebra.CotangentSpace k H)}
@@ -590,8 +606,8 @@ theorem existsUnique_dominantVectorOrbit_eq_of_isNilpotent_ad
   exact ⟨Comodule.VectorOrbit.isNilpotentAd_mk_iff.mpr he,
     mt Comodule.VectorOrbit.mk_eq_mk_zero_iff.mp he0⟩
 
-/-- Auxiliary map sending `none` to the zero nilpotent orbit and `some h` to
-`b.dominantVectorOrbit h`. -/
+/-- Auxiliary map sending {name}`none` to the zero nilpotent orbit and {forward_lean}`some h` to
+{forward_lean}`b.dominantVectorOrbit h`. -/
 private noncomputable def optionDominantToNilpotentOrbit
     (b : (LieAlgebra.IsKilling.rootSystem 𝔥).Base) :
     Option b.dominantNeutralElements → {O : Comodule.VectorOrbit k H 𝔤 // O.IsNilpotentAd}
@@ -616,16 +632,16 @@ private theorem optionDominantToNilpotentOrbit_bijective
       obtain ⟨h, hh⟩ := hmem
       exact ⟨some h, Subtype.ext hh⟩
 
-/-- **Bijection between `Option b.dominantNeutralElements` and nilpotent orbits.** For connected
-`G`, `none` corresponds to the zero orbit and `some h` corresponds to the nilpotent `G(k)`-orbit of
-any nilpositive partner of `h`. -/
+/-- *Bijection between {lean}`Option b.dominantNeutralElements` and nilpotent orbits.* For connected
+$`G`, {name}`none` corresponds to the zero orbit and {forward_lean}`some h` corresponds to the
+nilpotent $`G(k)`-orbit of any nilpositive partner of $`h`. -/
 noncomputable def optionDominantNeutralElementsEquivNilpotentOrbit
     (b : (LieAlgebra.IsKilling.rootSystem 𝔥).Base) :
     Option b.dominantNeutralElements ≃ {O : Comodule.VectorOrbit k H 𝔤 // O.IsNilpotentAd} :=
   Equiv.ofBijective (b.optionDominantToNilpotentOrbit (H := H))
     (b.optionDominantToNilpotentOrbit_bijective (H := H))
 
-/-- `none` maps to the zero nilpotent orbit. -/
+/-- {name}`none` maps to the zero nilpotent orbit. -/
 @[simp]
 theorem optionDominantNeutralElementsEquivNilpotentOrbit_none
     (b : (LieAlgebra.IsKilling.rootSystem 𝔥).Base) :
@@ -633,7 +649,8 @@ theorem optionDominantNeutralElementsEquivNilpotentOrbit_none
       ⟨Comodule.VectorOrbit.mk 0, Comodule.VectorOrbit.isNilpotentAd_mk_zero⟩ := by
   simp [optionDominantNeutralElementsEquivNilpotentOrbit, optionDominantToNilpotentOrbit]
 
-/-- `some h` maps to the nilpotent orbit of any nilpositive partner `e` of `(h : 𝔤)`. -/
+/-- {lean}`some h` maps to the nilpotent orbit of any nilpositive partner {lean}`e` of
+$`(h : \mathfrak{g})`. -/
 theorem optionDominantNeutralElementsEquivNilpotentOrbit_some_of_isSl2Triple
     (b : (LieAlgebra.IsKilling.rootSystem 𝔥).Base) (h : b.dominantNeutralElements) {e f : 𝔤}
     (t : IsSl2Triple (h : 𝔤) e f) :
@@ -645,7 +662,7 @@ theorem optionDominantNeutralElementsEquivNilpotentOrbit_some_of_isSl2Triple
   simpa [optionDominantNeutralElementsEquivNilpotentOrbit, optionDominantToNilpotentOrbit] using
     b.dominantVectorOrbit_eq_mk (H := H) t
 
-/-- The inverse equivalence sends the zero nilpotent orbit to `none`. -/
+/-- The inverse equivalence sends the zero nilpotent orbit to {name}`none`. -/
 @[simp]
 theorem optionDominantNeutralElementsEquivNilpotentOrbit_symm_mk_zero
     (b : (LieAlgebra.IsKilling.rootSystem 𝔥).Base) :
@@ -654,8 +671,8 @@ theorem optionDominantNeutralElementsEquivNilpotentOrbit_symm_mk_zero
   (b.optionDominantNeutralElementsEquivNilpotentOrbit (H := H)).symm_apply_eq.mpr
     (b.optionDominantNeutralElementsEquivNilpotentOrbit_none (H := H)).symm
 
-/-- The inverse equivalence sends the orbit of the nilpositive element of a dominant `sl₂` triple
-`(h, e, f)` to `some ⟨h, hh⟩`. -/
+/-- The inverse equivalence sends the orbit of the nilpositive element of a dominant $`sl_2` triple
+$`(h, e, f)` to {lean}`(some ⟨h, hh⟩ : Option b.dominantNeutralElements)`. -/
 theorem optionDominantNeutralElementsEquivNilpotentOrbit_symm_mk_of_isSl2Triple
     (b : (LieAlgebra.IsKilling.rootSystem 𝔥).Base) {h : 𝔥} {e f : 𝔤}
     (t : IsSl2Triple (h : 𝔤) e f) (hh : h ∈ b.dominantNeutralElements) :
@@ -667,8 +684,8 @@ theorem optionDominantNeutralElementsEquivNilpotentOrbit_symm_mk_of_isSl2Triple
     (b.optionDominantNeutralElementsEquivNilpotentOrbit_some_of_isSl2Triple
       (H := H) ⟨h, hh⟩ t).symm
 
-/-- **The weighted Dynkin diagram of a nilpotent orbit.** Sends the zero orbit to the all-zero
-diagram `0 : b.support → Fin 3` and every nonzero nilpotent orbit to the `{0, 1, 2}` simple-root
+/-- *The weighted Dynkin diagram of a nilpotent orbit.* Sends the zero orbit to the all-zero diagram
+{lean}`0 : b.support → Fin 3` and every nonzero nilpotent orbit to the $`\{0, 1, 2\}` simple-root
 labeling of its unique dominant neutral element. -/
 noncomputable def nilpotentOrbitWeightedDynkinDiagram
     (b : (LieAlgebra.IsKilling.rootSystem 𝔥).Base)
@@ -677,7 +694,7 @@ noncomputable def nilpotentOrbitWeightedDynkinDiagram
   ((b.optionDominantNeutralElementsEquivNilpotentOrbit (H := H)).symm O).elim 0
     b.weightedDynkinDiagram
 
-/-- Unfolding lemma for `RootPairing.Base.nilpotentOrbitWeightedDynkinDiagram`. -/
+/-- Unfolding lemma for {name}`RootPairing.Base.nilpotentOrbitWeightedDynkinDiagram`. -/
 theorem nilpotentOrbitWeightedDynkinDiagram_def
     (b : (LieAlgebra.IsKilling.rootSystem 𝔥).Base)
     (O : {O : Comodule.VectorOrbit k H 𝔤 // O.IsNilpotentAd}) :
@@ -686,8 +703,9 @@ theorem nilpotentOrbitWeightedDynkinDiagram_def
         b.weightedDynkinDiagram :=
   (rfl)
 
-/-- The weighted Dynkin diagram of the orbit indexed by `x : Option b.dominantNeutralElements` is
-`0` for `none` and `b.weightedDynkinDiagram h` for `some h`. -/
+/-- The weighted Dynkin diagram of the orbit indexed by {lean}`x : Option b.dominantNeutralElements`
+is $`0` for {name}`none` and {name}`RootPairing.Base.weightedDynkinDiagram` of $`b` applied to $`h`
+for {forward_lean}`some h`. -/
 @[simp]
 theorem nilpotentOrbitWeightedDynkinDiagram_optionDominantNeutralElementsEquivNilpotentOrbit
     (b : (LieAlgebra.IsKilling.rootSystem 𝔥).Base) (x : Option b.dominantNeutralElements) :
@@ -696,7 +714,7 @@ theorem nilpotentOrbitWeightedDynkinDiagram_optionDominantNeutralElementsEquivNi
       x.elim 0 b.weightedDynkinDiagram := by
   simp [nilpotentOrbitWeightedDynkinDiagram_def]
 
-/-- The zero nilpotent orbit has the all-zero weighted Dynkin diagram `0`. -/
+/-- The zero nilpotent orbit has the all-zero weighted Dynkin diagram $`0`. -/
 @[simp]
 theorem nilpotentOrbitWeightedDynkinDiagram_mk_zero
     (b : (LieAlgebra.IsKilling.rootSystem 𝔥).Base) :
@@ -704,8 +722,8 @@ theorem nilpotentOrbitWeightedDynkinDiagram_mk_zero
         ⟨Comodule.VectorOrbit.mk 0, Comodule.VectorOrbit.isNilpotentAd_mk_zero⟩ = 0 := by
   simp [nilpotentOrbitWeightedDynkinDiagram_def]
 
-/-- On the orbit of the nilpositive element of a dominant `sl₂` triple `(h, e, f)`, the orbit-level
-weighted Dynkin diagram is `b.weightedDynkinDiagram ⟨h, hh⟩`. -/
+/-- On the orbit of the nilpositive element of a dominant $`sl_2` triple $`(h, e, f)`, the
+orbit-level weighted Dynkin diagram is {lean}`b.weightedDynkinDiagram ⟨h, hh⟩`. -/
 theorem nilpotentOrbitWeightedDynkinDiagram_mk_of_isSl2Triple
     (b : (LieAlgebra.IsKilling.rootSystem 𝔥).Base) {h : 𝔥} {e f : 𝔤}
     (t : IsSl2Triple (h : 𝔤) e f) (hh : h ∈ b.dominantNeutralElements) :
@@ -718,7 +736,7 @@ theorem nilpotentOrbitWeightedDynkinDiagram_mk_of_isSl2Triple
     b.optionDominantNeutralElementsEquivNilpotentOrbit_symm_mk_of_isSl2Triple (H := H) t hh]
   rfl
 
-/-- **Weighted Dynkin diagrams classify nilpotent orbits of a connected group.** -/
+/-- *Weighted Dynkin diagrams classify nilpotent orbits of a connected group.* -/
 theorem nilpotentOrbitWeightedDynkinDiagram_injective
     (b : (LieAlgebra.IsKilling.rootSystem 𝔥).Base) :
     Function.Injective (b.nilpotentOrbitWeightedDynkinDiagram (H := H)) := by
@@ -759,7 +777,7 @@ end RootPairing.Base
 
 namespace TauCeti.Comodule.VectorOrbit
 
-/-- **Exact count of nonzero nilpotent `G`-orbits for a connected Killing group.** -/
+/-- *Exact count of nonzero nilpotent $`G`-orbits for a connected Killing group.* -/
 theorem ncard_setOf_isNilpotentAd_and_ne_mk_zero_eq
     (b : (LieAlgebra.IsKilling.rootSystem 𝔥).Base) :
     {O : VectorOrbit k H 𝔤 | O.IsNilpotentAd ∧ O ≠ mk 0}.ncard =
@@ -767,8 +785,8 @@ theorem ncard_setOf_isNilpotentAd_and_ne_mk_zero_eq
   rw [← b.range_dominantVectorOrbit,
     Set.ncard_range_of_injective b.dominantVectorOrbit_injective, Nat.card_coe_set_eq]
 
-/-- **Exact count of nilpotent `G`-orbits for a connected Killing group.** Together with the zero
-orbit, the nilpotent `G`-orbits are in bijection with `Option b.dominantNeutralElements`. -/
+/-- *Exact count of nilpotent $`G`-orbits for a connected Killing group.* Together with the zero
+orbit, the nilpotent $`G`-orbits are in bijection with {lean}`Option b.dominantNeutralElements`. -/
 theorem ncard_setOf_isNilpotentAd_eq
     (b : (LieAlgebra.IsKilling.rootSystem 𝔥).Base) :
     {O : VectorOrbit k H 𝔤 | O.IsNilpotentAd}.ncard =

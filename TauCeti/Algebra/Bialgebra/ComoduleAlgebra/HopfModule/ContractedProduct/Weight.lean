@@ -7,35 +7,38 @@ module
 
 public import TauCeti.Algebra.Bialgebra.ComoduleAlgebra.HopfModule.ContractedProduct
 public import TauCeti.Algebra.Coalgebra.Comodule.MonoidAlgebra.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weight decomposition of a contracted product
 
-Let `G` be a group and `R` a commutative semiring. When `G` is abelian and `R` is a commutative
-ring, the group algebra `R[G]` is the coordinate ring of the diagonalizable group `D(G)`.
-The algebraic formula below holds for any group `G`.
+Let $`G` be a group and $`R` a commutative semiring. When $`G` is abelian and $`R` is a commutative
+ring, the group algebra $`R[G]` is the coordinate ring of the diagonalizable group $`D(G)`.
+The algebraic formula below holds for any group $`G`.
 
-A comodule algebra `A` and a comodule `V` over `R[G]` are the direct
-sums of their weight spaces. This file computes the contracted product `(A ⊗ V)^{co R[G]}` from the
-weight spaces: it is the direct sum of the modules `A_g ⊗ V_{g⁻¹}`, because only opposite weights
-give coinvariants.
+A comodule algebra $`A` and a comodule $`V` over $`R[G]` are the direct sums of their weight spaces.
+This file computes the contracted product $`(A \otimes V)^{co R[G]}` from the weight spaces: it is
+the direct sum of the modules $`A_g \otimes V_{g^{-1}}`, because only opposite weights give
+coinvariants.
 
-For a comodule `V` of one weight `g`, only the
-weight space `A_{g⁻¹}` of the algebra occurs.
+For a comodule $`V` of one weight $`g`, only the
+weight space $`A_{g^{-1}}` of the algebra occurs.
 
 ## Main definitions and results
 
-* `TauCeti.ComoduleAlgebra.restrictScalars_contractedProduct_eq_weightSpace_one`:
-  the contracted product is the space of weight `1` of `A ⊗ V`.
-* `TauCeti.ComoduleAlgebra.weightContractedProductEquiv`: the isomorphism
-  `⨁ g, A_g ⊗ V_{g⁻¹} ≃ (A ⊗ V)^{co R[G]}`.
-* `TauCeti.ComoduleAlgebra.restrictScalars_contractedProduct_eq_map₂_of_weightSpace_eq_top`:
-  the contracted product with a comodule of one weight `g` consists of the sums of tensors
-  `a ⊗ v` with `a` of weight `g⁻¹`.
+* {forward}`TauCeti.ComoduleAlgebra.restrictScalars_contractedProduct_eq_weightSpace_one`:
+  the contracted product is the space of weight $`1` of $`A \otimes V`.
+* {forward}`TauCeti.ComoduleAlgebra.weightContractedProductEquiv`: the isomorphism
+  $`\bigoplus g, A_g \otimes V_{g^{-1}} \simeq (A \otimes V)^{co R[G]}`.
+* {forward}`TauCeti.ComoduleAlgebra.restrictScalars_contractedProduct_eq_map₂_of_weightSpace_eq_top`:
+  the contracted product with a comodule of one weight $`g` consists of the sums of tensors
+  $`a \otimes v` with $`a` of weight $`g^{-1}`.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed. (2003), Part I, §§2.11 and 5.8.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed. (2003), Part I, §§2.11 and 5.8.
 -/
 
 public section
@@ -55,7 +58,7 @@ variable {R G A : Type*} (B V : Type*) [CommSemiring R] [Monoid G] [Semiring A] 
   [IsScalarTower R B A] [AddCommMonoid V] [Module R V] [Comodule R (MonoidAlgebra R G) V]
   (hB : ∀ b : B, algebraMap B A b ∈ coinvariants R (MonoidAlgebra R G) A)
 
-/-- The contracted product over `R[G]` is the space of weight `1` of `A ⊗ V`. -/
+/-- The contracted product over $`R[G]` is the space of weight $`1` of $`A \otimes V`. -/
 theorem restrictScalars_contractedProduct_eq_weightSpace_one :
     (contractedProduct B V hB).restrictScalars R = weightSpace R G (A ⊗[R] V) 1 := by
   ext x
@@ -71,8 +74,8 @@ variable {R G A : Type*} (B V : Type*) [CommSemiring R] [Group G] [Semiring A] [
   [IsScalarTower R B A] [AddCommMonoid V] [Module R V] [Comodule R (MonoidAlgebra R G) V]
   (hB : ∀ b : B, algebraMap B A b ∈ coinvariants R (MonoidAlgebra R G) A)
 
-/-- The contracted product over `R[G]` is the sum over `g` of the tensors `a ⊗ v` with `a` of
-weight `g` and `v` of weight `g⁻¹`. -/
+/-- The contracted product over $`R[G]` is the sum over $`g` of the tensors $`a \otimes v` with $`a`
+of weight $`g` and $`v` of weight $`g^{-1}`. -/
 theorem restrictScalars_contractedProduct_eq_iSup :
     (contractedProduct B V hB).restrictScalars R =
       ⨆ g : G, Submodule.map₂ (TensorProduct.mk R A V)
@@ -87,8 +90,8 @@ theorem tmul_mem_contractedProduct {g : G} {a : A} (ha : a ∈ weightSpace R G A
   rw [← Submodule.restrictScalars_mem R, restrictScalars_contractedProduct_eq_weightSpace_one]
   simpa only [mul_inv_cancel] using Comodule.tmul_mem_weightSpace_tensor ha hv
 
-/-- If every vector of `V` has weight `g`, then the contracted product consists of the sums of
-tensors `a ⊗ v` with `a` of weight `g⁻¹`. -/
+/-- If every vector of {lean}`V` has weight {lean}`g`, then the contracted product consists of the
+sums of tensors $`a \otimes v` with $`a` of weight $`g^{-1}`. -/
 theorem restrictScalars_contractedProduct_eq_map₂_of_weightSpace_eq_top {g : G}
     (hV : weightSpace R G V g = ⊤) :
     (contractedProduct B V hB).restrictScalars R =
@@ -140,8 +143,9 @@ private theorem weightEquivAux_symm_apply
 
 end
 
-/-- **The weight decomposition of a contracted product.** The contracted product of a comodule
-algebra `A` and a comodule `V` over `R[G]` is the direct sum of the modules `A_g ⊗ V_{g⁻¹}`. -/
+/-- *The weight decomposition of a contracted product.* The contracted product of a comodule algebra
+{lean}`A` and a comodule {lean}`V` over $`R[G]` is the direct sum of the modules
+$`A_g \otimes V_{g^{-1}}`. -/
 noncomputable def weightContractedProductEquiv :
     (⨁ g : G, weightSpace R G A g ⊗[R] weightSpace R G V g⁻¹) ≃ₗ[R] contractedProduct B V hB :=
   weightEquivAux B V hB Inv.inv (funext fun g ↦ (mul_one g⁻¹).symm)

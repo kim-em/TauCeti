@@ -9,6 +9,9 @@ public import TauCeti.Algebra.AlgebraicGroup.Center.RepresentableQuotient
 public import TauCeti.Algebra.AlgebraicGroup.Semisimple.Center.Finite
 public import TauCeti.Algebra.AlgebraicGroup.Semisimple.Isogeny.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Semisimple.Reductive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The represented center quotient of a semisimple group
@@ -16,7 +19,7 @@ public import TauCeti.Algebra.AlgebraicGroup.Semisimple.Reductive
 This file proves that the represented center-quotient projection of a semisimple group is a
 central isogeny and that its target is semisimple. The named quotient, its projection, their
 universal property, and the fppf comparison are defined for finite-type affine groups in
-`Center.RepresentableQuotient`.
+{module}`TauCeti.Algebra.AlgebraicGroup.Center.RepresentableQuotient`.
 
 For a semisimple group, the center is finite. The represented center quotient is therefore the
 target of a central isogeny and is again semisimple. Proving that its scheme-theoretic center is
@@ -24,15 +27,15 @@ trivial is a separate step toward identifying it as the adjoint form.
 
 ## Main declarations
 
-* `TauCeti.semisimpleCommHopfAlgProperty.isCentralIsogeny_centerQuotientι`: the named projection
-  is a central isogeny.
-* `TauCeti.semisimpleCommHopfAlgProperty.semisimple_centerQuotient`: the represented center
+* {forward}`TauCeti.semisimpleCommHopfAlgProperty.isCentralIsogeny_centerQuotientι`: the named
+  projection is a central isogeny.
+* {forward}`TauCeti.semisimpleCommHopfAlgProperty.semisimple_centerQuotient`: the represented center
   quotient of a semisimple group is semisimple.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§5.c and 21.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §§15–16.
+* J. S. Milne, _Algebraic Groups_ (2017), §§5.c and 21.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §§15–16.
 -/
 
 public section

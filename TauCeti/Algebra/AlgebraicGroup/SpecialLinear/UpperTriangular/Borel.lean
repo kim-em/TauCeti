@@ -10,52 +10,57 @@ public import TauCeti.Algebra.AlgebraicGroup.Borel.Over
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.UpperTriangular.Connected
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.UpperTriangular.Borel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Borel subgroups of `SLₙ`
+# Borel subgroups of $`\operatorname{SL}_n`
 
-Over an algebraically closed field, every reduced, connected, solvable closed subgroup of `SLₙ`
-is contained in a conjugate, by a rational point of `SLₙ`, of the upper-triangular subgroup. In
-Hopf coordinates containment of closed subgroups is reversed, so the conclusion reads
-`(definingHopfIdeal k n).conjugate g ≤ I`.
+Over an algebraically closed field, every reduced, connected, solvable closed subgroup of
+$`\operatorname{SL}_n` is contained in a conjugate, by a rational point of $`\operatorname{SL}_n`,
+of the upper-triangular subgroup. In Hopf coordinates containment of closed subgroups is reversed,
+so the conclusion reads $`\operatorname{conjugate}_g(\operatorname{definingHopfIdeal}(k, n)) \le I`.
 
-The proof views the subgroup inside `GLₙ`, where the Lie--Kolchin argument
-`TauCeti.GeneralLinear.exists_map_inv_mul_mul_map_mem_upperTriangularGroup` supplies a rational
-matrix `P` triangularizing the generic point of the subgroup. Rescaling one column of `P` by the
-inverse of its determinant keeps it triangularizing and makes it a rational point of `SLₙ`.
+The proof views the subgroup inside $`\operatorname{GL}_n`, where the Lie--Kolchin argument
+{name}`TauCeti.GeneralLinear.exists_map_inv_mul_mul_map_mem_upperTriangularGroup` supplies a
+rational matrix $`P` triangularizing the generic point of the subgroup. Rescaling one column of $`P`
+by the inverse of its determinant keeps it triangularizing and makes it a rational point of
+$`\operatorname{SL}_n`.
 
-The upper-triangular subgroup is smooth, geometrically connected, and has solvable geometric
-points, so it is a Borel candidate. Combined with the containment above, it is a Borel subgroup,
-the Borel subgroups of `SLₙ` over an algebraically closed field are exactly its conjugates, and
-any two of them are conjugate. Its defining ideal commutes with base change, so it is a Borel
-subgroup of `SLₙ` over every commutative ring, smooth over the base with Borel geometric fibers,
-and in particular a Borel subgroup over every field.
+The upper-triangular subgroup is smooth, geometrically connected, and has solvable geometric points,
+so it is a Borel candidate. Combined with the containment above, it is a Borel subgroup, the Borel
+subgroups of $`\operatorname{SL}_n` over an algebraically closed field are exactly its conjugates,
+and any two of them are conjugate. Its defining ideal commutes with base change, so it is a Borel
+subgroup of $`\operatorname{SL}_n` over every commutative ring, smooth over the base with Borel
+geometric fibers, and in particular a Borel subgroup over every field.
 
 ## Main declarations
 
-* `TauCeti.SpecialLinear.UpperTriangular.exists_conjugate_definingHopfIdeal_le`: a reduced,
-  connected, solvable closed subgroup of `SLₙ` is contained in a conjugate of the
+* {forward}`TauCeti.SpecialLinear.UpperTriangular.exists_conjugate_definingHopfIdeal_le`: a reduced,
+  connected, solvable closed subgroup of $`\operatorname{SL}_n` is contained in a conjugate of the
   upper-triangular subgroup.
-* `TauCeti.SpecialLinear.UpperTriangular.isBorelCandidate_definingHopfIdeal`: the
+* {forward}`TauCeti.SpecialLinear.UpperTriangular.isBorelCandidate_definingHopfIdeal`: the
   upper-triangular subgroup is smooth, geometrically connected, and geometrically solvable.
-* `TauCeti.SpecialLinear.UpperTriangular.isBorelOverAlgClosed_iff_exists_eq_conjugate`: over an
-  algebraically closed field, the Borel subgroups of `SLₙ` are exactly the conjugates of the
-  upper-triangular subgroup.
-* `TauCeti.SpecialLinear.UpperTriangular.exists_conjugate_eq_of_isBorelOverAlgClosed`: any two
-  Borel subgroups of `SLₙ` over an algebraically closed field are conjugate.
-* `TauCeti.SpecialLinear.UpperTriangular.map_baseChangeHopfIdeal_definingHopfIdeal`: the
+* {forward}`TauCeti.SpecialLinear.UpperTriangular.isBorelOverAlgClosed_iff_exists_eq_conjugate`:
+  over an algebraically closed field, the Borel subgroups of $`\operatorname{SL}_n` are exactly the
+  conjugates of the upper-triangular subgroup.
+* {forward}`TauCeti.SpecialLinear.UpperTriangular.exists_conjugate_eq_of_isBorelOverAlgClosed`: any
+  two Borel subgroups of $`\operatorname{SL}_n` over an algebraically closed field are conjugate.
+* {forward}`TauCeti.SpecialLinear.UpperTriangular.map_baseChangeHopfIdeal_definingHopfIdeal`: the
   upper-triangular ideal commutes with base change.
-* `TauCeti.SpecialLinear.UpperTriangular.isBorelOver_definingHopfIdeal`: the upper-triangular
-  subgroup is a Borel subgroup of `SLₙ` over every commutative ring.
-* `TauCeti.SpecialLinear.UpperTriangular.isBorel_definingHopfIdeal`: the upper-triangular
-  subgroup is a Borel subgroup of `SLₙ` over every field.
+* {forward}`TauCeti.SpecialLinear.UpperTriangular.isBorelOver_definingHopfIdeal`: the
+  upper-triangular subgroup is a Borel subgroup of $`\operatorname{SL}_n` over every commutative
+  ring.
+* {forward}`TauCeti.SpecialLinear.UpperTriangular.isBorel_definingHopfIdeal`: the upper-triangular
+  subgroup is a Borel subgroup of $`\operatorname{SL}_n` over every field.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), Corollary 10.5 and Theorem 11.1.
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 16.30 and Section 17.a.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), Corollary 10.5 and Theorem 11.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 16.30 and Section 17.a.
 * The argument follows the general-linear case in
-  `TauCeti.Algebra.AlgebraicGroup.GeneralLinear.UpperTriangular.Borel`.
+  {module}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.UpperTriangular.Borel`.
 -/
 
 public section
@@ -74,9 +79,9 @@ section Triangularization
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {n : ℕ}
 
-/-- **Every reduced, connected, solvable closed subgroup of `SLₙ` is contained in a conjugate of
-the upper-triangular subgroup**, over an algebraically closed field. The inequality of Hopf
-ideals reverses subgroup containment. -/
+/-- *Every reduced, connected, solvable closed subgroup of $`\operatorname{SL}_n` is contained in a
+conjugate of the upper-triangular subgroup*, over an algebraically closed field. The inequality of
+Hopf ideals reverses subgroup containment. -/
 theorem exists_conjugate_definingHopfIdeal_le
     (I : HopfIdeal k (SpecialLinear.coordinateHopfAlgebra k n))
     [IsReduced (CommHopfAlgCat.quotient (SpecialLinear.coordinateHopfAlgebra k n) I)]
@@ -128,8 +133,8 @@ section Borel
 
 variable (k : Type u) [Field k] (n : ℕ)
 
-/-- The upper-triangular subgroup of `SLₙ` is a Borel candidate over every field: it is smooth,
-geometrically connected, and geometrically solvable. -/
+/-- The upper-triangular subgroup of $`\operatorname{SL}_n` is a Borel candidate over every field:
+it is smooth, geometrically connected, and geometrically solvable. -/
 theorem isBorelCandidate_definingHopfIdeal :
     HopfIdeal.IsBorelCandidate k
       (FiniteTypeCommHopfAlgCat.of k (SpecialLinear.coordinateHopfAlgebra k n))
@@ -140,8 +145,8 @@ theorem isBorelCandidate_definingHopfIdeal :
 
 variable {k n}
 
-/-- Over an algebraically closed field, every Borel subgroup of `SLₙ` is contained in a
-conjugate of the upper-triangular subgroup. -/
+/-- Over an algebraically closed field, every Borel subgroup of $`\operatorname{SL}_n` is contained
+in a conjugate of the upper-triangular subgroup. -/
 private theorem exists_conjugate_definingHopfIdeal_le_of_isBorelOverAlgClosed [IsAlgClosed k]
     (I : HopfIdeal k (SpecialLinear.coordinateHopfAlgebra k n))
     (hI : HopfIdeal.IsBorelOverAlgClosed k
@@ -155,8 +160,8 @@ private theorem exists_conjugate_definingHopfIdeal_le_of_isBorelOverAlgClosed [I
     hIcandidate.geometricallySolvable
 
 variable (k n) in
-/-- **The upper-triangular subgroup of `SLₙ` is a Borel subgroup over an algebraically closed
-field**: it is maximal among smooth, connected, solvable closed subgroups. -/
+/-- *The upper-triangular subgroup of $`\operatorname{SL}_n` is a Borel subgroup over an
+algebraically closed field*: it is maximal among smooth, connected, solvable closed subgroups. -/
 theorem isBorelOverAlgClosed_definingHopfIdeal [IsAlgClosed k] :
     HopfIdeal.IsBorelOverAlgClosed k
       (FiniteTypeCommHopfAlgCat.of k (SpecialLinear.coordinateHopfAlgebra k n))
@@ -165,9 +170,9 @@ theorem isBorelOverAlgClosed_definingHopfIdeal [IsAlgClosed k] :
     (isBorelCandidate_definingHopfIdeal k n)
     exists_conjugate_definingHopfIdeal_le_of_isBorelOverAlgClosed
 
-/-- **The Borel subgroups of `SLₙ` over an algebraically closed field are exactly the conjugates
-of the upper-triangular subgroup.** The equality is an equality of defining Hopf ideals, hence of
-closed subgroup schemes, rather than only of their rational points. -/
+/-- *The Borel subgroups of $`\operatorname{SL}_n` over an algebraically closed field are exactly
+the conjugates of the upper-triangular subgroup.* The equality is an equality of defining Hopf
+ideals, hence of closed subgroup schemes, rather than only of their rational points. -/
 theorem isBorelOverAlgClosed_iff_exists_eq_conjugate [IsAlgClosed k]
     (I : HopfIdeal k (SpecialLinear.coordinateHopfAlgebra k n)) :
     HopfIdeal.IsBorelOverAlgClosed k
@@ -178,8 +183,8 @@ theorem isBorelOverAlgClosed_iff_exists_eq_conjugate [IsAlgClosed k]
     (isBorelCandidate_definingHopfIdeal k n)
     exists_conjugate_definingHopfIdeal_le_of_isBorelOverAlgClosed I
 
-/-- **Any two Borel subgroups of `SLₙ` over an algebraically closed field are conjugate** by a
-rational point of `SLₙ`. -/
+/-- *Any two Borel subgroups of $`\operatorname{SL}_n` over an algebraically closed field are
+conjugate* by a rational point of $`\operatorname{SL}_n`. -/
 theorem exists_conjugate_eq_of_isBorelOverAlgClosed
     {I J : HopfIdeal k (SpecialLinear.coordinateHopfAlgebra k n)}
     (hI : HopfIdeal.IsBorelOverAlgClosed k
@@ -241,9 +246,9 @@ theorem map_baseChangeHopfIdeal_definingHopfIdeal :
 end BaseChange
 
 variable (R : Type u) [CommRing R] (n : ℕ) in
-/-- **The upper-triangular subgroup of `SLₙ` is a Borel subgroup over every commutative ring**:
-it is smooth over the base, and on every geometric fiber it is the upper-triangular Borel
-subgroup of `SLₙ`. -/
+/-- *The upper-triangular subgroup of $`\operatorname{SL}_n` is a Borel subgroup over every
+commutative ring*: it is smooth over the base, and on every geometric fiber it is the
+upper-triangular Borel subgroup of $`\operatorname{SL}_n`. -/
 theorem isBorelOver_definingHopfIdeal :
     HopfIdeal.IsBorelOver R (SpecialLinear.coordinateHopfAlgebra R n) (definingHopfIdeal R n) := by
   refine HopfIdeal.IsBorelOver.mk inferInstance fun k _ _ _ ↦ ?_
@@ -256,8 +261,8 @@ theorem isBorelOver_definingHopfIdeal :
     (isBorelOverAlgClosed_definingHopfIdeal k n)
 
 variable (k : Type u) [Field k] (n : ℕ) in
-/-- **The upper-triangular subgroup of `SLₙ` is a Borel subgroup over every field.** Its base
-change to an algebraic closure is smooth, connected, solvable, and maximal among closed
+/-- *The upper-triangular subgroup of $`\operatorname{SL}_n` is a Borel subgroup over every field.*
+Its base change to an algebraic closure is smooth, connected, solvable, and maximal among closed
 subgroups with those properties. -/
 theorem isBorel_definingHopfIdeal :
     HopfIdeal.IsBorel k (SpecialLinear.coordinateHopfAlgebra k n) (definingHopfIdeal k n) :=

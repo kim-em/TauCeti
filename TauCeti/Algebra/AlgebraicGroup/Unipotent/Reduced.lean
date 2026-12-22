@@ -11,34 +11,39 @@ import TauCeti.Algebra.AlgebraicGroup.Representation.UnipotentPoint.Naturality
 import TauCeti.Algebra.Coalgebra.Comodule.Character
 import TauCeti.RingTheory.FiniteType.PointSeparation
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unipotence over reduced Hopf algebras
 
-An injective morphism `H ⟶ K` of coordinate Hopf algebras represents a schematically dense
-homomorphism `Spec K ⟶ Spec H`. When `K` is reduced and finite type, its geometric points separate
-elements. Applying this to the coefficients of the characteristic polynomial of every
-representation shows that geometric unipotence descends from `K` to `H`.
+An injective morphism $`H \longrightarrow K` of coordinate Hopf algebras represents a schematically
+dense homomorphism $`\operatorname{Spec} K \longrightarrow \operatorname{Spec} H`. When $`K` is
+reduced and finite type, its geometric points separate elements. Applying this to the coefficients
+of the characteristic polynomial of every representation shows that geometric unipotence descends
+from $`K` to $`H`.
 
 The same universal characteristic-polynomial identity also shows that every point valued in any
 commutative algebra over the ground field is unipotent.
 
 ## Main declarations
 
-* `TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty.of_injective_of_reduced`: geometric
-  unipotence descends along an injective coordinate morphism with reduced finite-type codomain.
-* `TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty.isUnipotentPoint`: geometric
+* {forward}`TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty.of_injective_of_reduced`:
+  geometric unipotence descends along an injective coordinate morphism with reduced finite-type
+  codomain.
+* {forward}`TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty.isUnipotentPoint`: geometric
   unipotence can be evaluated in any commutative algebra.
-* `TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty.iff_forall_isUnipotentPoint`:
+* {forward}`TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty.iff_forall_isUnipotentPoint`:
   geometric unipotence can be characterized over any algebraically closed extension.
-* `TauCeti.smoothUnipotentCommHopfAlgProperty.isUnipotentPoint`: the smooth finite-type
+* {forward}`TauCeti.smoothUnipotentCommHopfAlgProperty.isUnipotentPoint`: the smooth finite-type
   specialization, where reducedness follows from smoothness.
-* `TauCeti.smoothUnipotentCommHopfAlgProperty.iff_smooth_and_forall_isUnipotentPoint`:
+* {forward}`TauCeti.smoothUnipotentCommHopfAlgProperty.iff_smooth_and_forall_isUnipotentPoint`:
   the corresponding characterization for smooth unipotence.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, Proposition 14.4, for the unipotent-radical application.
+* A. Borel, _Linear Algebraic Groups_, Proposition 14.4, for the unipotent-radical application.
 
 This supplies the reduced-source descent input for the unipotent radical.
 -/
@@ -60,7 +65,7 @@ variable {H K : _root_.CommHopfAlgCat.{v} k}
 attribute [local instance 1100] Module.Free.of_divisionRing
 
 /-- For a geometrically unipotent reduced finite-type Hopf algebra, the characteristic polynomial
-of every universal coefficient matrix is a power of `X - 1`. -/
+of every universal coefficient matrix is a power of $`X - 1`. -/
 theorem coefficientMatrix_charpoly_eq
     {A : _root_.CommHopfAlgCat.{v} k} [Algebra.FiniteType k A] [IsReduced A]
     (hA : geometricallyUnipotentPointsCommHopfAlgProperty k A)
@@ -132,12 +137,12 @@ theorem iff_forall_isUnipotentPoint
 /-- Geometric unipotence descends along an injective morphism of coordinate Hopf algebras whose
 codomain is reduced and finite type.
 
-Contravariantly, the morphism represents a schematically dense homomorphism from `Spec K` to
-`Spec H`. For a finite-dimensional `H`-comodule, every geometric point of `Spec K` makes the
-characteristic polynomial of the restricted action equal to `(X - 1) ^ n`. Point separation in
-the reduced algebra `K` gives the same identity for the universal coefficient matrix. Injectivity
-then reflects it to `H`, where evaluation proves that every geometric point of `Spec H` acts
-unipotently. -/
+Contravariantly, the morphism represents a schematically dense homomorphism from
+$`\operatorname{Spec} K` to $`\operatorname{Spec} H`. For a finite-dimensional {lean}`H`-comodule,
+every geometric point of $`\operatorname{Spec} K` makes the characteristic polynomial of the
+restricted action equal to $`(X - 1)^n`. Point separation in the reduced algebra {lean}`K` gives the
+same identity for the universal coefficient matrix. Injectivity then reflects it to {lean}`H`, where
+evaluation proves that every geometric point of $`\operatorname{Spec} H` acts unipotently. -/
 theorem of_injective_of_reduced (f : H ⟶ K) (hf : Function.Injective f.hom)
     [Algebra.FiniteType k K] [IsReduced K]
     (hK : geometricallyUnipotentPointsCommHopfAlgProperty k K) :

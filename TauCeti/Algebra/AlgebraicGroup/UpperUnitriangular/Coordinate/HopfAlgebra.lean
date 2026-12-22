@@ -8,26 +8,29 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.FiniteType.CommHopfAlgCat
 public import TauCeti.Algebra.AlgebraicGroup.UpperUnitriangular.Coordinate.Bialgebra
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperUnitriangular.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The upper-unitriangular coordinate Hopf algebra
 
-For a commutative ring `R`, inversion of the generic upper-unitriangular matrix equips its
+For a commutative ring $`R`, inversion of the generic upper-unitriangular matrix equips its
 coordinate bialgebra with an antipode. This file packages that structure as a commutative Hopf
 algebra and records that its polynomial coordinate ring is of finite type.
 
 ## Main declarations
 
-* `TauCeti.UpperUnitriangular.antipode`: inverse-matrix evaluation on the coordinate ring.
-* `TauCeti.UpperUnitriangular.coordinateHopfAlgebra`: its bundled commutative Hopf algebra.
-* `TauCeti.UpperUnitriangular.finiteTypeCoordinateHopfAlgebra`: its finite-type package.
+* {forward}`TauCeti.UpperUnitriangular.antipode`: inverse-matrix evaluation on the coordinate ring.
+* {forward}`TauCeti.UpperUnitriangular.coordinateHopfAlgebra`: its bundled commutative Hopf algebra.
+* {forward}`TauCeti.UpperUnitriangular.finiteTypeCoordinateHopfAlgebra`: its finite-type package.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, Section 2.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, Section 2.4.
 
-The layout follows `TauCeti.GeneralLinear` in `GeneralLinear.Coordinate.HopfAlgebra`.
+The layout follows the namespace TauCeti.GeneralLinear in GeneralLinear.Coordinate.HopfAlgebra.
 -/
 
 public section
@@ -51,7 +54,7 @@ private noncomputable def bialgebra : Bialgebra R (CoordinateRing R m) :=
   Bialgebra.ofAlgHom (comul R m) (counit R m)
     (comul_coassoc R m) (comul_rTensor_counit R m) (comul_lTensor_counit R m)
 
-/-- Inverse-matrix antipode on the coordinate ring of `U_m`. -/
+/-- Inverse-matrix antipode on the coordinate ring of $`U_m`. -/
 noncomputable def antipode : CoordinateRing R m →ₐ[R] CoordinateRing R m :=
   let h := isUpperUnitriangular_genericMatrix R m
   MvPolynomial.aeval fun ij : Index m =>
@@ -116,15 +119,15 @@ private theorem mul_antipode_lTensor_comul :
 /-- The Hopf-algebra structure dual to the upper-unitriangular group law.
 
 This is intentionally a named value, not an instance. Callers that need typeclass-selected Hopf
-operations should use `coordinateHopfAlgebra`, or install this value in a deliberately local
-scope. -/
+operations should use {forward}`coordinateHopfAlgebra`, or install this value in a deliberately
+local scope. -/
 @[instance_reducible]
 private noncomputable def hopfAlgebra : HopfAlgebra R (CoordinateRing R m) := by
   letI : Bialgebra R (CoordinateRing R m) := bialgebra R m
   exact HopfAlgebra.ofAlgHom (antipode R m)
     (mul_antipode_rTensor_comul R m) (mul_antipode_lTensor_comul R m)
 
-/-- Selecting `hopfAlgebra R m` makes its comultiplication the explicit map `comul R m`.
+/-- Selecting {lean}`hopfAlgebra R m` makes its comultiplication the explicit map {lean}`comul R m`.
 The equality is heterogeneous because opacity hides the stored module structure. -/
 private theorem hopfAlgebra_comul :
     HEq (letI : Module R (CoordinateRing R m) := (hopfAlgebra R m).toAlgebra.toModule
@@ -132,7 +135,7 @@ private theorem hopfAlgebra_comul :
       Coalgebra.comul (R := R) (A := CoordinateRing R m)) (comul R m).toLinearMap :=
   heq_of_eq rfl
 
-/-- Selecting `hopfAlgebra R m` makes its counit the explicit map `counit R m`.
+/-- Selecting {lean}`hopfAlgebra R m` makes its counit the explicit map {lean}`counit R m`.
 The equality is heterogeneous because opacity hides the stored module structure. -/
 private theorem hopfAlgebra_counit :
     HEq (letI : Module R (CoordinateRing R m) := (hopfAlgebra R m).toAlgebra.toModule
@@ -140,7 +143,7 @@ private theorem hopfAlgebra_counit :
       Coalgebra.counit (R := R) (A := CoordinateRing R m)) (counit R m).toLinearMap :=
   heq_of_eq rfl
 
-/-- Selecting `hopfAlgebra R m` makes its antipode inverse-matrix evaluation.
+/-- Selecting {lean}`hopfAlgebra R m` makes its antipode inverse-matrix evaluation.
 The equality is heterogeneous because opacity hides the stored module structure. -/
 private theorem hopfAlgebra_antipode :
     HEq (letI : Module R (CoordinateRing R m) := (hopfAlgebra R m).toAlgebra.toModule
@@ -159,9 +162,9 @@ noncomputable def coordinateHopfAlgebraAlgEquiv :
   letI : HopfAlgebra R (CoordinateRing R m) := hopfAlgebra R m
   exact AlgEquiv.refl
 
-/-- Mathlib has no `CommHopfAlgCat.of_comul` lemma exposing the comultiplication stored by
-`CommHopfAlgCat.of`. This bridge crosses that bundled carrier and its identity algebra
-equivalence; after those reductions, transport is `Algebra.TensorProduct.map_id`. -/
+/-- Mathlib has no lemma exposing the comultiplication stored by {name}`CommHopfAlgCat.of`.
+This bridge crosses that bundled carrier and its identity algebra equivalence; after
+those reductions, transport is {name}`Algebra.TensorProduct.map_id`. -/
 private theorem coordinateHopfAlgebra_comul_transport (x : CoordinateRing R m) :
     Coalgebra.comul (R := R) (A := coordinateHopfAlgebra R m)
         (coordinateHopfAlgebraAlgEquiv R m x) =
@@ -175,16 +178,17 @@ private theorem coordinateHopfAlgebra_comul_transport (x : CoordinateRing R m) :
   rw [Algebra.TensorProduct.map_id]
   rfl
 
-/-- This bridge exposes the counit stored by `CommHopfAlgCat.of` across the bundled carrier and
-its identity algebra equivalence. -/
+/-- This bridge exposes the counit stored by {name}`CommHopfAlgCat.of` across the bundled carrier
+and its identity algebra equivalence. -/
 private theorem coordinateHopfAlgebra_counit_transport (x : CoordinateRing R m) :
     Coalgebra.counit (R := R) (A := coordinateHopfAlgebra R m)
         (coordinateHopfAlgebraAlgEquiv R m x) =
       (hopfAlgebra R m).toCoalgebra.toCoalgebraStruct.counit x := by
   rfl
 
-/-- Mathlib has no lemma exposing the antipode stored by `CommHopfAlgCat.of`. This bridge crosses
-the bundled carrier and its identity algebra equivalence while selecting the stored dictionaries. -/
+/-- Mathlib has no lemma exposing the antipode stored by {name}`CommHopfAlgCat.of`. This bridge
+crosses the bundled carrier and its identity algebra equivalence while selecting the stored
+dictionaries. -/
 private theorem coordinateHopfAlgebra_antipode_transport (x : CoordinateRing R m) :
     HopfAlgebra.antipode R (A := coordinateHopfAlgebra R m)
         (coordinateHopfAlgebraAlgEquiv R m x) =
@@ -278,13 +282,13 @@ theorem coordinateHopfAlgebra_antipode_genericMatrix_apply (i j : m) :
         ((genericMatrix R m)⁻¹ i j) := by
   rw [coordinateHopfAlgebra_antipode_apply, antipode_genericMatrix_apply]
 
-/-- `coordinateHopfAlgebra` bundled as a finite-type commutative Hopf algebra, using that its
-polynomial coordinate ring is a finitely generated `R`-algebra. -/
+/-- {name}`coordinateHopfAlgebra` bundled as a finite-type commutative Hopf algebra, using that its
+polynomial coordinate ring is a finitely generated {lean}`R`-algebra. -/
 noncomputable def finiteTypeCoordinateHopfAlgebra : FiniteTypeCommHopfAlgCat R :=
   letI : HopfAlgebra R (CoordinateRing R m) := hopfAlgebra R m
   FiniteTypeCommHopfAlgCat.of R (CoordinateRing R m)
 
-/-- The underlying Hopf algebra of the finite-type package is `coordinateHopfAlgebra`. -/
+/-- The underlying Hopf algebra of the finite-type package is {name}`coordinateHopfAlgebra`. -/
 @[simp]
 theorem finiteTypeCoordinateHopfAlgebra_obj :
     (finiteTypeCoordinateHopfAlgebra R m).obj = coordinateHopfAlgebra R m :=

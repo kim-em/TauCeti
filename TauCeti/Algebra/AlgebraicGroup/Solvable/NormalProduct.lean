@@ -11,13 +11,17 @@ public import TauCeti.Algebra.AlgebraicGroup.Smooth.CommHopfAlgCat
 import TauCeti.Algebra.AlgebraicGroup.Solvable.Reduced
 import TauCeti.Algebra.AlgebraicGroup.Solvable.SemidirectProduct
 import TauCeti.Algebra.AlgebraicGroup.Smooth.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solvability of normal products
 
-Let `I` and `J` cut out smooth solvable closed subgroups of an affine group, with
-`I` normal. Multiplication is a homomorphism from their conjugation semidirect product into the
-ambient group, and `CommHopfAlgCat.productOfNormal` is its scheme-theoretic image.
+Let $`I` and $`J` cut out smooth solvable closed subgroups of an affine group, with $`I` normal.
+Multiplication is a homomorphism from their conjugation semidirect product into the ambient group,
+and {name (full := TauCeti.CommHopfAlgCat.productOfNormal)}`CommHopfAlgCat.productOfNormal` is its
+scheme-theoretic image.
 
 The semidirect-product source is smooth and has solvable geometric points. Its coordinate map
 from the multiplication image is injective, so solvability descends by the derived-word identity
@@ -26,13 +30,13 @@ source-to-image morphism is needed.
 
 ## Main declaration
 
-* `TauCeti.geometricallySolvablePointsCommHopfAlgProperty.productOfNormal`: the multiplication
-  image of two smooth solvable subgroups has solvable geometric points.
+* {forward}`TauCeti.geometricallySolvablePointsCommHopfAlgProperty.productOfNormal`: the
+  multiplication image of two smooth solvable subgroups has solvable geometric points.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 6.42 and Sections 5.a, 6.a.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 6.42 and Sections 5.a, 6.a.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
 
 This supplies the geometric-solvability part of binary-product closure for connected normal
 smooth solvable closed subgroups.

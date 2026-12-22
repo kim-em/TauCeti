@@ -10,6 +10,9 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Conjugation
 public import TauCeti.Algebra.AlgebraicGroup.Torus.AlgebraicallyClosed
 public import TauCeti.Algebra.AlgebraicGroup.Torus.Maximal
 import TauCeti.Algebra.AlgebraicGroup.Torus.Characterization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation of maximal tori
@@ -24,17 +27,18 @@ matrix groups only need to supply that group-specific input.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.IsMaximalTorus.conjugate`: the conjugate of a maximal torus is maximal.
-* `TauCeti.HopfIdeal.isMaximalTorus_conjugate_iff`: maximal-torus status is invariant under
+* {forward}`TauCeti.HopfIdeal.IsMaximalTorus.conjugate`: the conjugate of a maximal torus is
+  maximal.
+* {forward}`TauCeti.HopfIdeal.isMaximalTorus_conjugate_iff`: maximal-torus status is invariant under
   conjugation.
-* `TauCeti.HopfIdeal.exists_eq_conjugate_of_isMaximalTorus_of_split`: a split maximal torus is
-  conjugate to a distinguished maximal torus whenever diagonalizable subgroups can be conjugated
+* {forward}`TauCeti.HopfIdeal.exists_eq_conjugate_of_isMaximalTorus_of_split`: a split maximal torus
+  is conjugate to a distinguished maximal torus whenever diagonalizable subgroups can be conjugated
   into it.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Section 17.a.
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), Section 11.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Section 17.a.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), Section 11.1.
 -/
 
 public section
@@ -57,8 +61,8 @@ theorem IsMaximalTorus.conjugate {I : HopfIdeal k H}
 
 /-- Maximal-torus status is invariant under conjugation by a rational point.
 
-This is not a `simp` lemma: `isMaximalTorus_iff` unfolds `IsMaximalTorus` on the left-hand
-side, so the statement is never in `simp`-normal form. -/
+This is not a {tactic}`simp` lemma: {name}`isMaximalTorus_iff` unfolds {name}`IsMaximalTorus` on the
+left-hand side, so the statement is never in {tactic}`simp`-normal form. -/
 theorem isMaximalTorus_conjugate_iff
     (I : HopfIdeal k H) (g : WithConv (H →ₐ[k] k)) :
     IsMaximalTorus k (_root_.CommHopfAlgCat.of k H) (I.conjugate g) ↔

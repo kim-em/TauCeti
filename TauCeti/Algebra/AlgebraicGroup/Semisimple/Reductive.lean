@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Reductive.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Semisimple.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Solvable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semisimple affine groups are reductive
@@ -18,15 +21,15 @@ normal-subgroup condition for reductivity.
 
 ## Main declaration
 
-* `TauCeti.semisimpleCommHopfAlgProperty.reductive`: every semisimple finite-type commutative Hopf
-  algebra is reductive.
-* `TauCeti.semisimpleToReductiveCommHopfAlgFunctor`: the resulting fully faithful inclusion of
-  semisimple coordinate Hopf algebras into reductive ones.
+* {forward}`TauCeti.semisimpleCommHopfAlgProperty.reductive`: every semisimple finite-type
+  commutative Hopf algebra is reductive.
+* {forward}`TauCeti.semisimpleToReductiveCommHopfAlgFunctor`: the resulting fully faithful inclusion
+  of semisimple coordinate Hopf algebras into reductive ones.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Section 21.
-* T. A. Springer, *Linear Algebraic Groups*, Chapter 8.
+* J. S. Milne, _Algebraic Groups_ (2017), Section 21.
+* T. A. Springer, _Linear Algebraic Groups_, Chapter 8.
 -/
 
 public section

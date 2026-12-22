@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.HopfAlgebra.GroupLike
 public import TauCeti.Algebra.Bialgebra.GroupLike.Evaluation
 public import TauCeti.Algebra.MonoidAlgebra.Torsion
 import TauCeti.RingTheory.Spectrum.Prime.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsion in groups of group-like elements
@@ -25,18 +28,18 @@ through the counit.
 
 ## Main declarations
 
-* `TauCeti.isMulTorsionFree_groupLike_of_isReduced_of_connectedSpace`: group-like elements of a
-  reduced Hopf algebra with connected spectrum form a torsion-free group.
-* `IsGroupLikeElem.eq_one_of_pow_eq_one`: the elementwise form.
-* `BialgHom.monoidAlgebra_single_eq_one`: a bialgebra homomorphism kills torsion basis
+* {forward}`TauCeti.isMulTorsionFree_groupLike_of_isReduced_of_connectedSpace`: group-like elements
+  of a reduced Hopf algebra with connected spectrum form a torsion-free group.
+* {forward}`IsGroupLikeElem.eq_one_of_pow_eq_one`: the elementwise form.
+* {forward}`BialgHom.monoidAlgebra_single_eq_one`: a bialgebra homomorphism kills torsion basis
   elements.
-* `BialgHom.monoidAlgebra_eq_algebraMap_counit`: a bialgebra homomorphism from the group
+* {forward}`BialgHom.monoidAlgebra_eq_algebraMap_counit`: a bialgebra homomorphism from the group
   algebra of a torsion group factors through the counit.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Definitions 12.14 and 12.17.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 2.
+* J. S. Milne, _Algebraic Groups_ (2017), Definitions 12.14 and 12.17.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 2.
 -/
 
 public section
@@ -47,8 +50,8 @@ universe u v w
 
 variable (k : Type u) [Field k] (H : Type v) [CommRing H] [HopfAlgebra k H]
 
-/-- **The group-like elements of a reduced Hopf algebra with connected spectrum form a
-torsion-free group.** -/
+/-- *The group-like elements of a reduced Hopf algebra with connected spectrum form a
+torsion-free group.* -/
 theorem isMulTorsionFree_groupLike_of_isReduced_of_connectedSpace
     [IsReduced H] [ConnectedSpace (PrimeSpectrum H)] :
     IsMulTorsionFree (GroupLike k H) := by
@@ -76,8 +79,8 @@ theorem _root_.IsGroupLikeElem.eq_one_of_pow_eq_one
     simpa using hpow
   exact congrArg GroupLike.val ((pow_eq_one_iff.mp hg).resolve_right hn)
 
-/-- **A bialgebra homomorphism into a reduced Hopf algebra with connected spectrum kills every
-torsion basis element of a group algebra.** -/
+/-- *A bialgebra homomorphism into a reduced Hopf algebra with connected spectrum kills every
+torsion basis element of a group algebra.* -/
 @[simp]
 theorem _root_.BialgHom.monoidAlgebra_single_eq_one
     [IsReduced H] [ConnectedSpace (PrimeSpectrum H)]
@@ -88,8 +91,8 @@ theorem _root_.BialgHom.monoidAlgebra_single_eq_one
   rw [← map_pow, MonoidAlgebra.single_pow, one_pow, pow_orderOf_eq_one,
     ← MonoidAlgebra.one_def, map_one]
 
-/-- **A bialgebra homomorphism from the group algebra of a torsion group into a reduced Hopf
-algebra with connected spectrum factors through the counit.** -/
+/-- *A bialgebra homomorphism from the group algebra of a torsion group into a reduced Hopf
+algebra with connected spectrum factors through the counit.* -/
 theorem _root_.BialgHom.monoidAlgebra_eq_algebraMap_counit
     [IsReduced H] [ConnectedSpace (PrimeSpectrum H)]
     {M : Type w} [Monoid M] (f : MonoidAlgebra k M →ₐc[k] H) (hM : IsMulTorsion M) :

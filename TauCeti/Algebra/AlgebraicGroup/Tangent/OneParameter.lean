@@ -11,6 +11,8 @@ public import TauCeti.RingTheory.Derivation.Flow
 import TauCeti.Algebra.Polynomial.Bivariate.Basic
 import TauCeti.Data.Nat.Choose.Cast
 
+set_option doc.verso true
+
 /-!
 # One-parameter subgroups from locally nilpotent invariant vector fields
 
@@ -25,11 +27,11 @@ algebraic one-parameter subgroup, rather than just a homomorphism on field-value
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 10 and 14.
-* G. Freudenburg, *Algebraic Theory of Locally Nilpotent Derivations*, Chapter 1.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 10 and 14.
+* G. Freudenburg, _Algebraic Theory of Locally Nilpotent Derivations_, Chapter 1.
 
-The construction uses `TauCeti.Bialgebra.expPoint` and
-`Derivation.taylorExpPolynomial`.
+The construction uses {name}`TauCeti.Bialgebra.expPoint` and
+{name}`Derivation.taylorExpPolynomial`.
 -/
 
 public section
@@ -152,8 +154,8 @@ theorem aeval_one_comp_expPointPolynomial :
   apply WithConv.toConv_injective
   simpa only [expPointAt_def] using expPointAt_one d hd
 
-/-- Evaluating the exponential curve at a base-ring scalar `t : R` agrees with the exponential
-point of the rescaled tangent vector `t • d`. -/
+/-- Evaluating the exponential curve at a base-ring scalar $`t : R` agrees with the exponential
+point of the rescaled tangent vector $`t \cdot d`. -/
 theorem expPointAt_eq_toConv_expPoint (t : R) :
     expPointAt d hd t =
       WithConv.toConv (expPoint (t • d)

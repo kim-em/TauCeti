@@ -10,33 +10,36 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.SmoothConnected
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Basic
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Lift
 public import TauCeti.RingTheory.Smooth.GeometricallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of the special linear group
 
-The coordinate algebra of `SLₙ` is smooth over every commutative ring. The proof uses the
-infinitesimal lifting criterion for formal smoothness. Under the algebra-valued-points
+The coordinate algebra of $`\operatorname{SL}_n` is smooth over every commutative ring. The proof
+uses the infinitesimal lifting criterion for formal smoothness. Under the algebra-valued-points
 equivalence, lifting a coordinate-algebra map through a square-zero quotient is exactly lifting a
-special-linear matrix; `Matrix.SpecialLinearGroup.map_surjective` supplies that lift, since the
-quotient map by a nilpotent ideal reflects units. Finite
-presentation is inherited from the determinant localization presenting `GLₙ` and the principal
-determinant-one quotient presenting `SLₙ`.
+special-linear matrix; {name}`Matrix.SpecialLinearGroup.map_surjective` supplies that lift, since
+the quotient map by a nilpotent ideal reflects units. Finite presentation is inherited from the
+determinant localization presenting $`\operatorname{GL}_n` and the principal determinant-one
+quotient presenting $`\operatorname{SL}_n`.
 
 The result is valid in every natural rank, including rank zero, over bases with zero divisors and
 in every characteristic.
 
 ## Main declarations
 
-* `TauCeti.SpecialLinear.instSmoothCoordinateHopfAlgebra`: the coordinate algebra of `SLₙ` is
-  smooth.
-* `TauCeti.SpecialLinear.smoothCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra`: the same
-  result stated for the finite-type commutative Hopf algebra.
-* `TauCeti.SpecialLinear.instIsReducedCoordinateHopfAlgebra`: over a reduced ring, the coordinate
-  algebra of `SLₙ` is reduced.
+* {forward}`TauCeti.SpecialLinear.instSmoothCoordinateHopfAlgebra`: the coordinate algebra of
+  $`\operatorname{SL}_n` is smooth.
+* {forward}`TauCeti.SpecialLinear.smoothCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra`: the
+  same result stated for the finite-type commutative Hopf algebra.
+* {forward}`TauCeti.SpecialLinear.instIsReducedCoordinateHopfAlgebra`: over a reduced ring, the
+  coordinate algebra of $`\operatorname{SL}_n` is reduced.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 2.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 2.
 * The Stacks Project, Tag 00TI (formal smoothness), and Tags 00T2 and 00TN (equivalent notions of
   smooth algebras).
 -/
@@ -80,7 +83,7 @@ private instance instFormallySmoothCoordinateHopfAlgebra :
   rw [hq]
   exact ht
 
-/-- The coordinate algebra of `SLₙ` is smooth over every commutative ring. -/
+/-- The coordinate algebra of $`\operatorname{SL}_n` is smooth over every commutative ring. -/
 instance instSmoothCoordinateHopfAlgebra :
     Algebra.Smooth R (coordinateHopfAlgebra R n) := by
   have hfg : (definingHopfIdeal R n).toIdeal.FG := by
@@ -90,13 +93,14 @@ instance instSmoothCoordinateHopfAlgebra :
     Algebra.FinitePresentation.quotient hfg
   exact ⟨inferInstance, inferInstance⟩
 
-/-- The coordinate algebra of `SLₙ` over a reduced commutative ring is reduced, since it is
-smooth. -/
+/-- The coordinate algebra of $`\operatorname{SL}_n` over a reduced commutative ring is reduced,
+since it is smooth. -/
 instance instIsReducedCoordinateHopfAlgebra [IsReduced R] :
     IsReduced (coordinateHopfAlgebra R n) :=
   isReduced_of_smooth R _
 
-/-- The finite-type commutative Hopf algebra representing `SLₙ` has smooth coordinate ring. -/
+/-- The finite-type commutative Hopf algebra representing $`\operatorname{SL}_n` has smooth
+coordinate ring. -/
 theorem smoothCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra :
     smoothCommHopfAlgProperty R (finiteTypeCoordinateHopfAlgebra R n).obj := by
   rw [smoothCommHopfAlgProperty_iff, finiteTypeCoordinateHopfAlgebra_obj]

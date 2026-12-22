@@ -15,62 +15,69 @@ import TauCeti.Algebra.AlgebraicGroup.Tangent.Dimension
 import TauCeti.Algebra.AlgebraicGroup.Tangent.FiniteType
 import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Product
 import TauCeti.LinearAlgebra.TensorProduct.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stabilizer of a vector in a representation
 
-Let `H` be a commutative Hopf algebra over a field `k` and `M` a right `H`-comodule, that is, a
-representation of the affine group `G = Spec H`. A vector `v ∈ M` has a stabilizer: the closed
-subgroup of `G` whose points fix `v`. In coordinates it is cut out by the equations
-`c(φ, v) = φ(v)` for the matrix coefficients of `v`, with `φ` running over the functionals on `M`.
+Let $`H` be a commutative Hopf algebra over a field $`k` and $`M` a right $`H`-comodule, that is, a
+representation of the affine group $`G = \operatorname{Spec} H`. A vector $`v \in M` has a
+stabilizer: the closed subgroup of $`G` whose points fix $`v`. In coordinates it is cut out by the
+equations $`c(\varphi, v) = \varphi(v)` for the matrix coefficients of $`v`, with $`\varphi` running
+over the functionals on $`M`.
 
-The construction reduces to the stabilizer of a subspace. In `M × k`, with `k` the trivial
-representation, a point fixes `v` exactly when it carries the line through `(v, 1)` onto itself,
+The construction reduces to the stabilizer of a subspace. In $`M \times k`, with $`k` the trivial
+representation, a point fixes $`v` exactly when it carries the line through $`(v, 1)` onto itself,
 because it cannot rescale the second coordinate. This file takes the stabilizer Hopf ideal of that
 line and characterizes it intrinsically.
 
-* Its points with values in any commutative `k`-algebra `A` are the points fixing `1 ⊗ v` in
-  `A ⊗ M`. Its rational points are those fixing `v`. Nilpotent values of `A` are allowed, so this
-  is the scheme-theoretic stabilizer.
-* It is the smallest Hopf ideal containing the elements `c(φ, v) - φ(v)`.
-* It is zero, so the stabilizer is all of `G`, exactly when `v` is a fixed vector.
-* Its Lie algebra consists of the tangent vectors whose differentiated action kills `v`.
+* Its points with values in any commutative $`k`-algebra $`A` are the points fixing $`1 \otimes v`
+  in $`A \otimes M`. Its rational points are those fixing $`v`. Nilpotent values of $`A` are
+  allowed, so this is the scheme-theoretic stabilizer.
+* It is the smallest Hopf ideal containing the elements $`c(\varphi, v) - \varphi(v)`.
+* It is zero, so the stabilizer is all of $`G`, exactly when $`v` is a fixed vector.
+* Its Lie algebra consists of the tangent vectors whose differentiated action kills $`v`.
 * Over a field of characteristic zero it is smooth, by Cartier's theorem, so its dimension is the
   dimension of that Lie algebra. Equivalently, the dimension of the group is the dimension of the
-  stabilizer plus the dimension of the space `𝔤 • v` of images of `v` under the Lie algebra `𝔤`.
-  Geometrically, `𝔤 • v` is the tangent space at `v` to the orbit of `v`, so this is the
-  infinitesimal form of `dim G = dim Stab_G(v) + dim (G • v)`.
+  stabilizer plus the dimension of the space $`\mathfrak{g} \cdot v` of images of $`v` under the Lie
+  algebra $`\mathfrak{g}`. Geometrically, $`\mathfrak{g} \cdot v` is the tangent space at $`v` to
+  the orbit of $`v`, so this is the infinitesimal form of
+  $`\dim G = \dim \operatorname{Stab}_G(v) + \dim (G \cdot v)`.
 
-Applied to the adjoint representation, these statements say that the Lie algebra of the
-centralizer of an element `x` of the Lie algebra is the kernel of `ad x`, and in characteristic
-zero that the centralizer has dimension `dim ker (ad x)`.
+Applied to the adjoint representation, these statements say that the Lie algebra of the centralizer
+of an element $`x` of the Lie algebra is the kernel of $`\operatorname{ad}(x)`, and in
+characteristic zero that the centralizer has dimension $`\dim \ker(\operatorname{ad}(x))`.
 
 ## Main declarations
 
-* `TauCeti.Comodule.stabilizerHopfIdeal`: the Hopf ideal of the stabilizer of a vector.
-* `TauCeti.Comodule.stabilizerHopfIdeal_le_ker_iff`: its points are the points fixing `1 ⊗ v`.
-* `TauCeti.Comodule.mem_quotientPointsSubgroup_stabilizerHopfIdeal_iff`: its rational points are
-  the rational points fixing `v`.
-* `TauCeti.Comodule.matrixCoefficient_sub_algebraMap_mem_stabilizerHopfIdeal` and
-  `TauCeti.Comodule.stabilizerHopfIdeal_le_iff`: its defining equations, and its universal property
-  among Hopf ideals.
-* `TauCeti.Comodule.basePointsRepresentation_prodTrivial`: rational points act on `M × k`
-  through `M`, fixing the trivial coordinate.
-* `TauCeti.Comodule.stabilizerHopfIdeal_basePointsRepresentation`: acting on the vector
+* {forward}`TauCeti.Comodule.stabilizerHopfIdeal`: the Hopf ideal of the stabilizer of a vector.
+* {forward}`TauCeti.Comodule.stabilizerHopfIdeal_le_ker_iff`: its points are the points fixing
+  $`1 \otimes v`.
+* {forward}`TauCeti.Comodule.mem_quotientPointsSubgroup_stabilizerHopfIdeal_iff`: its rational
+  points are the rational points fixing $`v`.
+* {forward}`TauCeti.Comodule.matrixCoefficient_sub_algebraMap_mem_stabilizerHopfIdeal` and
+  {forward}`TauCeti.Comodule.stabilizerHopfIdeal_le_iff`: its defining equations, and its universal
+  property among Hopf ideals.
+* {forward}`TauCeti.Comodule.basePointsRepresentation_prodTrivial`: rational points act on
+  $`M \times k` through $`M`, fixing the trivial coordinate.
+* {forward}`TauCeti.Comodule.stabilizerHopfIdeal_basePointsRepresentation`: acting on the vector
   conjugates its scheme-theoretic stabilizer.
-* `TauCeti.Comodule.stabilizerHopfIdeal_eq_bot_iff`: it vanishes exactly when `v` is fixed.
-* `TauCeti.Comodule.mem_lieSubalgebra_stabilizerHopfIdeal_iff` and
-  `TauCeti.Comodule.lieSubalgebra_stabilizerHopfIdeal`: its Lie algebra is the annihilator of `v`
-  under the differentiated representation.
-* `TauCeti.Comodule.ringKrullDim_quotient_stabilizerHopfIdeal` and
-  `TauCeti.Comodule.ringKrullDim_quotient_stabilizerHopfIdeal_add_finrank_range`: in
+* {forward}`TauCeti.Comodule.stabilizerHopfIdeal_eq_bot_iff`: it vanishes exactly when $`v` is
+  fixed.
+* {forward}`TauCeti.Comodule.mem_lieSubalgebra_stabilizerHopfIdeal_iff` and
+  {forward}`TauCeti.Comodule.lieSubalgebra_stabilizerHopfIdeal`: its Lie algebra is the annihilator
+  of $`v` under the differentiated representation.
+* {forward}`TauCeti.Comodule.ringKrullDim_quotient_stabilizerHopfIdeal` and
+  {forward}`TauCeti.Comodule.ringKrullDim_quotient_stabilizerHopfIdeal_add_finrank_range`: in
   characteristic zero, the stabilizer has the dimension of its Lie algebra, and together with
-  `𝔤 • v` it accounts for the dimension of the group.
+  $`\mathfrak{g} \cdot v` it accounts for the dimension of the group.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §1.c and Chapter 10.
-* J. E. Humphreys, *Linear Algebraic Groups*, §13.
+* J. S. Milne, _Algebraic Groups_ (2017), §1.c and Chapter 10.
+* J. E. Humphreys, _Linear Algebraic Groups_, §13.
 -/
 
 public section
@@ -87,10 +94,10 @@ namespace TauCeti.Comodule
 variable (k : Type u) (H : Type v) {M : Type w} [Field k] [CommRing H] [HopfAlgebra k H]
 variable [AddCommGroup M] [Module k M] [Comodule k H M]
 
-/-- The product `M × k` of a comodule with the trivial comodule `k`. The stabilizer of a vector
-`v` is the stabilizer of the line through `(v, 1)` in this comodule, and the orbit of `v` is
-realized as the projective orbit of that line. Install it with
-`attribute [local instance] TauCeti.Comodule.prodTrivial`. -/
+/-- The product $`M \times k` of a comodule with the trivial comodule {lean}`k`. The stabilizer of a
+vector $`v` is the stabilizer of the line through $`(v, 1)` in this comodule, and the orbit of $`v`
+is realized as the projective orbit of that line. Install it with
+{lit}`attribute [local instance] TauCeti.Comodule.prodTrivial`. -/
 @[implicit_reducible]
 def prodTrivial : Comodule k H (M × k) :=
   letI : Comodule k H k := trivial
@@ -115,32 +122,34 @@ theorem corestrict_prodTrivial {K : Type*} [CommRing K] [HopfAlgebra k K]
   congr 2
   exact f.map_one.symm
 
-/-- The Hopf ideal of the stabilizer of a vector `v` of a comodule `M`.
+/-- The Hopf ideal of the stabilizer of a vector {lean}`v` of a comodule {lean}`M`.
 
-It is the stabilizer Hopf ideal of the line through `(v, 1)` in `M × k`, where `k` carries the
-trivial coaction. Contravariantly, it cuts out the closed subgroup of `Spec H` fixing `v`. -/
+It is the stabilizer Hopf ideal of the line through $`(v, 1)` in $`M \times k`, where {lean}`k`
+carries the trivial coaction. Contravariantly, it cuts out the closed subgroup of
+$`\operatorname{Spec} H` fixing {lean}`v`. -/
 def stabilizerHopfIdeal (v : M) : HopfIdeal k H :=
   (k ∙ ((v, 1) : M × k)).stabilizerHopfIdeal H
 
-/-- The stabilizer of `v` is the stabilizer of the line through `(v, 1)` in `M × k`. -/
+/-- The stabilizer of {lean}`v` is the stabilizer of the line through $`(v, 1)` in $`M \times k`. -/
 theorem stabilizerHopfIdeal_def (v : M) :
     stabilizerHopfIdeal k H v = (k ∙ ((v, 1) : M × k)).stabilizerHopfIdeal H :=
   (rfl)
 
 variable {k H}
 
-/-- The comodule projection `M × k → M`. -/
+/-- The comodule projection $`M \times k \to M`. -/
 private abbrev fstHom : Hom k H (M × k) M :=
   letI : Comodule k H k := trivial
   prodFst
 
-/-- The comodule projection `M × k → k` onto the trivial factor. -/
+/-- The comodule projection $`M \times k \to k` onto the trivial factor. -/
 private abbrev sndHom : letI : Comodule k H k := trivial
     Hom k H (M × k) k :=
   letI : Comodule k H k := trivial
   prodSnd
 
-/-- A matrix coefficient of `(v, 1)` in `M × k` is a matrix coefficient of `v` plus a constant. -/
+/-- A matrix coefficient of $`(v, 1)` in $`M \times k` is a matrix coefficient of {lean}`v` plus a
+constant. -/
 theorem matrixCoefficient_prodTrivial (Φ : M × k →ₗ[k] k) (v : M) :
     matrixCoefficient (R := k) (C := H) Φ (v, 1) =
       matrixCoefficient (R := k) (C := H) (Φ ∘ₗ LinearMap.inl k M k) v +
@@ -150,7 +159,7 @@ theorem matrixCoefficient_prodTrivial (Φ : M × k →ₗ[k] k) (v : M) :
     trivial_coact_apply (R := k) (C := H)]
   simp [Algebra.algebraMap_eq_smul_one]
 
-/-- Points act trivially on the trivial factor of `M × k`. -/
+/-- Points act trivially on the trivial factor of $`M \times k`. -/
 private theorem baseChange_snd_endOfPoint {A : Type*} [CommRing A] [Algebra k A]
     (g : H →ₐ[k] A) (x : A ⊗[k] (M × k)) :
     (LinearMap.snd k M k).baseChange A (endOfPoint (M × k) g x) =
@@ -158,14 +167,14 @@ private theorem baseChange_snd_endOfPoint {A : Type*} [CommRing A] [Algebra k A]
   let : Comodule k H k := trivial
   simpa [endOfPoint_trivial] using LinearMap.congr_fun (baseChange_comp_endOfPoint sndHom g) x
 
-/-- Points act on the first factor of `M × k` through their action on `M`. -/
+/-- Points act on the first factor of $`M \times k` through their action on {lean}`M`. -/
 private theorem baseChange_fst_endOfPoint {A : Type*} [CommRing A] [Algebra k A]
     (g : H →ₐ[k] A) (x : A ⊗[k] (M × k)) :
     (LinearMap.fst k M k).baseChange A (endOfPoint (M × k) g x) =
       endOfPoint M g ((LinearMap.fst k M k).baseChange A x) :=
   LinearMap.congr_fun (baseChange_comp_endOfPoint fstHom g) x
 
-/-- A rational point acts on `M × k` through its action on `M`, fixing the trivial
+/-- A rational point acts on $`M \times k` through its action on {lean}`M`, fixing the trivial
 coordinate. -/
 @[simp]
 theorem basePointsRepresentation_prodTrivial (g : WithConv (H →ₐ[k] k)) (v : M) (c : k) :
@@ -178,7 +187,7 @@ theorem basePointsRepresentation_prodTrivial (g : WithConv (H →ₐ[k] k)) (v :
   exact Prod.ext (by simpa using congrArg (TensorProduct.lid k M) hfst)
     (by simpa using congrArg (TensorProduct.lid k k) hsnd)
 
-/-- The vector `v` is fixed by the action of an `A`-point exactly when `(v, 1)` is. -/
+/-- The vector {lean}`v` is fixed by the action of an {lean}`A`-point exactly when $`(v, 1)` is. -/
 private theorem endOfPoint_prodTrivial_eq_iff (v : M) {A : Type*} [CommRing A] [Algebra k A]
     (g : H →ₐ[k] A) :
     endOfPoint (M × k) g (1 ⊗ₜ[k] (v, 1)) = 1 ⊗ₜ[k] (v, 1) ↔
@@ -197,7 +206,8 @@ private theorem endOfPoint_prodTrivial_eq_iff (v : M) {A : Type*} [CommRing A] [
   rw [hprod, hprod, baseChange_fst_endOfPoint, baseChange_snd_endOfPoint]
   simpa using h
 
-/-- An algebra-valued point lies in the stabilizer of `v` exactly when it fixes `1 ⊗ v`. -/
+/-- An algebra-valued point lies in the stabilizer of {lean}`v` exactly when it fixes
+$`1 \otimes v`. -/
 theorem stabilizerHopfIdeal_le_ker_iff (v : M) {A : Type*} [CommRing A] [Algebra k A]
     (g : WithConv (H →ₐ[k] A)) :
     (stabilizerHopfIdeal k H v).toIdeal ≤ RingHom.ker (g.ofConv : H →+* A) ↔
@@ -227,7 +237,7 @@ theorem mem_quotientPointsSubgroup_stabilizerHopfIdeal_iff_endOfPoint (v : M)
   rw [CommHopfAlgCat.mem_quotientPointsSubgroup_iff, ← stabilizerHopfIdeal_le_ker_iff]
   exact ⟨fun h _ hx ↦ h _ hx, fun h _ hx ↦ h hx⟩
 
-/-- A rational point lies in the stabilizer of `v` exactly when it fixes `v`. -/
+/-- A rational point lies in the stabilizer of {lean}`v` exactly when it fixes {lean}`v`. -/
 theorem mem_quotientPointsSubgroup_stabilizerHopfIdeal_iff (v : M)
     (g : WithConv (H →ₐ[k] k)) :
     g ∈ CommHopfAlgCat.quotientPointsSubgroup (_root_.CommHopfAlgCat.of k H)
@@ -237,9 +247,9 @@ theorem mem_quotientPointsSubgroup_stabilizerHopfIdeal_iff (v : M)
     basePointsRepresentation_apply, ← (TensorProduct.lid k M).injective.eq_iff,
     TensorProduct.lid_tmul, one_smul]
 
-/-- The stabilizer Hopf ideal of `v` is the smallest Hopf ideal containing the elements
-`c(φ, v) - φ(v)`; contravariantly, the stabilizer is the largest closed subgroup on which the
-matrix coefficients of `v` take their values at the identity. -/
+/-- The stabilizer Hopf ideal of {lean}`v` is the smallest Hopf ideal containing the elements
+$`c(\varphi, v) - \varphi(v)`; contravariantly, the stabilizer is the largest closed subgroup on
+which the matrix coefficients of {lean}`v` take their values at the identity. -/
 theorem stabilizerHopfIdeal_le_iff (v : M) (J : HopfIdeal k H) :
     stabilizerHopfIdeal k H v ≤ J ↔
       ∀ φ : Module.Dual k M,
@@ -273,12 +283,12 @@ theorem stabilizerHopfIdeal_le_iff (v : M) (J : HopfIdeal k H) :
       Algebra.smul_def]
     exact J.toIdeal.mul_mem_left _ (h _)
 
-/-- The elements `c(φ, v) - φ(v)` lie in the stabilizer Hopf ideal of `v`. -/
+/-- The elements $`c(\varphi, v) - \varphi(v)` lie in the stabilizer Hopf ideal of {lean}`v`. -/
 theorem matrixCoefficient_sub_algebraMap_mem_stabilizerHopfIdeal (v : M) (φ : Module.Dual k M) :
     matrixCoefficient (R := k) (C := H) φ v - algebraMap k H (φ v) ∈ stabilizerHopfIdeal k H v :=
   (stabilizerHopfIdeal_le_iff v _).mp le_rfl φ
 
-/-- The stabilizer of `v` is the whole group exactly when `v` is a fixed vector. -/
+/-- The stabilizer of {lean}`v` is the whole group exactly when {lean}`v` is a fixed vector. -/
 theorem stabilizerHopfIdeal_eq_bot_iff (v : M) :
     stabilizerHopfIdeal k H v = ⊥ ↔ coact (R := k) (C := H) v = v ⊗ₜ[k] (1 : H) := by
   rw [eq_bot_iff, stabilizerHopfIdeal_le_iff]
@@ -294,13 +304,13 @@ theorem stabilizerHopfIdeal_eq_bot_iff (v : M) :
   · intro h φ
     simp [matrixCoefficient_def, h, Algebra.algebraMap_eq_smul_one]
 
-/-- The stabilizer of `0` is the whole group. -/
+/-- The stabilizer of $`0` is the whole group. -/
 @[simp]
 theorem stabilizerHopfIdeal_zero : stabilizerHopfIdeal k H (0 : M) = ⊥ :=
   (stabilizerHopfIdeal_eq_bot_iff 0).mpr (by rw [map_zero, TensorProduct.zero_tmul])
 
-/-- The Lie algebra of the stabilizer of `v` consists of the tangent vectors whose differentiated
-action kills `v`. -/
+/-- The Lie algebra of the stabilizer of {lean}`v` consists of the tangent vectors whose
+differentiated action kills {lean}`v`. -/
 theorem mem_lieSubalgebra_stabilizerHopfIdeal_iff (v : M)
     (d : Derivation k H (Bialgebra.CounitAlgebra k H k)) :
     d ∈ (stabilizerHopfIdeal k H v).lieSubalgebra (B := k) ↔
@@ -360,8 +370,8 @@ section Orbit
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- **The Lie algebra of a stabilizer.** The Lie algebra of the stabilizer of `v` is the kernel of
-the linear map `d ↦ d • v` given by the differentiated representation. -/
+/-- *The Lie algebra of a stabilizer.* The Lie algebra of the stabilizer of {lean}`v` is the kernel
+of the linear map $`d \mapsto d \cdot v` given by the differentiated representation. -/
 theorem lieSubalgebra_stabilizerHopfIdeal (v : M) :
     ((stabilizerHopfIdeal k H v).lieSubalgebra (B := k)).toSubmodule =
       LinearMap.ker ((differential (R := k) (H := H) (M := M)).toLinearMap.flip v) := by
@@ -373,8 +383,9 @@ section CharZero
 
 variable [CharZero k] [Algebra.FiniteType k H]
 
-/-- **The dimension of a stabilizer.** Over a field of characteristic zero, the stabilizer of `v`
-in a finite-type affine group has the dimension of the space of tangent vectors killing `v`. -/
+/-- *The dimension of a stabilizer.* Over a field of characteristic zero, the stabilizer of
+{lean}`v` in a finite-type affine group has the dimension of the space of tangent vectors killing
+{lean}`v`. -/
 theorem ringKrullDim_quotient_stabilizerHopfIdeal (v : M) :
     ringKrullDim (H ⧸ (stabilizerHopfIdeal k H v).toIdeal) =
       Module.finrank k
@@ -383,9 +394,9 @@ theorem ringKrullDim_quotient_stabilizerHopfIdeal (v : M) :
   -- A Lie subalgebra and its underlying submodule have the same carrier, as `k`-modules.
   rfl
 
-/-- **Dimension of a stabilizer and of an orbit tangent space.** Over a field of characteristic
-zero, the dimension of a finite-type affine group is the dimension of the stabilizer of `v` plus
-the dimension of the space `𝔤 • v` swept out by the differentiated representation. -/
+/-- *Dimension of a stabilizer and of an orbit tangent space.* Over a field of characteristic zero,
+the dimension of a finite-type affine group is the dimension of the stabilizer of {lean}`v` plus the
+dimension of the space $`\mathfrak{g} \cdot v` swept out by the differentiated representation. -/
 theorem ringKrullDim_quotient_stabilizerHopfIdeal_add_finrank_range (v : M) :
     ringKrullDim (H ⧸ (stabilizerHopfIdeal k H v).toIdeal) +
         Module.finrank k

@@ -12,6 +12,9 @@ public import TauCeti.Algebra.Coalgebra.Subcoalgebra.GroupLike
 public import TauCeti.RingTheory.Idempotents.Connected.Spectrum
 
 import TauCeti.Algebra.Bialgebra.MonoidAlgebra.GroupLike.Coefficient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Group-like elements of monoid algebras
@@ -24,22 +27,22 @@ counit condition excludes the zero element.
 
 Consequently, a bialgebra morphism between monoid algebras over such a base uniquely
 recovers the monoid homomorphism on their standard basis indices. This gives a two-sided
-inverse to `MonoidAlgebra.mapDomainBialgHom` on the corresponding hom-sets.
+inverse to {name}`MonoidAlgebra.mapDomainBialgHom` on the corresponding hom-sets.
 
 ## Main declarations
 
-* `MonoidAlgebra.isGroupLikeElem_iff_eq_single`: classification of group-like elements in a
+* {forward}`MonoidAlgebra.isGroupLikeElem_iff_eq_single`: classification of group-like elements in a
   monoid algebra over a connected base (with additive counterpart
-  `AddMonoidAlgebra.isGroupLikeElem_iff_eq_single`).
-* `TauCeti.MonoidAlgebra.groupLikeSetSpan_eq_top`: the group-like elements span every monoid
-  algebra.
-* `TauCeti.MonoidAlgebra.groupLikeOf`: the standard basis elements as group-like elements.
-* `TauCeti.MonoidAlgebra.groupLikeEquiv`: the group-like elements are multiplicatively equivalent
-  to the index monoid.
-* `TauCeti.MonoidAlgebra.mapDomainBialgHomPreimage`: recover the monoid homomorphism inducing a
-  bialgebra morphism between monoid algebras over a connected base.
-* `TauCeti.MonoidAlgebra.mapDomainBialgHom_surjective`: every bialgebra morphism between monoid
-  algebras over a connected base is induced by a monoid homomorphism.
+  {forward}`AddMonoidAlgebra.isGroupLikeElem_iff_eq_single`).
+* {forward}`TauCeti.MonoidAlgebra.groupLikeSetSpan_eq_top`: the group-like elements span every
+  monoid algebra.
+* {forward}`TauCeti.MonoidAlgebra.groupLikeOf`: the standard basis elements as group-like elements.
+* {forward}`TauCeti.MonoidAlgebra.groupLikeEquiv`: the group-like elements are multiplicatively
+  equivalent to the index monoid.
+* {forward}`TauCeti.MonoidAlgebra.mapDomainBialgHomPreimage`: recover the monoid homomorphism
+  inducing a bialgebra morphism between monoid algebras over a connected base.
+* {forward}`TauCeti.MonoidAlgebra.mapDomainBialgHom_surjective`: every bialgebra morphism between
+  monoid algebras over a connected base is induced by a monoid homomorphism.
 -/
 
 public section
@@ -115,7 +118,7 @@ theorem groupLikeSetSpan_eq_top [CommSemiring R] (G : Type v) :
   rw [hrange]
   exact span_isGroupLikeElem
 
-/-- The standard basis elements `[g]` of a monoid algebra, as a monoid homomorphism into its
+/-- The standard basis elements $`[g]` of a monoid algebra, as a monoid homomorphism into its
 group-like elements. -/
 noncomputable def groupLikeOf [CommSemiring R] (G : Type v) [Monoid G] :
     G →* GroupLike R (MonoidAlgebra R G) where
@@ -123,7 +126,7 @@ noncomputable def groupLikeOf [CommSemiring R] (G : Type v) [Monoid G] :
   map_one' := GroupLike.val_injective (map_one (of R G))
   map_mul' g h := GroupLike.val_injective (map_mul (of R G) g h)
 
-/-- The group-like element `groupLikeOf R G g` is the standard basis element `[g]`. -/
+/-- The group-like element {lean}`groupLikeOf R G g` is the standard basis element $`[g]`. -/
 @[simp]
 theorem val_groupLikeOf [CommSemiring R] {G : Type v} [Monoid G] (g : G) :
     (groupLikeOf R G g).val = of R G g :=
@@ -183,7 +186,7 @@ theorem groupLikeEquiv_apply_eq_iff [CommRing R]
     exact hx.1
   · exact fun hsingle ↦ (hx.2 h hsingle).symm
 
-/-- Evaluating `groupLikeEquiv` on a standard basis element recovers its index. -/
+/-- Evaluating {name}`groupLikeEquiv` on a standard basis element recovers its index. -/
 @[simp]
 theorem groupLikeEquiv_mk_single [CommRing R]
     [ConnectedSpace (PrimeSpectrum R)] {H : Type w} [Monoid H]
@@ -191,7 +194,9 @@ theorem groupLikeEquiv_mk_single [CommRing R]
     groupLikeEquiv (R := R) ⟨single h 1, hx⟩ = h :=
   (groupLikeEquiv_apply_eq_iff R ⟨single h 1, hx⟩ h).mpr rfl
 
-/-- Scaling the standard basis element at `groupLikeEquiv x` gives the scalar multiple of `x`. -/
+/-- Scaling the standard basis element at {lean}`groupLikeEquiv (R := R) x` gives the scalar
+multiple of {lean}`x`.
+-/
 @[simp]
 theorem single_groupLikeEquiv [CommRing R]
     [ConnectedSpace (PrimeSpectrum R)] {H : Type w} [Monoid H]
@@ -201,7 +206,7 @@ theorem single_groupLikeEquiv [CommRing R]
     (groupLikeEquiv_apply_eq_iff R x _).mp rfl
   rw [hx, smul_single, smul_eq_mul, mul_one]
 
-/-- The inverse image of an index under `groupLikeEquiv` is the corresponding standard basis
+/-- The inverse image of an index under {name}`groupLikeEquiv` is the corresponding standard basis
 element. -/
 @[simp]
 theorem val_groupLikeEquiv_symm [CommRing R]
@@ -219,9 +224,9 @@ noncomputable def mapDomainBialgHomPreimage [CommRing R]
     (F.mapGroupLike.comp
       (groupLikeEquiv (R := R) (H := G)).symm.toMonoidHom)
 
-/-- The recovered monoid homomorphism takes `g` to `h` exactly when the bialgebra
+/-- The recovered monoid homomorphism takes {lean}`g` to {lean}`h` exactly when the bialgebra
 morphism takes the corresponding standard basis element to the standard basis element
-indexed by `h`. -/
+indexed by {lean}`h`. -/
 theorem mapDomainBialgHomPreimage_apply_eq_iff [CommRing R]
     [ConnectedSpace (PrimeSpectrum R)] {G : Type v} {H : Type w}
     [Monoid G] [Monoid H]

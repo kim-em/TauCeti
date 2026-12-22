@@ -6,33 +6,36 @@ Authors: Codex
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Construction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # When the unipotent radical is the whole group
 
-Let `H` be the coordinate Hopf algebra of a finite-type affine group over a field. The
-unipotent radical of `H` is the whole represented group exactly when `H` itself is geometrically
-connected, smooth, and unipotent. In Hopf coordinates, the whole closed subgroup is cut out by
-the zero Hopf ideal, so this criterion says that `unipotentRadicalDefiningIdeal H = ⊥`.
+Let $`H` be the coordinate Hopf algebra of a finite-type affine group over a field. The unipotent
+radical of $`H` is the whole represented group exactly when $`H` itself is geometrically connected,
+smooth, and unipotent. In Hopf coordinates, the whole closed subgroup is cut out by the zero Hopf
+ideal, so this criterion says that $`\operatorname{unipotentRadicalDefiningIdeal}(H) = \bot`.
 
 Applying the criterion to the unipotent radical itself shows that the construction is
-idempotent: the unipotent radical of `R_u(H)` is all of `R_u(H)`. The corresponding coordinate
+idempotent: the unipotent radical of $`R_u(H)` is all of $`R_u(H)`. The corresponding coordinate
 quotient map is therefore an isomorphism.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.isUnipotentRadicalCandidate_bot_iff`: the whole group is a
+* {forward}`TauCeti.HopfIdeal.isUnipotentRadicalCandidate_bot_iff`: the whole group is a
   unipotent-radical candidate exactly under the expected three conditions.
-* `TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalDefiningIdeal_eq_bot_iff`: the unipotent
-  radical is the whole group exactly when the ambient group is connected, smooth, and
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalDefiningIdeal_eq_bot_iff`: the
+  unipotent radical is the whole group exactly when the ambient group is connected, smooth, and
   unipotent.
-* `TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalDefiningIdeal_unipotentRadical_eq_bot`:
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalDefiningIdeal_unipotentRadical_eq_bot`:
   taking the unipotent radical twice does not shrink it further.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 6.42 and §§6.45--6.46.
-* A. Borel, *Linear Algebraic Groups*, §11.21.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 6.42 and §§6.45--6.46.
+* A. Borel, _Linear Algebraic Groups_, §11.21.
 
 This supplies the characteristic and idempotence API for the unipotent-radical construction.
 -/

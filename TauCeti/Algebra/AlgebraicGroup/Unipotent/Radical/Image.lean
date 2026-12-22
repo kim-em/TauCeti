@@ -11,6 +11,8 @@ import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Image.Smooth
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
 import TauCeti.Algebra.AlgebraicGroup.Connected.Finite
 
+set_option doc.verso true
+
 /-!
 # Images of unipotent radicals under dominant homomorphisms
 
@@ -24,13 +26,14 @@ reverse subgroup inclusions. The image comparison therefore takes the form of an
 containment in the target coordinate algebra.
 
 The candidate-image argument extends the radical-image argument in
-`TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Reductive.Quotient`; its organization follows
-the solvable-radical comparison in `TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.Quotient`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Reductive.Quotient`; its
+organization follows the solvable-radical comparison in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.Quotient`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§6.45–6.46.
-* A. Borel, *Linear Algebraic Groups*, §11.21.
+* J. S. Milne, _Algebraic Groups_ (2017), §§6.45–6.46.
+* A. Borel, _Linear Algebraic Groups_, §11.21.
 -/
 
 public section

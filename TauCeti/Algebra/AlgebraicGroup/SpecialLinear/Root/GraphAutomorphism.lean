@@ -9,25 +9,29 @@ public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.DiagonalTorus.Base
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.GraphAutomorphism
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Root.Adjoint
 
+set_option doc.verso true
+
 /-!
 # The type-A graph involution on root-subgroup differentials
 
-The signed reverse inverse transpose automorphism of `SL_{r+1}` reverses the
+The signed reverse inverse transpose automorphism of $`\operatorname{SL}_{r+1}` reverses the
 positive simple-root subgroup differentials, preserving their additive tangent
 parameters over every commutative coefficient algebra. Over every commutative
-base ring, it sends the normalized simple root vector numbered `i` to the one
-numbered `i.rev`, with no sign or scalar factor.
+base ring, it sends the normalized simple root vector numbered $`i` to the one
+numbered {name}`Fin.rev` of $`i`, with no sign or scalar factor.
 
-Use `rw` with these equations: the simplifier does not match their left-hand
+Use {tactic}`rw` with these equations: the simplifier does not match their left-hand
 sides through the indexed coordinate-ring presentations.
 
-The normalization follows `SpecialLinear.typeAGraphCoordinateIso` and
-`SpecialLinear.cotangentLinearEquiv_symm_derivationComp_rootSubgroup`.
+The normalization follows
+{name (full := TauCeti.SpecialLinear.typeAGraphCoordinateIso)}`SpecialLinear.typeAGraphCoordinateIso`
+and
+{name (full := TauCeti.SpecialLinear.cotangentLinearEquiv_symm_derivationComp_rootSubgroup)}`SpecialLinear.cotangentLinearEquiv_symm_derivationComp_rootSubgroup`.
 
 ## References
 
-* R. W. Carter, *Finite Groups of Lie Type*, §1.15.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
+* R. W. Carter, _Finite Groups of Lie Type_, §1.15.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
 -/
 
 public section

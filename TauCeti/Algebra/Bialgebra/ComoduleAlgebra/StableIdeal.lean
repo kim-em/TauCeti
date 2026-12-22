@@ -11,56 +11,61 @@ public import TauCeti.Algebra.Bialgebra.ComoduleAlgebra.LinearlyReductive
 public import TauCeti.Algebra.Bialgebra.ComoduleAlgebra.Reynolds
 import TauCeti.RingTheory.FiniteType.FaithfullyFlatPoints
 import TauCeti.RingTheory.Spectrum.Prime.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stable ideals and the affine quotient by a linearly reductive group
 
-Let `H` be a linearly reductive bialgebra over a field `k` and `A` a commutative `H`-comodule
-algebra: for commutative `H`, an action of the linearly reductive affine group `G = Spec H` on the
-affine scheme `X = Spec A`. An ideal `I` of `A` is *stable* when the coaction maps it into
-`I ⊗ H`; it cuts out a closed `G`-stable subscheme `V(I)` of `X`. This file proves the
-point-set properties of the affine quotient morphism `π : X → X // G = Spec A^{co H}` that
-geometric invariant theory derives from the Reynolds operator.
+Let $`H` be a linearly reductive bialgebra over a field $`k` and $`A` a commutative $`H`-comodule
+algebra: for commutative $`H`, an action of the linearly reductive affine group
+$`G = \operatorname{Spec} H` on the affine scheme $`X = \operatorname{Spec} A`. An ideal $`I` of
+$`A` is _stable_ when the coaction maps it into $`I \otimes H`; it cuts out a closed $`G`-stable
+subscheme $`V(I)` of $`X`. This file proves the point-set properties of the affine quotient morphism
+$`\pi : X \to X // G = \operatorname{Spec} A^{co H}` that geometric invariant theory derives from
+the Reynolds operator.
 
-The Reynolds operator `R : A → A`, the projection onto the invariants, preserves every stable
-ideal (`TauCeti.Coalgebra.IsLinearlyReductive.reynolds_mem_of_coact_mem`) and is linear over the
-invariants. Consequently forming invariants commutes with sums of stable ideals:
-`(I + I') ∩ A^{co H} = I ∩ A^{co H} + I' ∩ A^{co H}`
-(`TauCeti.ComoduleAlgebra.comap_sup_coinvariants`), and for an ideal `J` of the invariants,
-`(J A + I) ∩ A^{co H} = J + I ∩ A^{co H}`
-(`TauCeti.ComoduleAlgebra.comap_map_sup_coinvariants`), which for `I = 0` is
-`TauCeti.ComoduleAlgebra.comap_map_coinvariants`.
+The Reynolds operator $`R : A \to A`, the projection onto the invariants, preserves every stable
+ideal ({forward}`TauCeti.Coalgebra.IsLinearlyReductive.reynolds_mem_of_coact_mem`) and is linear
+over the invariants. Consequently forming invariants commutes with sums of stable ideals:
+$`(I + I') \cap A^{co H} = I \cap A^{co H} + I' \cap A^{co H}`
+({forward}`TauCeti.ComoduleAlgebra.comap_sup_coinvariants`), and for an ideal $`J` of the
+invariants, $`(J A + I) \cap A^{co H} = J + I \cap A^{co H}`
+({forward}`TauCeti.ComoduleAlgebra.comap_map_sup_coinvariants`), which for $`I = 0` is
+{name}`TauCeti.ComoduleAlgebra.comap_map_coinvariants`.
 
 Geometrically:
 
-* every prime of `A^{co H}` containing `I ∩ A^{co H}` lies under a prime of `A` containing `I`
-  (`TauCeti.ComoduleAlgebra.exists_isPrime_le_comap_eq`), so the image under `π` of the closed
-  stable subset `V(I)` is the closed subset `V(I ∩ A^{co H})`
-  (`TauCeti.ComoduleAlgebra.image_comap_zeroLocus_eq_zeroLocus_comap`);
+* every prime of $`A^{co H}` containing $`I \cap A^{co H}` lies under a prime of $`A` containing
+  $`I` ({forward}`TauCeti.ComoduleAlgebra.exists_isPrime_le_comap_eq`), so the image under $`\pi` of
+  the closed stable subset $`V(I)` is the closed subset $`V(I \cap A^{co H})`
+  ({forward}`TauCeti.ComoduleAlgebra.image_comap_zeroLocus_eq_zeroLocus_comap`);
 * disjoint closed stable subsets have disjoint images
-  (`TauCeti.ComoduleAlgebra.disjoint_image_comap_zeroLocus`);
-* `π` is surjective on prime spectra (`TauCeti.ComoduleAlgebra.comap_surjective_coinvariants`)
-  and, when `A` is finitely generated over `k`, on points with values in every algebraically
-  closed field (`TauCeti.ComoduleAlgebra.surjective_comp_val_coinvariants`).
+  ({forward}`TauCeti.ComoduleAlgebra.disjoint_image_comap_zeroLocus`);
+* $`\pi` is surjective on prime spectra
+  ({forward}`TauCeti.ComoduleAlgebra.comap_surjective_coinvariants`) and, when $`A` is finitely
+  generated over $`k`, on points with values in every algebraically closed field
+  ({forward}`TauCeti.ComoduleAlgebra.surjective_comp_val_coinvariants`).
 
 ## Main results
 
-* `TauCeti.Coalgebra.IsLinearlyReductive.reynolds_mem_of_coact_mem`: the Reynolds operator
+* {forward}`TauCeti.Coalgebra.IsLinearlyReductive.reynolds_mem_of_coact_mem`: the Reynolds operator
   preserves stable ideals.
-* `TauCeti.ComoduleAlgebra.comap_sup_coinvariants`: invariants of a sum of stable ideals.
-* `TauCeti.ComoduleAlgebra.image_comap_zeroLocus_eq_zeroLocus_comap`: the quotient image of a
-  closed stable subset.
-* `TauCeti.ComoduleAlgebra.disjoint_image_comap_zeroLocus`: separation of disjoint closed stable
-  subsets.
-* `TauCeti.ComoduleAlgebra.surjective_comp_val_coinvariants`: surjectivity of the quotient on
-  algebraically closed points.
+* {forward}`TauCeti.ComoduleAlgebra.comap_sup_coinvariants`: invariants of a sum of stable ideals.
+* {forward}`TauCeti.ComoduleAlgebra.image_comap_zeroLocus_eq_zeroLocus_comap`: the quotient image of
+  a closed stable subset.
+* {forward}`TauCeti.ComoduleAlgebra.disjoint_image_comap_zeroLocus`: separation of disjoint closed
+  stable subsets.
+* {forward}`TauCeti.ComoduleAlgebra.surjective_comp_val_coinvariants`: surjectivity of the quotient
+  on algebraically closed points.
 
 ## References
 
-* D. Mumford, J. Fogarty, F. Kirwan, *Geometric Invariant Theory*, third edition, Springer (1994),
+* D. Mumford, J. Fogarty, F. Kirwan, _Geometric Invariant Theory_, third edition, Springer (1994),
   Chapter 1, §2, Theorem 1.1 and Corollary 1.2.
-* S. Mukai, *An Introduction to Invariants and Moduli*, Cambridge University Press (2003), §5.1.
-* C. S. Seshadri, *Geometric reductivity over arbitrary base*, Adv. Math. 26 (1977), Theorem 3.
+* S. Mukai, _An Introduction to Invariants and Moduli_, Cambridge University Press (2003), §5.1.
+* C. S. Seshadri, _Geometric reductivity over arbitrary base_, Adv. Math. 26 (1977), Theorem 3.
 -/
 
 public section
@@ -81,8 +86,8 @@ namespace Coalgebra.IsLinearlyReductive
 
 variable (hH : IsLinearlyReductive.{u, v, u} k H)
 
-/-- **The Reynolds operator preserves stable ideals**: if the coaction maps an ideal `I` of a
-comodule algebra into `I ⊗ H`, then the Reynolds operator maps `I` into itself. -/
+/-- *The Reynolds operator preserves stable ideals*: if the coaction maps an ideal {lean}`I` of a
+comodule algebra into $`I \otimes H`, then the Reynolds operator maps {lean}`I` into itself. -/
 theorem reynolds_mem_of_coact_mem {I : Ideal A}
     (hI : ∀ a ∈ I, Comodule.coact (R := k) (C := H) a ∈
       I.map (Algebra.TensorProduct.includeLeft : A →ₐ[k] A ⊗[k] H)) {a : A} (ha : a ∈ I) :
@@ -96,9 +101,9 @@ namespace ComoduleAlgebra
 variable (hH : Coalgebra.IsLinearlyReductive.{u, v, u} k H)
 include hH
 
-/-- **Invariants of a sum of stable ideals.** Over a linearly reductive bialgebra, the invariants
+/-- *Invariants of a sum of stable ideals.* Over a linearly reductive bialgebra, the invariants
 of a sum of two stable ideals are the sum of their invariants:
-`(I + I') ∩ A^{co H} = I ∩ A^{co H} + I' ∩ A^{co H}`. -/
+$`(I + I') \cap A^{co H} = I \cap A^{co H} + I' \cap A^{co H}`. -/
 theorem comap_sup_coinvariants {I I' : Ideal A}
     (hI : ∀ a ∈ I, Comodule.coact (R := k) (C := H) a ∈
       I.map (Algebra.TensorProduct.includeLeft : A →ₐ[k] A ⊗[k] H))
@@ -121,9 +126,10 @@ theorem comap_sup_coinvariants {I I' : Ideal A}
   exact Submodule.add_mem_sup (Ideal.mem_comap.2 (hH.reynolds_mem_of_coact_mem hI hy))
     (Ideal.mem_comap.2 (hH.reynolds_mem_of_coact_mem hI' hz))
 
-/-- **Ideal contraction modulo a stable ideal.** Over a linearly reductive bialgebra, for a stable
-ideal `I` of `A` and an ideal `J` of the invariants, `(J A + I) ∩ A^{co H} = J + I ∩ A^{co H}`.
-For `I = 0` this is `TauCeti.ComoduleAlgebra.comap_map_coinvariants`. -/
+/-- *Ideal contraction modulo a stable ideal.* Over a linearly reductive bialgebra, for a stable
+ideal {lean}`I` of {lean}`A` and an ideal {lean}`J` of the invariants,
+$`(J A + I) \cap A^{co H} = J + I \cap A^{co H}`. For $`I = 0` this is
+{name}`TauCeti.ComoduleAlgebra.comap_map_coinvariants`. -/
 theorem comap_map_sup_coinvariants {I : Ideal A}
     (hI : ∀ a ∈ I, Comodule.coact (R := k) (C := H) a ∈
       I.map (Algebra.TensorProduct.includeLeft : A →ₐ[k] A ⊗[k] H))
@@ -133,9 +139,9 @@ theorem comap_map_sup_coinvariants {I : Ideal A}
   rw [comap_sup_coinvariants hH (fun _ ↦ coact_mem_map_includeLeft_map_algebraMap J) hI,
     comap_map_coinvariants hH]
 
-/-- **Lying over for closed stable subsets.** Over a linearly reductive bialgebra, every prime `p`
-of the invariants containing `I ∩ A^{co H}`, for a stable ideal `I`, is the contraction of a prime
-of `A` containing `I`. -/
+/-- *Lying over for closed stable subsets.* Over a linearly reductive bialgebra, every prime
+{lean}`p` of the invariants containing $`I \cap A^{co H}`, for a stable ideal {lean}`I`, is the
+contraction of a prime of {lean}`A` containing {lean}`I`. -/
 theorem exists_isPrime_le_comap_eq {I : Ideal A}
     (hI : ∀ a ∈ I, Comodule.coact (R := k) (C := H) a ∈
       I.map (Algebra.TensorProduct.includeLeft : A →ₐ[k] A ⊗[k] H))
@@ -156,9 +162,9 @@ theorem exists_isPrime_le_comap_eq {I : Ideal A}
   · rw [Ideal.comap_comap]
     exact hQp
 
-/-- **The image of a closed stable subset is closed.** Over a linearly reductive bialgebra, the
-affine quotient morphism `Spec A → Spec A^{co H}` maps the zero locus of a stable ideal `I` onto
-the zero locus of its invariants `I ∩ A^{co H}`. -/
+/-- *The image of a closed stable subset is closed.* Over a linearly reductive bialgebra, the affine
+quotient morphism $`\operatorname{Spec} A \to \operatorname{Spec} A^{co H}` maps the zero locus of a
+stable ideal {lean}`I` onto the zero locus of its invariants $`I \cap A^{co H}`. -/
 theorem image_comap_zeroLocus_eq_zeroLocus_comap {I : Ideal A}
     (hI : ∀ a ∈ I, Comodule.coact (R := k) (C := H) a ∈
       I.map (Algebra.TensorProduct.includeLeft : A →ₐ[k] A ⊗[k] H)) :
@@ -173,9 +179,9 @@ theorem image_comap_zeroLocus_eq_zeroLocus_comap {I : Ideal A}
   · obtain ⟨q, hq, hIq, hqp⟩ := exists_isPrime_le_comap_eq hH hI p.asIdeal hp
     exact ⟨⟨q, hq⟩, hIq, PrimeSpectrum.ext hqp⟩
 
-/-- **Disjoint closed stable subsets have disjoint images.** Over a linearly reductive bialgebra,
-if the zero loci of two stable ideals of `A` are disjoint, so are their images in the affine
-quotient `Spec A^{co H}`. -/
+/-- *Disjoint closed stable subsets have disjoint images.* Over a linearly reductive bialgebra,
+if the zero loci of two stable ideals of {lean}`A` are disjoint, so are their images in the affine
+quotient $`\operatorname{Spec} A^{co H}`. -/
 theorem disjoint_image_comap_zeroLocus {I I' : Ideal A}
     (hI : ∀ a ∈ I, Comodule.coact (R := k) (C := H) a ∈
       I.map (Algebra.TensorProduct.includeLeft : A →ₐ[k] A ⊗[k] H))
@@ -205,16 +211,16 @@ namespace ComoduleAlgebra
 variable (hH : Coalgebra.IsLinearlyReductive.{u, v, u} k H)
 include hH
 
-/-- **The affine quotient by a linearly reductive group is surjective**: every prime of the
-invariants `A^{co H}` is the contraction of a prime of `A`. -/
+/-- *The affine quotient by a linearly reductive group is surjective*: every prime of the
+invariants $`A^{co H}` is the contraction of a prime of {lean}`A`. -/
 theorem comap_surjective_coinvariants :
     Function.Surjective (PrimeSpectrum.comap (algebraMap (coinvariants k H A) A)) := fun p ↦
   (PrimeSpectrum.mem_range_comap_iff _).2 (comap_map_coinvariants hH p.asIdeal)
 
-/-- **The affine quotient is surjective on algebraically closed points.** For a finitely generated
-comodule algebra `A` over a linearly reductive bialgebra and an algebraically closed field `K`
-over `k`, every `K`-point of the affine quotient `Spec A^{co H}` lifts to a `K`-point of
-`Spec A`. -/
+/-- *The affine quotient is surjective on algebraically closed points.* For a finitely generated
+comodule algebra {lean}`A` over a linearly reductive bialgebra and an algebraically closed field
+{lean}`K` over {lean}`k`, every {lean}`K`-point of the affine quotient
+$`\operatorname{Spec} A^{co H}` lifts to a {lean}`K`-point of $`\operatorname{Spec} A`. -/
 theorem surjective_comp_val_coinvariants [Algebra.FiniteType k A] {K : Type*} [Field K]
     [IsAlgClosed K] [Algebra k K] :
     Function.Surjective fun ψ : A →ₐ[k] K ↦ ψ.comp (coinvariants k H A).val := by

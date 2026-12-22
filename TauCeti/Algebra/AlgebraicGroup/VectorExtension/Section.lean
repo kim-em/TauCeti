@@ -10,30 +10,39 @@ public import TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.Basic
 import TauCeti.Algebra.AlgebraicGroup.FaithfullyFlatDescent
 import TauCeti.RingTheory.Flat.Amitsur.Basic
 import Mathlib.Algebra.Module.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular sections of extensions by vector groups
 
-A short exact sequence of affine group schemes with kernel `Spec (Sym P)`, where `P` is
-projective, admits a section of its underlying affine schemes. The section can be chosen
-to preserve the identity. It need not be a group homomorphism.
+A short exact sequence of affine group schemes with kernel
+$`\operatorname{Spec}(\operatorname{Sym} P)`, where $`P` is projective, admits a section of its
+underlying affine schemes. The section can be chosen to preserve the identity. It need not be a
+group homomorphism.
 
-`IsShortExact.regularVectorSection` supplies the section, with the simp lemmas
-`IsShortExact.regularVectorSection_comp` and
-`IsShortExact.counit_comp_regularVectorSection` and their applied forms
-`IsShortExact.regularVectorSection_apply_hom` and
-`IsShortExact.counit_regularVectorSection_apply`.
+{forward (full := TauCeti.CommHopfAlgCat.IsShortExact.regularVectorSection)}`IsShortExact.regularVectorSection`
+supplies the section, with the simp lemmas
+{forward (full := TauCeti.CommHopfAlgCat.IsShortExact.regularVectorSection_comp)}`IsShortExact.regularVectorSection_comp`
+and
+{forward (full := TauCeti.CommHopfAlgCat.IsShortExact.counit_comp_regularVectorSection)}`IsShortExact.counit_comp_regularVectorSection`
+and their applied forms
+{forward (full := TauCeti.CommHopfAlgCat.IsShortExact.regularVectorSection_apply_hom)}`IsShortExact.regularVectorSection_apply_hom`
+and
+{forward (full := TauCeti.CommHopfAlgCat.IsShortExact.counit_regularVectorSection_apply)}`IsShortExact.counit_regularVectorSection_apply`.
 
-The quotient map itself is a faithfully flat cover. The difference of its two tautological
-points is an additive descent cocycle. Amitsur exactness and projectivity give a vector
-translation making the tautological point descend through
-`AlgHom.faithfullyFlatDescentMulEquiv`. A constant translation then normalizes its value
-at the identity. The scalar cocycle calculation uses `Amitsur.exact_d₀_d₁` through
-`Amitsur.exists_includeLeftSubRight_eq`.
+The quotient map itself is a faithfully flat cover. The difference of its two tautological points is
+an additive descent cocycle. Amitsur exactness and projectivity give a vector translation making the
+tautological point descend through
+{name (full := TauCeti.AlgHom.faithfullyFlatDescentMulEquiv)}`AlgHom.faithfullyFlatDescentMulEquiv`.
+A constant translation then normalizes its value at the identity. The scalar cocycle calculation
+uses {name (full := TauCeti.Amitsur.exact_d₀_d₁)}`Amitsur.exact_d₀_d₁` through
+{name (full := TauCeti.Amitsur.exists_includeLeftSubRight_eq)}`Amitsur.exists_includeLeftSubRight_eq`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§15.9–15.10 and the proof of Theorem 16.26.
+* J. S. Milne, _Algebraic Groups_ (2017), §§15.9–15.10 and the proof of Theorem 16.26.
 * The Stacks Project, Lemma 35.3.6, Tag 023M.
 -/
 
@@ -91,13 +100,13 @@ section Cover
 variable [Algebra D E] [IsScalarTower R D E]
 
 variable (R D E) in
-/-- The second inclusion `E → E ⊗[D] E` of the cover, as an `R`-algebra map. -/
+/-- The second inclusion $`E \to E \otimes_{D} E` of the cover, as an {lean}`R`-algebra map. -/
 private abbrev coverInr : E →ₐ[R] E ⊗[D] E :=
   (Algebra.TensorProduct.includeRight : E →ₐ[D] E ⊗[D] E).restrictScalars R
 
 variable (i) in
-/-- The vector point `b` over `E ⊗[D] E` is the difference of the two tautological points of the
-cover. -/
+/-- The vector point {lean}`b` over $`E \otimes_{D} E` is the difference of the two tautological
+points of the cover. -/
 private abbrev IsVectorCocycle (b : P →ₗ[R] E ⊗[D] E) : Prop :=
   vectorInl i (E ⊗[D] E) (Multiplicative.ofAdd b) =
     toConv (coverInr R D E) *
@@ -282,16 +291,16 @@ theorem counit_comp_regularVectorSection [Module.Projective R P] (h : IsShortExa
     (Bialgebra.counitAlgHom R D).comp h.regularVectorSection = Bialgebra.counitAlgHom R E :=
   h.exists_regularVectorSection.choose_spec.2
 
-/-- Applied form of `regularVectorSection_comp`: the chosen regular section sends the image of
-`x` under the quotient map back to `x`. -/
+/-- Applied form of {name}`regularVectorSection_comp`: the chosen regular section sends the image of
+{lean}`x` under the quotient map back to {lean}`x`. -/
 @[simp]
 theorem regularVectorSection_apply_hom [Module.Projective R P] (h : IsShortExact p i) (x : D) :
     h.regularVectorSection (p.hom x) = x := by
   simpa only [AlgHom.comp_apply, AlgHom.id_apply, BialgHom.coe_toAlgHom] using
     DFunLike.congr_fun h.regularVectorSection_comp x
 
-/-- Applied form of `counit_comp_regularVectorSection`: the counit of `D` at the value of the
-chosen regular section is the counit of `E`. -/
+/-- Applied form of {name}`counit_comp_regularVectorSection`: the counit of {lean}`D` at the value
+of the chosen regular section is the counit of {lean}`E`. -/
 @[simp]
 theorem counit_regularVectorSection_apply [Module.Projective R P] (h : IsShortExact p i)
     (x : E) :

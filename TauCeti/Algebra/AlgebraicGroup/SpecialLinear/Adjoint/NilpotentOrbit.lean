@@ -10,25 +10,27 @@ public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Adjoint.Orbit
 public import TauCeti.Algebra.Lie.GeneralLinear.NilpotentOrbit
 import TauCeti.Algebra.Lie.AdjointAction.Regular
 
+set_option doc.verso true
+
 /-!
-# Dimensions of nilpotent centralizers and orbits in `SLₙ`
+# Dimensions of nilpotent centralizers and orbits in $`\operatorname{SL}_n`
 
-For a nilpotent element of the actual cotangent-dual Lie algebra of `SLₙ`, let `λ`
-be the Jordan partition of its trace-zero matrix. In characteristic zero and positive
-matrix size, its scheme-theoretic group centralizer has dimension
-`∑ⱼ (λ'ⱼ)² - 1`. Over an algebraically closed field the adjoint orbit scheme has
-dimension `n² - ∑ⱼ (λ'ⱼ)²`. The regular type gives orbit dimension `n² - n`. For `n ≥ 2`,
-the subregular type gives the next largest dimension `n² - n - 2`.
+For a nilpotent element of the actual cotangent-dual Lie algebra of $`\operatorname{SL}_n`, let
+$`\lambda` be the Jordan partition of its trace-zero matrix. In characteristic zero and positive
+matrix size, its scheme-theoretic group centralizer has dimension $`\sum_j (\lambda'_j)^2 - 1`. Over
+an algebraically closed field the adjoint orbit scheme has dimension $`n^2 - \sum_j (\lambda'_j)^2`.
+The regular type gives orbit dimension $`n^2 - n`. For $`n \ge 2`, the subregular type gives the
+next largest dimension $`n^2 - n - 2`.
 
-These statements concern the existing centralizer Hopf ideal and projective orbit
-scheme of the actual adjoint representation, not just matrix tangent spaces. The
-comparison uses `cotangentDualLieEquivSl`, Cartier smoothness of centralizers, and
-the general adjoint orbit dimension theorem. All dimension equations are additive.
-The orbit formulas include size zero; the zero-size centralizer is treated separately.
+These statements concern the existing centralizer Hopf ideal and projective orbit scheme of the
+actual adjoint representation, not just matrix tangent spaces. The comparison uses
+{name}`TauCeti.SpecialLinear.cotangentDualLieEquivSl`, Cartier smoothness of centralizers, and the
+general adjoint orbit dimension theorem. All dimension equations are additive. The orbit formulas
+include size zero; the zero-size centralizer is treated separately.
 
 ## References
 
-* D. H. Collingwood and W. M. McGovern, *Nilpotent Orbits in Semisimple Lie Algebras*,
+* D. H. Collingwood and W. M. McGovern, _Nilpotent Orbits in Semisimple Lie Algebras_,
   §6.1, for the centralizer and orbit dimension formulas in type A.
 -/
 
@@ -42,8 +44,8 @@ universe u
 
 variable {k : Type u} [Field k] {n : ℕ}
 
-/-- The dimension of the scheme-theoretic centralizer in `SLₙ` equals the dimension of
-its trace-zero matrix Lie centralizer. -/
+/-- The dimension of the scheme-theoretic centralizer in $`\operatorname{SL}_n` equals the dimension
+of its trace-zero matrix Lie centralizer. -/
 theorem ringKrullDim_quotient_centralizerHopfIdeal_eq_finrank_ker_ad_sl [CharZero k]
     (x : Module.Dual k (Bialgebra.CotangentSpace k (coordinateHopfAlgebra k n))) :
     ringKrullDim (coordinateHopfAlgebra k n ⧸
@@ -53,8 +55,9 @@ theorem ringKrullDim_quotient_centralizerHopfIdeal_eq_finrank_ker_ad_sl [CharZer
   rw [ringKrullDim_quotient_centralizerHopfIdeal,
     ← (cotangentDualLieEquivSl n).finrank_ker_ad_apply x]
 
-/-- The scheme-theoretic centralizer of a nilpotent element of `Lie(SLₙ)` has dimension
-`∑ⱼ (λ'ⱼ)² - 1`. Positive size is necessary for the subtraction of one. -/
+/-- The scheme-theoretic centralizer of a nilpotent element of
+$`\operatorname{Lie}(\operatorname{SL}_n)` has dimension $`\sum_j (\lambda'_j)^2 - 1`. Positive size
+is necessary for the subtraction of one. -/
 theorem ringKrullDim_quotient_centralizerHopfIdeal_add_one_eq_sum_sq_conjugate_parts
     [CharZero k] (hn : n ≠ 0)
     (x : Module.Dual k (Bialgebra.CotangentSpace k (coordinateHopfAlgebra k n)))
@@ -95,7 +98,7 @@ attribute [local instance] Derivation.adjointComodule Comodule.prodTrivial
 
 variable [CharZero k] [IsAlgClosed k]
 
-/-- The dimension of an adjoint orbit in `SLₙ` equals the rank of the adjoint map
+/-- The dimension of an adjoint orbit in $`\operatorname{SL}_n` equals the rank of the adjoint map
 on its trace-zero matrix Lie algebra. -/
 theorem topologicalKrullDim_range_projectiveOrbitMap_eq_finrank_range_ad_sl
     (x : Module.Dual k (Bialgebra.CotangentSpace k (coordinateHopfAlgebra k n))) :
@@ -108,8 +111,8 @@ theorem topologicalKrullDim_range_projectiveOrbitMap_eq_finrank_range_ad_sl
   rw [topologicalKrullDim_range_projectiveOrbitMap_mk_one_eq_finrank_range_ad,
     ← (cotangentDualLieEquivSl n).finrank_range_ad_apply x]
 
-/-- The actual adjoint orbit of a nilpotent element of `Lie(SLₙ)` has dimension
-`n² - ∑ⱼ (λ'ⱼ)²`. -/
+/-- The actual adjoint orbit of a nilpotent element of $`\operatorname{Lie}(\operatorname{SL}_n)`
+has dimension $`n^2 - \sum_j (\lambda'_j)^2`. -/
 theorem topologicalKrullDim_range_projectiveOrbitMap_add_sum_sq_conjugate_parts
     (x : Module.Dual k (Bialgebra.CotangentSpace k (coordinateHopfAlgebra k n)))
     (hx : IsNilpotent (toLinAlgEquiv'
@@ -130,7 +133,8 @@ theorem topologicalKrullDim_range_projectiveOrbitMap_add_sum_sq_conjugate_parts
   · simpa only [Fintype.card_fin] using finrank_range_ad_sl_add_sum_sq_conjugate_parts
       (by simpa using hn) (cotangentDualLieEquivSl n x) hx
 
-/-- The adjoint orbit of a nilpotent element in `SLₙ` has dimension at most `n² - n`. -/
+/-- The adjoint orbit of a nilpotent element in $`\operatorname{SL}_n` has dimension at most
+$`n^2 - n`. -/
 theorem topologicalKrullDim_range_projectiveOrbitMap_add_le
     (x : Module.Dual k (Bialgebra.CotangentSpace k (coordinateHopfAlgebra k n)))
     (hx : IsNilpotent (toLinAlgEquiv'
@@ -144,7 +148,7 @@ theorem topologicalKrullDim_range_projectiveOrbitMap_add_le
   simpa only [Fintype.card_fin] using
     finrank_range_ad_sl_add_card_le (cotangentDualLieEquivSl n x) hx
 
-/-- The regular Jordan type `(n)` is characterized by adjoint orbit dimension `n² - n`. -/
+/-- The regular Jordan type $`(n)` is characterized by adjoint orbit dimension $`n^2 - n`. -/
 theorem topologicalKrullDim_range_projectiveOrbitMap_add_eq_iff
     (x : Module.Dual k (Bialgebra.CotangentSpace k (coordinateHopfAlgebra k n)))
     (hx : IsNilpotent (toLinAlgEquiv'
@@ -164,8 +168,8 @@ theorem topologicalKrullDim_range_projectiveOrbitMap_add_eq_iff
   · simpa only [Fintype.card_fin] using finrank_range_ad_sl_add_card_eq_iff
       (by simpa using hn) (cotangentDualLieEquivSl n x) hx
 
-/-- Away from the regular Jordan type, a nilpotent adjoint orbit in `SLₙ` has dimension
-at most `n² - n - 2`. -/
+/-- Away from the regular Jordan type, a nilpotent adjoint orbit in $`\operatorname{SL}_n` has
+dimension at most $`n^2 - n - 2`. -/
 theorem topologicalKrullDim_range_projectiveOrbitMap_add_add_two_le
     (x : Module.Dual k (Bialgebra.CotangentSpace k (coordinateHopfAlgebra k n)))
     (hx : IsNilpotent (toLinAlgEquiv'
@@ -182,8 +186,8 @@ theorem topologicalKrullDim_range_projectiveOrbitMap_add_add_two_le
   simpa only [Fintype.card_fin] using
     finrank_range_ad_sl_add_card_add_two_le (cotangentDualLieEquivSl n x) hx hreg
 
-/-- The subregular Jordan type `(n - 1, 1)` is characterized by adjoint orbit dimension
-`n² - n - 2`. The equivalence has no solutions at sizes zero and one. -/
+/-- The subregular Jordan type $`(n - 1, 1)` is characterized by adjoint orbit dimension
+$`n^2 - n - 2`. The equivalence has no solutions at sizes zero and one. -/
 theorem topologicalKrullDim_range_projectiveOrbitMap_add_add_two_eq_iff
     (x : Module.Dual k (Bialgebra.CotangentSpace k (coordinateHopfAlgebra k n)))
     (hx : IsNilpotent (toLinAlgEquiv'

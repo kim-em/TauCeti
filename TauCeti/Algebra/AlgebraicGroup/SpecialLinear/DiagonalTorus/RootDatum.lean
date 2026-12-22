@@ -11,61 +11,69 @@ public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Cocharacter
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.RootDatum.Basic
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Weight
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.A.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The root datum of the special linear group relative to its diagonal torus
 
-The diagonal torus of `SL_{r+1}` is the rank-`r` split torus embedded through the standard weights
-`ε₀, …, ε_r`, written in fundamental-weight coordinates by
-`TauCeti.SpecialLinear.diagonalTorusWeight`. Its character lattice is
-`X*(T) = ULift (Fin r) →₀ ℤ` in the fundamental-weight basis, and its cocharacter lattice is
-`X_*(T) = ULift (Fin r) → ℤ` in the dual basis, which is the basis of simple coroots. This file
-equips these lattices with the root datum of type `A_r`, indexed by the ordered pairs `(a, b)` of
-distinct matrix indices, that is, by the root subgroups `x_{ab}` of `SL_{r+1}`. The root indexed
-by `(a, b)` is `ε_a - ε_b`, its coroot is `e_a - e_b`, and the pairing is the split-torus dot
+The diagonal torus of $`\operatorname{SL}_{r+1}` is the rank-$`r` split torus embedded through the
+standard weights $`\varepsilon_0, \ldots, \varepsilon_r`, written in fundamental-weight coordinates
+by {name}`TauCeti.SpecialLinear.diagonalTorusWeight`. Its character lattice is $`X^*(T)`, the
+finitely supported functions from $`\operatorname{ULift}(\operatorname{Fin}(r))` to $`\mathbb{Z}` in
+the fundamental-weight basis, and its cocharacter lattice is
+$`X_*(T) = \operatorname{ULift}(\operatorname{Fin}(r)) \to \mathbb{Z}` in the dual basis, which is
+the basis of simple coroots. This file equips these lattices with the root datum of type $`A_r`,
+indexed by the ordered pairs $`(a, b)` of distinct matrix indices, that is, by the root subgroups
+$`x_{ab}` of $`\operatorname{SL}_{r+1}`. The root indexed by $`(a, b)` is
+$`\varepsilon_a - \varepsilon_b`, its coroot is $`e_a - e_b`, and the pairing is the split-torus dot
 pairing.
 
 The datum is obtained by transporting the pinned simply connected datum
-`TauCeti.DynkinType.typeASimplyConnectedRootDatum` with `RootPairing.map` along the universe lift
-of both lattices, the roots being reindexed by `TauCeti.DynkinType.typeAIndexEquiv`. Consequently
-its coroots span the cocharacter lattice: `SL_{r+1}` has the simply connected root datum of type
-`A_r`. What ties the datum to the group is
-`TauCeti.SpecialLinear.charOfPoint_ofAdd_diagonalRootDatum_root`: the root indexed by `(a, b)` is
-exactly the character through which the diagonal torus rescales the root subgroup `x_{ab}`.
+{name}`TauCeti.DynkinType.typeASimplyConnectedRootDatum` with {name}`RootPairing.map` along the
+universe lift of both lattices, the roots being reindexed by
+{name}`TauCeti.DynkinType.typeAIndexEquiv`. Consequently its coroots span the cocharacter lattice:
+$`\operatorname{SL}_{r+1}` has the simply connected root datum of type $`A_r`. What ties the datum
+to the group is {forward}`TauCeti.SpecialLinear.charOfPoint_ofAdd_diagonalRootDatum_root`: the root
+indexed by $`(a, b)` is exactly the character through which the diagonal torus rescales the root
+subgroup $`x_{ab}`.
 
 ## Main definitions
 
-* `TauCeti.SpecialLinear.diagonalRootDatum`: the type `A_r` root datum on the lattices of the
-  diagonal torus of `SL_{r+1}`.
-* `TauCeti.SpecialLinear.diagonalRootDatumEquiv`: the identification with the pinned simply
-  connected type-`A_r` datum, allowing its base to be transported to these lattices.
+* {forward}`TauCeti.SpecialLinear.diagonalRootDatum`: the type $`A_r` root datum on the lattices of
+  the diagonal torus of $`\operatorname{SL}_{r+1}`.
+* {forward}`TauCeti.SpecialLinear.diagonalRootDatumEquiv`: the identification with the pinned simply
+  connected type-$`A_r` datum, allowing its base to be transported to these lattices.
 
 ## Main results
 
-* `TauCeti.SpecialLinear.diagonalRootDatum_toLinearMap`: its pairing is the split-torus dot
+* {forward}`TauCeti.SpecialLinear.diagonalRootDatum_toLinearMap`: its pairing is the split-torus dot
   pairing.
-* `TauCeti.SpecialLinear.diagonalRootDatum_root_apply` and
-  `TauCeti.SpecialLinear.diagonalRootDatum_coroot_apply`: the roots `ε_a - ε_b` and coroots
-  `e_a - e_b` in coordinates.
-* `TauCeti.SpecialLinear.dotPairing_diagonalTorusWeight_coroot`: the standard weight `ε_k` pairs
-  with the coroot `e_a - e_b` to `[k = a] - [k = b]`.
-* `TauCeti.SpecialLinear.diagonalRootDatum_pairing_apply`: the Cartan integers.
-* `TauCeti.SpecialLinear.diagonalRootDatum_reflectionPerm`: reflections act on root indices by
-  transposing matrix indices.
-* `TauCeti.SpecialLinear.diagonalRootDatum_coroot_castSucc_succ`: the simple coroots are the
-  standard basis, and `TauCeti.SpecialLinear.corootSpan_diagonalRootDatum_eq_top`: the coroots
-  span the cocharacter lattice.
-* `TauCeti.SpecialLinear.charOfPoint_ofAdd_diagonalRootDatum_root`: the roots are the characters
-  of the diagonal torus on the root subgroups.
-* `TauCeti.SpecialLinear.diagonalTorusPoints_mul_rootSubgroupPoints_mul_inv_eq_root`: the pinning
-  equation, with the scaling character given by `diagonalRootDatum`.
+* {forward}`TauCeti.SpecialLinear.diagonalRootDatum_root_apply` and
+  {forward}`TauCeti.SpecialLinear.diagonalRootDatum_coroot_apply`: the roots
+  $`\varepsilon_a - \varepsilon_b` and coroots $`e_a - e_b` in coordinates.
+* {forward}`TauCeti.SpecialLinear.dotPairing_diagonalTorusWeight_coroot`: the standard weight
+  $`\varepsilon_k` pairs with the coroot $`e_a - e_b` to $`[k = a] - [k = b]`.
+* {forward}`TauCeti.SpecialLinear.diagonalRootDatum_pairing_apply`: the Cartan integers.
+* {forward}`TauCeti.SpecialLinear.diagonalRootDatum_reflectionPerm`: reflections act on root indices
+  by transposing matrix indices.
+* {forward}`TauCeti.SpecialLinear.diagonalRootDatum_coroot_castSucc_succ`: the simple coroots are
+  the standard basis, and {forward}`TauCeti.SpecialLinear.corootSpan_diagonalRootDatum_eq_top`: the
+  coroots span the cocharacter lattice.
+* {forward}`TauCeti.SpecialLinear.charOfPoint_ofAdd_diagonalRootDatum_root`: the roots are the
+  characters of the diagonal torus on the root subgroups.
+* {forward}`TauCeti.SpecialLinear.diagonalTorusPoints_mul_rootSubgroupPoints_mul_inv_eq_root`: the
+  pinning equation, with the scaling character given by
+  {forward (full := TauCeti.SpecialLinear.diagonalRootDatum)}`diagonalRootDatum`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21 and Example 21.2.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §26.3 and §27.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate I.
-* The construction follows `TauCeti.Algebra.AlgebraicGroup.Symplectic.DiagonalTorus.RootDatum`.
+* J. S. Milne, _Algebraic Groups_ (2017), §21 and Example 21.2.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §26.3 and §27.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate I.
+* The construction follows
+  {module -checked}`TauCeti.Algebra.AlgebraicGroup.Symplectic.DiagonalTorus.RootDatum`.
 -/
 
 public section
@@ -80,12 +88,12 @@ universe u w
 
 variable {r : ℕ}
 
-/-- The universe lift carries the pinned type `A_r` character lattice to the character lattice of
+/-- The universe lift carries the pinned type $`A_r` character lattice to the character lattice of
 the diagonal torus. -/
 private noncomputable def characterEquiv (r : ℕ) : (Fin r → ℤ) ≃ₗ[ℤ] (ULift.{u} (Fin r) →₀ ℤ) :=
   (LinearEquiv.funCongrLeft ℤ ℤ Equiv.ulift).trans (Finsupp.linearEquivFunOnFinite ℤ ℤ _).symm
 
-/-- The universe lift carries the pinned type `A_r` cocharacter lattice to the cocharacter lattice
+/-- The universe lift carries the pinned type $`A_r` cocharacter lattice to the cocharacter lattice
 of the diagonal torus. -/
 private noncomputable def cocharacterEquiv (r : ℕ) : (Fin r → ℤ) ≃ₗ[ℤ] (ULift.{u} (Fin r) → ℤ) :=
   LinearEquiv.funCongrLeft ℤ ℤ Equiv.ulift
@@ -104,17 +112,17 @@ private lemma dotPairing_characterEquiv_cocharacterEquiv (x y : Fin r → ℤ) :
   exact Fintype.sum_equiv Equiv.ulift _ _ fun _ => by
     rw [characterEquiv_apply, cocharacterEquiv_apply, Equiv.ulift_apply]
 
-/-- **The root datum of `SL_{r+1}` relative to its diagonal torus.** It is the pinned simply
-connected datum of type `A_r`, written on the character and cocharacter lattices of the diagonal
-torus and indexed by the ordered pairs of distinct matrix indices. -/
+/-- *The root datum of $`\operatorname{SL}_{r+1}` relative to its diagonal torus.* It is the pinned
+simply connected datum of type $`A_r`, written on the character and cocharacter lattices of the
+diagonal torus and indexed by the ordered pairs of distinct matrix indices. -/
 noncomputable def diagonalRootDatum (r : ℕ) :
     RootDatum (SplitTorus.CoordinateRootIndex (Fin (r + 1))) (ULift.{u} (Fin r) →₀ ℤ)
       (ULift.{u} (Fin r) → ℤ) :=
   (typeASimplyConnectedRootDatum r).map (typeAIndexEquiv r).symm (characterEquiv r)
     (cocharacterEquiv r)
 
-/-- The identification of the pinned simply connected type-`A` datum with the root datum
-on the diagonal torus lattices of `SL_{r+1}`. -/
+/-- The identification of the pinned simply connected type-{name}`A` datum with the root datum
+on the diagonal torus lattices of $`\operatorname{SL}_{r+1}`. -/
 noncomputable def diagonalRootDatumEquiv (r : ℕ) :
     (typeASimplyConnectedRootDatum r).Equiv (diagonalRootDatum.{u} r) where
   weightMap := (characterEquiv r).toLinearMap
@@ -160,7 +168,7 @@ private lemma diagonalRootDatum_coroot_eq (p : SplitTorus.CoordinateRootIndex (F
       cocharacterEquiv.{u} r ((typeASimplyConnectedRootDatum r).coroot (typeAIndexEquiv r p)) := by
   simp [diagonalRootDatum, RootPairing.map]
 
-/-- The pairing of `diagonalRootDatum` is the split-torus dot pairing. -/
+/-- The pairing of {name}`diagonalRootDatum` is the split-torus dot pairing. -/
 @[simp]
 theorem diagonalRootDatum_toLinearMap (r : ℕ) :
     (diagonalRootDatum.{u} r).toLinearMap = SplitTorus.dotPairing := by
@@ -170,8 +178,8 @@ theorem diagonalRootDatum_toLinearMap (r : ℕ) :
   rw [dotPairing_characterEquiv_cocharacterEquiv]
   simp [diagonalRootDatum, RootPairing.map]
 
-/-- **The roots are the differences of standard weights.** The root indexed by `(a, b)` is
-`ε_a - ε_b`, written in fundamental-weight coordinates. -/
+/-- *The roots are the differences of standard weights.* The root indexed by $`(a, b)` is
+$`\varepsilon_a - \varepsilon_b`, written in fundamental-weight coordinates. -/
 @[simp]
 theorem diagonalRootDatum_root_apply (p : SplitTorus.CoordinateRootIndex (Fin (r + 1)))
     (i : ULift.{u} (Fin r)) :
@@ -212,8 +220,8 @@ theorem weightCharacter_diagonalTorusWeight_sub_eq_root_iff
     ext i
     simp
 
-/-- **The coroots in simple-coroot coordinates.** The coroot indexed by `(a, b)` is `e_a - e_b`,
-whose `i`-th simple-coroot coordinate is `[a ≤ i] - [b ≤ i]`. -/
+/-- *The coroots in simple-coroot coordinates.* The coroot indexed by $`(a, b)` is $`e_a - e_b`,
+whose {lean}`i`-th simple-coroot coordinate is $`[a \le i] - [b \le i]`. -/
 @[simp]
 theorem diagonalRootDatum_coroot_apply (p : SplitTorus.CoordinateRootIndex (Fin (r + 1)))
     (i : ULift.{u} (Fin r)) :
@@ -222,8 +230,8 @@ theorem diagonalRootDatum_coroot_apply (p : SplitTorus.CoordinateRootIndex (Fin 
           := by
   rw [diagonalRootDatum_coroot_eq, cocharacterEquiv_apply, coroot_typeAIndexEquiv]
 
-/-- **The standard weights pair with the coroots as coordinate functions.** The pairing of the
-standard weight `ε_k` with the coroot `e_a - e_b` is `[k = a] - [k = b]`. -/
+/-- *The standard weights pair with the coroots as coordinate functions.* The pairing of the
+standard weight $`\varepsilon_k` with the coroot $`e_a - e_b` is $`[k = a] - [k = b]`. -/
 theorem dotPairing_diagonalTorusWeight_coroot (k : Fin (r + 1))
     (p : SplitTorus.CoordinateRootIndex (Fin (r + 1))) :
     SplitTorus.dotPairing (Finsupp.equivFunOnFinite.symm (diagonalTorusWeight.{u} r k))
@@ -242,7 +250,8 @@ theorem dotPairing_diagonalTorusWeight_coroot (k : Fin (r + 1))
   have hb := p.val.2.isLt
   split_ifs <;> omega
 
-/-- The pairing of `diagonalRootDatum` is the pinned type `A_r` pairing, read on ordered pairs. -/
+/-- The pairing of {name}`diagonalRootDatum` is the pinned type $`A_r` pairing, read on ordered
+pairs. -/
 private lemma diagonalRootDatum_pairing_eq (p q : SplitTorus.CoordinateRootIndex (Fin (r + 1))) :
     (diagonalRootDatum.{u} r).pairing p q =
       (typeASimplyConnectedRootDatum r).pairing (typeAIndexEquiv r p) (typeAIndexEquiv r q) := by
@@ -250,8 +259,8 @@ private lemma diagonalRootDatum_pairing_eq (p q : SplitTorus.CoordinateRootIndex
     diagonalRootDatum_root_eq, diagonalRootDatum_coroot_eq,
     dotPairing_characterEquiv_cocharacterEquiv, toLinearMap_typeASimplyConnectedRootDatum]
 
-/-- **The Cartan integers.** The pairing of the root `ε_a - ε_b` with the coroot `e_c - e_d` is
-`[a = c] - [a = d] - ([b = c] - [b = d])`. -/
+/-- *The Cartan integers.* The pairing of the root $`\varepsilon_a - \varepsilon_b` with the coroot
+$`e_c - e_d` is $`[a = c] - [a = d] - ([b = c] - [b = d])`. -/
 @[simp]
 theorem diagonalRootDatum_pairing_apply (p q : SplitTorus.CoordinateRootIndex (Fin (r + 1))) :
     (diagonalRootDatum.{u} r).pairing p q =
@@ -265,13 +274,13 @@ theorem diagonalRootDatum_pairing_comm (p q : SplitTorus.CoordinateRootIndex (Fi
   rw [diagonalRootDatum_pairing_eq, diagonalRootDatum_pairing_eq,
     pairing_typeASimplyConnectedRootDatum_comm]
 
-/-- The root datum of the diagonal torus of `SL_{r+1}` is reduced. -/
+/-- The root datum of the diagonal torus of $`\operatorname{SL}_{r+1}` is reduced. -/
 instance isReduced_diagonalRootDatum (r : ℕ) : (diagonalRootDatum.{u} r).IsReduced :=
   RootPairing.isReduced_of_pairing_comm _ diagonalRootDatum_pairing_comm
 
-/-- **Reflections transpose matrix indices.** The reflection in the root indexed by `(a, b)` sends
-the root indexed by `(c, d)` to the one indexed by `(s c, s d)`, where `s` is the transposition of
-`a` and `b`. -/
+/-- *Reflections transpose matrix indices.* The reflection in the root indexed by $`(a, b)` sends
+the root indexed by $`(c, d)` to the one indexed by $`(s(c), s(d))`, where $`s` is the transposition
+of $`a` and $`b`. -/
 @[simp]
 theorem diagonalRootDatum_reflectionPerm (p q : SplitTorus.CoordinateRootIndex (Fin (r + 1))) :
     (diagonalRootDatum.{u} r).reflectionPerm p q =
@@ -280,8 +289,8 @@ theorem diagonalRootDatum_reflectionPerm (p q : SplitTorus.CoordinateRootIndex (
   rw [SplitTorus.coordinatePermRootIndex_coe, ← typeAIndexEquiv_symm_reflectionPerm]
   simp [diagonalRootDatum, RootPairing.map]
 
-/-- **The simple coroots are the standard basis.** The coroot of the simple root
-`ε_i - ε_{i+1}` is the `i`-th basis vector of the cocharacter lattice. -/
+/-- *The simple coroots are the standard basis.* The coroot of the simple root
+$`\varepsilon_i - \varepsilon_{i+1}` is the {lean}`i`-th basis vector of the cocharacter lattice. -/
 theorem diagonalRootDatum_coroot_castSucc_succ (i : Fin r) :
     (diagonalRootDatum.{u} r).coroot ⟨(i.castSucc, i.succ), Fin.castSucc_lt_succ.ne⟩ =
       Pi.single (ULift.up i) 1 := by
@@ -290,8 +299,8 @@ theorem diagonalRootDatum_coroot_castSucc_succ (i : Fin r) :
     Fin.le_def, Fin.val_castSucc, Fin.val_succ]
   split_ifs <;> omega
 
-/-- **The root datum of `SL_{r+1}` is simply connected**: its coroots span the cocharacter lattice
-of the diagonal torus. -/
+/-- *The root datum of $`\operatorname{SL}_{r+1}` is simply connected*: its coroots span the
+cocharacter lattice of the diagonal torus. -/
 theorem corootSpan_diagonalRootDatum_eq_top (r : ℕ) :
     (diagonalRootDatum.{u} r).corootSpan ℤ = ⊤ := by
   classical
@@ -306,9 +315,9 @@ section Points
 
 variable {R : Type u} [CommRing R] {A : Type w} [CommRing A] [Algebra R A]
 
-/-- **The roots are characters of the diagonal torus.** Evaluated at a point of the split torus,
-the root `ε_a - ε_b` of `diagonalRootDatum` is the quotient of the values of the standard weights
-`ε_a` and `ε_b`. -/
+/-- *The roots are characters of the diagonal torus.* Evaluated at a point of the split torus, the
+root $`\varepsilon_a - \varepsilon_b` of {name}`diagonalRootDatum` is the quotient of the values of
+the standard weights $`\varepsilon_a` and $`\varepsilon_b`. -/
 theorem charOfPoint_ofAdd_diagonalRootDatum_root
     (p : SplitTorus.CoordinateRootIndex (Fin (r + 1)))
     (t : WithConv (MonoidAlgebra R (Multiplicative (ULift.{u} (Fin r) →₀ ℤ)) →ₐ[R] A)) :
@@ -324,9 +333,9 @@ theorem charOfPoint_ofAdd_diagonalRootDatum_root
     rw [SplitTorus.toAdd_weightCharacter, toAdd_ofAdd, diagonalRootDatum_root_apply, Pi.sub_apply]
   rw [hw, SplitTorus.charOfPoint_weightCharacter, torusCharacter_sub]
 
-/-- **The pinning equation of `SL_{r+1}`, with the roots of `diagonalRootDatum`.** Conjugation by a
-point of the diagonal torus scales the parameter of the root subgroup `x_{ab}` by the value of the
-root indexed by `(a, b)`. -/
+/-- *The pinning equation of $`\operatorname{SL}_{r+1}`, with the roots of
+{name}`diagonalRootDatum`.* Conjugation by a point of the diagonal torus scales the parameter of the
+root subgroup $`x_{ab}` by the value of the root indexed by $`(a, b)`. -/
 theorem diagonalTorusPoints_mul_rootSubgroupPoints_mul_inv_eq_root
     (p : SplitTorus.CoordinateRootIndex (Fin (r + 1)))
     (t : WithConv (MonoidAlgebra R (Multiplicative (ULift.{u} (Fin r) →₀ ℤ)) →ₐ[R] A))

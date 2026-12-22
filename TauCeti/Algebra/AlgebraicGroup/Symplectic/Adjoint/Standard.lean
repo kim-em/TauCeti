@@ -10,6 +10,8 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Adjoint.Basic
 
 import TauCeti.LinearAlgebra.LinearEquiv.Basic
 
+set_option doc.verso true
+
 /-!
 # The symplectic adjoint action in the standard representation
 

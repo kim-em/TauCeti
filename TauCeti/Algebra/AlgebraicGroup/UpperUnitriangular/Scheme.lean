@@ -12,13 +12,16 @@ public import TauCeti.Algebra.AlgebraicGroup.UpperUnitriangular.FunctorOfPoints
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.ClosedImmersion
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.FiniteType
 import TauCeti.CategoryTheory.Comma.Over
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The upper-unitriangular group scheme
 
-For a commutative ring `R`, the polynomial Hopf algebra on the entries strictly above the
-diagonal represents the upper-unitriangular group `U_n`.  The entrywise inclusion of
-upper-unitriangular matrices into `GL_n` is represented by a surjective coordinate Hopf-algebra
+For a commutative ring $`R`, the polynomial Hopf algebra on the entries strictly above the diagonal
+represents the upper-unitriangular group $`U_n`. The entrywise inclusion of upper-unitriangular
+matrices into $`\operatorname{GL}_n` is represented by a surjective coordinate Hopf-algebra
 morphism, and hence gives a closed immersion of affine group schemes.
 
 The construction includes rank zero and the zero ring.  As in the existing general-linear
@@ -26,25 +29,27 @@ scheme interface, scheme-valued points are stated in the same universe as the ba
 
 ## Main declarations
 
-* `TauCeti.UpperUnitriangular.coordinateMap`: the coordinate morphism
-  `O(GL_n) ⟶ O(U_n)`.
-* `TauCeti.UpperUnitriangular.isUpperUnitriangular_map_coordinateMap_genericMatrix`: the image
-  of the generic matrix of `GL_n` under the coordinate morphism is upper unitriangular.
-* `TauCeti.UpperUnitriangular.mapGroupLike_coordinateMap_determinantGroupLike`: the determinant
-  of `GL_n` restricts to the trivial character of `U_n`.
-* `TauCeti.UpperUnitriangular.groupScheme`: the finite-type affine upper-unitriangular group
-  scheme on a finite linearly ordered index type.
-* `TauCeti.UpperUnitriangular.inclusion`: the closed immersion `U_n ⟶ GL_n`.
-* `TauCeti.UpperUnitriangular.schemePointsMulEquiv`: scheme-valued points are
+* {forward}`TauCeti.UpperUnitriangular.coordinateMap`: the coordinate morphism
+  $`O(\operatorname{GL}_n) \longrightarrow O(U_n)`.
+* {forward}`TauCeti.UpperUnitriangular.isUpperUnitriangular_map_coordinateMap_genericMatrix`: the
+  image of the generic matrix of $`\operatorname{GL}_n` under the coordinate morphism is upper
+  unitriangular.
+* {forward}`TauCeti.UpperUnitriangular.mapGroupLike_coordinateMap_determinantGroupLike`: the
+  determinant of $`\operatorname{GL}_n` restricts to the trivial character of $`U_n`.
+* {forward}`TauCeti.UpperUnitriangular.groupScheme`: the finite-type affine upper-unitriangular
+  group scheme on a finite linearly ordered index type.
+* {forward}`TauCeti.UpperUnitriangular.inclusion`: the closed immersion
+  $`U_n \longrightarrow \operatorname{GL}_n`.
+* {forward}`TauCeti.UpperUnitriangular.schemePointsMulEquiv`: scheme-valued points are
   upper-unitriangular matrices on the chosen index type.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, Section 2.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, Section 2.4.
 
 The functor-of-points recovery follows the pattern used for root subgroups in
-`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Subgroup`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Subgroup`.
 -/
 
 public section
@@ -71,8 +76,8 @@ noncomputable def inclusionPoints :
     ((upperUnitriangularGroup (Fin n) A).subtype.comp
       (pointsMulEquiv (R := R) (A := A) (Fin n)).toMonoidHom)
 
-/-- The general-linear matrix attached to `inclusionPoints f` is the underlying matrix of the
-upper-unitriangular point attached to `f`. -/
+/-- The general-linear matrix attached to {lean}`inclusionPoints (R := R) n f` is the underlying
+matrix of the upper-unitriangular point attached to {lean}`f`. -/
 @[simp]
 theorem pointToGeneralLinear_inclusionPoints
     (f : WithConv (coordinateHopfAlgebra R (Fin n) →ₐ[R] A)) :
@@ -117,13 +122,13 @@ noncomputable def inclusionPointsMap :
     ext f
     exact (mapValue_inclusionPoints (R := R) n φ.hom f).symm
 
-/-- The coordinate morphism `O(GL_n) ⟶ O(U_n)` recovered from the natural inclusion on
-points. -/
+/-- The coordinate morphism $`O(\operatorname{GL}_n) \longrightarrow O(U_n)` recovered from the
+natural inclusion on points. -/
 noncomputable def coordinateMap :
     GeneralLinear.coordinateHopfAlgebra R n ⟶ coordinateHopfAlgebra R (Fin n) :=
   CommHopfAlgCat.homOfPointsMap (inclusionPointsMap.{u, u} (R := R) n)
 
-/-- Precomposition by `coordinateMap` is the upper-unitriangular inclusion on points. -/
+/-- Precomposition by {name}`coordinateMap` is the upper-unitriangular inclusion on points. -/
 theorem mapPointsFunctor_coordinateMap :
     (CommHopfAlgCat.Hom.mapPointsFunctor.{u, u, u} (coordinateMap R n) :
       HopfAlgebra.pointsFunctor (R := R) (H := coordinateHopfAlgebra R (Fin n)) ⟶
@@ -131,7 +136,7 @@ theorem mapPointsFunctor_coordinateMap :
       inclusionPointsMap.{u, u} (R := R) n :=
   CommHopfAlgCat.mapPointsFunctor_homOfPointsMap _
 
-/-- On every same-universe value algebra, `coordinateMap` induces the ordinary inclusion of
+/-- On every same-universe value algebra, {name}`coordinateMap` induces the ordinary inclusion of
 upper-unitriangular matrices. -/
 @[simp]
 theorem mapPointsFunctor_coordinateMap_app (A : CommAlgCat.{u} R)
@@ -184,8 +189,8 @@ theorem coordinateMap_genericMatrix_apply (i j : Fin n) :
     _ = coordinateHopfAlgebraAlgEquiv R (Fin n) (genericMatrix R (Fin n) i j) := by
       exact pointsMulEquiv_id_apply R n i j
 
-/-- Restricted to the upper-unitriangular subgroup of `GLₙ`, the generic matrix is upper
-unitriangular. -/
+/-- Restricted to the upper-unitriangular subgroup of $`\operatorname{GL}_n`, the generic matrix is
+upper unitriangular. -/
 theorem isUpperUnitriangular_map_coordinateMap_genericMatrix :
     ((GeneralLinear.genericMatrix R n).map (coordinateMap R n).hom).IsUpperUnitriangular := by
   have h : (GeneralLinear.genericMatrix R n).map (coordinateMap R n).hom =
@@ -195,8 +200,8 @@ theorem isUpperUnitriangular_map_coordinateMap_genericMatrix :
   rw [h]
   exact (isUpperUnitriangular_genericMatrix R (Fin n)).map _
 
-/-- The determinant of `GLₙ` restricts to the trivial character of the upper-unitriangular
-subgroup. -/
+/-- The determinant of $`\operatorname{GL}_n` restricts to the trivial character of the
+upper-unitriangular subgroup. -/
 @[simp]
 theorem mapGroupLike_coordinateMap_determinantGroupLike :
     (coordinateMap R n).hom.mapGroupLike (GeneralLinear.determinantGroupLike R n) = 1 :=
@@ -204,9 +209,9 @@ theorem mapGroupLike_coordinateMap_determinantGroupLike :
     rw [GeneralLinear.val_mapGroupLike_determinantGroupLike,
       (isUpperUnitriangular_map_coordinateMap_genericMatrix R n).det_eq_one, GroupLike.val_one]
 
-/-- Precomposition by `coordinateMap` sends the point of an upper-unitriangular matrix to the
-general-linear point of the same matrix. Unlike `mapPointsFunctor_coordinateMap_app`, this holds
-for value algebras in every universe. -/
+/-- Precomposition by {name}`coordinateMap` sends the point of an upper-unitriangular matrix to the
+general-linear point of the same matrix. Unlike {name}`mapPointsFunctor_coordinateMap_app`, this
+holds for value algebras in every universe. -/
 theorem upperUnitriangularToPoint_comp_coordinateMap {A : Type w} [CommRing A] [Algebra R A]
     (g : upperUnitriangularGroup (Fin n) A) :
     (upperUnitriangularToPoint R (Fin n) g).ofConv.comp
@@ -249,7 +254,7 @@ private theorem coordinateMap_toAlgHom_surjective :
         _ = coordinateHopfAlgebraAlgEquiv R (Fin n) (p * MvPolynomial.X ij) := by
           rw [genericMatrix_apply_of_lt R (Fin n) ij.property, map_mul]
 
-/-- The coordinate morphism `O(GL_n) ⟶ O(U_n)` is surjective. -/
+/-- The coordinate morphism $`O(\operatorname{GL}_n) \longrightarrow O(U_n)` is surjective. -/
 theorem coordinateMap_surjective : Function.Surjective (coordinateMap R n).hom :=
   coordinateMap_toAlgHom_surjective R n
 
@@ -282,14 +287,14 @@ theorem groupScheme_X_left :
 
 end GroupScheme
 
-/-- The closed immersion of the upper-unitriangular group scheme into `GL_n`. -/
+/-- The closed immersion of the upper-unitriangular group scheme into $`\operatorname{GL}_n`. -/
 noncomputable def inclusion : groupScheme R (Fin n) ⟶ GeneralLinear.groupScheme R n :=
   eqToHom (groupScheme_def R (Fin n)) ≫
     (AlgebraicGeometry.hopfSpec (CommRingCat.of R)).map (coordinateMap R n).op ≫
     eqToHom (GeneralLinear.groupScheme_def R n).symm
 
 /-- The upper-unitriangular inclusion is relative spectrum applied contravariantly to
-`coordinateMap`. -/
+{name}`coordinateMap`. -/
 theorem inclusion_def :
     inclusion R n =
       eqToHom (groupScheme_def R (Fin n)) ≫
@@ -314,7 +319,7 @@ instance locallyOfFiniteType_groupScheme (m : Type) [Fintype m] [LinearOrder m] 
         rw [← finiteTypeCoordinateHopfAlgebra_obj]
         exact (finiteTypeCoordinateHopfAlgebra R m).property)
 
-/-- The inclusion `U_n ⟶ GL_n` is a closed immersion. -/
+/-- The inclusion $`U_n \longrightarrow \operatorname{GL}_n` is a closed immersion. -/
 instance isClosedImmersion_inclusion :
     AlgebraicGeometry.IsClosedImmersion (inclusion R n).hom.hom.left := by
   let e₁ := (eqToHom (groupScheme_def R (Fin n))).hom.hom.left
@@ -370,7 +375,7 @@ noncomputable def schemePointsMulEquiv :
   (groupSchemePointMulEquiv m A).symm.trans (pointsMulEquiv R m)
 
 /-- A scheme point presented by an algebra point corresponds to the same upper-unitriangular
-matrix under `schemePointsMulEquiv`. -/
+matrix under {name}`schemePointsMulEquiv`. -/
 @[simp]
 theorem schemePointsMulEquiv_groupSchemePointMulEquiv
     (q : WithConv (coordinateHopfAlgebra R m →ₐ[R] A)) :
@@ -397,8 +402,8 @@ theorem schemePointsMulEquiv_symm_apply (g : upperUnitriangularGroup m A) :
 variable {B : Type u} [CommRing B] [Algebra R B]
 
 /-- The scheme-valued point identification is covariantly natural in the value algebra. An
-`R`-algebra map `A → B` becomes precomposition by the reversed spectrum map and acts entrywise on
-the corresponding upper-unitriangular matrix. -/
+{lean}`R`-algebra map $`A \to B` becomes precomposition by the reversed spectrum map and acts
+entrywise on the corresponding upper-unitriangular matrix. -/
 theorem schemePointsMulEquiv_mapValue (φ : A →ₐ[R] B)
     (p : (AlgebraicGeometry.Spec (CommRingCat.of A)).asOver
         (AlgebraicGeometry.Spec (CommRingCat.of R)) ⟶ (groupScheme R m).X) :
@@ -427,8 +432,8 @@ private theorem groupSchemePointMulEquiv_comp_inclusion
         (GeneralLinear.groupSchemePointMulEquiv_apply_left n A)
         (groupSchemePointMulEquiv_apply_left (Fin n) A) (coordinateMap R n) q)
 
-/-- Composing a scheme-valued point with `U_n ⟶ GL_n` is ordinary subgroup inclusion on
-matrices. -/
+/-- Composing a scheme-valued point with $`U_n \longrightarrow \operatorname{GL}_n` is ordinary
+subgroup inclusion on matrices. -/
 @[simp]
 theorem schemePointsMulEquiv_comp_inclusion
     (p : (AlgebraicGeometry.Spec (CommRingCat.of A)).asOver

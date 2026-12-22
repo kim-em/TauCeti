@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.CharacterLattice
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Character lattices of split tori
@@ -16,14 +19,14 @@ and its absolute-Galois action is trivial.
 
 ## Main declarations
 
-* `TauCeti.SplitTorus.characterLatticeEquiv`: the intrinsic character lattice of a split
+* {forward}`TauCeti.SplitTorus.characterLatticeEquiv`: the intrinsic character lattice of a split
   presentation is its defining free abelian group.
-* `TauCeti.SplitTorus.smul_characterLattice_eq_self`: the absolute-Galois action on a split
+* {forward}`TauCeti.SplitTorus.smul_characterLattice_eq_self`: the absolute-Galois action on a split
   torus's character lattice is trivial.
 
 ## References
 
-See J. S. Milne, *Algebraic Groups* (2017), Definition 12.17.
+See J. S. Milne, _Algebraic Groups_ (2017), Definition 12.17.
 -/
 
 public section
@@ -35,7 +38,7 @@ universe u
 namespace SplitTorus
 
 /-- The additive character lattice of a split-torus presentation is its defining finite-rank
-free `ℤ`-module. -/
+free $`\mathbb{Z}`-module. -/
 noncomputable def characterLatticeEquiv
     (k : Type u) [Field k] (σ : Type u) [Finite σ] :
     CommHopfAlgCat.additiveCharacterGroup
@@ -57,8 +60,9 @@ theorem ofAdd_characterLatticeEquiv_apply
         (characterGroup σ) x.toMul := by
   rfl
 
-/-- A split-torus character corresponds to `m` exactly when base change identifies its underlying
-group-like element with the standard monomial indexed by `Multiplicative.ofAdd m`. -/
+/-- A split-torus character corresponds to {lean}`m` exactly when base change identifies its
+underlying group-like element with the standard monomial indexed by {lean}`Multiplicative.ofAdd m`.
+-/
 @[simp]
 theorem characterLatticeEquiv_apply_eq_iff
     (k : Type u) [Field k] (σ : Type u) [Finite σ]
@@ -73,8 +77,8 @@ theorem characterLatticeEquiv_apply_eq_iff
   exact DiagonalizableGroup.geometricCharacterGroupEquiv_apply_eq_iff k
     (characterGroup σ) x.toMul (Multiplicative.ofAdd m)
 
-/-- The inverse split-torus character corresponding to `m` is the standard monomial indexed by
-`Multiplicative.ofAdd m` in the scalar-extended coordinate ring. -/
+/-- The inverse split-torus character corresponding to {lean}`m` is the standard monomial indexed by
+{lean}`Multiplicative.ofAdd m` in the scalar-extended coordinate ring. -/
 @[simp]
 theorem characterLatticeEquiv_symm_apply_toMul_val
     (k : Type u) [Field k] (σ : Type u) [Finite σ] (m : σ →₀ ℤ) :

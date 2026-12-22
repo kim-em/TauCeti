@@ -6,44 +6,49 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Scheme
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relabelling the coordinates of a split torus
 
-A permutation `τ` of the index set of the rank-`sigma` split torus permutes its coordinates, hence
-acts on its character lattice `sigma →₀ ℤ`, on its coordinate Hopf algebra, and on the group scheme
-itself. This file records that action at all three levels, together with its two structural
-identities: it is multiplicative in `τ` and trivial at the identity permutation.
+A permutation $`\tau` of the index set of the rank-$`\sigma` split torus permutes its coordinates,
+hence acts on its character lattice $`\sigma \to_0 \mathbb{Z}`, on its coordinate Hopf algebra, and
+on the group scheme itself. This file records that action at all three levels, together with its two
+structural identities: it is multiplicative in $`\tau` and trivial at the identity permutation.
 
-The character-lattice map sends a character `χ` to `χ ∘ τ⁻¹`. On points, a character is
-precomposed with this map, so a coordinate tuple `d` becomes `d ∘ τ`. A consumer that has to
-check a finite-order
-relation for a relabelling — the graph automorphism of a Chevalley group is the case this file was
-written for — gets it from the two identities below and the order of `τ` in `Equiv.Perm sigma`,
-with no further computation.
+The character-lattice map sends a character $`\chi` to $`\chi \circ \tau^{-1}`. On points, a
+character is precomposed with this map, so a coordinate tuple $`d` becomes $`d \circ \tau`. A
+consumer that has to check a finite-order relation for a relabelling — the graph automorphism of a
+Chevalley group is the case this file was written for — gets it from the two identities below and
+the order of $`\tau` in $`\operatorname{Perm}(\sigma)`, with no further computation.
 
 ## Main declarations
 
-* `TauCeti.SplitTorus.characterRelabel`: the induced automorphism of the character lattice.
-* `TauCeti.SplitTorus.characterRelabelHom`: the same map, read in `FGCommGrpCat`.
-* `TauCeti.SplitTorus.relabelCoordinateMap`: the induced automorphism of the coordinate
-  Hopf algebra, with `pointsMulEquiv_mapDomain_relabelCoordinateMap` describing its
-  action on algebra-valued points.
-* `TauCeti.SplitTorus.relabel`: the induced automorphism of the split-torus group scheme.
-* `TauCeti.SplitTorus.relabelIso`: the same automorphism as a bundled isomorphism.
-* `TauCeti.SplitTorus.schemePointsMulEquiv_relabel`: its action on coordinate tuples.
+* {forward}`TauCeti.SplitTorus.characterRelabel`: the induced automorphism of the character lattice.
+* {forward}`TauCeti.SplitTorus.characterRelabelHom`: the same map, read in
+  {forward_lean (ns := TauCeti.SplitTorus)}`FGCommGrpCat`.
+* {forward}`TauCeti.SplitTorus.relabelCoordinateMap`: the induced automorphism of the coordinate
+  Hopf algebra, with
+  {forward (full := TauCeti.SplitTorus.pointsMulEquiv_mapDomain_relabelCoordinateMap)}`pointsMulEquiv_mapDomain_relabelCoordinateMap`
+  describing its action on algebra-valued points.
+* {forward}`TauCeti.SplitTorus.relabel`: the induced automorphism of the split-torus group scheme.
+* {forward}`TauCeti.SplitTorus.relabelIso`: the same automorphism as a bundled isomorphism.
+* {forward}`TauCeti.SplitTorus.schemePointsMulEquiv_relabel`: its action on coordinate tuples.
 
 ## Universes
 
-The character lattice and the coordinate Hopf algebra are relabelled for a base ring in an
-arbitrary universe. From `relabel` onwards the base ring and the index set must share a universe:
-`TauCeti.SplitTorus.groupScheme` takes `(R sigma : Type u)`, and its scheme-valued points take the
-value algebra in that same universe, because Mathlib's `hopfSpec` and `Spec.mapMulEquiv` are
-same-universe.
+The character lattice and the coordinate Hopf algebra are relabelled for a base ring in an arbitrary
+universe. From {forward (full := TauCeti.SplitTorus.relabel)}`relabel` onwards the base ring and the
+index set must share a universe: {name}`TauCeti.SplitTorus.groupScheme` takes both in one
+universe, and its scheme-valued points take the value algebra in that same universe,
+because Mathlib's {name (full := AlgebraicGeometry.hopfSpec)}`hopfSpec` and
+{name (full := AlgebraicGeometry.Spec.mapMulEquiv)}`Spec.mapMulEquiv` are same-universe.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §12.
+* J. S. Milne, _Algebraic Groups_ (2017), §12.
 -/
 
 public section
@@ -56,8 +61,8 @@ universe u v w
 
 variable {sigma : Type u}
 
-/-- **Relabelling the characters of the rank-`sigma` split torus along a permutation of `sigma`.**
-It sends the character `χ` to `χ ∘ τ⁻¹`. -/
+/-- *Relabelling the characters of the rank-{lean}`sigma` split torus along a permutation of
+{lean}`sigma`.* It sends the character $`\chi` to $`\chi \circ \tau^{-1}`. -/
 noncomputable def characterRelabel (τ : Equiv.Perm sigma) :
     Multiplicative (sigma →₀ ℤ) ≃* Multiplicative (sigma →₀ ℤ) :=
   AddEquiv.toMultiplicative (Finsupp.domCongr τ)
@@ -73,8 +78,8 @@ theorem characterRelabel_ofAdd (τ : Equiv.Perm sigma) (f : sigma →₀ ℤ) :
     characterRelabel τ (Multiplicative.ofAdd f) =
       Multiplicative.ofAdd (Finsupp.equivMapDomain τ f) := (rfl)
 
-/-- Relabelling sends a multiple of the coordinate character of `a` to the same multiple of the
-coordinate character of `τ a`. -/
+/-- Relabelling sends a multiple of the coordinate character of {lean}`a` to the same multiple of
+the coordinate character of {lean}`τ a`. -/
 theorem characterRelabel_ofAdd_single (τ : Equiv.Perm sigma) (a : sigma) (n : ℤ) :
     characterRelabel τ (Multiplicative.ofAdd (Finsupp.single a n)) =
       Multiplicative.ofAdd (Finsupp.single (τ a) n) := by
@@ -116,7 +121,7 @@ noncomputable def characterRelabelHom (τ : Equiv.Perm sigma) :
     characterGroup sigma ⟶ characterGroup sigma :=
   FGCommGrpCat.ofHom (characterRelabel τ)
 
-/-- The underlying monoid homomorphism of `characterRelabelHom`. -/
+/-- The underlying monoid homomorphism of {name}`characterRelabelHom`. -/
 @[simp]
 theorem hom_hom_characterRelabelHom (τ : Equiv.Perm sigma) :
     (characterRelabelHom τ).hom.hom =
@@ -145,7 +150,7 @@ section CoordinateRing
 
 variable (R : Type v) [CommRing R]
 
-/-- **The relabelling automorphism of the coordinate Hopf algebra of the split torus.** -/
+/-- *The relabelling automorphism of the coordinate Hopf algebra of the split torus.* -/
 noncomputable def relabelCoordinateMap (τ : Equiv.Perm sigma) :
     (DiagonalizableGroup.coordinateRing R (characterGroup sigma)).obj ⟶
       (DiagonalizableGroup.coordinateRing R (characterGroup sigma)).obj :=
@@ -157,8 +162,8 @@ theorem hom_relabelCoordinateMap (τ : Equiv.Perm sigma) :
       MonoidAlgebra.mapDomainBialgHom R (characterRelabel τ) :=
   (rfl)
 
-/-- Coordinate relabelling sends a torus point's coordinate at `i` to its old
-coordinate at `τ i`. -/
+/-- Coordinate relabelling sends a torus point's coordinate at {lean}`i` to its old
+coordinate at {lean}`τ i`. -/
 @[simp]
 theorem pointsMulEquiv_mapDomain_relabelCoordinateMap
     {A : Type w} [CommRing A] [Algebra R A] (τ : Equiv.Perm sigma)
@@ -211,8 +216,9 @@ section GroupScheme
 
 variable (R : Type u) [CommRing R]
 
-/-- **The relabelling automorphism of the split-torus group scheme.** On points a character is
-precomposed with `characterRelabel τ`, so the coordinate tuple `d` becomes `d ∘ τ`. -/
+/-- *The relabelling automorphism of the split-torus group scheme.* On points a character is
+precomposed with {lean}`characterRelabel τ`, so the coordinate tuple $`d` becomes $`d \circ \tau`.
+-/
 noncomputable def relabel (τ : Equiv.Perm sigma) :
     groupScheme R sigma ⟶ groupScheme R sigma :=
   DiagonalizableGroup.groupSchemeMap R (characterRelabelHom τ)
@@ -288,7 +294,7 @@ theorem relabelIso_pow_hom (τ : Equiv.Perm sigma) (m : ℕ) :
       change relabel R τ ≫ ((relabelIso R τ) ^ m).asIso.hom = _
       rw [ih, relabel_comp, ← pow_succ']
 
-/-- On scheme-valued points, relabelling sends a coordinate tuple `d` to `d ∘ τ`. -/
+/-- On scheme-valued points, relabelling sends a coordinate tuple $`d` to $`d \circ \tau`. -/
 @[simp]
 theorem schemePointsMulEquiv_relabel {A : Type u} [CommRing A] [Algebra R A]
     (τ : Equiv.Perm sigma)

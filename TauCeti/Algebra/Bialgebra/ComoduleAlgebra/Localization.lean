@@ -8,36 +8,42 @@ module
 public import Mathlib.RingTheory.Localization.Away.Basic
 public import TauCeti.Algebra.Bialgebra.ComoduleAlgebra.Basic
 import Mathlib.RingTheory.Localization.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coinvariants of a localization of a comodule algebra
 
-Let `A` be a commutative comodule algebra over a bialgebra `H`, let `S` be a submonoid of
-coinvariants of `A`, and let `B` be a localization of `A` at `S` that is a comodule algebra for
-which `A → B` intertwines the coactions. Then the coinvariants of `B` are the localization of the
-coinvariants of `A` at `S`: taking invariants commutes with inverting invariant functions.
-Geometrically, the invariant functions on the invariant open subscheme `Spec B` of `Spec A` are
-the invariant functions on `Spec A` with the elements of `S` inverted.
+Let $`A` be a commutative comodule algebra over a bialgebra $`H`, let $`S` be a submonoid of
+coinvariants of $`A`, and let $`B` be a localization of $`A` at $`S` that is a comodule algebra for
+which $`A \to B` intertwines the coactions. Then the coinvariants of $`B` are the localization of
+the coinvariants of $`A` at $`S`: taking invariants commutes with inverting invariant functions.
+Geometrically, the invariant functions on the invariant open subscheme $`\operatorname{Spec} B` of
+$`\operatorname{Spec} A` are the invariant functions on $`\operatorname{Spec} A` with the elements
+of $`S` inverted.
 
-No flatness is assumed. The proof uses that `B ⊗[R] H` is the localization of the `A`-module
-`A ⊗[R] H` at `S`: if the image of `a` in `B` is coinvariant, then `coact a` and `a ⊗ 1` agree in
-this localization, so `c • coact a = c • (a ⊗ 1)` for some `c ∈ S`, which says that `c * a` is
-coinvariant because `c` is.
+No flatness is assumed. The proof uses that $`B \otimes_{R} H` is the localization of the
+$`A`-module $`A \otimes_{R} H` at $`S`: if the image of $`a` in $`B` is coinvariant, then
+$`\operatorname{coact}(a)` and $`a \otimes 1` agree in this localization, so
+$`c \cdot \operatorname{coact}(a) = c \cdot (a \otimes 1)` for some $`c \in S`, which says that
+$`c \cdot a` is coinvariant because $`c` is.
 
 ## Main results
 
-* `TauCeti.ComoduleAlgebra.exists_mul_mem_coinvariants_of_algebraMap_mem`: an element of `A` whose
-  image in the localization is coinvariant becomes coinvariant after multiplication by an element
-  of `S`.
-* `TauCeti.ComoduleAlgebra.mem_coinvariants_iff_exists_mul_eq`: the coinvariants of the
-  localization are the fractions of a coinvariant of `A` by an element of `S`.
-* `TauCeti.ComoduleAlgebra.isLocalization_coinvariants` and
-  `TauCeti.ComoduleAlgebra.isLocalization_away_coinvariants`: the coinvariants of the localization
-  are the localization of the coinvariants, at `S` and away from one coinvariant element.
+* {forward}`TauCeti.ComoduleAlgebra.exists_mul_mem_coinvariants_of_algebraMap_mem`: an element of
+  $`A` whose image in the localization is coinvariant becomes coinvariant after multiplication by an
+  element of $`S`.
+* {forward}`TauCeti.ComoduleAlgebra.mem_coinvariants_iff_exists_mul_eq`: the coinvariants of the
+  localization are the fractions of a coinvariant of $`A` by an element of $`S`.
+* {forward}`TauCeti.ComoduleAlgebra.isLocalization_coinvariants` and
+  {forward}`TauCeti.ComoduleAlgebra.isLocalization_away_coinvariants`: the coinvariants of the
+  localization are the localization of the coinvariants, at $`S` and away from one coinvariant
+  element.
 
 ## References
 
-* D. Mumford, J. Fogarty, F. Kirwan, *Geometric Invariant Theory*, third edition, Springer (1994),
+* D. Mumford, J. Fogarty, F. Kirwan, _Geometric Invariant Theory_, third edition, Springer (1994),
   Chapter 0, §2 and Chapter 1, §2.
 -/
 
@@ -53,9 +59,10 @@ variable {R H A B : Type*} [CommSemiring R] [Semiring H] [Bialgebra R H]
   [CommSemiring A] [Algebra R A] [ComoduleAlgebra R H A]
   [CommSemiring B] [Algebra R B] [ComoduleAlgebra R H B] [Algebra A B] [IsScalarTower R A B]
 
-/-- **Clearing the denominator of an invariant.** If `B` is the localization of `A` at a
-submonoid `S` of coinvariants and `A → B` intertwines the coactions, then an element of `A` whose
-image in `B` is coinvariant becomes coinvariant after multiplication by an element of `S`. -/
+/-- *Clearing the denominator of an invariant.* If {lean}`B` is the localization of {lean}`A` at a
+submonoid {lean}`S` of coinvariants and $`A \to B` intertwines the coactions, then an element of
+{lean}`A` whose image in {lean}`B` is coinvariant becomes coinvariant after multiplication by an
+element of {lean}`S`. -/
 theorem exists_mul_mem_coinvariants_of_algebraMap_mem (S : Submonoid A) [IsLocalization S B]
     (hS : S ≤ (coinvariants R H A).toSubmonoid)
     (hAB : ∀ a : A, Comodule.coact (R := R) (C := H) (algebraMap A B a) =
@@ -79,9 +86,9 @@ theorem exists_mul_mem_coinvariants_of_algebraMap_mem (S : Submonoid A) [IsLocal
   rw [mem_coinvariants, coact_mul, mem_coinvariants.mp (hS c.property)]
   simpa [Submonoid.smul_def, Algebra.smul_def, Algebra.TensorProduct.algebraMap_apply] using hc
 
-/-- **The coinvariants of a localization.** If `B` is the localization of `A` at a submonoid `S`
-of coinvariants and `A → B` intertwines the coactions, then the coinvariants of `B` are the
-fractions of a coinvariant of `A` by an element of `S`. -/
+/-- *The coinvariants of a localization.* If {lean}`B` is the localization of {lean}`A` at a
+submonoid {lean}`S` of coinvariants and $`A \to B` intertwines the coactions, then the coinvariants
+of {lean}`B` are the fractions of a coinvariant of {lean}`A` by an element of {lean}`S`. -/
 theorem mem_coinvariants_iff_exists_mul_eq (S : Submonoid A) [IsLocalization S B]
     (hS : S ≤ (coinvariants R H A).toSubmonoid)
     (hAB : ∀ a : A, Comodule.coact (R := R) (C := H) (algebraMap A B a) =
@@ -109,9 +116,9 @@ theorem mem_coinvariants_iff_exists_mul_eq (S : Submonoid A) [IsLocalization S B
     rw [← hbs, coact_mul, mem_coinvariants.mp (hmap (hS hs)), hmul] at h
     exact mem_coinvariants.mpr (hunit.mul_left_injective h)
 
-/-- **Taking invariants commutes with localization at invariants.** If `B` is the localization of
-`A` at a submonoid `S` of coinvariants and `A → B` intertwines the coactions, then the coinvariants
-of `B` are the localization of the coinvariants of `A` at `S`. -/
+/-- *Taking invariants commutes with localization at invariants.* If {lean}`B` is the localization
+of {lean}`A` at a submonoid {lean}`S` of coinvariants and $`A \to B` intertwines the coactions, then
+the coinvariants of {lean}`B` are the localization of the coinvariants of {lean}`A` at {lean}`S`. -/
 theorem isLocalization_coinvariants (S : Submonoid A) [IsLocalization S B]
     (hS : S ≤ (coinvariants R H A).toSubmonoid)
     (hAB : ∀ a : A, Comodule.coact (R := R) (C := H) (algebraMap A B a) =
@@ -133,9 +140,10 @@ theorem isLocalization_coinvariants (S : Submonoid A) [IsLocalization S B]
       (show algebraMap A B a = algebraMap A B a' by rw [← hmap, ← hmap, h])
     exact ⟨⟨⟨c, hS c.property⟩, c.property⟩, Subtype.ext hc⟩
 
-/-- **Taking invariants commutes with inverting an invariant.** If `B` is the localization of `A`
-away from a coinvariant `x` and `A → B` intertwines the coactions, then the coinvariants of `B`
-are the localization of the coinvariants of `A` away from `x`. -/
+/-- *Taking invariants commutes with inverting an invariant.* If {lean}`B` is the localization of
+{lean}`A` away from a coinvariant {lean}`x` and $`A \to B` intertwines the coactions, then the
+coinvariants of {lean}`B` are the localization of the coinvariants of {lean}`A` away from {lean}`x`.
+-/
 theorem isLocalization_away_coinvariants {x : A} (hx : x ∈ coinvariants R H A)
     [IsLocalization.Away x B]
     (hAB : ∀ a : A, Comodule.coact (R := R) (C := H) (algebraMap A B a) =

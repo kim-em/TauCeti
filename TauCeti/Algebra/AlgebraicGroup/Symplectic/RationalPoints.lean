@@ -12,6 +12,8 @@ import TauCeti.Algebra.AlgebraicGroup.Symplectic.RootSubgroup.Basic
 import TauCeti.Algebra.AlgebraicGroup.Symplectic.Smooth
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.EuclideanGeneration
 
+set_option doc.verso true
+
 /-!
 # Rational points of the symplectic group over an infinite field
 

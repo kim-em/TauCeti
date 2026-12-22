@@ -7,13 +7,16 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Frobenius
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius on split tori
 
-Let `A` be a commutative ring of exponential characteristic `p`. On the `A`-valued points of an
-integral split torus, post-composition with the `n`-fold Frobenius of `A` agrees with the
-group-scheme power endomorphism of exponent `p ^ n`. Thus the coordinate-free Frobenius on
+Let $`A` be a commutative ring of exponential characteristic $`p`. On the $`A`-valued points of an
+integral split torus, post-composition with the $`n`-fold Frobenius of $`A` agrees with the
+group-scheme power endomorphism of exponent $`p^n`. Thus the coordinate-free Frobenius on
 convolution points, the functorial action on scheme-valued points, and coordinatewise powering
 all describe the same endomorphism.
 
@@ -22,18 +25,18 @@ torus as Frobenius rather than merely as an abstract power map.
 
 ## Main results
 
-* `TauCeti.DiagonalizableGroup.groupSchemePointsMulEquiv_mapValue_iterateFrobenius`: under the
+* {name}`TauCeti.DiagonalizableGroup.groupSchemePointsMulEquiv_mapValue_iterateFrobenius`: under the
   coordinate-algebra comparison, functoriality along Frobenius is the existing convolution-point
   Frobenius.
-* `TauCeti.SplitTorus.mapValue_iterateFrobenius_eq_comp_powEnd`: on scheme-valued points, the
-  `n`-fold Frobenius is composition with the power endomorphism of exponent `p ^ n`.
-* `TauCeti.SplitTorus.mapValue_iterateFrobenius_eq_self_iff`: a point is fixed by the iterated
-  Frobenius exactly when each torus coordinate is fixed by the corresponding power map.
+* {forward}`TauCeti.SplitTorus.mapValue_iterateFrobenius_eq_comp_powEnd`: on scheme-valued points,
+  the $`n`-fold Frobenius is composition with the power endomorphism of exponent $`p^n`.
+* {forward}`TauCeti.SplitTorus.mapValue_iterateFrobenius_eq_self_iff`: a point is fixed by the
+  iterated Frobenius exactly when each torus coordinate is fixed by the corresponding power map.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Sections 12 and 13.
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS 80 (1968), Section 11.
+* J. S. Milne, _Algebraic Groups_ (2017), Sections 12 and 13.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS 80 (1968), Section 11.
 -/
 
 public section
@@ -47,9 +50,9 @@ namespace TauCeti.SplitTorus
 variable {A sigma : Type} [CommRing A] [Finite sigma]
 variable (p n : ℕ) [ExpChar A p]
 
-/-- **The iterated Frobenius on the points of an integral split torus is its power
-endomorphism.** Precomposing an `A`-valued point by the `n`-fold Frobenius of `A` agrees with
-postcomposing it by the split-torus power map of exponent `p ^ n`. -/
+/-- *The iterated Frobenius on the points of an integral split torus is its power endomorphism.*
+Precomposing an {lean}`A`-valued point by the {lean}`n`-fold Frobenius of {lean}`A` agrees with
+postcomposing it by the split-torus power map of exponent $`p^n`. -/
 theorem mapValue_iterateFrobenius_eq_comp_powEnd
     (q : (Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of ℤ)) ⟶
       (groupScheme ℤ sigma).X) :
@@ -72,7 +75,7 @@ theorem mapValue_iterateFrobenius_eq_comp_powEnd
       (zpow_natCast (schemePointsMulEquiv (R := ℤ) (A := A) q i) (p ^ n)).symm
 
 /-- The ordinary Frobenius on the points of an integral split torus is its power endomorphism
-of exponent `p`. -/
+of exponent {lean}`p`. -/
 theorem mapValue_frobenius_eq_comp_powEnd
     (q : (Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of ℤ)) ⟶
       (groupScheme ℤ sigma).X) :
@@ -82,8 +85,8 @@ theorem mapValue_frobenius_eq_comp_powEnd
   rw [← iterateFrobenius_one]
   simpa using mapValue_iterateFrobenius_eq_comp_powEnd p 1 q
 
-/-- An `A`-valued point of an integral split torus is fixed by the `n`-fold Frobenius exactly
-when each of its coordinates is fixed by the power map of exponent `p ^ n`. -/
+/-- An {lean}`A`-valued point of an integral split torus is fixed by the {lean}`n`-fold Frobenius
+exactly when each of its coordinates is fixed by the power map of exponent $`p^n`. -/
 theorem mapValue_iterateFrobenius_eq_self_iff
     (q : (Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of ℤ)) ⟶
       (groupScheme ℤ sigma).X) :

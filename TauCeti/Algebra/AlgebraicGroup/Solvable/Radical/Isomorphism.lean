@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.Construction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphism invariance of the solvable radical
@@ -21,20 +24,20 @@ characterizes it uniquely and gives its identity, composition, and inverse laws.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.IsSolvableRadicalCandidate.comapOfIso`: transport a radical candidate
+* {forward}`TauCeti.HopfIdeal.IsSolvableRadicalCandidate.comapOfIso`: transport a radical candidate
   across an ambient isomorphism.
-* `TauCeti.FiniteTypeCommHopfAlgCat.comapOfSurjective_solvableRadicalDefiningIdeal`: the defining
-  ideal of the solvable radical is invariant under isomorphism.
-* `TauCeti.FiniteTypeCommHopfAlgCat.solvableRadicalIsoOfIso`: the induced isomorphism of
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.comapOfSurjective_solvableRadicalDefiningIdeal`: the
+  defining ideal of the solvable radical is invariant under isomorphism.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.solvableRadicalIsoOfIso`: the induced isomorphism of
   solvable radicals.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 6.42 and Sections 6.45--6.46.
-* A. Borel, *Linear Algebraic Groups*, Section 11.21.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 6.42 and Sections 6.45--6.46.
+* A. Borel, _Linear Algebraic Groups_, Section 11.21.
 
 The formal organization follows
-`TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Isomorphism`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Isomorphism`.
 
 This supplies the isomorphism-invariance interface for the solvable radical, so that the radical
 can be used independently of a chosen coordinate presentation.

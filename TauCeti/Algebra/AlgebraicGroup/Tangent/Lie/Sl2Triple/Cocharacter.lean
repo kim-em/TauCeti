@@ -19,30 +19,40 @@ import TauCeti.Algebra.AlgebraicGroup.Dynamic.Tangent.Centralizer
 import TauCeti.Algebra.AlgebraicGroup.MultiplicativeGroup.Connected
 import TauCeti.Algebra.AlgebraicGroup.Tangent.Rigidity
 import TauCeti.Algebra.Lie.Sl2.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The cocharacter of an `sl₂` triple and its weight decomposition
+# The cocharacter of an $`sl_2` triple and its weight decomposition
 
-An `sl₂` triple `t : IsSl2Triple h e f` in `Lie(G)` grades `Lie(G)` into the `(n : k)`-eigenspaces
-`𝔤(n)` of `ad h`. Composing `IsSl2Triple.sl2CoordinateMap : H ⟶ O(SL₂)` with
-`SpecialLinear.simpleCorootCocharacter 1 k 0` upgrades this grading to `G = Spec H` via
-`IsSl2Triple.cocharacter : H →ₐc[k] k[T;T⁻¹]`, whose unit tangent differential is `h`. Via
-`AddMonoidAlgebra.toMultiplicativeBialgEquiv`, the `m`-weight space on any `H`-comodule equals the
-`(m : k)`-eigenspace of `h` (`weightSpace_cocharacter_eq_eigenspace`), so `t.cocharacter` acts on
-eigenspaces via `s ^ m` (`basePointsRepresentation_pointsHom_cocharacter_of_mem_eigenspace`) and
-its adjoint action on `Lie(G)` is `TauCeti.gradingAut`
-(`adDerivationLieEquiv_pointsHom_cocharacter`). Moreover, `P_G(t.cocharacter)`,
-`U_G(t.cocharacter)`, and `Z_G(t.cocharacter)` have Lie algebras spanned by `𝔤(n)` for `0 ≤ n`,
-`0 < n`, and `n = 0`; `Z_G(t.cocharacter)` lies in `C_G(h)` with the same Lie algebra;
-`t.symm.cocharacter = t.cocharacter.oppositeCocharacter`; and adjoint conjugation by a rational
-point `g` corresponds to `BialgHom.conjCocharacter g`.
+An $`sl_2` triple $`t` (a proof of {name}`IsSl2Triple` for $`h`, $`e`, $`f`) in
+$`\operatorname{Lie}(G)` grades $`\operatorname{Lie}(G)` into the $`(n : k)`-eigenspaces
+$`\mathfrak{g}(n)` of $`\operatorname{ad}(h)`. Composing the Hopf algebra map
+{name}`IsSl2Triple.sl2CoordinateMap` from $`H` to $`\mathcal{O}(\mathrm{SL}_2)` with
+$`\operatorname{simpleCorootCocharacter}(1, k, 0)` upgrades this grading to
+$`G = \operatorname{Spec} H` via the bialgebra map {forward}`IsSl2Triple.cocharacter` from $`H` to
+$`k[T, T^{-1}]`, whose unit tangent differential is $`h`. Via
+{name}`AddMonoidAlgebra.toMultiplicativeBialgEquiv`, the $`m`-weight space on any
+$`H`-comodule equals the $`(m : k)`-eigenspace of $`h`
+({forward (full := IsSl2Triple.weightSpace_cocharacter_eq_eigenspace)}`weightSpace_cocharacter_eq_eigenspace`),
+so {forward}`IsSl2Triple.cocharacter` of $`t` acts on eigenspaces via $`s^m`
+({forward (full := IsSl2Triple.basePointsRepresentation_pointsHom_cocharacter_of_mem_eigenspace)}`basePointsRepresentation_pointsHom_cocharacter_of_mem_eigenspace`)
+and its adjoint action on $`\operatorname{Lie}(G)` is {name}`TauCeti.gradingAut`
+({forward (full := IsSl2Triple.adDerivationLieEquiv_pointsHom_cocharacter)}`adDerivationLieEquiv_pointsHom_cocharacter`).
+Moreover, $`P_G(\operatorname{cocharacter}(t))`, $`U_G(\operatorname{cocharacter}(t))`, and
+$`Z_G(\operatorname{cocharacter}(t))` have Lie algebras spanned by $`\mathfrak{g}(n)` for
+$`0 \le n`, $`0 < n`, and $`n = 0`; $`Z_G(\operatorname{cocharacter}(t))` lies in $`C_G(h)` with the
+same Lie algebra; {forward}`IsSl2Triple.cocharacter` of {name}`IsSl2Triple.symm` of $`t` equals
+{name}`BialgHom.oppositeCocharacter` of {forward}`IsSl2Triple.cocharacter` of $`t`; and adjoint
+conjugation by a rational point $`g` corresponds to $`\operatorname{conjCocharacter}(g)`.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, 2nd ed., §7; B. Conrad, O. Gabber, G. Prasad,
-  *Pseudo-reductive Groups*, 2nd ed., §2.1.
-* D. H. Collingwood and W. M. McGovern, *Nilpotent Orbits in Semisimple Lie Algebras*, §3.3, §3.8.
-* J. E. Humphreys, *Conjugacy Classes in Semisimple Algebraic Groups*, AMS, 1995, §8.4.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed., §7; B. Conrad, O. Gabber, G. Prasad,
+  _Pseudo-reductive Groups_, 2nd ed., §2.1.
+* D. H. Collingwood and W. M. McGovern, _Nilpotent Orbits in Semisimple Lie Algebras_, §3.3, §3.8.
+* J. E. Humphreys, _Conjugacy Classes in Semisimple Algebraic Groups_, AMS, 1995, §8.4.
 -/
 
 public section
@@ -59,18 +69,20 @@ universe u w
 variable {k H : Type u} [Field k] [CharZero k] [CommRing H] [HopfAlgebra k H]
   [Algebra.FiniteType k H] {h e f : Derivation k H (Bialgebra.CounitAlgebra k H k)}
 
-/-- **The cocharacter `𝔾ₘ ⟶ G` attached to an `sl₂` triple.** For finite-type `H` over a
-characteristic-zero field `k`, `t.cocharacter` restricts `t.sl2CoordinateMap` along
-`SpecialLinear.simpleCorootCocharacter 1 k 0` (`u ↦ diag(u, u⁻¹)`), so its unit tangent
-differential is `h` (`derivationComp_cocharacter_unit`). -/
+/-- *The cocharacter $`\mathbb{G}_m \longrightarrow G` attached to an $`sl_2` triple.* For
+finite-type {lean}`H` over a characteristic-zero field {lean}`k`, {lean}`t.cocharacter` restricts
+{lean}`t.sl2CoordinateMap` along {lean}`SpecialLinear.simpleCorootCocharacter 1 k 0`
+($`u \mapsto \operatorname{diag}(u, u^{-1})`), so its unit tangent differential is {lean}`h`
+({forward}`derivationComp_cocharacter_unit`). -/
 noncomputable def cocharacter (t : IsSl2Triple h e f) : H →ₐc[k] LaurentPolynomial k :=
   (SpecialLinear.simpleCorootCocharacter 1 k 0).comp t.sl2CoordinateMap.hom
 
-/-- Unfolding `t.cocharacter` via `simpleCorootCocharacter 1 k 0` and `t.sl2CoordinateMap`. -/
+/-- Unfolding {lean}`t.cocharacter` via $`\operatorname{simpleCorootCocharacter}(1, k, 0)` and
+{lean}`t.sl2CoordinateMap`. -/
 theorem cocharacter_def (t : IsSl2Triple h e f) : t.cocharacter =
     (SpecialLinear.simpleCorootCocharacter 1 k 0).comp t.sl2CoordinateMap.hom := (rfl)
 
-/-- Differential of `t.cocharacter` on tangent vectors of `𝔾ₘ`. -/
+/-- Differential of {lean}`t.cocharacter` on tangent vectors of $`\mathbb{G}_m`. -/
 @[simp] theorem derivationComp_cocharacter (t : IsSl2Triple h e f)
     (d : Derivation k (LaurentPolynomial k) (Bialgebra.CounitAlgebra k (LaurentPolynomial k) k)) :
     derivationComp (B := k) t.cocharacter d = MultiplicativeGroup.tangentLinearEquiv d • h := by
@@ -83,13 +95,13 @@ theorem cocharacter_def (t : IsSl2Triple h e f) : t.cocharacter =
   rw [smul_eq_mul, mul_one] at hsingle
   rw [hsingle, map_smul, t.isSl2TripleOrZero.toLieHom_singleSubSingle k]
 
-/-- The unit tangent vector of `𝔾ₘ` maps under `t.cocharacter` to `h`. -/
+/-- The unit tangent vector of $`\mathbb{G}_m` maps under {lean}`t.cocharacter` to {lean}`h`. -/
 theorem derivationComp_cocharacter_unit (t : IsSl2Triple h e f) :
     derivationComp (B := k) t.cocharacter
         ((MultiplicativeGroup.tangentLinearEquiv (R := k) (B := k)).symm 1) = h := by
   rw [t.derivationComp_cocharacter, LinearEquiv.apply_symm_apply, one_smul]
 
-/-- **Naturality of `t.cocharacter`** along a morphism of finite-type affine groups. -/
+/-- *Naturality of {lean}`t.cocharacter`* along a morphism of finite-type affine groups. -/
 theorem cocharacter_map {H' : Type u} [CommRing H'] [HopfAlgebra k H'] [Algebra.FiniteType k H']
     (t : IsSl2Triple h e f) (ψ : CommHopfAlgCat.of k H' ⟶ CommHopfAlgCat.of k H)
     (hψ : derivationCompLieHom (B := k) ψ.hom h ≠ 0) :
@@ -97,8 +109,8 @@ theorem cocharacter_map {H' : Type u} [CommRing H'] [HopfAlgebra k H'] [Algebra.
   rw [cocharacter_def, t.sl2CoordinateMap_map ψ hψ, CommHopfAlgCat.hom_comp, ← BialgHom.comp_assoc,
     ← cocharacter_def]
 
-/-- **Opposite triple gives the opposite cocharacter.** Reversing `(h, e, f)` to `(-h, f, e)`
-inverts the attached cocharacter `𝔾ₘ ⟶ G`. -/
+/-- *Opposite triple gives the opposite cocharacter.* Reversing $`(h, e, f)` to $`(-h, f, e)`
+inverts the attached cocharacter $`\mathbb{G}_m \longrightarrow G`. -/
 theorem cocharacter_symm (t : IsSl2Triple h e f) :
     t.symm.cocharacter = t.cocharacter.oppositeCocharacter := by
   have hhom : _root_.CommHopfAlgCat.ofHom t.symm.cocharacter =
@@ -116,8 +128,9 @@ theorem cocharacter_symm (t : IsSl2Triple h e f) :
       smul_neg, neg_apply]
   exact congrArg _root_.CommHopfAlgCat.Hom.hom hhom
 
-/-- **Conjugation compatibility of `t.cocharacter`.** Conjugating an `sl₂` triple by the adjoint
-action of a rational point `g` conjugates its attached cocharacter via `BialgHom.conjCocharacter`.
+/-- *Conjugation compatibility of {lean}`t.cocharacter`.* Conjugating an $`sl_2` triple by the
+adjoint action of a rational point {lean}`g` conjugates its attached cocharacter via
+{name}`BialgHom.conjCocharacter`.
 -/
 theorem cocharacter_adDerivationLieEquiv (t : IsSl2Triple h e f) (g : WithConv (H →ₐ[k] k)) :
     (t.mapLieEquiv (Derivation.adDerivationLieEquiv k
@@ -135,7 +148,8 @@ theorem cocharacter_adDerivationLieEquiv (t : IsSl2Triple h e f) (g : WithConv (
   exact congrArg t.cocharacter
     (DFunLike.congr_fun (HopfAlgebra.pointConjugationBialgEquiv_toAlgHom g) a)
 
-/-- **Weight spaces of `t.cocharacter` are `h`-eigenspaces** on every `H`-comodule `V`. -/
+/-- *Weight spaces of {lean}`t.cocharacter` are {lean}`h`-eigenspaces* on every {lean}`H`-comodule
+{lean}`V`. -/
 theorem weightSpace_cocharacter_eq_eigenspace (t : IsSl2Triple h e f) (V : Type w) [AddCommGroup V]
     [Module k V] [Comodule k H V] (m : ℤ) :
     DiagonalizableGroup.weightSpace V
@@ -144,8 +158,9 @@ theorem weightSpace_cocharacter_eq_eigenspace (t : IsSl2Triple h e f) (V : Type 
       Module.End.eigenspace (Comodule.differential (R := k) (H := H) (M := V) h) (m : k) := by
   rw [t.cocharacter.weightSpace_cocharacter_eq_eigenspace V m, t.derivationComp_cocharacter_unit]
 
-/-- **Point action on eigenspaces.** For every `H`-comodule `V` and every unit `s : kˣ`, the point
-`t.cocharacter(s)` acts on the `(m : k)`-eigenspace of `Comodule.differential h` by `s ^ m`. -/
+/-- *Point action on eigenspaces.* For every {lean}`H`-comodule {lean}`V` and every unit $`s : k^x`,
+the point {lean}`t.cocharacter` evaluated at {lean}`s` acts on the $`(m : k)`-eigenspace of
+{lean}`Comodule.differential (R := k) (H := H) (M := V) h` by $`s^m`. -/
 theorem basePointsRepresentation_pointsHom_cocharacter_of_mem_eigenspace (t : IsSl2Triple h e f)
     (V : Type w) [AddCommGroup V] [Module k V] [Comodule k H V] (s : kˣ) {m : ℤ} {v : V}
     (hv : v ∈ Module.End.eigenspace (Comodule.differential (R := k) (H := H) (M := V) h) (m : k)) :
@@ -154,7 +169,7 @@ theorem basePointsRepresentation_pointsHom_cocharacter_of_mem_eigenspace (t : Is
   t.cocharacter.basePointsRepresentation_pointsHom_of_mem_weightSpace s
     ((t.weightSpace_cocharacter_eq_eigenspace V m).symm ▸ hv)
 
-/-- **Adjoint weight spaces of `t.cocharacter` are `ad h`-eigenspaces.** -/
+/-- *Adjoint weight spaces of {lean}`t.cocharacter` are {forward_lean}`ad h`-eigenspaces.* -/
 theorem adjointWeightSpace_cocharacter_eq_eigenspace (t : IsSl2Triple h e f) (m : ℤ) :
     Derivation.adjointWeightSpace
         ((AddMonoidAlgebra.toMultiplicativeBialgEquiv k k ℤ).toBialgHom.comp t.cocharacter)
@@ -164,8 +179,9 @@ theorem adjointWeightSpace_cocharacter_eq_eigenspace (t : IsSl2Triple h e f) (m 
   rw [t.cocharacter.adjointWeightSpace_cocharacter_eq_eigenspace m,
     t.derivationComp_cocharacter_unit]
 
-/-- Transporting the `n`-adjoint weight space of `t.cocharacter` across `cotangentLinearEquiv`
-yields the `(n : k)`-eigenspace of `ad h` on `Lie(G)`. -/
+/-- Transporting the {lean}`n`-adjoint weight space of {lean}`t.cocharacter` across
+{name (full := Derivation.cotangentLinearEquiv)}`cotangentLinearEquiv` yields the
+$`(n : k)`-eigenspace of {forward_lean}`ad h` on $`\operatorname{Lie}(G)`. -/
 theorem map_cotangentLinearEquiv_adjointWeightSpace (t : IsSl2Triple h e f) (n : ℤ) :
     Submodule.map (Derivation.cotangentLinearEquiv (R := k) (A := H) (B := k) : _ →ₗ[k] _)
         (Derivation.adjointWeightSpace
@@ -175,15 +191,16 @@ theorem map_cotangentLinearEquiv_adjointWeightSpace (t : IsSl2Triple h e f) (n :
   rw [t.cocharacter.map_cotangentLinearEquiv_adjointWeightSpace_cocharacter n,
     t.derivationComp_cocharacter_unit]
 
-/-- **The integer eigenspaces of `ad h` on `Lie(G)` form an internal direct sum.** -/
+/-- *The integer eigenspaces of {forward_lean}`ad h` on $`\operatorname{Lie}(G)` form an internal
+direct sum.* -/
 theorem isInternal_eigenspace_ad (t : IsSl2Triple h e f) :
     DirectSum.IsInternal fun j : ℤ ↦
       Module.End.eigenspace (ad k (Derivation k H (Bialgebra.CounitAlgebra k H k)) h) (j : k) := by
   simpa only [LieAlgebra.ad_eq_toEnd] using TauCeti.isInternal_eigenspace_toEnd_intCast
     (M := Derivation k H (Bialgebra.CounitAlgebra k H k)) t
 
-/-- **The adjoint action of `t.cocharacter` at `s : kˣ` is the grading automorphism
-`TauCeti.gradingAut`.** -/
+/-- *The adjoint action of {lean}`t.cocharacter` at $`s : k^x` is the grading automorphism
+{name}`TauCeti.gradingAut`.* -/
 theorem adDerivationLieEquiv_pointsHom_cocharacter (t : IsSl2Triple h e f) (s : kˣ) :
     Derivation.adDerivationLieEquiv k (Derivation.pointInCounitAlgebra (CommAlgCat.of k k)
         (Cocharacter.pointsHom k t.cocharacter s)) =
@@ -206,8 +223,9 @@ theorem adDerivationLieEquiv_pointsHom_cocharacter (t : IsSl2Triple h e f) (s : 
   rw [LinearEquiv.coe_toLinearMap, LieEquiv.coe_toLinearEquiv,
     Derivation.adDerivationLieEquiv_apply]; exact hend.symm
 
-/-- **The underlying submodule of `Lie(P_G(t.cocharacter))` is the supremum of the
-`(n : k)`-eigenspaces of `ad h` on `Lie(G)` for `0 ≤ n`.** -/
+/-- *The underlying submodule of $`\operatorname{Lie}(P_G(\operatorname{cocharacter}(t)))` is the
+supremum of the $`(n : k)`-eigenspaces of {forward_lean}`ad h` on $`\operatorname{Lie}(G)` for
+$`0 \le n`.* -/
 theorem lieSubalgebra_parabolicDefiningHopfIdeal_cocharacter (t : IsSl2Triple h e f) :
     ((parabolicDefiningHopfIdeal t.cocharacter).lieSubalgebra (B := k)).toSubmodule =
       ⨆ (n : ℤ) (_ : 0 ≤ n), Module.End.eigenspace
@@ -215,8 +233,9 @@ theorem lieSubalgebra_parabolicDefiningHopfIdeal_cocharacter (t : IsSl2Triple h 
   rw [t.cocharacter.lieSubalgebra_parabolicDefiningHopfIdeal_eq_iSup_eigenspace,
     t.derivationComp_cocharacter_unit]
 
-/-- **The underlying submodule of `Lie(U_G(t.cocharacter))` is the supremum of the
-`(n : k)`-eigenspaces of `ad h` on `Lie(G)` for `0 < n`.** -/
+/-- *The underlying submodule of $`\operatorname{Lie}(U_G(\operatorname{cocharacter}(t)))` is the
+supremum of the $`(n : k)`-eigenspaces of {forward_lean}`ad h` on $`\operatorname{Lie}(G)` for
+$`0 < n`.* -/
 theorem lieSubalgebra_unipotentDefiningHopfIdeal_cocharacter (t : IsSl2Triple h e f) :
     (t.cocharacter.unipotentDefiningHopfIdeal.lieSubalgebra (B := k)).toSubmodule =
       ⨆ (n : ℤ) (_ : 0 < n), Module.End.eigenspace
@@ -224,16 +243,16 @@ theorem lieSubalgebra_unipotentDefiningHopfIdeal_cocharacter (t : IsSl2Triple h 
   rw [t.cocharacter.lieSubalgebra_unipotentDefiningHopfIdeal_eq_iSup_eigenspace,
     t.derivationComp_cocharacter_unit]
 
-/-- **The underlying submodule of `Lie(Z_G(t.cocharacter))` is the zero eigenspace of `ad h`
-on `Lie(G)`.** -/
+/-- *The underlying submodule of $`\operatorname{Lie}(Z_G(\operatorname{cocharacter}(t)))` is the
+zero eigenspace of {forward_lean}`ad h` on $`\operatorname{Lie}(G)`.* -/
 theorem lieSubalgebra_leviDefiningHopfIdeal_cocharacter (t : IsSl2Triple h e f) :
     ((leviDefiningHopfIdeal t.cocharacter).lieSubalgebra (B := k)).toSubmodule =
       Module.End.eigenspace (ad k (Derivation k H (Bialgebra.CounitAlgebra k H k)) h) 0 := by
   rw [t.cocharacter.lieSubalgebra_leviDefiningHopfIdeal_eq_eigenspace,
     t.derivationComp_cocharacter_unit]
 
-/-- **The dynamic Levi subgroup `Z_G(t.cocharacter)` and the centralizer `C_G(h)` have the same
-tangent Lie algebra.** -/
+/-- *The dynamic Levi subgroup $`Z_G(\operatorname{cocharacter}(t))` and the centralizer $`C_G(h)`
+have the same tangent Lie algebra.* -/
 theorem lieSubalgebra_leviDefiningHopfIdeal_cocharacter_eq_centralizerHopfIdeal
     (t : IsSl2Triple h e f) :
     (leviDefiningHopfIdeal t.cocharacter).lieSubalgebra (B := k) =
@@ -242,8 +261,8 @@ theorem lieSubalgebra_leviDefiningHopfIdeal_cocharacter_eq_centralizerHopfIdeal
   simpa only [t.derivationComp_cocharacter_unit] using
     t.cocharacter.lieSubalgebra_leviDefiningHopfIdeal_eq_centralizerHopfIdeal
 
-/-- **The dynamic Levi subgroup `Z_G(t.cocharacter)` is a closed subgroup scheme of the
-centralizer `C_G(h)`** (contravariantly, the centralizer ideal lies in the Levi ideal). -/
+/-- *The dynamic Levi subgroup $`Z_G(\operatorname{cocharacter}(t))` is a closed subgroup scheme of
+the centralizer $`C_G(h)`* (contravariantly, the centralizer ideal lies in the Levi ideal). -/
 theorem centralizerHopfIdeal_le_leviDefiningHopfIdeal_cocharacter (t : IsSl2Triple h e f) :
     centralizerHopfIdeal H ((Derivation.cotangentDualLieEquiv (R := k) (H := H)).symm h) ≤
       leviDefiningHopfIdeal t.cocharacter := by

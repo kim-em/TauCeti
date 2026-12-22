@@ -8,30 +8,35 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.DiagonalTorus.ClosedImmersion
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.UpperTriangular.Basic
 import TauCeti.AlgebraicGeometry.AffineGroupScheme.ClosedImmersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The diagonal torus in the special-linear Borel
 
-The standard rank-`r` diagonal torus of `SL_{r+1}` factors through the upper-triangular
-subgroup scheme over every commutative ring. The factored coordinate morphism is surjective,
-so the resulting morphism `T → B` is a closed immersion. Its composite with `B → SL_{r+1}`
-recovers the standard torus, and its algebra-valued points are the same diagonal matrices
-in fundamental-weight coordinates.
+The standard rank-$`r` diagonal torus of $`\operatorname{SL}_{r+1}` factors through the
+upper-triangular subgroup scheme over every commutative ring. The factored coordinate morphism is
+surjective, so the resulting morphism $`T \to B` is a closed immersion. Its composite with
+$`B \to \operatorname{SL}_{r+1}` recovers the standard torus, and its algebra-valued points are the
+same diagonal matrices in fundamental-weight coordinates.
 
-This gives the represented containment of the chosen torus in the chosen Borel used in a
-standard type-A pinning. The elementary Hopf-ideal containment
-`SpecialLinear.UpperTriangular.definingHopfIdeal_le_diagonalTorusDefiningIdeal`
-supplies the factorization, including over nonreduced base rings, without using reductivity
-or maximality of the torus.
+This gives the represented containment of the chosen torus in the chosen Borel used in a standard
+type-A pinning. The elementary Hopf-ideal containment
+{forward (full := TauCeti.SpecialLinear.UpperTriangular.definingHopfIdeal_le_diagonalTorusDefiningIdeal)}`SpecialLinear.UpperTriangular.definingHopfIdeal_le_diagonalTorusDefiningIdeal`
+supplies the factorization, including over nonreduced base rings, without using reductivity or
+maximality of the torus.
 
-The construction uses `CommHopfAlgCat.liftQuotient` and
-`SpecialLinear.diagonalTorusCoordinateMap`. Its general-linear analogue is
-`GeneralLinear.UpperTriangular.diagonalTorusCoordinateMap`.
+The construction uses
+{name (full := TauCeti.CommHopfAlgCat.liftQuotient)}`CommHopfAlgCat.liftQuotient` and
+{name (full := TauCeti.SpecialLinear.diagonalTorusCoordinateMap)}`SpecialLinear.diagonalTorusCoordinateMap`.
+Its general-linear analogue is
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.GeneralLinear.UpperTriangular.DiagonalTorus") (full := TauCeti.GeneralLinear.UpperTriangular.diagonalTorusCoordinateMap)}`GeneralLinear.UpperTriangular.diagonalTorusCoordinateMap`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21, Example 21.2.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1 (pinnings).
+* J. S. Milne, _Algebraic Groups_ (2017), §21, Example 21.2.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1 (pinnings).
 -/
 
 public section
@@ -44,8 +49,9 @@ universe u v
 
 variable (r : ℕ) (R : Type u) [CommRing R]
 
-/-- The standard diagonal torus of `SL_{r+1}` lies in the upper-triangular subgroup over every
-commutative base ring. The order of Hopf ideals reverses inclusion of closed subgroups. -/
+/-- The standard diagonal torus of $`\operatorname{SL}_{r+1}` lies in the upper-triangular subgroup
+over every commutative base ring. The order of Hopf ideals reverses inclusion of closed subgroups.
+-/
 theorem definingHopfIdeal_le_diagonalTorusDefiningIdeal :
     definingHopfIdeal R (r + 1) ≤ SpecialLinear.diagonalTorusDefiningIdeal r R := by
   rw [← HopfIdeal.toIdeal_le_toIdeal, definingHopfIdeal_toIdeal, Ideal.span_le]
@@ -70,7 +76,8 @@ noncomputable def diagonalTorusCoordinateMap :
       exact (SpecialLinear.mem_diagonalTorusDefiningIdeal r R x).mp
         (definingHopfIdeal_le_diagonalTorusDefiningIdeal r R hx))
 
-/-- The factored coordinate map recovers restriction from `SL_{r+1}` to its diagonal torus. -/
+/-- The factored coordinate map recovers restriction from $`\operatorname{SL}_{r+1}` to its diagonal
+torus. -/
 @[reassoc (attr := simp)]
 theorem coordinateMap_comp_diagonalTorusCoordinateMap :
     coordinateMap R (r + 1) ≫ diagonalTorusCoordinateMap r R =
@@ -112,8 +119,8 @@ noncomputable def diagonalTorus :
     (SplitTorus.characterGroup (ULift.{u} (Fin r)))) ≫
       (hopfSpec (CommRingCat.of R)).map (diagonalTorusCoordinateMap r R).op
 
-/-- Inclusion of the factored torus into `SL_{r+1}` recovers the spectrum of the standard
-diagonal-torus coordinate morphism. -/
+/-- Inclusion of the factored torus into $`\operatorname{SL}_{r+1}` recovers the spectrum of the
+standard diagonal-torus coordinate morphism. -/
 @[reassoc (attr := simp)]
 theorem diagonalTorus_comp_quotientSpecι :
     diagonalTorus r R ≫

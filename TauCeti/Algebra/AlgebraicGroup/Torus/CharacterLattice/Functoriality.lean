@@ -8,29 +8,34 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.CharacterLattice.Functoriality
 public import TauCeti.Algebra.AlgebraicGroup.Torus.CharacterLattice.Basic
 public import TauCeti.RepresentationTheory.GaloisLattice.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The character-lattice functor of tori
 
-The character group of a torus is a finite free `ℤ`-module with a continuous action of the
+The character group of a torus is a finite free $`\mathbb{Z}`-module with a continuous action of the
 absolute Galois group. Here continuity is expressed without choosing topology data on the
 underlying module: every vector has an open stabilizer, which is the standard criterion for an
 action on a discrete space.
 
-These objects form the category `GaloisLatticeCat k`, defined in the generic representation-theory
-module `TauCeti.RepresentationTheory.GaloisLattice.Basic`. The functorial geometric-character
-construction restricts to a functor from coordinate Hopf algebras of tori to that category.
-Because coordinate rings are contravariant in affine group schemes, this is the contravariant
+These objects form the category
+{name (scope := "TauCeti.RepresentationTheory.GaloisLattice.Basic")}`GaloisLatticeCat` of $`k`,
+defined in the generic representation-theory module
+{module}`TauCeti.RepresentationTheory.GaloisLattice.Basic`. The functorial geometric-character
+construction restricts to a functor from coordinate Hopf algebras of tori to that category. Because
+coordinate rings are contravariant in affine group schemes, this is the contravariant
 character-lattice functor from tori themselves.
 
 ## Main declarations
 
-* `TauCeti.TorusCommHopfAlgCat.characterLatticeFunctor`: the character-lattice functor on
+* {forward}`TauCeti.TorusCommHopfAlgCat.characterLatticeFunctor`: the character-lattice functor on
   coordinate Hopf algebras of tori.
 
 ## References
 
-See J. S. Milne, *Algebraic Groups* (2017), Theorem 12.23 and Corollary 12.24.
+See J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.23 and Corollary 12.24.
 -/
 
 public section
@@ -82,7 +87,8 @@ theorem characterLatticeFunctor_obj_obj
             (finiteTypeCommHopfAlgProperty k).ι ⋙ CommHopfAlgCat.geometricCharacterFunctor)
           characterLatticeFunctor_mem T
 
-/-- The morphism part of `characterLatticeFunctor` is the induced equivariant character map. -/
+/-- The morphism part of {name}`characterLatticeFunctor` is the induced equivariant character map.
+-/
 @[simp]
 theorem characterLatticeFunctor_map_hom {S T : TorusCommHopfAlgCat k} (f : S ⟶ T) :
     ((characterLatticeFunctor (k := k)).map f).hom =

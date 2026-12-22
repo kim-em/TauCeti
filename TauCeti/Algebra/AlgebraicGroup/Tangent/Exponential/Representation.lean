@@ -8,26 +8,31 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Exponential.Comodule
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.OneParameter
 public import TauCeti.LinearAlgebra.End.Exp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Action of exponential one-parameter subgroups and locally nilpotent exponentials
 
-Let `H` be a commutative Hopf `ℚ`-algebra over `R` and `d` a tangent vector at the identity whose
-left-invariant derivation `D = TauCeti.Bialgebra.leftInvariantDerivation d` is locally nilpotent.
-Building on `TauCeti.Comodule.basePointsRepresentation_expPoint_apply_eq_sum`, this file identifies:
+Let $`H` be a commutative Hopf $`\mathbb{Q}`-algebra over $`R` and $`d` a tangent vector at the
+identity whose left-invariant derivation $`D` = {name}`TauCeti.Bialgebra.leftInvariantDerivation`
+applied to $`d` is locally nilpotent. Building on
+{name}`TauCeti.Comodule.basePointsRepresentation_expPoint_apply_eq_sum`, this file identifies:
 
-* `TauCeti.Comodule.basePointsRepresentation_expPoint_eq_locallyNilpotentExp`: without assuming
-  global nilpotence of `ρ'(d) = TauCeti.Comodule.differential d`, `exp d` acts on any `ℚ`-module
-  `H`-comodule as `Module.End.locallyNilpotentExp (ρ'(d))`.
-* `TauCeti.Comodule.basePointsRepresentation_expPointAt` and
-  `TauCeti.Comodule.basePointsRepresentation_expPointAt_of_isNilpotent`: at parameter `t : R`, the
-  exponential one-parameter subgroup `TauCeti.Bialgebra.expPointAt d hd t` acts as the exponential
-  of `t • ρ'(d)`.
+* {forward}`TauCeti.Comodule.basePointsRepresentation_expPoint_eq_locallyNilpotentExp`: without
+  assuming global nilpotence of $`\rho'(d)` = {name}`TauCeti.Comodule.differential` applied to $`d`,
+  $`\exp d` acts on any $`\mathbb{Q}`-module $`H`-comodule as
+  $`\operatorname{locallyNilpotentExp}(\rho'(d))`.
+* {forward}`TauCeti.Comodule.basePointsRepresentation_expPointAt` and
+  {forward}`TauCeti.Comodule.basePointsRepresentation_expPointAt_of_isNilpotent`: at parameter
+  $`t : R`, the exponential one-parameter subgroup {name}`TauCeti.Bialgebra.expPointAt` applied to
+  $`d`, $`hd` and $`t` acts as the exponential of $`t \cdot \rho'(d)`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 10 and 14.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapters 11 and 12.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 10 and 14.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapters 11 and 12.
 -/
 
 public section
@@ -41,8 +46,9 @@ section HopfAlgebra
 variable {R H M : Type*} [CommRing R] [CommRing H] [HopfAlgebra R H]
   [AddCommGroup M] [Module R M] [Comodule R H M] [Algebra ℚ H] [Module ℚ M]
 
-/-- **The exponential point acts on any comodule as `locallyNilpotentExp` of its differentiated
-action.** -/
+/-- *The exponential point acts on any comodule as
+{name (full := Module.End.locallyNilpotentExp)}`locallyNilpotentExp` of its differentiated action.*
+-/
 theorem basePointsRepresentation_expPoint_eq_locallyNilpotentExp
     (d : Derivation R H (Bialgebra.CounitAlgebra R H R))
     (hd : ∀ h : H, ∃ n, (Bialgebra.leftInvariantDerivation d)^[n] h = 0) (m : M) :
@@ -56,7 +62,8 @@ theorem basePointsRepresentation_expPoint_eq_locallyNilpotentExp
   rw [basePointsRepresentation_expPoint_apply_eq_sum hd hN,
     Module.End.locallyNilpotentExp_apply_eq_sum _ _ hN]
 
-/-- **The exponential one-parameter subgroup acts as `locallyNilpotentExp (t • differential d)`.**
+/-- *The exponential one-parameter subgroup acts as
+$`\operatorname{locallyNilpotentExp}(t \cdot \operatorname{differential}(d))`.*
 -/
 theorem basePointsRepresentation_expPointAt
     (d : Derivation R H (Bialgebra.CounitAlgebra R H R))
@@ -73,8 +80,8 @@ theorem basePointsRepresentation_expPointAt
     (differential (R := R) (H := H) (M := M)).toLinearMap.map_smul t d
   simp_rw [hd_smul]
 
-/-- **When the differentiated action is nilpotent, `expPointAt d hd t` acts as
-`IsNilpotent.exp (t • differential d)`.** -/
+/-- *When the differentiated action is nilpotent, {lean}`Bialgebra.expPointAt d hd t` acts as
+{lean}`IsNilpotent.exp (t • differential (R := R) (H := H) (M := M) d)`.* -/
 theorem basePointsRepresentation_expPointAt_of_isNilpotent
     (d : Derivation R H (Bialgebra.CounitAlgebra R H R))
     (hd : ∀ h : H, ∃ n, (Bialgebra.leftInvariantDerivation d)^[n] h = 0)

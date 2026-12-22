@@ -11,39 +11,44 @@ public import TauCeti.LinearAlgebra.Matrix.SkewAdjoint
 
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RootSubgroup.Long
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RootSubgroup.Short
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard representation of the symplectic group
 
-The standard representation of the symplectic group scheme `Sp₂ₘ` is obtained by corestricting
-the standard `O(GL₂ₘ)`-comodule along the quotient coordinate morphism
+The standard representation of the symplectic group scheme $`\operatorname{Sp}_{2m}` is obtained by
+corestricting the standard $`O(\operatorname{GL}_{2m})`-comodule along the quotient coordinate
+morphism
 
-```text
+```
 O(GL₂ₘ) ⟶ O(Sp₂ₘ).
 ```
 
-The representation is faithful in every rank. Over a field it is simple whenever `m` is
+The representation is faithful in every rank. Over a field it is simple whenever $`m` is
 positive. Its functor-of-points action is multiplication by the corresponding symplectic matrix,
 so every subcomodule is stable under symplectic matrices.
 
 ## Main declarations
 
-* `TauCeti.Symplectic.standardComodule`: the standard `O(Sp₂ₘ)`-comodule on `R^(2m)`.
-* `TauCeti.Symplectic.isFaithful_standardComodule`: the standard comodule is faithful.
-* `TauCeti.Symplectic.basePointsRepresentation_eq_mulVec`: a base-valued point acts by its
+* {forward}`TauCeti.Symplectic.standardComodule`: the standard $`O(\operatorname{Sp}_{2m})`-comodule
+  on $`R^{2m}`.
+* {forward}`TauCeti.Symplectic.isFaithful_standardComodule`: the standard comodule is faithful.
+* {forward}`TauCeti.Symplectic.basePointsRepresentation_eq_mulVec`: a base-valued point acts by its
   symplectic matrix.
-* `TauCeti.Symplectic.scalar_sq_eq_one_of_basePointsRepresentation_eq_smul`: a point acting as
-  a scalar has scalar a square root of one.
-* `TauCeti.Symplectic.mulVec_mem`: a standard subcomodule is stable under every symplectic
+* {forward}`TauCeti.Symplectic.scalar_sq_eq_one_of_basePointsRepresentation_eq_smul`: a point acting
+  as a scalar has scalar a square root of one.
+* {forward}`TauCeti.Symplectic.mulVec_mem`: a standard subcomodule is stable under every symplectic
   matrix.
-* `TauCeti.Symplectic.instIsSimpleOrderSubcomodule`: over a field and in positive rank, the
+* {forward}`TauCeti.Symplectic.instIsSimpleOrderSubcomodule`: over a field and in positive rank, the
   standard comodule is simple.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§2.3 and 24.6.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* `TauCeti.Algebra.AlgebraicGroup.SpecialLinear.StandardComodule`, for the parallel
+* J. S. Milne, _Algebraic Groups_ (2017), §§2.3 and 24.6.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* {module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.StandardComodule`, for the parallel
   corestriction, faithfulness, point-action, and subcomodule-stability arguments.
 -/
 
@@ -59,7 +64,7 @@ universe u
 variable (R : Type u) [CommRing R] (m : ℕ)
 
 /-- The standard right comodule of the symplectic coordinate Hopf algebra, obtained by
-corestricting the standard `GL₂ₘ`-comodule along the symplectic quotient map. -/
+corestricting the standard $`\operatorname{GL}_{2m}`-comodule along the symplectic quotient map. -/
 @[instance_reducible]
 noncomputable def standardComodule :
     Comodule R (coordinateHopfAlgebra R m) (Fin (m + m) → R) :=
@@ -87,7 +92,7 @@ theorem standardComodule_coact :
   rw [Comodule.corestrictCoact_apply, LinearMap.comp_apply,
     GeneralLinear.standardComodule_coact]
 
-/-- **The standard comodule of `Sp₂ₘ` is faithful.** -/
+/-- *The standard comodule of $`\operatorname{Sp}_{2m}` is faithful.* -/
 theorem isFaithful_standardComodule :
     Comodule.IsFaithful (k := R) (H := coordinateHopfAlgebra R m)
       (V := Fin (m + m) → R) := by
@@ -100,8 +105,9 @@ section PointAction
 
 variable {A : Type*} [CommRing A] [Algebra R A]
 
-/-- Under the canonical scalar-extension identification `A ⊗[R] R^(2m) ≃ A^(2m)`, a point
-of `Sp₂ₘ` acts on the standard comodule by multiplication with its symplectic matrix. -/
+/-- Under the canonical scalar-extension identification $`A \otimes_{R} R^{2m} \simeq A^{2m}`, a
+point of $`\operatorname{Sp}_{2m}` acts on the standard comodule by multiplication with its
+symplectic matrix. -/
 theorem piScalarRight_comp_endOfPoint
     (g : WithConv (coordinateHopfAlgebra R m →ₐ[R] A)) :
     (TensorProduct.piScalarRight R A A (Fin (m + m))).toLinearMap.comp
@@ -150,8 +156,9 @@ theorem basePointsRepresentation_eq_mulVec
     rw [coordinateMap_def, BialgHom.mapDomain_apply, CommHopfAlgCat.quotientPointsHom_apply]
   rw [hpoint, ← GeneralLinear.pointsMulEquiv_apply, pointsMulEquiv_coe]
 
-/-- A scalar point in the standard representation of `Sp₂ₘ`, for `m ≠ 0`, has scalar a square
-root of one: the scalar matrix `c • 1` preserves the alternating form only when `c ^ 2 = 1`. -/
+/-- A scalar point in the standard representation of $`\operatorname{Sp}_{2m}`, for $`m \ne 0`, has
+scalar a square root of one: the scalar matrix $`c \cdot 1` preserves the alternating form only when
+$`c^2 = 1`. -/
 theorem scalar_sq_eq_one_of_basePointsRepresentation_eq_smul (hm : m ≠ 0)
     (g : WithConv (coordinateHopfAlgebra R m →ₐ[R] R)) (c : R)
     (hc : Comodule.basePointsRepresentation (R := R) (H := coordinateHopfAlgebra R m)
@@ -170,8 +177,8 @@ theorem scalar_sq_eq_one_of_basePointsRepresentation_eq_smul (hm : m ≠ 0)
   exact (Matrix.smul_one_mul_mul_transpose_eq_self_iff (isUnit_JFin m R).isRegular.left).1
     (hmat ▸ GLSymplecticFin.mem_iff.mp (pointsMulEquiv (R := R) (A := R) m g).property)
 
-/-- **A subcomodule of the standard symplectic comodule is stable under every symplectic
-matrix.** -/
+/-- *A subcomodule of the standard symplectic comodule is stable under every symplectic
+matrix.* -/
 theorem mulVec_mem (N : Subcomodule R (coordinateHopfAlgebra R m) (Fin (m + m) → R))
     (g : GLSymplecticFin m R) {w : Fin (m + m) → R} (hw : w ∈ N) :
     (g.val : Matrix (Fin (m + m)) (Fin (m + m)) R) *ᵥ w ∈ N := by
@@ -333,7 +340,8 @@ private theorem single_one_mem_of_ne_bot
 
 variable [NeZero m]
 
-/-- **The standard comodule of `Sp₂ₘ` over a field is simple** when `m` is positive. -/
+/-- *The standard comodule of $`\operatorname{Sp}_{2m}` over a field is simple* when {lean}`m` is
+positive. -/
 instance instIsSimpleOrderSubcomodule :
     IsSimpleOrder (Subcomodule k (coordinateHopfAlgebra k m) (Fin (m + m) → k)) := by
   refine { exists_pair_ne := ⟨⊥, ⊤, ?_⟩, eq_bot_or_eq_top := ?_ }

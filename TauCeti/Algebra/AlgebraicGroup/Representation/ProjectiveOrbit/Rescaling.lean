@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.Basi
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.GlobalCoordinates
 public import TauCeti.LinearAlgebra.Unimodular
 
+set_option doc.verso true
+
 /-!
 # Projective orbit morphisms depend only on the chosen generator up to a unit
 
@@ -18,7 +20,7 @@ as scheme morphisms over arbitrary commutative rings, including nonreduced rings
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.d–7.f.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.d–7.f.
 -/
 
 public section

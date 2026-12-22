@@ -7,35 +7,40 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.InvariantDerivation
 public import Mathlib.RingTheory.Coalgebra.GroupLike
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant vector fields on group-like elements
 
-A group-like element `g` of a commutative bialgebra `H` is a morphism `G → 𝔸¹` from the
-corresponding affine monoid to the multiplicative monoid of the affine line; it lands in `𝔾ₘ`
-when `g` is a unit, in particular when `H` is a Hopf algebra. The left-invariant derivation `D`
-attached to a tangent vector `d` at the identity differentiates `g` into a multiple of itself:
+A group-like element $`g` of a commutative bialgebra $`H` is a morphism $`G \to \mathbb{A}^1` from
+the corresponding affine monoid to the multiplicative monoid of the affine line; it lands in
+$`\mathbb{G}_m` when $`g` is a unit, in particular when $`H` is a Hopf algebra. The left-invariant
+derivation $`D` attached to a tangent vector $`d` at the identity differentiates $`g` into a
+multiple of itself:
 
-```text
+```
 D g = d(g) • g,     Dⁿ g = d(g)ⁿ • g.
 ```
 
-The scalar `d(g)` is the differential of this morphism at the identity. Consequently `D` is
-nilpotent on `g` exactly up to nilpotence of this scalar: if `d(g)` is nilpotent then some
-iterate of `D` kills `g`. For the determinant of `GLₙ`, `d(det)` is the trace of the tangent
-matrix.
+The scalar $`d(g)` is the differential of this morphism at the identity. Consequently $`D` is
+nilpotent on $`g` exactly up to nilpotence of this scalar: if $`d(g)` is nilpotent then some iterate
+of $`D` kills $`g`. For the determinant of $`\operatorname{GL}_n`, $`d(\det)` is the trace of the
+tangent matrix.
 
 ## Main results
 
-* `TauCeti.Bialgebra.leftInvariantDerivation_apply_of_isGroupLikeElem`: `D g = d(g) • g`.
-* `TauCeti.Bialgebra.iterate_leftInvariantDerivation_apply_of_isGroupLikeElem`:
-  `Dⁿ g = d(g)ⁿ • g`.
-* `TauCeti.Bialgebra.exists_iterate_leftInvariantDerivation_eq_zero_of_isGroupLikeElem`: if
-  `d(g)` is nilpotent then an iterate of `D` kills `g`.
+* {forward}`TauCeti.Bialgebra.leftInvariantDerivation_apply_of_isGroupLikeElem`:
+  $`D g = d(g) \cdot g`.
+* {forward}`TauCeti.Bialgebra.iterate_leftInvariantDerivation_apply_of_isGroupLikeElem`:
+  $`D^n g = d(g)^n \cdot g`.
+* {forward}`TauCeti.Bialgebra.exists_iterate_leftInvariantDerivation_eq_zero_of_isGroupLikeElem`: if
+  $`d(g)` is nilpotent then an iterate of $`D` kills $`g`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 10.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 10.
 -/
 
 public section
@@ -46,8 +51,8 @@ namespace TauCeti.Bialgebra
 
 variable {R H : Type*} [CommRing R] [CommRing H] [_root_.Bialgebra R H]
 
-/-- **An invariant vector field multiplies a group-like element by its differential at the
-identity**: `D g = d(g) • g`. -/
+/-- *An invariant vector field multiplies a group-like element by its differential at the
+identity*: $`D g = d(g) \cdot g`. -/
 theorem leftInvariantDerivation_apply_of_isGroupLikeElem
     (d : Derivation R H (CounitAlgebra R H R)) {g : H} (hg : IsGroupLikeElem R g) :
     leftInvariantDerivation d g = CounitAlgebra.algEquivSelf R H R (d g) • g := by
@@ -55,7 +60,7 @@ theorem leftInvariantDerivation_apply_of_isGroupLikeElem
     LinearMap.comp_apply, AlgEquiv.toLinearMap_apply, Derivation.coeFn_coe]
 
 /-- Iterating an invariant vector field on a group-like element multiplies it by the
-corresponding power of its differential at the identity: `Dⁿ g = d(g)ⁿ • g`. -/
+corresponding power of its differential at the identity: $`D^n g = d(g)^n \cdot g`. -/
 theorem iterate_leftInvariantDerivation_apply_of_isGroupLikeElem
     (d : Derivation R H (CounitAlgebra R H R)) {g : H} (hg : IsGroupLikeElem R g) (n : ℕ) :
     (leftInvariantDerivation d)^[n] g = CounitAlgebra.algEquivSelf R H R (d g) ^ n • g := by

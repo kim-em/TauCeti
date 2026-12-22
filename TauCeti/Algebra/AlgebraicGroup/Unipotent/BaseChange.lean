@@ -13,42 +13,47 @@ import TauCeti.Algebra.AlgebraicGroup.Representation.UnipotentPoint.Naturality
 import TauCeti.Algebra.AlgebraicGroup.Smooth.BaseChange
 import TauCeti.Algebra.Coalgebra.Comodule.Character
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric unipotence under base change
 
-Let `H` be the coordinate Hopf algebra of a finite-type affine group over a field `k`, and let
-`K / k` be an arbitrary field extension. Smooth geometric unipotence of `H` is both preserved and
-reflected by passing to the scalar extension `K ⊗[k] H`.
+Let $`H` be the coordinate Hopf algebra of a finite-type affine group over a field $`k`, and let
+$`K / k` be an arbitrary field extension. Smooth geometric unipotence of $`H` is both preserved and
+reflected by passing to the scalar extension $`K \otimes_{k} H`.
 
-Choose a faithful finite-dimensional `H`-comodule and extend it to `K`. Its coordinate morphism
+Choose a faithful finite-dimensional $`H`-comodule and extend it to $`K`. Its coordinate morphism
 remains surjective, hence the extended comodule is faithful, while smoothness is preserved by base
 change and reflected by faithfully flat scalar extension. The universal coefficient matrix of the
 extended comodule is obtained from the original one along the injective inclusion
-`H → K ⊗[k] H`. Its characteristic polynomial is therefore a power of `X - 1` over `K ⊗[k] H`
-if and only if the original characteristic polynomial is a power of `X - 1` over `H`, and the
-faithful-representation criterion detects unipotence of geometric points on both sides.
+$`H \to K \otimes_{k} H`. Its characteristic polynomial is therefore a power of $`X - 1` over
+$`K \otimes_{k} H` if and only if the original characteristic polynomial is a power of $`X - 1` over
+$`H`, and the faithful-representation criterion detects unipotence of geometric points on both
+sides.
 
 Without smoothness or finite-type assumptions, geometric-point unipotence alone is reflected by
-scalar extension: choosing a `k`-embedding `AlgebraicClosure k →ₐ[k] AlgebraicClosure K`,
-postcomposition and the base-change adjunction on points transfer unipotence back from `K ⊗[k] H`
-via `IsUnipotentPoint.of_baseChangePointsMulEquiv`.
+scalar extension: choosing a $`k`-embedding of $`k`-algebras from {name}`AlgebraicClosure` of $`k`
+to {name}`AlgebraicClosure` of $`K`, postcomposition and the base-change adjunction on points
+transfer unipotence back from $`K \otimes_{k} H` via
+{name (full := TauCeti.HopfAlgebra.IsUnipotentPoint.of_baseChangePointsMulEquiv)}`IsUnipotentPoint.of_baseChangePointsMulEquiv`.
 
 ## Main declarations
 
-* `TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty.of_baseChange`: geometric-point
+* {forward}`TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty.of_baseChange`: geometric-point
   unipotence is reflected by arbitrary field extensions.
-* `TauCeti.smoothUnipotentCommHopfAlgProperty.baseChange`: smooth geometric unipotence is
+* {forward}`TauCeti.smoothUnipotentCommHopfAlgProperty.baseChange`: smooth geometric unipotence is
   preserved by arbitrary field extension.
-* `TauCeti.smoothUnipotentCommHopfAlgProperty.of_baseChange`: smooth geometric unipotence is
-  reflected by arbitrary field extension.
-* `TauCeti.smoothUnipotentCommHopfAlgProperty.baseChange_iff`: smooth geometric unipotence is
-  invariant under arbitrary field extension.
+* {forward}`TauCeti.smoothUnipotentCommHopfAlgProperty.of_baseChange`: smooth geometric unipotence
+  is reflected by arbitrary field extension.
+* {forward}`TauCeti.smoothUnipotentCommHopfAlgProperty.baseChange_iff`: smooth geometric unipotence
+  is invariant under arbitrary field extension.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 14.5.
-* A. Borel, *Linear Algebraic Groups*, Section 15.4.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 14.5.
+* A. Borel, _Linear Algebraic Groups_, Section 15.4.
 -/
 
 public section
@@ -85,11 +90,11 @@ namespace smoothUnipotentCommHopfAlgProperty
 
 variable {k K : Type u} [Field k] [Field K] [Algebra k K]
 
-/-- For a smooth finite-type commutative Hopf algebra `H`, unipotence of all geometric points is
-equivalent before and after scalar extension along `K / k`: a faithful finite-dimensional
-`H`-comodule remains faithful after base change to `K`, and its universal `(X - 1) ^ d`
+/-- For a smooth finite-type commutative Hopf algebra {lean}`H`, unipotence of all geometric points
+is equivalent before and after scalar extension along $`K / k`: a faithful finite-dimensional
+{lean}`H`-comodule remains faithful after base change to {lean}`K`, and its universal $`(X - 1)^d`
 characteristic-polynomial identity is preserved and reflected by
-`Comodule.coefficientMatrix_baseChange_charpoly_eq_iff`. -/
+{name}`Comodule.coefficientMatrix_baseChange_charpoly_eq_iff`. -/
 private theorem forall_isUnipotentPoint_baseChange_iff
     (H : FiniteTypeCommHopfAlgCat.{u, u} k) (hH : Algebra.Smooth k H) :
     (∀ g : WithConv (FiniteTypeCommHopfAlgCat.baseChange (K := K) H →ₐ[K] AlgebraicClosure K),

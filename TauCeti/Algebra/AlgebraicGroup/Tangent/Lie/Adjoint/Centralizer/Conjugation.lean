@@ -6,25 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Adjoint.Centralizer.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation of centralizers of Lie algebra elements
 
-For a rational point `g` of an affine group `G`, the centralizer of `Ad(g) x` is the
-conjugate `g C_G(x) g⁻¹`. This file identifies their defining Hopf ideals, and hence their
-closed subgroup schemes, using the actual adjoint representation on the cotangent dual.
-There is no characteristic, smoothness or connectedness hypothesis. The equality retains
-the equations on arbitrary coefficient algebras, including nonreduced ones.
+For a rational point $`g` of an affine group $`G`, the centralizer of $`\operatorname{Ad}(g)(x)` is
+the conjugate $`g C_G(x) g^{-1}`. This file identifies their defining Hopf ideals, and hence their
+closed subgroup schemes, using the actual adjoint representation on the cotangent dual. There is no
+characteristic, smoothness or connectedness hypothesis. The equality retains the equations on
+arbitrary coefficient algebras, including nonreduced ones.
 
-`TauCeti.centralizerConjugationEquiv` is the resulting coordinate-algebra isomorphism.
-Its direction is contravariant: from the coordinate algebra of `C_G(Ad(g) x)` to that of
-`C_G(x)`. The formula on quotient classes records its compatibility with the two closed
-embeddings into `G`.
+{forward}`TauCeti.centralizerConjugationEquiv` is the resulting coordinate-algebra isomorphism. Its
+direction is contravariant: from the coordinate algebra of $`C_G(\operatorname{Ad}(g)(x))` to that
+of $`C_G(x)`. The formula on quotient classes records its compatibility with the two closed
+embeddings into $`G`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 10.
-* D. H. Collingwood and W. M. McGovern, *Nilpotent Orbits in Semisimple Lie Algebras*,
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 10.
+* D. H. Collingwood and W. M. McGovern, _Nilpotent Orbits in Semisimple Lie Algebras_,
   Van Nostrand Reinhold, 1993, §1.3.
 -/
 
@@ -39,8 +42,9 @@ variable {k H : Type u} [Field k] [CommRing H] [HopfAlgebra k H]
 
 attribute [local instance] Derivation.adjointComodule
 
-/-- Conjugating a Lie algebra element conjugates its scheme-theoretic centralizer.
-Here `basePointsRepresentation` is the actual adjoint point action on the cotangent dual. -/
+/-- Conjugating a Lie algebra element conjugates its scheme-theoretic centralizer. Here
+{name (full := TauCeti.Comodule.basePointsRepresentation)}`basePointsRepresentation` is the actual
+adjoint point action on the cotangent dual. -/
 theorem centralizerHopfIdeal_basePointsRepresentation
     (x : Module.Dual k (Bialgebra.CotangentSpace k H)) (g : WithConv (H →ₐ[k] k)) :
     centralizerHopfIdeal H
@@ -49,8 +53,9 @@ theorem centralizerHopfIdeal_basePointsRepresentation
   simp only [centralizerHopfIdeal_def]
   exact Comodule.stabilizerHopfIdeal_basePointsRepresentation x g
 
-/-- The coordinate isomorphism induced by conjugation `C_G(x) → C_G(Ad(g) x)`.
-Its pullback sends the class of `a` to the class of the pullback of `a` under conjugation by `g`.
+/-- The coordinate isomorphism induced by conjugation $`C_G(x) \to C_G(\operatorname{Ad}(g)(x))`.
+Its pullback sends the class of $`a` to the class of the pullback of $`a` under conjugation by
+{lean}`g`.
 -/
 noncomputable def centralizerConjugationEquiv
     (x : Module.Dual k (Bialgebra.CotangentSpace k H)) (g : WithConv (H →ₐ[k] k)) :

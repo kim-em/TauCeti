@@ -9,62 +9,68 @@ public import TauCeti.Algebra.AlgebraicGroup.LinearlyReductive
 public import TauCeti.Algebra.AlgebraicGroup.Representation.PointsAction.VectorExtension
 public import TauCeti.Algebra.AlgebraicGroup.VectorExtension.Section
 public import TauCeti.Algebra.Coalgebra.Comodule.Cohomology.Averaging
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splittings of vector extensions and their conjugacy
 
-Let `1 → V → G → Q → 1` be an extension of affine groups over a commutative ring `R` whose
-kernel is the vector group `V = Spec (Sym P)` of a finite projective module `P`. On coordinate
-Hopf algebras it is given by `p : O(Q) → O(G)` and `i : O(G) → Sym P`
-(`TauCeti.CommHopfAlgCat.IsShortExact`), and the points of `V` over a commutative `R`-algebra `A`
-are written in the tensor coordinates `A ⊗[R] P*` (`TauCeti.AdditiveGroup.tensorPointsMulEquiv`).
-Suppose that `Q` acts linearly on `V` through a comodule structure on `P*` over `O(Q)`, in the
-sense that conjugation by a point `e` of `G` acts on `V` as the image of `e` in `Q` acts on `P*`.
-This file relates the sections of `G → Q` to the algebraic cohomology of `Q` with coefficients in
-`P*`, the Hochschild complex `TauCeti.Comodule.hochschildDifferential`.
+Let $`1 \to V \to G \to Q \to 1` be an extension of affine groups over a commutative ring $`R` whose
+kernel is the vector group $`V = \operatorname{Spec}(\operatorname{Sym} P)` of a finite projective
+module $`P`. On coordinate Hopf algebras it is given by $`p : O(Q) \to O(G)` and
+$`i : O(G) \to \operatorname{Sym} P` ({name}`TauCeti.CommHopfAlgCat.IsShortExact`), and the points
+of $`V` over a commutative $`R`-algebra $`A` are written in the tensor coordinates
+$`A \otimes_{R} P^*` ({name}`TauCeti.AdditiveGroup.tensorPointsMulEquiv`). Suppose that $`Q` acts
+linearly on $`V` through a comodule structure on $`P^*` over $`O(Q)`, in the sense that conjugation
+by a point $`e` of $`G` acts on $`V` as the image of $`e` in $`Q` acts on $`P^*`. This file relates
+the sections of $`G \to Q` to the algebraic cohomology of $`Q` with coefficients in $`P^*`, the
+Hochschild complex {name}`TauCeti.Comodule.hochschildDifferential`.
 
-* Any two regular sections `s` and `t` of `G → Q`, that is, sections of the underlying affine
-  schemes, differ by a regular one-cochain `a`: `t(g) = a(g) s(g)` on every point `g` of `Q`.
+* Any two regular sections $`s` and $`t` of $`G \to Q`, that is, sections of the underlying affine
+  schemes, differ by a regular one-cochain $`a`: $`t(g) = a(g) s(g)` on every point $`g` of $`Q`.
 * The extension splits as group schemes exactly when the regular factor set of one, and hence
-  every, regular section is a coboundary. A primitive `b` of the factor set corrects the section
-  to the group-scheme section `TauCeti.CommHopfAlgCat.IsShortExact.correctedVectorSection`.
-* Two group-scheme sections `σ` and `τ` differ by a regular one-cocycle. When it is the
-  coboundary `g ↦ g • v - v` of some `v ∈ P*`, then `τ(g) = i(-v) σ(g) i(v)` for every point `g`
-  of `Q`. So when every regular one-cocycle is a coboundary, any two group-scheme sections are
-  conjugate by a single rational point of the kernel, independent of the value algebra.
+  every, regular section is a coboundary. A primitive $`b` of the factor set corrects the section
+  to the group-scheme section {name}`TauCeti.CommHopfAlgCat.IsShortExact.correctedVectorSection`.
+* Two group-scheme sections $`\sigma` and $`\tau` differ by a regular one-cocycle. When it is the
+  coboundary $`g \mapsto g \cdot v - v` of some $`v \in P^*`, then $`\tau(g) = i(-v) \sigma(g) i(v)`
+  for every point $`g` of $`Q`. So when every regular one-cocycle is a coboundary, any two
+  group-scheme sections are conjugate by a single rational point of the kernel, independent of the
+  value algebra.
 
-Over a field `k`, when `Q` is linearly reductive, averaging against Sweedler's invariant
-integral annihilates the positive-degree cohomology
-(`hochschildDifferential_signedContractLast_sweedlerIntegral_of_cocycle` in the namespace
-`TauCeti.Coalgebra.IsLinearlyReductive`). The regular sections of
-`TauCeti.CommHopfAlgCat.IsShortExact.regularVectorSection` always exist, so such an extension
+Over a field $`k`, when $`Q` is linearly reductive, averaging against Sweedler's invariant integral
+annihilates the positive-degree cohomology
+({name (full := TauCeti.Coalgebra.IsLinearlyReductive.hochschildDifferential_signedContractLast_sweedlerIntegral_of_cocycle)}`hochschildDifferential_signedContractLast_sweedlerIntegral_of_cocycle`
+in the namespace {name}`TauCeti.Coalgebra.IsLinearlyReductive`). The regular sections of
+{name}`TauCeti.CommHopfAlgCat.IsShortExact.regularVectorSection` always exist, so such an extension
 splits as group schemes, and any two of its splittings are conjugate by a rational point of the
 kernel. In characteristic zero a reductive group is linearly reductive
-(`TauCeti.reductiveCommHopfAlgProperty.linearlyReductive`), which is how these statements enter
-the construction and conjugacy of Levi complements of a general affine group.
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.Reductive.CompleteReducibility")}`TauCeti.reductiveCommHopfAlgProperty.linearlyReductive`),
+which is how these statements enter the construction and conjugacy of Levi complements of a general
+affine group.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.IsShortExact.exists_mapDomain_mul_eq_of_comp_eq_id`: two regular
+* {forward}`TauCeti.CommHopfAlgCat.IsShortExact.exists_mapDomain_mul_eq_of_comp_eq_id`: two regular
   sections differ by a regular one-cochain.
-* `TauCeti.CommHopfAlgCat.IsShortExact.exists_comp_eq_id_iff_exists_d_eq_vectorFactorSet`: the
-  extension splits exactly when the factor set of a regular section is a coboundary.
-* `TauCeti.CommHopfAlgCat.IsShortExact.exists_d_eq_zero_of_comp_eq_id`: two group-scheme sections
-  differ by a regular one-cocycle.
-* `TauCeti.CommHopfAlgCat.IsShortExact.mapDomain_eq_conj_of_mapDomain_mul_eq`: sections that
-  differ by the coboundary of `v` are conjugate by `i(-v)`.
-* `TauCeti.CommHopfAlgCat.IsShortExact.exists_mapDomain_eq_conj_of_comp_eq_id`: when regular
-  one-cocycles are coboundaries, two group-scheme sections are conjugate by a rational point of
-  the kernel.
-* `TauCeti.CommHopfAlgCat.IsShortExact.exists_comp_eq_id_of_linearlyReductive` and
-  `TauCeti.CommHopfAlgCat.IsShortExact.exists_mapDomain_eq_conj_of_linearlyReductive`: a vector
-  extension of a linearly reductive group splits, and its splittings are conjugate.
+* {forward}`TauCeti.CommHopfAlgCat.IsShortExact.exists_comp_eq_id_iff_exists_d_eq_vectorFactorSet`:
+  the extension splits exactly when the factor set of a regular section is a coboundary.
+* {forward}`TauCeti.CommHopfAlgCat.IsShortExact.exists_d_eq_zero_of_comp_eq_id`: two group-scheme
+  sections differ by a regular one-cocycle.
+* {forward}`TauCeti.CommHopfAlgCat.IsShortExact.mapDomain_eq_conj_of_mapDomain_mul_eq`: sections
+  that differ by the coboundary of $`v` are conjugate by $`i(-v)`.
+* {forward}`TauCeti.CommHopfAlgCat.IsShortExact.exists_mapDomain_eq_conj_of_comp_eq_id`: when
+  regular one-cocycles are coboundaries, two group-scheme sections are conjugate by a rational point
+  of the kernel.
+* {forward}`TauCeti.CommHopfAlgCat.IsShortExact.exists_comp_eq_id_of_linearlyReductive` and
+  {forward}`TauCeti.CommHopfAlgCat.IsShortExact.exists_mapDomain_eq_conj_of_linearlyReductive`: a
+  vector extension of a linearly reductive group splits, and its splittings are conjugate.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§15.9–15.10.
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., Part I, §§4.14–4.16.
-* G. McNinch, *Levi decompositions of a linear algebraic group*, Transform. Groups 15 (2010),
+* J. S. Milne, _Algebraic Groups_ (2017), §§15.9–15.10.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., Part I, §§4.14–4.16.
+* G. McNinch, _Levi decompositions of a linear algebraic group_, Transform. Groups 15 (2010),
   §§2.2–2.3 and §3.1.
 -/
 
@@ -85,9 +91,9 @@ variable {R : Type u} [CommRing R] {D E : _root_.CommHopfAlgCat.{u} R}
   (h : IsShortExact p i)
 
 include h in
-/-- Two regular sections `s` and `t` of a vector extension differ by a regular one-cochain `a`
-with values in the kernel: `t(g) = a(g) s(g)` on the points `g` of the quotient over every
-commutative algebra. -/
+/-- Two regular sections {lean}`s` and {lean}`t` of a vector extension differ by a regular
+one-cochain $`a` with values in the kernel: $`t(g) = a(g) s(g)` on the points $`g` of the quotient
+over every commutative algebra. -/
 theorem exists_mapDomain_mul_eq_of_comp_eq_id {s t : E →ₐ[R] D}
     (hs : s.comp p.hom.toAlgHom = AlgHom.id R D) (ht : t.comp p.hom.toAlgHom = AlgHom.id R D) :
     ∃ a : Module.Dual R P ⊗[R] D, ∀ (A : CommAlgCat.{u} R) (g : WithConv (D →ₐ[R] A)),
@@ -119,7 +125,7 @@ include h hconj
 
 /-- The linearity of conjugation on the kernel, stated without reference to a section, gives the
 conjugation hypothesis of
-`TauCeti.CommHopfAlgCat.IsShortExact.hochschildDifferential_vectorFactorSet` for the point
+{name}`TauCeti.CommHopfAlgCat.IsShortExact.hochschildDifferential_vectorFactorSet` for the point
 extensions of every regular section. -/
 theorem conjAct_vectorPointsExtension (s : E →ₐ[R] D)
     (hs : s.comp p.hom.toAlgHom = AlgHom.id R D) (A : CommAlgCat.{u} R)
@@ -132,8 +138,8 @@ theorem conjAct_vectorPointsExtension (s : E →ₐ[R] D)
     vectorPointsExtension_rightHom]
   exact hconj A e x
 
-/-- If changing a regular section `s` by a regular one-cochain `a` gives the points of a
-group-scheme section, then the factor set of `s` is the coboundary of `-a`. -/
+/-- If changing a regular section {lean}`s` by a regular one-cochain {lean}`a` gives the points of a
+group-scheme section, then the factor set of {lean}`s` is the coboundary of $`-a`. -/
 private theorem vectorFactorSet_add_d_eq_zero (s : E →ₐ[R] D)
     (hs : s.comp p.hom.toAlgHom = AlgHom.id R D) (σ : E ⟶ D) (a : Module.Dual R P ⊗[R] D)
     (ha : ∀ (A : CommAlgCat.{u} R) (g : WithConv (D →ₐ[R] A)),
@@ -158,7 +164,7 @@ private theorem vectorFactorSet_add_d_eq_zero (s : E →ₐ[R] D)
   exact key.symm.trans (map_zero _).symm
 
 /-- A vector extension splits as group schemes exactly when the regular factor set of a regular
-section `s` is a coboundary. -/
+section {lean}`s` is a coboundary. -/
 theorem exists_comp_eq_id_iff_exists_d_eq_vectorFactorSet (s : E →ₐ[R] D)
     (hs : s.comp p.hom.toAlgHom = AlgHom.id R D) :
     (∃ σ : E ⟶ D, p ≫ σ = 𝟙 D) ↔
@@ -173,8 +179,9 @@ theorem exists_comp_eq_id_iff_exists_d_eq_vectorFactorSet (s : E →ₐ[R] D)
   exact neg_eq_of_add_eq_zero_left (h.vectorFactorSet_add_d_eq_zero hconj s hs σ a
     fun A g ↦ (ha A g).trans (BialgHom.mapDomain_apply _ _).symm)
 
-/-- Two group-scheme sections `σ` and `τ` of a vector extension differ by a regular one-cocycle
-`a`: `τ(g) = a(g) σ(g)` on the points `g` of the quotient over every commutative algebra. -/
+/-- Two group-scheme sections {lean}`σ` and {lean}`τ` of a vector extension differ by a regular
+one-cocycle $`a`: $`\tau(g) = a(g) \sigma(g)` on the points $`g` of the quotient over every
+commutative algebra. -/
 theorem exists_d_eq_zero_of_comp_eq_id {σ τ : E ⟶ D} (hσ : p ≫ σ = 𝟙 D)
     (hτ : p ≫ τ = 𝟙 D) :
     ∃ a : Module.Dual R P ⊗[R] D, Comodule.hochschildDifferential R D (Module.Dual R P) 1 a = 0 ∧
@@ -198,10 +205,10 @@ theorem exists_d_eq_zero_of_comp_eq_id {σ τ : E ⟶ D} (hσ : p ≫ σ = 𝟙 
   exact ha' A g
 
 omit h in
-/-- If a group-scheme section `σ` and a section `τ` of a vector extension differ by the coboundary
-`g ↦ g • v - v` of some `v ∈ P*`, then `τ` is the conjugate of `σ` by the rational point
-`x = i(-v)` of the kernel: on the points over every commutative algebra,
-`τ(g) = x σ(g) x⁻¹`. -/
+/-- If a group-scheme section {lean}`σ` and a section {lean}`τ` of a vector extension differ by the
+coboundary $`g \mapsto g \cdot v - v` of some $`v \in P^*`, then {lean}`τ` is the conjugate of
+{lean}`σ` by the rational point $`x = i(-v)` of the kernel: on the points over every commutative
+algebra, $`\tau(g) = x \sigma(g) x^{-1}`. -/
 theorem mapDomain_eq_conj_of_mapDomain_mul_eq {σ τ : E ⟶ D} (hσ : p ≫ σ = 𝟙 D)
     (v : Module.Dual R P)
     (ha : ∀ (A : CommAlgCat.{u} R) (g : WithConv (D →ₐ[R] A)),
@@ -248,9 +255,9 @@ theorem mapDomain_eq_conj_of_mapDomain_mul_eq {σ τ : E ⟶ D} (hσ : p ≫ σ 
   simp only [inl, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, map_mul]
   group
 
-/-- If every regular one-cocycle is a coboundary, any two group-scheme sections `σ` and `τ` of a
-vector extension are conjugate by a single rational point `x` of the kernel: on the points over
-every commutative algebra, `τ(g) = x σ(g) x⁻¹`. -/
+/-- If every regular one-cocycle is a coboundary, any two group-scheme sections {lean}`σ` and
+{lean}`τ` of a vector extension are conjugate by a single rational point $`x` of the kernel: on the
+points over every commutative algebra, $`\tau(g) = x \sigma(g) x^{-1}`. -/
 theorem exists_mapDomain_eq_conj_of_comp_eq_id
     (hH1 : ∀ a : Module.Dual R P ⊗[R] D,
       Comodule.hochschildDifferential R D (Module.Dual R P) 1 a = 0 →
@@ -292,9 +299,10 @@ theorem exists_comp_eq_id_of_linearlyReductive : ∃ σ : E ⟶ D, p ≫ σ = �
         (h.hochschildDifferential_vectorFactorSet _ hs
           (h.conjAct_vectorPointsExtension hconj _ hs))⟩
 
-/-- Any two splittings `σ` and `τ` of an extension of a linearly reductive affine group over a
-field by a vector group, on which it acts linearly, are conjugate by a single rational point `x`
-of the kernel: on the points over every commutative algebra, `τ(g) = x σ(g) x⁻¹`. -/
+/-- Any two splittings {lean}`σ` and {lean}`τ` of an extension of a linearly reductive affine group
+over a field by a vector group, on which it acts linearly, are conjugate by a single rational point
+$`x` of the kernel: on the points over every commutative algebra, $`\tau(g) = x \sigma(g) x^{-1}`.
+-/
 theorem exists_mapDomain_eq_conj_of_linearlyReductive {σ τ : E ⟶ D} (hσ : p ≫ σ = 𝟙 D)
     (hτ : p ≫ τ = 𝟙 D) :
     ∃ x : WithConv (E →ₐ[k] k), BialgHom.mapDomain p.hom x = 1 ∧

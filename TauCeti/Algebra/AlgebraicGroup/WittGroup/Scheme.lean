@@ -8,40 +8,47 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.SchemePoints
 public import TauCeti.Algebra.AlgebraicGroup.WittGroup.Basic
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.HopfSpec
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Witt vector group scheme `W_n`
+# The Witt vector group scheme $`W_n`
 
-Fix a prime `p` and a length `n`. For a commutative ring `R`, the group scheme `W_n` of Witt
-vectors of length `n` over `Spec R` is the relative spectrum of the coordinate Hopf algebra
-`TauCeti.WittGroup.coordinateHopfAlgebra p n R`, the polynomial ring `R[X₀, …, X_{n-1}]` with the
-comultiplication of Witt vector addition. It is an affine commutative group scheme, locally of
-finite presentation over the base, whose underlying scheme is affine `n`-space.
+Fix a prime $`p` and a length $`n`. For a commutative ring $`R`, the group scheme $`W_n` of Witt
+vectors of length $`n` over $`\operatorname{Spec} R` is the relative spectrum of the coordinate Hopf
+algebra {forward}`TauCeti.WittGroup.coordinateHopfAlgebra` of $`p`, $`n` and $`R`, the polynomial
+ring $`R[X_0, \ldots, X_{n-1}]` with the comultiplication of Witt vector addition. It is an affine
+commutative group scheme, locally of finite presentation over the base, whose underlying scheme is
+affine $`n`-space.
 
-Its scheme-valued points are the truncated Witt vectors: for a commutative `R`-algebra `A`,
-morphisms `Spec A ⟶ W_n` over `Spec R` form a group isomorphic to the additive group of
-`TruncatedWittVector p n A`, naturally in `A`. This composes Mathlib's spectrum-points
-equivalence with the description of algebra-valued points,
-`TauCeti.WittGroup.pointsMulEquiv`.
+Its scheme-valued points are the truncated Witt vectors: for a commutative $`R`-algebra $`A`,
+morphisms $`\operatorname{Spec} A \longrightarrow W_n` over $`\operatorname{Spec} R` form a group
+isomorphic to the additive group of {name}`TruncatedWittVector` at $`p`, $`n` and $`A`, naturally
+in $`A`. This composes Mathlib's spectrum-points equivalence with the description of
+algebra-valued points, {name}`TauCeti.WittGroup.pointsMulEquiv`.
 
-Over a perfect field of characteristic `p` these are the groups `W_n` from which the finite Witt
-group schemes `W_n^m = ker(F^m : W_n → W_n)` are cut out, and they compute the Dieudonné module
-of a unipotent finite commutative group scheme as `colim_n Hom(G, W_n)`.
+Over a perfect field of characteristic $`p` these are the groups $`W_n` from which the finite Witt
+group schemes $`W_n^m = \ker(F^m : W_n \to W_n)` are cut out, and they compute the Dieudonné module
+of a unipotent finite commutative group scheme as
+$`\operatorname{colim}_n \operatorname{Hom}(G, W_n)`.
 
 ## Main declarations
 
-* `TauCeti.WittGroup.groupScheme`: the group scheme `W_n` over `Spec R`.
-* `TauCeti.WittGroup.isAffine_groupScheme`,
-  `TauCeti.WittGroup.locallyOfFinitePresentation_groupScheme`: it is affine and locally of finite
-  presentation; it is commutative by the instance `TauCeti.WittGroup.isCommMonObj_groupScheme`.
-* `TauCeti.WittGroup.schemePointsMulEquiv`: its `Spec A`-valued points are the truncated Witt
-  vectors `W_n(A)`, naturally in `A` (`TauCeti.WittGroup.schemePointsMulEquiv_mapValue`).
+* {forward}`TauCeti.WittGroup.groupScheme`: the group scheme $`W_n` over $`\operatorname{Spec} R`.
+* {forward}`TauCeti.WittGroup.isAffine_groupScheme`,
+  {forward}`TauCeti.WittGroup.locallyOfFinitePresentation_groupScheme`: it is affine and locally of
+  finite presentation; it is commutative by the instance
+  {forward}`TauCeti.WittGroup.isCommMonObj_groupScheme`.
+* {forward}`TauCeti.WittGroup.schemePointsMulEquiv`: its $`\operatorname{Spec} A`-valued points are
+  the truncated Witt vectors $`W_n(A)`, naturally in $`A`
+  ({forward}`TauCeti.WittGroup.schemePointsMulEquiv_mapValue`).
 
 ## References
 
-* R. Pink, *Finite group schemes*, lecture course WS 2004/05, ETH Zürich lecture notes, §22,
-  <https://people.math.ethz.ch/~pink/ftp/FGS/CompleteNotes.pdf>.
-* M. Demazure, *Lectures on p-divisible groups*, Lecture Notes in Mathematics 302, Springer,
+* R. Pink, _Finite group schemes_, lecture course WS 2004/05, ETH Zürich lecture notes, §22,
+  {url}`https://people.math.ethz.ch/~pink/ftp/FGS/CompleteNotes.pdf`.
+* M. Demazure, _Lectures on p-divisible groups_, Lecture Notes in Mathematics 302, Springer,
   1972, Chapter III, §1.
 -/
 
@@ -60,8 +67,8 @@ universe u
 
 variable (p : ℕ) [Fact p.Prime] (n : ℕ) (R : Type u) [CommRing R]
 
-/-- The group scheme `W_n` of Witt vectors of length `n` over `Spec R`: the relative spectrum of
-the coordinate Hopf algebra of Witt vector addition. -/
+/-- The group scheme $`W_n` of Witt vectors of length {lean}`n` over $`\operatorname{Spec} R`: the
+relative spectrum of the coordinate Hopf algebra of Witt vector addition. -/
 def groupScheme : Grp (Over (Spec (CommRingCat.of R))) :=
   (hopfSpec (CommRingCat.of R)).obj (Opposite.op (coordinateHopfAlgebra p n R))
 
@@ -124,16 +131,17 @@ lemma groupSchemePointMulEquiv_apply_left
   CommHopfAlgCat.mapMulEquivOfPresentation_apply_left
     (coordinateHopfAlgebra p n R) A (groupScheme_def p n R) (groupScheme_X_left p n R) f
 
-/-- **The points of the Witt vector group scheme.** Morphisms `Spec A ⟶ W_n` over `Spec R` form
-a group isomorphic to the additive group of truncated Witt vectors `W_n(A)`, written
-multiplicatively to match the group law on a hom-set into a group object. -/
+/-- *The points of the Witt vector group scheme.* Morphisms
+$`\operatorname{Spec} A \longrightarrow W_n` over $`\operatorname{Spec} R` form a group isomorphic
+to the additive group of truncated Witt vectors $`W_n(A)`, written multiplicatively to match the
+group law on a hom-set into a group object. -/
 def schemePointsMulEquiv :
     ((Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of R)) ⟶ (groupScheme p n R).X) ≃*
       Multiplicative (TruncatedWittVector p n A) :=
   (groupSchemePointMulEquiv A).symm.trans pointsMulEquiv
 
-/-- Evaluating the scheme-points equivalence on a point presented by `groupSchemePointMulEquiv`
-gives the Witt vector of the underlying algebra point. -/
+/-- Evaluating the scheme-points equivalence on a point presented by
+{name}`groupSchemePointMulEquiv` gives the Witt vector of the underlying algebra point. -/
 @[simp]
 theorem schemePointsMulEquiv_groupSchemePointMulEquiv
     (q : WithConv (coordinateHopfAlgebra p n R →ₐ[R] A)) :
@@ -147,7 +155,7 @@ theorem schemePointsMulEquiv_apply
   (rfl)
 
 /-- The coordinates of the Witt vector of a scheme point are the values of its algebra point on
-the coordinates `X₀, …, X_{n-1}` of `W_n`. -/
+the coordinates $`X_0, \ldots, X_{n-1}` of $`W_n`. -/
 @[simp]
 theorem coeff_toAdd_schemePointsMulEquiv
     (x : (Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of R)) ⟶ (groupScheme p n R).X)
@@ -165,9 +173,9 @@ theorem schemePointsMulEquiv_symm_apply (x : Multiplicative (TruncatedWittVector
 
 variable {A} {B : Type u} [CommRing B] [Algebra R B]
 
-/-- The identification of scheme-valued points of `W_n` with truncated Witt vectors is natural in
-the value algebra: precomposing a point with the spectrum map of `φ : A →ₐ[R] B` changes the
-coefficients of its Witt vector along `φ`. -/
+/-- The identification of scheme-valued points of $`W_n` with truncated Witt vectors is natural in
+the value algebra: precomposing a point with the spectrum map of {lean}`φ : A →ₐ[R] B` changes the
+coefficients of its Witt vector along {lean}`φ`. -/
 theorem schemePointsMulEquiv_mapValue (φ : A →ₐ[R] B)
     (x : (Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of R)) ⟶ (groupScheme p n R).X) :
     schemePointsMulEquiv B

@@ -16,38 +16,41 @@ import TauCeti.AlgebraicGeometry.Morphisms.Generalizing.Dimension
 import TauCeti.Data.ENat.Monoid
 import TauCeti.RingTheory.KrullDimension.FiniteType
 import TauCeti.Topology.KrullDimension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dimension of a projective orbit
 
-Let `G` be a reduced affine group of finite type over an algebraically closed field `k`, acting
-on a finite-dimensional representation `V`, and let `[m]` be a line in `V`. If `D` cuts out the
-stabilizer of `[m]`, in the sense that a rational point of `G` lies in `D` exactly when it fixes
-`[m]`, then the orbit `O` of `[m]` in the projective space `P(V)` satisfies
+Let $`G` be a reduced affine group of finite type over an algebraically closed field $`k`, acting
+on a finite-dimensional representation $`V`, and let $`[m]` be a line in $`V`. If $`D` cuts out the
+stabilizer of $`[m]`, in the sense that a rational point of $`G` lies in $`D` exactly when it fixes
+$`[m]`, then the orbit $`O` of $`[m]` in the projective space $`P(V)` satisfies
 
-```text
+```
   dim O + dim D = dim G,
 ```
 
-where `dim D` is the dimension of the closed subgroup cut out by `D`, whose coordinate ring is
-`H ⧸ D`.
+where $`\dim D` is the dimension of the closed subgroup cut out by $`D`, whose coordinate ring is
+$`H / D`.
 
-Only the rational points of the stabilizer are prescribed, so `D` may be any closed subgroup with
+Only the rational points of the stabilizer are prescribed, so $`D` may be any closed subgroup with
 the right rational points, reduced or not: the Krull dimension sees only the underlying space.
 
-The orbit map `G → O` onto the projective orbit scheme is flat, hence generalizing, so the
+The orbit map $`G \to O` onto the projective orbit scheme is flat, hence generalizing, so the
 dimension formula for generalizing morphisms
-(`AlgebraicGeometry.Scheme.Hom.coheight_eq_coheight_add_coheight_preimage`) applies at the
+({name}`AlgebraicGeometry.Scheme.Hom.coheight_eq_coheight_add_coheight_preimage`) applies at the
 identity. The three codimensions are identified as follows.
 
-* The identity of `G` has codimension `dim G`, since translations make every closed point of `G`
+* The identity of $`G` has codimension $`\dim G`, since translations make every closed point of $`G`
   look alike.
-* Its image in `O` has codimension `dim O`: rational translations act transitively on the closed
-  points of `O`, and every point of `O` specializes to a closed point.
-* The fibre of the orbit map through the identity is the closed subset cut out by `D`, since both
-  are closed and have the same rational points, which are dense because `G` is Jacobson. The
-  codimension of the identity in it is the height of the augmentation ideal of `H ⧸ D`, that is
-  `dim D`.
+* Its image in $`O` has codimension $`\dim O`: rational translations act transitively on the closed
+  points of $`O`, and every point of $`O` specializes to a closed point.
+* The fibre of the orbit map through the identity is the closed subset cut out by $`D`, since both
+  are closed and have the same rational points, which are dense because $`G` is Jacobson. The
+  codimension of the identity in it is the height of the augmentation ideal of $`H / D`, that is
+  $`\dim D`.
 
 This is the dimension count that relates the closed-orbit lemma, which concerns orbits of minimal
 dimension, to stabilizers of maximal dimension, as in the conjugacy of Borel subgroups. In this
@@ -56,20 +59,21 @@ dimension among the stabilizers of the lines in a closed set containing it.
 
 ## Main declarations
 
-* `TauCeti.Comodule.coheight_eq_topologicalKrullDim_of_mem_closedPoints`: every closed point of a
-  projective orbit scheme has codimension equal to the dimension of the orbit.
-* `TauCeti.Comodule.preimage_toProjectiveOrbit_augmentationPoint`: the fibre of the orbit map
-  through the identity is the closed subset cut out by the stabilizer.
-* `TauCeti.Comodule.topologicalKrullDim_range_projectiveOrbitMap_add_ringKrullDim_eq`: the
+* {forward}`TauCeti.Comodule.coheight_eq_topologicalKrullDim_of_mem_closedPoints`: every closed
+  point of a projective orbit scheme has codimension equal to the dimension of the orbit.
+* {forward}`TauCeti.Comodule.preimage_toProjectiveOrbit_augmentationPoint`: the fibre of the orbit
+  map through the identity is the closed subset cut out by the stabilizer.
+* {forward}`TauCeti.Comodule.topologicalKrullDim_range_projectiveOrbitMap_add_ringKrullDim_eq`: the
   dimension of the orbit plus that of the stabilizer is that of the group.
-* `TauCeti.Comodule.isClosed_range_projectiveOrbitMap_of_forall_mem_ringKrullDim_le`: an orbit
-  whose stabilizer has maximal dimension among the lines of a closed set containing it is closed.
+* {forward}`TauCeti.Comodule.isClosed_range_projectiveOrbitMap_of_forall_mem_ringKrullDim_le`: an
+  orbit whose stabilizer has maximal dimension among the lines of a closed set containing it is
+  closed.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, 2nd ed., GTM 126, §1.8.
-* J. E. Humphreys, *Linear Algebraic Groups*, GTM 21, §8.3.
-* J. S. Milne, *Algebraic Groups* (2017), §7.c, orbits and isotropy groups.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed., GTM 126, §1.8.
+* J. E. Humphreys, _Linear Algebraic Groups_, GTM 21, §8.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §7.c, orbits and isotropy groups.
 -/
 
 public section
@@ -101,8 +105,8 @@ theorem coheight_eq_topologicalKrullDim_of_mem_closedPoints (m : M)
     (coheight_eq_of_isOpenImmersion (projectiveOrbitTranslation m hm g).hom).le
 
 /-- The fibre of the orbit map through the identity is the closed subset cut out by any closed
-subgroup `D` whose rational points are those fixing the line `[m]`: both subsets are closed, and
-they have the same rational points, which are dense in every closed subset. -/
+subgroup {lean}`D` whose rational points are those fixing the line $`[m]`: both subsets are closed,
+and they have the same rational points, which are dense in every closed subset. -/
 theorem preimage_toProjectiveOrbit_augmentationPoint
     (m : M) (hm : Module.IsUnimodular k m) (D : HopfIdeal k H)
     (hstab : ∀ a : WithConv (H →ₐ[k] k),
@@ -142,10 +146,10 @@ theorem preimage_toProjectiveOrbit_augmentationPoint
 
 variable [_root_.IsReduced H]
 
-/-- **The dimension of a projective orbit.** For a reduced affine group of finite type over an
-algebraically closed field, the orbit of a line `[m]` and a closed subgroup `D` whose rational
-points are exactly those fixing `[m]` satisfy `dim O + dim D = dim G`, where `dim D` is the Krull
-dimension of the coordinate ring `H ⧸ D` of that subgroup. -/
+/-- *The dimension of a projective orbit.* For a reduced affine group of finite type over an
+algebraically closed field, the orbit of a line $`[m]` and a closed subgroup {lean}`D` whose
+rational points are exactly those fixing $`[m]` satisfy $`\dim O + \dim D = \dim G`, where $`\dim D`
+is the Krull dimension of the coordinate ring $`H / D` of that subgroup. -/
 theorem topologicalKrullDim_range_projectiveOrbitMap_add_ringKrullDim_eq
     (m : M) (hm : Module.IsUnimodular k m) (D : HopfIdeal k H)
     (hstab : ∀ a : WithConv (H →ₐ[k] k),
@@ -191,10 +195,10 @@ theorem topologicalKrullDim_range_projectiveOrbitMap_add_ringKrullDim_eq
     exact congrArg Ideal.height (Ideal.map_comap_of_surjective _ Ideal.Quotient.mk_surjective _)
   rw [← h₁, hB, WithBot.coe_add, h₂, h₃]
 
-/-- **Closed-orbit lemma, stabilizer form.** Let `Z` be a closed subset of projective space
-containing the orbit of `[m]`, and let `D` cut out the stabilizer of `[m]`. If the stabilizer of
-every line in `Z` is cut out by a closed subgroup of dimension at most `dim D`, then the orbit of
-`[m]` is closed. -/
+/-- *Closed-orbit lemma, stabilizer form.* Let {lean}`Z` be a closed subset of projective space
+containing the orbit of $`[m]`, and let {lean}`D` cut out the stabilizer of $`[m]`. If the
+stabilizer of every line in {lean}`Z` is cut out by a closed subgroup of dimension at most
+$`\dim D`, then the orbit of $`[m]` is closed. -/
 theorem isClosed_range_projectiveOrbitMap_of_forall_mem_ringKrullDim_le
     (m : M) (hm : Module.IsUnimodular k m) (D : HopfIdeal k H)
     (hstab : ∀ a : WithConv (H →ₐ[k] k),

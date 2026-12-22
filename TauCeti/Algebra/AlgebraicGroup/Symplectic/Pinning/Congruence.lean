@@ -8,35 +8,41 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.ConstantForm.Congruence.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Pinning.Isomorphism
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.Pinning.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symplectic group of another Gram matrix
 
-The carrier of `Sp₂ₘ` is the constant-form subgroup scheme of `TauCeti.JFin m R`. Another
-alternating Gram matrix `C` that is congruent to it, `P C Pᵀ = JFin m R` for an invertible
-matrix `P`, gives the same group: conjugation by `P` is an isomorphism from
-`ConstantForm.groupScheme R (m + m) C` onto `Sp₂ₘ` (`TauCeti.ConstantForm.groupSchemeCongr`).
-Since `Sp₂ₘ` and its coordinate Hopf algebra are abbreviations for the constant-form ones, that
-isomorphism and its coordinate version `TauCeti.ConstantForm.coordinateHopfAlgebraCongr` apply
-directly with `C' = JFin m R`; so does the smoothness transfer
-`TauCeti.ConstantForm.smooth_of_congr`, with the smoothness of `Sp₂ₘ`. This file records the
-pinning transported along them from the standard pinning of `Sp₂ₘ` by
-`TauCeti.Pinning.comapOfIso`.
+The carrier of $`\mathrm{Sp}_{2m}` is the constant-form subgroup scheme of {name}`TauCeti.JFin`
+applied to $`m` and $`R`. Another alternating Gram matrix $`C` that is congruent to it,
+$`P C P^{\mathsf{T}} = \operatorname{JFin}(m, R)` for an invertible matrix $`P`, gives the same
+group: conjugation by $`P` is an isomorphism from {name}`TauCeti.ConstantForm.groupScheme` applied
+to $`R`, $`m + m` and $`C` onto $`\mathrm{Sp}_{2m}` ({name}`TauCeti.ConstantForm.groupSchemeCongr`).
+Since $`\mathrm{Sp}_{2m}` and its coordinate Hopf algebra are abbreviations for the constant-form
+ones, that isomorphism and its coordinate version
+{name}`TauCeti.ConstantForm.coordinateHopfAlgebraCongr` apply directly with
+$`C' = \operatorname{JFin}(m, R)`; so does the smoothness transfer
+{name}`TauCeti.ConstantForm.smooth_of_congr`, with the smoothness of $`\mathrm{Sp}_{2m}`. This file
+records the pinning transported along them from the standard pinning of $`\mathrm{Sp}_{2m}` by
+{name}`TauCeti.Pinning.comapOfIso`.
 
 ## Main declarations
 
-* `TauCeti.Symplectic.constantFormPinning`: the standard pinning of `Sp₂ₘ` transported to the
-  subgroup scheme preserving `C`.
-* `TauCeti.Symplectic.constantFormPinning_torus_points`: on points, the transported torus point
-  of `t = (t₁, …, t_m)` has matrix `P⁻¹ diag(t₁, …, t_m, t₁⁻¹, …, t_m⁻¹) P`.
-* `TauCeti.Symplectic.mem_quotientPointsSubgroup_constantFormPinning_borel_iff`: a point with
-  matrix `M` lies in the transported Borel subgroup exactly when `P M P⁻¹` preserves the isotropic
-  flag, that is, vanishes below the diagonal in the flag order.
+* {forward}`TauCeti.Symplectic.constantFormPinning`: the standard pinning of $`\mathrm{Sp}_{2m}`
+  transported to the subgroup scheme preserving $`C`.
+* {forward}`TauCeti.Symplectic.constantFormPinning_torus_points`: on points, the transported torus
+  point of $`t = (t_1, \ldots, t_m)` has matrix
+  $`P^{-1} \operatorname{diag}(t_1, \ldots, t_m, t_1^{-1}, \ldots, t_m^{-1}) P`.
+* {forward}`TauCeti.Symplectic.mem_quotientPointsSubgroup_constantFormPinning_borel_iff`: a point
+  with matrix $`M` lies in the transported Borel subgroup exactly when $`P M P^{-1}` preserves the
+  isotropic flag, that is, vanishes below the diagonal in the flag order.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), 2.10.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1, for transporting pinnings.
+* J. S. Milne, _Algebraic Groups_ (2017), 2.10.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1, for transporting pinnings.
 -/
 
 public section
@@ -49,11 +55,12 @@ universe u v
 
 variable {R : Type u} [CommRing R] {m : ℕ} {C : Matrix (Fin (m + m)) (Fin (m + m)) R}
 
-/-- **The transported pinning.** For a Gram matrix `C` with `P C Pᵀ = JFin m R`, the standard
-pinning of `Sp₂ₘ` pulled back along `TauCeti.ConstantForm.coordinateHopfAlgebraCongr`: its torus
-and Borel subgroup are the conjugates by `P⁻¹` of the diagonal torus and the isotropic-flag
-Borel subgroup of `Sp₂ₘ`. The smoothness instance it needs holds by
-`TauCeti.ConstantForm.smooth_of_congr`. -/
+/-- *The transported pinning.* For a Gram matrix {lean}`C` with
+$`P C P^{\mathsf{T}} = \operatorname{JFin}(m, R)`, the standard pinning of $`\mathrm{Sp}_{2m}`
+pulled back along {name}`TauCeti.ConstantForm.coordinateHopfAlgebraCongr`: its torus and Borel
+subgroup are the conjugates by $`P^{-1}` of the diagonal torus and the isotropic-flag Borel subgroup
+of $`\mathrm{Sp}_{2m}`. The smoothness instance it needs holds by
+{name}`TauCeti.ConstantForm.smooth_of_congr`. -/
 noncomputable def constantFormPinning [Nontrivial R] [ConnectedSpace (PrimeSpectrum R)]
     [Algebra.Smooth R (ConstantForm.coordinateHopfAlgebra R (m + m) C)] (P : GL (Fin (m + m)) R)
     (hP : (P : Matrix (Fin (m + m)) (Fin (m + m)) R) * C *
@@ -61,7 +68,8 @@ noncomputable def constantFormPinning [Nontrivial R] [ConnectedSpace (PrimeSpect
     Pinning R (ConstantForm.coordinateHopfAlgebra R (m + m) C) m :=
   (standardPinning R m).comapOfIso (ConstantForm.coordinateHopfAlgebraCongr P hP)
 
-/-- The torus of the transported pinning is the pullback of the diagonal torus of `Sp₂ₘ`. -/
+/-- The torus of the transported pinning is the pullback of the diagonal torus of
+$`\mathrm{Sp}_{2m}`. -/
 @[simp]
 theorem constantFormPinning_torus [Nontrivial R] [ConnectedSpace (PrimeSpectrum R)]
     [Algebra.Smooth R (ConstantForm.coordinateHopfAlgebra R (m + m) C)] (P : GL (Fin (m + m)) R)
@@ -72,7 +80,7 @@ theorem constantFormPinning_torus [Nontrivial R] [ConnectedSpace (PrimeSpectrum 
   rw [constantFormPinning, Pinning.comapOfIso_torus, standardPinning_torus]
 
 /-- The Borel subgroup of the transported pinning is the pullback of the isotropic-flag Borel
-subgroup of `Sp₂ₘ`. -/
+subgroup of $`\mathrm{Sp}_{2m}`. -/
 @[simp]
 theorem constantFormPinning_borel [Nontrivial R] [ConnectedSpace (PrimeSpectrum R)]
     [Algebra.Smooth R (ConstantForm.coordinateHopfAlgebra R (m + m) C)] (P : GL (Fin (m + m)) R)
@@ -85,9 +93,10 @@ theorem constantFormPinning_borel [Nontrivial R] [ConnectedSpace (PrimeSpectrum 
           (ConstantForm.coordinateHopfAlgebraCongr P hP).hom).2 := by
   rw [constantFormPinning, Pinning.comapOfIso_borel, standardPinning_borel]
 
-/-- **The torus of the transported pinning on points.** The point of the transported torus given
-by `t = (t₁, …, t_m)` has matrix `P⁻¹ diag(t₁, …, t_m, t₁⁻¹, …, t_m⁻¹) P`, the conjugate by `P⁻¹`
-of the diagonal torus point of `Sp₂ₘ`, with `P` read in `A`. -/
+/-- *The torus of the transported pinning on points.* The point of the transported torus given by
+$`t = (t_1, \ldots, t_m)` has matrix
+$`P^{-1} \operatorname{diag}(t_1, \ldots, t_m, t_1^{-1}, \ldots, t_m^{-1}) P`, the conjugate by
+$`P^{-1}` of the diagonal torus point of $`\mathrm{Sp}_{2m}`, with {lean}`P` read in {lean}`A`. -/
 theorem constantFormPinning_torus_points [Nontrivial R] [ConnectedSpace (PrimeSpectrum R)]
     [Algebra.Smooth R (ConstantForm.coordinateHopfAlgebra R (m + m) C)] (P : GL (Fin (m + m)) R)
     (hP : (P : Matrix (Fin (m + m)) (Fin (m + m)) R) * C *
@@ -116,10 +125,10 @@ theorem constantFormPinning_torus_points [Nontrivial R] [ConnectedSpace (PrimeSp
   simp only [GLSymplecticFin.coe_diagonal, map_inv, inv_inv, Units.val_mul,
       GeneralLinearGroup.coe_diagonal_apply]
 
-/-- **The Borel subgroup of the transported pinning on points.** A point of the subgroup scheme
-preserving `C` with matrix `M` lies in the transported Borel subgroup exactly when `P M P⁻¹`, with
-`P` read in `A`, preserves the isotropic flag: its entries vanish below the diagonal in the flag
-order. -/
+/-- *The Borel subgroup of the transported pinning on points.* A point of the subgroup scheme
+preserving {lean}`C` with matrix $`M` lies in the transported Borel subgroup exactly when
+$`P M P^{-1}`, with {lean}`P` read in {lean}`A`, preserves the isotropic flag: its entries vanish
+below the diagonal in the flag order. -/
 theorem mem_quotientPointsSubgroup_constantFormPinning_borel_iff [Nontrivial R]
     [ConnectedSpace (PrimeSpectrum R)]
     [Algebra.Smooth R (ConstantForm.coordinateHopfAlgebra R (m + m) C)] (P : GL (Fin (m + m)) R)

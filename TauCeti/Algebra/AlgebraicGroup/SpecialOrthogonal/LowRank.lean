@@ -7,32 +7,37 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Reductive.Basic
 public import TauCeti.Algebra.AlgebraicGroup.SpecialOrthogonal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Special orthogonal groups in ranks zero and one
 
-The standard special orthogonal groups `SO₀` and `SO₁` are trivial over every commutative base
-ring. In Hopf coordinates, their defining ideals agree with the corresponding special-linear
-ideals. In rank zero there are no orthogonality relations. In rank one, the single relation
-`x² - 1` is a multiple of the determinant-one relation `x - 1`.
+The standard special orthogonal groups $`\operatorname{SO}_0` and $`\operatorname{SO}_1` are trivial
+over every commutative base ring. In Hopf coordinates, their defining ideals agree with the
+corresponding special-linear ideals. In rank zero there are no orthogonality relations. In rank one,
+the single relation $`x^2 - 1` is a multiple of the determinant-one relation $`x - 1`.
 
-The resulting equality identifies the finite-type coordinate Hopf algebras with those of `SL₀`
-and `SL₁`. Since the special linear groups are reductive in every rank and characteristic, this
-settles reductivity of the two low-rank special orthogonal groups without a hypothesis on `2`.
+The resulting equality identifies the finite-type coordinate Hopf algebras with those of
+$`\operatorname{SL}_0` and $`\operatorname{SL}_1`. Since the special linear groups are reductive in
+every rank and characteristic, this settles reductivity of the two low-rank special orthogonal
+groups without a hypothesis on $`2`.
 
 ## Main declarations
 
-* `TauCeti.SpecialOrthogonal.definingHopfIdeal_zero`: the rank-zero defining ideal agrees with
-  the special-linear ideal.
-* `TauCeti.SpecialOrthogonal.definingHopfIdeal_one`: the rank-one defining ideal agrees with the
-  special-linear ideal.
-* `TauCeti.SpecialOrthogonal.reductiveCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra_zero`
-  and `TauCeti.SpecialOrthogonal.reductiveCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra_one`:
-  `SO₀` and `SO₁` are reductive over every field.
+* {forward}`TauCeti.SpecialOrthogonal.definingHopfIdeal_zero`: the rank-zero defining ideal agrees
+  with the special-linear ideal.
+* {forward}`TauCeti.SpecialOrthogonal.definingHopfIdeal_one`: the rank-one defining ideal agrees
+  with the special-linear ideal.
+* {forward}`TauCeti.SpecialOrthogonal.reductiveCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra_zero`
+  and
+  {forward}`TauCeti.SpecialOrthogonal.reductiveCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra_one`:
+  $`\operatorname{SO}_0` and $`\operatorname{SO}_1` are reductive over every field.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§2.3 and 21, for the standard orthogonal groups and
+* J. S. Milne, _Algebraic Groups_ (2017), §§2.3 and 21, for the standard orthogonal groups and
   reductivity.
 -/
 
@@ -96,7 +101,8 @@ theorem definingHopfIdeal_one :
   rw [← HopfIdeal.mem_toIdeal, ← HopfIdeal.mem_toIdeal, definingHopfIdeal_toIdeal,
     SpecialLinear.definingHopfIdeal_toIdeal, sup_eq_right.mpr hrel]
 
-/-- The finite-type coordinate Hopf algebra of `SO₀` is the one of `SL₀`. -/
+/-- The finite-type coordinate Hopf algebra of $`\operatorname{SO}_0` is the one of
+$`\operatorname{SL}_0`. -/
 @[simp]
 theorem finiteTypeCoordinateHopfAlgebra_zero :
     finiteTypeCoordinateHopfAlgebra R 0 = SpecialLinear.finiteTypeCoordinateHopfAlgebra R 0 := by
@@ -105,7 +111,8 @@ theorem finiteTypeCoordinateHopfAlgebra_zero :
   exact congrArg (CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra R 0))
     (definingHopfIdeal_zero R)
 
-/-- The finite-type coordinate Hopf algebra of `SO₁` is the one of `SL₁`. -/
+/-- The finite-type coordinate Hopf algebra of $`\operatorname{SO}_1` is the one of
+$`\operatorname{SL}_1`. -/
 @[simp]
 theorem finiteTypeCoordinateHopfAlgebra_one :
     finiteTypeCoordinateHopfAlgebra R 1 = SpecialLinear.finiteTypeCoordinateHopfAlgebra R 1 := by
@@ -114,14 +121,14 @@ theorem finiteTypeCoordinateHopfAlgebra_one :
   exact congrArg (CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra R 1))
     (definingHopfIdeal_one R)
 
-/-- **The rank-zero special orthogonal group is reductive over every field.** -/
+/-- *The rank-zero special orthogonal group is reductive over every field.* -/
 theorem reductiveCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra_zero
     (k : Type u) [Field k] :
     reductiveCommHopfAlgProperty k (finiteTypeCoordinateHopfAlgebra k 0) := by
   rw [finiteTypeCoordinateHopfAlgebra_zero]
   exact SpecialLinear.reductiveCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra k 0
 
-/-- **The rank-one special orthogonal group is reductive over every field.** -/
+/-- *The rank-one special orthogonal group is reductive over every field.* -/
 theorem reductiveCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra_one
     (k : Type u) [Field k] :
     reductiveCommHopfAlgProperty k (finiteTypeCoordinateHopfAlgebra k 1) := by

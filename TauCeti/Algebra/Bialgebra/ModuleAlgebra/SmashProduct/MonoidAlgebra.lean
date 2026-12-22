@@ -11,50 +11,58 @@ public import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
 import TauCeti.Algebra.HopfAlgebra.Basic
 import TauCeti.Algebra.MonoidAlgebra.Basic
 import TauCeti.Algebra.TensorProduct.MapLinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smash products with monoid algebras
 
-An action `φ : M →* (A →ₐ[R] A)` of a monoid by algebra endomorphisms makes `A` a module algebra
-over the monoid algebra `R[M]`, with `single m r` acting as `r • φ m`; the smash product
-`A # R[M]` has the product `(a # m)(b # x) = a φ_m(b) # m x`.
+An action of a monoid by algebra endomorphisms, a monoid hom
+$`\varphi \colon M \to_{*} (A \to_{\mathrm{alg}[R]} A)`, makes $`A` a module algebra
+over the monoid algebra $`R[M]`, with $`\operatorname{single}(m, r)` acting as $`r \cdot \varphi m`;
+the smash product $`A \# R[M]` has the product $`(a \# m)(b \# x) = a \varphi_m(b) \# m x`.
 
-When `A = H` is a bialgebra and `M` acts by bialgebra endomorphisms, `H # R[M]` is a bialgebra,
-with `Δ(h # m) = Σ (h₁ # m) ⊗ (h₂ # m)` and `ε(h # m) = ε(h)`, and the inclusions `h ↦ h # 1`
-and `x ↦ 1 # x` are bialgebra maps. When moreover `H` is a Hopf algebra and `M = G` is a group,
-`H # R[G]` is a Hopf algebra with antipode `S(h # g) = φ_{g⁻¹}(S h) # g⁻¹`, and the two
-inclusions commute with the antipodes. No finiteness of `G` or `H` is assumed, and nothing is
-divided by the order of `G`.
+When $`A = H` is a bialgebra and $`M` acts by bialgebra endomorphisms, $`H \# R[M]` is a bialgebra,
+with $`\Delta(h \# m) = \Sigma (h_1 \# m) \otimes (h_2 \# m)` and
+$`\varepsilon(h \# m) = \varepsilon(h)`, and the inclusions $`h \mapsto h \# 1` and
+$`x \mapsto 1 \# x` are bialgebra maps. When moreover $`H` is a Hopf algebra and $`M = G` is a
+group, $`H \# R[G]` is a Hopf algebra with antipode $`S(h \# g) = \varphi_{g^{-1}}(S(h)) \# g^{-1}`,
+and the two inclusions commute with the antipodes. No finiteness of $`G` or $`H` is assumed, and
+nothing is divided by the order of $`G`.
 
-The comultiplication and the counit are built as algebra maps by the universal property of the
-smash product (`SmashProduct.lift`), so that their multiplicativity is automatic; the coalgebra
-axioms are checked on the two inclusions. The antipode is the linear map
-`h # g ↦ φ_{g⁻¹}(S h) # g⁻¹`, and the antipode identities are checked on the elements `h # g`.
+The comultiplication and the counit are built as algebra maps by the universal property of the smash
+product ({name (full := TauCeti.LeftModuleAlgebra.SmashProduct.lift)}`SmashProduct.lift`), so that
+their multiplicativity is automatic; the coalgebra axioms are checked on the two inclusions. The
+antipode is the linear map $`h \# g \mapsto \varphi_{g^{-1}}(S(h)) \# g^{-1}`, and the antipode
+identities are checked on the elements $`h \# g`.
 
 ## Main definitions
 
-* `TauCeti.LeftModuleAlgebra.SmashProduct.comulAlgHom φ`,
-  `TauCeti.LeftModuleAlgebra.SmashProduct.counitAlgHom φ`: the comultiplication and the counit of
-  `H # R[M]`.
-* `TauCeti.LeftModuleAlgebra.SmashProduct.instBialgebra`: the bialgebra `H # R[M]`.
-* `TauCeti.LeftModuleAlgebra.SmashProduct.antipode φ` and
-  `TauCeti.LeftModuleAlgebra.SmashProduct.instHopfAlgebra`: the Hopf algebra `H # R[G]`.
-* `TauCeti.LeftModuleAlgebra.SmashProduct.includeABialgHom φ`,
-  `TauCeti.LeftModuleAlgebra.SmashProduct.includeHBialgHom φ`: the inclusions as bialgebra maps.
+* {forward}`TauCeti.LeftModuleAlgebra.SmashProduct.comulAlgHom` φ,
+  {forward}`TauCeti.LeftModuleAlgebra.SmashProduct.counitAlgHom` φ: the comultiplication and the
+  counit of $`H \# R[M]`.
+* {forward}`TauCeti.LeftModuleAlgebra.SmashProduct.instBialgebra`: the bialgebra $`H \# R[M]`.
+* {forward}`TauCeti.LeftModuleAlgebra.SmashProduct.antipode` φ and
+  {forward}`TauCeti.LeftModuleAlgebra.SmashProduct.instHopfAlgebra`: the Hopf algebra $`H \# R[G]`.
+* {forward}`TauCeti.LeftModuleAlgebra.SmashProduct.includeABialgHom` φ,
+  {forward}`TauCeti.LeftModuleAlgebra.SmashProduct.includeHBialgHom` φ: the inclusions as bialgebra
+  maps.
 
 ## Main results
 
-* `TauCeti.LeftModuleAlgebra.SmashProduct.pure_single_mul_pure`: the product formula.
-* `TauCeti.LeftModuleAlgebra.SmashProduct.comul_pure_single`: the comultiplication formula.
-* `TauCeti.LeftModuleAlgebra.SmashProduct.mul_antipode_rTensor_comul` and
-  `TauCeti.LeftModuleAlgebra.SmashProduct.mul_antipode_lTensor_comul`: the two antipode identities.
-* `TauCeti.LeftModuleAlgebra.SmashProduct.antipode_includeA` and
-  `TauCeti.LeftModuleAlgebra.SmashProduct.antipode_includeH`: the inclusions are Hopf maps.
+* {forward}`TauCeti.LeftModuleAlgebra.SmashProduct.pure_single_mul_pure`: the product formula.
+* {forward}`TauCeti.LeftModuleAlgebra.SmashProduct.comul_pure_single`: the comultiplication formula.
+* {forward}`TauCeti.LeftModuleAlgebra.SmashProduct.mul_antipode_rTensor_comul` and
+  {forward}`TauCeti.LeftModuleAlgebra.SmashProduct.mul_antipode_lTensor_comul`: the two antipode
+  identities.
+* {forward}`TauCeti.LeftModuleAlgebra.SmashProduct.antipode_includeA` and
+  {forward}`TauCeti.LeftModuleAlgebra.SmashProduct.antipode_includeH`: the inclusions are Hopf maps.
 
 ## References
 
-* S. Montgomery, *Hopf Algebras and Their Actions on Rings*, CBMS 82, AMS, 1993, §4.1.
-* P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor Categories*, AMS, 2015, §4.15.
+* S. Montgomery, _Hopf Algebras and Their Actions on Rings_, CBMS 82, AMS, 1993, §4.1.
+* P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, _Tensor Categories_, AMS, 2015, §4.15.
 -/
 
 public section
@@ -70,7 +78,7 @@ variable {R M A : Type*} [CommSemiring R] [Monoid M] [Semiring A] [Algebra R A]
 
 namespace SmashProduct
 
-/-- Two linear maps out of `A # R[M]` agree when they agree on the elements `a # g`. -/
+/-- Two linear maps out of $`A \# R[M]` agree when they agree on the elements $`a \# g`. -/
 theorem lhom_ext_single {N : Type*} [AddCommMonoid N] [Module R N]
     {μ : LeftModuleAlgebra R R[M] A} {f f' : SmashProduct μ →ₗ[R] N}
     (h : ∀ a g, f (pure a (single g 1)) = f' (pure a (single g 1))) : f = f' := by
@@ -83,14 +91,14 @@ theorem lhom_ext_single {N : Type*} [AddCommMonoid N] [Module R N]
 
 variable {φ : M →* (A →ₐ[R] A)}
 
-/-- The covariance relation `(1 # m)(a # 1) = (φ m a # 1)(1 # m)` for a monoid acting by algebra
-endomorphisms. -/
+/-- The covariance relation $`(1 \# m)(a \# 1) = (\varphi(m, a) \# 1)(1 \# m)` for a monoid acting
+by algebra endomorphisms. -/
 theorem includeH_single_mul_includeA (m : M) (a : A) :
     includeH (μ := ofMonoidHom φ) (single m 1) * includeA a =
       includeA (φ m a) * includeH (single m 1) := by
   simp [includeH_mul_includeA (reprSingle (R := R) m)]
 
-/-- The product formula `(a # m)(b # x) = a φ_m(b) # m x` for a monoid acting by algebra
+/-- The product formula $`(a \# m)(b \# x) = a \varphi_m(b) \# m x` for a monoid acting by algebra
 endomorphisms. -/
 theorem pure_single_mul_pure (a b : A) (m : M) (x : R[M]) :
     pure (μ := ofMonoidHom φ) a (single m 1) * pure b x = pure (a * φ m b) (single m 1 * x) := by
@@ -106,7 +114,7 @@ namespace SmashProduct
 
 variable (φ : M →* (H →ₐc[R] H))
 
-/-- The product formula `(a # m)(b # x) = a φ_m(b) # m x` for a monoid acting by bialgebra
+/-- The product formula $`(a \# m)(b \# x) = a \varphi_m(b) \# m x` for a monoid acting by bialgebra
 endomorphisms. -/
 theorem pure_single_mul_pure_ofBialgMonoidHom (a b : H) (m : M) (x : R[M]) :
     pure (μ := ofBialgMonoidHom φ) a (single m 1) * pure b x =
@@ -114,7 +122,8 @@ theorem pure_single_mul_pure_ofBialgMonoidHom (a b : H) (m : M) (x : R[M]) :
   rw [ofBialgMonoidHom_def, pure_single_mul_pure]
   simp
 
-/-- The comultiplication of `H # R[M]` as an algebra map: `Δ(h # m) = Σ (h₁ # m) ⊗ (h₂ # m)`. -/
+/-- The comultiplication of $`H \# R[M]` as an algebra map:
+$`\Delta(h \# m) = \Sigma (h_1 \# m) \otimes (h_2 \# m)`. -/
 noncomputable def comulAlgHom : SmashProduct (ofBialgMonoidHom φ) →ₐ[R]
     SmashProduct (ofBialgMonoidHom φ) ⊗[R] SmashProduct (ofBialgMonoidHom φ) :=
   lift ((Algebra.TensorProduct.map includeA includeA).comp (Bialgebra.comulAlgHom R H))
@@ -138,43 +147,43 @@ noncomputable def comulAlgHom : SmashProduct (ofBialgMonoidHom φ) →ₐ[R]
         | add s t hs ht => simp only [map_add, mul_add, add_mul, hs, ht]
       simpa using key (comul a)
 
-/-- The comultiplication of `h # 1` is `Σ (h₁ # 1) ⊗ (h₂ # 1)`. -/
+/-- The comultiplication of $`h \# 1` is $`\Sigma (h_1 \# 1) \otimes (h_2 \# 1)`. -/
 @[simp]
 theorem comulAlgHom_includeA (a : H) :
     comulAlgHom φ (includeA a) = Algebra.TensorProduct.map includeA includeA (comul a) := by
   simp [comulAlgHom]
 
-/-- The comultiplication of `1 # x` is `Σ (1 # x₁) ⊗ (1 # x₂)`. -/
+/-- The comultiplication of $`1 \# x` is $`\Sigma (1 \# x_1) \otimes (1 \# x_2)`. -/
 @[simp]
 theorem comulAlgHom_includeH (x : R[M]) :
     comulAlgHom φ (includeH x) = Algebra.TensorProduct.map includeH includeH (comul x) := by
   simp [comulAlgHom]
 
-/-- The counit of `H # R[M]` as an algebra map: `ε(h # m) = ε(h)`. -/
+/-- The counit of $`H \# R[M]` as an algebra map: $`\varepsilon(h \# m) = \varepsilon(h)`. -/
 noncomputable def counitAlgHom : SmashProduct (ofBialgMonoidHom φ) →ₐ[R] R :=
   lift (Bialgebra.counitAlgHom R H) (Bialgebra.counitAlgHom R R[M]) <|
     smashCompatible_ofBialgMonoidHom_iff.mpr fun m a => by simp [mul_comm]
 
-/-- The counit of `h # x` is `ε(h) ε(x)`. -/
+/-- The counit of $`h \# x` is $`\varepsilon(h) \varepsilon(x)`. -/
 @[simp]
 theorem counitAlgHom_pure (a : H) (x : R[M]) :
     counitAlgHom φ (pure a x) = counit a * counit x := by
   simp [counitAlgHom]
 
-/-- The counit of `h # 1` is `ε(h)`. -/
+/-- The counit of $`h \# 1` is $`\varepsilon(h)`. -/
 @[simp]
 theorem counitAlgHom_includeA (a : H) : counitAlgHom φ (includeA a) = counit a := by
   simp [counitAlgHom]
 
-/-- The counit of `1 # x` is `ε(x)`. -/
+/-- The counit of $`1 \# x` is $`\varepsilon(x)`. -/
 @[simp]
 theorem counitAlgHom_includeH (x : R[M]) : counitAlgHom φ (includeH x) = counit x := by
   simp [counitAlgHom]
 
 variable {φ}
 
-/-- Coassociativity of `comulAlgHom φ` along an algebra map out of a bialgebra that intertwines
-the comultiplications. -/
+/-- Coassociativity of {lean}`comulAlgHom φ` along an algebra map out of a bialgebra that
+intertwines the comultiplications. -/
 private theorem coassoc_comp {C : Type*} [Semiring C] [Bialgebra R C]
     (f : C →ₐ[R] SmashProduct (ofBialgMonoidHom φ))
     (hf : ∀ c, comulAlgHom φ (f c) = Algebra.TensorProduct.map f f (comul c)) :
@@ -199,7 +208,7 @@ private theorem coassoc_comp {C : Type*} [Semiring C] [Bialgebra R C]
   exact congr($(TensorProduct.map_map_comp_assoc_eq f.toLinearMap f.toLinearMap f.toLinearMap)
     (comul.rTensor C (comul c))).symm
 
-/-- The left counit law of `comulAlgHom φ` along an algebra map out of a bialgebra that
+/-- The left counit law of {lean}`comulAlgHom φ` along an algebra map out of a bialgebra that
 intertwines the comultiplications and the counits. -/
 private theorem rTensor_counit_comp {C : Type*} [Semiring C] [Bialgebra R C]
     (f : C →ₐ[R] SmashProduct (ofBialgMonoidHom φ))
@@ -215,7 +224,7 @@ private theorem rTensor_counit_comp {C : Type*} [Semiring C] [Bialgebra R C]
   refine AlgHom.ext fun c => ?_
   simp [hf, h, rTensor_counit_comul]
 
-/-- The right counit law of `comulAlgHom φ` along an algebra map out of a bialgebra that
+/-- The right counit law of {lean}`comulAlgHom φ` along an algebra map out of a bialgebra that
 intertwines the comultiplications and the counits. -/
 private theorem lTensor_counit_comp {C : Type*} [Semiring C] [Bialgebra R C]
     (f : C →ₐ[R] SmashProduct (ofBialgMonoidHom φ))
@@ -232,7 +241,7 @@ private theorem lTensor_counit_comp {C : Type*} [Semiring C] [Bialgebra R C]
   simp [hf, h, lTensor_counit_comul]
 
 variable (φ) in
-/-- Coassociativity of the comultiplication of `H # R[M]`. -/
+/-- Coassociativity of the comultiplication of $`H \# R[M]`. -/
 theorem coassoc_comulAlgHom :
     (Algebra.TensorProduct.assoc R R R _ _ _).toAlgHom.comp
       ((Algebra.TensorProduct.map (comulAlgHom φ) (.id R _)).comp (comulAlgHom φ)) =
@@ -240,7 +249,7 @@ theorem coassoc_comulAlgHom :
   algHom_ext (coassoc_comp _ (comulAlgHom_includeA φ)) (coassoc_comp _ (comulAlgHom_includeH φ))
 
 variable (φ) in
-/-- The left counit law of `H # R[M]`. -/
+/-- The left counit law of $`H \# R[M]`. -/
 theorem map_counitAlgHom_id_comp_comulAlgHom :
     (Algebra.TensorProduct.map (counitAlgHom φ) (.id R _)).comp (comulAlgHom φ) =
       (Algebra.TensorProduct.lid R (SmashProduct (ofBialgMonoidHom φ))).symm.toAlgHom :=
@@ -248,7 +257,7 @@ theorem map_counitAlgHom_id_comp_comulAlgHom :
     (rTensor_counit_comp _ (comulAlgHom_includeH φ) (counitAlgHom_includeH φ))
 
 variable (φ) in
-/-- The right counit law of `H # R[M]`. -/
+/-- The right counit law of $`H \# R[M]`. -/
 theorem map_id_counitAlgHom_comp_comulAlgHom :
     (Algebra.TensorProduct.map (.id R _) (counitAlgHom φ)).comp (comulAlgHom φ) =
       (Algebra.TensorProduct.rid R R (SmashProduct (ofBialgMonoidHom φ))).symm.toAlgHom :=
@@ -256,55 +265,56 @@ theorem map_id_counitAlgHom_comp_comulAlgHom :
     (lTensor_counit_comp _ (comulAlgHom_includeH φ) (counitAlgHom_includeH φ))
 
 variable (φ) in
-/-- The bialgebra structure of the smash product `H # R[M]` for an action of `M` on `H` by
-bialgebra endomorphisms: `Δ(h # m) = Σ (h₁ # m) ⊗ (h₂ # m)` and `ε(h # m) = ε(h)`. -/
+/-- The bialgebra structure of the smash product $`H \# R[M]` for an action of {lean}`M` on
+{lean}`H` by bialgebra endomorphisms: $`\Delta(h \# m) = \Sigma (h_1 \# m) \otimes (h_2 \# m)` and
+$`\varepsilon(h \# m) = \varepsilon(h)`. -/
 noncomputable instance instBialgebra : Bialgebra R (SmashProduct (ofBialgMonoidHom φ)) :=
   Bialgebra.ofAlgHom (comulAlgHom φ) (counitAlgHom φ) (coassoc_comulAlgHom φ)
     (map_counitAlgHom_id_comp_comulAlgHom φ) (map_id_counitAlgHom_comp_comulAlgHom φ)
 
-/-- The comultiplication of `H # R[M]` is `comulAlgHom φ`. -/
+/-- The comultiplication of $`H \# R[M]` is {lean}`comulAlgHom φ`. -/
 @[simp]
 theorem comul_eq_comulAlgHom (x : SmashProduct (ofBialgMonoidHom φ)) :
     comul (R := R) x = comulAlgHom φ x :=
   rfl
 
-/-- The counit of `H # R[M]` is `counitAlgHom φ`. -/
+/-- The counit of $`H \# R[M]` is {lean}`counitAlgHom φ`. -/
 @[simp]
 theorem counit_eq_counitAlgHom (x : SmashProduct (ofBialgMonoidHom φ)) :
     counit (R := R) x = counitAlgHom φ x :=
   rfl
 
-/-- The comultiplication `Δ(h # m) = Σ (h₁ # m) ⊗ (h₂ # m)` of `H # R[M]`, in any representation
-of `Δ h`. -/
+/-- The comultiplication $`\Delta(h \# m) = \Sigma (h_1 \# m) \otimes (h_2 \# m)` of $`H \# R[M]`,
+in any representation of $`\Delta h`. -/
 theorem comul_pure_single {a : H} {ι : Type*} (r : Repr R a ι) (m : M) :
     comul (R := R) (pure (μ := ofBialgMonoidHom φ) a (single m 1)) =
       ∑ i ∈ r.index, pure (r.left i) (single m 1) ⊗ₜ[R] pure (r.right i) (single m 1) := by
   rw [comul_eq_comulAlgHom, ← includeA_mul_includeH, map_mul]
   simp [← r.eq, map_sum, Finset.sum_mul, Algebra.TensorProduct.tmul_mul_tmul]
 
-/-- The counit `ε(h # x) = ε(h) ε(x)` of `H # R[M]`. -/
+/-- The counit $`\varepsilon(h \# x) = \varepsilon(h) \varepsilon(x)` of $`H \# R[M]`. -/
 theorem counit_pure (a : H) (x : R[M]) :
     counit (R := R) (pure (μ := ofBialgMonoidHom φ) a x) = counit a * counit x :=
   counitAlgHom_pure φ a x
 
 variable (φ) in
-/-- The inclusion `h ↦ h # 1` as a bialgebra map. -/
+/-- The inclusion $`h \mapsto h \# 1` as a bialgebra map. -/
 noncomputable def includeABialgHom : H →ₐc[R] SmashProduct (ofBialgMonoidHom φ) :=
   BialgHom.ofAlgHom includeA (AlgHom.ext fun a => by simp)
     (AlgHom.ext fun a => by simp)
 
 variable (φ) in
-/-- The inclusion `x ↦ 1 # x` as a bialgebra map. -/
+/-- The inclusion $`x \mapsto 1 \# x` as a bialgebra map. -/
 noncomputable def includeHBialgHom : R[M] →ₐc[R] SmashProduct (ofBialgMonoidHom φ) :=
   BialgHom.ofAlgHom includeH (AlgHom.ext fun a => by simp)
     (AlgHom.ext fun a => by simp)
 
-/-- The bialgebra map `includeABialgHom φ` is `includeA`. -/
+/-- The bialgebra map {lean}`includeABialgHom φ` is {name}`includeA`. -/
 @[simp]
 theorem includeABialgHom_apply (a : H) : includeABialgHom φ a = includeA a :=
   (rfl)
 
-/-- The bialgebra map `includeHBialgHom φ` is `includeH`. -/
+/-- The bialgebra map {lean}`includeHBialgHom φ` is {name}`includeH`. -/
 @[simp]
 theorem includeHBialgHom_apply (x : R[M]) : includeHBialgHom φ x = includeH x :=
   (rfl)
@@ -321,39 +331,41 @@ namespace SmashProduct
 
 variable (φ : G →* (H →ₐc[R] H))
 
-/-- The identification of the underlying module of `H # R[G]` with `G →₀ H`, `h # g ↦ single g h`.
+/-- The identification of the underlying module of $`H \# R[G]` with {lean}`G →₀ H`,
+$`h \# g \mapsto \operatorname{single}(g, h)`.
 -/
 private noncomputable def finsuppEquiv : SmashProduct (ofBialgMonoidHom φ) ≃ₗ[R] G →₀ H :=
   open scoped Classical in
   linearEquivTensor _ ≪≫ₗ LinearEquiv.lTensor H (MonoidAlgebra.coeffLinearEquiv R) ≪≫ₗ
     TensorProduct.finsuppScalarRight R R H G
 
-/-- The element `h # single g r` corresponds to `single g (r • h)`. -/
+/-- The element $`h \# \operatorname{single}(g, r)` corresponds to
+$`\operatorname{single}(g, r \cdot h)`. -/
 private theorem finsuppEquiv_pure (a : H) (g : G) (r : R) :
     finsuppEquiv φ (pure a (single g r)) = Finsupp.single g (r • a) := by
   ext k
   classical
   simp [finsuppEquiv, Finsupp.single_apply, apply_ite (· • a)]
 
-/-- The element `single g h` corresponds to `h # g`. -/
+/-- The element $`\operatorname{single}(g, h)` corresponds to $`h \# g`. -/
 private theorem finsuppEquiv_symm_single (a : H) (g : G) :
     (finsuppEquiv φ).symm (Finsupp.single g a) = pure a (single g 1) := by
   rw [LinearEquiv.symm_apply_eq, finsuppEquiv_pure, one_smul]
 
-/-- The antipode of `H # R[G]`, `S(h # g) = φ_{g⁻¹}(S h) # g⁻¹`. -/
+/-- The antipode of $`H \# R[G]`, $`S(h \# g) = \varphi_{g^{-1}}(S(h)) \# g^{-1}`. -/
 noncomputable def antipode : SmashProduct (ofBialgMonoidHom φ) →ₗ[R]
     SmashProduct (ofBialgMonoidHom φ) :=
   (finsuppEquiv φ).symm.toLinearMap ∘ₗ
     Finsupp.lsum R (fun g => Finsupp.lsingle g⁻¹ ∘ₗ (φ g⁻¹).toLinearMap ∘ₗ
       HopfAlgebra.antipode R) ∘ₗ (finsuppEquiv φ).toLinearMap
 
-/-- The antipode `S(h # g) = φ_{g⁻¹}(S h) # g⁻¹`. -/
+/-- The antipode $`S(h \# g) = \varphi_{g^{-1}}(S(h)) \# g^{-1}`. -/
 @[simp]
 theorem antipode_pure_single (a : H) (g : G) :
     antipode φ (pure a (single g 1)) = pure (φ g⁻¹ (HopfAlgebra.antipode R a)) (single g⁻¹ 1) := by
   simp [antipode, finsuppEquiv_pure, finsuppEquiv_symm_single]
 
-/-- The antipode identity `Σ S(x₁) x₂ = ε(x) 1` of `H # R[G]`. -/
+/-- The antipode identity $`\Sigma S(x_1) x_2 = \varepsilon(x) 1` of $`H \# R[G]`. -/
 theorem mul_antipode_rTensor_comul :
     LinearMap.mul' R _ ∘ₗ (antipode φ).rTensor _ ∘ₗ comul =
       Algebra.linearMap R (SmashProduct (ofBialgMonoidHom φ)) ∘ₗ counit := by
@@ -366,7 +378,7 @@ theorem mul_antipode_rTensor_comul :
     pure_one_one]
   simp [Algebra.algebraMap_eq_smul_one]
 
-/-- The antipode identity `Σ x₁ S(x₂) = ε(x) 1` of `H # R[G]`. -/
+/-- The antipode identity $`\Sigma x_1 S(x_2) = \varepsilon(x) 1` of $`H \# R[G]`. -/
 theorem mul_antipode_lTensor_comul :
     LinearMap.mul' R _ ∘ₗ (antipode φ).lTensor _ ∘ₗ comul =
       Algebra.linearMap R (SmashProduct (ofBialgMonoidHom φ)) ∘ₗ counit := by
@@ -378,27 +390,29 @@ theorem mul_antipode_lTensor_comul :
     pure_sum_left, HopfAlgebra.sum_mul_antipode_eq_smul]
   simp [Algebra.algebraMap_eq_smul_one, ← MonoidAlgebra.one_def]
 
-/-- The Hopf algebra structure of the smash product `H # R[G]` for an action of a group `G` on a
-Hopf algebra `H` by bialgebra automorphisms, with antipode `S(h # g) = φ_{g⁻¹}(S h) # g⁻¹`. -/
+/-- The Hopf algebra structure of the smash product $`H \# R[G]` for an action of a group {lean}`G`
+on a Hopf algebra {lean}`H` by bialgebra automorphisms, with antipode
+$`S(h \# g) = \varphi_{g^{-1}}(S(h)) \# g^{-1}`.
+-/
 noncomputable instance instHopfAlgebra : HopfAlgebra R (SmashProduct (ofBialgMonoidHom φ)) where
   toBialgebra := instBialgebra φ
   antipode := antipode φ
   mul_antipode_rTensor_comul := mul_antipode_rTensor_comul φ
   mul_antipode_lTensor_comul := mul_antipode_lTensor_comul φ
 
-/-- The antipode of the Hopf algebra `H # R[G]` is `SmashProduct.antipode φ`. -/
+/-- The antipode of the Hopf algebra $`H \# R[G]` is {lean}`SmashProduct.antipode φ`. -/
 @[simp]
 theorem hopfAlgebra_antipode_eq (x : SmashProduct (ofBialgMonoidHom φ)) :
     HopfAlgebra.antipode R x = antipode φ x :=
   rfl
 
-/-- The inclusion `h ↦ h # 1` commutes with the antipodes. -/
+/-- The inclusion $`h \mapsto h \# 1` commutes with the antipodes. -/
 @[simp]
 theorem antipode_includeA (a : H) :
     antipode φ (includeA a) = includeA (HopfAlgebra.antipode R a) :=
   (BialgHomClass.map_antipode (includeABialgHom φ) a).symm
 
-/-- The inclusion `x ↦ 1 # x` commutes with the antipodes. -/
+/-- The inclusion $`x \mapsto 1 \# x` commutes with the antipodes. -/
 @[simp]
 theorem antipode_includeH (x : R[G]) :
     antipode φ (includeH x) = includeH (HopfAlgebra.antipode R x) :=

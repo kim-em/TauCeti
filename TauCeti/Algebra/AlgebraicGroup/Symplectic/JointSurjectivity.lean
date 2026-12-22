@@ -11,6 +11,8 @@ import TauCeti.Algebra.AlgebraicGroup.Symplectic.Connected
 import TauCeti.GroupTheory.NormalSubgroup.Perfect.Product
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Perfect
 
+set_option doc.verso true
+
 /-!
 # Lifting a finite tuple of symplectic points
 
@@ -21,7 +23,7 @@ Venkatesh, Lemma 2.12. The ranks may vary.
 
 ## References
 
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*, Invent. Math.
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_, Invent. Math.
   221 (2020), §2.7, Lemma 2.12.
 -/
 

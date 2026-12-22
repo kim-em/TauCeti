@@ -10,38 +10,44 @@ public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.Representation.PointsAction.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Comodule.Morphism
 public import TauCeti.Algebra.Coalgebra.Convolution.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the adjoint representation
 
-Let `H` be a commutative Hopf algebra over `R` whose augmentation cotangent space is finite
-projective, and let `S` be a commutative `R`-algebra. The Lie algebra of `Spec H` is the
-`R`-module `𝔤 = Module.Dual R (Bialgebra.CotangentSpace R H)`, and that of its base change
-`Spec (S ⊗[R] H)` is `𝔤_S = Module.Dual S (Bialgebra.CotangentSpace S (S ⊗[R] H))`.
+Let $`H` be a commutative Hopf algebra over $`R` whose augmentation cotangent space is finite
+projective, and let $`S` be a commutative $`R`-algebra. The Lie algebra of $`\operatorname{Spec} H`
+is the $`R`-module $`\mathfrak{g} = \operatorname{Dual}_R(\operatorname{CotangentSpace}_R(H))`
+({name}`Module.Dual` of {name}`TauCeti.Bialgebra.CotangentSpace`), and that of its base change
+$`\operatorname{Spec} (S \otimes_{R} H)` is
+$`\mathfrak{g}_S = \operatorname{Dual}_S(\operatorname{CotangentSpace}_S(S \otimes_{R} H))`.
 
-`Derivation.cotangentDualBaseChangeEquiv` (from
-`TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.BaseChange`) identifies `S ⊗[R] 𝔤` with `𝔤_S`, with
-no flatness assumption.
+{name}`Derivation.cotangentDualBaseChangeEquiv` (from
+{module}`TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.BaseChange`) identifies
+$`S \otimes_{R} \mathfrak{g}` with $`\mathfrak{g}_S`, with no flatness assumption.
 
-The main result, `Derivation.map_coact_cotangentDualBaseChangeEquiv`, says that this
-identification is a morphism of comodules from the base change of the adjoint comodule of `H`
-(`TauCeti.Comodule.baseChange`) to the adjoint comodule of `S ⊗[R] H`: **the adjoint
-representation commutes with base change.** The proof compares the two point actions. A point
-of `S ⊗[R] H` is the base change of a point of `H`, and the adjoint action of a point is
-convolution conjugation of tangent vectors (`Derivation.adDerivation`); restricted along
-`h ↦ 1 ⊗ h`, the convolution over `S ⊗[R] H` becomes the convolution over `H`
-(`Derivation.adDerivation_apply_one_tmul`).
+The main result, {forward}`Derivation.map_coact_cotangentDualBaseChangeEquiv`, says that this
+identification is a morphism of comodules from the base change of the adjoint comodule of $`H`
+({name}`TauCeti.Comodule.baseChange`) to the adjoint comodule of $`S \otimes_{R} H`: *the adjoint
+representation commutes with base change.* The proof compares the two point actions. A point
+of $`S \otimes_{R} H` is the base change of a point of $`H`, and the adjoint action of a point is
+convolution conjugation of tangent vectors ({name}`Derivation.adDerivation`); restricted along
+$`h \mapsto 1 \otimes h`, the convolution over $`S \otimes_{R} H` becomes the convolution over $`H`
+({forward}`Derivation.adDerivation_apply_one_tmul`).
 
 ## Main declarations
 
-* `Derivation.adDerivation_apply_one_tmul`: the adjoint action over `S ⊗[R] H`, evaluated on
-  `1 ⊗ h`, is the adjoint action over `H` of the restricted point and tangent vector.
-* `Derivation.map_coact_cotangentDualBaseChangeEquiv`: **the identification is colinear for the
-  adjoint coactions.**
+* {forward}`Derivation.adDerivation_apply_one_tmul`: the adjoint action over $`S \otimes_{R} H`,
+  evaluated on $`1 \otimes h`, is the adjoint action over $`H` of the restricted point and tangent
+  vector.
+* {forward}`Derivation.map_coact_cotangentDualBaseChangeEquiv`: *the identification is colinear for
+  the adjoint coactions.*
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §10.a and §14 (base change of the Lie algebra and the
+* J. S. Milne, _Algebraic Groups_ (2017), §10.a and §14 (base change of the Lie algebra and the
   adjoint representation).
 -/
 
@@ -56,10 +62,11 @@ variable {R S H : Type*} [CommRing R] [CommRing S] [Algebra R S] [CommRing H]
 
 variable [HopfAlgebra R H]
 
-/-- **The adjoint action commutes with restriction along `h ↦ 1 ⊗ h`.** If a point `g'` and a
-tangent vector `D'` of `H` are the restrictions of a point `g` and a tangent vector `D` of
-`S ⊗[R] H`, all with values in `A`, then `Ad g D` evaluated on `1 ⊗ h` is `Ad g' D'` evaluated on
-`h`. -/
+/-- *The adjoint action commutes with restriction along $`h \mapsto 1 \otimes h`.* If a point
+{lean}`g'` and a tangent vector {lean}`D'` of {lean}`H` are the restrictions of a point {lean}`g`
+and a tangent vector {lean}`D` of $`S \otimes_{R} H`, all with values in {lean}`A`, then
+$`\operatorname{Ad}(g, D)` evaluated on $`1 \otimes h` is $`\operatorname{Ad}(g', D')` evaluated on
+{lean}`h`. -/
 theorem adDerivation_apply_one_tmul {A : Type*} [CommRing A] [Algebra S A] [Algebra R A]
     (g : WithConv (S ⊗[R] H →ₐ[S] Bialgebra.CounitAlgebra S (S ⊗[R] H) A))
     (D : Derivation S (S ⊗[R] H) (Bialgebra.CounitAlgebra S (S ⊗[R] H) A))
@@ -105,8 +112,9 @@ variable {R S : Type u} {H : Type v} [CommRing R] [CommRing S] [Algebra R S] [Co
   [Module.Finite S (Bialgebra.CotangentSpace S (S ⊗[R] H))]
   [Module.Projective S (Bialgebra.CotangentSpace S (S ⊗[R] H))]
 
-/-- Transported through the base-change comparison, an `A`-valued tangent vector of `H` becomes the
-`A`-valued tangent vector of `S ⊗[R] H` whose value on `1 ⊗ h` is its value on `h`. -/
+/-- Transported through the base-change comparison, an {lean}`A`-valued tangent vector of {lean}`H`
+becomes the {lean}`A`-valued tangent vector of $`S \otimes_{R} H` whose value on $`1 \otimes h` is
+its value on {lean}`h`. -/
 private theorem tangentScalarExtensionEquiv_cancelBaseChange_apply_one_tmul
     {A : Type*} [CommRing A] [Algebra S A] [Algebra R A] [IsScalarTower R S A]
     (z : A ⊗[R] Module.Dual R (Bialgebra.CotangentSpace R H)) (h : H) :
@@ -126,9 +134,9 @@ private theorem tangentScalarExtensionEquiv_cancelBaseChange_apply_one_tmul
       algEquivSelf_tangentScalarExtensionEquiv_tmul_apply, one_mul,
       ← IsScalarTower.algebraMap_apply]
 
-/-- The point action of the adjoint comodule of `S ⊗[R] H` at the base change of a point `f` of
-`H` is the point action of `f` on the adjoint comodule of `H`, transported through the
-base-change comparison. -/
+/-- The point action of the adjoint comodule of $`S \otimes_{R} H` at the base change of a point
+{lean}`f` of {lean}`H` is the point action of {lean}`f` on the adjoint comodule of {lean}`H`,
+transported through the base-change comparison. -/
 private theorem endOfPoint_liftEquiv_baseChange_cancelBaseChange_symm
     {A : Type (max u v)} [CommRing A] [Algebra S A] [Algebra R A] [IsScalarTower R S A]
     (f : H →ₐ[R] A) (z : A ⊗[R] Module.Dual R (Bialgebra.CotangentSpace R H)) :
@@ -162,9 +170,9 @@ private theorem endOfPoint_liftEquiv_baseChange_cancelBaseChange_symm
   · intro h
     exact (tangentScalarExtensionEquiv_cancelBaseChange_apply_one_tmul z h).symm
 
-/-- **The adjoint representation commutes with base change.** The identification
-`S ⊗[R] 𝔤 ≃ₗ[S] 𝔤_S` intertwines the base change of the adjoint coaction of `H` with the adjoint
-coaction of `S ⊗[R] H`.
+/-- *The adjoint representation commutes with base change.* The identification of $`S`-modules
+$`S \otimes_{R} \mathfrak{g} \simeq \mathfrak{g}_S` (an $`S`-linear equivalence) intertwines the
+base change of the adjoint coaction of {lean}`H` with the adjoint coaction of $`S \otimes_{R} H`.
 
 The base ring and its extension share a universe, so that the value algebras of the two point
 actions can be compared in one category. -/

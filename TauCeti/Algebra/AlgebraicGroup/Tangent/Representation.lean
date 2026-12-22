@@ -11,34 +11,38 @@ public import TauCeti.Algebra.AlgebraicGroup.Tangent.Cotangent
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.CounitPoints
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Naturality
 import TauCeti.Algebra.Coalgebra.Comodule.PointsAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjoint representation on the base Lie algebra
 
-For a commutative Hopf algebra `H` over a commutative ring `R`, the adjoint action is initially
+For a commutative Hopf algebra $`H` over a commutative ring $`R`, the adjoint action is initially
 defined on the coefficient-dependent tangent modules
 
-`Derivation R H (Bialgebra.CounitAlgebra R H A)`.
+$`\operatorname{Derivation}(R, H, \operatorname{CounitAlgebra}(R, H, A))`.
 
 When the augmentation cotangent space is finite projective, these tangent modules are scalar
-extensions of the single `R`-module dual to the cotangent space. This file transports the
+extensions of the single $`R`-module dual to the cotangent space. This file transports the
 coefficient-natural adjoint action across that equivalence. The result is a point representation,
 its corresponding comodule, and, after choosing a finite basis, the coordinate morphism
-`O(GL_n) ⟶ H` opposite to `Ad : Spec H ⟶ GL_n`.
+$`O(\operatorname{GL}_n) \longrightarrow H` opposite to
+$`\operatorname{Ad} : \operatorname{Spec} H \longrightarrow \operatorname{GL}_n`.
 
 ## Main declarations
 
-* `Derivation.mapValue_tangentScalarExtensionEquiv`: scalar extension of tangent vectors
+* {forward}`Derivation.mapValue_tangentScalarExtensionEquiv`: scalar extension of tangent vectors
   is natural in the coefficient algebra.
-* `Derivation.adjointPointRepresentation`: the adjoint action on the base Lie algebra as a
+* {forward}`Derivation.adjointPointRepresentation`: the adjoint action on the base Lie algebra as a
   natural point representation.
-* `Derivation.adjointComodule`: the corresponding right `H`-comodule.
-* `Derivation.adjointCoordinateBialgHom`: the coordinate morphism of the adjoint
+* {forward}`Derivation.adjointComodule`: the corresponding right $`H`-comodule.
+* {forward}`Derivation.adjointCoordinateBialgHom`: the coordinate morphism of the adjoint
   representation in a finite basis.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §14.
+* J. S. Milne, _Algebraic Groups_ (2017), §14.
 
 This is the fixed-module packaging of the adjoint representation.
 -/
@@ -88,8 +92,8 @@ variable [HopfAlgebra R H]
 variable [Module.Finite R (Bialgebra.CotangentSpace R H)]
 variable [Module.Projective R (Bialgebra.CotangentSpace R H)]
 
-/-- Regard a point with values in `A` as one with values in the indexed copy of `A` carrying the
-counit-induced `H`-algebra structure. -/
+/-- Regard a point with values in {lean}`A` as one with values in the indexed copy of {lean}`A`
+carrying the counit-induced {lean}`H`-algebra structure. -/
 noncomputable def pointInCounitAlgebra
     (A : Type w) [CommRing A] [Algebra R A] :
     WithConv (H →ₐ[R] A) →*
@@ -113,7 +117,7 @@ theorem pointInCounitAlgebra_apply
 omit [Module.Finite R (Bialgebra.CotangentSpace R H)]
   [Module.Projective R (Bialgebra.CotangentSpace R H)] in
 /-- Regarding a point as counit-algebra-valued is transporting it along
-`Bialgebra.CounitAlgebra.pointsMulEquiv`. -/
+{name}`Bialgebra.CounitAlgebra.pointsMulEquiv`. -/
 theorem pointInCounitAlgebra_eq_pointsMulEquiv_symm
     (A : Type w) [CommRing A] [Algebra R A] (g : WithConv (H →ₐ[R] A)) :
     pointInCounitAlgebra A g = (Bialgebra.CounitAlgebra.pointsMulEquiv R H A).symm g := by
@@ -124,8 +128,8 @@ theorem pointInCounitAlgebra_eq_pointsMulEquiv_symm
 
 omit [Module.Finite R (Bialgebra.CotangentSpace R H)]
   [Module.Projective R (Bialgebra.CotangentSpace R H)] in
-/-- Extending a base-ring point along `Algebra.ofId R (CounitAlgebra R H R)` agrees with
-`pointInCounitAlgebra`. -/
+/-- Extending a base-ring point along {lean}`Algebra.ofId R (Bialgebra.CounitAlgebra R H R)` agrees
+with {name}`pointInCounitAlgebra`. -/
 theorem mapValue_ofId_eq_pointInCounitAlgebra (g : WithConv (H →ₐ[R] R)) :
     AlgHom.mapValue (H := H) (Algebra.ofId R (Bialgebra.CounitAlgebra R H R)) g =
       pointInCounitAlgebra R g := by
@@ -165,7 +169,7 @@ theorem pointInCounitAlgebra_mapPoints
 omit [Module.Finite R (Bialgebra.CotangentSpace R H)]
   [Module.Projective R (Bialgebra.CotangentSpace R H)] in
 /-- Regarding a point as counit-algebra-valued commutes with restricting it along a bialgebra
-morphism `φ : H →ₐc[R] L`. -/
+morphism {lean}`φ : H →ₐc[R] L`. -/
 theorem pointInCounitAlgebra_comp {L : Type x} [CommRing L] [HopfAlgebra R L]
     (A : Type w) [CommRing A] [Algebra R A] (φ : H →ₐc[R] L) (g : L →ₐ[R] A) :
     pointInCounitAlgebra (H := H) A (toConv (g.comp (φ : H →ₐ[R] L))) =
@@ -393,7 +397,7 @@ theorem tangentScalarExtensionEquiv_adjointComodule_endOfPoint
         (tangentScalarExtensionEquiv (R := R) (A := H) (B := A) x) := by
   rw [adjointComodule_endOfPoint_eq_adjointActionHom, tangentScalarExtensionEquiv_adjointActionHom]
 
-/-- **A commutative group acts trivially on its Lie algebra.** If the coordinate Hopf algebra is
+/-- *A commutative group acts trivially on its Lie algebra.* If the coordinate Hopf algebra is
 cocommutative, each point acts on the scalar extension of the adjoint comodule as the identity. -/
 theorem _root_.AlgHom.adjointComodule_endOfPoint_eq_self_of_isCocomm
     [_root_.Coalgebra.IsCocomm R H] {A : Type w} [CommRing A] [Algebra R A] (g : H →ₐ[R] A)
@@ -406,15 +410,15 @@ theorem _root_.AlgHom.adjointComodule_endOfPoint_eq_self_of_isCocomm
       adDerivation_eq_self_of_isCocomm]
 
 /-- The coordinate Hopf-algebra morphism opposite to the adjoint representation in a basis
-indexed by `Fin n`. -/
+indexed by {lean}`Fin n`. -/
 noncomputable def adjointCoordinateBialgHom {n : ℕ}
     (b : Module.Basis (Fin n) R (Module.Dual R (Bialgebra.CotangentSpace R H))) :
     GeneralLinear.coordinateHopfAlgebra R n →ₐc[R] H := by
   letI := adjointComodule (R := R) (H := H)
   exact Comodule.coordinateBialgHom b
 
-/-- In the basis `b`, `adjointCoordinateBialgHom` is `Comodule.coordinateBialgHom` for
-`adjointComodule`. -/
+/-- In the basis {lean}`b`, {name}`adjointCoordinateBialgHom` is {name}`Comodule.coordinateBialgHom`
+for {name}`adjointComodule`. -/
 theorem adjointCoordinateBialgHom_def {n : ℕ}
     (b : Module.Basis (Fin n) R (Module.Dual R (Bialgebra.CotangentSpace R H))) :
     adjointCoordinateBialgHom b =

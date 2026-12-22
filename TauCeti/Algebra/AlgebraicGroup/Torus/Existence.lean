@@ -9,6 +9,9 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Augmentation
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Smooth.Dimension
 public import TauCeti.Algebra.AlgebraicGroup.Torus.Maximal
 public import TauCeti.Algebra.AlgebraicGroup.Torus.SmoothConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of maximal tori
@@ -31,18 +34,18 @@ algebraic closure; comparing the two is again a separate theorem.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.torusCommHopfAlgProperty_quotient_augmentation`: the identity subgroup of a
-  finite-type affine group is a torus.
-* `TauCeti.HopfIdeal.exists_isMaximalTorus_le`: every torus closed subgroup is contained in a
-  maximal torus.
-* `TauCeti.HopfIdeal.exists_isMaximalTorus`: every finite-type affine group over a field has a
-  maximal torus.
+* {forward}`TauCeti.HopfIdeal.torusCommHopfAlgProperty_quotient_augmentation`: the identity subgroup
+  of a finite-type affine group is a torus.
+* {forward}`TauCeti.HopfIdeal.exists_isMaximalTorus_le`: every torus closed subgroup is contained in
+  a maximal torus.
+* {forward}`TauCeti.HopfIdeal.exists_isMaximalTorus`: every finite-type affine group over a field
+  has a maximal torus.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §17.a.
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §8.4.
-* T. A. Springer, *Linear Algebraic Groups*, §6.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §17.a.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §8.4.
+* T. A. Springer, _Linear Algebraic Groups_, §6.3.
 -/
 
 public section
@@ -73,10 +76,10 @@ theorem torusCommHopfAlgProperty_quotient_augmentation
 
 variable (H : FiniteTypeCommHopfAlgCat.{u, u} k)
 
-/-- **Every torus closed subgroup is contained in a maximal torus.**
+/-- *Every torus closed subgroup is contained in a maximal torus.*
 
-Because Hopf ideals reverse inclusion of closed subgroups, the conclusion `J ≤ I` says that the
-maximal torus cut out by `J` contains the torus cut out by `I`. -/
+Because Hopf ideals reverse inclusion of closed subgroups, the conclusion $`J \le I` says that the
+maximal torus cut out by $`J` contains the torus cut out by {lean}`I`. -/
 theorem exists_isMaximalTorus_le {I : HopfIdeal k H}
     (hI : torusCommHopfAlgProperty k (FiniteTypeCommHopfAlgCat.quotient H I)) :
     ∃ J : HopfIdeal k H, J ≤ I ∧ IsMaximalTorus k H.obj J := by
@@ -92,7 +95,7 @@ theorem exists_isMaximalTorus_le {I : HopfIdeal k H}
   exact (isMaximalTorus_iff k H.obj J).mpr
     ⟨hJ, fun K hK hKJ ↦ hJmin ⟨hK, hKJ.trans hJI⟩ hKJ⟩
 
-/-- **Every finite-type affine group over a field has a maximal torus.**
+/-- *Every finite-type affine group over a field has a maximal torus.*
 
 The identity subgroup is a torus, so the previous theorem applies to it. The maximal torus
 produced may well be the identity subgroup, for instance for a unipotent group. -/

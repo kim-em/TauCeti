@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.Bialgebra.Equiv
 public import Mathlib.RingTheory.Bialgebra.GroupLike
 public import TauCeti.Algebra.Coalgebra.GroupLike.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of group-like elements
@@ -18,12 +21,12 @@ bialgebra equivalence induces a multiplicative equivalence of group-like element
 
 ## Main declarations
 
-* `BialgHom.mapGroupLike`: the monoid homomorphism of group-like elements induced by a bialgebra
-  morphism, compatible with `BialgHom.id` and `BialgHom.comp`, and injective when the morphism
-  is (`BialgHom.mapGroupLike_injective`).
-* `BialgEquiv.mapGroupLike`: the multiplicative equivalence of group-like elements induced by a
-  bialgebra equivalence, upgrading `CoalgEquiv.mapGroupLike` and compatible with
-  `BialgEquiv.refl`, `BialgEquiv.trans` and `BialgEquiv.symm`.
+* {forward}`BialgHom.mapGroupLike`: the monoid homomorphism of group-like elements induced by a
+  bialgebra morphism, compatible with {name}`BialgHom.id` and {name}`BialgHom.comp`, and injective
+  when the morphism is ({forward}`BialgHom.mapGroupLike_injective`).
+* {forward}`BialgEquiv.mapGroupLike`: the multiplicative equivalence of group-like elements induced
+  by a bialgebra equivalence, upgrading {name}`CoalgEquiv.mapGroupLike` and compatible with
+  {name}`BialgEquiv.refl`, {name}`BialgEquiv.trans` and {name}`BialgEquiv.symm`.
 -/
 
 public section
@@ -76,7 +79,7 @@ end BialgHom
 namespace BialgEquiv
 
 /-- A bialgebra equivalence induces a multiplicative equivalence of group-like elements: the
-coalgebra transport `CoalgEquiv.mapGroupLike` is multiplicative. -/
+coalgebra transport {name}`CoalgEquiv.mapGroupLike` is multiplicative. -/
 def mapGroupLike (e : A ≃ₐc[R] B) : GroupLike R A ≃* GroupLike R B :=
   MulEquiv.mk' e.toCoalgEquiv.mapGroupLike fun x y ↦ GroupLike.val_injective <| by
     simp only [CoalgEquiv.val_mapGroupLike, GroupLike.val_mul]

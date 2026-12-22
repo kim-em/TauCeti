@@ -8,40 +8,43 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.PointsFunctor
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Tannaka.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Tannaka.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tensor-automorphism group functor and natural Tannakian reconstruction
 
-Let `H` be a bialgebra over a commutative ring `R`. Sending a commutative `R`-algebra `A` to
-the group of tensor automorphisms of scalar extension on the finite `H`-comodules is a functor
+Let $`H` be a bialgebra over a commutative ring $`R`. Sending a commutative $`R`-algebra $`A` to
+the group of tensor automorphisms of scalar extension on the finite $`H`-comodules is a functor
 
-```text
+```
 CommAlgCat R ⥤ GrpCat,    A ↦ Aut (FGComoduleCat.scalarExtensionMonoidalFunctor R H A),
 ```
 
 with the action on morphisms given by base change of components
-(`TauCeti.Tannaka.tensorAutMapValue`).
+({name}`TauCeti.Tannaka.tensorAutMapValue`).
 
-The functor needs no antipode: only the bialgebra structure enters. When `H` is moreover a Hopf
+The functor needs no antipode: only the bialgebra structure enters. When $`H` is moreover a Hopf
 algebra over a field and is commutative, the pointwise Tannakian equivalence
-`TauCeti.Tannaka.fgPointTensorIsoEquiv` is natural in `A`, so the functor of points of `H` is
-isomorphic to this tensor-automorphism functor. This is the group-functor form of Tannakian
+{name}`TauCeti.Tannaka.fgPointTensorIsoEquiv` is natural in $`A`, so the functor of points of $`H`
+is isomorphic to this tensor-automorphism functor. This is the group-functor form of Tannakian
 reconstruction: it identifies the two as functors of points, not merely group by group.
 
 Tensor automorphisms of scalar extension live one universe above the comodules, while the points
-of `H` live in the universe of the value algebra, so the comparison is stated after the standard
+of $`H` live in the universe of the value algebra, so the comparison is stated after the standard
 universe lift of the points functor.
 
 ## Main declarations
 
-* `TauCeti.Tannaka.tensorAutFunctor`: the tensor-automorphism group functor on commutative
+* {forward}`TauCeti.Tannaka.tensorAutFunctor`: the tensor-automorphism group functor on commutative
   algebras.
-* `TauCeti.Tannaka.pointsFunctorIsoTensorAutFunctor`: the Tannakian equivalence as a natural
-  isomorphism of group-valued functors.
+* {forward}`TauCeti.Tannaka.pointsFunctorIsoTensorAutFunctor`: the Tannakian equivalence as a
+  natural isomorphism of group-valued functors.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §9.4.
+* J. S. Milne, _Algebraic Groups_ (2017), §9.4.
 -/
 
 public section
@@ -57,9 +60,9 @@ section Functor
 variable (R : Type u) [CommRing R]
 variable (H : Type v) [Semiring H] [Bialgebra R H]
 
-/-- The tensor-automorphism group functor of a bialgebra: a commutative `R`-algebra `A` is
-sent to the group of tensor automorphisms of scalar extension to `A` on the finite
-`H`-comodules, and a morphism of value algebras acts by base change of components. -/
+/-- The tensor-automorphism group functor of a bialgebra: a commutative {lean}`R`-algebra $`A` is
+sent to the group of tensor automorphisms of scalar extension to $`A` on the finite
+{lean}`H`-comodules, and a morphism of value algebras acts by base change of components. -/
 noncomputable def tensorAutFunctor : CommAlgCat.{u} R ⥤ GrpCat.{max (u + 1) v} where
   obj A := GrpCat.of (Aut (FGComoduleCat.scalarExtensionMonoidalFunctor R H A))
   map {A B} φ := GrpCat.ofHom (tensorAutMapValueHom R H A B φ.hom)
@@ -82,9 +85,9 @@ theorem tensorAutFunctor_obj (A : CommAlgCat.{u} R) :
   by rw [tensorAutFunctor]
 
 /-- The tensor-automorphism functor acts on morphisms by base change of components. This is the
-morphism-level form, stated with the object transports so that it stays in `simp` normal form
-once `tensorAutFunctor_obj` fires; it matches
-`TauCeti.GeneralLinear.scalarExtensionAutomorphismsFunctor_map`. -/
+morphism-level form, stated with the object transports so that it stays in {tactic}`simp` normal
+form once {name}`tensorAutFunctor_obj` fires; it matches
+{name}`TauCeti.GeneralLinear.scalarExtensionAutomorphismsFunctor_map`. -/
 @[simp]
 theorem tensorAutFunctor_map {A B : CommAlgCat.{u} R} (φ : A ⟶ B) :
     (tensorAutFunctor R H).map φ =
@@ -131,7 +134,8 @@ private theorem fgPointTensorIsoEquiv_mapValue {A B : CommAlgCat.{u} k} (φ : A 
     tensorAutMapValue_fgPointTensorIso]
 
 /-- Tannakian reconstruction as a natural isomorphism of group-valued functors on commutative
-`k`-algebras: the functor of points of `H` is isomorphic to its tensor-automorphism functor.
+{lean}`k`-algebras: the functor of points of {lean}`H` is isomorphic to its tensor-automorphism
+functor.
 
 The points functor is composed with the universe lift because tensor automorphisms of
 scalar extension live one universe above the value algebra. -/
@@ -158,9 +162,9 @@ noncomputable def pointsFunctorIsoTensorAutFunctor :
       rw [tensorAutFunctor_map_transport_apply]
       exact fgPointTensorIsoEquiv_mapValue k H φ x.down)
 
-/-- The natural Tannakian isomorphism sends a point to its tensor action. Not a `simp` lemma:
-the argument's type is the composite functor's value, which `simp` rewrites, so the left-hand
-side is not in normal form. -/
+/-- The natural Tannakian isomorphism sends a point to its tensor action. Not a {tactic}`simp`
+lemma: the argument's type is the composite functor's value, which {tactic}`simp` rewrites, so the
+left-hand side is not in normal form. -/
 theorem pointsFunctorIsoTensorAutFunctor_hom_app_apply (A : CommAlgCat.{u} k)
     (x : ULift.{u + 1} (WithConv (H →ₐ[k] A))) :
     eqToHom (tensorAutFunctor_obj k H A)
@@ -175,7 +179,7 @@ theorem pointsFunctorIsoTensorAutFunctor_hom_app_apply (A : CommAlgCat.{u} k)
   rfl
 
 /-- The inverse of the natural Tannakian isomorphism reconstructs the point of a tensor
-automorphism. Not a `simp` lemma, for the same reason as the previous one. -/
+automorphism. Not a {tactic}`simp` lemma, for the same reason as the previous one. -/
 theorem pointsFunctorIsoTensorAutFunctor_inv_app_apply (A : CommAlgCat.{u} k)
     (η : Aut (FGComoduleCat.scalarExtensionMonoidalFunctor k H A)) :
     ((pointsFunctorIsoTensorAutFunctor k H).inv.app A

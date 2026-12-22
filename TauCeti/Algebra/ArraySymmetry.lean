@@ -9,6 +9,8 @@ public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Symmetries of four-index arrays
 

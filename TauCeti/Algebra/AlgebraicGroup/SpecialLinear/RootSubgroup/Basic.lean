@@ -9,55 +9,61 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Subgroup
 -- The special-linear scheme supplies the group scheme, inclusion, and scheme points.
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Scheme
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The root subgroups of the special linear group
 
-For distinct indices `i ≠ j`, the elementary matrices
+For distinct indices $`i \ne j`, the elementary matrices
 
-`xᵢⱼ(c) = 1 + c Eᵢⱼ`
+$`x_{ij}(c) = 1 + c E_{ij}`
 
 have determinant one. This file promotes them to a morphism of affine group schemes
 
-`xᵢⱼ : 𝔾ₐ → SLₙ`
+$`x_{ij} : \mathbb{G}_a \to \operatorname{SL}_n`
 
-over an arbitrary commutative base ring. The construction first forms the natural homomorphism
-on algebra-valued points using Mathlib's `Matrix.SpecialLinearGroup.transvection`. Full
+over an arbitrary commutative base ring. The construction first forms the natural homomorphism on
+algebra-valued points using Mathlib's {name}`Matrix.SpecialLinearGroup.transvection`. Full
 faithfulness of the functor of points then recovers the coordinate Hopf-algebra morphism
-`O(SLₙ) → O(𝔾ₐ)`, and relative spectrum gives the group-scheme morphism.
+$`O(\operatorname{SL}_n) \to O(\mathbb{G}_a)`, and relative spectrum gives the group-scheme
+morphism.
 
-The resulting morphism is not merely another presentation of the already constructed
-general-linear root subgroup. Its composite with the determinant-kernel inclusion is proved to
-be `TauCeti.GeneralLinear.rootSubgroup`. Thus the construction records scheme-theoretically that
+The resulting morphism is not merely another presentation of the already constructed general-linear
+root subgroup. Its composite with the determinant-kernel inclusion is proved to be
+{name}`TauCeti.GeneralLinear.rootSubgroup`. Thus the construction records scheme-theoretically that
 the type-A root subgroup lands in determinant one, over every base ring.
 
 ## Main definitions
 
-* `TauCeti.SpecialLinear.rootSubgroupPoints`: the homomorphism on algebra-valued points.
-* `TauCeti.SpecialLinear.rootSubgroupPointsMap`: the natural transformation on Hopf-points
+* {forward}`TauCeti.SpecialLinear.rootSubgroupPoints`: the homomorphism on algebra-valued points.
+* {forward}`TauCeti.SpecialLinear.rootSubgroupPointsMap`: the natural transformation on Hopf-points
   functors.
-* `TauCeti.SpecialLinear.rootSubgroupCoordinateMap`: the coordinate morphism
-  `O(SLₙ) → O(𝔾ₐ)`.
-* `TauCeti.SpecialLinear.rootSubgroup`: the affine group-scheme morphism `𝔾ₐ → SLₙ`.
+* {forward}`TauCeti.SpecialLinear.rootSubgroupCoordinateMap`: the coordinate morphism
+  $`O(\operatorname{SL}_n) \to O(\mathbb{G}_a)`.
+* {forward}`TauCeti.SpecialLinear.rootSubgroup`: the affine group-scheme morphism
+  $`\mathbb{G}_a \to \operatorname{SL}_n`.
 
 ## Main results
 
-* `TauCeti.SpecialLinear.pointsMulEquiv_rootSubgroupPoints`: under the special-linear point
+* {forward}`TauCeti.SpecialLinear.pointsMulEquiv_rootSubgroupPoints`: under the special-linear point
   equivalence, the root subgroup point is the elementary transvection of its additive parameter.
-* `TauCeti.SpecialLinear.rootSubgroupPoints_injective`: the root subgroup is injective on points.
-* `TauCeti.SpecialLinear.mapValue_rootSubgroupPoints`: the root subgroup on points is natural in the
-  value algebra.
-* `TauCeti.SpecialLinear.coordinateMap_comp_rootSubgroupCoordinateMap`: the coordinate-level
-  factorization of the general-linear root subgroup.
-* `TauCeti.SpecialLinear.schemePointsMulEquiv_rootSubgroup`: the root subgroup is the elementary
-  transvection on scheme-valued points.
-* `TauCeti.SpecialLinear.rootSubgroup_comp_groupSchemeι`: the corresponding factorization of group
-  schemes.
+* {forward}`TauCeti.SpecialLinear.rootSubgroupPoints_injective`: the root subgroup is injective on
+  points.
+* {forward}`TauCeti.SpecialLinear.mapValue_rootSubgroupPoints`: the root subgroup on points is
+  natural in the value algebra.
+* {forward}`TauCeti.SpecialLinear.coordinateMap_comp_rootSubgroupCoordinateMap`: the
+  coordinate-level factorization of the general-linear root subgroup.
+* {forward}`TauCeti.SpecialLinear.schemePointsMulEquiv_rootSubgroup`: the root subgroup is the
+  elementary transvection on scheme-valued points.
+* {forward}`TauCeti.SpecialLinear.rootSubgroup_comp_groupSchemeι`: the corresponding factorization
+  of group schemes.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21.
-* R. W. Carter, *Simple Groups of Lie Type* (1972), §11.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.
+* R. W. Carter, _Simple Groups of Lie Type_ (1972), §11.3.
 -/
 
 public section
@@ -78,7 +84,7 @@ section Points
 variable {A : Type w} [CommRing A] [Algebra R A]
 variable {B : Type w} [CommRing B] [Algebra R B]
 
-/-- The root subgroup homomorphism on `A`-points, sending the additive parameter to its
+/-- The root subgroup homomorphism on {lean}`A`-points, sending the additive parameter to its
 determinant-one elementary matrix. -/
 noncomputable def rootSubgroupPoints (hij : i ≠ j) :
     WithConv (AdditiveGroup.coordinateHopfAlgebra R →ₐ[R] A) →*
@@ -232,8 +238,8 @@ theorem rootSubgroupCoordinateMap_surjective (hij : i ≠ j) :
     _root_.CommHopfAlgCat.hom_comp, BialgHom.coe_comp] at h
   exact h.of_comp
 
-/-- **The root subgroup of `SLₙ` attached to `εᵢ - εⱼ`**, as a morphism of affine group
-schemes over the base ring. -/
+/-- *The root subgroup of $`\operatorname{SL}_n` attached to $`\varepsilon_i - \varepsilon_j`*, as a
+morphism of affine group schemes over the base ring. -/
 noncomputable def rootSubgroup (hij : i ≠ j) :
     AdditiveGroup.groupScheme R ⟶ groupScheme R N :=
   eqToHom (AdditiveGroup.groupScheme_def R) ≫
@@ -241,8 +247,9 @@ noncomputable def rootSubgroup (hij : i ≠ j) :
       (rootSubgroupCoordinateMap hij).op ≫
     eqToHom (groupScheme_def R N).symm
 
-/-- The root subgroup is relative spectrum applied contravariantly to its coordinate
-Hopf-algebra morphism, transported across the named presentations of `𝔾ₐ` and `SLₙ`. -/
+/-- The root subgroup is relative spectrum applied contravariantly to its coordinate Hopf-algebra
+morphism, transported across the named presentations of $`\mathbb{G}_a` and $`\operatorname{SL}_n`.
+-/
 theorem rootSubgroup_def (hij : i ≠ j) :
     rootSubgroup (R := R) (N := N) hij =
       eqToHom (AdditiveGroup.groupScheme_def R) ≫
@@ -269,8 +276,9 @@ private lemma groupSchemePointMulEquiv_comp_rootSubgroup (hij : i ≠ j)
       (AdditiveGroup.groupSchemePointMulEquiv_apply_left A)
       (rootSubgroupCoordinateMap hij) q
 
-/-- **The root subgroup on scheme-valued points**: composing an `A`-point of `𝔾ₐ` with the
-special-linear root subgroup gives the determinant-one transvection of its additive parameter. -/
+/-- *The root subgroup on scheme-valued points*: composing an {lean}`A`-point of $`\mathbb{G}_a`
+with the special-linear root subgroup gives the determinant-one transvection of its additive
+parameter. -/
 @[simp]
 theorem schemePointsMulEquiv_rootSubgroup (hij : i ≠ j)
     (p : (Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of R)) ⟶

@@ -10,46 +10,50 @@ public import TauCeti.Algebra.AlgebraicGroup.Unipotent.FieldExtension
 import TauCeti.Algebra.AlgebraicGroup.Representation.UnipotentPoint.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.UpperUnitriangular.Unipotent
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unipotence by geometric points over an arbitrary field
 
-Let `G` be an affine group of finite type over a field `k`, with coordinate Hopf algebra `H`. The
-comodule definition of unipotence, `TauCeti.unipotentCommHopfAlgProperty` (every nonzero
+Let $`G` be an affine group of finite type over a field $`k`, with coordinate Hopf algebra $`H`. The
+comodule definition of unipotence, {name}`TauCeti.unipotentCommHopfAlgProperty` (every nonzero
 representation has a nonzero fixed vector), always implies that every geometric point acts
 unipotently in every finite-dimensional representation,
-`TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty`. For smooth `G` the converse holds
+{name}`TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty`. For smooth $`G` the converse holds
 (Milne, Corollary 14.12), and this file proves it over every field.
 
-The proof only uses that `G` is geometrically reduced, that is, `K ⊗[k] H` is reduced for an
-algebraic closure `K` of `k`. Then `G_K` is a reduced finite-type group over an algebraically
-closed field, whose `K`-points are the `K`-points of `G` under the base-change adjunction and are
+The proof only uses that $`G` is geometrically reduced, that is, $`K \otimes_{k} H` is reduced for
+an algebraic closure $`K` of $`k`. Then $`G_K` is a reduced finite-type group over an algebraically
+closed field, whose $`K`-points are the $`K`-points of $`G` under the base-change adjunction and are
 therefore unipotent. Kolchin's theorem
-(`TauCeti.unipotentCommHopfAlgProperty_of_forall_isUnipotentPoint`) makes `G_K` unipotent, and
-unipotence descends from `G_K` to `G` (`TauCeti.unipotentCommHopfAlgProperty.of_baseChange`).
+({name}`TauCeti.unipotentCommHopfAlgProperty_of_forall_isUnipotentPoint`) makes $`G_K` unipotent,
+and unipotence descends from $`G_K` to $`G`
+({name}`TauCeti.unipotentCommHopfAlgProperty.of_baseChange`).
 
-Applied to the smooth group `Uₙ` of upper-unitriangular matrices, whose geometric points are
-unipotent, this shows that `Uₙ` is unipotent in the comodule sense over every field.
+Applied to the smooth group $`U_n` of upper-unitriangular matrices, whose geometric points are
+unipotent, this shows that $`U_n` is unipotent in the comodule sense over every field.
 
-Some reducedness hypothesis is necessary: over a field of characteristic `p`, the group `μ_p` has
-the single geometric point `1`, but its weight-one character has no nonzero fixed vector.
+Some reducedness hypothesis is necessary: over a field of characteristic $`p`, the group $`\mu_p`
+has the single geometric point $`1`, but its weight-one character has no nonzero fixed vector.
 
 ## Main results
 
-* `TauCeti.unipotentCommHopfAlgProperty_of_geometricallyUnipotentPoints`: a geometrically reduced
-  finite-type affine group whose geometric points are unipotent is unipotent.
-* `TauCeti.unipotentCommHopfAlgProperty_iff_geometricallyUnipotentPoints_of_isGeometricallyReduced`:
-  for geometrically reduced finite-type affine groups, the comodule and geometric-point
-  definitions agree.
-* `TauCeti.smoothUnipotentCommHopfAlgProperty_iff_smooth_and_unipotent`: a finite-type affine
-  group is smooth with unipotent geometric points exactly when it is smooth and unipotent in the
-  comodule sense.
-* `TauCeti.UpperUnitriangular.unipotentCommHopfAlgProperty_coordinateHopfAlgebra`: `Uₙ` is
-  unipotent in the comodule sense.
+* {forward}`TauCeti.unipotentCommHopfAlgProperty_of_geometricallyUnipotentPoints`: a geometrically
+  reduced finite-type affine group whose geometric points are unipotent is unipotent.
+* {forward}`TauCeti.unipotentCommHopfAlgProperty_iff_geometricallyUnipotentPoints_of_isGeometricallyReduced`:
+  for geometrically reduced finite-type affine groups, the comodule and geometric-point definitions
+  agree.
+* {forward}`TauCeti.smoothUnipotentCommHopfAlgProperty_iff_smooth_and_unipotent`: a finite-type
+  affine group is smooth with unipotent geometric points exactly when it is smooth and unipotent in
+  the comodule sense.
+* {forward}`TauCeti.UpperUnitriangular.unipotentCommHopfAlgProperty_coordinateHopfAlgebra`: $`U_n`
+  is unipotent in the comodule sense.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Corollary 14.12, p. 283.
+* J. S. Milne, _Algebraic Groups_ (2017), Corollary 14.12, p. 283.
 -/
 
 public section
@@ -63,7 +67,7 @@ universe u
 
 variable {k H : Type u} [Field k] [CommRing H] [HopfAlgebra k H]
 
-/-- **Unipotence from geometric points.** A geometrically reduced finite-type affine group over
+/-- *Unipotence from geometric points.* A geometrically reduced finite-type affine group over
 any field whose geometric points are all unipotent is unipotent in the comodule sense: by
 Kolchin's theorem over an algebraic closure, followed by descent of unipotence. -/
 theorem unipotentCommHopfAlgProperty_of_geometricallyUnipotentPoints
@@ -79,7 +83,7 @@ theorem unipotentCommHopfAlgProperty_of_geometricallyUnipotentPoints
   exact HopfAlgebra.IsUnipotentPoint.baseChangePointsMulEquiv
     ((geometricallyUnipotentPointsCommHopfAlgProperty_iff k _).mp hH _)
 
-/-- **Unipotence by geometric points** (Milne, Corollary 14.12). For a geometrically reduced
+/-- *Unipotence by geometric points* (Milne, Corollary 14.12). For a geometrically reduced
 finite-type affine group over any field, unipotence in the comodule sense is equivalent to
 unipotence of every geometric point in every finite-dimensional representation. -/
 theorem unipotentCommHopfAlgProperty_iff_geometricallyUnipotentPoints_of_isGeometricallyReduced
@@ -89,7 +93,7 @@ theorem unipotentCommHopfAlgProperty_iff_geometricallyUnipotentPoints_of_isGeome
   ⟨unipotentCommHopfAlgProperty.geometricallyUnipotentPoints,
     unipotentCommHopfAlgProperty_of_geometricallyUnipotentPoints⟩
 
-/-- **Smooth unipotent groups are unipotent** (Milne, Corollary 14.12). A finite-type affine group
+/-- *Smooth unipotent groups are unipotent* (Milne, Corollary 14.12). A finite-type affine group
 over any field is smooth with unipotent geometric points exactly when it is smooth and unipotent
 in the comodule sense. -/
 theorem smoothUnipotentCommHopfAlgProperty_iff_smooth_and_unipotent
@@ -103,7 +107,7 @@ theorem smoothUnipotentCommHopfAlgProperty_iff_smooth_and_unipotent
   rw [unipotentCommHopfAlgProperty_iff_geometricallyUnipotentPoints_of_isGeometricallyReduced,
     geometricallyUnipotentPointsCommHopfAlgProperty_iff]
 
-/-- **The upper-unitriangular group `Uₙ` is unipotent** in the comodule sense, over every field:
+/-- *The upper-unitriangular group $`U_n` is unipotent* in the comodule sense, over every field:
 it is smooth with unipotent geometric points. -/
 theorem UpperUnitriangular.unipotentCommHopfAlgProperty_coordinateHopfAlgebra (n : ℕ)
     (k : Type u) [Field k] :

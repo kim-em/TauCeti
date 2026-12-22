@@ -12,30 +12,33 @@ import TauCeti.Algebra.AlgebraicGroup.Connected.AlgebraicallyClosed
 import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.DiagonalPath
 import Mathlib.RingTheory.FiniteStability
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Transvection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric connectedness of the special linear group
 
-The coordinate Hopf algebra of `SLₙ` is geometrically connected over every field. The proof
-uses idempotents and algebraically closed points, so it does not depend on an irreducibility
-theorem for the generic determinant polynomial.
+The coordinate Hopf algebra of $`\operatorname{SL}_n` is geometrically connected over every field.
+The proof uses idempotents and algebraically closed points, so it does not depend on an
+irreducibility theorem for the generic determinant polynomial.
 
 Over an algebraically closed extension, a finite-type coordinate algebra has no nontrivial
 idempotent once every idempotent has the same value at all rational points. Right translation
 reduces that constancy to generators of the ordinary special linear group. Mathlib's
-`Matrix.SpecialLinearGroup.diagonal_transvection_induction'` gives elementary transvections and
-two-coordinate diagonal matrices as generators. Their one-parameter families are defined over
-`K[X]` and `K[T,T⁻¹]`; these rings are domains, so an idempotent function on either family is
+{name}`Matrix.SpecialLinearGroup.diagonal_transvection_induction'` gives elementary transvections
+and two-coordinate diagonal matrices as generators. Their one-parameter families are defined over
+$`K[X]` and $`K[T,T^{-1}]`; these rings are domains, so an idempotent function on either family is
 constant. The argument includes ranks zero and one, where the special linear group is trivial.
 
 ## Main declaration
 
-* `TauCeti.SpecialLinear.geometricallyConnectedCommHopfAlgProperty_coordinateHopfAlgebra`:
-  `SLₙ` is geometrically connected.
+* {forward}`TauCeti.SpecialLinear.geometricallyConnectedCommHopfAlgProperty_coordinateHopfAlgebra`:
+  $`\operatorname{SL}_n` is geometrically connected.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§2.a and 21.a.
+* J. S. Milne, _Algebraic Groups_ (2017), §§2.a and 21.a.
 -/
 
 public section
@@ -200,7 +203,8 @@ private theorem rightTranslationAlgHom_eq_self
     have hg : g = 1 := E.injective (by simpa using hmatrix)
     rw [hg, map_one, AlgHom.one_apply]
 
-/-- The coordinate Hopf algebra of `SLₙ` is geometrically connected over every field. -/
+/-- The coordinate Hopf algebra of $`\operatorname{SL}_n` is geometrically connected over every
+field. -/
 theorem geometricallyConnectedCommHopfAlgProperty_coordinateHopfAlgebra
     (k : Type u) [Field k] (n : ℕ) :
     geometricallyConnectedCommHopfAlgProperty k (coordinateHopfAlgebra k n) := by

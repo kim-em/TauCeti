@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.Semisimple
 public import TauCeti.Algebra.AlgebraicGroup.Reductive.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Torus.SmoothConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tori are reductive
@@ -24,13 +27,13 @@ are made after extension to an algebraic closure, where the torus is split.
 
 ## Main declarations
 
-* `TauCeti.torusCommHopfAlgProperty.reductive`: every torus is reductive.
-* `TauCeti.splitTorusCommHopfAlgProperty.reductive`: every split torus is reductive.
+* {forward}`TauCeti.torusCommHopfAlgProperty.reductive`: every torus is reductive.
+* {forward}`TauCeti.splitTorusCommHopfAlgProperty.reductive`: every split torus is reductive.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Corollary 12.41 and §21.a.
-* T. A. Springer, *Linear Algebraic Groups*, Chapter 8.
+* J. S. Milne, _Algebraic Groups_ (2017), Corollary 12.41 and §21.a.
+* T. A. Springer, _Linear Algebraic Groups_, Chapter 8.
 -/
 
 public section
@@ -45,7 +48,7 @@ namespace torusCommHopfAlgProperty
 
 variable {k : Type u} [Field k] {H : FiniteTypeCommHopfAlgCat.{u, u} k}
 
-/-- **Every torus over a field is reductive.**
+/-- *Every torus over a field is reductive.*
 
 This uses the geometric-unipotent-radical characterization, and hence holds in arbitrary
 characteristic. -/
@@ -75,7 +78,7 @@ namespace splitTorusCommHopfAlgProperty
 
 variable {k : Type u} [Field k] {H : FiniteTypeCommHopfAlgCat.{u, u} k}
 
-/-- **Every split torus over a field is reductive.** -/
+/-- *Every split torus over a field is reductive.* -/
 @[grind →]
 theorem reductive (hH : splitTorusCommHopfAlgProperty k H) :
     reductiveCommHopfAlgProperty k H :=

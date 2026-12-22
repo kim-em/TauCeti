@@ -7,29 +7,33 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.ConstantForm.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the symplectic group
 
-For a morphism of commutative rings `R → K`, scalar extension of the coordinate Hopf algebra
-of `Sp₂ₘ` is canonically the coordinate Hopf algebra constructed directly over `K`.
+For a morphism of commutative rings $`R \to K`, scalar extension of the coordinate Hopf algebra of
+$`\operatorname{Sp}_{2m}` is canonically the coordinate Hopf algebra constructed directly over $`K`.
 
-Since `Sp₂ₘ` is the subgroup scheme of `GL (m + m)` preserving the constant form `Jₘ`, and `Jₘ`
-over `R` maps to `Jₘ` over `K`, everything here specializes the base change of constant-form
-subgroup schemes (`TauCeti.ConstantForm.coordinateHopfAlgebraBaseChangeIso`).
+Since $`\operatorname{Sp}_{2m}` is the subgroup scheme of $`\operatorname{GL} (m + m)` preserving
+the constant form $`J_m`, and $`J_m` over $`R` maps to $`J_m` over $`K`, everything here specializes
+the base change of constant-form subgroup schemes
+({name}`TauCeti.ConstantForm.coordinateHopfAlgebraBaseChangeIso`).
 
 ## Main declarations
 
-* `TauCeti.Symplectic.coordinateHopfAlgebraBaseChangeIso`: base change of the coordinate Hopf
-  algebra of `Sp₂ₘ`.
-* `TauCeti.Symplectic.baseChangeMap_coordinateMap_comp_coordinateHopfAlgebraBaseChangeIso_hom`:
-  compatibility with the quotient coordinate morphisms from `O(GL (m + m))`.
-* `TauCeti.Symplectic.finiteTypeCoordinateHopfAlgebraBaseChangeIso`: the finite-type form of the
-  same isomorphism.
+* {forward}`TauCeti.Symplectic.coordinateHopfAlgebraBaseChangeIso`: base change of the coordinate
+  Hopf algebra of $`\operatorname{Sp}_{2m}`.
+* {forward}`TauCeti.Symplectic.baseChangeMap_coordinateMap_comp_coordinateHopfAlgebraBaseChangeIso_hom`:
+  compatibility with the quotient coordinate morphisms from $`O(\operatorname{GL} (m + m))`.
+* {forward}`TauCeti.Symplectic.finiteTypeCoordinateHopfAlgebraBaseChangeIso`: the finite-type form
+  of the same isomorphism.
 
 ## References
 
-* J. S. Milne, *Basic Theory of Affine Group Schemes*, Chapter IV, §1.8.
+* J. S. Milne, _Basic Theory of Affine Group Schemes_, Chapter IV, §1.8.
 * The Stacks Project, Tags [01JO](https://stacks.math.columbia.edu/tag/01JO) and
   [022W](https://stacks.math.columbia.edu/tag/022W).
 -/
@@ -95,7 +99,8 @@ theorem coordinateHopfAlgebraBaseChangeIso_hom_tmul_coordinateMap
     CommHopfAlgCat.baseChangeMap_apply_tmul] at h
   exact h
 
-/-- The finite-type coordinate Hopf algebra of `Sp₂ₘ` commutes with base change. -/
+/-- The finite-type coordinate Hopf algebra of $`\operatorname{Sp}_{2m}` commutes with base change.
+-/
 noncomputable def finiteTypeCoordinateHopfAlgebraBaseChangeIso :
     FiniteTypeCommHopfAlgCat.baseChange (K := K) (finiteTypeCoordinateHopfAlgebra R m) ≅
       finiteTypeCoordinateHopfAlgebra K m :=

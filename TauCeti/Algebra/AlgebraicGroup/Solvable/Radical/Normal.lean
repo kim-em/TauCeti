@@ -10,6 +10,8 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.RationalPoint
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
 import TauCeti.Algebra.AlgebraicGroup.Connected.Finite
 
+set_option doc.verso true
+
 /-!
 # Solvable radicals of normal closed subgroups
 
@@ -23,8 +25,8 @@ when recognizing it as semisimple.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, §11.21.
-* J. S. Milne, *Algebraic Groups* (2017), §§6.45–6.46 and 21.
+* A. Borel, _Linear Algebraic Groups_, §11.21.
+* J. S. Milne, _Algebraic Groups_ (2017), §§6.45–6.46 and 21.
 -/
 
 public section
@@ -102,7 +104,7 @@ theorem solvableRadicalDefiningIdeal_quotient_eq_augmentation_of_isNormal
 
 /-- If the ambient solvable radical meets a normal closed subgroup in a finite subgroup scheme,
 then that normal subgroup has trivial solvable radical. In coordinates, finiteness of the
-intersection is finite-dimensionality of `H ⧸ (R(H) ⊔ I)`. The radical of the normal subgroup
+intersection is finite-dimensionality of $`H / (R(H) \sqcup I)`. The radical of the normal subgroup
 lies in this intersection, and a finite connected smooth group is trivial. -/
 theorem solvableRadicalDefiningIdeal_quotient_eq_augmentation_of_moduleFinite
     (hI : I.IsNormal) [Module.Finite k (H ⧸ (solvableRadicalDefiningIdeal H ⊔ I).toIdeal)] :

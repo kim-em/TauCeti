@@ -10,6 +10,9 @@ public import TauCeti.Algebra.AlgebraicGroup.FiniteType.IteratedTensorProduct
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Product.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Smooth.CommHopfAlgCat
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Image.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of products of affine groups
@@ -21,17 +24,17 @@ a finite-type ambient affine group.
 
 ## Main declarations
 
-* `TauCeti.smoothCommHopfAlgProperty.tensorProduct`: a direct product of smooth affine groups is
-  smooth.
-* `TauCeti.FiniteTypeCommHopfAlgCat.smooth_tensorProduct`: the same statement for finite-type
-  coordinate Hopf algebras, phrased with `Algebra.Smooth`.
-* `CommHopfAlgCat.smooth_iteratedTensorProduct` extends smoothness to any finite family,
-  including the empty family. The same holds in the finite-type full subcategory.
-* `TauCeti.smoothCommHopfAlgProperty.semidirectProduct`: a semidirect product of smooth affine
+* {forward}`TauCeti.smoothCommHopfAlgProperty.tensorProduct`: a direct product of smooth affine
   groups is smooth.
-* `TauCeti.smoothCommHopfAlgProperty.normalSemidirectProduct`: the conjugation semidirect-product
-  source associated to two smooth closed subgroups is smooth.
-* `TauCeti.smoothCommHopfAlgProperty.productOfNormal`: the multiplication image of a normal
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.smooth_tensorProduct`: the same statement for
+  finite-type coordinate Hopf algebras, phrased with {name}`Algebra.Smooth`.
+* {forward}`CommHopfAlgCat.smooth_iteratedTensorProduct` extends smoothness to any finite family,
+  including the empty family. The same holds in the finite-type full subcategory.
+* {forward}`TauCeti.smoothCommHopfAlgProperty.semidirectProduct`: a semidirect product of smooth
+  affine groups is smooth.
+* {forward}`TauCeti.smoothCommHopfAlgProperty.normalSemidirectProduct`: the conjugation
+  semidirect-product source associated to two smooth closed subgroups is smooth.
+* {forward}`TauCeti.smoothCommHopfAlgProperty.productOfNormal`: the multiplication image of a normal
   smooth subgroup and another smooth subgroup is smooth in a finite-type ambient affine group.
 
 This supplies the smoothness part of binary-product closure for the unipotent radical.

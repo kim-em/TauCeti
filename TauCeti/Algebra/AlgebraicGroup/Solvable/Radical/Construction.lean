@@ -7,41 +7,44 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.Maximal
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Construction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The solvable radical of an affine group
 
-Let `H` be the coordinate Hopf algebra of a finite-type affine group over a field. A connected
-normal smooth solvable closed subgroup is represented contravariantly by a normal Hopf ideal `I`
-whose quotient `H/I` is geometrically connected, smooth, and has a solvable group of geometric
+Let $`H` be the coordinate Hopf algebra of a finite-type affine group over a field. A connected
+normal smooth solvable closed subgroup is represented contravariantly by a normal Hopf ideal $`I`
+whose quotient $`H/I` is geometrically connected, smooth, and has a solvable group of geometric
 points. The maximal-dimension construction and product closure show that one such ideal is
 contained in every other one. This file chooses that unique ideal and packages its quotient as the
-solvable radical of `H`.
+solvable radical of $`H`.
 
 The order on Hopf ideals reverses inclusion of represented closed subgroups. Thus
-`solvableRadicalDefiningIdeal_le` says precisely that every connected normal smooth solvable
-closed subgroup lies in the solvable radical. The chosen ideal is canonical because this
-universal property determines it uniquely.
+{forward (full := TauCeti.FiniteTypeCommHopfAlgCat.solvableRadicalDefiningIdeal_le)}`solvableRadicalDefiningIdeal_le`
+says precisely that every connected normal smooth solvable closed subgroup lies in the solvable
+radical. The chosen ideal is canonical because this universal property determines it uniquely.
 
 ## Main declarations
 
-* `TauCeti.FiniteTypeCommHopfAlgCat.solvableRadicalDefiningIdeal`: the Hopf ideal cutting out
-  the solvable radical.
-* `TauCeti.FiniteTypeCommHopfAlgCat.solvableRadicalDefiningIdeal_le`: the radical's defining
-  ideal is below every candidate ideal.
-* `TauCeti.FiniteTypeCommHopfAlgCat.eq_solvableRadicalDefiningIdeal_iff`: the choice-free
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.solvableRadicalDefiningIdeal`: the Hopf ideal cutting
+  out the solvable radical.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.solvableRadicalDefiningIdeal_le`: the radical's
+  defining ideal is below every candidate ideal.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.eq_solvableRadicalDefiningIdeal_iff`: the choice-free
   universal property characterizing the radical's defining ideal.
-* `TauCeti.FiniteTypeCommHopfAlgCat.solvableRadical`: the coordinate Hopf algebra of the
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.solvableRadical`: the coordinate Hopf algebra of the
   solvable radical.
-* `TauCeti.FiniteTypeCommHopfAlgCat.solvableRadicalSpec`: its affine group scheme.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.solvableRadicalSpec`: its affine group scheme.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 6.42 and Sections 6.45--6.46.
-* A. Borel, *Linear Algebraic Groups*, Section 11.21.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 6.42 and Sections 6.45--6.46.
+* A. Borel, _Linear Algebraic Groups_, Section 11.21.
 
 The packaging and characteristic API follow the existing formal construction in
-`TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Construction`, with solvability replacing
+{module}`TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Construction`, with solvability replacing
 unipotence.
 -/
 

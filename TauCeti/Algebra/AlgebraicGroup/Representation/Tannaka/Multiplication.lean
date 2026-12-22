@@ -7,40 +7,48 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Tannaka.LocalFunctional
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Multiplication
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicativity of Tannakian local functionals
 
-Let `H` be a bialgebra over a commutative semiring `k`, let `A` be a commutative `k`-algebra,
-and let `η` be a tensor automorphism of scalar extension on finitely generated `H`-comodules.
-The functional extracted from `η` on a finite subcomodule of the regular comodule is compatible
+Let $`H` be a bialgebra over a commutative semiring $`k`, let $`A` be a commutative $`k`-algebra,
+and let $`\eta` be a tensor automorphism of scalar extension on finitely generated $`H`-comodules.
+The functional extracted from $`\eta` on a finite subcomodule of the regular comodule is compatible
 with multiplication.
 
-More precisely, if finite regular subcomodules `N` and `P` have all their pairwise products in a
-third finite regular subcomodule `Q`, then
+More precisely, if finite regular subcomodules $`N` and $`P` have all their pairwise products in a
+third finite regular subcomodule $`Q`, then
 
-```text
+```
 g_{η,Q}(n * p) = g_{η,N}(n) * g_{η,P}(p).
 ```
 
 The proof applies naturality to the corestricted regular-comodule multiplication
-`Subcomodule.mulHom` and applies the tensor law for `η` to `1 ⊗ n` and `1 ⊗ p`.
-Evaluation by the counit turns multiplication in the regular comodule into multiplication in
-`A`. Together with the gluing construction and a unit law still to be developed, this supplies
-the algebra-map law needed to reconstruct an `A`-valued point from a tensor automorphism.
+{name (full := TauCeti.Subcomodule.mulHom)}`Subcomodule.mulHom` and applies the tensor law for
+$`\eta` to $`1 \otimes n` and $`1 \otimes p`. Evaluation by the counit turns multiplication in the
+regular comodule into multiplication in $`A`. Together with the gluing construction and a unit law
+still to be developed, this supplies the algebra-map law needed to reconstruct an $`A`-valued point
+from a tensor automorphism.
 
 ## Main declarations
 
-* `TauCeti.Tannaka.regularMulHom`: multiplication of two finite regular subcomodules, corestricted
-  to a finite regular subcomodule containing their products and packaged in `FGComoduleCat`.
-* `TauCeti.Tannaka.localFunctional_mul`: the extracted local functionals preserve these products.
+* {forward}`TauCeti.Tannaka.regularMulHom`: multiplication of two finite regular subcomodules,
+  corestricted to a finite regular subcomodule containing their products and packaged in
+  {forward_lean (ns := TauCeti.Tannaka)}`FGComoduleCat`.
+* {forward}`TauCeti.Tannaka.localFunctional_mul`: the extracted local functionals preserve these
+  products.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), section 9.4.
-* `Mathlib/RepresentationTheory/Tannaka.lean`: `mulRepHom` and
-  `map_mul_toRightFDRepComp` supply the formal pattern of a categorical multiplication morphism
-  followed by naturality and the monoidal tensor law, adapted here to comodules.
+* J. S. Milne, _Algebraic Groups_ (2017), section 9.4.
+* {module -checked}`Mathlib.RepresentationTheory.Tannaka`:
+  {name (scope := "Mathlib.RepresentationTheory.Tannaka")}`TannakaDuality.FiniteGroup.mulRepHom` and
+  {name (scope := "Mathlib.RepresentationTheory.Tannaka")}`TannakaDuality.FiniteGroup.map_mul_toRightFDRepComp`
+  supply the formal pattern of a categorical multiplication morphism followed by naturality and the
+  monoidal tensor law, adapted here to comodules.
 -/
 
 public section
@@ -70,7 +78,7 @@ noncomputable def regularMulHom
   exact FGComoduleCat.ofHom (Subcomodule.mulHom N.val P.val Q.val h)
 
 /-- The linear map underlying corestricted multiplication of finite regular subcomodules is the
-one underlying `Subcomodule.mulHom`. -/
+one underlying {name}`Subcomodule.mulHom`. -/
 @[simp]
 theorem regularMulHom_toLinearMap
     (N P Q : Subcomodule.finiteSubcomodules (R := k) (C := H) (M := H))

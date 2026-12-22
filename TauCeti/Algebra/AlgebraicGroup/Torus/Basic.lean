@@ -9,52 +9,55 @@ public import TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.Basic
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Basic
 import TauCeti.Algebra.Coalgebra.BaseChange
 import TauCeti.Algebra.Coalgebra.Cocommutative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tori over a field
 
 A finite-type affine group over a field is a torus when it becomes a finite-rank split torus
-after extending scalars to an algebraic closure. On coordinate Hopf algebras, the rank-`n` split
+after extending scalars to an algebraic closure. On coordinate Hopf algebras, the rank-$`n` split
 torus has coordinate ring
 
-```text
-k[Multiplicative (Fin n →₀ ℤ)].
-```
+$$`k[\operatorname{Multiplicative}(\operatorname{Fin} n \to_0 \mathbb{Z})].`
 
 This file records both the split and geometric forms of that definition as object properties on
 finite-type commutative Hopf algebras. Keeping them as properties, rather than building them into
-the ambient category, leaves finite, non-smooth groups such as `μ_p` in the general theory.
+the ambient category, leaves finite, non-smooth groups such as $`\mu_p` in the general theory.
 
-Every split torus is a torus: after base change, the standard coordinate-ring comparison
-identifies `K ⊗[k] k[ℤⁿ]` with `K[ℤⁿ]`. Every torus is of multiplicative type, since its
-base change is a diagonalizable coordinate Hopf algebra. Thus this definition extends the
+Every split torus is a torus: after base change, the standard coordinate-ring comparison identifies
+$`K \otimes_{k} k[\mathbb{Z}^n]` with $`K[\mathbb{Z}^n]`. Every torus is of multiplicative type,
+since its base change is a diagonalizable coordinate Hopf algebra. Thus this definition extends the
 existing multiplicative-type theory while imposing the free finite-rank character lattice that
 distinguishes tori from general groups of multiplicative type.
 
 ## Main declarations
 
-* `TauCeti.splitTorusCommHopfAlgProperty`: finite-type coordinate Hopf algebras isomorphic over
-  the base ring to the coordinate ring of a finite-rank split torus.
-* `TauCeti.torusCommHopfAlgProperty`: finite-type coordinate Hopf algebras that become a
-  finite-rank split torus over `AlgebraicClosure k`.
-* `TauCeti.splitTorusCommHopfAlgProperty.baseChange`: scalar extension preserves split tori.
-* `TauCeti.splitTorusCommHopfAlgProperty.torus`: every split torus is a torus.
-* `TauCeti.torusCommHopfAlgProperty.multiplicativeType`: every torus is of multiplicative type.
-* `TauCeti.torusCommHopfAlgProperty.isCocomm`: the coordinate Hopf algebra of a torus is
+* {forward}`TauCeti.splitTorusCommHopfAlgProperty`: finite-type coordinate Hopf algebras isomorphic
+  over the base ring to the coordinate ring of a finite-rank split torus.
+* {forward}`TauCeti.torusCommHopfAlgProperty`: finite-type coordinate Hopf algebras that become a
+  finite-rank split torus over {name}`AlgebraicClosure` of $`k`.
+* {forward}`TauCeti.splitTorusCommHopfAlgProperty.baseChange`: scalar extension preserves split
+  tori.
+* {forward}`TauCeti.splitTorusCommHopfAlgProperty.torus`: every split torus is a torus.
+* {forward}`TauCeti.torusCommHopfAlgProperty.multiplicativeType`: every torus is of multiplicative
+  type.
+* {forward}`TauCeti.torusCommHopfAlgProperty.isCocomm`: the coordinate Hopf algebra of a torus is
   cocommutative.
-* `TauCeti.SplitTorus.splitTorus_coordinateRing`: the standard finite-rank split tori satisfy the
-  split predicate.
-* `TauCeti.rankZeroSplitTorusIso`: the rank-zero split torus is the trivial affine group.
-* `TauCeti.splitTorusCommHopfAlgProperty_trivial`: the trivial affine group is the rank-zero
-  split torus.
+* {forward}`TauCeti.SplitTorus.splitTorus_coordinateRing`: the standard finite-rank split tori
+  satisfy the split predicate.
+* {forward}`TauCeti.rankZeroSplitTorusIso`: the rank-zero split torus is the trivial affine group.
+* {forward}`TauCeti.splitTorusCommHopfAlgProperty_trivial`: the trivial affine group is the
+  rank-zero split torus.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Definitions 12.14 and 12.17.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 2.
+* J. S. Milne, _Algebraic Groups_ (2017), Definitions 12.14 and 12.17.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 2.
 
 Smoothness and geometric connectedness are proved in
-`TauCeti.Algebra.AlgebraicGroup.Torus.SmoothConnected`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Torus.SmoothConnected`.
 -/
 
 public section
@@ -68,8 +71,8 @@ universe u v
 /-- The object property selecting finite-type commutative Hopf algebras that are coordinate
 rings of split tori of finite rank.
 
-The witness `n` is the rank. The finite index type is universe-lifted so that its character group
-lives in the same universe as `k`; this does not change the represented rank-`n` torus. -/
+The witness $`n` is the rank. The finite index type is universe-lifted so that its character group
+lives in the same universe as {lean}`k`; this does not change the represented rank-$`n` torus. -/
 def splitTorusCommHopfAlgProperty (k : Type u) [CommRing k] :
     ObjectProperty (FiniteTypeCommHopfAlgCat.{u, u} k) :=
   fun H ↦ ∃ n : ℕ, Nonempty
@@ -102,7 +105,7 @@ abbrev SplitTorusCommHopfAlgCat (k : Type u) [CommRing k] :=
 /-- The object property selecting finite-type commutative Hopf algebras that become coordinate
 rings of split tori of finite rank after base change to an algebraic closure.
 
-This is the coordinate-Hopf-algebra definition of a not-necessarily-split torus over `k`. -/
+This is the coordinate-Hopf-algebra definition of a not-necessarily-split torus over {lean}`k`. -/
 def torusCommHopfAlgProperty (k : Type u) [Field k] :
     ObjectProperty (FiniteTypeCommHopfAlgCat.{u, u} k) :=
   (splitTorusCommHopfAlgProperty (AlgebraicClosure k)).inverseImage

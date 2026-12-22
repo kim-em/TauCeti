@@ -9,22 +9,25 @@ import Mathlib.Algebra.TrivSqZeroExt.Ideal
 public import Mathlib.RingTheory.RingHom.Smooth
 public import Mathlib.RingTheory.RingHom.Unramified
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.DerivationMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentials of formally smooth and formally unramified morphisms
 
-A formally smooth morphism of affine monoid schemes induces a surjection on tangent spaces
-at the identity, with values in any commutative coefficient algebra, and a formally unramified
-one induces an injection (`BialgHom.derivationComp_injective_of_formallyUnramified`); an étale
-morphism therefore induces a bijection. No finite presentation, field, or smoothness assumption
-on either monoid is needed.
+A formally smooth morphism of affine monoid schemes induces a surjection on tangent spaces at the
+identity, with values in any commutative coefficient algebra, and a formally unramified one induces
+an injection ({forward}`BialgHom.derivationComp_injective_of_formallyUnramified`); an étale morphism
+therefore induces a bijection. No finite presentation, field, or smoothness assumption on either
+monoid is needed.
 
 For affine groups, this supplies the surjectivity term of the tangent sequence of a smooth
 morphism, and hence the dimension formula for its scheme-theoretic kernel.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §1.e, Proposition 1.63, for the relation between
+* J. S. Milne, _Algebraic Groups_ (2017), §1.e, Proposition 1.63, for the relation between
   smoothness, differential surjectivity, and kernel dimensions for group varieties;
   §10.b, 10.6, and Appendix A.51 for the dual-number description of Lie and tangent spaces.
 -/

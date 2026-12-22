@@ -8,14 +8,18 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.StandardComodule
 public import TauCeti.Algebra.AlgebraicGroup.SpecialOrthogonal.Basic
 import TauCeti.LinearAlgebra.Matrix.OrthogonalGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard representation of the special orthogonal group
 
-The standard representation of the special orthogonal group scheme `SOₙ` is obtained by
-corestricting the standard `O(GLₙ)`-comodule along the quotient coordinate morphism
+The standard representation of the special orthogonal group scheme $`\operatorname{SO}_n` is
+obtained by corestricting the standard $`O(\operatorname{GL}_n)`-comodule along the quotient
+coordinate morphism
 
-```text
+```
 O(GLₙ) ⟶ O(SOₙ).
 ```
 
@@ -25,24 +29,26 @@ subcomodule is stable under the action of every base-valued special orthogonal m
 
 ## Main declarations
 
-* `TauCeti.SpecialOrthogonal.standardComodule`: the standard `O(SOₙ)`-comodule on `Rⁿ`.
-* `TauCeti.SpecialOrthogonal.isFaithful_standardComodule`: the standard comodule is faithful.
-* `TauCeti.SpecialOrthogonal.piScalarRight_comp_endOfPoint`: a point acts after scalar extension
+* {forward}`TauCeti.SpecialOrthogonal.standardComodule`: the standard
+  $`O(\operatorname{SO}_n)`-comodule on $`R^n`.
+* {forward}`TauCeti.SpecialOrthogonal.isFaithful_standardComodule`: the standard comodule is
+  faithful.
+* {forward}`TauCeti.SpecialOrthogonal.piScalarRight_comp_endOfPoint`: a point acts after scalar
+  extension by its special orthogonal matrix.
+* {forward}`TauCeti.SpecialOrthogonal.basePointsRepresentation_eq_mulVec`: a base-valued point acts
   by its special orthogonal matrix.
-* `TauCeti.SpecialOrthogonal.basePointsRepresentation_eq_mulVec`: a base-valued point acts by
-  its special orthogonal matrix.
-* `TauCeti.SpecialOrthogonal.scalar_sq_eq_one_of_basePointsRepresentation_eq_smul`: a point
+* {forward}`TauCeti.SpecialOrthogonal.scalar_sq_eq_one_of_basePointsRepresentation_eq_smul`: a point
   acting as a scalar has scalar a square root of one.
-* `TauCeti.SpecialOrthogonal.mulVec_mem`: standard subcomodules are stable under special
+* {forward}`TauCeti.SpecialOrthogonal.mulVec_mem`: standard subcomodules are stable under special
   orthogonal matrices.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§2.3 and 4.a.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
+* J. S. Milne, _Algebraic Groups_ (2017), §§2.3 and 4.a.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
 
 The construction follows the corestriction and point-action interface of
-`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.StandardComodule`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.StandardComodule`.
 -/
 
 public section
@@ -57,7 +63,8 @@ universe u
 variable (R : Type u) [CommRing R] (n : ℕ)
 
 /-- The standard right comodule of the special orthogonal coordinate Hopf algebra, obtained by
-corestricting the standard `GLₙ`-comodule along the special orthogonal quotient map. -/
+corestricting the standard $`\operatorname{GL}_n`-comodule along the special orthogonal quotient
+map. -/
 @[instance_reducible]
 noncomputable def standardComodule :
     Comodule R (coordinateHopfAlgebra R n) (Fin n → R) :=
@@ -85,7 +92,7 @@ theorem standardComodule_coact :
   rw [Comodule.corestrictCoact_apply, LinearMap.comp_apply,
     GeneralLinear.standardComodule_coact]
 
-/-- **The standard comodule of `SOₙ` is faithful.** -/
+/-- *The standard comodule of $`\operatorname{SO}_n` is faithful.* -/
 theorem isFaithful_standardComodule :
     Comodule.IsFaithful (k := R) (H := coordinateHopfAlgebra R n) (V := Fin n → R) := by
   unfold standardComodule
@@ -97,8 +104,9 @@ section PointAction
 
 variable {A : Type*} [CommRing A] [Algebra R A]
 
-/-- Under the canonical scalar-extension identification `A ⊗[R] Rⁿ ≃ Aⁿ`, a point of
-`SOₙ` acts on the standard comodule by multiplication with its special orthogonal matrix. -/
+/-- Under the canonical scalar-extension identification $`A \otimes_{R} R^n \simeq A^n`, a point of
+$`\operatorname{SO}_n` acts on the standard comodule by multiplication with its special orthogonal
+matrix. -/
 theorem piScalarRight_comp_endOfPoint
     (g : WithConv (coordinateHopfAlgebra R n →ₐ[R] A)) :
     (TensorProduct.piScalarRight R A A (Fin n)).toLinearMap.comp
@@ -149,8 +157,8 @@ theorem basePointsRepresentation_eq_mulVec
     rw [coordinateMap_def, BialgHom.mapDomain_apply, CommHopfAlgCat.quotientPointsHom_apply]
   rw [hpoint, ← GeneralLinear.pointsMulEquiv_apply, pointsMulEquiv_coe]
 
-/-- A scalar point in the standard representation of `SOₙ`, for `n ≠ 0`, has scalar a square
-root of one: the scalar matrix `c • 1` is orthogonal only when `c ^ 2 = 1`. -/
+/-- A scalar point in the standard representation of $`\operatorname{SO}_n`, for $`n \ne 0`, has
+scalar a square root of one: the scalar matrix $`c \cdot 1` is orthogonal only when $`c^2 = 1`. -/
 theorem scalar_sq_eq_one_of_basePointsRepresentation_eq_smul (hn : n ≠ 0)
     (g : WithConv (coordinateHopfAlgebra R n →ₐ[R] R)) (c : R)
     (hc : Comodule.basePointsRepresentation (R := R) (H := coordinateHopfAlgebra R n)
@@ -167,8 +175,8 @@ theorem scalar_sq_eq_one_of_basePointsRepresentation_eq_smul (hn : n ≠ 0)
     (hmat ▸ (Matrix.mem_specialOrthogonalGroup_iff.mp
       (pointsMulEquiv (R := R) (A := R) n g).property).1)
 
-/-- **A subcomodule of the standard special orthogonal comodule is stable under every special
-orthogonal matrix.** -/
+/-- *A subcomodule of the standard special orthogonal comodule is stable under every special
+orthogonal matrix.* -/
 theorem mulVec_mem (N : Subcomodule R (coordinateHopfAlgebra R n) (Fin n → R))
     (g : Matrix.specialOrthogonalGroup (Fin n) R) {w : Fin n → R} (hw : w ∈ N) :
     (g : Matrix (Fin n) (Fin n) R) *ᵥ w ∈ N := by

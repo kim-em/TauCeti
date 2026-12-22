@@ -12,19 +12,23 @@ import TauCeti.Algebra.AlgebraicGroup.Hopf.Commutator
 import TauCeti.RingTheory.FiniteType.PointSeparation
 import TauCeti.RingTheory.Flat.TensorProduct
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric solvability, dense morphisms, and base change
 
-An injective morphism `f : H ⟶ K` of coordinate Hopf algebras represents a schematically
-dense homomorphism `Spec K ⟶ Spec H` of affine groups. If `K` is smooth over the field `k`,
-then it is finite type, and solvability of the geometric points of `K` descends to `H`.
+An injective morphism $`f : H \longrightarrow K` of coordinate Hopf algebras represents a
+schematically dense homomorphism $`\operatorname{Spec} K \longrightarrow \operatorname{Spec} H` of
+affine groups. If $`K` is smooth over the field $`k`, then it is finite type, and solvability of the
+geometric points of $`K` descends to $`H`.
 
 The proof turns a derived-word identity into a polynomial identity. The value algebra of the
-universal depth-`n` derived word is built by repeatedly tensoring `K` with itself. Smoothness
+universal depth-$`n` derived word is built by repeatedly tensoring $`K` with itself. Smoothness
 makes this algebra reduced, so algebraic-closure-valued points separate its elements. Injectivity
-of `f`, and hence of all its iterated tensor powers, then reflects the universal identity from
-`K` to `H`.
+of $`f`, and hence of all its iterated tensor powers, then reflects the universal identity from
+$`K` to $`H`.
 
 For a finite-type affine group, the same argument makes each coordinate of the universal
 derived-word defect nilpotent. Every field-valued point kills that defect, proving that geometric
@@ -32,15 +36,15 @@ solvability survives arbitrary field extension without a smoothness hypothesis.
 
 ## Main declarations
 
-* `TauCeti.geometricallySolvablePointsCommHopfAlgProperty.of_injective_of_smooth`: geometric
-  solvability descends along an injective coordinate morphism with smooth codomain.
-* `TauCeti.geometricallySolvablePointsCommHopfAlgProperty.baseChange`: geometric solvability of a
-  finite-type affine group is preserved by field extension.
+* {forward}`TauCeti.geometricallySolvablePointsCommHopfAlgProperty.of_injective_of_smooth`:
+  geometric solvability descends along an injective coordinate morphism with smooth codomain.
+* {forward}`TauCeti.geometricallySolvablePointsCommHopfAlgProperty.baseChange`: geometric
+  solvability of a finite-type affine group is preserved by field extension.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, Section 2.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, Section 2.4.
 
 These results supply the image-solvability and scalar-extension steps for the solvable radical.
 -/
@@ -59,7 +63,7 @@ noncomputable section
 /-! The following universal-word construction is private proof machinery for the descent theorem.
 Its public interface is deliberately the theorem at the end of the file. -/
 
-/-- The coordinate algebra carrying the universal depth-`n` derived word. -/
+/-- The coordinate algebra carrying the universal depth-{lean}`n` derived word. -/
 private noncomputable abbrev derivedWordCoordinateAlgebra {k : Type u} [Field k]
     (H : CommHopfAlgCat.{v} k) (n : ℕ) : CommHopfAlgCat.{v} k :=
   Nat.rec H (fun _ D => CommHopfAlgCat.of k (D ⊗[k] D)) n
@@ -127,7 +131,7 @@ namespace HopfAlgebra
 variable {k : Type u} [Field k]
 variable (H : CommHopfAlgCat.{v} k)
 
-/-- The universal depth-`n` derived word, valued in an iterated tensor product with one
+/-- The universal depth-{lean}`n` derived word, valued in an iterated tensor product with one
 independent coordinate copy for every leaf. -/
 private def universalDerivedWord : (n : ℕ) →
     points (R := k) (H := H) (CommAlgCat.of k (derivedWordCoordinateAlgebra H n))
@@ -144,8 +148,8 @@ private def universalDerivedWord : (n : ℕ) →
       (universalDerivedWord H n).ofConv (universalDerivedWord H n).ofConv).comp
         (TauCeti.HopfAlgebra.commutatorAlgHom (R := k) (H := H))) := rfl
 
-/-- The `k`-algebra map out of the depth-`n` value algebra determined by a tree of points.
-Composing it with the universal derived word gives the derived word of that tree. -/
+/-- The {lean}`k`-algebra map out of the depth-{lean}`n` value algebra determined by a tree of
+points. Composing it with the universal derived word gives the derived word of that tree. -/
 private def derivedWordEvaluation {A : Type w} [CommRing A] [Algebra k A] :
     (n : ℕ) → DerivedWordArgs (points (R := k) (H := H) (CommAlgCat.of k A)) n →
       derivedWordCoordinateAlgebra H n →ₐ[k] A
@@ -357,10 +361,10 @@ private theorem isSolvable_points_of_universalDerivedWord_sub_one_isNilpotent
 /-- Geometric solvability descends along an injective morphism of coordinate Hopf algebras whose
 codomain is smooth.
 
-Contravariantly, the morphism represents a schematically dense homomorphism from `Spec K` to
-`Spec H`. A derived-word identity on the algebraic-closure-valued points of `K` holds in the
-universal iterated tensor product by point separation, and injectivity reflects that identity to
-`H`. -/
+Contravariantly, the morphism represents a schematically dense homomorphism from
+$`\operatorname{Spec} K` to $`\operatorname{Spec} H`. A derived-word identity on the
+algebraic-closure-valued points of {lean}`K` holds in the universal iterated tensor product by point
+separation, and injectivity reflects that identity to {lean}`H`. -/
 theorem of_injective_of_smooth (f : H ⟶ K) (hf : Function.Injective f.hom)
     (hK_smooth : Algebra.Smooth k K)
     (hK : geometricallySolvablePointsCommHopfAlgProperty k K) :

@@ -9,34 +9,36 @@ public import TauCeti.Algebra.AlgebraicGroup.Connected.CommHopfAlgCat
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.UpperTriangular.Basic
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.UpperTriangular.SmoothConnected
 
+set_option doc.verso true
+
 /-!
-# Geometric connectedness of the upper-triangular subgroup of `SLₙ`
+# Geometric connectedness of the upper-triangular subgroup of $`\operatorname{SL}_n`
 
-The upper-triangular subgroup `B` of `SLₙ` is geometrically connected over every field. It is a
-retract, as a scheme, of the upper-triangular subgroup `B'` of `GLₙ`, which is geometrically
-connected: the inclusion `B → B'` has the left inverse
+The upper-triangular subgroup $`B` of $`\operatorname{SL}_n` is geometrically connected over every
+field. It is a retract, as a scheme, of the upper-triangular subgroup $`B'` of
+$`\operatorname{GL}_n`, which is geometrically connected: the inclusion $`B \to B'` has the left
+inverse
 
-```text
+```
 g ↦ g · diag((det g)⁻¹, 1, …, 1),
 ```
 
 which rescales the first column so that the determinant becomes one and keeps the matrix upper
 triangular. This retraction is not a group homomorphism, but on coordinate rings it is an
-algebra homomorphism `O(B) → O(B')` with a left inverse. Hence `O(B)` embeds into `O(B')`, and
+algebra homomorphism $`O(B) \to O(B')` with a left inverse. Hence $`O(B)` embeds into $`O(B')`, and
 geometric connectedness descends along such embeddings.
 
 In rank zero both groups are trivial and the retraction is the identity.
 
 ## Main declaration
 
-* `TauCeti.SpecialLinear.UpperTriangular.
-    geometricallyConnectedCommHopfAlgProperty_coordinateHopfAlgebra`:
-  the upper-triangular subgroup of `SLₙ` is geometrically connected.
+* {forward}`TauCeti.SpecialLinear.UpperTriangular.geometricallyConnectedCommHopfAlgProperty_coordinateHopfAlgebra`:
+  the upper-triangular subgroup of $`\operatorname{SL}_n` is geometrically connected.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 12 and 17.
-* T. A. Springer, *Linear Algebraic Groups*, Sections 6.2--6.3.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 12 and 17.
+* T. A. Springer, _Linear Algebraic Groups_, Sections 6.2--6.3.
 -/
 
 public section
@@ -61,7 +63,7 @@ private theorem detOneRescale_mem {g : GL (Fin n) A} (hg : g ∈ upperTriangular
   exact Subtype.property _
 
 /-- The determinant-one rescaling of an invertible upper-triangular matrix, as an
-upper-triangular element of `SLₙ`. -/
+upper-triangular element of $`\operatorname{SL}_n`. -/
 private def detOneRescalePoint (g : upperTriangularGroup (Fin n) A) :
     (upperTriangularGroup (Fin n) A).comap Matrix.SpecialLinearGroup.toGL :=
   ⟨⟨detOneRescale (g : GL (Fin n) A), by
@@ -80,37 +82,39 @@ section Retraction
 
 variable (R : Type u) [CommRing R] (n : ℕ)
 
-/-- The generic point of the upper-triangular subgroup of `GLₙ`, as a matrix. -/
+/-- The generic point of the upper-triangular subgroup of $`\operatorname{GL}_n`, as a matrix. -/
 private abbrev genericPointGL :
     upperTriangularGroup (Fin n) (GeneralLinear.UpperTriangular.coordinateHopfAlgebra R n) :=
   GeneralLinear.UpperTriangular.pointsMulEquiv (R := R) (n := n)
     (A := GeneralLinear.UpperTriangular.coordinateHopfAlgebra R n)
     (toConv (AlgHom.id R (GeneralLinear.UpperTriangular.coordinateHopfAlgebra R n)))
 
-/-- The coordinate map of the retraction `B' → B`, `g ↦ g · diag((det g)⁻¹, 1, …, 1)`, from the
-upper-triangular subgroup of `GLₙ` onto that of `SLₙ`: the `B`-point it represents is the
-rescaling of the generic point of `B'`. -/
+/-- The coordinate map of the retraction $`B' \to B`,
+$`g \mapsto g \cdot \operatorname{diag}((\det g)^{-1}, 1, \ldots, 1)`, from the upper-triangular
+subgroup of $`\operatorname{GL}_n` onto that of $`\operatorname{SL}_n`: the $`B`-point it represents
+is the rescaling of the generic point of $`B'`. -/
 private def retractionAlgHom :
     coordinateHopfAlgebra R n →ₐ[R] GeneralLinear.UpperTriangular.coordinateHopfAlgebra R n :=
   ((pointsMulEquiv R n (A := GeneralLinear.UpperTriangular.coordinateHopfAlgebra R n)).symm
     (detOneRescalePoint (genericPointGL R n))).ofConv
 
-/-- The generic point of the upper-triangular subgroup of `SLₙ`, as a matrix. -/
+/-- The generic point of the upper-triangular subgroup of $`\operatorname{SL}_n`, as a matrix. -/
 private abbrev genericPoint :
     (upperTriangularGroup (Fin n) (coordinateHopfAlgebra R n)).comap
       Matrix.SpecialLinearGroup.toGL :=
   pointsMulEquiv R n (A := coordinateHopfAlgebra R n)
     (toConv (AlgHom.id R (coordinateHopfAlgebra R n)))
 
-/-- The coordinate map of the inclusion `B → B'` of the upper-triangular subgroup of `SLₙ` into
-that of `GLₙ`: the `B'`-point it represents is the generic point of `B`. -/
+/-- The coordinate map of the inclusion $`B \to B'` of the upper-triangular subgroup of
+$`\operatorname{SL}_n` into that of $`\operatorname{GL}_n`: the $`B'`-point it represents is the
+generic point of $`B`. -/
 private def inclusionAlgHom :
     GeneralLinear.UpperTriangular.coordinateHopfAlgebra R n →ₐ[R] coordinateHopfAlgebra R n :=
   ((GeneralLinear.UpperTriangular.pointsMulEquiv (R := R) (n := n)
       (A := coordinateHopfAlgebra R n)).symm
     ⟨Matrix.SpecialLinearGroup.toGL (genericPoint R n : _), (genericPoint R n).property⟩).ofConv
 
-/-- The retraction restricts to the identity on `B`: in coordinates, the inclusion map is a left
+/-- The retraction restricts to the identity on $`B`: in coordinates, the inclusion map is a left
 inverse of the retraction map. -/
 private theorem inclusionAlgHom_comp_retractionAlgHom :
     (inclusionAlgHom R n).comp (retractionAlgHom R n) =
@@ -153,7 +157,8 @@ end Retraction
 
 variable (n : ℕ)
 
-/-- **The upper-triangular subgroup of `SLₙ` is geometrically connected over every field.** -/
+/-- *The upper-triangular subgroup of $`\operatorname{SL}_n` is geometrically connected over every
+field.* -/
 theorem geometricallyConnectedCommHopfAlgProperty_coordinateHopfAlgebra (k : Type u) [Field k] :
     geometricallyConnectedCommHopfAlgProperty k (coordinateHopfAlgebra k n) :=
   (GeneralLinear.UpperTriangular.geometricallyConnectedCommHopfAlgProperty_coordinateHopfAlgebra

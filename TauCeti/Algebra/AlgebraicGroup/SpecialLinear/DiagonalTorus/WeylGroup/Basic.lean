@@ -9,17 +9,20 @@ public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.DiagonalTorus.RootDat
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Diagonal.Normalizer
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.TypeA.Basic
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weyl group of the diagonal torus of the special linear group
 
-The Weyl group of the diagonal root datum of `SL_{r+1}` is the symmetric group on the
-`r + 1` coordinate lines. Reflections act on ordered root indices by transpositions, and
+The Weyl group of the diagonal root datum of $`\operatorname{SL}_{r+1}` is the symmetric group on
+the $`r + 1` coordinate lines. Reflections act on ordered root indices by transpositions, and
 faithfulness follows because the coroots span the cocharacter lattice. This realizes the
 identification integrally, including rank zero. On the character lattice, the Weyl element of a
-permutation `e` sends the standard weight `ε_k` to `ε_{e k}`;
-`TauCeti.SpecialLinear.diagonalPermCharacterAut` records this action of the symmetric group on
-the multiplicatively written character group of the diagonal torus.
+permutation $`e` sends the standard weight $`\varepsilon_k` to $`\varepsilon_{e k}`;
+{forward}`TauCeti.SpecialLinear.diagonalPermCharacterAut` records this action of the symmetric group
+on the multiplicatively written character group of the diagonal torus.
 
 Over a commutative ring with cancellation by nonzero elements whose determinant-one diagonal
 torus separates coordinates, composing with the matrix normalizer computation identifies the
@@ -29,17 +32,17 @@ permutation gives the corresponding reflection. The separation assumption concer
 rational points and is essential over small finite fields. In rank zero, both groups are trivial
 over any commutative ring, without cancellation or separation assumptions. The comparison for
 the scheme-theoretic normalizer, which needs no separation assumption, is in
-`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.DiagonalTorus.WeylGroup.Scheme`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.DiagonalTorus.WeylGroup.Scheme`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Example 21.2 and Section 21.1.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), Section 26.3.
+* J. S. Milne, _Algebraic Groups_ (2017), Example 21.2 and Section 21.1.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), Section 26.3.
 
 The normalizer comparison follows the general-linear comparison in
-`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.WeylGroup`. The root-datum computation uses
-`TauCeti.DynkinType.typeAWeylGroupEquiv`, transported along
-`TauCeti.SpecialLinear.diagonalRootDatumEquiv`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.WeylGroup`. The root-datum
+computation uses {name}`TauCeti.DynkinType.typeAWeylGroupEquiv`, transported along
+{name}`TauCeti.SpecialLinear.diagonalRootDatumEquiv`.
 -/
 
 public section
@@ -54,8 +57,8 @@ noncomputable section
 
 variable {r : ℕ}
 
-/-- The Weyl group of the diagonal root datum of `SL_{r+1}` is the permutation group of the
-coordinate lines. A permutation acts simultaneously on both entries of a root index. -/
+/-- The Weyl group of the diagonal root datum of $`\operatorname{SL}_{r+1}` is the permutation group
+of the coordinate lines. A permutation acts simultaneously on both entries of a root index. -/
 def diagonalPermMulEquivWeylGroup (r : ℕ) :
     Equiv.Perm (Fin (r + 1)) ≃* (diagonalRootDatum.{u} r).weylGroup :=
   (DynkinType.typeAWeylGroupEquiv r).symm.trans (diagonalRootDatumEquiv r).weylGroupEquiv
@@ -121,8 +124,8 @@ theorem diagonalPermMulEquivWeylGroup_smul_apply
   simpa [diagonalRootDatum_coroot_apply, coordinatePermRootIndex_coe,
     Pi.single_apply, mul_ite, Subgroup.smul_def] using h
 
-/-- **A coordinate permutation permutes the standard weights.** The Weyl element attached to a
-permutation `e` sends the standard weight `ε_k` to `ε_{e k}`. -/
+/-- *A coordinate permutation permutes the standard weights.* The Weyl element attached to a
+permutation {lean}`e` sends the standard weight $`\varepsilon_k` to $`\varepsilon_{e k}`. -/
 @[simp]
 theorem diagonalPermMulEquivWeylGroup_smul_diagonalTorusWeight
     (e : Equiv.Perm (Fin (r + 1))) (k : Fin (r + 1)) :
@@ -138,9 +141,9 @@ theorem diagonalPermMulEquivWeylGroup_smul_diagonalTorusWeight
   simp only [Finsupp.equivFunOnFinite_symm_apply_apply, diagonalTorusWeight_apply,
     SlStd.weight_def, Equiv.eq_symm_apply]
 
-/-- **The action of coordinate permutations on the characters of the diagonal torus of
-`SL_{r+1}`.** A permutation acts on the character lattice, written multiplicatively, through
-the corresponding element of the Weyl group of the diagonal root datum. -/
+/-- *The action of coordinate permutations on the characters of the diagonal torus of
+$`\operatorname{SL}_{r+1}`.* A permutation acts on the character lattice, written multiplicatively,
+through the corresponding element of the Weyl group of the diagonal root datum. -/
 def diagonalPermCharacterAut (r : ℕ) :
     Equiv.Perm (Fin (r + 1)) →* MulAut (Multiplicative (ULift.{u} (Fin r) →₀ ℤ)) :=
   (MulAutMultiplicative (ULift.{u} (Fin r) →₀ ℤ)).symm.toMonoidHom.comp <|
@@ -165,7 +168,7 @@ theorem diagonalPermCharacterAut_weightCharacter (e : Equiv.Perm (Fin (r + 1)))
     diagonalPermMulEquivWeylGroup_smul_diagonalTorusWeight, weightCharacter_def]
 
 /-- Coordinate permutations act faithfully on the characters of the diagonal torus of
-`SL_{r+1}`: a permutation is determined by its action on the standard weights. -/
+$`\operatorname{SL}_{r+1}`: a permutation is determined by its action on the standard weights. -/
 theorem diagonalPermCharacterAut_injective :
     Function.Injective (diagonalPermCharacterAut.{u} r) := by
   intro e f hef
@@ -200,7 +203,7 @@ variable {k : Type v} [CommRing k] [IsCancelMulZero k]
   (hsep : Matrix.SpecialLinearGroup.DiagonalTorusSeparatesCoordinates k (r + 1))
 
 /-- The normalizer quotient of the determinant-one diagonal torus is the Weyl group of the
-root datum of `SL_{r+1}`, whenever the torus separates coordinate lines. -/
+root datum of $`\operatorname{SL}_{r+1}`, whenever the torus separates coordinate lines. -/
 def diagonalNormalizerQuotientMulEquivWeylGroup :
     Subgroup.normalizerQuotient (Matrix.SpecialLinearGroup.diagonalTorus k (r + 1)) ≃*
       (diagonalRootDatum.{u} r).weylGroup := by

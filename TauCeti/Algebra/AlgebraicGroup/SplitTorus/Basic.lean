@@ -9,45 +9,53 @@ public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Basic
 public import TauCeti.Algebra.Category.CommGrpCat.FiniteGeneration
 public import TauCeti.Algebra.Group.FreeAbelianCharacter
 public import Mathlib.RingTheory.Finiteness.Finsupp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The split torus and its functor of points
 
-The split torus on an index type `σ` is the diagonalizable group `D(M)` of the free abelian
-group `M = Multiplicative (σ →₀ ℤ)`; its character lattice is `σ →₀ ℤ`, the free `ℤ`-module on
-`σ`. Concretely it is `Spec R[Multiplicative (σ →₀ ℤ)]`, and for `σ = Fin n` it is the rank-`n`
-split torus `𝔾ₘⁿ`.
+The split torus on an index type $`\sigma` is the diagonalizable group $`D(M)` of the free abelian
+group {forward_lean}`M = Multiplicative (σ →₀ ℤ)`; its character lattice is {forward_lean}`σ →₀ ℤ`,
+the free $`\mathbb{Z}`-module on $`\sigma`. Concretely it is
+$`\operatorname{Spec} R[\operatorname{Multiplicative}(\sigma \to_0 \mathbb{Z})]`, and for
+{forward_lean}`σ = Fin n` it is the rank-$`n` split torus $`\mathbb{G}_m^n`.
 
-This file computes its functor of points: for every commutative `R`-algebra `A`, the convolution
-group of `R`-algebra homomorphisms `R[Multiplicative (σ →₀ ℤ)] →ₐ[R] A` is the product group
-`σ → Aˣ` (with `Fin n → Aˣ = (Aˣ)ⁿ` in the finite-rank case), under pointwise multiplication.
-The equivalence sends a point to its values on the standard characters `ofAdd (single i 1)`,
-equivalently the basis monomials `single (ofAdd (single i 1)) 1`.
+This file computes its functor of points: for every commutative $`R`-algebra $`A`, the convolution
+group of $`R`-algebra homomorphisms from
+$`R[\operatorname{Multiplicative}(\sigma \to_0 \mathbb{Z})]` to $`A` is the product group
+$`\sigma \to A^x` (with $`\operatorname{Fin}(n) \to A^x = (A^x)^n` in the finite-rank case), under
+pointwise multiplication. The equivalence sends a point to its values on the standard characters
+$`\operatorname{ofAdd}(\operatorname{single}(i, 1))`, equivalently the basis monomials
+$`\operatorname{single}(\operatorname{ofAdd}(\operatorname{single}(i, 1)), 1)`.
 
 This combines two existing pieces: the diagonalizable-group points calculation
-`TauCeti.DiagonalizableGroup.pointsMulEquiv`, computing the points of `D(M)` as the character
-group `M →* Aˣ`, and the free-abelian-group universal property
-`TauCeti.freeAbelianCharEquiv`, identifying characters of `Multiplicative (σ →₀ ℤ)` with
-families `σ → Aˣ`.
+{name}`TauCeti.DiagonalizableGroup.pointsMulEquiv`, computing the points of $`D(M)` as the character
+group of monoid homomorphisms from $`M` to $`A^x`, and the free-abelian-group universal property
+{name}`TauCeti.freeAbelianCharEquiv`, identifying characters of
+{forward_lean}`Multiplicative (σ →₀ ℤ)` with families $`\sigma \to A^x`.
 
 ## Main definitions
 
-* `TauCeti.SplitTorus.characterGroup`: the finitely generated character group of a finite-rank
-  split torus.
-* `TauCeti.SplitTorus.pointsMulEquiv`: the multiplicative equivalence from the convolution
-  group of `A`-points of the rank-`σ` split torus to `σ → Aˣ`.
-* `TauCeti.SplitTorus.pointsMulEquiv_eq_freeAbelianCharEquiv`: this equivalence factors through
-  the free-abelian character equivalence.
-* `TauCeti.SplitTorus.pointsMulEquiv_apply_coe`: a point is sent to its values on the standard
-  generators `single (ofAdd (single i 1)) 1`.
-* `TauCeti.SplitTorus.pointsMulEquiv_mapValue`: the points equivalence is natural in the value
-  algebra.
+* {forward}`TauCeti.SplitTorus.characterGroup`: the finitely generated character group of a
+  finite-rank split torus.
+* {forward}`TauCeti.SplitTorus.pointsMulEquiv`: the multiplicative equivalence from the convolution
+  group of $`A`-points of the rank-$`\sigma` split torus to $`\sigma \to A^x`.
+* {forward}`TauCeti.SplitTorus.pointsMulEquiv_eq_freeAbelianCharEquiv`: this equivalence factors
+  through the free-abelian character equivalence.
+* {forward}`TauCeti.SplitTorus.pointsMulEquiv_apply_coe`: a point is sent to its values on the
+  standard generators
+  $`\operatorname{single}(\operatorname{ofAdd}(\operatorname{single}(i, 1)), 1)`.
+* {forward}`TauCeti.SplitTorus.pointsMulEquiv_mapValue`: the points equivalence is natural in the
+  value algebra.
 
 ## References
 
 The diagonalizable-group points calculation is Tau Ceti's
-`DiagonalizableGroup.pointsMulEquiv`; the free-abelian-group character identification is
-`TauCeti.freeAbelianCharEquiv`, which reuses Mathlib's `Finsupp.liftAddHom` and `zmultiplesHom`.
+{name (full := TauCeti.DiagonalizableGroup.pointsMulEquiv)}`DiagonalizableGroup.pointsMulEquiv`; the
+free-abelian-group character identification is {name}`TauCeti.freeAbelianCharEquiv`, which reuses
+Mathlib's {name}`Finsupp.liftAddHom` and {name}`zmultiplesHom`.
 -/
 
 public section
@@ -70,13 +78,16 @@ instance instFGMultiplicativeFinsuppInt {sigma : Type u} [Finite sigma] :
     (Module.Finite.iff_addGroup_fg.mp
       (inferInstance : Module.Finite ℤ (sigma →₀ ℤ)))
 
-/-- The finitely generated character group of the split torus indexed by `sigma`. -/
+/-- The finitely generated character group of the split torus indexed by {lean}`sigma`. -/
 noncomputable abbrev characterGroup (sigma : Type u) [Finite sigma] : FGCommGrpCat.{u} :=
   FGCommGrpCat.of (Multiplicative (sigma →₀ ℤ))
 
-/-- The functor of points of the rank-`σ` split torus `D(Multiplicative (σ →₀ ℤ))`: for every
-commutative `R`-algebra `A`, the convolution group of `R`-algebra maps out of
-`R[Multiplicative (σ →₀ ℤ)]` is the product group `σ → Aˣ`, under pointwise multiplication. -/
+/-- The functor of points of the rank-{lean}`σ` split torus
+$`D(\operatorname{Multiplicative}(\sigma \to_0 \mathbb{Z}))`: for every commutative
+{lean}`R`-algebra {lean}`A`, the convolution group of {lean}`R`-algebra maps out of
+{lean}`MonoidAlgebra R (Multiplicative (σ →₀ ℤ))` is the product group $`\sigma \to A^x`, under
+pointwise multiplication.
+-/
 noncomputable def pointsMulEquiv :
     WithConv (MonoidAlgebra R (Multiplicative (σ →₀ ℤ)) →ₐ[R] A) ≃* (σ → Aˣ) :=
   DiagonalizableGroup.pointsMulEquiv.trans freeAbelianCharEquiv
@@ -89,8 +100,9 @@ theorem pointsMulEquiv_eq_freeAbelianCharEquiv
       freeAbelianCharEquiv (DiagonalizableGroup.pointsMulEquiv f) := by
   rw [pointsMulEquiv, MulEquiv.trans_apply]
 
-/-- The points equivalence reads off the value of a point on the `i`-th standard generator
-`single (ofAdd (single i 1)) 1` of `R[Multiplicative (σ →₀ ℤ)]`. -/
+/-- The points equivalence reads off the value of a point on the {lean}`i`-th standard generator
+$`\operatorname{single}(\operatorname{ofAdd}(\operatorname{single}(i, 1)), 1)` of
+{lean}`MonoidAlgebra R (Multiplicative (σ →₀ ℤ))`. -/
 @[simp]
 theorem pointsMulEquiv_apply_coe
     (f : WithConv (MonoidAlgebra R (Multiplicative (σ →₀ ℤ)) →ₐ[R] A)) (i : σ) :
@@ -99,16 +111,16 @@ theorem pointsMulEquiv_apply_coe
   rw [pointsMulEquiv, MulEquiv.trans_apply, freeAbelianCharEquiv_apply,
     DiagonalizableGroup.pointsMulEquiv_apply, DiagonalizableGroup.charOfPoint_apply_coe]
 
-/-- The inverse points equivalence sends a family `c : σ → Aˣ` to the point extending the
-character of `Multiplicative (σ →₀ ℤ)` determined by `c`. -/
+/-- The inverse points equivalence sends a family $`c : \sigma \to A^x` to the point extending the
+character of {lean}`Multiplicative (σ →₀ ℤ)` determined by {lean}`c`. -/
 @[simp]
 theorem pointsMulEquiv_symm_apply (c : σ → Aˣ) :
     (pointsMulEquiv (R := R) (A := A)).symm c =
       toConv (DiagonalizableGroup.point (freeAbelianCharEquiv.symm c)) := by
   rw [pointsMulEquiv, MulEquiv.symm_trans_apply, DiagonalizableGroup.pointsMulEquiv_symm_apply]
 
-/-- The inverse points equivalence sends a coordinate family to the point taking the `i`-th
-standard generator to the `i`-th coordinate. -/
+/-- The inverse points equivalence sends a coordinate family to the point taking the {lean}`i`-th
+standard generator to the {lean}`i`-th coordinate. -/
 theorem pointsMulEquiv_symm_apply_single (c : σ → Aˣ) (i : σ) :
     ((pointsMulEquiv (R := R) (A := A)).symm c).ofConv
         (MonoidAlgebra.single (Multiplicative.ofAdd (Finsupp.single i 1)) 1) =
@@ -119,7 +131,7 @@ theorem pointsMulEquiv_symm_apply_single (c : σ → Aˣ) (i : σ) :
 variable {B : Type*} [CommSemiring B] [Algebra R B]
 
 /-- The split-torus points equivalence is natural in the value algebra: post-composing a point
-with an `R`-algebra map `φ : A →ₐ[R] B` sends each coordinate through the induced map on
+with an {lean}`R`-algebra map {lean}`φ : A →ₐ[R] B` sends each coordinate through the induced map on
 units. -/
 theorem pointsMulEquiv_mapValue (φ : A →ₐ[R] B)
     (f : WithConv (MonoidAlgebra R (Multiplicative (σ →₀ ℤ)) →ₐ[R] A)) (i : σ) :

@@ -12,6 +12,9 @@ public import TauCeti.AlgebraicGeometry.AffineGroupScheme.GeometricallyReduced
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.Smooth
 import Mathlib.Algebra.Field.ULift
 import TauCeti.Algebra.AlgebraicGroup.GeometricallyReduced.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness and geometric reducedness of affine groups
@@ -21,7 +24,7 @@ smooth. Conversely, a smooth algebra over a field remains smooth, and hence redu
 field extension. Transporting both directions through Tau Ceti's affine Hopf/group-scheme
 dictionary gives the coordinate criterion
 
-```text
+```
 finite type + commutative Hopf algebra: geometrically reduced ⇔ smooth.
 ```
 
@@ -30,22 +33,23 @@ reducedness nor smoothness is built into the category of commutative Hopf algebr
 
 ## Main declarations
 
-* `TauCeti.isReduced_of_smoothCommHopfAlgProperty`: a smooth commutative Hopf algebra over a
-  reduced ring, in particular over a field, is reduced.
-* `TauCeti.smoothCommHopfAlgProperty_of_geometricallyReduced`: a finite-type geometrically
+* {forward}`TauCeti.isReduced_of_smoothCommHopfAlgProperty`: a smooth commutative Hopf algebra over
+  a reduced ring, in particular over a field, is reduced.
+* {forward}`TauCeti.smoothCommHopfAlgProperty_of_geometricallyReduced`: a finite-type geometrically
   reduced commutative Hopf algebra over a field is smooth.
-* `TauCeti.geometricallyReducedCommHopfAlgProperty_of_smooth`: a smooth commutative Hopf algebra
-  over a field is geometrically reduced.
-* `TauCeti.smoothCommHopfAlgProperty_iff_geometricallyReduced`: the finite-type equivalence.
-* `AlgHom.smoothCommHopfAlgProperty_of_injective`: smoothness descends to a finite-type
+* {forward}`TauCeti.geometricallyReducedCommHopfAlgProperty_of_smooth`: a smooth commutative Hopf
+  algebra over a field is geometrically reduced.
+* {forward}`TauCeti.smoothCommHopfAlgProperty_iff_geometricallyReduced`: the finite-type
+  equivalence.
+* {forward}`AlgHom.smoothCommHopfAlgProperty_of_injective`: smoothness descends to a finite-type
   commutative Hopf algebra along an injective homomorphism into a smooth algebra.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 1.26 and Corollary 1.27.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 1.26 and Corollary 1.27.
 
-The forward implication uses Mathlib's `AlgebraicGeometry.smooth_of_grpObj`; the reverse
-uses `TauCeti.isReduced_of_smooth` after arbitrary field extension.
+The forward implication uses Mathlib's {name}`AlgebraicGeometry.smooth_of_grpObj`; the reverse
+uses {name}`TauCeti.isReduced_of_smooth` after arbitrary field extension.
 -/
 
 public section
@@ -70,11 +74,11 @@ theorem isReduced_of_smoothCommHopfAlgProperty
   let _ : Algebra.Smooth R H := (smoothCommHopfAlgProperty_iff H).mp hH
   isReduced_of_smooth R H
 
-/-- **A smooth commutative Hopf algebra over a field is geometrically reduced.**
+/-- *A smooth commutative Hopf algebra over a field is geometrically reduced.*
 
 Smoothness is preserved by extension of the ground field. The resulting tensor product is
-reduced by `TauCeti.isReduced_of_smooth`; commuting the tensor factors puts the result
-in the orientation used by `geometricallyReducedCommHopfAlgProperty`. -/
+reduced by {name}`TauCeti.isReduced_of_smooth`; commuting the tensor factors puts the result
+in the orientation used by {name}`geometricallyReducedCommHopfAlgProperty`. -/
 theorem geometricallyReducedCommHopfAlgProperty_of_smooth
     (k : Type u) [Field k] (H : CommHopfAlgCat.{v} k)
     (hH : smoothCommHopfAlgProperty k H) :
@@ -87,7 +91,7 @@ theorem geometricallyReducedCommHopfAlgProperty_of_smooth
   exact isReduced_of_injective (Algebra.TensorProduct.comm k H K).toRingHom
     (Algebra.TensorProduct.comm k H K).injective
 
-/-- **A finite-type geometrically reduced commutative Hopf algebra over a field is smooth.**
+/-- *A finite-type geometrically reduced commutative Hopf algebra over a field is smooth.*
 -/
 theorem smoothCommHopfAlgProperty_of_geometricallyReduced
     (k : Type u) [Field k] (H : CommHopfAlgCat.{v} k)

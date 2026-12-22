@@ -14,6 +14,8 @@ import TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.Semisimple
 import TauCeti.Algebra.AlgebraicGroup.Connected.Finite
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
 
+set_option doc.verso true
+
 /-!
 # Semisimplicity and finiteness of the center
 
@@ -22,16 +24,17 @@ and only if it is reductive and its scheme-theoretic center is finite. In partic
 criterion distinguishes the semisimple part of reductive structure theory from central
 torus factors. No splitting or algebraic-closedness assumption is imposed on the field.
 
-For the converse, the geometric solvable radical of a reductive group is central. If the
-center is finite, the radical is finite as well; being smooth and connected, it is trivial.
-The proof uses the centrality theorem in `Solvable.Radical.Reductive` and the finite connected
-reduced group theorem in `Connected.Finite`. The forward implication is the finite-center
-theorem in `Semisimple.Center.Finite`.
+For the converse, the geometric solvable radical of a reductive group is central. If the center is
+finite, the radical is finite as well; being smooth and connected, it is trivial. The proof uses the
+centrality theorem in {module}`TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.Reductive` and the
+finite connected reduced group theorem in {module}`TauCeti.Algebra.AlgebraicGroup.Connected.Finite`.
+The forward implication is the finite-center theorem in
+{module}`TauCeti.Algebra.AlgebraicGroup.Semisimple.Center.Finite`.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, §14.2.
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 19 and 21.
+* A. Borel, _Linear Algebraic Groups_, §14.2.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 19 and 21.
 -/
 
 public section

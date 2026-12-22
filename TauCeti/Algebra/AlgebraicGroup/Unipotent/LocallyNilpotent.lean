@@ -14,55 +14,65 @@ import TauCeti.Algebra.Coalgebra.Comodule.Convolution.BaseChange
 import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.BaseChange
 import TauCeti.Algebra.Coalgebra.Subcomodule.Finite
 import TauCeti.Algebra.Coalgebra.Subcomodule.Induced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally nilpotent actions of a unipotent group
 
-Let `G` be a unipotent affine group over a field `k`, with coordinate Hopf algebra `H`
-(`TauCeti.unipotentCommHopfAlgProperty`: every nonzero representation has a nonzero fixed vector).
-A linear functional `f` on `H` acts on every representation `M` of `G` by contracting the
-coaction (`TauCeti.Comodule.convolutionAction`). If `f` vanishes at `1`, this action is locally
-nilpotent: every vector of `M` lies in a finite-dimensional subrepresentation, which has a basis
-with upper-unitriangular coefficient matrix, and there `f` acts by a strictly upper-triangular
-matrix.
+Let $`G` be a unipotent affine group over a field $`k`, with coordinate Hopf algebra $`H`
+({name}`TauCeti.unipotentCommHopfAlgProperty`: every nonzero representation has a nonzero fixed
+vector). A linear functional $`f` on $`H` acts on every representation $`M` of $`G` by contracting
+the coaction ({name}`TauCeti.Comodule.convolutionAction`). If $`f` vanishes at $`1`, this action is
+locally nilpotent: every vector of $`M` lies in a finite-dimensional subrepresentation, which has a
+basis with upper-unitriangular coefficient matrix, and there $`f` acts by a strictly
+upper-triangular matrix.
 
-Two kinds of functionals vanish at `1`.
+Two kinds of functionals vanish at $`1`.
 
-* A tangent vector `d` at the identity. Its action on the regular representation is its
-  left-invariant vector field, which is therefore a locally nilpotent derivation of `H`.
-* The difference `g - ε` of a rational point `g` and the identity point. So right translation by
-  `g` is a locally unipotent automorphism of `H`.
+* A tangent vector $`d` at the identity. Its action on the regular representation is its
+  left-invariant vector field, which is therefore a locally nilpotent derivation of $`H`.
+* The difference $`g - \varepsilon` of a rational point $`g` and the identity point. So right
+  translation by $`g` is a locally unipotent automorphism of $`H`.
 
-The same holds for points and tangent vectors with values in any commutative `k`-algebra `A`,
-that is, for the base change `G_A` with coordinate ring `A ⊗[k] H` over `A`, although `A` need not
-be a field. An `A`-linear functional on `A ⊗[k] H` vanishing at `1` acts locally nilpotently on
-`A ⊗[k] M` for every representation `M` of `G`: a basis of a finite-dimensional subrepresentation
-with upper-unitriangular coefficient matrix stays such a basis after extension of scalars. Hence
-every left-invariant vector field of `G_A` is locally nilpotent, and every `A`-point of `G` is
-locally unipotent. The statement over `k` is the case `A = k`, read through `k ⊗[k] M ≃ M`.
+The same holds for points and tangent vectors with values in any commutative $`k`-algebra $`A`, that
+is, for the base change $`G_A` with coordinate ring $`A \otimes_{k} H` over $`A`, although $`A` need
+not be a field. An $`A`-linear functional on $`A \otimes_{k} H` vanishing at $`1` acts locally
+nilpotently on $`A \otimes_{k} M` for every representation $`M` of $`G`: a basis of a
+finite-dimensional subrepresentation with upper-unitriangular coefficient matrix stays such a basis
+after extension of scalars. Hence every left-invariant vector field of $`G_A` is locally nilpotent,
+and every $`A`-point of $`G` is locally unipotent. The statement over $`k` is the case $`A = k`,
+read through $`k \otimes_{k} M \simeq M`.
 
-These statements hold in every characteristic, and `G` need not be reduced, connected or of
-finite type. In characteristic zero they supply the local-nilpotence hypothesis of the polynomial
-exponential `TauCeti.Bialgebra.expPoint` of a tangent vector and the local-unipotence hypothesis
-of the logarithm `TauCeti.HopfAlgebra.logPoint` of a point.
+These statements hold in every characteristic, and $`G` need not be reduced, connected or of finite
+type. In characteristic zero they supply the local-nilpotence hypothesis of the polynomial
+exponential
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Tangent.Exponential.Basic")}`TauCeti.Bialgebra.expPoint`
+of a tangent vector and the local-unipotence hypothesis of the logarithm
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Tangent.Exponential.Logarithm")}`TauCeti.HopfAlgebra.logPoint`
+of a point.
 
 ## Main declarations
 
-* `TauCeti.unipotentCommHopfAlgProperty.exists_pow_convolutionAction_apply_eq_zero`: a functional
-  vanishing at `1` acts locally nilpotently on every representation of a unipotent group.
-* `TauCeti.unipotentCommHopfAlgProperty.exists_iterate_leftInvariantDerivation_eq_zero`: the
-  left-invariant vector fields of a unipotent group are locally nilpotent.
-* `TauCeti.unipotentCommHopfAlgProperty.exists_pow_rightTranslationAlgHom_sub_one_apply_eq_zero`:
+* {forward}`TauCeti.unipotentCommHopfAlgProperty.exists_pow_convolutionAction_apply_eq_zero`: a
+  functional vanishing at $`1` acts locally nilpotently on every representation of a unipotent
+  group.
+* {forward}`TauCeti.unipotentCommHopfAlgProperty.exists_iterate_leftInvariantDerivation_eq_zero`:
+  the left-invariant vector fields of a unipotent group are locally nilpotent.
+* {forward}`TauCeti.unipotentCommHopfAlgProperty.exists_pow_rightTranslationAlgHom_sub_one_apply_eq_zero`:
   the rational points of a unipotent group are locally unipotent.
-* `TauCeti.unipotentCommHopfAlgProperty.exists_pow_convolutionAction_baseChange_apply_eq_zero`,
-  `exists_iterate_leftInvariantDerivation_baseChange_eq_zero` and
-  `exists_pow_rightTranslationAlgHom_baseChange_sub_one_apply_eq_zero` in the same namespace: the
-  three statements for the base change of a unipotent group to a commutative algebra.
+* {forward}`TauCeti.unipotentCommHopfAlgProperty.exists_pow_convolutionAction_baseChange_apply_eq_zero`,
+  {forward (full := TauCeti.unipotentCommHopfAlgProperty.exists_iterate_leftInvariantDerivation_baseChange_eq_zero)}`exists_iterate_leftInvariantDerivation_baseChange_eq_zero`
+  and
+  {forward (full := TauCeti.unipotentCommHopfAlgProperty.exists_pow_rightTranslationAlgHom_baseChange_sub_one_apply_eq_zero)}`exists_pow_rightTranslationAlgHom_baseChange_sub_one_apply_eq_zero`
+  in the same namespace: the three statements for the base change of a unipotent group to a
+  commutative algebra.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 14.3 and §14.d.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §§15 and 17.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 14.3 and §14.d.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §§15 and 17.
 -/
 
 public section
@@ -85,10 +95,10 @@ section Representation
 
 variable {M : Type w} [AddCommGroup M] [Module k M] [Comodule k H M]
 
-/-- **Functionals vanishing at `1` act locally nilpotently after extension of scalars.** Let `M`
-be a representation of a unipotent group over a field `k` and `A` a commutative `k`-algebra.
-Every vector of `A ⊗[k] M` is killed by a power of the action of an `A`-linear functional `f` on
-`A ⊗[k] H` with `f 1 = 0`. -/
+/-- *Functionals vanishing at $`1` act locally nilpotently after extension of scalars.* Let
+{lean}`M` be a representation of a unipotent group over a field {lean}`k` and {lean}`A` a
+commutative {lean}`k`-algebra. Every vector of $`A \otimes_{k} M` is killed by a power of the action
+of an {lean}`A`-linear functional {lean}`f` on $`A \otimes_{k} H` with {lean}`f 1 = 0`. -/
 theorem exists_pow_convolutionAction_baseChange_apply_eq_zero (A : Type x) [CommRing A]
     [Algebra k A] {f : WithConv (A ⊗[k] H →ₗ[A] A)} (hf : f.ofConv 1 = 0) (x : A ⊗[k] M) :
     letI := Comodule.baseChange (R := k) (H := H) (M := M) A
@@ -119,9 +129,9 @@ theorem exists_pow_convolutionAction_baseChange_apply_eq_zero (A : Type x) [Comm
     rw [map_pow, map_pow, hn] at h
     simpa using h
 
-/-- **Functionals vanishing at `1` act locally nilpotently on the representations of a unipotent
-group.** Every vector of a representation of a unipotent group is killed by a power of the action
-of a linear functional `f` on the coordinate ring with `f 1 = 0`. -/
+/-- *Functionals vanishing at $`1` act locally nilpotently on the representations of a unipotent
+group.* Every vector of a representation of a unipotent group is killed by a power of the action
+of a linear functional {lean}`f` on the coordinate ring with {lean}`f 1 = 0`. -/
 theorem exists_pow_convolutionAction_apply_eq_zero {f : WithConv (H →ₗ[k] k)}
     (hf : f.ofConv 1 = 0) (m : M) :
     ∃ n : ℕ, (convolutionAction (R := k) (C := H) (M := M) f ^ n) m = 0 := by
@@ -136,9 +146,9 @@ theorem exists_pow_convolutionAction_apply_eq_zero {f : WithConv (H →ₗ[k] k)
 
 end Representation
 
-/-- **The left-invariant vector fields of a unipotent group are locally nilpotent.** For every
-tangent vector `d` at the identity of a unipotent group, every function on the group is killed by
-a power of the left-invariant derivation of `d`. The characteristic is arbitrary, and the group
+/-- *The left-invariant vector fields of a unipotent group are locally nilpotent.* For every tangent
+vector {lean}`d` at the identity of a unipotent group, every function on the group is killed by a
+power of the left-invariant derivation of {lean}`d`. The characteristic is arbitrary, and the group
 need not be reduced or of finite type. -/
 theorem exists_iterate_leftInvariantDerivation_eq_zero
     (d : Derivation k H (Bialgebra.CounitAlgebra k H k)) (h : H) :
@@ -146,9 +156,9 @@ theorem exists_iterate_leftInvariantDerivation_eq_zero
   Bialgebra.exists_iterate_leftInvariantDerivation_eq_zero_of_convolutionAction
     (fun _ hf ↦ exists_pow_convolutionAction_apply_eq_zero hH hf) d h
 
-/-- **The rational points of a unipotent group are locally unipotent.** Right translation by a
-rational point `g` of a unipotent group is a locally unipotent automorphism of the coordinate
-ring: every function is killed by a power of `ρ_g - 1`. The characteristic is arbitrary, and the
+/-- *The rational points of a unipotent group are locally unipotent.* Right translation by a
+rational point {lean}`g` of a unipotent group is a locally unipotent automorphism of the coordinate
+ring: every function is killed by a power of $`\rho_g - 1`. The characteristic is arbitrary, and the
 group need not be reduced or of finite type. -/
 theorem exists_pow_rightTranslationAlgHom_sub_one_apply_eq_zero (g : WithConv (H →ₐ[k] k))
     (x : H) :
@@ -160,29 +170,31 @@ section BaseChange
 
 variable (A : Type x) [CommRing A] [Algebra k A]
 
-/-- Over a commutative algebra `A` over the base field of a unipotent group with coordinate ring
-`H`, the `A`-linear functionals on `A ⊗[k] H` vanishing at `1` act locally nilpotently on the
-regular representation of `A ⊗[k] H`. -/
+/-- Over a commutative algebra {lean}`A` over the base field of a unipotent group with coordinate
+ring {lean}`H`, the {lean}`A`-linear functionals on $`A \otimes_{k} H` vanishing at $`1` act locally
+nilpotently on the regular representation of $`A \otimes_{k} H`. -/
 private theorem exists_pow_convolutionAction_baseChange_self_apply_eq_zero
     {f : WithConv (A ⊗[k] H →ₗ[A] A)} (hf : f.ofConv 1 = 0) (x : A ⊗[k] H) :
     ∃ n : ℕ, (convolutionAction (R := A) (C := A ⊗[k] H) (M := A ⊗[k] H) f ^ n) x = 0 := by
   have h := exists_pow_convolutionAction_baseChange_apply_eq_zero hH (M := H) A hf x
   rwa [Comodule.baseChange_self] at h
 
-/-- **The left-invariant vector fields of a base change of a unipotent group are locally
-nilpotent.** Let `G` be a unipotent group over a field `k`, with coordinate ring `H`, and `A` a
-commutative `k`-algebra. For every tangent vector `d` at the identity of the base change `G_A`,
-every element of `A ⊗[k] H` is killed by a power of the left-invariant derivation of `d`. -/
+/-- *The left-invariant vector fields of a base change of a unipotent group are locally nilpotent.*
+Let $`G` be a unipotent group over a field {lean}`k`, with coordinate ring {lean}`H`, and {lean}`A`
+a commutative {lean}`k`-algebra. For every tangent vector {lean}`d` at the identity of the base
+change $`G_A`, every element of $`A \otimes_{k} H` is killed by a power of the left-invariant
+derivation of {lean}`d`. -/
 theorem exists_iterate_leftInvariantDerivation_baseChange_eq_zero
     (d : Derivation A (A ⊗[k] H) (Bialgebra.CounitAlgebra A (A ⊗[k] H) A)) (x : A ⊗[k] H) :
     ∃ n, (Bialgebra.leftInvariantDerivation d)^[n] x = 0 :=
   Bialgebra.exists_iterate_leftInvariantDerivation_eq_zero_of_convolutionAction
     (fun _ hf ↦ exists_pow_convolutionAction_baseChange_self_apply_eq_zero hH A hf) d x
 
-/-- **The points of a unipotent group in any commutative algebra are locally unipotent.** Let `G`
-be a unipotent group over a field `k`, with coordinate ring `H`, and `A` a commutative
-`k`-algebra. Right translation by an `A`-point `g` of the base change `G_A` is a locally
-unipotent automorphism of `A ⊗[k] H`: every element is killed by a power of `ρ_g - 1`. -/
+/-- *The points of a unipotent group in any commutative algebra are locally unipotent.* Let $`G` be
+a unipotent group over a field {lean}`k`, with coordinate ring {lean}`H`, and {lean}`A` a
+commutative {lean}`k`-algebra. Right translation by an {lean}`A`-point {lean}`g` of the base change
+$`G_A` is a locally unipotent automorphism of $`A \otimes_{k} H`: every element is killed by a power
+of $`\rho_g - 1`. -/
 theorem exists_pow_rightTranslationAlgHom_baseChange_sub_one_apply_eq_zero
     (g : WithConv (A ⊗[k] H →ₐ[A] A)) (x : A ⊗[k] H) :
     ∃ n : ℕ,

@@ -12,6 +12,8 @@ import TauCeti.FieldTheory.PurelyInseparable.BaseChange
 import TauCeti.RingTheory.Flat.Amitsur.Basic
 import TauCeti.RingTheory.Idempotents.Connected.Spectrum
 
+set_option doc.verso true
+
 /-!
 # Purely inseparable descent of split bialgebras
 
@@ -23,12 +25,12 @@ extension is already split.
 
 The two pullbacks of a character to the tensor square agree by connected-spectrum
 rigidity: the tensor square is a local ring
-(`TauCeti.IsPurelyInseparable.isLocalRing_tensorProduct`). Exactness of the Amitsur complex
-(`Module.FaithfullyFlat.exact_mk_one_lTensor_sub_mk_one`) then descends its coefficients.
+({name}`TauCeti.IsPurelyInseparable.isLocalRing_tensorProduct`). Exactness of the Amitsur complex
+({name}`Module.FaithfullyFlat.exact_mk_one_lTensor_sub_mk_one`) then descends its coefficients.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.18 and Corollary 12.20.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.18 and Corollary 12.20.
 -/
 
 public section

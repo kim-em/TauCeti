@@ -11,44 +11,57 @@ public import Mathlib.LinearAlgebra.Dual.Basis
 public import Mathlib.LinearAlgebra.TensorProduct.Basis
 public import Mathlib.RingTheory.Bialgebra.Basic
 import TauCeti.LinearAlgebra.BilinearForm.BasisToDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive self-adjoint Hopf algebras
 
-A *positive self-adjoint Hopf algebra* (PSH-algebra) in the sense of Zelevinsky is a connected
-graded bialgebra `H` over `ℤ` together with a homogeneous `ℤ`-basis `Ω` such that
+A _positive self-adjoint Hopf algebra_ (PSH-algebra) in the sense of Zelevinsky is a connected
+graded bialgebra $`H` over $`\mathbb{Z}` together with a homogeneous $`\mathbb{Z}`-basis $`\Omega`
+such that
 
-* the structure constants `c(α, β, γ)` of `basis α * basis β` along `basis γ` are nonnegative;
+* the structure constants $`c(\alpha, \beta, \gamma)` of
+  $`\operatorname{basis}(\alpha) \cdot \operatorname{basis}(\beta)` along
+  $`\operatorname{basis}(\gamma)` are nonnegative;
 * the comultiplication is adjoint to the multiplication with respect to the bilinear form making
-  `Ω` orthonormal: the coefficient of `basis α ⊗ basis β` in `Δ (basis γ)` is `c(α, β, γ)`.
+  $`\Omega` orthonormal: the coefficient of
+  $`\operatorname{basis}(\alpha) \otimes \operatorname{basis}(\beta)` in
+  $`\Delta(\operatorname{basis}(\gamma))` is $`c(\alpha, \beta, \gamma)`.
 
-We work with Mathlib's `Bialgebra ℤ H` over a `Semiring H`, so that the `ℤ`-module structure is
-the one coming from `Algebra ℤ H`, and record the grading by a degree function on the basis with
-finite homogeneous layers.
+We work with Mathlib's $`\mathbb{Z}`-bialgebra structure on $`H` over a {forward_lean}`Semiring H`,
+so that the $`\mathbb{Z}`-module structure is the one coming from `Algebra ℤ H`, and record the
+grading by a degree function on the basis with finite homogeneous layers.
 
-This file sets up the structure, the orthonormal form `PSHAlgebra.inner` on `H` and its
-counterpart `PSHAlgebra.tensorInner` on `H ⊗[ℤ] H`, and the self-adjointness identity
-`⟪x * y, z⟫ = ⟪x ⊗ y, Δ z⟫`. It then proves Zelevinsky's observation that a PSH-algebra is
-automatically commutative and cocommutative. The argument only uses connectedness, homogeneity
-and self-adjointness: by induction on `deg α + deg β`, the elements `basis α * basis β` and
-`basis β * basis α` pair identically against every product of two positive-degree basis
-elements, because `Δ` is multiplicative and products of lower total degree already commute; as
-both elements are themselves such products, the form is positive definite, and so they are equal.
+This file sets up the structure, the orthonormal form
+{forward (full := TauCeti.PSHAlgebra.inner)}`PSHAlgebra.inner` on $`H` and its counterpart
+{forward (full := TauCeti.PSHAlgebra.tensorInner)}`PSHAlgebra.tensorInner` on
+$`H \otimes_{\mathbb{Z}} H`, and the self-adjointness identity
+$`\langle x y, z \rangle = \langle x \otimes y, \Delta(z) \rangle`. It then proves Zelevinsky's
+observation that a PSH-algebra is automatically commutative and cocommutative. The argument only
+uses connectedness, homogeneity and self-adjointness: by induction on $`\deg \alpha + \deg \beta`,
+the elements $`\operatorname{basis}(\alpha) \cdot \operatorname{basis}(\beta)` and
+$`\operatorname{basis}(\beta) \cdot \operatorname{basis}(\alpha)` pair identically against every
+product of two positive-degree basis elements, because $`\Delta` is multiplicative and products of
+lower total degree already commute; as both elements are themselves such products, the form is
+positive definite, and so they are equal.
 
 ## Main declarations
 
-* `TauCeti.PSHAlgebra`: the structure of a PSH-algebra on a `ℤ`-bialgebra.
-* `TauCeti.PSHAlgebra.inner`: the bilinear form making the distinguished basis orthonormal.
-* `TauCeti.PSHAlgebra.inner_mul`: self-adjointness, `⟪x * y, z⟫ = ⟪x ⊗ y, Δ z⟫`.
-* `TauCeti.PSHAlgebra.mul_comm`, `TauCeti.PSHAlgebra.isMulCommutative`: every PSH-algebra is
-  commutative.
-* `TauCeti.PSHAlgebra.isCocomm`: every PSH-algebra is cocommutative.
+* {forward}`TauCeti.PSHAlgebra`: the structure of a PSH-algebra on a $`\mathbb{Z}`-bialgebra.
+* {forward}`TauCeti.PSHAlgebra.inner`: the bilinear form making the distinguished basis orthonormal.
+* {forward}`TauCeti.PSHAlgebra.inner_mul`: self-adjointness,
+  $`\langle x y, z \rangle = \langle x \otimes y, \Delta(z) \rangle`.
+* {forward}`TauCeti.PSHAlgebra.mul_comm`, {forward}`TauCeti.PSHAlgebra.isMulCommutative`: every
+  PSH-algebra is commutative.
+* {forward}`TauCeti.PSHAlgebra.isCocomm`: every PSH-algebra is cocommutative.
 
 ## References
 
-* A. V. Zelevinsky, *Representations of Finite Classical Groups: A Hopf Algebra Approach*,
+* A. V. Zelevinsky, _Representations of Finite Classical Groups: A Hopf Algebra Approach_,
   Lecture Notes in Mathematics 869, Springer, 1981.
-* D. Grinberg and V. Reiner, *Hopf Algebras in Combinatorics*, arXiv:1409.8356, Definition 3.0.1
+* D. Grinberg and V. Reiner, _Hopf Algebras in Combinatorics_, arXiv:1409.8356, Definition 3.0.1
   and §3.1.
 -/
 
@@ -58,31 +71,36 @@ open scoped TensorProduct
 
 namespace TauCeti
 
-/-- A positive self-adjoint Hopf algebra (PSH-algebra) of finite type over `ℤ`: a `Bialgebra ℤ H`
-with a distinguished `ℤ`-basis `basis : Module.Basis Ω ℤ H` and a degree function on `Ω` with
-finite layers, connected (the only basis element of degree `0` is `1`), such that multiplication
-is homogeneous with nonnegative structure constants, and comultiplication has the same structure
-constants as multiplication with respect to the tensor-product basis. -/
+/-- A positive self-adjoint Hopf algebra (PSH-algebra) of finite type over $`\mathbb{Z}`: a
+{lean}`Bialgebra ℤ H` with a distinguished $`\mathbb{Z}`-basis {forward}`TauCeti.PSHAlgebra.basis`
+of type {lean}`Module.Basis Ω ℤ H` and a degree function on {lean}`Ω` with finite layers, connected
+(the only basis element of degree $`0` is $`1`), such that multiplication is homogeneous with
+nonnegative structure constants, and comultiplication has the same structure constants as
+multiplication with respect to the tensor-product basis. -/
 structure PSHAlgebra (H : Type*) (Ω : Type*) [Semiring H] [Bialgebra ℤ H] where
-  /-- The distinguished `ℤ`-basis `Ω` of `H`. -/
+  /-- The distinguished $`\mathbb{Z}`-basis {lean}`Ω` of {lean}`H`. -/
   basis : Module.Basis Ω ℤ H
   /-- The degree of each basis element. -/
   deg : Ω → ℕ
   /-- Finite type: there are finitely many basis elements of each degree. -/
   finite_setOf_deg_eq : ∀ n : ℕ, {α : Ω | deg α = n}.Finite
-  /-- The basis element equal to `1 : H`. -/
+  /-- The basis element equal to $`1 : H`. -/
   one : Ω
-  /-- The basis element `one` is `1 : H`. -/
+  /-- The basis element {name (full := TauCeti.PSHAlgebra.one)}`one` is $`1 : H`. -/
   basis_one : basis one = 1
-  /-- Connectedness: `one` is the only basis element of degree `0`. -/
+  /-- Connectedness: {name (full := TauCeti.PSHAlgebra.one)}`one` is the only basis element of
+  degree $`0`. -/
   eq_one_of_deg_eq_zero : ∀ {α : Ω}, deg α = 0 → α = one
-  /-- Homogeneity of multiplication: `basis α * basis β` lies in degree `deg α + deg β`. -/
+  /-- Homogeneity of multiplication:
+  $`\operatorname{basis}(\alpha) \cdot \operatorname{basis}(\beta)` lies in degree
+  $`\deg \alpha + \deg \beta`. -/
   mul_repr_eq_zero_of_deg_ne : ∀ {α β γ : Ω},
     deg α + deg β ≠ deg γ → basis.repr (basis α * basis β) γ = 0
   /-- Positivity: the structure constants of multiplication are nonnegative. -/
   mul_repr_nonneg : ∀ α β γ : Ω, 0 ≤ basis.repr (basis α * basis β) γ
   /-- Self-adjointness: the structure constants of comultiplication with respect to
-  `basis.tensorProduct basis` agree with those of multiplication. -/
+  {name}`Module.Basis.tensorProduct` of $`\operatorname{basis}` with itself agree with those of
+  multiplication. -/
   comul_repr : ∀ α β γ : Ω,
     (basis.tensorProduct basis).repr (Coalgebra.comul (R := ℤ) (basis γ)) (α, β) =
       basis.repr (basis α * basis β) γ
@@ -93,7 +111,7 @@ variable {H Ω : Type*} [Semiring H] [Bialgebra ℤ H] (P : PSHAlgebra H Ω)
 
 /-! ### Degrees and layers -/
 
-/-- The finite set `Ω_n` of basis elements of degree `n`. -/
+/-- The finite set $`\Omega_n` of basis elements of degree {lean}`n`. -/
 noncomputable def layer (n : ℕ) : Finset Ω :=
   (P.finite_setOf_deg_eq n).toFinset
 
@@ -101,7 +119,7 @@ noncomputable def layer (n : ℕ) : Finset Ω :=
 theorem mem_layer {n : ℕ} {α : Ω} : α ∈ P.layer n ↔ P.deg α = n := by
   simp [layer]
 
-/-- The basis element `1` has degree `0`. This follows from homogeneity of `1 * 1 = 1`. -/
+/-- The basis element $`1` has degree $`0`. This follows from homogeneity of $`1 \cdot 1 = 1`. -/
 @[simp]
 theorem deg_one : P.deg P.one = 0 := by
   by_contra h
@@ -110,7 +128,7 @@ theorem deg_one : P.deg P.one = 0 := by
   rw [P.basis_one, one_mul, ← P.basis_one, Module.Basis.repr_self] at this
   simp at this
 
-/-- Connectedness: a basis element has degree `0` exactly when it is `1`. -/
+/-- Connectedness: a basis element has degree $`0` exactly when it is $`1`. -/
 @[simp]
 theorem deg_eq_zero_iff {α : Ω} : P.deg α = 0 ↔ α = P.one :=
   ⟨P.eq_one_of_deg_eq_zero, fun h => h ▸ P.deg_one⟩
@@ -119,20 +137,21 @@ theorem deg_eq_zero_iff {α : Ω} : P.deg α = 0 ↔ α = P.one :=
 theorem deg_pos_iff {α : Ω} : 0 < P.deg α ↔ α ≠ P.one := by
   rw [Nat.pos_iff_ne_zero, Ne, P.deg_eq_zero_iff]
 
-/-- The coordinates of `1` in the distinguished basis. -/
+/-- The coordinates of $`1` in the distinguished basis. -/
 @[simp]
 theorem repr_one : P.basis.repr 1 = Finsupp.single P.one 1 := by
   rw [← P.basis_one, Module.Basis.repr_self]
 
 /-! ### The orthonormal forms -/
 
-/-- The symmetric bilinear form `⟪x, y⟫` on `H` making `P.basis` orthonormal. -/
+/-- The symmetric bilinear form $`\langle x, y \rangle` on {lean}`H` making {lean}`P.basis`
+orthonormal. -/
 noncomputable def inner : H →ₗ[ℤ] H →ₗ[ℤ] ℤ :=
   letI := Classical.decEq Ω
   P.basis.toDual
 
-/-- The symmetric bilinear form on `H ⊗[ℤ] H` making `P.basis.tensorProduct P.basis`
-orthonormal: the tensor square of `inner`. -/
+/-- The symmetric bilinear form on $`H \otimes_{\mathbb{Z}} H` making
+{lean}`P.basis.tensorProduct P.basis` orthonormal: the tensor square of {name}`inner`. -/
 noncomputable def tensorInner : H ⊗[ℤ] H →ₗ[ℤ] H ⊗[ℤ] H →ₗ[ℤ] ℤ :=
   LinearMap.BilinForm.tmul P.inner P.inner
 
@@ -149,23 +168,26 @@ theorem inner_basis_right (x : H) (α : Ω) : P.inner x (P.basis α) = P.basis.r
   simp only [inner]
   convert P.basis.toDual_apply_left x α
 
-/-- The form `⟪-, -⟫` is symmetric. -/
+/-- The form $`\langle -, - \rangle` is symmetric. -/
 theorem inner_comm (x y : H) : P.inner x y = P.inner y x :=
   letI := Classical.decEq Ω
   P.basis.toDual_comm x y
 
-/-- `⟪x, y⟫` is the dot product of the coordinate vectors of `x` and `y`. -/
+/-- $`\langle x, y \rangle` is the dot product of the coordinate vectors of {lean}`x` and {lean}`y`.
+-/
 theorem inner_apply (x y : H) :
     P.inner x y = (P.basis.repr x).sum fun α c => c * P.basis.repr y α :=
   letI := Classical.decEq Ω
   P.basis.toDual_apply_eq_finsuppSum x y
 
-/-- The form `⟪-, -⟫` is positive semidefinite: `⟪x, x⟫` is a sum of squares. -/
+/-- The form $`\langle -, - \rangle` is positive semidefinite: $`\langle x, x \rangle` is a sum of
+squares. -/
 theorem inner_self_nonneg (x : H) : 0 ≤ P.inner x x :=
   letI := Classical.decEq Ω
   P.basis.posDef_toQuadraticMap_toDual.nonneg x
 
-/-- The form `⟪-, -⟫` is positive definite: `⟪x, x⟫ = 0` only for `x = 0`. -/
+/-- The form $`\langle -, - \rangle` is positive definite: $`\langle x, x \rangle = 0` only for
+$`x = 0`. -/
 @[simp]
 theorem inner_self_eq_zero_iff {x : H} : P.inner x x = 0 ↔ x = 0 :=
   letI := Classical.decEq Ω
@@ -175,21 +197,21 @@ theorem inner_self_eq_zero_iff {x : H} : P.inner x x = 0 ↔ x = 0 :=
 theorem ext_inner_right {x y : H} (h : ∀ z, P.inner x z = P.inner y z) : x = y :=
   P.basis.ext_elem fun α => by simpa using h (P.basis α)
 
-/-- Positivity of the form on the positive cone: if `x` and `y` have nonnegative coordinates and
-share a basis element in their supports, then `⟪x, y⟫ > 0`. -/
+/-- Positivity of the form on the positive cone: if {lean}`x` and {lean}`y` have nonnegative
+coordinates and share a basis element in their supports, then $`\langle x, y \rangle > 0`. -/
 theorem inner_pos {x y : H} (hx : ∀ α, 0 ≤ P.basis.repr x α) (hy : ∀ α, 0 ≤ P.basis.repr y α)
     {α : Ω} (hxα : 0 < P.basis.repr x α) (hyα : 0 < P.basis.repr y α) : 0 < P.inner x y :=
   letI := Classical.decEq Ω
   P.basis.toDual_pos hx hy hxα hyα
 
-/-- The form on `H ⊗[ℤ] H` is the tensor square of the form on `H`. The factors are in the order
-of `Module.Basis.tensorProduct_repr_tmul_apply`. -/
+/-- The form on $`H \otimes_{\mathbb{Z}} H` is the tensor square of the form on {lean}`H`. The
+factors are in the order of {name}`Module.Basis.tensorProduct_repr_tmul_apply`. -/
 @[simp]
 theorem tensorInner_tmul (x y x' y' : H) :
     P.tensorInner (x ⊗ₜ y) (x' ⊗ₜ y') = P.inner y y' * P.inner x x' := by
   rw [tensorInner, LinearMap.BilinForm.tmul, LinearMap.BilinForm.tensorDistrib_tmul, smul_eq_mul]
 
-/-- The form on `H ⊗[ℤ] H` is symmetric. -/
+/-- The form on $`H \otimes_{\mathbb{Z}} H` is symmetric. -/
 theorem tensorInner_comm (w w' : H ⊗[ℤ] H) : P.tensorInner w w' = P.tensorInner w' w := by
   have hP := LinearMap.BilinForm.isSymm_iff.1 (LinearMap.BilinForm.isSymm_def.mpr P.inner_comm)
   rw [tensorInner]
@@ -209,7 +231,8 @@ theorem tensorInner_basis_tmul_right (w : H ⊗[ℤ] H) (α β : Ω) :
     P.tensorInner w (P.basis α ⊗ₜ P.basis β) = (P.basis.tensorProduct P.basis).repr w (α, β) := by
   rw [tensorInner_comm, tensorInner_basis_tmul_left]
 
-/-- Self-adjointness of multiplication and comultiplication: `⟪x * y, z⟫ = ⟪x ⊗ y, Δ z⟫`. -/
+/-- Self-adjointness of multiplication and comultiplication:
+$`\langle x y, z \rangle = \langle x \otimes y, \Delta(z) \rangle`. -/
 theorem inner_mul (x y z : H) :
     P.inner (x * y) z = P.tensorInner (x ⊗ₜ y) (Coalgebra.comul (R := ℤ) z) := by
   have key (α β : Ω) : P.inner (P.basis α * P.basis β) =
@@ -222,8 +245,9 @@ theorem inner_mul (x y z : H) :
 
 /-! ### Commutativity -/
 
-/-- If all products of basis elements of total degree `< N` commute, then `⟪basis γ, x * y⟫` is
-symmetric in `x` and `y` whenever `deg γ < N`. -/
+/-- If all products of basis elements of total degree $`< N` commute, then
+$`\langle \operatorname{basis}(\gamma), x y \rangle` is symmetric in {lean}`x` and {lean}`y`
+whenever $`\deg \gamma < N`. -/
 private theorem inner_basis_mul_comm_of_lt {N : ℕ}
     (ih : ∀ ρ τ : Ω, P.deg ρ + P.deg τ < N → P.basis ρ * P.basis τ = P.basis τ * P.basis ρ)
     {γ : Ω} (hγ : P.deg γ < N) (x y : H) :
@@ -238,8 +262,9 @@ private theorem inner_basis_mul_comm_of_lt {N : ℕ}
     · rw [P.mul_repr_eq_zero_of_deg_ne (by omega), P.mul_repr_eq_zero_of_deg_ne (by omega)]
   exact congr($this x y)
 
-/-- The tensor version of `inner_basis_mul_comm_of_lt`: `⟪basis α ⊗ basis β, X * Y⟫` is
-symmetric in `X, Y ∈ H ⊗ H` when `deg α, deg β < N`. -/
+/-- The tensor version of {name}`inner_basis_mul_comm_of_lt`:
+$`\langle \operatorname{basis}(\alpha) \otimes \operatorname{basis}(\beta), X Y \rangle` is
+symmetric in $`X, Y \in H \otimes H` when $`\deg \alpha, \deg \beta < N`. -/
 private theorem tensorInner_basis_mul_comm_of_lt {N : ℕ}
     (ih : ∀ ρ τ : Ω, P.deg ρ + P.deg τ < N → P.basis ρ * P.basis τ = P.basis τ * P.basis ρ)
     {α β : Ω} (hα : P.deg α < N) (hβ : P.deg β < N) (X Y : H ⊗[ℤ] H) :
@@ -254,8 +279,9 @@ private theorem tensorInner_basis_mul_comm_of_lt {N : ℕ}
       P.inner_basis_mul_comm_of_lt ih hα, P.inner_basis_mul_comm_of_lt ih hβ]
   exact congr($this X Y)
 
-/-- If `x` and `y` pair with themselves and each other in the same way, they are equal: this is
-the positive definiteness of `⟪-, -⟫` applied to `x - y = x + (-1) • y`. -/
+/-- If {lean}`x` and {lean}`y` pair with themselves and each other in the same way, they are equal:
+this is the positive definiteness of $`\langle -, - \rangle` applied to $`x - y = x + (-1) \cdot y`.
+-/
 private theorem eq_of_inner_eq {x y : H} (hx : P.inner x x = P.inner y x)
     (hy : P.inner x y = P.inner y y) : x = y := by
   have hz : P.inner (x + (-1 : ℤ) • y) (x + (-1 : ℤ) • y) = 0 := by
@@ -289,18 +315,18 @@ private theorem basis_mul_comm (α β : Ω) : P.basis α * P.basis β = P.basis 
   · rw [pair α β (by omega) (by omega), P.inner_comm]
   · rw [P.inner_comm, pair β α (by omega) (by omega), P.inner_comm (P.basis β * P.basis α)]
 
-/-- **Zelevinsky**: multiplication in a PSH-algebra is commutative. Only connectedness,
+/-- *Zelevinsky*: multiplication in a PSH-algebra is commutative. Only connectedness,
 homogeneity and self-adjointness are used, not positivity of the structure constants. -/
 protected theorem mul_comm (P : PSHAlgebra H Ω) (x y : H) : x * y = y * x := by
   have : LinearMap.mul ℤ H = (LinearMap.mul ℤ H).flip :=
     LinearMap.ext_basis P.basis P.basis fun α β => by simpa using P.basis_mul_comm α β
   exact congr($this x y)
 
-/-- **Zelevinsky**: every PSH-algebra is commutative. -/
+/-- *Zelevinsky*: every PSH-algebra is commutative. -/
 theorem isMulCommutative (P : PSHAlgebra H Ω) : IsMulCommutative H :=
   .of_comm P.mul_comm
 
-/-- **Zelevinsky**: every PSH-algebra is cocommutative. -/
+/-- *Zelevinsky*: every PSH-algebra is cocommutative. -/
 theorem isCocomm (P : PSHAlgebra H Ω) : Coalgebra.IsCocomm ℤ H := by
   classical
   refine ⟨P.basis.ext fun γ => (P.basis.tensorProduct P.basis).ext_elem fun ⟨α, β⟩ => ?_⟩

@@ -10,33 +10,38 @@ public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.StandardComodule
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.UpperTriangular.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Induced.LeftRegular
 import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Triangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The diagonal characters of the upper-triangular subgroup of `SLₙ`
+# The diagonal characters of the upper-triangular subgroup of $`\operatorname{SL}_n`
 
-Let `B ⊆ SLₙ` be the closed subgroup scheme of upper-triangular matrices, over a commutative ring
-`R`. The `i`-th diagonal entry is a character of `B`: restricted to `B`, the generic matrix is
-upper triangular, so in `Δ xᵢᵢ = ∑ₗ xᵢₗ ⊗ xₗᵢ` only the term `xᵢᵢ ⊗ xᵢᵢ` survives. This file
-records these characters as group-like elements of the coordinate Hopf algebra of `B`.
+Let $`B \subseteq \operatorname{SL}_n` be the closed subgroup scheme of upper-triangular matrices,
+over a commutative ring $`R`. The $`i`-th diagonal entry is a character of $`B`: restricted to $`B`,
+the generic matrix is upper triangular, so in $`\Delta(x_{ii}) = \sum_{l} x_{il} \otimes x_{li}`
+only the term $`x_{ii} \otimes x_{ii}` survives. This file records these characters as group-like
+elements of the coordinate Hopf algebra of $`B`.
 
-Right multiplication by an upper-triangular matrix `b` multiplies the first column of a matrix by
-the first diagonal entry of `b`. Hence the first-column entries `xᵢ₀` of the generic matrix of
-`SLₙ` are functions `f` with `f(g b) = χ₀(b) f(g)`, where `χ₀` is the first diagonal character:
-they span the lowest layer of the functions that are induced from the characters of `B`.
+Right multiplication by an upper-triangular matrix $`b` multiplies the first column of a matrix by
+the first diagonal entry of $`b`. Hence the first-column entries $`x_{i0}` of the generic matrix of
+$`\operatorname{SL}_n` are functions $`f` with $`f(g b) = \chi_0(b) f(g)`, where $`\chi_0` is the
+first diagonal character: they span the lowest layer of the functions that are induced from the
+characters of $`B`.
 
 ## Main declarations
 
-* `TauCeti.SpecialLinear.UpperTriangular.diagonalGroupLike`: the `i`-th diagonal entry, as a
-  group-like element of the coordinate Hopf algebra of the upper-triangular subgroup.
-* `TauCeti.SpecialLinear.UpperTriangular.val_characterValue_diagonalGroupLike`: its value at a
-  point of the subgroup is the `i`-th diagonal entry of the matrix of the point.
-* `TauCeti.SpecialLinear.UpperTriangular.genericMatrix_col_zero_mem_rightWeightSubcomodule`: the
-  first-column entries of the generic matrix have right weight the first diagonal character.
+* {forward}`TauCeti.SpecialLinear.UpperTriangular.diagonalGroupLike`: the $`i`-th diagonal entry, as
+  a group-like element of the coordinate Hopf algebra of the upper-triangular subgroup.
+* {forward}`TauCeti.SpecialLinear.UpperTriangular.val_characterValue_diagonalGroupLike`: its value
+  at a point of the subgroup is the $`i`-th diagonal entry of the matrix of the point.
+* {forward}`TauCeti.SpecialLinear.UpperTriangular.genericMatrix_col_zero_mem_rightWeightSubcomodule`:
+  the first-column entries of the generic matrix have right weight the first diagonal character.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Example 21.2 and Definition 22.21.
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., II.1.8 and II.2.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Example 21.2 and Definition 22.21.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., II.1.8 and II.2.1.
 -/
 
 public section
@@ -51,9 +56,10 @@ variable (R : Type u) [CommRing R] (n : ℕ)
 
 attribute [local instance] GeneralLinear.standardComodule SpecialLinear.standardComodule
 
-/-- The `i`-th diagonal character of the upper-triangular subgroup of `SLₙ`: the image of the
-generic diagonal entry `xᵢᵢ` in the coordinate Hopf algebra of the subgroup, where it is
-group-like. On points it sends an upper-triangular matrix to its `i`-th diagonal entry. -/
+/-- The {lean}`i`-th diagonal character of the upper-triangular subgroup of $`\operatorname{SL}_n`:
+the image of the generic diagonal entry $`x_{ii}` in the coordinate Hopf algebra of the subgroup,
+where it is group-like. On points it sends an upper-triangular matrix to its {lean}`i`-th diagonal
+entry. -/
 noncomputable def diagonalGroupLike (i : Fin n) : GroupLike R (coordinateHopfAlgebra R n) where
   val := (coordinateMap R n).hom
     ((SpecialLinear.coordinateMap R n).hom (GeneralLinear.genericMatrix R n i i))
@@ -69,7 +75,7 @@ noncomputable def diagonalGroupLike (i : Fin n) : GroupLike R (coordinateHopfAlg
     rw [Comodule.coefficientMatrix_corestrict, SpecialLinear.coefficientMatrix_basisFun] at h
     exact h
 
-/-- The `i`-th diagonal character is the image of the generic diagonal entry `xᵢᵢ`. -/
+/-- The {lean}`i`-th diagonal character is the image of the generic diagonal entry $`x_{ii}`. -/
 @[simp]
 theorem val_diagonalGroupLike (i : Fin n) :
     (diagonalGroupLike R n i : coordinateHopfAlgebra R n) =
@@ -77,9 +83,9 @@ theorem val_diagonalGroupLike (i : Fin n) :
         ((SpecialLinear.coordinateMap R n).hom (GeneralLinear.genericMatrix R n i i)) :=
   (rfl)
 
-/-- **The diagonal characters on points.** The value of the `i`-th diagonal character at a point
-of the upper-triangular subgroup of `SLₙ` is the `i`-th diagonal entry of the matrix of the
-point. -/
+/-- *The diagonal characters on points.* The value of the {lean}`i`-th diagonal character at a point
+of the upper-triangular subgroup of $`\operatorname{SL}_n` is the {lean}`i`-th diagonal entry of the
+matrix of the point. -/
 theorem val_characterValue_diagonalGroupLike {A : Type w} [CommRing A] [Algebra R A] (i : Fin n)
     (h : HopfAlgebra.points (R := R) (H := coordinateHopfAlgebra R n) (CommAlgCat.of R A)) :
     ((diagonalGroupLike R n i).characterValue A h : A) =
@@ -93,10 +99,10 @@ theorem val_characterValue_diagonalGroupLike {A : Type w} [CommRing A] [Algebra 
 
 variable {R n}
 
-/-- **The first column has weight the first diagonal character.** Right multiplication by an
-upper-triangular matrix `b` multiplies the first column by the first diagonal entry of `b`, so
-every first-column entry `xᵢ₀` of the generic matrix of `SLₙ` is a function with
-`f(g b) = χ₀(b) f(g)`. -/
+/-- *The first column has weight the first diagonal character.* Right multiplication by an
+upper-triangular matrix $`b` multiplies the first column by the first diagonal entry of $`b`, so
+every first-column entry $`x_{i0}` of the generic matrix of $`\operatorname{SL}_n` is a function
+with $`f(g b) = \chi_0(b) f(g)`. -/
 theorem genericMatrix_col_zero_mem_rightWeightSubcomodule [NeZero n] (i : Fin n) :
     (GeneralLinear.genericMatrix R n).map (SpecialLinear.coordinateMap R n).hom i 0 ∈
       (diagonalGroupLike R n 0).rightWeightSubcomodule (coordinateMap R n).hom := by

@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Representation.Fixed
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Adjoint.Differential
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.FiniteType
 
+set_option doc.verso true
+
 /-!
 # The invariant vectors of the adjoint representation
 
@@ -22,8 +24,8 @@ dual-number points. The action on the center as a subrepresentation is trivial.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 10 and 22.
-* J. E. Humphreys, *Linear Algebraic Groups*, §13.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 10 and 22.
+* J. E. Humphreys, _Linear Algebraic Groups_, §13.
 -/
 
 public section

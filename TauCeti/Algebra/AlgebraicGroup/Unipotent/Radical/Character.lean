@@ -10,29 +10,33 @@ public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Construction
 import TauCeti.Algebra.AlgebraicGroup.Representation.UnipotentPoint.NoCharacters
 import TauCeti.Algebra.AlgebraicGroup.Unipotent.Reduced
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points and characters of the unipotent radical
 
-Let `G` be an affine group of finite type over a field `k`. Its unipotent radical `R_u(G)` is a
+Let $`G` be an affine group of finite type over a field $`k`. Its unipotent radical $`R_u(G)` is a
 smooth unipotent closed subgroup, so its rational points are unipotent and it has no nontrivial
-characters. This file records both facts as statements about `G`:
+characters. This file records both facts as statements about $`G`:
 
-* every rational point of `R_u(G)` is a unipotent point of `G`;
-* the characters of `G` are trivial on `R_u(G)`, scheme-theoretically: the common kernel of the
-  characters of `G` contains `R_u(G)`.
+* every rational point of $`R_u(G)` is a unipotent point of $`G`;
+* the characters of $`G` are trivial on $`R_u(G)`, scheme-theoretically: the common kernel of the
+  characters of $`G` contains $`R_u(G)`.
 
-For a reduced connected solvable `G` over an algebraically closed field both inclusions are
+For a reduced connected solvable $`G` over an algebraically closed field both inclusions are
 equalities; see
-`TauCeti.FiniteTypeCommHopfAlgCat.mem_quotientPointsSubgroup_unipotentRadical_iff` and
-`TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalDefiningIdeal_eq_characterKernelIdeal`.
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Solvable.UnipotentRadical.Basic")}`TauCeti.FiniteTypeCommHopfAlgCat.mem_quotientPointsSubgroup_unipotentRadical_iff`
+and
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Solvable.UnipotentRadical.Basic")}`TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalDefiningIdeal_eq_characterKernelIdeal`.
 
 ## Main declarations
 
-* `FiniteTypeCommHopfAlgCat.isUnipotentPoint_of_mem_quotientPointsSubgroup_unipotentRadical`:
-  rational points of `R_u(G)` are unipotent.
-* `FiniteTypeCommHopfAlgCat.characterKernelIdeal_le_unipotentRadicalDefiningIdeal`: the
-  characters of `G` are trivial on `R_u(G)`.
+* {forward (full := TauCeti.FiniteTypeCommHopfAlgCat.isUnipotentPoint_of_mem_quotientPointsSubgroup_unipotentRadical)}`FiniteTypeCommHopfAlgCat.isUnipotentPoint_of_mem_quotientPointsSubgroup_unipotentRadical`:
+  rational points of $`R_u(G)` are unipotent.
+* {forward (full := TauCeti.FiniteTypeCommHopfAlgCat.characterKernelIdeal_le_unipotentRadicalDefiningIdeal)}`FiniteTypeCommHopfAlgCat.characterKernelIdeal_le_unipotentRadicalDefiningIdeal`:
+  the characters of $`G` are trivial on $`R_u(G)`.
 -/
 
 public section
@@ -46,7 +50,7 @@ universe u
 variable {k : Type u} [Field k]
 variable (G : FiniteTypeCommHopfAlgCat.{u, u} k)
 
-/-- Every rational point of the unipotent radical `R_u(G)` is unipotent. -/
+/-- Every rational point of the unipotent radical $`R_u(G)` is unipotent. -/
 theorem isUnipotentPoint_of_mem_quotientPointsSubgroup_unipotentRadical
     {g : WithConv (G →ₐ[k] k)}
     (hg : g ∈ CommHopfAlgCat.quotientPointsSubgroup G.obj (unipotentRadicalDefiningIdeal G)
@@ -57,7 +61,7 @@ theorem isUnipotentPoint_of_mem_quotientPointsSubgroup_unipotentRadical
     |>.isUnipotentPoint q).mapDomain
     (CommHopfAlgCat.mkQuotient G.obj (unipotentRadicalDefiningIdeal G)).hom
 
-/-- The characters of `G` are trivial on its unipotent radical, scheme-theoretically. -/
+/-- The characters of {lean}`G` are trivial on its unipotent radical, scheme-theoretically. -/
 theorem characterKernelIdeal_le_unipotentRadicalDefiningIdeal :
     _root_.CommHopfAlgCat.characterKernelIdeal G.obj ≤ unipotentRadicalDefiningIdeal G := by
   -- The smooth unipotent group `R_u(G)` has no nontrivial characters.

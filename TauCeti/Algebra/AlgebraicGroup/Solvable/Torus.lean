@@ -12,44 +12,47 @@ public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Semisimple
 import TauCeti.Algebra.AlgebraicGroup.Solvable.Derived.PointCommutator
 import TauCeti.Algebra.AlgebraicGroup.Solvable.SemisimplePoints
 import TauCeti.Algebra.AlgebraicGroup.Torus.AlgebraicallyClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected solvable groups without unipotent points are tori
 
-Let `G` be a reduced connected affine group of finite type over an algebraically closed field
-whose group of rational points is solvable. Then `G` is a torus exactly when its only unipotent
+Let $`G` be a reduced connected affine group of finite type over an algebraically closed field
+whose group of rational points is solvable. Then $`G` is a torus exactly when its only unipotent
 rational point is the identity, equivalently when every rational point is semisimple. This holds
 in every characteristic.
 
 In a connected solvable group every commutator of rational points is unipotent
-(`TauCeti.HopfAlgebra.isUnipotentPoint_of_mem_commutator`). So if the identity is the only
-unipotent point, the rational points commute; since they are dense, `G` is commutative
-(`TauCeti.HopfAlgebra.isCocomm_of_forall_isUnipotentPoint_eq_one`), and a reduced connected
+({name}`TauCeti.HopfAlgebra.isUnipotentPoint_of_mem_commutator`). So if the identity is the only
+unipotent point, the rational points commute; since they are dense, $`G` is commutative
+({name}`TauCeti.HopfAlgebra.isCocomm_of_forall_isUnipotentPoint_eq_one`), and a reduced connected
 commutative group whose points are semisimple is a torus.
 
 Over an arbitrary field this gives a recognition criterion in which solvability replaces
 commutativity: a geometrically reduced, geometrically connected affine group of finite type is a
 torus exactly when its geometric points form a solvable group of semisimple points. The
 commutativity of such a group is
-`TauCeti.geometricallySolvablePointsCommHopfAlgProperty.isCocomm_of_geometricallySemisimplePoints`.
+{name}`TauCeti.geometricallySolvablePointsCommHopfAlgProperty.isCocomm_of_geometricallySemisimplePoints`.
 
 The criterion applies to the Borel subgroups of a group without unipotent points, for instance
 of a linearly reductive group in positive characteristic.
 
 ## Main declarations
 
-* `TauCeti.torusCommHopfAlgProperty_iff_forall_isUnipotentPoint_eq_one_of_isSolvable` and
-  `TauCeti.torusCommHopfAlgProperty_iff_forall_isSemisimplePoint_of_isSolvable`: **a connected
-  solvable group is a torus exactly when it has no nontrivial unipotent rational point**,
+* {forward}`TauCeti.torusCommHopfAlgProperty_iff_forall_isUnipotentPoint_eq_one_of_isSolvable` and
+  {forward}`TauCeti.torusCommHopfAlgProperty_iff_forall_isSemisimplePoint_of_isSolvable`: *a
+  connected solvable group is a torus exactly when it has no nontrivial unipotent rational point*,
   equivalently when all its rational points are semisimple.
-* `TauCeti.torusCommHopfAlgProperty_iff_geometricallySolvable_and_geometricallySemisimplePoints`:
+* {forward}`TauCeti.torusCommHopfAlgProperty_iff_geometricallySolvable_and_geometricallySemisimplePoints`:
   the recognition criterion over an arbitrary field.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), Theorem 10.6 and §11.5.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), Theorem 19.3 and Exercise 21.4.2.
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 16.33.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), Theorem 10.6 and §11.5.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), Theorem 19.3 and Exercise 21.4.2.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 16.33.
 -/
 
 public section
@@ -67,8 +70,8 @@ variable (G : FiniteTypeCommHopfAlgCat.{u, u} k)
 variable [IsReduced G] [ConnectedSpace (PrimeSpectrum G)]
 variable [Group.IsSolvable (WithConv (G →ₐ[k] k))]
 
-/-- **A reduced connected solvable affine group of finite type over an algebraically closed field
-is a torus exactly when its only unipotent rational point is the identity**, in every
+/-- *A reduced connected solvable affine group of finite type over an algebraically closed field
+is a torus exactly when its only unipotent rational point is the identity*, in every
 characteristic. -/
 theorem torusCommHopfAlgProperty_iff_forall_isUnipotentPoint_eq_one_of_isSolvable :
     torusCommHopfAlgProperty k G ↔
@@ -95,8 +98,8 @@ end AlgClosed
 variable {k : Type u} [Field k]
 variable (H : FiniteTypeCommHopfAlgCat.{u, u} k) [Algebra.IsGeometricallyReduced k H]
 
-/-- **A geometrically reduced, geometrically connected affine group of finite type is a torus
-exactly when its geometric points are semisimple and form a solvable group.** In particular this
+/-- *A geometrically reduced, geometrically connected affine group of finite type is a torus
+exactly when its geometric points are semisimple and form a solvable group.* In particular this
 holds for smooth, geometrically connected groups, over every field and in every characteristic. -/
 theorem torusCommHopfAlgProperty_iff_geometricallySolvable_and_geometricallySemisimplePoints
     (hconn : geometricallyConnectedCommHopfAlgProperty k H.obj) :

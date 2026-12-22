@@ -9,56 +9,62 @@ public import TauCeti.Algebra.AlgebraicGroup.Tangent.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.CentralPoint
 public import Mathlib.RepresentationTheory.Basic
 import TauCeti.Algebra.DualNumber.Convolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjoint action on the tangent space
 
-The points of a Hopf algebra act on the counit-valued derivations — the tangent
-vectors at the identity — by convolution conjugation: `Ad g d = g ⋆ d ⋆ g⁻¹` in the
+The points of a Hopf algebra act on the counit-valued derivations — the tangent vectors at the
+identity — by convolution conjugation: $`\operatorname{Ad}(g, d) = g \star d \star g^{-1}` in the
 convolution semiring of linear maps, the differential of the conjugation
-`c_g x = g ⋆ x ⋆ g⁻¹` of the group of points. Conjugation is a semiring automorphism of
-the whole convolution semiring; this file shows it restricts to the derivations, and
-packages the restriction, one coefficient algebra `B` at a time, as a representation of
-the `B`-points on the `B`-valued tangent vectors (`adRepresentation`). For commutative
-`A` these are the coefficientwise layers of the adjoint action of the corresponding
-affine group scheme on its Lie functor; their compatibility as `B` varies
-(postcomposition naturality) is later infrastructure, not packaged here.
+$`c_g(x) = g \star x \star g^{-1}` of the group of points. Conjugation is a semiring automorphism of
+the whole convolution semiring; this file shows it restricts to the derivations, and packages the
+restriction, one coefficient algebra $`B` at a time, as a representation of the $`B`-points on the
+$`B`-valued tangent vectors ({forward (full := Derivation.adRepresentation)}`adRepresentation`). For
+commutative $`A` these are the coefficientwise layers of the adjoint action of the corresponding
+affine group scheme on its Lie functor; their compatibility as $`B` varies (postcomposition
+naturality) is later infrastructure, not packaged here.
 
-Closure is composition-level, by the exterior-product calculus of `Tangent.Basic`: an
-algebra-map point satisfies `g ∘ mul = g ⊠ g`, a derivation satisfies
-`d ∘ mul = e ⊠ d + d ⊠ e` for the convolution unit `e`, and the conjugates collapse
-by `g ⋆ e ⋆ g⁻¹ = e`, leaving the Leibniz form for `g ⋆ d ⋆ g⁻¹`. No antipode
-computation appears; inverses come from the group of points.
+Closure is composition-level, by the exterior-product calculus of
+{module}`TauCeti.Algebra.AlgebraicGroup.Tangent.Basic`: an algebra-map point satisfies
+$`g \circ \operatorname{mul} = g \boxtimes g`, a derivation satisfies
+$`d \circ \operatorname{mul} = e \boxtimes d + d \boxtimes e` for the convolution unit $`e`, and the
+conjugates collapse by $`g \star e \star g^{-1} = e`, leaving the Leibniz form for
+$`g \star d \star g^{-1}`. No antipode computation appears; inverses come from the group of points.
 
 ## Main declarations
 
-* `Derivation.adDerivation`: the conjugate of a tangent vector by a point.
-* `Derivation.toConv_coe_adDerivation`: that conjugate as the convolution product
-  `g ⋆ d ⋆ g⁻¹`, the form the algebraic manipulations use.
-* `Derivation.snd_conjugate_tangentPoint`: conjugation on dual-number tangent points
+* {forward}`Derivation.adDerivation`: the conjugate of a tangent vector by a point.
+* {forward}`Derivation.toConv_coe_adDerivation`: that conjugate as the convolution product
+  $`g \star d \star g^{-1}`, the form the algebraic manipulations use.
+* {forward}`Derivation.snd_conjugate_tangentPoint`: conjugation on dual-number tangent points
   induces the adjoint action on their infinitesimal coefficients.
-* `Derivation.adDerivation_eq_self_iff_commute_tangentPoint`: a point fixes a tangent
+* {forward}`Derivation.adDerivation_eq_self_iff_commute_tangentPoint`: a point fixes a tangent
   vector exactly when its constant lift commutes with the tangent point.
-* `Derivation.adDerivation_eq_self_of_isCentralPoint`: universally central points
+* {forward}`Derivation.adDerivation_eq_self_of_isCentralPoint`: universally central points
   act trivially on tangent vectors.
-* `Derivation.adDerivation_eq_self_of_isCocomm`: over a cocommutative Hopf algebra every point
-  acts trivially on tangent vectors.
-* `Derivation.adRepresentation`: the adjoint action, as a representation of
+* {forward}`Derivation.adDerivation_eq_self_of_isCocomm`: over a cocommutative Hopf algebra every
+  point acts trivially on tangent vectors.
+* {forward}`Derivation.adRepresentation`: the adjoint action, as a representation of
   the convolution group of points on the tangent space.
 
 Compatibility of the action with the Lie bracket needs the Lie structure and so lives in
-`Tangent.Lie.Adjoint.Basic`, keeping this module free of it.
+the module Tangent.Lie.Adjoint.Basic, keeping this module free of it.
 
-The action stays on the Lie functor `B ↦ Derivation R A (CounitAlgebra R A B)`; at
-each `B` it is a genuine representation. Identifying the functor's value at `B` with
-`B ⊗ Lie(G)(R)` — the classical fixed-module `G → GL(Lie G)` — needs a
-finite-projectivity hypothesis on the conormal module and is not attempted here.
+The action stays on the Lie functor
+$`B \mapsto \operatorname{Derivation}(R, A, \operatorname{CounitAlgebra}(R, A, B))`; at each $`B` it
+is a genuine representation. Identifying the functor's value at $`B` with
+$`B \otimes \operatorname{Lie}(G)(R)` — the classical fixed-module
+$`G \to \operatorname{GL}(\operatorname{Lie} G)` — needs a finite-projectivity hypothesis on the
+conormal module and is not attempted here.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §10 (Lie algebras) and §14
+* J. S. Milne, _Algebraic Groups_ (2017), §10 (Lie algebras) and §14
   (the adjoint representation).
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.7, especially I.7.18.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.7, especially I.7.18.
 -/
 
 public section
@@ -123,7 +129,8 @@ private lemma conj_ofConv_mul
 
 variable (B) in
 /-- The conjugate of a tangent vector by a point: the adjoint action
-`Ad g d = g ⋆ d ⋆ g⁻¹`, the differential of conjugation on the group of points. -/
+$`\operatorname{Ad}(g, d) = g \star d \star g^{-1}`, the differential of conjugation on the group of
+points. -/
 noncomputable def adDerivation (g : WithConv (A →ₐ[R] Bialgebra.CounitAlgebra R A B))
     (d : Derivation R A (Bialgebra.CounitAlgebra R A B)) :
     Derivation R A (Bialgebra.CounitAlgebra R A B) where
@@ -164,10 +171,10 @@ theorem adDerivation_apply (g : WithConv (A →ₐ[R] Bialgebra.CounitAlgebra R 
   have h := DFunLike.congr_fun (coe_adDerivation_linearMap g d) a
   simpa only [Derivation.coeFn_coe] using h
 
-/-- **The conjugate of a tangent vector, in convolution form**: `Ad g d` is the product
-`g ⋆ d ⋆ g⁻¹` in the convolution algebra of linear maps.  This is the form in which the
-adjoint action is manipulated algebraically, and the bracket compatibility in
-`Tangent.Lie.Adjoint.Basic` is proved from it. -/
+/-- *The conjugate of a tangent vector, in convolution form*: $`\operatorname{Ad}(g, d)` is the
+product $`g \star d \star g^{-1}` in the convolution algebra of linear maps. This is the form in
+which the adjoint action is manipulated algebraically, and the bracket compatibility in the module
+Tangent.Lie.Adjoint.Basic is proved from it. -/
 lemma toConv_coe_adDerivation
     (g : WithConv (A →ₐ[R] Bialgebra.CounitAlgebra R A B))
     (d : Derivation R A (Bialgebra.CounitAlgebra R A B)) :
@@ -178,7 +185,7 @@ lemma toConv_coe_adDerivation
   rw [coe_adDerivation_linearMap, toConv_ofConv]
 
 /-- Over a cocommutative Hopf algebra the adjoint action is trivial: the convolution semiring is
-commutative, so the conjugate `g ⋆ d ⋆ g⁻¹` collapses to `d`. -/
+commutative, so the conjugate $`g \star d \star g^{-1}` collapses to {lean}`d`. -/
 theorem adDerivation_eq_self_of_isCocomm [IsCocomm R A]
     (g : WithConv (A →ₐ[R] Bialgebra.CounitAlgebra R A B))
     (d : Derivation R A (Bialgebra.CounitAlgebra R A B)) : adDerivation B g d = d := by
@@ -188,9 +195,9 @@ theorem adDerivation_eq_self_of_isCocomm [IsCocomm R A]
 
 variable (B) in
 /-- The adjoint action of the group of points on the tangent space, as a
-`B`-linear representation: conjugation is a semiring automorphism of the convolution
+{lean}`B`-linear representation: conjugation is a semiring automorphism of the convolution
 semiring, it restricts to the derivations, and scalars of the coefficient algebra pass
-through the conjugation because `B` is commutative. -/
+through the conjugation because {lean}`B` is commutative. -/
 noncomputable def adRepresentation :
     Representation B (WithConv (A →ₐ[R] Bialgebra.CounitAlgebra R A B))
       (Derivation R A (Bialgebra.CounitAlgebra R A B)) where

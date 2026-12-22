@@ -9,62 +9,70 @@ public import Mathlib.LinearAlgebra.Matrix.Dual
 public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 public import Mathlib.LinearAlgebra.Reflection
 public import Mathlib.Algebra.Order.Ring.Abs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Weyl chamber of `PGSp₆` in Siegel Levi coordinates
+# The Weyl chamber of $`\operatorname{PGSp}_6` in Siegel Levi coordinates
 
-The Siegel Levi `M₃ ≅ GL₃` of `PGSp₆` acts on the three exterior-square vectors
-`x₁₂, x₁₃, x₂₃` of the fifteen-dimensional Jordan model `∧²F⁶ ⊗ ν⁻¹`, and this action gives
-coordinates on its diagonal torus. In these coordinates a (real) character is a triple
-`s = (s₁, s₂, s₃)` and a cocharacter is an integer triple `c`, paired by `∑ cᵢ sᵢ`. This file
-records the simple roots and coroots, simple reflections, positive coroots and positive Weyl
-chamber of `PGSp₆` written in this coordinate system, following Gan and Savin, who use it to
-describe the exponents of Jacquet modules of `PGSp₆`.
+The Siegel Levi $`M_3 \cong \operatorname{GL}_3` of $`\operatorname{PGSp}_6` acts on the three
+exterior-square vectors $`x_{12}, x_{13}, x_{23}` of the fifteen-dimensional Jordan model
+$`\wedge^2 F^6 \otimes \nu^{-1}`, and this action gives coordinates on its diagonal torus. In these
+coordinates a (real) character is a triple $`s = (s_1, s_2, s_3)` and a cocharacter is an integer
+triple $`c`, paired by $`\sum_i c_i s_i`. This file records the simple roots and coroots, simple
+reflections, positive coroots and positive Weyl chamber of $`\operatorname{PGSp}_6` written in this
+coordinate system, following Gan and Savin, who use it to describe the exponents of Jacquet modules
+of $`\operatorname{PGSp}_6`.
 
-The simple coroots are the cocharacters `(1, t, t⁻¹)`, `(t, t⁻¹, 1)` and `(1, t, t)`, that is
-the integer triples `(0, 1, -1)`, `(1, -1, 0)` and `(0, 1, 1)`. The corresponding simple roots
-are `(0, 1, -1)`, `(1, -1, 0)` and `(-1, 1, 1)`, and the simple reflections on characters are
-`s ↦ s - ⟨s, αⱼ∨⟩ αⱼ`: the first two exchange adjacent coordinates, and the third is
-`(s₁, s₂, s₃) ↦ (s₁ + s₂ + s₃, -s₃, -s₂)`. They are orthogonal for the invariant quadratic form
-`∑ sᵢ² + (∑ sᵢ)²` on characters. This form replaces the expression `∑ sᵢ² - (∑ sᵢ)²/4` printed
-in Gan and Savin's §9, which the third reflection does not preserve. The nine positive coroots
-are `sᵢ - sⱼ` and `sᵢ + sⱼ` for `i < j`, and `sᵢ + ∑ⱼ sⱼ`; a real character is strictly positive
-on all of them exactly when `s₁ > s₂ > |s₃|`, which is therefore the open positive Weyl chamber.
+The simple coroots are the cocharacters $`(1, t, t^{-1})`, $`(t, t^{-1}, 1)` and $`(1, t, t)`, that
+is the integer triples $`(0, 1, -1)`, $`(1, -1, 0)` and $`(0, 1, 1)`. The corresponding simple roots
+are $`(0, 1, -1)`, $`(1, -1, 0)` and $`(-1, 1, 1)`, and the simple reflections on characters are
+$`s \mapsto s - \langle s, \alpha_j\lor\rangle \alpha_j`: the first two exchange adjacent
+coordinates, and the third is $`(s_1, s_2, s_3) \mapsto (s_1 + s_2 + s_3, -s_3, -s_2)`. They are
+orthogonal for the invariant quadratic form $`\sum_i s_i^2 + (\sum_i s_i)^2` on characters. This
+form replaces the expression $`\sum_i s_i^2 - (\sum_i s_i)^2/4` printed in Gan and Savin's §9, which
+the third reflection does not preserve. The nine positive coroots are $`s_i - s_j` and $`s_i + s_j`
+for $`i < j`, and $`s_i + \sum_j s_j`; a real character is strictly positive on all of them exactly
+when $`s_1 > s_2 > |s_3|`, which is therefore the open positive Weyl chamber.
 
 Characters and cocharacters are kept apart: the reflections act on characters with coefficients
-in an arbitrary commutative ring `R`, and by the transposed reflections on integral
-cocharacters. Their positive coroots form an explicit `Finset`, so the combinatorics of the
+in an arbitrary commutative ring $`R`, and by the transposed reflections on integral
+cocharacters. Their positive coroots form an explicit {name}`Finset`, so the combinatorics of the
 coroots is decided by computation.
 
 ## Main declarations
 
-* `TauCeti.PGSp6.simpleCoroot`, `TauCeti.PGSp6.simpleRoot`: the simple coroots and roots.
-* `TauCeti.PGSp6.pairing`: the linear form on characters given by a cocharacter, bundled as an
-  additive map in the cocharacter.
-* `TauCeti.PGSp6.simpleReflection`: the simple reflections on characters, involutions
-  (`TauCeti.PGSp6.simpleReflection_simpleReflection`) given by the explicit formulas
-  `TauCeti.PGSp6.simpleReflection_zero_apply`, `TauCeti.PGSp6.simpleReflection_one_apply` and
-  `TauCeti.PGSp6.simpleReflection_two_apply`.
-* `TauCeti.PGSp6.invariantForm`: the quadratic form `∑ sᵢ² + (∑ sᵢ)²`, preserved by every simple
-  reflection (`TauCeti.PGSp6.invariantForm_simpleReflection`).
-* `TauCeti.PGSp6.simpleCoreflection`: the transposed reflections on cocharacters, with
-  `TauCeti.PGSp6.pairing_simpleCoreflection`.
-* `TauCeti.PGSp6.positiveCoroots`: the nine positive coroots, listed by
-  `TauCeti.PGSp6.mem_positiveCoroots`, natural combinations of the simple coroots
-  (`TauCeti.PGSp6.exists_eq_sum_nsmul_simpleCoroot`).
-  `TauCeti.PGSp6.image_simpleCoreflection_erase_simpleCoroot` says that a simple reflection
+* {forward}`TauCeti.PGSp6.simpleCoroot`, {forward}`TauCeti.PGSp6.simpleRoot`: the simple coroots and
+  roots.
+* {forward}`TauCeti.PGSp6.pairing`: the linear form on characters given by a cocharacter, bundled as
+  an additive map in the cocharacter.
+* {forward}`TauCeti.PGSp6.simpleReflection`: the simple reflections on characters, involutions
+  ({forward}`TauCeti.PGSp6.simpleReflection_simpleReflection`) given by the explicit formulas
+  {forward}`TauCeti.PGSp6.simpleReflection_zero_apply`,
+  {forward}`TauCeti.PGSp6.simpleReflection_one_apply` and
+  {forward}`TauCeti.PGSp6.simpleReflection_two_apply`.
+* {forward}`TauCeti.PGSp6.invariantForm`: the quadratic form $`\sum_i s_i^2 + (\sum_i s_i)^2`,
+  preserved by every simple reflection ({forward}`TauCeti.PGSp6.invariantForm_simpleReflection`).
+* {forward}`TauCeti.PGSp6.simpleCoreflection`: the transposed reflections on cocharacters, with
+  {forward}`TauCeti.PGSp6.pairing_simpleCoreflection`.
+* {forward}`TauCeti.PGSp6.positiveCoroots`: the nine positive coroots, listed by
+  {forward}`TauCeti.PGSp6.mem_positiveCoroots`, natural combinations of the simple coroots
+  ({forward}`TauCeti.PGSp6.exists_eq_sum_nsmul_simpleCoroot`).
+  {forward}`TauCeti.PGSp6.image_simpleCoreflection_erase_simpleCoroot` says that a simple reflection
   permutes the positive coroots other than its own simple coroot, and
-  `TauCeti.PGSp6.simpleCoreflection_simpleCoroot` says that it negates its own.
-* `TauCeti.PGSp6.rootHyperplanes`: the root hyperplanes of the nine positive coroots
-  (`TauCeti.PGSp6.mem_rootHyperplanes`), permuted by every simple reflection
-  (`TauCeti.PGSp6.image_map_simpleReflection_rootHyperplanes`).
-* `TauCeti.PGSp6.forall_pos_pairing_positiveCoroots_iff`: strict positivity on all positive
-  coroots is equivalent to `s₁ > s₂ > |s₃|`.
+  {forward}`TauCeti.PGSp6.simpleCoreflection_simpleCoroot` says that it negates its own.
+* {forward}`TauCeti.PGSp6.rootHyperplanes`: the root hyperplanes of the nine positive coroots
+  ({forward}`TauCeti.PGSp6.mem_rootHyperplanes`), permuted by every simple reflection
+  ({forward}`TauCeti.PGSp6.image_map_simpleReflection_rootHyperplanes`).
+* {forward}`TauCeti.PGSp6.forall_pos_pairing_positiveCoroots_iff`: strict positivity on all positive
+  coroots is equivalent to $`s_1 > s_2 > |s_3|`.
 
 ## References
 
-* W. T. Gan and G. Savin, *Howe duality and dichotomy for exceptional theta correspondences*,
-  arXiv:2102.00372v1, §9 (the group `PGSp₆`, its Siegel parabolic and its Weyl chamber).
+* W. T. Gan and G. Savin, _Howe duality and dichotomy for exceptional theta correspondences_,
+  arXiv:2102.00372v1, §9 (the group $`\operatorname{PGSp}_6`, its Siegel parabolic and its Weyl
+  chamber).
 -/
 
 public section
@@ -73,12 +81,13 @@ namespace TauCeti.PGSp6
 
 /-! ### Simple roots and coroots -/
 
-/-- The simple coroots of `PGSp₆` in Siegel Levi coordinates: the cocharacters `(1, t, t⁻¹)`,
-`(t, t⁻¹, 1)` and `(1, t, t)`, written as integer exponent triples. -/
+/-- The simple coroots of $`\operatorname{PGSp}_6` in Siegel Levi coordinates: the cocharacters
+$`(1, t, t^{-1})`, $`(t, t^{-1}, 1)` and $`(1, t, t)`, written as integer exponent triples. -/
 def simpleCoroot : Fin 3 → Fin 3 → ℤ := ![![0, 1, -1], ![1, -1, 0], ![0, 1, 1]]
 
-/-- The simple roots of `PGSp₆` in Siegel Levi coordinates: the characters `(0, 1, -1)`,
-`(1, -1, 0)` and `(-1, 1, 1)`, each pairing to `2` with the corresponding simple coroot. -/
+/-- The simple roots of $`\operatorname{PGSp}_6` in Siegel Levi coordinates: the characters
+$`(0, 1, -1)`, $`(1, -1, 0)` and $`(-1, 1, 1)`, each pairing to $`2` with the corresponding simple
+coroot. -/
 def simpleRoot : Fin 3 → Fin 3 → ℤ := ![![0, 1, -1], ![1, -1, 0], ![-1, 1, 1]]
 
 @[simp]
@@ -99,7 +108,7 @@ theorem simpleRoot_one : simpleRoot 1 = ![1, -1, 0] := (rfl)
 @[simp]
 theorem simpleRoot_two : simpleRoot 2 = ![-1, 1, 1] := (rfl)
 
-/-- Each simple root pairs to `2` with its simple coroot. -/
+/-- Each simple root pairs to $`2` with its simple coroot. -/
 theorem simpleRoot_dotProduct_simpleCoroot (j : Fin 3) :
     simpleRoot j ⬝ᵥ simpleCoroot j = 2 := by
   fin_cases j <;> decide
@@ -108,8 +117,8 @@ theorem simpleRoot_dotProduct_simpleCoroot (j : Fin 3) :
 
 variable {R : Type*} [CommRing R]
 
-/-- The linear form `s ↦ ∑ cᵢ sᵢ` on characters with coefficients in `R` given by an integral
-cocharacter `c`, additive in `c`. -/
+/-- The linear form $`s \mapsto \sum_i c_i s_i` on characters with coefficients in {lean}`R` given
+by an integral cocharacter $`c`, additive in $`c`. -/
 def pairing : (Fin 3 → ℤ) →+ Module.Dual R (Fin 3 → R) :=
   (dotProductEquiv R (Fin 3)).toAddMonoidHom.comp ((Int.castAddHom R).compLeft (Fin 3))
 
@@ -128,7 +137,8 @@ theorem pairing_simpleCoroot_simpleRoot (j : Fin 3) :
     pairing (simpleCoroot j) (fun i ↦ (simpleRoot j i : R)) = 2 := by
   fin_cases j <;> norm_num [pairing_apply]
 
-/-- The simple reflection `s ↦ s - ⟨s, αⱼ∨⟩ αⱼ` on characters with coefficients in `R`. -/
+/-- The simple reflection $`s \mapsto s - \langle s, \alpha_j\lor\rangle \alpha_j` on characters
+with coefficients in {lean}`R`. -/
 def simpleReflection (j : Fin 3) : (Fin 3 → R) ≃ₗ[R] (Fin 3 → R) :=
   Module.reflection (pairing_simpleCoroot_simpleRoot j)
 
@@ -136,19 +146,19 @@ theorem simpleReflection_apply (j : Fin 3) (s : Fin 3 → R) :
     simpleReflection j s = s - pairing (simpleCoroot j) s • fun i ↦ (simpleRoot j i : R) :=
   Module.reflection_apply _ _
 
-/-- The first simple reflection exchanges `s₂` and `s₃`. -/
+/-- The first simple reflection exchanges $`s_2` and $`s_3`. -/
 @[simp]
 theorem simpleReflection_zero_apply (s : Fin 3 → R) :
     simpleReflection 0 s = ![s 0, s 2, s 1] := by
   ext i; fin_cases i <;> simp [simpleReflection_apply]
 
-/-- The second simple reflection exchanges `s₁` and `s₂`. -/
+/-- The second simple reflection exchanges $`s_1` and $`s_2`. -/
 @[simp]
 theorem simpleReflection_one_apply (s : Fin 3 → R) :
     simpleReflection 1 s = ![s 1, s 0, s 2] := by
   ext i; fin_cases i <;> simp [simpleReflection_apply]
 
-/-- The third simple reflection sends `(s₁, s₂, s₃)` to `(s₁ + s₂ + s₃, -s₃, -s₂)`. -/
+/-- The third simple reflection sends $`(s_1, s_2, s_3)` to $`(s_1 + s_2 + s_3, -s_3, -s_2)`. -/
 @[simp]
 theorem simpleReflection_two_apply (s : Fin 3 → R) :
     simpleReflection 2 s = ![s 0 + s 1 + s 2, -s 2, -s 1] := by
@@ -177,7 +187,7 @@ theorem simpleReflection_simpleRoot (j : Fin 3) :
 
 /-! ### The invariant quadratic form -/
 
-/-- The quadratic form `∑ sᵢ² + (∑ sᵢ)²` on characters. -/
+/-- The quadratic form $`\sum_i s_i^2 + (\sum_i s_i)^2` on characters. -/
 def invariantForm : QuadraticForm R (Fin 3 → R) :=
   QuadraticMap.weightedSumSquares R (1 : Fin 3 → R) +
     QuadraticMap.sq.comp (dotProductEquiv R (Fin 3) 1)
@@ -186,16 +196,16 @@ theorem invariantForm_apply (s : Fin 3 → R) :
     invariantForm s = s 0 ^ 2 + s 1 ^ 2 + s 2 ^ 2 + (s 0 + s 1 + s 2) ^ 2 := by
   simp [invariantForm, dotProduct, Fin.sum_univ_three]; ring
 
-/-- The polar form of `invariantForm` against a simple root is a multiple of the simple coroot.
-When `2` is not a zero divisor in `R`, this makes each simple reflection the orthogonal
-reflection in its simple root; that every simple reflection preserves the form holds over any `R`
-(`invariantForm_simpleReflection`). -/
+/-- The polar form of {name}`invariantForm` against a simple root is a multiple of the simple
+coroot. When $`2` is not a zero divisor in {lean}`R`, this makes each simple reflection the
+orthogonal reflection in its simple root; that every simple reflection preserves the form holds over
+any {lean}`R` ({forward}`invariantForm_simpleReflection`). -/
 theorem polar_invariantForm_simpleRoot (j : Fin 3) (s : Fin 3 → R) :
     QuadraticMap.polar invariantForm (fun i ↦ (simpleRoot j i : R)) s =
       invariantForm (fun i ↦ (simpleRoot j i : R)) * pairing (simpleCoroot j) s := by
   fin_cases j <;> simp [QuadraticMap.polar, invariantForm_apply, pairing_apply] <;> ring
 
-/-- Every simple reflection preserves the invariant form `∑ sᵢ² + (∑ sᵢ)²`. -/
+/-- Every simple reflection preserves the invariant form $`\sum_i s_i^2 + (\sum_i s_i)^2`. -/
 @[simp]
 theorem invariantForm_simpleReflection (j : Fin 3) (s : Fin 3 → R) :
     invariantForm (simpleReflection j s) = invariantForm s := by
@@ -203,8 +213,8 @@ theorem invariantForm_simpleReflection (j : Fin 3) (s : Fin 3 → R) :
 
 /-! ### Simple reflections on cocharacters -/
 
-/-- The simple reflection `c ↦ c - ⟨αⱼ, c⟩ αⱼ∨` on integral cocharacters, the transpose of
-`simpleReflection`. -/
+/-- The simple reflection $`c \mapsto c - \langle\alpha_j, c\rangle \alpha_j\lor` on integral
+cocharacters, the transpose of {name}`simpleReflection`. -/
 def simpleCoreflection (j : Fin 3) : (Fin 3 → ℤ) ≃ₗ[ℤ] (Fin 3 → ℤ) :=
   Module.reflection (f := dotProductEquiv ℤ (Fin 3) (simpleRoot j))
     (simpleRoot_dotProduct_simpleCoroot j)
@@ -252,8 +262,8 @@ theorem pairing_simpleCoreflection (j : Fin 3) (c : Fin 3 → ℤ) (s : Fin 3 �
 
 /-! ### Positive coroots and root hyperplanes -/
 
-/-- The nine positive coroots of `PGSp₆`: the forms `sᵢ - sⱼ` and `sᵢ + sⱼ` for `i < j`, and the
-forms `sᵢ + ∑ⱼ sⱼ`. -/
+/-- The nine positive coroots of $`\operatorname{PGSp}_6`: the forms $`s_i - s_j` and $`s_i + s_j`
+for $`i < j`, and the forms $`s_i + \sum_j s_j`. -/
 def positiveCoroots : Finset (Fin 3 → ℤ) :=
   {![1, -1, 0], ![1, 0, -1], ![0, 1, -1], ![1, 1, 0], ![1, 0, 1], ![0, 1, 1],
     ![2, 1, 1], ![1, 2, 1], ![1, 1, 2]}
@@ -323,8 +333,8 @@ theorem map_simpleReflection_rootHyperplane (j : Fin 3) (c : Fin 3 → ℤ) :
   rw [Submodule.mem_map_equiv, simpleReflection_symm, mem_rootHyperplane, mem_rootHyperplane,
     pairing_simpleCoreflection]
 
-/-- The root hyperplanes of the nine positive coroots: `sᵢ - sⱼ = 0` and `sᵢ + sⱼ = 0` for
-`i < j`, and `sᵢ + ∑ⱼ sⱼ = 0`. Over a ring of characteristic `2` some of them coincide. -/
+/-- The root hyperplanes of the nine positive coroots: $`s_i - s_j = 0` and $`s_i + s_j = 0` for
+$`i < j`, and $`s_i + \sum_j s_j = 0`. Over a ring of characteristic $`2` some of them coincide. -/
 def rootHyperplanes : Set (Submodule R (Fin 3 → R)) :=
   rootHyperplane '' positiveCoroots
 
@@ -361,7 +371,7 @@ section Chamber
 variable [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- A character is strictly positive on the three simple coroots exactly when
-`s₁ > s₂ > |s₃|`. -/
+$`s_1 > s_2 > |s_3|`. -/
 theorem forall_pos_pairing_simpleCoroot_iff (s : Fin 3 → R) :
     (∀ j, 0 < pairing (simpleCoroot j) s) ↔ s 1 < s 0 ∧ |s 2| < s 1 := by
   simp only [Fin.forall_fin_succ, IsEmpty.forall_iff, and_true, abs_lt]
@@ -386,8 +396,8 @@ theorem forall_pos_pairing_positiveCoroots_iff_simpleCoroot (s : Fin 3 → R) :
     push_cast
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith⟩
 
-/-- **The positive Weyl chamber of `PGSp₆`.** A character is strictly positive on all nine
-positive coroots exactly when `s₁ > s₂ > |s₃|`. -/
+/-- *The positive Weyl chamber of $`\operatorname{PGSp}_6`.* A character is strictly positive on all
+nine positive coroots exactly when $`s_1 > s_2 > |s_3|`. -/
 theorem forall_pos_pairing_positiveCoroots_iff (s : Fin 3 → R) :
     (∀ c ∈ positiveCoroots, 0 < pairing c s) ↔ s 1 < s 0 ∧ |s 2| < s 1 := by
   rw [forall_pos_pairing_positiveCoroots_iff_simpleCoroot, forall_pos_pairing_simpleCoroot_iff]

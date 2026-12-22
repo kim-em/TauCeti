@@ -11,49 +11,58 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Cofree.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Transport
 
 import TauCeti.Algebra.Coalgebra.Comodule.Cofree.Fixed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right comodule algebra structure on the smash product
 
-Let `H` be an `R`-bialgebra and `A` a left `H`-module algebra (`TauCeti.LeftModuleAlgebra R H A`).
-Transporting the cofree right `H`-comodule structure on `A ⊗[R] H` along
-`(linearEquivTensor μ).symm` equips the smash product `A # H` (`SmashProduct μ`) with the right
-`H`-coaction
+Let $`H` be an $`R`-bialgebra and $`A` a left $`H`-module algebra ({name}`TauCeti.LeftModuleAlgebra`
+applied to $`R`, $`H` and $`A`). Transporting the cofree right $`H`-comodule structure on
+$`A \otimes_{R} H` along $`\operatorname{linearEquivTensor}(\mu)^{-1}` equips the smash product
+$`A \# H` ({name}`TauCeti.LeftModuleAlgebra.SmashProduct` of $`\mu`) with the right $`H`-coaction
 
-`coact (a # h) = ∑ (a # h₁) ⊗ h₂`.
+$`\operatorname{coact}(a \# h) = \sum (a \# h_1) \otimes h_2`.
 
 This coaction is unital and multiplicative for the smash-product algebra structure, making
-`SmashProduct μ` a right `H`-comodule algebra (`TauCeti.ComoduleAlgebra R H (SmashProduct μ)`).
+{name}`TauCeti.LeftModuleAlgebra.SmashProduct` of $`\mu` a right $`H`-comodule algebra (an instance
+of {name}`TauCeti.ComoduleAlgebra`).
 Moreover, without any flatness, commutativity, or antipode hypotheses, the coinvariant subalgebra
-`ComoduleAlgebra.coinvariants R H (SmashProduct μ)` coincides with the image of `includeA` and is
-canonically isomorphic as an `R`-algebra to `A`.
+({name}`TauCeti.ComoduleAlgebra.coinvariants`) coincides with the image of
+{name (full := TauCeti.LeftModuleAlgebra.SmashProduct.includeA)}`includeA` and is canonically
+isomorphic as an $`R`-algebra to $`A`.
 
 ## Main definitions
 
-* `TauCeti.LeftModuleAlgebra.SmashProduct.instComodule`: the right `H`-comodule structure on
-  `SmashProduct μ` transported from `Comodule.cofree R H A`.
-* `TauCeti.LeftModuleAlgebra.SmashProduct.instComoduleAlgebra`: the right `H`-comodule algebra
-  structure on `SmashProduct μ`.
-* `TauCeti.LeftModuleAlgebra.SmashProduct.includeACoinvariantsEquiv`: the unconditional `R`-algebra
-  isomorphism `A ≃ₐ[R] ComoduleAlgebra.coinvariants R H (SmashProduct μ)`.
-* `TauCeti.LeftModuleAlgebra.SmashProduct.mapComoduleHom`: `SmashProduct.map f` bundled as a right
-  `H`-comodule morphism.
+* {forward}`TauCeti.LeftModuleAlgebra.SmashProduct.instComodule`: the right $`H`-comodule structure
+  on {name}`TauCeti.LeftModuleAlgebra.SmashProduct` of $`\mu` transported from
+  {name}`TauCeti.Comodule.cofree` on $`A \otimes_{R} H`.
+* {forward}`TauCeti.LeftModuleAlgebra.SmashProduct.instComoduleAlgebra`: the right $`H`-comodule
+  algebra structure on {name}`TauCeti.LeftModuleAlgebra.SmashProduct` of $`\mu`.
+* {forward}`TauCeti.LeftModuleAlgebra.SmashProduct.includeACoinvariantsEquiv`: the unconditional
+  $`R`-algebra isomorphism from $`A` onto the coinvariant subalgebra
+  ({name}`TauCeti.ComoduleAlgebra.coinvariants`) $`(A \# H)^{\operatorname{co} H}`.
+* {forward}`TauCeti.LeftModuleAlgebra.SmashProduct.mapComoduleHom`:
+  {name}`TauCeti.LeftModuleAlgebra.SmashProduct.map` of $`f` bundled as a right $`H`-comodule
+  morphism.
 
 ## Main results
 
-* `TauCeti.LeftModuleAlgebra.SmashProduct.coact_pure_eq_sum`: Sweedler formula
-  `coact (a # h) = ∑ (a # h₁) ⊗ h₂` in any `Coalgebra.Repr`.
-* `TauCeti.LeftModuleAlgebra.SmashProduct.rTensor_linearEquivTensor_coact`: under
-  `A # H ≃ A ⊗ H` the coaction is the cofree coaction `id ⊗ Δ`.
-* `TauCeti.LeftModuleAlgebra.SmashProduct.coinvariants_eq_includeA_range`: the coinvariants of
-  `A # H` are precisely `(includeA (μ := μ)).range`.
-* `TauCeti.LeftModuleAlgebra.SmashProduct.coactAlgHom_comp_mapBialg`: naturality of the coaction
-  with respect to `SmashProduct.mapBialg`.
+* {forward}`TauCeti.LeftModuleAlgebra.SmashProduct.coact_pure_eq_sum`: Sweedler formula
+  $`\operatorname{coact}(a \# h) = \sum (a \# h_1) \otimes h_2` in any {name}`Coalgebra.Repr`.
+* {forward}`TauCeti.LeftModuleAlgebra.SmashProduct.rTensor_linearEquivTensor_coact`: under
+  $`A \# H \simeq A \otimes H` the coaction is the cofree coaction $`id \otimes \Delta`.
+* {forward}`TauCeti.LeftModuleAlgebra.SmashProduct.coinvariants_eq_includeA_range`: the coinvariants
+  of $`A \# H` are precisely $`\operatorname{range}(\operatorname{includeA})`.
+* {forward}`TauCeti.LeftModuleAlgebra.SmashProduct.coactAlgHom_comp_mapBialg`: naturality of the
+  coaction with respect to
+  {name (full := TauCeti.LeftModuleAlgebra.SmashProduct.mapBialg)}`SmashProduct.mapBialg`.
 
 ## References
 
-* S. Montgomery, *Hopf Algebras and Their Actions on Rings*, §4.1.
-* Y. Qi, *Hopfological algebra*, Definition 2.4 and Example 2.8.
+* S. Montgomery, _Hopf Algebras and Their Actions on Rings_, §4.1.
+* Y. Qi, _Hopfological algebra_, Definition 2.4 and Example 2.8.
 -/
 
 public section
@@ -78,14 +87,15 @@ section CofreeTransport
 
 attribute [local instance] Comodule.cofree
 
-/-- Right `H`-comodule structure on `A # H` obtained by transporting the cofree right `H`-comodule
-on `A ⊗[R] H` along `(linearEquivTensor μ).symm`. -/
+/-- Right {lean}`H`-comodule structure on $`A \# H` obtained by transporting the cofree right
+{lean}`H`-comodule on $`A \otimes_{R} H` along {lean}`(linearEquivTensor μ).symm`. -/
 noncomputable instance instComodule : Comodule R H (SmashProduct μ) :=
   Comodule.Transport (R := R) (C := H) (linearEquivTensor μ).symm
 
 variable {μ}
 
-/-- Representation-free formula for the right `H`-coaction on a pure smash element `a # h`. -/
+/-- Representation-free formula for the right {lean}`H`-coaction on a pure smash element $`a \# h`.
+-/
 theorem coact_pure (a : A) (h : H) :
     Comodule.coact (R := R) (C := H) (pure (μ := μ) a h) =
       (linearEquivTensor μ).symm.toLinearMap.rTensor H
@@ -98,8 +108,8 @@ end CofreeTransport
 
 variable {μ}
 
-/-- Sweedler formula for the right `H`-coaction on `a # h` in any finite representation of
-`comul h`. -/
+/-- Sweedler formula for the right {lean}`H`-coaction on $`a \# h` in any finite representation of
+$`\operatorname{comul}(h)`. -/
 theorem coact_pure_eq_sum {h : H} {ι : Type*} (r : Coalgebra.Repr R h ι) (a : A) :
     Comodule.coact (R := R) (C := H) (pure (μ := μ) a h) =
       ∑ i ∈ r.index, pure a (r.left i) ⊗ₜ[R] r.right i := by
@@ -132,8 +142,8 @@ private theorem toLinearMap_coactLift (μ : LeftModuleAlgebra R H A) :
     (coactLift μ).toLinearMap = Comodule.coact (R := R) (C := H) (M := SmashProduct μ) :=
   lhom_ext fun a h => coactLift_pure μ a h
 
-/-- The smash product `A # H` is a right `H`-comodule algebra under
-`coact (a # h) = ∑ (a # h₁) ⊗ h₂`. -/
+/-- The smash product $`A \# H` is a right {lean}`H`-comodule algebra under
+$`\operatorname{coact}(a \# h) = \sum (a \# h_1) \otimes h_2`. -/
 noncomputable instance instComoduleAlgebra (μ : LeftModuleAlgebra R H A) :
     ComoduleAlgebra R H (SmashProduct μ) where
   toComodule := instComodule μ
@@ -181,8 +191,9 @@ theorem coactAlgHom_comp_includeH (μ : LeftModuleAlgebra R H A) :
         (Bialgebra.comulAlgHom R H) :=
   AlgHom.ext fun h => by simp [Bialgebra.comulAlgHom_apply]
 
-/-- The coaction of `A # H` is the algebra map induced, through the universal property of the
-smash product, by the pair `a ↦ (a # 1) ⊗ 1`, `h ↦ Σ (1 # h₁) ⊗ h₂`. -/
+/-- The coaction of $`A \# H` is the algebra map induced, through the universal property of the
+smash product, by the pair $`a \mapsto (a \# 1) \otimes 1`,
+$`h \mapsto \sum (1 \# h_1) \otimes h_2`. -/
 theorem coactAlgHom_eq_lift (μ : LeftModuleAlgebra R H A) :
     ComoduleAlgebra.coactAlgHom R H (SmashProduct μ) =
       lift _ _ ((smashCompatible_includeA_includeH (μ := μ)).includeLeft_map_comul
@@ -190,7 +201,8 @@ theorem coactAlgHom_eq_lift (μ : LeftModuleAlgebra R H A) :
   algHom_ext (by rw [coactAlgHom_comp_includeA, lift_comp_includeA])
     (by rw [coactAlgHom_comp_includeH, lift_comp_includeH])
 
-/-- Under the identification `A # H ≃ A ⊗ H`, the coaction is the cofree coaction `id ⊗ Δ`. -/
+/-- Under the identification $`A \# H \simeq A \otimes H`, the coaction is the cofree coaction
+$`id \otimes \Delta`. -/
 theorem rTensor_linearEquivTensor_coact (x : SmashProduct μ) :
     (linearEquivTensor μ).toLinearMap.rTensor H (Comodule.coact (R := R) (C := H) x) =
       Comodule.cofreeCoact R H A (linearEquivTensor μ x) := by
@@ -207,12 +219,13 @@ section Coinvariants
 
 variable (μ : LeftModuleAlgebra R H A)
 
-/-- For every `a : A`, `includeA a` is `H`-coinvariant in `A # H`. -/
+/-- For every $`a : A`, $`\operatorname{includeA}(a)` is {lean}`H`-coinvariant in $`A \# H`. -/
 theorem includeA_mem_coinvariants (a : A) :
     includeA (μ := μ) a ∈ ComoduleAlgebra.coinvariants R H (SmashProduct μ) := by
   simp
 
-/-- Every `H`-coinvariant element of `A # H` is recovered from `retractA μ` via `includeA`. -/
+/-- Every {lean}`H`-coinvariant element of $`A \# H` is recovered from {lean}`retractA μ` via
+{name}`includeA`. -/
 theorem includeA_retractA_of_mem_coinvariants {x : SmashProduct μ}
     (hx : x ∈ ComoduleAlgebra.coinvariants R H (SmashProduct μ)) :
     includeA (retractA μ x) = x := by
@@ -225,15 +238,17 @@ theorem includeA_retractA_of_mem_coinvariants {x : SmashProduct μ}
   rw [linearEquivTensor_includeA, retractA_apply]
   exact (Comodule.mem_fixedSubcomodule_cofree_iff (linearEquivTensor μ x)).1 hmem
 
-/-- The coinvariant subalgebra `(A # H)^{co H}` equals the image `(includeA (μ := μ)).range` of
-`A`, unconditionally over any commutative semiring `R` and any `R`-bialgebra `H`. -/
+/-- The coinvariant subalgebra $`(A \# H)^{\operatorname{co} H}` equals the image
+{lean}`(includeA (μ := μ)).range` of {lean}`A`, unconditionally over any commutative semiring
+{lean}`R` and any {lean}`R`-bialgebra {lean}`H`. -/
 theorem coinvariants_eq_includeA_range :
     ComoduleAlgebra.coinvariants R H (SmashProduct μ) = (includeA (μ := μ)).range := by
   refine le_antisymm (fun x hx => ⟨retractA μ x, includeA_retractA_of_mem_coinvariants μ hx⟩) ?_
   rintro _ ⟨a, rfl⟩
   exact includeA_mem_coinvariants μ a
 
-/-- Unconditional `R`-algebra isomorphism `A ≃ₐ[R] (A # H)^{co H}` induced by `includeA`. -/
+/-- Unconditional {lean}`R`-algebra isomorphism $`A \simeq (A \# H)^{\operatorname{co} H}` (as
+$`R`-algebras) induced by {name}`includeA`. -/
 noncomputable def includeACoinvariantsEquiv :
     A ≃ₐ[R] ComoduleAlgebra.coinvariants R H (SmashProduct μ) :=
   (AlgEquiv.ofInjective (includeA (μ := μ)) includeA_injective).trans
@@ -260,7 +275,7 @@ section Functoriality
 variable {K : Type*} [Semiring K] [Bialgebra R K]
   {B : Type*} [Semiring B] [Algebra R B]
 
-/-- Naturality of the smash-product coaction with respect to `SmashProduct.mapBialg`. -/
+/-- Naturality of the smash-product coaction with respect to {name}`SmashProduct.mapBialg`. -/
 theorem coactAlgHom_comp_mapBialg {μ : LeftModuleAlgebra R K A} {ν : LeftModuleAlgebra R H B}
     (g : K →ₐc[R] H) (f : Hom μ (ν.restrict g)) :
     (ComoduleAlgebra.coactAlgHom R H (SmashProduct ν)).comp (mapBialg g f) =
@@ -281,7 +296,7 @@ theorem coactAlgHom_comp_mapBialg {μ : LeftModuleAlgebra R K A} {ν : LeftModul
     | tmul k₁ k₂ => simp
     | add x y hx hy => simp only [map_add, hx, hy]
 
-/-- Pointwise form of `coactAlgHom_comp_mapBialg`. -/
+/-- Pointwise form of {name}`coactAlgHom_comp_mapBialg`. -/
 theorem coact_mapBialg {μ : LeftModuleAlgebra R K A} {ν : LeftModuleAlgebra R H B}
     (g : K →ₐc[R] H) (f : Hom μ (ν.restrict g)) (x : SmashProduct μ) :
     Comodule.coact (R := R) (C := H) (mapBialg g f x) =
@@ -290,7 +305,8 @@ theorem coact_mapBialg {μ : LeftModuleAlgebra R K A} {ν : LeftModuleAlgebra R 
   simpa only [AlgHom.comp_apply, ComoduleAlgebra.coactAlgHom_apply] using
     AlgHom.congr_fun (coactAlgHom_comp_mapBialg g f) x
 
-/-- `SmashProduct.map f` bundled as a right `H`-comodule morphism `A # H → B # H`. -/
+/-- {lean}`SmashProduct.map f` bundled as a right {lean}`H`-comodule morphism $`A \# H \to B \# H`.
+-/
 noncomputable def mapComoduleHom {μ : LeftModuleAlgebra R H A} {ν : LeftModuleAlgebra R H B}
     (f : Hom μ ν) : Comodule.Hom R H (SmashProduct μ) (SmashProduct ν) :=
   letI := Comodule.cofree R H A
@@ -308,7 +324,7 @@ theorem mapComoduleHom_apply {μ : LeftModuleAlgebra R H A} {ν : LeftModuleAlge
     (lhom_ext (f := (mapComoduleHom f).toLinearMap) (g := (map f).toLinearMap) fun a h => by
       simp [mapComoduleHom]) x
 
-/-- The map `A # H → B # H` induced by an equivariant algebra map `A → B` is colinear. -/
+/-- The map $`A \# H \to B \# H` induced by an equivariant algebra map $`A \to B` is colinear. -/
 theorem coact_map {μ : LeftModuleAlgebra R H A} {ν : LeftModuleAlgebra R H B}
     (f : Hom μ ν) (x : SmashProduct μ) :
     Comodule.coact (R := R) (C := H) (map f x) =

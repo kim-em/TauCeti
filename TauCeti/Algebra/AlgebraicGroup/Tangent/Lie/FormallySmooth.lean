@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.FormallySmooth
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Map
 
+set_option doc.verso true
+
 /-!
 # The Lie differential of a formally smooth or formally étale morphism
 
@@ -18,7 +20,7 @@ formula for a scheme-theoretic kernel. A formally étale morphism induces a bije
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §1.e, Proposition 1.63, for the relation between
+* J. S. Milne, _Algebraic Groups_ (2017), §1.e, Proposition 1.63, for the relation between
   smoothness, differential surjectivity, and kernel dimensions for group varieties;
   §10.b, 10.6, and Appendix A.51 for the dual-number description of Lie and tangent spaces.
 -/

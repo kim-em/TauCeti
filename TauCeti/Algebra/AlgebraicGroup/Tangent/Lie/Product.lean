@@ -11,6 +11,9 @@ public import Mathlib.Algebra.Lie.Prod
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.RingTheory.Finiteness.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tangent Lie algebra of a product
@@ -27,24 +30,24 @@ arbitrary commutative coefficient algebra; it needs no antipode, finiteness, or 
 
 ## Main declarations
 
-* `Derivation.tensorProductLieEquiv`: the canonical Lie equivalence
-  `Lie(Spec (H₁ ⊗[R] H₂)) ≃ Lie(Spec H₁) × Lie(Spec H₂)`.
-* `Derivation.tensorProductLieEquiv_apply`: its two components are restriction to the tensor
-  factors.
-* `Derivation.tensorProductLieEquiv_symm_apply_tmul`: the inverse evaluated on a
+* {forward}`Derivation.tensorProductLieEquiv`: the canonical Lie equivalence
+  $`\operatorname{Lie}(\operatorname{Spec} (H_1 \otimes_{R} H_2)) \simeq \operatorname{Lie}(\operatorname{Spec} H_1) \times \operatorname{Lie}(\operatorname{Spec} H_2)`.
+* {forward}`Derivation.tensorProductLieEquiv_apply`: its two components are restriction to the
+  tensor factors.
+* {forward}`Derivation.tensorProductLieEquiv_symm_apply_tmul`: the inverse evaluated on a
   pure tensor.
-* `TauCeti.surjective_derivationCompLieHom_mulBialgHom_comp_map_iff`: surjectivity of the
+* {forward}`TauCeti.surjective_derivationCompLieHom_mulBialgHom_comp_map_iff`: surjectivity of the
   differential of the pair map is equivalent to joint surjectivity of the two differentials.
-* `Derivation.finrank_tangent_tensorProduct`: for finite-dimensional tangent spaces over a field,
-  tangent dimensions add over products.
+* {forward}`Derivation.finrank_tangent_tensorProduct`: for finite-dimensional tangent spaces over a
+  field, tangent dimensions add over products.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §10.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 11.
+* J. S. Milne, _Algebraic Groups_ (2017), §10.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 11.
 
-This supplies the direct-product compatibility for `Lie(G)` and the additive tangent-dimension
-formula.
+This supplies the direct-product compatibility for $`\operatorname{Lie}(G)` and the additive
+tangent-dimension formula.
 -/
 
 public section
@@ -89,8 +92,8 @@ private noncomputable def ofTensorProductComponents :
         (R := R) (H₁ := H₁) (H₂ := H₂))).toLinearMap.comp
       (LinearMap.snd B _ _))
 
-/-- The **left** component of the round trip: restricting the extension of `d` along
-`includeLeft` returns `d.1`. -/
+/-- The *left* component of the round trip: restricting the extension of {lean}`d` along
+{name}`Algebra.TensorProduct.includeLeft` returns {lean}`d.1`. -/
 private theorem tensorProductComponents_ofTensorProductComponents_fst
     (d : _root_.Derivation R H₁ (Bialgebra.CounitAlgebra R H₁ B) ×
       _root_.Derivation R H₂ (Bialgebra.CounitAlgebra R H₂ B)) :
@@ -113,8 +116,8 @@ private theorem tensorProductComponents_ofTensorProductComponents_fst
     d.2
   rw [hcross, add_zero]
 
-/-- The **right** component of the round trip: restricting the extension of `d` along
-`includeRight` returns `d.2`. -/
+/-- The *right* component of the round trip: restricting the extension of {lean}`d` along
+{name}`Algebra.TensorProduct.includeRight` returns {lean}`d.2`. -/
 private theorem tensorProductComponents_ofTensorProductComponents_snd
     (d : _root_.Derivation R H₁ (Bialgebra.CounitAlgebra R H₁ B) ×
       _root_.Derivation R H₂ (Bialgebra.CounitAlgebra R H₂ B)) :
@@ -245,8 +248,8 @@ theorem tensorProductLieEquiv_symm_apply
   change ofTensorProductComponents d = _
   simp [ofTensorProductComponents]
 
-/-- On a pure tensor, the tangent vector assembled from `d` is the Leibniz sum
-`ε(h₂) • d.1 h₁ + ε(h₁) • d.2 h₂`. -/
+/-- On a pure tensor, the tangent vector assembled from {lean}`d` is the Leibniz sum
+$`\varepsilon(h_2) \cdot d_1(h_1) + \varepsilon(h_1) \cdot d_2(h_2)`. -/
 theorem tensorProductLieEquiv_symm_apply_tmul
     (d : _root_.Derivation R H₁ (Bialgebra.CounitAlgebra R H₁ B) ×
       _root_.Derivation R H₂ (Bialgebra.CounitAlgebra R H₂ B))

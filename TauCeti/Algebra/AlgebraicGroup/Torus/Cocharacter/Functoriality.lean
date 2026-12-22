@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Torus.CharacterLattice.Functoriality
 public import TauCeti.Algebra.AlgebraicGroup.Torus.Cocharacter.Basic
 public import TauCeti.RepresentationTheory.GaloisLattice.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cocharacter-lattice functor of tori
@@ -23,16 +26,16 @@ lattice functors supply the functorial perfect pairing needed to form root data 
 
 ## Main declarations
 
-* `TauCeti.MultiplicativeTypeCommHopfAlgCat.cocharacterMap`: the contravariant map on geometric
-  cocharacters induced by a coordinate Hopf-algebra morphism.
-* `TauCeti.TorusCommHopfAlgCat.cocharacterLatticeFunctor`: the cocharacter-lattice functor from
-  the opposite category of torus coordinate rings to integral Galois lattices.
-* `TauCeti.MultiplicativeTypeCommHopfAlgCat.characterCocharacterPairing_map`: naturality of the
-  perfect character--cocharacter pairing.
+* {forward}`TauCeti.MultiplicativeTypeCommHopfAlgCat.cocharacterMap`: the contravariant map on
+  geometric cocharacters induced by a coordinate Hopf-algebra morphism.
+* {forward}`TauCeti.TorusCommHopfAlgCat.cocharacterLatticeFunctor`: the cocharacter-lattice functor
+  from the opposite category of torus coordinate rings to integral Galois lattices.
+* {forward}`TauCeti.MultiplicativeTypeCommHopfAlgCat.characterCocharacterPairing_map`: naturality of
+  the perfect character--cocharacter pairing.
 
 ## References
 
-See J. S. Milne, *Algebraic Groups* (2017), Definitions 12.14 and 12.17, Theorem 12.23, and
+See J. S. Milne, _Algebraic Groups_ (2017), Definitions 12.14 and 12.17, Theorem 12.23, and
 Corollary 12.24.
 -/
 
@@ -49,8 +52,8 @@ namespace MultiplicativeTypeCommHopfAlgCat
 variable {k : Type u} [Field k]
 
 /-- The contravariant map on geometric cocharacters induced by a morphism of coordinate Hopf
-algebras. Under `X_*(T) ≃ Hom_ℤ(X^*(T), ℤ)`, it is precomposition with the covariant map
-on geometric characters. -/
+algebras. Under $`X_*(T) \simeq \operatorname{Hom}_{\mathbb{Z}}(X^*(T), \mathbb{Z})`, it is
+precomposition with the covariant map on geometric characters. -/
 noncomputable def cocharacterMap {S T : MultiplicativeTypeCommHopfAlgCat k} (f : S ⟶ T) :
     cocharacterLattice T →ₗ[ℤ] cocharacterLattice S :=
   (cocharacterLatticeLinearEquivDual S).symm.toLinearMap.comp <|

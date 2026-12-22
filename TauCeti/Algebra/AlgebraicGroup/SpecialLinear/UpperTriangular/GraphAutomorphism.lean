@@ -8,13 +8,15 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.GraphAutomorphism
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.UpperTriangular.RootSubgroup
 
+set_option doc.verso true
+
 /-!
 # The type-A graph involution preserves the standard Borel
 
 Signed reverse inverse transpose preserves the upper-triangular subgroup scheme of
-`SL_{r+1}` over every commutative base ring. This is the standard Borel in the special-linear
-pinning. The assertion is scheme-theoretic: the coordinate automorphism preserves its Hopf
-ideal and induces an involution of its coordinate algebra and group scheme. No reducedness
+$`\operatorname{SL}_{r+1}` over every commutative base ring. This is the standard Borel in the
+special-linear pinning. The assertion is scheme-theoretic: the coordinate automorphism preserves its
+Hopf ideal and induces an involution of its coordinate algebra and group scheme. No reducedness
 hypothesis on the base or value algebra is needed.
 
 The restricted involution agrees with the ambient graph automorphism under the closed
@@ -24,11 +26,11 @@ automorphism; they do not assert a general isomorphism theorem for pinned groups
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Chapter 12.
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, Chapter 12.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
 
-The matrix normalization is `TauCeti.typeAGraphAutomorphism`. The construction uses
-`TauCeti.CommHopfAlgCat.quotientIsoOfComapEq` to restrict the represented special-linear
+The matrix normalization is {name}`TauCeti.typeAGraphAutomorphism`. The construction uses
+{name}`TauCeti.CommHopfAlgCat.quotientIsoOfComapEq` to restrict the represented special-linear
 graph involution to the upper-triangular quotient.
 -/
 
@@ -98,7 +100,8 @@ theorem comap_definingHopfIdeal_typeAGraphCoordinateIso :
   exact HopfIdeal.comapOfSurjective_eq_of_hom_le_of_inv_le _ _ hhom
     (by simpa only [SpecialLinear.typeAGraphCoordinateIso_inv] using hhom)
 
-/-- The coordinate graph involution restricted to the upper-triangular subgroup of `SL_{r+1}`. -/
+/-- The coordinate graph involution restricted to the upper-triangular subgroup of
+$`\operatorname{SL}_{r+1}`. -/
 noncomputable def typeAGraphCoordinateIso :
     coordinateHopfAlgebra R (r + 1) ≅ coordinateHopfAlgebra R (r + 1) :=
   CommHopfAlgCat.quotientIsoOfComapEq (SpecialLinear.typeAGraphCoordinateIso R r)

@@ -17,25 +17,33 @@ import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Etale
 import TauCeti.Algebra.AlgebraicGroup.ProjectiveGeneralLinear.SpecialLinear
 import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Center.FiniteFlat
 import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The central kernel of an integrated `sl₂` triple and `PGL₂` factorization
+# The central kernel of an integrated $`sl_2` triple and $`\operatorname{PGL}_2` factorization
 
-This file classifies the algebraic image of an integrated `sl₂` triple `SL₂ ⟶ G` (for a finite-type
-affine group `G = Spec H` over a characteristic-zero field `k`) up to central isogeny into simply
-connected (`SL₂`) versus adjoint (`PGL₂`) type. Its scheme-theoretic kernel is finite étale and
-central in `SL₂`, hence either trivial (`HopfIdeal.augmentation`) or `Z(SL₂)`
-(`IsSl2Triple.kernelHopfIdeal_sl2CoordinateMap_eq_augmentation_or_eq_centerDefiningIdeal`), and it
-factors uniquely through `SL₂ ⟶ PGL₂` iff its kernel equals `Z(SL₂)`
-(`IsSl2Triple.existsUnique_comp_conjugationMap_sl2CoordinateMap_iff`). Both types occur via
-`SpecialLinear.isSl2Triple_tangentLieEquivSl_symm_single` and
-`SpecialLinear.isSl2Triple_derivationCompLieHom_conjugationMap`.
+This file classifies the algebraic image of an integrated $`sl_2` triple
+$`\operatorname{SL}_2 \longrightarrow G` (for a finite-type affine group
+$`G = \operatorname{Spec} H` over a characteristic-zero field $`k`) up to central isogeny into
+simply connected ($`\operatorname{SL}_2`) versus adjoint ($`\operatorname{PGL}_2`) type. Its
+scheme-theoretic kernel is finite étale and central in $`\operatorname{SL}_2`, hence either trivial
+({name (full := TauCeti.HopfIdeal.augmentation)}`HopfIdeal.augmentation`) or
+$`Z(\operatorname{SL}_2)`
+({forward}`IsSl2Triple.kernelHopfIdeal_sl2CoordinateMap_eq_augmentation_or_eq_centerDefiningIdeal`),
+and it factors uniquely through $`\operatorname{SL}_2 \longrightarrow \operatorname{PGL}_2` iff its
+kernel equals $`Z(\operatorname{SL}_2)`
+({forward}`IsSl2Triple.existsUnique_comp_conjugationMap_sl2CoordinateMap_iff`). Both types occur via
+{name (full := TauCeti.SpecialLinear.isSl2Triple_tangentLieEquivSl_symm_single)}`SpecialLinear.isSl2Triple_tangentLieEquivSl_symm_single`
+and
+{name (full := TauCeti.SpecialLinear.isSl2Triple_derivationCompLieHom_conjugationMap)}`SpecialLinear.isSl2Triple_derivationCompLieHom_conjugationMap`.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, 2nd ed., §7; J. S. Milne, *Algebraic Groups*, Ch. 10, 21.
-* D. H. Collingwood and W. M. McGovern, *Nilpotent Orbits in Semisimple Lie Algebras*, §3.3, §3.7.
-* J. E. Humphreys, *Conjugacy Classes in Semisimple Algebraic Groups*, AMS, 1995, §8.4.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed., §7; J. S. Milne, _Algebraic Groups_, Ch. 10, 21.
+* D. H. Collingwood and W. M. McGovern, _Nilpotent Orbits in Semisimple Lie Algebras_, §3.3, §3.7.
+* J. E. Humphreys, _Conjugacy Classes in Semisimple Algebraic Groups_, AMS, 1995, §8.4.
 -/
 
 public section
@@ -51,7 +59,7 @@ universe u
 variable {k H : Type u} [Field k] [CharZero k] [CommRing H] [HopfAlgebra k H]
   [Algebra.FiniteType k H] {h e f : Derivation k H (Bialgebra.CounitAlgebra k H k)}
 
-/-- **The scheme-theoretic kernel of `t.sl2CoordinateMap` has trivial tangent Lie algebra.** -/
+/-- *The scheme-theoretic kernel of {lean}`t.sl2CoordinateMap` has trivial tangent Lie algebra.* -/
 @[simp] theorem lieSubalgebra_kernelHopfIdeal_sl2CoordinateMap (t : IsSl2Triple h e f) :
     (CommHopfAlgCat.kernelHopfIdeal t.sl2CoordinateMap).lieSubalgebra (B := k) = ⊥ := by
   ext d; rw [CommHopfAlgCat.lieSubalgebra_kernelHopfIdeal, LieIdeal.mem_toLieSubalgebra,
@@ -59,21 +67,22 @@ variable {k H : Type u} [Field k] [CharZero k] [CommRing H] [HopfAlgebra k H]
   exact ⟨fun hd ↦ t.derivationCompLieHom_sl2CoordinateMap_injective (hd.trans (map_zero _).symm),
     fun hd ↦ hd ▸ map_zero _⟩
 
-/-- **The scheme-theoretic kernel of `t.sl2CoordinateMap` is étale over `k`.** -/
+/-- *The scheme-theoretic kernel of {lean}`t.sl2CoordinateMap` is étale over {lean}`k`.* -/
 theorem algebraEtale_quotient_kernelHopfIdeal_sl2CoordinateMap (t : IsSl2Triple h e f) :
     Algebra.Etale k (SpecialLinear.coordinateHopfAlgebra k 2 ⧸
       (CommHopfAlgCat.kernelHopfIdeal t.sl2CoordinateMap).toIdeal) :=
   (CommHopfAlgCat.algebraEtale_quotient_kernelHopfIdeal_iff t.sl2CoordinateMap).mpr
     t.derivationCompLieHom_sl2CoordinateMap_injective
 
-/-- **The scheme-theoretic kernel of `t.sl2CoordinateMap` is finite over `k`.** -/
+/-- *The scheme-theoretic kernel of {lean}`t.sl2CoordinateMap` is finite over {lean}`k`.* -/
 theorem moduleFinite_quotient_kernelHopfIdeal_sl2CoordinateMap (t : IsSl2Triple h e f) :
     Module.Finite k (SpecialLinear.coordinateHopfAlgebra k 2 ⧸
       (CommHopfAlgCat.kernelHopfIdeal t.sl2CoordinateMap).toIdeal) :=
   CommHopfAlgCat.moduleFinite_quotient_kernelHopfIdeal_of_derivationCompLieHom_injective
     t.derivationCompLieHom_sl2CoordinateMap_injective
 
-/-- **The scheme-theoretic kernel of `t.sl2CoordinateMap` is central in `SL₂`.** -/
+/-- *The scheme-theoretic kernel of {name}`sl2CoordinateMap` is central in
+$`\operatorname{SL}_2`.* -/
 theorem isCentral_kernelHopfIdeal_sl2CoordinateMap (t : IsSl2Triple h e f) :
     (CommHopfAlgCat.kernelHopfIdeal t.sl2CoordinateMap).IsCentral := by
   let _ := t.moduleFinite_quotient_kernelHopfIdeal_sl2CoordinateMap
@@ -85,14 +94,17 @@ theorem isCentral_kernelHopfIdeal_sl2CoordinateMap (t : IsSl2Triple h e f) :
     (CommHopfAlgCat.isNormal_kernelHopfIdeal t.sl2CoordinateMap)
     (SpecialLinear.geometricallyConnectedCommHopfAlgProperty_coordinateHopfAlgebra k 2)
 
-/-- **The scheme-theoretic kernel of `SL₂ ⟶ G` is contained in `Z(SL₂) = μ₂`.** -/
+/-- *The scheme-theoretic kernel of $`\operatorname{SL}_2 \longrightarrow G` is contained in
+$`Z(\operatorname{SL}_2) = \mu_2`.* -/
 theorem centerDefiningIdeal_le_kernelHopfIdeal_sl2CoordinateMap (t : IsSl2Triple h e f) :
     CommHopfAlgCat.centerDefiningIdeal (SpecialLinear.coordinateHopfAlgebra k 2) ≤
       CommHopfAlgCat.kernelHopfIdeal t.sl2CoordinateMap :=
   (CommHopfAlgCat.centerDefiningIdeal_le_iff _ _).mpr t.isCentral_kernelHopfIdeal_sl2CoordinateMap
 
-/-- **Kernel dichotomy for integrated `sl₂` triples.** The scheme-theoretic kernel of `SL₂ ⟶ G` is
-either trivial (`HopfIdeal.augmentation`) or the full center `Z(SL₂)` (`centerDefiningIdeal`). -/
+/-- *Kernel dichotomy for integrated $`sl_2` triples.* The scheme-theoretic kernel of
+$`\operatorname{SL}_2 \longrightarrow G` is either trivial ({name}`HopfIdeal.augmentation`) or the
+full center $`Z(\operatorname{SL}_2)`
+({name (full := TauCeti.CommHopfAlgCat.centerDefiningIdeal)}`centerDefiningIdeal`). -/
 theorem kernelHopfIdeal_sl2CoordinateMap_eq_augmentation_or_eq_centerDefiningIdeal
     (t : IsSl2Triple h e f) :
     CommHopfAlgCat.kernelHopfIdeal t.sl2CoordinateMap =
@@ -120,8 +132,10 @@ theorem kernelHopfIdeal_sl2CoordinateMap_eq_augmentation_or_eq_centerDefiningIde
   · exact Or.inl (HopfIdeal.eq_of_le_of_finrank_quotient_le hKε (h1.trans hdimε.symm).le)
   · exact Or.inr (HopfIdeal.eq_of_le_of_finrank_quotient_le hZK (hdimZ.trans h2.symm).le).symm
 
-/-- **`PGL₂` factorization.** `t.sl2CoordinateMap` factors (uniquely) through `SL₂ ⟶ PGL₂`
-(`SpecialLinear.conjugationMap 2 k`) if and only if its scheme-theoretic kernel equals `Z(SL₂)`. -/
+/-- *$`\operatorname{PGL}_2` factorization.* {lean}`t.sl2CoordinateMap` factors (uniquely) through
+$`\operatorname{SL}_2 \longrightarrow \operatorname{PGL}_2`
+({lean}`SpecialLinear.conjugationMap 2 k`) if and only if its scheme-theoretic kernel equals
+$`Z(\operatorname{SL}_2)`. -/
 theorem existsUnique_comp_conjugationMap_sl2CoordinateMap_iff (t : IsSl2Triple h e f) :
     (∃! ψ : CommHopfAlgCat.of k H ⟶ ProjectiveGeneralLinear.coordinateHopfAlgebra 2 k,
         ψ ≫ SpecialLinear.conjugationMap 2 k = t.sl2CoordinateMap) ↔
@@ -139,21 +153,24 @@ universe u
 
 variable (k : Type u) [Field k] [CharZero k]
 
-/-- The integrated morphism of the standard `sl₂` triple on `SL₂` has trivial kernel. -/
+/-- The integrated morphism of the standard $`sl_2` triple on $`\operatorname{SL}_2` has trivial
+kernel. -/
 @[simp] theorem kernelHopfIdeal_sl2CoordinateMap_isSl2Triple_tangentLieEquivSl_symm_single :
     CommHopfAlgCat.kernelHopfIdeal (isSl2Triple_tangentLieEquivSl_symm_single k).sl2CoordinateMap =
       HopfIdeal.augmentation k (coordinateHopfAlgebra k 2) := by
   rw [IsSl2Triple.sl2CoordinateMap_tangentLieEquivSl_symm_single]
   exact CommHopfAlgCat.kernelHopfIdeal_eq_augmentation_of_surjective _ Function.surjective_id
 
-/-- `isSl2Triple_derivationCompLieHom_conjugationMap k` integrates to `SL₂ ⟶ PGL₂`. -/
+/-- {lean}`isSl2Triple_derivationCompLieHom_conjugationMap k` integrates to
+$`\operatorname{SL}_2 \longrightarrow \operatorname{PGL}_2`. -/
 @[simp] theorem sl2CoordinateMap_isSl2Triple_derivationCompLieHom_conjugationMap :
     (isSl2Triple_derivationCompLieHom_conjugationMap k).sl2CoordinateMap = conjugationMap 2 k := by
   rw [(isSl2Triple_tangentLieEquivSl_symm_single k).sl2CoordinateMap_map (conjugationMap 2 k)
       (derivationCompLieHom_conjugationMap_two_ne_zero k),
     IsSl2Triple.sl2CoordinateMap_tangentLieEquivSl_symm_single, Category.comp_id]
 
-/-- `isSl2Triple_derivationCompLieHom_conjugationMap k` has scheme-theoretic kernel `Z(SL₂)`. -/
+/-- {lean}`isSl2Triple_derivationCompLieHom_conjugationMap k` has scheme-theoretic kernel
+$`Z(\operatorname{SL}_2)`. -/
 @[simp] theorem kernelHopfIdeal_sl2CoordinateMap_isSl2Triple_derivationCompLieHom_conjugationMap :
     CommHopfAlgCat.kernelHopfIdeal
         (isSl2Triple_derivationCompLieHom_conjugationMap k).sl2CoordinateMap =

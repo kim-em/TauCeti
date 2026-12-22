@@ -15,59 +15,66 @@ public import TauCeti.Algebra.Bialgebra.BaseChange
 public import TauCeti.RingTheory.Derivation.BaseChange
 import Mathlib.RingTheory.Finiteness.Descent
 import TauCeti.RingTheory.Derivation.LocallyNilpotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the tangent Lie algebra
 
-For a commutative bialgebra `H` over `R` and a commutative `R`-algebra `K`, restriction
-along `h ↦ 1 ⊗ h` identifies the tangent Lie algebra of `K ⊗[R] H` over `K` with the
-`K`-valued tangent derivations of `H`. The inverse sends `d` to `a ⊗ h ↦ a * d h`.
-This comparison requires neither flatness nor finiteness. It connects geometric base
-change to the coefficient-valued tangent space and its convolution bracket. For an extension
-of fields, `finrank_lie_baseChange` deduces invariance of Lie dimension, and
-`isKilling_lie_baseChange_iff` shows that the Lie algebra has nondegenerate Killing form exactly
-when its base change does.
+For a commutative bialgebra $`H` over $`R` and a commutative $`R`-algebra $`K`, restriction along
+$`h \mapsto 1 \otimes h` identifies the tangent Lie algebra of $`K \otimes_{R} H` over $`K` with the
+$`K`-valued tangent derivations of $`H`. The inverse sends $`d` to
+$`a \otimes h \mapsto a \cdot d(h)`. This comparison requires neither flatness nor finiteness. It
+connects geometric base change to the coefficient-valued tangent space and its convolution bracket.
+For an extension of fields,
+{forward (full := TauCeti.finrank_lie_baseChange)}`finrank_lie_baseChange` deduces invariance of Lie
+dimension, and
+{forward (full := TauCeti.isKilling_lie_baseChange_iff)}`isKilling_lie_baseChange_iff` shows that
+the Lie algebra has nondegenerate Killing form exactly when its base change does.
 
 The comparison is compatible with invariant vector fields: the left-invariant derivation of the
-`K`-linear extension of a tangent vector `d` of `H` is the scalar extension `Derivation.baseChange`
-of the left-invariant derivation of `d`. It is natural in the monoid, and the left-invariant
-derivations of the extensions of coefficient-valued tangent vectors are natural in the
-coefficient algebra.
+$`K`-linear extension of a tangent vector $`d` of $`H` is the scalar extension
+{name}`Derivation.baseChange` of the left-invariant derivation of $`d`. It is natural in the monoid,
+and the left-invariant derivations of the extensions of coefficient-valued tangent vectors are
+natural in the coefficient algebra.
 
-When the augmentation cotangent space of `H` is finite projective, the Lie algebra of
-`Spec H` is the dual of that space. For a commutative `R`-algebra `S`,
-`Derivation.cotangentDualBaseChangeEquiv` composes the comparison above with scalar extension of
-tangent vectors and cotangent duality, identifying the scalar extension of this dual with the
-dual for `S ⊗[R] H`, again with no flatness assumption.
+When the augmentation cotangent space of $`H` is finite projective, the Lie algebra of
+$`\operatorname{Spec} H` is the dual of that space. For a commutative $`R`-algebra $`S`,
+{forward}`Derivation.cotangentDualBaseChangeEquiv` composes the comparison above with scalar
+extension of tangent vectors and cotangent duality, identifying the scalar extension of this dual
+with the dual for $`S \otimes_{R} H`, again with no flatness assumption.
 
 ## Main declarations
 
-* `TauCeti.tangentBaseChangeLieEquiv`: tangent vectors of `K ⊗[R] H` over `K` are the
-  `K`-valued tangent vectors of `H`.
-* `TauCeti.Bialgebra.leftInvariantDerivation_tangentBaseChangeLieEquiv_mapValue`: the
+* {forward}`TauCeti.tangentBaseChangeLieEquiv`: tangent vectors of $`K \otimes_{R} H` over $`K` are
+  the $`K`-valued tangent vectors of $`H`.
+* {forward}`TauCeti.Bialgebra.leftInvariantDerivation_tangentBaseChangeLieEquiv_mapValue`: the
   left-invariant vector field of the extended tangent vector is the scalar extension
-  `Derivation.baseChange` of that of `d`.
-* `BialgHom.tangentBaseChangeLieEquiv_derivationComp`: the comparison commutes with pullback of
-  tangent vectors along a bialgebra morphism and its base change.
-* `AlgHom.map_leftInvariantDerivation_tangentBaseChangeLieEquiv`: a homomorphism of coefficient
-  algebras intertwines the left-invariant vector fields of the extended tangent vectors.
-* `AlgHom.exists_iterate_leftInvariantDerivation_mapValue_eq_zero`: local nilpotence of these
-  vector fields passes along a homomorphism of coefficient algebras.
-* `Derivation.cotangentDualBaseChangeEquiv`: the Lie algebra of `Spec (S ⊗[R] H)` is the scalar
-  extension of the Lie algebra of `Spec H`.
-* `Derivation.cotangentDualBaseChangeEquiv_tmul_apply_cotangentMap`: its value on the cotangent
-  class of `1 ⊗ h`, which determines it (`TauCeti.Bialgebra.dual_ext_cotangentMap_one_tmul`).
-* `Derivation.dualCotangentMap_map_cotangentDualBaseChangeEquiv_tmul`,
-  `Derivation.dualCotangentMap_lid_symm_cotangentDualBaseChangeEquiv` and
-  `Derivation.dualCotangentMap_baseChangeTowerBialgEquiv_cotangentDualBaseChangeEquiv_tmul`: the
-  comparison is natural in `H`, trivial along the identity of `R`, and composes in stages.
+  {name}`Derivation.baseChange` of that of $`d`.
+* {forward}`BialgHom.tangentBaseChangeLieEquiv_derivationComp`: the comparison commutes with
+  pullback of tangent vectors along a bialgebra morphism and its base change.
+* {forward}`AlgHom.map_leftInvariantDerivation_tangentBaseChangeLieEquiv`: a homomorphism of
+  coefficient algebras intertwines the left-invariant vector fields of the extended tangent vectors.
+* {forward}`AlgHom.exists_iterate_leftInvariantDerivation_mapValue_eq_zero`: local nilpotence of
+  these vector fields passes along a homomorphism of coefficient algebras.
+* {forward}`Derivation.cotangentDualBaseChangeEquiv`: the Lie algebra of
+  $`\operatorname{Spec} (S \otimes_{R} H)` is the scalar extension of the Lie algebra of
+  $`\operatorname{Spec} H`.
+* {forward}`Derivation.cotangentDualBaseChangeEquiv_tmul_apply_cotangentMap`: its value on the
+  cotangent class of $`1 \otimes h`, which determines it
+  ({forward}`TauCeti.Bialgebra.dual_ext_cotangentMap_one_tmul`).
+* {forward}`Derivation.dualCotangentMap_map_cotangentDualBaseChangeEquiv_tmul`,
+  {forward}`Derivation.dualCotangentMap_lid_symm_cotangentDualBaseChangeEquiv` and
+  {forward}`Derivation.dualCotangentMap_baseChangeTowerBialgEquiv_cotangentDualBaseChangeEquiv_tmul`:
+  the comparison is natural in $`H`, trivial along the identity of $`R`, and composes in stages.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §10.a.
+* J. S. Milne, _Algebraic Groups_ (2017), §10.a.
 
 The tensor calculation for compatibility with convolution follows the point comparison in
-`TauCeti.Algebra.AlgebraicGroup.BaseChange.Basic`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.BaseChange.Basic`.
 -/
 
 public section
@@ -81,7 +88,7 @@ noncomputable section
 variable {R K H : Type*} [CommRing R] [CommRing K] [CommRing H]
   [Algebra R K] [Bialgebra R H]
 
-/-- The `K`-linear extension of a tangent vector, with its coefficient type transported. -/
+/-- The {lean}`K`-linear extension of a tangent vector, with its coefficient type transported. -/
 private def extendTangentLinear (d : Derivation R H (Bialgebra.CounitAlgebra R H K)) :
     K ⊗[R] H →ₗ[K] Bialgebra.CounitAlgebra K (K ⊗[R] H) K :=
   (Bialgebra.CounitAlgebra.algEquivSelf K (K ⊗[R] H) K).symm.toLinearMap.comp
@@ -221,7 +228,7 @@ def tangentBaseChangeLieEquiv :
           (restrictTangent_extendTangent d) (restrictTangent_extendTangent e)).symm.trans
             (restrictTangent_lie (extendTangent d) (extendTangent e)).symm) }
 
-/-- Base change extends a tangent vector by `K`-linearity. -/
+/-- Base change extends a tangent vector by {lean}`K`-linearity. -/
 @[simp]
 theorem tangentBaseChangeLieEquiv_tmul
     (d : Derivation R H (Bialgebra.CounitAlgebra R H K)) (a : K) (h : H) :
@@ -236,7 +243,7 @@ theorem tangentBaseChangeLieEquiv_tmul
   rw [tangentBaseChangeLinearEquiv_apply]
   exact extendTangent_tmul d a h
 
-/-- The inverse Lie comparison restricts along `h ↦ 1 ⊗ h`. -/
+/-- The inverse Lie comparison restricts along $`h \mapsto 1 \otimes h`. -/
 @[simp]
 theorem tangentBaseChangeLieEquiv_symm_apply
     (d : Derivation K (K ⊗[R] H) (Bialgebra.CounitAlgebra K (K ⊗[R] H) K)) (h : H) :
@@ -251,9 +258,10 @@ theorem tangentBaseChangeLieEquiv_symm_apply
   rw [tangentBaseChangeLinearEquiv_symm_apply]
   exact restrictTangent_apply d h
 
-/-- **The comparison of tangent vectors is natural in the monoid**: for a bialgebra morphism
-`φ : H →ₐc[R] L`, extending the pullback of a `K`-valued tangent vector `d` of `L` along `φ`
-gives the pullback of the extension of `d` along the base change `id ⊗ φ`. -/
+/-- *The comparison of tangent vectors is natural in the monoid*: for a bialgebra morphism
+{lean}`φ : H →ₐc[R] L`, extending the pullback of a {lean}`K`-valued tangent vector {lean}`d` of
+{lean}`L` along {lean}`φ` gives the pullback of the extension of {lean}`d` along the base change
+$`id \otimes \varphi`. -/
 theorem _root_.BialgHom.tangentBaseChangeLieEquiv_derivationComp {L : Type*} [CommRing L]
     [Bialgebra R L] (φ : H →ₐc[R] L) (d : Derivation R L (Bialgebra.CounitAlgebra R L K)) :
     tangentBaseChangeLieEquiv (derivationComp φ d) =
@@ -270,10 +278,10 @@ theorem _root_.BialgHom.tangentBaseChangeLieEquiv_derivationComp {L : Type*} [Co
 
 end
 
-/-- Extension of the ground field preserves the dimension of the Lie algebra of an affine
-monoid. This compares the Lie algebras of the original and base-changed coordinate rings, not
-merely their coefficient spaces. Without finiteness of the augmentation cotangent space, this is
-an equality in Mathlib's finite-rank convention, where infinite-dimensional spaces have `finrank`
+/-- Extension of the ground field preserves the dimension of the Lie algebra of an affine monoid.
+This compares the Lie algebras of the original and base-changed coordinate rings, not merely their
+coefficient spaces. Without finiteness of the augmentation cotangent space, this is an equality in
+Mathlib's finite-rank convention, where infinite-dimensional spaces have {name}`Module.finrank`
 zero. -/
 theorem finrank_lie_baseChange {k K H : Type*} [Field k] [Field K] [Algebra k K]
     [CommRing H] [Bialgebra k H] :
@@ -284,10 +292,10 @@ theorem finrank_lie_baseChange {k K H : Type*} [Field k] [Field K] [Algebra k K]
     Derivation.finrank_tangent_baseChange
 
 /-- Extension of the ground field preserves and reflects nondegeneracy of the Killing form of the
-Lie algebra of an affine monoid: the Lie algebra of `K ⊗[k] H` has nondegenerate Killing form
-exactly when `Lie(G)` does. When the augmentation cotangent space is infinite-dimensional, neither
-Lie algebra is Killing in Mathlib's convention, where the trace on a module without a finite
-basis is zero. -/
+Lie algebra of an affine monoid: the Lie algebra of $`K \otimes_{k} H` has nondegenerate Killing
+form exactly when $`\operatorname{Lie}(G)` does. When the augmentation cotangent space is
+infinite-dimensional, neither Lie algebra is Killing in Mathlib's convention, where the trace on a
+module without a finite basis is zero. -/
 theorem isKilling_lie_baseChange_iff {k K H : Type*} [Field k] [Field K] [Algebra k K]
     [CommRing H] [Bialgebra k H] :
     LieAlgebra.IsKilling K
@@ -329,16 +337,16 @@ open scoped _root_.TensorProduct
 
 variable {R S H : Type*} [CommRing R] [CommRing S] [Algebra R S] [CommRing H] [Bialgebra R H]
 
-/-- The cotangent class of `s ⊗ h` in the cotangent space of `S ⊗[R] H` over `S` is `s` times the
-class of `1 ⊗ h`. -/
+/-- The cotangent class of $`s \otimes h` in the cotangent space of $`S \otimes_{R} H` over
+{lean}`S` is {lean}`s` times the class of $`1 \otimes h`. -/
 theorem cotangentMap_tmul (s : S) (h : H) :
     Bialgebra.cotangentMap S (S ⊗[R] H) (s ⊗ₜ h) =
       s • Bialgebra.cotangentMap S (S ⊗[R] H) (1 ⊗ₜ h) := by
   rw [← LinearMap.map_smul, TensorProduct.smul_tmul', smul_eq_mul, mul_one]
 
-/-- **A tangent vector of `Spec (S ⊗[R] H)` is determined by its values on `1 ⊗ H`**: two linear
-functionals on the cotangent space of `S ⊗[R] H` over `S` agree once they agree on the cotangent
-classes of the elements `1 ⊗ h`. -/
+/-- *A tangent vector of $`\operatorname{Spec} (S \otimes_{R} H)` is determined by its values on
+$`1 \otimes H`*: two linear functionals on the cotangent space of $`S \otimes_{R} H` over {lean}`S`
+agree once they agree on the cotangent classes of the elements $`1 \otimes h`. -/
 theorem dual_ext_cotangentMap_one_tmul
     {f g : Module.Dual S (Bialgebra.CotangentSpace S (S ⊗[R] H))}
     (hfg : ∀ h : H, f (Bialgebra.cotangentMap S (S ⊗[R] H) (1 ⊗ₜ h)) =
@@ -350,10 +358,10 @@ theorem dual_ext_cotangentMap_one_tmul
   | tmul s h => rw [cotangentMap_tmul, LinearMap.map_smul, LinearMap.map_smul, hfg]
   | add y z hy hz => simp only [map_add, hy, hz]
 
-/-- **The invariant vector field of a base-changed tangent vector is the scalar extension of the
-invariant vector field**: if `D` is the left-invariant derivation of `d`, the left-invariant
-derivation of the `S`-linear extension of `d` to `S ⊗[R] H` is `Derivation.baseChange` of `D`,
-which sends `s ⊗ h` to `s ⊗ D h`. -/
+/-- *The invariant vector field of a base-changed tangent vector is the scalar extension of the
+invariant vector field*: if $`D` is the left-invariant derivation of {lean}`d`, the left-invariant
+derivation of the {lean}`S`-linear extension of {lean}`d` to $`S \otimes_{R} H` is
+{name}`Derivation.baseChange` of $`D`, which sends $`s \otimes h` to $`s \otimes D h`. -/
 @[simp]
 theorem leftInvariantDerivation_tangentBaseChangeLieEquiv_mapValue
     (d : Derivation R H (CounitAlgebra R H R)) :
@@ -374,10 +382,11 @@ theorem leftInvariantDerivation_tangentBaseChangeLieEquiv_mapValue
       TensorProduct.smul_tmul', smul_eq_mul, mul_one, TensorProduct.tmul_smul]
     rw [Algebra.smul_def, mul_comm]
 
-/-- **Invariant vector fields are natural in the value algebra**: for a homomorphism
-`φ : A →ₐ[R] B` of commutative `R`-algebras and an `A`-valued tangent vector `d` of `H`, the ring
-homomorphism `φ ⊗ id : A ⊗[R] H → B ⊗[R] H` intertwines the left-invariant derivation of the
-extension of `d` with that of the extension of `φ ∘ d`. -/
+/-- *Invariant vector fields are natural in the value algebra*: for a homomorphism
+{lean}`φ : A →ₐ[R] B` of commutative {lean}`R`-algebras and an {lean}`A`-valued tangent vector
+{lean}`d` of {lean}`H`, the ring homomorphism
+$`\varphi \otimes id : A \otimes_{R} H \to B \otimes_{R} H` intertwines the left-invariant
+derivation of the extension of {lean}`d` with that of the extension of $`\varphi \circ d`. -/
 theorem _root_.AlgHom.map_leftInvariantDerivation_tangentBaseChangeLieEquiv {A B : Type*}
     [CommRing A] [Algebra R A] [CommRing B] [Algebra R B] (φ : A →ₐ[R] B)
     (d : Derivation R H (CounitAlgebra R H A)) (x : A ⊗[R] H) :
@@ -413,10 +422,11 @@ theorem _root_.AlgHom.map_iterate_leftInvariantDerivation_tangentBaseChangeLieEq
   Function.Semiconj.iterate_right
     (φ.map_leftInvariantDerivation_tangentBaseChangeLieEquiv d) n x
 
-/-- **Local nilpotence of invariant vector fields passes along a homomorphism of value
-algebras.** Let `φ : A →ₐ[R] B` be a homomorphism of commutative `R`-algebras and `d` an
-`A`-valued tangent vector of `H`. If the left-invariant derivation of the extension of `d` to
-`A ⊗[R] H` is locally nilpotent, so is that of the extension of `φ ∘ d` to `B ⊗[R] H`. -/
+/-- *Local nilpotence of invariant vector fields passes along a homomorphism of value algebras.* Let
+{lean}`φ : A →ₐ[R] B` be a homomorphism of commutative {lean}`R`-algebras and {lean}`d` an
+{lean}`A`-valued tangent vector of {lean}`H`. If the left-invariant derivation of the extension of
+{lean}`d` to $`A \otimes_{R} H` is locally nilpotent, so is that of the extension of
+$`\varphi \circ d` to $`B \otimes_{R} H`. -/
 theorem _root_.AlgHom.exists_iterate_leftInvariantDerivation_mapValue_eq_zero {A B : Type*}
     [CommRing A] [Algebra R A] [CommRing B] [Algebra R B] (φ : A →ₐ[R] B)
     {d : Derivation R H (CounitAlgebra R H A)}
@@ -448,9 +458,10 @@ variable [Module.Finite R (Bialgebra.CotangentSpace R H)]
   [Module.Projective R (Bialgebra.CotangentSpace R H)]
 
 variable (R S H) in
-/-- **Base change of the Lie algebra.** The Lie algebra of `Spec (S ⊗[R] H)` over `S` is the
-scalar extension of the Lie algebra of `Spec H`. The comparison extends a tangent vector of `H`
-`S`-linearly to `S ⊗[R] H`, through coefficient-valued tangent vectors. -/
+/-- *Base change of the Lie algebra.* The Lie algebra of $`\operatorname{Spec} (S \otimes_{R} H)`
+over {lean}`S` is the scalar extension of the Lie algebra of $`\operatorname{Spec} H`. The
+comparison extends a tangent vector of {lean}`H` {lean}`S`-linearly to $`S \otimes_{R} H`, through
+coefficient-valued tangent vectors. -/
 noncomputable def cotangentDualBaseChangeEquiv :
     S ⊗[R] Module.Dual R (Bialgebra.CotangentSpace R H) ≃ₗ[S]
       Module.Dual S (Bialgebra.CotangentSpace S (S ⊗[R] H)) :=
@@ -459,7 +470,7 @@ noncomputable def cotangentDualBaseChangeEquiv :
       (cotangentLinearEquiv (R := S) (A := S ⊗[R] H) (B := S)).symm)
 
 /-- Under cotangent duality, the comparison of Lie algebras is the extension of tangent vectors
-from `H` to `S ⊗[R] H`. -/
+from {lean}`H` to $`S \otimes_{R} H`. -/
 @[simp]
 theorem cotangentLinearEquiv_cotangentDualBaseChangeEquiv
     (z : S ⊗[R] Module.Dual R (Bialgebra.CotangentSpace R H)) :
@@ -469,9 +480,9 @@ theorem cotangentLinearEquiv_cotangentDualBaseChangeEquiv
   simp only [cotangentDualBaseChangeEquiv, LinearEquiv.trans_apply, LinearEquiv.apply_symm_apply,
     LieEquiv.coe_toLinearEquiv]
 
-/-- The base-changed functional `s ⊗ x` takes the value `s * x (dh)` on the cotangent class of
-`1 ⊗ h`. These classes span the cotangent space of `S ⊗[R] H` over `S`, so this determines the
-comparison. -/
+/-- The base-changed functional $`s \otimes x` takes the value $`s \cdot x(dh)` on the cotangent
+class of $`1 \otimes h`. These classes span the cotangent space of $`S \otimes_{R} H` over
+{lean}`S`, so this determines the comparison. -/
 @[simp]
 theorem cotangentDualBaseChangeEquiv_tmul_apply_cotangentMap (s : S)
     (x : Module.Dual R (Bialgebra.CotangentSpace R H)) (h : H) :
@@ -483,8 +494,9 @@ theorem cotangentDualBaseChangeEquiv_tmul_apply_cotangentMap (s : S)
     LieEquiv.coe_toLinearEquiv, tangentBaseChangeLieEquiv_tmul, one_mul,
     Bialgebra.CounitAlgebra.algEquivSelf_symm_apply]
 
-/-- The tangent vector of `Spec (S ⊗[R] H)` attached to the scalar extension `s ⊗ x` takes the
-value `s * x (dh)` on `1 ⊗ h`, after identifying counit-valued coefficients with `S`. -/
+/-- The tangent vector of $`\operatorname{Spec} (S \otimes_{R} H)` attached to the scalar extension
+$`s \otimes x` takes the value $`s \cdot x(dh)` on $`1 \otimes h`, after identifying counit-valued
+coefficients with {lean}`S`. -/
 theorem algEquivSelf_cotangentLinearEquiv_cotangentDualBaseChangeEquiv_tmul_apply (s : S)
     (x : Module.Dual R (Bialgebra.CotangentSpace R H)) (h : H) :
     Bialgebra.CounitAlgebra.algEquivSelf S (S ⊗[R] H) S
@@ -492,9 +504,9 @@ theorem algEquivSelf_cotangentLinearEquiv_cotangentDualBaseChangeEquiv_tmul_appl
       s * algebraMap R S (x (Bialgebra.cotangentMap R H h)) := by
   rw [algEquivSelf_cotangentLinearEquiv_apply, cotangentDualBaseChangeEquiv_tmul_apply_cotangentMap]
 
-/-- **The comparison of Lie algebras is natural**: for a bialgebra morphism `φ : H →ₐc[R] L`, the
-differential of its base change `id ⊗ φ` corresponds to the scalar extension of the differential
-of `φ`. -/
+/-- *The comparison of Lie algebras is natural*: for a bialgebra morphism {lean}`φ : H →ₐc[R] L`,
+the differential of its base change $`id \otimes \varphi` corresponds to the scalar extension of the
+differential of {lean}`φ`. -/
 theorem dualCotangentMap_map_cotangentDualBaseChangeEquiv_tmul {L : Type*} [CommRing L]
     [Bialgebra R L] [Module.Finite R (Bialgebra.CotangentSpace R L)]
     [Module.Projective R (Bialgebra.CotangentSpace R L)] (φ : H →ₐc[R] L) (s : S)
@@ -507,9 +519,9 @@ theorem dualCotangentMap_map_cotangentDualBaseChangeEquiv_tmul {L : Type*} [Comm
     cotangentDualBaseChangeEquiv_tmul_apply_cotangentMap,
     cotangentDualBaseChangeEquiv_tmul_apply_cotangentMap, dualCotangentMap_apply_cotangentMap]
 
-/-- **Base change along the identity is trivial on Lie algebras**: across the identification
-`H ≃ R ⊗[R] H`, the comparison of Lie algebras is the identification
-`R ⊗[R] Lie(G) ≃ Lie(G)`. -/
+/-- *Base change along the identity is trivial on Lie algebras*: across the identification
+$`H \simeq R \otimes_{R} H`, the comparison of Lie algebras is the identification
+$`R \otimes_{R} \operatorname{Lie}(G) \simeq \operatorname{Lie}(G)`. -/
 theorem dualCotangentMap_lid_symm_cotangentDualBaseChangeEquiv
     (z : R ⊗[R] Module.Dual R (Bialgebra.CotangentSpace R H)) :
     dualCotangentMap (Bialgebra.TensorProduct.lid R H).symm.toBialgHom
@@ -525,10 +537,11 @@ theorem dualCotangentMap_lid_symm_cotangentDualBaseChangeEquiv
       TensorProduct.lid_tmul, LinearMap.smul_apply, smul_eq_mul, Algebra.algebraMap_self,
       RingHom.id_apply]
 
-/-- **The comparison of Lie algebras composes in stages.** For a tower `R → S → T`, extending a
-tangent vector of `Spec H` to `Spec (S ⊗[R] H)` and then to `Spec (T ⊗[S] (S ⊗[R] H))` agrees,
-across the tower identification `T ⊗[S] (S ⊗[R] H) ≃ T ⊗[R] H`, with extending it to
-`Spec (T ⊗[R] H)` in one step. -/
+/-- *The comparison of Lie algebras composes in stages.* For a tower $`R \to S \to T`, extending a
+tangent vector of $`\operatorname{Spec} H` to $`\operatorname{Spec} (S \otimes_{R} H)` and then to
+$`\operatorname{Spec} (T \otimes_{S} (S \otimes_{R} H))` agrees, across the tower identification
+$`T \otimes_{S} (S \otimes_{R} H) \simeq T \otimes_{R} H`, with extending it to
+$`\operatorname{Spec} (T \otimes_{R} H)` in one step. -/
 theorem dualCotangentMap_baseChangeTowerBialgEquiv_cotangentDualBaseChangeEquiv_tmul
     {T : Type*} [CommRing T] [Algebra R T] [Algebra S T] [IsScalarTower R S T]
     [Module.Finite S (Bialgebra.CotangentSpace S (S ⊗[R] H))]

@@ -11,14 +11,18 @@ import TauCeti.Algebra.AlgebraicGroup.Connected.Product
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Product.Properties
 import TauCeti.Algebra.AlgebraicGroup.Smooth.Product
 import TauCeti.Algebra.AlgebraicGroup.Unipotent.NormalProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric properties of products of unipotent-radical candidates
 
-Let `I` and `J` cut out connected normal smooth unipotent closed subgroups of a finite-type
-affine group. Since `I` is normal, multiplication on the two subgroups is a homomorphism after
-their product is equipped with the conjugation semidirect-product law. Its scheme-theoretic image
-is the closed subgroup represented by `CommHopfAlgCat.productOfNormal`.
+Let $`I` and $`J` cut out connected normal smooth unipotent closed subgroups of a finite-type affine
+group. Since $`I` is normal, multiplication on the two subgroups is a homomorphism after their
+product is equipped with the conjugation semidirect-product law. Its scheme-theoretic image is the
+closed subgroup represented by
+{name (full := TauCeti.CommHopfAlgCat.productOfNormal)}`CommHopfAlgCat.productOfNormal`.
 
 The semidirect-product source is geometrically connected, because its underlying scheme is the
 direct product of the two connected factors, and it is smooth. Geometric connectedness and
@@ -29,17 +33,17 @@ unipotent-radical candidate.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.IsUnipotentRadicalCandidate.geometricallyConnected_productOfNormal`:
+* {forward}`TauCeti.HopfIdeal.IsUnipotentRadicalCandidate.geometricallyConnected_productOfNormal`:
   the multiplication image of two candidates is geometrically connected.
-* `TauCeti.HopfIdeal.IsUnipotentRadicalCandidate.smooth_productOfNormal`: the multiplication
-  image of two candidates is smooth.
-* `TauCeti.HopfIdeal.IsUnipotentRadicalCandidate.productOfNormal`: unipotent-radical candidates
-  are closed under scheme-theoretic multiplication images.
+* {forward}`TauCeti.HopfIdeal.IsUnipotentRadicalCandidate.smooth_productOfNormal`: the
+  multiplication image of two candidates is smooth.
+* {forward}`TauCeti.HopfIdeal.IsUnipotentRadicalCandidate.productOfNormal`: unipotent-radical
+  candidates are closed under scheme-theoretic multiplication images.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 6.42 and Sections 5.a, 6.a.
-* A. Borel, *Linear Algebraic Groups*, Proposition 14.4 and Section 11.21.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 6.42 and Sections 5.a, 6.a.
+* A. Borel, _Linear Algebraic Groups_, Proposition 14.4 and Section 11.21.
 
 This proves binary-product closure for connected normal smooth unipotent closed subgroups. This is
 the closure input in the maximal-dimension construction of the unipotent radical.

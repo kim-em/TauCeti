@@ -9,25 +9,30 @@ public import TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.Differential
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.RootSubgroup.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.Tangent.Basic
 
+set_option doc.verso true
+
 /-!
 # Differentials of symplectic root subgroups
 
-The differential of each represented root map `𝔾ₐ → Sp₂ₘ` sends an additive
-tangent parameter to the corresponding single matrix unit (long roots) or signed
-pair of matrix units (short roots). This identifies its image with the line spanned
-by its normalized unit tangent vector, and proves injectivity over arbitrary
-commutative coefficient algebras, including nonreduced rings and characteristic two.
-These are the Lie vectors used to normalize the type-C root subgroups in a pinning.
+The differential of each represented root map $`\mathbb{G}_a \to \operatorname{Sp}_{2m}` sends an
+additive tangent parameter to the corresponding single matrix unit (long roots) or signed pair of
+matrix units (short roots). This identifies its image with the line spanned by its normalized unit
+tangent vector, and proves injectivity over arbitrary commutative coefficient algebras, including
+nonreduced rings and characteristic two. These are the Lie vectors used to normalize the type-C root
+subgroups in a pinning.
 
-The coordinate calculation uses `Symplectic.rootSubgroupCoordinateMap_apply_X`,
-the quotient tangent map, and `Symplectic.tangentLieEquivSp`. Its organization follows
-`SpecialLinear.Root.Differential`, with all five symplectic root families treated
-uniformly through `GLSymplecticFin.RootSubgroupIndex.tangentMatrix`.
+The coordinate calculation uses
+{name (full := TauCeti.Symplectic.rootSubgroupCoordinateMap_apply_X)}`Symplectic.rootSubgroupCoordinateMap_apply_X`,
+the quotient tangent map, and
+{name (full := TauCeti.Symplectic.tangentLieEquivSp)}`Symplectic.tangentLieEquivSp`. Its
+organization follows the corresponding special linear root-differential file, with all five
+symplectic root families treated uniformly through
+{name (full := TauCeti.GLSymplecticFin.RootSubgroupIndex.tangentMatrix)}`GLSymplecticFin.RootSubgroupIndex.tangentMatrix`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§21 and 24.6.
-* R. W. Carter, *Simple Groups of Lie Type* (1972), §11.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §§21 and 24.6.
+* R. W. Carter, _Simple Groups of Lie Type_ (1972), §11.3.
 -/
 
 public section
